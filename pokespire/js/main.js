@@ -1747,13 +1747,14 @@ function pickCard(title, L, kind, done, shown = (id) => id, cls = 'b-forget') { 
 function restScreen(main, v, L) {
 	main.appendChild(h('div', 'ps-head', nodeIcon('rest') + ' Pokémon Center'));
 	const acts = h('div', 'ps-acts col');
-	acts.appendChild(btn('Rest: heal every Pokémon (and revive the fainted)', 'green big wide b-heal', () => act({ t: 'heal' }), { disabled: !has(L, { t: 'heal' }) }));
-	acts.appendChild(btn('Forget a card', 'orange wide b-forget-open', () => pickCard('Forget a card', L, 'forget', (a) => act(a)), { disabled: !(L || []).some((a) => a.t === 'forget') }));
+	const chi = (kind, inner) => `<i class="ps-chicon k-${kind}" data-kind="${kind}" aria-hidden="true">${inner}</i>`;   // (polish 3, stage 2: each choice its icon)
+	acts.appendChild(btn(chi('heal', nodeIcon('rest')) + '<span>Rest: heal every Pokémon (and revive the fainted)</span>', 'green big wide b-heal', () => act({ t: 'heal' }), { disabled: !has(L, { t: 'heal' }) }));
+	acts.appendChild(btn(chi('forget', uiIcon('mist')) + '<span>Forget a card</span>', 'orange wide b-forget-open', () => pickCard('Forget a card', L, 'forget', (a) => act(a)), { disabled: !(L || []).some((a) => a.t === 'forget') }));
 	// (S3: or upgrade one card instead of resting. Each card is shown as it will be, the changed words green.)
-	if ((L || []).some((a) => a.t === 'upgrade')) acts.insertBefore(btn('Upgrade a card (instead of resting)', 'blue wide b-upgrade-open', () => pickCard('Upgrade a card', L, 'upgrade', (a) => { const m = V.team[a.m], id = m.deck[a.k], was = (CARD.get(id) || { name: id }).name; UPGRADED.push({ m: a.m, id }); if (UPGRADED.length > 20) UPGRADED.shift(); act(a); toast(`${m.name}'s ${was} became ${was}+`); }, (id) => id + '+', 'b-upgrade')), acts.children[1] || null);
+	if ((L || []).some((a) => a.t === 'upgrade')) acts.insertBefore(btn(chi('upgrade', uiIcon('spark')) + '<span>Upgrade a card (instead of resting)</span>', 'blue wide b-upgrade-open', () => pickCard('Upgrade a card', L, 'upgrade', (a) => { const m = V.team[a.m], id = m.deck[a.k], was = (CARD.get(id) || { name: id }).name; UPGRADED.push({ m: a.m, id }); if (UPGRADED.length > 20) UPGRADED.shift(); act(a); toast(`${m.name}'s ${was} became ${was}+`); }, (id) => id + '+', 'b-upgrade')), acts.children[1] || null);
 	// (S6: what a key item lets you do here instead of resting)
-	if (has(L, { t: 'train' })) acts.appendChild(btn('Train (instead of resting): 1 more Strength at the start of each combat', 'blue wide b-train', () => act({ t: 'train' })));
-	if (has(L, { t: 'dig' })) acts.appendChild(btn('Search (instead of resting): find a key item', 'blue wide b-dig', () => act({ t: 'dig' })));
+	if (has(L, { t: 'train' })) acts.appendChild(btn(chi('train', uiIcon('sword')) + '<span>Train (instead of resting): 1 more Strength at the start of each combat</span>', 'blue wide b-train', () => act({ t: 'train' })));
+	if (has(L, { t: 'dig' })) acts.appendChild(btn(chi('dig', uiIcon('eye')) + '<span>Search (instead of resting): find a key item</span>', 'blue wide b-dig', () => act({ t: 'dig' })));
 	acts.appendChild(btn('Leave', 'grey wide b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
 	main.appendChild(acts);
 }

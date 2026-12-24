@@ -857,3 +857,12 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .ps-shop .ps-for b { color: #f2c230; font-weight: normal; }
 #stage .ps-shop .ps-for .ps-ispr { width: 22px; height: 22px; image-rendering: pixelated; object-fit: contain; flex: none; }
 #stage .ps-shop .ps-ctag .money { color: #ffd040; }
+
+/* ---------------------------------------------------------------- POLISH 3, STAGE 2: ONE KIND OF BUTTON
+   (the owner's survey, 2026-12-24) every choice on every screen is the same pixel plate the Center, the events and the title
+   wear: a hard dark frame, a drop under it, a light frame when pointed at or focused. A row of choices is one height. */
+#stage .ps-acts .btn:not(.ps-cardbtn) { margin: 0; box-shadow: 0 0 0 4px #10131b, 0 8px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); text-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+#stage .ps-acts .btn:not(.ps-cardbtn):hover:not(:disabled), #stage .ps-acts .btn:not(.ps-cardbtn):focus-visible { box-shadow: 0 0 0 4px #fff6c8, 0 8px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); outline: none; }
+#stage .ps-acts:not(.col) { align-items: stretch; gap: 22px; }
+#stage .ps-acts:not(.col) > .btn:not(.ps-cardbtn) { min-height: 64px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#stage .ps-acts .btn .ps-chicon { flex: none; }
