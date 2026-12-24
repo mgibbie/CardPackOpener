@@ -866,3 +866,12 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .ps-acts:not(.col) { align-items: stretch; gap: 22px; }
 #stage .ps-acts:not(.col) > .btn:not(.ps-cardbtn) { min-height: 64px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 #stage .ps-acts .btn .ps-chicon { flex: none; }
+
+/* ---------------------------------------------------------------- POLISH 3, STAGE 3: A CARD SEEN LARGE
+   (a finger held still on a card: it shows large in the middle of the screen, with what its words mean, until the finger lifts) */
+.ps-cardzoom { position: absolute; inset: 0; z-index: 9500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; background: rgba(10, 12, 18, .62); pointer-events: none; animation: p3-zoom .12s steps(3) both; }
+.ps-cardzoom .pc-card { box-shadow: 0 0 0 4px #10131b, 0 0 0 7px #fff6c8, 0 12px 0 7px rgba(0, 0, 0, .5); }
+.ps-zoomtips { display: flex; flex-direction: column; gap: 6px; max-width: min(92%, 640px); }
+.ps-zoomtip { padding: 6px 12px; font-size: 22px; line-height: 1.2; color: #f4efe2; background: #1a1e2a; box-shadow: 0 0 0 3px #10131b, inset 0 0 0 2px rgba(255, 255, 255, .14); }
+.ps-zoomtip b { color: #ffd23f; font-weight: normal; }
+@keyframes p3-zoom { 0% { opacity: 0; scale: .8; } 100% { opacity: 1; scale: 1; } }

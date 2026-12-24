@@ -11,7 +11,9 @@
 
 /** Each type's colours: [deep, mid, light, spark]. */
 export const TYPE_ART = {
-	Normal: ['#4a4636', '#a8a77a', '#e6e2c0', '#fffbe0'], Fire: ['#5a1408', '#e8501c', '#ffb347', '#fff1a8'],
+	// (polish 3, stage 3: Normal's own warm colours, peach and cream. Its olive-grey made every Normal card a grey sketch, and a
+	//  hand of them looked like one card over and over. Still apart from Ground's ochre and Fighting's red.)
+	Normal: ['#5a3428', '#d49a78', '#f6d4bc', '#fff4ea'], Fire: ['#5a1408', '#e8501c', '#ffb347', '#fff1a8'],
 	Water: ['#0b2a66', '#2f6fe0', '#7fc4ff', '#e2f6ff'], Grass: ['#113d1a', '#3f9a3c', '#9be36b', '#f0ffc4'],
 	Electric: ['#4a3a00', '#e0b400', '#ffe95a', '#ffffe0'], Ice: ['#12405a', '#4fb7cc', '#bdf2f4', '#ffffff'],
 	Fighting: ['#4a0d0b', '#c22e28', '#f08a5c', '#ffe1c4'], Poison: ['#2e0d3a', '#8f3aa3', '#d38ae0', '#f7d6ff'],
