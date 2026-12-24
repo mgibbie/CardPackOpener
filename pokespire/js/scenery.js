@@ -215,7 +215,9 @@ const SHAPES = {
 		for (let y = sy + 1; y < sy + sh; y += 3) out.push([cx - sw / 2, y, sw, 1, mix(frame, tint, 0.62)]);
 		// (on it: two sides and what stands between them)
 		out.push([cx - 36, sy + R2(sh / 2) - 6, 20, 12, mix(tint, '#ffffff', 0.25)], [cx - 34, sy + R2(sh / 2) - 4, 16, 8, tint], [cx + 16, sy + R2(sh / 2) - 6, 20, 12, mix(tint, '#ffffff', 0.25)], [cx + 18, sy + R2(sh / 2) - 4, 16, 8, mix(tint, '#101018', 0.4)]);
-		out.push([cx - 5, sy + R2(sh / 2) - 5, 2, 10, '#ffffff'], [cx - 3, sy + R2(sh / 2) + 3, 2, 2, '#ffffff'], [cx - 1, sy + R2(sh / 2) - 5, 2, 10, '#ffffff'], [cx + 3, sy + R2(sh / 2) - 5, 4, 2, '#ffffff'], [cx + 3, sy + R2(sh / 2) - 1, 4, 2, '#ffffff'], [cx + 3, sy + R2(sh / 2) + 3, 4, 2, '#ffffff'], [cx + 3, sy + R2(sh / 2) - 3, 2, 2, '#ffffff'], [cx + 5, sy + R2(sh / 2) + 1, 2, 2, '#ffffff']);
+		// (polish 3: a V with two arms that meet in a point; it was two bars joined at the foot, which read "US")
+		{ const t = sy + R2(sh / 2) - 5; out.push([cx - 7, t, 2, 4, '#ffffff'], [cx - 6, t + 4, 2, 3, '#ffffff'], [cx - 5, t + 7, 2, 2, '#ffffff'], [cx - 1, t, 2, 4, '#ffffff'], [cx - 2, t + 4, 2, 3, '#ffffff'], [cx - 3, t + 7, 2, 2, '#ffffff'], [cx - 4, t + 9, 2, 1, '#ffffff']); }
+		out.push([cx + 3, sy + R2(sh / 2) - 5, 4, 2, '#ffffff'], [cx + 3, sy + R2(sh / 2) - 1, 4, 2, '#ffffff'], [cx + 3, sy + R2(sh / 2) + 3, 4, 2, '#ffffff'], [cx + 3, sy + R2(sh / 2) - 3, 2, 2, '#ffffff'], [cx + 5, sy + R2(sh / 2) + 1, 2, 2, '#ffffff']);
 		out.push([cx - sw / 2 + 8, sy + sh + 3, 4, g - 31 - sy - sh - 3, frame], [cx + sw / 2 - 12, sy + sh + 3, 4, g - 31 - sy - sh - 3, frame]);
 		for (const fx of [R2(W * 0.1), R2(W * 0.9)]) {
 			const top = Math.max(6, g - 30 - Math.min(52, g - 44));

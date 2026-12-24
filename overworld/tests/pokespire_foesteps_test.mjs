@@ -2,7 +2,7 @@
 // The engine plays the whole enemies' turn as one step, and the page used to show every enemy's card together. Now:
 //   - the engine can also say what the fight looked like after each enemy's own turn (actFrames), with the SAME result
 //     as act(): no rule changes;
-//   - a player's "End turn" is shown one enemy at a time: that enemy is lit, ITS card alone stands over it, what the card
+//   - a player's "End turn" is shown one enemy at a time: that enemy is lit, ITS card alone stands by it (polish 3: beside it, never over a Pokemon), what the card
 //     did is drawn, then the next enemy; an enemy that cannot move gets a short beat;
 //   - any press goes straight to your turn (and does nothing else); a card is never shown twice;
 //   - a test's own step, and Still graphics, are drawn at once as before.
@@ -87,7 +87,8 @@ const foresee = (page) => page.evaluate(async () => {
 const look = (page) => page.evaluate(() => {
 	const P = window.__pokespire, st = document.getElementById('stage');
 	const acting = [...document.querySelectorAll('.ps-unit.acting')].map((e) => e.dataset.uid);
-	const pops = [...document.querySelectorAll('.ps-foeplay')].map((e) => { const r = e.getBoundingClientRect(); return { by: e.closest('.ps-unit') && e.closest('.ps-unit').dataset.uid, in: r.left >= -2 && r.top >= -2 && r.right <= innerWidth + 2 && r.bottom <= innerHeight + 2, w: Math.round(r.width) }; });
+	const pops = [...document.querySelectorAll('.ps-foeplay')].map((e) => { const r = e.getBoundingClientRect(); return { by: e.dataset.by || (e.closest('.ps-unit') && e.closest('.ps-unit').dataset.uid),   // (polish 3: lifted onto the stage beside its enemy, it carries whose it is)
+ in: r.left >= -2 && r.top >= -2 && r.right <= innerWidth + 2 && r.bottom <= innerHeight + 2, w: Math.round(r.width) }; });
 	const hp = Object.fromEntries([...document.querySelectorAll('.ps-unit.side-you')].map((e) => [e.dataset.uid, (/(\d+)\s*\/\s*\d+/.exec(e.querySelector('.ps-plate').textContent) || [])[1] | 0]));
 	return { stepping: P.stepping(), cls: st.classList.contains('ps-foeturn'), phase: st.dataset.phase, acting, pops, hp, n: P.foeSteps().length, plays: P.foePlays().length, round: P.run().combat ? P.run().combat.round : null, runPhase: P.run().phase,
 		endBtn: [...document.querySelectorAll('#stage button')].filter((b) => /end turn/i.test(b.textContent) && !b.disabled).length, cards: document.querySelectorAll('.ps-hand .pc-card').length, lastplays: document.querySelectorAll('.b-lastplay').length, note: (document.querySelector('.ps-foeturnnote') || {}).textContent || '', tabs: document.querySelectorAll('.ps-handtab').length, word: (document.querySelector('.ps-outroword') || {}).textContent || '', outro: P.outro(), idle: document.querySelectorAll('.ps-float.idle').length };
@@ -208,7 +209,7 @@ try {
 			await sleep(60);
 		}
 		await shot('4_lastblow');
-		A(killer && killer.by === lastFrame.by && killer.pops.length === 1 && killer.pops[0].by === lastFrame.by && killer.pops[0].in, `[${name}] the enemy that ends the fight is lit and its card stands over it`, { killer, want: lastFrame.by });
+		A(killer && killer.by === lastFrame.by && killer.pops.length === 1 && killer.pops[0].by === lastFrame.by && killer.pops[0].in, `[${name}] the enemy that ends the fight is lit and its card stands by it`, { killer, want: lastFrame.by });
 		const end = await look(page);
 		A(early === 0 && end.outro && /fainted/.test(end.word) && end.phase === 'combat' && end.runPhase === 'lost', `[${name}] and only then does the fight say your team fainted`, { early, word: end.word, outro: end.outro, phase: end.phase, run: end.runPhase });
 		A(await waitFor(() => page.evaluate(() => document.getElementById('stage').dataset.phase === 'lost'), 4000), `[${name}] then the end of the run`);
