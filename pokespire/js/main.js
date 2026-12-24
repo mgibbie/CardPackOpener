@@ -1662,7 +1662,10 @@ function placeFoePlays(arena) {
 		for (const s of [1, 0.85, 0.72]) {
 			pop.style.setProperty('--fs', String(s));
 			const w = pop.offsetWidth, h = pop.offsetHeight;
-			for (let y = top; y + h <= A.b; y += 8) for (let x = A.l; x + w <= A.r; x += 8) {
+			// (inside the arena AND the window, clear of the edges by what it grows as it pops in: it starts at 108% of its size)
+			const V = loc({ left: 0, top: 0, right: innerWidth, bottom: innerHeight }), ex = Math.ceil(w * 0.05) + 4, ey = Math.ceil(h * 0.05) + 4;
+			const L0 = Math.max(A.l, V.l) + ex, R0 = Math.min(A.r, V.r) - ex, T0 = Math.max(top, V.t) + ey, B0 = Math.min(A.b, V.b) - ey;
+			for (let y = T0; y + h <= B0; y += 8) for (let x = L0; x + w <= R0; x += 8) {
 				const c = { l: x, t: y, r: x + w, b: y + h };
 				if (blocks.some((b) => hit(c, b)) || placed.some((b) => hit(c, b))) continue;
 				const d = Math.hypot(x + w / 2 - hx, y + h / 2 - hy);
