@@ -252,6 +252,9 @@ async function yesNo() {
 	textbox(14, 7, 3, 4);
 	placeString(16, 8, 'YES'); placeString(16, 10, 'NO');
 	let idx = 0;
+	// (presses saved up while the text went by are not answers: on the Game Boy only a fresh press counts. A quick player, or a
+	// slow phone, tapping through "Yeah!" would otherwise say YES to "Want to play again?" without seeing it)
+	keyQueue = [];
 	askingYesNo = true;
 	try {
 		for (;;) {
