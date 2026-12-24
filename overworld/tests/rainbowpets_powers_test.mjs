@@ -184,7 +184,7 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	A(R.RP_RULES_REV >= 18 && own.includes('Chicky:icePower') && own.includes('Fuki:hide'), 'the Quick powers printed in their own Pet\'s colors (' + own.join(', ') + ')');
 	// Chicky on her painter's Palette at the start: Ice Power goes off at once; the Rival's Pets are quiet a full round
 	for (const seed of ['s1', 's2', 's5', 's9']) {   // (Bo first in s1 and s2, Ann first in s5 and s9)
-		const S = match(['Chicky', 'Furball', 'Mia'], ['Narbubble', 'Poppy', 'Cosmo'], true, seed);
+		const S = match(['Chicky', 'Furball', 'Mia'], ['Narbubble', 'Poppy', 'Cosmo'], true, seed, 18);   // (rules 18 itself; 19 adds Game Start: rainbowpets_gamestart_test)
 		const first = R.curPlayer(S).seat;
 		A(S.rev === 18 && fired(S, 'Ice Power') === 1 && S.pw.muted.b === 'a' && !pw(S, 'b0', 'electricForceField').on, `[${seed}, ${first} first] Chicky starts on the Palette, Sky: Ice Power goes off at the start; Bo's Pets have no powers`);
 		if (first === 'a') { act(S, 'a', { t: 'pass' }); A(S.pw.muted.b === 'a', `[${seed}] Ann went first: it lasts through Bo's first turn`); act(S, 'b', { t: 'pass' }); }
@@ -204,7 +204,7 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	lift(X, 'a0'); R.playerOf(X, 'a').wiped.push('a0'); turnOf(X, 'a');
 	A(act(X, 'a', { t: 'extra', pet: ch, spot: 0 }) === null && fired(X, 'Ice Power') === 1 && X.pw.muted.b === 'a', 'Chicky comes onto the Palette from the extra zone: Ice Power goes off as she lands');
 	// a match with no such Pet starts just as it did on rules 17
-	const a18 = match(['Beeza', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Perica'], true, 's3'), a17 = match(['Beeza', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Perica'], true, 's3', 17);
+	const a18 = match(['Beeza', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Perica'], true, 's3', 18), a17 = match(['Beeza', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Perica'], true, 's3', 17);
 	A(J({ ...a18, rev: 0 }) === J({ ...a17, rev: 0 }), 'a match with none of them starts exactly as on rules 17');
 }
 // ---------- Transform: Sundown (Sunset Indigo: blue + purple, her card) -> Luna; Shadow Sneak moves without the turn's Move

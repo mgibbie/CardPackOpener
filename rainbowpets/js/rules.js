@@ -135,7 +135,15 @@ import { petByIdRev2 } from './pets_rev2.js';
 //   painter's Palette; Withdraw: until its painter's next turn Pebble can't be splatted, painted, moved or wiped out.
 //   REV 18 (the maker, 2026-12-21): a Quick power printed in its Pet's own colors (Chicky's Ice Power, Fuki's Hide, ...)
 //   goes off at the START when the Pet is on a Palette, as it would coming onto the Palette from the extra zone.
-export const RP_RULES_REV = 18;
+// 19 (the maker, Dan, 2026-12-24, by the owner, on a replay where The Scammer, printed black + white, stayed in play):
+//   * GAME START: "there should be an official 'game start' moment with an on-screen announcement, then in-play Pets are
+//     checked for blends, then wipe outs, then powers." A Pet printed in colors that wipe it out (The Scammer: black and
+//     white) is wiped out there, and his Blox Fruits Rolex goes off. (Before: a Pet was only checked when a color landed.)
+//   * the same check when a Pet comes into play from the Extra Pets (the owner: "wiped out as soon as it comes into play").
+//   * THE ORDER when a color is thrown: "color is thrown, check for splat, check for new blends, check for activated powers,
+//     check for wipe-outs, check for movement": the thrower's own move (back to its Palette, or to another Canvas spot) now
+//     comes after the splat it threw, not before.
+export const RP_RULES_REV = 19;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -267,6 +275,7 @@ export function newMatch(setup) {
 	if (setup.tagTeam) { S.teams = [['a', 'b'], ['c', 'd']]; S.tmove = false; S.cur = S.cur < 2 ? 0 : 2; }   // (a team's turn starts with its first player)
 	S.rng = rng.state();
 	if (opts.powers) { S.pw = { prev: {}, muted: {}, blocked: {}, guard: {}, hidden: {}, alone: {}, noWipe: false }; S.q = []; S.choice = null; sweep(S, true); }
+	if (S.rev >= 19) gameStart(S);   // ("Game Start!": blends, then wipe-outs; the powers follow the first turn's start)
 	startTurn(S);
 	if (opts.powers && S.rev >= 18) startingPowers(S);
 	return S;
@@ -758,6 +767,15 @@ function startingPowers(S) {
 		}
 	}
 	if (S.q.length) { resolve(S); checkWin(S); }
+}
+/** RULES REV 19 (the maker, 2026-12-24): GAME START. Announced; then every Pet in play is checked, the first painter's
+ * first and round the table: its blend, then its wipe-out (The Scammer, printed black + white). Its powers (Blox Fruits
+ * Rolex among them, queued by the wipe-out) go off with startingPowers once the first turn has begun. */
+function gameStart(S) {
+	ev(S, { t: 'gamestart' });
+	const n = S.players.length;
+	for (let i = 0; i < n; i++) for (const st of S.players[(S.cur + i) % n].palette) { const u = topOf(st); if (u && inPlay(S, u)) settle(S, u); }
+	checkWin(S);
 }
 /** Resolve the powers waiting, oldest first, until one needs its owner's choice. */
 function resolve(S) {
@@ -1720,7 +1738,7 @@ export function act(S, seat, a) {
 	if (a.t === 'choose') { const e = S.q[0]; e.pick = S.choice.opts[a.i].v; S.choice = null; resolve(S); post(S); checkWin(S); if (S.ending && !S.choice && !S.pending && !S.over) closeTurn(S); else afterAction(S); return null; }
 	if (a.t === 'let' || a.t === 'paper') { answer(S, seat, a); return null; }
 	if (a.t === 'pass') { ev(S, { t: 'pass', seat }); if (!Object.keys(S.used).length) stallTick(S); else S.idle = 0; if (!S.over) closeTurn(S); return null; }
-	if (a.t === 'extra') { takeOut(S, a.pet); P_(S, S.pets[a.pet].owner).palette[a.spot].push(a.pet); ev(S, { t: 'extra', uid: a.pet, spot: a.spot }); post(S); return null; }
+	if (a.t === 'extra') { takeOut(S, a.pet); P_(S, S.pets[a.pet].owner).palette[a.spot].push(a.pet); ev(S, { t: 'extra', uid: a.pet, spot: a.spot }); if (S.rev >= 19) { settle(S, a.pet); checkWin(S); } post(S); return null; }   // (rev 19: checked as it comes into play)
 	if (a.t === 'heal') { P.hand.splice(P.hand.indexOf(a.card), 1); P.scrap.push(a.card); const O = P_(S, S.pets[a.pet].owner); O.wiped.splice(O.wiped.indexOf(a.pet), 1); O.extra.push(a.pet); ev(S, { t: 'heal', uid: a.pet }); post(S); return null; }
 	if (a.t === 'retreat') { (S.used.moved = S.used.moved || []).push(a.pet); (S.used.free = S.used.free || []).push(a.pet); ev(S, { t: 'retreat', uid: a.pet }); toPalette(S, a.pet); checkWin(S); post(S); afterAction(S); return null; }
 	if (a.t === 'paint') {
@@ -1741,15 +1759,17 @@ export function act(S, seat, a) {
 		const cid = S.pets[a.from].slots[a.slot].pop();
 		ev(S, { t: 'throw', seat, uid: a.from, to: a.to, toSlot: a.toSlot, c: S.cards[cid].c });
 		const to = redirect(S, seat, a.to);   // (Upstander)
-		settle(S, a.from);   // (throwing happens first: the thrower's own colors change)
+		const late = S.rev >= 19;   // (rev 19, the maker's order: the thrower's own move comes after the splat it threw)
+		if (!late) settle(S, a.from);   // (throwing happens first: the thrower's own colors change)
 		checkWin(S);
 		if (S.over) { P_(S, S.cards[cid].owner).scrap.push(cid); return null; }
 		struck(S, a.from, to);   // (Lighty: the thrower is wiped out; its color still flies)
 		// a Newspaper can stop it: everyone else holding one is asked, in turn order from the thrower
 		const ask = [];
 		for (let k = 1; k <= S.players.length; k++) { const Q = S.players[(S.cur + k) % S.players.length]; if (!Q.out && Q.seat !== seat && Q.hand.some((x) => S.cards[x].c === 'N')) ask.push(Q.seat); }
-		if (ask.length && inPlay(S, to)) { S.pending = { by: seat, card: cid, to, toSlot: a.toSlot, ask, from: a.from }; S.phase = 'react'; post(S); return null; }
+		if (ask.length && inPlay(S, to)) { S.pending = { by: seat, card: cid, to, toSlot: a.toSlot, ask, from: a.from, ...(late ? { late: 1 } : {}) }; S.phase = 'react'; post(S); return null; }
 		land(S, cid, to, a.toSlot, a.from);
+		if (late && inPlay(S, a.from)) settle(S, a.from);
 	}
 	checkWin(S);
 	post(S);
@@ -1808,6 +1828,7 @@ function answer(S, seat, a) {
 		S.pending = null; S.phase = 'play';
 		land(S, pd.card, pd.to, pd.toSlot, pd.from || null);
 	}
+	if (pd.late && pd.from && inPlay(S, pd.from)) settle(S, pd.from);   // (rev 19: the thrower moves after its color has landed, or been stopped)
 	checkWin(S);
 	post(S);
 	if (S.ending && !S.choice && !S.pending && !S.over) closeTurn(S); else afterAction(S);

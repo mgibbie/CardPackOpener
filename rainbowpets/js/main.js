@@ -80,6 +80,7 @@ function say(V, e) {
 		case 'throw': return `${petName(V, e.uid)} threw ${c} at ${whose(V, e.to)} ${petName(V, e.to)}`;
 		case 'splat': return `Splat! ${petName(V, e.uid)} is ${V.pets[e.uid] ? V.pets[e.uid].shade : ''} now`;
 		case 'paper': return `"Not so fast!" ${seatName(V, e.seat)} blocked it with a Newspaper`;
+		case 'gamestart': return '🎨 Game Start!';
 		case 'wipe': return `${petName(V, e.uid)} was wiped out!`;
 		case 'shift': return `${petName(V, e.uid)} moved to the ${CN[e.to]} spot`;
 		case 'back': return `${petName(V, e.uid)} went back to the Palette`;
@@ -248,7 +249,7 @@ function drawStains() {
 }
 const INK_OF = new Set(['paint', 'splat', 'wipe', 'move', 'shift', 'back', 'extra', 'transform', 'zap', 'warded', 'heal', 'boom']);
 function playLog(V, quiet) {
-	if (lastLogN < 0) { lastLogN = V.n; stains = []; return; }   // (a match just opened: a clean table)
+	if (lastLogN < 0) { stains = []; if (V.n || !V.log.some((e) => e.t === 'gamestart')) { lastLogN = V.n; return; } }   // (a match just opened: a clean table; a NEW one (rules 19) shows its Game Start and what came of it)
 	const swatches = {};   // (each Pet's 2 swatches as this batch of events changes them: a wipe-out bursts in the 2 that clashed)
 	const now2 = (uid) => swatches[uid] || (swatches[uid] = shownV && shownV.pets[uid] ? shownV.pets[uid].colors.slice() : null);
 	for (const e of V.log) {
@@ -1404,7 +1405,7 @@ function render(V) {
 	playFx(V);
 }
 /** The short animations: a Pet just painted, splatted, moved or powered; a card just drawn; "Your turn!". */
-let seenCards = { seed: null, ids: new Set() }, lastCur = null;
+let seenCards = { seed: null, ids: new Set() }, lastCur = null, startShown = null;
 function playFx(V) {
 	for (const [u, f] of Object.entries(fx)) for (const el of app.querySelectorAll(`.rp-pet[data-uid="${u}"]`)) { el.classList.add('fx-' + f.t); if (f.c) el.style.setProperty('--fxc', f.c); }
 	fx = {};
@@ -1412,7 +1413,9 @@ function playFx(V) {
 	if (seenCards.seed !== V.seed) seenCards = { seed: V.seed, ids: new Set(me && me.hand ? me.hand.map((c) => c.id) : []) };
 	if (me && me.hand) for (const c of me.hand) if (!seenCards.ids.has(c.id)) { seenCards.ids.add(c.id); const el = app.querySelector(`.rp-card[data-card="${c.id}"]`); if (el) el.classList.add('fx-draw'); }
 	const mineNow = playing() && V.cur === V.me && !V.over;
-	if (mineNow && lastCur !== null && lastCur !== V.me) { bigBanner('Your turn!'); speak('Your turn', true); }
+	// (rules rev 19: "Game Start!" announced as a match begins, before its first wipe-outs and powers)
+	if (V.seed !== startShown && !V.n && (V.log || []).some((e) => e.t === 'gamestart')) { startShown = V.seed; bigBanner('Game Start!'); speak('Game start', true); }
+	else if (mineNow && lastCur !== null && lastCur !== V.me) { bigBanner('Your turn!'); speak('Your turn', true); }
 	lastCur = V.cur;
 }
 function bigBanner(text) {
