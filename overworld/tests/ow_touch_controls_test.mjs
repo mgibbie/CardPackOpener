@@ -114,6 +114,11 @@ try {
 			A(cur[2] === 'PlaceYourBet' && !(cur[0] === 2 && cur[1] === 2), L('card flip: a tap on a bet square moves the cursor there'), JSON.stringify(cur));
 			await gbTap(CF, 'cardFlipTapView', 15 * 8 + 4, 8 * 8 - 12, 300);
 			A(await waitFor(async () => ['CheckTheCard', 'TabulateTheResult', 'PlayAgain'].includes(await phase()), 4000), L('card flip: a second tap on it places the bet'), await phase());
+			// a burst of taps on the table's text (a quick player, or a slow phone: the main gate 2026-12-24 played again without
+			// being asked): none of them may answer "Want to play again?"
+			await ow(async () => { const m = await import('./minigames/cardflip/cardflip.js'), v = m.cardFlipTapView(); for (let i = 0; i < 24; i++) m.cardFlipTap(v.ox + 40 * v.k, v.oy + 120 * v.k); });
+			await waitFor(async () => await phase() === 'PlayAgain', 15000); await sleep(900);
+			A(await phase() === 'PlayAgain', L('card flip: taps saved up while the text went by do not answer "play again?"'), await phase());
 			// (up to 160 taps, not 40, and NO tapped until it takes: the table's text goes by the game's clock, which runs slow on a loaded runner.
 			// main gate 2026-12-01, the merge of #1661: NO did not leave the table, and the blender and the contest after it never left their intros)
 			for (let i = 0; i < 160 && await phase() !== 'PlayAgain'; i++) await gbTap(CF, 'cardFlipTapView', 40, 120, 250);
