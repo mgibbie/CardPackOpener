@@ -424,6 +424,12 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	T.pets.a0.f = 1; T.pw.prev.a0 = 1; place(T, 'a0', 'Y');
 	turnOf(T, 'b', ['O']); paint(T, 'b', 'b1', 0, 'O');
 	A(act(T, 'b', { t: 'throw', from: 'b1', slot: 0, to: 'a0', toSlot: 1 }) === null && R.playerOf(T, 'a').wiped.includes('a0') && T.log.some((e) => e.t === 'wipe' && e.uid === 'a0' && e.why === 'thud'), 'splatted ORANGE: Rockball is wiped out');
+	// (the maker, Dan, 2026-12-24: "Thud also protects it from powers that would wipe it out") a Rival's Blob boils every Pet
+	// that moves to the Canvas: not Rockball
+	const U = match(['Furball', 'Mia', 'Palee'], ['Seven Sisters', 'Palee', 'Mia']);
+	U.pets.a0.f = 1; U.pw.prev.a0 = 1; U.pets.b0.f = 1; place(U, 'b0', 'G');
+	turnOf(U, 'a', ['Y']); paint(U, 'a', 'a0', 0, 'Y'); turnOf(U, 'a', ['Y']); paint(U, 'a', 'a0', 1, 'Y');
+	A(R.trueColor(U, 'a0').c === 'Y' && act(U, 'a', { t: 'move', pet: 'a0' }) === null && U.log.some((e) => e.t === 'boil' && e.hit === 'a0') && R.inPlay(U, 'a0') && U.canvas.Y.includes('a0') && !R.playerOf(U, 'a').wiped.includes('a0'), "Rockball moves to the Canvas past a Rival's Blob: Boiling Water can't wipe it out (Thud)", U.log.slice(-4).map((e) => e.t));
 }
 {   // Cosmo (blue + purple): Hide Away (can't move or throw), Found You! (splatted -> Baaz); Baaz: Throw Hands, Car Crash
 	const S = match(['Cosmo', 'Mia', 'Palee'], ['Poppy', 'Palee', 'Mia']);
