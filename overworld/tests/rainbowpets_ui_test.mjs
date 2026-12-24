@@ -906,6 +906,9 @@ try {
 	{
 		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
 		await t.ready(); await start(t); await sleep(400);
+		// (rules rev 19, the maker: "an official 'game start' moment with an on-screen announcement") shown, said, and in the log
+		const gs = await t.page.evaluate(() => ({ banner: (document.querySelector('.rp-bigbanner') || {}).textContent || '', feed: [...document.querySelectorAll('.rp-feed .rp-line')].map((l) => l.textContent.trim()), now: (document.getElementById('rp-live-now') || {}).textContent || '', rev: window.__rpets.M.S.rev }));
+		A(gs.rev >= 19 && gs.banner === 'Game Start!' && gs.feed.some((l) => /Game Start!/.test(l)) && /Game start/.test(gs.now), 'a match begins with "Game Start!": announced on screen, said at once, and in the log', gs);
 		// every thing on the table has a name
 		const names = await t.page.evaluate(() => {
 			const lab = (e) => e.getAttribute('aria-label') || '', all = (q) => [...document.querySelectorAll(q)];
