@@ -613,6 +613,9 @@ function render(v, L) {
 	({ starter: starterScreen, map: mapScreen, combat: combatScreen, reward: rewardScreen, rest: restScreen, shop: shopScreen, event: eventScreen, grass: grassScreen, won: overScreen, lost: overScreen }[v.phase] || (() => {}))(main, v, L);
 	const log = h('div', 'ps-log', (v.log || []).slice(-3).map((s) => `<div>${esc(s)}</div>`).join(''));
 	stage.appendChild(log);
+	// (POLISH 3, STAGE 5: the owner, 2026-12-24, "Log button everywhere": as in a fight, the log is a button on every screen,
+	//  so a screen has its room; the strip stays in the page, hidden)
+	if (v.phase !== 'combat' && (v.log || []).length) stage.appendChild(btn('Log', 'grey b-log ps-logcorner', openLog, { title: 'What has happened in this run' }));
 	if (MODE === 'replay') stage.appendChild(replayBar());
 	banner();
 	if (pad) pad.refresh();
@@ -741,6 +744,17 @@ function hideZoom() { for (const z of stage.querySelectorAll('.ps-cardzoom')) z.
 // touch; each step is heard at the new volume. The volume is the site's sound kit's, kept on the device.
 const VOLS = [1, 0.75, 0.5, 0.25];
 const volWords = () => 'Volume: ' + Math.round(sfx.volume() * 100) + '%';
+/** What has happened in this run: the last lines of the log (the Log button, on every screen). */
+function openLog() { modal('What has happened', (box) => { const list = h('div', 'ps-loglist'); (V && V.log || []).slice(-14).forEach((s) => list.appendChild(h('div', '', esc(s)))); if (!(V && V.log || []).length) list.appendChild(h('div', 'muted', 'Nothing yet.')); box.appendChild(list); }); }
+/** POLISH 3, STAGE 5: the settings (sound, volume, graphics), and from a run the way back to the menu: one pop-up, opened by the
+ * title's Options plate or by the Options button of a key or pad. (They were three full-size plates on the title.) */
+function openOptions() {
+	if (topModal()) return;
+	modal('Options', (box) => {
+		soundButtons(box, 'blue');
+		if (R && MODE === 'normal') box.appendChild(btn('Main menu (the run is saved)', 'orange wide b-tomenu', () => { closeAll(); toMenu(); }));
+	});
+}
 function soundButtons(box, col) {
 	box.appendChild(btn('Sound: ' + (sfx.enabled() ? 'on' : 'off'), col + ' wide b-sfx', (e) => { sfx.setEnabled(!sfx.enabled()); e.currentTarget.textContent = 'Sound: ' + (sfx.enabled() ? 'on' : 'off'); }));
 	box.appendChild(btn(volWords(), col + ' wide b-vol', (e) => {
@@ -777,7 +791,7 @@ function menuScreen() {
 		}
 		const reps = SV.replays();
 		if (reps.length) list.appendChild(btn('Replays (' + reps.length + ')', 'grey wide b-replays', () => replaysModal()));
-		soundButtons(list, 'grey');
+		list.appendChild(btn('Options', 'grey wide b-options', () => openOptions(), { title: 'Sound, volume and graphics' }));
 	} else {
 		for (const id of CAMPAIGN_IDS) { const C = CAMPAIGNS[id]; const b = btn(`<b>${C.name}</b> <span class="ps-campsub">${esc(REGIONS[id].motto)}</span>`, 'wide ps-campbtn b-camp-' + id, () => newRun(id)); b.style.setProperty('--b', REGIONS[id].pal[1]); b.style.setProperty('--bd', REGIONS[id].pal[0]); list.appendChild(b); }
 		list.appendChild(btn('Back', 'grey wide b-back', () => { UI.menu = 'main'; render(null, null); }));
@@ -1659,7 +1673,7 @@ function combatScreen(main, v, L) {
 	}
 	if (has(L, { t: 'fight', a: { t: 'flee' } })) bar.appendChild(btn('Escape', 'orange b-flee', () => act({ t: 'fight', a: { t: 'flee' } })));
 	// (P1: in a fight the log is a button, so the scene has the whole screen; the last lines are what it opens on)
-	bar.appendChild(btn('Log', 'grey b-log', () => modal('What has happened', (box) => { const list = h('div', 'ps-loglist'); (V.log || []).slice(-14).forEach((s) => list.appendChild(h('div', '', esc(s)))); if (!(V.log || []).length) list.appendChild(h('div', 'muted', 'Nothing yet.')); box.appendChild(list); }), { title: 'What has happened in this run' }));
+	bar.appendChild(btn('Log', 'grey b-log', openLog, { title: 'What has happened in this run' }));
 	bar.appendChild(btn('End turn', 'red big b-end', () => act({ t: 'fight', a: { t: 'end' } }), { disabled: !has(L, { t: 'fight', a: { t: 'end' } }) }));
 	main.appendChild(bar);
 }
@@ -1887,6 +1901,9 @@ addEventListener('pointerdown', () => { endEventScene(true); }, true);
 addEventListener('keydown', (e) => { if (!e.repeat) endEventScene(true); }, true);
 function eventScreen(main, v, L) {
 	const P = v.pending || {};
+	// (POLISH 3, STAGE 5: an event was mostly empty sky: your lead Pokemon stands on the road, facing what it has come upon)
+	const lead = (v.team || []).find((m) => m.hp > 0) || (v.team || [])[0];
+	if (lead) { const st = h('div', 'ps-evmon' + (STILL() ? ' still' : ''), `<div class="ps-shadow"></div>${img(lead.species, true, 'ps-evspr')}`); st.dataset.species = lead.species; st.setAttribute('aria-hidden', 'true'); main.appendChild(st); }
 	main.appendChild(h('div', 'ps-head', nodeIcon('event') + ' ' + esc(P.text || '')));
 	const acts = h('div', 'ps-acts col');
 	(P.options || []).forEach((o, i) => { const b = btn(choiceIcon(o) + '<span>' + esc(o.label) + '</span>', (o.do === 'leave' ? 'grey' : 'blue') + ' wide b-choose', () => act({ t: 'choose', i }), { disabled: !has(L, { t: 'choose', i }) }); b.dataset.i = String(i); b.dataset.do = o.do || ''; acts.appendChild(b); });   // (polish 2, stage 6: what it gives is drawn beside its words)
@@ -2084,13 +2101,7 @@ function makePad() {
 	}
 	function context() { if (!topModal() && V && V.phase === 'combat') { const b = stage.querySelector('.b-end'); if (b && !b.disabled) b.click(); } }
 	function secondary() { if (!topModal()) { const b = stage.querySelector('.b-bag'); if (b) b.click(); } }
-	function options() {
-		if (topModal()) return;
-		modal('Options', (box) => {
-			soundButtons(box, 'blue');
-			if (R && MODE === 'normal') box.appendChild(btn('Main menu (the run is saved)', 'orange wide b-tomenu', () => { closeAll(); toMenu(); }));
-		});
-	}
+	function options() { openOptions(); }
 	const lbl = (a) => (src === 'key' ? keyLabel(a) : buttonLabel(a, kind));
 	const showHints = () => {
 		hints.style.display = '';

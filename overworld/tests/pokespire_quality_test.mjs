@@ -92,8 +92,10 @@ try {
 		await page.evaluate(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch { /* ignore */ } });
 		const q = () => page.evaluate(() => window.__pokespire.quality());
 
-		// ---- the menu: a Graphics button beside Sound and Volume, that steps and is kept
-		A(await waitFor(() => page.evaluate(() => !!document.querySelector('.b-quality')), 8000), `[${name}] the menu has a Graphics button`);
+		// ---- the menu: a Graphics button beside Sound and Volume, that steps and is kept (polish 3, stage 5: in the Options pop-up
+		//      the title's Options plate opens)
+		await waitFor(() => page.evaluate(() => !!document.querySelector('.b-options')), 8000); await page.evaluate(() => document.querySelector('.b-options').click());
+		A(await waitFor(() => page.evaluate(() => !!document.querySelector('.b-quality')), 8000), `[${name}] the menu's Options have a Graphics button`);
 		const b0 = await page.evaluate(() => { const b = document.querySelector('.b-quality'), v = document.querySelector('.b-vol'); return { text: b.textContent, tag: b.tagName, title: b.title, after: !!v && !!(v.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING), cls: document.documentElement.className, kept: localStorage.getItem('pokespire_quality') }; });
 		const q0 = await q();
 		A(b0.text === 'Graphics: Full' && b0.tag === 'BUTTON' && /Lighter/.test(b0.title) && b0.after && /q-full/.test(b0.cls) && b0.kept === null && q0.level === 'full' && !q0.chosen && !q0.auto, `[${name}] it says Full, after Volume, and nothing is kept yet: Full is where a device starts`, b0);

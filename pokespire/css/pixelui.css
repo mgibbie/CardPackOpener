@@ -913,3 +913,18 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage.portrait[data-phase="combat"] .ps-hand.fan.tabbed { padding-left: 0; }
 #stage[data-phase="combat"] .ps-bigenergy.tabbed .ps-beorb { width: 80px; height: 80px; padding-top: 15px; }
 #stage[data-phase="combat"] .ps-bigenergy.tabbed .ps-beorb b { font-size: 44px; }
+
+/* ---------------------------------------------------------------- POLISH 3, STAGE 5: THE QUIET SCREENS
+   (the owner, 2026-12-24: "Log button everywhere") the log strip is hidden on every screen, as in a fight; a Log button in the
+   bottom right corner opens it. */
+#stage .ps-log { display: none; }
+#stage .btn.ps-logcorner { position: absolute; right: 18px; bottom: 14px; z-index: 5; margin: 0; box-shadow: 0 0 0 4px #10131b, 0 6px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); }
+/* (an event: your lead Pokemon on the road, from behind, facing what it has come upon; it breathes) */
+#stage[data-phase="event"] .ps-evmon { position: absolute; left: 24%; bottom: 10%; z-index: 1; width: 192px; height: 192px; pointer-events: none; }
+#stage[data-phase="event"] .ps-evmon .ps-evspr { position: absolute; left: 0; bottom: 0; width: 192px; height: 192px; image-rendering: pixelated; animation: p3-breathe 1.6s steps(2, jump-none) infinite; }
+#stage[data-phase="event"] .ps-evmon .ps-shadow { position: absolute; left: 36px; bottom: 4px; width: 120px; height: 18px; background: rgba(0, 0, 0, .28); border-radius: 0; clip-path: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0 50%); }
+#stage.portrait[data-phase="event"] .ps-evmon { left: 50%; bottom: 25%; margin-left: -20px; width: 160px; height: 160px; }
+#stage.portrait[data-phase="event"] .ps-evmon .ps-evspr { width: 160px; height: 160px; }
+@keyframes p3-breathe { 0% { translate: 0 0; } 100% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { #stage[data-phase="event"] .ps-evmon .ps-evspr { animation: none; } }
+#stage[data-phase="event"] .ps-evmon.still .ps-evspr { animation: none; }
