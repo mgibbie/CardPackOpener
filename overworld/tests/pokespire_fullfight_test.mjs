@@ -53,7 +53,7 @@ try {
 
 		// ---- off the fight nothing changed: the map's screen keeps its log, and says which screen it is
 		const onMap = await page.evaluate(() => { const s = document.getElementById('stage'), log = document.querySelector('.ps-log'); return { phase: s.dataset.phase, log: !!log && getComputedStyle(log).display !== 'none' && log.offsetHeight > 20, logBtn: !!document.querySelector('.b-log') }; });
-		A(onMap.phase === 'map' && onMap.log && !onMap.logBtn, `[${name}] on the map the stage says "map", the log is where it was, and there is no Log button`, onMap);
+		A(onMap.phase === 'map' && !onMap.log && onMap.logBtn, `[${name}] on the map the stage says "map", and (polish 3, stage 5: "Log button everywhere") the log is a Log button there too`, onMap);
 		await page.evaluate(() => { const P = window.__pokespire; P.act(P.legal().find((a) => a.t === 'go')); });
 		A(await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'combat' && !!document.querySelector('.ps-arena canvas.ps-scene') && document.querySelectorAll('.ps-hand .pc-card').length >= 3), 8000), `[${name}] a fight begins`);
 		await sleep(900);   // (the wipe and the entrances are over)

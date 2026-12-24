@@ -203,7 +203,9 @@ try {
 		await page.goto(`http://localhost:${PORT}/pokespire/?seed=s9`, { waitUntil: 'domcontentloaded' });
 		A(await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000), `[${name}] the page is ready`);
 
-		// ---- the volume, on the menu: a button that steps, so a key, a pad and a finger all work it
+		// ---- the volume, on the menu: a button that steps, so a key, a pad and a finger all work it (polish 3, stage 5: in the
+		//      Options pop-up the title's Options plate opens)
+		await waitFor(() => page.evaluate(() => !!document.querySelector('.b-options')), 8000); await page.evaluate(() => document.querySelector('.b-options').click());
 		A(await waitFor(() => page.evaluate(() => !!document.querySelector('.b-vol')), 8000) && await page.evaluate(() => document.querySelector('.b-vol').textContent === 'Volume: 100%' && !!document.querySelector('.b-sfx') && document.querySelector('.b-vol').tagName === 'BUTTON'), `[${name}] the menu has a Volume button beside Sound, at 100%`);
 		const steps = [];
 		for (let i = 0; i < 4; i++) { await page.evaluate(() => document.querySelector('.b-vol').click()); steps.push(await page.evaluate(async () => [document.querySelector('.b-vol').textContent, localStorage.getItem('site_sfx_volume'), (await import('/site/ui/sfx.js')).sfx.volume()])); }
