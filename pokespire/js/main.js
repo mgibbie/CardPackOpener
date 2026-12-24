@@ -707,8 +707,34 @@ function cardEl(id, opt = {}) {
 function cardBtn(id, fn, opt = {}) {
 	const b = btn('', 'ps-cardbtn ' + (opt.cls || ''), fn, opt);
 	b.appendChild(cardEl(id, { ...opt, cls: '' }));
+	holdToZoom(b, id);
 	return b;
 }
+// ---- POLISH 3, STAGE 3: A CARD SEEN LARGE (the owner's survey, 2026-12-24: on a phone a card's words are tiny, and a card
+// pointed at only grows 1.3 times). A finger held still on any card shows it large in the middle of the screen, with what its
+// words mean under it, until the finger lifts; lifting it then does nothing else (it does not play or pick the card). A finger
+// that moves still drags, and a tap still picks. A mouse and the keyboard have the card that lifts and its word boxes.
+const ZOOMS = [];   // (the cards shown large: the tests read it)
+function holdToZoom(b, id) {
+	let t = null, x0 = 0, y0 = 0, shown = false;
+	const stop = () => { clearTimeout(t); t = null; };
+	b.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') return; shown = false; x0 = e.clientX; y0 = e.clientY; stop(); t = setTimeout(() => { t = null; if (DRAG && DRAG.live) return; shown = true; showZoom(id); }, 420); });
+	b.addEventListener('pointermove', (e) => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) stop(); });
+	for (const ev of ['pointerup', 'pointercancel']) b.addEventListener(ev, () => { stop(); if (shown) hideZoom(); });
+	b.addEventListener('click', (e) => { if (shown) { shown = false; e.stopPropagation(); e.preventDefault(); } }, true);
+	b.addEventListener('contextmenu', (e) => { if (t || shown) e.preventDefault(); });   // (a held finger asks for no menu of the browser's)
+}
+function showZoom(id) {
+	hideZoom();
+	const z = h('div', 'ps-cardzoom'); z.setAttribute('aria-hidden', 'true');
+	const card = cardEl(id, {}), tall = stage.classList.contains('portrait');
+	card.style.setProperty('--cw', Math.round((stage.offsetWidth || 800) * (tall ? 0.62 : 0.26)) + 'px');
+	z.appendChild(card);
+	const tips = tipsOfCard(CARD.get(id) || {});
+	if (tips.length) { const list = h('div', 'ps-zoomtips'); for (const w of tips) list.appendChild(h('div', 'ps-zoomtip', `<b>${esc(w.name)}</b> ${esc(w.text)}`)); z.appendChild(list); }
+	stage.appendChild(z); ZOOMS.push(id); if (ZOOMS.length > 20) ZOOMS.shift();
+}
+function hideZoom() { for (const z of stage.querySelectorAll('.ps-cardzoom')) z.remove(); }
 
 // ---- the title menu
 // SOUND: on / off, and how loud (stage 9). A button that steps 100 > 75 > 50 > 25 %, so it works the same by key, pad and
@@ -2121,7 +2147,7 @@ window.__pokespire = {
 	level: () => ({ open: LEVEL_OPEN, chosen: LEVEL, run: R ? R.level || 0 : null }), setLevel: (n) => { LEVEL = Math.max(0, Math.min(LEVEL_OPEN, n | 0)); if (!R) render(null, null); return LEVEL; }, askLevels: () => askLevels(),
 	// (a test's hook: as if the server had said so. It opens nothing on the account: the server refuses to pay a level it has not opened.)
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
-	foePlaced: () => FOEPLACED.slice(),
+	foePlaced: () => FOEPLACED.slice(), zooms: () => ZOOMS.slice(), zoomShown: () => !!stage.querySelector('.ps-cardzoom'),
 	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO || !!EVSCENE, evScenes: () => EVSCENES.slice(), evScene: () => !!EVSCENE, evSceneMs: () => EVSCENE_MS, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
 	reveals: () => REVEALS.slice(), revealing: () => !!revealT, keyFx: () => KEYFX.slice(), keyCount: (id) => keyCount(V, { id, kind: 'key' }), revealMs: () => REVEAL_MS,   // (polish 2, stage 3)
