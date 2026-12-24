@@ -119,7 +119,7 @@ const has = (rects, col) => rects.filter((r) => r[4] === col);
 	{
 		const sc = S.sceneOf('arena', 'art', W, H, { tint: '#6390f0' }), far = sc.layers[0].rects, g = sc.horizon, cx = (sc.w + 2 * S.MARGIN) / 2;
 		const frame = far.filter((r) => r[4] === '#20202e' && r[2] === 146)[0], lamps = has(far, '#fff6c8'), white = has(far, '#ffffff'), sides = far.filter((r) => r[4] === '#6390f0' && r[2] === 16);
-		A(S.recipeOf('arena').far === 'stadium' && !!frame && frame[3] >= 40 && Math.abs(frame[0] + 73 - cx) <= 1 && frame[1] + frame[3] < g - 30 && white.length === 8 && sides.length === 1, 'the arena has a great screen over its stands: two sides and a "VS" between them, in the Gym\'s colour', { frame, sides: sides.length });
+		A(S.recipeOf('arena').far === 'stadium' && !!frame && frame[3] >= 40 && Math.abs(frame[0] + 73 - cx) <= 1 && frame[1] + frame[3] < g - 30 && white.length === 12 && sides.length === 1,   /* (polish 3: the V is 7 rects, two arms and a point, + the S's 5; it was 3, a U) */ 'the arena has a great screen over its stands: two sides and a "VS" between them, in the Gym\'s colour', { frame, sides: sides.length });
 		A(lamps.length === 16 && new Set(lamps.map((r) => r[0] < cx ? 'l' : 'r')).size === 2 && lamps.every((r) => r[1] < frame[1] + frame[3]), 'and a bank of floodlights at either end, above the crowd', lamps.length);
 		A(JSON.stringify(S.sceneOf('arena', 'art', W, H, {}).layers[0].rects) !== JSON.stringify(far), 'another Gym\'s arena shows another colour on its screen');
 	}
