@@ -81,7 +81,7 @@ try {
 			A(b.mid.hold && b.mid.pose === b.at0.pose, `[${name}] it has not moved a pixel by the hold's last frames`, [b.at0.pose, b.mid]);
 			A(b.freed != null && b.freed >= T.last - 70 && b.freed <= T.last + 160, `[${name}] the hold ends when it should (${Math.round(b.freed)} ms)`, b.freed);
 			A(b.after.pose !== b.at0.pose, `[${name}] and then it falls`, [b.at0.pose, b.after.pose]);
-			A(b.at0.outro && b.at0.beat && b.ms === 1250 + T.beat + T.last && parseFloat(b.word) >= 1, `[${name}] a beat before the reward: the wait is ${1250 + T.beat + T.last} ms, and "Victory!" comes in after the fall`, [b.ms, b.word, b.at0]);
+			A(b.at0.outro && b.at0.beat && b.ms === T.won + T.beat + T.last && parseFloat(b.word) >= 1, `[${name}] a beat before the reward: the wait is ${T.won + T.beat + T.last} ms, and "Victory!" comes in after the fall`, [b.ms, b.word, b.at0]);
 			const tEnd = Date.now();
 			A(await page.evaluate(() => document.getElementById('stage').dataset.phase === 'combat' && !document.querySelector('.b-take')), `[${name}] the enemy still lies there a moment later`);
 			A(await waitFor(() => page.evaluate(() => document.getElementById('stage').dataset.phase === 'reward'), 4000), `[${name}] then the reward comes`, Date.now() - tEnd);
