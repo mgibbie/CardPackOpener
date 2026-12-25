@@ -574,8 +574,14 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage .ps-foeplayname { padding: 2px 10px; font-size: 18px; line-height: 1.1; color: #fff; background: #c8402c; box-shadow: 0 0 0 3px #10131b; white-space: nowrap; }
 @keyframes foe-play { 0% { opacity: 0; scale: .6; } 8% { opacity: 1; scale: 1.08; } 14% { scale: 1; } 86% { opacity: 1; scale: 1; translate: -50% 0; } 100% { opacity: 0; scale: .9; translate: -50% -16px; } }
 #stage.portrait .ps-foeplay .pc-card { --cw: calc(140px * var(--fs, 1)); }
-/* polish 3, stage 1: lifted onto the stage beside its enemy (placeFoePlays), over everything but the bars */
-#stage .ps-foeplay.placed { z-index: 40; }
+/* polish 3, stage 1 (the owner, 2026-12-24: "it needs to be a small card in the bottom right of the opponent sprite"): the card an
+   enemy has just played is small, at the bottom right of its own sprite, and moves with it; no name over it (the plate's
+   "Played: ..." line says it, and opens it whole) */
+#stage .ps-mon .ps-foeplay.corner { left: auto; top: auto; right: -4px; bottom: 8px; translate: none; z-index: 6; gap: 0; transform-origin: 100% 100%; animation-name: p3-corner; }
+#stage .ps-mon .ps-foeplay.corner .ps-foeplayname { display: none; }
+#stage .ps-mon .ps-foeplay.corner .pc-card { --cw: 78px; box-shadow: 0 0 0 3px #10131b, 0 0 0 5px #e0503c, 0 5px 0 5px rgba(0, 0, 0, .4); }
+#stage.portrait .ps-mon .ps-foeplay.corner .pc-card { --cw: 78px; }   /* (the same share of its sprite as on a wide screen) */
+@keyframes p3-corner { 0% { opacity: 0; scale: .5; } 8% { opacity: 1; scale: 1.12; } 14% { scale: 1; } 86% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: .9; } }
 /* polish 3, stage 1: six to a row, each plate keeps inside its own Pokemon's place (it was 10px wider, and lay on its neighbour) */
 #stage[data-phase="combat"] .ps-arena.crowd .ps-plate { width: 186px; }
 .ps-foecard { display: flex; justify-content: center; padding: 12px 0 4px; }
@@ -907,3 +913,18 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage.portrait[data-phase="combat"] .ps-hand.fan.tabbed { padding-left: 0; }
 #stage[data-phase="combat"] .ps-bigenergy.tabbed .ps-beorb { width: 80px; height: 80px; padding-top: 15px; }
 #stage[data-phase="combat"] .ps-bigenergy.tabbed .ps-beorb b { font-size: 44px; }
+
+/* ---------------------------------------------------------------- POLISH 3, STAGE 5: THE QUIET SCREENS
+   (the owner, 2026-12-24: "Log button everywhere") the log strip is hidden on every screen, as in a fight; a Log button in the
+   bottom right corner opens it. */
+#stage .ps-log { display: none; }
+#stage .btn.ps-logcorner { position: absolute; right: 18px; bottom: 14px; z-index: 5; margin: 0; box-shadow: 0 0 0 4px #10131b, 0 6px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); }
+/* (an event: your lead Pokemon on the road, from behind, facing what it has come upon; it breathes) */
+#stage[data-phase="event"] .ps-evmon { position: absolute; left: 24%; bottom: 10%; z-index: 1; width: 192px; height: 192px; pointer-events: none; }
+#stage[data-phase="event"] .ps-evmon .ps-evspr { position: absolute; left: 0; bottom: 0; width: 192px; height: 192px; image-rendering: pixelated; animation: p3-breathe 1.6s steps(2, jump-none) infinite; }
+#stage[data-phase="event"] .ps-evmon .ps-shadow { position: absolute; left: 36px; bottom: 4px; width: 120px; height: 18px; background: rgba(0, 0, 0, .28); border-radius: 0; clip-path: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0 50%); }
+#stage.portrait[data-phase="event"] .ps-evmon { left: 50%; bottom: 25%; margin-left: -20px; width: 160px; height: 160px; }
+#stage.portrait[data-phase="event"] .ps-evmon .ps-evspr { width: 160px; height: 160px; }
+@keyframes p3-breathe { 0% { translate: 0 0; } 100% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { #stage[data-phase="event"] .ps-evmon .ps-evspr { animation: none; } }
+#stage[data-phase="event"] .ps-evmon.still .ps-evspr { animation: none; }

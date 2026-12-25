@@ -65,7 +65,7 @@ const look = (page) => page.evaluate(() => {
 	const hit = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!at && (at === e || e.contains(at)); };
 	const st = q('#stage'), k = st.getBoundingClientRect().width / st.offsetWidth;
 	return {
-		k, stage: box(st), hud: box(q('.ps-hud')), hudH: q('.ps-hud').offsetHeight, log: box(q('.ps-log')), head: q('.ps-main > .ps-head') ? { text: q('.ps-main > .ps-head').textContent, hit: hit(q('.ps-main > .ps-head')), ...box(q('.ps-main > .ps-head')) } : null,
+		k, stage: box(st), hud: box(q('.ps-hud')), hudH: q('.ps-hud').offsetHeight, log: (() => { const l = q('.ps-log'); return l && l.offsetParent ? box(l) : { t: box(st).b, b: box(st).b }; })(),   /* (polish 3, stage 5: the log is a button on every screen, its strip hidden: "above the log" is "on the screen") */ head: q('.ps-main > .ps-head') ? { text: q('.ps-main > .ps-head').textContent, hit: hit(q('.ps-main > .ps-head')), ...box(q('.ps-main > .ps-head')) } : null,
 		leave: { hit: hit(q('.b-leave')), ...box(q('.b-leave')) }, forget: { hit: hit(q('.b-remove-open')), ...box(q('.b-remove-open')) },
 		buys: all('.b-buy').map((e) => ({ hit: hit(e), good: e.classList.contains('ps-itembtn'), ...box(e) })),
 		takes: all('.b-take').map((e) => ({ hit: hit(e), ...box(e) })), boss: all('.b-takeboss').map((e) => ({ hit: hit(e), text: e.textContent, ...box(e) })),

@@ -1,7 +1,7 @@
 // pokespire_polish3_fight_test.mjs — Pokespire POLISH ROUND 3, stage 1 (Plans/POKESPIRE_POLISH3_PLAN.md; the owner, 2026-12-24:
 // "All 8, in this order"): the faults a survey of the fight found.
-//   * an enemy's played card is set beside its enemy, never over a Pokemon or a plate (it stood on that very enemy, so a Gym
-//     leader's three Pokemon could not be seen while they played)
+//   * an enemy's played card is a small card at the bottom right of that enemy's own sprite (the owner, 2026-12-24); it stood big
+//     over that very enemy, so a Gym leader's three Pokemon could not be seen while they played
 //   * six to a row, each plate keeps inside its own Pokemon's place (each was 10px wider and lay on its neighbour)
 //   * the site's gear button does not sit on the purse ("$63" read "$6")
 //   * the Gym's great screen says VS (its V was two bars joined at the foot, which read "US")
@@ -61,14 +61,18 @@ try {
 			m = await t.page.evaluate(() => {
 				if (!document.querySelector('#stage.ps-foeturn') || !document.querySelector('.ps-foeplay')) return null;
 				const R = (sel) => [...document.querySelectorAll(sel)].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
-				return { cards: R('.ps-foeplay .pc-card'), sprites: R('.ps-unit .ps-uspr'), plates: R('.ps-unit .ps-plate'), placed: (window.__pokespire.foePlaced ? window.__pokespire.foePlaced().slice(-1)[0] : null) || null, inArena: !!document.querySelector('.ps-unit .ps-foeplay') };
+				const own = (e) => { const u = e.closest('.ps-unit'), sp = u && u.querySelector('.ps-uspr'), r = sp && sp.getBoundingClientRect(); return r ? [r.left, r.top, r.right, r.bottom] : null; };
+				return { cards: R('.ps-foeplay .pc-card'), owns: [...document.querySelectorAll('.ps-foeplay')].map(own), by: [...document.querySelectorAll('.ps-foeplay')].map((e) => e.dataset.by), units: [...document.querySelectorAll('.ps-foeplay')].map((e) => (e.closest('.ps-unit') || {}).dataset ? e.closest('.ps-unit').dataset.uid : null), sprites: R('.ps-unit .ps-uspr'), plates: R('.ps-unit .ps-plate'), vw: innerWidth, vh: innerHeight };
 			});
 		}
 		A(!!m, `[${name}] the enemies take their turn, and the card one has played is shown`);
 		if (m) {
-			A(!m.inArena && m.placed && m.placed.hides === 0, `[${name}] the card is lifted out of its Pokemon's place and set where there is room`, m.placed);
-			A(!m.cards.some((c) => m.sprites.some((s) => ov(c, s))), `[${name}] it covers no Pokemon (all six can be seen while an enemy plays)`, { cards: m.cards, sprites: m.sprites });
+			// (the owner, 2026-12-24: "it needs to be a small card in the bottom right of the opponent sprite")
+			A(m.cards.length >= 1 && m.units.every((u, k) => u && u === m.by[k]), `[${name}] the card an enemy played stands in that enemy's own place`, { by: m.by, units: m.units });
+			A(m.cards.every((c, k) => { const o = m.owns[k]; return o && c[2] - c[0] <= (o[2] - o[0]) * 0.5 && (c[0] + c[2]) / 2 > (o[0] + o[2]) / 2 && (c[1] + c[3]) / 2 > (o[1] + o[3]) / 2 && c[2] <= o[2] + 12 && c[3] <= o[3] + 12; }), `[${name}] it is a small card at the bottom right of that enemy's sprite`, { cards: m.cards, owns: m.owns });
+			A(!m.cards.some((c, k) => m.sprites.some((s) => ov(c, s) && JSON.stringify(s) !== JSON.stringify(m.owns[k]))), `[${name}] it covers no other Pokemon`);
 			A(!m.cards.some((c) => m.plates.some((s) => ov(c, s))), `[${name}] it covers no plate (every HP bar can be read)`);
+			A(m.cards.every((c) => c[0] >= 0 && c[1] >= 0 && c[2] <= m.vw && c[3] <= m.vh), `[${name}] and it is all on the screen`);
 		}
 		A(!t.errors.length, `[${name}] no page errors`, t.errors);
 		await t.close();

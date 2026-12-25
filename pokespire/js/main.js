@@ -613,6 +613,9 @@ function render(v, L) {
 	({ starter: starterScreen, map: mapScreen, combat: combatScreen, reward: rewardScreen, rest: restScreen, shop: shopScreen, event: eventScreen, grass: grassScreen, won: overScreen, lost: overScreen }[v.phase] || (() => {}))(main, v, L);
 	const log = h('div', 'ps-log', (v.log || []).slice(-3).map((s) => `<div>${esc(s)}</div>`).join(''));
 	stage.appendChild(log);
+	// (POLISH 3, STAGE 5: the owner, 2026-12-24, "Log button everywhere": as in a fight, the log is a button on every screen,
+	//  so a screen has its room; the strip stays in the page, hidden)
+	if (v.phase !== 'combat' && (v.log || []).length) stage.appendChild(btn('Log', 'grey b-log ps-logcorner', openLog, { title: 'What has happened in this run' }));
 	if (MODE === 'replay') stage.appendChild(replayBar());
 	banner();
 	if (pad) pad.refresh();
@@ -741,6 +744,17 @@ function hideZoom() { for (const z of stage.querySelectorAll('.ps-cardzoom')) z.
 // touch; each step is heard at the new volume. The volume is the site's sound kit's, kept on the device.
 const VOLS = [1, 0.75, 0.5, 0.25];
 const volWords = () => 'Volume: ' + Math.round(sfx.volume() * 100) + '%';
+/** What has happened in this run: the last lines of the log (the Log button, on every screen). */
+function openLog() { modal('What has happened', (box) => { const list = h('div', 'ps-loglist'); (V && V.log || []).slice(-14).forEach((s) => list.appendChild(h('div', '', esc(s)))); if (!(V && V.log || []).length) list.appendChild(h('div', 'muted', 'Nothing yet.')); box.appendChild(list); }); }
+/** POLISH 3, STAGE 5: the settings (sound, volume, graphics), and from a run the way back to the menu: one pop-up, opened by the
+ * title's Options plate or by the Options button of a key or pad. (They were three full-size plates on the title.) */
+function openOptions() {
+	if (topModal()) return;
+	modal('Options', (box) => {
+		soundButtons(box, 'blue');
+		if (R && MODE === 'normal') box.appendChild(btn('Main menu (the run is saved)', 'orange wide b-tomenu', () => { closeAll(); toMenu(); }));
+	});
+}
 function soundButtons(box, col) {
 	box.appendChild(btn('Sound: ' + (sfx.enabled() ? 'on' : 'off'), col + ' wide b-sfx', (e) => { sfx.setEnabled(!sfx.enabled()); e.currentTarget.textContent = 'Sound: ' + (sfx.enabled() ? 'on' : 'off'); }));
 	box.appendChild(btn(volWords(), col + ' wide b-vol', (e) => {
@@ -777,7 +791,7 @@ function menuScreen() {
 		}
 		const reps = SV.replays();
 		if (reps.length) list.appendChild(btn('Replays (' + reps.length + ')', 'grey wide b-replays', () => replaysModal()));
-		soundButtons(list, 'grey');
+		list.appendChild(btn('Options', 'grey wide b-options', () => openOptions(), { title: 'Sound, volume and graphics' }));
 	} else {
 		for (const id of CAMPAIGN_IDS) { const C = CAMPAIGNS[id]; const b = btn(`<b>${C.name}</b> <span class="ps-campsub">${esc(REGIONS[id].motto)}</span>`, 'wide ps-campbtn b-camp-' + id, () => newRun(id)); b.style.setProperty('--b', REGIONS[id].pal[1]); b.style.setProperty('--bd', REGIONS[id].pal[0]); list.appendChild(b); }
 		list.appendChild(btn('Back', 'grey wide b-back', () => { UI.menu = 'main'; render(null, null); }));
@@ -1549,7 +1563,7 @@ function combatScreen(main, v, L) {
 	queueMicrotask(() => {
 		if (!arena.isConnected) return;
 		ground(arena);   // (every Pokemon's feet on its platform, before the scene reads where each stands)
-		placeFoePlays(arena);   // (polish 3, stage 1: an enemy's played card stands where it hides no Pokemon)
+		placeFoePlays(arena);   // (polish 3, stage 1: an enemy's played card, small, at the bottom right of its sprite)
 		// (G3: this place's scene, at the hour this floor is fought, under this weather; a Gym's room in its type's colour)
 		const scene = () => {
 			SCENE.show(arena, { land: stop.land, seed: v.region.name + ':' + v.act + ':' + (v.floor || 0), tint: gymType ? TYPE_COL[gymType] : null, hour: hourOf(v.floor || 0), weather: (C.field && C.field.weather) || null, focus: feetRow(arena), units: standing(arena) });
@@ -1659,7 +1673,7 @@ function combatScreen(main, v, L) {
 	}
 	if (has(L, { t: 'fight', a: { t: 'flee' } })) bar.appendChild(btn('Escape', 'orange b-flee', () => act({ t: 'fight', a: { t: 'flee' } })));
 	// (P1: in a fight the log is a button, so the scene has the whole screen; the last lines are what it opens on)
-	bar.appendChild(btn('Log', 'grey b-log', () => modal('What has happened', (box) => { const list = h('div', 'ps-loglist'); (V.log || []).slice(-14).forEach((s) => list.appendChild(h('div', '', esc(s)))); if (!(V.log || []).length) list.appendChild(h('div', 'muted', 'Nothing yet.')); box.appendChild(list); }), { title: 'What has happened in this run' }));
+	bar.appendChild(btn('Log', 'grey b-log', openLog, { title: 'What has happened in this run' }));
 	bar.appendChild(btn('End turn', 'red big b-end', () => act({ t: 'fight', a: { t: 'end' } }), { disabled: !has(L, { t: 'fight', a: { t: 'end' } }) }));
 	main.appendChild(bar);
 }
@@ -1690,48 +1704,22 @@ function clearGear() {
 	const over = (hr.right - g.left) / k + 6, pad = parseFloat(getComputedStyle(hud).paddingRight) || 0;
 	hud.style.paddingRight = Math.ceil(pad + over) + 'px';
 }
-const FOEPLACED = [];   // (polish 3: where each was put: { id, scale, hides } (hides: Pokemon or plates it covers, 0 when it found room); the tests read it)
+const FOEPLACED = [];   // (polish 3: each card an enemy played, put small at its sprite's bottom right: { id, by, corner }; the tests read it)
 /**
- * POLISH 3, STAGE 1 (the owner's survey, 2026-12-24: an enemy's played card stood over that very enemy, so in a Gym fight its
- * three Pokemon could not be seen). Each card an enemy has just played is lifted out of its Pokemon's place onto the stage and
- * set where it covers no Pokemon, no plate and no intent, as near its enemy as it can be: open sky, or where the hand was (the
- * hand is away while the enemies take their turn). Full size first; a little smaller only when nothing else fits; where
- * nothing fits at all it stays where it was.
+ * POLISH 3, STAGE 1, as the owner wants it (2026-12-24: "Cards over the hand are also no good it needs to be a small card in the
+ * bottom right of the opponent sprite"). The card an enemy has just played is a SMALL card at the bottom right of that enemy's own
+ * sprite (it moves with it); what it says is a press away on the plate's "Played: ..." line. (It stood big over that very enemy,
+ * then for a while it was set wherever there was room, the hand too.) The card is put in the sprite's box here, after layout.
  */
 function placeFoePlays(arena) {
-	const stage = arena.closest('#stage'), pops = [...arena.querySelectorAll('.ps-unit .ps-foeplay')];
-	if (!stage || !pops.length) return;
-	const sr = stage.getBoundingClientRect(), k = sr.width / (stage.offsetWidth || sr.width) || 1;
-	const loc = (r) => ({ l: (r.left - sr.left) / k, t: (r.top - sr.top) / k, r: (r.right - sr.left) / k, b: (r.bottom - sr.top) / k });
-	const A = loc(arena.getBoundingClientRect()), hud = stage.querySelector('.ps-hud'), top = Math.max(A.t, hud ? loc(hud.getBoundingClientRect()).b + 6 : A.t);
-	const handAway = stage.classList.contains('ps-foeturn');
-	const sel = '.ps-unit .ps-uspr, .ps-unit .ps-plate, .ps-unit .ps-intent, .ps-cbar .btn' + (handAway ? '' : ', .ps-hand .pc-card');
-	const blocks = [...stage.querySelectorAll(sel)].filter((e) => e.offsetParent && !e.closest('.ps-foeplay')).map((e) => loc(e.getBoundingClientRect())).filter((b) => b.r > b.l && b.b > b.t);
-	const PAD = 14, hit = (a, b) => a.l < b.r + PAD && a.r > b.l - PAD && a.t < b.b + PAD && a.b > b.t - PAD;
-	const placed = [];
-	for (const pop of pops) {
-		const unit = pop.closest('.ps-unit'), spr = unit && unit.querySelector('.ps-uspr'), id = pop.dataset.card || '';
-		const home = loc((spr || unit).getBoundingClientRect()), hx = (home.l + home.r) / 2, hy = (home.t + home.b) / 2;
-		let best = null, scale = 1;
-		stage.appendChild(pop);   // (out of the Pokemon's place: measured and set on the stage itself)
-		for (const s of [1, 0.85, 0.72]) {
-			pop.style.setProperty('--fs', String(s));
-			const w = pop.offsetWidth, h = pop.offsetHeight;
-			// (inside the arena AND the window, clear of the edges by what it grows as it pops in: it starts at 108% of its size)
-			const V = loc({ left: 0, top: 0, right: innerWidth, bottom: innerHeight }), ex = Math.ceil(w * 0.05) + 4, ey = Math.ceil(h * 0.05) + 4;
-			const L0 = Math.max(A.l, V.l) + ex, R0 = Math.min(A.r, V.r) - ex, T0 = Math.max(top, V.t) + ey, B0 = Math.min(A.b, V.b) - ey;
-			for (let y = T0; y + h <= B0; y += 8) for (let x = L0; x + w <= R0; x += 8) {
-				const c = { l: x, t: y, r: x + w, b: y + h };
-				if (blocks.some((b) => hit(c, b)) || placed.some((b) => hit(c, b))) continue;
-				const d = Math.hypot(x + w / 2 - hx, y + h / 2 - hy);
-				if (!best || d < best.d) best = { ...c, d };
-			}
-			if (best) { scale = s; break; }
-		}
-		if (!best) { pop.style.removeProperty('--fs'); unit.appendChild(pop); FOEPLACED.push({ id, scale: 1, hides: 1 }); continue; }   // (no room anywhere: as before)
-		pop.classList.add('placed');
-		pop.style.left = Math.round((best.l + best.r) / 2) + 'px'; pop.style.top = Math.round(best.t) + 'px';   // (its middle: the animation keeps its translate of -50%)
-		placed.push(best); FOEPLACED.push({ id, scale, hides: 0 }); if (FOEPLACED.length > 30) FOEPLACED.shift();
+	for (const pop of arena.querySelectorAll('.ps-unit .ps-foeplay')) {
+		const mon = pop.closest('.ps-unit') && pop.closest('.ps-unit').querySelector('.ps-mon');
+		if (!mon) continue;
+		mon.appendChild(pop); pop.classList.add('corner');
+		// (against the sprite itself, not its box, which reaches lower: its bottom right corner)
+		const spr = mon.querySelector('.ps-uspr'), sr = stage.getBoundingClientRect(), k = sr.width / (stage.offsetWidth || sr.width) || 1;
+		if (spr) { const m = mon.getBoundingClientRect(), r = spr.getBoundingClientRect(); pop.style.bottom = Math.round((m.bottom - r.bottom) / k + 4) + 'px'; pop.style.right = Math.round((m.right - r.right) / k - 4) + 'px'; }
+		FOEPLACED.push({ id: pop.dataset.card || '', by: pop.dataset.by || '', corner: 1 }); if (FOEPLACED.length > 30) FOEPLACED.shift();
 	}
 }
 /** An enemy's card, whole, in a pop-up: what it intends to play, or what it played. */
@@ -1913,6 +1901,9 @@ addEventListener('pointerdown', () => { endEventScene(true); }, true);
 addEventListener('keydown', (e) => { if (!e.repeat) endEventScene(true); }, true);
 function eventScreen(main, v, L) {
 	const P = v.pending || {};
+	// (POLISH 3, STAGE 5: an event was mostly empty sky: your lead Pokemon stands on the road, facing what it has come upon)
+	const lead = (v.team || []).find((m) => m.hp > 0) || (v.team || [])[0];
+	if (lead) { const st = h('div', 'ps-evmon' + (STILL() ? ' still' : ''), `<div class="ps-shadow"></div>${img(lead.species, true, 'ps-evspr')}`); st.dataset.species = lead.species; st.setAttribute('aria-hidden', 'true'); main.appendChild(st); }
 	main.appendChild(h('div', 'ps-head', nodeIcon('event') + ' ' + esc(P.text || '')));
 	const acts = h('div', 'ps-acts col');
 	(P.options || []).forEach((o, i) => { const b = btn(choiceIcon(o) + '<span>' + esc(o.label) + '</span>', (o.do === 'leave' ? 'grey' : 'blue') + ' wide b-choose', () => act({ t: 'choose', i }), { disabled: !has(L, { t: 'choose', i }) }); b.dataset.i = String(i); b.dataset.do = o.do || ''; acts.appendChild(b); });   // (polish 2, stage 6: what it gives is drawn beside its words)
@@ -2110,13 +2101,7 @@ function makePad() {
 	}
 	function context() { if (!topModal() && V && V.phase === 'combat') { const b = stage.querySelector('.b-end'); if (b && !b.disabled) b.click(); } }
 	function secondary() { if (!topModal()) { const b = stage.querySelector('.b-bag'); if (b) b.click(); } }
-	function options() {
-		if (topModal()) return;
-		modal('Options', (box) => {
-			soundButtons(box, 'blue');
-			if (R && MODE === 'normal') box.appendChild(btn('Main menu (the run is saved)', 'orange wide b-tomenu', () => { closeAll(); toMenu(); }));
-		});
-	}
+	function options() { openOptions(); }
 	const lbl = (a) => (src === 'key' ? keyLabel(a) : buttonLabel(a, kind));
 	const showHints = () => {
 		hints.style.display = '';
