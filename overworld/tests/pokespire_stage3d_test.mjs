@@ -99,7 +99,7 @@ try {
 		const s0 = await sc(page), cv = await canvases(page), st = await page.evaluate(() => ({ w: document.getElementById('stage').clientWidth, h: document.getElementById('stage').clientHeight }));
 		A(up === true && s0.renderer === '3d' && s0.why === '', `[${name}] the fight's scene has gone over to the graphics chip`, { up, renderer: s0.renderer, why: s0.why });
 		A(cv.length === 1 && cv[0].r === '3d' && cv[0].gl && cv[0].px === 'pixelated' && cv[0].pe === 'none', `[${name}] there is one scene canvas in the arena and it is the chip's, shown crisp, taking no press`, cv);
-		A(cv[0].w === Math.round(st.w / 2) && cv[0].h === Math.round(st.h / 2) && cv[0].cw === st.w && cv[0].ch === st.h && cv[0].w * cv[0].h < 340000, `[${name}] it draws at the scene's own small size (${cv[0].w} by ${cv[0].h}: a quarter of the stage's pixels) and the page scales it up`, cv[0]);
+		A(cv[0].w === Math.round(st.w / 2) && cv[0].h === Math.round(st.h / 2) && cv[0].cw === st.w && cv[0].ch === st.h && cv[0].w * cv[0].h <= (1760 * 900) / 4,   /* (polish 4: the stage's long side is 1400 to 1760 now, the screen's shape) */ `[${name}] it draws at the scene's own small size (${cv[0].w} by ${cv[0].h}: a quarter of the stage's pixels) and the page scales it up`, cv[0]);
 		A(s0.planes === 8 && s0.calls > 0 && s0.calls <= 9, `[${name}] the scene is 8 planes, drawn in ${s0.calls} calls`, { planes: s0.planes, calls: s0.calls });
 
 		// ---- the same picture as the 2D canvas

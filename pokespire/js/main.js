@@ -81,7 +81,9 @@ let portrait = false;
 function resize() {
 	const vw = (window.visualViewport && window.visualViewport.width) || innerWidth, vh = (window.visualViewport && window.visualViewport.height) || innerHeight;
 	portrait = vh > vw * 1.1;
-	const W = portrait ? 760 : 1400, H = portrait ? 1400 : 900;
+	// (POLISH 4, PASS 3: the stage's long side stretches to the screen's shape, 1400 to 1760, so it fills the screen: a phone held up
+	//  showed a band of the page above it and a black one under it, a wide screen a strip at either side)
+	const W = portrait ? 760 : Math.max(1400, Math.min(1760, Math.round(900 * vw / vh))), H = portrait ? Math.max(1400, Math.min(1760, Math.round(760 * vh / vw))) : 900;
 	const s = Math.min(vw / W, vh / H);
 	stage.style.width = W + 'px'; stage.style.height = H + 'px';
 	stage.style.transform = `translate(${Math.max(0, (vw - W * s) / 2)}px, ${Math.max(0, (vh - H * s) / 2)}px) scale(${s})`;
@@ -2083,7 +2085,10 @@ function makePad() {
 		const list = stops();
 		if (!focus || !list.includes(focus)) { setFocus(home(list)); return; }
 		const a = center(focus);
-		let best = null, bd = Infinity;
+		// (polish 4: a stop in the direction pressed, within a cone around it, before one that is only a little that way and far to the
+		//  side: Up on a card of the fanned hand went to its neighbour, a few pixels higher, and Right came back, so the ring never left
+		//  the hand. Where nothing is in the cone, the nearest that way at all, as before.)
+		let best = null, bd = Infinity, wide = null, wd = Infinity;
 		for (const e of list) {
 			if (e === focus) continue;
 			const b = center(e), dx = b.x - a.x, dy = b.y - a.y;
@@ -2091,8 +2096,9 @@ function makePad() {
 			const side = dir === 'left' || dir === 'right' ? Math.abs(dy) : Math.abs(dx);
 			if (main <= 4) continue;
 			const d = main + side * 2;
-			if (d < bd) { bd = d; best = e; }
+			if (main >= side * 0.4) { if (d < bd) { bd = d; best = e; } } else if (d < wd) { wd = d; wide = e; }
 		}
+		best = best || wide;
 		if (best) { setFocus(best); sfx.hover(); }
 	}
 	const seen = () => ringOn && focus && focus.isConnected && stops().includes(focus);
