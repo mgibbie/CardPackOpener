@@ -2286,6 +2286,10 @@ const GAME_WIKIS = [
   { id: 'pokespire', name: 'Pokespire', file: 'pokespire.js', text: 'Every Pokémon, card, ability, key item, held item, region and event' },
   { id: 'geekchess', name: 'Geek Chess', file: 'geekchess.js', text: 'Every piece, badge, gambit, relic, boost, unit, boss and event of its four rulesets' },
   { id: 'bubblebop', name: 'Bubblebop', file: 'bubblebop.js', text: 'Every joker, poker hand, bubble, card, voucher, tag, blind, deck and mod, shown on the board' },
+  { id: 'deepvein', name: 'Deepvein', file: 'deepvein.js', text: 'Every rule, tile, level, charm and good, on walls the game would dig' },
+  { id: 'loaded', name: 'Loaded', file: 'loaded.js', text: 'Every combo, die, level and charm, with what each roll scores' },
+  { id: 'inkwell', name: 'Inkwell', file: 'inkwell.js', text: 'Every letter, word length, special tile, level and charm, with words scored' },
+  { id: 'marblefall', name: 'Marblefall', file: 'marblefall.js', text: 'Every peg, bin, level and charm, with real drops drawn on the board' },
 ];
 const gameWikiMods = new Map();
 function gameWiki(g) {

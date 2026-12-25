@@ -9,9 +9,9 @@
   <!-- the site's Balatro look (site/ui/balatro.css: tokens, the m6x11 font, .bal-* parts); the wiki's own style.css builds on it -->
   <link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/site/ui/balatro.css">
-  <link rel="stylesheet" href="style.css?v=20261225bb">
+  <link rel="stylesheet" href="style.css?v=20261225rg">
   <!-- the game wikis (designwiki/games/) -->
-  <link rel="stylesheet" href="games/games.css?v=20261225bb">
+  <link rel="stylesheet" href="games/games.css?v=20261225rg">
   <!-- authentic MTG mana symbols (Andrew Gioia's Mana font, OFL) — same one the card faces use -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mana-font@1.18.0/css/mana.min.css">
   <!-- the Card Gallery renders real in-game card faces via battlecards/cardart.js,
@@ -199,12 +199,41 @@
       <a href="#/bubblebop/blinds" class="sub">Blinds</a>
       <a href="#/bubblebop/decks" class="sub">Decks</a>
       <a href="#/bubblebop/mods" class="sub">Mods</a>
+      <div class="nav-group">Deepvein</div>
+      <a href="#/deepvein" class="sub">Overview</a>
+      <a href="#/deepvein/rules" class="sub">Rules</a>
+      <a href="#/deepvein/tiles" class="sub">In the rock</a>
+      <a href="#/deepvein/levels" class="sub">Levels</a>
+      <a href="#/deepvein/charms" class="sub">Charms</a>
+      <a href="#/deepvein/goods" class="sub">Supplies</a>
+      <div class="nav-group">Loaded</div>
+      <a href="#/loaded" class="sub">Overview</a>
+      <a href="#/loaded/rules" class="sub">Rules</a>
+      <a href="#/loaded/combos" class="sub">Combos</a>
+      <a href="#/loaded/dice" class="sub">Dice</a>
+      <a href="#/loaded/levels" class="sub">Levels</a>
+      <a href="#/loaded/charms" class="sub">Charms</a>
+      <div class="nav-group">Inkwell</div>
+      <a href="#/inkwell" class="sub">Overview</a>
+      <a href="#/inkwell/rules" class="sub">Rules</a>
+      <a href="#/inkwell/lengths" class="sub">Word lengths</a>
+      <a href="#/inkwell/letters" class="sub">Letters</a>
+      <a href="#/inkwell/tiles" class="sub">Special tiles</a>
+      <a href="#/inkwell/levels" class="sub">Levels</a>
+      <a href="#/inkwell/charms" class="sub">Charms</a>
+      <div class="nav-group">Marblefall</div>
+      <a href="#/marblefall" class="sub">Overview</a>
+      <a href="#/marblefall/rules" class="sub">Rules</a>
+      <a href="#/marblefall/pegs" class="sub">Pegs</a>
+      <a href="#/marblefall/bins" class="sub">Bins</a>
+      <a href="#/marblefall/levels" class="sub">Levels</a>
+      <a href="#/marblefall/charms" class="sub">Charms</a>
     </nav>
     <main id="content">Loading…</main>
   </div>
   <!-- bump ?v=… on a release to push fresh code+data to all clients (app.js
        reads this version and appends it to every sub-resource it loads) -->
-  <script src="app.js?v=20261225bb"></script>
+  <script src="app.js?v=20261225rg"></script>
   <!-- no mouse needed: arrows / WASD / d-pad move, Z / Enter / A picks, X / B backs out (site/focusnav.js) -->
   <script type="module">import { initFocusNav } from '/site/focusnav.js'; initFocusNav();</script>
   <!-- button-press sounds (site/ui/sfx.js; Micatro's sound setting, nothing before a tap or key, no music): every .bal-btn;
