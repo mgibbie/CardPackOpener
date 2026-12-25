@@ -1432,7 +1432,12 @@ function combatScreen(main, v, L) {
 	// (G6: as a trainer's fight OPENS, a card says who it is, against which of your Pokémon; it takes no tap and leaves by itself)
 	if (!was && fight.who && !STILL()) {
 		const mine0 = C.units.find((x) => x.side === 'you' && !x.fainted && !x.gone), card = vsHTML(v, fight.who, mine0 ? { name: mine0.name, sprite: spriteOf(mine0.species, false) } : null);
-		if (card) { arena.insertAdjacentHTML('beforeend', card); VS_SHOWN.push(nameInWho(fight.who)); if (VS_SHOWN.length > 20) VS_SHOWN.shift(); const el = arena.querySelector('.ps-vs'); setTimeout(() => { if (el) el.remove(); }, 1700); }
+		if (card) {
+			const t = document.createElement('template'); t.innerHTML = card.trim(); const el = t.content.firstChild; arena.appendChild(el);   // (this very card is taken away after: two first frames once left one behind)
+			VS_SHOWN.push(nameInWho(fight.who)); if (VS_SHOWN.length > 20) VS_SHOWN.shift();
+			arena.classList.add('vs-on');   // (polish 5: while it shows, the banner and the intents it would cover wait; they come with it gone)
+			setTimeout(() => { el.remove(); arena.classList.remove('vs-on'); }, 1700);
+		}
 	}
 	// which move did what: your play is the last card the log names; an enemy's is the intent it showed last frame
 	// (one enemy's own turn is being shown: only its card, on its own)
@@ -1567,6 +1572,7 @@ function combatScreen(main, v, L) {
 		if (!arena.isConnected) return;
 		ground(arena);   // (every Pokemon's feet on its platform, before the scene reads where each stands)
 		placeFoePlays(arena);   // (polish 3, stage 1: an enemy's played card, small, at the bottom right of its sprite)
+		placeVs(arena);   // (polish 5: the VS card in the band between the top bar and the plates)
 		// (G3: this place's scene, at the hour this floor is fought, under this weather; a Gym's room in its type's colour)
 		const scene = () => {
 			SCENE.show(arena, { land: stop.land, seed: v.region.name + ':' + v.act + ':' + (v.floor || 0), tint: gymType ? TYPE_COL[gymType] : null, hour: hourOf(v.floor || 0), weather: (C.field && C.field.weather) || null, focus: feetRow(arena), units: standing(arena) });
@@ -1714,6 +1720,19 @@ const FOEPLACED = [];   // (polish 3: each card an enemy played, put small at it
  * sprite (it moves with it); what it says is a press away on the plate's "Played: ..." line. (It stood big over that very enemy,
  * then for a while it was set wherever there was room, the hand too.) The card is put in the sprite's box here, after layout.
  */
+/** POLISH 5 (the owner, 2026-12-25: improve "all the minor weak spots": the VS card covered the banner and the intents): the VS card
+ * stands in the band between the top bar and the highest plate, as tall as that band allows (at most its own 132), so it covers no
+ * plate and no Pokemon; the banner and the intents in that band wait while it shows (arena.vs-on). Too narrow a band: as it was. */
+function placeVs(arena) {
+	const vs = arena.querySelector('.ps-vs'); if (!vs) return;
+	const sr = stage.getBoundingClientRect(), k = sr.width / (stage.offsetWidth || sr.width) || 1, ar = arena.getBoundingClientRect();
+	const hud = stage.querySelector(':scope > .ps-hud'), plates = [...arena.querySelectorAll('.ps-unit .ps-plate')].map((p) => p.getBoundingClientRect().top);
+	if (!hud || !plates.length) return;
+	const top = (hud.getBoundingClientRect().bottom - ar.top) / k + 6, bottom = (Math.min(...plates) - ar.top) / k - 8, band = bottom - top;
+	if (band < 90) return;
+	const hh = Math.min(132, band);
+	vs.style.top = Math.round(top + (band - hh) / 2) + 'px'; vs.style.height = Math.round(hh) + 'px'; vs.style.marginTop = '0'; vs.classList.add('placed');
+}
 function placeFoePlays(arena) {
 	for (const pop of arena.querySelectorAll('.ps-unit .ps-foeplay')) {
 		const mon = pop.closest('.ps-unit') && pop.closest('.ps-unit').querySelector('.ps-mon');

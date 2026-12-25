@@ -132,6 +132,19 @@ function mart(w, h, r, opt = {}) {
 	add(bx - 1, by + 20, 30, 3, 'rgba(30, 50, 80, .22)');
 	for (let i = 0; i < 3; i++) { add(bx, by + 14 - i * 5, 28, 6, i % 2 ? '#e0503c' : '#f06a50'); add(bx + 2, by + 15 - i * 5, 24, 1, 'rgba(255, 255, 255, .4)'); }
 	add(bx + 9, by - 2, 10, 2, '#b83a2c');
+	// (polish 5: a phone held up has a tall floor, and it stood empty under the goods: a sale table stacked with goods, a red sign on
+	//  a stand over it, and a potted plant by the wall)
+	if (h > w * 1.2) {
+		const tw2 = Math.min(84, R(w * 0.36)), sx = R(w * 0.18), sy = fl + R((h - fl) * 0.46);
+		add(sx - 2, sy + 22, tw2 + 4, 3, 'rgba(30, 50, 80, .22)');
+		add(sx, sy, tw2, 6, '#e8eef4'); add(sx, sy + 6, tw2, 2, '#9aaabc'); add(sx + 3, sy + 8, 3, 14, '#7a8aa0'); add(sx + tw2 - 6, sy + 8, 3, 14, '#7a8aa0');
+		for (let x = sx + 4; x < sx + tw2 - 8; x += 9) { const col = GOODS[(r() * GOODS.length) | 0], hh = 6 + ((r() * 5) | 0); add(x, sy - hh, 7, hh, col); add(x, sy - hh, 7, 2, 'rgba(255, 255, 255, .45)'); add(x + 1, sy - hh + 3, 5, 2, '#f8f8f8'); }
+		const gx = sx + R(tw2 / 2) - 1; add(gx, sy - 34, 2, 22, '#5a6a80'); add(gx - 13, sy - 46, 28, 13, '#d4443a');   /* (its own red: not a basket's) */ add(gx - 13, sy - 46, 28, 2, '#f8a090');
+		for (let i = 0; i < 4; i++) add(gx - 10 + i * 6, sy - 41, 4, 3, '#ffffff');
+		const pxp = w - R(w * 0.16), pyp = fl + R((h - fl) * 0.36);
+		add(pxp - 6, pyp + 10, 14, 12, '#c8703c'); add(pxp - 7, pyp + 9, 16, 3, '#e08a50');
+		for (const [dx, dy, ww, hh] of [[-6, -6, 6, 16], [2, -10, 6, 20], [-2, -14, 5, 14], [-10, 0, 6, 9], [6, -2, 6, 11]]) add(pxp + dx, pyp + dy, ww, hh, dx % 4 ? '#3f9a48' : '#57b85a');
+	}
 	const mw = Math.min(90, R(w * 0.26));
 	add(R(w / 2 - mw / 2), h - 12, mw, 9, '#3a8a5a'); add(R(w / 2 - mw / 2) + 2, h - 10, mw - 4, 5, '#57b87a');
 	return { rects: out, life, opaque: true, floor: fl, goods };
@@ -273,6 +286,11 @@ function eventPlace(id, w, h, r, opt) {
 	const at = out.length, bits = [];
 	PROP[key]((x, y, ww, hh, c) => add(px + (x - px) * NEAR, py + (y - py) * NEAR, ww * NEAR, hh * NEAR, c), bits, px, py, r);
 	for (const b of bits) life.push(nearBit(b, NEAR, px, py));
+	// (polish 5: the sky over an event was empty: clouds drift across it, and by day a few birds; by night stars)
+	const top = Math.max(0, opt.top | 0) + 30, sky = Math.max(40, g - top - 30);
+	for (let i = 0; i < (tall ? 3 : 4); i++) life.push({ kind: 'cloud', x0: R(r() * w), y: R(top + r() * sky * 0.7), s: (tall ? 3 : 4) + ((r() * 3) | 0), sp: 0.25 + r() * 0.35, w, night: opt.hour === 'night' });
+	if (opt.hour === 'night') for (let i = 0; i < 14; i++) life.push({ kind: 'blink', x: R(r() * w), y: R(top + r() * sky), w: 2, h: 2, col: '#fff6d8', ph: (r() * 20) | 0, per: 14 + ((r() * 10) | 0) });
+	else for (let i = 0; i < 3; i++) life.push({ kind: 'bird', x0: R(r() * w), y: R(top + sky * (0.25 + r() * 0.45)), sp: 1.2 + r() * 0.8, ph: (r() * 6) | 0, w, k: tall ? 2 : 3 });
 	return { rects: out, life, opaque: false, floor: g, prop: { id: key, x: px, y: py, rects: out.length - at, side } };
 }
 
@@ -336,6 +354,8 @@ export class PlaceLayer {
 			else if (b.kind === 'glow') { const k = (t % 8) < 4 ? 0 : 2; g.fillStyle = b.col; g.globalAlpha = 0.1; g.fillRect(b.x - b.r - k, b.y, (b.r + k) * 2, b.r); g.globalAlpha = 0.12; g.fillRect(b.x - R(b.r * 0.6), b.y, R(b.r * 1.2), R(b.r * 0.7) + k); g.globalAlpha = 1; }
 			else if (b.kind === 'steam') { const k = b.k || 1, f = (t + b.ph) % b.per, y = b.y - f * 2 * k, x = b.x + (f % 4 < 2 ? 0 : k); g.globalAlpha = Math.max(0, 0.7 - f / b.per * 0.7); g.fillStyle = '#ffffff'; g.fillRect(x, y, 3 * k, 2 * k); g.fillRect(x + k, y - 2 * k, 2 * k, 2 * k); g.globalAlpha = 1; }
 			else if (b.kind === 'sway') { const k = b.k || 1, dx = Math.round(Math.sin(b.ph + t * b.sp)) * k; g.fillStyle = b.col; g.fillRect(b.x + dx, b.y, 2 * k, b.h); }
+			else if (b.kind === 'cloud') { const s = b.s, x = R(((b.x0 + t * b.sp) % (b.w + 30 * s)) - 15 * s); g.fillStyle = b.night ? '#6a7894' : '#ffffff'; g.globalAlpha = b.night ? 0.55 : 0.92; g.fillRect(x, b.y + 2 * s, 14 * s, 3 * s); g.fillRect(x + 3 * s, b.y, 7 * s, 3 * s); g.fillRect(x + 2 * s, b.y + s, 11 * s, 3 * s); g.globalAlpha = b.night ? 0.3 : 0.5; g.fillStyle = b.night ? '#4a566e' : '#dfeaf2'; g.fillRect(x + s, b.y + 4 * s, 12 * s, s); g.globalAlpha = 1; }
+			else if (b.kind === 'bird') { const k = b.k || 2, x = R(((b.x0 + t * b.sp) % (b.w + 40)) - 20), up = (t + b.ph) % 6 < 3; g.fillStyle = '#2e3442'; g.fillRect(x, b.y, k, k); if (up) { g.fillRect(x - k, b.y - k, k, k); g.fillRect(x + k, b.y - k, k, k); g.fillRect(x - 2 * k, b.y - 2 * k, k, k); g.fillRect(x + 2 * k, b.y - 2 * k, k, k); } else { g.fillRect(x - k, b.y, k, k); g.fillRect(x + k, b.y, k, k); g.fillRect(x - 2 * k, b.y + k, k, k); g.fillRect(x + 2 * k, b.y + k, k, k); } }
 			else if (b.kind === 'spark') { const k = b.k || 1, f = (t + b.ph) % b.per, a = f === 1 ? 2 : 1; if (f < 3) { g.fillStyle = '#ffffff'; g.fillRect(b.x, b.y - a * k, k, (2 * a + 1) * k); g.fillRect(b.x - a * k, b.y, (2 * a + 1) * k, k); } }
 		}
 	}

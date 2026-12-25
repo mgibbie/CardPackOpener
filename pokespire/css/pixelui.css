@@ -1001,7 +1001,11 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 /* ---------------------------------------------------------------- POLISH 4, PASS 4
    (a trainer's VS card stood across the middle of the arena, over your Pokemon, as the fight opened: on a wide screen it is up in
    the sky over the plates; a phone's starters: their starting decks' cards are larger, as the screen is taller now) */
-#stage.landscape .ps-vs { top: 22%; }
+#stage.landscape .ps-vs:not(.placed) { top: 22%; }   /* (polish 5: placeVs sets it between the top bar and the plates) */
 #stage.portrait[data-phase="starter"] .ps-fcard .pc-card { --cw: 92px; }
 #stage.portrait[data-phase="starter"] .ps-fcard { margin-left: -52px; }
 #stage.portrait[data-phase="starter"] .ps-fan5 { padding-left: 52px; }
+
+/* ---------------------------------------------------------------- POLISH 5 (the owner, 2026-12-25: "Improve all the minor weak spots")
+   the VS card: while it shows, the banner and the intents in its band wait (main.js placeVs) */
+#stage .ps-arena.vs-on .ps-who, #stage .ps-arena.vs-on .ps-intent { visibility: hidden; }
