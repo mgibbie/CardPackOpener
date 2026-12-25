@@ -207,6 +207,8 @@ export function textHTML(card) {
 	const t = String(card.text || ''), m = card.up && card.mark ? String(card.mark) : '', at = m && Number.isInteger(card.markAt) ? card.markAt : -1;
 	return at >= 0 && t.slice(at, at + m.length) === m ? '<span>' + escH(t.slice(0, at)) + '<b class="pc-up">' + escH(m) + '</b>' + escH(t.slice(at + m.length)) + '</span>' : escH(t);   // (one span: the text box lays its children out side by side)
 }
+/** How much a card has to say, 0 to 2: its words are set smaller, so the longest still fit their box (a second row of labels takes room too). */
+export const wordyOf = (card) => { const n = String(card.text || '').length + (card.cat && card.cat !== 'Status' && card.target === 'allEnemies' ? 30 : 0); return n >= 135 ? 2 : n >= 95 ? 1 : 0; };
 export function cardHTML(card, opt = {}) {
 	const c = TYPE_ART[card.type] || TYPE_ART.Normal, [ico, kind] = KIND[card.kind] || KIND.skill;
 	const cost = opt.cost != null ? opt.cost : card.cost;
@@ -215,5 +217,5 @@ export function cardHTML(card, opt = {}) {
 		+ `<div class="pc-inner"><div class="pc-head"><span class="pc-cost${changed}">${cost == null ? '' : escH(cost)}</span><span class="pc-name">${escH(card.name)}</span></div>`
 		+ `<div class="pc-art">${artHTML(card)}<span class="pc-kind"><i>${ico}</i>${kind}</span></div>`
 		+ `<div class="pc-line"><span class="pc-type">${escH(card.trainer ? 'Trainer' : card.type || 'Normal')}</span>${card.cat && card.cat !== 'Status' ? `<span class="pc-cat">${escH(card.cat)}</span>` : ''}${card.target === 'allEnemies' ? '<span class="pc-cat">All foes</span>' : ''}${card.exhaust ? '<span class="pc-cat">Exhaust</span>' : ''}</div>`
-		+ `<div class="pc-text">${textHTML(card)}</div>${opt.foot ? `<div class="pc-foot">${opt.foot}</div>` : ''}</div><div class="pc-sheen"></div></div>`;
+		+ `<div class="pc-text${['', ' wordy', ' wordier'][wordyOf(card)]}">${textHTML(card)}</div>${opt.foot ? `<div class="pc-foot">${opt.foot}</div>` : ''}</div><div class="pc-sheen"></div></div>`;
 }

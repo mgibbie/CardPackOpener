@@ -89,7 +89,7 @@ export const LANES = [
 // Pokespire (/pokespire/, the owner's Pokemon deckbuilder roguelike: owner, 2026-12-12; the cards, the engine, the run, the campaigns and the page)
 // The Sprite Lab (/spritelab/, owner only: the Sprite Completion Project's test bench) and its verdicts on the server
 { name: 'spritelab', paths: /^(spritelab|tools\/sprites)\//, suites: /^spritelab_/, smoke: ['spritelab_page_test.mjs', 'spritelab_server_test.mjs', 'spritelab_pack_test.mjs'] },
-{ name: 'pokespire', paths: /^pokespire\/|^tools\/pokespire/, suites: /^pokespire_/, smoke: ['pokespire_combat_test.mjs', 'pokespire_run_test.mjs', 'pokespire_ui_test.mjs'] },
+{ name: 'pokespire', paths: /^pokespire\/|^tools\/pokespire/, suites: /^pokespire_|^designwiki_pokespire/, smoke: ['pokespire_combat_test.mjs', 'pokespire_run_test.mjs', 'pokespire_ui_test.mjs'] },
 	// Loaded (/loaded/, a solo run game: owner, 2026-12-09)
 	{ name: 'loaded', paths: /^loaded\/|^site\/solorun\./, suites: /^loaded_/, smoke: ['loaded_engine_test.mjs', 'loaded_ui_test.mjs'] },
 	// Stars earned on the account (server/starpay.mjs: owner, 2026-12-10): the payout service, the wallet's rules, the pages that ask it
