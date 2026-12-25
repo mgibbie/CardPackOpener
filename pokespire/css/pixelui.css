@@ -875,3 +875,35 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 .ps-zoomtip { padding: 6px 12px; font-size: 22px; line-height: 1.2; color: #f4efe2; background: #1a1e2a; box-shadow: 0 0 0 3px #10131b, inset 0 0 0 2px rgba(255, 255, 255, .14); }
 .ps-zoomtip b { color: #ffd23f; font-weight: normal; }
 @keyframes p3-zoom { 0% { opacity: 0; scale: .8; } 100% { opacity: 1; scale: 1; } }
+
+/* ---------------------------------------------------------------- POLISH 3, STAGE 4: ENERGY AND WHOSE TURN
+   (the survey, 2026-12-24: energy was three small coins inside each plate) the energy of the Pokemon whose hand is open, large,
+   by the hand: what it has of the most it had this round; that Pokemon stands lit. */
+#stage[data-phase="combat"] .ps-bigenergy { display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+#stage[data-phase="combat"] .ps-bigenergy.placed { position: absolute; z-index: 4; }
+#stage[data-phase="combat"] .ps-beorb { display: flex; align-items: baseline; justify-content: center; width: 92px; height: 92px; padding-top: 18px; color: #10131b; background: #ffd23f;
+	clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); box-shadow: inset 0 0 0 6px #b07a10, inset 0 10px 0 6px #fff2a8; }
+#stage[data-phase="combat"] .ps-beorb b { font-size: 50px; line-height: 1; font-weight: normal; }
+#stage[data-phase="combat"] .ps-beorb i { font-size: 24px; font-style: normal; color: #5a3e08; }
+#stage[data-phase="combat"] .ps-bigenergy.empty .ps-beorb { background: #5a5f70; box-shadow: inset 0 0 0 6px #343846, inset 0 10px 0 6px #7a8092; }
+#stage[data-phase="combat"] .ps-bigenergy.empty .ps-beorb b, #stage[data-phase="combat"] .ps-bigenergy.empty .ps-beorb i { color: #c9d2e6; }
+#stage[data-phase="combat"] .ps-bename { padding: 1px 8px; font-size: 16px; line-height: 1.1; color: #f4efe2; background: #10131b; white-space: nowrap; }
+#stage[data-phase="combat"] .ps-bigenergy.spent .ps-beorb { animation: p3-spent .3s steps(3) both; }
+#stage[data-phase="combat"] .ps-bigenergy.gained .ps-beorb { animation: p3-gained .36s steps(4) both; }
+@keyframes p3-spent { 0% { translate: -4px 0; } 50% { translate: 4px 0; } 100% { translate: 0 0; } }
+@keyframes p3-gained { 0% { scale: 1.25; } 100% { scale: 1; } }
+#stage.portrait[data-phase="combat"] .ps-cbar .ps-piles { margin-right: 0; }
+#stage.portrait[data-phase="combat"] .ps-bigenergy { margin: 0 auto 0 16px; flex-direction: row; gap: 8px; }
+#stage.portrait[data-phase="combat"] .ps-beorb { width: 72px; height: 72px; padding-top: 13px; }
+#stage.portrait[data-phase="combat"] .ps-beorb b { font-size: 40px; }
+/* the Pokemon whose hand is open stands lit: its platform glows and a marker hops over its plate */
+#stage[data-phase="combat"] .ps-unit.side-you.sel:not(.fainted) .ps-platform { filter: brightness(1.4) saturate(1.25); box-shadow: 0 0 0 4px #ffd23f; }
+#stage[data-phase="combat"] .ps-unit.side-you.sel:not(.fainted) .ps-plate { position: relative; }
+#stage[data-phase="combat"] .ps-unit.side-you.sel:not(.fainted) .ps-plate::before { content: ''; position: absolute; left: 50%; top: -22px; width: 20px; height: 14px; margin-left: -10px; background: #ffd23f;
+	clip-path: polygon(0 0, 100% 0, 50% 100%); animation: p4-hop .6s steps(2, jump-none) infinite; }
+@media (prefers-reduced-motion: reduce) { #stage[data-phase="combat"] .ps-unit.side-you.sel .ps-plate::before, #stage[data-phase="combat"] .ps-bigenergy .ps-beorb { animation: none; } }
+/* (with the hand tabs up the fan stands 40px right, and the energy is a little smaller, between the tabs and the fan) */
+#stage[data-phase="combat"] .ps-hand.fan.tabbed { padding-left: 80px; }
+#stage.portrait[data-phase="combat"] .ps-hand.fan.tabbed { padding-left: 0; }
+#stage[data-phase="combat"] .ps-bigenergy.tabbed .ps-beorb { width: 80px; height: 80px; padding-top: 15px; }
+#stage[data-phase="combat"] .ps-bigenergy.tabbed .ps-beorb b { font-size: 44px; }

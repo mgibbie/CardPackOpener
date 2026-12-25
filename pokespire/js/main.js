@@ -1596,7 +1596,11 @@ function combatScreen(main, v, L) {
 		// (P2: the hand is a FAN. Each card knows where it sits in it (--o: 0 in the middle, negative to the left), and the
 		//  hand how much its cards must overlap to fit (--ov). With a FINGER the first tap on a card picks it (it lifts, so
 		//  it can be read) and a second tap on the same card plays it; a mouse points and clicks, a pad steps and confirms.)
-		const n = u.hand.length, cw = portrait ? 150 : 190, room = portrait ? 664 : 900;
+		// (polish 3, stage 4: with the hand tabs up on a wide screen, the fan stands a little right and a little narrower, so the
+		//  large energy fits between the tabs and it)
+		const tabbed = !portrait && mine.filter((x) => !x.fainted && !x.gone).length > 1 && MODE === 'normal' && !step;
+		const n = u.hand.length, cw = portrait ? 150 : 190, room = portrait ? 664 : tabbed ? 840 : 900;
+		if (tabbed) hand.classList.add('tabbed');
 		hand.classList.add('fan'); hand.dataset.n = n;
 		hand.style.setProperty('--hcw', cw + 'px');
 		// (the whole fan opens to about 7 degrees each way and drops 20px at its ends, however many cards it holds)
@@ -1643,6 +1647,16 @@ function combatScreen(main, v, L) {
 		if (u && pp) pileFlights(pp, u, shuffled);
 		prevPiles = u ? { key: pk, draw: u.draw, discard: u.discard, exhaust: u.exhaust || 0, ks: (u.hand || []).map((c) => String(c.k)) } : null;
 	}
+	// (POLISH 3, STAGE 4: the energy of the Pokemon whose hand is open, large, by the hand: what it has, of the most it had
+	//  this round. The small coins on each plate stay.)
+	if (u && !u.fainted && !u.gone && !step) {
+		const ek = key + ':' + C.round + ':' + u.uid; EMAX.set(ek, Math.max(EMAX.get(ek) || 0, u.energy | 0)); if (EMAX.size > 60) EMAX.delete(EMAX.keys().next().value);
+		const of = EMAX.get(ek), was = EWAS.get(u.uid), fx = was == null ? '' : u.energy < was ? ' spent' : u.energy > was ? ' gained' : ''; EWAS.set(u.uid, u.energy | 0);
+		const eb = h('div', 'ps-bigenergy' + fx + (u.energy ? '' : ' empty') + (stage.querySelector('.ps-hand.fan.tabbed') || main.querySelector('.ps-hand.fan.tabbed') ? ' tabbed' : ''), `<span class="ps-beorb"><b>${u.energy | 0}</b><i>/${of}</i></span><span class="ps-bename">${esc(u.name)}</span>`);
+		eb.setAttribute('role', 'img'); eb.setAttribute('aria-label', `${u.name}: ${u.energy | 0} of ${of} energy`); eb.dataset.energy = String(u.energy | 0); eb.dataset.of = String(of); eb.dataset.uid = u.uid;
+		bar.appendChild(eb);
+		queueMicrotask(() => placeEnergy(eb));
+	}
 	if (has(L, { t: 'fight', a: { t: 'flee' } })) bar.appendChild(btn('Escape', 'orange b-flee', () => act({ t: 'fight', a: { t: 'flee' } })));
 	// (P1: in a fight the log is a button, so the scene has the whole screen; the last lines are what it opens on)
 	bar.appendChild(btn('Log', 'grey b-log', () => modal('What has happened', (box) => { const list = h('div', 'ps-loglist'); (V.log || []).slice(-14).forEach((s) => list.appendChild(h('div', '', esc(s)))); if (!(V.log || []).length) list.appendChild(h('div', 'muted', 'Nothing yet.')); box.appendChild(list); }), { title: 'What has happened in this run' }));
@@ -1650,6 +1664,21 @@ function combatScreen(main, v, L) {
 	main.appendChild(bar);
 }
 const FOEPLAYS = [];   // (the cards enemies were SHOWN playing; the tests read it)
+const EMAX = new Map(), EWAS = new Map();   // (polish 3, stage 4: the most energy each Pokemon had this round; what it had last frame)
+/** POLISH 3, STAGE 4: on a wide screen the large energy stands at the left end of the fan, clear of the hand tabs (it overlaps the
+ * fan's first card's edge only where there is no room); on a phone it keeps its place in the bar under the fan. */
+function placeEnergy(eb) {
+	if (!eb.isConnected || stage.classList.contains('portrait')) return;
+	const sr = stage.getBoundingClientRect(), k = sr.width / (stage.offsetWidth || sr.width) || 1;
+	const first = stage.querySelector('.ps-hand.fan .ps-cardbtn .pc-card'), tabs = stage.querySelector('.ps-handtabs'), piles = stage.querySelector('.ps-cbar .ps-piles');
+	if (!first) return;
+	const fr = first.getBoundingClientRect(), w = eb.offsetWidth, hgt = eb.offsetHeight;
+	const minL = Math.max(tabs ? (tabs.getBoundingClientRect().right - sr.left) / k + 10 : 0, piles && !tabs ? (piles.getBoundingClientRect().right - sr.left) / k + 10 : 0, 8);
+	const left = Math.max(minL, (fr.left - sr.left) / k - w - 10), top = (fr.top - sr.top) / k + Math.max(0, (fr.height / k - hgt) * 0.35);
+	// (the numbers above are on the stage; it is laid out in its bar, which has a place of its own)
+	eb.classList.add('placed'); const pr = (eb.offsetParent || stage).getBoundingClientRect(), dx = (pr.left - sr.left) / k, dy = (pr.top - sr.top) / k;
+	eb.style.left = Math.round(left - dx) + 'px'; eb.style.top = Math.round(top - dy) + 'px';
+}
 /** POLISH 3, STAGE 1: the site's small gear button (the top bar's mini, fixed in the window's corner) covered the end of the
  * purse, so "$63" read "$6". The top bar is padded on its right by just what the gear covers, at whatever the stage's scale. */
 function clearGear() {
@@ -2147,7 +2176,7 @@ window.__pokespire = {
 	level: () => ({ open: LEVEL_OPEN, chosen: LEVEL, run: R ? R.level || 0 : null }), setLevel: (n) => { LEVEL = Math.max(0, Math.min(LEVEL_OPEN, n | 0)); if (!R) render(null, null); return LEVEL; }, askLevels: () => askLevels(),
 	// (a test's hook: as if the server had said so. It opens nothing on the account: the server refuses to pay a level it has not opened.)
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
-	foePlaced: () => FOEPLACED.slice(), zooms: () => ZOOMS.slice(), zoomShown: () => !!stage.querySelector('.ps-cardzoom'),
+	foePlaced: () => FOEPLACED.slice(), zooms: () => ZOOMS.slice(), energyShown: () => { const e = stage.querySelector('.ps-bigenergy'); return e ? { n: +e.dataset.energy, of: +e.dataset.of, uid: e.dataset.uid, fx: ['spent', 'gained'].find((c) => e.classList.contains(c)) || '' } : null; }, zoomShown: () => !!stage.querySelector('.ps-cardzoom'),
 	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO || !!EVSCENE, evScenes: () => EVSCENES.slice(), evScene: () => !!EVSCENE, evSceneMs: () => EVSCENE_MS, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
 	reveals: () => REVEALS.slice(), revealing: () => !!revealT, keyFx: () => KEYFX.slice(), keyCount: (id) => keyCount(V, { id, kind: 'key' }), revealMs: () => REVEAL_MS,   // (polish 2, stage 3)
