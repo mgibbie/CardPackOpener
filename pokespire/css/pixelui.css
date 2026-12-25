@@ -987,3 +987,13 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage[data-phase="combat"] .ps-arena.roomy .ps-mon, #stage[data-phase="combat"] .ps-arena.roomy .side-you .ps-mon { height: 250px; }
 #stage[data-phase="combat"] .ps-arena.roomy .ps-uspr { width: 240px; height: 240px; }
 #stage[data-phase="combat"] .ps-arena.roomy .ps-platform { width: 290px; height: 70px; margin-left: -145px; }
+
+/* ---------------------------------------------------------------- POLISH 4, PASS 2
+   (the end of a run: a badge not won is its own dark shape in its place, not an empty box; the map: nothing of it shows above the
+   top bar; the starters: a card of a starting deck, pointed at, stands up large enough to read) */
+#stage .ps-bslot.unearned .ps-badge-art, #stage .ps-bslot.unearned svg, #stage .ps-bslot.unearned img { filter: brightness(0) invert(1) opacity(.3); }   /* (a pale shape: it shows on the dark slot) */
+#stage[data-phase="map"] .ps-mapscroll { clip-path: inset(10px 0 0 0); }
+#stage[data-phase="starter"] .ps-fcard { cursor: zoom-in; }
+#stage[data-phase="starter"] .ps-fcard:hover { z-index: 30 !important; }
+#stage[data-phase="starter"] .ps-fcard:hover .pc-card { scale: 1.9; transform-origin: 50% 12%; transition: scale .1s steps(3); box-shadow: 0 0 0 3px #10131b, 0 0 0 5px #fff6c8; }   /* (it grows down into its panel, not off the top) */
+@media (hover: none) { #stage[data-phase="starter"] .ps-fcard:hover .pc-card { scale: 1; box-shadow: none; } }
