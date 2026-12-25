@@ -135,7 +135,7 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
  *  frozen or flinched gets a short beat. Any press goes straight to your turn. The run itself has already moved on. */
 let STEPS = null, STEP = null;
 const FOESTEPS = [];   // (the steps SHOWN: { by, id, played }; the tests read it)
-const STEP_MS = { played: 1300, idle: 600 };
+const STEP_MS = { played: 1100, idle: 450 };   // (polish 7: each enemy's step, was 1300 and 600: a Gym's three took about 4 s a turn)
 function showSteps(list, then) {
 	let i = 0;
 	const mine = rec;   // (the run these steps belong to: left for the menu or for another run, they stop. They used to go on, drew a fight over the menu and threw on the run that was gone.)
@@ -176,6 +176,9 @@ function endClosing() { if (CLOSING) { clearTimeout(CLOSING); CLOSING = null; } 
  *  next screen is wiped in. Any press skips the wait. The run itself has already moved on (V is the real view). */
 let OUTRO = null;
 const OUTRO_MS = [];   // (how long each wait was set for: polish 2, stage 4)
+// (POLISH 7, pacing, measured as a player plays: a won fight held the screen about 3 s before the reward, every fight of a run;
+//  the wait on a win is 1000 ms now, was 1250, and the beat after the last knock-out 450, was 650. Any press still skips it.)
+const OUTRO_WON = 1000;
 const OUTROS = [];   // (the last ones: 'won' | 'lost' | 'fled'; the tests read it)
 function showOutro(last) {
 	V = Run.viewRun(R);
@@ -188,8 +191,8 @@ function showOutro(last) {
 	OUTROS.push(how); if (OUTROS.length > 20) OUTROS.shift();
 	const ko = KOS[KOS.length - 1], beat = how === 'won' && ko && ko.last && performance.now() - ko.at < 200 && !STILL() ? KO_BEAT + ko.hold : 0;
 	if (beat) stage.classList.add('ko-beat');
-	OUTRO_MS.push((how === 'won' ? 1250 : 1500) + beat); if (OUTRO_MS.length > 20) OUTRO_MS.shift();
-	OUTRO = setTimeout(() => { OUTRO = null; stage.classList.remove('ko-beat'); closeThenDraw(); }, (how === 'won' ? 1250 : 1500) + beat);
+	OUTRO_MS.push((how === 'won' ? OUTRO_WON : 1500) + beat); if (OUTRO_MS.length > 20) OUTRO_MS.shift();
+	OUTRO = setTimeout(() => { OUTRO = null; stage.classList.remove('ko-beat'); closeThenDraw(); }, (how === 'won' ? OUTRO_WON : 1500) + beat);
 }
 /** The wait is over now (a press, or the next action): the real screen is drawn if the wait was on. */
 function endOutro(drawNow) { if (!OUTRO) return false; clearTimeout(OUTRO); OUTRO = null; stage.classList.remove('ps-outro'); if (drawNow) draw(); return true; }
@@ -1363,7 +1366,7 @@ const hitsOf = (c) => ((c.fx || []).find((f) => f.op === 'dmg') || {}).hits || 1
 const HEARD = [];   // (the last sounds asked for: [key, the kit's sound, pitch]; the tests read it)
 let frameSounds = new Set();
 // (polish 2, stage 4: KNOCK-OUTS LAND)
-const KO_HOLD = 110, KO_HOLD_LAST = 230, KO_BEAT = 650;   // (ms: the hold on the blow; on the last enemy's; the beat more before the reward)
+const KO_HOLD = 110, KO_HOLD_LAST = 230, KO_BEAT = 450;   // (ms: the hold on the blow; on the last enemy's; the beat more before the reward)
 const KOS = [], CRIES = [];   // (the last knock-outs and the last cries asked for; the tests read them)
 const cryOf = (sp) => (SPECIES[sp] ? '/overworld/data/sounds/cries/' + String(sp).toLowerCase() + '.ogg' : '');
 /** A Pokemon that faints is heard by its OWN cry (the overworld game's), lower and slower. Where it has none, or it will not
@@ -2203,7 +2206,7 @@ window.__pokespire = {
 	runStats: () => (RUNSTATS ? RUNSTATS.s : null), recMs: () => (rec ? rec.ms || 0 : 0), resume: () => resumeRun(),   // (polish 2, stage 7)
 	pileFx: () => PILEFX.slice(), pileMs: () => ({ ...PILE_MS }),   // (cards seen moving between the piles and the hand)
 	arrivals: () => ARRIVALS.slice(),   // (polish 2, stage 5)
-	kos: () => KOS.slice(), cries: () => CRIES.slice(), outroMs: () => OUTRO_MS.slice(), koTimes: () => ({ hold: KO_HOLD, last: KO_HOLD_LAST, beat: KO_BEAT }),   // (polish 2, stage 4)
+	kos: () => KOS.slice(), cries: () => CRIES.slice(), outroMs: () => OUTRO_MS.slice(), koTimes: () => ({ hold: KO_HOLD, last: KO_HOLD_LAST, beat: KO_BEAT, won: OUTRO_WON }),   // (polish 2, stage 4)
 	dollFx: () => DOLLFX.slice(),   // (polish 2, stage 2)
 	explained: () => EXPLAINED.slice(), explain: (uid) => explain(uid),   // (polish 2, stage 1)
 	engine: Run, record_: Rec, save: SV,

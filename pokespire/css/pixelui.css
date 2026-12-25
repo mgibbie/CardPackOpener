@@ -617,7 +617,7 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
    (owner, 2026-12-16) the enemy whose turn it is stands lit; the others wait dimmed; your hand is away. */
 #stage.ps-foeturn .ps-unit.side-foe:not(.acting):not(.fainted) .ps-mon { filter: brightness(.62); }
 #stage.ps-foeturn .ps-unit.acting .ps-plate { box-shadow: 0 0 0 3px #10131b, 0 0 0 6px #ffd23c; }
-#stage.ps-foeturn .ps-foeplay { animation-duration: 1.3s; }
+#stage.ps-foeturn .ps-foeplay { animation-duration: 1.1s; }   /* (polish 7: its step is 1100 ms) */
 #stage .ps-float.idle { color: #c9d2e6; font-size: 18px; }
 #stage .ps-foeturnnote { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 18px; color: #fff; background: #c8402c; box-shadow: 0 0 0 3px #10131b; font-size: 22px; line-height: 1.1; }
 #stage .ps-foeturnnote span { font-size: 15px; color: #ffe1d6; }
