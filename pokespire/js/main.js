@@ -1549,7 +1549,7 @@ function combatScreen(main, v, L) {
 	queueMicrotask(() => {
 		if (!arena.isConnected) return;
 		ground(arena);   // (every Pokemon's feet on its platform, before the scene reads where each stands)
-		placeFoePlays(arena);   // (polish 3, stage 1: an enemy's played card stands where it hides no Pokemon)
+		placeFoePlays(arena);   // (polish 3, stage 1: an enemy's played card, small, at the bottom right of its sprite)
 		// (G3: this place's scene, at the hour this floor is fought, under this weather; a Gym's room in its type's colour)
 		const scene = () => {
 			SCENE.show(arena, { land: stop.land, seed: v.region.name + ':' + v.act + ':' + (v.floor || 0), tint: gymType ? TYPE_COL[gymType] : null, hour: hourOf(v.floor || 0), weather: (C.field && C.field.weather) || null, focus: feetRow(arena), units: standing(arena) });
@@ -1690,48 +1690,22 @@ function clearGear() {
 	const over = (hr.right - g.left) / k + 6, pad = parseFloat(getComputedStyle(hud).paddingRight) || 0;
 	hud.style.paddingRight = Math.ceil(pad + over) + 'px';
 }
-const FOEPLACED = [];   // (polish 3: where each was put: { id, scale, hides } (hides: Pokemon or plates it covers, 0 when it found room); the tests read it)
+const FOEPLACED = [];   // (polish 3: each card an enemy played, put small at its sprite's bottom right: { id, by, corner }; the tests read it)
 /**
- * POLISH 3, STAGE 1 (the owner's survey, 2026-12-24: an enemy's played card stood over that very enemy, so in a Gym fight its
- * three Pokemon could not be seen). Each card an enemy has just played is lifted out of its Pokemon's place onto the stage and
- * set where it covers no Pokemon, no plate and no intent, as near its enemy as it can be: open sky, or where the hand was (the
- * hand is away while the enemies take their turn). Full size first; a little smaller only when nothing else fits; where
- * nothing fits at all it stays where it was.
+ * POLISH 3, STAGE 1, as the owner wants it (2026-12-24: "Cards over the hand are also no good it needs to be a small card in the
+ * bottom right of the opponent sprite"). The card an enemy has just played is a SMALL card at the bottom right of that enemy's own
+ * sprite (it moves with it); what it says is a press away on the plate's "Played: ..." line. (It stood big over that very enemy,
+ * then for a while it was set wherever there was room, the hand too.) The card is put in the sprite's box here, after layout.
  */
 function placeFoePlays(arena) {
-	const stage = arena.closest('#stage'), pops = [...arena.querySelectorAll('.ps-unit .ps-foeplay')];
-	if (!stage || !pops.length) return;
-	const sr = stage.getBoundingClientRect(), k = sr.width / (stage.offsetWidth || sr.width) || 1;
-	const loc = (r) => ({ l: (r.left - sr.left) / k, t: (r.top - sr.top) / k, r: (r.right - sr.left) / k, b: (r.bottom - sr.top) / k });
-	const A = loc(arena.getBoundingClientRect()), hud = stage.querySelector('.ps-hud'), top = Math.max(A.t, hud ? loc(hud.getBoundingClientRect()).b + 6 : A.t);
-	const handAway = stage.classList.contains('ps-foeturn');
-	const sel = '.ps-unit .ps-uspr, .ps-unit .ps-plate, .ps-unit .ps-intent, .ps-cbar .btn' + (handAway ? '' : ', .ps-hand .pc-card');
-	const blocks = [...stage.querySelectorAll(sel)].filter((e) => e.offsetParent && !e.closest('.ps-foeplay')).map((e) => loc(e.getBoundingClientRect())).filter((b) => b.r > b.l && b.b > b.t);
-	const PAD = 14, hit = (a, b) => a.l < b.r + PAD && a.r > b.l - PAD && a.t < b.b + PAD && a.b > b.t - PAD;
-	const placed = [];
-	for (const pop of pops) {
-		const unit = pop.closest('.ps-unit'), spr = unit && unit.querySelector('.ps-uspr'), id = pop.dataset.card || '';
-		const home = loc((spr || unit).getBoundingClientRect()), hx = (home.l + home.r) / 2, hy = (home.t + home.b) / 2;
-		let best = null, scale = 1;
-		stage.appendChild(pop);   // (out of the Pokemon's place: measured and set on the stage itself)
-		for (const s of [1, 0.85, 0.72]) {
-			pop.style.setProperty('--fs', String(s));
-			const w = pop.offsetWidth, h = pop.offsetHeight;
-			// (inside the arena AND the window, clear of the edges by what it grows as it pops in: it starts at 108% of its size)
-			const V = loc({ left: 0, top: 0, right: innerWidth, bottom: innerHeight }), ex = Math.ceil(w * 0.05) + 4, ey = Math.ceil(h * 0.05) + 4;
-			const L0 = Math.max(A.l, V.l) + ex, R0 = Math.min(A.r, V.r) - ex, T0 = Math.max(top, V.t) + ey, B0 = Math.min(A.b, V.b) - ey;
-			for (let y = T0; y + h <= B0; y += 8) for (let x = L0; x + w <= R0; x += 8) {
-				const c = { l: x, t: y, r: x + w, b: y + h };
-				if (blocks.some((b) => hit(c, b)) || placed.some((b) => hit(c, b))) continue;
-				const d = Math.hypot(x + w / 2 - hx, y + h / 2 - hy);
-				if (!best || d < best.d) best = { ...c, d };
-			}
-			if (best) { scale = s; break; }
-		}
-		if (!best) { pop.style.removeProperty('--fs'); unit.appendChild(pop); FOEPLACED.push({ id, scale: 1, hides: 1 }); continue; }   // (no room anywhere: as before)
-		pop.classList.add('placed');
-		pop.style.left = Math.round((best.l + best.r) / 2) + 'px'; pop.style.top = Math.round(best.t) + 'px';   // (its middle: the animation keeps its translate of -50%)
-		placed.push(best); FOEPLACED.push({ id, scale, hides: 0 }); if (FOEPLACED.length > 30) FOEPLACED.shift();
+	for (const pop of arena.querySelectorAll('.ps-unit .ps-foeplay')) {
+		const mon = pop.closest('.ps-unit') && pop.closest('.ps-unit').querySelector('.ps-mon');
+		if (!mon) continue;
+		mon.appendChild(pop); pop.classList.add('corner');
+		// (against the sprite itself, not its box, which reaches lower: its bottom right corner)
+		const spr = mon.querySelector('.ps-uspr'), sr = stage.getBoundingClientRect(), k = sr.width / (stage.offsetWidth || sr.width) || 1;
+		if (spr) { const m = mon.getBoundingClientRect(), r = spr.getBoundingClientRect(); pop.style.bottom = Math.round((m.bottom - r.bottom) / k + 4) + 'px'; pop.style.right = Math.round((m.right - r.right) / k - 4) + 'px'; }
+		FOEPLACED.push({ id: pop.dataset.card || '', by: pop.dataset.by || '', corner: 1 }); if (FOEPLACED.length > 30) FOEPLACED.shift();
 	}
 }
 /** An enemy's card, whole, in a pop-up: what it intends to play, or what it played. */

@@ -574,8 +574,14 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage .ps-foeplayname { padding: 2px 10px; font-size: 18px; line-height: 1.1; color: #fff; background: #c8402c; box-shadow: 0 0 0 3px #10131b; white-space: nowrap; }
 @keyframes foe-play { 0% { opacity: 0; scale: .6; } 8% { opacity: 1; scale: 1.08; } 14% { scale: 1; } 86% { opacity: 1; scale: 1; translate: -50% 0; } 100% { opacity: 0; scale: .9; translate: -50% -16px; } }
 #stage.portrait .ps-foeplay .pc-card { --cw: calc(140px * var(--fs, 1)); }
-/* polish 3, stage 1: lifted onto the stage beside its enemy (placeFoePlays), over everything but the bars */
-#stage .ps-foeplay.placed { z-index: 40; }
+/* polish 3, stage 1 (the owner, 2026-12-24: "it needs to be a small card in the bottom right of the opponent sprite"): the card an
+   enemy has just played is small, at the bottom right of its own sprite, and moves with it; no name over it (the plate's
+   "Played: ..." line says it, and opens it whole) */
+#stage .ps-mon .ps-foeplay.corner { left: auto; top: auto; right: -4px; bottom: 8px; translate: none; z-index: 6; gap: 0; transform-origin: 100% 100%; animation-name: p3-corner; }
+#stage .ps-mon .ps-foeplay.corner .ps-foeplayname { display: none; }
+#stage .ps-mon .ps-foeplay.corner .pc-card { --cw: 78px; box-shadow: 0 0 0 3px #10131b, 0 0 0 5px #e0503c, 0 5px 0 5px rgba(0, 0, 0, .4); }
+#stage.portrait .ps-mon .ps-foeplay.corner .pc-card { --cw: 52px; box-shadow: 0 0 0 2px #10131b, 0 0 0 4px #e0503c; }
+@keyframes p3-corner { 0% { opacity: 0; scale: .5; } 8% { opacity: 1; scale: 1.12; } 14% { scale: 1; } 86% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: .9; } }
 /* polish 3, stage 1: six to a row, each plate keeps inside its own Pokemon's place (it was 10px wider, and lay on its neighbour) */
 #stage[data-phase="combat"] .ps-arena.crowd .ps-plate { width: 186px; }
 .ps-foecard { display: flex; justify-content: center; padding: 12px 0 4px; }
