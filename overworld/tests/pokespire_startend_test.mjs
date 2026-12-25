@@ -85,7 +85,7 @@ try {
 		await draw(TEAM + `v.phase = 'lost'; v.act = 3; v.badges = 3;`);
 		const lost = await over(), lf = await fits();
 		A(lost.phase === 'lost' && lost.fainted && lost.mons.length === 3 && lost.mons.every((m) => m.w === 192 && /grayscale\(1\)/.test(m.filter)) && lost.bg[0] === '1' && /grayscale\(1\)/.test(lost.bg[1]) && lost.story === '', `[${name}] a run lost: the same line-up, grey, on a grey land`, { bg: lost.bg, mons: lost.mons.map((m) => m.filter) });
-		A(/^Reached map 4 of 8, the road to \S.+ · 3 badges$/.test(lost.far) && lost.slots.length === 8 && lost.slots.filter(([got]) => got).length === 3 && lost.slots.slice(0, 3).every(([got, art]) => got && art) && lost.slots.slice(3).every(([got, art]) => !got && !art), `[${name}] with how far it got: the map reached, and 3 badges won beside 5 empty places`, lost.far);
+		A(/^Reached map 4 of 8, the road to \S.+ · 3 badges$/.test(lost.far) && lost.slots.length === 8 && lost.slots.filter(([got]) => got).length === 3 && lost.slots.slice(0, 3).every(([got, art]) => got && art) && lost.slots.slice(3).every(([got, art]) => !got && art), `[${name}] with how far it got: the map reached, and 3 badges won beside 5 not won (polish 4: each a pale shape of itself)`, lost.far);
 		A(lf.inside && lf.apart, `[${name}] and it fits the screen`, lf.kids.map((k) => [k.cls, Math.round(k.t), Math.round(k.b)]));
 		await shot('3_lost');
 		await draw(`v.phase = 'lost'; v.act = (v.acts || 9) - 1; v.badges = 8; v.combat = null; v.fight = null;`);

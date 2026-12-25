@@ -823,7 +823,7 @@ function starterScreen(main, v, L) {
 		//  one of each card, the number of copies on it. The list of them under its name stays, for a reader and for small eyes.)
 		const stand = h('div', 'ps-stand', standHTML(s.species, s.types));
 		const fan = h('div', 'ps-fan5'), kinds = Object.entries(counts).slice(0, 5);
-		kinds.forEach(([id, n], k) => { const one = h('div', 'ps-fcard'); one.style.setProperty('--o', (k - (kinds.length - 1) / 2).toFixed(2)); one.style.zIndex = String(k + 1); one.appendChild(cardEl(id, {})); if (n > 1) one.appendChild(h('b', 'ps-fcount', '×' + n)); fan.appendChild(one); });
+		kinds.forEach(([id, n], k) => { const one = h('div', 'ps-fcard'); one.style.setProperty('--o', (k - (kinds.length - 1) / 2).toFixed(2)); one.style.zIndex = String(k + 1); one.appendChild(cardEl(id, {})); if (n > 1) one.appendChild(h('b', 'ps-fcount', '×' + n)); holdToZoom(one, id); one.title = (CARD.get(id) || {}).name || ''; fan.appendChild(one); });   // (polish 4, pass 2: held, or pointed at, it shows large)
 		stand.appendChild(fan);
 		col.appendChild(stand);
 		col.insertAdjacentHTML('beforeend', `<div class="ps-sname">${esc(s.name)}</div><div>${s.types.map(typeChip).join(' ')}</div>`);
@@ -1980,7 +1980,7 @@ function overScreen(main, v) {
 	main.appendChild(line);
 	// (the badges set in a row: the ones won, then a place for each one not won)
 	const gyms = (v.region && v.region.gyms) || [], got = Math.min(v.badges || 0, gyms.length);
-	if (gyms.length) main.appendChild(h('div', 'ps-badgerow', gyms.map((g, i) => `<span class="ps-bslot${i < got ? ' got' : ''}" title="${esc((v.region.towns[i] || '') + ' Gym')}">${i < got ? badgeHTML(v, i, g.type) : ''}</span>`).join('')));
+	if (gyms.length) main.appendChild(h('div', 'ps-badgerow', gyms.map((g, i) => `<span class="ps-bslot${i < got ? ' got' : ' unearned'}" title="${esc((v.region.towns[i] || '') + ' Gym' + (i < got ? '' : ': not won'))}">${badgeHTML(v, i, g.type)}</span>`).join('')));
 	const far = v.act + 1 >= (v.acts || 4) ? 'Reached the Pokémon League' : `Reached map ${v.act + 1} of ${(v.acts || 4) - 1}, the road to ${esc((v.region.towns || [])[v.act] || '')}`;
 	main.appendChild(h('div', 'ps-sub ps-far', won ? `${v.badges} badges · ${(v.team || []).map((m) => esc(m.name) + ' Lv ' + m.level).join(', ')}` : `${far} · ${v.badges} badges`));
 	if (rec && rec.acts) howItWent(main, v, rec);   // (polish 2, stage 7: how the run went)
