@@ -58,4 +58,44 @@ the stage and set where it covers no Pokemon, plate, intent or bar button, as ne
 where the hand was (the hand is away while the enemies take their turn). Full size first; 85% or 72% only when nothing else
 fits; where nothing fits at all it stays where it was (the test fails then). Six to a row the plates are 186px, inside
 their 196px places. The top bar is padded on its right by what the gear covers, measured at the stage's scale on every
-screen. The Gym's screen draws a V with a point (looks re-pinned: scene arena day, fire, night). Not judged by the owner.
+screen. The Gym's screen draws a V with a point (looks re-pinned: scene arena day, fire, night).
+
+**Stage 1, changed by the owner** (2026-12-24, after seeing the card set over the hand when the enemies' turn is not shown one
+by one: "Cards over the hand are also no good it needs to be a small card in the bottom right of the opponent sprite"): the
+card an enemy has just played is a SMALL card (78px, 52px on a phone) at the bottom right of that enemy's own sprite, aligned to
+the sprite and moving with it, with no name over it (the plate's "Played: ..." line says it and opens it whole). The search for
+room is gone. Test `pokespire_polish3_fight_test` (21).
+
+**Stage 2** (`pixelui.css`, `main.js` restScreen; test `pokespire_polish3_buttons_test`, 34): every choice (`.ps-acts .btn`) is
+the same pixel plate (hard dark frame, a drop, a light frame when pointed at or focused); a row of choices is one height; the
+Center's choices carry icons (heal, upgrade, forget, train, search: icons the game already had).
+
+**Stage 3** (`cardart.js` TYPE_ART.Normal, `main.js` holdToZoom / showZoom; test `pokespire_polish3_cards_test`, 16): Normal is
+warm peach and cream (still apart from Ground and Fighting); a finger held still on any card shows it large with what its words
+mean, until it lifts, and that lift plays and picks nothing. The 18 types were compared side by side: Rock is the next dullest,
+left as it is.
+
+**Stage 4** (`main.js` the bar's .ps-bigenergy / placeEnergy, `pixelui.css`; test `pokespire_polish3_energy_test`, 15): the
+energy of the Pokemon whose hand is open stands large by the hand, "what it has / the most it had this round", shaking when
+spent; with the hand tabs up the fan stands 40px right and at most 840px wide, so it fits between them; on a phone it is in the
+bar under the fan. That Pokemon's platform glows and a marker hops over its plate.
+
+**Stage 5** (`main.js` openOptions / openLog, eventScreen; test `pokespire_polish3_quiet_test`, 36): the title has one Options
+plate (the Options pop-up a key or pad already had); the log strip is hidden on every screen and a Log button in the corner opens
+it; an event has your lead Pokemon on the road, from behind, breathing. Not done: settings were not moved behind the site's own
+gear button (that button is the site's, shared by every game): the title's one Options plate is in its place.
+
+**Stage 6** (`pixelui.css`, `main.js` the key; test `pokespire_polish3_map_test`, 10): each kind of stop has its own clear
+colour, kept ahead of you (dimmed a little, not by half); the key's buttons carry it along their foot; on a phone the key is one
+row of icons. The survey's "grey" was wrong in its word: the stops were pale and alike (Wild Pokemon and events the same cream)
+and those ahead dimmed to half.
+
+**Stage 7** (`places.js` mart, `pixelui.css`; test `pokespire_polish3_mart_test`, 12): the till and the baskets stand at the
+front of the floor, seen whole; each row of goods stands on a shelf board; a card's price is the items' tag.
+
+**Stage 8** (`tools/pokespire-survey.mjs`): the survey as a tool. It plays a run and saves a screenshot of every screen on a
+desktop (1440x900), a Steam Deck (1280x800) and a phone (390x844): `node tools/pokespire-survey.mjs <dir>`. The last pass found
+one fault, now gone: the card an enemy played could cover the hand tabs and the piles when the enemies' turn was not shown one
+by one (a replay, a test's own steps); the owner's small corner card has no such case.
+
+None of the eight stages has been judged by the owner by eye yet: the screenshots from the survey are for that.
