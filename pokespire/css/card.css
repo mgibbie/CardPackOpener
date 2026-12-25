@@ -30,6 +30,8 @@
 .pc-type { background: var(--t1); color: #fff; border-radius: .4em; padding: .06em .5em; text-shadow: 0 .08em 0 rgba(0, 0, 0, .45); border: .08em solid var(--t0); }
 .pc-cat { background: rgba(60, 44, 20, .14); border-radius: .4em; padding: .06em .5em; color: #4a3a22; }
 .pc-text { flex: 1; padding: .2em .42em .3em; font-size: .86em; line-height: 1.1; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.pc-text.wordy { font-size: .74em; line-height: 1.05; }
+.pc-text.wordier { font-size: .62em; line-height: 1.05; }
 .pc-foot { font-size: .74em; padding: .16em .4em; text-align: center; background: rgba(60, 44, 20, .16); border-top: .08em solid rgba(60, 44, 20, .25); }
 /* the light: a band that sweeps across a card that is pointed at; a foil card (cost 3) shimmers all the time */
 .pc-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; mix-blend-mode: soft-light;

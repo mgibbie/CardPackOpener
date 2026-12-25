@@ -2280,21 +2280,42 @@ function searchRank(name, text, q) {
   if (n.includes(q) || (norm(q) && norm(n).includes(norm(q)))) return 2;
   return text && searchLc(text).includes(q) ? 3 : -1;
 }
+// ---- the game wikis (designwiki/games/<file>, built with games/kit.js): a game's pages are drawn from its own modules ----
+// A module exports view(W, parts) -> a promise of the function that draws the page, and search() -> what the search box finds.
+const GAME_WIKIS = [
+  { id: 'pokespire', name: 'Pokespire', file: 'pokespire.js', text: 'Every Pokémon, card, ability, key item, held item, region and event' },
+];
+const gameWikiMods = new Map();
+function gameWiki(g) {
+  if (!gameWikiMods.has(g.id)) gameWikiMods.set(g.id, import('./games/' + g.file + CB).catch(e => { gameWikiMods.delete(g.id); throw e; }));
+  return gameWikiMods.get(g.id);
+}
+const hashPath = () => location.hash.slice(1).split('?')[0];
+async function gameWikiRoute(g, parts) {
+  const at = hashPath(), kit = { h, content, mmPager, notFound, CB, DB, typeChip };
+  if (!gameWikiMods.has(g.id)) content.replaceChildren(h('h1', null, g.name), h('p', { class: 'muted' }, 'Loading…'));
+  let draw;
+  try { draw = await (await gameWiki(g)).view(kit, parts.map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } })); }
+  catch (e) { console.warn(e); if (hashPath() === at) content.replaceChildren(h('h1', null, g.name), h('p', { class: 'muted' }, 'This page could not be loaded. Reload to try again.')); return; }
+  if (hashPath() === at) draw();
+}
+
 let searchSeq = 0;
 async function globalSearchView() {
   const raw = new URLSearchParams(location.hash.split('?')[1] || '').get('q') || '';
   if (document.activeElement !== searchEl && searchEl.value !== raw) searchEl.value = raw;
   const q = searchLc(raw).trim();
   const seq = ++searchSeq;
-  if (!q) return content.replaceChildren(h('h1', null, 'Search'), h('p', { class: 'muted' }, 'Type in the search box above: Pokémon, moves, abilities, Micatro cards and every Micatro mod’s cards.'));
+  if (!q) return content.replaceChildren(h('h1', null, 'Search'), h('p', { class: 'muted' }, 'Type in the search box above: Pokémon, moves, abilities, Micatro cards, every Micatro mod’s cards, and everything in ' + GAME_WIKIS.map(g => g.name).join(', ') + '.'));
   content.replaceChildren(h('h1', null, 'Search'), h('p', { class: 'muted' }, 'Searching…'));
   const rank = (list, nameOf, textOf) => list.map(x => [searchRank(nameOf(x), textOf ? textOf(x) : '', q), x]).filter(r => r[0] >= 0).sort((a, b) => a[0] - b[0] || String(nameOf(a[1])).localeCompare(String(nameOf(b[1])))).map(r => r[1]);
   const pk = rank(Object.values(DB.pokemon || {}), p => p.name);
   const mv = rank(Object.values(DB.moves || {}), m => m.name);
   const ab = rank(Object.values(DB.abilities || {}), a => a.name);
-  const [van, mod] = await micatroSearchIndex();
+  const [[van, mod], ofGames] = await Promise.all([micatroSearchIndex(), Promise.all(GAME_WIKIS.map(g => gameWiki(g).then(m => m.search()).catch(() => [])))]);
   if (seq !== searchSeq || (location.hash.slice(1).split('?')[0].split('/').filter(Boolean))[0] !== 'search') return;
   const mcV = rank(van, x => x.name, x => x.text), mcM = rank(mod, x => x.name, x => x.text);
+  const games = ofGames.map(list => rank(list, x => x.name, x => x.text));
   const LIMIT = 60;
   const group = (title, id, list, row) => list.length ? h('section', { class: 'lp-tier search-group', 'data-group': id },
     h('div', { class: 'lp-tier-head' }, h('h2', null, title, ' ', h('span', { class: 'num' }, '(' + list.length + ')'))),
@@ -2307,8 +2328,9 @@ async function globalSearchView() {
     group('Abilities', 'abilities', ab, a => li('#/abilities/' + a.id, a.name)),
     group('Micatro', 'micatro', mcV, x => li(x.href, x.name, x.kind)),
     group('Micatro Mods', 'micatro-mods', mcM, x => li(x.href, x.name, x.kind, x.mod)),
+    ...games.map((list, i) => group(GAME_WIKIS[i].name, GAME_WIKIS[i].id, list, x => h('li', { class: 'gw-found' }, x.img ? h('img', { src: x.img, alt: '', loading: 'lazy' }) : null, h('a', { href: x.href }, x.name), h('span', { class: 'search-meta' }, ' · ' + x.kind)))),
   ].filter(Boolean);
-  const n = pk.length + mv.length + ab.length + mcV.length + mcM.length;
+  const n = pk.length + mv.length + ab.length + mcV.length + mcM.length + games.reduce((k, l) => k + l.length, 0);
   mcPut(h('div', { class: 'gallery-heading' }, h('div', null, h('h1', null, 'Search: “' + raw.trim() + '”'), h('p', { class: 'muted' }, 'Battlecards have their own search on the ', h('a', { href: '#/cards?q=' + encodeURIComponent(raw.trim()) }, 'Card Gallery'), '.')),
     h('div', { class: 'result-count' }, String(n), h('span', null, ' results'))),
     ...(groups.length ? groups : [h('p', { class: 'muted' }, 'Nothing matches.')]));
@@ -3879,6 +3901,10 @@ function home() {
       ' (Pokédex, moves, abilities, per-region encounters & trainers) and the ', h('a', { href: '#/cards' }, 'Battlecards side'),
       ' (the full card gallery, land pools, and every run mode from the Dungeon to the Lorequests).'),
     counts,
+    h('h2', null, 'Games'),
+    h('div', { class: 'gw-index' }, GAME_WIKIS.map(g => h('a', { class: 'gw-idx', href: '#/' + g.id },
+      h('span', { class: 'gw-idx-art' }, h('img', { class: 'gw-photo', src: '/site/og/' + g.id + '.jpg', alt: '' })),
+      h('span', { class: 'gw-idx-txt' }, h('b', null, g.name), h('span', { class: 'muted' }, g.text + '.'))))),
     h('p', null, h('a', { href: '/', 'data-sfx': 'select' }, '← Back to michaelgibalerio.com')));
   // the card count loads lazily — cards.json is heavy and the home page shouldn't wait on it
   loadCards().then(cards => { counts.append(' · ' + cards.filter(c => c.collectible !== false).length + ' collectible cards'); }).catch(() => {});
@@ -4865,11 +4891,15 @@ function route() {
   const parts = hash.split('/').filter(Boolean);
   // a link to this exact page wins; otherwise the section's top link lights up (#/cards/x -> Card Gallery)
   const navLinks = [...document.querySelectorAll('#sidebar a')];
-  const exact = navLinks.some(a => a.getAttribute('href') === '#' + hash);
-  navLinks.forEach(a =>
-    a.classList.toggle('active', a.getAttribute('href') === '#' + hash || (!exact && a.getAttribute('href') === '#/' + parts[0])));
+  const has = href => navLinks.some(a => a.getAttribute('href') === href);
+  // (#/pokespire/cards/surf -> Pokespire's Cards; #/cards/x -> Card Gallery)
+  const lit = has('#' + hash) ? '#' + hash : parts.length > 2 && has('#/' + parts[0] + '/' + parts[1]) ? '#/' + parts[0] + '/' + parts[1] : '#/' + parts[0];
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === lit));
+  document.title = 'Magepunk Wiki'; // (a game wiki's pages set their own)
   if (parts.length === 0) return home();
   const [section, id] = parts;
+  const game = GAME_WIKIS.find(g => g.id === section);
+  if (game) return gameWikiRoute(game, parts.slice(1));
   if (section === 'pokemon') return id ? pokemonDetail(id) : pokedexView();
   if (section === 'needs-typing') return needsTypingView();
   if (section === 'needs-data') return needsDataView();
