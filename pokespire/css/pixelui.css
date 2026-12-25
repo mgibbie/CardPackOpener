@@ -928,3 +928,36 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 @keyframes p3-breathe { 0% { translate: 0 0; } 100% { translate: 0 -4px; } }
 @media (prefers-reduced-motion: reduce) { #stage[data-phase="event"] .ps-evmon .ps-evspr { animation: none; } }
 #stage[data-phase="event"] .ps-evmon.still .ps-evspr { animation: none; }
+
+/* ---------------------------------------------------------------- POLISH 3, STAGE 6: THE MAP
+   (the survey, 2026-12-24: every stop was a pale square much like the next: Wild Pokemon and events the same cream, the
+   others pastel, and every stop ahead dimmed to half its colour.) Each kind of stop has its own clear colour, kept ahead of you (past stops are still faded); the
+   Gyms and the Champion keep the region's. On a phone the key is a row of icons (a press names the kind, as before). */
+#stage .btn.ps-node.t-fight { --b: #ecd9b8; --bd: #8a6e48; }
+#stage .btn.ps-node.t-elite, #stage .btn.ps-node.t-story { --b: #ff8f80; --bd: #a83a30; }
+#stage .btn.ps-node.t-rest { --b: #ffa8c0; --bd: #b04a68; }
+#stage .btn.ps-node.t-shop { --b: #8cc0ff; --bd: #2f5fa8; }
+#stage .btn.ps-node.t-event { --b: #cfa8ff; --bd: #6a42a8; }
+#stage .btn.ps-node.t-treasure { --b: #ffd65a; --bd: #a8801a; }
+#stage .btn.ps-node.t-grass { --b: #a8e070; --bd: #4a8a2a; }
+#stage .btn.ps-node:disabled:not(.here):not(.past) { opacity: .92; }
+#stage .btn.ps-node.can { --bd: var(--rg1); }
+#stage .ps-legend .ps-lg.b-kind-fight .ps-nicon, #stage .ps-legend .ps-lg .ps-nicon { filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)); }
+#stage .ps-legend .ps-lg.b-kind-fight { box-shadow: inset 0 -4px 0 #ecd9b8; } #stage .ps-legend .ps-lg.b-kind-elite, #stage .ps-legend .ps-lg.b-kind-story { box-shadow: inset 0 -4px 0 #ff8f80; }
+#stage .ps-legend .ps-lg.b-kind-rest { box-shadow: inset 0 -4px 0 #ffa8c0; } #stage .ps-legend .ps-lg.b-kind-shop { box-shadow: inset 0 -4px 0 #8cc0ff; } #stage .ps-legend .ps-lg.b-kind-event { box-shadow: inset 0 -4px 0 #cfa8ff; }
+#stage .ps-legend .ps-lg.b-kind-treasure { box-shadow: inset 0 -4px 0 #ffd65a; } #stage .ps-legend .ps-lg.b-kind-grass { box-shadow: inset 0 -4px 0 #a8e070; }
+#stage.portrait[data-phase="map"] .ps-legend .ps-lgname { display: none; }
+#stage.portrait[data-phase="map"] .ps-legend { grid-template-columns: repeat(8, minmax(0, 1fr)); }   /* (one row: the map gets the other) */
+#stage.portrait .ps-legend .ps-nicon { margin-right: 0; }
+#stage .ps-mapscroll .btn.ps-node.ahead { filter: saturate(.85) brightness(.92); }   /* (ahead: still dimmer than a stop you can go to, its kind's colour kept) */
+
+/* ---------------------------------------------------------------- POLISH 3, STAGE 7: THE POKE MART
+   (the survey, 2026-12-24: the goods hung in front of the shelves, a card's price was not tagged as the items' are, and the till
+   and the baskets showed as two plain blocks under the goods: they are at the front of the floor now, places.js) Each row of
+   goods stands on a shelf board; a card's price is the same tag as an item's. */
+#stage[data-phase="shop"] .ps-offer.ps-shop { position: relative; padding-bottom: 16px; }
+#stage[data-phase="shop"] .ps-offer.ps-shop::after { content: ''; position: absolute; left: -18px; right: -18px; bottom: 0; height: 12px; z-index: -1; background: #8a9ab0;
+	box-shadow: inset 0 2px 0 #e4ecf4, inset 0 -3px 0 #5a6a80, 0 6px 0 rgba(30, 50, 80, .3); }
+#stage .ps-shop .ps-ctag { position: relative; flex: none; display: inline-block; margin-left: auto; padding: 2px 5px 1px 13px; font-size: 1em; line-height: 1; color: #10131b; background: #fff6c8; clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%); }
+#stage .ps-shop .ps-ctag::before { content: ''; position: absolute; left: 6px; top: 50%; width: 3px; height: 3px; margin-top: -1px; background: #10131b; }
+#stage .ps-shop .ps-ctag .money { color: #10131b; }

@@ -1118,7 +1118,7 @@ function mapScreen(main, v, L) {
 		note.dataset.kind = kind; note.dataset.all = all.length; note.dataset.ahead = ahead;
 		note.hidden = false;
 	};
-	for (const [k, nm] of Object.entries(NODE).filter(([k0]) => rows.flat().some((nd) => nd.type === k0))) { const b = btn(`${nodeIcon(k)} ${nm}`, 'grey ps-lg b-kind-' + k, () => showKind(MAPKIND && MAPKIND.kind === k ? null : k), { title: 'Point out every ' + nm + ' on the map' }); b.dataset.kind = k; b.setAttribute('aria-pressed', 'false'); legend.appendChild(b); }
+	for (const [k, nm] of Object.entries(NODE).filter(([k0]) => rows.flat().some((nd) => nd.type === k0))) { const b = btn(`${nodeIcon(k)}<span class="ps-lgname"> ${nm}</span>`, 'grey ps-lg b-kind-' + k, () => showKind(MAPKIND && MAPKIND.kind === k ? null : k), { title: 'Point out every ' + nm + ' on the map' }); b.dataset.kind = k; b.setAttribute('aria-pressed', 'false'); legend.appendChild(b); }
 	main.appendChild(note);
 	main.appendChild(legend);
 	if (MAPKIND && MAPKIND.key === mkey) showKind(MAPKIND.kind); else MAPKIND = null;
