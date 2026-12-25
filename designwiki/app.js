@@ -2285,6 +2285,7 @@ function searchRank(name, text, q) {
 const GAME_WIKIS = [
   { id: 'pokespire', name: 'Pokespire', file: 'pokespire.js', text: 'Every Pokémon, card, ability, key item, held item, region and event' },
   { id: 'geekchess', name: 'Geek Chess', file: 'geekchess.js', text: 'Every piece, badge, gambit, relic, boost, unit, boss and event of its four rulesets' },
+  { id: 'bubblebop', name: 'Bubblebop', file: 'bubblebop.js', text: 'Every joker, poker hand, bubble, card, voucher, tag, blind, deck and mod, shown on the board' },
 ];
 const gameWikiMods = new Map();
 function gameWiki(g) {
