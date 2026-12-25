@@ -1814,7 +1814,8 @@ function pickCard(title, L, kind, done, shown = (id) => id, cls = 'b-forget') { 
 		(L || []).filter((a) => a.t === kind && a.m === m).forEach((a) => grid.appendChild(cardBtn(shown(V.team[m].deck[a.k]), () => { closeAll(); done(a); }, { cls })));
 		box.appendChild(grid);
 	});
-	if (ms.length === 1) deckOf(ms[0]); else choose(title, ms.map((m) => ({ label: esc(V.team[m].name), fn: () => deckOf(m) })));
+	// (polish 6: each Pokemon to choose from is shown, with how many cards it has; they were plain names)
+	if (ms.length === 1) deckOf(ms[0]); else choose(title, ms.map((m) => ({ label: `${img(V.team[m].species, false, 'ps-ispr')}<span>${esc(V.team[m].name)}</span><span class="ps-pickn">${(V.team[m].deck || []).length} cards</span>`, fn: () => deckOf(m), cls: 'blue ps-pickmon' })));
 }
 function restScreen(main, v, L) {
 	main.appendChild(h('div', 'ps-head', nodeIcon('rest') + ' Pokémon Center'));
@@ -2023,7 +2024,8 @@ function overScreen(main, v) {
 // ---- the bag (held items)
 function bagModal(v, L) {
 	modal('Bag', (box) => {
-		if (!(v.bag || []).length) box.appendChild(h('div', 'muted', 'The bag is empty.'));
+		// (polish 6: an empty Bag says what goes in it, beside its own icon; it was one small grey line)
+		if (!(v.bag || []).length) box.appendChild(h('div', 'ps-mrow ps-emptybag', `${uiIcon('bag')}<span>The Bag is empty. A held item you find or buy goes here, to give to one of your Pokémon.</span>`));
 		(v.bag || []).forEach((id, b) => {
 			const row = h('div', 'ps-mrow', `${itemIcon(id)} <b>${esc(itemName(id))}</b> <span class="muted">${esc(itemText(id))}</span>`);
 			v.team.forEach((m, mi) => { if (has(L, { t: 'equip', b, m: mi })) row.appendChild(btn('Give to ' + esc(m.name), 'green b-equip', () => { closeModal(); act({ t: 'equip', b, m: mi }); })); });

@@ -1009,3 +1009,15 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 /* ---------------------------------------------------------------- POLISH 5 (the owner, 2026-12-25: "Improve all the minor weak spots")
    the VS card: while it shows, the banner and the intents in its band wait (main.js placeVs) */
 #stage .ps-arena.vs-on .ps-who, #stage .ps-arena.vs-on .ps-intent { visibility: hidden; }
+
+/* ---------------------------------------------------------------- POLISH 6: THE POP-UPS
+   (they were small boxes of small words in the middle of a large screen) a pop-up is wider and its words larger on a wide screen;
+   a Pokemon to choose from shows itself and its deck's size; an empty Bag says what goes in it */
+#stage.landscape .ps-modal .modal-box { min-width: min(580px, 92%); }   /* (its words keep the box's own size: the rows below were smaller) */
+#stage .ps-modal .ps-wrow, #stage .ps-modal .ps-loglist > div, #stage .ps-modal .ps-mrow { font-size: 1em; line-height: 1.25; }
+#stage .ps-modal .btn.ps-pickmon { display: flex; align-items: center; gap: 12px; text-align: left; padding: 6px 14px; }
+#stage .ps-modal .btn.ps-pickmon .ps-ispr { width: 56px; height: 56px; image-rendering: pixelated; flex: none; }
+#stage .ps-modal .btn.ps-pickmon .ps-pickn { margin-left: auto; font-size: .8em; color: #dfe8ee; }
+#stage .ps-modal .ps-emptybag { display: flex; align-items: center; gap: 12px; white-space: normal; max-width: 640px; }
+#stage .ps-modal .modal-box { max-width: min(860px, 94%); }
+#stage .ps-modal .ps-emptybag .ps-nicon { width: 40px; height: 40px; flex: none; background-size: contain; }
