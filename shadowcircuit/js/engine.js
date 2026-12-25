@@ -350,7 +350,7 @@ export function fightRecipe(last) {
 }
 
 // ---------- a run ----------
-const TIER_ODDS = [[70, 25, 5, 0, 0], [50, 32, 15, 3, 0], [38, 32, 21, 8, 1], [28, 30, 25, 13, 4], [20, 27, 27, 18, 8], [15, 23, 28, 22, 12], [10, 20, 29, 25, 16], [8, 16, 28, 28, 20]];
+export const TIER_ODDS = [[70, 25, 5, 0, 0], [50, 32, 15, 3, 0], [38, 32, 21, 8, 1], [28, 30, 25, 13, 4], [20, 27, 27, 18, 8], [15, 23, 28, 22, 12], [10, 20, 29, 25, 16], [8, 16, 28, 28, 20]];
 const oddsFor = (level) => TIER_ODDS[setOf(level) - 1];
 export const capFor = (level) => Math.min(SLOTS, 2 + setOf(level));   // 3 places in set 1, one more each set, 10 in set 8
 const pickTier = (rnd, level) => { const w = oddsFor(level); let x = rnd() * 100; for (let t = 0; t < 5; t++) { x -= w[t]; if (x < 0) return t + 1; } return 1; };
