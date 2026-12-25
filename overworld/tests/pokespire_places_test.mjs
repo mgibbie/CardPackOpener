@@ -141,7 +141,7 @@ try {
 		const lie = await page.evaluate(() => [...document.querySelectorAll('.ps-offer .ps-cardbtn')].map((b) => ({ rot: getComputedStyle(b).rotate, shadow: /drop-shadow/.test(getComputedStyle(b).filter), w: b.querySelector('.pc-card').offsetWidth })));
 		const fightKey = await page.evaluate(() => { const v = window.__pokespire.view(); return v.region.name + ':' + v.act + ':3'; });
 		A(rw.phase === 'reward' && rw.place.kind === null && !rw.pc && rw.bg === '1' && rw.bd.key.includes('|' + fightKey + '|'), `[${name}] a reward is on the ground the fight was on (the same land, the same seed), at full strength`, { bg: rw.bg, key: rw.bd.key, fightKey });
-		A(lie.length === 3 && lie.every((c) => c.rot !== 'none' && c.rot !== '0deg' && c.shadow) && new Set(lie.map((c) => c.rot)).size === 3 && lie[0].w === (name === 'desktop' ? 176 : 150) && allOk(rw.els), `[${name}] its cards lie on it, each a little askew with a shadow under it, and every choice is on the screen`, lie);
+		A(lie.length === 3 && lie.every((c) => c.rot !== 'none' && c.rot !== '0deg' && c.shadow) && new Set(lie.map((c) => c.rot)).size === 3 && lie[0].w === (name === 'desktop' ? 214 : 150)   /* (polish 4: 214 on a wide screen, was 176) */ && allOk(rw.els), `[${name}] its cards lie on it, each a little askew with a shadow under it, and every choice is on the screen`, lie);
 		if (name === 'desktop') {
 			const c0 = rw.els[0][0];
 			await page.evaluate(() => { document.querySelector('.ps-offer .ps-cardbtn').disabled = false; });   // (a screen drawn as a view has no moves to make: its cards are off)

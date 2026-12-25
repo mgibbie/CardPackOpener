@@ -1419,6 +1419,7 @@ function combatScreen(main, v, L) {
 	const yours = h('div', 'ps-side yours');
 	// (S2: three against three is six in a row on a wide screen: each stands a little closer so that all six fit)
 	if (C.units.length >= 6 && !portrait) arena.classList.add('crowd');
+	else if (C.units.length <= 4 && !portrait) arena.classList.add('roomy');   // (polish 4: few to a side on a wide screen: larger, nearer, the sky was empty)
 	const mine = C.units.filter((u) => u.side === 'you');
 	if (!UI.sel || !mine.some((u) => u.uid === UI.sel && !u.fainted)) UI.sel = (mine.find((u) => !u.fainted && !u.gone) || mine[0] || {}).uid;
 	// (ANY ORDER: every Pokemon of yours can play at any time. Which can play something right now is counted, to be shown on its tab.)
@@ -1743,6 +1744,13 @@ function rewardScreen(main, v, L) {
 	// (after a Gym there are cards AND three key items: on a wide screen they stand side by side, or the cards are pushed off the top)
 	const cols = rw.boss && rw.boss.length && !rw.tookBoss ? h('div', 'ps-rewardcols') : null, left = cols ? h('div', 'ps-rewardcol') : main, rightCol = cols ? h('div', 'ps-rewardcol') : main;
 	if (cols) { main.appendChild(cols); if (rw.cards && rw.cards.length && !rw.took) cols.appendChild(left); cols.appendChild(rightCol); }
+	// (POLISH 4: the wild Pokemon that may be caught stands on the field, dazed from the fight, over the cards: the Catch button below
+	//  names it, and here it is. The sky above the cards was empty.)
+	if (!rw.took && (rw.catch || []).length && !cols) {
+		const wilds = h('div', 'ps-rwwilds' + (STILL() ? ' still' : '')); wilds.setAttribute('aria-hidden', 'true');
+		for (const w of rw.catch) { const one = h('div', 'ps-rwwild', `<div class="ps-shadow"></div>${img(w.species, false, 'ps-rwspr')}<i class="ps-daze"></i><i class="ps-daze d2"></i>`); one.dataset.species = w.species; wilds.appendChild(one); }
+		main.appendChild(wilds);
+	}
 	if (rw.cards && rw.cards.length && !rw.took) {
 		left.appendChild(h('div', 'ps-sub', rw.catch && rw.catch.length ? 'Take a card, or catch the wild Pokémon instead:' : 'Take a card:'));
 		const row = h('div', 'ps-offer');
