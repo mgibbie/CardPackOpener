@@ -83,7 +83,7 @@ export const LANES = [
 	// Shadow Circuit (/shadowcircuit/, a solo run game: owner, 2026-12-09)
 	{ name: 'shadowcircuit', paths: /^shadowcircuit\/|^site\/solorun\.|^server\/shadows\.mjs$|^poketactica\/js\/(engine\/|arenas\.js|figurine\.js|replay\.js)/, suites: /^shadowcircuit_/, smoke: ['shadowcircuit_engine_test.mjs', 'shadowcircuit_ui_test.mjs'] },
 	// Deepvein (/deepvein/, a solo run game: owner, 2026-12-09)
-	{ name: 'deepvein', paths: /^deepvein\/|^site\/solorun\./, suites: /^deepvein_/, smoke: ['deepvein_engine_test.mjs', 'deepvein_ui_test.mjs'] },
+	{ name: 'deepvein', paths: /^deepvein\/|^site\/solorun\./, suites: /^deepvein_|^designwiki_deepvein/, smoke: ['deepvein_engine_test.mjs', 'deepvein_ui_test.mjs'] },
 	// Bubblebop (/bubblebop/, a poker puzzle run on Micatro's engine and drawn on Micatro's table: owner, 2026-12-11)
 	{ name: 'bubblebop', paths: /^bubblebop\/|^site\/solorun\.|^micatro\/js\/engine\/|^micatro\/js\/ui\/|^micatro\/css\//, suites: /^bubblebop_|^designwiki_bubblebop/, smoke: ['bubblebop_engine_test.mjs', 'bubblebop_ui_test.mjs'] },
 // Pokespire (/pokespire/, the owner's Pokemon deckbuilder roguelike: owner, 2026-12-12; the cards, the engine, the run, the campaigns and the page)
@@ -91,13 +91,13 @@ export const LANES = [
 { name: 'spritelab', paths: /^(spritelab|tools\/sprites)\//, suites: /^spritelab_/, smoke: ['spritelab_page_test.mjs', 'spritelab_server_test.mjs', 'spritelab_pack_test.mjs'] },
 { name: 'pokespire', paths: /^pokespire\/|^tools\/pokespire/, suites: /^pokespire_|^designwiki_pokespire/, smoke: ['pokespire_combat_test.mjs', 'pokespire_run_test.mjs', 'pokespire_ui_test.mjs'] },
 	// Loaded (/loaded/, a solo run game: owner, 2026-12-09)
-	{ name: 'loaded', paths: /^loaded\/|^site\/solorun\./, suites: /^loaded_/, smoke: ['loaded_engine_test.mjs', 'loaded_ui_test.mjs'] },
+	{ name: 'loaded', paths: /^loaded\/|^site\/solorun\./, suites: /^loaded_|^designwiki_loaded/, smoke: ['loaded_engine_test.mjs', 'loaded_ui_test.mjs'] },
 	// Stars earned on the account (server/starpay.mjs: owner, 2026-12-10): the payout service, the wallet's rules, the pages that ask it
 	{ name: 'starpay', paths: /^server\/(starpay|stars)\.mjs$|^site\/(stars|solorun)\.js$|^marblefall\/js\/main\.js$/, suites: /^starpay_/, smoke: ['starpay_server_test.mjs'] },
 	// Inkwell (/inkwell/, a solo run game: owner, 2026-12-09)
-	{ name: 'inkwell', paths: /^inkwell\/|^site\/solorun\./, suites: /^inkwell_/, smoke: ['inkwell_engine_test.mjs', 'inkwell_ui_test.mjs'] },
+	{ name: 'inkwell', paths: /^inkwell\/|^site\/solorun\./, suites: /^inkwell_|^designwiki_inkwell/, smoke: ['inkwell_engine_test.mjs', 'inkwell_ui_test.mjs'] },
 	// Marblefall (/marblefall/, a solo run game: owner, 2026-12-09)
-	{ name: 'marblefall', paths: /^marblefall\//, suites: /^marblefall_/, smoke: ['marblefall_engine_test.mjs', 'marblefall_ui_test.mjs'] },
+	{ name: 'marblefall', paths: /^marblefall\//, suites: /^marblefall_|^designwiki_marblefall/, smoke: ['marblefall_engine_test.mjs', 'marblefall_ui_test.mjs'] },
 	// Pocket Enhanced (/pocketenhanced/, the 2-4 player Pokémon TCG Pocket battle simulator): its rules engine, card
 	// data and computer player, and the page in a browser
 	{ name: 'pocketenhanced', paths: /^pocketenhanced\//, suites: /^pocketenhanced_/, smoke: ['pocketenhanced_engine_test.mjs', 'pocketenhanced_ui_test.mjs'] },
