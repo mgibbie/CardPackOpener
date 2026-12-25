@@ -39,10 +39,10 @@
 //           { t: 'voucher', i }                  buy the shop's voucher i       { t: 'boss' }   reroll the boss (a voucher's)
 //           { t: 'take', i, cells? }             take card i of the open pack (a tarot: on `cells`)   { t: 'skip' }   leave the pack
 import { newRun, act as mAct, G, STATES, pokerInfo, calculate_context } from '../../micatro/js/engine/run.js';
-import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize, P_CENTERS, card_eval_status_text, E_MANAGER } from '../../micatro/js/engine/core.js';
+import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize, P_CENTERS, P_TAGS, P_BLINDS, card_eval_status_text, E_MANAGER } from '../../micatro/js/engine/core.js';
 import { registerMod, callHook } from '../../micatro/js/mods/registry.js';
 import * as BD from './board.js';
-import { describe, describeTag } from '../../micatro/js/engine/describe.js';
+import { describe, describeTag, describeBlind } from '../../micatro/js/engine/describe.js';
 import { describePage } from '../../micatro/js/engine/pages.js';
 import { JOKERS, liveAt } from './jokers.js';
 import { describeCenter } from '../../micatro/js/engine/describe.js';
@@ -1033,6 +1033,51 @@ function jokerOf(c) {
 	const mine = need ? bubbleWords(plain(lines)) : plain(lines);
 	const said = ownText(key, c.ability && c.ability.extra) || (c.config.center.mod ? glossary(mine).text : mine);
 	return { id: c.sort_id, key, set: isCard ? 'Card' : c.ability.set, ...(need ? { pick: need } : {}), ...(AREA.has(key) ? { area: true } : {}), ...(c.config.center.mod ? { mod: c.config.center.mod } : {}), ...(c.area === G.pack_cards && c.ability.consumeable && callHook('can_reserve', c).includes(true) ? { keep: true } : {}), ...(isCard ? { face: faceUp(c) } : {}), name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : said, rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.debuff ? { debuff: true } : {}) };
+}
+/** What a Boss Blind does on the board (the ones not here say Micatro's words, by the glossary). */
+const BLIND_TEXT = {
+	bl_hook: 'Takes 2 random ring bubbles after each chain; they are gone for the blind',
+	bl_psychic: 'The chain must have exactly 5 bubbles, or it scores nothing',
+	bl_manacle: '-1 chain length',
+	bl_eye: 'No poker hand may be played twice this blind: a second time it scores nothing',
+	bl_mouth: 'Only the first poker hand you play scores this blind',
+	bl_needle: 'You have only 1 hand',
+	bl_water: 'You start with 0 Bombs',
+	bl_ox: 'Playing your most played poker hand sets your money to $0',
+	bl_arm: 'Lowers the level of each poker hand you play by 1',
+	bl_tooth: 'Lose $1 for each bubble in the chain',
+	bl_flint: 'Base Chips and Mult are halved',
+	bl_wall: 'A very large score to beat',
+	bl_club: 'Every Club bubble is debuffed',
+	bl_goad: 'Every Spade bubble is debuffed',
+	bl_head: 'Every Heart bubble is debuffed',
+	bl_window: 'Every Diamond bubble is debuffed',
+	bl_plant: 'Every face bubble is debuffed',
+	bl_pillar: 'Bubbles you played earlier this Ante are debuffed',
+	bl_mark: 'Every face bubble is face down',
+	bl_wheel: '1 in 7 bubbles drops face down',
+	bl_fish: 'The bubbles that drop after a chain are face down',
+	bl_final_leaf: 'Every bubble is debuffed until you sell a Joker',
+	bl_final_acorn: 'Turns your Jokers face down and shuffles them',
+	bl_final_heart: 'Each hand, one random Joker does nothing',
+	bl_final_vessel: 'The largest score to beat of all',
+};
+/** What a card says before a run: the counts of a run it is not in ("Currently +0 Mult", "lvl.1") are left out. */
+const unplayed = (t) => String(t || '').replace(/\s*\((?:Currently|Will give)[^)]*\)/gi, '').replace(/\(lvl\.\d+\)\s*/gi, '').replace(/ \d+ remaining\b/i, '').replace(/ None$/, '').replace(/per Bombs left/i, 'per Bomb left').replace(/\s+/g, ' ').trim();
+/**
+ * Any card as the board says it, with no run needed (the design wiki reads every joker, tarot, voucher, pack, deck, tag
+ * and blind through this): { key, name, set, text, rarity, cost }, or null for a key that is nothing. It may begin a
+ * throwaway run to read them, as modCatalog does, so never call it with a run in play.
+ */
+export function describeCard(key) {
+	const c = P_CENTERS[key], blind = !c && P_BLINDS[key];
+	if (!c && !blind && !P_TAGS[key]) return null;
+	if (!R) newGame('catalog', RULES_REV, {});
+	if (blind) { const d = describeBlind(key); return { key, name: d.name, set: 'Blind', text: BLIND_TEXT[key] || glossary(plain(d.lines)).text, mult: d.mult, dollars: d.dollars, boss: d.boss, showdown: d.showdown, ante: d.min_ante || 1, colour: d.colour }; }
+	if (!c) { const t = tagOf(key); return { ...t, set: 'Tag', text: unplayed(t.text) }; }
+	const J = JOKERS[key], d = describeCenter(key) || {}, said = plain(d.lines), pick = (c.config && c.config.max_highlighted) || (key === 'c_aura' ? 1 : 0);
+	const text = key === 'j_misprint' ? '+0 to +23 Mult, a new number every hand' : (J && J.text) || ownText(key, c.config && c.config.extra) || glossary(pick ? bubbleWords(said) : said).text;
+	return { key, name: d.name || (J && J.name) || c.name || key, set: c.set, text: unplayed(text), rarity: c.rarity | 0, cost: c.cost | 0, ...(pick ? { pick } : {}) };
 }
 /** A card's own words on the board, if it has them (a string, or made from its numbers). */
 function ownText(key, ex) { const t = OWN_TEXT[key]; return typeof t === 'function' ? t(ex || {}) : t; }

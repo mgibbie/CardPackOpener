@@ -9,9 +9,9 @@
   <!-- the site's Balatro look (site/ui/balatro.css: tokens, the m6x11 font, .bal-* parts); the wiki's own style.css builds on it -->
   <link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/site/ui/balatro.css">
-  <link rel="stylesheet" href="style.css?v=20261225gc">
+  <link rel="stylesheet" href="style.css?v=20261225bb">
   <!-- the game wikis (designwiki/games/) -->
-  <link rel="stylesheet" href="games/games.css?v=20261225gc">
+  <link rel="stylesheet" href="games/games.css?v=20261225bb">
   <!-- authentic MTG mana symbols (Andrew Gioia's Mana font, OFL) — same one the card faces use -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mana-font@1.18.0/css/mana.min.css">
   <!-- the Card Gallery renders real in-game card faces via battlecards/cardart.js,
@@ -183,12 +183,28 @@
       <a href="#/geekchess/foes" class="sub">Bosses &amp; fights</a>
       <a href="#/geekchess/events" class="sub">Events</a>
       <a href="#/geekchess/ladders" class="sub">Difficulty</a>
+      <div class="nav-group">Bubblebop</div>
+      <a href="#/bubblebop" class="sub">Overview</a>
+      <a href="#/bubblebop/rules" class="sub">Rules</a>
+      <a href="#/bubblebop/hands" class="sub">Poker hands</a>
+      <a href="#/bubblebop/jokers" class="sub">Jokers</a>
+      <a href="#/bubblebop/bubbles" class="sub">Bubbles</a>
+      <a href="#/bubblebop/tarots" class="sub">Tarots</a>
+      <a href="#/bubblebop/planets" class="sub">Planets</a>
+      <a href="#/bubblebop/spectrals" class="sub">Spectrals</a>
+      <a href="#/bubblebop/vouchers" class="sub">Vouchers</a>
+      <a href="#/bubblebop/inventory" class="sub">Inventory</a>
+      <a href="#/bubblebop/packs" class="sub">Packs</a>
+      <a href="#/bubblebop/tags" class="sub">Tags</a>
+      <a href="#/bubblebop/blinds" class="sub">Blinds</a>
+      <a href="#/bubblebop/decks" class="sub">Decks</a>
+      <a href="#/bubblebop/mods" class="sub">Mods</a>
     </nav>
     <main id="content">Loading…</main>
   </div>
   <!-- bump ?v=… on a release to push fresh code+data to all clients (app.js
        reads this version and appends it to every sub-resource it loads) -->
-  <script src="app.js?v=20261225gc"></script>
+  <script src="app.js?v=20261225bb"></script>
   <!-- no mouse needed: arrows / WASD / d-pad move, Z / Enter / A picks, X / B backs out (site/focusnav.js) -->
   <script type="module">import { initFocusNav } from '/site/focusnav.js'; initFocusNav();</script>
   <!-- button-press sounds (site/ui/sfx.js; Micatro's sound setting, nothing before a tap or key, no music): every .bal-btn;

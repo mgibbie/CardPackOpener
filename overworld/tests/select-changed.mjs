@@ -85,7 +85,7 @@ export const LANES = [
 	// Deepvein (/deepvein/, a solo run game: owner, 2026-12-09)
 	{ name: 'deepvein', paths: /^deepvein\/|^site\/solorun\./, suites: /^deepvein_/, smoke: ['deepvein_engine_test.mjs', 'deepvein_ui_test.mjs'] },
 	// Bubblebop (/bubblebop/, a poker puzzle run on Micatro's engine and drawn on Micatro's table: owner, 2026-12-11)
-	{ name: 'bubblebop', paths: /^bubblebop\/|^site\/solorun\.|^micatro\/js\/engine\/|^micatro\/js\/ui\/|^micatro\/css\//, suites: /^bubblebop_/, smoke: ['bubblebop_engine_test.mjs', 'bubblebop_ui_test.mjs'] },
+	{ name: 'bubblebop', paths: /^bubblebop\/|^site\/solorun\.|^micatro\/js\/engine\/|^micatro\/js\/ui\/|^micatro\/css\//, suites: /^bubblebop_|^designwiki_bubblebop/, smoke: ['bubblebop_engine_test.mjs', 'bubblebop_ui_test.mjs'] },
 // Pokespire (/pokespire/, the owner's Pokemon deckbuilder roguelike: owner, 2026-12-12; the cards, the engine, the run, the campaigns and the page)
 // The Sprite Lab (/spritelab/, owner only: the Sprite Completion Project's test bench) and its verdicts on the server
 { name: 'spritelab', paths: /^(spritelab|tools\/sprites)\//, suites: /^spritelab_/, smoke: ['spritelab_page_test.mjs', 'spritelab_server_test.mjs', 'spritelab_pack_test.mjs'] },

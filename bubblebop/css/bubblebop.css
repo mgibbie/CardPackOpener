@@ -20,7 +20,7 @@ body.sr-full .sr-rp { position: fixed; left: 50%; bottom: max(8px, env(safe-area
 .bb-board.is-live { cursor: pointer; }
 .bb-board.is-row { grid-template-rows: var(--bh); }
 .bb-cell { position: relative; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-﻿/* ---- A BUBBLE (owner, 2026-12-12: "take this from a random web game demo to a triple A game"): a glossy sphere the colour
+/* ---- A BUBBLE (owner, 2026-12-12: "take this from a random web game demo to a triple A game"): a glossy sphere the colour
    of its suit, lit from the top left: a crisp highlight, a soft light through its bottom, a thin film of colour at its edge
    as a soap bubble has, and a soft shadow on the table under it. Each one floats a little, out of step with the others.
    An enhancement is its material (Gold, Steel, Glass, Stone, Wild) or a ring round it (Bonus, Mult, Lucky), named on a

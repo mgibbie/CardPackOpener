@@ -71,7 +71,7 @@ export async function gameWiki(o) {
 		await page.waitForSelector('#content > .gw', { timeout: 60000 });
 		const M = await page.evaluate(async (id) => {
 			const g = (await (await fetch('app.js')).text()).match(new RegExp("\\{ id: '" + id + "', name: (?:'([^']*)'|\"([^\"]*)\"), file: '([^']*)'")), m = window.__m = await import('./games/' + g[3]);
-			return { name: g[1] || g[2], pages: m.PAGES, found: m.search().map((x) => [x.name, x.kind, x.href, x.img, x.text]), tabs: [...document.querySelectorAll('.gw-tabs a')].map((a) => a.getAttribute('href')) };
+			return { name: g[1] || g[2], pages: m.PAGES, found: (await m.search()).map((x) => [x.name, x.kind, x.href, x.img, x.text]), tabs: [...document.querySelectorAll('.gw-tabs a')].map((a) => a.getAttribute('href')) };
 		}, o.id);
 		const sections = Object.keys(M.pages);
 
@@ -103,7 +103,7 @@ export async function gameWiki(o) {
 				for (let i = 0, last = -1; i < 60; i++) { const n = document.querySelectorAll('#content [data-id]').length; if (n === last) break; last = n; await new Promise((r) => setTimeout(r, 120)); }
 				window.__see();
 				const tiles = [...document.querySelectorAll('#content [data-id]')];
-				return { ids: tiles.map((t) => t.dataset.id), bare: tiles.filter((t) => !window.__pic(t)).map((t) => t.dataset.id), noimg: document.querySelectorAll('#content .gw-noimg').length, pics: document.querySelectorAll('#content img, #content canvas, #content svg, #content .pc-card').length, bad: window.__bad() };
+				return { ids: tiles.map((t) => t.dataset.id), bare: tiles.filter((t) => !window.__pic(t)).map((t) => t.dataset.id), noimg: document.querySelectorAll('#content .gw-noimg').length, pics: document.querySelectorAll('#content img, #content canvas, #content svg, #content .pc-card, #content [data-pic]').length, bad: window.__bad() };
 			}, v);
 			if (!r) { A(false, `${v} opens`); continue; }
 			const lost = M.pages[s] ? M.pages[s].filter((x) => !r.ids.includes(x)) : [];

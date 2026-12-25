@@ -13,7 +13,7 @@ export function prepare() { if (!ready) { bindModRegistry(Mods); ready = loadIma
 
 function faceOf(key) {
 	const c = CENTERS[key]; if (!c) return null;
-	return { center: key, set: c.set, facing: 'front', ...(c.mod ? { mod: c.mod } : {}), ...(c.atlas ? { atlas: c.atlas, pos: c.pos } : {}), ...(c.soul_pos ? { soul_pos: c.soul_pos } : {}), ...(c.soul_atlas ? { soul_atlas: c.soul_atlas } : {}) };
+	return { center: key, set: c.set, facing: 'front', ...(c.mod ? { mod: c.mod } : {}), ...(c.mod && c.atlas ? { atlas: c.atlas, pos: c.pos } : {}), ...(c.soul_pos ? { soul_pos: c.soul_pos } : {}), ...(c.soul_atlas ? { soul_atlas: c.soul_atlas } : {}) };
 }
 function draw(cv, d) {
 	const ctx = cv.getContext('2d');
