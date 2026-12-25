@@ -2284,6 +2284,7 @@ function searchRank(name, text, q) {
 // A module exports view(W, parts) -> a promise of the function that draws the page, and search() -> what the search box finds.
 const GAME_WIKIS = [
   { id: 'pokespire', name: 'Pokespire', file: 'pokespire.js', text: 'Every Pokémon, card, ability, key item, held item, region and event' },
+  { id: 'geekchess', name: 'Geek Chess', file: 'geekchess.js', text: 'Every piece, badge, gambit, relic, boost, unit, boss and event of its four rulesets' },
 ];
 const gameWikiMods = new Map();
 function gameWiki(g) {

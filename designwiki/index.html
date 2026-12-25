@@ -9,9 +9,9 @@
   <!-- the site's Balatro look (site/ui/balatro.css: tokens, the m6x11 font, .bal-* parts); the wiki's own style.css builds on it -->
   <link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/site/ui/balatro.css">
-  <link rel="stylesheet" href="style.css?v=20261225pks">
+  <link rel="stylesheet" href="style.css?v=20261225gc">
   <!-- the game wikis (designwiki/games/) -->
-  <link rel="stylesheet" href="games/games.css?v=20261225pks">
+  <link rel="stylesheet" href="games/games.css?v=20261225gc">
   <!-- authentic MTG mana symbols (Andrew Gioia's Mana font, OFL) — same one the card faces use -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mana-font@1.18.0/css/mana.min.css">
   <!-- the Card Gallery renders real in-game card faces via battlecards/cardart.js,
@@ -167,12 +167,28 @@
       <a href="#/pokespire/regions" class="sub">Regions</a>
       <a href="#/pokespire/events" class="sub">Events</a>
       <a href="#/pokespire/words" class="sub">Words</a>
+      <div class="nav-group">Geek Chess</div>
+      <a href="#/geekchess" class="sub">Overview</a>
+      <a href="#/geekchess/rulesets" class="sub">Rulesets</a>
+      <a href="#/geekchess/pieces" class="sub">Pieces</a>
+      <a href="#/geekchess/squares" class="sub">Squares</a>
+      <a href="#/geekchess/badges" class="sub">Badges &amp; coins</a>
+      <a href="#/geekchess/gambits" class="sub">Gambits</a>
+      <a href="#/geekchess/relics" class="sub">Relics</a>
+      <a href="#/geekchess/potions" class="sub">Consumables</a>
+      <a href="#/geekchess/boosts" class="sub">Boosts</a>
+      <a href="#/geekchess/units" class="sub">Units</a>
+      <a href="#/geekchess/dealings" class="sub">Deck gambits</a>
+      <a href="#/geekchess/upgrades" class="sub">Ruler upgrades</a>
+      <a href="#/geekchess/foes" class="sub">Bosses &amp; fights</a>
+      <a href="#/geekchess/events" class="sub">Events</a>
+      <a href="#/geekchess/ladders" class="sub">Difficulty</a>
     </nav>
     <main id="content">Loading…</main>
   </div>
   <!-- bump ?v=… on a release to push fresh code+data to all clients (app.js
        reads this version and appends it to every sub-resource it loads) -->
-  <script src="app.js?v=20261225pks"></script>
+  <script src="app.js?v=20261225gc"></script>
   <!-- no mouse needed: arrows / WASD / d-pad move, Z / Enter / A picks, X / B backs out (site/focusnav.js) -->
   <script type="module">import { initFocusNav } from '/site/focusnav.js'; initFocusNav();</script>
   <!-- button-press sounds (site/ui/sfx.js; Micatro's sound setting, nothing before a tap or key, no music): every .bal-btn;
