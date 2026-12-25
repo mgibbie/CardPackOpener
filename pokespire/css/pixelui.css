@@ -997,3 +997,11 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage[data-phase="starter"] .ps-fcard:hover { z-index: 30 !important; }
 #stage[data-phase="starter"] .ps-fcard:hover .pc-card { scale: 1.9; transform-origin: 50% 12%; transition: scale .1s steps(3); box-shadow: 0 0 0 3px #10131b, 0 0 0 5px #fff6c8; }   /* (it grows down into its panel, not off the top) */
 @media (hover: none) { #stage[data-phase="starter"] .ps-fcard:hover .pc-card { scale: 1; box-shadow: none; } }
+
+/* ---------------------------------------------------------------- POLISH 4, PASS 4
+   (a trainer's VS card stood across the middle of the arena, over your Pokemon, as the fight opened: on a wide screen it is up in
+   the sky over the plates; a phone's starters: their starting decks' cards are larger, as the screen is taller now) */
+#stage.landscape .ps-vs { top: 22%; }
+#stage.portrait[data-phase="starter"] .ps-fcard .pc-card { --cw: 92px; }
+#stage.portrait[data-phase="starter"] .ps-fcard { margin-left: -52px; }
+#stage.portrait[data-phase="starter"] .ps-fan5 { padding-left: 52px; }
