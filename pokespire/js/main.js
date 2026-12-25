@@ -573,7 +573,31 @@ for (const ev of ['focusin', 'focusout', 'pointerup', 'keyup']) addEventListener
 setInterval(syncTips, 200);   // (a card picked by a tap, a page drawn again under the pointer: the box keeps up)
 
 let toastT = null;
-function toast(s, ms = 2200) { let t = document.getElementById('ps-toast'); if (!t) { t = h('div', 'ps-toast'); t.id = 'ps-toast'; document.body.appendChild(t); } t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms); }
+/** POLISH 9: a note at the foot of the screen lay over the choices there (on the tall grass, over the Catch buttons). Where it covers
+ * a button or a card, it goes up under the top bar instead. */
+function clearOfButtons(t) {
+	t.style.top = ''; t.style.bottom = '';
+	const r = t.getBoundingClientRect(), hit = [...stage.querySelectorAll('.btn, .pc-card')].some((b) => { if (!b.offsetParent) return false; const q = b.getBoundingClientRect(); return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; });
+	if (!hit) return;
+	const hud = stage.querySelector(':scope > .ps-hud'), head = stage.querySelector('.ps-main > .ps-head'), y = Math.max(hud ? hud.getBoundingClientRect().bottom : 0, head ? head.getBoundingClientRect().bottom : 0) + 10;   // (under the top bar and the screen's heading)
+	t.style.top = Math.round(y) + 'px'; t.style.bottom = 'auto'; TOASTS_MOVED.push(t.textContent.slice(0, 30)); if (TOASTS_MOVED.length > 10) TOASTS_MOVED.shift();
+}
+/** POLISH 9: a treasure stop's chest (it was a screen of sky over one button): open, its lid thrown back, light rising out of it.
+ * Drawn here in squares, on a 32 by 26 grid. */
+const CHEST_SVG = (() => {
+	const R = (x, y, w, hh, c) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}"/>`;
+	const px = [
+		R(9, 0, 14, 2, '#fff6c8'), R(7, 2, 18, 2, '#ffe680'), R(11, 4, 10, 2, '#ffd23f'),   // (the light, rising)
+		R(4, 5, 24, 3, '#7a4420'), R(5, 6, 22, 1, '#a0602c'), R(4, 8, 24, 2, '#c89a30'), R(14, 7, 4, 3, '#ffe680'),   // (the lid, thrown back)
+		R(4, 11, 24, 3, '#5a3010'), R(6, 11, 20, 2, '#ffd23f'), R(9, 10, 14, 2, '#fff6c8'),   // (its open mouth, full of gold)
+		R(3, 14, 26, 10, '#8a4c22'), R(3, 14, 26, 2, '#c89a30'), R(3, 21, 26, 2, '#c89a30'), R(3, 14, 2, 10, '#c89a30'), R(27, 14, 2, 10, '#c89a30'),
+		R(14, 16, 4, 5, '#c89a30'), R(15, 17, 2, 2, '#3a2010'), R(5, 17, 8, 1, '#a0602c'), R(19, 17, 8, 1, '#a0602c'),
+		R(2, 24, 28, 2, 'rgba(0,0,0,.28)'),
+	].join('');
+	return `<svg viewBox="0 0 32 26" shape-rendering="crispEdges" aria-hidden="true">${px}</svg><i class="ps-chestspark s1"></i><i class="ps-chestspark s2"></i>`;
+})();
+const TOASTS_MOVED = [];   // (notes moved off the choices: the tests read it)
+function toast(s, ms = 2200) { let t = document.getElementById('ps-toast'); if (!t) { t = h('div', 'ps-toast'); t.id = 'ps-toast'; document.body.appendChild(t); } t.textContent = s; t.hidden = false; clearOfButtons(t); clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms); }
 
 // ------------------------------------------------------------------ rendering
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -1767,6 +1791,7 @@ const xpBar = (m) => (m && m.xpNeed > 0 ? `<div class="ps-xp" title="${m.xp} of 
 function rewardScreen(main, v, L) {
 	const rw = (v.pending && v.pending.reward) || {};
 	const here = v.pos && v.map && v.map[v.pos.r] ? v.map[v.pos.r].find((n) => n.c === v.pos.c) : null, chest = !!(here && here.type === 'treasure');
+	if (chest) main.appendChild(h('div', 'ps-chest' + (STILL() ? ' still' : ''), CHEST_SVG));   // (polish 9: the treasure itself, open on the ground)
 	main.appendChild(h('div', 'ps-head', chest || !rw.money ? `Treasure!${rw.money ? ` <span class="money">+$${rw.money}</span>` : ''}` : `You won! <span class="money">+$${rw.money}</span>${rw.xp && rw.xp.n > 0 ? ` <span class="ps-xpgain" title="Each Pokémon that fought gained it">+${rw.xp.n} XP</span>` : ''}`));   // (rules 31: and the XP the fight gave)
 	// (after a Gym there are cards AND three key items: on a wide screen they stand side by side, or the cards are pushed off the top)
 	const cols = rw.boss && rw.boss.length && !rw.tookBoss ? h('div', 'ps-rewardcols') : null, left = cols ? h('div', 'ps-rewardcol') : main, rightCol = cols ? h('div', 'ps-rewardcol') : main;
@@ -2202,7 +2227,7 @@ window.__pokespire = {
 	level: () => ({ open: LEVEL_OPEN, chosen: LEVEL, run: R ? R.level || 0 : null }), setLevel: (n) => { LEVEL = Math.max(0, Math.min(LEVEL_OPEN, n | 0)); if (!R) render(null, null); return LEVEL; }, askLevels: () => askLevels(),
 	// (a test's hook: as if the server had said so. It opens nothing on the account: the server refuses to pay a level it has not opened.)
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
-	foePlaced: () => FOEPLACED.slice(), zooms: () => ZOOMS.slice(), energyShown: () => { const e = stage.querySelector('.ps-bigenergy'); return e ? { n: +e.dataset.energy, of: +e.dataset.of, uid: e.dataset.uid, fx: ['spent', 'gained'].find((c) => e.classList.contains(c)) || '' } : null; }, zoomShown: () => !!stage.querySelector('.ps-cardzoom'),
+	foePlaced: () => FOEPLACED.slice(), zooms: () => ZOOMS.slice(), toastsMoved: () => TOASTS_MOVED.slice(), toast: (x) => toast(x), energyShown: () => { const e = stage.querySelector('.ps-bigenergy'); return e ? { n: +e.dataset.energy, of: +e.dataset.of, uid: e.dataset.uid, fx: ['spent', 'gained'].find((c) => e.classList.contains(c)) || '' } : null; }, zoomShown: () => !!stage.querySelector('.ps-cardzoom'),
 	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO || !!EVSCENE, evScenes: () => EVSCENES.slice(), evScene: () => !!EVSCENE, evSceneMs: () => EVSCENE_MS, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
 	reveals: () => REVEALS.slice(), revealing: () => !!revealT, keyFx: () => KEYFX.slice(), keyCount: (id) => keyCount(V, { id, kind: 'key' }), revealMs: () => REVEAL_MS,   // (polish 2, stage 3)
