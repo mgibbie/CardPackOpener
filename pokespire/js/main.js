@@ -1686,7 +1686,10 @@ function combatScreen(main, v, L) {
 	if (has(L, { t: 'fight', a: { t: 'flee' } })) bar.appendChild(btn('Escape', 'orange b-flee', () => act({ t: 'fight', a: { t: 'flee' } })));
 	// (P1: in a fight the log is a button, so the scene has the whole screen; the last lines are what it opens on)
 	bar.appendChild(btn('Log', 'grey b-log', openLog, { title: 'What has happened in this run' }));
-	bar.appendChild(btn('End turn', 'red big b-end', () => act({ t: 'fight', a: { t: 'end' } }), { disabled: !has(L, { t: 'fight', a: { t: 'end' } }) }));
+	// (POLISH 8: when no card of any of your Pokemon's hands can be played, End turn asks to be pressed: it pulses. Nothing in the
+	//  game said so: the player had to look along every hand to see there was nothing left to do.)
+	const endOk = has(L, { t: 'fight', a: { t: 'end' } }), nothingLeft = endOk && !step && !PEND && !(L || []).some((a) => a.t === 'fight' && a.a && a.a.t === 'play');
+	bar.appendChild(btn('End turn', 'red big b-end' + (nothingLeft ? ' nudge' : ''), () => act({ t: 'fight', a: { t: 'end' } }), { disabled: !endOk, title: nothingLeft ? 'Nothing left to play: end the turn' : '' }));
 	main.appendChild(bar);
 }
 const FOEPLAYS = [];   // (the cards enemies were SHOWN playing; the tests read it)

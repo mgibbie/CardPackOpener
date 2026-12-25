@@ -1021,3 +1021,8 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .ps-modal .ps-emptybag { display: flex; align-items: center; gap: 12px; white-space: normal; max-width: 640px; }
 #stage .ps-modal .modal-box { max-width: min(860px, 94%); }
 #stage .ps-modal .ps-emptybag .ps-nicon { width: 40px; height: 40px; flex: none; background-size: contain; }
+
+/* ---------------------------------------------------------------- POLISH 8: END TURN ASKS, WHEN NOTHING IS LEFT TO PLAY */
+#stage[data-phase="combat"] .btn.b-end.nudge { animation: p8-nudge 1.1s steps(2, jump-none) infinite; }
+@keyframes p8-nudge { 0% { box-shadow: 0 0 0 3px #10131b, 0 6px 0 3px rgba(0, 0, 0, .5); } 100% { box-shadow: 0 0 0 3px #fff6c8, 0 0 0 7px rgba(255, 246, 200, .35), 0 6px 0 3px rgba(0, 0, 0, .5); } }
+@media (prefers-reduced-motion: reduce) { #stage[data-phase="combat"] .btn.b-end.nudge { animation: none; box-shadow: 0 0 0 3px #fff6c8, 0 6px 0 3px rgba(0, 0, 0, .5); } }
