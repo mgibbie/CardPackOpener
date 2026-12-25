@@ -118,8 +118,9 @@ function mart(w, h, r, opt = {}) {
 			}
 		}
 	}
-	// the till, on a blue counter at the right of the floor
-	const tw = Math.min(96, R(w * 0.3)), tx = w - tw - R(w * 0.05), ty = fl + R((h - fl) * 0.22);
+	// the till, on a blue counter at the right of the floor (polish 3, stage 7: at the front of the floor, where it is seen whole: it
+	// stood behind the goods for sale, which hid its top and left a plain blue block)
+	const tw = Math.min(96, R(w * 0.3)), tx = w - tw - R(w * 0.05), ty = Math.max(fl + R((h - fl) * 0.22), h - 36);
 	add(tx - 2, ty + 30, tw + 4, 4, 'rgba(30, 50, 80, .25)');
 	add(tx, ty, tw, 30, '#3a78c8'); add(tx, ty, tw, 4, '#e8f0f8'); add(tx, ty + 4, tw, 2, '#2a5a9c'); add(tx + 4, ty + 10, tw - 8, 14, '#4a8ad8'); add(tx + 4, ty + 10, tw - 8, 1, '#6aa4e8');
 	const kx = tx + R(tw / 2) - 11, ky = ty - 16;
@@ -127,7 +128,7 @@ function mart(w, h, r, opt = {}) {
 	for (let i = 0; i < 4; i++) add(kx + 3 + i * 4, ky + 11, 3, 2, '#c8d0dc');
 	life.push({ kind: 'blink', x: kx + 4, y: ky + 2, w: 8, h: 2, col: '#6affa0', ph: 0, per: 12 });
 	// a stack of baskets at the left, and a mat by the door
-	const bx = R(w * 0.06), by = fl + R((h - fl) * 0.3);
+	const bx = R(w * 0.06), by = Math.max(fl + R((h - fl) * 0.3), h - 27);   // (polish 3, stage 7: at the front too, seen whole)
 	add(bx - 1, by + 20, 30, 3, 'rgba(30, 50, 80, .22)');
 	for (let i = 0; i < 3; i++) { add(bx, by + 14 - i * 5, 28, 6, i % 2 ? '#e0503c' : '#f06a50'); add(bx + 2, by + 15 - i * 5, 24, 1, 'rgba(255, 255, 255, .4)'); }
 	add(bx + 9, by - 2, 10, 2, '#b83a2c');
