@@ -200,3 +200,51 @@ dl.gw-words dd { background: var(--bal-panel-d); margin: 0; padding: 6px 10px 4p
 /* the search page's rows */
 .gw-found { display: flex; align-items: center; flex-wrap: wrap; column-gap: 4px; }
 .gw-found img { width: 28px; height: 28px; object-fit: contain; image-rendering: pixelated; }
+
+/* pictures drawn in code (Geek Chess: ./geekchess_art.js): scenes, pieces, boards of moves, whole boards */
+.gw-cv { display: block; max-width: 100%; height: auto; }
+.gw-pc { width: 92px; }
+.gw-uc { width: 96px; }
+.gw-scn, .gw-bd { width: 264px; }
+.gw-mv { width: 132px; }
+.gw-page-art > .gw-scn, .gw-page-art > .gw-bd { width: 430px; }
+.gw-page-art > .gw-mv { width: 300px; }
+.gw-page-art > .gw-pc { width: 190px; }
+.gw-page-art > .gw-uc { width: 170px; }
+.gw-idx-art > .gw-scn { width: auto; height: 108px; }
+.gw-idx-art > .gw-bd { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.gw-idx-art > .gw-mv { width: auto; height: 104px; }
+.gw-idx-art > .gw-pc { width: 76px; }
+.gw-idx-art > .gw-uc { width: 74px; }
+.gw-grid.scenes { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.gw-grid.moves { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
+.gw-tile.scn { align-items: stretch; padding: 6px 6px 12px; gap: 8px; text-align: left; }
+.gw-tile.scn > .gw-art, .gw-tile.scn > .gw-art > .gw-cv { width: 100%; }
+.gw-tile.scn > .gw-txt { padding: 0 8px; }
+.gw-tile.scn .gw-nm { font-size: 23px; }
+.gw-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 10px; }
+.gw-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.gw-legend i { width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35); }
+.gw-how { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; }
+.gw-how figure { margin: 0; }
+.gw-how figcaption { color: var(--bal-text-muted); font-size: 18px; margin-top: 6px; }
+.gw-how .gw-mv.big { width: 270px; }
+.gw-deck { margin: 0 0 12px; }
+.gw-deck .gw-uc { width: 74px; }
+.gw-deck .gw-row { gap: 8px; margin-top: 4px; }
+@media (max-width: 820px) {
+  .gw-page-art > .gw-scn, .gw-page-art > .gw-bd { width: 100%; }
+  .gw-page-art:has(> .gw-scn), .gw-page-art:has(> .gw-bd) { width: 100%; max-width: 480px; }
+}
+@media (max-width: 560px) {
+  .gw-grid.scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gw-grid.scenes.two, .gw-grid.moves { grid-template-columns: minmax(0, 1fr); }
+  .gw-tile.scn { padding: 4px 4px 10px; gap: 6px; }
+  .gw-tile.scn > .gw-txt { padding: 0 6px; }
+  .gw-tile.scn .gw-nm { font-size: 20px; }
+  .gw-tile.scn .gw-say { font-size: 17px; }
+  .gw-idx-art > .gw-mv, .gw-idx-art > .gw-scn { height: 84px; }
+  .gw-idx-art > .gw-pc, .gw-idx-art > .gw-uc { width: 52px; }
+  .gw-grid.mons .gw-uc { width: 84px; }
+  .gw-grid.mons .gw-pc { width: 80px; }
+}

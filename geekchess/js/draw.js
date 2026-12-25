@@ -26,6 +26,8 @@ const TILT = 0.86;   // a row's height over a column's width: the board seen fro
 // ---------------------------------------------------------------- the pieces, in a 100 x 120 box (x -50..50, y 0 up to -120)
 const BASE = [{ rect: [-34, -14, 68, 14, 6] }, { rect: [-26, -22, 52, 9, 4] }];
 const P = (pts) => ({ poly: pts });
+// (the horse's head the knight's compounds share, lower than the knight's own so that a crown fits on it)
+const HORSE = [...BASE, P([[-22, -22], [24, -22], [22, -42], [28, -58], [25, -74], [13, -87], [-11, -84], [-30, -65], [-28, -54], [-15, -54], [-7, -59], [-12, -44], [-22, -34]]), { eye: [-6, -73] }, { mane: [[19, -80], [25, -60]] }];
 const SHAPES = {
 	P: [...BASE, P([[-18, -22], [18, -22], [10, -58], [-10, -58]]), { rect: [-16, -64, 32, 7, 3], accent: 1 }, { circle: [0, -78, 15] }],
 	R: [...BASE, P([[-22, -22], [22, -22], [18, -78], [-18, -78]]), { rect: [-22, -84, 44, 7, 2], accent: 1 }, P([[-26, -84], [26, -84], [26, -104], [16, -104], [16, -96], [6, -96], [6, -104], [-6, -104], [-6, -96], [-16, -96], [-16, -104], [-26, -104]])],
@@ -36,6 +38,14 @@ const SHAPES = {
 	archer: [...BASE, P([[-20, -22], [20, -22], [14, -70], [0, -98], [-14, -70]]), { circle: [0, -78, 8], hole: 1 }, { bow: [[20, -96], [36, -60], [20, -26]] }],
 	camel: [...BASE, P([[-30, -22], [26, -22], [28, -40], [22, -58], [12, -62], [6, -52], [-2, -66], [-12, -60], [-18, -50], [-24, -60], [-28, -80], [-36, -86], [-42, -80], [-34, -70], [-30, -44]]), { eye: [-34, -80] }],
 	cannon: [{ circle: [-16, -14, 13] }, { circle: [18, -14, 13] }, P([[-34, -36], [24, -62], [30, -48], [-28, -22]]), { circle: [30, -55, 7], accent: 1 }],
+	squire: [...BASE, P([[-18, -22], [18, -22], [10, -58], [-10, -58]]), { rect: [-16, -64, 32, 7, 3], accent: 1 }, { ...P([[-2, -94], [4, -114], [26, -112], [18, -98], [8, -92]]), accent: 1 }, P([[-16, -64], [-18, -82], [-9, -96], [9, -96], [18, -82], [16, -64]]), { slit: [[-11, -80], [11, -80]] }],   // a pawn in a plumed helmet
+	mitre: [...BASE, P([[-18, -22], [18, -22], [12, -60], [-12, -60]]), { rect: [-20, -67, 40, 8, 3], accent: 1 }, P([[0, -100], [12, -119], [25, -94], [18, -67], [-18, -67], [-25, -94], [-12, -119]]), { rect: [-3.5, -95, 7, 24, 2], accent: 1 }, { rect: [-10, -88, 20, 6, 2], accent: 1 }],   // a bishop's hat
+	archbishop: [...HORSE, P([[3, -117], [18, -99], [15, -85], [-9, -85], [-12, -99]]), { slit: [[8, -106], [-1, -94]] }, { circle: [3, -118, 4.5], accent: 1 }],
+	chancellor: [...HORSE, P([[-17, -84], [25, -84], [25, -111], [16, -111], [16, -102], [8, -102], [8, -111], [0, -111], [0, -102], [-8, -102], [-8, -111], [-17, -111]]), { rect: [-15, -90, 38, 6, 2], accent: 1 }],
+	amazon: [...HORSE, P([[-20, -108], [-11, -84], [19, -84], [28, -108], [14, -97], [4, -113], [-6, -97]]), { circle: [-20, -110, 4.5], accent: 1 }, { circle: [4, -115, 4.5], accent: 1 }, { circle: [28, -110, 4.5], accent: 1 }],
+	buffalo: [...BASE, P([[-30, -22], [30, -22], [22, -62], [-22, -62]]), { ...P([[-14, -76], [-36, -82], [-45, -110], [-31, -97], [-12, -95]]), accent: 1 }, { ...P([[14, -76], [36, -82], [45, -110], [31, -97], [12, -95]]), accent: 1 }, P([[-19, -100], [19, -100], [22, -78], [14, -50], [-14, -50], [-22, -78]]), { eye: [-10, -80] }, { eye: [10, -80] }, { rect: [-14, -62, 28, 16, 7] }, { eye: [-6, -54] }, { eye: [6, -54] }],
+	vampire: [...BASE, P([[-26, -22], [26, -22], [32, -88], [14, -64], [-14, -64], [-32, -88]]), { ...P([[-7, -64], [7, -64], [0, -40]]), accent: 1 }, { circle: [0, -82, 16] }, { ...P([[-17, -80], [-16, -97], [0, -106], [16, -97], [17, -80], [9, -92], [0, -84], [-9, -92]]), hole: 1 }, { eye: [-6, -79] }, { eye: [6, -79] }],   // a high collar and a widow's peak
+	dragonking: [...BASE, { ...P([[22, -78], [38, -72], [25, -60]]), accent: 1 }, { ...P([[24, -56], [40, -48], [24, -38]]), accent: 1 }, { ...P([[8, -90], [36, -110], [22, -76]]), accent: 1 }, P([[-20, -22], [24, -22], [27, -58], [20, -82], [4, -92], [-12, -88], [-40, -72], [-41, -62], [-24, -57], [-9, -60], [-5, -48], [-18, -34]]), { eye: [-8, -77] }, { slit: [[-36, -65], [-20, -66]] }, { rect: [-8, -119, 7, 26, 2] }, { rect: [-15, -112, 21, 7, 2] }],   // a dragon's head under a king's cross
 	grasshopper: [...BASE, P([[-30, -40], [26, -46], [32, -60], [-24, -60]]), { circle: [30, -62, 10] }, { legs: [[[-10, -40], [-26, -70], [-34, -22]], [[12, -44], [4, -74], [-4, -22]]] }],
 };
 function roundRect(ctx, x, y, w, h, r) {
@@ -48,11 +58,15 @@ function shapePath(ctx, sh) {
 	if (sh.poly) { ctx.beginPath(); sh.poly.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); return true; }
 	return false;
 }
+/** Those that look to one side: the opponent's look the other way. */
+const FACES = ['N', 'camel', 'archbishop', 'chancellor', 'amazon', 'dragonking'];
+/** What a piece type is drawn as (every type has a figure: geekchess_figures_test.mjs). */
+export const lookOf = (type) => { const look = (PIECES[type] && PIECES[type].shape) || type; return SHAPES[look] ? look : null; };
 /** One piece, its feet at (cx, cy), `size` pixels wide. */
 export function drawPiece(ctx, type, side, cx, cy, size, opts = {}) {
-	const look = (PIECES[type] && PIECES[type].shape) || type, shapes = SHAPES[look] || SHAPES.P, C = SIDES[side], k = size / 100;
+	const look = lookOf(type) || 'P', shapes = SHAPES[look], C = SIDES[side], k = size / 100;
 	ctx.save();
-	ctx.translate(cx, cy); ctx.scale(k * (side === 1 && (look === 'N' || look === 'camel') ? -1 : 1), k);   // (the opponent's horse faces the other way)
+	ctx.translate(cx, cy); ctx.scale(k * (side === 1 && FACES.includes(look) ? -1 : 1), k);   // (the opponent's horse faces the other way)
 	if (!opts.flat) { ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(8, -2, 40, 11, 0, 0, Math.PI * 2); ctx.fill(); }   // its shadow, toward the lower right
 	if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
 	ctx.lineJoin = 'round'; ctx.lineCap = 'round';
