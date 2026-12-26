@@ -87,11 +87,13 @@ function edFrame() {
 	}
 	if (!still) edRaf = requestAnimationFrame(edFrame);
 }
+/** The bell on Cerulean Bell's ringing bubble (css .bb-bell draws it). */
+const BELL = '<i class="bb-bell"></i>';
 function orb(c) {
-	if (c.down) return h('div', 'bb-orb is-down', '<i class="bb-film"></i><span class="bb-r">?</span>');
+	if (c.down) return h('div', 'bb-orb is-down', '<i class="bb-film"></i><span class="bb-r">?</span>' + (c.bell ? BELL : ''));
 	const [glyph, s] = SUIT[c.suit] || ['?', 'x'], enh = ENH[c.enh] || null, stone = c.enh === 'Stone Card';
 	const cls = 'bb-orb s-' + s + (enh ? ' e-' + enh[1] : '') + (c.edition ? ' ed-' + String(c.edition).toLowerCase() : '');
-	const o = h('div', cls, '<i class="bb-film"></i>' + (stone ? '' : `<span class="bb-r">${RANK[c.rank] || esc(c.rank)}</span><span class="bb-s">${glyph}</span>`) + (enh && enh[0] ? `<i class="bb-tag">${enh[0]}</i>` : '') + (c.edition && EDITION[String(c.edition).toLowerCase()] ? `<i class="bb-tag bb-edtag ed-${esc(String(c.edition).toLowerCase())}">${esc(EDITION[String(c.edition).toLowerCase()] || c.edition)}</i>` : '') + (c.seal ? `<i class="bb-seal seal-${esc(String(c.seal).toLowerCase())}"></i>` : '') + (String(c.edition).toLowerCase() === 'polychrome' ? '<i class="bb-poly"></i>' : '') + (EDITION[String(c.edition).toLowerCase()] ? '<i class="bb-spk"></i>' : ''));
+	const o = h('div', cls, '<i class="bb-film"></i>' + (stone ? '' : `<span class="bb-r">${RANK[c.rank] || esc(c.rank)}</span><span class="bb-s">${glyph}</span>`) + (c.bell ? BELL : '') + (enh && enh[0] ? `<i class="bb-tag">${enh[0]}</i>` : '') + (c.edition && EDITION[String(c.edition).toLowerCase()] ? `<i class="bb-tag bb-edtag ed-${esc(String(c.edition).toLowerCase())}">${esc(EDITION[String(c.edition).toLowerCase()] || c.edition)}</i>` : '') + (c.seal ? `<i class="bb-seal seal-${esc(String(c.seal).toLowerCase())}"></i>` : '') + (String(c.edition).toLowerCase() === 'polychrome' ? '<i class="bb-poly"></i>' : '') + (EDITION[String(c.edition).toLowerCase()] ? '<i class="bb-spk"></i>' : ''));
 	return o;
 }
 let ctx = null, E = null;
@@ -483,6 +485,7 @@ function draw(V) {
 					const more = [c.enh && c.enh !== 'Default Base' ? c.enh : '', c.seal ? c.seal + ' Seal' : '', c.edition || ''].filter(Boolean).join(', ');
 					b.setAttribute('aria-label', `${c.enh === 'Stone Card' ? 'Stone bubble' : c.rank + ' of ' + c.suit}${more ? ' (' + more + ')' : ''}, column ${x + 1}, row ${y + 1}`);
 				}
+				if (c.bell) { b.classList.add('is-bell'); b.setAttribute('aria-label', 'ringing ' + b.getAttribute('aria-label')); }
 				b.setAttribute('role', 'img');
 				b.appendChild(orb(c));
 			}
@@ -572,8 +575,10 @@ function say(V) {
 	if (V.phase !== 'play' || !mine()) return '';
 	if (tool === 'bomb') return 'Bomb: pick a bubble. It and the 8 around it are gone for this blind';
 	if (tool === 'magnet') return magnetA ? 'Magnet: now a bubble that touches it' : 'Magnet: pick two bubbles that touch, to swap them';
+	const bell = !!V.bell && !path.some((c) => same(c, V.bell));   // (Cerulean Bell: the chain has not reached the ringing bubble)
+	if (bell && path.length) return 'The chain must include the ringing bubble';
 	if (pv && pv.ok && pv.n > 5) return pv.whole ? `All ${pv.n} score (Splash)` : `The best 5 of ${pv.n} score`;
-	if (!path.length) return (ctx.usedKeys && !padMode ? `${keyLabel('prev')} jokers · ` : '') + `Draw a path of 1 to ${V.chainMax} bubbles`;
+	if (!path.length) return (ctx.usedKeys && !padMode ? `${keyLabel('prev')} jokers · ` : '') + `Draw a path of 1 to ${V.chainMax} bubbles${bell ? ' through the ringing one' : ''}`;
 	return '';
 }
 
@@ -671,7 +676,7 @@ export function action(a, info) {
 	if (info.repeat) return true;
 	if (a === 'confirm') { if (cellAt(V, cursor)) pick(cursor); else sound.play('cancel'); return true; }
 	if (a === 'cancel') { if (tool) { setTool(''); return true; } if (path.length) { sound.play('cardSlide2', 1, 0.6); setPath(path.slice(0, -1)); } return true; }
-	if (a === 'secondary') { if (tool === 'card') usePick(); else if (pv && pv.ok) pop(); else sound.play('cancel'); return true; }
+	if (a === 'secondary') { if (tool === 'card') usePick(); else if (path.length) pop(); else sound.play('cancel'); return true; }
 	if (a === 'context' && tool === 'card') return true;
 	if (a === 'context') {
 		const have = (V.items || []).filter((i) => i.left > 0).map((i) => i.id), at = have.indexOf(tool);
