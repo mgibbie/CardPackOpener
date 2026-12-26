@@ -742,3 +742,45 @@ a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: 
 .gw-dsmap { display: block; border-radius: 10px; } .gw-dsroom { width: 100%; border-radius: 8px; display: block; } .gw-grid.rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .gw-chips .chip.gw-ds-boss { background: var(--bal-red); color: #fff; }
 @media (max-width: 820px) { .gw-ds-pics td:first-child, .gw-ds-pics th:first-child { width: 92px; } .gw-ds-pics td:first-child .gw-scn { width: 84px; } .gw-grid.rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+
+/* ---------------------------------------------------------------- Flatlands: item icons, recipes in pictures, the world map */
+.gw-fl-item { width: 72px; height: 72px; image-rendering: pixelated; display: block; }
+.gw-fl-tile .gw-fl-item { width: 76px; height: 76px; }
+.gw-fl-plate { display: flex; align-items: center; justify-content: center; min-width: 200px; min-height: 200px; padding: 12px; border-radius: 14px; background: radial-gradient(circle at 50% 40%, #4d6a86, #253445); }
+.gw-fl-plate > .gw-fl-item { width: 144px; height: 144px; }
+.gw-tile .gw-fl-plate { min-width: 0; min-height: 0; width: 100%; aspect-ratio: 264 / 156; padding: 0; }
+.gw-tile .gw-fl-plate .gw-fl-item { width: 56px; height: 56px; }
+.gw-tile .gw-fl-plate .gw-fl-icons { flex-wrap: nowrap; gap: 6px; }
+.gw-fl-icons { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gw-fl-ic { position: relative; display: block; padding: 5px; border-radius: 9px; background: #33465a; line-height: 0; }
+.gw-fl-ic:hover, .gw-fl-ic:focus-visible { background: #48627d; }
+.gw-fl-ic .gw-fl-item { width: 38px; height: 38px; max-width: none; }
+.gw-fl-ic > b { position: absolute; right: 3px; bottom: 2px; font-size: 13px; line-height: 1; color: #fff; text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 4px #000; }
+.gw-fl-icons.big { justify-content: center; }
+.gw-fl-icons.big .gw-fl-ic { background: none; }
+.gw-fl-icons.big .gw-fl-item { width: 60px; height: 60px; }
+.gw-fl-icons.out .gw-fl-ic { background: #6b5526; }
+.gw-fl-recs { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
+.gw-fl-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); }
+.gw-fl-arrow { font-size: 20px; opacity: 0.7; }
+.gw-fl-recnm { flex: 1 1 90px; }
+.gw-fl-by + .gw-fl-by { margin-top: 14px; }
+.gw-fl-by > p { margin: 0 0 8px; }
+.gw-fl-tab td { vertical-align: middle; }
+.gw-fl-tab td:first-child, .gw-fl-tab th:first-child { width: 1%; padding-right: 14px; }
+.gw-fl-tab .gw-fl-icons { flex-wrap: nowrap; }
+.gw-fl-map { position: relative; min-width: 900px; }
+.gw-fl-map > canvas { width: 100%; height: auto; display: block; }
+.gw-fl-map > i { position: absolute; box-sizing: border-box; min-width: 12px; min-height: 12px; border: 3px solid #ffe08a; border-radius: 8px; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(0, 0, 0, 0.45); }
+.gw-fl-water { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 16px; align-items: start; margin-bottom: 18px; }
+.gw-fl-wave { display: flex; flex-wrap: wrap; gap: 6px; }
+.gw-fl-wave .gw-scn { width: 92px; }
+.gw-fl-cover { display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; gap: 2px; width: 100%; height: 108px; }
+.gw-fl-cover .gw-fl-item { width: 46px; height: 46px; }
+@media (max-width: 640px) {
+  .gw-fl-recs { grid-template-columns: 1fr; }
+  .gw-fl-water { grid-template-columns: 1fr; }
+  .gw-fl-tile .gw-fl-item { width: 64px; height: 64px; }
+  .gw-tile .gw-fl-plate .gw-fl-item { width: 40px; height: 40px; }
+  .gw-fl-wave .gw-scn { width: 64px; }
+}
