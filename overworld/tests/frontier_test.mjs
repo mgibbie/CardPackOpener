@@ -112,6 +112,8 @@ try {
 	// three mid-game Battle Tents, so name the seven rather than counting keys —
 	// a bare length check called the tents a regression.
 	const FRONTIER_SEVEN = ['tower', 'dome', 'factory', 'palace', 'arena', 'pike', 'pyramid'];
+	const lobbies = await page.evaluate((seven) => { const L = window.__ow.FACILITY_LOBBIES, at = (r) => Object.keys(L).filter(k => k.startsWith(r)).map(k => L[k].facility).sort().join(); return [at('MAP_BATTLE_FRONTIER_'), at('MAP_SINNOH_BATTLE_FRONTIER_'), [...seven].sort().join()]; }, FRONTIER_SEVEN);
+	A(lobbies[0] === lobbies[2] && lobbies[1] === lobbies[2], 'Hoenn and Sinnoh each have a lobby for all seven', JSON.stringify(lobbies));
 	const facs = await page.evaluate(() => Object.keys(window.__ow.Frontier.FACILITIES));
 	A(FRONTIER_SEVEN.every(f => facs.includes(f)), 'all seven Battle Frontier facilities are configured', facs.join(','));
 	A(['slateporttent', 'verdanturftent', 'fallarbortent'].every(f => facs.includes(f)),
@@ -225,6 +227,50 @@ try {
 	A(!swaps.factory.over.length && !swaps.fallarbortent.over.length && !swaps.factory.stuck, 'nothing of the overworld lies over the swap screen, and it is back afterwards', JSON.stringify(swaps));
 	A(swaps.last.over && !swaps.last.open, 'the tent’s last round offers no swap', JSON.stringify(swaps.last));
 	A(swaps.own, 'and your own party is as it was');
+
+	// a Frontier battle allows no BAG, and nobody in it gains EXP or EVs
+	const strict = await page.evaluate(async () => {
+		const ow = window.__ow, d = ow.dialog, b = ow.battle, wait = (ms) => new Promise(r => setTimeout(r, ms)), out = {};
+		const until = async (fn) => { for (let i = 0; i < 200 && !fn(); i++) await wait(50); return !!fn(); };
+		for (const id of ['tower', 'factory']) {
+			ow.frontier.active = false; if (d.blocking) d.open('');
+			ow.startFacility(id);
+			for (let i = 0; i < 160 && !b.active; i++) { if (d.blocking) d.key('z'); await wait(50); }
+			const a = b.active, me = a.party[0], grown = () => JSON.stringify([me.exp, me.level, me.evs || null]), was = grown();
+			for (let i = 0; i < 200 && a.phase !== 'menu'; i++) { b.key('z'); await wait(50); }
+			const menu = a.phase === 'menu';
+			a.menuIdx = 1; b.key('z');
+			const bag = a.phase === 'bag';
+			b.awardBattleExp(a.foe);
+			out[id] = { menu, bag, same: grown() === was };
+			b.finish('defeat'); await until(() => d.blocking); for (let i = 0; i < 20 && d.blocking; i++) { d.key('x'); await wait(50); }
+			ow.bpShopKey('x');
+		}
+		return out;
+	});
+	for (const id of ['tower', 'factory']) A(strict[id].menu && !strict[id].bag && strict[id].same, id + ': no bag, no EXP and no EVs', JSON.stringify(strict[id]));
+
+	// SINNOH's Battle Frontier: the receptionist at each desk starts that hall's challenge
+	const sinnoh = await page.evaluate(async () => {
+		const ow = window.__ow, d = ow.dialog, p = ow.player, wait = (ms) => new Promise(r => setTimeout(r, ms)), out = {};
+		const until = async (fn) => { for (let i = 0; i < 200 && !fn(); i++) await wait(50); return !!fn(); };
+		for (const [id, row] of Object.entries(ow.FACILITY_LOBBIES).filter(([k]) => k.startsWith('MAP_SINNOH_'))) {
+			const name = 'SinnohBattleFrontier_Battle' + row.facility[0].toUpperCase() + row.facility.slice(1) + 'Lobby';
+			ow.frontier.active = false;
+			await ow.moveToMap(name, row.tiles[0][0], row.tiles[0][1] + 1);
+			await until(() => ow.world.current?.map?.id === id); await wait(400);
+			const quiet = !d.blocking, person = (ow.world.current.map.object_events || []).some(o => row.tiles.some(t => +o.x === t[0] && +o.y === t[1]));
+			const [x, y] = row.tiles[0]; p.setTile(x, y + 1); p.facing = 'up'; p.moving = false;
+			ow.interact();
+			for (let i = 0; i < 200 && !ow.battle.active; i++) { if (d.blocking) d.key('z'); await wait(50); }
+			out[row.facility] = { quiet, person, run: ow.frontier.active && ow.frontier.id, battle: !!ow.battle.active };
+			if (ow.battle.active) { ow.battle.finish('defeat'); await until(() => d.blocking); }
+			for (let i = 0; i < 20 && d.blocking; i++) { d.key('x'); await wait(50); }
+			ow.bpShopKey('x');
+		}
+		return out;
+	});
+	A(Object.keys(sinnoh).length === 7 && Object.entries(sinnoh).every(([id, r]) => r.quiet && r.person && r.run === id && r.battle), 'the desk of each of Sinnoh’s seven halls starts its challenge', JSON.stringify(sinnoh));
 
 	// ---- standalone Battle Factory mini-game (?factory=1 from the home page) ----
 	// a FRESH visitor with no save should drop straight into a Factory run, and it

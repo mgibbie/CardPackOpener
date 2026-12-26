@@ -39,6 +39,8 @@ export const FACILITY_LOBBIES = {
 	MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY: { facility: 'verdanturftent', tiles: [[6, 5]] },
 	MAP_FALLARBOR_TOWN_BATTLE_TENT_LOBBY:  { facility: 'fallarbortent',  tiles: [[6, 5]] },
 };
+// Sinnoh's Battle Frontier is the same seven halls, laid out tile for tile as Hoenn's, under its own map ids.
+for (const [id, row] of Object.entries(FACILITY_LOBBIES)) if (id.startsWith('MAP_BATTLE_FRONTIER_')) FACILITY_LOBBIES[id.replace('MAP_', 'MAP_SINNOH_')] = row;
 export const frontier = { active: false, streak: 0, cfg: null, runParty: null };
 // heal a team IN MEMORY without persisting — used between Frontier bouts so the run
 // party (which may be generated RENTALS) never overwrites the real saved party
@@ -192,7 +194,7 @@ export function frontierNext() {
 	const foe = Frontier.genTeam(battle.data, facLevel(cfg) + (tier ? 8 : 0), cfg.size);
 	if (!foe.length) { endFacility(); return; }
 	for (const m of foe) Dex.markSeen(m.speciesId);
-	const info = { displayName: brain ? brain.name : 'FRONTIER TRAINER', defeatText: '', money: 0, boss: !!brain };
+	const info = { displayName: brain ? brain.name : 'FRONTIER TRAINER', defeatText: '', money: 0, boss: !!brain, noBag: true, noExp: true };   // (as in the original: no items, no EXP and no EVs)
 	if (cfg.rental) noteFactoryFoe(foe, info.displayName);   // (one of them can be yours after the win)
 	if (S.factoryStandalone) { runFrontierBattle(foe, info, tier, brain); return; }   // (its own screen has announced the Brain)
 	if (brain) dialog.open(`The ${cfg.name} BRAIN, ${brain.title} ${brain.name}, blocks your path!`, () => runFrontierBattle(foe, info, tier, brain));
