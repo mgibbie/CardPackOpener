@@ -1,0 +1,49 @@
+# An ORIGINAL character (nobody from any game): the maven of the Battle Palace: silver braids under a gold circlet, plum robes.
+size 16 32
+. = clear
+a = #c58a5a
+b = #a86e44
+c = #7d4c30
+H = #6a7280
+h = #aab4c2
+l = #e6ecf4
+Y = #ffd24a
+y = #b87e20
+P = #7a2a5c
+p = #a8447e
+q = #4a1838
+R = #e07ab0
+K = #000000
+frame
+................
+................
+................
+................
+................
+................
+................
+................
+................
+................
+................
+......HHHH......
+....HHhllhHH....
+...HhhllllhhH...
+..HhhllllllhhH..
+..HhllllllllhH..
+..yYYYYRRYYYYy..
+..HyyyYRRYyyyH..
+..HhbbKbbKbbhH..
+..HhbaKaaKabhH..
+..HhHbaaaabHhH..
+..HlHccbbccHlH..
+..HhqYccccYqhH..
+.qHlqPYYYYPqlHq.
+qPpHqPpYYpPqHpPq
+qPpHqPppppPqHpPq
+.qcbqPpYYpPqbcq.
+..qqPPpYYpPPqq..
+..qPPppYYppPPq..
+..qPPppYYppPPq..
+..qqqqqyyqqqqq..
+................

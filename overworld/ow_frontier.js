@@ -7,6 +7,7 @@ import * as BUI from './battleui.js';
 import * as BC from '../site/ui/canvas.js';   // the site's Balatro-style kit (the watching badge)
 import * as Frontier from './frontier.js';
 import * as OB from './ow_bets.js';
+import { brainPicture } from './ow_brains.js';
 import { battle, dialog, pvp, sctx, world } from './ow_core.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { S } from './ow_state.js';
@@ -197,7 +198,7 @@ export function frontierNext() {
 	const info = { displayName: brain ? brain.name : 'FRONTIER TRAINER', defeatText: '', money: 0, boss: !!brain, noBag: true, noExp: true };   // (as in the original: no items, no EXP and no EVs)
 	if (cfg.rental) noteFactoryFoe(foe, info.displayName);   // (one of them can be yours after the win)
 	if (S.factoryStandalone) { runFrontierBattle(foe, info, tier, brain); return; }   // (its own screen has announced the Brain)
-	if (brain) dialog.open(`The ${cfg.name} BRAIN, ${brain.title} ${brain.name}, blocks your path!`, () => runFrontierBattle(foe, info, tier, brain));
+	if (brain) dialog.open(`The ${cfg.name} BRAIN, ${brain.title} ${brain.name}, blocks your path!`, () => runFrontierBattle(foe, info, tier, brain), brainPicture(frontier.id));
 	else runFrontierBattle(foe, info, null, null);
 }
 function runFrontierBattle(foe, info, tier, brain) {
@@ -228,7 +229,7 @@ function runFrontierBattle(foe, info, tier, brain) {
 		if (brain) {
 			Frontier.addBP(10); Frontier.earnSymbol(frontier.id, tier);
 			syncOverworldAchievements(); // a Frontier Brain fell — a new symbol to surface
-			dialog.open(`Incredible — you defeated ${brain.name}!\n\nYou earned the ${tier.toUpperCase()} SYMBOL!   (+10 BP)`, cont);
+			dialog.open(`Incredible — you defeated ${brain.name}!\n\nYou earned the ${tier.toUpperCase()} SYMBOL!   (+10 BP)`, cont, brainPicture(frontier.id));
 		} else cont();
 	});
 }
