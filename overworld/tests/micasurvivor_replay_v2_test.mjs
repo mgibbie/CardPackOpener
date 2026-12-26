@@ -397,9 +397,17 @@ try {
 			const fr = G.WatchUI.frame;
 			const a2 = { follow: G.WatchUI.follow, dex: G.WatchUI.player.dex, want: S.players[2].dex, pi: fr.pi, mates: G.WatchUI.drawables().length - 1, me0: (fr.mt || []).some(m => m[11] === 0), btn: (document.getElementById('wc-follow') || {}).textContent };
 			// the playback draws every player's casts as ghosts
-			const c0 = G.WatchUI.stats.casts;
-			for (let i = 0; i < 90; i++) G.Game.debugStep(1, 1 / 30);
-			a2.casts = G.WatchUI.stats.casts - c0;
+			// (each one the tape has for the time played, none lost where one recorded frame gives way to the next; and at 4x)
+			const tape = await G.Replay.open(e.segs[0]), all = [];
+			for (let i = 0; i < tape.length; i++) for (const c of tape.at(i, 2).cs || []) all.push(c[5]);
+			const play = (at, speed, steps) => {
+				G.WatchUI.seek(at); G.WatchUI.setSpeed(speed);
+				const c0 = G.WatchUI.stats.casts;
+				for (let i = 0; i < steps; i++) G.Game.debugStep(1, 1 / 30);
+				return { drawn: G.WatchUI.stats.casts - c0, taped: all.filter(t => t >= at * 10 && t <= G.WatchUI.T * 10).length, to: Math.round(G.WatchUI.T * 10) / 10 };
+			};
+			a2.casts = play(30.05, 1, 300); a2.fast = play(30.05, 4, 120);   // (between tenths: a cast of the very tenth landed on is already past)
+			G.WatchUI.setSpeed(1);
 			// F: the next player; LB / RB on a pad do the same (js/core/pad.js)
 			H.key('KeyF'); G.Game.debugStep(1, 1 / 30);
 			out.afterF = G.WatchUI.follow;
@@ -411,7 +419,7 @@ try {
 		});
 		A(view.a0 && view.a0.mates === 3 && view.a0.tags.every(t => /J[234]$/.test(t || '')) && /Following: /.test(view.a0.btn || ''), 'the viewer shows you and the 3 partners, named; the "Following: <name>" switch is offered', JSON.stringify(view.a0));
 		A(view.a2 && view.a2.follow === 2 && view.a2.pi === 2 && view.a2.dex === view.a2.want && view.a2.mates === 3 && view.a2.me0 && /J3/.test(view.a2.btn), 'follow player 3: its Pokémon becomes the one followed (camera, HUD); you become a partner row', JSON.stringify(view.a2));
-		A(view.a2 && view.a2.casts > 10, 'every player\'s recorded casts are drawn as ghosts while it plays', JSON.stringify(view.a2));
+		A(view.a2 && [view.a2.casts, view.a2.fast].every(c => c.taped > 20 && c.drawn === c.taped), 'every recorded cast of every player is drawn as a ghost while it plays, at 1x and at 4x', JSON.stringify(view.a2));
 		A(view.afterF === 3 && view.after1 === 0, 'F switches to the next player, 1-4 to that one', JSON.stringify(view));
 		await lc.ctx.close();
 	}
@@ -431,7 +439,17 @@ try {
 			const last = JSON.parse(await G.Replay.unpack(e.segs[e.segs.length - 1]));
 			const out = { t: Math.round(t), n: e.segs.length, end: last.h.end, lastT: e.idx[e.idx.length - 1].t1 };
 			await G.WatchUI.playLocal(e, () => {});
-			G.WatchUI.seek(G.WatchUI.session.duration - 0.5);
+			// (every recorded cast is drawn once across the joins of the three segments too, at 1x and at 4x)
+			const S = G.WatchUI.session, all = [];
+			for (let k = 0; k < S.segs.length; k++) { const rd = await S.load(k); for (let i = 0; i < rd.length; i++) for (const c of rd.at(i).cs || []) all.push(c[5]); }
+			const play = speed => {
+				G.WatchUI.seek(5.05); G.WatchUI.setSpeed(speed);   // (between tenths: a cast of the very tenth landed on is already past)
+				const c0 = G.WatchUI.stats.casts;
+				for (let i = 0; i < 6000 && G.WatchUI.T < S.duration - 2; i++) G.Game.debugStep(1, 1 / 30);
+				return { drawn: G.WatchUI.stats.casts - c0, taped: all.filter(t => t > 50 && t <= G.WatchUI.T * 10).length, seg: G.WatchUI.segment };
+			};
+			out.casts = [play(1), play(4)]; G.WatchUI.setSpeed(1);
+			G.WatchUI.seek(S.duration - 0.5);
 			for (let i = 0; i < 60; i++) G.Game.debugStep(1, 1 / 30);
 			await wait(100);
 			out.card = (document.getElementById('scr-watch-end') || {}).innerText || '';
@@ -440,6 +458,7 @@ try {
 			return out;
 		});
 		A(cap.n === 3 && cap.end && cap.end.lim === 1 && cap.lastT < cap.t - 5 && cap.end.time >= 85, 'past the session cap the tape stops, and its last segment says so (end.lim) with the run\'s summary', JSON.stringify(cap));
+		A(cap.casts && cap.casts.every(c => c.seg === 2 && c.taped > 10 && c.drawn === c.taped), 'every recorded cast is drawn once across the segments’ joins, at 1x and at 4x', JSON.stringify(cap.casts));
 		A(cap.limit && /The replay ends here \(the session limit\)/.test(cap.card), 'the viewer\'s end card: "The replay ends here (the session limit)."', cap.card && cap.card.slice(0, 200));
 		await cp.ctx.close();
 	}
