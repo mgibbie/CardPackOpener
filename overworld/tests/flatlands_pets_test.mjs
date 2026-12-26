@@ -11,7 +11,7 @@ const gap = (s, q) => Math.abs(q.x - s.p.x) / TS;
 
 {
 	const rods = Object.values(ITEMS).filter((i) => i.calls);
-	A(rods.length === 2 && rods.every((i) => PETS[i.calls] && i.mana > 0 && RECIPES.some((r) => r.out === i.key)) && PETS.moonmoth.dmg > PETS.mossling.dmg, 'two rods, each made, each calling its familiar for mana: ' + rods.map((i) => i.name + ' (' + i.mana + ' mana, ' + PETS[i.calls].dmg + ' a blow)').join(', '));
+	A(rods.length === Object.keys(PETS).length && rods.length === 3 && rods.every((i) => PETS[i.calls] && i.mana > 0 && RECIPES.some((r) => r.out === i.key)) && PETS.moonmoth.dmg > PETS.mossling.dmg && PETS.wyrmling.dmg > PETS.moonmoth.dmg, 'three rods, each made, each calling its familiar for mana: ' + rods.map((i) => i.name + ' (' + i.mana + ' mana, ' + PETS[i.calls].dmg + ' a blow)').join(', '));
 }
 // ---------------------------------------------------------------- calling
 {
@@ -53,6 +53,23 @@ const gap = (s, q) => Math.abs(q.x - s.p.x) / TS;
 	const k = flat(); hold(k, 'rod_moth'); k.mana = k.manaMax = 99; use(k); const g = E.spawnMob(k, 'mossback', 6, 4);
 	for (let i = 0; i < 600 && k.mobs.length; i++) { g.vx = 0; k.hp = k.hpMax; E.step(k, 0); }
 	A(k.mobs.length === 0 && k.stats.slain === 1 && k.drops.some((d) => d.k === 'coin'), 'a creature it brings down counts as slain, and leaves its coins');
+}
+// ---------------------------------------------------------------- the Wyrm's scales: the wyrmling, the collar, the flail
+{
+	const need = (k) => RECIPES.find((r) => r.out === k).need, made = ['rod_wyrm', 'wyrm_collar', 'wyrmlash'], scales = made.reduce((n, k) => n + need(k).find(([i]) => i === 'wyrm_scale')[1], 0);
+	A(scales <= E.WYRM.SCALES && made.every((k) => need(k).some(([i]) => i === 'dawn_bar')) && need('dawn_bar').some(([i]) => i === 'dawnstone') && !ITEMS.wyrm_scale.later, 'one Wyrm leaves enough scales for all three things made of them (' + scales + ' of ' + E.WYRM.SCALES + '), each with dawnstone bars');
+	A(ITEMS.wyrmlash.dmg > Math.max(...Object.values(ITEMS).filter((i) => i.weapon === 'blade' && i.key !== 'wyrmlash').map((i) => i.dmg)), 'the wyrmlash is the hardest blade there is (' + ITEMS.wyrmlash.dmg + ')');
+	const s = flat(); s.mana = s.manaMax = 200; hold(s, 'rod_wyrm'); use(s); use(s);
+	A(s.pets.length === PET.LIMIT && s.pets[0].k === 'wyrmling', 'without the collar: one wyrmling');
+	s.equip[4] = { k: 'wyrm_collar', n: 1 }; use(s); hold(s, 'rod_moss'); use(s); use(s);
+	A(s.pets.length === PET.LIMIT + 1 && s.pets.every((q) => q.k === 'mossling'), 'with it on: two at a time, and the oldest goes when a third is called', J(s.pets.map((q) => q.k)));
+	const b = E.restore(JSON.parse(J(E.snapshot(s)))); run(s, 'right', 120); run(b, 'right', 120);
+	A(b.pets.length === 2 && hashJSON(E.snapshot(s)) === hashJSON(E.snapshot(b)) && Math.abs(s.pets[0].x - s.pets[1].x) > 4 * 256, 'both are kept through a save, and walk a little apart');
+	const pair = (n) => { const f = flat(); f.mana = f.manaMax = 200; hold(f, 'rod_wyrm'); if (n > 1) f.equip[3] = { k: 'wyrm_collar', n: 1 }; for (let i = 0; i < n; i++) use(f); const m = E.spawnMob(f, 'deepgrub', 9, 4); m.hp = 5000; for (let i = 0; i < 600; i++) { m.vx = 0; m.x = 9 * TS; f.hp = f.hpMax; E.step(f, 0); } return 5000 - m.hp; };
+	const one = pair(1), two = pair(2);
+	A(one > 100 && two > one * 1.6, 'two of them strike for more than one does (' + one + ' and ' + two + ' in 10 s)');
+	s.equip[4] = null; E.step(s, 0);
+	A(s.pets.length === PET.LIMIT, 'taken off, one goes at once');
 }
 // ---------------------------------------------------------------- it goes when you fall; it is saved
 {

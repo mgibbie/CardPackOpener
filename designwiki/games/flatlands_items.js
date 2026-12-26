@@ -16,7 +16,7 @@ export const STATION = { '': 'By hand', workbench: 'Workbench', furnace: 'Furnac
 export const GEAR = {
   swift: 'you run a quarter faster', spring: 'you jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash',
   float: 'hold Jump as you fall for a slow fall that does no harm', light: 'light about you wherever you go', wings: 'hold Jump in the air to fly a short way',
-  magma: 'magma burns a quarter as much, and emberite can be mined',
+  magma: 'magma burns a quarter as much, and emberite can be mined', pack: 'one more familiar can be out with you',
 };
 export const gearText = (k) => { const l = String(ITEMS[k].acc).split('+').map((a) => GEAR[a] || a); return l[0].charAt(0).toUpperCase() + l.join('; and ').slice(1) + '.'; };
 
@@ -31,20 +31,20 @@ const SAY = {
   old_gear: 'A gear from the sunken tower. Carry it, and the Tinkerer comes looking for a home.',
   chest: `Holds ${E.CHEST_SLOTS || 40} kinds of thing. An emptied one can be taken up and set down at home.`,
   antler_charm: 'Calls the Bramble Hart, at any hour.', hart_antler: 'Left by the Bramble Hart. Made into the charm that calls it again, and more.',
-  blightsteel: 'Left by the Blight Heart. There is no better metal.', ember_idol: 'Wakes the Ashen Wyrm. It works only in the Ashen Depths.', wyrm_scale: 'Left by the Ashen Wyrm. Nothing is made of it yet, but it sells well.',
+  blightsteel: 'Left by the Blight Heart. No other metal makes a better pick, or better armour.', ember_idol: 'Wakes the Ashen Wyrm. It works only in the Ashen Depths.', wyrm_scale: 'Left by the Ashen Wyrm. With dawnstone it becomes a flail, a rod and a collar, and one Wyrm leaves enough for all three.', dawn_bar: 'Smelted dawnstone: what holds the Wyrm’s scales together.',
   blight_censer: 'Wakes the Blight Heart again. It works only in the Withering.', purify_powder: `Turns withered ground back within ${E.WITHER.CLEAN} tiles of where you throw it.`,
   fishing_rod: `Cast it onto water within ${E.FISH.CAST} tiles, and use it again when something bites.`, bait: 'One is spent on every cast.',
   minnow: `A small fish. Eat it for ${ITEMS.minnow.food} health.`, silverfin: `A fine fish. Eat it for ${ITEMS.silverfin.food} health.`, glowfish: 'It shines in the dark water. Good for brewing.', crate: 'Fished up. Open it from your hand for coins and something useful.',
   hammer_worn: 'Cuts a block into slopes and halves, takes furniture up in one blow, and takes down the wall behind.',
   hook_vine: `Throw it at rock within ${ITEMS.hook_vine.range} tiles and it reels you there.`, hook_iron: `Throw it at rock within ${ITEMS.hook_iron.range} tiles and it reels you there.`,
-  rod_moss: 'Calls a mossling that hops after what threatens you.', rod_moth: 'Calls a moonmoth that flies at what threatens you.',
+  rod_moss: 'Calls a mossling that hops after what threatens you.', rod_moth: 'Calls a moonmoth that flies at what threatens you.', rod_wyrm: 'Calls a wyrmling that flies at what threatens you, and bites hardest.',
   pebble: 'What a sling throws.', arrow: 'The plain arrow. Any bow shoots any arrow.', arrow_barbed: 'The Mercenary brings these.', crossbow: 'The Mercenary\'s own kind of bow. It cannot be made.',
-  sling: 'Throws pebbles. The quickest of the bows to shoot again.', thornlash: 'A flail of the Hart\'s antlers.',
+  sling: 'Throws pebbles. The quickest of the bows to shoot again.', wyrmlash: 'A flail of the Wyrm’s scales. Nothing you swing hits harder.', thornlash: 'A flail of the Hart\'s antlers.',
   dirt: 'What the hills are made of.', stone: 'The body of the world. Most building starts with it.', sand: 'Falls when nothing holds it up.', sandstone: 'The rock under the Saltdunes.', snow: 'Lies over Frostmere.', ice: 'Your feet barely grip it.',
   mud: 'What the Mirewood stands on.', witherturf: 'Soft ground the Withering has taken. It spreads to what it touches.', witherstone: 'Rock the Withering has taken. It spreads to what it touches.',
   ash: 'Falls when nothing holds it up, as sand does.', cinder: 'The rock of the Ashen Depths.', cloud: 'What the sky isles float on.', brick: 'The old builders\' brick, from ruins and towers.',
   glassrock: 'Made where water meets magma.', copperleaf: 'The first ore, just under the soil.', ironbark: 'The second ore, deeper down.', moonsilver: 'Shows in the Underdeep once the Bramble Hart is beaten.',
-  emberite: 'In the Ashen Depths. Too hot to mine without a magma charm.', dawnstone: 'After the Turning it shows in the deep stone, and shines.', crystal: 'Grows on the cave walls of one grotto, and glows.',
+  emberite: 'In the Ashen Depths. Too hot to mine without a magma charm.', dawnstone: 'After the Turning it shows in the deep stone, and shines. An emberite pick breaks it.', crystal: 'Grows on the cave walls of one grotto, and glows.',
   cactus: `Pricks for ${V.CACTUS} when you touch it.`, vine: 'Hangs from leaves and mud. You can climb it.', platform: 'A floor you can jump up through. Hold Down to drop through it.', rope: 'Climb it up or down. It is quick to hang in a shaft.',
   torch: 'Light on a wall or a floor.', glass: 'A clear block, for windows.', stonebrick: 'Stone, cut and squared.', sandbrick: 'Sandstone, cut and squared.', snowbrick: 'Pressed snow.', icebrick: 'Cut ice. It does not slip.', mudbrick: 'Baked mud.', cinderbrick: 'Cut cinderrock, and very hard.',
   copperblock: 'Copperleaf bars, set in a block.', ironblock: 'Ironbark bars, set in a block.', door: 'A home needs one. Use it to open and shut.', workbench: 'The first station. It counts as a table in a home.', furnace: 'Smelts ore into bars, and gives light.', anvil: 'Where metal becomes picks, weapons and armour.',

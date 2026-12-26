@@ -104,7 +104,12 @@ const items = {
 	ember_legs: { name: 'Emberite greaves', armour: 'legs', def: 5, set: 'ember', max: 1 },
 	// ---- the Ashen Wyrm: what calls it, and what it leaves
 	ember_idol: { name: 'Ember idol', summon: 'wyrm', max: 20 },
-	wyrm_scale: { name: 'Wyrm scale', max: 99, later: 1 },
+	wyrm_scale: { name: 'Wyrm scale', max: 99 },
+	// ---- after the Turning: dawnstone, and what it makes with the Wyrm's scales (one Wyrm leaves enough for all three)
+	dawn_bar: { name: 'Dawnstone bar', max: 999 },
+	wyrmlash: { name: 'Wyrmlash', weapon: 'blade', dmg: 42, max: 1 },   // a flail, as the thornlash is
+	rod_wyrm: { name: 'Wyrmling rod', calls: 'wyrmling', mana: 22, max: 1 },
+	wyrm_collar: { name: 'Wyrmscale collar', acc: 'pack', max: 1 },       // one more familiar at a time
 	// ---- against the Withering (wither.js): thrown at the cursor, it turns withered ground back
 	purify_powder: { name: 'Purify powder', purify: 1, max: 99 },
 	// ---- fishing (fish.js): a rod, bait, and what is caught
