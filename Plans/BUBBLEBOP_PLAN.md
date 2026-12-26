@@ -419,6 +419,10 @@ jokers. I need to be able to re order them & sell them. I need a whole shop scen
   and every chain must pass through it, anywhere along the path; a chain that misses it cannot be popped and costs nothing.
   After each chain another bubble rings. Bombs and Magnets work anywhere: a Magnet moves the ringing bubble, a Bomb that
   clears it makes another ring. Rules revision 19 (before, the blind had no rule on the board). Test: `bubblebop_bell_test`.
+- **Buy & Use** (owner, 2026-12-26) is Micatro's own, one action: the card is used as it is bought and never takes a card
+  slot, so it works with the slots full. A card used on bubbles is not bought by it (Buy it, and use it during a blind).
+  Rules revision 20; a run begun before still buys into a slot, then uses it. Tests: `bubblebop_planets_test`,
+  `bubblebop_cards_ui_test`.
 - A path drawn is joined bubble to bubble by a line under the bubbles (white edged in blue; it shows in the gaps, longest
   on a diagonal).
 - The inventory's own shop offers (an item for the next blind, one to keep) sit beside the shop panel, above the deck's

@@ -17,12 +17,17 @@ const browser = await launch();
 const btn = (t, sel) => (t.vp.hasTouch ? press(t, sel) : t.click(sel));
 
 try {
-	// ================= Buy & Use (owner, 2026-12-26: "It only bought it"): the planet is used at once, with each control =================
-	for (const how of ['mouse', 'touch', 'key', 'pad']) {
-		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard', pad: 'controller' }[how] + ': Buy & Use';
-		const t = await openBB(browser, PORT, 'bubblebop', '?seed=pl-0', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
-		await t.ready(); await t.click('.b-new');
+	// ================= Buy & Use (owner, 2026-12-26: "It only bought it"): the planet is used at once, with each control,
+	// with room for it and with both card slots full (rules 20). A run begun under rules 19 buys it, then uses it.
+	const { act: _a, ...Old } = await import('../../bubblebop/js/engine.js');
+	Old.newGame('pl-0', 19); { const H = { S: { get phase() { return Old.view().phase; } }, view: () => ({ ...Old.view(), handLevels: Old.view().levels }), act: (x) => _a(x) }; for (let i = 0; i < 40 && step(H, 'best') !== 'shop'; i++) { /* the Small Blind */ } }
+	const kept19 = JSON.stringify({ v: 1, ts: 1, run: { v: 1, rev: 19, seed: 'pl-0', acts: Old._R().acts } });
+	for (const [how, kind] of [['mouse', ''], ['touch', ''], ['key', ''], ['pad', ''], ['mouse', 'full'], ['touch', 'full'], ['key', 'full'], ['pad', 'full'], ['mouse', 'rules 19']]) {
+		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard', pad: 'controller' }[how] + ': Buy & Use' + (kind === 'full' ? ' with the card slots full' : kind ? ' in a run of ' + kind : ''), was = kind === 'full' ? 2 : 0;
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=pl-0', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined, storage: kind === 'rules 19' ? { magepunk_bubblebop_v1: kept19 } : {} });
+		await t.ready(); await t.click(kind === 'rules 19' ? '.b-continue' : '.b-new');
 		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
+		if (was) await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'), g = window.__bubblebop; for (let n = 0; n < 60 && g.view().cards.length < 2; n++) { Eng._G().GAME.dollars = 99; const i = g.view().shopJokers.findIndex((j) => j.set === 'Planet'); g.act(i >= 0 ? { t: 'joker', i } : { t: 'reroll' }); } });
 		await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'), g = window.__bubblebop; for (let n = 0; n < 30 && !g.view().shopJokers.some((j) => j.set === 'Planet'); n++) { Eng._G().GAME.dollars = 99; g.act({ t: 'reroll' }); } Eng._G().GAME.dollars = 99; g.refresh(); });
 		await idle(t);
 		const v0 = await G(t, (g) => g.view()), i = v0.shopJokers.findIndex((j) => j.set === 'Planet'), planet = v0.shopJokers[i], id = (await area(t, 'shop_jokers'))[i];
@@ -30,7 +35,17 @@ try {
 		if (how === 'key' || how === 'pad') { await reticleTo(t, how, new Function('f', `return f.card === ${id};`)); await t.press('secondary', how); } else { await tapCard(t, id); await btn(t, '.card-btns .buyuse'); }
 		await idle(t);
 		const v = await G(t, (g) => g.view()), left = (await area(t, 'consumeables')).length;
-		A(v.dollars < v0.dollars && v.cards.length === 0 && left === 0 && v.handLevels[hand].level === v0.handLevels[hand].level + 1, `${tag}: ${planet.name} is bought and used: ${hand} goes up a level, and no card is left in your slots`, { dollars: [v0.dollars, v.dollars], cards: v.cards.map((c) => c.key), left, level: v.handLevels[hand].level });
+		A(v.rev === (kind === 'rules 19' ? 19 : E.RULES_REV) && v0.cards.length === was && v.dollars < v0.dollars && v.cards.length === was && left === was && v.handLevels[hand].level === v0.handLevels[hand].level + 1, `${tag}: ${planet.name} is bought and used: ${hand} goes up a level, and ${was ? 'the 2 cards in your slots stay' : 'no card is left in your slots'}`, { dollars: [v0.dollars, v.dollars], cards: v.cards.map((c) => c.key), left, level: v.handLevels[hand].level });
+		if (how === 'mouse' && !kind) {
+			// (a card used on bubbles is not bought by it: the table says why)
+			await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'), g = window.__bubblebop; for (let n = 0; n < 40 && !g.view().shopJokers.some((j) => j.pick); n++) { Eng._G().GAME.dollars = 99; g.act({ t: 'reroll' }); } Eng._G().GAME.dollars = 99; g.refresh(); });
+			await idle(t);
+			const w0 = await G(t, (g) => g.view()), k = w0.shopJokers.findIndex((j) => j.pick);
+			await tapCard(t, (await area(t, 'shop_jokers'))[k]); await btn(t, '.card-btns .buyuse');
+			const said = await waitFor(() => t.ev(() => /used on bubbles: buy it/.test(document.body.textContent)), 1500); await idle(t);
+			const w = await G(t, (g) => g.view());
+			A(k >= 0 && said && w.dollars === w0.dollars && w.cards.length === 0 && w.shopJokers.length === w0.shopJokers.length, `${tag}: ${w0.shopJokers[k] && w0.shopJokers[k].name} is used on bubbles: it is not bought, and the table says so`, [k, said, w0.dollars, w.dollars]);
+		}
 		A(t.errors.length === 0, `${tag}: no errors on the page`, t.errors);
 		await t.close();
 	}

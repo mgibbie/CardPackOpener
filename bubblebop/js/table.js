@@ -234,10 +234,15 @@ function boardAction(a) {
 			if (k === 'shop_vouchers') return act({ t: 'voucher', i });
 			if (k === 'shop_booster') return act({ t: 'pack', i });
 			if (k !== 'shop_jokers') return { ok: false };
-			const r = act({ t: 'joker', i });
-			// (Buy & Use: the card bought is used at once, unless it is used on bubbles: that waits for a blind. The buy's
-			// animation is ended first: the shell takes no action while one plays, and the card was only bought)
-			if (r.ok && a.use) { skip(); const cards = ctx.V.cards || [], ci = cards.length - 1, c = cards[ci]; if (c && c.pick) ctx.toast(c.name + ' is used on bubbles: use it during a blind'); else if (c) act(withJoker({ t: 'use', i: ci })); }
+			if (!a.use) return act({ t: 'joker', i });
+			// BUY & USE. (A card used on bubbles waits for a blind: it is not bought.)
+			const c = (V.shopJokers || [])[i];
+			if (c && (c.pick || c.area)) { ctx.toast(c.name + ' is used on bubbles: buy it, and use it during a blind'); return { ok: false }; }
+			if (V.rev >= E.REV_BUYUSE) return act(withJoker({ t: 'joker', i, use: true }));
+			// (a run begun before rules 20 buys it into a card slot, then uses it. The buy's animation is ended first: the
+			// shell takes no action while one plays, and the card was only bought)
+			const r = act({ t: 'joker', i }), at = ((r.ok && ctx.V.cards) || []).length - 1;
+			if (at >= 0) { skip(); act(withJoker({ t: 'use', i: at })); }
 			return r;
 		}
 		case 'use': {

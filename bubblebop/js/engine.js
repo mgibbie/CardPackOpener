@@ -26,6 +26,7 @@
 //           { t: 'cash' }                        after a blind is beaten: take the money, go to the shop
 //           { t: 'buy', i }                      buy shop offer i          { t: 'next' }   leave the shop
 //           { t: 'joker', i }                    buy the shop's joker i    { t: 'reroll' } new jokers in the shop, for money
+//           { t: 'joker', i, use: true }         buy the shop's card i and use it at once (no card slot needed; `joker` as below)
 //           { t: 'sell', i }                     sell your joker i         { t: 'move', i, to }  put your joker i at place `to`
 //           { t: 'use', i, cells? }              use your consumable i (a planet levels its hand up; a tarot that changes
 //                                                cards is used on the bubbles of `cells`, in the order picked)
@@ -63,7 +64,9 @@ import { toView } from '../../micatro/js/engine/view.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 19, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15, REV_FORESIGHT = 16, REV_ENERGY = 17, REV_AUDIT = 18, REV_BELL = 19;
+export const RULES_REV = 20, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15, REV_FORESIGHT = 16, REV_ENERGY = 17, REV_AUDIT = 18, REV_BELL = 19, REV_BUYUSE = 20;
+//  20: BUY & USE IS ONE ACTION (owner, 2026-12-26), Micatro's own: the card is never in your card slots, so it can be
+//      bought and used with them full. Before, the page bought the card into a slot and then used it.
 //  19: CERULEAN BELL (owner, 2026-12-25: "Chain must include it"): one bubble of the board rings, drawn at random, and every
 //      chain has to pass through it, anywhere along its path. After each chain another bubble rings. A Bomb and a Magnet work
 //      anywhere (a Bomb that clears the ringing bubble makes another ring). Before, the blind had no rule on the board.
@@ -684,15 +687,23 @@ function doBuy(a) {
 /** Buy the joker in the shop's slot i (Micatro's own buy: its price, the joker slots). */
 function doJoker(a) {
 	if (phaseNow() !== 'shop') return fail('the shop is not open');
-	const c = G.shop_jokers.cards[a.i | 0];
+	const c = G.shop_jokers.cards[a.i | 0], use = !!a.use;
 	const playing = !!(c && c.base && c.base.suit);   // (a playing card, with Magic Trick: it joins the deck)
 	if (!c || !(c.ability.set === 'Joker' || c.ability.set === 'Planet' || (c.ability.set === 'Tarot' && R.rev >= REV_TAROTS) || (playing && R.rev >= REV_VOUCHERS) || (c.ability.consumeable && R.opts.mods.length))) return fail('that is not for sale');
+	if (use) {
+		if (R.rev < REV_BUYUSE) return fail('buy it, then use it');
+		if (!c.ability.consumeable) return fail('that is not a card to use');
+		if (needsBoard(c)) return fail('that card is used on bubbles: buy it, and use it during a blind');
+		if (Number.isInteger(a.joker) && a.joker >= 0 && !G.jokers.cards[a.joker]) return fail('there is no joker there');
+	}
 	if (c.ability.set === 'Joker' && G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
-	if (c.ability.set !== 'Joker' && !playing && G.consumeables.cards.length >= G.consumeables.config.card_limit) return fail('no room for another card: use or sell one');
+	if (!use && c.ability.set !== 'Joker' && !playing && G.consumeables.cards.length >= G.consumeables.config.card_limit) return fail('no room for another card: use or sell one');
 	if (c.cost > G.GAME.dollars - (G.GAME.bankrupt_at || 0) && c.cost > 0) return fail('not enough money');
-	const r = mAct({ type: 'buy', id: c.sort_id });
+	const target = use && Number.isInteger(a.joker) && a.joker >= 0 ? { joker_targets: [G.jokers.cards[a.joker].sort_id] } : {};
+	const r = mAct({ type: 'buy', id: c.sort_id, ...(use ? { use: true, ...target } : {}) });
 	if (!r.ok) return fail(r.error);
 	evt({ t: 'joker', key: c.config.center.key });
+	if (use) evt({ t: 'use', key: c.config.center.key });
 	return { ok: true };
 }
 /**
@@ -913,7 +924,7 @@ function encode(a) {
 	if (a.t === 'cash') return 'c';
 	if (a.t === 'buy') return 'y' + A64[a.i | 0];
 	if (a.t === 'next') return 'n';
-	if (a.t === 'joker') return 'j' + A64[a.i | 0];
+	if (a.t === 'joker') return a.use ? 'J' + A64[a.i | 0] + jk(a) : 'j' + A64[a.i | 0];
 	if (a.t === 'sell') return 's' + A64[a.i | 0];
 	if (a.t === 'reroll') return 'r';
 	if (a.t === 'move') return 'o' + A64[a.i | 0] + A64[a.to | 0];
@@ -975,6 +986,7 @@ export function decode(acts) {
 			if ((ch === 'u' || ch === 't') && out.rev >= REV_MODS) { const j = A64.indexOf(acts[k++]); if (j < 0) return null; if (j > 0) o.joker = j - 1; }
 			out.push(o);
 		}
+		else if (ch === 'J' && out.rev >= REV_BUYUSE) { const i = A64.indexOf(acts[k++]), j = A64.indexOf(acts[k++]); if (i < 0 || j < 0) return null; out.push({ t: 'joker', i, use: true, ...(j > 0 ? { joker: j - 1 } : {}) }); }
 		else if (ch === 'j' || ch === 's') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: ch === 'j' ? 'joker' : 'sell', i }); }
 		else if (ch === 'o') { const i = A64.indexOf(acts[k++]), to = A64.indexOf(acts[k++]); if (i < 0 || to < 0) return null; out.push({ t: 'move', i, to }); }
 		else if (ch === 'y') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'buy', i }); }
