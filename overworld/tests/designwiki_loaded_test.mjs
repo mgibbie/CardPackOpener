@@ -9,6 +9,7 @@ const GAME = { combos: [...E.COMBO_ORDER], dice: Object.keys(E.DICE_KINDS), leve
 const WORDS = Object.values(E.CHARMS).map((c) => ['charms', c]);
 
 await gameWiki({
+	gl: true,
 	id: ID,
 	min: { rules: 10, combos: 9, dice: 9, levels: E.LEVELS, charms: 12 },
 	more: async ({ page, A, J, M, go }) => {
