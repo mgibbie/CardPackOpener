@@ -2292,6 +2292,7 @@ const GAME_WIKIS = [
   { id: 'marblefall', name: 'Marblefall', file: 'marblefall.js', text: 'Every peg, bin, level and charm, with real drops drawn on the board' },
   { id: 'shadowcircuit', name: 'Shadow Circuit', file: 'shadowcircuit.js', text: 'Every monster, trainer, item, boss rule and arena, with what each does to a line of monsters' },
   { id: 'scoundrel', name: 'Scoundrel', file: 'scoundrel.js', text: 'Every rule and card on the game’s own table, rooms played in every way there is, and the 20 dungeons of a run' },
+  { id: 'pokechess', name: 'PokéChess', file: 'pokechess.js', text: 'Every rule and piece on the game’s own board, the 20 first moves, positions with the battle won and lost, and how the rival thinks' },
 ];
 const gameWikiMods = new Map();
 function gameWiki(g) {

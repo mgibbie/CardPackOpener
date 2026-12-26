@@ -103,12 +103,13 @@ export async function gameWiki(o) {
 				for (let i = 0, last = -1; i < 60; i++) { const n = document.querySelectorAll('#content [data-id]').length; if (n === last) break; last = n; await new Promise((r) => setTimeout(r, 120)); }
 				window.__see();
 				const tiles = [...document.querySelectorAll('#content [data-id]')];
-				return { ids: tiles.map((t) => t.dataset.id), bare: tiles.filter((t) => !window.__pic(t)).map((t) => t.dataset.id), noimg: document.querySelectorAll('#content .gw-noimg').length, pics: document.querySelectorAll('#content img, #content canvas, #content svg, #content .pc-card, #content [data-pic]').length, bad: window.__bad() };
+				return { ids: tiles.map((t) => t.dataset.id), bare: tiles.filter((t) => !window.__pic(t)).map((t) => t.dataset.id), nested: [...document.querySelectorAll('#content a a')].map((a) => a.getAttribute('href')), noimg: document.querySelectorAll('#content .gw-noimg').length, pics: document.querySelectorAll('#content img, #content canvas, #content svg, #content .pc-card, #content [data-pic]').length, bad: window.__bad() };
 			}, v);
 			if (!r) { A(false, `${v} opens`); continue; }
 			const lost = M.pages[s] ? M.pages[s].filter((x) => !r.ids.includes(x)) : [];
 			A(!lost.length, `the page ${v} shows all of its things (${r.ids.length})`, lost.length + ' ' + J(lost.slice(0, 6)));
 			A(!r.bare.length && !r.noimg && r.pics > 0 && !r.bad, `the page ${v}: every tile has a picture (${r.pics} pictures)`, J([r.bare.slice(0, 8), r.noimg, r.bad]));
+			if (r.nested.length) A(false, `the page ${v}: a tile goes to its own page wherever it is clicked (no link inside a link)`, J(r.nested.slice(0, 8)));
 		}
 
 		// ---------- 3. the pictures' files, and the search box's
