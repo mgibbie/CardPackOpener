@@ -675,7 +675,7 @@ export const PLOT_BLOCKED = new Set([
 // those rooms would fire a challenge-flow script and warp the player. The whole
 // family is inert; the native implementation owns these buildings.
 export const plotBlocked = label => typeof label === 'string' && (PLOT_BLOCKED.has(label)
-	|| label.startsWith('BattleFrontier_') || label.startsWith('TrainerHill_')
+	|| /^(Sn_)?BattleFrontier_/.test(label) || label.startsWith('TrainerHill_')
 	|| /_BattleTent/.test(label));
 export const PLOT_ONESHOT = {
 	MeetMomLeftScript: 'jo_mom', MeetMomRightScript: 'jo_mom',

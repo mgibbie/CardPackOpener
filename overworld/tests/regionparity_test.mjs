@@ -117,6 +117,7 @@ for (const label of ['RustboroCity_DevonCorp_3F_EventScript_MeetPresident',
 			const ow = window.__ow;
 			return {
 				frontier: ow.plotBlocked('BattleFrontier_BattleDomeBattleRoom_EventScript_EnterRoom'),
+				snFrontier: ow.plotBlocked('Sn_BattleFrontier_BattleTowerBattleRoom_EventScript_EnterRoom'),
 				hill: ow.plotBlocked('TrainerHill_Entrance_EventScript_Something'),
 				tent: ow.plotBlocked('SlateportCity_BattleTentLobby_EventScript_Whatever'),
 				ice: ow.plotBlocked('SootopolisCity_Gym_1F_EventScript_FallThroughIce'),
@@ -124,7 +125,7 @@ for (const label of ['RustboroCity_DevonCorp_3F_EventScript_MeetPresident',
 				story: ow.plotBlocked('RustboroCity_DevonCorp_3F_EventScript_MeetPresident'),
 			};
 		});
-		A(blocked.frontier && blocked.hill && blocked.tent, 'Battle Frontier / Trainer Hill / battle tents are inert');
+		A(blocked.frontier && blocked.snFrontier && blocked.hill && blocked.tent, 'Battle Frontier / Trainer Hill / battle tents are inert');
 		A(blocked.ice, 'the Sootopolis ice-fall is blocked');
 		A(blocked.ereader, 'the e-Reader trainer stays blocked');
 		A(!blocked.story, 'a real story scene is NOT blocked');
