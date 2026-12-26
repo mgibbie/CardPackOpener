@@ -14,7 +14,7 @@ import { healParty, leadMon, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { openBpShop } from './ow_menukeys.js';
-import { noteFactoryFoe, noteFactoryRun, openFactoryBetween, openFactoryEnd } from './ow_factory.js';   // (the standalone Battle Factory's own screens)
+import { noteFactoryFoe, noteFactoryRun, openFactoryBetween, openFactoryEnd, openFactorySwap } from './ow_factory.js';   // (the Battle Factory's own screens)
 import {
 	MP_ON,
 } from './main.js';
@@ -193,7 +193,8 @@ export function frontierNext() {
 	if (!foe.length) { endFacility(); return; }
 	for (const m of foe) Dex.markSeen(m.speciesId);
 	const info = { displayName: brain ? brain.name : 'FRONTIER TRAINER', defeatText: '', money: 0, boss: !!brain };
-	if (S.factoryStandalone) { noteFactoryFoe(foe, info.displayName); runFrontierBattle(foe, info, tier, brain); return; }   // (its own screen has announced the Brain)
+	if (cfg.rental) noteFactoryFoe(foe, info.displayName);   // (one of them can be yours after the win)
+	if (S.factoryStandalone) { runFrontierBattle(foe, info, tier, brain); return; }   // (its own screen has announced the Brain)
 	if (brain) dialog.open(`The ${cfg.name} BRAIN, ${brain.title} ${brain.name}, blocks your path!`, () => runFrontierBattle(foe, info, tier, brain));
 	else runFrontierBattle(foe, info, null, null);
 }
@@ -210,13 +211,15 @@ function runFrontierBattle(foe, info, tier, brain) {
 			openFactoryBetween(cfg.bpWin + (brain ? 10 : 0), brain && tier);
 			return;
 		}
+		// a rental run: after each win, one of your rentals can be traded for one of the beaten team's
+		const next = cfg.rental ? () => openFactorySwap(frontierNext) : frontierNext;
 		const cont = () => {
 			if (Number.isFinite(cfg.rounds)) {
 				if (frontier.streak >= cfg.rounds) { Frontier.addBP(cfg.bonus || 0); completeFacility(); }
-				else dialog.open(`${cfg.unit || 'Round'} ${frontier.streak} won!  (+${cfg.bpWin} BP)`, frontierNext); // fixed run auto-continues
+				else dialog.open(`${cfg.unit || 'Round'} ${frontier.streak} won!  (+${cfg.bpWin} BP)`, next); // fixed run auto-continues
 			} else {
 				dialog.open(`Win streak: ${frontier.streak}!  (+${cfg.bpWin} BP)\n\nBattle on?   Z = Continue   X = Rest`, declined => {
-					if (declined === 'x') endFacility(); else frontierNext();
+					if (declined === 'x') endFacility(); else next();
 				});
 			}
 		};

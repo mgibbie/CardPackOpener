@@ -84,14 +84,43 @@ try {
 		s = await look(p);
 		A(s.menus.length === 0 && s.open, 'the overworld’s menu keys open nothing', JSON.stringify(s.menus));
 		await p.keyboard.press('x'); await sleep(80); s = await look(p);
-		A(s.open && s.run && s.idx === 1, 'one press of back only moves to REST: a stray X never ends a streak', JSON.stringify(s));
+		A(s.open && s.run && s.idx === 2, 'one press of back only moves to REST: a stray X never ends a streak', JSON.stringify(s));
 		await p.keyboard.press('ArrowLeft'); await sleep(50);
+
+		// SWAP: after a win, one of your rentals for one of the team you just beat (owner, 2026-12-25)
+		const teams = () => p.evaluate(() => { const o = window.__ow, m = x => ({ id: x.speciesId, lv: x.level, hp: x.curHP, max: x.maxHP, ab: x.ability, nat: x.nature, mv: x.moves.map(v => v.id + v.pp).join() }); return { mine: o.frontier.runParty.map(m), foes: o.factoryScreen.foes.map(m), mode: o.factoryScreen.mode, step: o.factoryScreen.step, idx: o.factoryScreen.idx, card: o.factoryScreen.card }; });
+		const before = await teams();
+		A(before.foes.length === 3 && before.foes.every(m => m.lv === 50 && m.hp === m.max), 'the beaten team is on offer whole and healed, though its battle is over', JSON.stringify(before.foes));
+		await p.keyboard.press('z'); await sleep(80); let t = await teams();
+		A(t.mode === 'swap' && t.step === 0, 'SWAP opens the swap', JSON.stringify([t.mode, t.step]));
+		if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, 'factory_swap_give.png') });
+		await p.keyboard.press('ArrowRight'); await p.keyboard.press('z'); await sleep(80); t = await teams();
+		A(t.step === 1, 'the second rental is the one to give', JSON.stringify([t.mode, t.step]));
+		await p.keyboard.press('x'); await sleep(80); t = await teams();
+		A(t.step === 0 && t.idx === 1, 'back returns to it', JSON.stringify([t.step, t.idx]));
+		await p.keyboard.press('z'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await sleep(80);
+		if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, 'factory_swap_take.png') });
+		await p.keyboard.press('z'); await sleep(80); t = await teams();
+		A(JSON.stringify(t.mine) === JSON.stringify([before.mine[0], before.foes[2], before.mine[2]]), 'the third of theirs takes its place, exactly as it was shown', JSON.stringify({ mine: t.mine, before }));
+		A(t.mode === 'between', 'and the between-battles screen is back', t.mode);
+		if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, 'factory_swapped.png') });
+		await p.keyboard.press('x'); await sleep(80); s = await look(p);
+		A(s.idx === 1, 'one swap a win: SWAP is gone, REST is the second button', JSON.stringify(s));
+		await p.keyboard.press('ArrowLeft'); await sleep(50);
+		await p.keyboard.press('z'); await inBattle(p);
+		A(await p.evaluate(id => window.__ow.battle.active.party[1].speciesId === id, before.foes[2].id), 'the next battle is fought with it');
+		await finish(p, 'victory');
+		await p.keyboard.press('ArrowRight'); await p.keyboard.press('z'); await sleep(80);
+		const kept0 = JSON.stringify((await teams()).mine);
+		await p.keyboard.press('x'); await sleep(50); await p.keyboard.press('x'); await sleep(80); t = await teams();
+		A(t.mode === 'between' && JSON.stringify(t.mine) === kept0, 'leaving the swap changes nothing', JSON.stringify([t.mode]));
 
 		await p.evaluate(() => { window.__ow.frontier.streak = 5; });
 		await p.keyboard.press('z'); await finish(p, 'victory'); s = await look(p);
 		A(s.streak === 6 && s.mode === 'between', 'NEXT BATTLE goes on to the next one', JSON.stringify(s));
 		await p.keyboard.press('Enter'); await finish(p, 'victory'); s = await look(p);
 		A(s.symbol === 'silver' && s.streak === 7, 'battle 7 is the Factory Head, whose symbol the screen shows', JSON.stringify(s));
+		t = await teams(); A(t.foes.every(m => m.lv === 50), 'the Factory Head’s level 58 team is offered at the rentals’ level 50', JSON.stringify(t.foes.map(m => m.lv)));
 		await p.keyboard.press('z'); await finish(p, 'defeat'); s = await look(p);
 		A(s.open && s.mode === 'end' && s.lost && s.streak === 7 && !s.run, 'a loss shows the end screen', JSON.stringify(s));
 
@@ -101,7 +130,7 @@ try {
 		A(!s.shop && s.open && s.mode === 'end', 'and closing it comes back', JSON.stringify(s));
 		await p.keyboard.press('ArrowLeft'); await p.keyboard.press('z');
 		A(await inBattle(p), 'PLAY AGAIN goes straight into a new run’s first battle');
-		await finish(p, 'victory'); await p.keyboard.press('x'); await p.keyboard.press('x'); await sleep(200); s = await look(p);
+		await finish(p, 'victory'); await p.keyboard.press('x'); await sleep(50); await p.keyboard.press('x'); await sleep(200); s = await look(p);
 		A(s.open && s.mode === 'end' && !s.lost && s.streak === 1, 'REST ends the run on the end screen', JSON.stringify(s));
 
 		s = await look(p);
@@ -121,8 +150,19 @@ try {
 		await finish(p, 'victory'); let s = await look(p);
 		A(s.open && s.world === 0, `${name} phone: straight to battle, then the between-battles screen`, JSON.stringify(s));
 		A(s.buttons.length === 0, `${name} phone: no overworld buttons on the page`, JSON.stringify(s.buttons));
-		const next = await at(p, 'fact:0'), rest = await at(p, 'fact:1');
+		const next = await at(p, 'fact:0'), rest = await at(p, 'fact:2');
 		A(next && rest && next.on && rest.on && Math.min(next.h, rest.h) >= 32, `${name} phone: both buttons are on the screen and big enough to tap`, JSON.stringify({ next, rest }));
+		// the swap by touch: a tap on a card reads it out, the wide button gives or takes it
+		await tap('fact:1');
+		const team = () => p.evaluate(() => ({ mine: window.__ow.frontier.runParty.map(m => m.speciesId), foes: window.__ow.factoryScreen.foes.map(m => m.speciesId), step: window.__ow.factoryScreen.step, card: window.__ow.factoryScreen.card, mode: window.__ow.factoryScreen.mode }));
+		const t0 = await team(); await tap('fact:2'); let t1 = await team();
+		A(t1.mode === 'swap' && t1.step === 0 && t1.card === 2, `${name} phone: a tap on a rental only reads it out`, JSON.stringify(t1));
+		const boxes = []; for (const id of ['fact:0', 'fact:1', 'fact:2', 'fact:3', 'fact:pick']) boxes.push(await at(p, id));
+		A(boxes.every(b => b && b.on && Math.min(b.w, b.h) >= 32), `${name} phone: everything in the swap is on the screen and big enough to tap`, JSON.stringify(boxes));
+		await tap('fact:pick'); await tap('fact:1');
+		if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `factory_swap_${name}.png`) });
+		await tap('fact:pick'); t1 = await team();
+		A(t1.mode === 'between' && t1.mine.join() === [t0.mine[0], t0.mine[1], t0.foes[1]].join(), `${name} phone: the swap by touch`, JSON.stringify([t0, t1]));
 		await tap('fact:0'); await finish(p, 'defeat'); s = await look(p);
 		A(s.mode === 'end' && s.lost, `${name} phone: NEXT BATTLE by touch`, JSON.stringify(s));
 		await tap('fact:1'); s = await look(p); A(s.shop, `${name} phone: the shop by touch`, JSON.stringify(s));
@@ -144,11 +184,15 @@ try {
 		await finish(p, 'victory');
 		await p.evaluate(() => window.__press(9)); let s = await look(p);   // Start: the overworld's menu
 		A(s.menus.length === 0, 'pad: Start opens no overworld menu', JSON.stringify(s.menus));
-		if (s.open) await p.evaluate(() => window.__press(0));
+		if (s.open) await p.evaluate(() => window.__press(1));   // (the default layout: the right button confirms)
 		A(await inBattle(p), 'pad: A takes NEXT BATTLE', JSON.stringify(await look(p)));
 		await finish(p, 'victory'); await p.evaluate(() => window.__press(15)); s = await look(p);
 		A(s.open && s.idx === 1, 'pad: the d-pad moves between the buttons', JSON.stringify(s));
-		await p.evaluate(() => window.__press(0)); s = await look(p);
+		const ids = await p.evaluate(() => [window.__ow.frontier.runParty, window.__ow.factoryScreen.foes].map(l => l.map(m => m.speciesId)));
+		await p.evaluate(async () => { for (const b of [1, 1, 15, 1]) await window.__press(b); });   // SWAP, give the first, right, take the second
+		A((await p.evaluate(() => window.__ow.frontier.runParty.map(m => m.speciesId))).join() === [ids[1][1], ids[0][1], ids[0][2]].join(), 'pad: a whole swap', JSON.stringify([ids, await p.evaluate(() => { const f = window.__ow.factoryScreen; return [f.mode, f.step, f.idx, f.card, f.give, f.swapped, window.__ow.frontier.runParty.map(m => m.speciesId)]; })]));
+		await p.evaluate(() => window.__press(15)); s = await look(p);
+		await p.evaluate(() => window.__press(1)); s = await look(p);
 		A(s.mode === 'end' && s.world === 0, 'pad: A on REST ends the run, still with no overworld', JSON.stringify(s));
 		await ctx.close();
 	}

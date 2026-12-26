@@ -143,7 +143,7 @@ try {
 			const bp0 = F.getBP(), cfg = F.FACILITIES[id], before = F.getSymbols()[id] || null;
 			ow.startFacility(id);
 			ow.frontier.streak = cfg.rounds - 1;   // (the rounds before it are won)
-			for (let i = 0; i < 60 && !ow.battle.blocking; i++) { if (d.blocking) d.key('z'); await wait(50); }
+			for (let i = 0; i < 160 && !ow.battle.active; i++) { if (d.blocking) d.key('z'); await wait(50); }
 			const a = ow.battle.active, foe = a?.info?.displayName, boss = !!a?.info?.boss;
 			ow.battle.finish('victory');
 			await until(() => d.blocking);
@@ -191,6 +191,39 @@ try {
 	});
 	A(factory.rentalIsGenerated, 'the BATTLE FACTORY uses a generated RENTAL team, not your own party');
 	A(factory.inBattle, 'the BATTLE FACTORY still starts a real battle with the rentals', JSON.stringify(factory));
+
+	// a win in a rental run offers one trade with the team just beaten, then goes on (the Factory's lobby, the Fallarbor tent)
+	const swaps = await page.evaluate(async () => {
+		const ow = window.__ow, d = ow.dialog, f = ow.factoryScreen, wait = (ms) => new Promise(r => setTimeout(r, ms));
+		const until = async (fn) => { for (let i = 0; i < 160 && !fn(); i++) await wait(50); return !!fn(); };
+		const own = JSON.stringify(ow.party), out = {};
+		const key = (k) => { for (const t of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(t, { key: k, code: 'KeyZ', bubbles: true })); };
+		for (const id of ['factory', 'fallarbortent']) {
+			if (id !== 'factory') { ow.frontier.active = false; ow.startFacility(id); for (let i = 0; i < 60 && !ow.battle.blocking; i++) { if (d.blocking) d.key('z'); await wait(50); } }
+			await until(() => ow.battle.active);
+			const lead = ow.frontier.runParty[0].speciesId; ow.battle.finish('victory');
+			await until(() => d.blocking && !ow.battle.blocking);
+			for (let i = 0; i < 40 && d.blocking; i++) { d.key('z'); await wait(50); }
+			const offered = f.open && f.mode === 'swap', theirs = f.foes[0]?.speciesId;
+			await wait(150); key('z');
+			const step = f.step, over = [...document.querySelectorAll('.tbtn, #mp-chat')].filter(e => e.offsetParent || e.getClientRects().length).map(e => e.id);
+			key('z');
+			const mine = ow.frontier.runParty[0].speciesId, on = await until(() => ow.battle.active);
+			out[id] = { offered, over, step, lead, theirs, mine, on, inIt: ow.battle.active?.party[0].speciesId, stuck: document.body.classList.contains('factory-swap') };
+			if (id === 'fallarbortent') {   // its last round: nothing left to swap for
+				ow.frontier.streak = 2; ow.battle.finish('victory'); await until(() => d.blocking && !ow.battle.blocking);
+				for (let i = 0; i < 20 && ow.frontier.active; i++) { if (d.blocking) d.key('z'); await wait(50); }
+				out.last = { open: f.open, over: !ow.frontier.active };
+				for (let i = 0; i < 20 && d.blocking; i++) { d.key('x'); await wait(50); }
+			} else { ow.battle.finish('defeat'); await until(() => d.blocking); for (let i = 0; i < 20 && d.blocking; i++) { d.key('x'); await wait(50); } }
+		}
+		out.own = JSON.stringify(ow.party) === own;
+		return out;
+	});
+	for (const id of ['factory', 'fallarbortent']) A(swaps[id].offered && swaps[id].step === 1 && swaps[id].mine === swaps[id].theirs && swaps[id].inIt === swaps[id].theirs, `${id}: after a win a rental is swapped for one of theirs, and it fights the next battle`, JSON.stringify(swaps));
+	A(!swaps.factory.over.length && !swaps.fallarbortent.over.length && !swaps.factory.stuck, 'nothing of the overworld lies over the swap screen, and it is back afterwards', JSON.stringify(swaps));
+	A(swaps.last.over && !swaps.last.open, 'the tent’s last round offers no swap', JSON.stringify(swaps.last));
+	A(swaps.own, 'and your own party is as it was');
 
 	// ---- standalone Battle Factory mini-game (?factory=1 from the home page) ----
 	// a FRESH visitor with no save should drop straight into a Factory run, and it
