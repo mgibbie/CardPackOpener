@@ -51,6 +51,36 @@ try {
 		A(E.act(S, { t: 'use', i: 0 }).ok && lv(S, h2).level === b2 + 1 && !E.act(S, { t: 'use', i: 0 }).ok, 'a planet is used during a blind too');
 	}
 
+	// ---- Buy & Use, one action (owner, 2026-12-26): the card never takes a slot, so it works with them full
+	{
+		const S = toShop('pl-0', 99, ['j_constellation']), con = Eng._G().jokers.cards[0];
+		for (let n = 0; n < 2; n++) { const j = findPlanet(S); Eng._G().GAME.dollars = 99; E.act(S, { t: 'joker', i: j }); }
+		const i = findPlanet(S); Eng._G().GAME.dollars = 99;
+		const v0 = E.view(S), p = v0.shopJokers[i], hand = Object.keys(v0.handLevels).find((h) => p.text.includes('Level up ' + h + ' ')), held = v0.cards.map((c) => c.key).join();
+		Eng._G().GAME.dollars = 0; const poor = E.act(S, { t: 'joker', i, use: true }), d1 = E.view(S).dollars; Eng._G().GAME.dollars = 99;
+		const jk = v0.shopJokers.findIndex((c) => c.set === 'Joker'), joker = jk >= 0 ? E.act(S, { t: 'joker', i: jk, use: true }) : null;
+		A(!poor.ok && d1 === 0 && joker && !joker.ok && /not a card to use/.test(joker.error) && E.view(S).shopJokers.length === v0.shopJokers.length, 'Buy & Use is refused without the money, and for a joker', [poor, joker]);
+		const no = E.act(S, { t: 'joker', i }), r = E.act(S, { t: 'joker', i, use: true }), v = E.view(S);
+		A(v0.cards.length === 2 && !no.ok && r.ok && v.cards.map((c) => c.key).join() === held && lv(S, hand).level === v0.handLevels[hand].level + 1 && v.dollars === 99 - p.cost && v.shopJokers.length === v0.shopJokers.length - 1 && Math.abs(con.ability.x_mult - 1.1) < 1e-9, 'Buy & Use with both card slots full: the planet is paid for and used (Constellation sees it), and the 2 cards held stay', [no, r, held, v.cards.map((c) => c.key), v.dollars]);
+	}
+	{
+		// a card used on bubbles is not bought by it
+		let S = null, i = -1; for (let k = 0; k < 14 && i < 0; k++) { S = toShop('pl-' + k, 99); for (let n = 0; n < 8 && i < 0; n++) { i = E.view(S).shopJokers.findIndex((c) => c.pick); if (i < 0) { Eng._G().GAME.dollars = 99; E.act(S, { t: 'reroll' }); } } }
+		const d0 = E.view(S).dollars, r = E.act(S, { t: 'joker', i, use: true }), v = E.view(S);
+		A(i >= 0 && !r.ok && /used on bubbles/.test(r.error) && v.dollars === d0 && v.cards.length === 0 && v.shopJokers[i].pick, 'Buy & Use on a card that is used on bubbles is refused, and nothing is bought', [i, r, d0, v.dollars]);
+	}
+	{
+		// in the record: a run played with the money it has, and one begun before rules 20
+		let S = null, i = -1; for (let k = 0; k < 40 && i < 0; k++) { S = toShop('bu-' + k); const v = E.view(S); i = v.shopJokers.findIndex((j) => j.set === 'Planet' && j.cost <= v.dollars); }
+		const r = E.act(S, { t: 'joker', i, use: true }); E.act(S, { t: 'next' }); E.act(S, { t: 'blind' });
+		const R = E.replay(S.seed, S.acts), a = E.view(S), b = R && E.view(R);
+		A(r.ok && /J[A-H]An?B$/.test(S.acts) && b && JSON.stringify([b.handLevels, b.dollars, b.cards]) === JSON.stringify([a.handLevels, a.dollars, a.cards]) && Object.values(a.handLevels).some((h) => h.level > 1), 'Buy & Use is one action of the record, and replays to the same hand levels and money', [r, S.acts]);
+		Eng.newGame(S.seed, 19); const H = { S: { get phase() { return Eng.view().phase; } }, view: () => ({ ...Eng.view(), handLevels: Eng.view().levels }), act: (x) => Eng.act(x) };
+		for (let n = 0; n < 40 && step(H, 'best') !== 'shop'; n++) { /* the Small Blind */ }
+		const old = Eng.act({ t: 'joker', i, use: true }), two = Eng.act({ t: 'joker', i }).ok && Eng.act({ t: 'use', i: 0 }).ok, acts = Eng.view().recipe || Eng._R().acts;
+		A(!old.ok && two && /j[A-H]u[A-H]AA$/.test(acts) && Eng.decode(acts).rev === 19 && Eng.decode(acts.replace(/j([A-H])u.*$/, 'J$1A')) === null, 'a run begun under rules 19 has no such action: it buys, then uses, and its record says so', [old, two, acts]);
+	}
+
 	// ---- packs
 	{
 		const S = toShop('pl-1', 99); let pi = packAt(S, /Celestial/);

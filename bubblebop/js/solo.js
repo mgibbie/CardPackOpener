@@ -12,7 +12,7 @@ import * as G from './engine.js';
 
 export const LEVELS = G.BLINDS;                                           // a "level" is a blind: 24 in a run
 export const STARS = Object.freeze({ PER_LEVEL: G.STARS.BLIND, WIN: G.STARS.WIN });
-export const RULES_REV = G.RULES_REV;
+export const RULES_REV = G.RULES_REV, REV_BUYUSE = G.REV_BUYUSE;
 export const ACTS_MAX = 6000;                                             // (characters: the shell's replay links hold this many)
 export const cleanSeed = (s) => String(s || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
 export const fmt = (n) => Math.round(+n || 0).toLocaleString('en-US');
