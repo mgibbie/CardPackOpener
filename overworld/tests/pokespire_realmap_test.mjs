@@ -121,13 +121,14 @@ const line = (id) => { const l = new Set([id]); for (const x of l) for (const [t
 	const rnd = (rev) => { let Q = newRun({ seed: 77, rev }); Q = actRun(Q, { t: 'pick', i: 0 }); return JSON.stringify({ map: Q.map, region: Q.region, rng: Q.rng }); };
 	A(rnd(31) === rnd(32) && !viewRun(actRun(newRun({ seed: 77 }), { t: 'pick', i: 0 })).places, 'a random region is not touched: the same seed makes the same region and map under both rules');
 }
-// ---------------------------------------------------------------- the first Gyms of Johto and Sinnoh (rules 33)
+// ---------------------------------------------------------------- the first Gyms of Kanto, Johto, Hoenn and Sinnoh (rules 33)
 {
-	// (owner, 2026-12-26, told that these two got much harder with their real teams: "You can lower it a little")
+	// (owner, 2026-12-26, told that Johto's and Sinnoh's got much harder with their real teams: "You can lower it a little"; then "Sure" to Kanto's and Hoenn's)
+	const EASED = ['kanto', 'johto', 'hoenn', 'sinnoh'];
 	const gym = (c, act, rev) => { const R = atMap(c, act, 5, rev), Q = stepOn(R, R.map.rows.length - 1, 'gym', 99); return Q.combat.units.filter((u) => u.side === 'foe').map((u, i) => [u.species, Q.fight.foes[i].level, u.maxHp, u.hp]); };
 	const cut = (c) => { const a = gym(c, 0, 32), b = gym(c, 0, 33); return a.length > 0 && a.length === b.length && b.every(([id, lv, max, hp], i) => id === a[i][0] && lv > 0 && lv === a[i][1] && hp === max && Math.abs(max / a[i][2] - 0.8) < 0.02); };
-	A(cut('johto') && cut('sinnoh'), "Falkner's and Roark's Pokémon have 20% less HP; the teams and levels are as they were", [gym('johto', 0, 32), gym('johto', 0, 33), gym('sinnoh', 0, 33)]);
-	const moved = CAMPAIGN_IDS.flatMap((c) => [0, 1, 2].map((act) => [c, act])).filter(([c, act]) => !(act === 0 && ['johto', 'sinnoh'].includes(c)) && JSON.stringify(gym(c, act, 32)) !== JSON.stringify(gym(c, act, 33)));
+	A(EASED.every(cut), "Brock's, Falkner's, Roxanne's and Roark's Pokémon have 20% less HP; the teams and levels are as they were", EASED.map((c) => [gym(c, 0, 32), gym(c, 0, 33)]));
+	const moved = CAMPAIGN_IDS.flatMap((c) => [0, 1, 2].map((act) => [c, act])).filter(([c, act]) => !(act === 0 && EASED.includes(c)) && JSON.stringify(gym(c, act, 32)) !== JSON.stringify(gym(c, act, 33)));
 	A(moved.length === 0, 'and no other Gym changed', moved);
 }
 // ---------------------------------------------------------------- the runs begun before it
