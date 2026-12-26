@@ -972,6 +972,11 @@ function mapScreen(main, v, L) {
 	const nextRow = v.pos ? v.pos.r + 1 : 0;
 	const INFO = new Map();
 	let showStop = () => {}, hideStop = () => {}, placeStop = () => {};
+	// (rules 32: a campaign's map crosses its region's real places, each on its own land. legs: [{ name, land, from, to }],
+	//  the floors of each in order; none in an older run or a random region)
+	const legs = [];
+	(v.places || []).forEach((p, r) => { const q = p || { name: '', land: th.stops[th.stops.length - 1].land }, last = legs[legs.length - 1]; if (last && last.name === q.name) last.to = r; else legs.push({ name: q.name, land: q.land, from: r, to: r }); });
+	const bands = legs.length ? legs.slice().reverse().map((g, i) => ({ land: g.land, top: i ? (B.y0 + (n - g.to - 1) * F.pitch) / F.tall : 0 })).filter((b, i, a) => !i || b.land !== a[i - 1].land) : null;
 	const league = v.act + 1 >= (v.acts || 4), gym = !league && v.region.gyms ? v.region.gyms[v.act] : null;
 	for (const row of rows) for (const nd of row) {
 		const p = pos(nd.r, nd.c);
@@ -992,6 +997,26 @@ function mapScreen(main, v, L) {
 		const who = nodeTrainer(v, nd);   // (a campaign's Gym Leader, Elite Four member, Champion, rival or villains: the game's own sprite of them)
 		if (who) b.insertAdjacentHTML('beforeend', faceHTML(v.campaign, who, 'on-node'));
 		map.appendChild(b);
+	}
+	// (each place's name stands on its own ground: beside a row of it where the name covers no stop, else in the gap under its
+	//  first row; there and here where the fewest roads run)
+	const mapW = stage.offsetWidth || 1400, colW = (((B.x1 - B.x0) / 100) * mapW) / W, signPx = Math.max(15, F.ns * 0.34);
+	const waits = [3, 2, 4, 1, 5, 0, 6].find((c) => !(rows[0] || []).some((nd) => nd.c === c)) ?? 3;   // (the column your lead waits in before the first step)
+	// (the last stop, a Gym's badge, is larger: it reaches into the gap under it)
+	for (const g of legs) {
+		if (!g.name) continue;
+		const half = (g.name.length * signPx * 0.5 + 18) / 2, x0 = (B.x0 / 100) * mapW, x1 = (B.x1 / 100) * mapW, cx = (c) => x0 + (c + 0.5) * colW;
+		let best = null;
+		for (let r = g.from; r <= g.to; r++) for (const off of [0, -0.46]) for (let x = x0 + half; x <= x1 - half + 1; x += 8) {
+			const big = r === n - 1 ? 0.84 : 0.5, over = off && r < n - 1 ? 0 : (rows[r] || []).filter((nd) => Math.abs(cx(nd.c) - x) < half + F.ns * big + 4).length + (!off && !v.pos && !r && Math.abs(cx(waits) - x) < half + F.ns ? 1 : 0);
+			const at = r + off, roads = rows.flat().filter((nd) => nd.r === Math.floor(at)).reduce((k, nd) => k + nd.next.filter((c) => Math.abs(cx(nd.c) + (cx(c) - cx(nd.c)) * (at - nd.r) - x) < half + 4).length, 0);
+			const cost = over * 100 + roads * 2 + (off ? 3 : 0) + (r - g.from) * 0.4 + Math.abs(x - (x0 + x1) / 2) / 2000;
+			if (!best || cost < best.cost) best = { cost, r: at, x };
+		}
+		const sign = h('div', 'ps-placesign' + (nextRow - 1 > g.to ? ' past' : ''), esc(g.name)), p = best ? { x: (best.x / mapW) * 100, y: pos(best.r, 0).y } : { x: (B.x0 + B.x1) / 2, y: pos(g.from - 0.46, 0).y };
+		sign.dataset.from = g.from; sign.dataset.to = g.to; sign.dataset.land = g.land;
+		sign.style.left = p.x + '%'; sign.style.top = p.y + '%';
+		map.appendChild(sign);
 	}
 	// (G5: the road you have walked on this map, remembered from frame to frame; a step to a node the last one leads to is a road walked)
 	const mkey = v.region.name + ':' + (v.campaign || '') + ':' + v.act + ':' + rows.length, at = v.pos ? { r: v.pos.r, c: v.pos.c } : null;
@@ -1068,7 +1093,9 @@ function mapScreen(main, v, L) {
 		const who = nd.type === 'gym' && gym ? gym.leader : nodeTrainer(v, nd);
 		const lead = nd.type === 'gym' && gym ? `<div class="ps-stopwho">${faceHTML(v.campaign, gym.leader)}<span><b>${esc(gym.leader)}</b> ${typeChip(gym.type)}</span></div>` : who ? `<div class="ps-stopwho">${faceHTML(v.campaign, who)}<span><b>${esc(who)}</b></span></div>` : '';
 		const where = nd.r < nextRow ? (v.pos && v.pos.r === nd.r && v.pos.c === nd.c ? 'You are here' : 'Behind you') : I.can ? (I.off ? 'Off the path: Fast Ball' : 'You can go here now') : nd.r - nextRow === 0 ? 'No road from where you stand' : `${nd.r - nextRow + 1} stops ahead`;
-		card.innerHTML = `<div class="ps-stophead">${NODE[nd.type] ? nodeIcon(nd.type) : ''}<b>${esc(I.name)}</b><span class="ps-stoprow">Row ${nd.r + 1} of ${n}</span></div>${lead}<div class="ps-stoptext">${esc(STOP_TEXT[nd.type] || '')}</div><div class="ps-stopwhere${I.can ? ' can' : ''}">${esc(where)}</div>`;
+		// (rules 32: the real place it is in and, at a wild fight or tall grass, the Pokemon that live there)
+		const at32 = v.places && v.places[nd.r], lives = at32 && at32.wild && (nd.type === 'fight' || nd.type === 'grass') ? `<div class="ps-stopwild" title="${esc('Wild here: ' + at32.wild.map((id) => (SPECIES[id] || { n: id }).n).join(', '))}">${at32.wild.map((id) => `<span data-id="${esc(id)}">${img(id, false, 'ps-wildspr')}</span>`).join('')}</div>` : '';
+		card.innerHTML = `<div class="ps-stophead">${NODE[nd.type] ? nodeIcon(nd.type) : ''}<b>${esc(I.name)}</b><span class="ps-stoprow">Row ${nd.r + 1} of ${n}</span></div>${lead}${at32 && at32.name ? `<div class="ps-stopplace">${esc(at32.name)}</div>` : ''}<div class="ps-stoptext">${esc(STOP_TEXT[nd.type] || '')}</div>${lives}<div class="ps-stopwhere${I.can ? ' can' : ''}">${esc(where)}</div>`;
 		// (stage 5: the ways through this stop to the end of the map are lit, and what lies on them is counted)
 		const way = nd.r >= nextRow && !I.off ? routeThrough(rows, v.pos, nd) : null;
 		if (way && way.roads.length) {
@@ -1116,7 +1143,7 @@ function mapScreen(main, v, L) {
 		const nodes = rows.flat().map((nd) => { const p = pos(nd.r, nd.c); return { r: nd.r, c: nd.c, type: nd.type, px: p.x / 100, py: p.y / 100 }; });
 		const ix = new Map(nodes.map((nd, i) => [nd.r + ',' + nd.c, i])), edges = [];
 		for (const nd of rows.flat()) for (const c of nd.next) { const j = ix.get((nd.r + 1) + ',' + c); if (j != null) edges.push([ix.get(nd.r + ',' + nd.c), j]); }
-		MAPSCENE.show(map, { land: stop.land, seed: v.region.name + ':' + v.act, nodes, edges, walked: mapTrail.roads, lit: at ? [...go].filter((c) => has(L, { t: 'go', c })).map((c) => [{ r: at.r, c: at.c }, { r: at.r + 1, c }]) : [], tint: gym ? TYPE_COL[gym.type] : null, animate: stepped });
+		MAPSCENE.show(map, { land: stop.land, bands, seed: v.region.name + ':' + v.act, nodes, edges, walked: mapTrail.roads, lit: at ? [...go].filter((c) => has(L, { t: 'go', c })).map((c) => [{ r: at.r, c: at.c }, { r: at.r + 1, c }]) : [], tint: gym ? TYPE_COL[gym.type] : null, animate: stepped });
 	});
 	// beside it: where you are in the region, and who waits at the end of this map
 	const side = h('div', 'ps-mapside');

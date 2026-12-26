@@ -73,7 +73,8 @@ try {
 		//  shadows lie on the ground. This one is about the SPACE: where things stand and how they slide. It looks at the
 		//  scene unlit, as M1 left it.)
 		await page.evaluate(() => window.__pokespire.stageLight(false));
-		await page.evaluate(() => window.__pokespire.newRun('kanto'));
+		// (a run of rules 31: its first fight is in Viridian Forest; since rules 32 Kanto sets out on Route 1, a meadow)
+		await page.evaluate(async () => { await window.__pokespire.newRun('kanto'); window.__pokespire.run().rev = 31; });
 		await waitFor(() => page.evaluate(() => { const v = window.__pokespire.view(); return !!v && v.phase === 'starter'; }), 8000);
 		await page.evaluate(() => window.__pokespire.act({ t: 'pick', i: 0 }));
 		await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'map'), 8000);

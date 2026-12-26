@@ -14,6 +14,7 @@ import { ITEMS } from '/pokespire/js/items.js';
 import { ITEM_ICON } from '/pokespire/js/itemicons.js';
 import { KEYWORD_NAMES, STATUS_KEYS, statusWord, tipsOfCard } from '/pokespire/js/words.js';
 import { CAMPAIGNS, CAMPAIGN_IDS, STORY, BADGES } from '/pokespire/js/campaigns.js';
+import { trainersOf, foundIn, placesOf, NATIVE, WILD_GROWS } from '/pokespire/js/realmap.js';
 import { REGIONS, badgeArt, badgeSVG, isCrystal, regionMapSVG } from '/pokespire/js/themes.js';
 import { faceHTML, portraitOf, TALE } from '/pokespire/js/story.js';
 import { EVENTS, LEVELS, ACTS, MONEY, PRICE, priceTier, NODE_ODDS, REST_HEAL, KEY_FROM_ELITE, SPIRE, XP, xpNeed, TEAM_MAX, isLegendary, isFinal, stageOf, fromRegion } from '/pokespire/js/run.js';
@@ -75,24 +76,31 @@ function before(id) {
 const STONES = { tartapple: 'Tart Apple', sweetapple: 'Sweet Apple', syrupyapple: 'Syrupy Apple', linkingcord: 'Linking Cord', firestone: 'Fire Stone', icestone: 'Ice Stone', auspiciousarmor: 'Auspicious Armor', maliciousarmor: 'Malicious Armor', thunderstone: 'Thunder Stone', deepseatooth: 'Deep Sea Tooth', deepseascale: 'Deep Sea Scale', moonstone: 'Moon Stone', sunstone: 'Sun Stone', duskstone: 'Dusk Stone', metalalloy: 'Metal Alloy', reapercloth: 'Reaper Cloth', waterstone: 'Water Stone', leafstone: 'Leaf Stone', prismscale: 'Prism Scale', shinystone: 'Shiny Stone', razorfang: 'Razor Fang', ovalstone: 'Oval Stone', dawnstone: 'Dawn Stone', metalcoat: 'Metal Coat', kingsrock: 'King’s Rock', unremarkableteacup: 'Unremarkable Teacup', upgrade: 'Up-Grade', dubiousdisc: 'Dubious Disc', dragonscale: 'Dragon Scale', crackedpot: 'Cracked Pot', galaricacuff: 'Galarica Cuff', galaricawreath: 'Galarica Wreath', razorclaw: 'Razor Claw', whippeddream: 'Whipped Dream' };
 const evoWords = (how, p) => (how === 'level' ? 'Level ' + p : how === 'item' ? STONES[p] || cap1(p) : cap1(how));
 let WHO = null;
+/** A species as it is when it has grown as far as levels take it. */
+const grownUp = (id) => { for (let k = 0; k < 3; k++) { const e = (SPECIES[id].e || []).find(([t, how]) => how === 'level' && SPECIES[t]); if (!e) break; id = e[0]; } return id; };
+/** A real team as species: a starter's place in it (whose depends on yours) is any of the three. */
+const teamOf = (c, team) => [...new Set(team.flatMap((x) => (x[0] === '$' ? CAMPAIGNS[c].starters.map(grownUp) : [x])))];
 /** Which trainers have this Pokémon: [{ c (campaign), what, name }]. */
-function trainersOf(id) {
+function whoHas(id) {
   if (!WHO) {
     WHO = new Map();
-    const add = (team, x) => { for (const sp of new Set(team)) { if (!WHO.has(sp)) WHO.set(sp, []); WHO.get(sp).push(x); } };
+    const add = (team, x) => { for (const sp of new Set(team)) { const l = WHO.get(sp) || WHO.set(sp, []).get(sp); if (!l.some((y) => y.c === x.c && y.what === x.what && y.name === x.name)) l.push(x); } };
     for (const c of CAMPAIGN_IDS) {
-      const C = CAMPAIGNS[c];
-      add(C.starters, { c, what: 'Starter', name: '' });
-      C.gyms.forEach((g, i) => add(g.team, { c, what: 'Gym ' + (i + 1), name: g.name }));
-      C.e4.forEach((e) => add(e.team, { c, what: 'Elite Four', name: e.name }));
-      add(C.champion.team, { c, what: 'Champion', name: C.champion.name });
-      add(C.rival.team, { c, what: 'Rival', name: C.rival.name });
-      add(C.villain.grunts, { c, what: 'Grunts', name: C.villain.name });
-      add(C.villain.boss.team, { c, what: 'Leads ' + C.villain.name, name: C.villain.boss.name });
+      const V = CAMPAIGNS[c].villain, WHAT = { gym: (t) => 'Gym ' + (t.act + 1), e4: () => 'Elite Four', champion: () => 'Champion', rival: () => 'Rival', villain: () => 'Grunts', boss: () => 'Leads ' + V.name };
+      add(CAMPAIGNS[c].starters, { c, what: 'Starter', name: '' });
+      for (const t of trainersOf(c)) add(teamOf(c, t.team), { c, what: WHAT[t.what](t), name: t.name });
     }
   }
   return WHO.get(id) || [];
 }
+/** Who lives in a real place, the commonest first: [[species, its share of the wild fights there]]. The region's own count more. */
+function livesIn(c, place) {
+  const l = place.wild.map(([id, w]) => [id, w * (fromRegion(id, c) ? NATIVE : 1)]), sum = l.reduce((n, [, w]) => n + w, 0);
+  return l.map(([id, w]) => [id, w / sum]).sort((a, b) => b[1] - a[1]);
+}
+const share = (x) => (x < 0.01 ? 'under 1%' : pct(x));
+/** The places one map of a campaign crosses (the League's has one floor of road). */
+const roadOf = (c, act) => (act >= 8 ? placesOf(c, act).slice(-1) : placesOf(c, act));
 
 const TIERS = [
   ['', 'Everyday key items', 'Found in treasure, on Ace Trainers, at every tenth level a Pokémon reaches, and at Poké Marts, as often as a common one.'],
@@ -192,6 +200,8 @@ function scene(land, seed, event) {
 }
 /** (a scene is painted at the size it has on the page, so once the page is up) */
 const paintScenes = () => { const now = scenes; scenes = []; for (const f of now) f(); };
+/** One that may join the page later (behind a "Show all"). */
+const laterScene = (land, seed) => { const el = scene(land, seed); requestAnimationFrame(() => { if (el.isConnected) paintScenes(); }); return el; };
 
 // ---------------------------------------------------------------- the overview
 function overview() {
@@ -277,14 +287,14 @@ function monPage(id) {
   const learnt = [], seen = new Set();
   for (const [lv, m] of levelUp(id)) if (CARD.has(m) && !seen.has(m)) { seen.add(m); learnt.push([lv, m]); }
   const other = otherMoves(id).filter((m) => CARD.has(m) && !seen.has(m)).sort((a, b) => byName(CARD.get(a), CARD.get(b)));
-  const deck = [...starterDeck(id, 5).reduce((m, c) => m.set(c, (m.get(c) || 0) + 1), new Map())], abil = (s.a || []).filter((a) => ABILITY.has(a)), has = trainersOf(id), reg = regionOf(id), legend = isLegendary(id);
+  const deck = [...starterDeck(id, 5).reduce((m, c) => m.set(c, (m.get(c) || 0) + 1), new Map())], abil = (s.a || []).filter((a) => ABILITY.has(a)), has = whoHas(id), legend = isLegendary(id), homes = foundIn(id), young = before(id).filter((x) => foundIn(x).length);
   const evo = (s.e || []).filter(([t]) => SPECIES[t]), byLv = evo.filter(([, how, p]) => how === 'level' && p != null);
   K.page({
     section: 'pokemon', sectionName: 'Pokémon', title: monName(id), art: sprite(id, 'gw-pix gw-bigspr'), chips: types(s.t),
     facts: [
       ['Number', s.d > 0 ? dexNo(s) : 'One of this site’s original Pokémon'],
       ['HP', [5, 16, 30, 44].map((l) => `${hpFor(l, 'you')} at level ${l}`).join(' · ')],
-      ['In a run', legend ? 'Legendary: never a wild fight, a starter or a catch.' : ['Wild in ', reg ? [K.link(K.at('regions', reg), CAMPAIGNS[reg].name), ' and in '] : null, 'random regions.', canStart(id) ? ' It can be a random region’s starter.' : '']],
+      ['In a run', legend ? 'Legendary: never a wild fight, a starter or a catch.' : [homes.length ? ['Wild in ', [...new Set(homes.map((x) => x.campaign))].map((c, k) => [k ? ', ' : '', K.link(K.at('regions', c), CAMPAIGNS[c].name)]), ', and in random regions.'] : young.length ? ['Wild in random regions. In a campaign, a wild ', K.link(K.at('pokemon', young[0]), monName(young[0])), ' may have grown into it.'] : 'Wild in random regions only.', canStart(id) ? ' It can be a random region’s starter.' : '']],
       ['Evolves', byLv.length ? byLv.map(([t, , p], k) => [k ? ', ' : '', k ? 'or ' : 'Into ', K.link(K.at('pokemon', t), monName(t)), ' at level ' + p]) : evo.length ? 'Not during a run: only evolutions by level happen.' : 'No'],
       ['Elsewhere', W.DB.pokemon[id] ? K.link('#/pokemon/' + id, 'Its page in the main Pokédex') : null],
     ],
@@ -294,8 +304,10 @@ function monPage(id) {
       K.sect('Its first deck', 'What it has when it joins you at level 5. One caught later knows later moves.', K.grid('cards', deck.map(([c, n]) => cardTile(c, n > 1 ? '×' + n : null)))),
       K.sect('Cards it learns by level', null, learnt.length ? K.capped(learnt, ([lv, m]) => cardTile(m, 'Level ' + lv), 'cards', 30) : null),
       K.sect('Cards it can be taught', 'Its TM, tutor and egg moves.', other.length ? K.capped(other, (m) => cardTile(m), 'cards', 18) : null),
+      K.sect('Where it lives', 'The places of the campaigns it is wild in, and how many of the wild fights there are with it.', homes.length ? K.capped(homes, (x) => K.tile({ href: K.at('regions', x.campaign), art: laterScene(x.place.land, x.place.name), name: x.place.name, meta: `${CAMPAIGNS[x.campaign].name} · map ${x.act + 1}`, text: share(livesIn(x.campaign, x.place).find(([y]) => y === id)[1]) + ' of wild fights', cls: 'row place' }), 'wide', 9) : null),
       K.sect('Who has it', null, has.length ? K.grid('wide', has.map((x) => K.tile({ href: K.at('regions', x.c), art: x.name ? person(x.c, x.name) : sprite(id), name: x.name || CAMPAIGNS[x.c].name, meta: x.what + (x.name ? ' · ' + CAMPAIGNS[x.c].name : ''), cls: 'row' }))) : null),
     ],
+    after: paintScenes,
     ...K.beside(MONS, MONS.findIndex((m) => m.id === id), (m) => K.at('pokemon', m.id), (m) => monName(m.id)),
   });
 }
@@ -443,7 +455,7 @@ function itemPage(id) {
 
 // ---------------------------------------------------------------- regions
 function regionsView() {
-  K.put('regions', [K.heading('Regions', 'Nine campaigns. Each is a run through its region’s eight Gyms, with that region’s Pokémon, its rival, its villains and its own League.'),
+  K.put('regions', [K.heading('Regions', 'Nine campaigns. Each is a run through its region’s eight Gyms, across its real places, with its rival, its villains and its own League.'),
     h('div', { class: 'gw-regions' }, CAMPAIGN_IDS.map((c) => { const C = CAMPAIGNS[c]; return h('a', { class: 'gw-region', href: K.at('regions', c), 'data-id': c }, h('span', { class: 'gw-regmap' }, mapOf(c)), h('span', { class: 'gw-txt' }, h('b', { class: 'gw-nm' }, C.name), h('span', { class: 'gw-meta' }, REGIONS[c].motto), h('span', { class: 'gw-row' }, C.starters.map((s) => sprite(s))), h('span', { class: 'gw-row sm' }, C.gyms.map((g, i) => badgePic(g.type, c, i))))); })),
     K.sect('Or a random region', null, h('p', null, 'A run can also be in a region made up for it: three Gyms, an Elite Four and a Champion with names and types of their own, and 60 families of Pokémon from every generation and this site’s originals.'))], { title: 'Regions' });
 }
@@ -451,17 +463,22 @@ function regionPage(c) {
   const C = CAMPAIGNS[c];
   if (!C) return K.notFound();
   const team = (list) => h('div', { class: 'gw-team' }, [...new Set(list)].map((s) => h('a', { href: K.at('pokemon', s), title: monName(s) }, sprite(s), h('span', null, monName(s)))));
-  const met = { rival: `${C.rival.name}, your rival`, villain: `${C.villain.name} grunts`, boss: `${C.villain.boss.name} of ${C.villain.name}` }, wild = MONS.filter((m) => regionOf(m.id) === c && !isLegendary(m.id));
+  const met = { rival: `${C.rival.name}, your rival`, villain: `${C.villain.name} grunts`, boss: `${C.villain.boss.name} of ${C.villain.name}` }, real = trainersOf(c), theirs = (what) => teamOf(c, real.filter((t) => t.what === what).flatMap((t) => t.team)),
+    wild = MONS.filter((m) => foundIn(m.id).some((x) => x.campaign === c));
   const who = (name, title, type, list, extra) => h('div', { class: 'gw-trainer' }, h('div', { class: 'gw-tface' }, person(c, name)), h('div', { class: 'gw-tinfo' }, h('b', { class: 'gw-nm' }, name), h('div', { class: 'gw-meta' }, title), h('div', { class: 'gw-chips' }, type && TYPES.includes(type) ? types([type]) : null, extra), team(list)));
   K.page({
     section: 'regions', sectionName: 'Regions', title: C.name, art: h('div', { class: 'gw-bigmap' }, mapOf(c)), chips: [K.chip(REGIONS[c].motto)], lead: TALE[c].open,
     facts: [['The story', TALE[c].plot], ['Starters', team(C.starters)]],
     body: [
-      K.sect('The road', 'One map a stop, with the Gym at its end.', h('div', { class: 'gw-stops' }, REGIONS[c].stops.map((st, i) => h('div', { class: 'gw-stop' }, scene(st.land, c + i), h('div', { class: 'gw-stoptxt' }, h('b', null, `${i + 1}. ${st.place}`), h('span', { class: 'muted' }, C.gyms[i] ? `Ends at ${C.gyms[i].name}’s Gym in ${C.gyms[i].town}.` : 'The Elite Four and the Champion.'), STORY[i] ? h('span', { class: 'muted' }, 'On the way: ' + met[STORY[i]] + '.') : null))))),
-      K.sect('Gym Leaders', null, h('div', { class: 'gw-trainers' }, C.gyms.map((g, i) => who(g.name, `Gym ${i + 1} · ${g.town}`, g.type, g.team, h('a', { class: 'gw-inl gw-badge', href: K.at('relics', badgeOf(g.type).id) }, badgePic(g.type, c, i), BADGES[c][i]))))),
-      K.sect('The Elite Four and the Champion', null, h('div', { class: 'gw-trainers' }, C.e4.map((e) => who(e.name, 'Elite Four', e.type, e.team)), who(C.champion.name, 'Champion', C.champion.type, C.champion.team))),
-      K.sect('Your rival, and the villains', null, h('div', { class: 'gw-trainers' }, who(C.rival.name, 'Your rival, who also has the starter that beats yours', null, C.rival.team), who(C.villain.name, 'Grunts', null, C.villain.grunts), who(C.villain.boss.name, 'Leads ' + C.villain.name, C.villain.boss.type, C.villain.boss.team))),
-      K.sect('Pokémon of the region', mons(wild.length) + ' you can meet in the wild.', K.capped(wild, (m) => monTile(m.id), 'mons', 36)),
+      K.sect('The road', `Each map crosses the real places on the way to its Gym, in order. The share is how many of the wild fights there are with that Pokémon; the region’s own turn up ${NATIVE === 2 ? 'twice' : NATIVE + ' times'} as often as in the games. A wild Pokémon ${WILD_GROWS} levels past the one it evolves at is met evolved.`,
+        REGIONS[c].stops.map((st, i) => h('div', { class: 'gw-leg' }, h('h3', null, i < 8 ? `Map ${i + 1}: to ${C.gyms[i].town}` : 'The League'),
+          h('p', { class: 'muted' }, C.gyms[i] ? `Ends at ${C.gyms[i].name}’s Gym.` : 'The road there, then the Elite Four and the Champion.', STORY[i] ? ` On the way: ${met[STORY[i]]}.` : null),
+          h('div', { class: 'gw-stops' }, roadOf(c, i).map((p) => h('div', { class: 'gw-stop' }, scene(p.land, p.name), h('div', { class: 'gw-stoptxt' }, h('b', null, p.name),
+            h('div', { class: 'gw-team' }, livesIn(c, p).map(([x, n]) => h('a', { href: K.at('pokemon', x), title: monName(x) }, sprite(x), h('span', null, monName(x)), h('span', { class: 'muted' }, share(n)))))))))))),
+      K.sect('Gym Leaders', null, h('div', { class: 'gw-trainers' }, C.gyms.map((g, i) => who(g.name, `Gym ${i + 1} · ${g.town}`, g.type, real.find((t) => t.what === 'gym' && t.act === i).team, h('a', { class: 'gw-inl gw-badge', href: K.at('relics', badgeOf(g.type).id) }, badgePic(g.type, c, i), BADGES[c][i]))))),
+      K.sect('The Elite Four and the Champion', null, h('div', { class: 'gw-trainers' }, C.e4.map((e) => who(e.name, 'Elite Four', e.type, real.find((t) => t.what === 'e4' && t.name === e.name).team)), who(C.champion.name, 'Champion', C.champion.type, theirs('champion')))),
+      K.sect('Your rival, and the villains', null, h('div', { class: 'gw-trainers' }, who(C.rival.name, 'Your rival, who also has the starter that beats yours', null, theirs('rival')), who(C.villain.name, 'Grunts', null, theirs('villain')), who(C.villain.boss.name, 'Leads ' + C.villain.name, C.villain.boss.type, theirs('boss')))),
+      K.sect('Every wild Pokémon here', mons(wild.length) + ' live on these roads.', K.capped(wild, (m) => monTile(m.id), 'mons', 36)),
     ],
     after: paintScenes,
     ...K.beside(CAMPAIGN_IDS, CAMPAIGN_IDS.indexOf(c), (x) => K.at('regions', x), (x) => CAMPAIGNS[x].name),

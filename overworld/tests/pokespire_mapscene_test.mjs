@@ -103,7 +103,7 @@ try {
 		const s0 = await ms();
 		A(lay.n === 1 && Math.abs(lay.w - lay.cw / 2) <= 1 && Math.abs(lay.h - lay.ch / 2) <= 1 && lay.pe === 'none' && lay.px === 'pixelated' && lay.hidden === 'true' && lay.svg === 0 && lay.at === 1 && lay.at < lay.node && lay.topIsNode, `[${name}] one canvas covers the map at half the stage's size, under the nodes; it takes no tap`, lay);
 		A(lay.clear === 0 && lay.cols >= 8 && lay.has && lay.veil === 'hidden' && lay.lines === 'hidden' && lay.linesIn, `[${name}] it is wholly painted, in many colours; the old picture's veil and dotted lines are still in the page but not shown over it`, [lay.clear, lay.cols]);
-		A(s0.land === 'forest' && s0.nodes > 20 && s0.roads >= s0.nodes - 6 && s0.things > 50 && s0.marks >= s0.nodes && s0.painted === 1 && s0.walked === 0 && !s0.walking && !s0.running, `[${name}] the road to Pewter City: forest land, ${s0.nodes} nodes with a landmark each, ${s0.roads} roads, painted once, and at rest no timer runs`, s0);
+		A(s0.lands.join() === 'forest,meadow' && s0.nodes > 20 && s0.roads >= s0.nodes - 6 && s0.things > 50 && s0.marks >= s0.nodes && s0.painted === 1 && s0.walked === 0 && !s0.walking && !s0.running, `[${name}] the road to Pewter City: Viridian Forest at the head, the meadows of Routes 1, 22 and 2 before it, ${s0.nodes} nodes with a landmark each, ${s0.roads} roads, painted once, and at rest no timer runs`, s0);
 		await shot('1_map');
 
 		// ---- the nodes are square tiles on the land, and can still be pressed; your lead Pokémon waits below

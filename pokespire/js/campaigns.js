@@ -4,10 +4,12 @@
 // Elite Four and Champion with their types, plus the rival and the villain team as elite fights on the way. Losing
 // ends a campaign, as it does a run.
 //
-// The owner's rule wins over the canon where they meet: every Pokemon in a campaign is from that region (by its
-// National Dex number, plus that region's own forms), so a leader whose canon ace is from another region fights with
-// one of this region's Pokemon of their type instead (Johto's Falkner: Noctowl, not Pidgeotto). Alola's trial captains
-// and kahunas stand in its Gyms' places; Galar's Champion Cup finalists stand in its Elite Four's.
+// Alola's trial captains and kahunas stand in its Gyms' places; Galar's Champion Cup finalists stand in its Elite Four's.
+//
+// THE TEAMS HERE ARE THOSE OF RUNS BEGUN BEFORE RULES 32, and must not change: such a run (or a replay of one) still meets
+// them. In them every Pokemon is from the region (by its National Dex number, plus that region's own forms), so a leader
+// whose canon ace is from another has one of this region's instead (Falkner: Noctowl, not Pidgeotto). From rules 32 the
+// owner asked for the real teams and the real places ("We want to make it realistic", 2026-12-26): those are in realmap.js.
 //
 // team: [ace, ...partners] (species ids in pokespire/js/species.js); the first is the ace.
 

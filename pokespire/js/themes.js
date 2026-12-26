@@ -102,9 +102,10 @@ export function themeOf(v) {
 	if (!v || !v.region) return REGIONS.kanto;
 	return (v.campaign && REGIONS[v.campaign]) || randomRegion(v.region.name, v.region.towns);
 }
-/** Where the run is now: { place, land } (a Gym, the Elite Four and the Champion are fought indoors). */
+/** Where the run is now: { place, land } (a Gym, the Elite Four and the Champion are fought indoors). A campaign since
+ *  rules 32 crosses its region's real places (viewRun's place); an older run and a random region have the map's one stop. */
 export function stopOf(v) {
-	const th = themeOf(v), s = th.stops[Math.min(v.act || 0, th.stops.length - 1)] || T('', 'meadow');
+	const th = themeOf(v), s = v.place ? { place: v.place.name, land: v.place.land } : th.stops[Math.min(v.act || 0, th.stops.length - 1)] || T('', 'meadow');
 	const t = v.fight && v.fight.type;
 	if (t === 'gym' || t === 'e4' || t === 'champion') return { place: s.place, land: 'arena' };
 	return s;

@@ -28,6 +28,7 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 const Fx = await import('../../pokespire/js/movefx.js');
 const St = await import('../../pokespire/js/story.js');
 const { CAMPAIGNS, CAMPAIGN_IDS, STORY } = await import('../../pokespire/js/campaigns.js');
+const { trainersOf } = await import('../../pokespire/js/realmap.js');
 const { MOVE_CARDS } = await import('../../pokespire/js/cards.js');
 const { CARD } = await import('../../pokespire/js/combat.js');
 const clean = (h) => !/NaN|undefined|Infinity/.test(h) && (h.match(/<svg/g) || []).length === (h.match(/<\/svg>/g) || []).length && (h.match(/<g[ >]/g) || []).length === (h.match(/<\/g>/g) || []).length;
@@ -140,13 +141,13 @@ const powerOf = (c) => { const d = (c.fx || []).find((f) => f.op === 'dmg'); ret
 		A(none.length === 0 && wrong.length === 0, 'everyone in all 9 campaigns is shown by a sprite of their OWN, under their own name: nobody by a Pokémon, nobody by a borrowed trainer class, no two in a campaign by the same one', { none, wrong });
 		A(Object.values(St.STANDINS).every((S) => Object.keys(S).length === 0) && /unova_elesa\.png/.test(St.faceHTML('unova', 'Elesa')) && /kalos_viola\.png/.test(St.faceHTML('kalos', 'Viola')) && /paldea_star\.png/.test(St.faceHTML('paldea', 'Team Star')) && /galar_rose\.png/.test(St.faceHTML('galar', 'Chairman Rose')) && /johto_archer\.png/.test(St.faceHTML('johto', 'Archer')) && St.standInOf('kalos', 'Viola') === '' && St.standInOf(null, 'Viola') === '' && St.standInOf('kalos', 'constructor') === '', 'no stand-in is left in use: Elesa, Viola, Team Star, Chairman Rose and Archer each find their own figure');
 		// (the fallbacks still work for a trainer added later with no sprite: a stand-in, then the ace: owner, 2026-12-14)
-		const keep = St.FACES.kalos.Clemont, lead = CAMPAIGNS.kalos.gyms.find((g) => g.name === 'Clemont').team[0];
+		const keep = St.FACES.kalos.Clemont, lead = trainersOf('kalos').find((g) => g.name === 'Clemont').team[0];   // (rules 32: his real team's)
 		let hs = '', ha = '';
 		delete St.FACES.kalos.Clemont;
 		St.STANDINS.kalos = { Clemont: '/overworld/data/people/super_nerd.png' };
 		try { hs = St.faceHTML('kalos', 'Clemont'); delete St.STANDINS.kalos; ha = St.faceHTML('kalos', 'Clemont'); } finally { delete St.STANDINS.kalos; St.FACES.kalos.Clemont = keep; }
 		A(/ps-standin/.test(hs) && /super_nerd\.png/.test(hs) && /aria-label="Clemont"/.test(hs) && !/ps-ace/.test(hs), 'a trainer with no sprite of their own would wear a stand-in the overworld has, under their own name');
-		A(/ps-ace/.test(ha) && ha.includes('aria-label="Clemont: ' + SPECIES[lead].n + '"') && ha.includes('data-ace="' + lead + '"') && ha.includes('/overworld/data/pokemon/' + SPECIES[lead].p) && fs.existsSync(path.join(ROOT, 'overworld/data/pokemon', SPECIES[lead].p)) && St.aceOf('unova', 'Elesa') === 'zebstrika' && St.aceOf('galar', 'Leon') === 'dragapult' && St.aceOf('paldea', 'Team Star') === 'shroodle' && St.aceOf('johto', 'Archer') === 'houndoom' && St.aceOf('unova', 'Nobody') === '' && St.aceOf(null, 'Elesa') === '' && /kalos_clemont\.png/.test(St.faceHTML('kalos', 'Clemont')), 'and with no stand-in either, would be shown by the Pokémon that leads their team, named beside theirs (Clemont has his own figure again after)');
+		A(/ps-ace/.test(ha) && ha.includes('aria-label="Clemont: ' + SPECIES[lead].n + '"') && ha.includes('data-ace="' + lead + '"') && ha.includes('/overworld/data/pokemon/' + SPECIES[lead].p) && fs.existsSync(path.join(ROOT, 'overworld/data/pokemon', SPECIES[lead].p)) && St.aceOf('unova', 'Elesa') === 'zebstrika' && St.aceOf('galar', 'Leon') === 'charizard' && St.aceOf('paldea', 'Team Star') === 'shroodle' && St.aceOf('johto', 'Archer') === 'houndoom' && St.aceOf('unova', 'Nobody') === '' && St.aceOf(null, 'Elesa') === '' && /kalos_clemont\.png/.test(St.faceHTML('kalos', 'Clemont')), 'and with no stand-in either, would be shown by the Pokémon that leads their team, named beside theirs (Clemont has his own figure again after)');
 	}
 	A(/background-image:url\('\/overworld\/data\/people\/brock\.png'\)/.test(St.faceHTML('kanto', 'Brock')) && /aria-label="Brock"/.test(St.faceHTML('kanto', 'Brock')) && /lt_surge\.png/.test(St.faceHTML('kanto', 'Lt. Surge')) && /sinnoh_wake\.png/.test(St.faceHTML('sinnoh', 'Crasher Wake')), 'a face is that sheet, named for a screen reader (Lt. Surge and Crasher Wake find theirs)');
 	const whos = [['Gym Leader Brock (Rock)', 'Brock'], ['Lance of the Elite Four (Dragon)', 'Lance'], ['Champion Blue', 'Blue'], ['Blue, your rival', 'Blue'], ['Team Rocket grunts', 'Team Rocket'], ['Giovanni of Team Rocket', 'Giovanni'], ['', ''], ['A wild Pidgey', '']];

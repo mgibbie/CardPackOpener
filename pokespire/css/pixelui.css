@@ -668,6 +668,12 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .ps-stoprow { margin-left: auto; font-size: .7em; color: #aab4c8; white-space: nowrap; }
 #stage .ps-stopwho { display: flex; align-items: center; gap: 8px; }
 #stage .ps-stoptext { color: #dfe8ee; }
+/* (a campaign's real places: the name in the card, who lives there, and the name on the map's own ground) */
+#stage .ps-stopplace { color: #9be0ff; }
+#stage .ps-stopwild { display: flex; flex-wrap: wrap; gap: 2px; }
+#stage .ps-stopwild .ps-wildspr { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; display: block; }
+#stage .ps-placesign { position: absolute; transform: translate(-50%, -50%); z-index: 1; padding: 2px 8px 3px; color: #fff; background: rgba(16, 19, 27, .78); font-size: max(15px, calc(var(--ns, 48px) * .34)); line-height: 1.1; white-space: nowrap; pointer-events: none; }
+#stage .ps-placesign.past { opacity: .55; }
 #stage .ps-stopwhere { font-size: .85em; color: #aab4c8; }
 #stage .ps-stopwhere.can { color: #ffd23c; }
 #stage .btn.b-stopgo { margin: 2px 0 0; align-self: stretch; min-height: var(--ns, 56px); font-size: 1.3em; padding: 4px 12px; }

@@ -4,7 +4,7 @@
 //
 // The owner's rulings (2026-12-13):
 //   - the main game is a series of randomly generated node maps, as in the genre, set in a randomly generated REGION;
-//     (the canon regions' story campaigns, with only that region's Pokemon, are a separate mode: newRun({ campaign }),
+//     (the canon regions' story campaigns, with that region's real places and teams, are a separate mode: newRun({ campaign }),
 //     pokespire/js/campaigns.js: 8 shorter maps, one per Gym in canon order, then the League; losing ends one too);
 //   - a run is 4 maps: 3, each ending at a Gym Leader, then the League (the Elite Four, then the Champion);
 //   - you pick your first Pokemon from 3 random ones; a random region may hold any of the game's 1,778 species;
@@ -23,8 +23,9 @@ const SPIRE_OFFERED = [...SPIRE1_OFFERED, ...SPIRE2_OFFERED];
 import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx, ALL_SPIRE_KEYS as SPIRE_KEYS, KEY_ODDS, crestOf } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
+import { REAL, NATIVE, WILD_GROWS, placeAt, placesOf } from './realmap.js';
 
-export const RUN_REV = 31;   // (31: XP. A won fight gives XP by its kind, not a level; a level-up gives a card at every 2nd level and a key item at every 10th; evolving gives the crest of its type) (30: Substitute costs its 25% of max HP once, not twice, and is not played for nothing) (29: the chooser: a key item that upgraded, changed, copied or forgot a card at random now asks which) (28: the owner's tuning of the second Spire set: 6 cards cost 1 more, 4 cards and 3 key items have new numbers) (27: givers: elites and Gym Leaders hold a card that gives a status card; three events give the quest cards) (26: the second Spire set's key items, batch 4: the last 45 of that game's Ancients') (25: the second Spire set's key items, batch 3: 45 of that game's Ancients') (24: the second Spire set's key items, batch 2: the Mart's and the events') (23: the second Spire set's key items, batch 1: 55 of them, common to rare) (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 32;   // (32: a campaign's wild Pokemon are those of the real place its floor is in, its trainers have their real teams, and the League has a floor of road before it) (31: XP. A won fight gives XP by its kind, not a level; a level-up gives a card at every 2nd level and a key item at every 10th; evolving gives the crest of its type) (30: Substitute costs its 25% of max HP once, not twice, and is not played for nothing) (29: the chooser: a key item that upgraded, changed, copied or forgot a card at random now asks which) (28: the owner's tuning of the second Spire set: 6 cards cost 1 more, 4 cards and 3 key items have new numbers) (27: givers: elites and Gym Leaders hold a card that gives a status card; three events give the quest cards) (26: the second Spire set's key items, batch 4: the last 45 of that game's Ancients') (25: the second Spire set's key items, batch 3: 45 of that game's Ancients') (24: the second Spire set's key items, batch 2: the Mart's and the events') (23: the second Spire set's key items, batch 1: 55 of them, common to rare) (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
@@ -166,14 +167,14 @@ export function fromRegion(id, region) {
 	return s.d >= a && s.d <= b;
 }
 /** A canon region, as a run's region: its Gyms in order, its Elite Four and Champion, and only its own Pokemon. */
-function campaignRegion(id) {
-	const C = CAMPAIGNS[id];
+function campaignRegion(id, rev) {
+	const C = CAMPAIGNS[id], real = rev >= 32 ? REAL[id] : null;   // (rules 32: the real teams)
 	return {
 		name: C.name, campaign: id,
 		towns: C.gyms.map((g) => g.town),
-		gyms: C.gyms.map((g) => ({ type: g.type, leader: g.name, town: g.town, team: g.team.slice() })),
-		e4: C.e4.map((e) => ({ type: e.type, name: e.name, team: e.team.slice() })),
-		champion: C.champion.name, championTeam: C.champion.team.slice(),
+		gyms: C.gyms.map((g, i) => ({ type: g.type, leader: g.name, town: g.town, team: (real ? real.gyms[i] : g.team).slice() })),
+		e4: C.e4.map((e, i) => ({ type: e.type, name: e.name, team: (real ? real.e4[i] : e.team).slice() })),
+		champion: C.champion.name, championTeam: (real ? real.champion : C.champion.team).slice(),
 		rival: C.rival.name, villain: C.villain.name,
 		pool: IDS.filter((x) => fromRegion(x, id) && !isLegendary(x)),
 	};
@@ -184,7 +185,8 @@ const crosses = (edges, a, b) => edges.some(([x, y]) => (a < x && b > y) || (a >
 function makeMap(R, act) {
 	const A = actsOf(R)[act];
 	if (A.league) {
-		const plan = [['shop', 'rest'], ['e4'], ['rest'], ['e4'], ['rest'], ['e4'], ['rest'], ['e4'], ['rest', 'shop'], ['champion']];
+		// (rules 32: a campaign's road to the League first: its last place, Kanto's Victory Road, then the doors)
+		const plan = [...(realRoads(R) ? [['fight', 'grass']] : []), ['shop', 'rest'], ['e4'], ['rest'], ['e4'], ['rest'], ['e4'], ['rest'], ['e4'], ['rest', 'shop'], ['champion']];
 		const rows = plan.map((types, r) => types.map((type, i) => ({ r, c: types.length === 1 ? 3 : 2 + 2 * i, type, next: [] })));
 		for (let r = 0; r < rows.length - 1; r++) for (const n of rows[r]) n.next = rows[r + 1].map((x) => x.c);
 		let e = 0;
@@ -246,7 +248,7 @@ export function newRun(opts = {}) {
 	if (opts.campaign) {
 		if (!CAMPAIGNS[opts.campaign]) throw new Error('no campaign ' + opts.campaign);
 		R.campaign = opts.campaign;
-		R.region = campaignRegion(opts.campaign);
+		R.region = campaignRegion(opts.campaign, R.rev);
 		R.pending = { options: CAMPAIGNS[opts.campaign].starters.slice() };
 		return R;
 	}
@@ -273,6 +275,7 @@ export const canUpgrade = (id) => !isUpKey(id) && CARD.has(upKey(id));
 /** The level of the enemies on this floor of this map. */
 export function levelAt(act, r, R = null) {
 	const A = (R ? actsOf(R) : ACTS)[act], F = A.league ? 10 : A.floors;
+	if (R && A.league && realRoads(R)) r = Math.max(0, r - 1);   // (the road before the League is a floor more, at its first level)
 	return Math.round(A.lv[0] + ((A.lv[1] - A.lv[0]) * Math.min(r, F - 1)) / Math.max(1, F - 1));
 }
 
@@ -286,6 +289,36 @@ function startAct(R, act) {
 }
 
 // ---------------------------------------------------------------- the enemies
+/** Rules 32: does this run cross the real places of a canon region, and meet its real teams (realmap.js)? */
+const realRoads = (R) => R.rev >= 32 && !!R.campaign;
+/** The real place this floor of the map is in ({ name, land, wild }), or null in a random region and under older rules. */
+export const placeOf = (R, act = R.act, row = R.pos ? R.pos.r : 0) => (realRoads(R) ? placeAt(R.campaign, act, row) : null);
+/** What a wild Pokemon of this species is at this level: evolved (by its level evolutions only) once it is `past` levels beyond. */
+function grown(id, level, past, region) {
+	let x = id;
+	// (Alola's Cubone and Galar's Koffing grow into their own region's form)
+	const own = (t) => ((region === 'alola' || region === 'galar') && !/_/.test(t) && SPECIES[t + FORMS[region]] ? t + FORMS[region] : t);
+	for (let k = 0; k < 3; k++) { const e = (SPECIES[x].e || []).find(([t, how, n]) => how === 'level' && n > 0 && n + past <= level && SPECIES[t]); if (!e) break; x = own(e[0]); }
+	return x;
+}
+const wildOf = (R) => placeOf(R) || placesOf(R.campaign, R.act).slice(-1)[0];
+/** One wild Pokemon of the place you are in, by its real odds there; the region's own turn up NATIVE times as often. */
+const wildHere = (R, level, place = wildOf(R)) => grown(weighted(R, place.wild.map(([id, w]) => ({ id, w: w * (fromRegion(id, R.campaign) ? NATIVE : 1) }))).id, level, WILD_GROWS, R.campaign);
+/** An Ace Trainer's Pokemon: one that lives here, trained (evolved as soon as its level lets it be), a grown one if any is. */
+function strongHere(R, level) {
+	const all = wildOf(R).wild.map(([id, w]) => ({ id: grown(id, level, 0, R.campaign), w: w * (fromRegion(id, R.campaign) ? NATIVE : 1) }));
+	const big = all.filter((x) => stageOf(x.id) >= 2 || isFinal(x.id));
+	return weighted(R, big.length ? big : all).id;
+}
+/** The next of these, each once, in an order the run's dice make; then wild Pokemon of the place. */
+function oneEach(R, ids, level) { const left = shuffle(R, ids.slice()); return () => left.shift() || wildHere(R, level); }
+/** The k-th partner of a trainer with this team (0 is the ace): their own Pokemon in order, then round again. */
+const partner = (team, k) => (team.length > 1 ? team[1 + ((k - 1) % (team.length - 1))] : team[0]);
+/** A real team's tokens as this run's species: the rival's starter fully grown, or the third one ($other). */
+function realTeam(R, team) {
+	const three = CAMPAIGNS[R.campaign].starters, i = Math.max(0, three.indexOf(R.rivalStarter));
+	return team.map((x) => (x === '$starter' ? evolveTo(three[i], 3) : x === '$other' ? evolveTo(three[(i + 1) % 3], 3) : x));
+}
 function wildPool(R, act) {
 	const p = R.region.pool, f = act / lastAct(R);
 	const ok = act === lastAct(R) ? p.filter(isFinal) : f < 0.25 ? p.filter((id) => stageOf(id) === 1) : f < 0.5 ? p.filter((id) => stageOf(id) <= 2) : p;
@@ -322,6 +355,14 @@ function foesFor(R, type, level) {
 function foesBase(R, type, level) {
 	const act = R.act, seed = () => ri(R, 2 ** 31);
 	const foe = (id, lv, rank) => makeFoe(id, lv, rank, seed());
+	if (realRoads(R)) {
+		if (type === 'fight' || type === 'ambush') {
+			let a;
+			for (let k = 0; k < 12; k++) { a = wildHere(R, level); if (!(act === 0 && R.floor < 4 && walledBy(R, a))) break; }
+			return { kind: 'normal', foes: [foe(a, level, 'normal')], more: () => [wildHere(R, level - 1), level - 1] };
+		}
+		if (type === 'elite') return { kind: 'elite', foes: [foe(strongHere(R, level + 2), level + 2, 'elite')], more: () => [wildHere(R, level), level] };
+	}
 	if (type === 'fight' || type === 'ambush') {
 		const pool = wildPool(R, act);
 		let a;
@@ -336,7 +377,7 @@ function foesBase(R, type, level) {
 			// a canon Gym: its leader's own ace, then partners as the badges mount
 			const team = [foe(g.team[0], L, 'boss')];
 			if (act >= 2 && g.team[1]) team.push(foe(g.team[1], L - 2, act >= 5 ? 'elite' : 'normal'));
-			return { kind: 'boss', foes: team, who: `Gym Leader ${g.leader} (${g.type})`, more: (k) => [g.team[k] || pick(R, p), L - 2] };
+			return { kind: 'boss', foes: team, who: `Gym Leader ${g.leader} (${g.type})`, more: (k) => [realRoads(R) ? partner(g.team, k) : g.team[k] || pick(R, p), L - 2] };
 		}
 		const team = [foe(pick(R, p), L, 'boss')];
 		if (act >= 1) team.push(foe(pick(R, p), L - 2, act >= 2 ? 'elite' : 'normal'));
@@ -345,22 +386,24 @@ function foesBase(R, type, level) {
 	if (type === 'e4') {
 		const e = R.region.e4[R.node.e4], p = strongPool(R, act, e.type);
 		const [a, b] = e.team || [pick(R, p), pick(R, p)];
-		return { kind: 'elite', foes: [foe(a, level + 1, 'elite'), foe(b || a, level, 'elite')], who: `${e.name} of the Elite Four (${e.type})`, more: (k) => [(e.team && e.team[k]) || pick(R, p), level] };
+		return { kind: 'elite', foes: [foe(a, level + 1, 'elite'), foe(b || a, level, 'elite')], who: `${e.name} of the Elite Four (${e.type})`, more: (k) => [realRoads(R) ? partner(e.team, k) : (e.team && e.team[k]) || pick(R, p), level] };
 	}
 	if (type === 'champion') {
 		const p = R.region.pool.filter(isFinal), L = actsOf(R)[lastAct(R)].lv[1] + 2;
-		const t = R.region.championTeam || [pick(R, p), pick(R, p)];
-		return { kind: 'boss', foes: [foe(t[0], L, 'boss'), foe(t[1] || t[0], L - 1, 'elite')], who: `Champion ${R.region.champion}`, more: (k) => [(R.region.championTeam && R.region.championTeam[k]) || pick(R, p), L - 2] };
+		const t = realRoads(R) ? realTeam(R, R.region.championTeam) : R.region.championTeam || [pick(R, p), pick(R, p)];
+		return { kind: 'boss', foes: [foe(t[0], L, 'boss'), foe(t[1] || t[0], L - 1, 'elite')], who: `Champion ${R.region.champion}`, more: (k) => [realRoads(R) ? partner(t, k) : (R.region.championTeam && R.region.championTeam[k]) || pick(R, p), L - 2] };
 	}
 	if (type === 'story') {
-		const C = CAMPAIGNS[R.campaign], what = STORY[act];
+		const C = CAMPAIGNS[R.campaign], what = STORY[act], real = realRoads(R) ? REAL[R.campaign] : null;
 		if (what === 'rival') {
 			const lead = evolveTo(R.rivalStarter || C.starters[0], act <= 2 ? 1 : act <= 5 ? 2 : 3);
-			return { kind: 'elite', foes: [foe(lead, level + 1, 'elite'), foe(pick(R, C.rival.team), level - 1, 'normal')], who: `${C.rival.name}, your rival`, more: () => [pick(R, C.rival.team), level - 1] };
+			const mate = real ? oneEach(R, real.rival[act], level - 1) : () => pick(R, C.rival.team);
+			return { kind: 'elite', foes: [foe(lead, level + 1, 'elite'), foe(mate(), level - 1, 'normal')], who: `${C.rival.name}, your rival`, more: () => [mate(), level - 1] };
 		}
-		if (what === 'villain') return { kind: 'elite', foes: [foe(pick(R, C.villain.grunts), level, 'normal'), foe(pick(R, C.villain.grunts), level, 'normal')], who: `${C.villain.name} grunts`, more: () => [pick(R, C.villain.grunts), level] };
-		const b = C.villain.boss;
-		return { kind: 'elite', foes: [foe(b.team[0], level + 2, 'elite'), foe(b.team[1] || b.team[0], level, 'normal')], who: `${b.name} of ${C.villain.name}`, more: () => [pick(R, C.villain.grunts), level] };
+		const grunt = real && what === 'villain' ? oneEach(R, real.villain[act], level) : () => pick(R, C.villain.grunts);
+		if (what === 'villain') return { kind: 'elite', foes: [foe(grunt(), level, 'normal'), foe(grunt(), level, 'normal')], who: `${C.villain.name} grunts`, more: () => [grunt(), level] };
+		const b = real ? { ...C.villain.boss, team: real.boss } : C.villain.boss;
+		return { kind: 'elite', foes: [foe(b.team[0], level + 2, 'elite'), foe(b.team[1] || b.team[0], level, 'normal')], who: `${b.name} of ${C.villain.name}`, more: (k) => [real ? partner(b.team, k) : grunt(), level] };
 	}
 	throw new Error('no fight for ' + type);
 }
@@ -755,9 +798,12 @@ function enter(R, n) {
 			return;
 		}
 		case 'grass': {
-			const pool = wildPool(R, R.act), opts = [];
+			const here = realRoads(R) ? placesOf(R.campaign, R.act) : null, pool = here ? null : wildPool(R, R.act), opts = [];
 			const want = 3 + (fx(R, 'extraGrass') || 0);
-			for (let k = 0; k < 40 && opts.length < want; k++) { const id = pick(R, pool); if (!opts.some((o) => o.species === id)) opts.push({ species: id, level: Math.max(2, L - 1) }); }
+			for (let k = 0; k < 40 && opts.length < want; k++) {
+				// (rules 32: of this place; where it has fewer kinds than that, of any place of this map)
+				const id = here ? wildHere(R, Math.max(2, L - 1), k < 30 ? undefined : pick(R, here)) : pick(R, pool); if (!opts.some((o) => o.species === id)) opts.push({ species: id, level: Math.max(2, L - 1) });
+			}
 			R.phase = 'grass'; R.pending = { grass: opts };
 			return;
 		}
@@ -1113,6 +1159,8 @@ function actRun0(R0, a) {
 	throw new Error('the run is over');
 }
 // ---------------------------------------------------------------- what a page shows
+/** A real place, for a page: its name, its land, and (with a level) who lives there as you would meet them, the commonest first. */
+const seen = (p, R = null, level = 0) => (p ? { name: p.name, land: p.land, ...(R ? { wild: [...new Set(p.wild.slice().sort((a, b) => b[1] - a[1]).map(([id]) => grown(id, level, WILD_GROWS, R.campaign)))] } : {}) } : null);
 export function viewRun(R) {
 	return {
 		phase: R.phase, act: R.act, region: { name: R.region.name, towns: R.region.towns, gyms: R.region.gyms, e4: R.region.e4, champion: R.region.champion },
@@ -1123,6 +1171,8 @@ export function viewRun(R) {
 		pending: R.pending, fight: R.phase === 'combat' ? R.fight : null, combat: R.combat ? view(R.combat) : null, log: R.log.slice(-8),
 		starters: R.phase === 'starter' ? R.pending.options.map((id) => ({ species: id, name: SPECIES[id].n, types: SPECIES[id].t, deck: starterDeck(id, actsOf(R)[0].lv[0]) })) : null,
 		campaign: R.campaign || null, acts: actsOf(R).length,
+		// (rules 32: the real place you are in, and the one each floor of this map is in; null where a map has no real places)
+		...(realRoads(R) ? { place: seen(placeOf(R)), places: R.map ? R.map.rows.map((_, r) => seen(placeOf(R, R.act, r), R, levelAt(R.act, r, R))) : null } : {}),
 		// (rules 29: what a key item is asking: which kind of choice, how many more, and by whom)
 		choice: choosing(R) ? { kind: R.choices[0].kind, title: CHOICE_TITLE[R.choices[0].kind] + (R.choices[0].kind === 'become' ? ' ' + CARD.get(R.choices[0].id).name : ''), left: R.choices[0].n, by: R.choices[0].by || null, more: R.choices.length - 1 } : null,
 	};
