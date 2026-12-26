@@ -644,8 +644,12 @@ G.WatchUI = (() => {
       return;
     }
     if (loading != null && loading !== k) loading = null;
-    let switched = false;
-    if (k !== segK) { segK = k; rd = r; idx = -1; switched = true; }
+    let switched = false, due = [];   // (due: casts recorded on frames this step went past, below)
+    const past = (R, from, to) => { for (let j = Math.max(0, from); j <= to; j++) due = due.concat(R.at(j, follow).cs || []); };
+    if (k !== segK) {
+      if (!hard && rd && idx >= 0 && k === segK + 1) past(rd, idx + 2, rd.length - 1);
+      segK = k; rd = r; idx = -1; switched = true;
+    }
     if (k + 1 < ss.segs.length && !ss.get(k + 1) && t >= ss.segs[k].t1 - 30) ss.load(k + 1);   // (the next one, ahead of time)
     if (!rd.length) return;
     const times = rd.times;
@@ -658,7 +662,12 @@ G.WatchUI = (() => {
       if (!hard && !switched && i > idx) say(rd.ev.filter(e => { const et = e[0] / 10; return et > (times[idx] || 0) && et <= times[i]; }));
       setFrame(a, b, true);
       // U4: the casts recorded on the frame being glided to happened in between: queued for fireCasts (a seek drops the past)
-      castQ = b !== a && b.cs ? b.cs.filter(c => !hard || c[5] >= t * 10) : [];
+      // (what was queued and not drawn yet came due in this very step, as this frame took over: it stays queued. It used to be
+      //  dropped: one cast in ten at 1x, one in four at 4x. So do the casts of frames a fast playback steps over; the ones on
+      //  the next segment's frames wait until that segment is the one playing.)
+      if (!hard) past(rd, switched ? 0 : idx + 2, i);
+      const next = b !== a && i + 1 < rd.length && b.cs ? b.cs : [];
+      castQ = hard ? next.filter(c => c[5] >= t * 10) : castQ.concat(due, next).slice(-200);
       idx = i;
     }
     const t0 = times[i], t1 = i + 1 < times.length ? times[i + 1] : (B && B !== A ? B.t / 10 : t0);
