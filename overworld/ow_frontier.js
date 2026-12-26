@@ -185,9 +185,9 @@ export function frontierNext() {
 		return;
 	}
 	if (cfg.heal) healTeam(frontier.runParty); // in-memory (rentals must not be saved)
-	// at streak 7 / 21, the facility's FRONTIER BRAIN challenges you (a tougher team)
+	// at streak 7 / 21, or in the last round of the Dome and the Arena, the FRONTIER BRAIN challenges you (a tougher team)
 	const round = frontier.streak + 1;
-	const tier = Frontier.brainTier(round);
+	const tier = Frontier.brainTier(round, frontier.id);
 	const brain = tier ? Frontier.BRAINS[frontier.id] : null;
 	const foe = Frontier.genTeam(battle.data, facLevel(cfg) + (tier ? 8 : 0), cfg.size);
 	if (!foe.length) { endFacility(); return; }
