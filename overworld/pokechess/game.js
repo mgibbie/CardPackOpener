@@ -94,13 +94,8 @@ function onBattleEnd(result) {
 	const { move } = pending;
 	if (attackerWon) { board.makeMove(move); message = 'Capture!'; }
 	else {
-		// the defender held: remove the attacker, hand the turn over manually
-		const ar = move.fromRow, ac = move.fromCol;
-		const lost = board.board[ar][ac];
-		board.board[ar][ac] = null;
-		if (lost) board.capturedPieces[lost.side === WHITE ? BLACK : WHITE].push(lost);
-		board.turn = board.turn === WHITE ? BLACK : WHITE;
-		board.checkGameOver();
+		// the defender held: the attacker is lost and the turn passes
+		board.captureFailed(move);
 		message = 'Capture failed!';
 	}
 	pending = null;
@@ -254,7 +249,7 @@ function applyMove(move) {
 
 function afterMove(keepMsg) {
 	plies++; resignArmed = 0;
-	if (board.gameOver) { phase = 'gameover'; endGame(); return; }
+	if (board.gameOver) { if (board.kingTaken) message = 'The King was taken.'; phase = 'gameover'; endGame(); return; }
 	if (board.turn === BLACK) { phase = 'ai'; aiTimer = 0.4; }
 	else { phase = 'player'; if (!keepMsg) message = 'Your move.'; }
 	record();
@@ -446,11 +441,12 @@ function drawGameOver(board) {
 	ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 	const won = board.result === 'white';
 	const who = mode === 'watch' ? SPECTATE : mode === 'replay' ? 'White' : 'you';
-	const quit = /resign/i.test(mode === 'play' ? message : (shownView && shownView.msg) || '');
+	const said = mode === 'play' ? message : (shownView && shownView.msg) || '', quit = /resign/i.test(said);
+	const how = /king was taken/i.test(said) ? 'King taken' : 'Checkmate';
 	const titleCol = won ? BC.C.green : board.result === 'draw' ? BC.C.text : BC.C.red;
 	const title = quit ? (mode === 'play' ? 'You resigned.' : who + ' resigned.')
-		: won ? (mode === 'play' ? 'Checkmate — you win!' : 'Checkmate — ' + who + ' wins!')
-		: board.result === 'draw' ? 'Stalemate — draw.' : (mode === 'play' ? 'Checkmate — you lose.' : 'Checkmate — ' + who + ' loses.');
+		: won ? (mode === 'play' ? how + ' — you win!' : how + ' — ' + who + ' wins!')
+		: board.result === 'draw' ? 'Stalemate — draw.' : (mode === 'play' ? how + ' — you lose.' : how + ' — ' + who + ' loses.');
 	BC.text(ctx, title, W / 2, H / 2 - 22, 1, { size: 44, align: 'center', baseline: 'middle', color: titleCol, maxW: 620 });
 	const sub = mode === 'play' ? 'Press Z / Enter to play again · C replays · Backspace to leave'
 		: mode === 'replay' ? 'End of the replay · Z watch again · ← step back · X close'

@@ -22,6 +22,7 @@ export class ChessBoard {
 		this.capturedPieces = { [WHITE]: [], [BLACK]: [] };
 		this.gameOver = false;
 		this.result = null; // 'white' | 'black' | 'draw'
+		this.kingTaken = false; // the game ended with a King captured (only a failed capture can leave one open to it)
 		this.lastMove = null; // [fromRow, fromCol, toRow, toCol]
 	}
 
@@ -135,6 +136,8 @@ export class ChessBoard {
 	}
 
 	isMoveLegal(move) {
+		const target = this.board[move.toRow][move.toCol];
+		if (target && target.piece === KING) return true; // taking the King ends the game, whatever it leaves open
 		const saved = this.simulateMove(move);
 		const inChk = this.isInCheck(this.board[move.toRow][move.toCol].side);
 		this.undoSimulation(saved);
@@ -230,8 +233,22 @@ export class ChessBoard {
 		this.lastMove = [move.fromRow, move.fromCol, move.toRow, move.toCol];
 		this.moveHistory.push(move);
 		this.turn = opponent(this.turn);
-		this.checkGameOver();
+		if (captured && captured.piece === KING) { this.gameOver = true; this.kingTaken = true; this.result = piece.side === WHITE ? 'white' : 'black'; }
+		else this.checkGameOver();
 		return captured;
+	}
+
+	// a capture whose battle the defender won: the attacker leaves the board and the turn passes. That can leave the
+	// attacker's own King open (it was in check, or the attacker was shielding it): the other side may then take it.
+	captureFailed(move) {
+		const lost = this.board[move.fromRow][move.fromCol];
+		if (!lost) return null;
+		this.board[move.fromRow][move.fromCol] = null;
+		this.capturedPieces[opponent(lost.side)].push(lost);
+		this.enPassantTarget = null; // (en passant is only for the very next turn, and this was it)
+		this.turn = opponent(this.turn);
+		this.checkGameOver();
+		return lost;
 	}
 
 	checkGameOver() {
