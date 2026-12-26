@@ -51,6 +51,7 @@ function orderMoves(board, moves) {
 }
 
 function minimax(board, depth, alpha, beta, maximizing) {
+	if (!board.findKing(board.turn)[0]) return [maximizing ? -100000 : 100000, null]; // its King was taken: that side has lost
 	if (depth === 0 || board.gameOver) return [evaluate(board), null];
 	let moves = board.getLegalMoves();
 	if (moves.length === 0) {
