@@ -112,7 +112,7 @@ export const LANES = [
 	// Descent (/descent/, the cave platformer on site/plat/; Plans/DESCENT_PLAN.md): its controller, level generator, engine and page
 	{ name: 'descent', paths: /^descent\/|^tools\/descent_|^server\/relay\/|^designwiki\/games\/descent/, suites: /^descent_|^designwiki_descent/, smoke: ['descent_engine_test.mjs', 'descent_page_test.mjs'] },
 	// Flatlands (/flatlands/, the dig-and-build sandbox on site/plat/; Plans/FLATLANDS_PLAN.md): its world generator, controller, engine and page
-	{ name: 'flatlands', paths: /^flatlands\//, suites: /^flatlands_|^designwiki_flatlands/, smoke: ['flatlands_engine_test.mjs', 'flatlands_page_test.mjs', 'flatlands_packui_test.mjs'] },
+	{ name: 'flatlands', paths: /^flatlands\/|^designwiki\/games\/flatlands/, suites: /^flatlands_|^designwiki_flatlands/, smoke: ['flatlands_engine_test.mjs', 'flatlands_page_test.mjs', 'flatlands_packui_test.mjs'] },
 	// b333ps simulator (/b333ps/, the 3D delivery game on three.js and Rapier; Plans/B333PS_SIMULATOR_PLAN.md): stage 0 is its car and the test lot
 	{ name: 'b333ps', paths: /^b333ps\//, suites: /^b333ps_|^designwiki_b333ps/, smoke: ['b333ps_car_test.mjs', 'b333ps_lot_test.mjs'] },
 	{ name: 'geekchess', paths: /^geekchess\//, suites: /^geekchess_|^designwiki_geekchess/, smoke: ['geekchess_engine_test.mjs', 'geekchess_page_test.mjs'] },   // (Geek Chess, Plans/GEEK_CHESS_PLAN.md)

@@ -28,7 +28,8 @@ Object.assign(C, { glass: ['#cfeef5', '#d8f3f8'], stonebrick: ['#9aa0ad', '#a2a8
 const CAP = { grass: '#6cc04a', snow: '#ffffff', miregrass: '#3f8f58', witherturf: '#9a6bb0' };
 const ORE = { copperleaf: '#e08a4a', ironbark: '#e3d3bd', moonsilver: '#d6ecff', emberite: '#ff7a3a', dawnstone: '#ffe7a0' };
 C.dawnstone = C.moonsilver;
-const WALL = [null, '#5e412e', '#565a66', '#86683f', '#6f9db3', '#40342a', '#33263d', '#2e282b', '#6e4f40', '#7a5c38'];
+const WALL = [null, '#5e412e', '#565a66', '#86683f', '#6f9db3', '#40342a', '#33263d', '#2e282b', '#6e4f40', '#7a5c38', '#646b78', 'rgba(176, 216, 230, 0.55)', '#8c6d42'];   // (in the order of tiles.js WALLS)
+const BRICKWALL = [8, 10, 12], GLASSWALL = 11;
 
 // a small steady hash of a tile's place, for its shade (drawing only)
 const hash = (x, y) => { let h = Math.imul(x * 73856093 ^ y * 19349663, 0x45d9f3b); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; return h >>> 0; };
@@ -125,6 +126,8 @@ function drawWalls(ctx, g, tx0, ty0, tx1, ty1, t) {
 		if (!v) continue;
 		const x = (tx - tx0) * t, y = (ty - ty0) * t;
 		ctx.fillStyle = WALL[v] || WALL[2]; ctx.fillRect(x, y, t, t);
+		if (v === GLASSWALL) { ctx.fillStyle = 'rgba(255, 255, 255, 0.35)'; ctx.fillRect(x + t * 3 / 16, y + t * 3 / 16, t / 8, t * 7 / 16); ctx.fillRect(x, y, t, t / 16); ctx.fillRect(x, y, t / 16, t); continue; }
+		if (BRICKWALL.includes(v)) { ctx.fillStyle = 'rgba(0, 0, 0, 0.14)'; ctx.fillRect(x, y + t * 7 / 16, t, t / 16); ctx.fillRect(x, y + t * 15 / 16, t, t / 16); ctx.fillRect(x + t / 4, y, t / 16, t * 7 / 16); ctx.fillRect(x + t * 11 / 16, y + t / 2, t / 16, t * 7 / 16); continue; }
 		if (hash(tx, ty) % 9 === 0) { ctx.fillStyle = 'rgba(0, 0, 0, 0.10)'; disc(ctx, x + t / 2, y + t / 2, t * 0.3); }
 	}
 }
@@ -199,6 +202,15 @@ export function drawIcon(ctx, key, x, y, sz) {
 	else if (key === 'feather') { line(4, 12, 12, 4, 0.8, '#b9c0cc'); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(x + 9 * u, y + 7 * u, 4.5 * u, 2 * u, -0.78, 0, 6.2832); ctx.fill(); }
 	else if (key === 'old_gear') { ctx.fillStyle = '#9a8a6a'; disc(ctx, x + 8 * u, y + 8 * u, 4.2 * u); for (let i = 0; i < 6; i++) disc(ctx, x + 8 * u + Math.cos(i * 1.047) * 5 * u, y + 8 * u + Math.sin(i * 1.047) * 5 * u, 1.3 * u); ctx.fillStyle = '#3a2a22'; disc(ctx, x + 8 * u, y + 8 * u, 1.6 * u); }
 	else if (key === 'shard' || key === 'star') { const g = { get: (tx, ty) => (tx === 0 && ty === 0 ? K[key] : 0) }; ctx.save(); ctx.translate(x + 2 * u, y + 2 * u); drawTiles(ctx, g, 0, 0, 1, 1, sz - 4 * u); ctx.restore(); }
+	else if (key === 'blightsteel') { ctx.fillStyle = METAL.blight; blob(ctx, x + 3 * u, y + 6 * u, 10 * u, 6 * u, 1.5 * u, 1.5 * u, 1.5 * u, 1.5 * u); ctx.fillStyle = 'rgba(255, 255, 255, 0.4)'; ctx.fillRect(x + 4.5 * u, y + 7 * u, 5 * u, 1.2 * u); ctx.fillStyle = '#6b3a80'; disc(ctx, x + 10.5 * u, y + 10 * u, 0.9 * u); disc(ctx, x + 6 * u, y + 10.4 * u, 0.7 * u); }
+	else if (key === 'hart_antler' || key === 'antler_charm') {   // (the charm: a small pair of antlers on a cord, bound with moss)
+		const c = '#8a6a3a', charm = key === 'antler_charm';
+		if (charm) { ctx.strokeStyle = '#6a9a4f'; ctx.lineWidth = u; ctx.beginPath(); ctx.arc(x + 8 * u, y + 5 * u, 3.4 * u, Math.PI, 0); ctx.stroke(); line(8, 14, 5, 9, 1.6, c); line(5, 9, 3, 6, 1.3, c); line(5.6, 10, 2.6, 10, 1.1, c); line(8, 14, 11, 9, 1.6, c); line(11, 9, 13, 6, 1.3, c); line(10.4, 10, 13.4, 10, 1.1, c); ctx.fillStyle = '#6cc04a'; disc(ctx, x + 8 * u, y + 13 * u, 1.9 * u); }
+		else { line(4, 14, 7, 9, 2.2, c); line(7, 9, 12, 3, 1.8, c); line(7, 9, 3, 6, 1.4, c); line(9, 6.6, 13.4, 7.4, 1.4, c); line(10.4, 5, 8.6, 2, 1.2, c); }
+	}
+	else if (key === 'ember_idol') { ctx.fillStyle = '#4a3f44'; blob(ctx, x + 4 * u, y + 11 * u, 8 * u, 3 * u, u, u, u, u); ctx.fillStyle = '#c8502a'; disc(ctx, x + 8 * u, y + 7 * u, 4 * u); ctx.fillStyle = '#ff8a4a'; disc(ctx, x + 8 * u, y + 6.4 * u, 3 * u); ctx.fillStyle = '#ffe7a0'; disc(ctx, x + 6.6 * u, y + 6.4 * u, 0.9 * u); disc(ctx, x + 9.4 * u, y + 6.4 * u, 0.9 * u); line(5, 3.6, 3.6, 1.6, 1.1, '#c8502a'); line(11, 3.6, 12.4, 1.6, 1.1, '#c8502a'); }
+	else if (key === 'wyrm_scale') { ctx.fillStyle = '#5a2a1c'; ctx.beginPath(); ctx.moveTo(x + 8 * u, y + 14.4 * u); ctx.quadraticCurveTo(x + 1.4 * u, y + 9 * u, x + 4 * u, y + 2.6 * u); ctx.lineTo(x + 12 * u, y + 2.6 * u); ctx.quadraticCurveTo(x + 14.6 * u, y + 9 * u, x + 8 * u, y + 14.4 * u); ctx.fill(); ctx.fillStyle = '#e06a30'; ctx.beginPath(); ctx.moveTo(x + 8 * u, y + 12.6 * u); ctx.quadraticCurveTo(x + 3.2 * u, y + 8.4 * u, x + 5 * u, y + 3.8 * u); ctx.lineTo(x + 11 * u, y + 3.8 * u); ctx.quadraticCurveTo(x + 12.8 * u, y + 8.4 * u, x + 8 * u, y + 12.6 * u); ctx.fill(); ctx.fillStyle = '#ffb060'; disc(ctx, x + 6.8 * u, y + 6 * u, 1.3 * u); }
+	else if (key === 'blight_censer') { line(8, 1.4, 4.4, 7, 0.8, '#b9c0cc'); line(8, 1.4, 11.6, 7, 0.8, '#b9c0cc'); ctx.fillStyle = '#4b3857'; disc(ctx, x + 8 * u, y + 9.6 * u, 4.4 * u); ctx.fillStyle = METAL.blight; blob(ctx, x + 3.2 * u, y + 7 * u, 9.6 * u, 2 * u, u, u, u, u); ctx.fillStyle = '#ffd0ff'; for (const dx of [-2, 0, 2]) disc(ctx, x + (8 + dx) * u, y + 10.8 * u, 0.7 * u); ctx.fillStyle = 'rgba(200, 130, 230, 0.6)'; disc(ctx, x + 6.4 * u, y + 4.6 * u, 1.3 * u); disc(ctx, x + 9.4 * u, y + 3.4 * u, u); }
 	else { ctx.fillStyle = '#cccccc'; blob(ctx, x + 4 * u, y + 4 * u, 8 * u, 8 * u, 2 * u, 2 * u, 2 * u, 2 * u); }
 }
 
