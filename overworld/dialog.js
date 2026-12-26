@@ -37,7 +37,9 @@ export class Dialog {
 		this.onClose = null;
 	}
 
-	open(text, onClose) {
+	/** `pic`: something to draw over the box while this text is up, (ctx, W, H, u, the box's top edge). */
+	open(text, onClose, pic) {
+		this.pic = pic || null;
 		this.pages = paginate(text);
 		this.idx = 0;
 		this.onClose = onClose || null;
@@ -95,7 +97,8 @@ export class Dialog {
 	// full-resolution text box: same GBA cream styling, crisp pixel font
 	drawHi(ctx, W, H) {
 		if (!this.pages) return;
-		drawDialogBoxHi(ctx, W, H, this.revealedLines(this.pages[this.idx]), this.pageComplete && this.idx < this.pages.length - 1, this.pages[this.idx].length);
+		const y = drawDialogBoxHi(ctx, W, H, this.revealedLines(this.pages[this.idx]), this.pageComplete && this.idx < this.pages.length - 1, this.pages[this.idx].length);
+		this.pic?.(ctx, W, H, Math.min(H / 480, W / 512), y);
 	}
 }
 
@@ -121,4 +124,5 @@ export function drawDialogBoxHi(ctx, W, H, lines, more, rows = lines.length) {
 	lines.forEach((l, i) => ctx.fillText(l, 34 * u, y + 42 * u + i * 30 * u));
 	if (more) { ctx.fillStyle = BC.C.red; ctx.fillText('▼', W - 52 * u, y + bh - 16 * u); }
 	ctx.restore();
+	return y;
 }

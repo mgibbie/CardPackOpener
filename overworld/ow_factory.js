@@ -7,6 +7,7 @@ import * as BC from '../site/ui/canvas.js';
 import { buildMon, statsFor } from './battle.js';
 import * as BUI from './battleui.js';
 import * as Frontier from './frontier.js';
+import { drawBrain, wantBrain } from './ow_brains.js';
 import { battle, dialog, evolution, factorySpec, pvp, sctx, screen } from './ow_core.js';
 import { S } from './ow_state.js';
 // (safe cycles: only used inside functions)
@@ -23,7 +24,7 @@ export const factoryScreen = { open: false, mode: 'end', idx: 0, streak: 0, best
 let bestBefore = 0, bpBefore = 0, foes = [], foeName = '';
 
 // ---------- what ow_frontier.js tells it ----------
-export function noteFactoryRun() { factoryScreen.open = false; bestBefore = Frontier.bestStreak(); bpBefore = Frontier.getBP(); foes = []; foeName = ''; }
+export function noteFactoryRun() { wantBrain('factory'); factoryScreen.open = false; bestBefore = Frontier.bestStreak(); bpBefore = Frontier.getBP(); foes = []; foeName = ''; }
 export function noteFactoryFoe(team, name) { factoryScreen.open = false; foes = team.map(asRental); foeName = name; }
 /** The rental a beaten Pokemon would be: the same one, whole again, at the rentals' own level (the Factory Head's are 8
  *  higher). Made before the battle, which can change its form, its moves and its item. */
@@ -145,9 +146,10 @@ function medal(x, y, r, tier) {
 export function drawFactoryWait(W, H) {
 	backdrop(W, H);
 	const { u, tall } = frameOf(W, H), cx = W / 2, cy = H / 2, t = performance.now() / 1000;
-	const w = (tall ? 340 : 420) * u, h = 190 * u, y = cy - h / 2;
-	BC.panel(sctx, cx - w / 2, y, w, h, u, { outline: 'light' });
 	const bout = frontier.active, brain = bout && nextIsBrain(frontier.streak) ? Frontier.BRAINS.factory : null;
+	const w = (tall ? 340 : 420) * u, pic = brain ? 136 * u : 0, h = 190 * u + pic, top = cy - h / 2, y = top + pic;   // (the Factory Head stands over the name)
+	BC.panel(sctx, cx - w / 2, top, w, h, u, { outline: 'light' });
+	if (brain) drawBrain(sctx, 'factory', cx, y + 18 * u, 132 * u, 'rgba(0,0,0,0.28)');
 	BC.text(sctx, bout ? `BATTLE ${frontier.streak + 1}` : 'BATTLE FACTORY', cx, y + 62 * u, u, { size: 36, align: 'center', color: C.gold, maxW: w - 30 * u });
 	BC.text(sctx, brain ? `${brain.title} ${brain.name}` : bout ? 'FRONTIER TRAINER' : 'Loading your rental team', cx, y + 94 * u, u, { size: 20, align: 'center', color: C.textSoft, maxW: w - 30 * u });
 	for (let i = 0; i < 3; i++) ball(cx + (i - 1) * 40 * u, y + 142 * u - Math.max(0, Math.sin(t * 5 - i * 0.7)) * 12 * u, 12 * u);
@@ -237,8 +239,9 @@ export function drawFactoryScreen(W, H) {
 	// what happened
 	const head = between ? (f.symbol ? `YOU BEAT ${f.foeName}!` : 'BATTLE WON') : f.lost ? 'YOU LOST' : 'RUN OVER';
 	const says = between && f.swapped ? `${f.swapped} joined your team` : f.symbol ? `You earned the ${f.symbol.toUpperCase()} SYMBOL` : between ? `Battle ${f.streak + 1} is next` : f.lost ? `${f.foeName} ended your run` : 'You stopped to rest';
-	const left = f.symbol ? 48 : 0;
-	if (f.symbol) medal(X(in0 + 19), Y(py + 39), 19 * u, f.symbol);
+	const head1 = f.foeName === Frontier.BRAINS.factory.name, left = head1 ? 52 : 0;   // (the Factory Head, beaten or not, with the symbol won)
+	if (head1) drawBrain(sctx, 'factory', X(in0 + 20), Y(py + 66), 52 * u);
+	if (f.symbol) medal(X(in0 + 37), Y(py + 57), 12 * u, f.symbol);
 	BC.text(sctx, head, X(in0 + left), Y(py + 44), u, { size: 34, color: f.lost ? C.red : C.gold, maxW: ((tall ? inW : 330) - left) * u });
 	BC.text(sctx, says, X(in0 + left), Y(py + 66), u, { size: 18, color: C.textSoft, maxW: ((tall ? inW : 330) - left) * u });
 	// the numbers
@@ -256,8 +259,9 @@ export function drawFactoryScreen(W, H) {
 		const from = ahead.at === 21 ? 7 : 0, togo = ahead.at - 1 - f.streak;
 		const line = !between ? (togo ? `${togo} ${togo === 1 ? 'win' : 'wins'} short of ${brain.title} ${brain.name}` : `${brain.title} ${brain.name} keeps the ${ahead.tier.toUpperCase()} SYMBOL`)
 			: togo ? `${brain.title} ${brain.name} in ${togo} more ${togo === 1 ? 'win' : 'wins'}` : `${brain.title} ${brain.name} is next: a team 8 levels higher`;
-		BC.text(sctx, line, X(in0), Y(by + 14), u, { size: 18, maxW: (inW - 48) * u, color: between && !togo ? C.attn : C.text });
-		BC.bar(sctx, X(in0), Y(by + 24), (inW - 48) * u, 14 * u, (f.streak - from) / (ahead.at - 1 - from), u, { color: C.gold });
+		BC.text(sctx, line, X(in0), Y(by + 14), u, { size: 18, maxW: (inW - 86) * u, color: between && !togo ? C.attn : C.text });
+		BC.bar(sctx, X(in0), Y(by + 24), (inW - 86) * u, 14 * u, (f.streak - from) / (ahead.at - 1 - from), u, { color: C.gold });
+		drawBrain(sctx, 'factory', X(in0 + inW - 58), Y(by + 40), 42 * u);
 		medal(X(in0 + inW - 19), Y(by + 20), 19 * u, ahead.tier);
 	} else BC.text(sctx, `Both of ${brain.name}’s symbols are won. How far can this team go?`, X(in0), Y(by + 24), u, { size: 18, maxW: inW * u });
 	// the buttons
