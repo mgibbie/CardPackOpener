@@ -28,6 +28,7 @@ import { MapLayer } from './mapscene.js';
 import { startQuality, slowWatch, LEVEL_NAME } from './quality.js';
 import { startCardPaint, startCardTilt } from './cardpaint.js';
 import { SPECIES } from './species.js';
+import { starterDeck } from './monsters.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
 import { statusWord, wordsOfCard, tipsOfCard, NEW_WORDS } from './words.js';
@@ -615,6 +616,8 @@ function badgeHTML(v, i, type) {
 	const art = v.campaign ? badgeArt(v.campaign, i) : null;
 	return art ? `<img class="ps-badge-art" src="${art}" alt="">` : badgeSVG(TYPE_COL[type] || '#c8a84a', isCrystal(v.campaign));
 }
+/** Is this reward a treasure stop's? */
+const isChest = (v) => { const n = v.pos && v.map && v.map[v.pos.r] ? v.map[v.pos.r].find((x) => x.c === v.pos.c) : null; return !!(n && n.type === 'treasure'); };
 let prevPhase = null;   // (G5: the screen a frame ago; a change of screen is wiped in)
 const WIPES = [];   // (the last wipes: 'from>to'; the tests read it)
 function render(v, L) {
@@ -631,7 +634,7 @@ function render(v, L) {
 		if (!stage.isConnected || stage.querySelector('.ps-arena')) return;
 		const ph = v ? v.phase : '', room = ph === 'rest' ? 'center' : ph === 'shop' ? 'mart' : ph === 'map' ? 'map' : '', out = ph === 'grass' || ph === 'event' || ph === 'reward';   // (P8: the map is its own land, over the whole stage: none is drawn behind it)
 		const hour = v ? hourOf(v.floor || 0) : 'day', here = v && v.region ? v.region.name + ':' + v.act + ':' + (v.floor || 0) : '';
-		if (!room) BACKDROP.show(stage, v && v.region ? { land: stopOf(v).land, seed: out ? here : v.region.name + ':' + v.act + ':bg', hour } : { land: TITLE_LAND.land, seed: 'title:' + TITLE_LAND.land, hour: TITLE_LAND.hour });
+		if (!room) BACKDROP.show(stage, v && v.region ? { land: stopOf(v).land, seed: out ? here : v.region.name + ':' + v.act + ':bg', hour, markAt: ph === 'grass' || (ph === 'reward' && isChest(v)) ? 0.14 : null } : { land: TITLE_LAND.land, seed: 'title:' + TITLE_LAND.land, hour: TITLE_LAND.hour });
 		const kind = (room === 'map' ? '' : room) || (ph === 'grass' ? 'grass' : ph === 'event' ? 'event:' + ((v.pending && v.pending.event) || 'lostitem') : '');
 		const bar = stage.querySelector(':scope > .ps-hud');   // (a room hangs nothing on its wall behind the top bar)
 		if (kind) PLACE.show(stage, { kind, seed: here, hour, top: bar ? bar.offsetTop + bar.offsetHeight : 0, land: v && v.region ? stopOf(v).land : '' }); else PLACE.hide();
@@ -694,7 +697,7 @@ function hud(v, L) {
 	const pb = h('div', 'ps-pursebtns');
 	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') pb.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
 	pb.appendChild(btn('?', 'grey b-words', () => explain(), { title: 'What is this? (Backspace)' }));   // (polish 2, stage 1: what the words on the screen mean)
-	if (v.relics && v.relics.length) pb.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; const rows = v.relics.map((r) => { const k = KEY.get(r.id), n = keyCount(v, r); return { g: keyGroup(v, r), el: h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}${k && k.tier ? ' t-' + k.tier : ''}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span> <b>${esc(r.name)}</b>${n != null ? ` <b class="ps-rleft">${n} left</b>` : ''} <span class="muted">${esc(r.text)}</span>`) }; }); const list = h('div', 'ps-keylist'); for (const [g, name] of [['fight', 'In a fight'], ['road', 'On the road'], ['done', 'Done']]) { const mine = rows.filter((x) => x.g === g).reverse(); if (!mine.length) continue; list.appendChild(h('div', 'ps-whead ps-keygroup g-' + g, name + ' <span class="muted">(' + mine.length + ')</span>')); for (const x of mine) list.appendChild(x.el); } box.appendChild(list); }, { cls: 'ps-keys' })));
+	if (v.relics && v.relics.length) pb.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; const rows = v.relics.map((r) => { const k = KEY.get(r.id), n = keyCount(v, r); return { g: keyGroup(v, r), el: h('div', 'ps-mrow ps-itemrow', `<span class="ps-relic ${r.kind}${k && k.tier ? ' t-' + k.tier : ''}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span><span class="ps-itemwords"><span><b>${esc(r.name)}</b>${n != null ? ` <b class="ps-rleft">${n} left</b>` : ''}</span><span class="muted">${esc(r.text)}</span></span>`) }; }); const list = h('div', 'ps-keylist'); for (const [g, name] of [['fight', 'In a fight'], ['road', 'On the road'], ['done', 'Done']]) { const mine = rows.filter((x) => x.g === g).reverse(); if (!mine.length) continue; list.appendChild(h('div', 'ps-whead ps-keygroup g-' + g, name + ' <span class="muted">(' + mine.length + ')</span>')); for (const x of mine) list.appendChild(x.el); } box.appendChild(list); }, { cls: 'ps-keys' })));
 	if (pb.children.length) right.appendChild(pb);
 	top.appendChild(right);
 	return top;
@@ -775,7 +778,18 @@ function hideZoom() { for (const z of stage.querySelectorAll('.ps-cardzoom')) z.
 const VOLS = [1, 0.75, 0.5, 0.25];
 const volWords = () => 'Volume: ' + Math.round(sfx.volume() * 100) + '%';
 /** What has happened in this run: the last lines of the log (the Log button, on every screen). */
-function openLog() { modal('What has happened', (box) => { const list = h('div', 'ps-loglist'); (V && V.log || []).slice(-14).forEach((s) => list.appendChild(h('div', '', esc(s)))); if (!(V && V.log || []).length) list.appendChild(h('div', 'muted', 'Nothing yet.')); box.appendChild(list); }); }
+function openLog() { modal('What has happened', (box) => { const list = h('div', 'ps-loglist'); (V && V.log || []).slice(-14).forEach((s) => list.appendChild(h('div', '', `<span class="ps-logpic" aria-hidden="true">${picOf(s)}</span><span>${esc(s)}</span>`))); if (!(V && V.log || []).length) list.appendChild(h('div', 'muted', 'Nothing yet.')); box.appendChild(list); }, { cls: 'ps-logbox' }); }
+let SPECIES_ID_OF_NAME = null;
+/** Polish 11: the picture for a line of the log: the first Pokemon or item it names ('' when it names none). */
+function picOf(line) {
+	if (!SPECIES_ID_OF_NAME) SPECIES_ID_OF_NAME = new Map(Object.entries(SPECIES).map(([id, x]) => [x.n, id]).reverse());   // (reversed: of two with one name, the first is meant)
+	const w = String(line).replace(/[^\p{L}\p{N}' .\-:\u2640\u2642]/gu, ' ').split(/\s+/).filter(Boolean), bare = (t) => t.replace(/('s?|[.:]+)$/, '');
+	for (let i = 0; i < w.length; i++) for (let n = Math.min(4, w.length - i); n > 0; n--) for (const t of new Set([w.slice(i, i + n).join(' '), bare(w.slice(i, i + n).join(' '))])) {
+		if (ITEM_ID_OF_NAME.has(t)) return itemIcon(ITEM_ID_OF_NAME.get(t));
+		if (SPECIES_ID_OF_NAME.has(t)) return img(SPECIES_ID_OF_NAME.get(t), false, 'ps-ispr');
+	}
+	return /Pokémon Center/.test(line) ? nodeIcon('rest') : '';
+}
 /** POLISH 3, STAGE 5: the settings (sound, volume, graphics), and from a run the way back to the menu: one pop-up, opened by the
  * title's Options plate or by the Options button of a key or pad. (They were three full-size plates on the title.) */
 function openOptions() {
@@ -823,7 +837,9 @@ function menuScreen() {
 		if (reps.length) list.appendChild(btn('Replays (' + reps.length + ')', 'grey wide b-replays', () => replaysModal()));
 		list.appendChild(btn('Options', 'grey wide b-options', () => openOptions(), { title: 'Sound, volume and graphics' }));
 	} else {
-		for (const id of CAMPAIGN_IDS) { const C = CAMPAIGNS[id]; const b = btn(`<b>${C.name}</b> <span class="ps-campsub">${esc(REGIONS[id].motto)}</span>`, 'wide ps-campbtn b-camp-' + id, () => newRun(id)); b.style.setProperty('--b', REGIONS[id].pal[1]); b.style.setProperty('--bd', REGIONS[id].pal[0]); list.appendChild(b); }
+		// (polish 11: each region shows its own map and the three Pokemon it starts with; they were nine plates of words)
+		list.classList.add('ps-camps');
+		for (const id of CAMPAIGN_IDS) { const C = CAMPAIGNS[id]; const b = btn(`${regionMapSVG({ region: { name: C.name }, campaign: id, act: -1 })}<span class="ps-campwords"><b>${C.name}</b><span class="ps-campsub">${esc(REGIONS[id].motto)}</span><span class="ps-campmons" aria-hidden="true">${C.starters.map((x) => img(x, false, 'ps-ispr')).join('')}</span></span>`, 'wide ps-campbtn b-camp-' + id, () => newRun(id)); b.style.setProperty('--b', REGIONS[id].pal[1]); b.style.setProperty('--bd', REGIONS[id].pal[0]); fillBox(b.querySelector('.ps-campmons')); list.appendChild(b); }
 		list.appendChild(btn('Back', 'grey wide b-back', () => { UI.menu = 'main'; render(null, null); }));
 	}
 	box.appendChild(list);
@@ -961,7 +977,8 @@ function mapScreen(main, v, L) {
 	const n = rows.length, W = 7, B = mapBoxOf(portrait, MAPFOLD, COARSE());
 	map.dataset.box = [B.x0, B.x1, B.y0, B.y1].join(' ');
 	const F = mapFitOf(B, n);
-	map.style.setProperty('--mh', F.tall + '%'); wrap.style.setProperty('--ns', F.ns + 'px'); wrap.style.setProperty('--ws', Math.round(F.ns * 0.8) + 'px'); wrap.style.setProperty('--nc', Math.round(Math.max(F.ns, Math.min(F.ns * 1.12, (((B.x1 - B.x0) / 100) * (stage.offsetWidth || 1400)) / W - 8))) + 'px');   // (a stop you can go to is larger, as far as its column has room) map.style.setProperty('--ni', 16 * Math.max(2, Math.floor((F.ns * 0.66) / 16)) + 'px');   // (its icon: a whole multiple of its 16 pixels)
+	map.style.setProperty('--mh', F.tall + '%'); wrap.style.setProperty('--ns', F.ns + 'px'); wrap.style.setProperty('--ws', Math.round(F.ns * 0.8) + 'px'); wrap.style.setProperty('--nc', Math.round(Math.max(F.ns, Math.min(F.ns * 1.12, (((B.x1 - B.x0) / 100) * (stage.offsetWidth || 1400)) / W - 8))) + 'px');   // (a stop you can go to is larger, as far as its column has room)
+	map.style.setProperty('--ni', 16 * Math.max(2, Math.floor((F.ns * 0.66) / 16)) + 'px');   // (its icon: a whole multiple of its 16 pixels)
 	map.dataset.rows = F.vis;
 	const pos = (r, c) => ({ x: B.x0 + ((c + 0.5) / W) * (B.x1 - B.x0), y: ((B.y0 + (n - r - 0.5) * F.pitch) / F.tall) * 100 });
 	let svg = '<svg class="ps-lines" viewBox="0 0 100 100" preserveAspectRatio="none">';
@@ -1220,6 +1237,30 @@ function stand(box) {
 		const set = () => { const k = FOOT.get(src) || 0, air = one && hovers(one.dataset.species) ? Math.max(HOVER_LEAST, Math.min(k, HOVER)) : 0; im.style.bottom = Math.round(8 - (k - air) * im.offsetHeight) + 'px'; };
 		const read = () => { if (!FOOT.has(src)) FOOT.set(src, footOf(im)); set(); };
 		if (FOOT.has(src) || (im.complete && im.naturalWidth)) queueMicrotask(read); else im.addEventListener('load', read, { once: true });
+	}
+}
+/** Polish 11: a small picture filled by its Pokemon: some pictures are mostly empty round it (Paldea's starters were specks), so
+ *  each is enlarged by whole-picture scale until what is drawn on it fills its box, and is centred there. */
+const FILLED = new Map();   // (a picture's address -> { s, x, y }: how much larger, and the move that centres it, in shares of the box)
+function fillBox(box) {
+	for (const im of box.querySelectorAll('img')) {
+		const src = im.getAttribute('src'); if (!src) continue;
+		const read = () => {
+			if (!FILLED.has(src)) {
+				let f = { s: 1, x: 0, y: 0 };
+				try {
+					const w = im.naturalWidth, hh = im.naturalHeight, cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
+					const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+					const px = g.getImageData(0, 0, w, hh).data; let x0 = w, x1 = -1, y0 = hh, y1 = -1;
+					for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+					const M = Math.max(w, hh);
+					if (x1 >= x0) { const s = Math.max(1, Math.min(4, M / Math.max(x1 - x0 + 1, y1 - y0 + 1))); f = { s, x: (w / 2 - (x0 + x1 + 1) / 2) / M * s, y: (hh / 2 - (y0 + y1 + 1) / 2) / M * s }; }
+				} catch (e) { /* (a picture that cannot be read stays as it is) */ }
+				FILLED.set(src, f);
+			}
+			const f = FILLED.get(src); im.style.transform = `translate(${(f.x * 100).toFixed(1)}%, ${(f.y * 100).toFixed(1)}%) scale(${f.s.toFixed(3)})`;
+		};
+		if (FILLED.has(src) || (im.complete && im.naturalWidth)) read(); else im.addEventListener('load', read, { once: true });
 	}
 }
 let footRedraw = 0;
@@ -1845,9 +1886,13 @@ function hpForCards(v) { let n = 0; for (const r of v.relics || []) { const k = 
 const xpBar = (m) => (m && m.xpNeed > 0 ? `<div class="ps-xp" title="${m.xp} of ${m.xpNeed} XP to level ${m.level + 1}" data-xp="${m.xp}" data-need="${m.xpNeed}"><i style="width:${Math.max(0, Math.min(100, Math.round((100 * m.xp) / m.xpNeed)))}%"></i></div>` : '');
 function rewardScreen(main, v, L) {
 	const rw = (v.pending && v.pending.reward) || {};
-	const here = v.pos && v.map && v.map[v.pos.r] ? v.map[v.pos.r].find((n) => n.c === v.pos.c) : null, chest = !!(here && here.type === 'treasure');
-	if (chest) main.appendChild(h('div', 'ps-chest' + (STILL() ? ' still' : ''), CHEST_SVG));   // (polish 9: the treasure itself, open on the ground)
+	const chest = isChest(v);
 	main.appendChild(h('div', 'ps-head', chest || !rw.money ? `Treasure!${rw.money ? ` <span class="money">+$${rw.money}</span>` : ''}` : `You won! <span class="money">+$${rw.money}</span>${rw.xp && rw.xp.n > 0 ? ` <span class="ps-xpgain" title="Each Pokémon that fought gained it">+${rw.xp.n} XP</span>` : ''}`));   // (rules 31: and the XP the fight gave)
+	// (polish 9: the treasure itself, open on the ground; polish 11: what is in it hangs in its light until it is taken, and it stands just over the buttons)
+	if (chest) {
+		const prizes = [rw.item && !rw.tookItem ? itemIcon(rw.item) : '', rw.key && !rw.tookKey ? itemIcon(rw.key, 'key') : ''].filter(Boolean);
+		main.appendChild(h('div', 'ps-chest' + (STILL() ? ' still' : '') + (prizes.length ? '' : ' empty'), CHEST_SVG + `<div class="ps-prizes" aria-hidden="true">${prizes.map((x) => `<span class="ps-prize">${x}</span>`).join('')}</div>`));
+	}
 	// (after a Gym there are cards AND three key items: on a wide screen they stand side by side, or the cards are pushed off the top)
 	const cols = rw.boss && rw.boss.length && !rw.tookBoss ? h('div', 'ps-rewardcols') : null, left = cols ? h('div', 'ps-rewardcol') : main, rightCol = cols ? h('div', 'ps-rewardcol') : main;
 	if (cols) { main.appendChild(cols); if (rw.cards && rw.cards.length && !rw.took) cols.appendChild(left); cols.appendChild(rightCol); }
@@ -1891,7 +1936,17 @@ function doCatch(L, i) {
 	const opts = (L || []).filter((a) => a.t === 'catch' && a.i === i);
 	if (!opts.length) return;
 	if (opts.length === 1 && opts[0].release == null) { act(opts[0]); return; }
-	choose('Your team is full: release one?', opts.map((a) => ({ label: 'Release ' + esc(V.team[a.release].name), fn: () => act(a), cls: 'red b-release' })));
+	// (polish 11: who you would catch, and all there is to know of each one you could let go; they were three bare names)
+	const p = V.pending || {}, w = ((p.reward && p.reward.catch) || p.grass || [])[i];
+	modal('Your team is full', (box) => {
+		if (w) box.appendChild(h('div', 'ps-catching', `${img(w.species, false, 'ps-ispr')}<span>To catch <b>${esc(SPECIES[w.species] ? SPECIES[w.species].n : w.species)}</b> <span class="muted">Lv ${w.level}</span>, release one of your team. It and its cards leave the run.</span>`));
+		const list = h('div', 'ps-mlist');
+		for (const a of opts) {
+			const m = V.team[a.release];
+			list.appendChild(btn(`${img(m.species, false, 'ps-ispr')}<span class="ps-relwho"><span>Release <b>${esc(m.name)}</b> <span class="ps-rellv">Lv ${m.level}</span></span><span class="ps-reltypes">${(m.types || []).map(typeChip).join(' ')}</span></span><span class="ps-relwhat">${hpBar(m.hp, m.maxHp)}<span>${(m.deck || []).length} cards</span>${m.item ? `<span class="ps-relitem">${itemIcon(m.item)} goes to the Bag</span>` : ''}</span>`, 'red wide ps-pickmon b-release', () => { closeModal(); act(a); }));
+		}
+		box.appendChild(list);
+	}, { cls: 'ps-release' });
 }
 function pickCard(title, L, kind, done, shown = (id) => id, cls = 'b-forget') {   // a Pokemon, then one of its cards (forgetting at a Center or a Mart; S3: upgrading, where the card is shown as it will be)
 	const ms = [...new Set((L || []).filter((a) => a.t === kind).map((a) => a.m))];
@@ -2030,17 +2085,21 @@ function eventScreen(main, v, L) {
 	main.appendChild(acts);
 }
 function grassScreen(main, v, L) {
-	main.appendChild(h('div', 'ps-head', nodeIcon('grass') + ' Tall grass: catch one?'));
+	const place = stopOf(v).place;
+	main.appendChild(h('div', 'ps-head', `${nodeIcon('grass')} ${place ? esc(place) + ': tall grass' : 'Tall grass'}`));
+	main.appendChild(h('div', 'ps-sub', 'You may catch one of them.'));
 	const row = h('div', 'ps-starters');
 	((v.pending && v.pending.grass) || []).forEach((w, i) => {
 		const sp = SPECIES[w.species] || { n: w.species, t: [] };
 		const col = h('div', 'ps-starter');
-		col.innerHTML = `<div class="ps-wild">${img(w.species, false, 'ps-bigspr')}<i class="ps-tuft" aria-hidden="true"></i></div><div class="ps-sname">${esc(sp.n)} <span class="muted">Lv ${w.level}</span></div><div>${sp.t.map(typeChip).join(' ')}</div>`;
+		col.innerHTML = `<div class="ps-wild${hovers(w.species) ? ' hover' : ''}" data-species="${esc(w.species)}"><div class="ps-shadow"></div>${img(w.species, false, 'ps-bigspr')}<i class="ps-tuft" aria-hidden="true"></i></div><div class="ps-sname">${esc(sp.n)} <span class="muted">Lv ${w.level}</span></div><div>${sp.t.map(typeChip).join(' ')}</div>`;
 		col.querySelector('.ps-tuft').style.backgroundImage = `url(${PLACE.tuftURL(stopOf(v).land)})`;   // (P3: it stands IN the grass)
 		col.appendChild(btn('Catch ' + esc(sp.n), 'green wide b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) }));
+		// (polish 11: what it would bring, before it is caught: a caught Pokemon's cards follow from its kind and level alone)
+		col.appendChild(btn('Its cards', 'grey wide b-itscards', () => modal(`${sp.n}'s cards`, (box) => { const grid = h('div', 'ps-offer ps-deckgrid'), n = new Map(); for (const id of starterDeck(w.species, w.level)) n.set(id, (n.get(id) || 0) + 1); for (const [id, k] of n) { const one = h('div', 'ps-onecard'); one.appendChild(cardEl(id, {})); if (k > 1) one.appendChild(h('b', 'ps-fcount', '×' + k)); holdToZoom(one, id); grid.appendChild(one); } box.appendChild(grid); }, { cls: 'ps-itscards' }), { title: 'The cards it would bring' }));
 		row.appendChild(col);
 	});
-	main.appendChild(row);
+	main.appendChild(row); stand(row);
 	main.appendChild(btn('Leave', 'grey big b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
 }
 // ------------------------------------------------------------------ polish 2, stage 7: THE END OF A RUN
@@ -2117,12 +2176,15 @@ function bagModal(v, L) {
 		// (polish 6: an empty Bag says what goes in it, beside its own icon; it was one small grey line)
 		if (!(v.bag || []).length) box.appendChild(h('div', 'ps-mrow ps-emptybag', `${uiIcon('bag')}<span>The Bag is empty. A held item you find or buy goes here, to give to one of your Pokémon.</span>`));
 		(v.bag || []).forEach((id, b) => {
-			const row = h('div', 'ps-mrow', `${itemIcon(id)} <b>${esc(itemName(id))}</b> <span class="muted">${esc(itemText(id))}</span>`);
-			v.team.forEach((m, mi) => { if (has(L, { t: 'equip', b, m: mi })) row.appendChild(btn('Give to ' + esc(m.name), 'green b-equip', () => { closeModal(); act({ t: 'equip', b, m: mi }); })); });
+			// (polish 11: its icon large, its words in a column of their own, and who may have it in a row under them)
+			const row = h('div', 'ps-mrow ps-itemrow', `${itemIcon(id)}<span class="ps-itemwords"><b>${esc(itemName(id))}</b><span class="muted">${esc(itemText(id))}</span></span>`), give = h('div', 'ps-itemgive');
+			v.team.forEach((m, mi) => { if (has(L, { t: 'equip', b, m: mi })) give.appendChild(btn(`${img(m.species, false, 'ps-ispr')}<span>Give to ${esc(m.name)}</span>`, 'green b-equip', () => { closeModal(); act({ t: 'equip', b, m: mi }); })); });
+			if (give.children.length) row.appendChild(give);
 			box.appendChild(row);
 		});
-		v.team.forEach((m, mi) => { if (m.item && has(L, { t: 'unequip', m: mi })) { const row = h('div', 'ps-mrow', `${esc(m.name)} holds the <b>${esc(itemName(m.item))}</b>`); row.appendChild(btn('Take it back', 'grey b-unequip', () => { closeModal(); act({ t: 'unequip', m: mi }); })); box.appendChild(row); } });
-	});
+		if ((v.bag || []).length && v.team.some((m, mi) => m.item && has(L, { t: 'unequip', m: mi }))) box.appendChild(h('div', 'ps-whead', 'Held now'));
+		v.team.forEach((m, mi) => { if (m.item && has(L, { t: 'unequip', m: mi })) { const row = h('div', 'ps-mrow ps-itemrow held', `${img(m.species, false, 'ps-ispr')}<span class="ps-itemwords"><span>${esc(m.name)} holds the <b>${esc(itemName(m.item))}</b> ${itemIcon(m.item)}</span><span class="muted">${esc(itemText(m.item))}</span></span>`); row.appendChild(btn('Take it back', 'grey b-unequip', () => { closeModal(); act({ t: 'unequip', m: mi }); })); box.appendChild(row); } });
+	}, { cls: 'ps-bagbox' });
 }
 
 // ------------------------------------------------------------------ spectating (?spectate=u)
