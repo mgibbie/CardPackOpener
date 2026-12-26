@@ -2291,6 +2291,7 @@ const GAME_WIKIS = [
   { id: 'inkwell', name: 'Inkwell', file: 'inkwell.js', text: 'Every letter, word length, special tile, level and charm, with words scored' },
   { id: 'marblefall', name: 'Marblefall', file: 'marblefall.js', text: 'Every peg, bin, level and charm, with real drops drawn on the board' },
   { id: 'shadowcircuit', name: 'Shadow Circuit', file: 'shadowcircuit.js', text: 'Every monster, trainer, item, boss rule and arena, with what each does to a line of monsters' },
+  { id: 'scoundrel', name: 'Scoundrel', file: 'scoundrel.js', text: 'Every rule and card on the game’s own table, rooms played in every way there is, and the 20 dungeons of a run' },
 ];
 const gameWikiMods = new Map();
 function gameWiki(g) {
