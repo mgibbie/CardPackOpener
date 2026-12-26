@@ -24,7 +24,7 @@ export const ENTRIES = Object.freeze([
 	[C, 'ember', 'Ember', 'A living coal. It hops at you, lights what it lands on, and dies in water.'],
 	[C, 'armour', 'Suit of armour', 'A statue until you come within 3 tiles. It takes half a second to rise, strikes for 2 hearts, then rests.'],
 	[C, 'wisp', 'Wisp', 'Drifts through the rock itself and can not be harmed. A touch costs a heart, and it backs away for 3 seconds.'],
-	[C, 'gearmaw', 'The Gearmaw', 'Nothing but a bomb hurts it, and only while it hangs open after charging into a wall.'],
+	[C, 'gearmaw', 'The Gearmaw', 'Its armour turns everything but a bomb. After charging into a wall it hangs open: then everything hurts it.'],
 	[C, 'mothercap', 'Mother Cap', 'Rooted in her grotto, she never moves. Her cap turns everything but a bomb. After she heaves her spore balls she breathes, her gills glowing open: then everything hurts her. Then the floor rumbles: move, before her roots burst up. She buds sporelings, two at a time.'],
 	[C, 'shade', 'The Hollowing', 'After 3 minutes on a level it comes in through the rock, growing, and kills on touch. Leave.'],
 	[C, 'hound', 'Cave hound', 'A lost companion. It follows you. Bring it to the exit for a heart.'],
