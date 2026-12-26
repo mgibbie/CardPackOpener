@@ -28,7 +28,9 @@ import { goodIconImg } from '../poketactica/js/goodicons.js';
 import { initSell } from './sell.js';   // the sell ribbon (owner, 2026-11-25)
 import * as HO from '../overworld/ow_handover.js';
 import { starValue, offerWorth, starText, itemTradeable, ptValue, b3Value } from '/site/values.js';
-import { itemOf as b3ItemOf } from '/b333ps/js/items.js';   // b333ps simulator's things: what each is called   // every tradeable thing's worth in stars (owner, 2026-11-19)
+import { itemOf as b3ItemOf } from '/b333ps/js/items.js';   // b333ps simulator's things: what each is called
+import { itemPic as b3Pic } from '/b333ps/js/itemart.js';   // and its picture, the game's own
+// every tradeable thing's worth in stars (owner, 2026-11-19)
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -42,6 +44,9 @@ const INV = { signedIn: false, name: '', stars: 0, bc: { cards: {}, packs: 0, du
 let PKC = null, PKD = null, BCNAMES = null, BCRAR = {};   // Pocket's modules and the Battlecards card names: loaded when first needed
 async function pocketMods() { if (!PKC) [PKC, PKD] = await Promise.all([import('../pocketenhanced/js/collection.js'), import('../pocketenhanced/js/data/cards.js')]); return PKC; }
 async function bcNames() { if (!BCNAMES) { BCNAMES = {}; try { const j = await (await fetch('/battlecards/cards.json')).json(); for (const c of (j.cards || j)) { BCNAMES[c.id] = c.name; BCRAR[c.id] = c.rarity; } } catch (e) { /* ids are shown instead */ } } return BCNAMES; }
+/** A b333ps thing's picture as HTML (the game's own drawing), drawn once for each thing. */
+const B3ICO = {};
+const b3Ico = id => { if (B3ICO[id] == null) B3ICO[id] = b3ItemOf(id) ? `<img class="b3-ico" src="${b3Pic(id).toDataURL()}" alt="" data-b3ico="${esc(id)}">` : '◇'; return B3ICO[id]; };
 const printName = id => { const p = PKC && PKC.printInfo(id), c = p && PKD.card(p.card); return c ? `${c.name} ${PKC.RARITY[p.rarity] || ''}`.trim() : id; };
 // a Poketactica figurine (poketactica/js/figcol.js): one of a kind, named by its species and level
 const spName = sp => String(sp || 'figurine').split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -218,11 +223,11 @@ export function render() {
 	}
 	// ---- b333ps simulator: what is on the account (traded, bet, sold), then what is still in the game on this device
 	if (INV.b3.length || INV.b3dev.length || INV.b3held) {
-		const wrap = h('div', ''), ico = id => { const it = b3ItemOf(id) || {}; return it.kind === 'product' || it.kind === 'bud' ? '🌿' : it.kind === 'seed' ? '🌱' : it.kind === 'mixer' ? '🍯' : '📦'; };
+		const wrap = h('div', '');
 		if (INV.signedIn) {
 			wrap.appendChild(h('div', 'pocket-label', `On your account · ${INV.b3.length}`));
 			const g = h('div', 'grid');
-			for (const x of INV.b3) { const t = h('div', 'item'); t.dataset.b3 = x.id; t.dataset.sell = 'b3:' + x.id; t.tabIndex = 0; t.setAttribute('role', 'button'); t.innerHTML = `<div class="ico">${ico(x.id)}</div><div><div class="nm">${esc(b3Name(x.id))}</div><div class="ct">×${num(x.n)}${W.b3[x.id] != null ? valTag(W.b3[x.id]) : ' · <span class="cv untr">trade only</span>'}</div></div>`; g.appendChild(t); }
+			for (const x of INV.b3) { const t = h('div', 'item'); t.dataset.b3 = x.id; t.dataset.sell = 'b3:' + x.id; t.tabIndex = 0; t.setAttribute('role', 'button'); t.innerHTML = `<div class="ico">${b3Ico(x.id)}</div><div><div class="nm">${esc(b3Name(x.id))}</div><div class="ct">×${num(x.n)}${W.b3[x.id] != null ? valTag(W.b3[x.id]) : ' · <span class="cv untr">trade only</span>'}</div></div>`; g.appendChild(t); }
 			if (!INV.b3.length) g.appendChild(h('p', 'note', 'Nothing yet. In the game, open the phone\'s Inventory, send a thing, then sleep.'));
 			if (INV.b3held) g.appendChild(h('p', 'note b3-held', `${num(INV.b3held)} more held for a trade, a bet or a sale.`));
 			wrap.appendChild(g);
@@ -231,7 +236,7 @@ export function render() {
 			wrap.appendChild(h('div', 'pocket-label', `Still in the game on this device · ${INV.b3dev.length}`));
 			const g = h('div', 'grid');
 			g.appendChild(h('p', 'note b3-how', INV.signedIn ? 'To trade these, send them from the phone\'s Inventory in the game, then sleep.' : 'Sign in, then send these from the phone\'s Inventory in the game, to trade them.'));
-			for (const x of INV.b3dev.slice(0, 60)) { const t = h('div', 'item'); t.dataset.b3dev = x.id; t.innerHTML = `<div class="ico">${ico(x.id)}</div><div><div class="nm">${esc(b3Name(x.id))}</div><div class="ct">×${num(x.n)} · <span class="cv untr">in the game</span></div></div>`; g.appendChild(t); }
+			for (const x of INV.b3dev.slice(0, 60)) { const t = h('div', 'item'); t.dataset.b3dev = x.id; t.innerHTML = `<div class="ico">${b3Ico(x.id)}</div><div><div class="nm">${esc(b3Name(x.id))}</div><div class="ct">×${num(x.n)} · <span class="cv untr">in the game</span></div></div>`; g.appendChild(t); }
 			wrap.appendChild(g);
 		}
 		root.appendChild(section('b333ps', 'b333ps simulator', INV.signedIn ? ACC : 'in your game on this device', ['/b333ps/', 'Play'], wrap));
@@ -282,6 +287,7 @@ export function render() {
 		}
 		root.appendChild(section('bag', `Overworld bag (${owned.length})`, DEV, ['/overworld/', 'Play'], wrap));
 	} else root.appendChild(section('bag', 'Overworld bag', DEV, ['/overworld/', 'Play'], h('p', 'note', 'Your bag is empty. Explore the overworld to pick things up.')));
+	if (SELL) SELL.redrawn();
 }
 // ------------------------------------------------------------------ for the bets' goods picker (site/bets.js)
 /** Everything I hold that can be put up, one row a kind of thing: { key, tab, name, sub, have, v1 (one of it, in stars),
@@ -440,7 +446,7 @@ function offerRows(o) {
 	if (o.coins) out.push({ key: 'owcoins', icon: '◎', name: 'Game Corner coins', n: o.coins, v: W.coins });
 	(o.fg || []).forEach((f, i) => out.push({ key: 'fig:' + f.id, icon: figIco(f.species), name: figName(f), n: 1, sub: 'Poketactica', v: W.fg[i] }));
 	(o.pt || []).forEach((x, i) => out.push({ key: 'pt:' + x.k + ':' + x.uid, icon: ptIcon(x), name: ptName(x), n: 1, sub: ptSub(x), v: (W.pt || [])[i] }));
-	(o.b3 || []).forEach((x, i) => out.push({ key: 'b3:' + x.id, icon: '🌿', name: b3Name(x.id), n: x.n, sub: 'b333ps simulator', v: (W.b3 || [])[i] || null }));
+	(o.b3 || []).forEach((x, i) => out.push({ key: 'b3:' + x.id, icon: b3Ico(x.id), name: b3Name(x.id), n: x.n, sub: 'b333ps simulator', v: (W.b3 || [])[i] || null }));
 	(o.pokemon || []).forEach((m, i) => out.push({ key: 'mon:' + (m._src || ''), icon: '◓', name: monName(m), n: 1, sub: 'Overworld', fixed: !m._src, v: W.pokemon[i] }));
 	for (const it of o.items || []) out.push({ key: 'item:' + it.id, icon: '◇', name: nameOf(it.id), n: it.count, sub: 'Overworld', v: W.items[it.id] });
 	out.total = W.total;

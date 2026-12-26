@@ -137,6 +137,8 @@ try {
 		return waitFor(async () => /win/.test(await ann.cls()) && /win/.test(await bob.cls()), 10000);
 	};
 	const owTab = async p => { await p.click('[data-tab="ow"]'); await waitFor(() => p.q(() => !!document.querySelector('[data-amt="owmoney"]') || (!!document.getElementById('owwhy') && !/Checking/.test(document.getElementById('owwhy').textContent))), 8000); };
+	// (bob locks once he sees that ann has: a change of hers that lands after his lock rightly unlocks him)
+	const lockBoth = async () => { await ann.click('#tlock'); await waitFor(() => bob.q(() => !!document.querySelector('.tw .half.theirs.locked')), 10000); await bob.click('#tlock'); };
 	const finish = async ok => waitFor(async () => new RegExp(ok ? 'end ok' : 'end off').test(await ann.cls()) && new RegExp(ok ? 'end ok' : 'end off').test(await bob.cls()), 25000);
 	const settled = p => waitFor(async () => (await p.save()).journal === 0, 8000);
 	const census = async () => { const a = await ann.save(), b = await bob.save(), box = u => (rows.has('owtrade:' + u) ? JSON.parse(rows.get('owtrade:' + u)).list : []); const m = {}; const add = (k, n) => { if (n) m[k] = (m[k] || 0) + n; };
@@ -167,7 +169,7 @@ try {
 	const untouched = await ann.save();
 	A(untouched.money === 3000 && untouched.bag.potion === 5 && untouched.box.length === 1 && untouched.rev === 7, 'nothing has left her save yet');
 	if (SHOTS) await bob.page.screenshot({ path: path.join(SHOTS, 'inventory_ow_2_offers.png') });
-	await ann.click('#tlock'); await sleep(300); await bob.click('#tlock');
+	await lockBoth();
 	A(await finish(true), 'both lock in: after the countdown and the cable scene, "Trade complete!" on both screens', [await ann.cls(), await bob.cls()]);
 	await settled(ann); await settled(bob); await waitFor(async () => (await ann.save()).bag.pokeball === 3 && (await bob.save()).box.length === 2, 8000);
 	const sa = await ann.save(), sb = await bob.save();
@@ -205,7 +207,7 @@ try {
 	await owTab(ann); await ann.amount('owmoney', 700); await ann.click('[data-add="item:nugget"]');
 	const s4 = await ann.save();
 	await run(true);
-	await ann.click('#tlock'); await sleep(300); await bob.click('#tlock');
+	await lockBoth();
 	A(await finish(false), 'the game starts in another tab after she put up money and a Nugget; both lock in: the hand-over is refused and the trade is cancelled', [await ann.cls(), await bob.cls()]);
 	const s4b = await ann.save();
 	A(s4b.money === s4.money && s4b.bag.nugget === 2 && s4b.rev === s4.rev && s4b.journal === 0, 'nothing left her save, and its revision did not move', [s4, s4b]);
@@ -220,7 +222,7 @@ try {
 	await waitFor(async () => (await ann.rowsTheirs()).length === 1 && (await bob.rowsTheirs()).length === 2, 8000);
 	await gameB.evaluate(() => { window.ch = new BroadcastChannel('magepunk-ow'); window.ch.onmessage = e => { if (e.data && e.data.type === 'who') window.ch.postMessage({ type: 'here', id: 'game2' }); }; });
 	const t5 = await census();
-	await ann.click('#tlock'); await sleep(300); await bob.click('#tlock');
+	await lockBoth();
 	A(await finish(false), "bob's game starts in another tab; both lock in: ann hands over, bob cannot, and the trade is cancelled");
 	await gameB.close();
 	A(await waitFor(async () => { const s = await ann.save(); return s.money === s4.money && s.bag.nugget === 2 && s.journal === 0; }, 12000), "what ann handed over comes back: her money and her Nugget are in her save again, and her journal is clear", await ann.save());
@@ -241,6 +243,7 @@ try {
 		A(await waitFor(async () => wallet() === w0 + vNug, 8000), 'and the stars are paid, exactly its worth', [w0, wallet(), vNug]);
 		const s1 = await ann.save();
 		A(s1.rev > s0.rev && revOf(JSON.parse(rows.get('ow:ann')).ow) > rev0 && JSON.parse(JSON.parse(rows.get('ow:ann')).ow.magepunk_bag_v1).nugget === 1 && (await sellJ()) === 0, 'the save went to the account at a higher revision with one Nugget fewer, and the sale journal is clear', [s0.rev, s1.rev]);
+		await waitFor(async () => /Take it back/.test((await ui()).bar), 8000);   // (the page says so once it has read the account again)
 		u = await ui();
 		A(/Take it back/.test(u.bar), 'the bar offers to take it back', u.bar);
 		await ann.click('#sale-undo');

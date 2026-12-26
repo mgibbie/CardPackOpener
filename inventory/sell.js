@@ -30,7 +30,11 @@ export function initSell(opts) {
 		S.selAt = t;
 		if (S.key === key) { clear(); return; }
 		clear();
-		if (!d) return;
+		if (d) open(el, d, viaKey);
+	}
+	/** Marks a tile and puts its ribbon on it. focus: false leaves the focus where it is. */
+	function open(el, d, viaKey, focus = true) {
+		const key = el.dataset.sell;
 		S.key = key; el.classList.add('sel');
 		const box = document.createElement('div'); box.className = 'sell-ribbons';
 		const rib = (label, count, more = '') => `<button type="button" class="sell-ribbon bal-btn bal-gold" data-count="${count}"${more}>${label}</button>`;
@@ -42,7 +46,14 @@ export function initSell(opts) {
 		for (const b of box.querySelectorAll('.sell-ribbon')) b.addEventListener('click', (ev) => { ev.stopPropagation(); ask(key, +b.dataset.count); });
 		// (the ribbon takes the focus. From Enter or Space: only once the key is up, or the same press would press the ribbon too)
 		const first = box.querySelector('.sell-ribbon'), go = () => { if (first.isConnected) first.focus({ preventScroll: true }); };
-		if (first) { if (viaKey) document.addEventListener('keyup', go, { once: true }); else go(); }
+		if (first && focus) { if (viaKey) document.addEventListener('keyup', go, { once: true }); else go(); }
+	}
+	/** The page was drawn again (every tile is new): the selected tile is found again and keeps its ribbon. */
+	function redrawn() {
+		const key = S.key; if (!key) return;
+		S.key = null;
+		const el = [...root.querySelectorAll('[data-sell]')].find(e => e.dataset.sell === key), d = el && sellableOf(key);
+		if (d) open(el, d, false, dlg.hidden && (!document.activeElement || document.activeElement === document.body));
 	}
 	root.addEventListener('click', (ev) => { const el = ev.target.closest('[data-sell]'); if (!el || !root.contains(el) || ev.target.closest('.sell-ribbons')) return; select(el); });
 	root.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('[data-sell]')) { ev.preventDefault(); select(ev.target); } });
@@ -105,5 +116,5 @@ export function initSell(opts) {
 	}
 	/** On load: is there a sale that can still be taken back? */
 	async function refresh() { try { const r = await call('inv-sale', {}); showSale(r && r.sale); } catch (e) { /* no bar: fine */ } }
-	return { refresh, clear, state: () => ({ key: S.key, sale: S.sale ? { id: S.sale.id, stars: S.sale.stars } : null, asking: !dlg.hidden }) };
+	return { refresh, clear, redrawn, state: () => ({ key: S.key, sale: S.sale ? { id: S.sale.id, stars: S.sale.stars } : null, asking: !dlg.hidden }) };
 }
