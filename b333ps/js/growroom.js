@@ -9,6 +9,7 @@
 import { GROW, look, act, pack } from './grow.js';
 import { INV, count } from './inventory.js';
 import { itemOf, strainOf, QUALITY } from './items.js';
+import { itemPic, plantPic } from './itemart.js';
 import { MIXERS, mixOne, mixIn, effectsOf, worthOf, sayFx } from './mix.js';
 
 export function makeGrowRoom({ el, grow, bag, sfx, changed = () => {} }) {
@@ -21,8 +22,8 @@ export function makeGrowRoom({ el, grow, bag, sfx, changed = () => {} }) {
 	const buttons = () => [...panel.querySelectorAll('button')];
 	const setFocus = (i) => { const b = buttons(); if (!b.length) return; focus = Math.max(0, Math.min(b.length - 1, i)); b.forEach((x, k) => x.classList.toggle('b3-focus', k === focus)); if (b[focus].scrollIntoView) b[focus].scrollIntoView({ block: 'nearest' }); };
 	/** A button that does one thing at the pots (grow.js act), or packs (pack): the backpack is what it leaves. */
-	const doing = (label, cls, run, key) => {
-		const b = mk('button', 'bal-btn ' + cls, label); b.dataset.do = key;
+	const doing = (label, cls, run, key, thing) => {   // (thing: what it uses, drawn on the button)
+		const b = mk('button', 'bal-btn ' + cls, label); b.dataset.do = key; if (thing) { b.classList.add('b3-pic-btn'); b.prepend(itemPic(thing, 'b3-pic-in')); }
 		b.addEventListener('click', () => { const got = run(); if (!got.ok) { note.textContent = got.why; sfx.play('cancel'); return; } bag.inv = got.hold; note.textContent = got.said; sure = -1; sfx.play('button'); sig = ''; room.frame(); changed(); });
 		return b;
 	};
@@ -45,7 +46,7 @@ export function makeGrowRoom({ el, grow, bag, sfx, changed = () => {} }) {
 			if (v.stage === 'soil') {
 				const seeds = [...new Set(bag.inv.map((s) => itemOf(s.id)).filter((it) => it && it.kind === 'seed').map((it) => it.strain))];
 				if (!seeds.length) acts.append(mk('span', 'b3-grow-need', 'No seeds on you'));
-				for (const s of seeds.slice(0, 6)) acts.append(doing('Plant ' + strainOf(s).name, 'bal-green', () => act(g, bag.inv, INV.SLOTS, 'plant', i, s), 'plant'));
+				for (const s of seeds.slice(0, 6)) acts.append(doing('Plant ' + strainOf(s).name, 'bal-green', () => act(g, bag.inv, INV.SLOTS, 'plant', i, s), 'plant', 'seed:' + s));
 			}
 			if (v.stage === 'growing' && bed.wet < GROW.WATER * 0.5) acts.append(   /* (offered once the soil is half dry: not the moment after it is watered) */ doing('Water', 'bal-blue', () => act(g, bag.inv, INV.SLOTS, 'water', i), 'water'));
 			if (v.stage === 'ripe') acts.append(doing('Harvest', 'bal-green', () => act(g, bag.inv, INV.SLOTS, 'harvest', i), 'harvest'));
@@ -54,7 +55,7 @@ export function makeGrowRoom({ el, grow, bag, sfx, changed = () => {} }) {
 				out.addEventListener('click', () => { if (sure !== i) { sure = i; sig = ''; sfx.play('button'); room.frame(); return; } const got = act(g, bag.inv, INV.SLOTS, 'pull', i); sure = -1; note.textContent = got.said || got.why; sfx.play('cancel'); sig = ''; room.frame(); changed(); });
 				acts.append(out);
 			}
-			row.append(text, acts); body.append(row);
+			row.append(plantPic(v.stage === 'growing' ? Math.max(0.08, v.pct / 100) : v.stage, v.strain, !!v.thirsty), text, acts); body.append(row);
 		});
 		// packing: what is loose in the backpack, into baggies (one each) or jars (five each)
 		const buds = [...new Set(bag.inv.map((s) => s.id).filter((id) => (itemOf(id) || {}).kind === 'bud'))];
@@ -66,7 +67,7 @@ export function makeGrowRoom({ el, grow, bag, sfx, changed = () => {} }) {
 				acts.append(doing('Bag one', 'bal-purple', () => pack(bag.inv, INV.SLOTS, id, 'baggie'), 'bag'));
 				acts.append(doing('Bag them all', 'bal-purple', () => { let hold = bag.inv, k = 0, last = null; for (let q = 0; q < 40; q++) { const r = pack(hold, INV.SLOTS, id, 'baggie'); if (!r.ok) { last = r; break; } hold = r.hold; k++; } return k ? { ok: true, why: '', hold, said: 'Packed ' + k + ' bag' + (k === 1 ? '' : 's') } : last; }, 'bagall'));
 				if (n >= GROW.JAR) acts.append(doing('Jar five', 'bal-purple', () => pack(bag.inv, INV.SLOTS, id, 'jar'), 'jar'));
-				row.append(text, acts); body.append(row);
+				row.append(itemPic(id), text, acts); body.append(row);
 			}
 		}
 		// mixing: a bag, and something from the kitchen stirred into it (one thing at a time: the order matters)
@@ -77,8 +78,8 @@ export function makeGrowRoom({ el, grow, bag, sfx, changed = () => {} }) {
 			for (const id of bags) {
 				const n = count(bag.inv, id), it = itemOf(id), row = mk('div', 'b3-pack-row b3-grow-mix'), text = mk('div', 'b3-pack-what'), acts = mk('div', 'b3-pack-acts');
 				row.dataset.id = id; text.append(mk('b', '', strainOf(it.strain).name + ' (' + QUALITY[it.quality] + ') ×' + n), mk('span', '', it.fx ? sayFx(effectsOf(id)) + ' · sells for ' + Math.round(worthOf(id) * 100) + '% more' : 'Unmixed. In it: ' + sayFx(effectsOf(id))));
-				for (const m of have) { const to = mixOne(id, m.id); if (!to) continue; const b = doing(itemOf(m.id).name + ' → ' + sayFx(effectsOf(to)), 'bal-orange', () => mixIn(bag.inv, INV.SLOTS, id, m.id), 'mix'); b.dataset.mixer = m.id; acts.append(b); }
-				row.append(text, acts); body.append(row);
+				for (const m of have) { const to = mixOne(id, m.id); if (!to) continue; const b = doing(itemOf(m.id).name + ' → ' + sayFx(effectsOf(to)), 'bal-orange', () => mixIn(bag.inv, INV.SLOTS, id, m.id), 'mix', m.id); b.dataset.mixer = m.id; acts.append(b); }
+				row.append(itemPic(id), text, acts); body.append(row);
 			}
 		}
 	}

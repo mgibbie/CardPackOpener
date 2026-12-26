@@ -9,6 +9,7 @@
 // back), on its way (left with a day slept on, waiting for the account to say so), and on him (each can be sent).
 import { INV, move } from './inventory.js';
 import { itemOf } from './items.js';
+import { itemPic } from './itemart.js';
 import { grown, fitsBox } from './locker.js';
 
 export function makeLockerBox({ el, bag, net, sfx, changed = () => {} }) {
@@ -25,7 +26,7 @@ export function makeLockerBox({ el, bag, net, sfx, changed = () => {} }) {
 		const r = mk('div', 'b3-pack-row b3-locker-row'), text = mk('div', 'b3-pack-what'), acts = mk('div', 'b3-pack-acts');
 		r.dataset.id = s.id; r.dataset.n = String(s.n); text.append(mk('b', '', named(s)), mk('span', '', says));
 		if (label) { const b = mk('button', 'bal-btn ' + cls, label); b.dataset.do = key; b.disabled = busy; b.addEventListener('click', run); acts.append(b); }
-		r.append(text, acts); return r;
+		r.append(itemPic(s.id), text, acts); return r;
 	};
 	const redraw = (text) => { if (text != null) note.textContent = text; sig = ''; inv.frame(); };
 	function load() {

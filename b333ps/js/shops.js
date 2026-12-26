@@ -78,7 +78,7 @@ export function planStores(plan, P, taken = [], region = 'pawtucket', near = [])
 function buys(id, n, price, at) {
 	const item = itemOf(id);
 	return {
-		text: (n > 1 ? n + ' ' : '') + item.name + ' · ' + money(price), to: at,
+		text: (n > 1 ? n + ' ' : '') + item.name + ' · ' + money(price), to: at, thing: id,
 		needs: (c) => (c.wallet() < price ? 'Not enough money' : c.room(id) < n ? 'No room for it' : true),
 		does: (c) => { if (!c.spend(price)) return 'Not enough money'; c.give(id, n); return 'Bought: ' + (n > 1 ? n + ' ' : '') + item.name; },
 	};

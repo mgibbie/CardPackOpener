@@ -27,6 +27,7 @@ import { makeStoreBox } from './storebox.js';
 import { makeLockerBox } from './lockerbox.js';
 import { newId, settle as lockerSettle, fitsBox } from './locker.js';
 import { readPosted, readTook } from './day.js';
+import { itemPic } from './itemart.js';
 import { shelves, rowOf, orderIn, collect, countIn } from './store.js';
 import { GEAR } from './garage.js';
 import { makeBoothBox } from './boothbox.js';
@@ -871,7 +872,7 @@ await startDrive({
 				b.textContent = row.state === 'riding' ? 'Riding' : row.state === 'owned' ? (row.kind === 'gear' ? 'Yours' : 'Ride it') : row.state === 'locked' ? 'At ' + row.needs : (row.state === 'buy' ? 'Buy ' : '') + '$' + it.price;
 				b.disabled = !(row.state === 'buy' || (row.state === 'owned' && row.kind === 'vehicle'));
 				b.addEventListener('click', () => shopDo(it.id));
-				el.append(text, b); shopEl.append(el);
+				el.append(itemPic(it.id), text, b); shopEl.append(el);
 			}
 			// (the focus stays where it was: on the thing just bought or taken if it can still be pressed, else on the next that can)
 			let at = 0;

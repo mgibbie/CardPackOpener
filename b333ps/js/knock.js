@@ -22,7 +22,7 @@ export function knockTree(person, ctx) {
 					if (o) out.push({ text: 'Hand over ' + sayOrder(o) + ' · $' + o.pay.toFixed(2), to: 'thanks', needs: () => (fits(o, ctx.hold()) ? true : 'You do not have it on you'), does: () => { const got = handOver(ctx.deals, o, ctx.hold()); if (!got.ok) return got.why; ctx.took(got.hold); ctx.paid(got.pay, person); ctx.feels(person, DEAL.HAPPY.done); return 'Sold: +$' + got.pay.toFixed(2) + (got.extra > 0 ? ' ($' + got.extra.toFixed(2) + ' of it for the mix' + (got.loved.length ? ': they love ' + got.loved.join(' and ') : '') + ')' : ''); } });
 					if (!isCust()) {
 						const bags = [...new Set(ctx.hold().map((s) => s.id).filter((id) => id.startsWith('bag:') && itemOf(id)))].slice(0, 5);
-						for (const id of bags) out.push({ text: 'A free sample: ' + itemOf(id).name, to: 'tried', does: () => { const got = sample(ctx.deals, person, id); last = got.said; if (got.ok) { ctx.took(take(ctx.hold(), id, 1).hold); if (got.won) ctx.feels(person, DEAL.HAPPY.sample); } return got.won ? first + ' is a customer now' : ''; } });
+						for (const id of bags) out.push({ text: 'A free sample: ' + itemOf(id).name, to: 'tried', thing: id, does: () => { const got = sample(ctx.deals, person, id); last = got.said; if (got.ok) { ctx.took(take(ctx.hold(), id, 1).hold); if (got.won) ctx.feels(person, DEAL.HAPPY.sample); } return got.won ? first + ' is a customer now' : ''; } });
 						if (!bags.length) out.push({ text: 'Offer a free sample', to: 'door', needs: () => 'You have nothing bagged' });
 					}
 					out.push({ text: o || isCust() ? 'Later, ' + first : 'Sorry, wrong door' });
