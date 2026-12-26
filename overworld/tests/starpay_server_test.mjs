@@ -102,7 +102,7 @@ try {
 	};
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
-	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus', 'payhal', 'payivy', 'payjon', 'paykim', 'paylee']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
+	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus', 'payhal', 'payivy', 'payjon', 'paykim', 'paylee', 'paylvl']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
 	const paidOut = (u) => (W.cleanWallet(row('stars:' + u)).e[STAR_DEVICE] || 0), bal = (u) => W.balance(row('stars:' + u));
 	const earn = (u, body) => api('stars-earn', { game: 'rpets', ...body }, tok[u]);
 
@@ -397,20 +397,22 @@ try {
 		// S7 (rules 16): THE 20 HARDER LEVELS. A level is the account's to have opened: the server opens the next one for a
 		// run WON at the one below, which it has played again itself. (Enemies are made frail for this block, on the
 		// server's side and the test's alike, so that the plain player wins: globalThis.__pokespireTune, a test lever.)
+		// (An account of its own: the runs above are played on random seeds, and the plain player wins about 1 in 25 of
+		// them, which opened level 1 before this block began.)
 		{
 			globalThis.__pokespireTune = { hp: { normal: 0.04, elite: 0.04, boss: 0.04 }, hpGrow: 0, str: [0, 0], restHeal: 0.3 };
 			const playL = (seed, level) => { let Q = PSREC.startRun(seed, '', PSRUN.RUN_REV, level), acts = PSREC.head(PSRUN.RUN_REV, level), n = 0; const r = lcg(PSREC.seedNum(seed)); while (Q.phase !== 'won' && Q.phase !== 'lost' && n++ < 6000) { const a = psChoose(Q, PSRUN.legalRun, r); acts += PSREC.encode(Q, a); Q = PSRUN.actRun(Q, a); } return { acts, R: Q }; };
-			const wonAt = async (level) => { let s = '', r = null; for (let i = 0; i < 10 && !(r && r.R.phase === 'won'); i++) { s = await seedOf('payeve'); r = playL(s, level); } return { s, r }; };
-			const open = async () => (await api('stars-earned', {}, tok.payeve)).levels;
+			const wonAt = async (level) => { let s = '', r = null; for (let i = 0; i < 10 && !(r && r.R.phase === 'won'); i++) { s = await seedOf('paylvl'); r = playL(s, level); } return { s, r }; };
+			const open = async () => (await api('stars-earned', {}, tok.paylvl)).levels;
 			// (30 'stars-earn' a minute for an account, by the clock's minute: this account sends about that many in the whole suite, so one
 			//  told "slow down" waits for the next minute and asks again. The gate failed here when the suite fit inside one minute.)
-			const send = async (s, acts) => { const ask = () => api('stars-earn', { game: 'pokespire', seed: s, campaign: '', acts }, tok.payeve); let r = await ask(); if (r && r.status === 429) { console.log('   (told to slow down: waiting for the next minute)'); await new Promise((ok) => setTimeout(ok, 60_000 - (Date.now() % 60_000) + 250)); r = await ask(); } return r; };
+			const send = async (s, acts) => { const ask = () => api('stars-earn', { game: 'pokespire', seed: s, campaign: '', acts }, tok.paylvl); let r = await ask(); if (r && r.status === 429) { console.log('   (told to slow down: waiting for the next minute)'); await new Promise((ok) => setTimeout(ok, 60_000 - (Date.now() % 60_000) + 250)); r = await ask(); } return r; };
 			const lv0 = await open();
-			A(lv0 && lv0.pokespire === 0 && !row('starpay:payeve').once.some((x) => /^pokespire:level:/.test(x)), 'Pokespire levels: an account begins with none opened (stars-earned says so)', lv0);
-			const early = await wonAt(1), eE = paidOut('payeve'), refused = await send(early.s, early.r.acts);
-			A(early.r.R.phase === 'won' && early.r.R.level === 1 && refused.status === 403 && /not open/.test(refused.error) && paidOut('payeve') === eE && (await open()).pokespire === 0, 'a run at level 1, even won, is not paid and opens nothing while level 1 is not opened', refused);
-			const w0 = await wonAt(0), e0b = paidOut('payeve'), p0 = await send(w0.s, w0.r.acts);
-			A(w0.r.R.phase === 'won' && p0.status === 200 && p0.paid === PSREC.starsFor(w0.r.R) && paidOut('payeve') === e0b + p0.paid && p0.levels && p0.levels.pokespire === 1 && row('starpay:payeve').once.includes('pokespire:level:1') && (await open()).pokespire === 1, 'the plain game won opens level 1, and pays what the run earned and no more', [p0.paid, PSREC.starsFor(w0.r.R), p0.levels, p0.error]);
+			A(lv0 && lv0.pokespire === 0 && !((row('starpay:paylvl') || {}).once || []).some((x) => /^pokespire:level:/.test(x)), 'Pokespire levels: an account begins with none opened (stars-earned says so)', lv0);
+			const early = await wonAt(1), eE = paidOut('paylvl'), refused = await send(early.s, early.r.acts);
+			A(early.r.R.phase === 'won' && early.r.R.level === 1 && refused.status === 403 && /not open/.test(refused.error) && paidOut('paylvl') === eE && (await open()).pokespire === 0, 'a run at level 1, even won, is not paid and opens nothing while level 1 is not opened', refused);
+			const w0 = await wonAt(0), e0b = paidOut('paylvl'), p0 = await send(w0.s, w0.r.acts);
+			A(w0.r.R.phase === 'won' && p0.status === 200 && p0.paid === PSREC.starsFor(w0.r.R) && paidOut('paylvl') === e0b + p0.paid && p0.levels && p0.levels.pokespire === 1 && row('starpay:paylvl').once.includes('pokespire:level:1') && (await open()).pokespire === 1, 'the plain game won opens level 1, and pays what the run earned and no more', [p0.paid, PSREC.starsFor(w0.r.R), p0.levels, p0.error]);
 			const again = await send(w0.s, w0.r.acts);
 			A(again.paid === 0 && (await open()).pokespire === 1, 'the same run sent again pays nothing and opens nothing more');
 			const w1 = await wonAt(1), p1 = await send(w1.s, w1.r.acts);
@@ -421,9 +423,9 @@ try {
 			A(p0b.status === 200 && p0b.levels.pokespire === 2, 'winning a lower level again opens nothing more');
 			// (a lost run at an opened level is paid its fights and opens nothing; the enemies are whole again for this one)
 			globalThis.__pokespireTune = { hp: { normal: 30, elite: 30, boss: 30 }, hpGrow: 0, str: [9, 9], restHeal: 0.3 };
-			const sl = await seedOf('payeve'), lost = playL(sl, 2), pl2 = await send(sl, lost.acts);
+			const sl = await seedOf('paylvl'), lost = playL(sl, 2), pl2 = await send(sl, lost.acts);
 			A(lost.R.phase === 'lost' && pl2.status === 200 && pl2.levels.pokespire === 2, 'a run lost at level 2 opens nothing', [lost.R.phase, pl2.levels, pl2.error]);
-			const sb = await seedOf('payeve'), b = playL(sb, 2);
+			const sb = await seedOf('paylvl'), b = playL(sb, 2);
 			const bad1 = await send(sb, 'zz0gzy0l' + PSREC.bodyOf(b.acts)), bad2 = await send(sb, 'zz0fzy02' + PSREC.bodyOf(b.acts));
 			A(bad1.status === 400 && bad2.status === 400, 'a record that names level 21, or a level on rules that had none, is refused', [bad1.error, bad2.error]);
 			delete globalThis.__pokespireTune;
