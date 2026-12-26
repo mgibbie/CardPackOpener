@@ -113,7 +113,10 @@ try {
 		let prev = null, b = null;
 		for (let i = 0; i < 60; i++) {
 			const e = await t.page.$(sel); b = e && await e.boundingBox();
-			const still = b && prev && Math.abs(b.x - prev.x) < 0.5 && Math.abs(b.y - prev.y) < 0.5;
+			// (flaky, 2026-12-26: on a busy machine two looks can fall inside one frame, so a menu still rising read as at rest and
+			// the press fell on the button beside it, "Daily missions" for "Play online". The menu's own animation says when it is done.)
+			const risen = await t.page.evaluate((s) => { const e = document.querySelector(s), m = e && e.closest('.modal'); return !m || m.getAnimations({ subtree: true }).every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity); }, sel);
+			const still = risen && b && prev && Math.abs(b.x - prev.x) < 0.5 && Math.abs(b.y - prev.y) < 0.5;
 			// (at rest AND really under the pointer: a menu still rising, on a busy machine, can read as "at rest")
 			if (still && await t.page.evaluate((s, x, y) => { const el = document.querySelector(s), top = document.elementFromPoint(x, y); return !!el && !!top && (top === el || el.contains(top)); }, sel, b.x + b.width / 2, b.y + b.height / 2)) break;
 			prev = b; await sleep(40);
