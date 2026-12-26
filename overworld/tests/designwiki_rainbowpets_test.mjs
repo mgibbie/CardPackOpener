@@ -1,145 +1,132 @@
-// designwiki_rainbowpets_test.mjs — Rainbow Pets on the design wiki (designwiki/app.js rainbowPetsView, #/rainbow-pets)
-// and on Learn Magepunk (learnmagepunk/index.html, #rainbow-pets).
-//   1. The wiki page is built from the game's own modules, so it is checked against them: every Pet (number, name,
-//      artist, true color), every power of every form (type, banner, text), every one of the 64 mixes of the 8 colors
-//      as rules.js mix() makes them (a Canvas color, no spot, or a wipe-out), every optional rule, every Painter's Path
-//      stage with its stars; the sidebar link; the in-page jumps; no console errors; no sideways scroll at 390 px.
-//   2. The Learn section is hand-written HTML: its numbers (players, Palette, deck, the win) are held against the engine,
-//      its contents link jumps to it, and its links reach the game and the wiki page.
+// designwiki_rainbowpets_test.mjs — the design wiki's Rainbow Pets pages (designwiki/games/rainbowpets.js, #/rainbow-pets)
+// and the Learn Magepunk section (learnmagepunk/index.html, #rainbow-pets).
+//   1. The scenes under the rules and the powers are PLAYED on the game's own engine (designwiki/games/rainbowpets_play.js):
+//      here every power of every Pet must really go off in its scene, and every rule's scene must end as the rule says.
+//   2. The pages (gamewiki_lib.mjs walks them all): every Pet, power, color, blend, finish, rule and Painter's Path stage has
+//      one with a picture, and says what the game's own modules say: a Pet's number, name, artist and blend, a power's type,
+//      banner and text, the 64 mixes, the pack odds and sell prices, the stages' stars.
+//   3. The owner's asks (2026-12-21): the Printing filter over the Pets, and any Pet shown in all 4 finishes, either side.
+//   4. The Learn section is hand-written HTML: its numbers are held against the engine, and its links reach the game and the wiki.
 //   node overworld/tests/designwiki_rainbowpets_test.mjs
-import http from 'http';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath, pathToFileURL } from 'url';
-import puppeteer from 'puppeteer-core';
+import { gameWiki } from './gamewiki_lib.mjs';
+import * as R from '../../rainbowpets/js/rules.js';
+import * as S from '../../rainbowpets/js/solo.js';
+import * as C from '../../rainbowpets/js/collection.js';
+import * as Y from '../../designwiki/games/rainbowpets_play.js';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '../../');
-const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/opt/chrome/chrome'].find(p => fs.existsSync(p));
-const PORT = 9579;
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
-const TYPES = { '.webp': 'image/webp', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg' };
 const J = JSON.stringify;
-
-const R = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/rules.js')).href);
-const S = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/solo.js')).href);
-const C = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/collection.js')).href);
 const TYPE = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
-const powersAll = [];
-for (const p of R.ROSTER) for (const d of [p, ...(p.alt ? [p.alt] : [])]) for (const x of d.powers || []) powersAll.push({ pet: d.name, ...x });
+const low = (s) => s.toLowerCase(), cap = (s) => s[0].toUpperCase() + s.slice(1);
+const forms = (p) => [p, ...(p.alt ? [p.alt] : [])];
+const powers = R.ROSTER.flatMap((p) => forms(p).flatMap((f, side) => (f.powers || []).map((q) => ({ p, f, side, q }))));
 const deckTotal = Object.values(R.DECK).reduce((a, b) => a + b, 0);
-const nAssumed = (w) => powersAll.filter((x) => x.assumed && x.assumed.includes(w)).length;
-const assumedLine = nAssumed('banner') || nAssumed('type') ? `${nAssumed('banner')} of ${powersAll.length} banners and ${nAssumed('type')} of ${powersAll.length} types are assumed` : 'every banner and type is the sheet\'s';
+/** a blend's name on the wiki, worked out here from the engine */
+const mixName = (k) => { const m = R.mix(k[0], k[1]); return m.wipe ? 'Wiped out' : m.c ? cap(R.COLOR_NAME[m.c]) : m.name; };
+const banner = (k) => (k ? `${R.BLEND[k]} (${k[0] === k[1] ? '2 x ' + low(R.COLOR_NAME[k[0]]) : low(R.COLOR_NAME[k[0]]) + ' + ' + low(R.COLOR_NAME[k[1]])})` : 'none (always on)');
 
-const server = http.createServer((req, res) => {
-	const u = decodeURIComponent(req.url.split('?')[0]);
-	const f = u.endsWith('/') ? u + 'index.html' : u;
-	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
-});
-await new Promise(r => server.listen(PORT, r));
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
+// ---------- 1. the scenes, on the engine
+{
+	const quiet = [];
+	for (const { p, f, side, q } of powers) { let r = null; try { r = Y.playPower(p.id, side, q); } catch (e) { quiet.push(q.key + ': ' + e.message.slice(0, 80)); continue; } if (!r.fired || r.frames.length < 2 || r.frames.slice(1).some((x) => !Y.caption(x) || /undefined|NaN/.test(Y.caption(x)))) quiet.push(q.key + ' [' + f.name + ']'); }
+	A(powers.length > 100 && !quiet.length, `each of the ${powers.length} powers really goes off in the scene its page plays`, J(quiet));
+	// (the last words of each rule's scene)
+	const WANT = {
+		goal: /You move .* spot\. You win\.$/, turn: /You draw 1 card\.$/, paint: /^You paint \S+ blue\.$/, throw: /throws yellow at your Rival's White Out/, move: /^You move .* to the green spot\.$/, cover: /to the green spot, over White Out\.$/,
+		leave: /Mush-Kit goes back to your Palette/, wipe: /Mush-Kit is wiped out/, paper: /You stop it with a Newspaper/, extra: /comes in from your Extra Pets\.$/, whiteClear: /to the blue spot\.$/, whiteHeal: /is healed: an Extra Pet again\.$/, deckOut: /Your Rival wins\.$/, tempWipe: /Your wiped-out Pets are healed/,
+	};
+	const off = Object.keys(Y.RULE).filter((k) => { const r = Y.playRule(k), t = Y.caption(r.frames[r.frames.length - 1]); return !WANT[k] || !WANT[k].test(t) || !!r.over !== ['goal', 'deckOut'].includes(k); });
+	A(!off.length && Object.keys(WANT).every((k) => Y.RULE[k]), `each of the ${Object.keys(WANT).length} rule scenes ends as its rule says`, J(off));
+}
+
 /** The page's smooth scroll has stopped: -> the element's top. */
 // (first wait for it to start moving, up to 2 s: two equal reads before a smooth scroll begins once passed as "settled" at
 // the old place, a flake seen 1 run in 3)
 const settledTop = async (page, id) => { const top = () => page.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id); const t0 = await top(); for (let i = 0; i < 14 && (await top()) === t0; i++) await new Promise(r => setTimeout(r, 150)); let last = null; for (let i = 0; i < 40; i++) { const t = await page.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id); if (t === last) return t; last = t; await new Promise(r => setTimeout(r, 150)); } return last; };
-const open = async (url, vp) => {
-	const page = await browser.newPage();
-	await page.setViewport(vp);
-	const errors = [];
-	page.on('pageerror', e => errors.push(e.message));
-	page.on('console', m => { if (m.type() === 'error' && !/favicon|404|Failed to load resource|api\//i.test(m.text())) errors.push('console: ' + m.text()); });
-	await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'domcontentloaded' });
-	return { page, errors };
-};
-try {
-	// ---------- 1. the wiki page
-	for (const [name, vp] of [['desktop', { width: 1280, height: 900 }], ['phone', { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
-		const { page, errors } = await open('/designwiki/#/rainbow-pets', vp);
-		await page.waitForFunction(() => document.querySelectorAll('[data-pet]').length > 0, { timeout: 20000 }).catch(() => {});
-		const W = await page.evaluate(() => ({
-			h1: document.querySelector('#content h1') && document.querySelector('#content h1').textContent,
-			nav: !!document.querySelector('nav a[href="#/rainbow-pets"]'),
-			pets: [...document.querySelectorAll('[data-pet]')].map(r => ({ id: r.dataset.pet, cells: [...r.children].map(td => td.textContent.trim()) })),
-			powers: [...document.querySelectorAll('[data-power]')].map(r => ({ key: r.dataset.power, cells: [...r.children].map(td => td.textContent.trim()), assumed: [...r.querySelectorAll('[data-assumed]')].map(e => e.dataset.assumed).sort() })),
-			mixes: Object.fromEntries([...document.querySelectorAll('[data-mix]')].map(td => { const s = td.firstElementChild; return [td.dataset.mix, (s.classList.contains('wipe') ? 'wipe' : s.classList.contains('canvas') ? 'canvas:' : s.classList.contains('either') ? 'either:' : 'none:') + s.textContent]; })),
-			opts: [...document.querySelectorAll('[data-opt]')].map(r => r.dataset.opt + '|' + r.children[1].textContent),
-			path: [...document.querySelectorAll('.rp-wiki-path tbody tr')].map(r => [...r.children].map(td => td.textContent.trim())),
-			text: document.querySelector('#content').innerText,
-			overflow: document.documentElement.scrollWidth - innerWidth,
-		}));
-		A(W.h1 === 'Rainbow Pets' && W.nav, `${name}: the page and its sidebar link`, J([W.h1, W.nav]));
-		// (polish, 2026-12-09: the cards themselves and the maker's mats are on the page; the contents line said "the 49 Pets")
-		const pics = await page.evaluate(async () => {
-			const load = (im) => new Promise((res) => { im.loading = 'eager'; if (im.complete && im.naturalWidth) return res(im.naturalWidth); im.onload = () => res(im.naturalWidth); im.onerror = () => res(0); });
-			// (a card is drawn as its printing: the card image is the face's background)
-			const cards = [...document.querySelectorAll('.rp-wiki-card')], imgs = [...document.querySelectorAll('.rp-wiki-card .rp-wiki-cardface')].map((el) => { const im = new Image(); im.src = (/url\("?([^")]+)"?\)/.exec(el.style.backgroundImage) || [])[1] || ''; return im; }), mats = [...document.querySelectorAll('.rp-wiki-mats img')];
-			return { cards: cards.map(c => c.dataset.card), two: cards.filter(c => c.querySelectorAll('.rp-wiki-cardface').length === 2).length, widths: await Promise.all(imgs.map(load)), mats: await Promise.all(mats.map(load)), toc: document.querySelector('a[href="#rp-pets"]').textContent };
-		});
-		A(pics.cards.join() === R.ROSTER.map(p => p.id).join() && pics.two === R.ROSTER.filter(p => p.alt).length && pics.widths.length === R.ROSTER.length + pics.two && pics.widths.every(w => w > 200), `${name}: every Pet's card is pictured (loaded), a 2-sided Pet with both sides`, J(pics));
-		// THE PRINTING FILTER (the owner, 2026-12-21: "a filter that can shift the printing of the 40 cards displayed just like the
-		// size filters on the Battlecards part of the wiki"): a labelled select like Battlecards' "Card size", Plain at first
-		const prn = [];
-		for (const f of [0, 3, 1, 2, 0]) {
-			prn.push(await page.evaluate(async (f) => {
-				const sel = document.querySelector('.rp-wiki-printrow select.adv-select.rp-wiki-printing');
-				if (!sel) return null;
-				const before = sel.value; sel.value = String(f); sel.dispatchEvent(new Event('change', { bubbles: true }));
-				await new Promise((r) => setTimeout(r, 400));
-				const faces = [...document.querySelectorAll('.rp-wiki-cards .rp-wiki-cardface')];
-				const look = (e) => (e.dataset.ed ? 'shader:' + e.dataset.ed : 'css:' + getComputedStyle(e, '::after').animationName);
-				return { before, label: sel.closest('label').querySelector('span').textContent, options: [...sel.options].map((o) => o.textContent), printing: document.querySelector('.rp-wiki-cards').dataset.printing, n: faces.length, all: faces.every((e) => e.dataset.fin === String(f) && e.classList.contains('rp-fin-' + f)), looks: [...new Set(faces.slice(0, 6).map(look))], labelled: faces.every((e) => e.getAttribute('aria-label').endsWith(', ' + sel.options[f].textContent)) };
-			}, f));
+
+await gameWiki({
+	id: 'rainbow-pets',
+	min: { rules: 21, pets: R.ROSTER.length, powers: powers.length, colors: 37, finishes: 4, path: S.PATH.length },
+	more: async ({ page, A, M, go }) => {
+		A(!fail, `the scenes the pages show hold on the game's own engine (${pass} checks above)`, fail + ' failed');
+		const read = (hash, f, arg) => go('#/rainbow-pets/' + hash).then(() => page.evaluate(f, arg));
+		const facts = () => ({ h1: document.querySelector('.gw-page h1').textContent, text: document.querySelector('#content > .gw').textContent, art: document.querySelector('.gw-page-art').querySelectorAll('.gw-rb-card').length });
+		A(R.ROSTER.every((p) => M.pages.pets.includes(p.id)) && J([...M.pages.powers].sort()) === J([...new Set(powers.map((x) => x.q.key))].sort()) && J(M.pages.path) === J(S.PATH.map((s) => s.id)), 'the pages are the game\'s own Pets, powers and stages');
+		const notes = await page.evaluate(() => Object.keys(window.__m.EXACT));
+		A(notes.every((k) => powers.some((x) => x.q.key === k)), 'every "Exactly" note belongs to a power of the game', J(notes.filter((k) => !powers.some((x) => x.q.key === k))));
+
+		// ---------- the Pets
+		const bad = [], badP = [];
+		for (const p of R.ROSTER) {
+			const r = await read('pets/' + p.id, () => ({ h1: document.querySelector('.gw-page h1').textContent, chips: document.querySelector('.gw-page').textContent, art: document.querySelectorAll('.gw-page-art .gw-rb-card').length,
+				four: document.querySelectorAll('.gw-rb-four .gw-rb-card').length, rows: [...document.querySelectorAll('[data-power]')].map((e) => ({ key: e.dataset.power, h: e.querySelector('h3').textContent, say: e.querySelector('.gw-rb-say').textContent, all: e.textContent, board: !!e.querySelector('.gw-rb-board') })) }));
+			const blends = forms(p).map((f) => mixName([...f.c].join('')));
+			if (r.h1 !== p.name || !r.chips.includes('#' + p.n) || !r.chips.includes(p.by) || r.art !== forms(p).length || r.four !== 4 * forms(p).length || !blends.every((b) => r.chips.includes(b))) bad.push([p.id, r.h1, blends, r.art, r.four]);
+			const mine = powers.filter((x) => x.p === p);
+			if (r.rows.length !== mine.length || !mine.every((x, i) => { const w = r.rows[i]; return w.key === x.q.key && w.h.includes(x.q.name) && w.h.endsWith(TYPE[x.q.type]) && w.say === x.q.text && w.board && (!x.q.banner || w.all.includes('Banner: ' + banner(x.q.banner))); })) badP.push([p.id, r.rows.slice(0, 2)]);
 		}
+		A(!bad.length, `each of the ${R.ROSTER.length} Pets: number, name, artist, true color, its card (both sides of a 2-sided one) and its 4 printings`, J(bad.slice(0, 2)));
+		A(!badP.length, `...and all ${powers.length} powers on their Pets' pages, each with its type, banner, text and the moment it goes off`, J(badP.slice(0, 2)));
+		const badW = [];
+		for (const { q, f } of powers) { const r = await read('powers/' + q.key, facts); if (!(r.h1 === q.name || r.h1 === `${q.name} (${f.name})`) || !r.text.includes(q.text) || !r.text.includes(f.name) || !r.text.includes(TYPE[q.type]) || !r.text.includes(banner(q.banner)) || !!q.transform !== /Transforms/.test(r.text)) badW.push([q.key, r.h1]); }
+		A(!badW.length, 'every power\'s own page: type, banner, text, Pet, and whether it transforms', J(badW.slice(0, 4)));
+
+		// ---------- the Printing filter ("a filter that can shift the printing of the 40 cards displayed just like the size filters
+		// on the Battlecards part of the wiki")
+		const nCards = R.ROSTER.reduce((n, p) => n + forms(p).length, 0), ORDER = [0, 3, 1, 2, 0], prn = [];
+		await go('#/rainbow-pets/pets');
+		for (const f of ORDER) prn.push(await page.evaluate(async ([f, made]) => {
+			const sel = document.querySelector('select.adv-select.gw-rb-printing'); if (!sel) return null;
+			const before = sel.value; sel.value = String(f); sel.dispatchEvent(new Event('change', { bubbles: true }));
+			await new Promise((r) => setTimeout(r, 500));
+			const faces = [...document.querySelectorAll('.gw-tile[data-id] .rp-face')].filter((e) => made.includes(e.closest('.gw-tile').dataset.id)), look = (e) => (e.dataset.ed ? 'shader:' + e.dataset.ed : 'css:' + getComputedStyle(e, '::after').animationName);
+			return { before, label: sel.closest('label').querySelector('span').textContent, options: [...sel.options].map((o) => o.textContent), n: faces.length, all: faces.every((e) => e.dataset.fin === String(f) && e.classList.contains('rp-fin-' + f) && e.getAttribute('aria-label').endsWith(', ' + sel.options[f].textContent)), looks: [...new Set(faces.slice(0, 6).map(look))] };
+		}, [f, R.ROSTER.map((p) => p.id)]));
 		const LOOK = ['css:none', 'shader:foil|css:rp-sheen', 'shader:holo|css:rp-holo', 'shader:polychrome|css:rp-poly'];
-		A(prn[0] && prn[0].before === '0' && prn[0].label === 'Printing' && prn[0].options.join() === C.FINISHES.join(), `${name}: the 40 cards have a Printing filter like Battlecards' Card size (Plain, Foil, Holo, Polychrome), Plain at first`, J(prn[0]));
-		A(prn.every((x, i) => x && x.n === pics.widths.length && x.all && x.labelled && x.printing === C.FINISHES[[0, 3, 1, 2, 0][i]] && x.looks.length === 1 && LOOK[[0, 3, 1, 2, 0][i]].split('|').includes(x.looks[0])), `${name}: choosing a printing redraws every card (both sides of a 2-sided Pet) in it, with the game's effect (Polychrome, Foil, Holo, back to Plain)`, J(prn.map((x) => x && [x.printing, x.n, x.all, x.looks])));
-		A(pics.mats.length === 2 && pics.mats.every(w => w > 300), `${name}: the Canvas mat and a Palette mat are pictured`, J(pics.mats));
-		A(pics.toc === 'the ' + R.ROSTER.length + ' Pets', `${name}: the contents line counts the Pets in the game (${R.ROSTER.length})`, pics.toc);
-		const petsOk = W.pets.length === R.ROSTER.length && R.ROSTER.every((p, i) => { const c = W.pets[i].cells, m = R.mix(p.c[0], p.c[1]); return W.pets[i].id === p.id && c[0] === String(p.n) && c[1] === p.name && c[2] === p.by && c[4] === (m.c ? R.COLOR_NAME[m.c] : m.wipe ? '💥' : m.name); });
-		A(petsOk, `${name}: the ${R.ROSTER.length} Pets in the game (the ones whose card is done), each with its number, name, artist and true color`, J(W.pets.slice(0, 2)));
-		const powOk = W.powers.length === powersAll.length && powersAll.every((x, i) => { const c = W.powers[i].cells; return W.powers[i].key === x.key && c[0].startsWith(x.pet) && c[1].startsWith(x.name) && c[2] === TYPE[x.type] && c[3] === (x.banner ? R.BLEND[x.banner] + ' (' + (x.banner[0] === x.banner[1] ? '2 ' + R.COLOR_NAME[x.banner[0]] : R.COLOR_NAME[x.banner[0]] + ' + ' + R.COLOR_NAME[x.banner[1]]) + ')' : 'none (always on)') && c[4] === x.text && (!!x.transform === /transform/.test(c[1])) && J(W.powers[i].assumed) === J((x.assumed || []).slice().sort()); });
-		A(powOk, `${name}: all ${powersAll.length} powers (transformed forms too), each with its type, banner and text; an assumed one is marked`, J(W.powers.slice(0, 2)));
-		const bad = [];
-		for (const a of R.COLORS) for (const b of R.COLORS) { const m = R.mix(a, b), want = m.wipe ? 'wipe💥' : m.c ? 'canvas:' + R.COLOR_NAME[m.c] : m.cs.length > 1 ? 'either:' + m.cs.map((c) => R.COLOR_NAME[c]).join(' or ') : 'none:' + m.name; if (W.mixes[a + b] !== want) bad.push(a + b + ' ' + W.mixes[a + b] + ' != ' + want); }
-		A(Object.keys(W.mixes).length === 64 && !bad.length, `${name}: the 64 mixes of the 8 colors are the engine's (Canvas color, either spot, no spot, wipe-out)`, bad.slice(0, 3).join(' | '));
-		A(J(W.opts) === J(R.OPTION_KEYS.map(k => k + '|' + R.OPTIONS[k].say)), `${name}: every optional rule, in the game's words`, J(W.opts));
-		A(W.path.length === S.PATH.length && S.PATH.every((s, i) => W.path[i][1] === s.name && W.path[i][5] === String(s.stars)), `${name}: the ${S.PATH.length} Painter's Path stages and their stars`, J(W.path.slice(0, 1)));
-		A(W.text.includes('a deck of ' + deckTotal + ' Color Cards') && W.text.includes(S.PATH_REPEAT + '.') && W.text.includes('Now: ' + assumedLine + '.'), `${name}: the numbers in the prose come from the game, and it says how many banners and types are assumed`, assumedLine);
-		await page.waitForNetworkIdle({ idleTime: 400, timeout: 8000 }).catch(() => {});   // (a late load re-draws the page and undoes an early jump: 1 run in 5)
-		await page.evaluate(() => document.querySelector('a[href="#rp-powers"]').click());
-		const jt = [await page.evaluate(() => location.hash), await settledTop(page, 'rp-powers')]; A(jt[0] === '#/rainbow-pets' && jt[1] >= -5 && jt[1] < 260, `${name}: an in-page link jumps to its section (and keeps the route)`, J(jt));
-		// ---- card finishes (the owner, 2026-12-21: "see the cards at all the different rarities with the foil/holo effects")
-		const F = await page.evaluate(() => {
-			const rows = [...document.querySelectorAll('.rp-wiki-finishes tbody tr')].map(r => [...r.children].map(td => td.textContent.trim()));
-			const fins = [...document.querySelectorAll('.rp-wiki-showcase .rp-wiki-fin')].map(fg => { const f = fg.querySelector('.rp-face'); return { cls: f.className, bg: f.style.backgroundImage, wear: !!fg.querySelector('.rp-wear-' + f.dataset.fin), label: f.getAttribute('aria-label') }; });
-			// (the effect: Micatro's shaders on a canvas over the card, once drawn (data-ed); without WebGL, the CSS look)
-			const look = (f) => { const e = document.querySelector('.rp-wiki-showcase .rp-fin-' + f); return e ? (e.dataset.ed ? 'shader:' + e.dataset.ed : 'css:' + getComputedStyle(e, '::after').animationName) : null; };
-			return { rows, fins, looks: [1, 2, 3].map(look), canvases: document.querySelectorAll('.rp-wiki-showcase .rp-ed').length, wearShadow: getComputedStyle(document.querySelector('.rp-wiki-showcase .rp-wear-1')).boxShadow, grid: [...document.querySelectorAll('.rp-wiki-fingrid .rp-face')].map(f => f.dataset.fin) };
-		});
-		A(F.rows.length === C.FINISHES.length && C.FINISHES.join() === 'Plain,Foil,Holo,Polychrome' && C.FINISHES.every((n, f) => F.rows[f][0] === n && F.rows[f][2] === C.ODDS[f] + ' in 100 cards' && F.rows[f][3] === C.SELL[f] + ' stars'), `${name}: card finishes: Plain, Foil, Holo and Polychrome, each with its pack odds and sell price from the game`, J(F.rows));
-		A(F.fins.length === 4 && F.fins.every((x, f) => x.cls.includes('rp-fin-' + f) && /art\/pets\/p\d+\.webp/.test(x.bg) && x.wear) && F.fins[0].label.endsWith(', Plain') && F.fins[3].label.endsWith(', Polychrome'), `${name}: a Pet's card in all 4 finishes side by side, on its own card image, and each as it is worn on the table`, J(F.fins.map(x => x.cls)));
-		const shaders = F.looks.join() === 'shader:foil,shader:holo,shader:polychrome', css = F.looks.join() === 'css:rp-sheen,css:rp-holo,css:rp-poly';
-		A((shaders || css) && F.canvases >= 3 && /rgb/.test(F.wearShadow), `${name}: the effects are the game's own: Micatro's foil, holo and polychrome shaders over the cards (or, with no WebGL, the game's CSS look), and the worn glow`, J(F.looks));
-		A(F.grid.length === R.ROSTER.length && F.grid.every(x => x === '3'), `${name}: every Pet (${R.ROSTER.length}) shown in a finish (Polychrome first)`, String(F.grid.length));
-		const two = R.ROSTER.find(p => p.alt);
-		const G2 = await page.evaluate(async (id) => {
-			const sel = document.querySelector('.rp-wiki-pick'); sel.value = id; sel.dispatchEvent(new Event('change'));
-			const side = document.querySelector('.rp-wiki-side'), before = document.querySelector('.rp-wiki-showcase .rp-face').getAttribute('aria-label');
-			side.click();
-			const after = [...document.querySelectorAll('.rp-wiki-showcase .rp-face')].map(f => f.getAttribute('aria-label') + '|' + f.style.backgroundImage);
-			document.querySelector('.rp-wiki-finbtn[data-show="1"]').click();
-			return { before, after, hidden: side.hidden, grid: [...document.querySelectorAll('.rp-wiki-fingrid .rp-face')].map(f => f.dataset.fin), pressed: document.querySelector('.rp-wiki-finbtn[data-show="1"]').getAttribute('aria-pressed') };
-		}, two.id);
-		A(!G2.hidden && G2.before.startsWith(two.name + ',') && G2.after.length === 4 && G2.after.every(x => x.startsWith(two.alt.name + ',') && /_2\.webp/.test(x)), `${name}: pick a Pet (${two.name}); a 2-sided Pet's other side (${two.alt.name}) in every finish too`, J(G2.after.slice(0, 1)));
-		A(G2.pressed === 'true' && G2.grid.length === R.ROSTER.length && G2.grid.every(x => x === '1'), `${name}: every Pet as Foil, at a press`, String(G2.grid.length));
-		A(W.overflow <= 1, `${name}: no sideways scroll (the wide tables scroll in their own box)`, String(W.overflow));
-		A(errors.length === 0, `${name}: no console errors`, errors.slice(0, 3).join(' | '));
-		await page.close();
-	}
-	// ---------- 2. the Learn section
-	{
-		const { page, errors } = await open('/learnmagepunk/', { width: 1280, height: 900 });
+		A(prn[0] && prn[0].before === '0' && prn[0].label === 'Printing' && prn[0].options.join() === C.FINISHES.join(), 'the Pets have a Printing filter like Battlecards\' Card size (Plain, Foil, Holo, Polychrome), Plain at first', J(prn[0]));
+		A(prn.every((x, i) => x && x.n === nCards && x.all && x.looks.length === 1 && LOOK[ORDER[i]].split('|').includes(x.looks[0])), `choosing a printing redraws all ${nCards} cards (both sides of a 2-sided Pet) with the game's effect`, J(prn.map((x) => x && [x.n, x.all, x.looks])));
+
+		// ---------- the colors
+		const mixes = await read('colors', () => Object.fromEntries([...document.querySelectorAll('td[data-mix]')].map((t) => [t.dataset.mix, (t.classList.contains('is-wipe') ? 'wipe:' : t.classList.contains('is-canvas') ? 'canvas:' : 'none:') + t.textContent])));
+		const off = R.COLORS.flatMap((a) => R.COLORS.map((b) => a + b)).filter((k) => { const m = R.mix(k[0], k[1]); return mixes[k] !== (m.wipe ? 'wipe:' : m.c ? 'canvas:' : 'none:') + mixName(k); });
+		A(Object.keys(mixes).length === 64 && !off.length, 'the 64 mixes of the 8 colors are the engine\'s (Canvas color, no spot, wipe-out)', J(off.slice(0, 5).map((k) => [k, mixes[k]])));
+		const deck = await read('rules/setup', () => ({ deck: [...document.querySelectorAll('.gw-rb-dk')].map((a) => a.textContent), text: document.querySelector('.gw-page').textContent, mats: [...document.querySelectorAll('.gw-rb-mat')].map((i) => i.getAttribute('src')) }));
+		const mats = await page.evaluate((l) => Promise.all(l.map((s) => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(0); i.src = s; }))), [...new Set(deck.mats)]);
+		A(deck.text.includes(`a deck of ${deckTotal} Color Cards`) && J(deck.deck) === J(Object.entries(R.DECK).map(([c, n]) => `${c === 'N' ? 'Newspaper' : cap(R.COLOR_NAME[c])}: ${n}`)), 'the deck is the game\'s, card by card', J(deck.deck));
+		A(mats.length === 2 && mats.every((w) => w > 300), 'the Canvas mat and a Palette mat are pictured', J(mats));
+
+		// ---------- the optional rules and the Painter's Path
+		const opts = await read('rules', () => document.querySelector('#content > .gw').textContent);
+		A(R.OPTION_KEYS.every((k) => opts.includes(R.OPTIONS[k].name) && opts.includes(R.OPTIONS[k].say)), 'every optional rule, in the game\'s words');
+		const badS = [];
+		for (const s of S.PATH) { const r = await read('path/' + s.id, () => ({ h1: document.querySelector('.gw-page h1').textContent, text: document.querySelector('#content > .gw').textContent, pets: [...document.querySelectorAll('#content .gw-tile[data-id]')].map((t) => t.dataset.id) })); if (r.h1 !== s.name || !r.text.includes(`First win${s.stars} stars`) || !r.text.includes(`Later wins${S.PATH_REPEAT} stars`) || J(r.pets) !== J(s.foes.flatMap((f) => f.pets)) || !s.foes.every((f) => r.text.includes(f.name)) || !Object.keys(s.opts).every((o) => r.text.includes(R.OPTIONS[o].say))) badS.push([s.id, r.h1, r.pets]); }
+		A(!badS.length, `the ${S.PATH.length} Painter's Path stages: their stars, painters, Pets and special rules`, J(badS.slice(0, 2)));
+
+		// ---------- the finishes ("see the cards at all the different rarities with the foil/holo effects")
+		const badF = [];
+		for (const f of C.FIN_IDS) { const r = await read('finishes/' + low(C.FINISHES[f]), () => ({ text: document.querySelector('.gw-page').textContent, fins: [...document.querySelectorAll('#content .gw-tile .rp-face')].map((e) => e.dataset.fin) })); if (!r.text.includes(C.ODDS[f] + ' in 100 cards') || !r.text.includes(C.SELL[f] + ' stars') || r.fins.length !== nCards || r.fins.some((x) => x !== String(f))) badF.push([f, r.fins.length, r.text.slice(0, 200)]); }
+		A(!badF.length, `each finish: its pack odds, its sell price, and every Pet shown in it (${nCards} cards)`, J(badF));
+		await go('#/rainbow-pets/finishes');
+		await page.waitForFunction(() => document.querySelectorAll('.gw-rb-stage [data-ed]').length >= 3, { timeout: 8000 }).catch(() => {});   // (no WebGL: the CSS look)
+		const two = R.ROSTER.find((p) => p.alt), single = R.ROSTER.find((p) => !p.alt);
+		const F = await page.evaluate(async ([id, one]) => {
+			const faces = () => [...document.querySelectorAll('.gw-rb-stage .rp-face')], look = (e) => (e.dataset.ed ? 'shader:' + e.dataset.ed : 'css:' + getComputedStyle(e, '::after').animationName), out = {};
+			out.first = faces().map((e) => ({ fin: e.dataset.fin, label: e.getAttribute('aria-label'), look: look(e) }));
+			out.worn = [...document.querySelectorAll('.gw-rb-stage .rp-pet')].map((e) => [e.dataset.wear, getComputedStyle(e).boxShadow]);
+			const sel = document.querySelector('.gw-rb-pick'), side = document.querySelector('.gw-rb-side'), pick = (v) => { sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); };
+			pick(id); out.before = faces()[0].getAttribute('aria-label'); out.can = !side.hidden && side.offsetHeight > 0; side.click(); out.after = faces().map((e) => e.getAttribute('aria-label'));
+			pick(one); out.no = side.offsetHeight === 0; out.one = faces().map((e) => e.getAttribute('aria-label'));
+			return out;
+		}, [two.id, single.id]);
+		A(F.first.length === 4 && F.first.every((x, f) => x.fin === String(f) && x.label.endsWith(', ' + C.FINISHES[f]) && LOOK[f].split('|').includes(x.look)), 'a Pet\'s card in all 4 finishes side by side, with the game\'s own effects', J(F.first));
+		A(F.worn.length === 4 && F.worn.every((x, f) => x[0] === String(f) && (!f || /rgb/.test(x[1]))), '...and each as it is worn on the table, glowing', J(F.worn));
+		A(F.can && F.before === two.name + ', Plain' && F.after.length === 4 && F.after.every((x, f) => x === `${two.alt.name}, ${C.FINISHES[f]}`), `pick a Pet (${two.name}): its other side (${two.alt.name}) in every finish too`, J([F.before, F.after]));
+		A(F.no && F.one.every((x) => x.startsWith(single.name + ',')), `a Pet with one side (${single.name}) offers no other`, J([F.no, F.one]));
+
+		// ---------- the Learn section
+		const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+		const url = new URL('/learnmagepunk/', page.url()).href; await page.goto(url, { waitUntil: 'domcontentloaded' });
 		const L = await page.evaluate(() => {
 			const s = document.getElementById('rainbow-pets');
 			const n = k => { const e = s && s.querySelector(`[data-rp="${k}"]`); return e ? e.textContent : null; };
@@ -152,10 +139,6 @@ try {
 		A(/Opposite colors wipe a Pet out/.test(L.text) && /Daniel Espinoza/.test(L.text), 'learn: it teaches mixing and the wipe-out, and credits the game\'s maker');
 		await page.click('nav.toc a[href="#rainbow-pets"]');
 		const lj = [await page.evaluate(() => location.hash), await settledTop(page, 'rainbow-pets')]; A(lj[0] === '#rainbow-pets' && Math.abs(lj[1]) < 120, 'learn: the contents link jumps to it', J(lj));
-		A(errors.length === 0, 'learn: no console errors', errors.slice(0, 3).join(' | '));
-		await page.close();
-	}
-} catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
-finally { await browser.close(); server.close(); }
-console.log(`\n${pass} passed, ${fail} failed`);
-process.exit(fail ? 1 : 0);
+		A(errors.length === 0, 'learn: no page errors', errors.slice(0, 3).join(' | '));
+	},
+});
