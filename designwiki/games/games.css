@@ -596,3 +596,33 @@ a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: 
 @media (min-width: 1200px) { .gw-pokechess .gw-index { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .gw-pc-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .gw-pc-row { display: inline-flex; align-items: center; gap: 8px; } .gw-pc-row > img { width: 26px; height: 26px; }
 @media (max-width: 820px) { .gw-pc-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; } }
+
+/* ---- Poketactica (poketactica.js): drawings made from the game's own maps, moves and floors ---- */
+.gw-pt { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.gw-pt-svg { display: block; max-width: 100%; height: auto; border-radius: 10px; }
+.gw-page-art > .gw-pt { width: 300px; max-width: 100%; } .gw-page-art > .gw-pt > .gw-pt-svg { width: 100%; }
+.gw-page-art > .gw-pt-board { width: 470px; }
+.gw-idx-art > .gw-pt { width: 100%; height: 100%; } .gw-idx-art .gw-pt-svg { max-height: 108px; width: auto; }
+.gw-tile > .gw-art > .gw-pt { width: 100%; } .gw-tile.scn > .gw-art .gw-pt-svg { width: 100%; }
+.gw-tile.scn > .gw-art .gw-pt-map { max-height: 190px; }
+.gw-tile.scn > .gw-art .gw-pt-svg:not(.gw-pt-map) { max-height: 148px; }
+.gw-idx-art .gw-row { flex-wrap: nowrap; justify-content: center; } .gw-idx-art .gw-row > .gw-pt { flex: none; width: auto; }
+.gw-tile.row > .gw-art > .gw-pt { width: 56px; } .gw-tile.gw-pt-row > .gw-art > .gw-pt { width: 76px; } .gw-tile.row > .gw-art .gw-pt-svg { width: 100%; }
+.gw-rg-fig > .gw-pt-board { width: 100%; } .gw-rg-fig > .gw-pt-board > .gw-pt-svg { width: 100%; }
+.gw-pt-small { font-size: 18px; } .gw-pt-small > .gw-pt { width: 200px; max-width: 100%; } .gw-pt-small .gw-pt-svg { width: 100%; }
+.gw-pt-mini { display: inline-flex; width: 38px; } .gw-pt-mini > .gw-pt-svg { width: 38px; border-radius: 5px; }
+.gw-pt-two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: start; }
+.gw-pt-slot { display: inline-block; width: 12px; height: 12px; margin-right: 4px; transform: rotate(45deg); background: #7cc4ff; border: 1px solid rgba(0, 0, 0, .45); }
+.gw-pt-evos { display: flex; flex-wrap: wrap; gap: 14px 34px; }
+.gw-pt-no { opacity: .6; } .gw-chip.gw-pt-idle { background: #5a4038; }
+.gw-pt-geo { display: inline-flex; align-items: center; gap: 8px; } .gw-pt-geo > i, .gw-pt-key i { flex: none; width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .4); }
+.gw-pt-key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; } .gw-pt-key > span { display: inline-flex; align-items: center; gap: 8px; }
+.gw-pt-hero { display: flex; justify-content: center; } .gw-pt-hero img { height: 104px; width: auto; max-width: 100%; object-fit: contain; image-rendering: pixelated; } .gw-page-art > .gw-pt-hero img { height: 240px; } .gw-idx-art .gw-pt-hero img { height: 104px; }
+.gw-tile.scn > .gw-art > .gw-pt-hero { width: 100%; padding: 8px 0; } .gw-tile.scn > .gw-art > .gw-pt-hero img.gw-pix { width: 120px; height: 120px; border-radius: 10px; }
+.gw-pt-icons { gap: 14px; justify-content: center; } .gw-pt-icons img { width: 72px; height: 72px; object-fit: contain; }
+.gw-tile .gw-pt-icons { gap: 6px; padding: 18px 0; } .gw-tile .gw-pt-icons img { width: 52px; height: 52px; }
+@media (max-width: 820px) {
+  .gw-page-art:has(> .gw-pt-board) { width: 100%; max-width: 480px; } .gw-page-art > .gw-pt-board { width: 100%; } .gw-page-art > .gw-pt { max-width: 260px; margin: 0 auto; } .gw-page-art > .gw-pt-board { max-width: 100%; }
+  .gw-pt-two { grid-template-columns: minmax(0, 1fr); } .gw-idx-art .gw-pt-svg { max-height: 84px; } .gw-idx-art .gw-pt-hero img { height: 80px; }
+}
+@media (max-width: 560px) { .gw-tile .gw-pt-icons img { width: 34px; height: 34px; } .gw-tile.scn > .gw-art > .gw-pt-hero img.gw-pix { width: 92px; height: 92px; } .gw-tile.gw-pt-row > .gw-art > .gw-pt { width: 64px; } }

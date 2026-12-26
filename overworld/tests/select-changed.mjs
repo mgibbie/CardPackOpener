@@ -106,7 +106,7 @@ export const LANES = [
 	// Battlecards' controls (keyboard / controller / touch, controls sweep B3): its pages + /collection/
 	{ name: 'battlecards', paths: /^(battlecards|collection)\//, suites: /^(bc_|padnav_|padboard_)/, smoke: ['bc_keyboard_match_test.mjs'] },
 	// Poketactica (/poketactica/, the Disgaea x Pokémon tactics game; Plans/POKETACTICA_PLAN.md): its data, figurines, engine
-	{ name: 'poketactica', paths: /^(poketactica|tools\/poketactica)\//, suites: /^poketactica_/, smoke: ['poketactica_shapes_test.mjs', 'poketactica_figurine_test.mjs'] },
+	{ name: 'poketactica', paths: /^(poketactica|tools\/poketactica)\//, suites: /^poketactica_|^designwiki_poketactica/, smoke: ['poketactica_shapes_test.mjs', 'poketactica_figurine_test.mjs'] },
 	// site/plat/ (the core the platformers share: Descent, Flatlands): fixed-point math, seeded streams, grid, tapes + exact resume
 	{ name: 'plat', paths: /^site\/plat\//, suites: /^plat_/, smoke: ['plat_core_test.mjs'] },
 	// Descent (/descent/, the cave platformer on site/plat/; Plans/DESCENT_PLAN.md): its controller, level generator, engine and page
