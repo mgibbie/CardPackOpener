@@ -1,5 +1,5 @@
-// designwiki_pairofpears_test.mjs — the design wiki's Pair of Pears page (designwiki/app.js pairOfPearsView,
-// #/pair-of-pears): how the game works, every condition, every charm.
+// designwiki_pairofpears_test.mjs — the design wiki's Pair of Pears pages (designwiki/games/pairofpears.js,
+// #/pair-of-pears): the rules, and a page for every fruit, condition, charm and level.
 //   1. The page's "Exactly" notes are written from the rules' code (pairofpears/js/pear.js). Each claim is PLAYED
 //      here on the real engine, so a rules change that makes a note wrong fails this suite:
 //        base pair +2 Berries · mismatch -½ Heart · level clear +2 Hearts · the Pears end the level at once
@@ -8,25 +8,19 @@
 //        Sticky stays up and pairs by itself · charms sell for half (6 -> 3, 20 -> 10) · the Egg grows by 5
 //        a covered mismatch uses Coconut, then Lime, then Rhubarb · the Olive Charm reads the Hearts the level was finished with
 //        Eggplant's 4 Tart Kiwis stay after it is sold · Persimmon saves the run once
-//   2. The page in headless Chrome: every condition and every charm of the engine is listed with the game's own
-//      name, text, cost and sell value; the 13 levels; the sidebar link; in-page jumps; no console errors; and the
-//      phone layout (390 px) has no horizontal overflow.
+//   2. The pages (gamewiki_lib.mjs walks them all): every fruit, condition, charm and level of the engine has one, with the
+//      game's own names, texts, costs and sell values, and the numbers under its pictures are the engine's.
 //   node overworld/tests/designwiki_pairofpears_test.mjs
-import http from 'http';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath, pathToFileURL } from 'url';
-import puppeteer from 'puppeteer-core';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { gameWiki } from './gamewiki_lib.mjs';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '../../');
-const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/opt/chrome/chrome'].find(p => fs.existsSync(p));
-const PORT = 9577;
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../');
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png' };
 
 // ---------- 1. the rules the page states, played on the engine ----------
+const J = JSON.stringify;
 const P = await import(pathToFileURL(path.join(ROOT, 'pairofpears/js/pear.js')).href);
 // a run with exactly these cards (ids 1..n), these charms and these numbers
 const C = (fruit, conds = {}) => ({ fruit, conditions: { ...conds } });
@@ -127,64 +121,60 @@ for (const [h0, on] of [[0.5, true], [1, true], [1.5, false], [3, false]]) {
 	A(deck.filter(c => c.fruit === 'apple').length === 2 && deck.filter(c => c.fruit === 'apple').every(c => c.conditions.tart), 'a bought condition is on every card of its fruit from the next level on');
 	A(deck.filter(c => c.fruit === 'pear').every(c => c.conditions.special), 'every Pear is Special'); }
 A(P.MAX_LEVEL === 13 && P.MAX_HEARTS === 15 && P.CONDITION_COST === 15 && P.LEVEL_DECKS[0].length === 3, 'the numbers the page quotes: 13 levels, 15 Hearts at most, conditions 15 Berries, level 1 is 3 fruits');
+
+// ---------- what the pages say beyond the notes
+const PEAR = { special: 1 };
+{ const v = run({ cards: [C('apple'), C('orange'), C('apple'), C('orange')], charms: ['rhubarb'], berries: 15 }); flip(1, 2);
+	A(v().hearts === 2.5 && v().berries === 15, 'Rhubarb with exactly 15 Berries does not pay: it needs more than 15', JSON.stringify([v().hearts, v().berries])); }
+{ const v = run({ cards: [C('kiwi'), C('orange'), C('kiwi'), C('orange')], charms: ['lime'] }); flip(1, 2);
+	A(v().hearts === 2.5, 'Lime with no Berries does not pay', String(v().hearts)); }
+{ const v = run({ cards: [C('apple'), C('orange'), C('apple'), C('orange')], charms: ['onion', 'coconut'] }); flip(1, 2);
+	A(v().hearts === 3 && v().berries === 0, 'Onion pays nothing for a mismatch that was covered', JSON.stringify([v().hearts, v().berries])); }
+{ const v = run({ cards: [C('pear', PEAR), C('pear', PEAR), C('apple'), C('orange'), C('apple'), C('orange')], charms: ['crabapple'] }); flip(3, 4); settle(); flip(1, 2);
+	A(v().phase === 'clear' && v().berries === 2, 'Crabapple pays nothing once an Apple was flipped', String(v().berries)); }
+{ const v = run({ cards: [C('apple', { golden: 1 }), C('orange', { fresh: 1 }), C('apple', { golden: 1 }), C('orange', { fresh: 1 }), C('kiwi'), C('kiwi')], charms: ['plum'] }); flip(1, 2);
+	const c = P._cards();
+	A(['golden', 'fresh'].every((k) => c[0].conditions[k] && c[1].conditions[k]) && !c[2].conditions.fresh, 'Plum: a mismatch gives each of the two cards what the other has, and only those two', JSON.stringify(c.slice(0, 3).map((x) => x.conditions)));
+	A(!Object.keys(P.serialize().charm.deckConditions).length, '...for this level only: it is no deck boost'); }
+{ // rotten Pears end their level, then no level has any; rotten Apples leave Crabapple paying every level
+	const next = (cards, charms) => { const v = run({ cards, charms, level: 2 }); flip(1, 2); if (v().phase !== 'clear') flip(3, 4); P.continueClear(); P.nextLevel(); return v; };
+	const v = next([C('pear', { special: 1, rotten: 1 }), C('pear', { special: 1, rotten: 1 }), C('orange'), C('orange')], []);
+	A(v().level === 3 && !P._cards().some((c) => c.fruit === 'pear') && P._cards().length === P.LEVEL_DECKS[2].length * 2 - 2, 'Rotten Pears are gone from the later levels, which then have to be cleared to the last pair', JSON.stringify(P._cards().map((c) => c.fruit)));
+	const w = next([C('apple', { rotten: 1 }), C('apple', { rotten: 1 }), C('orange'), C('orange')], ['crabapple']), b0 = w().berries, byFruit = {};
+	A(!P._cards().some((c) => c.fruit === 'apple'), 'Rotten Apples are gone too');
+	for (const c of P._cards()) (byFruit[c.fruit] = byFruit[c.fruit] || []).push(c.id);
+	const order = Object.keys(byFruit).filter((f) => f !== 'pear').concat('pear'); order.forEach((f) => flip(...byFruit[f]));
+	A(w().phase === 'clear' && w().berries === b0 + order.length * 2 + 10, '...and with no Apple to flip Crabapple pays for a level cleared to the last pair', JSON.stringify([b0, w().berries, order.length])); }
+for (const [id, only] of [['pineapple', null], ['mango', 'juicy']]) {
+	const v = run({ cards: [C('orange'), C('orange')], charms: [id] }); flip(1, 2);
+	const got = P.serialize().charm.deckConditions, ks = Object.values(got).flatMap(Object.keys);
+	A(v().phase === 'clear' && J(Object.keys(got)) === '["orange"]' && ks.length === 1 && (only ? ks[0] === only : P.CONDITIONS.includes(ks[0])), `${id}: one ${only || 'shop'} condition on a fruit of the level just cleared`, J(got));
+}
 P.reset();
 
-// ---------- 2. the page ----------
-const server = http.createServer((req, res) => {
-	const u = decodeURIComponent(req.url.split('?')[0]);
-	const f = u.endsWith('/') ? u + 'index.html' : u;
-	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
-});
-await new Promise(r => server.listen(PORT, r));
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* retry */ } await sleep(100); } return false; }
-try {
-	for (const [name, vp] of [['desktop', { width: 1400, height: 900 }], ['phone', { width: 390, height: 844, isMobile: true, hasTouch: true }]]) {
-		const page = await browser.newPage();
-		await page.setViewport(vp);
-		const errors = [];
-		page.on('pageerror', e => errors.push(e.message));
-		page.on('console', m => { if (m.type() === 'error' && !/favicon|404|Failed to load resource/i.test(m.text())) errors.push('console: ' + m.text()); });
-		await page.goto(`http://localhost:${PORT}/designwiki/#/pair-of-pears`, { waitUntil: 'domcontentloaded' });
-		A(await waitFor(() => page.evaluate(() => !!document.querySelector('#pp-charms table tbody tr')), 20000), `${name}: the page renders`);
-		const got = await page.evaluate(() => {
-			const rows = sel => [...document.querySelectorAll(sel)].map(tr => ({ key: tr.dataset.cond || tr.dataset.charm, cells: [...tr.children].map(td => td.textContent.trim()), img: (tr.querySelector('img') || {}).naturalWidth || 0 }));
-			return {
-				h1: document.querySelector('#content h1').textContent,
-				sections: [...document.querySelectorAll('#content section')].map(s => s.id),
-				conds: rows('#pp-conditions tbody tr'), charms: rows('#pp-charms tbody tr'),
-				levels: [...document.querySelectorAll('#pp-levels tbody tr')].map(tr => [...tr.children].map(td => td.textContent.trim())),
-				nav: [...document.querySelectorAll('#sidebar a')].filter(a => a.getAttribute('href') === '#/pair-of-pears').map(a => ({ text: a.textContent, active: a.classList.contains('active') })),
-				text: document.getElementById('content').innerText,
-				overflow: document.documentElement.scrollWidth - innerWidth,
-			};
-		});
-		A(got.h1 === 'Pair of Pears' && ['pp-run', 'pp-turn', 'pp-numbers', 'pp-levels', 'pp-conditions', 'pp-shop', 'pp-charms', 'pp-controls'].every(s => got.sections.includes(s)), `${name}: every section is there (a run, a turn, the numbers, levels, conditions, the shop, charms, controls)`, got.sections.join(','));
-		const condOk = P.COND_ORDER.every((k, i) => { const r = got.conds[i]; return r && r.key === k && r.cells[0] === P.COND_INFO[k].name && r.cells[1] === P.COND_INFO[k].desc && r.cells[2].length > 30; });
-		A(got.conds.length === P.COND_ORDER.length && condOk, `${name}: all ${P.COND_ORDER.length} conditions, each with the game's own name and text and an exact note`, JSON.stringify(got.conds.map(r => r.cells[0])));
-		const sell = c => String(Math.max(1, Math.floor(c * 0.5 + 0.5)));
-		const charmOk = P.CHARM_ORDER.every((id, i) => { const r = got.charms[i], c = P.CHARMS[id]; return r && r.key === id && r.cells[0] === c.name && r.cells[1] === String(c.cost) && r.cells[2] === sell(c.cost) && r.cells[3] === c.desc && r.cells[4].length > 30; });
-		A(got.charms.length === P.CHARM_ORDER.length && charmOk, `${name}: all ${P.CHARM_ORDER.length} charms, each with the game's own name, cost, sell value and text and an exact note`, JSON.stringify(got.charms.map(r => r.cells.slice(0, 3))));
-		A(await waitFor(() => page.evaluate(() => [...document.querySelectorAll('#pp-conditions tbody img, #pp-charms tbody img')].every(i => i.complete && i.naturalWidth > 0)), 8000), `${name}: every condition and charm shows the game's own icon`);
-		A(got.levels.length === P.MAX_LEVEL && got.levels[0][3] === '6' && got.levels[0][4] === '3 × 2' && got.levels[12][1] === 'Potato' && got.levels[12][3] === '30', `${name}: the ${P.MAX_LEVEL} levels (level 1: 6 cards on 3 × 2; level 13 adds Potato: 30 cards)`, JSON.stringify([got.levels[0], got.levels[12]]));
-		A(/Golden has it on both cards, so its pair is worth \+100 Stars/.test(got.text) && /A second copy does nothing/.test(got.text) && /Coconut is used first, then Lime, then Rhubarb/.test(got.text) && /It reads the Hearts you finished the level with, before the \+2 for clearing/.test(got.text), `${name}: the notes the engine checks above are on the page (Golden +100, no stacking, the mismatch order, Olive)`);
-		A(got.nav.length === 1 && got.nav[0].active, `${name}: the sidebar has its link, lit up`, JSON.stringify(got.nav));
-		A(got.overflow <= 1, `${name}: no horizontal overflow`, String(got.overflow));
-		if (name === 'desktop') {
-			await page.evaluate(() => [...document.querySelectorAll('#content a')].find(a => a.getAttribute('href') === '#pp-charms').click());
-			await sleep(900);
-			const j = await page.evaluate(() => ({ hash: location.hash, top: document.getElementById('pp-charms').getBoundingClientRect().top, h1: document.querySelector('#content h1').textContent }));
-			A(j.hash === '#/pair-of-pears' && j.h1 === 'Pair of Pears' && j.top < 400, `${name}: the "charms" link jumps down the page without leaving it`, JSON.stringify(j));
+// ---------- 2. the pages ----------
+const sellOf = (id) => String(Math.max(1, Math.floor(P.CHARMS[id].cost * 0.5 + 0.5)));
+await gameWiki({
+	id: 'pair-of-pears', min: { rules: 13, fruit: 15, conditions: 8, charms: 15, levels: 13 },
+	more: async ({ page, A, J, M, go }) => {
+		A(!fail, `the rules the pages state hold on the engine (${pass + fail} checks, above)`, fail + ' failed');
+		const text = () => page.evaluate(() => document.querySelector('#content').innerText.replace(/\s+/g, ' '));
+		const at = async (s, id) => { await go(`#/pair-of-pears/${s}/${id}`); return text(); };
+		const same = (a, b) => J([...a].sort()) === J([...b].sort());
+		A(same(M.pages.fruit, P.FRUITS) && same(M.pages.conditions, P.COND_ORDER) && same(M.pages.charms, P.CHARM_ORDER) && M.pages.levels.length === P.MAX_LEVEL, 'every fruit, condition, charm and level of the game has a page, and nothing else has');
+		const off = [];
+		for (const id of P.CHARM_ORDER) { const c = P.CHARMS[id], t = await at('charms', id); if (![c.name, c.desc, 'Exactly: ', `Costs ${c.cost} Berries`, 'Sells for ' + sellOf(id)].every((x) => t.includes(x))) off.push(id); }
+		for (const k of P.COND_ORDER) { const c = P.COND_INFO[k], t = await at('conditions', k); if (![c.name, c.desc, 'Exactly: ', ...(k === 'special' ? [] : [`Costs ${P.CONDITION_COST} Berries`])].every((x) => t.includes(x))) off.push(k); }
+		for (let n = 1; n <= P.MAX_LEVEL; n++) {
+			const d = P.LEVEL_DECKS[n - 1], [c, r] = P.gridFor(d.length * 2), t = await at('levels', n), up = await page.evaluate(() => document.querySelectorAll('.gw-page-art .gw-pp-card').length);
+			if (!t.includes(`Cards ${d.length * 2}: ${d.length} pairs`) || !t.includes(`Grid ${c} × ${r}`) || up !== d.length * 2) off.push('level ' + n);
 		}
-		A(errors.length === 0, `${name}: no console errors`, errors.slice(0, 3).join(' | '));
-		await page.close();
-	}
-} catch (e) {
-	A(false, 'harness crashed: ' + e.message, String(e.stack).split('\n').slice(1, 3).join(' <- '));
-} finally {
-	await browser.close();
-	server.close();
-}
-console.log(`\n${pass} passed, ${fail} failed`);
-process.exit(fail ? 1 : 0);
+		A(!off.length, "each page has the game's own name, text, cost, sell value and size of table", J(off));
+		// what the pictures say is what the engine did
+		for (const [s, id, re, why] of [
+			['conditions', 'golden', /\+100 Stars/, 'a Golden pair'], ['conditions', 'tart', /0▶22.*0▶2 /, 'Tart early, then late'], ['charms', 'coconut', /nothing changes.*nothing changes.*3▶2½/, 'two free mismatches, then a paid one'],
+			['charms', 'grape', /0▶2 .*0▶4 .*0▶12/, 'Grape: 2, 4, and 12 for a Juicy pair'], ['charms', 'rhubarb', /20▶15 .*3▶2½/, 'Rhubarb at 20 Berries, then at 15'], ['charms', 'olive', /1▶6.*1½▶3½/, 'Olive at 1 Heart and at 1½'],
+			['charms', 'plum', /0▶2 .*0▶12 /, 'Plum: the pair without it does not have what it would have merged'], ['charms', 'persimmon', /½▶0.*½▶1 .*12▶0/, 'Persimmon'], ['rules', 'covers', /1 free 2 free 3 −1 4 −1 5 −1 6 −1 7 −5 8 −½/, 'who pays, in order'],
+		]) { const t = await at(s, id); A(re.test(t.replace(/ ?▶ ?/g, '▶')), `${id}'s pictures: ${why}`, t.slice(0, 700)); }
+	},
+});
