@@ -209,7 +209,8 @@ try {
 			const step = f.step, over = [...document.querySelectorAll('.tbtn, #mp-chat')].filter(e => e.offsetParent || e.getClientRects().length).map(e => e.id);
 			key('z');
 			const mine = ow.frontier.runParty[0].speciesId, on = await until(() => ow.battle.active);
-			out[id] = { offered, over, step, lead, theirs, mine, on, inIt: ow.battle.active?.party[0].speciesId, stuck: document.body.classList.contains('factory-swap') };
+			const back = await until(() => !document.body.classList.contains('factory-swap'));   // (the page's buttons come back with the next frame drawn, which a slow machine may still owe)
+			out[id] = { offered, over, step, lead, theirs, mine, on, inIt: ow.battle.active?.party[0].speciesId, stuck: !back };
 			if (id === 'fallarbortent') {   // its last round: nothing left to swap for
 				ow.frontier.streak = 2; ow.battle.finish('victory'); await until(() => d.blocking && !ow.battle.blocking);
 				for (let i = 0; i < 20 && ow.frontier.active; i++) { if (d.blocking) d.key('z'); await wait(50); }
