@@ -95,7 +95,18 @@ try {
 		const click = async sel => { const r = await page.evaluate(s2 => { const e = document.querySelector(s2); if (!e) return 'no ' + s2 + ': ' + ((document.querySelector('.tw') || document.querySelector('[data-k=b333ps]') || document.body).innerText || '').slice(0, 300); e.scrollIntoView({ block: 'center' }); e.click(); return null; }, sel); if (r) throw new Error(r); await sleep(250); };
 		const sec = () => page.evaluate(() => { const s = document.querySelector('section[data-k=b333ps]'); if (!s) return null; const t = e => e.textContent.replace(/\s+/g, ' ').trim(); return { where: t(s.querySelector('.section-label small')), labels: [...s.querySelectorAll('.pocket-label')].map(t), acct: [...s.querySelectorAll('[data-b3]')].map(e => t(e.querySelector('.nm')) + ' | ' + t(e.querySelector('.ct')) + (e.dataset.sell ? ' | ' + e.dataset.sell : '')), dev: [...s.querySelectorAll('[data-b3dev]')].map(e => t(e.querySelector('.nm')) + ' | ' + t(e.querySelector('.ct')) + (e.dataset.sell ? ' | sells' : '')), notes: [...s.querySelectorAll('.note')].map(t) }; });
 		const win = () => page.evaluate(() => { const side = k => { const hh = document.querySelector('.tw .half.' + k); return hh ? [...hh.querySelectorAll('.slot')].map(s2 => s2.querySelector('.sn').childNodes[0].textContent + ' ' + s2.querySelector('.sc').textContent + ' ' + ((s2.querySelector('.sv') || {}).textContent || '')).map(x => x.replace(/\s+/g, ' ').trim()) : null; }; const tw = document.querySelector('.tw'); return { cls: tw ? tw.className : '', mine: side('mine'), theirs: side('theirs'), have: [...document.querySelectorAll('#tpick .hv')].map(b => b.textContent.replace(/\s+/g, ' ').trim()) }; });
-		return { ctx, page, errors, q, click, sec, win };
+		// the pictures of the game's things inside a part of the page: [id, how much of it is drawn (0-1), how wide it is shown]
+		const pics = (within, row) => page.evaluate(async (w2, r2) => {
+			const out = [];
+			for (const e of document.querySelectorAll(w2 + ' ' + r2)) {
+				const i = e.querySelector('img.b3-ico'); if (!i) { out.push([null, 0, 0]); continue; }
+				await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0);
+				const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 3; k < d.length; k += 4) if (d[k] > 40) n++;
+				out.push([i.dataset.b3ico, n / (d.length / 4), Math.round(i.getBoundingClientRect().width)]);
+			}
+			return out;
+		}, within, row);
+		return { ctx, page, errors, q, click, sec, win, pics };
 	};
 
 	// ===== 1. the section =====
@@ -104,6 +115,9 @@ try {
 	const s0 = await ann.sec(), vBag = b3Value(BAG, 10), vMix = b3Value(MIXED, 3);
 	A(s0 && s0.where === 'on your account' && s0.labels[0] === 'On your account · 3' && J(s0.acct) === J([`OG Kush, a bag (Good) | ×10 · ${vBag} ★ | b3:${BAG}`, `Granddaddy Purple, a bag (Good) · Mellow, Dreamy | ×3 · ${vMix} ★ | b3:${MIXED}`, 'Bag of soil | ×4 · trade only | b3:soil']) && s0.notes.some(n => /^2 more held for a trade, a bet or a sale/.test(n)), 'the Inventory has a b333ps section: what is on the account, each with its worth (soil is "trade only"), and what is held', s0);
 	A(s0.labels[1] === 'Still in the game on this device · 4' && J(s0.dev) === J(['Bag of soil | ×2 · in the game', 'GG4, a jar (Top) | ×1 · in the game', 'Honey | ×3 · in the game', 'OG Kush seed | ×1 · in the game']) && s0.notes.some(n => /send them from the phone's Inventory in the game, then sleep/.test(n)), 'and what is still in the game on this device (the day in hand, not the save under it): shown, with how to send it', s0);
+	const pa = await ann.pics('section[data-k=b333ps]', '[data-b3]'), pd = await ann.pics('section[data-k=b333ps]', '[data-b3dev]');
+	A(J(pa.map(p => p[0])) === J([BAG, MIXED, 'soil']) && J(pd.map(p => p[0])) === J(['soil', 'jar:gg4:3', 'honey', 'seed:ogkush']) && [...pa, ...pd].every(p => p[1] > 0.05 && p[2] === 36), 'each thing has its own picture, the one the game draws, in both lists', [pa, pd]);
+	if (SHOTS) { await ann.q(() => document.querySelector('section[data-k=b333ps]').scrollIntoView()); await ann.page.screenshot({ path: path.join(SHOTS, 'inventory_b3_section.png') }); }
 	A(vBag >= 1 && vMix >= 1 && await ann.q(() => { const w = window.__inventory.inv(); return w.b3.length === 3 && w.b3held === 2; }), 'what he grew is worth stars: ten bags ' + vBag + ', three mixed ' + vMix);
 	const guest = await open(null, null, game), sg = await guest.sec();
 	A(sg === null && await guest.q(() => !!document.getElementById('inv-signin')), 'a guest is asked to sign in, as for everything on the Inventory (it is all kept on the account)', sg);
@@ -125,6 +139,8 @@ try {
 	A(await waitFor(async () => (await bob.win()).theirs.length === 2 && (await ann.win()).theirs.length === 1, 8000), 'each sees the other\'s offer across the line');
 	const wa = await ann.win(), wb = await bob.win();
 	A(wb.theirs[0] === `OG Kush, a bag (Good)b333ps simulator ×4 ${b3Value(BAG, 4)} ★`.replace('(Good)b333ps simulator', '(Good)') && /^Bag of soil ×1/.test(wb.theirs[1]) && !/[1-9]\d* ★/.test(wb.theirs[1]) && /^Honey ×2/.test(wa.theirs[0]) && lockerOf('ann').hold[BAG] === 10 && lockerOf('bob').hold.honey === 6, 'bob sees four bags with their worth and a bag of soil with none; ann sees two honey; nothing has moved yet', [wa, wb]);
+	const po = await ann.pics('.tw .half.mine', '.slot'), pt = await ann.pics('.tw .half.theirs', '.slot');
+	A(J(po.map(p => p[0])) === J([BAG, 'soil']) && J(pt.map(p => p[0])) === J(['honey']) && [...po, ...pt].every(p => p[1] > 0.05 && p[2] === 22), 'and in the trade window, on both sides of the line', [po, pt]);
 	if (SHOTS) await ann.page.screenshot({ path: path.join(SHOTS, 'inventory_b3_window.png') });
 	await ann.click('#tlock'); await bob.click('#tlock');
 	A(await waitFor(async () => /end ok/.test((await ann.win()).cls) && /end ok/.test((await bob.win()).cls), 25000), 'both lock in; the countdown runs out; "Trade complete!" on both');
@@ -138,6 +154,10 @@ try {
 	await bob.click(`[data-sell="b3:${BAG}"]`);
 	await waitFor(() => bob.q(() => !!document.querySelector('.sell-ribbon')), 5000);
 	const ribbons = await bob.q(() => [...document.querySelectorAll('.sell-ribbon')].map(b => b.textContent.replace(/\s+/g, ' ').trim() + '|' + b.dataset.count));
+	const open1 = () => bob.q(() => [...document.querySelectorAll('.sell-ribbon')].map(b => b.closest('[data-sell]').dataset.sell + (b === document.activeElement ? ' focus' : '')));
+	await bob.q(() => window.__inventory.reload()); const again = await open1();
+	await sleep(400); await bob.click(`[data-sell="b3:${BAG}"]`); const shut = await open1(); await sleep(400); await bob.click(`[data-sell="b3:${BAG}"]`); const back = await open1();
+	A(J(again) === J(['b3:' + BAG + ' focus', 'b3:' + BAG]) && shut.length === 0 && J(back) === J(again), 'the page drawn again under an open ribbon keeps it, with the focus; the next press closes it, and the next opens it', [again, shut, back]);
 	await bob.click('.sell-ribbon[data-count="4"]');
 	await waitFor(() => bob.q(() => !!document.getElementById('sell-yes')), 5000);
 	const asks = await bob.q(() => document.getElementById('sell-stars').textContent);
