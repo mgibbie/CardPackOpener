@@ -9,7 +9,7 @@
 //               does?: (ctx) -> 'what happened' | void (run when it is picked; what it returns is told to the player) }
 //   ctx is whatever the trees of a game are written against (here: the wallet and the backpack, shops.js).
 //
-//   makeTalk(tree, ctx) -> { who, says() -> the line now, choices() -> [{ text, ok, why }], pick(i) -> { ok, told, done }, done }
+//   makeTalk(tree, ctx) -> { who, says() -> the line now, choices() -> [{ text, ok, why, thing (the id of what it is about, to draw; or '') }], pick(i) -> { ok, told, done }, done }
 //   checkTree(tree, ctx?) -> [problems]      a start there is not, a choice to a node there is not, a node nothing leads to,
 //       a node he could be stuck at (with a ctx, the nodes that make their choices as they go are walked too; a tree
 //       with such a node is not held to "nothing leads here", since what it leads to depends on how things stand)
@@ -21,7 +21,7 @@ export function makeTalk(tree, ctx = {}) {
 		get done() { return done; },
 		get at() { return at; },
 		says() { const n = node(); return done || !n ? '' : typeof n.says === 'function' ? String(n.says(ctx)) : String(n.says || ''); },
-		choices() { return done ? [] : list().map((c) => { const need = c.needs ? c.needs(ctx) : true; return { text: c.text, ok: need === true, why: need === true ? '' : String(need || 'Not now') }; }); },
+		choices() { return done ? [] : list().map((c) => { const need = c.needs ? c.needs(ctx) : true; return { text: c.text, ok: need === true, why: need === true ? '' : String(need || 'Not now'), thing: c.thing || '' }; }); },
 		pick(i) {
 			if (done) return { ok: false, told: '', done: true };
 			const c = list()[i];

@@ -7,6 +7,7 @@
 //   shop.open() / close() / isOpen()      shop.action(action, info) -> handled      shop.frame()   once a drawn frame
 import { countIn } from './store.js';
 import { itemOf } from './items.js';
+import { itemPic } from './itemart.js';
 
 const money = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
 
@@ -33,7 +34,7 @@ export function makeStoreBox({ el, shelves, wallet, box, buy, atHome = true, sfx
 				row.dataset.id = r.id; row.dataset.state = r.state; b.dataset.id = r.id; b.disabled = r.state === 'owned' || r.state === 'locked';
 				text.append(mk('b', '', r.name), mk('span', '', r.state === 'locked' ? 'Opens at ' + r.needs + ' · ' + money(r.price) : r.says));
 				b.addEventListener('click', () => { const got = buy(r); note.textContent = got.said; if (got.ok) sfx.coin ? sfx.coin() : sfx.play('button'); else sfx.play('cancel'); sig = ''; shop.frame(); });
-				acts.append(b); row.append(text, acts); sec.append(row);
+				acts.append(b); row.append(itemPic(r.id), text, acts); sec.append(row);
 			}
 			body.append(sec);
 		}

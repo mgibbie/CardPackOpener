@@ -6,6 +6,7 @@
 //   pack.open() / close() / isOpen()      pack.action(action, info) -> handled      pack.frame()   once a drawn frame
 import { INV, move, drop } from './inventory.js';
 import { itemOf } from './items.js';
+import { itemPic } from './itemart.js';
 
 export function makeBackpack({ el, bag, atBoot, sfx, said, changed = () => {} }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -43,7 +44,7 @@ export function makeBackpack({ el, bag, atBoot, sfx, said, changed = () => {} })
 				});
 				acts.append(over, away);
 			}
-			row.append(text, acts); sec.append(row);
+			row.append(itemPic(s.id), text, acts); sec.append(row);
 		});
 		return sec;
 	}

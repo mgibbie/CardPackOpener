@@ -5,6 +5,7 @@
 //   const box = makeTalkBox({ el, sfx, changed() });
 //   box.open(tree, ctx) / close() / isOpen()      box.action(action, info) -> handled      box.talk -> the talk in hand
 import { makeTalk } from './talk.js';
+import { itemPic } from './itemart.js';
 
 export function makeTalkBox({ el, sfx, changed = () => {} }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -19,7 +20,7 @@ export function makeTalkBox({ el, sfx, changed = () => {} }) {
 		const cs = talk.choices();
 		cs.forEach((c, i) => {
 			const b = mk('button', 'bal-btn ' + (c.ok ? 'bal-blue' : 'bal-grey') + ' b3-talk-pick', c.text + (c.ok ? '' : ' (' + c.why + ')'));
-			b.dataset.i = String(i); if (!c.ok) b.setAttribute('aria-disabled', 'true');
+			b.dataset.i = String(i); if (c.thing) { b.classList.add('b3-pic-btn'); b.prepend(itemPic(c.thing, 'b3-pic-in')); } if (!c.ok) b.setAttribute('aria-disabled', 'true');
 			b.addEventListener('click', () => {
 				const got = talk.pick(i);
 				if (!got.ok) { told.textContent = got.told; sfx.play('cancel'); return; }
