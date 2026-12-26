@@ -118,6 +118,7 @@ async function open(vp, { pad = false, user = null } = {}) {
 		const DIRS = how === 'pad' ? [15, 13, 14, 12] : ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'];
 		const step = (d) => (how === 'pad' ? t.tap(d) : t.key(d, 60));
 		if (!(await t.focused())) await step(DIRS[0]);   // (the first press only shows the ring)
+		const t0 = Date.now();
 		for (let plan = 0; plan < 6; plan++) {
 			const f0 = await t.focused();
 			if (f0 && want(f0)) return true;
@@ -134,7 +135,8 @@ async function open(vp, { pad = false, user = null } = {}) {
 			const prev = new Map([[g.at, null]]), q = [g.at];
 			let goal = -1;
 			while (q.length && goal < 0) { const i = q.shift(); if (want(g.desc[i])) { goal = i; break; } g.edges[i].forEach((j, d) => { if (j >= 0 && !prev.has(j)) { prev.set(j, [i, d]); q.push(j); } }); }
-			if (goal < 0) return false;
+			// (FLAKE, gate run 51882078780 shard 11: on a loaded runner the page had not yet ringed what the press before allows)
+			if (goal < 0) { if (Date.now() - t0 > 6000) return false; await sleep(150); plan--; continue; }
 			const path = []; for (let i = goal; prev.get(i); i = prev.get(i)[0]) path.unshift(prev.get(i)[1]);
 			for (const d of path) await step(DIRS[d]);
 		}
@@ -399,7 +401,7 @@ try {
 			A(look.blots === 6 && look.loaded === 6 && look.mood === 'me', 'paint has got on the table: 6 splats, their shapes loaded; on my turn the studio is in my colors', look);
 			A(look.cword >= 7 && look.btnBorder >= 3 && look.panelBorder >= 3, 'a color named in a sentence is a dot of the paint and the word in ink; buttons and panels have an ink line round them', look);
 			const mine = look.blotColors;
-			const theirs = await t.page.evaluate(async () => { const g = window.__rpets, S = g.M.S, was = S.cur; S.cur = 1; g.refresh(); await new Promise((r) => setTimeout(r, 1300)); const out = { mood: document.body.dataset.mood, colors: [...document.querySelectorAll('.rp-studio i')].map((e) => getComputedStyle(e).backgroundColor).join('|') }; S.cur = was; g.refresh(); return out; });
+			const theirs = await t.page.evaluate(async () => { const g = window.__rpets, S = g.M.S, was = S.cur; S.cur = 1; g.refresh(); const look = () => ({ mood: document.body.dataset.mood, colors: [...document.querySelectorAll('.rp-studio i')].map((e) => getComputedStyle(e).backgroundColor).join('|') }); const from = look().colors; let out; for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 100)); out = look(); if (out.mood === 'rival' && out.colors !== from) break; } S.cur = was; g.refresh(); return out; });
 			A(theirs.mood === 'rival' && theirs.colors !== mine, 'on a Rival\'s turn the paint on the table changes color', theirs);
 			await t.click('.rp-pet[data-uid="a0"]');
 			if (!(await t.page.evaluate(() => !!document.querySelector('.b-move-here')))) await t.click('.rp-pet[data-uid="a0"]');
@@ -1363,8 +1365,10 @@ try {
 		await t.click(`.rp-card[data-card="${card.id}"]`);
 		if (!(await waitFor(async () => (await targets()).length > 0, 6000))) { await t.click(`.rp-card[data-card="${card.id}"]`); await waitFor(async () => (await targets()).length > 0, 6000); }   // (a tap the page was too busy to take: once more)
 		const tg = await targets();
+		const painted = () => waitFor(async () => (await t.V()).used.paint, 6000);
 		await t.click(`.rp-sym[data-sym="${tg[0]}"]`);
-		A(await waitFor(async () => (await t.V()).used.paint, 6000), `${name}: tap a card, tap a ringed symbol: painted`, tg);
+		if (!(await painted()) && (await targets()).includes(tg[0])) await t.click(`.rp-sym[data-sym="${tg[0]}"]`);   // (still ringed: the tap was lost)
+		A(await painted(), `${name}: tap a card, tap a ringed symbol: painted`, tg);
 		await t.click('.rp-pet[data-uid="a0"]');
 		await waitFor(() => t.page.evaluate(() => { const b = document.querySelector('.b-move'); return !!b && !b.disabled && b.getBoundingClientRect().width > 0; }), 6000);
 		await t.click('.b-move');
@@ -1386,7 +1390,7 @@ try {
 		A(!!(await t.page.evaluate(() => window.__rpets.sel && window.__rpets.sel.k === 'card')), `${how}: ${how === 'pad' ? 'A' : 'Z'} picks it`);
 		A(await t.walkTo((f) => !!f.sym && f.target && !f.sym.startsWith('a0:'), how), `${how}: the ring reaches a ringed symbol`);
 		await press('confirm');
-		A((await t.V()).used.paint, `${how}: ${how === 'pad' ? 'A' : 'Z'} paints it`);
+		A(await waitFor(async () => (await t.V()).used.paint, 6000), `${how}: ${how === 'pad' ? 'A' : 'Z'} paints it`);
 		// X steps back from a pick
 		A(await t.walkTo((f) => f.uid === 'a0' && /rp-pet/.test(f.cls), how), `${how}: the ring reaches Sunset`);
 		await press('confirm');
