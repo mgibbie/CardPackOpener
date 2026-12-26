@@ -83,6 +83,8 @@
 		body.scene-tall { justify-content: flex-end; padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)); }
 		body.scene-tall .tbtn { display: none !important; }
 		body.scene-tall #bar { display: none; }
+		/* the standalone Battle Factory (?factory=1): no overworld, so none of its buttons (ow_factory.js) */
+		body.factory-game .tbtn, body.factory-game #objective { display: none !important; }
 		body.scene-tall #screen { border-radius: 0; border-left: none; border-right: none; }
 		/* on desktop (fine pointer) the d-pad/A/B stay keyboard-only, but keep the
 		   top-right utility buttons clickable. Mouse hover for affordance. */

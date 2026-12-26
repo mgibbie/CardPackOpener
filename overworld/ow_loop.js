@@ -9,6 +9,7 @@ import { drawGates } from './rotating_gates.js';
 import { arcade, battle, blockers, cutscene, dialog, evolution, factorySpec, hud, items, npcs, player, portals, pvp, screen, sctx, services, trainers, world } from './ow_core.js';
 import { decoMenu, drawBaseDeco, drawDecoMenu, drawRadio, drawSocial, radioMenu, socialMenu } from './ow_features.js';
 import { drawWatchingBadge, frontier, frontierWatchers } from './ow_frontier.js';
+import { drawFactoryFrame, drawFactoryScreen, factoryIdleCheck, factoryScreen } from './ow_factory.js';
 import { drawAwakening, drawLegendary } from './ow_legendaries.js';
 import { bagMenu, bpShopMenu, canvasMenuOpen, drawBpShopMenu, ferryMenu, menuBlocking, pcMenu, portalMenu, shopMenu } from './ow_menukeys.js';
 import { drawBagMenu, drawCardsMenu, drawDaycare, drawDexMenu, drawFerryMenu, drawFriendsMenu, drawHalfParty, drawMoveShop, drawNameRater, drawOptions, drawPartyMenu, drawChoiceMenu, drawPcMenu, drawPhoneMenu, drawPortalMenu, drawQuest, drawRunMenu, drawShopMenu, drawStartMenu, drawStarterMenu, drawTownMap, drawTrainerCard } from './ow_menus.js';
@@ -71,6 +72,20 @@ let last = performance.now();
 // request that keeps stalling (4 attempts x FETCH_HEADER_MS + backoff, ~54 s)
 const LOAD_WATCH_CAP = 75000;
 let playAccum = 0;
+// battle/pvp on a portrait screen OR any touch screen: swap the canvas
+// between the GBA frame and full-screen (see fitCanvas); the touch d-pad
+// hides too — battles are entirely tap-driven. Landscape phones get the
+// full-width canvas + the scaled bar from battleui.layout (aspect > 1.7).
+// (The standalone Battle Factory has no world, so it is always full-screen there.)
+export function syncSceneTall() {
+	const tallNow = (S.factoryStandalone || battle.blocking || pvp.blocking)
+		&& (innerHeight > innerWidth || document.body.classList.contains('touch'));
+	if (tallNow !== S.sceneTall) {
+		S.sceneTall = tallNow;
+		document.body.classList.toggle('scene-tall', S.sceneTall);
+		fitCanvas();
+	}
+}
 export function tick(now) {
 	requestAnimationFrame(tick);
 	tickStats.frames++;
@@ -88,17 +103,7 @@ export function tick(now) {
 		const d = FADE_SPEED * dt;
 		fade.alpha = fade.alpha < fade.target ? Math.min(fade.target, fade.alpha + d) : Math.max(fade.target, fade.alpha - d);
 	}
-	// battle/pvp on a portrait screen OR any touch screen: swap the canvas
-	// between the GBA frame and full-screen (see fitCanvas); the touch d-pad
-	// hides too — battles are entirely tap-driven. Landscape phones get the
-	// full-width canvas + the scaled bar from battleui.layout (aspect > 1.7).
-	const tallNow = (battle.blocking || pvp.blocking)
-		&& (innerHeight > innerWidth || document.body.classList.contains('touch'));
-	if (tallNow !== S.sceneTall) {
-		S.sceneTall = tallNow;
-		document.body.classList.toggle('scene-tall', S.sceneTall);
-		fitCanvas();
-	}
+	syncSceneTall();
 	// WATCHDOG 1 — a stuck load freezes everything (the loop bails on `loading`).
 	// If a map load hangs (never resolves) or a handler after it wedged, recover.
 	// It must leave the game PLAYABLE: it used to clear `loading` but leave the
@@ -191,7 +196,7 @@ export function tick(now) {
 	// full seconds — so it can never argue with surfing, a cutscene that is mid-
 	// walk, or a menu. findLanding is the same nearest-standable-tile search Fly
 	// uses, so the rescue lands somewhere the player could have walked to.
-	{
+	if (!S.factoryStandalone) {
 		const stuckTile = !S.loading && !cutscene.blocking && !dialog.blocking && !battle.blocking
 			&& !pvp.blocking && !evolution.blocking && openCanvasMenus().length === 0
 			&& !player.moving && !player.surfing
@@ -215,7 +220,7 @@ export function tick(now) {
 	}
 
 	// accumulate playtime (whole seconds, throttled writes) for the Trainer Card
-	playAccum += dt;
+	if (!S.factoryStandalone) playAccum += dt;
 	if (playAccum >= 5) {
 		const s = (parseInt(localStorage.getItem('magepunk_playtime'), 10) || 0) + Math.floor(playAccum);
 		safeSaveStr('magepunk_playtime', s);
@@ -225,7 +230,7 @@ export function tick(now) {
 	battle.update(dt);
 	bgmTick();
 	persistBattle();
-	tickObjective(now);   // the NEXT: line follows the save as it changes (a legendary caught...)
+	if (S.factoryStandalone) factoryIdleCheck(now); else tickObjective(now);   // the NEXT: line follows the save as it changes (a legendary caught...)
 	pvp.update(dt);
 	factorySpec.update(dt);
 	evolution.update(dt);
@@ -238,7 +243,7 @@ export function tick(now) {
 	if (!S.wasInBattle && inBattleNow && INPUT_TRACE) owlog('BATTLE START', JSON.stringify(gateReport()));
 	S.wasInBattle = inBattleNow;
 	if (INPUT_TRACE) { const b = gateReport().blockedBy; if (b !== S.lastBlockedBy) { owlog('gate changed:', S.lastBlockedBy, '->', b); S.lastBlockedBy = b; } }
-	if (!battle.blocking && !pvp.blocking && !factorySpec.blocking && !dialog.blocking && !evolution.blocking && !starterMenu.open && !cutscene.blocking) {
+	if (!S.factoryStandalone && !battle.blocking && !pvp.blocking && !factorySpec.blocking && !dialog.blocking && !evolution.blocking && !starterMenu.open && !cutscene.blocking) {
 		// The starter hand-over is the one trigger that MUST NOT be missed — without
 		// it you have no POKeMON and no way to get one. Every other trigger fires on
 		// map entry only, which is fine for them, but it means walking into the lab
@@ -327,7 +332,8 @@ export function tick(now) {
 	// rendering the whole overworld underneath them was pure discarded work
 	// (two map blits + every NPC/item/portal + a full-canvas upscale, per frame)
 	const overlayOwnsFrame = battle.blocking || pvp.blocking || factorySpec.blocking;
-	if (!overlayOwnsFrame) {
+	if (S.factoryStandalone) drawFactoryFrame(screen.width, screen.height);   // the standalone Battle Factory never shows the world
+	else if (!overlayOwnsFrame) {
 		const [camX, camY] = cameraPos();
 		ctx.clearRect(0, 0, VIEW_W, VIEW_H);
 		world.drawLayer(ctx, 'bottom', camX, camY);
@@ -385,7 +391,7 @@ export function tick(now) {
 		// extend the menus' dim backdrop over the world below the band, and hide
 		// the side MENU/PARTY/BAG buttons that would overlap the band's corner
 		document.body.classList.toggle('ow-menu', canvasMenuOpen());
-		if (canvasMenuOpen() && SH > MH) {
+		if (canvasMenuOpen() && SH > MH && !S.factoryStandalone) {
 			sctx.fillStyle = 'rgba(0,0,0,0.55)';   // (the same dim menuChrome lays over the world)
 			sctx.fillRect(0, MH, SW, SH - MH);
 		}
@@ -424,7 +430,8 @@ export function tick(now) {
 		else if (portalMenu.open) drawPortalMenu(SW, MH);
 		else if (phoneMenu.open) drawPhoneMenu(SW, MH);
 		else if (choiceMenu.open) drawChoiceMenu(SW, MH);
-		else if (bpShopMenu.open) drawBpShopMenu(SW, MH);
+		else if (bpShopMenu.open) drawBpShopMenu(SW, S.factoryStandalone ? SH : MH);
+		else if (factoryScreen.open) drawFactoryScreen(SW, SH);   // full screen, the standalone Battle Factory's
 		else if (trade.open) drawTrade(SW, MH);
 		else if (playerMenu.open) drawPlayerMenu(SW, MH);
 		else if (deckSelect.open) drawDeckSelect(SW, MH);
@@ -443,7 +450,7 @@ export function tick(now) {
 	// while your run is being spectated, show a live "N watching" badge on top
 	if ((frontier.active || battle.active) && frontierWatchers > 0) drawWatchingBadge(SW, SH);   // (any battle being watched: ow_frontier.js battleCastTick)
 	else if (worldCast.watchers > 0 && !pvp.blocking) drawWatchingBadge(SW, SH, worldCast.watchers);   // (friends following the exploring: ow_worldcast.js)
-	drawTouchHud(SW, SH);
+	if (!S.factoryStandalone) drawTouchHud(SW, SH);
 	// warp fade sits ON TOP of everything (world, menus, HUD) so the whole screen
 	// dips to black between maps
 	if (fade.alpha > 0.001) {

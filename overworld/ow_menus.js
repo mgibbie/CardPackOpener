@@ -45,12 +45,13 @@ import {
 	STARTERS, starterMenu,
 } from './main.js';
 import { padSettingRows } from './ow_gamepad.js';
+import { factoryScreen } from './ow_factory.js';
 
 // ---------- full-resolution menus (the site's Balatro-style kit via ow_menuskin.js + the m6x11 pixel font) ----------
 S.menuUi = [];   // tappable rects rebuilt each draw: {id, x, y, w, h}
 S.menuHover = null;
 const iconCache = new Map();
-function iconOf(mon) {
+export function iconOf(mon) {
 	if (!mon.sprite) return null;
 	if (!iconCache.has(mon.sprite)) {
 		iconCache.set(mon.sprite, null);
@@ -1285,6 +1286,7 @@ export function menuTap(id) {
 	if (kind === 'phone') { phoneMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'choice') { choiceMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'bp') { bpShopMenu.idx = +a; pressKey('z'); return; }
+	if (kind === 'fact') { factoryScreen.idx = +a; pressKey('z'); return; }   // (the standalone Battle Factory's buttons)
 	if (kind === 'item') { bagMenu.idx = +a; bagMenu.picking = false; bagMenu.forget = null; pressKey('z'); return; }
 	if (kind === 'use') { bagMenu.pickIdx = +a; pressKey('z'); return; }
 	if (kind === 'forget') { if (bagMenu.forget) bagMenu.forget.idx = +a; pressKey('z'); return; }

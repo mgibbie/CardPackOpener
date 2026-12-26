@@ -161,6 +161,8 @@ import {
 	trickEndTalk, trickHouseOpenDoors, trickMasterTalk, trickScrollFind, trickState, trickWarp,
 	unownDex, unownDexKey, unownIdFor,
 } from './ow_venues.js';
+// ow_factory.js: the standalone Battle Factory's own screens (it never shows the overworld).
+import { beginFactory, factoryScreen } from './ow_factory.js';
 // ow_menukeys.js: ow_menukeys.js — the menus' input layer: the key router (pressKey), menu gating (menuBlocking / canvasMenuOpen), and the key handlers for the bag, PC, shops, BP exchange, ferry, portals and starter picker.
 import {
 	BAG_POCKETS, FERRY_DESTS, bagEntries, bagMenu, bpShopKey, bpShopMenu, canLearn, canvasMenuOpen,
@@ -692,7 +694,11 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 (async () => {
 	// a friend watching someone explore, or a journey replay: the read-only viewer runs INSTEAD of the game (ow_follow.js)
 	if (VIEW_PARAMS) { const F = await import('./ow_follow.js'); await F.startFollowView(VIEW_PARAMS); return; }
-	hud.textContent = 'Loading…';
+	// the standalone Battle Factory (?factory=1): battles with rentals and nothing else. It needs no save, changes
+	// none, and never shows the overworld: its own waiting picture is up from here to the first battle (ow_factory.js)
+	S.factoryStandalone = new URLSearchParams(location.search).has('factory');
+	const factoryReady = S.factoryStandalone ? beginFactory() : null;
+	hud.textContent = S.factoryStandalone ? 'BATTLE FACTORY' : 'Loading…';
 	// BEFORE any map loads: a map's onFrame scenes are checked the moment it
 	// finishes loading, so newly-armed scenes must exist by then. ALL regions are
 	// armed, not just the one you're standing in — the portals make every region
@@ -734,7 +740,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	// game has settled: a bag write in the middle of boot raced the boot-time save
 	// repairs (champion_crown_test's crowned-on-load save came back in PALLET TOWN)
 	const keyStoneCatchUp = () => { if (S.loading || battle.blocking || cutscene.blocking || dialog.blocking) setTimeout(keyStoneCatchUp, 2000); else catchUpKeyStone(); };
-	setTimeout(keyStoneCatchUp, 4000);
+	if (!S.factoryStandalone) setTimeout(keyStoneCatchUp, 4000);
 	await services.init();
 	await arcade.init();
 	await blockers.init();
@@ -785,10 +791,6 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	installImportInput(); // #ow-save-import: a persistent file input for automated save restores
 	S.party = loadParty(battle.data);
 	grantPhoneIfDue();   // every save past the intro has a PHONE, whichever region it started in
-	// standalone Battle Factory mini-game (?factory=1): no save/party needed (it
-	// battles with rentals). Suppress the region picker; the post-boot hook warps to
-	// the Factory and provisions a throwaway lead just before starting.
-	S.factoryStandalone = new URLSearchParams(location.search).has('factory');
 	if (S.party) { Dex.seedFrom([...S.party, ...getBox()]); dexMilestoneCheck(); }
 	// "No party" is NOT the same as "new game". Fork B hands over no POKeMON until
 	// you reach the professor's lab, so the whole stretch between choosing a region
@@ -817,72 +819,81 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		}
 	}
 	const params = new URLSearchParams(location.search);
-	// resume from the saved position unless the URL pins a map
-	let saved = null;
-	if (!params.has('map')) saved = safeLoad(POS_KEY, null);
-	const startMap = params.get('map') || saved?.map || 'PalletTown';
-	try { await world.load(startMap); } catch (e) { saved = null; await world.load('PalletTown'); }
-	if (saved?.dyn && !S.dynamicWarp) S.dynamicWarp = saved.dyn;   // a MAP_DYNAMIC exit's destination survives a reload
-	const sx = params.has('x') ? +params.get('x')
-		: saved?.x ?? Math.floor(world.current.layout.width / 2);
-	const sy = params.has('y') ? +params.get('y')
-		: saved?.y ?? Math.floor(world.current.layout.height / 2);
-	player.setTile(sx, sy);
-	// resuming a save that stood on water means we were surfing
-	if (world.isSurfable(sx, sy)) player.surfing = true;
-	repairSaves();   // before the map's objects are read, so a repaired hide takes effect on THIS load
-	await syncRegionToMap(world.current.name);   // a save resumed in another region's town (flown there) is in THAT region
-	applyMapFixups(world.current.name, { boot: true });   // what refreshMapContent does on entry (Shoal exits, Silph doors, Hill guards)
-	// the real games wipe the TEMP flag range on every map transition, BEFORE the
-	// map's objects spawn (Emerald/FRLG ClearTempFieldEventData; Crystal HandleNewMap ->
-	// ResetMapBufferEventFlags) — objects hidden by a temp flag (DRAGON SHRINE's elders,
-	// the Cable Club friends) read the cleared value
-	Story.clearTempFlags();
-	await npcs.loadForMap();
-	await trainers.loadForMap();
-	npcs.list = npcs.list.filter(n => !trainers.list.some(t => t.ev === n.ev));
-	services.loadForMap();
-	arcade.loadForMap();
-	blockers.loadForMap();
-	portals.loadForMap();
-	items.loadForMap();
-	noteOutdoor();
-	await loadMapScripts(world.current.name);
-	// a story overlay that failed at boot keeps retrying; when it lands, rebuild this
-	// map's scripts and run its setup again (its callbacks place objects by the overlay's ops)
-	startOverlayHeal(getJSON, async () => { if (!world.current || cutscene.blocking) return; await loadMapScripts(world.current.name); await runMapSetupScripts(false); });
-	S.postBattleCatchUpArmed = true;   // the boot path never ran the catch-up at all
-	hud.textContent = world.current.map.name || startMap;
-	markFlyPoint(world.current.map.id);
-	S.loading = false;
-	await runMapSetupScripts(true);
-	// ...and the STARTING map's onFrame pass. moveToMap runs one on every later
-	// entry, but boot loads the first map directly (world.load, not moveToMap),
-	// so a scene waiting on the map you resume into would never fire.
-	try { checkOnFrame(); } catch (e) { console.warn('[plot] boot onFrame failed', e); if (cutscene.blocking) cutscene.stop(); }
-	// booting straight into a Safari Zone (reload mid-game, or a save standing
-	// inside with no session) must speak the PA line too — boot bypasses
-	// refreshMapContent, where the gate check normally lives
-	try { checkSafariGate(); } catch (e) { console.warn('[safari] boot gate check failed', e); }
-	syncMapBgm();
-	refreshObjective(); // show the current quest objective on boot
-	// a battle abandoned by leaving the page resumes exactly where it stood —
-	// same foe, same HP, same field (like resuming a dungeon run)
-	let battleResumed = false;
-	try { battleResumed = resumeSavedBattle(); } catch (e) { console.warn('[battle-resume] failed', e); }
-	// heal saves stranded before resume existed: a starter in hand but the
-	// intro flags never landed (left mid-rival-battle), gating all progression
-	if (!battleResumed && S.party && !Story.getFlag('intro_done')) {
-		console.warn('[intro-heal] party without intro_done — completing the intro');
-		afterRival(playerRegion());
-	}
-	// Resuming mid-intro — region chosen, starter not yet collected. The lab
-	// trigger (checkIntroTrigger) still fires when they walk in, so the only gap is
-	// a player who reloaded before hearing where to go. Replay the professor's
-	// welcome for them; it self-terminates by setting `intro_started`, so anyone
-	// who already heard it is left alone.
-	if (!S.party && !S.factoryStandalone && alreadyBegun && !Story.getFlag('intro_started') && !cutscene.blocking) {
-		startIntroNarration(playerRegion());
+	let startMap = 'BattleFrontier_BattleFactoryLobby';
+	if (S.factoryStandalone) {
+		// where friends see you, and the music between battles: never drawn, and nothing on it runs
+		await world.load(startMap);
+		player.setTile(Math.floor(world.current.layout.width / 2), Math.floor(world.current.layout.height / 2));
+		S.loading = false;
+		syncMapBgm();
+	} else {
+		// resume from the saved position unless the URL pins a map
+		let saved = null;
+		if (!params.has('map')) saved = safeLoad(POS_KEY, null);
+		startMap = params.get('map') || saved?.map || 'PalletTown';
+		try { await world.load(startMap); } catch (e) { saved = null; await world.load('PalletTown'); }
+		if (saved?.dyn && !S.dynamicWarp) S.dynamicWarp = saved.dyn;   // a MAP_DYNAMIC exit's destination survives a reload
+		const sx = params.has('x') ? +params.get('x')
+			: saved?.x ?? Math.floor(world.current.layout.width / 2);
+		const sy = params.has('y') ? +params.get('y')
+			: saved?.y ?? Math.floor(world.current.layout.height / 2);
+		player.setTile(sx, sy);
+		// resuming a save that stood on water means we were surfing
+		if (world.isSurfable(sx, sy)) player.surfing = true;
+		repairSaves();   // before the map's objects are read, so a repaired hide takes effect on THIS load
+		await syncRegionToMap(world.current.name);   // a save resumed in another region's town (flown there) is in THAT region
+		applyMapFixups(world.current.name, { boot: true });   // what refreshMapContent does on entry (Shoal exits, Silph doors, Hill guards)
+		// the real games wipe the TEMP flag range on every map transition, BEFORE the
+		// map's objects spawn (Emerald/FRLG ClearTempFieldEventData; Crystal HandleNewMap ->
+		// ResetMapBufferEventFlags) — objects hidden by a temp flag (DRAGON SHRINE's elders,
+		// the Cable Club friends) read the cleared value
+		Story.clearTempFlags();
+		await npcs.loadForMap();
+		await trainers.loadForMap();
+		npcs.list = npcs.list.filter(n => !trainers.list.some(t => t.ev === n.ev));
+		services.loadForMap();
+		arcade.loadForMap();
+		blockers.loadForMap();
+		portals.loadForMap();
+		items.loadForMap();
+		noteOutdoor();
+		await loadMapScripts(world.current.name);
+		// a story overlay that failed at boot keeps retrying; when it lands, rebuild this
+		// map's scripts and run its setup again (its callbacks place objects by the overlay's ops)
+		startOverlayHeal(getJSON, async () => { if (!world.current || cutscene.blocking) return; await loadMapScripts(world.current.name); await runMapSetupScripts(false); });
+		S.postBattleCatchUpArmed = true;   // the boot path never ran the catch-up at all
+		hud.textContent = world.current.map.name || startMap;
+		markFlyPoint(world.current.map.id);
+		S.loading = false;
+		await runMapSetupScripts(true);
+		// ...and the STARTING map's onFrame pass. moveToMap runs one on every later
+		// entry, but boot loads the first map directly (world.load, not moveToMap),
+		// so a scene waiting on the map you resume into would never fire.
+		try { checkOnFrame(); } catch (e) { console.warn('[plot] boot onFrame failed', e); if (cutscene.blocking) cutscene.stop(); }
+		// booting straight into a Safari Zone (reload mid-game, or a save standing
+		// inside with no session) must speak the PA line too — boot bypasses
+		// refreshMapContent, where the gate check normally lives
+		try { checkSafariGate(); } catch (e) { console.warn('[safari] boot gate check failed', e); }
+		syncMapBgm();
+		refreshObjective(); // show the current quest objective on boot
+		// a battle abandoned by leaving the page resumes exactly where it stood —
+		// same foe, same HP, same field (like resuming a dungeon run)
+		let battleResumed = false;
+		try { battleResumed = resumeSavedBattle(); } catch (e) { console.warn('[battle-resume] failed', e); }
+		// heal saves stranded before resume existed: a starter in hand but the
+		// intro flags never landed (left mid-rival-battle), gating all progression
+		if (!battleResumed && S.party && !Story.getFlag('intro_done')) {
+			console.warn('[intro-heal] party without intro_done — completing the intro');
+			afterRival(playerRegion());
+		}
+		// Resuming mid-intro — region chosen, starter not yet collected. The lab
+		// trigger (checkIntroTrigger) still fires when they walk in, so the only gap is
+		// a player who reloaded before hearing where to go. Replay the professor's
+		// welcome for them; it self-terminates by setting `intro_started`, so anyone
+		// who already heard it is left alone.
+		if (!S.party && alreadyBegun && !Story.getFlag('intro_started') && !cutscene.blocking) {
+			startIntroNarration(playerRegion());
+		}
 	}
 	// headless test hook
 	// test hook: drive the player straight, bypassing the game loop's input
@@ -904,10 +915,11 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		});
 	}
 	// Test Realm: load the account, greet the player, begin presence
-	healUnrecordedChampions(); // a Champion beaten but never crowned (decomp path, pre-fix)
+	if (!S.factoryStandalone) healUnrecordedChampions(); // a Champion beaten but never crowned (decomp path, pre-fix)
 	if (MP_ON) {
 		S.mpAccount = MP.cachedState() || await MP.freshState();
-		hud.textContent = `${world.current.map.name || startMap}  ·  ${S.mpAccount?.username || ''} (${S.mpAccount?.friendCode || '……'})`;
+		if (S.factoryStandalone) hud.textContent = 'BATTLE FACTORY' + (S.mpAccount?.username ? `  ·  ${S.mpAccount.username}` : '');
+		else hud.textContent = `${world.current.map.name || startMap}  ·  ${S.mpAccount?.username || ''} (${S.mpAccount?.friendCode || '……'})`;
 		// POLL CADENCE. Every call is a Cloudflare function request, and the free plan
 		// allows 100,000 a day. Presence used to poll every ~1.4s and challenges every
 		// 2s whatever was happening: ~4,000 requests an hour per open tab, which ran
@@ -949,18 +961,20 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		refreshMail(); // seed the MAIL badge, then keep it fresh at a gentle cadence
 		setInterval(() => { if (!document.hidden) refreshMail(); }, 45_000);   // hidden tabs poll nothing
 		syncOverworldAchievements(); // backfill existing progress into the account for the achievements page
-		// Grand Champion catch-up: a save already 3x champion before this shipped gets the
-		// crown + capstone on load (silent — a cutscene mid-boot would be risky)
-		if (Quest.SHARED.every(r => Badges.isChampion(r)) && !Story.getFlag('grand_champion')) {
-			grantGrandChampionReward();
-			hud.textContent = 'GRAND CHAMPION of all three regions! A GOLD TROPHY awaits in your BAG.';
+		if (!S.factoryStandalone) {   // these speak up in dialogs and hand things over: they wait for the next overworld visit
+			// Grand Champion catch-up: a save already 3x champion before this shipped gets the
+			// crown + capstone on load (silent — a cutscene mid-boot would be risky)
+			if (Quest.SHARED.every(r => Badges.isChampion(r)) && !Story.getFlag('grand_champion')) {
+				grantGrandChampionReward();
+				hud.textContent = 'GRAND CHAMPION of all three regions! A GOLD TROPHY awaits in your BAG.';
+			}
+			// ...and one crowned before ELM's S.S. TICKET step existed gets that step too
+			else if (Quest.SHARED.every(r => Badges.isChampion(r))) applyJohtoHallOfFame();
+			claimGifts().then(() => checkRepair()); // anything the owner sent this account; then a queued save repair, offered
+			// Poketactica's Bonus Gauge items, waiting on this device: into the Bag (only the overworld writes its own save)
+			import('../poketactica/js/gauge.js').then(G => { const got = G.drainItems(Bag); if (got.length) hud.textContent = 'From Poketactica: ' + got.map(g => Bag.nameOf(g.id) + (g.n > 1 ? ' x' + g.n : '')).join(', ') + ' went into your BAG.'; }).catch(() => {});
+			settleMailTrades().finally(() => claimTradeDeliveries()); // an offer or accept whose request died is asked again; then trade counterparts and returns come home, once each
 		}
-		// ...and one crowned before ELM's S.S. TICKET step existed gets that step too
-		else if (Quest.SHARED.every(r => Badges.isChampion(r))) applyJohtoHallOfFame();
-		claimGifts().then(() => checkRepair()); // anything the owner sent this account; then a queued save repair, offered
-		// Poketactica's Bonus Gauge items, waiting on this device: into the Bag (only the overworld writes its own save)
-		import('../poketactica/js/gauge.js').then(G => { const got = G.drainItems(Bag); if (got.length) hud.textContent = 'From Poketactica: ' + got.map(g => Bag.nameOf(g.id) + (g.n > 1 ? ' x' + g.n : '')).join(', ') + ' went into your BAG.'; }).catch(() => {});
-		settleMailTrades().finally(() => claimTradeDeliveries()); // an offer or accept whose request died is asked again; then trade counterparts and returns come home, once each
 		// arriving from the standalone inbox: ?battle=<id> drops us straight into a
 		// freshly-accepted match (no "rejoin?" prompt); ?watch=<id> enters a friend's
 		// match read-only as a spectator (the server gates it to friends of a player)
@@ -970,7 +984,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		else if (qp.get('owreplay')) import('./ow_battletape.js').then(async T => { const t = await T.fetchTape(qp.get('owreplay')); if (t && t.kind === 'journey') location.replace('/overworld/?journey=' + encodeURIComponent(qp.get('owreplay')) + (/^\d{1,9}$/.test(qp.get('t') || '') ? '&t=' + qp.get('t') : '')); else if (t) { t.id = qp.get('owreplay'); factorySpec.playTape(t, () => {}, /^\d{1,9}$/.test(qp.get('t') || '') ? +qp.get('t') : 0); } else dialog.open('That replay could not be found.'); });
 		else if (watchBattle) enterMatch(watchBattle, true);
 		else if (directBattle) enterMatch(directBattle, false);
-		else checkRejoin();
+		else if (!S.factoryStandalone) checkRejoin();
 	}
 	installLeaveGuard();   // the Games switcher asks / saves position before leaving (ow_leaveguard.js)
 	import('./ow_battletape.js').then(T => T.startTapes());   // every battle is kept to watch again (START > REPLAYS), signed in or not
@@ -1053,7 +1067,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	checkAwakeningTrigger, drawAwakening, AWAKENING_SCENES, awState, blockers,
 		portals, get portalMenu() { return portalMenu; }, travelPortal, maybePortalTutorial, Quest_globalTier: Quest.globalTier,
 	Frontier, get frontier() { return frontier; }, startFrontierChallenge, startFacility, FACILITY_LOBBIES,
-	get bpShopMenu() { return bpShopMenu; }, openBpShop, bpShopKey,
+	get bpShopMenu() { return bpShopMenu; }, factoryScreen, openBpShop, bpShopKey,
 	factorySnapshot, get factorySpec() { return factorySpec; }, get frontierWatchers() { return frontierWatchers; },
 		overworldSummary, syncOverworldAchievements,
 		beginNewGame, startIntroNarration, checkIntroTrigger, openStarterPick, finishStarterPick, NEW_GAME_INTRO,
@@ -1149,13 +1163,10 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pushOw({ keepalive: true }); });
 		window.addEventListener('pagehide', () => pushOw({ keepalive: true }));
 	} catch (e) { /* best-effort */ }
-	// standalone mini-game: warp to the Battle Factory (moveToMap is the safe path)
-	// and drop straight into a run
+	// the standalone Battle Factory: straight into the first battle
 	if (S.factoryStandalone) {
-		hud.textContent = 'BATTLE FACTORY';
-		if (!S.party) S.party = Frontier.genTeam(battle.data, 50, 1); // throwaway lead (guards)
-		moveToMap('BattleFrontier_BattleFactoryLobby').then(() => {
-			dialog.open('BATTLE FACTORY\n\nYou’ll be lent a team of RENTAL POKeMON.\nWin battles back-to-back to earn BP!\n\nZ = Begin', () => startFacility('factory'));
-		});
+		if (!S.party) S.party = Frontier.genTeam(battle.data, 50, 1); // throwaway lead (guards); never saved
+		factoryReady();
+		startFacility('factory');
 	}
 })();
