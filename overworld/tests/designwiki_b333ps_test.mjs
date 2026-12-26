@@ -27,12 +27,18 @@ const xpTo = (step) => { let x = 0; for (let i = 0; i < step; i++) x += DY.stepN
 const things = [...GA.VEHICLES, ...GA.GEAR], eats = [...BR.CHAINS, ...Object.values(BR.LOCAL).flat()], goods = Object.values(SH.STOCK).flat(), folk = PE.roster();
 
 await gameWiki({
+	gl: true,
 	id: 'b333ps',
 	min: { rules: 22, regions: Object.keys(RG.REGIONS).length, landmarks: PL.LANDMARKS.length, restaurants: eats.length, vehicles: things.length, goods: goods.length, strains: IT.STRAINS.length, effects: IT.EFFECTS.length, people: folk.length + PL.SHOPS.length + PL.FRIENDS.length + 2, songs: titles.size, operation: Object.keys(OPS.UP).length },
 	more: async ({ page, A, J, M: W, go }) => {
 		const read = (hash) => go('#/b333ps/' + hash).then(() => page.evaluate(() => ({ h1: (document.querySelector('.gw-page h1') || {}).textContent, text: document.querySelector('#content > .gw').textContent })));
+		const flat = await page.evaluate(async () => (await import('/designwiki/games/b333ps_art.js')).FLAT);
+		A(!flat.length, 'every model could be drawn: no picture is the plain card with a name', flat.length + ' ' + J([...new Set(flat)].slice(0, 8)));
 		const T = {};
+		// (this second walk only reads: the smaller pictures were all drawn on the first)
+		await page.evaluate(() => { const P = IntersectionObserver.prototype; window.__observe = P.observe; P.observe = () => {}; });
 		for (const [s, ids] of Object.entries(W.pages)) for (const id of ids) T[s + '/' + id] = await read(`${s}/${id}`);
+		await page.evaluate(() => { IntersectionObserver.prototype.observe = window.__observe; });
 		const has = (id, ...said) => said.filter((x) => !T[id] || !T[id].text.includes(x)).map((x) => [id, x]);   // what a page does not say
 		const all = (l) => l.flat(1).filter((x) => x.length);
 		const holds = (what, l) => { const bad = all(l); A(!bad.length && l.length > 0, what + ` (${l.length})`, J(bad.slice(0, 6))); };

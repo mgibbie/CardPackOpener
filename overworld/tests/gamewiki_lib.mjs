@@ -38,6 +38,7 @@ const INPAGE = () => {
 
 /**
  * o: { id: the game, min: { section: at least this many things }, more: async ({ page, A, J, open, go }) => the game's own checks,
+ *      gl: true when the game's pictures are drawn from 3D models (the CI machines have no graphics card),
  *      texts: { section: a function (in the page, given the module) -> [[id, a text its page must show]] } }
  */
 export async function gameWiki(o) {
@@ -49,7 +50,7 @@ export async function gameWiki(o) {
 	});
 	await new Promise((r) => server.listen(0, r));
 	const base = `http://localhost:${server.address().port}`;
-	const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'], protocolTimeout: 900000 });
+	const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox', ...(o.gl ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [])], protocolTimeout: 900000 });
 	const open = async (hash, vp) => {
 		const page = await browser.newPage(), errors = [];
 		await page.setViewport(vp || DESK);

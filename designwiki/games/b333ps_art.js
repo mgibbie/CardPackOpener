@@ -43,10 +43,12 @@ function cv(w, h, cls, label, draw, now) {
 export const ready = () => Promise.resolve();
 
 // ---------------------------------------------------------------- the hidden view
-let view = null;
+let view = null, noView = null;   // (a browser without 3D is asked once, and every model is then a card with its name)
 function theView() {
   if (view) return view;
-  const r = new THREE.WebGLRenderer({ antialias: true, stencil: true, powerPreference: 'low-power' });
+  if (noView) throw noView;
+  let r;
+  try { r = new THREE.WebGLRenderer({ antialias: true, stencil: true, powerPreference: 'low-power' }); } catch (e) { noView = e; throw e; }
   r.setPixelRatio(1); r.setSize(W, H, false);
   return (view = r);
 }
@@ -74,8 +76,20 @@ function clear(scene) {
 function shoot(c, scene, cam, w = W, h = H) {
   const r = theView(); r.setSize(w, h, false); r.render(scene, cam); c.drawImage(r.domElement, 0, 0, c.canvas.width, c.canvas.height); clear(scene);
 }
-/** A 3D picture; where the browser has no 3D, a plain card with the name on it. */
-const solid = (label, cls, draw, now) => cv(W, H, cls, label, (c) => { try { draw(c); } catch (e) { c.fillStyle = '#26303a'; c.fillRect(0, 0, W, H); c.fillStyle = '#f5f0d7'; c.font = 'bold 30px sans-serif'; c.textAlign = 'center'; c.fillText(label, W / 2, H / 2, W - 40); } }, now);
+// The last pictures drawn are kept: a page and its neighbours show the same few things again. (40 of them are 30 MB at most.)
+const KEEP = 40, kept = new Map(), ids = new WeakMap(); let nextId = 1;
+const idOf = (o) => { if (!ids.has(o)) ids.set(o, nextId++); return ids.get(o); };
+function once(key, c, draw) {
+  let el = kept.get(key);
+  if (el) { kept.delete(key); kept.set(key, el); c.drawImage(el, 0, 0); return; }
+  draw(c);
+  el = document.createElement('canvas'); el.width = c.canvas.width; el.height = c.canvas.height; el.getContext('2d').drawImage(c.canvas, 0, 0);
+  kept.set(key, el); if (kept.size > KEEP) kept.delete(kept.keys().next().value);
+}
+/** The things whose model could not be drawn (the test wants none). */
+export const FLAT = [];
+/** A 3D picture; where the browser has no 3D, a plain card with the name on it. key: what it is a picture of, and how. */
+const solid = (label, cls, draw, now, key) => cv(W, H, cls, label, (c) => { try { if (key) once(key, c, draw); else draw(c); } catch (e) { FLAT.push(label); c.fillStyle = '#26303a'; c.fillRect(0, 0, W, H); c.fillStyle = '#f5f0d7'; c.font = 'bold 30px sans-serif'; c.textAlign = 'center'; c.fillText(label, W / 2, H / 2, W - 40); } }, now);
 
 // ---------------------------------------------------------------- the town's colours (as city.js has them)
 const SHOP = ['#a8553f', '#8c4a3a', '#b9a58a', '#7d8794', '#c7b7a0', '#9b6b4f'], DECKER = ['#e6d9a8', '#b9d1c4', '#d9b7a8', '#a8bcd9', '#e2e0d6', '#c9d6a3'], AWNING = ['#b03a2e', '#2e6fb0', '#3d8f5a', '#d9a53a', '#7a4a8a', '#c96a2a', '#e8e4da', '#2f3640'];
@@ -122,13 +136,13 @@ function stage(c, b, { eat, kind = b.kind, turn = 0.62, up = 0.24, room = 0.9, s
 /** Where the eye has to stand for the few that are not best seen from their front corner. */
 const EYE = { bigbluebug: { turn: -0.8, up: 0.2 }, washingtonbridge: { up: 0.34, kind: 'bridge' }, hendersonbridge: { up: 0.34, kind: 'bridge' }, waterfire: { kind: 'bridge' }, pilings: { kind: 'sea' }, bridgeworks: { kind: 'sea' }, crookviaduct: { kind: 'field' }, overlook: { kind: 'field' }, forthill: { kind: 'field' }, oldtrack: { kind: 'field' }, redbridge: { kind: 'field' }, witherbybase: { kind: 'field' }, kentheightstanks: { kind: 'field' }, radiomast: { kind: 'field' }, vetsamphi: { kind: 'field' }, antramgray: { kind: 'land' } };
 /** A landmark as the town has it. at: { model, name, kind, tone, hx, hy, hz, span?, road? } */
-export const landmark = (q, now) => solid(q.name, 'gw-scn', (c) => stage(c, { ...q, x: 0, z: 0, yaw: 0 }, { up: q.kind === 'bridge' ? 0.3 : 0.24, ...EYE[q.model] }), now);
+export const landmark = (q, now) => solid(q.name, 'gw-scn', (c) => stage(c, { ...q, x: 0, z: 0, yaw: 0 }, { up: q.kind === 'bridge' ? 0.3 : 0.24, ...EYE[q.model] }), now, 'landmark ' + idOf(q));
 export const HOUSE = F({ decker: 'Triple-decker', two: 'Two-family', cottage: 'Cottage', bungalow: 'Bungalow', cape: 'Cape', ranch: 'Ranch', colonial: 'Colonial', victorian: 'Victorian', brick: 'Brick house', block: 'Shop with flats above', strip: 'Plaza', office: 'Office', loft: 'Loft' });
 /** An ordinary building, by its style (homes.js). */
 export const house = (style, label, now, tone = 3) => solid(label, 'gw-scn', (c) => {
   const seq = [0.5, 0.4, 0.6, 0.5, 0.3, 0.7]; let i = 0; const { wide, deep, floors } = sizeOf(style, () => seq[i++ % seq.length], {}), shop = SHOPS.includes(style);
   stage(c, { x: 0, z: 0, yaw: 0, kind: shop ? 'shop' : 'decker', tone, style, hx: wide / 2, hy: floors * CITY.FLOOR / 2 + (shop ? 0.4 : 0), hz: deep / 2 });
-}, now);
+}, now, ['house', style, tone].join(' '));
 /** A place to order from: its building, its board and its door (city.js). */
 const EATBOX = { diner: { hx: 6.5, hy: 2.4, hz: 3.4 }, mill: { hx: 9, hy: 5, hz: 6 }, front: { hx: 5, hy: 5, hz: 5.5 } };
 export const eatery = (q, now, only) => (only ? board(q, now) : solid(q.name, 'gw-scn', (c) => {
@@ -139,7 +153,7 @@ export const eatery = (q, now, only) => (only ? board(q, now) : solid(q.name, 'g
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), new THREE.MeshBasicMaterial({ map: tex })); sign.position.set(0, at.up, -(b.hz + at.out)); sign.rotation.y = Math.PI; scene.add(sign);
     const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.1, 0.12), flatMat('#f4e9c8')); door.position.set(0, 1.05, -(b.hz + 0.3)); scene.add(door);
   } });
-}, now));
+}, now, 'eatery ' + idOf(q)));
 /** Its board alone. */
 const board = (q, now) => cv(512, 96, 'gw-b3-board', q.name + ' board', (c) => paintSign(c, 512, 96, q.name, q.look), now);
 export const mark = (id, label, look) => cv(120, 120, 'gw-b3-ic', label, (c) => { c.fillStyle = (look && look.sign) || '#26303a'; c.fillRect(0, 0, 120, 120); drawMark(c, id, 60, 60, 70, look); });
@@ -168,34 +182,34 @@ export const vehicle = (v, now, spin = 2.45) => solid(v.name, 'gw-scn', (c) => {
   const pivot = new THREE.Group(); pivot.add(ride(v)); pivot.rotation.y = spin; scene.add(pivot);
   patch(scene, 0, 0, 900, 900, 0, '#565c65'); patch(scene, 0, 5.2, 900, 3, 0.02, '#b9bcbf'); patch(scene, 0, 306.7, 900, 600, 0.03, '#86a06a');
   const cam = eyeOn(BOX(pivot), 0, 0.22, W / H, v.look.kind === 'car' ? 0.86 : 0.8); scene.fog = new THREE.Fog(SKYBLUE, 30, 260); shoot(c, scene, cam);
-}, now);
+}, now, 'vehicle ' + idOf(v) + ' ' + spin);
 /** All of them in a row. */
 export const garage = (label, now) => solid(label, 'gw-scn', (c) => {
   const scene = new THREE.Scene(), all = new THREE.Group(); scene.background = new THREE.Color(SKYBLUE); lights(scene, 1.05); let x = 0;
   for (const v of VEHICLES) { const g = ride(v), w = v.look.kind === 'car' ? 2.5 : 1.3; g.position.x = x + w / 2; g.rotation.y = Math.PI; x += w; all.add(g); }
   all.position.x = -x / 2; scene.add(all); patch(scene, 0, 0, 900, 900, 0, '#565c65'); patch(scene, 0, 306.7, 900, 600, 0.03, '#86a06a');
   const cam = eyeOn(BOX(all), 0.06, 0.42, W / H, 0.96); scene.fog = new THREE.Fog(SKYBLUE, 40, 300); shoot(c, scene, cam);
-}, now);
+}, now, 'garage');
 
 // ---------------------------------------------------------------- people
 const figure = (q) => (q.who === 'beeps' || q.who === 'maggie' ? (q.who === 'beeps' ? makeBeeps : makeMaggie)(THREE) : makePerson(THREE, q.look, q.sex));
 /** Somebody, seen from the front. q: { name, look, sex } or { who: 'beeps' | 'maggie' }; wave: with a hand up. */
-export const person = (q, now, { wave = false, turn = 0.42 } = {}) => cv(300, 330, 'gw-b3-who', q.name, (c) => {
-  try {
+export const person = (q, now, { wave = false, turn = 0.42 } = {}) => cv(300, 330, 'gw-b3-who', q.name, (ctx) => {
+  try { once(['person', idOf(q), wave, turn].join(' '), ctx, (c) => {
     const scene = new THREE.Scene(), g = figure(q); scene.background = new THREE.Color('#a9d4ea'); lights(scene, 1.02);
     if (g.pose) g.pose('stand', 0); else if (wave && g.wave) g.wave(0.35); else if (g.rest) g.rest();
     g.group.rotation.y = Math.PI + 0.02; scene.add(g.group);
     const disc = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), new THREE.MeshLambertMaterial({ color: '#4a4f57' })); disc.rotation.x = -Math.PI / 2; disc.position.y = 0.005; scene.add(disc);
     const rim = new THREE.Mesh(new THREE.RingGeometry(1.52, 1.6, 40), new THREE.MeshLambertMaterial({ color: '#f5f0d7' })); rim.rotation.x = -Math.PI / 2; rim.position.y = 0.01; scene.add(rim);
     patch(scene, 0, 0, 400, 400, 0, '#7d9a68'); shoot(c, scene, eyeOn(BOX(g.group), turn, 0.1, 300 / 330, 0.9), 300, 330); if (g.dispose) g.dispose();
-  } catch (e) { c.fillStyle = q.look ? q.look.top : '#26303a'; c.fillRect(0, 0, 300, 330); }
+  }); } catch (e) { FLAT.push(q.name); ctx.fillStyle = q.look ? q.look.top : '#26303a'; ctx.fillRect(0, 0, 300, 330); }
 }, now);
 /** Several together. */
 export const group = (list, label, now) => solid(label, 'gw-scn', (c) => {
   const scene = new THREE.Scene(), all = new THREE.Group(); scene.background = new THREE.Color('#a9d4ea'); lights(scene, 1.02);
   list.forEach((q, i) => { const g = figure(q); if (g.pose) g.pose('stand', 0); else if (i % 2 && g.wave) g.wave(0.35); else if (g.rest) g.rest(); g.group.position.x = (i - (list.length - 1) / 2) * 1.05; g.group.position.z = i % 2 ? 0.5 : 0; g.group.rotation.y = Math.PI; all.add(g.group); });
   scene.add(all); patch(scene, 0, 0, 400, 400, 0, '#7d9a68'); patch(scene, 0, 0, 400, 5, 0.01, '#b9bcbf'); shoot(c, scene, eyeOn(BOX(all), 0.12, 0.12, W / H, 0.86));
-}, now);
+}, now, 'group ' + list.map((q) => q.who || q.name).join());
 
 // ---------------------------------------------------------------- the three towns, and their maps
 const ROADS = new Map(), TOWNS = new Map();
@@ -263,7 +277,7 @@ export const weather = (key, label, now) => solid(label, 'gw-scn', (c) => {
   const cam = new THREE.PerspectiveCamera(46, W / H, 0.1, 2000); cam.position.set(0.4, 3.6, -5); cam.lookAt(0.6, 1.8, 30); scene.fog = new THREE.Fog(w.tint, Math.min(10, see * 0.1), see * (key === 'fog' ? 0.55 : 0.8)); shoot(c, scene, cam);
   if (key === 'rain') { c.strokeStyle = 'rgba(214,228,240,0.55)'; c.lineWidth = 1.4; c.beginPath(); for (let i = 0; i < 170; i++) { const x = (i * 97) % W, y = (i * 61) % H; c.moveTo(x, y); c.lineTo(x - 4, y + 17); } c.stroke(); }
   if (key === 'snow') { c.fillStyle = 'rgba(255,255,255,0.9)'; for (let i = 0; i < 190; i++) { c.beginPath(); c.arc((i * 101) % W, (i * 67) % H, 1.2 + (i % 3) * 0.8, 0, 7); c.fill(); } }
-}, now);
+}, now, 'weather ' + key);
 /** A piece of the studio's game. */
 export const piece = (p, now) => cv(120, 120, 'gw-b3-ic', p.name, (c) => { const xs = p.cells.map((q) => q[0]), ys = p.cells.map((q) => q[1]), w = Math.max(...xs) - Math.min(...xs) + 1, hh = Math.max(...ys) - Math.min(...ys) + 1, s = Math.min(26, 104 / Math.max(w, hh)), ox = (120 - w * s) / 2, oy = (120 - hh * s) / 2; c.fillStyle = '#0d1117'; c.fillRect(0, 0, 120, 120); c.fillStyle = p.colour; for (const [x, y] of p.cells) c.fillRect(ox + (x - Math.min(...xs)) * s + 1, oy + (y - Math.min(...ys)) * s + 1, s - 2, s - 2); }, now);
 /** The studio's board with a take under way: letters are pieces by their place in PIECES. */
