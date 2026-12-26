@@ -710,7 +710,7 @@ export function createMmMode(ctx) {
 				line(`${TACTIC_NAME[o.tactic] || ''}${S.rev >= 17 ? ' · moves: ' + PLAN_NAME[o.plan || 'any'] : ''}`);
 				for (const id of o.fig.equipped) line(`${esc(moveName(id))} <small>PP ${o.pp[id] || 0}${(o.off || []).includes(id) ? ' · off' : ''}${(o.sealed || []).includes(id) ? ' · sealed' : ''}</small>`, 'bal-orange');
 				if (o.heldId) line(`Holds ${esc(o.heldId)}`);
-			} else if (o.ability) line(`Ability: ${esc(((data.abilities && data.abilities.names && data.abilities.names[o.ability]) || o.ability))}`);
+			} else if (o.ability) line(`Ability: ${esc(((data.abilities && data.abilities._names && data.abilities._names[o.ability]) || o.ability))}`);
 		}
 		if (tr) { if (!o) title = TRAPS[tr.kind].name; line(`<b>${esc(TRAPS[tr.kind].name)}</b> <small>${esc(TRAPS[tr.kind].note)}</small>`, 'bal-purple'); }
 		if (it) { const d = ITEMS[it.id] || {}; if (!o && !tr) title = nm(it); line(`${goodIconImg(iconIn(S, it))} <b>${esc(nm(it))}</b> <small>${esc(noteIn(S, it))}${it.shop ? ' · for sale: ' + it.price + ' ★' : ''}</small>`, 'bal-green'); }

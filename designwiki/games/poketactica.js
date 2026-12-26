@@ -16,6 +16,7 @@ import { BOSS_HELD } from '../../poketactica/js/dungeon.js';
 import { worldOf, worldSay } from '../../poketactica/js/itemworld.js';
 import { ITEMS as MM_ITEMS, sellPrice } from '../../poketactica/js/mm/items.js';
 import { DUNGEONS, dungeonLevels, kindsOf } from '../../poketactica/js/mm/dungeons.js';
+import { nameAbilities } from '../../overworld/ability_names.js';
 import { STARTERS } from '../../poketactica/js/figcol.js';
 
 css('/designwiki/games/games.css');
@@ -36,9 +37,8 @@ const list1 = (x) => (Array.isArray(x) ? x : Object.keys(x || {}));
 let K = null, P = null, h = null, up = null, FOUND = null;
 
 // ---------------------------------------------------------------- names
-// (the names the game's own table lacks, or holds only as an id: 'snowwarning')
-const FIX = Object.fromEntries('Snow Warning|Sticky Hold|Stance Change|Pickup|Defiant|Gluttony|Water Absorb|Blaze|Slush Rush|Overcoat|Unaware|Snow Cloak|Anticipation|Poison Point|As One|Anger Point|Galvanize|Forecast|Zen Mode|Gorilla Tactics|Tangling Hair|Berserk|Illusion|Aftermath|Ice Face|Fur Coat|Cud Chew|Quick Feet|Neutralizing Gas|Shields Down|Hunger Switch|Prism Armor|Neuroforce|Dancer|Zero to Hero|Pastel Veil|Surge Surfer|Wandering Spirit|Quick Draw|Curious Medicine|Mimicry|Misty Surge|Unseen Fist|Schooling|Aura Break|Power Construct|Haste|Strongmind|Sunbeam'.split('|').map((n) => [n.toLowerCase().replace(/ /g, ''), n]));
-const abName = (id) => FIX[id] || (abilities._names && abilities._names[id]) || cap1(id);
+nameAbilities(abilities);
+const abName = (id) => abilities._names[id] || cap1(id);
 const src = (id) => '/overworld/data/pokemon/' + species[id].sprite;
 const nm = (id) => species[id].name;
 /** What a sweep or shape note says, without the porting remarks. */
