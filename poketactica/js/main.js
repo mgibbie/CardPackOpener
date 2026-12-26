@@ -33,6 +33,7 @@ import { makeFigurine, learnedTo, expForLevel, MAX_LEVEL } from './figurine.js';
 import { applyResults, wildLevelFor } from './progress.js';
 import { payOwed, claimBattlecards, ITEM_NAMES } from './gauge.js';
 import { makeRng } from '../../overworld/rules/rng.js';
+import { nameAbilities } from '../../overworld/ability_names.js';
 import { createSync } from '../../pocketenhanced/js/colsync.js';
 import * as MP from '/battlecards/mpmode.js';
 import * as Stars from '/site/stars.js';
@@ -67,7 +68,7 @@ async function loadData() {
 	const [species, abilities, extra, moves, shapes, abilityShapes] = await Promise.all([
 		J('/overworld/data/species_battle.json'), J('/overworld/data/species_abilities.json'), J('/overworld/data/species_extra.json'),
 		J('/overworld/data/moves_battle.json'), J('data/move_shapes.json'), J('data/ability_shapes.json')]);
-	return { species, abilities, extra, moves, shapes, abilityShapes };
+	return { species, abilities: nameAbilities(abilities), extra, moves, shapes, abilityShapes };
 }
 
 const P = { data: null, S: null, setup: null, seed: null, actions: [], mode: 'idle', sel: null, menu: null, cursor: { x: 1, y: 8 }, yawK: 0, zoom: 1, pan: { x: 0, z: 0 }, anims: [], disp: null, busy: false,

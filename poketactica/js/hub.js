@@ -994,7 +994,7 @@ export function createHub(ctx) {
 	}
 	function figInfo(f) {
 		const b = battleStats(f, data), next = f.level < MAX_LEVEL ? expForLevel(f.level + 1) - f.exp : 0;
-		const ab = f.ability ? esc(prettyId(f.ability)) : '—', abNote = f.ability && data.abilityShapes && data.abilityShapes[f.ability] ? data.abilityShapes[f.ability].note : '';
+		const ab = f.ability ? esc((data.abilities && data.abilities._names && data.abilities._names[f.ability]) || prettyId(f.ability)) : '—', abNote = f.ability && data.abilityShapes && data.abilityShapes[f.ability] ? data.abilityShapes[f.ability].note : '';
 		const mv = f.equipped.map((m) => { const d = data.moves[m] || {}; return `<li><span class="ph-type" style="background:${TYPE_HEX[d.type] || '#777'}">${esc(d.type || '?')}</span> ${esc(d.name || m)} <span class="bal-muted">${d.power ? 'Pow ' + d.power : d.category || ''}</span></li>`; }).join('');
 		return `<div class="ph-fig"><img src="${esc(sprite(f.species))}" alt="" draggable="false"><div><h3 class="bal-h3">${esc(name(f.species))}${f.shiny ? ' ★' : ''}</h3><div>Lv ${f.level} ${types(f.species)}</div><div class="bal-muted">Ability: ${ab}</div><div class="bal-muted">Holds: ${f.held ? esc(goodName(f.held)) : '—'}</div>${abNote ? `<div class="bal-muted ph-note">${esc(abNote)}</div>` : ''}</div></div>
 			<table class="ph-statt"><tr><td>HP</td><td>${b.maxHP}</td><td>SP</td><td>${b.sp}</td></tr><tr><td>Atk</td><td>${b.atk}</td><td>Def</td><td>${b.def}</td></tr><tr><td>SpA</td><td>${b.spa}</td><td>SpD</td><td>${b.spd}</td></tr><tr><td>Spe</td><td>${b.spe}</td><td>Move</td><td>${b.move}</td></tr><tr><td>Jump</td><td>${b.jump}</td><td>Throw</td><td>${b.lift ? b.throw : '—'}</td></tr></table>

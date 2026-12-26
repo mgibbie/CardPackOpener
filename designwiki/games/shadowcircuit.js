@@ -8,6 +8,7 @@ import * as PT from '../../poketactica/js/td/portraits.js';
 import * as SCP from '../../shadowcircuit/js/portraits.js';
 import { arenaById } from '../../poketactica/js/arenas.js';
 import { goodIconSrc } from '../../poketactica/js/goodicons.js';
+import { nameAbilities } from '../../overworld/ability_names.js';
 import { makeKit, css, plural, cap1 } from './kit.js';
 import { parts, svgUrl } from './rungame.js';
 
@@ -15,7 +16,7 @@ const json = async (url) => { const r = await fetch(url); if (!r.ok) throw new E
 const OW = '/overworld/data/', TAC = '/poketactica/data/';
 {
   const [species, abilities, extra, moves, shapes, abilityShapes, rows] = await Promise.all([OW + 'species_battle.json', OW + 'species_abilities.json', OW + 'species_extra.json', OW + 'moves_battle.json', TAC + 'move_shapes.json', TAC + 'ability_shapes.json', `/shadowcircuit/data/roster_v${E.ROSTER_VERSION}.json`].map(json));
-  E.setData({ species, abilities, extra, moves, shapes, abilityShapes }, rows, E.ROSTER_VERSION);
+  E.setData({ species, abilities: nameAbilities(abilities), extra, moves, shapes, abilityShapes }, rows, E.ROSTER_VERSION);
 }
 const D = E.dataOf();
 

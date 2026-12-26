@@ -19,6 +19,7 @@ import { packRecipe } from '/poketactica/js/replay.js';
 import { PORTRAITS as PT_PORTRAITS, portraitSrc as ptPortraitSrc } from '/poketactica/js/td/portraits.js';
 import { PORTRAITS, portraitSrc } from './portraits.js';
 import { goodIconSrc } from '/poketactica/js/goodicons.js';
+import { nameAbilities } from '/overworld/ability_names.js';
 import { startSolo, h, btn, esc, sfx, keyLabel } from '/site/solorun.js';
 
 let sel = null;                 // what is picked: {k: 'team' | 'offer' | 'item' | 'trainer' | 'hire', i}
@@ -440,7 +441,7 @@ ctx = await startSolo({
 		const [species, abilities, extra, moves, shapes, abilityShapes, rows] = await Promise.all([
 			J('/overworld/data/species_battle.json'), J('/overworld/data/species_abilities.json'), J('/overworld/data/species_extra.json'), J('/overworld/data/moves_battle.json'),
 			J('/poketactica/data/move_shapes.json'), J('/poketactica/data/ability_shapes.json'), J('/shadowcircuit/data/roster_v' + E.ROSTER_VERSION + '.json')]);
-		E.setData({ species, abilities, extra, moves, shapes, abilityShapes }, rows, E.ROSTER_VERSION);
+		E.setData({ species, abilities: nameAbilities(abilities), extra, moves, shapes, abilityShapes }, rows, E.ROSTER_VERSION);
 	},
 	howTo: () => `
 		<li>A run is <b>${E.SETS} sets of ${E.PER_SET} levels</b>. The third level of every set is a <b>boss</b>: its team fights some levels higher and by a <b>rule of its own</b> (your monsters walk less, its first monster has twice the HP ...), and beating it pays ${E.BOSS_COINS} more coins. A set's boss is shown from the set's first shop, so you can build for it.</li>

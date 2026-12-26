@@ -5,6 +5,7 @@
 import { getJSON, getImage, VIEW_W, VIEW_H } from './engine.js';
 import * as Bag from './bag.js';
 import { KEY_STONE, MEGA_ABILITY_NAMES, MEGA_FORMS, armTrainerMega, itemLocked, megaFormFor, primalFormFor } from './mega.js';
+import { nameAbilities } from './ability_names.js';
 import { applyRegionalForms } from './regional_forms.js';
 import { rumble } from '../site/gamepad.js';
 import { pocketCatch } from './ow_pocketcard.js';
@@ -235,7 +236,7 @@ export class Battle {
 			// true egg-move lists (gen_egg_moves.mjs) — read by daycare inheritance
 			getJSON('data/egg_moves.json').catch(() => ({})),
 		]);
-		this.data = { species, moves, extra, abilities, tmLearn, genders, evYields, eggMoves };
+		this.data = { species, moves, extra, abilities: nameAbilities(abilities), tmLearn, genders, evYields, eggMoves };
 		setSwapKnown((id) => !!species[id]);   // (the owner's species swaps: a swap to a species the game lacks is ignored)
 		// regional forms' own movepools + the charm-gated regional evolutions (regional_forms.js)
 		applyRegionalForms(this.data);

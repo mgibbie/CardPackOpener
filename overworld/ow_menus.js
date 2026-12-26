@@ -185,7 +185,7 @@ function drawSummary(W, H, u) {
 	});
 	sctx.fillStyle = BUI.C.dim;
 	sctx.font = `${Math.round(13 * u)}px m6x11plus, monospace`;
-	sctx.fillText(`ABILITY: ${(m.ability || '—').toUpperCase()}`, 40 * u, 302 * u);
+	sctx.fillText(`ABILITY: ${(m.ability ? battle.abilityName(m.ability) : '—').toUpperCase()}`, 40 * u, 302 * u);
 	sctx.fillText(`ITEM: ${m.heldItem ? (Bag.ITEMS[m.heldItem]?.name || m.heldItem) : '—'}`, 40 * u, 322 * u);
 	sctx.fillText(`NATURE: ${(m.nature || '—').toUpperCase()}   FRIEND: ${m.friend ?? 70}`, 40 * u, 342 * u);
 	// contest life: the ribbon case + condition, once either exists

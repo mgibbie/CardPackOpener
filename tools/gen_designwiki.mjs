@@ -9,11 +9,12 @@
 //   node tools/gen_designwiki.mjs   (from the repo root)
 import fs from 'fs';
 import path from 'path';
+import { nameAbilities } from '../overworld/ability_names.js';
 
 const DATA = path.resolve('overworld/data');
 const WIKI = path.resolve('designwiki/data');
 const rd = f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
-const S = rd('species_battle.json'), AB = rd('species_abilities.json'), EX = rd('species_extra.json');
+const S = rd('species_battle.json'), AB = nameAbilities(rd('species_abilities.json')), EX = rd('species_extra.json');
 const MV = rd('moves_battle.json'), ENC = rd('encounters.json'), ROST = rd('trainers.json').rosters;
 const DN = (await import('../overworld/encounters_daynight.js')).DAYNIGHT;
 const FREM = (await import('../overworld/encounters_frem_night.js')).FREM_NIGHT;

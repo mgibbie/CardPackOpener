@@ -74,14 +74,4 @@ export function normalize(card) {
 }
 
 /** The abilities the game's data names by their raw id (overworld/data/species_abilities.json _names): their names. */
-export const ABILITY_NAMES = {
-	snowwarning: 'Snow Warning', stickyhold: 'Sticky Hold', stancechange: 'Stance Change', defiant: 'Defiant', gluttony: 'Gluttony',
-	waterabsorb: 'Water Absorb', slushrush: 'Slush Rush', overcoat: 'Overcoat', unaware: 'Unaware', snowcloak: 'Snow Cloak',
-	anticipation: 'Anticipation', poisonpoint: 'Poison Point', angerpoint: 'Anger Point', galvanize: 'Galvanize', forecast: 'Forecast',
-	zenmode: 'Zen Mode', gorillatactics: 'Gorilla Tactics', tanglinghair: 'Tangling Hair', berserk: 'Berserk', illusion: 'Illusion',
-	aftermath: 'Aftermath', iceface: 'Ice Face', furcoat: 'Fur Coat', cudchew: 'Cud Chew', quickfeet: 'Quick Feet',
-	neutralizinggas: 'Neutralizing Gas', shieldsdown: 'Shields Down', hungerswitch: 'Hunger Switch', prismarmor: 'Prism Armor',
-	neuroforce: 'Neuroforce', zerotohero: 'Zero to Hero', pastelveil: 'Pastel Veil', surgesurfer: 'Surge Surfer',
-	wanderingspirit: 'Wandering Spirit', quickdraw: 'Quick Draw', curiousmedicine: 'Curious Medicine', mimicry: 'Mimicry',
-	mistysurge: 'Misty Surge', unseenfist: 'Unseen Fist', schooling: 'Schooling', aurabreak: 'Aura Break', powerconstruct: 'Power Construct',
-};
+export { ABILITY_NAMES } from '../../overworld/ability_names.js';

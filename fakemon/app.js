@@ -4,6 +4,7 @@
 // Save sends it to the server (tuning-save, kind 'species': the server checks the account, not this page).
 import * as MP from '/battlecards/mpmode.js';
 import { SWAPS, setLocal, refresh } from '/overworld/species_swaps.js';
+import { nameAbilities } from '/overworld/ability_names.js';
 import { applyFakemonEvos } from '/overworld/fakemon_evos.js';   // (the evolutions the game lays over species_extra at load)
 
 const OWNER = 'mgibbie', D = '/overworld/data/';
@@ -94,7 +95,7 @@ async function start() {
 	if (!(await requireOwner())) return;
 	const get = (f) => fetch(D + f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 	const [sp, ab, ex, mv, pl] = await Promise.all([get('species_battle.json'), get('species_abilities.json'), get('species_extra.json'), get('moves_battle.json'), fetch('./placements.json').then((r) => r.json()), refresh(true)]);
-	SP = sp; AB = ab; ABN = ab._names || {}; MV = mv; PL = pl.placements || {};
+	SP = sp; AB = ab; ABN = nameAbilities(ab)._names; MV = mv; PL = pl.placements || {};
 	{ const d = { species: sp, extra: ex }; applyFakemonEvos(d); EX = d.extra; }
 	ids = Object.keys(SP).filter((id) => (SP[id].num || 0) <= 0).sort((a, b) => SP[b].num - SP[a].num);
 	for (const [id, x] of Object.entries(EX)) for (const e of (x && x.evos) || []) if (SP[e.target] && (SP[e.target].num || 0) <= 0) (evoFrom[e.target] = evoFrom[e.target] || []).push({ id, e });

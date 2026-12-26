@@ -566,7 +566,7 @@ function bagKey(k) {
 						Bag.consume(id);
 						mon.ability = opts[(Math.max(0, opts.indexOf(mon.ability)) + 1) % opts.length];
 						saveParty(S.party);
-						bagMenu.flash = `${mon.name}'s ability became ${String(mon.ability).toUpperCase()}!`;
+						bagMenu.flash = `${mon.name}'s ability became ${battle.abilityName(mon.ability).toUpperCase()}!`;
 						bagMenu.picking = false;
 					}
 				} else if (item?.kind === 'ppup') {
