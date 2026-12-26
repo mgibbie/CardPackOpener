@@ -148,6 +148,11 @@ const list = [
 	R('blight_legs', 1, 'anvil', ['blightsteel', 20]),
 	R('bait', 4, '', ['dirt', 4]),
 	R('draught', 1, 'pot', ['glowfish', 1], ['sunpetal', 1]),
+	// ---- after the Turning: dawnstone and the Wyrm's scales
+	R('dawn_bar', 1, 'furnace', ['dawnstone', 4]),
+	R('wyrmlash', 1, 'anvil', ['dawn_bar', 8], ['wyrm_scale', 4], ['chain', 4]),
+	R('rod_wyrm', 1, 'anvil', ['dawn_bar', 8], ['wyrm_scale', 4]),
+	R('wyrm_collar', 1, 'anvil', ['dawn_bar', 4], ['wyrm_scale', 4]),
 ];
 for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
 export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));

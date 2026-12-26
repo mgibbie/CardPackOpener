@@ -119,9 +119,10 @@ const BOSS = {
 };
 const blades = Object.keys(ITEMS).filter((k) => ITEMS[k].weapon === 'blade').sort((a, b) => ITEMS[a].dmg - ITEMS[b].dmg);
 const kindOf = (k) => (MOBS[k].boss ? 'boss' : MOBS[k].raid ? 'raid' : MOBS[k].night ? 'night' : ['mossback', 'skitter', 'snowmoth', 'boghopper'].includes(k) ? 'day' : 'under');
+const PET_SAYS = { mossling: 'A small mossy friend that hops after what threatens you.', moonmoth: 'A pale friend that flies at what threatens you.', wyrmling: 'A little one of the Ashen Wyrm’s kind, and on your side. It flies, and bites hardest of the three.' };
 const CREATURES = [
   ...Object.keys(MOBS).filter((k) => !MOBS[k].part).sort((a, b) => MOBS[a].hp - MOBS[b].hp).map((k) => ({ id: k, name: title(k), text: SAYS[k], mob: MOBS[k], group: kindOf(k) })),
-  ...Object.keys(E.PETS).map((k) => ({ id: k, name: cap1(E.PETS[k].name || k), pet: E.PETS[k], group: 'pet', rod: k === 'mossling' ? 'rod_moss' : 'rod_moth', text: k === 'mossling' ? 'A small mossy friend that hops after what threatens you.' : 'A pale friend that flies at what threatens you.' })),
+  ...Object.keys(E.PETS).map((k) => ({ id: k, name: cap1(E.PETS[k].name || k), pet: E.PETS[k], group: 'pet', rod: Object.keys(ITEMS).find((i) => ITEMS[i].calls === k), text: PET_SAYS[k] })),
 ];
 const CKIND = { day: 'By day', night: 'By night', under: 'In the deep places', raid: 'Warband', pet: 'Familiar' };
 function creatureFacts(x) {

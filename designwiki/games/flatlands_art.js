@@ -129,6 +129,7 @@ const SC = {
   icewalk: { region: 'frostmere', rows: [OPEN, OPEN, OPEN, OPEN, '....E......', 'nniiiiiiinn', 'dddwwwwwddd'], run: true },
   cactus: { region: 'saltdunes', rows: [OPEN, '......C....', '......C....', '......C....', '...E..C..C.', 'sssssssssss', 'SSSSSSSSSSS'] },
   hook: { rows: ['ooooooooooo', OPEN, OPEN, '....E......', OPEN, ...GRASS], top: 3, air: true, vy: -400, s: (s, at) => { const [x, y] = at(8, 0); Object.assign(s.hook, { st: 2, x: x * TS, y: y * TS + TS - 3 * S }); } },
+  pack: { hold: 'rod_wyrm', acc: 'wyrm_collar', list: [pet('wyrmling'), pet('moonmoth')], rows: field(OPEN, OPEN, '.....1..2..', '...E.......') },
   double: { rows: field(OPEN, '....E......', OPEN, '........=..'), air: true, vy: -900, way: [[1, 4], [1.4, 2.9], [2, 2.3], [2.6, 2.2], [3, 1.6]] },
   dash: { rows: field(OPEN, OPEN, OPEN, '...E.......'), run: true, air: true, dy: -3, way: [[0, 3.5], [3, 3.5]] },
   float: { rows: [OPEN, '.....E.....', OPEN, OPEN, OPEN, ...GRASS], air: true, vy: 180, dy: 16, way: [[5.8, 3.4], [6.6, 3.8], [7.2, 4.4]] },
@@ -207,16 +208,17 @@ function lives(k) {
   const [g, o = {}] = LIVES[k], e = o.back ? g : '.', fly = E.MOBS[k].move === 'fly', row = (c) => e + c + e;
   return { k: 4, nobody: true, ...o, list: [mob(k, { face: -1 }), 'torch'], s: (s) => { s.mobs[0].id = 3; }, rows: [e.repeat(9), row('.......'), row(o.back ? '.2.....' : '.......'), row(fly ? '...1...' : '.......'), row(fly ? '.......' : '...1...'), g.repeat(9), UNDER[g].repeat(9)] };
 }
-const pets = (k) => ({ k: 4, hold: k === 'moonmoth' ? 'rod_moth' : 'rod_moss', list: [pet(k)], rows: ['.........', '.........', '.........', k === 'moonmoth' ? '.....1...' : '.........', k === 'moonmoth' ? '...E.....' : '...E..1..', 'ggggggggg', 'ddddddddd'] });
+const rodOf = (k) => Object.keys(ITEMS).find((i) => ITEMS[i].calls === k);
+const pets = (k) => ({ k: 4, hold: rodOf(k), list: [pet(k)], rows: ['.........', '.........', '.........', k === 'mossling' ? '.........' : '.....1...', k === 'mossling' ? '...E..1..' : '...E.....', 'ggggggggg', 'ddddddddd'] });
 const BESIDE = { wayfarer: 'sign', trader: 'barrel', herbalist: 'pot', mercenary: 'chest', tinkerer: 'workbench', smith: 'anvil' };
 const people = (k) => ({ k: 4, nobody: true, room: [0, 0, 8, 5, 'plank'], list: [folk(k), BESIDE[k]], rows: ['PPPPPPPPP', 'P.......P', 'P.......P', 'P.t.....P', 'P...1.2.P', 'PPPPPPPPP', 'ddddddddd'] });
 
 // ---------------------------------------------------------------- an item in use
 const HARDEST = { worn: 'c', copper: 'I', iron: 'M', moon: 'F', ember: 'W', blight: 'W' };   // the ore each pick is wanted for
 const HERB = { sunpetal: ['g', 'greenreach'], dunebloom: ['s', 'saltdunes'], frostcap: ['n', 'frostmere'], mirebell: ['G', 'mirewood'], glowmoss: ['#', 0, 'stone'], emberroot: ['A', 0, 'ash'] };
-const ACC = { swift_boots: 'dash', spring_anklet: 'jump', cloud_jar: 'double', dash_boots: 'dash', floaty_cape: 'float', lantern_pendant: 'dark', wings_gilded: 'fly', magma_charm: 'magma', stormstriders: 'dash', skyhoppers: 'double', glowcape: 'float' };
+const ACC = { swift_boots: 'dash', spring_anklet: 'jump', cloud_jar: 'double', dash_boots: 'dash', floaty_cape: 'float', lantern_pendant: 'dark', wings_gilded: 'fly', magma_charm: 'magma', wyrm_collar: 'pack', stormstriders: 'dash', skyhoppers: 'double', glowcape: 'float' };
 const AS = { shard: () => findIn('shard'), star: () => findIn('star'), draught: 'pot', feather: 'isle', old_gear: 'towerfoot', chest: 'chest', antler_charm: 'hart', hart_antler: 'hartcharge', blightsteel: 'blight', ember_idol: 'wyrm', wyrm_scale: 'wyrmspit', blight_censer: 'blightpulse', purify_powder: 'purify', fishing_rod: 'fish', bait: 'bite', crate: 'bite', minnow: 'fish', silverfin: 'fishice', glowfish: 'fishdeep',
-  coin: 'loot', hide: 'skitter', wing_dust: 'snowmoth', copper_bar: 'furnace', iron_bar: 'furnace', moon_bar: 'furnace', ember_bar: 'furnace' };
+  coin: 'loot', hide: 'skitter', wing_dust: 'snowmoth', copper_bar: 'furnace', iron_bar: 'furnace', moon_bar: 'furnace', ember_bar: 'furnace', dawn_bar: 'furnace' };
 const BOWS = { pebble: 'sling', arrow: 'bow_wood', arrow_copper: 'bow_copper', arrow_iron: 'bow_iron', arrow_moon: 'bow_moon', arrow_ember: 'bow_ember', arrow_blight: 'bow_blight', arrow_barbed: 'crossbow' };
 const findIn = (name) => ({ back: 'stone', list: [name], rows: cave('##.....####', '#.........#', '#.........#', '#..E...1..#') });
 const inRoom = (list, a, b, c) => ({ rows: house(a, b, c), room: HOUSE, list });
@@ -257,7 +259,7 @@ function useOf(key) {
   if (it.tool === 'pick') { const c = HARDEST[end], e = c === 'F' ? 'A' : '#'; return { hold: key, back: c === 'F' ? 'ash' : 'stone', rows: cave('##t.....###', '#........c#', '#.......cc#', '#.....E..c#').map((r) => r.replace(/c/g, c).replace(/#/g, e)), s: (s) => { s.mine.work = 1; } }; }
   if (it.tool) return 'shapes';
   if (it.weapon === 'blade') { const foe = foeOf(it.dmg), under = foe === 'embermite', o = { hold: key, list: [mob(foe, { face: -1, dx: it.reach ? 8 : 0 })], swing: 5 }; return under ? { ...o, back: 'ash', rows: cave('#.........#', '#.........#', '#.........#', '#...E.1...#').map((r) => r.replace(/#/g, 'A')) } : { ...o, hour: foe === 'gloamhound' ? 22 : 11, rows: field(OPEN, OPEN, OPEN, '....E.1....') }; }
-  if (it.calls) return key === 'rod_moth' ? 'moonmoth' : 'mossling';
+  if (it.calls) return it.calls;
   const fly = (bolt) => (s) => { for (const d of [30, 66]) s.shots.push({ x: s.p.x + (6 + d) * S, y: s.p.y + 14 * S, vx: 900, vy: 20, bolt }); };
   if (it.weapon === 'staff') return { hold: key, hour: 22, rows: field(OPEN, OPEN, OPEN, '.E......1..'), list: [mob('gloamhound', { face: -1 })], s: fly(1) };
   if (it.weapon === 'bow' || BOWS[key]) return { hold: BOWS[key] || key, rows: field(OPEN, OPEN, OPEN, '.E......1..'), list: [mob('mossback', { face: -1 })], s: fly(0) };
