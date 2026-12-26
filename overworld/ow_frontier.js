@@ -14,6 +14,7 @@ import { healParty, leadMon, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { openBpShop } from './ow_menukeys.js';
+import { noteFactoryFoe, noteFactoryRun, openFactoryBetween, openFactoryEnd } from './ow_factory.js';   // (the standalone Battle Factory's own screens)
 import {
 	MP_ON,
 } from './main.js';
@@ -166,6 +167,7 @@ export function startFacility(id) {
 	frontier.active = true; frontier.streak = 0; frontier.cfg = cfg; frontier.id = id; frontier.runParty = runParty;
 	OB.frontierBegin(cfg);   // (spectator bets: one market on the whole run)
 	startFrontierPublish();
+	if (S.factoryStandalone) { noteFactoryRun(); frontierNext(); return; }   // (the standalone game: straight into the battle)
 	const intro = cfg.rental ? `The ${cfg.name} challenge begins!\n\nYou’ll battle with a set of RENTAL POKeMON.`
 		: cfg.heal ? `The ${cfg.name} challenge begins!\n\nBattle on — and don’t lose!`
 			: `The ${cfg.name} challenge begins!\n\nNo healing between bouts — endure!`;
@@ -173,7 +175,7 @@ export function startFacility(id) {
 }
 // backward-compatible alias (the Battle Tower)
 export function startFrontierChallenge() { startFacility('tower'); }
-function frontierNext() {
+export function frontierNext() {
 	if (!frontier.active) return;
 	const cfg = frontier.cfg;
 	// Pike: some steps are a lucky room (free BP, no battle)
@@ -191,6 +193,7 @@ function frontierNext() {
 	if (!foe.length) { endFacility(); return; }
 	for (const m of foe) Dex.markSeen(m.speciesId);
 	const info = { displayName: brain ? brain.name : 'FRONTIER TRAINER', defeatText: '', money: 0, boss: !!brain };
+	if (S.factoryStandalone) { noteFactoryFoe(foe, info.displayName); runFrontierBattle(foe, info, tier, brain); return; }   // (its own screen has announced the Brain)
 	if (brain) dialog.open(`The ${cfg.name} BRAIN, ${brain.title} ${brain.name}, blocks your path!`, () => runFrontierBattle(foe, info, tier, brain));
 	else runFrontierBattle(foe, info, null, null);
 }
@@ -198,10 +201,15 @@ function runFrontierBattle(foe, info, tier, brain) {
 	const cfg = frontier.cfg;
 	battle.endSpec = null;   // frontier runs have their own state machine — never snapshot these
 	battle.startTrainer(frontier.runParty, foe, info, result => {
-		if (result !== 'victory') { OB.frontierBout(false); endFacility(); return; }
+		if (result !== 'victory') { OB.frontierBout(false); endFacility(true); return; }
 		frontier.streak++; Frontier.addBP(cfg.bpWin); Frontier.recordStreak(frontier.streak);
 		OB.frontierBout(true, frontier.streak);
 		if (!cfg.rental) saveParty(S.party);
+		if (S.factoryStandalone) {
+			if (brain) { Frontier.addBP(10); Frontier.earnSymbol(frontier.id, tier); syncOverworldAchievements(); }
+			openFactoryBetween(cfg.bpWin + (brain ? 10 : 0), brain && tier);
+			return;
+		}
 		const cont = () => {
 			if (Number.isFinite(cfg.rounds)) {
 				if (frontier.streak >= cfg.rounds) { Frontier.addBP(cfg.bonus || 0); completeFacility(); }
@@ -222,20 +230,19 @@ function runFrontierBattle(foe, info, tier, brain) {
 function completeFacility() {
 	const cfg = frontier.cfg;
 	frontier.active = false; frontier.streak = 0; stopFrontierPublish();
-	if (S.factoryStandalone) healTeam(S.party); else healParty(S.party); // heal+save only for a real save
+	healParty(S.party);
 	frontierEndDialog(`You conquered the ${cfg.name}!\n\nAll ${cfg.rounds} rounds won — bonus +${cfg.bonus || 0} BP!\nTotal BP: ${Frontier.getBP()}`);
 }
-function endFacility() {
+export function endFacility(lost) {
 	const cfg = frontier.cfg, s = frontier.streak;
 	frontier.active = false; frontier.streak = 0; stopFrontierPublish();
-	if (S.factoryStandalone) healTeam(S.party); else healParty(S.party);
+	if (S.factoryStandalone) { openFactoryEnd(s, lost); return; }
+	healParty(S.party);
 	frontierEndDialog(`Your ${cfg ? cfg.name : 'FRONTIER'} challenge ends.\n\nStreak this run: ${s}   (best: ${Frontier.bestStreak()})\nTotal BP: ${Frontier.getBP()}`);
 }
-// at run end: offer the BP EXCHANGE (spend what you just earned), then — in the
-// standalone mini-game — offer another run instead of dropping to the overworld
+// at run end: offer the BP EXCHANGE (spend what you just earned)
 function frontierEndDialog(msg) {
-	const playAgain = () => { if (S.factoryStandalone) dialog.open('Play again?   Z = Yes   X = No', d => { if (d !== 'x') startFacility('factory'); }); };
 	dialog.open(msg + '\n\nSpend BP now?   Z = BP SHOP   X = Leave', declined => {
-		if (declined !== 'x') openBpShop(playAgain); else playAgain();
+		if (declined !== 'x') openBpShop();
 	});
 }

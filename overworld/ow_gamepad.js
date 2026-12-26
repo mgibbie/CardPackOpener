@@ -19,6 +19,7 @@ import { menuBlocking, pressKey, pcMenu, shopMenu } from './ow_menukeys.js';
 import { dexMenu, optionsMenu, partyMenu, trade, trainerCard } from './ow_menustate.js';
 import { battle, hud } from './ow_core.js';
 import { S } from './ow_state.js';
+import { factoryScreen } from './ow_factory.js';
 import { bgmKick } from './sound.js';
 import { actionForKey, KEY_LABELS } from '../site/input.js';
 import { translateKey } from './ow_keybinds.js';
@@ -193,6 +194,7 @@ function hintsFor(L, stick) {
 		? `◄► moves · ${L('confirm')} swap · ${L('context')} make lead · ${L('cancel')} back`
 		: `${L('confirm')} choose · ${L('context')} take item · ${L('cancel')} back`;
 	if (shopMenu.open) return `${L('confirm')} buy/sell · ${L('secondary')} buy ↔ sell · ${L('cancel')} leave`;
+	if (factoryScreen.open || (S.factoryStandalone && !menuBlocking())) return `${stick} choose · ${L('confirm')} OK · ${L('cancel')} back`;
 	if (menuBlocking()) return `${stick} choose · ${L('confirm')} OK · ${L('cancel')} back · ${L('prev')}${L('next')} page`;
 	return `${stick} move · ${L('confirm')} talk · hold ${L('cancel')} run · ${L('menu')} menu · ${L('select')} party · ${L('secondary')} bag · ${L('context')} bike`;
 }
@@ -200,7 +202,7 @@ export const padHints = () => hintsFor(a => `[${padLabel(a)}]`, 'Stick');
 // the keyboard's own line (site/input.js KEY_LABELS: Z X C V Q E Enter Backspace)
 export function keyHints() {
 	const L = a => `[${KEY_LABELS[a]}]`;
-	if (!battle.blocking && !menuBlocking()) return `Arrows/WASD move · ${L('confirm')} talk · hold ${L('cancel')}/Shift run · ${L('menu')} menu · ${L('select')} party · ${L('secondary')} bag · ${L('context')} bike · hold Esc: games`;
+	if (!battle.blocking && !menuBlocking() && !S.factoryStandalone) return `Arrows/WASD move · ${L('confirm')} talk · hold ${L('cancel')}/Shift run · ${L('menu')} menu · ${L('select')} party · ${L('secondary')} bag · ${L('context')} bike · hold Esc: games`;
 	return hintsFor(L, 'Arrows/WASD');
 }
 function syncHints(connected) {

@@ -186,12 +186,10 @@ try {
 	}, STATE);
 	await page2.goto(`http://localhost:${PORT}/overworld/index.html?factory=1`, { waitUntil: 'domcontentloaded' });
 	await waitFor(() => page2.evaluate(() => !!(window.__ow && window.__ow.startFacility && window.__ow.world.current)), 30000);
-	const inLobby = await waitFor(() => page2.evaluate(() => /BattleFactoryLobby/.test(window.__ow.world.current?.name || '')), 10000);
-	A(inLobby, 'the ?factory=1 mini-game boots straight into the BATTLE FACTORY lobby');
+	// (never the overworld on the way, and its own screens between battles: factory_standalone_test.mjs)
+	A(await waitFor(() => page2.evaluate(() => window.__ow.battle.blocking), 20000), 'the ?factory=1 mini-game boots straight into a battle');
 	A(await page2.evaluate(() => (window.__ow.party || []).length > 0), 'a throwaway rental-ready party is provisioned (no save needed)');
 	const solo = await page2.evaluate(async () => {
-		const d = window.__ow.dialog;
-		for (let i = 0; i < 80; i++) { if (window.__ow.battle.blocking) break; if (d.blocking) d.key('x'); await new Promise(r => setTimeout(r, 60)); }
 		return { inBattle: window.__ow.battle.blocking, savedParty: localStorage.getItem('magepunk_party_v1') };
 	});
 	A(solo.inBattle, 'the mini-game auto-starts a Factory battle for a fresh visitor', JSON.stringify({ inBattle: solo.inBattle }));
