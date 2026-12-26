@@ -121,13 +121,24 @@ const line = (id) => { const l = new Set([id]); for (const x of l) for (const [t
 	const rnd = (rev) => { let Q = newRun({ seed: 77, rev }); Q = actRun(Q, { t: 'pick', i: 0 }); return JSON.stringify({ map: Q.map, region: Q.region, rng: Q.rng }); };
 	A(rnd(31) === rnd(32) && !viewRun(actRun(newRun({ seed: 77 }), { t: 'pick', i: 0 })).places, 'a random region is not touched: the same seed makes the same region and map under both rules');
 }
+// ---------------------------------------------------------------- the first Gyms of Johto and Sinnoh (rules 33)
+{
+	// (owner, 2026-12-26, told that these two got much harder with their real teams: "You can lower it a little")
+	const gym = (c, act, rev) => { const R = atMap(c, act, 5, rev), Q = stepOn(R, R.map.rows.length - 1, 'gym', 99); return Q.combat.units.filter((u) => u.side === 'foe').map((u, i) => [u.species, Q.fight.foes[i].level, u.maxHp, u.hp]); };
+	const cut = (c) => { const a = gym(c, 0, 32), b = gym(c, 0, 33); return a.length > 0 && a.length === b.length && b.every(([id, lv, max, hp], i) => id === a[i][0] && lv > 0 && lv === a[i][1] && hp === max && Math.abs(max / a[i][2] - 0.8) < 0.02); };
+	A(cut('johto') && cut('sinnoh'), "Falkner's and Roark's Pokémon have 20% less HP; the teams and levels are as they were", [gym('johto', 0, 32), gym('johto', 0, 33), gym('sinnoh', 0, 33)]);
+	const moved = CAMPAIGN_IDS.flatMap((c) => [0, 1, 2].map((act) => [c, act])).filter(([c, act]) => !(act === 0 && ['johto', 'sinnoh'].includes(c)) && JSON.stringify(gym(c, act, 32)) !== JSON.stringify(gym(c, act, 33)));
+	A(moved.length === 0, 'and no other Gym changed', moved);
+}
 // ---------------------------------------------------------------- the runs begun before it
 {
 	const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 	const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.money, badges: R.badges, stats: R.stats, team: R.team.map((m) => [m.species, m.level, m.hp, m.maxHp, m.deck.length]), relics: R.relics.map((r) => r.id), rng: R.rng });
-	const OLD = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/tests/pokespire_rules31_records.json'), 'utf8'));
-	const bad = OLD.filter((r) => { const o = Rec.replay(r.seed, r.campaign, r.acts); return !(o && o.done && o.n === Rec.count(r.acts) && o.R.rev === 31 && same(digest(o.R), r.end)); });
-	A(Run.RUN_REV >= 32 && OLD.length === 8 && OLD.filter((r) => r.campaign).length >= 3 && OLD.every((r) => Rec.rulesOf(r.acts) === 31) && bad.length === 0, 'the eight runs recorded under rules 31 play to the very same end', bad.map((r) => r.seed));
+	for (const rev of [31, 32]) {
+	const OLD = JSON.parse(fs.readFileSync(path.join(ROOT, `overworld/tests/pokespire_rules${rev}_records.json`), 'utf8'));
+	const bad = OLD.filter((r) => { const o = Rec.replay(r.seed, r.campaign, r.acts); return !(o && o.done && o.n === Rec.count(r.acts) && o.R.rev === rev && same(digest(o.R), r.end)); });
+	A(Run.RUN_REV > rev && OLD.length === 8 && OLD.filter((r) => r.campaign).length >= 3 && OLD.every((r) => Rec.rulesOf(r.acts) === rev) && bad.length === 0, `the eight runs recorded under rules ${rev} play to the very same end`, bad.map((r) => r.seed));
+	}
 }
 // ---------------------------------------------------------------- the map's lands
 {

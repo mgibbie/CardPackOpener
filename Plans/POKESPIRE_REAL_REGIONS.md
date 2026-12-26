@@ -38,6 +38,10 @@ The game's autoplayer, 50 runs a region under each rule, first two maps: past ma
 in 75 before and 64 after. About as hard as it was. The first Gym got harder in Sinnoh and Johto (Roark's and Falkner's own teams)
 and the first map easier in Unova, Galar and Kalos.
 
+**Rules 33** (owner, 2026-12-26: "You can lower it a little if you think that is the right call"): Falkner's and Roark's Pokemon have
+20% less HP (`FIRST_GYM_HP` in run.js), same teams and levels. 150 runs each, past map 1 under rules 31 / 32 / 33: Johto 83 / 56 / 79,
+Sinnoh 73 / 41 / 63.
+
 ## Tests
 `pokespire_realmap_test.mjs` (places, teams, odds, the League's road, old records, seams, the page on desktop and phone),
 `pokespire_campaign_test.mjs`, `designwiki_pokespire_test.mjs`. `pokespire_rules31_records.json`: eight runs recorded before the
