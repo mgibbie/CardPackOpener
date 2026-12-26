@@ -76,10 +76,11 @@ let playAccum = 0;
 // between the GBA frame and full-screen (see fitCanvas); the touch d-pad
 // hides too — battles are entirely tap-driven. Landscape phones get the
 // full-width canvas + the scaled bar from battleui.layout (aspect > 1.7).
-// (The standalone Battle Factory has no world, so it is always full-screen there.)
+// (The standalone Battle Factory has no world, so it is always full-screen there; so is its rental swap in the overworld.)
 export function syncSceneTall() {
-	const tallNow = (S.factoryStandalone || battle.blocking || pvp.blocking)
+	const tallNow = (S.factoryStandalone || battle.blocking || pvp.blocking || factoryScreen.open)
 		&& (innerHeight > innerWidth || document.body.classList.contains('touch'));
+	document.body.classList.toggle('factory-swap', factoryScreen.open && !S.factoryStandalone);
 	if (tallNow !== S.sceneTall) {
 		S.sceneTall = tallNow;
 		document.body.classList.toggle('scene-tall', S.sceneTall);
@@ -431,7 +432,7 @@ export function tick(now) {
 		else if (phoneMenu.open) drawPhoneMenu(SW, MH);
 		else if (choiceMenu.open) drawChoiceMenu(SW, MH);
 		else if (bpShopMenu.open) drawBpShopMenu(SW, S.factoryStandalone ? SH : MH);
-		else if (factoryScreen.open) drawFactoryScreen(SW, SH);   // full screen, the standalone Battle Factory's
+		else if (factoryScreen.open) drawFactoryScreen(SW, SH);   // full screen, the Battle Factory's own
 		else if (trade.open) drawTrade(SW, MH);
 		else if (playerMenu.open) drawPlayerMenu(SW, MH);
 		else if (deckSelect.open) drawDeckSelect(SW, MH);

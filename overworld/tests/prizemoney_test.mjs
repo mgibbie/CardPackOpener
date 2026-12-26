@@ -42,9 +42,9 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 	const mn = overworldSource();
 
 	A(/awardPrize\(\)\s*\{/.test(bt), 'battle.js has a single award point');
-	const announces = [...bt.matchAll(/You got \$\$\{this\.(\w+)\(\)\} for winning/g)].map(m => m[1]);
+	const announces = [...bt.matchAll(/pushMsg\(this\.(\w+)\(\), \(\) => this\.finish\('victory'\)\)/g)].map(m => m[1]);
 	A(announces.length === 2, 'both victory messages were found', JSON.stringify(announces));
-	A(announces.every(f => f === 'awardPrize'),
+	A(announces.every(f => f === 'prizeLine') && /prizeLine\(\) \{ const amt = this\.awardPrize\(\);/.test(bt) && bt.split('for winning!').length === 2,
 		'every prize announcement is also the payment', JSON.stringify(announces));
 
 	// the two callers that used to pay must not pay any more, or a plain trainer

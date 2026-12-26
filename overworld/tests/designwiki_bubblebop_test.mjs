@@ -53,7 +53,9 @@ await gameWiki({
 			const H = b.rows.length, B = Array.from({ length: 7 }, () => Array(7).fill(null)), path = [], toks = [];
 			b.rows.forEach((r, y) => r.forEach((t, x) => { if (t.split('/')[0] !== '..') B[x][H - 1 - y] = t; const n = ((t.split('/')[1] || '').match(/[0-9]/) || [])[0]; if (n) { path[n - 1] = { x, y: H - 1 - y }; toks[n - 1] = t; } }));
 			if (!path.length) continue;
-			const err = pathError(B, path, Math.max(5, b.bad ? 5 : path.length), b.jump);
+			// (Cerulean Bell: a ringing bubble, marked g, has to be in the chain)
+			const rings = B.flat().some((t) => t && (t.split('/')[1] || '').includes('g')) && !toks.some((t) => (t.split('/')[1] || '').includes('g'));
+			const err = pathError(B, path, Math.max(5, b.bad ? 5 : path.length), b.jump) || (rings ? 'it misses the ringing bubble' : '');
 			if (!!err !== b.bad) wrong.push([b.id, toks.join(' '), err || 'it is allowed']);
 			if (b.hand) { const h = handOf(toks.filter((t) => !(t.split('/')[1] || '').includes('s')), b); if (h !== b.hand) hands.push([b.id, toks.join(' '), b.hand, h]); }
 		}

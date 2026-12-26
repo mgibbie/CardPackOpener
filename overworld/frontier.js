@@ -26,8 +26,7 @@ export const FACILITIES = {
 	// player walked into three buildings in three towns and nothing happened.
 	// Each mirrors the Frontier facility it is a warm-up for, over 3 rounds.
 	// Deliberately NOT champion-gated, unlike everything else here — and with no
-	// BRAINS entry, which is safe because a 3-round run never reaches the streak
-	// where brainTier() returns a tier.
+	// BRAINS entry, so brainTier() never gives their last round to a Brain.
 	slateporttent:  { name: 'SLATEPORT BATTLE TENT',  heal: true,  rounds: 3, rental: false, bpWin: 1, bonus: 3, level: 'party', size: 3, unit: 'Round' },
 	verdanturftent: { name: 'VERDANTURF BATTLE TENT', heal: false, rounds: 3, rental: false, bpWin: 1, bonus: 3, level: 'party', size: 3, unit: 'Round' },
 	fallarbortent:  { name: 'FALLARBOR BATTLE TENT',  heal: true,  rounds: 3, rental: true,  bpWin: 1, bonus: 3, level: 50,      size: 3, unit: 'Round' },
@@ -43,8 +42,14 @@ export const BRAINS = {
 	pike:    { name: 'LUCY',    title: 'Pike Queen' },
 	pyramid: { name: 'BRANDON', title: 'Pyramid King' },
 };
-// the Brain appears at these streaks (a SILVER symbol, then a GOLD one)
-export function brainTier(round) { return round === 21 ? 'gold' : round === 7 ? 'silver' : null; }
+/** The symbol a Brain defends in this round, or null when no Brain comes. An endless facility: at streaks 7 (SILVER) and
+ *  21 (GOLD). A facility of a few rounds (the Dome, the Arena) never gets that far, so its Brain is the LAST round: for the
+ *  SILVER symbol, and for the GOLD one on every run after that (owner, 2026-12-25). */
+export function brainTier(round, facility) {
+	const rounds = FACILITIES[facility]?.rounds;
+	if (Number.isFinite(rounds)) return BRAINS[facility] && round === rounds ? (getSymbols()[facility] ? 'gold' : 'silver') : null;
+	return round === 21 ? 'gold' : round === 7 ? 'silver' : null;
+}
 
 const SYMBOL_KEY = 'magepunk_frontier_symbols';
 export function getSymbols() { const s = safeLoad(SYMBOL_KEY, {}); return (s && typeof s === 'object') ? s : {}; }

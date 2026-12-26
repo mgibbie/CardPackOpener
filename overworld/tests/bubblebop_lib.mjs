@@ -22,6 +22,7 @@ export const step = (G, how) => {
 	const v = G.view(), W = v.w, H = v.h, at = (x, y) => (x >= 0 && x < W && y >= 0 && y < H ? v.board[x][y] : null);
 	const R = { Ace: 14, King: 13, Queen: 12, Jack: 11 }, rk = (c) => R[c.rank] || +c.rank, chip = (c) => (c.rank === 'Ace' ? 11 : R[c.rank] ? 10 : +c.rank);
 	if (how !== 'best') {
+		if (v.bell) { G.act({ t: 'pop', path: [v.bell.slice()] }); return phase(); }   // (Cerulean Bell: the ringing bubble alone)
 		let low = null;
 		for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { const c = at(x, y); if (c && (!low || (!c.down && (low.c.down || chip(c) < chip(low.c))))) low = { c, x, y }; }
 		G.act({ t: 'pop', path: [[low.x, low.y]] });
@@ -47,8 +48,9 @@ export const step = (G, how) => {
 		return (b.chips + chips) * b.mult;
 	};
 	let best = null, bestScore = -1;
+	const rings = (path) => !v.bell || path.some((p) => p[0] === v.bell[0] && p[1] === v.bell[1]);   // (Cerulean Bell: the chain passes through the ringing bubble)
 	const walk = (path, cards) => {
-		const s = score(cards); if (s > bestScore) { bestScore = s; best = path.map((p) => p.slice()); }
+		const s = score(cards); if (s > bestScore && rings(path)) { bestScore = s; best = path.map((p) => p.slice()); }
 		if (path.length >= Math.min(5, v.chainMax)) return;
 		const [x, y] = path[path.length - 1];
 		for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
@@ -58,6 +60,7 @@ export const step = (G, how) => {
 		}
 	};
 	for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { const c = at(x, y); if (c && !c.down) walk([[x, y]], [c]); }
+	if (!best && v.bell) best = [v.bell.slice()];
 	if (!best) { for (let x = 0; x < W && !best; x++) for (let y = 0; y < H && !best; y++) if (at(x, y)) best = [[x, y]]; }   // (every bubble is face-down)
 	if (!best) return phase();
 	G.act({ t: 'pop', path: best });

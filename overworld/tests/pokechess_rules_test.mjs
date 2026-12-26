@@ -106,6 +106,42 @@ try {
 	A(await waitFor(() => page.evaluate(() => [...window.__drawn].some((t) => /King taken.*you lose/.test(t))), 5000), 'page: the end says the King was taken', await page.evaluate(() => [...window.__drawn].slice(-12).join(' | ')));
 	A(!(await page.evaluate(() => [...window.__drawn].some((t) => /Checkmate/.test(t)))), 'page: and does not call it a checkmate');
 	if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'pokechess_king_taken.png') });
+	// a battle on the board is between the two pieces and nothing else: no bag from the overworld save, and no EXP
+	await page.goto(`http://localhost:${port}/overworld/pokechess.html`, { waitUntil: 'domcontentloaded' });
+	A(await waitFor(() => page.evaluate(() => window.__pokechess && window.__pokechess.phase === 'player'), 60000), 'battle: a new game starts');
+	await page.evaluate(() => {
+		window.__drawn.clear();
+		const g = window.__pokechess, b = g.board, mon = b.getPiece(1, 4).pokemon, foe = b.getPiece(8, 4).pokemon;
+		for (let r = 1; r <= 8; r++) for (let c = 1; c <= 8; c++) b.board[r][c] = null;
+		b.setPiece(1, 5, 6, 1, null, true); b.setPiece(8, 1, 6, 2, null, true);
+		b.setPiece(5, 1, 5, 1, mon, false); b.setPiece(5, 5, 4, 2, foe, false);
+		window.__me = mon; window.__foe = foe; window.__start = { level: mon.level, exp: mon.exp, evs: JSON.stringify(mon.evs || null) };
+		g.doMove(b.getLegalMoves().find((m) => m.fromRow === 5 && m.fromCol === 1 && m.toRow === 5 && m.toCol === 5));
+	});
+	const ph = () => page.evaluate(() => window.__pokechess.battle.active?.phase || null);
+	const press = async (k) => { await page.keyboard.press(k); await new Promise((r) => setTimeout(r, 60)); };
+	const toMenu = async () => { for (let i = 0; i < 200 && (await ph()) !== 'menu'; i++) await press('z'); return ph(); };
+	A((await toMenu()) === 'menu', 'battle: the real battle reaches its menu', await ph());
+	if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'pokechess_nobag.png') });
+	await page.evaluate(() => { window.__pokechess.battle.active.menuIdx = 1; });
+	await press('z');
+	const afterBag = await ph();
+	A(afterBag !== 'bag', 'battle: BAG does not open', afterBag);
+	A(await waitFor(() => page.evaluate(() => [...window.__drawn].some((t) => /no BAG/.test(t))), 4000), 'battle: and it says why', await page.evaluate(() => [...window.__drawn].slice(-15).join(' | ')));
+	if (afterBag === 'bag') await press('x');
+	A((await toMenu()) === 'menu', 'battle: back to the menu, with no turn spent', await ph());
+	await page.evaluate(async () => {
+		const { makeMove } = await import('/overworld/battle.js'), g = window.__pokechess;   // (a hit that always lands and always hurts)
+		window.__me.moves = [makeMove('swift', g.battle.data)]; window.__me.ability = window.__foe.ability = null; window.__foe.types = ['Normal'];
+		window.__foe.curHP = 1; window.__me.stats.spe = 999; window.__me.stats.atk = window.__me.stats.spa = 999; window.__pokechess.battle.active.menuIdx = 0; });
+	for (let i = 0; i < 400 && (await page.evaluate(() => window.__pokechess.phase)) === 'battle'; i++) {
+		await page.evaluate(() => { window.__me.curHP = window.__me.maxHP; });
+		await press('z');
+	}
+	const end = await page.evaluate(() => ({ phase: window.__pokechess.phase, foe: window.__foe.curHP, now: { level: window.__me.level, exp: window.__me.exp, evs: JSON.stringify(window.__me.evs || null) }, was: window.__start, said: [...window.__drawn].filter((t) => /EXP|Exp|for winning/.test(t)) }));
+	A(end.phase !== 'battle' && end.foe <= 0, 'battle: the player won it', JSON.stringify(end));
+	A(JSON.stringify(end.now) === JSON.stringify(end.was), 'battle: the winner is as it was: no level, EXP or EVs gained', JSON.stringify(end));
+	A(!end.said.some((t) => /gained|for winning/.test(t)), 'battle: no EXP or prize money is announced', JSON.stringify(end.said));
 	A(errors.length === 0, 'page: no errors', errors.join(' | '));
 } finally { await browser.close(); server.close(); }
 console.log(`

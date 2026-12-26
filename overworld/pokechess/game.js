@@ -76,7 +76,8 @@ function assign(types) {
 // ---------- capture battle: a real 1v1 in the overworld battle engine ----------
 // The player always controls the WHITE piece's Pokémon (attacking or defending);
 // the AI's move plays out as a battle the player fights. HP persists on the
-// survivor (the AI's evaluation devalues battle-worn pieces).
+// survivor (the AI's evaluation devalues battle-worn pieces). Nothing comes in from the overworld save and nothing
+// grows: no bag and no EXP (owner, 2026-12-25), so both armies stay the ones the game was set up with.
 function startCaptureBattle(move, attacker, defender) {
 	pending = { move, attacker, defender };
 	phase = 'battle';
@@ -85,7 +86,7 @@ function startCaptureBattle(move, attacker, defender) {
 	if (playerMon.curHP <= 0) playerMon.curHP = playerMon.maxHP; // a fainted piece rallies to defend/attack
 	if (foeMon.curHP <= 0) foeMon.curHP = foeMon.maxHP;
 	lastBattleJson = '';
-	battle.startTrainer([playerMon], [foeMon], { displayName: 'Rival', money: 0 }, result => onBattleEnd(result));
+	battle.startTrainer([playerMon], [foeMon], { displayName: 'Rival', money: 0, noBag: true, noExp: true }, result => onBattleEnd(result));
 }
 function onBattleEnd(result) {
 	const playerWon = result === 'victory';

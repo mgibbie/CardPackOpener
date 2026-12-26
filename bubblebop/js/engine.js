@@ -63,7 +63,10 @@ import { toView } from '../../micatro/js/engine/view.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 18, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15, REV_FORESIGHT = 16, REV_ENERGY = 17, REV_AUDIT = 18;
+export const RULES_REV = 19, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15, REV_FORESIGHT = 16, REV_ENERGY = 17, REV_AUDIT = 18, REV_BELL = 19;
+//  19: CERULEAN BELL (owner, 2026-12-25: "Chain must include it"): one bubble of the board rings, drawn at random, and every
+//      chain has to pass through it, anywhere along its path. After each chain another bubble rings. A Bomb and a Magnet work
+//      anywhere (a Bomb that clears the ringing bubble makes another ring). Before, the blind had no rule on the board.
 //  18: THE JOKER AUDIT'S RULINGS (owner, 2026-12-12; tools/bubblebop_joker_audit.mjs, Plans/BUBBLEBOP_JOKER_AUDIT.md):
 //      - THE FIRST DEAL: the jokers that read the round's first deal (Castform's forecast, the weather and terrain readers, the
 //        Paradox Pokemon that pay in them) read the board's BOTTOM ROW of 7, dealt at the blind's start, as the hand dealt (the
@@ -247,6 +250,28 @@ function anchorFor(busy) { return R.area.cards.find((c) => !busy.includes(c)) ||
 const blindOn = () => !!(G.GAME.blind && !G.GAME.blind.disabled && phaseNow() === 'play');
 const isDown = (id) => R.down.has(id) && blindOn();
 const pid = (id) => (isDown(id) ? R.alias.get(id) : id);
+/** The ringing bubble's rule is in force: Cerulean Bell, and nothing has switched it off (Chicot, Luchador). */
+const bellOn = () => R.rev >= REV_BELL && blindOn() && G.GAME.blind.name === 'Cerulean Bell';
+/** The bubble that rings (R.bell, a card's id): another after a chain (`anew`), or when it has left the board. */
+function ringBell(anew) {
+	if (!bellOn()) { R.bell = null; return; }
+	if (!anew && R.bell != null && R.board.some((col) => col.includes(R.bell))) return;
+	const ids = R.board.flat().filter((id) => id != null);
+	R.bell = ids.length ? ids[Math.floor(pseudorandom(pseudoseed('bb_bell')) * ids.length)] : null;
+}
+/** Where the ringing bubble is ([x, y], null if none rings). */
+function bellAt() {
+	if (!bellOn() || R.bell == null) return null;
+	for (let x = 0; x < BD.W; x++) { const y = R.board[x].indexOf(R.bell); if (y >= 0) return [x, y]; }
+	return null;
+}
+/** Why these cells cannot be popped as a chain ('' if they can): the board's rules, then the bell's. */
+function chainError(path) {
+	const err = BD.pathError(R.board, path, chainMax(), jumps());
+	if (err) return err;
+	const b = bellAt();
+	return b && !path.some((c) => c.x === b[0] && c.y === b[1]) ? 'the chain must include the ringing bubble' : '';
+}
 function staysDown(c, why) {
 	if (why === 'pack') return false;   // (a board dealt to pick from while a pack is open: no blind is on)
 	const b = G.GAME.blind; if (!b || b.disabled) return false;
@@ -537,7 +562,7 @@ function bestFive(chain) {
 const ringLeftToRight = (cells) => (R.rev >= REV_MODS ? cells.slice().sort((a, b) => a.x - b.x || a.y - b.y) : cells);
 function doPop(a) {
 	if (phaseNow() !== 'play') return fail('there is no blind in play');
-	const path = Array.isArray(a.path) ? a.path.map(cell) : [], err = BD.pathError(R.board, path, chainMax(), jumps());
+	const path = Array.isArray(a.path) ? a.path.map(cell) : [], err = chainError(path);
 	if (err) return fail(err);
 	const chain = path.map((c) => cardOf(BD.at(R.board, c))), ringCells = ringLeftToRight(BD.ringOf(R.board, path)), ring = ringCells.map((c) => cardOf(BD.at(R.board, c)));
 	if (chain.some((c) => !c)) return fail('there is no bubble there');
@@ -979,6 +1004,7 @@ export function act(a) {
 	// BUBBLES ARE NEVER NEGATIVE (owner, 2026-12-11: "only jokers can be negative"). Balatro's own rolls never give a playing
 	// card Negative (Aura, the Standard Pack, Illusion all leave it out); a mod's card might: the bubble loses that edition.
 	if (R.rev >= REV_DECKS) for (const c of G.playing_cards) if (c.edition && (c.edition.negative || c.edition.type === 'negative')) c.set_edition(null, true, true);
+	ringBell(a.t === 'pop');
 	R.acts += encode(a); R.n++;
 	const ui = G.ui_events.slice(); G.ui_events.length = 0;
 	return { ok: true, events: R.events.slice(), ui };
@@ -1060,6 +1086,7 @@ const BLIND_TEXT = {
 	bl_final_leaf: 'Every bubble is debuffed until you sell a Joker',
 	bl_final_acorn: 'Turns your Jokers face down and shuffles them',
 	bl_final_heart: 'Each hand, one random Joker does nothing',
+	bl_final_bell: 'Every chain must pass through the ringing bubble. Another rings after each chain',
 	bl_final_vessel: 'The largest score to beat of all',
 };
 /** What a card says before a run: the counts of a run it is not in ("Currently +0 Mult", "lvl.1") are left out. */
@@ -1096,7 +1123,8 @@ export function view() {
 		ante: G.GAME.round_resets.ante, antes: ANTES, slot: onDeck || '', beaten: R.beaten,
 		blind: ph === 'play' || ph === 'eval' || (ph === 'lost' && bl && bl.name) ? { name: bl.name, chips: bl.chips, boss: !!(bl.boss) } : { name: choice ? (LOC.descriptions.Blind[choice] || {}).name || choice : '', chips: 0, boss: onDeck === 'Boss' },
 		score: G.GAME.chips || 0, hands: cr.hands_left | 0, tools: cr.discards_left | 0, dollars: G.GAME.dollars | 0, chainMax: chainMax(),
-		board: R.board.map((col) => col.map((id) => (id == null ? null : faceOf(cardOf(id))))),
+		board: R.board.map((col) => col.map((id) => (id == null ? null : { ...faceOf(cardOf(id)), ...(id === R.bell && bellOn() ? { bell: true } : {}) }))),
+		bell: bellAt(),   // (Cerulean Bell: the bubble every chain must pass through)
 		deck: G.deck.cards.length, discard: G.discard.cards.length,
 		last: R.last ? { ...R.last } : null,
 		levels: Object.fromEntries(G.handlist.filter((h) => G.GAME.hands[h] && G.GAME.hands[h].visible !== false).map((h) => [h, { level: G.GAME.hands[h].level, chips: G.GAME.hands[h].chips, mult: G.GAME.hands[h].mult }])),
@@ -1144,6 +1172,12 @@ function tableView() {
 		let mine = ''; try { mine = jokerOf(c).text; } catch (e) { continue; }
 		if (mine && mine !== plain(v.desc.lines)) v.desc = { ...v.desc, lines: [mine] };
 	}
+	// (the Boss Blind's rule too: Micatro's words are about a hand of cards. A run from before the Bell's rule keeps them)
+	const boss = (t.choices || {}).Boss;
+	for (const b of [t.blind, boss]) if (b && b.desc && (b === boss || b.boss) && !(b.key === 'bl_final_bell' && R.rev < REV_BELL)) {
+		const said = plain(b.desc.lines), mine = BLIND_TEXT[b.key] || glossary(said).text;
+		if (mine && mine !== said) b.desc = { ...b.desc, lines: [mine] };
+	}
 	return t;
 }
 /** One line for a watch list. */
@@ -1154,7 +1188,7 @@ export function label() {
 /** What the chain on `path` would be, before it is played: its poker hand, or why it cannot be played. */
 export function preview(path) {
 	if (!R || phaseNow() !== 'play') return null;
-	const cs = (path || []).map(cell), err = BD.pathError(R.board, cs, chainMax(), jumps());
+	const cs = (path || []).map(cell), err = chainError(cs);
 	if (err) return { ok: false, error: err };
 	const cards = cs.map((c) => cardOf(BD.at(R.board, c)));
 	// (the poker hand it makes, by Micatro's own reading, with that hand's chips and mult at its level now)

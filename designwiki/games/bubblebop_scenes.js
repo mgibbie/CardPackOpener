@@ -185,6 +185,7 @@ export const BLIND_FIGS = {
   bl_flint: [fig(PAIR, 'Pair', 'A Pair starts from 5 Chips and 1 Mult here, not 10 and 2.')],
   bl_tooth: [fig(FLUSH.S, 'Flush', 'Five bubbles cost $5.')],
   bl_ox: [fig(PAIR, 'Pair', 'If the Pair is your most played hand, it empties your purse.')],
+  bl_final_bell: [fig('KH 5S/g KC 5D', 'Two Pair', 'The 5 of Spades is ringing, and the chain passes through it.'), { rows: ['4C TS 2H 9D 5S', 'QH/1 QS/2 6C 8D/g 3H', 'JC 5D AH 7S 2C'], bad: true, say: 'Not a chain here: it misses the ringing 8.' }],
   bl_water: [{ tools: ['magnet', 'magnet'], say: 'Magnets only: the Bombs are gone for this blind.' }],
 };
 

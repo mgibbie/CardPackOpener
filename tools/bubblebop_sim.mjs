@@ -87,9 +87,10 @@ function tableScore(cards, L) {
 /** The candidates: the best path by the hand table for each kind of hand, the 5 best kinds. */
 function candidates(v) {
 	const best = {}, W = v.w, H = v.h, at = (x, y) => (x >= 0 && x < W && y >= 0 && y < H ? v.board[x][y] : null), max = Math.min(5, v.chainMax);
+	const rings = (path) => !v.bell || path.some((p) => p[0] === v.bell[0] && p[1] === v.bell[1]);   // (Cerulean Bell)
 	const walk = (path, cards) => {
 		const t = tableScore(cards, v.handLevels), key = t.name + ':' + cards.length;
-		if (!best[key] || t.score > best[key].score) best[key] = { score: t.score, path: path.map((p) => p.slice()) };
+		if (rings(path)) if (!best[key] || t.score > best[key].score) best[key] = { score: t.score, path: path.map((p) => p.slice()) };
 		if (path.length >= max) return;
 		const [x, y] = path[path.length - 1];
 		for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { if (!dx && !dy) continue; const c = at(x + dx, y + dy); if (!c || c.down || path.some((p) => p[0] === x + dx && p[1] === y + dy)) continue; path.push([x + dx, y + dy]); cards.push(c); walk(path, cards); path.pop(); cards.pop(); }

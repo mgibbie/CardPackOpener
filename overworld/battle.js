@@ -969,6 +969,8 @@ export class Battle {
 		if (amt > 0 && a?.info && !a.info._paid) { a.info._paid = true; Bag.earn(amt); }
 		return amt;
 	}
+	/** What the win says: the prize, paid as it is said. A battle with no prize says nothing (it said "You got $0"). */
+	prizeLine() { const amt = this.awardPrize(); return amt > 0 ? `You got $${amt} for winning!` : ''; }
 	// ITEM THEFT is temporary in a TRAINER battle (Bulbapedia: Thief/Covet/
 	// Pickpocket/Magician/Knock Off/Trick — the item comes back after the battle).
 	// The pre-theft item rides on the party mon itself so a resumed battle keeps
@@ -3316,6 +3318,7 @@ export class Battle {
 	}
 	awardBattleExp(fallen) {
 		const a = this.active;
+		if (a.info?.noExp) return;   // (a game whose POKeMON do not grow: PokeChess's pieces)
 		const foe = fallen || a.foe;
 		const gain = expGain(foe, this.data);
 		this.markExpParticipants();
@@ -3382,7 +3385,7 @@ export class Battle {
 				this.pushMsg('', () => { this.applyHazards(a2.foe, 'foe'); this.switchInAbility(a2.foe, 'foe'); });
 			} else if (a2.isTrainer) {
 				this.pushMsg(a2.info.defeatText);
-				this.pushMsg(`You got $${this.awardPrize()} for winning!`, () => this.finish('victory'));
+				this.pushMsg(this.prizeLine(), () => this.finish('victory'));
 			} else {
 				this.finish('victory');
 			}
@@ -3736,6 +3739,7 @@ export class Battle {
 						}
 					} else { a.phase = 'moves'; a.moveIdx = 0; a.swapFrom = null; }
 				}
+				else if (a.menuIdx === 1 && a.info?.noBag) this.startQueue(() => this.pushMsg("There's no BAG in this battle!"));
 				else if (a.menuIdx === 1) { if (!a.double || a.actionFor === 0) { a.phase = 'bag'; a.bagIdx = 0; } }
 				else if (a.menuIdx === 2) {
 					// switchTo only swaps the lead slot, so like bag it is the lead's action
@@ -4675,7 +4679,7 @@ export class Battle {
 				if (!more) {
 					if (a.isTrainer) {
 						this.pushMsg(a.info.defeatText);
-						this.pushMsg(`You got $${this.awardPrize()} for winning!`, () => this.finish('victory'));
+						this.pushMsg(this.prizeLine(), () => this.finish('victory'));
 					} else this.finish('victory');
 				}
 			} else if (!this.livingMine().length || (a.partner && !a.party.some(m => m.curHP > 0))) {
@@ -5495,7 +5499,7 @@ export class Battle {
 			UI.monPanel(ctx, a.meAlly, portrait ? W - 14 * u - 300 * u : W - 14 * u - 300 * u - 246 * u, myY, portrait ? 300 * u : 230 * u, u,
 				a.partner ? { shownHP: a.meAllyShownHP ?? a.meAlly.curHP, boosts: a.meAllyBoosts, showNumbers: true, ownerTag: `${a.partner.name}'S` } :
 				{ shownHP: a.meAllyShownHP ?? a.meAlly.curHP, boosts: a.meAllyBoosts, showNumbers: true,
-					showXP: true, expFrac: this.expFracFor(a.meAlly, a.meAllyShownExp ?? (a.meAlly.exp ?? expForLevel(a.meAlly.level))) });
+					showXP: !a.info?.noExp, expFrac: this.expFracFor(a.meAlly, a.meAllyShownExp ?? (a.meAlly.exp ?? expForLevel(a.meAlly.level))) });
 		}
 		UI.monPanel(ctx, a.foe, 14 * u, 14 * u, 272 * u, u,
 			{ shownHP: a.foeShownHP, boosts: a.foeBoosts, abilityName: this.abilityName(a.foe.ability),
@@ -5503,7 +5507,7 @@ export class Battle {
 		if (a.isTrainer) UI.teamDots(ctx, a.foes, a.foe, 30 * u, 106 * u, u);
 		const meY = barY - 118 * u;
 		UI.monPanel(ctx, a.me, W - 14 * u - 300 * u, meY, 300 * u, u,
-			{ shownHP: a.meShownHP, boosts: a.meBoosts, showXP: true, showNumbers: true,
+			{ shownHP: a.meShownHP, boosts: a.meBoosts, showXP: !a.info?.noExp, showNumbers: true,
 				expFrac: this.expFracFor(a.me, a.meShownExp ?? (a.me.exp ?? expForLevel(a.me.level))), abilityName: this.abilityName(a.me.ability),
 				itemName: a.me.heldItem ? this.itemName(a.me) : null,
 				// low-HP red-bar pulse (pairs with the beep in update)
@@ -5529,7 +5533,7 @@ export class Battle {
 				const bw = 120 * ub, bh = 44 * ub;
 				const x = W - 24 * ub - (2 - i % 2) * (bw + 8 * ub) + 8 * ub;
 				const y = barY + 10 * ub + Math.floor(i / 2) * (bh + 8 * ub);
-				btn({ x, y, w: bw, h: bh, label: lab, big: true, center: true, color: MENU_COLORS[i], kbSel: a.menuIdx === i }, 'menu:' + i);
+				btn({ x, y, w: bw, h: bh, label: lab, big: true, center: true, color: MENU_COLORS[i], disabled: i === 1 && !!a.info?.noBag, kbSel: a.menuIdx === i }, 'menu:' + i);
 			});
 		} else if (a.phase === 'moves') {
 			const backW = 86 * ub;
@@ -5639,7 +5643,7 @@ export class Battle {
 			const bw = (fullW - 10 * u) / 2, bh = 82 * u;
 			(a.safari ? ['BALL', 'BAIT', 'ROCK', 'RUN'] : ['FIGHT', 'BAG', 'PKMN', 'RUN']).forEach((lab, i) => {
 				btn({ x: pad + (i % 2) * (bw + 10 * u), y: barY + 74 * u + Math.floor(i / 2) * (bh + 10 * u),
-					w: bw, h: bh, label: lab, big: true, center: true, color: MENU_COLORS[i], kbSel: a.menuIdx === i }, 'menu:' + i);
+					w: bw, h: bh, label: lab, big: true, center: true, color: MENU_COLORS[i], disabled: i === 1 && !!a.info?.noBag, kbSel: a.menuIdx === i }, 'menu:' + i);
 			});
 		} else if (a.phase === 'moves') {
 			const bw = (fullW - gap) / 2, bh = 72 * u;

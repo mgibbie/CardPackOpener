@@ -415,6 +415,10 @@ jokers. I need to be able to re order them & sell them. I need a whole shop scen
   board would always be Sunny); **Magmar**: the round's first Bomb destroys its centre bubble and Magmar gains its Mult;
   **Seviper**: a chain of exactly 3 or a Bomb in a corner gives +1 chain length; **Shedinja**: only the bubbles beside the chain,
   side by side, are held for it. Cards drawn stay as ruled (only bubbles that drop in). Test: `bubblebop_joker_audit_test`.
+- **Cerulean Bell** (owner, 2026-12-25: "Chain must include it"): one random bubble rings (a bell on it, a blue ring round it)
+  and every chain must pass through it, anywhere along the path; a chain that misses it cannot be popped and costs nothing.
+  After each chain another bubble rings. Bombs and Magnets work anywhere: a Magnet moves the ringing bubble, a Bomb that
+  clears it makes another ring. Rules revision 19 (before, the blind had no rule on the board). Test: `bubblebop_bell_test`.
 - A path drawn is joined bubble to bubble by a line under the bubbles (white edged in blue; it shows in the gaps, longest
   on a diagonal).
 - The inventory's own shop offers (an item for the next blind, one to keep) sit beside the shop panel, above the deck's

@@ -16,25 +16,26 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 /**
  * A bubble in words: "5S", "TH" (a ten), "KD:steel", "9C:glass,foil,red" (enhancement, edition, seal), "*" (a Stone bubble),
  * "??" (face down), ".." (an empty place); then "/" and its marks: 1-9 its step in the chain, d debuffed, b in the Bomb's
- * blast, m the Magnet has it, p picked for a card, s in the chain but not scoring, r in the ring.
+ * blast, m the Magnet has it, p picked for a card, s in the chain but not scoring, r in the ring, g ringing (Cerulean Bell).
  */
 export function parse(t) {
   const [what, marks = ''] = String(t).split('/'), [card, looks = ''] = what.split(':'), on = looks.split(',').filter(Boolean);
   const step = marks.match(/\d/);
   return { card, rank: /^[2-9TJQKA][SHCD]$/.test(card) ? card[0] : '', suit: card[1] || '', empty: card === '..', down: card === '??', stone: card === '*',
     enh: card === '*' ? 'stone' : on.find((x) => ENH[x]) || '', ed: on.find((x) => ED[x]) || '', seal: on.find((x) => ['red', 'blue', 'gold!', 'purple'].includes(x)) || '',
-    step: step ? +step[0] : 0, d: marks.includes('d'), b: marks.includes('b'), m: marks.includes('m'), p: marks.includes('p'), s: marks.includes('s'), r: marks.includes('r') };
+    step: step ? +step[0] : 0, d: marks.includes('d'), b: marks.includes('b'), m: marks.includes('m'), p: marks.includes('p'), s: marks.includes('s'), r: marks.includes('r'), g: marks.includes('g') };
 }
 /** What a bubble is called: "King of Spades". */
 export const bubbleName = (c) => (c.empty ? 'an empty place' : c.down ? 'a face-down bubble' : c.stone ? 'a Stone bubble' : `${RANK_NAME[c.rank] || c.rank} of ${SUIT_NAME[c.suit]}`);
 
 /** The game's bubble (table.js orb). */
 export function orb(c) {
-  if (c.down) return el('div', 'bb-orb is-down', '<i class="bb-film"></i><span class="bb-r">?</span>');
+  const bell = c.g ? '<i class="bb-bell"></i>' : '';
+  if (c.down) return el('div', 'bb-orb is-down', '<i class="bb-film"></i><span class="bb-r">?</span>' + bell);
   const seal = c.seal.replace('!', '');
   return el('div', `bb-orb s-${(c.suit || 'x').toLowerCase()}${c.enh ? ' e-' + c.enh : ''}${c.ed ? ' ed-' + c.ed : ''}`, '<i class="bb-film"></i>'
     + (c.stone ? '' : `<span class="bb-r">${c.rank === 'T' ? '10' : c.rank}</span><span class="bb-s">${SUIT[c.suit]}</span>`)
-    + (c.enh ? `<i class="bb-tag">${ENH[c.enh]}</i>` : '') + (c.ed ? `<i class="bb-tag bb-edtag ed-${c.ed}">${ED[c.ed]}</i>` : '')
+    + bell + (c.enh ? `<i class="bb-tag">${ENH[c.enh]}</i>` : '') + (c.ed ? `<i class="bb-tag bb-edtag ed-${c.ed}">${ED[c.ed]}</i>` : '')
     + (seal ? `<i class="bb-seal seal-${seal}"></i>` : '') + (c.ed === 'polychrome' ? '<i class="bb-poly"></i>' : '') + (c.ed ? '<i class="bb-spk"></i>' : ''));
 }
 
@@ -56,7 +57,7 @@ export function board(rows, o = {}) {
   }
   let i = 0;
   G.forEach((r, y) => r.forEach((c, x) => {
-    const cell = el('div', 'bb-cell ' + (c.empty ? 'is-empty' : 'b-bubble') + (c.step ? ' is-path' : '') + (c.step && c.step === path.length ? ' is-end' : '') + (c.d ? ' is-debuff' : '') + (c.b ? ' is-blast' : '') + (c.m ? ' is-magnet' : '') + (c.p ? ' is-pick' : '') + (c.s ? ' is-spare' : '') + (!c.empty && (c.r || ring(x, y)) ? ' gw-ring' : ''));
+    const cell = el('div', 'bb-cell ' + (c.empty ? 'is-empty' : 'b-bubble') + (c.step ? ' is-path' : '') + (c.step && c.step === path.length ? ' is-end' : '') + (c.d ? ' is-debuff' : '') + (c.b ? ' is-blast' : '') + (c.m ? ' is-magnet' : '') + (c.p ? ' is-pick' : '') + (c.s ? ' is-spare' : '') + (c.g ? ' is-bell' : '') + (!c.empty && (c.r || ring(x, y)) ? ' gw-ring' : ''));
     if (c.step) cell.dataset.n = c.step;
     if (!c.empty) { const o2 = orb(c); o2.style.setProperty('--ph', -((i * 7) % 36) / 10 + 's'); cell.append(o2); }
     i++; b.append(cell);
