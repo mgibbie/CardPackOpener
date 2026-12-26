@@ -77,7 +77,7 @@ export const LANES = [
 	// Scoundrel (/scoundrel/, the web-native dungeon solitaire on Micatro's UI): the rules engine + the page in a browser
 	{ name: 'scoundrel', paths: /^scoundrel\//, suites: /^scoundrel_|^designwiki_scoundrel/, smoke: ['scoundrel_engine_test.mjs', 'scoundrel_ui_test.mjs'] },
 	// Pair of Pears (/pairofpears/, the memory card game on Micatro's UI): the rules engine + save, and the page in a browser
-	{ name: 'pairofpears', paths: /^pairofpears\//, suites: /^pairofpears_/, smoke: ['pairofpears_engine_test.mjs', 'pairofpears_ui_test.mjs'] },
+	{ name: 'pairofpears', paths: /^pairofpears\//, suites: /^pairofpears_|^designwiki_pairofpears/, smoke: ['pairofpears_engine_test.mjs', 'pairofpears_ui_test.mjs'] },
 	// Rainbow Pets (/rainbowpets/, Daniel Espinoza's color-mixing card game; online through server/rpets_pvp.mjs)
 	{ name: 'rainbowpets', paths: /^rainbowpets\/|^server\/rpets_pvp\.mjs$|^server\/rpcol\.mjs$|^server\/starpay\.mjs$/, suites: /^rainbowpets_/, smoke: ['rainbowpets_rules_test.mjs', 'rainbowpets_ui_test.mjs'] },
 	// Shadow Circuit (/shadowcircuit/, a solo run game: owner, 2026-12-09)
