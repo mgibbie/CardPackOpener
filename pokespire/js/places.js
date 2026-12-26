@@ -77,11 +77,11 @@ function center(w, h, r, opt) {
 		add(bx, by, 48, 5, '#8a5a34'); add(bx, by + 5, 48, 19, '#f8f4ec'); add(bx + 4, by + 7, 14, 6, '#ffffff'); add(bx + 4, by + 12, 14, 1, '#d8d0c4');
 		add(bx + 20, by + 5, 28, 19, c1); add(bx + 20, by + 5, 28, 3, c2); add(bx + 20, by + 20, 28, 4, c2); add(bx, by + 22, 4, 5, '#6a4426'); add(bx + 44, by + 22, 4, 5, '#6a4426');
 	});
-	const px = R(w * 0.9), py = fl + 4;
+	const px = R(w * 0.9), py = tall ? fl + 4 : fl - 6;   // (a wide screen's choices stand at the right of the floor: the plant keeps to the wall, and the rug ends before them)
 	add(px - 7, py + 12, 16, 3, 'rgba(60, 30, 10, .25)'); add(px - 5, py, 11, 12, '#b8643a'); add(px - 6, py, 13, 3, '#d07a48');
 	[[-9, -14, 8, 14, '#3f9a48'], [-2, -22, 6, 22, '#57b85a'], [3, -15, 8, 15, '#2f7a3a'], [-5, -9, 12, 9, '#57b85a']].forEach(([x, y, ww2, hh, c]) => add(px + x, py + y, ww2, hh, c));
 	// a rug before the counter
-	const rw = tall ? 0 : Math.min(110, R(w * 0.3));
+	const rw = tall ? 0 : Math.min(80, R(w * 0.22));
 	add(cx - R(rw / 2), cb + 8, rw, 16, '#c84a3c'); add(cx - R(rw / 2) + 2, cb + 10, rw - 4, 12, '#e06a50'); add(cx - R(rw / 2) + 5, cb + 13, rw - 10, 6, '#c84a3c');
 	return { rects: out, life, opaque: true, floor: fl };
 }

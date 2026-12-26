@@ -610,6 +610,7 @@ function paint(v) {
 	document.body.dataset.region = v && v.region ? (v.campaign || 'random') : 'menu';
 }
 /** A badge's picture: the game's own art for the regions that have it, else one drawn in its type's colour. */
+const badgesWord = (n) => `${n | 0} ${(n | 0) === 1 ? 'badge' : 'badges'}`;
 function badgeHTML(v, i, type) {
 	const art = v.campaign ? badgeArt(v.campaign, i) : null;
 	return art ? `<img class="ps-badge-art" src="${art}" alt="">` : badgeSVG(TYPE_COL[type] || '#c8a84a', isCrystal(v.campaign));
@@ -679,7 +680,7 @@ function hud(v, L) {
 	const team = h('div', 'ps-team');
 	for (const m of v.team || []) {
 		const t = h('div', 'ps-tm' + (m.hp <= 0 ? ' fainted' : ''));
-		t.innerHTML = `${img(m.species, false, 'ps-tspr')}<div class="ps-tinfo"><div>${esc(m.name)} <span class="muted">Lv ${m.level}</span></div>${hpBar(m.hp, m.maxHp)}${xpBar(m)}<div class="ps-titem">${m.item ? itemIcon(m.item) + ' ' + esc(itemName(m.item)) : '<span class="muted">no item</span>'}</div></div>`;
+		t.innerHTML = `${img(m.species, false, 'ps-tspr')}<div class="ps-tinfo"><div class="ps-tname"><span>${esc(m.name)}</span> <span class="muted">Lv ${m.level}</span></div>${hpBar(m.hp, m.maxHp)}${xpBar(m)}<div class="ps-titem">${m.item ? itemIcon(m.item) + ' ' + esc(itemName(m.item)) : '<span class="muted">no item</span>'}</div></div>`;
 		t.title = `${m.name}: ${m.deck.length} cards`;
 		team.appendChild(t);
 	}
@@ -834,7 +835,7 @@ function menuScreen() {
 function replaysModal() {
 	modal('Your last runs', (box) => {
 		for (const r of SV.replays()) {
-			const row = h('div', 'ps-mrow', `${esc(r.region || 'a region')} · ${r.badges} badges${r.won ? ' · <b class="ps-good">Champion</b>' : ''} `);
+			const row = h('div', 'ps-mrow', `${esc(r.region || 'a region')} · ${badgesWord(r.badges)}${r.won ? ' · <b class="ps-good">Champion</b>' : ''} `);
 			row.appendChild(btn('Watch', 'green b-rp-watch', () => { location.href = '/pokespire/?replay=' + SV.replayParam(r.seed, r.campaign, r.acts); }));
 			box.appendChild(row);
 		}
@@ -1184,6 +1185,15 @@ function footOf(im) {
 		for (let y = hh - 1; y >= 0; y--) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 24) return (hh - 1 - y) / Math.max(w, hh);
 		return 0;
 	} catch (e) { return 0; }
+}
+/** (polish 10) The same for a Pokemon standing in a place: at the Center or on an event, its feet on its own shadow. */
+function stand(box) {
+	for (const im of box.querySelectorAll('img')) {
+		const src = im.getAttribute('src'), one = im.closest('[data-species]'); if (!src) continue;
+		const set = () => { const k = FOOT.get(src) || 0, air = one && hovers(one.dataset.species) ? Math.max(HOVER_LEAST, Math.min(k, HOVER)) : 0; im.style.bottom = Math.round(8 - (k - air) * im.offsetHeight) + 'px'; };
+		const read = () => { if (!FOOT.has(src)) FOOT.set(src, footOf(im)); set(); };
+		if (FOOT.has(src) || (im.complete && im.naturalWidth)) queueMicrotask(read); else im.addEventListener('load', read, { once: true });
+	}
 }
 let footRedraw = 0;
 function ground(arena) {
@@ -1649,14 +1659,14 @@ function combatScreen(main, v, L) {
 		// (polish 3, stage 4: with the hand tabs up on a wide screen, the fan stands a little right and a little narrower, so the
 		//  large energy fits between the tabs and it)
 		const tabbed = !portrait && mine.filter((x) => !x.fainted && !x.gone).length > 1 && MODE === 'normal' && !step;
-		const n = u.hand.length, cw = portrait ? 150 : 190, room = portrait ? 664 : tabbed ? 840 : 900;
+		const n = u.hand.length, cw = portrait ? 150 : 190, room = portrait ? 664 : tabbed ? 790 : 900;
 		if (tabbed) hand.classList.add('tabbed');
 		hand.classList.add('fan'); hand.dataset.n = n;
 		hand.style.setProperty('--hcw', cw + 'px');
 		// (the whole fan opens to about 7 degrees each way and drops 20px at its ends, however many cards it holds)
 		hand.style.setProperty('--rot', (n > 1 ? Math.min(3.5, 14 / (n - 1)) : 0).toFixed(2) + 'deg');
 		hand.style.setProperty('--drop', (n > 1 ? Math.min(5, 80 / ((n - 1) * (n - 1))) : 0).toFixed(2) + 'px');
-		hand.style.setProperty('--ov', n > 1 ? Math.max(0.3, Math.min(0.78, 1 - (room - cw) / ((n - 1) * cw))).toFixed(3) : '0');
+		hand.style.setProperty('--ov', n > 1 ? Math.max(0.1, Math.min(0.78, 1 - (room - cw) / ((n - 1) * cw))).toFixed(3) : '0');
 		u.hand.forEach((c, hi) => {
 			const plays = (L || []).filter((a) => a.t === 'fight' && a.a.t === 'play' && a.a.u === u.uid && a.a.h === c.h);
 			const one = cardBtn(c.id, (e) => {
@@ -1679,13 +1689,16 @@ function combatScreen(main, v, L) {
 		const tabs = h('div', 'ps-handtabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Whose hand');
 		for (const x of alive) {
 			const n = canPlay(x.uid), on = x.uid === UI.sel;
-			const t = btn(`${img(x.species, false, 'ps-tabspr')}<span class="ps-tabname">${esc(x.name)}</span><span class="ps-tabinfo">${uiIcon('orb')}${x.energy} · ${n ? n + (n === 1 ? ' card' : ' cards') : 'nothing to play'}</span>`, 'grey ps-handtab b-tab-' + x.uid + (on ? ' on' : '') + (n ? ' ready' : ' spent'), () => { UI.sel = x.uid; render(V, legalNow()); }, { title: `${x.name}: ${x.hand ? x.hand.length : 0} in hand` });
+			const t = btn(`${img(x.species, false, 'ps-tabspr')}<span class="ps-tabname">${esc(x.name)}</span><span class="ps-tabinfo"><i class="ps-orb${x.energy ? ' on' : ''}"></i>${x.energy} · ${n ? n + (n === 1 ? ' card' : ' cards') : 'nothing to play'}</span>`, 'grey ps-handtab b-tab-' + x.uid + (on ? ' on' : '') + (n ? ' ready' : ' spent'), () => { UI.sel = x.uid; render(V, legalNow()); }, { title: `${x.name}: ${x.hand ? x.hand.length : 0} in hand` });
 			t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', on ? 'true' : 'false');
 			tabs.appendChild(t);
 		}
 		main.appendChild(tabs);
 	}
+	// (polish 10: on a phone the tabs have a row of their own between the fan and the buttons; they lay over the large energy)
+	if (alive.length > 1 && MODE === 'normal' && portrait) hand.classList.add('tabrow');
 	main.appendChild(hand);
+	if (hand.classList.contains('fan')) queueMicrotask(() => fitFan(hand));
 	const bar = h('div', 'ps-cbar');
 	{
 		// (G7: the piles of the Pokémon whose hand is shown, as stacks; what changed since the last frame is played on them)
@@ -1718,6 +1731,21 @@ function combatScreen(main, v, L) {
 }
 const FOEPLAYS = [];   // (the cards enemies were SHOWN playing; the tests read it)
 const EMAX = new Map(), EWAS = new Map();   // (polish 3, stage 4: the most energy each Pokemon had this round; what it had last frame)
+/** POLISH 10: a card's words were cut off by the card lying over it ("Apply 1 Vulnerabl"). The words of a covered card keep to the
+ *  part of it that shows, a little smaller where they need to be; lifted, the card has its whole width again (pixelui.css .cut).
+ *  Where less than half of a card shows (a hand of eight or more) its words could not be read either way, and are left alone. */
+const FAN_TEXT = [0.86, 0.74, 0.66, 0.6];
+function fitFan(hand) {
+	const ov = Number(hand.style.getPropertyValue('--ov')) || 0; if (!hand.isConnected || ov > 0.5) return;
+	const cards = [...hand.querySelectorAll('.ps-cardbtn')];
+	cards.forEach((c, i) => {
+		const t = c.querySelector('.pc-text'); if (!t || i === cards.length - 1) return;
+		c.classList.add('cut');
+		const from = t.classList.contains('wordier') ? 3 : t.classList.contains('wordy') ? 1 : 0;
+		for (let k = from; k < FAN_TEXT.length; k++) { c.style.setProperty('--tf', FAN_TEXT[k] + 'em'); if (t.scrollHeight <= t.clientHeight + 1 && t.scrollWidth <= t.clientWidth + 1) return; }
+		c.classList.remove('cut');
+	});
+}
 /** POLISH 3, STAGE 4: on a wide screen the large energy stands at the left end of the fan, clear of the hand tabs (it overlaps the
  * fan's first card's edge only where there is no room); on a phone it keeps its place in the bar under the fan. */
 function placeEnergy(eb) {
@@ -1816,14 +1844,14 @@ function rewardScreen(main, v, L) {
 	(rw.levels || []).forEach((o, i) => {
 		if (o.took) return;
 		const m = v.team[o.m] || { name: '' };
-		const b = btn(`${img(m.species, false, 'ps-ispr')} ${esc(m.name)} reached <b>Lv ${o.level}</b>: learn a move`, 'blue b-levelup', () => modal(m.name + ' reached level ' + o.level + ': learn a move?', (box) => {
+		const b = btn(`${img(m.species, false, 'ps-ispr')}<span>${esc(m.name)} reached <b>Lv ${o.level}</b>: learn a move</span>`, 'blue b-levelup', () => modal(m.name + ' reached level ' + o.level + ': learn a move?', (box) => {
 			const row = h('div', 'ps-offer ps-leveloffer');
 			o.cards.forEach((id, k) => row.appendChild(cardBtn(id, () => { closeModal(); act({ t: 'learn', i, k }); }, { disabled: !has(L, { t: 'learn', i, k }), foot: 'for ' + esc(m.name), cls: 'b-learn' })));
 			box.appendChild(row);
 		}, { cls: 'ps-levelpick' }), { disabled: !o.cards.some((_, k) => has(L, { t: 'learn', i, k })) });
 		b.dataset.i = String(i); acts.appendChild(b);
 	});
-	if (!rw.took) (rw.catch || []).forEach((w, i) => acts.appendChild(btn(`${img(w.species, false, 'ps-ispr')} Catch ${esc(SPECIES[w.species] ? SPECIES[w.species].n : w.species)} <span class="muted">Lv ${w.level}</span>`, 'green b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) })));
+	if (!rw.took) (rw.catch || []).forEach((w, i) => acts.appendChild(btn(`${img(w.species, false, 'ps-ispr')} <span>Catch ${esc(SPECIES[w.species] ? SPECIES[w.species].n : w.species)} <b>Lv ${w.level}</b></span>`, 'green b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) })));
 	if (rw.item && !rw.tookItem) acts.appendChild(btn(`<span>${itemIcon(rw.item)} Take the ${esc(itemName(rw.item))}</span><span class="ps-does">${esc(itemText(rw.item))}</span>`, 'orange b-takeitem ps-withtext', () => act({ t: 'takeItem' }), { title: itemText(rw.item), disabled: !has(L, { t: 'takeItem' }) }));
 	// (S6: after a Gym, one of three boss key items)
 	if (rw.boss && rw.boss.length && !rw.tookBoss) { rightCol.appendChild(h('div', 'ps-sub', 'Take one of these key items:')); const row = h('div', 'ps-acts col ps-bosskeys'); rw.boss.forEach((id, i) => row.appendChild(btn(`${itemIcon(id, 'key')} ${esc(itemName(id))}: <span class="ps-does">${esc(itemText(id))}</span>`, 'purple wide b-takeboss', () => act({ t: 'takeBoss', i }), { title: itemText(id), disabled: !has(L, { t: 'takeBoss', i }) }))); rightCol.appendChild(row); }
@@ -1849,6 +1877,10 @@ function pickCard(title, L, kind, done, shown = (id) => id, cls = 'b-forget') { 
 	if (ms.length === 1) deckOf(ms[0]); else choose(title, ms.map((m) => ({ label: `${img(V.team[m].species, false, 'ps-ispr')}<span>${esc(V.team[m].name)}</span><span class="ps-pickn">${(V.team[m].deck || []).length} cards</span>`, fn: () => deckOf(m), cls: 'blue ps-pickmon' })));
 }
 function restScreen(main, v, L) {
+	// (polish 10: the room was empty. Your Pokemon stand on its floor, before the counter; one that has fainted is grey)
+	const inn = h('div', 'ps-restteam' + (STILL() ? ' still' : '')); inn.setAttribute('aria-hidden', 'true');
+	for (const m of v.team || []) { const one = h('div', 'ps-restmon' + (m.hp <= 0 ? ' fainted' : ''), `<div class="ps-shadow"></div>${img(m.species, false, 'ps-restspr')}`); one.dataset.species = m.species; inn.appendChild(one); }
+	main.appendChild(inn); stand(inn);
 	main.appendChild(h('div', 'ps-head', nodeIcon('rest') + ' Pokémon Center'));
 	const acts = h('div', 'ps-acts col');
 	const chi = (kind, inner) => `<i class="ps-chicon k-${kind}" data-kind="${kind}" aria-hidden="true">${inner}</i>`;   // (polish 3, stage 2: each choice its icon)
@@ -1875,7 +1907,7 @@ function shopScreen(main, v, L) {
 		//  the price. In the same strip, so the shelf is no taller and the buttons stay above the log.)
 		if (x.kind === 'card') {
 			const m = v.team[x.m] || {};
-			row.appendChild(cardBtn(x.id, () => act({ t: 'buy', i }), { disabled: !can, cls: 'b-buy' + (x.sold ? ' sold' : ''), foot: `<span class="ps-for" data-for="${esc(m.name || '')}">${m.species ? img(m.species, false, 'ps-ispr') : ''}<span>For <b>${esc(m.name || '')}</b></span></span><span class="ps-ctag">${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</span>` }));
+			row.appendChild(cardBtn(x.id, () => act({ t: 'buy', i }), { disabled: !can, cls: 'b-buy' + (x.sold ? ' sold' : ''), foot: `<span class="ps-for${(m.name || '').length > 8 ? ' long' : ''}" data-for="${esc(m.name || '')}" title="For ${esc(m.name || '')}">${m.species ? img(m.species, false, 'ps-ispr') : ''}<span class="ps-forname"><i>For </i><b>${esc(m.name || '')}</b></span></span><span class="ps-ctag">${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</span>` }));
 		}
 		// (P6: an item or a key item for sale is a pixel plate: its own icon large, its name, what it does, and a price tag)
 		else goods.appendChild(btn(`<div class="ps-gicon">${itemIcon(x.id, x.kind === 'key' ? 'key' : 'bag')}</div><div class="ps-iname">${esc(itemName(x.id))}</div><div class="ps-gkind">${x.kind === 'key' ? 'Key item' : 'Held item'}</div><div class="ps-itext">${esc(itemText(x.id))}</div><div class="ps-gtag">${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</div>`, 'ps-itembtn k-' + (x.kind === 'key' ? 'key purple' : 'held orange') + ' b-buy' + (x.sold ? ' sold' : ''), () => act({ t: 'buy', i }), { disabled: !can }));
@@ -1964,7 +1996,7 @@ function eventScreen(main, v, L) {
 	const P = v.pending || {};
 	// (POLISH 3, STAGE 5: an event was mostly empty sky: your lead Pokemon stands on the road, facing what it has come upon)
 	const lead = (v.team || []).find((m) => m.hp > 0) || (v.team || [])[0];
-	if (lead) { const st = h('div', 'ps-evmon' + (STILL() ? ' still' : ''), `<div class="ps-shadow"></div>${img(lead.species, true, 'ps-evspr')}`); st.dataset.species = lead.species; st.setAttribute('aria-hidden', 'true'); main.appendChild(st); }
+	if (lead) { const st = h('div', 'ps-evmon' + (STILL() ? ' still' : ''), `<div class="ps-shadow"></div>${img(lead.species, true, 'ps-evspr')}`); st.dataset.species = lead.species; st.setAttribute('aria-hidden', 'true'); main.appendChild(st); stand(st); }
 	main.appendChild(h('div', 'ps-head', nodeIcon('event') + ' ' + esc(P.text || '')));
 	const acts = h('div', 'ps-acts col');
 	(P.options || []).forEach((o, i) => { const b = btn(choiceIcon(o) + '<span>' + esc(o.label) + '</span>', (o.do === 'leave' ? 'grey' : 'blue') + ' wide b-choose', () => act({ t: 'choose', i }), { disabled: !has(L, { t: 'choose', i }) }); b.dataset.i = String(i); b.dataset.do = o.do || ''; acts.appendChild(b); });   // (polish 2, stage 6: what it gives is drawn beside its words)
@@ -2035,7 +2067,7 @@ function overScreen(main, v) {
 	const gyms = (v.region && v.region.gyms) || [], got = Math.min(v.badges || 0, gyms.length);
 	if (gyms.length) main.appendChild(h('div', 'ps-badgerow', gyms.map((g, i) => `<span class="ps-bslot${i < got ? ' got' : ' unearned'}" title="${esc((v.region.towns[i] || '') + ' Gym' + (i < got ? '' : ': not won'))}">${badgeHTML(v, i, g.type)}</span>`).join('')));
 	const far = v.act + 1 >= (v.acts || 4) ? 'Reached the Pokémon League' : `Reached map ${v.act + 1} of ${(v.acts || 4) - 1}, the road to ${esc((v.region.towns || [])[v.act] || '')}`;
-	main.appendChild(h('div', 'ps-sub ps-far', won ? `${v.badges} badges · ${(v.team || []).map((m) => esc(m.name) + ' Lv ' + m.level).join(', ')}` : `${far} · ${v.badges} badges`));
+	main.appendChild(h('div', 'ps-sub ps-far', won ? `${badgesWord(v.badges)} · ${(v.team || []).map((m) => esc(m.name) + ' Lv ' + m.level).join(', ')}` : `${far} · ${badgesWord(v.badges)}`));
 	if (rec && rec.acts) howItWent(main, v, rec);   // (polish 2, stage 7: how the run went)
 	const p = h('div', 'ps-pay'); main.appendChild(p);
 	main.appendChild(h('div', 'ps-sub', `★ <span class="ps-wallet">${Stars.stars()}</span> in your star wallet`));
