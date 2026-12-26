@@ -1038,3 +1038,45 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage[data-phase="reward"] .ps-chest.still svg rect, #stage[data-phase="reward"] .ps-chest.still .ps-chestspark { animation: none; }
 @media (prefers-reduced-motion: reduce) { #stage[data-phase="reward"] .ps-chest svg rect, #stage[data-phase="reward"] .ps-chestspark { animation: none; } }
 #stage.portrait[data-phase="reward"] .ps-chest { width: 224px; height: 182px; margin-left: -112px; bottom: 34%; }
+
+/* ================================================================ POLISH 10: WHAT WAS CUT, HIDDEN OR CROOKED
+   (new pictures of every screen, 2026-12-26) */
+/* the fan: a covered card's words keep to the part of it that shows (main.js fitFan); lifted, it has its whole width again */
+#stage .ps-hand.fan .ps-cardbtn.cut:not(:hover):not(:focus-visible):not(.picked) .pc-text, #stage .ps-hand.fan .ps-cardbtn.cut:disabled .pc-text { padding-right: calc(var(--hcw) * var(--ov) + 2px); font-size: var(--tf); }
+/* a phone with two or three Pokemon: the hand tabs have a row of their own, between the fan and the buttons. They lay over the
+   large energy, and were too small to read. */
+#stage.portrait[data-phase="combat"] .ps-hand.fan.tabrow { bottom: 186px; }
+#stage.portrait[data-phase="combat"] .ps-handtabs { left: 18px; right: 18px; bottom: 112px; padding: 6px; margin: -6px; gap: 12px; }
+#stage.portrait .ps-handtab { grid-template-columns: 44px minmax(0, 1fr); padding: 4px 8px 4px 4px; font-size: 20px; }
+#stage.portrait .ps-tabspr { width: 44px; height: 44px; }
+#stage.portrait .ps-tabinfo { font-size: 16px; }
+/* the top bar: a name keeps its level beside it (it fell to a second line and pushed the bar over the scene's heading) */
+#stage .ps-tname { display: flex; gap: 8px; white-space: nowrap; }
+#stage .ps-tname > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#stage .ps-tname > .muted { flex: none; }
+#stage.portrait .ps-tname { gap: 5px; font-size: 18px; }
+/* key items and badges: every one the same size, a little apart */
+#stage .ps-pursetop .ps-relics { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+#stage.portrait .ps-pursetop .ps-relics, #stage .ps-pursetop .ps-relics.open { flex-wrap: wrap; }
+#stage .ps-pursetop .ps-relic { flex: none; align-items: center; justify-content: center; width: 28px; height: 30px; padding: 0 0 4px; box-sizing: border-box; }
+#stage .ps-pursetop .ps-relic .ps-nicon, #stage .ps-pursetop .ps-relic .ps-badge-art, #stage .ps-pursetop .ps-relic svg { width: 26px; height: 26px; margin: 0; background-size: contain; object-fit: contain; }
+/* every choice with an icon: the icon level with its words, and clear of them (the Pokemon Center's touched) */
+#stage .ps-acts.col .btn:has(> .ps-chicon) { display: flex; align-items: center; justify-content: center; gap: 10px; }
+#stage .btn.b-catch b { color: #fff6c8; font-weight: normal; }
+/* the Pokemon Center: your Pokemon on its floor */
+#stage[data-phase="rest"] .ps-restteam { position: absolute; left: 70px; bottom: 20px; width: 760px; z-index: 1; display: flex; justify-content: center; gap: 40px; pointer-events: none; }
+#stage[data-phase="rest"] .ps-restmon { position: relative; width: 192px; height: 192px; flex: none; }
+#stage[data-phase="rest"] .ps-restspr { position: absolute; left: 0; bottom: 6px; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; image-rendering: pixelated; animation: p3-breathe 1.6s steps(2, jump-none) infinite; }
+#stage[data-phase="rest"] .ps-restmon:nth-child(2) .ps-restspr { animation-delay: -.5s; } #stage[data-phase="rest"] .ps-restmon:nth-child(3) .ps-restspr { animation-delay: -1s; }
+#stage[data-phase="rest"] .ps-restmon .ps-shadow { position: absolute; left: 20%; bottom: 0; width: 60%; height: 18px; background: rgba(60, 30, 10, .28); clip-path: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0 50%); }
+#stage[data-phase="rest"] .ps-restmon.fainted .ps-restspr { filter: grayscale(1) brightness(.75); }
+#stage[data-phase="rest"] .ps-restmon.fainted .ps-restspr, #stage[data-phase="rest"] .ps-restteam.still .ps-restspr { animation: none; }
+@media (prefers-reduced-motion: reduce) { #stage[data-phase="rest"] .ps-restspr { animation: none; } }
+#stage.portrait[data-phase="rest"] .ps-restteam { left: 0; width: 100%; bottom: 25.5%; gap: 8px; }
+#stage.portrait[data-phase="rest"] .ps-restmon { width: 150px; height: 150px; }
+#stage[data-phase="rest"] .ps-acts.col { position: relative; z-index: 2; }
+/* the Mart: a card's Pokemon reads whole beside the price ("For" gives way to a long name, and on a phone) */
+#stage .ps-shop .ps-for i { font-style: normal; }
+#stage .ps-shop .ps-for.long i, #stage.portrait .ps-shop .ps-for i { display: none; }
+#stage.portrait .ps-shop .ps-for .ps-ispr { display: none; }
+#stage.portrait .ps-shop .ps-for.long { font-size: .88em; letter-spacing: -.2px; }
