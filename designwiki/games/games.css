@@ -784,3 +784,54 @@ a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: 
   .gw-tile .gw-fl-plate .gw-fl-item { width: 40px; height: 40px; }
   .gw-fl-wave .gw-scn { width: 64px; }
 }
+
+/* ---------------------------------------------------------------- b333ps simulator: plates for the drawn things, maps, signs, tapes */
+.gw-b3-ic { width: 88px; height: 88px; display: block; }
+.gw-b3-who { width: 200px; height: auto; display: block; }
+.gw-b3-tape { width: 220px; height: auto; display: block; }
+.gw-b3-take { width: 220px; height: auto; display: block; border-radius: 12px; }
+.gw-b3-board { width: 100%; max-width: 512px; height: auto; display: block; border-radius: 8px; }
+.gw-b3-plate { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border-radius: 14px; background: radial-gradient(circle at 50% 38%, #8fa3b8, #4c5d70); }
+.gw-page-art .gw-b3-plate { flex-wrap: wrap; min-width: 220px; min-height: 220px; padding: 14px; }
+.gw-page-art .gw-b3-plate > .gw-b3-ic:first-child { width: 168px; height: 168px; }
+.gw-tile .gw-b3-plate { width: 100%; box-sizing: border-box; padding: 6px; border-radius: 10px; }
+.gw-tile .gw-b3-plate .gw-b3-who { width: 88%; max-width: 130px; }
+.gw-tile .gw-b3-plate .gw-b3-tape { width: 100%; }
+.gw-tile.gw-b3-town .gw-scn { width: 100%; }
+.gw-b3-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gw-b3-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 3px; border-radius: 10px; background: #4c5d70; color: #fff; text-decoration: none; line-height: 1.15; vertical-align: middle; }
+.gw-b3-chip:hover, .gw-b3-chip:focus-visible { background: #61758b; }
+.gw-b3-chip canvas { flex: none; width: 34px !important; height: 34px !important; object-fit: contain; border-radius: 6px; }
+.gw-b3-chip canvas.gw-scn { width: 56px !important; }
+.gw-b3-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+.gw-b3-steps.small { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.gw-b3-steps figure, .gw-b3-spots figure { margin: 0; text-align: center; }
+.gw-b3-steps figcaption, .gw-b3-spots figcaption { margin-top: 5px; }
+.gw-b3-spots { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.gw-b3-spots .gw-scn { width: 100%; }
+.gw-b3-where .gw-scn { width: 430px; max-width: 100%; }
+.gw-b3-later + .gw-b3-later, .gw-b3-where + .gw-b3-later { margin-top: 12px; }
+.gw-b333ps .gw-tile .gw-scn { aspect-ratio: 560 / 330; object-fit: cover; }
+.gw-b3-map { width: 100%; min-width: 760px; height: auto; display: block; border-radius: 10px; }
+.gw-b3-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
+.gw-b3-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.gw-b3-pin { width: 22px; height: 22px; }
+.gw-b3-tab td { vertical-align: middle; }
+.gw-b3-turns { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.gw-b3-turn { white-space: nowrap; }
+.gw-b3-two { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+.gw-b3-cover { display: grid; grid-template-columns: repeat(3, 1fr); place-items: center; width: 100%; height: 108px; background: radial-gradient(circle at 50% 38%, #8fa3b8, #4c5d70); border-radius: 8px; }
+.gw-b3-cover .gw-b3-ic { width: 52px; height: 52px; }
+.gw-idx-art .gw-b3-tape { width: auto; height: 108px; }
+.gw-ds-pics td:first-child .gw-b3-who { width: 84px; }
+@media (max-width: 640px) {
+  .gw-b3-two { grid-template-columns: 1fr; }
+  .gw-b3-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gw-b3-steps.small { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gw-b3-steps.small .gw-b3-ic { width: 56px; height: 56px; }
+  .gw-b3-tab td, .gw-b3-tab th { padding-left: 5px; padding-right: 5px; }
+  .gw-b3-tab .gw-b3-chip { flex-direction: column; gap: 2px; padding: 3px 5px; font-size: 12px; text-align: center; }
+  .gw-b3-tab .gw-b3-chip canvas { width: 26px !important; height: 26px !important; }
+  .gw-b3-tab .gw-b3-chips { gap: 4px; }
+  .gw-b3-cover { height: 84px; } .gw-b3-cover .gw-b3-ic { width: 40px; height: 40px; }
+}
