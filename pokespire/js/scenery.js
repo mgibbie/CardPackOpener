@@ -328,9 +328,9 @@ export const LANDMARK_LIFE = Object.freeze({
 	coast: { every: 3, frames: [[[-6, -30, 2, 1, '#f4f4f4'], [-3, -30, 2, 1, '#f4f4f4'], [-4, -29, 1, 1, '#f4f4f4']], [[-6, -29, 2, 1, '#f4f4f4'], [-3, -29, 2, 1, '#f4f4f4'], [-4, -30, 1, 1, '#f4f4f4']]] },
 });
 /** Where a land's landmark stands (the middle of its foot, along the layer), its rectangles there at twice the pixel, and what moves on it. */
-export function landmarkOf(land, seed, W, g) {
+export function landmarkOf(land, seed, W, g, across = null) {   // (across: 0..1, a place of its own, for a screen with something else in its middle)
 	if (!Object.prototype.hasOwnProperty.call(LANDMARKS, land)) return null;
-	const r = rngOf('landmark|' + land + '|' + seed), cx = Math.round(W * (0.4 + r() * 0.2));
+	const r = rngOf('landmark|' + land + '|' + seed), cx = Math.round(W * (across == null ? 0.4 + r() * 0.2 : across));
 	const at = ([x, y, w, h, col]) => [cx + x * 2, g + y * 2, w * 2, h * 2, col], live = Object.prototype.hasOwnProperty.call(LANDMARK_LIFE, land) ? LANDMARK_LIFE[land] : null;
 	return { land, x: cx, rects: LANDMARKS[land]().map(at), life: live ? { every: live.every, frames: live.frames.map((fr) => fr.map(at)) } : null };
 }
@@ -357,7 +357,7 @@ export function sceneOf(land, seed, w, h, opt = {}) {
 		{ depth: 2, drift: DRIFT[2], rects: SHAPES[R.near](r, W, h - 1, 2, dark(c[4], 0.25), o) },
 	];
 	// (a natural land's landmark stands on the middle layer, where the ground begins; its place has a seed of its own, so nothing else in the scene moved when it was added)
-	const mark = landmarkOf(L, seed, W, g + 2);
+	const mark = landmarkOf(L, seed, W, g + 2, opt.markAt == null ? null : opt.markAt);
 	if (mark) layers[1].rects.push(...mark.rects);
 	// the floor: bands from the ground's top colour to its bottom one, with flecks that get bigger toward you
 	const floor = [], nf = 5;
@@ -380,7 +380,7 @@ export function sceneOf(land, seed, w, h, opt = {}) {
 	}
 	// (what moves on the landmark rides the middle layer, so it drifts with what it is part of)
 	if (mark && mark.life) life.push({ kind: 'frames', x: mark.x, y: g, ph: 0, sp: 1, size: 1, col: '#ffffff', every: mark.life.every, frames: mark.life.frames });
-	return { land: L, w, h, horizon: g, bands, layers, floor, life, key: [L, seed, w, h, tint || '', night ? 'n' : 'd'].join('|') };
+	return { land: L, w, h, horizon: g, bands, layers, floor, life, key: [L, seed, w, h, tint || '', night ? 'n' : 'd'].join('|') + (opt.markAt == null ? '' : '|m' + opt.markAt) };
 }
 
 // ---------------------------------------------------------------- the light
@@ -417,12 +417,12 @@ export class SceneLayer {
 	/** G8: how many times a second the scene is redrawn (the drift and the living bits are timed in frames, so they slow with it). */
 	setFps(n) { this.fps = Math.max(1, Math.min(SCENE_FPS, n | 0 || SCENE_FPS)); }
 	setStill(on) { this.still = !!on; if (this.still && this.raf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(this.raf); this.raf = 0; } if (!this.still) this.wake(); else this.draw(); }
-	show(arena, { land, seed = '', tint = null, hour = 'day', weather = null } = {}) {
+	show(arena, { land, seed = '', tint = null, hour = 'day', weather = null, markAt = null } = {}) {
 		if (!this.canvas || !arena) return null;
 		const w = Math.max(8, Math.round(arena.clientWidth / PIXEL)), h = Math.max(8, Math.round(arena.clientHeight / PIXEL));
-		const light = lightOf(land, hour, weather), key = [land, seed, w, h, tint || '', light.hour === 'night' ? 'n' : 'd'].join('|');
+		const light = lightOf(land, hour, weather), key = [land, seed, w, h, tint || '', light.hour === 'night' ? 'n' : 'd'].join('|') + (markAt == null ? '' : '|m' + markAt);
 		if (!this.scene || this.scene.key !== key) {
-			this.scene = sceneOf(land, seed, w, h, { tint, hour: light.hour });
+			this.scene = sceneOf(land, seed, w, h, { tint, hour: light.hour, markAt });
 			this.canvas.width = w; this.canvas.height = h;
 			this.paint();
 		}
