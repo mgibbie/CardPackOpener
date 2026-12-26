@@ -235,8 +235,9 @@ function boardAction(a) {
 			if (k === 'shop_booster') return act({ t: 'pack', i });
 			if (k !== 'shop_jokers') return { ok: false };
 			const r = act({ t: 'joker', i });
-			// (Buy & Use: the card bought is used at once, unless it is used on bubbles: that waits for a blind)
-			if (r.ok && a.use) { const cards = ctx.V.cards || [], ci = cards.length - 1, c = cards[ci]; if (c && c.pick) ctx.toast(c.name + ' is used on bubbles: use it during a blind'); else if (c) act(withJoker({ t: 'use', i: ci })); }
+			// (Buy & Use: the card bought is used at once, unless it is used on bubbles: that waits for a blind. The buy's
+			// animation is ended first: the shell takes no action while one plays, and the card was only bought)
+			if (r.ok && a.use) { skip(); const cards = ctx.V.cards || [], ci = cards.length - 1, c = cards[ci]; if (c && c.pick) ctx.toast(c.name + ' is used on bubbles: use it during a blind'); else if (c) act(withJoker({ t: 'use', i: ci })); }
 			return r;
 		}
 		case 'use': {
