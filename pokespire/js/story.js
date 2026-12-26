@@ -5,6 +5,7 @@
 // built from, cut to pokespire/faces), never a newly drawn likeness. A trainer the game has no sprite of has no face here: their
 // node keeps its badge or its icon.
 import { CAMPAIGNS, STORY, BADGES } from './campaigns.js';
+import { trainersOf } from './realmap.js';
 import { SPECIES } from './species.js';
 
 const D = '/overworld/data/people/';
@@ -48,6 +49,9 @@ export function standInOf(campaign, name) { const S = campaign && STANDINS[campa
 export function aceOf(campaign, name) {
 	const C = campaign && CAMPAIGNS[campaign];
 	if (!C) return '';
+	// (rules 32: the ace of their real team; '$starter' and '$other' are no species, so the one after them)
+	const now = trainersOf(campaign).find((x) => x.name === name), real = now && now.team.find((x) => SPECIES[x] && SPECIES[x].p);
+	if (real) return real;
 	const g = C.gyms.find((p) => p.name === name) || C.e4.find((p) => p.name === name) || (C.champion.name === name && C.champion) || (C.villain.boss.name === name && C.villain.boss) || (C.rival.name === name && C.rival);
 	const sp = g ? g.team[0] : C.villain.name === name ? C.villain.grunts[0] : '';
 	return sp && SPECIES[sp] && SPECIES[sp].p ? sp : '';

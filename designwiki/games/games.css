@@ -128,6 +128,11 @@ dl.gw-words dd { background: var(--bal-panel-d); margin: 0; padding: 6px 10px 4p
 .gw-stage { position: fixed; left: -3000px; top: 0; width: 720px; height: 405px; visibility: hidden; }
 .gw-stops { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 8px; }
 .gw-stop { display: flex; flex-direction: column; padding: 2px; overflow: hidden; }
+.gw-leg { margin-top: 18px; }
+.gw-leg h3 { margin: 0; }
+.gw-leg p { margin: 2px 0 0; }
+.gw-stoptxt .gw-team a .muted { font-size: 15px; }
+.gw-tile.row.place .gw-scene { width: 112px; }
 .gw-stoptxt { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 12px; }
 .gw-stoptxt b { color: var(--bal-text); font-weight: normal; font-size: 22px; }
 .gw-stoptxt .muted { font-size: 18px; line-height: 1.12; }

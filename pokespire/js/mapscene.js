@@ -142,7 +142,19 @@ export function mapSceneOf(land, seed, w, h, nodes = [], edges = [], opt = {}) {
 	const tint = /^#[0-9a-fA-F]{6}$/.test(opt.tint || '') ? opt.tint : null;
 	const roads = segs.map(([a, b]) => ({ a: { r: a.r, c: a.c }, b: { r: b.r, c: b.c }, from: { x: a.x, y: a.y }, to: { x: b.x, y: b.y } }));
 	const marks = nodes.flatMap((n) => (MARK[n.type] || MARK.fight)(R(n.x), R(n.y), c, tint));
-	return { land: L, w, h, colours: c, ground, things: things.flatMap((t) => t.rects), roads, marks, nodes: nodes.length, key: [L, seed, w, h, nodes.length, edges.length, tint || ''].join('|') };
+	return { land: L, w, h, colours: c, ground, things: things.flatMap((t) => t.rects), stands: things, roads, marks, nodes: nodes.length, key: [L, seed, w, h, nodes.length, edges.length, tint || ''].join('|') };
+}
+/** How wide a step of the ragged line between two lands is, and how far it wanders. */
+export const SEAM_STEP = 5, SEAM_WANDER = 5;
+/**
+ * A map that crosses SEVERAL lands (a campaign's real places): bands [{ land, top }] from the top of the canvas down (top
+ * in its pixels). -> one scene per band, with the line it begins at: [{ scene, top, foot, line: [y for each step] }].
+ * Two neighbours share the line between them, so no pixel is left bare and none is painted twice.
+ */
+export function bandsOf(bands, seed, w, h, nodes = [], edges = [], opt = {}) {
+	const n = Math.ceil(w / SEAM_STEP), flat = (y) => Array.from({ length: n }, () => y);
+	const line = bands.map((b, i) => { if (!i) return flat(0); const r = rngOf('seam|' + seed + '|' + i); let d = 0; return Array.from({ length: n }, () => { d = Math.max(-SEAM_WANDER, Math.min(SEAM_WANDER, d + R((r() - 0.5) * 5))); return R(b.top) + d; }); });
+	return bands.map((b, i) => ({ top: i ? R(b.top) : 0, foot: i + 1 < bands.length ? R(bands[i + 1].top) : h, line: line[i], end: line[i + 1] || flat(h), scene: mapSceneOf(b.land, seed + '|' + i, w, h, nodes, edges, opt) }));
 }
 
 // ---------------------------------------------------------------- the layer (the page's half)
@@ -159,13 +171,14 @@ export class MapLayer {
 		this.scene = null; this.base = null; this.walked = []; this.anim = null; this.raf = 0; this.last = 0; this.painted = 0; this.frames = 0; this.still = false; this.walks = 0;
 	}
 	setStill(on) { this.still = !!on; if (this.still && this.anim) { this.anim = null; this.draw(); } }
-	show(map, { land, seed = '', nodes = [], edges = [], walked = [], lit = [], tint = null, animate = false } = {}) {
+	show(map, { land, seed = '', nodes = [], edges = [], walked = [], lit = [], tint = null, animate = false, bands = null } = {}) {
 		if (!this.canvas || !map) return null;
 		const w = Math.max(8, R(map.clientWidth / PIXEL)), h = Math.max(8, R(map.clientHeight / PIXEL));
 		const pts = nodes.map((n) => ({ r: n.r, c: n.c, type: n.type, x: R(n.px * w), y: R(n.py * h) }));
 		// (P8: where the nodes stand is part of what the scene is: when the map's plates fold away the nodes move, and the roads and landmarks with them)
+		const lands = bands && bands.length > 1 ? bands.map((b) => b.land + '@' + R(b.top * h)).join(',') : '';   // (the lands the map crosses, and where each begins)
 		const key = [land, seed, w, h, pts.length, edges.length, tint || ''].join('|'), at = pts.length ? [pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y].join(',') : '';
-		if (!this.scene || this.scene.key !== key || this.at !== at) { this.at = at; this.scene = mapSceneOf(land, seed, w, h, pts, edges, { tint }); this.canvas.width = w; this.canvas.height = h; this.paint(); }
+		if (!this.scene || this.scene.key !== key || this.at !== at || this.lands !== lands) { this.at = at; this.lands = lands; this.scene = mapSceneOf(land, seed, w, h, pts, edges, { tint }); this.bands = lands ? bandsOf(bands.map((b) => ({ land: b.land, top: b.top * h })), seed, w, h, pts, edges) : null; this.canvas.width = w; this.canvas.height = h; this.paint(); }
 		this.walked = walked.slice();
 		this.lit = lit.slice(); this.route = [];   // (stage 3 of the map plan: the roads you can take now, [[{r,c},{r,c}]...])
 		const first = map.querySelector('.ps-backdrop'), after = first ? first.nextSibling : map.firstChild;
@@ -175,15 +188,29 @@ export class MapLayer {
 		this.draw();
 		return this.scene;
 	}
-	col(name, alpha) { const c = this.scene.colours; return name === 'path' ? mix(c[3], '#d8c090', 0.55) : name === 'edge' ? mix(c[4], '#3a2a1a', 0.45) : name; }
-	fill(g, rects) { for (const [x, y, w, h, col] of rects) { if (w <= 0 || h <= 0) continue; if (col === 'rgba') { g.globalAlpha = 0.28; g.fillStyle = '#000000'; } else if (col === 'glow') { g.globalAlpha = 0.25; g.fillStyle = '#ffe86a'; } else { g.globalAlpha = 1; g.fillStyle = this.col(col); } g.fillRect(x, y, w, h); } g.globalAlpha = 1; }
+	col(name, c = this.scene.colours) { return name === 'path' ? mix(c[3], '#d8c090', 0.55) : name === 'edge' ? mix(c[4], '#3a2a1a', 0.45) : name; }
+	fill(g, rects, c) { for (const [x, y, w, h, col] of rects) { if (w <= 0 || h <= 0) continue; if (col === 'rgba') { g.globalAlpha = 0.28; g.fillStyle = '#000000'; } else if (col === 'glow') { g.globalAlpha = 0.25; g.fillStyle = '#ffe86a'; } else { g.globalAlpha = 1; g.fillStyle = this.col(col, c); } g.fillRect(x, y, w, h); } g.globalAlpha = 1; }
 	/** The ground, what stands on it, every road untrodden, and the landmarks: painted once. */
 	paint() {
 		const S = this.scene, cv = this.doc.createElement('canvas'); cv.width = S.w; cv.height = S.h;
 		const g = cv.getContext('2d'); if (!g) return;
-		this.fill(g, S.ground);
-		for (const rd of S.roads) this.fill(g, roadRects(rd.from, rd.to, false, 1));
-		this.fill(g, S.things);
+		if (this.bands) {
+			// (each land inside its own ragged band, a dark step where the next begins; then what stands on each, whole)
+			for (const b of this.bands) {
+				g.save(); g.beginPath();
+				b.line.forEach((y, i) => g.rect(i * SEAM_STEP, y, SEAM_STEP, Math.max(0, b.end[i] - y)));
+				g.clip();
+				this.fill(g, b.scene.ground, b.scene.colours);
+				for (const rd of b.scene.roads) this.fill(g, roadRects(rd.from, rd.to, false, 1), b.scene.colours);
+				if (b.top) this.fill(g, b.line.map((y, i) => [i * SEAM_STEP, y, SEAM_STEP, 2, 'rgba']), b.scene.colours);
+				g.restore();
+			}
+			for (const b of this.bands) for (const t of b.scene.stands) if (t.y > b.top + SEAM_WANDER && t.y <= b.foot - SEAM_WANDER) this.fill(g, t.rects, b.scene.colours);
+		} else {
+			this.fill(g, S.ground);
+			for (const rd of S.roads) this.fill(g, roadRects(rd.from, rd.to, false, 1));
+			this.fill(g, S.things);
+		}
 		this.fill(g, S.marks);
 		this.base = cv; this.painted++;
 	}
@@ -214,5 +241,5 @@ export class MapLayer {
 		};
 		this.raf = requestAnimationFrame(loop);
 	}
-	stats() { const S = this.scene; return { land: S && S.land, key: S && S.key, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, roads: S ? S.roads.length : 0, things: S ? S.things.length : 0, marks: S ? S.marks.length : 0, nodes: S ? S.nodes : 0, walked: this.walked.length, lit: (this.lit || []).length, route: (this.route || []).length, walking: !!this.anim, walks: this.walks, painted: this.painted, frames: this.frames, running: !!this.raf, still: this.still }; }
+	stats() { const S = this.scene; return { lands: this.bands ? this.bands.map((b) => b.scene.land) : S ? [S.land] : [], land: S && S.land, key: S && S.key, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, roads: S ? S.roads.length : 0, things: S ? S.things.length : 0, marks: S ? S.marks.length : 0, nodes: S ? S.nodes : 0, walked: this.walked.length, lit: (this.lit || []).length, route: (this.route || []).length, walking: !!this.anim, walks: this.walks, painted: this.painted, frames: this.frames, running: !!this.raf, still: this.still }; }
 }

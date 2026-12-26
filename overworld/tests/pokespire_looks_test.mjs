@@ -52,7 +52,10 @@ for (const land of ['arena', 'league']) looks['scene:' + land + ':fire'] = sha(J
 	for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) nodes.push({ r, c, type: kinds[(r + c) % 8], x: 40 + c * 86, y: 284 - r * 34 });
 	nodes.push({ r: 8, c: 0, type: 'gym', x: 170, y: 16 });
 	const edges = []; for (let i = 0; i < 28; i++) edges.push([i, i + 4]); for (let i = 28; i < 32; i++) edges.push([i, 32]);
-	for (const land of S.LANDS) looks['map:' + land] = sha(JSON.stringify(M.mapSceneOf(land, 'look', 340, 300, nodes, edges, { tint: '#6390f0' })));
+	// (stands: the same things again, one by one, for a map of several lands: nothing more is drawn)
+	const drawn = ({ stands, ...m }) => { if (JSON.stringify(stands.flatMap((t) => t.rects)) !== JSON.stringify(m.things)) throw new Error("a map's stands are not its things"); return m; };
+	for (const land of S.LANDS) looks['map:' + land] = sha(JSON.stringify(drawn(M.mapSceneOf(land, 'look', 340, 300, nodes, edges, { tint: '#6390f0' }))));
+	looks['map:several lands'] = sha(JSON.stringify(M.bandsOf([{ land: 'forest', top: 0 }, { land: 'cave', top: 90 }, { land: 'meadow', top: 200 }], 'look', 340, 300, nodes, edges).map((b) => [b.line, b.end, drawn(b.scene)])));
 	looks['road:plain'] = sha(JSON.stringify(M.roadRects({ x: 20, y: 200 }, { x: 120, y: 120 }, false, 1)));
 	looks['road:walked'] = sha(JSON.stringify(M.roadRects({ x: 20, y: 200 }, { x: 120, y: 120 }, true, 1)));
 }
@@ -83,7 +86,7 @@ A(fs.existsSync(KEPT), 'the looks are kept (overworld/tests/pokespire_looks.json
 const kept = fs.existsSync(KEPT) ? JSON.parse(fs.readFileSync(KEPT, 'utf8')) : {};
 const group = (k) => k.split(':')[0] + (k.startsWith('file:') ? ':' + k.slice(5).split('/')[0] : '');
 const counts = {}; for (const k of names) counts[group(k)] = (counts[group(k)] || 0) + 1;
-A(counts.card === 60 && counts.scene === 40 && counts.map === 19 && counts.mark === 27 && counts.head === 15 && counts.bits === 18 && counts['file:faces'] === 107 && counts['file:frames'] === 77 && counts['file:portraits'] === 77 && counts['file:icons'] === 311, 'what is pinned: 60 card pictures, 40 battle scenes, 19 maps, 42 move figures, 18 types\' bits, and 572 art files', counts);
+A(counts.card === 60 && counts.scene === 40 && counts.map === 20 && counts.mark === 27 && counts.head === 15 && counts.bits === 18 && counts['file:faces'] === 107 && counts['file:frames'] === 77 && counts['file:portraits'] === 77 && counts['file:icons'] === 311, 'what is pinned: 60 card pictures, 40 battle scenes, 20 maps, 42 move figures, 18 types\' bits, and 572 art files', counts);
 const changed = names.filter((k) => kept[k] && kept[k] !== looks[k]), fresh = names.filter((k) => !kept[k]), gone = Object.keys(kept).filter((k) => !(k in looks));
 const tell = (list) => { const by = {}; for (const k of list) (by[group(k)] = by[group(k)] || []).push(k.replace(/^[a-z]+:/, '')); return Object.entries(by).map(([g, v]) => `${g}: ${v.slice(0, 6).join(', ')}${v.length > 6 ? ` (+${v.length - 6} more)` : ''}`).join(' | '); };
 const HOW = ' If this was meant, run: node overworld/tests/pokespire_looks_test.mjs --update (and say in the PR which looks changed and why).';

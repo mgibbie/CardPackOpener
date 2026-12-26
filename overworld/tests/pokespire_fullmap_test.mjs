@@ -67,7 +67,7 @@ try {
 		// ---- the land runs to the edges
 		const open = await look();
 		A(open.map.pos === 'absolute' && open.map.border === '0px' && Math.abs(open.map.l - open.sr.l) < 1.5 && Math.abs(open.map.t - open.sr.t) < 1.5 && Math.abs(open.map.r - open.sr.r) < 1.5 && Math.abs(open.map.b - open.sr.b) < 1.5, `[${name}] the map has no box: it is the whole stage, edge to edge`, open.map);
-		A(open.cv && Math.abs(open.cv[0] - open.sw / 2) <= 1 && Math.abs(open.cv[1] - open.cv[3] / 2) <= 1 && open.cv[2] === open.sw && open.cv[3] >= open.sh && !open.bg && open.ms.land === 'forest', `[${name}] its land is painted over the whole stage and as far as the map scrolls (${open.cv && open.cv.slice(0, 2)}), and no second land is drawn behind it`, { cv: open.cv, bg: open.bg });
+		A(open.cv && Math.abs(open.cv[0] - open.sw / 2) <= 1 && Math.abs(open.cv[1] - open.cv[3] / 2) <= 1 && open.cv[2] === open.sw && open.cv[3] >= open.sh && !open.bg && open.ms.lands.join() === 'forest,meadow', `[${name}] its land is painted over the whole stage and as far as the map scrolls (${open.cv && open.cv.slice(0, 2)}), and no second land is drawn behind it`, { cv: open.cv, bg: open.bg });
 
 		// ---- what floats on it, and the nodes clear of all of it
 		A(!!open.hud && !open.log && !!open.legend && !open.folded && open.side.body && open.side.story && open.side.region && open.side.boss && open.fold && open.fold.text === 'Hide' && open.fold.exp === 'true', `[${name}] the top bar, the key and the place's plates (the chapter, the region's map, who waits ahead) float on it, with a Hide button (polish 3, stage 5: the log is a Log button, its strip hidden)`, open.side);

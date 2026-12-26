@@ -7,6 +7,7 @@ const { CARD, ABILITY } = await import(P + 'combat.js');
 const { SPECIES } = await import(P + 'species.js');
 const { KEY } = await import(P + 'relics.js');
 const { ITEMS } = await import(P + 'items.js');
+const { placesOf } = await import(P + 'realmap.js');
 const base = [...CARD.values()].filter((c) => !c.up);
 
 await gameWiki({
@@ -22,6 +23,13 @@ await gameWiki({
 		await go('#/pokespire/abilities/intimidate');
 		const i = await page.evaluate(() => document.querySelector('.gw-page').textContent);
 		A(i.includes(ABILITY.get('intimidate').text) && !/CURATING/.test(i), 'an ability’s page has its words, and not our notes', i.slice(0, 300));
+		// a region's page is its real road: each place in order, with everything that lives there and its share; and a Pokémon's page says where it lives
+		await go('#/pokespire/regions/kanto');
+		const road = await page.evaluate(() => [...document.querySelectorAll('.gw-leg')].map((l) => [...l.querySelectorAll('.gw-stop')].map((s) => [s.querySelector('.gw-stoptxt > b').textContent, s.querySelectorAll('.gw-team a').length, [...s.querySelectorAll('.gw-team a .muted')].every((x) => /%$/.test(x.textContent))])));
+		A(road.length === 9 && road.slice(0, 8).every((l, act) => J(l) === J(placesOf('kanto', act).map((x) => [x.name, x.wild.length, true]))) && road[8].length === 1 && road[8][0][0] === 'Victory Road', 'a region’s page has the real places of its 9 maps, with who lives in each and how often', J(road).slice(0, 400));
+		await go('#/pokespire/pokemon/pikachu');
+		const lives = await page.evaluate(() => document.querySelector('.gw').textContent);
+		A(/Where it lives/.test(lives) && lives.includes('Viridian Forest') && lives.includes('Kanto · map 1'), 'a Pokémon’s page says where it lives', lives.slice(0, 1500));
 		// an event is painted at the game's own size: at a tile's size its clouds hid it
 		await go('#/pokespire/events');
 		const ev = await page.evaluate(() => [...document.querySelectorAll('.gw-scene canvas')].map((c) => c.width));

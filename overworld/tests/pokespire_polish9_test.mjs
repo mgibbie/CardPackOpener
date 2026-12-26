@@ -29,7 +29,7 @@ try {
 					note = await t.page.evaluate(() => { const n = document.getElementById('ps-toast'), r = n.getBoundingClientRect(), head = document.querySelector('.ps-main > .ps-head'); return { box: [r.left, r.top, r.right, r.bottom], btns: [...document.querySelectorAll('#stage .btn, #stage .pc-card')].filter((e) => e.offsetParent).map((e) => { const q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; }), headB: head ? head.getBoundingClientRect().bottom : 0 }; });
 				}
 			}
-			if (ph === 'won' || ph === 'lost') break;
+			if (ph === 'won' || ph === 'lost') { await t.page.evaluate(async () => { await window.__pokespire.newRun('kanto'); }); await sleep(300); continue; }   // (it fell before the first chest: another run)
 			await t.page.evaluate(async () => {
 				const P = window.__pokespire, AP = await import('/pokespire/js/autoplay.js'), r = P.run();
 				if (r.phase === 'combat') return P.act({ t: 'fight', a: AP.choose(r.combat) });

@@ -66,7 +66,8 @@ try {
 		await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000);
 		await page.evaluate(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch { /* ignore */ } });
 		await page.evaluate(() => window.__pokespire.stageReady());
-		await page.evaluate(() => window.__pokespire.newRun('kanto'));
+		// (a run of rules 31: its first fight is in Viridian Forest; since rules 32 Kanto sets out on Route 1, a meadow)
+		await page.evaluate(async () => { await window.__pokespire.newRun('kanto'); window.__pokespire.run().rev = 31; });
 		await waitFor(() => page.evaluate(() => { const v = window.__pokespire.view(); return !!v && v.phase === 'starter'; }), 8000);
 		await page.evaluate(() => window.__pokespire.act({ t: 'pick', i: 0 }));
 		await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'map'), 8000);
