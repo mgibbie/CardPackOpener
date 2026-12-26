@@ -17,6 +17,24 @@ const browser = await launch();
 const btn = (t, sel) => (t.vp.hasTouch ? press(t, sel) : t.click(sel));
 
 try {
+	// ================= Buy & Use (owner, 2026-12-26: "It only bought it"): the planet is used at once, with each control =================
+	for (const how of ['mouse', 'touch', 'key', 'pad']) {
+		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard', pad: 'controller' }[how] + ': Buy & Use';
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=pl-0', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
+		await t.ready(); await t.click('.b-new');
+		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
+		await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'), g = window.__bubblebop; for (let n = 0; n < 30 && !g.view().shopJokers.some((j) => j.set === 'Planet'); n++) { Eng._G().GAME.dollars = 99; g.act({ t: 'reroll' }); } Eng._G().GAME.dollars = 99; g.refresh(); });
+		await idle(t);
+		const v0 = await G(t, (g) => g.view()), i = v0.shopJokers.findIndex((j) => j.set === 'Planet'), planet = v0.shopJokers[i], id = (await area(t, 'shop_jokers'))[i];
+		const hand = Object.keys(v0.handLevels).find((h) => planet.text.includes('Level up ' + h + ' '));
+		if (how === 'key' || how === 'pad') { await reticleTo(t, how, new Function('f', `return f.card === ${id};`)); await t.press('secondary', how); } else { await tapCard(t, id); await btn(t, '.card-btns .buyuse'); }
+		await idle(t);
+		const v = await G(t, (g) => g.view()), left = (await area(t, 'consumeables')).length;
+		A(v.dollars < v0.dollars && v.cards.length === 0 && left === 0 && v.handLevels[hand].level === v0.handLevels[hand].level + 1, `${tag}: ${planet.name} is bought and used: ${hand} goes up a level, and no card is left in your slots`, { dollars: [v0.dollars, v.dollars], cards: v.cards.map((c) => c.key), left, level: v.handLevels[hand].level });
+		A(t.errors.length === 0, `${tag}: no errors on the page`, t.errors);
+		await t.close();
+	}
+
 	// ================= planets and booster packs (mouse, touch) =================
 	for (const how of ['mouse', 'touch']) {
 		const tag = { mouse: 'mouse', touch: 'touch (a phone)' }[how] + ': planets and packs';
