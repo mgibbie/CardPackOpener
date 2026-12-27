@@ -5,7 +5,7 @@
 // A card is 1200 x 630 (what message apps and social sites show): the game's name and one line about it beside a real
 // screenshot of the game, taken here from the page as the Games switcher suites boot it (switcher_games_lib.mjs PAGES).
 // A game with replays also gets <id>-replay.jpg, the same card marked REPLAY. The home card is a mosaic of the games.
-// Needs a Chrome and the gitignored assets (overworld/data and the like), as the gate does. After redrawing, bump OG_V
+// Needs a Chrome and the gitignored assets (overworld/data and the like), as the gate does. After redrawing, bump OG_V (one card: its number in REDRAWN)
 // in site/ogcards.mjs (message apps keep a link's picture) and run this again for the tags.
 import fs from 'fs';
 import os from 'os';

@@ -1,70 +1,141 @@
-/* Deepvein — the table. The shell is site/solorun.css; the kit draws the buttons and panels. */
+/* Deepvein — the table. The shell is site/solorun.css; the kit draws the buttons and panels. The pictures are one sheet
+   (art/deepvein.png, made by tools/deepvein_art.py; js/art.js says where each is): 16 x 8 pictures of 24 dots, with a dot
+   of margin round each, so a picture shown --s big sits at (x * 26 + 1) / 24 of it. The wiki draws its walls with this file too. */
+body.dv-mine { --bal-bg: #1b130d; background: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55)) fixed, #1b130d url(../art/mine1.png?v=1) 0 0 / 192px 192px; image-rendering: pixelated; }
+body.dv-mine[data-layer="2"] { background-color: #1d1c17; background-image: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55)), url(../art/mine2.png?v=1); }
+body.dv-mine[data-layer="3"] { background-color: #14161b; background-image: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55)), url(../art/mine3.png?v=1); }
+body.dv-mine[data-layer="4"] { background-color: #161020; background-image: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .6)), url(../art/mine4.png?v=1); }
+
+.dv-pic, .dv-cell, .dv-key { background-image: url(../art/deepvein.png?v=1); background-repeat: no-repeat; background-size: calc(var(--s) * 416 / 24) calc(var(--s) * 208 / 24);
+	background-position: calc(var(--s) * (var(--x) * -26 - 1) / 24) calc(var(--s) * (var(--y) * -26 - 1) / 24); }
+.dv-pic { --s: 1.3em; display: inline-block; flex: none; width: var(--s); height: var(--s); vertical-align: -.28em; }
+
 .dv-table { height: 100%; display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr) minmax(210px, 290px); gap: 8px; }
 .dv-side { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; }
 .dv-side .bal-panel { padding: 8px 10px; }
-.dv-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-width: 0; --cs: min(74px, calc((100vw - 590px) / 9.5), calc((100dvh - 190px) / 7.4)); }
+.dv-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; --e: 0ms; --cs0: min(92px, calc((100vw - 590px) / 9.7), calc((100dvh - 196px) / 7.7)); --cs: var(--cs0); }
+@supports (width: round(down, 1.5px, 1px)) { .dv-mid { --cs: round(down, var(--cs0), 1px); } }
+
+/* ---- over the wall: the lamps, what the last dig did, how deep this is */
+.dv-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px 12px; width: calc(var(--cs) * 9.6); max-width: 100%; min-height: 42px; }   /* (two lines of the message: a longer one never moves the wall) */
+.dv-lamps { display: flex; gap: 2px; justify-self: start; } .dv-lamps .dv-pic { --s: 30px; }
+.dv-say { min-height: 24px; font-size: 19px; text-align: center; text-shadow: 0 2px 0 #000; }
+.dv-depth { justify-self: end; display: grid; justify-items: end; gap: 2px; font-size: 16px; line-height: 1; text-shadow: 0 2px 0 #000; }
+.dv-notches { display: flex; gap: 3px; }
+.dv-notches i { width: 9px; height: 9px; border-radius: 2px; background: var(--c); opacity: .28; }
+.dv-notches i.is-done { opacity: .75; } .dv-notches i.is-now { opacity: 1; box-shadow: 0 0 0 2px #fff; }
+
+/* ---- the wall */
+.dv-wall { --fr: calc(var(--cs) * .34); position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(9, var(--cs)); grid-auto-rows: var(--cs); background: #0d0907; touch-action: manipulation;
+	border: var(--fr) solid #6b4526; border-image: url(../art/timbers.png?v=1) 48 round; image-rendering: auto; box-shadow: 0 6px 0 rgba(0, 0, 0, .45); }
+.dv-wall::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 74% 82% at 50% 44%, rgba(6, 3, 10, 0) 34%, rgba(6, 3, 10, var(--dark, .4)) 100%); }
+.dv-cell { --s: var(--cs); position: relative; border: 0; padding: 0; border-radius: 0; font-family: var(--bal-font); cursor: pointer; color: #fff; font-size: calc(var(--cs) * 0.5); line-height: 1; background-color: transparent;
+	display: flex; align-items: center; justify-content: center; }
+.dv-cell.is-open, .dv-cell.is-pillar { cursor: default; }
+@media (hover: hover) { .dv-cell:not(.is-open):not(.is-pillar):not([disabled]):hover { filter: brightness(1.14); } }
+.dv-cell.is-open::before { content: ''; position: absolute; inset: 0; pointer-events: none; --w: calc(var(--cs) * .13);
+	box-shadow: inset 0 calc(var(--w) * 1.5 * var(--et, 0)) 0 rgba(0, 0, 0, .5), inset 0 calc(var(--w) * -.5 * var(--eb, 0)) 0 rgba(0, 0, 0, .34), inset calc(var(--w) * var(--el, 0)) 0 0 rgba(0, 0, 0, .34), inset calc(var(--w) * -1 * var(--er, 0)) 0 0 rgba(0, 0, 0, .34); }
+.dv-cell.is-hid::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(8, 5, 4, .58); }
+.dv-cell.is-gas:not(.is-hid) { box-shadow: inset 0 0 calc(var(--cs) * .35) rgba(190, 60, 40, .9); }
+.dv-cell > .dv-pic { --s: calc(var(--cs) * .8); position: relative; }
+.dv-cell.is-hid > .dv-pic { --s: calc(var(--cs) * .62); }
+.dv-cell > .dv-mark-g, .dv-cell > .dv-mark-o { --s: calc(var(--cs) * .66); z-index: 3; }
+.dv-cell > .dv-in-gas, .dv-cell > .dv-in-safe { --s: calc(var(--cs) * .6); z-index: 3; }
+
+/* ---- the numbers: gas red and round, ore gold and a diamond, the two together blue and square */
+.dv-n { position: relative; z-index: 3; display: inline-flex; align-items: center; justify-content: center; width: 1.16em; height: 1.16em; line-height: 1; color: #fff; text-shadow: 0 .07em 0 rgba(0, 0, 0, .55); }
+.dv-n::before { content: ''; position: absolute; inset: 0; z-index: -1; box-shadow: 0 0 0 max(1px, .07em) rgba(12, 6, 4, .85); }
+.dv-n.n-gas::before { background: #c8372d; border-radius: 50%; }
+.dv-n.n-ore { color: #2a1604; text-shadow: none; } .dv-n.n-ore::before { background: #f7bd4f; inset: 9%; transform: rotate(45deg); border-radius: .12em; }
+.dv-n.n-sum::before { background: #1f78c8; border-radius: .16em; }
+.dv-cell .dv-n { font-size: calc(var(--cs) * .4); }
+.dv-cell .n-gas { position: absolute; left: 6%; top: 6%; } .dv-cell .n-ore { position: absolute; right: 5%; bottom: 5%; }
+.dv-cell .n-sum { font-size: calc(var(--cs) * .46); }
+.dv-cell.is-ore .n-sum { position: absolute; right: 5%; bottom: 5%; }
+.dv-cell.is-ore .dv-n { font-size: calc(var(--cs) * .32); }
+
+/* ---- rings: the keys' tile, what a blast would open, the tile dug last */
+.dv-cell.is-cursor::after, .dv-cell.is-blast::after, .dv-cell.is-last::after { content: ''; position: absolute; inset: 1px; z-index: 4; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .8); }
+.dv-cell.is-blast::after { box-shadow: inset 0 0 0 3px var(--bal-attn); background: rgba(255, 150, 40, .2); }
+.dv-cell.is-cursor::after { inset: -1px; box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px rgba(0, 0, 0, .7); }
+.dv-cell.is-cursor.is-blast::after { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px var(--bal-attn); }
+
+/* ---- what moves. --d: how long this tile waits for the wave from the dug one; --e: how long ago the dig was (a redraw goes on where it was) */
+.dv-break { position: absolute; inset: 0; --s: var(--cs); width: auto; height: auto; z-index: 1; opacity: 0; pointer-events: none; animation: dv-break .2s steps(4) calc(var(--d, 0ms) - var(--e, 0ms)) backwards; }
+.dv-cell > .dv-break { position: absolute; --s: var(--cs); }
+@keyframes dv-break { from { opacity: 1; } to { opacity: 1; background-position-x: calc(var(--s) * ((var(--x) + 4) * -26 - 1) / 24); } }
+.dv-cell.is-new > .dv-gem, .dv-cell.is-new > .dv-gas, .dv-cell.is-new > .dv-n, .dv-cell.is-new > .dv-in-gas, .dv-cell.is-new > .dv-in-safe { animation: dv-in .16s calc(var(--d, 0ms) + 120ms - var(--e, 0ms)) backwards; }
+@keyframes dv-in { from { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.18); } to { opacity: 1; transform: none; } }
+.dv-cell > .dv-swing { position: absolute; --s: calc(var(--cs) * .95); left: 32%; top: -34%; z-index: 5; opacity: 0; pointer-events: none; transform-origin: 20% 85%; animation: dv-swing .22s ease-in calc(0ms - var(--e, 0ms)) backwards; }
+@keyframes dv-swing { from { opacity: 1; transform: rotate(38deg); } 55% { opacity: 1; transform: rotate(-28deg); } to { opacity: 1; transform: rotate(-12deg); } }
+.dv-flash { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none; background: radial-gradient(circle, #fff6cf, #ffb341 45%, rgba(255, 110, 30, .5) 72%, transparent); animation: dv-flash .24s calc(var(--d, 0ms) - var(--e, 0ms)) backwards; }
+@keyframes dv-flash { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(1.25); } }
+.dv-cell > .dv-puff { position: absolute; --s: var(--cs); z-index: 4; opacity: 0; pointer-events: none; animation: dv-puff .36s ease-out calc(0ms - var(--e, 0ms)) backwards; }
+@keyframes dv-puff { from { opacity: 1; transform: scale(.5); } to { opacity: 0; transform: scale(2.7); } }
+.dv-wall.is-shook { animation: dv-shake .24s calc(0ms - var(--e, 0ms)); }
+@keyframes dv-shake { 20% { transform: translate(4px, -3px); } 40% { transform: translate(-4px, 2px); } 60% { transform: translate(3px, 2px); } 80% { transform: translate(-2px, -1px); } }
+.dv-lamps .is-dying { animation: dv-dying .38s calc(0ms - var(--e, 0ms)) backwards; }
+@keyframes dv-dying { from { filter: brightness(2.6); transform: scale(1.35) rotate(-8deg); } 50% { filter: brightness(1.8); transform: rotate(8deg); } to { filter: none; transform: none; } }
+.dv-pop { display: inline-block; animation: dv-in .14s calc(var(--d, 0ms) - var(--e, 0ms)) backwards; }
+.dv-bump { display: inline-block; animation: dv-bump .2s calc(var(--d, 0ms) - var(--e, 0ms)); }
+@keyframes dv-bump { 40% { transform: scale(1.22); } }
+.dv-fly { position: fixed; z-index: 900; pointer-events: none; margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+	.dv-wall, .dv-wall *, .dv-lamps *, .dv-pop, .dv-bump, .dv-links * { animation: none !important; }
+}
+
+/* ---- the panels */
 .dv-calc { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 24px; }
 .dv-calc .dv-mult { background: var(--bal-red); border-radius: 8px; padding: 2px 10px; min-width: 48px; text-align: center; }
-.dv-lamps { letter-spacing: 2px; font-size: 22px; } .dv-lamps .off { opacity: .22; }
-.dv-wall { display: grid; grid-template-columns: repeat(9, var(--cs)); grid-auto-rows: var(--cs); gap: calc(var(--cs) * 0.06); padding: calc(var(--cs) * 0.1); background: #1b1512; border-radius: 12px; box-shadow: inset 0 0 0 3px #3b2c22; touch-action: manipulation; }
-.dv-cell { position: relative; border: 0; padding: 0; border-radius: calc(var(--cs) * 0.14); font-family: var(--bal-font); cursor: pointer; color: #fff; font-size: calc(var(--cs) * 0.5); line-height: 1;
-	background: linear-gradient(145deg, #8a6a4f, #6b4f3a 60%, #574030); box-shadow: inset 0 calc(var(--cs) * -0.07) 0 rgba(0, 0, 0, .28), inset 0 2px 0 rgba(255, 255, 255, .14); display: flex; align-items: center; justify-content: center; }
-.dv-cell.is-open { background: #2a211b; box-shadow: inset 0 0 0 1px #3b2c22; cursor: default; }
-.dv-cell.is-ore { background: #332a1f; }
-.dv-cell.is-gas { background: #5a1f1c; }
-.dv-cell.is-hid { opacity: .55; }
-.dv-cell.is-pillar { background: linear-gradient(90deg, #8d8f94, #c9ccd1 35%, #a4a7ad 60%, #6c6f75); box-shadow: inset 0 calc(var(--cs) * 0.12) 0 #dfe2e6, inset 0 calc(var(--cs) * -0.12) 0 #595c62; cursor: default; }
-.dv-cell.is-hard, .dv-key.is-hard { background: repeating-linear-gradient(45deg, #4a4d58 0 5px, #3d404a 5px 10px); }
-.dv-cell.is-cracked { background: linear-gradient(115deg, transparent 47%, #14151a 47% 51%, transparent 51%), linear-gradient(60deg, transparent 58%, #14151a 58% 62%, transparent 62%), #4a4d58; }
-.dv-key { width: 16px; height: 16px; border-radius: 4px; margin: auto; }
-.dv-in-gas { color: #ff7b70; } .dv-in-safe { color: #8fe08a; }
-.dv-cell .n-gas, .dv-cell .n-ore { position: absolute; font-size: calc(var(--cs) * 0.42); }
-.dv-cell .n-gas { left: 12%; top: 8%; color: #ff7b70; }
-.dv-cell .n-ore { right: 12%; bottom: 6%; color: #f3b958; }
-.dv-cell .n-sum { color: #a9d8ff; font-size: calc(var(--cs) * 0.5); }
-.dv-cell.is-ore .n-sum { position: absolute; right: 8%; bottom: 5%; }
-.dv-cell.is-ore .n-gas, .dv-cell.is-ore .n-ore, .dv-cell.is-ore .n-sum { font-size: calc(var(--cs) * 0.3); }
-.dv-gem { width: 46%; height: 46%; transform: rotate(45deg); border-radius: 12%; box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .3), inset 2px 2px 0 rgba(255, 255, 255, .45); }
-.dv-cell.is-new { animation: dv-pop .32s both; }
-@keyframes dv-pop { 0% { transform: scale(.55); filter: brightness(2.4); } 100% { transform: none; filter: none; } }
-.dv-cell.is-cursor { outline: 3px solid #fff; outline-offset: 1px; z-index: 2; }
-.dv-cell.is-blast { box-shadow: inset 0 0 0 3px var(--bal-attn); }
-.dv-cell.is-last { box-shadow: inset 0 0 0 2px #fff; }
-.dv-mark-g { color: #ff7b70; } .dv-mark-o { color: #f3b958; }
+.dv-links { display: flex; justify-content: center; min-height: 26px; margin: 3px 0 1px; } .dv-links .dv-pic { --s: 26px; margin: 0 -3px; } .dv-links .is-off { opacity: .3; }
+.dv-under { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 76px; }
+.dv-count { color: #fff; opacity: .95; } .dv-shop-h { display: flex; justify-content: space-between; } .dv-price .dv-pic, .dv-count + .dv-pic { margin: 0 0 0 3px; }
 .dv-modes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.dv-modes .bal-btn { min-width: 92px; }
+.dv-modes .bal-btn { min-width: 100px; } .dv-modes .dv-pic { margin-right: 3px; }
 .dv-modes .bal-btn.is-on { outline: 3px solid #fff; outline-offset: 1px; }
-.dv-say { min-height: 24px; font-size: 19px; text-align: center; }
-.dv-legend { display: grid; grid-template-columns: 22px 1fr; gap: 3px 8px; font-size: 15px; line-height: 1.15; align-items: center; }
-.dv-legend .dv-gem { width: 14px; height: 14px; margin: auto; }
+.dv-legend { display: grid; grid-template-columns: 26px 1fr; gap: 3px 8px; font-size: 15px; line-height: 1.15; align-items: center; justify-items: start; }
+.dv-legend > .dv-pic, .dv-key { --s: 24px; margin: auto; } .dv-legend > .dv-n { font-size: 17px; margin: 2px auto; }
+.dv-key { display: inline-block; width: var(--s); height: var(--s); }
 .dv-where { font-size: 15px; line-height: 1.15; } .dv-where b { font-weight: normal; font-size: 18px; color: var(--bal-attn); display: block; } .dv-where div + b { margin-top: 5px; }
 .dv-charms { display: flex; flex-direction: column; gap: 4px; }
-.dv-charm { text-align: left; font-size: 15px; line-height: 1.15; padding: 5px 8px; border-radius: 8px; background: var(--bal-panel-d); border: 0; color: inherit; font-family: inherit; width: 100%; box-sizing: border-box; }
+.dv-charm { display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 8px; text-align: left; font-size: 15px; line-height: 1.15; padding: 5px 8px; border-radius: 8px; background: var(--bal-panel-d); border: 0; color: inherit; font-family: inherit; width: 100%; box-sizing: border-box; }
+.dv-charm > .dv-pic { --s: 32px; }
 button.dv-charm { cursor: pointer; }
 .dv-charm b { font-weight: normal; color: var(--bal-attn); display: block; font-size: 17px; }
-.dv-offer { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; border-radius: 10px; background: var(--bal-panel-d); border: 0; color: inherit; font-family: inherit; font-size: 15px; line-height: 1.15; width: 100%; cursor: pointer; margin-top: 4px; }
+.dv-offer { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; border-radius: 10px; background: var(--bal-panel-d); border: 0; color: inherit; font-family: inherit; font-size: 15px; line-height: 1.15; width: 100%; cursor: pointer; margin-top: 4px; }
 .dv-offer b { font-weight: normal; display: block; font-size: 18px; }
 .dv-offer[disabled] { opacity: .5; cursor: default; }
 .dv-offer.is-sold { visibility: hidden; }
-.dv-ico { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--bal-purple); }
-.dv-ico.is-good { background: var(--bal-orange); }
+.dv-ico { width: 44px; height: 44px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: #4d3a60; box-shadow: inset 0 0 0 2px #8867a5; }
+.dv-ico.is-good { background: #5b3a16; box-shadow: inset 0 0 0 2px #c77a26; } .dv-ico .dv-pic { --s: 34px; }
 .dv-price { color: var(--bal-money); font-size: 20px; white-space: nowrap; }
 .dv-shop-acts { display: flex; gap: 6px; margin-top: 6px; } .dv-shop-acts .bal-btn { flex: 1; }
 .dv-hint { font-size: 14px; color: var(--bal-text-muted); text-align: center; }
+.dv-mid .dv-hint { color: #d8cfc4; text-shadow: 0 1px 0 #000; }
+.sr-howto .dv-n { font-size: 15px; margin: 0 3px; vertical-align: -.2em; }
+
 @media (max-width: 820px) {
 	.dv-table { display: flex; flex-direction: column; height: auto; }
-	.dv-mid { order: 0; --cs: min(58px, calc((100vw - 22px) / 9.75)); gap: 8px; padding: 4px 0; }
+	.dv-mid { order: 0; --cs0: min(58px, calc((100vw - 18px) / 9.7)); gap: 8px; padding: 4px 0; }
+	.dv-top { grid-template-columns: auto 1fr; } .dv-say { grid-row: 2; grid-column: 1 / -1; font-size: 18px; min-height: 38px; align-content: center; } .dv-lamps .dv-pic { --s: 26px; }
 	.dv-left { order: 1; flex-direction: row; flex-wrap: wrap; overflow: visible; } .dv-left > * { flex: 1 1 150px; }
-	.dv-right { order: 2; overflow: visible; }
+	.dv-right { order: 2; overflow: visible; } .dv-table.is-shop .dv-right { order: 1; } .dv-table.is-shop .dv-left { order: 2; }
+	.dv-under { min-height: 0; }
 	.dv-modes { gap: 6px; } .dv-modes .bal-btn { min-width: 72px; }
 }
 @media (max-height: 520px) and (min-width: 600px) {
 	.dv-table { display: grid; grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) minmax(150px, 220px); height: 100%; }
-	.dv-mid { --cs: min(48px, calc((100vw - 370px) / 9.75), calc((100dvh - 128px) / 7.5)); gap: 4px; order: 0; padding: 0; }
+	.dv-mid { --cs0: min(48px, calc((100vw - 370px) / 9.7), calc((100dvh - 132px) / 7.7)); gap: 4px; order: 0; padding: 0; }
+	.dv-top { grid-template-columns: 1fr auto 1fr; } .dv-say { grid-row: auto; grid-column: auto; font-size: 14px; min-height: 0; } .dv-top { min-height: 30px; }
+	.dv-lamps .dv-pic { --s: 20px; } .dv-depth { font-size: 13px; } .dv-notches i { width: 6px; height: 6px; }
 	.dv-left { flex-direction: column; flex-wrap: nowrap; overflow-y: auto; order: 0; } .dv-left > * { flex: none; }
 	.dv-right { order: 0; overflow-y: auto; }
 	.dv-side .bal-panel { padding: 4px 8px; }
-	.dv-calc { font-size: 18px; } .dv-say { font-size: 14px; min-height: 16px; } .dv-lamps { font-size: 16px; }
-	.dv-modes .bal-btn { min-width: 70px; }
-	.dv-mid .dv-hint { display: none; }
+	.dv-calc { font-size: 18px; }
+	.dv-offer { grid-template-columns: 32px 1fr auto; font-size: 13px; line-height: 1; padding: 4px 6px; gap: 6px; } .dv-offer b { font-size: 16px; } .dv-offer .dv-price .dv-pic { display: none; } .dv-shop-acts .bal-btn { padding: 4px 6px; min-height: 40px; }
+	.dv-ico { width: 32px; height: 32px; } .dv-ico .dv-pic { --s: 26px; }
+	.dv-modes { flex-wrap: nowrap; gap: 5px; } .dv-modes .bal-btn { min-width: 60px; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+	.dv-mid .dv-hint { display: none; } .dv-under { min-height: 50px; }
+	.dv-table.is-shop .dv-right, .dv-table.is-shop .dv-left { order: 0; }
 }
+@media (hover: none) and (pointer: coarse) { .dv-keys { display: none; } }

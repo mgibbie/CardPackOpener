@@ -7,6 +7,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import * as E from '../../deepvein/js/engine.js';
+import { PICS, COLS, ROWS } from '../../deepvein/js/art.js';
+import { ORE_PIC } from '../../deepvein/js/draw.js';
 import { runAt } from './deepvein_lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../');
@@ -176,6 +178,12 @@ const PLAIN = ['.........', '.*......c', '..cs..*..', '*..g.c...', '...*.m.s.', 
 {
 	const dir = path.join(ROOT, 'deepvein/js'), src = fs.readdirSync(dir).filter((f) => f === 'engine.js' || /^rules/.test(f)).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join(' ;\n').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
 	A(!/Math\.random|Date\.|performance\.|document\.|window\./.test(src), 'the engine uses no clock, no Math.random and no page (a run replays the same everywhere)');
+}
+{
+	// everything the shop sells and the rock hides has a picture of its own (tools/deepvein_art.py draws them)
+	const need = [...Object.keys(E.CHARMS), ...Object.keys(E.GOODS), ...Object.keys(E.ORES).map((k) => ORE_PIC[k])], none = need.filter((n) => !PICS[n] || !fs.existsSync(path.join(ROOT, 'deepvein/art/icons', n + '.png')));
+	const at = Object.values(PICS).map(([x, y]) => (x < COLS && y < ROWS ? x + ',' + y : 'off'));
+	A(need.length >= 18 && !none.length && !at.includes('off') && new Set(at).size === at.length, 'every charm, supply and ore has a picture of its own', none);
 }
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

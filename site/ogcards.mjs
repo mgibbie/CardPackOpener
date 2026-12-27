@@ -8,7 +8,8 @@
 //   og_cards_test.mjs    holds every page, every switcher game and every replay link to it
 // Pure: no DOM, no fetch. The middleware, the tool and the test all import it.
 export const SITE = 'https://www.michaelgibalerio.com';
-export const OG_V = 1;   // bump when the cards are redrawn: message apps keep a link's picture for a long time
+export const OG_V = 1;   // bump when the cards are redrawn: message apps keep a link's picture for a long time (one card redrawn: its own number in REDRAWN)
+const REDRAWN = { deepvein: 2 };
 export const CARDS = [
 	{ id: 'home', name: 'Magepunk', tagline: 'A homebrew universe of games, cards and worlds.', color: '#8867a5',
 		pages: ['index.html', 'learnmagepunk/index.html', 'magepunknews/index.html', 'designwiki/index.html', 'og/index.html', 'watch/index.html'] },
@@ -57,7 +58,7 @@ export const CARDS = [
 		pages: ['b333ps/index.html', 'b333ps/city.html'] },
 ];
 export const cardById = (id) => CARDS.find((c) => c.id === id) || null;
-export const cardImage = (id, replay) => SITE + '/site/og/' + id + (replay ? '-replay' : '') + '.jpg?v=' + OG_V;
+export const cardImage = (id, replay) => SITE + '/site/og/' + id + (replay ? '-replay' : '') + '.jpg?v=' + (REDRAWN[id] || OG_V);
 /** The card of the page at this repo path ('micatro/index.html'), or null. */
 export const cardForPage = (file) => CARDS.find((c) => c.pages.includes(file)) || null;
 /**

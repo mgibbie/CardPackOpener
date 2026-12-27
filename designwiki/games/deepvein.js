@@ -1,6 +1,7 @@
 // deepvein.js — Deepvein on the wiki (#/deepvein). Every wall is drawn in the game's own style from its own engine: the numbers
 // on a tile, what a dig opens and what it scores are what the game would do, so none of it can be out of date.
 import * as E from '../../deepvein/js/engine.js';
+import * as D from '../../deepvein/js/draw.js';
 import { runGame, sharedRules, rulesSection } from './rungame.js';
 import { plural } from './kit.js';
 
@@ -9,29 +10,34 @@ const { W, H, TILES, ENTRANCE, NEAR, ORES } = E;
 const h = (...a) => U.K.h(...a);
 const ORE = Object.keys(ORES), isOre = (c) => ORE.includes(c);
 const at = (x, y) => y * W + x;
+/** The game's own drawings (deepvein/js/draw.js), as parts of a page. */
+const raw = (html) => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstElementChild; };
+const pic = (name, cls, style) => raw(D.pic(name, cls, style)), icon = (name) => `/deepvein/art/icons/${name}.png`;
 
 // ---------------------------------------------------------------- a wall, drawn
-/** o: { wall, open, hard, lit, level: (from a run: a tile shows what it would in the game; without a level, both its numbers), likes: a shape's map, to tint where ore or gas is likelier, last, blast: [tiles], under: show what the closed tiles hide, marks: { tile: 'g' | 'o' }, ring: [tiles], crop: [x, y, w, h], size: a tile's largest side } */
+/** o: { wall, open, hard, lit, level: (from a run: a tile shows what it would in the game; without a level, both its numbers), layer: whose rock (without one, the level's), likes: a shape's map, to tint where ore or gas is likelier, last, blast: [tiles], under: show what the closed tiles hide, marks: { tile: 'g' | 'o' }, ring: [tiles], crop: [x, y, w, h], size: a tile's largest side } */
 export function drawWall(o) {
-  const [x0, y0, w, n] = o.crop || [0, 0, W, H], cells = [];
+  const [x0, y0, w, n] = o.crop || [0, 0, W, H], cells = [], layer = o.layer || (o.level ? E.layerOf(o.level) : 1), solid = (j) => o.open[j] !== '1' || o.wall[j] === '#';
   for (let y = y0; y < y0 + n; y++) for (let x = x0; x < x0 + w; x++) {
     const i = at(x, y), c = o.wall[i], open = o.open[i] === '1', seen = open || o.under;
     const rock = c === '#' ? 'is-pillar' : '', hd = !seen && o.hard && o.hard[i] !== '0' ? o.hard[i] : '', like = !seen && o.likes ? { o: 'is-more-ore', h: 'is-more-ore', x: 'is-more-gas' }[o.likes[i]] || '' : '';
     const cl = ['dv-cell', rock, hd ? 'is-hard' + (hd === '2' ? ' is-cracked' : '') : '', like, rock ? '' : open ? 'is-open' : seen ? 'is-open is-hid' : '', seen && isOre(c) ? 'is-ore' : '', seen && c === '*' ? 'is-gas' : '', i === o.last ? 'is-last' : '', (o.blast || []).includes(i) ? 'is-blast' : '', (o.ring || []).includes(i) ? 'is-cursor' : ''].filter(Boolean).join(' ');
     const kids = [];
-    if (seen && c === '*') kids.push('☁');
-    else if (seen && isOre(c)) kids.push(h('span', { class: 'dv-gem', style: 'background:' + ORES[c].color }));
-    if (hd === '2') kids.push(h('span', { class: c === '*' ? 'dv-in-gas' : 'dv-in-safe' }, c === '*' ? '☁' : '✓'));
-    if (open && c !== '*' && c !== '#') { const k = o.level ? E.shows(o, i) : E.clues(o.wall, o.open, i); if (k.sum) kids.push(h('span', { class: 'n-sum' }, k.sum)); if (k.gas) kids.push(h('span', { class: 'n-gas' }, k.gas)); if (k.ore) kids.push(h('span', { class: 'n-ore' }, k.ore)); }
-    if (!seen && o.marks && o.marks[i]) kids.push(h('span', { class: o.marks[i] === 'g' ? 'dv-mark-g' : 'dv-mark-o' }, o.marks[i] === 'g' ? '✖' : '◆'));
-    cells.push(h('div', { class: cl }, kids));
+    if (seen && c === '*') kids.push(pic('gas', 'dv-gas'));
+    else if (seen && isOre(c)) kids.push(raw(D.gem(c)));
+    if (hd === '2') kids.push(c === '*' ? pic('gas', 'dv-in-gas') : pic('safe', 'dv-in-safe'));
+    if (open && c !== '*' && c !== '#') { const k = o.level ? E.shows(o, i) : E.clues(o.wall, o.open, i); for (const n of ['gas', 'ore', 'sum']) if (k[n]) kids.push(raw(D.chip(n, k[n]))); }
+    if (!seen && o.marks && o.marks[i]) kids.push(o.marks[i] === 'g' ? pic('mark_gas', 'dv-mark-g') : pic('mark_ore', 'dv-mark-o'));
+    cells.push(h('div', { class: cl, style: D.tileStyle(layer, i, rock ? 'pillar' : open ? 'open' : hd ? (hd === '2' ? 'cracked' : 'hard') : 'rock', solid) }, kids));
   }
   return h('div', { class: 'gw-dv' + (o.big ? ' big' : ''), 'data-pic': 'wall', style: `--n:${w}`, role: 'img', 'aria-label': 'A wall of rock' }, h('div', { class: 'dv-wall', style: `grid-template-columns:repeat(${w}, var(--cs))` }, cells));
 }
 /** What of a run is drawn. */
 const of = (S) => ({ wall: S.wall, open: S.open, hard: S.hard, lit: S.lit, level: S.level });
-const lamps = (n, out = 0) => U.P.many(n, 0, (i) => h('span', { class: 'gw-dv-lamp' + (i >= n - out ? ' is-out' : '') }, '🔦'));
-const icons = (n, plus, ch) => U.P.many(n, plus, () => ch);
+const lamps = (n, out = 0) => U.P.many(n, 0, (i) => pic(i >= n - out ? 'lamp_out' : 'lamp'));
+const icons = (n, plus, name) => U.P.many(n, plus, () => pic(name));
+/** A charm's picture, as its shop shows it. x: its id, or which of them all. */
+const badge = (x) => h('span', { class: 'dv-ico', 'data-pic': 'charm' }, pic(typeof x === 'number' ? Object.keys(E.CHARMS)[x] : x));
 
 // ---------------------------------------------------------------- walls to show things on
 // (one wall for every example; what is around the top middle is always clear, as in the game)
@@ -74,8 +80,8 @@ const SAY = {
 const charmRuns = (id) => { const c = CHARM[id], o = { digs: c.digs }; return [play(c.acts, [], o), play(c.acts, [id], o)]; };
 function charmArt(c, big) {
   const o = big ? { big, crop: [0, 0, W, H] } : { crop: CROP };
-  if (c.id === 'pack') return icons(E.DIGS[0], 3, '⛏');
-  if (c.id === 'blaster') return icons(1, 1, '🧨');
+  if (c.id === 'pack') return icons(E.DIGS[0], 3, 'pick');
+  if (c.id === 'blaster') return icons(1, 1, 'dynamite');
   const r = play(CHARM[c.id].acts, [c.id], { digs: CHARM[c.id].digs });
   if (c.id === 'canary') return h('div', { class: 'gw-rg-scene' }, drawn(r, { ...o, crop: big ? o.crop : [0, 0, 6, 4] }), lamps(E.LAMPS));
   return scene(r, o);
@@ -94,7 +100,7 @@ function charmBody(c) {
 const found = (l) => (l.hit ? 'Gas' : isOre(l.found) ? ORES[l.found].name : 'Nothing');
 /** What an ore scores on its own, with these charms: dug on a wall that holds only it. */
 const oreWorth = (o, charms = []) => { const i = at(4, 3), wall = '.'.repeat(i) + o + '.'.repeat(TILES - i - 1); return play([[4, 3]], charms, { wall }).last.chips; };
-const gem = (o) => h('span', { class: 'dv-gem', style: 'background:' + ORES[o].color });
+const gem = (o) => raw(D.gem(o));
 const blastFigs = () => {
   const { P } = U, before = play([]), after = play([[2, 3, 'blast']]), hit = [at(2, 3), ...NEAR[at(2, 3)]];
   return [P.fig(drawn(before, { blast: hit }), 'Aimed at the tile in the middle, it opens the 9 marked.'), P.fig(h('div', { class: 'gw-rg-scene' }, drawn(after, { blast: hit, last: undefined }), h('p', { class: 'gw-rg-sum' }, 'Ore collected: ', h('b', null, E.fmt(after.last.gained)))), 'The gas is burnt off and no lamp goes out. The ore is collected at x1, whatever your run of ore.')];
@@ -104,14 +110,13 @@ const blastFigs = () => {
 const TILE_ID = { c: 'copper', s: 'silver', g: 'gold', m: 'gem', '*': 'gas', '.': 'rock', '#': 'pillar', h: 'hard' };
 const countOf = (l, c) => [...E.makeWall('wiki', l).wall].filter((x) => x === c).length;
 const LV = Array.from({ length: E.LEVELS }, (_, i) => i + 1);
-const oneTile = (c, big) => { const i = at(4, 3), wall = '.'.repeat(i) + c + '.'.repeat(TILES - i - 1); return drawWall({ wall, open: '0'.repeat(i) + '1' + '0'.repeat(TILES - i - 1), crop: [4, 3, 1, 1], big }); };
-const gemSvg = (c) => `<rect x="2" y="2" width="44" height="44" rx="7" fill="#332a1f"/><rect x="13" y="13" width="22" height="22" rx="3" fill="${c}" transform="rotate(45 24 24)"/>`;
+const oneTile = (c, big, layer) => { const i = at(4, 3), wall = '.'.repeat(i) + c + '.'.repeat(TILES - i - 1); return drawWall({ wall, open: '0'.repeat(i) + '1' + '0'.repeat(TILES - i - 1), crop: [4, 3, 1, 1], big, layer }); };
 const TILE = [
-  ...ORE.map((c) => ({ id: TILE_ID[c], c, name: ORES[c].name, text: `${ORES[c].chips} Chips.`, icon: gemSvg(ORES[c].color), spot: { c: [2, 2], s: [3, 2], g: [3, 3], m: [5, 4] }[c] })),
-  { id: 'gas', c: '*', name: 'Gas', text: 'Puts out a lamp and ends your run of ore.', icon: '<rect x="2" y="2" width="44" height="44" rx="7" fill="#5a1f1c"/><path d="M14 32a7 7 0 0 1 1-14 10 10 0 0 1 19 2 6 6 0 0 1 0 12z" fill="#fff"/>', spot: [1, 1] },
-  { id: 'hard', c: 'h', name: 'Hard rock', text: 'Takes two digs. The first cracks it and shows whether gas is inside.', icon: '<rect x="2" y="2" width="44" height="44" rx="7" fill="#3d404a"/><path d="M4 30 30 4M10 44 44 10M26 46 46 26" stroke="#6b6f7d" stroke-width="5"/>' },
-  { id: 'pillar', c: '#', name: 'Pillar', text: 'Solid stone. It cannot be dug or blasted.', icon: '<rect x="2" y="2" width="44" height="44" rx="7" fill="#a4a7ad"/><rect x="2" y="2" width="44" height="8" rx="4" fill="#dfe2e6"/><rect x="2" y="38" width="44" height="8" rx="4" fill="#595c62"/>' },
-  { id: 'rock', c: '.', name: 'Empty rock', text: 'No ore and no gas. It shows its two numbers.', icon: '<rect x="2" y="2" width="44" height="44" rx="7" fill="#2a211b"/><text x="8" y="24" font-family="monospace" font-weight="bold" font-size="20" fill="#ff7b70">2</text><text x="28" y="42" font-family="monospace" font-weight="bold" font-size="20" fill="#f3b958">1</text>', spot: [4, 2] },
+  ...ORE.map((c) => ({ id: TILE_ID[c], c, name: ORES[c].name, text: `${ORES[c].chips} Chips.`, img: icon(D.ORE_PIC[c]), spot: { c: [2, 2], s: [3, 2], g: [3, 3], m: [5, 4] }[c] })),
+  { id: 'gas', c: '*', name: 'Gas', text: 'Puts out a lamp and ends your run of ore.', img: icon('gas'), spot: [1, 1] },
+  { id: 'hard', c: 'h', name: 'Hard rock', text: 'Takes two digs. The first cracks it and shows whether gas is inside.', img: icon('hard') },
+  { id: 'pillar', c: '#', name: 'Pillar', text: 'Solid stone. It cannot be dug or blasted.', img: icon('pillar') },
+  { id: 'rock', c: '.', name: 'Empty rock', text: 'No ore and no gas. It shows its two numbers.', img: icon('open'), spot: [4, 2] },
 ];
 const span = (l) => { const lo = Math.min(...l), hi = Math.max(...l); return lo === hi ? String(lo) : `${lo} to ${hi}`; };
 const ORES_IN = span(LV.map(E.oreCount)), DIGS_IN = span(E.DIGS);
@@ -119,7 +124,7 @@ const HARD = [at(2, 2), at(1, 1), at(3, 3)], hardWall = [...WALL].map((_, i) => 
 const cracked = (acts) => play(acts, [], { level: 5, hard: hardWall });
 const tiles = {
   label: 'In the rock', kind: 'Tile', short: 'Four ores, gas, hard rock and pillars.', sub: `Every wall hides ${ORES_IN} ores. The deeper you go, the richer they are, and the more gas there is.`, grid: 'mons', items: TILE,
-  art: (x, big) => (x.id === 'hard' ? drawn(cracked([]), { big, crop: big ? [0, 0, 6, 5] : [2, 2, 1, 1], last: undefined }) : x.id === 'pillar' ? (big ? shapeArt(shapes.items[3], true) : oneTile('#')) : x.id === 'rock' ? (big ? drawn(play([[4, 2]]), { big }) : drawn(play([[4, 2]]), { crop: [4, 2, 1, 1] })) : oneTile(x.c, big)),
+  art: (x, big) => (x.id === 'hard' ? drawn(cracked([]), { big, crop: big ? [0, 0, 6, 5] : [2, 2, 1, 1], last: undefined }) : x.id === 'pillar' ? (big ? shapeArt(shapes.items[3], true) : oneTile('#', false, 2)) : x.id === 'rock' ? (big ? drawn(play([[4, 2]]), { big }) : drawn(play([[4, 2]]), { crop: [4, 2, 1, 1] })) : oneTile(x.c, big)),
   cover: () => h('div', { class: 'gw-dv-row' }, [...ORE, '*'].map((c) => oneTile(c))),
   facts: (x) => (x.id === 'hard' ? [['Digs to open', 2], ['Found in', layerLink(3)], ['How many', '8 on each wall'], ['What it hides', 'Ore is 3 times as likely as in the rock around it'], ['Dynamite', 'Opens it at once']] : x.id === 'pillar' ? [['Found in', layerLink(2)], ['How many', '7 or 8 on each wall'], ['Tiles beside one', 'Show a single number'], ['A free pocket', 'Stops at it'], ['Dynamite', 'Leaves it standing']] : [['Chips', x.spot && isOre(x.c) ? ORES[x.c].chips : null], ['Two of them in a row', isOre(x.c) ? E.fmt(ORES[x.c].chips * 3) + ' in all' : null], ['On level 1', plural(countOf(1, x.c), 'tile')], ['On level 8', plural(countOf(8, x.c), 'tile')], ['Dug past the target', isOre(x.c) ? '+' + plural(E.HAUL[x.c], 'coin') + ' in the haul' : x.c === '*' ? 'The haul is lost' : null], ['Lamps', x.c === '*' ? `${E.LAMPS} for the whole run` : null]]),
   body: (x) => {
@@ -134,13 +139,12 @@ const tiles = {
 };
 
 // ---------------------------------------------------------------- the shop's goods
-const GOOD_ICON = { dynamite: '🧨', oil: '🔦', bigpack: '🎒' };
 const GOOD_ODDS = { dynamite: 0.27, oil: 0.16, bigpack: 0.12 };
 const goods = {
   label: 'Supplies', kind: 'Supply', short: 'Dynamite, lamp oil and a bigger pack.', sub: 'Sold beside the charms. You can buy the same one again and again.', grid: 'scenes',
-  items: Object.values(E.GOODS).map((g) => ({ ...g, icon: `<text x="24" y="36" font-size="34" text-anchor="middle">${GOOD_ICON[g.id]}</text>` })),
+  items: Object.values(E.GOODS).map((g) => ({ ...g, img: icon(g.id) })),
   meta: (x) => plural(x.price, 'coin'),
-  art: (x, big) => (x.id === 'dynamite' ? drawn(play([[2, 3, 'blast']]), { big, last: undefined, crop: big ? undefined : [0, 1, 7, 4], blast: [at(2, 3), ...NEAR[at(2, 3)]] }) : x.id === 'oil' ? U.P.many(E.LAMPS - 1, 1, () => '🔦') : icons(E.DIGS[0], 1, '⛏')),
+  art: (x, big) => (x.id === 'dynamite' ? drawn(play([[2, 3, 'blast']]), { big, last: undefined, crop: big ? undefined : [0, 1, 7, 4], blast: [at(2, 3), ...NEAR[at(2, 3)]] }) : x.id === 'oil' ? U.P.many(E.LAMPS - 1, 1, () => pic('lamp')) : icons(E.DIGS[0], 1, 'pick')),
   facts: (x) => [['Price', plural(x.price, 'coin')], ['Each offer is one', Math.round(GOOD_ODDS[x.id] * 100) + '% of the time'], ['You begin with', { dynamite: '1', oil: plural(E.LAMPS, 'lamp'), bigpack: DIGS_IN + ' digs a level' }[x.id]]],
   body: (x) => {
     const { K, P } = U;
@@ -178,30 +182,29 @@ const levels = {
 
 // ---------------------------------------------------------------- the layers and the shapes of their walls
 const layerLink = (n) => U.K.link(U.K.at('layers', E.LAYERS[n - 1].id), E.LAYERS[n - 1].name);
-const LAYER_TINT = ['#6d5a4b', '#a4a7ad', '#4a4d58', '#5a4a86'];
 /** A wall of that shape: the first one the game makes, the right way round (or mirrored). */
 const shaped = (x, flip = false) => { for (let n = 0; ; n++) { const l = x.layer * 2 - 1, m = E.makeWall('shape' + n, l); if (m.layout === x.id && m.flip === flip) return level(l, 'shape' + n); } };
 /** Its shape alone, all closed: pillars, hard rock, and a tint where ore or gas is likelier. */
-const shapeArt = (x, big, flip = false) => { const map = E.shapeMap({ layout: x.id, flip }); return drawWall({ big, wall: [...map].map((c) => (c === '#' ? '#' : '.')).join(''), open: '0'.repeat(TILES), hard: [...map].map((c) => (c === 'h' ? '1' : '0')).join(''), likes: map }); };
+const shapeArt = (x, big, flip = false) => { const map = E.shapeMap({ layout: x.id, flip }); return drawWall({ big, layer: x.layer, wall: [...map].map((c) => (c === '#' ? '#' : '.')).join(''), open: '0'.repeat(TILES), hard: [...map].map((c) => (c === 'h' ? '1' : '0')).join(''), likes: map }); };
 const shapes = {
   label: 'Wall shapes', kind: 'Shape', short: 'Twelve, three for each layer.', sub: 'Each layer has three. A run gets one of them a level, sometimes mirrored. Gold tint: ore is likelier there. Red tint: gas is.', grid: 'scenes',
-  items: Object.entries(E.LAYOUTS).map(([id, x]) => ({ id, name: x.name, layer: x.layer, text: E.shapeText({ layout: id, flip: false }) + '.', icon: `<rect x="2" y="2" width="44" height="44" rx="7" fill="${LAYER_TINT[x.layer - 1]}"/>` })),
+  items: Object.entries(E.LAYOUTS).map(([id, x]) => ({ id, name: x.name, layer: x.layer, text: E.shapeText({ layout: id, flip: false }) + '.', img: icon('layer' + x.layer) })),
   groups: E.LAYERS.map((l) => ({ title: l.name, test: (x) => x.layer === l.n })),
-  art: (x, big) => shapeArt(x, big), meta: (x) => E.LAYERS[x.layer - 1].name,
+  cover: () => shapeArt(shapes.items[4]), art: (x, big) => shapeArt(x, big), meta: (x) => E.LAYERS[x.layer - 1].name,
   facts: (x) => { const n = (c) => E.LAYOUTS[x.id].map.join('').split(c).length - 1; return [['Layer', layerLink(x.layer)], ['Levels', `${x.layer * 2 - 1} and ${x.layer * 2}`], ['Pillars', n('#') || null], ['Hard tiles', n('h') || null], ['Comes up', '1 time in 3 on those levels']]; },
   body: (x) => { const S = shaped(x), M = shaped(x, true); return [U.K.sect('One of its walls', null, U.P.figs(U.P.fig(drawWall(of(S)), 'As you find it.'), U.P.fig(drawWall({ ...of(S), under: true }), 'What the rock hides.'))), U.K.sect('Mirrored', null, U.P.figs(U.P.fig(shapeArt(x, false, true), 'The same shape, turned round.'), U.P.fig(drawWall({ ...of(M), under: true }), 'A wall of it.')))]; },
 };
 const shapeGrid = (n) => U.K.grid('scenes', shapes.items.filter((x) => x.layer === n).map((x) => U.K.tile({ href: U.K.at('shapes', x.id), cls: 'scn', art: shapeArt(x, false), name: x.name, text: x.text })));
 const layers = {
   label: 'Layers', kind: 'Layer', short: 'Four, of two levels each, and each with a rule of its own.', sub: 'A run goes down through four layers, two levels in each.', grid: 'scenes',
-  items: E.LAYERS.map((l) => ({ id: l.id, n: l.n, name: l.name, text: l.text + '.', icon: `<rect x="2" y="2" width="44" height="44" rx="7" fill="${LAYER_TINT[l.n - 1]}"/><text x="24" y="33" font-size="26" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#fff">${l.n}</text>` })),
+  items: E.LAYERS.map((l) => ({ id: l.id, n: l.n, name: l.name, text: l.text + '.', img: icon('layer' + l.n) })),
   art: (x, big) => drawWall({ ...of(level(x.n * 2, 'wiki', 5)), big }), meta: (x) => `Levels ${x.n * 2 - 1} and ${x.n * 2}`,
   facts: (x) => [['Levels', h('span', null, [1, 0].map((k) => [U.K.link(U.K.at('levels', String(x.n * 2 - k)), 'Level ' + (x.n * 2 - k)), k ? ', ' : '']))], ['Digs', span([E.DIGS[x.n * 2 - 2], E.DIGS[x.n * 2 - 1]])], ['Targets', [2, 1].map((k) => E.fmt(E.TARGETS[x.n * 2 - k])).join(', then ')]],
   body: (x) => [U.K.sect('Its rule', x.text, U.P.figs(...[() => [U.P.fig(drawn(play([[3, 2]])), 'Red counts gas, gold counts ore.')], pillarFigs, crackFigs, darkFigs][x.n - 1]())), U.K.sect('Its three shapes', null, shapeGrid(x.n))],
 };
 const PILLARS = ['.........', '.*......c', '..cs#.*..', '*..g#c...', '...*#m.s.', '.c...*..c', '*..s...*.'].join('');
 const pillarFigs = () => { const r = play([], [], { level: 3, wall: PILLARS }); return [U.P.fig(drawn(r, { ring: [at(4, 1)], last: undefined }), 'The ringed tile touches a pillar, so it shows one number: 1 silver, and nothing else beside it. Tiles away from the pillars show both numbers.')]; };
-const crackFigs = () => [U.P.fig(drawn(cracked([]), { last: undefined }), 'Three hard tiles, as you find them.'), U.P.fig(drawn(cracked([[2, 2], [1, 1]])), 'Two are cracked. ✓ is safe, ☁ has gas inside: leave it, or blast it.'), U.P.fig(h('div', { class: 'gw-rg-scene' }, drawn(cracked([[2, 2], [2, 2]])), sum(cracked([[2, 2], [2, 2]]).last)), 'A second dig opens the safe one. Cracking a tile does not end your run of ore.')];
+const crackFigs = () => [U.P.fig(drawn(cracked([]), { last: undefined }), 'Three hard tiles, as you find them.'), U.P.fig(drawn(cracked([[2, 2], [1, 1]])), ['Two are cracked. ', pic('safe'), ' is safe, ', pic('gas'), ' has gas inside: leave it, or blast it.']), U.P.fig(h('div', { class: 'gw-rg-scene' }, drawn(cracked([[2, 2], [2, 2]])), sum(cracked([[2, 2], [2, 2]]).last)), 'A second dig opens the safe one. Cracking a tile does not end your run of ore.')];
 const darkFigs = () => { const o = { level: 7 }, a = play([[3, 2]], [], o), b = play([[7, 5]], [], o); return [U.P.fig(drawn(a), 'Beside a free pocket the tiles are lit, and show both numbers.'), U.P.fig(drawn(b, { ring: [at(7, 5)] }), 'Away from one, a tile shows a single number: gas and ore together.')]; };
 /** Digging on: past the target, ore by ore. */
 const ONWARD = [[2, 2], [3, 2], [3, 3], [5, 4]];
@@ -235,15 +238,15 @@ const rules = [
     body: () => [U.K.sect('Gas on each level', null, U.P.bars(LV.map((l) => ({ name: 'Level ' + l, n: E.gasCount(l), href: U.K.at('levels', String(l)), color: '#c0453d' }))))] },
   { id: 'blast', name: 'Blasting', text: 'Dynamite opens a tile and all 8 around it, safely.', art: (big) => goods.art({ id: 'dynamite' }, big), facts: () => [['You begin with', '1'], ['Costs a dig', 'No'], ['Gas', 'Burnt off: no lamp goes out'], ['Ore', 'Collected at x1']], body: () => [U.K.sect('Before and after', null, U.P.figs(blastFigs()))] },
   { id: 'marks', name: 'Marks', text: 'Notes you leave on the rock: gas here, or ore here.', art: (big) => drawn(play([]), { big, crop: big ? undefined : [0, 0, 5, 4], marks: { [at(1, 1)]: 'g', [at(2, 2)]: 'o', [at(3, 2)]: 'o' } }),
-    facts: () => [['Mark once', h('span', { class: 'dv-mark-g' }, '✖ gas')], ['Twice', h('span', { class: 'dv-mark-o' }, '◆ ore')], ['Three times', 'Clear again'], ['A tile marked as gas', 'Cannot be dug by mistake']], body: () => [] },
+    facts: () => [['Mark once', h('span', { class: 'gw-dv-ore' }, pic('mark_gas'), 'gas')], ['Twice', h('span', { class: 'gw-dv-ore' }, pic('mark_ore'), 'ore')], ['Three times', 'Clear again'], ['A tile marked as gas', 'Cannot be dug by mistake']], body: () => [] },
   ...sharedRules(E, U, { seed: 'pick', start: 4, leftover: '1 more for every 2 digs left, besides your haul', charmArt, kinds: [['A charm', 0.45, '#/deepvein/charms'], ['Dynamite', 0.27, '#/deepvein/goods/dynamite'], ['Lamp Oil', 0.16, '#/deepvein/goods/oil'], ['Bigger Pack', 0.12, '#/deepvein/goods/bigpack']],
-    offer: (o) => (o.t === 'charm' ? { name: E.CHARMS[o.id].name, text: E.CHARMS[o.id].text, art: U.P.charmDot(), href: U.K.at('charms', o.id) } : { name: E.GOODS[o.id].name, text: E.GOODS[o.id].text, art: GOOD_ICON[o.id], href: U.K.at('goods', o.id) }) }),
+    offer: (o) => (o.t === 'charm' ? { name: E.CHARMS[o.id].name, text: E.CHARMS[o.id].text, art: badge(o.id), href: U.K.at('charms', o.id) } : { name: E.GOODS[o.id].name, text: E.GOODS[o.id].text, art: h('span', { class: 'dv-ico is-good' }, pic(o.id)), href: U.K.at('goods', o.id) }) }),
 ];
 
 export const { view, search, PAGES, undrawn } = runGame({
   id: 'deepvein', name: 'Deepvein', css: '/deepvein/css/deepvein.css', E, U,
   lead: `Dig a wall of rock for ore, reading the numbers to keep clear of the gas. ${E.LEVELS} levels in four layers, ${DIGS_IN} digs each, and ${E.LAMPS} lamps for the lot.`,
-  levels, charms: { does: Object.fromEntries(Object.entries(CHARM).map(([k, v]) => [k, v.does])), odds: 0.45, art: charmArt, body: charmBody },
+  levels, charms: { does: Object.fromEntries(Object.entries(CHARM).map(([k, v]) => [k, v.does])), odds: 0.45, art: charmArt, body: charmBody, badge, img: icon },
   sections: { rules: rulesSection(rules), layers, shapes, tiles, levels: 'levels', charms: 'charms', goods },
   overview: () => { const a = level(1), b = level(1, 'wiki', 6); return [U.K.sect('A wall, dug', null, U.P.figs(U.P.fig(drawWall(of(a)), 'A level as you find it.'), U.P.fig(drawWall({ ...of(b), last: b.last.at }), 'After 6 digs.'), U.P.fig(drawWall({ ...of(b), under: true }), 'What the rest of the rock hides.')))]; },
 });

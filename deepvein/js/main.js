@@ -9,22 +9,27 @@
 //   A run of rules 1 or 2 (engine.js) is drawn here too: its view has no layer, no hard rock and nothing to dig on for.
 //   ?spectate=<user> and ?replay=<seed>.<actions> draw the same wall from the engine's view, read-only
 import * as E from './engine.js';
+import { pic, gem, chip, tileStyle, rockSpot, apart, ORE_PIC } from './draw.js';
 import { startSolo, h, btn, esc, sfx, keyLabel } from '/site/solorun.js';
 
 let cursor = E.ENTRANCE + E.W;  // the tile the keys are on
 let mode = 'dig';               // what a click does: 'dig' | 'mark' | 'blast'
 let marks = {};                 // tile -> 'g' (gas, I think) | 'o' (ore, I think): the player's own notes for this level
 let marksFor = '';              // the level those notes belong to
-let fresh = new Set(), freshTimer = null;   // the tiles just opened (they pop in)
+let fresh = new Set(), freshTimer = null;   // the tiles just opened (they come down, in a wave from the one dug)
+let dugAt = 0;                  // when that was (a redraw meanwhile goes on where the wave was)
+let struck = null;              // the newest action, while it is being shown: { hit, saved, blast, crack, lost: the ore in a row it ended }
+let flying = null;              // the ores it dug, on their way to the score (once, after the redraw)
 let prevReached = false;        // was the target already reached before the newest action?
 let ctx = null;
 const el = {};
-const gem = (k) => `<span class="dv-gem" style="background:${E.ORES[k].color}"></span>`;
+const SHOW = 420;               // ms: nothing of a dig is still moving after this, and a new dig never waits for it
+const LAYER = ['#b07a4a', '#cfc7ae', '#77809a', '#9a7be0'];   // the layers' colours, on the depth marker
 const isOre = (k) => !!E.ORES[k];
 
 function build(table, c) {
 	ctx = c;
-	table.classList.add('dv-table');
+	table.classList.add('dv-table'); el.root = table;
 	el.left = h('div', 'dv-side dv-left'); el.mid = h('div', 'dv-mid'); el.right = h('div', 'dv-side dv-right');
 	table.append(el.left, el.mid, el.right);
 	cursor = E.ENTRANCE + E.W; mode = 'dig'; marks = {}; marksFor = '';
@@ -56,16 +61,18 @@ function goUp() {
 	if (!V.reached) { sfx.error(); ctx.toast('Reach the target first'); return; }
 	ctx.act({ t: 'up' });
 }
+/** A part of the line that says how a dig scored: it is there at once, and pops up in its turn. */
+const pop = (cls, text, ms) => `<span class="${cls}${struck ? ' dv-pop' : ''}"${struck ? ` style="--d:${ms}ms"` : ''}>${text}</span>`;
 function say(V) {
 	const L = V.last;
 	if (V.phase === 'shop') return `Level ${V.level} cleared` + (L && L.pay ? ': ' + coins(L.pay) : '');
-	if (!L || L.level !== V.level) return V.phase !== 'play' ? '' : V.layer === 4 ? 'It is dark: one number, gas and ore together' : 'Red: gas beside that tile. Gold: ore beside it.';
+	if (!L || L.level !== V.level) return V.phase !== 'play' ? '' : V.layer === 4 ? 'It is dark: one number, gas and ore together' : `${chip('gas', 2)} gas beside that tile. ${chip('ore', 3)} ore beside it.`;
 	const first = V.reached && !L.haul && prevReached === false ? '. Target reached!' : '';
 	if (L.t === 'blast') return (L.gained ? `Blast: ${E.fmt(L.gained)} Chips of ore collected` : 'Blast: no ore there') + (L.haul ? ', ' + coins(L.haul) + ' to the haul' : '') + first;
 	if (L.cracked) return hardOf(V, L.at) === 'g' ? 'Cracked: there is gas inside' : 'Cracked: it is safe. Dig it again to open it';
 	if (L.hit) return (L.saved ? 'Gas! The canary took it: no lamp lost' : 'Gas! A lamp went out') + (V.reached ? ', and the haul is gone' : '');
 	if (L.haul) return `${E.ORES[L.found].name}: ${coins(L.haul)} to the haul`;
-	if (isOre(L.found)) return `${E.ORES[L.found].name}: <span class="bal-t-blue">${L.chips}</span> x <span class="bal-t-red">${L.mult}</span> = <span class="bal-t-attn">${E.fmt(L.gained)}</span>` + first;
+	if (isOre(L.found)) return `${E.ORES[L.found].name}: ${pop('bal-t-blue', L.chips, 60)} x ${pop('bal-t-red', L.mult, 140)} = ${pop('bal-t-attn', E.fmt(L.gained), 230)}` + first;
 	return L.opened.length > 1 ? `Nothing here: a pocket of ${L.opened.length} tiles opened` : 'Nothing here';
 }
 function render(V) {
@@ -74,6 +81,8 @@ function render(V) {
 	if (marksFor !== key) { marks = {}; marksFor = key; }
 	for (const i of Object.keys(marks)) if (V.cells[i]) delete marks[i];
 	if (!play) mode = 'dig';
+	const layer = V.layer || 1, wave = Math.max(1, ...[...fresh].map((i) => apart(V.last ? V.last.at : -1, i))), wait = (i) => Math.round(apart(V.last ? V.last.at : -1, i) * Math.min(30, 120 / wave));
+	document.body.dataset.layer = layer;
 
 	// ---- left
 	el.left.innerHTML = '';
@@ -84,50 +93,63 @@ function render(V) {
 		<div class="bal-bar"><div class="bal-bar-fill bal-blue" style="width:${Math.min(100, (100 * V.score) / V.target)}%"></div></div>`));
 	if (V.pay) el.left.appendChild(h('div', 'bal-panel dv-pay', `<div class="sr-stat"><span>Haul</span><b class="bal-t-money" id="dv-haul">${V.haul}</b></div>
 		<div class="dv-hint">Going up pays ${[[V.pay.base, 'for the level'], [V.pay.digs, 'for digs left'], [V.pay.haul, 'haul'], [V.pay.piggy, 'Piggy Bank']].filter((x) => x[0]).map((x) => x.join(' ')).join(' + ')}. Ore adds to the haul. Gas empties it.</div>`));
-	el.left.appendChild(h('div', 'bal-panel', `<div class="dv-calc"><span>Next ore</span><span class="dv-mult" id="dv-mult">x${V.mult}</span></div><div class="dv-hint">${V.streak ? V.streak + ' ore in a row' : 'Ore in a row raises Mult'}</div>`));
-	let lamps = ''; for (let i = 0; i < Math.max(E.LAMPS, V.lamps); i++) lamps += `<span class="${i < V.lamps ? '' : 'off'}">🔦</span>`;
-	el.left.appendChild(h('div', 'bal-panel', `<div class="sr-stat"><span>Digs</span><b class="bal-t-blue" id="dv-digs">${V.digs}</b></div>
-		<div class="sr-stat"><span>Lamps</span><span class="dv-lamps" id="dv-lamps" data-n="${V.lamps}">${lamps}</span></div>
-		<div class="sr-stat"><span>Dynamite</span><b class="bal-t-attn" id="dv-dyn">${V.dynamite}</b></div>
-		<div class="sr-stat"><span>Coins</span><b class="bal-t-money" id="dv-coins">${V.coins}</b></div>
+	el.left.appendChild(h('div', 'bal-panel', `<div class="dv-calc"><span>Next ore</span><span class="dv-mult" id="dv-mult">x${V.mult}</span></div><div class="dv-links" aria-hidden="true">${links(V)}</div><div class="dv-hint">${V.streak ? V.streak + ' ore in a row' : 'Ore in a row raises Mult'}</div>`));
+	el.left.appendChild(h('div', 'bal-panel', `<div class="sr-stat"><span>${pic('pick')} Digs</span><b class="bal-t-blue" id="dv-digs">${V.digs}</b></div>
+		<div class="sr-stat"><span>${pic('dynamite')} Dynamite</span><b class="bal-t-attn" id="dv-dyn">${V.dynamite}</b></div>
+		<div class="sr-stat"><span>${pic('coin')} Coins</span><b class="bal-t-money" id="dv-coins">${V.coins}</b></div>
 		<div class="sr-stat"><span>Hidden</span><span id="dv-left">${V.oresLeft} ore · ${V.gasLeft} gas</span></div>`));
 	const ch = h('div', 'bal-panel');
 	ch.appendChild(h('div', 'sr-stat', `<span>Charms</span><span class="bal-muted">${V.charms.length}/${E.MAX_CHARMS}</span>`));
 	const list = h('div', 'dv-charms');
 	V.charms.forEach((id, i) => {
 		const c = E.CHARMS[id], sell = shop && can;
-		const row = h(sell ? 'button' : 'div', 'dv-charm', `<b>${esc(c.name)}${sell ? ` <span class="dv-price">sell +${Math.floor(c.price / 2)}</span>` : ''}</b>${esc(c.text)}`);
+		const row = h(sell ? 'button' : 'div', 'dv-charm', `${pic(id)}<span><b>${esc(c.name)}${sell ? ` <span class="dv-price">sell +${Math.floor(c.price / 2)}</span>` : ''}</b>${esc(c.text)}</span>`);
 		if (sell) { row.type = 'button'; row.dataset.f = '1'; row.dataset.sfx = 'coin'; row.classList.add('b-sell'); row.addEventListener('click', () => ctx.act({ t: 'sell', i })); }
 		list.appendChild(row);
 	});
 	if (!V.charms.length) list.appendChild(h('div', 'bal-muted', 'None yet: the shop sells them.'));
-	if (V.pack) list.appendChild(h('div', 'dv-charm', `<b>Bigger Pack x${V.pack}</b>+${V.pack} ${V.pack === 1 ? 'dig' : 'digs'} every level`));
+	if (V.pack) list.appendChild(h('div', 'dv-charm', `${pic('bigpack')}<span><b>Bigger Pack x${V.pack}</b>+${V.pack} ${V.pack === 1 ? 'dig' : 'digs'} every level</span>`));
 	ch.appendChild(list); el.left.appendChild(ch);
 
 	// ---- the middle: the wall, what a click does
 	el.mid.innerHTML = '';
-	el.mid.appendChild(h('div', 'dv-say', say(V)));
-	const wall = h('div', 'dv-wall');
+	el.mid.style.setProperty('--e', (struck ? Math.round(performance.now() - dugAt) : 0) + 'ms');
+	const top = h('div', 'dv-top');
+	const lamps = h('div', 'dv-lamps', Array.from({ length: Math.max(E.LAMPS, V.lamps) }, (_, i) => pic(i < V.lamps ? 'lamp' : 'lamp_out', struck && struck.hit && !struck.saved && i === V.lamps ? 'is-dying' : '')).join(''));
+	lamps.id = 'dv-lamps'; lamps.dataset.n = V.lamps; lamps.setAttribute('role', 'img'); lamps.setAttribute('aria-label', `${V.lamps} ${V.lamps === 1 ? 'lamp' : 'lamps'} lit`);
+	const depth = h('div', 'dv-depth', `<span>${V.level * 25} m down</span><span class="dv-notches">${Array.from({ length: V.levels }, (_, i) => `<i class="${i + 1 < V.level ? 'is-done' : i + 1 === V.level ? 'is-now' : ''}" style="--c:${V.layer ? LAYER[(i / 2) | 0] : LAYER[0]}"></i>`).join('')}</span>`);
+	depth.setAttribute('role', 'img'); depth.setAttribute('aria-label', `Level ${V.level} of ${V.levels}`);
+	top.append(lamps, h('div', 'dv-say', say(V)), depth);
+	el.mid.appendChild(top);
+	const wall = h('div', 'dv-wall' + (struck && struck.blast ? ' is-shook' : ''));
+	wall.style.setProperty('--dark', Math.min(0.8, 0.34 + 0.14 * Math.max(0, E.LAMPS - V.lamps) + (layer === 4 ? 0.14 : 0)).toFixed(2));
+	const solid = (j) => !V.cells[j] || V.cells[j].hid || V.cells[j].k === '#';
 	const blastSet = play && mode === 'blast' ? new Set([cursor, ...E.NEAR[cursor]]) : null;
 	for (let i = 0; i < E.TILES; i++) {
 		const c = V.cells[i];
 		const hard = c ? '.' : hardOf(V, i);
-		let cls = 'dv-cell b-cell', inner = '';
-		if (c && c.k === '#') cls += ' is-pillar';
+		let cls = 'dv-cell b-cell', inner = '', look = 'rock';
+		if (c && c.k === '#') { cls += ' is-pillar'; look = 'pillar'; }
 		else if (c) {
-			cls += c.hid ? ' is-hid' : ' is-open';
-			if (c.k === '*') { cls += ' is-gas'; inner = '☁'; }
+			cls += c.hid ? ' is-hid' : ' is-open'; look = c.hid ? 'rock' : 'open';
+			if (c.k === '*') { cls += ' is-gas'; inner = pic('gas', 'dv-gas'); }
 			else if (isOre(c.k)) { cls += ' is-ore'; inner = gem(c.k); }
-			if (!c.hid && c.k !== '*') inner += (c.gas ? `<span class="n-gas">${c.gas}</span>` : '') + (c.ore ? `<span class="n-ore">${c.ore}</span>` : '') + (c.sum ? `<span class="n-sum">${c.sum}</span>` : '');
-			if (fresh.has(i)) cls += ' is-new';
+			if (!c.hid && c.k !== '*') inner += (c.gas ? chip('gas', c.gas) : '') + (c.ore ? chip('ore', c.ore) : '') + (c.sum ? chip('sum', c.sum) : '');
+			if (fresh.has(i) && !c.hid) { cls += ' is-new'; inner += `<i class="dv-pic dv-break" style="${rockSpot(layer, i)}"></i>` + (struck && struck.blast ? '<i class="dv-flash"></i>' : ''); }
 			if (V.last && V.last.at === i && V.last.level === V.level) cls += ' is-last';
-		} else if (marks[i]) inner = marks[i] === 'g' ? '<span class="dv-mark-g">✖</span>' : '<span class="dv-mark-o">◆</span>';
-		else if (hard === 'g') inner = '<span class="dv-in-gas">☁</span>';
-		else if (hard === 'r') inner = '<span class="dv-in-safe">✓</span>';
-		if (hard !== '.') cls += hard === 'h' ? ' is-hard' : ' is-hard is-cracked';
+		} else if (marks[i]) inner = marks[i] === 'g' ? pic('mark_gas', 'dv-mark-g') : pic('mark_ore', 'dv-mark-o');
+		else if (hard === 'g') inner = pic('gas', 'dv-in-gas');
+		else if (hard === 'r') inner = pic('safe', 'dv-in-safe');
+		if (hard !== '.') { cls += hard === 'h' ? ' is-hard' : ' is-hard is-cracked'; look = hard === 'h' ? 'hard' : 'cracked'; }
+		if (struck && V.last.at === i) {
+			if (struck.crack) cls += ' is-new';
+			if (!struck.blast) inner += pic(struck.saved ? 'canary' : 'pick', 'dv-swing');
+			if (struck.hit) inner += pic('gas', 'dv-puff');
+		}
 		if (play && ctx.usedKeys && i === cursor) cls += ' is-cursor';
 		if (blastSet && blastSet.has(i)) cls += ' is-blast';
 		const b = h('button', cls, inner);
+		b.style.cssText = tileStyle(layer, i, look, solid) + (fresh.has(i) ? `;--d:${wait(i)}ms` : '');
 		b.type = 'button'; b.dataset.i = i; b.dataset.sfx = 'none'; b.dataset.k = c ? c.k : marks[i] ? 'mark-' + marks[i] : 'rock'; if (hard !== '.') b.dataset.hard = hard;
 		b.setAttribute('aria-label', 'Tile ' + (i + 1) + (c && c.k === '#' ? ': a pillar' : c ? (c.k === '*' ? ': gas' : isOre(c.k) ? ': ' + E.ORES[c.k].name : ': open') + ', ' + (c.sum == null ? c.gas + ' gas and ' + c.ore + ' ore beside it' : c.sum + ' gas or ore beside it')
 			: (hard === 'h' ? ': hard rock' : hard === 'g' ? ': cracked rock, gas inside' : hard === 'r' ? ': cracked rock, safe' : ': rock') + (marks[i] ? ', marked' : '')));
@@ -138,26 +160,29 @@ function render(V) {
 		wall.appendChild(b);
 	}
 	el.mid.appendChild(wall);
+	const under = h('div', 'dv-under');   // (it keeps its height, so the wall stays where it is when the shop opens)
+	el.mid.appendChild(under);
+	el.root.classList.toggle('is-shop', shop);
 	if (play && can) {
 		const modes = h('div', 'dv-modes');
 		const mk = (id, label, cls) => { const b = btn(label, cls + ' b-mode-' + id + (mode === id ? ' is-on' : ''), () => { mode = id; ctx.render(); }); b.setAttribute('aria-pressed', mode === id ? 'true' : 'false'); return b; };
-		const bl = mk('blast', `Blast <span class="bal-muted">${V.dynamite}</span>`, 'bal-orange'); bl.disabled = V.dynamite <= 0;
-		modes.append(mk('dig', 'Dig', 'bal-blue'), mk('mark', 'Mark', 'bal-grey'), bl);
-		if (V.reached) modes.append(btn(`Go up <span class="dv-price">+${V.pay.all}</span>`, 'bal-green b-up', goUp));
-		el.mid.appendChild(modes);
-		el.mid.appendChild(h('div', 'dv-hint', `Arrows move · ${keyLabel('confirm')} dig · ${keyLabel('context')} mark · ${keyLabel('secondary')} blast · ${V.reached ? keyLabel('next') + ' go up · ' : ''}${keyLabel('menu')} menu · a right click marks`));
+		const bl = mk('blast', `${pic('dynamite')}Blast <span class="dv-count">${V.dynamite}</span>`, 'bal-orange'); bl.disabled = V.dynamite <= 0;
+		modes.append(mk('dig', pic('pick') + 'Dig', 'bal-blue'), mk('mark', pic('mark_gas') + 'Mark', 'bal-grey'), bl);
+		if (V.reached) modes.append(btn(`${pic('up')}Go up <span class="dv-count">+${V.pay.all}</span>${pic('coin')}`, 'bal-green b-up', goUp));
+		under.appendChild(modes);
+		under.appendChild(h('div', 'dv-hint dv-keys', `Arrows move · ${keyLabel('confirm')} dig · ${keyLabel('context')} mark · ${keyLabel('secondary')} blast · ${V.reached ? keyLabel('next') + ' go up · ' : ''}${keyLabel('menu')} menu · a right click marks`));
 	}
 
 	// ---- right: the shop, what the wall holds
 	el.right.innerHTML = '';
 	if (shop) {
 		const p = h('div', 'bal-panel dv-shop');
-		p.appendChild(h('div', 'bal-h3', 'Shop'));
+		p.appendChild(h('div', 'bal-h3 dv-shop-h', `<span>Shop</span><span class="dv-price">${V.coins}${pic('coin')}</span>`));
 		V.offers.forEach((o, i) => {
 			if (!o) { p.appendChild(h('div', 'dv-offer is-sold')); return; }
 			const d = o.t === 'charm' ? E.CHARMS[o.id] : E.GOODS[o.id];
-			const ico = o.t === 'charm' ? '<span class="dv-ico">✦</span>' : `<span class="dv-ico is-good">${o.id === 'dynamite' ? '🧨' : o.id === 'oil' ? '🔦' : '🎒'}</span>`;
-			const b = h('button', 'dv-offer b-offer', `${ico}<span><b>${esc(d.name)}</b>${esc(d.text)}</span><span class="dv-price">${o.price}</span>`);
+			const ico = `<span class="dv-ico${o.t === 'charm' ? '' : ' is-good'}">${pic(o.id)}</span>`;
+			const b = h('button', 'dv-offer b-offer', `${ico}<span><b>${esc(d.name)}</b>${esc(d.text)}</span><span class="dv-price">${o.price}${pic('coin')}</span>`);
 			b.type = 'button'; b.dataset.f = '1'; b.dataset.i = i; b.dataset.sfx = 'coin';
 			if (!can || V.coins < o.price || (o.id === 'oil' && V.lamps >= E.MAX_LAMPS)) b.disabled = true;
 			b.addEventListener('click', () => ctx.act({ t: 'buy', i }));
@@ -165,27 +190,59 @@ function render(V) {
 		});
 		if (can) {
 			const acts = h('div', 'dv-shop-acts');
-			const rr = btn(`Reroll <span class="dv-price">${V.reroll}</span>`, 'bal-orange b-reroll', () => ctx.act({ t: 'reroll' })); rr.disabled = V.coins < V.reroll;
+			const rr = btn(`Reroll <span class="dv-count">${V.reroll}</span>${pic('coin')}`, 'bal-orange b-reroll', () => ctx.act({ t: 'reroll' })); rr.disabled = V.coins < V.reroll;
 			acts.append(rr, btn('Next level', 'bal-green b-next', () => ctx.act({ t: 'next' })));
 			p.appendChild(acts);
 		}
 		el.right.appendChild(p);
-		if (ctx.mode === 'normal') el.right.appendChild(h('div', 'dv-hint', `Arrows choose · ${keyLabel('confirm')} buys`));
+		if (ctx.mode === 'normal') el.right.appendChild(h('div', 'dv-hint dv-keys', `Arrows choose · ${keyLabel('confirm')} buys`));
 	}
 	if (V.layer && !shop) el.right.appendChild(h('div', 'bal-panel dv-where', `<b>${E.LAYERS[V.layer - 1].name}</b><div>${esc(E.LAYERS[V.layer - 1].text)}.</div><b>${E.LAYOUTS[V.layout].name}</b><div>${esc(E.shapeText(V))}.</div>`));
 	const copper = V.charms.includes('copper'), cutter = V.charms.includes('cutter'), geo = V.charms.includes('geologist') ? 15 : 0;
 	const worth = (k) => (k === 'c' && copper ? 40 : E.ORES[k].chips * ((k === 'g' || k === 'm') && cutter ? 2 : 1)) + geo;
 	el.right.appendChild(h('div', 'bal-panel', `<div class="dv-legend" id="dv-legend">${Object.values(E.ORES).map((o) => `${gem(o.id)}<span>${esc(o.name)} <span class="bal-t-blue">${worth(o.id)} Chips</span></span>`).join('')}
-		<span class="n-gas" style="color:#ff7b70;text-align:center">2</span><span>tiles beside it that still hide <span style="color:#ff7b70">gas</span></span>
-		<span class="n-ore" style="color:#f3b958;text-align:center">3</span><span>tiles beside it that still hide <span style="color:#f3b958">ore</span></span>
-		${V.layer === 2 || V.layer === 4 ? '<span style="color:#a9d8ff;text-align:center">5</span><span>gas and ore <span style="color:#a9d8ff">together</span></span>' : ''}
-		${V.layer === 3 ? '<span class="dv-key is-hard"></span><span>hard rock: two digs</span>' : ''}</div>`));
+		${chip('gas', 2)}<span>tiles beside it that still hide <span style="color:#ff7b70">gas</span></span>
+		${chip('ore', 3)}<span>tiles beside it that still hide <span style="color:#f3b958">ore</span></span>
+		${V.layer === 2 || V.layer === 4 ? chip('sum', 5) + '<span>gas and ore <span style="color:#a9d8ff">together</span></span>' : ''}
+		${V.layer === 3 ? `<span class="dv-key is-hard" style="${tileStyle(3, 0, 'hard')}"></span>` + '<span>hard rock: two digs</span>' : ''}</div>`));
+	fly();
+}
+/** The chain of ore in a row: a link for each, the last ones when there are many; the links a miss broke are shown breaking. */
+const LINKS = 8;
+function links(V) {
+	const n = Math.min(LINKS, V.streak), broke = struck && struck.lost ? Math.min(LINKS, struck.lost) : 0;
+	return Array.from({ length: Math.max(n, broke) || 1 }, (_, i) => (i < n ? pic('link', struck && i === n - 1 ? 'dv-pop' : '', '--d:120ms') : pic('link_off', broke ? 'dv-pop' : 'is-off', broke ? `--d:${i * 15}ms` : ''))).join('');
+}
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** The ore just dug goes to the score (or the haul), over everything and in nobody's way. */
+function fly() {
+	const go = flying; flying = null;
+	if (!go || still() || !document.body.animate) return;
+	const to = document.getElementById(go.to);
+	if (!to) return;
+	const t = to.getBoundingClientRect();
+	for (const [i, k] of go.ores) {
+		const cell = el.mid.querySelector(`.b-cell[data-i="${i}"]`);
+		if (!cell) continue;
+		const f = cell.getBoundingClientRect(), p = h('div', 'dv-fly', pic(ORE_PIC[k], '', `--s:${Math.round(f.width * 0.7)}px`));
+		p.style.left = f.left + f.width * 0.15 + 'px'; p.style.top = f.top + f.height * 0.15 + 'px';
+		document.body.appendChild(p);
+		const dx = t.left + t.width / 2 - f.left - f.width / 2, dy = t.top + t.height / 2 - f.top - f.height / 2;
+		const a = p.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'translate(0, -30%) scale(1.15)', offset: 0.3 }, { opacity: 1, transform: `translate(${dx}px, ${dy}px) scale(.45)` }], { duration: 300, delay: 90, easing: 'ease-in', fill: 'backwards' });
+		a.onfinish = a.oncancel = () => p.remove();
+		p.style.opacity = 0;
+	}
+	to.classList.add('dv-bump'); to.style.setProperty('--d', '380ms');
 }
 function shown(prev, V) {
 	if (!prev || !V.last || (prev.last && prev.last.n === V.last.n)) return;
 	prevReached = !!prev.reached && prev.level === V.level;
-	fresh = new Set(V.last.opened);
-	clearTimeout(freshTimer); freshTimer = setTimeout(() => { fresh = new Set(); }, 400);
+	const L = V.last, same = prev.level === V.level;
+	fresh = new Set(L.opened); dugAt = performance.now();
+	struck = { hit: !!L.hit, saved: !!L.saved, blast: L.t === 'blast', crack: !!L.cracked, lost: same && !V.streak ? prev.streak : 0 };
+	const ores = (L.opened || []).filter((i) => V.cells[i] && isOre(V.cells[i].k) && !V.cells[i].hid).map((i) => [i, V.cells[i].k]);
+	flying = ores.length && (L.gained || L.haul) ? { ores, to: L.haul && document.getElementById('dv-haul') ? 'dv-haul' : 'dv-score' } : null;
+	clearTimeout(freshTimer); freshTimer = setTimeout(() => { fresh = new Set(); struck = null; }, SHOW);
 	if (V.last.hit) sfx.error(); else if (V.last.gained) sfx.play('chips1', 1 + Math.min(1, V.last.mult * 0.08), 0.7); else sfx.play('cardSlide1', 0.9, 0.5);
 	if (V.last.pay || V.last.haul) setTimeout(() => sfx.coin(), 300);
 }
@@ -210,7 +267,7 @@ ctx = await startSolo({
 	publish: 'publish-deepvein', state: 'deepvein-state', E,
 	howTo: () => `
 		<li>Each level is a wall of rock, ${E.W} tiles wide and ${E.H} deep. Some tiles hide ore, some hide gas. The top middle is already open.</li>
-		<li>An open tile shows two numbers: in <span style="color:#ff7b70">red</span>, how many of the tiles touching it still hide gas; in <span style="color:#f3b958">gold</span>, how many still hide ore. No number means none.</li>
+		<li>An open tile shows two numbers: ${chip('gas', 2)} in <span style="color:#ff7b70">red</span>, how many of the tiles touching it still hide gas; ${chip('ore', 3)} in <span style="color:#f3b958">gold</span>, how many still hide ore. No number means none.</li>
 		<li>You have ${Math.min(...E.DIGS)} to ${Math.max(...E.DIGS)} digs a level. Ore scores its <span class="bal-t-blue">Chips</span> x <span class="bal-t-red">Mult</span>, and Mult goes up by 1 for every ore you dig in a row. An empty dig or gas starts the count again.</li>
 		<li>Gas puts out a lamp. You have ${E.LAMPS} lamps for the whole run. Dynamite opens a tile and all 8 around it safely.</li>
 		<li>Reach the target before your digs run out. Then go up, or dig on: each ore adds coins to your haul (Copper and Silver ${E.HAUL.c}, Gold ${E.HAUL.g}, Diamond ${E.HAUL.m}), but gas empties the haul, and the last lamp still ends the run.</li>
