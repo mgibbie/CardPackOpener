@@ -317,6 +317,66 @@ How often careful play wins when it is given one charm for free in the first sho
 Four are over the 15 points of stage 7 (Lucky Strike, Strongbox, Patience, Geologist) and are looked at again there. The charms at the
 bottom show no gain with the bots, which may be the charms or how the bots use them: a bot does not use what the Rod says well.
 
+### What stage 7 built (rules 7, 2026-12-27)
+
+- **The sixteen other charms**, so all 40 are in, each with its own picture. Runs in progress and old replays keep the rules they began with.
+- **Rarities**: 15 Common, 18 Uncommon and 7 Rare. The shop draws a rarity first (50%, 38%, 12%), then a charm of it, and each offer says
+  which it is. Prices follow: 4 to 5 coins, 6 to 7, 8 to 9.
+- **Night Shift has its own button** (Buy a dig), and the Apprentice can be moved in the shop. Both work with mouse, keys, a controller
+  and touch.
+- **Most targets are a little lower.** The normal walls ask 130, 170, 640 and 850 (they asked 130, 200, 660 and 860). The boss walls ask
+  150, 170, 980 and 1,020 before each boss's own share (they asked 200, 215, 1,050 and 1,000).
+
+**Changed from the tables above, for new runs:**
+
+| Charm | What it does now, and why |
+|---|---|
+| Candle | Gas takes one more dig, not four: at four it was worse than losing the lamp |
+| Fossil Hunter | The fossil is found by opening a tile that touches it, and two are enough for the Rare charm |
+| Bottled Gas | Only the first gas dug into on each wall |
+| Collector | Every kind *the wall holds*: Topsoil has no Gem |
+| Magpie | Gold as well as Gems score the Silver |
+| Straight Shaft | The three ores may be anywhere in one row or column, found one after another; the dig is given back |
+| Foreman | The haul pays x3, not double |
+| Pit Pony | It also ends the run of ore |
+| Geologist | +10 Chips a gas, not +15 |
+| Lucky Strike | x2 Mult for the first ore, not x3 |
+| Strongbox | Keeps half the run of ore, not all of it |
+| Patience | One more for the next ore, however many empty digs came before |
+| Prospector | +2 Mult from the third ore of a run, not from the first |
+| Ladder | An ore that is not a step up starts it again, the same kind too |
+| Echoing Pick | Every third ore, not every fourth |
+
+| Aim | Measured (bots) | Met? |
+|---|---|---|
+| Careful wins 45-55% | 50.6% of 1,500 | Yes |
+| Middling wins 10-20% | 11.3% of 3,000 | Yes, at the low end |
+| Random never wins | 0 of 300 | Yes |
+| No charm moves the win rate by more than 15 points | Ladder: +14.8 | Yes, but close: the measure itself is give or take 4 |
+| At least 40% of digs are a choice | 47% | Yes |
+
+How often careful play wins when it is given one charm for free in the first shop (600 runs each, so give or take 4 points; with none: 52.5%):
+
+| Charm | Wins | | Charm | Wins | | Charm | Wins |
+|---|---|---|---|---|---|---|---|
+| Ladder | 67.3% | | Blind Faith | 59.3% | | Apprentice | 54.8% |
+| Geologist | 65.5% | | Collector | 59.0% | | Firedamp | 52.8% |
+| Tinker | 65.0% | | Follow the Vein | 58.8% | | Old Boot | 52.8% |
+| Steady Hands | 64.8% | | Loupe | 58.7% | | Echo | 52.3% |
+| Bottled Gas | 64.8% | | Pit Pony | 58.0% | | Copper Top | 52.2% |
+| Strongbox | 64.2% | | Foreman | 58.0% | | Blaster | 52.2% |
+| Moth | 63.5% | | Mirror | 58.0% | | Straight Shaft | 51.3% |
+| Old Map | 63.3% | | Twin Lodes | 57.5% | | Night Shift | 51.0% |
+| Patience | 63.0% | | Candle | 56.8% | | Second Wind | 50.7% |
+| Last Lamp | 62.2% | | Last Light | 56.3% | | Piggy Bank | 49.8% |
+| Mule | 61.8% | | Prospector | 55.8% | | Dowsing Rod | 48.3% |
+| Gem Cutter | 61.3% | | Magpie | 55.8% | | Fossil Hunter | 48.2% |
+| Lucky Strike | 61.2% | | Surveyor | 55.5% | |  |  |
+| Canary | 60.5% | | Echoing Pick | 55.0% | |  |  |
+
+The charms at the bottom show no gain with the bots. That may be the charms, or how the bots use them: stage 8 looks at them again, with
+Flare, Coffee and Timber.
+
 ## 8. The look
 
 - **The place**: the green table goes. The wall sits in a drawn mine face with timber props, and the background darkens

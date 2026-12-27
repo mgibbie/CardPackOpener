@@ -7,7 +7,7 @@
 //
 // levels may have targets(l): every target that level can have (Deepvein's bosses), and short; its pay may be a function of the level.
 // charms may have ownPiggy: true (its Piggy Bank is not the usual one: art and body draw it), sells(x): what one sells for, when not half its price,
-// badge(id or number) and img(id): the game's own picture of a charm (none: a star on purple).
+// oddsOf(x): how often one offer is this charm, when they are not all as likely (odds: how often it is any charm), badge(id or number) and img(id): the game's own picture of a charm (none: a star on purple).
 // A section: { label, kind, sub, grid, items: [{ id, name, text, icon }], art(x, big), meta(x), chips(x), lead(x), facts(x), body(x), groups, filters, more }; an item's img is a picture's address, instead of icon
 //   art(x, big) draws a picture of the thing: from the game's own rules, never a stand-in. icon: an SVG, for the search box.
 import { makeKit, css, plural, cap1 } from './kit.js';
@@ -95,9 +95,9 @@ export function runGame(spec) {
     sorts: [{ id: 'usual', label: 'By what they do' }, { id: 'price', label: 'By price', cmp: (a, b) => a.price - b.price || a.name.localeCompare(b.name) }, { id: 'name', label: 'By name', cmp: (a, b) => a.name.localeCompare(b.name) }],
     cover: C.cover || (() => P.many(E.MAX_CHARMS, 0, P.charmDot)),
     art: (x, big) => P.dress(x.id, x.id === 'piggy' && !C.ownPiggy ? P.piggy(big) : C.art(x, big)),
-    chips: (x) => [K.chip('Charm'), K.chip(DOES[x.does])],
+    chips: (x) => [K.chip('Charm'), K.chip(DOES[x.does]), x.rarity ? K.chip(E.RARITIES[x.rarity].name) : null].filter(Boolean),
     meta: (x) => K.plural(x.price, 'coin'),
-    facts: (x) => [['Price', K.plural(x.price, 'coin')], ['Sells for', (C.sells && C.sells(x)) || K.plural(Math.floor(x.price / 2), 'coin')], ['In a shop', `About 1 shop in ${Math.round(Object.keys(E.CHARMS).length / (E.OFFERS * C.odds))}, until you have it`], ...(C.facts ? C.facts(x) : [])],
+    facts: (x) => [['Price', K.plural(x.price, 'coin')], ['Sells for', (C.sells && C.sells(x)) || K.plural(Math.floor(x.price / 2), 'coin')], ['In a shop', `About 1 shop in ${Math.round(1 / (E.OFFERS * (C.oddsOf ? C.oddsOf(x) : C.odds / Object.keys(E.CHARMS).length)))}, until you have it`], ...(C.facts ? C.facts(x) : [])],
     body: (x) => (x.id === 'piggy' && !C.ownPiggy ? [P.piggyBody()] : C.body(x)),
   };
 

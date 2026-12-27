@@ -11,6 +11,9 @@
 // ore, sandbags where gas is likely, a flare or a sifter where nothing is sure. The random one only when it is out of digs.
 // They weigh every charm of rules 6 by the tile it would score at (oreAt), ask the Dowsing Rod and use the Surveyor at the start
 // of a wall, and break the Piggy Bank in the last shop.
+// Rules 7: they weigh the new charms too (oreAt, gasCost), buy a Night Shift dig when nothing else is left, put the Apprentice
+// under the best charm it can copy (SHADOW), and sell the Old Boot in the last shop.
+// From rules 7 on the careful one takes the charm it likes best first (TASTE), and sells its worst for a better one when full.
 // Past the target a bot digs on while a tile's coins are worth the haul and the lamp it risks.
 // In the shop a bot buys all it can (oil under 3 lamps only); --shop=<charm id> buys that charm and nothing else.
 // It prints the runs won, how each level went, where runs ended, and how many digs were a choice (no certain ore, and
@@ -102,7 +105,7 @@ const oreWorth = (() => {
  *  counts where or when an ore is dug. {gain, keep: what an empty dig there would cost the run} */
 const RANK = { c: 0, s: 1, g: 2, m: 3 };
 function oreAt(V, P, i) {
-	const k = V.kit, has = (id) => V.charms.includes(id), step = has('prospector') ? 2 : 1, near = E.NEAR[i], told = peeked(V, i);
+	const k = V.kit, num = (id) => E.num(V, id), has = (id) => V.charms.includes(id), step = 1 + num('prospector'), near = E.NEAR[i], told = peeked(V, i);
 	let kinds = [...E.oreMix(V.level)];
 	if (isOre(told)) kinds = [told];
 	else {
@@ -112,21 +115,32 @@ function oreAt(V, P, i) {
 		if (k.rod && k.rod.far) { const d = steps(i, k.rod.at); if (d < k.rod.far) kinds = kinds.filter((c) => RANK[c] < 2); else if (d === k.rod.far) kinds = kinds.flatMap((c) => (RANK[c] > 1 ? [c, c, c] : [c])); }
 		if (!kinds.length) kinds = ['c'];
 	}
-	const blind = has('faith') && !near.some((j) => V.cells[j] && !'#~'.includes(V.cells[j].k)), add = blind ? E.FAITH : has('vein') && near.includes(k.last) ? E.VEIN : 1;
+	const blind = has('faith') && !near.some((j) => V.cells[j] && !'#~'.includes(V.cells[j].k)), add = blind ? 1 + (E.FAITH - 1) * num('faith') : has('vein') && near.includes(k.last) ? 1 + (E.VEIN - 1) * num('vein') : 1;
+	const silver = has('magpie') ? V.cells.filter((x) => x && x.k === 's').length * num('magpie') * E.oreChips(V, 's') : 0;
 	const gas = has('geologist') ? near.reduce((n, j) => n + (V.cells[j] ? +(V.cells[j].k === '*') : P.g(j)), 0) : 0;
-	const chain = has('copper') ? new Set(near.filter((j) => V.cells[j] && V.cells[j].k === 'c')) : [];
+	const chain = new Set(!has('copper') ? [] : near.filter((j) => V.cells[j] && V.cells[j].k === 'c'));
 	for (const a of chain) for (const j of E.NEAR[a]) if (V.cells[j] && V.cells[j].k === 'c') chain.add(j);
 	let gain = 0;
 	for (const c of kinds) {
-		let chips = E.oreChips(V, c) + gas * E.GEO_CHIPS + (c === 'c' && has('copper') ? chain.size * E.oreChips(V, c) : 0), mult = V.mult + (add - 1) * step;
-		if (has('ladder')) mult += E.RUNG * (RANK[c] < k.rung ? 0 : k.climb + (k.rung >= 0 && RANK[c] > k.rung ? 1 : 0));
-		if (has('lastdig') && V.digs === 1) mult *= 3;
-		if (has('lucky') && !V.cells.some((x) => x && isOre(x.k))) mult *= 3;
-		if (has('echopick') && k.run % E.PICK === E.PICK - 1) chips *= 2;
+		let chips = E.oreChips(V, c) + gas * E.geoOf(V.rev) * num('geologist') + (c === 'c' ? chain.size * E.oreChips(V, c) * num('copper') : 0) + (RANK[c] > 1 ? silver : 0) + (RANK[c] === k.rung ? num('twin') * (k.chips || 0) : 0), mult = V.mult + (add - 1) * step;
+		if (has('ladder')) mult += num('ladder') * E.RUNG * (RANK[c] < k.rung + (V.rev >= 7 && k.rung >= 0 ? 1 : 0) ? 0 : k.climb + (k.rung >= 0 && RANK[c] > k.rung ? 1 : 0));
+		if (V.digs === 1) mult *= 3 ** num('lastdig');
+		if (has('lucky') && !V.cells.some((x) => x && isOre(x.k))) mult *= E.luckOf(V.rev) ** num('lucky');
+		if (has('echopick') && k.run % E.pickOf(V.rev) === E.pickOf(V.rev) - 1) chips *= 1 + num('echopick');
+		if (has('collector') && k.left.includes(c)) gain += 60;
 		gain += chips * (has('cutter') && RANK[c] > 1 ? Math.max(k.top, mult) + 1 : mult) + Math.max(0, mult - k.top) * k.aside;
 	}
 	const run = has('steady') ? 0 : V.streak - (has('wind') && V.streak >= E.WIND ? V.streak >> 1 : 0);
-	return { gain: gain / kinds.length, lost: (run - (has('patience') ? 1 : 0)) * step };
+	return { gain: gain / kinds.length, lost: (run - num('patience')) * step };
+}
+/** What gas costs a bot under rules 7, in Points: a lamp, or what a charm makes of it. */
+function gasCost(V, lamp) {
+	if (V.rev < 7) return lamp;
+	const dig = 45, had = (id) => E.num(V, id);
+	if (had('pony') > V.kit.pony) return dig;
+	if (V.kit.hits < had('canary')) return dig;
+	if (had('candle') && V.digs > E.CANDLE + 1) lamp = Math.min(lamp, dig * (E.CANDLE + 1));
+	return had('bottle') && !V.kit.hits && V.belt.length < E.BELT && V.lamps > 1 ? lamp * 0.6 : lamp;
 }
 /** The once-a-wall charms, at the start of a wall: an action, or null. */
 function useKit(V, P) {
@@ -143,9 +157,11 @@ function useKit(V, P) {
 }
 /** Past the target: the tile worth its risk, or up. */
 function digOn(V, P, coins) {
-	const cost = V.lamps <= 1 ? 1e6 : V.haul + (V.lamps === 2 ? 9 : 5);
+	const twice = V.charms.includes('foreman'), lost = twice && !(E.num(V, 'canary') > V.kit.hits) ? 2 : 1;
+	const cost = E.num(V, 'pony') > (V.kit ? V.kit.pony : 0) ? 1 : V.lamps <= lost ? 1e6 : V.haul + (V.lamps - lost === 1 ? 9 : 5) * lost;
+	if (twice) coins *= E.FOREMAN_HAUL;
 	let at = -1, best = 0;
-	for (const i of P.cov) { const hard = hardAt(V, i) === 'h', v = P.o(i) * coins * (hard ? 0.5 : 1) - (hard ? 0 : P.g(i)) * cost - (V.boss === 'store' ? 1.5 : 0.5); if (v > best) { best = v; at = i; } }
+	for (const i of P.cov) { const hard = hardAt(V, i) === 'h', v = P.o(i) * coins * (hard ? 0.5 : 1) - (hard || !P.g(i) ? 0 : P.g(i)) * cost - (V.boss === 'store' ? 1.5 : 0.5); if (v > best) { best = v; at = i; } }
 	return at < 0 ? { a: { t: 'up' }, sure: '' } : { a: { t: 'dig', at }, sure: P.o(at) > 0.97 ? 'ore' : '', on: true };
 }
 /** What a careful or middling bot does with the belt before it digs at this tile: an action, or null. */
@@ -181,6 +197,7 @@ function useBelt(V, P, at, lamp) {
 export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
 	if (bot === 'random') {
 		const c = closed(V).filter((i) => mayDig(V, i));
+		if (V.digs <= 0 && !V.reached && !V.belt.some((x) => ['coffee', 'dynamite', 'drill'].includes(x))) return { a: { t: 'night' }, sure: '' };
 		if (V.digs <= 0 && !V.reached) { const id = ['coffee', 'dynamite', 'drill'].find((x) => V.belt.includes(x)), ok = id === 'drill' ? c.filter((i) => peeked(V, i) !== '*' && hardAt(V, i) !== 'g') : closed(V); return { a: id === 'coffee' ? { t: 'tool', id } : { t: 'tool', id, at: ok[Math.floor(rnd() * ok.length)] }, sure: '' }; }
 		return { a: V.reached ? { t: 'up' } : { t: 'dig', at: c[Math.floor(rnd() * c.length)] }, sure: '' };
 	}
@@ -188,7 +205,8 @@ export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
 	const once = V.kit ? useKit(V, P) : null;
 	if (once) return { a: once, sure: '' };
 	if (V.reached) return digOn(V, P, coins);
-	const lamp = V.lamps <= 1 ? (V.digs <= 1 ? 100 : 1e6) : 130 + 60 * V.level * (4 - Math.min(3, V.lamps)) * 0.5;
+	const lamp = gasCost(V, V.lamps <= 1 ? (V.digs <= 1 ? 100 : 1e6) : 130 + 60 * V.level * (4 - Math.min(3, V.lamps)) * 0.5);
+	const line = V.charms.includes('shaft'), mirror = V.charms.includes('mirror') && V.kit.dug % E.MIRROR === E.MIRROR - 1;
 	const heart = heartAt(V), short = V.score < V.target;
 	const wanted = (i) => { if (V.boss !== 'fault') return true; const x = i % E.W, m = (E.W - 1) / 2; return (x <= m && V.halves[0] < V.half) || (x >= m && V.halves[1] < V.half); };
 	let at = -1, best = -1e9;
@@ -197,12 +215,14 @@ export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
 		const o = P.o(i) * (wanted(i) ? 1 : 0.15), hard = hardAt(V, i) === 'h', bag = V.bags && V.bags[i] === '1';
 		const K = V.kit ? oreAt(V, P, i) : { gain: avg * V.mult, lost: V.mult - 1 };
 		const v = (o * K.gain + o * avg * 1.5 - (hard ? 0 : P.g(i) * (bag ? 20 : lamp)) - (1 - o) * K.lost * avg * 0.8 + E.NEAR[i].filter((j) => !V.cells[j]).length * 0.6) * (hard ? 0.5 : 1)
-			+ (heart.includes(i) ? 40 * V.mult / heart.length * (V.digs <= 4 ? 4 : 1) : 0);
+			+ (heart.includes(i) ? 40 * V.mult / heart.length * (V.digs <= 4 ? 4 : 1) : 0)
+			+ (line && E.makesLine(i, (j) => V.cells[j] && isOre(V.cells[j].k)) ? o * 15 : 0) + (mirror && !V.cells[E.opposite(i)] ? P.o(E.opposite(i)) * avg * V.mult : 0);
 		if (v > best) { best = v; at = i; }
 	}
 	const tool = V.belt && V.belt.length ? useBelt(V, P, at, lamp) : null;
 	if (tool) return { a: tool, sure: '' };
 	const out = V.digs <= 0;
+	if (out && E.nightLeft(V) && V.oresLeft) return { a: { t: 'night' }, sure: '' };
 	// A Blaster's dynamite scores with the run: thrown where it opens the most ore, as soon as that is 2 or more.
 	if (V.kit && V.dynamite > 0 && V.charms.includes('blaster')) {
 		const n = (i) => [i, ...E.NEAR[i]].reduce((t, j) => t + (V.cells[j] ? 0 : P.o(j)), 0), b = V.cells.map((c, i) => i).reduce((m, i) => (n(i) > n(m) ? i : m), 0);
@@ -225,13 +245,34 @@ export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
 	}
 	return { a: { t: 'dig', at }, sure: P.o(at) > 0.97 ? 'ore' : P.o(at) + P.g(at) < 0.03 ? 'empty' : '' };
 }
+/** Whom the Apprentice helps most, best first. */
+const SHADOW = ['prospector', 'lucky', 'patience', 'vein', 'ladder', 'geologist', 'faith', 'strongbox', 'echopick', 'twin', 'magpie', 'tinker', 'oldmap', 'pack', 'canary', 'pony', 'copper', 'echo', 'night', 'collector', 'lastdig', 'wind', 'bottle', 'lastlamp'];
+/** What the careful bot thinks of the charms (rules 7), best first; it sells the worst it has for a better one when its places are full. */
+const TASTE = ['ladder', 'patience', 'steady', 'strongbox', 'prospector', 'cutter', 'bottle', 'vein', 'oldmap', 'twin', 'geologist', 'tinker', 'mirror', 'apprentice', 'pony', 'faith', 'canary', 'collector', 'pack', 'lastlamp', 'surveyor', 'foreman', 'firedamp', 'magpie', 'lucky', 'copper', 'echopick', 'lastdig', 'moth', 'boot', 'night', 'loupe', 'wind', 'shaft', 'candle', 'fossil', 'echo', 'blaster', 'piggy', 'rod'];
 /** Buys what a bot buys, and goes down. (From rules 5 on: charms first, then the rest in the order shown; no: things it leaves.) */
-export function shopping(S, shop = 'all', no = []) {
+export function shopping(S, shop = 'all', no = [], { careful = false, keep = '' } = {}) {
+	const picky = careful && S.rev >= 7 && shop === 'all', like = (id) => (TASTE.indexOf(id) + 1 || 99);
 	if (S.kit && S.level === E.LEVELS - 1 && S.charms.includes('piggy')) E.act(S, { t: 'sell', i: S.charms.indexOf('piggy') });
+	if (S.rev >= 7) {
+		const boot = S.charms.indexOf('boot'), gift = S.offers.some((o) => o && o.gift);
+		if (boot >= 0 && (S.level === E.LEVELS - 1 || (gift && S.charms.length >= E.MAX_CHARMS))) E.act(S, { t: 'sell', i: boot });
+		const at = S.charms.indexOf('fossil'); if (at >= 0 && S.level === E.LEVELS - 1 && !gift) E.act(S, { t: 'sell', i: at });
+		if (gift && S.charms.length >= E.MAX_CHARMS) E.act(S, { t: 'sell', i: S.charms.reduce((b, c, i) => (E.charmsOf(S.rev)[c].price < E.charmsOf(S.rev)[S.charms[b]].price ? i : b), 0) });
+	}
+	const late = ['piggy', 'boot', 'fossil'];
 	const first = (o) => (S.belt && o && o.t === 'charm' ? 0 : 1);
 	for (let pass = 0; pass < 3 && shop !== 'none'; pass++) {
-		S.offers.map((o, i) => [o, i]).sort((a, b) => first(a[0]) - first(b[0])).forEach(([o, i]) => { if (o && !no.includes(o.id) && !(S.kit && o.id === 'piggy' && S.level > 4) && !(o.id === 'timber' && S.charms.includes('steady')) && (shop !== 'all' ? o.id === shop : o.id !== 'oil' || S.lamps < 3)) E.act(S, { t: 'buy', i }); });
+		if (picky) for (let k = 0; k < 2; k++) {
+			const best = S.offers.filter((o) => o && o.t === 'charm' && !(late.includes(o.id) && S.level > 4)).sort((a, b) => like(a.id) - like(b.id))[0], worst = S.charms.filter((c) => c !== keep).sort((a, b) => like(b) - like(a))[0];
+			if (!best || S.charms.length < E.MAX_CHARMS || like(best.id) + 8 > like(worst) || S.coins + E.sellPrice(S, worst) < best.price) break;
+			E.act(S, { t: 'sell', i: S.charms.indexOf(worst) }); E.act(S, { t: 'buy', i: S.offers.indexOf(best) });
+		}
+		S.offers.map((o, i) => [o, i]).sort((a, b) => first(a[0]) - first(b[0]) || (picky && a[0] && b[0] && a[0].t === 'charm' && b[0].t === 'charm' ? like(a[0].id) - like(b[0].id) : 0)).forEach(([o, i]) => { if (o && !no.includes(o.id) && !(S.kit && late.includes(o.id) && S.level > 4) && !(o.id === 'timber' && S.charms.includes('steady')) && (shop !== 'all' ? o.id === shop : o.id !== 'oil' || S.lamps < 3)) E.act(S, { t: 'buy', i }); });
 		if (shop !== 'all' || S.coins < E.rerollCost(S) + 6 || !E.act(S, { t: 'reroll' }).ok) break;
+	}
+	if (S.charms.includes('apprentice')) {
+		const want = SHADOW.find((id) => S.charms.includes(id));
+		for (let k = 0; k < E.MAX_CHARMS && want && E.copied(S) !== want; k++) E.act(S, { t: 'shift' });
 	}
 	E.act(S, { t: 'next' });
 }
@@ -240,7 +281,7 @@ export function playRun(seed, { bot = 'careful', shop = 'all', rev = E.RULES_REV
 	const S = E.create(seed, rev), rnd = stream(E.hash(bot + ':' + seed));
 	see('begin', S);
 	while (S.phase === 'play' || S.phase === 'shop') {
-		if (S.phase === 'shop') { shopping(S, shop, no); see('begin', S); continue; }
+		if (S.phase === 'shop') { shopping(S, shop, no, { careful: bot !== 'random' }); see('begin', S); continue; }
 		const m = move(E.view(S), { bot, sweeps, rnd });
 		see('dig', S, m);
 		const r = E.act(S, m.a);

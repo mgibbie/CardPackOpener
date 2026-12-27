@@ -647,6 +647,88 @@ def icons():
     for d, c in ((5, BLUE[2]), (2, BLUE[0])):
         p.fill(head(d - 1, 1 - d) - head(d - 2, 2 - d) - head(d - 2, 3 - d), c)
     I['echopick'] = p.part(line((2, 22), (10, 11), w=2), WOOD).part(head(-3, 4), STEEL).fill(line((19, 18), (21, 16)) | line((20, 21), (23, 19)), BLUE[1])
+    # ---- the charms of rules 7
+    # two lumps of the same gold, side by side
+    p = P()
+    for x, y in ((7, 9), (16, 14)):
+        p.part(ell(x, y, 5.6, 5), GOLD).fill(ell(x + 2, y + 2, 1.6, 1), GOLD[2]).dots(W, (x - 2, y - 3), (x - 3, y - 2))
+    I['twin'] = p.dots(YELLOW[0], (15, 3), (16, 4), (17, 3), (16, 2), (7, 19), (8, 20), (6, 20), (7, 21))
+    # a magpie with a coin
+    NIGHT = ramp('6f86b8', '333c58', '20273c', '0d1020')
+    p = P().part(poly((8, 14), (1, 21), (3, 22), (11, 17)), NIGHT).part(ell(11.5, 13, 5.4, 4.8), NIGHT).part(ell(13.5, 15.5, 3.4, 2.4), SILVER).part(ell(14.5, 7, 3.8, 3.5), NIGHT)
+    p.part(poly((6, 11), (12, 11), (9, 15), (5, 16)), BLUE).fill(rect(15, 6, 16, 7), W).dots(K, (16, 6)).part(rect(18, 7, 19, 8), IRON).fill(line((11, 18), (11, 21)) | line((14, 18), (14, 21)), IRON[0])
+    I['magpie'] = p.part(ell(20, 11, 2.4, 2.4), GOLD).dots(W, (19, 10))
+    # a tray, one of each kind in it
+    p = P().part(rect(2, 3, 21, 20), WOOD)
+    for x, y, r in ((4, 5, COPPER), (13, 5, SILVER), (4, 13, GOLD), (13, 13, GEM)):
+        p.fill(rect(x, y, x + 6, y + 5), WOOD[3]).part(ell(x + 3, y + 2.5, 2, 1.6), r, edge=False).dots(W, (x + 2, y + 1))
+    I['collector'] = p
+
+    # a shell turned to stone: in the rock, and by itself
+    def shell(p, cx, cy, r, m):
+        p.part(ell(cx, cy, r), m)
+        for k in range(int(r * 22)):
+            t = k / (r * 22)
+            q, a = r * (1 - t) - .6, t * 13
+            if q > .4:
+                p.dots(m[3] if t < .75 else m[2], (int(cx + q * .72 * math.cos(a) + .5), int(cy + q * .72 * math.sin(a) + .5)))
+        for a in range(0, 360, 30):
+            p.dots(m[2], (int(cx + r * .92 * math.cos(math.radians(a)) + .5), int(cy + r * .92 * math.sin(math.radians(a)) + .5)))
+        return p
+    AMBER = ramp('ffe8bc', 'e0b070', 'a87440', '4e3014')
+    I['fossil'] = shell(P().part(poly((2, 9), (7, 2), (17, 2), (22, 8), (21, 18), (15, 22), (5, 21), (1, 15)), ASH), 11.5, 12, 7, AMBER)
+    I['bone'] = shell(P(), 11.5, 11.5, 9, AMBER)
+    # gas, corked in a bottle
+    p = P().part(rect(9, 6, 14, 9) | ell(11.5, 15, 7.4, 6.6), ramp('e8f6fb', 'bfe0ea', '7fa8b8', '2b4450')).part(rect(8, 5, 15, 6), SILVER).part(rect(9, 1, 14, 4), LEATHER)
+    p.fill(ell(11.5, 16, 5.8, 4.4), GAS[2]).fill(ell(9.5, 15.5, 2.6, 2.2) | ell(14, 16.5, 2.2, 2) | ell(12, 14, 2, 1.6), GAS[1]).fill(line((9, 14), (10, 14)) | line((13, 16), (14, 15)), GAS[0])
+    I['bottle'] = p.dots(W, (6, 12), (6, 13), (7, 11), (10, 7))
+    # a tall candle in a brass holder, burning blue: there is gas about
+    p = P().part(ell(20, 18, 2.4, 2.2) - ell(20, 18, 1, .8), GOLD).part(ell(10.5, 19.5, 8, 2.4), GOLD).part(rect(7, 16, 14, 18), GOLD).part(rect(8, 9, 13, 16), CREAM).part(rect(7, 10, 8, 13), CREAM, edge=False).dots(CREAM[2], (12, 11), (12, 12), (12, 13))
+    p.part(poly((10, 1), (11, 1), (13, 4), (13, 6), (11, 8), (10, 8), (8, 6), (8, 4)), BLUE).fill(ell(10.5, 5.5, 1.2, 1.6), W)
+    I['candle'] = p
+    # the last lamp: a small light, and the dark round it
+    p = P().fill(ell(11.5, 13, 11, 10.4), rgb('4a3216')).fill(ell(11.5, 13, 9, 8.4), rgb('7a521c')).fill(ell(11.5, 13, 7, 6.6), rgb('b87c28'))
+    p.part(line((9, 5), (9, 3), (14, 3), (14, 5)), GOLD).part(rect(8, 6, 15, 7), GOLD).part(rect(8, 9, 15, 16), FLAME, flat=True).fill(rect(8, 9, 15, 16), rgb('ffc64a')).fill(poly((11, 10), (12, 10), (14, 14), (12, 16), (11, 16), (9, 14)), W).part(rect(7, 18, 16, 19), GOLD)
+    I['lastlamp'] = p
+    # gas going up
+    p = P().part(poly((11, 1), (13, 6), (18, 2), (17, 8), (23, 9), (18, 13), (22, 19), (15, 17), (12, 23), (9, 17), (2, 20), (5, 13), (0, 9), (6, 8), (5, 2), (10, 6)), FLAME)
+    I['firedamp'] = p.part(ell(9, 12.5, 3, 2.6) | ell(14, 12.5, 3.2, 2.8) | ell(11.5, 10, 3, 2.6), GAS).fill(line((9, 11), (10, 10)) | line((13, 11), (14, 11)), GAS[0]).fill(line((11, 13), (13, 14)), GAS[2])
+    # a pit pony's head from the side, a lamp on its brow
+    PONY = ramp('d8a878', 'a87448', '70482c', '321e12')
+    p = P().part(poly((3, 22), (3, 11), (8, 5), (13, 4), (17, 8), (21, 14), (20, 17), (16, 17), (13, 14), (12, 17), (14, 22)), PONY).part(poly((8, 5), (8, 0), (11, 4)), PONY)
+    p.part(poly((1, 21), (1, 10), (6, 3), (8, 6), (5, 12), (4, 21)), ramp('6a5648', '463830', '30261f', '15100c')).fill(rect(12, 8, 13, 9), K).dots(W, (12, 8)).dots(K, (19, 15)).fill(line((14, 13), (17, 8)) | line((8, 11), (14, 13)), RED[1])
+    I['pony'] = p.part(ell(14.5, 3.5, 2.2, 2.2), YELLOW).dots(W, (14, 3), (15, 3)).dots(YELLOW[0], (18, 2), (20, 1), (18, 5), (20, 5))
+    # the moon over a pick
+    p = P().part(ell(10, 10, 8.6) - ell(14.5, 7.5, 7.4), YELLOW).dots(W, (16, 4), (20, 9), (15, 9)).dots(BLUE[0], (15, 4), (17, 4), (16, 3), (16, 5), (20, 8), (20, 10), (19, 9), (21, 9))
+    I['night'] = p.part(line((10, 22), (16, 15), w=2), WOOD).part(poly((11, 13), (15, 12), (19, 14), (22, 18), (21, 21), (18, 17), (15, 15), (12, 15)), STEEL)
+    # a shaft straight down, ore all the way
+    p = P().part(rect(1, 4, 22, 22), LEATHER).fill(rect(3, 9, 5, 9) | rect(18, 14, 20, 14) | rect(3, 18, 4, 18) | rect(19, 7, 20, 7), LEATHER[2]).fill(rect(8, 4, 15, 22), K).fill(rect(7, 4, 7, 22) | rect(16, 4, 16, 22), WOOD[0]).part(rect(5, 1, 18, 3), WOOD)
+    for y in (7, 13, 19):
+        p.part(ell(11.5, y, 2.5, 1.9), GOLD).dots(W, (10, y - 1))
+    I['shaft'] = p
+    # a mirror on its stand, and the same lump on both sides of the glass
+    p = P().part(rect(5, 20, 18, 21), GOLD).part(rect(10, 17, 13, 19), GOLD).part(ell(11.5, 9, 6.6, 8.4), GOLD).fill(ell(11.5, 9, 4.8, 6.6), rgb('9fd8ee')).fill(ell(12.5, 11, 3.6, 4.4), rgb('7cc0e0')).fill(line((8, 7), (11, 4), w=1) | line((9, 9), (13, 5)), W)
+    I['mirror'] = p.part(ell(2.5, 13, 1.8, 1.6), COPPER).part(ell(12.5, 12, 1.8, 1.6), COPPER, edge=False).dots(W, (2, 12), (12, 11), (20, 3), (19, 4), (21, 4), (20, 5))
+    # a gear and a spanner
+    p = P()
+    cog = ell(9.5, 9.5, 6)
+    for a in range(0, 360, 45):
+        cog |= ell(9.5 + 7 * math.cos(math.radians(a)), 9.5 + 7 * math.sin(math.radians(a)), 1.5)
+    p.part(cog - ell(9.5, 9.5, 2.2), COPPER)
+    I['tinker'] = p.part(line((11, 21), (18, 12), w=3) | ell(18.5, 11, 3.8) - poly((18, 11), (18, 5), (23, 8)), STEEL)
+    # an old boot, a toe out
+    p = P().part(rect(5, 3, 13, 14) | poly((5, 12), (13, 12), (20, 15), (22, 19), (5, 19)), LEATHER).part(rect(4, 20, 22, 21), IRON).part(rect(4, 2, 14, 4), ramp('e8b070', 'c08444', '8a5a2c', '382010'))
+    p.fill(line((10, 7), (13, 7)) | line((10, 10), (13, 10)) | line((11, 13), (14, 12)), CREAM[1]).part(rect(6, 9, 8, 12), RED).dots(CREAM[0], (6, 8), (8, 8), (6, 13), (8, 13))
+    I['boot'] = p.part(ell(20.5, 17.5, 1.6, 1.3), SKIN)
+    # the foreman: a hard round hat and a moustache
+    HAIR = ramp('8a5a3a', '5c3820', '3c2412', '1c0f06')
+    p = P().part(ell(11.5, 13.5, 6.6, 7.6), SKIN).part(ell(11.5, 6, 6.4, 5) & rect(0, 0, 23, 8), IRON).part(rect(2, 8, 21, 9), IRON).fill(rect(5, 7, 18, 7), RED[1])
+    p.fill(rect(8, 12, 9, 13) | rect(14, 12, 15, 13), K).fill(line((7, 11), (10, 11)) | line((13, 11), (16, 11)), HAIR[2]).part(poly((4, 17), (7, 15), (11, 16), (12, 16), (16, 15), (19, 17), (16, 18), (12, 17), (11, 17), (7, 18)), HAIR, edge=False)
+    I['foreman'] = p.fill(rect(10, 20, 13, 20), SKIN[2])
+    # the apprentice: a flat cap, too big
+    p = P().part(poly((4, 11), (3, 15), (6, 17)) | poly((19, 11), (20, 15), (17, 17)), YELLOW).part(ell(11.5, 14.5, 6.2, 6.4), SKIN).part(poly((2, 9), (4, 4), (10, 2), (17, 3), (21, 7), (20, 10), (4, 10)), BLUE).part(rect(1, 10, 13, 11), BLUE)
+    p.fill(rect(11, 1, 12, 2), BLUE[2]).fill(line((9, 4), (7, 8)) | line((15, 4), (16, 8)), BLUE[2]).fill(rect(8, 14, 9, 15) | rect(14, 14, 15, 15), K).dots(W, (8, 14), (14, 14)).fill(line((9, 18), (11, 19), (14, 18)), SKIN[3])
+    I['apprentice'] = p.dots(SKIN[2], (7, 17), (16, 17), (17, 16), (6, 16))
     return {k: v.image() for k, v in I.items()}
 
 

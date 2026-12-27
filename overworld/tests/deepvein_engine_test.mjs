@@ -1,4 +1,4 @@
-// deepvein_engine_test.mjs — Deepvein's newest rules (deepvein/js/rules3.js, Plans/DEEPVEIN_PLAN.md stages 2, 4, 5 and 6), through the
+// deepvein_engine_test.mjs — Deepvein's newest rules (deepvein/js/rules3.js, Plans/DEEPVEIN_PLAN.md stages 2, 4, 5, 6 and 7), through the
 // engine every page uses. The walls and their twelve shapes; pillars, hard rock and the single number; digging on past the
 // target, the haul and going up; how a level and a run end; the charms and the shop; the eleven bosses; the tool belt; every charm, played; replays and kept runs; and that a
 // view tells nothing a player should not know. The first rules: deepvein_rules1_test.mjs.
@@ -55,7 +55,7 @@ const PLAIN = ['.........', '.*......c', '..cs..*..', '*..g.c...', '...*.m.s.', 
 // ---------- a level ----------
 {
 	const S = E.create('engine-1');
-	A(S.rev === 6 && S.level === 1 && S.phase === 'play' && S.digs === E.DIGS[0] && S.lamps === E.LAMPS && S.belt.join() === 'dynamite' && E.view(S).dynamite === 1 && !S.reached && [E.ENTRANCE, ...E.NEAR[E.ENTRANCE]].every((j) => S.open[j] === '1') && E.create('bad seed!') === null, 'a new run: level 1, 3 lamps, 1 dynamite, the way in open');
+	A(S.rev === 7 && S.level === 1 && S.phase === 'play' && S.digs === E.DIGS[0] && S.lamps === E.LAMPS && S.belt.join() === 'dynamite' && E.view(S).dynamite === 1 && !S.reached && [E.ENTRANCE, ...E.NEAR[E.ENTRANCE]].every((j) => S.open[j] === '1') && E.create('bad seed!') === null, 'a new run: level 1, 3 lamps, 1 dynamite, the way in open');
 	const v = E.view(S);
 	A(v.cells.every((c, i) => (S.open[i] === '1') === !!c) && !J(v).includes(S.wall) && v.seed === undefined && v.rs === undefined && v.wall === undefined && v.lit === undefined && !J(v).includes(S.seed), 'the view: a covered tile tells nothing; not the wall, not the seed');
 	A(v.cells.every((c, i) => !c || (c.gas === E.NEAR[i].filter((j) => S.wall[j] === '*').length && c.ore === E.NEAR[i].filter((j) => isOre(S.wall[j])).length)), 'Topsoil: an open tile shows the gas and the ore beside it');
@@ -140,7 +140,7 @@ const PLAIN = ['.........', '.*......c', '..cs..*..', '*..g.c...', '...*.m.s.', 
 	const S = on(PLAIN, { streak: 2 }), r = E.act(S, { t: 'blast', at: at(2, 2) });
 	A(r.gained === 20 + 40 + 80 && S.lamps === 3 && S.digs === 20 && S.belt.join() === 'dynamite' && S.streak === 2, 'dynamite: the ore at x1, no lamp, no dig, the row of ore left as it is', r.gained);
 	const g = (charms, x, y, o = {}) => dig(on(PLAIN, { charms, ...o }), at(x, y)).gained;
-	A(g(['lucky'], 2, 2) === 60 && g(['lastdig'], 2, 2, { digs: 1 }) === 60 && g(['prospector'], 2, 2, { streak: 1 }) === 60 && g([], 2, 2, { streak: 1 }) === 40, 'Lucky Strike, Last Light, Prospector: as before');
+	A(g(['lucky'], 2, 2) === 40 && g(['lastdig'], 2, 2, { digs: 1 }) === 60 && g(['prospector'], 2, 2, { streak: 1 }) === 40 && g(['prospector'], 2, 2, { streak: 2 }) === 80 && g([], 2, 2, { streak: 2 }) === 60, 'Lucky Strike x2, Last Light x3, and the Prospector from the third ore on');
 	const C = on(PLAIN, { charms: ['canary', 'steady'], streak: 2 }); dig(C, at(4, 2)); const kept = C.streak; dig(C, at(1, 1));
 	A(kept === 2 && C.lamps === 3 && C.last.saved && C.streak === 0, 'Steady Hands and Canary: as before');
 	C.reached = true; C.haul = 4; C.gasHits = 0; dig(C, at(6, 2)); A(C.lamps === 3 && C.haul === 0, 'the canary saves the lamp, not the haul');
@@ -162,9 +162,9 @@ const BOSS = Object.keys(E.BOSSES);
 	}
 	A(!bad.length, 'every second level is a boss wall: four in a run, none twice, each no sooner than it may come, and the last level has one of its own', bad);
 	A(BOSS.length === 11 && [2, 4, 6, 8].map((l) => at[l].size).join() === '4,7,8,3', 'every boss comes up on every level it can be on', Object.values(at).map((s) => s.size));
-	A(J(Object.fromEntries(BOSS.map((b) => [b, [2, 4, 6, 8].filter((l) => at[l].has(b)).map((l) => E.targetOf(l, b))]))) === J({ seam: [220, 240, 1160], store: [200, 220, 1060], fools: [220, 220, 1100], flood: [220, 240, 1160], cavein: [240, 1160], blackout: [220, 1060], fault: [220, 1060], creep: [1160], sleeper: [1000], longdark: [1460], heart: [1100] }) && E.targetOf(4, 'seam', 5) === 280 && E.targetOf(8, 'heart', 5) === 1180 && E.targetOf(6, 'seam', 5) === 1160, 'each boss wall has the target it was measured with (and before rules 6, the one it had)', Object.fromEntries(BOSS.map((b) => [b, [2, 4, 6, 8].map((l) => E.targetOf(l, b))])));
+	A(J(Object.fromEntries(BOSS.map((b) => [b, [2, 4, 6, 8].filter((l) => at[l].has(b)).map((l) => E.targetOf(l, b))]))) === J({ seam: [160, 180, 1080], store: [160, 180, 980], fools: [160, 180, 1020], flood: [160, 180, 1080], cavein: [180, 1080], blackout: [180, 980], fault: [180, 980], creep: [1080], sleeper: [1020], longdark: [1480], heart: [1120] }) && E.targetOf(2, 'store', 6) === 200 && E.targetOf(8, 'sleeper', 6) === 1000 && E.targetOf(4, 'seam', 5) === 280 && E.targetOf(8, 'heart', 5) === 1180 && E.targetOf(6, 'seam', 5) === 1160, 'each boss wall has the target it was measured with (and before rules 6 and 7, the one it had)', Object.fromEntries(BOSS.map((b) => [b, [2, 4, 6, 8].map((l) => E.targetOf(l, b))])));
 	A(LV.every((l) => E.targetOf(l, '') === E.TARGETS[l - 1]) && E.create('engine-1', 3).rev === 3 && E.view(E.create('engine-1', 3)).boss === undefined, 'a level with no boss has the target it had, and a run of rules 3 never meets one');
-	const O = E.create('no-boss', 3); O.level = 1; O.phase = 'shop'; E.act(O, { t: 'next' }); A(O.level === 2 && O.boss === '' && E.target(O) === E.TARGETS[1], '(its second level is a wall like any other)');
+	const O = E.create('no-boss', 3); O.level = 1; O.phase = 'shop'; E.act(O, { t: 'next' }); A(O.level === 2 && O.boss === '' && E.target(O) === E.targetOf(2, '', 3), '(its second level is a wall like any other)');
 }
 {
 	// seen from the start of the layer, paid for, and the shop after it
@@ -349,7 +349,7 @@ const BOSS = Object.keys(E.BOSSES);
 		A(!E.act(S, { t: 'buy', i: 0 }).ok && S.coins === 50 && E.act(S, { t: 'drop', i: 1 }).ok && S.belt.join() === 'flare,coffee,timber' && S.coins === 52 && E.act(S, { t: 'buy', i: 0 }).ok && S.belt[3] === 'dynamite', 'a full belt buys no tool; one sells for half');
 		A(E.act(S, { t: 'buy', i: 1 }).ok && E.act(S, { t: 'buy', i: 2 }).ok && S.assay.c === 10 && S.assay.m === 40, 'Assay Papers are bought');
 		const g = (x, y, o) => dig(on(PLAIN, { assay: { c: 10, s: 0, g: 25, m: 40 }, ...o }), at(x, y)).gained;
-		A(g(2, 2) === 30 && g(5, 4) === 200 && g(3, 2) === 40 && g(2, 2, { charms: ['copper', 'geologist'] }) === 45 && g(3, 3, { streak: 1 }) === 210, 'they add to the ore itself');
+		A(g(2, 2) === 30 && g(5, 4) === 200 && g(3, 2) === 40 && g(2, 2, { charms: ['copper', 'geologist'] }) === 40 && g(3, 3, { streak: 1 }) === 210, 'they add to the ore itself');
 		A(!E.act(S, { t: 'drop', i: 4 }).ok && !E.act(S, { t: 'tool', id: 'flare', at: 3 }).ok, 'no tool is used in the shop');
 	}
 	{
@@ -368,10 +368,10 @@ const BOSS = Object.keys(E.BOSSES);
 	const digs = (S, ...xy) => xy.map(([x, y]) => dig(S, at(x, y)).gained), dry = (S) => !S.reached && S.phase === 'play';
 	const ROW = ['cccc.....', '.........', '.........', '.........', '.........', '.........', 'c........'];
 	const next = (S) => { S.reached = true; up(S); return E.act(S, { t: 'next' }).ok; };
-	A(Object.keys(E.CHARMS).length === 24 && Object.values(E.CHARMS).every((c) => c.price >= 4 && c.price <= 9 && c.text), '24 charms of 4 to 9 coins');
+	A(Object.keys(E.CHARMS).length === 40 && Object.keys(E.charmsOf(6)).length === 24 && Object.values(E.CHARMS).every((c) => c.price >= 4 && c.price <= 9 && c.text), '40 charms of 4 to 9 coins (24 before)');
 	{	// the six that were a bonus
-		const G = ch(['geologist']); A(digs(G, [2, 2])[0] === 35 && digs(ch(['geologist']), [5, 4])[0] === 175 && digs(ch(['geologist']), [8, 1])[0] === 20, 'Geologist: 15 Chips for each gas touching the ore, none where there is none');
-		const F = ch(['geologist']); digs(F, [1, 1]); A(digs(F, [2, 2])[0] === 35, '(gas already found counts too)');
+		const G = ch(['geologist']); A(digs(G, [2, 2])[0] === 30 && digs(ch(['geologist']), [5, 4])[0] === 170 && digs(ch(['geologist']), [8, 1])[0] === 20, 'Geologist: 10 Chips for each gas touching the ore, none where there is none');
+		const F = ch(['geologist']); digs(F, [1, 1]); A(digs(F, [2, 2])[0] === 30, '(gas already found counts too)');
 		A(J(digs(ch(['copper'], {}, {}, ROW), [0, 0], [1, 0], [2, 0], [0, 6])) === J([20, 80, 180, 80]) && J(digs(ch([], {}, {}, ROW), [0, 0], [1, 0], [2, 0])) === J([20, 40, 60]), 'Copper Top: copper scores the open copper it is connected to, near or far along it');
 		const C = ch(['cutter']); const g1 = digs(C, [3, 3], [2, 2]), more = C.last.more, s1 = C.score; digs(C, [5, 4]);
 		A(J(g1) === J([80, 40]) && more === 80 && s1 === 200 && C.last.gained === 480 && C.last.more === 80 && C.score === 760 && C.total === 760 && E.view(C).kit.aside === 240 && E.view(C).kit.top === 3, 'Gem Cutter: gold and gems are worth the best Mult of the wall, before it or after', [g1, more, s1, C.last, C.score]);
@@ -413,15 +413,15 @@ const BOSS = Object.keys(E.BOSSES);
 		const W = ch(['wind'], { streak: 5 }); digs(W, [0, 0]); const m = E.view(W).mult; A(W.streak === 0 && m === 2 && digs(W, [2, 2])[0] === 40 && W.streak === 2 && W.kit.wind === 0, 'Second Wind: a run of 5 breaks, the next ore starts at 2', [m, W.streak]);
 		const W2 = ch(['wind'], { streak: 8 }); digs(W2, [1, 1]); A(digs(W2, [2, 2])[0] === 80, '(gas breaks it too: from 8 to 4)');
 		const W3 = ch(['wind'], { streak: 3 }); digs(W3, [0, 0]); A(digs(W3, [2, 2])[0] === 20, '(a run of 3 is too short)');
-		const X = ch(['strongbox'], { streak: 3, level: 1 }, { run: 3 }), X2 = ch([], { streak: 3, level: 1 }); next(X); next(X2); const xm = E.view(X).mult; A(X.streak === 0 && X.kit.box === 3 && xm === 4 && X2.kit.box === 0 && E.view(X2).mult === 1, 'Strongbox: the run waits in it on the next wall', [X.streak, X.kit.box, xm]);
+		const X = ch(['strongbox'], { streak: 5, level: 1 }, { run: 5 }), X2 = ch([], { streak: 5, level: 1 }); next(X); next(X2); const xm = E.view(X).mult; A(X.streak === 0 && X.kit.box === 2 && xm === 3 && X2.kit.box === 0 && E.view(X2).mult === 1, 'Strongbox: half the run waits in it on the next wall', [X.streak, X.kit.box, xm]);
 		const X3 = ch(['strongbox'], {}, { box: 3 }); digs(X3, [0, 0]); A(E.view(X3).kit.box === 3 && J(digs(X3, [2, 2], [5, 3])) === J([80, 40]) && X3.streak === 2 && X3.kit.box === 0, '(an empty dig leaves it there; the first ore scores with it, the second does not)', [X3.score, X3.streak]);
 		const V = ch(['vein']); A(J(digs(V, [2, 2], [3, 2], [8, 1])) === J([20, 120, 80]) && V.streak === 4, 'Follow the Vein: an ore touching the last one counts as 2', V.streak);
-		const R = ch(['ladder']); A(J(digs(R, [2, 2], [3, 2], [7, 4], [3, 3], [5, 3], [1, 5])) === J([20, 40 * 4, 40 * 5, 80 * 8, 20 * 5, 20 * 6]), 'Ladder: +2 Mult a step up, kept on a level step, gone on a step down', R.score);
+		const R = ch(['ladder']); A(J(digs(R, [2, 2], [3, 2], [7, 4], [3, 3], [5, 3], [1, 5])) === J([20, 40 * 4, 40 * 3, 80 * 6, 20 * 5, 20 * 6]), 'Ladder: +2 Mult a step up, gone with any other ore', R.score);
 		const I = ch(['faith']); A(J(digs(I, [5, 4], [5, 3])) === J([640, 100]) && I.streak === 5, 'Blind Faith: an ore with no open tile beside it counts as 4');
 		const I2 = ch(['faith'], {}, {}, ['.#c......', ...PLAIN.slice(1)]); A(digs(I2, [2, 0])[0] === 80, '(a pillar is no open tile)');
-		const K = ch(['echopick']); A(J(digs(K, [2, 2], [5, 3], [8, 1], [8, 5], [1, 5])) === J([20, 40, 60, 160, 100]) && K.kit.run === 5, 'Echoing Pick: the fourth ore of a run scores twice');
-		const K2 = ch(['echopick']); digs(K2, [2, 2], [0, 0], [5, 3], [8, 1]); A(digs(K2, [8, 5])[0] === 60, '(counted from where the run began)');
-		const N = ch(['patience'], { streak: 2 }); digs(N, [0, 0], [0, 2]); const nm = E.view(N).mult; A(nm === 3 && digs(N, [2, 2])[0] === 60 && N.streak === 3 && N.kit.stored === 0, 'Patience: two empty digs, and the next ore counts 3', [nm, N.streak]);
+		const K = ch(['echopick']); A(J(digs(K, [2, 2], [5, 3], [8, 1], [8, 5], [1, 5])) === J([20, 40, 120, 80, 100]) && K.kit.run === 5, 'Echoing Pick: the third ore of a run scores twice');
+		const K2 = ch(['echopick']); digs(K2, [2, 2], [0, 0], [5, 3], [8, 1]); A(digs(K2, [8, 5])[0] === 120, '(counted from where the run began)');
+		const N = ch(['patience'], { streak: 2 }); digs(N, [0, 0], [0, 2]); const nm = E.view(N).mult; A(nm === 2 && digs(N, [2, 2])[0] === 40 && N.streak === 2 && N.kit.stored === 0, 'Patience: after empty digs, one or two, the next ore counts 2', [nm, N.streak]);
 		const N2 = ch(['patience', 'steady'], { streak: 2 }); digs(N2, [0, 0]); A(digs(N2, [2, 2])[0] === 80, '(with Steady Hands the run is kept as well)');
 	}
 	{	// an old record knows none of it, and a drill plays by the same charms
@@ -431,18 +431,143 @@ const BOSS = Object.keys(E.BOSSES);
 		const v = E.view(ch(['cutter', 'echo'])), k = Object.keys(v.kit); A(!k.includes('rs') && typeof v.kit.aside === 'number', 'the view keeps Echo’s rolls to itself', k);
 	}
 }
+// ---------- the sixteen charms of rules 7, each played ----------
+{
+	const ch = (charms, o = {}, kit = {}, rows = PLAIN) => { const S = on(rows, { charms, level: 6, ...o }); Object.assign(S.kit, kit); return S; };
+	const digs = (S, ...xy) => xy.map(([x, y]) => dig(S, at(x, y)).gained);
+	const next = (S) => { S.reached = true; up(S); return E.act(S, { t: 'next' }).ok; };
+	const NONE = ['.........', '.........', '.........', '.........', '.........', '.........', '........c'];
+	{
+		const S = ch(['twin']); A(J(digs(S, [2, 2], [5, 3], [8, 1], [3, 2])) === J([20, 40 * 2, 40 * 3, 40 * 4]), 'Twin Lodes: an ore of the kind before it scores the Chips of both; the next one does not add them up', S.score);
+		A(digs(ch(['twin', 'apprentice']), [2, 2], [5, 3])[1] === 60 * 2, '(and with the Apprentice, those of before twice)');
+	}
+	{
+		const S = ch(['magpie']); A(J(digs(S, [3, 2], [7, 4], [3, 3], [2, 2], [5, 4])) === J([40, 80, (80 + 80) * 3, 20 * 4, (160 + 80) * 5]), 'Magpie: gold and gems also score the silver found', S.score);
+	}
+	{
+		const S = ch(['collector'], { belt: ['dynamite'], coins: 2 }); digs(S, [2, 2], [3, 2], [3, 3]); const c = S.coins, left = E.view(S).kit.left; digs(S, [5, 4]);
+		A(c === 2 && left === 'm' && S.coins === 7 && S.last.set === 5 && S.belt.join() === 'dynamite,flare' && E.view(S).kit.left === '', 'Collector: the last kind of ore found pays 5 coins and a Flare', [c, left, S.coins, S.belt]);
+		digs(S, [5, 3]); A(S.coins === 7 && !S.last.set, '(once a wall)');
+		const F = ch(['collector'], { belt: ['flare', 'flare', 'flare', 'flare'], coins: 0 }); digs(F, [2, 2], [3, 2], [3, 3], [5, 4]); A(F.coins === 5 && F.belt.length === 4, '(with a full belt the coins alone)');
+	}
+	{
+		const S = ch(['fossil'], {}, { fossil: at(0, 4) }); const told = J(E.view(S).kit).includes('fossil'); digs(S, [4, 2]); const none = S.kit.bones; digs(S, [0, 5]);
+		A(!told && !none && S.kit.bones === 1 && S.last.bone === at(0, 4) && E.view(S).kit.bone === at(0, 4) && S.open[at(0, 4)] === '0', 'Fossil Hunter: a tile opened beside the fossil finds it; before, the view does not say that there is one to see');
+		let good = 0; for (let g = 0; g < 40; g++) { const W = runAt(E, 'fo' + g, 1); W.charms = ['fossil']; next(W); if (W.kit.fossil >= 0 && W.wall[W.kit.fossil] === '.' && W.open[W.kit.fossil] === '0') good++; }
+		A(good === 40, '(each wall has one, under rock with nothing in it)', good);
+		const B = ch(['fossil'], { level: 1, coins: 0 }, { bones: 2 }); B.reached = true; up(B); const o = { ...B.offers[0] };
+		A(o.gift && o.price === 0 && E.CHARMS[o.id].rarity === 'rare' && B.offers.length === 4 && B.kit.bones === 0, 'two fossils: the next shop has a Rare charm for nothing', B.offers);
+		B.coins = 9; E.act(B, { t: 'reroll' }); A(J(B.offers[0]) === J(o) && E.act(B, { t: 'buy', i: 0 }).ok && B.coins === 7 && B.charms[1] === o.id, '(it stays there when the rest is rolled again)');
+		const N = ch(['fossil'], { level: 1 }, { bones: 1 }); N.reached = true; up(N); A(!N.offers.some((x) => x.gift) && N.kit.bones === 1, '(one fossil waits for the second)');
+	}
+	{
+		const S = ch(['bottle'], { belt: [] }); digs(S, [1, 1]); A(S.lamps === 2 && S.belt.join() === 'dynamite' && S.last.bottled, 'Bottled Gas: the first gas costs its lamp and becomes a Dynamite');
+		digs(S, [6, 2]); A(S.lamps === 1 && S.belt.length === 1, '(the second does not)');
+		const F = ch(['bottle'], { belt: ['flare', 'flare', 'flare', 'flare'] }); digs(F, [1, 1]); A(F.belt.join() === 'flare,flare,flare,flare' && !F.last.bottled, '(nor with a full belt)');
+	}
+	{
+		const S = ch(['candle']); digs(S, [1, 1]); A(S.lamps === 3 && S.digs === 18 && S.last.burnt === 1 && S.last.hit, 'Candle: gas takes one more dig, not a lamp', [S.lamps, S.digs]);
+		const D = ch(['candle'], { digs: 1 }); digs(D, [1, 1]); A(D.lamps === 2 && D.digs === 0, '(with no dig left to give, the lamp)');
+	}
+	{
+		const S = ch(['lastlamp'], { lamps: 1 }), m = E.view(S).mult; A(m === 3 && J(digs(S, [2, 2], [5, 3])) === J([60, 120]) && S.streak === 6 && digs(ch(['lastlamp'], { lamps: 2 }), [2, 2])[0] === 20, 'Last Lamp: on the last one every ore counts 3 in the run', [m, S.streak]);
+	}
+	{
+		const rows = ['.........', '.........', '.........', '.........', '.****....', '.....c...', '.........'], S = ch(['firedamp'], {}, {}, rows), P = ch([], {}, {}, rows);
+		[S, P].forEach((X) => E.act(X, { t: 'blast', at: at(0, 4) }));
+		A(S.last.gained === 20 && S.last.chain.length === 4 && S.lamps === 3 && S.open[at(5, 5)] === '1' && P.open[at(2, 4)] === '0' && !P.last.chain, 'Firedamp: gas in a blast sets off the gas beside it, down the line, and no lamp goes out', S.last);
+	}
+	{
+		const S = ch(['pony'], { streak: 2 }); digs(S, [1, 1]);
+		A(S.lamps === 3 && S.streak === 0 && S.digs === 19 && S.open[at(1, 1)] === '0' && E.view(S).peek[at(1, 1)] === '*' && S.last.stopped && !S.last.hit, 'Pit Pony: it stops before the gas: shown, still closed, no lamp, the run of ore over');
+		digs(S, [6, 2]); A(S.lamps === 2, '(once a wall)'); A(next(S) && S.kit.pony === 0, '(and again on the next)');
+		const K = ch(['pony']); K.peek = [...K.wall].map((c) => (c === '*' ? '1' : '0')).join(''); digs(K, [1, 1]); A(K.lamps === 2 && K.kit.pony === 0, '(it does not stop you from digging gas you were shown)');
+	}
+	{
+		const S = ch(['night'], { digs: 1, belt: [], coins: 9 }), early = E.act(S, { t: 'night' }).ok; dig(S, at(4, 2)); const was = [S.phase, S.digs]; let n = 0;
+		for (const i of [at(0, 5), at(2, 5), at(6, 5), at(7, 3)]) { if (!E.act(S, { t: 'night' }).ok) break; n++; dig(S, i); }
+		A(!early && was.join() === 'play,0' && n === 3 && S.coins === 3 && S.phase === 'lost' && S.last.why === 'digs', 'Night Shift: out of digs, three more at 2 coins each, then the level is lost', [early, was, n, S.coins, S.phase]);
+		const P = ch(['night'], { digs: 1, belt: [], coins: 1 }); dig(P, at(4, 2)); A(P.phase === 'lost', '(with 1 coin there is none to buy: lost, not stuck)');
+		const O = ch([], { digs: 0, coins: 9 }); A(!E.act(O, { t: 'night' }).ok && E.replay('old', 'vHz') === null && E.replay('old', 'vGz') === null, '(and none without the charm)');
+	}
+	{
+		const S = ch(['shaft'], {}, {}, ['.........', 'c........', 'c........', 'c....c...', 'c........', '.........', '........c']); digs(S, [0, 1], [0, 2]); const two = S.digs; digs(S, [0, 3]); const three = S.digs, free = S.last.free; digs(S, [0, 4], [5, 3], [8, 6]);
+		A(two === 18 && three === 18 && free && S.digs === 16, 'Straight Shaft: the third ore of a column gives back its dig, and so does the fourth; a second in a row does not', [two, three, S.digs]);
+	}
+	{
+		const S = ch(['mirror'], { dug: 4 }); digs(S, [3, 3]);
+		A(S.open[at(5, 3)] === '1' && J(S.last.mirror) === J([at(5, 3), 40]) && S.score === 120 && S.streak === 2 && S.digs === 19, 'Mirror: the fifth dig digs the opposite tile too, and its ore scores', [S.last.mirror, S.score]);
+		const G = ch(['mirror'], { dug: 4 }); digs(G, [2, 2]); A(G.open[at(6, 2)] === '1' && G.lamps === 3 && G.streak === 1, '(gas over there does nothing)');
+		const N = ch(['mirror'], { dug: 3 }); digs(N, [3, 3]); A(N.open[at(5, 3)] === '0', '(not the fourth)');
+	}
+	{
+		const S = ch(['tinker'], { belt: ['flare', 'flare'] }); E.act(S, { t: 'tool', id: 'flare', at: at(1, 1) }); const kept = S.belt.length, k = S.last.kept; E.act(S, { t: 'tool', id: 'flare', at: at(6, 2) });
+		A(kept === 2 && k && S.belt.length === 1 && !S.last.kept, 'Tinker: the first tool of a wall is not used up, the second is'); A(next(S) && S.kit.tinker === 0, '(and again on the next)');
+		const D = ch(['tinker'], { belt: ['dynamite'] }); E.act(D, { t: 'blast', at: at(2, 2) }); A(D.belt.join() === 'dynamite', '(dynamite too)');
+	}
+	{
+		const S = ch(['boot'], { level: 1 }), p0 = E.sellPrice(S, 'boot'); next(S); const p1 = E.sellPrice(E.view(S), 'boot'); S.reached = true; up(S); const p2 = E.sellPrice(S, 'boot'), c = S.coins; E.act(S, { t: 'sell', i: 0 });
+		A(p0 === 2 && p1 === 5 && p2 === 8 && S.coins === c + 8 && S.kit.boot === 0, 'Old Boot: 3 coins more for every wall', [p0, p1, p2]);
+	}
+	{
+		const S = ch(['foreman'], { reached: true, score: 999 }); digs(S, [3, 2]); const h = S.haul; digs(S, [1, 1]); A(h === 3 && S.haul === 0 && S.lamps === 1 && S.last.dark === 2, 'Foreman: silver pays 3 to the haul, and gas costs 2 lamps while digging on', [h, S.lamps]);
+		const T = ch(['foreman']); digs(T, [1, 1]); A(T.lamps === 2, '(1 before the target)');
+	}
+	{
+		A(digs(ch(['lucky', 'apprentice']), [2, 2])[0] === 80 && digs(ch(['apprentice', 'lucky']), [2, 2])[0] === 40 && digs(ch(['lucky', 'moth', 'apprentice']), [2, 2])[0] === 40, 'Apprentice: does again what the charm right above it does');
+		const S = ch(['lucky', 'moth', 'apprentice'], { phase: 'shop' }), l = [0, 1, 2].map(() => { E.act(S, { t: 'shift' }); return S.charms.join(); });
+		A(J(l) === J(['lucky,apprentice,moth', 'apprentice,lucky,moth', 'lucky,moth,apprentice']) && !E.act(ch(['apprentice'], { phase: 'shop' }), { t: 'shift' }).ok && !E.act(ch(['apprentice', 'lucky']), { t: 'shift' }).ok, 'in the shop it moves up one, and from the top to the end', l);
+		// each charm it can copy does something twice, and none breaks with it below
+		const bad = Object.keys(E.CHARMS).filter((id) => id !== 'apprentice' && E.num(ch([id, 'apprentice']), id) !== (E.COPIES.includes(id) ? 2 : 1));
+		A(!bad.length && E.COPIES.every((id) => E.CHARMS[id]), '(the ones with nothing to do twice, once)', bad);
+	}
+	// how often each rarity comes, in the first shop, which no boss was before
+	{
+		const n = { common: 0, uncommon: 0, rare: 0 }; let all = 0, plain = 0;
+		for (let g = 0; g < 3000; g++) { const S = on(PLAIN, { seed: 'ra' + g, rs: E.hash('ra' + g), reached: true, level: 1 }); up(S); S.offers.forEach((o) => { if (o.t === 'charm') { all++; n[E.CHARMS[o.id].rarity]++; } }); }
+		for (let g = 0; g < 300; g++) { const S = on(PLAIN, { seed: 'rb' + g, rs: E.hash('rb' + g), reached: true, level: 2, boss: 'store' }); up(S); if (S.offers[0].t !== 'charm' || E.CHARMS[S.offers[0].id].rarity === 'common') plain++; }
+		A(Object.keys(n).every((k) => Math.abs(n[k] / all - E.RARITIES[k].odds / 100) < 0.03) && !plain, 'of the charms in a shop half are Common, 38 in 100 Uncommon and 12 Rare; after a boss the first is never Common', [n, all, plain]);
+		A(Object.values(E.CHARMS).every((c) => c.rarity === (c.price < 6 ? 'common' : c.price < 8 ? 'uncommon' : 'rare')), '(the price says which)');
+	}
+	// any five charms on any boss wall, played at random: every wall ends, and a run set down and taken up goes on the same
+	{
+		let rnd = 5; const r = () => { rnd = (Math.imul(rnd, 1103515245) + 12345) >>> 0; return rnd / 4294967296; }, pick = (l) => l[Math.floor(r() * l.length)];
+		const bad = [], ids = Object.keys(E.CHARMS), held = new Set();
+		for (const id of BOSS) {
+			const from = J(bossRun(E, id).S);
+			for (let g = 0; g < 60; g++) {
+				const S = JSON.parse(from), mine = ids.slice(); S.charms = Array.from({ length: 5 }, () => mine.splice(Math.floor(r() * mine.length), 1)[0]); S.charms.forEach((c) => held.add(c));
+				S.coins = Math.floor(r() * 12); S.lamps = 1 + Math.floor(r() * 5); S.belt = Array.from({ length: Math.floor(r() * 5) }, () => pick(Object.keys(E.TOOLS))); if (S.charms.includes('surveyor')) S.kit.survey = true;
+				let k = 0; const T = JSON.parse(J(S));
+				for (; k < 300 && S.phase === 'play'; k++) {
+					const shut = cov(S, () => true), t = pick(shut), tries = [{ t: 'dig', at: t }, { t: 'tool', id: pick(S.belt.length ? S.belt : ['flare']), at: t }, { t: 'rod', at: E.ENTRANCE }, { t: 'survey', at: t }, { t: 'up' }, { t: 'night' }];
+					let a = pick(tries); if (r() < 0.7) a = tries[0];
+					if (a.t === 'tool' && a.id === 'dynamite') a = { t: 'blast', at: t };
+					let ok = E.act(S, a).ok;
+					if (!ok) for (const b of [...shut.map((at) => ({ t: 'dig', at })), { t: 'night' }, ...shut.map((at) => ({ t: 'blast', at })), { t: 'tool', id: 'coffee' }, ...shut.map((at) => ({ t: 'tool', id: 'drill', at }))]) if (E.act(S, a = b).ok) { ok = true; break; }
+					if (!ok) { bad.push(['stuck', id, S.charms.join(), S.digs, S.belt.join()]); break; }
+					E.act(T, a);
+					if (J(E.view(T)) !== J(E.view(S)) || S.lamps < 0 || S.digs < 0 || S.coins < 0 || S.belt.length > 4 || !Number.isInteger(S.score) || JSON.parse(J(S)).score !== S.score) { bad.push(['off', id, S.charms.join(), a]); break; }
+				}
+				if (k >= 300) bad.push(['endless', id, S.charms.join()]);
+			}
+		}
+		A(!bad.length && held.size === 40, 'any five charms on any boss wall, 660 walls played at random: every one ends, and nothing goes below nothing', [bad.slice(0, 4), held.size]);
+	}
+}
 // ---------- replays ----------
 {
 	let rnd = 11; const r = () => { rnd = (Math.imul(rnd, 1103515245) + 12345) >>> 0; return rnd / 4294967296; };
-	let checked = 0; const met = new Set(), did = { up: 0, cracked: 0, haul: 0, lost: 0, blast: 0, shop: 0, tool: 0, drop: 0, out: 0, rod: 0, survey: 0 }, deep = new Set();
-	for (let g = 0; g < 60; g++) {
+	let checked = 0; const met = new Set(), did = { up: 0, cracked: 0, haul: 0, lost: 0, blast: 0, shop: 0, tool: 0, drop: 0, out: 0, rod: 0, survey: 0, night: 0, shift: 0 }, deep = new Set(), held = new Set();
+	for (let g = 0; g < 240; g++) {
 		// (it peeks, so that it gets down to every layer, but not always; every third run digs rock until its digs are gone)
 		const S = runAt(E, 'rp' + g, 1 + (g % 8));
 		for (let k = 0; k < 400 && (S.phase === 'play' || S.phase === 'shop'); k++) {
 			deep.add(S.level); if (S.phase === 'play' && S.boss) met.add(S.boss);
-			if (S.phase === 'shop') { did.shop++; S.offers.forEach((o, i) => { if (o && S.coins >= o.price) E.act(S, { t: 'buy', i }); }); if (r() < 0.4) E.act(S, { t: 'reroll' }); if (S.charms.length && r() < 0.2) E.act(S, { t: 'sell', i: 0 }); if (S.belt.length && r() < 0.2 && E.act(S, { t: 'drop', i: 0 }).ok) did.drop++; E.act(S, { t: 'next' }); continue; }
+			if (S.phase === 'shop') { did.shop++; S.offers.map((o, i) => [o, i]).sort((a, b) => (b[0].t === 'charm' && !held.has(b[0].id)) - (a[0].t === 'charm' && !held.has(a[0].id))).forEach(([o, i]) => { if (S.coins >= o.price) E.act(S, { t: 'buy', i }); }); S.charms.forEach((c) => held.add(c)); if (r() < 0.4) E.act(S, { t: 'reroll' }); if (E.act(S, { t: 'shift' }).ok) did.shift++; if (S.charms.length && r() < 0.2) E.act(S, { t: 'sell', i: 0 }); if (S.belt.length && r() < 0.2 && E.act(S, { t: 'drop', i: 0 }).ok) did.drop++; E.act(S, { t: 'next' }); continue; }
 			const c = cov(S, () => true), o = cov(S, isOre), any = c[Math.floor(r() * c.length)], poor = g % 3 === 0 && cov(S, (k) => k === '.')[0], tool = S.belt[Math.floor(r() * S.belt.length)];
 			if (S.digs <= 0) did.out++;
+			if (E.act(S, { t: 'night' }).ok) { did.night++; continue; }
 			if (S.kit.survey && any != null && E.act(S, { t: 'survey', at: any }).ok) { did.survey++; continue; }
 			if (S.charms.includes('rod') && E.act(S, { t: 'rod', at: E.ENTRANCE }).ok) { did.rod++; continue; }
 			if (tool && ((!poor && r() < 0.25) || S.digs <= 0)) { if (E.act(S, { t: 'tool', id: tool, at: any }).ok) did[tool === 'dynamite' ? 'blast' : 'tool']++; continue; }
@@ -451,9 +576,9 @@ const BOSS = Object.keys(E.BOSSES);
 		}
 		if (S.phase === 'lost') did.lost++;
 		const R = E.replay(S.seed, S.acts), K = E.restore(JSON.parse(J(E.serialize(S))));
-		if (R && J(E.view(R)) === J(E.view(S)) && K && J(E.view(K)) === J(E.view(S)) && /^vG[A-Za-z0-9_-]+$/.test(S.acts) && S.acts.length < 6000 && (S.phase === 'won' || S.phase === 'lost')) checked++;
+		if (R && J(E.view(R)) === J(E.view(S)) && K && J(E.view(K)) === J(E.view(S)) && /^vH[A-Za-z0-9_-]+$/.test(S.acts) && S.acts.length < 6000 && (S.phase === 'won' || S.phase === 'lost')) checked++;
 	}
-	A(checked === 60 && deep.size === 8 && met.size === 11 && Object.values(did).every((n) => n > 5), '60 runs through every layer and past every boss all end, and replay and are restored to the same end from seed + actions', [checked, deep.size, [...met], did]);
+	A(checked === 240 && deep.size === 8 && met.size === 11 && held.size === 40 && Object.values(did).every((n) => n > 5), '240 runs through every layer and past every boss, with every charm bought in one or another, all end, and replay and are restored to the same end from seed + actions', [checked, deep.size, met.size, held.size, did]);
 	const S = runAt(E, 'half', 4), n = E.countActions(S.seed, S.acts), H = E.replay(S.seed, S.acts, n >> 1), o = E.serialize(H);
 	A(H.steps === n >> 1 && S.acts.startsWith(H.acts) && J(E.view(E.restore(o))) === J(E.view(H)), 'a replay can stop at any action, and a run kept there is restored');
 	A(E.restore({ ...o, score: o.score + 5000 }) === null && E.restore({ ...o, acts: o.acts + 'zz' }) === null && E.replay('rp1', 'vDu') === null && E.replay('rp1', 'vDdE') === null && E.replay('rp1', 'u') === null, 'a record that breaks a rule does not replay (going up too soon; going up under rules 1)');

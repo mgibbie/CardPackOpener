@@ -384,6 +384,37 @@ try {
 		}
 	}
 
+	// ================= the charms of rules 7 that have a button or a picture, five ways =================
+	for (const [name, how, vp] of [['mouse', 'mouse'], ['keyboard', 'key'], ['controller', 'pad'], ['phone upright', 'touch', PORTRAIT], ['phone on its side', 'touch', LANDSCAPE]]) {
+		const t = await openGame(browser, PORT, 'deepvein', '?seed=ui-seven', { ...(vp ? { vp } : {}), pad: how === 'pad' }), keys = how === 'key' || how === 'pad';
+		const S = () => G(t, (g) => ({ digs: g.S.digs, coins: g.S.coins, phase: g.S.phase, charms: g.S.charms.join(), n: g.S.n, acts: g.S.acts.slice(-1) }));
+		const tap = async (s) => { if (how === 'mouse') { await t.click(s); return; } await t.ev((q) => document.querySelector(q).scrollIntoView({ block: 'nearest' }), s); const p = await t.ev((q) => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, s); await t.page.touchscreen.tap(p[0], p[1]); await sleep(200); };
+		const on = (s) => t.ev((q) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(q); }, s);
+		const press = async (s) => { if (!keys) return tap(s); for (const d of ['down', 'left', 'down', 'up', 'right', 'up', 'down']) for (let i = 0; i < 6; i++) { if (await on(s)) return t.press('confirm', how); await t.press(d, how); } throw new Error(name + ': the focus never came to ' + s); };
+		await t.ready();
+		if (keys) { await sleep(300); await t.press('down', how); await t.press('up', how); await t.press('confirm', how); } else await t.click('.b-new');
+		await waitFor(() => t.has('.dv-wall'), 3000);
+		// Night Shift
+		await G(t, (g) => { g.act({ t: 'dig', at: [...g.S.wall].findIndex((c, i) => c === '.' && g.S.open[i] === '0') }); g.S.belt = ['flare', 'sandbag', 'sifter', 'timber']; g.S.charms = ['night']; g.S.digs = 0; g.S.coins = 5; g.refresh(); });
+		A(await t.has('.b-night') && await t.inView('.b-night') && await t.inView('.dv-wall') && /buy one/.test(await t.ev(() => document.querySelector('.dv-say').textContent)), `${name}: out of digs with Night Shift, a button to buy one is on the screen with the wall and a full belt`);
+		if (vp) A(await t.ev(() => [...document.querySelectorAll('.dv-modes button')].every((e) => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight && r.right <= innerWidth && r.left >= 0 && [[r.left + 3, r.top + 8], [r.right - 3, r.top + 8]].every(([x, y]) => e.contains(document.elementFromPoint(x, y))); })), `${name}: and nothing lies over any of the buttons`);
+		// (a long message: the wall and the buttons stay where they are)
+		A(await t.ev(() => { const e = document.querySelector('.dv-say'), was = e.innerHTML, at = () => ['.dv-wall', '.b-night'].map((s) => document.querySelector(s).getBoundingClientRect().top).join(), a = at(); e.textContent = 'Gas! The candle burnt 4 digs, and the haul is gone. The water rose. No digs left: buy one'; const b = at(), top = e.getBoundingClientRect().top; e.innerHTML = was; return innerHeight > 520 || (a === b && top >= 0); }), `${name}: a long message moves nothing on a phone on its side`);
+		if (keys) await t.press('confirm', how); else await tap('.b-night');
+		const s1 = await S(); A(s1.digs === 1 && s1.coins === 3 && s1.acts === 'z' && !(await t.has('.b-night')), `${name}: it buys one dig for 2 coins, and the button is gone while there is a dig`, s1);
+		// the fossil on the wall, and what the Mirror tells
+		await G(t, (g) => { g.S.digs = 9; g.S.charms = ['fossil', 'mirror']; g.S.kit.bone = 40; g.refresh(); });
+		A(await t.ev(() => !!document.querySelector('.b-cell[data-i="40"] .dv-bone')), `${name}: a fossil found is drawn on its tile`);
+		// the shop: rarity, the free charm, the Apprentice
+		await G(t, (g) => { g.S.charms = []; g.S.belt = []; g.refresh(); }); await toShop(t);
+		await G(t, (g) => { g.S.coins = 0; g.S.charms = ['lucky', 'moth', 'apprentice']; g.S.offers = [{ t: 'charm', id: 'mirror', price: 0, gift: true }, { t: 'charm', id: 'boot', price: 4 }, { t: 'charm', id: 'pony', price: 6 }, { t: 'good', id: 'flare', price: 2 }]; g.refresh(); });
+		A(await t.ev(() => [...document.querySelectorAll('.b-offer')].map((e) => (e.dataset.rarity || '-') + ':' + ((e.querySelector('.dv-rarity') || {}).textContent || '') + ':' + e.disabled).join()) === 'rare:Rare:false,common:Common:true,uncommon:Uncommon:true,-::true' && await t.ev(() => /Free/.test(document.querySelector('.b-offer .dv-price').textContent)), `${name}: each charm in the shop says how rare it is; the one the fossils paid for is free`);
+		await press('.b-offer[data-i="0"]'); const s2 = await S(); A(s2.charms === 'lucky,moth,apprentice,mirror' && s2.coins === 0, `${name}: and is taken for nothing`, s2);
+		await press('.b-shift'); const s3 = await S(); A(s3.charms === 'lucky,apprentice,moth,mirror' && s3.acts === 'm', `${name}: the Apprentice is moved up, under another charm`, s3);
+		A(await t.ev(() => document.documentElement.scrollWidth <= innerWidth + 1) && !t.errors.length, `${name}: nothing off the side, no page errors`, t.errors);
+		await t.close();
+	}
+
 	// ================= a finished run: stars once, a replay, no run left over =================
 	{
 		const t = await openGame(browser, PORT, 'deepvein', '?seed=ui-end');

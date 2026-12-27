@@ -8,7 +8,7 @@ export const step = (G, how) => {
 	if (!S || S.phase !== 'play') return S && S.phase;
 	const cov = (f) => [...S.wall].map((c, i) => (S.open[i] === '0' && f(c, i) ? i : -1)).filter((i) => i >= 0);
 	let at;
-	if (S.digs <= 0 && !S.reached) { const i = cov(() => true)[0]; G.act(S.belt.includes('dynamite') ? { t: 'blast', at: i } : S.belt.includes('coffee') ? { t: 'tool', id: 'coffee' } : { t: 'tool', id: 'drill', at: i }); return G.S ? G.S.phase : 'gone'; }   // (out of digs, a tool left)
+	if (S.digs <= 0 && !S.reached) { const i = cov(() => true)[0]; G.act(!S.belt.some((id) => ['dynamite', 'coffee', 'drill'].includes(id)) ? { t: 'night' } : S.belt.includes('dynamite') ? { t: 'blast', at: i } : S.belt.includes('coffee') ? { t: 'tool', id: 'coffee' } : { t: 'tool', id: 'drill', at: i }); return G.S ? G.S.phase : 'gone'; }   // (out of digs: a tool left, or the Night Shift)
 	if (how === 'best' && S.reached) { G.act({ t: 'up' }); return G.S ? G.S.phase : 'gone'; }
 	// (what a boss asks: the Narrow Seam, a tile that touches an open one; the Heart; the Fault Line, the half that is short)
 	const can = (i) => S.boss !== 'seam' || E.NEAR[i].some((j) => S.open[j] === '1' && S.wall[j] !== '#');
