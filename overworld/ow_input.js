@@ -700,6 +700,7 @@ export function interact() {
 			const sc = npc.ev?.script || '';
 			if (/_EventScript_Daycare(Woman|Man)$/.test(sc)) { openDaycare(); return; }
 			if (/_EventScript_NameRater$/.test(sc)) { openNameRater(); return; }
+			if (/_EventScript_SNMove(Relearner|Deleter)$/.test(sc)) { openMoveShop(); return; }
 		}
 		if (DELETER_MAPS.has(mid)) { openMoveShop(); return; }
 		// MOM heals the party in all three games — the op that does it never

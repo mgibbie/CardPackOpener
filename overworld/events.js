@@ -89,6 +89,9 @@ const ENGINE_BADGE_RE = /^ENGINE_([A-Z]+)BADGE$/;
 // FLAG_SYS_GAME_CLEAR is shared by FireRed and Emerald, but here each region has
 // its own League: answer it from the champion crown of the region you stand in
 // (a stored true still counts), so clearing KANTO never reads as HOENN cleared
+// FLAG_SYS_NATIONAL_DEX: SINNOH's scripts ask it, and only its own upgrade answers there (ow_story.js). null: the stored value
+let nationalDexResolver = null;
+export function setNationalDexResolver(fn) { nationalDexResolver = typeof fn === 'function' ? fn : null; }
 let gameClearResolver = null;
 export function setGameClearResolver(fn) { gameClearResolver = typeof fn === 'function' ? fn : null; }
 // A var the port DERIVES must not also be counted by the scripts' `addvar`: the
@@ -105,6 +108,9 @@ export function setScriptSetFlagHook(fn) { scriptSetFlagHook = typeof fn === 'fu
 export function getFlag(f) {
 	if (f === 'FLAG_SYS_GAME_CLEAR' && gameClearResolver) {
 		try { const r = gameClearResolver(); if (r != null) return !!r; } catch (e) { /* fall back to the store */ }
+	}
+	if (f === 'FLAG_SYS_NATIONAL_DEX' && nationalDexResolver) {
+		try { const r = nationalDexResolver(); if (r != null) return !!r; } catch (e) { /* fall back to the store */ }
 	}
 	if (badgeFlagResolver) {
 		const m = BADGE_FLAG_RE.exec(f);
@@ -287,6 +293,8 @@ const COMMON_STUBS = {
 	EventScript_Return: [{ op: 'return' }],
 	EventScript_ReleaseEnd: [{ op: 'release' }, { op: 'end' }],
 	Common_EventScript_ShowBagIsFull: [{ op: 'msg', text: 'There is no room left in your BAG.' }, { op: 'return' }],
+	// ({STR_VAR_2}: the decoration)
+	Common_EventScript_NoRoomForDecor: [{ op: 'msg', text: 'There is no room left to store the {STR_VAR_2}. It will be kept here for you.' }, { op: 'release' }, { op: 'end' }],
 	Common_EventScript_BagIsFull: [{ op: 'msg', text: 'There is no room left in your BAG.' }, { op: 'return' }],
 	// cosmetic text-window plumbing with nothing to show here
 	EventScript_RestorePrevTextColor: [{ op: 'return' }],
@@ -521,8 +529,9 @@ export class Cutscene {
 		// The Crystal scripts say plain `PLAYER` where FireRed/Emerald say
 		// LOCALID_PLAYER — 281 ops, every one of them a move or a face on the player
 		// during a cutscene, and all of them silently no-ops until now. The Slowpoke
-		// Well beat's `face PLAYER right` is one of them.
-		if (who === 'LOCALID_PLAYER' || who === 'PLAYER' || who === 'player' || who == null) return ctx.player;
+		// Well beat's `face PLAYER right` is one of them. SINNOH's say OBJ_EVENT_ID_PLAYER: the guards of the CYCLING
+		// ROAD and a dozen other scenes that push you back a step pushed nobody.
+		if (who === 'LOCALID_PLAYER' || who === 'OBJ_EVENT_ID_PLAYER' || who === 'PLAYER' || who === 'player' || who == null) return ctx.player;
 		return ctx.npcById?.(who) || null;
 	}
 
@@ -658,6 +667,11 @@ export class Cutscene {
 					if (ctx.multichoice?.({ options: lines.map(l => resolveText(ctx, l.text)), ignoreB: op.ignoreB, prompt: op.prompt, onPick }) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
 					break;
 				}
+				// how far you can see in a dark gym; animated, the script waits for the light to grow
+				case 'flashlevel':
+					if (!op.animate) { ctx.setFlashLevel?.(op.level); break; }
+					if (ctx.animateFlash?.(op.level) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
+					break;
 				case 'coincount': setVar(op.store, ctx.coins?.() ?? 0); break;
 				case 'slots': if (ctx.slots?.() === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break;
 				case 'getplayerxy': setVar(op.x, ctx.player?.tx ?? 0); setVar(op.y, ctx.player?.ty ?? 0); break;
@@ -968,9 +982,13 @@ export class Cutscene {
 const walkN = (dir, n) => Array.from({ length: n }, () => ({ dir, mode: 'walk' }));
 const COMMON_MOVEMENTS = {
 	Common_Movement_WalkUp: walkN('up', 1), Common_Movement_WalkUp2: walkN('up', 2),
+	Common_Movement_WalkDown: walkN('down', 1), Common_Movement_WalkLeft: walkN('left', 1), Common_Movement_WalkRight: walkN('right', 1),
 	Common_Movement_WalkUp4: walkN('up', 4), Common_Movement_WalkUp5: walkN('up', 5),
 	Common_Movement_Delay32: [{ mode: 'delay', frames: 32 }], Common_Movement_Delay48: [{ mode: 'delay', frames: 48 }],
 	Common_Movement_FaceRight: [{ mode: 'face', dir: 'right' }], Common_Movement_FaceDown: [{ mode: 'face', dir: 'down' }],
+	Common_Movement_FaceLeft: [{ mode: 'face', dir: 'left' }], Common_Movement_FaceUp: [{ mode: 'face', dir: 'up' }],
+	Common_Movement_WalkInPlaceLeft: [{ mode: 'face', dir: 'left' }], Common_Movement_WalkInPlaceRight: [{ mode: 'face', dir: 'right' }],
+	Common_Movement_WalkInPlaceDown: [{ mode: 'face', dir: 'down' }],
 	Common_Movement_WalkInPlaceFasterLeft: [{ mode: 'face', dir: 'left' }], Common_Movement_WalkInPlaceFasterUp: [{ mode: 'face', dir: 'up' }],
 	Common_Movement_WalkInPlaceFasterRight: [{ mode: 'face', dir: 'right' }], Common_Movement_WalkInPlaceFasterDown: [{ mode: 'face', dir: 'down' }],
 };

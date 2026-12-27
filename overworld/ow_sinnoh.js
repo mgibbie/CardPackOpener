@@ -5,12 +5,15 @@
 // returns 'wait' when it has started something the script must wait for, undefined when the name is not one it
 // knows (runSpecial then answers as it does for any unknown special), and anything else when it is done.
 import * as Story from './events.js';
-import { battle } from './ow_core.js';
+import { battle, player } from './ow_core.js';
 import { startScriptedWildBattle } from './ow_scaling.js';
+import { npcById } from './ow_cutscenes.js';
 import { S } from './ow_state.js';
 import { saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 import { safeLoad } from './safestore.js';
+import { makeMove, statsFor } from './battle.js';
+import { dailyOutbreak } from './sinnoh_outbreak.js';
 
 const days = () => Story.getVar('VAR_DAYS') | 0;
 const party = () => (S.party || []).filter(Boolean);
@@ -39,7 +42,43 @@ const AMITY = ['pikachu', 'clefairy', 'psyduck', 'togepi', 'shroomish', 'skitty'
 	'turtwig', 'grotle', 'torterra', 'chimchar', 'monferno', 'infernape', 'piplup', 'prinplup', 'empoleon'];
 const TROPHY = ['pikachu', 'clefairy', 'jigglypuff', 'meowth', 'chansey', 'ditto', 'eevee', 'porygon', 'pichu', 'cleffa', 'igglybuff', 'azurill', 'plusle', 'minun', 'castform', 'wynaut'];
 const MARSH = ['bibarel', 'quagsire', 'wooper', 'skorupi', 'carnivine', 'croagunk', 'yanma', 'tangela', 'gulpin', 'kecleon', 'shroomish', 'arbok', 'exeggcute', 'toxicroak', 'drapion', 'staravia', 'roselia', 'marill'];
-const ROTOM = ['rotom', 'rotomheat', 'rotomwash', 'rotomfrost', 'rotomfan', 'rotommow'];
+// ROTOM and the five appliances in its room, in the source's order (0: itself), and the move each lends it
+const ROTOM = ['rotom', 'rotom_heat', 'rotom_wash', 'rotom_frost', 'rotom_fan', 'rotom_mow'];
+const ROTOM_MOVE = ['thundershock', 'overheat', 'hydropump', 'blizzard', 'airslash', 'leafstorm'];
+const rotomForm = p => ROTOM.findIndex(id => norm(id) === norm(p.speciesId));
+/** The first ROTOM of the party enters appliance `form` (0: comes back out). -> 0 no ROTOM, 2 it is that form already, 1 changed */
+export function rotomAppliance(form) {
+	const at = (S.party || []).findIndex(p => p && !p.egg && rotomForm(p) >= 0);
+	if (at < 0) return 0;
+	Story.setVar('VAR_0x8005', at);
+	const mon = S.party[at], was = rotomForm(mon), sp = battle.data?.species?.[ROTOM[form]];
+	if (was === form || !sp) return 2;
+	const hurt = mon.maxHP - mon.curHP, abs = battle.data.abilities || {}, legal = abs[ROTOM[form]] || [];
+	if (mon.ability && legal.length && !legal.includes(mon.ability)) mon.ability = legal[Math.min(Math.max((abs[mon.speciesId] || []).indexOf(mon.ability), 0), legal.length - 1)];
+	mon.speciesId = ROTOM[form];
+	mon.name = sp.name.toUpperCase(); mon.types = sp.types; mon.sprite = sp.sprite; mon.num = sp.num;
+	mon.stats = statsFor(sp, mon.ivs || { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, mon.level, mon);
+	mon.maxHP = mon.stats.hp; mon.curHP = mon.curHP > 0 ? Math.max(1, mon.maxHP - hurt) : 0;
+	// the appliance's own move takes the last one's place (THUNDER SHOCK once it is out)
+	const moves = mon.moves || (mon.moves = []), id = ROTOM_MOVE[form];
+	let slot = was ? moves.findIndex(mv => mv && mv.id === ROTOM_MOVE[was]) : -1;
+	if (slot < 0 && form) slot = moves.length < 4 ? moves.length : 0;
+	if (slot >= 0 && !moves.some(mv => mv && mv.id === id)) moves[slot] = makeMove(id, battle.data);
+	saveParty(S.party);
+	return 1;
+}
+
+// the RESTAURANT's nine couples; five of them dine on a given day, one to a table
+const GFX = 'OBJ_EVENT_GFX_';
+const COUPLES = [['SINNOH_ARTIST', 'SINNOH_BEAUTY'], ['SINNOH_RICH_BOY', 'SINNOH_LADY'], ['SINNOH_GENTLEMAN', 'SINNOH_SOCIALITE'],
+	['SINNOH_COLLECTOR', 'SINNOH_AROMA_LADY'], ['SCHOOL_KID_M', 'SINNOH_POKEFAN_F'], ['EXPERT_M', 'SINNOH_LASS'], ['CAMERAMAN', 'REPORTER_F'],
+	['SINNOH_RICH_BOY', 'SINNOH_BEAUTY'], ['SINNOH_SCIENTIST_M', 'SINNOH_BREEDER_F']];
+export function restaurantTables() {
+	const at = [];
+	let seed = mul32(days() + 7, 2654435761);
+	for (let i = 0; i < 5; i++) { seed = lcg(seed); let k = (seed >>> 16) % COUPLES.length; while (at.includes(k)) k = (k + 1) % COUPLES.length; at.push(k); }
+	return at;
+}
 const FOSSILS = ['ITEM_SKULL_FOSSIL', 'ITEM_ARMOR_FOSSIL'];
 const BG_LEADERS = ['ROARK', 'GARDENIA', 'WAKE', 'MAYLENE', 'FANTINA', 'CANDICE', 'BYRON', 'VOLKNER'].map(n => 'FLAG_SN_HIDE_BG_' + n);
 const BG_OTHERS = ['CHERYL', 'RILEY', 'MARLEY', 'BUCK', 'MIRA'].map(n => 'FLAG_SN_HIDE_BG_' + n);
@@ -62,7 +101,17 @@ export function runSinnohSpecial(name, set) {
 		case 'SinnohBattlegroundMsgSet': Story.setVar('VAR_TEMP_4', (mul32(days() + 7, 2654435761) >>> 20) & 1); return null;
 		case 'SinnohAddBattleTurns': { const v = (Story.getVar('VAR_0x8005') | 0) + (S.lastBattleTurns | 0); Story.setVar('VAR_0x8005', v); Story.setStrVarText(2, String(v)); return null; }
 		case 'SinnohCountAllMons': set(party().length + box().length); return null;
-		case 'SinnohPartyHasRotom': set(party().some(p => !p.egg && ROTOM.includes(p.speciesId)) ? 1 : 0); return null;
+		case 'SinnohPartyHasRotom': set(party().some(p => !p.egg && rotomForm(p) >= 0) ? 1 : 0); return null;
+		case 'SinnohRotomAppliance': set(rotomAppliance(Story.getVar('VAR_0x8004') | 0)); return null;
+		// (VAR_0x8004 names the species: Floaroma's SHAYMIN, the editor's POKéMON of the day)
+		case 'SinnohPartyHasSpecies': { const want = norm(String(Story.getVar('VAR_0x8004')).replace(/^SPECIES_/, '')); set(party().some(p => !p.egg && norm(p.speciesId) === want) ? 1 : 0); return null; }
+		case 'SinnohRestaurantSetup': restaurantTables().forEach((k, i) => COUPLES[k].forEach((who, j) => Story.setVar('VAR_OBJ_GFX_ID_' + (2 * i + j), GFX + who))); return null;
+		case 'SinnohRestaurantCouple': set(restaurantTables()[(Story.getVar('VAR_0x8004') | 0) % 5]); return null;
+		case 'SinnohDailyOutbreak': { const o = dailyOutbreak(); Story.setStrVarText(1, nameOf(o.species)); Story.setStrVarText(2, o.place); return null; }
+		case 'SinnohGetObjectPos': {
+			const n = npcById(Story.getVar('VAR_0x8004'));
+			Story.setVar('VAR_0x8008', n ? n.tx : player.tx); Story.setVar('VAR_0x8009', n ? n.ty : player.ty); return null;
+		}
 		case 'SinnohLeadMonIsCute': { const lead = party().find(p => !p.egg && p.curHP > 0); set(lead && AMITY.includes(lead.speciesId) ? 1 : 0); return null; }
 		case 'SinnohPartyMaxRibbons': set(Math.max(0, ...party().map(p => (p.ribbons || []).length | 0))); return null;
 		case 'SinnohUnownFormsCount': set(Dex.unownCount()); return null;
@@ -70,7 +119,7 @@ export function runSinnohSpecial(name, set) {
 		// (the script copies VAR_RESULT and gives that item: a var may hold an ITEM_ symbol, events.js itemId)
 		case 'SinnohRandomFossil': Story.setVar('VAR_RESULT', pick(Story.getVar('VAR_0x8004') ? [...FOSSILS, 'ITEM_HELIX_FOSSIL', 'ITEM_DOME_FOSSIL', 'ITEM_OLD_AMBER', 'ITEM_ROOT_FOSSIL', 'ITEM_CLAW_FOSSIL'] : FOSSILS)); return null;
 		case 'SinnohMarshBinoculars': Story.setStrVarText(1, nameOf(MARSH[(days() * 5 + Math.floor(Math.random() * 3)) % MARSH.length])); return null;
-		case 'SinnohNewsPressPick': { const seen = Object.keys(battle.data?.species || {}).filter(id => Dex.isSeen && Dex.isSeen(id)); Story.setStrVarText(1, nameOf(seen.length ? seen[(days() * 7 + 3) % seen.length] : 'bidoof')); return null; }
+		case 'SinnohNewsPressPick': { const seen = Object.keys(battle.data?.species || {}).filter(id => Dex.isSeen && Dex.isSeen(id)); const id = seen.length ? seen[(days() * 7 + 3) % seen.length] : 'bidoof'; Story.setVar('VAR_0x8004', 'SPECIES_' + id.toUpperCase()); Story.setStrVarText(1, nameOf(id)); return null; }
 		case 'SinnohTrophyGardenPick': {
 			Story.setFlag('FLAG_DAILY_SN_TROPHY');
 			const sp = TROPHY[(days() * 3 + 1) % TROPHY.length];   // (one a day, as the source's daily flag makes it)

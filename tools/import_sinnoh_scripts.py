@@ -166,7 +166,9 @@ def build(tmp, restored=False):
         added = False
         while todo:
             t = todo.pop()
-            if t in d or t not in pool or t in other:
+            # (--lost: the two helpers whose Sinnoh body is not Hoenn's: what a crown changes, and a gym's trainers)
+            own = restored and re.match(r'EverGrandeCity_HallOfFame_EventScript_|Common_EventScript_SetGymTrainers$|[A-Za-z]+_Gym_SetGymTrainers$', t)
+            if t in d or t not in pool or (t in other and not own):
                 continue
             d[t] = pool[t]
             pulled += 1

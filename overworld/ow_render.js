@@ -61,8 +61,31 @@ export function mapIsUnlit() {
 	const m = world.current?.map;
 	return !!(m?.requires_flash && !Story.getFlag('flash_' + m.id));
 }
+// ---------- a script's own darkness (`setflashlevel` / `animateflash`) ----------
+// Veilstone Gym is dark until its trainers are beaten: its scripts set how far you can see, 0 (all of it) to 8
+// (nothing), and each win widens it a pixel a frame (field_screen_effect.c). Left behind with the map.
+const FLASH_RADII = [200, 72, 64, 56, 48, 40, 32, 24, 0];
+const flash = { level: 0, from: 0, at: 0, ms: 0 };
+const flashRadius = level => FLASH_RADII[Math.max(0, Math.min(8, level | 0))];
+export const flashLevel = () => flash.level;
+export function setFlashLevel(level) { Object.assign(flash, { level: Math.max(0, Math.min(8, level | 0)), ms: 0 }); }
+/** Widens (or narrows) the light to that level. Returns how long it takes. */
+export function animateFlash(level) {
+	const from = flashRadius(flash.level), ms = Math.round(Math.abs(flashRadius(level) - from) * 1000 / 60);
+	setFlashLevel(level);
+	Object.assign(flash, { from, at: performance.now(), ms });
+	return ms;
+}
+// how far you can see now, or null in the light
+export function sightRadius() {
+	if (mapIsUnlit()) return DARK_RADIUS;
+	const t = flash.ms ? Math.min(1, (performance.now() - flash.at) / flash.ms) : 1, to = flashRadius(flash.level);
+	if (t < 1) return flash.from + (to - flash.from) * t;
+	return flash.level ? to : null;
+}
 export function drawCaveDark(ctx, camX, camY) {
-	if (editView.on || !mapIsUnlit()) return;
+	const DARK_R = editView.on ? null : sightRadius();
+	if (DARK_R == null) return;
 	const cx = Math.round(player.px + META / 2 - camX);
 	const cy = Math.round(player.py + META / 2 - camY);
 	ctx.save();
@@ -70,15 +93,15 @@ export function drawCaveDark(ctx, camX, camY) {
 	ctx.fillStyle = 'rgba(0,0,0,0.94)';
 	ctx.beginPath();
 	ctx.rect(0, 0, VIEW_W, VIEW_H);
-	ctx.arc(cx, cy, DARK_RADIUS, 0, Math.PI * 2);
+	ctx.arc(cx, cy, DARK_R, 0, Math.PI * 2);
 	ctx.fill('evenodd');
 	// ...and the rim fades in, so the edge of sight is soft rather than a cut circle
-	const g = ctx.createRadialGradient(cx, cy, Math.max(0, DARK_RADIUS - DARK_FADE), cx, cy, DARK_RADIUS);
+	const g = ctx.createRadialGradient(cx, cy, Math.max(0, DARK_R - DARK_FADE), cx, cy, DARK_R);
 	g.addColorStop(0, 'rgba(0,0,0,0)');
 	g.addColorStop(1, 'rgba(0,0,0,0.94)');
 	ctx.fillStyle = g;
 	ctx.beginPath();
-	ctx.arc(cx, cy, DARK_RADIUS, 0, Math.PI * 2);
+	ctx.arc(cx, cy, DARK_R, 0, Math.PI * 2);
 	ctx.fill();
 	ctx.restore();
 }

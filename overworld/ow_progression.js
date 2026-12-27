@@ -585,7 +585,7 @@ export function onTrainerDefeated(script, opts) {
 let pendingHallOfFame = null;
 // Champion's rooms whose decomp script walks on to a HALL OF FAME (FRLG Gary,
 // Emerald Wallace). Crystal's Lance closes at once, as before.
-const HALL_OF_FAME_ROOMS = new Set(['PokemonLeague_ChampionsRoom', 'EverGrandeCity_ChampionsRoom', 'Hoenn2_EverGrandeCity_ChampionsRoom']);
+const HALL_OF_FAME_ROOMS = new Set(['PokemonLeague_ChampionsRoom', 'EverGrandeCity_ChampionsRoom', 'Hoenn2_EverGrandeCity_ChampionsRoom', 'SinnohPokemonLeague_ChampionRoom']);
 // The safety net: if the script ends without reaching a Hall of Fame (the native
 // talk-to-Gary path is just the battle), or the Hall of Fame scene never fires,
 // close the run anyway — a crowned champion must never be left in the League.
@@ -628,16 +628,19 @@ export function closeHallOfFame(region, fresh) {
 	resetEliteFour(); // the HALL OF FAME resets the League run (both decomps)
 	try { returnFaintedLegendaries(); } catch (e) { console.warn('[legend] return failed', e); }
 	healParty(S.party); saveParty(S.party);
-	const home = Quest.START[region];
+	const home = homeOf(region);
 	const goHome = () => { if (home) moveToMap(home); refreshObjective(); syncOverworldAchievements(); };
 	// the third League just fell -> the GRAND CHAMPION finale, then warp home
-	if (Quest.SHARED.every(r => Badges.isChampion(r))) grandChampionFinale(goHome);
+	// (SINNOH comes after it: its own crown does not play it again)
+	if (region !== 'SINNOH' && Quest.SHARED.every(r => Badges.isChampion(r))) grandChampionFinale(goHome);
 	else goHome();
 }
 // `special EnterHallOfFame` (FRLG PokemonLeague_HallOfFame, Emerald
 // EverGrandeCity_HallOfFame): the region whose Champion just fell — the pending win,
 // else the League this Hall of Fame belongs to (crowned now if a path missed it)
-const HALL_OF_FAME_REGION = { PokemonLeague_HallOfFame: 'KANTO', EverGrandeCity_HallOfFame: 'HOENN', Hoenn2_EverGrandeCity_HallOfFame: 'HOENN' };
+const HALL_OF_FAME_REGION = { PokemonLeague_HallOfFame: 'KANTO', EverGrandeCity_HallOfFame: 'HOENN', Hoenn2_EverGrandeCity_HallOfFame: 'HOENN', SinnohPokemonLeague_HallOfFameRoom: 'SINNOH' };
+// where a region's Champion goes home to (SINNOH is reached, never started from: quest.js START has no row for it)
+const homeOf = region => Quest.START[region] || (region === 'SINNOH' ? 'SinnohTwinleafTown' : null);
 export function enterHallOfFame(mapName) {
 	hofWatch++; // the scene reached its special: the safety net stands down
 	const p = pendingHallOfFame; pendingHallOfFame = null;
@@ -667,7 +670,7 @@ export function healUnrecordedChampions() {
 	if (region && Badges.isChampion(region)) {
 		resetEliteFour();
 		healParty(S.party); saveParty(S.party);
-		const home = Quest.START[region];
+		const home = homeOf(region);
 		if (home) moveToMap(home);
 	}
 	if (healed) { hud.textContent = `You are the ${healed} CHAMPION! Your HALL OF FAME team is recorded.`; refreshObjective(); }

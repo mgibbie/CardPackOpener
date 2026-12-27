@@ -36,6 +36,7 @@ import { ruinsFloorClosed, ruinsWallClosed } from './unown_puzzle.js';
 import { afterLoadError, backWarp, findLanding, findSurfLanding, moveToMap, refreshMapContent, warpTo } from './ow_transitions.js';
 import { crackedFloorStep, holeWarpFor } from './holes.js';
 import { icefallIceStep } from './icefall_ice.js';
+import { FLOOR_BELOW, icyStairShut, snowpointIceStep } from './snowpoint_ice.js';
 import { mirageTowerDoorClosed } from './mirage.js';
 import { checkGateCollision } from './rotating_gates.js';
 import {
@@ -498,6 +499,12 @@ function fallThroughFloor(mapId) {
 	}, 450);
 }
 
+player.stepRefused = (x, y, dir) => {
+	if (!icyStairShut(world, x, y, dir)) return false;
+	hud.textContent = 'The stairs are slick with ice. Crack every square of the floor once to open them.';
+	return true;
+};
+
 player.onArrive = () => {
 	// each completed step accrues Day Care EXP and incubates any egg
 	// FLAME BODY / MAGMA ARMOR halve the steps an egg needs — previously
@@ -513,6 +520,10 @@ player.onArrive = () => {
 	const ice = icefallIceStep(world, player.tx, player.ty, Story);
 	if (ice === 'break') { fallThroughFloor('MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F'); return; }
 	if (ice === 'crack') sfx('hit_weak');
+	// ...and so does Snowpoint Gym's floor, where every square must be cracked once (snowpoint_ice.js)
+	const snow = snowpointIceStep(world, player.tx, player.ty, Story);
+	if (snow === 'break') { fallThroughFloor(FLOOR_BELOW); return; }
+	if (snow === 'crack') sfx('hit_weak');
 	// warp tile?
 	let w = world.warpAt(player.tx, player.ty);
 	// a Ruins of Alph chamber's floor is solid until its UNOWN PUZZLE is solved

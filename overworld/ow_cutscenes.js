@@ -12,9 +12,10 @@ import { buildMonForGift } from './ow_gamecorner.js';
 import { shopMenu } from './ow_menukeys.js';
 import { slotsMenu } from './ow_minigames.js';
 import { MART_EXTRAS } from './mart_extras.js';
+import { animateFlash, setFlashLevel } from './ow_render.js';
 import { startScriptedWildBattle } from './ow_scaling.js';
 import { S } from './ow_state.js';
-import { runSpecial, setTrainerBeaten, startScriptedBattle, trainerBeaten } from './ow_story.js';
+import { runSpecial, setTrainerBeaten, specialWait, startScriptedBattle, trainerBeaten } from './ow_story.js';
 import { flyTo, moveToMap, warpTo } from './ow_transitions.js';
 import { addCaught, healParty, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
@@ -219,6 +220,8 @@ export function cutsceneCtx(talker, scriptLabel) {
 		giveCoins: n => { Bag.addCoins(n); },
 		// a Game Corner machine: the slots open, and the script goes on when you leave them
 		slots: () => { slotsMenu.open = true; slotsMenu.game = null; slotsMenu.msg = null; slotsMenu.fromScript = true; return 'wait'; },
+		setFlashLevel: level => setFlashLevel(level),                    // Veilstone Gym's dark (ow_render.js)
+		animateFlash: level => specialWait(animateFlash(level)),
 		// a decoration from SINNOH: yours for good, and where CRYSTAL has the same doll it stands in that room too
 		giveDecor: d => { Story.setFlag('own_' + d.toLowerCase()); const f = decoFlag(d.replace(/^DECOR_/, 'DECO_')); if (f) Story.setFlag(f); },
 		// the next MAP_DYNAMIC warp goes here (an elevator's floor, set by its script)

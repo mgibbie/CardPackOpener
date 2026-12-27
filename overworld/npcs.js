@@ -5,7 +5,16 @@
 import { getJSON, getImage, META, drawOwMon, elevCompatible } from './engine.js';
 import { isTrainerEvent, peopleFile, spritePath, entrySprite, adoptLateSprite } from './trainers.js';
 import { itemsOwns } from './items.js';
-import { objectHiddenByFlag } from './events.js';
+import { getVar, objectHiddenByFlag } from './events.js';
+
+// a person whose look is a VAR (OBJ_EVENT_GFX_VAR_0..F): SINNOH's scripts dress them on the way in (Dawn or Lucas, the
+// restaurant's diners). -> the graphics id they wear now, or the event's own
+export function objectGfx(ev) {
+	const id = ev?.graphics_id || '', m = /^OBJ_EVENT_GFX_VAR_([0-9A-F])$/.exec(id);
+	if (!m) return id;
+	const worn = getVar('VAR_OBJ_GFX_ID_' + m[1]) || getVar('VAR_OBJ_GFX_ID_' + parseInt(m[1], 16));
+	return typeof worn === 'string' && worn.startsWith('OBJ_EVENT_GFX_') ? worn : id;
+}
 
 const DIRS = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] };
 const NPC_SPEED = 60; // px/s — NPCs stroll
@@ -201,6 +210,7 @@ export class NPCs {
 	// (items.js obstacles, props). Shared by loadForMap and spawn.
 	async build(ev) {
 		if (itemsOwns(ev.graphics_id)) return null;          // items.js draws and drives these
+		const look = /^Sinnoh/.test(this.world.current?.name || '') ? objectGfx(ev) : ev.graphics_id;
 		const deco = this.decoSprite && this.decoSprite(ev);
 		if (deco) { const n = new NPC(ev, deco.img); n.deco = deco; return n; }
 		// a scripted FOSSIL object — FireRed's Mt. Moon B2F DOME / HELIX pair, which
@@ -226,10 +236,10 @@ export class NPCs {
 		// statues (44 of them!), the SS Tidal / Seagallop / Mr Briney's boat, the
 		// submarine + Kecleon-bridge shadows, cable car, moving boxes, dolls, etc.
 		// Draw nothing rather than a wrong villager.
-		if (/POKEDEX|TRUCK|GFX_VAR_|GFX_FOSSIL|STATUE|SUBMARINE|SS_TIDAL|SS_ANNE|SEAGALLOP|MR_BRINEY|_BOAT|CABLE_CAR|SHADOW|MOVING_BOX|BIRCHS_BAG|CLIPBOARD|CONSOLE|TOWN_MAP|OLD_AMBER|_DOLL/.test(ev.graphics_id || '')) return null;
+		if (/POKEDEX|TRUCK|GFX_VAR_|GFX_FOSSIL|STATUE|SUBMARINE|SS_TIDAL|SS_ANNE|SEAGALLOP|MR_BRINEY|_BOAT|CABLE_CAR|SHADOW|MOVING_BOX|BIRCHS_BAG|CLIPBOARD|CONSOLE|TOWN_MAP|OLD_AMBER|_DOLL/.test(look || '')) return null;
 		// Pokémon object_events (Kecleon, roamers, dept-store pets, legendaries) were
 		// ALSO drawn as a man — render the actual overworld mon sprite instead
-		const species = this.speciesOf(ev.graphics_id);
+		const species = this.speciesOf(look);
 		if (species) {
 			const { img: mimg, late } = await entrySprite([`data/pokemon_ow/${species}.png`], { mon: true });
 			if (mimg) { const n = new NPC(ev, mimg, true); adoptLateSprite(n, late, o => this.drop(o), true); return n; }
@@ -240,8 +250,8 @@ export class NPCs {
 		// (peopleFile: gfx_map, then the Crystal/Emerald -> FireRed aliases, then the
 		// raw name; null for ids with their own people_extra art, e.g. STEVEN)
 		// (a stalled sheet gets a stand-in so map entry goes on: trainers.js entrySprite)
-		const file = peopleFile(this.gfx, ev.graphics_id);
-		const { img, late } = await entrySprite([file ? `data/people/${file}` : null, spritePath(ev.graphics_id, false)]);
+		const file = peopleFile(this.gfx, look);
+		const { img, late } = await entrySprite([file ? `data/people/${file}` : null, spritePath(look, false)]);
 		if (!img) return null;
 		const n = new NPC(ev, img);
 		adoptLateSprite(n, late, o => this.drop(o));
