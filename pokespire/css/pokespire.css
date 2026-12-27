@@ -32,6 +32,7 @@ html body { background: radial-gradient(circle at 45% 40%, #3f6b5a 0%, #2a4a40 5
 .ps-hp span { position: relative; font-size: 15px; display: block; text-align: center; line-height: 18px; }
 .portrait .ps-hud { flex-wrap: wrap; }
 .portrait .ps-team { order: 3; flex-basis: 100%; }
+.portrait .ps-where { flex: 1 1 0; } .portrait .ps-where > .muted { font-size: 20px; }   /* (the room the purse leaves: a long town's name beside many key items made the bar a line taller) */
 
 /* ---- screens */
 .ps-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; }
