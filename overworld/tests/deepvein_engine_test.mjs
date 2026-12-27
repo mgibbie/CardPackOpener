@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../');
 const E = await import(pathToFileURL(path.join(ROOT, 'deepvein/js/engine.js')).href);
+const { STUCK, stuckSave } = await import('./deepvein_lib.mjs');
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 500) : '')); } };
 const J = JSON.stringify;
@@ -120,6 +121,18 @@ const clear = (S) => { while (S.phase === 'play') E.act(S, { t: 'dig', at: ores(
 	const W = E.create('engine-win'); W.level = 8; W.wall = E.makeWall(W.seed, 8); W.open = '0'.repeat(63); W.score = E.TARGETS[7] - 1; E.act(W, { t: 'dig', at: ores(W)[0] });
 	A(W.phase === 'won' && E.starsFor(W) === 8 * E.STARS.PER_LEVEL + E.STARS.WIN && E.label(W) === 'Cleared all 8 levels', 'clearing level 8 wins the run: 5 stars a level and 20 more');
 	A(E.label(E.create('x')) === 'Level 1/8 · 0 / ' + E.TARGETS[0] && E.TARGETS.every((t, i, a) => !i || t > a[i - 1]), 'the label a friend sees; the 8 targets rise');
+}
+// ---------- nothing left to dig (2026-12-26: such a run never ended, with a dig left and no tile to use it on) ----------
+{
+	const S = E.replay(STUCK.seed, STUCK.acts);
+	const moves = (R) => { let n = 0; for (let at = 0; at < E.TILES; at++) for (const t of ['dig', 'blast']) if (E.act(E.replay(R.seed, R.acts), { t, at }).ok) n++; return n; };
+	A(S && S.level === 8 && !S.open.includes('0') && S.score === 1400 && S.score < E.target(S) && S.digs === 1 && S.lamps === 1 && moves(S) === 0, 'a real run with every tile open under the target: no dig and no blast is possible');
+	A(S.phase === 'lost' && S.last.why === 'wall' && E.starsFor(S) === 7 * E.STARS.PER_LEVEL, 'so the run is over: lost, and worth the 7 levels it cleared', [S.phase, S.last.why]);
+	const before = E.replay(STUCK.seed, STUCK.acts.slice(0, -2));
+	A(before.phase === 'play' && moves(before) > 0, '(one dig earlier it was still in play)');
+	const R = E.restore(stuckSave(E));
+	A(R && R.phase === 'lost' && R.last.why === 'wall' && R.score === 1400, 'a run saved while stuck is not thrown away: it is restored, over');
+	A(E.restore({ ...stuckSave(E), score: 9999 }) === null && E.restore({ ...E.serialize(before), phase: 'lost' }) === null, '(a save that says anything else than its recipe is still refused)');
 }
 // ---------- replays ----------
 {

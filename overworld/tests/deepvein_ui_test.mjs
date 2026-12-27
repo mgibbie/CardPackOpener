@@ -5,7 +5,7 @@
 //   node overworld/tests/deepvein_ui_test.mjs
 import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT, LANDSCAPE } from './solo_game_lib.mjs';
 import * as E from '../../deepvein/js/engine.js';
-import { step } from './deepvein_lib.mjs';
+import { step, stuckSave } from './deepvein_lib.mjs';
 
 const PORT = 9891;
 const T = counter(), A = T.A;
@@ -204,6 +204,26 @@ try {
 		await G(t, (g) => { const S = g.S; const gs = [...S.wall].map((c, i) => (c === '*' ? i : -1)).filter((i) => i >= 0); g.act({ t: 'dig', at: gs[0] }); g.act({ t: 'dig', at: gs[1] }); g.act({ t: 'dig', at: gs[2] }); });
 		A(await waitFor(() => t.has('.sr-over'), 3000) && await t.ev(() => /last lamp went out/.test(document.querySelector('.sr-over').textContent)), 'three gas tiles: the last lamp goes out, and the end screen says so');
 		A(!t.errors.length, 'end of run: no page errors', t.errors);
+		await t.close();
+	}
+	// ================= a run saved with nothing left to dig (before 2026-12-26 it never ended) =================
+	{
+		const t = await openGame(browser, PORT, 'deepvein');
+		await t.ready();
+		const put = async () => { await t.ev((run) => { const k = 'magepunk_deepvein_v1', o = JSON.parse(localStorage.getItem(k) || '{}'); localStorage.setItem(k, JSON.stringify({ v: 1, ...o, ts: Date.now(), run })); }, stuckSave(E)); await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready(); };
+		const kept = () => t.ev(() => (JSON.parse(localStorage.getItem('magepunk_deepvein_replays_v1')) || []).map((r) => r.stars));
+		await put();
+		A(await t.has('.b-continue'), 'a run saved while stuck is still offered');
+		await t.click('.b-continue');
+		A(await waitFor(() => t.has('.sr-over'), 3000) && await t.ev(() => /Nothing is left to dig/.test(document.querySelector('.sr-over').textContent) && /worth 35/.test(document.getElementById('sr-over-stars').textContent)), 'opening it ends it: the end screen says why, and what the run is worth');
+		A(JSON.stringify(await kept()) === '[35]', 'its replay is kept, once', await kept());
+		await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready();
+		A(!(await t.has('.b-continue')), 'and it is not offered again');
+		await put();
+		await t.click('.b-new'); await t.click('.b-new-yes');
+		const runs = await t.ev(() => JSON.parse(localStorage.getItem('magepunk_deepvein_v1')).stats.runs);
+		A((await view(t)).level === 1 && runs === 2, 'New Run over one gives it up as any run: it is counted', runs);
+		A(!t.errors.length, 'a stuck run: no page errors', t.errors);
 		await t.close();
 	}
 } finally {

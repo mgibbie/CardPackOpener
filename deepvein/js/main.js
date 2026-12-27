@@ -187,7 +187,7 @@ ctx = await startSolo({
 		<li>Keys: arrows move, ${keyLabel('confirm')} digs, ${keyLabel('context')} marks, ${keyLabel('secondary')} blasts, ${keyLabel('menu')} menu. A controller and touch work the same way.</li>`,
 	build, render, shown, action,
 	navOn: (V) => V.phase === 'shop',
-	lost: (V) => (V.last && V.last.why === 'lamps' ? `Your last lamp went out on level ${V.level}.` : `Level ${V.level} needed ${E.fmt(V.target)}; you reached ${E.fmt(V.score)}.`),
+	lost: (V) => (V.last && V.last.why === 'lamps' ? `Your last lamp went out on level ${V.level}.` : V.last && V.last.why === 'wall' ? `Nothing is left to dig. Level ${V.level} needed ${E.fmt(V.target)}; you reached ${E.fmt(V.score)}.` : `Level ${V.level} needed ${E.fmt(V.target)}; you reached ${E.fmt(V.score)}.`),
 	lostTitle: 'Run over',
 	overStats: (V) => [['Total score', E.fmt(V.total)], ['Best dig', E.fmt(V.best)]],
 	best: (S) => S.best, bestLabel: 'Best dig',

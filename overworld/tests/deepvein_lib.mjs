@@ -13,6 +13,10 @@ export const step = (G, how) => {
 	G.act({ t: 'dig', at });
 	return G.S ? G.S.phase : 'gone';
 };
+/** A run a bot dug on 2026-12-26: every tile of level 8 open, 200 short of the target, with a dig left. */
+export const STUCK = { seed: 'sim236', acts: 'kQdgdibAbBndgkudebBbCndLdYdVdXdCbAbBbCndUdWdBdKkQdfdpbAbBndVdCdKdBxbAnkwdgdhdqdudcd3dCdLbBxbBndgdfdCdPdndhdGdHdQklxbBxbBbCnkKdYdVdhdgdrdikvk0dykQdfdxdcdWdodtdbddd7dXdjdpd2dedkd6' };
+/** That run as the page saved it before such a run ended: still in play. */
+export const stuckSave = (E) => { const o = E.serialize(E.replay(STUCK.seed, STUCK.acts)); o.phase = 'play'; o.last.why = ''; return o; };
 export const one = (G) => { const S = G.S; G.act({ t: 'dig', at: [...S.wall].findIndex((c, i) => S.open[i] === '0' && 'csgm'.includes(c)) }); };
 // (what the shop really offers, with the coins the run really has: the run's replay must still be its recipe)
 export const shopBuy = (G) => { G.view().offers.forEach((o, i) => { if (o && G.S.coins >= o.price && !(o.id === 'oil' && G.S.lamps >= G.E.MAX_LAMPS)) G.act({ t: 'buy', i }); }); };

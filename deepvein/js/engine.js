@@ -127,6 +127,7 @@ function settle(S) {
 		if (S.level >= LEVELS) S.phase = 'won'; else { S.phase = 'shop'; S.rerolls = 0; S.offers = makeOffers(S); }
 	} else if (S.lamps <= 0) { S.phase = 'lost'; S.last.why = 'lamps'; }
 	else if (S.digs <= 0) { S.phase = 'lost'; S.last.why = 'digs'; }
+	else if (!S.open.includes('0')) { S.phase = 'lost'; S.last.why = 'wall'; }   // (nothing left to dig: until 2026-12-26 such a run never ended)
 }
 export function act(S, a) {
 	const no = (error) => ({ ok: false, error });
@@ -238,7 +239,8 @@ export const serialize = (S) => JSON.parse(JSON.stringify(S));
 export function restore(o) {
 	if (!o || typeof o !== 'object' || o.v !== 1 || !cleanSeed(o.seed) || typeof o.acts !== 'string') return null;
 	const S = replay(o.seed, o.acts);   // a save is trusted only as far as its recipe replays
-	return S && S.phase === o.phase && S.level === o.level && S.score === o.score ? S : null;
+	const stuck = S && S.phase === 'lost' && S.last.why === 'wall' && o.phase === 'play';   // (saved before a wall with nothing left to dig ended the run: it is over now, not thrown away)
+	return S && (S.phase === o.phase || stuck) && S.level === o.level && S.score === o.score ? S : null;
 }
 export function replay(seed, acts, upTo = Infinity) {
 	const S = create(seed);
