@@ -83,7 +83,7 @@ export const LANES = [
 	// Shadow Circuit (/shadowcircuit/, a solo run game: owner, 2026-12-09)
 	{ name: 'shadowcircuit', paths: /^shadowcircuit\/|^site\/solorun\.|^server\/shadows\.mjs$|^poketactica\/js\/(engine\/|arenas\.js|figurine\.js|replay\.js)/, suites: /^shadowcircuit_|^designwiki_shadowcircuit/, smoke: ['shadowcircuit_engine_test.mjs', 'shadowcircuit_ui_test.mjs'] },
 	// Deepvein (/deepvein/, a solo run game: owner, 2026-12-09)
-	{ name: 'deepvein', paths: /^deepvein\/|^site\/solorun\./, suites: /^deepvein_|^designwiki_deepvein/, smoke: ['deepvein_engine_test.mjs', 'deepvein_ui_test.mjs'] },
+	{ name: 'deepvein', paths: /^deepvein\/|^site\/solorun\.|^tools\/deepvein_sim/, suites: /^deepvein_|^designwiki_deepvein/, smoke: ['deepvein_engine_test.mjs', 'deepvein_ui_test.mjs'] },
 	// Bubblebop (/bubblebop/, a poker puzzle run on Micatro's engine and drawn on Micatro's table: owner, 2026-12-11)
 	{ name: 'bubblebop', paths: /^bubblebop\/|^site\/solorun\.|^micatro\/js\/engine\/|^micatro\/js\/ui\/|^micatro\/css\//, suites: /^bubblebop_|^designwiki_bubblebop/, smoke: ['bubblebop_engine_test.mjs', 'bubblebop_ui_test.mjs'] },
 // Pokespire (/pokespire/, the owner's Pokemon deckbuilder roguelike: owner, 2026-12-12; the cards, the engine, the run, the campaigns and the page)

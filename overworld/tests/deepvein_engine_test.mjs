@@ -41,7 +41,7 @@ const lone = (S) => rocks(S).find((i) => { const c = E.clues(S.wall, S.open, i);
 	A(v0.cells.every((c, i) => (S.open[i] === '1') === !!c) && !J(v0).includes(S.wall) && v0.seed === undefined && v0.rs === undefined && !J(v0).includes(S.seed) && v0.oresLeft === 14 && v0.gasLeft === 8, 'the view: a covered tile tells nothing; not the wall, not the seed (only how many ore and gas are still hidden)');
 	const open = v0.cells.map((c, i) => (c ? i : -1)).filter((i) => i >= 0);
 	A(open.every((i) => { const c = v0.cells[i]; return c.gas === E.NEAR[i].filter((j) => S.wall[j] === '*').length && c.ore === E.NEAR[i].filter((j) => isOre(S.wall[j])).length; }), "an open tile's numbers: the gas and the ore hidden in the tiles touching it");
-	A(!E.act(S, { t: 'dig', at: E.ENTRANCE }).ok && !E.act(S, { t: 'dig', at: 63 }).ok && !E.act(S, { t: 'dig', at: 1.5 }).ok && !E.act(S, { t: 'next' }).ok && !E.act(S, { t: 'buy', i: 0 }).ok && S.acts === '', 'no digging an open tile or off the wall; no shopping during a level');
+	A(!E.act(S, { t: 'dig', at: E.ENTRANCE }).ok && !E.act(S, { t: 'dig', at: 63 }).ok && !E.act(S, { t: 'dig', at: 1.5 }).ok && !E.act(S, { t: 'next' }).ok && !E.act(S, { t: 'buy', i: 0 }).ok && S.acts === E.create('engine-1').acts, 'no digging an open tile or off the wall; no shopping during a level');
 	// ore in a row
 	const [o1, o2, o3] = ores(S);
 	const r1 = E.act(S, { t: 'dig', at: o1 });
@@ -162,7 +162,7 @@ const clear = (S) => { while (S.phase === 'play') E.act(S, { t: 'dig', at: ores(
 	A(E.replay('rp1', 'q') === null && E.replay('rp1', 'n') === null && E.replay('rp1', 'dE') === null && E.replay('bad seed', '') === null, 'a recipe that breaks a rule does not replay');
 }
 {
-	const src = fs.readFileSync(path.join(ROOT, 'deepvein/js/engine.js'), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+	const dir = path.join(ROOT, 'deepvein/js'), src = fs.readdirSync(dir).filter((f) => f === 'engine.js' || /^rules/.test(f)).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join(' ;\n').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
 	A(!/Math\.random|Date\.|performance\.|document\.|window\./.test(src), 'the engine uses no clock, no Math.random and no page (a run replays the same everywhere)');
 }
 console.log(`${pass} passed, ${fail} failed`);
