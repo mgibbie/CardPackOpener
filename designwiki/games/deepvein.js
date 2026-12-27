@@ -100,11 +100,11 @@ const CHARM = {
   piggy: { does: 'coins' },
   oldmap: { does: 'read', acts: [], tells: true, crop: [0, 0, W, H], caps: ['A wall as it starts: the ore of one row and of one column, counted.'] },
   loupe: { does: 'read', acts: [[3, 2]], tells: true, caps: ['The small ore in a corner is the best one touching that tile.', 'It is looked at again after every dig.'] },
-  rod: { does: 'read', acts: [[4, 1, 'rod']], tells: true, caps: ['Before you ask.', 'The nearest Gold or Gem is 2 steps from there, in any direction.'] },
-  echo: { does: 'read', acts: [[7, 4]], o: { wall: POCKET }, tells: true, crop: [0, 0, W, H], caps: ['Before the dig.', 'A tile with nothing beside it opens a free pocket, and one hidden ore is shown.'] },
+  rod: { does: 'read', acts: [[4, 1, 'rod']], tells: true, caps: ['Before you ask.', `The nearest Gold or Gem is 2 steps from there, in any direction. That is within ${E.NEAR_ROD}, so it is shown.`] },
+  echo: { does: 'read', acts: [[7, 4]], o: { wall: POCKET }, tells: true, crop: [0, 0, W, H], caps: ['Before the dig.', 'A tile with nothing beside it opens a free pocket, and one hidden ore is shown. Another is shown as each boss wall begins.'] },
   moth: { does: 'read', acts: [[4, 5]], tells: true, crop: [1, 2, 7, 5], caps: ['Before the dig.', 'An empty dig, and the two gas that touch it are shown.'] },
   surveyor: { does: 'read', acts: [[6, 2, 'survey']], tells: true, caps: ['The ringed tile holds gas.', 'Opened with it: the gas has moved away, and no dig is spent.'] },
-  wind: { does: 'mult', acts: [...IN_ROW, [4, 2], [7, 4]], say: 'Four ores in a row, an empty dig, then a silver. It is number 2 in a row, not number 1.' },
+  wind: { does: 'mult', acts: [...IN_ROW, [4, 2], [7, 4]], say: 'Four ores in a row, an empty dig, then a silver. Half of the four stayed, so it is number 3 in a row, not number 1.' },
   strongbox: { does: 'mult', acts: [[3, 3], [3, 2]], o: { kit: { box: 4 } }, first: 1, say: 'The last wall ended with 8 ores in a row, and half of them waited. The gold scores with those 4, and the silver after it does not.', total: true },
   vein: { does: 'mult', acts: [[3, 2], [3, 3]], say: 'A silver, then the gold that touches it.' },
   ladder: { does: 'mult', acts: [[5, 3], [3, 2], [3, 3], [5, 4]], say: 'Copper, silver, gold, Gem: three steps up.' },
@@ -114,14 +114,14 @@ const CHARM = {
   twin: { does: 'chips', acts: [[3, 2], [7, 4]], say: 'A silver, then another one.' },
   magpie: { does: 'chips', acts: [[3, 2], [7, 4], [3, 3]], say: 'Two silvers, then a gold.' },
   collector: { does: 'coins', acts: IN_ROW, o: { level: 5 }, tells: true, caps: ['This wall holds all four kinds.', 'Silver.', 'Gold.', 'Copper.', 'And a Gem: that is every kind.'], under: both(purseOf, beltOf) },
-  fossil: { does: 'more', acts: [[3, 3]], o: { kit: { fossil: at(2, 4) } }, tells: true, caps: ['Nothing tells you where the fossil is.', 'The gold touches its tile, so it is found. It lies under rock with no gas and no ore.'] },
+  fossil: { does: 'more', acts: [[3, 3]], o: { kit: { fossil: at(2, 4) } }, tells: true, caps: ['Nothing tells you where the fossil is.', `The gold touches its tile, so it is found, for ${E.FIND} coins. It lies under rock with no gas and no ore.`] },
   bottle: { does: 'more', acts: [[1, 1]], tells: true, crop: [0, 0, 6, 4], caps: ['Before the dig.', 'Gas: the lamp goes out, and the belt has a Dynamite.'], under: both(lampsOf, beltOf) },
   candle: { does: 'more', acts: [[1, 1]], tells: true, crop: [0, 0, 6, 4], caps: ['Before the dig.', 'Gas: that dig cost two, and every lamp still burns.'], under: (r) => h('div', null, lampsOf(r), digsLeft(r)) },
   lastlamp: { does: 'mult', acts: [[3, 2], [3, 3]], o: { lamps: 1 }, say: 'One lamp left. A silver, then a gold.' },
   firedamp: { does: 'read', acts: [[2, 3, 'blast']], tells: true, crop: [0, 1, 7, 5], caps: ['Dynamite is aimed at the tile in the middle of the ringed ones.', 'It catches gas at the corner. That explodes too, and opens every tile touching it.'] },
   pony: { does: 'more', acts: [[1, 1]], tells: true, crop: [0, 0, 6, 4], caps: ['Before the dig.', 'It stops: the gas is shown, and every lamp still burns. The dig is spent.'], under: lampsOf },
   night: { does: 'more', acts: [[3, 3], ['night'], [3, 2]], bare: 1, o: { digs: 1, coins: 6 }, tells: true, caps: ['One dig left.', 'A gold, and no digs left.', `One dig bought for ${E.NIGHT_COST} coins.`, 'A silver with it.'], under: (r) => h('div', null, digsLeft(r), purseOf(r)) },
-  shaft: { does: 'more', acts: [[3, 2], [3, 3], [3, 6]], tells: true, crop: [0, 1, 7, 6], caps: ['Before the first dig.', 'A silver.', 'A gold below it.', 'A third ore in that column: the dig is given back.'], under: (r) => digsLeft(r) },
+  shaft: { does: 'more', acts: [[3, 2], [3, 3], [3, 6]], tells: true, crop: [0, 1, 7, 6], caps: ['Before the first dig.', 'A silver.', 'A gold below it: the dig is given back.', 'A third ore in that column: so is this one.'], under: (r) => digsLeft(r) },
   mirror: { does: 'chips', acts: [[5, 3]], o: { dug: E.MIRROR - 1 }, say: 'The fifth dig: a copper. The gold on the opposite side is dug with it.', total: true, under: (r) => (r.last ? h('p', { class: 'gw-rg-sum' }, 'Both score: ', h('b', null, E.fmt(r.S.score))) : digsLeft(r)) },
   tinker: { does: 'more', acts: [[2, 3, 'blast']], tells: true, caps: ['One Dynamite on the belt.', 'It is used, and still there.'], under: (r) => (r.last ? beltOf(r) : h('p', { class: 'gw-rg-sum' }, 'Belt: ', pic('dynamite'))) },
   boot: { does: 'coins' },
@@ -217,7 +217,7 @@ const CHARM_ODDS = 0.42, TOOL_ODDS = 0.3, PAPER_ODDS = 0.12, GOOD_ODDS = { oil: 
 const oddsOf = (x) => CHARM_ODDS * E.RARITIES[x.rarity].odds / 100 / charmsLike(x.rarity).length, charmsLike = (r) => Object.values(E.CHARMS).filter((c) => c.rarity === r);
 const shopIn = (odds) => `About 1 shop in ${Math.round(1 / (E.OFFERS * odds))}`;
 const figOf = (acts, say, o = {}, under) => { const r = play(acts, [], o); return U.P.fig(h('div', { class: 'gw-rg-scene' }, drawn(r, o.draw), under ? under(r) : null), say); };
-const gained = (r) => h('p', { class: 'gw-rg-sum' }, 'Ore collected: ', h('b', null, E.fmt(r.last.gained)));
+const gained = (r) => h('p', { class: 'gw-rg-sum' }, r.last.t === 'blast' ? 'The blast alone: ' : 'Ore collected: ', h('b', null, E.fmt(r.last.gained)));
 const digsLeft = (r) => h('p', { class: 'gw-rg-sum' }, h('b', null, plural(r.S.digs, 'dig')), ' left');
 const BAGGED = [[1, 1, 'sandbag']], HELD = [[3, 2], ['timber'], [4, 2], [3, 3]];
 /** Each tool at work on the example wall: the acts, what they show, and what stands under them. art: which of them stands for it. */

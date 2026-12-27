@@ -199,7 +199,7 @@ The targets did not have to move. How often careful play wins when one thing is 
 | | | | Timber | 55.8% |
 
 No tool decides a run. For Flare, Coffee and Timber the bots show no gain at all, which may be the tools or how the bots use them:
-stage 8 looks at the three again.
+stage 8 looked at the three again: they do help (section 7).
 
 ## 7. Forty charms
 
@@ -374,8 +374,75 @@ How often careful play wins when it is given one charm for free in the first sho
 | Lucky Strike | 61.2% | | Surveyor | 55.5% | |  |  |
 | Canary | 60.5% | | Echoing Pick | 55.0% | |  |  |
 
-The charms at the bottom show no gain with the bots. That may be the charms, or how the bots use them: stage 8 looks at them again, with
+The charms at the bottom show no gain with the bots. That may be the charms, or how the bots use them: stage 8 looked at them again, with
 Flare, Coffee and Timber.
+
+### What stage 8 built (rules 8, 2026-12-27)
+
+Runs in progress and old replays keep the rules they began with.
+
+**Seven charms do more.** The bots won no more often with them than without, or Echo and Second Wind hardly more:
+
+| Charm | What it does now |
+|---|---|
+| Piggy Bank | It holds 2 coins more for every boss beaten, on top of the triple |
+| Dowsing Rod | It also shows any Gold or Gem within 2 steps |
+| Echo | It also shows one hidden ore as each boss wall begins |
+| Second Wind | When a run of 2 or more breaks, half of it stays |
+| Blaster | It comes with a Dynamite, if the belt has room |
+| Fossil Hunter | A fossil also pays 2 coins |
+| Straight Shaft | An ore in the same column as one found before on the wall gives the dig back |
+
+**Digs and targets**, levels 1 to 8 (a boss wall's own share comes on top, as before):
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Digs, rules 7 | 11 | 11 | 9 | 9 | 12 | 12 | 9 | 9 |
+| Digs, rules 8 | 11 | 11 | 7 | 9 | 12 | 12 | 8 | 9 |
+| Asks, rules 7 | 130 | 150 | 170 | 170 | 640 | 980 | 850 | 1,020 |
+| Asks, rules 8 | 130 | 150 | 150 | 160 | 600 | 960 | 940 | 980 |
+
+**Section 2, measured with everything in** (1,500 careful runs, 3,000 middling, 300 random):
+
+| Aim | Measured | Met? |
+|---|---|---|
+| Careful play wins 45 to 55% | 53.0% | Yes |
+| A middling player wins 10 to 20% | 10.6% | Yes, at the low end |
+| Random digging never wins | 0 of 300 | Yes |
+| At least 3% of careful runs end on each level from the third on | 9, 9, 2.7, 8, 11 and 6% | All but level 5, by a little |
+| At least 40% of digs are a choice | 46% | Yes |
+| 60 to 80% of the digs are spent on a normal wall | 66, 61, 81 and 63% | Yes, but level 5 by a point |
+
+**What each charm is worth**: careful wins with that charm alone in the shop. With none it is 54.5%. Echo and "none" are 1,500 runs each;
+the others are 600, so two charms within about 5 points of each other may be equal.
+
+| Charm | Won | | Charm | Won | | Charm | Won |
+|---|---|---|---|---|---|---|---|
+| Ladder | 68.7% | | Moth | 62.3% | | Firedamp | 57.5% |
+| Tinker | 68.3% | | Mule | 61.8% | | Magpie | 57.2% |
+| Geologist | 68.3% | | Twin Lodes | 61.3% | | Straight Shaft | 57.0% |
+| Blaster | 67.7% | | Follow the Vein | 61.3% | | Last Lamp | 56.8% |
+| Old Map | 67.2% | | Pit Pony | 60.8% | | Last Light | 56.5% |
+| Bottled Gas | 66.7% | | Prospector | 60.8% | | Mirror | 56.0% |
+| Steady Hands | 64.8% | | Second Wind | 60.7% | | Fossil Hunter | 55.3% |
+| Strongbox | 64.7% | | Loupe | 60.0% | | Candle | 54.8% |
+| Gem Cutter | 64.7% | | Blind Faith | 60.0% | | Copper Top | 53.7% |
+| Canary | 64.0% | | Collector | 59.2% | | Old Boot | 53.2% |
+| Patience | 63.7% | | Surveyor | 59.2% | | Night Shift | 52.0% |
+| Dowsing Rod | 63.0% | | Foreman | 58.0% | | Piggy Bank | 51.8% |
+| Lucky Strike | 62.7% | | Apprentice | 58.0% | | | |
+| Echo | 62.7% | | Echoing Pick | 57.5% | | | |
+
+None is over the 15 points of stage 7. Echo was at first (72%, with an ore shown on *every* wall), so it shows one on boss walls only.
+
+- **Prices and odds stay.** The Rare charms win 62.0% on average, the Uncommon 60.4% and the Common 59.9%: the order is right, and the
+  price is not what makes a charm good or bad.
+- **Flare, Coffee, Timber and Night Shift stay.** Given free, with nothing else bought, each takes the careful bot further: to level 4.8, 5.4,
+  5.0 and 5.0 on average, against 4.5 with nothing.
+- **The wiki** was read through with its pictures. In windows under about 1,270 pixels wide, an item's picture ran over the words beside it, in nine
+  games' wikis. That is fixed in the style they share, and every game's wiki test now looks for it.
+
+**What bots cannot tell:** whether it is fun, and whether a person reads the wall as well as the careful bot does. That takes people playing.
 
 ## 8. The look
 

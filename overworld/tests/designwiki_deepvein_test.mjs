@@ -50,7 +50,7 @@ await gameWiki({
 		await go(`#/${ID}/charms/loupe`); const best = await page.evaluate(() => document.querySelectorAll('.gw-rg-figs .dv-best').length);
 		await go(`#/${ID}/charms/rod`); const rod = await page.evaluate(() => document.querySelectorAll('.gw-rg-figs .n-rod').length);
 		await go(`#/${ID}/charms/piggy`); const pig = await page.evaluate(() => [...document.querySelectorAll('#content > .gw table tr')].map((r) => r.lastElementChild.textContent));
-		A(best >= 4 && rod >= 1 && pig.includes('2 coins') && pig.includes('19 coins'), 'the Loupe’s ore, the Dowsing Rod’s steps and the Piggy Bank’s price are there', J([best, rod, pig]));
+		A(best >= 4 && rod >= 1 && pig.includes('2 coins') && pig.includes('26 coins'), 'the Loupe’s ore, the Dowsing Rod’s steps and the Piggy Bank’s price are there', J([best, rod, pig]));
 		// a charm's example: the same digs with it and without, played by the game's own rules
 		const same = m.ex.filter((e) => !(e.score[1] > e.score[0]) && !(e.lamps[1] > e.lamps[0]) && !(e.knows[1] > e.knows[0]) && !(e.has[1] > e.has[0]));
 		A(m.ex.length === Object.keys(E.CHARMS).length - TABLE.length && !same.length, `each charm’s example shows it doing something (${m.ex.length})`, J(same));

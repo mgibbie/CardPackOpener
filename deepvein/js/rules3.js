@@ -31,10 +31,13 @@
 import { LEVELS, W, H, TILES, LAMPS, MAX_LAMPS, MAX_CHARMS, OFFERS, REROLL, ENTRANCE, ORES, CHARMS, GOODS, STARS, NEAR, hash, cleanSeed, fmt } from './rules1.js';
 
 export const FIRST_REV = 3;
-export const DIGS = Object.freeze([11, 11, 9, 9, 12, 12, 9, 9]);
+/** Digs and targets by level, as rules 8 have them. Only the normal walls ask these targets: a boss wall has its boss's (BOSS_TARGETS). */
+export const DIGS = Object.freeze([11, 11, 7, 9, 12, 12, 8, 9]);
+const DIGS_7 = Object.freeze([11, 11, 9, 9, 12, 12, 9, 9]);
 const TARGETS_36 = Object.freeze([130, 190, 200, 250, 660, 850, 860, 1080]);
-/** The targets of rules 7 (those of rules 3 to 6 were a little higher from level 2 to 7). */
-export const TARGETS = Object.freeze([130, 160, 170, 190, 640, 840, 850, 1080]);
+// (those of rules 7; the ones of rules 3 to 6 were a little higher from level 2 to 7)
+const TARGETS_7 = Object.freeze([130, 160, 170, 190, 640, 840, 850, 1080]);
+export const TARGETS = Object.freeze([130, 160, 150, 190, 600, 840, 940, 1080]);
 const GAS = Object.freeze([9, 11, 11, 12, 14, 15, 14, 15]);
 const ORE_MIX = Object.freeze(['cccccccccccss', 'cccccccccssg', 'cccccccsssgg', 'ccccccssssgg', 'cccccssssggggm', 'ccccsssssggggm', 'cccssssgggggmm', 'ccsssssgggggmm']);
 export const oreCount = (level) => ORE_MIX[level - 1].length;
@@ -81,7 +84,8 @@ export const FLOOD_EVERY = 4, CREEP_EVERY = 4, SLEEP = 5, BLAST_NOISE = 3, SEEN 
 // from: the first level it can be on (the ones from 8 are the last level's). mul: what the boss level's target
 // (BOSS_TARGETS) is multiplied by.
 // (Levels 4 and 8 were where most careful runs ended: rules 6 ask a little less there.)
-export const BOSS_TARGETS = Object.freeze({ 2: 150, 4: 170, 6: 980, 8: 1020 });
+export const BOSS_TARGETS = Object.freeze({ 2: 150, 4: 160, 6: 960, 8: 980 });
+const BOSS_TARGETS_7 = Object.freeze({ 2: 150, 4: 170, 6: 980, 8: 1020 });
 const TARGETS_6 = Object.freeze({ 2: 200, 4: 215, 6: 1050, 8: 1000 });
 const TARGETS_TO5 = Object.freeze({ ...TARGETS_6, 4: 250, 8: 1080 });
 export const BOSSES = Object.freeze({
@@ -188,6 +192,26 @@ const CHARMS7 = Object.freeze(Object.fromEntries([
 	['foreman', 'Foreman', 6, 'The haul pays x' + FOREMAN_HAUL + ', but gas costs ' + FOREMAN + ' lamps while you dig on'],
 	['apprentice', 'Apprentice', 9, 'Does what the charm above it does'],
 ].map(([id, name, price, text]) => [id, Object.freeze({ id, name, price, text, rarity: rarityOf(price) })])));
+// ---------- rules 8: the charms that showed no gain do a little more ----------
+export const TUNED_REV = 8;
+export const NEAR_ROD = 2, FIND = 2;
+const tuned = (rev) => rev >= TUNED_REV;
+/** What a Piggy Bank pays for each coin and each boss, by the rules. */
+export const piggyOf = (rev) => (tuned(rev) ? [3, 2] : [2, 1]);
+/** Which ore in a row the next one is after a run of n breaks, with Second Wind (twice: with the Apprentice's too). 0: the first, as without it. */
+export const windOf = (rev, n, twice = 1) => (tuned(rev) ? (n >= 2 ? Math.min(n, (n >> 1) * twice + 1) : 0) : n >= WIND ? Math.min(n, (n >> 1) * twice) : 0);
+/** What a Piggy Bank holds (S: a run or a view). */
+export const piggyHolds = (S) => S.kit.took * piggyOf(S.rev)[0] + S.kit.bosses * piggyOf(S.rev)[1];
+const TOLD8 = {
+	piggy: 'Takes 1 coin at the start of each wall. Sold, it gives back triple, and ' + piggyOf(TUNED_REV)[1] + ' coins more for each boss beaten with it',
+	rod: 'Once a wall, point at an open tile: it says how many steps away the nearest hidden Gold or Gem is, and shows any within ' + NEAR_ROD,
+	echo: 'When a free pocket opens, and at the start of every boss wall, one hidden ore somewhere on the wall is shown',
+	wind: 'When a run of 2 or more breaks, half of it stays for your next ore',
+	blaster: 'Comes with a Dynamite, if the belt has room. Ore opened by dynamite scores with your run of ore, and adds to it',
+	fossil: 'Each wall hides a fossil. Open a tile touching it to find it, for ' + FIND + ' coins. For ' + BONES + ' fossils, the next shop gives you a Rare charm',
+	shaft: 'An ore in the same column as one you found before gives back the dig',
+};
+const CHARMS8 = Object.freeze(Object.fromEntries(Object.values(CHARMS7).map((c) => [c.id, TOLD8[c.id] ? Object.freeze({ ...c, text: TOLD8[c.id] }) : c])));
 /** What the Apprentice can do a second time (the other charms have nothing to do twice). */
 export const COPIES = Object.freeze(['canary', 'geologist', 'pack', 'prospector', 'copper', 'lucky', 'lastdig', 'oldmap', 'echo', 'wind', 'strongbox', 'vein', 'ladder', 'faith', 'echopick', 'patience', 'twin', 'magpie', 'collector', 'bottle', 'lastlamp', 'pony', 'night', 'tinker']);
 /** The charm the Apprentice of a run (or a view) does again, '' for none. */
@@ -196,8 +220,9 @@ export const copied = (S) => { const i = S.charms.indexOf('apprentice'), id = i 
 export const num = (S, id) => (S.charms.includes(id) ? (copied(S) === id ? 2 : 1) : 0);
 /** The Mult that n ores before this one in the run add (S: a run or a view). The Prospector doubles it; under rules 7 only from the third ore on. */
 export const runMult = (S, n) => n + num(S, 'prospector') * (S.rev >= FORTY_REV ? Math.max(0, n - 1) : n);
-/** Is an ore at this tile the third (SHAFT) or a later one of its row or column? has(tile): is there an open ore? */
-export function makesLine(at, has) {
+/** Does the Straight Shaft give back the dig of an ore at this tile: is it the third (SHAFT) or a later one of its row or column? has(tile): is there an open ore? */
+export function makesLine(at, has, rev = FORTY_REV) {
+	if (tuned(rev)) return NEAR.some((_, i) => i !== at && i % W === at % W && has(i));   // (a shaft goes down: one other in the column will do)
 	let row = 1, col = 1;
 	for (let i = 0; i < TILES; i++) if (i !== at && has(i)) { if (((i / W) | 0) === ((at / W) | 0)) row++; if (i % W === at % W) col++; }
 	return row >= SHAFT || col >= SHAFT;
@@ -205,7 +230,7 @@ export function makesLine(at, has) {
 /** The tile on the opposite side of the wall. */
 export const opposite = (i) => i + W - 1 - 2 * (i % W);
 /** The charms and the goods as the rules of this number have them. */
-export const charmsOf = (rev) => (rev >= FORTY_REV ? CHARMS7 : rev >= CHARM_REV ? CHARMS6 : rev >= BELT_REV ? CHARMS5 : CHARMS);
+export const charmsOf = (rev) => (rev >= TUNED_REV ? CHARMS8 : rev >= FORTY_REV ? CHARMS7 : rev >= CHARM_REV ? CHARMS6 : rev >= BELT_REV ? CHARMS5 : CHARMS);
 const GOODS5 = Object.freeze({ ...TOOLS, oil: GOODS.oil, bigpack: GOODS.bigpack, ...PAPERS });
 export const goodsOf = (rev) => (rev >= BELT_REV ? GOODS5 : GOODS);
 /** The tiles a drill goes through from this one down (a pillar stops it). isPillar(tile) */
@@ -271,8 +296,8 @@ const numbers = (S, i) => {
 
 // ---------- a run ----------
 const has = (S, id) => S.charms.includes(id);
-export const digsFor = (S) => DIGS[S.level - 1] + S.pack + (has(S, 'pack') ? (S.kit ? S.kit.spare : 3) : 0);
-export const targetOf = (level, boss, rev = FORTY_REV) => (boss ? Math.round((rev >= FORTY_REV ? BOSS_TARGETS : rev >= CHARM_REV ? TARGETS_6 : TARGETS_TO5)[level] * BOSSES[boss].mul / 20) * 20 : (rev >= FORTY_REV ? TARGETS : TARGETS_36)[level - 1]);
+export const digsFor = (S) => (S.rev >= TUNED_REV ? DIGS : DIGS_7)[S.level - 1] + S.pack + (has(S, 'pack') ? (S.kit ? S.kit.spare : 3) : 0);
+export const targetOf = (level, boss, rev = TUNED_REV) => (boss ? Math.round((rev >= TUNED_REV ? BOSS_TARGETS : rev >= FORTY_REV ? BOSS_TARGETS_7 : rev >= CHARM_REV ? TARGETS_6 : TARGETS_TO5)[level] * BOSSES[boss].mul / 20) * 20 : (rev >= TUNED_REV ? TARGETS : rev >= FORTY_REV ? TARGETS_7 : TARGETS_36)[level - 1]);
 export const target = (S) => targetOf(S.level, S.boss, S.rev);
 export const rerollCost = (S) => REROLL + S.rerolls;
 export const starsFor = (S) => { const cleared = S.phase === 'won' ? LEVELS : S.level - 1; return cleared * STARS.PER_LEVEL + (S.phase === 'won' ? STARS.WIN : 0); };
@@ -337,6 +362,7 @@ function startKit(S, run) {
 	if (S.rev >= FORTY_REV) { S.kit.bones = k.bones; S.kit.boot = k.boot; }
 	for (let n = num(S, 'oldmap'); n > 0; n--) for (const k of ['rows', 'cols']) { const free = [...S[k]].map((c, i) => i).filter((i) => S[k][i] === '0'); S[k] = put(S[k], free[Math.floor(kitRoll(S) * free.length)], '1'); }
 	if (has(S, 'piggy') && S.coins > 0) { S.coins--; S.kit.took++; }
+	if (S.rev >= TUNED_REV && S.boss) echo(S, []);   // (at the start of every wall it was worth 17 wins in 100)
 	if (has(S, 'fossil') && S.level < LEVELS) { const under = [...S.wall].map((c, i) => i).filter((i) => S.wall[i] === '.' && S.open[i] === '0'); S.kit.fossil = under[Math.floor(kitRoll(S) * under.length)]; }
 }
 const kitRoll = (S) => { const [a, v] = next(S.kit.rs); S.kit.rs = a; return v; };
@@ -493,7 +519,7 @@ function putAside(S, c, i, chips, mult) {
 /** Chips scored at a tile count for its half, on the Fault Line. */
 function half(S, i, n) { if (S.boss === 'fault') for (const k of halfOf(i)) S.halves[k] += n; }
 function endRun(S) {
-	if (S.kit) { if (S.streak >= WIND && has(S, 'wind')) S.kit.wind = Math.min(S.streak, (S.streak >> 1) * num(S, 'wind')); S.kit.run = 0; }
+	if (S.kit) { if (has(S, 'wind') && windOf(S.rev, S.streak)) S.kit.wind = windOf(S.rev, S.streak, num(S, 'wind')); S.kit.run = 0; }
 	S.streak = 0;
 }
 /** Shows what closed tiles hold, if they were not known: the ones it did. */
@@ -521,7 +547,7 @@ const kindsLeft = (S) => [...'csgm'].filter((c) => oreMix(S.level).includes(c) &
 function finds(S, L) {
 	if (S.rev < FORTY_REV) return;
 	const k = S.kit;
-	if (k.fossil >= 0 && L.opened.some((i) => i === k.fossil || NEAR[k.fossil].includes(i))) { k.bone = L.bone = k.fossil; k.fossil = -1; k.bones++; }
+	if (k.fossil >= 0 && L.opened.some((i) => i === k.fossil || NEAR[k.fossil].includes(i))) { k.bone = L.bone = k.fossil; k.fossil = -1; k.bones++; if (S.rev >= TUNED_REV) S.coins += L.paid = FIND; }
 	if (has(S, 'collector') && !k.set && !kindsLeft(S)) {
 		const n = num(S, 'collector'); k.set = true; S.coins += COLLECT * n; L.set = COLLECT * n;
 		for (let j = 0; j < n && S.belt.length < BELT; j++) S.belt.push('flare');
@@ -548,6 +574,7 @@ function useCharm(S, t, at) {
 		if (S.open[at] !== '1' || S.wall[at] === '#' || S.wall[at] === '~') return 'point at an open tile';
 		const far = [...S.wall].map((c, i) => (RANK[c] > 1 && S.open[i] === '0' ? steps(at, i) : 99)), n = Math.min(...far);
 		S.kit.rod = { at, far: n === 99 ? 0 : n }; L.far = S.kit.rod.far;
+		if (S.rev >= TUNED_REV) shown.push(...reveal(S, far.map((d, i) => (d <= NEAR_ROD ? i : -1)).filter((i) => i >= 0)));
 	} else {
 		if (!S.kit.survey) return 'once a wall';
 		if (S.dug) return 'only before your first dig';
@@ -628,7 +655,7 @@ function useTool(S, id, at) {
 	return '';
 }
 /** What a charm sells for. */
-export const sellPrice = (S, id) => Math.floor(charmsOf(S.rev)[id].price / 2) + (S.kit && id === 'piggy' ? S.kit.took * 2 + S.kit.bosses : 0) + (S.kit && id === 'boot' ? S.kit.boot * BOOT : 0);
+export const sellPrice = (S, id) => Math.floor(charmsOf(S.rev)[id].price / 2) + (S.kit && id === 'piggy' ? piggyHolds(S) : 0) + (S.kit && id === 'boot' ? S.kit.boot * BOOT : 0);
 function settle(S) {
 	const need = halfTarget(S), left = (ok) => [...S.wall].some((c, i) => isOre(c) && S.open[i] === '0' && ok(i));
 	if (S.boss === 'fault' ? S.halves.every((n) => n >= need) : S.score >= target(S) && (S.boss !== 'heart' || S.heart)) S.reached = true;
@@ -693,7 +720,7 @@ export function act(S, a) {
 			} else if (isOre(c)) {
 				({ chips, mult, gained, more = 0, twice = false } = oreDug(S, c, lastDig, at)); half(S, at, gained);
 				if (digOn) haul = haulOf(S, c);
-				if (has(S, 'shaft') && makesLine(at, (i) => S.open[i] === '1' && isOre(S.wall[i]))) { S.digs += SHAFT_DIGS; also.free = true; }
+				if (has(S, 'shaft') && makesLine(at, (i) => S.open[i] === '1' && isOre(S.wall[i]), S.rev)) { S.digs += SHAFT_DIGS; also.free = true; }
 				pocket = openFrom(S, at, opened);
 			} else {
 				timber = emptyDug(S, c, at, shown);
@@ -750,7 +777,7 @@ export function act(S, a) {
 		const i = a.i | 0, o = S.offers[i];
 		if (!o || i !== +a.i) return no('nothing there');
 		if (S.coins < o.price) return no('not enough coins');
-		if (o.t === 'charm') { if (S.charms.length >= MAX_CHARMS) return no('no room: sell a charm first'); S.charms.push(o.id); }
+		if (o.t === 'charm') { if (S.charms.length >= MAX_CHARMS) return no('no room: sell a charm first'); S.charms.push(o.id); if (S.rev >= TUNED_REV && o.id === 'blaster' && S.belt.length < BELT) S.belt.push('dynamite'); }
 		else if (S.belt && TOOLS[o.id]) { if (S.belt.length >= BELT) return no('no room on the belt: sell a tool first'); S.belt.push(o.id); }
 		else if (S.belt && PAPERS[o.id]) S.assay[PAPERS[o.id].ore] += PAPERS[o.id].chips;
 		else if (o.id === 'dynamite') S.dynamite++;

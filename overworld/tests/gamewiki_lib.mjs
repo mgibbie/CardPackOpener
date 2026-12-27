@@ -149,6 +149,17 @@ export async function gameWiki(o) {
 		A(!errors.length, 'no page errors', errors.length + ' ' + J(errors.slice(0, 3)));
 		await page.close();
 
+		// a window between a phone and a wide screen: the picture at the top of a page stays on its side (it once ran over the title)
+		const mid = await open('#/' + o.id, { ...DESK, width: 840 });
+		await mid.page.waitForSelector('#content > .gw', { timeout: 60000 });
+		const some = sections.flatMap((s) => { const l = M.pages[s]; return [...new Set([0, .25, .5, .75, 1].map((f) => l[Math.round((l.length - 1) * f)]))].map((x) => '#/' + [o.id, s, x].map(encodeURIComponent).join('/')); }), over = [];
+		for (const width of [840, 1100, 1250]) {
+			await mid.page.setViewport({ ...DESK, width });
+			over.push(...await mid.page.evaluate(async (some) => { const out = []; for (const s of some) { await window.__go(s); await new Promise((r) => setTimeout(r, 30)); const a = document.querySelector('.gw-page-art'), n = a ? a.scrollWidth - a.clientWidth : 0; if (n > 14) out.push([innerWidth, s, n]); } return out; }, some));
+		}
+		A(!over.length, `in a narrow window no picture runs over the words beside it (${some.length} pages)`, over.length + ' ' + J(over.slice(0, 8)));
+		await mid.page.close();
+
 		// ---------- 6. a phone
 		const ph = await open('#/' + o.id, PHONE);
 		await ph.page.waitForSelector('#content > .gw', { timeout: 60000 });

@@ -335,9 +335,9 @@ try {
 			A(/4 more/.test(lines.strongbox) && /number 3/.test(lines.wind) && /2 more/.test(lines.patience) && /Silver/.test(lines.ladder) && /x5/.test(lines.cutter), 'what the charms hold for the next ore stands under the Mult', lines);
 			await toShop(t);
 			await G(t, (g) => { g.S.coins = 5; g.S.charms = ['piggy']; g.S.kit.took = 3; g.S.kit.bosses = 1; g.refresh(); });
-			A(await t.ev(() => /9/.test(document.querySelector('.b-sell').textContent) && /In it: 7 coins/.test(document.querySelector('.dv-charms').textContent)), 'the Piggy Bank shows what is in it, and sells for that and its own price', await t.ev(() => document.querySelector('.dv-charms').textContent));
+			A(await t.ev(() => /13/.test(document.querySelector('.b-sell').textContent) && /In it: 11 coins/.test(document.querySelector('.dv-charms').textContent)), 'the Piggy Bank shows what is in it, and sells for that and its own price', await t.ev(() => document.querySelector('.dv-charms').textContent));
 			await t.click('.b-sell');
-			A((await view(t)).coins === 14, 'and pays it');
+			A((await view(t)).coins === 18, 'and pays it');
 			A(!t.errors.length, 'what charms hold: no page errors', t.errors);
 			await t.close();
 		}
