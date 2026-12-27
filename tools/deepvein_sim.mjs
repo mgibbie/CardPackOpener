@@ -13,6 +13,7 @@
 // of a wall, and break the Piggy Bank in the last shop.
 // Rules 7: they weigh the new charms too (oreAt, gasCost), buy a Night Shift dig when nothing else is left, put the Apprentice
 // under the best charm it can copy (SHADOW), and sell the Old Boot in the last shop.
+// Rules 8: a Blaster's dynamite waits for a run of ore, and what is left of a run with Second Wind counts from a run of 2.
 // From rules 7 on the careful one takes the charm it likes best first (TASTE), and sells its worst for a better one when full.
 // Past the target a bot digs on while a tile's coins are worth the haul and the lamp it risks.
 // In the shop a bot buys all it can (oil under 3 lamps only); --shop=<charm id> buys that charm and nothing else.
@@ -130,7 +131,7 @@ function oreAt(V, P, i) {
 		if (has('collector') && k.left.includes(c)) gain += 60;
 		gain += chips * (has('cutter') && RANK[c] > 1 ? Math.max(k.top, mult) + 1 : mult) + Math.max(0, mult - k.top) * k.aside;
 	}
-	const run = has('steady') ? 0 : V.streak - (has('wind') && V.streak >= E.WIND ? V.streak >> 1 : 0);
+	const run = has('steady') ? 0 : V.streak - (has('wind') ? E.windOf(V.rev, V.streak) : 0);
 	return { gain: gain / kinds.length, lost: (run - num('patience')) * step };
 }
 /** What gas costs a bot under rules 7, in Points: a lamp, or what a charm makes of it. */
@@ -216,17 +217,17 @@ export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
 		const K = V.kit ? oreAt(V, P, i) : { gain: avg * V.mult, lost: V.mult - 1 };
 		const v = (o * K.gain + o * avg * 1.5 - (hard ? 0 : P.g(i) * (bag ? 20 : lamp)) - (1 - o) * K.lost * avg * 0.8 + E.NEAR[i].filter((j) => !V.cells[j]).length * 0.6) * (hard ? 0.5 : 1)
 			+ (heart.includes(i) ? 40 * V.mult / heart.length * (V.digs <= 4 ? 4 : 1) : 0)
-			+ (line && E.makesLine(i, (j) => V.cells[j] && isOre(V.cells[j].k)) ? o * 15 : 0) + (mirror && !V.cells[E.opposite(i)] ? P.o(E.opposite(i)) * avg * V.mult : 0);
+			+ (line && E.makesLine(i, (j) => V.cells[j] && isOre(V.cells[j].k), V.rev) ? o * (V.rev >= 8 ? 30 : 15) : 0) + (mirror && !V.cells[E.opposite(i)] ? P.o(E.opposite(i)) * avg * V.mult : 0);
 		if (v > best) { best = v; at = i; }
 	}
 	const tool = V.belt && V.belt.length ? useBelt(V, P, at, lamp) : null;
 	if (tool) return { a: tool, sure: '' };
 	const out = V.digs <= 0;
 	if (out && E.nightLeft(V) && V.oresLeft) return { a: { t: 'night' }, sure: '' };
-	// A Blaster's dynamite scores with the run: thrown where it opens the most ore, as soon as that is 2 or more.
+	// A Blaster's dynamite scores with the run: thrown where it opens the most ore, once a run is going (or nothing else is left).
 	if (V.kit && V.dynamite > 0 && V.charms.includes('blaster')) {
 		const n = (i) => [i, ...E.NEAR[i]].reduce((t, j) => t + (V.cells[j] ? 0 : P.o(j)), 0), b = V.cells.map((c, i) => i).reduce((m, i) => (n(i) > n(m) ? i : m), 0);
-		if (n(b) >= 2) return { a: { t: 'blast', at: b }, sure: '' };
+		if (out || (n(b) >= 2 && V.streak >= 3) || (n(b) >= 1.5 && P.o(at) < 0.55 && V.streak > 0)) return { a: { t: 'blast', at: b }, sure: '' };
 	}
 	// Dynamite, when the best dig is a poor one: for the gas it burns and the tiles it opens. The ore it takes at x1 is ore
 	// the streak never gets, so not where what is left would no longer reach the target.

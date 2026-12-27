@@ -140,12 +140,12 @@ function props(V) {
 	return out;
 }
 /** What a charm holds now, said under its rule. */
-const holds = (V, id) => (!V.kit ? '' : id === 'piggy' && V.kit.took ? ` In it: ${coins(V.kit.took * 2 + V.kit.bosses)}.` : id === 'pack' && V.kit.spare && V.phase === 'play' ? ` This wall: +${V.kit.spare}.` : id === 'fossil' ? ` You have ${V.kit.bones} of ${E.BONES}.` : id === 'night' && V.phase === 'play' && V.kit.night ? ` Bought: ${V.kit.night} of ${E.NIGHT * E.num(V, 'night')}.` : id === 'boot' && V.kit.boot ? ` Now: ${coins(E.sellPrice(V, id))}.` : id === 'apprentice' ? (E.copied(V) ? ` Now: ${E.charmsOf(V.rev)[E.copied(V)].name}, a second time.` : ' There is nothing it can copy now.') : '');
+const holds = (V, id) => (!V.kit ? '' : id === 'piggy' && V.kit.took ? ` In it: ${coins(E.piggyHolds(V))}.` : id === 'pack' && V.kit.spare && V.phase === 'play' ? ` This wall: +${V.kit.spare}.` : id === 'fossil' ? ` You have ${V.kit.bones} of ${E.BONES}.` : id === 'night' && V.phase === 'play' && V.kit.night ? ` Bought: ${V.kit.night} of ${E.NIGHT * E.num(V, 'night')}.` : id === 'boot' && V.kit.boot ? ` Now: ${coins(E.sellPrice(V, id))}.` : id === 'apprentice' ? (E.copied(V) ? ` Now: ${E.charmsOf(V.rev)[E.copied(V)].name}, a second time.` : ' There is nothing it can copy now.') : '');
 /** What the charms did in the newest action. */
 function charmDid(V, L) {
 	const seen = (L.shown || []).map((i) => known(V, i)), gas = seen.filter((c) => c === '*').length, ore = seen.find(isOre);
 	return (L.mirror ? (L.mirror[1] ? `. Mirror: ${pop('bal-t-attn', '+' + E.fmt(L.mirror[1]), 260)}` : '. The Mirror dug a tile too') : '') + (L.chain ? `. Firedamp: ${L.chain.length} gas exploded` : '') + (L.free ? '. Straight Shaft: that dig was free' : '') + (L.bottled ? '. Bottled: +1 dynamite' : '') + (L.kept ? '. The Tinker kept the tool' : '')
-		+ (L.bone >= 0 ? '. You found a fossil!' : '') + (L.set ? `. Collector: ${coins(L.set)}` : '') + (L.twice ? '. Twice, for the Echoing Pick' : '') + (L.more ? `. Gem Cutter: ${pop('bal-t-attn', '+' + E.fmt(L.more), 280)}` : '') + (gas ? `. The Moth found gas${gas > 1 ? ' in ' + tiles(gas) : ''}` : '') + (ore ? `. Echo: ${E.ORES[ore].name} found` : '');
+		+ (L.bone >= 0 ? '. You found a fossil!' + (L.paid ? ' ' + coins(L.paid) : '') : '') + (L.set ? `. Collector: ${coins(L.set)}` : '') + (L.twice ? '. Twice, for the Echoing Pick' : '') + (L.more ? `. Gem Cutter: ${pop('bal-t-attn', '+' + E.fmt(L.more), 280)}` : '') + (gas ? `. The Moth found gas${gas > 1 ? ' in ' + tiles(gas) : ''}` : '') + (ore ? `. Echo: ${E.ORES[ore].name} found` : '');
 }
 /** What the boss did after the newest dig. */
 function bossDid(L) {
@@ -177,7 +177,7 @@ function say(V) {
 	const night = E.nightLeft(V), out = V.belt && V.phase === 'play' && V.digs <= 0 && !V.reached ? (night ? '. No digs left: buy one' : '. No digs left: use a tool') : '';
 	if (!L || L.level !== V.level) return V.phase !== 'play' ? '' : V.boss ? 'Boss wall: ' + esc(E.BOSSES[V.boss].name) : V.layer === 4 ? 'It is dark: one number, gas and ore together' : `${chip('gas', 2)} gas beside that tile. ${chip('ore', 3)} ore beside it.`;
 	const first = V.reached && !L.haul && prevReached === false ? '. Target reached!' : '';
-	if (L.t === 'rod') return L.far ? `Dowsing Rod: the nearest Gold or Gem is ${L.far} ${L.far === 1 ? 'step' : 'steps'} away` : 'Dowsing Rod: no Gold or Gem is hidden here';
+	if (L.t === 'rod') return L.far ? `Dowsing Rod: the nearest Gold or Gem is ${L.far} ${L.far === 1 ? 'step' : 'steps'} away` + (L.shown ? '. There it is' : '') : 'Dowsing Rod: no Gold or Gem is hidden here';
 	if (L.t === 'night') return 'Night Shift: +1 dig';
 	if (L.stopped) return 'The Pit Pony stopped: there is gas in there' + (V.reached ? '. The haul is safe' : '') + bossDid(L) + out;
 	if (L.t === 'tool') return toolDid(V, L) + charmDid(V, L) + bossDid(L) + first + out;

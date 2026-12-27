@@ -851,3 +851,15 @@ a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: 
   .gw-b3-tab .gw-b3-chips { gap: 4px; }
   .gw-b3-cover { height: 84px; } .gw-b3-cover .gw-b3-ic { width: 40px; height: 40px; }
 }
+
+/* A window between a phone and a wide screen: the picture keeps to its own side, and never runs over the words beside it. */
+@media (min-width: 821px) and (max-width: 960px) {
+  .gw-page { flex-direction: column; align-items: stretch; } .gw-page-art { max-width: none; align-self: center; }
+}
+@media (min-width: 961px) and (max-width: 1270px) {
+  .gw-page-art:has(> .gw-evart, > .gw-dv, > .gw-ld, > .gw-iw, > .gw-rg-shop, > .gw-rb-board, > .gw-rb-mat) { width: 46%; }
+  .gw-page-art > .gw-evart, .gw-page-art > .gw-evart > .gw-scene, .gw-page-art > .gw-dv, .gw-page-art > .gw-ld, .gw-page-art > .gw-ld.big, .gw-page-art > .gw-iw, .gw-page-art > .gw-rg-shop, .gw-page-art > .gw-rb-board, .gw-page-art > .gw-rb-mat { width: 100%; }
+  .gw-page-art > .gw-faces .gw-face.big { --cw: min(214px, 14vw); }
+  .gw-page-art .gw-bb-faces { max-width: 100%; } .gw-page-art .gw-bb-faces .gw-bbc { width: 30%; }
+  .gw-page-art > .gw-rb-cards.two { --rbc: min(210px, 14.5vw); } .gw-page-art > .gw-rb-pets { --rbd: min(122px, 9vw); } .gw-page-art > .gw-rb-blend { --b: min(84px, 6.6vw); }
+}

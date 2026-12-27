@@ -12,9 +12,9 @@
 import * as R1 from './rules1.js';
 import * as R3 from './rules3.js';
 
-export const RULES_REV = 7;
+export const RULES_REV = 8;
 export { LEVELS, W, H, TILES, LAMPS, MAX_LAMPS, MAX_CHARMS, OFFERS, REROLL, ENTRANCE, ORES, STARS, NEAR, clues, hash, cleanSeed, fmt } from './rules1.js';
-export { DIGS, TARGETS, HAUL, BASE_PAY, LAYERS, LAYOUTS, layerOf, shapeMap, shapeText, oreCount, gasCount, oreMix, makeWall, shows, isDim, BOSSES, BOSS_TARGETS, targetOf, BOSS_REV, BOSS_PAY, BOSS_CHARM, FLOOD_EVERY, CREEP_EVERY, SLEEP, BLAST_NOISE, SEEN, FOOLS, bossFor, halfTarget, BELT, BELT_REV, BELT_OFFERS, DRILL, COFFEE, TOOLS, PAPERS, drillLine, CHARM_REV, MULE, GEO_CHIPS, WIND, VEIN, RUNG, FAITH, PICK, copperBeside, FORTY_REV, COLLECT, BONES, CANDLE, LAST, NIGHT, NIGHT_COST, SHAFT, SHAFT_DIGS, MIRROR, BOOT, FOREMAN, FOREMAN_HAUL, luckOf, geoOf, patienceOf, pickOf, runMult, RARITIES, rarityOf, COPIES, copied, num, makesLine, opposite, nightLeft } from './rules3.js';
+export { DIGS, TARGETS, HAUL, BASE_PAY, LAYERS, LAYOUTS, layerOf, shapeMap, shapeText, oreCount, gasCount, oreMix, makeWall, shows, isDim, BOSSES, BOSS_TARGETS, targetOf, BOSS_REV, BOSS_PAY, BOSS_CHARM, FLOOD_EVERY, CREEP_EVERY, SLEEP, BLAST_NOISE, SEEN, FOOLS, bossFor, halfTarget, BELT, BELT_REV, BELT_OFFERS, DRILL, COFFEE, TOOLS, PAPERS, drillLine, CHARM_REV, MULE, GEO_CHIPS, WIND, VEIN, RUNG, FAITH, PICK, copperBeside, FORTY_REV, COLLECT, BONES, CANDLE, LAST, NIGHT, NIGHT_COST, SHAFT, SHAFT_DIGS, MIRROR, BOOT, FOREMAN, FOREMAN_HAUL, luckOf, geoOf, patienceOf, pickOf, runMult, RARITIES, rarityOf, COPIES, copied, num, makesLine, opposite, nightLeft, TUNED_REV, NEAR_ROD, FIND, piggyOf, piggyHolds, windOf } from './rules3.js';
 
 const A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 /** The rules a run of this number plays by. */
