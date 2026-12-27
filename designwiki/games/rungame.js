@@ -5,7 +5,8 @@
 //   const U = {};   (what the game draws with, once a page is opened: U.K the kit, U.P the parts below)
 //   export const { view, search, PAGES, undrawn } = runGame({ id, name, lead, css, E, U, levels, charms, sections: { rules: {…}, levels: 'levels', charms: 'charms', … }, overview() });
 //
-// A section: { label, kind, sub, grid, items: [{ id, name, text, icon }], art(x, big), meta(x), chips(x), lead(x), facts(x), body(x), groups, filters, more }
+// charms may have badge(id or number) and img(id): the game's own picture of a charm (none: a star on purple).
+// A section: { label, kind, sub, grid, items: [{ id, name, text, icon }], art(x, big), meta(x), chips(x), lead(x), facts(x), body(x), groups, filters, more }; an item's img is a picture's address, instead of icon
 //   art(x, big) draws a picture of the thing: from the game's own rules, never a stand-in. icon: an SVG, for the search box.
 import { makeKit, css, plural, cap1 } from './kit.js';
 
@@ -47,6 +48,8 @@ export function parts(K, E) {
     fig: (art, cap, cls) => h('figure', { class: 'gw-rg-fig ' + (cls || '') }, art, cap ? h('figcaption', null, cap) : null),
     figs: (...l) => h('div', { class: 'gw-rg-figs' }, l),
     p: (...t) => h('p', null, t),
+    /** What shows a charm at work, with the charm’s own picture beside it (where the game has one). */
+    dress: (id, art) => (P.badge ? h('div', { class: 'gw-rg-dress' }, P.badge(id), art) : art),
     charmDot: () => h('span', { class: 'gw-rg-charm', 'data-pic': 'charm' }, '✦'),
     /** The shop as it stands after a level: three offers, drawn. offer(o) -> { name, text, art, href }. In a tile, which is a link itself: only their pictures and prices. */
     shop: (seed, offer, big) => {
@@ -83,11 +86,11 @@ export function runGame(spec) {
   const C = spec.charms, charms = {
     label: 'Charms', kind: 'Charm', grid: 'scenes', short: `${Object.keys(E.CHARMS).length} rules to build a run on.`,
     sub: `A charm is a rule that holds for the rest of the run. You can carry ${E.MAX_CHARMS}, and sell one back for half its price.`,
-    items: Object.values(E.CHARMS).map((c) => ({ ...c, does: C.does[c.id], icon: CHARM_SVG })),
+    items: Object.values(E.CHARMS).map((c) => ({ ...c, does: C.does[c.id], ...(C.img ? { img: C.img(c.id) } : { icon: CHARM_SVG }) })),
     groups: Object.keys(DOES).map((d) => ({ title: DOES[d], test: (x) => x.does === d })),
     sorts: [{ id: 'usual', label: 'By what they do' }, { id: 'price', label: 'By price', cmp: (a, b) => a.price - b.price || a.name.localeCompare(b.name) }, { id: 'name', label: 'By name', cmp: (a, b) => a.name.localeCompare(b.name) }],
     cover: C.cover || (() => P.many(E.MAX_CHARMS, 0, P.charmDot)),
-    art: (x, big) => (x.id === 'piggy' ? P.piggy(big) : C.art(x, big)),
+    art: (x, big) => P.dress(x.id, x.id === 'piggy' ? P.piggy(big) : C.art(x, big)),
     chips: (x) => [K.chip('Charm'), K.chip(DOES[x.does])],
     meta: (x) => K.plural(x.price, 'coin'),
     facts: (x) => [['Price', K.plural(x.price, 'coin')], ['Sells for', K.plural(Math.floor(x.price / 2), 'coin')], ['In a shop', `About 1 shop in ${Math.round(Object.keys(E.CHARMS).length / (E.OFFERS * C.odds))}, until you have it`], ...(C.facts ? C.facts(x) : [])],
@@ -122,13 +125,13 @@ export function runGame(spec) {
   let FOUND = null;
   return {
     async view(lent, [section, id]) {
-      if (!K) { K = makeKit(lent, { id: game, name: spec.name, play: `/${game}/`, tabs: Object.entries(S).map(([s, x]) => [s, x.label]) }); P = parts(K, E); U.K = K; U.P = P; }
+      if (!K) { K = makeKit(lent, { id: game, name: spec.name, play: `/${game}/`, tabs: Object.entries(S).map(([s, x]) => [s, x.label]) }); P = parts(K, E); if (C.badge) P.badge = P.charmDot = C.badge; U.K = K; U.P = P; }
       if (!up) up = Promise.all([spec.css ? css(spec.css) : null, document.fonts ? document.fonts.load('16px m6x11').catch(() => {}) : null]);
       await up;
       return () => (!section ? overview() : !Object.hasOwn(S, section) ? K.notFound() : id ? one(section, id) : list(section));
     },
     search() {
-      return (FOUND = FOUND || Object.entries(S).flatMap(([s, X]) => X.items.map((x) => ({ name: s === 'levels' ? `${spec.name}: ${x.name}` : x.name, text: x.text || '', kind: X.kind, href: at(s, x.id), img: x.icon ? svgUrl(x.icon) : `/site/og/${game}.jpg` }))));
+      return (FOUND = FOUND || Object.entries(S).flatMap(([s, X]) => X.items.map((x) => ({ name: s === 'levels' ? `${spec.name}: ${x.name}` : x.name, text: x.text || '', kind: X.kind, href: at(s, x.id), img: x.img ? x.img : x.icon ? svgUrl(x.icon) : `/site/og/${game}.jpg` }))));
     },
     PAGES: Object.fromEntries(Object.entries(S).map(([s, X]) => [s, X.items.map((x) => x.id)])),
     undrawn: () => Object.entries(S).flatMap(([s, X]) => X.items.filter((x) => X.drawn && !X.drawn(x)).map((x) => s + '/' + x.id)),
@@ -149,7 +152,7 @@ export const sharedRules = (E, U, o) => [
     body: () => [U.K.sect('What the charms cost', null, U.P.bars(Object.values(E.CHARMS).map((c) => ({ name: c.name, n: c.price, href: U.K.at('charms', c.id), color: '#b48f34' }))))] },
   { id: 'charms', name: 'Holding charms', text: `A charm is a rule that holds for the rest of the run. You can carry ${E.MAX_CHARMS}.`, art: () => U.P.many(E.MAX_CHARMS, 0, U.P.charmDot),
     facts: () => [['You can carry', E.MAX_CHARMS], ['There are', Object.keys(E.CHARMS).length], ['No room?', 'Sell one in the shop, for half its price']],
-    body: () => [U.K.sect('All of them', null, U.K.grid('scenes', Object.values(E.CHARMS).map((c) => U.K.tile({ href: U.K.at('charms', c.id), cls: 'scn', art: c.id === 'piggy' ? U.P.piggy(false) : o.charmArt(c, false), name: c.name, text: c.text }))))] },
+    body: () => [U.K.sect('All of them', null, U.K.grid('scenes', Object.values(E.CHARMS).map((c) => U.K.tile({ href: U.K.at('charms', c.id), cls: 'scn', art: U.P.dress(c.id, c.id === 'piggy' ? U.P.piggy(false) : o.charmArt(c, false)), name: c.name, text: c.text }))))] },
   { id: 'stars', name: 'Stars', text: `A run pays the site’s stars when it ends: ${E.STARS.PER_LEVEL} for each level cleared, and ${E.STARS.WIN} more for all ${E.LEVELS}.`, art: () => U.P.stars(E.STARS.PER_LEVEL),
     facts: () => [['Each level cleared', plural(E.STARS.PER_LEVEL, 'star')], ['All ' + E.LEVELS, `${E.STARS.WIN} more`], ['A whole run', `${E.LEVELS * E.STARS.PER_LEVEL + E.STARS.WIN} stars`], ['If you lose', 'You are still paid for the levels you cleared']],
     body: () => [U.K.sect('What a run pays', null, U.P.bars(Array.from({ length: E.LEVELS }, (_, i) => ({ name: i + 1 < E.LEVELS ? plural(i + 1, 'level') : 'All ' + E.LEVELS, n: (i + 1) * E.STARS.PER_LEVEL + (i + 1 === E.LEVELS ? E.STARS.WIN : 0), color: '#f3b958' }))))] },

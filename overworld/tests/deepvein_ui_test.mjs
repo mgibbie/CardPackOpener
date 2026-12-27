@@ -48,11 +48,11 @@ try {
 		// marks
 		const g0 = cov(S, (c) => c === '*')[0];
 		await t.page.click(cell(g0), { button: 'right' }); await sleep(120);
-		A((await G(t, (g) => g.table.marks))[g0] === 'g' && await t.ev((s) => document.querySelector(s).textContent === '✖', cell(g0)), 'a right click marks a tile as gas');
+		A((await G(t, (g) => g.table.marks))[g0] === 'g' && await t.ev((s) => !!document.querySelector(s + ' > .dv-pic.dv-mark-g'), cell(g0)), 'a right click marks a tile as gas');
 		await t.click(cell(g0));
 		A((await view(t)).n === 0 && (await view(t)).lamps === 3, 'a tile marked as gas is not dug by a click');
 		await t.page.click(cell(g0), { button: 'right' }); await sleep(120);
-		A((await G(t, (g) => g.table.marks))[g0] === 'o' && await t.ev((s) => document.querySelector(s).textContent === '◆', cell(g0)), 'a second right click marks it as ore');
+		A((await G(t, (g) => g.table.marks))[g0] === 'o' && await t.ev((s) => !!document.querySelector(s + ' > .dv-pic.dv-mark-o'), cell(g0)), 'a second right click marks it as ore');
 		await t.page.click(cell(g0), { button: 'right' }); await sleep(120);
 		A((await G(t, (g) => g.table.marks))[g0] === undefined, 'a third clears the mark');
 		await t.click('.b-mode-mark'); await t.click(cell(g0));

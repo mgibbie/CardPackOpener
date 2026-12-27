@@ -391,17 +391,23 @@ a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: 
 .gw-iw-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
 .gw-grid.mons .gw-iw, .gw-grid.mons .gw-ld { --cell: 76px; width: 92px; max-width: 100%; }
 /* Deepvein: its wall (deepvein/css/deepvein.css) */
-.gw-dv { container-type: inline-size; width: 100%; max-width: calc(var(--n) * 38px + 10px); --cell: 34px; }
-.gw-dv.big { --cell: 48px; max-width: calc(var(--n) * 52px + 10px); }
-.gw-dv > .dv-wall { --cs: min(var(--cell), calc(100cqw / (var(--n) * 1.06 + 0.14))); width: max-content; margin: 0 auto; touch-action: auto; }
-.gw-dv .dv-cell { cursor: inherit; display: flex; align-items: center; justify-content: center; }
+.gw-dv { container-type: inline-size; width: 100%; max-width: calc((var(--n) + .7) * var(--cell)); --cell: 36px; }
+.gw-dv.big { --cell: 50px; }
+.gw-dv > .dv-wall { --cs: min(var(--cell), calc(100cqw / (var(--n) + .7))); --dark: .2; width: max-content; margin: 0 auto; touch-action: auto; }
+.gw-dv .dv-cell { pointer-events: none; }
 .gw-page-art > .gw-dv { width: 440px; }
-.gw-dv .dv-cell.is-more-ore { background: #6b5426; } .gw-dv .dv-cell.is-more-gas { background: #74312b; } .gw-dv .dv-cell.is-hard.is-more-ore { background: repeating-linear-gradient(45deg, #6b5426 0 5px, #3d404a 5px 10px); }
+.gw-dv .is-more-ore::before, .gw-dv .is-more-gas::before { content: ''; position: absolute; inset: 0; background: rgba(247, 189, 79, .42); } .gw-dv .is-more-gas::before { background: rgba(216, 48, 36, .42); }
 .gw-dv-row { display: flex; justify-content: center; gap: 8px; width: 100%; }
 .gw-dv-row .gw-dv { width: 46px; }
-.gw-dv-lamp { font-size: 30px; line-height: 1; } .gw-dv-lamp.is-out { opacity: .25; filter: grayscale(1); }
-.gw-dv-ore { display: inline-flex; align-items: center; gap: 10px; }
-.gw-dv-ore .dv-gem { flex: none; width: 13px; height: 13px; }
+.gw-dv-ore { display: inline-flex; align-items: center; gap: 5px; }
+.gw-rg-dress { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; } .gw-rg-dress > :last-child { flex: 0 1 auto; min-width: 0; }
+.gw-rg-dress > .dv-ico { flex: none; width: 56px; height: 56px; } .gw-rg-dress > .dv-ico > .dv-pic { --s: 44px; }
+.gw-tile .gw-rg-dress .gw-rg-many { gap: 1px; padding: 0; } .gw-tile .gw-rg-dress .gw-rg-many > span { font-size: 20px; padding: 1px; border-width: 2px; }
+.gw-idx-art > .gw-rg-many:has(> span > .dv-ico) { flex-wrap: nowrap; gap: 2px; }
+@media (max-width: 560px) {
+  .gw-idx-art .dv-ico { width: 30px; height: 30px; } .gw-idx-art .dv-ico .dv-pic { --s: 25px; } .gw-idx-art > .gw-dv-row { gap: 3px; } .gw-idx-art > .gw-dv-row .gw-dv { width: 32px; }
+  .gw-tile .gw-rg-dress { flex-direction: column; gap: 6px; } .gw-tile .gw-rg-dress > .dv-ico { width: 44px; height: 44px; } .gw-tile .gw-rg-dress > .dv-ico > .dv-pic { --s: 34px; }
+}
 .gw-dv-mix { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
 .gw-grid.mons .gw-dv { --cell: 76px; width: 92px; }
 /* Marblefall: its board, on a canvas */
