@@ -11,7 +11,7 @@ import { META } from './engine.js';
 import * as Story from './events.js';
 import { HEADBUTT_MAPS, HEADBUTT_SETS } from './headbutt_data.js';
 import { Journal } from './journal.js';
-import { battle, blockers, cutscene, dialog, encounters, hud, items, player, trainers, world } from './ow_core.js';
+import { battle, blockers, cutscene, dialog, encounters, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { roamerHere, shoalWarp, startRoamerBattle } from './ow_features.js';
 import { checkAwakeningTrigger } from './ow_legendaries.js';
 import { maybePortalTutorial, tmMoveId } from './ow_menukeys.js';
@@ -367,6 +367,17 @@ export const HM_FIELD = {
 		}
 		dialog.open("You can't use WATERFALL here.");
 	} },
+	// SINNOH: along the hand-holds in a cliff to the ledge at the end of them (sinnoh_mapfix.js `climb`), either way
+	rockclimb: { name: 'ROCK CLIMB', use() {
+		const [fx, fy, dx, dy] = facingTile();
+		const hold = (x, y) => items.fieldObjAt(x, y)?.kind === 'climb';
+		if (hold(fx, fy) && !player.surfing) {
+			let nx = fx, ny = fy;
+			while (hold(nx, ny)) { nx += dx; ny += dy; }
+			if (world.isPassable(nx, ny) && !npcs.npcBlocks(nx, ny)) { dialog.open('You climbed the rock face!', () => { player.biking = false; player.setTile(nx, ny); }); return; }
+		}
+		dialog.open("You can't use ROCK CLIMB here.");
+	} },
 	dive: { name: 'DIVE', use() {
 		// The Emerald->web tileset flattens all sea to one ocean behavior, so a
 		// "valid dive spot" is a map that offers a dive/emerge overlay (map data or
@@ -404,6 +415,7 @@ const OBSTACLE = {
 	tree: { move: 'cut', text: 'A leafy tree grows here.\n\nCUT could clear a path through it.' },
 	rock: { move: 'rocksmash', text: 'A rugged rock blocks the way.\n\nROCK SMASH could break it apart.' },
 	boulder: { move: 'strength', text: "It's a hefty boulder.\n\nSTRENGTH could push it aside." },
+	climb: { move: 'rockclimb', text: 'Hand-holds are worn into the rock face.\n\nROCK CLIMB could get you across.' },
 };
 export function obstacleHint(kind) {
 	const o = OBSTACLE[kind] || OBSTACLE.tree, name = HM_FIELD[o.move].name;

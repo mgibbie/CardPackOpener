@@ -59,6 +59,8 @@ export const CODE_ITEM_BALLS = {
 	MAP_JOHKANTO_ROUTE_14:       [{ tx: 16, ty: 2,  id: 'alolacharm', pretty: 'Alola Charm' }],
 	MAP_JOHKANTO_ROUTE_13:       [{ tx: 58, ty: 16, id: 'galarcharm', pretty: 'Galar Charm' }],
 	MAP_JOHKANTO_ROUTE_10_NORTH: [{ tx: 14, ty: 3,  id: 'hisuicharm', pretty: 'Hisui Charm' }],
+	// Platinum's: the hiker's, lost in the snow by the ROUTE 217 cabins
+	MAP_SINNOH_ROUTE217:         [{ tx: 4,  ty: 18, id: 'hmrockclimb', pretty: 'HM Rock Climb' }],
 };
 
 // an object's hide flag, as a story flag name (or null)
@@ -229,6 +231,7 @@ export class Items {
 		// authentic HM-terrain chokepoints injected in code (map data is read-only):
 		// cut trees / rocks / boulders at progression gates, cleared by the usual HMs
 		for (const o of CODE_FIELD_OBJS[map.id] || []) this.fieldObjs.push({ tx: o.tx, ty: o.ty, kind: o.kind });
+		for (const [tx, ty] of map.climb || []) this.fieldObjs.push({ tx, ty, kind: 'climb' });   // (sinnoh_mapfix.js)
 		// Poketactica's hand-placed FIGURINE BALLS (ow_figurine.js): a ball that holds a figurine, collected once
 		for (const o of FIGURINE_BALLS[map.id] || []) {
 			const key = `fig_${map.id}_${o.tx}_${o.ty}`;
@@ -358,6 +361,12 @@ export class Items {
 				ctx.beginPath(); ctx.ellipse(x + 6, y + 11, 3, 2.2, 0, 0, Math.PI * 2); ctx.fill();
 				ctx.strokeStyle = '#5e574f';
 				ctx.beginPath(); ctx.moveTo(x + 8, y + 4); ctx.lineTo(x + 6, y + 8); ctx.lineTo(x + 9, y + 12); ctx.stroke();
+			} else if (o.kind === 'climb') {
+				// hand-holds worn into a cliff: a dark hollow under a lit lip, four to a tile
+				for (const [hx, hy, w] of [[2, 2, 5], [9, 4, 5], [3, 9, 4], [9, 12, 5]]) {
+					ctx.fillStyle = '#3f2f35'; ctx.fillRect(x + hx, y + hy, w, 2);
+					ctx.fillStyle = '#f0e0cc'; ctx.fillRect(x + hx, y + hy + 2, w, 1);
+				}
 			} else {
 				// scrawny cuttable tree
 				ctx.fillStyle = '#6b4a26';

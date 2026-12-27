@@ -193,7 +193,7 @@ export const HM_GATE = {
 	HOENN: { cut: 1, flash: 2, rocksmash: 3, strength: 4, surf: 5, fly: 6, dive: 7, waterfall: 8 },
 	JOHKANTO: { flash: 1, cut: 2, fly: 3, strength: 4, surf: 5, rocksmash: 0, waterfall: 0, dive: 0 },
 	// Platinum: Rock Smash 1, Cut 2, Defog 3 (no such move here), Fly 4, Surf 5, Strength 6, Rock Climb 7, Waterfall 8
-	SINNOH: { rocksmash: 1, cut: 2, flash: 0, fly: 4, surf: 5, strength: 6, waterfall: 8, dive: 0 },
+	SINNOH: { rocksmash: 1, cut: 2, flash: 0, fly: 4, surf: 5, strength: 6, rockclimb: 7, waterfall: 8, dive: 0 },
 };
 
 const KEY = 'magepunk_badges_v1';

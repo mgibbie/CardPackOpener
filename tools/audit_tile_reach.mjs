@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applySinnohMapFix } from '../overworld/sinnoh_mapfix.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'overworld/data');
@@ -33,6 +34,9 @@ export function loadMap(id) {
 		const layout = JSON.parse(fs.readFileSync(path.join(DATA, 'layouts', map.layout + '.json'), 'utf8'));
 		// the engine's Crystal collision corrections (tools/gen_crystal_collision_fix.mjs)
 		for (const [x, y, open] of COLLISION_FIX[id] || []) if (layout.map[y]?.[x] != null) layout.map[y][x] = open ? layout.map[y][x] & ~COLLISION_MASK : layout.map[y][x] | COLLISION_MASK;
+		// SINNOH's corrections (overworld/sinnoh_mapfix.js), every story flag set and ROCK CLIMB in hand
+		if (!process.env.NO_MAP_FIX) applySinnohMapFix(map, layout, () => true);
+		for (const [x, y] of map.climb || []) layout.map[y][x] &= ~COLLISION_MASK;
 		out = { id, name, map, layout, warps: map.warp_events || [] };
 	} catch (e) { out = null; }
 	cache.set(id, out);
@@ -54,7 +58,7 @@ function tilesetSide(name, isPrimary, game) {
 	if (tsCache.has(key)) return tsCache.get(key);
 	let out = null;
 	if (name) {
-		const pre = game === 'emerald' ? 'emerald_' : '';
+		const pre = { emerald: 'emerald_', sinnoh: 'sinnoh_' }[game] || '';
 		try {
 			const meta = JSON.parse(fs.readFileSync(path.join(DATA, 'tilesets', `${pre}${isPrimary ? 'primary_' : 'secondary_'}${mangle(name)}_metatiles.json`), 'utf8'));
 			out = { attributes: meta.attributes || [] };
@@ -109,7 +113,7 @@ try {
 // the Magma / Aqua hideout gates
 // the decomps spell it TRUE/FALSE or 1/0 — "FALSE" is a truthy string (engine.js scriptBool)
 const scriptBool = v => !(v == null || v === false || v === 0 || /^(false|0)$/i.test(String(v).trim()));
-const DYNAMIC = new Map(), FORCED = new Map();
+const DYNAMIC = new Map(), FORCED = new Map(), CARRIED = new Map();
 // events.js COMMON_MOVEMENTS: the shared walks a script names without steps
 const COMMON_WALKS = { Common_Movement_WalkUp: ['up'], Common_Movement_WalkUp2: ['up', 'up'], Common_Movement_WalkUp4: ['up', 'up', 'up', 'up'], Common_Movement_WalkUp5: ['up', 'up', 'up', 'up', 'up'] };
 for (const [k, v] of Object.entries(COMMON_WALKS)) COMMON_WALKS[k] = v.map(dir => ({ dir, mode: 'walk' }));
@@ -125,6 +129,9 @@ try {
 	try { addShared(JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/missing_labels_data.json'), 'utf8')).scripts); } catch (e) {}
 	let mc = {};
 	try { mc = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/multichoice_data.json'), 'utf8')); addShared(mc.shared); } catch (e) {}
+	// SINNOH's restored scripts lie over the imported ones (ow_transitions.js loadMapScripts)
+	let lost = {};
+	try { lost = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/sinnoh_lost_data.json'), 'utf8')).patches || {}; } catch (e) {}
 	const strings = (v, out) => { if (typeof v === 'string') out.push(v); else if (v && typeof v === 'object') for (const x of Object.values(v)) strings(x, out); return out; };
 	for (const f of fs.readdirSync(path.join(DATA, 'scripts'))) {
 		if (!f.endsWith('.json')) continue;
@@ -132,6 +139,7 @@ try {
 		if (!id) continue;
 		let own = {};
 		try { own = JSON.parse(fs.readFileSync(path.join(DATA, 'scripts', f), 'utf8')); } catch (e) { continue; }
+		if (lost[stem]) own = { ...own, ...lost[stem] };
 		const lists = Object.values(own).filter(Array.isArray).concat(Object.values(mc.patches?.[stem] || {}).filter(Array.isArray));
 		const done = new Set();
 		for (let i = 0; i < lists.length; i++) {
@@ -140,6 +148,8 @@ try {
 				// an elevator's floors: the cab's MAP_DYNAMIC door goes wherever its
 				// setdynamicwarp pointed
 				if (op && op.op === 'setdynamicwarp' && /^MAP_/.test(op.map)) { if (!DYNAMIC.has(id)) DYNAMIC.set(id, []); DYNAMIC.get(id).push(op); }
+				// a script that takes you somewhere (SINNOH's boats and gates: the sailors of CANALAVE, the GREAT MARSH)
+				if (op && op.op === 'warp' && /^MAP_SINNOH_/.test(op.map)) { if (!CARRIED.has(id)) CARRIED.set(id, []); CARRIED.get(id).push(op); }
 			}
 			for (const s of strings(lists[i], [])) if (shared[s] && !done.has(s)) { done.add(s); lists.push(shared[s]); }
 		}
@@ -220,6 +230,7 @@ function across(m, x, y) {
 export function flood(startId, sx, sy, { maps: limit } = {}) {
 	const seen = new Map(); // mapId -> Set("x,y")
 	const q = [];
+	const carried = new Set(), s0 = m => !carried.has(m.id) && carried.add(m.id);   // a map's scripted trips: once
 	const push = (m, x, y) => {
 		if (limit && !limit.has(m.id)) return;
 		let s = seen.get(m.id);
@@ -249,6 +260,10 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 			const dw = !isNaN(i) && i >= 0 && i < 255 ? d.warps[i] : null;
 			if (dw) push(d, dw.x, dw.y);
 			else if (Number.isInteger(op.x) && op.x >= 0 && op.x < d.layout.width) push(d, op.x, op.y);
+		}
+		for (const op of s0(m) ? CARRIED.get(m.id) || [] : []) {
+			const d = loadMap(op.map), dw = d && !op.coord ? d.warps[op.warp] : null;
+			if (dw) push(d, dw.x, dw.y); else if (d && Number.isInteger(op.x)) push(d, op.x, op.y);
 		}
 		// arriving on a door whose map forces a walk-in (ON_FRAME / ON_WARP scene)
 		if (w) for (const steps of FORCED.get(m.id) || []) {
@@ -293,7 +308,7 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 	return seen;
 }
 
-const START = { JOHTO: ['MAP_NEW_BARK_TOWN', 13, 6], KANTO: ['MAP_PALLET_TOWN', 6, 8], HOENN: ['MAP_LITTLEROOT_TOWN', 10, 10] };
+const START = { JOHTO: ['MAP_NEW_BARK_TOWN', 13, 6], KANTO: ['MAP_PALLET_TOWN', 6, 8], HOENN: ['MAP_LITTLEROOT_TOWN', 10, 10], SINNOH: ['MAP_SINNOH_TWINLEAF_TOWN', 10, 10] };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const args = process.argv.slice(2);
 	if (args[0] && args[0].startsWith('MAP_')) {
@@ -309,6 +324,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 			const miss = m.warps.filter(w => !s.has(w.x + ',' + w.y));
 			if (miss.length) { unreached += miss.length; console.log(`${m.name}: ${miss.map(w => `(${w.x},${w.y})->${String(w.dest_map).replace('MAP_', '')}`).join(' ')}`); }
 		}
+		if (region === 'SINNOH') for (const mid of Object.keys(index).sort()) if (mid.startsWith('MAP_SINNOH_') && !seen.has(mid)) console.log('no way into ' + mid);
 		console.log(`${region}: ${seen.size} maps reached; ${unreached} warps on reached maps never walked to`);
 	}
 }

@@ -449,6 +449,7 @@ export const ITEMS = {
 	hm6: { name: 'HM06 ROCK SMASH', price: 0, kind: 'hm' },
 	hm7: { name: 'HM07 WATERFALL',  price: 0, kind: 'hm' },
 	hm8: { name: 'HM08 DIVE',       price: 0, kind: 'hm' },
+	hmrockclimb: { name: 'HM ROCK CLIMB', price: 0, kind: 'hm' },   // SINNOH's own (items.js CODE_ITEM_BALLS: ROUTE 217)
 
 	// vitamins — +10 EVs in one stat (252/stat, 510 total; stats fold in on recalc)
 	hpup:    { name: 'HP UP',    price: 4900, kind: 'vitamin', stat: 'hp' },

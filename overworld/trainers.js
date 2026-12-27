@@ -146,6 +146,22 @@ function standInSheet(w, h) {
 	try { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 	catch (e) { return { width: w, height: h }; }
 }
+// A sheet's frame: 16x32 for people, 16x16 for small children; nine SQUARE frames side by side for the wide ones
+// (SINNOH's POKéMON, 32 or 64 wide, and three of its people), which were all cut at 16 and drew a sliver of the first.
+export function sheetCell(img) {
+	const w = img?.width || 0, h = img?.height || 0;
+	return h >= 32 && w === h * 9 ? [h, h] : [16, Math.min(32, h || 32)];
+}
+export const sheetFrames = img => Math.floor((img?.width || 0) / sheetCell(img)[0]);
+// one frame, its feet on the tile at (px, py) and centred on it
+export function drawSheetFrame(ctx, img, frame, px, py, camX, camY, mirror) {
+	const [w, h] = sheetCell(img), x = Math.round(px - camX) + 8, y = Math.round(py - camY) + META - h;
+	ctx.save();
+	ctx.translate(x, y);
+	if (mirror) ctx.scale(-1, 1);
+	ctx.drawImage(img, frame * w, 0, w, h, -w / 2, 0, w, h);
+	ctx.restore();
+}
 // { img, late }: `late` is null when `img` is the real sheet (or null: none exists);
 // otherwise `img` is a stand-in and `late` resolves to the real sheet or null
 export async function entrySprite(urls, { mon = false } = {}) {
@@ -163,7 +179,7 @@ export function adoptLateSprite(obj, late, drop, mon = false) {
 	late.then(img => {
 		if (!img) { drop(obj); return; }
 		obj.img = img;
-		obj.frames = mon ? 1 : Math.floor(img.width / 16);
+		obj.frames = mon ? 1 : sheetFrames(img);
 	}, () => drop(obj));
 }
 
@@ -171,7 +187,7 @@ class Trainer {
 	constructor(ev, img) {
 		this.ev = ev;
 		this.img = img;
-		this.frames = Math.floor(img.width / 16);
+		this.frames = sheetFrames(img);
 		this.tx = ev.x; this.ty = ev.y;
 		this.px = ev.x * META; this.py = ev.y * META;
 		this.facing = FACE_OF[ev.movement_type] || 'down';
@@ -186,11 +202,7 @@ class Trainer {
 		let frame = stills[this.facing];
 		if (frame >= this.frames) frame = 0;
 		const x = Math.round(this.px - camX), y = Math.round(this.py - 16 - camY);
-		ctx.save();
-		if (this.facing === 'right') { ctx.translate(x + 16, y); ctx.scale(-1, 1); }
-		else ctx.translate(x, y);
-		ctx.drawImage(this.img, frame * 16, 0, 16, 32, 0, 0, 16, 32);
-		ctx.restore();
+		drawSheetFrame(ctx, this.img, frame, this.px, this.py, camX, camY, this.facing === 'right');
 		if (this.exclaim > 0) {
 			ctx.fillStyle = '#fff';
 			ctx.fillRect(x + 4, y - 11, 8, 10);
