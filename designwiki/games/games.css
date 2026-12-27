@@ -339,6 +339,7 @@ dl.gw-words dd { background: var(--bal-panel-d); margin: 0; padding: 6px 10px 4p
 .gw-rg-bar { display: grid; grid-template-columns: minmax(110px, 200px) minmax(0, 1fr) minmax(56px, auto); align-items: center; gap: 12px; color: var(--bal-text); text-decoration: none; line-height: 1.1; }
 #content a.gw-rg-bar, #content a.gw-rg-offer { text-decoration: none; color: var(--bal-text); }
 a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: var(--bal-money); }
+.gw-rg-bars.is-wide .gw-rg-barn { min-width: 118px; }   /* (words as long as '1,060 to 1,160': every bar has the same length to fill) */
 .gw-rg-barbox { height: 20px; border-radius: 6px; background: var(--bal-panel-dd); overflow: hidden; }
 .gw-rg-barbox i { display: block; height: 100%; border-radius: 6px; background: #3f7fae; }
 .gw-rg-bar.is-now .gw-rg-barbox i { background: var(--bal-money); }
@@ -408,6 +409,8 @@ a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: 
   .gw-idx-art .dv-ico { width: 30px; height: 30px; } .gw-idx-art .dv-ico .dv-pic { --s: 25px; } .gw-idx-art > .gw-dv-row { gap: 3px; } .gw-idx-art > .gw-dv-row .gw-dv { width: 32px; }
   .gw-tile .gw-rg-dress { flex-direction: column; gap: 6px; } .gw-tile .gw-rg-dress > .dv-ico { width: 44px; height: 44px; } .gw-tile .gw-rg-dress > .dv-ico > .dv-pic { --s: 34px; }
 }
+.gw-dv-halves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.gw-page-art .dv-ico.is-boss { width: 84px; height: 84px; margin: 0 auto 10px; } .gw-page-art .dv-ico.is-boss > .dv-pic { --s: 72px; }
 .gw-dv-mix { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
 .gw-grid.mons .gw-dv { --cell: 76px; width: 92px; }
 /* Marblefall: its board, on a canvas */

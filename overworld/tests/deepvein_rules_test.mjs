@@ -61,6 +61,8 @@ for (const r of RECORDS) A(ends(E.replay(r.seed, 'vC' + r.acts), r), `${r.seed}:
 	// (wide, for so few runs: they catch a rule that makes the game a walk or a wall. The numbers come from long runs of the tool)
 	const c3 = won('careful', 40, 3), m3 = won('middling', 100, 3), x3 = won('random', 40, 3);
 	A(c3 >= 14 && c3 <= 32 && m3 >= 2 && m3 <= 20 && x3 === 0, `rules 3, as measured (60%, 9%, 0%): careful ${c3}/40, middling ${m3}/100, random ${x3}/40`);
+	const c4 = won('careful', 40, 4), m4 = won('middling', 100, 4), x4 = won('random', 40, 4);
+	A(c4 >= 12 && c4 <= 31 && m4 >= 3 && m4 <= 23 && x4 === 0, `rules 4, as measured (54%, 11%, 0%): careful ${c4}/40, middling ${m4}/100, random ${x4}/40`);
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

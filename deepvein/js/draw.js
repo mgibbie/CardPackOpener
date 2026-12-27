@@ -10,13 +10,19 @@ export const ORE_PIC = { c: 'copper_ore', s: 'silver_ore', g: 'gold_ore', m: 'ge
 export const gem = (k) => pic(ORE_PIC[k], 'dv-gem');
 /** A number as it stands on a tile: 'gas' (red, round), 'ore' (gold, a diamond), 'sum' (blue, square: both together). */
 export const chip = (kind, n) => `<span class="dv-n n-${kind}">${n}</span>`;
+/** Everything an open tile says (what the rules' shows() gives): its numbers, '+' for some ore (the Long Dark), '?' where a
+ *  number cannot be read (the Blackout), and the steps to the Heart. */
+export const says = (c) => (c.gas == null && c.sum == null ? chip('ask', '?') : (c.gas ? chip('gas', c.gas) : '') + (c.ore ? chip('ore', c.ore) : c.some ? chip('ore', '+') : '') + (c.sum ? chip('sum', c.sum) : '')) + (c.far ? chip('far', c.far) : '');
+/** What lies in a tile besides ore and gas: a boss's things. */
+export const THING = { f: 'fools_gold', H: 'heart' };
+export const bossPic = (id, cls) => pic('boss_' + id, cls);
 
 // each place in the wall keeps its own kind of rock, so the same wall always looks the same
 const kind = (i) => ((i * 2654435761) >>> 9) % 4;
 export const rockSpot = (layer, i, frame = 0) => spot([kind(i) * 4 + frame, (layer || 1) - 1]);
-/** What a tile looks like. what: 'rock' | 'open' | 'hard' | 'cracked' | 'pillar'. solid(j): is that tile standing rock? (an open tile is darker along those sides) */
+/** What a tile looks like. what: 'rock' | 'open' | 'hard' | 'cracked' | 'pillar' | 'water' | 'rubble'. solid(j): is that tile standing rock? (an open tile is darker along those sides) */
 export function tileStyle(layer, i, what, solid) {
-	const at = what === 'hard' ? [kind(i), 5] : what === 'cracked' ? [4 + kind(i), 5] : what === 'pillar' ? [8 + kind(i), 5] : what === 'open' ? [((layer || 1) - 1) * 4 + kind(i), 4] : null;
+	const at = what === 'hard' ? [kind(i), 5] : what === 'cracked' ? [4 + kind(i), 5] : what === 'pillar' ? [8 + kind(i), 5] : what === 'water' ? [12 + (kind(i) % 2), 5] : what === 'rubble' ? [14 + (kind(i) % 2), 5] : what === 'open' ? [((layer || 1) - 1) * 4 + kind(i), 4] : null;
 	if (!at) return rockSpot(layer, i);
 	if (what !== 'open' || !solid) return spot(at);
 	const x = i % W, y = (i / W) | 0, side = (n, j) => (j == null || solid(j) ? `;--e${n}:1` : '');
