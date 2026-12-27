@@ -1021,6 +1021,8 @@ export class Player {
 		if (!open) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }   // walls thud too, not just blockers
 		// a side wall along the edge between the two tiles (Crystal's ledge tops and sides): on foot only
 		if (!this.surfing && this.world.edgeBlocked?.(this.tx, this.ty, dir)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
+		// a step the map itself refuses (Snowpoint Gym's icy stairs, until its ice is all cracked)
+		if (this.stepRefused?.(nx, ny, dir)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
 		// a WATERFALL (MB_WATERFALL 0x13) is a current that pushes the surfer south
 		// (ForcedMovement_PushedSouthByCurrent, FRLG + Emerald): you can ride it
 		// down, never up or across it. Climbing is the WATERFALL field move's job,

@@ -46,7 +46,7 @@ const TYPE_ITEM = {
 // to render. Returns a full page-relative path.
 // STEVEN (Granite Cave, Mossdeep, Meteor Falls...) is the same verbatim pokeemerald
 // art; without it he drew as the generic man after a 404 (bug:1792594036709).
-const LEADER_ART = new Set(['ROXANNE', 'BRAWLY', 'WATTSON', 'FLANNERY', 'NORMAN', 'WINONA', 'TATE', 'LIZA', 'JUAN', 'WALLACE', 'STEVEN'].map(n => 'OBJ_EVENT_GFX_' + n));
+const LEADER_ART = new Set(['ROXANNE', 'BRAWLY', 'WATTSON', 'FLANNERY', 'NORMAN', 'WINONA', 'TATE', 'LIZA', 'JUAN', 'WALLACE', 'STEVEN', 'SINNOH_DAWN', 'SINNOH_LUCAS', 'SINNOH_RILEY'].map(n => 'OBJ_EVENT_GFX_' + n));
 export const hasExtraArt = graphicsId => LEADER_ART.has(graphicsId);
 export function spritePath(graphicsId, isTrainer) {
 	if (LEADER_ART.has(graphicsId)) return `people_extra/${graphicsId.replace('OBJ_EVENT_GFX_', '').toLowerCase()}.png`;
@@ -112,11 +112,33 @@ export function isTrainerEvent(ev) {
 // sheet that turns out not to exist removes the object, as a 404 always did.
 export const ENTRY_SPRITE_WAIT_MS = 4000;
 const LATE = Symbol('late');
+// Some forty sheets (the gym leaders, SCOTT, the reporter, ...) kept the green their see-through colour was painted in:
+// the person stood in front of a green box. Taken out here, once a sheet. (SINNOH_RILEY's was black, the colour of his
+// outline too, so his sheet in people_extra/ is one with it taken out.)
+const cleared = new WeakMap(), BOX = [115, 197, 164];
+function clearBox(img) {
+	if (cleared.has(img)) return cleared.get(img);
+	let out = img;
+	try {
+		const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+		const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+		const is = (d, i) => d[i + 3] === 255 && d[i] === BOX[0] && d[i + 1] === BOX[1] && d[i + 2] === BOX[2];
+		if (is(x.getImageData(0, 0, 1, 1).data, 0)) {
+			const im = x.getImageData(0, 0, c.width, c.height), d = im.data;
+			for (let i = 0; i < d.length; i += 4) if (is(d, i)) d[i + 3] = 0;
+			x.putImageData(im, 0, 0);
+			c.dataset.src = img.dataset?.src || '';
+			out = c;
+		}
+	} catch (e) { /* no canvas to read (a node test): the sheet as it came */ }
+	cleared.set(img, out);
+	return out;
+}
 async function firstImage(urls) {
 	for (const u of urls) {
 		if (!u) continue;
 		const img = await getImage(u).catch(() => null);
-		if (img) return img;
+		if (img) return clearBox(img);
 	}
 	return null;
 }

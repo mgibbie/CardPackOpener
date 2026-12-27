@@ -25,10 +25,10 @@ const FRLG_TUTORS = ['megapunch', 'swordsdance', 'megakick', 'bodyslam', 'double
 	'metronome', 'softboiled', 'dreameater', 'thunderwave', 'explosion', 'rockslide', 'substitute', 'frenzyplant', 'blastburn', 'hydrocannon'];
 
 // VAR_0x8005 -> a move id: FireRed 'MOVETUTOR_SOFT_BOILED' or 9 -> 'softboiled';
-// Emerald 'TUTOR_MOVE_FURY_CUTTER' -> 'furycutter' (the same special)
+// Emerald 'TUTOR_MOVE_FURY_CUTTER' -> 'furycutter' (the same special); SINNOH's tutors name the move itself, 'MOVE_AIR_CUTTER'
 export function tutorMove(v) {
 	if (typeof v === 'number' || /^\d+$/.test(String(v))) return FRLG_TUTORS[+v] || null;
-	const m = /^(?:MOVE_?TUTOR|TUTOR_MOVE)_(.+)$/.exec(String(v || ''));
+	const m = /^(?:MOVE_?TUTOR|TUTOR_MOVE|MOVE)_(.+)$/.exec(String(v || ''));
 	return m ? m[1].toLowerCase().replace(/_/g, '') : null;
 }
 

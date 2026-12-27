@@ -36,11 +36,11 @@ NOTHING = {
     "the scripted wild battle comes through as a special of its own (tools/stage_sinnoh.py)": ['setwildbattle', 'dowildbattle'],
     'a call into the C source with nothing to draw here': ['callnative'],
     'the people who trade are found by their label (trades.js), before their script runs': ['ingame_trade'],
+    "the ice floor cracks as each step lands (overworld/snowpoint_ice.js), with no callback to set": ['setstepcallback'],
     "the goods of a mart, or the end of a list: not a command": ['pokemartlistend', 'pokemartdecoration2'],
 }
 # Commands a later stage of Plans/SINNOH_PLAN.md brings in.
 LATER = {
-    'stage 2 (the dark room, the ice floor)': ['setflashlevel', 'animateflash', 'setstepcallback'],
     'stage 4 (partners)': ['setfollowernpc', 'destroyfollowernpc', 'checkfollowernpc', 'facefollowernpc'],
     'stage 7 (the Frontier counter and its tutors)': ['setitemandprice', 'chooseboxmon'],
 }
@@ -136,6 +136,10 @@ def restore(cmd, a, pending):
     if cmd in BUFFERS:
         src = a[1] if BUFFERS[cmd] != 'number' else number(a[1])
         return [{'op': 'buffer', 'kind': BUFFERS[cmd], 'dst': a[0], 'src': src}]
+    if cmd in ('setflashlevel', 'animateflash'):   # how much of a dark room you see: 0 all of it, 7 the least
+        return [{'op': 'flashlevel', 'level': number(a[0]), **({'animate': True} if cmd == 'animateflash' else {})}]
+    if cmd == 'chooseboxmon' and a[:1] == ['SELECT_PC_MON_MOVE_TUTOR']:   # (the move is in VAR_0x8005)
+        return [{'op': 'special', 'name': 'ChooseMonForMoveTutor'}]
     if cmd == 'bufferleadmonspeciesname':
         return [{'op': 'buffer', 'kind': 'leadspecies', 'dst': a[0]}]
     if cmd in ('checkmoney', 'removemoney'):

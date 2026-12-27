@@ -9,6 +9,7 @@ import { INIT_EVENTS } from './crystal_init_events.js';
 import { NEW_GAME_FLAGS } from './new_game_flags.js';
 import { SINNOH_NEW_GAME_FLAGS } from './sinnoh_newgame.js';
 import { runSinnohSpecial } from './ow_sinnoh.js';
+import { sinnohDexCounts } from './sinnoh_dex.js';
 import * as Daycare from './daycare.js';
 import { getImage, scriptBool } from './engine.js';
 import * as Story from './events.js';
@@ -37,7 +38,7 @@ import { openRadio, playerTID } from './ow_features.js';
 import { startNpcTrade } from './ow_screens.js';
 import { bossLevelFor, inJohKanto, inScaledRegion, johkantoLeagueKind, routeTrainerLevel, startCutscene, startMarowakBattle, startScriptedWildBattle } from './ow_scaling.js';
 import { enterSafariMode, exitSafariMode, leagueLobbyArrival, whiteOut } from './ow_places.js';
-import { PC_BOXES, PC_BOX_CAP, getBox, openSeagallopMenu, seagallopSpawn } from './ow_menukeys.js';
+import { PC_BOXES, PC_BOX_CAP, getBox, openSeagallopMenu, seagallopSpawn, tmMoveId } from './ow_menukeys.js';
 import { enterHallOfFame, leagueGateMessage, notePostBattleFinished, onTrainerDefeated, playerRegion } from './ow_progression.js';
 import { buildMonForGift } from './ow_gamecorner.js';
 import { dexMilestoneCheck, hideResolvedLegendaryObjects, legendariesHere, refreshFollower } from './ow_follower.js';
@@ -48,6 +49,7 @@ import { chooseMonForMoveTutor, crystalMoveTutor } from './move_tutor.js';
 import { checkPokeMail } from './pokemail.js';
 import { moveToMap, warpTo } from './ow_transitions.js';
 import { mapRegionOf } from './region_sync.js';
+import { objectGfx } from './npcs.js';
 import { fadeTo, REDUCED_MOTION_OW } from './ow_fade.js';
 import { savePos } from './ow_input.js';
 import { cutsceneCtx } from './ow_cutscenes.js';
@@ -56,6 +58,7 @@ import { checkRelicanthWailord, shouldDoBrailleRegicePuzzle } from './braille_pu
 import { ensurePersonality, isMirageIslandPresent, lotteryTicket, lottoTicketString, mirageRndAsOf, pickLotteryTicket, updatePerDay, updateShoalTideFlag } from './time_events.js';
 import { setInvisibleMirageTowerMetatiles, setMirageTowerVisibility } from './mirage.js';
 import { setIcefallCaveCrackedIceMetatiles } from './icefall_ice.js';
+import { laySnowpointIce } from './snowpoint_ice.js';
 import * as RotatingGates from './rotating_gates.js';
 import { startScreenShake } from './ow_render.js';
 import { startCrystalSlots } from './ow_crystalslots.js';
@@ -445,7 +448,7 @@ function expireDailyFlags(travel) {
 let _setupMode = null;
 // a special that holds its script (its `waitstate`) for `ms`, then runs `then`.
 // Resumes only the script that asked: a setup script that hit it was stopped.
-function specialWait(ms, then) {
+export function specialWait(ms, then) {
 	const cur = cutscene.cur;
 	setTimeout(() => {
 		try { then?.(); } catch (e) { console.warn('[special] wait step failed', e); }
@@ -529,7 +532,7 @@ export async function runMapSetupScripts(isBoot, opts) {
 	syncRocketTakeover();             // the Radio Tower takeover's flags + 5F scene, before this map's coord events read them
 	world.restoreLockedCells();      // a reloaded map starts from its layout's doors, as the GBA's does
 	const evs = world.current?.map?.object_events || [];
-	const vis = () => evs.map(ev => Story.objectHiddenByFlag(ev) ? 1 : 0).join('');
+	const vis = () => evs.map(ev => (Story.objectHiddenByFlag(ev) ? 1 : 0) + (/^Sinnoh/.test(world.current.name) && /GFX_VAR_/.test(ev.graphics_id || '') ? objectGfx(ev) : '')).join('');   // (who a VAR person is, too: ON_TRANSITION dresses them)
 	const before = vis();
 	// after the snapshot: the objects it hides (Sky Pillar's sleeping RAYQUAZA) were
 	// loaded with the map, so the reload below must see the change
@@ -637,7 +640,8 @@ export const ZERO_IS_START_VARS = new Set(['VAR_MAP_SCENE_POKEMON_LEAGUE']);
 // hall's scene end in `special EnterHallOfFame` / `GameClear`, which closes the
 // League run (ow_progression enterHallOfFame).
 export const ZERO_IS_START_LABELS = new Set(['PokemonLeague_ChampionsRoom_EventScript_EnterRoom',
-	'PokemonLeague_HallOfFame_EventScript_EnterRoom', 'EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame']);
+	'PokemonLeague_HallOfFame_EventScript_EnterRoom', 'EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame',
+	'PokemonLeague_ChampionRoom_EventScript_EnterRoom', 'PokemonLeague_HallOfFameRoom_EventScript_EnterHallOfFame']);   // (SINNOH's two)
 export function checkOnFrame() {
 	if (cutscene.blocking) return;
 	if (runCrystalEntryScene()) return;
@@ -684,6 +688,8 @@ export const PLOT_BLOCKED = new Set([
 	// Sootopolis gym's ice puzzle: gated on the STEP COUNT, so at 0 it drops you
 	// through the floor the moment you walk in
 	'SootopolisCity_Gym_1F_EventScript_FallThroughIce',
+	// (Snowpoint's twin: the fall is the step's own, snowpoint_ice.js)
+	'SnowpointCity_Gym_1F_EventScript_FallThroughIce',
 ]);
 // The BATTLE FRONTIER / battle tents are reimplemented natively (frontier.js +
 // factoryspec.js), but the decomp ships them as onFrame state machines gated on
@@ -984,6 +990,7 @@ Story.setBadgeFlagResolver(n => {
 // FLAG_SYS_GAME_CLEAR: the champion crown of the FireRed / Emerald region you're in
 Story.setGameClearResolver(() => {
 	const slice = BADGE_FLAG_SLICE[mapRegionOf(world.current?.name)];
+	if (slice === 'SINNOH') return Badges.isChampion(slice);   // (imported last: a flag stored by another League is not its own)
 	return slice && Badges.isChampion(slice) ? true : null; // else the stored value stands
 });
 // ENGINE_<NAME>BADGE (Crystal): the Johto badge of that name, or the Kanto one as
@@ -1276,6 +1283,11 @@ function elevatorMenuPos() {
 const leadNonEgg = () => (S.party || []).find(m => !(m.isEgg || m.egg)) || null;
 // set by `special EnableNationalPokedex` (after the HALL OF FAME)
 const NATIONAL_DEX_FLAG = 'national_dex_enabled';
+// SINNOH's is its own: Oak upgrades it in Rowan's lab once all 210 are seen, and sends the three birds roaming in the
+// same scene. A crown, or another region's National Dex, would have skipped him (and them).
+const SINNOH_NATIONAL_DEX = 'sinnoh_national_dex';
+const onSinnoh = () => mapRegionOf(world.current?.name) === 'SINNOH';
+Story.setNationalDexResolver(() => (onSinnoh() ? !!Story.getFlag(SINNOH_NATIONAL_DEX) : null));
 export function nationalDexEnabled() {
 	if (Story.getFlag(NATIONAL_DEX_FLAG)) return true;
 	let saved = null;
@@ -1456,6 +1468,8 @@ export function runSpecial(name, store, op) {
 		}
 		// SHOAL CAVE: the tide, latched as you come in from outdoors (time_events.js)
 		case 'UpdateShoalTideFlag': if (updateShoalTideFlag(world.lastWarpSource?.mapType)) S.shoalTideLatched = true; return;
+		// SINNOH's Snowpoint Gym (it keeps the name Sootopolis gave it): the ice whole, the stairs shut
+		case 'SetSootopolisGymCrackedIceMetatiles': laySnowpointIce(world); return;
 		// FireRed's Icefall Cave 1F ON_LOAD: re-crack the ice you stepped on (icefall_ice.js)
 		case 'SetIcefallCaveCrackedIceMetatiles': setIcefallCaveCrackedIceMetatiles(world, Story.getFlag); return;
 		// --- the Mossdeep Space Center multi battle (Emerald main story) ---
@@ -1605,8 +1619,8 @@ export function runSpecial(name, store, op) {
 		// answer that row, and the tutorial's own PokeNav screen is a no-op.
 		case 'ScriptMenu_CreateStartMenuForPokenavTutorial': return set(3);
 		case 'OpenPokenavForTutorial': return;
-		case 'EnableNationalPokedex': Story.setFlag(NATIONAL_DEX_FLAG); return;
-		case 'IsNationalPokedexEnabled': return set(nationalDexEnabled() ? 1 : 0);
+		case 'EnableNationalPokedex': Story.setFlag(NATIONAL_DEX_FLAG); if (onSinnoh()) Story.setFlag(SINNOH_NATIONAL_DEX); return;
+		case 'IsNationalPokedexEnabled': return set((onSinnoh() ? Story.getFlag(SINNOH_NATIONAL_DEX) : nationalDexEnabled()) ? 1 : 0);
 		// prof_pc.c / birch_pc.c: seen -> VAR_0x8005, caught -> VAR_0x8006 (the
 		// regional dex when VAR_0x8004 is 0, else the national one), and the RESULT
 		// is IsNationalPokedexEnabled. Only the result was written, so every Oak's
@@ -1619,6 +1633,13 @@ export function runSpecial(name, store, op) {
 			Story.setVar('VAR_0x8005', c.seen); Story.setVar('VAR_0x8006', c.caught);
 			return set(1);
 		}
+		// SINNOH's ProfBirch count (VAR_0x8004 0: its own 210); the result is whether its dex is the National one
+		case 'ScriptGetPokedexInfo': {
+			const c = Story.getVar('VAR_0x8004') === 0 && onSinnoh() ? sinnohDexCounts(battle.data?.species) : Dex.counts();
+			Story.setVar('VAR_0x8005', c.seen); Story.setVar('VAR_0x8006', c.caught);
+			return set((onSinnoh() ? Story.getFlag(SINNOH_NATIONAL_DEX) : nationalDexEnabled()) ? 1 : 0);
+		}
+		case 'HasAllHoennMons': return set(onSinnoh() && sinnohDexCounts(battle.data?.species).complete ? 1 : 0);
 		case 'GetKantoPokedexCount': return set(Dex.counts().caught);
 		case 'GetLeadMonFriendship': case 'GetLeadMonFriendshipScore':
 			return set(living()[0] ? (living()[0].friend ?? 70) : 0);
@@ -1630,6 +1651,23 @@ export function runSpecial(name, store, op) {
 		case 'GetFirstPokemonHappiness': return set((S.party || [])[0] ? ((S.party[0].friend) ?? 70) : 0);
 		case 'CheckFirstMonIsEgg': return set(0);
 		case 'GetFirstFreePartySlot': return set(Math.min((S.party || []).length, 6));
+		case 'CountPartyAliveNonEggMons': return set((S.party || []).filter(m => m && m.curHP > 0 && !m.egg).length);
+		case 'CountPartyAliveNonEggMons_IgnoreVar0x8004Slot': {   // (PARTY_SIZE: nobody is left out)
+			const not = Story.getVar('VAR_0x8004');
+			return set((S.party || []).filter((m, i) => m && i !== not && m.curHP > 0 && !m.egg).length);
+		}
+		// what the gatekeepers of the cycling roads and the "watch the grass" lines ask (the DIR_ numbers; 1 ACRO, 2 MACH)
+		case 'GetPlayerFacingDirection': return set({ down: 1, up: 2, left: 3, right: 4 }[player.facing] || 1);
+		case 'GetPlayerAvatarBike': return set(player.biking ? 2 : 0);
+		case 'BufferTMHMMoveName': {
+			const move = tmMoveId(Story.itemId(Story.getVar('VAR_0x8004')));
+			Story.setStrVarText(2, (battle.data?.moves?.[move]?.name || '').toUpperCase());
+			return;
+		}
+		case 'GetSlotMachineId': return set(Story.getVar('VAR_0x8004') | 0);
+		// broadcasts, link records and the diploma's picture: nothing to do here, and nothing to wait for
+		case 'Script_TryGainNewFanFromCounter': case 'TryPutLotteryWinnerReportOnAir': case 'SetUnlockedPokedexFlags':
+		case 'SetChampionSaveWarp': case 'UpdateTrainerFanClubGameClear': case 'Special_ShowDiploma': return;
 		case 'CountPartyAliveNonEggMonsExcept': case 'CalculatePlayerPartyCountMinusEgg':
 			return set(living().length);
 		// FireRed's move tutors (move_tutor.js): party pick -> forget a move -> VAR_RESULT

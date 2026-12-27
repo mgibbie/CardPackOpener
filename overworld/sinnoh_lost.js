@@ -12,3 +12,19 @@ export async function loadSinnohLost(getJSON) {
 // a map's labels with their dropped commands back, and the text those labels speak
 export const sinnohPatches = stem => DATA.patches[stem] || {};
 export const sinnohStrings = stem => DATA.strings[stem] || {};
+
+// Two rooms' scripts go on into a script of a HOENN map: the scarf judge in Pastoria is Slateport's Fan Club chairman, and
+// the director at the Grand Lake gives his diploma as Lilycove's does. Their labels and words are read from that map's own
+// files when the room loads. The flags are renamed: a scarf taken in Slateport is not a scarf taken here.
+export const BORROWED = {
+	SinnohPastoriaCity_House2: { from: 'SlateportCity_PokemonFanClub', own: [[/\bFLAG_RECEIVED_(\w+)_SCARF\b/g, 'FLAG_SINNOH_RECEIVED_$1_SCARF'], [/\bVAR_SLATEPORT_FAN_CLUB_STATE\b/g, 'VAR_SINNOH_SLATEPORT_FAN_CLUB_STATE']] },
+	SinnohHotelGrandLake: { from: 'LilycoveCity_CoveLilyMotel_2F', own: [] },
+};
+// (`menus`: choice.js's restored questions for that map, which are part of its scripts)
+export async function sinnohBorrowed(stem, getJSON, menus = () => ({})) {
+	const b = BORROWED[stem];
+	if (!b) return { scr: {}, str: {} };
+	const [scr, str] = await Promise.all(['scripts', 'strings'].map(kind => getJSON(`data/${kind}/${b.from}.json`).catch(() => ({}))));
+	const { __map__, ...labels } = JSON.parse(b.own.reduce((s, [was, now]) => s.replace(was, now), JSON.stringify({ ...scr, ...menus(b.from) })));
+	return { scr: labels, str };
+}

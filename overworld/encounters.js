@@ -15,6 +15,7 @@ import { FREM_NIGHT } from './encounters_frem_night.js';
 import { POSTGAME } from './encounters_postgame.js';
 import { SINNOH_POSTGAME } from './encounters_sinnoh_postgame.js';
 import { isChampion } from './badges.js';
+import { outbreakPick } from './sinnoh_outbreak.js';
 import { CRYSTAL_RATE_MAPS } from './encounter_games.js';
 import { slotsFor } from './species_swaps.js';   // the owner's species swaps, laid over each table
 
@@ -101,7 +102,7 @@ export class Encounters {
 		const pg = POSTGAME[mapId]?.[kind];
 		if (!grp && !pg) return null;
 		if (Math.random() >= encounterChance(mapId, grp?.rate ?? POSTGAME_RATE, !grp)) return null;
-		const pick = this.pick(mapId, kind);
+		const pick = outbreakPick(mapId, kind) || this.pick(mapId, kind);
 		// REPEL turns away anything weaker than your lead. Rolling first and then
 		// discarding is deliberate: it keeps the encounter RATE honest, so a repel
 		// thins out the low-level noise rather than making a route feel empty.

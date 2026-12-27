@@ -4,7 +4,7 @@ import { applyFallthrough } from './fallthrough.js';
 import { applySubvarFix } from './subvar_fix.js';
 import { scriptVarPatches } from './crystal_scriptvar.js';
 import { mapLayoutPatches } from './maplayout.js';
-import { sinnohPatches, sinnohStrings } from './sinnoh_lost.js';
+import { sinnohBorrowed, sinnohPatches, sinnohStrings } from './sinnoh_lost.js';
 import { phoneScriptOverrides } from './phone.js';
 import { getImage, getJSON } from './engine.js';
 import * as Story from './events.js';
@@ -19,7 +19,7 @@ import { hillPrepFloor } from './ow_minigames.js';
 import { syncMapBgm } from './ow_music.js';
 import { checkSafariGate, noteOutdoor, reconcileMirageFossils } from './ow_places.js';
 import { playerRegion } from './ow_progression.js';
-import { showAreaBanner } from './ow_render.js';
+import { setFlashLevel, showAreaBanner } from './ow_render.js';
 import { S } from './ow_state.js';
 import { checkIntroTrigger, checkOnFrame, checkRivalTrigger, checkVillainTrigger, runMapSetupScripts } from './ow_story.js';
 import { bugContestLeftPark, trickHouseOpenDoors } from './ow_venues.js';
@@ -53,7 +53,8 @@ export async function loadMapScripts(stem) {
 		// (their intros showed "...").
 		const first = stem.replace(/_(B\d+F|\d+F)$/, '_1F');
 		if (first !== stem) str = { ...(await getJSON(`data/strings/${first}.json`).catch(() => ({}))), ...str };
-		scriptCache.set(stem, { scr, str });
+		const lent = await sinnohBorrowed(stem, getJSON, choicePatches);   // (Hoenn's own words, where a SINNOH script goes on into a Hoenn map's)
+		scriptCache.set(stem, { scr: { ...lent.scr, ...scr }, str: { ...lent.str, ...str } });
 	}
 	const c = scriptCache.get(stem);
 	// Both decomps keep script bodies OUTSIDE the map file — in data/scripts/*.inc,
@@ -106,6 +107,7 @@ export function applyMapFixups(label, { boot = false } = {}) {
 }
 export async function refreshMapContent(label) {
 	await syncRegionToMap(world.current.name);   // before anything below reads the region
+	setFlashLevel(0);   // a dark gym's own dark stays in the gym (its ON_TRANSITION sets it again)
 	S.strengthActive = false; S.strengthHinted = false; // STRENGTH must be re-used per map
 	applyMapFixups(label);
 	bugContestLeftPark(world.current.map.id);   // Fly / Dig / Rope out of the park ends it

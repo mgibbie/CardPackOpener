@@ -98,6 +98,9 @@ const shared = readJ(path.join(D, 'shared_scripts.json'), { scripts: {}, strings
 const mc = readJ(path.resolve('overworld/multichoice_data.json'), { patches: {}, shared: {} });
 const sv = readJ(path.resolve('overworld/crystal_scriptvar_data.json'), {});
 const sn = readJ(path.resolve('overworld/sinnoh_lost_data.json'), {}).patches || {};   // SINNOH's dropped commands (sinnoh_lost.js): its labels replace the raw ones
+const { sinnohBorrowed } = await import('file:///' + path.resolve('overworld/sinnoh_lost.js').replace(/\\/g, '/'));   // + the Hoenn scripts a SINNOH one goes on into
+const lent = {};
+for (const f of fs.readdirSync(path.join(D, 'scripts'))) if (/^Sinnoh/.test(f)) { const s = f.replace(/\.json$/, ''); lent[s] = (await sinnohBorrowed(s, async p => readJ(path.resolve('overworld', p), {}), from => mc.patches?.[from] || {})).scr; }
 const overlay = WRITE ? { scripts: {}, strings: {} } : readJ(OVERLAY, { scripts: {}, strings: {} });
 const ev = fs.readFileSync(path.resolve('overworld/events.js'), 'utf8');
 const commonStubs = new Set([...ev.matchAll(/^\t([A-Za-z0-9_]+):\s*\[/gm)].map(m => m[1]));
@@ -122,7 +125,7 @@ function audit() {
 	const missing = new Map();   // label -> { game, maps:Set }
 	for (const f of fs.readdirSync(path.join(D, 'scripts')).filter(f => f.endsWith('.json'))) {
 		const stem = f.replace(/\.json$/, '');
-		const own = { ...readJ(path.join(D, 'scripts', f), {}), ...(sn[stem] || {}) };
+		const own = { ...(lent[stem] || {}), ...readJ(path.join(D, 'scripts', f), {}), ...(sn[stem] || {}) };
 		const mapJ = readJ(path.join(D, 'maps', stem + '_map.json'), null);
 		const game = gameOf(stem, mapJ);
 		const local = new Set([...Object.keys(own), ...Object.keys(mc.patches?.[stem] || {}), ...Object.keys(svOf(stem))]);
