@@ -257,16 +257,19 @@ export async function startSolo(G) {
 		S = run; V = E.view(S); paid = false; overShown = false; ui.focus = 0;
 		screen = 'game'; build(); render();
 		SV.saveRun(E.serialize(S));
+		if (over(S)) { endRun(); settle(); return; }
 		startBroadcast();
 	}
 	async function newRun(seed) {
-		if (S && !paid && S.phase !== 'won' && S.phase !== 'lost') endRun();   // giving a run up pays what it had cleared
+		if (S && !paid) endRun();   // giving a run up pays what it had cleared
 		// (a seed that was asked for is practice; else the server's seed, which is the one that pays; else a guest's own)
 		const s = E.cleanSeed(seed) || E.cleanSeed(params.get('seed')) || await paidSeed() || Math.random().toString(36).slice(2, 10);
 		pay = null;
 		beginRun(E.create(s));
 	}
-	function savedRun() { const o = SV.loadRun(); const R = o ? E.restore(o) : null; return R && R.phase !== 'won' && R.phase !== 'lost' ? R : null; }
+	const over = (R) => R.phase === 'won' || R.phase === 'lost';
+	/** The run to go on with. A run saved in play that the rules now call over is one too: opening it ends it, and pays it. */
+	function savedRun() { const o = SV.loadRun(); const R = o ? E.restore(o) : null; return R && (!over(R) || o.phase !== R.phase) ? R : null; }
 	function toMenu() { closeAll(); if (publisher) { publisher.stop(); publisher = null; } if (G.skip) G.skip(); screen = 'menu'; S = null; V = null; build(); }
 
 	// ---------------------------------------------------------------- menus
