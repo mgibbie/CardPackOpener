@@ -20,16 +20,21 @@
 // is not the end while a tool on the belt could still dig. The shop has one offer more, and sells Assay Papers too.
 // Rules 6 (stage 6): CHARMS THAT DO SOMETHING. Six that were only a bonus have a mechanic of their own (CHARMS6), and there
 // are 13 new ones: six that read the wall, seven about the run of ore. S.kit is what they remember.
+// Rules 7 (stage 7): FORTY CHARMS, in three rarities. 16 more (CHARMS7): on ore, gas and lamps, digs and tools, the shop. One of
+// them, the Apprentice, does what the charm above it does (num counts how often a charm works).
 // A change to any number or rule here needs the next rules number: gate it on S.rev, and leave what older numbers do.
 //
 // The record's letters are rules 1's ('d'+tile, 'k'+tile, 'b'+offer, 'x', 's'+charm, 'n') and 'u': go up;
 // from rules 5 't'+tool(+tile): use a tool (dynamite stays 'k'+tile), 'o'+place: sell a tool;
-// from rules 6 'w'+tile: ask the Dowsing Rod, 'y'+tile: the Surveyor opens a tile.
+// from rules 6 'w'+tile: ask the Dowsing Rod, 'y'+tile: the Surveyor opens a tile;
+// from rules 7 'z': the Night Shift sells a dig, 'm': the Apprentice moves up one place.
 import { LEVELS, W, H, TILES, LAMPS, MAX_LAMPS, MAX_CHARMS, OFFERS, REROLL, ENTRANCE, ORES, CHARMS, GOODS, STARS, NEAR, hash, cleanSeed, fmt } from './rules1.js';
 
 export const FIRST_REV = 3;
 export const DIGS = Object.freeze([11, 11, 9, 9, 12, 12, 9, 9]);
-export const TARGETS = Object.freeze([130, 190, 200, 250, 660, 850, 860, 1080]);
+const TARGETS_36 = Object.freeze([130, 190, 200, 250, 660, 850, 860, 1080]);
+/** The targets of rules 7 (those of rules 3 to 6 were a little higher from level 2 to 7). */
+export const TARGETS = Object.freeze([130, 160, 170, 190, 640, 840, 850, 1080]);
 const GAS = Object.freeze([9, 11, 11, 12, 14, 15, 14, 15]);
 const ORE_MIX = Object.freeze(['cccccccccccss', 'cccccccccssg', 'cccccccsssgg', 'ccccccssssgg', 'cccccssssggggm', 'ccccsssssggggm', 'cccssssgggggmm', 'ccsssssgggggmm']);
 export const oreCount = (level) => ORE_MIX[level - 1].length;
@@ -76,8 +81,9 @@ export const FLOOD_EVERY = 4, CREEP_EVERY = 4, SLEEP = 5, BLAST_NOISE = 3, SEEN 
 // from: the first level it can be on (the ones from 8 are the last level's). mul: what the boss level's target
 // (BOSS_TARGETS) is multiplied by.
 // (Levels 4 and 8 were where most careful runs ended: rules 6 ask a little less there.)
-export const BOSS_TARGETS = Object.freeze({ 2: 200, 4: 215, 6: 1050, 8: 1000 });
-const TARGETS_TO5 = Object.freeze({ ...BOSS_TARGETS, 4: 250, 8: 1080 });
+export const BOSS_TARGETS = Object.freeze({ 2: 150, 4: 170, 6: 980, 8: 1020 });
+const TARGETS_6 = Object.freeze({ 2: 200, 4: 215, 6: 1050, 8: 1000 });
+const TARGETS_TO5 = Object.freeze({ ...TARGETS_6, 4: 250, 8: 1080 });
 export const BOSSES = Object.freeze({
 	seam: { name: 'The Narrow Seam', from: 2, mul: 1.1, text: 'You can only dig tiles that touch an open one' },
 	store: { name: 'The Company Store', from: 2, mul: 1, text: 'Every dig costs 1 coin. With no coins, a dig costs 2 digs' },
@@ -145,8 +151,61 @@ const CHARMS6 = Object.freeze(Object.fromEntries([
 	['echopick', 'Echoing Pick', 8, 'Every fourth ore in a run scores twice'],
 	['patience', 'Patience', 5, 'Each empty dig makes your next ore count 1 more in your run'],
 ].map(([id, name, price, text]) => [id, Object.freeze({ id, name, price, text })])));
+// ---------- the charms of rules 7 ----------
+export const FORTY_REV = 7;
+export const COLLECT = 5, BONES = 2, CANDLE = 1, LAST = 2, NIGHT = 3, NIGHT_COST = 2, SHAFT = 3, SHAFT_DIGS = 1, MIRROR = 5, BOOT = 3, FOREMAN = 2, FOREMAN_HAUL = 3;
+/** Some charms of rules 6 won too many runs alone (Geologist, Lucky Strike, Patience, Strongbox, Prospector, Ladder), and the
+ *  Echoing Pick too few: their numbers by the rules. */
+export const luckOf = (rev) => (rev >= FORTY_REV ? 2 : 3), geoOf = (rev) => (rev >= FORTY_REV ? 10 : GEO_CHIPS), patienceOf = (rev) => (rev >= FORTY_REV ? 1 : Infinity), pickOf = (rev) => (rev >= FORTY_REV ? 3 : PICK);
+const TOLD7 = {
+	geologist: 'An ore scores +' + geoOf(FORTY_REV) + ' Chips for each gas touching it, found or not',
+	lucky: 'The first ore of a level scores x' + luckOf(FORTY_REV) + ' Mult',
+	strongbox: 'Half your run of ore waits in it when you go up. The first ore of the next wall scores with it, once',
+	patience: 'After an empty dig, your next ore counts ' + patienceOf(FORTY_REV) + ' more in your run',
+	ladder: 'Each step up from the ore before (Copper, Silver, Gold, Gem) adds ' + RUNG + ' Mult. Any other ore starts again',
+	prospector: 'From the third ore in a run on, each adds 2 Mult, not 1',
+	echopick: 'Every third ore in a run scores twice',
+};
+/** What a rarity is: its name, and how often a charm in the shop is one (in 100). */
+export const RARITIES = Object.freeze({ common: { name: 'Common', odds: 50 }, uncommon: { name: 'Uncommon', odds: 38 }, rare: { name: 'Rare', odds: 12 } });
+export const rarityOf = (price) => (price >= 8 ? 'rare' : price >= 6 ? 'uncommon' : 'common');
+const CHARMS7 = Object.freeze(Object.fromEntries([
+	...Object.values(CHARMS6).map((c) => [c.id, c.name, ['strongbox', 'prospector', 'ladder'].includes(c.id) ? 8 : c.price, TOLD7[c.id] || c.text]),
+	['twin', 'Twin Lodes', 6, 'An ore of the same kind as the ore dug before it scores the Chips of both'],
+	['magpie', 'Magpie', 5, 'Gold and Gems also score all the Silver found on this wall'],
+	['collector', 'Collector', 5, 'Find every kind of ore a wall holds: ' + COLLECT + ' coins and a Flare'],
+	['fossil', 'Fossil Hunter', 6, 'Each wall hides a fossil. Open a tile touching it to find it: for ' + BONES + ', the next shop gives you a Rare charm'],
+	['bottle', 'Bottled Gas', 5, 'The first gas you dig into on each wall becomes a Dynamite, if the belt has room. It still costs the lamp'],
+	['candle', 'Candle', 6, 'Gas takes one more dig instead of a lamp, while you have one'],
+	['lastlamp', 'Last Lamp', 5, 'On your last lamp, every ore counts ' + LAST + ' more in your run'],
+	['firedamp', 'Firedamp', 6, 'Gas caught in a dynamite blast explodes too, and opens every tile touching it'],
+	['pony', 'Pit Pony', 6, 'Once a wall, a dig that would hit gas stops: the gas is shown and no lamp goes out. Your run of ore ends'],
+	['night', 'Night Shift', 4, 'Out of digs, you can buy more: ' + NIGHT_COST + ' coins each, up to ' + NIGHT + ' a wall'],
+	['shaft', 'Straight Shaft', 6, 'The third ore you find in a row or a column, and every one after it, gives back the dig'],
+	['mirror', 'Mirror', 8, 'Every fifth dig also digs the tile on the opposite side of the wall. Gas there does nothing'],
+	['tinker', 'Tinker', 8, 'The first tool you use on each wall is not used up'],
+	['boot', 'Old Boot', 4, 'Does nothing. It sells for ' + BOOT + ' coins more after every wall'],
+	['foreman', 'Foreman', 6, 'The haul pays x' + FOREMAN_HAUL + ', but gas costs ' + FOREMAN + ' lamps while you dig on'],
+	['apprentice', 'Apprentice', 9, 'Does what the charm above it does'],
+].map(([id, name, price, text]) => [id, Object.freeze({ id, name, price, text, rarity: rarityOf(price) })])));
+/** What the Apprentice can do a second time (the other charms have nothing to do twice). */
+export const COPIES = Object.freeze(['canary', 'geologist', 'pack', 'prospector', 'copper', 'lucky', 'lastdig', 'oldmap', 'echo', 'wind', 'strongbox', 'vein', 'ladder', 'faith', 'echopick', 'patience', 'twin', 'magpie', 'collector', 'bottle', 'lastlamp', 'pony', 'night', 'tinker']);
+/** The charm the Apprentice of a run (or a view) does again, '' for none. */
+export const copied = (S) => { const i = S.charms.indexOf('apprentice'), id = i > 0 ? S.charms[i - 1] : ''; return COPIES.includes(id) ? id : ''; };
+/** How often a charm works: 0 not held, 1, or 2 with the Apprentice under it. */
+export const num = (S, id) => (S.charms.includes(id) ? (copied(S) === id ? 2 : 1) : 0);
+/** The Mult that n ores before this one in the run add (S: a run or a view). The Prospector doubles it; under rules 7 only from the third ore on. */
+export const runMult = (S, n) => n + num(S, 'prospector') * (S.rev >= FORTY_REV ? Math.max(0, n - 1) : n);
+/** Is an ore at this tile the third (SHAFT) or a later one of its row or column? has(tile): is there an open ore? */
+export function makesLine(at, has) {
+	let row = 1, col = 1;
+	for (let i = 0; i < TILES; i++) if (i !== at && has(i)) { if (((i / W) | 0) === ((at / W) | 0)) row++; if (i % W === at % W) col++; }
+	return row >= SHAFT || col >= SHAFT;
+}
+/** The tile on the opposite side of the wall. */
+export const opposite = (i) => i + W - 1 - 2 * (i % W);
 /** The charms and the goods as the rules of this number have them. */
-export const charmsOf = (rev) => (rev >= CHARM_REV ? CHARMS6 : rev >= BELT_REV ? CHARMS5 : CHARMS);
+export const charmsOf = (rev) => (rev >= FORTY_REV ? CHARMS7 : rev >= CHARM_REV ? CHARMS6 : rev >= BELT_REV ? CHARMS5 : CHARMS);
 const GOODS5 = Object.freeze({ ...TOOLS, oil: GOODS.oil, bigpack: GOODS.bigpack, ...PAPERS });
 export const goodsOf = (rev) => (rev >= BELT_REV ? GOODS5 : GOODS);
 /** The tiles a drill goes through from this one down (a pillar stops it). isPillar(tile) */
@@ -213,7 +272,7 @@ const numbers = (S, i) => {
 // ---------- a run ----------
 const has = (S, id) => S.charms.includes(id);
 export const digsFor = (S) => DIGS[S.level - 1] + S.pack + (has(S, 'pack') ? (S.kit ? S.kit.spare : 3) : 0);
-export const targetOf = (level, boss, rev = CHARM_REV) => (boss ? Math.round((rev >= CHARM_REV ? BOSS_TARGETS : TARGETS_TO5)[level] * BOSSES[boss].mul / 20) * 20 : TARGETS[level - 1]);
+export const targetOf = (level, boss, rev = FORTY_REV) => (boss ? Math.round((rev >= FORTY_REV ? BOSS_TARGETS : rev >= CHARM_REV ? TARGETS_6 : TARGETS_TO5)[level] * BOSSES[boss].mul / 20) * 20 : (rev >= FORTY_REV ? TARGETS : TARGETS_36)[level - 1]);
 export const target = (S) => targetOf(S.level, S.boss, S.rev);
 export const rerollCost = (S) => REROLL + S.rerolls;
 export const starsFor = (S) => { const cleared = S.phase === 'won' ? LEVELS : S.level - 1; return cleared * STARS.PER_LEVEL + (S.phase === 'won' ? STARS.WIN : 0); };
@@ -229,8 +288,9 @@ export function copperBeside(S, at) {
 function tileChips(S, c, i) {
 	let n = oreChips(S, c);
 	if (S.kit) {
-		if (has(S, 'geologist')) n += GEO_CHIPS * NEAR[i].filter((j) => S.wall[j] === '*').length;
-		if (c === 'c' && has(S, 'copper')) n += oreChips(S, c) * copperBeside(S, i).length;
+		n += num(S, 'geologist') * geoOf(S.rev) * NEAR[i].filter((j) => S.wall[j] === '*').length;
+		if (c === 'c') n += num(S, 'copper') * oreChips(S, c) * copperBeside(S, i).length;
+		if (RANK[c] > 1) n += num(S, 'magpie') * oreChips(S, 's') * [...S.wall].filter((w, j) => w === 's' && S.open[j] === '1').length;
 	}
 	return n;
 }
@@ -266,21 +326,38 @@ function startLevel(S) {
 /** What the charms remember. run: the ores in the run; stored: Patience; wind: where Second Wind starts; last: the last ore dug;
  *  rung, climb: the Ladder; top: the best Mult of the wall; aside: what Gem Cutter raises with it, [tile, chips]; box: the run in the Strongbox; rod: what
  *  the Dowsing Rod said; survey: may the Surveyor still open a tile? spare: the Mule's digs; took, bosses: the Piggy Bank;
- *  rs: Echo's rolls. The last four but one outlive a wall. */
-const newKit = () => ({ run: 0, stored: 0, wind: 0, last: -1, rung: -1, climb: 0, top: 1, aside: [], box: 0, rod: null, survey: false, spare: 0, took: 0, bosses: 0, rs: 0 });
+ *  rs: Echo's rolls. The last four but one outlive a wall.
+ *  From rules 7 also: chips: what the last ore was worth, for Twin Lodes; set: did the Collector pay? fossil: the tile it is under (not
+ *  told), bone: where it was found; pony, night, tinker: how often they were used on this wall; bones, boot: fossils found, walls the Old Boot was
+ *  worn on (these two outlive a wall). */
+const newKit = (rev) => ({ run: 0, stored: 0, wind: 0, last: -1, rung: -1, climb: 0, top: 1, aside: [], box: 0, rod: null, survey: false, spare: 0, took: 0, bosses: 0, rs: 0, ...(rev >= FORTY_REV ? { chips: 0, set: false, fossil: -1, bone: -1, pony: 0, night: 0, tinker: 0, bones: 0, boot: 0 } : {}) });
 function startKit(S, run) {
 	const k = S.kit;
-	S.kit = { ...newKit(), box: has(S, 'strongbox') ? run : 0, took: k.took, bosses: k.bosses, spare: k.spare, survey: has(S, 'surveyor'), rs: hash('kit:' + S.seed + ':' + S.level) };
-	if (has(S, 'oldmap')) { const y = Math.floor(kitRoll(S) * H), x = Math.floor(kitRoll(S) * W); S.rows = put(S.rows, y, '1'); S.cols = put(S.cols, x, '1'); }
+	S.kit = { ...newKit(S.rev), box: num(S, 'strongbox') * (S.rev >= FORTY_REV ? run >> 1 : run), took: k.took, bosses: k.bosses, spare: k.spare, survey: has(S, 'surveyor'), rs: hash('kit:' + S.seed + ':' + S.level) };
+	if (S.rev >= FORTY_REV) { S.kit.bones = k.bones; S.kit.boot = k.boot; }
+	for (let n = num(S, 'oldmap'); n > 0; n--) for (const k of ['rows', 'cols']) { const free = [...S[k]].map((c, i) => i).filter((i) => S[k][i] === '0'); S[k] = put(S[k], free[Math.floor(kitRoll(S) * free.length)], '1'); }
 	if (has(S, 'piggy') && S.coins > 0) { S.coins--; S.kit.took++; }
+	if (has(S, 'fossil') && S.level < LEVELS) { const under = [...S.wall].map((c, i) => i).filter((i) => S.wall[i] === '.' && S.open[i] === '0'); S.kit.fossil = under[Math.floor(kitRoll(S) * under.length)]; }
 }
 const kitRoll = (S) => { const [a, v] = next(S.kit.rs); S.kit.rs = a; return v; };
 /** The shop from rules 5 on: nothing twice, and a tool where the thing rolled is there already. */
 function beltOffers(S) {
-	const out = [], taken = new Set(S.charms), beaten = !!S.boss && !S.rerolls;
-	for (let i = 0; i < BELT_OFFERS; i++) {
-		const free = Object.values(charmsOf(S.rev)).filter((c) => !taken.has(c.id)), sure = beaten && !i, v = roll(S), r = sure ? 0 : v;
+	const out = [], taken = new Set(S.charms), beaten = !!S.boss && !S.rerolls, forty = S.rev >= FORTY_REV;
+	const free0 = (ok) => Object.values(charmsOf(S.rev)).filter((c) => !taken.has(c.id) && ok(c));
+	if (forty) {   // (what fossils bought: it stays there when the rest is rolled again)
+		let gift = S.offers.find((o) => o && o.gift);
+		if (!gift && !S.rerolls && S.kit.bones >= BONES) { const rare = free0((c) => c.rarity === 'rare'); if (rare.length) { gift = { t: 'charm', id: rare[Math.floor(roll(S) * rare.length)].id, price: 0, gift: true }; S.kit.bones -= BONES; } }
+		if (gift) { out.push(gift); taken.add(gift.id); }
+	}
+	for (let i = 0, at = out.length; at + i < BELT_OFFERS; i++) {
+		const free = free0(() => true), sure = beaten && !i, v = roll(S), r = sure ? 0 : v;
 		const list = (l) => l.filter((x) => !taken.has(x.id)), one = (l) => l[Math.floor(roll(S) * l.length)];
+		if (forty && r < 0.42 && free.length) {
+			const kinds = Object.keys(RARITIES).filter((k) => free.some((c) => c.rarity === k) && !(sure && k === 'common'));
+			let w = roll(S) * kinds.reduce((n, k) => n + RARITIES[k].odds, 0), k = 0;
+			while (w >= RARITIES[kinds[k]].odds) w -= RARITIES[kinds[k++]].odds;
+			const c = one(free.filter((x) => x.rarity === kinds[k])); taken.add(c.id); out.push({ t: 'charm', id: c.id, price: c.price }); continue;
+		}
 		if (r < 0.42 && free.length) { const c = one(sure ? free.filter((x) => x.price >= BOSS_CHARM) : free); taken.add(c.id); out.push({ t: 'charm', id: c.id, price: c.price }); continue; }
 		let pool = r < 0.72 ? [] : r < 0.84 ? Object.values(PAPERS) : r < 0.93 ? [GOODS.oil] : [GOODS.bigpack];
 		pool = list(pool); if (!pool.length) pool = list(Object.values(TOOLS));
@@ -306,7 +383,7 @@ export function create(seed, rev = FIRST_REV) {
 	const S = { v: 1, rev, seed: s, level: 1, phase: 'play', wall: '', open: '', hard: '', lit: '', layout: '', flip: false, charms: [], lamps: LAMPS, dynamite: 1, pack: 0,
 		coins: 4, score: 0, total: 0, best: 0, digs: 0, streak: 0, ores: 0, gasHits: 0, dug: 0, haul: 0, reached: false, n: 0, offers: [], rerolls: 0, rs: hash('deepvein:' + s), acts: '', last: null };
 	if (rev >= BELT_REV) { delete S.dynamite; Object.assign(S, { belt: ['dynamite'], timber: 0, assay: { c: 0, s: 0, g: 0, m: 0 } }); }   // (peek, bags: tiles; rows, cols: sifted. startLevel sets them)
-	if (rev >= CHARM_REV) S.kit = newKit();
+	if (rev >= CHARM_REV) S.kit = newKit(rev);
 	startLevel(S);
 	return S;
 }
@@ -319,7 +396,7 @@ export function payFor(S) {
 function goUp(S) {
 	const pay = payFor(S).all;
 	S.coins += pay; S.last.pay = pay;
-	if (S.kit) { S.kit.spare = Math.min(MULE, S.digs); if (S.boss && has(S, 'piggy')) S.kit.bosses++; }
+	if (S.kit) { S.kit.spare = Math.min(MULE * Math.max(1, num(S, 'pack')), S.digs); if (S.boss && has(S, 'piggy')) S.kit.bosses++; if (has(S, 'boot')) S.kit.boot++; }
 	if (S.level >= LEVELS) S.phase = 'won'; else { S.phase = 'shop'; S.rerolls = 0; S.offers = makeOffers(S); }
 }
 const lose = (S, why) => { S.phase = 'lost'; S.last.why = why; };
@@ -368,10 +445,21 @@ const inReach = (S, at) => S.boss !== 'seam' || NEAR[at].some((j) => S.open[j] =
 const knownGas = (S, i) => S.wall[i] === '*' && (S.hard[i] === '2' || (!!S.peek && S.peek[i] === '1'));
 /** Out of digs: has the belt something that still opens a tile? */
 const toolLeft = (S) => !!S.belt && S.belt.some((id) => id === 'dynamite' || id === 'coffee' || (id === 'drill' && [...S.open].some((o, i) => o === '0' && !knownGas(S, i) && inReach(S, i))));
+/** May a dig be bought (Night Shift)? For a run or the view of one. */
+export const nightLeft = (S) => !!S.kit && S.digs <= 0 && !S.reached && S.kit.night < NIGHT * num(S, 'night') && S.coins >= NIGHT_COST;
+/** Takes a tool off the belt; the Tinker's first of a wall stays there. Did it stay? */
+function spend(S, id) {
+	if (S.kit && num(S, 'tinker') > S.kit.tinker) { S.kit.tinker++; return true; }
+	S.belt.splice(S.belt.indexOf(id), 1);
+	return false;
+}
+/** What an ore adds to the haul. */
+const haulOf = (S, c) => HAUL[c] * (has(S, 'foreman') ? FOREMAN_HAUL : 1);
 /** What an ore at this tile adds to the run of ore. */
 function counts(S, i) {
 	const k = S.kit;
-	let n = has(S, 'faith') && !NEAR[i].some((j) => S.open[j] === '1' && S.wall[j] !== '#' && S.wall[j] !== '~') ? FAITH : has(S, 'vein') && NEAR[i].includes(k.last) ? VEIN : 1;
+	let n = has(S, 'faith') && !NEAR[i].some((j) => S.open[j] === '1' && S.wall[j] !== '#' && S.wall[j] !== '~') ? 1 + (FAITH - 1) * num(S, 'faith') : has(S, 'vein') && NEAR[i].includes(k.last) ? 1 + (VEIN - 1) * num(S, 'vein') : 1;
+	if (S.lamps === 1) n += LAST * num(S, 'lastlamp');
 	n += k.stored; k.stored = 0;
 	if (k.wind) { n += k.wind - 1; k.wind = 0; }
 	return n;
@@ -381,18 +469,19 @@ function counts(S, i) {
 function oreDug(S, c, last, i) {
 	const k = S.kit;
 	S.streak += k ? counts(S, i) : 1; S.ores++;
-	let chips = tileChips(S, c, i), mult = 1 + (S.streak - 1 + (k ? k.box : 0)) * (has(S, 'prospector') ? 2 : 1);
+	let chips = tileChips(S, c, i), mult = 1 + runMult(S, S.streak - 1 + (k ? k.box : 0));
 	if (k) {
+		if (S.rev >= FORTY_REV) { const own = chips; if (k.rung === RANK[c]) chips += num(S, 'twin') * k.chips; k.chips = own; }
 		k.run++; k.last = i; k.box = 0;
-		if (RANK[c] < k.rung) k.climb = 0; else if (k.rung >= 0 && RANK[c] > k.rung) k.climb++;
+		if (RANK[c] < k.rung + (S.rev >= FORTY_REV && k.rung >= 0 ? 1 : 0)) k.climb = 0; else if (k.rung >= 0 && RANK[c] > k.rung) k.climb++;
 		k.rung = RANK[c];
-		if (has(S, 'ladder')) mult += RUNG * k.climb;
+		mult += RUNG * k.climb * num(S, 'ladder');
 	}
-	if (S.ores === 1 && has(S, 'lucky')) mult *= 3;
-	if (last && has(S, 'lastdig')) mult *= 3;
+	if (S.ores === 1) mult *= luckOf(S.rev) ** num(S, 'lucky');
+	if (last) mult *= 3 ** num(S, 'lastdig');
 	if (!k) return { chips, mult, gained: chips * mult };
-	const o = { more: 0, twice: has(S, 'echopick') && k.run % PICK === 0 };
-	if (o.twice) chips *= 2;
+	const o = { more: 0, twice: has(S, 'echopick') && k.run % pickOf(S.rev) === 0 };
+	if (o.twice) chips *= 1 + num(S, 'echopick');
 	if (mult > k.top) { for (const [j, n] of k.aside) { const up = n * (mult - k.top); o.more += up; half(S, j, up); } k.top = mult; }
 	return { ...o, chips, ...putAside(S, c, i, chips, mult) };
 }
@@ -404,7 +493,7 @@ function putAside(S, c, i, chips, mult) {
 /** Chips scored at a tile count for its half, on the Fault Line. */
 function half(S, i, n) { if (S.boss === 'fault') for (const k of halfOf(i)) S.halves[k] += n; }
 function endRun(S) {
-	if (S.kit) { if (S.streak >= WIND && has(S, 'wind')) S.kit.wind = S.streak >> 1; S.kit.run = 0; }
+	if (S.kit) { if (S.streak >= WIND && has(S, 'wind')) S.kit.wind = Math.min(S.streak, (S.streak >> 1) * num(S, 'wind')); S.kit.run = 0; }
 	S.streak = 0;
 }
 /** Shows what closed tiles hold, if they were not known: the ones it did. */
@@ -413,7 +502,7 @@ function reveal(S, list) { const news = list.filter((i) => S.open[i] === '0' && 
  *  shown: gets the tiles a Moth finds. */
 function emptyDug(S, c, i, shown) {
 	if (c === 'H') return false;
-	if (S.kit) { if (has(S, 'patience')) S.kit.stored++; if (has(S, 'moth')) shown.push(...reveal(S, NEAR[i].filter((j) => S.wall[j] === '*'))); }
+	if (S.kit) { S.kit.stored = Math.min(patienceOf(S.rev) * Math.max(1, num(S, 'patience')), S.kit.stored + num(S, 'patience')); if (has(S, 'moth')) shown.push(...reveal(S, NEAR[i].filter((j) => S.wall[j] === '*'))); }
 	if (c !== 'f' && has(S, 'steady')) return false;
 	if (c !== 'f' && S.timber > 0 && S.streak) { S.timber--; return true; }
 	endRun(S);
@@ -421,9 +510,31 @@ function emptyDug(S, c, i, shown) {
 }
 /** A free pocket was opened: Echo shows an ore. */
 function echo(S, shown) {
-	if (!S.kit || !has(S, 'echo')) return;
-	const ore = [...S.wall].map((c, i) => i).filter((i) => isOre(S.wall[i]) && S.open[i] === '0' && S.peek[i] !== '1');
-	if (ore.length) shown.push(...reveal(S, [ore[Math.floor(kitRoll(S) * ore.length)]]));
+	for (let n = S.kit ? num(S, 'echo') : 0; n > 0; n--) {
+		const ore = [...S.wall].map((c, i) => i).filter((i) => isOre(S.wall[i]) && S.open[i] === '0' && S.peek[i] !== '1');
+		if (ore.length) shown.push(...reveal(S, [ore[Math.floor(kitRoll(S) * ore.length)]]));
+	}
+}
+/** The kinds of ore this wall holds that were not found yet, one letter each. */
+const kindsLeft = (S) => [...'csgm'].filter((c) => oreMix(S.level).includes(c) && ![...S.wall].some((w, i) => w === c && S.open[i] === '1')).join('');
+/** After tiles were opened: a fossil among them, the Collector's last kind. */
+function finds(S, L) {
+	if (S.rev < FORTY_REV) return;
+	const k = S.kit;
+	if (k.fossil >= 0 && L.opened.some((i) => i === k.fossil || NEAR[k.fossil].includes(i))) { k.bone = L.bone = k.fossil; k.fossil = -1; k.bones++; }
+	if (has(S, 'collector') && !k.set && !kindsLeft(S)) {
+		const n = num(S, 'collector'); k.set = true; S.coins += COLLECT * n; L.set = COLLECT * n;
+		for (let j = 0; j < n && S.belt.length < BELT; j++) S.belt.push('flare');
+	}
+}
+/** What stands in for a lamp, or lets it burn: gas was dug into. L gets what it cost. */
+function gasHit(S, digOn, L) {
+	S.gasHits++; S.haul = 0;
+	if (S.gasHits <= num(S, 'canary')) { L.saved = true; return; }
+	let n = digOn && has(S, 'foreman') ? FOREMAN : 1;
+	for (; n > 0 && has(S, 'candle') && S.digs >= CANDLE; n--) { S.digs -= CANDLE; L.burnt = (L.burnt || 0) + CANDLE; }
+	n = Math.min(n, S.lamps); S.lamps -= n;
+	if (S.rev >= FORTY_REV) L.dark = n;
 }
 /** The two charms that are used, once a wall. Returns why not, '' when it was. */
 function useCharm(S, t, at) {
@@ -447,14 +558,14 @@ function useCharm(S, t, at) {
 		}
 		const c = S.wall[at], digOn = S.reached;
 		S.kit.survey = false; L.found = c;
-		if (isOre(c)) { const o = oreDug(S, c, false, at); L.chips = o.chips; L.mult = o.mult; L.gained = o.gained; L.more = o.more; if (o.twice) L.twice = true; half(S, at, o.gained); if (digOn) L.haul = HAUL[c]; }
+		if (isOre(c)) { const o = oreDug(S, c, false, at); L.chips = o.chips; L.mult = o.mult; L.gained = o.gained; L.more = o.more; if (o.twice) L.twice = true; half(S, at, o.gained); if (digOn) L.haul = haulOf(S, c); }
 		if (openFrom(S, at, L.opened)) echo(S, shown);
 		if (L.opened.some((i) => S.wall[i] === 'H')) S.heart = true;
 		S.haul += L.haul; S.score += L.gained + (L.more || 0); S.total += L.gained + (L.more || 0); S.best = Math.max(S.best, L.gained);
 	}
 	if (shown.length) L.shown = shown;
 	S.n++; S.last = L; S.acts += (t === 'rod' ? 'w' : 'y') + A64[at];
-	settle(S);
+	finds(S, L); settle(S);
 	return '';
 }
 /** Uses a tool from the belt (dynamite: act's blast). Returns why not, '' when it was used. */
@@ -495,7 +606,7 @@ function useTool(S, id, at) {
 			L.through.push(i);
 			if (isOre(c)) {
 				const o = oreDug(S, c, false, i);
-				L.gained += o.gained; L.got.push([i, o.gained]); if (digOn) L.haul += HAUL[c];
+				L.gained += o.gained; L.got.push([i, o.gained]); if (digOn) L.haul += haulOf(S, c);
 				if (o.more) L.more = (L.more || 0) + o.more;
 				half(S, i, o.gained);
 			} else if (emptyDug(S, c, i, shown)) L.timber = true;
@@ -505,18 +616,19 @@ function useTool(S, id, at) {
 		if (shown.length) L.shown = shown;
 		if (L.opened.some((i) => S.wall[i] === 'H')) S.heart = true;
 	}
-	S.belt.splice(S.belt.indexOf(id), 1); S.n++; S.last = L;
+	if (spend(S, id)) L.kept = true;
+	S.n++; S.last = L;
 	if (id === 'drill') {
 		const did = S.boss ? bossTurn(S, { t: 'tool', at }, false) : null;
 		if (did) L.boss = did;
 		S.haul += L.haul; S.score += L.gained + (L.more || 0); S.total += L.gained + (L.more || 0); S.best = Math.max(S.best, L.gained);
 	}
 	S.acts += 't' + A64[TOOL_IDS.indexOf(id)] + (tool.aim ? A64[at] : '');
-	settle(S);
+	finds(S, L); settle(S);
 	return '';
 }
 /** What a charm sells for. */
-export const sellPrice = (S, id) => Math.floor(charmsOf(S.rev)[id].price / 2) + (S.kit && id === 'piggy' ? S.kit.took * 2 + S.kit.bosses : 0);
+export const sellPrice = (S, id) => Math.floor(charmsOf(S.rev)[id].price / 2) + (S.kit && id === 'piggy' ? S.kit.took * 2 + S.kit.bosses : 0) + (S.kit && id === 'boot' ? S.kit.boot * BOOT : 0);
 function settle(S) {
 	const need = halfTarget(S), left = (ok) => [...S.wall].some((c, i) => isOre(c) && S.open[i] === '0' && ok(i));
 	if (S.boss === 'fault' ? S.halves.every((n) => n >= need) : S.score >= target(S) && (S.boss !== 'heart' || S.heart)) S.reached = true;
@@ -525,7 +637,7 @@ function settle(S) {
 		: S.boss === 'heart' && !S.heart && S.score >= target(S) ? true : left(() => true);
 	if (S.lamps <= 0) lose(S, 'lamps');   // (even past the target: digging on is a risk)
 	else if (S.reached && (S.level >= LEVELS || S.digs <= 0 || !oreLeft)) goUp(S);
-	else if (oreLeft && (S.digs > 0 || toolLeft(S))) return;
+	else if (oreLeft && (S.digs > 0 || toolLeft(S) || nightLeft(S))) return;
 	else lose(S, S.digs <= 0 ? 'digs' : 'wall');
 }
 export function act(S, a) {
@@ -547,47 +659,68 @@ export function act(S, a) {
 		const why = useCharm(S, a.t, a.at == null ? -1 : +a.at);
 		return why ? no(why) : { ok: true, opened: S.last.opened, gained: S.last.gained, hit: false };
 	}
+	if (a.t === 'night' && S.rev >= FORTY_REV) {
+		if (S.phase !== 'play') return no('not now');
+		if (!has(S, 'night')) return no('you have no such charm');
+		if (S.digs > 0) return no('only when you are out of digs');
+		if (!nightLeft(S)) return no(S.coins < NIGHT_COST ? 'not enough coins' : 'no more on this wall');
+		S.coins -= NIGHT_COST; S.digs++; S.kit.night++; S.n++; S.acts += 'z';
+		S.last = { n: S.n, level: S.level, t: 'night', at: -1, opened: [], found: '', chips: 0, mult: 1, gained: 0, hit: false, saved: false, cracked: false, haul: 0, pay: 0, why: '' };
+		return { ok: true };
+	}
 	if (a.t === 'dig' || a.t === 'blast' || a.t === 'tool') {
 		if (S.phase !== 'play') return no('not now');
 		const at = a.at | 0;
 		if (at !== +a.at || at < 0 || at >= TILES) return no('no such tile');
 		const opened = [], shown = [], digOn = S.reached;
-		let pocket = false, more = 0, twice = false, got = null;
+		let pocket = false, more = 0, twice = false, got = null, side = 0;
+		const also = {};   // (what only some charms do: it goes into S.last)
 		let gained = 0, hit = false, mult = 1, chips = 0, saved = false, cracked = false, haul = 0, held = false, timber = false;
 		if (a.t === 'dig') {
 			if (S.wall[at] === '#') return no('a pillar cannot be dug');
 			if (S.open[at] !== '0') return no('that tile is already open');
 			if (!inReach(S, at)) return no('only tiles that touch an open one');
 			if (S.digs <= 0) return no('no digs left: use a tool');
-			const c = S.wall[at], broke = S.boss === 'store' && S.coins <= 0, lastDig = S.digs <= (broke ? 2 : 1);
-			S.digs = Math.max(0, S.digs - (broke ? 2 : 1)); S.dug++;
+			const c = S.wall[at], broke = S.boss === 'store' && S.coins <= 0, cost = Math.min(S.digs, broke ? 2 : 1), lastDig = S.digs <= (broke ? 2 : 1);
+			S.digs -= cost; S.dug++;
 			if (S.boss === 'store' && !broke) S.coins--;
 			if (S.hard[at] === '1') { S.hard = put(S.hard, at, '2'); cracked = true; }   // (the streak is left as it is)
 			else if (c === '*' && S.bags && S.bags[at] === '1') { hit = held = true; S.open = put(S.open, at, '1'); opened.push(at); }
+			else if (c === '*' && S.kit && num(S, 'pony') > S.kit.pony && !knownGas(S, at)) { endRun(S); S.kit.pony++; S.peek = put(S.peek, at, '1'); also.stopped = true; }
 			else if (c === '*') {
-				hit = true; endRun(S); S.gasHits++; S.haul = 0;
-				if (S.gasHits === 1 && has(S, 'canary')) saved = true; else S.lamps--;
+				hit = true; endRun(S); gasHit(S, digOn, also); saved = !!also.saved;
 				S.open = put(S.open, at, '1'); opened.push(at);
 			} else if (isOre(c)) {
 				({ chips, mult, gained, more = 0, twice = false } = oreDug(S, c, lastDig, at)); half(S, at, gained);
-				if (digOn) haul = HAUL[c];
+				if (digOn) haul = haulOf(S, c);
+				if (has(S, 'shaft') && makesLine(at, (i) => S.open[i] === '1' && isOre(S.wall[i]))) { S.digs += SHAFT_DIGS; also.free = true; }
 				pocket = openFrom(S, at, opened);
 			} else {
 				timber = emptyDug(S, c, at, shown);
 				pocket = openFrom(S, at, opened);
 			}
+			if (hit && S.gasHits === 1) for (let n = num(S, 'bottle'); n > 0 && S.belt.length < BELT; n--) { S.belt.push('dynamite'); also.bottled = true; }
+			const over = opposite(at);
+			if (has(S, 'mirror') && S.dug % MIRROR === 0 && S.open[over] === '0') {
+				const c = S.wall[over];
+				also.mirror = [over, 0];
+				if (isOre(c)) { const o = oreDug(S, c, false, over); side = also.mirror[1] = o.gained; more += o.more; half(S, over, side); if (digOn) haul += haulOf(S, c); }
+				if (c === '*') { S.open = put(S.open, over, '1'); opened.push(over); } else pocket = openFrom(S, over, opened) || pocket;
+			}
 			S.acts += 'd' + A64[at];
 		} else {
 			if (S.belt ? !S.belt.includes('dynamite') : S.dynamite <= 0) return no('no dynamite');
 			if ([at, ...NEAR[at]].every((j) => S.open[j] !== '0')) return no('nothing there to blast');
-			if (S.belt) S.belt.splice(S.belt.indexOf('dynamite'), 1); else S.dynamite--;
-			for (const j of [at, ...NEAR[at]]) {
+			if (!S.belt) S.dynamite--; else if (spend(S, 'dynamite')) also.kept = true;
+			const todo = [at, ...NEAR[at]];   // (Firedamp adds to it)
+			for (const j of todo) {
 				if (S.open[j] !== '0') continue;
 				const c = S.wall[j];
+				if (c === '*' && has(S, 'firedamp')) { todo.push(...NEAR[j]); (also.chain = also.chain || []).push(j); }
 				if (isOre(c)) {
 					const o = S.kit && has(S, 'blaster') ? oreDug(S, c, false, j) : { more: 0, ...putAside(S, c, j, tileChips(S, c, j), 1) };
 					if (!S.kit || !has(S, 'blaster')) S.ores++; else (got = got || []).push([j, o.gained]);
-					gained += o.gained; more += o.more; half(S, j, o.gained); if (digOn) haul += HAUL[c];
+					gained += o.gained; more += o.more; half(S, j, o.gained); if (digOn) haul += haulOf(S, c);
 				}
 				if (c === '.') pocket = openFrom(S, j, opened) || pocket; else { if (c !== '*') S.seen.push(j); S.open = put(S.open, j, '1'); opened.push(j); }
 			}
@@ -598,7 +731,7 @@ export function act(S, a) {
 		if (opened.some((i) => S.wall[i] === 'H')) S.heart = true;
 		const found = cracked ? '' : S.wall[at];
 		const did = S.boss ? bossTurn(S, { t: a.t === 'dig' ? 'dig' : 'blast', at }, !cracked && (found === '.' || hit)) : null;
-		S.haul += haul; S.score += gained + more; S.total += gained + more; S.best = Math.max(S.best, gained);
+		S.haul += haul; S.score += gained + side + more; S.total += gained + side + more; S.best = Math.max(S.best, gained, side);
 		S.n++;
 		S.last = { n: S.n, level: S.level, t: a.t === 'dig' ? 'dig' : 'blast', at, opened, found, chips, mult, gained, hit, saved, cracked, haul, pay: 0, why: '' };
 		if (did) S.last.boss = did;
@@ -608,7 +741,8 @@ export function act(S, a) {
 		if (twice) S.last.twice = true;
 		if (got) S.last.got = got;
 		if (shown.length) S.last.shown = shown;
-		settle(S);
+		Object.assign(S.last, also);
+		finds(S, S.last); settle(S);
 		return { ok: true, opened, gained, hit };
 	}
 	if (S.phase !== 'shop') return no('not now');
@@ -634,13 +768,19 @@ export function act(S, a) {
 	if (a.t === 'sell') {
 		const i = a.i | 0, id = S.charms[i];
 		if (!id || i !== +a.i) return no('nothing there');
-		S.coins += sellPrice(S, id); S.charms.splice(i, 1); if (S.kit && id === 'piggy') S.kit.took = S.kit.bosses = 0; S.acts += 's' + A64[i];
+		S.coins += sellPrice(S, id); S.charms.splice(i, 1); if (S.kit && id === 'piggy') S.kit.took = S.kit.bosses = 0; if (S.kit && id === 'boot') S.kit.boot = 0; if (S.kit && id === 'fossil') S.kit.bones = 0; S.acts += 's' + A64[i];
 		return { ok: true };
 	}
 	if (a.t === 'drop' && S.belt) {   // (sells a tool)
 		const i = a.i | 0, id = S.belt[i];
 		if (!id || i !== +a.i) return no('nothing there');
 		S.belt.splice(i, 1); S.coins += Math.floor(TOOLS[id].price / 2); S.acts += 'o' + A64[i];
+		return { ok: true };
+	}
+	if (a.t === 'shift' && S.rev >= FORTY_REV) {   // (the Apprentice moves up one, from the top to the end)
+		const i = S.charms.indexOf('apprentice');
+		if (i < 0 || S.charms.length < 2) return no('nothing to move');
+		S.charms.splice(i, 1); S.charms.splice(i ? i - 1 : S.charms.length, 0, 'apprentice'); S.acts += 'm';
 		return { ok: true };
 	}
 	if (a.t === 'next') {
@@ -671,7 +811,7 @@ export function view(S) {
 	const hard = [...S.hard].map((h, i) => (h === '0' || S.open[i] === '1' ? '.' : h === '1' ? 'h' : S.wall[i] === '*' ? 'g' : 'r')).join('');
 	return { v: S.v, rev: S.rev, run: hash('run:' + S.seed).toString(36), ...bossView(S), level: S.level, levels: LEVELS, phase: S.phase, w: W, h: H, cells, hard, layer: layerOf(S.level), layout: S.layout, flip: S.flip, oresLeft, gasLeft,
 		charms: S.charms.slice(), lamps: S.lamps, dynamite: S.belt ? S.belt.filter((id) => id === 'dynamite').length : S.dynamite, pack: S.pack, coins: S.coins, score: S.score, target: target(S), total: S.total, best: S.best,
-		digs: S.digs, streak: S.streak, mult: 1 + (S.streak + (S.kit ? S.kit.stored + S.kit.box + Math.max(0, S.kit.wind - 1) : 0)) * (has(S, 'prospector') ? 2 : 1), reached: S.reached, haul: S.haul, pay: S.phase === 'play' && S.reached ? payFor(S) : null, n: S.n,
+		digs: S.digs, streak: S.streak, mult: 1 + runMult(S, S.streak + (S.kit ? S.kit.stored + S.kit.box + Math.max(0, S.kit.wind - 1) + (S.lamps === 1 ? LAST * num(S, 'lastlamp') : 0) : 0)), reached: S.reached, haul: S.haul, pay: S.phase === 'play' && S.reached ? payFor(S) : null, n: S.n,
 		offers: S.offers.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), last: S.last ? { ...S.last, opened: S.last.opened.slice() } : null, stars: starsFor(S), ...beltView(S), ...kitView(S) };
 }
 /** The belt, and what tools have told of this wall. peek: of a closed tile, the letter of what it is known to hold ('.' an
@@ -684,8 +824,8 @@ function beltView(S) {
 /** What the charms remember, as the player may know it. */
 function kitView(S) {
 	if (!S.kit) return {};
-	const { rs, aside, survey, ...k } = S.kit;
-	return { kit: { ...k, rod: k.rod ? { ...k.rod } : null, survey: survey && !S.dug, aside: aside.reduce((n, a) => n + a[1], 0) } };
+	const { rs, aside, survey, fossil, ...k } = S.kit;
+	return { kit: { ...k, ...(S.rev >= FORTY_REV ? { left: kindsLeft(S), dug: S.dug, hits: S.gasHits } : {}), rod: k.rod ? { ...k.rod } : null, survey: survey && !S.dug, aside: aside.reduce((n, a) => n + a[1], 0) } };
 }
 /** The boss a run is at or comes to next, and how it stands. ahead: the level it is on. */
 function bossView(S) {
@@ -729,6 +869,8 @@ export function replay(seed, acts, upTo = Infinity, rev = FIRST_REV) {
 		else if (c === 'n') a = { t: 'next' };
 		else if (c === 'w') a = { t: 'rod', at: idx() };
 		else if (c === 'y') a = { t: 'survey', at: idx() };
+		else if (c === 'z') a = { t: 'night' };
+		else if (c === 'm') a = { t: 'shift' };
 		else return null;
 		if (!act(S, a).ok) return null;
 		n++;

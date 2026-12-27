@@ -1,12 +1,12 @@
 /* Deepvein — the table. The shell is site/solorun.css; the kit draws the buttons and panels. The pictures are one sheet
-   (art/deepvein.png, made by tools/deepvein_art.py; js/art.js says where each is): 16 x 11 pictures of 24 dots, with a dot
+   (art/deepvein.png, made by tools/deepvein_art.py; js/art.js says where each is): 16 x 12 pictures of 24 dots, with a dot
    of margin round each, so a picture shown --s big sits at (x * 26 + 1) / 24 of it. The wiki draws its walls with this file too. */
 body.dv-mine { --bal-bg: #1b130d; background: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55)) fixed, #1b130d url(../art/mine1.png?v=1) 0 0 / 192px 192px; image-rendering: pixelated; }
 body.dv-mine[data-layer="2"] { background-color: #1d1c17; background-image: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55)), url(../art/mine2.png?v=1); }
 body.dv-mine[data-layer="3"] { background-color: #14161b; background-image: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55)), url(../art/mine3.png?v=1); }
 body.dv-mine[data-layer="4"] { background-color: #161020; background-image: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .6)), url(../art/mine4.png?v=1); }
 
-.dv-pic, .dv-cell, .dv-key { background-image: url(../art/deepvein.png?v=4); background-repeat: no-repeat; background-size: calc(var(--s) * 416 / 24) calc(var(--s) * 286 / 24);
+.dv-pic, .dv-cell, .dv-key { background-image: url(../art/deepvein.png?v=5); background-repeat: no-repeat; background-size: calc(var(--s) * 416 / 24) calc(var(--s) * 312 / 24);
 	background-position: calc(var(--s) * (var(--x) * -26 - 1) / 24) calc(var(--s) * (var(--y) * -26 - 1) / 24); }
 .dv-pic { --s: 1.3em; display: inline-block; flex: none; width: var(--s); height: var(--s); vertical-align: -.28em; }
 
@@ -72,6 +72,7 @@ body.dv-mine[data-layer="4"] { background-color: #161020; background-image: radi
 .dv-cell.is-ore .n-sum, .dv-cell.is-ore .n-ask { position: absolute; right: 5%; bottom: 5%; }
 .dv-cell.is-ore .dv-n { font-size: calc(var(--cs) * .32); }
 
+.dv-cell > .dv-bone { position: absolute; --s: calc(var(--cs) * .52); left: 24%; top: 24%; z-index: 2; opacity: .9; filter: drop-shadow(0 0 1px #000); } .dv-cell.is-ore > .dv-bone { --s: calc(var(--cs) * .4); left: 57%; top: 3%; }
 .dv-cell > .dv-best { position: absolute; --s: calc(var(--cs) * .4); left: 4%; bottom: 3%; z-index: 3; filter: drop-shadow(0 0 1px #000); }
 .dv-cell .dv-n.n-rod { right: auto; left: 50%; top: 5%; transform: translateX(-50%); }
 
@@ -155,6 +156,9 @@ button.dv-charm { cursor: pointer; }
 .dv-offer.is-sold { visibility: hidden; }
 .dv-ico { width: 44px; height: 44px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: #4d3a60; box-shadow: inset 0 0 0 2px #8867a5; }
 .dv-ico.is-good { background: #5b3a16; box-shadow: inset 0 0 0 2px #c77a26; } .dv-ico .dv-pic { --s: 34px; }
+.dv-ico.is-common { background: #1f4a66; box-shadow: inset 0 0 0 2px #4b9ad0; } .dv-ico.is-uncommon { background: #1f5238; box-shadow: inset 0 0 0 2px #45b27a; } .dv-ico.is-rare { background: #661f24; box-shadow: inset 0 0 0 2px #e0525b; }
+.dv-rarity { font-style: normal; font-size: 14px; margin-left: 4px; white-space: nowrap; } [data-rarity=common] .dv-rarity { color: #8cc8f0; } [data-rarity=uncommon] .dv-rarity { color: #7ddba8; } [data-rarity=rare] .dv-rarity { color: #ff9aa0; }
+.dv-charms .b-shift { font-size: 16px; min-height: 36px; padding: 4px 8px; }
 .dv-price { color: var(--bal-money); font-size: 20px; white-space: nowrap; }
 .dv-shop-acts { display: flex; gap: 6px; margin-top: 6px; } .dv-shop-acts .bal-btn { flex: 1; }
 .dv-hint { font-size: 14px; color: var(--bal-text-muted); text-align: center; }
@@ -174,7 +178,7 @@ button.dv-charm { cursor: pointer; }
 @media (max-height: 520px) and (min-width: 600px) {
 	.dv-table { display: grid; grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) minmax(150px, 220px); height: 100%; }
 	.dv-mid { --cs0: min(48px, calc((100vw - 370px) / 9.7), calc((100dvh - 132px) / 7.7)); gap: 4px; order: 0; padding: 0; }
-	.dv-top { grid-template-columns: 1fr auto 1fr; } .dv-say { grid-row: auto; grid-column: auto; font-size: 14px; min-height: 0; } .dv-top { min-height: 30px; }
+	.dv-top { grid-template-columns: auto 1fr auto; width: 100%; max-width: none; min-height: 0; height: 36px; } .dv-say { grid-row: auto; grid-column: auto; font-size: 14px; line-height: 13px; min-height: 0; align-self: end; }   /* (the row keeps its height: a long message grows upward, and never pushes the buttons off the screen) */
 	.dv-lamps .dv-pic { --s: 20px; } .dv-depth { font-size: 13px; } .dv-notches i { width: 6px; height: 6px; }
 	.dv-left { flex-direction: column; flex-wrap: nowrap; overflow-y: auto; order: 0; } .dv-left > * { flex: none; }
 	.dv-right { order: 0; overflow-y: auto; }

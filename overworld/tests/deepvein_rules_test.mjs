@@ -62,6 +62,21 @@ const ends = (S, r) => !!S && S.phase === r.phase && S.level === r.level && S.to
 	const old = E.create('old-charms', 5), was = (id) => { const S = JSON.parse(J(old)); S.charms = [id]; return S; };
 	A(E.oreChips(was('copper'), 'c') === 40 && E.oreChips(was('geologist'), 's') === 55 && E.oreChips(was('cutter'), 'g') === 160 && E.digsFor(was('pack')) === E.digsFor(old) + 3 && Object.keys(E.charmsOf(5)).length === 11 && E.view(old).kit === undefined, 'the six charms of rules 5 do what they did');
 }
+// 3e. And of rules 6 (deepvein_records6.json), with its 24 charms and its targets
+{
+	const R6 = JSON.parse(fs.readFileSync(new URL('./deepvein_records6.json', import.meta.url), 'utf8'));
+	A(R6.length === 18 && R6.every((r) => r.acts.startsWith('vG')) && ['won', 'lost', 'play'].every((p) => R6.some((r) => r.phase === p)) && new Set(R6.flatMap((r) => [2, 4, 6, 8].filter((l) => l <= r.level).map((l) => E.bossFor(r.seed, l)))).size === 11, 'the pinned runs of rules 6: won, lost and left part way, every boss among them');
+	for (const r of R6) A(ends(E.replay(r.seed, r.acts), r), `${r.seed} (${r.by}) ends as it did: ${r.phase}, level ${r.level}, ${r.total}`);
+	const plain = '.........' + '.*......c' + '..cs..*..' + '*..g.c...' + '...*.m.s.' + '.c...*..c' + '*..s...*.';
+	const on = (rev, charms, o = {}, kit = {}) => { const S = E.create('old-six', rev); Object.assign(S, { wall: plain, hard: '0'.repeat(63), open: '0'.repeat(63), lit: '0'.repeat(63), digs: 20, charms, ...o }); Object.assign(S.kit, kit); return S; };
+	const got = (S, ...at) => at.map((i) => (E.act(S, { t: 'dig', at: i }), S.last.gained)).join(), c = 20, s = 21, g = 30, c2 = 32, c3 = 17, c4 = 53;
+	const both = (charms, o, kit, ...at) => [6, 7].map((rev) => got(on(rev, charms.slice(), o, kit), ...at)).join(' | ');
+	const was = [both(['lucky'], {}, {}, c), both(['geologist'], {}, {}, c), both(['prospector'], { streak: 1 }, {}, c), both(['ladder'], {}, {}, c, s, 43, g), both(['echopick'], {}, {}, c, c2, c3, c4), both(['patience'], {}, {}, 0, 18, c)];
+	A(J(was) === J(['60 | 40', '35 | 30', '60 | 40', '20,160,200,640 | 20,160,120,480', '20,40,60,160 | 20,40,120,80', '0,0,60 | 0,0,40']), 'the charms of rules 6 do what they did, and those of rules 7 what they do now: ' + was.join(' / '));
+	const box = [6, 7].map((rev) => { const S = on(rev, ['strongbox'], { reached: true, streak: 5 }, { run: 5 }); E.act(S, { t: 'up' }); E.act(S, { t: 'next' }); return S.kit.box; });
+	A(box.join() === '5,2' && Object.keys(E.charmsOf(6)).length === 24 && E.view(E.create('old-six', 6)).kit.left === undefined && E.charmsOf(6).lucky.text !== E.charmsOf(7).lucky.text, 'and the Strongbox the whole run, among 24 charms');
+	A([1, 2, 3, 4, 5, 6, 7, 8].map((l) => E.targetOf(l, '', 6)).join() === '130,190,200,250,660,850,860,1080' && [2, 4, 6, 8].map((l) => E.targetOf(l, l < 8 ? 'store' : 'sleeper', 6)).join() === '200,220,1060,1000', 'its targets too');
+}
 // 4. Rules 2 are rules 1
 for (const r of RECORDS) A(ends(E.replay(r.seed, 'vC' + r.acts), r), `${r.seed}: the same under rules 2`);
 // 5. The bots: the same run twice, by the view alone, and as far apart as they should be
@@ -81,6 +96,9 @@ for (const r of RECORDS) A(ends(E.replay(r.seed, 'vC' + r.acts), r), `${r.seed}:
 	A(c5 >= 13 && c5 <= 31 && m5 >= 3 && m5 <= 22 && x5 === 0, `rules 5, as measured (54%, 10%, 0%): careful ${c5}/40, middling ${m5}/100, random ${x5}/40`);
 	const c6 = won('careful', 40, 6), m6 = won('middling', 100, 6), x6 = won('random', 40, 6);
 	A(c6 >= 11 && c6 <= 30 && m6 >= 4 && m6 <= 26 && x6 === 0, `rules 6, as measured (45%, 14%, 0%): careful ${c6}/40, middling ${m6}/100, random ${x6}/40`);
+	const c7 = won('careful', 40, 7), m7 = won('middling', 100, 7), x7 = won('random', 40, 7);
+	A(c7 >= 11 && c7 <= 30 && m7 >= 3 && m7 <= 24 && x7 === 0, `rules 7, as measured (47%, 11%, 0%): careful ${c7}/40, middling ${m7}/100, random ${x7}/40`);
+	console.log(`rules 7: careful ${c7}/40, middling ${m7}/100, random ${x7}/40`);
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
