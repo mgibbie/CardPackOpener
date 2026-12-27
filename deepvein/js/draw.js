@@ -11,8 +11,8 @@ export const gem = (k) => pic(ORE_PIC[k], 'dv-gem');
 /** A number as it stands on a tile: 'gas' (red, round), 'ore' (gold, a diamond), 'sum' (blue, square: both together). */
 export const chip = (kind, n) => `<span class="dv-n n-${kind}">${n}</span>`;
 /** Everything an open tile says (what the rules' shows() gives): its numbers, '+' for some ore (the Long Dark), '?' where a
- *  number cannot be read (the Blackout), and the steps to the Heart. */
-export const says = (c) => (c.gas == null && c.sum == null ? chip('ask', '?') : (c.gas ? chip('gas', c.gas) : '') + (c.ore ? chip('ore', c.ore) : c.some ? chip('ore', '+') : '') + (c.sum ? chip('sum', c.sum) : '')) + (c.far ? chip('far', c.far) : '');
+ *  number cannot be read (the Blackout), and the steps to the Heart; with the Loupe, the best ore beside it. */
+export const says = (c) => (c.gas == null && c.sum == null ? chip('ask', '?') : (c.gas ? chip('gas', c.gas) : '') + (c.ore ? chip('ore', c.ore) : c.some ? chip('ore', '+') : '') + (c.sum ? chip('sum', c.sum) : '')) + (c.far ? chip('far', c.far) : '') + (c.best ? pic(ORE_PIC[c.best], 'dv-best') : '');
 /** What lies in a tile besides ore and gas: a boss's things. */
 export const THING = { f: 'fools_gold', H: 'heart' };
 export const bossPic = (id, cls) => pic('boss_' + id, cls);

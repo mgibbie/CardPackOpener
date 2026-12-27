@@ -9,6 +9,8 @@
 //   random     digs anywhere, and goes up as soon as it may.
 // Bots use every tool of the belt (rules 5): a drill down a rich column, coffee as the digs run out, timber on a long run of
 // ore, sandbags where gas is likely, a flare or a sifter where nothing is sure. The random one only when it is out of digs.
+// They weigh every charm of rules 6 by the tile it would score at (oreAt), ask the Dowsing Rod and use the Surveyor at the start
+// of a wall, and break the Piggy Bank in the last shop.
 // Past the target a bot digs on while a tile's coins are worth the haul and the lamp it risks.
 // In the shop a bot buys all it can (oil under 3 lamps only); --shop=<charm id> buys that charm and nothing else.
 // It prints the runs won, how each level went, where runs ended, and how many digs were a choice (no certain ore, and
@@ -38,13 +40,15 @@ const realShare = (V) => { const n = (f) => (V.peek ? [...V.peek].filter(f).leng
 /** May this tile be dug at all (the Narrow Seam)? */
 const mayDig = (V, i) => V.boss !== 'seam' || E.NEAR[i].some((j) => V.cells[j] && V.cells[j].k !== '#');
 
+/** Does a single number mean gas alone? (The Loupe shows no ore there.) */
+const noOre = (V, c) => !!V.kit && V.charms.includes('loupe') && !c.best;
 /** The careful bot's odds: walls that agree with every number, found by swapping what two closed tiles hold. */
 function sampled(V, sweeps, rnd) {
 	const cov = closed(V), a = new Int8Array(E.TILES), fix = new Int8Array(E.TILES);   // a: 0 rock, 1 gas, 2 ore. fix: 1 known gas, 2 known safe, 3 known through and through
 	const map = V.layout ? E.shapeMap(V) : null, w = (i, v) => (!map ? 1 : v === 2 ? ('oh'.includes(map[i]) ? 3 : 1) : v === 1 && map[i] === 'x' ? 3 : 1);
 	const cons = V.cells.map((c, i) => i).filter((i) => telling(V, i)), need = {}, touch = {};   // need: [gas, ore, gas now, ore now]; ore -1 where one number is shown, -2 for "some"
 	for (const i of cov) touch[i] = [];
-	for (const i of cons) { const c = V.cells[i]; need[i] = c.sum != null ? [c.sum, -1, 0, 0] : [c.gas, c.some ? -2 : c.ore || 0, 0, 0]; for (const j of E.NEAR[i]) if (!V.cells[j]) touch[j].push(i); }
+	for (const i of cons) { const c = V.cells[i]; need[i] = c.sum != null ? (noOre(V, c) ? [c.sum, 0, 0, 0] : [c.sum, -1, 0, 0]) : [c.gas, c.some ? -2 : c.ore || 0, 0, 0]; for (const j of E.NEAR[i]) if (!V.cells[j]) touch[j].push(i); }
 	siftedLines(V).forEach((l, k) => { const c = E.TILES + k; need[c] = [-1, l.n, 0, 0]; cons.push(c); for (const i of cov) if (l.has(i)) touch[i].push(c); });
 	const shuffle = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 	const loose = [], safe = []; let gas = V.gasLeft, gold = goldLeft(V);
@@ -77,7 +81,7 @@ function sampled(V, sweeps, rnd) {
 function glanced(V) {
 	const cov = closed(V), G = {}, O = {}, gold = goldLeft(V), share = V.gasLeft / Math.max(1, V.gasLeft + gold), real = realShare(V), lines = siftedLines(V).map((l) => ({ ...l, share: l.n / Math.max(1, cov.filter(l.has).length) }));
 	for (const i of cov) {
-		const says = E.NEAR[i].filter((j) => telling(V, j)).map((j) => { const c = V.cells[j], n = E.NEAR[j].filter((k) => !V.cells[k]).length; return c.sum == null ? [c.gas / n, c.some == null ? c.ore / n : c.some ? 1.5 / Math.max(1.5, n) : 0] : [c.sum * share / n, c.sum * (1 - share) / n]; });
+		const says = E.NEAR[i].filter((j) => telling(V, j)).map((j) => { const c = V.cells[j], n = E.NEAR[j].filter((k) => !V.cells[k]).length; return c.sum == null ? [c.gas / n, c.some == null ? c.ore / n : c.some ? 1.5 / Math.max(1.5, n) : 0] : noOre(V, c) ? [c.sum / n, 0] : [c.sum * share / n, c.sum * (1 - share) / n]; });
 		const read = (k, base) => (!says.length ? base : says.some((s) => s[k] === 0) ? 0 : says.some((s) => s[k] === 1) ? 1 : says.reduce((t, s) => t + s[k], 0) / says.length);
 		for (const l of lines) if (l.has(i)) says.push([V.gasLeft / cov.length, l.share]);
 		G[i] = read(0, V.gasLeft / cov.length); O[i] = read(1, gold / cov.length) * real;
@@ -94,6 +98,49 @@ const oreWorth = (() => {
 		return { chips: mean((c) => E.ORES[c].chips), coins: mean((c) => E.HAUL[c]) };
 	})());
 })();
+/** From rules 6: what digging a tile is worth in Points if there is ore in it, by the kinds it may be and by every charm that
+ *  counts where or when an ore is dug. {gain, keep: what an empty dig there would cost the run} */
+const RANK = { c: 0, s: 1, g: 2, m: 3 };
+function oreAt(V, P, i) {
+	const k = V.kit, has = (id) => V.charms.includes(id), step = has('prospector') ? 2 : 1, near = E.NEAR[i], told = peeked(V, i);
+	let kinds = [...E.oreMix(V.level)];
+	if (isOre(told)) kinds = [told];
+	else {
+		const best = has('loupe') ? near.map((j) => V.cells[j] && V.cells[j].best).filter(Boolean) : [], most = Math.min(3, ...best.map((b) => RANK[b]));
+		kinds = kinds.filter((c) => RANK[c] <= most);
+		if (best.length && near.some((j) => V.cells[j] && V.cells[j].best && E.NEAR[j].filter((x) => !V.cells[x] && P.o(x) > 0.05).length === 1)) kinds = ['csgm'[most]];
+		if (k.rod && k.rod.far) { const d = steps(i, k.rod.at); if (d < k.rod.far) kinds = kinds.filter((c) => RANK[c] < 2); else if (d === k.rod.far) kinds = kinds.flatMap((c) => (RANK[c] > 1 ? [c, c, c] : [c])); }
+		if (!kinds.length) kinds = ['c'];
+	}
+	const blind = has('faith') && !near.some((j) => V.cells[j] && !'#~'.includes(V.cells[j].k)), add = blind ? E.FAITH : has('vein') && near.includes(k.last) ? E.VEIN : 1;
+	const gas = has('geologist') ? near.reduce((n, j) => n + (V.cells[j] ? +(V.cells[j].k === '*') : P.g(j)), 0) : 0;
+	const chain = has('copper') ? new Set(near.filter((j) => V.cells[j] && V.cells[j].k === 'c')) : [];
+	for (const a of chain) for (const j of E.NEAR[a]) if (V.cells[j] && V.cells[j].k === 'c') chain.add(j);
+	let gain = 0;
+	for (const c of kinds) {
+		let chips = E.oreChips(V, c) + gas * E.GEO_CHIPS + (c === 'c' && has('copper') ? chain.size * E.oreChips(V, c) : 0), mult = V.mult + (add - 1) * step;
+		if (has('ladder')) mult += E.RUNG * (RANK[c] < k.rung ? 0 : k.climb + (k.rung >= 0 && RANK[c] > k.rung ? 1 : 0));
+		if (has('lastdig') && V.digs === 1) mult *= 3;
+		if (has('lucky') && !V.cells.some((x) => x && isOre(x.k))) mult *= 3;
+		if (has('echopick') && k.run % E.PICK === E.PICK - 1) chips *= 2;
+		gain += chips * (has('cutter') && RANK[c] > 1 ? Math.max(k.top, mult) + 1 : mult) + Math.max(0, mult - k.top) * k.aside;
+	}
+	const run = has('steady') ? 0 : V.streak - (has('wind') && V.streak >= E.WIND ? V.streak >> 1 : 0);
+	return { gain: gain / kinds.length, lost: (run - (has('patience') ? 1 : 0)) * step };
+}
+/** The once-a-wall charms, at the start of a wall: an action, or null. */
+function useKit(V, P) {
+	const k = V.kit;
+	if (k.survey && !V.reached) {
+		const v = (i) => P.o(i) * oreAt(V, P, i).gain + (1 - P.o(i)) * E.NEAR[i].filter((j) => !V.cells[j]).length * 3, all = closed(V);
+		return { t: 'survey', at: all.reduce((b, i) => (v(i) > v(b) ? i : b), all[0]) };
+	}
+	if (V.charms.includes('rod') && !k.rod && !V.reached) {
+		const open = V.cells.map((c, i) => i).filter((i) => V.cells[i] && !'#~'.includes(V.cells[i].k)), mid = (i) => Math.abs(col(i) - 4) + Math.abs(row(i) - 3);
+		return { t: 'rod', at: open.reduce((b, i) => (mid(i) < mid(b) ? i : b), open[0]) };
+	}
+	return null;
+}
 /** Past the target: the tile worth its risk, or up. */
 function digOn(V, P, coins) {
 	const cost = V.lamps <= 1 ? 1e6 : V.haul + (V.lamps === 2 ? 9 : 5);
@@ -138,6 +185,8 @@ export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
 		return { a: V.reached ? { t: 'up' } : { t: 'dig', at: c[Math.floor(rnd() * c.length)] }, sure: '' };
 	}
 	const P = bot === 'middling' ? glanced(V) : sampled(V, sweeps, rnd), { chips: avg, coins } = oreWorth(V);
+	const once = V.kit ? useKit(V, P) : null;
+	if (once) return { a: once, sure: '' };
 	if (V.reached) return digOn(V, P, coins);
 	const lamp = V.lamps <= 1 ? (V.digs <= 1 ? 100 : 1e6) : 130 + 60 * V.level * (4 - Math.min(3, V.lamps)) * 0.5;
 	const heart = heartAt(V), short = V.score < V.target;
@@ -146,13 +195,19 @@ export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
 	for (const i of P.cov) {
 		if (V.boss === 'heart' && !short && !V.heart && !heart.includes(i)) continue;   // (only the Heart is left to find)
 		const o = P.o(i) * (wanted(i) ? 1 : 0.15), hard = hardAt(V, i) === 'h', bag = V.bags && V.bags[i] === '1';
-		const v = (o * avg * V.mult + o * avg * 1.5 - (hard ? 0 : P.g(i) * (bag ? 20 : lamp)) - (1 - o) * (V.mult - 1) * avg * 0.8 + E.NEAR[i].filter((j) => !V.cells[j]).length * 0.6) * (hard ? 0.5 : 1)
+		const K = V.kit ? oreAt(V, P, i) : { gain: avg * V.mult, lost: V.mult - 1 };
+		const v = (o * K.gain + o * avg * 1.5 - (hard ? 0 : P.g(i) * (bag ? 20 : lamp)) - (1 - o) * K.lost * avg * 0.8 + E.NEAR[i].filter((j) => !V.cells[j]).length * 0.6) * (hard ? 0.5 : 1)
 			+ (heart.includes(i) ? 40 * V.mult / heart.length * (V.digs <= 4 ? 4 : 1) : 0);
 		if (v > best) { best = v; at = i; }
 	}
 	const tool = V.belt && V.belt.length ? useBelt(V, P, at, lamp) : null;
 	if (tool) return { a: tool, sure: '' };
 	const out = V.digs <= 0;
+	// A Blaster's dynamite scores with the run: thrown where it opens the most ore, as soon as that is 2 or more.
+	if (V.kit && V.dynamite > 0 && V.charms.includes('blaster')) {
+		const n = (i) => [i, ...E.NEAR[i]].reduce((t, j) => t + (V.cells[j] ? 0 : P.o(j)), 0), b = V.cells.map((c, i) => i).reduce((m, i) => (n(i) > n(m) ? i : m), 0);
+		if (n(b) >= 2) return { a: { t: 'blast', at: b }, sure: '' };
+	}
 	// Dynamite, when the best dig is a poor one: for the gas it burns and the tiles it opens. The ore it takes at x1 is ore
 	// the streak never gets, so not where what is left would no longer reach the target.
 	if (V.dynamite > 0 && (out || (P.o(at) < 0.55 && short))) {
@@ -172,9 +227,10 @@ export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
 }
 /** Buys what a bot buys, and goes down. (From rules 5 on: charms first, then the rest in the order shown; no: things it leaves.) */
 export function shopping(S, shop = 'all', no = []) {
+	if (S.kit && S.level === E.LEVELS - 1 && S.charms.includes('piggy')) E.act(S, { t: 'sell', i: S.charms.indexOf('piggy') });
 	const first = (o) => (S.belt && o && o.t === 'charm' ? 0 : 1);
 	for (let pass = 0; pass < 3 && shop !== 'none'; pass++) {
-		S.offers.map((o, i) => [o, i]).sort((a, b) => first(a[0]) - first(b[0])).forEach(([o, i]) => { if (o && !no.includes(o.id) && !(o.id === 'timber' && S.charms.includes('steady')) && (shop !== 'all' ? o.id === shop : o.id !== 'oil' || S.lamps < 3)) E.act(S, { t: 'buy', i }); });
+		S.offers.map((o, i) => [o, i]).sort((a, b) => first(a[0]) - first(b[0])).forEach(([o, i]) => { if (o && !no.includes(o.id) && !(S.kit && o.id === 'piggy' && S.level > 4) && !(o.id === 'timber' && S.charms.includes('steady')) && (shop !== 'all' ? o.id === shop : o.id !== 'oil' || S.lamps < 3)) E.act(S, { t: 'buy', i }); });
 		if (shop !== 'all' || S.coins < E.rerollCost(S) + 6 || !E.act(S, { t: 'reroll' }).ok) break;
 	}
 	E.act(S, { t: 'next' });

@@ -18,10 +18,13 @@
 // swallowed): what it held is lost, and it counts for nothing.
 // Rules 5 (stage 5): THE TOOL BELT. 4 places for any mix of TOOLS, dynamite among them; using one costs no dig. Out of digs
 // is not the end while a tool on the belt could still dig. The shop has one offer more, and sells Assay Papers too.
+// Rules 6 (stage 6): CHARMS THAT DO SOMETHING. Six that were only a bonus have a mechanic of their own (CHARMS6), and there
+// are 13 new ones: six that read the wall, seven about the run of ore. S.kit is what they remember.
 // A change to any number or rule here needs the next rules number: gate it on S.rev, and leave what older numbers do.
 //
 // The record's letters are rules 1's ('d'+tile, 'k'+tile, 'b'+offer, 'x', 's'+charm, 'n') and 'u': go up;
-// from rules 5 't'+tool(+tile): use a tool (dynamite stays 'k'+tile), 'o'+place: sell a tool.
+// from rules 5 't'+tool(+tile): use a tool (dynamite stays 'k'+tile), 'o'+place: sell a tool;
+// from rules 6 'w'+tile: ask the Dowsing Rod, 'y'+tile: the Surveyor opens a tile.
 import { LEVELS, W, H, TILES, LAMPS, MAX_LAMPS, MAX_CHARMS, OFFERS, REROLL, ENTRANCE, ORES, CHARMS, GOODS, STARS, NEAR, hash, cleanSeed, fmt } from './rules1.js';
 
 export const FIRST_REV = 3;
@@ -72,7 +75,9 @@ export const BOSS_PAY = 5, BOSS_CHARM = 6;   // the shop after a boss has a char
 export const FLOOD_EVERY = 4, CREEP_EVERY = 4, SLEEP = 5, BLAST_NOISE = 3, SEEN = 6, FOOLS = 4;
 // from: the first level it can be on (the ones from 8 are the last level's). mul: what the boss level's target
 // (BOSS_TARGETS) is multiplied by.
-export const BOSS_TARGETS = Object.freeze({ 2: 200, 4: 250, 6: 1050, 8: 1080 });
+// (Levels 4 and 8 were where most careful runs ended: rules 6 ask a little less there.)
+export const BOSS_TARGETS = Object.freeze({ 2: 200, 4: 215, 6: 1050, 8: 1000 });
+const TARGETS_TO5 = Object.freeze({ ...BOSS_TARGETS, 4: 250, 8: 1080 });
 export const BOSSES = Object.freeze({
 	seam: { name: 'The Narrow Seam', from: 2, mul: 1.1, text: 'You can only dig tiles that touch an open one' },
 	store: { name: 'The Company Store', from: 2, mul: 1, text: 'Every dig costs 1 coin. With no coins, a dig costs 2 digs' },
@@ -111,8 +116,37 @@ const TOOL_IDS = Object.keys(TOOLS);
 /** Assay Papers: each raises one kind of ore for the run. */
 export const PAPERS = Object.freeze(Object.fromEntries([['c', 10], ['s', 15], ['g', 25], ['m', 40]].map(([ore, chips]) => ['assay_' + ore, { id: 'assay_' + ore, ore, chips, name: ORES[ore].name + ' Papers', price: 4, text: ORES[ore].name + ' is worth +' + chips + ' Chips, for the run' }])));
 const CHARMS5 = Object.freeze({ ...CHARMS, blaster: { ...CHARMS.blaster, text: '+1 dynamite at the start of every level, if the belt has room' } });
+// ---------- the charms of rules 6 ----------
+export const CHARM_REV = 6;
+export const MULE = 4, GEO_CHIPS = 15, WIND = 4, VEIN = 2, RUNG = 2, FAITH = 4, PICK = 4;
+const CHARMS6 = Object.freeze(Object.fromEntries([
+	['canary', 'Canary', 6, CHARMS.canary.text],
+	['geologist', 'Geologist', 5, 'An ore scores +' + GEO_CHIPS + ' Chips for each gas touching it, found or not'],
+	['pack', 'Mule', 6, 'Up to ' + MULE + ' digs you did not use come along to the next wall'],
+	['prospector', 'Prospector', 7, CHARMS.prospector.text],
+	['copper', 'Copper Top', 5, 'Copper scores the Chips of every open Copper connected to it, too'],
+	['lucky', 'Lucky Strike', 6, CHARMS.lucky.text],
+	['steady', 'Steady Hands', 7, CHARMS.steady.text],
+	['cutter', 'Gem Cutter', 7, 'Gold and Gems score at your best Mult of the wall, even one you reach after them'],
+	['lastdig', 'Last Light', 6, CHARMS.lastdig.text],
+	['blaster', 'Blaster', 6, 'Ore opened by dynamite scores with your run of ore, and adds to it'],
+	['piggy', 'Piggy Bank', 4, 'Takes 1 coin at the start of each wall. Sold, it gives back double, and 1 coin more for each boss beaten with it'],
+	['oldmap', 'Old Map', 4, 'Each wall starts with the ore of one row and one column counted'],
+	['loupe', 'Loupe', 6, 'An open tile also shows the best kind of ore touching it'],
+	['rod', 'Dowsing Rod', 5, 'Once a wall, point at an open tile: it says how many steps away the nearest hidden Gold or Gem is'],
+	['echo', 'Echo', 5, 'When you open a free pocket, one hidden ore somewhere on the wall is shown'],
+	['moth', 'Moth', 5, 'An empty dig shows every gas touching that tile'],
+	['surveyor', 'Surveyor', 6, 'Before your first dig on a wall, open one tile for free. Gas can’t be there'],
+	['wind', 'Second Wind', 6, 'When a run of ' + WIND + ' or more breaks, your next ore starts at half of it'],
+	['strongbox', 'Strongbox', 7, 'Your run of ore waits in it when you go up. The first ore of the next wall scores with all of it, once'],
+	['vein', 'Follow the Vein', 6, 'An ore touching the last ore you dug counts as ' + VEIN + ' in your run'],
+	['ladder', 'Ladder', 7, 'Each step up from the ore before (Copper, Silver, Gold, Gem) adds ' + RUNG + ' Mult. A step down starts again'],
+	['faith', 'Blind Faith', 5, 'An ore with no open tile beside it counts as ' + FAITH + ' in your run'],
+	['echopick', 'Echoing Pick', 8, 'Every fourth ore in a run scores twice'],
+	['patience', 'Patience', 5, 'Each empty dig makes your next ore count 1 more in your run'],
+].map(([id, name, price, text]) => [id, Object.freeze({ id, name, price, text })])));
 /** The charms and the goods as the rules of this number have them. */
-export const charmsOf = (rev) => (rev >= BELT_REV ? CHARMS5 : CHARMS);
+export const charmsOf = (rev) => (rev >= CHARM_REV ? CHARMS6 : rev >= BELT_REV ? CHARMS5 : CHARMS);
 const GOODS5 = Object.freeze({ ...TOOLS, oil: GOODS.oil, bigpack: GOODS.bigpack, ...PAPERS });
 export const goodsOf = (rev) => (rev >= BELT_REV ? GOODS5 : GOODS);
 /** The tiles a drill goes through from this one down (a pillar stops it). isPillar(tile) */
@@ -127,6 +161,7 @@ function sifted(S) {
 const A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 function next(state) { const a = (state + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return [a, ((t ^ (t >>> 14)) >>> 0) / 4294967296]; }
 function roll(S) { const [a, v] = next(S.rs); S.rs = a; return v; }
+const RANK = { c: 0, s: 1, g: 2, m: 3 };
 const isOre = (c) => c === 'c' || c === 's' || c === 'g' || c === 'm';
 const put = (s, i, c) => s.slice(0, i) + c + s.slice(i + 1);
 const MID = (W - 1) / 2;   // the middle column
@@ -158,9 +193,16 @@ export function makeWall(seed, level, boss = '') {
 const clues = (S, i) => { let gas = 0, ore = 0; for (const j of NEAR[i]) { if (S.open[j] !== '0') continue; const c = S.wall[j]; if (c === '*') gas++; else if (isOre(c) || c === 'f') ore++; } return { gas, ore }; };
 /** Does an open tile show one number (gas and ore added together)? */
 export const isDim = (S, i) => (layerOf(S.level) === 4 && S.lit[i] !== '1') || NEAR[i].some((j) => S.wall[j] === '#');
+/** The best ore a closed tile beside this one holds, '' if none does (the Loupe: fool's gold is none). */
+const bestBeside = (S, i) => { let b = ''; for (const j of NEAR[i]) if (S.open[j] === '0' && isOre(S.wall[j]) && RANK[S.wall[j]] > (b ? RANK[b] : -1)) b = S.wall[j]; return b; };
 /** What an open tile shows: {gas, ore}, or {sum} where it is dim; {gas, some} in the Long Dark, {} in the Blackout; and
- *  far: the steps to the Heart, until it is found. */
+ *  far: the steps to the Heart, until it is found; best: what the Loupe sees. */
 export const shows = (S, i) => {
+	const s = numbers(S, i);
+	if (S.rev >= CHARM_REV && has(S, 'loupe') && ('gas' in s || 'sum' in s)) { const best = bestBeside(S, i); if (best) s.best = best; }
+	return s;
+};
+const numbers = (S, i) => {
 	const c = clues(S, i);
 	if (S.boss === 'blackout' && c.gas + c.ore + NEAR[i].filter((j) => S.open[j] === '0').length && !S.seen.slice(-SEEN).includes(i)) return {};
 	if (S.boss === 'longdark') return { gas: c.gas, some: c.ore > 0 };
@@ -170,16 +212,32 @@ export const shows = (S, i) => {
 
 // ---------- a run ----------
 const has = (S, id) => S.charms.includes(id);
-export const digsFor = (S) => DIGS[S.level - 1] + S.pack + (has(S, 'pack') ? 3 : 0);
-export const targetOf = (level, boss) => (boss ? Math.round(BOSS_TARGETS[level] * BOSSES[boss].mul / 20) * 20 : TARGETS[level - 1]);
-export const target = (S) => targetOf(S.level, S.boss);
+export const digsFor = (S) => DIGS[S.level - 1] + S.pack + (has(S, 'pack') ? (S.kit ? S.kit.spare : 3) : 0);
+export const targetOf = (level, boss, rev = CHARM_REV) => (boss ? Math.round((rev >= CHARM_REV ? BOSS_TARGETS : TARGETS_TO5)[level] * BOSSES[boss].mul / 20) * 20 : TARGETS[level - 1]);
+export const target = (S) => targetOf(S.level, S.boss, S.rev);
 export const rerollCost = (S) => REROLL + S.rerolls;
 export const starsFor = (S) => { const cleared = S.phase === 'won' ? LEVELS : S.level - 1; return cleared * STARS.PER_LEVEL + (S.phase === 'won' ? STARS.WIN : 0); };
-/** What an ore is worth before Mult, in a run (or the view of one). */
-export const oreChips = (S, c) => { let n = ORES[c].chips; if (c === 'c' && has(S, 'copper')) n = 40; if (S.assay) n += S.assay[c]; if ((c === 'g' || c === 'm') && has(S, 'cutter')) n *= 2; if (has(S, 'geologist')) n += 15; return n; };
-/** Open a tile that holds nothing dangerous, and every tile around a tile with nothing beside it (a free pocket). */
+/** What an ore is worth before Mult, in a run (or the view of one). From rules 6 charms add to it by where it lies (tileChips). */
+export const oreChips = (S, c) => { let n = ORES[c].chips; if (S.rev >= CHARM_REV) return n + S.assay[c]; if (c === 'c' && has(S, 'copper')) n = 40; if (S.assay) n += S.assay[c]; if ((c === 'g' || c === 'm') && has(S, 'cutter')) n *= 2; if (has(S, 'geologist')) n += 15; return n; };
+/** The open Copper a tile is connected to, itself left out. */
+export function copperBeside(S, at) {
+	const met = new Set([at]), stack = [at];
+	while (stack.length) for (const j of NEAR[stack.pop()]) if (!met.has(j) && S.wall[j] === 'c' && S.open[j] === '1') { met.add(j); stack.push(j); }
+	met.delete(at);
+	return [...met];
+}
+function tileChips(S, c, i) {
+	let n = oreChips(S, c);
+	if (S.kit) {
+		if (has(S, 'geologist')) n += GEO_CHIPS * NEAR[i].filter((j) => S.wall[j] === '*').length;
+		if (c === 'c' && has(S, 'copper')) n += oreChips(S, c) * copperBeside(S, i).length;
+	}
+	return n;
+}
+/** Open a tile that holds nothing dangerous, and every tile around a tile with nothing beside it (a free pocket). Did it open one? */
 function openFrom(S, start, opened) {
 	const stack = [start];
+	let pocket = false;
 	while (stack.length) {
 		const i = stack.pop();
 		if (S.open[i] !== '0') continue;
@@ -188,26 +246,40 @@ function openFrom(S, start, opened) {
 		if (S.wall[i] !== '.' || c.gas || c.ore) S.seen.push(i);
 		if (S.wall[i] !== '.' || c.gas || c.ore) continue;
 		S.lit = put(S.lit, i, '1');
-		for (const j of NEAR[i]) { S.lit = put(S.lit, j, '1'); if (S.open[j] === '0' && S.wall[j] !== 'H') stack.push(j); }   // (the Heart has to be dug)
+		for (const j of NEAR[i]) { S.lit = put(S.lit, j, '1'); if (S.open[j] === '0' && S.wall[j] !== 'H') { stack.push(j); pocket = true; } }   // (the Heart has to be dug)
 	}
+	return pocket;
 }
 function startLevel(S) {
 	S.boss = S.rev >= BOSS_REV ? bossFor(S.seed, S.level) : '';
 	const m = makeWall(S.seed, S.level, S.boss);
 	S.wall = m.wall; S.hard = m.hard; S.layout = m.layout; S.flip = m.flip;   // hard: '1' uncracked, '2' cracked
 	S.open = [...m.wall].map((c) => (c === '#' ? '1' : '0')).join(''); S.lit = '0'.repeat(TILES);
-	S.score = 0; S.digs = digsFor(S); S.streak = 0; S.ores = 0; S.gasHits = 0; S.dug = 0; S.haul = 0; S.reached = false;
-	if (S.belt) { S.peek = S.bags = '0'.repeat(TILES); S.rows = '0'.repeat(H); S.cols = '0'.repeat(W); if (has(S, 'blaster') && S.belt.length < BELT) S.belt.push('dynamite'); }
+	S.score = 0; S.digs = digsFor(S); const run = S.streak; S.streak = 0; S.ores = 0; S.gasHits = 0; S.dug = 0; S.haul = 0; S.reached = false;
+	if (S.belt) { S.peek = S.bags = '0'.repeat(TILES); S.rows = '0'.repeat(H); S.cols = '0'.repeat(W); if (!S.kit && has(S, 'blaster') && S.belt.length < BELT) S.belt.push('dynamite'); }
 	else if (has(S, 'blaster')) S.dynamite++;
 	S.bs = hash('bossroll:' + S.seed + ':' + S.level); S.water = 0; S.noise = 0; S.heart = false; S.halves = [0, 0]; S.seen = [];
 	openFrom(S, ENTRANCE, []);
 	for (const j of NEAR[ENTRANCE]) S.lit = put(S.lit, j, '1');
+	if (S.kit) startKit(S, run);
 }
+/** What the charms remember. run: the ores in the run; stored: Patience; wind: where Second Wind starts; last: the last ore dug;
+ *  rung, climb: the Ladder; top: the best Mult of the wall; aside: what Gem Cutter raises with it, [tile, chips]; box: the run in the Strongbox; rod: what
+ *  the Dowsing Rod said; survey: may the Surveyor still open a tile? spare: the Mule's digs; took, bosses: the Piggy Bank;
+ *  rs: Echo's rolls. The last four but one outlive a wall. */
+const newKit = () => ({ run: 0, stored: 0, wind: 0, last: -1, rung: -1, climb: 0, top: 1, aside: [], box: 0, rod: null, survey: false, spare: 0, took: 0, bosses: 0, rs: 0 });
+function startKit(S, run) {
+	const k = S.kit;
+	S.kit = { ...newKit(), box: has(S, 'strongbox') ? run : 0, took: k.took, bosses: k.bosses, spare: k.spare, survey: has(S, 'surveyor'), rs: hash('kit:' + S.seed + ':' + S.level) };
+	if (has(S, 'oldmap')) { const y = Math.floor(kitRoll(S) * H), x = Math.floor(kitRoll(S) * W); S.rows = put(S.rows, y, '1'); S.cols = put(S.cols, x, '1'); }
+	if (has(S, 'piggy') && S.coins > 0) { S.coins--; S.kit.took++; }
+}
+const kitRoll = (S) => { const [a, v] = next(S.kit.rs); S.kit.rs = a; return v; };
 /** The shop from rules 5 on: nothing twice, and a tool where the thing rolled is there already. */
 function beltOffers(S) {
 	const out = [], taken = new Set(S.charms), beaten = !!S.boss && !S.rerolls;
 	for (let i = 0; i < BELT_OFFERS; i++) {
-		const free = Object.values(CHARMS5).filter((c) => !taken.has(c.id)), sure = beaten && !i, v = roll(S), r = sure ? 0 : v;
+		const free = Object.values(charmsOf(S.rev)).filter((c) => !taken.has(c.id)), sure = beaten && !i, v = roll(S), r = sure ? 0 : v;
 		const list = (l) => l.filter((x) => !taken.has(x.id)), one = (l) => l[Math.floor(roll(S) * l.length)];
 		if (r < 0.42 && free.length) { const c = one(sure ? free.filter((x) => x.price >= BOSS_CHARM) : free); taken.add(c.id); out.push({ t: 'charm', id: c.id, price: c.price }); continue; }
 		let pool = r < 0.72 ? [] : r < 0.84 ? Object.values(PAPERS) : r < 0.93 ? [GOODS.oil] : [GOODS.bigpack];
@@ -234,18 +306,20 @@ export function create(seed, rev = FIRST_REV) {
 	const S = { v: 1, rev, seed: s, level: 1, phase: 'play', wall: '', open: '', hard: '', lit: '', layout: '', flip: false, charms: [], lamps: LAMPS, dynamite: 1, pack: 0,
 		coins: 4, score: 0, total: 0, best: 0, digs: 0, streak: 0, ores: 0, gasHits: 0, dug: 0, haul: 0, reached: false, n: 0, offers: [], rerolls: 0, rs: hash('deepvein:' + s), acts: '', last: null };
 	if (rev >= BELT_REV) { delete S.dynamite; Object.assign(S, { belt: ['dynamite'], timber: 0, assay: { c: 0, s: 0, g: 0, m: 0 } }); }   // (peek, bags: tiles; rows, cols: sifted. startLevel sets them)
+	if (rev >= CHARM_REV) S.kit = newKit();
 	startLevel(S);
 	return S;
 }
 /** What going up now pays, part by part. */
 export function payFor(S) {
-	const p = { base: BASE_PAY, digs: Math.floor(S.digs / 2), haul: S.haul, piggy: has(S, 'piggy') ? Math.min(5, Math.floor(S.coins / 5)) : 0 };
+	const p = { base: BASE_PAY, digs: Math.floor(S.digs / 2), haul: S.haul, piggy: !S.kit && has(S, 'piggy') ? Math.min(5, Math.floor(S.coins / 5)) : 0 };
 	if (S.boss) p.boss = BOSS_PAY;
 	return { ...p, all: p.base + p.digs + p.haul + p.piggy + (p.boss || 0) };
 }
 function goUp(S) {
 	const pay = payFor(S).all;
 	S.coins += pay; S.last.pay = pay;
+	if (S.kit) { S.kit.spare = Math.min(MULE, S.digs); if (S.boss && has(S, 'piggy')) S.kit.bosses++; }
 	if (S.level >= LEVELS) S.phase = 'won'; else { S.phase = 'shop'; S.rerolls = 0; S.offers = makeOffers(S); }
 }
 const lose = (S, why) => { S.phase = 'lost'; S.last.why = why; };
@@ -294,21 +368,94 @@ const inReach = (S, at) => S.boss !== 'seam' || NEAR[at].some((j) => S.open[j] =
 const knownGas = (S, i) => S.wall[i] === '*' && (S.hard[i] === '2' || (!!S.peek && S.peek[i] === '1'));
 /** Out of digs: has the belt something that still opens a tile? */
 const toolLeft = (S) => !!S.belt && S.belt.some((id) => id === 'dynamite' || id === 'coffee' || (id === 'drill' && [...S.open].some((o, i) => o === '0' && !knownGas(S, i) && inReach(S, i))));
-/** An ore dug, by hand or by a drill: {chips, mult, gained}. */
-function oreDug(S, c, last) {
-	S.streak++; S.ores++;
-	const chips = oreChips(S, c);
-	let mult = 1 + (S.streak - 1) * (has(S, 'prospector') ? 2 : 1);
+/** What an ore at this tile adds to the run of ore. */
+function counts(S, i) {
+	const k = S.kit;
+	let n = has(S, 'faith') && !NEAR[i].some((j) => S.open[j] === '1' && S.wall[j] !== '#' && S.wall[j] !== '~') ? FAITH : has(S, 'vein') && NEAR[i].includes(k.last) ? VEIN : 1;
+	n += k.stored; k.stored = 0;
+	if (k.wind) { n += k.wind - 1; k.wind = 0; }
+	return n;
+}
+/** An ore dug, by hand, by a drill or by a Blaster's dynamite: {chips, mult, gained}, and with Gem Cutter more: what the
+ *  gold and gems of before gain by it. */
+function oreDug(S, c, last, i) {
+	const k = S.kit;
+	S.streak += k ? counts(S, i) : 1; S.ores++;
+	let chips = tileChips(S, c, i), mult = 1 + (S.streak - 1 + (k ? k.box : 0)) * (has(S, 'prospector') ? 2 : 1);
+	if (k) {
+		k.run++; k.last = i; k.box = 0;
+		if (RANK[c] < k.rung) k.climb = 0; else if (k.rung >= 0 && RANK[c] > k.rung) k.climb++;
+		k.rung = RANK[c];
+		if (has(S, 'ladder')) mult += RUNG * k.climb;
+	}
 	if (S.ores === 1 && has(S, 'lucky')) mult *= 3;
 	if (last && has(S, 'lastdig')) mult *= 3;
-	return { chips, mult, gained: chips * mult };
+	if (!k) return { chips, mult, gained: chips * mult };
+	const o = { more: 0, twice: has(S, 'echopick') && k.run % PICK === 0 };
+	if (o.twice) chips *= 2;
+	if (mult > k.top) { for (const [j, n] of k.aside) { const up = n * (mult - k.top); o.more += up; half(S, j, up); } k.top = mult; }
+	return { ...o, chips, ...putAside(S, c, i, chips, mult) };
 }
-/** An empty tile dug: the run of ore ends (fool's gold ends any; finding the Heart is no empty dig). Did timber hold it? */
-function emptyDug(S, c) {
-	if (c === 'H' || (c !== 'f' && has(S, 'steady'))) return false;
-	if (c !== 'f' && S.timber > 0 && S.streak) { S.timber--; return true; }
+/** With Gem Cutter, gold and gems score at the best Mult of the wall, and are remembered. */
+function putAside(S, c, i, chips, mult) {
+	if (S.kit && RANK[c] > 1 && has(S, 'cutter')) { S.kit.aside.push([i, chips]); mult = S.kit.top; }
+	return { mult, gained: chips * mult };
+}
+/** Chips scored at a tile count for its half, on the Fault Line. */
+function half(S, i, n) { if (S.boss === 'fault') for (const k of halfOf(i)) S.halves[k] += n; }
+function endRun(S) {
+	if (S.kit) { if (S.streak >= WIND && has(S, 'wind')) S.kit.wind = S.streak >> 1; S.kit.run = 0; }
 	S.streak = 0;
+}
+/** Shows what closed tiles hold, if they were not known: the ones it did. */
+function reveal(S, list) { const news = list.filter((i) => S.open[i] === '0' && S.peek[i] !== '1' && !knownGas(S, i)); for (const i of news) S.peek = put(S.peek, i, '1'); return news; }
+/** An empty tile dug: the run of ore ends (fool's gold ends any; finding the Heart is no empty dig). Did timber hold it?
+ *  shown: gets the tiles a Moth finds. */
+function emptyDug(S, c, i, shown) {
+	if (c === 'H') return false;
+	if (S.kit) { if (has(S, 'patience')) S.kit.stored++; if (has(S, 'moth')) shown.push(...reveal(S, NEAR[i].filter((j) => S.wall[j] === '*'))); }
+	if (c !== 'f' && has(S, 'steady')) return false;
+	if (c !== 'f' && S.timber > 0 && S.streak) { S.timber--; return true; }
+	endRun(S);
 	return false;
+}
+/** A free pocket was opened: Echo shows an ore. */
+function echo(S, shown) {
+	if (!S.kit || !has(S, 'echo')) return;
+	const ore = [...S.wall].map((c, i) => i).filter((i) => isOre(S.wall[i]) && S.open[i] === '0' && S.peek[i] !== '1');
+	if (ore.length) shown.push(...reveal(S, [ore[Math.floor(kitRoll(S) * ore.length)]]));
+}
+/** The two charms that are used, once a wall. Returns why not, '' when it was. */
+function useCharm(S, t, at) {
+	if (S.phase !== 'play') return 'not now';
+	const id = t === 'rod' ? 'rod' : 'surveyor', shown = [];
+	if (!S.kit || !has(S, id)) return 'you have no such charm';
+	if (!Number.isInteger(at) || at < 0 || at >= TILES) return 'no such tile';
+	const L = { n: S.n + 1, level: S.level, t, at, opened: [], found: '', chips: 0, mult: 1, gained: 0, hit: false, saved: false, cracked: false, haul: 0, pay: 0, why: '' };
+	if (t === 'rod') {
+		if (S.kit.rod) return 'once a wall';
+		if (S.open[at] !== '1' || S.wall[at] === '#' || S.wall[at] === '~') return 'point at an open tile';
+		const far = [...S.wall].map((c, i) => (RANK[c] > 1 && S.open[i] === '0' ? steps(at, i) : 99)), n = Math.min(...far);
+		S.kit.rod = { at, far: n === 99 ? 0 : n }; L.far = S.kit.rod.far;
+	} else {
+		if (!S.kit.survey) return 'once a wall';
+		if (S.dug) return 'only before your first dig';
+		if (S.open[at] !== '0') return 'that tile is already open';
+		if (S.wall[at] === '*') {   // (the gas goes where no number tells of it yet)
+			const room = [...S.wall].map((c, i) => i).filter((i) => S.wall[i] === '.' && S.open[i] === '0'), far = room.filter((i) => !NEAR[i].some((j) => S.open[j] === '1' && S.wall[j] !== '#') && S.peek[i] !== '1'), list = far.length ? far : room;
+			S.wall = put(put(S.wall, at, '.'), list[Math.floor(kitRoll(S) * list.length)], '*');
+		}
+		const c = S.wall[at], digOn = S.reached;
+		S.kit.survey = false; L.found = c;
+		if (isOre(c)) { const o = oreDug(S, c, false, at); L.chips = o.chips; L.mult = o.mult; L.gained = o.gained; L.more = o.more; if (o.twice) L.twice = true; half(S, at, o.gained); if (digOn) L.haul = HAUL[c]; }
+		if (openFrom(S, at, L.opened)) echo(S, shown);
+		if (L.opened.some((i) => S.wall[i] === 'H')) S.heart = true;
+		S.haul += L.haul; S.score += L.gained + (L.more || 0); S.total += L.gained + (L.more || 0); S.best = Math.max(S.best, L.gained);
+	}
+	if (shown.length) L.shown = shown;
+	S.n++; S.last = L; S.acts += (t === 'rod' ? 'w' : 'y') + A64[at];
+	settle(S);
+	return '';
 }
 /** Uses a tool from the belt (dynamite: act's blast). Returns why not, '' when it was used. */
 function useTool(S, id, at) {
@@ -340,30 +487,36 @@ function useTool(S, id, at) {
 		if (knownGas(S, at)) return 'there is gas in there';
 		const digOn = S.reached;
 		L.got = []; L.through = [];
+		let pocket = false; const shown = [];
 		for (const i of drillLine(at, (j) => S.wall[j] === '#')) {
 			if (!shut(i)) continue;
 			const c = S.wall[i];
 			if (c === '*') { S.peek = put(S.peek, i, '1'); L.stop = i; break; }
 			L.through.push(i);
 			if (isOre(c)) {
-				const o = oreDug(S, c, false);
+				const o = oreDug(S, c, false, i);
 				L.gained += o.gained; L.got.push([i, o.gained]); if (digOn) L.haul += HAUL[c];
-				if (S.boss === 'fault') for (const k of halfOf(i)) S.halves[k] += o.gained;
-			} else if (emptyDug(S, c)) L.timber = true;
-			openFrom(S, i, L.opened);
+				if (o.more) L.more = (L.more || 0) + o.more;
+				half(S, i, o.gained);
+			} else if (emptyDug(S, c, i, shown)) L.timber = true;
+			pocket = openFrom(S, i, L.opened) || pocket;
 		}
+		if (pocket) echo(S, shown);
+		if (shown.length) L.shown = shown;
 		if (L.opened.some((i) => S.wall[i] === 'H')) S.heart = true;
 	}
 	S.belt.splice(S.belt.indexOf(id), 1); S.n++; S.last = L;
 	if (id === 'drill') {
 		const did = S.boss ? bossTurn(S, { t: 'tool', at }, false) : null;
 		if (did) L.boss = did;
-		S.haul += L.haul; S.score += L.gained; S.total += L.gained; S.best = Math.max(S.best, L.gained);
+		S.haul += L.haul; S.score += L.gained + (L.more || 0); S.total += L.gained + (L.more || 0); S.best = Math.max(S.best, L.gained);
 	}
 	S.acts += 't' + A64[TOOL_IDS.indexOf(id)] + (tool.aim ? A64[at] : '');
 	settle(S);
 	return '';
 }
+/** What a charm sells for. */
+export const sellPrice = (S, id) => Math.floor(charmsOf(S.rev)[id].price / 2) + (S.kit && id === 'piggy' ? S.kit.took * 2 + S.kit.bosses : 0);
 function settle(S) {
 	const need = halfTarget(S), left = (ok) => [...S.wall].some((c, i) => isOre(c) && S.open[i] === '0' && ok(i));
 	if (S.boss === 'fault' ? S.halves.every((n) => n >= need) : S.score >= target(S) && (S.boss !== 'heart' || S.heart)) S.reached = true;
@@ -390,11 +543,16 @@ export function act(S, a) {
 		const why = useTool(S, a.id, a.at == null ? -1 : +a.at);
 		return why ? no(why) : { ok: true, opened: S.last.opened, gained: S.last.gained, hit: false };
 	}
+	if (a.t === 'rod' || a.t === 'survey') {
+		const why = useCharm(S, a.t, a.at == null ? -1 : +a.at);
+		return why ? no(why) : { ok: true, opened: S.last.opened, gained: S.last.gained, hit: false };
+	}
 	if (a.t === 'dig' || a.t === 'blast' || a.t === 'tool') {
 		if (S.phase !== 'play') return no('not now');
 		const at = a.at | 0;
 		if (at !== +a.at || at < 0 || at >= TILES) return no('no such tile');
-		const opened = [], digOn = S.reached, score = (i, n) => { if (S.boss === 'fault') for (const k of halfOf(i)) S.halves[k] += n; };
+		const opened = [], shown = [], digOn = S.reached;
+		let pocket = false, more = 0, twice = false, got = null;
 		let gained = 0, hit = false, mult = 1, chips = 0, saved = false, cracked = false, haul = 0, held = false, timber = false;
 		if (a.t === 'dig') {
 			if (S.wall[at] === '#') return no('a pillar cannot be dug');
@@ -407,16 +565,16 @@ export function act(S, a) {
 			if (S.hard[at] === '1') { S.hard = put(S.hard, at, '2'); cracked = true; }   // (the streak is left as it is)
 			else if (c === '*' && S.bags && S.bags[at] === '1') { hit = held = true; S.open = put(S.open, at, '1'); opened.push(at); }
 			else if (c === '*') {
-				hit = true; S.streak = 0; S.gasHits++; S.haul = 0;
+				hit = true; endRun(S); S.gasHits++; S.haul = 0;
 				if (S.gasHits === 1 && has(S, 'canary')) saved = true; else S.lamps--;
 				S.open = put(S.open, at, '1'); opened.push(at);
 			} else if (isOre(c)) {
-				({ chips, mult, gained } = oreDug(S, c, lastDig)); score(at, gained);
+				({ chips, mult, gained, more = 0, twice = false } = oreDug(S, c, lastDig, at)); half(S, at, gained);
 				if (digOn) haul = HAUL[c];
-				openFrom(S, at, opened);
+				pocket = openFrom(S, at, opened);
 			} else {
-				timber = emptyDug(S, c);
-				openFrom(S, at, opened);
+				timber = emptyDug(S, c, at, shown);
+				pocket = openFrom(S, at, opened);
 			}
 			S.acts += 'd' + A64[at];
 		} else {
@@ -426,21 +584,30 @@ export function act(S, a) {
 			for (const j of [at, ...NEAR[at]]) {
 				if (S.open[j] !== '0') continue;
 				const c = S.wall[j];
-				if (isOre(c)) { S.ores++; gained += oreChips(S, c); score(j, oreChips(S, c)); if (digOn) haul += HAUL[c]; }
-				if (c === '.') openFrom(S, j, opened); else { if (c !== '*') S.seen.push(j); S.open = put(S.open, j, '1'); opened.push(j); }
+				if (isOre(c)) {
+					const o = S.kit && has(S, 'blaster') ? oreDug(S, c, false, j) : { more: 0, ...putAside(S, c, j, tileChips(S, c, j), 1) };
+					if (!S.kit || !has(S, 'blaster')) S.ores++; else (got = got || []).push([j, o.gained]);
+					gained += o.gained; more += o.more; half(S, j, o.gained); if (digOn) haul += HAUL[c];
+				}
+				if (c === '.') pocket = openFrom(S, j, opened) || pocket; else { if (c !== '*') S.seen.push(j); S.open = put(S.open, j, '1'); opened.push(j); }
 			}
 			chips = gained;
 			S.acts += 'k' + A64[at];
 		}
+		if (pocket) echo(S, shown);
 		if (opened.some((i) => S.wall[i] === 'H')) S.heart = true;
 		const found = cracked ? '' : S.wall[at];
 		const did = S.boss ? bossTurn(S, { t: a.t === 'dig' ? 'dig' : 'blast', at }, !cracked && (found === '.' || hit)) : null;
-		S.haul += haul; S.score += gained; S.total += gained; S.best = Math.max(S.best, gained);
+		S.haul += haul; S.score += gained + more; S.total += gained + more; S.best = Math.max(S.best, gained);
 		S.n++;
 		S.last = { n: S.n, level: S.level, t: a.t === 'dig' ? 'dig' : 'blast', at, opened, found, chips, mult, gained, hit, saved, cracked, haul, pay: 0, why: '' };
 		if (did) S.last.boss = did;
 		if (held) S.last.held = true;
 		if (timber) S.last.timber = true;
+		if (more) S.last.more = more;
+		if (twice) S.last.twice = true;
+		if (got) S.last.got = got;
+		if (shown.length) S.last.shown = shown;
 		settle(S);
 		return { ok: true, opened, gained, hit };
 	}
@@ -467,7 +634,7 @@ export function act(S, a) {
 	if (a.t === 'sell') {
 		const i = a.i | 0, id = S.charms[i];
 		if (!id || i !== +a.i) return no('nothing there');
-		S.charms.splice(i, 1); S.coins += Math.floor(CHARMS[id].price / 2); S.acts += 's' + A64[i];
+		S.coins += sellPrice(S, id); S.charms.splice(i, 1); if (S.kit && id === 'piggy') S.kit.took = S.kit.bosses = 0; S.acts += 's' + A64[i];
 		return { ok: true };
 	}
 	if (a.t === 'drop' && S.belt) {   // (sells a tool)
@@ -504,8 +671,8 @@ export function view(S) {
 	const hard = [...S.hard].map((h, i) => (h === '0' || S.open[i] === '1' ? '.' : h === '1' ? 'h' : S.wall[i] === '*' ? 'g' : 'r')).join('');
 	return { v: S.v, rev: S.rev, run: hash('run:' + S.seed).toString(36), ...bossView(S), level: S.level, levels: LEVELS, phase: S.phase, w: W, h: H, cells, hard, layer: layerOf(S.level), layout: S.layout, flip: S.flip, oresLeft, gasLeft,
 		charms: S.charms.slice(), lamps: S.lamps, dynamite: S.belt ? S.belt.filter((id) => id === 'dynamite').length : S.dynamite, pack: S.pack, coins: S.coins, score: S.score, target: target(S), total: S.total, best: S.best,
-		digs: S.digs, streak: S.streak, mult: 1 + S.streak * (has(S, 'prospector') ? 2 : 1), reached: S.reached, haul: S.haul, pay: S.phase === 'play' && S.reached ? payFor(S) : null, n: S.n,
-		offers: S.offers.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), last: S.last ? { ...S.last, opened: S.last.opened.slice() } : null, stars: starsFor(S), ...beltView(S) };
+		digs: S.digs, streak: S.streak, mult: 1 + (S.streak + (S.kit ? S.kit.stored + S.kit.box + Math.max(0, S.kit.wind - 1) : 0)) * (has(S, 'prospector') ? 2 : 1), reached: S.reached, haul: S.haul, pay: S.phase === 'play' && S.reached ? payFor(S) : null, n: S.n,
+		offers: S.offers.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), last: S.last ? { ...S.last, opened: S.last.opened.slice() } : null, stars: starsFor(S), ...beltView(S), ...kitView(S) };
 }
 /** The belt, and what tools have told of this wall. peek: of a closed tile, the letter of what it is known to hold ('.' an
  *  empty one, ' ' not known); bags: '1' where sandbags lie; rows, cols: hidden ore in each one sifted, or null. */
@@ -513,6 +680,12 @@ function beltView(S) {
 	if (!S.belt) return {};
 	const shut = (i) => S.open[i] === '0';
 	return { belt: S.belt.slice(), timber: S.timber, assay: { ...S.assay }, ...sifted(S), peek: [...S.peek].map((p, i) => (p === '1' && shut(i) ? S.wall[i] : ' ')).join(''), bags: [...S.bags].map((b, i) => (b === '1' && shut(i) ? '1' : '0')).join('') };
+}
+/** What the charms remember, as the player may know it. */
+function kitView(S) {
+	if (!S.kit) return {};
+	const { rs, aside, survey, ...k } = S.kit;
+	return { kit: { ...k, rod: k.rod ? { ...k.rod } : null, survey: survey && !S.dug, aside: aside.reduce((n, a) => n + a[1], 0) } };
 }
 /** The boss a run is at or comes to next, and how it stands. ahead: the level it is on. */
 function bossView(S) {
@@ -554,6 +727,8 @@ export function replay(seed, acts, upTo = Infinity, rev = FIRST_REV) {
 		else if (c === 'o') a = { t: 'drop', i: idx() };
 		else if (c === 't') { const id = TOOL_IDS[idx()]; if (!id || id === 'dynamite') return null; a = TOOLS[id].aim ? { t: 'tool', id, at: idx() } : { t: 'tool', id }; }
 		else if (c === 'n') a = { t: 'next' };
+		else if (c === 'w') a = { t: 'rod', at: idx() };
+		else if (c === 'y') a = { t: 'survey', at: idx() };
 		else return null;
 		if (!act(S, a).ok) return null;
 		n++;

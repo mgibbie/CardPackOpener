@@ -31,6 +31,7 @@ export function drawWall(o) {
     else if (told) kids.push(told === '*' ? pic('gas', 'dv-in-gas') : told === '.' ? pic('safe', 'dv-in-safe') : pic(D.ORE_PIC[told] || D.THING[told], 'dv-in-ore'));
     if (!seen && o.bags && o.bags[i] === '1') kids.push(pic('sandbag', 'dv-bag'));
     if (open && c !== '*' && !rock) { const t = document.createElement('template'); t.innerHTML = D.says(o.level ? E.shows(o, i) : E.clues(o.wall, o.open, i)); kids.push(...t.content.children); }
+    if (o.rod && o.rod.at === i) kids.push(raw(D.chip('rod', o.rod.far)));
     if (!seen && o.marks && o.marks[i]) kids.push(o.marks[i] === 'g' ? pic('mark_gas', 'dv-mark-g') : pic('mark_ore', 'dv-mark-o'));
     cells.push(h('div', { class: cl, style: D.tileStyle(layer, i, lost ? (o.boss === 'flood' ? 'water' : 'rubble') : rock ? 'pillar' : open ? 'open' : hd ? (hd === '2' ? 'cracked' : 'hard') : 'rock', solid) }, kids));
   }
@@ -38,7 +39,7 @@ export function drawWall(o) {
   return h('div', { class: 'gw-dv' + (o.big ? ' big' : ''), 'data-pic': 'wall', style: `--n:${w}`, role: 'img', 'aria-label': 'A wall of rock' }, h('div', { class: 'dv-wall' + (o.boss === 'fault' ? ' is-fault' : ''), style: `grid-template-columns:repeat(${w}, var(--cs))` }, cells, sift(o.rows, 'row', y0, n), sift(o.cols, 'col', x0, w)));
 }
 /** What of a run is drawn. */
-const of = (S) => ({ wall: S.wall, open: S.open, hard: S.hard, lit: S.lit, level: S.level, boss: S.boss, seen: S.seen, heart: S.heart, water: S.water, dug: S.dug, ...told(S) });
+const of = (S) => ({ wall: S.wall, open: S.open, hard: S.hard, lit: S.lit, level: S.level, boss: S.boss, seen: S.seen, heart: S.heart, water: S.water, dug: S.dug, rev: S.rev, charms: S.charms, rod: S.kit && S.kit.rod, ...told(S) });
 /** What tools have told of a wall, or left on it. */
 const told = (S) => { const { peek, bags, rows, cols } = E.view(S); return { peek, bags, rows, cols }; };
 const lamps = (n, out = 0) => U.P.many(n, 0, (i) => pic(i >= n - out ? 'lamp_out' : 'lamp'));
@@ -50,17 +51,20 @@ const badge = (x) => h('span', { class: 'dv-ico', 'data-pic': 'charm' }, pic(typ
 // (one wall for every example; what is around the top middle is always clear, as in the game)
 const ROWS = ['.........', '.*......c', '..cs..*..', '*..g.c...', '...*.m.s.', '.c...*..c', '*..s...*.'];
 const WALL = ROWS.join('');
-/** A run standing on that wall, with these charms, and the digs done: [x, y] digs, [x, y, 'blast'] blasts, [x, y, 'flare'] uses that tool there, ['timber'] one that needs no tile. */
+/** A run standing on that wall, with these charms, and the digs done: [x, y] digs, [x, y, 'blast'] blasts, [x, y, 'flare'] uses that tool there ('rod', 'survey': that charm), ['timber'] one that needs no tile. */
 function play(acts, charms = [], o = {}) {
   const S = E.create('wiki');
   S.level = o.level || 1; S.charms = charms.slice(); S.wall = o.wall || WALL; S.open = [...S.wall].map((c) => (c === '#' ? '1' : '0')).join(''); S.hard = o.hard || '0'.repeat(TILES); S.lit = '0'.repeat(TILES); S.digs = 99;
   E.act(S, { t: 'dig', at: ENTRANCE });   // the way in, and all that opens from it
   S.boss = o.boss || ''; S.dug = 0; if (o.coins != null) S.coins = o.coins;   // (the boss only now: the way in is no dig of its)
   S.digs = o.digs || E.digsFor(S); S.streak = 0; Object.assign(S.assay, o.assay); S.score = o.score || 0; S.reached = false; S.last = null;
+  Object.assign(S.kit, { run: 0, stored: 0, wind: 0, last: -1, rung: -1, climb: 0, top: 1, aside: [], box: 0, rod: null, survey: charms.includes('surveyor') }, o.kit); S.peek = '0'.repeat(TILES);   // (and what the charms made of the way in)
+  if (charms.includes('oldmap')) { S.rows = '0001000'; S.cols = '000001000'; }
   const did = [];
   for (const a of acts) {
     const [x, y, how] = a.length === 1 ? [0, 0, a[0]] : a, id = how === 'blast' ? 'dynamite' : how;
     if (how) S.belt = [id];   // (the belt has what the example uses)
+    if (how === 'rod' || how === 'survey') { const r = E.act(S, { t: how, at: at(x, y) }); if (!r.ok) throw new Error('the wiki’s example cannot be done: ' + r.error); did.push({ ...S.last }); continue; }
     const r = E.act(S, how && how !== 'blast' ? { t: 'tool', id, at: E.TOOLS[id].aim ? at(x, y) : undefined } : { t: how || 'dig', at: at(x, y) }); if (!r.ok) throw new Error('the wiki’s example cannot be dug: ' + r.error); did.push({ ...S.last });
   }
   return { S, did, last: did[did.length - 1] };
@@ -71,47 +75,72 @@ const sum = (l, cls) => U.P.sum({ chips: l.chips, mult: l.mult, score: l.gained 
 const scene = (r, o) => h('div', { class: 'gw-rg-scene' }, drawn(r, o), sum(r.last));
 const CROP = [1, 1, 7, 4];
 
-const STREAK = [[3, 2], [3, 3], [5, 3]];
+const STREAK = [[3, 2], [3, 3], [5, 3]], IN_ROW = [[3, 2], [3, 3], [5, 3], [5, 4]];
+const COPPERS = ['.........', '.*......c', '..ccc.*..', '*........', '...*.m.s.', '.c...*..c', '*..s...*.'].join('');
+const GASSY = ['.........', '.*......c', '..cs..*..', '..*g*.c..', '...*.m.s.', '.c...*..c', '*..s...*.'].join('');
+const POCKET = ['.........', '.*......c', '..cs..*..', '*..g.....', '...*.....', '.c.......', '*..s..c..'].join('');
+/** Each charm at work: what it does; acts: the digs of its example; say: those digs in words; o: how that run stands; crop: what of the wall
+ *  its tile shows; first: how many of the digs its tile shows (all); tells: it scores nothing, and shows something; caps: what is said under each step. */
 const CHARM = {
   canary: { does: 'more', acts: [[1, 1]] },
-  geologist: { does: 'chips', acts: [[3, 2]] },
+  geologist: { does: 'chips', acts: [[3, 3]], o: { wall: GASSY }, say: 'One gold, with 3 gas touching it.' },
   pack: { does: 'more' },
-  prospector: { does: 'mult', acts: STREAK },
-  copper: { does: 'chips', acts: [[2, 2]] },
-  lucky: { does: 'mult', acts: [[3, 3]] },
-  steady: { does: 'mult', acts: [[3, 2], [4, 2], [3, 3]] },
-  cutter: { does: 'chips', acts: [[5, 4]] },
-  lastdig: { does: 'mult', acts: [[3, 3]], digs: 1 },
-  blaster: { does: 'more' },
+  prospector: { does: 'mult', acts: STREAK, say: 'Three ores in a row: silver, gold and copper.' },
+  copper: { does: 'chips', acts: [[2, 2], [3, 2], [4, 2]], o: { wall: COPPERS }, say: 'Three coppers, side by side. The last one scores all three.' },
+  lucky: { does: 'mult', acts: [[3, 3]], say: 'The first ore of the level.' },
+  steady: { does: 'mult', acts: [[3, 2], [4, 2], [3, 3]], say: 'A silver, an empty dig, then a gold.' },
+  cutter: { does: 'mult', acts: [[5, 4], [5, 3], [3, 2]], say: 'A Gem first, then a copper and a silver. Each time your Mult goes up, the Gem scores the difference.', total: true },
+  lastdig: { does: 'mult', acts: [[3, 3]], o: { digs: 1 }, say: 'One dig left, spent on gold.' },
+  blaster: { does: 'mult', acts: [[3, 2], [3, 3], [5, 3, 'blast']], say: 'A silver, a gold, then dynamite on a copper and a Gem.', total: true },
   piggy: { does: 'coins' },
+  oldmap: { does: 'read', acts: [], tells: true, crop: [0, 0, W, H], caps: ['A wall as it starts: the ore of one row and of one column, counted.'] },
+  loupe: { does: 'read', acts: [[3, 2]], tells: true, caps: ['The small ore in a corner is the best one touching that tile.', 'It is looked at again after every dig.'] },
+  rod: { does: 'read', acts: [[4, 1, 'rod']], tells: true, caps: ['Before you ask.', 'The nearest Gold or Gem is 2 steps from there, in any direction.'] },
+  echo: { does: 'read', acts: [[7, 4]], o: { wall: POCKET }, tells: true, crop: [0, 0, W, H], caps: ['Before the dig.', 'A tile with nothing beside it opens a free pocket, and one hidden ore is shown.'] },
+  moth: { does: 'read', acts: [[4, 5]], tells: true, crop: [1, 2, 7, 5], caps: ['Before the dig.', 'An empty dig, and the two gas that touch it are shown.'] },
+  surveyor: { does: 'read', acts: [[6, 2, 'survey']], tells: true, caps: ['The ringed tile holds gas.', 'Opened with it: the gas has moved away, and no dig is spent.'] },
+  wind: { does: 'mult', acts: [...IN_ROW, [4, 2], [7, 4]], say: 'Four ores in a row, an empty dig, then a silver. It is number 2 in a row, not number 1.' },
+  strongbox: { does: 'mult', acts: [[3, 3], [3, 2]], o: { kit: { box: 4 } }, first: 1, say: 'The last wall ended with 4 ores in a row. The gold scores with them, and the silver after it does not.', total: true },
+  vein: { does: 'mult', acts: [[3, 2], [3, 3]], say: 'A silver, then the gold that touches it.' },
+  ladder: { does: 'mult', acts: [[5, 3], [3, 2], [3, 3], [5, 4]], say: 'Copper, silver, gold, Gem: three steps up.' },
+  faith: { does: 'mult', acts: [[3, 6]], say: 'A silver far down, with nothing open beside it.', crop: [1, 3, 7, 4] },
+  echopick: { does: 'chips', acts: IN_ROW, say: 'Four ores in a row. The fourth is a Gem.' },
+  patience: { does: 'mult', acts: [[4, 2], [5, 2], [3, 3]], say: 'Two empty digs, then a gold.' },
 };
-const SAY = {
-  prospector: 'Three ores in a row: silver, gold and copper.', lucky: 'The first ore of the level.', steady: 'A silver, an empty dig, then a gold.', lastdig: 'One dig left, spent on gold.',
-  geologist: 'One silver.', copper: 'One copper.', cutter: 'One Gem.',
-};
-const charmRuns = (id) => { const c = CHARM[id], o = { digs: c.digs }; return [play(c.acts, [], o), play(c.acts, [id], o)]; };
+const charmPlay = (id, n = Infinity, held = [id]) => play(CHARM[id].acts.slice(0, n).filter((a) => held.length || !['rod', 'survey'].includes(a[2])), held, held.length ? CHARM[id].o : { ...CHARM[id].o, kit: undefined });
+const charmRuns = (id) => [charmPlay(id, Infinity, []), charmPlay(id)];
+/** What a dig scored, and what an earlier Gem gains by it. */
+const scored = (l) => (!l ? null : l.t === 'blast' || l.t === 'tool' ? gained({ last: l }) : l.gained ? h('div', null, sum(l), l.more ? h('p', { class: 'gw-rg-sum' }, 'The Gem: ', h('b', null, '+' + E.fmt(l.more))) : null) : null);
+const ringOf = (id) => ({ surveyor: [at(6, 2)], rod: [at(4, 1)] }[id]);
 function charmArt(c, big) {
-  const o = big ? { big, crop: [0, 0, W, H] } : { crop: CROP };
-  if (c.id === 'pack') return icons(E.DIGS[0], 3, 'pick');
-  if (c.id === 'blaster') return icons(1, 1, 'dynamite');
-  const r = play(CHARM[c.id].acts, [c.id], { digs: CHARM[c.id].digs });
+  if (c.id === 'pack') return icons(E.DIGS[2], E.MULE, 'pick');
+  if (c.id === 'piggy') return U.P.coins(E.sellPrice(E.create('wiki'), 'piggy'), 5);
+  const o = big ? { big, crop: [0, 0, W, H] } : { crop: CHARM[c.id].crop || CROP }, r = charmPlay(c.id, CHARM[c.id].first);
   if (c.id === 'canary') return h('div', { class: 'gw-rg-scene' }, drawn(r, { ...o, crop: big ? o.crop : [0, 0, 6, 4] }), lamps(E.LAMPS));
-  return scene(r, o);
+  return h('div', { class: 'gw-rg-scene' }, drawn(r, o), CHARM[c.id].tells ? null : scored(r.last));
 }
+/** What the Piggy Bank sells for after so many walls, the bosses among them beaten. */
+const piggyWorth = (walls) => { const S = E.create('wiki'); Object.assign(S.kit, { took: walls, bosses: walls >> 1 }); return E.sellPrice(S, 'piggy'); };
 function charmBody(c) {
-  const { K, P } = U;
-  if (c.id === 'pack') return [K.sect('Digs for a level', null, K.table(['Level', 'Without it', 'With it'], E.DIGS.map((n, i) => ['Level ' + (i + 1), String(n), h('b', { class: 'gw-rg-up' }, String(n + 3))])))];
-  if (c.id === 'blaster') return [K.sect('What dynamite does', null, P.figs(blastFigs())), K.sect('The belt', ['It comes at the start of every level, if one of the ', K.link(K.at('rules', 'belt'), 'belt’s'), ` ${E.BELT} places is free.`])];
-  if (c.id === 'canary') return [K.sect('The first gas of a level', null, P.figs(P.fig(h('div', { class: 'gw-rg-scene' }, drawn(play(CHARM.canary.acts)), lamps(E.LAMPS, 1)), 'Without it, a lamp goes out.'), P.fig(h('div', { class: 'gw-rg-scene' }, drawn(play(CHARM.canary.acts, ['canary'])), lamps(E.LAMPS)), 'With it, none does. The dig is still spent, and the run of ore still ends.')))];
-  const [a, b] = charmRuns(c.id), row = (l) => ({ chips: l.chips, mult: l.mult, score: l.gained });
-  const out = [K.sect('With it and without it', SAY[c.id], P.versus(row(a.last), row(b.last)))];
-  if (CHARM[c.id].acts.length > 1) out.push(K.sect('Dig by dig', null, P.figs(b.did.map((l, i) => P.fig(h('div', { class: 'gw-rg-scene' }, drawn(play(CHARM[c.id].acts.slice(0, i + 1), [c.id]), { crop: CROP }), sum(l)), found(l))))));
-  if (['geologist', 'copper', 'cutter'].includes(c.id)) out.push(K.sect('What each ore is worth', null, K.table(['Ore', 'Chips', 'With ' + c.name], ORE.map((o) => { const n = oreWorth(o, [c.id]); return [h('span', { class: 'gw-dv-ore' }, gem(o), K.link(K.at('tiles', TILE_ID[o]), ORES[o].name)), String(ORES[o].chips), n === ORES[o].chips ? String(n) : h('b', { class: 'gw-rg-up' }, String(n))]; }))));
+  const { K, P } = U, x = CHARM[c.id];
+  if (c.id === 'pack') return [K.sect('What comes along', 'Counted when you go up. Two digs left are also still worth a coin.', K.table(['Digs left', 'The next wall has'], [0, 1, 2, 3, 4, 5, 8].map((n) => [String(n), n ? h('b', { class: 'gw-rg-up' }, '+' + Math.min(E.MULE, n)) : 'no more']))), K.sect('Digs for a level', null, K.table(['Level', 'Without it', 'At most'], E.DIGS.slice(1).map((n, i) => ['Level ' + (i + 2), String(n), h('b', { class: 'gw-rg-up' }, String(n + E.MULE))])))];
+  if (c.id === 'piggy') return [K.sect('What it sells for', `It costs ${plural(c.price, 'coin')}. Every other wall has a boss.`, K.table(['Walls held', 'It took', 'Sells for'], [0, 1, 2, 3, 4, 5, 6, 7].map((n) => [String(n), plural(n, 'coin'), h('b', { class: n ? 'gw-rg-up' : null }, plural(piggyWorth(n), 'coin'))])))];
+  if (c.id === 'canary') return [K.sect('The first gas of a level', null, P.figs(P.fig(h('div', { class: 'gw-rg-scene' }, drawn(play(x.acts)), lamps(E.LAMPS, 1)), 'Without it, a lamp goes out.'), P.fig(h('div', { class: 'gw-rg-scene' }, drawn(play(x.acts, ['canary'])), lamps(E.LAMPS)), 'With it, none does. The dig is still spent, and the run of ore still ends.')))];
+  if (x.tells) {
+    const steps = x.caps.map((s, i) => P.fig(drawn(charmPlay(c.id, i), { ring: i ? undefined : ringOf(c.id) }), s));
+    return [K.sect('At work', null, P.figs(steps, P.fig(drawn(charmPlay(c.id), { under: true }), 'The same wall with the rock lifted.')))];
+  }
+  const [a, b] = charmRuns(c.id), row = (l) => ({ chips: l.chips, mult: l.mult, score: l.gained }), all = (r) => r.S.score;
+  const out = [K.sect('With it and without it', x.say, x.total ? h('div', { class: 'gw-rg-vs' }, K.table(['', 'All of it scores'], [['Without it', E.fmt(all(a))], ['With it', E.fmt(all(b))]]), h('p', null, h('b', { class: 'gw-rg-up' }, '+' + E.fmt(all(b) - all(a))))) : P.versus(row(a.last), row(b.last)))];
+  if (x.acts.length > 1) out.push(K.sect('Dig by dig', null, P.figs(b.did.map((l, i) => P.fig(h('div', { class: 'gw-rg-scene' }, drawn(charmPlay(c.id, i + 1), { crop: CROP }), scored(l)), l.t === 'blast' ? 'Dynamite' : found(l))))));
+  if (c.id === 'geologist') out.push(K.sect('What each ore is worth', null, K.table(['Gas touching it', ...ORE.map((o) => ORES[o].name)], [0, 1, 2, 3, 4].map((n) => [String(n), ...ORE.map((o) => String(besideGas(o, n)))]))));
+  if (c.id === 'copper') out.push(K.sect('A patch of Copper', 'What the last one of it scores.', K.table(['Coppers connected', 'Chips'], [1, 2, 3, 4, 5].map((n) => [String(n), String(patch(n))]))));
   return out;
 }
+/** What an ore scores with so many gas beside it, for a Geologist; and the last Copper of a row of so many, with Copper Top. */
+const besideGas = (o, n) => { const w = [...'.'.repeat(TILES)]; w[at(4, 4)] = o; NEAR[at(4, 4)].slice(0, n).forEach((i) => { w[i] = '*'; }); return play([[4, 4]], ['geologist'], { wall: w.join('') }).last.chips; };
+const patch = (n) => { const w = [...'.'.repeat(TILES)], xs = Array.from({ length: n }, (_, i) => i + 2); xs.forEach((x) => { w[at(x, 4)] = 'c'; }); return play(xs.map((x) => [x, 4]), ['copper'], { wall: w.join('') }).last.chips; };
 const found = (l) => (l.hit ? 'Gas' : isOre(l.found) ? ORES[l.found].name : 'Nothing');
-/** What an ore scores on its own, with these charms: dug on a wall that holds only it. */
-const oreWorth = (o, charms = []) => { const i = at(4, 3), wall = '.'.repeat(i) + o + '.'.repeat(TILES - i - 1); return play([[4, 3]], charms, { wall }).last.chips; };
 const gem = (o) => raw(D.gem(o));
 const blastFigs = () => {
   const { P } = U, before = play([]), after = play([[2, 3, 'blast']]), hit = [at(2, 3), ...NEAR[at(2, 3)]];
@@ -178,7 +207,7 @@ const tools = {
   meta: (x) => plural(x.price, 'coin'), cover: () => h('div', { class: 'gw-dv-row' }, ['flare', 'drill', 'sifter'].map(tool)),
   art: (x, big) => h(...(big ? ['div', { class: 'gw-rg-scene' }] : ['div', { class: 'gw-rg-dress' }]), tool(x.id), x.id === 'coffee' ? icons(big ? E.DIGS[0] : 3, E.COFFEE, 'pick') : x.id === 'dynamite' ? drawn(play([[2, 3, 'blast']]), { big, last: undefined, crop: big ? undefined : [0, 1, 7, 4], blast: [at(2, 3), ...NEAR[at(2, 3)]] }) : drawn(play(TOOL[x.id].art), { big, crop: big ? undefined : x.id === 'sifter' ? [0, 0, 6, 4] : x.id === 'drill' ? [3, 2, 6, 4] : [0, 1, 6, 4] })),
   facts: (x) => [['Price', plural(x.price, 'coin')], ['Sells for', plural(Math.floor(x.price / 2), 'coin')], ['In a shop', shopIn(TOOL_ODDS / 7)], ['Costs a dig', 'No'], ['Used on', x.aim ? 'A tile you pick' : 'The whole wall, at once'], ['You begin with', x.id === 'dynamite' ? 'One' : null],
-    ...({ drill: [['Digs', `${E.DRILL} tiles, straight down`], ['A pillar', 'Stops it'], ['Hard rock', 'Dug at once'], [bossLink('sleeper'), `Hears ${E.BLAST_NOISE} noise`]], dynamite: [['Ore', 'Collected at x1'], ['Hard rock', 'Opened at once'], [bossLink('sleeper'), `Hears ${E.BLAST_NOISE} noise`]], sandbag: [['Your run of ore', 'Goes on'], ['The haul', 'Is kept']], timber: [['With ' + E.CHARMS.steady.name, 'Not needed: the charm does it already']], sifter: [['Fool’s gold', 'Is counted as ore']], flare: [['Hard rock', 'Shows what is inside it too']] }[x.id] || [])],
+    ...({ drill: [['Digs', `${E.DRILL} tiles, straight down`], ['A pillar', 'Stops it'], ['Hard rock', 'Dug at once'], [bossLink('sleeper'), `Hears ${E.BLAST_NOISE} noise`]], dynamite: [['Ore', 'Collected at x1'], [U.K.link(U.K.at('charms', 'blaster'), 'With ' + E.CHARMS.blaster.name), 'It scores with your run of ore'], ['Hard rock', 'Opened at once'], [bossLink('sleeper'), `Hears ${E.BLAST_NOISE} noise`]], sandbag: [['Your run of ore', 'Goes on'], ['The haul', 'Is kept']], timber: [['With ' + E.CHARMS.steady.name, 'Not needed: the charm does it already']], sifter: [['Fool’s gold', 'Is counted as ore']], flare: [['Hard rock', 'Shows what is inside it too']] }[x.id] || [])],
   body: (x) => [U.K.sect('At work', null, U.P.figs(TOOL[x.id].figs()))],
 };
 const tool = (id) => h('span', { class: 'dv-ico is-good', 'data-pic': 'tool' }, pic(id));
@@ -351,19 +380,22 @@ const rules = [
     body: () => [U.K.sect('All of them', null, U.K.grid('scenes', tools.items.map((x) => U.K.tile({ href: U.K.at('tools', x.id), cls: 'scn', art: tools.art(x, false), name: x.name, text: x.text }))))] },
   { id: 'marks', name: 'Marks', text: 'Notes you leave on the rock: gas here, or ore here.', art: (big) => drawn(play([]), { big, crop: big ? undefined : [0, 0, 5, 4], marks: { [at(1, 1)]: 'g', [at(2, 2)]: 'o', [at(3, 2)]: 'o' } }),
     facts: () => [['Mark once', h('span', { class: 'gw-dv-ore' }, pic('mark_gas'), 'gas')], ['Twice', h('span', { class: 'gw-dv-ore' }, pic('mark_ore'), 'ore')], ['Three times', 'Clear again'], ['A tile marked as gas', 'Cannot be dug by mistake']], body: () => [] },
-  ...sharedRules(E, U, { seed: 'pick', start: 4, leftover: '1 more for every 2 digs left, besides your haul', coinFacts: [['Selling a tool', 'Half its price']], charmArt, kinds: [['A charm', CHARM_ODDS, '#/deepvein/charms'], ['A tool', TOOL_ODDS, '#/deepvein/tools'], ['Assay Papers', PAPER_ODDS, '#/deepvein/papers'], ['Lamp Oil', GOOD_ODDS.oil, '#/deepvein/goods/oil'], ['Bigger Pack', GOOD_ODDS.bigpack, '#/deepvein/goods/bigpack']],
+  ...sharedRules(E, U, { seed: 'pick', start: 4, leftover: '1 more for every 2 digs left, besides your haul', coinFacts: [['Selling a tool', 'Half its price']], charmArt, ownPiggy: true, kinds: [['A charm', CHARM_ODDS, '#/deepvein/charms'], ['A tool', TOOL_ODDS, '#/deepvein/tools'], ['Assay Papers', PAPER_ODDS, '#/deepvein/papers'], ['Lamp Oil', GOOD_ODDS.oil, '#/deepvein/goods/oil'], ['Bigger Pack', GOOD_ODDS.bigpack, '#/deepvein/goods/bigpack']],
     offer: (o) => (o.t === 'charm' ? { name: E.CHARMS[o.id].name, text: E.CHARMS[o.id].text, art: badge(o.id), href: U.K.at('charms', o.id) } : { name: E.GOODS[o.id].name, text: E.GOODS[o.id].text, art: h('span', { class: 'dv-ico is-good' }, pic(o.id)), href: U.K.at(E.TOOLS[o.id] ? 'tools' : E.PAPERS[o.id] ? 'papers' : 'goods', o.id) }) }),
 ];
 
 export const { view, search, PAGES, undrawn } = runGame({
   id: 'deepvein', name: 'Deepvein', css: '/deepvein/css/deepvein.css', E, U,
   lead: `Dig a wall of rock for ore, reading the numbers to keep clear of the gas. ${E.LEVELS} levels in four layers, a boss at the end of each, ${DIGS_IN} digs each, and ${E.LAMPS} lamps for the lot.`,
-  levels, charms: { does: Object.fromEntries(Object.entries(CHARM).map(([k, v]) => [k, v.does])), odds: CHARM_ODDS, art: charmArt, body: charmBody, badge, img: icon },
+  levels, charms: { does: Object.fromEntries(Object.entries(CHARM).map(([k, v]) => [k, v.does])), odds: CHARM_ODDS, art: charmArt, body: charmBody, ownPiggy: true, facts: (x) => (x.id === 'rod' || x.id === 'surveyor' ? [['Used', 'By hand, once a wall: it stands beside your belt'], ['Costs a dig', 'No']] : x.id === 'piggy' ? [['On the last wall', 'It still takes its coin, and there is no shop after to sell it in']] : []),
+    sells: (x) => (x.id === 'piggy' ? plural(piggyWorth(0), 'coin') + ', and more for each wall' : null), badge, img: icon },
   sections: { rules: rulesSection(rules), layers, bosses, shapes, tiles, levels: 'levels', charms: 'charms', tools, papers, goods },
   overview: () => { const a = level(1), b = level(1, 'wiki', 6); return [U.K.sect('A wall, dug', null, U.P.figs(U.P.fig(drawWall(of(a)), 'A level as you find it.'), U.P.fig(drawWall({ ...of(b), last: b.last.at }), 'After 6 digs.'), U.P.fig(drawWall({ ...of(b), under: true }), 'What the rest of the rock hides.')))]; },
 });
 /** The walls and digs shown (for the test). */
-export const examples = () => Object.entries(CHARM).filter(([, c]) => c.acts).map(([id]) => { const [a, b] = charmRuns(id); return { id, without: a.last, with: b.last, lamps: [a.S.lamps, b.S.lamps] }; });
+export const examples = () => Object.entries(CHARM).filter(([, c]) => c.acts).map(([id]) => { const [a, b] = charmRuns(id); return { id, score: [a.S.score, b.S.score], lamps: [a.S.lamps, b.S.lamps], knows: [a.S, b.S].map(known) }; });
+/** How much of a wall is known: tiles shown, counts, what the Loupe and the Dowsing Rod say, the tiles open. */
+const known = (S) => { const v = E.view(S), n = (l) => l.filter((x) => x != null).length; return v.peek.replace(/ /g, '').length + n(v.rows) + n(v.cols) + v.cells.filter((c) => c && c.best).length + (v.kit.rod ? 1 : 0) + [...S.open].filter((c) => c === '1').length; };
 export const exampleWall = WALL;
 /** What a tool's example does (for the test): the run after it. */
 export const toolExamples = () => Object.fromEntries(Object.entries(TOOL).map(([id, t]) => { const { S, last } = play(t.art || (id === 'coffee' ? [['coffee']] : [[2, 3, 'blast']])); return [id, { tool: id, last, view: E.view(S) }]; }));

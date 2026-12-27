@@ -582,6 +582,71 @@ def icons():
         p.part(poly((7, 6), (15, 6), (17, 8), (11, 13), (5, 8)) if k == 'm' else ell(11, 9, 4.6, 3.4), r)
         p.dots(r[0], (9, 8), (10, 8), (9, 9)).part(ell(17, 18, 2.6), RED).dots(RED[0], (16, 17))
         I['assay_' + k] = p
+
+    # ---- the charms of rules 6
+    # a map: one row and one column of it drawn over, a cross where they meet
+    p = P().part(poly((2, 5), (8, 3), (15, 5), (21, 3), (21, 18), (15, 20), (8, 18), (2, 20)), CREAM).fill(line((8, 4), (8, 17)) | line((15, 6), (15, 19)), CREAM[2])
+    p.fill({(x, 9) for x in range(4, 20) if x % 3} | {(11, y) for y in range(6, 18) if y % 3}, BLUE[2]).fill(line((8, 6), (14, 12)) | line((14, 6), (8, 12)) | line((9, 6), (14, 11)) | line((13, 6), (8, 11)), RED[1])
+    I['oldmap'] = p.fill(line((4, 15), (6, 13), (7, 15)) | line((16, 15), (18, 12), (20, 14)), LEATHER[1])
+    # a loupe over a gem
+    p = P().part(line((15, 15), (20, 20), w=4), LEATHER).part(ell(9.5, 9.5, 8.2), GOLD).fill(ell(9.5, 9.5, 6.2), rgb('bfe6f2'))
+    p.fill(poly((5, 8), (7, 5), (12, 5), (14, 8), (10, 14), (9, 14)), GEM[1]).fill(rect(6, 6, 12, 7), GEM[0]).fill(poly((11, 9), (13, 9), (10, 13)), GEM[2]).fill(rect(5, 8, 14, 8), GEM[2])
+    I['loupe'] = p.dots(W, (7, 6), (8, 6), (5, 12), (6, 13))
+    # a forked stick, its foot drawn down to a glint
+    p = P().part(line((3, 3), (11, 12), w=3) | line((20, 3), (12, 12), w=3) | rect(10, 11, 13, 18), WOOD).fill(line((4, 4), (10, 11)), WOOD[0])
+    p.part({(11, 21), (12, 21), (10, 22), (11, 22), (12, 22), (13, 22)}, GOLD)
+    I['rod'] = p.dots(YELLOW[1], (6, 19), (17, 19), (5, 22), (18, 22), (8, 21), (15, 21)).dots(LEATHER[1], (3, 3), (20, 3))
+    # a call going out of a hollow, and what it finds
+    p = P().part(poly((0, 6), (5, 4), (8, 8), (8, 15), (5, 19), (0, 17)), STONE).fill(ell(4, 11.5, 2.4, 4), rgb('1a1510'))
+    for r, c in ((6, BLUE[0]), (9.5, BLUE[1]), (13, BLUE[2])):
+        p.fill({(x, y) for y in range(N) for x in range(9, N) if r - .9 <= math.hypot(x - 4, y - 11.5) < r + .4 and abs(y - 11.5) < (x - 4) * .8}, c)
+    I['echo'] = p.part(ell(20.2, 11.5, 2.4, 2.6), GOLD).dots(W, (19, 10))
+    # a moth, wings open
+    WING = ramp('f6e3bd', 'd2ab72', '96683c', '3a2413')
+    p = P().part(poly((11, 10), (3, 3), (1, 6), (2, 12), (8, 14)), WING).part(poly((12, 10), (20, 3), (22, 6), (21, 12), (15, 14)), WING).part(poly((10, 13), (4, 14), (4, 19), (8, 21), (11, 16)), WING).part(poly((13, 13), (19, 14), (19, 19), (15, 21), (12, 16)), WING)
+    for x in (5, 18):
+        p.fill(ell(x, 8.5, 1.8), RED[2]).dots(YELLOW[0], (x, 8)).fill(ell(6.5 if x == 5 else 16.5, 17, 1.2), WING[2])
+    p.part(rect(11, 8, 12, 18), LEATHER).fill(line((11, 7), (8, 2)) | line((12, 7), (15, 2)), LEATHER[3])
+    I['moth'] = p.dots(YELLOW[1], (11, 8), (12, 8)).dots(LEATHER[0], (11, 12), (12, 12), (11, 15), (12, 15))
+    # a surveyor's glass on three legs
+    p = P().part(line((11, 12), (5, 22), w=2), WOOD).part(line((12, 12), (18, 22), w=2), WOOD).part(line((11, 12), (12, 22), w=2), WOOD).part(rect(7, 10, 16, 12), IRON)
+    p.part(rect(3, 4, 16, 8), GOLD).part(rect(17, 3, 20, 9), GOLD).fill(rect(19, 4, 20, 8), rgb('9fd8ee')).part(rect(1, 5, 2, 7), IRON)
+    I['surveyor'] = p.fill(rect(8, 2, 12, 3), GREEN[1]).dots(GREEN[0], (10, 2)).dots(W, (20, 4))
+    # breath: three curls of wind
+    p = P()
+    for path in ((1, 8), (13, 8), (16, 6), (16, 3), (13, 2), (11, 4)), ((3, 13), (18, 13), (21, 11), (21, 8), (19, 7)), ((1, 18), (12, 18)):
+        p.part(line(*path, w=2), ramp('ffffff', 'cfeaff', '6fb4f0', '1d3f74'))
+    I['wind'] = p.dots(BLUE[1], (20, 17), (22, 18), (18, 18))
+    # a strongbox, its lid bound in iron
+    p = P().part(rect(2, 10, 21, 20), STEEL).part(rect(2, 4, 21, 9), STEEL).part(rect(4, 4, 6, 20), IRON).part(rect(17, 4, 19, 20), IRON).fill(rect(2, 10, 21, 10), STEEL[3])
+    p.part(rect(9, 8, 14, 15), GOLD).fill(ell(11.5, 11, 1.1) | rect(11, 11, 12, 13), GOLD[3]).dots(W, (5, 6), (18, 6), (5, 18), (18, 18))
+    I['strongbox'] = p
+    # a vein of gold through the rock
+    p = P().part(poly((1, 6), (7, 1), (17, 2), (22, 8), (21, 18), (15, 22), (5, 21), (1, 15)), STONE)
+    p.fill(line((3, 17), (7, 15), (9, 11), (14, 11), (16, 6), (19, 5), w=4), GOLD[3]).fill(line((3, 17), (7, 15), (9, 11), (14, 11), (16, 6), (19, 5), w=2), GOLD[1])
+    for x, y in ((6, 15), (11, 11), (17, 6)):
+        p.part(ell(x, y, 2.3), GOLD).dots(W, (x - 1, y - 1))
+    I['vein'] = p.fill(line((13, 17), (16, 16)) | line((5, 6), (8, 5)), STONE[2])
+    # a ladder, a rung of each ore
+    p = P().part(rect(5, 1, 7, 22), WOOD).part(rect(16, 1, 18, 22), WOOD)
+    for y, r in ((18, COPPER), (13, SILVER), (8, GOLD), (3, GEM)):
+        p.part(rect(7, y, 16, y + 1), r)
+    I['ladder'] = p
+    # a miner with a cloth over the eyes
+    SKIN = ramp('ffdcb8', 'e8b088', 'b87a54', '4a2616')
+    p = P().part(line((19, 12), (22, 17), w=2) | line((18, 13), (19, 18), w=2), RED).part(ell(11.5, 13, 7, 7.6), SKIN).part(poly((3, 9), (5, 4), (9, 1), (14, 1), (18, 4), (20, 9)), YELLOW).part(ell(11.5, 5, 2.4), STEEL).dots(W, (11, 4))
+    p.part(rect(5, 11, 18, 14), RED).fill(line((6, 13), (16, 12)), RED[2]).fill(line((9, 18), (11, 19), (14, 18)), SKIN[3])
+    I['faith'] = p
+    # an hourglass, ore dust in it
+    p = P().part(poly((6, 4), (17, 4), (17, 7), (13, 11), (13, 12), (17, 16), (17, 19), (6, 19), (6, 16), (10, 12), (10, 11), (6, 7)), ramp('e8f6fb', 'bfe0ea', '7fa8b8', '2b4450'))
+    p.fill(poly((8, 7), (15, 7), (12, 10), (11, 10)) | rect(11, 11, 12, 15) | poly((7, 18), (11, 14), (12, 14), (16, 18)), GOLD[1]).fill(rect(8, 7, 15, 7), GOLD[0]).fill(rect(7, 18, 16, 18), GOLD[2])
+    I['patience'] = p.part(rect(4, 1, 19, 3), WOOD).part(rect(4, 20, 19, 22), WOOD).dots(W, (7, 5), (7, 16))
+    # a pick swung, and the swings before it still ringing
+    p = P()
+    head = lambda dx, dy: {(x + dx, y + dy) for x, y in poly((4, 6), (9, 3), (15, 4), (19, 9), (20, 15), (16, 10), (12, 7), (8, 6))}
+    for d, c in ((5, BLUE[2]), (2, BLUE[0])):
+        p.fill(head(d - 1, 1 - d) - head(d - 2, 2 - d) - head(d - 2, 3 - d), c)
+    I['echopick'] = p.part(line((2, 22), (10, 11), w=2), WOOD).part(head(-3, 4), STEEL).fill(line((19, 18), (21, 16)) | line((20, 21), (23, 19)), BLUE[1])
     return {k: v.image() for k, v in I.items()}
 
 

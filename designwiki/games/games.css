@@ -396,7 +396,7 @@ a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: 
 .gw-dv.big { --cell: 50px; }
 .gw-dv > .dv-wall { --cs: min(var(--cell), calc(100cqw / (var(--n) + .7))); --dark: .2; width: max-content; margin: 0 auto; touch-action: auto; }
 .gw-dv .dv-cell { pointer-events: none; }
-.gw-page-art > .gw-dv { width: 440px; }
+.gw-page-art > .gw-dv { width: 440px; } .gw-page-art > .gw-rg-dress:has(.gw-dv) { width: 470px; max-width: 100%; } .gw-page-art > .gw-rg-dress > .gw-rg-scene:has(.gw-dv) { flex: 1 1 auto; }
 .gw-dv .is-more-ore::before, .gw-dv .is-more-gas::before { content: ''; position: absolute; inset: 0; background: rgba(247, 189, 79, .42); } .gw-dv .is-more-gas::before { background: rgba(216, 48, 36, .42); }
 .gw-dv-row { display: flex; justify-content: center; gap: 8px; width: 100%; }
 .gw-dv-row .gw-dv { width: 46px; }
@@ -425,6 +425,7 @@ a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: 
 .gw-tile.scn .gw-ld, .gw-tile.scn .gw-iw:not(.small), .gw-tile.scn .gw-dv, .gw-tile.scn .gw-mf { width: calc(100% - 16px); margin: 6px auto; }
 .gw-tile.scn .gw-rg-sum { margin-bottom: 6px; }
 @media (max-width: 820px) {
+  .gw-page-art:has(> .gw-rg-dress .gw-dv) { width: 100%; max-width: 480px; }
   .gw-page-art:has(> .gw-rg-scene, > .gw-ld, > .gw-iw, > .gw-dv, > .gw-mf, > .gw-rg-shop, > .gw-rg-meter) { width: 100%; max-width: 480px; }
   .gw-page-art > .gw-rg-scene, .gw-page-art > .gw-ld, .gw-page-art > .gw-iw, .gw-page-art > .gw-dv { width: 100%; }
 }
