@@ -4,14 +4,21 @@
 // did not know it left out without a word: menus, coins, trades, eggs, two-trainer battles, "beaten?" branches,
 // the tile a ferry lands you on. tools/sinnoh_transpile.py reads those again from the source, and
 // `python tools/import_sinnoh_scripts.py --lost` writes only the labels that differ (sinnoh_lost_data.json).
+import { SINNOH_FIX_SCRIPTS, SINNOH_FIX_STRINGS } from './sinnoh_mapfix.js';
+
 let DATA = { patches: {}, strings: {} };
 export async function loadSinnohLost(getJSON) {
 	const d = (await getJSON('sinnoh_lost_data.json').catch(() => null)) || {};
 	DATA = { patches: d.patches || {}, strings: d.strings || {} };
 }
 // a map's labels with their dropped commands back, and the text those labels speak
-export const sinnohPatches = stem => DATA.patches[stem] || {};
-export const sinnohStrings = stem => DATA.strings[stem] || {};
+// (and, over those, what our own corrections to its maps need: a function rewrites the label it is given)
+export function sinnohPatches(stem, own = {}) {
+	const out = { ...DATA.patches[stem] };
+	for (const [k, v] of Object.entries(SINNOH_FIX_SCRIPTS[stem] || {})) out[k] = typeof v === 'function' ? v(out[k] || own[k]) : v;
+	return out;
+}
+export const sinnohStrings = stem => ({ ...DATA.strings[stem], ...SINNOH_FIX_STRINGS[stem] });
 
 // Two rooms' scripts go on into a script of a HOENN map: the scarf judge in Pastoria is Slateport's Fan Club chairman, and
 // the director at the Grand Lake gives his diploma as Lilycove's does. Their labels and words are read from that map's own

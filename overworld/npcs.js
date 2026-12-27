@@ -3,7 +3,7 @@
 // 0 down, 1 up, 2 left stills; 3-8 walk pairs; right = mirrored left).
 // Sight-range trainers are excluded here — trainers.js owns them.
 import { getJSON, getImage, META, drawOwMon, elevCompatible } from './engine.js';
-import { isTrainerEvent, peopleFile, spritePath, entrySprite, adoptLateSprite } from './trainers.js';
+import { isTrainerEvent, peopleFile, spritePath, entrySprite, adoptLateSprite, sheetFrames, drawSheetFrame } from './trainers.js';
 import { itemsOwns } from './items.js';
 import { getVar, objectHiddenByFlag } from './events.js';
 
@@ -39,7 +39,7 @@ class NPC {
 		this.ev = ev;
 		this.img = img;
 		this.isMon = isMon; // a Pokémon object_event — drawn via drawOwMon, not the 16x32 people sheet
-		this.frames = isMon ? 1 : Math.floor(img.width / 16);
+		this.frames = isMon ? 1 : sheetFrames(img);
 		this.homeX = ev.x; this.homeY = ev.y;
 		this.tx = ev.x; this.ty = ev.y;
 		this.px = ev.x * META; this.py = ev.y * META;
@@ -135,13 +135,7 @@ class NPC {
 		let frame = stills[f];
 		if (this.moving && this.frames >= 9 && this.moveT < 0.5) frame = walks[f][this.stepParity];
 		if (frame >= this.frames) frame = 0;
-		const x = Math.round(this.px - camX), y = Math.round(this.py - 16 - camY);
-		const mirror = this.facing === 'right';
-		ctx2d.save();
-		if (mirror) { ctx2d.translate(x + 16, y); ctx2d.scale(-1, 1); }
-		else ctx2d.translate(x, y);
-		ctx2d.drawImage(this.img, frame * 16, 0, 16, 32, 0, 0, 16, 32);
-		ctx2d.restore();
+		drawSheetFrame(ctx2d, this.img, frame, this.px, this.py, camX, camY, this.facing === 'right');
 	}
 }
 

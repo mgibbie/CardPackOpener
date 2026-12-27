@@ -37,6 +37,7 @@ import {
 
 // ---------- map transitions ----------
 // per-map ported scripts + resolved text (lazy-loaded, cached)
+world.flagSet = f => !!Story.getFlag(f);   // (cells that change with the story: sinnoh_mapfix.js)
 S.mapStrings = {}; S.mapScripts = {};
 const scriptCache = new Map();
 export async function loadMapScripts(stem) {
@@ -71,7 +72,7 @@ export async function loadMapScripts(stem) {
 	// + each label's restored multichoice (choice.js; a map's own copy still wins
 	// over the shared one) + the PHONE's restored trainer scripts
 	// + the decomp's label fall-through (fallthrough.js: the leaders' TMs)
-	S.mapScripts = applySubvarFix(applyFallthrough(stem, applySailFix({ ...sharedScripts, ...sharedChoicePatches(), ...(c.scr || {}), ...scriptVarPatches(stem), ...choicePatches(stem), ...mapLayoutPatches(stem), ...sinnohPatches(stem), ...phoneScriptOverrides(stem) }), !!world.current?.map?._crystal_tileset));
+	S.mapScripts = applySubvarFix(applyFallthrough(stem, applySailFix({ ...sharedScripts, ...sharedChoicePatches(), ...(c.scr || {}), ...scriptVarPatches(stem), ...choicePatches(stem), ...mapLayoutPatches(stem), ...sinnohPatches(stem, c.scr || {}), ...phoneScriptOverrides(stem) }), !!world.current?.map?._crystal_tileset));
 	S.mapStrings = { ...(c.str || {}), ...sinnohStrings(stem) };
 }
 

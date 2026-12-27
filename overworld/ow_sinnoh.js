@@ -5,7 +5,7 @@
 // returns 'wait' when it has started something the script must wait for, undefined when the name is not one it
 // knows (runSpecial then answers as it does for any unknown special), and anything else when it is done.
 import * as Story from './events.js';
-import { battle, player } from './ow_core.js';
+import { battle, player, world } from './ow_core.js';
 import { startScriptedWildBattle } from './ow_scaling.js';
 import { npcById } from './ow_cutscenes.js';
 import { S } from './ow_state.js';
@@ -13,6 +13,7 @@ import { saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 import { safeLoad } from './safestore.js';
 import { makeMove, statsFor } from './battle.js';
+import { sinnohCellsNow } from './sinnoh_mapfix.js';
 import { dailyOutbreak } from './sinnoh_outbreak.js';
 
 const days = () => Story.getVar('VAR_DAYS') | 0;
@@ -92,6 +93,8 @@ export function runSinnohSpecial(name, set) {
 	m = /^SinnohAddRoamer__([A-Z0-9_]+)__(\d+)$/.exec(name);
 	if (m) { Story.setFlag(roamerFlag(norm(m[1]))); return null; }
 	switch (name) {
+		// a flag just set changes the ground here (ROUTE 224's path out to sea)
+		case 'SinnohMapChanged': for (const [x, y, v] of sinnohCellsNow(world.current?.map?.id, f => !!Story.getFlag(f))) world.setGridValue(x, y, v); return null;
 		case 'SinnohHoneyTreeMon': honeyTreeMon(); return null;
 		case 'SinnohHoneyReady': set(days() !== (Story.getVar('VAR_SN_HONEY_DAY') | 0) ? 1 : 0); return null;
 		case 'SinnohHoneySlather': Story.setVar('VAR_SN_HONEY_DAY', days()); return null;

@@ -7,6 +7,7 @@
 
 import { metatileId } from './metatile_labels.js';
 import { LOCKED_WARPS } from './locked_warps_data.js';
+import { applySinnohMapFix } from './sinnoh_mapfix.js';
 import { DEAD_WARPS } from './crystal_dead_warps_data.js';
 // a script-lockable warp cell's value as its LAYOUT ships it, captured the first
 // time the layout object is seen (before any setmetatile reaches it): the bundle
@@ -503,6 +504,7 @@ export class World {
 		// (1 right, 2 left, 4 up, 8 down). A map with none (every FRLG / Emerald map) has no table.
 		const sw = (await getJSON('crystal_side_walls.json').catch(() => null))?.maps?.[map.id];
 		map.sideWalls = sw && sw.length ? new Map(sw.map(([x, y, e]) => [x + ',' + y, e])) : null;
+		applySinnohMapFix(map, layout, this.flagSet);   // SINNOH's broken stairs, sealed ledges and SHAYMIN's path (sinnoh_mapfix.js)
 		captureLockedPristine(name, layout);
 		const ts = await loadTilesetsFor(layout);
 		return { name, map, layout, ts };
