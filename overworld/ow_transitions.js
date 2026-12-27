@@ -4,6 +4,7 @@ import { applyFallthrough } from './fallthrough.js';
 import { applySubvarFix } from './subvar_fix.js';
 import { scriptVarPatches } from './crystal_scriptvar.js';
 import { mapLayoutPatches } from './maplayout.js';
+import { sinnohPatches, sinnohStrings } from './sinnoh_lost.js';
 import { phoneScriptOverrides } from './phone.js';
 import { getImage, getJSON } from './engine.js';
 import * as Story from './events.js';
@@ -69,8 +70,8 @@ export async function loadMapScripts(stem) {
 	// + each label's restored multichoice (choice.js; a map's own copy still wins
 	// over the shared one) + the PHONE's restored trainer scripts
 	// + the decomp's label fall-through (fallthrough.js: the leaders' TMs)
-	S.mapScripts = applySubvarFix(applyFallthrough(stem, applySailFix({ ...sharedScripts, ...sharedChoicePatches(), ...(c.scr || {}), ...scriptVarPatches(stem), ...choicePatches(stem), ...mapLayoutPatches(stem), ...phoneScriptOverrides(stem) }), !!world.current?.map?._crystal_tileset));
-	S.mapStrings = c.str || {};
+	S.mapScripts = applySubvarFix(applyFallthrough(stem, applySailFix({ ...sharedScripts, ...sharedChoicePatches(), ...(c.scr || {}), ...scriptVarPatches(stem), ...choicePatches(stem), ...mapLayoutPatches(stem), ...sinnohPatches(stem), ...phoneScriptOverrides(stem) }), !!world.current?.map?._crystal_tileset));
+	S.mapStrings = { ...(c.str || {}), ...sinnohStrings(stem) };
 }
 
 // fire-and-forget: warm the sprites a battle on THIS map would need (party

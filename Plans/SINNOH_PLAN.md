@@ -1,0 +1,71 @@
+# Sinnoh, start to finish
+
+The owner picked this on 2026-12-27. Goal: a player who becomes Champion of JohKanto can take the ferry to Sinnoh and
+play it through (eight gyms, Team Galactic, Spear Pillar, the League, the after-game and the Battle Frontier) without a
+sealed door, a scene that repeats, a person who does nothing, or a gate that can be walked around.
+
+Nobody has started Sinnoh yet: on 2026-12-27 the seven saves that mention it are all at its first step with no trainer
+beaten. So fixes cannot disturb anyone's progress; every fix still has to load those saves unchanged.
+
+## What the survey found (reading only; nothing here has been played yet)
+
+**The importer dropped commands without a word.** Sinnoh's scripts were converted from the source project by a tool that
+skips any command it does not know. These were lost, and nothing else in the game stands in for them:
+
+| Lost | Places | What a player would meet |
+|---|---|---|
+| "has this trainer been beaten?" (both ways) | 56 | Rivals, grunts and commanders who have been beaten are put back on every visit; some people who should wait for a win are there early |
+| Where the Lake Valor doors lead | 4 | Lake Valor cannot be entered, so its cavern (Saturn, Azelf) cannot be reached |
+| A partner who walks and fights with you | 23 | Cheryl, Mira, Riley, Marley, Buck, Barry and the counterpart never join |
+| Battles against two trainers at once | 15 | The second trainer is not fought as a second trainer |
+| Trades | 4 | The trade is marked done and no Pokemon changes hands |
+| Gift eggs (Togepi, Riolu) | 2 | The egg is announced and never given |
+| The cracked ice floor (Snowpoint Gym) | 1 | The puzzle never counts steps |
+| The dark room that lights up (Veilstone Gym) | 8 | Always fully lit |
+| Party-size checks | 13 | "No room" is never noticed |
+| Marking or clearing trainers as beaten | 62 | Gym trainers still want to fight after the leader falls; the restaurant and the mansion never reset |
+
+Reading every script back against the source (stage 1) found more: every scripted menu (sailors, tutors, shops of
+coins), every coin price in Veilstone's Game Corner, the slot machines, items lying on the ground that a script hands over,
+the names put into messages, and the exact tile of all 32 doors that name one (Iron Island's ferry landed you elsewhere).
+
+**Functions the scripts call that the game does not have:** which way the player faces, whether they are on the bike
+(Cycling Road), whether a species is in the party (the Gracidea, the news press), how many can still fight (Spear
+Pillar's pair, the restaurant), where a person stands (Looker, Eterna), Rotom's appliances, the daily outbreak.
+
+**Lines that lead to a missing script:** the Hall of Fame's last step, the move reminder (Pastoria), the move deleter
+(Canalave), the Fan Club chairman, the Hotel Grand Lake fanfare.
+
+**Places the map audit could not walk into** (suspects: the audit does not yet understand Sinnoh's ledges and tiles):
+Solaceon Ruins, Iron Island's inside, Snowpoint Temple B3F-B5F, Stark Mountain, Flower Paradise, Fullmoon and Newmoon
+forests, and three houses. **Places nothing leads to at all:** Hall of Origin (Arceus), Iceberg Ruins (Regice), Rock Peak
+Ruins (Regirock), Rotom's room, the Route 226 gatehouse, and the low-water Lake Verity and Lake Acuity.
+
+The seven Battle Frontier halls already start their challenges (PR 2108).
+
+## Decided (owner, 2026-12-27)
+- All seven stages, in order; each merges when its full gate passes.
+- Hall of Origin, Iceberg Ruins, Rock Peak Ruins and Rotom's room open after the League. The exact ways in go to the owner
+  before they are built.
+- The Frontier's prize counter, move tutors, Ranking Hall and Scott's house start working, in Hoenn and Sinnoh alike.
+
+## Stages
+
+One PR at a time, each merged before the next begins. Every PR touches a whole region, so each runs the full gate.
+
+| # | Stage | What | How we know it is done |
+|---|---|---|---|
+| 1 | The lost commands (built 2026-12-27) | Bring back what the importer dropped, from the source, as a small checked-in file laid over the scripts when they load, so the big data folder is not rebuilt: `tools/sinnoh_transpile.py` reads it, `import_sinnoh_scripts.py --lost` writes `overworld/sinnoh_lost_data.json` (325 scripts on 78 maps), `--lost --check` says when it is out of date, and the audits read it. A partner beside you is stage 4: until then you fight a pair with two of your own | `sinnoh_lost_test.mjs` plays one place of each kind; without the file, 17 of its checks fail |
+| 2 | The missing functions | The functions and lines listed above; the Snowpoint ice and the Veilstone dark room | No Sinnoh script calls a function or a line that is not there; both gym puzzles can be solved and failed |
+| 3 | The map | Teach the reach audit Sinnoh's tiles and scripted doors, settle every suspect, open what is wrongly sealed | Every map is reached, or is on a short list with the reason |
+| 4 | Partners | Partners who walk with you and fight beside you, on the partner battles the game already has | Each partner joins, fights, survives a save and reload, and leaves where they should |
+| 5 | The walk, ferry to League | Played in order with real key presses: Sandgem to the eighth badge, Galactic HQ, the three lakes, Spear Pillar, Victory Road, Cynthia, Hall of Fame. Fix what breaks. Try to skip each gate, and to get stuck behind it. Judge the levels against the trainers met | A walker kept in the repo goes from the ferry to the Hall of Fame; no gate can be passed early; no save point is a dead end |
+| 6 | The after-game | Battle Zone, Iron Island, Stark Mountain, Fullmoon and Newmoon, Turnback Cave, Shaymin, the Regis and the four sealed places | Every legendary can be met, and met again after running or fainting it by the rules the other regions use |
+| 7 | The Battle Frontier | Each hall played to its end in Sinnoh: win, lose, quit, save and come back; points paid once. Then the prize counter, tutors, Ranking Hall and Scott's house, for both regions | Each hall's run ends the same way as in Hoenn |
+
+Stage 5 will find things this survey did not. A small one is fixed there; a large one becomes its own PR.
+
+## Rules for the work
+- A fix has a test that fails when the fix is taken out.
+- No save is changed. A save made before a fix loads and carries on after it.
+- Hoenn uses some of the same functions: its story walk must still pass after each stage.

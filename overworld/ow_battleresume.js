@@ -12,7 +12,7 @@ import { offerNickname } from './ow_screens.js';
 import { S } from './ow_state.js';
 import { staticBattleOutcome } from './ow_scaling.js';
 import { cutsceneCtx, npcById } from './ow_cutscenes.js';
-import { B_OUTCOME_WON, afterRival, completeVillainBeat, runScriptLabel } from './ow_story.js';
+import { B_OUTCOME_WON, afterRival, completeVillainBeat, runScriptLabel, setTrainerBeaten } from './ow_story.js';
 import { addCaught, healParty, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 import * as Quest from './quest.js';
@@ -168,6 +168,7 @@ function resumeEndHandler(end, savedMap) {
 			const t = trainers.list.find(x => x.ev?.script === end.script);
 			if (t) trainers.markDefeated(t);
 			saveParty(S.party);
+			for (const id of end.beat || []) setTrainerBeaten(id, true);   // what goto_if_defeated reads
 			if (end.script) onTrainerDefeated(end.script, { silent: true });
 			resumeScriptAfterBattle(end, t);
 		} else {

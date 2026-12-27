@@ -43,10 +43,11 @@ function scanBody(label, body) {
 }
 const scanLabels = obj => { for (const [label, body] of Object.entries(obj || {})) scanBody(label, body); };
 
-// map scripts
+// map scripts (SINNOH's as sinnoh_lost.js loads them: its labels replace the raw ones)
+const sinnoh = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/sinnoh_lost_data.json'), 'utf8')).patches;
 for (const f of fs.readdirSync(path.join(D, 'scripts'))) {
 	if (!f.endsWith('.json') || f === '_index.json') continue;
-	scanLabels(JSON.parse(fs.readFileSync(path.join(D, 'scripts', f), 'utf8')));
+	scanLabels({ ...JSON.parse(fs.readFileSync(path.join(D, 'scripts', f), 'utf8')), ...(sinnoh[f.replace(/\.json$/, '')] || {}) });
 }
 // shared scripts
 { const p = path.join(D, 'shared_scripts.json'); if (fs.existsSync(p)) { const j = JSON.parse(fs.readFileSync(p, 'utf8')); scanLabels(j.labels || j); } }

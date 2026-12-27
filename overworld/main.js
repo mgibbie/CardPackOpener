@@ -5,6 +5,7 @@ import { catchUpKeyStone } from './ow_mega.js';
 import { choiceMenu, loadChoiceData } from './choice.js';
 import { loadFallthroughData } from './fallthrough.js';
 import { loadMapLayoutData } from './maplayout.js';
+import { loadSinnohLost } from './sinnoh_lost.js';
 import { loadCrystalScriptVarData } from './crystal_scriptvar.js';
 import { startOverlayHeal, trackedGetJSON } from './overlay_heal.js';
 import { loadCrystalCallbacks } from './crystal_callbacks.js';
@@ -754,6 +755,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	await T(loadPhoneData);
 	await T(loadChoiceData);   // every multichoice the transpile dropped (choice.js)
 	await T(loadFallthroughData);
+	await T(loadSinnohLost);      // what SINNOH's importer dropped (sinnoh_lost.js)
 	await T(loadMapLayoutData);   // the decomps' setmaplayoutindex (maplayout.js)   // the decomp's label fall-through (fallthrough.js)
 	await T(loadCrystalScriptVarData);   // Crystal's dropped script-var comparisons (crystal_scriptvar.js)
 	await T(loadCrystalObjectConsts);    // Crystal object constants -> map objects (crystal_object_consts.js)

@@ -134,6 +134,19 @@ for (const [k, v] of Object.entries(CRYSTAL_NPCS)) {
 	npcs[k] = v;
 }
 
+// SINNOH: its source names a trade by index (`setvar VAR_0x8008, 6`), so the three it adds and who runs them are
+// written here (src/data/trade.h of the Sinnoh source); the Battle Frontier's is Emerald's own MEOWTH.
+const sinnoh = (want, give, nickname, otName, otId, heldItem = null) => ({ source: 'sinnoh', want, give, nickname, otName, otId, heldItem });
+trades.INGAME_TRADE_SN_KAZZA = sinnoh('machop', 'abra', 'KAZZA', 'HILARY', 26198);
+trades.INGAME_TRADE_SN_CHARAP = sinnoh('buizel', 'chatot', 'CHARAP', 'NORTON', 26309);
+trades.INGAME_TRADE_SN_GASPAR = sinnoh('medicham', 'haunter', 'GASPAR', 'MINDY', 26309, 'everstone');
+Object.assign(npcs, {
+	'SinnohOreburghCity_Flat2_F1:OreburghCity_Flat2_F1_EventScript_SNTradeKazza': 'INGAME_TRADE_SN_KAZZA',
+	'SinnohEternaCity_Flat1_F1:EternaCity_Flat1_F1_EventScript_SNTradeCharap': 'INGAME_TRADE_SN_CHARAP',
+	'SinnohSnowpointCity_House1:SnowpointCity_House1_EventScript_SNTradeGaspar': 'INGAME_TRADE_SN_GASPAR',
+	'SinnohBattleFrontier_Lounge6:Sn_BattleFrontier_Lounge6_EventScript_Trader': 'INGAME_TRADE_MEOWTH',
+});
+
 fs.writeFileSync(OUT, JSON.stringify({ trades, npcs }));
 console.log(`${OUT}: ${Object.keys(trades).length} trades, ${Object.keys(npcs).length} NPCs  (firered ${nFR}, emerald ${nEM}, crystal ${nCR})`);
 for (const [k, v] of Object.entries(npcs)) console.log(`  NPC ${k.padEnd(52)} ${v}`);
