@@ -124,11 +124,31 @@ chance to prepare. Levels 2, 4 and 6 draw from eight; level 8 from three.
 | **The Blackout** | Only the last 6 tiles you opened show their numbers | 4 |
 | **The Fault Line** | The wall is two halves, each with its own target. Both must be reached | 4 |
 | **The Creeping Gas** | Every 4 digs, one hidden gas moves to a tile beside it, and the numbers change | 6 |
-| **The Sleeper** *(last)* | Each dig makes 1 noise, dynamite 3. At 8 it wakes and swallows the row with the most closed tiles | 8 |
+| **The Sleeper** *(last)* | Each dig makes 1 noise, dynamite 3. At 5 it wakes and swallows the row with the most closed tiles | 8 |
 | **The Long Dark** *(last)* | The ore number says only "some" or "none" | 8 |
-| **The Heart of the Mountain** *(last)* | The score counts only once you find the Heart. Every open tile shows how many steps away it is | 8 |
+| **The Heart of the Mountain** *(last)* | You must find the Heart as well as reach the target. Every open tile shows how many steps away it is | 8 |
 
 Beating a boss pays 5 coins more and guarantees a rarer charm in the next shop. Every boss is original.
+
+### What stage 4 built (rules 4, 2026-12-26)
+
+- **All eleven**, on levels 2, 4, 6 and 8 (8 has the three last ones). No boss comes twice in a run. The next one's name and rule
+  are shown from the first level of its layer, and in the shop before it.
+- **Each has its own target**, so that a hard rule asks for less: 200 to 220 on level 2, 260 to 280 on level 4, 1,060 to 1,160 on
+  level 6, 1,080 to 1,560 on level 8.
+- **Changed while measuring**: the Sleeper wakes at 5 noise, not 8 (at 8 it hardly ever woke). The Heart has to be found as well as
+  the target reached, in any order: "the score counts only once you find it" made every dig before it a waste.
+- **"A rarer charm"** is one of 6 coins or more until stage 7 brings rarities.
+- **The Creeping Gas and the Flood** both show how many digs are left before they act, and the Flood tints the row it takes next.
+
+| Aim | Measured (bots) | Met? |
+|---|---|---|
+| Careful wins 45-55% | 54.3% of 1,200 | Yes |
+| Middling wins 10-20% | 11.5% of 3,000 | Yes |
+| Random never wins | 0 of 1,000 | Yes |
+| Each boss cleared 60-95% of the time by careful play | 82% (the Fault Line) to 95% (the Creeping Gas) | Yes |
+
+The stages after this one add tools and charms, so the numbers move again: stage 8 brings them back.
 
 ## 6. The tool belt
 
@@ -247,6 +267,12 @@ All of it is original pixel art, made with the repo's pixel-art tool (about 110 
 
 **Controls**: as now, plus a tool belt: number keys 1 to 4 or the shoulder buttons pick a tool, touch taps it and then a
 tile. Every new screen works with keyboard, controller and touch, on a 390 px phone and in landscape.
+
+### What stage 3 built (2026-12-26)
+
+The rock of the four layers, open hollows, ore, gas, lamps, pillars, hard rock and the timber frame are drawn, with a picture for each of
+the 11 charms and 3 supplies. The numbers differ by shape and side as well as colour: gas is a red circle on the left, ore a gold diamond on
+the right, the two together a blue square. The wiki draws its walls with the same pictures and the same code as the game.
 
 ## 9. Keeping runs, replays and stars safe
 

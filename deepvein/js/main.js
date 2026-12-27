@@ -9,7 +9,7 @@
 //   A run of rules 1 or 2 (engine.js) is drawn here too: its view has no layer, no hard rock and nothing to dig on for.
 //   ?spectate=<user> and ?replay=<seed>.<actions> draw the same wall from the engine's view, read-only
 import * as E from './engine.js';
-import { pic, gem, chip, tileStyle, rockSpot, apart, ORE_PIC } from './draw.js';
+import { pic, gem, chip, says, tileStyle, rockSpot, apart, bossPic, ORE_PIC, THING } from './draw.js';
 import { startSolo, h, btn, esc, sfx, keyLabel } from '/site/solorun.js';
 
 let cursor = E.ENTRANCE + E.W;  // the tile the keys are on
@@ -49,31 +49,59 @@ function use(i, how = mode) {
 	if (how === 'mark') return mark(i);
 	if (how === 'blast') { const r = ctx.act({ t: 'blast', at: i }); if (r.ok) { mode = 'dig'; ctx.render(); } return; }
 	if (V.cells[i]) return;
+	if (tooFar(V, i)) { sfx.error(); ctx.toast('You can only dig tiles that touch an open one here'); return; }
 	if (hardOf(V, i) === 'g') { sfx.error(); ctx.toast('There is gas in there: leave it, or blast it'); return; }
 	if (marks[i] === 'g') { sfx.error(); ctx.toast('You marked that tile as gas: unmark it to dig it'); return; }
 	ctx.act({ t: 'dig', at: i });
 }
 const hardOf = (V, i) => (V.hard ? V.hard[i] : '.');   // '.' plain, 'h' hard rock, 'g' cracked with gas inside, 'r' cracked and safe
+/** Out of reach in the Narrow Seam. */
+const tooFar = (V, i) => V.boss === 'seam' && !V.cells[i] && !E.NEAR[i].some((j) => V.cells[j] && !V.cells[j].hid && V.cells[j].k !== '#');
 const coins = (n) => `<span class="bal-t-money">${n} ${n === 1 ? 'coin' : 'coins'}</span>`;
 function goUp() {
 	const V = ctx.V;
 	if (!ctx.canPlay() || V.phase !== 'play') return;
-	if (!V.reached) { sfx.error(); ctx.toast('Reach the target first'); return; }
+	if (!V.reached) { sfx.error(); ctx.toast(V.boss === 'fault' ? 'Reach the target on both sides first' : V.boss === 'heart' && V.score >= V.target ? 'Find the Heart first' : 'Reach the target first'); return; }
 	ctx.act({ t: 'up' });
+}
+const tiles = (n) => n + (n === 1 ? ' tile' : ' tiles');
+/** What the boss did after the newest dig. */
+function bossDid(L) {
+	const b = L.boss, n = b ? b.tiles.length : 0;
+	return !b ? '' : '. ' + (b.t === 'flood' ? 'The water rises: ' + tiles(n) + ' lost' : b.t === 'cavein' ? 'Rock fell and buried a tile' : b.t === 'creep' ? 'Some gas has moved' : 'It wakes: ' + tiles(n) + ' swallowed');
+}
+const pips = (n, of, cls = '') => `<span class="dv-pips${cls}">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'is-on' : ''}"></i>`).join('')}</span>`;
+/** How the boss stands: [what it says, a picture of it]. */
+const STANDS = {
+	store: (V) => [V.coins > 0 ? 'The next dig costs 1 coin' : 'No coins: a dig costs 2 digs', ''],
+	fools: (V) => [V.fools + ' fool’s gold still hidden', pic('fools_gold')],
+	flood: (V) => [V.water >= E.H ? 'All of it is under water' : V.turn === 1 ? 'The next dig brings the water up' : `The water rises in ${V.turn} digs`, pips(E.FLOOD_EVERY - V.turn, E.FLOOD_EVERY, ' is-water')],
+	creep: (V) => [V.turn === 1 ? 'Gas moves after the next dig' : `Gas moves in ${V.turn} digs`, pips(E.CREEP_EVERY - V.turn, E.CREEP_EVERY)],
+	sleeper: (V) => [`Noise ${V.noise} of ${E.SLEEP}`, pips(V.noise, E.SLEEP)],
+	heart: (V) => [V.heart ? 'The Heart is found' : 'The Heart is still hidden', pic('heart', '', V.heart ? '' : 'opacity:.35')],
+};
+/** The boss's panel: the one whose wall this is, or the one that comes next. */
+function bossPanel(V, cls) {
+	const id = V.boss || V.comes, b = E.BOSSES[id], st = V.boss && STANDS[id] && STANDS[id](V);
+	const p = h('div', 'bal-panel dv-boss ' + cls, `<div class="dv-boss-h">${bossPic(id)}<div><b>${esc(b.name)}</b>${V.boss ? '' : `<span class="bal-muted">The boss of level ${V.ahead}.</span> `}${esc(b.text)}.</div></div>` + (st ? `<div class="dv-boss-st"><span>${st[0]}</span>${st[1]}</div>` : ''));
+	p.dataset.boss = id;
+	return p;
 }
 /** A part of the line that says how a dig scored: it is there at once, and pops up in its turn. */
 const pop = (cls, text, ms) => `<span class="${cls}${struck ? ' dv-pop' : ''}"${struck ? ` style="--d:${ms}ms"` : ''}>${text}</span>`;
 function say(V) {
 	const L = V.last;
 	if (V.phase === 'shop') return `Level ${V.level} cleared` + (L && L.pay ? ': ' + coins(L.pay) : '');
-	if (!L || L.level !== V.level) return V.phase !== 'play' ? '' : V.layer === 4 ? 'It is dark: one number, gas and ore together' : `${chip('gas', 2)} gas beside that tile. ${chip('ore', 3)} ore beside it.`;
+	if (!L || L.level !== V.level) return V.phase !== 'play' ? '' : V.boss ? 'Boss wall: ' + esc(E.BOSSES[V.boss].name) : V.layer === 4 ? 'It is dark: one number, gas and ore together' : `${chip('gas', 2)} gas beside that tile. ${chip('ore', 3)} ore beside it.`;
 	const first = V.reached && !L.haul && prevReached === false ? '. Target reached!' : '';
-	if (L.t === 'blast') return (L.gained ? `Blast: ${E.fmt(L.gained)} Chips of ore collected` : 'Blast: no ore there') + (L.haul ? ', ' + coins(L.haul) + ' to the haul' : '') + first;
-	if (L.cracked) return hardOf(V, L.at) === 'g' ? 'Cracked: there is gas inside' : 'Cracked: it is safe. Dig it again to open it';
-	if (L.hit) return (L.saved ? 'Gas! The canary took it: no lamp lost' : 'Gas! A lamp went out') + (V.reached ? ', and the haul is gone' : '');
-	if (L.haul) return `${E.ORES[L.found].name}: ${coins(L.haul)} to the haul`;
-	if (isOre(L.found)) return `${E.ORES[L.found].name}: ${pop('bal-t-blue', L.chips, 60)} x ${pop('bal-t-red', L.mult, 140)} = ${pop('bal-t-attn', E.fmt(L.gained), 230)}` + first;
-	return L.opened.length > 1 ? `Nothing here: a pocket of ${L.opened.length} tiles opened` : 'Nothing here';
+	if (L.t === 'blast') return (L.gained ? `Blast: ${E.fmt(L.gained)} Chips of ore collected` : 'Blast: no ore there') + (L.haul ? ', ' + coins(L.haul) + ' to the haul' : '') + bossDid(L) + first;
+	if (L.cracked) return (hardOf(V, L.at) === 'g' ? 'Cracked: there is gas inside' : 'Cracked: it is safe. Dig it again to open it') + bossDid(L);
+	if (L.hit) return (L.saved ? 'Gas! The canary took it: no lamp lost' : 'Gas! A lamp went out') + (V.reached ? ', and the haul is gone' : '') + bossDid(L);
+	if (L.found === 'H') return 'The Heart of the Mountain!' + first;
+	if (L.found === 'f') return 'Fool’s gold: worth nothing';
+	if (L.haul) return `${E.ORES[L.found].name}: ${coins(L.haul)} to the haul` + bossDid(L);
+	if (isOre(L.found)) return `${E.ORES[L.found].name}: ${pop('bal-t-blue', L.chips, 60)} x ${pop('bal-t-red', L.mult, 140)} = ${pop('bal-t-attn', E.fmt(L.gained), 230)}` + bossDid(L) + first;
+	return (L.opened.length > 1 ? `Nothing here: a pocket of ${L.opened.length} tiles opened` : 'Nothing here') + bossDid(L);
 }
 function render(V) {
 	const shop = V.phase === 'shop', can = ctx.canPlay(), play = playing(V);
@@ -86,13 +114,14 @@ function render(V) {
 
 	// ---- left
 	el.left.innerHTML = '';
+	const bar = (n, of) => `<div class="bal-bar"><div class="bal-bar-fill bal-blue" style="width:${Math.min(100, (100 * n) / of)}%"></div></div>`;
 	el.left.appendChild(h('div', 'bal-panel', `<div class="sr-stat"><span>Level</span><b id="dv-level">${V.level}<span class="bal-muted">/${V.levels}</span></b></div>
 		${V.layer ? `<div class="dv-hint" id="dv-layer">${E.LAYERS[V.layer - 1].name} · ${E.LAYOUTS[V.layout].name}</div>` : ''}
-		<div class="sr-stat"><span>Target</span><b class="bal-t-attn" id="dv-target">${E.fmt(V.target)}</b></div>
+		<div class="sr-stat"><span>Target</span><b class="bal-t-attn" id="dv-target">${V.half ? E.fmt(V.half) + ' a side' : E.fmt(V.target)}</b></div>
 		<div class="sr-stat"><span>Score</span><b id="dv-score">${E.fmt(V.score)}</b></div>
-		<div class="bal-bar"><div class="bal-bar-fill bal-blue" style="width:${Math.min(100, (100 * V.score) / V.target)}%"></div></div>`));
+		${V.half ? `<div class="dv-side2" id="dv-halves">${V.halves.map((n, k) => `<div><span class="dv-hint">${k ? 'Right' : 'Left'} ${E.fmt(n)}</span>${bar(n, V.half)}</div>`).join('')}</div>` : bar(V.score, V.target)}`));
 	if (V.pay) el.left.appendChild(h('div', 'bal-panel dv-pay', `<div class="sr-stat"><span>Haul</span><b class="bal-t-money" id="dv-haul">${V.haul}</b></div>
-		<div class="dv-hint">Going up pays ${[[V.pay.base, 'for the level'], [V.pay.digs, 'for digs left'], [V.pay.haul, 'haul'], [V.pay.piggy, 'Piggy Bank']].filter((x) => x[0]).map((x) => x.join(' ')).join(' + ')}. Ore adds to the haul. Gas empties it.</div>`));
+		<div class="dv-hint">Going up pays ${[[V.pay.base, 'for the level'], [V.pay.boss, 'for the boss'], [V.pay.digs, 'for digs left'], [V.pay.haul, 'haul'], [V.pay.piggy, 'Piggy Bank']].filter((x) => x[0]).map((x) => x.join(' ')).join(' + ')}. Ore adds to the haul. Gas empties it.</div>`));
 	el.left.appendChild(h('div', 'bal-panel', `<div class="dv-calc"><span>Next ore</span><span class="dv-mult" id="dv-mult">x${V.mult}</span></div><div class="dv-links" aria-hidden="true">${links(V)}</div><div class="dv-hint">${V.streak ? V.streak + ' ore in a row' : 'Ore in a row raises Mult'}</div>`));
 	el.left.appendChild(h('div', 'bal-panel', `<div class="sr-stat"><span>${pic('pick')} Digs</span><b class="bal-t-blue" id="dv-digs">${V.digs}</b></div>
 		<div class="sr-stat"><span>${pic('dynamite')} Dynamite</span><b class="bal-t-attn" id="dv-dyn">${V.dynamite}</b></div>
@@ -121,25 +150,30 @@ function render(V) {
 	depth.setAttribute('role', 'img'); depth.setAttribute('aria-label', `Level ${V.level} of ${V.levels}`);
 	top.append(lamps, h('div', 'dv-say', say(V)), depth);
 	el.mid.appendChild(top);
-	const wall = h('div', 'dv-wall' + (struck && struck.blast ? ' is-shook' : ''));
+	if (V.boss) el.mid.appendChild(bossPanel(V, 'dv-boss-bar'));   // (on a phone held upright: the rule beside its wall)
+	const wall = h('div', 'dv-wall' + (struck && (struck.blast || struck.shook) ? ' is-shook' : '') + (V.boss === 'fault' ? ' is-fault' : ''));
 	wall.style.setProperty('--dark', Math.min(0.8, 0.34 + 0.14 * Math.max(0, E.LAMPS - V.lamps) + (layer === 4 ? 0.14 : 0)).toFixed(2));
-	const solid = (j) => !V.cells[j] || V.cells[j].hid || V.cells[j].k === '#';
+	const solid = (j) => !V.cells[j] || V.cells[j].hid || V.cells[j].k === '#' || (V.cells[j].k === '~' && V.boss !== 'flood');
+	const taken = struck && V.last && V.last.boss && V.last.level === V.level ? V.last.boss.tiles : [];
 	const blastSet = play && mode === 'blast' ? new Set([cursor, ...E.NEAR[cursor]]) : null;
 	for (let i = 0; i < E.TILES; i++) {
 		const c = V.cells[i];
 		const hard = c ? '.' : hardOf(V, i);
 		let cls = 'dv-cell b-cell', inner = '', look = 'rock';
 		if (c && c.k === '#') { cls += ' is-pillar'; look = 'pillar'; }
+		else if (c && c.k === '~') { cls += ' is-lost' + (taken.includes(i) ? ' is-taken' : ''); look = V.boss === 'flood' ? 'water' : 'rubble'; }
 		else if (c) {
 			cls += c.hid ? ' is-hid' : ' is-open'; look = c.hid ? 'rock' : 'open';
 			if (c.k === '*') { cls += ' is-gas'; inner = pic('gas', 'dv-gas'); }
 			else if (isOre(c.k)) { cls += ' is-ore'; inner = gem(c.k); }
-			if (!c.hid && c.k !== '*') inner += (c.gas ? chip('gas', c.gas) : '') + (c.ore ? chip('ore', c.ore) : '') + (c.sum ? chip('sum', c.sum) : '');
+			else if (THING[c.k]) { cls += ' is-ore'; inner = pic(THING[c.k], 'dv-gem'); }
+			if (!c.hid && c.k !== '*') inner += says(c);
 			if (fresh.has(i) && !c.hid) { cls += ' is-new'; inner += `<i class="dv-pic dv-break" style="${rockSpot(layer, i)}"></i>` + (struck && struck.blast ? '<i class="dv-flash"></i>' : ''); }
 			if (V.last && V.last.at === i && V.last.level === V.level) cls += ' is-last';
 		} else if (marks[i]) inner = marks[i] === 'g' ? pic('mark_gas', 'dv-mark-g') : pic('mark_ore', 'dv-mark-o');
 		else if (hard === 'g') inner = pic('gas', 'dv-in-gas');
 		else if (hard === 'r') inner = pic('safe', 'dv-in-safe');
+		if (!c && play) cls += tooFar(V, i) ? ' is-far' : V.boss === 'flood' && V.turn === 1 && ((i / E.W) | 0) === E.H - 1 - V.water ? ' is-next' : '';
 		if (hard !== '.') { cls += hard === 'h' ? ' is-hard' : ' is-hard is-cracked'; look = hard === 'h' ? 'hard' : 'cracked'; }
 		if (struck && V.last.at === i) {
 			if (struck.crack) cls += ' is-new';
@@ -151,8 +185,8 @@ function render(V) {
 		const b = h('button', cls, inner);
 		b.style.cssText = tileStyle(layer, i, look, solid) + (fresh.has(i) ? `;--d:${wait(i)}ms` : '');
 		b.type = 'button'; b.dataset.i = i; b.dataset.sfx = 'none'; b.dataset.k = c ? c.k : marks[i] ? 'mark-' + marks[i] : 'rock'; if (hard !== '.') b.dataset.hard = hard;
-		b.setAttribute('aria-label', 'Tile ' + (i + 1) + (c && c.k === '#' ? ': a pillar' : c ? (c.k === '*' ? ': gas' : isOre(c.k) ? ': ' + E.ORES[c.k].name : ': open') + ', ' + (c.sum == null ? c.gas + ' gas and ' + c.ore + ' ore beside it' : c.sum + ' gas or ore beside it')
-			: (hard === 'h' ? ': hard rock' : hard === 'g' ? ': cracked rock, gas inside' : hard === 'r' ? ': cracked rock, safe' : ': rock') + (marks[i] ? ', marked' : '')));
+		b.setAttribute('aria-label', 'Tile ' + (i + 1) + (c && c.k === '#' ? ': a pillar' : c && c.k === '~' ? (V.boss === 'flood' ? ': under water' : ': buried') : c ? (c.k === '*' ? ': gas' : isOre(c.k) ? ': ' + E.ORES[c.k].name : c.k === 'f' ? ': fool’s gold' : c.k === 'H' ? ': the Heart' : ': open') + ', ' + reads(c)
+			: (hard === 'h' ? ': hard rock' : hard === 'g' ? ': cracked rock, gas inside' : hard === 'r' ? ': cracked rock, safe' : ': rock') + (marks[i] ? ', marked' : '') + (tooFar(V, i) ? ', out of reach' : '')));
 		if (!play || !can) b.disabled = true;
 		b.addEventListener('click', () => use(i));
 		b.addEventListener('contextmenu', (ev) => { ev.preventDefault(); if (play && can) { cursor = i; mark(i); } });
@@ -197,16 +231,22 @@ function render(V) {
 		el.right.appendChild(p);
 		if (ctx.mode === 'normal') el.right.appendChild(h('div', 'dv-hint dv-keys', `Arrows choose · ${keyLabel('confirm')} buys`));
 	}
-	if (V.layer && !shop) el.right.appendChild(h('div', 'bal-panel dv-where', `<b>${E.LAYERS[V.layer - 1].name}</b><div>${esc(E.LAYERS[V.layer - 1].text)}.</div><b>${E.LAYOUTS[V.layout].name}</b><div>${esc(E.shapeText(V))}.</div>`));
+	if (V.boss) el.right.appendChild(bossPanel(V, 'is-now'));
+	// (the Long Dark's tiles do not read as the layer says)
+	if (V.layer && !shop) el.right.appendChild(h('div', 'bal-panel dv-where', `${V.boss === 'longdark' ? '' : `<b>${E.LAYERS[V.layer - 1].name}</b><div>${esc(E.LAYERS[V.layer - 1].text)}.</div>`}<b>${E.LAYOUTS[V.layout].name}</b><div>${esc(E.shapeText(V))}.</div>`));
+	if (V.comes && !V.boss) el.right.appendChild(bossPanel(V, 'is-ahead'));
 	const copper = V.charms.includes('copper'), cutter = V.charms.includes('cutter'), geo = V.charms.includes('geologist') ? 15 : 0;
 	const worth = (k) => (k === 'c' && copper ? 40 : E.ORES[k].chips * ((k === 'g' || k === 'm') && cutter ? 2 : 1)) + geo;
 	el.right.appendChild(h('div', 'bal-panel', `<div class="dv-legend" id="dv-legend">${Object.values(E.ORES).map((o) => `${gem(o.id)}<span>${esc(o.name)} <span class="bal-t-blue">${worth(o.id)} Chips</span></span>`).join('')}
 		${chip('gas', 2)}<span>tiles beside it that still hide <span style="color:#ff7b70">gas</span></span>
-		${chip('ore', 3)}<span>tiles beside it that still hide <span style="color:#f3b958">ore</span></span>
-		${V.layer === 2 || V.layer === 4 ? chip('sum', 5) + '<span>gas and ore <span style="color:#a9d8ff">together</span></span>' : ''}
+		${V.boss === 'longdark' ? chip('ore', '+') + '<span>some <span style="color:#f3b958">ore</span> beside it</span>' : chip('ore', 3) + '<span>tiles beside it that still hide <span style="color:#f3b958">ore</span></span>'}
+		${V.boss === 'blackout' ? chip('ask', '?') + '<span>too old to read</span>' : ''}${V.boss === 'heart' && !V.heart ? chip('far', 3) + '<span>steps to the Heart</span>' : ''}
+		${(V.layer === 2 || V.layer === 4) && V.boss !== 'longdark' ? chip('sum', 5) + '<span>gas and ore <span style="color:#a9d8ff">together</span></span>' : ''}
 		${V.layer === 3 ? `<span class="dv-key is-hard" style="${tileStyle(3, 0, 'hard')}"></span>` + '<span>hard rock: two digs</span>' : ''}</div>`));
 	fly();
 }
+/** A tile's numbers, in words. */
+const reads = (c) => (c.sum != null ? c.sum + ' gas or ore beside it' : c.gas == null ? 'its numbers cannot be read' : c.gas + ' gas and ' + (c.ore != null ? c.ore : c.some ? 'some' : 'no') + ' ore beside it') + (c.far ? ', ' + c.far + (c.far === 1 ? ' step' : ' steps') + ' from the Heart' : '');
 /** The chain of ore in a row: a link for each, the last ones when there are many; the links a miss broke are shown breaking. */
 const LINKS = 8;
 function links(V) {
@@ -239,11 +279,12 @@ function shown(prev, V) {
 	prevReached = !!prev.reached && prev.level === V.level;
 	const L = V.last, same = prev.level === V.level;
 	fresh = new Set(L.opened); dugAt = performance.now();
-	struck = { hit: !!L.hit, saved: !!L.saved, blast: L.t === 'blast', crack: !!L.cracked, lost: same && !V.streak ? prev.streak : 0 };
+	struck = { hit: !!L.hit, saved: !!L.saved, blast: L.t === 'blast', shook: !!L.boss && L.boss.tiles.length > 0, crack: !!L.cracked, lost: same && !V.streak ? prev.streak : 0 };
 	const ores = (L.opened || []).filter((i) => V.cells[i] && isOre(V.cells[i].k) && !V.cells[i].hid).map((i) => [i, V.cells[i].k]);
 	flying = ores.length && (L.gained || L.haul) ? { ores, to: L.haul && document.getElementById('dv-haul') ? 'dv-haul' : 'dv-score' } : null;
 	clearTimeout(freshTimer); freshTimer = setTimeout(() => { fresh = new Set(); struck = null; }, SHOW);
 	if (V.last.hit) sfx.error(); else if (V.last.gained) sfx.play('chips1', 1 + Math.min(1, V.last.mult * 0.08), 0.7); else sfx.play('cardSlide1', 0.9, 0.5);
+	if (L.boss) setTimeout(() => sfx.play('cardSlide1', 0.55, 0.8), 160);
 	if (V.last.pay || V.last.haul) setTimeout(() => sfx.coin(), 300);
 }
 function action(a, info) {
@@ -273,11 +314,12 @@ ctx = await startSolo({
 		<li>Reach the target before your digs run out. Then go up, or dig on: each ore adds coins to your haul (Copper and Silver ${E.HAUL.c}, Gold ${E.HAUL.g}, Diamond ${E.HAUL.m}), but gas empties the haul, and the last lamp still ends the run.</li>
 		<li>Going up pays ${E.BASE_PAY} coins, 1 for every 2 digs left, and the haul. The shop sells charms (${E.MAX_CHARMS} at most), dynamite, lamp oil and a bigger pack.</li>
 		<li>The mine has four layers of two levels: ${E.LAYERS.map((l) => `<b>${l.name}</b>: ${l.text.replace(/^./, (c) => c.toLowerCase())}`).join('. ')}.</li>
+		<li>The second level of each layer is a boss wall, with a rule of its own. You see its name and its rule from the start of the layer. It pays ${E.BOSS_PAY} coins more, and the shop after it always has a charm that costs ${E.BOSS_CHARM} or more.</li>
 		<li>Mark is for your own notes (once: gas, twice: ore, three times: clear). A tile you marked as gas cannot be dug by mistake.</li>
 		<li>Keys: arrows move, ${keyLabel('confirm')} digs, ${keyLabel('context')} marks, ${keyLabel('secondary')} blasts, ${keyLabel('next')} goes up, ${keyLabel('menu')} menu. A controller and touch work the same way.</li>`,
 	build, render, shown, action,
 	navOn: (V) => V.phase === 'shop',
-	lost: (V) => (V.last && V.last.why === 'lamps' ? `Your last lamp went out on level ${V.level}` + (V.reached ? ', digging on past the target.' : '.') : V.last && V.last.why === 'wall' ? `Nothing is left to dig. Level ${V.level} needed ${E.fmt(V.target)}; you reached ${E.fmt(V.score)}.` : `Level ${V.level} needed ${E.fmt(V.target)}; you reached ${E.fmt(V.score)}.`),
+	lost: (V) => (V.half && V.last && V.last.why !== 'lamps' ? `Level ${V.level} needed ${E.fmt(V.half)} on each side; you reached ${E.fmt(V.halves[0])} on the left and ${E.fmt(V.halves[1])} on the right.` : V.boss === 'heart' && !V.heart && V.score >= V.target && V.last.why !== 'lamps' ? `You reached the target on level ${V.level}, but the Heart was never found.` : V.last && V.last.why === 'lamps' ? `Your last lamp went out on level ${V.level}` + (V.reached ? ', digging on past the target.' : '.') : V.last && V.last.why === 'wall' ? `Nothing is left to dig. Level ${V.level} needed ${E.fmt(V.target)}; you reached ${E.fmt(V.score)}.` : `Level ${V.level} needed ${E.fmt(V.target)}; you reached ${E.fmt(V.score)}.`),
 	lostTitle: 'Run over',
 	overStats: (V) => [['Total score', E.fmt(V.total)], ['Best dig', E.fmt(V.best)]],
 	best: (S) => S.best, bestLabel: 'Best dig',

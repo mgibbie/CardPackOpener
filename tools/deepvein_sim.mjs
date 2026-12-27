@@ -19,22 +19,29 @@ export function stream(n) { let a = n >>> 0; return () => { a = (a + 0x6D2B79F5)
 const hardAt = (V, i) => (V.hard ? V.hard[i] : '.');   // 'h' hard, 'g' cracked with gas inside, 'r' cracked and safe
 const closed = (V) => V.cells.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0);
 /** The open tiles that say something of closed ones. */
-const telling = (V, i) => V.cells[i] && V.cells[i].k !== '#' && E.NEAR[i].some((j) => !V.cells[j]);
+const telling = (V, i) => V.cells[i] && V.cells[i].k !== '*' && (V.cells[i].gas != null || V.cells[i].sum != null) && E.NEAR[i].some((j) => !V.cells[j]);
+/** What the numbers call ore: ore, and fool's gold. */
+const goldLeft = (V) => V.oresLeft + (V.fools || 0);
+const steps = (a, b) => Math.max(Math.abs((a % E.W) - (b % E.W)), Math.abs(((a / E.W) | 0) - ((b / E.W) | 0)));
+/** The closed tiles the Heart may be in, by every distance shown. */
+const heartAt = (V) => (V.boss !== 'heart' || V.heart ? [] : closed(V).filter((i) => V.cells.every((c, j) => !c || c.far == null || c.far === steps(i, j))));
+/** May this tile be dug at all (the Narrow Seam)? */
+const mayDig = (V, i) => V.boss !== 'seam' || E.NEAR[i].some((j) => V.cells[j] && V.cells[j].k !== '#');
 
 /** The careful bot's odds: walls that agree with every number, found by swapping what two closed tiles hold. */
 function sampled(V, sweeps, rnd) {
 	const cov = closed(V), a = new Int8Array(E.TILES), fix = new Int8Array(E.TILES);   // a: 0 rock, 1 gas, 2 ore. fix: 1 known gas, 2 known safe
 	const map = V.layout ? E.shapeMap(V) : null, w = (i, v) => (!map ? 1 : v === 2 ? ('oh'.includes(map[i]) ? 3 : 1) : v === 1 && map[i] === 'x' ? 3 : 1);
-	const cons = V.cells.map((c, i) => i).filter((i) => telling(V, i)), need = {}, touch = {};   // need: [gas, ore, gas now, ore now]; ore -1 where one number is shown
+	const cons = V.cells.map((c, i) => i).filter((i) => telling(V, i)), need = {}, touch = {};   // need: [gas, ore, gas now, ore now]; ore -1 where one number is shown, -2 for "some"
 	for (const i of cov) touch[i] = [];
-	for (const i of cons) { const c = V.cells[i]; need[i] = c.sum == null ? [c.gas, c.ore, 0, 0] : [c.sum, -1, 0, 0]; for (const j of E.NEAR[i]) if (!V.cells[j]) touch[j].push(i); }
+	for (const i of cons) { const c = V.cells[i]; need[i] = c.sum != null ? [c.sum, -1, 0, 0] : [c.gas, c.some ? -2 : c.ore || 0, 0, 0]; for (const j of E.NEAR[i]) if (!V.cells[j]) touch[j].push(i); }
 	const shuffle = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 	const loose = [], safe = []; let gas = V.gasLeft;
 	for (const i of cov) { const h = hardAt(V, i); if (h === 'g') { a[i] = 1; fix[i] = 1; gas--; } else if (h === 'r') { fix[i] = 2; safe.push(i); } else loose.push(i); }
-	shuffle(loose); loose.slice(0, gas).forEach((i) => { a[i] = 1; }); shuffle([...loose.slice(gas), ...safe]).slice(0, V.oresLeft).forEach((i) => { a[i] = 2; });
-	const add = (c, v, d) => { if (v) need[c][need[c][1] < 0 ? 2 : v + 1] += d; };
+	shuffle(loose); loose.slice(0, gas).forEach((i) => { a[i] = 1; }); shuffle([...loose.slice(gas), ...safe]).slice(0, goldLeft(V)).forEach((i) => { a[i] = 2; });
+	const add = (c, v, d) => { if (v) need[c][need[c][1] === -1 ? 2 : v + 1] += d; };
 	for (const i of cov) for (const c of touch[i]) add(c, a[i], 1);
-	const off = (c) => Math.abs(need[c][0] - need[c][2]) + (need[c][1] < 0 ? 0 : Math.abs(need[c][1] - need[c][3]));
+	const off = (c) => Math.abs(need[c][0] - need[c][2]) + (need[c][1] === -1 ? 0 : need[c][1] === -2 ? (need[c][3] > 0 ? 0 : 1) : Math.abs(need[c][1] - need[c][3]));
 	const put = (i, v) => { for (const c of touch[i]) { add(c, a[i], -1); add(c, v, 1); } a[i] = v; };
 	const G = new Float64Array(E.TILES), O = new Float64Array(E.TILES), mv = cov.filter((i) => fix[i] !== 1), steps = sweeps * cov.length;
 	let e = cons.reduce((n, c) => n + off(c), 0), n = 0;
@@ -52,18 +59,19 @@ function sampled(V, sweeps, rnd) {
 		}
 		if (s > steps * 0.25 && e === 0 && s % 5 === 0) { n++; for (const k of cov) { if (a[k] === 1) G[k]++; else if (a[k] === 2) O[k]++; } }
 	}
-	return { cov, g: (i) => (n ? G[i] / n : V.gasLeft / cov.length), o: (i) => (n ? O[i] / n : V.oresLeft / cov.length) };
+	const real = V.oresLeft / Math.max(1, goldLeft(V));
+	return { cov: cov.filter((i) => mayDig(V, i)), g: (i) => (n ? G[i] / n : V.gasLeft / cov.length), o: (i) => (n ? O[i] / n * real : V.oresLeft / cov.length) };
 }
 /** The middling bot's odds: a closed tile is as likely as the open tiles beside it say, each read alone. */
 function glanced(V) {
-	const cov = closed(V), G = {}, O = {}, share = V.gasLeft / Math.max(1, V.gasLeft + V.oresLeft);
+	const cov = closed(V), G = {}, O = {}, gold = goldLeft(V), share = V.gasLeft / Math.max(1, V.gasLeft + gold), real = V.oresLeft / Math.max(1, gold);
 	for (const i of cov) {
-		const says = E.NEAR[i].filter((j) => telling(V, j)).map((j) => { const c = V.cells[j], n = E.NEAR[j].filter((k) => !V.cells[k]).length; return c.sum == null ? [c.gas / n, c.ore / n] : [c.sum * share / n, c.sum * (1 - share) / n]; });
+		const says = E.NEAR[i].filter((j) => telling(V, j)).map((j) => { const c = V.cells[j], n = E.NEAR[j].filter((k) => !V.cells[k]).length; return c.sum == null ? [c.gas / n, c.some == null ? c.ore / n : c.some ? 1.5 / Math.max(1.5, n) : 0] : [c.sum * share / n, c.sum * (1 - share) / n]; });
 		const read = (k, base) => (!says.length ? base : says.some((s) => s[k] === 0) ? 0 : says.some((s) => s[k] === 1) ? 1 : says.reduce((t, s) => t + s[k], 0) / says.length);
-		G[i] = read(0, V.gasLeft / cov.length); O[i] = read(1, V.oresLeft / cov.length);
+		G[i] = read(0, V.gasLeft / cov.length); O[i] = read(1, gold / cov.length) * real;
 		const h = hardAt(V, i); if (h === 'g') { G[i] = 1; O[i] = 0; } else if (h === 'r') G[i] = 0;
 	}
-	return { cov, g: (i) => G[i], o: (i) => O[i] };
+	return { cov: cov.filter((i) => mayDig(V, i)), g: (i) => G[i], o: (i) => O[i] };
 }
 /** An average ore of a level: its Points, and its coins in the haul. */
 const oreWorth = (() => {
@@ -77,24 +85,28 @@ const oreWorth = (() => {
 function digOn(V, P, coins) {
 	const cost = V.lamps <= 1 ? 1e6 : V.haul + (V.lamps === 2 ? 9 : 5);
 	let at = -1, best = 0;
-	for (const i of P.cov) { const hard = hardAt(V, i) === 'h', v = P.o(i) * coins * (hard ? 0.5 : 1) - (hard ? 0 : P.g(i)) * cost - 0.5; if (v > best) { best = v; at = i; } }
+	for (const i of P.cov) { const hard = hardAt(V, i) === 'h', v = P.o(i) * coins * (hard ? 0.5 : 1) - (hard ? 0 : P.g(i)) * cost - (V.boss === 'store' ? 1.5 : 0.5); if (v > best) { best = v; at = i; } }
 	return at < 0 ? { a: { t: 'up' }, sure: '' } : { a: { t: 'dig', at }, sure: P.o(at) > 0.97 ? 'ore' : '', on: true };
 }
 /** What a bot does on the wall: {a: the action, sure: 'ore' | 'empty' | '' (nothing certain), on: past the target} */
 export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
-	if (bot === 'random') { const c = closed(V); return { a: V.reached ? { t: 'up' } : { t: 'dig', at: c[Math.floor(rnd() * c.length)] }, sure: '' }; }
+	if (bot === 'random') { const c = closed(V).filter((i) => mayDig(V, i)); return { a: V.reached ? { t: 'up' } : { t: 'dig', at: c[Math.floor(rnd() * c.length)] }, sure: '' }; }
 	const P = bot === 'middling' ? glanced(V) : sampled(V, sweeps, rnd), { chips: avg, coins } = oreWorth(V);
 	if (V.reached) return digOn(V, P, coins);
 	const lamp = V.lamps <= 1 ? (V.digs <= 1 ? 100 : 1e6) : 130 + 60 * V.level * (4 - Math.min(3, V.lamps)) * 0.5;
+	const heart = heartAt(V), short = V.score < V.target;
+	const wanted = (i) => { if (V.boss !== 'fault') return true; const x = i % E.W, m = (E.W - 1) / 2; return (x <= m && V.halves[0] < V.half) || (x >= m && V.halves[1] < V.half); };
 	let at = -1, best = -1e9;
 	for (const i of P.cov) {
-		const o = P.o(i), hard = hardAt(V, i) === 'h';
-		const v = (o * avg * V.mult + o * avg * 1.5 - (hard ? 0 : P.g(i) * lamp) - (1 - o) * (V.mult - 1) * avg * 0.8 + E.NEAR[i].filter((j) => !V.cells[j]).length * 0.6) * (hard ? 0.5 : 1);
+		if (V.boss === 'heart' && !short && !V.heart && !heart.includes(i)) continue;   // (only the Heart is left to find)
+		const o = P.o(i) * (wanted(i) ? 1 : 0.15), hard = hardAt(V, i) === 'h';
+		const v = (o * avg * V.mult + o * avg * 1.5 - (hard ? 0 : P.g(i) * lamp) - (1 - o) * (V.mult - 1) * avg * 0.8 + E.NEAR[i].filter((j) => !V.cells[j]).length * 0.6) * (hard ? 0.5 : 1)
+			+ (heart.includes(i) ? 40 * V.mult / heart.length * (V.digs <= 4 ? 4 : 1) : 0);
 		if (v > best) { best = v; at = i; }
 	}
 	// Dynamite, when the best dig is a poor one: for the gas it burns and the tiles it opens. The ore it takes at x1 is ore
 	// the streak never gets, so not where what is left would no longer reach the target.
-	if (V.dynamite > 0 && P.o(at) < 0.55) {
+	if (V.dynamite > 0 && P.o(at) < 0.55 && short) {
 		const need = V.target - V.score, bank = V.oresLeft * avg;
 		let most = 60, b = -1;
 		for (let i = 0; i < E.TILES; i++) {

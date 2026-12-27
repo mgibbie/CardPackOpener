@@ -5,6 +5,7 @@
 //   const U = {};   (what the game draws with, once a page is opened: U.K the kit, U.P the parts below)
 //   export const { view, search, PAGES, undrawn } = runGame({ id, name, lead, css, E, U, levels, charms, sections: { rules: {…}, levels: 'levels', charms: 'charms', … }, overview() });
 //
+// levels may have targets(l): every target that level can have (Deepvein's bosses), and short; its pay may be a function of the level.
 // charms may have badge(id or number) and img(id): the game's own picture of a charm (none: a star on purple).
 // A section: { label, kind, sub, grid, items: [{ id, name, text, icon }], art(x, big), meta(x), chips(x), lead(x), facts(x), body(x), groups, filters, more }; an item's img is a picture's address, instead of icon
 //   art(x, big) draws a picture of the thing: from the game's own rules, never a stand-in. icon: an SVG, for the search box.
@@ -38,10 +39,10 @@ export function parts(K, E) {
     /** So many of something: n in a row, and `plus` more. draw(i): one of them (none: a plain dot). */
     many: (n, plus, draw, cls) => h('div', { class: 'gw-rg-many ' + (cls || ''), 'data-pic': 'many', role: 'img', 'aria-label': plus ? `${n}, and ${plus} more` : String(n) }, Array.from({ length: n + plus }, (_, i) => h('span', { class: i >= n ? 'is-plus' : '' }, draw ? draw(i) : h('i', { class: 'gw-rg-dot' })))),
     stars: (n) => h('div', { class: 'gw-rg-stars', 'data-pic': 'stars', role: 'img', 'aria-label': n + ' stars' }, Array.from({ length: n }, () => h('span', null, '★'))),
-    /** Bars to compare numbers with: [{ name, n, href, now }] */
-    bars: (rows, say = fmt) => {
+    /** Bars to compare numbers with: [{ name, n, href, now, say: the number’s words }] */
+    bars: (rows, say = (n) => fmt(n)) => {
       const top = Math.max(...rows.map((r) => r.n));
-      return h('div', { class: 'gw-rg-bars', 'data-pic': 'bars' }, rows.map((r) => h(r.href ? 'a' : 'div', { class: 'gw-rg-bar' + (r.now ? ' is-now' : ''), href: r.href || null }, h('span', { class: 'gw-rg-barnm' }, r.name), h('span', { class: 'gw-rg-barbox' }, h('i', { style: `width:${Math.max(1, r.n / top * 100).toFixed(1)}%${r.color ? ';background:' + r.color : ''}` })), h('span', { class: 'gw-rg-barn' }, say(r.n)))));
+      return h('div', { class: 'gw-rg-bars' + (rows.some((r) => r.say) ? ' is-wide' : ''), 'data-pic': 'bars' }, rows.map((r) => h(r.href ? 'a' : 'div', { class: 'gw-rg-bar' + (r.now ? ' is-now' : ''), href: r.href || null }, h('span', { class: 'gw-rg-barnm' }, r.name), h('span', { class: 'gw-rg-barbox' }, h('i', { style: `width:${Math.max(1, r.n / top * 100).toFixed(1)}%${r.color ? ';background:' + r.color : ''}` })), h('span', { class: 'gw-rg-barn' }, r.say || say(r.n)))));
     },
     /** How much of a level's target a score is. */
     meter: (score, target) => h('div', { class: 'gw-rg-meter' + (score >= target ? ' is-full' : ''), 'data-pic': 'meter', role: 'img', 'aria-label': `${fmt(score)} of ${fmt(target)}` }, h('i', { style: `width:${Math.min(100, score / target * 100).toFixed(1)}%` }), h('span', null, `${fmt(score)} / ${fmt(target)}`)),
@@ -73,13 +74,15 @@ export function runGame(spec) {
 
   // ---------- the levels (the same page in every one of these games)
   const L = spec.levels, count = (l) => (typeof L.count === 'function' ? L.count(l) : L.count);
+  const goals = (l) => (L.targets ? L.targets(l) : [E.TARGETS[l - 1]]), top = (l) => Math.max(...goals(l)), range = (l, f) => { const lo = f(Math.min(...goals(l))), hi = f(top(l)); return lo === hi ? lo : lo + ' to ' + hi; }, target = (l) => range(l, E.fmt);
+  const climb = (now) => P.bars(E.TARGETS.map((t, i) => ({ name: name1(i + 1), n: top(i + 1), say: target(i + 1), now: i + 1 === now, href: at('levels', String(i + 1)) })));
   const levels = {
-    label: 'Levels', kind: 'Level', short: `${E.LEVELS} targets, each higher than the last.`, sub: `A run is ${E.LEVELS} levels. Reach a level’s target before your ${L.each} run out, or the run is over.`, grid: 'scenes',
-    items: E.TARGETS.map((t, i) => ({ id: String(i + 1), name: name1(i + 1), text: `Reach ${E.fmt(t)}. ${L.text(i + 1)}`, l: i + 1, icon: numSvg(i + 1) })),
+    label: 'Levels', kind: 'Level', short: L.short || `${E.LEVELS} targets, each higher than the last.`, sub: `A run is ${E.LEVELS} levels. Reach a level’s target before your ${L.each} run out, or the run is over.`, grid: 'scenes',
+    items: E.TARGETS.map((t, i) => ({ id: String(i + 1), name: name1(i + 1), text: `Reach ${target(i + 1)}. ${L.text(i + 1)}`, l: i + 1, icon: numSvg(i + 1) })),
     art: (x, big) => L.art(x.l, big), cover: L.cover,
-    facts: (x) => [['Target', E.fmt(E.TARGETS[x.l - 1])], [`From each of ${count(x.l)} ${L.each}`, `${E.fmt(Math.ceil(E.TARGETS[x.l - 1] / count(x.l)))}, if you share it out`], ['Harder than the last by', x.l > 1 ? Math.round((E.TARGETS[x.l - 1] / E.TARGETS[x.l - 2] - 1) * 100) + '%' : null], ...L.facts(x.l), ['Clearing it pays', L.pay], ['Stars', x.l === E.LEVELS ? `${E.STARS.PER_LEVEL}, and ${E.STARS.WIN} more for the whole run` : `${E.STARS.PER_LEVEL}, when the run ends`]],
-    body: (x) => [...L.body(x.l), K.sect('The targets', null, P.bars(E.TARGETS.map((t, i) => ({ name: name1(i + 1), n: t, now: i + 1 === x.l, href: at('levels', String(i + 1)) }))))],
-    after: () => K.sect('How the targets climb', null, P.bars(E.TARGETS.map((t, i) => ({ name: name1(i + 1), n: t, href: at('levels', String(i + 1)) })))),
+    facts: (x) => [['Target', target(x.l)], [`From each of ${count(x.l)} ${L.each}`, `${range(x.l, (t) => E.fmt(Math.ceil(t / count(x.l))))}, if you share it out`], ['Harder than the last by', x.l > 1 && goals(x.l).length === 1 && goals(x.l - 1).length === 1 ? Math.round((E.TARGETS[x.l - 1] / E.TARGETS[x.l - 2] - 1) * 100) + '%' : null], ...L.facts(x.l), ['Clearing it pays', typeof L.pay === 'function' ? L.pay(x.l) : L.pay], ['Stars', x.l === E.LEVELS ? `${E.STARS.PER_LEVEL}, and ${E.STARS.WIN} more for the whole run` : `${E.STARS.PER_LEVEL}, when the run ends`]],
+    body: (x) => [...L.body(x.l), K.sect('The targets', null, climb(x.l))],
+    after: () => K.sect('How the targets climb', null, climb()),
   };
 
   // ---------- the charms

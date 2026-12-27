@@ -5,7 +5,7 @@
 //   node overworld/tests/deepvein_ui_test.mjs
 import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT, LANDSCAPE } from './solo_game_lib.mjs';
 import * as E from '../../deepvein/js/engine.js';
-import { step, stuckSave, runAt } from './deepvein_lib.mjs';
+import { step, stuckSave, runAt, bossRun, nextDig } from './deepvein_lib.mjs';
 
 const PORT = 9891;
 const T = counter(), A = T.A;
@@ -266,6 +266,129 @@ try {
 		const vo = await view(t);
 		A(vo.phase === 'shop' && old.phase === 'shop' && vo.score === old.score && vo.coins === old.coins, 'a run begun under the first rules goes on under them: its level ends at the target, with no Go up', [vo.phase, vo.score, old.score]);
 		A(!t.errors.length, 'layers: no page errors', t.errors);
+		await t.close();
+	}
+	// ================= the bosses: each says what it does, and shows it on its wall =================
+	{
+		const t = await openGame(browser, PORT, 'deepvein');
+		await t.ready();
+		const open = async (S) => { await t.ev((run) => localStorage.setItem('magepunk_deepvein_v1', JSON.stringify({ v: 1, ts: Date.now(), run })), E.serialize(S)); await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready(); await t.click('.b-continue'); await waitFor(() => t.has('.dv-wall, .b-next'), 3000); };
+		/** the boss panels in sight: [boss, ahead of its wall?, their text] */
+		const seen = () => t.ev(() => [...document.querySelectorAll('.dv-boss')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map((e) => [e.dataset.boss, e.classList.contains('is-ahead'), e.textContent]));
+		const stands = async () => { const b = await t.ev(() => document.querySelector('.dv-boss.is-now .dv-boss-st')?.textContent.trim() || ''); return b; };
+		const toasted = () => t.ev(() => [...document.querySelectorAll('.sr-toast')].map((e) => e.textContent).join('|'));
+		const tile = (i) => t.ev((s) => { const e = document.querySelector(s); return { cls: e.className, says: e.getAttribute('aria-label'), ask: !!e.querySelector('.n-ask'), far: e.querySelector('.n-far')?.textContent ?? null, ore: e.querySelector('.n-ore')?.textContent ?? null }; }, cell(i));
+		const shut = (S, f) => cov(S, f), run = (id) => bossRun(E, id).S;
+		const digs = (S, n, f) => { for (let k = 0; k < n && S.phase === 'play'; k++) E.act(S, { t: 'dig', at: shut(S, f)[0] }); return S; };
+
+		// every boss: its name and its rule, once, on every screen, and nothing sticks out
+		const wrong = [];
+		const runs = Object.keys(E.BOSSES).map((id) => [id, run(id)]);
+		for (const [name, vp] of [['upright', PORTRAIT], ['sideways', LANDSCAPE], ['desktop', { width: 1280, height: 800 }]]) {
+			await t.page.setViewport(vp);
+			for (const [id, S] of runs) {
+				await open(S);
+				const l = await seen(), over = await t.ev(() => document.documentElement.scrollWidth - innerWidth);
+				if (l.length !== 1 || l[0][0] !== id || l[0][1] || !l[0][2].includes(E.BOSSES[id].name) || !l[0][2].includes(E.BOSSES[id].text) || over > 0) wrong.push([id, name, l, over]);
+			}
+		}
+		A(!wrong.length, 'each boss’s wall says its name and its rule, once, on a desktop and a phone held either way', wrong.slice(0, 3));
+
+		// it is seen coming: on the level before it, and in the shop
+		const first = E.create('ui-ahead'), who = E.bossFor('ui-ahead', 2);
+		await open(first);
+		let l = await seen();
+		A(l.length === 1 && l[0][0] === who && l[0][1] && l[0][2].includes('The boss of level 2.') && l[0][2].includes(E.BOSSES[who].text), 'the first level of a layer tells of the boss at its end', l);
+		await toShop(t);
+		l = await seen();
+		A((await view(t)).phase === 'shop' && l.length === 1 && l[0][0] === who && l[0][1], 'and so does the shop before it', l);
+
+		// the Narrow Seam
+		let S = run('seam');
+		await open(S);
+		const reachable = (i) => E.NEAR[i].some((j) => S.open[j] === '1' && S.wall[j] !== '#'), out = shut(S, (c, i) => !reachable(i)), near = shut(S, (c, i) => reachable(i) && c !== '*')[0];
+		A(await t.ev((o) => document.querySelectorAll('.is-far').length === o.length && o.every((i) => document.querySelector(`.b-cell[data-i="${i}"]`).classList.contains('is-far')), out) && /, out of reach$/.test((await tile(out[0])).says), 'the Narrow Seam: what is out of reach is dark, and says so', out.length);
+		let n = (await view(t)).n; await t.click(cell(out[0]));
+		A((await view(t)).n === n && /only dig tiles that touch an open one/.test(await toasted()), 'a click out of reach digs nothing and says why', await toasted());
+		await t.click(cell(near));
+		A((await view(t)).n === n + 1, 'one beside an open tile is dug');
+
+		// the Company Store
+		S = run('store'); await open(S);
+		const a0 = await stands(), rock = shut(S, (c) => c !== '*');
+		await t.click(cell(rock[0]));
+		const v1 = await view(t);
+		await G(t, (g) => { g.S.coins = 0; g.refresh(); });
+		const a1 = await stands();
+		A(a0 === 'The next dig costs 1 coin' && a1 === 'No coins: a dig costs 2 digs' && v1.coins === S.coins - 1 && v1.digs === S.digs - 1, 'the Company Store: a dig takes a coin, and the panel says what the next one costs', [a0, a1, v1.coins, v1.digs]);
+
+		// Fool's Gold
+		S = run('fools'); await open(S);
+		const f0 = shut(S, (c) => c === 'f')[0], s0 = await stands();
+		await t.click(cell(f0));
+		const f1 = await tile(f0), s1 = await stands();
+		A(/fool’s gold/.test(f1.says) && parseInt(s0) === parseInt(s1) + 1 && (await view(t)).score === S.score, 'Fool’s Gold: one dug is named, worth nothing, and the panel counts what is left', [f1.says, s0, s1]);
+
+		// the Flood
+		S = digs(run('flood'), 3, (c) => c === '.' ); const low = [...Array(E.W).keys()].map((x) => (E.H - 1) * E.W + x), dry = low.filter((i) => S.open[i] === '0');
+		await open(S);
+		const turn = await stands(), tinted = await t.ev((o) => o.every((i) => document.querySelector(`.b-cell[data-i="${i}"]`).classList.contains('is-next')) && document.querySelectorAll('.is-next').length === o.length, dry);
+		await t.click(cell(shut(S, (c, i) => c === '.' && !low.includes(i))[0]));
+		const wet = await tile(dry[0]);
+		A(dry.length && turn === 'The next dig brings the water up' && tinted && /is-lost/.test(wet.cls) && /: under water/.test(wet.says) && await stands() === 'The water rises in 4 digs', 'the Flood: the row it takes next is tinted, then it is under water', [S.dug, turn, tinted, wet.says, await stands()]);
+
+		// the Cave-In
+		S = run('cavein'); await open(S);
+		const empty = shut(S, (c, i) => c === '.' && E.NEAR[i].some((j) => S.open[j] === '0') && (E.clues(S.wall, S.open, i).gas + E.clues(S.wall, S.open, i).ore) > 0)[0];
+		await t.click(cell(empty));
+		const fell = await t.ev(() => [...document.querySelectorAll('.is-lost')].map((e) => [+e.dataset.i, e.getAttribute('aria-label')]));
+		A(fell.length === 1 && E.NEAR[empty].includes(fell[0][0]) && /: buried/.test(fell[0][1]), 'the Cave-In: an empty dig buries a tile beside it', [empty, fell]);
+
+		// the Blackout
+		S = digs(run('blackout'), 6, (c) => isOre(c)); await open(S);
+		const marks = await t.ev(() => [document.querySelectorAll('.n-ask').length, document.querySelectorAll('.n-gas, .n-sum').length]);
+		A(marks[0] >= 1, 'the Blackout: a number that has gone dark is a question mark', marks);
+
+		// the Fault Line: a bar for each side, and up only with both
+		S = run('fault'); const need = E.halfTarget(S);
+		for (let at = 0; S.halves[0] < need && at >= 0 && S.phase === 'play';) { at = shut(S, (c, i) => isOre(c) && i % E.W < 4)[0] ?? -1; if (at >= 0) E.act(S, { t: 'dig', at }); }
+		await open(S);
+		const bars = await t.ev(() => [...document.querySelectorAll('#dv-halves > div')].map((e) => e.textContent));
+		await t.key('context');
+		A(S.halves[0] >= need && S.phase === 'play' && !S.reached && bars.length === 2 && /^Left/.test(bars[0]) && bars[0].includes(E.fmt(S.halves[0])) && /^Right/.test(bars[1]) && await t.has('.dv-wall.is-fault') && (await view(t)).level === S.level, 'the Fault Line: a bar for each half, and one half is not enough to go up', [S.halves, need, S.phase, bars]);
+
+		// the Creeping Gas and the Sleeper count
+		S = digs(run('creep'), 3, (c) => isOre(c)); await open(S);
+		A(await stands() === 'Gas moves after the next dig', 'the Creeping Gas: the panel says when the gas moves', await stands());
+		S = digs(run('sleeper'), 4, (c) => isOre(c)); await open(S);
+		const noisy = await stands();
+		await t.click(cell(shut(S, (c) => isOre(c))[0]));
+		const woke = await t.ev(() => [...document.querySelectorAll('.is-lost')].map((e) => e.getAttribute('aria-label')));
+		A(noisy === 'Noise 4 of 5' && woke.length && woke.every((x) => /: buried/.test(x)) && await stands() === 'Noise 0 of 5', 'the Sleeper: the fifth noise wakes it, a row is buried, and it sleeps again', [noisy, woke.length, await stands()]);
+
+		// the Long Dark
+		S = run('longdark'); const both = shut(S, (c, i) => c === '.' && E.clues(S.wall, S.open, i).ore > 0 && E.clues(S.wall, S.open, i).gas > 0)[0];
+		await open(S); await t.click(cell(both));
+		A((await tile(both)).ore === '+', 'the Long Dark: of ore a tile only says there is some', await tile(both));
+
+		// the Heart of the Mountain
+		S = run('heart'); const hrt = S.wall.indexOf('H');
+		await open(S);
+		const h0 = await stands(), steps = await t.ev(() => [...document.querySelectorAll('.n-far')].map((e) => +e.textContent));
+		await t.click(cell(hrt));
+		A(h0 === 'The Heart is still hidden' && steps.length && steps.every((x) => x >= 1) && /: the Heart/.test((await tile(hrt)).says) && await stands() === 'The Heart is found' && !(await t.has('.n-far')), 'the Heart: every open tile counts the steps to it until it is found', [h0, steps.slice(0, 5), await stands()]);
+
+		// beating one pays more, and it says so
+		S = run('store'); while (!S.reached && S.phase === 'play') E.act(S, { t: 'dig', at: nextDig(E, S) });
+		await open(S);
+		const pays = await t.ev(() => document.body.textContent.match(/Going up pays[^.]*/)?.[0]);
+		A(S.phase === 'play' && pays && pays.includes(E.BOSS_PAY + ' for the boss'), 'what going up pays names the boss’s coins', [S.phase, pays]);
+
+		// a run lost to one says what was missing
+		S = run('fault'); while (S.phase === 'play') { const at = shut(S, (c, i) => c === '.' || (isOre(c) && i % E.W < 4))[0]; if (at == null || S.digs === 1) break; E.act(S, { t: 'dig', at }); }
+		if (S.phase === 'play') { await open(S); await t.click(cell(shut(S, (c) => c === '.')[0])); await waitFor(() => t.has('.sr-over'), 3000); }
+		A(await t.ev(() => /on each side; you reached/.test(document.querySelector('.sr-over')?.textContent || '')), 'a run lost on the Fault Line tells of both sides', [S.phase, S.digs]);
+		A(!t.errors.length, 'bosses: no page errors', t.errors);
 		await t.close();
 	}
 	// ================= a run saved with nothing left to dig (before 2026-12-26 it never ended) =================

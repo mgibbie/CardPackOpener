@@ -350,6 +350,37 @@ def pillar(v):
     return im
 
 
+WATER = ramp('0d2038', '16365c', '215184', '3474ae', '5fa6d6', 'b4e4f8')
+
+
+def water(v):
+    """A tile the Flood took: dark water, brighter toward its top, with broken lines of light on it."""
+    rnd = random.Random('water%d' % v)
+    im = Image.new('RGBA', (N, N))
+    for y in range(N):
+        for x in range(N):
+            t = 2.6 - y / 12 + .7 * math.sin((x + v * 5) * math.pi / 12 + y * .8)
+            im.putpixel((x, y), WATER[max(0, min(3, int(t)))])
+    for y in range(2, N - 3, 5):   # ripples: a light stroke with its own shadow under it
+        for x0 in (rnd.randint(0, 5), rnd.randint(12, 17)):
+            for k in range(rnd.randint(4, 7)):
+                if x0 + k < N:
+                    im.putpixel((x0 + k, y + (k in (0, 1))), WATER[5 if y < 6 else 4])
+                    im.putpixel((x0 + k, y + 1 + (k in (0, 1))), WATER[1])
+    return im
+
+
+def rubble(v):
+    """A tile that came down: grey blocks heaped to the roof, dark between them."""
+    rnd = random.Random('rubble%d' % v)
+    p = Pic().fill(rect(0, 0, 23, 23), ASH[3])
+    r = ramp('b4aeb0', '857f84', '58535c', '242028')
+    for cx, cy, w, h in ((4, 4, 4, 3), (12, 3, 4, 3), (20, 5, 3, 4), (3, 12, 3, 4), (10, 11, 5, 4), (19, 14, 4, 4), (6, 20, 5, 3), (15, 21, 4, 2)):
+        cx, cy = cx + rnd.randint(-1, 1), cy + rnd.randint(-1, 1)
+        p.part(poly((cx - w, cy + rnd.randint(-1, 2)), (cx - w + 2, cy - h), (cx + w - 2, cy - h + rnd.randint(0, 1)), (cx + w, cy + rnd.randint(-1, 1)), (cx + w - 1, cy + h), (cx - w + 1, cy + h)), r)
+    return p.image()
+
+
 # ---------------------------------------------------------------- the pictures
 def icons():
     I = {}
@@ -457,6 +488,63 @@ def icons():
     p = P().part(rect(6, 17, 8, 20), PINK).part(rect(14, 17, 16, 20), PINK).part(ell(11, 13, 7.6, 5.4), PINK).part(poly((14, 9), (17, 5), (18, 9)), PINK).part(ell(19, 13, 2.4, 2.6), PINK).dots(PINK[3], (19, 12), (19, 14)).fill(rect(15, 11, 15, 12), K)
     p.fill(line((3, 12), (1, 11), (2, 9)), PINK[2]).fill(rect(8, 9, 12, 9), PINK[3]).part(ell(10, 4.5, 3), GOLD).dots(GOLD[2], (10, 4), (10, 5))
     I['piggy'] = p
+
+    # ---- the boss walls, fool's gold, the Heart
+    PYRITE = ramp('fff4b8', 'd8c258', '8f7c2c', '3c3410')
+    VIOLET = ramp('d8b4ff', '9a62e0', '5f34a0', '26124a')
+    HEART = ramp('ffc0c8', 'ff4f6a', 'b01f48', '4a0a26')
+    MOUNT = ramp('a6b0c4', '6f7a92', '464f66', '1c212e')
+    p = P()
+    for x, y, s in ((3, 11, 8), (12, 8, 8), (8, 4, 5)):
+        p.part(rect(x, y, x + s, y + s), PYRITE).fill(rect(x + 2, y + 2, x + s - 2, y + 2), PYRITE[0]).fill(rect(x + 2, y + s // 2 + 1, x + s - 2, y + s // 2 + 1), PYRITE[2])
+    I['fools_gold'] = p.dots(W, (19, 4), (19, 5), (19, 6), (18, 5), (20, 5))
+    hrt = lambda cx, cy, k: ell(cx - k * .48, cy - k * .28, k * .56, k * .56) | ell(cx + k * .48, cy - k * .28, k * .56, k * .56) | poly((round(cx - k), round(cy)), (round(cx + k), round(cy)), (round(cx + .4), round(cy + k * 1.1)), (round(cx - .4), round(cy + k * 1.1)))
+    p = P().part(hrt(11.5, 11, 8.6), HEART)
+    p.fill(poly((6, 7), (9, 5), (11, 9), (8, 13)), HEART[0]).fill(poly((12, 9), (16, 5), (19, 9), (13, 15)), rgb('ff7a90')).fill(line((11, 9), (12, 19)), HEART[2]).dots(W, (7, 7), (8, 6), (7, 8))
+    I['heart'] = p.dots(YELLOW[0], (2, 3), (21, 3), (3, 18), (20, 18))
+    # two walls of rock, and the miner's light in the slit between them
+    p = P().part(poly((0, 0), (9, 0), (7, 5), (10, 10), (7, 16), (9, 23), (0, 23)), LEATHER).part(poly((23, 0), (14, 0), (15, 6), (13, 11), (16, 17), (14, 23), (23, 23)), LEATHER)
+    p.fill(line((10, 0), (9, 5), (11, 10), (9, 16), (11, 23), w=2) | line((13, 0), (13, 5), (12, 11), (14, 17), (12, 23), w=2), FLAME[1]).fill(line((11, 3), (11, 21)), W)
+    I['boss_seam'] = p.fill(line((2, 6), (5, 8)) | line((3, 15), (5, 14)) | line((18, 5), (21, 7)) | line((18, 16), (21, 14)), LEATHER[3])
+    # the store: an awning over a counter with a coin
+    p = P().part(rect(3, 9, 20, 21), WOOD).fill(rect(5, 11, 18, 15), WOOD[3]).part(ell(11.5, 13.5, 2.6), GOLD).part(rect(2, 16, 21, 18), WOOD)
+    p.part(poly((3, 2), (20, 2), (22, 8), (1, 8)), RED)
+    for x in (4, 10, 16):
+        p.fill(poly((x + (x < 10) * 1, 2), (x + 3, 2), (x + 3 + (x > 12), 8), (x, 8)), CREAM[0])
+    I['boss_store'] = p.fill(rect(1, 9, 22, 9), RED[3])
+    # a jester's cap
+    p = P().part(poly((8, 17), (9, 8), (11, 4), (12, 4), (14, 8), (15, 17)), YELLOW).part(poly((4, 17), (5, 11), (3, 9), (1, 12), (1, 8), (5, 5), (9, 8), (11, 17)), GREEN).part(poly((19, 17), (18, 11), (20, 9), (22, 12), (22, 8), (18, 5), (14, 8), (12, 17)), RED)
+    for x, y in ((2, 13.5), (21, 13.5), (11.5, 2.5)):
+        p.part(ell(x, y, 1.7), GOLD)
+    I['boss_fools'] = p.part(rect(4, 18, 19, 21), VIOLET).fill(rect(5, 19, 18, 19), VIOLET[0])
+    # a wave, curling over
+    p = P().part(poly((0, 23), (0, 13), (4, 6), (11, 2), (18, 4), (21, 9), (20, 13), (17, 14), (18, 10), (15, 8), (11, 10), (10, 15), (14, 19), (23, 20), (23, 23)), BLUE)
+    p.fill(line((3, 14), (7, 8), (12, 5), (17, 6)), BLUE[0]).fill(line((5, 20), (6, 14), (9, 10)) | line((8, 21), (12, 21)), BLUE[2]).fill(line((12, 2), (18, 4), (21, 9), (20, 13)) | line((1, 11), (4, 6)), W)
+    I['boss_flood'] = p.dots(W, (15, 12), (18, 16), (22, 14), (22, 5), (13, 20), (17, 20), (21, 21))
+    # the roof coming down on a prop
+    p = P().part(poly((0, 0), (23, 0), (23, 4), (18, 6), (14, 4), (9, 7), (5, 4), (0, 6)), IRON).part(rect(3, 8, 5, 21), WOOD).part(line((13, 21), (19, 11), w=3), WOOD)
+    p.part(poly((8, 10), (12, 9), (14, 13), (11, 16), (7, 14)), STONE).part(poly((17, 7), (21, 7), (22, 10), (18, 11)), STONE).part(poly((8, 18), (14, 18), (16, 22), (6, 22)), STONE)
+    I['boss_cavein'] = p.fill({(10, 8), (11, 7), (19, 5), (7, 8), (7, 9)}, CREAM[1])
+    # a lamp gone out, smoke going up
+    p = P().fill(line((12, 7), (10, 5), (13, 3), (11, 0), w=2), ASH[0]).part(rect(8, 7, 15, 9), IRON).part(rect(6, 11, 17, 18), ASH, flat=True).fill(rect(7, 12, 16, 18), rgb('14121c')).part(rect(5, 20, 18, 22), IRON)
+    I['boss_blackout'] = p.fill(line((8, 12), (8, 15)), ASH[1]).fill(line((11, 18), (12, 16)), ASH[0]).dots(rgb('ff5a3c'), (12, 15), (12, 16)).dots(rgb('ffc64a'), (12, 14))
+    # the ground in two halves, one lower than the other
+    p = P().part(poly((0, 5), (8, 5), (11, 9), (8, 13), (11, 20), (0, 20)), COPPER).part(poly((23, 9), (12, 9), (15, 14), (12, 18), (15, 23), (23, 23)), COPPER)
+    p.fill(rect(0, 5, 7, 6) | rect(13, 9, 23, 10), GREEN[1]).fill(rect(0, 12, 8, 13) | rect(15, 16, 23, 17), COPPER[2]).fill(rect(0, 16, 9, 16) | rect(14, 20, 23, 20), COPPER[0])
+    I['boss_fault'] = p.part(poly((2, 3), (4, 0), (6, 3)), GREEN).part(poly((17, 7), (19, 3), (21, 7)), GREEN)
+    # gas on the move, with a face
+    p = P().part(ell(14, 10, 7, 6) | ell(9, 14, 6, 5) | ell(18, 15, 5, 5), GAS).fill(line((1, 9), (5, 9)) | line((0, 13), (3, 13)) | line((1, 17), (4, 17)), GAS[1])
+    I['boss_creep'] = p.fill(rect(12, 9, 13, 11) | rect(18, 9, 19, 11), K).dots(W, (12, 9), (18, 9)).fill(line((13, 15), (15, 16), (18, 15)), GAS[3]).dots(GAS[0], (9, 6), (10, 5), (11, 5))
+    # an eye half open in the rock
+    p = P().part(ell(11.5, 12, 11.2, 9.6), MOUNT).part(ell(11.5, 13, 8, 4.8), YELLOW).fill(ell(11.5, 13, 5, 4), FLAME[2]).fill(ell(11.5, 13, 1.4, 4.4), K)
+    p.part(poly((2, 9), (11, 6), (12, 6), (21, 9), (20, 11), (12, 10), (11, 10), (3, 11)), MOUNT).dots(W, (9, 12), (9, 13))
+    I['boss_sleeper'] = p.fill(line((5, 18), (8, 20)) | line((15, 20), (18, 18)) | line((8, 4), (10, 5)), MOUNT[3])
+    # a tunnel, one far light at its end
+    p = P().part(ell(11.5, 11.5, 11.3), VIOLET).part(ell(11.5, 12, 8.8), ramp('5f34a0', '3a1d6a', '26124a', '160a30')).fill(ell(11.5, 12.5, 6.4), rgb('160a30')).fill(ell(11.5, 13, 3.8), rgb('07030f'))
+    I['boss_longdark'] = p.fill(ell(11.5, 13.5, 1.6), FLAME[1]).dots(W, (11, 13), (12, 13))
+    # the mountain, and what beats in it
+    p = P().part(poly((0, 22), (6, 11), (8, 12), (12, 2), (17, 11), (19, 10), (23, 22)), MOUNT).fill(poly((12, 2), (15, 7), (13, 8), (12, 6), (10, 8), (10, 7)), W)
+    I['boss_heart'] = p.part({(x, y) for y, r in ((11, ((7, 9), (14, 16))), (12, ((6, 10), (13, 17))), (13, ((6, 17),)), (14, ((6, 17),)), (15, ((7, 16),)), (16, ((8, 15),)), (17, ((9, 14),)), (18, ((10, 13),)), (19, ((11, 12),))) for a, b in r for x in range(a, b + 1)}, HEART).dots(W, (8, 13), (7, 13))
     return {k: v.image() for k, v in I.items()}
 
 
@@ -513,7 +601,7 @@ def cells():
             row += [b] + [crumble(b, l, v, s) for s in (1, 2, 3)]
         rows.append(row)
     rows.append([hollow(l, v) for l in range(4) for v in range(4)])
-    rows.append([hard(v) for v in range(4)] + [hard(v, True) for v in range(4)] + [pillar(v) for v in range(4)])
+    rows.append([hard(v) for v in range(4)] + [hard(v, True) for v in range(4)] + [pillar(v) for v in range(4)] + [water(v) for v in range(2)] + [rubble(v) for v in range(2)])
     ic = icons()
     names = list(ic)
     for k in range(0, len(names), COLS):
@@ -523,7 +611,7 @@ def cells():
 
 def look(out, ic, a=0, b=999):
     z, per = 6, 8
-    flat = list(ic.items())[a:b]
+    flat = list(ic.items())[a:b] + ([('water', water(0)), ('water', water(1)), ('rubble', rubble(0)), ('rubble', rubble(1))] if b > len(ic) else [])
     im = Image.new('RGB', (per * (N * z + 12), ((len(flat) + per - 1) // per) * (N * z + 24)), (42, 28, 17))
     d = ImageDraw.Draw(im)
     for i, (n, p) in enumerate(flat):
@@ -570,7 +658,7 @@ def main():
     icon.alpha_composite(ic['gem_ore'].image() if hasattr(ic['gem_ore'], 'image') else ic['gem_ore'])
     save(icon.resize((N * UP, N * UP), Image.NEAREST), 'icon.png')   # the page's own icon
     os.makedirs(os.path.join(OUT, 'icons'), exist_ok=True)   # each by itself, for the wiki's search box
-    alone = dict(ic, open=rows[4][0], hard=rows[5][0], pillar=rows[5][8], **{'layer%d' % (l + 1): rows[l][0] for l in range(4)})
+    alone = dict(ic, open=rows[4][0], hard=rows[5][0], pillar=rows[5][8], water=rows[5][12], rubble=rows[5][14], **{'layer%d' % (l + 1): rows[l][0] for l in range(4)})
     for n, p in alone.items():
         save(p.resize((N * 2, N * 2), Image.NEAREST), 'icons/%s.png' % n)
     t = timbers()
@@ -581,7 +669,7 @@ def main():
     js = os.path.join(os.path.dirname(OUT), 'js', 'art.js')
     with open(js, 'w', encoding='utf-8', newline='\r\n') as f:
         f.write('// art.js — where each picture is on deepvein/art/deepvein.png. Made by tools/deepvein_art.py: do not edit by hand.\n'
-                '// Rows 0-3: the rock of the four layers, 4 kinds each, and its 3 steps of coming down. Row 4: the hollows. Row 5: hard rock, cracked, pillars.\n'
+                '// Rows 0-3: the rock of the four layers, 4 kinds each, and its 3 steps of coming down. Row 4: the hollows. Row 5: hard rock, cracked, pillars, 2 of water, 2 of rubble.\n'
                 'export const COLS = %d, ROWS = %d;\nexport const PICS = { %s };\n' % (COLS, len(rows), at))
 
 
