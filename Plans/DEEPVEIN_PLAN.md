@@ -168,6 +168,39 @@ Also in the shop: **Lamp Oil** and **Bigger Pack** as now, and new **Assay Paper
 Each one raises that ore for the run: Copper +10 Chips, Silver +15, Gold +25, Gem +40. They let a run be *about* Copper
 or *about* Gems, as planet cards do for poker hands.
 
+### What stage 5 built (rules 5, 2026-12-26)
+
+- **All seven tools, the belt and the four Assay Papers.** A run begins with one dynamite. A tool is sold in the shop for half its
+  price, so a full belt is never stuck.
+- **Changed from the table above**: Sandbags cover the tile *and* every closed tile touching it, and the Sifter counts the row *and* the
+  column of a tile.
+- **The shop has four offers**, not three. Each is a charm 42% of the time, a tool 30%, Assay Papers 12%, Lamp Oil 9%, a Bigger Pack 7%.
+- **Out of digs is not the end** while the belt has dynamite, a drill or coffee.
+- **With the bosses**: the drill and dynamite each make 3 noise for the Sleeper, the Flood and the Creeping Gas count only digs, and in
+  the Narrow Seam the drill has to start next to an open tile.
+- **The page**: the belt is under the wall, in one row with Dig, Mark and Go up. On a phone held sideways Dig and Mark are icons only, so
+  that the row fits between the two panels.
+
+| Aim | Measured (bots) | Met? |
+|---|---|---|
+| Careful wins 45-55% | 54.5% of 400 | Yes |
+| Middling wins 10-20% | 10.5% of 1,000 | Yes |
+| Random never wins | 0 of 1,000 | Yes |
+
+The targets did not have to move. How often careful play wins when one thing is never bought or used (400 runs each, so give or take
+5 points):
+
+| Without | Wins | | Without | Wins |
+|---|---|---|---|---|
+| Any tool | 48.3% | | Dynamite | 52.3% |
+| Assay Papers | 50.3% | | Sandbags | 53.5% |
+| Sifter | 51.5% | | Flare | 55.0% |
+| Drill | 52.8% | | Coffee | 55.3% |
+| | | | Timber | 55.8% |
+
+No tool decides a run. For Flare, Coffee and Timber the bots show no gain at all, which may be the tools or how the bots use them:
+stage 8 looks at the three again.
+
 ## 7. Forty charms
 
 Owner's rule: a new charm needs its own mechanic, never a plain bonus with a new name. Of today's 11, five stay as they

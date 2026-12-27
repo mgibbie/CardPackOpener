@@ -1,5 +1,5 @@
 // deepvein_ui_test.mjs — DEEPVEIN in a real browser, as a GUEST (every account call refused): the menu, the wall with
-// its numbers, ore dug in a row, gas, marks, dynamite, the shop, played four ways: with the MOUSE on a desktop, by TOUCH
+// its numbers, ore dug in a row, gas, marks, the belt and its tools, the shop, played four ways: with the MOUSE on a desktop, by TOUCH
 // on a phone held upright and on its side, with the KEYBOARD only and with a CONTROLLER only. Then a finished run paying
 // stars once, its replay kept, a run given up, and a reload resuming a run where it stood.
 //   node overworld/tests/deepvein_ui_test.mjs
@@ -78,7 +78,7 @@ try {
 			await t.click(cell(b0)); E.act(S, { t: 'blast', at: b0 });
 			const v2 = await view(t);
 			A(v2.open === openOf(S) && v2.dynamite === 0 && v2.lamps === 2 && v2.score === S.score && (S.phase !== 'play' || (await G(t, (g) => g.table.mode)) === 'dig'), 'a click blasts: the tiles are open, no lamp lost, the dynamite is spent, and clicks dig again', [v2.open === openOf(S), v2.score, S.score]);
-			if (S.phase === 'play') A(await t.ev(() => document.querySelector('.b-mode-blast').disabled), 'with no dynamite left, Blast waits');
+			if (S.phase === 'play') A(await t.ev(() => !document.querySelector('.b-slot') && document.querySelectorAll('.dv-slot.is-free').length === 4), 'the only dynamite thrown: the belt is empty');
 		}
 		// digging on, and going up
 		A((await reach(t)) === 'play' && /^Go up \+\d+$/.test(await ups(t)) && (await ups(t)) === 'Go up +' + await paying(t), 'reaching the target does not end the level: Go up appears, with the coins it would pay', await ups(t));
@@ -88,7 +88,7 @@ try {
 		A(h1 >= 1 && await t.ev((n) => document.getElementById('dv-haul').textContent.includes(String(n)), h1) && (await ups(t)) === 'Go up +' + await paying(t), 'ore dug past the target goes in the haul, and Go up pays more', [h1, await ups(t)]);
 		const c0 = (await view(t)).coins, pays = await paying(t);
 		await t.click('.b-up');
-		A((await view(t)).phase === 'shop' && (await view(t)).coins === c0 + pays && await t.has('.dv-shop') && (await t.ev(() => document.querySelectorAll('.b-offer').length)) === 3 && await t.has('.b-reroll') && await t.has('.b-next'), 'a click on Go up pays, and opens the shop: 3 offers, Reroll, Next level');
+		A((await view(t)).phase === 'shop' && (await view(t)).coins === c0 + pays && await t.has('.dv-shop') && (await t.ev(() => document.querySelectorAll('.b-offer').length)) === 4 && await t.has('.b-reroll') && await t.has('.b-next'), 'a click on Go up pays, and opens the shop: 4 offers, Reroll, Next level');
 		await G(t, SHOP);
 		const d0 = (await view(t)).dynamite;
 		await t.click('.b-offer[data-i="0"]'); await t.click('.b-offer[data-i="1"]'); await t.click('.b-offer[data-i="2"]');
@@ -176,7 +176,7 @@ try {
 		const pb = await t.ev((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, cell(b0));
 		await t.page.touchscreen.tap(pb[0], pb[1]); await sleep(200); E.act(S, { t: 'blast', at: b0 });
 		A((await view(t)).dynamite === 0 && (await view(t)).open === openOf(S), `${name}: with Blast on, a tap blasts`);
-		await reach(t);
+		await reach(t); await t.ev(() => { scrollTo(0, 0); for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; });
 		A(await t.inView('.b-up') && await t.inView('.dv-wall') && await t.inView('.b-mode-dig'), `${name}: Go up is on the screen with the wall and the other buttons`);
 		await t.click('.b-up');
 		A((await view(t)).phase === 'shop', `${name}: a tap on Go up goes to the shop`);
@@ -189,6 +189,125 @@ try {
 		A(await t.ev(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name}: nothing spills off the side`);
 		A(!t.errors.length, `${name}: no page errors`, t.errors);
 		await t.close();
+	}
+
+	// ================= the belt: every tool, by mouse, keys, a controller and touch =================
+	{
+		const fresh = (tag, belt) => { for (let k = 0; ; k++) { const S = E.create(tag + k); if (cov(S, isOre).length && cov(S, (c) => c === '*').length) { S.belt = belt.slice(); return [S, tag + k]; } } };
+		const give = (t, belt) => G(t, (g, b) => { g.S.belt = b; g.refresh(); }, belt);
+		const same = async (t, S) => JSON.stringify(await G(t, (g) => { const { last, ...v } = g.view(); return v; })) === JSON.stringify((({ last, ...v }) => v)(E.view(S)));
+		const mode = (t) => G(t, (g) => g.table.mode), says = (t) => t.ev(() => document.querySelector('.dv-say').textContent);
+		const lit = (t) => t.ev(() => [...document.querySelectorAll('.b-cell.is-blast')].map((e) => +e.dataset.i));
+		{
+			const [S, seed] = fresh('ui-belt', ['flare', 'sandbag', 'sifter', 'drill']);
+			const t = await openGame(browser, PORT, 'deepvein', '?seed=' + seed);
+			await t.ready(); await t.click('.b-new'); await give(t, S.belt);
+			A(await t.ev(() => [...document.querySelectorAll('.b-slot')].map((e) => e.dataset.tool + (e.querySelector('.dv-pic') ? '' : '!')).join()) === 'flare,sandbag,sifter,drill', 'the belt under the wall: a button with a picture for each tool');
+			const gas = cov(S, (c) => c === '*')[0];
+			await t.click('.b-slot[data-tool="flare"]');
+			A(await mode(t) === 'flare' && await t.ev((x) => document.querySelector('.dv-tool-text').textContent.includes(x) && document.querySelector('.b-slot[data-tool="flare"]').getAttribute('aria-pressed') === 'true', E.TOOLS.flare.text), 'a click takes the tool in hand, and says what it does');
+			await t.click('.b-slot[data-tool="flare"]');
+			A(await mode(t) === 'dig', 'a second click puts it away');
+			await t.click('.b-slot[data-tool="flare"]'); await t.click(cell(gas)); E.act(S, { t: 'tool', id: 'flare', at: gas });
+			A(await same(t, S) && await mode(t) === 'dig' && await t.ev((s) => { const e = document.querySelector(s); return e.classList.contains('is-peek') && !!e.querySelector('.dv-in-gas') && /gas in there/.test(e.getAttribute('aria-label')); }, cell(gas)) && /gas/.test(await says(t)), 'a flare shows the gas in a closed tile, which stays closed');
+			await t.click(cell(gas));
+			A(await same(t, S), 'a tile a flare showed to be gas is not dug by a click');
+			const at = cov(S, (c, i) => c === '*' && i !== gas)[0], under = [at, ...E.NEAR[at]].filter((i) => S.open[i] === '0').sort((a, b) => a - b);
+			await t.click('.b-slot[data-tool="sandbag"]'); await t.page.hover(cell(at)); await sleep(150);
+			A((await lit(t)).join() === under.join(), 'the tiles the sandbags would cover are outlined under the mouse', [await lit(t), under]);
+			await t.click(cell(at)); E.act(S, { t: 'tool', id: 'sandbag', at });
+			A(await same(t, S) && await t.ev(() => document.querySelectorAll('.dv-bag').length) === under.length, 'sandbags lie on them');
+			await t.click(cell(at)); E.act(S, { t: 'dig', at });
+			A(await same(t, S) && S.lamps === 3 && /no lamp lost/.test(await says(t)) && await t.ev(() => !document.querySelector('.dv-lamp-out')), 'gas dug under them costs no lamp');
+			const mid = cov(S, () => true).find((i) => i > 27);
+			await t.click('.b-slot[data-tool="sifter"]'); await t.click(cell(mid)); E.act(S, { t: 'tool', id: 'sifter', at: mid });
+			const v = E.view(S), y = (mid / E.W) | 0, x = mid % E.W;
+			A(await same(t, S) && await t.ev((x, y, r, c) => +document.querySelector(`.dv-sift[data-row="${y}"]`).textContent === r && +document.querySelector(`.dv-sift[data-col="${x}"]`).textContent === c && document.querySelectorAll('.dv-sift').length === 2, x, y, v.rows[y], v.cols[x]), 'a sifter writes the ore of the row and of the column on the timbers', [v.rows[y], v.cols[x]]);
+			const top = cov(S, (c, i) => i < 27 && c !== '*')[0];
+			await t.click('.b-slot[data-tool="drill"]'); await t.page.hover(cell(top)); await sleep(150);
+			A((await lit(t)).join() === E.drillLine(top, (i) => S.wall[i] === '#').join(), 'the drill outlines the tiles below');
+			await t.click(cell(top)); E.act(S, { t: 'tool', id: 'drill', at: top });
+			A(await same(t, S) && await t.ev(() => !document.querySelector('.b-slot')), 'the drill digs down; the belt is used up');
+			// timber and coffee are for no tile
+			await give(t, ['timber', 'coffee']); S.belt = ['timber', 'coffee'];
+			if (S.phase === 'play') {
+				await t.click('.b-slot[data-tool="timber"]');
+				A(await t.has('.b-use') && !(await t.has('.b-mode-mark')), 'a tool for no tile has a Use button');
+				await t.click('.b-use'); E.act(S, { t: 'tool', id: 'timber' });
+				A(await same(t, S) && await t.has('#dv-timber') && await t.has('.b-mode-mark'), 'timber: it stands beside the Mult until an empty dig');
+				await t.click('.b-slot[data-tool="coffee"]'); await t.click('.b-use'); E.act(S, { t: 'tool', id: 'coffee' });
+				A(await same(t, S) && /\+3 digs/.test(await says(t)), 'coffee: 3 more digs');
+			}
+			// out of digs, a tool left: it says so
+			await G(t, (g) => { g.S.belt = ['dynamite']; g.S.digs = 1; g.S.score = 0; g.S.target = 1e6; g.S.reached = false; g.refresh(); });
+			await t.click(cell(cov(S, (c, i) => c !== '*' && S.hard[i] !== '1')[0]));
+			A((await view(t)).phase === 'play' && /No digs left: use a tool/.test(await says(t)), 'the last dig dug with dynamite on the belt: the run goes on, and the line says to use it', await says(t));
+			A(!t.errors.length, 'the belt by mouse: no page errors', t.errors);
+			await t.close();
+		}
+		{
+			// the shop with a full belt
+			const t = await openGame(browser, PORT, 'deepvein', '?seed=ui-belt-shop');
+			await t.ready(); await t.click('.b-new'); await toShop(t);
+			await G(t, (g) => { g.S.coins = 20; g.S.belt = ['flare', 'coffee', 'timber', 'drill']; g.S.offers = [{ t: 'tool', id: 'sifter', price: 2 }, { t: 'good', id: 'assay_c', price: 4 }]; g.refresh(); });
+			A(await t.ev(() => { const b = document.querySelector('.b-offer[data-i="0"]'); return b.disabled && /belt is full/.test(b.textContent); }) && await t.ev(() => document.querySelectorAll('.b-drop').length) === 4, 'with a full belt a tool cannot be bought, and the offer says why');
+			await t.click('.b-drop[data-tool="drill"]');
+			A((await view(t)).coins === 22, 'a tool sells for half its price');
+			await t.click('.b-offer[data-i="0"]'); await t.click('.b-offer[data-i="1"]');
+			A((await view(t)).coins === 16 && await G(t, (g) => g.S.belt.join()) === 'flare,coffee,timber,sifter' && await t.ev(() => /30 Chips/.test(document.getElementById('dv-legend').textContent) && /Copper Papers/.test(document.querySelector('.dv-charms').textContent)), 'then it can; and with its papers Copper reads 30 Chips');
+			A(!t.errors.length, 'the belt in the shop: no page errors', t.errors);
+			await t.close();
+		}
+		for (const how of ['key', 'pad']) {
+			const name = how === 'pad' ? 'controller' : 'keyboard', [S, seed] = fresh('ui-belt-' + how, ['flare', 'flare', 'coffee', 'sandbag']);
+			const t = await openGame(browser, PORT, 'deepvein', '?seed=' + seed, { pad: how === 'pad' });
+			await t.ready(); await sleep(300); await t.press('down', how); await t.press('up', how); await t.press('confirm', how);
+			await waitFor(() => t.has('.dv-wall'), 3000); await give(t, S.belt);
+			const seq = []; for (let i = 0; i < 4; i++) { await t.press('prev', how); seq.push(await mode(t)); }
+			A(seq.join() === 'flare,coffee,sandbag,dig', `${name}: one button goes through the tools and back to the pick`, seq);
+			await t.press('prev', how); await t.press('cancel', how);
+			A(await mode(t) === 'dig' && !(await t.has('.bal-modal')), `${name}: cancel puts the tool away (no pause menu)`);
+			let at = E.ENTRANCE;   // (down to a closed tile)
+			for (let i = 0; i < 7 && S.open[at] !== '0'; i++) { await t.press('down', how); at = await G(t, (g) => g.table.cursor); }
+			await t.press('prev', how); await t.press('confirm', how); const r = E.act(S, { t: 'tool', id: 'flare', at });
+			A(r.ok && await same(t, S), `${name}: confirm uses it on the tile under the cursor`, [at, r]);
+			if (how === 'key') { await t.page.keyboard.press('2'); await sleep(120); A(await mode(t) === 'coffee', 'keyboard: 2 takes the second tool in hand'); } else { await t.press('prev', how); await t.press('prev', how); }
+			await t.press('confirm', how); E.act(S, { t: 'tool', id: 'coffee' });
+			A(await same(t, S), `${name}: confirm drinks the coffee, whatever the cursor is on`);
+			A(!t.errors.length, `the belt, ${name}: no page errors`, t.errors);
+			await t.close();
+		}
+		for (const [name, vp] of [['phone upright', PORTRAIT], ['phone on its side', LANDSCAPE]]) {
+			const [S, seed] = fresh('ui-belt-touch', ['flare', 'drill', 'coffee', 'sandbag']);
+			const t = await openGame(browser, PORT, 'deepvein', '?seed=' + seed, { vp });
+			await t.ready(); await t.click('.b-new'); await give(t, S.belt); await G(t, (g) => { g.S.reached = true; g.refresh(); });
+			A(await t.inView('.dv-wall') && await t.inView('.b-up') && await t.ev(() => [...document.querySelectorAll('.dv-slot')].every((e) => { const r = e.getBoundingClientRect(); return r.width >= 40 && r.height >= 40 && r.bottom <= innerHeight && r.right <= innerWidth && r.left >= 0; })), `${name}: a full belt, Go up and the wall are on the screen together`);
+			// (on a phone on its side they once lay under the panels beside the wall, where a tap did not reach them)
+			A(await t.ev(() => [...document.querySelectorAll('.dv-modes button')].every((e) => { const r = e.getBoundingClientRect(); return [[r.left + 3, r.top + 8], [r.right - 3, r.top + 8]].every(([x, y]) => e.contains(document.elementFromPoint(x, y))); })), `${name}: nothing lies over any of the buttons`);
+			await G(t, (g) => { g.S.reached = false; g.refresh(); });
+			const tap = async (s) => { const p = await t.ev((q) => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, s); await t.page.touchscreen.tap(p[0], p[1]); await sleep(200); };
+			const w0 = await t.ev(() => document.querySelector('.dv-wall').getBoundingClientRect().top);
+			await tap('.b-slot[data-tool="flare"]');
+			A(await t.ev((x) => [...document.querySelectorAll('.dv-tool-text')].filter((e) => e.getClientRects().length).map((e) => e.textContent).join('|').includes(x), E.TOOLS.flare.text) && Math.abs(await t.ev(() => document.querySelector('.dv-wall').getBoundingClientRect().top) - w0) < 1.5, `${name}: a tap takes a tool and says what it does; the wall does not move`);
+			const at = cov(S, isOre)[0];
+			await tap(cell(at)); E.act(S, { t: 'tool', id: 'flare', at });
+			A(await same(t, S), `${name}: a second tap uses it`);
+			await tap('.b-slot[data-tool="coffee"]'); await tap('.b-use'); E.act(S, { t: 'tool', id: 'coffee' });
+			A(await same(t, S), `${name}: Use drinks the coffee`);
+			A(!t.errors.length, `the belt, ${name}: no page errors`, t.errors);
+			await t.close();
+		}
+		{
+			// a run begun before there was a belt
+			const old = E.create('ui-belt-old', 4);
+			const t = await openGame(browser, PORT, 'deepvein');
+			await t.ready(); await t.ev((run) => localStorage.setItem('magepunk_deepvein_v1', JSON.stringify({ v: 1, ts: Date.now(), run })), E.serialize(old)); await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready(); await t.click('.b-continue'); await waitFor(() => t.has('.dv-wall'), 3000);
+			A(await t.ev(() => !document.querySelector('.dv-belt') && document.getElementById('dv-dyn').textContent === '1' && /Blast 1/.test(document.querySelector('.b-mode-blast').textContent)), 'a run begun before the belt has its Blast button and its count of dynamite');
+			await t.click('.b-mode-blast'); await t.click(cell(40)); E.act(old, { t: 'blast', at: 40 });
+			A((await view(t)).open === openOf(old) && await t.ev(() => !document.querySelector('.b-mode-blast') || document.querySelector('.b-mode-blast').disabled), 'and blasts as it did');
+			A(!t.errors.length, 'before the belt: no page errors', t.errors);
+			await t.close();
+		}
 	}
 
 	// ================= a finished run: stars once, a replay, no run left over =================
@@ -386,7 +505,7 @@ try {
 
 		// a run lost to one says what was missing
 		S = run('fault'); while (S.phase === 'play') { const at = shut(S, (c, i) => c === '.' || (isOre(c) && i % E.W < 4))[0]; if (at == null || S.digs === 1) break; E.act(S, { t: 'dig', at }); }
-		if (S.phase === 'play') { await open(S); await t.click(cell(shut(S, (c) => c === '.')[0])); await waitFor(() => t.has('.sr-over'), 3000); }
+		if (S.phase === 'play') { await open(S); await G(t, (g) => { g.S.belt = []; }); await t.click(cell(shut(S, (c) => c === '.')[0])); await waitFor(() => t.has('.sr-over'), 3000); }
 		A(await t.ev(() => /on each side; you reached/.test(document.querySelector('.sr-over')?.textContent || '')), 'a run lost on the Fault Line tells of both sides', [S.phase, S.digs]);
 		A(!t.errors.length, 'bosses: no page errors', t.errors);
 		await t.close();

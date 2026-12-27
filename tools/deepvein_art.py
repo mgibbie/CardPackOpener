@@ -545,6 +545,43 @@ def icons():
     # the mountain, and what beats in it
     p = P().part(poly((0, 22), (6, 11), (8, 12), (12, 2), (17, 11), (19, 10), (23, 22)), MOUNT).fill(poly((12, 2), (15, 7), (13, 8), (12, 6), (10, 8), (10, 7)), W)
     I['boss_heart'] = p.part({(x, y) for y, r in ((11, ((7, 9), (14, 16))), (12, ((6, 10), (13, 17))), (13, ((6, 17),)), (14, ((6, 17),)), (15, ((7, 16),)), (16, ((8, 15),)), (17, ((9, 14),)), (18, ((10, 13),)), (19, ((11, 12),))) for a, b in r for x in range(a, b + 1)}, HEART).dots(W, (8, 13), (7, 13))
+
+    # ---- the tools of the belt
+    # a flare, burning at the top
+    p = P().part(line((5, 21), (12, 12), w=4), RED).fill(line((8, 19), (10, 21)) | line((9, 17), (11, 19)), CREAM[1]).part(line((11, 11), (14, 14), w=2), IRON)
+    p.part(poly((12, 9), (12, 3), (15, 6), (18, 1), (18, 6), (22, 6), (19, 10), (22, 13), (16, 12)), FLAME, flat=True).fill(ell(16.5, 8, 2.6), rgb('fff3b0')).fill(ell(16.5, 8, 1.4), W)
+    I['flare'] = p.dots(FLAME[1], (9, 5), (8, 2), (14, 1), (22, 2), (21, 16), (17, 16))
+    # a drill, its bit down in the rock
+    p = P().part(rect(7, 2, 16, 9), YELLOW).part(rect(2, 4, 5, 6), IRON).part(rect(18, 4, 21, 6), IRON).fill(rect(9, 4, 14, 4) | rect(9, 6, 14, 6), YELLOW[3]).part(rect(9, 11, 14, 12), IRON)
+    p.part(poly((8, 14), (15, 14), (12, 22), (11, 22)), STEEL).fill(line((8, 16), (14, 14)) | line((9, 19), (14, 17)) | line((11, 21), (13, 20)), STEEL[3])
+    I['drill'] = p.dots(CREAM[1], (4, 19), (6, 16), (18, 16), (20, 19), (5, 22), (18, 22))
+    # three sandbags, one on two
+    SACK = ramp('f2dfb0', 'cdb27a', '94794a', '43331a')
+    bag = lambda x, y: ell(x, y, 5.4, 3.9) | rect(int(x) - 4, int(y) - 2, int(x) + 4, int(y) + 3)
+    p = P().part(bag(5.5, 17), SACK).part(bag(17, 17), SACK).part(bag(11.5, 9), SACK)
+    for x, y in ((5, 17), (17, 17), (11, 9)):
+        p.fill(line((x - 2, y - 1), (x + 3, y - 1)), SACK[2]).dots(SACK[3], (x - 2, y - 2), (x, y - 2), (x + 2, y - 2)).dots(SACK[0], (x - 3, y + 1), (x, y + 2), (x + 2, y + 1))
+    I['sandbag'] = p
+    # a prop: a beam on two posts, and a brace
+    p = P().part(rect(4, 7, 7, 22), WOOD).part(rect(16, 7, 19, 22), WOOD).part(line((8, 13), (13, 8), w=2), WOOD).part(rect(1, 3, 22, 7), WOOD)
+    p.fill(rect(2, 5, 9, 5) | rect(13, 5, 21, 5) | rect(5, 11, 5, 18) | rect(17, 10, 17, 17), WOOD[2]).fill(rect(4, 4, 7, 4) | rect(16, 4, 19, 4), STEEL[1])
+    I['timber'] = p.dots(W, (5, 4), (17, 4))
+    # a sifter: a wooden tray with a wire floor, sand falling through
+    p = P().part(poly((1, 7), (22, 7), (19, 14), (4, 14)), WOOD).fill(poly((4, 9), (19, 9), (17, 12), (6, 12)), rgb('3a2a1c'))
+    for x in range(5, 19, 2):
+        p.fill(line((x, 9), (x, 12)) & poly((4, 9), (19, 9), (17, 12), (6, 12)), STEEL[2])
+    p.part(ell(9, 8, 2.4, 2), GOLD).part(ell(14, 8.5, 2, 1.7), COPPER).fill({(x, y) for y in range(16, 23) for x in range(6, 18) if (x * 5 + y * 3) % 7 < 2}, SACK[1])
+    I['sifter'] = p.dots(W, (8, 7)).dots(SACK[0], (9, 17), (13, 19), (10, 21))
+    # coffee in a tin mug
+    p = P().part(ell(18, 14, 4, 4) - ell(18, 14, 2, 2), BLUE).part(rect(4, 9, 16, 21) - {(4, 21), (16, 21)}, BLUE).fill(rect(5, 9, 15, 11), rgb('4a2a16')).fill(rect(6, 10, 12, 10), rgb('7a4a28')).fill(rect(4, 8, 16, 8), BLUE[0])
+    p.dots(W, (6, 13), (6, 14), (6, 15), (13, 18), (9, 16), (12, 14)).fill(line((7, 6), (6, 4), (8, 2), (7, 0)) | line((12, 6), (11, 4), (13, 2), (12, 0)), CREAM[0])
+    I['coffee'] = p
+    # assay papers: a sheet with the ore it is about, and a seal
+    for k, r in (('c', COPPER), ('s', SILVER), ('g', GOLD), ('m', GEM)):
+        p = P().part(poly((4, 2), (16, 2), (20, 6), (20, 21), (4, 21)), CREAM).fill(poly((16, 2), (20, 6), (16, 6)), CREAM[2]).fill(line((16, 6), (20, 6)) | line((16, 2), (16, 6)), CREAM[3]).fill(rect(6, 15, 13, 15) | rect(6, 17, 12, 17) | rect(6, 19, 13, 19), CREAM[2])
+        p.part(poly((7, 6), (15, 6), (17, 8), (11, 13), (5, 8)) if k == 'm' else ell(11, 9, 4.6, 3.4), r)
+        p.dots(r[0], (9, 8), (10, 8), (9, 9)).part(ell(17, 18, 2.6), RED).dots(RED[0], (16, 17))
+        I['assay_' + k] = p
     return {k: v.image() for k, v in I.items()}
 
 

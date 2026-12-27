@@ -16,9 +16,12 @@
 // Rules 4 (stage 4): BOSS WALLS. Each layer's second level is a boss (BOSSES), known from the start of the layer; it pays
 // more, and the shop after it is sure to have a charm. '~' in a wall is a tile a boss took (under water, buried,
 // swallowed): what it held is lost, and it counts for nothing.
+// Rules 5 (stage 5): THE TOOL BELT. 4 places for any mix of TOOLS, dynamite among them; using one costs no dig. Out of digs
+// is not the end while a tool on the belt could still dig. The shop has one offer more, and sells Assay Papers too.
 // A change to any number or rule here needs the next rules number: gate it on S.rev, and leave what older numbers do.
 //
-// The record's letters are rules 1's ('d'+tile, 'k'+tile, 'b'+offer, 'x', 's'+charm, 'n') and 'u': go up.
+// The record's letters are rules 1's ('d'+tile, 'k'+tile, 'b'+offer, 'x', 's'+charm, 'n') and 'u': go up;
+// from rules 5 't'+tool(+tile): use a tool (dynamite stays 'k'+tile), 'o'+place: sell a tool.
 import { LEVELS, W, H, TILES, LAMPS, MAX_LAMPS, MAX_CHARMS, OFFERS, REROLL, ENTRANCE, ORES, CHARMS, GOODS, STARS, NEAR, hash, cleanSeed, fmt } from './rules1.js';
 
 export const FIRST_REV = 3;
@@ -79,7 +82,7 @@ export const BOSSES = Object.freeze({
 	blackout: { name: 'The Blackout', from: 4, mul: 1, text: 'Only the ' + SEEN + ' newest tiles with numbers can be read' },
 	fault: { name: 'The Fault Line', from: 4, mul: 1, text: 'Each half of the wall has its own target, and you must reach both. The middle column counts for both' },
 	creep: { name: 'The Creeping Gas', from: 6, mul: 1.1, text: 'Every ' + CREEP_EVERY + ' digs one hidden gas moves to a tile beside it, and the numbers change' },
-	sleeper: { name: 'The Sleeper', from: 8, mul: 1, text: 'A dig makes 1 noise, dynamite ' + BLAST_NOISE + '. At ' + SLEEP + ' it wakes and swallows the row with the most closed tiles' },
+	sleeper: { name: 'The Sleeper', from: 8, mul: 1, text: 'A dig makes 1 noise, dynamite or a drill ' + BLAST_NOISE + '. At ' + SLEEP + ' it wakes and swallows the row with the most closed tiles' },
 	longdark: { name: 'The Long Dark', from: 8, mul: 1.45, text: 'A tile shows how much gas is beside it, but of ore only whether there is some' },
 	heart: { name: 'The Heart of the Mountain', from: 8, mul: 1.1, text: 'You must find the Heart as well as reach the target. Every open tile shows how many steps away it is' },
 });
@@ -89,6 +92,35 @@ export function bossFor(seed, level) {
 	const met = []; for (let l = 2; l < level; l += 2) met.push(bossFor(seed, l));
 	const pool = Object.keys(BOSSES).filter((k) => (level === LEVELS ? BOSSES[k].from === LEVELS : BOSSES[k].from <= level) && !met.includes(k));
 	return pool[Math.floor(next(hash('boss:' + seed + ':' + level))[1] * pool.length)];
+}
+
+// ---------- the tool belt ----------
+export const BELT_REV = 5;
+export const BELT = 4, BELT_OFFERS = 4, DRILL = 4, COFFEE = 3;
+// aim: does it need a tile? (Their order is the record's: new ones go at the end.)
+export const TOOLS = Object.freeze({
+	dynamite: { id: 'dynamite', name: 'Dynamite', price: 4, aim: true, text: GOODS.dynamite.text },
+	flare: { id: 'flare', name: 'Flare', price: 3, aim: true, text: 'Shows what one closed tile holds, without digging it' },
+	drill: { id: 'drill', name: 'Drill', price: 5, aim: true, text: 'Digs a tile and the ' + (DRILL - 1) + ' below it, one by one, hard rock too. Ore scores with your run of ore. It stops at gas and shows it' },
+	sandbag: { id: 'sandbag', name: 'Sandbags', price: 3, aim: true, text: 'Cover a tile and every tile touching it. Gas you dig there puts out no lamp and breaks nothing' },
+	timber: { id: 'timber', name: 'Timber', price: 3, aim: false, text: 'Your next empty dig does not break your run of ore' },
+	sifter: { id: 'sifter', name: 'Sifter', price: 2, aim: true, text: 'Counts the ore still hidden in the row and in the column of a tile' },
+	coffee: { id: 'coffee', name: 'Coffee', price: 3, aim: false, text: '+' + COFFEE + ' digs on this wall' },
+});
+const TOOL_IDS = Object.keys(TOOLS);
+/** Assay Papers: each raises one kind of ore for the run. */
+export const PAPERS = Object.freeze(Object.fromEntries([['c', 10], ['s', 15], ['g', 25], ['m', 40]].map(([ore, chips]) => ['assay_' + ore, { id: 'assay_' + ore, ore, chips, name: ORES[ore].name + ' Papers', price: 4, text: ORES[ore].name + ' is worth +' + chips + ' Chips, for the run' }])));
+const CHARMS5 = Object.freeze({ ...CHARMS, blaster: { ...CHARMS.blaster, text: '+1 dynamite at the start of every level, if the belt has room' } });
+/** The charms and the goods as the rules of this number have them. */
+export const charmsOf = (rev) => (rev >= BELT_REV ? CHARMS5 : CHARMS);
+const GOODS5 = Object.freeze({ ...TOOLS, oil: GOODS.oil, bigpack: GOODS.bigpack, ...PAPERS });
+export const goodsOf = (rev) => (rev >= BELT_REV ? GOODS5 : GOODS);
+/** The tiles a drill goes through from this one down (a pillar stops it). isPillar(tile) */
+export function drillLine(at, isPillar) { const out = []; for (let i = at; i < TILES && out.length < DRILL && !isPillar(i); i += W) out.push(i); return out; }
+/** Hidden ore in each row and column a sifter was used on, as the numbers count it; null where none was. */
+function sifted(S) {
+	const n = (list) => list.filter((i) => S.open[i] === '0' && (isOre(S.wall[i]) || S.wall[i] === 'f')).length, line = (k, f) => Array.from({ length: k }, (_, j) => f(j));
+	return { rows: line(H, (y) => (S.rows[y] === '1' ? n(line(W, (x) => y * W + x)) : null)), cols: line(W, (x) => (S.cols[x] === '1' ? n(line(H, (y) => y * W + x)) : null)) };
 }
 
 // ---------- numbers ----------
@@ -143,7 +175,8 @@ export const targetOf = (level, boss) => (boss ? Math.round(BOSS_TARGETS[level] 
 export const target = (S) => targetOf(S.level, S.boss);
 export const rerollCost = (S) => REROLL + S.rerolls;
 export const starsFor = (S) => { const cleared = S.phase === 'won' ? LEVELS : S.level - 1; return cleared * STARS.PER_LEVEL + (S.phase === 'won' ? STARS.WIN : 0); };
-const oreChips = (S, c) => { let n = ORES[c].chips; if (c === 'c' && has(S, 'copper')) n = 40; if ((c === 'g' || c === 'm') && has(S, 'cutter')) n *= 2; if (has(S, 'geologist')) n += 15; return n; };
+/** What an ore is worth before Mult, in a run (or the view of one). */
+export const oreChips = (S, c) => { let n = ORES[c].chips; if (c === 'c' && has(S, 'copper')) n = 40; if (S.assay) n += S.assay[c]; if ((c === 'g' || c === 'm') && has(S, 'cutter')) n *= 2; if (has(S, 'geologist')) n += 15; return n; };
 /** Open a tile that holds nothing dangerous, and every tile around a tile with nothing beside it (a free pocket). */
 function openFrom(S, start, opened) {
 	const stack = [start];
@@ -164,12 +197,27 @@ function startLevel(S) {
 	S.wall = m.wall; S.hard = m.hard; S.layout = m.layout; S.flip = m.flip;   // hard: '1' uncracked, '2' cracked
 	S.open = [...m.wall].map((c) => (c === '#' ? '1' : '0')).join(''); S.lit = '0'.repeat(TILES);
 	S.score = 0; S.digs = digsFor(S); S.streak = 0; S.ores = 0; S.gasHits = 0; S.dug = 0; S.haul = 0; S.reached = false;
-	if (has(S, 'blaster')) S.dynamite++;
+	if (S.belt) { S.peek = S.bags = '0'.repeat(TILES); S.rows = '0'.repeat(H); S.cols = '0'.repeat(W); if (has(S, 'blaster') && S.belt.length < BELT) S.belt.push('dynamite'); }
+	else if (has(S, 'blaster')) S.dynamite++;
 	S.bs = hash('bossroll:' + S.seed + ':' + S.level); S.water = 0; S.noise = 0; S.heart = false; S.halves = [0, 0]; S.seen = [];
 	openFrom(S, ENTRANCE, []);
 	for (const j of NEAR[ENTRANCE]) S.lit = put(S.lit, j, '1');
 }
+/** The shop from rules 5 on: nothing twice, and a tool where the thing rolled is there already. */
+function beltOffers(S) {
+	const out = [], taken = new Set(S.charms), beaten = !!S.boss && !S.rerolls;
+	for (let i = 0; i < BELT_OFFERS; i++) {
+		const free = Object.values(CHARMS5).filter((c) => !taken.has(c.id)), sure = beaten && !i, v = roll(S), r = sure ? 0 : v;
+		const list = (l) => l.filter((x) => !taken.has(x.id)), one = (l) => l[Math.floor(roll(S) * l.length)];
+		if (r < 0.42 && free.length) { const c = one(sure ? free.filter((x) => x.price >= BOSS_CHARM) : free); taken.add(c.id); out.push({ t: 'charm', id: c.id, price: c.price }); continue; }
+		let pool = r < 0.72 ? [] : r < 0.84 ? Object.values(PAPERS) : r < 0.93 ? [GOODS.oil] : [GOODS.bigpack];
+		pool = list(pool); if (!pool.length) pool = list(Object.values(TOOLS));
+		const g = one(pool); taken.add(g.id); out.push({ t: 'good', id: g.id, price: g.price });
+	}
+	return out;
+}
 function makeOffers(S) {
+	if (S.belt) return beltOffers(S);
 	const out = [], taken = new Set(S.charms), beaten = !!S.boss && !S.rerolls;   // (the first shop after a boss has a charm)
 	for (let i = 0; i < OFFERS; i++) {
 		const free = Object.values(CHARMS).filter((c) => !taken.has(c.id)), v = roll(S), sure = beaten && !i, r = sure ? 0 : v;
@@ -185,6 +233,7 @@ export function create(seed, rev = FIRST_REV) {
 	if (!s) return null;
 	const S = { v: 1, rev, seed: s, level: 1, phase: 'play', wall: '', open: '', hard: '', lit: '', layout: '', flip: false, charms: [], lamps: LAMPS, dynamite: 1, pack: 0,
 		coins: 4, score: 0, total: 0, best: 0, digs: 0, streak: 0, ores: 0, gasHits: 0, dug: 0, haul: 0, reached: false, n: 0, offers: [], rerolls: 0, rs: hash('deepvein:' + s), acts: '', last: null };
+	if (rev >= BELT_REV) { delete S.dynamite; Object.assign(S, { belt: ['dynamite'], timber: 0, assay: { c: 0, s: 0, g: 0, m: 0 } }); }   // (peek, bags: tiles; rows, cols: sifted. startLevel sets them)
 	startLevel(S);
 	return S;
 }
@@ -221,8 +270,9 @@ function bossTurn(S, a, found) {
 		return { t: 'cavein', tiles: [i] };
 	}
 	if (S.boss === 'creep' && a.t === 'dig' && S.dug % CREEP_EVERY === 0) {
-		const room = (i) => NEAR[i].filter((j) => S.open[j] === '0' && S.wall[j] === '.' && S.hard[j] !== '2');
-		const gas = [...S.wall].map((c, i) => i).filter((i) => S.wall[i] === '*' && S.open[i] === '0' && S.hard[i] !== '2' && room(i).length);
+		const known = (i) => S.hard[i] === '2' || (!!S.peek && S.peek[i] === '1');   // (what a tile was seen to hold stays true)
+		const room = (i) => NEAR[i].filter((j) => S.open[j] === '0' && S.wall[j] === '.' && !known(j));
+		const gas = [...S.wall].map((c, i) => i).filter((i) => S.wall[i] === '*' && S.open[i] === '0' && !known(i) && room(i).length);
 		if (!gas.length) return null;
 		const from = any(gas), to = any(room(from));
 		S.wall = put(put(S.wall, from, '.'), to, '*');
@@ -239,6 +289,81 @@ function bossTurn(S, a, found) {
 	}
 	return null;
 }
+/** May this tile be dug (the Narrow Seam)? */
+const inReach = (S, at) => S.boss !== 'seam' || NEAR[at].some((j) => S.open[j] === '1' && S.wall[j] !== '#');
+const knownGas = (S, i) => S.wall[i] === '*' && (S.hard[i] === '2' || (!!S.peek && S.peek[i] === '1'));
+/** Out of digs: has the belt something that still opens a tile? */
+const toolLeft = (S) => !!S.belt && S.belt.some((id) => id === 'dynamite' || id === 'coffee' || (id === 'drill' && [...S.open].some((o, i) => o === '0' && !knownGas(S, i) && inReach(S, i))));
+/** An ore dug, by hand or by a drill: {chips, mult, gained}. */
+function oreDug(S, c, last) {
+	S.streak++; S.ores++;
+	const chips = oreChips(S, c);
+	let mult = 1 + (S.streak - 1) * (has(S, 'prospector') ? 2 : 1);
+	if (S.ores === 1 && has(S, 'lucky')) mult *= 3;
+	if (last && has(S, 'lastdig')) mult *= 3;
+	return { chips, mult, gained: chips * mult };
+}
+/** An empty tile dug: the run of ore ends (fool's gold ends any; finding the Heart is no empty dig). Did timber hold it? */
+function emptyDug(S, c) {
+	if (c === 'H' || (c !== 'f' && has(S, 'steady'))) return false;
+	if (c !== 'f' && S.timber > 0 && S.streak) { S.timber--; return true; }
+	S.streak = 0;
+	return false;
+}
+/** Uses a tool from the belt (dynamite: act's blast). Returns why not, '' when it was used. */
+function useTool(S, id, at) {
+	const tool = TOOLS[id], slot = S.belt ? S.belt.indexOf(id) : -1, shut = (i) => S.open[i] === '0', all = [at, ...(NEAR[at] || [])];
+	if (S.phase !== 'play') return 'not now';
+	if (!tool || slot < 0) return 'not on the belt';
+	if (tool.aim && (!Number.isInteger(at) || at < 0 || at >= TILES)) return 'no such tile';
+	const L = { n: S.n + 1, level: S.level, t: 'tool', tool: id, at: tool.aim ? at : -1, opened: [], found: '', chips: 0, mult: 1, gained: 0, hit: false, saved: false, cracked: false, haul: 0, pay: 0, why: '' };
+	if (id === 'flare') {
+		if (!shut(at)) return 'that tile is already open';
+		if (S.peek[at] === '1' || knownGas(S, at)) return 'you know what is in there';
+		S.peek = put(S.peek, at, '1'); L.found = S.wall[at];
+	} else if (id === 'sandbag') {
+		const over = all.filter((i) => shut(i) && S.bags[i] !== '1');
+		if (!over.length) return 'nothing there to cover';
+		for (const i of over) S.bags = put(S.bags, i, '1');
+	} else if (id === 'timber') {
+		if (has(S, 'steady')) return 'Steady Hands does that already';
+		S.timber++;
+	} else if (id === 'sifter') {
+		const x = at % W, y = (at / W) | 0;
+		if (S.rows[y] === '1' && S.cols[x] === '1') return 'both are counted already';
+		S.rows = put(S.rows, y, '1'); S.cols = put(S.cols, x, '1');
+	} else if (id === 'coffee') S.digs += COFFEE;
+	else {   // the drill
+		if (S.wall[at] === '#') return 'a pillar cannot be drilled';
+		if (!shut(at)) return 'start on a closed tile';
+		if (!inReach(S, at)) return 'only tiles that touch an open one';
+		if (knownGas(S, at)) return 'there is gas in there';
+		const digOn = S.reached;
+		L.got = []; L.through = [];
+		for (const i of drillLine(at, (j) => S.wall[j] === '#')) {
+			if (!shut(i)) continue;
+			const c = S.wall[i];
+			if (c === '*') { S.peek = put(S.peek, i, '1'); L.stop = i; break; }
+			L.through.push(i);
+			if (isOre(c)) {
+				const o = oreDug(S, c, false);
+				L.gained += o.gained; L.got.push([i, o.gained]); if (digOn) L.haul += HAUL[c];
+				if (S.boss === 'fault') for (const k of halfOf(i)) S.halves[k] += o.gained;
+			} else if (emptyDug(S, c)) L.timber = true;
+			openFrom(S, i, L.opened);
+		}
+		if (L.opened.some((i) => S.wall[i] === 'H')) S.heart = true;
+	}
+	S.belt.splice(S.belt.indexOf(id), 1); S.n++; S.last = L;
+	if (id === 'drill') {
+		const did = S.boss ? bossTurn(S, { t: 'tool', at }, false) : null;
+		if (did) L.boss = did;
+		S.haul += L.haul; S.score += L.gained; S.total += L.gained; S.best = Math.max(S.best, L.gained);
+	}
+	S.acts += 't' + A64[TOOL_IDS.indexOf(id)] + (tool.aim ? A64[at] : '');
+	settle(S);
+	return '';
+}
 function settle(S) {
 	const need = halfTarget(S), left = (ok) => [...S.wall].some((c, i) => isOre(c) && S.open[i] === '0' && ok(i));
 	if (S.boss === 'fault' ? S.halves.every((n) => n >= need) : S.score >= target(S) && (S.boss !== 'heart' || S.heart)) S.reached = true;
@@ -247,7 +372,7 @@ function settle(S) {
 		: S.boss === 'heart' && !S.heart && S.score >= target(S) ? true : left(() => true);
 	if (S.lamps <= 0) lose(S, 'lamps');   // (even past the target: digging on is a risk)
 	else if (S.reached && (S.level >= LEVELS || S.digs <= 0 || !oreLeft)) goUp(S);
-	else if (S.digs > 0 && oreLeft) return;
+	else if (oreLeft && (S.digs > 0 || toolLeft(S))) return;
 	else lose(S, S.digs <= 0 ? 'digs' : 'wall');
 }
 export function act(S, a) {
@@ -261,42 +386,43 @@ export function act(S, a) {
 		goUp(S);
 		return { ok: true };
 	}
-	if (a.t === 'dig' || a.t === 'blast') {
+	if (a.t === 'tool' && a.id !== 'dynamite') {
+		const why = useTool(S, a.id, a.at == null ? -1 : +a.at);
+		return why ? no(why) : { ok: true, opened: S.last.opened, gained: S.last.gained, hit: false };
+	}
+	if (a.t === 'dig' || a.t === 'blast' || a.t === 'tool') {
 		if (S.phase !== 'play') return no('not now');
 		const at = a.at | 0;
 		if (at !== +a.at || at < 0 || at >= TILES) return no('no such tile');
 		const opened = [], digOn = S.reached, score = (i, n) => { if (S.boss === 'fault') for (const k of halfOf(i)) S.halves[k] += n; };
-		let gained = 0, hit = false, mult = 1, chips = 0, saved = false, cracked = false, haul = 0;
+		let gained = 0, hit = false, mult = 1, chips = 0, saved = false, cracked = false, haul = 0, held = false, timber = false;
 		if (a.t === 'dig') {
 			if (S.wall[at] === '#') return no('a pillar cannot be dug');
 			if (S.open[at] !== '0') return no('that tile is already open');
-			if (S.boss === 'seam' && !NEAR[at].some((j) => S.open[j] === '1' && S.wall[j] !== '#')) return no('only tiles that touch an open one');
+			if (!inReach(S, at)) return no('only tiles that touch an open one');
+			if (S.digs <= 0) return no('no digs left: use a tool');
 			const c = S.wall[at], broke = S.boss === 'store' && S.coins <= 0, lastDig = S.digs <= (broke ? 2 : 1);
 			S.digs = Math.max(0, S.digs - (broke ? 2 : 1)); S.dug++;
 			if (S.boss === 'store' && !broke) S.coins--;
 			if (S.hard[at] === '1') { S.hard = put(S.hard, at, '2'); cracked = true; }   // (the streak is left as it is)
+			else if (c === '*' && S.bags && S.bags[at] === '1') { hit = held = true; S.open = put(S.open, at, '1'); opened.push(at); }
 			else if (c === '*') {
 				hit = true; S.streak = 0; S.gasHits++; S.haul = 0;
 				if (S.gasHits === 1 && has(S, 'canary')) saved = true; else S.lamps--;
 				S.open = put(S.open, at, '1'); opened.push(at);
 			} else if (isOre(c)) {
-				S.streak++; S.ores++;
-				chips = oreChips(S, c);
-				mult = 1 + (S.streak - 1) * (has(S, 'prospector') ? 2 : 1);
-				if (S.ores === 1 && has(S, 'lucky')) mult *= 3;
-				if (lastDig && has(S, 'lastdig')) mult *= 3;
-				gained = chips * mult; score(at, gained);
+				({ chips, mult, gained } = oreDug(S, c, lastDig)); score(at, gained);
 				if (digOn) haul = HAUL[c];
 				openFrom(S, at, opened);
 			} else {
-				if (c === 'f' || (c !== 'H' && !has(S, 'steady'))) S.streak = 0;   // (finding the Heart is no empty dig)
+				timber = emptyDug(S, c);
 				openFrom(S, at, opened);
 			}
 			S.acts += 'd' + A64[at];
 		} else {
-			if (S.dynamite <= 0) return no('no dynamite');
+			if (S.belt ? !S.belt.includes('dynamite') : S.dynamite <= 0) return no('no dynamite');
 			if ([at, ...NEAR[at]].every((j) => S.open[j] !== '0')) return no('nothing there to blast');
-			S.dynamite--;
+			if (S.belt) S.belt.splice(S.belt.indexOf('dynamite'), 1); else S.dynamite--;
 			for (const j of [at, ...NEAR[at]]) {
 				if (S.open[j] !== '0') continue;
 				const c = S.wall[j];
@@ -308,11 +434,13 @@ export function act(S, a) {
 		}
 		if (opened.some((i) => S.wall[i] === 'H')) S.heart = true;
 		const found = cracked ? '' : S.wall[at];
-		const did = S.boss ? bossTurn(S, a, !cracked && (found === '.' || hit)) : null;
+		const did = S.boss ? bossTurn(S, { t: a.t === 'dig' ? 'dig' : 'blast', at }, !cracked && (found === '.' || hit)) : null;
 		S.haul += haul; S.score += gained; S.total += gained; S.best = Math.max(S.best, gained);
 		S.n++;
-		S.last = { n: S.n, level: S.level, t: a.t, at, opened, found, chips, mult, gained, hit, saved, cracked, haul, pay: 0, why: '' };
+		S.last = { n: S.n, level: S.level, t: a.t === 'dig' ? 'dig' : 'blast', at, opened, found, chips, mult, gained, hit, saved, cracked, haul, pay: 0, why: '' };
 		if (did) S.last.boss = did;
+		if (held) S.last.held = true;
+		if (timber) S.last.timber = true;
 		settle(S);
 		return { ok: true, opened, gained, hit };
 	}
@@ -322,6 +450,8 @@ export function act(S, a) {
 		if (!o || i !== +a.i) return no('nothing there');
 		if (S.coins < o.price) return no('not enough coins');
 		if (o.t === 'charm') { if (S.charms.length >= MAX_CHARMS) return no('no room: sell a charm first'); S.charms.push(o.id); }
+		else if (S.belt && TOOLS[o.id]) { if (S.belt.length >= BELT) return no('no room on the belt: sell a tool first'); S.belt.push(o.id); }
+		else if (S.belt && PAPERS[o.id]) S.assay[PAPERS[o.id].ore] += PAPERS[o.id].chips;
 		else if (o.id === 'dynamite') S.dynamite++;
 		else if (o.id === 'oil') { if (S.lamps >= MAX_LAMPS) return no('every lamp is lit'); S.lamps++; }
 		else S.pack++;
@@ -338,6 +468,12 @@ export function act(S, a) {
 		const i = a.i | 0, id = S.charms[i];
 		if (!id || i !== +a.i) return no('nothing there');
 		S.charms.splice(i, 1); S.coins += Math.floor(CHARMS[id].price / 2); S.acts += 's' + A64[i];
+		return { ok: true };
+	}
+	if (a.t === 'drop' && S.belt) {   // (sells a tool)
+		const i = a.i | 0, id = S.belt[i];
+		if (!id || i !== +a.i) return no('nothing there');
+		S.belt.splice(i, 1); S.coins += Math.floor(TOOLS[id].price / 2); S.acts += 'o' + A64[i];
 		return { ok: true };
 	}
 	if (a.t === 'next') {
@@ -367,9 +503,16 @@ export function view(S) {
 	}
 	const hard = [...S.hard].map((h, i) => (h === '0' || S.open[i] === '1' ? '.' : h === '1' ? 'h' : S.wall[i] === '*' ? 'g' : 'r')).join('');
 	return { v: S.v, rev: S.rev, run: hash('run:' + S.seed).toString(36), ...bossView(S), level: S.level, levels: LEVELS, phase: S.phase, w: W, h: H, cells, hard, layer: layerOf(S.level), layout: S.layout, flip: S.flip, oresLeft, gasLeft,
-		charms: S.charms.slice(), lamps: S.lamps, dynamite: S.dynamite, pack: S.pack, coins: S.coins, score: S.score, target: target(S), total: S.total, best: S.best,
+		charms: S.charms.slice(), lamps: S.lamps, dynamite: S.belt ? S.belt.filter((id) => id === 'dynamite').length : S.dynamite, pack: S.pack, coins: S.coins, score: S.score, target: target(S), total: S.total, best: S.best,
 		digs: S.digs, streak: S.streak, mult: 1 + S.streak * (has(S, 'prospector') ? 2 : 1), reached: S.reached, haul: S.haul, pay: S.phase === 'play' && S.reached ? payFor(S) : null, n: S.n,
-		offers: S.offers.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), last: S.last ? { ...S.last, opened: S.last.opened.slice() } : null, stars: starsFor(S) };
+		offers: S.offers.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), last: S.last ? { ...S.last, opened: S.last.opened.slice() } : null, stars: starsFor(S), ...beltView(S) };
+}
+/** The belt, and what tools have told of this wall. peek: of a closed tile, the letter of what it is known to hold ('.' an
+ *  empty one, ' ' not known); bags: '1' where sandbags lie; rows, cols: hidden ore in each one sifted, or null. */
+function beltView(S) {
+	if (!S.belt) return {};
+	const shut = (i) => S.open[i] === '0';
+	return { belt: S.belt.slice(), timber: S.timber, assay: { ...S.assay }, ...sifted(S), peek: [...S.peek].map((p, i) => (p === '1' && shut(i) ? S.wall[i] : ' ')).join(''), bags: [...S.bags].map((b, i) => (b === '1' && shut(i) ? '1' : '0')).join('') };
 }
 /** The boss a run is at or comes to next, and how it stands. ahead: the level it is on. */
 function bossView(S) {
@@ -408,6 +551,8 @@ export function replay(seed, acts, upTo = Infinity, rev = FIRST_REV) {
 		else if (c === 'b') a = { t: 'buy', i: idx() };
 		else if (c === 'x') a = { t: 'reroll' };
 		else if (c === 's') a = { t: 'sell', i: idx() };
+		else if (c === 'o') a = { t: 'drop', i: idx() };
+		else if (c === 't') { const id = TOOL_IDS[idx()]; if (!id || id === 'dynamite') return null; a = TOOLS[id].aim ? { t: 'tool', id, at: idx() } : { t: 'tool', id }; }
 		else if (c === 'n') a = { t: 'next' };
 		else return null;
 		if (!act(S, a).ok) return null;

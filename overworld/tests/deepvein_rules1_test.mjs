@@ -90,7 +90,7 @@ const lone = (S) => rocks(S).find((i) => { const c = E.clues(S.wall, S.open, i);
 	{ const S = mk(['canary']); const g = gases(S); E.act(S, { t: 'dig', at: g[0] }); A(S.lamps === 3 && S.last.saved, 'Canary: the first gas of a level costs no lamp'); E.act(S, { t: 'dig', at: g[1] }); A(S.lamps === 2, '(the second does)'); }
 	{ const S = mk(['lastdig']); S.digs = 1; A(dig(S, base.c) === 60, 'Last Light: the last dig of a level x3'); }
 	{ const S = E.create('engine-cutter'); S.level = 8; S.charms = ['cutter']; S.wall = E.makeWall(S.seed, 8); S.open = '0'.repeat(63); const m = ores(S).find((i) => S.wall[i] === 'm'), g = ores(S).find((i) => S.wall[i] === 'g'); A(dig(S, g) === 160 && E.act(S, { t: 'dig', at: m }).gained === 320 * 2, 'Gem Cutter: Gold and Gems are worth double (the second in a row x2)'); }
-	A(Object.values(E.CHARMS).every((c) => c.text && c.price >= 5) && Object.values(E.GOODS).every((g) => g.text && g.price >= 3), 'every charm and good says what it does');
+	A(Object.values(E.charmsOf(1)).every((c) => c.text && c.price >= 5) && Object.values(E.goodsOf(1)).every((g) => g.text && g.price >= 3), 'every charm and good says what it does');
 }
 // ---------- clearing, the shop, losing ----------
 const clear = (S) => { while (S.phase === 'play') E.act(S, { t: 'dig', at: ores(S)[0] }); };

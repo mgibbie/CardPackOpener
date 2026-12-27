@@ -48,6 +48,12 @@ const ends = (S, r) => !!S && S.phase === r.phase && S.level === r.level && S.to
 	A(R3.length === 16 && R3.every((r) => r.acts.startsWith('vD')) && ['won', 'lost', 'play'].every((p) => R3.some((r) => r.phase === p)) && R3.some((r) => /u/.test(r.acts)), 'the pinned runs of rules 3: won, lost and left part way');
 	for (const r of R3) A(ends(E.replay(r.seed, r.acts), r), `${r.seed} (${r.by}) ends as it did: ${r.phase}, level ${r.level}, ${r.total}`);
 }
+// 3c. And of rules 4 (deepvein_records4.json), past every boss
+{
+	const R4 = JSON.parse(fs.readFileSync(new URL('./deepvein_records4.json', import.meta.url), 'utf8'));
+	A(R4.length === 18 && R4.every((r) => r.acts.startsWith('vE')) && ['won', 'lost', 'play'].every((p) => R4.some((r) => r.phase === p)) && new Set(R4.flatMap((r) => [2, 4, 6, 8].filter((l) => l <= r.level).map((l) => E.bossFor(r.seed, l)))).size === 11, 'the pinned runs of rules 4: won, lost and left part way, every boss among them');
+	for (const r of R4) A(ends(E.replay(r.seed, r.acts), r), `${r.seed} (${r.by}) ends as it did: ${r.phase}, level ${r.level}, ${r.total}`);
+}
 // 4. Rules 2 are rules 1
 for (const r of RECORDS) A(ends(E.replay(r.seed, 'vC' + r.acts), r), `${r.seed}: the same under rules 2`);
 // 5. The bots: the same run twice, by the view alone, and as far apart as they should be
@@ -63,6 +69,8 @@ for (const r of RECORDS) A(ends(E.replay(r.seed, 'vC' + r.acts), r), `${r.seed}:
 	A(c3 >= 14 && c3 <= 32 && m3 >= 2 && m3 <= 20 && x3 === 0, `rules 3, as measured (60%, 9%, 0%): careful ${c3}/40, middling ${m3}/100, random ${x3}/40`);
 	const c4 = won('careful', 40, 4), m4 = won('middling', 100, 4), x4 = won('random', 40, 4);
 	A(c4 >= 12 && c4 <= 31 && m4 >= 3 && m4 <= 23 && x4 === 0, `rules 4, as measured (54%, 11%, 0%): careful ${c4}/40, middling ${m4}/100, random ${x4}/40`);
+	const c5 = won('careful', 40, 5), m5 = won('middling', 100, 5), x5 = won('random', 40, 5);
+	A(c5 >= 13 && c5 <= 31 && m5 >= 3 && m5 <= 22 && x5 === 0, `rules 5, as measured (54%, 10%, 0%): careful ${c5}/40, middling ${m5}/100, random ${x5}/40`);
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
