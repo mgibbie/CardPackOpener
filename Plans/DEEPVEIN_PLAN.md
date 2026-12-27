@@ -89,6 +89,26 @@ halves what the numbers tell you, so the last levels become the hardest to read,
 **Veins** (to be tried in stage 2): Gold and Gems lie in lines of 2 or 3 instead of anywhere. It looks like a mine and
 rewards following a find, but it also gives information away. It stays only if the bots still face 40% real choices.
 
+### What stage 2 built (rules 3, 2026-12-26)
+
+- **Digs** a level: 11, 11, 9, 9, 12, 12, 9, 9. **Targets**: 130, 190, 200, 250, 660, 850, 860, 1,080.
+- **Digging on** as above. Going up pays 4 coins, 1 for every 2 digs left, and the haul. Level 8 is won as its target is reached:
+  there is no shop after it to spend a haul in.
+- **Twelve wall shapes**, three a layer. Some make ore or gas 3 times as likely in one part of the wall, and the game says so.
+- **One addition**: a tile beside a pillar shows a single number, gas and ore together. Without it Limestone played like Topsoil.
+- **Veins were tried and dropped**: they gave away more than they asked.
+
+| Aim | Measured (bots) | Met? |
+|---|---|---|
+| Careful wins 45-55% | 59.8% of 600 (97% before) | Not yet: a little too easy |
+| Middling wins 10-20% | 9.2% of 1,000 (69% before) | Just under |
+| Random never wins | 0 of 200 | Yes |
+| 3% of careful runs end on each level from the third | 5, 11, 3, 5, 5 and 10% | Yes |
+| 40% of digs are a real choice | 37% (22% before) | Nearly |
+| 60-80% of the digs used | About 50-60% in Limestone and the Crystal Deep | Not there |
+
+Boss walls (stage 4) should close the careful gap; what is left is for stage 8.
+
 ## 5. Boss walls
 
 One at the end of each layer. Its name and rule are shown from the start of the layer, so the shop before it is a

@@ -1,44 +1,54 @@
 // deepvein_sim.mjs — bots that play whole Deepvein runs, to set its difficulty (Plans/DEEPVEIN_PLAN.md, section 2).
 //   node tools/deepvein_sim.mjs [--runs=100] [--bot=careful|middling|random] [--shop=all|none|<charm id>] [--rev=N]
-//                               [--seed=sim] [--sweeps=700] [--quiet]
-// A bot sees only what a player sees: view(S), never the wall.
+//                               [--seed=sim] [--sweeps=300] [--quiet]
+// A bot sees only what a player sees: view(S), never the wall. It plays every rules number.
 //   careful    samples walls that agree with every number shown, takes each tile's odds from them, and weighs the ore
 //              against the lamp and the streak. It reads better than most people do.
 //   middling   looks at each open tile on its own: "2 ore in 4 closed tiles" is a half. It misses whatever takes two
 //              numbers to work out.
-//   random     digs anywhere.
+//   random     digs anywhere, and goes up as soon as it may.
+// Past the target a bot digs on while a tile's coins are worth the haul and the lamp it risks.
 // In the shop a bot buys all it can (oil under 3 lamps only); --shop=<charm id> buys that charm and nothing else.
-// It prints the runs won, how each level went, and how many digs were a certainty.
+// It prints the runs won, how each level went, where runs ended, and how many digs were a choice (no certain ore, and
+// not a certain empty tile).
 import { pathToFileURL } from 'node:url';
 import * as E from '../deepvein/js/engine.js';
 
 /** A seeded stream of numbers: the same bot plays the same run twice. */
 export function stream(n) { let a = n >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const hardAt = (V, i) => (V.hard ? V.hard[i] : '.');   // 'h' hard, 'g' cracked with gas inside, 'r' cracked and safe
+const closed = (V) => V.cells.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0);
+/** The open tiles that say something of closed ones. */
+const telling = (V, i) => V.cells[i] && V.cells[i].k !== '#' && E.NEAR[i].some((j) => !V.cells[j]);
 
 /** The careful bot's odds: walls that agree with every number, found by swapping what two closed tiles hold. */
 function sampled(V, sweeps, rnd) {
-	const cov = [], open = []; V.cells.forEach((c, i) => (c ? open : cov).push(i));
-	const a = new Int8Array(E.TILES);   // 0 rock, 1 gas, 2 ore
-	const cons = open.filter((i) => E.NEAR[i].some((j) => !V.cells[j])), need = {}, touch = {};
+	const cov = closed(V), a = new Int8Array(E.TILES), fix = new Int8Array(E.TILES);   // a: 0 rock, 1 gas, 2 ore. fix: 1 known gas, 2 known safe
+	const map = V.layout ? E.shapeMap(V) : null, w = (i, v) => (!map ? 1 : v === 2 ? ('oh'.includes(map[i]) ? 3 : 1) : v === 1 && map[i] === 'x' ? 3 : 1);
+	const cons = V.cells.map((c, i) => i).filter((i) => telling(V, i)), need = {}, touch = {};   // need: [gas, ore, gas now, ore now]; ore -1 where one number is shown
 	for (const i of cov) touch[i] = [];
-	for (const i of cons) { need[i] = [V.cells[i].gas, V.cells[i].ore, 0, 0]; for (const j of E.NEAR[i]) if (!V.cells[j]) touch[j].push(i); }
-	const mix = cov.slice(); for (let i = mix.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [mix[i], mix[j]] = [mix[j], mix[i]]; }
-	mix.forEach((i, k) => { a[i] = k < V.gasLeft ? 1 : k < V.gasLeft + V.oresLeft ? 2 : 0; });
-	for (const i of cov) for (const c of touch[i]) if (a[i]) need[c][a[i] + 1]++;
-	const off = (c) => Math.abs(need[c][0] - need[c][2]) + Math.abs(need[c][1] - need[c][3]);
-	const put = (i, v) => { for (const c of touch[i]) { if (a[i]) need[c][a[i] + 1]--; if (v) need[c][v + 1]++; } a[i] = v; };
-	const G = new Float64Array(E.TILES), O = new Float64Array(E.TILES), steps = sweeps * cov.length;
+	for (const i of cons) { const c = V.cells[i]; need[i] = c.sum == null ? [c.gas, c.ore, 0, 0] : [c.sum, -1, 0, 0]; for (const j of E.NEAR[i]) if (!V.cells[j]) touch[j].push(i); }
+	const shuffle = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+	const loose = [], safe = []; let gas = V.gasLeft;
+	for (const i of cov) { const h = hardAt(V, i); if (h === 'g') { a[i] = 1; fix[i] = 1; gas--; } else if (h === 'r') { fix[i] = 2; safe.push(i); } else loose.push(i); }
+	shuffle(loose); loose.slice(0, gas).forEach((i) => { a[i] = 1; }); shuffle([...loose.slice(gas), ...safe]).slice(0, V.oresLeft).forEach((i) => { a[i] = 2; });
+	const add = (c, v, d) => { if (v) need[c][need[c][1] < 0 ? 2 : v + 1] += d; };
+	for (const i of cov) for (const c of touch[i]) add(c, a[i], 1);
+	const off = (c) => Math.abs(need[c][0] - need[c][2]) + (need[c][1] < 0 ? 0 : Math.abs(need[c][1] - need[c][3]));
+	const put = (i, v) => { for (const c of touch[i]) { add(c, a[i], -1); add(c, v, 1); } a[i] = v; };
+	const G = new Float64Array(E.TILES), O = new Float64Array(E.TILES), mv = cov.filter((i) => fix[i] !== 1), steps = sweeps * cov.length;
 	let e = cons.reduce((n, c) => n + off(c), 0), n = 0;
-	for (let s = 0; s < steps || (n < 40 && s < steps * 6); s++) {
+	if (mv.length > 1) for (let s = 0; s < steps || (n < 40 && s < steps * 6); s++) {
 		const T = s < steps * 0.25 ? 1.2 - (s / (steps * 0.25)) * 0.75 : 0.45;
-		const i = cov[Math.floor(rnd() * cov.length)], j = cov[Math.floor(rnd() * cov.length)];
-		if (a[i] !== a[j]) {
+		const i = mv[Math.floor(rnd() * mv.length)], j = mv[Math.floor(rnd() * mv.length)];
+		if (a[i] !== a[j] && !(fix[i] === 2 && a[j] === 1) && !(fix[j] === 2 && a[i] === 1)) {
 			const set = new Set([...touch[i], ...touch[j]]), ai = a[i], aj = a[j];
 			let was = 0, is = 0;
 			for (const c of set) was += off(c);
 			put(i, aj); put(j, ai);
 			for (const c of set) is += off(c);
-			if (is > was && rnd() >= Math.exp((was - is) / T)) { put(i, ai); put(j, aj); } else e += is - was;
+			const p = Math.exp((was - is) / T) * (w(i, aj) * w(j, ai)) / (w(i, ai) * w(j, aj));
+			if (p < 1 && rnd() >= p) { put(i, ai); put(j, aj); } else e += is - was;
 		}
 		if (s > steps * 0.25 && e === 0 && s % 5 === 0) { n++; for (const k of cov) { if (a[k] === 1) G[k]++; else if (a[k] === 2) O[k]++; } }
 	}
@@ -46,28 +56,54 @@ function sampled(V, sweeps, rnd) {
 }
 /** The middling bot's odds: a closed tile is as likely as the open tiles beside it say, each read alone. */
 function glanced(V) {
-	const cov = V.cells.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0), G = {}, O = {};
+	const cov = closed(V), G = {}, O = {}, share = V.gasLeft / Math.max(1, V.gasLeft + V.oresLeft);
 	for (const i of cov) {
-		const says = E.NEAR[i].filter((j) => V.cells[j]).map((j) => { const n = E.NEAR[j].filter((k) => !V.cells[k]).length; return [V.cells[j].gas / n, V.cells[j].ore / n]; });
+		const says = E.NEAR[i].filter((j) => telling(V, j)).map((j) => { const c = V.cells[j], n = E.NEAR[j].filter((k) => !V.cells[k]).length; return c.sum == null ? [c.gas / n, c.ore / n] : [c.sum * share / n, c.sum * (1 - share) / n]; });
 		const read = (k, base) => (!says.length ? base : says.some((s) => s[k] === 0) ? 0 : says.some((s) => s[k] === 1) ? 1 : says.reduce((t, s) => t + s[k], 0) / says.length);
 		G[i] = read(0, V.gasLeft / cov.length); O[i] = read(1, V.oresLeft / cov.length);
+		const h = hardAt(V, i); if (h === 'g') { G[i] = 1; O[i] = 0; } else if (h === 'r') G[i] = 0;
 	}
 	return { cov, g: (i) => G[i], o: (i) => O[i] };
 }
-const oreWorth = (() => { const m = {}; return (V) => (m[V.level] ??= (() => { const w = [...E.makeWall('avg', V.level)].filter((c) => E.ORES[c]); return w.reduce((n, c) => n + E.ORES[c].chips, 0) / w.length; })()); })();
-/** What a bot does on the wall: {a: the action, sure: 'ore' | 'empty' | '' (nothing certain)} */
-export function move(V, { bot = 'careful', sweeps = 700, rnd }) {
-	if (bot === 'random') { const c = V.cells.map((x, i) => (x ? -1 : i)).filter((i) => i >= 0); return { a: { t: 'dig', at: c[Math.floor(rnd() * c.length)] }, sure: '' }; }
-	const P = bot === 'middling' ? glanced(V) : sampled(V, sweeps, rnd), avg = oreWorth(V);
-	const lamp = V.lamps <= 1 ? 1e6 : 130 + 60 * V.level * (4 - Math.min(3, V.lamps)) * 0.5;
+/** An average ore of a level: its Points, and its coins in the haul. */
+const oreWorth = (() => {
+	const m = {};
+	return (V) => (m[(V.rev >= 3) + ':' + V.level] ??= (() => {
+		const w = E.rulesOf(V.rev).makeWall('avg', V.level), ores = [...(w.wall || w)].filter((c) => E.ORES[c]), mean = (of) => ores.reduce((n, c) => n + of(c), 0) / ores.length;
+		return { chips: mean((c) => E.ORES[c].chips), coins: mean((c) => E.HAUL[c]) };
+	})());
+})();
+/** Past the target: the tile worth its risk, or up. */
+function digOn(V, P, coins) {
+	const cost = V.lamps <= 1 ? 1e6 : V.haul + (V.lamps === 2 ? 9 : 5);
+	let at = -1, best = 0;
+	for (const i of P.cov) { const hard = hardAt(V, i) === 'h', v = P.o(i) * coins * (hard ? 0.5 : 1) - (hard ? 0 : P.g(i)) * cost - 0.5; if (v > best) { best = v; at = i; } }
+	return at < 0 ? { a: { t: 'up' }, sure: '' } : { a: { t: 'dig', at }, sure: P.o(at) > 0.97 ? 'ore' : '', on: true };
+}
+/** What a bot does on the wall: {a: the action, sure: 'ore' | 'empty' | '' (nothing certain), on: past the target} */
+export function move(V, { bot = 'careful', sweeps = 300, rnd }) {
+	if (bot === 'random') { const c = closed(V); return { a: V.reached ? { t: 'up' } : { t: 'dig', at: c[Math.floor(rnd() * c.length)] }, sure: '' }; }
+	const P = bot === 'middling' ? glanced(V) : sampled(V, sweeps, rnd), { chips: avg, coins } = oreWorth(V);
+	if (V.reached) return digOn(V, P, coins);
+	const lamp = V.lamps <= 1 ? (V.digs <= 1 ? 100 : 1e6) : 130 + 60 * V.level * (4 - Math.min(3, V.lamps)) * 0.5;
 	let at = -1, best = -1e9;
 	for (const i of P.cov) {
-		const o = P.o(i), v = o * avg * V.mult + o * avg * 1.5 - P.g(i) * lamp - (1 - o) * (V.mult - 1) * avg * 0.8 + E.NEAR[i].filter((j) => !V.cells[j]).length * 0.6;
+		const o = P.o(i), hard = hardAt(V, i) === 'h';
+		const v = (o * avg * V.mult + o * avg * 1.5 - (hard ? 0 : P.g(i) * lamp) - (1 - o) * (V.mult - 1) * avg * 0.8 + E.NEAR[i].filter((j) => !V.cells[j]).length * 0.6) * (hard ? 0.5 : 1);
 		if (v > best) { best = v; at = i; }
 	}
-	if (V.dynamite > 0 && P.o(at) < 0.6) {
+	// Dynamite, when the best dig is a poor one: for the gas it burns and the tiles it opens. The ore it takes at x1 is ore
+	// the streak never gets, so not where what is left would no longer reach the target.
+	if (V.dynamite > 0 && P.o(at) < 0.55) {
+		const need = V.target - V.score, bank = V.oresLeft * avg;
 		let most = 60, b = -1;
-		for (let i = 0; i < E.TILES; i++) { let x = 0; for (const j of [i, ...E.NEAR[i]]) if (!V.cells[j]) x += P.o(j) * avg + P.g(j) * 25; if (x > most) { most = x; b = i; } }
+		for (let i = 0; i < E.TILES; i++) {
+			let x = 0, o = 0;
+			for (const j of [i, ...E.NEAR[i]]) if (!V.cells[j]) { o += P.o(j) * avg; x += P.g(j) * 45 + 9; }
+			if ((bank - o) * 1.7 < need - o) continue;
+			x += o * (o >= need ? 3 : -0.2);
+			if (x > most) { most = x; b = i; }
+		}
 		if (b >= 0) return { a: { t: 'blast', at: b }, sure: '' };
 	}
 	return { a: { t: 'dig', at }, sure: P.o(at) > 0.97 ? 'ore' : P.o(at) + P.g(at) < 0.03 ? 'empty' : '' };
@@ -80,11 +116,12 @@ export function shopping(S, shop = 'all') {
 	}
 	E.act(S, { t: 'next' });
 }
-/** One whole run. see(what, S, more): 'dig' before each action on the wall, 'level' when one ends. */
-export function playRun(seed, { bot = 'careful', shop = 'all', rev = E.RULES_REV, sweeps = 700, see = () => {} } = {}) {
+/** One whole run. see(what, S, move): 'begin' as a level opens, 'dig' before each action on the wall, 'level' when one ends. */
+export function playRun(seed, { bot = 'careful', shop = 'all', rev = E.RULES_REV, sweeps = 300, see = () => {} } = {}) {
 	const S = E.create(seed, rev), rnd = stream(E.hash(bot + ':' + seed));
+	see('begin', S);
 	while (S.phase === 'play' || S.phase === 'shop') {
-		if (S.phase === 'shop') { shopping(S, shop); continue; }
+		if (S.phase === 'shop') { shopping(S, shop); see('begin', S); continue; }
 		const m = move(E.view(S), { bot, sweeps, rnd });
 		see('dig', S, m);
 		const r = E.act(S, m.a);
@@ -93,25 +130,31 @@ export function playRun(seed, { bot = 'careful', shop = 'all', rev = E.RULES_REV
 	}
 	return S;
 }
-
-if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-	const arg = (k, d) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
-	const runs = +arg('runs', 100), bot = arg('bot', 'careful'), shop = arg('shop', 'all'), rev = +arg('rev', E.RULES_REV), sweeps = +arg('sweeps', 700), seed = arg('seed', 'sim');
-	const L = Array.from({ length: E.LEVELS + 1 }, () => ({ reached: 0, cleared: 0, digs: 0, left: 0, mult: 0, top: 0 })), n = { digs: 0, ore: 0, empty: 0, foundOre: 0, gas: 0, blasts: 0, why: {}, acts: 0, won: 0 };
-	const t0 = Date.now(), pc = (a, b) => (100 * a / Math.max(1, b)).toFixed(0) + '%';
+/** Many runs, counted. */
+export function measure({ runs = 100, seed = 'sim', ...how } = {}) {
+	const L = Array.from({ length: E.LEVELS + 1 }, () => ({ reached: 0, cleared: 0, lost: 0, used: 0, left: 0, haul: 0, digs: 0, sure: 0 })), n = { runs, won: 0, acts: 0, blasts: 0, on: 0, gas: 0, why: {}, levels: L };
 	for (let i = 0; i < runs; i++) {
-		const S = playRun(seed + i, { bot, shop, rev, sweeps, see: (what, R, m) => {
+		const S = playRun(seed + i, { ...how, see: (what, R, m) => {
 			const l = L[R.level];
-			if (what === 'dig') { if (R.n === 0 || R.last.level !== R.level) { l.reached++; l.top = 0; } if (m.a.t === 'blast') n.blasts++; else { n.digs++; if (m.sure) n[m.sure]++; } l.top = Math.max(l.top, R.last && R.last.level === R.level ? R.last.mult : 0); return; }
-			if (R.last.hit) n.gas++;
-			if (R.phase !== 'lost') { l.cleared++; l.digs += R.dug; l.left += R.digs; l.mult += Math.max(l.top, R.last.mult); } else n.why[R.last.why] = (n.why[R.last.why] || 0) + 1;
+			if (what === 'begin') l.reached++;
+			else if (what === 'dig') { if (m.a.t === 'blast') n.blasts++; else if (m.a.t === 'dig') { l.digs++; if (m.sure) l.sure++; if (m.on) n.on++; } }
+			else if (R.phase === 'lost') { const w = R.last.why + (R.reached ? ' digging on' : ''); l.lost++; n.why[w] = (n.why[w] || 0) + 1; }
+			else { l.cleared++; l.used += R.dug; l.left += R.digs; l.haul += R.haul || 0; }
 		} });
 		if (S.phase === 'won') n.won++;
 		n.acts += E.countActions(S.seed, S.acts);
 	}
-	console.log(`${bot}, shop ${shop}, rules ${rev}: ${runs} runs, won ${n.won} (${(100 * n.won / runs).toFixed(1)}%), ${(n.acts / runs).toFixed(0)} actions a run, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+	n.digs = L.reduce((t, l) => t + l.digs, 0); n.sure = L.reduce((t, l) => t + l.sure, 0);
+	return n;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+	const arg = (k, d) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
+	const runs = +arg('runs', 100), bot = arg('bot', 'careful'), shop = arg('shop', 'all'), rev = +arg('rev', E.RULES_REV);
+	const t0 = Date.now(), pc = (a, b) => (100 * a / Math.max(1, b)).toFixed(0) + '%', n = measure({ runs, bot, shop, rev, sweeps: +arg('sweeps', 300), seed: arg('seed', 'sim') });
+	console.log(`${bot}, shop ${shop}, rules ${rev}: ${runs} runs, won ${n.won} (${(100 * n.won / runs).toFixed(1)}%), ${(n.acts / runs).toFixed(0)} actions a run, ${pc(n.digs - n.sure, n.digs)} of digs a choice, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 	if (!process.argv.includes('--quiet')) {
-		for (let l = 1; l <= E.LEVELS; l++) { const x = L[l], c = Math.max(1, x.cleared); console.log(`  level ${l}: reached ${x.reached}, cleared ${pc(x.cleared, x.reached)}, digs used ${(x.digs / c).toFixed(1)}, left ${(x.left / c).toFixed(1)}, best Mult ${(x.mult / c).toFixed(1)}`); }
-		console.log(`  lost to ${JSON.stringify(n.why)}; of ${n.digs} digs ${pc(n.ore, n.digs)} were a certain ore, ${pc(n.empty, n.digs)} a certain empty, ${pc(n.digs - n.ore - n.empty, n.digs)} a choice; ${n.blasts} blasts`);
+		n.levels.slice(1).forEach((x, i) => { const c = Math.max(1, x.cleared); console.log(`  level ${i + 1}: reached ${x.reached}, cleared ${pc(x.cleared, x.reached)}, runs ending here ${pc(x.lost, runs)}, digs used ${(x.used / c).toFixed(1)}, left ${(x.left / c).toFixed(1)}, haul ${(x.haul / c).toFixed(1)}, choices ${pc(x.digs - x.sure, x.digs)}`); });
+		console.log(`  lost to ${JSON.stringify(n.why)}; ${n.blasts} blasts, ${n.on} digs past the target`);
 	}
 }
