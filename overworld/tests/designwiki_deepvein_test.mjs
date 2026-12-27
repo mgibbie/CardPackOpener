@@ -5,12 +5,12 @@ import { gameWiki } from './gamewiki_lib.mjs';
 import * as E from '../../deepvein/js/engine.js';
 
 const ID = 'deepvein', LV = Array.from({ length: E.LEVELS }, (_, i) => String(i + 1));
-const GAME = { levels: LV, charms: Object.keys(E.CHARMS), goods: Object.keys(E.GOODS) };
-const WORDS = [...Object.values(E.CHARMS).map((c) => ['charms', c]), ...Object.values(E.GOODS).map((c) => ['goods', c])];
+const GAME = { layers: E.LAYERS.map((l) => l.id), shapes: Object.keys(E.LAYOUTS), levels: LV, charms: Object.keys(E.CHARMS), goods: Object.keys(E.GOODS) };
+const WORDS = [...E.LAYERS.map((l) => ['layers', l]), ...Object.entries(E.LAYOUTS).map(([id, x]) => ['shapes', { id, name: x.name, text: E.shapeText({ layout: id, flip: false }) }]), ...Object.values(E.CHARMS).map((c) => ['charms', c]), ...Object.values(E.GOODS).map((c) => ['goods', c])];
 
 await gameWiki({
 	id: ID,
-	min: { rules: 11, tiles: Object.keys(E.ORES).length + 2, levels: E.LEVELS, charms: 11, goods: 3 },
+	min: { rules: 13, layers: 4, shapes: 12, tiles: Object.keys(E.ORES).length + 4, levels: E.LEVELS, charms: 11, goods: 3 },
 	more: async ({ page, A, J, M, go }) => {
 		const lost = Object.keys(GAME).flatMap((s) => GAME[s].filter((x) => !M.pages[s].includes(x)).map((x) => s + '/' + x)), extra = Object.keys(GAME).flatMap((s) => M.pages[s].filter((x) => !GAME[s].includes(x)).map((x) => s + '/' + x));
 		A(!lost.length && !extra.length, 'everything in the game is in the wiki, and nothing else', J([lost, extra]));
@@ -20,6 +20,12 @@ await gameWiki({
 		const m = await page.evaluate(async () => { const w = await import('/designwiki/games/deepvein.js'); return { none: await w.undrawn(), ex: w.examples(), wall: w.exampleWall }; });
 		A(!m.none.length, 'each has a picture of its own', J(m.none));
 		A(m.wall.length === E.TILES && [...m.wall].every((c) => c === '*' || c === '.' || c in E.ORES), 'the wall drawn is a wall of the game', m.wall);
+		// a wall on the wiki shows what the game shows: the single number, the pillars, the hard rock
+		const drew = {};
+		for (const l of E.LAYERS) { await go(`#/${ID}/layers/${l.id}`); drew[l.n] = await page.evaluate(() => { const a = document.querySelector('.gw-page-art') || document.querySelector('.gw-page'), n = (s) => a.querySelectorAll(s).length; return [n('.n-gas') + n('.n-ore'), n('.n-sum'), n('.is-pillar'), n('.is-hard')]; }); }
+		A(drew[1][0] && !drew[1][1] && !drew[1][2] && drew[2][1] && drew[2][2] >= 7 && !drew[2][3] && drew[3][3] >= 4 && !drew[3][1] && !drew[4][2] && !drew[4][3] && drew[4][0], 'each layer is drawn with its own rule', J(drew));
+		const digs = []; for (const l of LV) { await go(`#/${ID}/levels/${l}`); digs.push(await page.evaluate(() => document.querySelector('.gw-page').textContent)); }
+		A(digs.every((t, i) => t.includes(`From each of ${E.DIGS[i]} digs`) && t.includes(E.fmt(E.TARGETS[i]))), 'each level has its own digs and target');
 		// a charm's example: the same digs with it and without, played by the game's own rules
 		const same = m.ex.filter((e) => !(e.with.gained > e.without.gained) && !(e.with.pay > e.without.pay) && !(e.lamps[1] > e.lamps[0]));
 		A(m.ex.length >= 8 && !same.length, `each charm’s example shows it doing something (${m.ex.length})`, J(same));

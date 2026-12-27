@@ -1,165 +1,177 @@
-// deepvein_engine_test.mjs — Deepvein's rules (deepvein/js/engine.js; owner, 2026-12-09: a single-player digging run).
-// A wall is the same for the same seed; an open tile's two numbers count the gas and the ore still hidden beside it;
-// ore scores Chips x a Mult that climbs with ore dug in a row; gas puts out a lamp; dynamite, every charm and every
-// shop good do what their text says; a run replays from its seed and actions; a view tells nothing of a covered tile.
-// Pure: node only.   node overworld/tests/deepvein_engine_test.mjs
+// deepvein_engine_test.mjs — Deepvein's newest rules (deepvein/js/rules3.js, Plans/DEEPVEIN_PLAN.md stage 2), through the
+// engine every page uses. The walls and their twelve shapes; pillars, hard rock and the single number; digging on past the
+// target, the haul and going up; how a level and a run end; the charms and the shop; replays and kept runs; and that a
+// view tells nothing a player should not know. The first rules: deepvein_rules1_test.mjs.
+//   node overworld/tests/deepvein_engine_test.mjs
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath, pathToFileURL } from 'url';
+import { fileURLToPath } from 'url';
+import * as E from '../../deepvein/js/engine.js';
+import { runAt } from './deepvein_lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../');
-const E = await import(pathToFileURL(path.join(ROOT, 'deepvein/js/engine.js')).href);
-const { STUCK, stuckSave } = await import('./deepvein_lib.mjs');
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 500) : '')); } };
-const J = JSON.stringify;
-const isOre = (c) => 'csgm'.includes(c);
+const J = JSON.stringify, isOre = (c) => 'csgm'.includes(c), LV = [1, 2, 3, 4, 5, 6, 7, 8];
 const cov = (S, f) => [...S.wall].map((c, i) => (S.open[i] === '0' && f(c, i) ? i : -1)).filter((i) => i >= 0);
-const ores = (S) => cov(S, isOre), gases = (S) => cov(S, (c) => c === '*'), rocks = (S) => cov(S, (c) => c === '.');
-// a rock tile whose opening opens nothing else (it has gas or ore beside it)
+const ores = (S) => cov(S, (c, i) => isOre(c) && S.hard[i] === '0'), gases = (S) => cov(S, (c, i) => c === '*' && S.hard[i] === '0'), rocks = (S) => cov(S, (c, i) => c === '.' && S.hard[i] === '0');
 const lone = (S) => rocks(S).find((i) => { const c = E.clues(S.wall, S.open, i); return c.gas + c.ore > 0; });
+const dig = (S, at) => E.act(S, { t: 'dig', at }), up = (S) => E.act(S, { t: 'up' });
+/** A run set down on a wall of one's own: rows of '.', '*', 'csgm', '#', all closed but for the way in. */
+function on(rows, o = {}) {
+	const S = E.create('own-wall'), wall = rows.join('');
+	Object.assign(S, { level: 1, wall, hard: '0'.repeat(63), open: [...wall].map((c) => (c === '#' ? '1' : '0')).join(''), lit: '0'.repeat(63), digs: 20, dynamite: 2 }, o);
+	return S;
+}
+const at = (x, y) => y * 9 + x;
+const PLAIN = ['.........', '.*......c', '..cs..*..', '*..g.c...', '...*.m.s.', '.c...*..c', '*..s...*.'];
 
-// ---------- the wall ----------
+// ---------- the walls ----------
 {
 	const w = E.makeWall('wall-1', 1);
-	A(w.length === E.TILES && E.TILES === 63 && w === E.makeWall('wall-1', 1) && w !== E.makeWall('wall-1', 2) && w !== E.makeWall('wall-2', 1), 'a wall is 9 x 7 tiles, the same for the same seed and level');
-	let ok = true;
-	for (let lv = 1; lv <= 8; lv++) for (let g = 0; g < 20; g++) {
-		const x = E.makeWall('w' + g, lv), gas = [...x].filter((c) => c === '*').length, ore = [...x].filter(isOre).length;
-		if (gas !== E.gasCount(lv) || ore !== 14 || x[E.ENTRANCE] !== '.' || E.NEAR[E.ENTRANCE].some((j) => x[j] !== '.')) ok = false;
+	A(w.wall.length === 63 && J(w) === J(E.makeWall('wall-1', 1)) && w.wall !== E.makeWall('wall-1', 2).wall && w.wall !== E.makeWall('wall-2', 1).wall, 'a wall is 9 x 7 tiles, the same for the same seed and level');
+	const seen = {}, bad = [];
+	for (const lv of LV) for (let g = 0; g < 60; g++) {
+		const m = E.makeWall('w' + g, lv), map = E.shapeMap(m), n = (f) => [...m.wall].filter(f).length;
+		seen[m.layout + (m.flip ? '<' : '>')] = 1;
+		if (E.LAYOUTS[m.layout].layer !== E.layerOf(lv) || n((c) => c === '*') !== E.gasCount(lv) || [...m.wall].filter(isOre).sort().join('') !== [...E.oreMix(lv)].sort().join('')
+			|| [...map].some((c, i) => (c === '#') !== (m.wall[i] === '#') || (c === 'h') !== (m.hard[i] === '1')) || [E.ENTRANCE, ...E.NEAR[E.ENTRANCE]].some((i) => m.wall[i] !== '.' || m.hard[i] !== '0')) bad.push([lv, g]);
 	}
-	A(ok && E.gasCount(8) > E.gasCount(1), 'every level hides 14 ore and more gas the deeper it is; nothing is hidden at the entrance or beside it');
-	const worth = (lv) => [...E.makeWall('w', lv)].filter(isOre).reduce((n, c) => n + E.ORES[c].chips, 0);
-	A(worth(8) > worth(4) && worth(4) > worth(1) && !E.makeWall('w', 1).includes('m') && E.makeWall('w', 8).includes('m'), 'the ore is richer the deeper you go (Gems only far down)');
-	A(E.NEAR[0].length === 3 && E.NEAR[4].length === 5 && E.NEAR[31].length === 8 && E.NEAR[62].length === 3, 'a tile touches up to 8 others');
+	A(!bad.length, 'every wall is of its layer, holds what its level says, and has nothing at the way in or beside it', bad);
+	A(Object.keys(E.LAYOUTS).length === 12 && Object.keys(seen).length === 24, 'all 12 shapes come up, both ways round', Object.keys(seen).length);
+	A([1, 2, 3, 4].every((l) => Object.values(E.LAYOUTS).filter((x) => x.layer === l).length === 3) && E.LAYERS.map((l) => l.n).join() === '1,2,3,4' && LV.map(E.layerOf).join() === '1,1,2,2,3,3,4,4', 'four layers of two levels, 3 shapes each');
+	const lost = Object.keys(E.LAYOUTS).filter((k) => { const n = (c) => E.LAYOUTS[k].map.join('').split(c).length - 1, num = (E.LAYOUTS[k].text.match(/^\d+/) || [])[0]; return num && +num !== n('#') + n('h'); });
+	A(!lost.length && E.shapeText({ layout: 'stairs', flip: false }) === '7 pillars step down to the right' && E.shapeText({ layout: 'stairs', flip: true }) === '7 pillars step down to the left', 'a shape says how many pillars or hard tiles it has, and which way it goes', lost);
+	// ore is 3 times as likely where the shape says so
+	let inn = 0, out = 0; for (let g = 0; g < 1500; g++) { const m = E.makeWall('r' + g, 1); if (m.layout !== 'richfloor') continue; [...m.wall].forEach((c, i) => { if (isOre(c)) i >= 45 ? inn++ : out++; }); }
+	const per = (inn / 18) / (out / 39);
+	A(per > 2 && per < 3.2, 'Rich Floor: a tile in the bottom two rows has far more ore than one above', per);
+	const worth = (lv) => [...E.oreMix(lv)].reduce((n, c) => n + E.ORES[c].chips, 0);
+	A(LV.every((l) => l === 1 || worth(l) > worth(l - 1)) && E.TARGETS.every((t, i, a) => !i || t > a[i - 1]) && E.TARGETS.length === 8 && E.DIGS.length === 8, 'the ore is richer and the target higher on every level');
+	A([...Array(40)].every((_, g) => LV.every((l) => { const S = runAt(E, 'open' + g, l); return S.level === l && S.score === 0 && S.digs === E.DIGS[l - 1]; })), 'every level can be reached and cleared by one who knows where the ore is');
 }
 // ---------- a level ----------
 {
 	const S = E.create('engine-1');
-	A(S.level === 1 && S.phase === 'play' && S.digs === E.DIGS && S.lamps === E.LAMPS && S.dynamite === 1 && S.open[E.ENTRANCE] === '1' && E.NEAR[E.ENTRANCE].every((j) => S.open[j] === '1') && E.create('bad seed!') === null, 'a new run: level 1, 16 digs, 3 lamps, 1 dynamite, the entrance and the tiles beside it open');
-	const v0 = E.view(S);
-	A(v0.cells.every((c, i) => (S.open[i] === '1') === !!c) && !J(v0).includes(S.wall) && v0.seed === undefined && v0.rs === undefined && !J(v0).includes(S.seed) && v0.oresLeft === 14 && v0.gasLeft === 8, 'the view: a covered tile tells nothing; not the wall, not the seed (only how many ore and gas are still hidden)');
-	const open = v0.cells.map((c, i) => (c ? i : -1)).filter((i) => i >= 0);
-	A(open.every((i) => { const c = v0.cells[i]; return c.gas === E.NEAR[i].filter((j) => S.wall[j] === '*').length && c.ore === E.NEAR[i].filter((j) => isOre(S.wall[j])).length; }), "an open tile's numbers: the gas and the ore hidden in the tiles touching it");
-	A(!E.act(S, { t: 'dig', at: E.ENTRANCE }).ok && !E.act(S, { t: 'dig', at: 63 }).ok && !E.act(S, { t: 'dig', at: 1.5 }).ok && !E.act(S, { t: 'next' }).ok && !E.act(S, { t: 'buy', i: 0 }).ok && S.acts === E.create('engine-1').acts, 'no digging an open tile or off the wall; no shopping during a level');
-	// ore in a row
+	A(S.rev === 3 && S.level === 1 && S.phase === 'play' && S.digs === E.DIGS[0] && S.lamps === E.LAMPS && S.dynamite === 1 && !S.reached && [E.ENTRANCE, ...E.NEAR[E.ENTRANCE]].every((j) => S.open[j] === '1') && E.create('bad seed!') === null, 'a new run: level 1, 3 lamps, 1 dynamite, the way in open');
+	const v = E.view(S);
+	A(v.cells.every((c, i) => (S.open[i] === '1') === !!c) && !J(v).includes(S.wall) && v.seed === undefined && v.rs === undefined && v.wall === undefined && v.lit === undefined && !J(v).includes(S.seed), 'the view: a covered tile tells nothing; not the wall, not the seed');
+	A(v.cells.every((c, i) => !c || (c.gas === E.NEAR[i].filter((j) => S.wall[j] === '*').length && c.ore === E.NEAR[i].filter((j) => isOre(S.wall[j])).length)), 'Topsoil: an open tile shows the gas and the ore beside it');
+	A(v.layer === 1 && v.layout === S.layout && v.pay === null && v.haul === 0 && v.reached === false && [...v.hard].every((c) => c === '.'), 'it says the layer and the shape, and that the target is not reached');
 	const [o1, o2, o3] = ores(S);
-	const r1 = E.act(S, { t: 'dig', at: o1 });
-	A(r1.ok && r1.gained === E.ORES[S.wall[o1]].chips && S.last.mult === 1 && S.streak === 1 && S.digs === E.DIGS - 1 && S.open[o1] === '1', 'ore: its Chips x 1 for the first');
-	const near = E.NEAR[o1].find((j) => S.open[j] === '1' && j !== o1);
-	A(near == null || E.view(S).cells[near].ore === E.NEAR[near].filter((j) => isOre(S.wall[j]) && S.open[j] === '0').length, 'the numbers count down: a dug ore is no longer counted by the tiles beside it');
-	E.act(S, { t: 'dig', at: o2 }); const r3 = E.act(S, { t: 'dig', at: o3 });
-	A(S.last.mult === 3 && r3.gained === E.ORES[S.wall[o3]].chips * 3 && S.streak === 3 && E.view(S).mult === 4, 'the third ore in a row scores x3; the next would score x4');
-	// (three ores in a row can clear level 1: the next checks are on a run of their own)
-	const S2 = E.create('engine-1'); E.act(S2, { t: 'dig', at: o1 });
-	const e = lone(S2);
-	const r4 = E.act(S2, { t: 'dig', at: e });
-	A(r4.ok && r4.gained === 0 && S2.streak === 0 && J(r4.opened) === J([e]) && E.view(S2).mult === 1, 'an empty dig scores nothing and starts the count again');
-	// gas
-	const g = gases(S2)[0], lamps = S2.lamps;
-	const r5 = E.act(S2, { t: 'dig', at: g });
-	A(r5.ok && r5.hit && S2.lamps === lamps - 1 && S2.open[g] === '1' && E.view(S2).cells[g].k === '*' && S2.last.hit, 'gas: a lamp goes out, and the tile is shown for what it was');
-	// a pocket
-	const P = E.create('engine-pocket');
-	const z = rocks(P).find((i) => { const c = E.clues(P.wall, P.open, i); return c.gas + c.ore === 0; });
-	if (z != null) { const r = E.act(P, { t: 'dig', at: z }); A(r.opened.length > 1 && r.opened.every((i) => P.wall[i] === '.') && P.digs === E.DIGS - 1, 'a tile with nothing beside it opens the whole pocket around it, for 1 dig', r.opened.length); }
-	else A(true, '(no pocket on this wall)');
+	A(dig(S, o1).gained === E.ORES[S.wall[o1]].chips && dig(S, o2).ok && dig(S, o3).gained === 3 * E.ORES[S.wall[o3]].chips && S.streak === 3 && S.digs === E.DIGS[0] - 3, 'ore in a row: x1, x2, x3');
+	dig(S, lone(S)); A(S.streak === 0, 'an empty dig ends the row');
+	A(!dig(S, E.ENTRANCE).ok && !dig(S, 63).ok && !dig(S, 1.5).ok && !E.act(S, { t: 'next' }).ok && !E.act(S, { t: 'dance' }).ok, 'what cannot be done is refused');
 }
-// ---------- dynamite ----------
+// ---------- digging on ----------
 {
-	const S = E.create('engine-blast');
-	const at = (() => { for (let i = 0; i < E.TILES; i++) { const zone = [i, ...E.NEAR[i]].filter((j) => S.open[j] === '0'); if (zone.some((j) => S.wall[j] === '*') && zone.some((j) => isOre(S.wall[j]))) return i; } })();
-	const zone = [at, ...E.NEAR[at]], want = zone.filter((j) => S.open[j] === '0' && isOre(S.wall[j])).reduce((n, j) => n + E.ORES[S.wall[j]].chips, 0), lamps = S.lamps, digs = S.digs;
-	const r = E.act(S, { t: 'blast', at });
-	A(r.ok && zone.every((j) => S.open[j] === '1') && r.gained === want && S.lamps === lamps && S.digs === digs && S.dynamite === 0 && S.streak === 0, 'dynamite opens a tile and all those touching it: the gas there costs no lamp, the ore is collected at x1, no dig is spent', [r.gained, want]);
-	A(!E.act(S, { t: 'blast', at: 40 }).ok, 'no dynamite, no blast');
-	S.dynamite = 1;
-	A(!E.act(S, { t: 'blast', at }).ok && S.dynamite === 1, 'a blast where everything is already open is refused (the dynamite is kept)');
-}
-// ---------- charms ----------
-{
-	const mk = (charms) => { const S = E.create('engine-charm'); S.charms = charms; return S; };
-	const base = (() => { const S = mk([]); const o = ores(S); return { c: o.find((i) => S.wall[i] === 'c'), s: o.find((i) => S.wall[i] === 's'), list: o }; })();
-	const dig = (S, at) => E.act(S, { t: 'dig', at }).gained;
-	A(dig(mk(['geologist']), base.c) === 35 && dig(mk(['copper']), base.c) === 40 && dig(mk(['copper', 'geologist']), base.c) === 55 && dig(mk(['copper']), base.s) === 40, 'Geologist: +15 Chips an ore; Copper Top: copper is worth 40');
-	A(dig(mk(['lucky']), base.c) === 60, 'Lucky Strike: the first ore of a level x3');
-	{ const S = mk(['prospector']); dig(S, base.list[0]); dig(S, base.list[1]); A(S.last.mult === 3 && E.view(S).mult === 5, 'Prospector: every ore in a row raises Mult by 2'); }
-	{ const S = mk(['steady']); dig(S, base.list[0]); E.act(S, { t: 'dig', at: lone(S) }); A(S.streak === 1, 'Steady Hands: an empty dig keeps the count'); E.act(S, { t: 'dig', at: gases(S)[0] }); A(S.streak === 0, '(gas still breaks it)'); }
-	{ const S = mk(['canary']); const g = gases(S); E.act(S, { t: 'dig', at: g[0] }); A(S.lamps === 3 && S.last.saved, 'Canary: the first gas of a level costs no lamp'); E.act(S, { t: 'dig', at: g[1] }); A(S.lamps === 2, '(the second does)'); }
-	{ const S = mk(['lastdig']); S.digs = 1; A(dig(S, base.c) === 60, 'Last Light: the last dig of a level x3'); }
-	{ const S = E.create('engine-cutter'); S.level = 8; S.charms = ['cutter']; S.wall = E.makeWall(S.seed, 8); S.open = '0'.repeat(63); const m = ores(S).find((i) => S.wall[i] === 'm'), g = ores(S).find((i) => S.wall[i] === 'g'); A(dig(S, g) === 160 && E.act(S, { t: 'dig', at: m }).gained === 320 * 2, 'Gem Cutter: Gold and Gems are worth double (the second in a row x2)'); }
-	A(Object.values(E.CHARMS).every((c) => c.text && c.price >= 5) && Object.values(E.GOODS).every((g) => g.text && g.price >= 3), 'every charm and good says what it does');
-}
-// ---------- clearing, the shop, losing ----------
-const clear = (S) => { while (S.phase === 'play') E.act(S, { t: 'dig', at: ores(S)[0] }); };
-{
-	const S = E.create('engine-shop'); clear(S);
-	A(S.phase === 'shop' && S.score >= E.TARGETS[0] && S.offers.length === E.OFFERS && S.last.pay === 4 + Math.floor(S.digs / 2), 'reaching the target opens the shop and pays 4 coins + 1 for every 2 digs not used', [S.phase, S.score, S.digs]);
-	A(!E.act(S, { t: 'dig', at: 40 }).ok && !E.act(S, { t: 'blast', at: 40 }).ok, 'no digging in the shop');
-	S.coins = 40; S.lamps = 2; S.offers = [{ t: 'charm', id: 'pack', price: 6 }, { t: 'good', id: 'dynamite', price: 4 }, { t: 'good', id: 'oil', price: 3 }];
-	A(E.act(S, { t: 'buy', i: 0 }).ok && S.charms.join() === 'pack' && E.act(S, { t: 'buy', i: 1 }).ok && S.dynamite === 2 && E.act(S, { t: 'buy', i: 2 }).ok && S.lamps === 3 && S.coins === 27, 'a charm, a dynamite and lamp oil are bought');
-	S.lamps = E.MAX_LAMPS; S.offers = [{ t: 'good', id: 'oil', price: 3 }, { t: 'good', id: 'bigpack', price: 5 }, null];
-	A(!E.act(S, { t: 'buy', i: 0 }).ok && S.coins === 27 && E.act(S, { t: 'buy', i: 1 }).ok && S.pack === 1, 'no oil when every lamp is lit; a Bigger Pack is kept for the run');
-	S.coins = 1; S.offers = [{ t: 'good', id: 'dynamite', price: 4 }, null, null];
-	A(!E.act(S, { t: 'buy', i: 0 }).ok && !E.act(S, { t: 'reroll' }).ok, 'no buying or rerolling without the coins');
-	S.coins = 10;
-	A(E.act(S, { t: 'reroll' }).ok && S.coins === 8 && E.rerollCost(S) === 3 && S.offers.every((o) => o && !(o.t === 'charm' && o.id === 'pack')), 'a reroll costs 2, then 1 more each time, and never offers a charm you hold');
-	S.charms = ['pack', 'blaster']; const d0 = S.dynamite;
-	A(E.act(S, { t: 'next' }).ok && S.level === 2 && S.score === 0 && S.digs === E.DIGS + 3 + 1 && S.dynamite === d0 + 1 && S.lamps === E.MAX_LAMPS && S.wall === E.makeWall(S.seed, 2) && S.streak === 0, 'the next level: a new wall, the lamps as they were (Mule +3 digs, Bigger Pack +1, Blaster +1 dynamite)');
-	const c0 = S.coins; S.phase = 'shop';
-	A(E.act(S, { t: 'sell', i: 0 }).ok && S.coins === c0 + 3 && S.charms.join() === 'blaster', 'selling a charm pays half its price');
+	const S = on(PLAIN, { score: E.TARGETS[0] - 1, lamps: 3 });
+	const before = J(S);
+	A(!up(S).ok && J(S) === before, 'under the target there is no going up');
+	dig(S, at(2, 2));
+	A(S.reached && S.phase === 'play' && S.haul === 0 && S.last.haul === 0 && E.view(S).reached, 'the target reached: the level goes on, and that ore is not in the haul');
+	dig(S, at(3, 2)); A(S.haul === 1 && S.last.haul === 1, 'digging on: silver, 1 coin to the haul');
+	dig(S, at(3, 3)); A(S.haul === 3, 'gold: 2');
+	dig(S, at(5, 4)); A(S.haul === 7, 'a Gem: 4');
+	dig(S, at(5, 3)); A(S.haul === 8, 'copper: 1');
+	dig(S, at(4, 2)); A(S.haul === 8 && S.phase === 'play', 'an empty dig leaves the haul');
+	E.act(S, { t: 'blast', at: at(7, 4) }); A(S.haul === 10 && S.last.haul === 2, 'ore blasted out counts too');
+	const p = E.view(S).pay, coins = S.coins, digs = S.digs;
+	A(p.base === E.BASE_PAY && p.digs === Math.floor(digs / 2) && p.haul === 10 && p.piggy === 0 && p.all === p.base + p.digs + p.haul, 'the view says what going up would pay, part by part', p);
+	const G = { ...S, last: { ...S.last }, charms: [] };
+	dig(G, at(6, 2)); A(G.last.hit && G.haul === 0 && G.lamps === 2 && G.reached && E.view(G).pay.haul === 0, 'gas: a lamp goes out and the haul is gone, but the target stays reached');
+	A(up(S).ok && S.phase === 'shop' && S.coins === coins + p.all && S.last.t === 'up' && S.last.pay === p.all && S.offers.length === E.OFFERS, 'going up pays it, and opens the shop');
+	A(!up(S).ok && !dig(S, at(1, 5)).ok, '(once)');
+	E.act(S, { t: 'next' }); A(S.level === 2 && S.haul === 0 && !S.reached && S.score === 0, 'the next level begins with no haul');
 }
 {
-	const L = E.create('engine-digs');
-	while (L.phase === 'play') E.act(L, { t: 'dig', at: lone(L) ?? rocks(L)[0] });
-	A(L.phase === 'lost' && L.last.why === 'digs' && L.digs === 0 && E.starsFor(L) === 0, 'out of digs under the target: the run is lost');
-	const v = E.view(L);
-	A(v.cells.every((c) => c) && v.cells.filter((c) => c.hid).length === [...L.open].filter((c) => c === '0').length && v.cells.filter((c) => c.k === '*').length === 8, 'when a run is over the whole wall is shown');
-	const G = E.create('engine-lamps'); const gs = gases(G);
-	E.act(G, { t: 'dig', at: gs[0] }); E.act(G, { t: 'dig', at: gs[1] }); E.act(G, { t: 'dig', at: gs[2] });
-	A(G.phase === 'lost' && G.last.why === 'lamps' && G.lamps === 0 && G.digs === E.DIGS - 3, 'the third gas puts out the last lamp: the run is lost');
-	const W = E.create('engine-win'); W.level = 8; W.wall = E.makeWall(W.seed, 8); W.open = '0'.repeat(63); W.score = E.TARGETS[7] - 1; E.act(W, { t: 'dig', at: ores(W)[0] });
-	A(W.phase === 'won' && E.starsFor(W) === 8 * E.STARS.PER_LEVEL + E.STARS.WIN && E.label(W) === 'Cleared all 8 levels', 'clearing level 8 wins the run: 5 stars a level and 20 more');
-	A(E.label(E.create('x')) === 'Level 1/8 · 0 / ' + E.TARGETS[0] && E.TARGETS.every((t, i, a) => !i || t > a[i - 1]), 'the label a friend sees; the 8 targets rise');
+	const L = on(PLAIN, { reached: true, score: 999, lamps: 1, haul: 5 });
+	dig(L, at(1, 1)); A(L.phase === 'lost' && L.last.why === 'lamps' && E.starsFor(L) === 0, 'the last lamp lost digging on ends the run, target or not');
+	const D = on(PLAIN, { reached: true, score: 999, digs: 1, coins: 0 });
+	dig(D, at(3, 3)); A(D.phase === 'shop' && D.coins === 4 + 2 && D.last.pay === 6, 'the last dig past the target: up by itself, the haul paid');
+	const N = on(PLAIN, { digs: 1 }); dig(N, at(4, 2)); A(N.phase === 'lost' && N.last.why === 'digs', 'out of digs under the target: lost');
+	const one = ['.........', '.........', '.........', '.........', '.........', '.........', 'c........'];
+	const Q = on(one, { score: 0 }); dig(Q, at(0, 6)); A(Q.phase === 'lost' && Q.last.why === 'wall', 'no ore left under the target: lost, not stuck');
+	const W = on(one, { score: 500 }); dig(W, at(0, 6)); A(W.phase === 'shop', 'no ore left past the target: up');
+	const V = runAt(E, 'engine-win', 9);
+	A(V.phase === 'won' && V.level === 8 && V.last.t === 'dig' && E.starsFor(V) === 60 && E.label(V) === 'Cleared all 8 levels' && E.view(V).cells.every((c) => c), 'level 8 ends at its target: the run is won, 60 stars, the wall shown');
 }
-// ---------- nothing left to dig (2026-12-26: such a run never ended, with a dig left and no tile to use it on) ----------
+// ---------- pillars ----------
 {
-	const S = E.replay(STUCK.seed, STUCK.acts);
-	const moves = (R) => { let n = 0; for (let at = 0; at < E.TILES; at++) for (const t of ['dig', 'blast']) if (E.act(E.replay(R.seed, R.acts), { t, at }).ok) n++; return n; };
-	A(S && S.level === 8 && !S.open.includes('0') && S.score === 1400 && S.score < E.target(S) && S.digs === 1 && S.lamps === 1 && moves(S) === 0, 'a real run with every tile open under the target: no dig and no blast is possible');
-	A(S.phase === 'lost' && S.last.why === 'wall' && E.starsFor(S) === 7 * E.STARS.PER_LEVEL, 'so the run is over: lost, and worth the 7 levels it cleared', [S.phase, S.last.why]);
-	const before = E.replay(STUCK.seed, STUCK.acts.slice(0, -2));
-	A(before.phase === 'play' && moves(before) > 0, '(one dig earlier it was still in play)');
-	const R = E.restore(stuckSave(E));
-	A(R && R.phase === 'lost' && R.last.why === 'wall' && R.score === 1400, 'a run saved while stuck is not thrown away: it is restored, over');
-	A(E.restore({ ...stuckSave(E), score: 9999 }) === null && E.restore({ ...E.serialize(before), phase: 'lost' }) === null, '(a save that says anything else than its recipe is still refused)');
+	const S = on(['.........', '.........', '.........', '#########', '.........', '..*......', '.........'], { level: 3 });
+	const r = dig(S, at(4, 0));
+	A(r.opened.length === 27 && S.open.slice(36) === '0'.repeat(27), 'a free pocket stops at the pillars');
+	A(!dig(S, at(4, 3)).ok && E.view(S).cells[at(4, 3)].k === '#' && S.digs === 19, 'a pillar cannot be dug, and costs nothing to try');
+	const P = on(['.........', '.........', '....#....', '...*c....', '.........', '.........', '.........'], { level: 3 });
+	P.open = [...P.open].map((c, i) => ([at(3, 2), at(2, 2)].includes(i) ? '1' : c)).join('');
+	const v = E.view(P);
+	A(J(v.cells[at(3, 2)]) === J({ k: '.', sum: 2 }) && J(v.cells[at(2, 2)]) === J({ k: '.', gas: 1, ore: 0 }), 'an open tile beside a pillar shows one number, gas and ore together; the next one along shows both', [v.cells[at(3, 2)], v.cells[at(2, 2)]]);
+	const B = on(['.........', '.........', '....#....', '...*c....', '.........', '.........', '.........'], { level: 3 });
+	E.act(B, { t: 'blast', at: at(4, 2) }); A(B.wall[at(4, 2)] === '#' && B.last.gained === 20, 'dynamite leaves a pillar standing');
+}
+// ---------- hard rock ----------
+{
+	const hard = [...Array(63)].map((_, i) => ([at(2, 2), at(1, 1), at(4, 2)].includes(i) ? '1' : '0')).join('');
+	const S = on(PLAIN, { level: 5, hard, streak: 2 });
+	A(E.view(S).hard[at(2, 2)] === 'h' && E.view(S).cells[at(2, 2)] === null, 'hard rock can be seen, not what is in it');
+	const r = dig(S, at(2, 2));
+	A(r.ok && r.opened.length === 0 && r.gained === 0 && S.last.cracked && S.last.found === '' && S.streak === 2 && S.digs === 19 && E.view(S).hard[at(2, 2)] === 'r', 'the first dig cracks it: a dig spent, the row of ore kept, and it is known to be safe (not what it holds)');
+	A(!J(E.view(S)).includes('"found":"c"'), '(the view does not say there is ore)');
+	A(dig(S, at(2, 2)).gained === 20 * 3 && S.open[at(2, 2)] === '1' && E.view(S).hard[at(2, 2)] === '.', 'the second opens it');
+	dig(S, at(1, 1)); A(E.view(S).hard[at(1, 1)] === 'g' && S.lamps === 3 && S.streak === 3, 'gas inside: the crack shows it, and no lamp is lost');
+	dig(S, at(1, 1)); A(S.lamps === 2, '(dug all the same, it goes off)');
+	E.act(S, { t: 'blast', at: at(4, 2) }); A(S.open[at(4, 2)] === '1', 'dynamite opens hard rock at once');
+}
+// ---------- the dark ----------
+{
+	const S = on(PLAIN, { level: 7 });
+	dig(S, at(4, 0));
+	const v = E.view(S), a = v.cells[at(4, 0)], b = v.cells[at(2, 1)];
+	A(a.gas === 0 && a.sum === undefined && b.gas === 1 && b.ore === 2, 'a free pocket is lit, and so are the tiles beside it: both numbers', [a, b]);
+	dig(S, at(7, 5)); const d = E.view(S).cells[at(7, 5)];
+	A(d.sum === 3 && d.gas === undefined && d.ore === undefined, 'elsewhere an open tile shows one number', d);
+	const T = runAt(E, 'dark', 7), w = E.view(T);
+	A([E.ENTRANCE, ...E.NEAR[E.ENTRANCE]].every((i) => w.cells[i].sum === undefined), 'the tiles by the way in are always lit');
+}
+// ---------- dynamite, the charms, the shop ----------
+{
+	const S = on(PLAIN, { streak: 2 }), r = E.act(S, { t: 'blast', at: at(2, 2) });
+	A(r.gained === 20 + 40 + 80 && S.lamps === 3 && S.digs === 20 && S.dynamite === 1 && S.streak === 2, 'dynamite: the ore at x1, no lamp, no dig, the row of ore left as it is', r.gained);
+	const g = (charms, x, y, o = {}) => dig(on(PLAIN, { charms, ...o }), at(x, y)).gained;
+	A(g(['geologist'], 2, 2) === 35 && g(['copper'], 2, 2) === 40 && g(['lucky'], 2, 2) === 60 && g(['cutter'], 5, 4) === 320 && g(['lastdig'], 2, 2, { digs: 1 }) === 60 && g(['prospector'], 2, 2, { streak: 1 }) === 60 && g([], 2, 2, { streak: 1 }) === 40, 'Geologist, Copper Top, Lucky Strike, Gem Cutter, Last Light, Prospector: as before');
+	const C = on(PLAIN, { charms: ['canary', 'steady'], streak: 2 }); dig(C, at(4, 2)); const kept = C.streak; dig(C, at(1, 1));
+	A(kept === 2 && C.lamps === 3 && C.last.saved && C.streak === 0, 'Steady Hands and Canary: as before');
+	C.reached = true; C.haul = 4; C.gasHits = 0; dig(C, at(6, 2)); A(C.lamps === 3 && C.haul === 0, 'the canary saves the lamp, not the haul');
+	const P = on(PLAIN, { charms: ['piggy', 'pack', 'blaster'], reached: true, score: 999, coins: 23, pack: 1 });
+	A(E.payFor(P).piggy === 4 && E.payFor(P).all === 4 + 10 + 4 && up(P).ok && P.coins === 41, 'Piggy Bank pays when you go up');
+	const dy = P.dynamite; E.act(P, { t: 'next' }); A(P.digs === E.DIGS[1] + 3 + 1 && P.dynamite === dy + 1, 'Mule +3 digs, Bigger Pack +1, Blaster +1 dynamite');
+	const B = runAt(E, 'engine-shop', 1); while (B.phase === 'play') B.reached ? up(B) : dig(B, ores(B)[0]);
+	B.coins = 40; B.lamps = 2; B.offers = [{ t: 'charm', id: 'pack', price: 6 }, { t: 'good', id: 'dynamite', price: 4 }, { t: 'good', id: 'oil', price: 3 }];
+	A([0, 1, 2].every((i) => E.act(B, { t: 'buy', i }).ok) && B.charms.join() === 'pack' && B.dynamite === 2 && B.lamps === 3 && B.coins === 27, 'the shop sells what it shows');
+	A(E.act(B, { t: 'reroll' }).ok && B.coins === 25 && E.act(B, { t: 'sell', i: 0 }).ok && B.coins === 28 && !B.charms.length && !up(B).ok, 'a reroll costs 2; a charm sells for half');
 }
 // ---------- replays ----------
 {
 	let rnd = 11; const r = () => { rnd = (Math.imul(rnd, 1103515245) + 12345) >>> 0; return rnd / 4294967296; };
-	let checked = 0, shops = 0, blasts = 0;
-	for (let g = 0; g < 30; g++) {
-		const S = E.create('rp' + g);
-		while (S.phase === 'play' || S.phase === 'shop') {
-			if (S.phase === 'play') {
-				const c = cov(S, () => true);
-				if (S.dynamite && r() < 0.15) { if (E.act(S, { t: 'blast', at: c[Math.floor(r() * c.length)] }).ok) blasts++; }
-				else if (g % 2 && r() < 0.75 && ores(S).length) E.act(S, { t: 'dig', at: ores(S)[0] });
-				else E.act(S, { t: 'dig', at: c[Math.floor(r() * c.length)] });
-			} else { shops++; S.offers.forEach((o, i) => { if (o && S.coins >= o.price) E.act(S, { t: 'buy', i }); }); if (r() < 0.4) E.act(S, { t: 'reroll' }); if (S.charms.length && r() < 0.2) E.act(S, { t: 'sell', i: 0 }); E.act(S, { t: 'next' }); }
+	let checked = 0; const did = { up: 0, cracked: 0, haul: 0, lost: 0, blast: 0, shop: 0 }, deep = new Set();
+	for (let g = 0; g < 60; g++) {
+		// (it peeks, so that it gets down to every layer, but not always)
+		const S = runAt(E, 'rp' + g, 1 + (g % 8));
+		for (let k = 0; k < 400 && (S.phase === 'play' || S.phase === 'shop'); k++) {
+			deep.add(S.level);
+			if (S.phase === 'shop') { did.shop++; S.offers.forEach((o, i) => { if (o && S.coins >= o.price) E.act(S, { t: 'buy', i }); }); if (r() < 0.4) E.act(S, { t: 'reroll' }); if (S.charms.length && r() < 0.2) E.act(S, { t: 'sell', i: 0 }); E.act(S, { t: 'next' }); continue; }
+			const c = cov(S, () => true), o = cov(S, isOre), any = c[Math.floor(r() * c.length)];
+			if (S.reached && r() < 0.4) { up(S); did.up++; } else if (S.dynamite && r() < 0.1) { if (E.act(S, { t: 'blast', at: any }).ok) did.blast++; } else dig(S, r() < 0.8 && o.length ? o[0] : any);
+			if (S.last.cracked) did.cracked++; if (S.last.haul) did.haul++;
 		}
-		const R = E.replay(S.seed, S.acts);
-		if (R && J(E.view(R)) === J(E.view(S)) && /^[A-Za-z0-9_-]+$/.test(S.acts) && S.acts.length < 6000) checked++;
-		if (g === 1) {
-			const n = E.countActions(S.seed, S.acts), half = E.replay(S.seed, S.acts, n >> 1);
-			A(n > 4 && half.steps === n >> 1 && S.acts.startsWith(half.acts), 'a replay can stop at any action');
-			const o = E.serialize(E.replay(S.seed, S.acts, 3));
-			A(J(E.view(E.restore(JSON.parse(J(o))))) === J(E.view(E.replay(S.seed, S.acts, 3))), 'a saved run is restored as it was');
-			A(E.restore({ ...o, score: o.score + 5000 }) === null && E.restore({ ...o, acts: o.acts + 'zz' }) === null && E.restore(null) === null, 'a save that does not replay to what it claims is not restored');
-		}
+		if (S.phase === 'lost') did.lost++;
+		const R = E.replay(S.seed, S.acts), K = E.restore(JSON.parse(J(E.serialize(S))));
+		if (R && J(E.view(R)) === J(E.view(S)) && K && J(E.view(K)) === J(E.view(S)) && /^vD[A-Za-z0-9_-]+$/.test(S.acts) && S.acts.length < 6000 && (S.phase === 'won' || S.phase === 'lost')) checked++;
 	}
-	A(checked === 30 && shops > 8 && blasts > 5, '30 runs, dug and blasted and bought through, replay to the same wall from seed + actions', [checked, shops, blasts]);
-	A(E.replay('rp1', 'q') === null && E.replay('rp1', 'n') === null && E.replay('rp1', 'dE') === null && E.replay('bad seed', '') === null, 'a recipe that breaks a rule does not replay');
+	A(checked === 60 && deep.size === 8 && Object.values(did).every((n) => n > 5), '60 runs through every layer all end, and replay and are restored to the same end from seed + actions', [checked, deep.size, did]);
+	const S = runAt(E, 'half', 4), n = E.countActions(S.seed, S.acts), H = E.replay(S.seed, S.acts, n >> 1), o = E.serialize(H);
+	A(H.steps === n >> 1 && S.acts.startsWith(H.acts) && J(E.view(E.restore(o))) === J(E.view(H)), 'a replay can stop at any action, and a run kept there is restored');
+	A(E.restore({ ...o, score: o.score + 5000 }) === null && E.restore({ ...o, acts: o.acts + 'zz' }) === null && E.replay('rp1', 'vDu') === null && E.replay('rp1', 'vDdE') === null && E.replay('rp1', 'u') === null, 'a record that breaks a rule does not replay (going up too soon; going up under rules 1)');
 }
 {
 	const dir = path.join(ROOT, 'deepvein/js'), src = fs.readdirSync(dir).filter((f) => f === 'engine.js' || /^rules/.test(f)).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join(' ;\n').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');

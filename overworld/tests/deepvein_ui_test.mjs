@@ -5,7 +5,7 @@
 //   node overworld/tests/deepvein_ui_test.mjs
 import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT, LANDSCAPE } from './solo_game_lib.mjs';
 import * as E from '../../deepvein/js/engine.js';
-import { step, stuckSave } from './deepvein_lib.mjs';
+import { step, stuckSave, runAt } from './deepvein_lib.mjs';
 
 const PORT = 9891;
 const T = counter(), A = T.A;
@@ -15,6 +15,10 @@ const G = (t, fn, ...args) => t.ev(new Function('args', 'return (' + fn.toString
 const view = (t) => G(t, (g) => { const v = g.view(); return v && { level: v.level, phase: v.phase, score: v.score, digs: v.digs, lamps: v.lamps, dynamite: v.dynamite, coins: v.coins, streak: v.streak, charms: v.charms, pack: v.pack, n: v.n, open: v.cells.map((c) => (c ? c.k : '#')).join('') }; });
 const openOf = (S) => E.view(S).cells.map((c) => (c ? c.k : '#')).join('');
 const toShop = async (t) => { for (let i = 0; i < 30; i++) if ((await G(t, step, 'best')) !== 'play') break; return G(t, (g) => g.S.phase); };
+/** Dig ore until the target is reached (the level goes on: going up is a choice). */
+const reach = async (t) => { for (let i = 0; i < 30 && !(await G(t, (g) => g.S.reached)); i++) await G(t, step, 'best'); return G(t, (g) => g.S.reached && g.S.phase); };
+const ups = (t) => t.ev(() => { const b = document.querySelector('.b-up'); return b && !b.disabled ? b.textContent.trim() : null; });
+const paying = (t) => G(t, (g) => { const p = g.view().pay; return p && p.all; });
 const SHOP = (g) => { g.S.coins = 40; g.S.offers = [{ t: 'charm', id: 'geologist', price: 5 }, { t: 'good', id: 'dynamite', price: 4 }, { t: 'good', id: 'bigpack', price: 5 }]; g.refresh(); };
 const isOre = (c) => 'csgm'.includes(c);
 const cov = (S, f) => [...S.wall].map((c, i) => (S.open[i] === '0' && f(c, i) ? i : -1)).filter((i) => i >= 0);
@@ -35,6 +39,7 @@ try {
 		await t.click('.b-new');
 		A(await waitFor(() => t.has('.dv-wall'), 3000) && await t.ev(() => document.querySelectorAll('.b-cell').length) === 63 && (await view(t)).open === openOf(S), 'New Run shows the wall the engine makes for that seed: 63 tiles, the entrance open');
 		A(await t.ev(() => { const w = document.querySelector('.dv-wall').getBoundingClientRect(); return w.bottom <= innerHeight && w.right <= innerWidth && w.width > 400; }), 'the whole wall fits the window');
+		A((await ups(t)) === null, 'under the target there is no Go up');
 		// the numbers
 		const numbered = E.view(S).cells.map((c, i) => (c && (c.gas || c.ore) ? i : -1)).find((i) => i >= 0);
 		const want = E.view(S).cells[numbered];
@@ -75,7 +80,15 @@ try {
 			A(v2.open === openOf(S) && v2.dynamite === 0 && v2.lamps === 2 && v2.score === S.score && (S.phase !== 'play' || (await G(t, (g) => g.table.mode)) === 'dig'), 'a click blasts: the tiles are open, no lamp lost, the dynamite is spent, and clicks dig again', [v2.open === openOf(S), v2.score, S.score]);
 			if (S.phase === 'play') A(await t.ev(() => document.querySelector('.b-mode-blast').disabled), 'with no dynamite left, Blast waits');
 		}
-		A((await toShop(t)) === 'shop' && await t.has('.dv-shop') && (await t.ev(() => document.querySelectorAll('.b-offer').length)) === 3 && await t.has('.b-reroll') && await t.has('.b-next'), 'reaching the target opens the shop: 3 offers, Reroll, Next level');
+		// digging on, and going up
+		A((await reach(t)) === 'play' && /^Go up \+\d+$/.test(await ups(t)) && (await ups(t)) === 'Go up +' + await paying(t), 'reaching the target does not end the level: Go up appears, with the coins it would pay', await ups(t));
+		const more = await G(t, (g) => [...g.S.wall].findIndex((c, i) => g.S.open[i] === '0' && 'csgm'.includes(c)));
+		await t.click(cell(more));
+		const h1 = await G(t, (g) => g.S.haul);
+		A(h1 >= 1 && await t.ev((n) => document.getElementById('dv-haul').textContent.includes(String(n)), h1) && (await ups(t)) === 'Go up +' + await paying(t), 'ore dug past the target goes in the haul, and Go up pays more', [h1, await ups(t)]);
+		const c0 = (await view(t)).coins, pays = await paying(t);
+		await t.click('.b-up');
+		A((await view(t)).phase === 'shop' && (await view(t)).coins === c0 + pays && await t.has('.dv-shop') && (await t.ev(() => document.querySelectorAll('.b-offer').length)) === 3 && await t.has('.b-reroll') && await t.has('.b-next'), 'a click on Go up pays, and opens the shop: 3 offers, Reroll, Next level');
 		await G(t, SHOP);
 		const d0 = (await view(t)).dynamite;
 		await t.click('.b-offer[data-i="0"]'); await t.click('.b-offer[data-i="1"]'); await t.click('.b-offer[data-i="2"]');
@@ -83,7 +96,7 @@ try {
 		A(v3.charms.join() === 'geologist' && v3.dynamite === d0 + 1 && v3.pack === 1 && v3.coins === 26 && await t.ev(() => /Geologist/.test(document.querySelector('.dv-charms').textContent) && /Bigger Pack/.test(document.querySelector('.dv-charms').textContent) && /35 Chips/.test(document.getElementById('dv-legend').textContent)), 'a charm, a dynamite and a Bigger Pack are bought and shown (Copper now reads 35 Chips)');
 		await t.click('.b-next');
 		const v4 = await view(t);
-		A(v4.level === 2 && v4.phase === 'play' && v4.score === 0 && v4.digs === E.DIGS + 1 && v4.lamps === v3.lamps, 'Next level: a new wall, 1 more dig for the pack, the lamps as they were');
+		A(v4.level === 2 && v4.phase === 'play' && v4.score === 0 && v4.digs === E.DIGS[1] + 1 && v4.lamps === v3.lamps, 'Next level: a new wall, 1 more dig for the pack, the lamps as they were');
 		A(!t.errors.length, 'mouse: no page errors', t.errors);
 		await t.close();
 	}
@@ -123,7 +136,11 @@ try {
 			await t.press('cancel', how);
 			A(!(await t.has('.bal-modal')), `${name}: cancel closes it`);
 		}
-		A((await toShop(t)) === 'shop', `${name}: (to the shop)`);
+		await t.press('next', how);
+		A((await view(t)).phase === 'play', `${name}: under the target the Go up button does nothing`);
+		await reach(t);
+		await t.press('next', how);
+		A((await view(t)).phase === 'shop', `${name}: past the target it goes up to the shop`);
 		await G(t, SHOP);
 		await t.press('down', how); await t.press('up', how);
 		A(await t.ev(() => { const f = document.querySelector('.is-focus'); return f && f.dataset.i === '0'; }), `${name}: the shop has a focus ring, on the first offer`);
@@ -159,7 +176,10 @@ try {
 		const pb = await t.ev((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, cell(b0));
 		await t.page.touchscreen.tap(pb[0], pb[1]); await sleep(200); E.act(S, { t: 'blast', at: b0 });
 		A((await view(t)).dynamite === 0 && (await view(t)).open === openOf(S), `${name}: with Blast on, a tap blasts`);
-		A((await toShop(t)) === 'shop', `${name}: (to the shop)`);
+		await reach(t);
+		A(await t.inView('.b-up') && await t.inView('.dv-wall') && await t.inView('.b-mode-dig'), `${name}: Go up is on the screen with the wall and the other buttons`);
+		await t.click('.b-up');
+		A((await view(t)).phase === 'shop', `${name}: a tap on Go up goes to the shop`);
 		await G(t, SHOP);
 		// (the shop on an upright phone was squeezed over the panels above it: site/solorun.css, the table is as tall as what is in it)
 		A(await t.ev((pre) => { const boxes = [...document.querySelectorAll('.' + pre + '-left > *, .' + pre + '-right > *, .' + pre + '-mid')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 2 && r.height > 2); const apart = (p, q) => p.bottom <= q.top + 1 || q.bottom <= p.top + 1 || p.right <= q.left + 1 || q.right <= p.left + 1; return boxes.length >= 4 && boxes.every((p, i) => boxes.every((q, j) => j <= i || apart(p, q))); }, 'dv'), `${name}: in the shop no panel lies over another`);
@@ -204,6 +224,48 @@ try {
 		await G(t, (g) => { const S = g.S; const gs = [...S.wall].map((c, i) => (c === '*' ? i : -1)).filter((i) => i >= 0); g.act({ t: 'dig', at: gs[0] }); g.act({ t: 'dig', at: gs[1] }); g.act({ t: 'dig', at: gs[2] }); });
 		A(await waitFor(() => t.has('.sr-over'), 3000) && await t.ev(() => /last lamp went out/.test(document.querySelector('.sr-over').textContent)), 'three gas tiles: the last lamp goes out, and the end screen says so');
 		A(!t.errors.length, 'end of run: no page errors', t.errors);
+		await t.close();
+	}
+	// ================= the layers: pillars, hard rock, the dark. And a run begun under the first rules =================
+	{
+		const t = await openGame(browser, PORT, 'deepvein');
+		await t.ready();
+		const open = async (S) => { await t.ev((run) => localStorage.setItem('magepunk_deepvein_v1', JSON.stringify({ v: 1, ts: Date.now(), run })), E.serialize(S)); await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready(); await t.click('.b-continue'); await waitFor(() => t.has('.dv-wall'), 3000); };
+		const all = (S, f) => [...S.wall].map((c, i) => (f(c, i) ? i : -1)).filter((i) => i >= 0);
+		const L2 = runAt(E, 'ui-layers', 3), pil = all(L2, (c) => c === '#');
+		await open(L2);
+		A(pil.length >= 7 && await t.ev((p) => p.every((i) => document.querySelector(`.b-cell[data-i="${i}"]`).classList.contains('is-pillar')) && document.querySelectorAll('.is-pillar').length === p.length, pil) && await t.ev(() => /Limestone/.test(document.getElementById('dv-layer').textContent)), 'Limestone: the pillars stand in the wall, and the layer is named', pil.length);
+		const n0 = (await view(t)).n; await t.click(cell(pil[0]));
+		A((await view(t)).n === n0, 'a click on a pillar does nothing');
+		const near = all(L2, (c, i) => c === '.' && L2.open[i] === '0' && E.NEAR[i].some((j) => L2.wall[j] === '#') && E.NEAR[i].some((j) => L2.wall[j] === '*' || isOre(L2.wall[j])))[0];
+		await t.click(cell(near));
+		const cl = E.clues(L2.wall, L2.open, near);
+		A(await t.ev((s, n) => { const e = document.querySelector(s); return e.querySelector('.n-sum') && +e.querySelector('.n-sum').textContent === n && !e.querySelector('.n-gas') && !e.querySelector('.n-ore'); }, cell(near), cl.gas + cl.ore), 'a tile beside one shows a single number, gas and ore together', [near, cl]);
+
+		const L3 = runAt(E, 'ui-layers', 5), hard = all(L3, (c, i) => L3.hard[i] === '1' && L3.open[i] === '0');
+		let hg = null, hs = null;
+		for (let k = 0; k < 40 && (hg == null || hs == null); k++) { const X = k ? runAt(E, 'ui-layers' + k, 5) : L3, l = all(X, (c, i) => X.hard[i] === '1' && X.open[i] === '0'); if (l.some((i) => X.wall[i] === '*') && l.some((i) => X.wall[i] !== '*')) { hg = l.find((i) => X.wall[i] === '*'); hs = l.find((i) => X.wall[i] !== '*'); await open(X); } }
+		A(hard.length === 8 && await t.ev(() => document.querySelectorAll('.b-cell.is-hard').length) === 8 && await t.ev(() => /Basalt/.test(document.getElementById('dv-layer').textContent)), 'Basalt: 8 hard tiles, drawn apart');
+		await t.click(cell(hg)); await t.click(cell(hs));
+		const v5 = await view(t);
+		A(v5.lamps === 3 && v5.open[hg] === '#' && v5.open[hs] === '#' && await t.ev((a, b) => !!document.querySelector(a + '.is-cracked .dv-in-gas') && !!document.querySelector(b + '.is-cracked .dv-in-safe'), cell(hg), cell(hs)), 'a dig cracks one and shows whether gas is inside; no lamp is lost');
+		await t.click(cell(hg));
+		A((await view(t)).n === v5.n && (await view(t)).lamps === 3, 'a tile known to hold gas is not dug by a click');
+		await t.click(cell(hs));
+		A((await view(t)).open[hs] !== '#', 'a second dig opens the safe one');
+
+		const L4 = runAt(E, 'ui-layers', 7);
+		await open(L4);
+		const dk = all(L4, (c, i) => c === '.' && L4.open[i] === '0' && L4.lit[i] !== '1' && E.clues(L4.wall, L4.open, i).gas && E.clues(L4.wall, L4.open, i).ore)[0], dc = E.clues(L4.wall, L4.open, dk);
+		await t.click(cell(dk));
+		A(await t.ev(() => /Crystal/.test(document.getElementById('dv-layer').textContent)) && await t.ev((s, n) => { const e = document.querySelector(s + ' .n-sum'); return !!e && +e.textContent === n; }, cell(dk), dc.gas + dc.ore), 'Crystal Deep: an open tile shows a single number', dc);
+
+		const old = E.create('ui-old', 1);
+		await open(old);
+		while (old.phase === 'play') { const at = all(old, (c, i) => isOre(c) && old.open[i] === '0')[0]; E.act(old, { t: 'dig', at }); await t.click(cell(at)); if ((await ups(t)) !== null) break; }
+		const vo = await view(t);
+		A(vo.phase === 'shop' && old.phase === 'shop' && vo.score === old.score && vo.coins === old.coins, 'a run begun under the first rules goes on under them: its level ends at the target, with no Go up', [vo.phase, vo.score, old.score]);
+		A(!t.errors.length, 'layers: no page errors', t.errors);
 		await t.close();
 	}
 	// ================= a run saved with nothing left to dig (before 2026-12-26 it never ended) =================

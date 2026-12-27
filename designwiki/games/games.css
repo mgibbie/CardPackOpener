@@ -396,6 +396,7 @@ a.gw-rg-bar:hover .gw-rg-barnm, a.gw-rg-bar:focus-visible .gw-rg-barnm { color: 
 .gw-dv > .dv-wall { --cs: min(var(--cell), calc(100cqw / (var(--n) * 1.06 + 0.14))); width: max-content; margin: 0 auto; touch-action: auto; }
 .gw-dv .dv-cell { cursor: inherit; display: flex; align-items: center; justify-content: center; }
 .gw-page-art > .gw-dv { width: 440px; }
+.gw-dv .dv-cell.is-more-ore { background: #6b5426; } .gw-dv .dv-cell.is-more-gas { background: #74312b; } .gw-dv .dv-cell.is-hard.is-more-ore { background: repeating-linear-gradient(45deg, #6b5426 0 5px, #3d404a 5px 10px); }
 .gw-dv-row { display: flex; justify-content: center; gap: 8px; width: 100%; }
 .gw-dv-row .gw-dv { width: 46px; }
 .gw-dv-lamp { font-size: 30px; line-height: 1; } .gw-dv-lamp.is-out { opacity: .25; filter: grayscale(1); }

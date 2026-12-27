@@ -42,16 +42,25 @@ const ends = (S, r) => !!S && S.phase === r.phase && S.level === r.level && S.to
 	}
 	A([['v', 'cut'], ['v_d0', 'newer'], ['vB', 'rules 1 with a head'], ['vA', 'none'], ['v?', 'no letter'], ['vCvC', 'twice']].every(([a]) => E.replay('rules-1', a) === null) && E.create('rules-1', E.RULES_REV + 1) === null && E.create('rules-1', 0) === null && E.create('bad seed!') === null && E.replay('rules-1', null) === null && E.restore(null) === null, 'a record of rules nobody has, or with a broken head, is no run');
 }
+// 3b. Runs of rules 3 as they ended when it began (deepvein_records3.json): they too must end the same for ever
+{
+	const R3 = JSON.parse(fs.readFileSync(new URL('./deepvein_records3.json', import.meta.url), 'utf8'));
+	A(R3.length === 16 && R3.every((r) => r.acts.startsWith('vD')) && ['won', 'lost', 'play'].every((p) => R3.some((r) => r.phase === p)) && R3.some((r) => /u/.test(r.acts)), 'the pinned runs of rules 3: won, lost and left part way');
+	for (const r of R3) A(ends(E.replay(r.seed, r.acts), r), `${r.seed} (${r.by}) ends as it did: ${r.phase}, level ${r.level}, ${r.total}`);
+}
 // 4. Rules 2 are rules 1
 for (const r of RECORDS) A(ends(E.replay(r.seed, 'vC' + r.acts), r), `${r.seed}: the same under rules 2`);
 // 5. The bots: the same run twice, by the view alone, and as far apart as they should be
 {
-	const won = (bot, n) => { let w = 0; for (let i = 0; i < n; i++) if (playRun('bot' + i, { bot, sweeps: 200, rev: 1 }).phase === 'won') w++; return w; };
+	const won = (bot, n, rev) => { let w = 0; for (let i = 0; i < n; i++) if (playRun('bot' + i, { bot, sweeps: 200, rev }).phase === 'won') w++; return w; };
 	A(playRun('bot-a', { sweeps: 200 }).acts === playRun('bot-a', { sweeps: 200 }).acts, 'a bot plays the same run twice');
 	const S = E.create('bot-b'), v = JSON.parse(J(E.view(S)));
 	A(!J(v).includes(S.wall) && move(v, { sweeps: 200, rnd: stream(1) }).a.t === 'dig', 'a bot needs no more than the view, which has no wall in it');
-	const c = won('careful', 20), m = won('middling', 60), x = won('random', 20);
-	A(c >= 17 && m >= 28 && m <= 50 && x === 0, `rules 1, as measured (97%, 65%, 0%): careful ${c}/20, middling ${m}/60, random ${x}/20`);
+	const c = won('careful', 20, 1), m = won('middling', 60, 1), x = won('random', 20, 1);
+	A(c >= 17 && m >= 28 && m <= 50 && x === 0, `rules 1, as measured (97%, 69%, 0%): careful ${c}/20, middling ${m}/60, random ${x}/20`);
+	// (wide, for so few runs: they catch a rule that makes the game a walk or a wall. The numbers come from long runs of the tool)
+	const c3 = won('careful', 40, 3), m3 = won('middling', 100, 3), x3 = won('random', 40, 3);
+	A(c3 >= 14 && c3 <= 32 && m3 >= 2 && m3 <= 20 && x3 === 0, `rules 3, as measured (60%, 9%, 0%): careful ${c3}/40, middling ${m3}/100, random ${x3}/40`);
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

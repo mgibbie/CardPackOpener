@@ -69,12 +69,12 @@ export function runGame(spec) {
   const name1 = (l) => 'Level ' + l;
 
   // ---------- the levels (the same page in every one of these games)
-  const L = spec.levels;
+  const L = spec.levels, count = (l) => (typeof L.count === 'function' ? L.count(l) : L.count);
   const levels = {
     label: 'Levels', kind: 'Level', short: `${E.LEVELS} targets, each higher than the last.`, sub: `A run is ${E.LEVELS} levels. Reach a level’s target before your ${L.each} run out, or the run is over.`, grid: 'scenes',
     items: E.TARGETS.map((t, i) => ({ id: String(i + 1), name: name1(i + 1), text: `Reach ${E.fmt(t)}. ${L.text(i + 1)}`, l: i + 1, icon: numSvg(i + 1) })),
     art: (x, big) => L.art(x.l, big), cover: L.cover,
-    facts: (x) => [['Target', E.fmt(E.TARGETS[x.l - 1])], [`From each of ${L.count} ${L.each}`, `${E.fmt(Math.ceil(E.TARGETS[x.l - 1] / L.count))}, if you share it out`], ['Harder than the last by', x.l > 1 ? Math.round((E.TARGETS[x.l - 1] / E.TARGETS[x.l - 2] - 1) * 100) + '%' : null], ...L.facts(x.l), ['Clearing it pays', L.pay], ['Stars', x.l === E.LEVELS ? `${E.STARS.PER_LEVEL}, and ${E.STARS.WIN} more for the whole run` : `${E.STARS.PER_LEVEL}, when the run ends`]],
+    facts: (x) => [['Target', E.fmt(E.TARGETS[x.l - 1])], [`From each of ${count(x.l)} ${L.each}`, `${E.fmt(Math.ceil(E.TARGETS[x.l - 1] / count(x.l)))}, if you share it out`], ['Harder than the last by', x.l > 1 ? Math.round((E.TARGETS[x.l - 1] / E.TARGETS[x.l - 2] - 1) * 100) + '%' : null], ...L.facts(x.l), ['Clearing it pays', L.pay], ['Stars', x.l === E.LEVELS ? `${E.STARS.PER_LEVEL}, and ${E.STARS.WIN} more for the whole run` : `${E.STARS.PER_LEVEL}, when the run ends`]],
     body: (x) => [...L.body(x.l), K.sect('The targets', null, P.bars(E.TARGETS.map((t, i) => ({ name: name1(i + 1), n: t, now: i + 1 === x.l, href: at('levels', String(i + 1)) }))))],
     after: () => K.sect('How the targets climb', null, P.bars(E.TARGETS.map((t, i) => ({ name: name1(i + 1), n: t, href: at('levels', String(i + 1)) })))),
   };
