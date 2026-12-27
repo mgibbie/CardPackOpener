@@ -48,12 +48,13 @@ const stand = (page, sc) => page.evaluate(async (sc) => {
 	if (sc.many) { const mod = await import('/pokespire/js/relics.js'); relics = mod.SPIRE_KEYS.slice(0, sc.many).map((k) => k.id); }
 	for (const id of relics) R.relics.push({ kind: 'key', id });
 	const node = (type) => { const n = R.map.rows.flat().find((x) => x.type === type) || { ...R.map.rows[1][0], type }; return { ...n, type }; };
-	// (a fight won at once: the enemies at 1 HP and the team kept whole, the first legal attack played until it is over)
-	const win = () => { let k = 0; while (R.phase === 'combat' && k++ < 400) { for (const u of R.combat.units) { if (u.fainted) continue; if (u.side === 'foe') { u.hp = 1; u.block = 0; } else u.hp = u.maxHp; } const L = E.legalRun(R); const a = L.find((x) => x.t === 'play' && x.target != null) || L.find((x) => x.t === 'play') || L.find((x) => x.t === 'end') || L[0]; const Q = E.actRun(R, a); for (const key of Object.keys(R)) delete R[key]; Object.assign(R, Q); } };
+	// (a fight won at once: the enemies at 1 HP and the team kept whole and shielded (runs are random, and a Gym's turn can take all a first Pokémon has: 2026-12-26), the first legal attack played until it is over)
+	const win = () => { let k = 0; while (R.phase === 'combat' && k++ < 400) { for (const u of R.combat.units) { if (u.fainted) continue; if (u.side === 'foe') { u.hp = 1; u.block = 0; } else { u.hp = u.maxHp; u.block = 999; } } const L = E.legalRun(R); const a = L.find((x) => x.t === 'play' && x.target != null) || L.find((x) => x.t === 'play') || L.find((x) => x.t === 'end') || L[0]; const Q = E.actRun(R, a); for (const key of Object.keys(R)) delete R[key]; Object.assign(R, Q); } };
 	if (sc.go === 'winFight') { E.arriveForTest(R, node('fight')); win(); }
 	else if (sc.go === 'winGym') { E.arriveForTest(R, node('gym')); win(); }
 	else if (sc.go === 'shop') { R.money = 900; E.arriveForTest(R, node('shop')); }
 	else if (sc.go === 'treasure') { const n = R.map.rows.flat().find((x) => x.type === 'treasure'); R.pos = { r: n.r, c: n.c }; E.arriveForTest(R, n); }
+	if (sc.long) { R.region.towns[R.act] = 'Wynanera Village'; R.money = 1234; }   // (the longest line the top bar's left can hold, beside its widest purse)
 	P.refresh();
 	await wait(700);
 	return { phase: R.phase, relics: R.relics.length };
@@ -113,11 +114,11 @@ try {
 
 		// ---- sixty key items: the bar stays a bar
 		const one = await (async () => { await stand(page, { relics: ['shoalshell'] }); return look(page); })();
-		await stand(page, { many: 60 });
+		await stand(page, { many: 60, long: true });
 		const r = await look(page);
 		await shot('relics');
 		A(r.icons === 7 && r.more === '+53', `[${name}] with 60 key items the bar shows 7 icons and "+53"`, [r.icons, r.more]);
-		A(one.icons === 1 && one.more === null && r.hudH <= one.hudH + 2, `[${name}] and is no taller than with one (${one.hudH} > ${r.hudH})`, [one.hudH, r.hudH]);
+		A(one.icons === 1 && one.more === null && r.hudH <= one.hudH + 2, `[${name}] and is no taller than with one, even on the road to a long name (${one.hudH} > ${r.hudH})`, [one.hudH, r.hudH]);
 		A(r.relicsBtn.hit && r.bagBtn.hit && inside(r.relicsBtn, r.stage), `[${name}] on the map, Bag and Relics can be pressed (the road's plate is not over them)`, [r.relicsBtn, r.bagBtn]);
 		await page.evaluate(() => document.querySelector('.b-relics').click());
 		await sleep(250);
