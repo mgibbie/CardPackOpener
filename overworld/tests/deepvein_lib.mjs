@@ -1,13 +1,14 @@
 // deepvein_lib.mjs — what Deepvein's suites share: what two tables must agree on, and the moves the browser suites play
 // inside the page (sent to it as text: no closures). The page-side moves read the wall itself (the run's own state on
 // the player's page): they are a test's way to get somewhere, not how the game is played.
-export const sig = (v) => JSON.stringify({ l: v.level, p: v.phase, s: v.score, c: v.coins, cells: v.cells.map((c) => (c ? c.k + c.gas + '/' + c.ore + '/' + c.sum + (c.hid ? 'h' : '') : '_')).join(''), ch: v.charms, la: v.lamps, dy: v.dynamite, h: v.hard, ha: v.haul, re: v.reached, pay: v.pay, pk: v.pack, b: [v.boss, v.ahead, v.comes, v.water, v.turn, v.noise, v.heart, v.halves, v.half, v.fools], says: v.cells.map((c) => (c ? [c.some, c.far] : 0)), d: v.digs, st: v.streak, n: v.n, o: v.offers });
-/** One move: 'best' digs a hidden ore, and goes up as soon as it may; 'worst' digs a rock tile that opens nothing else (the level ends out of digs). Returns the phase. */
+export const sig = (v) => JSON.stringify({ l: v.level, p: v.phase, s: v.score, c: v.coins, cells: v.cells.map((c) => (c ? c.k + c.gas + '/' + c.ore + '/' + c.sum + (c.hid ? 'h' : '') : '_')).join(''), ch: v.charms, la: v.lamps, dy: v.dynamite, be: [v.belt, v.timber, v.assay, v.peek, v.bags, v.rows, v.cols], h: v.hard, ha: v.haul, re: v.reached, pay: v.pay, pk: v.pack, b: [v.boss, v.ahead, v.comes, v.water, v.turn, v.noise, v.heart, v.halves, v.half, v.fools], says: v.cells.map((c) => (c ? [c.some, c.far] : 0)), d: v.digs, st: v.streak, n: v.n, o: v.offers });
+/** One move: 'best' digs a hidden ore, and goes up as soon as it may; 'worst' digs a rock tile that opens nothing else (the level ends out of digs, and the belt is used up). Returns the phase. */
 export const step = (G, how) => {
 	const E = G.E, S = G.S;
 	if (!S || S.phase !== 'play') return S && S.phase;
 	const cov = (f) => [...S.wall].map((c, i) => (S.open[i] === '0' && f(c, i) ? i : -1)).filter((i) => i >= 0);
 	let at;
+	if (S.digs <= 0 && !S.reached) { const i = cov(() => true)[0]; G.act(S.belt.includes('dynamite') ? { t: 'blast', at: i } : S.belt.includes('coffee') ? { t: 'tool', id: 'coffee' } : { t: 'tool', id: 'drill', at: i }); return G.S ? G.S.phase : 'gone'; }   // (out of digs, a tool left)
 	if (how === 'best' && S.reached) { G.act({ t: 'up' }); return G.S ? G.S.phase : 'gone'; }
 	// (what a boss asks: the Narrow Seam, a tile that touches an open one; the Heart; the Fault Line, the half that is short)
 	const can = (i) => S.boss !== 'seam' || E.NEAR[i].some((j) => S.open[j] === '1' && S.wall[j] !== '#');

@@ -5,19 +5,19 @@ import { gameWiki } from './gamewiki_lib.mjs';
 import * as E from '../../deepvein/js/engine.js';
 
 const ID = 'deepvein', LV = Array.from({ length: E.LEVELS }, (_, i) => String(i + 1));
-const GAME = { layers: E.LAYERS.map((l) => l.id), bosses: Object.keys(E.BOSSES), shapes: Object.keys(E.LAYOUTS), levels: LV, charms: Object.keys(E.CHARMS), goods: Object.keys(E.GOODS) };
-const WORDS = [...Object.entries(E.BOSSES).map(([id, x]) => ['bosses', { id, ...x }]), ...E.LAYERS.map((l) => ['layers', l]), ...Object.entries(E.LAYOUTS).map(([id, x]) => ['shapes', { id, name: x.name, text: E.shapeText({ layout: id, flip: false }) }]), ...Object.values(E.CHARMS).map((c) => ['charms', c]), ...Object.values(E.GOODS).map((c) => ['goods', c])];
+const GAME = { layers: E.LAYERS.map((l) => l.id), bosses: Object.keys(E.BOSSES), shapes: Object.keys(E.LAYOUTS), levels: LV, charms: Object.keys(E.CHARMS), tools: Object.keys(E.TOOLS), papers: Object.keys(E.PAPERS), goods: ['oil', 'bigpack'] };
+const WORDS = [...Object.entries(E.BOSSES).map(([id, x]) => ['bosses', { id, ...x }]), ...E.LAYERS.map((l) => ['layers', l]), ...Object.entries(E.LAYOUTS).map(([id, x]) => ['shapes', { id, name: x.name, text: E.shapeText({ layout: id, flip: false }) }]), ...Object.values(E.CHARMS).map((c) => ['charms', c]), ...Object.values(E.GOODS).map((c) => [E.TOOLS[c.id] ? 'tools' : E.PAPERS[c.id] ? 'papers' : 'goods', c])];
 
 await gameWiki({
 	id: ID,
-	min: { rules: 14, layers: 4, bosses: 11, shapes: 12, tiles: Object.keys(E.ORES).length + 8, levels: E.LEVELS, charms: 11, goods: 3 },
+	min: { rules: 14, layers: 4, bosses: 11, shapes: 12, tiles: Object.keys(E.ORES).length + 8, levels: E.LEVELS, charms: 11, tools: 7, papers: 4, goods: 2 },
 	more: async ({ page, A, J, M, go }) => {
 		const lost = Object.keys(GAME).flatMap((s) => GAME[s].filter((x) => !M.pages[s].includes(x)).map((x) => s + '/' + x)), extra = Object.keys(GAME).flatMap((s) => M.pages[s].filter((x) => !GAME[s].includes(x)).map((x) => s + '/' + x));
 		A(!lost.length && !extra.length, 'everything in the game is in the wiki, and nothing else', J([lost, extra]));
 		const mute = [];
 		for (const [s, x] of WORDS) { await go(`#/${ID}/${s}/${x.id || x.k}`); const t = await page.evaluate(() => document.querySelector('.gw-page').textContent); if (!x.text || !t.includes(x.name) || !t.includes(x.text)) mute.push([s, x.id, t.slice(0, 160)]); }
 		A(WORDS.length > 8 && !mute.length, 'each page has the game’s words', J(mute.slice(0, 4)));
-		const m = await page.evaluate(async () => { const w = await import('/designwiki/games/deepvein.js'); return { none: await w.undrawn(), ex: w.examples(), wall: w.exampleWall }; });
+		const m = await page.evaluate(async () => { const w = await import('/designwiki/games/deepvein.js'); return { none: await w.undrawn(), ex: w.examples(), wall: w.exampleWall, tools: w.toolExamples() }; });
 		A(!m.none.length, 'each has a picture of its own', J(m.none));
 		A(m.wall.length === E.TILES && [...m.wall].every((c) => c === '*' || c === '.' || c in E.ORES), 'the wall drawn is a wall of the game', m.wall);
 		// a wall on the wiki shows what the game shows: the single number, the pillars, the hard rock
@@ -30,6 +30,16 @@ await gameWiki({
 		const did = {};
 		for (const b of Object.keys(E.BOSSES)) { await go(`#/${ID}/bosses/${b}`); did[b] = await page.evaluate(() => { const a = document.querySelector('#content > .gw .gw-rg-figs') || document.querySelector('.gw-page'), n = (s) => a.querySelectorAll(s).length; return { far: n('.is-far'), next: n('.is-next'), lost: n('.is-lost'), ask: n('.n-ask'), fault: n('.is-fault'), steps: n('.n-far'), some: [...a.querySelectorAll('.n-ore')].filter((e) => e.textContent === '+').length }; }); }
 		A(did.seam.far && did.flood.next && did.flood.lost >= 18 && did.cavein.lost && did.sleeper.lost >= 3 && did.blackout.ask && did.fault.fault && did.heart.steps && did.longdark.some && !did.store.lost && !did.store.ask, 'each boss is drawn with its own rule', J(did));
+		// a tool is drawn doing what it does
+		const T = m.tools, seen = {};
+		for (const t of Object.keys(E.TOOLS)) { await go(`#/${ID}/tools/${t}`); seen[t] = await page.evaluate(() => { const a = document.querySelector('#content > .gw .gw-rg-figs'), n = (s) => a.querySelectorAll(s).length; return { figs: n('.gw-rg-fig'), peek: n('.is-peek'), bags: n('.dv-bag'), sift: n('.dv-sift'), blast: n('.is-blast'), say: a.textContent }; }); }
+		A(T.flare.view.peek.replace(/ /g, '') === '*c', 'the flares show gas and copper', J(T.flare.view.peek));
+		A(T.drill.last.got.length === 2 && T.drill.last.stop >= 0 && T.sandbag.view.lamps === E.LAMPS && T.sandbag.last.hit && T.timber.last.mult === 2 && T.coffee.view.digs === E.DIGS[0] + E.COFFEE && T.dynamite.last.gained > 0, 'each tool’s example does what the tool says', J([T.drill.last, T.sandbag.last, T.timber.last]));
+		const row = T.sifter.view.rows.filter((n) => n != null), col = T.sifter.view.cols.filter((n) => n != null);
+		A(row.length === 1 && col.length === 1 && seen.sifter.say.includes(`${row[0]} ores are hidden in its row, and ${col[0]} in its column`), 'the sifter’s words are the counts drawn', J([row, col, seen.sifter.say]));
+		A(Object.values(seen).every((x) => x.figs >= 2) && seen.flare.peek >= 3 && seen.drill.peek >= 2 && seen.drill.blast === E.DRILL && seen.sandbag.bags >= 9 && seen.sifter.sift >= 6, 'and the pictures show it', J(seen));
+		const worth = []; for (const p of Object.values(E.PAPERS)) { await go(`#/${ID}/papers/${p.id}`); worth.push(await page.evaluate(() => [...document.querySelectorAll('#content > .gw .gw-rg-figs .gw-rg-sum .chips')].map((e) => +e.textContent))); }
+		A(Object.values(E.PAPERS).every((p, i) => J(worth[i]) === J([0, 1, 2].map((n) => E.ORES[p.ore].chips + n * p.chips))), 'papers are drawn with what they add', J(worth));
 		// a charm's example: the same digs with it and without, played by the game's own rules
 		const same = m.ex.filter((e) => !(e.with.gained > e.without.gained) && !(e.with.pay > e.without.pay) && !(e.lamps[1] > e.lamps[0]));
 		A(m.ex.length >= 8 && !same.length, `each charm’s example shows it doing something (${m.ex.length})`, J(same));

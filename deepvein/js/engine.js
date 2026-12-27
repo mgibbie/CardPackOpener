@@ -8,18 +8,23 @@
 //
 // A RECORD (S.acts) begins with 'v' and the number of its rules, one A64 character: 'vC' is rules 2. A record with no
 // head is of rules 1. Rules 2 are rules 1 with the head, and nothing else. Rules 3: digging on, four layers, shapes.
-// Rules 4: boss walls.
+// Rules 4: boss walls. Rules 5: the tool belt.
 import * as R1 from './rules1.js';
 import * as R3 from './rules3.js';
 
-export const RULES_REV = 4;
-export { LEVELS, W, H, TILES, LAMPS, MAX_LAMPS, MAX_CHARMS, OFFERS, REROLL, ENTRANCE, ORES, CHARMS, GOODS, STARS, NEAR, clues, hash, cleanSeed, fmt } from './rules1.js';
-export { DIGS, TARGETS, HAUL, BASE_PAY, LAYERS, LAYOUTS, layerOf, shapeMap, shapeText, oreCount, gasCount, oreMix, makeWall, shows, isDim, BOSSES, BOSS_TARGETS, targetOf, BOSS_REV, BOSS_PAY, BOSS_CHARM, FLOOD_EVERY, CREEP_EVERY, SLEEP, BLAST_NOISE, SEEN, FOOLS, bossFor, halfTarget } from './rules3.js';
+export const RULES_REV = 5;
+export { LEVELS, W, H, TILES, LAMPS, MAX_LAMPS, MAX_CHARMS, OFFERS, REROLL, ENTRANCE, ORES, STARS, NEAR, clues, hash, cleanSeed, fmt } from './rules1.js';
+export { DIGS, TARGETS, HAUL, BASE_PAY, LAYERS, LAYOUTS, layerOf, shapeMap, shapeText, oreCount, gasCount, oreMix, makeWall, shows, isDim, BOSSES, BOSS_TARGETS, targetOf, BOSS_REV, BOSS_PAY, BOSS_CHARM, FLOOD_EVERY, CREEP_EVERY, SLEEP, BLAST_NOISE, SEEN, FOOLS, bossFor, halfTarget, BELT, BELT_REV, BELT_OFFERS, DRILL, COFFEE, TOOLS, PAPERS, drillLine } from './rules3.js';
 
 const A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 /** The rules a run of this number plays by. */
 export const rulesOf = (rev = RULES_REV) => (rev >= R3.FIRST_REV ? R3 : R1);
 const of = (S) => rulesOf(S.rev);
+/** The charms and the goods as a run of this number has them. */
+export const charmsOf = R3.charmsOf, goodsOf = R3.goodsOf;
+export const CHARMS = charmsOf(RULES_REV), GOODS = goodsOf(RULES_REV);
+/** What an ore is worth before Mult, in a run or the view of one. */
+export const oreChips = R3.oreChips;
 const headOf = (rev) => (rev > 1 ? 'v' + A64[rev] : '');
 /** A record, read: its rules and its actions. null when no rules have that number. */
 function readRecord(acts) {
