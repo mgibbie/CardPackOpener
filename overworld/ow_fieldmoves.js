@@ -29,6 +29,7 @@ import { REPEL_KEY, repelWoreOff, savePos } from './ow_input.js';
 import { endSafari, lastOutdoor, miscEvents, safari, safariZoneOf, saveMiscEvents, saveSafari, startWildBattle } from './ow_places.js';
 import { playerRegion } from './ow_progression.js';
 import { checkLegendaryTrigger } from './ow_follower.js';
+import { partnerNow } from './sinnoh_partners.js';
 import { GATE_TEXT, doorBlocked } from './johkanto_gate.js';
 import { openTownMap } from './ow_music.js';
 import { partyMenu } from './ow_menustate.js';
@@ -350,6 +351,7 @@ export const HM_FIELD = {
 	} },
 	surf: { name: 'SURF', use() {
 		if (player.surfing) { dialog.open("You're already on the water."); return; }
+		const pal = partnerNow(); if (pal) { dialog.open(`You can't leave ${pal.name} behind!`); return; }
 		const [fx, fy] = facingTile();
 		if (world.isSurfable(fx, fy)) {
 			dialog.open('You surfed out onto the water!', () => { player.surfing = true; player.biking = false; player.beginMove(fx, fy, META, true); });
@@ -358,6 +360,7 @@ export const HM_FIELD = {
 		dialog.open("You can't SURF here.");
 	} },
 	waterfall: { name: 'WATERFALL', use() {
+		const pal = partnerNow(); if (pal) { dialog.open(`You can't leave ${pal.name} behind!`); return; }
 		const [fx, fy, dx, dy] = facingTile();
 		if (player.surfing && world.behaviorAt(fx, fy) === 0x13) { // MB_WATERFALL
 			let nx = fx, ny = fy;
@@ -379,6 +382,7 @@ export const HM_FIELD = {
 		dialog.open("You can't use ROCK CLIMB here.");
 	} },
 	dive: { name: 'DIVE', use() {
+		const pal = partnerNow(); if (pal) { dialog.open(`You can't leave ${pal.name} behind!`); return; }
 		// The Emerald->web tileset flattens all sea to one ocean behavior, so a
 		// "valid dive spot" is a map that offers a dive/emerge overlay (map data or
 		// a code-restored link like Sootopolis).

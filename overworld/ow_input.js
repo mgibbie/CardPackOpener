@@ -26,7 +26,8 @@ import { sfx } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { fossilManiacTalk, fossilPick, fossilUnderpassTalk, generatorTalk, lastOutdoor, museumCuratorTalk, museumPaintTalk, noteHealPoint, ruinsWordTalk, safariZoneOf } from './ow_places.js';
 import { gcMenu } from './ow_gamecorner.js';
-import { legendaryHere, startLegendaryBattle } from './ow_follower.js';
+import { facePerson, legendaryHere, personAt, startLegendaryBattle } from './ow_follower.js';
+import { partnerNow } from './sinnoh_partners.js';
 import { openDaycare, openMoveShop, openNameRater, openTownMap } from './ow_music.js';
 import { DAYCARE_MAPS, DELETER_MAPS, MOM_SCRIPTS, NAMERATER_MAPS, ghostAt, momTalk, playerMenu } from './ow_menustate.js';
 import { moveToMap, warpTo } from './ow_transitions.js';
@@ -572,9 +573,16 @@ export function interact() {
 	if (blockers.giverAt(fx, fy)) { const m = blockers.grantAt(fx, fy); if (m) dialog.open(m); return; }
 	const blk = blockers.kindAt(fx, fy);
 	if (blk) { dialog.open(blockers.messageAt(fx, fy)); return; }
+	// SINNOH: the person who walks with you
+	const pal = partnerNow();
+	if (pal && !player.surfing && personAt(fx, fy)) {
+		facePerson();
+		if (!pal.script || !runScriptLabel(pal.script)) dialog.open(`${pal.name}: I'm right behind you!`);
+		return;
+	}
 	// water's edge: SURF carries you across (used from the party menu)
 	if (!player.surfing && world.isSurfable(fx, fy)) {
-		dialog.open('The water is a deep blue...\n\nSURF would carry you across.');
+		dialog.open(pal ? `The water is a deep blue...\n\nYou can't leave ${pal.name} behind!` : 'The water is a deep blue...\n\nSURF would carry you across.');
 		return;
 	}
 	const t = trainers.trainerAt(fx, fy, player.elev);

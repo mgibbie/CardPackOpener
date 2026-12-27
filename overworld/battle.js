@@ -304,7 +304,14 @@ export class Battle {
 		// loads in ONE parallel round (two serialized rounds doubled the frozen
 		// pre-battle wait on cold caches)
 		let foeAlly = null, meAlly = null;
-		if (restore) {
+		// someone beside you against wild POKeMON (`opts.partner`, as info.partner below): the ally slot is theirs, and
+		// one wild POKeMON alone faces the two of you
+		const partner = opts?.partner?.party?.some(m => m.curHP > 0) ? opts.partner : null;
+		if (partner) {
+			const at = restore ? partner.party[restore.partnerAllyIdx] : null;
+			meAlly = at?.curHP > 0 ? at : partner.party.find(m => m.curHP > 0);
+			foeAlly = restore ? restore.foeAlly || null : second ? buildMon(second.id, second.level, this.data) : null;
+		} else if (restore) {
 			foeAlly = restore.foeAlly || null;
 			meAlly = restore.meAllyIdx >= 0 && party[restore.meAllyIdx]?.curHP > 0 ? party[restore.meAllyIdx] : null;
 			if (!foeAlly || !meAlly) { foeAlly = null; meAlly = null; }   // a half-pair can't resume as doubles
@@ -318,9 +325,11 @@ export class Battle {
 			foeAlly ? loadSprite(foeAlly.sprite, false) : null,
 			meAlly ? loadSprite(meAlly.sprite, true) : null,
 			...party.map(async m => backSprites.set(m, await loadSprite(m.sprite, true))),
+			...(partner ? partner.party.map(async m => backSprites.set(m, await loadSprite(m.sprite, true))) : []),
 		]);
 		this.active = {
-			double: !!foeAlly,
+			double: !!foeAlly || !!partner,
+			partner,
 			meAlly, foeAlly, meAllyImg, foeAllyImg,
 			meAllyBoosts: freshBoosts(), foeAllyBoosts: freshBoosts(),
 			meAllyShownHP: meAlly?.curHP ?? 0, foeAllyShownHP: foeAlly?.curHP ?? 0,
@@ -362,14 +371,21 @@ export class Battle {
 		this._starting = false; // active now drives `blocking`
 		if (restore) { this.applyRestore(restore); return; }
 		this.active.megaUsed = {};
-		for (const m of party) { this.revertMega(m); this.clearVolatiles(m); delete m.battleCrits; }
+		for (const m of [...party, ...(partner?.party || [])]) { this.revertMega(m); this.clearVolatiles(m); delete m.battleCrits; }
 		// the map's weather is worth a line — it changes the fight
 		if (this.active.weather?.kind) {
 			const wmsg = { rain: 'Rain pours down.', sandstorm: 'A sandstorm rages.', hail: 'Hail pelts down.', sun: 'The sunlight is harsh.' };
 			this.pushMsg(wmsg[this.active.weather.kind] || '');
 		}
 
-		if (foeAlly) {
+		if (partner) {
+			this.pushMsg(foeAlly ? `Wild ${foe.name} and ${foeAlly.name} appeared!` : `A wild ${foe.name} appeared!`, () => cry(foe.speciesId));
+			if (foe.shiny || foeAlly?.shiny) this.pushMsg(`✨ It's SHINY! ✨`);
+			this.pushMsg('', () => this.switchInAbility(this.active.foe, 'foe'));
+			this.pushMsg(`${partner.name} sent out ${meAlly.name}!`, () => cry(meAlly.speciesId));
+			this.queueSendOut(`Go! ${playerMon.name}!`, playerMon, 'me');
+			this.pushMsg('', () => this.switchInAbility(this.active.me, 'me'));
+		} else if (foeAlly) {
 			this.pushMsg(`Wild ${foe.name} and ${foeAlly.name} appeared!`, () => cry(foe.speciesId));
 			if (foe.shiny || foeAlly.shiny) this.pushMsg(`✨ It's SHINY! ✨`);
 			this.pushMsg('', () => this.switchInAbility(this.active.foe, 'foe'));
@@ -426,14 +442,14 @@ export class Battle {
 		const foe = at(restore?.foeAt) || foeParty[(restore?.foeIdx) || 0] || foeParty[0];
 		// doubles are asked for by `info.double` (or a partner); the display-name
 		// regex is the fallback for the class-named pairs the data never flags
-		const isDouble = foeParty.length >= 2 && (!!info?.double || !!partner || /TWINS|COUPLE| & |SR\. AND JR/i.test(info.displayName || ''));
+		const isDouble = !!partner || foeParty.length >= 2 && (!!info?.double || /TWINS|COUPLE| & |SR\. AND JR/i.test(info.displayName || ''));
 		const partnerPick = restore && restore.partnerAllyIdx >= 0 ? partner?.party[restore.partnerAllyIdx] : null;
 		const meAlly = !isDouble ? null
 			: partner ? (partnerPick?.curHP > 0 ? partnerPick : partner.party.find(m => m.curHP > 0) || null)
 			: party.filter(m => m.curHP > 0)[1] || null;
 		const foeAlly = !isDouble ? null
 			: restore ? (at(restore.foeAllyAt) || foeParty.find(m => m.curHP > 0 && m !== foe) || null)
-			: foeParty[1];
+			: foeParty[1] || null;   // (beside a partner you may face one alone)
 		this.active = {
 			double: !!(isDouble && meAlly),
 			meAlly: isDouble && meAlly ? meAlly : null,
@@ -489,7 +505,7 @@ export class Battle {
 		}
 		if (restore) { this.applyRestore(restore); return; }
 		this.pushMsg(`You are challenged by ${info.displayName}!`);
-		this.pushMsg(`${info.displayName} sent out ${foe.name}${this.active.double ? ' and ' + this.active.foeAlly.name : ''}!`, () => cry(foe.speciesId));
+		this.pushMsg(`${info.displayName} sent out ${foe.name}${this.active.foeAlly ? ' and ' + this.active.foeAlly.name : ''}!`, () => cry(foe.speciesId));
 		this.pushMsg('', () => this.switchInAbility(this.active.foe, 'foe'));
 		if (this.active.partner) this.pushMsg(`${this.active.partner.name} sent out ${this.active.meAlly.name}!`, () => cry(this.active.meAlly.speciesId));
 		this.queueSendOut(`Go! ${playerMon.name}!`, playerMon, 'me');
@@ -589,6 +605,7 @@ export class Battle {
 		return {
 			v: 1, isTrainer: !!a.isTrainer, double: !!a.double,
 			info: a.isTrainer ? strip(a.info) : null,
+			partner: !a.isTrainer && a.partner ? strip(a.partner) : null,   // (a trainer battle's is in `info`)
 			foes: a.isTrainer ? a.foes.map(strip) : null,
 			foeIdx: a.foeIdx || 0,
 			foe: strip(a.foe), foeAlly: a.foeAlly ? strip(a.foeAlly) : null,

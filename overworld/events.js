@@ -601,6 +601,11 @@ export class Cutscene {
 				case 'hideobj': { const a = this._actor(op.who); if (a) a.hidden = true; ctx.hideObj?.(op.who); break; }
 				case 'showobj': { const a = this._actor(op.who); if (a) a.hidden = false; if (ctx.showObj?.(op.who) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break; }
 				case 'setobjxy': ctx.setObjXy?.(op.who, resolveValue(op.x), resolveValue(op.y)); break;
+				// SINNOH: someone walks and fights with you (sinnoh_partners.js)
+				case 'partner': if (ctx.joinPartner?.(op.who, op.partner, op.script) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break;
+				case 'partnerleave': ctx.leavePartner?.(); break;
+				case 'haspartner': setVar('VAR_RESULT', ctx.hasPartner?.() ? 1 : 0); break;
+				case 'facepartner': ctx.facePartner?.(); break;
 			// script-run marts (department-store floors, the Battle Frontier mart,
 			// most Johto/Kanto clerks): the transpile dropped the decomp's item-list
 			// pointer, so this opens the standard shop. Waits like a message so the

@@ -41,7 +41,6 @@ NOTHING = {
 }
 # Commands a later stage of Plans/SINNOH_PLAN.md brings in.
 LATER = {
-    'stage 4 (partners)': ['setfollowernpc', 'destroyfollowernpc', 'checkfollowernpc', 'facefollowernpc'],
     'stage 7 (the Frontier counter and its tutors)': ['setitemandprice', 'chooseboxmon'],
 }
 WHY = {cmd: why for table in (NOTHING, LATER) for why, cmds in table.items() for cmd in cmds}
@@ -110,6 +109,11 @@ def restore(cmd, a, pending):
     if cmd in ('msgbox', 'message') and a:
         pending['asked'] = a[0]   # (the question a menu under it repeats)
         return None
+    # someone who walks with you (overworld/sinnoh_partners.js): who, how they may travel, what they say, whose team
+    if cmd == 'setfollowernpc':
+        return [{'op': 'partner', 'who': a[0], 'script': None if a[2] == '0' else a[2], 'partner': a[3]}]
+    if cmd in ('destroyfollowernpc', 'checkfollowernpc', 'facefollowernpc'):
+        return [{'op': {'d': 'partnerleave', 'c': 'haspartner', 'f': 'facepartner'}[cmd[0]]}]
     if cmd in ('warp', 'warpteleport', 'warpsilent', 'warpdoor', 'warphole') and len(a) >= 3:
         # MAP, x, y is a tile; MAP, door, x, y a door with the tile behind it (tools/fix_script_warps.mjs does the
         # same for the other regions). WARP_ID_NONE is no door at all.
