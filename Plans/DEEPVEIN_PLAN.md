@@ -1,7 +1,7 @@
 # Deepvein: the upgrade plan
 
-Owner, 2026-12-26: "Craft a detailed plan to upgrade Deepvein". Nothing here is built yet. Decisions that are the
-owner's are in section 11.
+Owner, 2026-12-26: "Craft a detailed plan to upgrade Deepvein". The owner's decisions (the same
+day) are in section 11; building goes stage by stage (section 10).
 
 **In one line:** Deepvein's idea is good (dig a wall, read the numbers, keep your streak), but a careful player wins
 almost every run, every level plays the same, and it looks like brown squares on a card table. This plan makes it a
@@ -50,7 +50,7 @@ that is already won 97% of the time cannot be felt or judged.
 ## 2. What we are aiming for
 
 - **Careful play wins about half of runs** (45-55%); a middling bot that ignores the hard deductions wins 10-20%; random
-  never wins. (Question 2.)
+  never wins. (The owner's decision.)
 - **Every level can end a run**: at least 3% of careful runs end on each level from the third on.
 - **At least 40% of digs are a real choice**, not a certainty (22% today).
 - **Most walls are used**: 60 to 80% of the digs are spent on a normal level.
@@ -73,7 +73,7 @@ Unchanged: Chips x Mult, the streak, lamps for the whole run, gas breaking the s
 
 ## 4. Four layers, eight levels
 
-A run stays 8 levels (question 3), so stars and run length stay as they are. They become **four layers of two**: a normal
+A run stays 8 levels (the owner's decision), so stars and run length stay as they are. They become **four layers of two**: a normal
 wall, then a **boss wall**. Each layer has its own rock, light and rule.
 
 | Layer | Levels | Its rule |
@@ -131,7 +131,7 @@ or *about* Gems, as planet cards do for poker hands.
 ## 7. Forty charms
 
 Owner's rule: a new charm needs its own mechanic, never a plain bonus with a new name. Of today's 11, five stay as they
-are, and six that are only a bonus are reworked (question 4). 29 are new. Three rarities: Common (4 to 5 coins), Uncommon (6 to 7),
+are, and six that are only a bonus are reworked (the owner said yes). 29 are new. Three rarities: Common (4 to 5 coins), Uncommon (6 to 7),
 Rare (8 to 9). Prices and numbers below are first tries for the bots.
 
 **Kept (5):** Canary, Prospector, Lucky Strike, Steady Hands, Last Light.
@@ -271,10 +271,11 @@ owner and friends have played.
 
 **Not in this plan**: more than one starting miner, daily runs, an endless mode, multiplayer.
 
-## 11. For the owner to decide
+## 11. The owner's decisions (2026-12-26)
 
-1. **Shall the building start**, with stage 1?
-2. **How hard?** Suggested: careful play wins about half of runs.
-3. **How long is a run?** Suggested: 8 levels, as now, in four layers. The other way is 12 (two walls and a boss a
-   layer), which is half as long again and would raise a full run from 60 stars to 80.
-4. **May the six plain charms change?** Suggested: yes, for new runs only.
+| Question | Decision |
+|---|---|
+| Start building? | **Yes, all stages in order.** One pull request at a time, merged when its gate passes; screenshots of the new look at stage 3 |
+| How hard? | **Careful play wins about half of runs** |
+| How long is a run? | **8 levels**, in four layers of a normal wall and a boss wall. 60 stars for a full run, as now |
+| May the six plain charms change? | **Yes, all six**, for new runs only |
