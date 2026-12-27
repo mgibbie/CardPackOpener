@@ -167,7 +167,21 @@ function strainerContinuation() {
 	const rest = seq.slice(top.i).map(o => ({ ...o }));
 	return { map: world.current?.name || null, rest, frames: frames.map((f, n) => n === frames.length - 1 ? { label: '__tbresume__', i: 0 } : f) };
 }
-export function startScriptedBattle(trainerId, scriptLabel, talker) {
+// one mon of a trainer's team, with the moves the decomp gives it unless its level was raised for a rematch
+function teamMon(e, level, ownMoves) {
+	const mon = battleBuildMon(e.s, level, battle.data);
+	if (mon && e.moves?.length && ownMoves) {
+		mon.moves = e.moves.map(id => {
+			const mv = battle.data.moves[id];
+			return mv ? { id, name: mv.name, pp: mv.pp, maxPp: mv.pp } : null;
+		}).filter(Boolean);
+		if (!mon.moves.length) mon.moves = [{ id: 'tackle', name: 'Tackle', pp: 35, maxPp: 35 }];
+	}
+	return mon;
+}
+// `other`: a second trainer who fights beside the first (SINNOH's two-on-two battles): both teams, turn about, so
+// each side of the double opens with one of each
+export function startScriptedBattle(trainerId, scriptLabel, talker, other) {
 	if (!S.party || !leadMon(S.party)) { Story.setVar('VAR_RESULT', 1); return 'skip'; }
 	// SINNOH's Elite Four and Champion are ordinary people you talk to, so their battles start here and not at a
 	// trainer's sight line (main.js trainers.onEngage, where the other Leagues' eight-badge gate sits): same gate
@@ -208,17 +222,13 @@ export function startScriptedBattle(trainerId, scriptLabel, talker) {
 	};
 	const foeLevel = (e) => baseLevel(e) + bump;
 	if (team?.party?.length) {
-		foeParty = team.party.map(e => {
-			const mon = battleBuildMon(e.s, foeLevel(e), battle.data);
-			if (mon && e.moves?.length && !bump) {
-				mon.moves = e.moves.map(id => {
-					const mv = battle.data.moves[id];
-					return mv ? { id, name: mv.name, pp: mv.pp, maxPp: mv.pp } : null;
-				}).filter(Boolean);
-				if (!mon.moves.length) mon.moves = [{ id: 'tackle', name: 'Tackle', pp: 35, maxPp: 35 }];
-			}
-			return mon;
-		}).filter(Boolean);
+		foeParty = team.party.map(e => teamMon(e, foeLevel(e), !bump)).filter(Boolean);
+	}
+	const team2 = other ? S.trainerTeams[other.replace(/^TRAINER_/, '')] : null;
+	if (team2?.party?.length) {
+		const theirs = team2.party.map(e => teamMon(e, inScaledRegion() ? routeTrainerLevel(e.l) : e.l, true)).filter(Boolean), first = foeParty;
+		foeParty = [];
+		for (let i = 0; i < Math.max(first.length, theirs.length); i++) foeParty.push(...[first[i], theirs[i]].filter(Boolean));
 	}
 	if (!foeParty.length && roster?.party?.length) {
 		foeParty = roster.party.map(e => battleBuildMon(e.s, foeLevel(e), battle.data)).filter(Boolean);
@@ -240,13 +250,19 @@ export function startScriptedBattle(trainerId, scriptLabel, talker) {
 		defeatText: '', money: high * 8,
 		boss: BOSS_CLASSES.has(className), // gym leaders / E4 / champions via scripts
 	};
-	battle.endSpec = { kind: 'strainer', script: talker?.ev?.script || null, ...strainerContinuation() };
+	if (team2) {
+		info.displayName += ' & ' + [team2.class !== className && team2.class, team2.name].filter(Boolean).join(' ');
+		info.double = true;
+		info.money *= 2;
+	}
+	const beat = [trainerId, other].filter(t => /^TRAINER_/.test(t || ''));
+	battle.endSpec = { kind: 'strainer', beat, script: talker?.ev?.script || null, ...strainerContinuation() };
 	battle.startTrainer(S.party, foeParty, info, result => {
 		if (result === 'victory') {
 			Story.setVar('VAR_RESULT', 1);
 			S.lastBattleOutcome = B_OUTCOME_WON;
 			if (talker && trainers.list.includes(talker)) trainers.markDefeated(talker);
-			if (/^TRAINER_/.test(trainerId || '')) setTrainerBeaten(trainerId, true);   // what goto_if_defeated reads
+			beat.forEach(t => setTrainerBeaten(t, true));   // what goto_if_defeated reads
 			saveParty(S.party);
 			// badge/crown; the script's own speech announces it. A battle started by a
 			// MAP script has no talker — the FRLG Champion's walk-in (ChampionsRoom

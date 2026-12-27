@@ -172,8 +172,8 @@ try {
 // a cell open in ANY of its layouts is reachable at some point
 const ALT = new Map();
 try {
-	const patches = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/maplayout_data.json'), 'utf8')).patches || {};
-	for (const [stem, labels] of Object.entries(patches)) {
+	const patches = f => Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld', f), 'utf8')).patches || {});
+	for (const [stem, labels] of [...patches('maplayout_data.json'), ...patches('sinnoh_lost_data.json')]) {
 		const id = idOfStem(stem);
 		if (!id) continue;
 		for (const ops of Object.values(labels)) for (const op of ops) {

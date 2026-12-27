@@ -591,7 +591,7 @@ export class Cutscene {
 					break;
 				case 'hideobj': { const a = this._actor(op.who); if (a) a.hidden = true; ctx.hideObj?.(op.who); break; }
 				case 'showobj': { const a = this._actor(op.who); if (a) a.hidden = false; if (ctx.showObj?.(op.who) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break; }
-				case 'setobjxy': ctx.setObjXy?.(op.who, op.x, op.y); break;
+				case 'setobjxy': ctx.setObjXy?.(op.who, resolveValue(op.x), resolveValue(op.y)); break;
 			// script-run marts (department-store floors, the Battle Frontier mart,
 			// most Johto/Kanto clerks): the transpile dropped the decomp's item-list
 			// pointer, so this opens the standard shop. Waits like a message so the
@@ -642,13 +642,45 @@ export class Cutscene {
 				// (restored by tools/gen_multichoice.mjs): fill the {STR_VAR_n} a later
 				// message prints — "PLAYER received the {STR_VAR_1} from the KARATE MASTER."
 				// bufferleadmonspeciesname: the lead's SPECIES ("Oh? Your VENOMOTH…", Slateport)
-				case 'buffer': setStrVar(op.dst, op.kind === 'leadspecies' ? (ctx.leadMonSpeciesName?.() ?? null) : bufferText(op)); break;
+				case 'buffer': setStrVar(op.dst, op.kind === 'leadspecies' ? (ctx.leadMonSpeciesName?.() ?? null) : op.kind === 'string' ? resolveText(ctx, op.src) : bufferText(op)); break;
 				// FireRed/Emerald multichoice (restored by tools/gen_multichoice.mjs): the
 				// menu WAITS for the player; the pick lands in VAR_RESULT before the
 				// switch that follows reads it. No UI -> no answer is invented.
 				case 'multichoice':
 					if (ctx.multichoice?.(op) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
 					break;
+				// ---- the commands SINNOH's source adds (tools/sinnoh_transpile.py) ----
+				// `dynmultipush` / `dynmultistack`: a menu built line by line, each line answering its own number
+				case 'menupush': (c.menu = c.menu || []).push({ text: op.text, id: resolveValue(op.id) }); break;
+				case 'menu': {
+					const lines = c.menu || []; c.menu = null;
+					const onPick = v => { setVar('VAR_RESULT', lines[v] ? lines[v].id : v); this.resume(); };
+					if (ctx.multichoice?.({ options: lines.map(l => resolveText(ctx, l.text)), ignoreB: op.ignoreB, prompt: op.prompt, onPick }) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
+					break;
+				}
+				case 'coincount': setVar(op.store, ctx.coins?.() ?? 0); break;
+				case 'slots': if (ctx.slots?.() === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break;
+				case 'getplayerxy': setVar(op.x, ctx.player?.tx ?? 0); setVar(op.y, ctx.player?.ty ?? 0); break;
+				case 'gettime': { const d = new Date(); setVar('VAR_0x8000', d.getHours()); setVar('VAR_0x8001', d.getMinutes()); setVar('VAR_0x8002', d.getSeconds()); break; }
+				// `finditem`: an item lying there, given with its own line
+				case 'finditem': {
+					const g = giveArgs(op); setVar('VAR_RESULT', g.id ? 1 : 0); if (!g.id) break;
+					ctx.giveItem?.(g.id, g.n);
+					ctx.dialog.open(normalizeText(`{PLAYER} found ${g.n > 1 ? g.n + ' ' : 'one '}${bufferText({ kind: 'item', src: op.item })}!`, ctx)); this._advance(); c.sub = { kind: 'say' }; return;
+				}
+				case 'decorspace': setVar('VAR_RESULT', 1); break;   // (a decoration is owned or not: there is always room)
+				case 'givedecor': {
+					const d = /^VAR_/.test(op.decor) ? getVar(op.decor) : op.decor, ok = /^DECOR_/.test(d); setVar('VAR_RESULT', ok ? 1 : 0); if (!ok) break;
+					ctx.giveDecor?.(d);
+					if (!op.say) break;
+					ctx.dialog.open(normalizeText(`{PLAYER} obtained the ${symbolName(d, /^DECOR_/)}!`, ctx)); this._advance(); c.sub = { kind: 'say' }; return;
+				}
+				// `multi_2_vs_2` / `multi_fixed_2_vs_2`: two trainers at once, each with a line for losing
+				case 'battle2':
+					this._advance();
+					c.program.__tb__ = [{ op: '__battle', trainer: op.a, with: op.b }, { op: '__wontext', text: op.loseA }, { op: '__wontext', text: op.loseB }, { op: 'return' }].filter(o => o.op !== '__wontext' || o.text);
+					this._goto('__tb__', true);
+					continue;
 				case 'prompt':
 					setVar('VAR_RESULT', 1);
 					if (ctx.prompt?.() === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
@@ -657,7 +689,7 @@ export class Cutscene {
 				// `compare VAR_RESULT` that follows. It was unhandled entirely, so that
 				// comparison read whatever the last script had left in the var — an item
 				// gate could pass with an empty bag, or refuse with a full one.
-				case 'hasitem': setVar(op.store || 'VAR_RESULT', ctx.hasItem?.(itemId(op.item)) ? 1 : 0); break;
+				case 'hasitem': setVar(op.store || 'VAR_RESULT', ctx.hasItem?.(itemId(op.item), Math.max(1, +resolveValue(op.count) || 1)) ? 1 : 0); break;
 				// `random N` picks 0..N-1 into VAR_RESULT — the Game Corner's chatter,
 				// the Trick House prizes. Dropped before, so the branch after it read a
 				// stale var and always took one arm.
@@ -785,7 +817,7 @@ export class Cutscene {
 					continue;
 				}
 				case '__battle':
-					if (ctx.startBattle?.(op.trainer) === 'wait') { this._advance(); c.sub = { kind: 'battle' }; return; }
+					if (ctx.startBattle?.(op.trainer, op.with) === 'wait') { this._advance(); c.sub = { kind: 'battle' }; return; }
 					break;
 				case '__wontext':
 					// only shown after a win; on a loss the script was already stopped
@@ -1103,6 +1135,7 @@ function bufferText(op) {
 			return op.kind === 'itemplural' && !/S$/.test(n) ? n + 'S' : n;
 		}
 		case 'move': return typeof v === 'string' && /^MOVE_/.test(v) ? symbolName(v, /^MOVE_/) : null;
+		case 'decor': return typeof v === 'string' && /^DECOR_/.test(v) ? symbolName(v, /^DECOR_/) : null;
 		case 'number': { const n = resolveValue(v); return Number.isFinite(+n) ? String(+n) : null; }
 		// bufferstdstring: FireRed's fixed strings (script_menu.c gStdStringPtrs)
 		case 'std': return typeof v === 'string' && /^STDSTRING_/.test(v) ? (STD_STRINGS[v] || symbolName(v, /^STDSTRING_/)) : null;

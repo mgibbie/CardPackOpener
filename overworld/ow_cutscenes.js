@@ -6,9 +6,11 @@ import { META } from './engine.js';
 import * as Story from './events.js';
 import { battle, cutscene, dialog, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { crystalObjectEvent } from './crystal_object_consts.js';
+import { decoFlag } from './decorations.js';
 import { dexMilestoneCheck } from './ow_follower.js';
 import { buildMonForGift } from './ow_gamecorner.js';
 import { shopMenu } from './ow_menukeys.js';
+import { slotsMenu } from './ow_minigames.js';
 import { MART_EXTRAS } from './mart_extras.js';
 import { startScriptedWildBattle } from './ow_scaling.js';
 import { S } from './ow_state.js';
@@ -101,10 +103,10 @@ export function cutsceneCtx(talker, scriptLabel) {
 		playerName: (localStorage.getItem('magepunk_name') || 'PLAYER'),
 		rivalName: (localStorage.getItem('magepunk_rival') || 'GARY'),
 		giveItem: (id, n) => { Bag.addItem(id, n); Bag.registerName(id, (id || '').toUpperCase()); },
-		takeItem: (id, n) => { Bag.consume(id); },
+		takeItem: (id, n = 1) => { for (let k = 0; k < n; k++) if (!Bag.consume(id)) break; },
 		// `checkitem` — the condition behind every item turn-in in the Crystal
 		// scripts (the MACHINE PART, the LOST ITEM, the PASS, the BICYCLE check).
-		hasItem: (id) => !!id && Bag.count(id) > 0,
+		hasItem: (id, n = 1) => !!id && Bag.count(id) >= n,
 		partyCount: () => (S.party || []).length,   // givemon reports party-vs-box into VAR_RESULT
 		// Crystal's yes/no box, answered with the closing key the way every other
 		// prompt in this port is (Z = yes, X = no), stored where the branch reads it.
@@ -196,7 +198,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 		},
 		setMetatile: (x, y, tile, impassable) => world.setMetatile(x, y, tile, impassable), // tile edits: not yet applied to the web layout
 		changeBlock: op => { const c = op.cells || []; [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([dx, dy], q) => { if (c[q] != null) world.setGridValue(op.x + dx, op.y + dy, c[q]); }); },
-		startBattle: trainerId => startScriptedBattle(trainerId, scriptLabel, talker),
+		startBattle: (trainerId, other) => startScriptedBattle(trainerId, scriptLabel, talker, other),
 		trainerDefeated: trainerId => trainerBeaten(trainerId),          // goto_if_defeated (events.js)
 		setTrainerFlag: (trainerId, on) => setTrainerBeaten(trainerId, on), // settrainerflag / cleartrainerflag
 		wildBattle: (species, level) => startScriptedWildBattle(species, level),
@@ -215,6 +217,10 @@ export function cutsceneCtx(talker, scriptLabel) {
 		coins: () => Bag.getCoins(),                  // Crystal checkcoins / takecoins
 		spendCoins: n => { Bag.spendCoins(n); },
 		giveCoins: n => { Bag.addCoins(n); },
+		// a Game Corner machine: the slots open, and the script goes on when you leave them
+		slots: () => { slotsMenu.open = true; slotsMenu.game = null; slotsMenu.msg = null; slotsMenu.fromScript = true; return 'wait'; },
+		// a decoration from SINNOH: yours for good, and where CRYSTAL has the same doll it stands in that room too
+		giveDecor: d => { Story.setFlag('own_' + d.toLowerCase()); const f = decoFlag(d.replace(/^DECOR_/, 'DECO_')); if (f) Story.setFlag(f); },
 		// the next MAP_DYNAMIC warp goes here (an elevator's floor, set by its script)
 		// setmaplayoutindex: runMapSetupScripts swaps it in (World.setLayout)
 		setMapLayout: id => { S.pendingLayout = id; },

@@ -147,6 +147,9 @@ export const LOCKED_WARPS = {
 	"SealedChamber_OuterRoom": [
 		"10,2"
 	],
+	"SinnohPokemonLeague_ChampionRoom": [
+		"6,2"
+	],
 	"SixIsland_RuinValley": [
 		"24,24"
 	],

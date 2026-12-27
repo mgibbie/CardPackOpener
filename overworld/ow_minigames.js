@@ -5,7 +5,7 @@ import * as Bag from './bag.js';
 import { buildMon as battleBuildMon } from './battle.js';
 import * as BUI from './ow_menuskin.js';   // the menus' Balatro-style kit (battleui's API; the battle scene keeps battleui.js)
 import { Journal } from './journal.js';
-import { battle, dialog, evolution, hud, npcs, sctx, world } from './ow_core.js';
+import { battle, cutscene, dialog, evolution, hud, npcs, sctx, world } from './ow_core.js';
 import { menuChrome } from './ow_menus.js';
 import { S } from './ow_state.js';
 import { healParty, leadMon, saveParty } from './party.js';
@@ -158,11 +158,16 @@ export function hillPrizeTalk() {
 // slots (slots.js, pure logic) now spins beside it. Left/Right sets the bet
 // (1-3 coins), Z spins and then freezes each reel in turn; payout is the
 // middle row times the bet.
-export const slotsMenu = { open: false, game: null, bet: 1, msg: null, lastTick: 0 };
+export const slotsMenu = { open: false, game: null, bet: 1, msg: null, lastTick: 0, fromScript: false };
 export function slotsKey(k) {
 	const s = slotsMenu;
 	if (k === 'x' || k === 'Escape') {
-		if (!s.game || s.game.done) { s.open = false; gcMenu.open = true; return; }
+		if (!s.game || s.game.done) {
+			s.open = false;
+			if (s.fromScript) { s.fromScript = false; cutscene.resume(); }   // (a machine on the floor: its script goes on)
+			else gcMenu.open = true;
+			return;
+		}
 		return; // no walking away mid-spin
 	}
 	if (!s.game || s.game.done) {

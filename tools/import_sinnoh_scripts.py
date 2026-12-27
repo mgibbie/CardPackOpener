@@ -5,6 +5,14 @@
 # data/strings/Sinnoh<Map>.json. Only Sinnoh's files are written; nothing of another region is touched.
 #
 #   python tools/import_sinnoh_scripts.py [--write]
+#
+# --lost: the scripts are read a second time with the commands the transpiler drops put back (tools/sinnoh_transpile.py),
+# and the labels that differ are written to overworld/sinnoh_lost_data.json, which the game lays over the scripts as they
+# load (overworld/sinnoh_lost.js). It stops on a command nobody has answered for. --check: writes nothing, and fails if
+# that file is not what the source gives. The file is made against the scripts as they are in overworld/data: run it again
+# after a --write.
+#
+#   python tools/import_sinnoh_scripts.py --lost [--check]
 import json
 import os
 import shutil
@@ -21,9 +29,15 @@ STAGED = os.path.join(MP66, 'Reference', 'sinnoh-staged', 'data', 'maps')
 DATA = os.path.join(REPO, 'overworld', 'data')
 WRITE = '--write' in sys.argv
 
-tmp = tempfile.mkdtemp(prefix='sinnoh_scripts_')
-try:
-    r = subprocess.run([sys.executable, os.path.join(MP66, 'tools', 'transpile_scripts.py'), STAGED, tmp], capture_output=True, text=True)
+LOST = os.path.join(REPO, 'overworld', 'sinnoh_lost_data.json')
+
+
+def build(tmp, restored=False):
+    """Every Sinnoh map's scripts and strings, into tmp. restored: with the commands the transpiler drops."""
+    env = {**os.environ, 'MAGEPUNK66': MP66}
+    ours = os.path.join(HERE, 'sinnoh_transpile.py')
+    r = subprocess.run([sys.executable] + ([ours, 'maps'] if restored else [os.path.join(MP66, 'tools', 'transpile_scripts.py')]) + [STAGED, tmp],
+                       capture_output=True, text=True, env=env)
     if r.returncode:
         sys.exit(r.stdout + r.stderr)
     print(r.stdout.strip().split('\n')[0])
@@ -104,8 +118,8 @@ try:
                 if f.endswith(('.inc', '.s')):
                     other.update(LBL.findall(open(os.path.join(d, f), encoding='utf-8', errors='replace').read()))
     sh_out, sh_str = os.path.join(tmp, 'shared.json'), os.path.join(tmp, 'shared_strings.json')
-    r2 = subprocess.run([sys.executable, os.path.join(HERE, 'shared_transpile.py'), os.path.dirname(STAGED), sh_out, sh_str],
-                        capture_output=True, text=True, env={**os.environ, 'MAGEPUNK66': MP66})
+    r2 = subprocess.run([sys.executable] + ([ours, 'shared'] if restored else [os.path.join(HERE, 'shared_transpile.py')]) + [os.path.dirname(STAGED), sh_out, sh_str],
+                        capture_output=True, text=True, env=env)
     if r2.returncode:
         sys.exit(r2.stdout + r2.stderr)
     pool, text, home = {}, {}, {}
@@ -141,6 +155,11 @@ try:
                     out += [a for a in o.get('args', []) if isinstance(a, str) and a in pool]
         return out
 
+    def texts(o):
+        k = o.get('op')
+        return {'msg': [o.get('text')], 'trainerbattle': o.get('args', []), 'menupush': [o.get('text')], 'battle2': [o.get('loseA'), o.get('loseB')],
+                'buffer': [o.get('src')] if o.get('kind') == 'string' else [], 'multichoice': [o.get('prompt')], 'menu': [o.get('prompt')]}.get(k, [])
+
     pulled = 0
     for stem, d in files.items():
         todo = [t for v in list(d.values()) if isinstance(v, list) for t in targets(v)]
@@ -159,7 +178,7 @@ try:
             for o in v if isinstance(v, list) else []:
                 if not isinstance(o, dict):
                     continue
-                for a in ([o.get('text')] if o.get('op') == 'msg' else []) + (o.get('args', []) if o.get('op') == 'trainerbattle' else []):
+                for a in texts(o):
                     if isinstance(a, str) and a not in st and a in text:
                         st[a] = text[a]
                         sadd = True
@@ -185,11 +204,16 @@ try:
                 if isinstance(o, dict) and o.get('op') == 'warp' and isinstance(o.get('map'), str) and o['map'] not in ('NONE',)                         and o['map'] not in map_index and ('MAP_' + o['map']) not in map_index and not o['map'].startswith('MAP_DYNAMIC'):
                     o['was'] = o['map']
                     o['map'] = 'NONE'
+                    for k in ('x', 'y', 'coord'):   # (a NONE warp with a coordinate means "reload this map")
+                        o.pop(k, None)
                     nowhere += 1
                     hit = True
         if hit:
             json.dump(d, open(os.path.join(sd, f), 'w', encoding='utf-8'))
     print('warps to a map that was not imported, made no-ops:', nowhere)
+
+
+def install(tmp):
     n = {'scripts': 0, 'strings': 0}
     for kind in ('scripts', 'strings'):
         d = os.path.join(tmp, kind)
@@ -210,5 +234,54 @@ try:
                 idx.update({k: v for k, v in add.items() if k.startswith('Sinnoh')})
             json.dump(idx, open(ip, 'w', encoding='utf-8'), separators=(',', ':'))
     print('import_sinnoh_scripts:', json.dumps(n), 'written' if WRITE else '(dry run)')
+
+
+def tree(root, kind):
+    d = os.path.join(root, kind)
+    return {f[:-5]: json.load(open(os.path.join(d, f), encoding='utf-8')) for f in sorted(os.listdir(d)) if f.startswith('Sinnoh') and f.endswith('.json')}
+
+
+def lost(tmp):
+    """The labels (and the few lines of text) the restored scripts have and the game's do not."""
+    live, full = tree(DATA, 'scripts'), tree(tmp, 'scripts')
+    said, says = tree(DATA, 'strings'), tree(tmp, 'strings')
+    unknown = sorted({o['cmd'].split(' ')[0] + '   (' + stem + ' ' + lab + ': ' + o['cmd'] + ')'
+                      for stem, d in full.items() for lab, ops in d.items() if isinstance(ops, list) for o in ops if isinstance(o, dict) and o.get('op') == '__lost'})
+    if unknown:
+        sys.exit('commands nobody answered for (tools/sinnoh_transpile.py):\n  ' + '\n  '.join(unknown))
+    patches, strings = {}, {}
+    for stem, d in full.items():
+        was = live.get(stem, {})
+        p = {k: v for k, v in d.items() if k != '__map__' and v != was.get(k)}
+        t = {k: v for k, v in says.get(stem, {}).items() if v != said.get(stem, {}).get(k)}
+        gone = [k for k in was if k not in d]
+        if gone:
+            sys.exit(stem + ': the restored scripts lost ' + ', '.join(gone))
+        if p:
+            patches[stem] = p
+        if t:
+            strings[stem] = t
+    rows = ['"patches":{\n' + ',\n'.join(json.dumps(k) + ':' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in patches.items()) + '\n}',
+            '"strings":' + json.dumps(strings, ensure_ascii=False, separators=(',', ':'))]
+    out = '{\n' + ',\n'.join(rows) + '\n}\n'
+    print('restored: %d labels on %d maps, %d lines of text' % (sum(map(len, patches.values())), len(patches), sum(map(len, strings.values()))))
+    if '--check' in sys.argv:
+        with open(LOST, encoding='utf-8') as f:
+            if f.read() != out:
+                sys.exit('overworld/sinnoh_lost_data.json is not what the source gives: run python tools/import_sinnoh_scripts.py --lost')
+        print('sinnoh_lost_data.json is current')
+    else:
+        with open(LOST, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(out)
+
+
+tmp = tempfile.mkdtemp(prefix='sinnoh_scripts_')
+try:
+    if '--lost' in sys.argv:
+        build(tmp, restored=True)
+        lost(tmp)
+    else:
+        build(tmp)
+        install(tmp)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)

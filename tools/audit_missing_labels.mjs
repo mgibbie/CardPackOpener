@@ -97,6 +97,7 @@ const readJ = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); }
 const shared = readJ(path.join(D, 'shared_scripts.json'), { scripts: {}, strings: {} });
 const mc = readJ(path.resolve('overworld/multichoice_data.json'), { patches: {}, shared: {} });
 const sv = readJ(path.resolve('overworld/crystal_scriptvar_data.json'), {});
+const sn = readJ(path.resolve('overworld/sinnoh_lost_data.json'), {}).patches || {};   // SINNOH's dropped commands (sinnoh_lost.js): its labels replace the raw ones
 const overlay = WRITE ? { scripts: {}, strings: {} } : readJ(OVERLAY, { scripts: {}, strings: {} });
 const ev = fs.readFileSync(path.resolve('overworld/events.js'), 'utf8');
 const commonStubs = new Set([...ev.matchAll(/^\t([A-Za-z0-9_]+):\s*\[/gm)].map(m => m[1]));
@@ -121,7 +122,7 @@ function audit() {
 	const missing = new Map();   // label -> { game, maps:Set }
 	for (const f of fs.readdirSync(path.join(D, 'scripts')).filter(f => f.endsWith('.json'))) {
 		const stem = f.replace(/\.json$/, '');
-		const own = readJ(path.join(D, 'scripts', f), {});
+		const own = { ...readJ(path.join(D, 'scripts', f), {}), ...(sn[stem] || {}) };
 		const mapJ = readJ(path.join(D, 'maps', stem + '_map.json'), null);
 		const game = gameOf(stem, mapJ);
 		const local = new Set([...Object.keys(own), ...Object.keys(mc.patches?.[stem] || {}), ...Object.keys(svOf(stem))]);
