@@ -236,9 +236,9 @@ Rare (8 to 9). Prices and numbers below are first tries for the bots.
 | Charm | What it does |
 |---|---|
 | Second Wind | When a streak of 4 or more breaks, the next ore starts at half of it, not at 1 |
-| Strongbox | Go up with a streak unbroken and it carries on to the next wall |
+| Strongbox | Your run of ore waits in it when you go up; the first ore of the next wall scores with all of it, once |
 | Follow the Vein | An ore touching the last ore you dug counts as two in the streak |
-| Ladder | Ore dug in climbing order (Copper, Silver, Gold, Gem) adds 3 Mult a step; a step down starts the climb again |
+| Ladder | Ore dug in climbing order (Copper, Silver, Gold, Gem) adds 2 Mult a step; a step down starts the climb again |
 | Blind Faith | An ore touching no open tile adds 4 to the streak |
 | Echoing Pick | Every fourth ore in a streak scores twice |
 | Patience | An empty dig stores its place in the streak: the next ore adds 1 more for each one stored |
@@ -280,6 +280,42 @@ Rare (8 to 9). Prices and numbers below are first tries for the bots.
 | Apprentice | Does what the charm to its left does |
 
 Total: 5 + 6 + 29 = 40. This list is meant to be argued with: the owner and friends can strike or add any of them before stage 6.
+
+### What stage 6 built (rules 6, 2026-12-27)
+
+- **The six reworks and the thirteen new charms**: 24 charms in all with the five that were kept. Runs in progress and old replays keep
+  the charms as they were.
+- **Changed from the tables above**: Gem Cutter scores its Gold and Gems at once, and scores the difference each time your Mult goes
+  higher on that wall, so no points are held back until the end. Geologist counts gas you have not found, so the Chips can give a hint.
+  The Surveyor's tile is chosen before the first dig, and gas that was there moves to a place no number tells of yet.
+- **Two charms are used by hand**, once a wall: the Dowsing Rod and the Surveyor. They stand beside the belt while they can be used, and
+  are taken in hand with the same click, tap, key or button as a tool.
+- **What a charm holds for the next ore** (Strongbox, Second Wind, Patience, Ladder, Echoing Pick, Gem Cutter) stands under the Mult.
+- **Two boss walls ask for less.** Without the plain bonuses, careful play fell under the aim, so the target of level 4 went from 250 to
+  215 and that of level 8 from 1,080 to 1,000 (before each boss's own share).
+
+| Aim | Measured (bots) | Met? |
+|---|---|---|
+| Careful wins 45-55% | 45.3% of 600 | Yes, at the low end |
+| Middling wins 10-20% | 13.8% of 400 | Yes |
+| Random never wins | 0 | Yes |
+
+How often careful play wins when it is given one charm for free in the first shop (300 runs each, so give or take 6 points; with none: 46.0%):
+
+| Charm | Wins | | Charm | Wins | | Charm | Wins |
+|---|---|---|---|---|---|---|---|
+| Lucky Strike | 64.3% | | Prospector | 57.0% | | Last Light | 45.0% |
+| Strongbox | 64.3% | | Blind Faith | 56.7% | | Second Wind | 44.0% |
+| Patience | 64.0% | | Follow the Vein | 56.3% | | Dowsing Rod | 43.7% |
+| Geologist | 63.0% | | Mule | 54.7% | | Echo | 43.3% |
+| Steady Hands | 61.3% | | Moth | 53.7% | | Blaster | 42.3% |
+| Ladder | 61.0% | | Loupe | 53.3% | | Piggy Bank | 40.0% |
+| Gem Cutter | 59.3% | | Canary | 52.3% | | | |
+| Old Map | 57.3% | | Surveyor | 51.3% | | | |
+| Copper Top | 46.7% | | Echoing Pick | 46.3% | | | |
+
+Four are over the 15 points of stage 7 (Lucky Strike, Strongbox, Patience, Geologist) and are looked at again there. The charms at the
+bottom show no gain with the bots, which may be the charms or how the bots use them: a bot does not use what the Rod says well.
 
 ## 8. The look
 

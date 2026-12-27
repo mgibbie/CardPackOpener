@@ -1,7 +1,7 @@
 // deepvein_lib.mjs — what Deepvein's suites share: what two tables must agree on, and the moves the browser suites play
 // inside the page (sent to it as text: no closures). The page-side moves read the wall itself (the run's own state on
 // the player's page): they are a test's way to get somewhere, not how the game is played.
-export const sig = (v) => JSON.stringify({ l: v.level, p: v.phase, s: v.score, c: v.coins, cells: v.cells.map((c) => (c ? c.k + c.gas + '/' + c.ore + '/' + c.sum + (c.hid ? 'h' : '') : '_')).join(''), ch: v.charms, la: v.lamps, dy: v.dynamite, be: [v.belt, v.timber, v.assay, v.peek, v.bags, v.rows, v.cols], h: v.hard, ha: v.haul, re: v.reached, pay: v.pay, pk: v.pack, b: [v.boss, v.ahead, v.comes, v.water, v.turn, v.noise, v.heart, v.halves, v.half, v.fools], says: v.cells.map((c) => (c ? [c.some, c.far] : 0)), d: v.digs, st: v.streak, n: v.n, o: v.offers });
+export const sig = (v) => JSON.stringify({ l: v.level, p: v.phase, s: v.score, c: v.coins, cells: v.cells.map((c) => (c ? c.k + c.gas + '/' + c.ore + '/' + c.sum + (c.hid ? 'h' : '') : '_')).join(''), ch: v.charms, la: v.lamps, dy: v.dynamite, be: [v.belt, v.timber, v.assay, v.peek, v.bags, v.rows, v.cols], kit: v.kit, h: v.hard, ha: v.haul, re: v.reached, pay: v.pay, pk: v.pack, b: [v.boss, v.ahead, v.comes, v.water, v.turn, v.noise, v.heart, v.halves, v.half, v.fools], says: v.cells.map((c) => (c ? [c.some, c.far, c.best] : 0)), d: v.digs, st: v.streak, n: v.n, o: v.offers });
 /** One move: 'best' digs a hidden ore, and goes up as soon as it may; 'worst' digs a rock tile that opens nothing else (the level ends out of digs, and the belt is used up). Returns the phase. */
 export const step = (G, how) => {
 	const E = G.E, S = G.S;

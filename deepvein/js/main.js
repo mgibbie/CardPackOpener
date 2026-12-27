@@ -47,8 +47,11 @@ function mark(i) {
 }
 // ---- the belt. A tool in hand is a mode: dynamite's is 'blast' (as it was before there was a belt), any other's its id
 const modeOf = (id) => (id === 'dynamite' ? 'blast' : id);
+/** The charms that are used like a tool, once a wall: the engine's action (and the mode) -> the charm, and may it still? */
+const BY_HAND = { rod: { id: 'rod', can: (V) => !V.kit.rod }, survey: { id: 'surveyor', can: (V) => V.kit.survey } };
+const byHand = (V) => (V.kit && V.phase === 'play' ? Object.keys(BY_HAND).filter((t) => V.charms.includes(BY_HAND[t].id) && BY_HAND[t].can(V)) : []);
 /** The tool in hand ({id, name, aim, text}), or null: the pick is. */
-const inHand = (V) => (!V.belt || mode === 'dig' || mode === 'mark' ? null : E.TOOLS[mode === 'blast' ? 'dynamite' : mode] || null);
+const inHand = (V) => (!V.belt || mode === 'dig' || mode === 'mark' ? null : BY_HAND[mode] ? { ...E.charmsOf(V.rev)[BY_HAND[mode].id], aim: true } : E.TOOLS[mode === 'blast' ? 'dynamite' : mode] || null);
 /** Takes the tool of that slot in hand; the one already there is put away. */
 function hold(slot) {
 	const V = ctx.V, id = V.belt && V.belt[slot];
@@ -57,9 +60,10 @@ function hold(slot) {
 	mode = mode === modeOf(id) ? 'dig' : modeOf(id);
 	sfx.select(); ctx.render();
 }
-/** The next thing in hand: the pick, then each kind of tool on the belt. */
+function holdCharm(t) { if (!playing(ctx.V) || !ctx.canPlay()) return; mode = mode === t ? 'dig' : t; sfx.select(); ctx.render(); }
+/** The next thing in hand: the pick, each kind of tool on the belt, then the charms that are used by hand. */
 function nextInHand() {
-	const V = ctx.V, all = V.belt ? ['dig', ...new Set(V.belt.map(modeOf))] : V.dynamite > 0 ? ['dig', 'blast'] : ['dig'];
+	const V = ctx.V, all = V.belt ? ['dig', ...new Set(V.belt.map(modeOf)), ...byHand(V)] : V.dynamite > 0 ? ['dig', 'blast'] : ['dig'];
 	if (all.length < 2) { sfx.error(); ctx.toast(V.belt ? 'No tools: the shop sells them' : 'No dynamite'); return; }
 	mode = all[(all.indexOf(mode) + 1) % all.length];
 	sfx.select(); ctx.render();
@@ -72,6 +76,8 @@ function reach(V, at) {
 	if (t === 'dynamite') return near;
 	if (t === 'sandbag') return near.filter((i) => !V.cells[i]);
 	if (t === 'flare') return [at];
+	if (t === 'rod') return V.cells[at] && !'#~'.includes(V.cells[at].k) ? [at] : [];
+	if (t === 'survey') return V.cells[at] ? [] : [at];
 	if (t === 'drill') return E.drillLine(at, (i) => !!V.cells[i] && V.cells[i].k === '#');
 	if (t === 'sifter') return V.cells.map((_, i) => i).filter((i) => i % E.W === at % E.W || ((i / E.W) | 0) === ((at / E.W) | 0));
 	return [];
@@ -79,7 +85,7 @@ function reach(V, at) {
 function useTool(i) {
 	const was = mode, t = inHand(ctx.V);
 	mode = 'dig';
-	const r = ctx.act(was === 'blast' ? { t: 'blast', at: i } : { t: 'tool', id: was, at: t && t.aim ? i : -1 });
+	const r = ctx.act(was === 'blast' || BY_HAND[was] ? { t: was, at: i } : { t: 'tool', id: was, at: t && t.aim ? i : -1 });
 	if (!r.ok) { mode = was; ctx.render(); }
 }
 function use(i, how = mode) {
@@ -107,6 +113,26 @@ function goUp() {
 	ctx.act({ t: 'up' });
 }
 const tiles = (n) => n + (n === 1 ? ' tile' : ' tiles');
+/** What the charms remember for the ore to come: [the charm, what it says]. */
+function props(V) {
+	const k = V.kit, has = (id) => V.charms.includes(id), out = [];
+	if (V.timber) out.push(['timber', `Timber${V.timber > 1 ? ' x' + V.timber : ''}: the next empty dig breaks nothing`]);
+	if (!k || V.phase !== 'play') return out;
+	if (k.box) out.push(['strongbox', `Strongbox: your next ore scores with ${k.box} more in a row`]);
+	if (k.wind) out.push(['wind', `Second Wind: your next ore is number ${k.wind} in a row`]);
+	if (k.stored) out.push(['patience', `Patience: your next ore counts ${k.stored} more`]);
+	if (has('ladder') && k.rung >= 0) out.push(['ladder', `Ladder: +${E.RUNG * k.climb} Mult, last ore ${Object.values(E.ORES)[k.rung].name}`]);
+	if (has('echopick')) { const n = E.PICK - (k.run % E.PICK); out.push(['echopick', n === 1 ? 'Echoing Pick: your next ore scores twice' : `Echoing Pick: ${n} ore until one scores twice`]); }
+	if (has('cutter') && k.top > 1) out.push(['cutter', `Gem Cutter: Gold and Gems score at x${k.top}`]);
+	return out;
+}
+/** What a charm holds now, said under its rule. */
+const holds = (V, id) => (!V.kit ? '' : id === 'piggy' && V.kit.took ? ` In it: ${coins(V.kit.took * 2 + V.kit.bosses)}.` : id === 'pack' && V.kit.spare && V.phase === 'play' ? ` This wall: +${V.kit.spare}.` : '');
+/** What the charms did in the newest action. */
+function charmDid(V, L) {
+	const seen = (L.shown || []).map((i) => known(V, i)), gas = seen.filter((c) => c === '*').length, ore = seen.find(isOre);
+	return (L.twice ? '. Twice, for the Echoing Pick' : '') + (L.more ? `. Gem Cutter: ${pop('bal-t-attn', '+' + E.fmt(L.more), 280)}` : '') + (gas ? `. The Moth found gas${gas > 1 ? ' in ' + tiles(gas) : ''}` : '') + (ore ? `. Echo: ${E.ORES[ore].name} found` : '');
+}
 /** What the boss did after the newest dig. */
 function bossDid(L) {
 	const b = L.boss, n = b ? b.tiles.length : 0;
@@ -137,16 +163,17 @@ function say(V) {
 	const out = V.belt && V.phase === 'play' && V.digs <= 0 && !V.reached ? '. No digs left: use a tool' : '';
 	if (!L || L.level !== V.level) return V.phase !== 'play' ? '' : V.boss ? 'Boss wall: ' + esc(E.BOSSES[V.boss].name) : V.layer === 4 ? 'It is dark: one number, gas and ore together' : `${chip('gas', 2)} gas beside that tile. ${chip('ore', 3)} ore beside it.`;
 	const first = V.reached && !L.haul && prevReached === false ? '. Target reached!' : '';
-	if (L.t === 'tool') return toolDid(V, L) + bossDid(L) + first + out;
-	if (L.t === 'blast') return (L.gained ? `Blast: ${E.fmt(L.gained)} Chips of ore collected` : 'Blast: no ore there') + (L.haul ? ', ' + coins(L.haul) + ' to the haul' : '') + bossDid(L) + first + out;
+	if (L.t === 'rod') return L.far ? `Dowsing Rod: the nearest Gold or Gem is ${L.far} ${L.far === 1 ? 'step' : 'steps'} away` : 'Dowsing Rod: no Gold or Gem is hidden here';
+	if (L.t === 'tool') return toolDid(V, L) + charmDid(V, L) + bossDid(L) + first + out;
+	if (L.t === 'blast') return (L.gained ? `Blast: ${E.fmt(L.gained)} Chips${L.got ? ` from ${L.got.length} ore in a row` : ' of ore collected'}` : 'Blast: no ore there') + charmDid(V, L) + (L.haul ? ', ' + coins(L.haul) + ' to the haul' : '') + bossDid(L) + first + out;
 	if (L.cracked) return (hardOf(V, L.at) === 'g' ? 'Cracked: there is gas inside' : 'Cracked: it is safe. Dig it again to open it') + bossDid(L) + out;
 	if (L.held) return 'Gas! The sandbags held it: no lamp lost' + bossDid(L) + out;
 	if (L.hit) return (L.saved ? 'Gas! The canary took it: no lamp lost' : 'Gas! A lamp went out') + (V.reached ? ', and the haul is gone' : '') + bossDid(L) + out;
 	if (L.found === 'H') return 'The Heart of the Mountain!' + first;
 	if (L.found === 'f') return 'Fool’s gold: worth nothing' + (L.timber ? '. The timber held your run' : '') + out;
-	if (L.haul) return `${E.ORES[L.found].name}: ${coins(L.haul)} to the haul` + bossDid(L);
-	if (isOre(L.found)) return `${E.ORES[L.found].name}: ${pop('bal-t-blue', L.chips, 60)} x ${pop('bal-t-red', L.mult, 140)} = ${pop('bal-t-attn', E.fmt(L.gained), 230)}` + bossDid(L) + first + out;
-	return (L.opened.length > 1 ? `Nothing here: a pocket of ${L.opened.length} tiles opened` : 'Nothing here') + (L.timber ? '. The timber held your run' : '') + bossDid(L) + out;
+	if (L.haul) return `${E.ORES[L.found].name}: ${coins(L.haul)} to the haul` + charmDid(V, L) + bossDid(L);
+	if (isOre(L.found)) return `${E.ORES[L.found].name}: ${pop('bal-t-blue', L.chips, 60)} x ${pop('bal-t-red', L.mult, 140)} = ${pop('bal-t-attn', E.fmt(L.gained), 230)}` + charmDid(V, L) + bossDid(L) + first + out;
+	return (L.opened.length > 1 ? `Nothing here: a pocket of ${L.opened.length} tiles opened` : 'Nothing here') + (L.timber ? '. The timber held your run' : '') + charmDid(V, L) + bossDid(L) + out;
 }
 const NAMES = { '.': 'nothing in there', '*': 'gas in there', f: 'fool’s gold in there', H: 'the Heart is in there', c: 'copper in there', s: 'silver in there', g: 'gold in there', m: 'a diamond in there' };
 /** What the tool just used did. */
@@ -164,7 +191,7 @@ function render(V) {
 	const key = V.run + ':' + V.level;
 	if (marksFor !== key) { marks = {}; marksFor = key; }
 	for (const i of Object.keys(marks)) if (V.cells[i]) delete marks[i];
-	if (!play || (V.belt && mode !== 'mark' && mode !== 'dig' && !V.belt.some((id) => modeOf(id) === mode))) mode = 'dig';
+	if (!play || (V.belt && mode !== 'mark' && mode !== 'dig' && !V.belt.some((id) => modeOf(id) === mode) && !byHand(V).includes(mode))) mode = 'dig';
 	const held = inHand(V), goods = E.goodsOf(V.rev), charms = E.charmsOf(V.rev);
 	const layer = V.layer || 1, wave = Math.max(1, ...[...fresh].map((i) => apart(V.last ? V.last.at : -1, i))), wait = (i) => Math.round(apart(V.last ? V.last.at : -1, i) * Math.min(30, 120 / wave));
 	document.body.dataset.layer = layer;
@@ -179,7 +206,7 @@ function render(V) {
 		${V.half ? `<div class="dv-side2" id="dv-halves">${V.halves.map((n, k) => `<div><span class="dv-hint">${k ? 'Right' : 'Left'} ${E.fmt(n)}</span>${bar(n, V.half)}</div>`).join('')}</div>` : bar(V.score, V.target)}`));
 	if (V.pay) el.left.appendChild(h('div', 'bal-panel dv-pay', `<div class="sr-stat"><span>Haul</span><b class="bal-t-money" id="dv-haul">${V.haul}</b></div>
 		<div class="dv-hint">Going up pays ${[[V.pay.base, 'for the level'], [V.pay.boss, 'for the boss'], [V.pay.digs, 'for digs left'], [V.pay.haul, 'haul'], [V.pay.piggy, 'Piggy Bank']].filter((x) => x[0]).map((x) => x.join(' ')).join(' + ')}. Ore adds to the haul. Gas empties it.</div>`));
-	el.left.appendChild(h('div', 'bal-panel', `<div class="dv-calc"><span>Next ore</span><span class="dv-mult" id="dv-mult">x${V.mult}</span></div><div class="dv-links" aria-hidden="true">${links(V)}</div><div class="dv-hint">${V.streak ? V.streak + ' ore in a row' : 'Ore in a row raises Mult'}</div>${V.timber ? `<div class="dv-prop" id="dv-timber">${pic('timber')}<span>Timber${V.timber > 1 ? ' x' + V.timber : ''}: the next empty dig breaks nothing</span></div>` : ''}`));
+	el.left.appendChild(h('div', 'bal-panel', `<div class="dv-calc"><span>Next ore</span><span class="dv-mult" id="dv-mult">x${V.mult}</span></div><div class="dv-links" aria-hidden="true">${links(V)}</div><div class="dv-hint">${V.streak ? V.streak + ' ore in a row' : 'Ore in a row raises Mult'}</div><div class="dv-props" id="dv-props">${props(V).map(([id, s]) => `<div class="dv-prop" data-prop="${id}">${pic(id)}<span>${s}</span></div>`).join('')}</div>`));
 	el.left.appendChild(h('div', 'bal-panel', `<div class="sr-stat"><span>${pic('pick')} Digs</span><b class="bal-t-blue" id="dv-digs">${V.digs}</b></div>
 		${V.belt ? '' : `<div class="sr-stat"><span>${pic('dynamite')} Dynamite</span><b class="bal-t-attn" id="dv-dyn">${V.dynamite}</b></div>`}
 		<div class="sr-stat"><span>${pic('coin')} Coins</span><b class="bal-t-money" id="dv-coins">${V.coins}</b></div>
@@ -194,7 +221,7 @@ function render(V) {
 	const ch = h('div', 'bal-panel');
 	ch.appendChild(h('div', 'sr-stat', `<span>Charms</span><span class="bal-muted">${V.charms.length}/${E.MAX_CHARMS}</span>`));
 	const list = h('div', 'dv-charms');
-	V.charms.forEach((id, i) => list.appendChild(ownRow(charms[id], shop && can && 'b-sell', () => ctx.act({ t: 'sell', i }))));
+	V.charms.forEach((id, i) => list.appendChild(ownRow(charms[id], shop && can && 'b-sell', () => ctx.act({ t: 'sell', i }), false, E.sellPrice(V, id), holds(V, id))));
 	if (!V.charms.length) list.appendChild(h('div', 'bal-muted', 'None yet: the shop sells them.'));
 	if (V.pack) list.appendChild(h('div', 'dv-charm', `${pic('bigpack')}<span><b>Bigger Pack x${V.pack}</b>+${V.pack} ${V.pack === 1 ? 'dig' : 'digs'} every level</span>`));
 	for (const p of V.assay ? Object.values(E.PAPERS) : []) if (V.assay[p.ore]) list.appendChild(h('div', 'dv-charm is-paper', `${pic(p.id)}<span><b>${esc(p.name)}${V.assay[p.ore] > p.chips ? ' x' + V.assay[p.ore] / p.chips : ''}</b>${esc(E.ORES[p.ore].name)} is worth +${V.assay[p.ore]} Chips</span>`));
@@ -229,6 +256,7 @@ function render(V) {
 			else if (THING[c.k]) { cls += ' is-ore'; inner = pic(THING[c.k], 'dv-gem'); }
 			if (!c.hid && c.k !== '*') inner += says(c);
 			if (fresh.has(i) && !c.hid) { cls += ' is-new'; inner += `<i class="dv-pic dv-break" style="${rockSpot(layer, i)}"></i>` + (struck && struck.blast ? '<i class="dv-flash"></i>' : ''); }
+			if (V.kit && V.kit.rod && V.kit.rod.at === i && !c.hid) inner += chip('rod', V.kit.rod.far);
 			if (V.last && V.last.at === i && V.last.level === V.level) cls += ' is-last';
 		} else if (inside && hard === '.') { cls += ' is-peek'; inner = inside === '*' ? pic('gas', 'dv-in-gas') : inside === '.' ? pic('safe', 'dv-in-safe') : pic(ORE_PIC[inside] || THING[inside], 'dv-in-ore'); }
 		else if (marks[i]) inner = marks[i] === 'g' ? pic('mark_gas', 'dv-mark-g') : pic('mark_ore', 'dv-mark-o');
@@ -237,6 +265,7 @@ function render(V) {
 		if (bag) inner += pic('sandbag', 'dv-bag');
 		if (!c && play) cls += tooFar(V, i) ? ' is-far' : V.boss === 'flood' && V.turn === 1 && ((i / E.W) | 0) === E.H - 1 - V.water ? ' is-next' : '';
 		if (hard !== '.') { cls += hard === 'h' ? ' is-hard' : ' is-hard is-cracked'; look = hard === 'h' ? 'hard' : 'cracked'; }
+		if (struck && struck.shown.includes(i)) cls += ' is-new';
 		if (struck && V.last.at === i) {
 			if (struck.crack) cls += ' is-new';
 			if (!struck.blast) inner += pic(struck.saved ? 'canary' : struck.held ? 'sandbag' : struck.tool || 'pick', 'dv-swing');
@@ -280,7 +309,7 @@ function render(V) {
 		if (V.reached) modes.append(btn(`${pic('up')}Go up <span class="dv-count">+${V.pay.all}</span>${pic('coin')}`, 'bal-green b-up', goUp));
 		under.appendChild(modes);
 		if (held) under.appendChild(toolText(held));
-		else under.appendChild(h('div', 'dv-hint dv-keys', `Arrows move · ${keyLabel('confirm')} dig · ${keyLabel('context')} mark · ${V.belt ? V.belt.length ? keyLabel('prev') + ' or 1 to ' + E.BELT + ' takes a tool · ' : '' : keyLabel('secondary') + ' blast · '}${V.reached ? keyLabel('next') + ' go up · ' : ''}${keyLabel('menu')} menu · a right click marks`));
+		else under.appendChild(h('div', 'dv-hint dv-keys', `Arrows move · ${keyLabel('confirm')} dig · ${keyLabel('context')} mark · ${V.belt ? V.belt.length ? keyLabel('prev') + ' or 1 to ' + E.BELT + ' takes a tool · ' : byHand(V).length ? keyLabel('prev') + ' takes a charm in hand · ' : '' : keyLabel('secondary') + ' blast · '}${V.reached ? keyLabel('next') + ' go up · ' : ''}${keyLabel('menu')} menu · a right click marks`));
 	}
 
 	// ---- right: the shop, what the wall holds
@@ -312,19 +341,18 @@ function render(V) {
 	// (the Long Dark's tiles do not read as the layer says)
 	if (V.layer && !shop) el.right.appendChild(h('div', 'bal-panel dv-where', `${V.boss === 'longdark' ? '' : `<b>${E.LAYERS[V.layer - 1].name}</b><div>${esc(E.LAYERS[V.layer - 1].text)}.</div>`}<b>${E.LAYOUTS[V.layout].name}</b><div>${esc(E.shapeText(V))}.</div>`));
 	if (V.comes && !V.boss) el.right.appendChild(bossPanel(V, 'is-ahead'));
-	const copper = V.charms.includes('copper'), cutter = V.charms.includes('cutter'), geo = V.charms.includes('geologist') ? 15 : 0;
-	const worth = (k) => ((k === 'c' && copper ? 40 : E.ORES[k].chips) + (V.assay ? V.assay[k] : 0)) * ((k === 'g' || k === 'm') && cutter ? 2 : 1) + geo;
-	el.right.appendChild(h('div', 'bal-panel', `<div class="dv-legend" id="dv-legend">${Object.values(E.ORES).map((o) => `${gem(o.id)}<span>${esc(o.name)} <span class="bal-t-blue">${worth(o.id)} Chips</span></span>`).join('')}
+	el.right.appendChild(h('div', 'bal-panel', `<div class="dv-legend" id="dv-legend">${Object.values(E.ORES).map((o) => `${gem(o.id)}<span>${esc(o.name)} <span class="bal-t-blue">${E.oreChips(V, o.id)} Chips</span></span>`).join('')}
 		${chip('gas', 2)}<span>tiles beside it that still hide <span style="color:#ff7b70">gas</span></span>
 		${V.boss === 'longdark' ? chip('ore', '+') + '<span>some <span style="color:#f3b958">ore</span> beside it</span>' : chip('ore', 3) + '<span>tiles beside it that still hide <span style="color:#f3b958">ore</span></span>'}
 		${V.boss === 'blackout' ? chip('ask', '?') + '<span>too old to read</span>' : ''}${V.boss === 'heart' && !V.heart ? chip('far', 3) + '<span>steps to the Heart</span>' : ''}
 		${(V.layer === 2 || V.layer === 4) && V.boss !== 'longdark' ? chip('sum', 5) + '<span>gas and ore <span style="color:#a9d8ff">together</span></span>' : ''}
+		${V.kit && V.charms.includes('loupe') ? pic('gold_ore', '', '--s:15px') + '<span>in a corner: the best ore touching it</span>' : ''}${V.kit && V.kit.rod ? chip('rod', V.kit.rod.far) + '<span>steps to the nearest Gold or Gem, when you asked</span>' : ''}
 		${V.layer === 3 ? `<span class="dv-key is-hard" style="${tileStyle(3, 0, 'hard')}"></span>` + '<span>hard rock: two digs</span>' : ''}</div>`));
 	fly();
 }
 /** A charm or a tool one has: a line of a list; with a class, a button that sells it. brief: only its name */
-function ownRow(c, sell, go, brief) {
-	const row = h(sell ? 'button' : 'div', 'dv-charm', `${pic(c.id)}<span><b>${esc(c.name)}${sell ? ` <span class="dv-price">sell +${Math.floor(c.price / 2)}</span>` : ''}</b>${brief ? '' : esc(c.text)}</span>`);
+function ownRow(c, sell, go, brief, price = Math.floor(c.price / 2), more = '') {
+	const row = h(sell ? 'button' : 'div', 'dv-charm', `${pic(c.id)}<span><b>${esc(c.name)}${sell ? ` <span class="dv-price">sell +${price}</span>` : ''}</b>${brief ? '' : esc(c.text) + (more ? '.' + more : '')}</span>`);
 	if (sell) { row.type = 'button'; row.dataset.f = '1'; row.dataset.sfx = 'coin'; row.classList.add(sell); row.addEventListener('click', go); }
 	return row;
 }
@@ -343,10 +371,17 @@ function belt(V) {
 		b.addEventListener('click', () => hold(i));
 		row.appendChild(b);
 	}
+	for (const t of byHand(V)) {   // (the charms that are used: here until they were)
+		const c = E.charmsOf(V.rev)[BY_HAND[t].id], on = mode === t, b = h('button', 'dv-slot is-charm b-charm b-mode-' + t + (on ? ' is-on' : ''), pic(c.id));
+		b.type = 'button'; b.dataset.charm = c.id; b.title = `${c.name}: ${c.text}`; b.dataset.sfx = 'none';
+		b.setAttribute('aria-label', c.name); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+		b.addEventListener('click', () => holdCharm(t));
+		row.appendChild(b);
+	}
 	return row;
 }
 /** A tile's numbers, in words. */
-const reads = (c) => (c.sum != null ? c.sum + ' gas or ore beside it' : c.gas == null ? 'its numbers cannot be read' : c.gas + ' gas and ' + (c.ore != null ? c.ore : c.some ? 'some' : 'no') + ' ore beside it') + (c.far ? ', ' + c.far + (c.far === 1 ? ' step' : ' steps') + ' from the Heart' : '');
+const reads = (c) => (c.sum != null ? c.sum + ' gas or ore beside it' : c.gas == null ? 'its numbers cannot be read' : c.gas + ' gas and ' + (c.ore != null ? c.ore : c.some ? 'some' : 'no') + ' ore beside it') + (c.far ? ', ' + c.far + (c.far === 1 ? ' step' : ' steps') + ' from the Heart' : '') + (c.best ? ', the best ore beside it is ' + E.ORES[c.best].name : '');
 /** The chain of ore in a row: a link for each, the last ones when there are many; the links a miss broke are shown breaking. */
 const LINKS = 8;
 function links(V) {
@@ -379,11 +414,11 @@ function shown(prev, V) {
 	prevReached = !!prev.reached && prev.level === V.level;
 	const L = V.last, same = prev.level === V.level;
 	fresh = new Set(L.opened); dugAt = performance.now();
-	struck = { hit: !!L.hit, saved: !!L.saved, blast: L.t === 'blast', held: !!L.held, tool: L.t === 'tool' ? L.tool : '', shook: !!L.boss && L.boss.tiles.length > 0, crack: !!L.cracked, lost: same && !V.streak ? prev.streak : 0 };
+	struck = { hit: !!L.hit, saved: !!L.saved, blast: L.t === 'blast', held: !!L.held, tool: L.t === 'tool' ? L.tool : BY_HAND[L.t] ? BY_HAND[L.t].id : '', shown: L.shown || [], shook: !!L.boss && L.boss.tiles.length > 0, crack: !!L.cracked, lost: same && !V.streak ? prev.streak : 0 };
 	const ores = (L.opened || []).filter((i) => V.cells[i] && isOre(V.cells[i].k) && !V.cells[i].hid).map((i) => [i, V.cells[i].k]);
 	flying = ores.length && (L.gained || L.haul) ? { ores, to: L.haul && document.getElementById('dv-haul') ? 'dv-haul' : 'dv-score' } : null;
 	clearTimeout(freshTimer); freshTimer = setTimeout(() => { fresh = new Set(); struck = null; }, SHOW);
-	if (L.held) sfx.play('cardSlide1', 0.6, 0.8); else if (L.hit) sfx.error(); else if (L.t === 'tool' && !L.gained) sfx.play('cardSlide1', 1.2, 0.6); else if (V.last.gained) sfx.play('chips1', 1 + Math.min(1, V.last.mult * 0.08), 0.7); else sfx.play('cardSlide1', 0.9, 0.5);
+	if (L.held) sfx.play('cardSlide1', 0.6, 0.8); else if (L.hit) sfx.error(); else if ((L.t === 'tool' || L.t === 'rod') && !L.gained) sfx.play('cardSlide1', 1.2, 0.6); else if (V.last.gained) sfx.play('chips1', 1 + Math.min(1, V.last.mult * 0.08), 0.7); else sfx.play('cardSlide1', 0.9, 0.5);
 	if (L.boss) setTimeout(() => sfx.play('cardSlide1', 0.55, 0.8), 160);
 	if (V.last.pay || V.last.haul) setTimeout(() => sfx.coin(), 300);
 }
@@ -422,7 +457,7 @@ ctx = await startSolo({
 		<li>Gas puts out a lamp. You have ${E.LAMPS} lamps for the whole run.</li>
 		<li>Your belt holds ${E.BELT} tools. You begin with one ${pic('dynamite')} dynamite, which opens a tile and all 8 around it safely. Choose a tool under the wall, then the tile it is for. Each works once: ${Object.values(E.TOOLS).filter((t) => t.id !== 'dynamite').map((t) => `${pic(t.id)} <b>${t.name}</b>: ${t.text.replace(/^./, (c) => c.toLowerCase())}`).join('. ')}.</li>
 		<li>Reach the target before your digs run out. Then go up, or dig on: each ore adds coins to your haul (Copper and Silver ${E.HAUL.c}, Gold ${E.HAUL.g}, Diamond ${E.HAUL.m}), but gas empties the haul, and the last lamp still ends the run.</li>
-		<li>Going up pays ${E.BASE_PAY} coins, 1 for every 2 digs left, and the haul. The shop sells charms (${E.MAX_CHARMS} at most), tools, assay papers (one ore is worth more for the rest of the run), lamp oil and a bigger pack. Tools and charms sell back for half.</li>
+		<li>Going up pays ${E.BASE_PAY} coins, 1 for every 2 digs left, and the haul. The shop sells charms (${E.MAX_CHARMS} at most), tools, assay papers (one ore is worth more for the rest of the run), lamp oil and a bigger pack. Tools and charms sell back for half. Two charms are used by hand, once a wall: ${pic('rod')} <b>Dowsing Rod</b> and ${pic('surveyor')} <b>Surveyor</b>. They stand beside your belt until you use them.</li>
 		<li>The mine has four layers of two levels: ${E.LAYERS.map((l) => `<b>${l.name}</b>: ${l.text.replace(/^./, (c) => c.toLowerCase())}`).join('. ')}.</li>
 		<li>The second level of each layer is a boss wall, with a rule of its own. You see its name and its rule from the start of the layer. It pays ${E.BOSS_PAY} coins more, and the shop after it always has a charm that costs ${E.BOSS_CHARM} or more.</li>
 		<li>Mark is for your own notes (once: gas, twice: ore, three times: clear). A tile you marked as gas cannot be dug by mistake.</li>

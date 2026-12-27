@@ -10,7 +10,7 @@ const WORDS = [...Object.entries(E.BOSSES).map(([id, x]) => ['bosses', { id, ...
 
 await gameWiki({
 	id: ID,
-	min: { rules: 14, layers: 4, bosses: 11, shapes: 12, tiles: Object.keys(E.ORES).length + 8, levels: E.LEVELS, charms: 11, tools: 7, papers: 4, goods: 2 },
+	min: { rules: 14, layers: 4, bosses: 11, shapes: 12, tiles: Object.keys(E.ORES).length + 8, levels: E.LEVELS, charms: 24, tools: 7, papers: 4, goods: 2 },
 	more: async ({ page, A, J, M, go }) => {
 		const lost = Object.keys(GAME).flatMap((s) => GAME[s].filter((x) => !M.pages[s].includes(x)).map((x) => s + '/' + x)), extra = Object.keys(GAME).flatMap((s) => M.pages[s].filter((x) => !GAME[s].includes(x)).map((x) => s + '/' + x));
 		A(!lost.length && !extra.length, 'everything in the game is in the wiki, and nothing else', J([lost, extra]));
@@ -40,8 +40,18 @@ await gameWiki({
 		A(Object.values(seen).every((x) => x.figs >= 2) && seen.flare.peek >= 3 && seen.drill.peek >= 2 && seen.drill.blast === E.DRILL && seen.sandbag.bags >= 9 && seen.sifter.sift >= 6, 'and the pictures show it', J(seen));
 		const worth = []; for (const p of Object.values(E.PAPERS)) { await go(`#/${ID}/papers/${p.id}`); worth.push(await page.evaluate(() => [...document.querySelectorAll('#content > .gw .gw-rg-figs .gw-rg-sum .chips')].map((e) => +e.textContent))); }
 		A(Object.values(E.PAPERS).every((p, i) => J(worth[i]) === J([0, 1, 2].map((n) => E.ORES[p.ore].chips + n * p.chips))), 'papers are drawn with what they add', J(worth));
+		// what each charm's page draws: its picture, and at least two walls (the Mule and the Piggy Bank: a table)
+		const bare = [];
+		for (const c of Object.keys(E.CHARMS)) { await go(`#/${ID}/charms/${c}`); const r = await page.evaluate(() => { const g = document.querySelector('#content > .gw'); return [g.querySelectorAll('.gw-dv .dv-wall').length, g.querySelectorAll('table').length, g.textContent.includes('undefined') || g.textContent.includes('NaN')]; }); if ((c === 'pack' || c === 'piggy' ? !r[1] : r[0] < 2) || r[2]) bare.push([c, r]); }
+		A(!bare.length, 'each charm’s page shows it at work', J(bare));
+		const slim = []; for (const c of Object.keys(E.CHARMS)) if (c !== 'pack' && c !== 'piggy') { await go(`#/${ID}/charms/${c}`); const w = await page.evaluate(() => { const e = document.querySelector('.gw-page-art .dv-wall'); return e ? Math.round(e.getBoundingClientRect().width) : 0; }); if (w < 260) slim.push([c, w]); }
+		A(!slim.length, 'and its wall is drawn at a size to read, at the top of the page', J(slim));
+		await go(`#/${ID}/charms/loupe`); const best = await page.evaluate(() => document.querySelectorAll('.gw-rg-figs .dv-best').length);
+		await go(`#/${ID}/charms/rod`); const rod = await page.evaluate(() => document.querySelectorAll('.gw-rg-figs .n-rod').length);
+		await go(`#/${ID}/charms/piggy`); const pig = await page.evaluate(() => [...document.querySelectorAll('#content > .gw table tr')].map((r) => r.lastElementChild.textContent));
+		A(best >= 4 && rod >= 1 && pig.includes('2 coins') && pig.includes('19 coins'), 'the Loupe’s ore, the Dowsing Rod’s steps and the Piggy Bank’s price are there', J([best, rod, pig]));
 		// a charm's example: the same digs with it and without, played by the game's own rules
-		const same = m.ex.filter((e) => !(e.with.gained > e.without.gained) && !(e.with.pay > e.without.pay) && !(e.lamps[1] > e.lamps[0]));
-		A(m.ex.length >= 8 && !same.length, `each charm’s example shows it doing something (${m.ex.length})`, J(same));
+		const same = m.ex.filter((e) => !(e.score[1] > e.score[0]) && !(e.lamps[1] > e.lamps[0]) && !(e.knows[1] > e.knows[0]));
+		A(m.ex.length === Object.keys(E.CHARMS).length - 2 && !same.length, `each charm’s example shows it doing something (${m.ex.length})`, J(same));
 	},
 });

@@ -54,6 +54,14 @@ const ends = (S, r) => !!S && S.phase === r.phase && S.level === r.level && S.to
 	A(R4.length === 18 && R4.every((r) => r.acts.startsWith('vE')) && ['won', 'lost', 'play'].every((p) => R4.some((r) => r.phase === p)) && new Set(R4.flatMap((r) => [2, 4, 6, 8].filter((l) => l <= r.level).map((l) => E.bossFor(r.seed, l)))).size === 11, 'the pinned runs of rules 4: won, lost and left part way, every boss among them');
 	for (const r of R4) A(ends(E.replay(r.seed, r.acts), r), `${r.seed} (${r.by}) ends as it did: ${r.phase}, level ${r.level}, ${r.total}`);
 }
+// 3d. And of rules 5 (deepvein_records5.json), with its belt and its charms as they were
+{
+	const R5 = JSON.parse(fs.readFileSync(new URL('./deepvein_records5.json', import.meta.url), 'utf8'));
+	A(R5.length === 18 && R5.every((r) => r.acts.startsWith('vF')) && ['won', 'lost', 'play'].every((p) => R5.some((r) => r.phase === p)) && new Set(R5.flatMap((r) => [2, 4, 6, 8].filter((l) => l <= r.level).map((l) => E.bossFor(r.seed, l)))).size === 11 && R5.some((r) => /t[B-G]/.test(r.acts)), 'the pinned runs of rules 5: won, lost and left part way, every boss and the belt among them');
+	for (const r of R5) A(ends(E.replay(r.seed, r.acts), r), `${r.seed} (${r.by}) ends as it did: ${r.phase}, level ${r.level}, ${r.total}`);
+	const old = E.create('old-charms', 5), was = (id) => { const S = JSON.parse(J(old)); S.charms = [id]; return S; };
+	A(E.oreChips(was('copper'), 'c') === 40 && E.oreChips(was('geologist'), 's') === 55 && E.oreChips(was('cutter'), 'g') === 160 && E.digsFor(was('pack')) === E.digsFor(old) + 3 && Object.keys(E.charmsOf(5)).length === 11 && E.view(old).kit === undefined, 'the six charms of rules 5 do what they did');
+}
 // 4. Rules 2 are rules 1
 for (const r of RECORDS) A(ends(E.replay(r.seed, 'vC' + r.acts), r), `${r.seed}: the same under rules 2`);
 // 5. The bots: the same run twice, by the view alone, and as far apart as they should be
@@ -71,6 +79,8 @@ for (const r of RECORDS) A(ends(E.replay(r.seed, 'vC' + r.acts), r), `${r.seed}:
 	A(c4 >= 12 && c4 <= 31 && m4 >= 3 && m4 <= 23 && x4 === 0, `rules 4, as measured (54%, 11%, 0%): careful ${c4}/40, middling ${m4}/100, random ${x4}/40`);
 	const c5 = won('careful', 40, 5), m5 = won('middling', 100, 5), x5 = won('random', 40, 5);
 	A(c5 >= 13 && c5 <= 31 && m5 >= 3 && m5 <= 22 && x5 === 0, `rules 5, as measured (54%, 10%, 0%): careful ${c5}/40, middling ${m5}/100, random ${x5}/40`);
+	const c6 = won('careful', 40, 6), m6 = won('middling', 100, 6), x6 = won('random', 40, 6);
+	A(c6 >= 11 && c6 <= 30 && m6 >= 4 && m6 <= 26 && x6 === 0, `rules 6, as measured (45%, 14%, 0%): careful ${c6}/40, middling ${m6}/100, random ${x6}/40`);
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

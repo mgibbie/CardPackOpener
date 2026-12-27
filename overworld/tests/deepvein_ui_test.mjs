@@ -93,7 +93,7 @@ try {
 		const d0 = (await view(t)).dynamite;
 		await t.click('.b-offer[data-i="0"]'); await t.click('.b-offer[data-i="1"]'); await t.click('.b-offer[data-i="2"]');
 		const v3 = await view(t);
-		A(v3.charms.join() === 'geologist' && v3.dynamite === d0 + 1 && v3.pack === 1 && v3.coins === 26 && await t.ev(() => /Geologist/.test(document.querySelector('.dv-charms').textContent) && /Bigger Pack/.test(document.querySelector('.dv-charms').textContent) && /35 Chips/.test(document.getElementById('dv-legend').textContent)), 'a charm, a dynamite and a Bigger Pack are bought and shown (Copper now reads 35 Chips)');
+		A(v3.charms.join() === 'geologist' && v3.dynamite === d0 + 1 && v3.pack === 1 && v3.coins === 26 && await t.ev(() => /Geologist/.test(document.querySelector('.dv-charms').textContent) && /Bigger Pack/.test(document.querySelector('.dv-charms').textContent) && /20 Chips/.test(document.getElementById('dv-legend').textContent) && [...document.querySelectorAll('.dv-charms .dv-pic')].length >= 2), 'a charm, a dynamite and a Bigger Pack are bought and shown');
 		await t.click('.b-next');
 		const v4 = await view(t);
 		A(v4.level === 2 && v4.phase === 'play' && v4.score === 0 && v4.digs === E.DIGS[1] + 1 && v4.lamps === v3.lamps, 'Next level: a new wall, 1 more dig for the pack, the lamps as they were');
@@ -234,7 +234,7 @@ try {
 				await t.click('.b-slot[data-tool="timber"]');
 				A(await t.has('.b-use') && !(await t.has('.b-mode-mark')), 'a tool for no tile has a Use button');
 				await t.click('.b-use'); E.act(S, { t: 'tool', id: 'timber' });
-				A(await same(t, S) && await t.has('#dv-timber') && await t.has('.b-mode-mark'), 'timber: it stands beside the Mult until an empty dig');
+				A(await same(t, S) && await t.has('[data-prop="timber"]') && await t.has('.b-mode-mark'), 'timber: it stands beside the Mult until an empty dig');
 				await t.click('.b-slot[data-tool="coffee"]'); await t.click('.b-use'); E.act(S, { t: 'tool', id: 'coffee' });
 				A(await same(t, S) && /\+3 digs/.test(await says(t)), 'coffee: 3 more digs');
 			}
@@ -295,6 +295,80 @@ try {
 			await tap('.b-slot[data-tool="coffee"]'); await tap('.b-use'); E.act(S, { t: 'tool', id: 'coffee' });
 			A(await same(t, S), `${name}: Use drinks the coffee`);
 			A(!t.errors.length, `the belt, ${name}: no page errors`, t.errors);
+			await t.close();
+		}
+		// ---- the charms that are used by hand stand beside the belt: the Surveyor's free tile, the Dowsing Rod's one question
+		const hand = (S) => { S.belt = []; S.charms = ['rod', 'surveyor']; S.kit.survey = true; const i = cov(S, (c) => c === '.').pop(); S.wall = S.wall.slice(0, i) + 'm' + S.wall.slice(i + 1); return S; };   // (Topsoil has no Gem: one is put there)
+		const handed = (t, S) => G(t, (g, wall) => { g.S.wall = wall; g.S.belt = []; g.S.charms = ['rod', 'surveyor']; g.S.kit.survey = true; g.refresh(); }, S.wall);
+		const rodSays = (t, i) => t.ev((s) => { const e = document.querySelector(s + ' .n-rod'); return e ? +e.textContent : null; }, cell(i));
+		{
+			const [S, seed] = fresh('ui-hand', []); hand(S);
+			const t = await openGame(browser, PORT, 'deepvein', '?seed=' + seed);
+			await t.ready(); await t.click('.b-new'); await handed(t, S);
+			A(await t.ev(() => [...document.querySelectorAll('.b-charm')].map((e) => e.dataset.charm + (e.querySelector('.dv-pic') ? '' : '!')).join()) === 'rod,surveyor', 'the Rod and the Surveyor stand beside the belt, each with its picture');
+			const gas = cov(S, (c) => c === '*')[0];
+			await t.click('.b-mode-survey');
+			A(await mode(t) === 'survey' && await t.ev((x) => document.querySelector('.dv-tool-text').textContent.includes(x), E.CHARMS.surveyor.text), 'a click takes the Surveyor in hand, and says what it does');
+			await t.page.hover(cell(E.ENTRANCE)); await sleep(150);
+			A(!(await lit(t)).length, 'an open tile is not one to survey');
+			await t.click(cell(gas)); const r = E.act(S, { t: 'survey', at: gas });
+			A(r.ok && await same(t, S) && S.lamps === 3 && S.digs === E.view(E.create(seed)).digs && !(await t.has('.b-mode-survey')) && await mode(t) === 'dig', 'where gas was: it opens, no lamp and no dig spent, and the Surveyor is done for this wall', r);
+			const open = [...S.wall].findIndex((c, i) => S.open[i] === '1' && c === '.'), shut = cov(S, () => true)[0];
+			await t.click('.b-mode-rod'); await t.click(cell(shut));
+			A(await same(t, S) && await mode(t) === 'rod', 'the Rod asks about open tiles: a closed one is refused, and it stays in hand');
+			await t.click(cell(open)); E.act(S, { t: 'rod', at: open });
+			A(await same(t, S) && S.kit.rod.far > 0 && await rodSays(t, open) === S.kit.rod.far && !(await t.has('.b-charm')), 'the tile says how many steps away the nearest Gold or Gem is; the Rod is done for this wall', [S.kit.rod, await rodSays(t, open)]);
+			const dug = cov(S, (c, i) => c === '.' && S.hard[i] !== '1')[0]; await t.click(cell(dug)); E.act(S, { t: 'dig', at: dug });
+			A(await same(t, S) && await rodSays(t, open) === S.kit.rod.far, 'and still says it after the next dig');
+			A(!t.errors.length, 'the charms by hand: no page errors', t.errors);
+			await t.close();
+		}
+		{
+			// what a charm holds or shows, on the page
+			const t = await openGame(browser, PORT, 'deepvein', '?seed=ui-kit');
+			await t.ready(); await t.click('.b-new');
+			await G(t, (g) => { g.S.belt = []; g.S.charms = ['loupe']; g.refresh(); });
+			const best = await G(t, (g) => g.view().cells.map((c) => (c && c.best) || ''));
+			A(best.some(Boolean) && await t.ev((b) => b.every((c, i) => !!document.querySelector('.b-cell[data-i="' + i + '"] .dv-best') === !!c), best), 'the Loupe: the best ore touching a tile is drawn in its corner, and only there', best.join(''));
+			await G(t, (g) => { g.S.charms = ['strongbox', 'wind', 'patience', 'ladder', 'cutter']; Object.assign(g.S.kit, { box: 4, wind: 3, stored: 2, rung: 1, climb: 2, top: 5 }); g.refresh(); });
+			const lines = await t.ev(() => Object.fromEntries([...document.querySelectorAll('#dv-props [data-prop]')].map((e) => [e.dataset.prop, e.textContent + ' ' + (e.title || '') + ' ' + (e.getAttribute('aria-label') || '')])));
+			A(/4 more/.test(lines.strongbox) && /number 3/.test(lines.wind) && /2 more/.test(lines.patience) && /Silver/.test(lines.ladder) && /x5/.test(lines.cutter), 'what the charms hold for the next ore stands under the Mult', lines);
+			await toShop(t);
+			await G(t, (g) => { g.S.coins = 5; g.S.charms = ['piggy']; g.S.kit.took = 3; g.S.kit.bosses = 1; g.refresh(); });
+			A(await t.ev(() => /9/.test(document.querySelector('.b-sell').textContent) && /In it: 7 coins/.test(document.querySelector('.dv-charms').textContent)), 'the Piggy Bank shows what is in it, and sells for that and its own price', await t.ev(() => document.querySelector('.dv-charms').textContent));
+			await t.click('.b-sell');
+			A((await view(t)).coins === 14, 'and pays it');
+			A(!t.errors.length, 'what charms hold: no page errors', t.errors);
+			await t.close();
+		}
+		for (const how of ['key', 'pad']) {
+			const name = how === 'pad' ? 'controller' : 'keyboard', [S, seed] = fresh('ui-hand-' + how, []); hand(S);
+			const t = await openGame(browser, PORT, 'deepvein', '?seed=' + seed, { pad: how === 'pad' });
+			await t.ready(); await sleep(300); await t.press('down', how); await t.press('up', how); await t.press('confirm', how);
+			await waitFor(() => t.has('.dv-wall'), 3000); await handed(t, S);
+			let at = await G(t, (g) => g.table.cursor); const asked = at;   // (it starts on the open tile below the entrance)
+			await t.press('prev', how); await t.press('confirm', how); E.act(S, { t: 'rod', at });
+			A(S.kit.rod.far > 0 && await same(t, S) && await rodSays(t, asked) === S.kit.rod.far, `${name}: the Rod is taken in hand and asked with the same two buttons as a tool`);
+			for (let i = 0; i < 7 && S.open[at] !== '0'; i++) { await t.press('down', how); at = await G(t, (g) => g.table.cursor); }
+			await t.press('prev', how); await t.press('confirm', how); const r = E.act(S, { t: 'survey', at });
+			A(r.ok && await same(t, S), `${name}: and the Surveyor opens the tile under the cursor`, [at, r]);
+			A(!t.errors.length, `the charms by hand, ${name}: no page errors`, t.errors);
+			await t.close();
+		}
+		for (const [name, vp] of [['phone upright', PORTRAIT], ['phone on its side', LANDSCAPE]]) {
+			const [S, seed] = fresh('ui-hand-touch', []); hand(S);
+			const t = await openGame(browser, PORT, 'deepvein', '?seed=' + seed, { vp });
+			await t.ready(); await t.click('.b-new'); await handed(t, S);
+			await G(t, (g) => { g.S.belt = ['flare', 'drill', 'coffee', 'sandbag']; g.S.reached = true; g.refresh(); });
+			const fit = await t.ev(() => [...document.querySelectorAll('.dv-modes button')].map((e) => { const r = e.getBoundingClientRect(), q = document.createRange(); q.selectNodeContents(e); const i = q.getBoundingClientRect(); return { in: i.left >= r.left - 1 && i.right <= r.right + 1,  c: e.className, w: r.width, h: r.height, on: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, top: [[r.left + 3, r.top + 8], [r.right - 3, r.top + 8]].every(([x, y]) => e.contains(document.elementFromPoint(x, y))) }; }));
+			A(await t.inView('.dv-wall') && fit.length >= 7 && fit.every((f) => f.on && f.in && f.top && f.w >= 30 && f.h >= 40), `${name}: a full belt and both charms, all on the screen, none under another, their words inside them`, fit);
+			await G(t, (g) => { g.S.belt = []; g.S.reached = false; g.refresh(); });
+			const tap = async (s) => { const p = await t.ev((q) => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, s); await t.page.touchscreen.tap(p[0], p[1]); await sleep(200); };
+			const at = cov(S, (c) => c === '*')[0];
+			await tap('.b-mode-survey'); await tap(cell(at)); E.act(S, { t: 'survey', at });
+			await tap('.b-mode-rod'); await tap(cell(at)); E.act(S, { t: 'rod', at });
+			A(await same(t, S) && await rodSays(t, at) === S.kit.rod.far, `${name}: a tap takes each, a second tap uses it`);
+			A(!t.errors.length, `the charms by hand, ${name}: no page errors`, t.errors);
 			await t.close();
 		}
 		{
