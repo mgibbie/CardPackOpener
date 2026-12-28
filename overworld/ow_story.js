@@ -9,6 +9,8 @@ import { INIT_EVENTS } from './crystal_init_events.js';
 import { NEW_GAME_FLAGS } from './new_game_flags.js';
 import { SINNOH_NEW_GAME_FLAGS } from './sinnoh_newgame.js';
 import { runSinnohSpecial } from './ow_sinnoh.js';
+import * as Frontier from './frontier.js';
+import { runFrontierSpecial } from './ow_frontier_town.js';
 import { sinnohDexCounts } from './sinnoh_dex.js';
 import * as Daycare from './daycare.js';
 import { getImage, scriptBool } from './engine.js';
@@ -1311,6 +1313,8 @@ export function runSpecial(name, store, op) {
 	const living = () => (S.party || []).filter(m => m.curHP > 0);
 	// SINNOH's own (ow_sinnoh.js): its honey trees, roamers, daily picks, and the scripted wild battles
 	if (/^(Sinnoh(?!ChooseStarter)|SnWild)/.test(name || '')) { const r = runSinnohSpecial(name, set); if (r !== undefined) return r === null ? undefined : r; }
+	// the Battle Frontier's town (ow_frontier_town.js): its prizes, lounges, tutors and records
+	{ const r = runFrontierSpecial(name, set); if (r !== undefined) return r === null ? undefined : r; }
 	switch (name) {
 		// --- action specials ---
 		// Crystal names it HealParty; FireRed/Emerald name it HealPlayerParty. Only the
@@ -1360,7 +1364,7 @@ export function runSpecial(name, store, op) {
 		case 'ShowScrollableMultichoice': {
 			const sc = scrollOptions(Story.getVar('VAR_0x8004'));
 			if (!sc) return;
-			return startChoice({ options: sc.options, list: sc.name, ignoreB: false, default: 0 });
+			return startChoice({ options: sc.options, list: sc.name, ignoreB: false, default: 0, promptText: /^SCROLL_MULTI_BF_(?!RECEPTIONIST)/.test(sc.name) ? `You have ${Frontier.getBP()} BP.` : undefined });
 		}
 		// FireRed's elevators (field_specials.c). The floor you are on is the
 		// dynamic warp the elevator's door remembered when you walked in. None of

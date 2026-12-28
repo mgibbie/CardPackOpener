@@ -90,7 +90,7 @@ export const THINGS_TO_DO = [
 	{ label: 'GAME CORNER', where: 'Voltorb Flip — Celadon / Goldenrod' },
 	{ label: 'TRAINER HILL', where: 'Climb for the best time (Hoenn)' },
 	{ label: 'SHOAL CAVE', where: 'Time the tides for shells & a Shell Bell (Hoenn)' },
-	{ label: 'BATTLE FRONTIER', where: 'Battle facilities for BP (Hoenn)', done: () => Frontier.getBP() > 0 || Frontier.bestStreak() > 0 },
+	{ label: 'BATTLE FRONTIER', where: 'Battle facilities for BP (Hoenn, Sinnoh)', done: () => Frontier.getBP() > 0 || Frontier.bestStreak() > 0 },
 	{ label: 'ASYNC TRADES', where: 'Send & accept trade offers via the FRIENDS menu' },
 ];
 export function todoRows() {

@@ -199,6 +199,7 @@ const signAt = (x, y) => (world.current?.map?.bg_events || []).find(e => e.scrip
 //         talk-script flow, given to the Frontier tree as well)
 const WATER_TARGETS = [
 	{ item: 'wailmerpail', gfx: 'OBJ_EVENT_GFX_SUDOWOODO', label: 'BattleFrontier_OutsideEast_EventScript_WaterSudowoodo', ask: true },
+	{ item: 'wailmerpail', gfx: 'OBJ_EVENT_GFX_SUDOWOODO', label: 'Sn_BattleFrontier_OutsideEast_EventScript_WaterSudowoodo', ask: true },
 	{ item: 'squirtbottle', script: 'SudowoodoScript', label: 'SudowoodoScript.Fight', from: 1 },
 ];
 function facedObject() {

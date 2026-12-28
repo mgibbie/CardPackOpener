@@ -49,7 +49,7 @@ export const OW_RESET_KEYS = [
 	// the dex (national seen/caught + claimed milestones + the Unown-letter dex)
 	'magepunk_dex_v1', 'magepunk_dexclaims_v1', 'magepunk_unown_v1',
 	// Battle Frontier
-	'magepunk_bp', 'magepunk_frontier_best', 'magepunk_frontier_symbols',
+	'magepunk_bp', 'magepunk_frontier_best', 'magepunk_frontier_streaks', 'magepunk_frontier_symbols',
 	// Contest rank progress (ribbons + condition live on the mons themselves)
 	'magepunk_contest_v1',
 	// the POKeBLOCK CASE's 40 slots and the BERRY BLENDER's max-RPM records

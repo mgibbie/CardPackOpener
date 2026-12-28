@@ -223,22 +223,27 @@ export const lottoTicketString = n => String(n).padStart(5, '0');
 // facility each day: VAR_FRONTIER_MANIAC_FACILITY steps by the days passed, mod
 // FRONTIER_MANIAC_FACILITY_COUNT (10).
 export const FRONTIER_MANIAC_FACILITY_COUNT = 10;
+// (HOENN's and SINNOH's each have their own)
 export function updateFrontierManiac(days) {
-	Story.setVar('VAR_FRONTIER_MANIAC_FACILITY', ((Story.getVar('VAR_FRONTIER_MANIAC_FACILITY') | 0) + days) % FRONTIER_MANIAC_FACILITY_COUNT);
+	for (const v of ['VAR_FRONTIER_MANIAC_FACILITY', 'VAR_SINNOH_FRONTIER_MANIAC_FACILITY']) Story.setVar(v, ((Story.getVar(v) | 0) + days) % FRONTIER_MANIAC_FACILITY_COUNT);
+}
+// field_specials.c UpdateFrontierGambler: the next lounge's GAMBLER wants another of the 12 challenges won each day
+export const FRONTIER_GAMBLER_CHALLENGE_COUNT = 12;
+export function updateFrontierGambler(days) {
+	for (const v of ['VAR_FRONTIER_GAMBLER_CHALLENGE', 'VAR_SINNOH_FRONTIER_GAMBLER_CHALLENGE']) Story.setVar(v, ((Story.getVar(v) | 0) + days) % FRONTIER_GAMBLER_CHALLENGE_COUNT);
 }
 
 // clock.c UpdatePerDay: once per new day. Returns the days that passed (0: none).
 // (ClearDailyFlags rides along, on its own day marker: updateDailyFlags.)
 // Of the rest of UpdatePerDay, the port runs what it has a feature for: the
-// Mirage value, the SHOAL items, the LOTTERY number and the Frontier MANIAC.
+// Mirage value, the SHOAL items, the LOTTERY number and the Frontier's MANIAC and GAMBLER.
 // Not here, because nothing in the port reads them: UpdateDewfordTrendPerDay
 // (no trendy-phrase system; Common_EventScript_BufferTrendyPhrase is a stub),
 // UpdateTVShowsPerDay (no TV shows / mass outbreaks), UpdateWeatherPerDay (no
 // Route 119/123 weather cycle: map weather is a fixed table), UpdatePartyPokerusTime
 // (no POKeRUS), UpdateBirchState (prof_birch.inc's ProfBirch_EventScript_UpdateLocation
 // was never transpiled, so the call to it goes nowhere and VAR_BIRCH_STATE is read
-// by nothing), UpdateFrontierGambler (VAR_FRONTIER_GAMBLER_CHALLENGE is read only
-// by the unported ShowFrontierGambler* specials).
+// by nothing).
 export function updatePerDay(today = localDay(), rng = Math.random) {
 	updateDailyFlags(today);
 	const days = Story.getVar('VAR_DAYS') | 0;
@@ -254,6 +259,7 @@ export function updatePerDay(today = localDay(), rng = Math.random) {
 	const since = today - days;
 	updateMirageRnd(since);
 	updateFrontierManiac(since);
+	updateFrontierGambler(since);
 	Story.setFlag('FLAG_SYS_SHOAL_ITEM');            // SetShoalItemFlag
 	setRandomLotteryNumber(since, rng);
 	Story.setVar('VAR_DAYS', today);

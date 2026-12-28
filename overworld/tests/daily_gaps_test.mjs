@@ -104,6 +104,11 @@ if (has('getLotteryNumber') && has('updateFrontierManiac')) {
 	A(T.getLotteryNumber() === next && Story.getVar('VAR_FRONTIER_MANIAC_FACILITY') === 0, '1/3. ...and holds for the rest of that day');
 	T.updatePerDay(D + 4, rng);
 	A(Story.getVar('VAR_FRONTIER_MANIAC_FACILITY') === 3 && T.getLotteryNumber() !== next, '1/3. three days missed: the MANIAC steps 3, one new number');
+	// SINNOH's MANIAC keeps the same days, and the gambler of each region has his own twelve
+	const FV = ['VAR_SINNOH_FRONTIER_MANIAC_FACILITY', 'VAR_FRONTIER_GAMBLER_CHALLENGE', 'VAR_SINNOH_FRONTIER_GAMBLER_CHALLENGE'];
+	const was = FV.map(v => Story.getVar(v) | 0); T.updatePerDay(D + 5, rng);
+	A(FV.every((v, i) => (Story.getVar(v) | 0) === (was[i] + 1) % (i ? 12 : 10)), "1/3. SINNOH's MANIAC and both gamblers step a day too", JSON.stringify([was, FV.map(v => Story.getVar(v))]));
+	Story.setVar('VAR_FRONTIER_MANIAC_FACILITY', 3);
 	const held = T.getLotteryNumber();
 	T.updatePerDay(D + 2, rng);
 	A(T.getLotteryNumber() === held && Story.getVar('VAR_FRONTIER_MANIAC_FACILITY') === 3, '1/3. the clock set back: nothing');

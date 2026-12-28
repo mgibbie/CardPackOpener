@@ -12,5 +12,6 @@ export async function loadScrollMultichoice(getJSON) {
 // a list by name (SCROLL_MULTI_GLASS_WORKSHOP_VENDOR) or by its decomp number
 export function scrollOptions(v) {
 	const name = typeof v === 'number' ? DATA.byNumber[v] : String(v || '');
-	return name && DATA.lists[name] ? { name, options: DATA.lists[name] } : null;
+	// ({CLEAR_TO n} lines the Frontier's prices up in the original's window; here it is a gap)
+	return name && DATA.lists[name] ? { name, options: DATA.lists[name].map(o => String(o).replace(/\{CLEAR_TO [^}]*\}/g, '  ')) } : null;
 }
