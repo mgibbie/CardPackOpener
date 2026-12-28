@@ -193,7 +193,7 @@ html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !impo
 /* (the place's name and the weather's and terrain's plates sit under the top bar now, not under the arena's old edge) */
 #stage[data-phase="combat"] .ps-arena .ps-who { top: 112px; }
 #stage[data-phase="combat"] .ps-arena :is(.ps-wplate, .ps-tplate, .ps-rplate) { top: 148px; }
-#stage[data-phase="combat"] .ps-arena.has-weather .ps-tplate, #stage[data-phase="combat"] .ps-arena:is(.has-weather, .has-terrain) .ps-rplate { top: 180px; }
+#stage[data-phase="combat"] .ps-arena.has-weather .ps-tplate, #stage[data-phase="combat"] .ps-arena.has-weather .ps-rplate, #stage[data-phase="combat"] .ps-arena.has-terrain .ps-rplate { top: 180px; }
 #stage[data-phase="combat"] .ps-arena.has-weather.has-terrain .ps-rplate { top: 212px; }
 /* (the phone's tall screen: the enemy above, your Pokemon below, between the top bar and the hand) */
 #stage.portrait[data-phase="combat"] .ps-arena { flex-direction: column-reverse; justify-content: space-around; align-items: center; padding: 236px 10px 372px; }
@@ -201,7 +201,7 @@ html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !impo
 #stage.portrait[data-phase="combat"] .ps-arena .ps-unit { width: 230px; }
 #stage.portrait[data-phase="combat"] .ps-arena .ps-who { top: 196px; }
 #stage.portrait[data-phase="combat"] .ps-arena :is(.ps-wplate, .ps-tplate, .ps-rplate) { top: 232px; }
-#stage.portrait[data-phase="combat"] .ps-arena.has-weather .ps-tplate, #stage.portrait[data-phase="combat"] .ps-arena:is(.has-weather, .has-terrain) .ps-rplate { top: 264px; }
+#stage.portrait[data-phase="combat"] .ps-arena.has-weather .ps-tplate, #stage.portrait[data-phase="combat"] .ps-arena.has-weather .ps-rplate, #stage.portrait[data-phase="combat"] .ps-arena.has-terrain .ps-rplate { top: 264px; }
 #stage.portrait[data-phase="combat"] .ps-arena.has-weather.has-terrain .ps-rplate { top: 232px; left: auto; right: 12px; transform: none; max-width: 236px; white-space: normal; }   /* (a third plate under the two would lie on what the enemy is about to do) */
 
 /* ================================================================ P2: THE HAND IS A FAN
