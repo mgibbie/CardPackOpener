@@ -680,6 +680,7 @@ export class Cutscene {
 					if (!op.animate) { ctx.setFlashLevel?.(op.level); break; }
 					if (ctx.animateFlash?.(op.level) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
 					break;
+				case 'setweather': ctx.setSky?.(op.weather); break;
 				case 'coincount': setVar(op.store, ctx.coins?.() ?? 0); break;
 				case 'slots': if (ctx.slots?.() === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break;
 				case 'getplayerxy': setVar(op.x, ctx.player?.tx ?? 0); setVar(op.y, ctx.player?.ty ?? 0); break;

@@ -375,7 +375,7 @@ export class Battle {
 		for (const m of [...party, ...(partner?.party || [])]) { this.revertMega(m); this.clearVolatiles(m); delete m.battleCrits; }
 		// the map's weather is worth a line — it changes the fight
 		if (this.active.weather?.kind) {
-			const wmsg = { rain: 'Rain pours down.', sandstorm: 'A sandstorm rages.', hail: 'Hail pelts down.', sun: 'The sunlight is harsh.' };
+			const wmsg = { rain: 'Rain pours down.', sand: 'A sandstorm rages.', hail: 'Hail pelts down.', sun: 'The sunlight is harsh.' };
 			this.pushMsg(wmsg[this.active.weather.kind] || '');
 		}
 

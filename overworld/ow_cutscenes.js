@@ -16,6 +16,7 @@ import { shopMenu } from './ow_menukeys.js';
 import { slotsMenu } from './ow_minigames.js';
 import { MART_EXTRAS } from './mart_extras.js';
 import { animateFlash, setFlashLevel } from './ow_render.js';
+import { setSky } from './ow_weather.js';
 import { startScriptedWildBattle } from './ow_scaling.js';
 import { S } from './ow_state.js';
 import { runSpecial, setTrainerBeaten, specialWait, startScriptedBattle, trainerBeaten } from './ow_story.js';
@@ -240,6 +241,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 		// a Game Corner machine: the slots open, and the script goes on when you leave them
 		slots: () => { slotsMenu.open = true; slotsMenu.game = null; slotsMenu.msg = null; slotsMenu.fromScript = true; return 'wait'; },
 		setFlashLevel: level => setFlashLevel(level),                    // Veilstone Gym's dark (ow_render.js)
+		setSky,                                                          // `setweather` (ow_weather.js)
 		animateFlash: level => specialWait(animateFlash(level)),
 		// a decoration from SINNOH: yours for good, and where CRYSTAL has the same doll it stands in that room too
 		giveDecor: d => { const id = decorId(d); if (id) addDecor(id); Story.setFlag('own_' + d.toLowerCase()); const f = decoFlag(d.replace(/^DECOR_/, 'DECO_')); if (f) Story.setFlag(f); },

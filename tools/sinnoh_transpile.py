@@ -186,6 +186,10 @@ def restore(cmd, a, pending):
         return [{'op': 'buffer', 'kind': BUFFERS[cmd], 'dst': a[0], 'src': src}]
     if cmd in ('setflashlevel', 'animateflash'):   # how much of a dark room you see: 0 all of it, 7 the least
         return [{'op': 'flashlevel', 'level': number(a[0]), **({'animate': True} if cmd == 'animateflash' else {})}]
+    if cmd == 'setweather':        # (at once: `doweather`, which shows it, has nothing left to do)
+        return [{'op': 'setweather', 'weather': {'0': 'WEATHER_NONE'}.get(a[0], a[0])}]
+    if cmd == 'doweather':
+        return []
     if cmd == 'chooseboxmon' and a[:1] == ['SELECT_PC_MON_MOVE_TUTOR']:   # (the move is in VAR_0x8005)
         return [{'op': 'special', 'name': 'ChooseMonForMoveTutor'}]
     if cmd == 'bufferleadmonspeciesname':

@@ -68,12 +68,13 @@ import {
 	battleThemeKey, bgmGame, daycareMenu, halfParty, moveShop, musicMap, nameRater, openDaycare,
 	openMoveShop, openNameRater, openTownMap, optionsKey, syncMapBgm, tradeMenu,
 } from './ow_music.js';
-// ow_follower.js: ow_follower.js — the follower (your lead POKeMON walks behind you, HG/SS style) and ambient weather.
+// ow_follower.js: ow_follower.js — the follower (your lead POKeMON walks behind you, HG/SS style).
 import {
 	checkLegendaryTrigger, dexMilestoneCheck, drawFollower, followCache, followMini, followSheet,
-	follower, legendariesHere, legendaryHere, mapWeatherNow, refreshFollower, setFollowerSpecies,
+	follower, legendariesHere, legendaryHere, refreshFollower, setFollowerSpecies,
 	startLegendaryBattle,
 } from './ow_follower.js';
+import { arriveSky, battleWeatherNow, mapWeatherNow, resumeSky, setSky } from './ow_weather.js';
 // ow_gamecorner.js: ow_gamecorner.js — the Johto GAME CORNER: Voltorb Flip, coins and the prize counter.
 import {
 	buildMonForGift, gcKey, gcMenu, vfKey, vfMenu,
@@ -850,6 +851,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		player.setTile(sx, sy);
 		// resuming a save that stood on water means we were surfing
 		if (world.isSurfable(sx, sy)) player.surfing = true;
+		arriveSky();
 		repairSaves();   // before the map's objects are read, so a repaired hide takes effect on THIS load
 		await syncRegionToMap(world.current.name);   // a save resumed in another region's town (flown there) is in THAT region
 		applyMapFixups(world.current.name, { boot: true });   // what refreshMapContent does on entry (Shoal exits, Silph doors, Hill guards)
@@ -876,6 +878,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		markFlyPoint(world.current.map.id);
 		S.loading = false;
 		await runMapSetupScripts(true);
+		resumeSky(saved);   // the weather you left it in
 		// ...and the STARTING map's onFrame pass. moveToMap runs one on every later
 		// entry, but boot loads the first map directly (world.load, not moveToMap),
 		// so a scene waiting on the map you resume into would never fire.
@@ -1048,7 +1051,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		momTalk, MOM_SCRIPTS, drawWaterAnim,
 		Story, get cutscene() { return cutscene; }, startCutscene, npcById, maybeIntroCutscene, starterMenu,
 		runScriptLabel, checkCoordTrigger, checkOnFrame, cutsceneCtx, syncStoryVars, seedCrystalEvents,
-		postgameObjective, postgameLog, legendStats, shopStockNow, services, pickupCheck, mapWeatherNow,
+		postgameObjective, postgameLog, legendStats, shopStockNow, services, pickupCheck, mapWeatherNow, battleWeatherNow, setSky, resumeSky,
 	get safariState() { return safari; }, checkSafariGate, endSafari,
 	gcMenu, vfMenu, VFlip, gcKey, vfKey,
 	bgmNow, syncMapBgm, battleThemeKey, bgmGame, get musicMap() { return musicMap; },

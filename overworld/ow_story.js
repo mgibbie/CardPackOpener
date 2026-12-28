@@ -63,6 +63,7 @@ import { checkRelicanthWailord, shouldDoBrailleRegicePuzzle } from './braille_pu
 import { ensurePersonality, isMirageIslandPresent, lotteryTicket, lottoTicketString, mirageRndAsOf, pickLotteryTicket, updatePerDay, updateShoalTideFlag } from './time_events.js';
 import { setInvisibleMirageTowerMetatiles, setMirageTowerVisibility } from './mirage.js';
 import { setIcefallCaveCrackedIceMetatiles } from './icefall_ice.js';
+import { setSky, skyOutOfDoors } from './ow_weather.js';
 import { layGymIce } from './gym_ice.js';
 import * as RotatingGates from './rotating_gates.js';
 import { startScreenShake } from './ow_render.js';
@@ -729,6 +730,7 @@ export function checkCoordTrigger() {
 	const evs = world.current.map.coord_events || [];
 	for (const e of evs) {
 		if (+e.x !== player.tx || +e.y !== player.ty) continue;
+		if (e.type === 'weather') { setSky(e.weather); continue; }   // the edge of the rain, the ash, the cloud
 		if (e.var && e.var !== '0' && Story.getVar(e.var) !== parseInt(e.var_value, 10)) continue;
 		if (e.script && S.mapScripts[e.script]) {
 			if (plotBlocked(e.script)) continue; // never runs here (see plotBlocked)
@@ -737,6 +739,8 @@ export function checkCoordTrigger() {
 				if (loadFiredPlot().has(once)) continue; // this plot beat already played
 				markPlotFired(once);                     // mark at fire-start (both trigger tiles share the key)
 			}
+			// (a script that runs as you pass, without stopping you: MT. PYRE's fog, ROUTE 111's sand)
+			if (e.var === 'TRIGGER_RUN_IMMEDIATELY') { runScriptLabel(e.script); if (cutscene.blocking) return true; continue; }
 			return runScriptLabel(e.script);
 		}
 	}
@@ -1482,6 +1486,8 @@ export function runSpecial(name, store, op) {
 		// SHOAL CAVE: the tide, latched as you come in from outdoors (time_events.js)
 		case 'UpdateShoalTideFlag': if (updateShoalTideFlag(world.lastWarpSource?.mapType)) S.shoalTideLatched = true; return;
 		// Sootopolis Gym, and SINNOH's Snowpoint Gym after it: the ice whole, the stairs shut (gym_ice.js)
+		case 'SetRoute119Weather': skyOutOfDoors('ROUTE119_CYCLE'); return;
+		case 'SetRoute123Weather': skyOutOfDoors('ROUTE123_CYCLE'); return;
 		case 'SetSootopolisGymCrackedIceMetatiles': layGymIce(world); return;
 		// FireRed's Icefall Cave 1F ON_LOAD: re-crack the ice you stepped on (icefall_ice.js)
 		case 'SetIcefallCaveCrackedIceMetatiles': setIcefallCaveCrackedIceMetatiles(world, Story.getFlag); return;

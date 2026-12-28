@@ -7,7 +7,7 @@ import { player, world } from './ow_core.js';
 import * as Settings from './settings.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { decoGhostAt } from './ow_decor.js';
-import { mapWeatherNow } from './ow_follower.js';
+import { mapWeatherNow } from './ow_weather.js';
 import { REDUCED_MOTION_OW } from './ow_fade.js';
 
 
@@ -219,76 +219,142 @@ export function showAreaBanner(name) {
 }
 
 // ---------- overworld weather ----------
-// MAP_WEATHER only ever fed BATTLE weather; the route itself showed clear sky.
-// A full-screen particle layer (rain/sandstorm/hail/ash) drawn on the GBA frame
-// keyed off mapWeatherNow() gives the weather routes their sky. Particles live
-// in screen space (they blanket the viewport, not the world), so no camera math.
-// REDUCED_MOTION draws the colour wash only, no motion.
-export const weatherFx = { type: null, parts: [], last: 0 };
-const WEATHER_SPEC = {
-	// n: particle count · tint [r,g,b,a] multiply wash · per-particle draw+move
-	rain: { n: 90, tint: [70, 90, 130, 0.16], vx: -60, vy: 620, len: 9, draw(ctx, p) { ctx.strokeStyle = 'rgba(170,200,255,0.55)'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 1.4, p.y - p.spec.len); ctx.stroke(); } },
-	sandstorm: { n: 130, tint: [150, 120, 70, 0.30], vx: 340, vy: 40, len: 7, draw(ctx, p) { ctx.strokeStyle = `rgba(214,188,130,${p.a})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.spec.len, p.y - 1); ctx.stroke(); } },
-	hail: { n: 70, tint: [150, 170, 200, 0.16], vx: -20, vy: 200, len: 0, draw(ctx, p) { ctx.fillStyle = 'rgba(230,240,255,0.85)'; ctx.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); } },
-	ash: { n: 60, tint: [90, 80, 78, 0.20], vx: 12, vy: 55, len: 0, draw(ctx, p) { ctx.fillStyle = `rgba(120,110,108,${p.a})`; ctx.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); } },
+// The sky over the map (ow_weather.js says which), drawn over the GBA frame: a colour wash, then either particles
+// (rain, sand, snow, ash, bubbles: they live on the screen, not in the world) or a drifting sheet of fog or cloud
+// (that one is laid over the world, so it stays put as you walk). One sky fades into the next.
+// REDUCED_MOTION: the wash and a still sheet, nothing that moves.
+export const weatherFx = { type: null, parts: [], last: 0, fade: 0, map: null };
+const FADE_S = 0.7;
+const square = (ctx, p, size, color) => { ctx.fillStyle = color; ctx.fillRect(Math.round(p.x), Math.round(p.y), size, size); };
+const RAIN = {
+	n: 90, tint: [70, 90, 130, 0.16], vx: -60, vy: 620, len: 9, ripples: true,
+	draw(ctx, p) { ctx.strokeStyle = 'rgba(170,200,255,0.55)'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 1.4, p.y - p.spec.len); ctx.stroke(); },
 };
+const WEATHER_SPEC = {
+	// n: particle count · tint [r,g,b,a] multiply wash · per-particle draw+move · sheet: the drifting layer
+	rain: RAIN,
+	storm: { ...RAIN, n: 120, tint: [60, 76, 120, 0.28], bolts: true },
+	downpour: { ...RAIN, n: 190, tint: [48, 62, 104, 0.36], vx: -110, vy: 720, len: 12, bolts: true },
+	sandstorm: { n: 130, tint: [150, 120, 70, 0.30], vx: 340, vy: 40, len: 7, draw(ctx, p) { ctx.strokeStyle = `rgba(214,188,130,${p.a})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.spec.len, p.y - 1); ctx.stroke(); } },
+	hail: { n: 70, tint: [150, 170, 200, 0.16], vx: -20, vy: 200, len: 0, draw(ctx, p) { square(ctx, p, 2, 'rgba(230,240,255,0.85)'); } },
+	ash: { n: 60, tint: [90, 80, 78, 0.20], vx: 12, vy: 55, len: 0, draw(ctx, p) { square(ctx, p, 2, `rgba(120,110,108,${p.a})`); } },
+	snow: { n: 80, tint: [160, 178, 214, 0.22], vx: -10, vy: 42, sway: 12, draw(ctx, p) { square(ctx, p, p.a > 0.55 ? 2 : 1, 'rgba(255,255,255,0.92)'); } },
+	bubbles: { n: 16, tint: [44, 104, 176, 0.42], vx: 0, vy: -34, sway: 9, sheet: { of: 'fog', a: 0.16, vx: 6 }, draw(ctx, p) {
+		const r = p.a > 0.6 ? 2.5 : 1.5;
+		ctx.strokeStyle = 'rgba(214,240,255,0.8)'; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.stroke();
+		ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(Math.round(p.x - r / 2), Math.round(p.y - r / 2), 1, 1);
+	} },
+	fog: { n: 0, tint: [190, 198, 214, 0.25], sheet: { of: 'fog', a: 0.5, vx: 11 } },
+	clouds: { n: 0, tint: [200, 208, 224, 0.12], sheet: { of: 'clouds', a: 0.45, vx: 7 } },
+	shade: { n: 0, tint: [64, 84, 96, 0.34] },
+};
+// the two sheets: soft puffs on a tile that repeats, cut to a few steps of white as a GBA blend would be
+const SHEET = { fog: { w: 256, h: 192, puffs: 44, r: [20, 46], a: 0.34 }, clouds: { w: 384, h: 320, puffs: 0, r: [14, 26], a: 0.9, banks: 5 } };
+const sheets = {};
+function weatherSheet(name) {
+	if (sheets[name]) return sheets[name];
+	const { w, h, puffs, r, a, banks } = SHEET[name];
+	const c = document.createElement('canvas'); c.width = w; c.height = h;
+	const g = c.getContext('2d', { willReadFrequently: true });
+	let seed = 7;
+	const rnd = () => (seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 0x7fffffff;
+	const list = [];
+	for (let i = 0; i < puffs; i++) list.push([rnd() * w, rnd() * h, r[0] + rnd() * (r[1] - r[0])]);
+	for (let b = 0; b < (banks || 0); b++) {   // a cloud: a row of puffs, the middle ones biggest
+		const x = (b * 0.41 % 1) * w, y = (b + 0.5) / banks * h;
+		for (let k = -2; k <= 2; k++) list.push([x + k * 17, y + rnd() * 8 - Math.abs(k) * -3, r[1] - Math.abs(k) * 5]);
+	}
+	for (const [x, y, rad] of list) for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) {
+		if (x + ox + rad < 0 || x + ox - rad > w || y + oy + rad < 0 || y + oy - rad > h) continue;
+		const grd = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad);
+		grd.addColorStop(0, `rgba(255,255,255,${a})`); grd.addColorStop(1, 'rgba(255,255,255,0)');
+		g.fillStyle = grd; g.fillRect(x + ox - rad, y + oy - rad, rad * 2, rad * 2);
+	}
+	const px = g.getImageData(0, 0, w, h);
+	for (let i = 0; i < px.data.length; i += 4) { px.data[i] = px.data[i + 1] = px.data[i + 2] = 255; px.data[i + 3] = Math.round(px.data[i + 3] / 255 * 5) * 51; }
+	g.putImageData(px, 0, 0);
+	return sheets[name] = c;
+}
+function drawSheet(ctx, { of, a, vx }, fade, now) {
+	const img = weatherSheet(of), [cx, cy] = cameraPos();
+	const drift = REDUCED_MOTION_OW ? 0 : now / 1000 * vx;
+	const wrap = (v, n) => ((v % n) + n) % n;
+	ctx.save();
+	ctx.globalAlpha = a * fade;
+	for (let x = -wrap(Math.round(cx - drift), img.width); x < VIEW_W; x += img.width)
+		for (let y = -wrap(cy, img.height); y < VIEW_H; y += img.height) ctx.drawImage(img, x, y);
+	ctx.restore();
+}
 function spawnWeatherPart(spec, anywhere) {
-	return {
+	const p = {
 		x: Math.random() * (VIEW_W + 40) - 20,
-		y: anywhere ? Math.random() * VIEW_H : -Math.random() * 20,
+		y: anywhere ? Math.random() * VIEW_H : spec.vy < 0 ? VIEW_H + Math.random() * 10 : -Math.random() * 20,
 		a: 0.35 + Math.random() * 0.5,
 		vj: 0.6 + Math.random() * 0.8, // per-particle speed jitter
 		spec,
 	};
+	// what blows sideways comes in from the side (from the top, only the top of the screen ever had sand in it)
+	if (!anywhere && Math.abs(spec.vx) > Math.abs(spec.vy)) { p.x = spec.vx > 0 ? -Math.random() * 20 : VIEW_W + Math.random() * 20; p.y = Math.random() * (VIEW_H + 20) - 20; }
+	return p;
 }
 export function drawWeather(ctx) {
-	const type = (Settings.get('weather') && !world.current?.map?.indoor
-		&& world.current?.map?.map_type !== 'MAP_TYPE_INDOOR') ? mapWeatherNow() : null;
-	if (!type || !WEATHER_SPEC[type]) { weatherFx.type = null; weatherFx.parts.length = 0; return; }
-	const spec = WEATHER_SPEC[type];
-	if (weatherFx.type !== type) {
-		weatherFx.type = type;
-		weatherFx.parts = Array.from({ length: spec.n }, () => spawnWeatherPart(spec, true));
-	}
+	const fx = weatherFx, on = Settings.get('weather');
+	const want = on ? mapWeatherNow() : null, now = performance.now();
+	const dt = Math.min((now - fx.last) / 1000, 0.05), map = world.current?.map?.id;
+	fx.last = now;
+	// the old sky goes before the new one comes; a new map (you came through the dark), the setting or reduced motion: at once
+	const jump = fx.map !== map || !on || REDUCED_MOTION_OW;
+	fx.map = map;
+	if (fx.type !== want) {
+		fx.fade = jump || !fx.type ? 0 : Math.max(0, fx.fade - dt / FADE_S);
+		if (!fx.fade) {
+			fx.type = want;
+			fx.parts = Array.from({ length: WEATHER_SPEC[want]?.n || 0 }, () => spawnWeatherPart(WEATHER_SPEC[want], true));
+			fx.ripples = []; fx.bolt = null; fx.nextBolt = 0;
+			if (jump) fx.fade = 1;
+		}
+	} else if (fx.fade < 1) fx.fade = Math.min(1, fx.fade + dt / FADE_S);
+	const spec = WEATHER_SPEC[fx.type], fade = fx.fade;
+	if (!spec) return;
 	// colour wash (multiply) — the sky's mood, drawn even under REDUCED_MOTION
 	ctx.save();
 	ctx.globalCompositeOperation = 'multiply';
-	ctx.globalAlpha = spec.tint[3];
+	ctx.globalAlpha = spec.tint[3] * fade;
 	ctx.fillStyle = `rgb(${spec.tint[0]},${spec.tint[1]},${spec.tint[2]})`;
 	ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 	ctx.restore();
+	if (spec.sheet) drawSheet(ctx, spec.sheet, fade, now);
 	if (REDUCED_MOTION_OW) return;
-	const now = performance.now();
-	const dt = Math.min((now - weatherFx.last) / 1000, 0.05);
-	weatherFx.last = now;
 	ctx.save();
 	ctx.lineWidth = 1;
-	for (const p of weatherFx.parts) {
-		p.x += spec.vx * p.vj * dt;
+	ctx.globalAlpha = fade;
+	for (const p of fx.parts) {
+		p.x += (spec.vx * p.vj + (spec.sway ? Math.sin(now / 700 + p.a * 40) * spec.sway : 0)) * dt;
 		p.y += spec.vy * p.vj * dt;
-		if (p.y > VIEW_H + 12 || p.x < -24 || p.x > VIEW_W + 24) Object.assign(p, spawnWeatherPart(spec, false));
+		if ((spec.vy < 0 ? p.y < -12 : p.y > VIEW_H + 12) || p.x < -24 || p.x > VIEW_W + 24) Object.assign(p, spawnWeatherPart(spec, false));
 		spec.draw(ctx, p);
 	}
 	ctx.restore();
-	// storm extras for rain (past the REDUCED_MOTION_OW gate): ground ripples + lightning
-	if (type === 'rain') {
-		weatherFx.ripples = weatherFx.ripples || [];
-		weatherFx.rippleAcc = (weatherFx.rippleAcc || 0) + dt;
-		while (weatherFx.rippleAcc > 0.05) { weatherFx.rippleAcc -= 0.05; weatherFx.ripples.push({ x: Math.random() * VIEW_W, y: VIEW_H * (0.5 + Math.random() * 0.5), t: 0 }); }
-		weatherFx.ripples = weatherFx.ripples.filter(r => (r.t += dt) < 0.5);
+	// rain on the ground (past the REDUCED_MOTION_OW gate)
+	if (spec.ripples) {
+		fx.rippleAcc = (fx.rippleAcc || 0) + dt;
+		while (fx.rippleAcc > 0.05) { fx.rippleAcc -= 0.05; fx.ripples.push({ x: Math.random() * VIEW_W, y: VIEW_H * (0.5 + Math.random() * 0.5), t: 0 }); }
+		fx.ripples = fx.ripples.filter(r => (r.t += dt) < 0.5);
 		ctx.save(); ctx.strokeStyle = 'rgba(190,215,255,1)'; ctx.lineWidth = 1;
-		for (const r of weatherFx.ripples) { const rp = r.t / 0.5; ctx.globalAlpha = 0.4 * (1 - rp); ctx.beginPath(); ctx.ellipse(r.x, r.y, 2 + rp * 10, (2 + rp * 10) * 0.4, 0, 0, Math.PI * 2); ctx.stroke(); }
+		for (const r of fx.ripples) { const rp = r.t / 0.5; ctx.globalAlpha = 0.4 * (1 - rp) * fade; ctx.beginPath(); ctx.ellipse(r.x, r.y, 2 + rp * 10, (2 + rp * 10) * 0.4, 0, 0, Math.PI * 2); ctx.stroke(); }
 		ctx.restore();
-		weatherFx.nextBolt = weatherFx.nextBolt || now + 6000 + Math.random() * 12000;
-		if (now > weatherFx.nextBolt && !weatherFx.bolt) { weatherFx.bolt = now; weatherFx.nextBolt = now + 9000 + Math.random() * 15000; }
-		if (weatherFx.bolt) {
-			const age = now - weatherFx.bolt;
-			if (age > 520) weatherFx.bolt = null;
+	}
+	// lightning: a thunderstorm's, not every shower's
+	if (spec.bolts) {
+		fx.nextBolt = fx.nextBolt || now + 6000 + Math.random() * 12000;
+		if (now > fx.nextBolt && !fx.bolt) { fx.bolt = now; fx.nextBolt = now + 9000 + Math.random() * 15000; }
+		if (fx.bolt) {
+			const age = now - fx.bolt;
+			if (age > 520) fx.bolt = null;
 			else {
-				let a = age < 90 ? 0.15 + 0.5 * (1 - age / 90) : (age > 160 && age < 260) ? 0.3 * (1 - (age - 160) / 100) : 0;
+				const a = age < 90 ? 0.15 + 0.5 * (1 - age / 90) : (age > 160 && age < 260) ? 0.3 * (1 - (age - 160) / 100) : 0;
 				if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#e0e8ff'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); ctx.restore(); }
 			}
 		}
 	}
 }
-

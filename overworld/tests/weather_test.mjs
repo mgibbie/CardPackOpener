@@ -1,9 +1,8 @@
-// weather_test.mjs — overworld weather particle rendering.
-// Standalone (headless Chrome + puppeteer-core + local overworld/data); NOT in
-// run-all.   node overworld/tests/weather_test.mjs
-// MAP_WEATHER used to feed only BATTLE weather; the route drew clear sky. This
-// asserts each weather route now runs a live particle system of the right type,
-// that a clear route runs none, and that the WEATHER FX setting gates it.
+// weather_test.mjs — the sky over the overworld (ow_weather.js): which weather a map, a mark on the ground, a script and
+// the day bring, what is drawn for it, what a battle there gets, and that it survives a reload.
+//   node overworld/tests/weather_test.mjs
+// Six routes had weather by a hand-made table; SNOWPOINT had no snow and MT. PYRE no fog, HOENN's rain and ash began and
+// ended with the map instead of where the game marks it, and a desert battle got a weather the engine did not know.
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
@@ -49,48 +48,113 @@ async function bootMap(browser, map) {
 	return { page, ok: true };
 }
 
+// go there, let the map's scripts and the fade have their say, and read the sky
+const go = (page, map, x, y) => page.evaluate(async (m, a, b) => { const o = window.__ow; if (o.dialog.blocking) o.dialog.close?.(); await o.moveToMap(m, a, b); }, map, x, y);
+const sky = page => page.evaluate(() => ({ sky: window.__ow.mapWeatherNow(), battle: window.__ow.battleWeatherNow(), type: window.__ow.weatherFx.type, parts: window.__ow.weatherFx.parts.length }));
+// stand on a tile as a step would leave you there
+const stepOn = (page, x, y) => page.evaluate((a, b) => { window.__ow.player.setTile(a, b); window.__ow.checkCoordTrigger(); return window.__ow.mapWeatherNow(); }, x, y);
+// the clock, `n` days into the four-day cycle
+const setDay = (page, n) => page.evaluate(async d => {
+	const T = await import('/overworld/time_events.js');
+	window.__now = window.__now || Date.now; const real = window.__now.bind(Date);
+	const off = (((d - T.localDay(real())) % 4) + 4) % 4;
+	Date.now = () => real() + off * 86400000;
+}, n);
+
 (async () => {
 	const server = await startServer();
 	const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'] });
+	const errs = [];
 	try {
-		for (const [map, want] of [['Route119', 'rain'], ['Route111', 'sandstorm'], ['Route113', 'ash'], ['SilverCaveOutside', 'hail']]) {
-			const { page, ok } = await bootMap(browser, map);
-			A(ok, `${map}: booted`);
-			if (!ok) { await page.close(); continue; }
-			const r = await page.evaluate(() => ({ decl: window.__ow.mapWeatherNow(), type: window.__ow.weatherFx.type, parts: window.__ow.weatherFx.parts.length }));
-			A(r.decl === want && r.type === want, `${map}: weather is '${want}'`, JSON.stringify(r));
-			A(r.parts > 20, `${map}: a live particle system is running`, 'parts=' + r.parts);
-			// the particles actually MOVE frame to frame
-			const moved = await page.evaluate(async () => {
-				const p0 = window.__ow.weatherFx.parts.slice(0, 5).map(p => p.y);
-				await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-				const p1 = window.__ow.weatherFx.parts.slice(0, 5).map(p => p.y);
-				return p0.some((y, i) => Math.abs(y - p1[i]) > 0.01);
-			});
-			A(moved, `${map}: particles animate`);
-			await page.close();
+		const { page, ok } = await bootMap(browser, 'Route101');
+		page.on('pageerror', e => errs.push(e.message));
+		A(ok, 'Route101 (clear): booted');
+		{ const r = await sky(page); A(!r.sky && !r.type, 'Route101: no weather on a clear route', JSON.stringify(r)); }
+
+		// ---- a map's own weather, what it looks like and what a battle there gets
+		const OWN = [
+			['SinnohSnowpointCity', 'snow', 'hail'], ['SinnohRoute217', 'snow', 'hail'], ['SinnohRoute212_South', 'rain', 'rain'],
+			['SinnohRoute228', 'sandstorm', 'sand'], ['SinnohRoute229', 'clouds', null], ['MtPyre_Summit', 'fog', null], ['PokemonTower_5F', 'fog', null],
+			['MtChimney', 'ash', null], ['Underwater_Route124', 'bubbles', null], ['PetalburgWoods', 'shade', null], ['SilverCaveOutside', 'hail', 'hail'],
+		];
+		for (const [map, look, fight] of OWN) {
+			await go(page, map);
+			const r = (await waitFor(async () => { const q = await sky(page); return q.type === look && q; }, 6000)) || await sky(page);
+			A(r.sky === look && r.type === look && r.battle === fight, `${map}: ${look}, and ${fight || 'no weather'} in a battle`, JSON.stringify(r));
 		}
-		// a clear route runs no weather
+
+		// ---- the particles live, and move
+		await go(page, 'SinnohSnowpointCity'); await sleep(1200);
+		const moved = await page.evaluate(async () => {
+			const p0 = window.__ow.weatherFx.parts.slice(0, 5).map(p => p.y);
+			await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+			return p0.length === 5 && p0.some((y, i) => Math.abs(y - window.__ow.weatherFx.parts[i].y) > 0.01);
+		});
+		A(moved, 'the snow falls');
+		await go(page, 'SinnohSnowpointCity_Mart');
+		A(!(await sky(page)).sky, 'and none of it falls indoors');
+
+		// ---- the marks on the ground (coord_events of type 'weather')
+		await go(page, 'Route113', 5, 12);
+		A((await sky(page)).sky === null, 'ROUTE 113: clear at its west end');
+		A(await stepOn(page, 19, 12) === 'ash', 'ROUTE 113: ash from x=19 on');
+		A(await stepOn(page, 14, 12) === null, 'ROUTE 113: and clear again on the way back');
+		await go(page, 'Route113', 50, 10);
+		A((await sky(page)).sky === 'ash', 'ROUTE 113: arriving in the middle of it, ash (CheckSetAshWeather)');
+		await go(page, 'Route120', 28, 40);
+		A((await sky(page)).sky === 'rain', 'ROUTE 120: rain in the middle', JSON.stringify(await page.evaluate(() => [window.__ow.player.tx, window.__ow.player.ty, window.__ow.S?.sky])));
+		A(await stepOn(page, 36, 63) === 'clouds', 'ROUTE 120: cloud at the south');
+		await go(page, 'Route120', 28, 8);
+		A((await sky(page)).sky === null, 'ROUTE 120: clear at the north');
+
+		// ---- scripts: ROUTE 111's desert, MT. PYRE's fog, SOOTOPOLIS under the downpour
+		await go(page, 'Route111', 20, 120);
+		A((await sky(page)).sky === null, 'ROUTE 111: clear by MAUVILLE');
+		await go(page, 'Route111', 20, 60);
+		{ const r = await sky(page); A(r.sky === 'sandstorm' && r.battle === 'sand', 'ROUTE 111: a sandstorm in the desert', JSON.stringify(r)); }
+		const trig = await page.evaluate(() => { const e = window.__ow.world.current.map.coord_events; const at = n => e.find(q => q.script === `Route111_EventScript_${n}Trigger`); return [at('Sun'), at('Sandstorm')].map(q => [+q.x, +q.y]); });
+		A(await stepOn(page, ...trig[0]) === null, 'ROUTE 111: over the line out of the desert, clear');
+		A(await stepOn(page, ...trig[1]) === 'sandstorm', 'ROUTE 111: and back in, sand');
+		await go(page, 'MtPyre_Exterior', 20, 5);
+		A((await sky(page)).sky === 'fog', 'MT. PYRE: fog on the way down from the summit');
+		await go(page, 'MtPyre_Exterior', 20, 30);
+		A((await sky(page)).sky === null, 'MT. PYRE: none at its foot');
+
+		// ---- the four-day cycles
+		const cycle = [];
+		for (let d = 0; d < 4; d++) { await setDay(page, d); await go(page, 'Route119', 20, 60); cycle.push(await stepOn(page, 29, 13)); }
+		A(JSON.stringify(cycle) === JSON.stringify([null, 'rain', 'storm', 'rain']), 'ROUTE 119: clear, rain, thunder, rain, a day each', JSON.stringify(cycle));
+		A(await stepOn(page, 35, 8) === null, 'ROUTE 119: clear by FORTREE whatever the day');
+		await setDay(page, 2);
+		await go(page, 'Route119_WeatherInstitute_1F');
+		await page.evaluate(async () => { const w = window.__ow; w.world.lastWarpSource = { name: w.world.current.name, tx: 1, ty: 1, mapType: 'MAP_TYPE_INDOOR' }; });
+		await go(page, 'Route119', 6, 33);
+		A((await sky(page)).sky === 'storm', 'ROUTE 119: out of the WEATHER INSTITUTE into the rain belt');
+
+		// ---- battle
+		await go(page, 'Route111', 20, 60);
+		await page.evaluate(() => { window.__ow.startWildBattle({ id: 'sandshrew', level: 10 }, false); });
+		const fought = await waitFor(() => page.evaluate(() => { const w = window.__ow.battle.active?.weather; return w && { kind: w.kind, forever: w.turns === Infinity }; }), 8000);
+		A(fought?.kind === 'sand' && fought.forever, "a battle in the desert is fought in the engine's own sandstorm, so it hurts and it helps", JSON.stringify(fought));
+		await page.close();
+
+		// ---- a reload in the rain is in the rain
 		{
-			const { page, ok } = await bootMap(browser, 'Route101');
-			A(ok, 'Route101 (clear): booted');
-			if (ok) {
-				const r = await page.evaluate(() => ({ decl: window.__ow.mapWeatherNow(), type: window.__ow.weatherFx.type }));
-				A(!r.decl && !r.type, 'Route101: no weather on a clear route', JSON.stringify(r));
-				await page.close();
-			}
+			// (its own storage: the battle above is saved, and would be resumed)
+			const { page: p2 } = await bootMap(await browser.createBrowserContext(), 'Route120&x=28&y=40');
+			await p2.evaluate(async () => { await window.__ow.moveToMap('Route120', 28, 8); window.__ow.setSky('WEATHER_RAIN'); });
+			await p2.goto(`http://localhost:${PORT}/overworld/index.html`, { waitUntil: 'domcontentloaded' });
+			await waitFor(() => p2.evaluate(() => !!window.__ow?.weatherFx?.type), 30000);
+			const r = await p2.evaluate(() => ({ map: window.__ow.world.current.name, sky: window.__ow.mapWeatherNow(), type: window.__ow.weatherFx.type }));
+			A(r.map === 'Route120' && r.sky === 'rain' && r.type === 'rain', 'the saved sky stands after a reload', JSON.stringify(r));
+			// the WEATHER FX setting
+			await p2.evaluate(async () => { (await import('/overworld/settings.js')).set('weather', false); });
+			await sleep(300);
+			const off = await p2.evaluate(() => window.__ow.weatherFx.type);
+			A(off === null, 'WEATHER FX = OFF clears it', 'type=' + off);
+			await p2.close();
 		}
-		// the WEATHER FX setting gates it
-		{
-			const { page, ok } = await bootMap(browser, 'Route119');
-			if (ok) {
-				await page.evaluate(async () => { const S = (await import('/overworld/settings.js')); S.set('weather', false); });
-				await sleep(300);
-				const off = await page.evaluate(() => window.__ow.weatherFx.type);
-				A(off === null, 'WEATHER FX = OFF clears the particle system', 'type=' + off);
-				await page.close();
-			}
-		}
+		A(!errs.length, 'no page errors', errs.slice(0, 3).join(' | '));
 	} catch (e) { A(false, 'harness crashed: ' + e.message); console.error(e); }
 	finally { await browser.close(); server.close(); }
 	console.log(`\n${pass} passed, ${fail} failed`);

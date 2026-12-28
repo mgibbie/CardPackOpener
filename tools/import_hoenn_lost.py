@@ -29,13 +29,30 @@ MAPS = {
         'Route104_PrettyPetalFlowerShop': ['SellDecorations'],
         'Route114_LanettesHouse': ['Lanette'],
         'SootopolisCity_House6': ['Woman'],
+        # the weather a script brings (overworld/ow_weather.js)
+        'FarawayIsland_Entrance': ['SetCloudsWeather', 'ClearWeather'],
+        'JaggedPass': ['SetWeatherAsh'],
+        'MtPyre_Exterior': ['CheckEnterFromSummit', 'EnterFromSummit', 'FogTrigger', 'SunTrigger'],
+        'NavelRock_Top': ['HoOh'],
+        'Route111': ['CheckSetSandstorm', 'SetSandstorm', 'SunTrigger', 'SandstormTrigger'],
+        'Route113': ['CheckSetAshWeather'],
+        'Route120': ['SetWeather', 'SetCloudyWeather', 'SetSunnyWeather', 'SetRainyWeather'],
+        'SeafloorCavern_Room9': ['ArchieAwakenKyogre'],
+        'SkyPillar_Outside': ['WallaceScene'],
+        'SootopolisCity': ['SetDownpour', 'LegendariesSceneFromPokeCenter', 'LegendariesSceneFromDive',
+                           'RayquazaSceneFromPokeCenter', 'RayquazaSceneFromDive'],
     },
     'pokefirered': {
         'CeladonCity_GameCorner': None,             # the slot machines, the coins, the three gamblers' gifts
         'CeladonCity_GameCorner_PrizeRoom': None,   # the three prize clerks
+        'NavelRock_Summit': ['HoOh'],               # (its weather)
         'RocketHideout_B1F': None,                  # the barrier the last grunt opens
     },
 }
+
+# what a wanted label also lost, and still does without: a sparkle, the flash a scene ends on (you are where it would put
+# you), and the wild HO-OH, which is the game's own (ow_legendaries.js)
+WITHOUT = ('dofieldeffectsparkle', 'warpwhitefade', 'seteventmon')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..'))
@@ -58,6 +75,14 @@ for game, maps in MAPS.items():
             sys.exit(r.stdout + r.stderr)
         for stem, labels in maps.items():
             ours, live = load(tmp, 'scripts', stem + '.json'), load(REPO, 'overworld', 'data', 'scripts', stem + '.json')
+            for k, v in ours.items():
+                if k != '__map__' and labels and short(k) in labels:
+                    ours[k] = [o for o in v if o['op'] != '__lost' or o['cmd'].split()[0] not in WITHOUT]
+            # a label with no end runs on into the next (ROUTE 111's sandstorm is in the one after the check for it)
+            names = [k for k in ours if k != '__map__']
+            for k, after in zip(names, names[1:]):
+                if ours[k] and ours[k][-1]['op'] not in ('end', 'return', 'goto') and ours[k] != live.get(k):
+                    ours[k] = [*ours[k], {'op': 'goto', 'label': after}]
             patches[stem] = {k: v for k, v in ours.items() if k != '__map__' and v != live.get(k) and (labels is None or short(k) in labels)}
             if labels and len(patches[stem]) < len(set(labels) & {short(k) for k in ours}):
                 sys.exit(f'{stem}: a label of {labels} is as it was')

@@ -286,6 +286,7 @@ export function savePos() {
 		// where a MAP_DYNAMIC exit leads (Terra Cave's way out): a reload inside
 		// must still know it, or the exit falls back to whatever door came last
 		dyn: S.dynamicWarp || null,
+		sky: S.sky || null,   // the weather you stand in (ow_weather.js)
 	});
 }
 // the `msg` right after a script's first trainerbattle: what an already-beaten
