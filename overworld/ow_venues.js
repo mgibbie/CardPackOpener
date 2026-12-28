@@ -11,6 +11,7 @@ import { S } from './ow_state.js';
 import { addCaught, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 import { safeLoad, safeSave } from './safestore.js';
+import { addDecor, decorRow } from './hoenn_decor.js';
 import { sfx } from './sound.js';
 import * as Story from './events.js';
 import { ruinsPuzzleFlags } from './unown_puzzle.js';
@@ -195,8 +196,19 @@ export function trickScrollFind() {
 	sfx('item_get');
 	dialog.open('Tucked behind the sign...\n\nYou found the TRICK HOUSE SCROLL!\nNow for the sealed door!');
 }
+/** The last prize: a tent for your Secret Base, one of the two. Asked again of anyone who has not chosen. */
+function trickTent(text, then) {
+	dialog.open(`${text}\n\nTRICK MASTER: Take one of my own TENTS for\nyour SECRET BASE! Which color?\n\nZ = Red   X = Blue`, k => {
+		const t = trickState(), id = k === 'x' ? 'blue_tent' : 'red_tent';
+		if (t.tent || !addDecor(id)) { then?.(); return; }
+		t.tent = id; safeSave(TH_KEY, t); sfx('item_get');
+		Journal.add(`The Trick Master gave you a ${decorRow(id).name}.`);
+		dialog.open(`You received the ${decorRow(id).name}!`, then);
+	});
+}
 export function trickMasterTalk() {
 	const t = trickState();
+	if (t.stage >= 8 && !t.tent) { trickTent('TRICK MASTER: You conquered all EIGHT of my\npuzzles... and I never gave you a proper prize!'); return; }
 	if (t.stage >= 8) { dialog.open('TRICK MASTER: You have conquered all EIGHT of my\npuzzles... You are the true Trick Master now.\nTake a bow!'); return; }
 	dialog.open(`TRICK MASTER: Welcome to my TRICK HOUSE!\n\nPuzzle ${t.stage + 1} of 8 waits beyond that door.\nFind my hidden SCROLL in the maze — it opens\nthe way through. Then come find ME!\n\n(...And never mind my trick doors. They've been\nstuck open for years. Very embarrassing.)`);
 }
@@ -210,8 +222,9 @@ export function trickEndTalk() {
 	Journal.add(`Cleared Trick House puzzle ${stageDone + 1} of 8!`);
 	sfx('levelup');
 	const tail = t.stage >= 8 ? '\n\nThat was my LAST puzzle. You are magnificent!' : `\n\nCome back — puzzle ${t.stage + 1} will be ready!`;
+	const home = () => warpTo('MAP_ROUTE110_TRICK_HOUSE_ENTRANCE', '2');
 	dialog.open(`TRICK MASTER: WHA-! You found me AND my scroll!\n\nHere — a ${Bag.ITEMS[prize]?.name || prize.toUpperCase()} for your cleverness.${tail}`,
-		() => warpTo('MAP_ROUTE110_TRICK_HOUSE_ENTRANCE', '2'));
+		() => (t.stage >= 8 && !t.tent ? trickTent('And that is not all!', home) : home()));
 }
 
 // ---------- Ruins of Alph: legacy slide-puzzle progress ----------

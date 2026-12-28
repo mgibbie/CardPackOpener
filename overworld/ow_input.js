@@ -416,7 +416,7 @@ export function interact() {
 		const hg = hillGuardAt(fx, fy);
 		if (hg) { startHillBattle(hg.key, hg.i); return; }
 	}
-	if (S.baseCtx && baseDecoInteract(fx, fy)) return;
+	if (baseDecoInteract(fx, fy)) return;
 	// MT. PYRE's old couple keep the Primal ORBS for Hoenn's Champion (ow_mega.js)
 	if (megaNpcTalk(fx, fy)) return;
 	// a service desk is talked to ACROSS ITS COUNTER the same way as the NPC below

@@ -17,6 +17,8 @@ import { checkAwakeningTrigger } from './ow_legendaries.js';
 import { maybePortalTutorial, tmMoveId } from './ow_menukeys.js';
 import { hillWarp } from './ow_minigames.js';
 import { spawnStepFx } from './ow_render.js';
+import { decorStep } from './ow_decor.js';
+import { addDecor, decorOwned, decorRow } from './hoenn_decor.js';
 import { S } from './ow_state.js';
 import { checkCoordTrigger, checkOnFrame, runChamberWallScene, runScriptLabel, runSpecial } from './ow_story.js';
 import { bugContest, bugContestRoll, endBugContest, trickWarp } from './ow_venues.js';
@@ -148,7 +150,8 @@ export function silphDoorAt(fx, fy) {
 // The SOOT SACK fills as you walk ashy grass (MB_ASHGRASS survives in the
 // layout attributes, same machinery as the secret-base spots); the
 // glassblower trades the ash for his blown-glass flutes.
-const GLASS_WARES = [['blueflute', 250], ['whiteflute', 500], ['blackflute', 1000]];
+const GLASS_WARES = [['blueflute', 250], ['whiteflute', 500], ['blackflute', 1000], ['pretty_chair', 6000], ['pretty_desk', 8000]];
+const wareName = id => decorRow(id)?.name || Bag.ITEMS[id].name;
 export function glassBlowerTalk() {
 	const ev = miscEvents();
 	if (!ev.sootsack) {
@@ -160,24 +163,24 @@ export function glassBlowerTalk() {
 		return;
 	}
 	const ash = ev.ash || 0;
-	const wares = GLASS_WARES.filter(([id]) => !Bag.count(id));
+	const wares = GLASS_WARES.filter(([id]) => !(decorRow(id) ? decorOwned(id) : Bag.count(id)));
 	if (!wares.length) { dialog.open('GLASSBLOWER: You own my whole catalog!\nMay every note ring true.'); return; }
 	const affordable = wares.filter(([, cost]) => ash >= cost);
 	if (!affordable.length) {
-		dialog.open(`GLASSBLOWER: Your sack holds ${ash} ash.\nMy next piece, the ${Bag.ITEMS[wares[0][0]].name}, needs ${wares[0][1]}.\nKeep walking that soot!`);
+		dialog.open(`GLASSBLOWER: Your sack holds ${ash} ash.\nMy next piece, the ${wareName(wares[0][0])}, needs ${wares[0][1]}.\nKeep walking that soot!`);
 		return;
 	}
 	const [id, cost] = affordable[affordable.length - 1]; // the finest piece you can afford
-	dialog.open(`GLASSBLOWER: ${ash} ash! Enough for a ${Bag.ITEMS[id].name}\n(${cost} ash). Shall I fire up the kiln?\n\nZ = Yes   X = Not yet`, d => {
+	dialog.open(`GLASSBLOWER: ${ash} ash! Enough for a ${wareName(id)}\n(${cost} ash). Shall I fire up the kiln?\n\nZ = Yes   X = Not yet`, d => {
 		if (d === 'x') return;
 		const ev2 = miscEvents();
 		if ((ev2.ash || 0) < cost) return;
 		ev2.ash -= cost;
 		saveMiscEvents(ev2);
-		Bag.addItem(id, 1);
+		if (decorRow(id)) addDecor(id); else Bag.addItem(id, 1);
 		sfx('levelup');
-		Journal.add(`The glassblower blew a ${Bag.ITEMS[id].name} from ${cost} ash!`);
-		dialog.open(`The kiln ROARS... glass spins and sings...\n\nYou received the ${Bag.ITEMS[id].name}!`);
+		Journal.add(`The glassblower blew a ${wareName(id)} from ${cost} ash!`);
+		dialog.open(`The kiln ROARS... glass spins and sings...\n\nYou received the ${wareName(id)}!${decorRow(id) ? '\nIt is for your SECRET BASE.' : ''}`);
 	});
 }
 // the reusable field flutes: 250 steps of louder (white) or hushed (black) grass
@@ -696,6 +699,7 @@ function afterStep() {
 	}
 	// ambient step fx: rustle the grass / print the sand under the new tile
 	spawnStepFx();
+	decorStep();   // a mat, a balloon, the slide (ow_decor.js)
 	// a PHONE call rings instead of this step's encounter roll (never mid-scene)
 	if (phoneStep(battle.blocking || cutscene.blocking || dialog.blocking || trainers.engaging || safari.on)) return;
 	// wild encounter?

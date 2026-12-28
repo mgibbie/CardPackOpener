@@ -6,18 +6,28 @@
 # pokeemerald's own maps and writes the labels that differ, for the maps in MAPS, to overworld/hoenn_lost_data.json.
 # The game lays them over the scripts as they load (overworld/hoenn_lost.js).
 #
-# MAPS is a list on purpose: a map goes in when someone has played it with its commands back.
+# MAPS is a list on purpose: a map goes in when someone has played it with its commands back. None is all of a map's
+# labels; where only a few are wanted (the rest is another tool's, as the roof's drinks are), those are named.
 #
 #   python tools/import_hoenn_lost.py [--check]       (MAGEPUNK66 set; --check writes nothing and fails on a difference)
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 
-MAPS = [
-    'MauvilleCity_GameCorner',   # the coins, the twelve slot machines, the prize counters, the two gifts
-]
+MAPS = {
+    'MauvilleCity_GameCorner': None,   # the coins, the twelve slot machines, the prize counters, the two gifts
+    # the shops that sell decorations (overworld/ow_decor.js), and the dolls people give
+    'FortreeCity_DecorationShop': ['ClerkDesks', 'ClerkChairs'],
+    'SlateportCity': ['DollClerk', 'DecorClerk', 'SellDecorations'],
+    'LilycoveCity_DepartmentStore_5F': ['ClerkFarLeft', 'ClerkMidLeft', 'ClerkMidRight', 'ClerkFarRight'],
+    'LilycoveCity_DepartmentStoreRooftop': ['OnTransition', 'SaleWoman', 'Man'],
+    'Route104_PrettyPetalFlowerShop': ['SellDecorations'],
+    'Route114_LanettesHouse': ['Lanette'],
+    'SootopolisCity_House6': ['Woman'],
+}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..'))
@@ -36,9 +46,12 @@ with tempfile.TemporaryDirectory() as tmp:
                        capture_output=True, text=True, env={**os.environ, 'TRANSPILE_DECOMP': DECOMP})
     if r.returncode:
         sys.exit(r.stdout + r.stderr)
-    for stem in MAPS:
+    for stem, labels in MAPS.items():
         ours, live = load(tmp, 'scripts', stem + '.json'), load(REPO, 'overworld', 'data', 'scripts', stem + '.json')
-        patches[stem] = {k: v for k, v in ours.items() if k != '__map__' and v != live.get(k)}
+        patches[stem] = {k: v for k, v in ours.items() if k != '__map__' and v != live.get(k)
+                         and (labels is None or re.sub(r'^.*_(?=OnTransition$)|^.*_EventScript_', '', k) in labels)}
+        if labels and len(patches[stem]) < len(set(labels) & {re.sub(r'^.*_(?=OnTransition$)|^.*_EventScript_', '', k) for k in ours}):
+            sys.exit(f'{stem}: a label of {labels} is as it was')
         lost = [o['cmd'] for v in patches[stem].values() for o in v if o['op'] == '__lost']
         if lost:
             sys.exit(f'{stem}: nobody has answered for {lost}')

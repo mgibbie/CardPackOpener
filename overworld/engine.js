@@ -263,7 +263,10 @@ function mangle(tilesetName) {
 }
 const tilesetPng = (name, game) => `${DATA}/tilesets/${tsPrefix(game)}${mangle(gfxName(name, game))}_tiles.png`;
 const metatileJson = (name, isPrimary, game) =>
-	`${DATA}/tilesets/${tsPrefix(game)}${isPrimary ? 'primary_' : 'secondary_'}${mangle(name)}_metatiles.json`;
+	`${DATA}/tilesets/${tsPrefix(game)}${isPrimary ? 'primary_' : 'secondary_'}${mangle(isPrimary ? name : baseKind(name) ? 'gTileset_SecretBase' : name)}_metatiles.json`;
+// EMERALD's six kinds of SECRET BASE share one set of metatiles, and the export has none of their sheets: every base was a
+// black room (2026-12-28). Theirs are tools/gen_secret_base_tiles.py's, already coloured for the pair.
+const baseKind = name => (/^gTileset_SecretBase\w/.test(name || '') ? mangle(name).replace('secret_base_', '') : null);
 
 // ---------- tileset bundle for one layout ----------
 // { img, tilesPerBand, bandH } per primary/secondary + metatiles/attributes
@@ -271,13 +274,15 @@ async function loadTilesetsFor(layout) {
 	const game = layout.game;
 	const ts = { game };
 
+	const base = baseKind(layout.secondary_tileset);
 	async function side(name, isPrimary) {
 		if (!name) return null;
 		// the PNG and its metatile JSON don't depend on each other — fetch both at
 		// once (each request also pays the _redirects hop, so serial hops add up)
+		const png = base ? `secretbase_gfx/${base}${isPrimary ? '_primary' : ''}.png` : tilesetPng(name, game);
 		let why = '', definite = false;
 		const [img, meta] = await Promise.all([
-			getImage(tilesetPng(name, game)).catch(e => { why = (e && e.message) || String(e); definite = !!(e && e.fatal); return null; }),
+			getImage(png).catch(e => { why = (e && e.message) || String(e); definite = !!(e && e.fatal); return null; }),
 			getJSON(metatileJson(name, isPrimary, game)).catch(() => null), // some primaries have none
 		]);
 		if (!img) {
@@ -287,7 +292,7 @@ async function loadTilesetsFor(layout) {
 			// it is not kept in the render cache, and World retries it in the
 			// background until the map draws (healTilesets).
 			if (!definite) ts.incomplete = true;   // a 404 is an answer; a timeout is not
-			const msg = `tilesheet missing: ${tilesetPng(name, game)} (${isPrimary ? 'primary' : 'secondary'} ${name}, layout ${layout.id || layout.name || '?'})${why ? ' — ' + why : ''}`;
+			const msg = `tilesheet missing: ${png} (${isPrimary ? 'primary' : 'secondary'} ${name}, layout ${layout.id || layout.name || '?'})${why ? ' — ' + why : ''}`;
 			try { console.error('[tileset] ' + msg); globalThis.reportErr && globalThis.reportErr(msg, 'engine.loadTilesetsFor'); } catch (e) {}
 			return null;
 		}
@@ -345,7 +350,7 @@ function repaintBands(img, own, other, from, to) {
 const pairCache = new Map();   // "game|primary|secondary" -> { primary, secondary } repainted sheets
 async function applySharedPalettes(ts, layout) {
 	const game = layout.game, n = NUM_PALS_IN_PRIMARY[game];
-	if (!n || !ts.primary || !ts.secondary) return;
+	if (!n || !ts.primary || !ts.secondary || baseKind(layout.secondary_tileset)) return;
 	const key = `${game}|${layout.primary_tileset}|${layout.secondary_tileset}`;
 	if (!pairCache.has(key)) {
 		pairCache.set(key, Promise.all([tilePalettes(layout.primary_tileset, game), tilePalettes(layout.secondary_tileset, game)])
@@ -724,9 +729,9 @@ export class World {
 		const E = { right: [1, 2, 1, 0], left: [2, 1, -1, 0], up: [4, 8, 0, -1], down: [8, 4, 0, 1] }[dir]; if (!E) return false;
 		return !!((sw.get(tx + ',' + ty) || 0) & E[0]) || !!((sw.get((tx + E[2]) + ',' + (ty + E[3])) || 0) & E[1]);
 	}
-	/** Is the step from (tx, ty) one tile `dir`, for one at height `elev`, up or down a cliff? (SINNOH; water and doors aside) */
+	/** Is the step from (tx, ty) one tile `dir`, for one at height `elev`, up or down a cliff? (SINNOH, and a SECRET BASE's slide and stand; water and doors aside) */
 	heightBlocked(tx, ty, dir, elev) {
-		if (!this.current?.map?.id?.startsWith('MAP_SINNOH_')) return false;
+		if (!/^MAP_(SINNOH_|SECRET_BASE_)/.test(this.current?.map?.id || '')) return false;
 		const nx = tx + DIRS[dir][0], ny = ty + DIRS[dir][1];
 		return heightBlocks(elev, this.elevationAt(nx, ny)) && !this.isSurfable(tx, ty) && !this.isSurfable(nx, ny) && !this.warpAt(nx, ny);
 	}
@@ -823,6 +828,8 @@ export class World {
 		return attr & BEHAVIOR_MASK;
 	}
 
+	/** What a metatile of this map's tilesets does, wherever it is or is not yet: { behavior, layer } */
+	tileAttr(id) { const { attr } = metatileOf(this.current.ts, id); return { behavior: attr & BEHAVIOR_MASK, layer: layerTypeOf(attr) }; }
 	isLedge(tx, ty, dir) { return this.behaviorAt(tx, ty) === MB_JUMP[dir]; }
 	isTallGrass(tx, ty) { return isGrassBehavior(this.behaviorAt(tx, ty)); }
 	// Does THIS map have any grass to encounter in? Caves and interiors have none

@@ -12,6 +12,8 @@ import { loadCrystalScriptVarData } from './crystal_scriptvar.js';
 import { startOverlayHeal, trackedGetJSON } from './overlay_heal.js';
 import { loadCrystalCallbacks } from './crystal_callbacks.js';
 import { decoSpriteFor, loadCrystalDecorations } from './decorations.js';
+import * as HoennDecor from './hoenn_decor.js';
+import { decorSolid, decoGhostAt, stampDecor } from './ow_decor.js';
 import { loadCrystalObjectConsts } from './crystal_object_consts.js';
 import { loadStoneTables, stoneTableRow } from './stonetables.js';
 import { loadCrystalParties } from './crystal_parties.js';
@@ -405,7 +407,7 @@ export const urlPinnedMap = new URLSearchParams(location.search).has('map');
 // instead of committing one more step into it. Same condition the tick uses to
 // decide whether input moves the player at all, so the two cannot disagree.
 player.canStep = () => !menuBlocking() && !trainers.engaging;
-player.blocked = (tx, ty) => doorBlocked(world, tx, ty) || npcs.npcBlocks(tx, ty, player.elev) || ruinsWallClosed(world.current?.name, world.warpAt(tx, ty)) || trainers.occupied(tx, ty, player.elev) || services.blocks(tx, ty) || arcade.blocks(tx, ty) || blockers.blocks(tx, ty) || portals.blocks(tx, ty) || items.occupied(tx, ty);
+player.blocked = (tx, ty) => doorBlocked(world, tx, ty) || npcs.npcBlocks(tx, ty, player.elev) || ruinsWallClosed(world.current?.name, world.warpAt(tx, ty)) || trainers.occupied(tx, ty, player.elev) || services.blocks(tx, ty) || arcade.blocks(tx, ty) || blockers.blocks(tx, ty) || portals.blocks(tx, ty) || items.occupied(tx, ty) || decorSolid(tx, ty);
 
 // Strength: shove a boulder one tile ahead if a party mon can use Strength and
 // the destination is clear. Returns true when the boulder actually moved.
@@ -765,6 +767,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	await T(loadStoneTables);            // Crystal boulder-into-hole tables (stonetables.js)
 	await T(loadCrystalParties);         // Crystal trainer parties by trainerbattle id (crystal_parties.js)
 	await T(loadCrystalCallbacks);       // which Crystal map callbacks run (crystal_callbacks.js)
+	await T(HoennDecor.loadHoennDecor, getImage);   // HOENN's 120 decorations (hoenn_decor.js)
 	await T(loadCrystalDecorations, getImage);   // the player's-room decorations + their object sprites (decorations.js)
 	npcs.decoSprite = decoSpriteFor;               // ...which the room's console / doll objects wear
 	await T(loadSubvarFixData);          // subvars the transpile turned into addvars (subvar_fix.js)
@@ -1032,7 +1035,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		trickState, trickWarp, trickScrollFind, trickMasterTalk, trickEndTalk,
 		shoalTide, shoalWarp, shoalDig, shoalHermitTalk, kurtTalk, roamState, roamersOnMapChange, roamerHere, startRoamerBattle, roamerEnd, ROAMERS, ROAM_ROUTES,
 		myBase, saveMyBase, baseSpotKey, baseRoomFor, secretSpotInteract, enterBase, baseDecoInteract, get baseCtx() { return S.baseCtx; }, set baseCtx(v) { S.baseCtx = v; },
-		get decoMenu() { return decoMenu; }, decoKey, drawDecoMenu, drawBaseDeco, DECO_ITEMS,
+		get decoMenu() { return decoMenu; }, decoKey, drawDecoMenu, drawBaseDeco, DECO_ITEMS, HoennDecor, decoGhostAt, stampDecor,
 		get socialMenu() { return socialMenu; }, socialKey, drawSocial, openTradeOffer, openTradeInbox, sendTradeOffer, acceptTrade, declineTrade, claimTradeDeliveries,
 		friendsKey, drawFriendsMenu, refreshFriendBadges, friendAction,
 		KEY_ACTIONS, get keyBinds() { return S.keyBinds; }, translateKey, assignKeyBind, optionsKey,

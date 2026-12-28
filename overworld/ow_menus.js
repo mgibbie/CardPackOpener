@@ -31,7 +31,8 @@ import { restoreBackup, runSaveAction } from './ow_saves.js';
 import { BAG_POCKETS, PC_BOXES, PC_BOX_CAP, bagEntries, bagMenu, bpShopMenu, canvasMenuOpen, ferryDests, ferryMenu, getBox, pcMatches, pcMenu, portalMenu, pressKey, sellList, sellPrice, shinyOwnedCount, shopMenu } from './ow_menukeys.js';
 import { pokeblockCaseClick } from './pokeblock_case.js';
 import { NEW_GAME_INTRO } from './ow_story.js';
-import { ROAMERS, decoKey, decoMenu, roamState, socialKey, socialMenu, tidStr } from './ow_features.js';
+import { decoTap } from './ow_decor.js';
+import { ROAMERS, decoMenu, roamState, socialKey, socialMenu, tidStr } from './ow_features.js';
 import { DEX_GRID_COLS, cardsItems, dexFilterLabel, dexList, friendsChallenge, friendsMenu, mailMenu, runModeItems, startItems, trainerMenu } from './ow_screens.js';
 import { replayMenu } from './ow_battletape.js';
 import { KEY_ACTIONS } from './ow_keybinds.js';
@@ -1327,7 +1328,7 @@ export function menuTap(id) {
 	if (kind === 'trainers') { trainerMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'replays') { replayMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'friend') { friendsMenu.idx = +a; pressKey('z'); return; }
-	if (kind === 'deco') { decoMenu.idx = +a; sfx('ui_select'); decoKey('z'); return; }
+	if (kind === 'deco') { decoTap(a); return; }
 	if (kind === 'soc' || kind === 'socm') { socialMenu.idx = +a; sfx('ui_select'); socialKey('z'); return; }
 	if (kind === 'dex') { dexMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'summary-lead') { if (summaryToLead()) sfx('ui_select'); return; }

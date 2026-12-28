@@ -37,7 +37,7 @@ NOTHING = {
     'a call into the C source with nothing to draw here': ['callnative'],
     'the people who trade are found by their label (trades.js), before their script runs': ['ingame_trade'],
     "the ice floor cracks as each step lands (overworld/gym_ice.js), with no callback to set": ['setstepcallback'],
-    "the goods of a mart, or the end of a list: not a command": ['pokemartlistend', 'pokemartdecoration2'],
+    "the end of a mart's list: not a command": ['pokemartlistend'],
 }
 # Commands a later stage of Plans/SINNOH_PLAN.md brings in.
 LATER = {
@@ -78,6 +78,17 @@ def number(tok):
         return v
     e = re.sub(r'[A-Z][A-Z0-9_]*', lambda m: str(NUMBERS.get(m.group(0), m.group(0))), tok)
     return int(eval(e, {'__builtins__': {}})) if re.fullmatch(r'[\d\s()+*-]+', e) else tok
+
+
+# ---- the goods of the shops that sell decorations: a label -> its DECOR_s ----
+# (VEILSTONE's three clerks sell from LILYCOVE's own lists, so Hoenn's maps are read under the staged ones)
+GOODS = {}
+for _root in (os.path.join(os.environ['MAGEPUNK66'], 'Reference', 'pokeemerald'), STAGED):
+    for _d in sorted(os.listdir(os.path.join(_root, 'data', 'maps'))):
+        _p = os.path.join(_root, 'data', 'maps', _d, 'scripts.inc')
+        if os.path.isfile(_p):
+            for _m in re.finditer(r'^(\w+):+[ \t]*\r?\n((?:[ \t]*\.2byte[ \t]+DECOR_\w+[ \t]*\r?\n)+)', read(_p), re.M):
+                GOODS[_m.group(1)] = re.findall(r'DECOR_\w+', _m.group(2))
 
 
 # ---- the menus: MULTI_* -> its choices ----
@@ -180,10 +191,13 @@ def restore(cmd, a, pending):
         return [{'op': 'decorspace', 'decor': a[0]}]
     if cmd in ('adddecoration', 'givedecoration'):   # (the second says so)
         return [{'op': 'givedecor', 'decor': a[0], **({'say': True} if cmd == 'givedecoration' else {})}]
+    if cmd in ('pokemartdecoration', 'pokemartdecoration2'):   # (they differ only in the words on the shop's window)
+        return [{'op': 'decormart', 'items': GOODS[a[0]]}] if a[0] in GOODS else [{'op': '__lost', 'cmd': cmd + ' ' + a[0]}]
     if cmd == 'pokenavcall':
         return [{'op': 'msg', 'text': a[0]}]
-    if cmd == 'getpokenewsactive':  # (no POKéNEWS here: never on)
-        return [{'op': 'setvar', 'var': 'VAR_RESULT', 'value': 0}]
+    if cmd == 'getpokenewsactive':  # (no POKéNEWS here: never on. But LILYCOVE's roof sells what no other shop has only
+        # while the news calls a sale, so there the sale is always on)
+        return [{'op': 'setvar', 'var': 'VAR_RESULT', 'value': int(a[:1] == ['POKENEWS_LILYCOVE'])}]
     return None
 
 

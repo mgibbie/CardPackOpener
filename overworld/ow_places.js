@@ -18,6 +18,7 @@ import { addCaught, healParty, leadMon, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 import * as Quest from './quest.js';
 import { safeLoad, safeSave } from './safestore.js';
+import { addDecor, decorOwned } from './hoenn_decor.js';
 import { sfx } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { playerRegion } from './ow_progression.js';
@@ -307,6 +308,12 @@ export function museumPaintTalk(fx, fy) {
 }
 export function museumCuratorTalk() {
 	const n = Object.keys(museumBackfill()).length;
+	if (n >= 5 && !decorOwned('glass_ornament') && addDecor('glass_ornament')) {
+		sfx('item_get');
+		Journal.add('The LILYCOVE MUSEUM gave you a GLASS ORNAMENT.');
+		dialog.open('CURATOR: All five frames filled... you have given\nthis gallery its golden age. Please, take this\nin thanks!\n\nYou received the GLASS ORNAMENT!\nIt is for your SECRET BASE.');
+		return;
+	}
 	dialog.open(n >= 5
 		? 'CURATOR: All five frames filled... you have given\nthis gallery its golden age. Thank you!'
 		: `CURATOR: This floor honors CONTEST champions.\n${n} of 5 frames hold a masterpiece so far.\n\nWin a MASTER RANK contest and the artist will\npaint your POKeMON for the gallery!`);

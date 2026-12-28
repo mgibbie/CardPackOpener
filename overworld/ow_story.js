@@ -47,6 +47,7 @@ import { buildMonForGift } from './ow_gamecorner.js';
 import { dexMilestoneCheck, hideResolvedLegendaryObjects, legendariesHere, refreshFollower } from './ow_follower.js';
 import { halfParty, openHalfParty, openTownMap } from './ow_music.js';
 import { townMap } from './ow_menustate.js';
+import { openRoomDecor } from './ow_decor.js';
 import { describeDecoration, playersHousePCSpecial, toggleDecorationsVisibility, toggleMaptileDecorations } from './decorations.js';
 import { chooseMonForMoveTutor, crystalMoveTutor } from './move_tutor.js';
 import { checkPokeMail } from './pokemail.js';
@@ -1563,6 +1564,7 @@ export function runSpecial(name, store, op) {
 		// script's iftrue .Warp reloads it) and describedecoration for the poster
 		// (the TOWN MAP poster opens the map, to look at), dolls, console, big doll
 		case 'PlayersHousePC': return playersHousePCSpecial();
+		case 'BedroomPC': return openRoomDecor();   // HOENN's and SINNOH's bedroom PC: dolls and cushions on the rug (ow_decor.js)
 		case 'ToggleDecorationsVisibility': toggleDecorationsVisibility(); return;
 		case 'ToggleMaptileDecorations': toggleMaptileDecorations(); return;
 		case 'DescribeDecoration': describeDecoration(op && op.which, () => { openTownMap(); townMap.viewOnly = true; }); return;

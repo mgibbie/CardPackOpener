@@ -35,13 +35,6 @@ import {
 // per player: claim a spot, decorate it, and FRIENDS who walk up to your spot
 // can step inside and see your handiwork (D1: base-save/base-get/base-dir).
 const BASE_KEY = 'magepunk_base_v1';
-export const DECO_ITEMS = [
-	{ id: 'plant', name: 'POTTED PLANT' }, { id: 'table', name: 'WOOD TABLE' },
-	{ id: 'cushion', name: 'CUSHION' }, { id: 'mat', name: 'SPIN MAT' },
-	{ id: 'lamp', name: 'GLOW LAMP' }, { id: 'rock', name: 'PRETTY ROCK' },
-	{ id: 'doll', name: 'POKe DOLL' }, { id: 'banner', name: 'BANNER' },
-];
-const DECO_CAP = 16;
 export function myBase() { return safeLoad(BASE_KEY, null); }
 export function saveMyBase(b) { safeSave(BASE_KEY, b); if (MP_ON) { try { MP.call('base-save', { spot: b.spot, deco: b.deco || [] }).catch(() => {}); } catch (e) {} } }
 // spot key: map file + the LEFT tile of a tree pair, so both halves agree
@@ -74,7 +67,7 @@ export async function enterBase(spotKey, behavior, owner) {
 	}
 	S.baseCtx = { mine, owner: owner || null, deco, spot: spotKey };
 	await warpTo(baseRoomFor(spotKey, behavior), '0');
-	hud.textContent = mine ? 'Your SECRET BASE. Press Z on open floor to decorate!' : `${(owner || '').toUpperCase()}'s SECRET BASE!`;
+	hud.textContent = mine ? 'Your SECRET BASE. Decorate at the PC, or press Z on open floor!' : `${(owner || '').toUpperCase()}'s SECRET BASE!`;
 }
 export function secretSpotInteract(fx, fy, behavior) {
 	const key = baseSpotKey(fx, fy, behavior);
@@ -103,64 +96,8 @@ export function secretSpotInteract(fx, fy, behavior) {
 		});
 	});
 }
-// inside your own base, Z on open floor decorates; Z on a decoration removes it
-export const decoMenu = { open: false, idx: 0, tx: 0, ty: 0 };
-export function baseDecoInteract(fx, fy) {
-	if (!S.baseCtx) return false;
-	const d = (S.baseCtx.deco || []).find(x => x.x === fx && x.y === fy);
-	if (d) {
-		if (!S.baseCtx.mine) { dialog.open(`A lovely ${DECO_ITEMS.find(i => i.id === d.id)?.name || d.id}.`); return true; }
-		dialog.open(`Put the ${DECO_ITEMS.find(i => i.id === d.id)?.name || d.id} away?\n\nZ = Yes   X = No`, k => {
-			if (k === 'x') return;
-			S.baseCtx.deco = S.baseCtx.deco.filter(x => x !== d);
-			const b = myBase(); if (b) { b.deco = S.baseCtx.deco; saveMyBase(b); }
-		});
-		return true;
-	}
-	if (!S.baseCtx.mine) return false;
-	if (!world.isPassable(fx, fy) || world.warpAt(fx, fy)) return false;
-	decoMenu.open = true; decoMenu.idx = 0; decoMenu.tx = fx; decoMenu.ty = fy;
-	sfx('ui_select');
-	return true;
-}
-export function decoKey(k) {
-	const rows = DECO_ITEMS.length + 1;
-	if (k === 'ArrowUp') decoMenu.idx = (decoMenu.idx + rows - 1) % rows;
-	if (k === 'ArrowDown') decoMenu.idx = (decoMenu.idx + 1) % rows;
-	if (k === 'x' || k === 'Escape') { decoMenu.open = false; return; }
-	if (k !== 'z' && k !== 'Enter') return;
-	if (decoMenu.idx >= DECO_ITEMS.length) { decoMenu.open = false; return; }
-	if ((S.baseCtx?.deco || []).length >= DECO_CAP) { dialog.open(`The base is full! (${DECO_CAP} decorations max.)`); decoMenu.open = false; return; }
-	const it = DECO_ITEMS[decoMenu.idx];
-	S.baseCtx.deco.push({ id: it.id, x: decoMenu.tx, y: decoMenu.ty });
-	const b = myBase(); if (b) { b.deco = S.baseCtx.deco; saveMyBase(b); }
-	sfx('item_get');
-	decoMenu.open = false;
-}
-export function drawDecoMenu(W, H) {
-	const u = H / 480;
-	optionList(W, H, u, 'DECORATE', `Place what here? (${(S.baseCtx?.deco || []).length}/${DECO_CAP} placed)`,
-		DECO_ITEMS.map(i => i.name).concat(['Never mind']), decoMenu.idx, 'deco:', null);
-}
-// chunky 16px pixel decorations, drawn in code (no art assets needed)
-function drawDecoSprite(ctx, id, px, py) {
-	const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(px + x, py + y, w, h); };
-	switch (id) {
-		case 'plant': P(5, 9, 6, 6, '#8a5a2b'); P(4, 3, 8, 7, '#2e8b3a'); P(6, 1, 4, 4, '#46c455'); break;
-		case 'table': P(2, 5, 12, 7, '#8a5a2b'); P(3, 4, 10, 3, '#c98d4a'); break;
-		case 'cushion': P(3, 6, 10, 7, '#c23b4e'); P(5, 4, 6, 4, '#e26b7c'); break;
-		case 'mat': P(2, 3, 12, 11, '#2c5f9e'); P(5, 6, 6, 5, '#5b8fd0'); break;
-		case 'lamp': P(7, 8, 2, 7, '#666'); P(4, 2, 8, 7, '#ffd75e'); break;
-		case 'rock': P(4, 7, 9, 7, '#8d99a6'); P(6, 5, 5, 4, '#b7c2cc'); break;
-		case 'doll': P(4, 6, 8, 8, '#e87ca0'); P(5, 2, 6, 6, '#f7a8c4'); break;
-		case 'banner': P(3, 2, 10, 10, '#7a4bd0'); P(5, 4, 6, 3, '#ffd75e'); P(3, 12, 10, 2, '#4a2a86'); break;
-		default: P(4, 4, 8, 8, '#999');
-	}
-}
-export function drawBaseDeco(ctx, camX, camY) {
-	if (!S.baseCtx || !/^SecretBase_/.test(world.current?.name || '')) return;
-	for (const d of S.baseCtx.deco || []) drawDecoSprite(ctx, d.id, d.x * META - camX, d.y * META - camY);
-}
+// inside a base: placing, putting away and drawing the decorations is ow_decor.js
+export { DECO_ITEMS, baseDecoInteract, decoKey, decoMenu, drawBaseDeco, drawDecoMenu } from './ow_decor.js';
 
 // ---------- async friend trades (mailbox, escrowed) ----------
 // Offer a party POKeMON to a friend whether they're online or not: the mon is
