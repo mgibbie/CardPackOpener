@@ -29,6 +29,8 @@ export const BORROWED = {
 	// (STARK MOUNTAIN's great cavern is one room in two maps, and all sixteen trainers' scripts are in the west half's file: the ten who
 	// stand in the east half said nothing, and fought with the SPEAROW and RATTATA of someone who has no team)
 	SinnohStarkMountain_Room2_East: { from: 'SinnohStarkMountain_Room2_West', own: [] },
+	// (the Battle Frontier's nature girl: her twenty-two answers are in HOENN's file only)
+	SinnohBattleFrontier_Lounge5: { from: 'BattleFrontier_Lounge5', own: [] },
 };
 // (`menus`: choice.js's restored questions for that map, which are part of its scripts)
 export async function sinnohBorrowed(stem, getJSON, menus = () => ({})) {

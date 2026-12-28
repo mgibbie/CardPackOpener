@@ -8,6 +8,7 @@ import * as BC from '../site/ui/canvas.js';   // the site's Balatro-style kit (t
 import * as Frontier from './frontier.js';
 import * as OB from './ow_bets.js';
 import { brainPicture } from './ow_brains.js';
+import { settleGambler } from './ow_frontier_town.js';
 import { battle, dialog, pvp, sctx, world } from './ow_core.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { S } from './ow_state.js';
@@ -192,7 +193,8 @@ export function frontierNext() {
 	const round = frontier.streak + 1;
 	const tier = Frontier.brainTier(round, frontier.id);
 	const brain = tier ? Frontier.BRAINS[frontier.id] : null;
-	const foe = Frontier.genTeam(battle.data, facLevel(cfg) + (tier ? 8 : 0), cfg.size);
+	const lv = facLevel(cfg) + (tier ? 8 : 0), own = tier ? Frontier.brainTeam(battle.data, frontier.id, tier, lv) : [];
+	const foe = own.length ? own : Frontier.genTeam(battle.data, lv, cfg.size);
 	if (!foe.length) { endFacility(); return; }
 	for (const m of foe) Dex.markSeen(m.speciesId);
 	const info = { displayName: brain ? brain.name : 'FRONTIER TRAINER', defeatText: '', money: 0, boss: !!brain, noBag: true, noExp: true };   // (as in the original: no items, no EXP and no EVs)
@@ -206,7 +208,7 @@ function runFrontierBattle(foe, info, tier, brain) {
 	battle.endSpec = null;   // frontier runs have their own state machine — never snapshot these
 	battle.startTrainer(frontier.runParty, foe, info, result => {
 		if (result !== 'victory') { OB.frontierBout(false); endFacility(true); return; }
-		frontier.streak++; Frontier.addBP(cfg.bpWin); Frontier.recordStreak(frontier.streak);
+		frontier.streak++; Frontier.addBP(cfg.bpWin); Frontier.recordStreak(frontier.streak, frontier.id);
 		OB.frontierBout(true, frontier.streak);
 		if (!cfg.rental) saveParty(S.party);
 		if (S.factoryStandalone) {
@@ -235,16 +237,18 @@ function runFrontierBattle(foe, info, tier, brain) {
 }
 function completeFacility() {
 	const cfg = frontier.cfg;
+	settleGambler(frontier.id, frontier.streak);
 	frontier.active = false; frontier.streak = 0; stopFrontierPublish();
 	healParty(S.party);
 	frontierEndDialog(`You conquered the ${cfg.name}!\n\nAll ${cfg.rounds} rounds won — bonus +${cfg.bonus || 0} BP!\nTotal BP: ${Frontier.getBP()}`);
 }
 export function endFacility(lost) {
 	const cfg = frontier.cfg, s = frontier.streak;
+	settleGambler(frontier.id, s);
 	frontier.active = false; frontier.streak = 0; stopFrontierPublish();
 	if (S.factoryStandalone) { openFactoryEnd(s, lost); return; }
 	healParty(S.party);
-	frontierEndDialog(`Your ${cfg ? cfg.name : 'FRONTIER'} challenge ends.\n\nStreak this run: ${s}   (best: ${Frontier.bestStreak()})\nTotal BP: ${Frontier.getBP()}`);
+	frontierEndDialog(`Your ${cfg ? cfg.name : 'FRONTIER'} challenge ends.\n\nStreak this run: ${s}   (best: ${Frontier.bestStreakOf(frontier.id)})\nTotal BP: ${Frontier.getBP()}`);
 }
 // at run end: offer the BP EXCHANGE (spend what you just earned)
 function frontierEndDialog(msg) {

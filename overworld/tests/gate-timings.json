@@ -99,6 +99,7 @@
  "frem_objectflags_test.mjs": 3,
  "friendship_tm_test.mjs": 11,
  "frontier_test.mjs": 5,
+ "frontier_town_test.mjs": 385,
  "fruit_trees_test.mjs": 2,
  "game_corner_vendors_test.mjs": 14,
  "gamecorner_test.mjs": 3,

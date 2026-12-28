@@ -35,7 +35,7 @@ const index = J('map_index.json');
 const stems = [...new Set(Object.entries(index).filter(([k]) => k.startsWith('MAP_SINNOH_')).map(x => x[1]))];
 // what stays unanswered, and why
 const NOT_YET = [
-	[/^SinnohBattleFrontier_/, /^(BattleFrontier_BattleTowerLobby_|CableClub_|Common_EventScript_FerryDepartIsland)/, "the Battle Frontier is the plan's last stage; the site has no link cable"],
+	[/^SinnohBattleFrontier_/, /^(BattleFrontier_BattleTowerLobby_|CableClub_|Common_EventScript_FerryDepartIsland)/, "the TOWER's desk starts the game's own run, as Hoenn's does; the site has no link cable"],
 	[/^SinnohLilycoveCity_ContestLobby$/, /^LilycoveCity_ContestLobby_/, 'link contests: the site has no link cable'],
 	[/^SinnohLittlerootTown_ProfessorBirchsLab$/, /^(Common_EventScript_(GetGiftMonPartySlot|NameReceivedBoxMon|NoMoreRoomForPokemon|TransferredToPC)|ProfBirch_EventScript_UpdateLocation)$/, "leftovers of Hoenn's opening: nothing in the lab leads to them"],
 	[/^SinnohPokemonLeague_(Aaron|Bertha|Flint|Lucian)Room$/, /^PokemonLeague_EliteFour_/, "the Elite Four's doors are the game's own, as Hoenn's are"],
@@ -48,8 +48,8 @@ const NO_FUNCTION = new Set([
 	'ChooseStarter',   // SINNOH's opening is not played: you arrive a Champion
 	// link contests and the link cable
 	'SaveMuseumContestPainting', 'GiveMonArtistRibbon', 'BufferContestWinnerMonName', 'CountPlayerMuseumPaintings', 'ClearLinkContestFlags', 'IsContestDebugActive', 'SetContestTrainerGfxIds', 'DoContestHallWarp', 'IsWirelessAdapterConnected', 'CloseLink', 'TryEnterContestMon', 'TryContestEModeLinkup', 'TryContestGModeLinkup', 'GetContestPlayerId', 'SetLinkContestPlayerGfx', 'TryBecomeLinkLeader', 'TryJoinLinkGroup', 'RunUnionRoom',
-	// the Battle Frontier, the plan's last stage
-	'DoWateringBerryTreeAnim', 'ChoosePartyForBattleFrontier', 'CloseBattlePikeCurtain', 'ShowFrontierManiacMessage', 'GiveFrontierBattlePoints', 'GetFrontierBattlePoints', 'TakeFrontierBattlePoints', 'ShowBattlePointsWindow', 'UpdateBattlePointsWindow', 'CloseBattlePointsWindow', 'CloseBattleFrontierTutorWindow', 'BufferBattleFrontierTutorMoveName', 'TryHideBattleTowerReporter', 'CallFrontierUtilFunc', 'TryBattleLinkup', 'SaveForBattleTowerLink', 'TrySetBattleTowerLinkType', 'DoBattlePyramidMonsHaveHeldItem', 'GetBattlePyramidHint', 'TryStoreHeldItemsInPyramidBag', 'ChooseItemsToTossFromPyramidBag', 'BattlePyramidChooseMonHeldItems', 'ShowRankingHallRecordsWindow', 'ScrollRankingHallRecordsWindow', 'BufferVarsForIVRater', 'ShowFrontierExchangeCornerItemIconWindow', 'CloseFrontierExchangeCornerItemIconWindow', 'ShowNatureGirlMessage', 'ShowFrontierGamblerLookingMessage', 'ShowFrontierGamblerGoMessage',
+	// the desks of the Battle Frontier's halls: the game starts its own run there (ow_frontier.js), as at Hoenn's
+	'ChoosePartyForBattleFrontier', 'CloseBattlePikeCurtain', 'TryHideBattleTowerReporter', 'CallFrontierUtilFunc', 'TryBattleLinkup', 'SaveForBattleTowerLink', 'TrySetBattleTowerLinkType', 'DoBattlePyramidMonsHaveHeldItem', 'GetBattlePyramidHint', 'TryStoreHeldItemsInPyramidBag', 'ChooseItemsToTossFromPyramidBag', 'BattlePyramidChooseMonHeldItems',
 ]);
 const code = fs.readdirSync(path.join(ROOT, 'overworld')).filter(f => /^(ow_.*|events)\.js$/.test(f)).map(f => text('overworld/' + f)).join('\n'), dumb = {};
 for (const s of stems) {

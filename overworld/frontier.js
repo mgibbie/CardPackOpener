@@ -73,14 +73,31 @@ export const BP_SHOP = [
 ];
 
 const BP_KEY = 'magepunk_bp';
-const STREAK_KEY = 'magepunk_frontier_best'; // best streak per facility
+const STREAK_KEY = 'magepunk_frontier_best'; // the best streak in any facility
+const STREAKS_KEY = 'magepunk_frontier_streaks'; // { facility: its best streak } (since 2026-12-28)
 
 export function getBP() { return safeLoad(BP_KEY, 0) | 0; }
 export function addBP(n) { safeSave(BP_KEY, Math.max(0, getBP() + (n | 0))); return getBP(); }
 export function spendBP(n) { if (getBP() < n) return false; safeSave(BP_KEY, getBP() - n); return true; }
 
 export function bestStreak() { return safeLoad(STREAK_KEY, 0) | 0; }
-export function recordStreak(s) { if (s > bestStreak()) safeSave(STREAK_KEY, s | 0); }
+const streaks = () => { const s = safeLoad(STREAKS_KEY, {}); return s && typeof s === 'object' ? s : {}; };
+/** The best streak in one facility: what the Ranking Hall's boards show. */
+export const bestStreakOf = id => streaks()[id] | 0;
+export function recordStreak(s, id) {
+	if (s > bestStreak()) safeSave(STREAK_KEY, s | 0);
+	if (id && s > bestStreakOf(id)) safeSave(STREAKS_KEY, { ...streaks(), [id]: s | 0 });
+}
+/** The team a Brain brings for this symbol, as in the original (the FACTORY's rents like everyone else). */
+const BRAIN_TEAMS = {
+	tower:   { silver: ['alakazam', 'entei', 'snorlax'],        gold: ['raikou', 'latios', 'snorlax'] },
+	dome:    { silver: ['swampert', 'salamence', 'charizard'],  gold: ['swampert', 'metagross', 'latias'] },
+	palace:  { silver: ['crobat', 'slaking', 'lapras'],         gold: ['arcanine', 'slaking', 'suicune'] },
+	arena:   { silver: ['heracross', 'umbreon', 'shedinja'],    gold: ['umbreon', 'gengar', 'breloom'] },
+	pike:    { silver: ['seviper', 'shuckle', 'milotic'],       gold: ['seviper', 'steelix', 'gyarados'] },
+	pyramid: { silver: ['regirock', 'regice', 'registeel'],     gold: ['articuno', 'zapdos', 'moltres'] },
+};
+export function brainTeam(data, facility, tier, level) { return (BRAIN_TEAMS[facility]?.[tier] || []).map(id => buildMon(id, level, data)).filter(Boolean); }
 
 // a legal-ish opponent pool: species buildMon can actually assemble with a moveset
 let _pool = null;
