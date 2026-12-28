@@ -12,6 +12,7 @@
 #
 #   python tools/sinnoh_transpile.py maps <maps_dir> <dest_dir>
 #   python tools/sinnoh_transpile.py shared <data_dir> <out.json> <strings.json>      (MAGEPUNK66 set, as shared_transpile.py)
+import io
 import os
 import re
 import sys
@@ -37,6 +38,8 @@ NOTHING = {
     'a call into the C source with nothing to draw here': ['callnative'],
     'the people who trade are found by their label (trades.js), before their script runs': ['ingame_trade'],
     "the ice floor cracks as each step lands (overworld/gym_ice.js), with no callback to set": ['setstepcallback'],
+    "FireRed's quest log: there is no playback of the last session here": ['goto_if_questlog'],
+    'the settings of a field effect that is not drawn': ['setfieldeffectargument'],
     "the end of a mart's list: not a command": ['pokemartlistend'],
 }
 # Commands a later stage of Plans/SINNOH_PLAN.md brings in.
@@ -96,17 +99,45 @@ def _clean(s):
     return re.sub(r'\s+', ' ', re.sub(r'\{[^}]*\}', '', re.sub(r'\\[nlp]|\{CLEAR_TO [^}]*\}', ' ', s))).replace('$', '').strip()
 
 
+def version(text):
+    """A decomp's `#if defined(FIRERED)` and `.ifdef FIRERED` choices, made: FireRed's side, and the bugs fixed."""
+    out, on = [], []   # on: per open choice, [is this side read, has a side been read]; None for a condition this does not read
+    for line in text.split('\n'):
+        m = re.match(r'\s*[.#]\s*(ifdef|ifndef|if|elif|else|endif)\b\s*(.*)', line)
+        if not m:
+            if all(o is None or o[0] for o in on):
+                out.append(line)
+            continue
+        word, rest = m.groups()
+        yes = bool(re.search(r'\b(FIRERED|BUGFIX)\b', rest)) != (word == 'ifndef' or '!' in rest)
+        if word == 'if' and not re.match(r'!?defined\(\w+\)\s*$', rest):
+            on.append(None)
+        elif word in ('ifdef', 'ifndef', 'if'):
+            on.append([yes, yes])
+        elif word == 'endif':
+            on.pop()
+        elif on[-1]:
+            side = not on[-1][1] and (word == 'else' or yes)
+            on[-1] = [side, on[-1][1] or side]
+    return '\n'.join(out)
+
+
+if os.environ.get('TRANSPILE_DECOMP'):   # (the transpiler reads its files through this)
+    T.open = lambda path, mode='r', **kw: io.StringIO(version(read(path))) if mode == 'r' else open(path, mode, **kw)
+
+
 def _menus():
     named = {}
-    src = read(os.path.join(STAGED, 'src', 'data', 'script_menu.h'))
-    for m in re.finditer(r'\b(gText_\w+)\[\]\s*=\s*_\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', read(os.path.join(SOURCE, 'src', 'strings.c')) + src):
+    where = [os.path.join(STAGED, 'src', *p) for p in (('data', 'script_menu.h'), ('script_menu.c',))]   # (FireRed's are in the .c)
+    src = version(read(next(p for p in where if os.path.isfile(p))))
+    for m in re.finditer(r'\b(g(?:Other)?Text_\w+)\[\]\s*=\s*_\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)', read(os.path.join(SOURCE, 'src', 'strings.c')) + src):
         named[m.group(1)] = _clean(''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2))))
 
     lists = {}
     for m in re.finditer(r'struct MenuAction (\w+)\[\]\s*=\s*\{(.*?)\n\};', src, re.S):
-        got = re.findall(r'\{\s*(?:COMPOUND_STRING\(\s*"((?:[^"\\]|\\.)*)"\s*\)|(gText_\w+))', m.group(2))
+        got = re.findall(r'\{\s*(?:COMPOUND_STRING\(\s*"((?:[^"\\]|\\.)*)"\s*\)|(g(?:Other)?Text_\w+))', m.group(2))
         lists[m.group(1)] = [_clean(a) if a else named.get(b) for a, b in got]
-    return {m.group(1): lists.get(m.group(2)) for m in re.finditer(r'\[(MULTI_\w+)\]\s*=\s*MULTICHOICE\((\w+)\)', src)}
+    return {m.group(1): lists.get(m.group(2)) for m in re.finditer(r'\[(MULTI(?:CHOICE)?_\w+)\]\s*=\s*MULTICHOICE\((\w+)\)', src)}
 
 
 MENUS = _menus()
@@ -168,6 +199,7 @@ def restore(cmd, a, pending):
     if cmd == 'playslotmachine':
         return [{'op': 'slots'}]
     if cmd in DEFEATED:
+        a = ' '.join(a).split()     # (the source leaves the comma out once: Rocket Hideout B1F)
         return [{'op': 'branch', 'kind': DEFEATED[cmd][0], 'cond': {'trainer': a[0], 'state': DEFEATED[cmd][1]}, 'label': a[1]}]
     if cmd in ('settrainerflag', 'cleartrainerflag'):
         return [{'op': cmd, 'trainer': a[0]}]

@@ -114,7 +114,7 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 			await ow.moveToMap('MauvilleCity_GameCorner');
 			out.mauville = ow.services.kindAt(11, 2);
 			await ow.moveToMap('CeladonCity_GameCorner');
-			out.celadon = ow.services.kindAt(4, 2);
+			out.celadon = ow.services.kindAt(6, 2);
 			await ow.moveToMap('JohKantoCeladonGameCorner');
 			out.johkanto = ow.services.kindAt(5, 2);
 			await ow.moveToMap('GoldenrodGameCorner');

@@ -81,6 +81,7 @@ const KEY_ITEM_FLAGS = {
 	pokeflute: ['FLAG_GOT_POKE_FLUTE'],               // pokefirered LavenderTown_VolunteerPokemonHouse (MR. FUJI)
 	devonscope: ['FLAG_RECEIVED_DEVON_SCOPE'],        // pokeemerald Route120 (STEVEN)
 	squirtbottle: ['EVENT_GOT_SQUIRTBOTTLE'],         // pokecrystal GoldenrodFlowerShop
+	coincase: ['FLAG_GOT_COIN_CASE'],                 // pokefirered CeladonCity_Restaurant (every Game Corner counter gives one)
 };
 export function syncBikeFlags() {
 	for (const [item, flags] of Object.entries(KEY_ITEM_FLAGS))

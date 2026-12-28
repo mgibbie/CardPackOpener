@@ -11,7 +11,7 @@ import * as Story from './events.js';
 import * as Frontier from './frontier.js';
 import { arcade, battle, blockers, cutscene, dialog, hud, items, npcs, player, portals, services, trainers, world } from './ow_core.js';
 import { baseDecoInteract, kurtGSBallDue, kurtTalk, secretSpotInteract, shoalDig, shoalHermitTalk } from './ow_features.js';
-import { bikeShopTalk, glassBlowerTalk, obstacleHint, silphDoorAt } from './ow_fieldmoves.js';
+import { bikeShopTalk, glassBlowerTalk, obstacleHint, silphDoorAt, syncBikeFlags } from './ow_fieldmoves.js';
 import { FACILITY_LOBBIES, frontier, startFacility } from './ow_frontier.js';
 import { bagMenu, ferryMenu, menuBlocking, openBpShop, pcMenu, portalMenu, shopMenu } from './ow_menukeys.js';
 import { hillGuardAt, hillPrizeTalk, hillReceptionTalk, startHillBattle } from './ow_minigames.js';
@@ -519,7 +519,7 @@ export function interact() {
 	if (svc === 'gamecorner') {
 		const openHub = () => { gcMenu.open = true; gcMenu.mode = 'hub'; gcMenu.idx = 0; gcMenu.flash = null; };
 		if (!Bag.count('coincase')) {
-			Bag.addItem('coincase');
+			Bag.addItem('coincase'); syncBikeFlags();   // (CELADON's machines and clerks ask the flag)
 			dialog.open('Welcome to the GAME CORNER!\n\nFirst visit? Here — a COIN CASE,\non the house!', openHub);
 		} else openHub();
 		return;
