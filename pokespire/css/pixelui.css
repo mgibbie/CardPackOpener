@@ -1160,7 +1160,11 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .ps-modal .ps-logpic .ps-ispr { object-fit: contain; }
 #stage .ps-modal.ps-levelpick .ps-leveloffer, #stage .ps-modal.ps-itscards .ps-deckgrid { padding: 14px 18px; gap: 20px; }
 #stage .ps-modal .ps-onecard { position: relative; }
-#stage .ps-modal.ps-decks .b-back { position: sticky; bottom: 0; z-index: 3; }
+/* (Back stands under the cards, and only the cards scroll. It was `position: sticky` in a box that scrolled: an iPhone drew it
+   across the top of the cards, 2026-12-28) */
+#stage .ps-modal.ps-decks .modal-box { overflow: hidden; }
+#stage .ps-modal.ps-decks .modal-box > * { flex: none; }
+#stage .ps-modal.ps-decks .ps-deckbody { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
 /* YOUR TEAM'S DECKS: a tab for each Pokemon, what it is, and its cards in rows that scroll under them */
 #stage .ps-tm.press { cursor: pointer; }
 #stage .ps-tm.press:hover { box-shadow: inset 0 0 0 2px #fff6c8, inset 0 2px 0 2px rgba(255, 255, 255, .07); }

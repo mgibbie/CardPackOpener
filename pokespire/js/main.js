@@ -2205,7 +2205,7 @@ function decksModal(v, first = 0) {
 		const tabs = h('div', 'ps-decktabs'), body = h('div', 'ps-deckbody');
 		const show = (i) => {
 			const m = team[i], ab = ABILITY.get(m.ability), n = new Map();
-			body.dataset.m = String(i);
+			body.dataset.m = String(i); body.scrollTop = 0;
 			[...tabs.children].forEach((b, k) => { b.classList.toggle('green', k === i); b.classList.toggle('grey', k !== i); b.setAttribute('aria-pressed', String(k === i)); });
 			for (const id of m.deck) n.set(id, (n.get(id) || 0) + 1);
 			const at = (id) => CARD.get(id) || { name: id, cost: 0, kind: '' }, kinds = ['attack', 'skill', 'power'], rank = (c) => (kinds.indexOf(c.kind) + 1) || 9;
