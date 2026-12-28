@@ -66,6 +66,36 @@ export function layout(W, H) {
 	return { portrait, compact, u, ubar, barH, barY: H - barH };
 }
 
+// Where a double battle puts its four Pokémon and their four boxes. No box may cover a Pokémon (owner,
+// 2026-12-27: a partner's box sat on the partner's CLEFAIRY), so boxes and Pokémon get zones of their own:
+//   wide phone   your pair on the left half under the foes' boxes; the foes on the right half over yours
+//   3:2 frame    the same corners, the boxes stacked in a column of their own beside the other side's pair
+//   portrait     boxes in a row along the top and the bottom, both pairs between them
+// A pair's boxes run in the order the pair stands: slot 0 is the left (or upper) one. `boxes.*` are
+// {x,y,w,h}; `spots.*[slot]` is where the feet stand (x centre, y) with the room {w,h} the sprite may fill;
+// `strip` is the line under the foes' boxes that holds their party dots and the weather's name.
+export const DOUBLE_BOX_H = 62;
+export function doublesLayout(W, H) {
+	const { portrait, compact, u, barY } = layout(W, H);
+	const Wu = W / u, bar = barY / u, h = DOUBLE_BOX_H, gap = 6, m = 14, row = portrait || compact;
+	const w = row ? Math.min(250, ((portrait ? Wu : Wu / 2) - m - (portrait ? m : 4) - gap) / 2) : 272;
+	const at = (right, bottom) => [0, 1].map(i => ({
+		x: row ? (right ? Wu - m - w - (1 - i) * (w + gap) : m + i * (w + gap)) : (right ? Wu - m - w : m),
+		y: (bottom ? bar - m - h - (row ? 0 : (1 - i) * (h + gap)) : m + (row ? 0 : i * (h + gap))), w, h }));
+	const foe = at(false, false), me = at(true, true);
+	const strip = foe[1].y + h + 4, meDots = me[0].y - 11;
+	const top = strip + 24, low = meDots - 10;      // the free height under the foes' boxes / above yours
+	// [left, right, highest, feet] of each pair's zone
+	const mid = (top + low) / 2;
+	const zone = portrait ? { foe: [6, Wu - 6, top, mid - 6], me: [6, Wu - 6, mid + 6, low] }
+		: compact ? { foe: [Wu / 2, Wu - 6, 8, low], me: [6, Wu / 2, top, bar - 10] }
+			: { foe: [m + w + 6, Wu - 6, 8, low], me: [6, Wu - m - w - 6, top, bar - 10] };
+	const stand = ([l, r, t, b]) => [0.25, 0.75].map(k => ({ x: (l + (r - l) * k) * u, y: b * u, w: ((r - l) / 2 - 8) * u, h: (b - t) * u }));
+	const px = b => ({ x: b.x * u, y: b.y * u, w: b.w * u, h: b.h * u });
+	return { boxes: { foe: px(foe[0]), foeAlly: px(foe[1]), me: px(me[0]), meAlly: px(me[1]) },
+		spots: { foe: stand(zone.foe), me: stand(zone.me) }, strip: strip * u, meDots: meDots * u };
+}
+
 export function rr(ctx, x, y, w, h, r) {
 	ctx.beginPath();
 	ctx.roundRect(x, y, w, h, r);
@@ -195,6 +225,46 @@ export function monPanel(ctx, mon, x, y, w, u, opts = {}) {
 		bar(ctx, x + pad, y + h - 18 * u, barW, 6 * u, opts.expFrac ?? 0, C.xp, 2 * u);
 		BC.text(ctx, 'EXP', x + w - pad, y + h - 12 * u, u, { size: 10, align: 'right', color: C.faint, shadow: false });
 	}
+	ctx.textAlign = 'left';
+	return h;
+}
+
+// the slimmer panel of a double battle (doublesLayout's boxes): name and level, types + stat stages, HP, EXP.
+// opts as monPanel's; the ability (or an in-game partner's name) shows only where the line has room for it
+export function duoPanel(ctx, mon, b, u, opts = {}) {
+	const { x, y, w, h } = b, pad = 9 * u, right = x + w - pad;
+	panel(ctx, x, y, w, h, 8 * u);
+	ctx.textAlign = 'left';
+	ctx.textBaseline = 'alphabetic';
+	const lvW = BC.text(ctx, `Lv${mon.level}`, right, y + 19 * u, u, { size: 13, align: 'right', color: BC.C.money });
+	const nameMax = right - (lvW || 40 * u) - (mon.gender ? 18 * u : 4 * u) - x - pad;
+	const nameW = BC.text(ctx, (mon.shiny ? '★' : '') + mon.name, x + pad, y + 20 * u, u, { size: 16, align: 'left', baseline: 'alphabetic', maxW: nameMax });
+	if (mon.gender) {
+		BC.text(ctx, mon.gender === 'M' ? '♂' : '♀', x + pad + Math.min(nameW, nameMax) + 4 * u, y + 20 * u, u,
+			{ size: 14, color: mon.gender === 'M' ? '#5fb4ff' : '#ff8fb0' });
+	}
+	// the badge line: types, status, stat stages — whatever still fits, then the tag on the right
+	const by = y + 25 * u, bh = 14 * u, fnt = `${Math.round(9.5 * u)}px m6x11plus, monospace`;
+	let tx = x + pad;
+	const chip = (cw, col, label) => { if (tx + cw > right) return; badge(ctx, tx, by, cw, bh, col, label, fnt); tx += cw + 3 * u; };
+	for (const t of mon.types) chip(42 * u, TYPE_COLORS[t] || '#888', t.toUpperCase().slice(0, 8));
+	if (mon.status) chip(30 * u, STATUS_BADGE[mon.status] || '#999', { par: 'PAR', brn: 'BRN', psn: 'PSN', slp: 'SLP', frz: 'FRZ' }[mon.status]);
+	for (const [k, label] of [['atk', 'ATK'], ['def', 'DEF'], ['spa', 'SPA'], ['spd', 'SPD'], ['spe', 'SPE'], ['acc', 'ACC'], ['eva', 'EVA']]) {
+		const v = opts.boosts?.[k] || 0;
+		if (v) chip(34 * u, v > 0 ? C.statUp : C.statDown, label + (v > 0 ? '+' : '') + v);
+	}
+	const tag = opts.ownerTag || opts.abilityName;
+	if (tag) {
+		ctx.font = font(10 * u);
+		if (tx + ctx.measureText(tag).width + 6 * u <= right) BC.text(ctx, tag, right, by + 11 * u, u, { size: 10, align: 'right', color: C.faint, shadow: false });
+	}
+	const shown = opts.shownHP ?? mon.curHP, frac = Math.max(0, shown / mon.maxHP);
+	const barW = w - pad * 2 - (opts.showNumbers ? 66 * u : 0), hpY = y + 43 * u;
+	let hpCol = hpColor(frac);
+	if (opts.pulse) hpCol = mix(hpCol, '#ffffff', 0.55 * opts.pulse);
+	bar(ctx, x + pad, hpY, barW, 9 * u, frac, hpCol, 4 * u);
+	if (opts.showNumbers) BC.text(ctx, `${Math.round(Math.max(0, shown))}/${mon.maxHP}`, right, hpY + 9 * u, u, { size: 12, align: 'right' });
+	if (opts.showXP) bar(ctx, x + pad, y + 54 * u, barW, 4 * u, opts.expFrac ?? 0, C.xp, 2 * u);
 	ctx.textAlign = 'left';
 	return h;
 }
