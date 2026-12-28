@@ -129,9 +129,10 @@ try {
 	try { addShared(JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/missing_labels_data.json'), 'utf8')).scripts); } catch (e) {}
 	let mc = {};
 	try { mc = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/multichoice_data.json'), 'utf8')); addShared(mc.shared); } catch (e) {}
-	// SINNOH's restored scripts lie over the imported ones (ow_transitions.js loadMapScripts)
+	// SINNOH's and HOENN's restored scripts lie over the imported ones (ow_transitions.js loadMapScripts)
 	let lost = {};
 	try { lost = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/sinnoh_lost_data.json'), 'utf8')).patches || {}; } catch (e) {}
+	try { for (const [s, v] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/hoenn_lost_data.json'), 'utf8')).patches)) lost[s] = lost['Hoenn2_' + s] = v; } catch (e) {}
 	const strings = (v, out) => { if (typeof v === 'string') out.push(v); else if (v && typeof v === 'object') for (const x of Object.values(v)) strings(x, out); return out; };
 	for (const f of fs.readdirSync(path.join(DATA, 'scripts'))) {
 		if (!f.endsWith('.json')) continue;
@@ -183,7 +184,7 @@ try {
 const ALT = new Map();
 try {
 	const patches = f => Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld', f), 'utf8')).patches || {});
-	for (const [stem, labels] of [...patches('maplayout_data.json'), ...patches('sinnoh_lost_data.json')]) {
+	for (const [stem, labels] of [...patches('maplayout_data.json'), ...patches('sinnoh_lost_data.json'), ...patches('hoenn_lost_data.json')]) {
 		const id = idOfStem(stem);
 		if (!id) continue;
 		for (const ops of Object.values(labels)) for (const op of ops) {

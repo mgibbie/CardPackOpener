@@ -176,7 +176,7 @@ try {
 		const m0 = await money(), b0 = await bag();
 		const ok = await vend();
 		const st = await choice();
-		if (d === 0) A(ok && JSON.stringify(st.options) === JSON.stringify(['FRESH WATER¥200', 'SODA POP¥300', 'LEMONADE¥350', 'EXIT']),
+		if (d === 0) A(ok && JSON.stringify(st.options) === JSON.stringify(['FRESH WATER ¥200', 'SODA POP ¥300', 'LEMONADE ¥350', 'EXIT']),
 			'[vending] the machine shows FRESH WATER/SODA POP/LEMONADE/EXIT', JSON.stringify(st));
 		for (let i = 0; i < d; i++) await key('ArrowDown');
 		await key('z');

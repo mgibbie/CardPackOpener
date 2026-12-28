@@ -99,6 +99,8 @@ const shared = readJ(path.join(D, 'shared_scripts.json'), { scripts: {}, strings
 const mc = readJ(path.resolve('overworld/multichoice_data.json'), { patches: {}, shared: {} });
 const sv = readJ(path.resolve('overworld/crystal_scriptvar_data.json'), {});
 const sn = readJ(path.resolve('overworld/sinnoh_lost_data.json'), {}).patches || {};   // SINNOH's dropped commands (sinnoh_lost.js): its labels replace the raw ones
+const hl = readJ(path.resolve('overworld/hoenn_lost_data.json'), {}).patches || {};   // ...and HOENN's (hoenn_lost.js: a Hoenn2_ map takes its twin's)
+for (const [s, v] of Object.entries(hl)) sn[s] = sn['Hoenn2_' + s] = v;
 const { sinnohBorrowed } = await import('file:///' + path.resolve('overworld/sinnoh_lost.js').replace(/\\/g, '/'));   // + the Hoenn scripts a SINNOH one goes on into
 const lent = {};
 for (const f of fs.readdirSync(path.join(D, 'scripts'))) if (/^Sinnoh/.test(f)) { const s = f.replace(/\.json$/, ''); lent[s] = (await sinnohBorrowed(s, async p => readJ(path.resolve('overworld', p), {}), from => mc.patches?.[from] || {})).scr; }

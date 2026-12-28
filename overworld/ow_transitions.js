@@ -4,6 +4,7 @@ import { applyFallthrough } from './fallthrough.js';
 import { applySubvarFix } from './subvar_fix.js';
 import { scriptVarPatches } from './crystal_scriptvar.js';
 import { mapLayoutPatches } from './maplayout.js';
+import { hoennPatches } from './hoenn_lost.js';
 import { sinnohBorrowed, sinnohPatches, sinnohStrings } from './sinnoh_lost.js';
 import { phoneScriptOverrides } from './phone.js';
 import { frontierStrings, withFrontier } from './ow_frontier_town.js';
@@ -77,7 +78,7 @@ export async function loadMapScripts(stem) {
 	// + each label's restored multichoice (choice.js; a map's own copy still wins
 	// over the shared one) + the PHONE's restored trainer scripts
 	// + the decomp's label fall-through (fallthrough.js: the leaders' TMs)
-	S.mapScripts = applySubvarFix(applyFallthrough(stem, applySailFix(withFrontier(stem, { ...sharedScripts, ...sharedChoicePatches(), ...(c.scr || {}), ...scriptVarPatches(stem), ...choicePatches(stem), ...mapLayoutPatches(stem), ...sinnohPatches(stem, c.scr || {}), ...phoneScriptOverrides(stem) })), !!world.current?.map?._crystal_tileset));
+	S.mapScripts = applySubvarFix(applyFallthrough(stem, applySailFix(withFrontier(stem, { ...sharedScripts, ...sharedChoicePatches(), ...(c.scr || {}), ...scriptVarPatches(stem), ...choicePatches(stem), ...hoennPatches(stem), ...mapLayoutPatches(stem), ...sinnohPatches(stem, c.scr || {}), ...phoneScriptOverrides(stem) })), !!world.current?.map?._crystal_tileset));
 	S.mapStrings = { ...(c.str || {}), ...sinnohStrings(stem), ...frontierStrings(stem) };
 	// SINNOH: someone who joined you on another map still has what they say there
 	const pal = partnerNow();

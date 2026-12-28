@@ -34,7 +34,7 @@ const scripts = {};   // map stem -> ops
 const lent = (stem, ops) => /^Hoenn2_/.test(stem) ? [] : ops.flatMap(o => ELITE_FOUR_SCRIPTS[o.label] || []);
 const add = (stem, ops) => { (scripts[stem] = scripts[stem] || []).push(...ops, ...lent(stem, ops)); };
 for (const f of fs.readdirSync('overworld/data/scripts')) add(f.replace(/\.json$/, ''), flat(readJSON('overworld/data/scripts/' + f)));
-for (const f of ['multichoice_data', 'crystal_scriptvar_data', 'missing_labels_data', 'subvar_fix_data', 'fallthrough_data', 'sinnoh_lost_data']) {
+for (const f of ['multichoice_data', 'crystal_scriptvar_data', 'missing_labels_data', 'subvar_fix_data', 'fallthrough_data', 'sinnoh_lost_data', 'hoenn_lost_data']) {
 	for (const [stem, labels] of Object.entries(readJSON(`overworld/${f}.json`)?.patches || {})) add(stem, flat(labels));
 }
 for (const [stem, v] of Object.entries(readJSON('overworld/crystal_callbacks.json')?.callbacks || {})) add(stem, flat(v));

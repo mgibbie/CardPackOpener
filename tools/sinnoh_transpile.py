@@ -52,6 +52,8 @@ def explained(cmd):
 
 STAGED = os.path.join(os.environ['MAGEPUNK66'], 'Reference', 'sinnoh-staged')
 SOURCE = os.path.join(os.environ['MAGEPUNK66'], 'Reference', 'sinnoh-pokeemerald-expansion')
+if os.environ.get('TRANSPILE_DECOMP'):   # another decomp's maps, with that decomp's own prices and menus (tools/import_hoenn_lost.py)
+    STAGED = SOURCE = os.environ['TRANSPILE_DECOMP']
 
 
 def read(path):
@@ -80,7 +82,7 @@ def number(tok):
 
 # ---- the menus: MULTI_* -> its choices ----
 def _clean(s):
-    return re.sub(r'\s+', ' ', re.sub(r'\{[^}]*\}', '', re.sub(r'\\[nlp]', ' ', s))).replace('$', '').strip()
+    return re.sub(r'\s+', ' ', re.sub(r'\{[^}]*\}', '', re.sub(r'\\[nlp]|\{CLEAR_TO [^}]*\}', ' ', s))).replace('$', '').strip()
 
 
 def _menus():

@@ -336,6 +336,7 @@
  "sinnoh_gates_test.mjs": 40,
  "sinnoh_sealed_test.mjs": 58,
  "sinnoh_walk_test.mjs": 783,
+ "hoenn_corner_test.mjs": 60,
  "skypillar_rayquaza_test.mjs": 9,
  "slots_test.mjs": 5,
  "slow_tileset_test.mjs": 37,

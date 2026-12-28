@@ -32,7 +32,7 @@ const warn = [];
 // every string a list can name: src/strings.c C literals and data/text asm labels
 function stringTable(root) {
 	const out = {};
-	const clean = s => s.replace(/\\n|\\l|\\p/g, ' ').replace(/\{[^}]*\}/g, '').replace(/\$$/, '').replace(/\s+/g, ' ').trim();
+	const clean = s => s.replace(/\\n|\\l|\\p/g, ' ').replace(/\{CLEAR_TO [^}]*\}/g, ' ').replace(/\{[^}]*\}/g, '').replace(/\$$/, '').replace(/\s+/g, ' ').trim();
 	for (const f of walk(path.join(root, 'src')).filter(f => f.endsWith('.c') || f.endsWith('.h'))) {
 		const src = read(f);
 		for (const m of src.matchAll(/(?:const\s+)?u8\s+(\w+)\[\]\s*=\s*_\(((?:\s*"(?:[^"\\]|\\.)*")+)\s*\)/g)) {
@@ -118,7 +118,9 @@ function keptAs(cmd, a) {
 	if (/^(goto|call)_if/.test(cmd)) return o => o.op === 'branch';
 	return null;   // a command with no op (bufferitemname, playse, waitse...): no position to match
 }
-function restoredOp(cmd, a, lists, lastText) {
+// a price is a number or the map's own `.set` / `.equ` (COINS_PRICE_50, MAGIKARP_PRICE). One this cannot read is an
+// error: read as 0, it gave MAUVILLE's coins and ROUTE 4's MAGIKARP away for nothing (2026-12-28).
+function restoredOp(cmd, a, lists, lastText, consts = {}) {
 	if (/^multichoice/.test(cmd)) {
 		const list = a[2], options = lists[list];
 		if (!options) return { err: `no list ${list}` };
@@ -130,7 +132,10 @@ function restoredOp(cmd, a, lists, lastText) {
 		return { op };
 	}
 	if (BUFFER_KINDS[cmd]) return { op: { op: 'buffer', kind: BUFFER_KINDS[cmd], dst: a[0], src: a[1] } };
-	if (cmd === 'checkmoney' || cmd === 'removemoney') return { op: { op: cmd, amount: +a[0] || 0 } };
+	if (cmd === 'checkmoney' || cmd === 'removemoney') {
+		const amount = +(consts[a[0]] ?? a[0]);
+		return Number.isFinite(amount) ? { op: { op: cmd, amount } } : { err: `${cmd}: no price ${a[0]}` };
+	}
 	if (cmd === 'getpartysize') return { op: { op: 'getpartysize' } };
 	if (TRAINER_BRANCH[cmd]) {
 		if (!a[0] || !a[1]) return { err: `${cmd} without a trainer and a label` };
@@ -158,7 +163,8 @@ for (const g of GAMES) {
 		const mapDir = /[\\/]maps[\\/]([^\\/]+)[\\/]scripts\.inc$/.exec(f);
 		let label = null;
 		const byLabel = [];   // [label, [ [cmd, args] ]]
-		for (const raw of read(f).split(/\r?\n/)) {
+		const text = read(f), consts = Object.fromEntries([...text.matchAll(/^\s*\.(?:set|equ)\s+(\w+),\s*(\d+)/gm)].map(m => [m[1], +m[2]]));
+		for (const raw of text.split(/\r?\n/)) {
 			const line = raw.replace(/@.*$/, '');
 			const l = line.match(/^(\w+)::?\s*$/);
 			if (l) { label = l[1]; byLabel.push([label, []]); continue; }
@@ -181,7 +187,7 @@ for (const g of GAMES) {
 				const counts = {};
 				for (const [cmd, a] of cmds) {
 					if (RESTORE.has(cmd)) {
-						const r = restoredOp(cmd, a, lists, lastText);
+						const r = restoredOp(cmd, a, lists, lastText, consts);
 						if (r.err) { ok = false; unapplied.push(`${g.name} ${lab}: ${r.err}`); break; }
 						ops.splice(p, 0, r.op); p++;
 						{ const ck = /^multichoice/.test(cmd) ? 'multichoice' : BUFFER_KINDS[cmd] ? 'buffer' : (TRAINER_BRANCH[cmd] || /trainerflag$/.test(cmd)) ? 'trainerflag' : cmd; counts[ck] = (counts[ck] || 0) + 1; }
