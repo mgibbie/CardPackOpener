@@ -31,7 +31,7 @@ try {
 			m.open = was;
 			if (!(a && b && c)) bad.push(`${n}: canvas=${a} any=${b} open=${c}`);
 		}
-		const norm = x => (x === 'choice:over' ? 'choiceMenu' : x === 'shop:script' ? 'shopMenu' : x);
+		const norm = x => (x === 'choice:over' ? 'choiceMenu' : x === 'shop:script' ? 'shopMenu' : x === 'deco:script' ? 'decoMenu' : x);
 		const draw = new Set(K.DRAW_ORDER.map(norm)), keys = new Set(K.KEY_ORDER.map(norm));
 		return { n: names.length, bad, notDrawn: names.filter(x => !draw.has(x)), noKeys: names.filter(x => !keys.has(x)), extra: [...draw, ...keys].filter(x => !names.includes(x)), none: K.canvasMenuOpen() || M.anyMenuOpen() || D.openCanvasMenus().length };
 	});
@@ -58,7 +58,7 @@ try {
 	A((await page.evaluate(() => window.__states.problems())).length === 0, 'through all of that nothing was reported');
 	// ===== 4. two orders disagreeing =====
 	const pair = await page.evaluate(async () => {
-		const K = await import('./ow_menukeys.js'), norm = x => (x === 'choice:over' ? 'choiceMenu' : x === 'shop:script' ? 'shopMenu' : x);
+		const K = await import('./ow_menukeys.js'), norm = x => (x === 'choice:over' ? 'choiceMenu' : x === 'shop:script' ? 'shopMenu' : x === 'deco:script' ? 'decoMenu' : x);
 		const D = K.DRAW_ORDER.map(norm), Kk = K.KEY_ORDER.map(norm);
 		for (let i = 0; i < D.length; i++) for (let j = i + 1; j < D.length; j++) { if (D[i] === D[j]) continue; const ki = Kk.indexOf(D[i]), kj = Kk.indexOf(D[j]); if (ki > kj && ki >= 0 && kj >= 0) return [D[i], D[j]]; }
 		return null;
