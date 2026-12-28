@@ -125,6 +125,7 @@ export const SINNOH_MAP_FIX = {
 		...fill(44, 0, 44, 4, 0x1192), ...fill(45, 0, 49, 4, GRASS), ...fill(50, 0, 50, 4, 0x1190),
 		...fill(46, 5, 46, 6, 0x00AF), ...fill(47, 5, 48, 6, 0x00CF),
 	] }] },
+	MAP_SINNOH_TWINLEAF_TOWN_MAIN_HOUSE_2F: { signs: [[0, 1, 'TwinleafTown_MainHouse_2F_EventScript_SNPC']] },
 	MAP_SINNOH_FLOWER_PARADISE: { add: [{
 		local_id: 'LOCALID_SN_SHAYMIN_PARADISE', graphics_id: 'OBJ_EVENT_GFX_SINNOH_MON_SHAYMIN', x: 15, y: 14, elevation: 3,
 		movement_type: 'MOVEMENT_TYPE_FACE_DOWN', movement_range_x: 0, movement_range_y: 0, trainer_type: 'TRAINER_TYPE_NONE',
@@ -180,6 +181,8 @@ const DRINKS = [['ITEM_FRESH_WATER', 200, 'FRESH WATER'], ['ITEM_SODA_POP', 300,
 const STORE = 'VeilstoneCity_DepartmentStore_', ROOF = STORE + '5F';
 const directs = (floor, npc) => ({ [`${STORE}${floor}_EventScript_PtNpc${npc}`]: [{ op: 'lock' }, { op: 'faceplayer' }, ...said(`${STORE}${floor}_Text_PtNpc${npc}`, `${STORE}${floor}_Text_PtSign1`)] });
 export const SINNOH_FIX_SCRIPTS = {
+	// (the PC in your bedroom was only a picture of one)
+	SinnohTwinleafTown_MainHouse_2F: { TwinleafTown_MainHouse_2F_EventScript_SNPC: [{ op: 'lock' }, { op: 'special', name: 'BedroomPC' }, { op: 'waitstate' }, { op: 'release' }, { op: 'end' }] },
 	// (its fourth stone offers a leap into the DISTORTION WORLD, by a portal that is not there: that place was never brought over)
 	SinnohTurnbackCave_GiratinaRoom: { TurnbackCave_GiratinaRoom_EventScript_PtSign4: said('TurnbackCave_GiratinaRoom_Text_PtSign1') },
 	SinnohGalacticHQ_2F: beds('GalacticHQ_2F', 1, 8, 9, 10),

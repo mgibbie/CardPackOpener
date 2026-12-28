@@ -7,6 +7,8 @@ import * as Story from './events.js';
 import { battle, cutscene, dialog, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { crystalObjectEvent } from './crystal_object_consts.js';
 import { decoFlag } from './decorations.js';
+import { addDecor, decorId } from './hoenn_decor.js';
+import { openDecorShop } from './ow_decor.js';
 import { dexMilestoneCheck, facePerson, followAsPerson, refreshFollower } from './ow_follower.js';
 import { clearPartner, PARTNERS, partnerNow, setPartner } from './sinnoh_partners.js';
 import { buildMonForGift } from './ow_gamecorner.js';
@@ -227,6 +229,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 			shopMenu.extra = (label && MART_EXTRAS[label]) || [];   // (this clerk's own goods the standard shop lacks)
 			return 'wait';
 		},
+		decorMart: items => openDecorShop(items),   // Emerald's decoration clerks
 		special: (name, store, op) => runSpecial(name, store, op), // handlers write `store`; unknown -> 0
 		multichoice: op => startChoice(op),          // the restored FireRed/Emerald menu (choice.js)
 		money: () => Bag.getMoney(),
@@ -239,7 +242,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 		setFlashLevel: level => setFlashLevel(level),                    // Veilstone Gym's dark (ow_render.js)
 		animateFlash: level => specialWait(animateFlash(level)),
 		// a decoration from SINNOH: yours for good, and where CRYSTAL has the same doll it stands in that room too
-		giveDecor: d => { Story.setFlag('own_' + d.toLowerCase()); const f = decoFlag(d.replace(/^DECOR_/, 'DECO_')); if (f) Story.setFlag(f); },
+		giveDecor: d => { const id = decorId(d); if (id) addDecor(id); Story.setFlag('own_' + d.toLowerCase()); const f = decoFlag(d.replace(/^DECOR_/, 'DECO_')); if (f) Story.setFlag(f); },
 		// the next MAP_DYNAMIC warp goes here (an elevator's floor, set by its script)
 		// setmaplayoutindex: runMapSetupScripts swaps it in (World.setLayout)
 		setMapLayout: id => { S.pendingLayout = id; },

@@ -13,6 +13,7 @@ import * as Story from './events.js';
 import * as Badges from './badges.js';
 import * as Fly from './flydata.js';
 import { arcade, battle, blockers, cutscene, dialog, encounters, hud, items, npcs, player, portals, services, trainers, world } from './ow_core.js';
+import { stampDecor } from './ow_decor.js';
 import { roamersOnMapChange, shoalFixup } from './ow_features.js';
 import { silphDoorsApply, syncBikeFlags } from './ow_fieldmoves.js';
 import { refreshFollower } from './ow_follower.js';
@@ -116,6 +117,7 @@ export function applyMapFixups(label, { boot = false } = {}) {
 	if (!boot) trickHouseOpenDoors(label);
 	shoalFixup(label);
 	silphDoorsApply(label);
+	stampDecor({ boot });   // the SECRET BASE's and the bedroom's decorations (ow_decor.js)
 	hillPrepFloor(label); // must precede npcs.loadForMap — it injects the guards
 	try { reconcileMirageFossils(); } catch (e) { console.warn('[mirage] fossil carry-over failed', e); }
 }

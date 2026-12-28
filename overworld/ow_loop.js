@@ -7,6 +7,7 @@ import { VIEW_H, VIEW_W, drawsAboveTop, getImage, netActivityAt } from './engine
 import * as Story from './events.js';
 import { drawGates } from './rotating_gates.js';
 import { arcade, battle, blockers, cutscene, dialog, evolution, factorySpec, hud, items, npcs, player, portals, pvp, screen, sctx, services, trainers, world } from './ow_core.js';
+import { decoGhostAt, decorSprites, drawDecoGhost } from './ow_decor.js';
 import { decoMenu, drawBaseDeco, drawDecoMenu, drawRadio, drawSocial, radioMenu, socialMenu } from './ow_features.js';
 import { drawWatchingBadge, frontier, frontierWatchers } from './ow_frontier.js';
 import { drawFactoryFrame, drawFactoryScreen, factoryIdleCheck, factoryScreen } from './ow_factory.js';
@@ -356,6 +357,7 @@ export function tick(now) {
 			? (editView.entities ? [...npcs.list, ...trainers.list] : [])
 			: [...npcs.list, ...trainers.list, player];
 		if (!editView.on && follower && !player.surfing) sprites.push({ py: follower.py, draw: drawFollower, follow: true });
+		sprites.push(...decorSprites());   // dolls and cushions stand among the people
 		sprites.sort((a, b) => a.py - b.py);
 		// GBA draw priority from ELEVATION (engine.js drawsAboveTop): an object up
 		// on a bridge deck draws OVER the map's top layer, one under it below
@@ -366,6 +368,7 @@ export function tick(now) {
 		if (!editView.on) { trackMyTrail(); drawFriendGhosts(ctx, camX, camY); }   // (my trail: what a friend's ghost of me walks)
 		world.drawLayer(ctx, 'top', camX, camY);
 		for (const s of over) s.draw(ctx, camX, camY);
+		drawDecoGhost(ctx, camX, camY);
 		drawCaveDark(ctx, camX, camY);
 		drawDayNightTint(ctx);
 		drawWeather(ctx); // rain/sand/hail/ash over the world, under the day-night mood
@@ -392,7 +395,7 @@ export function tick(now) {
 		// extend the menus' dim backdrop over the world below the band, and hide
 		// the side MENU/PARTY/BAG buttons that would overlap the band's corner
 		document.body.classList.toggle('ow-menu', canvasMenuOpen());
-		if (canvasMenuOpen() && SH > MH && !S.factoryStandalone) {
+		if (canvasMenuOpen() && SH > MH && !S.factoryStandalone && !decoGhostAt()) {   // (placing a decoration: the room is what you look at)
 			sctx.fillStyle = 'rgba(0,0,0,0.55)';   // (the same dim menuChrome lays over the world)
 			sctx.fillRect(0, MH, SW, SH - MH);
 		}

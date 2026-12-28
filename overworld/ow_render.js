@@ -6,6 +6,7 @@ import * as Story from './events.js';
 import { player, world } from './ow_core.js';
 import * as Settings from './settings.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
+import { decoGhostAt } from './ow_decor.js';
 import { mapWeatherNow } from './ow_follower.js';
 import { REDUCED_MOTION_OW } from './ow_fade.js';
 
@@ -23,8 +24,10 @@ export function cameraPos() {
 	// the editor pans its own camera; the map is the subject, not the player
 	if (editView.on && editView.cam) return [Math.round(editView.cam[0]), Math.round(editView.cam[1])];
 	// center on player sprite (feet tile center), GBA-style; no bounds clamp
-	const cx = Math.round(player.px + META / 2 - VIEW_W / 2);
-	const cy = Math.round(player.py + META / 2 - VIEW_H / 2 - 8);
+	// (while a decoration is being placed, on the decoration)
+	const at = decoGhostAt() || player;
+	const cx = Math.round(at.px + META / 2 - VIEW_W / 2);
+	const cy = Math.round(at.py + META / 2 - VIEW_H / 2 - 8);
 	const [sx, sy] = shakeOffset();
 	return [cx + sx, cy + sy];
 }
@@ -209,7 +212,7 @@ export function showAreaBanner(name) {
 		document.body.appendChild(_areaBannerEl);
 	}
 	// space out camelCase / number runs so "CherrygroveCity" reads "CHERRYGROVE CITY", "Route119" → "ROUTE 119"
-	_areaBannerEl.textContent = name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Za-z])(\d)/g, '$1 $2').toUpperCase();
+	_areaBannerEl.textContent = name.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Za-z])(\d)/g, '$1 $2').toUpperCase();
 	clearTimeout(_areaBannerEl._t);
 	_areaBannerEl.style.transform = 'translateX(0)';                    // slide in
 	_areaBannerEl._t = setTimeout(() => { if (_areaBannerEl) _areaBannerEl.style.transform = 'translateX(-110%)'; }, 2300); // hold, then out

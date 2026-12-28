@@ -62,7 +62,7 @@ export const OW_RESET_KEYS = [
 	// the radio's daily draws (Buena's Blue Points, the Lucky Channel) + Trainer ID
 	'magepunk_buena_v1', 'magepunk_lottery_v1', 'magepunk_tid',
 	// your secret base (the spot + decorations; the server holds a copy too)
-	'magepunk_base_v1',
+	'magepunk_base_v1', 'magepunk_decor_v1',
 	// the Crystal player's-room decorations (bed / poster / ... slots)
 	'magepunk_crystal_deco_v1',
 	// Trainer Hill best time; the one-shot venue events (generator, fossils,

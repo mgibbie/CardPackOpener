@@ -616,6 +616,8 @@ export class Cutscene {
 				if (ctx.openMart?.(at) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
 				break;
 			}
+				// Emerald's pokemartdecoration: the clerk's own list of decorations (ow_decor.js), waited for in the same way
+				case 'decormart': if (ctx.decorMart?.(op.items) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break;
 				case 'setmetatile': ctx.setMetatile?.(op.x, op.y, op.tile, op.impassable); break;
 				// Crystal changeblock, restored by tools/gen_crystal_scriptvar.mjs as the
 				// block's four converted grid cells at its 16px origin

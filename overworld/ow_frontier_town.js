@@ -11,6 +11,7 @@ import * as Frontier from './frontier.js';
 import { tutorMove } from './move_tutor.js';
 import { battle, cutscene, dialog, world } from './ow_core.js';
 import { S } from './ow_state.js';
+import { DECOR_MAX, decorId, decorOwned } from './hoenn_decor.js';
 
 const inSinnoh = () => /^MAP_SINNOH_/.test(world.current?.map?.id || '');
 const onFrontier = () => /^MAP_(SINNOH_)?BATTLE_FRONTIER_/.test(world.current?.map?.id || '');
@@ -39,7 +40,7 @@ const PRIZES = {
 		ChoiceBand: ['ITEM_CHOICE_BAND', 64], KingsRock: ['ITEM_KINGS_ROCK', 64], FocusBand: ['ITEM_FOCUS_BAND', 64], ScopeLens: ['ITEM_SCOPE_LENS', 64] },
 };
 const OWNED_TEXT = 'BattleFrontier_ExchangeServiceCorner_Text_AlreadyOwnDecor';
-export const frontierStrings = stem => /^(Sinnoh)?BattleFrontier_ExchangeServiceCorner$/.test(stem) ? { [OWNED_TEXT]: 'Oh, but you already have this one!\nPlease choose something else.' } : {};
+export const frontierStrings = stem => /^(Sinnoh)?BattleFrontier_ExchangeServiceCorner$/.test(stem) ? { [OWNED_TEXT]: 'Oh, but you have so many of these!\nPlease choose something else.' } : {};
 
 const fns = ops => ops.filter(o => o.op === 'special').map(o => o.name);
 /** The scripts of map `stem`, mended where it is one of the Frontier's. */
@@ -61,7 +62,7 @@ export function withFrontier(stem, labels) {
 			for (const [tail, [prize, price]] of Object.entries(prizes)) mend(tail, ops => ops.length > 1 ? ops
 				: [{ op: 'setvar', var: 'VAR_0x8009', value: prize }, { op: 'setvar', var: 'VAR_0x8008', value: price }, { op: 'goto', label: 'BattleFrontier_ExchangeServiceCorner_EventScript_Purchase' + kind }]);
 		}
-		// a decoration is yours or it is not: the second of a kind is not sold (it was paid for and nothing came of it)
+		// you may own as many of a kind as the counts go; past that it is not sold (it would be paid for and nothing come of it)
 		mend('TryGiveDecor', ops => {
 			const o = ops.some(x => x.op === 'givedecor') ? ops : before(ops, x => x.op === 'special' && x.name === 'UpdateBattlePointsWindow', { op: 'givedecor', decor: 'VAR_0x8009' });
 			return [special('FrontierOwnsDecor'), { op: 'branch', kind: 'goto', cond: { var: 'VAR_RESULT', cmp: 'eq', value: 'TRUE' }, label: at('AlreadyOwnDecor') },
@@ -158,7 +159,7 @@ export function runFrontierSpecial(name, set) {
 		case 'ShowFrontierExchangeCornerItemIconWindow': case 'CloseFrontierExchangeCornerItemIconWindow': case 'CloseBattleFrontierTutorWindow':
 		case 'RemoveRecordsWindow': case 'ScrollRankingHallRecordsWindow':
 			return null;
-		case 'FrontierOwnsDecor': set(Story.getFlag('own_' + String(Story.getVar('VAR_0x8009')).toLowerCase()) ? 1 : 0); return null;
+		case 'FrontierOwnsDecor': set(decorOwned(decorId(Story.getVar('VAR_0x8009'))) >= DECOR_MAX ? 1 : 0); return null;
 		case 'FrontierTowerStreak': set(Frontier.bestStreakOf('tower')); return null;
 		case 'ShowRankingHallRecordsWindow': return tell(rankingText(Story.getVar('VAR_0x8005')));
 		case 'BufferBattleFrontierTutorMoveName': Story.setStrVarText(1, (battle.data?.moves?.[tutorMove(tutorPick())]?.name || '').toUpperCase()); return null;

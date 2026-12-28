@@ -112,7 +112,9 @@ try {
 			A(poster.cost === 16 && await flag(page, 'own_decor_kiss_poster'), `${region}: a KISS POSTER is bought for 16 BP and is yours`, poster);
 			A(/BP/.test(poster.menus[0]?.prompt || '') && !blanks(poster).length && poster.menus[0].options.length === 11, `${region}: the list shows your points over the prices, with nothing left unread`, [poster.menus[0], blanks(poster)]);
 			const again = await buy('DecorClerk1', 0);
-			A(again.cost === 0 && said(again, /already have/i), `${region}: a second one is not sold`, again);
+			A(again.cost === 16, `${region}: a second one is sold too (you may put out as many as you own)`, again);
+			await page.evaluate(() => { for (let i = 0; i < 99; i++) window.__ow.HoennDecor.addDecor('kiss_poster'); }); const many = await buy('DecorClerk1', 0);
+			A(many.cost === 0 && said(many, /so many/i), `${region}: past 99 it is not sold, and costs nothing`, many);
 			const char = await buy('DecorClerk2', 3);
 			A(char.cost === 256 && await flag(page, 'own_decor_charizard_doll'), `${region}: a CHARIZARD DOLL is 256`, char);
 			const iron = await buy('VitaminClerk', 2), band = await buy('HoldItemClerk', 5), bright = await buy('HoldItemClerk', 4);
