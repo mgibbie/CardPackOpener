@@ -152,9 +152,9 @@ try {
 			// the maniac: a hall a day, and more to say the further you are in it
 			await go(page, map('Lounge2'));
 			const news = async (facility, best, symbols) => { await setv(page, `VAR_${V}FRONTIER_MANIAC_FACILITY`, facility); await put(page, 'magepunk_frontier_streaks', best); await put(page, 'magepunk_frontier_symbols', symbols); return play(page, at('Lounge2', 'FrontierManiac')); };
-			const p1 = await news(9, {}, {}), p2 = await news(9, { pyramid: 4 }, {}), p3 = await news(9, { pyramid: 7 }, { pyramid: 'silver' }), dbl = await news(2, {}, {});
+			const p1 = await news(9, {}, {}), p2 = await news(9, { pyramid: 4 }, {}), p3 = await news(9, { pyramid: 7 }, { pyramid: 'silver' }), dbl = await news(3, {}, {});
 			A(new Set([p1, p2, p3].map(r => r.says.at(-1))).size === 3 && /ROCK PEAK/.test(p2.says.join()) && /FREEZE/.test(p3.says.join()), `${region}: the maniac tells of BRANDON, his SILVER team, then his GOLD one`, [p1.says, p2.says, p3.says]);
-			A(said(dbl, /DOME/i) && !blanks(dbl).length, `${region}: and never of the TOWER's MULTI BATTLES, which are not held: the next hall instead`, dbl.says);
+			A(said(dbl, /DOME/i) && !blanks(dbl).length, `${region}: and never of the TOWER's link rooms, which are closed: the next hall instead`, dbl.says);
 			// the gambler: points down, a run in the hall he names, and twice as many back
 			await put(page, 'magepunk_frontier_symbols', { tower: 'silver', dome: 'gold', arena: 'silver' });
 			await go(page, map('Lounge3')); await setBP(page, 50); await setv(page, `VAR_${V}FRONTIER_GAMBLER_CHALLENGE`, 9);
@@ -178,7 +178,7 @@ try {
 			const read = async tail => (await play(page, at('RankingHall', tail))).says.join(' ');
 			const [tower, dome, pike, multi] = [await read('TowerSinglesRecords'), await read('DomeRecords'), await read('PikeRecords'), await read('TowerMultisRecords')];
 			A(/BATTLE TOWER/.test(tower) && /\b12 wins/.test(tower) && /ANABEL: SILVER/.test(tower) && /any hall: 30/.test(tower), `${region}: the Ranking Hall's board shows your TOWER streak and symbol`, tower);
-			A(/5 of 5 rounds/.test(dome) && /TUCKER: not beaten/.test(dome) && /LUCY/.test(pike) && /No wins/.test(pike) && /only SINGLE/.test(multi), `${region}: and each other hall its own`, [dome, pike, multi]);
+			A(/5 of 5 rounds/.test(dome) && /TUCKER: not beaten/.test(dome) && /LUCY/.test(pike) && /No wins/.test(pike) && /TOWER MULTIS/.test(multi) && /No wins/.test(multi) && !/undefined/.test(multi), `${region}: and each other hall its own`, [dome, pike, multi]);
 			await done(page, 'at the records');
 		});
 		await block('trade ' + region, async () => {

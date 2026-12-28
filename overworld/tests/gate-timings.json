@@ -368,6 +368,7 @@
  "tile_reach_test.mjs": 0,
  "tilepalettes_test.mjs": 6,
  "tilesetname_test.mjs": 0,
+ "tower_doubles_test.mjs": 150,
  "townmap_test.mjs": 3,
  "trainercard_test.mjs": 3,
  "trainerdepth_test.mjs": 2,
