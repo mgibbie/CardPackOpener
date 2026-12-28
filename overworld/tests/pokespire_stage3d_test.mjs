@@ -128,7 +128,7 @@ try {
 		const b0 = await sc(page); await sleep(1500); const b1 = await sc(page);
 		await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
 		const slow = (b1.drawMs * b1.drawn - b0.drawMs * b0.drawn) / Math.max(1, b1.drawn - b0.drawn);
-		A(b1.drawn > b0.drawn + 3 && slow <= 24, `[${name}] with the processor slowed four times it still moves, at ${slow.toFixed(2)} ms a frame (a frame has 100 ms to spend)`, { frames: b1.drawn - b0.drawn, slow });
+		A(b1.drawn > b0.drawn + 3 && slow <= (soft ? 80 : 24), `[${name}] with the processor slowed four times it still moves, at ${slow.toFixed(2)} ms a frame (budget ${soft ? 80 : 24} ms${soft ? ', in software' : ''}; a frame has 100 ms to spend)`, { frames: b1.drawn - b0.drawn, slow });
 
 		// ---- Still holds it
 		await page.evaluate(() => window.__pokespire.setQuality('still')); await sleep(300);

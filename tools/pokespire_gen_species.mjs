@@ -4,6 +4,7 @@
 // Writes pokespire/js/species.js, which pokespire/js/monsters.js deals decks from (Plans/POKESPIRE_PLAN.md, stage 2).
 // Base stats are left out on purpose: the owner's ruling is that health is set by balancing, not by base stats.
 //   node tools/pokespire_gen_species.mjs
+import { speciesName } from '../overworld/species_names.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +13,8 @@ import { MOVE_CARDS, ABILITY_CARDS } from '../pokespire/js/cards.js';
 /** A regional form is named as it is said (owner, 2026-12-17: "Qwilfish-Hisui ... should be Hisuian Qwilfish"): the game's data
  *  writes "Qwilfish-Hisui", "Tauros-Paldea-Aqua". A further form stays in brackets: "Paldean Tauros (Aqua)". Other names are kept. */
 const REGIONAL = { Alola: 'Alolan', Galar: 'Galarian', Hisui: 'Hisuian', Paldea: 'Paldean' };
-export function shownName(name) {
+export function shownName(raw) {
+	const name = speciesName(raw);
 	const m = /^(.+?)-(Alola|Galar|Hisui|Paldea)(?:-(.+))?$/.exec(String(name));
 	return m ? REGIONAL[m[2]] + ' ' + m[1] + (m[3] ? ' (' + m[3].replace(/-/g, ' ') + ')' : '') : name;
 }

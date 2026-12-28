@@ -8,6 +8,7 @@
 // for Poketactica to show. It touches nothing of the overworld's own. Never throws.
 import { Journal } from './journal.js';
 import { getJSON } from './engine.js';
+import { nameSpecies } from './species_names.js';
 
 // The hand-placed figurine balls: poketactica/js/figballs.js (the Figurine book lists them too).
 export { FIGURINE_BALLS } from '../poketactica/js/figballs.js';
@@ -16,7 +17,7 @@ export { FIGURINE_BALLS } from '../poketactica/js/figballs.js';
 let figData = null;
 async function dataFor(data) {
 	if (data && data.species && data.abilities) return data;
-	if (!figData) figData = Promise.all([getJSON('data/species_battle.json'), getJSON('data/species_abilities.json')]).then(([species, abilities]) => ({ species, abilities }));
+	if (!figData) figData = Promise.all([getJSON('data/species_battle.json'), getJSON('data/species_abilities.json')]).then(([species, abilities]) => ({ species: nameSpecies(species), abilities }));
 	return figData;
 }
 
