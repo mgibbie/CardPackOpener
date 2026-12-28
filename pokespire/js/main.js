@@ -1312,6 +1312,9 @@ function feetRow(arena) {
 /**
  * M2: what stands in the arena and can throw a shadow: each Pokemon's sprite, where its feet are and how big it is, in
  * scene pixels (the arena's width and height halved), with the picture it is drawn from.
+ * Its `row` is the ground it stands on, which is not where its picture ends: the empty rows under its feet hang `sink`
+ * rows below the ground (or, for one that flies, end above it), and `foot` is the share of the picture they are.
+ * (owner, 2026-12-28: "Yamper is floating". Its shadow began at the picture's end, well below its feet.)
  */
 function standing(arena) {
 	// (by where each sprite is LAID OUT, not where it is drawn this instant: a sprite that is still dropping in, or
@@ -1320,8 +1323,9 @@ function standing(arena) {
 	const out = [];
 	arena.querySelectorAll('.ps-unit').forEach((u, i) => {
 		const im = u.querySelector('img.ps-uspr'); if (!im || !im.getAttribute('src') || !im.offsetHeight) return;
-		const [x, y] = at(im), nw = im.naturalWidth || 44, nh = im.naturalHeight || 48, hh = im.offsetHeight / 2;
-		out.push({ id: i, x: (x + im.offsetWidth / 2) / 2, row: Math.round((y + im.offsetHeight) / 2), w: hh * (nw / nh), h: hh, src: im.getAttribute('src'), el: im, enter: u.classList.contains('fx-enter') ? im.getAttribute('src') + '@in' : '' });
+		const [x, y] = at(im), nw = im.naturalWidth || 44, nh = im.naturalHeight || 48, hh = im.offsetHeight / 2, k = +im.dataset.foot || 0, air = +im.dataset.air || 0;
+		const row = Math.round((y + im.offsetHeight) / 2 - (k - air) * hh), foot = k * Math.max(nw, nh) / nh;   // (the share of its height: a wide picture is drawn at its full height in the scene)
+		out.push({ id: i, x: (x + im.offsetWidth / 2) / 2, row, sink: (foot - air) * hh, foot, w: hh * (nw / nh), h: hh, src: im.getAttribute('src'), el: im, enter: u.classList.contains('fx-enter') ? im.getAttribute('src') + '@in' : '' });
 	});
 	return out;
 }
@@ -1926,7 +1930,7 @@ function rewardScreen(main, v, L) {
 	if (!rw.took && (rw.catch || []).length && !cols) {
 		const wilds = h('div', 'ps-rwwilds' + (STILL() ? ' still' : '')); wilds.setAttribute('aria-hidden', 'true');
 		for (const w of rw.catch) { const one = h('div', 'ps-rwwild', `<div class="ps-shadow"></div>${img(w.species, false, 'ps-rwspr')}<i class="ps-daze"></i><i class="ps-daze d2"></i>`); one.dataset.species = w.species; wilds.appendChild(one); }
-		main.appendChild(wilds);
+		main.appendChild(wilds); stand(wilds);   // (its feet on its own shadow, as at the Center)
 	}
 	if (rw.cards && rw.cards.length && !rw.took) {
 		left.appendChild(h('div', 'ps-sub', rw.catch && rw.catch.length ? 'Take a card, or catch the wild Pokémon instead:' : 'Take a card:'));
