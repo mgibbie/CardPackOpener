@@ -318,7 +318,7 @@ const GK = (Q, id) => { Run.gainKey(Q, id); let P = Q, n = 0; while (n++ < 60 &&
 	S = RL(['mule'], ['t:hit', 't:block'], {}, 't:two'); A(foe(S).hp === 294 && me(S).block === 5 && me(S).energy === 0 && /turn is over/.test(whyOf(S, 't:two') || me(S).hand[0].why), 'Mule: 1 more energy; the first turn is played for you (a hit, a Block card and two cards of 2 energy), and then it is over', [foe(S).hp, me(S).block, me(S).energy, me(S).hand.map((c) => c.why)]);
 	S = end(S); A(me(S).energy === 4 && !me(S).hand[0].why, 'the second turn is yours');
 	// (2026-12-28, a player: "quite confusing to read ... I think I get it, but idk for sure?")
-	{ const t = KEY.get('mule').text; A(!/as far as|:/.test(t) && /first turn of each combat is played for you\. Random cards from your hand/.test(t) && /random targets until your energy is spent/.test(t), 'Mule: its words say whose cards, at whom, and until when, with no colon to trip on', t); }
+	{ const t = KEY.get('mule').text; A(t === 'Gain 1 more energy each turn. On your first turn, random cards are played with random targets until all your energy is spent.', 'Mule: its words are the owner\'s (2026-12-28)', t); }
 	S = RL(['crabapplecharm'], ['tr-doubletraining', 't:two']); A(me(S).energy === 4 && costIn(S, 'tr-doubletraining') === 2 && costIn(S, 't:two') === 2, 'Crabapple Charm: 1 more energy; Powers cost 1 more');
 	S = RL(['grapecharm']); A(me(S).energy === 4 && KEY.get('grapecharm').run.anyType === true, 'Grape Charm: 1 more energy; new Attacks may be of any type');
 	S = RL(['goldrush']); A(me(S).energy === 4 && S.reward.debt === 3, 'Gold Rush: 1 energy at the start of each turn; the fight pays 3 less each time'); S = end(S); A(S.reward.debt === 6, 'again the turn after');
