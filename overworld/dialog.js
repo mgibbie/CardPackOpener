@@ -1,6 +1,7 @@
 // dialog.js — GBA-style text box for signs, NPC chatter, and trainer quotes.
 import { VIEW_W, VIEW_H } from './engine.js';
 import * as Settings from './settings.js';
+import { drawBrailleLine, hasBraille } from './braille.js';
 import * as BC from '../site/ui/canvas.js';   // the site's Balatro-style kit (the text box is its tooltip / dialog box)
 
 const WRAP = 36;
@@ -121,7 +122,7 @@ export function drawDialogBoxHi(ctx, W, H, lines, more, rows = lines.length) {
 	ctx.fillStyle = BC.C.textDark;
 	ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
 	ctx.font = BC.font(21 * u);
-	lines.forEach((l, i) => ctx.fillText(l, 34 * u, y + 42 * u + i * 30 * u));
+	lines.forEach((l, i) => (hasBraille(l) ? drawBrailleLine(ctx, l, 34 * u, y + 42 * u + i * 30 * u, u) : ctx.fillText(l, 34 * u, y + 42 * u + i * 30 * u)));
 	if (more) { ctx.fillStyle = BC.C.red; ctx.fillText('▼', W - 52 * u, y + bh - 16 * u); }
 	ctx.restore();
 	return y;

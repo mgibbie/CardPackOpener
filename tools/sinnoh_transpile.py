@@ -186,6 +186,16 @@ def restore(cmd, a, pending):
         return [{'op': 'buffer', 'kind': BUFFERS[cmd], 'dst': a[0], 'src': src}]
     if cmd in ('setflashlevel', 'animateflash'):   # how much of a dark room you see: 0 all of it, 7 the least
         return [{'op': 'flashlevel', 'level': number(a[0]), **({'animate': True} if cmd == 'animateflash' else {})}]
+    if cmd == 'moverotatingtileobjects':   # everybody on the colour slides and turns (overworld/ow_tiles.js)
+        return [{'op': 'rotatetiles', 'colour': number(a[0])}]
+    if cmd in ('initrotatingtilepuzzle', 'turnrotatingtileobjects', 'freerotatingtilepuzzle'):
+        return []
+    if cmd == 'warpmossdeepgym':   # its pads: the room is not loaded again, so everybody stays where they are
+        return [{'op': 'warp', 'map': a[0], 'warp': number(a[1]), 'x': number(a[1]), 'y': number(a[2]), 'coord': True}]
+    if cmd in ('braillemsgbox', 'braillemessage', 'braillemessage_wait'):   # a wall written in dots (overworld/braille.js)
+        return [{'op': 'msg', 'text': a[0]}]
+    if cmd == 'closebraillemessage':
+        return []
     if cmd == 'setweather':        # (at once: `doweather`, which shows it, has nothing left to do)
         return [{'op': 'setweather', 'weather': {'0': 'WEATHER_NONE'}.get(a[0], a[0])}]
     if cmd == 'doweather':

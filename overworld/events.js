@@ -6,6 +6,7 @@
 import { safeLoad, safeSave } from './safestore.js';
 import { STD_OF, STD_TEXT } from './crystal_stds.js';
 import { SCENE_SET } from './crystal_scenes.js';
+import { brailleText } from './braille.js';
 import { CRYSTAL_CONSTANTS, ITEM_NUMBERS, MAP_CONSTANTS, SCRIPT_CONSTANTS } from './script_constants.js';
 const KEY = 'magepunk_story';
 const META = 16;
@@ -680,6 +681,10 @@ export class Cutscene {
 					if (!op.animate) { ctx.setFlashLevel?.(op.level); break; }
 					if (ctx.animateFlash?.(op.level) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
 					break;
+				// a floor switch: whoever stands on its colour is carried along (ow_tiles.js)
+				case 'rotatetiles':
+					if (ctx.rotateTiles?.(op.colour) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
+					break;
 				case 'setweather': ctx.setSky?.(op.weather); break;
 				case 'coincount': setVar(op.store, ctx.coins?.() ?? 0); break;
 				case 'slots': if (ctx.slots?.() === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break;
@@ -1063,6 +1068,8 @@ const WARP_NOT_A_MAP = /^(UP|DOWN|LEFT|RIGHT|NONE)$/;
 const LOOKS_LIKE_A_LABEL = /^[A-Za-z_.][A-Za-z0-9_.]*$/;
 function resolveText(ctx, ref) {
 	let s = ref;
+	const wall = typeof ref === 'string' && brailleText(ref);   // one written in dots
+	if (wall) return wall;
 	if (ctx.strings && ctx.strings[ref] != null) s = ctx.strings[ref];
 	else if (ctx.common && ctx.common[ref] != null) s = ctx.common[ref];
 	else if (typeof ref === 'string' && LOOKS_LIKE_A_LABEL.test(ref)) return '...';

@@ -27,6 +27,7 @@ import { playerRegion } from './ow_progression.js';
 import { setFlashLevel, showAreaBanner } from './ow_render.js';
 import { S } from './ow_state.js';
 import { arriveSky } from './ow_weather.js';
+import { arriveTiles } from './ow_tiles.js';
 import { checkIntroTrigger, checkOnFrame, checkRivalTrigger, checkVillainTrigger, runMapSetupScripts } from './ow_story.js';
 import { bugContestLeftPark, trickHouseOpenDoors } from './ow_venues.js';
 import * as Quest from './quest.js';
@@ -126,6 +127,7 @@ export async function refreshMapContent(label) {
 	await syncRegionToMap(world.current.name);   // before anything below reads the region
 	setFlashLevel(0);   // a dark gym's own dark stays in the gym (its ON_TRANSITION sets it again)
 	arriveSky();        // the new map's own weather, which its scripts may change below
+	arriveTiles();      // a rotating-tile room starts over, unless you never left it
 	S.strengthActive = false; S.strengthHinted = false; // STRENGTH must be re-used per map
 	applyMapFixups(label);
 	bugContestLeftPark(world.current.map.id);   // Fly / Dig / Rope out of the park ends it

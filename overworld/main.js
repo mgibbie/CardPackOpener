@@ -75,6 +75,7 @@ import {
 	startLegendaryBattle,
 } from './ow_follower.js';
 import { arriveSky, battleWeatherNow, mapWeatherNow, resumeSky, setSky } from './ow_weather.js';
+import { placeOnTiles, resumeTiles } from './ow_tiles.js';
 // ow_gamecorner.js: ow_gamecorner.js — the Johto GAME CORNER: Voltorb Flip, coins and the prize counter.
 import {
 	buildMonForGift, gcKey, gcMenu, vfKey, vfMenu,
@@ -771,6 +772,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	await T(loadCrystalCallbacks);       // which Crystal map callbacks run (crystal_callbacks.js)
 	await T(HoennDecor.loadHoennDecor, getImage);   // HOENN's 120 decorations (hoenn_decor.js)
 	await T(loadCrystalDecorations, getImage);   // the player's-room decorations + their object sprites (decorations.js)
+	npcs.place = trainers.place = placeOnTiles;    // who the rotating tiles have moved (ow_tiles.js)
 	npcs.decoSprite = decoSpriteFor;               // ...which the room's console / doll objects wear
 	await T(loadSubvarFixData);          // subvars the transpile turned into addvars (subvar_fix.js)
 	await T(loadScrollMultichoice);      // Emerald's ShowScrollableMultichoice lists (scroll_multichoice.js)
@@ -849,6 +851,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		const sy = params.has('y') ? +params.get('y')
 			: saved?.y ?? Math.floor(world.current.layout.height / 2);
 		player.setTile(sx, sy);
+		resumeTiles(saved);
 		// resuming a save that stood on water means we were surfing
 		if (world.isSurfable(sx, sy)) player.surfing = true;
 		arriveSky();

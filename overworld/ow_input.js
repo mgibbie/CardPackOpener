@@ -287,6 +287,7 @@ export function savePos() {
 		// must still know it, or the exit falls back to whatever door came last
 		dyn: S.dynamicWarp || null,
 		sky: S.sky || null,   // the weather you stand in (ow_weather.js)
+		tiles: S.tilesAt || null,   // ...and who the rotating tiles have moved (ow_tiles.js)
 	});
 }
 // the `msg` right after a script's first trainerbattle: what an already-beaten

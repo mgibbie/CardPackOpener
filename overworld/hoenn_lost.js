@@ -8,5 +8,5 @@ let PATCHES = {};
 export async function loadHoennLost(getJSON) {
 	PATCHES = (await getJSON('hoenn_lost_data.json').catch(() => null))?.patches || {};
 }
-// (a Hoenn2_ map runs the same labels as its HOENN twin)
-export const hoennPatches = stem => PATCHES[String(stem).replace(/^Hoenn2_/, '')] || {};
+// (a Hoenn2_ map runs the same labels as its HOENN twin, and the DOTTED HOLE's floors run its first one's)
+export const hoennPatches = stem => PATCHES[String(stem).replace(/^Hoenn2_/, '').replace(/^(SixIsland_DottedHole_)B\dF$/, '$11F')] || {};

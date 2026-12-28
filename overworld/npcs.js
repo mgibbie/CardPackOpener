@@ -125,7 +125,7 @@ class NPC {
 		// a decoration: one still picture (FIXED_FACING), drawn 4px up as Crystal's sprites are
 		if (this.deco) {
 			const d = this.deco;
-			ctx2d.drawImage(d.img, d.sx, d.sy, d.w, d.h, Math.round(this.px - camX), Math.round(this.py - 4 - camY), d.w, d.h);
+			ctx2d.drawImage(d.img, d.sx, d.sy, d.w, d.h, Math.round(this.px - camX), Math.round(this.py - (d.up ?? 4) - camY), d.w, d.h);
 			return;
 		}
 		if (this.isMon) { drawOwMon(ctx2d, this.img, this.px + META / 2, this.py + META, camX, camY); return; }
@@ -196,7 +196,7 @@ export class NPCs {
 			// are read honestly they would each be drawn TWICE, once as a fake NPC.
 			const n = await this.build(ev);
 			if (gen !== this._loadGen) return;   // a newer load owns the list now
-			if (n && !this.list.some(o => o.ev === ev)) this.list.push(n);
+			if (n && !this.list.some(o => o.ev === ev)) { this.place?.(n); this.list.push(n); }
 		}));
 	}
 
@@ -219,6 +219,13 @@ export class NPCs {
 			const fimg = await getImage('fx/fossil.png').catch(() => null);
 			if (fimg) { const n = new NPC(ev, fimg); n.deco = { img: fimg, sx: 0, sy: 0, w: 16, h: 16 }; return n; }
 			return null;
+		}
+		// the statues of MOSSDEEP GYM and TRICK HOUSE PUZZLE 7, which the floor moves about (ow_tiles.js): in the way, so seen
+		if (/GFX_TRICK_HOUSE_STATUE$/.test(ev.graphics_id || '')) {
+			const img = await getImage('fx/statue.png').catch(() => null);
+			if (!img) return null;
+			const n = new NPC(ev, img); n.deco = { img, sx: 0, sy: 0, w: 16, h: 32, up: 16 };
+			return n;
 		}
 		// prop objects (cutscene furniture): drawing them with a person-sprite
 		// fallback put "guys" on Oak's counter (the two POKEDEX devices) and
@@ -258,7 +265,7 @@ export class NPCs {
 	// object lasts until removeobject or the next load, like the GBA's.
 	async spawn(ev) {
 		const n = await this.build(ev);
-		if (n && !this.list.some(o => o.ev === ev)) this.list.push(n);
+		if (n && !this.list.some(o => o.ev === ev)) { this.place?.(n); this.list.push(n); }
 		return n;
 	}
 

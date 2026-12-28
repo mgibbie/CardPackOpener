@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 
+LETTERS = ['Braille' + n for n in ('ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ', 'Comma', 'Period')]   # the two alphabets
 MAPS = {
     'pokeemerald': {
         'MauvilleCity_GameCorner': None,   # the coins, the twelve slot machines, the prize counters, the two gifts
@@ -41,18 +42,39 @@ MAPS = {
         'SkyPillar_Outside': ['WallaceScene'],
         'SootopolisCity': ['SetDownpour', 'LegendariesSceneFromPokeCenter', 'LegendariesSceneFromDive',
                            'RayquazaSceneFromPokeCenter', 'RayquazaSceneFromDive'],
+        # its lights, one step up for everyone you beat (ow_render.js flashLevel)
+        'DewfordTown_Gym': ['SetFlashLevel', 'SetLightsOn', *(f'SetFlashLevel{n}' for n in range(1, 8)),
+                            'AnimateFlash1Trainer', *(f'AnimateFlash{n}Trainers' for n in range(2, 7)), 'AnimateFlashFullBrightness',
+                            'CountTrainersDefeated', *('Check' + n for n in ('Jocelyn', 'Laura', 'Brenden', 'Cristian', 'Lilith'))],
+        # the walls written in dots (overworld/braille.js)
+        'AncientTomb': ['CaveEntranceMiddle', 'CaveEntranceSide'],
+        'DesertRuins': ['CaveEntranceMiddle', 'CaveEntranceSide'],
+        'IslandCave': ['CaveEntranceMiddle', 'CaveEntranceSide'],
+        'SealedChamber_InnerRoom': ['BrailleBackWall', *(f'BrailleStoryPart{n}' for n in range(1, 7))],
+        'SealedChamber_OuterRoom': [*LETTERS, 'InnerRoomEntranceWall', 'BrailleDigHere'],
+        'Underwater_SealedChamber': ['Braille'],
+        # the switches of the rotating floor tiles (overworld/rotating_tiles.js)
+        'MossdeepCity_Gym': ['YellowFloorSwitch', 'BlueFloorSwitch', 'GreenFloorSwitch', 'PurpleFloorSwitch', 'RedFloorSwitch', 'WarpToEntrance'],
+        'Route110_TrickHousePuzzle7': ['YellowButton', 'BlueButton', 'GreenButton', 'PurpleButton', 'RedButton'],
     },
     'pokefirered': {
         'CeladonCity_GameCorner': None,             # the slot machines, the coins, the three gamblers' gifts
         'CeladonCity_GameCorner_PrizeRoom': None,   # the three prize clerks
         'NavelRock_Summit': ['HoOh'],               # (its weather)
+        # the walls written in dots; those of the DOTTED HOLE's floors are all in its first one's file (hoenn_lost.js)
+        'MtEmber_RubyPath_B4F': LETTERS,
+        'MtEmber_RubyPath_B5F': ['BrailleMessage'],
+        'SixIsland_DottedHole_1F': ['BrailleUp', 'BrailleDown', 'BrailleRight', 'BrailleLeft'],
+        'SixIsland_DottedHole_SapphireRoom': ['BrailleMessage'],
+        'SixIsland_RuinValley': ['DottedHoleDoor'],
         'RocketHideout_B1F': None,                  # the barrier the last grunt opens
     },
 }
 
 # what a wanted label also lost, and still does without: a sparkle, the flash a scene ends on (you are where it would put
 # you), and the wild HO-OH, which is the game's own (ow_legendaries.js)
-WITHOUT = ('dofieldeffectsparkle', 'warpwhitefade', 'seteventmon')
+# (the SEALED CHAMBER's music goes on while its doors open)
+WITHOUT = ('dofieldeffectsparkle', 'warpwhitefade', 'seteventmon', 'fadeoutbgm', 'fadeinbgm')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..'))

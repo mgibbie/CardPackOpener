@@ -368,6 +368,7 @@ export class Trainers {
 			if (img && !this.list.some(o => o.ev === ev)) {
 				const t = new Trainer(ev, img); if (claimedByBeat) t.villain = true;
 				if (hidden) t.forceShown = true;   // spawned in spite of its flag: ow_objsync leaves it be
+				this.place?.(t);
 				this.list.push(t);
 				adoptLateSprite(t, late, o => { this.list = this.list.filter(x => x !== o); });
 			}
