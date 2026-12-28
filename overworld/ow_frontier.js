@@ -12,6 +12,7 @@ import { settleGambler } from './ow_frontier_town.js';
 import { battle, dialog, pvp, sctx, world } from './ow_core.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { S } from './ow_state.js';
+import { chooseTeam, foePair, tooFew } from './ow_tower.js';
 import { healParty, leadMon, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
@@ -26,9 +27,11 @@ import {
 // frontier.js): heal-or-endurance, endless-or-fixed-rounds, your-team-or-rentals.
 // Lobby reception counters (attendant tiles) that start each facility's challenge:
 // `tiles` = the reception counter that starts the challenge; `bp` = a side attendant
-// (a real lobby NPC's tile) who runs the BP EXCHANGE.
+// (a real lobby NPC's tile) who runs the BP EXCHANGE; `modes` = a counter that holds something else than the first one
+// (null: nothing yet).
 export const FACILITY_LOBBIES = {
-	MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY:   { facility: 'tower',   tiles: [[6, 5], [10, 5], [14, 5], [18, 5]], bp: [[23, 5]] },
+	MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY:   { facility: 'tower',   tiles: [[6, 5], [10, 5], [14, 5], [18, 5]], bp: [[23, 5]],
+		modes: { '10,5': 'towerdoubles', '14,5': 'towermultis', '18,5': null } },   // (the fourth is for four players on link cables)
 	MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY:    { facility: 'dome',    tiles: [[5, 10], [17, 10]], bp: [[1, 11]] },
 	MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY: { facility: 'factory', tiles: [[4, 7], [14, 7]], bp: [[3, 11]] },
 	MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY:  { facility: 'palace',  tiles: [[5, 6], [19, 6]], bp: [[18, 10]] },
@@ -43,7 +46,9 @@ export const FACILITY_LOBBIES = {
 };
 // Sinnoh's Battle Frontier is the same seven halls, laid out tile for tile as Hoenn's, under its own map ids.
 for (const [id, row] of Object.entries(FACILITY_LOBBIES)) if (id.startsWith('MAP_BATTLE_FRONTIER_')) FACILITY_LOBBIES[id.replace('MAP_', 'MAP_SINNOH_')] = row;
-export const frontier = { active: false, streak: 0, cfg: null, runParty: null };
+/** What the counter at (x, y) of a lobby holds: a facility's id, or null when it is closed. */
+export const counterHolds = (lobby, x, y) => { const m = lobby.modes?.[`${x},${y}`]; return m === undefined ? lobby.facility : m; };
+export const frontier = { active: false, streak: 0, cfg: null, runParty: null, partner: null };
 // heal a team IN MEMORY without persisting — used between Frontier bouts so the run
 // party (which may be generated RENTALS) never overwrites the real saved party
 function healTeam(team) {
@@ -163,16 +168,19 @@ export function drawWatchingBadge(W, H, n = frontierWatchers) {
 	BC.text(sctx, label, x + 10 * u, y + 18 * u, u, { size: 15 });
 }
 
-export function startFacility(id) {
+/** `team` = { picks, partner }: who goes into a MULTI BATTLE. It is asked for when it is not given. */
+export function startFacility(id, team) {
 	const cfg = Frontier.FACILITIES[id];
 	if (!cfg || !S.party || !leadMon(S.party) || frontier.active || battle.blocking) return;
-	const runParty = cfg.rental ? Frontier.genTeam(battle.data, facLevel(cfg), cfg.size) : S.party;
+	if (cfg.double && tooFew()) { dialog.open(`You need two POKeMON that can fight for the ${cfg.name}.`); return; }
+	if (cfg.partner && !team) { chooseTeam(facLevel(cfg), t => startFacility(id, t)); return; }
+	const runParty = team ? team.picks : cfg.rental ? Frontier.genTeam(battle.data, facLevel(cfg), cfg.size) : S.party;
 	if (cfg.rental && !runParty.length) { dialog.open('No rental POKeMON are available right now.'); return; }
-	frontier.active = true; frontier.streak = 0; frontier.cfg = cfg; frontier.id = id; frontier.runParty = runParty;
+	frontier.active = true; frontier.streak = 0; frontier.cfg = cfg; frontier.id = id; frontier.runParty = runParty; frontier.partner = team?.partner || null;
 	OB.frontierBegin(cfg);   // (spectator bets: one market on the whole run)
 	startFrontierPublish();
 	if (S.factoryStandalone) { noteFactoryRun(); frontierNext(); return; }   // (the standalone game: straight into the battle)
-	const intro = cfg.rental ? `The ${cfg.name} challenge begins!\n\nYou’ll battle with a set of RENTAL POKeMON.`
+	const intro = frontier.partner ? `The ${cfg.name} challenge begins!\n\nYou and ${frontier.partner.name} go in together.` : cfg.rental ? `The ${cfg.name} challenge begins!\n\nYou’ll battle with a set of RENTAL POKeMON.`
 		: cfg.heal ? `The ${cfg.name} challenge begins!\n\nBattle on — and don’t lose!`
 			: `The ${cfg.name} challenge begins!\n\nNo healing between bouts — endure!`;
 	dialog.open(intro, frontierNext);
@@ -188,16 +196,19 @@ export function frontierNext() {
 		dialog.open('A hidden chamber! You pocket 1 BP and press deeper.', frontierNext);
 		return;
 	}
-	if (cfg.heal) healTeam(frontier.runParty); // in-memory (rentals must not be saved)
+	if (cfg.heal) { healTeam(frontier.runParty); healTeam(frontier.partner?.party); } // in-memory (rentals must not be saved)
 	// at streak 7 / 21, or in the last round of the Dome and the Arena, the FRONTIER BRAIN challenges you (a tougher team)
 	const round = frontier.streak + 1;
 	const tier = Frontier.brainTier(round, frontier.id);
 	const brain = tier ? Frontier.BRAINS[frontier.id] : null;
 	const lv = facLevel(cfg) + (tier ? 8 : 0), own = tier ? Frontier.brainTeam(battle.data, frontier.id, tier, lv) : [];
-	const foe = own.length ? own : Frontier.genTeam(battle.data, lv, cfg.size);
+	const pair = cfg.partner ? foePair(lv) : null;
+	const foe = own.length ? own : pair ? pair.foe : Frontier.genTeam(battle.data, lv, cfg.size);
 	if (!foe.length) { endFacility(); return; }
 	for (const m of foe) Dex.markSeen(m.speciesId);
-	const info = { displayName: brain ? brain.name : 'FRONTIER TRAINER', defeatText: '', money: 0, boss: !!brain, noBag: true, noExp: true };   // (as in the original: no items, no EXP and no EVs)
+	const info = { displayName: brain ? brain.name : pair ? pair.name : 'FRONTIER TRAINER', defeatText: '', money: 0, boss: !!brain, noBag: true, noExp: true };   // (as in the original: no items, no EXP and no EVs)
+	if (cfg.double) info.double = true;
+	if (frontier.partner) info.partner = frontier.partner;
 	if (cfg.rental) noteFactoryFoe(foe, info.displayName);   // (one of them can be yours after the win)
 	if (S.factoryStandalone) { runFrontierBattle(foe, info, tier, brain); return; }   // (its own screen has announced the Brain)
 	if (brain) dialog.open(`The ${cfg.name} BRAIN, ${brain.title} ${brain.name}, blocks your path!`, () => runFrontierBattle(foe, info, tier, brain), brainPicture(frontier.id));
@@ -238,14 +249,14 @@ function runFrontierBattle(foe, info, tier, brain) {
 function completeFacility() {
 	const cfg = frontier.cfg;
 	settleGambler(frontier.id, frontier.streak);
-	frontier.active = false; frontier.streak = 0; stopFrontierPublish();
+	frontier.active = false; frontier.streak = 0; frontier.partner = null; stopFrontierPublish();
 	healParty(S.party);
 	frontierEndDialog(`You conquered the ${cfg.name}!\n\nAll ${cfg.rounds} rounds won — bonus +${cfg.bonus || 0} BP!\nTotal BP: ${Frontier.getBP()}`);
 }
 export function endFacility(lost) {
 	const cfg = frontier.cfg, s = frontier.streak;
 	settleGambler(frontier.id, s);
-	frontier.active = false; frontier.streak = 0; stopFrontierPublish();
+	frontier.active = false; frontier.partner = null; frontier.streak = 0; stopFrontierPublish();
 	if (S.factoryStandalone) { openFactoryEnd(s, lost); return; }
 	healParty(S.party);
 	frontierEndDialog(`Your ${cfg ? cfg.name : 'FRONTIER'} challenge ends.\n\nStreak this run: ${s}   (best: ${Frontier.bestStreakOf(frontier.id)})\nTotal BP: ${Frontier.getBP()}`);

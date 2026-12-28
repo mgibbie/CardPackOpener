@@ -73,7 +73,12 @@ export function withFrontier(stem, labels) {
 	// SINNOH's two who look at a POKeMON never asked which
 	for (const tail of ['ChooseMonToShowBreeder', 'NatureGirl']) mend(tail, ops => fns(ops).includes('ChoosePartyMon') ? ops : before(ops, o => o.op === 'waitstate', special('ChoosePartyMon')));
 	mend('TeachTutorMove', ops => fns(ops).includes('ChooseMonForMoveTutor') ? ops : before(ops, o => o.op === 'waitstate', special('ChooseMonForMoveTutor')));
-	// the maniac and the gambler speak only of what is held here (no DOUBLES, no MULTI, no link cable)
+	// a hall's result boards came through without the call that shows them
+	const hall = /BattleFrontier_Battle(\w+)Lobby$/.exec(stem)?.[1].toUpperCase(), singles = hall === 'TOWER' ? '_SINGLES' : '';
+	if (hall) for (const [tail, side] of Object.entries({ '': singles, Singles: singles, Doubles: '_DOUBLES', Multis: '_MULTIS', LinkMultis: '_LINK' }))
+		mend(`Show${tail}Results`, ops => fns(ops).includes('ShowRankingHallRecordsWindow') ? ops
+			: before(ops, o => o.op === 'waitmsg', { op: 'setvar', var: 'VAR_0x8005', value: `RANKING_HALL_${hall}${side}` }, special('ShowRankingHallRecordsWindow')));
+	// the maniac and the gambler speak only of what is held here (no link cable, and DOUBLES and MULTIS in the TOWER alone)
 	if (/Lounge2$/.test(stem)) mend('GiveAdvice', ops => [special('FrontierManiacSubject'), ...ops]);
 	// SCOTT's two shields, for 50 and 100 wins in a row in the TOWER: the count was never read, and HOENN's were never given
 	for (const metal of ['Silver', 'Gold']) {
@@ -92,10 +97,11 @@ function syncSymbolFlags() {
 }
 
 // ---------- the lounges ----------
-// FRONTIER_MANIAC_*: the hall he has news of. 1-3 are the TOWER's DOUBLES, MULTIS and link rooms, not held here.
-const MANIAC = { 0: ['tower', 'SalonMaiden'], 4: ['dome', 'DomeAce'], 5: ['factory', 'FactoryHead'], 6: ['palace', 'PalaceMaven'], 7: ['arena', 'ArenaTycoon'], 8: ['pike', 'PikeQueen'], 9: ['pyramid', 'PyramidKing'] };
-// VAR_FRONTIER_GAMBLER_CHALLENGE: the challenge he wants won, in the order Emerald asks for them (the gaps are DOUBLES and MULTI)
-const GAMBLER = { 0: ['tower', 'BattleTowerSingle'], 3: ['dome', 'BattleDomeSingle'], 5: ['factory', 'BattleFactorySingle'], 7: ['palace', 'BattlePalaceSingle'], 9: ['arena', 'BattleArena'], 10: ['pike', 'BattlePike'], 11: ['pyramid', 'BattlePyramid'] };
+// FRONTIER_MANIAC_*: the hall he has news of (3 = the TOWER's link rooms, not held here). The TOWER's DOUBLES and
+// MULTIS have no Brain to tell of: he has advice for them.
+const MANIAC = { 0: ['tower', 'SalonMaiden'], 1: ['towerdoubles'], 2: ['towermultis'], 4: ['dome', 'DomeAce'], 5: ['factory', 'FactoryHead'], 6: ['palace', 'PalaceMaven'], 7: ['arena', 'ArenaTycoon'], 8: ['pike', 'PikeQueen'], 9: ['pyramid', 'PyramidKing'] };
+// VAR_FRONTIER_GAMBLER_CHALLENGE: the challenge he wants won, in the order Emerald asks for them (the gaps are the other halls' DOUBLES)
+const GAMBLER = { 0: ['tower', 'BattleTowerSingle'], 1: ['towerdoubles', 'BattleTowerDouble'], 2: ['towermultis', 'BattleTowerMulti'], 3: ['dome', 'BattleDomeSingle'], 5: ['factory', 'BattleFactorySingle'], 7: ['palace', 'BattlePalaceSingle'], 9: ['arena', 'BattleArena'], 10: ['pike', 'BattlePike'], 11: ['pyramid', 'BattlePyramid'] };
 const held = (table, v, n) => { v = ((v | 0) % n + n) % n; while (!table[v]) v = (v + 1) % n; return v; };
 const GAMBLER_WINS = 7;   // (a hall with no last round is won at seven in a row, as one of Emerald's challenges is)
 /** A run in hall `id` ended with `streak` wins: a bet riding on that hall is won or lost. */
@@ -136,14 +142,15 @@ function tutorPick() {
 
 // ---------- the Ranking Hall ----------
 // RANKING_HALL_*: the board you are reading
-const BOARDS = { RANKING_HALL_TOWER_SINGLES: 'tower', RANKING_HALL_DOME: 'dome', RANKING_HALL_PALACE: 'palace', RANKING_HALL_ARENA: 'arena', RANKING_HALL_FACTORY: 'factory', RANKING_HALL_PIKE: 'pike', RANKING_HALL_PYRAMID: 'pyramid' };
+const BOARDS = { RANKING_HALL_TOWER_SINGLES: 'tower', RANKING_HALL_TOWER_DOUBLES: 'towerdoubles', RANKING_HALL_TOWER_MULTIS: 'towermultis', RANKING_HALL_DOME: 'dome', RANKING_HALL_PALACE: 'palace', RANKING_HALL_ARENA: 'arena', RANKING_HALL_FACTORY: 'factory', RANKING_HALL_PIKE: 'pike', RANKING_HALL_PYRAMID: 'pyramid' };
 const BOARD_NUMBER = ['TOWER_SINGLES', 'TOWER_DOUBLES', 'TOWER_MULTIS', 'DOME', 'PALACE', 'ARENA', 'FACTORY', 'PIKE', 'PYRAMID', 'TOWER_LINK'];
 export function rankingText(board) {
 	const id = BOARDS[typeof board === 'number' ? 'RANKING_HALL_' + BOARD_NUMBER[board] : board], f = Frontier.FACILITIES[id];
-	if (!f) return 'BATTLE TOWER\n\nNo records here yet: only SINGLE BATTLES are held in this TOWER.';
+	if (!f) return /_DOUBLES$/.test(board) ? 'DOUBLE BATTLES\n\nNo records here: only SINGLE BATTLES are held in this hall. DOUBLE BATTLES are held in the BATTLE TOWER.'
+		: 'LINK MULTI BATTLES\n\nNo records here: the link counter is closed.';
 	const best = Frontier.bestStreakOf(id), sym = Frontier.getSymbols()[id], brain = Frontier.BRAINS[id], any = Frontier.bestStreak();
-	return `${f.name}: YOUR RECORD\n\n${!best ? 'No wins yet.' : Number.isFinite(f.rounds) ? `Best run: ${best} of ${f.rounds} rounds won` : `Best streak: ${best} win${best === 1 ? '' : 's'} in a row`}\n`
-		+ `${brain.title} ${brain.name}: ${sym ? sym.toUpperCase() + ' SYMBOL won' : 'not beaten yet'}`
+	return `${f.name}: YOUR RECORD\n\n${!best ? 'No wins yet.' : Number.isFinite(f.rounds) ? `Best run: ${best} of ${f.rounds} rounds won` : `Best streak: ${best} win${best === 1 ? '' : 's'} in a row`}`
+		+ (brain ? `\n${brain.title} ${brain.name}: ${sym ? sym.toUpperCase() + ' SYMBOL won' : 'not beaten yet'}` : '')
 		+ (any > best ? `\n\nBest streak in any hall: ${any}` : '');
 }
 
@@ -169,8 +176,10 @@ export function runFrontierSpecial(name, set) {
 		case 'FrontierManiacSubject': { const v = regional('VAR_FRONTIER_MANIAC_FACILITY'); Story.setVar(v, held(MANIAC, Story.getVar(v), 10)); return null; }
 		case 'ShowFrontierManiacMessage': {
 			// he is always one step ahead of you: that there is a Brain, then the team for SILVER, then the one for GOLD
-			const [id, who] = MANIAC[held(MANIAC, Story.getVar(regional('VAR_FRONTIER_MANIAC_FACILITY')), 10)];
-			return say('Lounge2', who + (Frontier.getSymbols()[id] ? 'GoldMons' : Frontier.bestStreakOf(id) ? 'SilverMons' : 'IsThere')) || null;
+			const [id, who] = MANIAC[held(MANIAC, Story.getVar(regional('VAR_FRONTIER_MANIAC_FACILITY')), 10)], best = Frontier.bestStreakOf(id);
+			if (id === 'towermultis') return say('Lounge2', 'MultiBattleAdvice') || null;
+			if (id === 'towerdoubles') return say('Lounge2', 'DoubleBattleAdvice' + (best < 21 ? 1 : best < 35 ? 2 : 3)) || null;
+			return say('Lounge2', who + (Frontier.getSymbols()[id] ? 'GoldMons' : best ? 'SilverMons' : 'IsThere')) || null;
 		}
 		case 'ShowFrontierGamblerLookingMessage': {
 			const v = held(GAMBLER, Story.getVar(regional('VAR_FRONTIER_GAMBLER_CHALLENGE')), 12);

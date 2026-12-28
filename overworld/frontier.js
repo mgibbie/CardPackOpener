@@ -12,8 +12,13 @@ import { buildMon } from './battle.js';
 //  bpWin  — BP per victory; bonus — extra BP for completing a fixed run
 //  level  — 'party' (match your team), 50 (fixed), or 'party+5' (harder)
 //  rooms  — Pike: some steps are a lucky room (free BP, no battle)
+//  double — two POKeMON a side at a time; partner — and one of the two beside you is another trainer's (ow_tower.js)
+//  about  — what the counter says about it
 export const FACILITIES = {
 	tower:   { name: 'BATTLE TOWER',   heal: true,  rounds: Infinity, rental: false, bpWin: 1, level: 'party',   size: 3 },
+	// the TOWER's other counters. No BRAINS entry (the original's DOUBLES and MULTIS have no Brain either); they pay more a win
+	towerdoubles: { name: 'BATTLE TOWER DOUBLES', heal: true, rounds: Infinity, rental: false, bpWin: 2, level: 'party', size: 4, double: true, about: 'DOUBLE BATTLES: two POKeMON at a time, against trainers with four.' },
+	towermultis:  { name: 'BATTLE TOWER MULTIS',  heal: true, rounds: Infinity, rental: false, bpWin: 2, level: 'party', size: 4, double: true, partner: true, about: 'MULTI BATTLES: you and a partner bring two POKeMON each, against two trainers.' },
 	dome:    { name: 'BATTLE DOME',    heal: true,  rounds: 5,        rental: false, bpWin: 1, bonus: 5, level: 'party', size: 3, unit: 'Round' },
 	factory: { name: 'BATTLE FACTORY', heal: true,  rounds: Infinity, rental: true,  bpWin: 1, level: 50,        size: 3 },
 	palace:  { name: 'BATTLE PALACE',  heal: false, rounds: Infinity, rental: false, bpWin: 1, level: 'party',   size: 3 },
@@ -47,7 +52,8 @@ export const BRAINS = {
  *  SILVER symbol, and for the GOLD one on every run after that (owner, 2026-12-25). */
 export function brainTier(round, facility) {
 	const rounds = FACILITIES[facility]?.rounds;
-	if (Number.isFinite(rounds)) return BRAINS[facility] && round === rounds ? (getSymbols()[facility] ? 'gold' : 'silver') : null;
+	if (rounds && !BRAINS[facility]) return null;
+	if (Number.isFinite(rounds)) return round === rounds ? (getSymbols()[facility] ? 'gold' : 'silver') : null;
 	return round === 21 ? 'gold' : round === 7 ? 'silver' : null;
 }
 
@@ -111,17 +117,17 @@ function pool(data) {
 }
 
 // generate a foe party of `size` distinct mons at `level`. `pick` = () => [0,1) for
-// deterministic tests; defaults to Math.random.
-export function genTeam(data, level, size = 3, pick) {
+// deterministic tests; defaults to Math.random. `ok(mon)` = only such POKeMON.
+export function genTeam(data, level, size = 3, pick, ok) {
 	const rnd = pick || Math.random;
 	const ids = pool(data);
 	const team = [], used = new Set();
 	let guard = 0;
-	while (team.length < size && guard++ < 500 && ids.length) {
+	while (team.length < size && guard++ < (ok ? 3000 : 500) && ids.length) {
 		const id = ids[Math.floor(rnd() * ids.length)];
 		if (used.has(id)) continue;
 		const m = buildMon(id, level, data);
-		if (m) { used.add(id); team.push(m); }
+		if (m && (!ok || ok(m))) { used.add(id); team.push(m); }
 	}
 	return team;
 }

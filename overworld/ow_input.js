@@ -12,7 +12,7 @@ import * as Frontier from './frontier.js';
 import { arcade, battle, blockers, cutscene, dialog, hud, items, npcs, player, portals, services, trainers, world } from './ow_core.js';
 import { baseDecoInteract, kurtGSBallDue, kurtTalk, secretSpotInteract, shoalDig, shoalHermitTalk } from './ow_features.js';
 import { bikeShopTalk, glassBlowerTalk, obstacleHint, silphDoorAt, syncBikeFlags } from './ow_fieldmoves.js';
-import { FACILITY_LOBBIES, frontier, startFacility } from './ow_frontier.js';
+import { FACILITY_LOBBIES, counterHolds, frontier, startFacility } from './ow_frontier.js';
 import { bagMenu, ferryMenu, menuBlocking, openBpShop, pcMenu, portalMenu, shopMenu } from './ow_menukeys.js';
 import { hillGuardAt, hillPrizeTalk, hillReceptionTalk, startHillBattle } from './ow_minigames.js';
 import { S } from './ow_state.js';
@@ -561,9 +561,10 @@ export function interact() {
 	// BATTLE FRONTIER reception counter — start that facility's challenge
 	const lobby = FACILITY_LOBBIES[world.current.map.id];
 	if (lobby && !frontier.active && lobby.tiles.some(([x, y]) => x === fx && y === fy)) {
-		const cfg = Frontier.FACILITIES[lobby.facility];
-		dialog.open(`Welcome to the ${cfg.name}!\n\nBattle for BP — you have ${Frontier.getBP()} BP.\n\nTake the challenge?   Z = Yes   X = No`, declined => {
-			if (declined !== 'x') startFacility(lobby.facility);
+		const id = counterHolds(lobby, fx, fy), cfg = Frontier.FACILITIES[id];
+		if (!cfg) { dialog.open('This counter is for LINK MULTI BATTLES, four trainers joined by link cables. It is closed.\n\nThe counter to the left has MULTI BATTLES with a partner from the TOWER.'); return; }
+		dialog.open(`Welcome to the ${cfg.name}!\n\n${cfg.about ? cfg.about + '\n\n' : ''}Battle for BP — you have ${Frontier.getBP()} BP.\n\nTake the challenge?   Z = Yes   X = No`, declined => {
+			if (declined !== 'x') startFacility(id);
 		});
 		return;
 	}
