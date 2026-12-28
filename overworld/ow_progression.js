@@ -8,6 +8,7 @@ import * as Story from './events.js';
 import { Journal } from './journal.js';
 import { battle, cutscene, dialog, evolution, hud, trainers, world } from './ow_core.js';
 import { resetEliteFour, whiteOut } from './ow_places.js';
+import { hoennEliteAfter } from './elite_four_scripts.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { startCutscene } from './ow_scaling.js';
 import { S } from './ow_state.js';
@@ -319,6 +320,8 @@ function markPostBattleDone(key) {
 
 export function runPostBattleScript(script, t, keyOverride) {
 	if (!script || cutscene.blocking) return false;
+	const elite = hoennEliteAfter(script);   // (HOENN's Elite Four: the door behind them opens)
+	if (elite && S.mapScripts[elite.label]) return runScriptLabel(elite.label, t || null);
 	const label = script + '.Script';
 	const ops = S.mapScripts[label];
 	if (!Array.isArray(ops) || scriptIsDisplayOnly(ops)) return false;

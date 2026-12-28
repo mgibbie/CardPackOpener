@@ -201,9 +201,9 @@ try {
 
 	// --- ROCK CLIMB ---
 	await block('RockClimb', async () => {
-		const page = await open('SinnohRoute217&x=4&y=19', [mon('garchomp', 80)]); await noWild(page);
+		const page = await open('SinnohRoute217&x=10&y=50', [mon('garchomp', 80)]); await noWild(page);
 		await face(page, 'up'); await shoot(page, 'hm-ball'); await press(page);
-		A((await look(page)).bag.hmrockclimb === 1, 'the HM lies in a clearing of ROUTE 217', await look(page).then(l => l.says)); await settle(page);
+		A((await look(page)).bag.hmrockclimb === 1, 'the HM the hiker lost lies by the cabins of ROUTE 217, and it is not DIVE', await look(page).then(l => l.says)); await settle(page);
 		A(await page.evaluate(async () => (await import('/overworld/tmhm.js').catch(() => ({}))).x ?? window.__ow.tmMoveId('hmrockclimb')) === 'rockclimb', 'it teaches ROCK CLIMB');
 		await page.evaluate(() => { const m = window.__ow.party[0]; m.moves.push({ id: 'rockclimb', name: 'Rock Climb', pp: 20, maxPp: 20 }); });
 		// a house above a cliff on ROUTE 213

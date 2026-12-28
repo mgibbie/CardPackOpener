@@ -7,7 +7,7 @@
 
 import { metatileId } from './metatile_labels.js';
 import { LOCKED_WARPS } from './locked_warps_data.js';
-import { applySinnohMapFix } from './sinnoh_mapfix.js';
+import { applySinnohMapFix, heightBlocks } from './sinnoh_mapfix.js';
 import { DEAD_WARPS } from './crystal_dead_warps_data.js';
 // a script-lockable warp cell's value as its LAYOUT ships it, captured the first
 // time the layout object is seen (before any setmetatile reaches it): the bundle
@@ -722,6 +722,14 @@ export class World {
 		const E = { right: [1, 2, 1, 0], left: [2, 1, -1, 0], up: [4, 8, 0, -1], down: [8, 4, 0, 1] }[dir]; if (!E) return false;
 		return !!((sw.get(tx + ',' + ty) || 0) & E[0]) || !!((sw.get((tx + E[2]) + ',' + (ty + E[3])) || 0) & E[1]);
 	}
+	/** Is the step from (tx, ty) one tile `dir`, for one at height `elev`, up or down a cliff? (SINNOH; water and doors aside) */
+	heightBlocked(tx, ty, dir, elev) {
+		if (!this.current?.map?.id?.startsWith('MAP_SINNOH_')) return false;
+		const nx = tx + DIRS[dir][0], ny = ty + DIRS[dir][1];
+		return heightBlocks(elev, this.elevationAt(nx, ny)) && !this.isSurfable(tx, ty) && !this.isSurfable(nx, ny) && !this.warpAt(nx, ny);
+	}
+	/** A slope of SINNOH's too slippery to climb on foot (MB_MUDDY_SLOPE): only the BIKE gets up it, anyone slides down */
+	tooSteep(nx, ny, dir) { return dir === 'up' && this.behaviorAt(nx, ny) === 0xD0 && !!this.current?.map?.id?.startsWith('MAP_SINNOH_'); }
 	isPassable(tx, ty) {
 		if (this.warpAt(tx, ty)) {
 			// doors are always enterable — FRLG/Emerald walk INTO a wall-collision door —
@@ -1023,6 +1031,8 @@ export class Player {
 		if (!open) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }   // walls thud too, not just blockers
 		// a side wall along the edge between the two tiles (Crystal's ledge tops and sides): on foot only
 		if (!this.surfing && this.world.edgeBlocked?.(this.tx, this.ty, dir)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
+		if (this.world.heightBlocked?.(this.tx, this.ty, dir, this.elev)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
+		if (!this.biking && this.world.tooSteep?.(nx, ny, dir)) { this.moveOutcome = 'slope'; this.onTooSteep?.(); return; }
 		// a step the map itself refuses (Snowpoint Gym's icy stairs, until its ice is all cracked)
 		if (this.stepRefused?.(nx, ny, dir)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
 		// a WATERFALL (MB_WATERFALL 0x13) is a current that pushes the surfer south

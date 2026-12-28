@@ -42,7 +42,8 @@ for (const f of fs.readdirSync(D).filter(f => f.endsWith('.json'))) {
 // unique to one decomp, so the per-map FR/EM split never applies to them.
 {
 	let ov = null; try { ov = JSON.parse(fs.readFileSync('overworld/missing_labels_data.json', 'utf8')); } catch {}
-	for (const v of Object.values(ov?.scripts || {})) if (Array.isArray(v)) for (const o of v) {
+	const { ELITE_FOUR_SCRIPTS } = await import('../overworld/elite_four_scripts.js');
+	for (const v of [...Object.values(ov?.scripts || {}), ...Object.values(ELITE_FOUR_SCRIPTS)]) if (Array.isArray(v)) for (const o of v) {
 		if (o && o.op === 'setmetatile' && typeof o.tile === 'string' && !used.has(o.tile)) used.set(o.tile, new Set(['(overlay)']));
 	}
 }

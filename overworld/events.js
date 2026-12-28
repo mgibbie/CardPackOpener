@@ -1040,7 +1040,8 @@ export function normalizeText(s, ctx = {}) {
 	// the transpile dropped a leading name placeholder on a handful of lines,
 	// leaving them opening on punctuation ("!\n\nUse these on your POKeDEX
 	// quest!"). Put the name back rather than show the bare mark.
-	if (/^[!,.?;:]/.test(s)) s = (ctx.playerName || 'PLAYER') + s;
+	// (one mark alone: SINNOH opens a line on '???:', '...' or '?!', and its '!' of a bite is a line of its own)
+	if (/^[!,.?;:](?![!,.?;:])/.test(s) && !/^!\n(?!\n)/.test(s)) s = (ctx.playerName || 'PLAYER') + s;
 	return s || '...';
 }
 

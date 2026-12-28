@@ -59,8 +59,6 @@ export const CODE_ITEM_BALLS = {
 	MAP_JOHKANTO_ROUTE_14:       [{ tx: 16, ty: 2,  id: 'alolacharm', pretty: 'Alola Charm' }],
 	MAP_JOHKANTO_ROUTE_13:       [{ tx: 58, ty: 16, id: 'galarcharm', pretty: 'Galar Charm' }],
 	MAP_JOHKANTO_ROUTE_10_NORTH: [{ tx: 14, ty: 3,  id: 'hisuicharm', pretty: 'Hisui Charm' }],
-	// Platinum's: the hiker's, lost in the snow by the ROUTE 217 cabins
-	MAP_SINNOH_ROUTE217:         [{ tx: 4,  ty: 18, id: 'hmrockclimb', pretty: 'HM Rock Climb' }],
 };
 
 // an object's hide flag, as a story flag name (or null)

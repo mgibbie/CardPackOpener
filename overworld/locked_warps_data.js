@@ -22,6 +22,18 @@ export const LOCKED_WARPS = {
 	"EverGrandeCity_ChampionsRoom": [
 		"6,2"
 	],
+	"EverGrandeCity_DrakesRoom": [
+		"6,2"
+	],
+	"EverGrandeCity_GlaciasRoom": [
+		"6,2"
+	],
+	"EverGrandeCity_PhoebesRoom": [
+		"6,2"
+	],
+	"EverGrandeCity_SidneysRoom": [
+		"6,2"
+	],
 	"FiveIsland_Meadow": [
 		"12,21"
 	],
@@ -147,7 +159,19 @@ export const LOCKED_WARPS = {
 	"SealedChamber_OuterRoom": [
 		"10,2"
 	],
+	"SinnohPokemonLeague_AaronRoom": [
+		"6,2"
+	],
+	"SinnohPokemonLeague_BerthaRoom": [
+		"6,2"
+	],
 	"SinnohPokemonLeague_ChampionRoom": [
+		"6,2"
+	],
+	"SinnohPokemonLeague_FlintRoom": [
+		"6,2"
+	],
+	"SinnohPokemonLeague_LucianRoom": [
 		"6,2"
 	],
 	"SixIsland_RuinValley": [
