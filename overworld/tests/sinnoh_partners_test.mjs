@@ -218,7 +218,7 @@ try {
 		await along(page, 'PARTNER_CHERYL', 'CHERYL', 'chansey');
 
 		// a whole battle, by the keys: she acts by herself
-		await wild(page, 'snorlax', 40); await inBattle(page);
+		await wild(page, 'shuckle', 40); await inBattle(page);   // (a wild SNORLAX could fell her with one BODY SLAM before her turn came)
 		await shoot(page, 'cheryl-battle');
 		await page.evaluate(() => { const b = window.__ow.battle, was = b.pushMsg; window.__said = []; b.pushMsg = function (t, ...r) { if (t) window.__said.push(t); return was.call(this, t, ...r); }; });
 		let lines = [], asked = 0;
