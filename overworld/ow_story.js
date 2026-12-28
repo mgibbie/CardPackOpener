@@ -14,7 +14,7 @@ import * as Frontier from './frontier.js';
 import { runFrontierSpecial } from './ow_frontier_town.js';
 import { sinnohDexCounts } from './sinnoh_dex.js';
 import * as Daycare from './daycare.js';
-import { getImage, scriptBool } from './engine.js';
+import { getImage, META, scriptBool } from './engine.js';
 import * as Story from './events.js';
 import { choiceMenu, startChoice } from './choice.js';
 import { scrollOptions } from './scroll_multichoice.js';
@@ -1486,6 +1486,8 @@ export function runSpecial(name, store, op) {
 			startScreenShake(Math.max(200, Math.min(3000, n * Math.max(1, d) * 17)), Story.getVar('VAR_0x8005') | 0, Story.getVar('VAR_0x8004') | 0, Math.max(1, d) * 17);
 			return;
 		}
+		// SEAFOAM B4F: the current puts whoever fell in it ashore (CreateStopSurfingTask, one tile north)
+		case 'SeafoamIslandsB4F_CurrentDumpsPlayerOnLand': player.facing = 'up'; player.surfing = false; player.beginMove(player.tx, player.ty - 1, META, true); return specialWait(400);
 		// SHOAL CAVE: the tide, latched as you come in from outdoors (time_events.js)
 		case 'UpdateShoalTideFlag': if (updateShoalTideFlag(world.lastWarpSource?.mapType)) S.shoalTideLatched = true; return;
 		// Sootopolis Gym, and SINNOH's Snowpoint Gym after it: the ice whole, the stairs shut (gym_ice.js)

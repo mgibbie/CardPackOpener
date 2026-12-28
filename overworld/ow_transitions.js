@@ -9,6 +9,7 @@ import { sinnohBorrowed, sinnohPatches, sinnohStrings } from './sinnoh_lost.js';
 import { phoneScriptOverrides } from './phone.js';
 import { frontierStrings, withFrontier } from './ow_frontier_town.js';
 import { getImage, getJSON } from './engine.js';
+import { fellInSeafoam, isHole } from './forced_moves.js';
 import * as Story from './events.js';
 import * as Badges from './badges.js';
 import * as Fly from './flydata.js';
@@ -123,7 +124,7 @@ export function applyMapFixups(label, { boot = false } = {}) {
 	hillPrepFloor(label); // must precede npcs.loadForMap — it injects the guards
 	try { reconcileMirageFossils(); } catch (e) { console.warn('[mirage] fossil carry-over failed', e); }
 }
-export async function refreshMapContent(label) {
+export async function refreshMapContent(label, fell = false) {
 	await syncRegionToMap(world.current.name);   // before anything below reads the region
 	setFlashLevel(0);   // a dark gym's own dark stays in the gym (its ON_TRANSITION sets it again)
 	arriveSky();        // the new map's own weather, which its scripts may change below
@@ -164,6 +165,7 @@ export async function refreshMapContent(label) {
 	// plot triggers: a throwing story script must not break map entry itself
 	// (the map is already loaded + loading cleared above).
 	await runMapSetupScripts(false, { travel: true });
+	if (fell) fellInSeafoam(world, player, Story);
 	try { checkOnFrame(); } catch (e) { console.warn('[plot] onFrame failed', e); if (cutscene.blocking) cutscene.stop(); }
 	// a post-battle beat that was won before the game could run it (see above)
 	S.postBattleCatchUpArmed = true;   // fired by the tick once the screen is free (see there)
@@ -303,6 +305,7 @@ export async function warpTo(mapId, destWarpId, destX, destY) {
 	sfx('door');
 	// mapType: the map you warped from (Emerald's GetLastUsedWarpMapType: Shoal
 	// Cave's tide only turns when you come in from outdoors)
+	const fell = isHole(world, player.tx, player.ty);
 	const source = { name: world.current.name, tx: player.tx, ty: player.ty, mapType: world.current.map?.map_type || null };
 	// the door being used, for the arrival rule below
 	const srcMapId = world.current.map?.id, srcWarp = world.warps.findIndex(w => w.x === player.tx && w.y === player.ty);
@@ -345,7 +348,7 @@ export async function warpTo(mapId, destWarpId, destX, destY) {
 		if (w && w.dest_map === 'MAP_DYNAMIC' && srcMapId && srcWarp >= 0)
 			S.dynamicWarp = { map: srcMapId, warp: srcWarp, x: source.tx, y: source.ty };
 		world.lastWarpSource = source;
-		await refreshMapContent(file);
+		await refreshMapContent(file, fell);
 	} catch (e) { afterLoadError('warpTo ' + mapId, e); }
 	fadeTo(0);                   // reveal the destination
 }

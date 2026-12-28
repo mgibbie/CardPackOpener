@@ -5,6 +5,7 @@ import { MART_EXTRAS } from './mart_extras.js';
 import { phoneTalkDefeated } from './phone.js';
 import * as Bag from './bag.js';
 import { elevCompatible } from './engine.js';
+import { tooFast } from './forced_moves.js';
 import { Contest } from './contest.js';
 import { crystalTrainerHeader } from './crystal_trainers.js';
 import * as Story from './events.js';
@@ -593,6 +594,7 @@ export function interact() {
 		return;
 	}
 	// water's edge: SURF carries you across (used from the party menu)
+	if (!player.surfing && tooFast(world, fx, fy)) { dialog.open('The current is much too fast to SURF here!'); return; }
 	if (!player.surfing && world.isSurfable(fx, fy)) {
 		dialog.open(pal ? `The water is a deep blue...\n\nYou can't leave ${pal.name} behind!` : 'The water is a deep blue...\n\nSURF would carry you across.');
 		return;

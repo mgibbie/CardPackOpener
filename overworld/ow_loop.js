@@ -257,7 +257,7 @@ export function tick(now) {
 		if (!S.party) { try { checkIntroTrigger(); } catch (e) { console.warn('[intro] retry failed', e); } }
 		tickStats.reachedMoveBlock++;
 		trainers.update(dt);
-		player.run = S.runHeld || Settings.get('autoRun');
+		player.run = S.runHeld || Settings.get('autoRun'); player.brake = S.runHeld;
 		// any open menu freezes the player even if a key was held as it opened
 		// a tap released before this tick (ow_input.js latchTap) still counts once —
 		// delivered only to a standing player; a held key supersedes it

@@ -9,6 +9,7 @@ import { metatileId } from './metatile_labels.js';
 import { LOCKED_WARPS } from './locked_warps_data.js';
 import { applySinnohMapFix, heightBlocks, sinnohDue } from './sinnoh_mapfix.js';
 import { DEAD_WARPS } from './crystal_dead_warps_data.js';
+import { forcedMove } from './forced_moves.js';
 // a script-lockable warp cell's value as its LAYOUT ships it, captured the first
 // time the layout object is seen (before any setmetatile reaches it): the bundle
 // cache and the shared JSON keep a closed door closed across visits, which the GBA
@@ -748,8 +749,8 @@ export class World {
 		const nx = tx + DIRS[dir][0], ny = ty + DIRS[dir][1];
 		return heightBlocks(elev, this.elevationAt(nx, ny)) && !this.isSurfable(tx, ty) && !this.isSurfable(nx, ny) && !this.warpAt(nx, ny);
 	}
-	/** A slope of SINNOH's too slippery to climb on foot (MB_MUDDY_SLOPE): only the BIKE gets up it, anyone slides down */
-	tooSteep(nx, ny, dir) { return dir === 'up' && this.behaviorAt(nx, ny) === 0xD0 && !!this.current?.map?.id?.startsWith('MAP_SINNOH_'); }
+	/** A slope (HOENN's and SINNOH's) too slippery to climb on foot (MB_MUDDY_SLOPE): only the BIKE gets up it, anyone slides down (forced_moves.js) */
+	tooSteep(nx, ny, dir) { return dir === 'up' && this.behaviorAt(nx, ny) === 0xD0 && ['emerald', 'sinnoh'].includes(this.current?.layout?.game); }
 	isPassable(tx, ty) {
 		if (this.warpAt(tx, ty)) {
 			// doors are always enterable — FRLG/Emerald walk INTO a wall-collision door —
@@ -991,6 +992,7 @@ function blitVisible(ctx, cv, offX, offY) {
 const SPEED = 120; // px/s
 const FRAMES = { DOWN_STILL: 0, UP_STILL: 1, LEFT_STILL: 2, DOWN_W1: 3, DOWN_W2: 4, UP_W1: 5, UP_W2: 6, LEFT_W1: 7, LEFT_W2: 8 };
 const STILL = { down: FRAMES.DOWN_STILL, up: FRAMES.UP_STILL, left: FRAMES.LEFT_STILL, right: FRAMES.LEFT_STILL };
+const TURNING = ['down', 'left', 'up', 'right'], STILL_SPIN = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WALKS = { down: [FRAMES.DOWN_W1, FRAMES.DOWN_W2], up: [FRAMES.UP_W1, FRAMES.UP_W2], left: [FRAMES.LEFT_W1, FRAMES.LEFT_W2], right: [FRAMES.LEFT_W1, FRAMES.LEFT_W2] };
 const DIRS = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] };
 const JUMP_Y = [0, -2, -4, -6, -8, -9, -10, -10, -10, -9, -8, -7, -6, -4, -2, 0];
@@ -1010,6 +1012,8 @@ export class Player {
 		this.canStep = null;       // set by main.js: may a NEW step begin right now?
 		this.animT = 0; this.stepParity = 0;
 		this.surfing = false; this.biking = false;
+		// ground that moves you (forced_moves.js): has it hold of you, the way an arrow tile sent you, is this step its doing
+		this.swept = false; this.spin = null; this.forced = null; this.brake = false;
 	}
 
 	async init() {
@@ -1026,6 +1030,7 @@ export class Player {
 		this.tx = tx; this.ty = ty;
 		this.px = tx * META; this.py = ty * META;
 		this.moving = false; this.jumping = false;
+		this.swept = false; this.spin = null; this.forced = null;   // set down here: you stand until you take a step
 		// Landing on water means you are surfing, whatever you were doing before.
 		// Johto and JohKanto shipped with no water behaviors at all, so their sea
 		// routes were walkable floor; a save from before that fix can restore onto
@@ -1047,7 +1052,7 @@ export class Player {
 	// distinction observable (see gateReport/WATCHDOG 3 in main.js).
 	tryMove(dir) {
 		if (this.moving) { this.moveOutcome = 'busy'; return; }
-		this.facing = dir;
+		if (!this.forced?.lock) this.facing = dir;
 		const [dx, dy] = DIRS[dir];
 		const nx = this.tx + dx, ny = this.ty + dy;
 		// ledge hop: entered tile OR current tile has a matching JUMP behavior; land 2 tiles out
@@ -1101,12 +1106,26 @@ export class Player {
 		this.moveOutcome = 'moved';
 	}
 
+	/** The ground's own move, before any key's: true if it carried the player a step (forced_moves.js). */
+	sweep(held) {
+		if (this.moving || (this.canStep && !this.canStep())) return false;
+		const f = forcedMove(this, held);
+		if (!f) return false;
+		const bump = this.onBump, steep = this.onTooSteep;
+		this.onBump = this.onTooSteep = null;   // (a wall ahead only gives you back control; it says nothing)
+		this.forced = f;
+		try { this.tryMove(f.dir); } finally { this.onBump = bump; this.onTooSteep = steep; }
+		if (!this.moving) { this.forced = null; this.spin = null; return false; }
+		if (f.fresh) this.onSpin?.();
+		return true;
+	}
+
 	beginMove(nx, ny, dist, jump) {
 		this.moveFrom = [this.px, this.py];
 		this.moveTo = [nx * META, ny * META];
 		this.moveDist = dist;
 		this.moveT = 0;
-		this.moving = true;
+		this.moving = true; this.swept = true;
 		this.jumping = jump;
 		this.tx = nx; this.ty = ny;
 		this.stepParity ^= 1;
@@ -1121,11 +1140,11 @@ export class Player {
 			// See the twin guard in npcs.js.
 			if (!this.moveTo || !this.moveFrom) {
 				this.px = this.tx * META; this.py = this.ty * META;
-				this.moving = false; this.jumping = false; this.moveT = 0;
+				this.moving = false; this.jumping = false; this.moveT = 0; this.forced = null;
 				return;
 			}
 			// the bike is fastest; hold B / Shift to run at nearly double speed
-			const pace = this.biking ? 2.2 : this.run ? 1.85 : 1;
+			const pace = this.forced ? this.forced.pace : this.biking ? 2.2 : this.run ? 1.85 : 1;
 			this.moveT += (SPEED * pace * dt) / this.moveDist;
 			if (this.moveT >= 1) {
 				// carry the sub-frame overshoot into the next tile: discarding it made
@@ -1133,7 +1152,7 @@ export class Player {
 				const spill = Math.min(this.moveT - 1, 0.5);
 				const prevDist = this.moveDist;
 				this.px = this.moveTo[0]; this.py = this.moveTo[1];
-				this.moving = false; this.jumping = false;
+				this.moving = false; this.jumping = false; this.forced = null;
 				this.updateElevation();
 				if (this.surfing && !this.world.isSurfable(this.tx, this.ty)) this.surfing = false;
 				// ...and the inverse, which is a rescue rather than a rule: Johto and
@@ -1152,8 +1171,8 @@ export class Player {
 				// completed the instant the battle ended — the player sliding one square
 				// forward after every encounter. Flushing held keys on battle end cannot
 				// fix that: the step is already begun, not key-driven.
-				if (held && (!this.canStep || this.canStep())) {
-					this.tryMove(held);
+				if (this.sweep(held) || (held && (!this.canStep || this.canStep()))) {
+					if (!this.moving) this.tryMove(held);
 					if (this.moving && spill > 0) {
 						this.moveT = spill * prevDist / this.moveDist;
 						this.px = this.moveFrom[0] + (this.moveTo[0] - this.moveFrom[0]) * this.moveT;
@@ -1164,7 +1183,7 @@ export class Player {
 				this.px = this.moveFrom[0] + (this.moveTo[0] - this.moveFrom[0]) * this.moveT;
 				this.py = this.moveFrom[1] + (this.moveTo[1] - this.moveFrom[1]) * this.moveT;
 			}
-		} else if (held) {
+		} else if (!this.sweep(held) && held) {
 			this.tryMove(held);
 		}
 	}
@@ -1193,16 +1212,17 @@ export class Player {
 			ctx.fill();
 		}
 		let frame;
-		if (this.moving) {
-			const seq = WALKS[this.facing];
-			frame = this.moveT < 0.5 ? seq[this.stepParity] : STILL[this.facing];
+		const facing = this.forced?.spin && !STILL_SPIN ? TURNING[Math.floor(this.animT * 15) % 4] : this.facing;   // round and round over the arrows' floor
+		if (this.moving && !this.forced?.lock && !this.forced?.spin) {
+			const seq = WALKS[facing];
+			frame = this.moveT < 0.5 ? seq[this.stepParity] : STILL[facing];
 		} else {
-			frame = STILL[this.facing];
+			frame = STILL[facing];
 		}
 		let y = this.py - 16 - camY;
 		if (this.jumping) y += JUMP_Y[Math.min(15, Math.floor(this.moveT * 16))];
 		const x = this.px - camX;
-		const mirror = this.facing === 'right';
+		const mirror = facing === 'right';
 		ctx.save();
 		if (mirror) { ctx.translate(x + 16, y); ctx.scale(-1, 1); }
 		else ctx.translate(x, y);

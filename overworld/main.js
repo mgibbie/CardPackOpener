@@ -421,7 +421,7 @@ player.pushBoulder = (bx, by, dx, dy) => {
 	if (!obj || obj.kind !== 'boulder') return false;
 	// only shoves once STRENGTH has been used (from the party menu) on this map
 	if (!S.strengthActive) {
-		if (!S.strengthHinted) {
+		if (!S.strengthHinted && !player.forced) {   // (nobody pushes while the ice carries them)
 			S.strengthHinted = true;
 			dialog.open("It's a hefty boulder — but it won't budge.\n\nSTRENGTH could get it moving.");
 		}

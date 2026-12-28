@@ -8,6 +8,7 @@ import * as Daycare from './daycare.js';
 import { EXTRA_DIVE, diveLinkAt } from './divelinks.js';
 import { encounterChance } from './encounters.js';
 import { META } from './engine.js';
+import { noStepAt, tooFast } from './forced_moves.js';
 import * as Story from './events.js';
 import { HEADBUTT_MAPS, HEADBUTT_SETS } from './headbutt_data.js';
 import { Journal } from './journal.js';
@@ -320,6 +321,7 @@ export const HM_FIELD = {
 		if (player.surfing) { dialog.open("You're already on the water."); return; }
 		const pal = partnerNow(); if (pal) { dialog.open(`You can't leave ${pal.name} behind!`); return; }
 		const [fx, fy] = facingTile();
+		if (tooFast(world, fx, fy)) { dialog.open('The current is much too fast to SURF here!'); return; }
 		if (world.isSurfable(fx, fy)) {
 			dialog.open('You surfed out onto the water!', () => { player.surfing = true; player.biking = false; player.beginMove(fx, fy, META, true); });
 			return;
@@ -436,7 +438,9 @@ async function crossConnection(hit) {
 	const { conn, lx, ly } = hit;
 	try {
 		await world.load(conn.name);
+		const { swept, spin } = player;
 		player.setTile(lx, ly);
+		player.swept = swept; player.spin = spin;   // a current runs on over the edge of the map
 		await refreshMapContent(conn.name);
 	} catch (e) { afterLoadError('crossConnection ' + conn.name, e); }
 }
@@ -451,6 +455,7 @@ player.gateBlocks = (dir, x, y) => checkGateCollision(Story, world.current?.name
 player.onTooSteep = () => { hud.textContent = 'The slope is too slippery to climb on foot. A bike could get up it (press V, or BIKE in the START menu).'; };
 player.onBlockedCracked = () => { hud.textContent = 'The floor here is cracked and unstable — a bike could carry you across (press V, or BIKE in the START menu).'; };
 player.onHop = () => sfx('ledge');
+player.onSpin = () => sfx('flee');   // SE_M_RAZOR_WIND2's stand-in: the port ships no wind
 // ONE bump handler: the wall thud (throttled — tryMove fires every held frame)
 // plus the authentic blocker line (guard / SNORLAX / grunt) when one is there
 let bumpCooldown = 0;
@@ -493,7 +498,8 @@ player.onArrive = () => {
 	// each completed step accrues Day Care EXP and incubates any egg
 	// FLAME BODY / MAGMA ARMOR halve the steps an egg needs — previously
 	// battle-only text on 20-odd species
-	Daycare.step(battle.data, () => { hud.textContent = 'The Day Care egg is ready to hatch!'; },
+	const swept = noStepAt(world, player.tx, player.ty);   // ice, a current, an arrow...: no step of yours (forced_moves.js)
+	if (!swept) Daycare.step(battle.data, () => { hud.textContent = 'The Day Care egg is ready to hatch!'; },
 		(S.party || []).some(m => m && m.curHP > 0 && (m.ability === 'flamebody' || m.ability === 'magmaarmor')) ? 2 : 1);
 	// a cracked floor that gives way (Sky Pillar, Granite Cave, Mirage Tower,
 	// Mt. Pyre): drop through to the floor below at the same spot (holes.js)
@@ -632,6 +638,8 @@ function afterStep() {
 	if (!cutscene.blocking && !battle.blocking && checkLegendaryTrigger()) return;
 	// trainer sight lines take priority over grass
 	if (!battle.blocking && trainers.checkSight(player.tx, player.ty, player.elev)) { sfx('notice'); return; }
+	// ice, a current, an arrow tile, a slide: the ground took you here, so nothing below counts it as a step
+	if (noStepAt(world, player.tx, player.ty)) { decorStep(); return; }
 	// SAFARI GAME: every step in the zone burns the meter, and the step that
 	// empties it ends the game on the spot (no encounter on the way out)
 	if (safari.on && safariZoneOf(world.current.map.id)) {
