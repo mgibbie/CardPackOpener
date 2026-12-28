@@ -79,14 +79,14 @@ async function open({ coins, weekday }) {
 	return { page, ctx, errors };
 }
 const W = (p, f, ...a) => p.evaluate(f, ...a);
-const choice = p => W(p, async () => { const c = (await import('./choice.js')).choiceMenu; return { open: c.open, list: c.list, options: c.options.slice(), idx: c.idx }; });
+const choice = p => W(p, async () => { const c = (await import('./choice.js')).choiceMenu, m = window.__ow.partyPick; if (m.open) return { open: true, list: m.list, options: window.__ow.party.map((x, i) => x.name + ' ' + m.notes[i]), idx: m.idx }; return { open: c.open, list: c.list, options: c.options.slice(), idx: c.idx }; });
 // press Z through dialog until a menu opens or everything is still
 const drive = p => W(p, async () => {
 	const C = await import('./choice.js'), O = window.__ow;
 	const press = k => dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
 	const t0 = Date.now(); let calm = 0;
 	while (Date.now() - t0 < 20000) {
-		if (C.choiceMenu.open) return 'menu';
+		if (C.choiceMenu.open || O.partyPick.open) return 'menu';
 		const d = O.dialog.blocking, c = O.cutscene.blocking, f = O.fade || { alpha: 0, target: 0 };
 		if (!d && !c && f.alpha < 0.001 && f.target < 0.001) { if (++calm >= 12) return 'idle'; } else calm = 0;
 		if (d) { (window.__said = window.__said || []).push(JSON.stringify(O.dialog.pages || '')); press('z'); }

@@ -6,9 +6,9 @@
 //   POKEMAIL_WRONG_MAIL 0 · CORRECT 1 · REFUSED 2 (B) · NO_MAIL 3 · LAST_MON 4
 // On CORRECT the POKeMON (and its MAIL) leaves the party, as RemoveMonFromPartyOrBox
 // does. LAST_MON is CheckCurPartyMonFainted: every OTHER party mon has fainted.
-import { startChoice, MULTI_B_PRESSED } from './choice.js';
 import * as Story from './events.js';
 import { cutscene } from './ow_core.js';
+import { openPartyPick } from './ow_partypick.js';
 import { S } from './ow_state.js';
 import { saveParty } from './party.js';
 
@@ -28,15 +28,13 @@ export function checkPokeMail(text) {
 	const party = S.party || [];
 	const done = v => { Story.setVar('VAR_RESULT', v); cutscene.resume(); };
 	if (!party.length) { Story.setVar('VAR_RESULT', POKEMAIL.REFUSED); return; }
-	startChoice({
-		options: [...party.map(m => m.nickname || m.name), 'CANCEL'], ignoreB: false, list: 'CHECK_POKEMAIL',
-		promptText: 'Which POKeMON?',
+	return openPartyPick({
+		title: 'HAND OVER WHICH ONE?', list: 'CHECK_POKEMAIL', note: m => /mail$/.test(m.heldItem || '') ? 'MAIL' : '',
 		onPick: i => {
-			if (i === MULTI_B_PRESSED || i >= party.length) return done(POKEMAIL.REFUSED);
+			if (i < 0) return done(POKEMAIL.REFUSED);
 			const v = pokeMailVerdict(party, i, text);
 			if (v === POKEMAIL.CORRECT) { party.splice(i, 1); saveParty(S.party); }
 			done(v);
 		},
 	});
-	return 'wait';
 }

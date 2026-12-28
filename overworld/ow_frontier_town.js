@@ -5,7 +5,6 @@
 // The scripts are the maps' own. withFrontier() mends what the import lost in them, and runFrontierSpecial() is the
 // functions they call (Emerald's src/field_specials.c), none of which the game had: nothing could be bought, no move
 // taught and no record read. Battle Points are one purse (frontier.js), whichever region you are in.
-import { MULTI_B_PRESSED, startChoice } from './choice.js';
 import * as Story from './events.js';
 import * as Frontier from './frontier.js';
 import { tutorMove } from './move_tutor.js';
@@ -15,7 +14,6 @@ import { DECOR_MAX, decorId, decorOwned } from './hoenn_decor.js';
 
 const inSinnoh = () => /^MAP_SINNOH_/.test(world.current?.map?.id || '');
 const onFrontier = () => /^MAP_(SINNOH_)?BATTLE_FRONTIER_/.test(world.current?.map?.id || '');
-const nameOf = m => (m.isEgg || m.egg) ? 'EGG' : m.nickname || m.name;
 /** A Frontier var's name in the region you are in. */
 const regional = name => inSinnoh() ? name.replace('VAR_', 'VAR_SINNOH_') : name;
 /** One of the map's own texts, by the end of its name; the script goes on when it is closed. */
@@ -110,12 +108,6 @@ export function settleGambler(id, streak) {
 	const row = GAMBLER[Story.getVar(regional('VAR_FRONTIER_GAMBLER_SET_CHALLENGE')) | 0], rounds = Frontier.FACILITIES[id]?.rounds;
 	if (row?.[0] === id) Story.setVar(regional('VAR_FRONTIER_GAMBLER_STATE'), streak >= (Number.isFinite(rounds) ? rounds : GAMBLER_WINS) ? 2 : 3);
 }
-function chooseMon() {
-	const party = S.party || [], answer = slot => { Story.setVar('VAR_0x8004', slot); cutscene.resume(); };
-	startChoice({ options: [...party.map(nameOf), 'CANCEL'], ignoreB: false, list: 'FRONTIER_PARTY', promptText: 'Which POKeMON?',
-		onPick: i => answer(i === MULTI_B_PRESSED || i >= party.length ? 255 : i) });
-	return 'wait';
-}
 // include/constants/battle_frontier.h's order of the six (the rater names the best one)
 const IV_ORDER = ['hp', 'atk', 'def', 'spe', 'spa', 'spd'];
 function rateIVs() {
@@ -189,12 +181,6 @@ export function runFrontierSpecial(name, set) {
 		case 'ShowFrontierGamblerGoMessage':
 			return say('Lounge3', 'GetTo' + GAMBLER[held(GAMBLER, Story.getVar(regional('VAR_FRONTIER_GAMBLER_SET_CHALLENGE')), 12)][1]) || null;
 		case 'DoWateringBerryTreeAnim': return null;
-		// (elsewhere these two still answer as they did: ow_story.js)
-		case 'ChoosePartyMon': return onFrontier() && (S.party || []).length ? chooseMon() : undefined;
-		case 'ScriptGetPartyMonSpecies': {
-			if (!onFrontier()) return undefined;
-			const m = S.party?.[arg()]; set(!m ? 0 : m.isEgg || m.egg ? 412 : 1); return null;
-		}
 	}
 	return undefined;
 }

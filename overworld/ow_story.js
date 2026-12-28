@@ -12,6 +12,7 @@ import { SINNOH_NEW_GAME_FLAGS } from './sinnoh_newgame.js';
 import { runSinnohSpecial } from './ow_sinnoh.js';
 import * as Frontier from './frontier.js';
 import { runFrontierSpecial } from './ow_frontier_town.js';
+import { runPartySpecial } from './ow_partypick.js';
 import { sinnohDexCounts } from './sinnoh_dex.js';
 import * as Daycare from './daycare.js';
 import { getImage, META, scriptBool } from './engine.js';
@@ -1087,6 +1088,7 @@ const FACING_VALUE = { down: 1, up: 2, left: 3, right: 4 };
 function syncScriptVars() {
 	Story.setVar('VAR_FACING', FACING_VALUE[player?.facing] || 1);
 	Story.setVar('VAR_WEEKDAY', new Date().getDay());          // SUNDAY = 0 .. SATURDAY = 6
+	Story.setVar('VAR_HOUR', new Date().getHours());           // (DAISY's grooming, at three in the afternoon)
 	Story.setVar('VAR_PARTYCOUNT', (S.party || []).length);
 	Story.setVar('VAR_UNOWNCOUNT', Dex.unownCount());          // lights up the Ruins research-center branches
 	syncPetalburgGym();                                         // Norman's gate tracks the badges held
@@ -1322,6 +1324,8 @@ export function runSpecial(name, store, op) {
 	if (/^(Sinnoh(?!ChooseStarter)|SnWild)/.test(name || '')) { const r = runSinnohSpecial(name, set); if (r !== undefined) return r === null ? undefined : r; }
 	// the Battle Frontier's town (ow_frontier_town.js): its prizes, lounges, tutors and records
 	{ const r = runFrontierSpecial(name, set); if (r !== undefined) return r === null ? undefined : r; }
+	// "Which POKeMON?" and what is then done with it (ow_partypick.js)
+	{ const r = runPartySpecial(name, set, localStorage.getItem('magepunk_name') || 'PLAYER'); if (r !== undefined) return r === null ? undefined : r; }
 	switch (name) {
 		// --- action specials ---
 		// Crystal names it HealParty; FireRed/Emerald name it HealPlayerParty. Only the
@@ -1668,8 +1672,6 @@ export function runSpecial(name, store, op) {
 		}
 		case 'HasAllHoennMons': return set(onSinnoh() && sinnohDexCounts(battle.data?.species).complete ? 1 : 0);
 		case 'GetKantoPokedexCount': return set(Dex.counts().caught);
-		case 'GetLeadMonFriendship': case 'GetLeadMonFriendshipScore':
-			return set(living()[0] ? (living()[0].friend ?? 70) : 0);
 		// Crystal: the FIRST non-egg party mon's happiness into the script var — the
 		// Route 27 Sandstorm house (> 149 gives TM37), the Happiness Rater, the
 		// Dept Store 5F TM ladies (crystal_scriptvar.js restores their tests)
@@ -1702,11 +1704,6 @@ export function runSpecial(name, store, op) {
 		// Crystal's checkpokemail (Route 31: RANDY's KENYA and its MAIL), POKEMAIL_* in the script var
 		case 'CheckPokeMail': return checkPokeMail(op?.text || '');
 		case 'MoveTutor': return crystalMoveTutor();   // Crystal (Goldenrod City), move in the script var
-		case 'GetPartyMonSpecies': case 'ChoosePartyMon': case 'ScriptGetPartyMonSpecies':
-			return set(0); // party-slot pickers: default to the lead / no selection
-		case 'DoesPlayerPartyContainSpecies': case 'PlayerPartyContainsSpeciesWithPlayerID':
-			return set(0); // numeric species check: can't map reliably -> "no"
-		case 'IsSelectedMonEgg': return set(0);
 		case 'GetDaycareState': case 'GetNumLevelsGainedFromDaycare': return set(0);
 		default:
 			// any other store-special resolves to the deterministic default path

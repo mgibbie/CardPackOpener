@@ -65,7 +65,7 @@ import {
 } from './ow_menustate.js';
 // ow_music.js: background music, plus the DAY CARE / NAME RATER / move deleter / party-picker / town-map / options menus
 import {
-	battleThemeKey, bgmGame, daycareMenu, halfParty, moveShop, musicMap, nameRater, openDaycare,
+	battleThemeKey, bgmGame, daycareMenu, halfParty, moveShop, musicMap, nameRater, openDaycare, partyPick,
 	openMoveShop, openNameRater, openTownMap, optionsKey, syncMapBgm, tradeMenu,
 } from './ow_music.js';
 // ow_follower.js: ow_follower.js — the follower (your lead POKeMON walks behind you, HG/SS style).
@@ -1032,7 +1032,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		Dex, get dexMenu() { return dexMenu; }, get trainerCard() { return trainerCard; }, get partyMenu() { return partyMenu; }, get shopMenu() { return shopMenu; }, get bagMenu() { return bagMenu; }, Bag,
 		Fly, get townMap() { return townMap; }, openTownMap, flyTo, hasFlyPoint, markFlyPoint, Clock,
 		Trades, get tradeMenu() { return tradeMenu; }, startNpcTrade,
-		Daycare, get daycareMenu() { return daycareMenu; }, get nameRater() { return nameRater; }, get halfParty() { return halfParty; }, get moveShop() { return moveShop; },
+		Daycare, get daycareMenu() { return daycareMenu; }, get nameRater() { return nameRater; }, get halfParty() { return halfParty; }, get partyPick() { return partyPick; }, get moveShop() { return moveShop; },
 		openDaycare, openNameRater, openMoveShop, setNickname, relearnable,
 		Settings, get optionsMenu() { return optionsMenu; },
 		Journal, Savefile, runSaveAction, loadBackups, restoreBackup, OPTION_ACTIONS, OPTION_KEYS, OW_KEYS, repelWoreOff, setRepel, drawOptions,

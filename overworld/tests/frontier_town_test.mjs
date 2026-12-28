@@ -64,7 +64,7 @@ try {
 	};
 	const look = page => page.evaluate(async () => {
 		const ow = window.__ow, g = ow.gateReport(), c = (await import('/overworld/choice.js')).choiceMenu, B = await import('/overworld/bag.js'), M = await import('/overworld/ow_minigames.js'), a = ow.battle.active;
-		return { by: g.battleActive ? 'battle' : g.blockedBy, menu: c.open ? { options: c.options, prompt: c.prompt } : null, slots: M.slotsMenu.open, says: ow.dialog.blocking ? (ow.dialog.pages || []).flat().join(' ') : '', map: ow.world.current.map.id, at: [ow.player.tx, ow.player.ty], purse: B.getPurse(), bag: B.getBag(), party: ow.party.map(m => m.speciesId),
+		return { by: g.battleActive ? 'battle' : g.blockedBy, menu: ow.partyPick.open ? { options: [...ow.party.map((m, i) => m.name + ' ' + ow.partyPick.notes[i]), 'CANCEL'], prompt: ow.partyPick.title } : c.open ? { options: c.options, prompt: c.prompt } : null, slots: M.slotsMenu.open, says: ow.dialog.blocking ? (ow.dialog.pages || []).flat().join(' ') : '', map: ow.world.current.map.id, at: [ow.player.tx, ow.player.ty], purse: B.getPurse(), bag: B.getBag(), party: ow.party.map(m => m.speciesId),
 			battle: a ? { name: a.info?.displayName, double: a.double, foes: (a.foes || [a.foe]).map(m => [m.speciesId, m.level]) } : null };
 	});
 	const story = page => page.evaluate(() => JSON.parse(localStorage.getItem('magepunk_story') || '{}'));

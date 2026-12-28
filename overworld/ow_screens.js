@@ -158,9 +158,9 @@ export function offerNickname(mon) {
 	});
 }
 // rename on the on-screen keyboard (site/osk.js): cancel leaves the name as it is
-async function promptRename(mon) {
-	const speciesName = battle.data.species[mon.speciesId]?.name?.toUpperCase() || mon.name;
-	const name = await askText({ title: `New name for ${mon.name}? (blank = ${speciesName})`, initial: mon.name, maxLength: 12, upper: true });
+export async function promptRename(mon) {
+	const speciesName = battle.data.species[mon.speciesId]?.name?.toUpperCase() || mon.name, was = mon.nickname || mon.name;
+	const name = await askText({ title: `New name for ${was}? (blank = ${speciesName})`, initial: was, maxLength: 12, upper: true });
 	if (name == null) return;
 	setNickname(mon, name);
 }
@@ -168,6 +168,7 @@ export function setNickname(mon, name) {
 	const clean = String(name).trim().slice(0, 12);
 	const speciesName = battle.data.species[mon.speciesId]?.name?.toUpperCase() || mon.name;
 	mon.name = clean || speciesName;
+	delete mon.nickname;   // (a gift that came with a name, KENYA or SHUCKIE: the new one takes its place)
 	saveParty(S.party);
 	nameRater.open = false;
 }

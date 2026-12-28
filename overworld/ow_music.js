@@ -151,6 +151,8 @@ export const tradeMenu = { open: false, trade: null, idx: 0, flash: null, talker
 export const nameRater = { open: false, idx: 0 };
 // ChooseHalfPartyForBattle: pick up to 3 for a multi battle, in order
 export const halfParty = { open: false, idx: 0, picked: [], flash: null };
+// "Which POKeMON?": the party picker of everyone who asks for one (ow_partypick.js)
+export const partyPick = { open: false, idx: 0, title: '', prompt: '', list: '', notes: [], onPick: null };
 export const moveShop = { open: false, mode: 'main', idx: 0, mon: null, list: null, flash: null };
 
 export function openDaycare() { daycareMenu.open = true; daycareMenu.mode = 'main'; daycareMenu.idx = 0; daycareMenu.flash = null; }

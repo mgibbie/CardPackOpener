@@ -13,7 +13,7 @@ import { drawWatchingBadge, frontier, frontierWatchers } from './ow_frontier.js'
 import { drawFactoryFrame, drawFactoryScreen, factoryIdleCheck, factoryScreen } from './ow_factory.js';
 import { drawAwakening, drawLegendary } from './ow_legendaries.js';
 import { bagMenu, bpShopMenu, canvasMenuOpen, drawBpShopMenu, ferryMenu, menuBlocking, pcMenu, portalMenu, shopMenu } from './ow_menukeys.js';
-import { drawBagMenu, drawCardsMenu, drawDaycare, drawDexMenu, drawFerryMenu, drawFriendsMenu, drawHalfParty, drawMoveShop, drawNameRater, drawOptions, drawPartyMenu, drawChoiceMenu, drawPcMenu, drawPhoneMenu, drawPortalMenu, drawQuest, drawRunMenu, drawShopMenu, drawStartMenu, drawStarterMenu, drawTownMap, drawTrainerCard } from './ow_menus.js';
+import { drawBagMenu, drawCardsMenu, drawDaycare, drawDexMenu, drawFerryMenu, drawFriendsMenu, drawHalfParty, drawMoveShop, drawNameRater, drawOptions, drawPartyMenu, drawPartyPick, drawChoiceMenu, drawPcMenu, drawPhoneMenu, drawPortalMenu, drawQuest, drawRunMenu, drawShopMenu, drawStartMenu, drawStarterMenu, drawTownMap, drawTrainerCard } from './ow_menus.js';
 import { drawSlots, slotsMenu } from './ow_minigames.js';
 import { crystalSlots, drawCrystalSlots } from './ow_crystalslots.js';
 import { drawRoulette, roulette } from './ow_roulette.js';
@@ -35,7 +35,7 @@ import { drawMuseum } from './ow_places.js';
 import { catchUpPostBattleScripts, refundPostBattleTry } from './ow_progression.js';
 import { drawGcMenu, drawVfMenu, gcMenu, vfMenu } from './ow_gamecorner.js';
 import { drawFollower, follower, updateFollower } from './ow_follower.js';
-import { bgmTick, daycareMenu, halfParty, moveShop, nameRater, tradeMenu } from './ow_music.js';
+import { bgmTick, daycareMenu, halfParty, moveShop, nameRater, partyPick, tradeMenu } from './ow_music.js';
 import { cardsMenu, deckSelect, dexMenu, drawWaterAnim, optionsMenu, partyMenu, playerMenu, questMenu, runMenu, startMenu, townMap, trade, trainerCard } from './ow_menustate.js';
 import { persistBattle } from './ow_battleresume.js';
 import { syncFlaggedObjects } from './ow_objsync.js';
@@ -427,6 +427,7 @@ export function tick(now) {
 		else if (daycareMenu.open) drawDaycare(SW, MH);
 		else if (nameRater.open) drawNameRater(SW, MH);
 		else if (halfParty.open) drawHalfParty(SW, MH);
+		else if (partyPick.open) drawPartyPick(SW, MH);
 		else if (moveShop.open) drawMoveShop(SW, MH);
 		else if (optionsMenu.open) drawOptions(SW, MH);
 		else if (questMenu.open) drawQuest(SW, MH);

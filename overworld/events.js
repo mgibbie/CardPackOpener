@@ -351,10 +351,20 @@ const COMMON_STUBS = {
 	// set FLAG_DEFEATED_SUDOWOODO and went on standing in the Artisan Cave
 	// channel (its hide flag is what removeobject sets — ow_cutscenes hideObj).
 	Common_EventScript_RemoveStaticPokemon: [{ op: 'hideobj', who: 'VAR_LAST_TALKED' }, { op: 'release' }, { op: 'end' }],
-	// engine plumbing with no counterpart here: fanfares, the nickname prompt,
+	// "Give it a nickname?" YES (pokeemerald gift_pokemon.inc, pokefirered pokemon names): no map file carries these, so
+	// no gift POKeMON could be named. To the party it is the last one there; to the PC, the newest (ow_partypick.js).
+	...Object.fromEntries(['', 'Common_'].flatMap(p => [
+		[p + 'EventScript_GetGiftMonPartySlot', [{ op: 'getpartysize' }, { op: 'addvar', var: 'VAR_RESULT', value: -1 }, { op: 'copyvar', dst: 'VAR_0x8004', src: 'VAR_RESULT' }, { op: 'return' }]],
+		[p + 'EventScript_NameReceivedBoxMon', [{ op: 'special', name: 'ChangeBoxPokemonNickname' }, { op: 'return' }]],
+	])),
+	EventScript_ChangePokemonNickname: [{ op: 'special', name: 'ChangePokemonNickname' }, { op: 'return' }],
+	Common_EventScript_NameReceivedPartyMon: [{ op: 'special', name: 'ChangePokemonNickname' }, { op: 'return' }],
+	// the CENTERs' happiness checker (HappinessCheckScript below)
+	'HappinessCheckScript.warming': [{ op: 'msg', text: 'It is getting used to you. Keep walking together!' }, { op: 'end' }],
+	'HappinessCheckScript.wary': [{ op: 'msg', text: 'Hmm... It keeps its distance from you. Be kind to it, all right?' }, { op: 'end' }],
+	// engine plumbing with no counterpart here: fanfares,
 	// rival sprite selection, the trendy-phrase and Briney/weather bookkeeping
 	Common_EventScript_PlayGymBadgeFanfare: [{ op: 'return' }],
-	Common_EventScript_NameReceivedPartyMon: [{ op: 'return' }],
 	Common_EventScript_SetupRivalGfxId: [{ op: 'return' }],
 	Common_EventScript_BufferTrendyPhrase: [{ op: 'return' }],
 	Common_EventScript_UpdateBrineyLocation: [{ op: 'return' }],
@@ -385,7 +395,10 @@ const STD_BODY = {
 	// Crystal's button is a sound and nothing else; say something rather than
 	// leave a dead tile
 	ElevatorButtonScript: [{ op: 'msg', text: 'The ELEVATOR button is lit.' }, { op: 'end' }],
-	HappinessCheckScript: [{ op: 'special', name: 'GetLeadMonFriendshipScore', store: 'VAR_RESULT' },
+	// (std_scripts.asm: under 50, under 150, and over; until 2026-12-28 everybody's POKeMON was happy)
+	HappinessCheckScript: [{ op: 'special', name: 'GetFirstPokemonHappiness', store: 'VAR_RESULT' },
+		{ op: 'branch', kind: 'goto', cond: { var: 'VAR_RESULT', cmp: 'lt', value: 50 }, label: 'HappinessCheckScript.wary' },
+		{ op: 'branch', kind: 'goto', cond: { var: 'VAR_RESULT', cmp: 'lt', value: 150 }, label: 'HappinessCheckScript.warming' },
 		{ op: 'msg', text: 'Your POKeMON looks happy to be with you!' }, { op: 'end' }],
 	GameCornerCoinVendorScript: [{ op: 'msg', text: 'Care to buy some COINS for the GAME CORNER?' }, { op: 'end' }],
 	Radio2Script: [{ op: 'msg', text: 'The RADIO is playing a cheerful POKeMON march.' }, { op: 'end' }],
@@ -1184,7 +1197,7 @@ function bufferText(op) {
 	}
 	return null;
 }
-function speciesId(sym) {
+export function speciesId(sym) {
 	if (typeof sym !== 'string') return sym;
 	// Same runtime-symbol trick as items: the Game Corner's Abra/Clefairy/Dratini/
 	// Scyther/Porygon/Pinsir counter and Saffron's Dojo both pick the species into

@@ -75,7 +75,10 @@ const RESTORE_COMMANDS_IN = ['GoldenrodCity:MoveTutorScript',
 	// GS_BALL_AVAILABLE, .gsball`: it ran `special; end` and never gave the ball) and
 	// the Ilex Forest shrine's CELEBI battle (`loadwildmon CELEBI, 30` + `startbattle`,
 	// an empty trainerbattle) and its `special CheckCaughtCelebi` + iffalse
-	'GoldenrodPokecenter1F:GoldenrodPokecenter1F_GSBallScene', 'IlexForest:IlexForestShrineScript.CelebiEvent'];
+	'GoldenrodPokecenter1F:GoldenrodPokecenter1F_GSBallScene', 'IlexForest:IlexForestShrineScript.CelebiEvent',
+	// the ones that ask you to choose a POKeMON (ow_partypick.js): what it costs, and which species is wanted
+	'GoldenrodUnderground:OlderHaircutBrotherScript', 'GoldenrodUnderground:YoungerHaircutBrotherScript',
+	'LakeOfRageMagikarpHouse:MagikarpLengthRaterScript.AskedForMagikarp'];
 // labels where the dropped WRAM bookkeeping comes back: `loadmem wX, N`,
 // `readmem wX` + `addval N` + `writemem wX`, `setval N` + `writemem wX` (all as
 // story vars, which is what the transpile already compares them as), and
@@ -100,19 +103,24 @@ const SCRIPT_TILES_IN = ['Kabuto', 'Omanyte', 'Aerodactyl', 'HoOh'].flatMap(c =>
 		`${m}:${who}Script_Battle`, `${m}:${m}DoorLocksBehindYouScript`]))
 	.concat(['LancesRoom:LancesRoomDoorLocksBehindYouScript']);   // LANCE himself stays on the native champion path
 // specials whose result the engine actually computes (ow_story.js runSpecial)
-const ALLOW = new Set(['SnorlaxAwake', 'GetFirstPokemonHappiness', 'CheckFirstMonIsEgg', 'ReturnShuckie', 'GiveShuckle', 'MoveTutor', 'UnownPuzzle', 'PlayersHousePC']);
+const ALLOW = new Set(['SnorlaxAwake', 'GetFirstPokemonHappiness', 'CheckFirstMonIsEgg', 'ReturnShuckie', 'GiveShuckle', 'MoveTutor', 'UnownPuzzle', 'PlayersHousePC',
+	// ow_partypick.js: the POKeMON you choose
+	'OlderHaircutBrother', 'YoungerHaircutBrother', 'DaisysGrooming', 'BillsGrandfather', 'FindPartyMonThatSpecies', 'CheckMagikarpLength']);
 // ...and ones the engine answers only as far as the RESTORE_COMMANDS_IN labels need
 // (BattleTowerAction: only its GSBALL action; the Battle Tower's own uses stay as they were)
 const ALLOW_LISTED = new Set(['BattleTowerAction', 'CheckCaughtCelebi']);
 // commands that leave hScriptVar alone (display / movement); anything else between
 // the writer and the test might overwrite it, so the restore stops there
 const NEUTRAL = new Set(['writetext', 'promptbutton', 'waitbutton', 'closetext', 'opentext', 'faceplayer',
-	'turnobject', 'pause', 'playsound', 'waitsfx', 'buttonsound', 'applymovement', 'cry', 'special_sound',
+	'turnobject', 'pause', 'playsound', 'waitsfx', 'buttonsound', 'applymovement', 'cry', 'special_sound', 'setflag',
 	'ifequal', 'ifnotequal', 'ifgreater', 'ifless', 'iftrue', 'iffalse', 'loadmenu', 'closewindow']);
 const CONST = { PARTY_LENGTH: 6, NUM_POKEMON: 251, NUM_JOHTO_BADGES: 8, NUM_KANTO_BADGES: 8, NUM_BADGES: 16,
 	MORN_HOUR: 4, DAY_HOUR: 10, NITE_HOUR: 18, TRUE: 1, FALSE: 0, MAX_COINS: 9999,
 	// pokecrystal constants/script_constants.asm
 	HAVE_MORE: 0, HAVE_AMOUNT: 1, HAVE_LESS: 2, MOVETUTOR_FLAMETHROWER: 1, MOVETUTOR_THUNDERBOLT: 2, MOVETUTOR_ICE_BEAM: 3,
+	MAGIKARPLENGTH_NOT_MAGIKARP: 0, MAGIKARPLENGTH_REFUSED: 1, MAGIKARPLENGTH_TOO_SHORT: 2, MAGIKARPLENGTH_BEAT_RECORD: 3,
+	// the species a script asks to be shown
+	MAGIKARP: 129, LICKITUNG: 108, ODDISH: 43, STARYU: 120, GROWLITHE: 58, VULPIX: 37, PICHU: 172,
 	// checkpokemail answers
 	POKEMAIL_WRONG_MAIL: 0, POKEMAIL_CORRECT: 1, POKEMAIL_REFUSED: 2, POKEMAIL_NO_MAIL: 3, POKEMAIL_LAST_MON: 4,
 	UNOWNPUZZLE_KABUTO: 0, UNOWNPUZZLE_OMANYTE: 1, UNOWNPUZZLE_AERODACTYL: 2, UNOWNPUZZLE_HO_OH: 3,
@@ -126,7 +134,7 @@ function localDefs(asm) {
 	return out;
 }
 function evalExpr(s) {
-	const t = String(s).replace(/[A-Z_][A-Z0-9_]*/g, n => (n in LOCAL ? String(LOCAL[n]) : n in CONST ? String(CONST[n]) : '#'));
+	const t = String(s).replace(/\$([0-9a-fA-F]+)\b/g, (_, h) => String(parseInt(h, 16))).replace(/[A-Z_][A-Z0-9_]*/g, n => (n in LOCAL ? String(LOCAL[n]) : n in CONST ? String(CONST[n]) : '#'));
 	if (/#|[^0-9+\-*\s()]/.test(t)) return null;
 	try { const v = Function('return (' + t + ')')(); return Number.isInteger(v) ? v : null; } catch (e) { return null; }
 }

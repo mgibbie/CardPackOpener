@@ -19,6 +19,7 @@ import { maybePortalTutorial, tmMoveId } from './ow_menukeys.js';
 import { hillWarp } from './ow_minigames.js';
 import { spawnStepFx } from './ow_render.js';
 import { decorStep } from './ow_decor.js';
+import { massageStep } from './ow_partypick.js';
 import { ashStep } from './ash.js';
 import { S } from './ow_state.js';
 import { checkCoordTrigger, checkOnFrame, runChamberWallScene, runScriptLabel, runSpecial } from './ow_story.js';
@@ -501,6 +502,7 @@ player.onArrive = () => {
 	const swept = noStepAt(world, player.tx, player.ty);   // ice, a current, an arrow...: no step of yours (forced_moves.js)
 	if (!swept) Daycare.step(battle.data, () => { hud.textContent = 'The Day Care egg is ready to hatch!'; },
 		(S.party || []).some(m => m && m.curHP > 0 && (m.ability === 'flamebody' || m.ability === 'magmaarmor')) ? 2 : 1);
+	if (!swept) massageStep();   // DAISY grooms one POKeMON every 500 steps (ow_partypick.js)
 	// a cracked floor that gives way (Sky Pillar, Granite Cave, Mirage Tower,
 	// Mt. Pyre): drop through to the floor below at the same spot (holes.js)
 	const fallTo = crackedFloorStep(world, player);
