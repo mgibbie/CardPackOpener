@@ -177,6 +177,7 @@ export const ONLOAD_MAPS = new Set(['VermilionCity_Gym', 'MauvilleCity_Gym', 'Ho
 	// + Shoal Cave: its ON_LOAD lays the SHOAL SALT piles / SHOAL SHELL stones you
 	// have not taken yet (FLAG_RECEIVED_SHOAL_*: ow_features.js shoalDig)
 	'ShoalCave_LowTideInnerRoom', 'ShoalCave_LowTideLowerRoom', 'ShoalCave_LowTideStairsRoom',
-	// + SINNOH: Snowpoint Gym's ice and stairs are laid afresh (snowpoint_ice.js), and Sunyshore Gym is Mauville's
-	// switches and barriers over again, under its own names
-	'SinnohSnowpointCity_Gym_1F', 'SinnohSunyshoreCity_Gym']);
+	// + the ice gyms: ice and stairs are laid afresh (gym_ice.js)
+	'SootopolisCity_Gym_1F', 'Hoenn2_SootopolisCity_Gym_1F', 'SinnohSnowpointCity_Gym_1F',
+	// + SINNOH: Sunyshore Gym is Mauville's switches and barriers over again, under its own names
+	'SinnohSunyshoreCity_Gym']);

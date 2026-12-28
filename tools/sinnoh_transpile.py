@@ -36,7 +36,7 @@ NOTHING = {
     "the scripted wild battle comes through as a special of its own (tools/stage_sinnoh.py)": ['setwildbattle', 'dowildbattle'],
     'a call into the C source with nothing to draw here': ['callnative'],
     'the people who trade are found by their label (trades.js), before their script runs': ['ingame_trade'],
-    "the ice floor cracks as each step lands (overworld/snowpoint_ice.js), with no callback to set": ['setstepcallback'],
+    "the ice floor cracks as each step lands (overworld/gym_ice.js), with no callback to set": ['setstepcallback'],
     "the goods of a mart, or the end of a list: not a command": ['pokemartlistend', 'pokemartdecoration2'],
 }
 # Commands a later stage of Plans/SINNOH_PLAN.md brings in.
