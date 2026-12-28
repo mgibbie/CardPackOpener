@@ -77,6 +77,7 @@ const explore = (page, map, starts, bikes) => page.evaluate(async (map, starts, 
 		}
 	} finally { Object.assign(p, keep); p.surfing = p.biking = false; ow.items.balls = balls; }
 	const things = [...ow.npcs.list.map(n => ['person', n.tx, n.ty]), ...ow.trainers.list.map(n => ['trainer', n.tx, n.ty]), ...ow.items.balls.map(n => ['item ' + (n.key || n.id), n.tx, n.ty])];
+	for (const n of w.current.map.object_events || []) if (/_SN[A-Z]+$/.test(n.script || '') && !things.some(t => t[1] === n.x && t[2] === n.y)) things.push(['away for now: ' + n.script, n.x, n.y]);   // (REGIGIGAS waits for a Champion)
 	return { out, endless, things: things.map(t => [...t, Object.keys(out).filter(k => out[k].rest.some(q => { const [a, b] = q.split(',').map(Number); return Math.abs(a - t[1]) + Math.abs(b - t[2]) <= 1; })).length]) };
 }, map, starts, bikes);
 

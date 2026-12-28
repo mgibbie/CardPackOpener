@@ -149,9 +149,9 @@ const setDay = (page, n) => page.evaluate(async d => {
 			A(r.map === 'Route120' && r.sky === 'rain' && r.type === 'rain', 'the saved sky stands after a reload', JSON.stringify(r));
 			// the WEATHER FX setting
 			await p2.evaluate(async () => { (await import('/overworld/settings.js')).set('weather', false); });
-			await sleep(300);
-			const off = await p2.evaluate(() => window.__ow.weatherFx.type);
-			A(off === null, 'WEATHER FX = OFF clears it', 'type=' + off);
+			// (the page is moments old: a slow machine may not draw a frame for a while)
+			const off = await waitFor(() => p2.evaluate(() => window.__ow.weatherFx.type === null), 8000);
+			A(off, 'WEATHER FX = OFF clears it', JSON.stringify(await p2.evaluate(async () => { const o = window.__ow, g = o.gateReport(); return { type: o.weatherFx.type, on: (await import('/overworld/settings.js')).get('weather'), sinceDrawn: performance.now() - o.weatherFx.last, frames: g.tick, by: g.blockedBy }; })));
 			await p2.close();
 		}
 		A(!errs.length, 'no page errors', errs.slice(0, 3).join(' | '));

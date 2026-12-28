@@ -65,7 +65,7 @@ async function stepOntoAndPeak(page, predName, kind) {
 	const setup = await page.evaluate((predName) => {
 		const ow = window.__ow, w = ow.world, lay = w.current.layout;
 		const pred = predName === 'grass' ? (x, y) => w.isTallGrass(x, y)
-			: (x, y) => { const b = w.behaviorAt(x, y); return b === 0x0c || b === 0x24; };
+			: (x, y) => w.behaviorAt(x, y) === 0x06;   // (0x0c, which this looked for until 2026-12-28, is a mountain's top)
 		for (let y = 1; y < lay.height - 1; y++) for (let x = 1; x < lay.width - 1; x++) {
 			// the TARGET tile must itself be walkable (you step ONTO it), and a
 			// walkable neighbour to launch from
@@ -116,7 +116,7 @@ async function stepOntoAndPeak(page, predName, kind) {
 			A(ok, 'Route111 (desert): booted');
 			if (ok) {
 				const r = await stepOntoAndPeak(page, 'sand', 'print');
-				A(r.setup, 'Route111: found deep sand / ash with a walkable neighbour');
+				A(r.setup, 'Route111: found deep sand with a walkable neighbour');
 				A(r.peak >= 1, 'stepping in deep sand leaves a footprint', 'peak=' + r.peak + ' ' + JSON.stringify({ from: r.setup, why: r.why }));
 				await page.close();
 			}

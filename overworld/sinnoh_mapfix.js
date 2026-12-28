@@ -65,7 +65,8 @@ export const SINNOH_MAP_FIX = {
 	MAP_SINNOH_SNOWPOINT_TEMPLE_B2F: temple,
 	MAP_SINNOH_SNOWPOINT_TEMPLE_B3F: { ...temple, objects: [[11, 9, 14, 6]] },   // a FULL RESTORE hidden in open ice, where nobody can stop beside it
 	MAP_SINNOH_SNOWPOINT_TEMPLE_B4F: temple,
-	MAP_SINNOH_SNOWPOINT_TEMPLE_B5F: { warps: { 0: [9, 3] }, objects: [[10, 12, 12, 13]] },   // REGIGIGAS stood on a pillar of its own ring
+	MAP_SINNOH_SNOWPOINT_TEMPLE_B5F: { warps: { 0: [9, 3] }, objects: [[10, 12, 12, 13]],   // REGIGIGAS stood on a pillar of its own ring
+		tiles: [[5, 18, 0x338D], [6, 18, 0x077E]] },   // ...which no slide over the ice led to: one rock, a tile along, and there is a way
 
 	// THE CLIFFS: a house or a clearing on a ledge with no stair
 	MAP_SINNOH_ROUTE210_NORTH: { climb: [[74, 14], [84, 7], ...run(21, 23, 28, 23)] },
