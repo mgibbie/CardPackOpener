@@ -14,6 +14,7 @@ import * as Dex from './pokedex.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { whiteOut } from './ow_places.js';
 import { dexMilestoneCheck, scriptLegendFor } from './ow_follower.js';
+import { SINNOH_LEGENDS } from './ow_sinnoh.js';
 import { cutsceneCtx } from './ow_cutscenes.js';
 
 
@@ -275,7 +276,9 @@ export function startScriptedWildBattle(species, level) {
 	// or beaten either way, the script's battle doesn't happen (nothing to fight)
 	const leg = scriptLegendFor(species);
 	if (leg && Story.getFlag(leg.flag)) { S.lastBattleOutcome = B_OUTCOME_RAN; return 'skip'; }
-	if (leg) level = scaleLegendaryLevel(level);
+	const legend = !!leg || (inSinnoh() && SINNOH_LEGENDS.includes(species));
+	if (legend) level = scaleLegendaryLevel(level);
+	else if (inSinnoh()) level = wildEncounterLevel(level);   // (DRIFLOON, SPIRITOMB, a honey tree's: they stood at Lv 22 where the grass beside them was yours)
 	Dex.markSeen(species);
 	S.scriptedWildCount = (S.scriptedWildCount || 0) + 1;   // a scripted ball's encounter happened (ow_input runScriptedBall)
 	// the script stands just past its wildbattle op: a reload mid-fight resumes
@@ -286,7 +289,7 @@ export function startScriptedWildBattle(species, level) {
 	battle.endSpec = frames
 		? { kind: 'static', map: world.current?.name || null, frames, obj: staticObjIndex(), ...(leg ? { legendFlag: leg.flag } : {}) }
 		: { kind: 'wild' };
-	if (leg) battle.themeHint = 'legendary';
+	if (legend) battle.themeHint = 'legendary';
 	battle.start(S.party, species, level, result => {
 		if (!staticBattleOutcome(result, leg?.flag)) return;
 		runOnResumeAfterBattle();

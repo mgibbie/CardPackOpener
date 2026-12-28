@@ -49,6 +49,48 @@ A(warps.length > 20 && badWarp.length === 0, `${warps.length} ways to another ma
 A(all.every(([, , o]) => !(o.op === 'warp' && o.map === 'NONE' && o.coord)), 'a way to a map we do not have stays shut (it does not reload the map you are on)');
 const trades = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/trades.json'), 'utf8'));
 const mine = Object.entries(trades.npcs).filter(([k]) => k.startsWith('Sinnoh'));
+// someone on a map whose own files do not hold their script, though another SINNOH map's do, says nothing and fights with a stock team
+{
+	const { sinnohBorrowed } = await import('../sinnoh_lost.js');
+	const there = f => fs.existsSync(path.join(D, f)) ? J(f) : {}, get = async p => there(p.replace(/^data\//, ''));
+	const stems = Object.values(index).filter(s => /^Sinnoh/.test(s)), home = {}, lone = [], teamless = [];
+	const held = {}; for (const s of stems) { held[s] = { ...there(`scripts/${s}.json`), ...patches[s] }; for (const k of Object.keys(held[s])) home[k] ||= s; }
+	const shared = new Set([...Object.keys(J('shared_scripts.json').scripts), ...Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/missing_labels_data.json'), 'utf8')).scripts)]);
+	let people = 0;
+	for (const s of stems) {
+		const lent = OFF ? { scr: {}, str: {} } : await sinnohBorrowed(s, get), scr = { ...lent.scr, ...held[s] }, str = { ...lent.str, ...saysOf(s) };
+		for (const o of there(`maps/${s}_map.json`).object_events || []) {
+			const ops = scr[o.script]; people++;
+			if (!ops) { if (home[o.script] && !shared.has(o.script)) lone.push(`${s} ${o.script} (in ${home[o.script]})`); continue; }
+			for (const b of ops.filter(p => p.op === 'trainerbattle')) if (!teams[b.args[0].replace(/^TRAINER_/, '')]?.party.length || (s === 'SinnohStarkMountain_Room2_East' && !str[b.args[1]])) teamless.push([s, ...b.args]);
+		}
+	}
+	A(people > 1500 && !lone.length && !teamless.length, `each of the ${people} people and things on SINNOH's maps has their script, and each trainer a team (STARK MOUNTAIN's ten in the east half had neither)`, [lone.slice(0, 6), teamless.slice(0, 6)]);
+}
+// a question that offers you something and then stops: the beds, the milk counter, the drinks machine, the book that shows MANAPHY
+{
+	const { loadSinnohLost, sinnohPatches, sinnohStrings } = await import('../sinnoh_lost.js');
+	await loadSinnohLost(async () => ({ patches, strings }));
+	const there = f => fs.existsSync(path.join(D, f)) ? J(f) : {}, dead = []; let asked = 0;
+	const OFFERS = /(would you (like|care)|do you want|want to|care to|may I help|which \w+ (would you like|do you want))[^.!?]*\?["”]?\s*$/i;
+	const TALK = /_SNOak$|_Meghan$/;   // (they ask, and go on talking or fight you)
+	const ANSWERS = /^(prompt|menu|menupush|multichoice|branch|goto|call|openmart|special|setvar|hasitem|trade)/;
+	for (const s of Object.values(index).filter(s => /^Sinnoh/.test(s) && !/BattleFrontier/.test(s))) {
+		const raw = there(`scripts/${s}.json`), scr = { ...raw, ...(OFF ? {} : sinnohPatches(s, raw)) }, str = { ...there(`strings/${s}.json`), ...(OFF ? {} : sinnohStrings(s)) }, m = there(`maps/${s}_map.json`);
+		const todo = [...(m.object_events || []), ...(m.bg_events || [])].map(e => e.script).filter(Boolean), seen = new Set();
+		while (todo.length) {
+			const l = todo.pop(); if (seen.has(l) || !Array.isArray(scr[l])) continue; seen.add(l);
+			scr[l].forEach((o, i) => {
+				if (o.label) todo.push(o.label);
+				if (o.op !== 'msg' || TALK.test(l) || !OFFERS.test(str[o.text] || '')) return;
+				asked++;
+				const next = scr[l].slice(i + 1).find(p => !['waitmsg', 'closemsg', 'lock', 'faceplayer'].includes(p.op));
+				if (!next || !(ANSWERS.test(next.op) || next.op === 'msg')) dead.push(`${s} ${l}: ${str[o.text].slice(-60).replace(/\n/g, ' ')}`);
+			});
+		}
+	}
+	A(asked > 20 && !dead.length, `each of the ${asked} offers someone or something in SINNOH makes can be answered`, dead);
+}
 A(mine.length === 4 && mine.every(([k, v]) => trades.trades[v] && scriptsOf(k.split(':')[0])[k.split(':')[1]]), "SINNOH's four traders are in the trade list, each a script its map has", mine);
 
 // ===== 2. in the game =====
@@ -208,6 +250,29 @@ try {
 		const dyn = async n => { await page.evaluate(async n => { (await import('/overworld/events.js')).setVar('VAR_SINNOH_STORY', n); }, n); await play(page, 'ValorLakefront_EventScript_SNLakeWarp', { steps: 10 }); return page.evaluate(async () => { const S = (await import('/overworld/ow_state.js')).S; return S.dynamicWarp && [S.dynamicWarp.map, S.dynamicWarp.warp]; }); };
 		A(JSON.stringify(await dyn(25)) === '["MAP_SINNOH_LAKE_VALOR",0]' && JSON.stringify(await dyn(31)) === '["MAP_SINNOH_LAKE_VALOR_DRAINED",2]', "Lake Valor's door leads to the lake, and to the drained one after the bomb");
 		await done(page, 'at the lakefront');
+	}
+	// --- offers the source never finished ---
+	{
+		const page = await open('SinnohRoute210_Cafe', [mon('rattata')], { money: 800 }), L = 'Route210_Cafe_EventScript_PtNpc2';
+		await play(page, L); let v = await look(page);
+		A(v.bag.moomoomilk === 1 && v.purse.money === 300 && !v.by, 'the CAFE CABIN sells its MOOMOO MILK for ¥500', [v.bag, v.purse]);
+		const r = await play(page, L); v = await look(page);
+		A(v.bag.moomoomilk === 1 && v.purse.money === 300 && /not enough/.test(r.says.at(-1)), '...and not for ¥300', [v.bag, v.purse, r.says.at(-1)]);
+		await done(page, 'in the cafe');
+	}
+	{
+		const page = await open('SinnohVeilstoneCity_DepartmentStore_5F', [mon('rattata')], { money: 700 }), L = 'VeilstoneCity_DepartmentStore_5F_EventScript_PtSign1';
+		const r = await play(page, L, { pick: [2], shot: 'drinks' }); let v = await look(page);
+		A(r.menus[0]?.options.length === 4 && v.bag.lemonade === 1 && v.purse.money === 350, 'the VENDING MACHINE drops the LEMONADE you pick', [r.menus, v.bag, v.purse]);
+		await play(page, L, { pick: ['x'] }); v = await look(page);
+		A(v.purse.money === 350 && !v.by, '...and lets you walk away', [v.purse, v.by]);
+		await done(page, 'at the machine');
+	}
+	{
+		const page = await open('SinnohPokemonMansion_MaidsRoom', [{ ...mon('rattata'), curHP: 1 }]);
+		const r = await play(page, 'PokemonMansion_MaidsRoom_EventScript_PtSign1'), hp = await page.evaluate(() => { const m = window.__ow.party[0]; return [m.curHP, m.maxHP]; });
+		A(hp[0] === hp[1] && hp[0] > 1 && r.says.some(t => /rested/.test(t)), 'a bed you lie down on rests your POKéMON', [hp, r.says]);
+		await done(page, 'in the bedroom');
 	}
 	// --- a counted price ---
 	{

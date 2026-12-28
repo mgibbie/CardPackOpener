@@ -8,6 +8,7 @@ import { sinnohBorrowed, sinnohPatches, sinnohStrings } from './sinnoh_lost.js';
 import { phoneScriptOverrides } from './phone.js';
 import { getImage, getJSON } from './engine.js';
 import * as Story from './events.js';
+import * as Badges from './badges.js';
 import * as Fly from './flydata.js';
 import { arcade, battle, blockers, cutscene, dialog, encounters, hud, items, npcs, player, portals, services, trainers, world } from './ow_core.js';
 import { roamersOnMapChange, shoalFixup } from './ow_features.js';
@@ -38,7 +39,9 @@ import {
 
 // ---------- map transitions ----------
 // per-map ported scripts + resolved text (lazy-loaded, cached)
-world.flagSet = f => !!Story.getFlag(f);   // (cells that change with the story: sinnoh_mapfix.js)
+// (cells that change with the story, all of them SINNOH's: sinnoh_mapfix.js. GAME_CLEAR by name: a map is read before you stand
+// on it, and read while the region is still the last one, or none, the flag answers for that one)
+world.flagSet = f => f === 'FLAG_SYS_GAME_CLEAR' ? Badges.isChampion('SINNOH') : !!Story.getFlag(f);
 S.mapStrings = {}; S.mapScripts = {};
 const scriptCache = new Map();
 export async function loadMapScripts(stem) {

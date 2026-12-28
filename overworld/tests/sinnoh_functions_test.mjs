@@ -79,6 +79,7 @@ try {
 		const page = await (await browser.createBrowserContext()).newPage(); page.errors = [];
 		await page.setViewport({ width: 960, height: 640 });
 		page.on('pageerror', e => page.errors.push(e.message));
+		await page.evaluateOnNewDocument(() => { Date.prototype.getHours = () => 14; });   // (the restaurant shuts at 23:00: this suite failed by night)
 		await page.evaluateOnNewDocument((st, party, flags, vars) => {
 			if (localStorage.getItem('magepunk_mp_token_v1')) return;
 			localStorage.setItem('magepunk_mp_token_v1', 'smoke-token'); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st));

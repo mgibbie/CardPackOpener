@@ -85,16 +85,30 @@ const BG_LEADERS = ['ROARK', 'GARDENIA', 'WAKE', 'MAYLENE', 'FANTINA', 'CANDICE'
 const BG_OTHERS = ['CHERYL', 'RILEY', 'MARLEY', 'BUCK', 'MIRA'].map(n => 'FLAG_SN_HIDE_BG_' + n);
 const BG_MET = ['FLAG_HIDE_FOREST_CHERYL', 'FLAG_SN_RECEIVED_RIOLU_EGG', 'FLAG_SN_MARLEY_ESCORTED', 'FLAG_SN_BG_BUCK_LEFT', 'FLAG_SN_MIRA_ESCORTED'];
 
+// SINNOH's legendaries, each met by a script of its own. They are levelled like every other region's (ow_scaling.js), and one that
+// fainted uncaught is back after the next HALL OF FAME (ow_progression.js returnFaintedLegendaries): FLAG_SN_DONE_<NAME> says it is over.
+export const SINNOH_LEGENDS = ['arceus', 'azelf', 'uxie', 'darkrai', 'dialga', 'palkia', 'giratina', 'heatran', 'regice', 'regigigas', 'regirock', 'registeel', 'shaymin'];
+export const sinnohDoneFlag = species => 'FLAG_SN_DONE_' + species.toUpperCase();
+
 export function runSinnohSpecial(name, set) {
 	// --- the scripted wild battles (SnWild__<SPECIES>__<LEVEL>) and a honey tree's ---
 	let m = /^SnWild__([A-Z0-9_]+)__(\d+)$/.exec(name);
 	if (m) return startScriptedWildBattle(norm(m[1]), +m[2]) === 'wait' ? 'wait' : null;
 	if (name === 'SnWildHoney') { const h = honeyPick || honeyTreeMon(); honeyPick = null; return startScriptedWildBattle(h.species, h.level) === 'wait' ? 'wait' : null; }
 	m = /^SinnohAddRoamer__([A-Z0-9_]+)__(\d+)$/.exec(name);
-	if (m) { Story.setFlag(roamerFlag(norm(m[1]))); return null; }
+	// (MESPRIT and CRESSELIA take flight before your eyes: seen. OAK only tells of the three birds.)
+	if (m) { const id = norm(m[1]); Story.setFlag(roamerFlag(id)); if (id === 'mesprit' || id === 'cresselia') Dex.markSeen(id); return null; }
+	// a picture in a book counts as seen (MANAPHY's, in the POKeMON MANSION: nowhere else in SINNOH, and OAK waits for all 210)
+	m = /^SinnohSeen__([A-Z0-9_]+)$/.exec(name);
+	if (m) { Dex.markSeen(norm(m[1])); return null; }
+	// the carved doors ask for a type at the head of the party; the elder for three POKéMON caught
+	m = /^SinnohLeadIs__([A-Z]+)$/.exec(name);
+	if (m) { const lead = party()[0], sp = battle.data?.species?.[lead?.speciesId]; set(lead && !lead.egg && (sp?.types || lead.types || []).some(t => String(t).toUpperCase() === m[1]) ? 1 : 0); return null; }
+	m = /^SinnohCaughtAll__([A-Z0-9_]+)$/.exec(name);
+	if (m) { set(m[1].split('__').every(s => Dex.isCaught(norm(s))) ? 1 : 0); return null; }
 	switch (name) {
 		// a flag just set changes the ground here (ROUTE 224's path out to sea)
-		case 'SinnohMapChanged': for (const [x, y, v] of sinnohCellsNow(world.current?.map?.id, f => !!Story.getFlag(f))) world.setGridValue(x, y, v); return null;
+		case 'SinnohMapChanged': for (const [x, y, v] of sinnohCellsNow(world.current?.map?.id, world.flagSet)) world.setGridValue(x, y, v); return null;
 		case 'SinnohHoneyTreeMon': honeyTreeMon(); return null;
 		case 'SinnohHoneyReady': set(days() !== (Story.getVar('VAR_SN_HONEY_DAY') | 0) ? 1 : 0); return null;
 		case 'SinnohHoneySlather': Story.setVar('VAR_SN_HONEY_DAY', days()); return null;

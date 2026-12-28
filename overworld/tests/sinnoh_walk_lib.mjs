@@ -144,6 +144,7 @@ function feetShim() {
 			}
 			if (text && log.says.at(-1) !== text) log.says.push(text);
 			if (/canvasMenu/.test(by || '') && !g.starterMenu.open) { log.menus.push([by]); await tap('x'); continue; }
+			if (by === 'dialog' && /X = No/.test(text) && pick.some(([re, row]) => row === 'x' && new RegExp(re, 'i').test(log.says.slice(-3).join(' ')))) { await tap('x', 1); continue; }   // (a yes or no: X says no)
 			if (by === 'dialog' || by === 'evolution' || g.dialog.blocking || g.starterMenu.open) { await tap('z', 1); continue; }
 			await frame(1);
 		}
@@ -176,7 +177,7 @@ function feetShim() {
 					await F.turn(s.d);
 					const l = await F.use(s.use); out.log.push(l); key('keydown', 'shift');
 					if (l.stuck) { out.stop = 'stuck'; return out; }
-					if (!['cut', 'rock', 'ball'].includes(s.use)) { out.took++; if (p.tx !== s.x || p.ty !== s.y) { out.stop = 'elsewhere'; return out; } continue; }
+					if (!['cut', 'rock', 'ball', 'boulder'].includes(s.use)) { out.took++; if (p.tx !== s.x || p.ty !== s.y) { out.stop = 'elsewhere'; return out; } continue; }
 				}
 				if (STEEP(s) && !p.biking) { key('keyup', 'shift'); await F.ride(true); key('keydown', 'shift'); rode = true; } else if (rode && !STEEP(s)) { rode = false; await F.ride(false); }
 				const at = p.tx + ',' + p.ty, map = g.world.current.name; let moved = false;
@@ -285,13 +286,13 @@ export class Walker {
 	plan(goal, { limit = null } = {}) {
 		this.stats.plans++;
 		const start = this.at, m0 = loadMap(start.map), buckets = [[]], seen = new Map();
-		const K = (m, x, y, s, e) => m.id + ':' + x + ',' + y + (s ? 's' : '') + '^' + e;
+		const K = (m, x, y, s, e, p) => m.id + ':' + x + ',' + y + (s ? 's' : '') + '^' + e + (p ? '>' + p : '');
 		const push = (cost, st) => { (buckets[cost] ||= []).push(st); };
 		push(0, { m: m0, x: start.x, y: start.y, s: start.surf, e: start.elev || 0, from: null, step: null });
 		for (let c = 0; c < buckets.length; c++) {
 			const b = buckets[c]; if (!b) continue;
 			for (const st of b) {
-				const k = K(st.m, st.x, st.y, st.s, st.e); if (seen.has(k)) continue; seen.set(k, st);
+				const k = K(st.m, st.x, st.y, st.s, st.e, st.p); if (seen.has(k)) continue; seen.set(k, st);
 				if (goal(st.m.id, st.x, st.y) && !st.passing) { const way = []; for (let s = st; s.step; s = s.from) way.push(s.step); return way.reverse(); }
 				const { m, x, y, s, e } = st, here = this.cell(m, x, y), wps = this.warps(m);
 				const land = (d, nx, ny, extra = {}, cost = 1) => {
@@ -338,7 +339,16 @@ export class Walker {
 						if (q && q[0] && !q[3]) land(d, ex, ey, { use: 'climb' }, 6);
 						continue;
 					}
-					if (n[2] === 'boulder') continue;
+					// a boulder: shoved one cell ahead, and again for as long as the way behind it is clear
+					// (st.p: the way the boulder just shoved lies, one cell on)
+					const rolls = st.p === d || (n[2] === 'boulder' && this.can('boulder'));
+					if (rolls || n[2] === 'boulder') {
+						const q = this.cell(m, nx + dx, ny + dy);
+						if (!rolls || s || !n[0] || !q || !q[0] || q[2] || q[3] || wps.some(w => w.x === nx + dx && w.y === ny + dy)) continue;
+						const up = heightAfter(m, x, y, e, m, nx, ny); if (up == null || this.shut.has(m.id + ':' + nx + ',' + ny)) continue;
+						push(c + (st.p === d ? 1 : 6), { m, x: nx, y: ny, s, e: up, p: d, from: st, step: { d, x: nx, y: ny, map: m.id, rolls: true, ...(st.p === d ? {} : { use: 'boulder' }) } });
+						continue;
+					}
 					if (n[2] && (s || !this.can(n[2]))) continue;
 					const wet = water(n[1]);
 					if (wet && !s) { if (n[0] && this.can('surf')) land(d, nx, ny, { use: 'surf', s: true }, 8); continue; }
@@ -382,7 +392,7 @@ export class Walker {
 			const way = this.plan(near, { limit });
 			if (!way) return end(false, 'no way');
 			const cut = way.findIndex(x => x.leaves), leg = cut < 0 ? way : way.slice(0, cut + 1);
-			const r = await this.feet('go', leg); this.stats.steps += r.took; this.note(r.log);
+			const r = await this.feet('go', leg); if (leg.some(x => x.rolls)) this.snaps.delete(s.map); this.stats.steps += r.took; this.note(r.log);
 			if (r.stop === 'done' || r.stop === 'map') continue;
 			const meant = leg[Math.min(r.stop === 'refused' ? r.took : Math.max(0, r.took - 1), leg.length - 1)];
 			if (r.stop === 'refused') {

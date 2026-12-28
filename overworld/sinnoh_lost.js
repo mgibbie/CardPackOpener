@@ -20,12 +20,15 @@ export function sinnohPatches(stem, own = {}) {
 }
 export const sinnohStrings = stem => ({ ...DATA.strings[stem], ...SINNOH_FIX_STRINGS[stem] });
 
-// Two rooms' scripts go on into a script of a HOENN map: the scarf judge in Pastoria is Slateport's Fan Club chairman, and
+// Two rooms' scripts go on into a script of a HOENN map (and one room's are kept with its other half): the scarf judge in Pastoria is Slateport's Fan Club chairman, and
 // the director at the Grand Lake gives his diploma as Lilycove's does. Their labels and words are read from that map's own
 // files when the room loads. The flags are renamed: a scarf taken in Slateport is not a scarf taken here.
 export const BORROWED = {
 	SinnohPastoriaCity_House2: { from: 'SlateportCity_PokemonFanClub', own: [[/\bFLAG_RECEIVED_(\w+)_SCARF\b/g, 'FLAG_SINNOH_RECEIVED_$1_SCARF'], [/\bVAR_SLATEPORT_FAN_CLUB_STATE\b/g, 'VAR_SINNOH_SLATEPORT_FAN_CLUB_STATE']] },
 	SinnohHotelGrandLake: { from: 'LilycoveCity_CoveLilyMotel_2F', own: [] },
+	// (STARK MOUNTAIN's great cavern is one room in two maps, and all sixteen trainers' scripts are in the west half's file: the ten who
+	// stand in the east half said nothing, and fought with the SPEAROW and RATTATA of someone who has no team)
+	SinnohStarkMountain_Room2_East: { from: 'SinnohStarkMountain_Room2_West', own: [] },
 };
 // (`menus`: choice.js's restored questions for that map, which are part of its scripts)
 export async function sinnohBorrowed(stem, getJSON, menus = () => ({})) {

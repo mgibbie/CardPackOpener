@@ -21,7 +21,7 @@ const SPECIES = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/data/speci
 const mon = (speciesId, level, moves) => ({ speciesId, name: speciesId.toUpperCase(), level, gender: 'M', friend: 70, types: ['Normal'], ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 900, atk: 600, def: 600, spa: 600, spd: 600, spe: 600 }, maxHP: 900, curHP: 900, exp: 0, moves: moves.map(mv), ...OWN(speciesId) });
 const PARTY = [mon('lapras', 255, ['surf', 'waterfall', 'icebeam', 'strength']), mon('rhyperior', 250, ['rockclimb', 'rocksmash', 'earthquake', 'cut'])];
 // the badges each field move asks for in SINNOH (badges.js HM_GATE)
-const MOVES = { rock: 1, cut: 2, surf: 5, climb: 7, waterfall: 8 };
+const MOVES = { rock: 1, cut: 2, surf: 5, boulder: 6, climb: 7, waterfall: 8 };
 
 const LEGS = [];
 const leg = (name, run) => LEGS.push({ name, run });
@@ -248,6 +248,104 @@ leg('league', async w => {
 	await w.reload();
 });
 
+// ---------- after the LEAGUE ----------
+leg('battlezone', async w => {
+	const met = async (f, what) => A(await w.flag(f), what, { flag: f, at: [w.at.map, w.at.x, w.at.y], said: w.says.slice(-3) });
+	await w.goes({ map: S('SNOWPOINT_TEMPLE_B1F') }, 'SNOWPOINT TEMPLE: CANDICE lets a Champion in');
+	await met('FLAG_SN_TEMPLE_OPEN', 'and she said so');
+	await w.speak(S('SNOWPOINT_TEMPLE_B5F'), 'SNREGIGIGAS', 'REGIGIGAS at the bottom of the temple');
+	await w.speak(S('SNOWPOINT_CITY'), 'EventScript_FerrySailor', 'the ship from SNOWPOINT CITY'); await w.state();
+	A(w.at.map === S('FIGHT_AREA'), 'which lands at the FIGHT AREA', w.at);
+	await w.speak(S('FIGHT_AREA'), 'EventScript_SNMulti$', 'BARRY, FLINT and VOLKNER in the FIGHT AREA');
+	await met('FLAG_SN_FIGHT_MULTI_DONE', 'FLINT and VOLKNER beaten beside BARRY');
+	A(w.battles.at(-1)?.double && /barry/i.test(w.battles.at(-1).partner || ''), 'two against two, BARRY on your side', w.battles.at(-1));
+	await w.reload();
+	await w.speak(S('SURVIVAL_AREA'), 'EventScript_SNBarry', 'BARRY in the SURVIVAL AREA');
+	await w.speak(S('SURVIVAL_AREA'), 'EventScript_SNBuck', 'BUCK in the SURVIVAL AREA');
+	await w.speak(S('ROUTE227'), 'EventScript_SNBuck', 'BUCK on ROUTE 227'); await met('FLAG_SN_R227_BUCK_DONE', 'who goes on ahead');
+	await w.goes({ map: S('STARK_MOUNTAIN_ROOM1') }, 'STARK MOUNTAIN, past the GRUNTS at its door');
+	await met('FLAG_SN_STARK_OUT_DONE', 'who stood there');
+	await w.speak(S('STARK_MOUNTAIN_ROOM1'), 'SNCommanders$', 'MARS and JUPITER in its first room');
+	await met('FLAG_SN_STARK_R1_DONE', 'both beaten');
+	await w.reload();
+	await w.goes({ map: S('STARK_MOUNTAIN_ROOM2_WEST'), y: [60, 72] }, 'BUCK comes along'); await met('FLAG_SN_STARK_BUCK_MET', 'as your partner');
+	await w.goes({ map: S('STARK_MOUNTAIN_ROOM3') }, 'the bottom of the mountain');
+	await w.speak(S('STARK_MOUNTAIN_ROOM3'), 'EventScript_SNCharon', 'CHARON before HEATRAN'); await met('FLAG_SN_STARK_R3_DONE', 'and LOOKER takes him away');
+	await w.reload();
+	await w.speak(S('STARK_MOUNTAIN'), 'SNFarewell$', 'outside again, between LOOKER and BUCK'); await met('FLAG_SN_STARK_FAREWELL', 'LOOKER says goodbye');
+	await w.speak(S('STARK_MOUNTAIN_ROOM3'), 'SNHEATRAN', 'HEATRAN');
+	await w.goes({ map: S('RESORT_AREA') }, 'down ROUTE 228 to the RESORT AREA');
+	await w.reload();
+});
+
+// (the walk wins its battles; one that is needed afterwards is caught)
+leg('islands', async w => {
+	const C = S('CANALAVE_CITY'), H = S('CANALAVE_CITY_HOUSE3');
+	await w.lead('rhyperior');
+	await w.look(S('ROUTE228'), 13, 7, /slides back/, 'the carved door of ROUTE 228 moves aside for a ROCK type');
+	await w.speak(S('ROCK_PEAK_RUINS'), 'SNREGIROCK', 'REGIROCK');
+	await w.speak(S('FIGHT_AREA'), 'EventScript_PtNpc7', 'the ship back to SNOWPOINT CITY'); await w.state();
+	A(w.at.map === S('SNOWPOINT_CITY'), 'which lands there', w.at);
+	await w.reload(); await w.lead('lapras');
+	await w.look(S('MT_CORONET_1F_NORTH_ROOM2'), 9, 1, /slides back/, 'the door in MT. CORONET moves aside for an ICE type');
+	await w.speak(S('ICEBERG_RUINS'), 'SNREGICE', 'REGICE');
+	await w.speak(H, 'EventScript_PtNpc1', "the sailor's boy, in a bad dream");
+	A(!(await w.flag('FLAG_SN_ELDRITCH_SON_WOKE')), 'who does not wake', w.says.slice(-3));
+	await w.speak(C, 'EventScript_SailorEldritch', 'his father sails to FULLMOON ISLAND', { settle: { pick: [['FULLMOON', 'FULLMOON']] } });
+	await w.speak(S('FULLMOON_ISLAND_FOREST'), 'SNCRESSELIA', 'CRESSELIA');
+	A(await w.has('lunarwing'), 'who leaves a LUNAR WING', w.says.slice(-3));
+	await w.speak(S('FULLMOON_ISLAND'), 'EventScript_PtNpc1', 'the boat back');
+	await w.speak(H, 'EventScript_PtNpc1', 'the LUNAR WING glows');
+	A(await w.flag('FLAG_SN_ELDRITCH_SON_WOKE'), 'and the boy wakes', w.says.slice(-3));
+	await w.speak(C, 'EventScript_SailorEldritch', 'on to NEWMOON ISLAND', { settle: { pick: [['NEWMOON', 'NEWMOON']] } });
+	await w.speak(S('NEWMOON_ISLAND_FOREST'), 'SNDARKRAI', 'DARKRAI');
+	await w.speak(S('NEWMOON_ISLAND'), 'EventScript_PtNpc1', 'the boat back');
+	await w.speak(C, 'EventScript_SailorEldritch', 'and to IRON ISLAND', { settle: { pick: [['IRON', 'IRON']] } });
+	await w.speak(S('IRON_RUINS'), 'SNREGISTEEL', 'REGISTEEL');
+	await w.speak(S('IRON_ISLAND'), 'EventScript_SailorBack', 'the boat back');
+	A(['regirock', 'regice', 'darkrai', 'registeel'].every(s => w.battles.some(b => b.foes[0][0] === s && b.foes[0][1] === b.lead)), "each at the level of the party's best", w.battles.filter(b => !b.trainer).map(b => b.foes[0]));
+	await w.reload();
+});
+leg('legends', async w => {
+	const met = async (map, who, id) => { const n = w.battles.length; await w.speak(map, who, id.toUpperCase()); A(w.battles.slice(n).some(b => b.foes[0][0] === id && b.foes[0][1] === b.lead), "…at the level of the party's best", w.battles.slice(n)); };
+	await w.speak(S('LAKE_VERITY_CAVERN'), 'SNMESPRIT', 'MESPRIT, who takes flight'); A(await w.flag('FLAG_SN_DONE_MESPRIT'), 'and roams');
+	// PROF. ROWAN's key, for a ROTOM
+	await w.look(S('OLD_CHATEAU_2F'), 11, 1, null, 'the television of the OLD CHATEAU');
+	A(w.battles.at(-1)?.foes[0][0] === 'rotom', 'has a ROTOM in it', w.battles.at(-1));
+	await w.catches('rotom');
+	await w.speak(S('LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB'), 'EventScript_Rowan', 'PROF. ROWAN sees it'); A(await w.has('rotomkey'), 'and gives you his key', w.says.slice(-3));
+	await w.look(S('ETERNA_CITY_GALACTIC_BUILDING_1F'), 7, 1, /slid open/, 'the blank wall in ETERNA opens');
+	await w.goes({ map: S('ETERNA_CITY_GALACTIC_BUILDING_ROTOMS_ROOM') }, "ROTOM's room");
+	await w.reload();
+	// the three lakes, and the tower of ROUTE 209
+	await met(S('LAKE_ACUITY_CAVERN'), 'SNUXIE', 'uxie');
+	await met(S('LAKE_VALOR_CAVERN'), 'SNAZELF', 'azelf');
+	if (!(await w.has('oddkeystone'))) await w.speak(S('ROUTE208'), 'EventScript_PtNpc1$', 'a man on ROUTE 208 gives away an ODD KEYSTONE');
+	await w.look(S('ROUTE209'), 58, 48, null, 'the HALLOWED TOWER takes the keystone');
+	A(w.battles.at(-1)?.foes[0][0] === 'spiritomb', 'and SPIRITOMB comes out', w.battles.at(-1));
+	await w.reload();
+	// the dragons
+	await met(S('TURNBACK_CAVE_GIRATINA_ROOM'), 'SNGIRATINA', 'giratina'); await w.catches('giratina');
+	await w.speak(S('TURNBACK_CAVE_GIRATINA_ROOM'), 'SNOrb', 'what it kept'); A(await w.has('griseousorb'), 'the GRISEOUS ORB', w.says.slice(-3));
+	await w.look(S('MT_CORONET_4F_ROOM1'), 57, 3, null, 'the ADAMANT ORB'); A(await w.has('adamantorb'), 'picked up');
+	await w.look(S('MT_CORONET_4F_ROOM1'), 61, 3, null, 'the LUSTROUS ORB'); A(await w.has('lustrousorb'), 'picked up');
+	await met(S('SPEAR_PILLAR'), 'SNDIALGA', 'dialga'); await w.catches('dialga');
+	await met(S('SPEAR_PILLAR'), 'SNPALKIA', 'palkia'); await w.catches('palkia');
+	await w.reload();
+	await w.speak(S('CELESTIC_TOWN_RUINS'), 'SNElder', "CELESTIC TOWN's elder"); A(await w.has('azureflute'), 'the AZURE FLUTE', w.says.slice(-3));
+	await w.look(S('SPEAR_PILLAR'), 14, 4, /stair of light/i, 'played at the top of SPEAR PILLAR', { pick: [['PLAY', 0]] });
+	await met(S('HALL_OF_ORIGIN'), 'ARCEUS', 'arceus');
+	// past the LEAGUE
+	// PROF. OAK comes to SINNOH for whoever has seen all 210 (this walk met a few dozen; the last one is in a book)
+	const seen = () => w.page.evaluate(async () => (await import('/overworld/sinnoh_dex.js')).sinnohDexCounts(window.__ow.battle.data.species).seen);
+	await w.page.evaluate(async () => { const { SINNOH_DEX } = await import('/overworld/sinnoh_dex.js'), sp = window.__ow.battle.data.species; for (const i in sp) if (SINNOH_DEX.has(sp[i].num) && !['manaphy', 'mesprit'].includes(i)) window.__ow.Dex.markSeen(i); });
+	await w.look(S('POKEMON_MANSION_OFFICE'), 9, 6, /MANAPHY/, "Mr. BACKLOT's book shows MANAPHY"); A(await seen() === 210, 'all 210 seen', await seen());
+	await w.speak(S('LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB'), 'EventScript_Rowan', 'PROF. ROWAN hears of it'); A(await w.flag('sinnoh_national_dex') && await w.flag('sinnoh_roamer_zapdos'), 'PROF. OAK brings the National Dex, and word of three birds', w.says.slice(-6));
+	await w.speak(S('ROUTE224'), 'EventScript_SNOak', 'PROF. OAK at the end of ROUTE 224');
+	await met(S('FLOWER_PARADISE'), 'EventScript_Shaymin', 'shaymin');
+	await w.reload();
+});
+
 // ---------- run ----------
 const only = process.env.LEG, from = process.env.FROM || only;
 const first = from ? LEGS.findIndex(l => l.name === from) : 0;
@@ -275,6 +373,11 @@ class Story extends Walker {
 	}
 	/** Walk to a goal, whatever it costs on the way. */
 	async goes(goal, what, opts = {}) { const r = await this.to(goal, opts); return A(r.ok, what, { why: r.why, at: r.at && [r.at.map, r.at.x, r.at.y], said: r.said.slice(-3), shut: [...this.shut.keys()].slice(0, 12) }); }
+	/** Press Z at something that is no one: a sign, a wall, an item. `said`: what it must say. */
+	async look(map, x, y, said, what, settle = {}) { const n = this.says.length, r = await this.talk(map, 'no one at all', { at: [x, y], settle }), t = this.says.slice(n).join(' '); return A(r.ok && (!said || said.test(t)), what, { why: r.why, said: t.slice(-300), at: this.at && [this.at.map, this.at.x, this.at.y] }); }
+	async lead(id) { await this.page.evaluate(id => { const p = window.__ow.party, i = p.findIndex(m => m.speciesId === id); if (i > 0) p.unshift(p.splice(i, 1)[0]); }, id); }
+	/** As if the one just met had been caught. */
+	async catches(id) { await this.page.evaluate(id => { const g = window.__ow; g.Dex.markCaught(id); if (g.party.length < 6) g.party.push({ ...structuredClone(g.party.at(-1)), speciesId: id, name: id.toUpperCase(), types: g.battle.data.species[id].types, sprite: g.battle.data.species[id].sprite, num: g.battle.data.species[id].num, level: 60 }); }, id); }
 	async flag(f) { return this.page.evaluate(async f => (await import('/overworld/events.js')).getFlag(f), f); }
 	async has(item) { return this.page.evaluate(async i => (await import('/overworld/bag.js')).count(i) > 0, item); }
 	async stands(n, what) { const s = await this.state(); return A(s.story === n, `${what} (story ${n})`, { map: s.map, x: s.x, y: s.y, story: s.story, said: this.says.slice(-3) }); }
@@ -337,6 +440,8 @@ try {
 	}
 	const odd = w.says.filter(t => /GARY|RIVAL|PLAYER[?]{2}|[?]{4}|[{]|undefined|null/.test(t));
 	A(!odd.length, 'the rival is BARRY, and nothing said has a hole in it', [...new Set(odd)].slice(0, 6));
+	const stock = w.battles.filter(b => b.trainer && b.name === 'Trainer' && b.foes.map(f => f[0]).join() === 'spearow,rattata');
+	A(!stock.length, 'no trainer met has the stock team of someone whose script is missing', stock.slice(0, 5).map(b => [b.map, b.foes]));
 	const far = w.battles.filter(b => b.trainer).flatMap(b => b.foes.filter(([, l]) => !(l >= b.lead - 12 && l <= b.lead + 5)).map(f => [b.name, f, b.lead, b.map]));
 	A(!far.length && (first || only || w.battles.length > 100), `the ${w.battles.filter(b => b.trainer).length} trainers met are at the level of the party's best (12 below to 5 above)`, far.slice(0, 8));
 	A(!g.page.errors.length, 'nothing threw', g.page.errors.slice(0, 5));
