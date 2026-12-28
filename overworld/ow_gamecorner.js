@@ -30,8 +30,8 @@ const GC_PRIZES = [
 ];
 // Crystal's corners have the real slot machines (special SlotMachine,
 // ow_crystalslots.js) on their floors, so the hub's generic slots retire there.
-// FireRed's Celadon and Emerald's Mauville keep them: their decomps' own slot
-// machines aren't ported.
+// FireRed's Celadon keeps them (its floor machines aren't ported), and so does
+// Mauville, whose floor machines are these same reels.
 const CRYSTAL_SLOT_CORNERS = new Set(['MAP_GOLDENROD_GAME_CORNER', 'MAP_JOHKANTO_CELADON_GAME_CORNER', 'MAP_JOHKANTO_CELADON_GAME_CORNER_PRIZE_ROOM']);
 export const hubOffersSlots = () => !CRYSTAL_SLOT_CORNERS.has(world.current?.map?.id);
 const hubRows = () => ['PLAY VOLTORB FLIP', ...(hubOffersSlots() ? ['PLAY SLOTS'] : []), 'BUY COINS', 'PRIZE CORNER', 'Leave'];

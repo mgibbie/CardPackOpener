@@ -1,0 +1,54 @@
+# import_hoenn_lost.py — the commands HOENN's importer dropped, put back map by map.
+#
+# HOENN's scripts came through Magepunk66/tools/transpile_scripts.py, which skips a command it does not know. Its menus,
+# prices and trainer questions were put back by other tools (gen_multichoice.mjs and friends); its coins, its slot
+# machines and the dolls people hand over were not. tools/sinnoh_transpile.py reads all of those, so this runs it on
+# pokeemerald's own maps and writes the labels that differ, for the maps in MAPS, to overworld/hoenn_lost_data.json.
+# The game lays them over the scripts as they load (overworld/hoenn_lost.js).
+#
+# MAPS is a list on purpose: a map goes in when someone has played it with its commands back.
+#
+#   python tools/import_hoenn_lost.py [--check]       (MAGEPUNK66 set; --check writes nothing and fails on a difference)
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+MAPS = [
+    'MauvilleCity_GameCorner',   # the coins, the twelve slot machines, the prize counters, the two gifts
+]
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..'))
+OUT = os.path.join(REPO, 'overworld', 'hoenn_lost_data.json')
+DECOMP = os.path.join(os.environ['MAGEPUNK66'], 'Reference', 'pokeemerald')
+
+
+def load(*p):
+    with open(os.path.join(*p), encoding='utf-8') as f:
+        return json.load(f)
+
+
+patches = {}
+with tempfile.TemporaryDirectory() as tmp:
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'sinnoh_transpile.py'), 'maps', os.path.join(DECOMP, 'data', 'maps'), tmp],
+                       capture_output=True, text=True, env={**os.environ, 'TRANSPILE_DECOMP': DECOMP})
+    if r.returncode:
+        sys.exit(r.stdout + r.stderr)
+    for stem in MAPS:
+        ours, live = load(tmp, 'scripts', stem + '.json'), load(REPO, 'overworld', 'data', 'scripts', stem + '.json')
+        patches[stem] = {k: v for k, v in ours.items() if k != '__map__' and v != live.get(k)}
+        lost = [o['cmd'] for v in patches[stem].values() for o in v if o['op'] == '__lost']
+        if lost:
+            sys.exit(f'{stem}: nobody has answered for {lost}')
+
+text = json.dumps({'generated': 'tools/import_hoenn_lost.py', 'patches': patches}, ensure_ascii=False, separators=(',', ':')) + '\n'
+if '--check' in sys.argv:
+    if load(OUT) != json.loads(text):
+        sys.exit('overworld/hoenn_lost_data.json is not what the source gives: run python tools/import_hoenn_lost.py')
+    print('up to date')
+else:
+    with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+print(f'{sum(map(len, patches.values()))} labels on {len(patches)} maps')
