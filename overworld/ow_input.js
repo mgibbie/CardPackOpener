@@ -169,8 +169,17 @@ export function useGadget(id) {
 	}
 	if (id === 'townmap') { bagMenu.open = false; openTownMap(); return true; }
 	if (useWateringItem(id)) return true;
+	// the AZURE FLUTE at the top of SPEAR PILLAR, the SECRET KEY at the wall it opens: as pressing A there does
+	if (KEY_SIGNS[id]) {
+		const [dx, dy] = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }[player.facing] || [0, 1];
+		if (signAt(player.tx + dx, player.ty + dy)?.script === KEY_SIGNS[id]) { bagMenu.open = false; runScriptLabel(KEY_SIGNS[id]); }
+		else { sfx('ui_denied'); bagMenu.flash = "This isn't the time to use that!"; }
+		return true;
+	}
 	return false;
 }
+const KEY_SIGNS = { azureflute: 'SpearPillar_EventScript_SNStairOfLight', rotomkey: 'EternaCity_GalacticBuilding_1F_EventScript_SNBlankWall' };
+const signAt = (x, y) => (world.current?.map?.bg_events || []).find(e => +e.x === x && +e.y === y);
 
 // ---------- watering the odd tree (WAILMER PAIL / SQUIRTBOTTLE) ----------
 // On cartridge the SUDOWOODO is watered from the BAG, in native code, not by a
@@ -399,7 +408,7 @@ export function interact() {
 	// in the layouts, so all ~70 real spots work), or decorating inside your own
 	{
 		const bb = world.behaviorAt(fx, fy);
-		if (bb >= 0x90 && bb <= 0x9D) { secretSpotInteract(fx, fy, bb); return; }
+		if (bb >= 0x90 && bb <= 0x9D && !signAt(fx, fy)) { secretSpotInteract(fx, fy, bb); return; }
 	}
 	// a HILL GUARD blocking a Trainer Hill floor
 	{

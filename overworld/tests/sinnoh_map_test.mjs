@@ -32,14 +32,16 @@ const text = f => (OFF ? (old(f) || '').toString() : fs.readFileSync(path.join(R
 // ===== 1. data =====
 // what nothing leads to, and why
 const NO_WAY = {
-	ETERNA_CITY_GALACTIC_BUILDING_ROTOMS_ROOM: 'opens after the League (stage 6)', HALL_OF_ORIGIN: 'opens after the League (stage 6)',
-	ICEBERG_RUINS: 'opens after the League (stage 6)', ROCK_PEAK_RUINS: 'opens after the League (stage 6)',
 	LAKE_VERITY_LOW_WATER: "a version of the lake the source's story never shows", LAKE_ACUITY_LOW_WATER: "a version of the lake the source's story never shows",
 	ROUTE226_ACCESS: 'the source gives this gatehouse no door, and nothing is in it', UNION_ROOM: 'the site has no link cable', TRADE_CENTER: 'the site has no link cable',
 };
 const audit = execFileSync(process.execPath, ['tools/audit_tile_reach.mjs', '--region=SINNOH'], { cwd: ROOT, env: { ...process.env, ...(OFF ? { NO_MAP_FIX: '1' } : {}) }, maxBuffer: 1 << 28 }).toString().split('\n');
 const unreached = audit.filter(l => l.startsWith('no way into ')).map(l => l.slice('no way into MAP_SINNOH_'.length).trim());
 A(audit.some(l => /^SINNOH: \d+ maps reached/.test(l)) && unreached.join() === Object.keys(NO_WAY).sort().join(), `every map of SINNOH is walked to but ${Object.keys(NO_WAY).length}, each with its reason`, unreached.filter(m => !NO_WAY[m]).concat(Object.keys(NO_WAY).filter(m => !unreached.includes(m))));
+// people are solid: DEANNA stood in the one-wide way north on ROUTE 225, and nobody could reach the SURVIVAL AREA or STARK MOUNTAIN
+const shut = execFileSync(process.execPath, ['tools/audit_tile_reach.mjs', '--shut'], { cwd: ROOT, env: { ...process.env, ...(OFF ? { NO_MAP_FIX: '1' } : {}) }, maxBuffer: 1 << 28 }).toString().split('\n')
+	.filter(l => l && !l.includes('MAP_SINNOH_BATTLE_FRONTIER_') && (!l.includes(':') || / (door|ITEM_|Common_EventScript_FindItem)/.test(l)));
+A(shut.length === 0, 'nobody who never moves stands in the only way to a map, a door or an item', shut.join(' | '));
 const doors = audit.filter(l => /: \(\d/.test(l) && !/UNION_ROOM|TRADE_CENTER/.test(l));
 A(doors.length === 0, 'every door and stair you can see can be walked to', doors);
 

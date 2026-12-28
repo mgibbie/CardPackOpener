@@ -15,6 +15,7 @@ import { S } from './ow_state.js';
 import { runScriptLabel, syncStoryVars } from './ow_story.js';
 import { healParty, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
+import { SINNOH_LEGENDS, sinnohDoneFlag } from './ow_sinnoh.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import * as Quest from './quest.js';
 import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
@@ -627,6 +628,8 @@ export function returnFaintedLegendaries() {
 		seen.add(e.flag);   // (a legendary with a lair in two regions shares one flag: once)
 		if (Story.getFlag(e.flag) && !Dex.isCaught(e.species)) { Story.clearFlag(e.flag); back.push(e.species); }
 	}
+	// (SINNOH's are met by scripts, each with its own flag. ROTOM too: its room is shut without it)
+	for (const sp of [...SINNOH_LEGENDS, 'rotom']) if (Story.getFlag(sinnohDoneFlag(sp)) && !Dex.isCaught(sp)) { Story.clearFlag(sinnohDoneFlag(sp)); if (!back.includes(sp)) back.push(sp); }
 	if (back.length) Journal.add(back.length === 1 ? `Word is that ${String(back[0]).toUpperCase()} has been seen again.` : `Word is that ${back.length} legendary POKeMON you drove off have been seen again.`);
 	return back;
 }

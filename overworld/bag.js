@@ -301,6 +301,8 @@ export const ITEMS = {
 	workskey:    { name: 'WORKS KEY',    price: 0, kind: 'key' },
 	suitekey:    { name: 'SUITE KEY',    price: 0, kind: 'key' },
 	galactickey: { name: 'GALACTIC KEY', price: 0, kind: 'key' },
+	azureflute:  { name: 'AZURE FLUTE',  price: 0, kind: 'key' },   // CELESTIC TOWN's elder; played at the top of SPEAR PILLAR
+	rotomkey:    { name: 'SECRET KEY',   price: 0, kind: 'key' },   // PROF. ROWAN's, for ROTOM's room (secretkey is CINNABAR GYM's)
 	vsrecorder:  { name: 'VS. RECORDER', price: 0, kind: 'key' },
 	dowsingmachine: { name: 'DOWSING MCHN', price: 0, kind: 'key' },
 	pokeradar:   { name: 'POKe RADAR',   price: 0, kind: 'key' },

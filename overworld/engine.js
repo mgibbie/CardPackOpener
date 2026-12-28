@@ -7,7 +7,7 @@
 
 import { metatileId } from './metatile_labels.js';
 import { LOCKED_WARPS } from './locked_warps_data.js';
-import { applySinnohMapFix, heightBlocks } from './sinnoh_mapfix.js';
+import { applySinnohMapFix, heightBlocks, sinnohDue } from './sinnoh_mapfix.js';
 import { DEAD_WARPS } from './crystal_dead_warps_data.js';
 // a script-lockable warp cell's value as its LAYOUT ships it, captured the first
 // time the layout object is seen (before any setmetatile reaches it): the bundle
@@ -515,12 +515,14 @@ export class World {
 	// sharing them between `current` and `connections` entries is safe)
 	async _renderedBundle(name) {
 		let b = this._rendered.get(name);
+		if (b?.due != null && b.due !== sinnohDue(b.map.id, this.flagSet)) b = null;   // (SINNOH: a door the story has opened since this was drawn)
 		if (b) {
 			this._rendered.delete(name); // refresh recency
 		} else {
 			b = await this.loadBundle(name);
 			b.canvases = renderSection(b.layout, b.ts);
 			b.borderCv = renderBorder(b.layout, b.ts);
+			if (b.map.id?.startsWith('MAP_SINNOH_')) b.due = sinnohDue(b.map.id, this.flagSet);
 		}
 		// a bundle whose tilesheet failed draws black — never cache it, or the map
 		// stays black for the rest of the session even once the sheet is reachable
@@ -736,7 +738,7 @@ export class World {
 			// except a warp a script locks (tools/gen_locked_warps.mjs: the Basement Key
 			// door, the Storage Key doors, the sealed tombs): it follows its live cell,
 			// open when clear or a door/warp behavior, shut otherwise
-			if (!LOCKED_WARPS[this.current?.name]?.includes(tx + ',' + ty)) return true;
+			if (!LOCKED_WARPS[this.current?.name]?.includes(tx + ',' + ty) && !this.current?.map?.shutWarps?.includes(tx + ',' + ty)) return true;
 			const w = this.gridAt(tx, ty);
 			if (w != null && (w & COLLISION_MASK) === 0) return true;
 			const b = this.behaviorAt(tx, ty);

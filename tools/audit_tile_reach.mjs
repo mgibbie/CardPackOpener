@@ -321,11 +321,36 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 }
 
 const START = { JOHTO: ['MAP_NEW_BARK_TOWN', 13, 6], KANTO: ['MAP_PALLET_TOWN', 6, 8], HOENN: ['MAP_LITTLEROOT_TOWN', 10, 10], SINNOH: ['MAP_SINNOH_TWINLEAF_TOWN', 10, 10] };
+// SINNOH, with everybody who never leaves their cell (no flag, no walking) as solid as they are in play: the maps, doors,
+// people and items that are then out of reach, though the ground runs on to them
+export function shutBehind(start) {
+	const open = flood(...start), who = new Map();
+	for (const id of open.keys()) {
+		const m = loadMap(id);
+		for (const o of m.map.object_events || []) {
+			const x = +o.x, y = +o.y;
+			if (o.flag && o.flag !== '0' || /WANDER|WALK/.test(o.movement_type) || /CutTree|RockSmash|Boulder|FindItem/i.test(o.script)) continue;
+			if (!walkable(m, x, y) || m.warps.some(w => +w.x === x && +w.y === y)) continue;
+			m.layout.map[y][x] |= COLLISION_MASK; who.set(id + ':' + x + ',' + y, o.script);
+		}
+	}
+	const shut = flood(...start), lost = [];
+	for (const [id, s] of open) {
+		const t = shut.get(id);
+		if (!t) { lost.push(id); continue; }
+		const m = loadMap(id), by = (x, y) => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => (x + a) + ',' + (y + b));
+		const things = [...m.warps.map(w => [w, 'door']), ...(m.map.object_events || []).map(o => [o, o.script]), ...(m.map.bg_events || []).filter(b => b.item).map(b => [b, b.item])];
+		for (const [o, what] of things) if (by(+o.x, +o.y).some(k => s.has(k)) && !by(+o.x, +o.y).some(k => t.has(k))) lost.push(`${id}:${o.x},${o.y} ${what}`);
+	}
+	return lost;
+}
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const args = process.argv.slice(2);
 	if (args[0] && args[0].startsWith('MAP_')) {
 		const seen = flood(args[0], +args[1], +args[2]);
 		for (const [id, s] of seen) console.log(id, s.size);
+	} else if (args.includes('--shut')) {
+		for (const l of shutBehind(START.SINNOH)) console.log(l);
 	} else {
 		const region = (args.find(a => a.startsWith('--region=')) || '--region=JOHTO').split('=')[1];
 		const [id, x, y] = START[region];
