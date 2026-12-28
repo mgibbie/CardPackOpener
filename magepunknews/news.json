@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-21",
+	"generated": "2026-12-28",
 	"micatroAtlas": {
 		"@poke_primal_orbs": {
 			"src": "/micatro/mods/pokermon/assets/2x/primal_orbs.png",
@@ -444,6 +444,174 @@
 		}
 	},
 	"entries": [
+		{
+			"sha": "e65b338",
+			"date": "2026-12-28",
+			"kind": "patch",
+			"title": "Battle Tower: DOUBLES, and MULTI BATTLES with a partner [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "9ed77c3",
+			"date": "2026-12-28",
+			"kind": "patch",
+			"title": "MAUVILLE's roulette tables play [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "70867c1",
+			"date": "2026-12-28",
+			"kind": "patch",
+			"title": "Celadon's Game Corner: slot machines, coin gifts and prize clerks work [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "4552ce5",
+			"date": "2026-12-28",
+			"kind": "patch",
+			"title": "Hoenn: all 120 decorations, their shops, and SECRET BASES you can see [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "9843288",
+			"date": "2026-12-28",
+			"kind": "patch",
+			"title": "Sootopolis Gym: the ice cracks, drops you and opens its stairs [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "4f4aada",
+			"date": "2026-12-28",
+			"kind": "patch",
+			"title": "Mauville's Game Corner: slot machines, prize clerks and gifts [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "fc5744f",
+			"date": "2026-12-28",
+			"kind": "patch",
+			"title": "Sinnoh stage 7: the Battle Frontier's town works, in Hoenn and Sinnoh [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "753d299",
+			"date": "2026-12-28",
+			"kind": "patch",
+			"title": "Sinnoh stage 6: the after-game, every legendary met [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "3f73f66",
+			"date": "2026-12-27",
+			"kind": "patch",
+			"title": "Sinnoh stage 5: the walk from the ferry to the Hall of Fame [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "0a3217d",
+			"date": "2026-12-27",
+			"kind": "patch",
+			"title": "Farfetch'd, Sirfetch'd and Flabébé are named right; two flaky tests [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "1ee8b9d",
+			"date": "2026-12-27",
+			"kind": "patch",
+			"title": "Double battles: no box covers a Pokémon [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "6a99e7b",
+			"date": "2026-12-27",
+			"kind": "patch",
+			"title": "Sinnoh stage 4: partners walk with you and fight beside you [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "f04016b",
+			"date": "2026-12-27",
+			"kind": "patch",
+			"title": "Sinnoh start to finish, stage 3: the map [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "efba4f0",
+			"date": "2026-12-27",
+			"kind": "patch",
+			"title": "Sinnoh start to finish, stage 2: the missing functions [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "f4b3d45",
+			"date": "2026-12-27",
+			"kind": "patch",
+			"title": "Sinnoh stage 1: the commands its importer dropped [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "a3114d5",
+			"date": "2026-12-26",
+			"kind": "patch",
+			"title": "The seven Frontier Brains have pictures",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "c74062d",
+			"date": "2026-12-26",
+			"kind": "patch",
+			"title": "MicaSurvivor replays: every recorded attack is drawn",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "009fe35",
+			"date": "2026-12-26",
+			"kind": "patch",
+			"title": "Abilities are called by their names everywhere, not by their ids [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "62c317b",
+			"date": "2026-12-26",
+			"kind": "patch",
+			"title": "Battle Frontier: no bag or EXP, and Sinnoh's halls open [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "9c2ad51",
+			"date": "2026-12-25",
+			"kind": "patch",
+			"title": "PokéChess, Frontier Brains, Factory swaps and the Cerulean Bell [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "5bd3cb9",
+			"date": "2026-12-25",
+			"kind": "patch",
+			"title": "Battle Factory: straight into the battles, never the overworld [full gate]",
+			"body": "",
+			"cards": []
+		},
 		{
 			"sha": "19ee5c9",
 			"date": "2026-12-18",
