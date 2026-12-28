@@ -16,6 +16,7 @@ import { bagMenu, bpShopMenu, canvasMenuOpen, drawBpShopMenu, ferryMenu, menuBlo
 import { drawBagMenu, drawCardsMenu, drawDaycare, drawDexMenu, drawFerryMenu, drawFriendsMenu, drawHalfParty, drawMoveShop, drawNameRater, drawOptions, drawPartyMenu, drawChoiceMenu, drawPcMenu, drawPhoneMenu, drawPortalMenu, drawQuest, drawRunMenu, drawShopMenu, drawStartMenu, drawStarterMenu, drawTownMap, drawTrainerCard } from './ow_menus.js';
 import { drawSlots, slotsMenu } from './ow_minigames.js';
 import { crystalSlots, drawCrystalSlots } from './ow_crystalslots.js';
+import { drawRoulette, roulette } from './ow_roulette.js';
 import { drawFriendGhosts, drawMailMenu, trackMyTrail } from './ow_pvp.js';
 import { cameraPos, drawCaveDark, drawDayNightTint, drawStepFx, drawWeather, editView } from './ow_render.js';
 import { drawDeckSelect, drawNpcTrade, drawPlayerMenu, drawTrade, drawTrainerMenu, friendsMenu, mailMenu, trainerMenu } from './ow_screens.js';
@@ -408,6 +409,7 @@ export function tick(now) {
 		else if (contestMenu.open) drawContest(sctx, SW, SH); // full screen, the GBA contest screen scaled up
 		else if (blender.open) drawBerryBlender(sctx, SW, SH); // the GBA screen scaled up
 		else if (crystalSlots.open) drawCrystalSlots(SW, MH);
+		else if (roulette.open) drawRoulette(SW, MH);
 		else if (partyMenu.open) drawPartyMenu(SW, MH);
 		else if (shopMenu.open) drawShopMenu(SW, MH);
 		else if (bagMenu.open) drawBagMenu(SW, MH);

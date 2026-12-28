@@ -14,6 +14,7 @@ import { savePos } from './ow_input.js';
 import { S } from './ow_state.js';
 import { slotsMenu } from './ow_minigames.js';
 import { crystalSlots } from './ow_crystalslots.js';
+import { roulette } from './ow_roulette.js';
 import { vfMenu } from './ow_gamecorner.js';
 import { cardFlip } from './minigames/cardflip/cardflip.js';
 
@@ -28,7 +29,7 @@ export function leaveGuard() {
 	if (pvp.blocking) return { state: 'confirm', message: 'You\'re in a live battle. Leaving now counts as a loss.', beforeLeave };
 	if (frontier.active) return { state: 'confirm', message: `Leaving ends your Battle Frontier challenge (streak ${frontier.streak || 0}).`, beforeLeave };
 	if (S.hillRun) return { state: 'confirm', message: 'Leaving ends your Trainer Hill challenge.', beforeLeave };
-	if (slotsMenu.open || crystalSlots.open || cardFlip.open || (vfMenu.open && vfMenu.game)) {
+	if (slotsMenu.open || crystalSlots.open || roulette.open || cardFlip.open || (vfMenu.open && vfMenu.game)) {
 		return { state: 'confirm', message: 'Coins already bet are spent, and this round is lost.', beforeLeave };
 	}
 	return { state: 'safe', beforeLeave };

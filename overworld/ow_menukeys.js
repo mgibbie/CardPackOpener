@@ -23,6 +23,7 @@ import { blender, blenderKey } from './minigames/blender/blender.js';
 import { openPokeblockCase, pbCase, pokeblockCaseKey } from './pokeblock_case.js';
 import { slotsKey, slotsMenu } from './ow_minigames.js';
 import { crystalSlots, crystalSlotsKey } from './ow_crystalslots.js';
+import { roulette, rouletteKey } from './ow_roulette.js';
 import { beginNewGame, finishStarterGift, finishStarterPick } from './ow_story.js';
 import { decoKey, decoMenu, radioKey, radioMenu, socialKey, socialMenu } from './ow_features.js';
 import { openPartyAction, saveFlute, toggleBike, useFieldMove } from './ow_fieldmoves.js';
@@ -803,6 +804,8 @@ export function pressKey(k) {
 	if (pbCase.open) { pokeblockCaseKey(k); return; }
 	// Crystal's slot machine is a `special SlotMachine` under its paused sign script, too
 	if (crystalSlots.open) { crystalSlotsKey(k); return; }
+	// and MAUVILLE's roulette is a `special PlayRoulette`
+	if (roulette.open) { rouletteKey(k); return; }
 	// and SINNOH's `playslotmachine` opens the other one under its script (its counter opens it with none)
 	if (slotsMenu.open) { slotsKey(k); return; }
 	// the decoration shops and the bedroom PC are scripts as well
@@ -931,13 +934,13 @@ export function pressKey(k) {
 export const CANVAS_MENUS = () => ({ choiceMenu, phoneMenu, starterMenu, shopMenu, bagMenu, pcMenu, partyMenu, ferryMenu, portalMenu, bpShopMenu, factoryScreen,
 	trade, startMenu, playerMenu, deckSelect, radioMenu, unownDex, cardsMenu, runMenu, trainerMenu, replayMenu, friendsMenu, dexMenu, trainerCard, townMap,
 	daycareMenu, nameRater, halfParty, moveShop, optionsMenu, questMenu, mailMenu,
-	tradeMenu, gcMenu, vfMenu, contestMenu, blender, pbCase, decoMenu, socialMenu, slotsMenu, unownPuzzle, cardFlip, crystalSlots });
+	tradeMenu, gcMenu, vfMenu, contestMenu, blender, pbCase, decoMenu, socialMenu, slotsMenu, unownPuzzle, cardFlip, crystalSlots, roulette });
 export const canvasMenuOpen = () => { const m = CANVAS_MENUS(); for (const k in m) if (m[k] && m[k].open) return true; return false; };
 // Which menu is DRAWN on top (ow_loop.js, first match wins) and which one TAKES THE KEYS (pressKey below, first match
 // wins), as they are today. They differ in places; site/machine.js (ow_diagnostics.js 'overworld.screen') reports it
 // whenever two open menus would be drawn one way and answer keys the other, so a real case is seen, not guessed at.
-export const DRAW_ORDER = ['choice:over', 'cardFlip', 'contestMenu', 'blender', 'crystalSlots', 'partyMenu', 'shopMenu', 'bagMenu', 'pcMenu', 'vfMenu', 'gcMenu', 'pbCase', 'unownPuzzle', 'decoMenu', 'socialMenu', 'slotsMenu', 'dexMenu', 'townMap', 'tradeMenu', 'daycareMenu', 'nameRater', 'halfParty', 'moveShop', 'optionsMenu', 'questMenu', 'trainerCard', 'starterMenu', 'ferryMenu', 'portalMenu', 'phoneMenu', 'choiceMenu', 'bpShopMenu', 'factoryScreen', 'trade', 'playerMenu', 'deckSelect', 'radioMenu', 'unownDex', 'startMenu', 'cardsMenu', 'runMenu', 'trainerMenu', 'replayMenu', 'friendsMenu', 'mailMenu'];
-export const KEY_ORDER = ['starterMenu', 'shop:script', 'halfParty', 'choiceMenu', 'unownPuzzle', 'cardFlip', 'blender', 'pbCase', 'crystalSlots', 'slotsMenu', 'deco:script', 'trade', 'playerMenu', 'deckSelect', 'radioMenu', 'unownDex', 'startMenu', 'cardsMenu', 'runMenu', 'trainerMenu', 'replayMenu', 'friendsMenu', 'mailMenu', 'ferryMenu', 'portalMenu', 'phoneMenu', 'bpShopMenu', 'factoryScreen', 'shopMenu', 'bagMenu', 'pcMenu', 'vfMenu', 'gcMenu', 'contestMenu', 'decoMenu', 'socialMenu', 'dexMenu', 'townMap', 'tradeMenu', 'daycareMenu', 'nameRater', 'moveShop', 'optionsMenu', 'questMenu', 'trainerCard', 'partyMenu'];
+export const DRAW_ORDER = ['choice:over', 'cardFlip', 'contestMenu', 'blender', 'crystalSlots', 'roulette', 'partyMenu', 'shopMenu', 'bagMenu', 'pcMenu', 'vfMenu', 'gcMenu', 'pbCase', 'unownPuzzle', 'decoMenu', 'socialMenu', 'slotsMenu', 'dexMenu', 'townMap', 'tradeMenu', 'daycareMenu', 'nameRater', 'halfParty', 'moveShop', 'optionsMenu', 'questMenu', 'trainerCard', 'starterMenu', 'ferryMenu', 'portalMenu', 'phoneMenu', 'choiceMenu', 'bpShopMenu', 'factoryScreen', 'trade', 'playerMenu', 'deckSelect', 'radioMenu', 'unownDex', 'startMenu', 'cardsMenu', 'runMenu', 'trainerMenu', 'replayMenu', 'friendsMenu', 'mailMenu'];
+export const KEY_ORDER = ['starterMenu', 'shop:script', 'halfParty', 'choiceMenu', 'unownPuzzle', 'cardFlip', 'blender', 'pbCase', 'crystalSlots', 'roulette', 'slotsMenu', 'deco:script', 'trade', 'playerMenu', 'deckSelect', 'radioMenu', 'unownDex', 'startMenu', 'cardsMenu', 'runMenu', 'trainerMenu', 'replayMenu', 'friendsMenu', 'mailMenu', 'ferryMenu', 'portalMenu', 'phoneMenu', 'bpShopMenu', 'factoryScreen', 'shopMenu', 'bagMenu', 'pcMenu', 'vfMenu', 'gcMenu', 'contestMenu', 'decoMenu', 'socialMenu', 'dexMenu', 'townMap', 'tradeMenu', 'daycareMenu', 'nameRater', 'moveShop', 'optionsMenu', 'questMenu', 'trainerCard', 'partyMenu'];
 /** Is this entry of DRAW_ORDER / KEY_ORDER up? ('choice:over', 'shop:script' and 'deco:script' are a menu in one of its modes.) */
 export function menuUp(name) { const m = CANVAS_MENUS(); if (name === 'choice:over') return !!(choiceMenu.open && choiceMenu.overMenu); if (name === 'shop:script') return !!(shopMenu.open && shopMenu.fromScript); if (name === 'deco:script') return !!(decoMenu.open && decoMenu.fromScript); return !!(m[name] && m[name].open); }
 export const menuBlocking = () => dialog.blocking || evolution.blocking || cutscene.blocking
