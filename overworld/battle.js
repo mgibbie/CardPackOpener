@@ -29,6 +29,7 @@ import { MOVE_FX } from './rules/movefx.js';
 import { WEATHERBALL_TYPE, NATURAL_GIFT, AI_EST_POWER, STATUS_NAMES, STATUS_APPLIED_MSG, STATUS_IMMUNE, STATUS_IMMUNE_AB } from './rules/status.js';
 import { calcStat, NATURES, NATURE_NAMES, statsFor } from './rules/stats.js';
 import { baseDamage } from './rules/damage.js';
+import { nameSpecies } from './species_names.js';
 import { accuracyOf, damageMods, critChanceOf, critMultOf, hitDamage } from './rules/modifiers.js';
 import { moveImmunity, statusBlock } from './rules/immunity.js';
 export { NATURES, statsFor };   // (the overworld's modules import these from battle.js)
@@ -236,7 +237,7 @@ export class Battle {
 			// true egg-move lists (gen_egg_moves.mjs) — read by daycare inheritance
 			getJSON('data/egg_moves.json').catch(() => ({})),
 		]);
-		this.data = { species, moves, extra, abilities: nameAbilities(abilities), tmLearn, genders, evYields, eggMoves };
+		this.data = { species: nameSpecies(species), moves, extra, abilities: nameAbilities(abilities), tmLearn, genders, evYields, eggMoves };
 		setSwapKnown((id) => !!species[id]);   // (the owner's species swaps: a swap to a species the game lacks is ignored)
 		// regional forms' own movepools + the charm-gated regional evolutions (regional_forms.js)
 		applyRegionalForms(this.data);

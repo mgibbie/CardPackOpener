@@ -263,7 +263,9 @@ try {
 		await go(page, 'SinnohSandgemTown_RivalHouse_F1');
 		const say = await play(page, 'SandgemTown_RivalHouse_F1_EventScript_PtNpc2');
 		const o = await page.evaluate(async () => (await import('/overworld/sinnoh_outbreak.js')).outbreakNow());
-		A(o && say.says.join(' ').toUpperCase().includes(o.species.toUpperCase()) && say.says.join(' ').toUpperCase().includes(o.place), 'the girl in SANDGEM TOWN tells of the swarm of the day', [o, say.says]);
+		const odd = await page.evaluate(() => { const sp = window.__ow.battle.data.species; return [sp.farfetchd.name, sp.sirfetchd.name, sp.flabebe.name, Object.values(sp).filter(s => (s.name || '').includes(String.fromCharCode(92))).length]; });
+		A(odd.join() === "Farfetch'd,Sirfetch'd,Flabébé,0", "no species' name holds an escape spelled out (the swarm's news said FARFETCH, a backslash and U2019D)", odd);
+		A(o && say.says.join(' ').replace(/[^a-z0-9]/gi, '').toUpperCase().includes(o.species.toUpperCase()) && say.says.join(' ').toUpperCase().includes(o.place), 'the girl in SANDGEM TOWN tells of the swarm of the day', [o, say.says]);
 		const share = await page.evaluate(async () => { const O = await import('/overworld/sinnoh_outbreak.js'), o = O.outbreakNow(); let n = 0; for (let i = 0; i < 1000; i++) { const p = window.__ow.encounters.roll ? O.outbreakPick(o.map, 'land') : O.outbreakPick(o.map, 'land'); if (p) { if (p.id !== o.species || p.level !== o.level) return -1; n++; } } return [n / 1000, O.outbreakPick('MAP_SINNOH_OREBURGH_MINE_B1F', 'land'), O.outbreakPick(o.map, 'water')]; });
 		A(share[0] > 0.4 && share[0] < 0.6 && !share[1] && !share[2], 'half of what is in that grass is the swarm, and nowhere else', share);
 		await done(page, 'with the National Dex');
