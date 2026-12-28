@@ -75,7 +75,7 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 	const mn = overworldSource();
 	A(/case 'warpxy'/.test(ev), 'events.js understands a coordinate warp');
 	A(/warpXy: \(mapId, x, y\) => flyTo\(mapId, x, y\)/.test(mn), 'and main.js bridges it to flyTo');
-	A(/applySailFix\(\{ \.\.\.sharedScripts/.test(mn), 'the patch is applied where a map loads its scripts');
+	A(/applySailFix\((?:withFrontier\(stem, )?\{ \.\.\.sharedScripts/.test(mn), 'the patch is applied where a map loads its scripts');
 }
 
 // ---------- live: sail it ----------
