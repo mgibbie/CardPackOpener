@@ -10,7 +10,7 @@ import { guestServer, launch, openGame, sleep, DESKTOP, PORTRAIT } from './solo_
 const SHOTS = process.env.POKESPIRE_SHOTS || null, PORT = 9979;
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 700) : '')); } };
-const DECKS = [['reflect', 'tackle', 'tackle', 'tackle', 'protect'], ['ember+', 'ember', 'growl'], ['gravity', 'surf', 'surf', 'raindance', 'tackle', 'bite', 'bite', 'bite', 'swift', 'earthquake', 'protect', 'growl']];
+const DECKS = [['reflect', 'tackle', 'tackle', 'tackle', 'protect'], ['ember+', 'ember', 'growl'], ['gravity', 'surf', 'surf', 'raindance', 'tackle', 'bite', 'bite', 'bite', 'swift', 'earthquake', 'protect', 'growl', 'absorb', 'acid', 'agility', 'aerialace', 'airslash', 'acrobatics', 'aircutter', 'aeroblast', 'acidspray', 'accelerock', 'morningsun', 'ember', 'reflect', 'aquajet', 'aquatail', 'bodyslam', 'crunch', 'dig']];
 
 const srv = await guestServer(PORT), browser = await launch();
 try {
@@ -43,7 +43,15 @@ try {
 		let o = await open(); await shot('open');
 		A(!!o && o.tabs === 3 && o.on === 0 && same(o.n, count(DECKS[0])), `[${name}] it shows the first Pokémon's whole deck, the same cards together`, o);
 		A(!!o && o.fits && o.wide && /5 cards/.test(o.about), `[${name}] and it fits the screen`, o);
+		// (2026-12-28, the owner's phone: Back lay across the top of the cards. It was `sticky` in the box that scrolled, which an iPhone
+		//  puts in the wrong place; it stands under the part that scrolls now, whatever the deck)
+		const back = () => page.evaluate(() => { const l = document.querySelector('.ps-decks'), r = (s) => l.querySelector(s).getBoundingClientRect(), b = r('.b-back'), d = r('.ps-deckbody'), x = r('.modal-box'); return { under: b.top >= d.bottom - 1, inside: b.bottom <= x.bottom + 1, gap: Math.round(b.top - d.bottom), pos: getComputedStyle(l.querySelector('.b-back')).position, scrolls: l.querySelector('.ps-deckbody').scrollHeight - l.querySelector('.ps-deckbody').clientHeight }; });
+		const clear = (k) => k.under && k.inside && k.gap < 40 && !/sticky|fixed|absolute/.test(k.pos);
+		let bk = await back(); A(clear(bk), `[${name}] Back stands right under the cards, over none of them`, bk);
 		await press('.b-decktab', 2); o = await open(); await shot('third');
+		bk = await back(); A(clear(bk), `[${name}] and with a long deck too`, bk);
+		A(bk.scrolls > 0, `[${name}] (that deck is longer than the screen)`, bk);
+		{ await page.evaluate(() => { const d = document.querySelector('.ps-deckbody'); d.scrollTop = d.scrollHeight; }); await sleep(150); const end = await back(), last = await page.evaluate(() => { const c = [...document.querySelectorAll('.ps-deckbody .ps-onecard')].pop().getBoundingClientRect(), d = document.querySelector('.ps-deckbody').getBoundingClientRect(); return c.bottom <= d.bottom + 1; }); await shot('bottom'); A(clear(end) && last, `[${name}] the cards scroll to the last one, and Back stays`, end); await page.evaluate(() => { document.querySelector('.ps-deckbody').scrollTop = 0; }); }
 		A(!!o && o.on === 2 && same(o.n, count(DECKS[2])) && /Squirtle/.test(o.about) && /Torrent/.test(o.about), `[${name}] a tab shows another's, with its ability`, o);
 		A(await press('.ps-onecard[data-id="surf"] .b-deckcard') || await press('.ps-onecard .b-deckcard'), `[${name}] a card can be pressed`);
 		A(await page.evaluate(() => !!document.querySelector('.ps-cardbox .ps-onelarge .ps-card, .ps-cardbox .ps-onelarge > *')), `[${name}] and is shown large`); await shot('card');
