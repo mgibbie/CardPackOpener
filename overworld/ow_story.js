@@ -39,6 +39,7 @@ import { startNpcTrade } from './ow_screens.js';
 import { bossLevelFor, inJohKanto, inScaledRegion, johkantoLeagueKind, routeTrainerLevel, startCutscene, startMarowakBattle, startScriptedWildBattle } from './ow_scaling.js';
 import { enterSafariMode, exitSafariMode, leagueLobbyArrival, whiteOut } from './ow_places.js';
 import { PC_BOXES, PC_BOX_CAP, getBox, openSeagallopMenu, seagallopSpawn, tmMoveId } from './ow_menukeys.js';
+import { hoennEliteAfter } from './elite_four_scripts.js';
 import { enterHallOfFame, leagueGateMessage, notePostBattleFinished, onTrainerDefeated, playerRegion } from './ow_progression.js';
 import { buildMonForGift } from './ow_gamecorner.js';
 import { dexMilestoneCheck, hideResolvedLegendaryObjects, legendariesHere, refreshFollower } from './ow_follower.js';
@@ -483,6 +484,9 @@ function puzzleWorld() {
 // opens (Sky Pillar after Wallace, Mt. Ember's cave, Ruin Valley's dotted hole, the
 // Altering Cave) stayed shut forever without it (playtest 2026-10-08).
 function runMapOnLoad() {
+	// (a beaten member of HOENN's Elite Four stays beaten, while the Hall of Fame and a white-out clear the flag their
+	//  room's ON_LOAD opens the door by: the way on would be a wall with nobody left to fight)
+	for (const t of trainers.list) { const e = hoennEliteAfter(t.ev?.script); if (e && trainers.isDefeated(t) && !Story.getFlag(e.flag)) Story.setFlag(e.flag); }
 	if (!GymPuzzles.ONLOAD_MAPS.has(world.current.name) && !LOCKED_WARPS[world.current.name]) return;
 	const meta = S.mapScripts.__map__;
 	if (!meta || !meta.onLoad || !S.mapScripts[meta.onLoad] || cutscene.blocking) return;
@@ -633,7 +637,7 @@ function runMapTransition() {
 // nothing writes that var before the first room (the decomp's new game and Hall of
 // Fame just leave it at 0). The presence guard kept the walk-in from ever firing, so
 // the player stood on LORELEI's entry warp facing a solid doorway (playtest 2026-10-12).
-// Emerald's VAR_ELITE_4_STATE walk-ins have the same shape but call the unported shared
+// Emerald's VAR_ELITE_4_STATE walk-ins have the same shape but call the unported shared (elite_four_scripts.js)
 // PokemonLeague_EliteFour_EventScript_WalkInCloseDoor; those rooms are open at the
 // bottom and stay on the port's own flow (tools/audit_missing_labels.mjs).
 export const ZERO_IS_START_VARS = new Set(['VAR_MAP_SCENE_POKEMON_LEAGUE']);

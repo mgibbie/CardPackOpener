@@ -107,7 +107,8 @@ export function cutsceneCtx(talker, scriptLabel) {
 		strings: S.mapStrings,
 		common: commonStrings,
 		playerName: (localStorage.getItem('magepunk_name') || 'PLAYER'),
-		rivalName: (localStorage.getItem('magepunk_rival') || 'GARY'),
+		// (SINNOH's rival is BARRY, whatever you called KANTO's)
+		rivalName: /^MAP_SINNOH_/.test(world.current?.map?.id || '') ? 'BARRY' : (localStorage.getItem('magepunk_rival') || 'GARY'),
 		giveItem: (id, n) => { Bag.addItem(id, n); Bag.registerName(id, (id || '').toUpperCase()); },
 		takeItem: (id, n = 1) => { for (let k = 0; k < n; k++) if (!Bag.consume(id)) break; },
 		// `checkitem` — the condition behind every item turn-in in the Crystal

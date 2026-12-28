@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applySinnohMapFix } from '../overworld/sinnoh_mapfix.js';
+import { applySinnohMapFix, heightBlocks } from '../overworld/sinnoh_mapfix.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'overworld/data');
@@ -227,24 +227,36 @@ function across(m, x, y) {
 	}
 	return null;
 }
+// SINNOH's heights (overworld/sinnoh_mapfix.js heightBlocks): the height you stand at after a step from (x, y) at height `e`,
+// or null where the step is up or down a cliff
+export const heightAt = (m, x, y) => (m.layout.map[y]?.[x] ?? 0) >> 12 & 15;
+export function heightAfter(m, x, y, e, n, nx, ny) {
+	if (m.layout.game !== 'sinnoh' || n.layout.game !== 'sinnoh') return 0;
+	const h = heightAt(n, nx, ny);
+	const wet = (q, X, Y) => { const b = behaviorAt(q, X, Y); return b >= 0x10 && b <= 0x1B; };
+	return heightBlocks(e, h) && !wet(m, x, y) && !wet(n, nx, ny) && !n.warps.some(w => w.x === nx && w.y === ny) ? null : h === 15 ? e : h;
+}
 export function flood(startId, sx, sy, { maps: limit } = {}) {
 	const seen = new Map(); // mapId -> Set("x,y")
 	const q = [];
 	const carried = new Set(), s0 = m => !carried.has(m.id) && carried.add(m.id);   // a map's scripted trips: once
-	const push = (m, x, y) => {
+	const deep = new Set();   // map:x,y,height: a bridge is walked over and under
+	const push = (m, x, y, e = 0) => {
 		if (limit && !limit.has(m.id)) return;
 		let s = seen.get(m.id);
 		if (!s) seen.set(m.id, s = new Set());
-		const k = x + ',' + y;
-		if (s.has(k)) return;
+		const k = x + ',' + y, kd = m.id + ':' + k + ',' + e;
 		s.add(k);
-		q.push([m, x, y]);
+		if (deep.has(kd)) return;
+		deep.add(kd);
+		q.push([m, x, y, e]);
 	};
 	const m0 = loadMap(startId);
 	if (!m0) throw new Error('no map ' + startId);
 	push(m0, sx, sy);
 	while (q.length) {
-		const [m, x, y] = q.pop();
+		const [m, x, y, e] = q.pop();
+		const step = (n, nx, ny) => { const to = heightAfter(m, x, y, e, n, nx, ny); if (to != null) push(n, nx, ny, to); };
 		const w = m.warps.find(w => w.x === x && w.y === y);
 		if (w && /^MAP_/.test(w.dest_map) && w.dest_map !== 'MAP_DYNAMIC') {
 			const d = loadMap(w.dest_map);
@@ -296,12 +308,12 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 		for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
 			const nx = x + dx, ny = y + dy;
 			if (nx >= 0 && ny >= 0 && nx < m.layout.width && ny < m.layout.height) {
-				if (walkable(m, nx, ny)) push(m, nx, ny);
+				if (walkable(m, nx, ny)) step(m, nx, ny);
 			} else if (m.warps.some(w => w.x === nx && w.y === ny)) {
 				push(m, nx, ny); // an edge exit past the map's last row
 			} else {
 				const a = across(m, nx, ny);
-				if (a && walkable(a[0], a[1], a[2])) push(a[0], a[1], a[2]);
+				if (a && walkable(a[0], a[1], a[2])) step(a[0], a[1], a[2]);
 			}
 		}
 	}

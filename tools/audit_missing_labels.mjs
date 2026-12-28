@@ -46,6 +46,7 @@ const log = (...a) => { if (!JSON_OUT) console.log(...a); };
 // the same families gen_shared_scripts.mjs refuses to wake (no link play, natively
 // reimplemented venues, unmodelled systems) — a body that fights the system that
 // owns the object is worse than none
+const { ELITE_FOUR_SCRIPTS } = await import('../overworld/elite_four_scripts.js');
 const SKIP = /cable_?club|union_?room|trade_?center|record_?corner|battle_?pike|battle_?pyramid|battle_?tower|battle_?dome|battle_?factory|battle_?arena|battle_?palace|battle_?tent|trainer_?tower|secret_?base|contest|berry_?blender|roulette|link_?contest|mystery_?(gift|event)/i;
 
 // What --write restores. NOT everything the decomps have: many unresolved labels
@@ -65,7 +66,7 @@ const ALLOW = [
 	// — the entry row is solid; a scripted walk ignores it), the entry closing behind you
 	// and each room's door opening after the win. Missing, you arrived at (6,12) facing a
 	// wall in Lorelei's room and could only leave (door audit, 2026-10-07). Emerald's E4
-	// (PokemonLeague_EliteFour_*) stays native.
+	// (PokemonLeague_EliteFour_*): the two that open the way on are in overworld/elite_four_scripts.js, the entry stays open.
 	/^PokemonLeague_EventScript_(EnterRoom|CloseEntry|SetDoorOpen|OpenDoor|SetDoorOpenLance|OpenDoorLance)$/,
 	// FireRed's move tutors reached by `goto` (Cinnabar Metronome, ...): the map
 	// labels jump into pokefirered's shared move_tutors.inc (Instinct, 2026-10-05).
@@ -107,7 +108,7 @@ const commonStubs = new Set([...ev.matchAll(/^\t([A-Za-z0-9_]+):\s*\[/gm)].map(m
 let crystalStd = new Set();
 try { const { STD_OF } = await import('file:///' + path.resolve('overworld/crystal_stds.js').replace(/\\/g, '/')); crystalStd = new Set(Object.keys(STD_OF)); } catch (e) {}
 const svOf = stem => (sv.maps || sv.patches || sv)[stem] || {};
-const globalLabels = new Set([...Object.keys(shared.scripts || {}), ...Object.keys(mc.shared || {}), ...Object.keys(overlay.scripts || {}), ...commonStubs, ...crystalStd]);
+const globalLabels = new Set([...Object.keys(shared.scripts || {}), ...Object.keys(mc.shared || {}), ...Object.keys(overlay.scripts || {}), ...commonStubs, ...crystalStd, ...Object.keys(ELITE_FOUR_SCRIPTS)]);
 
 const frMaps = new Set(fs.existsSync(path.join(MP66, 'Reference/pokefirered/data/maps')) ? fs.readdirSync(path.join(MP66, 'Reference/pokefirered/data/maps')) : []);
 const gameOf = (stem, mapJ) => (mapJ && mapJ._crystal_tileset) ? 'crystal' : /^Hoenn2_/.test(stem) ? 'emerald' : frMaps.has(stem) ? 'firered' : 'emerald';

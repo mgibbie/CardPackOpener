@@ -332,6 +332,8 @@
  "shared_scripts_test.mjs": 2,
  "signshadow_test.mjs": 28,
  "silphco_tileset_test.mjs": 5,
+ "sinnoh_gates_test.mjs": 40,
+ "sinnoh_walk_test.mjs": 454,
  "skypillar_rayquaza_test.mjs": 9,
  "slots_test.mjs": 5,
  "slow_tileset_test.mjs": 37,

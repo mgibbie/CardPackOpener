@@ -6,6 +6,7 @@ import { choiceMenu, loadChoiceData } from './choice.js';
 import { loadFallthroughData } from './fallthrough.js';
 import { loadMapLayoutData } from './maplayout.js';
 import { loadSinnohLost } from './sinnoh_lost.js';
+import { ELITE_FOUR_SCRIPTS } from './elite_four_scripts.js';
 import { loadCrystalScriptVarData } from './crystal_scriptvar.js';
 import { startOverlayHeal, trackedGetJSON } from './overlay_heal.js';
 import { loadCrystalCallbacks } from './crystal_callbacks.js';
@@ -783,6 +784,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		// feeders, the case gift) and the berries' flavors (tools/gen_pokeblock_data.mjs)
 		const pb = await gj('pokeblock_data.json').catch(() => null);
 		if (pb) { initPokeblockData(pb); sharedScripts = { ...(pb.scripts || {}), ...sharedScripts }; commonStrings = { ...(pb.strings || {}), ...commonStrings }; }
+		sharedScripts = { ...ELITE_FOUR_SCRIPTS, ...sharedScripts };   // + the Elite Four's doors (HOENN, SINNOH)
 	};
 	await loadShared(trackedGetJSON(getJSON, loadShared));
 	// one tab plays at a time: a newer tab pauses this one (no stale writes from it)

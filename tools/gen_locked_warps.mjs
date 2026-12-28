@@ -20,6 +20,7 @@
 import fs from 'node:fs';
 import { loadMap, behaviorAt } from './audit_tile_reach.mjs';
 import { metatileId } from '../overworld/metatile_labels.js';
+import { ELITE_FOUR_SCRIPTS } from '../overworld/elite_four_scripts.js';
 
 // FRLG/Emerald door + warp behaviors (MB_NON_ANIMATED_DOOR/CAVE_DOOR 0x60 ...
 // MB_DEEP_SOUTH_WARP/DOWN_RIGHT_STAIR_WARP 0x6E, MB_ANIMATED_DOOR/WARP_DOOR 0x69)
@@ -29,7 +30,9 @@ const flat = o => Array.isArray(o) ? o.flatMap(flat) : (o && typeof o === 'objec
 const readJSON = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
 
 const scripts = {};   // map stem -> ops
-const add = (stem, ops) => { (scripts[stem] = scripts[stem] || []).push(...ops); };
+// (a call to one of the shared Elite Four scripts is that script's edits. Not HOENN2's rooms: reserved for its builder)
+const lent = (stem, ops) => /^Hoenn2_/.test(stem) ? [] : ops.flatMap(o => ELITE_FOUR_SCRIPTS[o.label] || []);
+const add = (stem, ops) => { (scripts[stem] = scripts[stem] || []).push(...ops, ...lent(stem, ops)); };
 for (const f of fs.readdirSync('overworld/data/scripts')) add(f.replace(/\.json$/, ''), flat(readJSON('overworld/data/scripts/' + f)));
 for (const f of ['multichoice_data', 'crystal_scriptvar_data', 'missing_labels_data', 'subvar_fix_data', 'fallthrough_data', 'sinnoh_lost_data']) {
 	for (const [stem, labels] of Object.entries(readJSON(`overworld/${f}.json`)?.patches || {})) add(stem, flat(labels));
