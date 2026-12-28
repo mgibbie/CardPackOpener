@@ -127,7 +127,7 @@ try {
 	}
 	for (const m of ['CeladonCity_GameCorner', 'MauvilleCity_GameCorner']) {
 		const r = await hubSecondRow(m);
-		A(r.slots, `2. ${m}: the generic slots are kept (that decomp's machines aren't ported)`, JSON.stringify(r));
+		A(r.slots, `2. ${m}: the generic slots are kept (its machines are these reels)`, JSON.stringify(r));
 	}
 	// Goldenrod's lucky machine (7,7), read from its right, opens Crystal's slots
 	await W(() => window.__ow.moveToMap('GoldenrodGameCorner'));

@@ -1,9 +1,10 @@
-# import_hoenn_lost.py — the commands HOENN's importer dropped, put back map by map.
+# import_hoenn_lost.py — the commands HOENN's and KANTO's importer dropped, put back map by map.
 #
-# HOENN's scripts came through Magepunk66/tools/transpile_scripts.py, which skips a command it does not know. Its menus,
+# Their scripts came through Magepunk66/tools/transpile_scripts.py, which skips a command it does not know. Its menus,
 # prices and trainer questions were put back by other tools (gen_multichoice.mjs and friends); its coins, its slot
 # machines and the dolls people hand over were not. tools/sinnoh_transpile.py reads all of those, so this runs it on
-# pokeemerald's own maps and writes the labels that differ, for the maps in MAPS, to overworld/hoenn_lost_data.json.
+# pokeemerald's and pokefirered's own maps (FireRed's side, where it differs from LeafGreen) and writes the labels that
+# differ, for the maps in MAPS, to overworld/hoenn_lost_data.json.
 # The game lays them over the scripts as they load (overworld/hoenn_lost.js).
 #
 # MAPS is a list on purpose: a map goes in when someone has played it with its commands back. None is all of a map's
@@ -18,21 +19,27 @@ import sys
 import tempfile
 
 MAPS = {
-    'MauvilleCity_GameCorner': None,   # the coins, the twelve slot machines, the prize counters, the two gifts
-    # the shops that sell decorations (overworld/ow_decor.js), and the dolls people give
-    'FortreeCity_DecorationShop': ['ClerkDesks', 'ClerkChairs'],
-    'SlateportCity': ['DollClerk', 'DecorClerk', 'SellDecorations'],
-    'LilycoveCity_DepartmentStore_5F': ['ClerkFarLeft', 'ClerkMidLeft', 'ClerkMidRight', 'ClerkFarRight'],
-    'LilycoveCity_DepartmentStoreRooftop': ['OnTransition', 'SaleWoman', 'Man'],
-    'Route104_PrettyPetalFlowerShop': ['SellDecorations'],
-    'Route114_LanettesHouse': ['Lanette'],
-    'SootopolisCity_House6': ['Woman'],
+    'pokeemerald': {
+        'MauvilleCity_GameCorner': None,   # the coins, the twelve slot machines, the prize counters, the two gifts
+        # the shops that sell decorations (overworld/ow_decor.js), and the dolls people give
+        'FortreeCity_DecorationShop': ['ClerkDesks', 'ClerkChairs'],
+        'SlateportCity': ['DollClerk', 'DecorClerk', 'SellDecorations'],
+        'LilycoveCity_DepartmentStore_5F': ['ClerkFarLeft', 'ClerkMidLeft', 'ClerkMidRight', 'ClerkFarRight'],
+        'LilycoveCity_DepartmentStoreRooftop': ['OnTransition', 'SaleWoman', 'Man'],
+        'Route104_PrettyPetalFlowerShop': ['SellDecorations'],
+        'Route114_LanettesHouse': ['Lanette'],
+        'SootopolisCity_House6': ['Woman'],
+    },
+    'pokefirered': {
+        'CeladonCity_GameCorner': None,             # the slot machines, the coins, the three gamblers' gifts
+        'CeladonCity_GameCorner_PrizeRoom': None,   # the three prize clerks
+        'RocketHideout_B1F': None,                  # the barrier the last grunt opens
+    },
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..'))
 OUT = os.path.join(REPO, 'overworld', 'hoenn_lost_data.json')
-DECOMP = os.path.join(os.environ['MAGEPUNK66'], 'Reference', 'pokeemerald')
 
 
 def load(*p):
@@ -41,20 +48,22 @@ def load(*p):
 
 
 patches = {}
-with tempfile.TemporaryDirectory() as tmp:
-    r = subprocess.run([sys.executable, os.path.join(HERE, 'sinnoh_transpile.py'), 'maps', os.path.join(DECOMP, 'data', 'maps'), tmp],
-                       capture_output=True, text=True, env={**os.environ, 'TRANSPILE_DECOMP': DECOMP})
-    if r.returncode:
-        sys.exit(r.stdout + r.stderr)
-    for stem, labels in MAPS.items():
-        ours, live = load(tmp, 'scripts', stem + '.json'), load(REPO, 'overworld', 'data', 'scripts', stem + '.json')
-        patches[stem] = {k: v for k, v in ours.items() if k != '__map__' and v != live.get(k)
-                         and (labels is None or re.sub(r'^.*_(?=OnTransition$)|^.*_EventScript_', '', k) in labels)}
-        if labels and len(patches[stem]) < len(set(labels) & {re.sub(r'^.*_(?=OnTransition$)|^.*_EventScript_', '', k) for k in ours}):
-            sys.exit(f'{stem}: a label of {labels} is as it was')
-        lost = [o['cmd'] for v in patches[stem].values() for o in v if o['op'] == '__lost']
-        if lost:
-            sys.exit(f'{stem}: nobody has answered for {lost}')
+short = lambda k: re.sub(r'^.*_(?=OnTransition$)|^.*_EventScript_', '', k)
+for game, maps in MAPS.items():
+    decomp = os.path.join(os.environ['MAGEPUNK66'], 'Reference', game)
+    with tempfile.TemporaryDirectory() as tmp:
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'sinnoh_transpile.py'), 'maps', os.path.join(decomp, 'data', 'maps'), tmp],
+                           capture_output=True, text=True, env={**os.environ, 'TRANSPILE_DECOMP': decomp})
+        if r.returncode:
+            sys.exit(r.stdout + r.stderr)
+        for stem, labels in maps.items():
+            ours, live = load(tmp, 'scripts', stem + '.json'), load(REPO, 'overworld', 'data', 'scripts', stem + '.json')
+            patches[stem] = {k: v for k, v in ours.items() if k != '__map__' and v != live.get(k) and (labels is None or short(k) in labels)}
+            if labels and len(patches[stem]) < len(set(labels) & {short(k) for k in ours}):
+                sys.exit(f'{stem}: a label of {labels} is as it was')
+            lost = [o['cmd'] for v in patches[stem].values() for o in v if o['op'] == '__lost']
+            if lost:
+                sys.exit(f'{stem}: nobody has answered for {lost}')
 
 text = json.dumps({'generated': 'tools/import_hoenn_lost.py', 'patches': patches}, ensure_ascii=False, separators=(',', ':')) + '\n'
 if '--check' in sys.argv:

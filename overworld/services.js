@@ -67,8 +67,8 @@ const HOENN_MARTS = [
 // script and opens the Game Corner hub (Voltorb Flip / coins / prizes).
 // Tiles cover the clerk and the tile the player faces them from.
 const GAME_CORNERS = {
-	MAP_CELADON_CITY_GAME_CORNER: [[4, 2], [4, 3], [6, 2], [6, 3]],
-	MAP_CELADON_CITY_GAME_CORNER_PRIZE_ROOM: [[4, 2], [4, 3], [6, 2], [6, 3]],
+	// Celadon: only the coin clerk. The one beside them, and the three of the Prize Room, run their own (hoenn_lost.js).
+	MAP_CELADON_CITY_GAME_CORNER: [[6, 2], [6, 3]],
 	// Goldenrod: only the coin clerk. The TM (16,2) and prize-POKeMON (18,2) clerks
 	// run their own Crystal scripts (restored by tools/gen_crystal_scriptvar.mjs).
 	MAP_GOLDENROD_GAME_CORNER: [[3, 2], [3, 3]],

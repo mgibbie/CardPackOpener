@@ -180,4 +180,6 @@ export const ONLOAD_MAPS = new Set(['VermilionCity_Gym', 'MauvilleCity_Gym', 'Ho
 	// + the ice gyms: ice and stairs are laid afresh (gym_ice.js)
 	'SootopolisCity_Gym_1F', 'Hoenn2_SootopolisCity_Gym_1F', 'SinnohSnowpointCity_Gym_1F',
 	// + SINNOH: Sunyshore Gym is Mauville's switches and barriers over again, under its own names
-	'SinnohSunyshoreCity_Gym']);
+	'SinnohSunyshoreCity_Gym',
+	// + ROCKET HIDEOUT B1F: the barrier by the lift stands until its grunt is beaten (hoenn_lost.js)
+	'RocketHideout_B1F']);

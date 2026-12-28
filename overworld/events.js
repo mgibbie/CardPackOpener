@@ -647,9 +647,10 @@ export class Cutscene {
 				case 'getpartysize': setVar('VAR_RESULT', ctx.partyCount?.() ?? 0); break;
 				// Crystal's Game Corner coins (restored by tools/gen_crystal_scriptvar.mjs):
 				// checkcoins answers HAVE_MORE 0 / HAVE_AMOUNT 1 / HAVE_LESS 2, like checkmoney
-				case 'checkcoins': { const have = ctx.coins?.() ?? 0, need = +op.amount || 0; setVar('VAR_RESULT', have > need ? 0 : have === need ? 1 : 2); break; }
-				case 'takecoins': ctx.spendCoins?.(+op.amount || 0); break;
-				case 'givecoins': ctx.giveCoins?.(+op.amount || 0); break;
+				case 'checkcoins': { const have = ctx.coins?.() ?? 0, need = numericOperand(op.amount, op.op) || 0; setVar('VAR_RESULT', have > need ? 0 : have === need ? 1 : 2); break; }
+				// (an amount may be a var: CELADON's prize clerks keep the price in VAR_TEMP_2)
+				case 'takecoins': ctx.spendCoins?.(numericOperand(op.amount, op.op) || 0); break;
+				case 'givecoins': ctx.giveCoins?.(numericOperand(op.amount, op.op) || 0); break;
 				case 'setdynamicwarp': ctx.setDynamicWarp?.(op); break;
 				// `setmaplayoutindex`, restored by tools/gen_maplayout.mjs (maplayout.js):
 				// the map's setup applies it once the script returns
@@ -1147,11 +1148,14 @@ const STD_STRINGS = {
 	STDSTRING_KEY_ITEMS_POCKET: 'KEY ITEMS POCKET', STDSTRING_POKEBALLS_POCKET: 'POKé BALLS POCKET',
 	STDSTRING_TM_CASE: 'TM CASE', STDSTRING_BERRY_POUCH: 'BERRY POUCH',
 };
+// a species script_constants knows is stored in a var as its number (CELADON's prize POKéMON): name it back, as items are
+const speciesSymbol = v => typeof v === 'number' && v > 0 ? Object.keys(SCRIPT_CONSTANTS).find(k => /^SPECIES_/.test(k) && SCRIPT_CONSTANTS[k] === v) : v;
 function bufferText(op) {
 	let v = op.src;
 	if (typeof v === 'string' && /^VAR_/.test(v)) v = getVar(v);
 	switch (op.kind) {
 		case 'species':
+			v = speciesSymbol(v);
 			if (typeof v === 'string' && /^SPECIES_/.test(v)) return symbolName(v, /^SPECIES_/);
 			return null;   // a number with no table here: leave the buffer as it was
 		case 'item': case 'itemplural': {
@@ -1174,7 +1178,7 @@ function speciesId(sym) {
 	// Scyther/Porygon/Pinsir counter and Saffron's Dojo both pick the species into
 	// a var first, so `givemon VAR_TEMP_1` has to read it back or hand over nothing.
 	if (/^VAR_/.test(sym)) {
-		const v = getVar(sym);
+		const v = speciesSymbol(getVar(sym));
 		return (typeof v === 'string' && /^SPECIES_/.test(v)) ? speciesId(v) : null;
 	}
 	return sym.replace(/^SPECIES_/, '').toLowerCase().replace(/[^a-z0-9]/g, '');
