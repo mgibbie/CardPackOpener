@@ -67,6 +67,7 @@ import { layGymIce } from './gym_ice.js';
 import * as RotatingGates from './rotating_gates.js';
 import { startScreenShake } from './ow_render.js';
 import { startCrystalSlots } from './ow_crystalslots.js';
+import { startRoulette } from './ow_roulette.js';
 import { crystalCallbacksFor } from './crystal_callbacks.js';
 import { startCardFlip } from './minigames/cardflip/cardflip.js';
 import { recordText, startBerryBlender } from './minigames/blender/blender.js';
@@ -1510,6 +1511,8 @@ export function runSpecial(name, store, op) {
 		// Crystal's slot machine (Goldenrod + Celadon Game Corners): CheckCoinsAndCoinCase,
 		// then the minigame (ow_crystalslots.js); the sign script resumes when you quit
 		case 'SlotMachine': return startCrystalSlots();
+		// Emerald's roulette (MAUVILLE's Game Corner; ow_roulette.js), likewise
+		case 'PlayRoulette': return startRoulette();
 		// --- POKeBLOCKS (pokeemerald; pokeblock.js, minigames/blender, pokeblock_case.js) ---
 		// the Lilycove Contest Lobby's BERRY BLENDERS: VAR_0x8004 = how many NPCs
 		// (the script copies NUM_OPPONENTS there); one NPC is the BLEND MASTER while

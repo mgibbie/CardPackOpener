@@ -651,9 +651,8 @@ export function interact() {
 			// the old behaviour rather than eating the A press.
 			try {
 				runScriptLabel(lab);
-				// Some of these are minigame machinery — Game Corner card flip, the
-				// Roulette tables, the Berry Blender — whose opcodes this port has no
-				// implementation for, so the script runs and produces nothing at all.
+				// Some of these are machinery this port has no implementation for, so the
+				// script runs and produces nothing at all.
 				if (!dialog.blocking && !cutscene.blocking) dialog.open(signTexts[lab] ? Story.normalizeText(signTexts[lab], cutsceneCtx()) : '...');
 				return;
 			} catch (e) {
