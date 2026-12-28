@@ -8,7 +8,11 @@
 //     picture's pixels itself, by its own count);
 //   - a sprite with nothing empty under it stays where it was;
 //   - the shadow and the 3D scene read where the sprite is laid out, and that is what moves;
-//   - on a desktop, a phone upright and a phone on its side.
+//   - on a desktop, a phone upright and a phone on its side;
+//   - in the 3D forest (owner, 2026-12-28: "Yamper is floating move the sprite down"), where there is no platform and
+//     only the shadow says where the ground is: it begins at the feet, in the picture itself, not at the end of the
+//     picture's empty rows. (Yamper's shadow lay 27 rows of its picture below it.)
+//   - and out of a fight (an event, a Center, a catch), the shadow is under the Pokemon's middle, not off to its left.
 // View only.
 //
 //   node overworld/tests/pokespire_feet_test.mjs        (POKESPIRE_SHOTS=<dir> keeps screenshots)
@@ -113,6 +117,72 @@ try {
 			A(sc.rel === 'relative', `[${name}] it is the sprite's own place that moves (what its shadow and the 3D scene read), not a picture drawn elsewhere`, sc);
 		}
 		A(errors.length === 0, `[${name}] no errors on the page`, errors.slice(0, 3));
+		await page.close();
+	}
+	// ================================================= THE 3D FOREST: THE SHADOW BEGINS AT THE FEET
+	for (const [name, vp] of [['desktop', { width: 1600, height: 900, deviceScaleFactor: 1 }], ['portrait', { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
+		const page = await (await browser.createBrowserContext()).newPage();
+		await page.setViewport(vp);
+		const errors = [];
+		page.on('pageerror', (e) => errors.push(e.message));
+		await page.goto(`http://localhost:${PORT}/pokespire/?seed=m2&stage=3d`, { waitUntil: 'domcontentloaded' });
+		await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000);
+		// (a run of rules 31: its first fight is in Viridian Forest, the lit 3D land)
+		await page.evaluate(async () => { try { localStorage.setItem('micatro_sfx', '0'); } catch { /* ignore */ } const P = window.__pokespire; await P.stageReady(); await P.newRun('kanto'); P.run().rev = 31; });
+		await waitFor(() => page.evaluate(() => { const v = window.__pokespire.view(); return !!v && v.phase === 'starter'; }), 8000);
+		await page.evaluate(() => window.__pokespire.act({ t: 'pick', i: 0 }));
+		await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'map'), 8000);
+		await page.evaluate(() => { const P = window.__pokespire; P.act(P.legal().find((a) => a.t === 'go')); });
+		await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'combat' && !!document.querySelector('.ps-arena canvas.ps-scene')), 8000);
+		await sleep(900);
+		/** How far below the lowest drawn row of your Pokemon its shadow begins, in the scene's own rows, by the picture:
+		 *  what changes when the shadows are put away, and what changes when the sprites are. */
+		const gap = async (sp) => {
+			await show(page, [sp], ['rattata']);
+			await waitFor(() => page.evaluate(() => { const s = window.__pokespire.scene(); return !!s.light && s.light.shadows.some((m) => m.id === 0) && s.sprites.some((m) => m.id === 0); }), 5000);
+			return page.evaluate(async () => {
+				const P = window.__pokespire, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+				const im = document.querySelector('.ps-arena .side-you img.ps-uspr'), u = im.closest('.ps-unit');
+				let x = 0; for (let e = im; e && !e.classList.contains('ps-arena'); e = e.offsetParent) x += e.offsetLeft;
+				im.style.animation = 'none';   // (its idle bob would lift it a pixel or two)
+				// (each picture is of the same moment, the camera at rest: only what is put away differs)
+				const snap = async (fx) => { P.stageFx(fx); await wait(250); P.stageHold(0); P.stageAt(0); return P.scenePixels(); };
+				const bare = await snap({ shadows: false, sprites: false }), mon = await snap({ shadows: false, sprites: true }), shade = await snap({ shadows: true, sprites: false });
+				P.stageFx({ shadows: true, sprites: true });
+				// (its own columns only: the enemy's are elsewhere on a wide screen)
+				const x0 = Math.max(0, Math.floor(x / 2)), x1 = Math.min(bare.w, Math.ceil((x + im.offsetWidth) / 2));
+				const rows = (p) => { const out = []; for (let y = 0; y < p.h; y++) { let n = 0; for (let c = x0; c < x1; c++) { const i = (y * p.w + c) * 4; if (Math.abs(p.data[i] - bare.data[i]) + Math.abs(p.data[i + 1] - bare.data[i + 1]) + Math.abs(p.data[i + 2] - bare.data[i + 2]) > 9) n++; } if (n) out.push(y); } return out; };
+				const m = rows(mon), s = rows(shade), k = im.offsetHeight / 2;
+				return { src: im.getAttribute('src').split('/').pop(), grounded: u.classList.contains('grounded'), feet: m[m.length - 1], shadow: s[0], gap: s[0] - m[m.length - 1], air: Math.round((+im.dataset.air || 0) * k * 10) / 10, empty: Math.round((+im.dataset.foot || 0) * k * 10) / 10 };
+			});
+		};
+		const y = await gap('yamper');
+		if (SHOTS) { await sleep(400); await page.screenshot({ path: path.join(SHOTS, `feet_${name}_forest.png`) }); }
+		A(y.grounded && y.empty > 20 && Math.abs(y.gap - 1) <= 3, `[${name}] in the 3D forest Yamper's shadow begins at its feet (${y.gap} rows below its lowest; its picture has ${y.empty} empty rows there)`, y);
+		const more = []; for (const sp of ['quaxly', 'pikachu', 'bulbasaur', 'snorlax']) more.push(await gap(sp));
+		A(more.every((g) => g.grounded && Math.abs(g.gap - 1) <= 3), `[${name}] and so do ${more.length} others' (${more.map((g) => g.gap).join(', ')} rows)`, more);
+		const fly = await gap('pidgey');
+		A(fly.grounded && fly.air > 2 && Math.abs(fly.gap - 1 - fly.air) <= 3, `[${name}] Pidgey, which flies, has its shadow on the ground just under it (${fly.gap} rows down, its hover is ${fly.air})`, fly);
+		// ---- out of a fight: its shadow under its middle, its feet on it
+		for (const [ph, box, spr] of [['event', '.ps-evmon', '.ps-evspr'], ['rest', '.ps-restmon', '.ps-restspr'], ['reward', '.ps-rwwild', '.ps-rwspr']]) {
+			const g = await page.evaluate(async (ph, box, spr) => {
+				const P = window.__pokespire, E = P.engine, R = P.run(), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+				R.combat = null; R.phase = 'map'; R.pending = null; R.team[0].species = 'yamper'; R.team[0].hp = R.team[0].maxHp;
+				if (ph === 'reward') { R.phase = 'reward'; R.pending = { reward: { cards: [], catch: [{ species: 'yamper', level: 5 }] } }; } else E.arriveForTest(R, { ...R.map.rows.flat().find((x) => x.type === ph) });
+				P.refresh();
+				for (let i = 0; i < 60; i++) { const im = document.querySelector(box + ' ' + spr); if (im && im.complete && im.naturalWidth) break; await wait(50); }
+				await wait(300);
+				const b = document.querySelector(box), im = b && b.querySelector(spr), sh = b && b.querySelector('.ps-shadow'); if (!im || !sh) return { none: P.view().phase };
+				const w = im.naturalWidth, hh = im.naturalHeight, cv = document.createElement('canvas'); cv.width = w; cv.height = hh; const c = cv.getContext('2d'); c.drawImage(im, 0, 0); const px = c.getImageData(0, 0, w, hh).data;
+				let low = 0; for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 24) low = y;
+				// (as laid out: it breathes and sways)
+				const feet = im.offsetTop + im.offsetHeight - (hh - 1 - low) * im.offsetHeight / Math.max(w, hh);
+				return { off: Math.round(sh.offsetLeft + sh.offsetWidth / 2 - im.offsetLeft - im.offsetWidth / 2), feet: Math.round(feet), top: sh.offsetTop, bottom: sh.offsetTop + sh.offsetHeight };
+			}, ph, box, spr);
+			if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `feet_${name}_${ph}.png`) });
+			A(Math.abs(g.off) <= 2 && g.feet >= g.top && g.feet <= g.bottom, `[${name}] ${ph}: Yamper stands on its own shadow (its middle ${g.off} px from the shadow's)`, g);
+		}
+		A(errors.length === 0, `[${name}] no errors in the forest`, errors.slice(0, 3));
 		await page.close();
 	}
 } finally {

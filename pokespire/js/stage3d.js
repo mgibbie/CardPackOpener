@@ -494,7 +494,8 @@ export class StageLayer extends SceneLayer {
 			const rows = u.row - S.horizon;
 			if (rows < 10 || !u.src) continue;   // (it does not stand on the ground: on a phone the enemy is up on its platform in the sky)
 			const tex = this.shadeOf(u.src); if (!tex) continue;
-			const d = distOfRows(rows), q = shadowCorners((u.x - S.w / 2) * d, -D.F * d, (u.w / 2) * d, u.h * d, L), y = -D.CAM_H + 0.3;
+			// (the shadow is of what is DRAWN: it begins at the feet, not at the empty rows the picture has under them)
+			const d = distOfRows(rows), foot = u.foot || 0, tall = u.h * (1 - foot) * d, q = shadowCorners((u.x - S.w / 2) * d, -D.F * d, (u.w / 2) * d, tall, L), y = -D.CAM_H + 0.3;
 			let m = pool.get(u.id);
 			if (!m) {
 				const geo = new T.BufferGeometry();
@@ -508,9 +509,10 @@ export class StageLayer extends SceneLayer {
 			const P = m.geometry.attributes.position;
 			for (let k = 0; k < 4; k++) P.setXYZ(k, q[k][0], y, q[k][1]);
 			P.needsUpdate = true;
+			const uv = m.geometry.attributes.uv; uv.setY(0, foot); uv.setY(1, foot); uv.needsUpdate = true;
 			if (m.material.map !== tex) { m.material.map = tex; m.material.needsUpdate = false; }
 			m.material.opacity = L.shadow.alpha; m.visible = true;
-			m.userData = { keepMap: true, id: u.id, corners: q, at: { x: (u.x - S.w / 2) * d, z: -D.F * d, half: (u.w / 2) * d, tall: u.h * d }, alpha: L.shadow.alpha };
+			m.userData = { keepMap: true, id: u.id, corners: q, at: { x: (u.x - S.w / 2) * d, z: -D.F * d, half: (u.w / 2) * d, tall }, alpha: L.shadow.alpha };
 			W.shadows.push(m);
 		}
 		this.standSprites();
@@ -553,7 +555,7 @@ export class StageLayer extends SceneLayer {
 			U.map.value = this.litOf(entry, L);
 			U.uFlashCol.value.set(L ? L.col : '#ffffff');
 			sp.u = u;
-			sp.at = { x: (u.x - S.w / 2) * d, y: -D.CAM_H, z: -D.F * d, w: u.w * d, h: u.h * d, d };
+			sp.at = { x: (u.x - S.w / 2) * d, y: -D.CAM_H - (u.sink || 0) * d, z: -D.F * d, w: u.w * d, h: u.h * d, d };
 			sp.mesh.renderOrder = 6.9 + u.row * 0.0001; sp.mesh.visible = true;
 			sp.mesh.position.set(sp.at.x, sp.at.y, sp.at.z); sp.mesh.scale.set(sp.at.w, sp.at.h, 1);
 			sp.box = u.el && u.el.closest ? u.el.closest('.ps-unit') : null;
