@@ -96,8 +96,10 @@
 .ps-terrain.t-psychic { background: linear-gradient(180deg, rgba(160, 90, 230, .14), rgba(160, 90, 230, .55)); }
 .ps-terrain.t-psychic svg { transform-origin: 50% 62%; animation: tr-pulse 2.6s ease-in-out infinite; }
 @keyframes tr-pulse { 50% { transform: scale(1.06); opacity: .7; } }
-.ps-tplate { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); z-index: 2; background: rgba(10, 14, 18, .72); border-radius: 10px; padding: 2px 12px; font-size: 18px; color: #fff; white-space: nowrap; border: 2px solid rgba(255, 255, 255, .35); }
+.ps-tplate, .ps-rplate { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); z-index: 2; background: rgba(10, 14, 18, .72); border-radius: 10px; padding: 2px 12px; font-size: 18px; color: #fff; white-space: nowrap; border: 2px solid rgba(255, 255, 255, .35); }
 .ps-arena.has-weather .ps-tplate { top: 76px; }   /* (weather too: the terrain's plate sits under the weather's) */
+.ps-rplate { border-color: #b9a2e8; } .ps-rplate .ps-wturns { display: inline-block; min-width: 22px; text-align: center; background: rgba(255, 255, 255, .2); border-radius: 8px; margin-left: 4px; }
+.ps-arena.has-weather .ps-rplate, .ps-arena.has-terrain .ps-rplate { top: 76px; } .ps-arena.has-weather.has-terrain .ps-rplate { top: 108px; }   /* (the rooms' plate is the lowest) */
 .ps-tplate.t-electric { border-color: #f7d02c; } .ps-tplate.t-grassy { border-color: #7ac74c; } .ps-tplate.t-misty { border-color: #f0a8d0; } .ps-tplate.t-psychic { border-color: #c77dff; }
 
 /* ---- stage 9: one move is not like another: its size by its power, and bits of its type thrown off where it lands */

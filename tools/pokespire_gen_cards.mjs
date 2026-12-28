@@ -140,7 +140,7 @@ function ruleCard(id, m) {
 // ---------------------------------------------------------------- the words on a card
 const CN = { burn: 'Burn', poison: 'Poison', toxic: 'Badly Poisoned', paralysis: 'Paralysis', sleep: 'Sleep', freeze: 'Freeze', confusion: 'Confusion', flinch: 'Flinch', weak: 'Weak', vulnerable: 'Vulnerable', frail: 'Frail', strength: 'Strength', dexterity: 'Dexterity', buffer: 'Buffer', regen: 'Regen', bound: 'Bound', seeded: 'Seeded', endure: 'Endure' };
 const WN = { rain: 'Rain', sun: 'Sun', sand: 'Sandstorm', hail: 'Snow' }, TN = { electric: 'Electric', grassy: 'Grassy', misty: 'Misty', psychic: 'Psychic' };
-const HN = { spikes: 'Spikes', toxicspikes: 'Toxic Spikes', stealthrock: 'Stealth Rock', stickyweb: 'Sticky Web' }, SN = { reflect: 'Reflect', light: 'Light Screen', both: 'Aurora Veil' };
+const HN = { spikes: 'Spikes', toxicspikes: 'Toxic Spikes', stealthrock: 'Stealth Rock', stickyweb: 'Sticky Web' }, SN = { reflect: 'Physical attacks deal your team 25%', light: 'Special attacks deal your team 25%', both: 'Every attack deals your team 40%' };   // (what a screen DOES: a card that only said "Reflect for 3 turns." told a player nothing, 2026-12-28)
 export function textOf(c) {
 	if (c.text) return c.text;
 	const who = (f) => (f.to === 'self' ? '' : c.target === 'allEnemies' ? ' to ALL enemies' : '');
@@ -160,7 +160,7 @@ export function textOf(c) {
 			case 'weather': return `Weather: ${WN[f.w] || f.w} for ${f.turns} turns.`;
 			case 'terrain': return `${TN[f.t] || f.t} Terrain for ${f.turns} turns.`;
 			case 'hazard': return `Set ${HN[f.h] || f.h} on the enemy side.`;
-			case 'screen': return `${SN[f.s] || f.s} for ${f.turns} turns.`;
+			case 'screen': return `${SN[f.s]} less damage for ${f.turns} turns.`;
 			case 'loseHp': return `Lose ${Math.round(f.pct * 100)}% of your max HP.`;
 			case 'leaveOne': return 'Never brings the target below 1 HP.';
 			case 'firstTurnOnly': return 'Can only be played on the first turn.';

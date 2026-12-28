@@ -143,10 +143,51 @@ const auto = (k) => String(k).replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.
 /** What a status is: { key, name, text, good }. A status this table does not know gets a name made from its key and no text. */
 export function statusWord(key) {
 	const k = String(key), base = k.split(':')[0], w = S[k] || S[base];   // ("empowered:Fire" is Empowered, of Fire)
+	if (!w && F[k]) return fieldWord(k);   // (a screen stands on a side, and is shown on each Pokemon it covers)
 	if (!w) return { key: k, name: auto(k), text: '', good: null };
 	return { key: k, name: w[0] + (k !== base ? ' (' + k.slice(base.length + 1) + ')' : ''), text: w[1], good: w[2] };
 }
 export const STATUS_KEYS = Object.keys(S);
+
+/** WHAT LIES ON THE FIELD (a tester, 2026-12-28, of Reflect: "It doesn't have an explanation... maybe it doesn't do anything?"): screens, weather,
+ *  terrain, hazards and rooms, by the engine's own keys. [name, what it does (from what combat.js DOES with it), good for its side, the
+ *  pattern that finds it on a card]. A room has no pattern: a card that makes one says what it does. */
+const F = {
+	'screen-reflect': ['Reflect', 'Physical attacks deal this side 25% less damage. With Light Screen up too, every attack deals it 40% less. The number is the turns left.', true, /\bReflect\b/],
+	'screen-light': ['Light Screen', 'Special attacks deal this side 25% less damage. With Reflect up too, every attack deals it 40% less. The number is the turns left.', true, /\bLight Screen\b/],
+	'screen-both': ['Aurora Veil', 'Every attack deals this side 40% less damage. The number is the turns left.', true, /\bAurora Veil\b/],
+	rain: ['Rain', 'Water attacks deal 50% more damage and Fire attacks 50% less, for both sides.', null, /\bRain\b/],
+	sun: ['Sun', 'Fire attacks deal 50% more damage and Water attacks 50% less, for both sides.', null, /\bSun\b/],
+	hail: ['Snow', 'At the end of its turn, each Pokémon that is not an Ice type loses 2 HP. (Also called Hail.)', null, /\bSnow\b|\bHail\b/],
+	sand: ['Sandstorm', 'At the end of its turn, each Pokémon that is not a Rock, Ground or Steel type loses 2 HP.', null, /\bSandstorm\b|\b[Ss]et Sand\b/],
+	electric: ['Electric Terrain', 'Electric attacks deal 30% more damage, and nobody can fall Asleep.', null, /\bElectric Terrain\b/],
+	grassy: ['Grassy Terrain', 'Grass attacks deal 30% more damage, and each Pokémon heals 1 HP at the end of its turn.', null, /\bGrassy Terrain\b/],
+	misty: ['Misty Terrain', 'Dragon attacks deal half damage, and nobody can get Burn, Poison, Toxic, Paralysis, Sleep or Freeze.', null, /\bMisty Terrain\b/],
+	psychic: ['Psychic Terrain', 'Psychic attacks deal 30% more damage, and priority attacks that cost 0 can\'t be used on anyone.', null, /\bPsychic Terrain\b/],
+	toxicspikes: ['Toxic Spikes', 'Each Pokémon on that side gets 3 Poison as it is laid; a second layer gives 1 Toxic instead. Flying types are safe.', false, /\bToxic Spikes\b/],
+	spikes: ['Spikes', 'Each Pokémon on that side loses 2 HP at the start of its turn: 3 with two layers, 4 with three. Flying types are safe.', false, /\bSpikes\b/],
+	stealthrock: ['Stealth Rock', 'Each Pokémon on that side loses 3 HP at the start of its turn: twice that if it is weak to Rock, about half if it resists Rock.', false, /\bStealth Rock\b/],
+	stickyweb: ['Sticky Web', 'Each Pokémon on that side gets 2 Frail as it is laid. Flying types are safe.', false, /\bSticky Web\b/],
+	gravity: ['Gravity', 'Every attack deals 25% more damage, Ground attacks hit Flying types and nobody stays Lifted.', null, null],
+	trickroom: ['Trick Room', 'Your cards that cost 2 or more cost 1 less, and cards that cost 0 cost 1.', null, null],
+	magicroom: ['Magic Room', 'Held items do nothing, on both sides.', null, null],
+	wonderroom: ['Wonder Room', 'Vulnerable acts as Frail, and Frail acts as Vulnerable.', null, null],
+	mudsport: ['Mud Sport', 'Electric attacks deal half damage.', null, null],
+	watersport: ['Water Sport', 'Fire attacks deal half damage.', null, null],
+	iondeluge: ['Ion Deluge', 'Normal attacks are Electric this turn.', null, null],
+	uproar: ['Uproar', 'Nobody can fall Asleep.', null, null],
+};
+export const FIELD_KEYS = Object.keys(F);
+/** What a thing on the field is: { key, name, text, good }. */
+export function fieldWord(key) { const w = F[key]; return w ? { key, name: w[0], text: w[1], good: w[2] } : { key: String(key), name: auto(key), text: '', good: null }; }
+/** What a card lays on the field, or names, with what each does: [{ name, text }]. ("Toxic Spikes" is not also "Spikes".) */
+export function fieldOfCard(card) {
+	const c = card || {}, laid = new Set((c.fx || []).map((f) => (f.op === 'screen' ? 'screen-' + f.s : null)));   // (a screen's card says what it does, not its name: its box adds the rest)
+	let t = String(c.text || '');
+	const out = [];
+	for (const k of FIELD_KEYS) { const [name, text, , re] = F[k]; if (!laid.has(k) && !(re && re.test(t))) continue; out.push({ name, text }); if (re) t = t.replace(new RegExp(re.source, 'g'), ' '); }
+	return out;
+}
 
 /** A keyword in a card's words: [name, the pattern that finds it, what it means]. */
 const K = [
@@ -190,7 +231,7 @@ export function wordsOfCard(card) {
 export const KEYWORD_NAMES = K.map((k) => k[0]);
 /** What the boxes beside a card say (a tester, 2026-12-18: "There should be like descriptions of keywords when you hover over the
  *  card"): its keywords (wordsOfCard), then every status its words name that no keyword already explains ("Apply 1 Paralysis",
- *  "gets 2 Regen"), with the status's own words. [{ name, text }]. */
+ *  "gets 2 Regen"), with the status's own words, then what it lays on the field. [{ name, text }]. */
 export function tipsOfCard(card) {
 	const out = wordsOfCard(card), t = String((card || {}).text || ''), have = new Set(out.map((w) => w.name.toLowerCase()));
 	for (const k of STATUS_KEYS) {
@@ -199,7 +240,7 @@ export function tipsOfCard(card) {
 		const re = new RegExp('\\b' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b');
 		if (re.test(t)) { out.push({ name, text }); have.add(name.toLowerCase()); }
 	}
-	return out;
+	return out.concat(fieldOfCard(card));
 }
 /** The first-time notes: the words of the second set a player has not met. */
 export const NEW_WORDS = ['Stitch', 'Hex', 'Temper', 'Shade', 'Sly'];

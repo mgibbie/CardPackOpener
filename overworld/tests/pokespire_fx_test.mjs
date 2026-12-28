@@ -132,7 +132,7 @@ try {
 		r = await draw(`const me = v.combat.units.find((u) => u.side === 'you'); me.hp -= 2; v.combat.round += 1;`);
 		A(r.fx.length === 0 && await page.evaluate(() => !!document.querySelector('.fx-hit .ps-float.dmg')), `[${name}] HP lost to no move (poison, the weather) shows its number but no move's effect`, r.fx);
 		// the weather
-		for (const [w, nm] of [['rain', 'Rain'], ['sun', 'Harsh sunlight'], ['hail', 'Hail'], ['sand', 'Sandstorm']]) {
+		for (const [w, nm] of [['rain', 'Rain'], ['sun', 'Harsh sunlight'], ['hail', 'Snow'], ['sand', 'Sandstorm']]) {
 			await draw('');
 			r = await draw(`v.combat.field.weather = { w: a, turns: 5 };`, w);
 			const got = await page.evaluate((w2) => { const a = document.querySelector('.ps-arena'), c = a.querySelector('.ps-weather'), p = a.querySelector('.ps-wplate'); if (!c || !p) return null; const ar = a.getBoundingClientRect(), cr = c.getBoundingClientRect(), bits = c.querySelectorAll('i'); const z = (e) => +getComputedStyle(e).zIndex || 0; return { cls: c.className, plate: p.textContent, covers: cr.width >= ar.width - 12 && cr.height >= ar.height - 12, bits: bits.length, moving: bits.length ? getComputedStyle(bits[0]).animationName : '', under: z(c) < z(a.querySelector('.ps-side')), tint: getComputedStyle(c).backgroundImage !== 'none', pe: getComputedStyle(c).pointerEvents, w: w2 }; }, w);

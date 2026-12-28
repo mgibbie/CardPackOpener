@@ -220,6 +220,8 @@ const extra = (S, u, cond) => mods(S, u, 'extra').filter((p) => p.cond === cond)
 const strength = (S, u) => (u.c.strength || 0) + extra(S, u, 'strength');
 const dexterity = (S, u) => (u.c.dexterity || 0) + extra(S, u, 'dexterity');
 
+/** Rules 34: Wonder Room is up, so Vulnerable and Frail do each other's work (the card said so, and nothing did it). */
+const wonder = (S) => S.rules >= 34 && S.field.rooms.wonderroom > 0;
 /** Gain Block (Dexterity, Frail, Grass Pelt, Stance Change). */
 function gainBlock(S, u, n, fromCard) {
 	if (u.fainted) return 0;
@@ -228,7 +230,7 @@ function gainBlock(S, u, n, fromCard) {
 	if (fromCard && !u.t.cardBlock && hasMod(S, u, 'firstBlockDouble')) b *= 2;   // (spire 2: the first Block a card gives each turn is doubled)
 	if (fromCard) u.t.cardBlock = 1;
 	if (u.c.meld > 0) b *= 2;   // (spire 2, batch 2: every Block gained this turn is doubled)
-	if (u.c.frail > 0) b *= 0.75;
+	if (u.c[wonder(S) ? 'vulnerable' : 'frail'] > 0) b *= 0.75;
 	for (const p of mods(S, u, 'blockMult')) b *= p.x;
 	if (u.form === 'blade') b *= 0.5; else if (u.form === 'shield') b *= 1.5;
 	b = Math.max(0, Math.floor(b));
@@ -413,7 +415,8 @@ export function calcHit(S, a, t, card, n, o = {}) {
 	// immunities
 	if (immuneTo(S, a, t, card, type, ig)) { r.immune = true; const ab = mods(S, t, 'absorb', ig).find((p) => p.type === type); if (ab) r.absorb = ab; return r; }
 	const scrappy = mods(S, a, 'ignoreImmune').filter((p) => arr(p.type).includes(type));
-	let eff = o.fixed ? 1 : typeEff(type, t.types, { identified: t.c.identified > 0, ignore: (d) => scrappy.some((p) => p.vs === d) });
+	const heavy = S.rules >= 34 && S.field.rooms.gravity > 0;   // (rules 34: Gravity does what its card says: Ground attacks hit Flying-types, and every attack deals 25% more. It only brought the Lifted down)
+	let eff = o.fixed ? 1 : typeEff(type, t.types, { identified: t.c.identified > 0, ignore: (d) => scrappy.some((p) => p.vs === d) || (heavy && type === 'Ground' && d === 'Flying') });
 	if (!o.fixed && type === 'Ground' && t.c.lifted > 0 && !S.field.rooms.gravity) eff = 0;
 	if (eff === 0) { r.immune = true; r.eff = 0; return r; }
 	if (!o.fixed && eff <= 1 && hasMod(S, t, 'onlySuperEffective', ig)) { r.immune = true; return r; }
@@ -427,7 +430,7 @@ export function calcHit(S, a, t, card, n, o = {}) {
 	if (a.c.burn > 0 && !hasMod(S, a, 'ignoreBurnWeak')) d *= 0.75;
 	if (a.side === 'foe' && a.c.paralysis > 0) d *= 0.5;
 	if (a.c.infatuated > 0) d *= 0.5;
-	if (t.c.vulnerable > 0) d *= 1.5 + mods(S, a, 'vulnPlus').reduce((x, p) => x + (p.n || 0), 0) - mods(S, t, 'vulnLess').reduce((x, p) => x + (p.n || 0), 0) + (t.c.exposed > 0 ? 0.5 : 0);
+	if (t.c[wonder(S) ? 'frail' : 'vulnerable'] > 0) d *= 1.5 + mods(S, a, 'vulnPlus').reduce((x, p) => x + (p.n || 0), 0) - mods(S, t, 'vulnLess').reduce((x, p) => x + (p.n || 0), 0) + (t.c.exposed > 0 ? 0.5 : 0);
 	const cctx = { a, t, card, type, tags, eff };
 	for (const p of reach(S, a, 'dmgMult')) if (dmgOk(S, p, cctx, a)) d *= p.perFaintedAlly ? 1 + p.perFaintedAlly * S.units.filter((x) => x.side === a.side && x.fainted).length : p.x;
 	for (const p of reach(S, t, 'takenMult')) if (takenOk(S, p, cctx, t, ig)) d *= p.x;
@@ -440,6 +443,7 @@ export function calcHit(S, a, t, card, n, o = {}) {
 	if (tt === 'misty' && type === 'Dragon') d *= 0.5;
 	if (S.field.rooms.mudsport > 0 && type === 'Electric') d *= 0.5;
 	if (S.field.rooms.watersport > 0 && type === 'Fire') d *= 0.5;
+	if (heavy) d *= 1.25;
 	const sc = S.field.screens[t.side];
 	if (!mods(S, a, 'ignore').some((p) => arr(p.what).includes('screens'))) {
 		const ref = sc.reflect > 0 || sc.both > 0, ls = sc.light > 0 || sc.both > 0;

@@ -2,6 +2,7 @@
 // VIEW ONLY: strings of HTML made from a card (its figure is the one its picture wears, cardart.js figureOf) and from the
 // field's weather. Nothing here reads or changes a fight. The motion itself is CSS (pokespire/css/fx.css).
 import { figureOf } from './cardart.js';
+import { fieldWord } from './words.js';
 
 /** How a figure moves: a 'shot' flies from the attacker to its target, a 'fall' drops from above, a 'strike' lands on
  *  the target, 'self' plays on the one who used the move, 'foe' on the one it is put on, 'field' on the whole arena. */
@@ -129,7 +130,7 @@ const plateIcon = (name) => `<span class="ps-nicon ps-ui" data-icon="${name}" ar
 export const WEATHER = {
 	sun: { name: 'Harsh sunlight', icon: 'ui_sun', n: 7 },
 	rain: { name: 'Rain', icon: 'ui_rain', n: 80 },
-	hail: { name: 'Hail', icon: 'ui_hail', n: 34 },
+	hail: { name: 'Snow', icon: 'ui_hail', n: 34 },
 	snow: { name: 'Snow', icon: 'ui_snow', n: 34 },
 	sand: { name: 'Sandstorm', icon: 'ui_sand', n: 30 },
 };
@@ -177,6 +178,13 @@ export function terrainHTML(terrain, seed = '') {
 	const turns = Number.isFinite(terrain.turns) ? ' <span class="ps-wturns">' + (terrain.turns | 0) + '</span>' : '';
 	return '<div class="ps-terrain t-' + t + '" data-t="' + t + '" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none">' + TERRAIN_DRAW[t](r, T.col) + '</svg></div>'
 		+ '<div class="ps-tplate t-' + t + '">' + plateIcon(T.icon) + ' ' + T.name + turns + '</div>';
+}
+
+// ---------------------------------------------------------------- the rooms (Gravity, Trick Room, Mud Sport...)
+/** The rooms that are up ({ gravity: 5 }), on one plate under the weather's and the terrain's; '' with none. Nothing showed them before. */
+export function roomsHTML(rooms) {
+	const on = Object.keys(rooms || {}).filter((k) => rooms[k] > 0);
+	return on.length ? '<div class="ps-rplate" data-rooms="' + on.join(' ') + '">' + plateIcon('ui_orb') + ' ' + on.map((k) => fieldWord(k).name + ' <span class="ps-wturns">' + (rooms[k] | 0) + '</span>').join(' · ') + '</div>' : '';
 }
 
 // ---------------------------------------------------------------- a status, worn by the Pokemon that has it (stage 9)
