@@ -116,7 +116,7 @@ const LATE = Symbol('late');
 // the person stood in front of a green box. Taken out here, once a sheet. (SINNOH_RILEY's was black, the colour of his
 // outline too, so his sheet in people_extra/ is one with it taken out.)
 const cleared = new WeakMap(), BOX = [115, 197, 164];
-function clearBox(img) {
+export function clearBox(img) {
 	if (cleared.has(img)) return cleared.get(img);
 	let out = img;
 	try {

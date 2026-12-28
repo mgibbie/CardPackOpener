@@ -13,6 +13,7 @@ import { arcade, battle, blockers, cutscene, dialog, encounters, hud, items, npc
 import { roamersOnMapChange, shoalFixup } from './ow_features.js';
 import { silphDoorsApply, syncBikeFlags } from './ow_fieldmoves.js';
 import { refreshFollower } from './ow_follower.js';
+import { partnerNow } from './sinnoh_partners.js';
 import { POS_KEY, savePos } from './ow_input.js';
 import { checkAwakeningTrigger } from './ow_legendaries.js';
 import { hillPrepFloor } from './ow_minigames.js';
@@ -74,6 +75,13 @@ export async function loadMapScripts(stem) {
 	// + the decomp's label fall-through (fallthrough.js: the leaders' TMs)
 	S.mapScripts = applySubvarFix(applyFallthrough(stem, applySailFix({ ...sharedScripts, ...sharedChoicePatches(), ...(c.scr || {}), ...scriptVarPatches(stem), ...choicePatches(stem), ...mapLayoutPatches(stem), ...sinnohPatches(stem, c.scr || {}), ...phoneScriptOverrides(stem) }), !!world.current?.map?._crystal_tileset));
 	S.mapStrings = { ...(c.str || {}), ...sinnohStrings(stem) };
+	// SINNOH: someone who joined you on another map still has what they say there
+	const pal = partnerNow();
+	if (pal?.script && pal.map && pal.map !== stem && !S.mapScripts[pal.script]) {
+		const [scr, str] = await Promise.all([getJSON(`data/scripts/${pal.map}.json`).catch(() => ({})), getJSON(`data/strings/${pal.map}.json`).catch(() => ({}))]);
+		S.mapScripts = { ...scr, ...S.mapScripts };
+		S.mapStrings = { ...str, ...sinnohStrings(pal.map), ...S.mapStrings };
+	}
 }
 
 // fire-and-forget: warm the sprites a battle on THIS map would need (party

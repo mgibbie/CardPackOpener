@@ -20,6 +20,7 @@ import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 import { sfx } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { mapWeatherNow } from './ow_follower.js';
+import { partnerBattle } from './sinnoh_partners.js';
 import { figTrainer } from './ow_figurine.js';
 import { moveToMap } from './ow_transitions.js';
 import {
@@ -66,8 +67,10 @@ trainers.repairScript = (ev, mapId) => {
 export function startTrainerBattle(t, foeParty, info) {
 	for (const m of foeParty) Dex.markSeen(m.speciesId);
 	if (!info.weather) info.weather = mapWeatherNow();   // the route's own sky
-	battle.endSpec = { kind: 'trainer', script: t?.ev?.script || null, money: info.money || 0 };
-	battle.startTrainer(S.party, foeParty, info, result => {
+	const pal = partnerBattle();   // (SINNOH: whoever walks with you)
+	if (pal) info.partner = pal.partner;
+	battle.endSpec = { kind: 'trainer', script: t?.ev?.script || null, money: info.money || 0, ...pal?.end };
+	const onEnd = result => {
 		if (result === 'victory') {
 			trainers.markDefeated(t);
 			if (info.beatEvent) Story.setFlag(info.beatEvent);   // a Crystal trainer header's EVENT_BEAT_*
@@ -85,7 +88,8 @@ export function startTrainerBattle(t, foeParty, info) {
 		} else if (result === 'defeat') {
 			whiteOut();
 		}
-	});
+	};
+	battle.startTrainer(pal ? pal.party : S.party, foeParty, info, pal ? pal.after(onEnd) : onEnd);
 }
 
 // ---------- progression: badges, the Elite Four gate, the champion crown ----------

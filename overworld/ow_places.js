@@ -22,6 +22,7 @@ import { sfx } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { playerRegion } from './ow_progression.js';
 import { dexMilestoneCheck, mapWeatherNow, riftSpecies } from './ow_follower.js';
+import { clearPartner, partnerBattle } from './sinnoh_partners.js';
 import { moveToMap, warpTo } from './ow_transitions.js';
 
 
@@ -83,6 +84,7 @@ export function leagueLobbyArrival(mapName) {
 }
 export function whiteOut() {
 	resetEliteFour();
+	clearPartner();   // (SINNOH: whoever was with you waits where you met them)
 	const lost = Math.floor(Bag.getMoney() / WHITEOUT_MONEY_FRACTION);
 	if (lost > 0) Bag.spend(lost);
 	healParty(S.party);
@@ -225,15 +227,18 @@ export function startWildBattle(pick, forceDouble) {
 	// (battle.js burns its balls in place); hordes never spawn there
 	const inSafari = !!(safari.on && safariZoneOf(world.current.map.id));
 	// a slice of grass encounters are horde-style double battles
-	const second = !inSafari && (forceDouble || Math.random() < 0.1)
-		&& S.party.filter(m => m.curHP > 0).length >= 2
+	// (SINNOH: beside someone who walks with you, always)
+	const pal = inSafari ? null : partnerBattle();
+	const second = !inSafari && (pal || ((forceDouble || Math.random() < 0.1)
+		&& S.party.filter(m => m.curHP > 0).length >= 2))
 		? encounters.pick(world.current.map.id) : null;
 	if (second) Dex.markSeen(second.id);
-	battle.endSpec = { kind: 'wild' };
+	battle.endSpec = { kind: 'wild', ...pal?.end };
+	const onEnd = result => wildBattleEnd(result, inSafari);
 	// special-ball context: how we ran into it (LURE BALL) + dex ownership (REPEAT BALL)
 	const catchCtx = { method: pick.method || (player.surfing ? 'surf' : 'walk'), owns: id => Dex.isCaught(id) };
-	battle.start(S.party, pick.id, pick.level, result => wildBattleEnd(result, inSafari),
-		second, { weather: mapWeatherNow(), safari: inSafari ? safari : null, catchCtx,
+	battle.start(pal ? pal.party : S.party, pick.id, pick.level, pal ? pal.after(onEnd) : onEnd,
+		second, { weather: mapWeatherNow(), partner: pal?.partner || null, safari: inSafari ? safari : null, catchCtx,
 			// PickWildMonNature: a POKeBLOCK FEEDER within 5 tiles turns 80% of
 			// Safari natures toward one that likes its flavor
 			pickNature: inSafari ? () => PB.feederNature(PB.feederInRange(world.current.map.id, player.tx, player.ty)) : null });

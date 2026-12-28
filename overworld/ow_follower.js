@@ -5,6 +5,8 @@ import * as Clock from './clock.js';
 import { META, getImage } from './engine.js';
 import * as Story from './events.js';
 import { battle, dialog, evolution, hud, npcs, player, world } from './ow_core.js';
+import { partnerNow } from './sinnoh_partners.js';
+import { clearBox, drawSheetFrame, sheetFrames } from './trainers.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { whiteOut } from './ow_places.js';
 import { syncOverworldAchievements } from './ow_saves.js';
@@ -93,9 +95,46 @@ function followMiniCanvas(id) {
 const FOLLOW_ROW = { down: 0, left: 1, right: 2, up: 3 };
 export let follower = null;
 let lastPlayerTile = null;
+// SINNOH: a PERSON walks with you instead (sinnoh_partners.js), whether or not your POKeMON are set to
+const personSheets = new Map();
+export function personSheet(file) {
+	if (!personSheets.has(file)) {
+		personSheets.set(file, null);
+		getImage(file).then(img => personSheets.set(file, clearBox(img))).catch(() => personSheets.delete(file));
+	}
+	return personSheets.get(file);
+}
+// where they stood when they joined; a map later they come in behind you
+export function followAsPerson(p, tx = player.tx, ty = player.ty) {
+	const near = Math.abs(tx - player.tx) + Math.abs(ty - player.ty) <= 1;
+	const x = near ? tx : player.tx, y = near ? ty : player.ty;
+	personSheet(p.sheet);
+	follower = { person: p.key, sheet: p.sheet, tx: x, ty: y, px: x * META, py: y * META,
+		facing: player.facing, moving: false, from: null, to: null, t: 0, dur: 0.13, step: 0 };
+	lastPlayerTile = { x: player.tx, y: player.ty };
+}
+/** Is the person who walks with you on this tile? */
+export const personAt = (x, y) => !!follower?.person && follower.tx === x && follower.ty === y;
+export function facePerson() {
+	if (!follower?.person) return;
+	const dx = follower.tx - player.tx, dy = follower.ty - player.ty;
+	if (!dx && !dy) return;
+	const way = (x, y) => Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up');
+	player.facing = way(dx, dy); follower.facing = way(-dx, -dy);
+}
+function drawPerson(ctx, camX, camY) {
+	const img = personSheet(follower.sheet);
+	if (!img || (!follower.moving && follower.tx === player.tx && follower.ty === player.ty)) return;   // (right behind you, through the same door)
+	const f = follower.facing, frames = sheetFrames(img);
+	let frame = { down: 0, up: 1, left: 2, right: 2 }[f];
+	if (follower.moving && frames >= 9 && follower.t < 0.5) frame = { down: 3, up: 5, left: 7, right: 7 }[f] + (follower.step ? 1 : 0);
+	drawSheetFrame(ctx, img, frame, follower.px, follower.py, camX, camY, f === 'right');
+}
 export function refreshFollower() {
 	follower = null;
 	lastPlayerTile = { x: player.tx, y: player.ty };
+	const p = partnerNow();
+	if (p) { followAsPerson(p); return; }
 	if (!Settings.get('followers') || !S.party) return;
 	const lead = S.party.find(m => m.curHP > 0) || S.party[0];
 	if (!lead || !lead.speciesId) return;
@@ -125,7 +164,7 @@ function stepFollower(tx, ty) {
 	follower.dur = player.biking ? 0.07 : player.run ? 0.08 : 0.13;
 }
 export function updateFollower(dt) {
-	if (!Settings.get('followers')) { follower = null; return; }
+	if (!follower?.person && !Settings.get('followers')) { follower = null; return; }
 	if (!follower) { if (S.party) refreshFollower(); return; }
 	// the player moved onto a new tile — trail onto the one they left
 	if (lastPlayerTile && (player.tx !== lastPlayerTile.x || player.ty !== lastPlayerTile.y)) {
@@ -140,6 +179,7 @@ export function updateFollower(dt) {
 }
 export function drawFollower(ctx, camX, camY) {
 	if (!follower || player.surfing) return;
+	if (follower.person) { drawPerson(ctx, camX, camY); return; }
 	const img = followSheet(follower.id);
 	if (!img) {
 		if (followCache.get(follower.id) !== 'none') return; // sheets still loading

@@ -50,6 +50,7 @@ import { checkPokeMail } from './pokemail.js';
 import { moveToMap, warpTo } from './ow_transitions.js';
 import { mapRegionOf } from './region_sync.js';
 import { objectGfx } from './npcs.js';
+import { partnerBattle } from './sinnoh_partners.js';
 import { fadeTo, REDUCED_MOTION_OW } from './ow_fade.js';
 import { savePos } from './ow_input.js';
 import { cutsceneCtx } from './ow_cutscenes.js';
@@ -259,8 +260,10 @@ export function startScriptedBattle(trainerId, scriptLabel, talker, other) {
 		info.money *= 2;
 	}
 	const beat = [trainerId, other].filter(t => /^TRAINER_/.test(t || ''));
-	battle.endSpec = { kind: 'strainer', beat, script: talker?.ev?.script || null, ...strainerContinuation() };
-	battle.startTrainer(S.party, foeParty, info, result => {
+	const pal = partnerBattle();   // (SINNOH: whoever walks with you)
+	if (pal) info.partner = pal.partner;
+	battle.endSpec = { kind: 'strainer', beat, script: talker?.ev?.script || null, ...strainerContinuation(), ...pal?.end };
+	const onEnd = result => {
 		if (result === 'victory') {
 			Story.setVar('VAR_RESULT', 1);
 			S.lastBattleOutcome = B_OUTCOME_WON;
@@ -283,7 +286,8 @@ export function startScriptedBattle(trainerId, scriptLabel, talker, other) {
 			if (result === 'defeat') whiteOut();
 			cutscene.stop();
 		}
-	});
+	};
+	battle.startTrainer(pal ? pal.party : S.party, foeParty, info, pal ? pal.after(onEnd) : onEnd);
 	return 'wait';
 }
 

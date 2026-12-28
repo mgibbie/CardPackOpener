@@ -18,6 +18,7 @@ import * as Dex from './pokedex.js';
 import * as Quest from './quest.js';
 import { rivalFlag } from './rivals.js';
 import { safeLoad, safeSave } from './safestore.js';
+import { healedFirst } from './sinnoh_partners.js';
 import { isTabPaused } from './tab_lock.js';
 
 // ---------- leave-and-resume for battles ----------
@@ -226,7 +227,7 @@ export function resumeSavedBattle() {
 	// a battle that already ENDED here (a stale copy written back by another tab)
 	let ended = null; try { ended = localStorage.getItem(BATTLE_ENDED_KEY); } catch (e) {}
 	if (saved.id && saved.id === ended) { console.warn('[battle-resume] refused: that battle already ended', saved.id); return false; }
-	const onEnd = resumeEndHandler(saved.end, saved.map);
+	const ending = resumeEndHandler(saved.end, saved.map), onEnd = saved.end?.partner ? healedFirst(ending) : ending;
 	// decided before the page went away: land its ending, don't refight it
 	if (saved.decided) {
 		battle.lastCaught = saved.decided === 'caught' ? saved.caught || null : null;
@@ -242,12 +243,12 @@ export function resumeSavedBattle() {
 	resumeId = saved.id || null;   // the resumed battle keeps its id
 	battle.endSpec = saved.end || { kind: 'wild' };
 	// a multi battle ran on a VIEW of the party (the picked mons); resume on the same one
-	const side = saved.end?.kind === 'spacecenter'
+	const side = saved.end?.kind === 'spacecenter' || saved.end?.partner
 		? (saved.end.picks || []).map(i => S.party[i]).filter(Boolean)
 		: S.party;
 	if (snap.isTrainer) battle.startTrainer(side, snap.foes, snap.info, onEnd, { restore: snap });
-	else battle.start(S.party, snap.foe.speciesId, snap.foe.level, onEnd, null,
-		{ restore: snap, safari: snap.safari && safari.on ? safari : null });
+	else battle.start(side, snap.foe.speciesId, snap.foe.level, onEnd, null,
+		{ restore: snap, partner: snap.partner || null, safari: snap.safari && safari.on ? safari : null });
 	hud.textContent = 'Resuming the battle...';
 	return true;
 }

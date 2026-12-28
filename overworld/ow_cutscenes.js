@@ -7,7 +7,8 @@ import * as Story from './events.js';
 import { battle, cutscene, dialog, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { crystalObjectEvent } from './crystal_object_consts.js';
 import { decoFlag } from './decorations.js';
-import { dexMilestoneCheck } from './ow_follower.js';
+import { dexMilestoneCheck, facePerson, followAsPerson, refreshFollower } from './ow_follower.js';
+import { clearPartner, PARTNERS, partnerNow, setPartner } from './sinnoh_partners.js';
 import { buildMonForGift } from './ow_gamecorner.js';
 import { shopMenu } from './ow_menukeys.js';
 import { slotsMenu } from './ow_minigames.js';
@@ -25,6 +26,10 @@ import {
 } from './main.js';
 
 // ---------- cutscenes ----------
+// where a script put someone who is not on the map yet (`setobjectxyperm` before `addobject`), for this visit
+let placed = { map: null, at: {} };
+const placedHere = () => { if (placed.map !== world.current) placed = { map: world.current, at: {} }; return placed.at; };
+function putObj(n, x, y) { n.tx = x; n.ty = y; n.px = x * META; n.py = y * META; }
 // find an on-map NPC by its object_event local_id (for scripted movement)
 // THE SCRIPTS AND THE MAP DATA NAME THE SAME OBJECT DIFFERENTLY.
 //
@@ -152,7 +157,17 @@ export function cutsceneCtx(talker, scriptLabel) {
 		warpCheck: () => { const w = world.warpAt(player.tx, player.ty); if (!w) return false; warpTo(w.dest_map, w.dest_warp_id); return true; },
 		// a ferry arrival lands on a tile, not a door (see sail_fix.js)
 		warpXy: (mapId, x, y) => flyTo(mapId, x, y),
-		setObjXy: (who, x, y) => { const n = npcById(who); if (n) { n.tx = x; n.ty = y; n.px = x * META; n.py = y * META; } },
+		setObjXy: (who, x, y) => { const n = npcById(who); if (n) putObj(n, x, y); else placedHere()[who] = [x, y]; },
+		// SINNOH: this person walks with you from here on, and is no longer one of the map's (sinnoh_partners.js)
+		joinPartner: (who, key, script) => {
+			const n = npcById(who), at = n ? [n.tx, n.ty] : [];
+			if (!setPartner(key, script)) return;
+			if (n) { n.hidden = true; const f = n.ev?.flag; if (f && f !== '0') Story.setFlag(f); }
+			followAsPerson(partnerNow() || PARTNERS[key], ...at);
+		},
+		leavePartner: () => { clearPartner(); refreshFollower(); },
+		hasPartner: () => !!partnerNow(),
+		facePartner: () => facePerson(),
 		// Hiding an object SETS ITS OWN FLAG, in all three decomps — that is how the
 		// hide survives a reload and how other maps learn about it. pokeemerald
 		// RemoveObjectEventByLocalIdAndMap (src/event_object_movement.c:1389) does
@@ -193,7 +208,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 			// flag is read on map load only) — the scene-only actors new_game_flags.js
 			// keeps hidden: spawn it for this visit and hold the script until it stands
 			if (!n && ev && !world.current?.map?._crystal_tileset && f && /^FLAG_/.test(f)) {
-				npcs.spawn(ev).catch(() => null).then(sp => { if (sp) sp.forceShown = true; cutscene.resume(); });
+				npcs.spawn(ev).catch(() => null).then(sp => { if (sp) { sp.forceShown = true; const at = placedHere()[who]; if (at) putObj(sp, ...at); } cutscene.resume(); });
 				return 'wait';
 			}
 		},
