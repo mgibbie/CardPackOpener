@@ -52,7 +52,8 @@ const J2 = f => { try { return JSON.parse(text(f)); } catch { return {}; } };
 // ===== 2. in the game =====
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ogg': 'audio/ogg', '.ttf': 'font/ttf' };
 const STATE = { username: 'smoke', friendCode: 'SMOKEE', decks: [], collection: {}, packs: 0, packInbox: 0, stats: { runs: 0, wins: 0 } };
-const mon = (speciesId, level = 60) => ({ speciesId, name: speciesId.toUpperCase(), level, gender: 'M', friend: 70, types: ['Normal'], ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 400, atk: 300, def: 300, spa: 300, spd: 300, spe: 300 }, maxHP: 400, curHP: 400, exp: 0, moves: [{ id: 'tackle', name: 'Tackle', pp: 35, maxPp: 35 }], sprite: 's608.png', num: 19 });
+const SPECIES = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/data/species_battle.json'), 'utf8')), OWN = id => { const s = (SPECIES.species || SPECIES)[id]; return { sprite: s.sprite, num: s.num }; };   // each its own picture
+const mon = (speciesId, level = 60) => ({ speciesId, name: speciesId.toUpperCase(), level, gender: 'M', friend: 70, types: ['Normal'], ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 400, atk: 300, def: 300, spa: 300, spd: 300, spe: 300 }, maxHP: 400, curHP: 400, exp: 0, moves: [{ id: 'tackle', name: 'Tackle', pp: 35, maxPp: 35 }], ...OWN(speciesId) });
 const server = http.createServer(async (req, res) => {
 	const u = decodeURIComponent(req.url.split('?')[0]);
 	if (u === '/api/mp') { for await (const _ of req) { } res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ ok: true, state: STATE, friends: [], challenges: [], match: null, presence: null })); return; }
@@ -217,7 +218,7 @@ try {
 		await along(page, 'PARTNER_CHERYL', 'CHERYL', 'chansey');
 
 		// a whole battle, by the keys: she acts by herself
-		await wild(page, 'snorlax', 40); await inBattle(page);
+		await wild(page, 'shuckle', 40); await inBattle(page);   // (a wild SNORLAX could fell her with one BODY SLAM before her turn came)
 		await shoot(page, 'cheryl-battle');
 		await page.evaluate(() => { const b = window.__ow.battle, was = b.pushMsg; window.__said = []; b.pushMsg = function (t, ...r) { if (t) window.__said.push(t); return was.call(this, t, ...r); }; });
 		let lines = [], asked = 0;

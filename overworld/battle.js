@@ -5094,8 +5094,6 @@ export class Battle {
 	// sprite base positions + fx offsets; side: 'me' | 'foe'
 	spritePose(a, side, W, H, u, slot = 0) {
 		const { portrait, compact, barY } = UI.layout(W, H);
-		const off = a.double ? (slot === 0 ? -0.08 : 0.1) * W : 0;
-		const shrink = a.double ? 0.8 : 1;
 		// positions hang off the scene area (0..barY), not the full canvas — on
 		// the classic 3:2 frame barY - 22u equals the old H - 140u exactly, and
 		// it stays correct when the bar grows (portrait deck, landscape phones).
@@ -5103,11 +5101,16 @@ export class Battle {
 		// toward the middle so they clear the corner info panels
 		const base = side === 'foe'
 			? (portrait
-				? { x: W * 0.68 + off, y: barY * 0.40, scale: 3.1 * u * shrink }
-				: { x: W * (compact ? 0.62 : 0.70) + off, y: H * 0.42, scale: (compact ? 2.8 : 3.4) * u * shrink })
+				? { x: W * 0.68, y: barY * 0.40, scale: 3.1 * u }
+				: { x: W * (compact ? 0.62 : 0.70), y: H * 0.42, scale: (compact ? 2.8 : 3.4) * u })
 			: (portrait
-				? { x: W * 0.26 + off, y: barY - 24 * u, scale: 3.8 * u * shrink }
-				: { x: W * (compact ? 0.30 : 0.235) + off, y: barY - (compact ? 16 : 22) * u, scale: (compact ? 3.2 : 4.2) * u * shrink });
+				? { x: W * 0.26, y: barY - 24 * u, scale: 3.8 * u }
+				: { x: W * (compact ? 0.30 : 0.235), y: barY - (compact ? 16 : 22) * u, scale: (compact ? 3.2 : 4.2) * u });
+		// four on the field: each stands on a spot of its own, clear of every box, in `room` to fit in
+		if (a.double) {
+			const spot = UI.doublesLayout(W, H).spots[side][slot];
+			Object.assign(base, { x: spot.x, y: spot.y - 14 * u, room: spot });
+		}
 		let dx = 0, dy = 0, alpha = 1, blink = false, wob = 0;
 		// entry slide on battle start
 		const k = Math.min(1, (a.introT || 0) / 0.6);
@@ -5291,11 +5294,46 @@ export class Battle {
 		if (wl) {
 			ctx.font = UI.font(13 * u);
 			const ww = ctx.measureText(wl).width + 18 * u;
-			UI.panel(ctx, W / 2 - ww / 2, 8 * u, ww, 20 * u, 8 * u);
-			UI.text(ctx, wl, W / 2, 18 * u, u, { size: 13, align: 'center', baseline: 'middle', color: UI.C.textSoft });
+			// (a double's boxes fill the top: there it goes on the line under them)
+			const D = this.active?.double ? UI.doublesLayout(W, H) : null, chipX = D ? D.boxes.foeAlly.x + D.boxes.foeAlly.w - ww / 2 : W / 2, chipY = D ? D.strip : 8 * u;
+			UI.panel(ctx, chipX - ww / 2, chipY, ww, 20 * u, 8 * u);
+			UI.text(ctx, wl, chipX, chipY + 10 * u, u, { size: 13, align: 'center', baseline: 'middle', color: UI.C.textSoft });
 		}
 		ctx.textAlign = 'left';
 		ctx.restore();
+	}
+	// one Pokémon each: the foe's box top left, yours bottom right, the party dots beside them
+	drawPanels(ctx, a, W, barY, u) {
+		UI.monPanel(ctx, a.foe, 14 * u, 14 * u, 272 * u, u,
+			{ shownHP: a.foeShownHP, boosts: a.foeBoosts, abilityName: this.abilityName(a.foe.ability),
+				itemName: a.foe.heldItem ? this.itemName(a.foe) : null });
+		if (a.isTrainer) UI.teamDots(ctx, a.foes, a.foe, 30 * u, 106 * u, u);
+		const meY = barY - 118 * u;
+		UI.monPanel(ctx, a.me, W - 14 * u - 300 * u, meY, 300 * u, u,
+			{ shownHP: a.meShownHP, boosts: a.meBoosts, showXP: !a.info?.noExp, showNumbers: true,
+				expFrac: this.expFracFor(a.me, a.meShownExp ?? (a.me.exp ?? expForLevel(a.me.level))), abilityName: this.abilityName(a.me.ability),
+				itemName: a.me.heldItem ? this.itemName(a.me) : null,
+				// low-HP red-bar pulse (pairs with the beep in update)
+				pulse: (a.me.curHP > 0 && a.me.curHP / a.me.maxHP <= 0.2) ? (0.5 + 0.5 * Math.sin(a.t * 9)) : 0 });
+		// party dots sit in a row just above the panel's right edge
+		UI.teamDots(ctx, a.party, a.me,
+			W - 14 * u - 10 * u - (a.party.length - 1) * 18 * u - 6 * u, meY - 12 * u, u);
+	}
+	// four on the field: a slim box each, where no box covers a Pokémon (battleui.doublesLayout)
+	drawDoublePanels(ctx, a, W, H, u) {
+		const L = UI.doublesLayout(W, H), B = L.boxes;
+		const up = (m, shown) => !!m && (m.curHP > 0 || shown > 0.5);   // a box stays while its bar still drains
+		const pulse = m => (m.curHP > 0 && m.curHP / m.maxHP <= 0.2) ? (0.5 + 0.5 * Math.sin(a.t * 9)) : 0;   // the low-HP pulse
+		if (up(a.foe, a.foeShownHP)) UI.duoPanel(ctx, a.foe, B.foe, u, { shownHP: a.foeShownHP, boosts: a.foeBoosts, abilityName: this.abilityName(a.foe.ability) });
+		if (up(a.foeAlly, a.foeAllyShownHP)) {
+			UI.duoPanel(ctx, a.foeAlly, B.foeAlly, u, { shownHP: a.foeAllyShownHP, boosts: a.foeAllyBoosts, abilityName: this.abilityName(a.foeAlly.ability) });
+		}
+		const mine = (m, box, shownHP, boosts, exp, tag) => UI.duoPanel(ctx, m, box, u, { shownHP: shownHP ?? m.curHP, boosts, showNumbers: true,
+			...(tag ? { ownerTag: tag } : { showXP: !a.info?.noExp, expFrac: this.expFracFor(m, exp ?? (m.exp ?? expForLevel(m.level))), abilityName: this.abilityName(m.ability), pulse: pulse(m) }) });
+		if (up(a.me, a.meShownHP)) mine(a.me, B.me, a.meShownHP, a.meBoosts, a.meShownExp);
+		if (up(a.meAlly, a.meAllyShownHP)) mine(a.meAlly, B.meAlly, a.meAllyShownHP, a.meAllyBoosts, a.meAllyShownExp, a.partner ? `${a.partner.name}'S` : null);
+		if (a.isTrainer) UI.teamDots(ctx, a.foes, a.foe, 24 * u, L.strip + 9 * u, u);
+		UI.teamDots(ctx, a.party, a.me, W - 30 * u - (a.party.length - 1) * 18 * u, L.meDots, u);
 	}
 	drawSide(ctx, a, side, W, H, u, slot = 0) {
 		const mon = slot === 1 ? (side === 'foe' ? a.foeAlly : a.meAlly)
@@ -5308,13 +5346,14 @@ export class Battle {
 		const pose = this.spritePose(a, side, W, H, u, slot);
 		// platform with a type glow (Love2D drawPokemonSprite)
 		const tc = UI.TYPE_COLORS[mon.types[0]] || '#888';
+		const disc = Math.min(118 * u, pose.room ? pose.room.w * 0.5 : Infinity);
 		ctx.save();
 		ctx.globalAlpha = 0.28;
 		ctx.fillStyle = tc;
-		ctx.beginPath(); ctx.ellipse(pose.x, pose.y, 118 * u, 30 * u, 0, 0, Math.PI * 2); ctx.fill();
+		ctx.beginPath(); ctx.ellipse(pose.x, pose.y, disc, 30 * u, 0, 0, Math.PI * 2); ctx.fill();
 		ctx.globalAlpha = 0.5;
 		ctx.fillStyle = stagePalette(a.stage).plat; // platform disc tinted to the terrain
-		ctx.beginPath(); ctx.ellipse(pose.x, pose.y, 104 * u, 24 * u, 0, 0, Math.PI * 2); ctx.fill();
+		ctx.beginPath(); ctx.ellipse(pose.x, pose.y, disc * 0.88, 24 * u, 0, 0, Math.PI * 2); ctx.fill();
 		ctx.restore();
 		// the ball, mid-catch
 		const fx = a.fx;
@@ -5382,11 +5421,14 @@ export class Battle {
 			: UI.SPRITE_TUNING[mon.speciesId]?.[tSide];
 		const cb = tune?.crop;
 		const em = cb ? Math.max(img.width * cb[2], img.height * cb[3]) : Math.max(img.width, img.height);
-		const norm = (96 / em) * bScale * (tune?.s || 1);
+		let norm = (96 / em) * bScale * (tune?.s || 1);
+		// a double's spot has only so much room: the largest are drawn to fit it (4u of it for the idle bob)
+		if (pose.room) norm = Math.min(norm, pose.room.w / (img.width * (cb ? cb[2] : 1) * pose.scale), (pose.room.h - 4 * u) / (img.height * (cb ? cb[3] : 1) * pose.scale));
 		const w = img.width * pose.scale * norm, h = img.height * pose.scale * norm;
 		const ax = cb ? (cb[0] + cb[2] / 2) * w : w / 2; // anchor: visible bottom-centre
 		const ay = cb ? (cb[1] + cb[3]) * h : h;
-		ctx.drawImage(img, pose.x + pose.dx - ax + (tune?.x || 0) * u, pose.y + pose.dy - ay + (10 + (tune?.y || 0)) * u, w, h);
+		const drop = pose.room ? 11 : 10 + (tune?.y || 0);   // (a double's feet stand at the foot of the spot)
+		ctx.drawImage(img, pose.x + pose.dx - ax + (tune?.x || 0) * u, pose.y + pose.dy - ay + drop * u, w, h);
 		ctx.restore();
 		// MEGA EVOLUTION / PRIMAL REVERSION: a rainbow of rings closes in, then a flash
 		const mfx = this.active?.fx;
@@ -5502,37 +5544,9 @@ export class Battle {
 		}
 		ctx.globalAlpha = 1;
 
-		// info panels (allies get compact ones)
-		if (a.double && a.foeAlly && a.foeAlly.curHP > 0) {
-			a.foeAllyShownHP = a.foeAllyShownHP ?? a.foeAlly.curHP;
-			UI.monPanel(ctx, a.foeAlly, 14 * u, 102 * u, 230 * u, u,
-				{ shownHP: a.foeAllyShownHP, boosts: a.foeAllyBoosts });
-		}
-		if (a.double && a.meAlly && a.meAlly.curHP > 0) {
-			// portrait has no width for two side-by-side panels (the "ally goes left"
-			// placement ran under the player's panel and hid its HP numbers), so the
-			// ally STACKS above the player's panel, right-aligned with it
-			const allyH = (a.partner ? 78 : 96) * u;
-			const myY = portrait ? barY - 118 * u - allyH - 24 * u : barY - 118 * u;   // clears the party dots
-			UI.monPanel(ctx, a.meAlly, portrait ? W - 14 * u - 300 * u : W - 14 * u - 300 * u - 246 * u, myY, portrait ? 300 * u : 230 * u, u,
-				a.partner ? { shownHP: a.meAllyShownHP ?? a.meAlly.curHP, boosts: a.meAllyBoosts, showNumbers: true, ownerTag: `${a.partner.name}'S` } :
-				{ shownHP: a.meAllyShownHP ?? a.meAlly.curHP, boosts: a.meAllyBoosts, showNumbers: true,
-					showXP: !a.info?.noExp, expFrac: this.expFracFor(a.meAlly, a.meAllyShownExp ?? (a.meAlly.exp ?? expForLevel(a.meAlly.level))) });
-		}
-		UI.monPanel(ctx, a.foe, 14 * u, 14 * u, 272 * u, u,
-			{ shownHP: a.foeShownHP, boosts: a.foeBoosts, abilityName: this.abilityName(a.foe.ability),
-				itemName: a.foe.heldItem ? this.itemName(a.foe) : null });
-		if (a.isTrainer) UI.teamDots(ctx, a.foes, a.foe, 30 * u, 106 * u, u);
-		const meY = barY - 118 * u;
-		UI.monPanel(ctx, a.me, W - 14 * u - 300 * u, meY, 300 * u, u,
-			{ shownHP: a.meShownHP, boosts: a.meBoosts, showXP: !a.info?.noExp, showNumbers: true,
-				expFrac: this.expFracFor(a.me, a.meShownExp ?? (a.me.exp ?? expForLevel(a.me.level))), abilityName: this.abilityName(a.me.ability),
-				itemName: a.me.heldItem ? this.itemName(a.me) : null,
-				// low-HP red-bar pulse (pairs with the beep in update)
-				pulse: (a.me.curHP > 0 && a.me.curHP / a.me.maxHP <= 0.2) ? (0.5 + 0.5 * Math.sin(a.t * 9)) : 0 });
-		// party dots sit in a row just above the panel's right edge
-		UI.teamDots(ctx, a.party, a.me,
-			W - 14 * u - 10 * u - (a.party.length - 1) * 18 * u - 6 * u, meY - 12 * u, u);
+		// info panels
+		if (a.double) this.drawDoublePanels(ctx, a, W, H, u);
+		else this.drawPanels(ctx, a, W, barY, u);
 
 		// bottom bar
 		UI.panel(ctx, 8 * ub, barY, W - 16 * ub, barH - 8 * ub, 10 * ub);
