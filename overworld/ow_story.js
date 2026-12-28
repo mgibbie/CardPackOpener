@@ -62,7 +62,7 @@ import { checkRelicanthWailord, shouldDoBrailleRegicePuzzle } from './braille_pu
 import { ensurePersonality, isMirageIslandPresent, lotteryTicket, lottoTicketString, mirageRndAsOf, pickLotteryTicket, updatePerDay, updateShoalTideFlag } from './time_events.js';
 import { setInvisibleMirageTowerMetatiles, setMirageTowerVisibility } from './mirage.js';
 import { setIcefallCaveCrackedIceMetatiles } from './icefall_ice.js';
-import { laySnowpointIce } from './snowpoint_ice.js';
+import { layGymIce } from './gym_ice.js';
 import * as RotatingGates from './rotating_gates.js';
 import { startScreenShake } from './ow_render.js';
 import { startCrystalSlots } from './ow_crystalslots.js';
@@ -695,10 +695,9 @@ export const PLOT_BLOCKED = new Set([
 	'SevenIsland_House_Room2_EventScript_BattleVisitingTrainer',
 	// link cable-club exit: no link play in this port, and it never self-advances
 	'CableClub_EventScript_ExitMinigameRoom',
-	// Sootopolis gym's ice puzzle: gated on the STEP COUNT, so at 0 it drops you
-	// through the floor the moment you walk in
+	// the ice gyms' fall, gated on a STEP COUNT of 0: the step itself drops you (gym_ice.js), and an old save's
+	// count reads 0 as you walk in
 	'SootopolisCity_Gym_1F_EventScript_FallThroughIce',
-	// (Snowpoint's twin: the fall is the step's own, snowpoint_ice.js)
 	'SnowpointCity_Gym_1F_EventScript_FallThroughIce',
 ]);
 // The BATTLE FRONTIER / battle tents are reimplemented natively (frontier.js +
@@ -837,7 +836,7 @@ export const STORY_SEED = {
 			// NOT armed: VAR_SS_TIDAL_STATE (the ferry-ride state machine — this
 			// port has its own ferry), VAR_ELITE_4_STATE (shared across the E4
 			// sequence the native flow owns), VAR_ICE_STEP_COUNT (Sootopolis gym —
-			// blocked by label instead, since 0 means "drop through the floor now"),
+			// its ON_TRANSITION sets it, and the scene that reads 0 is blocked by label),
 			// and the whole Battle Frontier / battle-tent family (see plotBlocked).
 			VAR_DEVON_CORP_3F_STATE: 0,
 			VAR_LILYCOVE_MUSEUM_2F_STATE: 0,
@@ -1480,8 +1479,8 @@ export function runSpecial(name, store, op) {
 		}
 		// SHOAL CAVE: the tide, latched as you come in from outdoors (time_events.js)
 		case 'UpdateShoalTideFlag': if (updateShoalTideFlag(world.lastWarpSource?.mapType)) S.shoalTideLatched = true; return;
-		// SINNOH's Snowpoint Gym (it keeps the name Sootopolis gave it): the ice whole, the stairs shut
-		case 'SetSootopolisGymCrackedIceMetatiles': laySnowpointIce(world); return;
+		// Sootopolis Gym, and SINNOH's Snowpoint Gym after it: the ice whole, the stairs shut (gym_ice.js)
+		case 'SetSootopolisGymCrackedIceMetatiles': layGymIce(world); return;
 		// FireRed's Icefall Cave 1F ON_LOAD: re-crack the ice you stepped on (icefall_ice.js)
 		case 'SetIcefallCaveCrackedIceMetatiles': setIcefallCaveCrackedIceMetatiles(world, Story.getFlag); return;
 		// --- the Mossdeep Space Center multi battle (Emerald main story) ---

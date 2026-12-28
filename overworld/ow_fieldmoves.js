@@ -37,7 +37,7 @@ import { ruinsFloorClosed, ruinsWallClosed } from './unown_puzzle.js';
 import { afterLoadError, backWarp, findLanding, findSurfLanding, moveToMap, refreshMapContent, warpTo } from './ow_transitions.js';
 import { crackedFloorStep, holeWarpFor } from './holes.js';
 import { icefallIceStep } from './icefall_ice.js';
-import { FLOOR_BELOW, icyStairShut, snowpointIceStep } from './snowpoint_ice.js';
+import { gymIceStep, iceFloorBelow, icyStairShut, underIce } from './gym_ice.js';
 import { mirageTowerDoorClosed } from './mirage.js';
 import { checkGateCollision } from './rotating_gates.js';
 import {
@@ -537,9 +537,9 @@ player.onArrive = () => {
 	const ice = icefallIceStep(world, player.tx, player.ty, Story);
 	if (ice === 'break') { fallThroughFloor('MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F'); return; }
 	if (ice === 'crack') sfx('hit_weak');
-	// ...and so does Snowpoint Gym's floor, where every square must be cracked once (snowpoint_ice.js)
-	const snow = snowpointIceStep(world, player.tx, player.ty, Story);
-	if (snow === 'break') { fallThroughFloor(FLOOR_BELOW); return; }
+	// ...and so does the floor of Sootopolis and Snowpoint Gym, where every square must be cracked once (gym_ice.js)
+	const snow = gymIceStep(world, player.tx, player.ty, Story);
+	if (snow === 'break') { fallThroughFloor(iceFloorBelow(world)); return; }
 	if (snow === 'crack') sfx('hit_weak');
 	// warp tile?
 	let w = world.warpAt(player.tx, player.ty);
@@ -613,7 +613,8 @@ function enterWarp(w) {
 		// your shared tier; the badge gate then trapped you INSIDE its PC — you'd walk in
 		// and never get out. This also frees any save already stuck that way.)
 		const leavingPC = /poke\w*center/i.test(world.current.map?.id || world.current.name || '');
-		const qb = (destFile && !leavingPC) ? Quest.blocked(playerRegion(), destFile, world.current.name) : null;
+		// Nor is climbing back out of an ice gym's cellar: the floor dropped you there, and it has no other way out
+		const qb = (destFile && !leavingPC && !underIce(world)) ? Quest.blocked(playerRegion(), destFile, world.current.name) : null;
 		if (qb) { maybePortalTutorial(qb); return; } // silent strand backstop — the physical blocker shows the reason
 		warpTo(w.dest_map, w.dest_warp_id);
 		return;
