@@ -33,10 +33,11 @@ const ROWS = J('hoenn_decor.json'), IDS = ROWS.map(r => r.id), sprite = r => r.o
 	const src = f => fs.readFileSync(path.join(ROOT, 'overworld', f), 'utf8'), from = new Map(), put = (id, where) => from.set(id, [...(from.get(id) || []), where]), low = d => d.replace(/^DECOR_/, '').toLowerCase();
 	for (const f of ['hoenn_lost_data.json', 'sinnoh_lost_data.json']) for (const [stem, labs] of Object.entries(J(f).patches)) for (const ops of Object.values(labs)) for (const o of ops) {
 		if (o.op === 'decormart') o.items.forEach(d => put(low(d), stem)); else if (o.op === 'givedecor' && /^DECOR_/.test(o.decor)) put(low(o.decor), stem);
+		else if (o.op === 'setvar' && /^DECOR_/.test(o.value)) put(low(o.value), stem);   // (the glass worker's: a var he then gives)
 	}
 	for (const m of src('ow_frontier_town.js').matchAll(/doll\('(\w+)'\)|'DECOR_(KISS_\w+)'/g)) put(low(m[1] ? m[1] + '_doll' : m[2]), 'Battle Points');
-	// the nine Emerald gives by hand (each is taken in the game below)
-	for (const [id, f] of [['pretty_desk', 'ow_fieldmoves.js'], ['pretty_chair', 'ow_fieldmoves.js'], ['red_tent', 'ow_venues.js'], ['blue_tent', 'ow_venues.js'], ['glass_ornament', 'ow_places.js']]) if (src(f).includes(`'${id}'`)) put(id, f);
+	// the ones Emerald gives by hand (each is taken in the game below)
+	for (const [id, f] of [['red_tent', 'ow_venues.js'], ['blue_tent', 'ow_venues.js'], ['glass_ornament', 'ow_places.js']]) if (src(f).includes(`'${id}'`)) put(id, f);
 	for (const id of ['seedot', 'regirock', 'regice', 'registeel']) if (/CAUGHT_DOLLS = \[[^\]]*\]/.exec(src('ow_decor.js'))?.[0].includes(`'${id}'`)) put(id + '_doll', 'ow_decor.js');
 	A(IDS.every(id => from.has(id)), 'every one of them can be had somewhere', IDS.filter(id => !from.has(id)));
 	A([...from.keys()].every(id => IDS.includes(id)), 'and nobody sells or gives one that is not in the list', [...from.keys()].filter(id => !IDS.includes(id)));
@@ -350,11 +351,19 @@ try {
 		A(await own('lotad_doll') === 1 && await own('wailmer_doll') === 0, 'a save that LANETTE gave her doll to has it; nobody else does', [await own('lotad_doll'), await own('wailmer_doll')]);
 		const act = (file, fn) => page.evaluate(async (file, fn) => { (await import('/overworld/' + file))[fn](); }, file, fn);
 		// the glassblower: the finest he can blow for your ash, once each
-		await page.evaluate(async () => { const P = await import('/overworld/ow_places.js'); P.saveMiscEvents({ ...P.miscEvents(), sootsack: true, ash: 14100 }); });
-		await act('ow_fieldmoves.js', 'glassBlowerTalk'); const g1 = await readOut(page); await act('ow_fieldmoves.js', 'glassBlowerTalk'); const g2 = await readOut(page);
-		A(/PRETTY DESK/.test(g1) && /PRETTY CHAIR/.test(g2) && await own('pretty_desk') === 1 && await own('pretty_chair') === 1, 'the glassblower makes the PRETTY DESK and the PRETTY CHAIR', { g1, g2 });
+		await page.evaluate(async () => { const P = await import('/overworld/ow_places.js'); P.saveMiscEvents({ ...P.miscEvents(), ash: 14100 }); window.__ow.Bag.addItem('sootsack', 1);
+			await window.__ow.moveToMap('Route113_GlassWorkshop', 2, 4); window.__ow.player.setTile(2, 4); window.__ow.player.facing = 'up'; }); await sleep(900);
+		const listed = () => page.evaluate(async () => (await import('/overworld/choice.js')).choiceMenu.open), g = [];
+		for (const down of [6, 5]) {   // the desk, then the chair, from his list
+			const said = []; for (let i = 0; i < 40 && !await listed(); i++) { await key(page, 'KeyZ'); await sleep(80); }
+			for (let i = 0; i < down; i++) await key(page, 'ArrowDown');
+			await key(page, 'KeyZ'); await sleep(250);
+			for (let i = 0; i < 60 && (await look(page)).by; i++) { said.push(await says(page)); await key(page, 'KeyZ'); await sleep(80); }
+			g.push([...new Set(said)].join(' | '));
+		}
+		const [g1, g2] = g;
+		A(await own('pretty_desk') === 1 && await own('pretty_chair') === 1, 'the glassblower makes the PRETTY DESK and the PRETTY CHAIR', { g1, g2 });
 		A(await page.evaluate(async () => (await import('/overworld/ow_places.js')).miscEvents().ash) === 100, 'for 8000 and 6000 ash');
-		await act('ow_fieldmoves.js', 'glassBlowerTalk'); A(/BLUE FLUTE.*250/s.test(await readOut(page)), 'then he is back to flutes');
 		// the TRICK MASTER: one tent, your choice, asked once
 		await page.evaluate(() => localStorage.setItem('magepunk_trickhouse_v1', JSON.stringify({ stage: 8, scroll: false })));
 		await act('ow_venues.js', 'trickMasterTalk'); for (let i = 0; i < 12 && !/Which color/.test(await says(page)); i++) await key(page, 'KeyZ');

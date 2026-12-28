@@ -18,7 +18,7 @@ import { maybePortalTutorial, tmMoveId } from './ow_menukeys.js';
 import { hillWarp } from './ow_minigames.js';
 import { spawnStepFx } from './ow_render.js';
 import { decorStep } from './ow_decor.js';
-import { addDecor, decorOwned, decorRow } from './hoenn_decor.js';
+import { ashStep } from './ash.js';
 import { S } from './ow_state.js';
 import { checkCoordTrigger, checkOnFrame, runChamberWallScene, runScriptLabel, runSpecial } from './ow_story.js';
 import { bugContest, bugContestRoll, endBugContest, trickWarp } from './ow_venues.js';
@@ -28,7 +28,7 @@ import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 import { sfx } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { REPEL_KEY, repelWoreOff, savePos } from './ow_input.js';
-import { endSafari, lastOutdoor, miscEvents, safari, safariZoneOf, saveMiscEvents, saveSafari, startWildBattle } from './ow_places.js';
+import { endSafari, lastOutdoor, safari, safariZoneOf, saveSafari, startWildBattle } from './ow_places.js';
 import { playerRegion } from './ow_progression.js';
 import { checkLegendaryTrigger } from './ow_follower.js';
 import { partnerNow } from './sinnoh_partners.js';
@@ -147,43 +147,6 @@ export function silphDoorAt(fx, fy) {
 	return !!doors && doors.some(([x, y]) => x === fx && y === fy);
 }
 
-// ---------- the Route 113 glass workshop ----------
-// The SOOT SACK fills as you walk ashy grass (MB_ASHGRASS survives in the
-// layout attributes, same machinery as the secret-base spots); the
-// glassblower trades the ash for his blown-glass flutes.
-const GLASS_WARES = [['blueflute', 250], ['whiteflute', 500], ['blackflute', 1000], ['pretty_chair', 6000], ['pretty_desk', 8000]];
-const wareName = id => decorRow(id)?.name || Bag.ITEMS[id].name;
-export function glassBlowerTalk() {
-	const ev = miscEvents();
-	if (!ev.sootsack) {
-		ev.sootsack = true;
-		saveMiscEvents(ev);
-		Bag.addItem('sootsack', 1);
-		sfx('item_get');
-		dialog.open("GLASSBLOWER: I shape VOLCANIC ASH into glass!\n\nTake this SOOT SACK — walk the ashy grass out\non ROUTE 113 and it fills itself. Bring me ash\nand I'll blow you something special!");
-		return;
-	}
-	const ash = ev.ash || 0;
-	const wares = GLASS_WARES.filter(([id]) => !(decorRow(id) ? decorOwned(id) : Bag.count(id)));
-	if (!wares.length) { dialog.open('GLASSBLOWER: You own my whole catalog!\nMay every note ring true.'); return; }
-	const affordable = wares.filter(([, cost]) => ash >= cost);
-	if (!affordable.length) {
-		dialog.open(`GLASSBLOWER: Your sack holds ${ash} ash.\nMy next piece, the ${wareName(wares[0][0])}, needs ${wares[0][1]}.\nKeep walking that soot!`);
-		return;
-	}
-	const [id, cost] = affordable[affordable.length - 1]; // the finest piece you can afford
-	dialog.open(`GLASSBLOWER: ${ash} ash! Enough for a ${wareName(id)}\n(${cost} ash). Shall I fire up the kiln?\n\nZ = Yes   X = Not yet`, d => {
-		if (d === 'x') return;
-		const ev2 = miscEvents();
-		if ((ev2.ash || 0) < cost) return;
-		ev2.ash -= cost;
-		saveMiscEvents(ev2);
-		if (decorRow(id)) addDecor(id); else Bag.addItem(id, 1);
-		sfx('levelup');
-		Journal.add(`The glassblower blew a ${wareName(id)} from ${cost} ash!`);
-		dialog.open(`The kiln ROARS... glass spins and sings...\n\nYou received the ${wareName(id)}!${decorRow(id) ? '\nIt is for your SECRET BASE.' : ''}`);
-	});
-}
 // the reusable field flutes: 250 steps of louder (white) or hushed (black) grass
 const FLUTE_KEY = 'magepunk_flute_v1';
 S.fluteState = safeLoad(FLUTE_KEY, null) || { mode: null, steps: 0 };
@@ -685,13 +648,6 @@ function afterStep() {
 		safeSaveStr(REPEL_KEY, String(S.repelSteps));
 		if (S.repelSteps === 0) repelWoreOff();
 	}
-	// the SOOT SACK drinks the ashy grass underfoot (MB_ASHGRASS = 0x24)
-	if (Bag.count('sootsack') > 0 && world.behaviorAt(player.tx, player.ty) === 0x24) {
-		const ev = miscEvents();
-		ev.ash = (ev.ash || 0) + 1;
-		if (ev.ash % 50 === 0) hud.textContent = `The SOOT SACK swallows more ash... (${ev.ash})`;
-		saveMiscEvents(ev);
-	}
 	// a playing flute fades with the steps
 	if (S.fluteState.steps > 0) {
 		S.fluteState.steps--;
@@ -700,6 +656,7 @@ function afterStep() {
 	}
 	// ambient step fx: rustle the grass / print the sand under the new tile
 	spawnStepFx();
+	ashStep();     // the ash comes off the grass, and into the SOOT SACK (ash.js)
 	decorStep();   // a mat, a balloon, the slide (ow_decor.js)
 	// a PHONE call rings instead of this step's encounter roll (never mid-scene)
 	if (phoneStep(battle.blocking || cutscene.blocking || dialog.blocking || trainers.engaging || safari.on)) return;

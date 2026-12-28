@@ -3,6 +3,7 @@
 import { crystalParty } from './crystal_parties.js';
 import { givePhone, runPhoneSpecial } from './phone.js';
 import * as Badges from './badges.js';
+import { ashFalls, ashHeld } from './ash.js';
 import * as Bag from './bag.js';
 import { buildMon as battleBuildMon, statsFor } from './battle.js';
 import { INIT_EVENTS } from './crystal_init_events.js';
@@ -544,6 +545,7 @@ export async function runMapSetupScripts(isBoot, opts) {
 	expireDailyFlags(travel);
 	syncRocketTakeover();             // the Radio Tower takeover's flags + 5F scene, before this map's coord events read them
 	world.restoreLockedCells();      // a reloaded map starts from its layout's doors, as the GBA's does
+	ashFalls();                      // ...and ROUTE 113's grass is ashy again (ash.js)
 	const evs = world.current?.map?.object_events || [];
 	const vis = () => evs.map(ev => (Story.objectHiddenByFlag(ev) ? 1 : 0) + (/^Sinnoh/.test(world.current.name) && /GFX_VAR_/.test(ev.graphics_id || '') ? objectGfx(ev) : '')).join('');   // (who a VAR person is, too: ON_TRANSITION dresses them)
 	const before = vis();
@@ -1369,7 +1371,8 @@ export function runSpecial(name, store, op) {
 		case 'ShowScrollableMultichoice': {
 			const sc = scrollOptions(Story.getVar('VAR_0x8004'));
 			if (!sc) return;
-			return startChoice({ options: sc.options, list: sc.name, ignoreB: false, default: 0, promptText: /^SCROLL_MULTI_BF_(?!RECEPTIONIST)/.test(sc.name) ? `You have ${Frontier.getBP()} BP.` : undefined });
+			return startChoice({ options: sc.options, list: sc.name, ignoreB: false, default: 0, promptText: /^SCROLL_MULTI_BF_(?!RECEPTIONIST)/.test(sc.name) ? `You have ${Frontier.getBP()} BP.`
+				: sc.name === 'SCROLL_MULTI_GLASS_WORKSHOP_VENDOR' ? `You have ${ashHeld()} ash.` : undefined });
 		}
 		// FireRed's elevators (field_specials.c). The floor you are on is the
 		// dynamic warp the elevator's door remembered when you walked in. None of

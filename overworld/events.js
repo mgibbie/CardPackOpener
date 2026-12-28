@@ -129,9 +129,13 @@ export function getStoredFlag(f) { return !!store.flags[f]; }
 // (each checks the CURRENT stored value first, so a no-op costs no serialising)
 export function setFlag(f) { sync(); if (store.flags[f] === true) return; mutate(s => { s.flags[f] = true; }); }
 export function clearFlag(f) { sync(); if (!(f in store.flags)) return; mutate(s => { delete s.flags[f]; }); }
-export function getVar(v) { return store.vars[v] || 0; }
+// a var that stands for something the game keeps elsewhere (ash.js): `get` is given the stored value, `set` runs beside the store
+const mirrors = {};
+export function mirrorVar(v, { get, set }) { mirrors[v] = { get, set }; }
+export const getStoredVar = v => store.vars[v] || 0;
+export function getVar(v) { const m = mirrors[v]?.get; return m ? m(store.vars[v] || 0) : store.vars[v] || 0; }
 export function hasVar(v) { return Object.prototype.hasOwnProperty.call(store.vars, v); }
-export function setVar(v, val) { sync(); if (Object.prototype.hasOwnProperty.call(store.vars, v) && store.vars[v] === val) return; mutate(s => { s.vars[v] = val; }); }
+export function setVar(v, val) { mirrors[v]?.set?.(val); sync(); if (Object.prototype.hasOwnProperty.call(store.vars, v) && store.vars[v] === val) return; mutate(s => { s.vars[v] = val; }); }
 export function resetStory() { store = fresh(); if (safeSave(KEY, store)) storeRaw = readRaw(); }
 
 // ---------- object visibility ----------

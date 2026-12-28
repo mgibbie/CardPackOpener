@@ -27,9 +27,10 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 	const mn = overworldSource();
 	A(/BIKES\.some\(b => Bag\.count\(b\) > 0\)/.test(mn), 'riding requires owning a bike');
 	A(/SILPH_DOORS = \{/.test(mn) && /silphDoorsApply/.test(mn), 'the Silph shutters have their harvested table');
-	A(/0x24/.test(mn) && /sootsack/.test(mn), 'ashy grass feeds the soot sack');
+	const ash = fs.readFileSync(path.join(ROOT, 'overworld/ash.js'), 'utf8');
+	A(/0x24/.test(ash) && /sootsack/.test(ash) && /ashStep\(\)/.test(mn), 'ashy grass feeds the soot sack');
 	const sv = fs.readFileSync(path.join(ROOT, 'overworld/services.js'), 'utf8');
-	A(/bikeshop/.test(sv) && /glassblower/.test(sv), 'the bike shops and the workshop carry zones');
+	A(/bikeshop/.test(sv), 'the bike shops carry their zones');
 	A(/'magepunk_flute_v1'/.test(fs.readFileSync(path.join(ROOT, 'site/owreset.js'), 'utf8')), 'the flute joins the save inventory');
 }
 
@@ -162,7 +163,10 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 			const p = ow.player;
 			p.tx = 2; p.ty = 4; p.px = 2 * 16; p.py = 4 * 16; p.facing = 'up';
 			ow.interact();
-			return { sack: ow.Bag.count('sootsack'), spoke: ow.dialog.blocking };
+		}).then(async () => {   // (his own script since 2026-12-28: he talks, then hands it over)
+			for (let i = 0; i < 40 && !await page.evaluate(() => window.__ow.Bag.count('sootsack')); i++) { await page.keyboard.press('z'); await new Promise(r => setTimeout(r, 130)); }
+			for (let i = 0; i < 40 && await page.evaluate(() => window.__ow.cutscene.blocking && !window.__ow.dialog.blocking); i++) await new Promise(r => setTimeout(r, 60));
+			return page.evaluate(() => ({ sack: window.__ow.Bag.count('sootsack'), spoke: window.__ow.dialog.blocking }));
 		});
 		A(glass.sack === 1 && glass.spoke, 'the glassblower hands over the SOOT SACK');
 		await closeDialog();
@@ -178,16 +182,19 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 		A(ashy > 20, `Route 113's ashy grass survives in the attributes (${ashy} tiles)`, String(ashy));
 		const blown = await page.evaluate(async () => {
 			const ow = window.__ow;
-			const ev = ow.miscEvents(); ev.ash = 600; // walked plenty
+			const ev = ow.miscEvents(); ev.ash = 1100; // walked plenty
 			localStorage.setItem('magepunk_events_v1', JSON.stringify(ev));
 			await ow.moveToMap('Route113_GlassWorkshop', 3, 5);
 			const p = ow.player;
 			p.tx = 2; p.ty = 4; p.px = 2 * 16; p.py = 4 * 16; p.facing = 'up';
-			ow.interact(); // offers the finest affordable: the WHITE FLUTE (500)
-			return ow.dialog.blocking;
+			ow.interact();   // his own script since 2026-12-28 (glass_workshop_test buys from him): his list opens
+			return ow.dialog.blocking || ow.cutscene.blocking;
 		});
-		A(blown, 'with 600 ash, the kiln offer comes');
-		await closeDialog('z');
+		A(blown, 'with 1100 ash, he looks into the SOOT SACK');
+		const listed = () => page.evaluate(async () => (await import('/overworld/choice.js')).choiceMenu.open);
+		for (let i = 0; i < 40 && !await listed(); i++) { await page.keyboard.press('z'); await new Promise(r => setTimeout(r, 130)); }
+		for (let i = 0; i < 3; i++) { await page.keyboard.press('ArrowDown'); await new Promise(r => setTimeout(r, 90)); }
+		for (let i = 0; i < 60 && await page.evaluate(() => !window.__ow.Bag.count('whiteflute') || window.__ow.dialog.blocking || window.__ow.cutscene.blocking); i++) { await page.keyboard.press('z'); await new Promise(r => setTimeout(r, 130)); }
 		const flute = await page.evaluate(() => {
 			const ow = window.__ow;
 			const o = { white: ow.Bag.count('whiteflute'), ashLeft: ow.miscEvents().ash };
@@ -198,7 +205,7 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 			o.state = JSON.parse(localStorage.getItem('magepunk_flute_v1') || 'null');
 			return o;
 		});
-		A(flute.white === 1 && flute.ashLeft === 100, 'the WHITE FLUTE is blown from 500 ash', JSON.stringify(flute));
+		A(flute.white === 1 && flute.ashLeft === 100, 'the WHITE FLUTE is blown from 1000 ash', JSON.stringify(flute));
 
 		A(errors.length === 0, 'no uncaught page errors', errors.slice(0, 3).join(' | '));
 	} catch (e) {

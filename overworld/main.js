@@ -121,7 +121,7 @@ import {
 } from './ow_screens.js';
 // ow_fieldmoves.js: ow_fieldmoves.js — field systems: the Mach Bike, Silph Co locked doors, the Route 113 glass workshop, Dive, and the HM field moves.
 import {
-	HM_FIELD, SILPH_DOORS, bikeShopTalk, diveTo, fieldMovesOf, glassBlowerTalk, openPartyAction,
+	HM_FIELD, SILPH_DOORS, bikeShopTalk, diveTo, fieldMovesOf, openPartyAction,
 	silphDoorAt, silphDoorsApply, toggleBike, useFieldMove,
 } from './ow_fieldmoves.js';
 // ow_legendaries.js: ow_legendaries.js — the static legendary encounters and the Hoenn legendary-awakening chain.
@@ -1050,7 +1050,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		get hillRun() { return S.hillRun; }, set hillRun(v) { S.hillRun = v; }, hillReceptionTalk, hillPrizeTalk, hillWarp, hillPrepFloor, hillGuardAt, startHillBattle, hillGuardsLeft, HILL_FLOORS,
 		miscEvents, museumBackfill, museumPaintTalk, museumCuratorTalk, drawMuseum, ruinsWordTalk, fossilPick, fossilUnderpassTalk, fossilManiacTalk, generatorTalk, MUSEUM_PAINTINGS, FOSSIL_MONS,
 		useGadget, HM_FIELD, dexList, dexKey, HEADBUTT_MAPS, HEADBUTT_SETS,
-		toggleBike, bikeShopTalk, glassBlowerTalk, silphDoorsApply, silphDoorAt, SILPH_DOORS, get fluteState() { return S.fluteState; }, set fluteState(v) { S.fluteState = v; },
+		toggleBike, bikeShopTalk, silphDoorsApply, silphDoorAt, SILPH_DOORS, get fluteState() { return S.fluteState; }, set fluteState(v) { S.fluteState = v; },
 		momTalk, MOM_SCRIPTS, drawWaterAnim,
 		Story, get cutscene() { return cutscene; }, startCutscene, npcById, maybeIntroCutscene, starterMenu,
 		runScriptLabel, checkCoordTrigger, checkOnFrame, cutsceneCtx, syncStoryVars, seedCrystalEvents,

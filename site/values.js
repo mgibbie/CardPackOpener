@@ -77,12 +77,13 @@ export const UNTRADEABLE_KINDS = Object.freeze(['key', 'hm', 'form', 'charm']);
  *  - Adamant / Lustrous Orb and the Primal orbs: a legendary's own held item; 10,000 P, as a Mega Stone.
  *  - Alola / Galar / Hisui Charm: steer an evolution to a regional form, held, never used up; 5,000 P (an Ability Capsule).
  *  - Odd Keystone: summons Spiritomb; 2,100 P, its usual price.
- *  - White / Black Flute: a reusable 250-step lure / repel; 1,000 P. Blue Flute: wakes its holder, a Chesto Berry's worth.
+ *  - White / Black Flute: a reusable 250-step lure / repel; 1,000 P. Blue / Yellow / Red Flute: a cure
+ *    for sleep / confusion / infatuation that is never used up; the first keeps the Chesto Berry's worth it was given when it woke its holder once.
  */
 export const NO_PRICE = Object.freeze({
 	masterball: 50000, sportball: 600, fullrestore: 3000, ppup: 9800, ppmax: 29400, luckyegg: 10000, amuletcoin: 10000,
 	adamantorb: 10000, lustrousorb: 10000, redorb: 10000, blueorb: 10000, alolacharm: 5000, galarcharm: 5000, hisuicharm: 5000,
-	oddkeystone: 2100, whiteflute: 1000, blackflute: 1000, blueflute: 100,
+	oddkeystone: 2100, whiteflute: 1000, blackflute: 1000, blueflute: 100, yellowflute: 100, redflute: 100,
 });
 /** An id the bag can hold that ITEMS does not define (a pickup from the decomp's scripts): a TM is a TM's usual 3,000 P,
  *  a few well-known valuables have their usual price, and anything else 1,000 P. One that reads like a key or story

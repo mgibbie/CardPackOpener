@@ -37,6 +37,7 @@ MAPS = {
         'NavelRock_Top': ['HoOh'],
         'Route111': ['CheckSetSandstorm', 'SetSandstorm', 'SunTrigger', 'SandstormTrigger'],
         'Route113': ['CheckSetAshWeather'],
+        'Route113_GlassWorkshop': None,    # the glass worker: what each piece is called, what it costs, and the chair and desk
         'Route120': ['SetWeather', 'SetCloudyWeather', 'SetSunnyWeather', 'SetRainyWeather'],
         'SeafloorCavern_Room9': ['ArchieAwakenKyogre'],
         'SkyPillar_Outside': ['WallaceScene'],

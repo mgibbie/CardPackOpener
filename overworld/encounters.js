@@ -90,9 +90,11 @@ export class Encounters {
 		// what gen 3 does. Routes keep the grass-only rule, because they have grass.
 		// FRLG maps say per tile (the metatile's encounter type), so they follow the
 		// decomp exactly: Route 17's road (no grass behavior anywhere on the map)
-		// used to fall through to the no-grass rule and roll on every tile.
+		// used to fall through to the no-grass rule and roll on every tile. Hoenn's and
+		// Sinnoh's go by the behavior's encounter flag, and a diver meets the WATER table
+		// in the seaweed.
 		const enc = world.encounterTypeAt ? world.encounterTypeAt(tx, ty) : null;
-		const kind = surfing && world.isSurfable(tx, ty) ? 'water'
+		const kind = enc === 'underwater' || (surfing && enc !== 'calm' && world.isSurfable(tx, ty)) ? 'water'
 			: enc != null ? (!surfing && enc === 'land' ? 'land' : null)
 			: world.isTallGrass(tx, ty) ? 'land'
 			: (!surfing && !world.hasTallGrass()) ? 'land'

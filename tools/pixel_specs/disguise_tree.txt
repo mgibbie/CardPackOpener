@@ -1,0 +1,45 @@
+# An ORIGINAL drawing: a board painted as a tree, which a NINJA BOY stands behind. The wooden edge down its right side gives it away.
+size 16 32
+. = clear
+K = #183010
+d = #315a18
+g = #5a9c31
+l = #9cde52
+h = #d6ff9c
+b = #63424a
+t = #947363
+w = #d6b584
+e = #a57b52
+frame
+.....KKKKKK.....
+...KKglllgdKK...
+..KglhhllgggdKe.
+.KglhhllgggdgdKe
+.KglhllggdggdgKe
+KgllhlggggdgdddK
+KglllgKlggKdggdK
+KdgggKdglgdKgddK
+KddKKdglhlgdKKdK
+.KKdglhhllggdKwe
+.KdglhhlllggddKe
+KdglhhllgggdgddK
+KgllhllggdggdgdK
+KgllllgggggdgddK
+KglgllKlggKdggdK
+KdggKKdglgdKKddK
+KddKKdglhlgdKKdK
+.KKdglhhllggdKwe
+.KdglhhlllggddKe
+KdglhhllgggdgddK
+KgllhllggdggdgdK
+KgllllgggggdgddK
+KglgllggggdgdgdK
+KdgglgdggdgddddK
+KddggdKdgdKdddKe
+.KddKKKddKKKdKwe
+..KKeKbttbKeKKwe
+...wwKbttbKwwwwe
+...wwKbtbbKwwwwe
+..KKKbbttbbKKKwe
+.KbbbbtbbtbbbbKe
+..KKKKKKKKKKKKK.

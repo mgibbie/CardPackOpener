@@ -15,8 +15,9 @@ import { sfx } from './sound.js';
 // ---------- water animation ----------
 // The map renders ONCE into cached canvases, so water sat frozen in every
 // region. This re-draws each visible surfable tile from that cache with a
-// GB-style 1px horizontal wobble (4 phases, wrap-around slices) — the sea
-// moves again without any new art. Drawn after the bottom layer and before
+// GB-style 1px horizontal wobble (4 phases) — the sea moves again without any
+// new art. The column a tile gives up is its NEIGHBOUR's, never its own from the
+// other side: wrapped, a pond's bank was cut by a seam down every tile. Drawn after the bottom layer and before
 // the top, so bridges stay above the ripple.
 const WATER_PHASE = [0, 1, 0, -1];
 export function drawWaterAnim(ctx, camX, camY, forceOff) {
@@ -33,14 +34,7 @@ export function drawWaterAnim(ctx, camX, camY, forceOff) {
 		for (let tx = x0; tx <= x1; tx++) {
 			if (!world.isSurfable(tx, ty)) continue;
 			const sx = tx * META, sy = ty * META, dx = tx * META - camX, dy = ty * META - camY;
-			if (off > 0) {
-				ctx.drawImage(src, sx, sy, META - off, META, dx + off, dy, META - off, META);
-				ctx.drawImage(src, sx + META - off, sy, off, META, dx, dy, off, META);
-			} else {
-				const o = -off;
-				ctx.drawImage(src, sx + o, sy, META - o, META, dx, dy, META - o, META);
-				ctx.drawImage(src, sx, sy, o, META, dx + META - o, dy, o, META);
-			}
+			ctx.drawImage(src, sx - off, sy, META, META, dx, dy, META, META);
 		}
 	}
 }

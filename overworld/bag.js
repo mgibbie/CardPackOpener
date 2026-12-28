@@ -21,10 +21,13 @@ export const ITEMS = {
 	// dug from the Shoal Cave at low tide; four of each make the SHELL BELL
 	shoalsalt:   { name: 'SHOAL SALT',   price: 20,  kind: 'sell' },
 	shoalshell:  { name: 'SHOAL SHELL',  price: 20,  kind: 'sell' },
-	// the glassblower's ash-blown wares (Route 113): the BLUE FLUTE wakes its
-	// holder, the WHITE/BLACK flutes are reusable field melodies that lure or
-	// hush wild POKeMON for 250 steps
-	blueflute:   { name: 'BLUE FLUTE',   price: 0, kind: 'held', held: { cure: 'slp' } },
+	// the glass worker's wares (Route 113), none ever used up: the BLUE one wakes a
+	// POKeMON, the YELLOW one ends confusion and the RED one infatuation; the
+	// WHITE/BLACK ones are field melodies that lure or hush wild POKeMON for 250
+	// steps. (A BLUE FLUTE given to hold before 2026-12-28 still wakes its holder.)
+	blueflute:   { name: 'BLUE FLUTE',   price: 0, kind: 'cure', cures: 'slp', reusable: true, held: { cure: 'slp' } },
+	yellowflute: { name: 'YELLOW FLUTE', price: 0, kind: 'cure', cures: 'confusion', reusable: true },
+	redflute:    { name: 'RED FLUTE',    price: 0, kind: 'cure', cures: 'attract', reusable: true },
 	whiteflute:  { name: 'WHITE FLUTE',  price: 0, kind: 'flute', mode: 'white', steps: 250 },
 	blackflute:  { name: 'BLACK FLUTE',  price: 0, kind: 'flute', mode: 'black', steps: 250 },
 	greatball:   { name: 'GREAT BALL',   price: 600,  kind: 'ball', mult: 1.5 },

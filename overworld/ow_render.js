@@ -8,6 +8,7 @@ import * as Settings from './settings.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { decoGhostAt } from './ow_decor.js';
 import { mapWeatherNow } from './ow_weather.js';
+import { drawAshPuff } from './trainer_cover.js';
 import { REDUCED_MOTION_OW } from './ow_fade.js';
 
 
@@ -146,14 +147,16 @@ export function drawDayNightTint(context) {
 // rustle when you step into tall/long grass, and a fading footprint pair when
 // you step in deep sand / ashy grass. Purely cosmetic, screen-decay by real
 // time, camera-relative, capped, REDUCED_MOTION-silent.
-export const stepFx = []; // { kind:'rustle'|'print', tx, ty, born, facing }
-const MB_DEEP_SAND = 0x0c, MB_ASHGRASS = 0x24; // desert floor (Route 111) + ashy grass (Route 113)
+export const stepFx = []; // { kind:'rustle'|'print'|'ash', tx, ty, born, facing, snow }
+const MB_ASHGRASS = 0x24;
+const PRINTS = new Set([0x06, 0x21, 0x25]);   // deep sand (ROUTE 111's desert), a beach's sand, and the footprints tile (SINNOH's snow)
 export function spawnStepFx() {
 	if (REDUCED_MOTION_OW || !world.current) return;
 	const b = world.behaviorAt(player.tx, player.ty);
 	const now = performance.now();
 	if (world.isTallGrass(player.tx, player.ty)) stepFx.push({ kind: 'rustle', tx: player.tx, ty: player.ty, born: now });
-	else if (b === MB_DEEP_SAND || b === MB_ASHGRASS) stepFx.push({ kind: 'print', tx: player.tx, ty: player.ty, born: now, facing: player.facing });
+	else if (b === MB_ASHGRASS) stepFx.push({ kind: 'ash', tx: player.tx, ty: player.ty, born: now });
+	else if (!world.current.map?._crystal_tileset && PRINTS.has(b)) stepFx.push({ kind: 'print', tx: player.tx, ty: player.ty, born: now, facing: player.facing, snow: world.current.layout?.secondary_tileset === 'gTileset_Snowpoint' });
 	if (stepFx.length > 40) stepFx.splice(0, stepFx.length - 40);
 }
 // footprints go down with the ground (under sprites); rustle goes over feet.
@@ -161,20 +164,21 @@ export function drawStepFx(ctx, camX, camY, kind) {
 	const now = performance.now();
 	for (let i = stepFx.length - 1; i >= 0; i--) {
 		const f = stepFx[i];
-		const life = f.kind === 'print' ? 4500 : 260;
+		const life = f.kind === 'print' ? 4500 : f.kind === 'ash' ? 420 : 260;
 		const t = (now - f.born) / life;
 		if (t >= 1) { if (kind === 'rustle') stepFx.splice(i, 1); continue; } // one pass owns removal
-		if (f.kind !== kind) continue;
+		if ((f.kind === 'print') !== (kind === 'print')) continue;
 		const bx = f.tx * META - camX, by = f.ty * META - camY, cx = bx + META / 2, cy = by + META / 2;
 		if (f.kind === 'print') {
 			ctx.save();
 			ctx.globalAlpha = 0.4 * (1 - t);
-			ctx.fillStyle = '#5a4a34';
+			ctx.fillStyle = f.snow ? '#6a7a94' : '#5a4a34';
 			const off = { down: [-3, 2], up: [3, -2], left: [2, 3], right: [-2, 3] }[f.facing] || [0, 3];
 			ctx.fillRect(Math.round(cx - 3 + off[0]), Math.round(cy + off[1]), 2, 3);
 			ctx.fillRect(Math.round(cx + 1 + off[0]), Math.round(cy + off[1]), 2, 3);
 			ctx.restore();
-		} else { // rustle: a quick low puff of pale-green flecks
+		} else if (f.kind === 'ash') drawAshPuff(ctx, bx, by, t, 0.6);
+		else { // rustle: a quick low puff of pale-green flecks
 			const k = Math.sin(Math.min(1, t) * Math.PI); // 0→1→0
 			ctx.save();
 			ctx.globalAlpha = 0.8 * k;
