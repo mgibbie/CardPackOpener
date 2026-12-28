@@ -6,6 +6,7 @@
 import { safeLoad, safeSave } from './safestore.js';
 import { STD_OF, STD_TEXT } from './crystal_stds.js';
 import { SCENE_SET } from './crystal_scenes.js';
+import { brailleText } from './braille.js';
 import { CRYSTAL_CONSTANTS, ITEM_NUMBERS, MAP_CONSTANTS, SCRIPT_CONSTANTS } from './script_constants.js';
 const KEY = 'magepunk_story';
 const META = 16;
@@ -128,9 +129,13 @@ export function getStoredFlag(f) { return !!store.flags[f]; }
 // (each checks the CURRENT stored value first, so a no-op costs no serialising)
 export function setFlag(f) { sync(); if (store.flags[f] === true) return; mutate(s => { s.flags[f] = true; }); }
 export function clearFlag(f) { sync(); if (!(f in store.flags)) return; mutate(s => { delete s.flags[f]; }); }
-export function getVar(v) { return store.vars[v] || 0; }
+// a var that stands for something the game keeps elsewhere (ash.js): `get` is given the stored value, `set` runs beside the store
+const mirrors = {};
+export function mirrorVar(v, { get, set }) { mirrors[v] = { get, set }; }
+export const getStoredVar = v => store.vars[v] || 0;
+export function getVar(v) { const m = mirrors[v]?.get; return m ? m(store.vars[v] || 0) : store.vars[v] || 0; }
 export function hasVar(v) { return Object.prototype.hasOwnProperty.call(store.vars, v); }
-export function setVar(v, val) { sync(); if (Object.prototype.hasOwnProperty.call(store.vars, v) && store.vars[v] === val) return; mutate(s => { s.vars[v] = val; }); }
+export function setVar(v, val) { mirrors[v]?.set?.(val); sync(); if (Object.prototype.hasOwnProperty.call(store.vars, v) && store.vars[v] === val) return; mutate(s => { s.vars[v] = val; }); }
 export function resetStory() { store = fresh(); if (safeSave(KEY, store)) storeRaw = readRaw(); }
 
 // ---------- object visibility ----------
@@ -680,6 +685,11 @@ export class Cutscene {
 					if (!op.animate) { ctx.setFlashLevel?.(op.level); break; }
 					if (ctx.animateFlash?.(op.level) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
 					break;
+				// a floor switch: whoever stands on its colour is carried along (ow_tiles.js)
+				case 'rotatetiles':
+					if (ctx.rotateTiles?.(op.colour) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
+					break;
+				case 'setweather': ctx.setSky?.(op.weather); break;
 				case 'coincount': setVar(op.store, ctx.coins?.() ?? 0); break;
 				case 'slots': if (ctx.slots?.() === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break;
 				case 'getplayerxy': setVar(op.x, ctx.player?.tx ?? 0); setVar(op.y, ctx.player?.ty ?? 0); break;
@@ -1062,6 +1072,8 @@ const WARP_NOT_A_MAP = /^(UP|DOWN|LEFT|RIGHT|NONE)$/;
 const LOOKS_LIKE_A_LABEL = /^[A-Za-z_.][A-Za-z0-9_.]*$/;
 function resolveText(ctx, ref) {
 	let s = ref;
+	const wall = typeof ref === 'string' && brailleText(ref);   // one written in dots
+	if (wall) return wall;
 	if (ctx.strings && ctx.strings[ref] != null) s = ctx.strings[ref];
 	else if (ctx.common && ctx.common[ref] != null) s = ctx.common[ref];
 	else if (typeof ref === 'string' && LOOKS_LIKE_A_LABEL.test(ref)) return '...';

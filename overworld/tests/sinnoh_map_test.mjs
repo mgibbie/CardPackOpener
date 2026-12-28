@@ -133,15 +133,21 @@ try {
 
 	/** Walk to a tile by the shortest way there is, as held keys would. */
 	const walkTo = async (page, tx, ty) => {
-		const dirs = await page.evaluate((tx, ty) => {
+		await walk(page, []);   // (the ice may have you still)
+		const dirs = await page.evaluate(async (tx, ty) => {
+			const { groundAt } = await import('/overworld/forced_moves.js');
 			const ow = window.__ow, w = ow.world, p = ow.player, D = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 			const from = new Map([[p.tx + ',' + p.ty, null]]), q = [[p.tx, p.ty]], warps = new Set((w.warps || []).map(v => v.x + ',' + v.y));
 			while (q.length) {
 				const [x, y] = q.shift();
 				if (x === tx && y === ty) { const out = []; let k = x + ',' + y; while (from.get(k)) { const [pk, d] = from.get(k); out.unshift(d); k = pk; } return out; }
 				for (const [d, [dx, dy]] of Object.entries(D)) {
-					const a = x + dx, b = y + dy, k = a + ',' + b;
-					if (from.has(k) || !w.isPassable(a, b) || ow.npcs.npcBlocks(a, b) || ow.items.fieldObjAt?.(a, b) || (warps.has(k) && !(a === tx && b === ty))) continue;
+					const open = (a, b) => w.isPassable(a, b) && !ow.npcs.npcBlocks(a, b) && !ow.items.occupied(a, b);
+					let a = x + dx, b = y + dy;
+					if (!open(a, b)) continue;
+					while (groundAt(w, a, b)?.kind === 'ice' && !warps.has(a + ',' + b) && open(a + dx, b + dy)) { a += dx; b += dy; }   // over ice you go on to the end
+					const k = a + ',' + b;
+					if (from.has(k) || (warps.has(k) && !(a === tx && b === ty))) continue;
 					from.set(k, [x + ',' + y, d]); q.push([a, b]);
 				}
 			}
@@ -180,6 +186,10 @@ try {
 		// (in by the stair from 1F)
 		const top = await stairOf(page, 'MAP_SINNOH_SNOWPOINT_TEMPLE_1F'); await page.evaluate(([x, y]) => window.__ow.player.setTile(x, y + 1), top);
 		for (const [f] of down) {
+			if (f === 'B4F') {   // the FULL HEAL lies in the one way over the ice: taken, you slide on past where it lay
+				await walkTo(page, 13, 19); await face(page, 'left'); await press(page);
+				A(await waitFor(async () => { if (await page.evaluate(() => !window.__ow.gateReport().blockedBy && !window.__ow.items.occupied(12, 19))) return true; await press(page); return false; }, 10000), 'the FULL HEAL on the ice of B4F is picked up');
+			}
 			const to = 'MAP_SINNOH_SNOWPOINT_TEMPLE_' + next[f], s = await stairOf(page, to), r = await walkTo(page, ...s);
 			A(r.map === to, `the stair on ${f} leads down to ${next[f]}`, r);
 			if (r.map !== to) return done(page, 'in the temple');

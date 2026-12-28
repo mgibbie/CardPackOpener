@@ -106,9 +106,9 @@ try {
 			const s = await page.evaluate(() => { const W = window.__ow;
 				if (W.battle.blocking) { try { W.battle.key('z'); } catch (e) {} return 'b'; }
 				if (W.dialog.blocking) { (window.__said = window.__said || []).push(JSON.stringify(W.dialog.pages || '')); W.dialog.key('z'); return 'd'; }
-				if (W.cutscene.blocking) return 'c';
+				if (W.cutscene.blocking || W.trainers.engaging) return 'c';   // (engaging: coming up through the ash first)
 				return 'idle'; });
-			if (s === 'idle') { await sleep(300); if (await page.evaluate(() => { const W = window.__ow; return !W.battle.blocking && !W.dialog.blocking && !W.cutscene.blocking; })) return; }
+			if (s === 'idle') { await sleep(300); if (await page.evaluate(() => { const W = window.__ow; return !W.battle.blocking && !W.dialog.blocking && !W.cutscene.blocking && !W.trainers.engaging; })) return; }
 			await sleep(40);
 		}
 	};

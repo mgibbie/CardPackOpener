@@ -167,9 +167,6 @@ function specFor(mapId) {
 	if (BIKE_SHOPS[mapId]) {
 		return { sprites: [], zones: [{ kind: 'bikeshop', tiles: BIKE_SHOPS[mapId] }], solid: [] };
 	}
-	if (mapId === 'MAP_ROUTE113_GLASS_WORKSHOP') {
-		return { sprites: [], zones: [{ kind: 'glassblower', tiles: [[2, 3], [2, 4], [3, 3]] }], solid: [] };
-	}
 	if (MISC_VENUES[mapId]) {
 		const zones = Object.entries(MISC_VENUES[mapId]).map(([kind, tiles]) => ({ kind, tiles }));
 		return { sprites: [], zones, solid: [] };

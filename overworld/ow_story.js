@@ -3,6 +3,7 @@
 import { crystalParty } from './crystal_parties.js';
 import { givePhone, runPhoneSpecial } from './phone.js';
 import * as Badges from './badges.js';
+import { ashFalls, ashHeld } from './ash.js';
 import * as Bag from './bag.js';
 import { buildMon as battleBuildMon, statsFor } from './battle.js';
 import { INIT_EVENTS } from './crystal_init_events.js';
@@ -13,7 +14,7 @@ import * as Frontier from './frontier.js';
 import { runFrontierSpecial } from './ow_frontier_town.js';
 import { sinnohDexCounts } from './sinnoh_dex.js';
 import * as Daycare from './daycare.js';
-import { getImage, scriptBool } from './engine.js';
+import { getImage, META, scriptBool } from './engine.js';
 import * as Story from './events.js';
 import { choiceMenu, startChoice } from './choice.js';
 import { scrollOptions } from './scroll_multichoice.js';
@@ -63,6 +64,7 @@ import { checkRelicanthWailord, shouldDoBrailleRegicePuzzle } from './braille_pu
 import { ensurePersonality, isMirageIslandPresent, lotteryTicket, lottoTicketString, mirageRndAsOf, pickLotteryTicket, updatePerDay, updateShoalTideFlag } from './time_events.js';
 import { setInvisibleMirageTowerMetatiles, setMirageTowerVisibility } from './mirage.js';
 import { setIcefallCaveCrackedIceMetatiles } from './icefall_ice.js';
+import { setSky, skyOutOfDoors } from './ow_weather.js';
 import { layGymIce } from './gym_ice.js';
 import * as RotatingGates from './rotating_gates.js';
 import { startScreenShake } from './ow_render.js';
@@ -543,6 +545,7 @@ export async function runMapSetupScripts(isBoot, opts) {
 	expireDailyFlags(travel);
 	syncRocketTakeover();             // the Radio Tower takeover's flags + 5F scene, before this map's coord events read them
 	world.restoreLockedCells();      // a reloaded map starts from its layout's doors, as the GBA's does
+	ashFalls();                      // ...and ROUTE 113's grass is ashy again (ash.js)
 	const evs = world.current?.map?.object_events || [];
 	const vis = () => evs.map(ev => (Story.objectHiddenByFlag(ev) ? 1 : 0) + (/^Sinnoh/.test(world.current.name) && /GFX_VAR_/.test(ev.graphics_id || '') ? objectGfx(ev) : '')).join('');   // (who a VAR person is, too: ON_TRANSITION dresses them)
 	const before = vis();
@@ -729,6 +732,7 @@ export function checkCoordTrigger() {
 	const evs = world.current.map.coord_events || [];
 	for (const e of evs) {
 		if (+e.x !== player.tx || +e.y !== player.ty) continue;
+		if (e.type === 'weather') { setSky(e.weather); continue; }   // the edge of the rain, the ash, the cloud
 		if (e.var && e.var !== '0' && Story.getVar(e.var) !== parseInt(e.var_value, 10)) continue;
 		if (e.script && S.mapScripts[e.script]) {
 			if (plotBlocked(e.script)) continue; // never runs here (see plotBlocked)
@@ -737,6 +741,8 @@ export function checkCoordTrigger() {
 				if (loadFiredPlot().has(once)) continue; // this plot beat already played
 				markPlotFired(once);                     // mark at fire-start (both trigger tiles share the key)
 			}
+			// (a script that runs as you pass, without stopping you: MT. PYRE's fog, ROUTE 111's sand)
+			if (e.var === 'TRIGGER_RUN_IMMEDIATELY') { runScriptLabel(e.script); if (cutscene.blocking) return true; continue; }
 			return runScriptLabel(e.script);
 		}
 	}
@@ -1365,7 +1371,8 @@ export function runSpecial(name, store, op) {
 		case 'ShowScrollableMultichoice': {
 			const sc = scrollOptions(Story.getVar('VAR_0x8004'));
 			if (!sc) return;
-			return startChoice({ options: sc.options, list: sc.name, ignoreB: false, default: 0, promptText: /^SCROLL_MULTI_BF_(?!RECEPTIONIST)/.test(sc.name) ? `You have ${Frontier.getBP()} BP.` : undefined });
+			return startChoice({ options: sc.options, list: sc.name, ignoreB: false, default: 0, promptText: /^SCROLL_MULTI_BF_(?!RECEPTIONIST)/.test(sc.name) ? `You have ${Frontier.getBP()} BP.`
+				: sc.name === 'SCROLL_MULTI_GLASS_WORKSHOP_VENDOR' ? `You have ${ashHeld()} ash.` : undefined });
 		}
 		// FireRed's elevators (field_specials.c). The floor you are on is the
 		// dynamic warp the elevator's door remembered when you walked in. None of
@@ -1479,9 +1486,13 @@ export function runSpecial(name, store, op) {
 			startScreenShake(Math.max(200, Math.min(3000, n * Math.max(1, d) * 17)), Story.getVar('VAR_0x8005') | 0, Story.getVar('VAR_0x8004') | 0, Math.max(1, d) * 17);
 			return;
 		}
+		// SEAFOAM B4F: the current puts whoever fell in it ashore (CreateStopSurfingTask, one tile north)
+		case 'SeafoamIslandsB4F_CurrentDumpsPlayerOnLand': player.facing = 'up'; player.surfing = false; player.beginMove(player.tx, player.ty - 1, META, true); return specialWait(400);
 		// SHOAL CAVE: the tide, latched as you come in from outdoors (time_events.js)
 		case 'UpdateShoalTideFlag': if (updateShoalTideFlag(world.lastWarpSource?.mapType)) S.shoalTideLatched = true; return;
 		// Sootopolis Gym, and SINNOH's Snowpoint Gym after it: the ice whole, the stairs shut (gym_ice.js)
+		case 'SetRoute119Weather': skyOutOfDoors('ROUTE119_CYCLE'); return;
+		case 'SetRoute123Weather': skyOutOfDoors('ROUTE123_CYCLE'); return;
 		case 'SetSootopolisGymCrackedIceMetatiles': layGymIce(world); return;
 		// FireRed's Icefall Cave 1F ON_LOAD: re-crack the ice you stepped on (icefall_ice.js)
 		case 'SetIcefallCaveCrackedIceMetatiles': setIcefallCaveCrackedIceMetatiles(world, Story.getFlag); return;

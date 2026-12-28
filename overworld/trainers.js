@@ -7,6 +7,7 @@ import { buildMon } from './battle.js';
 import { safeLoad, safeSave } from './safestore.js';
 import { objectHiddenByFlag } from './events.js';
 import { TRAINER_GROUP } from './trainer_pairs.js';
+import { coverOf, drawCover, hopOf, readyCover, showsTrainer, REVEAL_TIME } from './trainer_cover.js';
 import { at as swapAt } from './species_swaps.js';   // the owner's species swaps (trainer:<script>:<slot>, all:<species>)
 
 const FACE_OF = {
@@ -192,7 +193,9 @@ class Trainer {
 		this.px = ev.x * META; this.py = ev.y * META;
 		this.facing = FACE_OF[ev.movement_type] || 'down';
 		this.range = parseInt(ev.trainer_sight_or_berry_tree_id, 10) || 0;
-		this.seeAll = ev.trainer_type === 'TRAINER_TYPE_SEE_ALL_DIRECTIONS';
+		this.seeAll = ev.trainer_type === 'TRAINER_TYPE_SEE_ALL_DIRECTIONS' || ev.trainer_type === 'TRAINER_TYPE_BURIED';
+		this.cover = coverOf(ev); this.reveal = 0;   // hidden in ash or behind a board until they notice you (trainer_cover.js)
+		readyCover(this.cover);
 		this.exclaim = 0;
 	}
 
@@ -202,7 +205,8 @@ class Trainer {
 		let frame = stills[this.facing];
 		if (frame >= this.frames) frame = 0;
 		const x = Math.round(this.px - camX), y = Math.round(this.py - 16 - camY);
-		drawSheetFrame(ctx, this.img, frame, this.px, this.py, camX, camY, this.facing === 'right');
+		if (!this.cover || showsTrainer(this.cover, this.reveal)) drawSheetFrame(ctx, this.img, frame, this.px, this.py - (this.cover ? hopOf(this.cover, this.reveal) : 0), camX, camY, this.facing === 'right');
+		if (this.cover) drawCover(ctx, this.cover, this.reveal, this.px, this.py, camX, camY);
 		if (this.exclaim > 0) {
 			ctx.fillStyle = '#fff';
 			ctx.fillRect(x + 4, y - 11, 8, 10);
@@ -222,7 +226,7 @@ export class Trainers {
 		this.list = [];
 		this.data = null;
 		this.gfx = null;
-		this.engagement = null; // { trainer, phase: 'exclaim'|'walk', t }
+		this.engagement = null; // { trainer, phase: 'exclaim'|'reveal'|'walk', t }
 		this.onEngage = null;   // set by main.js
 		this.spawnFlagged = null; // set by main.js: predicate to un-hide villain-grunt events during a beat
 		this.reloadDefeated();
@@ -368,12 +372,14 @@ export class Trainers {
 			if (img && !this.list.some(o => o.ev === ev)) {
 				const t = new Trainer(ev, img); if (claimedByBeat) t.villain = true;
 				if (hidden) t.forceShown = true;   // spawned in spite of its flag: ow_objsync leaves it be
+				this.place?.(t);
 				this.list.push(t);
 				adoptLateSprite(t, late, o => { this.list = this.list.filter(x => x !== o); });
 			}
 		}));
 		if (gen !== this._loadGen) return;
 		this.recomputeDupBases();
+		for (const t of this.list) if (t.cover && this.isDefeated(t)) t.cover = null;
 	}
 
 	// which base ids appear more than once on THIS map? Only those need the
@@ -403,10 +409,17 @@ export class Trainers {
 		return this.list.find(t => !t.hidden && t.tx === tx && t.ty === ty && elevCompatible(elev, Number(t.ev?.elevation) || 0)) || null;
 	}
 
+	// a stuck approach given up (ow_loop.js's watchdog): nobody is left half out of hiding
+	letGo() {
+		if (this.engagement) this.engagement.trainer.cover = null;
+		this.engagement = null;
+	}
+
 	// talk-to engagement (Z in front of any trainer, incl. sight range 0)
 	talkTo(t, playerFacing) {
 		if (this.engagement) return;
 		t.facing = { up: 'down', down: 'up', left: 'right', right: 'left' }[playerFacing] || t.facing;
+		if (t.cover) { this.engagement = { trainer: t, phase: 'reveal', t: 0, steps: 0, dir: t.facing }; return; }   // out of hiding first
 		this.onEngage?.(t);
 	}
 
@@ -453,6 +466,7 @@ export class Trainers {
 			// clear FIRST: unfreezing the player is the point, and it must not depend
 			// on the hand-off below succeeding
 			this.engagement = null;
+			t.cover = null;
 			try {
 				const d = DIRS[e.dir];
 				if (d && Number.isFinite(e.steps)) {
@@ -467,7 +481,12 @@ export class Trainers {
 			return;
 		}
 		if (e.phase === 'exclaim') {
-			if (e.t > 0.9) { e.phase = 'walk'; e.t = 0; }
+			if (e.t > 0.9) { e.phase = t.cover ? 'reveal' : 'walk'; e.t = 0; }
+			return;
+		}
+		if (e.phase === 'reveal') {
+			t.reveal = Math.min(1, e.t / REVEAL_TIME[t.cover]);
+			if (t.reveal >= 1) { t.cover = null; e.phase = 'walk'; e.t = 0; }
 			return;
 		}
 		if (e.phase === 'walk') {

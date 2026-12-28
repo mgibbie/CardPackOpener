@@ -182,7 +182,7 @@ export const POSTGAME_LEGENDS = {
 	'MAP_SAFARI_ZONE_WEST': { species: 'ironmoth', dex: 994, level: 66, x: 27, y: 30,
 		flag: 'legend_caught_ironmoth', requires: () => Badges.isChampion('KANTO'),
 		intro: 'You are not alone down here. IRON MOTH steps out of the shadow.' },
-	'MAP_SEAFLOOR_CAVERN_ROOM7': { species: 'ironvaliant', dex: 1006, level: 66, x: 16, y: 23,
+	'MAP_SEAFLOOR_CAVERN_ROOM7': { species: 'ironvaliant', dex: 1006, level: 66, x: 7, y: 23,   // (ashore: a current runs through the rest of the room)
 		flag: 'legend_caught_ironvaliant', requires: () => Badges.isChampion('HOENN'),
 		intro: 'You are not alone down here. IRON VALIANT steps out of the shadow.' },
 	'MAP_SEAFLOOR_CAVERN_ROOM9': { species: 'mesprit', dex: 481, level: 66, x: 23, y: 41,

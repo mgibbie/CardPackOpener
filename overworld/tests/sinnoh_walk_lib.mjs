@@ -29,6 +29,7 @@ const OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
 const ARROW = { 0x62: 'right', 0x63: 'left', 0x64: 'up', 0x65: 'down' };
 const JUMP = { 0x38: 'right', 0x39: 'left', 0x3A: 'up', 0x3B: 'down' };
 const COUNTER = 0x80;
+const ICE = m => m.layout.game === 'firered' ? 0x23 : 0x20;   // (forced_moves.js)
 const water = b => b >= 0x10 && b <= 0x1B;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ogg': 'audio/ogg', '.ttf': 'font/ttf' };
 
@@ -169,7 +170,8 @@ function feetShim() {
 		const g = ow(), p = g.player, out = { took: 0, stop: null, log: [] };
 		key('keydown', 'shift');
 		try {
-			for (const s of steps) {
+			for (let n = 0; n < steps.length; n++) {
+				const s = steps[n];
 				for (let i = 0; i < 40 && p.moving; i++) await frame(1);
 				if (busy()) { out.stop = 'busy'; return out; }
 				if (s.use) {
@@ -179,8 +181,20 @@ function feetShim() {
 					if (l.stuck) { out.stop = 'stuck'; return out; }
 					if (!['cut', 'rock', 'ball', 'boulder'].includes(s.use)) { out.took++; if (p.tx !== s.x || p.ty !== s.y) { out.stop = 'elsewhere'; return out; } continue; }
 				}
+				if (s.slide && s.use) {   // (the item was all that held you there: you slide on by yourself)
+					for (let i = 0; i < 900 && (p.moving || i < 10); i++) await frame(1);
+					if (p.tx === s.x && p.ty === s.y) { out.took++; continue; }
+				}
 				if (STEEP(s) && !p.biking) { key('keyup', 'shift'); await F.ride(true); key('keydown', 'shift'); rode = true; } else if (rode && !STEEP(s)) { rode = false; await F.ride(false); }
 				const at = p.tx + ',' + p.ty, map = g.world.current.name; let moved = false;
+				if (STEEP(s)) {   // a slope: Up is held till you are over the top of it, for letting go has you back at the bottom
+					while (n + 1 < steps.length && STEEP(steps[n])) n++;
+					const over = steps[n]; out.took++;
+					key('keydown', 'up'); for (let i = 0; i < 600 && p.ty > over.y && !busy() && g.world.current.name === map; i++) await frame(1); key('keyup', 'up');
+					for (let i = 0; i < 200 && p.moving; i++) await frame(1);
+					if (p.tx !== over.x || p.ty !== over.y) { out.stop = 'elsewhere'; return out; }
+					continue;
+				}
 				for (let tries = 0; tries < 12 && !moved; tries++) {
 					key('keydown', s.d);
 					for (let i = 0; i < 5 && !moved; i++) { await frame(1); moved = p.moving || p.tx + ',' + p.ty !== at || g.world.current.name !== map || !!busy(); }
@@ -192,6 +206,7 @@ function feetShim() {
 				}
 				if (!moved) { out.stop = 'refused'; out.why = p.moveOutcome; out.at = [p.tx, p.ty]; return out; }
 				for (let i = 0; i < 40 && p.moving; i++) await frame(1);
+				if (s.slide) for (let i = 0; i < 900 && (p.moving || p.tx !== s.x || p.ty !== s.y) && !busy() && g.world.current.name === map; i++) await frame(1);
 				if (p.tx + ',' + p.ty !== at) out.took++;
 				if (busy()) { out.stop = 'busy'; return out; }
 				if (g.world.current.name !== map) { out.stop = 'map'; return out; }
@@ -333,6 +348,13 @@ export class Walker {
 						if (l && l[0] && !l[3] && !l[2]) { land(d, x + dx * 2, y + dy * 2, { s: s && water(l[1]) }); continue; }
 					}
 					if (n[3]) continue;
+					const door = (x, y) => wps.some(w => w.x === x && w.y === y && !w.inert);
+					if (n[0] && n[1] === ICE(m) && (!n[2] || n[2] === 'ball') && !door(nx, ny)) {   // ice: on to where something stops you
+						let ex = nx, ey = ny, q = n;
+						while (q[1] === ICE(m) && !door(ex, ey)) { const o = this.cell(m, ex + dx, ey + dy); if (!o || !o[0] || o[2] || o[3]) break; ex += dx; ey += dy; q = o; }
+						land(d, ex, ey, { slide: true, ...(n[2] ? { use: n[2] } : {}) }, n[2] ? 6 : 1);
+						continue;
+					}
 					if (n[2] === 'climb') {
 						if (s || !this.can('climb')) continue;
 						let ex = nx, ey = ny, q = n; while (q && q[2] === 'climb') { ex += dx; ey += dy; q = this.cell(m, ex, ey); }

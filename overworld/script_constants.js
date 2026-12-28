@@ -5,7 +5,7 @@
 //     {"cond":{"var":"VAR_FACING","cmp":"eq","value":"DIR_EAST"}}
 // and resolveValue knew only TRUE/FALSE/YES/NO and the battle outcomes, so every
 // other symbol stayed a string and `cmp(2, 'eq', 'DIR_EAST')` compared a number
-// to text — false forever. 1669 comparisons across 263 symbols could never be
+// to text — false forever. 2152 comparisons across 265 symbols could never be
 // true, so those branches always took the same path whatever the game state.
 //
 // Values come from the decomps: #define in pokefirered/pokeemerald include/, and
@@ -122,6 +122,7 @@ export const SCRIPT_CONSTANTS = {
 	FRONTIER_MODE_SINGLES: 0,
 	FRONTIER_MULTI_PARTY_SIZE: 2,
 	FRONTIER_PARTY_SIZE: 3,
+	FRONTIER_STAGES_PER_CHALLENGE: 7,
 	ITEM_FRESH_WATER: 26,
 	ITEM_LEMONADE: 28,
 	ITEM_NONE: 0,
@@ -137,6 +138,7 @@ export const SCRIPT_CONSTANTS = {
 	LINKUP_SUCCESS: 1,
 	LINKUP_WRONG_NUM_PLAYERS: 4,
 	LOSE: 1,
+	LOWEST_ASH_PRICE: 250,
 	MALE: 0,
 	MAX_MON_MOVES: 4,
 	MAX_STREAK: 9999,

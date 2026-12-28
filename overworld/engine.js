@@ -9,6 +9,7 @@ import { metatileId } from './metatile_labels.js';
 import { LOCKED_WARPS } from './locked_warps_data.js';
 import { applySinnohMapFix, heightBlocks, sinnohDue } from './sinnoh_mapfix.js';
 import { DEAD_WARPS } from './crystal_dead_warps_data.js';
+import { forcedMove } from './forced_moves.js';
 // a script-lockable warp cell's value as its LAYOUT ships it, captured the first
 // time the layout object is seen (before any setmetatile reaches it): the bundle
 // cache and the shared JSON keep a closed door closed across visits, which the GBA
@@ -82,6 +83,16 @@ const MB_TALL_GRASS = 0x02;
 // of only in the grass.
 const MB_LONG_GRASS = 0x03;
 const isGrassBehavior = b => b === MB_TALL_GRASS || b === MB_LONG_GRASS;
+// Emerald's TILE_FLAG_HAS_ENCOUNTERS on dry land (metatile_behavior.c; SINNOH's hack keeps the set): the grasses, deep
+// sand (ROUTE 111's desert), a cave's floor, an indoor encounter floor, ash grass (ROUTE 113), the footprints tile...
+const LAND_ENCOUNTERS = new Set([0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25]);
+// ...and the seaweed of the sea bed, which rolls the WATER table
+const SEAWEED = new Set([0x22, 0x2A]);
+// ...and the water nothing bites in: a waterfall, SOOTOPOLIS's lake, the currents
+const CALM = new Set([0x13, 0x14, 0x19, 0x50, 0x51, 0x52, 0x53]);
+const OUTDOOR = new Set(['MAP_TYPE_TOWN', 'MAP_TYPE_CITY', 'MAP_TYPE_ROUTE', 'MAP_TYPE_OCEAN_ROUTE']);
+// SINNOH's snowy tall grass (ROUTES 216-217, MT. CORONET's slopes) is drawn as grass, but its behavior was never filled in
+const GRASS_UNMARKED = { gTileset_Snowpoint: [0x205 - 0x200] };
 const MB_CRACKED_FLOOR = 0xD2;
 const MB_JUMP = { right: 0x38, left: 0x39, up: 0x3A, down: 0x3B };
 
@@ -298,7 +309,10 @@ async function loadTilesetsFor(layout) {
 		}
 		const bandH = img.height / 16;                       // 16 palette bands
 		const tilesPerBand = (bandH / TILE) * (img.width / TILE);
-		return { img, bandH, tilesPerBand, metatiles: meta?.metatiles || null, attributes: meta?.attributes || null };
+		let attributes = meta?.attributes || null;
+		const grass = game === 'sinnoh' && attributes && GRASS_UNMARKED[name];
+		if (grass) { attributes = attributes.slice(); for (const i of grass) attributes[i] = (attributes[i] & ~BEHAVIOR_MASK) | MB_TALL_GRASS; }
+		return { img, bandH, tilesPerBand, metatiles: meta?.metatiles || null, attributes };
 	}
 
 	// primary and secondary are independent too
@@ -651,7 +665,7 @@ export class World {
 		const same = layout.primary_tileset === cur.layout.primary_tileset && layout.secondary_tileset === cur.layout.secondary_tileset;
 		const ts = same ? cur.ts : await loadTilesetsFor(layout);
 		const b = { ...cur, layout, ts, canvases: renderSection(layout, ts), borderCv: renderBorder(layout, ts) };
-		delete b._hasGrass;
+		delete b._hasGrass; delete b._hasLandEnc;
 		if (this.current !== cur) return false;   // the player left while it loaded
 		this.current = b;
 		return true;
@@ -735,8 +749,8 @@ export class World {
 		const nx = tx + DIRS[dir][0], ny = ty + DIRS[dir][1];
 		return heightBlocks(elev, this.elevationAt(nx, ny)) && !this.isSurfable(tx, ty) && !this.isSurfable(nx, ny) && !this.warpAt(nx, ny);
 	}
-	/** A slope of SINNOH's too slippery to climb on foot (MB_MUDDY_SLOPE): only the BIKE gets up it, anyone slides down */
-	tooSteep(nx, ny, dir) { return dir === 'up' && this.behaviorAt(nx, ny) === 0xD0 && !!this.current?.map?.id?.startsWith('MAP_SINNOH_'); }
+	/** A slope (HOENN's and SINNOH's) too slippery to climb on foot (MB_MUDDY_SLOPE): only the BIKE gets up it, anyone slides down (forced_moves.js) */
+	tooSteep(nx, ny, dir) { return dir === 'up' && this.behaviorAt(nx, ny) === 0xD0 && ['emerald', 'sinnoh'].includes(this.current?.layout?.game); }
 	isPassable(tx, ty) {
 		if (this.warpAt(tx, ty)) {
 			// doors are always enterable — FRLG/Emerald walk INTO a wall-collision door —
@@ -836,9 +850,11 @@ export class World {
 	// — their land table is meant to fire on the floor itself (gen 3 does the
 	// same). Encounters.roll uses this to decide which rule applies, so it must
 	// describe the current map only: cached per load, never across maps.
-	hasTallGrass() {
+	hasTallGrass() { return this._anyTile('_hasGrass', isGrassBehavior); }
+	hasLandEncounters() { return this._anyTile('_hasLandEnc', b => LAND_ENCOUNTERS.has(b)); }
+	_anyTile(memo, is) {
 		const cur = this.current;
-		if (cur._hasGrass == null) {
+		if (cur[memo] == null) {
 			const lay = cur.layout;
 			let found = false;
 			for (let y = 0; y < lay.height && !found; y++) {
@@ -846,21 +862,32 @@ export class World {
 					const v = lay.map[y]?.[x];
 					if (v == null) continue;
 					const { attr } = metatileOf(cur.ts, v & METATILE_MASK);
-					if (isGrassBehavior(attr & BEHAVIOR_MASK)) { found = true; break; }
+					if (is(attr & BEHAVIOR_MASK)) { found = true; break; }
 				}
 			}
-			cur._hasGrass = found;
+			cur[memo] = found;
 		}
-		return cur._hasGrass;
+		return cur[memo];
 	}
 	// FRLG metatiles carry the decomp's own encounter type (attribute bits 24-26:
 	// TILE_ENCOUNTER_LAND = 1, _WATER = 2), which is what pokefirered's
 	// wild_encounter.c checks — not the behavior. Answers 'land' / 'water' / 'none'
-	// for an FRLG map, and null where the attributes carry no encounter type
-	// (Emerald and Crystal tilesets), so Encounters.roll keeps its behavior rule.
+	// for an FRLG map, and null where nothing says (Crystal tilesets), so Encounters.roll
+	// keeps its behavior rule. Emerald's and SINNOH's go by the behavior's own encounter
+	// flag ('underwater' = seaweed, 'calm' = water with nothing in it). Until 2026-12-28 they went by tall grass alone: the
+	// whole of ROUTE 111 and 113 rolled, the paths too, and JAGGED PASS's ash grass, ROUTE
+	// 228's sand and the sea bed never did.
 	encounterTypeAt(tx, ty) {
-		const cur = this.current;
-		if (cur.layout?.game !== 'firered' || cur.map?._crystal_tileset) return null;
+		const cur = this.current, game = cur.layout?.game;
+		if (cur.map?._crystal_tileset) return null;
+		if (game === 'emerald' || game === 'sinnoh') {
+			const b = this.behaviorAt(tx, ty);
+			if (cur.map.map_type === 'MAP_TYPE_UNDERWATER') return SEAWEED.has(b) ? 'underwater' : 'none';
+			if (CALM.has(b)) return 'calm';
+			// (OREBURGH MINE B1F, whose floor SINNOH never marked: a cave with no such tile anywhere is one all over)
+			return LAND_ENCOUNTERS.has(b) || (!OUTDOOR.has(cur.map.map_type) && !this.hasLandEncounters()) ? 'land' : 'none';
+		}
+		if (game !== 'firered') return null;
 		const v = this.gridAt(tx, ty);
 		if (v == null) return 'none';
 		const owner = this.connectionAt(tx, ty)?.conn || cur;
@@ -872,7 +899,7 @@ export class World {
 	// gets a distinct tint so DIVE spots are readable
 	isDiveMap() { return (this.current.map.connections || []).some(c => c.direction === 'dive'); }
 
-	// surfable water: the 0x10-0x1B "sea/pond/river" behavior band. These
+	// surfable water: the sea, ponds, rivers, waterfalls and currents. These
 	// tiles block walking (you need a Water-type to Surf) but are open once
 	// you're riding the waves.
 	// a cell's elevation nibble (0 on Crystal maps, whose grid has none)
@@ -893,7 +920,9 @@ export class World {
 		const owner = this.connectionAt(tx, ty)?.conn || this.current;
 		if (owner?.map?.map_type === 'MAP_TYPE_UNDERWATER') return false;
 		const b = this.behaviorAt(tx, ty);
-		return b >= 0x10 && b <= 0x1B;
+		if (b === 0x16 || b === 0x17) return this.elevationAt(tx, ty) === 1;   // a puddle, a beach's shallows: waded through, unless they lie at the sea's own height
+		if (b === 0x1A || b === 0x1B) return owner?.layout?.game === 'firered';   // the water under CYCLING ROAD (HOENN's 0x1B is a stair)
+		return (b >= 0x10 && b <= 0x19) || (b >= 0x50 && b <= 0x53);   // ...and a current is water too (MetatileBehavior_IsSurfableWaterOrUnderwater)
 	}
 
 	// draw one layer ('bottom'|'top') of world around camera
@@ -963,6 +992,7 @@ function blitVisible(ctx, cv, offX, offY) {
 const SPEED = 120; // px/s
 const FRAMES = { DOWN_STILL: 0, UP_STILL: 1, LEFT_STILL: 2, DOWN_W1: 3, DOWN_W2: 4, UP_W1: 5, UP_W2: 6, LEFT_W1: 7, LEFT_W2: 8 };
 const STILL = { down: FRAMES.DOWN_STILL, up: FRAMES.UP_STILL, left: FRAMES.LEFT_STILL, right: FRAMES.LEFT_STILL };
+const TURNING = ['down', 'left', 'up', 'right'], STILL_SPIN = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WALKS = { down: [FRAMES.DOWN_W1, FRAMES.DOWN_W2], up: [FRAMES.UP_W1, FRAMES.UP_W2], left: [FRAMES.LEFT_W1, FRAMES.LEFT_W2], right: [FRAMES.LEFT_W1, FRAMES.LEFT_W2] };
 const DIRS = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] };
 const JUMP_Y = [0, -2, -4, -6, -8, -9, -10, -10, -10, -9, -8, -7, -6, -4, -2, 0];
@@ -982,6 +1012,8 @@ export class Player {
 		this.canStep = null;       // set by main.js: may a NEW step begin right now?
 		this.animT = 0; this.stepParity = 0;
 		this.surfing = false; this.biking = false;
+		// ground that moves you (forced_moves.js): has it hold of you, the way an arrow tile sent you, is this step its doing
+		this.swept = false; this.spin = null; this.forced = null; this.brake = false;
 	}
 
 	async init() {
@@ -998,6 +1030,7 @@ export class Player {
 		this.tx = tx; this.ty = ty;
 		this.px = tx * META; this.py = ty * META;
 		this.moving = false; this.jumping = false;
+		this.swept = false; this.spin = null; this.forced = null;   // set down here: you stand until you take a step
 		// Landing on water means you are surfing, whatever you were doing before.
 		// Johto and JohKanto shipped with no water behaviors at all, so their sea
 		// routes were walkable floor; a save from before that fix can restore onto
@@ -1019,7 +1052,7 @@ export class Player {
 	// distinction observable (see gateReport/WATCHDOG 3 in main.js).
 	tryMove(dir) {
 		if (this.moving) { this.moveOutcome = 'busy'; return; }
-		this.facing = dir;
+		if (!this.forced?.lock) this.facing = dir;
 		const [dx, dy] = DIRS[dir];
 		const nx = this.tx + dx, ny = this.ty + dy;
 		// ledge hop: entered tile OR current tile has a matching JUMP behavior; land 2 tiles out
@@ -1073,12 +1106,26 @@ export class Player {
 		this.moveOutcome = 'moved';
 	}
 
+	/** The ground's own move, before any key's: true if it carried the player a step (forced_moves.js). */
+	sweep(held) {
+		if (this.moving || (this.canStep && !this.canStep())) return false;
+		const f = forcedMove(this, held);
+		if (!f) return false;
+		const bump = this.onBump, steep = this.onTooSteep;
+		this.onBump = this.onTooSteep = null;   // (a wall ahead only gives you back control; it says nothing)
+		this.forced = f;
+		try { this.tryMove(f.dir); } finally { this.onBump = bump; this.onTooSteep = steep; }
+		if (!this.moving) { this.forced = null; this.spin = null; return false; }
+		if (f.fresh) this.onSpin?.();
+		return true;
+	}
+
 	beginMove(nx, ny, dist, jump) {
 		this.moveFrom = [this.px, this.py];
 		this.moveTo = [nx * META, ny * META];
 		this.moveDist = dist;
 		this.moveT = 0;
-		this.moving = true;
+		this.moving = true; this.swept = true;
 		this.jumping = jump;
 		this.tx = nx; this.ty = ny;
 		this.stepParity ^= 1;
@@ -1093,11 +1140,11 @@ export class Player {
 			// See the twin guard in npcs.js.
 			if (!this.moveTo || !this.moveFrom) {
 				this.px = this.tx * META; this.py = this.ty * META;
-				this.moving = false; this.jumping = false; this.moveT = 0;
+				this.moving = false; this.jumping = false; this.moveT = 0; this.forced = null;
 				return;
 			}
 			// the bike is fastest; hold B / Shift to run at nearly double speed
-			const pace = this.biking ? 2.2 : this.run ? 1.85 : 1;
+			const pace = this.forced ? this.forced.pace : this.biking ? 2.2 : this.run ? 1.85 : 1;
 			this.moveT += (SPEED * pace * dt) / this.moveDist;
 			if (this.moveT >= 1) {
 				// carry the sub-frame overshoot into the next tile: discarding it made
@@ -1105,7 +1152,7 @@ export class Player {
 				const spill = Math.min(this.moveT - 1, 0.5);
 				const prevDist = this.moveDist;
 				this.px = this.moveTo[0]; this.py = this.moveTo[1];
-				this.moving = false; this.jumping = false;
+				this.moving = false; this.jumping = false; this.forced = null;
 				this.updateElevation();
 				if (this.surfing && !this.world.isSurfable(this.tx, this.ty)) this.surfing = false;
 				// ...and the inverse, which is a rescue rather than a rule: Johto and
@@ -1124,8 +1171,8 @@ export class Player {
 				// completed the instant the battle ended — the player sliding one square
 				// forward after every encounter. Flushing held keys on battle end cannot
 				// fix that: the step is already begun, not key-driven.
-				if (held && (!this.canStep || this.canStep())) {
-					this.tryMove(held);
+				if (this.sweep(held) || (held && (!this.canStep || this.canStep()))) {
+					if (!this.moving) this.tryMove(held);
 					if (this.moving && spill > 0) {
 						this.moveT = spill * prevDist / this.moveDist;
 						this.px = this.moveFrom[0] + (this.moveTo[0] - this.moveFrom[0]) * this.moveT;
@@ -1136,7 +1183,7 @@ export class Player {
 				this.px = this.moveFrom[0] + (this.moveTo[0] - this.moveFrom[0]) * this.moveT;
 				this.py = this.moveFrom[1] + (this.moveTo[1] - this.moveFrom[1]) * this.moveT;
 			}
-		} else if (held) {
+		} else if (!this.sweep(held) && held) {
 			this.tryMove(held);
 		}
 	}
@@ -1165,16 +1212,17 @@ export class Player {
 			ctx.fill();
 		}
 		let frame;
-		if (this.moving) {
-			const seq = WALKS[this.facing];
-			frame = this.moveT < 0.5 ? seq[this.stepParity] : STILL[this.facing];
+		const facing = this.forced?.spin && !STILL_SPIN ? TURNING[Math.floor(this.animT * 15) % 4] : this.facing;   // round and round over the arrows' floor
+		if (this.moving && !this.forced?.lock && !this.forced?.spin) {
+			const seq = WALKS[facing];
+			frame = this.moveT < 0.5 ? seq[this.stepParity] : STILL[facing];
 		} else {
-			frame = STILL[this.facing];
+			frame = STILL[facing];
 		}
 		let y = this.py - 16 - camY;
 		if (this.jumping) y += JUMP_Y[Math.min(15, Math.floor(this.moveT * 16))];
 		const x = this.px - camX;
-		const mirror = this.facing === 'right';
+		const mirror = facing === 'right';
 		ctx.save();
 		if (mirror) { ctx.translate(x + 16, y); ctx.scale(-1, 1); }
 		else ctx.translate(x, y);

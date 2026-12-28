@@ -118,7 +118,7 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 			const realRandom = Math.random;
 			Math.random = () => 0.3;   // < 0.5: Synchronize copies the nature; skips shiny/held rolls
 			const done = new Promise(res => ow.battle.start(ow.party, 'sandshrew', 20, r => res(r),
-				null, { weather: 'sandstorm' }));
+				null, { weather: 'sand' }));
 			await window.__waitIdle();
 			Math.random = realRandom;
 			const a = ow.battle.active;
@@ -126,7 +126,7 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 			ow.battle.finish('ran'); await done;
 			return out;
 		});
-		A(wild.weather === 'sandstorm' && wild.turns === 'inf',
+		A(wild.weather === 'sand' && wild.turns === 'inf',
 			'a Route 111 battle starts under an ENDLESS sandstorm', JSON.stringify(wild));
 		A(wild.foeNature === wild.leadNature && wild.foeNature === 'adamant',
 			"SYNCHRONIZE copies the lead's nature onto the wild mon", JSON.stringify(wild));

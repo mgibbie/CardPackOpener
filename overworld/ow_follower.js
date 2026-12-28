@@ -365,21 +365,6 @@ export function dexMilestoneCheck() {
 	}
 }
 
-// ---------- ambient weather ----------
-// The in-battle weather engine has been complete for ages; nothing ever handed
-// it an ENVIRONMENTAL value, so Hoenn's desert and rainforest routes began every
-// fight in clear skies. Endless (Infinity turns) — moves and abilities overwrite
-// it with their own timed spells as usual. Emerald's canonical weather routes,
-// plus hail on the Mt Silver climb (its Gen-4 identity).
-const MAP_WEATHER = {
-	MAP_ROUTE111: 'sandstorm',   // the Hoenn desert
-	MAP_ROUTE113: 'ash',         // volcanic ashfall from Mt Chimney
-	MAP_ROUTE119: 'rain',        // the rain belt
-	MAP_ROUTE120: 'rain',
-	MAP_ROUTE123: 'rain',
-	MAP_SILVER_CAVE_OUTSIDE: 'hail',
-};
-export function mapWeatherNow() { return MAP_WEATHER[world.current?.map?.id] || null; }
 // which visual battle STAGE this encounter happens on — the battle can't see the
 // overworld, so we hand it a { terrain, night } derived from the current map.
 // Terrain drives the backdrop + platform (battle.js drawStage/drawSide).

@@ -21,7 +21,7 @@ import * as Quest from './quest.js';
 import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 import { sfx } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
-import { mapWeatherNow } from './ow_follower.js';
+import { battleWeatherNow } from './ow_weather.js';
 import { partnerBattle } from './sinnoh_partners.js';
 import { figTrainer } from './ow_figurine.js';
 import { moveToMap } from './ow_transitions.js';
@@ -68,7 +68,7 @@ trainers.repairScript = (ev, mapId) => {
 
 export function startTrainerBattle(t, foeParty, info) {
 	for (const m of foeParty) Dex.markSeen(m.speciesId);
-	if (!info.weather) info.weather = mapWeatherNow();   // the route's own sky
+	if (!info.weather) info.weather = battleWeatherNow();   // the route's own sky
 	const pal = partnerBattle();   // (SINNOH: whoever walks with you)
 	if (pal) info.partner = pal.partner;
 	battle.endSpec = { kind: 'trainer', script: t?.ev?.script || null, money: info.money || 0, ...pal?.end };

@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 
+LETTERS = ['Braille' + n for n in ('ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ', 'Comma', 'Period')]   # the two alphabets
 MAPS = {
     'pokeemerald': {
         'MauvilleCity_GameCorner': None,   # the coins, the twelve slot machines, the prize counters, the two gifts
@@ -29,13 +30,52 @@ MAPS = {
         'Route104_PrettyPetalFlowerShop': ['SellDecorations'],
         'Route114_LanettesHouse': ['Lanette'],
         'SootopolisCity_House6': ['Woman'],
+        # the weather a script brings (overworld/ow_weather.js)
+        'FarawayIsland_Entrance': ['SetCloudsWeather', 'ClearWeather'],
+        'JaggedPass': ['SetWeatherAsh'],
+        'MtPyre_Exterior': ['CheckEnterFromSummit', 'EnterFromSummit', 'FogTrigger', 'SunTrigger'],
+        'NavelRock_Top': ['HoOh'],
+        'Route111': ['CheckSetSandstorm', 'SetSandstorm', 'SunTrigger', 'SandstormTrigger'],
+        'Route113': ['CheckSetAshWeather'],
+        'Route113_GlassWorkshop': None,    # the glass worker: what each piece is called, what it costs, and the chair and desk
+        'Route120': ['SetWeather', 'SetCloudyWeather', 'SetSunnyWeather', 'SetRainyWeather'],
+        'SeafloorCavern_Room9': ['ArchieAwakenKyogre'],
+        'SkyPillar_Outside': ['WallaceScene'],
+        'SootopolisCity': ['SetDownpour', 'LegendariesSceneFromPokeCenter', 'LegendariesSceneFromDive',
+                           'RayquazaSceneFromPokeCenter', 'RayquazaSceneFromDive'],
+        # its lights, one step up for everyone you beat (ow_render.js flashLevel)
+        'DewfordTown_Gym': ['SetFlashLevel', 'SetLightsOn', *(f'SetFlashLevel{n}' for n in range(1, 8)),
+                            'AnimateFlash1Trainer', *(f'AnimateFlash{n}Trainers' for n in range(2, 7)), 'AnimateFlashFullBrightness',
+                            'CountTrainersDefeated', *('Check' + n for n in ('Jocelyn', 'Laura', 'Brenden', 'Cristian', 'Lilith'))],
+        # the walls written in dots (overworld/braille.js)
+        'AncientTomb': ['CaveEntranceMiddle', 'CaveEntranceSide'],
+        'DesertRuins': ['CaveEntranceMiddle', 'CaveEntranceSide'],
+        'IslandCave': ['CaveEntranceMiddle', 'CaveEntranceSide'],
+        'SealedChamber_InnerRoom': ['BrailleBackWall', *(f'BrailleStoryPart{n}' for n in range(1, 7))],
+        'SealedChamber_OuterRoom': [*LETTERS, 'InnerRoomEntranceWall', 'BrailleDigHere'],
+        'Underwater_SealedChamber': ['Braille'],
+        # the switches of the rotating floor tiles (overworld/rotating_tiles.js)
+        'MossdeepCity_Gym': ['YellowFloorSwitch', 'BlueFloorSwitch', 'GreenFloorSwitch', 'PurpleFloorSwitch', 'RedFloorSwitch', 'WarpToEntrance'],
+        'Route110_TrickHousePuzzle7': ['YellowButton', 'BlueButton', 'GreenButton', 'PurpleButton', 'RedButton'],
     },
     'pokefirered': {
         'CeladonCity_GameCorner': None,             # the slot machines, the coins, the three gamblers' gifts
         'CeladonCity_GameCorner_PrizeRoom': None,   # the three prize clerks
+        'NavelRock_Summit': ['HoOh'],               # (its weather)
+        # the walls written in dots; those of the DOTTED HOLE's floors are all in its first one's file (hoenn_lost.js)
+        'MtEmber_RubyPath_B4F': LETTERS,
+        'MtEmber_RubyPath_B5F': ['BrailleMessage'],
+        'SixIsland_DottedHole_1F': ['BrailleUp', 'BrailleDown', 'BrailleRight', 'BrailleLeft'],
+        'SixIsland_DottedHole_SapphireRoom': ['BrailleMessage'],
+        'SixIsland_RuinValley': ['DottedHoleDoor'],
         'RocketHideout_B1F': None,                  # the barrier the last grunt opens
     },
 }
+
+# what a wanted label also lost, and still does without: a sparkle, the flash a scene ends on (you are where it would put
+# you), and the wild HO-OH, which is the game's own (ow_legendaries.js)
+# (the SEALED CHAMBER's music goes on while its doors open)
+WITHOUT = ('dofieldeffectsparkle', 'warpwhitefade', 'seteventmon', 'fadeoutbgm', 'fadeinbgm')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..'))
@@ -58,6 +98,14 @@ for game, maps in MAPS.items():
             sys.exit(r.stdout + r.stderr)
         for stem, labels in maps.items():
             ours, live = load(tmp, 'scripts', stem + '.json'), load(REPO, 'overworld', 'data', 'scripts', stem + '.json')
+            for k, v in ours.items():
+                if k != '__map__' and labels and short(k) in labels:
+                    ours[k] = [o for o in v if o['op'] != '__lost' or o['cmd'].split()[0] not in WITHOUT]
+            # a label with no end runs on into the next (ROUTE 111's sandstorm is in the one after the check for it)
+            names = [k for k in ours if k != '__map__']
+            for k, after in zip(names, names[1:]):
+                if ours[k] and ours[k][-1]['op'] not in ('end', 'return', 'goto') and ours[k] != live.get(k):
+                    ours[k] = [*ours[k], {'op': 'goto', 'label': after}]
             patches[stem] = {k: v for k, v in ours.items() if k != '__map__' and v != live.get(k) and (labels is None or short(k) in labels)}
             if labels and len(patches[stem]) < len(set(labels) & {short(k) for k in ours}):
                 sys.exit(f'{stem}: a label of {labels} is as it was')

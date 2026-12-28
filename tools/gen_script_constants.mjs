@@ -51,9 +51,11 @@ const NAME_PREFIX = /^(SPECIES|ITEM|MOVE|LOCALID|MAP|FLAG|VAR|TRAINER|OBJ_EVENT|
 const COUNT_LIKE = /^(NUM|FIRST|LAST|MAX|MIN)_|_(COUNT|SIZE|MEMBERS|PRICE)$|_BERRIES(_SKIPPED)?$|_INDEX$/;
 const wanted = new Map();          // symbol -> uses (branch comparisons — resolved exactly as before)
 const wantedOperand = new Map();   // symbol -> uses (counts/limits used as op operands)
-for (const f of fs.readdirSync(path.join(D, 'scripts'))) {
-	if (!f.endsWith('.json') || f === '_index.json') continue;
-	const j = JSON.parse(fs.readFileSync(path.join(D, 'scripts', f), 'utf8'));
+// (and what the importer dropped, laid back over them: overworld/hoenn_lost.js)
+const LOST = Object.values(JSON.parse(fs.readFileSync(path.resolve('overworld/hoenn_lost_data.json'), 'utf8')).patches);
+for (const f of [...fs.readdirSync(path.join(D, 'scripts')), ...LOST]) {
+	if (typeof f === 'string' && (!f.endsWith('.json') || f === '_index.json')) continue;
+	const j = typeof f === 'string' ? JSON.parse(fs.readFileSync(path.join(D, 'scripts', f), 'utf8')) : f;
 	for (const body of Object.values(j)) {
 		if (!Array.isArray(body)) continue;
 		for (const s of body) {

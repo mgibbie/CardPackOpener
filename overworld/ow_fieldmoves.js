@@ -8,6 +8,7 @@ import * as Daycare from './daycare.js';
 import { EXTRA_DIVE, diveLinkAt } from './divelinks.js';
 import { encounterChance } from './encounters.js';
 import { META } from './engine.js';
+import { noStepAt, tooFast } from './forced_moves.js';
 import * as Story from './events.js';
 import { HEADBUTT_MAPS, HEADBUTT_SETS } from './headbutt_data.js';
 import { Journal } from './journal.js';
@@ -18,7 +19,7 @@ import { maybePortalTutorial, tmMoveId } from './ow_menukeys.js';
 import { hillWarp } from './ow_minigames.js';
 import { spawnStepFx } from './ow_render.js';
 import { decorStep } from './ow_decor.js';
-import { addDecor, decorOwned, decorRow } from './hoenn_decor.js';
+import { ashStep } from './ash.js';
 import { S } from './ow_state.js';
 import { checkCoordTrigger, checkOnFrame, runChamberWallScene, runScriptLabel, runSpecial } from './ow_story.js';
 import { bugContest, bugContestRoll, endBugContest, trickWarp } from './ow_venues.js';
@@ -28,7 +29,7 @@ import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 import { sfx } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { REPEL_KEY, repelWoreOff, savePos } from './ow_input.js';
-import { endSafari, lastOutdoor, miscEvents, safari, safariZoneOf, saveMiscEvents, saveSafari, startWildBattle } from './ow_places.js';
+import { endSafari, lastOutdoor, safari, safariZoneOf, saveSafari, startWildBattle } from './ow_places.js';
 import { playerRegion } from './ow_progression.js';
 import { checkLegendaryTrigger } from './ow_follower.js';
 import { partnerNow } from './sinnoh_partners.js';
@@ -147,43 +148,6 @@ export function silphDoorAt(fx, fy) {
 	return !!doors && doors.some(([x, y]) => x === fx && y === fy);
 }
 
-// ---------- the Route 113 glass workshop ----------
-// The SOOT SACK fills as you walk ashy grass (MB_ASHGRASS survives in the
-// layout attributes, same machinery as the secret-base spots); the
-// glassblower trades the ash for his blown-glass flutes.
-const GLASS_WARES = [['blueflute', 250], ['whiteflute', 500], ['blackflute', 1000], ['pretty_chair', 6000], ['pretty_desk', 8000]];
-const wareName = id => decorRow(id)?.name || Bag.ITEMS[id].name;
-export function glassBlowerTalk() {
-	const ev = miscEvents();
-	if (!ev.sootsack) {
-		ev.sootsack = true;
-		saveMiscEvents(ev);
-		Bag.addItem('sootsack', 1);
-		sfx('item_get');
-		dialog.open("GLASSBLOWER: I shape VOLCANIC ASH into glass!\n\nTake this SOOT SACK — walk the ashy grass out\non ROUTE 113 and it fills itself. Bring me ash\nand I'll blow you something special!");
-		return;
-	}
-	const ash = ev.ash || 0;
-	const wares = GLASS_WARES.filter(([id]) => !(decorRow(id) ? decorOwned(id) : Bag.count(id)));
-	if (!wares.length) { dialog.open('GLASSBLOWER: You own my whole catalog!\nMay every note ring true.'); return; }
-	const affordable = wares.filter(([, cost]) => ash >= cost);
-	if (!affordable.length) {
-		dialog.open(`GLASSBLOWER: Your sack holds ${ash} ash.\nMy next piece, the ${wareName(wares[0][0])}, needs ${wares[0][1]}.\nKeep walking that soot!`);
-		return;
-	}
-	const [id, cost] = affordable[affordable.length - 1]; // the finest piece you can afford
-	dialog.open(`GLASSBLOWER: ${ash} ash! Enough for a ${wareName(id)}\n(${cost} ash). Shall I fire up the kiln?\n\nZ = Yes   X = Not yet`, d => {
-		if (d === 'x') return;
-		const ev2 = miscEvents();
-		if ((ev2.ash || 0) < cost) return;
-		ev2.ash -= cost;
-		saveMiscEvents(ev2);
-		if (decorRow(id)) addDecor(id); else Bag.addItem(id, 1);
-		sfx('levelup');
-		Journal.add(`The glassblower blew a ${wareName(id)} from ${cost} ash!`);
-		dialog.open(`The kiln ROARS... glass spins and sings...\n\nYou received the ${wareName(id)}!${decorRow(id) ? '\nIt is for your SECRET BASE.' : ''}`);
-	});
-}
 // the reusable field flutes: 250 steps of louder (white) or hushed (black) grass
 const FLUTE_KEY = 'magepunk_flute_v1';
 S.fluteState = safeLoad(FLUTE_KEY, null) || { mode: null, steps: 0 };
@@ -357,6 +321,7 @@ export const HM_FIELD = {
 		if (player.surfing) { dialog.open("You're already on the water."); return; }
 		const pal = partnerNow(); if (pal) { dialog.open(`You can't leave ${pal.name} behind!`); return; }
 		const [fx, fy] = facingTile();
+		if (tooFast(world, fx, fy)) { dialog.open('The current is much too fast to SURF here!'); return; }
 		if (world.isSurfable(fx, fy)) {
 			dialog.open('You surfed out onto the water!', () => { player.surfing = true; player.biking = false; player.beginMove(fx, fy, META, true); });
 			return;
@@ -473,7 +438,9 @@ async function crossConnection(hit) {
 	const { conn, lx, ly } = hit;
 	try {
 		await world.load(conn.name);
+		const { swept, spin } = player;
 		player.setTile(lx, ly);
+		player.swept = swept; player.spin = spin;   // a current runs on over the edge of the map
 		await refreshMapContent(conn.name);
 	} catch (e) { afterLoadError('crossConnection ' + conn.name, e); }
 }
@@ -488,6 +455,7 @@ player.gateBlocks = (dir, x, y) => checkGateCollision(Story, world.current?.name
 player.onTooSteep = () => { hud.textContent = 'The slope is too slippery to climb on foot. A bike could get up it (press V, or BIKE in the START menu).'; };
 player.onBlockedCracked = () => { hud.textContent = 'The floor here is cracked and unstable — a bike could carry you across (press V, or BIKE in the START menu).'; };
 player.onHop = () => sfx('ledge');
+player.onSpin = () => sfx('flee');   // SE_M_RAZOR_WIND2's stand-in: the port ships no wind
 // ONE bump handler: the wall thud (throttled — tryMove fires every held frame)
 // plus the authentic blocker line (guard / SNORLAX / grunt) when one is there
 let bumpCooldown = 0;
@@ -530,7 +498,8 @@ player.onArrive = () => {
 	// each completed step accrues Day Care EXP and incubates any egg
 	// FLAME BODY / MAGMA ARMOR halve the steps an egg needs — previously
 	// battle-only text on 20-odd species
-	Daycare.step(battle.data, () => { hud.textContent = 'The Day Care egg is ready to hatch!'; },
+	const swept = noStepAt(world, player.tx, player.ty);   // ice, a current, an arrow...: no step of yours (forced_moves.js)
+	if (!swept) Daycare.step(battle.data, () => { hud.textContent = 'The Day Care egg is ready to hatch!'; },
 		(S.party || []).some(m => m && m.curHP > 0 && (m.ability === 'flamebody' || m.ability === 'magmaarmor')) ? 2 : 1);
 	// a cracked floor that gives way (Sky Pillar, Granite Cave, Mirage Tower,
 	// Mt. Pyre): drop through to the floor below at the same spot (holes.js)
@@ -669,6 +638,8 @@ function afterStep() {
 	if (!cutscene.blocking && !battle.blocking && checkLegendaryTrigger()) return;
 	// trainer sight lines take priority over grass
 	if (!battle.blocking && trainers.checkSight(player.tx, player.ty, player.elev)) { sfx('notice'); return; }
+	// ice, a current, an arrow tile, a slide: the ground took you here, so nothing below counts it as a step
+	if (noStepAt(world, player.tx, player.ty)) { decorStep(); return; }
 	// SAFARI GAME: every step in the zone burns the meter, and the step that
 	// empties it ends the game on the spot (no encounter on the way out)
 	if (safari.on && safariZoneOf(world.current.map.id)) {
@@ -685,13 +656,6 @@ function afterStep() {
 		safeSaveStr(REPEL_KEY, String(S.repelSteps));
 		if (S.repelSteps === 0) repelWoreOff();
 	}
-	// the SOOT SACK drinks the ashy grass underfoot (MB_ASHGRASS = 0x24)
-	if (Bag.count('sootsack') > 0 && world.behaviorAt(player.tx, player.ty) === 0x24) {
-		const ev = miscEvents();
-		ev.ash = (ev.ash || 0) + 1;
-		if (ev.ash % 50 === 0) hud.textContent = `The SOOT SACK swallows more ash... (${ev.ash})`;
-		saveMiscEvents(ev);
-	}
 	// a playing flute fades with the steps
 	if (S.fluteState.steps > 0) {
 		S.fluteState.steps--;
@@ -700,6 +664,7 @@ function afterStep() {
 	}
 	// ambient step fx: rustle the grass / print the sand under the new tile
 	spawnStepFx();
+	ashStep();     // the ash comes off the grass, and into the SOOT SACK (ash.js)
 	decorStep();   // a mat, a balloon, the slide (ow_decor.js)
 	// a PHONE call rings instead of this step's encounter roll (never mid-scene)
 	if (phoneStep(battle.blocking || cutscene.blocking || dialog.blocking || trainers.engaging || safari.on)) return;

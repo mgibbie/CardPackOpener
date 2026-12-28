@@ -5,13 +5,14 @@ import { MART_EXTRAS } from './mart_extras.js';
 import { phoneTalkDefeated } from './phone.js';
 import * as Bag from './bag.js';
 import { elevCompatible } from './engine.js';
+import { tooFast } from './forced_moves.js';
 import { Contest } from './contest.js';
 import { crystalTrainerHeader } from './crystal_trainers.js';
 import * as Story from './events.js';
 import * as Frontier from './frontier.js';
 import { arcade, battle, blockers, cutscene, dialog, hud, items, npcs, player, portals, services, trainers, world } from './ow_core.js';
 import { baseDecoInteract, kurtGSBallDue, kurtTalk, secretSpotInteract, shoalDig, shoalHermitTalk } from './ow_features.js';
-import { bikeShopTalk, glassBlowerTalk, obstacleHint, silphDoorAt, syncBikeFlags } from './ow_fieldmoves.js';
+import { bikeShopTalk, obstacleHint, silphDoorAt, syncBikeFlags } from './ow_fieldmoves.js';
 import { FACILITY_LOBBIES, counterHolds, frontier, startFacility } from './ow_frontier.js';
 import { bagMenu, ferryMenu, menuBlocking, openBpShop, pcMenu, portalMenu, shopMenu } from './ow_menukeys.js';
 import { hillGuardAt, hillPrizeTalk, hillReceptionTalk, startHillBattle } from './ow_minigames.js';
@@ -286,6 +287,8 @@ export function savePos() {
 		// where a MAP_DYNAMIC exit leads (Terra Cave's way out): a reload inside
 		// must still know it, or the exit falls back to whatever door came last
 		dyn: S.dynamicWarp || null,
+		sky: S.sky || null,   // the weather you stand in (ow_weather.js)
+		tiles: S.tilesAt || null,   // ...and who the rotating tiles have moved (ow_tiles.js)
 	});
 }
 // the `msg` right after a script's first trainerbattle: what an already-beaten
@@ -461,7 +464,6 @@ export function interact() {
 	if (svc === 'bugcontest') { bugOfficerTalk(); return; }
 	if (svc === 'bikeshop') { bikeShopTalk(); return; }
 	if (svc === 'dollcounter') { dollCounterTalk(); return; }
-	if (svc === 'glassblower') { glassBlowerTalk(); return; }
 	if (svc === 'museumpaint') { museumPaintTalk(fx, fy); return; }
 	if (svc === 'museumcurator') { museumCuratorTalk(); return; }
 	if (svc === 'ruinsword') { ruinsWordTalk(); return; }
@@ -592,6 +594,7 @@ export function interact() {
 		return;
 	}
 	// water's edge: SURF carries you across (used from the party menu)
+	if (!player.surfing && tooFast(world, fx, fy)) { dialog.open('The current is much too fast to SURF here!'); return; }
 	if (!player.surfing && world.isSurfable(fx, fy)) {
 		dialog.open(pal ? `The water is a deep blue...\n\nYou can't leave ${pal.name} behind!` : 'The water is a deep blue...\n\nSURF would carry you across.');
 		return;

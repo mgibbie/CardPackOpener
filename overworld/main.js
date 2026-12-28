@@ -68,12 +68,14 @@ import {
 	battleThemeKey, bgmGame, daycareMenu, halfParty, moveShop, musicMap, nameRater, openDaycare,
 	openMoveShop, openNameRater, openTownMap, optionsKey, syncMapBgm, tradeMenu,
 } from './ow_music.js';
-// ow_follower.js: ow_follower.js — the follower (your lead POKeMON walks behind you, HG/SS style) and ambient weather.
+// ow_follower.js: ow_follower.js — the follower (your lead POKeMON walks behind you, HG/SS style).
 import {
 	checkLegendaryTrigger, dexMilestoneCheck, drawFollower, followCache, followMini, followSheet,
-	follower, legendariesHere, legendaryHere, mapWeatherNow, refreshFollower, setFollowerSpecies,
+	follower, legendariesHere, legendaryHere, refreshFollower, setFollowerSpecies,
 	startLegendaryBattle,
 } from './ow_follower.js';
+import { arriveSky, battleWeatherNow, mapWeatherNow, resumeSky, setSky } from './ow_weather.js';
+import { placeOnTiles, resumeTiles } from './ow_tiles.js';
 // ow_gamecorner.js: ow_gamecorner.js — the Johto GAME CORNER: Voltorb Flip, coins and the prize counter.
 import {
 	buildMonForGift, gcKey, gcMenu, vfKey, vfMenu,
@@ -119,7 +121,7 @@ import {
 } from './ow_screens.js';
 // ow_fieldmoves.js: ow_fieldmoves.js — field systems: the Mach Bike, Silph Co locked doors, the Route 113 glass workshop, Dive, and the HM field moves.
 import {
-	HM_FIELD, SILPH_DOORS, bikeShopTalk, diveTo, fieldMovesOf, glassBlowerTalk, openPartyAction,
+	HM_FIELD, SILPH_DOORS, bikeShopTalk, diveTo, fieldMovesOf, openPartyAction,
 	silphDoorAt, silphDoorsApply, toggleBike, useFieldMove,
 } from './ow_fieldmoves.js';
 // ow_legendaries.js: ow_legendaries.js — the static legendary encounters and the Hoenn legendary-awakening chain.
@@ -419,7 +421,7 @@ player.pushBoulder = (bx, by, dx, dy) => {
 	if (!obj || obj.kind !== 'boulder') return false;
 	// only shoves once STRENGTH has been used (from the party menu) on this map
 	if (!S.strengthActive) {
-		if (!S.strengthHinted) {
+		if (!S.strengthHinted && !player.forced) {   // (nobody pushes while the ice carries them)
 			S.strengthHinted = true;
 			dialog.open("It's a hefty boulder — but it won't budge.\n\nSTRENGTH could get it moving.");
 		}
@@ -770,6 +772,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	await T(loadCrystalCallbacks);       // which Crystal map callbacks run (crystal_callbacks.js)
 	await T(HoennDecor.loadHoennDecor, getImage);   // HOENN's 120 decorations (hoenn_decor.js)
 	await T(loadCrystalDecorations, getImage);   // the player's-room decorations + their object sprites (decorations.js)
+	npcs.place = trainers.place = placeOnTiles;    // who the rotating tiles have moved (ow_tiles.js)
 	npcs.decoSprite = decoSpriteFor;               // ...which the room's console / doll objects wear
 	await T(loadSubvarFixData);          // subvars the transpile turned into addvars (subvar_fix.js)
 	await T(loadScrollMultichoice);      // Emerald's ShowScrollableMultichoice lists (scroll_multichoice.js)
@@ -848,8 +851,10 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		const sy = params.has('y') ? +params.get('y')
 			: saved?.y ?? Math.floor(world.current.layout.height / 2);
 		player.setTile(sx, sy);
+		resumeTiles(saved);
 		// resuming a save that stood on water means we were surfing
 		if (world.isSurfable(sx, sy)) player.surfing = true;
+		arriveSky();
 		repairSaves();   // before the map's objects are read, so a repaired hide takes effect on THIS load
 		await syncRegionToMap(world.current.name);   // a save resumed in another region's town (flown there) is in THAT region
 		applyMapFixups(world.current.name, { boot: true });   // what refreshMapContent does on entry (Shoal exits, Silph doors, Hill guards)
@@ -876,6 +881,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		markFlyPoint(world.current.map.id);
 		S.loading = false;
 		await runMapSetupScripts(true);
+		resumeSky(saved);   // the weather you left it in
 		// ...and the STARTING map's onFrame pass. moveToMap runs one on every later
 		// entry, but boot loads the first map directly (world.load, not moveToMap),
 		// so a scene waiting on the map you resume into would never fire.
@@ -1044,11 +1050,11 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		get hillRun() { return S.hillRun; }, set hillRun(v) { S.hillRun = v; }, hillReceptionTalk, hillPrizeTalk, hillWarp, hillPrepFloor, hillGuardAt, startHillBattle, hillGuardsLeft, HILL_FLOORS,
 		miscEvents, museumBackfill, museumPaintTalk, museumCuratorTalk, drawMuseum, ruinsWordTalk, fossilPick, fossilUnderpassTalk, fossilManiacTalk, generatorTalk, MUSEUM_PAINTINGS, FOSSIL_MONS,
 		useGadget, HM_FIELD, dexList, dexKey, HEADBUTT_MAPS, HEADBUTT_SETS,
-		toggleBike, bikeShopTalk, glassBlowerTalk, silphDoorsApply, silphDoorAt, SILPH_DOORS, get fluteState() { return S.fluteState; }, set fluteState(v) { S.fluteState = v; },
+		toggleBike, bikeShopTalk, silphDoorsApply, silphDoorAt, SILPH_DOORS, get fluteState() { return S.fluteState; }, set fluteState(v) { S.fluteState = v; },
 		momTalk, MOM_SCRIPTS, drawWaterAnim,
 		Story, get cutscene() { return cutscene; }, startCutscene, npcById, maybeIntroCutscene, starterMenu,
 		runScriptLabel, checkCoordTrigger, checkOnFrame, cutsceneCtx, syncStoryVars, seedCrystalEvents,
-		postgameObjective, postgameLog, legendStats, shopStockNow, services, pickupCheck, mapWeatherNow,
+		postgameObjective, postgameLog, legendStats, shopStockNow, services, pickupCheck, mapWeatherNow, battleWeatherNow, setSky, resumeSky,
 	get safariState() { return safari; }, checkSafariGate, endSafari,
 	gcMenu, vfMenu, VFlip, gcKey, vfKey,
 	bgmNow, syncMapBgm, battleThemeKey, bgmGame, get musicMap() { return musicMap; },

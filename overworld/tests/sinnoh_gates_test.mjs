@@ -77,7 +77,7 @@ await play({ map: 'SinnohPokemonLeague_AaronRoom', x: 6, y: 10 }, 'johkanto', as
 	await room(w, page, { name: 'AARON', here: S('POKEMON_LEAGUE_AARON_ROOM'), who: 'EventScript_Sidney', next: S('POKEMON_LEAGUE_BERTHA_ROOM'), back: S('POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F'), flag: 'FLAG_SINNOH_DEFEATED_ELITE_4_SIDNEY' });
 }, { VAR_ELITE_4_STATE: 1 });
 await play({ map: 'SinnohRoute209', x: 45, y: 15 }, 'johkanto', async (w, page) => {
-	const up = async () => { await w.feet('go', [{ d: 'up', x: 45, y: 14 }]); await w.settle(); return page.evaluate(() => [window.__ow.player.tx, window.__ow.player.ty, document.querySelector('#hud')?.textContent || '']); };
+	const up = async () => { await w.feet('go', [14, 13, 12].map(y => ({ d: 'up', x: 45, y }))); await w.settle(); return page.evaluate(() => [window.__ow.player.tx, window.__ow.player.ty, document.querySelector('#hud')?.textContent || '']); };
 	const foot = await page.evaluate(async () => { const f = window.__feet, p = window.__ow.player; for (let i = 0; i < 6; i++) await f.tap('up', 20); return [p.tx, p.ty, [...document.querySelectorAll('body *')].map(e => e.childElementCount ? '' : e.textContent).find(t => /too slippery/.test(t)) || '']; });
 	A(foot[1] === 15 && /bike/i.test(foot[2]), 'a muddy slope cannot be climbed on foot, and says why', foot);
 	const bike = await up(); A(bike[1] < 15, 'and the BICYCLE gets up it', bike);

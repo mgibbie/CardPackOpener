@@ -375,7 +375,7 @@ export class Battle {
 		for (const m of [...party, ...(partner?.party || [])]) { this.revertMega(m); this.clearVolatiles(m); delete m.battleCrits; }
 		// the map's weather is worth a line — it changes the fight
 		if (this.active.weather?.kind) {
-			const wmsg = { rain: 'Rain pours down.', sandstorm: 'A sandstorm rages.', hail: 'Hail pelts down.', sun: 'The sunlight is harsh.' };
+			const wmsg = { rain: 'Rain pours down.', sand: 'A sandstorm rages.', hail: 'Hail pelts down.', sun: 'The sunlight is harsh.' };
 			this.pushMsg(wmsg[this.active.weather.kind] || '');
 		}
 
@@ -4825,16 +4825,20 @@ export class Battle {
 		// STATUS CURES. The battle bag has always LISTED these as rank-1 medicine,
 		// and selecting one silently did nothing — there was simply no branch for
 		// the kind. ANTIDOTE and friends bite only on their own ailment; FULL HEAL
-		// (cures 'any') also lifts confusion, as it does in the real games.
+		// (cures 'any') also lifts confusion, as it does in the real games. The glass
+		// flutes (`reusable`) are played, not used up: the YELLOW one ends confusion,
+		// the RED one infatuation.
 		if (item.kind === 'cure') {
 			const cures = a.me.status && (item.cures === 'any' || a.me.status === item.cures);
-			const uncon = item.cures === 'any' && a.me.confuseTurns > 0;
-			if (!cures && !uncon) return;           // wrong medicine: stay in the bag
-			Bag.consume(itemId);
+			const uncon = /^(any|confusion)$/.test(item.cures) && a.me.confuseTurns > 0;
+			const unlove = item.cures === 'attract' && a.me.attracted;
+			if (!cures && !uncon && !unlove) return;           // wrong medicine: stay in the bag
+			if (!item.reusable) Bag.consume(itemId);
 			this.startQueue(() => {
 				this.pushMsg(`You used a ${item.name}!`, () => {
 					if (cures) { a.me.status = null; delete a.me.badPsn; delete a.me.toxicN; }   // Toxic's counter too, or a later plain poison escalates
 					if (uncon) a.me.confuseTurns = 0;
+					if (unlove) a.me.attracted = false;
 				});
 				this.pushMsg(`${this.label(a.me)} was cured!`);
 				this.foeFreeMove();

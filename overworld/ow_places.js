@@ -15,6 +15,7 @@ import { offerNickname } from './ow_screens.js';
 import { S } from './ow_state.js';
 import { CONTEST_KEY, bugContestCatch, contestProgress, contestSpriteFor, rollUnownLetter } from './ow_venues.js';
 import { addCaught, healParty, leadMon, saveParty } from './party.js';
+import { battleWeatherNow } from './ow_weather.js';
 import * as Dex from './pokedex.js';
 import * as Quest from './quest.js';
 import { safeLoad, safeSave } from './safestore.js';
@@ -22,7 +23,7 @@ import { addDecor, decorOwned } from './hoenn_decor.js';
 import { sfx } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { playerRegion } from './ow_progression.js';
-import { dexMilestoneCheck, mapWeatherNow, riftSpecies } from './ow_follower.js';
+import { dexMilestoneCheck, riftSpecies } from './ow_follower.js';
 import { clearPartner, partnerBattle } from './sinnoh_partners.js';
 import { moveToMap, warpTo } from './ow_transitions.js';
 
@@ -239,7 +240,7 @@ export function startWildBattle(pick, forceDouble) {
 	// special-ball context: how we ran into it (LURE BALL) + dex ownership (REPEAT BALL)
 	const catchCtx = { method: pick.method || (player.surfing ? 'surf' : 'walk'), owns: id => Dex.isCaught(id) };
 	battle.start(pal ? pal.party : S.party, pick.id, pick.level, pal ? pal.after(onEnd) : onEnd,
-		second, { weather: mapWeatherNow(), partner: pal?.partner || null, safari: inSafari ? safari : null, catchCtx,
+		second, { weather: battleWeatherNow(), partner: pal?.partner || null, safari: inSafari ? safari : null, catchCtx,
 			// PickWildMonNature: a POKeBLOCK FEEDER within 5 tiles turns 80% of
 			// Safari natures toward one that likes its flavor
 			pickNature: inSafari ? () => PB.feederNature(PB.feederInRange(world.current.map.id, player.tx, player.ty)) : null });

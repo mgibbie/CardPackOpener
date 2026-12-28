@@ -493,10 +493,11 @@ function bagKey(k) {
 					// ANTIDOTE and friends bite only on the status they treat;
 					// FULL HEAL on any of them.
 					const AILMENT = { psn: 'poisoned', par: 'paralyzed', slp: 'asleep', brn: 'burned', frz: 'frozen' };
-					if (!mon.status || mon.curHP <= 0) bagMenu.flash = `It won't have any effect on ${mon.name}.`;
+					if (/^(confusion|attract)$/.test(item.cures)) bagMenu.flash = `The ${item.name} helps only in a battle.`;
+					else if (!mon.status || mon.curHP <= 0) bagMenu.flash = `It won't have any effect on ${mon.name}.`;
 					else if (item.cures !== 'any' && mon.status !== item.cures) bagMenu.flash = `${mon.name} isn't ${AILMENT[item.cures] || 'affected'}.`;
 					else {
-						Bag.consume(id);
+						if (!item.reusable) Bag.consume(id);
 						mon.status = null;
 						saveParty(S.party);
 						bagMenu.flash = `${mon.name} was cured!`;

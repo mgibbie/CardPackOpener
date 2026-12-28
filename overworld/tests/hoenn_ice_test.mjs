@@ -144,7 +144,7 @@ try {
 			if (at.map === below) {
 				await page.evaluate(() => window.__ow.player.setTile(8, 19));
 				r = await walk(page, ['down', 'down', 'up']);
-				A(r.at.join() === '8,20' || r.at.join() === '8,21', `${where}: ...whose own stairs only go down`, r);
+				A(r.at.join() === '8,22', `${where}: ...whose own stairs carry you to their foot, and only go down`, r);
 				await page.evaluate(() => window.__ow.player.setTile(11, 23));
 				await walk(page, ['up']); await sleep(1800); await settle(page);
 				at = await look(page);

@@ -5,15 +5,16 @@
 //   - `special ShowScrollableMultichoice` (its menu) was never implemented, and
 //   - the transpile wrote `subvar VAR_ASH_GATHER_COUNT, BLUE_FLUTE_PRICE` as an
 //     `addvar` — resolve the price and every purchase GIVES 250 ash.
-// The glassblower himself is NATIVE (ow_fieldmoves.js glassBlowerTalk, its own
-// ash record) and intercepts the talk, so the decomp script below never runs from
-// him today — the add-instead-of-subtract bug was latent. These run the decomp
-// labels directly, as the map would, to prove the restored script is right:
+// Until 2026-12-28 a native glassblower stood in his place (half price, no chair, no
+// yellow or red flute); now he IS the script, and the ash he counts is the one ash
+// record (ash.js: miscEvents().ash):
 //   1. the converted labels now hold `subvar`, not `addvar` (subvar_fix.js)
 //   2. 600 ash, BLUE FLUTE: costs exactly 250 (ash 350) and lands in the bag
 //   3. 300 ash, YELLOW FLUTE (500): refused, nothing taken; VAR_0x800A says 200
 //      more are needed (the second subvar), and the scroll menu opens to choose again
-//   4. the native glassblower still works as before (talk -> his own catalog)
+//   4. a new player: talk = the SOOT SACK, come back in = he looks into it, under 250 ash = "not enough"
+//   5. a player whose sack came from the native worker is past the first talk, and buys with that ash
+//   6. the PRETTY CHAIR is a decoration, and a flute plays again and again
 //
 //   node overworld/tests/glass_workshop_test.mjs
 import fs from 'fs';
@@ -35,7 +36,7 @@ const PARTY = [{ speciesId: 'mudkip', name: 'MUDKIP', level: 20, types: ['Water'
 	stats: { hp: 60, atk: 30, def: 30, spa: 30, spd: 30, spe: 30 }, maxHP: 60, curHP: 60, exp: 8000, moves: [{ id: 'tackle', name: 'Tackle', pp: 35, maxPp: 35 }], sprite: 's258.png', num: 258 }];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let pass = 0, fail = 0;
-const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
+const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + (typeof extra === 'string' ? extra : JSON.stringify(extra)) : '')); } };
 
 const server = http.createServer(async (req, res) => {
 	const u = decodeURIComponent(req.url.split('?')[0]);
@@ -56,21 +57,22 @@ const server = http.createServer(async (req, res) => {
 await new Promise(r => server.listen(PORT, r));
 
 let browser;
-async function session(ash) {
+async function session(ash, { sack = true, state = 2 } = {}) {
 	const ctx = await browser.createBrowserContext();
 	const page = await ctx.newPage();
 	const errors = []; page.on('pageerror', e => errors.push(String(e.message)));
-	await page.evaluateOnNewDocument((st, party, ash) => {
+	await page.evaluateOnNewDocument((st, party, ash, sack, state) => {
 		if (sessionStorage.getItem('seeded')) return;
 		sessionStorage.setItem('seeded', '1');
 		localStorage.clear();
 		localStorage.setItem('magepunk_mp_token_v1', 't'); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st));
 		localStorage.setItem('magepunk_region', 'hoenn'); localStorage.setItem('magepunk_party_v1', JSON.stringify(party));
-		localStorage.setItem('magepunk_bag_v1', JSON.stringify({ sootsack: 1 }));
+		localStorage.setItem('magepunk_bag_v1', JSON.stringify(sack ? { sootsack: 1 } : {}));
 		localStorage.setItem('magepunk_story', JSON.stringify({ flags: { intro_done: true, story_seeded: true, intro_started: true, intro_greeted: true },
-			vars: { VAR_GLASS_WORKSHOP_STATE: 2, VAR_ASH_GATHER_COUNT: ash } }));
+			vars: { ...(state == null ? {} : { VAR_GLASS_WORKSHOP_STATE: state }) } }));
+		localStorage.setItem('magepunk_events_v1', JSON.stringify({ ash }));
 		localStorage.setItem('magepunk_settings', JSON.stringify({ textSpeed: 'instant' }));
-	}, STATE, PARTY, ash);
+	}, STATE, PARTY, ash, sack, state);
 	await page.goto(`http://localhost:${PORT}/overworld/index.html?map=Route113_GlassWorkshop&x=2&y=4`, { waitUntil: 'domcontentloaded' });
 	for (let i = 0; i < 300 && !(await page.evaluate(() => !!(window.__ow?.battle?.data && window.__ow.world.current?.name === 'Route113_GlassWorkshop')).catch(() => false)); i++) await sleep(100);
 	await sleep(900);
@@ -93,7 +95,7 @@ const drive = page => page.evaluate(async () => {
 });
 const st = page => page.evaluate(async () => {
 	const E = await import('./events.js'), C = await import('./choice.js');
-	return { ash: E.getVar('VAR_ASH_GATHER_COUNT'), need: E.getVar('VAR_0x800A'), bag: JSON.parse(localStorage.getItem('magepunk_bag_v1') || '{}'),
+	return { state: E.getVar('VAR_GLASS_WORKSHOP_STATE'), held: JSON.parse(localStorage.getItem('magepunk_events_v1') || '{}').ash, ash: E.getVar('VAR_ASH_GATHER_COUNT'), need: E.getVar('VAR_0x800A'), bag: JSON.parse(localStorage.getItem('magepunk_bag_v1') || '{}'),
 		menu: C.choiceMenu.open ? C.choiceMenu.options.slice() : null, said: (window.__said || []).join(' | ') };
 });
 const key = async (page, k) => { await page.keyboard.press(k); await sleep(80); };
@@ -136,13 +138,35 @@ try {
 		await ctx.close();
 	}
 
-	// ===== 4. the native glassblower is unchanged =====
+	// ===== 4. a new player, from the first word =====
 	{
-		const { page, ctx } = await session(0);
-		await key(page, 'z');
-		await drive(page);
-		const s = await st(page);
-		A(/GLASSBLOWER/.test(s.said) && s.bag.sootsack >= 1, '4. talking to the glassblower still runs the native shop', s.said.slice(0, 120));
+		const { page, ctx } = await session(0, { sack: false, state: null });
+		await key(page, 'z'); await drive(page);
+		let s = await st(page);
+		A(s.bag.sootsack === 1 && s.state === 1, '4. he hands you the SOOT SACK', s);
+		await page.evaluate(async () => { const ow = window.__ow; await ow.moveToMap('Route113', 33, 6); await ow.moveToMap('Route113_GlassWorkshop', 2, 4); ow.player.facing = 'up'; window.__said = []; }); await sleep(700);
+		s = await st(page); A(s.state === 2, '4. come back in and he is ready to look', s.state);
+		await key(page, 'z'); const r = await drive(page); s = await st(page);
+		A(r === 'idle' && s.said.length > 20 && !s.menu, '4. ...under 250 ash there is nothing he can make', { r, said: s.said.slice(0, 160) });
+		await ctx.close();
+	}
+
+	// ===== 5 + 6. the native worker's customers; the chair; a flute that lasts =====
+	{
+		const { page, ctx, errors } = await session(6300, { state: null });
+		let s = await st(page);
+		A(s.state === 2 && s.ash === 6300, '5. a sack from the old worker counts, and so does its ash', s);
+		await key(page, 'z'); const r = await drive(page); s = await st(page);
+		A(r === 'menu' && s.menu?.length === 8 && /CHAIR/.test(s.menu[5]) && /DESK/.test(s.menu[6]), '5. he shows seven things and EXIT', s.menu);
+		for (let i = 0; i < 5; i++) await key(page, 'ArrowDown');
+		await key(page, 'z'); await sleep(200); await drive(page); s = await st(page);
+		A(s.held === 300 && s.ash === 300, '6. the chair costs 6000, off the one ash record', { held: s.held, ash: s.ash });
+		A(await page.evaluate(() => window.__ow.HoennDecor.decorOwned('pretty_chair')) === 1, '6. ...and the PRETTY CHAIR is yours');
+		const flute = await page.evaluate(async () => { const B = window.__ow.Bag; B.addItem('blueflute', 1);
+			const p = JSON.parse(localStorage.getItem('magepunk_party_v1'));
+			return { n: B.count('blueflute'), item: B.ITEMS.blueflute }; });
+		A(flute.n === 1 && flute.item && !flute.item.once, '6. a flute is in the bag to stay', flute);
+		A(errors.length === 0, '6. no page errors', errors.slice(0, 3));
 		await ctx.close();
 	}
 } catch (e) {

@@ -7,7 +7,7 @@
 // reached is what a player can reach. All values are absolute: a layout is cached, and may be corrected twice.
 //
 //   warps   { index: [x, y] }        a warp moved onto the stairs it was drawn for
-//   objects [[from x, from y, x, y]] a person or POKéMON moved
+//   objects [[from x, from y, x, y]] a person, a POKéMON or a hidden item moved
 //   add     [object event]           one the source has no place for
 //   tiles   [[x, y, value]]          whole grid cells: metatile | collision 0x0C00 | elevation << 12
 //   block   [[x, y]]                 cells shut to everyone
@@ -63,9 +63,10 @@ const HEIGHTS = {
 export const SINNOH_MAP_FIX = {
 	// SNOWPOINT TEMPLE below B1F: every stair was entered two tiles from where it is drawn, inside the wall
 	MAP_SINNOH_SNOWPOINT_TEMPLE_B2F: temple,
-	MAP_SINNOH_SNOWPOINT_TEMPLE_B3F: temple,
+	MAP_SINNOH_SNOWPOINT_TEMPLE_B3F: { ...temple, objects: [[11, 9, 14, 6]] },   // a FULL RESTORE hidden in open ice, where nobody can stop beside it
 	MAP_SINNOH_SNOWPOINT_TEMPLE_B4F: temple,
-	MAP_SINNOH_SNOWPOINT_TEMPLE_B5F: { warps: { 0: [9, 3] }, objects: [[10, 12, 12, 13]] },   // REGIGIGAS stood on a pillar of its own ring
+	MAP_SINNOH_SNOWPOINT_TEMPLE_B5F: { warps: { 0: [9, 3] }, objects: [[10, 12, 12, 13]],   // REGIGIGAS stood on a pillar of its own ring
+		tiles: [[5, 18, 0x338D], [6, 18, 0x077E]] },   // ...which no slide over the ice led to: one rock, a tile along, and there is a way
 
 	// THE CLIFFS: a house or a clearing on a ledge with no stair
 	MAP_SINNOH_ROUTE210_NORTH: { climb: [[74, 14], [84, 7], ...run(21, 23, 28, 23)] },
@@ -366,7 +367,7 @@ export function applySinnohMapFix(map, layout, flagSet = () => false) {
 	for (const [i, [dest_map, to]] of Object.entries(fix.to || {})) { const w = map.warp_events?.[i]; if (w) { w.dest_map = dest_map; w.dest_warp_id = String(to); } }
 	for (const [x, y, script] of fix.signs || []) { map.bg_events ||= []; if (!map.bg_events.some(e => e.script === script && +e.x === x && +e.y === y)) map.bg_events.push({ type: 'sign', x, y, elevation: 0, player_facing_dir: 'BG_EVENT_PLAYER_FACING_ANY', script }); }
 	for (const [i, [x, y]] of Object.entries(fix.warps || {})) { const w = map.warp_events?.[i]; if (w) { w.x = x; w.y = y; } }
-	for (const [fx, fy, x, y, move] of fix.objects || []) { const o = (map.object_events || []).find(e => +e.x === fx && +e.y === fy); if (o) { o.x = x; o.y = y; if (move) o.movement_type = move; } }
+	for (const [fx, fy, x, y, move] of fix.objects || []) { const at = e => +e.x === fx && +e.y === fy, o = (map.object_events || []).find(at) || (map.bg_events || []).find(at); if (o) { o.x = x; o.y = y; if (move) o.movement_type = move; } }
 	for (const [x, y, item] of fix.items || []) { const o = (map.object_events || []).find(e => +e.x === x && +e.y === y); if (o) o.trainer_sight_or_berry_tree_id = item; }
 	for (const o of fix.add || []) { map.object_events ||= []; if (!map.object_events.some(e => e.local_id === o.local_id)) map.object_events.push({ ...o }); }
 	(fix.tiles || []).forEach(put);

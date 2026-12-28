@@ -257,7 +257,7 @@ export function tick(now) {
 		if (!S.party) { try { checkIntroTrigger(); } catch (e) { console.warn('[intro] retry failed', e); } }
 		tickStats.reachedMoveBlock++;
 		trainers.update(dt);
-		player.run = S.runHeld || Settings.get('autoRun');
+		player.run = S.runHeld || Settings.get('autoRun'); player.brake = S.runHeld;
 		// any open menu freezes the player even if a key was held as it opened
 		// a tap released before this tick (ow_input.js latchTap) still counts once —
 		// delivered only to a standing player; a held key supersedes it
@@ -299,7 +299,7 @@ export function tick(now) {
 					player.moveOutcome = 'recovered';
 					hud.textContent = 'Recovered from a stuck step.';
 				} else if (trainers.engaging) {
-					trainers.engagement = null;
+					trainers.letGo();
 					hud.textContent = 'Recovered from a stuck trainer approach.';
 				} else if (editView.on) {
 					// deliberate (owner tool) — don't fight it, just stop being a mystery
@@ -320,7 +320,7 @@ export function tick(now) {
 				S.rejectStarveT = 0;
 				const g = gateReport();
 				console.warn('[input-watchdog] movement input refused at the door for ' + REJECT_STARVE_LIMIT + 's — blocker:', g.blockedBy, g);
-				if (g.blockedBy === 'trainers.engaging') { trainers.engagement = null; hud.textContent = 'Recovered from a stuck trainer approach.'; }
+				if (g.blockedBy === 'trainers.engaging') { trainers.letGo(); hud.textContent = 'Recovered from a stuck trainer approach.'; }
 				else hud.textContent = 'Movement is blocked by: ' + (g.blockedBy || 'something invisible') + '. Reloading recovers it.';
 			}
 		} else S.rejectStarveT = 0;
