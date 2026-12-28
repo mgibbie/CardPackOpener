@@ -14,10 +14,10 @@ import * as Run from './run.js';
 import * as Rec from './record.js';
 import * as SV from './save.js';
 import * as Stars from '/site/stars.js';
-import { CARD, act as fightAct, actFrames as fightFrames, actMoves as fightMoves, view as fightView } from './combat.js';
+import { CARD, ABILITY, act as fightAct, actFrames as fightFrames, actMoves as fightMoves, view as fightView } from './combat.js';
 import { cardHTML, loadPainted } from './cardart.js';
 import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeArt, badgeSVG, isCrystal } from './themes.js';
-import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf, STATUS, hazardsHTML } from './movefx.js';
+import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf, STATUS, hazardsHTML, roomsHTML } from './movefx.js';
 import { faceHTML, nameInWho, nodeTrainer, storyHTML, vsHTML } from './story.js';
 import { FxLayer } from './particles.js';
 import { SceneLayer, hourOf, LANDS } from './scenery.js';
@@ -31,7 +31,7 @@ import { SPECIES } from './species.js';
 import { starterDeck } from './monsters.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
-import { statusWord, wordsOfCard, tipsOfCard, NEW_WORDS } from './words.js';
+import { statusWord, wordsOfCard, tipsOfCard, fieldWord, fieldOfCard, NEW_WORDS } from './words.js';
 import { runStats, timeWords } from './runstats.js';
 import { ITEM_ICON } from './itemicons.js';
 import { CAMPAIGNS, CAMPAIGN_IDS } from './campaigns.js';
@@ -487,6 +487,21 @@ function markCard(el, c) {
 	const fx = (card.fx || []).find((f) => f.op === 'dmgBonus');
 	if (fx) { const b = c.bonus || 0; if (b > 0) el.classList.add('m-temper'); el.appendChild(h('i', 'ps-cmark blade', String(fx.n) + (b > 0 ? '<b>+' + b + '</b>' : ''))).title = 'Its damage now' + (b > 0 ? ': ' + fx.n + ', and ' + b + ' Tempered' : ''); }
 }
+/** What stands on a Pokemon, to be shown: its own statuses, and the screens over its side (Reflect 3). They used to work unseen. */
+const condsOf = (C, u) => [...Object.entries(u.conds || {}), ...(u.fainted || u.gone ? [] : Object.entries((C && C.field && C.field.screens && C.field.screens[u.side]) || {}).map(([k, n]) => ['screen-' + k, n]))].filter(([, n]) => n);
+/** What lies on the field: [{ name, text, good }], a hazard with the side it is on. */
+function fieldRows(C) {
+	const f = (C && C.field) || {}, row = (k, n, side) => { const w = fieldWord(k); return { ...w, name: w.name + (n ? ' ' + n : '') + (side ? (side === 'foe' ? ' (enemy side)' : ' (your side)') : '') }; };
+	return [...(f.weather ? [row(f.weather.w, f.weather.turns)] : []), ...(f.terrain ? [row(f.terrain.t, f.terrain.turns)] : []), ...Object.entries(f.rooms || {}).filter(([, n]) => n > 0).map(([k, n]) => row(k, n)),
+		...['you', 'foe'].flatMap((s) => Object.entries((f.hazards && f.hazards[s]) || {}).filter(([, n]) => n > 0).map(([k, n]) => row(k, n > 1 ? '×' + n : '', s)))];
+}
+/** What a foe is about to do, in a line: a player who holds Reflect needs to know if the hit is Physical or Special. '' when it is not known. */
+function nextOf(u) {
+	const it = u.side === 'foe' && u.intent, c = it && it.id ? CARD.get(it.id) : null;
+	if (!c || it.asleep || it.frozen || c.kind !== 'attack' || (c.cat !== 'Physical' && c.cat !== 'Special')) return '';
+	const dmg = (it.dmg || []).map((d) => d.n + (d.hits > 1 ? '×' + d.hits : '')).join(' + ');
+	return `A ${c.cat} attack${dmg ? ', for ' + dmg : ''}. ${c.cat === 'Physical' ? 'Reflect' : 'Light Screen'} makes it weaker.`;
+}
 const EXPLAINED = [];   // (what the panel last showed: { units, words }; the tests read it)
 /** The panel: what is on each Pokemon of the fight (or on one, `only`), and what the words on the cards in sight mean. */
 function explain(only) {
@@ -496,17 +511,23 @@ function explain(only) {
 	const root = topModal() || stage;
 	for (const el of root.querySelectorAll('.pc-card[data-card]')) ids.add(el.dataset.card);
 	if (C && !only) for (const u of C.units) if (u.intent && u.intent.id) ids.add(u.intent.id);
-	const words = []; for (const id of ids) for (const w of wordsOfCard(CARD.get(id))) if (!words.some((x) => x.name === w.name)) words.push(w);
-	EXPLAINED.length = 0; EXPLAINED.push({ units: units.map((u) => ({ uid: u.uid, conds: Object.keys(u.conds || {}) })), words: words.map((w) => w.name) });
+	const words = []; for (const id of ids) for (const w of [...wordsOfCard(CARD.get(id)), ...fieldOfCard(CARD.get(id))]) if (!words.some((x) => x.name === w.name)) words.push(w);
+	const field = C && !only ? fieldRows(C) : [];
+	EXPLAINED.length = 0; EXPLAINED.push({ units: units.map((u) => ({ uid: u.uid, conds: condsOf(C, u).map(([k]) => k) })), field: field.map((w) => w.name), words: words.map((w) => w.name) });
 	{ const t = document.getElementById('ps-toast'); if (t) t.hidden = true; }   // (a note that is up makes way for the panel)
 	modal(only && units[0] ? 'On ' + units[0].name : 'What is this?', (box) => {
 		const list = h('div', 'ps-wlist');
 		for (const u of units) {
-			const cs = Object.entries(u.conds || {}).filter(([, n]) => n);
+			const cs = condsOf(C, u), next = nextOf(u);
 			list.appendChild(h('div', 'ps-whead', esc(u.name) + (u.side === 'foe' ? ' <span class="muted">(enemy)</span>' : '')));
 			if (u.stance) { const w = wordsOfCard({ text: 'stance' })[0]; list.appendChild(h('div', 'ps-wrow', `<b>${esc(COND_NAME(u.stance))}</b><span>${esc(w ? w.text : '')}</span>`)); }
+			if (next) list.appendChild(h('div', 'ps-wrow w-next', `<b>Next: ${esc(u.intent.name)}</b><span>${esc(next)}</span>`));
 			if (!cs.length && !u.stance) list.appendChild(h('div', 'ps-wrow none', '<span>Nothing is on it.</span>'));
 			for (const [k, n] of cs) { const w = statusWord(k); list.appendChild(h('div', 'ps-wrow' + (w.good === true ? ' w-good' : w.good === false ? ' w-bad' : ''), `<b>${esc(w.name)} ${n}</b><span>${esc(w.text || 'No words for this yet.')}</span>`)); }
+		}
+		if (field.length) {
+			list.appendChild(h('div', 'ps-whead', 'On the field'));
+			for (const w of field) list.appendChild(h('div', 'ps-wrow' + (w.good === false ? ' w-bad' : ''), `<b>${esc(w.name)}</b><span>${esc(w.text)}</span>`));
 		}
 		if (!only && words.length) {
 			list.appendChild(h('div', 'ps-whead', 'Words on the cards'));
@@ -684,7 +705,8 @@ function hud(v, L) {
 	for (const m of v.team || []) {
 		const t = h('div', 'ps-tm' + (m.hp <= 0 ? ' fainted' : ''));
 		t.innerHTML = `${img(m.species, false, 'ps-tspr')}<div class="ps-tinfo"><div class="ps-tname"><span>${esc(m.name)}</span> <span class="muted">Lv ${m.level}</span></div>${hpBar(m.hp, m.maxHp)}${xpBar(m)}<div class="ps-titem">${m.item ? itemIcon(m.item) + ' ' + esc(itemName(m.item)) : '<span class="muted">no item</span>'}</div></div>`;
-		t.title = `${m.name}: ${m.deck.length} cards`;
+		t.title = `${m.name}: ${m.deck.length} cards. Press to see them.`;
+		{ const mi = v.team.indexOf(m); t.classList.add('press'); t.addEventListener('click', () => { sfx.button && sfx.button(); decksModal(v, mi); }); }   // (with keys or a controller: the Decks button)
 		team.appendChild(t);
 	}
 	top.appendChild(team);
@@ -696,6 +718,7 @@ function hud(v, L) {
 	{ const more = right.querySelector('.ps-relicmore'); if (more) more.addEventListener('click', () => { UI.relicsOpen = !UI.relicsOpen; sfx.button && sfx.button(); render(V, legalNow()); }); }
 	const pb = h('div', 'ps-pursebtns');
 	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') pb.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
+	if ((v.team || []).length) pb.appendChild(btn('Decks', 'blue b-decks', () => decksModal(v, 0), { title: 'See your team\'s cards' }));
 	pb.appendChild(btn('?', 'grey b-words', () => explain(), { title: 'What is this? (Backspace)' }));   // (polish 2, stage 1: what the words on the screen mean)
 	if (v.relics && v.relics.length) pb.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; const rows = v.relics.map((r) => { const k = KEY.get(r.id), n = keyCount(v, r); return { g: keyGroup(v, r), el: h('div', 'ps-mrow ps-itemrow', `<span class="ps-relic ${r.kind}${k && k.tier ? ' t-' + k.tier : ''}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span><span class="ps-itemwords"><span><b>${esc(r.name)}</b>${n != null ? ` <b class="ps-rleft">${n} left</b>` : ''}</span><span class="muted">${esc(r.text)}</span></span>`) }; }); const list = h('div', 'ps-keylist'); for (const [g, name] of [['fight', 'In a fight'], ['road', 'On the road'], ['done', 'Done']]) { const mine = rows.filter((x) => x.g === g).reverse(); if (!mine.length) continue; list.appendChild(h('div', 'ps-whead ps-keygroup g-' + g, name + ' <span class="muted">(' + mine.length + ')</span>')); for (const x of mine) list.appendChild(x.el); } box.appendChild(list); }, { cls: 'ps-keys' })));
 	if (pb.children.length) right.appendChild(pb);
@@ -1521,6 +1544,8 @@ function combatScreen(main, v, L) {
 	if (C.field && C.field.weather) arena.classList.add('has-weather');
 	arena.insertAdjacentHTML('beforeend', terrainHTML(C.field && C.field.terrain, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
 	arena.insertAdjacentHTML('beforeend', weatherHTML(C.field && C.field.weather, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
+	if (C.field && C.field.terrain) arena.classList.add('has-terrain');
+	arena.insertAdjacentHTML('beforeend', roomsHTML(C.field && C.field.rooms));
 	arena.appendChild(h('div', 'ps-who', fight.who ? faceHTML(v.campaign, nameInWho(fight.who), 'in-who') + esc(fight.who) : esc(stop.place)));
 	const foes = h('div', 'ps-side foes');
 	const yours = h('div', 'ps-side yours');
@@ -1563,7 +1588,7 @@ function combatScreen(main, v, L) {
 		if (worn.length) e.dataset.st = worn.join(' ');
 		e.dataset.uid = u.uid;
 		if (hovers(u.species)) e.dataset.hover = '1';   // (it flies or floats: it keeps some air under it)
-		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => { const w = statusWord(k); return `<span class="ps-cond c-${esc(k)}${w.good === true ? ' w-good' : w.good === false ? ' w-bad' : ''}" data-cond="${esc(k)}" title="${esc(w.name + (w.text ? ': ' + w.text : ''))}">${esc(w.name)} ${n}</span>`; }).join('')
+		const conds = condsOf(C, u).map(([k, n]) => { const w = statusWord(k); return `<span class="ps-cond c-${esc(k)}${w.good === true ? ' w-good' : w.good === false ? ' w-bad' : ''}" data-cond="${esc(k)}" title="${esc(w.name + (w.text ? ': ' + w.text : ''))}">${esc(w.name)} ${n}</span>`; }).join('')
 			// (S4: the stance it is in, and the charges it holds: one square a slot, a Dark one showing what it has stored)
 			+ (u.stance ? `<span class="ps-stance s-${esc(u.stance)}">${esc(COND_NAME(u.stance))}</span>` : '')
 			+ ((u.charges || []).length ? `<span class="ps-charges" title="Charges">${u.charges.map((ch) => `<i class="ps-charge c-${esc(String(ch.t).toLowerCase())}" title="${esc(ch.t)} charge">${ch.t === 'Dark' || ch.t === 'Steel' ? ch.v : ''}</i>`).join('')}${'<i class="ps-charge empty"></i>'.repeat(Math.max(0, (u.slots || 0) - u.charges.length))}</span>` : '');
@@ -2171,6 +2196,41 @@ function overScreen(main, v) {
 }
 
 // ---- the bag (held items)
+/** YOUR TEAM'S DECKS (a tester, 2026-12-28: "Is there any way to look at my team's decks in the overworld map?" There was not, only
+ *  a count under the mouse). One Pokemon at a time, with a tab for each (Q / E too): its ability, what it holds and every card, the
+ *  same ones together. Pressing a card shows it large with what its words mean. Looking changes nothing, so a watcher can look too. */
+function decksModal(v, first = 0) {
+	const team = v.team || []; if (!team.length) return;
+	const layer = modal('Your team\'s decks', (box) => {
+		const tabs = h('div', 'ps-decktabs'), body = h('div', 'ps-deckbody');
+		const show = (i) => {
+			const m = team[i], ab = ABILITY.get(m.ability), n = new Map();
+			body.dataset.m = String(i);
+			[...tabs.children].forEach((b, k) => { b.classList.toggle('green', k === i); b.classList.toggle('grey', k !== i); b.setAttribute('aria-pressed', String(k === i)); });
+			for (const id of m.deck) n.set(id, (n.get(id) || 0) + 1);
+			const at = (id) => CARD.get(id) || { name: id, cost: 0, kind: '' }, kinds = ['attack', 'skill', 'power'], rank = (c) => (kinds.indexOf(c.kind) + 1) || 9;
+			const ids = [...n.keys()].sort((a, b) => rank(at(a)) - rank(at(b)) || (+at(a).cost || 0) - (+at(b).cost || 0) || at(a).name.localeCompare(at(b).name));
+			body.innerHTML = `<div class="ps-deckabout"><div><b>${esc(m.name)}</b> <span class="muted">Lv ${m.level}</span> ${(m.types || []).map(typeChip).join(' ')} <span class="ps-deckn">${m.deck.length} cards</span></div>${ab ? `<div><b>${esc(ab.name)}</b> <span class="muted">${esc(ab.text || '')}</span></div>` : ''}${m.item ? `<div>${itemIcon(m.item)} <b>${esc(itemName(m.item))}</b> <span class="muted">${esc(itemText(m.item))}</span></div>` : ''}</div>`;
+			const grid = h('div', 'ps-offer ps-deckgrid');
+			for (const id of ids) { const one = h('div', 'ps-onecard'); one.dataset.id = id; one.appendChild(cardBtn(id, () => oneCard(id), { cls: 'b-deckcard' })); if (n.get(id) > 1) one.appendChild(h('b', 'ps-fcount', '×' + n.get(id))); grid.appendChild(one); }
+			body.appendChild(grid);
+			if (pad) pad.refresh(false);
+		};
+		team.forEach((m, i) => tabs.appendChild(btn(`${img(m.species, false, 'ps-ispr')}<span>${esc(m.name)}</span>`, 'grey b-decktab', () => show(i))));
+		box.appendChild(tabs); box.appendChild(body);
+		show(Math.max(0, Math.min(team.length - 1, first)));
+	}, { cls: 'ps-decks' });
+	layer.turn = (d) => { const t = [...layer.querySelectorAll('.b-decktab')], i = +layer.querySelector('.ps-deckbody').dataset.m; if (t.length > 1) t[(i + d + t.length) % t.length].click(); };
+}
+/** One card, large, with what its words mean. */
+function oneCard(id) {
+	modal('', (box) => {
+		const row = h('div', 'ps-onelarge'); row.appendChild(cardEl(id, {}));
+		const tips = tipsOfCard(CARD.get(id) || {});
+		if (tips.length) { const list = h('div', 'ps-zoomtips'); for (const w of tips) list.appendChild(h('div', 'ps-zoomtip', `<b>${esc(w.name)}</b> ${esc(w.text)}`)); row.appendChild(list); }
+		box.appendChild(row);
+	}, { cls: 'ps-cardbox' });
+}
 function bagModal(v, L) {
 	modal('Bag', (box) => {
 		// (polish 6: an empty Bag says what goes in it, beside its own icon; it was one small grey line)
@@ -2277,7 +2337,8 @@ function makePad() {
 	const seen = () => ringOn && focus && focus.isConnected && stops().includes(focus);
 	function confirm() { if (!seen()) { ringOn = true; ensure(true); return; } const f = focus; f.click(); requestAnimationFrame(() => ensure()); }
 	function cancel() { if (topModal()) { closeModal(); sfx.back(); } }
-	function cycle(d) {   // Q / E: whose hand is shown in a fight
+	function cycle(d) {   // Q / E: whose hand is shown in a fight; whose deck, in the decks
+		if (topModal()) { if (topModal().turn) { topModal().turn(d); ensure(true); } return; }
 		if (!V || V.phase !== 'combat' || MODE !== 'normal') return;
 		const mine = V.combat.units.filter((u) => u.side === 'you' && !u.fainted && !u.gone);
 		if (mine.length < 2) return;
@@ -2286,7 +2347,7 @@ function makePad() {
 		render(V, legalNow());
 		ensure(true);
 	}
-	function context() { if (!topModal() && V && V.phase === 'combat') { const b = stage.querySelector('.b-end'); if (b && !b.disabled) b.click(); } }
+	function context() { if (!topModal() && V && V.phase !== 'combat') { const b = stage.querySelector('.b-decks'); if (b) b.click(); } else if (!topModal() && V && V.phase === 'combat') { const b = stage.querySelector('.b-end'); if (b && !b.disabled) b.click(); } }
 	function secondary() { if (!topModal()) { const b = stage.querySelector('.b-bag'); if (b) b.click(); } }
 	function options() { openOptions(); }
 	const lbl = (a) => (src === 'key' ? keyLabel(a) : buttonLabel(a, kind));
@@ -2294,7 +2355,7 @@ function makePad() {
 		hints.style.display = '';
 		const k = (a) => `<span class="pk">${esc(lbl(a))}</span>`;
 		const fight = V && V.phase === 'combat' && !topModal();
-		hints.innerHTML = `${k('confirm')}Select<span class="sep"></span>${k('cancel')}Back<span class="sep"></span>` + (fight ? `${k('prev')}${k('next')}Hand<span class="sep"></span>${k('context')}End turn<span class="sep"></span>` : `${k('secondary')}Bag<span class="sep"></span>`) + `${k('menu')}Options`;
+		hints.innerHTML = `${k('confirm')}Select<span class="sep"></span>${k('cancel')}Back<span class="sep"></span>` + (fight ? `${k('prev')}${k('next')}Hand<span class="sep"></span>${k('context')}End turn<span class="sep"></span>` : topModal() && topModal().turn ? `${k('prev')}${k('next')}Pokémon<span class="sep"></span>` : `${k('secondary')}Bag<span class="sep"></span>` + (stage.querySelector('.b-decks') && !topModal() ? `${k('context')}Decks<span class="sep"></span>` : '')) + `${k('menu')}Options`;
 	};
 	let startAlone = false, inp = null;
 	const onAction = (a, info) => {
