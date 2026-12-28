@@ -179,7 +179,7 @@ export function useGadget(id) {
 	return false;
 }
 const KEY_SIGNS = { azureflute: 'SpearPillar_EventScript_SNStairOfLight', rotomkey: 'EternaCity_GalacticBuilding_1F_EventScript_SNBlankWall' };
-const signAt = (x, y) => (world.current?.map?.bg_events || []).find(e => +e.x === x && +e.y === y);
+const signAt = (x, y) => (world.current?.map?.bg_events || []).find(e => e.script && +e.x === x && +e.y === y);   // (HOENN's secret base spots are signs too, with nothing to read)
 
 // ---------- watering the odd tree (WAILMER PAIL / SQUIRTBOTTLE) ----------
 // On cartridge the SUDOWOODO is watered from the BAG, in native code, not by a
