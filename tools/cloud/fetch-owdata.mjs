@@ -14,10 +14,14 @@
 // Only ever WRITES files that are missing (or, with --refresh, differ). `_headers`
 // is deploy config Pages never serves; it is written from its known content.
 //
+// A later region's maps are bundled up there (packs/, see overworld/datapack.js); they are opened into loose files here.
+// --write-manifest is for a folder with nothing bundled; after stage-owdata.mjs, use ITS --write-manifest.
+//
 //   node tools/cloud/fetch-owdata.mjs [--dest overworld/data] [--refresh] [--write-manifest]
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { openPacks } from './owdata_packs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -29,6 +33,7 @@ const BASE = process.env.OWDATA_BASE || 'https://magepunk-owdata.pages.dev/';
 const HEADERS = '/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=86400\n';
 
 if (flag('--write-manifest')) {
+	if (/^packs\//m.test(fs.readFileSync(MANIFEST, 'utf8'))) { console.error('some maps are bundled on the live site: use  node tools/cloud/stage-owdata.mjs --out <folder> --write-manifest <what you changed>'); process.exit(2); }
 	const out = [];
 	const walk = (d, rel) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const r = rel ? rel + '/' + e.name : e.name; if (e.isDirectory()) walk(path.join(d, e.name), r); else out.push(r); } };
 	walk(DEST, '');
@@ -100,10 +105,29 @@ function crawlCandidates() {
 
 const t0 = Date.now();
 fs.mkdirSync(DEST, { recursive: true });
-const manifest = fs.readFileSync(MANIFEST, 'utf8').split('\n').map(s => s.trim()).filter(Boolean).filter(p => p !== '_headers');
+const packFiles = fs.readFileSync(MANIFEST, 'utf8').split('\n').map(s => s.trim()).filter(p => p.startsWith('packs/'));
+const manifest = fs.readFileSync(MANIFEST, 'utf8').split('\n').map(s => s.trim()).filter(Boolean).filter(p => p !== '_headers' && !p.startsWith('packs/'));
 console.log(`fetching ${manifest.length} manifest files from ${BASE} into ${path.relative(ROOT, DEST) || '.'}`);
 await pool(manifest, flag('--refresh'));
 console.log(`manifest: ${wrote} written, ${same} already present, ${notLive} not on live, ${failed.length} failed`);
+if (packFiles.length) {   // the bundled maps, opened
+	const packs = new Map();
+	await Promise.all(packFiles.map(async f => {
+		for (let t = 0; ; t++) {
+			try { const r = await fetch(`${BASE}${f}?r=${Date.now()}`); if (!r.ok) throw new Error('HTTP ' + r.status); packs.set(f, await r.text()); return; }
+			catch (e) { if (t === 3) { failed.push(f + ': ' + e.message); return; } await new Promise(r => setTimeout(r, 800 * (t + 1))); }
+		}
+	}));
+	if (packs.size === packFiles.length) {
+		let n = 0;
+		for (const [rel, text] of openPacks(packs)) {
+			tried.add(rel);
+			if (have(rel) && !(flag('--refresh') && JSON.stringify(J(rel)) !== text)) continue;
+			const f = path.join(DEST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); wrote++; n++;
+		}
+		console.log(`bundles: ${packFiles.length} opened, ${n} map files written`);
+	}
+}
 for (let round = 1; round <= 4; round++) {
 	const before = wrote;
 	await pool(crawlCandidates().filter(p => !tried.has(p)), false);

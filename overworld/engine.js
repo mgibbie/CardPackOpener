@@ -11,6 +11,7 @@ import { applySinnohMapFix, heightBlocks, sinnohDue } from './sinnoh_mapfix.js';
 import { DEAD_WARPS } from './crystal_dead_warps_data.js';
 import { forcedMove } from './forced_moves.js';
 import { bikeStep } from './bike_ground.js';
+import { packReader } from './datapack.js';
 // a script-lockable warp cell's value as its LAYOUT ships it, captured the first
 // time the layout object is seen (before any setmetatile reaches it): the bundle
 // cache and the shared JSON keep a closed door closed across visits, which the GBA
@@ -184,7 +185,12 @@ async function fetchResilient(url, parse) {
 	throw lastErr;
 }
 const parseJSON = bytes => JSON.parse(new TextDecoder().decode(bytes));
+const fromPack = packReader(looseJSON);   // (a later region's maps come bundled: datapack.js)
 export async function getJSON(url) {
+	const packed = await fromPack(url);
+	return packed === undefined ? looseJSON(url) : packed;
+}
+async function looseJSON(url) {
 	if (!jsonCache.has(url)) {
 		jsonCache.set(url, fetchResilient(url, parseJSON).catch(e => { jsonCache.delete(url); throw e; }));
 	}

@@ -34,7 +34,7 @@ else if (puppeteer) {
 }
 
 const want = fs.readFileSync(path.join(ROOT, 'tools/cloud/owdata_manifest.txt'), 'utf8').split(/\r?\n/).map(s => s.trim()).filter(Boolean);   // a Windows checkout has CRLF
-const missing = want.filter(p => !fs.existsSync(path.join(ROOT, 'overworld/data', p)));
+const missing = want.filter(p => !p.startsWith('packs/') && !fs.existsSync(path.join(ROOT, 'overworld/data', p)));
 row(missing.length === 0, `overworld/data has all ${want.length} manifest files`, missing.length ? `${missing.length} missing (e.g. ${missing[0]}) — run node tools/cloud/fetch-owdata.mjs` : '');
 
 {   // a cloud session authenticates with CLOUDFLARE_API_TOKEN; a dev machine may use `wrangler login` instead
