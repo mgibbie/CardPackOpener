@@ -17,6 +17,7 @@ BW3G: `AzureKeys/BW3G`. Fire Ash's maps are a sketch to correct, never the layou
 
 ## Rules every file keeps
 1. **Any order.** All of them open at once when SINNOH's League is won. No gate, scene, item or line of one asks for another. KANTO, JOHTO, HOENN, JohKanto and SINNOH come first for everyone, so those may be assumed.
+   **One path inside (owner, 2026-12-29).** Within a region there is one set order of gyms, story and roads. After every gym (or trial, titan, Star base, noble, lord) stands a **choke point**: one spot on the road on that cannot be passed until its leader is beaten, with no way round it by water, field move, boat, train, item or FLY. Each file has a table "Choke points"; `tools/regions/<REGION>/chokes.json` says the same for `node tools/regions/chokes.mjs`, which proves that it holds. What is built must match it.
 2. **In and out.** The S.S. ANNE brings you with your whole team; a captain in the arrival town sails back to KANTO; the region's professor gives a starter.
 3. **"CHAMPION" and "badge" mean this region's own.** What you hold from elsewhere opens nothing here.
 4. **No levels.** Foes are level with your strongest, or 1 or 2 above. The levels in the files only show who is stronger than whom.

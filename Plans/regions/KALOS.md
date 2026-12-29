@@ -17,6 +17,7 @@ Ours, not the games'. Where one of them is still the owner's to make it says so,
 9. **The map to build** is X and Y's, not the cartoon's. Fire Ash's maps are a first draft; its story is not used, and it is credited.
 10. **The fly map** is one page with seventeen towns and the League; where you land is in section 14. Vaniville, Aquacorde and Pokémon Village have no CENTER, so they have a tile of their own.
 11. **For the last audit:** the 59 places in the join table of section 2 and the 15 inside places of section 4c are the full list. Nothing on them may be missing from the built region.
+12. **One path inside (owner).** The later regions may be seen in any order, but inside Kalos there is one road. After every gym, and after every fight that counts as one, stands one choke point: a named spot on the road on that nobody passes until that step is done, with no way round. The section **Choke points** lists all of them, with what shuts each other way. Side places hang behind the step they belong to and have no order among themselves.
 
 **Still the owner's to decide**
 - What waits in the **Unknown Dungeon** and the **Sea Spirit's Den**. MEWTWO and the three birds live in KANTO in our game already, so here they would be seconds. Our suggestion: build both caves, keep the two Mewtwonites in the first, and give each one strong fakemon that is met only once.
@@ -45,7 +46,7 @@ Ours, not the games'. Where one of them is still the owner's to make it says so,
   Mega Evolution, the Exp. Share for the whole team, O-Powers, a city with taxis.
 - **Arriving.** The first town of the story, Vaniville, is inland and has no water, so the captain of the S.S. ANNE there is only somebody to talk to, by the gate at the N end of its street.
   (The region's docks are at Coumarine; Shalour and Ambrette also lie on the sea. All three come mid-story.)
-- The story runs in one line with few branches: Vaniville, Santalune, Lumiose, Camphrier, Ambrette, Cyllage, Geosenge, Shalour, Coumarine,
+- The story runs in one line. The road has no branches, only side places (see **Choke points**): Vaniville, Santalune, Lumiose, Camphrier, Ambrette, Cyllage, Geosenge, Shalour, Coumarine,
   the Power Plant, Lumiose, Laverre, Dendemille, Anistar, LYSANDRE's labs, Geosenge's hidden base, Couriway, Snowbelle, Victory Road, the League. Kiloude is for after it.
 
 ### Counts
@@ -127,37 +128,37 @@ Key: VV Vaniville Town, R1 Route 1, AQ Aquacorde Town, R2 Route 2, SF Santalune 
 |---|---|---|---|
 | Vaniville Town | N | Route 1 | the gate at the edge of town; you must have dressed and gone down |
 | Route 1 | N | Aquacorde Town | nothing |
-| Aquacorde Town | N, over the bridge | Route 2 | you need a Kalos starter, and must have shown it to your host |
+| Aquacorde Town | N, over the bridge | Route 2 | you need a Kalos starter, and must have shown it to your host; your neighbour stands on the bridge till then |
 | Route 2 | N | Santalune Forest | nothing |
 | Santalune Forest | N | Route 3 | nothing |
 | Route 3 | N | Santalune City | nothing |
 | Santalune City | N | Route 4 | the BUG BADGE (ALEXA, a reporter, stands at the north exit and sends you to VIOLA first) |
-| Santalune City | E | Route 22 | open from the start |
-| Route 22 | E | Victory Road's gate house | eight badges |
-| Route 22 | by water and up a fall | Chamber of Emptiness | SURF, WATERFALL |
+| Santalune City | E | Route 22 | open from the start, and a dead end until eight badges |
+| Route 22 | E | Victory Road's gate house | eight badges; the guard turns you back at the W door |
+| Route 22 | by water and up a fall | Chamber of Emptiness | SURF, WATERFALL (so the ICEBERG BADGE) |
 | Route 4 | N, gate house (the city's south-east gate) | Lumiose City (South Boulevard) | nothing |
 | Lumiose City | SW, gate house | Route 5 | the visit to the lab |
 | Lumiose City | W, gate house | Route 13 | the power cut, until the Power Plant is freed |
 | Lumiose City | N, gate house | Route 14 | the VOLTAGE BADGE and the talk with LYSANDRE |
-| Lumiose City | E, gate house | Route 16 | the city's shut north half; later free (which side opens it first is unsure; the gate is in the north-east) |
+| Lumiose City | E, gate house | Route 16 | the city's shut north half, then a guard at the gate until the Poké Ball Factory is free [ours]; the gate is in the north-east |
 | Lumiose Station | train | Kiloude City | the League, then the TMV Pass |
 | Route 5 | SW | Camphrier Town | nothing |
 | Camphrier Town | N, a drawbridge | Shabboneau Castle | nothing |
 | Camphrier Town | W | Route 7 | nothing |
 | Route 7 | N, a fork at its east end | Route 6 | nothing |
 | Route 6 | NW | Parfum Palace | a toll of 1000 at the golden gate |
-| Route 7 | W, two cave mouths | Connecting Cave | SNORLAX on the bridge; the north mouth is a dead end until STRENGTH |
+| Route 7 | W, two cave mouths | Connecting Cave | SNORLAX on the bridge; the north mouth is a dead end until STRENGTH (CLIFF BADGE) |
 | Connecting Cave | W | Route 8 (the clifftop) | nothing |
-| Connecting Cave | NW | Cyllage City | STRENGTH |
+| Connecting Cave | NW | Cyllage City | STRENGTH (CLIFF BADGE) |
 | Route 8, clifftop | S | Ambrette Town | nothing |
-| Route 8, beach | S | Ambrette's aquarium | the scene with the fossils in Glittering Cave (exact gate unsure) |
+| Route 8, beach | S | Ambrette's aquarium | the back door is locked until TEAM FLARE is beaten in Glittering Cave [ours] |
 | Route 8, beach | N | Cyllage City | nothing |
 | Ambrette Town | E, gate house | Route 9 | nothing |
 | Route 9 | E | Glittering Cave | only on a RHYHORN's back |
-| Cyllage City | NW, over a bridge | Route 10 | the CLIFF BADGE |
+| Cyllage City | NW, over a bridge | Route 10 | the CLIFF BADGE; two climbers mend the bridge till then [ours] |
 | Route 10 | N | Geosenge Town | nothing |
 | Geosenge Town | E, then N | Route 11 | two backpackers, until you fight KORRINA |
-| Geosenge Town | NW, a door in the old stones | TEAM FLARE's secret base | the climax; once only |
+| Geosenge Town | NW, a door in the old stones | TEAM FLARE's secret base | shut until the button in Lysandre Labs is pressed; the climax, once only |
 | Route 11 | N | Reflection Cave | nothing |
 | Reflection Cave | N | Shalour City | nothing |
 | Shalour City | N, a sandbank | Tower of Mastery | nothing |
@@ -166,14 +167,14 @@ Key: VV Vaniville Town, R1 Route 1, AQ Aquacorde Town, R2 Route 2, SF Santalune 
 | Azure Bay | a cave in its north islet | Sea Spirit's Den | nothing is in it until the roaming bird settles |
 | Route 12 | E | Coumarine City, coast half | SURF, over a strait on Route 12 |
 | Coumarine, coast half | monorail | Coumarine, cliff half | nothing; it is free |
-| Coumarine, cliff half | E, gate house | Route 13 | the PLANT BADGE |
+| Coumarine, cliff half | E, gate house | Route 13 | the PLANT BADGE; a hiker holds the door [ours] |
 | Route 13 | S, bridges | Kalos Power Plant | the pass a grunt drops |
 | Route 13 | E | Lumiose City | the power cut |
 | Route 14 | N | Laverre City | nothing |
-| Laverre City | N | Poké Ball Factory | the FAIRY BADGE brings the news |
-| Laverre City | E, gate house | Route 15 | the factory |
+| Laverre City | N | Poké Ball Factory | three factory hands across the way [ours: the hands], until the FAIRY BADGE brings the news |
+| Laverre City | E, gate house | Route 15 | a gate man, until the factory is free |
 | Route 15 | E | Dendemille Town | nothing |
-| Route 15 | S | Route 16 | STRENGTH |
+| Route 15 | S | Route 16 | STRENGTH (CLIFF BADGE, long had by now); neither road can be reached before the factory is free |
 | Route 15, Route 16 | stairs down in ruined houses | Lost Hotel | nothing; two halves that do not meet |
 | Dendemille Town | N, a stone bridge by the windmill | Frost Cavern | nothing |
 | Dendemille Town | E, the south-east corner | Route 17 | MAMOSWINE has gone off to Frost Cavern |
@@ -186,19 +187,56 @@ Key: VV Vaniville Town, R1 Route 1, AQ Aquacorde Town, R2 Route 2, SF Santalune 
 | Snowbelle City | S | Route 20 | nothing |
 | Route 20 | SW, by the sunlit opening in the west | Pokémon Village | a maze of woods |
 | Pokémon Village | W, over the river | Unknown Dungeon | CHAMPIONS only |
-| Snowbelle City | W | Route 21 | the ICEBERG BADGE |
+| Snowbelle City | W | Route 21 | the ICEBERG BADGE; a guard and a barrier fill the gate |
 | Route 21 | W | Victory Road's gate house | nothing |
-| Victory Road's gate house | N | Victory Road | a hall that checks each of eight badges |
+| Victory Road's gate house | N | Victory Road | a hall that checks each of eight badges; from Snowbelle's side you hold them all by then |
 | Victory Road | N | Pokémon League | nothing |
 
 ### Gates, in the order they open
-1. The starter, at Aquacorde. 2. BUG BADGE: Route 4. 3. Lumiose, the south half only. 4. The Poké Flute: SNORLAX. 5. HM04 STRENGTH, from GRANT before his gym;
-the CLIFF BADGE lets you use it. 6. KORRINA at Geosenge: Route 11. 7. RUMBLE BADGE: SURF, Route 12. 8. PLANT BADGE: FLY, Route 13. 9. The Power Plant: Lumiose's north half.
-10. VOLTAGE BADGE: Route 14. 11. FAIRY BADGE, then the factory: Route 15. 12. ABOMASNOW saved: MAMOSWINE, Route 17. 13. PSYCHIC BADGE: LYSANDRE's broadcast.
-14. The base under Geosenge: Route 18. 15. HM05 WATERFALL on Route 19; the ICEBERG BADGE lets you use it, and opens Route 21. 16. Eight badges: Victory Road. 17. CHAMPION: the train, Unknown Dungeon, ZYGARDE, the birds.
+1. The starter, at Aquacorde: Route 2. 2. BUG BADGE: Route 4. 3. The lab: Route 5; of Lumiose, the south half only. 4. The Poké Flute: SNORLAX. 5. TEAM FLARE in Glittering Cave: the beach and Cyllage.
+6. CLIFF BADGE: Route 10, and STRENGTH, which GRANT gives before his gym. 7. KORRINA at Geosenge: Route 11. 8. Your rival at the tower: KORRINA's gym. 9. RUMBLE BADGE: SURF, Route 12. 10. PLANT BADGE: Route 13 (in the games FLY too; ours works from the first day).
+11. The Power Plant: Lumiose's north half. 12. VOLTAGE BADGE: Route 14. 13. FAIRY BADGE: the factory. 14. The factory: Route 15, and Lumiose's gate to Route 16. 15. ABOMASNOW freed: MAMOSWINE, Route 17.
+16. PSYCHIC BADGE: LYSANDRE's broadcast, his labs. 17. The button in the labs: the base under Geosenge. 18. The base falls: Route 18. 19. Your three friends on Route 19: Snowbelle, and HM05 WATERFALL. 20. WULFRIC fetched: his gym.
+21. ICEBERG BADGE: Route 21, WATERFALL, and with eight badges Victory Road. 22. Your rival on the ledge. 23. CHAMPION: the train, Unknown Dungeon, ZYGARDE, the birds. The exact spots are under **Choke points**.
 
-**Field moves.** CUT (HM01, Parfum Palace; BUG BADGE), STRENGTH (HM04, GRANT; CLIFF BADGE), SURF (HM03, your rival; RUMBLE BADGE), FLY (HM02, SYCAMORE at Coumarine; PLANT BADGE),
-WATERFALL (HM05, SHAUNA; ICEBERG BADGE), ROCK SMASH (TM94, Ambrette; no badge named), FLASH (TM70, TIERNO in Reflection Cave; no cave here needs it).
+**Field moves.** CUT (HM01, Parfum Palace; BUG BADGE), STRENGTH (HM04, GRANT; CLIFF BADGE), SURF (HM03, your rival; RUMBLE BADGE), FLY (HM02, SYCAMORE at Coumarine; the PLANT BADGE in the games, but ours works from the first day, to towns seen in play),
+WATERFALL (HM05, SHAUNA; ICEBERG BADGE), ROCK SMASH (TM94, Ambrette; no badge named, so the gift itself allows it [ours]), FLASH (TM70, TIERNO in Reflection Cave; no cave here needs it).
+
+## Choke points
+The one path, step by step. Gyms and the fights that count as one are in bold. `tools/regions/KALOS/chokes.json` says the same with every road, and `node tools/regions/chokes.mjs KALOS` proves that nobody gets past. **[ours]** marks what we invented. Numbers in brackets are tiles (x, y) on the map named.
+
+- **What you bring opens nothing.** A field move learned elsewhere waits for the Kalos badge: CUT for the BUG, STRENGTH for the CLIFF, SURF for the RUMBLE, WATERFALL for the ICEBERG BADGE. ROCK SMASH works once the woman at Ambrette has given you TM94 [ours]; it opens no road. FLASH is needed nowhere. DIVE and ROCK CLIMB have nothing to do here. A bicycle opens nothing. An ESCAPE ROPE goes back to the mouth you came in by.
+- **FLY** works from the first day, but only to towns where you have been in play, so it goes round nothing. In Lumiose it lands at the south CENTER, never in the dark half. Lumi Cabs and the GOGOAT Shuttle stay in the lit south half until the Power Plant is free [ours].
+- **Never shut in.** Every choke point looks ahead, none behind. The road back to Vaniville and the captain is open at every step, and a CENTER lies on the open side of each. RHYHORN and MAMOSWINE wait at both ends of their roads. One place is met once only, the base under Geosenge; its door lets you out again until LYSANDRE has fallen [ours].
+- **Stand in the way.** Where a way is wider than the person in it, he steps up and turns you back on every tile of the row named, never only on his own.
+
+| After whom | Shut road and exact spot | What stands there | What opens it | Other ways round, and what shuts them |
+|---|---|---|---|---|
+| 1 the starter (Aquacorde) | Aquacorde to Route 2: the stone bridge, KalosAquacordeTown (14-17, 2) | Your neighbour, who wants all five to set out together | The starter chosen, SHAUNA beaten, the letter shown to GRACE | None: the river fills the rest, and SURF waits for the RUMBLE BADGE |
+| **2 VIOLA** (Santalune, BUG BADGE) | Santalune to Route 4: the N exit, KalosSantaluneCity (12-15, 2) | ALEXA, who comes over from (16, 5) and sends you to her sister | The BUG BADGE | Route 22 is open but a dead end: its gate house wants eight badges, its falls SURF and WATERFALL |
+| 3 SYCAMORE (Lumiose, the lab) | Lumiose to Route 5: the gate house, KalosLumioseCitySouthBoulevardWest (6, 24) before the door (6, 23) | The gate guard: the professor is waiting for you | SYCAMORE beaten in the lab, then the talk in Café Soleil | The dark north half: see 11 |
+| 4 the FURFROU (Parfum Palace) | Route 7, E bank to W bank: the bridge, KalosRoute7 (57-59, 12-13) | SNORLAX asleep over the whole width | The Poké Flute, then the fight | The river needs SURF. Route 6 is a dead end |
+| 5 TEAM FLARE (Glittering Cave) | Ambrette to the beach of Route 8: the aquarium's back door, KalosAmbretteAquarium_B1F (2-3, 13) | A locked door; the keeper has seen red suits on the beach [ours] | TEAM FLARE beaten and the fossil man home | No way down from the clifftop. The sea needs SURF. Connecting Cave's N passage needs STRENGTH at the boulder (12, 7) |
+| **6 GRANT** (Cyllage, CLIFF BADGE) | Cyllage to Route 10: the bridge, KalosCyllageCity (11-12, 8) | Two of GRANT's climbers mending the planks [ours] | The CLIFF BADGE | The sea by the bridge needs SURF |
+| 7 KORRINA, the street fight (Geosenge) | Geosenge to Route 11: the E exit, KalosGeosengeTown (43, 11-16) | Two backpackers across the way | KORRINA beaten | None: the stone door in the NW is shut until 17 |
+| 8 your rival (Tower of Mastery) | KORRINA's gym in Shalour: its own door (43, 28) | A shut skate rink: she is at the tower with GURKINN | Your rival beaten for the Mega Ring | None needed: the road on is shut by 9 |
+| **9 KORRINA** (Shalour, RUMBLE BADGE) | Shalour to Route 12: the gate house, KalosShalourCity (52, 27) before the door (52, 26) | The gate keeper | The RUMBLE BADGE; your rival is inside with SURF | The sea N of town and the strait on Route 12 need SURF, so the same badge |
+| **10 RAMOS** (Coumarine, PLANT BADGE) | Coumarine to Route 13: the gate house, KalosCoumarineCityCliff (39, 30) before the door (39, 29) | A hiker who holds the door against the hard wind [ours] | The PLANT BADGE | None: the coast half and the monorail lead nowhere else |
+| 11 ALIANA (Kalos Power Plant) | Route 13 to Lumiose: the gate house, KalosRoute13 (68-70, 20) before the door (69, 19) | Three workmen; no light, no way in | ALIANA beaten; the lights come back | From the south half: shutters on every way N. KalosLumioseCitySouthBoulevardWest (14-17, 1) and (48-51, 1), KalosLumioseCitySouthBoulevardEast (70-73, 1), the hub end of VERNAL AVENUE on CENTRICO PLAZA (15-18, 38), and MAGENTA PLAZA (6, 51). They lift with the same step |
+| **12 CLEMONT** (PRISM TOWER, VOLTAGE BADGE) | Lumiose to Route 14: the gate house, KalosLumioseCityRougePlaza (18, 7) before the door (18, 6) | The gate guard | The VOLTAGE BADGE, and the talk with LYSANDRE in his café | The gate to Route 16, KalosLumioseCityJaunePlaza (32, 51) before the door (32, 50), has a guard until 14 [ours]. Without him Route 16 and the STRENGTH boulder would lead round by Route 15 |
+| **13 VALERIE** (Laverre, FAIRY BADGE) | Laverre to the Poké Ball Factory: the N way, KalosLaverreCity (25-27, 1) | Three factory hands arm in arm, who say all is well [ours] | The FAIRY BADGE; then SHAUNA and TREVOR bring the news | The E gate house is shut until 14, and so is Lumiose's gate to Route 16 |
+| 14 CELOSIA and BRYONY (Poké Ball Factory) | Laverre to Route 15: the gate house, KalosLaverreCity (50, 25) before the door (50, 24) | A gate man: nobody goes out while TEAM FLARE is about | Both beaten | Lumiose's gate to Route 16 opens with the same step [ours] |
+| 15 MABLE and the ABOMASNOW (Frost Cavern) | Dendemille to Route 17: the E exit, KalosDendemilleTown (44, 32-35) | Deep snow, an empty stall and MAMOSWINE's keeper | ABOMASNOW freed; MAMOSWINE comes home | None: Route 17 is one trench, and no move melts snow |
+| **16 OLYMPIA** (Anistar, PSYCHIC BADGE) | Lumiose to Lysandre Labs: the bookcase, KalosLysandreLabs_Cafe (9-10, 1) | A bookcase that does not move, and a waiter who shows you back to your table | The PSYCHIC BADGE brings the broadcast; then the waiter and waitress fight | On the road out of Anistar itself the workmen of 18 already stand, so you cannot go on that way either. The stone door at Geosenge is shut until 17 |
+| 17 XEROSIC (Lysandre Labs) | Geosenge to TEAM FLARE's base: the stone door, KalosGeosengeTown (6, 4) before (6, 5) | Old stone nobody can move | The button pressed; the ground shakes and the door stands open | None: it is the only way in |
+| **18 LYSANDRE** (the base) | Anistar to Route 18: the S gate house, KalosAnistarCity (10, 36) before the door (10, 35) | Workmen: the ground shakes and the valley road is shut | LYSANDRE beaten and the base fallen in | None: the strand below Anistar joins no other water, and Terminus Cave opens on Route 18 only |
+| 19 SHAUNA, TIERNO and TREVOR (Route 19) | Route 19, Couriway side to Snowbelle side: the long bridge, KalosRoute19 (25-40, 7-8) | Your three friends, one after another, each across both rows | All three beaten; SHAUNA gives WATERFALL | The swamp below comes up on the Couriway side only |
+| 20 WULFRIC in the woods (Pokémon Village) | WULFRIC's gym in Snowbelle: its own door (30, 17) | A guard: the leader is out walking | WULFRIC met in Pokémon Village | None needed: the road on is shut by 21 |
+| **21 WULFRIC** (Snowbelle, ICEBERG BADGE) | Snowbelle to Route 21: the W gate, KalosSnowbelleCity (2, 18-21) | A guard and a barrier over the whole gap | The ICEBERG BADGE | From Route 22 the badge guard turns you back just inside the W door of KalosVictoryRoad_Gate (column 3), so nobody walks through it to Route 21 without eight badges |
+| 22 your rival (Victory Road) | Up to the ledge, and above it: KalosVictoryRoad_OutsideEast (15, 10-16) | Your rival, who calls you wherever you cross | Your rival beaten | None: the ledge is the only way from Room 2 to Room 3 |
+| **23 the League**: the four in any order, then DIANTHA | Lumiose to Kiloude: the ticket gates in KalosLumioseStation | No train without the TMV Pass | DIANTHA beaten | None: Kiloude has no road, and FLY goes only where you have been. The Unknown Dungeon's guard, ZYGARDE's room and the labs' hidden floor wait for the same step |
+
+**Side places, and the step they hang behind.** After 1: Route 22 (its best things need later badges). After 3: Shabboneau Castle, Route 6. After 4: the Day Care, the berry field, the Battle Chateau. After 9: Azure Bay, the ranch, the empty Sea Spirit's Den. After 11: the museum, Hotel Richissime, the station hall. After 14: Route 16, both halves of the Lost Hotel. After 18: Terminus Cave, Couriway Station. After 21: the Chamber of Emptiness. After 23: Kiloude with the Battle Maison and the Friend Safari, the Unknown Dungeon.
 
 ### The Mart
 Every POKéMON CENTER here has the Mart inside: the nurse in the middle, a **fitting room** to change clothes on her left, the **counters** on her right. The first counter is the same everywhere
@@ -319,7 +357,7 @@ Prize: BUG BADGE (levels to 30 obey), TM83 INFESTATION.
 - **Joins:** W Santalune City, E Victory Road's gate house; by water to the Chamber of Emptiness.
 - **Size and shape:** est. 5 x 3 screens, wider than tall. The main path runs along the middle with ledges and lawns; in the north a fenced dirt course like a small **racing track**; water and a fall on the south-east side.
 - **Look:** very bright lawn, green lattice fences and white rails, yellow flowers, clipped trees. Schoolchildren train at the west end, two ACE TRAINERS deeper in.
-- **Gates:** the gate house at the east end lets nobody by until eight badges. The best items need CUT, SURF, STRENGTH and WATERFALL.
+- **Gates:** the gate house at the east end lets nobody by until eight badges: the guard turns you back at its W door, so there is no way through to Route 21 either. The best items need CUT, SURF, STRENGTH and WATERFALL.
 - Wild:
   - tall grass / cave floor: Azurill 20% (L7), Bunnelby 20% (L5-6), Litleo 20% (L5-6), Psyduck 10% (L6), Farfetch'd 10% (L6-7), Bidoof 10% (L6), Dunsparce 5% (L7), Riolu 5% (L6-7)
   - yellow Flowers: Psyduck 20% (L25-27), Azumarill 20% (L25-26), Bibarel 20% (L26-27), Farfetch'd 10% (L25-26), Diggersby 10% (L27), Litleo 10% (L25), Dunsparce 5% (L26), Riolu 5% (L25-26)
@@ -372,7 +410,7 @@ Prize: BUG BADGE (levels to 30 obey), TM83 INFESTATION.
 - **Size and shape:** a **wheel**. The rim is one long curved street, SOUTH BOULEVARD below and NORTH BOULEVARD above. Four **avenues** (VERNAL, ESTIVAL, AUTUMNAL, HIBERNAL) run from the rim to the hub, CENTRICO PLAZA, where **PRISM TOWER** stands; street-name signs lie in the pavement there. Five small round plazas (VERT, BLEU, MAGENTA, ROUGE, JAUNE) hang on the spokes, joined by alleys. Est. 8 x 8 screens at the least; FA's 80 x 80 tiles (5 x 8) is small for so many doors.
 - **Look:** cream stone terraces several floors high with grey-blue roofs and iron balconies, cafés with awnings, plane trees, brick plazas each with a monument of its own colour, and a lattice tower that lights up at night.
 - **Order round the wheel**, clockwise from the north (from a second source): ROUGE PLAZA (gate to Route 14), HIBERNAL AVENUE, JAUNE PLAZA (Route 16), the canal, VERT PLAZA (Route 4), VERNAL AVENUE, BLEU PLAZA (Route 5), ESTIVAL AVENUE, MAGENTA PLAZA (Route 13; the canal crosses it), AUTUMNAL AVENUE, and ROUGE again. The **canal** runs east to west through the city. Each plaza has an obelisk of its own colour. SOUTH BOULEVARD has the gates to Routes 4 and 5, NORTH BOULEVARD those to 13, 14 and 16. The lab stands just west of the Route 4 gate; the central CENTER is near MAGENTA PLAZA.
-- **Two halves:** on the first visit a **power cut** has shut the north; you may walk only SOUTH BOULEVARD between the gates of Routes 4 and 5, and VERNAL AVENUE as well once you have been to Café Soleil. After the Power Plant everything is.
+- **Two halves:** on the first visit a **power cut** has shut the north; you may walk only SOUTH BOULEVARD between the gates of Routes 4 and 5, and VERNAL AVENUE as well once you have been to Café Soleil. After the Power Plant everything is open but two gates: Route 14 waits for the VOLTAGE BADGE, Route 16 for the Poké Ball Factory [ours].
 - **CENTERS:** three (one in the south, one by MAGENTA PLAZA, one on NORTH BOULEVARD).
 
 **On SOUTH BOULEVARD**
@@ -409,7 +447,7 @@ Prize: BUG BADGE (levels to 30 obey), TM83 INFESTATION.
 
 ### Lysandre Café and Lysandre Labs
 *Building, story. FA no.*
-- **Joins:** the alley off AUTUMNAL AVENUE. A bookcase in the café opens on the stairs down.
+- **Joins:** the alley off AUTUMNAL AVENUE. A bookcase in the café opens on the stairs down, but only after LYSANDRE's broadcast (PSYCHIC BADGE).
 - **Café** (est. 1 x 1): walls, floor and tables all red. The waiter and the waitress fight you.
 - **B1F** (est. 4 x 4): black polished tiles, pipes with orange light, **cyan arrow tiles** that carry you along and green or grey **warp discs**: a maze of small rooms (offices, a room with beds that heals you, a library about AZ, stores). LYSANDRE stops you first, then the grunts, then the four scientists; MABLE drops the lift key. Two masked heroes (SINA and DEXIO) bring Revives.
 - **B2F** (est. 1 x 2): dark concrete, a stair, cells. **AZ**, a ragged man twice your height, tells his tale; LYSANDRE has taken the key he wore round his neck.
@@ -655,7 +693,7 @@ Prize: BUG BADGE (levels to 30 obey), TM83 INFESTATION.
 
 ### Route 8 (Muraille Coast)
 *Route. FA yes: id 812, 48x54 tiles, about 3.2 x 5.4 screens.*
-- **Joins:** N Cyllage (beach), E Connecting Cave (clifftop), S Ambrette (clifftop, and the beach behind the aquarium).
+- **Joins:** N Cyllage (beach), E Connecting Cave (clifftop), S Ambrette (clifftop, and the beach behind the aquarium). There is no way between clifftop and beach.
 - **Size and shape:** est. 3 x 5 screens, **two roads one above the other**. The clifftop road runs south from the cave: ledges, stairs, tall grass, a rocky pit crossed by jumping from pillar to pillar on skates. Below it a long beach runs north from the aquarium to Cyllage, with rock pools and one islet to the west (SURF).
 - **Look:** brown cliffs, white sand, deep blue water, wild flowers on top.
 - **Scenes:** SINA and DEXIO on the clifftop hand over the Coastal Pokédex. On the beach a swimmer gives the **Dowsing Machine**.
@@ -686,7 +724,7 @@ Prize: BUG BADGE (levels to 30 obey), TM83 INFESTATION.
 
 ### Ambrette Town
 *Town. FA no.*
-- **Joins:** N Route 8, E Route 9 (gate house). The aquarium's back door opens on the beach. FLY.
+- **Joins:** N Route 8, E Route 9 (gate house). The aquarium's back door opens on the beach; it is locked until TEAM FLARE is beaten in Glittering Cave [ours]. FLY.
 - **Size and shape:** est. 3 x 3 screens on **two levels**: the CENTER and the aquarium above, the hotel and the lab below, joined by stairs down the cliff; the ground falls from north-east to south-west.
 - **Look:** tan earth, blue roofs, bare rock, the sea below.
 - **Buildings:** *CENTER*; outside it a woman gives TM94 ROCK SMASH, and a punk swaps a Poké Ball for a better one each day. *Aquarium* beside it (white walls, blue roof): tanks upstairs and down, a big gold MAGIKARP, a man downstairs with the Old Rod, a door to the beach. *Fossil Lab*: two scientists, one of whom brings fossils back to life at level 20; meteorites there change DEOXYS from one form to another; the same lab gives AERODACTYL's Mega Stone. *Hotel Ambrette* in the south: TM96, Mr. BONDING's Sp. Def power, the ribbon woman on Mondays. *House west of the lab*: a girl who rewards a fast POKéMON. *Gate house to Route 9*: a Rocky Helmet.
@@ -903,7 +941,7 @@ Prize: RUMBLE BADGE (levels to 50, SURF outside battle), TM98 POWER-UP PUNCH. Ou
 - **Size and shape:** a round tower on its own small island. A great hall (est. 2 x 2 screens), then a **spiral ramp** with a room off each turn (1 x 1), and an open round roof (1 x 1).
 - **Look:** white stone; in the hall a **giant grey statue of a mega LUCARIO**.
 - **People:** GURKINN, an old man, KORRINA's grandfather, the keeper of Mega Evolution. A room about past masters' names, a room of LUCARIO, TM47 on the third turn, BLACK BELTS and skaters.
-- **Scenes:** first visit: five friends, one Mega Ring; your rival fights you for the right to it, and you win it for the one who can also beat KORRINA. After the badge: up to the roof, where she gives the **Mega Ring**; one LUCARIO chooses you and you fight her with it, both mega; the LUCARIO asks to stay (level 32, with its stone).
+- **Scenes:** first visit, before KORRINA's gym opens: five friends, one Mega Ring; your rival fights you for the right to it, and you win it for the one who can also beat KORRINA. After the badge: up to the roof, where she gives the **Mega Ring**; one LUCARIO chooses you and you fight her with it, both mega; the LUCARIO asks to stay (level 32, with its stone).
 - Trainers:
   - Pokémon Trainer Calem or Serena: Meowstic 28, Quilladin 30, Absol 28
   - Pokémon Trainer Calem or Serena: Meowstic 28, Braixen 30, Absol 28
@@ -1080,7 +1118,7 @@ Prize: PLANT BADGE (levels to 60, FLY outside battle), TM86 GRASS KNOT.
 
 ### Laverre City
 *City, 6th gym. FA yes: id 835, 50x60 tiles, about 3.3 x 6 screens; 836 a house, 839 the CENTER, 837 a Pokémon Fan Club, 129 a scarf shop, 840 the Gym (33x33).*
-- **Joins:** S Route 14, E Route 15 (gate house), N the Poké Ball Factory. FLY.
+- **Joins:** S Route 14, E Route 15 (gate house, shut until the factory is free), N the Poké Ball Factory (after the FAIRY BADGE). FLY.
 - **Size and shape:** est. 4 x 4 screens round a pond with a wooden bridge.
 - **Look:** autumn-yellow grass, pink flowers, huge mushrooms, houses of wood and some inside trees, log fences, a **tree said to be 1500 years old** behind the gym.
 - **Buildings:** *CENTER* (Mr. BONDING's encounter power). *Boutique* (dark and frilly). *Healing café*. *Effort Ribbon house*. *House east of the gym*: teaches the starters' joint moves. *The well*, in front of which MEDICHAM's Mega Stone shows after the League.
@@ -1180,7 +1218,7 @@ Prize: FAIRY BADGE (levels to 80), TM99 DAZZLING GLEAM.
 
 ### Route 16 (Mélancolie Path)
 *Route. FA no.*
-- **Joins:** N Route 15 (at its east side; boulder), W Lumiose (gate house); a ruined house near its north end leads down to the Lost Hotel's south half.
+- **Joins:** N Route 15 (at its east side; boulder), W Lumiose (gate house, shut until the Poké Ball Factory is free [ours]); a ruined house near its north end leads down to the Lost Hotel's south half.
 - **Size and shape:** est. 4 x 4 screens: a cliff path in the east, a lake shore with fishing piers in the west.
 - **Look:** golden grass taller than you, orange trees, grey water.
 - **Buildings:** a **fishing hut** (Super Rod). A Lum Berry tree. Skaters on the paved end near the city; the Mega Stone of HOUNDOOM (Y) or MANECTRIC (X) near them after the League.
@@ -1295,7 +1333,7 @@ Prize: FAIRY BADGE (levels to 80), TM99 DAZZLING GLEAM.
 
 ### Anistar City
 *City, 7th gym. FA yes: id 849, 60x49 tiles, about 4 x 4.9 screens; 850 a house (40x30), 851 the CENTER (20x15), 853 the Gym (20x20), 852 the Sundial (40x40).*
-- **Joins:** W Route 17, S Route 18 (gate house). FLY.
+- **Joins:** W Route 17, S Route 18 (gate house; workmen shut it until the base under Geosenge falls). FLY.
 - **Size and shape:** est. 4 x 3 screens on a sea cliff, with a headland to the east (west in one source: unsure) where a **great pink crystal sundial**, older than anyone knows and perhaps not of this world, turns in the light.
 - **Look:** grey diamond paving, yellow lamps, a wide evening sky, the sea below. **Photo Spot** at the sundial.
 - **Buildings:** *CENTER* (experience power; a HEX MANIAC whose TM depends on the hour). *Boutique*. *Healing café* in the north. *House east of the CENTER*: TM10. *House east of the sundial*: a man borrows a POKéMON for three days and pays with a Comet Shard. *An old man* tells the tale of the legendary. *A girl* reads a POKéMON's memories.
@@ -1594,7 +1632,7 @@ Prize: ICEBERG BADGE (every level obeys, WATERFALL outside battle), TM13 ICE BEA
 
 ### Victory Road
 *Cave and ruins. FA no.*
-- **Joins:** E Route 21, W Route 22, N the League.
+- **Joins:** E Route 21, W Route 22, N the League. The W door of the gate house lets nobody in without eight badges.
 - **Size and shape:** a gate house, four caves and three open ledges on a mountain, est. 15 to 18 screens in all, climbing north. STRENGTH, SURF, WATERFALL and ROCK SMASH are all needed.
 - **Look:** a **black hall** with a glowing banner for each badge; brown caves; outside, mossy ruined castle walls over misty drops; torches and still water in the last cave.
 - **The walk:**
@@ -1830,7 +1868,7 @@ Checked against three other lists of Kalos's places. The notes named all of thes
 
 ### Ambrette Aquarium
 *Building. FA no.*
-- **Joins:** the upper level of Ambrette (front door); the beach of Route 8 (back door).
+- **Joins:** the upper level of Ambrette (front door); the beach of Route 8 (back door, on the lower floor; the keeper unlocks it after Glittering Cave [ours]).
 - **Size and shape:** two floors, est. 2 x 1 screens each.
 - **Look:** white walls and a blue roof; inside, tanks and a big golden MAGIKARP.
 - **What is there:** the man with the Old Rod downstairs.
@@ -2439,13 +2477,13 @@ Everything else of Kalos's own (650 to 718) is in one of the lists above it in t
 
 ### The fly map: where you land
 In front of the POKéMON CENTER at **Santalune, Lumiose (the south one), Camphrier, Ambrette, Cyllage, Geosenge, Shalour, Coumarine, Laverre, Dendemille, Anistar, Couriway, Snowbelle, Kiloude** and the **League**. Without a CENTER: **Vaniville**, beside the captain; **Aquacorde**, before the shop that heals; **Pokémon Village**, at the bridge by the way in (not a landing place in the source; the plan wants every town on the map).
-In the source FLY comes with RAMOS's badge. A visitor brings the move along, and it only reaches towns already seen, so nothing breaks if it works from the start.
+In the source FLY comes with RAMOS's badge. A visitor brings the move along, and it only reaches towns already seen, so nothing breaks if it works from the start: it goes round no choke point, and in Lumiose it lands in the south half.
 
 ## 15. Unsure, and thin
 **Unsure** (the pages disagreed or were silent):
 - **Sizes**: only Fire Ash's are measured, and they follow the cartoon. The rest are judged from pictures and from the walk.
-- Lumiose: which side first opens the gate to Route 16; the prices of the south CENTER's TMs; the top price of the Mega Stones; TM54 at 20 or 30 species seen; which guests are in the hotel on which day.
-- What blocks the beach of Route 8 before the fossils. On which side of Route 7's river the chateau's door is.
+- Lumiose: which side first opens the gate to Route 16 in the source (ours is decided: see **Choke points**, 12 and 14); the prices of the south CENTER's TMs; the top price of the Mega Stones; TM54 at 20 or 30 species seen; which guests are in the hotel on which day.
+- What blocks the beach of Route 8 before the fossils in the source (ours is decided: see **Choke points**, 5). On which side of Route 7's river the chateau's door is.
 - Reflection Cave: whether there is a fourth floor at all, and what is on it. Winding Woods: how the glades join (no source tells it).
 - Anistar: the sundial's headland east or west. Kiloude: its station south or west.
 - Levels where two sources differ: the rival's ABSOL at the factory (37, 38 or 39), ALTARIA in Victory Road (57 or 58), the rival's team in Kiloude, SURF in Couriway (57-59 or 44-46), BATTLE GIRL HAILEY's MEDICHAM in Terminus Cave (49 or 48), a few on Route 8. Where they do, the place's own list is the first source's.

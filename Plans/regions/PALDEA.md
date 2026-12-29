@@ -7,10 +7,11 @@ plans for cutting the open land into tile maps.
 What the owner has settled is marked **(owner)**. The rest are our defaults: a builder can work from them, and the owner may change any. The open ones are listed last.
 
 - **Any order (owner).** Paldea, with Kitakami and the Blueberry Academy, opens with all the other later regions when SINNOH's League is won. Nothing here needs, names or counts on another of them. Blueberry lies off Unova only on the map: no scene goes there.
+- **One path inside (owner).** Within the region there is ONE order. After every gym, titan and Star base stands one choke point, and nobody passes it before that leader is beaten; nothing leads round it. The eight gyms, five titans and five bases are woven into one line; Kitakami and Blueberry are fixed stretches after Area Zero. The table is under "Choke points"; `tools/regions/PALDEA/chokes.json` has the same steps and every road, and `node tools/regions/chokes.mjs PALDEA` proves it. What a place holds is not changed, only when it opens.
 - **Arrival (the ship is the owner's, the town ours):** at **Cabo Poco**, with your whole team. The real place has no harbour, so none is drawn: the S.S. ANNE lies out at sea, and her captain stands on the beach to talk to and sails back to KANTO.
 - **Starter:** Director Clavell, in the Professor's name, gives Sprigatito, Fuecoco or Quaxly at Cabo Poco.
 - **Why you are here:** the Academy has asked a Champion from abroad as an exchange pupil. You lodge with a landlady, who has the mother's part. Scenes 1 to 7 are retold for this at the end of section 8.
-- **Order of play:** Cabo Poco, Poco Path, Inlet Grotto, South Area One, Los Platos, Mesagoza; then the three paths in any order, as in the source (1.5 gives one by difficulty); then the League, the lab and the schoolyard; then Area Zero.
+- **Order of play:** Cabo Poco, Poco Path, Inlet Grotto, South Area One, Los Platos, Mesagoza; then the three paths woven into one order (1.5); then the League, NEMONA's court, the lab and the schoolyard; then Area Zero; the Academy's tournament; Kitakami; Blueberry; the Underdepths; the Mochi story.
 - **No levels are set (owner).** Foes are level with your strongest or 1 or 2 above. The numbers here are the source's and only show who is the stronger. Obedience by badge is dropped.
 - **Wild POKeMON:** the source's lists are the common part. Each place also has its fakemon **(owner: at least one everywhere)**, written "Fakemon (ours, rare)". Natives the source only gives or evolves have places of ours (9.1).
 - **Both versions:** one game, so what only Scarlet or only Violet has is all here.
@@ -18,9 +19,9 @@ What the owner has settled is marked **(owner)**. The rest are our defaults: a b
 
 **For the owner to decide** (our default in brackets)
 - Sada or Turo as the Professor, and Koraidon or Miraidon as the ride (the player chooses at the start; the other one is the guardian at the bottom of Area Zero, so both can be had).
-- The ride's powers as our field moves or as items (as in 1.4: Swim = SURF, Climb = ROCK CLIMB, High jump = a hop up a ledge, Glide = posts to jump from).
+- The ride's powers as our field moves or as items (as in 1.4: Dash = ROCK SMASH, Swim = SURF, Climb = ROCK CLIMB, High jump = a hop up a ledge, Glide = posts to jump from; each one now opens a choke point, so they are needed either way).
 - Whether the Loyal Three, the Ruin four and Pecharunt keep their gates (yes: stakes for the four, Kitakami's story for the three, the Mochi story for Pecharunt; none asks for another region).
-- When Kitakami and Blueberry open (Kitakami from the start, its captain at the bus stop on Kitakami Road; Blueberry after Kitakami's story, because Kieran's goes on there, with the ship alongside the deck; the Underdepths after the Blueberry League and Paldea's own story; the Mochi story when all of it is done).
+- When Kitakami and Blueberry open (Kitakami after Area Zero and the first Academy tournament, by the captain at Cabo Poco, who then also stands at the bus stop on Kitakami Road; Blueberry after Kitakami's story and the Ogre Clan, because Kieran's goes on there, with the ship alongside the deck; the Underdepths after the Blueberry League; the Mochi story when all of it is done).
 
 ## Fly map: three pages
 | Page | Landing places |
@@ -30,6 +31,84 @@ What the owner has settled is marked **(owner)**. The rest are our defaults: a b
 | **BLUEBERRY ACADEMY** | the entrance hall, under the deck; the Central Plaza; one rest stop in each of the four biomes |
 
 The Zero Gate is on Paldea's page, but no landing place until the story has been there.
+
+## Choke points
+One path, 64 steps. After each leader ONE road is shut, and it opens when that leader is beaten. The last column names every other way and what shuts it. The source has no such gates: every one here is [ours], built from what stands there. "Row 23" means the choke of that row. Spots are `east,south` (1.7, 10.2, 11.2) and are good to about 50.
+
+**Rules that hold for all rows** [ours]
+- **Nobody is shut in.** Every bar stands on the road onward, never on the road back. Cabo Poco, its bed and the captain to KANTO can always be reached; so can the last CENTER. FLY lands only where you have been.
+- **Field moves** work here once this region has given them: FLY with the Treasure Hunt, CUT from KATY, SURF from BOMBIRDIER, ROCK SMASH from KLAWF, STRENGTH from BRASSIUS, FLASH from IONO, DIVE from KOFU, ROCK CLIMB and WATERFALL from DONDOZO. High jump (ORTHWORM) and Glide (the QUAKING titan) are the ride's alone. Kitakami and Blueberry take the same moves.
+- **The open sea** is shut until row 23. DONDOZO gulps down the lake and spits it out, and a tide race runs from the lake's channels all round the coast: one screen out, the ride and your POKeMON turn back. When it is beaten the sea lies still, all four seas open at once, and nothing past them is new but their own islands.
+- **Rivers** can be crossed by SURF from row 7 on, so a river that must hold runs between walls, or its one landing has the bar of its row.
+- **Cliffs** can be climbed only where hand-holds are drawn. There are none under Kitakami's red gates, on the crater wall or on any wall named below. A Glide needs its post, and no post looks over a shut choke. An ESCAPE ROPE goes back to the mouth you came in by.
+- **Side places** (ruins, towers, hollows, shrines, islands, rematches) hang behind the row that opens their land, in no order among each other.
+
+| Row | After whom, where | Shut road and exact spot | What stands there | What opens it | Other ways round, and what shuts them |
+|---|---|---|---|---|---|
+| 1 | **CLAVELL's starter, then NEMONA**, Cabo Poco (boss) | Cabo Poco to Poco Path, south lane: the lane before NEMONA's gate, NE corner of the village | NEMONA's house gate stands across the only lane north; she will not let a Champion by without a fight | beating NEMONA on the beach court | The beach canyon to Inlet Grotto is choked with fallen rock until the ride breaks it. Out at sea the tide race turns everybody back until row 23. |
+| 2 | **KORAIDON / MIRAIDON and the HOUNDOOM pack**, Inlet Grotto (story) | Poco Path, south lane to Poco Path, lighthouse hill: the cliff edge halfway up the lane | the lane is gone where the cliff edge gave way | coming out of the top of Inlet Grotto: NEMONA has laid planks over the gap | The grotto is the only other way up, and its top is a hole the ride alone can leap. |
+| 3 | **ARVEN at the lighthouse**, Poco Path, lighthouse hill (boss) | Poco Path, lighthouse hill to South Province, Area One: north end of the hill, under the lighthouse (2577,4583) | ARVEN stands in the gap of the white rail where the lane goes down north | beating ARVEN | Cliff on both sides, and the tide race at sea (row 23). |
+| 4 | **NEMONA at the south gate**, South Province, Area One (boss) | South Province, Area One to Mesagoza: the causeway, about 2390,4100 | NEMONA on the causeway, at the foot of Mesagoza | beating NEMONA | The land bridge to South Area Two, the track to Area Four, the bridge to Area Three and the bridge to Area Five each have a bar of their own: (row 5), (row 6), (row 8) and (row 9). The moat has no landing. |
+| 5 | **the Academy, two STAR recruits and the Treasure Hunt**, The Academy (story) | Mesagoza to South Province, Area Two: the city's west gate, about 2200,3838 | a guard of the Academy at the city's west gate: no pupil goes out before the assembly | the assembly in the yard; the book's first page sends you west | The land bridge from South Area One (2050,4050) has the same guard. The east gate stays shut (row 8). The League cave ends at a sheer face (row 23). |
+| 6 | **KATY**, Cortondo (gym) | South Province, Area Two to West Province, Area One: the west bridge (985,3415) | a giant olive is wedged in the arch of the west bridge (985,3415) | KATY's badge: her helpers roll it out | The river north of Area Two needs SURF, which comes later. The cave from Area Four lies behind Area Four's two farm gates (from South Area One and over the river from Area Two), and KATY's farmers open those with the same badge. The coast is shut by the tide race (row 23). |
+| 7 | **OPEN SKY TITAN (BOMBIRDIER)**, Open Sky Mountain (titan) | West Province, Area One to Segin Squad's Base: the river south of the fort (1514,2964), about 1500,3050 | the river before the fort; STAR has taken up the bridge | the titan's mark: the ride and your POKeMON may SURF still water | The fort's north and northwest huts are in its fence and open only toward Cascarrafa, which is shut (row 15). |
+| 8 | **GIACOMO, Segin Squad (Dark)**, Segin Squad's Base (base) | Mesagoza to South Province, Area Three: the east bridge, about 2700,3838 | Segin's loudspeaker carts, chained across the middle of Mesagoza's east bridge | GIACOMO's order: his crew drive the carts away | The bridge from South Area One (2775,3935) and the green strip (2990,4020) have a cart each. By SURF: the far bank is red cliff with no landing but those two. South Area Five is no way round: rocks lie on the track into it (row 9). |
+| 9 | **STONY CLIFF TITAN (KLAWF)**, Stony Cliffs (titan) | South Province, Area Three to Artazon: the road before the west gate, about 3560,3640 | a rockfall KLAWF brought down, across the road before Artazon's west gate | the titan's mark: the ride's charge, or ROCK SMASH, breaks the rocks | The plateau south of the town ends under the town's wall, without hand-holds. The north road to East Area One is shut at its own gate (row 10). South Area Five touches neither; its own track from South Area One and its landing under Area Three lie under the same red rocks, and open with the same power. |
+| 10 | **BRASSIUS**, Artazon (gym) | Artazon to East Province, Area One: the north gate, about 3760,3640 | BRASSIUS' new statue lies on its cart in the north gate | his badge: he calls it finished, and it is stood up beside the road | The lane from the east wing goes out by the same gate. The road from South Area Three under the crater rim has a League fence that asks for this badge. The beach is shut by the tide race (row 23). |
+| 11 | **MELA, Schedar Squad (Fire)**, Schedar Squad's Base (base) | East Province, Area One to East Province, Area Two: the bridge by the CENTER (3597,3249) | Schedar's fire barrels on the bridge over the river by the CENTER | MELA's order: the barrels are put out | By SURF: the river runs between walls and lands only at the bridge. The river and the cave in the northwest, toward Zapapico, are fenced by the mine (row 12). The beach is shut by the tide race. |
+| 12 | **IONO**, Levincia (gym) | Levincia to East Province, Area Three: the north quarter's bridge to the cape, about 4100,2690 | the swing bridge from the north quarter to the green cape stands open and dark: IONO's stream takes the current | her badge: she gives the current back and the bridge swings shut | The inlet north of East Area Two and the river and cave northwest of East Area One end at the mine's fence, whose gates run on the same current. By SURF from the city: the cape stands out of the water on a sheer wall, with no landing but the bridge's end. |
+| 13 | **LURKING STEEL TITAN (ORTHWORM)**, East Area Three mines (titan) | East Province, Area Three to Tagtree Thicket: the road beside the CENTER (3432,2360) | the road into the thicket has sunk: a step two tiles high | the titan's mark: the ride jumps two tiles up | The sunken shelf runs the whole edge, from the river to the crater side. The BICYCLE cannot hop it. The north river lands nowhere before row 21. Zapapico's pass is shut (row 14). |
+| 14 | **ATTICUS, Navi Squad (Poison)**, Navi Squad's Base (base) | Tagtree Thicket to Dalizapa Passage: the mouth of the pass, about 2960,2330 | Navi's bamboo fence and a ditch of sludge at the mouth of the pass | ATTICUS' order: the ditch is drained and the fence cut | The road from Zapapico to the pass has the same fence. From the west: Cascarrafa's south gate on West Area One, and the way behind Segin's fort, stay locked while KOFU is away from his town (row 15), its canal falls over a weir, and the desert has its wardens (row 16). The ways to Glaseado (row 19) and North Area One (row 21) are shut on their own. |
+| 15 | **KOFU**, Cascarrafa (gym) | West Province, Area Three to Medali: the west gate, about 1890,2290 | a jam of food carts in Medali's west gate: the Treasure Eatery has no fish, and nobody will turn | his badge comes with his crate for the Eatery; the carts let it, and you, through | The east gate (road and Medali Cave from Dalizapa) has the same jam. The switchback from the Zero Gate (row 27) and the road from Glaseado (row 18) are shut beyond. |
+| 16 | **LARRY**, Medali (gym) | Cascarrafa to Asado Desert: the west gate, about 1370,2620 | a League warden at Cascarrafa's west gate: something tears round in the sand | five badges, and GEETA's word after NEMONA's fight outside the Eatery | The ways in from Porto Marinada, West Area Two and West Area One have a warden each. The sea side is a cliff. |
+| 17 | **QUAKING EARTH TITAN (GREAT TUSK / IRON TREADS)**, Asado Desert (titan) | West Province, Area One to Alfornada Cavern: the end of the road (930,4040) | the road ends at a cliff (930,4040): a gap lies before the cavern's north mouth | the titan's mark: Glide, from the post on the edge to the post at the mouth | The low mouth in the east lies over white water under the fall, which throws SURF back; its post needs Glide too. The cliffs of South Area Six need Climb (row 23). |
+| 18 | **TULIP**, Alfornada (gym) | Medali to Glaseado West slope: the snow gate on the northeast road, about 2150,2130 | the stewards of RYME's concert at the snow gate on Medali's northeast road | TULIP, who paints RYME for the stage, gives you her guest pass | West Area Three's northeast road joins below the same gate. The stairs from Dalizapa and Tagtree reach the South field, shut for the snow (row 19). |
+| 19 | **RYME**, Montenevera (gym) | Montenevera to Glaseado South field: the southeast end of the village, about 2800,1500 | a rope and an avalanche watch at the end of the village: the speakers shake the snow | her badge ends the concert, and the field is called safe | The same watch stands on the road from the West slope, on the stairs from Dalizapa and Tagtree, and at the foot of the peak. |
+| 20 | **GRUSHA**, Glaseado South field (gym) | Glaseado South field to Glaseado East: above the piste, about 2920,1700 | the locked wooden gate of the old north run, above the piste | GRUSHA's badge, and the key he keeps | The peak's far side has the same fence. The ice cave is stopped by an ice wall that his men cut open. The river gorge from the West slope to North Area Three has his third gate. |
+| 21 | **ORTEGA, Ruchbah Squad (Fairy)**, Ruchbah Squad's Base (base) | Glaseado East to North Province, Area One: the road by the stream, about 3060,1100 | Ruchbah's pink toll house across the road by the stream; its price is never enough | ORTEGA's order: the toll house is folded up | A second toll house stands on the beach below the North shore, a third on the path from Tagtree. The stream runs under the first house through an iron grate, so no SURF goes down it. The bay of North Area Three is shut by the tide race. By SURF from East Area Three: the north bank is cliff, its two landings chained by the crew. |
+| 22 | **ERI, Caph Squad (Fighting)**, Caph Squad's Base (base) | Glaseado West slope to Casseroya Falls: the rope bridges (1850,1310) | Caph's wrestlers train on the rope bridges at the head of the falls and throw back all who come | ERI's order: they carry their ring home | Caph's barricades hold the south bridges (1170,2080 and 1620,1985) and the snow path into Socarrat Trail. By SURF the long river lands only at the bridge heads. The river out of North Area Three into the ice lake has a barricade at its mouth. The west channels are shut by the tide race (row 23). |
+| 23 | **FALSE DRAGON TITAN (DONDOZO and TATSUGIRI)**, The Titan's island (titan) | League cave to POKeMON League: the end of the League cave, about 2050,3600 | a sheer face at the end of the League cave | the titan's mark: Climb. At the top an official counts the eight badges | The cliffs over South Area Two and over Mesagoza's lake need the same Climb. The crater wall cannot be climbed. |
+| 24 | **RIKA, POPPY, LARRY, HASSEL and GEETA**, POKeMON League (league) | Mesagoza to Mesagoza battle court: the round plaza (2560,3830) | the sunken court is roped off: the League keeps it for a new Champion | GEETA's word | The court has one stair down; its rim is a wall. |
+| 25 | **NEMONA, Champion against Champion**, Mesagoza battle court (boss) | Poco Path, lighthouse hill to Lighthouse lab: the lighthouse door (2577,4583) | the lighthouse door is locked | the morning after NEMONA's fight ARVEN rings and brings the key | The tower has one door. TM096 on its roof is reached by a ladder outside that leads nowhere else. |
+| 26 | **ARVEN at the lab**, Lighthouse lab (boss) | The Academy to Academy schoolyard: the gate behind the hall (2415,3600) | the yard gate is locked, and CLIVE keeps it | coming back from the lab: CLIVE takes off the wig, fights as CLAVELL, and unlocks it | The yard lies against the crater wall, inside the school. |
+| 27 | **CLAVELL, then CASSIOPEIA (PENNY)**, Academy schoolyard (boss) | West Province, Area Three to Zero Gate: the lift tower in the Terraces, about 2110,2480 | the locked lift tower in the Terraces | the Professor's call after the third path ends; the lift lights up | Medali's switchback ends at the same steel door. Nobody climbs or glides over the rim: the cloud turns the ride back. |
+| 28 | **GLIMMORA, with NEMONA**, Area Zero, top meadow (story) | Area Zero, top meadow to Area Zero, middle meadow: below Station No. 1 | a light barrier over the path below Station No. 1 | the lock in Station No. 1 | The ride cannot be ridden, and a fall puts you back on the path. |
+| 29 | **SCREAM TAIL / IRON BUNDLE, with PENNY**, Area Zero, middle meadow (story) | Area Zero, middle meadow to Area Zero, low meadow: below Station No. 2 | the barrier below Station No. 2 | the lock in Station No. 2 | As above. The falls cannot be swum on this visit. |
+| 30 | **GREAT TUSK / IRON TREADS, with ARVEN**, Area Zero, low meadow (story) | Area Zero, low meadow to Area Zero, crystal cavern: the cave's mouth | the barrier in the cave's mouth | the lock in Station No. 3 | The cavern has one mouth on this side. |
+| 31 | **Station No. 4**, Area Zero, crystal cavern (story) | Area Zero, crystal cavern to Area Zero, deep hall: the cavern's far end | the barrier at the cavern's end | the lock in Station No. 4 | The tunnel is the only way down. |
+| 32 | **three waves at the yellow door**, Area Zero, deep hall (story) | Area Zero, deep hall to Zero Lab: the ramp of the lab | the six-sided yellow door | the third wave beaten | The lab is grown over with crystal. |
+| 33 | **the Professor's copy and the guardian**, Zero Lab (boss) | The Academy to Academy hall, tournament court: the middle of the entrance hall | the hall's middle floor is roped off and full of book tables | CLAVELL has it cleared for NEMONA's Ace Tournament when the four are home | One floor, one rope; nothing lies behind it but the court. |
+| 34 | **the first ACADEMY ACE TOURNAMENT**, Academy hall, tournament court (boss) | Cabo Poco to Kitakami Road: the beach of Cabo Poco | the captain does not sail for Kitakami: the trip list is not full | JACQ puts the winner on the list | Kitakami has no harbour and no other road. FLY goes only where you have been. From KANTO the ship calls at Cabo Poco alone. |
+| 35 | **CARMINE at the gate**, Kitakami Road (boss) | Kitakami Road to Mossui Town: the lane between the paddies, about 1120,1560 | CARMINE in the lane between the paddies | beating CARMINE | West to Apple Hills (row 36) and east to Reveler's Road (row 37) are barred by the town's ropes; the river flats too (row 45). BRIAR heals at the bus stop, and the captain is there. |
+| 36 | **KIERAN, your partner**, Mossui Town (boss) | Mossui Town to Apple Hills: the west lane, about 1080,1500 | the caretaker's rope over the west lane: only pairs go out | KIERAN's first fight, which makes you a pair | The path from Kitakami Road into the orchards has the same rope, and so has the track over the hill to Loyalty Plaza. Upstream the town's river has a weir below the fall (1165,1260). |
+| 37 | **the signs of Loyalty Plaza and Paradise Barrens, read with KIERAN**, Paradise Barrens (story) | Mossui Town to Reveler's Road: the red-railed bridge (1230,1497) | the red-railed bridge is shut; the caretaker sends pairs west first | both western signs read with KIERAN; no fight | The road from Kitakami Road to the east and the foot paths from town, orchard and plaza up the mountain have the same rope. By SURF: the river along the town's east side has a stone wall for its far bank, with no landing, and the fall at its head breaks on bare rock, so no WATERFALL goes up it. |
+| 38 | **KIERAN at the empty den**, Dreaded Den (boss) | Reveler's Road to Kitakami Hall: the foot of the long stair (1443,1264) | the festival men on the long stair: not before dark | KIERAN beaten at the den; you come down at dusk | The Hall's west gate to the mountain is barred from inside. The gorge below it is shut (row 43). |
+| 39 | **the Festival of Masks and the grandfather's tale**, Kitakami Hall (story) | Wistful Fields to Infernal Pass: the foot of the Pass (752,1211) | a red gate with a bar at the foot of the Pass (752,1211) | the grandfather's tale: he gives CARMINE and you the key | The Pass's mouths toward Paradise Barrens and the Wilds, and the paths onto the mountain's north and west face, have the same red gates. |
+| 40 | **CARMINE and the MILOTIC**, Crystal Pool (boss) | Loyalty Plaza to Loyalty Plaza, shrine yard: the inner gate (849,1340) | the caretaker keeps the inner red gate of the plaza locked | bringing the shard down: KIERAN has taken the mask and broken the gate open | The yard lies hard against the mountain, a face without hand-holds. |
+| 41 | **KIERAN at the shrine**, Loyalty Plaza, shrine yard (boss) | Wistful Fields to Wisteria Pond: the pond's north bank (400,1530) | a thorn hedge grown round the pond; no CUT bites on it | the Three awake: MUNKIDORI parts the hedge to mock you | Forest wall on the pond's other three sides. |
+| 42 | **MUNKIDORI, with CARMINE**, Wisteria Pond (boss) | Paradise Barrens to Paradise Barrens, northwest pit: the ramp of the pit (400,370) | chain-blue slag: OKIDOGI has heaped the pit's ramp full | the Wellspring Mask: held up, it calls down water that washes the ramp clean | The pit's walls are sheer. |
+| 43 | **OKIDOGI, with CARMINE**, Paradise Barrens, northwest pit (boss) | Paradise Barrens to Kitakami Wilds: the Gracious Stones (897,419) | OKIDOGI's boulders between the Gracious Stones, too big for ROCK SMASH or STRENGTH | the Cornerstone Mask: held up, it splits them | The Pass and the mountain's north face have a boulder each, and a third lies in the lip of the fall (1140,610) where the Wilds' stream comes down to that face. The gorge's ways from the Hall, Reveler's Road and the mountain are washed out, mended the same evening. The hole at Crystal Pool and every mouth of Chilling Waterhead are boarded till then. |
+| 44 | **FEZANDIPITI, with CARMINE**, Fezandipiti's cave (boss) | Dreaded Den to Dreaded Den, the ogre's cave: the cave on the ledge (1131,1112) | OGERPON has rolled a stone before her cave | the three masks brought back | The cave has one mouth. |
+| 45 | **KIERAN, then OGERPON**, Dreaded Den, the ogre's cave (boss) | Reveler's Road to Mossfell Confluence: the slope east of the road, about 1500,1500 | the town's straw rope and two watchmen on the slope: nobody goes to the river while an ogre is about | OGERPON at your side: they untie it, ashamed | The path from Kitakami Road and the gorge's foot have the same rope. By SURF from Mossui's river: a red water gate below the bridge, and walled banks from there to the Y; the gorge's river has such a gate at its foot. Both are raised at the same time. |
+| 46 | **CARMINE's goodbye**, Loyalty Plaza (boss) | Apple Hills to Raikiri's cave: the cave by the fall (1149,1285) | a straw rope with an ogre mask over the cave left of the waterfall | CARMINE's plaque, which the Clan honours | Each master's ring has one way in, and each has such a rope. |
+| 47 | **RAIKIRI of the Ogre Clan**, Raikiri's cave (boss) | Oni Mountain, north and west face to Kunitsuna's pool: 529,815 | the Clan's rope and mask at Kunitsuna's pool | RAIKIRI's cut on the plaque | The ring has one way in; rock, water or bamboo shuts the rest. |
+| 48 | **KUNITSUNA of the Ogre Clan**, Kunitsuna's pool (boss) | Paradise Barrens to Kanemitsu's crater: 606,414 | the Clan's rope and mask at Kanemitsu's crater | KUNITSUNA's cut on the plaque | The ring has one way in; rock, water or bamboo shuts the rest. |
+| 49 | **KANEMITSU of the Ogre Clan**, Kanemitsu's crater (boss) | Cave under Crystal Pool to Kotetsu's cave floor: 963,1049 | the Clan's rope and mask at Kotetsu's cave floor | KANEMITSU's cut on the plaque | The ring has one way in; rock, water or bamboo shuts the rest. |
+| 50 | **KOTETSU of the Ogre Clan**, Kotetsu's cave floor (boss) | Oni Mountain, south and east face to Munechika's cliff: 1197,862 | the Clan's rope and mask at Munechika's cliff | KOTETSU's cut on the plaque | The ring has one way in; rock, water or bamboo shuts the rest. |
+| 51 | **MUNECHIKA of the Ogre Clan**, Munechika's cliff (boss) | Fellhorn Gorge to Hasebe's stone platform: 1602,953 | the Clan's rope and mask at Hasebe's stone platform | MUNECHIKA's cut on the plaque | The ring has one way in; rock, water or bamboo shuts the rest. |
+| 52 | **HASEBE of the Ogre Clan**, Hasebe's stone platform (boss) | Mossfell Confluence to Masamune's bamboo: 1556,1316 | the Clan's rope and mask at Masamune's bamboo | HASEBE's cut on the plaque | The ring has one way in; rock, water or bamboo shuts the rest. |
+| 53 | **MASAMUNE of the Ogre Clan**, Masamune's bamboo (boss) | Kitakami Hall to Muramasa's landing: 1464,1276 | the Clan's rope and mask at Muramasa's landing | MASAMUNE's cut on the plaque | The ring has one way in; rock, water or bamboo shuts the rest. |
+| 54 | **MURAMASA of the Ogre Clan**, Muramasa's landing (boss) | Cabo Poco to Blueberry Academy, deck: the beach of Cabo Poco | the captain does not lie to at the Blueberry deck: no name is on her list | CLAVELL's call when Kitakami is done: CYRANO asks for you | The school lies under the sea off no coast of ours: SURF from Paldea reaches the edge of the four seas and no further. The captain at Kitakami's bus stop goes only to Cabo Poco. |
+| 55 | **LACEY's test**, Blueberry Academy, entrance hall (boss) | Blueberry Academy, entrance hall to Savanna Biome: the gates north of the hall; the stair in the dome wall (1578,1556) | the Terarium gates read no pass of yours | LACEY's word at the desk | The deck has a lift and nothing else. The rooms by the terminal lead nowhere. |
+| 56 | **CRISPIN (Fire)**, Savanna Biome (trial) | Savanna Biome to Coastal Biome: the gateway about 1500,1000 | the shutter in the west-east seam, north side | CRISPIN's seal on the pass | The gates to the Central Plaza (row 57) and to the Canyon (row 58) are shut on their own. The seam is a wall from glass to glass. |
+| 57 | **LACEY (Fairy)**, Coastal Biome (trial) | Coastal Biome to Central Plaza: the northeast ramp, about 1030,970 | the shutter of the Central Plaza's northeast ramp | LACEY's seal | The ramp from the Savanna has the same shutter. The gateway to the Polar Biome (655 south) waits for row 59. |
+| 58 | **CARMINE's double**, Central Plaza (boss) | Central Plaza to Canyon Biome: the southwest ramp, about 930,1080 | KIERAN's club pupils keep the southwest ramp: no stranger goes on | CARMINE beaten: she sends them off | Both gateways from the Savanna (1325 and 1725 south) have two of them each. |
+| 59 | **AMARYS (Steel)**, Canyon Biome (trial) | Chargestone Cavern to Polar Biome: the cavern's north end | a steel shutter at the cavern's cold end | AMARYS' seal, to the second | The gateways in the seam above the Canyon, the plaza's northwest ramp and the gateway from the Coastal Biome have the same shutter. |
+| 60 | **DRAYTON (Dragon)**, Polar Biome (trial) | Blueberry Academy, entrance hall to Blueberry League Club room: the club room's door | the club room's door: KIERAN lets in no one but a challenger | four seals, shown at the desk by the gates | The terminal does not list the room before that. |
+| 61 | **KIERAN, Champion of the club**, Blueberry League Club room (boss) | Zero Lab to Underdepths: the lift under the time machine | the lab's lift stops at the machine | the Indigo Disk in its slot | No cave or shaft reaches the Underdepths: crystal fills them. |
+| 62 | **TERAPAGOS**, Underdepths (boss) | Kieran and Carmine's house to Kieran's room: the door upstairs | KIERAN's door has been locked since OGERPON chose you | he goes home from the Underdepths and writes to you | A room upstairs, one door, no window to climb. |
+
+Rows 63 (KIERAN's letter, in his room) and 64 (NEMONA, then PECHARUNT, at Loyalty Plaza) are the end: nothing lies behind them, so they shut nothing. Row 64 waits for the night of row 63.
 
 ## 0. How to read this
 - **S** = Scarlet only, **V** = Violet only. No mark = both.
@@ -148,18 +227,18 @@ tiles tall; the crater wall = a face at least five tiles tall that runs off the 
 knows at once where the middle of the world is. [ours]
 
 ### 1.4 What opens what
-The source lets you walk anywhere at once and stops you only by water, height and strong foes. The ride (Koraidon S / Miraidon V) learns to:
+The source lets you walk anywhere at once and stops you only by water, height and strong foes. **Ours does not** (owner): each leader opens one road, and the table under "Choke points" says which. The ride (Koraidon S / Miraidon V) learns to:
 | Learned from | Ability | What it opens |
 |---|---|---|
-| Stony Cliff Titan (Klawf) | Dash | speed only |
-| Open Sky Titan (Bombirdier) | Swim | sea, lake islands, rivers |
-| Lurking Steel Titan (Orthworm) | High jump | ledges two high, short-cuts |
-| Quaking Earth Titan (Great Tusk S / Iron Treads V) | Glide | islands across gaps, down from towers |
-| False Dragon Titan (Dondozo and Tatsugiri) | Climb | any cliff: roof of the world, chests, the last Tera spots |
-For our tile maps [ours]: Swim = SURF, High jump = a two-tile ledge hop up (or the BIKE's hop), Glide = a jump-off post with a landing post, Climb =
-ROCK CLIMB. That gives real gates: the towns' road needs none of them, the hidden spots do.
-Other gates: the League needs 8 badges; each Team Star base needs its gate guard beaten; the shrines need eight stakes each; the Zero Gate needs
-all three paths done; the Underdepths need the Blueberry League won. Obedience grows by badge (not for us).
+| Open Sky Titan (Bombirdier) | Swim | rivers and lakes: first the river before Segin's fort; the sea only after the last titan |
+| Stony Cliff Titan (Klawf) | Dash | speed, and it breaks rockfalls: first the road to Artazon |
+| Lurking Steel Titan (Orthworm) | High jump | ledges two high: first the sunken road into Tagtree Thicket; short-cuts |
+| Quaking Earth Titan (Great Tusk S / Iron Treads V) | Glide | gaps between posts: first the way into Alfornada Cavern; down from towers |
+| False Dragon Titan (Dondozo and Tatsugiri) | Climb | cliffs with hand-holds: first the face below the League; roof of the world, chests, the last Tera spots; the sea lies still from then on |
+For our tile maps [ours]: Dash = ROCK SMASH, Swim = SURF, High jump = a two-tile ledge hop up (or the BIKE's hop), Glide = a jump-off post with a landing post, Climb =
+ROCK CLIMB (and WATERFALL). Each of the five is needed once on the road onward, and again for hidden spots.
+Other gates: the League needs 8 badges and the Climb; each Team Star base needs its gate guard beaten; the shrines need eight stakes each; the Zero Gate needs
+all three paths done and the four of them met; the Underdepths need the Blueberry League won. Obedience grows by badge (not for us).
 
 ### 1.5 The order the source expects (by strength)
 The numbers are the source's levels. Ours follow the team, so this is an order of story, not of levels.
@@ -167,11 +246,16 @@ Cortondo (15) - Klawf (16) - Artazon (17) - Bombirdier (20) - Dark crew (21) - L
 Poison crew (33) - Medali (36) - Montenevera (42) - Quaking Earth (45) - Alfornada (45) - Glaseado (48) - Fairy crew (51) - Fighting crew (56) -
 False Dragon (57) - League (57-62) - Champion Nemona (66), Arven (63), Penny (63) - Area Zero (62-67, then 72).
 
+**Our one order (owner's rule, our weaving).** Cortondo - Bombirdier - Dark crew - Klawf - Artazon - Fire crew - Levincia - Orthworm - Poison crew - Cascarrafa - Medali - Quaking Earth - Alfornada - Montenevera -
+Glaseado - Fairy crew - Fighting crew - False Dragon - League - Nemona - Arven - Clavell and Penny - Area Zero - tournament - Kitakami - Ogre Clan - Blueberry - Underdepths - Mochi story.
+It is one walk round the crater: west, then east through Mesagoza, up the east side, over the Dalizapa Passage to the west, down to the southwest corner, up to the snow, along the north coast to the far northeast, back to the lake, and home to the League.
+It leaves the source's order in four places, each to save crossing the land twice: Bombirdier and the Dark crew come before Klawf; the Fire crew before Levincia; the Poison crew before Cascarrafa; Alfornada before Montenevera. The Star crews keep the source's order.
+
 ### 1.6 How to cut it up [ours]
 About 50 outdoor maps, 9 towns, 12 caves. Every province area below ends with its own split. Rules that keep it from being empty lawns:
 1. One landmark on every screen: a watch tower, a windmill, a ruin, a pond, a rock pillar, a sign for one of the Ten Sights.
 2. No straight road longer than a screen: the land's own cliffs bend it.
-3. A second way round on every map (a ledge down, a ridge, a river bank) with the area's items on it.
+3. A second way round on every map (a ledge down, a ridge, a river bank) with the area's items on it. It may never lead round a choke point.
 4. Ground by area: green lawn (S1), stubble and olive rows (S2), stony green (S3), red dust (W1), sand (Asado), grey-green moor (W3), snow (Glaseado),
    tan gravel (E3), needle floor (Tagtree), bamboo (N2), white rock and heath (S6).
 
@@ -281,7 +365,7 @@ Alolan Vulpix and Sandshrew (Blueberry) are not on that page.
 - **Shape** [ours]: 30x50 = 2 x 5. A headland. The lane goes N in two lazy bends with the sea cliff on the E side and a short slope to the beach. The **lighthouse** stands on the
   highest bump, NE, on its own ledge; the lab is inside it.
 - **Look**: short green grass, yellow flowers, white rail along the cliff, white lighthouse with a locked door and dishes on top.
-- **The lighthouse lab**: the Professor's old house and workshop; locked until the Path of Legends is done. Inside: dusty desk, a screen, child's things of Arven's.
+- **The lighthouse lab**: the Professor's old house and workshop; locked until the Path of Legends is done and NEMONA has been fought as a Champion. Inside: dusty desk, a screen, child's things of Arven's.
 - **Trainers**: Arven, Skwovet 5, at the lighthouse. Much later Arven again: Greedent 58, Cloyster 59, Scovillain 60, Toedscruel 61, Garganacl 62, Mabosstiff 63.
 - **Items**: Koraidon / Miraidon's ball (from Arven); TM032 (Nemona), TM103, TM113, TM081, TM096 (lighthouse roof), Nugget.
 - **Wild**: Hoppip, Fletchling, Scatterbug, Lechonk, Tarountula, Pawmi.
@@ -404,7 +488,7 @@ with a middle and a final exam (prizes Exp. Candy) and a small friendship story.
 - **Shops**: MART, Bakery, Deli, Sure Cans.
 - **Gym test**: Sunflora have run off; find 10 around town (Leaf Stone for 10, Sun Stone for 20 of them) and lead them back to the pen. *Tile version* [ours]: hidden people-sprites behind trees, among sunflowers, on roofs; they follow you.
 - **Brassius**: Petilil 16, Smoliv 16, Sudowoodo 17 (Tera Grass). Prize: badge, TM020 Trailblaze. Rematch: Lilligant, Breloom, Tsareena, Arboliva 65, Sudowoodo 66.
-- Items: Ether x3 (Nemona), TM043, TM026 (in the maze), TM098, Quick Claw. Nemona's third fight is not tied to this town: she stops you at the third gym you walk up to, whichever it is (section 7).
+- Items: Ether x3 (Nemona), TM043, TM026 (in the maze), TM098, Quick Claw. Nemona's third fight is here: with one order inside the region, Iono's is always the third gym (section 7).
 
 ### 3.12 South Province, Area Four
 - **Joins**: N Area Two over a river; NW cave to West Area One; E Area One; W a river that falls from Area Six's lake, and the foot of Alfornada Cavern beyond it; S beach.
@@ -446,7 +530,7 @@ with a middle and a final exam (prizes Exp. Candy) and a small friendship story.
 - **Wild**: Diglett, Dugtrio, Ampharos, Larvitar, Pupitar, Hariyama, Sableye, Medicham, Banette, Bagon, Shelgon, Drifblim, Mismagius, Gible, Gabite, Gallade, Deino, Lycanroc, Mudbray, Salazzle, Toxtricity, Lokix, Naclstack, Glimmet. Standing Tera: Houndoom 42, Umbreon 50.
 - **Fakemon** (ours, rare): Tactite, Swabone.
 
-### 3.16 Alfornada (gym 7, Psychic)
+### 3.16 Alfornada (gym 6, Psychic)
 - **Shape** [ours]: 50x50 = 3.3 x 5. Coral-red roofs, seen from above, on houses stacked on a steep hill, stairs between them, blue doors and pots, a pool, a pottery furnace and a warehouse, a children's park in the E, one tall pillar beside the battle court at the top. In the source: 760-940 east, 4390-4490 south; CENTER at the W end, gym NE, a big round coral terrace N (865,4370).
 - **Shops**: MART, Bakery. **People**: potters; Dendra, who runs the test; Tulip, Leader and famous make-up artist (also the head of a cosmetics firm).
 - **Gym test**: "Emotional Spectrum Practice": a crowd-exercise where you strike the pose for the feeling called out (happy, angry, sad, surprised...), three rounds, a trainer after each. *Tile version* [ours]: a rhythm of four arrow keys.
@@ -486,7 +570,7 @@ with a middle and a final exam (prizes Exp. Candy) and a small friendship story.
 - **Joins**: W the desert; S Area One; N Area Three. **Shape** [ours]: 70x50, three ring terraces with lifts and bridges; at the top a great fountain that spills down channels to a round pool below. Blue and white tiles, date palms, sails for shade.
 - **Real plan, from the map**: a tilted square city (1370-1600, 2490-2740) with canals round and through it. Round basin plaza NW of the middle (1465,2590), big square 1500,2650, CENTERs N and SW, gym at the SE end up a water-lift between two wheels. The river comes in from the N and leaves SE (1540,2740) toward the crater's foot.
 - **Shops**: every chain (Delibird, Chansey, Bakery, Deli, Sure Cans, Picnic Knacks), a MART, a barber and three clothes shops. Muscle Band by the fountain. A woman with a Marill gives a ribbon to best friends.
-- **Gym test**: the Leader, Kofu, has gone to market and left his wallet. Carry it to **Porto Marinada**, beat Hugo (Floatzel, Clauncher 28), and win him his seaweed at the auction with the 50,000 he gives you. Then he fights you back at the gym.
+- **Gym test**: the Leader, Kofu, has gone to market and left his wallet. Carry it to **Porto Marinada**, beat Hugo (Floatzel, Clauncher 28), and win him his seaweed at the auction with the 50,000 he gives you. Then he fights you back at the gym. *Our road there*: north by West Area Three and West Area Two, for the desert is shut until LARRY.
 - **Kofu**, a chef: Veluza 29, Wugtrio 29, Crabominable 30 (Tera Water). Prize: badge, TM022 Chilling Water. Rematch adds Pelipper, Clawitzer: 65s, Crabominable 66.
 - Items: TMs 070, 053, 054, 011; Water Stone.
 
@@ -618,7 +702,7 @@ with a middle and a final exam (prizes Exp. Candy) and a small friendship story.
 - **Glaseado Gym (gym 8, Ice)**: test = **Snow Slope Run**: race your ride down the piste through flags in time. Three courses afterwards (Never-Melt Ice, Ice Stone, Comet Shard). No gym trainers. *Tile version* [ours]: a slide map (we already have forced slopes). **Grusha**, once a snowboard champion hurt in a fall: Frosmoth, Beartic, Cetitan 47, Altaria 48 (Tera Ice). Prize: badge, TM124 Ice Spinner. Rematch adds Weavile: 65s, Altaria 66.
 - **Split** [ours]: 1. **Glaseado West slope** 60x60 (Grasp, ice lakes, the falls' head). 2. **Glaseado South field** 60x40 (gym, piste, ruins). 3. **Glaseado Peak** 50x50 (climb in a spiral, ice floor; Montenevera W of it). 4. **Glaseado East** 50x60 (the stream, road to North Area One). 5. **Glaseado North shore** 60x40. 6. **Ice cave** 40x40.
 
-### 4.18 Montenevera (gym 6, Ghost)
+### 4.18 Montenevera (gym 7, Ghost)
 - **Shape** [ours]: 50x40. In the source (2650-2800, 1360-1500) the dark streets make a Y, CENTER N, gym at the SE end, the stage S of the gym's door. A snowed-in village, dark wood and grey stone, coloured lanterns, a graveyard on the hill to one side, and in the middle an open-air stage with lights and speakers. A restaurant NW.
 - **Gym test**: warm up a rap concert crowd by winning two-against-two fights on the stage, then the star comes on. Tas, Shuppet, Greavard 40; Lani, Haunter, Misdreavus 40; MC Sledge, the host, Sableye, Drifblim 40.
 - **Ryme**, a rapper (double): Banette, Mimikyu, Houndstone 41, Toxtricity 42 (Tera Ghost). Prize: badge, TM114 Shadow Ball. Rematch adds Spiritomb: 65s, Toxtricity 66. She is the sister of the maths teacher Tyme.
@@ -655,6 +739,8 @@ with a middle and a final exam (prizes Exp. Candy) and a small friendship story.
 - **Split** [ours]: one map 60x60.
 
 ### 4.22 The four seas (SURF)
+All four open together, after DONDOZO (row 23 of the choke points): until then a tide race turns you back one screen out. So every islet and palm above that "needs Swim" out at sea waits for that row too.
+
 | Sea | Trainer | Islands and finds | Wild |
 |---|---|---|---|
 | South Paldean Sea | Model Naiara, Finneon 25 | three or so: TM123, Rare Candy, Pearl String (SE) | Shellder, Magikarp, Qwilfish, Wingull, Luvdisc, Buizel, Skrelp S, Clauncher V, Arrokuda, Wattrel, Finizen; **Fakemon** (ours, rare): Sandray, Starphin |
@@ -665,7 +751,7 @@ with a middle and a final exam (prizes Exp. Candy) and a small friendship story.
 ### 4.23 Zero Gate
 - On the crater's NW rim, SE of Medali: a blue building at 2165,2540, reached from the town by a switchback. A lift by Medali's edge, a path that climbs round a hill, a steel door in the rock, a glass-walled corridor. [ours] 30x40 outside, 21x15 hall with four round lifts/panels and a floor that opens.
 - **Joins**: outside to West Area Three; inside, a jump into Area Zero (with the ride's glide), later a panel to every Research Station.
-- **Scene**: section 8. Closed until all three paths are done.
+- **Scene**: section 8. Closed until all three paths are done: the lift tower in the Terraces and the steel door on Medali's switchback open with the Professor's call (row 27). The way back up stays open all through the visit, and each Station has a bed.
 
 ### 4.24 Area Zero
 A green bowl under a ceiling of cloud, going down in a clockwise spiral; then caves; then a laboratory. The phone's map does not work there; for the first visit the ride cannot be ridden and falling puts you back on the path.
@@ -690,10 +776,10 @@ A green bowl under a ceiling of cloud, going down in a clockwise spiral; then ca
 
 ## 5. The three paths
 
-They can be walked in any order and mixed. Each has a friend behind it: Nemona (gyms), Arven (titans), "Cassiopeia" (Team Star).
+In the source they can be walked in any order. **Ours are woven into one line (owner)**: 1.5 has the order, "Choke points" what shuts the road after each. The numbers in the tables below are the source's, by strength. Each has a friend behind it: Nemona (gyms), Arven (titans), "Cassiopeia" (Team Star).
 
 ### 5.1 Victory Road: the eight gyms
-| Strength order | Town | Leader | Type | Ace, level | Test | Prize |
+| Source's order | Town | Leader | Type | Ace, level | Test | Prize |
 |---|---|---|---|---|---|---|
 | 1 | Cortondo | Katy, baker | Bug | Teddiursa 15 | roll a giant olive | TM021 |
 | 2 | Artazon | Brassius, sculptor | Grass | Sudowoodo 17 | find ten Sunflora | TM020 |
@@ -703,6 +789,8 @@ They can be walked in any order and mixed. Each has a friend behind it: Nemona (
 | 6 | Montenevera | Ryme, rapper | Ghost | Toxtricity 42 (double) | warm up the crowd in double fights | TM114 |
 | 7 | Alfornada | Tulip, make-up artist | Psychic | Florges 45 | copy her poses to the music | TM120 |
 | 8 | Glaseado | Grusha, ex-snowboarder | Ice | Altaria 48 | snow slope through gates | TM124 |
+
+**Our order**: Cortondo, Artazon, Levincia, Cascarrafa, Medali, **Alfornada, Montenevera**, Glaseado. TULIP comes sixth and RYME seventh, because TULIP's guest pass opens the road to RYME's concert.
 
 Details the town entries leave out:
 - Olive: it rebounds off walls and ramps. Some of Artazon's Sunflora fight before they follow you.
@@ -718,10 +806,10 @@ Details the town entries leave out:
 ### 5.2 Path of Legends: the five titans
 The pattern, five times over: Arven rings; you find a giant wild POKeMON; you fight it alone; hurt, it breaks the rock and eats a glowing herb and is strong
 again; you fight it a second time beside Arven; behind it is a small cave with one **Herba Mystica**; Arven makes a sandwich; the ride eats most of it and gets back
-one skill; Arven keeps a bite. At the first cave he will not say for whom. At the third he shows you: his old dog **Mabosstiff**, badly hurt, who opens
+one skill; Arven keeps a bite. **Our order**: Open Sky, Stony Cliff, Lurking Steel, Quaking Earth, False Dragon. At the first cave he will not say for whom. At the third he shows you: his old dog **Mabosstiff**, badly hurt, who opens
 his eyes, then barks, then stands, a little better after each herb. [confirmed: his bark comes back with the Salty herb, Orthworm's; the Sour one gives strength back; the Spicy one makes him whole. Not confirmed: at which he first opens his eyes and stands]
 
-| Order | Titan | Where | Fight | Helper | Herb | Skill |
+| Source's order | Titan | Where | Fight | Helper | Herb | Skill |
 |---|---|---|---|---|---|---|
 | 1 | Stony Cliff | South Area Three, cliffs | Klawf 16, clings to the wall and drops | Shellder | Sweet | Dash |
 | 2 | Open Sky | West Area One, mountain | Bombirdier 20; it drops boulders down the path as you climb | Nacli | Bitter | Swim |
@@ -730,7 +818,7 @@ his eyes, then barks, then stands, a little better after each herb. [confirmed: 
 | 5 | False Dragon | Casseroya Lake, an island | Dondozo 56; the little Tatsugiri 57 beside it is the real talker | Greedent | Spicy | Climb |
 
 Each gives a badge-like Titan mark. No TM. For us a titan is a 3x3-tile sprite on its own arena map [ours].
-After five: Arven asks you to the lighthouse lab on Poco Path. The door opens, the Professor appears on a screen and asks you both to bring the
+After five, and after NEMONA's fight on the court (row 25): Arven asks you to the lighthouse lab on Poco Path. The door opens, the Professor appears on a screen and asks you both to bring the
 Scarlet / Violet Book down to Area Zero. Arven, unsure whether you are strong enough, fights you: Greedent, Cloyster, Scovillain, Toedscruel, Garganacl, Mabosstiff, 58-63.
 
 ### 5.3 Starfall Street: Team Star
@@ -738,6 +826,7 @@ Five crews of truant pupils in forts made of crates, tents, banners and scrap ir
 minutes to knock out 30 of the crew's POKeMON, sending out your first three to fight on their own while you walk; the boss comes out on a **Starmobile**, a car built round a huge
 Revavroom; beat boss and car; a short look back at how the crew began; badge and TM. "Clive", a lad with an enormous quiff who is plainly the Director in a wig, helps with
 healing. "Cassiopeia" rings before and after, and Penny turns up with materials.
+**Our order** is the table's: Segin, Schedar, Navi, Ruchbah, Caph. Each crew also holds the road beyond its fort, and Cassiopeia's call after the fight is what makes them leave it.
 *Tile version* [ours]: the fort as a small maze of tents, 6-8 crew who each send one or two at you with no rest between, then the boss.
 
 | Crew | Boss | Where | Guard | Boss's team | Prize; found inside |
@@ -758,7 +847,7 @@ bullies, who left the school. The deputy head of that day wiped the records to p
 all he found was a gang that skipped class. Their hidden leader wanted them to stop before they were expelled, and when they would not, she made up "Operation
 Starfall" to break up her own team.
 
-**After five**: Clive is at the Academy door, takes off the wig, and fights as **Clavell**: Oranguru, Abomasnow, Polteageist 60 and three more by your starter (Sprigatito: Amoonguss, Gyarados,
+**After five**, and once you come back from the lab (row 26): Clive is at the Academy door, takes off the wig, and fights as **Clavell**: Oranguru, Abomasnow, Polteageist 60 and three more by your starter (Sprigatito: Amoonguss, Gyarados,
 Skeledirge 61; Fuecoco: Houndoom, Amoonguss, Quaquaval 61; Quaxly: Gyarados, Houndoom, Meowscarada 61). At night in the schoolyard Cassiopeia is **Penny**:
 Umbreon, Vaporeon, Jolteon, Flareon, Leafeon 62, Sylveon 63 (Tera Fairy). Next morning, in the Director's office, the crews arrive to stand by her; Clavell says sorry on the
 school's behalf and lets Team Star stay as a training place for trainers. Penny gives TM169 on the south stair.
@@ -767,7 +856,7 @@ school's behalf and lets Team Star stay as a training place for trainers. Penny 
 
 ## 6. The League and after
 
-**Door**: eight badges. **1. The interview**, by Rika, at a long desk: how you came here, your school, why you want to be Champion, which gym was hardest and its
+**Door**: eight badges, counted by an official at the top of the cave's last cliff, which needs the Climb (row 23). So the League comes after all eighteen. **1. The interview**, by Rika, at a long desk: how you came here, your school, why you want to be Champion, which gym was hardest and its
 leader, your first partner, whether you like POKeMON. A wrong tale sends you out to try again.
 **2. The Elite Four**, one room, one after another, no healing by others until the four are done:
 | | Type | Team |
@@ -780,8 +869,8 @@ leader, your first partner, whether you like POKeMON. A wrong tale sends you out
 **4. Mesagoza**: Nemona, who has waited all this time for an equal, on the court in the plaza: 65-66. You are a Champion (a rank here, not one person).
 
 **After the story**
-- Clavell gives the **Master Ball**. All eight leaders can be fought again (65-66); Geeta asks you to look at their work, and gives a King's Rock at the end.
-- **Academy Ace Tournament** in the entrance hall: Nemona's idea, four rounds. The first time they are fixed: Arven, Jacq, Dendra, Geeta (69-70); later four at random from: Hassel, Dendra, Jacq, Miriam, Raifort, Saguaro, Salvatore, Tyme, Clavell, Arven, Penny, Nemona (71-72), Geeta.
+- Clavell gives the **Master Ball**. All eight leaders can be fought again (65-66), in any order; Geeta asks you to look at their work, and gives a King's Rock at the end.
+- **Academy Ace Tournament** in the entrance hall: Nemona's idea, four rounds. The first one is a step of the path (row 34): whoever wins it goes on the list for the school trip to Kitakami. The first time they are fixed: Arven, Jacq, Dendra, Geeta (69-70); later four at random from: Hassel, Dendra, Jacq, Miriam, Raifort, Saguaro, Salvatore, Tyme, Clavell, Arven, Penny, Nemona (71-72), Geeta.
   Teams: Arven Greedent, Cloyster, Scovillain, Toedscruel, Garganacl, Mabosstiff; Jacq Arcanine, Lurantis, Swalot, Mudsdale, Slowbro, Farigiraf; Dendra Falinks, both Tauros, Medicham, Hawlucha, Hariyama;
   Hassel adds Dragonite; Miriam Hypno, Pincurchin, Sawsbuck, Glalie, Eelektross, Toxapex; Raifort Zoroark, Seviper, Grumpig, Lumineon, Scizor, Gengar; Saguaro Pachirisu, Froslass, Alomomola, Vespiquen, Goodra, Hatterene; Salvatore Honchkrow, Persian, Palossand, Glaceon, Gothitelle, Raichu; Tyme two Lycanroc, Drednaw, Stonjourner, Coalossal, Garganacl.
   Prizes: mints most often, then Tera shards, vitamins, PP Up, Rare Candy, Nuggets, Bottle Caps, very rarely an old special BALL. Stronger (79-83) once Blueberry's story is done.
@@ -797,9 +886,9 @@ leader, your first partner, whether you like POKeMON. A wrong tale sends you out
 |---|---|---|
 | 1 | Beach court, Cabo Poco | starter 5 |
 | 2 | South gate, Mesagoza | Pawmi 9, starter 8 |
-| 3 | The third gym you walk up to, any town | Rockruff, Pawmi 21, starter (2nd form) 22; then 3 Full Heals |
-| 4 | Straight after you win your fifth badge, outside that gym, with Geeta looking on (Geeta then gives TM171) | Lycanroc, Goomy, Pawmo 36, starter (last form) 37 |
-| 5 | Walking into your seventh gym | Lycanroc, Sliggoo, Pawmot 42, starter 43; then 3 Max Potions |
+| 3 | Before the third gym: at IONO's door in Levincia | Rockruff, Pawmi 21, starter (2nd form) 22; then 3 Full Heals |
+| 4 | Straight after you win your fifth badge, outside that gym (LARRY's, in Medali), with Geeta looking on (Geeta then gives TM171 and tells the desert's wardens to let you in) | Lycanroc, Goomy, Pawmo 36, starter (last form) 37 |
+| 5 | Before the seventh gym: on the way in to RYME's stage in Montenevera | Lycanroc, Sliggoo, Pawmot 42, starter 43; then 3 Max Potions |
 | 6 | Mesagoza court, after Geeta | Lycanroc, Goodra, Dudunsparce, Orthworm, Pawmot 65, starter 66 |
 | 7 | Tournament | 71-72; 79-80 once Terapagos is caught, 86-87 once Pecharunt is |
 | 8 | Kitakami, Loyalty Plaza, under Pecharunt's spell | Lycanroc, Kommo-o, Goodra, one of Milotic / Dusknoir / Ribombee by starter, Pawmot 86, starter 87 |
@@ -829,9 +918,9 @@ There is no true villain team. The danger is the Professor's machine, and later 
 9. **Mesagoza gate.** Second fight with Nemona. She has a **Tera Orb** sent for you.
 10. **The long stair.** Two Star recruits lean on a small girl with a backpack. You beat them; she slips off without a name.
 11. **The Academy.** Clavell welcomes you, the Professor calls, you see your class, the teachers and your room. Nemona wants you as a rival, Arven asks for help with the titans in the cafeteria, and a voice named Cassiopeia rings about Team Star. Geeta passes through.
-12. **Treasure Hunt.** Some days later the whole school gathers in the yard: go out, anywhere, and find a treasure of your own. All of Paldea is open.
-13. **The three paths** (section 5), any order. In between, Nemona's fights 3-5; Raifort's talk of four sealed treasures; Clavell in odd disguises.
-14. **The three ends**: Champion and the court fight; the lab and Arven; the schoolyard and Penny.
+12. **Treasure Hunt.** Some days later the whole school gathers in the yard: go out, anywhere, and find a treasure of your own. The hunt book's first page sends everybody west, to Cortondo; each leader you beat opens the next road.
+13. **The three paths** (section 5), in the one order of 1.5. In between, Nemona's fights 3-5 (Levincia, Medali, Montenevera); Raifort's talk of four sealed treasures; Clavell in odd disguises.
+14. **The three ends**, in this order: Champion and the court fight; the lab and Arven; the schoolyard, Clavell and Penny.
 15. **The call.** The Professor asks for you at the **Zero Gate**. Arven comes; he asks for friends; you ring Nemona and Penny. The four of you meet for the first time as four.
 16. **The drop.** The floor opens and the ride glides you down through cloud into a green land with no sky.
 17. **Four stations.** At each a lock must be opened and something attacks: Glimmora with Nemona; Scream Tail / Iron Bundle with Penny, and there the Book is found; Great Tusk / Iron Treads with Arven; then the cave of crystal. The friends talk as they walk: about parents, school, what a rival is.
@@ -841,7 +930,7 @@ There is no true villain team. The danger is the Professor's machine, and later 
 21. **The guardian.** The machine wakes its last defence: the *other* Koraidon / Miraidon, 72, and locks every BALL in the room but one. Your ride, who fled it once, stands up in battle shape. It is all but beaten, holds on, then takes the crystal and wins.
 22. **Goodbye.** So the machine can stay off, the copy steps into it, gone to the age it dreamed of. It says to Arven what the real one never did.
 23. **Walking home.** The four go up out of the crater, slowly, arguing about food. Credits.
-24. **After**: section 6; the seals of Ruin; then letters from Kitakami (10) and Blueberry (11).
+24. **After**: section 6; the seals of Ruin; the first tournament; then Kitakami (10), Blueberry (11), the Underdepths and the Mochi story, in that order.
 
 **Scenes 1 to 7 for a visiting Champion [ours].** From scene 8 on the story runs as told above; nothing in it names another of the later regions.
 1. **The beach at Cabo Poco.** The S.S. ANNE stays far out and a boat sets you on the sand. Her captain waits there and takes you back to KANTO whenever you ask. A path climbs to the houses, where a landlady has a room ready: the Academy has asked a Champion from abroad to join as an exchange pupil.
@@ -863,6 +952,8 @@ There is no true villain team. The danger is the Professor's machine, and later 
 | Yellow | **Chien-Pao** (Dark/Ice, broken sword, a snow leopard) | **Icerend**, high cliff on the W coast of West Area One, S of the desert | 1 NE of Alfornada, cliff that looks to Cortondo; 2 cliffs W of Cortondo; 3 a pit near the windmills W of West Area One's middle CENTER; 4 foot of the crater cliff, **NW** of the League; 5 hill over the Dark crew's fort; 6 behind a tree behind Cascarrafa's gym; 7 by the river E of Alfornada; 8 a cave on the shore N of Alfornada |
 | Green | **Ting-Lu** (Dark/Ground, a great pot, a deer) | **Groundblight**, on the Socarrat Trail N of the lake | 1 on a pillar in the Colonnade Hollow; 2 N of that by the river; 3 shore N of Porto Marinada; 4 the smaller middle island; 5 E side of the largest island; 6 by the river near the falls, Glaseado; 7 Glaseado's westmost tip; 8 the lake's NW cape |
 | Blue | **Chi-Yu** (Dark/Fire, curved beads, a goldfish) | **Firescourge**, a cave on top of the waterfall cliffs, North Area Two, S and a bit E of Fury Falls | 1 a green patch N of Glaseado; 2 the peak in the middle of North Area One; 3 between North Area One's CENTER and Tagtree; 4 NE of Dalizapa's CENTER, N of the Poison crew's fort; 5 near the lighthouse NE of Levincia; 6 the ruins of North Area Two; 7 cliff over the bamboo, N of the Fighting crew's fort; 8 S of the bamboo by a waterfall |
+
+**When each can be done** [ours]: no order among the four, but each lies behind the row that opens its last stake: Purple row 9 (KLAWF), Yellow row 17 (the QUAKING titan), Blue row 21 (ORTEGA), Green row 22 (ERI; stake 1 on its pillar is reached by a Glide post).
 
 Where those stakes stand on the map (the same numbers):
 | Colour | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
@@ -915,7 +1006,7 @@ Counted over every wild list here. The source only gives these, or has them only
 
 A country land far from Paldea, modelled on northern Japan: one great mountain in the middle, rice, apples, mist, thatched roofs, paper lanterns. Dark cedars, red gateways, a touch of autumn.
 Our foes follow the team. In the source the levels are 10-35 if you come before Paldea's League and 58-88 after it; the lower ones are given here unless noted. **Way in** in the source: a flight, then a school coach to the stop on
-Kitakami Road. For us the town is inland, so by the plan's rule there is no harbour: the captain stands by the bus stop [ours].
+Kitakami Road. For us the town is inland, so by the plan's rule there is no harbour: the captain stands by the bus stop [ours]. **When** (owner's one path): after Area Zero and the first Academy tournament (row 34). It is one stretch, and it comes before Blueberry. The captain at the bus stop goes back to Cabo Poco from the first minute.
 
 ### 10.1 How it joins
 **There is no sea anywhere in Kitakami.** It is a basin walled in by brown cliffs, with endless forest behind them.
@@ -941,7 +1032,7 @@ Kitakami Road. For us the town is inland, so by the plan's rule there is no harb
 | Infernal Pass | Paradise Barrens and the Wilds' side | Crystal Pool, to its SE | the mountain's SW foot (752,1211) | cliffs; Wistful Fields |
 | Crystal Pool (summit) | Infernal Pass, by a causeway with red gates | cliff; the hole to Chilling Waterhead (SE) | cliff | cliff |
 
-**Going round once** (the source's order): town, Apple Hills, Loyalty Plaza, Wistful Fields, Paradise Barrens; then back; then town, Reveler's Road, Hall, mountain.
+**Going round once** (the source's order, and ours: rows 35 to 54): town, Apple Hills, Loyalty Plaza, Wistful Fields, Paradise Barrens; then back; then town, Reveler's Road, Hall, mountain.
 
 ### 10.2 Grid and shapes, laid over the map picture (0-2000)
 Six columns of about 275 units from 250 east, six rows of about 270 from 280 south. 60 tiles are about 275 units: **4 to 5 units a tile** [ours].
@@ -965,6 +1056,7 @@ Gracious Stones 897,419; Fallen Horn 1602,932; Wisteria Pond 330-420, 1540-1630;
 Ogre Clan: Masamune 1556,1316; Hasebe 1602,953; Raikiri 1149,1285; Kunitsuna 529,815; Kanemitsu 606,414; Munechika 1197,862; Kotetsu 963,1049; Muramasa 1464,1276. O'Nare 1024,1547 and 913,1589.
 **Water.** One stream runs N to S: in from the N cliff (890,150) to the Wilds' lake (1050-1240, 380-580), whose E arm reaches Timeless Woods' pond (1300-1350, 440). Fellhorn's river comes off the mountain into a maze of pools and round rocks (1420-1750, 750-1200), then S by 1620,1200 and 1650,1400. A second starts at the mountain's S fall (1165,1260), passes
 Mossui's E side and 1400,1640. They meet at the Y and leave SE by 1580,1770 to 1900,1840.
+  *For the choke points* [ours]: Mossui's river has a weir under the fall, a stone wall for its east bank, and a red water gate below the bridge; the gorge's river has a second gate at its foot. A boulder lies in the lip of the Wilds' fall (rows 36, 37, 43, 45).
 **The road to the Hall**: Mossui's bridge, 1290,1480, 1400,1450, 1530,1400 round a brown hill (1440,1390), N to a clearing (1443,1264), then the stair.
 
 **Heights**, low to high: 0 paddies, the confluence, Fellhorn's river. 1 Mossui, Kitakami Road, Wistful Fields, Wilds. 2 Reveler's Road, Apple Hills, Barrens, Loyalty Plaza. 3 Kitakami Hall, the Maw's mouth. 4 Dreaded Den, Infernal Pass. 5 Crystal Pool.
@@ -1009,7 +1101,7 @@ Mossui's E side and 1400,1640. They meet at the Y and leave SE by 1580,1770 to 1
 - **Shape** [ours]: 50x50 = 3 x 5. A shrine yard on a hill: long stair up from the S; stalls down both sides (candied apples, masks, food); lanterns on strings; a drum tower; at the head the shrine that keeps the ogre's **Teal Mask**; a side building N of the path; a gate W to the mountain. *Two looks*: a bare yard by day, and the glowing **Festival of Masks** at night.
 - **Ogre Oustin'** (side building): ride into balloons so that berries fall, set them on the tables, frighten off wild thieves; three rounds, in Easy, Normal and Hard. Carmine's score is 6390. Prizes: Exp. Charm (first go), Nuggets and an Air Balloon (Easy), Fairy Feather (Normal), a shiny Munchlax (first Hard win). *Ours*: a top-down minute game.
 - **Items**: TM130 (behind the large building), TM003.
-- **The Ogre Clan**: eight masked masters, all after the League. Beat seven in any order, then the eighth. Prizes by count: Focus Sash; 5 Exp. Candy XL; Assault Vest; 10 Rare Candy; Choice Specs; 3 Ability Capsule; Choice Band; Ability Patch.
+- **The Ogre Clan**: eight masked masters, all after the League. In the source seven in any order, then the eighth. **Ours in one order** (rows 47 to 54): Raikiri, Kunitsuna, Kanemitsu, Kotetsu, Munechika, Hasebe, Masamune, and Muramasa last. CARMINE gives you the Clan's wooden plaque at her goodbye; each master cuts it and names the next, whose ring has a straw rope across it until then. The table below is only a list. Prizes by count: Focus Sash; 5 Exp. Candy XL; Assault Vest; 10 Rare Candy; Choice Specs; 3 Ability Capsule; Choice Band; Ability Patch.
 
 | Name | Where | Team |
 |---|---|---|
@@ -1098,27 +1190,27 @@ Mossui's E side and 1400,1640. They meet at the Y and leave SE by 1580,1770 to 1
 - **Fakemon** (ours, rare): Gremleaf, Feloam (water).
 
 ### 10.16 The Teal Mask, scene by scene
-1. **The call.** Jacq rings: you have been drawn for a school trip, shared with pupils of the Blueberry Academy and led by its Miss Briar, who studies Terastal light. For our visitor: Briar meets you at the bus stop and is one pupil short [ours].
+1. **The call.** After you win the tournament Jacq rings: you have been drawn for a school trip, shared with pupils of the Blueberry Academy and led by its Miss Briar, who studies Terastal light. For our visitor: Briar meets you at the bus stop and is one pupil short [ours].
 2. **The gate to town.** Sharp-tongued **Carmine** wants no strangers in Mossui until you beat her. Her shy brother **Kieran** watches, thrilled.
 3. **The task.** At the Community Center: in pairs, find three signboards that tell the land's old tale. You draw Kieran, who fights you first.
-4. **Three signs.** They say an ogre once came for the town, and three loyal POKeMON died driving it off. Kieran has always liked the ogre best, and shows you its empty den.
+4. **Three signs.** They say an ogre once came for the town, and three loyal POKeMON died driving it off. Kieran has always liked the ogre best, and shows you its empty den. *Our order*: Loyalty Plaza, then Paradise Barrens; that opens the bridge to Reveler's Road, its sign and the den.
 5. **Festival of Masks.** Borrowed clothes, candied apples, Ogre Oustin'. By the W gate you and Carmine see a small masked girl; startled, she drops her mask and runs up the mountain. She was the ogre, **Ogerpon**. Carmine makes you keep it from Kieran.
 6. **The other tale.** The grandfather tells you two the truth: the ogre and a man came from far away, and his own forefather made them masks; three thieves stole the masks and the man was lost; she struck them down, and the town, seeing only the end, praised the wrong side. Kieran learns that you hid something.
 7. **The cracked mask** needs a crystal from Crystal Pool. You and Carmine climb; she fights you there, a Milotic stirs, and you bring a shard home.
 8. **Kieran** has taken the mask to Loyalty Plaza and fights you for it. Losing, he strikes the shrine. The Loyal Three wake, go to town and are handed the other masks as heroes.
-9. **Three hunts**, about 35: **Okidogi** at Paradise Barrens (Cornerstone Mask), **Munkidori** at Wisteria Pond (Wellspring Mask), **Fezandipiti** in the cave by Fellhorn Gorge (Hearthflame Mask). Each grows to a titan's size; you fight with Carmine beside you.
+9. **Three hunts**, about 35, in our order Munkidori, Okidogi, Fezandipiti (rows 42 to 44; each mask opens the way to the next): **Okidogi** at Paradise Barrens (Cornerstone Mask), **Munkidori** at Wisteria Pond (Wellspring Mask), **Fezandipiti** in the cave by Fellhorn Gorge (Hearthflame Mask). Each grows to a titan's size; you fight with Carmine beside you.
 10. **The truth in the square.** The town hears it and is ashamed. Ogerpon wants to go with you. Kieran, who wanted her more than anyone, asks to settle it at Dreaded Den, and loses.
 11. **Ogerpon** tries you: four forms one after another, a mask each (Teal, Wellspring, Hearthflame, Cornerstone); then she lets herself be caught (20, or 70 after the League).
-12. **Goodbyes.** Carmine fights you once more at Loyalty Plaza. Kieran has shut himself in his room. The Loyal Three can now be caught where they fell.
+12. **Goodbyes.** Carmine fights you once more at Loyalty Plaza. Kieran has shut himself in his room. The Loyal Three can now be caught where they fell. Then the Ogre Clan (10.8), and with its last master the ship to Blueberry.
 
-### 10.17 Mochi Mayhem (when both islands and the first Academy tournament are done)
-A strange peach-shaped plush turns up at Peachy's. Arven, Penny and Nemona come to your house, and Kieran, sorry now and better, writes to ask you all over. In Mossui people begin to dance stiffly and talk only of mochi: Nemona beats Kieran in a friendly fight, then Carmine is taken, then Nemona is gone. That night, you and Kieran side by side: Shige (Ariados, Noctowl 79) and Aya (Salazzle, Victreebel 79). At the Hall the grandparents: Yukito (Arbok, Weezing 80), Hideko (Chandelure, Mamoswine 82). Back in town Arven (Greedent, Cloyster 82, Mabosstiff 83) and Penny (Umbreon, Leafeon 84, Sylveon 85). At Loyalty Plaza Nemona (86-87), and behind her **Pecharunt** 88, Poison and Ghost, master of the Loyal Three, whose mochi binds whoever eats it. It has double HP and is sure to be caught, once; it says a special line if Ogerpon or one of the Three faces it. Everybody wakes with sore legs. Afterwards the friends come to Blueberry as coaches.
+### 10.17 Mochi Mayhem (last of all: after the Underdepths)
+A strange peach-shaped plush turns up at Peachy's. Arven, Penny and Nemona come to your house, and Kieran, sorry now and better, writes to ask you all over. His room, locked since Ogerpon chose you, is open again (row 62): the letter's plush stands in it. In Mossui people begin to dance stiffly and talk only of mochi: Nemona beats Kieran in a friendly fight, then Carmine is taken, then Nemona is gone. That night, you and Kieran side by side: Shige (Ariados, Noctowl 79) and Aya (Salazzle, Victreebel 79). At the Hall the grandparents: Yukito (Arbok, Weezing 80), Hideko (Chandelure, Mamoswine 82). Back in town Arven (Greedent, Cloyster 82, Mabosstiff 83) and Penny (Umbreon, Leafeon 84, Sylveon 85). At Loyalty Plaza Nemona (86-87), and behind her **Pecharunt** 88, Poison and Ghost, master of the Loyal Three, whose mochi binds whoever eats it. It has double HP and is sure to be caught, once; it says a special line if Ogerpon or one of the Three faces it. Everybody wakes with sore legs. Afterwards the friends come to Blueberry as coaches.
 
 ---
 
 ## 11. The Blueberry Academy
 
-A school **under the sea** off Unova. Above water there is only a steel deck with a lift; below, glass corridors and one vast dome. Double battles are the custom here. Our foes follow the team here too. **Way in** in the source: when Paldea's story and the Teal Mask are done, Clavell calls you to meet its easy-going head, **Cyrano**, and you fly over. For us the S.S. ANNE can lie alongside the deck, which really is on water [ours].
+A school **under the sea** off Unova. Above water there is only a steel deck with a lift; below, glass corridors and one vast dome. Double battles are the custom here. Our foes follow the team here too. **Way in** in the source: when Paldea's story and the Teal Mask are done, Clavell calls you to meet its easy-going head, **Cyrano**, and you fly over. For us the S.S. ANNE can lie alongside the deck, which really is on water [ours]. **When** (owner's one path): after the last master of the Ogre Clan (row 54), from Cabo Poco.
 
 ### 11.1 The school
 | Room | Size [ours] | Joins | What is there |
@@ -1173,7 +1265,7 @@ One round dome under a false sky, four climates in four quarters, a great Tera c
               its plaza: SW         |      its plaza: SW
               Nature Preserve: mid  |      gate from the school: SE
 ```
-Each quarter touches the Central Plaza and its two neighbours. *Ours*: a seam of metal strip and lamps where snow stops and sand begins; the dome's glass wall as the outer edge of every map.
+Each quarter touches the Central Plaza and its two neighbours. Every gateway has a shutter that reads the seals on your pass, so the four open in one order: Savanna, Coastal, Central Plaza, Canyon, Polar (rows 55 to 59) [ours]. *Ours*: a seam of metal strip and lamps where snow stops and sand begins; the dome's glass wall as the outer edge of every map.
 
 **Shapes, from the map picture (0-2000).** A round dome with a pink rock wall, cut in four by a white seam N-S (1000 east) and one W-E (1000 south). Gateways in the seams: Polar to Coastal at 655 south; Canyon to Savanna at 1325 and 1725 south; several between each N and S pair. Central Plaza (982,1023) is a tilted stack of white blocks.
 The school itself is a round disc out at sea with a pier.
@@ -1219,14 +1311,14 @@ For 3000 BP a quarter is improved and old starters live there too (last in each 
 - *Fakemon* (ours, rare): Slothohm, Monohm.
 
 ### 11.3 The BB League
-Any order; 50 BP to sit a trial; every fight is a double; ask at that quarter's plaza.
+The source allows any order. **Ours is one** (rows 56 to 60): Crispin, Lacey, Carmine's double on the Central Plaza, Amarys, Drayton, then Kieran. 50 BP to sit a trial; every fight is a double; ask at that quarter's plaza.
 | | Where, type | Trial | Team | Prize |
 |---|---|---|---|---|
 | **Crispin**, a cook on fire | Savanna, Fire | gather ingredients by beating Julienne, Carmela and Roux and by swapping food with pupils, then make one very hot sandwich | Talonflame, Rotom (Heat) 77, Magmortar, Exeggutor, Camerupt 78, Blaziken 79 | 12,640; TM207 |
 | **Lacey**, prim, forever judging right and wrong | Coastal, Fairy | five questions: where Pikachu keeps its power (cheeks); what Venonat's radar is (eyes); the true antique Sinistea (a dark mark beneath); follow one pink Minior in a shuffle; Granbull's pillow (belly) | Whimsicott, Granbull 78, Galarian Slowbro, Primarina, Alcremie 79, Excadrill 80 (as Fairy) | 12,800; TM227 |
 | **Amarys**, exact to the second | Canyon, Steel | fly a timed ring course; Magnemite rings add seconds; a herb lets your ride fly for it | Alolan Dugtrio, Skarmory 78, Empoleon, Reuniclus, Scizor 79, Metagross 80 | TM225 |
 | **Drayton**, lazy and clever | Polar, Dragon | beat Winter, Ray and Craig using only POKeMON caught in the Terarium; he pays your fee | Dragonite, Flygon 78, Haxorus, Sceptile, Kingdra 79, Archaludon 80 | TM226 |
-| **Kieran**, Champion | desk by the entrance gates | none | Politoed, Dragonite 80, Incineroar, Porygon-Z, Grimmsnarl 81, Hydrapple 82 (as Fighting) | 19,680; Master Ball |
+| **Kieran**, Champion | show four seals at the desk by the entrance gates; he waits in the club room [ours] | none | Politoed, Dragonite 80, Incineroar, Porygon-Z, Grimmsnarl 81, Hydrapple 82 (as Fighting) | 19,680; Master Ball |
 
 Swap chain for Crispin, if wanted: potato salad for onion, cucumber and ham; cucumber for chili sauce; ham with oil for a jalapeno; vinegar for mustard; egg for chorizo; a riddle whose answer is mayonnaise gives egg, oil and vinegar.
 *Ours*: Amarys' course is a ride along the canyon ledges with jumps over the gaps, against a clock.
@@ -1237,7 +1329,7 @@ Swap chain for Crispin, if wanted: potato salad for onion, cucumber and ham; cuc
 2. The deck, the lift down. **Lacey** tests you in the entrance hall. Briar's class: Terastal light, and her forebear's book on the deepest part of Area Zero.
 3. The Terarium and its tasks. **Carmine** finds you: Kieran came out of his room a changed boy, trained without sleep, took the Championship and now rules the club harshly.
 4. **Drayton**, whom Kieran unseated, pays your way into the League so that someone will stop him.
-5. **Four trials**, any order, with Carmine's double on the Central Plaza for practice.
+5. **Four trials**: Crispin, Lacey, then Carmine's double on the Central Plaza (she sends off the pupils who keep the way on), Amarys, Drayton.
 6. **Kieran.** He built everything to beat you and still loses. He has nothing to say.
 7. **Geeta** and Briar plan an expedition with you, Kieran and Carmine. Geeta gives you the Indigo Disk, the key to the lab's lift.
 8. **Area Zero** again: Zero Lab, and the lift down past where it stopped before. The **Underdepths** (4.24): stone bridge, Stellar Glimmora 78; crystal wall, Stellar Noivern 78; great room, Sandy Shocks or Iron Thorns 79; spiral; crystal trees, Garganacl 80. Kieran fights you there (80-82), then runs ahead: he wants to be first, once.
