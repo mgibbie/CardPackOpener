@@ -7,6 +7,7 @@ import { safeLoad, safeSave } from './safestore.js';
 import { STD_OF, STD_TEXT } from './crystal_stds.js';
 import { SCENE_SET } from './crystal_scenes.js';
 import { brailleText } from './braille.js';
+import * as Clock from './clock.js';
 import { CRYSTAL_CONSTANTS, ITEM_NUMBERS, MAP_CONSTANTS, SCRIPT_CONSTANTS } from './script_constants.js';
 const KEY = 'magepunk_story';
 const META = 16;
@@ -136,6 +137,13 @@ export const getStoredVar = v => store.vars[v] || 0;
 export function getVar(v) { const m = mirrors[v]?.get; return m ? m(store.vars[v] || 0) : store.vars[v] || 0; }
 export function hasVar(v) { return Object.prototype.hasOwnProperty.call(store.vars, v); }
 export function setVar(v, val) { mirrors[v]?.set?.(val); sync(); if (Object.prototype.hasOwnProperty.call(store.vars, v) && store.vars[v] === val) return; mutate(s => { s.vars[v] = val; }); }
+/** Lay a region's start down in one write: its flags, and those of its vars that hold nothing yet. */
+export function seedStory(flags, vars = {}) {
+	mutate(s => {
+		for (const f of flags) s.flags[f] = true;
+		for (const [v, val] of Object.entries(vars)) if (!Object.prototype.hasOwnProperty.call(s.vars, v)) s.vars[v] = val;
+	});
+}
 export function resetStory() { store = fresh(); if (safeSave(KEY, store)) storeRaw = readRaw(); }
 
 // ---------- object visibility ----------
@@ -177,7 +185,18 @@ export function resetStory() { store = fresh(); if (safeSave(KEY, store)) storeR
 // (a chameleon is meant to be unseen — showing it as a lone standing mon/man is wrong)
 const UNMODELLED_SYSTEM = /^FLAG_DECORATION_|^FLAG_HIDE_SECRET_BASE|^FLAG_HIDE_.*KECLEON/;
 
+// Some people keep hours (UNOVA's object events): `hours: [from, to]` counts both ends and may run past midnight,
+// `time_mask` is morning 1 | day 2 | night 4, by the game's own clock. Neither field: always there.
+const PHASE_BIT = { morning: 1, day: 2, night: 4 };
+export function timeMatches(ev) {
+	if (Array.isArray(ev?.hours)) {
+		const [a, b] = ev.hours, h = Clock.hour();
+		return a === b || (a < b ? h >= a && h <= b : h >= a || h <= b);
+	}
+	return !ev?.time_mask || !!(PHASE_BIT[Clock.phase()] & ev.time_mask);
+}
 export function objectHiddenByFlag(ev, _crystal) {
+	if (!timeMatches(ev)) return true;
 	const f = ev && ev.flag;
 	if (!f || f === '0') return false;        // no flag: always visible
 	if (UNMODELLED_SYSTEM.test(f)) return true;
@@ -237,7 +256,7 @@ let mapConstants = null;
 // differently: NUM_BADGES is 16 there (Johto + Kanto), 8 in FRLG/Emerald
 let crystalMap = false;
 export function setScriptMap(stem, crystal = false) { mapConstants = (stem && MAP_CONSTANTS[stem]) || null; crystalMap = !!crystal; }
-function resolveValue(v) {
+export function resolveValue(v) {
 	if (typeof v === 'number') return v;
 	if (v === 'TRUE') return 1;
 	if (v === 'FALSE') return 0;
@@ -571,6 +590,8 @@ export class Cutscene {
 				case 'face': { const a = this._actor(op.who); if (a && DIRS[op.dir]) a.facing = op.dir; break; }
 				case 'setflag': setFlag(op.flag); if (scriptSetFlagHook) { try { scriptSetFlagHook(op.flag); } catch (e) { console.warn('[story] setflag hook failed', op.flag, e); } } break;
 				case 'clearflag': clearFlag(op.flag); break;
+				// a flag read into a var (UNOVA's checkevent whose answer more than one test uses)
+				case 'flagvar': setVar(op.store || 'VAR_RESULT', getFlag(op.flag) ? 1 : 0); break;
 				case 'setvar': setVar(op.var, resolveValue(op.value)); break;
 				case 'addvar': {
 					const n = numericOperand(op.value, 'addvar');
@@ -612,7 +633,7 @@ export class Cutscene {
 				// blocks like a trainer battle, because the script reads the outcome
 				// afterwards and branches on it.
 				case 'wildbattle':
-					if (ctx.wildBattle?.(speciesId(op.species), resolveValue(op.level) || 5) === 'wait') {
+					if (ctx.wildBattle?.(speciesId(op.species), resolveValue(op.level) || 5, op.noCatch || op.noRun ? { noCatch: !!op.noCatch, noRun: !!op.noRun } : undefined) === 'wait') {
 						this._advance(); c.sub = { kind: 'battle' }; return;
 					}
 					break;
@@ -631,7 +652,9 @@ export class Cutscene {
 			// (it says which label opened it: that clerk's own goods are added, overworld/mart_extras.js)
 			case 'openmart': {
 				const top = c.frames && c.frames[c.frames.length - 1], at = top ? Object.keys(c.program).find(k => c.program[k] === top.ops) || null : null;
-				if (ctx.openMart?.(at) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
+				// (or it has a list of its own, and then the shop sells that and nothing else)
+				const own = op.items ? { items: op.items.map(itemId).filter(Boolean), prices: op.prices ? Object.fromEntries(Object.entries(op.prices).map(([k, n]) => [itemId(k), +n])) : null, greet: op.greet ? resolveText(ctx, op.greet) : null } : null;
+				if (ctx.openMart?.(at, own) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
 				break;
 			}
 				// Emerald's pokemartdecoration: the clerk's own list of decorations (ow_decor.js), waited for in the same way
@@ -689,8 +712,8 @@ export class Cutscene {
 				case 'menupush': (c.menu = c.menu || []).push({ text: op.text, id: resolveValue(op.id) }); break;
 				case 'menu': {
 					const lines = c.menu || []; c.menu = null;
-					const onPick = v => { setVar('VAR_RESULT', lines[v] ? lines[v].id : v); this.resume(); };
-					if (ctx.multichoice?.({ options: lines.map(l => resolveText(ctx, l.text)), ignoreB: op.ignoreB, prompt: op.prompt, onPick }) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
+					const onPick = v => { setVar('VAR_RESULT', lines[v] ? lines[v].id : op.b != null ? resolveValue(op.b) : v); this.resume(); };   // (`b`: the answer when it is left with B)
+					if (ctx.multichoice?.({ options: lines.map(l => resolveText(ctx, l.text)), ignoreB: op.b != null ? false : op.ignoreB, prompt: op.prompt, onPick }) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
 					break;
 				}
 				// how far you can see in a dark gym; animated, the script waits for the light to grow
@@ -849,8 +872,10 @@ export class Cutscene {
 					// TRAINER_JEFF, LOCALID_JEFF, ...` (Lavaridge Gym, 20 uses) leads with
 					// the mode, and passing that built a fallback team (2026-09-30)
 					const tid = /^TRAINER_BATTLE_/.test(a[0] || '') ? (a.find(x => /^TRAINER_(?!BATTLE_)/.test(x)) || a[0]) : a[0];
-					seq.push({ op: '__battle', trainer: tid });
-					if (defeat) seq.push({ op: '__wontext', text: defeat });
+					// `canLose` (UNOVA): losing is an outcome too, the script goes on either way with 0 won / 1 lost
+					seq.push(op.canLose ? { op: '__battle', trainer: tid, canLose: true } : { op: '__battle', trainer: tid });
+					if (op.canLose) seq.push({ op: '__outcometext', win: defeat || null, lose: op.lose || null });
+					else if (defeat) seq.push({ op: '__wontext', text: defeat });
 					// a CONTINUE_SCRIPT battle goes ON to its post script and never comes
 					// back; if that label is not loaded here, the script ends rather than
 					// fall back into the after-battle line meant for a LATER talk
@@ -862,12 +887,18 @@ export class Cutscene {
 					continue;
 				}
 				case '__battle':
-					if (ctx.startBattle?.(op.trainer, op.with) === 'wait') { this._advance(); c.sub = { kind: 'battle' }; return; }
+					if (op.canLose) setVar('VAR_RESULT', 0);
+					if (ctx.startBattle?.(op.trainer, op.with, !!op.canLose) === 'wait') { this._advance(); c.sub = { kind: 'battle' }; return; }
 					break;
 				case '__wontext':
 					// only shown after a win; on a loss the script was already stopped
 					if (getVar('VAR_RESULT') === 1) { ctx.dialog.open(resolveText(ctx, op.text)); this._advance(); c.sub = { kind: 'say' }; return; }
 					break;
+				case '__outcometext': {
+					const text = getVar('VAR_RESULT') === 0 ? op.win : op.lose;
+					if (text) { ctx.dialog.open(resolveText(ctx, text)); this._advance(); c.sub = { kind: 'say' }; return; }
+					break;
+				}
 				case 'say': case 'msg': ctx.dialog.open(resolveText(ctx, op.text)); this._advance(); c.sub = { kind: 'say' }; return;
 				case 'move': { const plan = this._planMove(op); if (plan) { this._advance(); c.sub = plan; return; } break; }
 				case 'wait': this._advance(); c.sub = { kind: 'wait', left: (op.frames || 16) / 60 }; return;

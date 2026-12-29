@@ -20,7 +20,7 @@ import { setSky } from './ow_weather.js';
 import { rotateTiles } from './ow_tiles.js';
 import { startScriptedWildBattle } from './ow_scaling.js';
 import { S } from './ow_state.js';
-import { runSpecial, setTrainerBeaten, specialWait, startScriptedBattle, trainerBeaten } from './ow_story.js';
+import { inMapSetup, runSpecial, setTrainerBeaten, specialWait, startScriptedBattle, trainerBeaten } from './ow_story.js';
 import { flyTo, moveToMap, warpTo } from './ow_transitions.js';
 import { addCaught, healParty, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
@@ -212,23 +212,34 @@ export function cutsceneCtx(talker, scriptLabel) {
 			// FR/E `addobject` spawns the object even while its hide flag is set (the
 			// flag is read on map load only) — the scene-only actors new_game_flags.js
 			// keeps hidden: spawn it for this visit and hold the script until it stands
-			if (!n && ev && !world.current?.map?._crystal_tileset && f && /^FLAG_/.test(f)) {
+			// (UNOVA's `appear` in the middle of a scene does the same; while a map is being set up the reload brings them)
+			const unova = /^MAP_UNOVA_/.test(world.current?.map?.id || '') && !inMapSetup();
+			if (!n && ev && (unova || (!world.current?.map?._crystal_tileset && f && /^FLAG_/.test(f)))) {
 				npcs.spawn(ev).catch(() => null).then(sp => { if (sp) { sp.forceShown = true; const at = placedHere()[who]; if (at) putObj(sp, ...at); } cutscene.resume(); });
 				return 'wait';
 			}
 		},
 		setMetatile: (x, y, tile, impassable) => world.setMetatile(x, y, tile, impassable), // tile edits: not yet applied to the web layout
-		changeBlock: op => { const c = op.cells || []; [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([dx, dy], q) => { if (c[q] != null) world.setGridValue(op.x + dx, op.y + dy, c[q]); }); },
-		startBattle: (trainerId, other) => startScriptedBattle(trainerId, scriptLabel, talker, other),
+		changeBlock: op => {
+			const c = op.cells || [];
+			[[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([dx, dy], q) => {
+				if (c[q] != null) world.setGridValue(op.x + dx, op.y + dy, c[q]);
+				if (op.walls) world.setSideWall(op.x + dx, op.y + dy, op.walls[q]);   // (UNOVA: the new block's own edges)
+			});
+		},
+		startBattle: (trainerId, other, canLose) => startScriptedBattle(trainerId, scriptLabel, talker, other, canLose),
 		trainerDefeated: trainerId => trainerBeaten(trainerId),          // goto_if_defeated (events.js)
 		setTrainerFlag: (trainerId, on) => setTrainerBeaten(trainerId, on), // settrainerflag / cleartrainerflag
-		wildBattle: (species, level) => startScriptedWildBattle(species, level),
+		wildBattle: (species, level, opts) => startScriptedWildBattle(species, level, opts),
 		// a clerk's `openmart`: raise the standard shop counter and hold the script
 		// until it closes (shopKey resumes the cutscene on exit)
-		openMart: (label) => {
-			shopMenu.open = true; shopMenu.idx = 0; shopMenu.mode = 'buy'; shopMenu.flash = null;
+		openMart: (label, own) => {
+			shopMenu.idx = 0; shopMenu.mode = 'buy'; shopMenu.flash = null;
 			shopMenu.fromScript = true;
 			shopMenu.extra = (label && MART_EXTRAS[label]) || [];   // (this clerk's own goods the standard shop lacks)
+			shopMenu.only = own?.items || null; shopMenu.prices = own?.prices || null;   // (or a list of its own, UNOVA's)
+			if (own?.greet) dialog.open(own.greet, () => { shopMenu.open = true; });   // said first, then the counter
+			else shopMenu.open = true;
 			return 'wait';
 		},
 		decorMart: items => openDecorShop(items),   // Emerald's decoration clerks

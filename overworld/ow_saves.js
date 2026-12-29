@@ -16,6 +16,7 @@ import * as Savefile from './savefile.js';
 import { awState } from './ow_legendaries.js';
 import { legendRoster } from './ow_postgame.js';
 import { optionsMenu } from './ow_menustate.js';
+import { openCredits } from './ow_credits.js';
 import { choiceMenu, startChoice } from './choice.js';
 import {
 	MP_ON,
@@ -575,6 +576,7 @@ export function runSaveAction(id) {
 		return;
 	}
 	if (id === 'controls') { om.mode = 'controls'; om.idx = 0; om.capture = null; om.flash = null; return; }
+	if (id === 'credits') { openCredits(om); return; }
 	if (id === 'bugreport') {
 		// the Bug Report Review list's form, with where you are attached — the
 		// player never has to type a map name or coordinates

@@ -1,6 +1,6 @@
 # Credits for maps and art that others made
 
-What the post-game takes from other makers' work, and whose it is. The same names go into the game with the regions (the credits page comes with Unova's people, stage 3).
+What the post-game takes from other makers' work, and whose it is. The same names are in the game: OPTIONS > CREDITS (`overworld/ow_credits.js`). A new source goes in both places; `overworld/tests/unova_items_test.mjs` checks that every bold name here is on that page.
 
 ## Unova
 From **BLACK & WHITE 3: GENESIS** by **AzureKeys** (`github.com/AzureKeys/BW3G`), built on the pret community's
@@ -10,6 +10,8 @@ pokecrystal disassembly. The project credits:
 - POKéMON sprites: the COMBOY collection, JaceDeane
 - Music: Mmmmmmmmmmm, FroggestSpirit, TriteHexagon, Regen, Azure_Keys
 - Tools and help: Rangi (Polished Map, Tilemap Studio), FIQ, Luna, Bloodless, the pret community
+
+The pictures of its people that this game had none for come from **POKéMON FIRE ASH** by **Reinhartmax**.
 
 ## Kalos, Alola, Galar (to come)
 From **POKéMON FIRE ASH** by **Reinhartmax**, with maps by **Grip** and **JasonParadox64**.

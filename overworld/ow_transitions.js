@@ -26,13 +26,14 @@ import { POS_KEY, savePos } from './ow_input.js';
 import { checkAwakeningTrigger } from './ow_legendaries.js';
 import { hillPrepFloor } from './ow_minigames.js';
 import { syncMapBgm } from './ow_music.js';
-import { checkSafariGate, noteOutdoor, reconcileMirageFossils } from './ow_places.js';
+import { checkSafariGate, noteHealPoint, noteOutdoor, reconcileMirageFossils } from './ow_places.js';
 import { playerRegion } from './ow_progression.js';
 import { setFlashLevel, showAreaBanner } from './ow_render.js';
 import { S } from './ow_state.js';
 import { arriveSky } from './ow_weather.js';
 import { arriveTiles } from './ow_tiles.js';
 import { checkIntroTrigger, checkOnFrame, checkRivalTrigger, checkVillainTrigger, runMapSetupScripts } from './ow_story.js';
+import { seedUnova } from './ow_unova.js';
 import { bugContestLeftPark, trickHouseOpenDoors } from './ow_venues.js';
 import * as Quest from './quest.js';
 import { safeLoad, safeSave } from './safestore.js';
@@ -125,6 +126,7 @@ function warmBattleSprites() {
 // out (trickhouse3_test), and clearing their collision first undid that.
 export function applyMapFixups(label, { boot = false } = {}) {
 	if (!boot) trickHouseOpenDoors(label);
+	if (/^Unova/.test(label || '') && seedUnova()) noteHealPoint();   // (before its people are placed: who is not there yet; and until a CENTER is found you wake up where you landed)
 	shoalFixup(label);
 	silphDoorsApply(label);
 	stampDecor({ boot });   // the SECRET BASE's and the bedroom's decorations (ow_decor.js)
@@ -157,6 +159,7 @@ export async function refreshMapContent(label, fell = false) {
 	portals.loadForMap();
 	items.loadForMap();
 	noteOutdoor();
+	if (world.current.map._spawn) noteHealPoint();   // UNOVA's rule: walking into a CENTER is enough to wake up there
 	await loadMapScripts(world.current.name);
 	hud.textContent = world.current.map.name || label;
 	// classic sliding area-name banner on entering a new OUTDOOR area (not buildings)

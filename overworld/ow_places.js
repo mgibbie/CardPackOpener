@@ -234,7 +234,7 @@ export function startWildBattle(pick, forceDouble) {
 	const second = !inSafari && (pal || ((forceDouble || Math.random() < 0.1)
 		&& S.party.filter(m => m.curHP > 0).length >= 2))
 		? encounters.pick(world.current.map.id) : null;
-	if (second) Dex.markSeen(second.id);
+	if (second) { second.level = wildEncounterLevel(second.level); Dex.markSeen(second.id); }
 	battle.endSpec = { kind: 'wild', ...pal?.end };
 	const onEnd = result => wildBattleEnd(result, inSafari);
 	// special-ball context: how we ran into it (LURE BALL) + dex ownership (REPEAT BALL)
@@ -384,7 +384,7 @@ export function fossilUnderpassTalk() {
 	sfx('item_get');
 	dialog.open(`The fossil that sank with MIRAGE TOWER —\nwashed down into the underpass!\n\nYou found the ${Bag.ITEMS[id].name}!`);
 }
-export const FOSSIL_MONS = { rootfossil: 'lileep', clawfossil: 'anorith', helixfossil: 'omanyte', domefossil: 'kabuto', oldamber: 'aerodactyl', skullfossil: 'cranidos', armorfossil: 'shieldon' };
+export const FOSSIL_MONS = { rootfossil: 'lileep', clawfossil: 'anorith', helixfossil: 'omanyte', domefossil: 'kabuto', oldamber: 'aerodactyl', skullfossil: 'cranidos', armorfossil: 'shieldon', coverfossil: 'tirtouga', plumefossil: 'archen' };
 export function fossilManiacTalk() {
 	const held = Object.keys(FOSSIL_MONS).find(id => Bag.count(id) > 0);
 	if (!held) {

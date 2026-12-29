@@ -717,7 +717,9 @@ export class World {
 	}
 
 	warpAt(tx, ty) {
-		return this.warps.find(w => w.x === tx && w.y === ty && !w.inert) || null;
+		// (`on`, UNOVA's: the values of its square that are a warp. A hole a boulder filled is floor, a door a script
+		// has yet to build is a wall: the source asks the block under your feet, tools/import_unova.py)
+		return this.warps.find(w => w.x === tx && w.y === ty && !w.inert && (!w.on || w.on.includes(this.gridAt(tx, ty) & (METATILE_MASK | COLLISION_MASK)))) || null;
 	}
 
 	// Put this map's script-lockable warp cells back the way the LAYOUT ships them,
@@ -850,6 +852,13 @@ export class World {
 			drawMetatileTo(cb, ct, cur.ts, value & METATILE_MASK, dx, dy);
 		}
 		return true;
+	}
+
+	/** The walls along one tile's edges (edgeBlocked's bits) from now on: 0 takes them away. */
+	setSideWall(tx, ty, edges) {
+		const map = this.current?.map; if (!map) return;
+		if (!edges) { map.sideWalls?.delete(tx + ',' + ty); return; }
+		(map.sideWalls ||= new Map()).set(tx + ',' + ty, edges);
 	}
 
 	behaviorAt(tx, ty) {

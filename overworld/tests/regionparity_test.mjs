@@ -44,6 +44,7 @@ for (const f of fs.readdirSync(SDIR)) {
 	try { j = JSON.parse(fs.readFileSync(path.join(SDIR, f), 'utf8')); } catch { continue; }
 	for (const fr of (j.__map__?.onFrame || [])) {
 		if ((fr.value | 0) !== 0) continue;
+		if (/^VAR_SCENE_Unova/.test(fr.var)) continue;   // (UNOVA's scene 0 does play: checkOnFrame, unova_engine_test)
 		if (/^VAR_SCENE_/.test(fr.var)) dormant.JOHTO.push(`${f}:${fr.label}`);
 		else if (!/^VAR_MAP_SCENE_/.test(fr.var)) dormant.HOENN.push({ file: f, ...fr });
 	}

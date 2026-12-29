@@ -34,7 +34,7 @@ import { ROOT, bat, CANON, isFake, isSpecial, bst, parent, children, startLevel,
 
 const OUT = path.join(ROOT, 'overworld/encounters_more.js');
 const FIRST_FOUR = ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO'];
-const REGIONS = Object.fromEntries([...FIRST_FOUR, 'SINNOH'].map(r => [r, region(r)]));
+const REGIONS = Object.fromEntries([...FIRST_FOUR, 'SINNOH', 'UNOVA'].map(r => [r, region(r)]));
 
 // ---------- how many ----------
 const FAKEMON_WANTED = { JOHTO: 108, JOHKANTO: 104, KANTO: 50, HOENN: 50 };   // newcomers, beside those already there

@@ -119,8 +119,18 @@ export const CRYSTAL_DAILY_FLAGS = [
 	// wDailyPhoneTimeOfDayFlags
 	...WEEKDAY_CALLS.map(s => `ENGINE_${s}`),
 ];
+// UNOVA's (the same three daily bytes in a Crystal hack, constants/engine_flags.asm), and its phone trainers' two each: they
+// have asked for a rematch today, and they are waiting for it
+const UNOVA_PHONE = ['DAN', 'JEWEL', 'FREDDY', 'ERIC', 'LACEY', 'SOPHIE', 'ARIANA', 'CARLA', 'CLARISSA', 'JENNY', 'MARCO', 'PARKER', 'DEAN', 'LOIS'];
+export const UNOVA_DAILY_FLAGS = [
+	'KURT_MAKING_BALLS', 'DAILY_BUG_CONTEST', 'FISH_SWARM', 'GOT_MILK_TODAY', 'ALL_FRUIT_TREES', 'GOT_CASTELIACONE_TODAY', 'BALL_MANIAC', 'ROCK_COLLECTOR',
+	'BATTLE_HOUSE', 'UNION_CAVE_LAPRAS', 'CASTELIA_MASSAGE', 'GOLDENROD_DEPT_STORE_TM27_RETURN', 'BERRY_MAN', 'INDIGO_PLATEAU_RIVAL_FIGHT',
+	'DAILY_MOVE_TUTOR', 'BUENAS_PASSWORD', 'BUENAS_PASSWORD_2', 'GOLDENROD_DEPT_STORE_SALE_IS_ON', 'ROOD', 'HUGH', 'ALDER', 'IRIS', 'CYNTHIA', 'CAITLIN',
+	'NATE_ROSA', 'HILBERT_HILDA', 'JACK', 'DUNSPARCE_SWARM', 'YANMA_SWARM',
+	...UNOVA_PHONE.flatMap(n => [n, n + '_READY_FOR_REMATCH']),
+].map(f => 'ENGINE_UNOVA_' + f);
 // + SINNOH's (its source is an Emerald fork with the same daily block, and events of its own: tools/stage_sinnoh.py)
-export const DAILY_FLAGS = [...EMERALD_DAILY_FLAGS, ...CRYSTAL_DAILY_FLAGS, ...SINNOH_DAILY_FLAGS];
+export const DAILY_FLAGS = [...EMERALD_DAILY_FLAGS, ...CRYSTAL_DAILY_FLAGS, ...SINNOH_DAILY_FLAGS, ...UNOVA_DAILY_FLAGS];
 export function clearDailyFlags() { for (const f of DAILY_FLAGS) Story.clearFlag(f); }
 // the day the daily flags were last wiped. Its own var, not VAR_DAYS: a save from
 // before this fix may already carry a VAR_DAYS of today (PR #793 seeded it) over

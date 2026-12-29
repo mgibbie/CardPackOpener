@@ -243,6 +243,7 @@ export class Battle {
 		applyRegionalForms(this.data);
 		// the Uranium and Radical Ransei fakemon's evolutions (fakemon_evos.js: the imports left them out)
 		applyFakemonEvos(this.data);
+		Bag.addItemEvos(this.data);   // evolutions an item brings with it (SHELL STONE, MAGIC RIBBON)
 		// the Love2D build's pixel font, so battle text matches the desktop game — Micatro's copy, which also draws ♀ / ♂ (tools/micatro/add_gender_glyphs.py); the original in data/fonts has neither
 		try {
 			const f = new FontFace('m6x11plus', 'url(../micatro/assets/fonts/m6x11plus.ttf?v=2)');
@@ -366,6 +367,7 @@ export class Battle {
 			caughtMon: null,
 			roamer: !!opts?.roamer, // a roaming legendary: flee-prone, wounds persist
 			noCatch: !!opts?.noCatch, // the Pokémon Tower ghost MAROWAK: balls are dodged (FRLG BATTLE_TYPE_GHOST)
+			noRun: !!opts?.noRun, // nobody leaves: not by RUN, a move or an ability (Crystal's BATTLETYPE_SUICUNE)
 		};
 		if (opts?.roamer?.hp != null) foe.curHP = Math.max(1, Math.min(foe.maxHP, opts.roamer.hp | 0));
 		if (opts?.roamer?.status) foe.status = opts.roamer.status;
@@ -627,7 +629,7 @@ export class Battle {
 			megaMine: a.party.map((m, i) => (m?.megaForm ? [i, m.megaForm] : null)).filter(Boolean),
 			terrain: a.terrain, fieldFx: a.fieldFx,
 			turnCount: a.turnCount || 0, lastMove: a.lastMove, runAttempts: a.runAttempts || 0,
-			safari: !!a.safari,
+			safari: !!a.safari, noCatch: a.noCatch || undefined, noRun: a.noRun || undefined,
 		};
 	}
 	// reapply the snapshot onto a freshly-built active. Switch-in abilities
@@ -1311,6 +1313,7 @@ export class Battle {
 		if (key === 'spd' && ifx?.assaultVest) v = Math.floor(v * 1.5);
 		if ((key === 'def' || key === 'spd') && ifx?.eviolite
 			&& this.data.extra?.[mon.speciesId]?.evos?.length) v = Math.floor(v * 1.5);
+		if (key === 'def' && ifx?.dittoDef && mon.speciesId === 'ditto') v = Math.floor(v * ifx.dittoDef);   // METAL POWDER
 		return Math.max(1, v);
 	}
 
@@ -1693,9 +1696,11 @@ export class Battle {
 
 		// a never-miss move (Aerial Ace, Swift...), or TOXIC from a Poison type, skips the roll
 		const uAbAcc = this.abilityOf(user), tAbAcc = this.abilityOf(target);
+		// ZOOM LENS: surer against a target that has already moved this turn
+		const accItem = (this.itemFx(user)?.accBoost || 1) * (target.movedThisTurn ? this.itemFx(user)?.zoomLens || 1 : 1);
 		const { neverMiss, hitChance } = accuracyOf({ moveId: move.id, acc: mv.acc, category: mv.category, type: mv.type, userTypes: user.types,
 			accStage: userBoosts.acc, evaStage: targetBoosts.eva, gravity: a.fieldFx.gravity, userAb: uAbAcc, targetAb: tAbAcc,
-			weather: this.weatherKind(), targetConfused: target.confuseTurns > 0, userAccBoost: this.itemFx(user)?.accBoost, targetEvade: this.itemFx(target)?.evade });
+			weather: this.weatherKind(), targetConfused: target.confuseTurns > 0, userAccBoost: accItem, targetEvade: this.itemFx(target)?.evade });
 		const sureHit = user.lockOn || target.telekinesis > 0;
 		if (user.lockOn) user.lockOn = false;
 		// A target mid-charge is out of reach. Each hiding place has its own short
@@ -1792,7 +1797,7 @@ export class Battle {
 				return;
 			}
 			if (fx.blow) {
-				if (a.isTrainer) { this.pushMsg('But it failed!'); return; }
+				if (a.isTrainer || a.noRun) { this.pushMsg('But it failed!'); return; }
 				this.pushMsg(`${this.label(isFoe ? a.me : a.foe)} was blown away!`, () => { sfx('flee'); this.finish('escaped'); });
 				return;
 			}
@@ -2005,6 +2010,10 @@ export class Battle {
 		}
 		// absorbing / immune abilities, Primal weathers and type immunity: rules/immunity.js says WHY (pure, shared
 		// with Poketactica), this says it on screen and applies an absorber's heal / boost and Flash Fire's charge
+		if (mv.type === 'Ground' && mv.category !== 'Status' && this.itemFx(target)?.airBalloon) {
+			this.pushMsg(`${this.label(target)} floats on its AIR BALLOON!`);
+			return;
+		}
 		const imm = moveImmunity({ moveId: move.id, type: mv.type, targetAb: tAb, userAb: uAb, targetTypes: target.types, fx,
 			primal: a.weather?.primal, weatherOn: !!this.weatherKind(), foresight: target.foresight });
 		if (imm.deltaWeakened) this.pushMsg('The mysterious strong winds weakened the attack!');
@@ -2158,6 +2167,10 @@ export class Battle {
 				this.pushMsg(`${this.label(target)} hung on using its FOCUS BAND!`);
 			}
 			target.curHP = Math.max(0, target.curHP - dealt);
+			if (dealt > 0 && this.itemFx(target)?.airBalloon) {
+				this.pushMsg(`${this.label(target)}'s AIR BALLOON popped!`);
+				this.consumeItem(target);
+			}
 			this.lastWasCrit = crits > 0;   // test surface for the crit-tier suite
 			this.float(targetSide, `-${dealt}`, crits ? '#ffd23f' : '#ff7a6b');
 			// damage memory for Counter / Mirror Coat / Metal Burst / Bide
@@ -2183,7 +2196,7 @@ export class Battle {
 				if ((abT === 'emergencyexit' || abT === 'wimpout') && !target.exitUsed
 					&& target.curHP > 0 && target.curHP <= target.maxHP / 2 && target.curHP + dealt > target.maxHP / 2) {
 					target.exitUsed = true;
-					if (!a.isTrainer && !a.safari) {
+					if (!a.isTrainer && !a.safari && !a.noRun) {
 						this.pushMsg(this.sideOfMon(target) === 'foe'
 							? `${target.name} panicked and fled the fight!`
 							: `${target.name} whisked you out of the battle!`,
@@ -2343,7 +2356,7 @@ export class Battle {
 		}
 		if (eff < 1) this.pushMsg("It's not very effective...");
 		if (fx.drain) {
-			const healed = Math.max(1, Math.floor(total * fx.drain));
+			const healed = Math.max(1, Math.floor(total * fx.drain * (this.itemFx(user)?.drainBoost || 1)));
 			// LIQUID OOZE turns the drain against the attacker (was inert: 7 species)
 			if (this.abilityOf(target) === 'liquidooze') {
 				this.pushMsg(`${this.label(user)} sucked up the LIQUID OOZE!`, () => {
@@ -2638,12 +2651,13 @@ export class Battle {
 			if (mon.seeded && this.abilityOf(mon) !== 'magicguard') {
 				const other = this.sideOfMon(mon) === 'me' ? a.foe : a.me;
 				const sap = Math.max(1, Math.floor(mon.maxHP / 8));
+				const fed = Math.floor(sap * (this.itemFx(other)?.drainBoost || 1));   // BIG ROOT
 				this.pushMsg(`${this.label(mon)}'s health is sapped by Leech Seed!`, () => {
 					mon.curHP = Math.max(0, mon.curHP - sap);
 					this.float(side, `-${sap}`, '#8ad86b');
 					if (other.curHP > 0) {
-						this.healAlive(other, sap);
-						this.float(side === 'me' ? 'foe' : 'me', `+${sap}`, '#6be08a');
+						this.healAlive(other, fed);
+						this.float(side === 'me' ? 'foe' : 'me', `+${fed}`, '#6be08a');
 					}
 				});
 			}
@@ -3653,6 +3667,7 @@ export class Battle {
 
 	tryRun() {
 		const a = this.active;
+		if (a.noRun) { this.pushMsg("Can't escape!"); return; }   // (and no turn lost by asking)
 		a.runAttempts++;
 		const mySpe = a.me.stats.spe, foeSpe = a.foe.stats.spe;
 		// SMOKE BALL is a guaranteed escape from a wild battle, like Run Away —
@@ -4035,7 +4050,7 @@ export class Battle {
 		if (fx.weather) {
 			const names = { rain: 'It started to rain!', sun: 'The sunlight turned harsh!', sand: 'A sandstorm brewed!', hail: 'It started to hail!' };
 			if (a.weather?.kind === fx.weather || this.weatherLocked()) { this.pushMsg('But it failed!'); return true; }
-			a.weather = { kind: fx.weather, turns: 5 };
+			a.weather = { kind: fx.weather, turns: this.itemFx(user)?.weatherRock === fx.weather ? 8 : 5 };
 			this.pushMsg(names[fx.weather]);
 			return true;
 		}
@@ -4129,7 +4144,7 @@ export class Battle {
 			return true;
 		}
 		if (fx.fleeSelf) {
-			if (a.isTrainer) { this.pushMsg('But it failed!'); return true; }
+			if (a.isTrainer || a.noRun) { this.pushMsg('But it failed!'); return true; }
 			this.pushMsg(`${this.label(user)} fled the battle!`, () => { sfx('flee'); this.finish('escaped'); });
 			return true;
 		}
@@ -4460,7 +4475,7 @@ export class Battle {
 		const h = side === 'me' ? a.meHazards : a.foeHazards;
 		if (!h || mon.curHP <= 0) return;
 		if (this.itemFx(mon)?.bootsGuard) return; // Heavy-Duty Boots: entry hazards don't bite
-		const grounded = !mon.types.includes('Flying');
+		const grounded = !mon.types.includes('Flying') && !this.itemFx(mon)?.airBalloon;
 		if (h.stealthrock) {
 			const eff = effectiveness('Rock', mon.types);
 			const dmg = Math.max(1, Math.floor(mon.maxHP * eff / 8));
@@ -4774,6 +4789,10 @@ export class Battle {
 				return;
 			}
 			const target = live[0] || a.foe;
+			if (a.noCatch && a.noRun) {   // (UNOVA's last room: the BALL stays in the BAG, and the turn is still yours)
+				this.startQueue(() => this.pushMsg('This POKéMON can\'t be caught!'));
+				return;
+			}
 			Bag.consume(itemId);
 			if (a.noCatch) {              // FRLG: the ball is spent and the turn with it
 				this.startQueue(() => { this.pushMsg('It dodged the thrown BALL!'); this.pushMsg('This POKéMON can\'t be caught!'); this.foeFreeMove(); });

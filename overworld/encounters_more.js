@@ -1787,6 +1787,382 @@ export const MORE = {
 		water: [{id:'volkritter',min:15,max:20,w:5}],
 		fishing: [{id:'terribeem',min:40,max:40,w:3,rod:3}],
 	},
+	'MAP_UNOVA_ASPERTIA_CITY': {
+		water: [{id:'eletux',min:15,max:24,w:5}],
+		fishing: [{id:'eletux',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_CASTELIA_CITY_SOUTH': {
+		water: [{id:'eletux',min:15,max:24,w:5}],
+		fishing: [{id:'eletux',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_CASTELIA_PORT': {
+		fishing: [{id:'selkid',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_CASTELIA_SEWERS': {
+		land: [{id:'tactite',min:29,max:36,w:5}],
+		water: [{id:'folerog',min:25,max:34,w:5}],
+		fishing: [{id:'folerog',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_CASTELIA_SEWERS_ROOMS': {
+		land: [{id:'tactite',min:29,max:36,w:5}],
+	},
+	'MAP_UNOVA_CELESTIAL_TOWER': {
+		land: [{id:'gothitelle',min:41,max:42,w:5},{id:'reuniclus',min:41,max:42,w:5},{id:'elgyem',min:36,max:42,w:5},{id:'beheeyem',min:42,max:43,w:5},{id:'chandelure',min:41,max:42,w:3},{id:'monstricity',min:36,max:42,w:3}],
+	},
+	'MAP_UNOVA_CHARGESTONE_CAVE_1F': {
+		land: [{id:'jerbolta',min:30,max:35,w:5}],
+	},
+	'MAP_UNOVA_CHARGESTONE_CAVE_B1F': {
+		land: [{id:'jerbolta',min:26,max:34,w:5}],
+	},
+	'MAP_UNOVA_CHARGESTONE_CAVE_B2F': {
+		land: [{id:'galvantula',min:36,max:37,w:5},{id:'eelektross',min:39,max:41,w:3},{id:'jerbolta',min:31,max:37,w:5}],
+	},
+	'MAP_UNOVA_DESERT_RESORT': {
+		land: [{id:'archen',min:14,max:16,w:5},{id:'sheebit',min:14,max:16,w:5}],
+	},
+	'MAP_UNOVA_DRAGONSPIRAL_TOWER_1F': {
+		land: [{id:'vanilluxe',min:47,max:49,w:3},{id:'mienfoo',min:45,max:49,w:5},{id:'druddigon',min:45,max:49,w:5},{id:'psychodor',min:45,max:49,w:3}],
+	},
+	'MAP_UNOVA_DRAGONSPIRAL_TOWER_2F': {
+		land: [{id:'mienshao',min:49,max:50,w:3},{id:'golurk',min:45,max:49,w:5},{id:'psychodor',min:45,max:49,w:3}],
+	},
+	'MAP_UNOVA_DRAGONSPIRAL_TOWER_3F': {
+		land: [{id:'psychodor',min:45,max:49,w:3}],
+	},
+	'MAP_UNOVA_DRAGONSPIRAL_TOWER_4F': {
+		land: [{id:'psychodor',min:45,max:49,w:3}],
+	},
+	'MAP_UNOVA_DRAGONSPIRAL_TOWER_5F': {
+		land: [{id:'psychodor',min:45,max:49,w:3}],
+	},
+	'MAP_UNOVA_DRAGONSPIRAL_TOWER_6F': {
+		land: [{id:'haxorus',min:48,max:49,w:3},{id:'psychodor',min:45,max:49,w:3}],
+	},
+	'MAP_UNOVA_DRAGONSPIRAL_TOWER_OUTSIDE': {
+		fishing: [{id:'cassnail',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_DREAMYARD': {
+		land: [{id:'musharna',min:30,max:31,w:5},{id:'abyssoul',min:27,max:31,w:5}],
+	},
+	'MAP_UNOVA_DREAMYARD_B1F': {
+		land: [{id:'musharna',min:30,max:32,w:5},{id:'abyssoul',min:27,max:32,w:5}],
+	},
+	'MAP_UNOVA_DRIFTVEIL_CITY': {
+		fishing: [{id:'cassnail',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_DRIFTVEIL_DRAWBRIDGE': {
+		fishing: [{id:'titanice',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_FERRY_LEFT': {
+		fishing: [{id:'titanice',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_FERRY_RIGHT': {
+		fishing: [{id:'sableau',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_FLOCCESY_RANCH': {
+		land: [{id:'woolam',min:18,max:20,w:5}],
+		water: [{id:'oshawott',min:20,max:24,w:3},{id:'coribalis',min:20,max:29,w:5}],
+		fishing: [{id:'coribalis',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_GIANT_CHASM_1F': {
+		land: [{id:'fawniler',min:2,max:4,w:5}],
+		water: [{id:'fortog',min:15,max:24,w:5}],
+		fishing: [{id:'fortog',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_GIANT_CHASM_B1F': {
+		land: [{id:'snopach',min:25,max:33,w:5}],
+		water: [{id:'fortog',min:25,max:34,w:5}],
+		fishing: [{id:'fortog',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_GIANT_CHASM_ROOMS': {
+		land: [{id:'snopach',min:25,max:33,w:5}],
+		water: [{id:'caimanoe',min:25,max:34,w:5}],
+		fishing: [{id:'caimanoe',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_HUMILAU_CITY': {
+		water: [{id:'selkid',min:15,max:24,w:5}],
+		fishing: [{id:'selkid',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_HUMILAU_GYM': {
+		fishing: [{id:'sableau',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_LENTIMAS_OUTSKIRTS': {
+		land: [{id:'tepig',min:7,max:9,w:2},{id:'sheebit',min:7,max:9,w:5}],
+	},
+	'MAP_UNOVA_LOSTLORN_FOREST': {
+		land: [{id:'snivy',min:9,max:12,w:2},{id:'pansage',min:9,max:12,w:5},{id:'pansear',min:9,max:12,w:5},{id:'panpour',min:9,max:12,w:5},{id:'zoroark',min:30,max:32,w:3},{id:'gorgarden',min:9,max:12,w:5}],
+		water: [{id:'cassnail',min:15,max:24,w:5}],
+		fishing: [{id:'cassnail',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_MARINE_TUBE': {
+		fishing: [{id:'titanice',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_MISTRALTON_CAVE_1F': {
+		land: [{id:'dialith',min:30,max:35,w:5}],
+	},
+	'MAP_UNOVA_MISTRALTON_CAVE_2F': {
+		land: [{id:'dialith',min:30,max:35,w:5}],
+	},
+	'MAP_UNOVA_MISTRALTON_CAVE_3F': {
+		land: [{id:'dialith',min:30,max:35,w:5}],
+	},
+	'MAP_UNOVA_MOOR_OF_ICIRRUS': {
+		land: [{id:'accelgor',min:45,max:48,w:5},{id:'camodile',min:45,max:48,w:3}],
+		water: [{id:'seismitoad',min:36,max:39,w:3},{id:'sponaree',min:30,max:39,w:5}],
+		fishing: [{id:'sponaree',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_NACRENE_OUTSKIRT': {
+		land: [{id:'bamboon',min:25,max:29,w:5}],
+	},
+	'MAP_UNOVA_NACRENE_OUTSKIRT_EAST': {
+		land: [{id:'bamboon',min:25,max:29,w:5}],
+	},
+	'MAP_UNOVA_NIMBASA_CITY': {
+		fishing: [{id:'sableau',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_NIMBASA_PARK_OUTSIDE': {
+		fishing: [{id:'privatyke',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_NUVEMA_TOWN': {
+		fishing: [{id:'floatoy',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_P2_LAB': {
+		land: [{id:'klinklang',min:49,max:51,w:3},{id:'akakira',min:25,max:33,w:5}],
+	},
+	'MAP_UNOVA_PINWHEEL_FOREST': {
+		land: [{id:'snivy',min:25,max:29,w:2},{id:'servine',min:25,max:29,w:2},{id:'pansage',min:25,max:29,w:5},{id:'pansear',min:25,max:29,w:5},{id:'panpour',min:25,max:29,w:5},{id:'scolipede',min:30,max:32,w:5},{id:'anoleaf',min:25,max:29,w:5}],
+		fishing: [{id:'privatyke',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_PWT_OUTSIDE': {
+		fishing: [{id:'floatoy',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_RELIC_CASTLE_1F': {
+		land: [{id:'sheebit',min:14,max:18,w:5}],
+	},
+	'MAP_UNOVA_RELIC_CASTLE_B1F': {
+		land: [{id:'sheebit',min:14,max:18,w:5}],
+	},
+	'MAP_UNOVA_RELIC_CASTLE_B2F': {
+		land: [{id:'archen',min:14,max:18,w:5},{id:'sheebit',min:14,max:18,w:5}],
+	},
+	'MAP_UNOVA_RELIC_CASTLE_B3F': {
+		land: [{id:'larvesta',min:14,max:18,w:5},{id:'sheebit',min:14,max:18,w:5}],
+	},
+	'MAP_UNOVA_RELIC_CASTLE_B4F': {
+		land: [{id:'elgyem',min:32,max:36,w:5},{id:'volcarona',min:59,max:61,w:3},{id:'dorsoil',min:32,max:36,w:5}],
+	},
+	'MAP_UNOVA_RELIC_PASSAGE_BACK': {
+		land: [{id:'dorsoil',min:25,max:36,w:5}],
+	},
+	'MAP_UNOVA_RELIC_PASSAGE_FRONT': {
+		land: [{id:'cometeor',min:25,max:36,w:5}],
+	},
+	'MAP_UNOVA_REVERSAL_MOUNTAIN_1F': {
+		land: [{id:'bunfin',min:6,max:8,w:5}],
+		water: [{id:'volkritter',min:15,max:24,w:5}],
+		fishing: [{id:'volkritter',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_REVERSAL_MOUNTAIN_B1F': {
+		land: [{id:'bunfin',min:7,max:8,w:5}],
+	},
+	'MAP_UNOVA_ROUTE_1': {
+		land: [{id:'stoutland',min:30,max:32,w:3},{id:'feleng',min:25,max:30,w:5}],
+		water: [{id:'tubjaw',min:25,max:34,w:5}],
+		fishing: [{id:'tubjaw',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_ROUTE_11': {
+		land: [{id:'serperior',min:43,max:47,w:2},{id:'simisear',min:43,max:47,w:5},{id:'bisharp',min:50,max:52,w:5},{id:'braviary',min:52,max:54,w:3},{id:'mandibuzz',min:52,max:54,w:3},{id:'smotherene',min:43,max:47,w:3}],
+		water: [{id:'sponaree',min:30,max:39,w:5}],
+		fishing: [{id:'sponaree',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_ROUTE_12': {
+		land: [{id:'pogoroo',min:2,max:4,w:5}],
+	},
+	'MAP_UNOVA_ROUTE_13': {
+		land: [{id:'squick',min:3,max:5,w:5}],
+		water: [{id:'aqualisk',min:15,max:24,w:5}],
+		fishing: [{id:'aqualisk',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_ROUTE_14': {
+		land: [{id:'lepiterros',min:4,max:7,w:5}],
+		water: [{id:'floatoy',min:15,max:24,w:5}],
+		fishing: [{id:'floatoy',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_ROUTE_16': {
+		land: [{id:'minccino',min:10,max:14,w:5},{id:'gorgarden',min:10,max:14,w:5}],
+	},
+	'MAP_UNOVA_ROUTE_17': {
+		land: [{id:'feleng',min:26,max:32,w:5}],
+		water: [{id:'alomomola',min:25,max:34,w:5},{id:'tubjaw',min:25,max:34,w:5}],
+		fishing: [{id:'protowatt',min:10,max:10,w:5,rod:1}],
+	},
+	'MAP_UNOVA_ROUTE_18': {
+		land: [{id:'pignite',min:26,max:32,w:2},{id:'larvesta',min:26,max:32,w:5},{id:'territore',min:26,max:32,w:5}],
+		water: [{id:'alomomola',min:25,max:34,w:5},{id:'finlock',min:25,max:34,w:5}],
+		fishing: [{id:'finlock',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_ROUTE_19': {
+		land: [{id:'woolam',min:17,max:20,w:5}],
+		water: [{id:'blubbark',min:20,max:29,w:5}],
+		fishing: [{id:'blubbark',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_ROUTE_2': {
+		land: [{id:'stoutland',min:30,max:32,w:3},{id:'territore',min:26,max:30,w:5}],
+	},
+	'MAP_UNOVA_ROUTE_20': {
+		land: [{id:'fawnifer',min:18,max:20,w:5}],
+		water: [{id:'coribalis',min:20,max:29,w:5}],
+		fishing: [{id:'coribalis',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_ROUTE_21': {
+		water: [{id:'alomomola',min:25,max:34,w:5},{id:'finlock',min:25,max:34,w:5}],
+		fishing: [{id:'protowatt',min:10,max:10,w:5,rod:1}],
+	},
+	'MAP_UNOVA_ROUTE_22': {
+		land: [{id:'squick',min:2,max:3,w:5}],
+		water: [{id:'oshawott',min:15,max:20,w:3},{id:'privatyke',min:15,max:24,w:5}],
+		fishing: [{id:'privatyke',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_ROUTE_23_EAST': {
+		land: [{id:'pignite',min:17,max:21,w:2},{id:'felunge',min:19,max:21,w:5}],
+		water: [{id:'caimanoe',min:25,max:34,w:5}],
+		fishing: [{id:'caimanoe',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_ROUTE_23_WEST': {
+		land: [{id:'emboar',min:47,max:54,w:2},{id:'mienfoo',min:47,max:54,w:5},{id:'mienshao',min:50,max:54,w:3},{id:'stratagem',min:47,max:54,w:3}],
+		water: [{id:'samurott',min:36,max:44,w:3},{id:'escartress',min:44,max:44,w:3}],
+		fishing: [{id:'krilvolver',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_ROUTE_3': {
+		land: [{id:'territore',min:25,max:30,w:5}],
+		water: [{id:'dewott',min:25,max:34,w:3},{id:'mistiger',min:25,max:34,w:5}],
+		fishing: [{id:'mistiger',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_ROUTE_4': {
+		land: [{id:'tepig',min:13,max:15,w:2},{id:'grozard',min:13,max:15,w:5}],
+		water: [{id:'starphin',min:15,max:24,w:5}],
+		fishing: [{id:'starphin',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_ROUTE_5': {
+		land: [{id:'minccino',min:12,max:15,w:5},{id:'cinccino',min:30,max:32,w:5},{id:'mouskrow',min:12,max:15,w:5}],
+		fishing: [{id:'krilvolver',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_ROUTE_6': {
+		land: [{id:'unfezant',min:32,max:35,w:5},{id:'leavanny',min:31,max:35,w:3},{id:'escavalier',min:31,max:35,w:5},{id:'accelgor',min:31,max:35,w:5},{id:'botaneer',min:31,max:35,w:5}],
+		water: [{id:'dewott',min:25,max:34,w:3},{id:'folerog',min:25,max:34,w:5}],
+		fishing: [{id:'folerog',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_ROUTE_7': {
+		land: [{id:'stoutland',min:34,max:39,w:3},{id:'unfezant',min:34,max:39,w:5},{id:'galvantula',min:36,max:39,w:5},{id:'kangaloop',min:34,max:39,w:5}],
+	},
+	'MAP_UNOVA_ROUTE_7_NORTH': {
+		land: [{id:'kangaloop',min:34,max:39,w:5}],
+	},
+	'MAP_UNOVA_ROUTE_8': {
+		land: [{id:'seismitoad',min:43,max:48,w:3},{id:'escavalier',min:43,max:48,w:5},{id:'zangarsh',min:43,max:48,w:3}],
+		water: [{id:'gobblin',min:30,max:39,w:5}],
+		fishing: [{id:'gobblin',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_ROUTE_9': {
+		land: [{id:'cinccino',min:45,max:48,w:5},{id:'gothitelle',min:45,max:48,w:5},{id:'reuniclus',min:45,max:48,w:5},{id:'zangarsh',min:45,max:48,w:3}],
+		fishing: [{id:'sphyrnizor',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_SEASIDE_CAVE_1F': {
+		land: [{id:'terundra',min:37,max:41,w:5}],
+		water: [{id:'tirtouga',min:30,max:34,w:5},{id:'carracosta',min:37,max:39,w:5},{id:'corsoreef',min:30,max:34,w:5}],
+		fishing: [{id:'corsoreef',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_SEASIDE_CAVE_B1F': {
+		land: [{id:'terundra',min:37,max:41,w:5}],
+		water: [{id:'carracosta',min:37,max:39,w:5},{id:'corsoreef',min:30,max:34,w:5}],
+		fishing: [{id:'corsoreef',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_SEASIDE_CAVE_B2F': {
+		land: [{id:'terundra',min:41,max:46,w:5}],
+	},
+	'MAP_UNOVA_SEASIDE_CAVE_CHAMBER': {
+		fishing: [{id:'saidine',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_STRANGE_HOUSE_1F': {
+		land: [{id:'nyarn',min:8,max:11,w:5}],
+	},
+	'MAP_UNOVA_STRANGE_HOUSE_B1F': {
+		land: [{id:'nyarn',min:8,max:11,w:5}],
+	},
+	'MAP_UNOVA_STRIATON_CITY': {
+		water: [{id:'brailip',min:25,max:34,w:5}],
+		fishing: [{id:'brailip',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_TWIST_MOUNTAIN_1F': {
+		land: [{id:'gigalith',min:58,max:65,w:3},{id:'volcarona',min:59,max:65,w:3},{id:'fafninter',min:58,max:65,w:2}],
+	},
+	'MAP_UNOVA_TWIST_MOUNTAIN_2F': {
+		land: [{id:'conkeldurr',min:58,max:65,w:3},{id:'fafninter',min:58,max:65,w:2}],
+	},
+	'MAP_UNOVA_TWIST_MOUNTAIN_3F': {
+		land: [{id:'archeops',min:58,max:65,w:3},{id:'fafninter',min:58,max:65,w:2}],
+	},
+	'MAP_UNOVA_TWIST_MOUNTAIN_B1F': {
+		land: [{id:'vanilluxe',min:58,max:65,w:3},{id:'klinklang',min:58,max:65,w:3},{id:'eelektross',min:58,max:65,w:3},{id:'fafninter',min:58,max:65,w:2}],
+	},
+	'MAP_UNOVA_UNDELLA_TOWN': {
+		water: [{id:'tirtouga',min:15,max:24,w:5},{id:'sandray',min:15,max:24,w:5}],
+		fishing: [{id:'sandray',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_VICTORY_ROAD_CASTLE_OUTSIDE': {
+		land: [{id:'conkeldurr',min:48,max:55,w:3},{id:'archeops',min:48,max:55,w:3},{id:'beheeyem',min:48,max:55,w:5},{id:'hydreigon',min:61,max:64,w:3},{id:'stratagem',min:48,max:55,w:3}],
+	},
+	'MAP_UNOVA_VICTORY_ROAD_CAVE_1F': {
+		land: [{id:'gigalith',min:48,max:55,w:3},{id:'golurk',min:48,max:55,w:5},{id:'majungold',min:48,max:55,w:3}],
+		water: [{id:'samurott',min:36,max:44,w:3},{id:'escartress',min:44,max:44,w:3}],
+		fishing: [{id:'sphyrnizor',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_VICTORY_ROAD_CAVE_2F': {
+		land: [{id:'chandelure',min:48,max:55,w:3},{id:'druddigon',min:48,max:55,w:5},{id:'zweilous',min:50,max:55,w:5},{id:'majungold',min:48,max:55,w:3}],
+		water: [{id:'escartress',min:44,max:44,w:3}],
+		fishing: [{id:'sphyrnizor',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_VICTORY_ROAD_CAVE_3F': {
+		land: [{id:'haxorus',min:48,max:55,w:3},{id:'zweilous',min:50,max:55,w:5},{id:'hydreigon',min:61,max:64,w:3},{id:'majungold',min:48,max:55,w:3}],
+	},
+	'MAP_UNOVA_VICTORY_ROAD_GROVE': {
+		land: [{id:'serperior',min:50,max:55,w:2},{id:'simisage',min:50,max:55,w:5},{id:'simisear',min:50,max:55,w:5},{id:'simipour',min:50,max:55,w:5},{id:'leavanny',min:50,max:55,w:3},{id:'zoroark',min:50,max:55,w:3},{id:'smotherene',min:50,max:55,w:3}],
+	},
+	'MAP_UNOVA_VICTORY_ROAD_OUTDOOR_1F': {
+		land: [{id:'emboar',min:50,max:55,w:2},{id:'krookodile',min:50,max:55,w:3},{id:'stratagem',min:50,max:55,w:3}],
+		water: [{id:'sableau',min:35,max:44,w:5}],
+		fishing: [{id:'sableau',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_VICTORY_ROAD_OUTDOOR_2F': {
+		land: [{id:'krookodile',min:50,max:55,w:3},{id:'bisharp',min:52,max:55,w:5},{id:'braviary',min:52,max:55,w:3},{id:'mandibuzz',min:52,max:55,w:3},{id:'stratagem',min:50,max:55,w:3}],
+	},
+	'MAP_UNOVA_VILLAGE_BRIDGE': {
+		land: [{id:'servine',min:41,max:46,w:2},{id:'simisage',min:41,max:46,w:5},{id:'simipour',min:41,max:46,w:5},{id:'scolipede',min:41,max:46,w:5},{id:'sunnydra',min:41,max:46,w:3}],
+		water: [{id:'gobblin',min:30,max:39,w:5}],
+		fishing: [{id:'gobblin',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_VIRBANK_CITY': {
+		water: [{id:'alomomola',min:20,max:29,w:5},{id:'sharkaic',min:20,max:29,w:5}],
+		fishing: [{id:'sharkaic',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_VIRBANK_COMPLEX_OUTSIDE': {
+		land: [{id:'mobipup',min:22,max:26,w:5}],
+		fishing: [{id:'saidine',min:40,max:40,w:5,rod:3}],
+	},
+	'MAP_UNOVA_VIRBANK_PORT': {
+		fishing: [{id:'starphin',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_WELLSPRING_CAVE_1F': {
+		land: [{id:'jungore',min:25,max:29,w:5}],
+		water: [{id:'bullfount',min:25,max:34,w:5}],
+		fishing: [{id:'bullfount',min:20,max:20,w:5,rod:2}],
+	},
+	'MAP_UNOVA_WELLSPRING_CAVE_B1F': {
+		land: [{id:'jungore',min:26,max:30,w:5}],
+		water: [{id:'bullfount',min:25,max:34,w:5}],
+		fishing: [{id:'chompal',min:40,max:40,w:5,rod:3}],
+	},
 	'MAP_VERMILION_CITY': {
 		water: [{id:'sharkaic',min:18,max:26,w:5}],
 		fishing: [{id:'sharkaic',min:18,max:26,w:5,rod:3}],

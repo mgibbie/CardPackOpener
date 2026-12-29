@@ -23,12 +23,13 @@ const SIGNS = {
 	gender: ['events.js', /checkplayergender/i, 'whether you are a boy or a girl'],
 	tradeWords: ['trades.js', /\.ask\b/, 'a trader\'s own words'],
 };
-export function readFeatures(engineDir, assume = []) {
+/** `lack`: parts to do without, though they are there (the test asks what the kit says then). */
+export function readFeatures(engineDir, assume = [], lack = []) {
 	const has = new Set(assume), seen = new Map();
 	for (const [name, [file, re]] of Object.entries(SIGNS)) {
 		const f = path.join(engineDir, file);
 		if (!seen.has(f)) seen.set(f, fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
-		if (re.test(seen.get(f))) has.add(name);
+		if (re.test(seen.get(f)) && !lack.includes(name)) has.add(name);
 	}
 	return { has: n => has.has(n), names: () => Object.keys(SIGNS), say: n => SIGNS[n]?.[2] || n, unknown: assume.filter(a => !SIGNS[a]) };
 }

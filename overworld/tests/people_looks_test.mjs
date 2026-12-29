@@ -18,7 +18,7 @@ const size = f => { const b = fs.readFileSync(path.join(OW, f)); return [b.readU
 const npcs = new N.NPCs({}, null); npcs.owSpecies = new Set(J('pokemon_ow_index.json'));
 
 // the props npcs.js leaves out, read from npcs.js itself so the two cannot drift
-const PROP = new RegExp(/if \(\/(POKEDEX\|TRUCK[^/]*)\/\.test\(look/.exec(fs.readFileSync(path.join(OW, 'npcs.js'), 'utf8'))[1]);
+const PROP = new RegExp(/if \([^\n]*?\/(POKEDEX\|TRUCK[^/]*)\/\.test\(look/.exec(fs.readFileSync(path.join(OW, 'npcs.js'), 'utf8'))[1]);
 // -> the picture one object draws with, null where it is not drawn as a person or a POKéMON, or '?...' for a stranger
 function pictureOf(ev, mapId) {
 	const trainer = T.isTrainerEvent(ev);
@@ -37,9 +37,15 @@ function pictureOf(ev, mapId) {
 	return people.has(file) ? `data/people/${file}` : '?' + look;
 }
 const maps = fs.readdirSync(path.join(OW, 'data/maps')).filter(f => f.endsWith('_map.json')).map(f => J('data/maps/' + f));
+// UNOVA's seven who change their looks (npcs.js objectGfx): the look they start with, and every one a script gives them
+const { UNOVA_INIT_VARS } = await imp('unova_init_events.js'), dressed = {};
+for (const [v, g] of Object.entries(UNOVA_INIT_VARS)) (dressed[v.replace('VAR_OBJ_GFX_ID_', 'OBJ_EVENT_GFX_VAR_')] ??= new Set()).add(g);
+for (const f of fs.readdirSync(path.join(OW, 'data/scripts')).filter(f => f.startsWith('Unova')))
+	for (const [, n, g] of fs.readFileSync(path.join(OW, 'data/scripts', f), 'utf8').matchAll(/"var":s*"VAR_OBJ_GFX_ID_(UNd)",s*"value":s*"(w+)"/g)) dressed['OBJ_EVENT_GFX_VAR_' + n].add(g);
+const wears = ev => (dressed[ev.graphics_id] ? [...dressed[ev.graphics_id]].map(graphics_id => ({ ...ev, graphics_id })) : [ev]);
 const strangers = {}, missing = new Set(), by = {};
 let seen = 0;
-for (const m of maps) for (const ev of m.object_events || []) {
+for (const m of maps) for (const ev of (m.object_events || []).flatMap(wears)) {
 	// '0' and the invisible ones are places a script talks from, not people
 	if (!ev.graphics_id || ev.graphics_id === '0' || /INVISIBLE/.test(ev.movement_type || '')) continue;
 	const p = pictureOf(ev, m.id);

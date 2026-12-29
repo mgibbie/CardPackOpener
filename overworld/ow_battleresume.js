@@ -171,7 +171,7 @@ function resumeEndHandler(end, savedMap) {
 		// rest of the script from just past the battle (the defeat line and the
 		// post-battle label — a gym leader's badge ceremony, defeat flag and TM)
 		if (result === 'victory') {
-			Story.setVar('VAR_RESULT', 1);
+			Story.setVar('VAR_RESULT', end.canLose ? 0 : 1);
 			S.lastBattleOutcome = B_OUTCOME_WON;
 			const t = trainers.list.find(x => x.ev?.script === end.script);
 			if (t) trainers.markDefeated(t);
@@ -179,6 +179,10 @@ function resumeEndHandler(end, savedMap) {
 			for (const id of end.beat || []) setTrainerBeaten(id, true);   // what goto_if_defeated reads
 			if (end.script) onTrainerDefeated(end.script, { silent: true });
 			resumeScriptAfterBattle(end, t);
+		} else if (end.canLose) {   // (UNOVA: a battle that may be lost goes on)
+			Story.setVar('VAR_RESULT', 1);
+			healParty(S.party); saveParty(S.party);
+			resumeScriptAfterBattle(end, trainers.list.find(x => x.ev?.script === end.script));
 		} else {
 			Story.setVar('VAR_RESULT', 0);
 			if (result === 'defeat') whiteOut();
@@ -255,7 +259,7 @@ export function resumeSavedBattle() {
 		: S.party;
 	if (snap.isTrainer) battle.startTrainer(side, snap.foes, snap.info, onEnd, { restore: snap });
 	else battle.start(side, snap.foe.speciesId, snap.foe.level, onEnd, null,
-		{ restore: snap, partner: snap.partner || null, safari: snap.safari && safari.on ? safari : null });
+		{ restore: snap, partner: snap.partner || null, safari: snap.safari && safari.on ? safari : null, noCatch: snap.noCatch, noRun: snap.noRun });
 	hud.textContent = 'Resuming the battle...';
 	return true;
 }

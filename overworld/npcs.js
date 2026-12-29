@@ -9,11 +9,11 @@ import { THINGS, lookId } from './people_looks.js';
 import { getVar, objectHiddenByFlag } from './events.js';
 
 // a person whose look is a VAR (OBJ_EVENT_GFX_VAR_0..F): SINNOH's scripts dress them on the way in (Dawn or Lucas, the
-// restaurant's diners). -> the graphics id they wear now, or the event's own
+// restaurant's diners), and UNOVA's own seven (VAR_UN0..UN6). -> the graphics id they wear now, or the event's own
 export function objectGfx(ev) {
-	const id = ev?.graphics_id || '', m = /^OBJ_EVENT_GFX_VAR_([0-9A-F])$/.exec(id);
+	const id = ev?.graphics_id || '', m = /^OBJ_EVENT_GFX_VAR_([0-9A-F]|UN[0-6])$/.exec(id);
 	if (!m) return id;
-	const worn = getVar('VAR_OBJ_GFX_ID_' + m[1]) || getVar('VAR_OBJ_GFX_ID_' + parseInt(m[1], 16));
+	const worn = getVar('VAR_OBJ_GFX_ID_' + m[1]) || (m[1].length === 1 && getVar('VAR_OBJ_GFX_ID_' + parseInt(m[1], 16)));
 	return typeof worn === 'string' && worn.startsWith('OBJ_EVENT_GFX_') ? worn : id;
 }
 
@@ -213,7 +213,7 @@ export class NPCs {
 	// (items.js obstacles, props). Shared by loadForMap and spawn.
 	async build(ev) {
 		if (itemsOwns(ev.graphics_id)) return null;          // items.js draws and drives these
-		const worn = /^(Sinnoh|TrainerTower)/.test(this.world.current?.name || '') ? objectGfx(ev) : ev.graphics_id;
+		const worn = /^(Sinnoh|TrainerTower|Unova)/.test(this.world.current?.name || '') ? objectGfx(ev) : ev.graphics_id;
 		const look = lookId(ev, this.world.current?.map?.id, worn);   // who that is (people_looks.js)
 		const deco = this.decoSprite && this.decoSprite(ev);
 		if (deco) { const n = new NPC(ev, deco.img); n.deco = deco; return n; }
@@ -255,7 +255,7 @@ export class NPCs {
 		// statues (44 of them!), the SS Tidal / Seagallop / Mr Briney's boat, the
 		// submarine + Kecleon-bridge shadows, cable car, moving boxes, dolls, etc.
 		// Draw nothing rather than a wrong villager.
-		if (/POKEDEX|TRUCK|GFX_VAR_|GFX_FOSSIL|STATUE|SUBMARINE|SS_TIDAL|SS_ANNE|SEAGALLOP|MR_BRINEY|_BOAT|CABLE_CAR|SHADOW|MOVING_BOX|BIRCHS_BAG|CLIPBOARD|CONSOLE|TOWN_MAP|OLD_AMBER|_DOLL/.test(look || '')) return null;
+		if (!/_GFX_UNOVA_/.test(look || '') && /POKEDEX|TRUCK|GFX_VAR_|GFX_FOSSIL|STATUE|SUBMARINE|SS_TIDAL|SS_ANNE|SEAGALLOP|MR_BRINEY|_BOAT|CABLE_CAR|SHADOW|MOVING_BOX|BIRCHS_BAG|CLIPBOARD|CONSOLE|TOWN_MAP|OLD_AMBER|_DOLL/.test(look || '')) return null;
 		// Pokémon object_events (Kecleon, roamers, dept-store pets, legendaries) were
 		// ALSO drawn as a man — render the actual overworld mon sprite instead
 		const species = this.speciesOf(look);

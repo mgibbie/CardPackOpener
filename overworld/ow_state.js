@@ -25,6 +25,7 @@ export const S = {
 	hillRun: undefined,           // the Trainer Hill run in progress ({ start, beatenSet, guards }) or null; ow_minigames.js
 	tilesAt: undefined,           // where a rotating-tile room's people stand: { map, at: { 'x,y': [tx, ty, facing] } }; ow_tiles.js
 	sky: undefined,               // the weather over this map, by its decomp name ('RAIN', 'ROUTE119_CYCLE'); ow_weather.js
+	scriptMenu: undefined,        // a menu of the game is up under a paused script and takes its keys; ow_unova.js
 	lastTalkedNpc: undefined,     // the NPC the current script was started from (VAR_LAST_TALKED)
 	multiPicks: undefined,        // party indices picked for a multi battle (ChooseHalfPartyForBattle), else null
 };

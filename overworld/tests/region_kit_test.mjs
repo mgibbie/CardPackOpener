@@ -99,7 +99,7 @@ async function nodePart() {
 	const base = await compile(lay(), {});
 	A(base.ok, 'the trial region is clean before anything is broken', print(base));
 	for (const [codeOf, part, bad, good, o = {}] of CASES) {
-		const opt = o.release ? { release: true } : {}, rows = b => [...b.report.errors, ...(o.warn ? b.report.warnings : [])];
+		const opt = { ...(o.release ? { release: true } : {}), lack: o.lack }, rows = b => [...b.report.errors, ...(o.warn ? b.report.warnings : [])];
 		const b = rows(await compile(lay(bad), opt)), hit = b.find(e => e.code === codeOf && e.msg.includes(part));
 		const only = o.release || o.warn || b.every(e => e.code === codeOf || [o.also].flat().includes(e.code));
 		const g = good === null ? [] : rows(await compile(lay(good), opt)), clean = o.release || o.warn ? !g.some(e => e.code === codeOf) : !g.length;

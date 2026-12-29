@@ -26,6 +26,7 @@ const REGIONS = {
 	HOENN: { own: [252, 386], fakemon: 124, first: true },
 	JOHKANTO: { own: [1, 151], fakemon: 90, first: true },
 	SINNOH: { own: [387, 493], fakemon: 40 },      // before its Champion; hundreds more after
+	UNOVA: { own: [494, 649], fakemon: 40 },
 };
 const FAKEMON_FIRST_FOUR = 350;
 
@@ -36,6 +37,7 @@ const PINNED = {
 	HOENN: 'feebas ROUTE119 fishing 1, ralts ROUTE102, surskit ROUTE102, lotad ROUTE102, sableye GRANITE_CAVE_B1F, absol ROUTE120, zangoose ROUTE114, seviper ROUTE114, lunatone METEOR_FALLS_1F_1R, solrock METEOR_FALLS_1F_1R, bagon METEOR_FALLS_B1F_2R, trapinch ROUTE111, roselia ROUTE117, meditite MT_PYRE_EXTERIOR, shuppet MT_PYRE_1F, spoink JAGGED_PASS, tropius ROUTE119, snorunt SHOAL_CAVE_LOW_TIDE_ICE_ROOM, relicanth UNDERWATER_ROUTE124 water, clamperl UNDERWATER_ROUTE126 water',
 	JOHKANTO: 'farfetchd JOHKANTO_ROUTE_13, chansey JOHKANTO_ROUTE_15, kangaskhan JOHKANTO_ROCK_TUNNEL_B1F, electabuzz JOHKANTO_ROUTE_10_NORTH, growlithe JOHKANTO_ROUTE_8, ponyta JOHKANTO_ROUTE_22, snorlax JOHKANTO_ROUTE_11, diglett DIGLETTS_CAVE, zubat MOUNT_MOON, clefairy JOHKANTO_ROUTE_3, gastly JOHKANTO_ROUTE_8, pikachu JOHKANTO_ROUTE_2',
 	SINNOH: 'carnivine SINNOH_GREAT_MARSH, skorupi SINNOH_GREAT_MARSH, croagunk SINNOH_ROUTE212_SOUTH, spiritomb SINNOH_ROUTE209, drifloon SINNOH_VALLEY_WINDWORKS, riolu SINNOH_IRON_ISLAND_B2F_LEFT, rotom SINNOH_OLD_CHATEAU_2F, gible SINNOH_WAYWARD_CAVE_B1F, burmy SINNOH_ETERNA_FOREST, combee SINNOH_ROUTE208, happiny SINNOH_TROPHY_GARDEN, glameow SINNOH_ROUTE218, froslass SINNOH_ROUTE216, snover SINNOH_ROUTE216, turtwig SINNOH_LAKE_VERITY',
+	UNOVA: 'klink UNOVA_CHARGESTONE_CAVE_1F, tynamo UNOVA_CHARGESTONE_CAVE_B1F, litwick UNOVA_CELESTIAL_TOWER, elgyem UNOVA_CELESTIAL_TOWER, sandile UNOVA_DESERT_RESORT, yamask UNOVA_RELIC_CASTLE_1F, volcarona UNOVA_RELIC_CASTLE_B4F, munna UNOVA_DREAMYARD, pansage UNOVA_LOSTLORN_FOREST, zorua UNOVA_LOSTLORN_FOREST, petilil UNOVA_PINWHEEL_FOREST, trubbish UNOVA_CASTELIA_SEWERS, axew UNOVA_MISTRALTON_CAVE_1F, druddigon UNOVA_DRAGONSPIRAL_TOWER_1F, golurk UNOVA_DRAGONSPIRAL_TOWER_2F, alomomola UNOVA_ROUTE_17 water, bouffalant UNOVA_ROUTE_18, minccino UNOVA_ROUTE_5, cryogonal UNOVA_TWIST_MOUNTAIN_1F, stunfisk UNOVA_MOOR_OF_ICIRRUS, braviary UNOVA_ROUTE_11, deino UNOVA_VICTORY_ROAD_CAVE_1F',
 };
 // a species under its own rule, with the reason
 const STRONG_BUT_SLOW = new Set(['shuckle']);   // base stats of 505, all of them defence: DARK CAVE at Lv4, as in HEARTGOLD
@@ -87,7 +89,7 @@ for (const r of Object.keys(REGIONS)) {
 			if (more.length > 15) crowded.push(`${map} ${kind} ${more.length}`);
 		}
 		if (sure) {                                        // (fish() rows come without weights: a rod's usual ones are no trouble to find)
-			const g = enc[map]?.[kind], any = kind === 'fishing' ? 0.6 : encounterChance(map, g?.rate ?? 25, !g), share = more.length ? moreShare(more) : 0;
+			const g = enc[map]?.[kind], any = kind === 'fishing' ? 0.6 : encounterChance(map, g?.rate ?? 25, !g || !!g.raw), share = more.length ? moreShare(more) : 0;
 			const q = quickest[r] ||= {}, odds = {};         // (one that is on both lists has both chances)
 			for (const [l, part] of [[usual, 1 - share], [more, share]]) { const all = l.reduce((n, s) => n + (s.w ?? 1), 0); for (const s of l) odds[s.id] = (odds[s.id] || 0) + part * (s.w ?? 1) / all; }
 			for (const [id, p] of Object.entries(odds)) if (p > 0) { const o = q[id] ||= {}; o[kind] = Math.min(o[kind] ?? Infinity, 1 / (any * p)); }
@@ -221,7 +223,7 @@ A(!loud.length && alone > 0, `and none of them more than one roll in twenty (at 
 		A(!bareMaps[r].length, `${r}: every one of its ${Object.keys(of).length} maps with wild POKéMON has a fakemon`, `${bareMaps[r].length} have none (run node tools/gen_wilds.mjs --write): ${bareMaps[r].slice(0, 12).join(', ')}`);
 		A(!gone.length, `${r}: so has each of the ${tables[r].size} ways to catch there, at any hour`, `${gone.length} have none (run node tools/gen_wilds.mjs --write): ${gone.slice(0, 12).map(k => `${k} (${lacking[r][k].join(', ')})`).join('; ')}`);
 	}
-	A(['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO', 'SINNOH'].every(r => tables[r]?.size > 30), 'no region was passed over', Object.fromEntries(Object.entries(tables).map(([r, t]) => [r, t.size])));
+	A(['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO', 'SINNOH', 'UNOVA'].every(r => tables[r]?.size > 30), 'no region was passed over', Object.fromEntries(Object.entries(tables).map(([r, t]) => [r, t.size])));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

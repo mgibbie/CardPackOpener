@@ -458,7 +458,7 @@ export function interact() {
 	if (svc === 'shop') {
 		// (the clerk faced: its own goods from its decomp list, overworld/mart_extras.js, beside the standard stock)
 		const clerk = npcs.list.find(n => (n.covers ? n.covers(fx, fy) : n.tx === fx && n.ty === fy));
-		shopMenu.open = true; shopMenu.idx = 0; shopMenu.mode = 'buy'; shopMenu.flash = null; shopMenu.fromScript = false;
+		shopMenu.open = true; shopMenu.idx = 0; shopMenu.mode = 'buy'; shopMenu.flash = null; shopMenu.fromScript = false; shopMenu.only = null; shopMenu.prices = null;
 		shopMenu.extra = (clerk && clerk.ev && MART_EXTRAS[clerk.ev.script]) || [];
 		return;
 	}
@@ -611,6 +611,9 @@ export function interact() {
 			if (!cardMatchAsked) { const roster = trainers.data && trainers.data.rosters ? trainers.data.rosters[t.ev.script] : null; if (roster && roster.class) { let b = null; try { b = trainers.buildBattle(t, battle.data); } catch (e) { b = null; } if (b && offerRouteMatch(roster.class, (b.info.displayName || '').replace(/ \(rematch\)$/, ''), b.party, talkAgain)) return; } }
 			// a beaten Hoenn/Kanto PHONE trainer: register, rematch, or their line
 			if (phoneTalkDefeated(t)) return;
+			// UNOVA writes what is said after the battle under a label of its own
+			const after = t.ev.script + '.__after';
+			if (S.mapScripts[after] && runScriptLabel(after, t)) return;
 			// a Crystal trainer header's loaded script IS its after-battle
 			// continuation (Olivia's line, Dana's phone number and rematch): run it
 			const hdr = crystalTrainerHeader(world, t.ev.script);

@@ -86,6 +86,7 @@ const PREMIUM_STOCK = ['rarecandy', 'maxpotion', 'maxrevive', 'abilitycapsule',
 	'adamantmint', 'modestmint', 'jollymint', 'timidmint', 'carefulmint'];
 const PREMIUM_MAPS = new Set(['MAP_INDIGO_PLATEAU_POKECENTER_1F', 'MAP_SILVER_CAVE_POKECENTER_1F']);
 export function shopStockNow() {
+	if (shopMenu.open && shopMenu.only) return shopMenu.only.filter((x) => Bag.ITEMS[x]);   // (a script's own list is all there is)
 	const id = world.current?.map?.id;
 	const stock = PREMIUM_MAPS.has(id) && Badges.isChampion('JOHTO')
 		? [...Bag.SHOP_STOCK, ...PREMIUM_STOCK] : Bag.SHOP_STOCK;
