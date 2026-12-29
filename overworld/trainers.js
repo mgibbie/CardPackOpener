@@ -8,6 +8,7 @@ import { safeLoad, safeSave } from './safestore.js';
 import { objectHiddenByFlag } from './events.js';
 import { TRAINER_GROUP } from './trainer_pairs.js';
 import { coverOf, drawCover, hopOf, readyCover, showsTrainer, REVEAL_TIME } from './trainer_cover.js';
+import { extraArt, lookId } from './people_looks.js';
 import { at as swapAt } from './species_swaps.js';   // the owner's species swaps (trainer:<script>:<slot>, all:<species>)
 
 const FACE_OF = {
@@ -47,10 +48,10 @@ const TYPE_ITEM = {
 // to render. Returns a full page-relative path.
 // STEVEN (Granite Cave, Mossdeep, Meteor Falls...) is the same verbatim pokeemerald
 // art; without it he drew as the generic man after a 404 (bug:1792594036709).
-const LEADER_ART = new Set(['ROXANNE', 'BRAWLY', 'WATTSON', 'FLANNERY', 'NORMAN', 'WINONA', 'TATE', 'LIZA', 'JUAN', 'WALLACE', 'STEVEN', 'SINNOH_DAWN', 'SINNOH_LUCAS', 'SINNOH_RILEY'].map(n => 'OBJ_EVENT_GFX_' + n));
-export const hasExtraArt = graphicsId => LEADER_ART.has(graphicsId);
+// Who has a picture there is people_looks.js's list.
+export const hasExtraArt = graphicsId => !!extraArt(graphicsId);
 export function spritePath(graphicsId, isTrainer) {
-	if (LEADER_ART.has(graphicsId)) return `people_extra/${graphicsId.replace('OBJ_EVENT_GFX_', '').toLowerCase()}.png`;
+	if (extraArt(graphicsId)) return `people_extra/${extraArt(graphicsId)}.png`;
 	return `data/people/${isTrainer ? 'cooltrainer_m.png' : 'man.png'}`;
 }
 // Crystal / Emerald graphics ids whose person already exists in the FireRed set
@@ -80,11 +81,20 @@ export const GFX_ALIAS = {
 	OBJ_EVENT_GFX_STANDING_YOUNGSTER: 'youngster.png',
 	OBJ_EVENT_GFX_GYM_GUIDE: 'gym_guy.png',
 	OBJ_EVENT_GFX_MAN_1: 'man.png',
+	OBJ_EVENT_GFX_TEACHER: 'woman_2.png',
+	OBJ_EVENT_GFX_RECEPTIONIST: 'union_room_receptionist.png',
+	OBJ_EVENT_GFX_FISHING_GURU: 'balding_man.png',
+	OBJ_EVENT_GFX_PHARMACIST: 'scientist.png',
+	OBJ_EVENT_GFX_KURT: 'old_man_1.png',
+	OBJ_EVENT_GFX_KURT_OUTSIDE: 'old_man_1.png',
+	OBJ_EVENT_GFX_COPYCAT: 'little_girl.png',
+	OBJ_EVENT_GFX_JASMINE: 'sinnoh_jasmine.png',
+	OBJ_EVENT_GFX_RED: 'red_normal.png',
 };
 // the data/people file to try first for a graphics id (null: go straight to
 // spritePath — the id has its own people_extra art, so there is nothing to 404)
 export function peopleFile(gfx, graphicsId) {
-	if (LEADER_ART.has(graphicsId)) return null;
+	if (extraArt(graphicsId)) return null;
 	return (gfx && gfx[graphicsId]) || GFX_ALIAS[graphicsId]
 		|| (graphicsId || '').replace('OBJ_EVENT_GFX_', '').replace(/^SPRITE_/, '').toLowerCase() + '.png';
 }
@@ -364,10 +374,10 @@ export class Trainers {
 			const storyFlagged = !!(ev.flag && ev.flag !== '0');
 			const claimedByBeat = storyFlagged && !!(this.spawnFlagged && this.spawnFlagged(ev));
 			// gfx map first, then guess from the id (OBJ_EVENT_GFX_BROCK -> brock.png)
-			const file = peopleFile(this.gfx, ev.graphics_id);
+			const look = lookId(ev, this.world.current.map.id), file = peopleFile(this.gfx, look);
 			// missing sprite (e.g. Hoenn leaders) must NOT hide a battleable trainer —
 			// use their real people_extra art, else a generic
-			const { img, late } = await entrySprite([file ? `data/people/${file}` : null, spritePath(ev.graphics_id, true)]);
+			const { img, late } = await entrySprite([file ? `data/people/${file}` : null, spritePath(look, true)]);
 			if (gen !== this._loadGen) return;   // a newer load owns the list now
 			if (img && !this.list.some(o => o.ev === ev)) {
 				const t = new Trainer(ev, img); if (claimedByBeat) t.villain = true;

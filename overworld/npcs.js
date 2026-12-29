@@ -5,6 +5,7 @@
 import { getJSON, getImage, META, drawOwMon, elevCompatible } from './engine.js';
 import { isTrainerEvent, peopleFile, spritePath, entrySprite, adoptLateSprite, sheetFrames, drawSheetFrame } from './trainers.js';
 import { itemsOwns } from './items.js';
+import { THINGS, lookId } from './people_looks.js';
 import { getVar, objectHiddenByFlag } from './events.js';
 
 // a person whose look is a VAR (OBJ_EVENT_GFX_VAR_0..F): SINNOH's scripts dress them on the way in (Dawn or Lucas, the
@@ -128,10 +129,15 @@ class NPC {
 		// a decoration: one still picture (FIXED_FACING), drawn 4px up as Crystal's sprites are
 		if (this.deco) {
 			const d = this.deco;
-			ctx2d.drawImage(d.img, d.sx, d.sy, d.w, d.h, Math.round(this.px - camX), Math.round(this.py - (d.up ?? 4) - camY), d.w, d.h);
+			ctx2d.drawImage(d.img, d.sx, d.sy, d.w, d.h, Math.round(this.px - (d.left || 0) - camX), Math.round(this.py - (d.up ?? 4) - camY), d.w, d.h);
 			return;
 		}
-		if (this.isMon) { drawOwMon(ctx2d, this.img, this.px + META / 2, this.py + META, camX, camY); return; }
+		if (this.isMon) {
+			// a body two tiles across (VERMILION's SNORLAX) stands in the middle of its four tiles
+			const big = /_GFX_BIG_/.test(this.ev?.graphics_id || '') ? META / 2 : 0;
+			drawOwMon(ctx2d, this.img, this.px + META / 2 + big, this.py + META + big, camX, camY);
+			return;
+		}
 		const stills = { down: 0, up: 1, left: 2, right: 2 };
 		const walks = { down: [3, 4], up: [5, 6], left: [7, 8], right: [7, 8] };
 		const f = stills[this.facing] != null ? this.facing : 'down';   // never crash on a bad facing
@@ -207,9 +213,18 @@ export class NPCs {
 	// (items.js obstacles, props). Shared by loadForMap and spawn.
 	async build(ev) {
 		if (itemsOwns(ev.graphics_id)) return null;          // items.js draws and drives these
-		const look = /^(Sinnoh|TrainerTower)/.test(this.world.current?.name || '') ? objectGfx(ev) : ev.graphics_id;
+		const worn = /^(Sinnoh|TrainerTower)/.test(this.world.current?.name || '') ? objectGfx(ev) : ev.graphics_id;
+		const look = lookId(ev, this.world.current?.map?.id, worn);   // who that is (people_looks.js)
 		const deco = this.decoSprite && this.decoSprite(ev);
 		if (deco) { const n = new NPC(ev, deco.img); n.deco = deco; return n; }
+		if (look === null) return null;                      // an empty DAY CARE pen
+		// RUBY and SAPPHIRE on their pedestals, BIRTH ISLAND's triangle: one still picture, centred on its tile
+		if (THINGS[look]) {
+			const [file, w] = THINGS[look], img = await getImage(file).catch(() => null);
+			if (!img) return null;
+			const n = new NPC(ev, img); n.deco = { img, sx: 0, sy: 0, w, h: w, left: (w - META) / 2, up: w - META };
+			return n;
+		}
 		// a scripted FOSSIL object — FireRed's Mt. Moon B2F DOME / HELIX pair, which
 		// you choose between after beating MIGUEL — is the decomp's own object with
 		// its own script: draw it with the decomp's fossil sprite (fx/fossil.png,
@@ -248,6 +263,7 @@ export class NPCs {
 			const { img: mimg, late } = await entrySprite([`data/pokemon_ow/${species}.png`], { mon: true });
 			if (mimg) { const n = new NPC(ev, mimg, true); adoptLateSprite(n, late, o => this.drop(o), true); return n; }
 		}
+		if (/_DAY_CARE_MON_/.test(ev.graphics_id || '')) return null;   // left there, but with no picture to stand in the pen with (most fakemon)
 		// Crystal names its graphics SPRITE_X — the fallback only stripped the
 		// GBA prefix, so sprite files like fisher.png were probed as
 		// sprite_fisher.png, silently emptying whole Johto towns
