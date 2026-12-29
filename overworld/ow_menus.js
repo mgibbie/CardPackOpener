@@ -29,6 +29,7 @@ import { shopStockNow } from './ow_pvp.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { restoreBackup, runSaveAction } from './ow_saves.js';
 import { HOME_PORT, captainAt } from './sailings.js';
+import { badgePages } from './regions_extra.js';
 import { BAG_POCKETS, PC_BOXES, PC_BOX_CAP, bagEntries, bagMenu, bpShopMenu, canvasMenuOpen, FERRY_ROWS, ferryDests, ferryMenu, getBox, pcMatches, pcMenu, portalMenu, pressKey, sellList, sellPrice, shinyOwnedCount, shopMenu } from './ow_menukeys.js';
 import { pokeblockCaseClick } from './pokeblock_case.js';
 import { NEW_GAME_INTRO } from './ow_story.js';
@@ -554,11 +555,39 @@ export function drawTownMap(W, H) {
 	}
 }
 
+// a finger turns the card's pages too
+function cardPageTabs(W, H, u) {
+	[['◄', 'cardpg:left', 24], ['►', 'cardpg:right', W / u - 84]].forEach(([label, id, x]) => {
+		const b = { id, x: x * u, y: H - 66 * u, w: 60 * u, h: 40 * u, label, center: true };
+		S.menuUi.push(b);
+		BUI.button(sctx, b, S.menuHover === id, u);
+	});
+}
+// the badges of one region past SINNOH: four to a row, each with its leader
+function drawBadgePage(W, H, u, r) {
+	const list = Badges.list(r.region), got = list.filter(b => b.earned).length;
+	menuChrome(W, H, u, `${r.name || r.region} BADGES`, `${got}/${list.length}   ◄ ► turn the page   X: close`);
+	const x0 = 40 * u, y0 = 84 * u, cw = (W - 80 * u) / 4, rows = Math.max(2, Math.ceil(list.length / 4)), ch = (H - 164 * u) / rows;
+	list.forEach((b, i) => {
+		const x = x0 + (i % 4) * cw, y = y0 + Math.floor(i / 4) * ch, mx = x + cw / 2, my = y + ch * 0.36;
+		BUI.card(sctx, x + 5 * u, y + 5 * u, cw - 10 * u, ch - 10 * u, u);
+		const art = b.earned ? badgeSprite(r.region, b.id) : badgeGhost(r.region, b.id), bs = 48 * u;
+		if (art) { sctx.imageSmoothingEnabled = false; sctx.drawImage(art, mx - bs / 2, my - bs / 2, bs, bs); }
+		else { sctx.beginPath(); sctx.arc(mx, my, 18 * u, 0, Math.PI * 2); sctx.fillStyle = b.earned ? '#c9a24a' : 'rgba(255,255,255,0.12)'; sctx.fill(); }
+		const line = (t, dy, size, color) => { BUI.text(sctx, t, mx, my + dy * u, u, { size, color, align: 'center', shadow: false, maxW: cw - 24 * u }); };
+		line(b.name, 48, 14, b.earned ? BUI.C.text : BUI.C.dim);
+		if (b.leader) line(b.leader, 66, 12, BUI.C.dim);
+	});
+	cardPageTabs(W, H, u);
+}
+
 export function drawTrainerCard(W, H) {
-	const u = H / 480;
-	// page 1 — the ADVENTURE JOURNAL: the newest entries of the rolling log
-	if (trainerCard.page === 1) {
+	const u = H / 480, pages = badgePages();
+	if (trainerCard.page && trainerCard.page <= pages.length) { drawBadgePage(W, H, u, pages[trainerCard.page - 1]); return; }
+	// the last page — the ADVENTURE JOURNAL: the newest entries of the rolling log
+	if (trainerCard.page) {
 		menuChrome(W, H, u, 'ADVENTURE JOURNAL', '◄ ► card   X: close');
+		if (pages.length) cardPageTabs(W, H, u);
 		const list = Journal.list();
 		const cardX = 60 * u, cardY = 84 * u, cardW = W - 120 * u, cardH = H - 170 * u;
 		BUI.card(sctx, cardX, cardY, cardW, cardH, u);
@@ -579,7 +608,8 @@ export function drawTrainerCard(W, H) {
 		});
 		return;
 	}
-	menuChrome(W, H, u, 'TRAINER CARD', 'Your journey so far.   ◄ ► journal   ·   V share');
+	menuChrome(W, H, u, 'TRAINER CARD', pages.length ? 'Your journey so far.   ◄ ► badges, journal   ·   V share' : 'Your journey so far.   ◄ ► journal   ·   V share');
+	if (pages.length) cardPageTabs(W, H, u);
 	const c = Dex.counts();
 	const name = localStorage.getItem('magepunk_name') || 'PLAYER';
 	const region = localStorage.getItem('magepunk_region') || '—';
@@ -1374,6 +1404,7 @@ export function menuTap(id) {
 	if (kind === 'townreg') { townMap.region = +a; townMap.idx = 0; townMap.flash = null; sfx('ui_move'); return; }
 	if (kind === 'town') { townMap.idx = +a; townMap.flash = null; sfx('ui_move'); return; }
 	if (kind === 'townfly') { pressKey('z'); return; }
+	if (kind === 'cardpg') { pressKey(a === 'left' ? 'ArrowLeft' : 'ArrowRight'); return; }
 	if (kind === 'dc') { daycareMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'dcdep') { daycareMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'nr') { nameRater.idx = +a; pressKey('z'); return; }

@@ -287,7 +287,7 @@ export const HM_FIELD = {
 		// message's close callback, which any other dialog opened over it drops
 		// (Dialog.open replaces onClose) — "The tree was CUT down!" with the tree
 		// still standing (playtest 2026-10-15)
-		if (o && o.kind === 'cut') { items.removeFieldObj(o); dialog.open('The tree was CUT down!'); return; }
+		if (o && o.kind === 'cut') { items.removeFieldObj(o); if (o.flag) Story.setFlag(o.flag); dialog.open('The tree was CUT down!'); return; }
 		dialog.open("There's nothing here to CUT.");
 	} },
 	rocksmash: { name: 'ROCK SMASH', use() {

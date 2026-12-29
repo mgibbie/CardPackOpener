@@ -207,6 +207,11 @@ export class NPCs {
 			if (gen !== this._loadGen) return;   // a newer load owns the list now
 			if (n && !this.list.some(o => o.ev === ev)) { this.place?.(n); this.list.push(n); }
 		}));
+		if (gen !== this._loadGen) return;
+		// in the map's own order, whichever picture came first: of two on one tile the first is the one
+		// you talk to (SLATEPORT's ferry attendant and ARCHIE, who has nothing to say)
+		const at = n => { const i = evs.indexOf(n.ev); return i < 0 ? evs.length : i; };
+		this.list.sort((a, b) => at(a) - at(b));
 	}
 
 	// the NPC for one object_event, or null for what this class doesn't draw

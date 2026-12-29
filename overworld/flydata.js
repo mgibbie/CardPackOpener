@@ -204,6 +204,7 @@ export function markerPx(region, mapId) {
 	if (region === 'sevii') return SEVII_PX[mapId] || null;
 	if (region === 'hoenn') return HOENN_PX[mapId] || null;
 	if (region === 'sinnoh') return SINNOH_PX[mapId] || null;
+	if (EXTRA_PX[mapId]) return EXTRA_PX[mapId];
 	if (region === 'kanto' || region === 'johkanto') {
 		const g = POS[mapId];
 		return g ? [8 * g[0] + 36, 8 * g[1] + 36] : null;
@@ -214,6 +215,23 @@ export function markerPx(region, mapId) {
 // which region a fly-dest map belongs to (for auto-selecting the starting tab)
 export const REGION_OF = {};
 for (const r of REGION_ORDER) for (const t of FLY[r]) REGION_OF[t.map] = r;
+
+// A page for a region past SINNOH, from its row of regions_extra.json (regions_extra.js, only when it is open). A place
+// without a dot is laid out by its turn in the list.
+const EXTRA_PX = {};
+export function addFlyPage({ region, name, fly, image }) {
+	const r = region.toLowerCase();
+	REGION_ORDER.push(r);
+	REGION_LABEL[r] = name || region;
+	GRID[r] = { w: 28, h: 15 };
+	FLY[r] = fly.map(t => ({ name: t.name, map: t.map, x: t.x, y: t.y }));
+	if (image) IMG[r] = image;
+	fly.forEach((t, i) => {
+		POS[t.map] = t.dot || [2 + (i % 4) * 7, 1 + Math.floor(i / 4) * 2 + (i % 2)];
+		if (t.px) EXTRA_PX[t.map] = t.px;
+		REGION_OF[t.map] = r;
+	});
+}
 
 // The page a map belongs on, fly point or not (a route, a cave, a house): a region whose maps carry its name
 // (MAP_SINNOH_..., and every region after it) is known by it; the shared three go by `home`, the region you are in.

@@ -218,15 +218,28 @@ class Trainer {
 		const x = Math.round(this.px - camX), y = Math.round(this.py - 16 - camY);
 		if (!this.cover || showsTrainer(this.cover, this.reveal)) drawSheetFrame(ctx, this.img, frame, this.px, this.py - (this.cover ? hopOf(this.cover, this.reveal) : 0), camX, camY, this.facing === 'right');
 		if (this.cover) drawCover(ctx, this.cover, this.reveal, this.px, this.py, camX, camY);
-		if (this.exclaim > 0) {
-			ctx.fillStyle = '#fff';
-			ctx.fillRect(x + 4, y - 11, 8, 10);
-			ctx.strokeStyle = '#222';
-			ctx.strokeRect(x + 4.5, y - 10.5, 7, 9);
-			ctx.fillStyle = '#c02020';
-			ctx.font = 'bold 9px monospace';
-			ctx.fillText('!', x + 6, y - 3);
-		}
+		if (this.exclaim > 0) drawEmote(ctx, '!', x, y);
+	}
+}
+
+// the little box over somebody's head (x, y: the top left corner of the sprite): "!", or what a scene shows there
+// (events.js `emote`: "?", "heart", "...")
+export function drawEmote(ctx, kind, x, y) {
+	ctx.fillStyle = '#fff';
+	ctx.fillRect(x + 4, y - 11, 8, 10);
+	ctx.strokeStyle = '#222';
+	ctx.lineWidth = 1;
+	ctx.strokeRect(x + 4.5, y - 10.5, 7, 9);
+	if (kind === 'heart') {
+		ctx.fillStyle = '#e0406a';
+		for (const [dx, dy, w] of [[5.5, 0, 2], [8.5, 0, 2], [5, 1, 6], [5, 2, 6], [6, 3, 4], [7, 4, 2]]) ctx.fillRect(x + dx, y - 8 + dy, w, 1);
+	} else if (kind === '...') {
+		ctx.fillStyle = '#333';
+		for (const dx of [5.5, 7.5, 9.5]) ctx.fillRect(x + dx, y - 5, 1, 1);
+	} else {
+		ctx.fillStyle = kind === '?' ? '#2050b0' : '#c02020';
+		ctx.font = 'bold 9px monospace';
+		ctx.fillText(kind === '?' ? '?' : '!', x + (kind === '?' ? 5 : 6), y - 3);
 	}
 }
 
@@ -539,6 +552,7 @@ export class Trainers {
 		// VS Seeker rematches climb: +2 levels per rematch tier (badges at re-arm)
 		const bump = 2 * (this.rematch[this.keyOf(t)] || 0);
 		let party = [];
+		const own = new Set();   // whose ability the roster itself names
 		if (roster?.party?.length) {
 			party = roster.party.map((e, slot) => {
 				const sp = swapAt('trainer:' + script + ':' + slot, e.s);
@@ -556,6 +570,7 @@ export class Trainers {
 					if (mv.length) mon.moves = mv;
 				}
 				if (e.item) mon.heldItem = e.item;
+				if (e.ability) { mon.ability = e.ability; own.add(mon); }
 				return mon;
 			}).filter(Boolean);
 		}
@@ -577,7 +592,7 @@ export class Trainers {
 			const ace = party.reduce((a, m) => (m.level > (a?.level ?? -1) ? m : a), null);
 			for (const m of party) {
 				const opts = data.abilities?.[m.speciesId];
-				if (opts?.length) m.ability = opts[0];
+				if (opts?.length && !own.has(m)) m.ability = opts[0];
 				// a roster-supplied (authentic) item always wins over this fallback
 				if (!m.heldItem) m.heldItem = m === ace ? 'sitrusberry' : (TYPE_ITEM[m.types[0]] || 'leftovers');
 			}

@@ -64,6 +64,7 @@ export async function readTables(dataDir, engineDir) {
 	for (const g of Object.keys(looks.THINGS)) T.pictures.add(g.replace('OBJ_EVENT_GFX_', ''));
 	T.monPictures = new Words('picture', fs.readdirSync(D('pokemon_ow')).filter(f => f.endsWith('.png')).map(f => [f.slice(0, -4).toUpperCase()]));
 	T.music = new Words('music', [...new Set(Object.values(json(D('music_map.json'))))].filter(v => typeof v === 'string').map(v => [v, v.replace(/^sinnoh_MUS_DPP_|^MUS_/, '')]));
+	T.sounds = new Words('sound', (fs.existsSync(D('sounds/sfx')) ? fs.readdirSync(D('sounds/sfx')) : []).filter(f => f.endsWith('.ogg')).map(f => [f.slice(0, -4)]));
 	T.mapIndex = json(D('map_index.json'));
 	const teams = json(D('trainer_teams.json'));
 	T.classes = new Words('class', [...new Set(Object.values(teams).map(t => t.class).filter(Boolean))].map(c => [c]));

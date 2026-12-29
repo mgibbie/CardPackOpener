@@ -140,7 +140,7 @@ export function warpRows(ctx) {
 const height = (u, x, y) => u.ground.height(x, y);
 function objects(ctx, u) {
 	return u.rows.map(r => {
-		const x = r.x ?? 0, y = r.y ?? 0, seen = r.kind === 'trainer';
+		const x = r.x ?? 0, y = r.y ?? 0, seen = r.kind === 'trainer' || !!r.second;
 		const o = {
 			local_id: r.local, type: 'object', graphics_id: r.gfx, x, y, elevation: r.kind === 'cast' ? 3 : height(u, x, y),
 			movement_type: `MOVEMENT_TYPE_${r.kind === 'berry' ? 'BERRY_TREE_GROWTH' : r.move}`, movement_range_x: r.rx, movement_range_y: r.ry,

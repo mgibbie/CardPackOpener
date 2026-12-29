@@ -40,13 +40,14 @@ import { watchHref, micatroActivityLabel, micasurvivorActivityLabel, scoundrelAc
 // One flow for both dialects (see trades.js for why they broke differently).
 // Offer -> pick a party POKeMON -> it must be the species they asked for -> swap.
 const monName = id => (battle.data?.species?.[id]?.name || id || '').toUpperCase();
+const own = (t, k) => { const s = t && Trades.ownWords(t)[k]; return s ? Story.normalizeText(s, { playerName: localStorage.getItem('magepunk_name') || 'PLAYER' }) : null; };
 export function startNpcTrade(trade, talker) {
 	if (!S.party || !S.party.length) return;
 	if (Story.getFlag(Trades.flagFor(trade.key))) {
-		dialog.open(`How's ${trade.nickname || monName(trade.give)} doing?\n\nI'm glad we traded.`);
+		dialog.open(own(trade, 'done') || `How's ${trade.nickname || monName(trade.give)} doing?\n\nI'm glad we traded.`);
 		return;
 	}
-	dialog.open(`I have a ${monName(trade.give)}.\n\nWould you trade me your ${monName(trade.want)} for it?`, () => {
+	dialog.open(own(trade, 'ask') || `I have a ${monName(trade.give)}.\n\nWould you trade me your ${monName(trade.want)} for it?`, () => {
 		tradeMenu.open = true; tradeMenu.trade = trade; tradeMenu.idx = 0;
 		tradeMenu.flash = null; tradeMenu.talker = talker || null;
 	});
@@ -55,7 +56,7 @@ export function npcTradeKey(k) {
 	const t = tradeMenu.trade;
 	if (k === 'ArrowUp') tradeMenu.idx = (tradeMenu.idx + S.party.length - 1) % S.party.length;
 	if (k === 'ArrowDown') tradeMenu.idx = (tradeMenu.idx + 1) % S.party.length;
-	if (k === 'x' || k === 'Escape') { tradeMenu.open = false; dialog.open('Oh… well, maybe another time.'); return; }
+	if (k === 'x' || k === 'Escape') { tradeMenu.open = false; dialog.open(own(t, 'no') || 'Oh… well, maybe another time.'); return; }
 	if (k !== 'z' && k !== 'Enter') return;
 	const given = S.party[tradeMenu.idx];
 	if (!given || !t) return;
@@ -73,7 +74,7 @@ export function npcTradeKey(k) {
 	Dex.markSeen(got.speciesId); Dex.markCaught(got.speciesId); dexMilestoneCheck();
 	Story.setFlag(Trades.flagFor(t.key));
 	tradeMenu.open = false;
-	dialog.open(`You traded your ${monName(t.want)} for ${got.name}!\n\nThanks — take good care of it!`);
+	dialog.open(`You traded your ${monName(t.want)} for ${got.name}!\n\n${own(t, 'done') || 'Thanks — take good care of it!'}`);
 	hud.textContent = `Traded ${monName(t.want)} for ${got.name} (Lv${got.level}).`;
 }
 export function drawNpcTrade(W, H) {
@@ -665,6 +666,7 @@ export function offerRouteMatch(className, displayName, party, talk) {
 export function offerCardMatch(script, talk) {
 	const g = Badges.scriptInfo(script);
 	if (!g || g.kind !== 'gym' || !Badges.has(g.region, g.id)) return false;
+	if (Badges.isExtraRegion(g.region)) return false;   // (no deck of theirs over there)
 	const b = (Badges.BADGES[g.region] || []).find(x => x.id === g.id); if (!b) return false;
 	// (TALK is the one picked first: pressing A through a leader's lines must not leave for Pocket Enhanced. 2026-11-18: it
 	// did, and a walk through Lavaridge Gym, ecruteak_reach_1109_test, left the overworld at FLANNERY)

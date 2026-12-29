@@ -18,7 +18,7 @@ const imgs = new Map();   // key -> HTMLImageElement | null (null while loading)
 const ghosts = new Map(); // key -> canvas
 
 function artKey(region, id) {
-	return (ART_REGION[region] || 'kanto') + '_' + id;
+	return (ART_REGION[region] || region.toLowerCase()) + '_' + id;   // (a region past SINNOH: fx/badges/kalos_bug.png, a plain disc until it is drawn)
 }
 
 export function badgeSprite(region, id) {

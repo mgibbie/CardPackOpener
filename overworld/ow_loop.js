@@ -10,6 +10,7 @@ import { arcade, battle, blockers, cutscene, dialog, evolution, factorySpec, hud
 import { decoGhostAt, decorSprites, drawDecoGhost } from './ow_decor.js';
 import { decoMenu, drawBaseDeco, drawDecoMenu, drawRadio, drawSocial, radioMenu, socialMenu } from './ow_features.js';
 import { drawWatchingBadge, frontier, frontierWatchers } from './ow_frontier.js';
+import { breakScene } from './ow_cutscenes.js';
 import { drawFactoryFrame, drawFactoryScreen, factoryIdleCheck, factoryScreen } from './ow_factory.js';
 import { drawAwakening, drawLegendary } from './ow_legendaries.js';
 import { bagMenu, bpShopMenu, canvasMenuOpen, drawBpShopMenu, ferryMenu, menuBlocking, pcMenu, portalMenu, shopMenu } from './ow_menukeys.js';
@@ -41,7 +42,8 @@ import { cardsMenu, deckSelect, dexMenu, drawWaterAnim, optionsMenu, partyMenu, 
 import { persistBattle } from './ow_battleresume.js';
 import { syncFlaggedObjects } from './ow_objsync.js';
 import { findLanding } from './ow_transitions.js';
-import { FADE_SPEED, fade } from './ow_fade.js';
+import { FADE_SPEED, fade, sceneBlack, sceneBlackTick } from './ow_fade.js';
+import { drawEmote } from './trainers.js';
 import { drawUnownPuzzle, unownPuzzle } from './unown_puzzle.js';
 import { cardFlip, drawCardFlip } from './minigames/cardflip/cardflip.js';
 import { checkScreen, gateReport, openCanvasMenus } from './ow_diagnostics.js';
@@ -108,6 +110,7 @@ export function tick(now) {
 		const d = FADE_SPEED * dt;
 		fade.alpha = fade.alpha < fade.target ? Math.min(fade.target, fade.alpha + d) : Math.max(fade.target, fade.alpha - d);
 	}
+	sceneBlackTick(dt, cutscene.cur, S.loading);
 	syncSceneTall();
 	// WATCHDOG 1 — a stuck load freezes everything (the loop bails on `loading`).
 	// If a map load hangs (never resolves) or a handler after it wedged, recover.
@@ -179,7 +182,7 @@ export function tick(now) {
 		if (S.cutsceneStall > 20) {
 			S.cutsceneStall = 0; S.cutsceneWatchSig = '';
 			refundPostBattleTry();   // a watchdog kill is not the beat's fault
-			cutscene.stop(); hud.textContent = 'A scene timed out.';
+			breakScene('A scene timed out.');
 		}
 	} else { S.cutsceneStall = 0; S.cutsceneWatchSig = ''; }
 
@@ -372,6 +375,7 @@ export function tick(now) {
 		if (!editView.on) { trackMyTrail(); drawFriendGhosts(ctx, camX, camY); }   // (my trail: what a friend's ghost of me walks)
 		world.drawLayer(ctx, 'top', camX, camY);
 		for (const s of over) s.draw(ctx, camX, camY);
+		for (const s of sprites) if (s.emote && !s.hidden) drawEmote(ctx, s.emote, Math.round(s.px - camX), Math.round(s.py - 16 - camY));   // (a scene's: events.js)
 		drawDecoGhost(ctx, camX, camY);
 		drawCaveDark(ctx, camX, camY);
 		drawDayNightTint(ctx);
@@ -379,6 +383,14 @@ export function tick(now) {
 		evolution.draw(ctx);
 
 		sctx.drawImage(frame, 0, 0, VIEW_W * SCALE, VIEW_H * SCALE);
+	}
+	// a scene's own black covers the world and nothing else: what is said is said over it
+	if (sceneBlack.alpha > 0.001) {
+		sctx.save();
+		sctx.globalAlpha = Math.min(1, sceneBlack.alpha);
+		sctx.fillStyle = '#000';
+		sctx.fillRect(0, 0, screen.width, screen.height);
+		sctx.restore();
 	}
 	// battle, menus, and dialogs all render at full canvas resolution
 	const SW = screen.width, SH = screen.height;

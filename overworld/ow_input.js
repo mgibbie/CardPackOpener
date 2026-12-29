@@ -310,7 +310,7 @@ export function savePos() {
 function postBattleAction(label) {
 	const ops = label && S.mapScripts[label];
 	if (!Array.isArray(ops)) return null;
-	const i = ops.findIndex(o => o.op === 'trainerbattle');
+	const i = ops.findIndex(o => o.op === 'trainerbattle' || o.op === 'battle2');
 	if (i < 0) return null;
 	let rematchVar = null;
 	for (let j = i + 1; j < ops.length && j < i + 8; j++) {
@@ -321,6 +321,8 @@ function postBattleAction(label) {
 			if (Story.getFlag(o.cond.flag) === !!o.cond.state) return S.mapScripts[o.label] ? { label: o.label } : null;
 			continue;
 		}
+		// (a pair's script goes on elsewhere after the fight)
+		if (o.op === 'goto' && ops[i].op === 'battle2') return S.mapScripts[o.label] ? { label: o.label } : null;
 		if (o.op === 'msg') {
 			// (the line is followed by the story going on: an item handed over, a flag, someone leaving. A beaten trainer whose
 			//  script stopped after the battle (a battle resumed after a reload marks the win and ends there) must still do it:
@@ -349,7 +351,7 @@ function storyFollows(ops, from) {
 function guardsOwnBeat(ops) {
 	if (!Array.isArray(ops)) return false;
 	for (const o of ops) {
-		if (o.op === 'trainerbattle') return false;
+		if (o.op === 'trainerbattle' || o.op === 'battle2') return false;
 		if (o.op === 'branch' && o.kind === 'goto' && o.cond && /^EVENT_BEAT_/.test(o.cond.flag || '') && o.cond.state === true) return true;
 	}
 	return false;

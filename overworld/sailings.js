@@ -5,6 +5,7 @@
 //   region   its name in badges.js
 //   after    whose Champion must be beaten first: JohKanto's for Sinnoh, Sinnoh's for every region after it
 //   label    the ferry menu's row, and the welcome line
+// (The regions past Sinnoh have theirs in regions_extra.json: regions_extra.js adds them here once they are open.)
 //   map/file its arrival town; x, y where you step ashore; captain the tile the captain stands on
 export const SAILINGS = [
 	// PROF. ROWAN's lab, where Sinnoh's story starts; the captain is on Sandgem's east side

@@ -30,11 +30,11 @@
 // encounters_more.js: they answer "what is in no wild table", and this file would change their answer.
 import fs from 'fs';
 import path from 'path';
-import { ROOT, bat, CANON, isFake, isSpecial, bst, parent, children, startLevel, legendaryGrade, hasPicture, clean, ids, ordinaryRows, region, wildRegion, counts, PHASES, SINNOH_POSTGAME, WILD_MAPS, rollChance, TREE_DROPS, BUG_CONTEST } from './wilds/lib.mjs';
+import { ROOT, bat, CANON, isFake, isSpecial, bst, parent, children, startLevel, legendaryGrade, hasPicture, clean, ids, ordinaryRows, region, wildRegion, counts, PHASES, SINNOH_POSTGAME, WILD_MAPS, EXTRA_REGIONS, rollChance, TREE_DROPS, BUG_CONTEST } from './wilds/lib.mjs';
 
 const OUT = path.join(ROOT, 'overworld/encounters_more.js');
 const FIRST_FOUR = ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO'];
-const REGIONS = Object.fromEntries([...FIRST_FOUR, 'SINNOH', 'UNOVA'].map(r => [r, region(r)]));
+const REGIONS = Object.fromEntries([...FIRST_FOUR, 'SINNOH', ...EXTRA_REGIONS].map(r => [r, region(r)]));   // (one past Sinnoh once tools/wilds has its file)
 
 // ---------- how many ----------
 const FAKEMON_WANTED = { JOHTO: 108, JOHKANTO: 104, KANTO: 50, HOENN: 50 };   // newcomers, beside those already there

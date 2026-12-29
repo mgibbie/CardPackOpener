@@ -18,6 +18,7 @@ const SUITES = {
 	'unrelated_test.mjs': "nothing to see here",
 	'map_kit_test.mjs': "checks tables and maps",
 	'region_kit_test.mjs': "compiles the sample region",
+	'region_engine_test.mjs': "plays the sample region",
 	'micasurvivor_dlc_base_unchanged_test.mjs': "golden runs of the base modes",
 	'touchpad_css_test.mjs': "document.querySelector('#t-start')",
 	'fluteui_test.mjs': "S.fluteState",
@@ -103,6 +104,7 @@ const nonSmoke = r => picked(r).filter(s => !SMOKE.includes(s));
 {
 	const K = 'region_kit_test.mjs';
 	for (const f of ['tools/regionkit/compile.mjs', 'tools/regionkit/GUIDE.md', 'tools/regionkit/sample/places/Route1.txt', 'tools/regions/KALOS/places/Route1.txt', 'tools/regions/KALOS/names.json']) A(run([f]).suites.has(K), `${f} selects the region kit's test`);
+	for (const f of ['overworld/regions_extra.json', 'tools/regionkit/emit.mjs']) A(run([f]).suites.has(K) && run([f]).suites.has('region_engine_test.mjs'), `${f} selects both suites of the regions past Sinnoh`);
 	A(!run(['tools/other/notes.txt']).suites.has(K) && !run(['Plans/regions/KALOS.md']).suites.has(K), '...other text files do not');
 }
 // core files fall back to the full gate
