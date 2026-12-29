@@ -30,3 +30,154 @@ Cold Storage, the Clay Tunnel and Underground Ruins, the Challenger's Cave, the 
 Chamber, the Trial Chamber, the Rumination Field, the Pledge Grove, the Nature Preserve, Join Avenue, the Musical
 Theater, the Battle Subway's trains, the Big Stadium and Small Court, the Abyssal Ruins and Undella Bay's sea bed, the
 Royal Unova, the Plasma Frigate, N's Castle.
+
+Also absent, found when the list was read against the games' own names on 2026-12-29: Route 15 (with the Poké Transfer Lab),
+Marvelous Bridge, Pokéstar Studios, the White Treehollow and Black Tower, the Entralink (Entree Forest) and the Hidden
+Grottoes, the Medal office, Undella Bay itself (the town is there, the bay is not), the three element rooms behind the
+Underground Ruins (rock, ice, iron: their legends are HOENN's), and Unity Tower (an event place). Seasons are not in the source.
+
+---
+
+# What the rest of the region needs
+Read out of the source's own data and set down in our words on 2026-12-29. **[ours]** marks a proposal of ours.
+
+## Decisions we made
+- **Any order.** Unova opens with all the other later regions when SINNOH's League is won. Nothing here asks for another of them.
+- **Arrival [ours]:** the S.S. ANNE puts you ashore at **HUMILAU CITY**, where the source's story starts and which stands in the
+  sea. Her **captain** waits on the boardwalk by the shore and sails back to KANTO. The source has two other harbours,
+  VIRBANK and CASTELIA; their ferry runs only between the two.
+- **Who you are:** a visiting CHAMPION with a whole team, a guest of PROFESSOR BIANCA and of MARLON. The source gives you
+  a house and a mother in HUMILAU: she becomes your **host** [ours].
+- **Starter:** SNIVY, TEPIG or OSHAWOTT, at MARLON's house, sent by PROFESSOR BIANCA (as in the source). His wife hands it over
+  while he is out. The other two are met later: the shelter in DRIFTVEIL and the restaurant in CASTELIA give second ones.
+- **Levels** follow your strongest. The source's limits on how high a level obeys are dropped.
+- **Your badges elsewhere open nothing here.** A field move works in Unova only with the badge below, even if your team knows it.
+- **"CHAMPION" means Unova's own League** in every gate below.
+- **Lines to change** because you are no beginner: MARLON and his wife on your first POKéMON, the neighbours who stop you at the edge of town
+  because grass is dangerous, the trainers' contest on ROUTE 14, FLOCCESY, CLAY calling you a newcomer, MARLON's gym guide.
+
+## Gyms, badges and what each opens
+| # | City | Leader | Type | Badge | Opens |
+|---|---|---|---|---|---|
+| 1 | HUMILAU | MARLON | Water | WAVE | REVERSAL MOUNTAIN |
+| 2 | LENTIMAS | SHAUNTAL, novelist, once of the ELITE FOUR | Ghost | SPOOKY | CUT, and with it LOSTLORN FOREST |
+| 3 | CASTELIA | BURGH | Bug | INSECT | |
+| 4 | VIRBANK | ROXIE | Poison | TOXIC | FLY |
+| 5 | ASPERTIA | CHEREN | Normal | BASIC | |
+| 6 | STRIATON | CILAN | Grass | GARNISH | SURF |
+| 7 | MISTRALTON | SKYLA | Flying | JET | WATERFALL |
+| 8 | OPELUCID | DRAYDEN, who is also mayor | Dragon | LEGEND | with the other seven, ROUTE 23 |
+
+**Other gates:** the RAIL PASS, from CHEREN, for the subway between NIMBASA and ASPERTIA; SKYARROW BRIDGE, under repair until VIRBANK is
+done; DRIFTVEIL DRAWBRIDGE, raised, so the way is through CASTELIA SEWERS; VILLAGE BRIDGE, shut until late in the story; DRAYDEN, away
+until DRAGONSPIRAL TOWER is settled; the FERRY TICKET (VIRBANK and CASTELIA) and the BOARDING PASS (LENTIMAS and MISTRALTON).
+
+FLY and the badge: the plan lets you fly to any town already visited, in any region. So the TOXIC badge gates only the move, never
+the fly map [ours].
+
+## The story in short
+1. **HUMILAU.** The starter; MARLON is out and must be found: ROUTE 22, then UNDELLA by way of ROUTE 13 and LACUNOSA. Five trainers hold a contest on ROUTE 14. Home through
+   the MARINE TUBE; the first badge.
+2. **The mountain.** REVERSAL MOUNTAIN, LENTIMAS and SHAUNTAL, the STRANGE HOUSE, LOSTLORN FOREST, ROUTE 16.
+3. **NIMBASA.** What is left of TEAM PLASMA, the PLASMA SHADOWS and a few old SAGES, is drawing an "element" out of the park's
+   generator. INFER, a trainer who grew up in ROOD's shelter and fell out with him, wants you to keep away. CHEREN fights at your side.
+4. **CASTELIA** (BURGH), then by rail to ASPERTIA, FLOCCESY and VIRBANK, where PLASMA is under the COMPLEX. ROXIE, then CHEREN.
+5. **The south.** Over SKYARROW BRIDGE: PINWHEEL FOREST, NACRENE and its museum, STRIATON (CILAN), ACCUMULA, NUVEMA and BIANCA's laboratory; then
+   by water to the P2 LAB, where the plan to rebuild a POKéMON comes out.
+6. **The WORLD TOURNAMENT.** Through the sewers to CLAY's tournament. A masked entrant turns out to be ZINZOLIN, and PROFESSOR JUNIPER goes missing after it.
+7. **The north-west.** DRIFTVEIL, CHARGESTONE CAVE, MISTRALTON (SKYLA), SEASIDE CAVE, VILLAGE BRIDGE, OPELUCID, ICIRRUS.
+8. **DRAGONSPIRAL TOWER.** On the roof ZINZOLIN shows what he has made; you beat him, JUNIPER is freed, and the SHADOWS turn on him:
+   they only ever served GHETSIS. DRAYDEN goes home and takes your challenge.
+9. **ROUTE 23, VICTORY ROAD, the LEAGUE.**
+
+Trainers, items and shops place by place are read from the source by its converter in stages 3 and 4 and are not repeated here.
+
+## The League, and after
+- **The four, in any order:** COLRESS (Steel), MARSHAL (Fighting), GRIMSLEY (Dark), ELESA (Electric).
+- **The CHAMPION's room:** the SHADOWS are there first, with the made POKéMON as their new king; you stop it, and it cannot be caught.
+  Then **AUREA JUNIPER**, professor and CHAMPION. The HALL OF FAME is Unova's crown.
+- **After:** the MEMBERS' ROOM at SHOPPING MALL NINE, where people tell you who wants a battle: CAITLIN and CYNTHIA in UNDELLA's villa, ALDER in FLOCCESY,
+  IRIS in OPELUCID, HUGH and ROOD at the shelter, ELESA's tip in NIMBASA; the BATTLE HOUSE in OPELUCID (a different leader each day); rematches by phone;
+  N, who says where the made POKéMON flew: **TWIST MOUNTAIN**, where GENESECT can be caught.
+
+## People you may know from elsewhere
+KANTO to SINNOH are always played first, so meeting someone from there may be assumed. The other later regions never may.
+| Who | Where else | How the line copes |
+|---|---|---|
+| CYNTHIA | SINNOH's CHAMPION, whom you have beaten | The source has her ask your name. **Change it:** she knows you, and is glad of a rematch |
+| COLRESS, GRIMSLEY | ALOLA | They introduce themselves as the League's own. No word of ALOLA, or of you there. GRIMSLEY may say he thinks of travelling |
+| GHETSIS | ALOLA's castle | Here he is only spoken of, as gone. The one in the castle is another world's |
+| CLAY, DRAYDEN | PALDEA: a daughter, perhaps a grandson, at the BLUEBERRY ACADEMY | At most "family at a school abroad" |
+| the subway's masters | HISUI: INGO | Not in the source. If the BATTLE SUBWAY is built, EMMET alone runs it |
+
+## Legendaries: thirteen homes
+The source has only GENESECT; no text in it speaks of a home for the others. The places are BLACK / WHITE's and BLACK 2 / WHITE 2's own; **which rooms are built is the owner's call.**
+| POKéMON | Home | Is it in the source? |
+|---|---|---|
+| VICTINI | Liberty Garden, by boat from CASTELIA's port | no: to build |
+| COBALION | MISTRALTON CAVE, Guidance Chamber | the cave yes, the chamber no |
+| TERRAKION | VICTORY ROAD, Trial Chamber | the same |
+| VIRIZION | PINWHEEL FOREST, Rumination Field | the same |
+| KELDEO | Pledge Grove, just N of FLOCCESY, once the three are met | the town yes, the grove no |
+| TORNADUS, THUNDURUS | roam the routes in a storm; first seen on ROUTE 7 | the route yes |
+| LANDORUS | the Abundant Shrine, off ROUTE 14, once the other two are met | the route yes, the shrine no |
+| RESHIRAM, ZEKROM | DRAGONSPIRAL TOWER, the roof, after the League; both, one after the other [ours] | yes |
+| KYUREM | GIANT CHASM, the innermost room | yes |
+| MELOETTA | nowhere in the games. A stage in CASTELIA or NIMBASA [ours] | the cities yes |
+| GENESECT | TWIST MOUNTAIN, after the League | yes, with its scene |
+
+None of them may be caught in another region. HISUI, GALAR and RANSEI show some of them in their stories: fought there, kept here. A player who
+caught one from HOOPA's rings before Unova was built keeps it, and it counts.
+
+## Fly map
+One page, N at the top. Landing in front of the CENTER of: HUMILAU, UNDELLA, LACUNOSA, LENTIMAS, NIMBASA, CASTELIA, ASPERTIA, FLOCCESY, VIRBANK, NACRENE, STRIATON,
+ACCUMULA, DRIFTVEIL, MISTRALTON, ICIRRUS, OPELUCID; NUVEMA has none, so before the laboratory. Two more, as places rather
+than towns: VICTORY ROAD's CENTER and the LEAGUE's. (17 towns; Black City, White Forest and Anville Town would join it if built.)
+
+## Places the source has
+| Kind | Places |
+|---|---|
+| Towns (17) | ACCUMULA, ASPERTIA, CASTELIA, DRIFTVEIL, FLOCCESY, HUMILAU, ICIRRUS, LACUNOSA, LENTIMAS, MISTRALTON, NACRENE, NIMBASA, NUVEMA, OPELUCID, STRIATON, UNDELLA, VIRBANK |
+| Routes (21) | 1 to 9, 11 to 14, 16 to 23 |
+| Caves, woods, open ground (18) | CHARGESTONE CAVE, DESERT RESORT, DREAMYARD, GIANT CHASM, the ICIRRUS cave, LENTIMAS OUTSKIRTS, LOSTLORN FOREST, MISTRALTON CAVE, MOOR OF ICIRRUS, NACRENE OUTSKIRTS, PINWHEEL FOREST, RELIC PASSAGE, REVERSAL MOUNTAIN, SEASIDE CAVE, TWIST MOUNTAIN, VICTORY ROAD (with its grove and castle front), WELLSPRING CAVE, CASTELIA SEWERS |
+| Bridges and ways (5) | SKYARROW BRIDGE, DRIFTVEIL DRAWBRIDGE, TUBELINE BRIDGE, VILLAGE BRIDGE, the MARINE TUBE |
+| Buildings and grounds (12) | CELESTIAL TOWER, DRAGONSPIRAL TOWER, RELIC CASTLE, the STRANGE HOUSE, VIRBANK COMPLEX, the P2 LAB, FLOCCESY RANCH, NIMBASA PARK, the POKéMON WORLD TOURNAMENT, SHOPPING MALL NINE, the BATTLE COMPANY, the POKéMON LEAGUE |
+| Inside towns (13) | the subway at NIMBASA and ASPERTIA; the ports of CASTELIA and VIRBANK; the airports of LENTIMAS and MISTRALTON; CASTELIA PLAZA with its GAME CORNER, GAME FREAK's office; NACRENE's museum; the DRIFTVEIL shelter; the BATTLE HOUSE; BIANCA's laboratory; the ROUTE 3 day care |
+
+**73 places and 13 inside others.** Missing from it: the two lists above.
+
+**How it joins**
+- *East:* HUMILAU, W to ROUTE 22 and E to ROUTE 21; ROUTE 22 to GIANT CHASM, and so to ROUTES 13 and 23; ROUTE 13 to LACUNOSA (W) and UNDELLA; UNDELLA to ROUTE 14 (S), REVERSAL
+  MOUNTAIN, the MARINE TUBE to HUMILAU; ROUTE 21 to SEASIDE CAVE.
+- *North:* LACUNOSA, ROUTE 12, VILLAGE BRIDGE, ROUTE 11, OPELUCID, ROUTE 9 (the MALL), TUBELINE BRIDGE, ROUTE 8 (the MOOR), ICIRRUS (DRAGONSPIRAL TOWER), TWIST MOUNTAIN,
+  ROUTE 7 (CELESTIAL TOWER), MISTRALTON, CHARGESTONE CAVE, ROUTE 6 (MISTRALTON CAVE), DRIFTVEIL.
+- *Middle:* DRIFTVEIL (the TOURNAMENT), the DRAWBRIDGE, ROUTE 5, NIMBASA, ROUTE 16, LOSTLORN FOREST, LENTIMAS OUTSKIRTS (the STRANGE HOUSE), LENTIMAS and REVERSAL MOUNTAIN.
+- *South:* NIMBASA, ROUTE 4 (DESERT RESORT, RELIC CASTLE), CASTELIA, SKYARROW BRIDGE, PINWHEEL FOREST, NACRENE, ROUTE 3 (WELLSPRING CAVE), STRIATON (DREAMYARD), ROUTE 2, ACCUMULA, ROUTE 1,
+  NUVEMA; ROUTE 1 W to ROUTE 17 (the P2 LAB) and ROUTE 18.
+- *South-west:* ASPERTIA, ROUTE 19, FLOCCESY, ROUTE 20 (the RANCH), VIRBANK (the COMPLEX, the port).
+- *The end:* ROUTE 23, VICTORY ROAD, the LEAGUE.
+
+## Wild POKéMON
+The source has wild tables on 101 maps with 174 kinds. Still to do in stage 4:
+- **At least one fakemon on every table.** There is none yet.
+- **Unova's own with no wild place in the source** (57 with the legendaries). A rare slot for each, where BLACK / WHITE or their sequels had it if they did:
+
+| Native | Place |
+|---|---|
+| PANSAGE, PANSEAR, PANPOUR and what they become | LOSTLORN FOREST, PINWHEEL FOREST |
+| MINCCINO, CINCCINO | ROUTES 5 and 9 |
+| MIENFOO, MIENSHAO | DRAGONSPIRAL TOWER's grounds, VICTORY ROAD |
+| DRUDDIGON | DRAGONSPIRAL TOWER, VICTORY ROAD |
+| ELGYEM, BEHEEYEM | CELESTIAL TOWER |
+| ALOMOMOLA | by SURF off UNDELLA, ROUTE 17 and ROUTE 21 |
+| LARVESTA, VOLCARONA | RELIC CASTLE, deepest floor (the source puts one LARVESTA there) |
+| TIRTOUGA, CARRACOSTA, ARCHEN, ARCHEOPS | fossils at NACRENE's museum; and a rare slot in RELIC CASTLE [ours] |
+| ZOROARK | LOSTLORN FOREST |
+| the three starters and what they become | PINWHEEL FOREST (SNIVY), REVERSAL MOUNTAIN (TEPIG), ROUTE 14's water (OSHAWOTT) [ours] |
+| evolved kinds the source never shows (GIGALITH, CONKELDURR, SCOLIPEDE, KROOKODILE, GOTHITELLE, REUNICLUS, HAXORUS, HYDREIGON and the rest) | the deepest or last place where their younger form stands [ours] |
+
+## The owner's to decide
+- HUMILAU as the arrival town, and a host in place of the mother.
+- Which missing places are built by hand, and when: those the legendaries need first (Liberty Garden, the Abundant Shrine, the three chambers, Pledge Grove), then Routes 10 and 15 and
+  Marvelous Bridge, the two cities and Anville Town, the big side attractions (BATTLE SUBWAY, Join Avenue, Musical Theater, Pokéstar Studios, White Treehollow and Black Tower) last. N's Castle and the Plasma Frigate belong to older stories: suggest a ruin and a wreck to visit, or nothing.
+- MELOETTA's stage; both dragons on one tower; whether TORNADUS and THUNDURUS roam or wait.
