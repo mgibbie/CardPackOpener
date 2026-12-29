@@ -13,3 +13,9 @@ pokecrystal disassembly. The project credits:
 
 ## Kalos, Alola, Galar (to come)
 From **POKéMON FIRE ASH** by **Reinhartmax**, with maps by **Grip** and **JasonParadox64**.
+
+## Johto's people
+JOHTO's gym leaders, its Elite Four, SILVER, CHRIS, EUSINE, the sages, the elders and the kimono girls walk in **POKéMON
+FIRE ASH**'s sheets (**Reinhartmax**), at half size; where it has no back view, one was drawn from the same colours
+(`tools/import_people_faces.py`). HOENN's and KANTO's come from the pret community's pokeemerald and pokefirered, like the
+rest of those regions.
