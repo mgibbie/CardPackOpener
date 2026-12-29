@@ -99,7 +99,7 @@ import {
 import {
 	bossLevelFor, cycleForm, formsOf, gymLevelFor, inJohKanto, inScaledRegion, johkantoLeagueKind,
 	routeTrainerLevel, scaleLegendaryLevel, startCutscene, startScriptedWildBattle,
-	wildEncounterLevel, inUnova, unovaFoeLevel,
+	wildEncounterLevel, inPostgame, unovaFoeLevel,
 } from './ow_scaling.js';
 // ow_input.js: ow_input.js — keyboard input: held-key tracking, the movement gates, the run button, and the item/repel helpers bound to input.
 import {
@@ -229,6 +229,7 @@ import { INIT_EVENTS } from './crystal_init_events.js';
 import * as Settings from './settings.js';
 import * as Badges from './badges.js';
 import * as Trades from './trades.js';
+import * as RegionsExtra from './regions_extra.js';
 import * as Quest from './quest.js';
 import { EXTRA_DIVE } from './divelinks.js';
 import { crystalTrainerHeader } from './crystal_trainers.js';
@@ -521,7 +522,7 @@ trainers.onEngage = t => {
 // would either bunch up under your lead or ramp past it depending on when you
 // arrived, and the point of a postgame gym is that it is always just ahead.
 trainers.levelScale = (l, o) => {
-	if (inUnova()) return unovaFoeLevel(!!o?.boss, !!o?.ace);
+	if (inPostgame()) return unovaFoeLevel(!!o?.boss, !!o?.ace);
 	const league = johkantoLeagueKind(o?.script);
 	if (league) return bossLevelFor(league, !!o.ace) + (o.bump || 0);
 	if (!inScaledRegion()) return l;   // (JohKanto, and Sinnoh after it)
@@ -738,6 +739,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	Story.setFlag('EVENT_ROUTE_30_BATTLE');
 	Story.clearFlag('EVENT_ROUTE_30_YOUNGSTER_JOEY');
 	syncStoryVars();          // VAR_BADGES, for the Crystal scripts that read it
+	await RegionsExtra.init(f => Story.getFlag(f));   // the regions past SINNOH, before the first map
 	await world.init();
 	await player.init();
 	await npcs.init();
@@ -1045,7 +1047,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		get mailMenu() { return mailMenu; }, get mailWaiting() { return S.mailWaiting; }, refreshMail, sendMailChallenge, mailAccept, enterAsyncMatch,
 		Dex, get dexMenu() { return dexMenu; }, get trainerCard() { return trainerCard; }, get partyMenu() { return partyMenu; }, get shopMenu() { return shopMenu; }, get bagMenu() { return bagMenu; }, Bag,
 		Fly, get townMap() { return townMap; }, openTownMap, flyTo, hasFlyPoint, markFlyPoint, Clock,
-		Trades, get tradeMenu() { return tradeMenu; }, startNpcTrade,
+		RegionsExtra, Trades, get tradeMenu() { return tradeMenu; }, startNpcTrade,
 		Daycare, get daycareMenu() { return daycareMenu; }, get nameRater() { return nameRater; }, get halfParty() { return halfParty; }, get partyPick() { return partyPick; }, get moveShop() { return moveShop; },
 		openDaycare, openNameRater, openMoveShop, setNickname, relearnable,
 		Settings, get optionsMenu() { return optionsMenu; },

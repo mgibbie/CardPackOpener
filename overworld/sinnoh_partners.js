@@ -87,12 +87,16 @@ export function partnerParty(p) {
 export function partnerBattle() {
 	const p = partnerNow();
 	if (!p || !S.party || ALONE.test(world.current.name)) return null;
-	const team = partnerParty(p);
+	return besideYou(p.name, partnerParty(p), p.key);
+}
+/** The same for anyone who fights beside you: his name, his team, and the key a reload knows him by. */
+export function besideYou(name, team, key) {
+	if (!S.party) return null;
 	const picks = S.party.map((m, i) => (m && !m.egg && m.curHP > 0 ? i : -1)).filter(i => i >= 0).slice(0, YOURS);
 	if (!team.length || !picks.length) return null;
 	return {
-		party: picks.map(i => S.party[i]), partner: { name: p.name, party: team },
-		end: { partner: p.key, picks }, after: healedFirst,
+		party: picks.map(i => S.party[i]), partner: { name, party: team },
+		end: { partner: key, picks }, after: healedFirst,
 	};
 }
 // (a white-out heals on its own)

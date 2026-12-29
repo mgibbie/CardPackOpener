@@ -61,7 +61,7 @@ function arrive(ctx) {
 	const a = ctx.region.arrive, u = ctx.units.find(x => norm(x.path) === norm(a.place));
 	if (!u) { if (ctx.unwritten.has(norm(a.place)) || ctx.rep.errors.length) return; refuse(a.node, 'W6', `no place "${a.place}"`); }
 	const [x, y] = u.at(a.node, a.spot); if (!u.ground.open(x, y)) refuse(a.node, 'D9', `you would come out on a closed tile of ${u.path} (${x},${y})`);
-	a.at = [x, y]; if (a.captain) a.captainAt = u.at(a.node, a.captain);
+	a.at = [x, y]; a.captainAt = u.at(a.node, a.captain);
 	ctx.arriveUnit = u;
 }
 /** Machines the engine knows on their one old map only (ENGINE_NEEDS E13). */

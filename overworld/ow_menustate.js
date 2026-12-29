@@ -128,7 +128,8 @@ export function ghostAt(tx, ty) {
 export const cardsMenu = { open: false, idx: 0 };
 export const runMenu = { open: false, idx: 0, lore: false };   // lore: showing the LOREQUEST SAGA sub-list
 export const dexMenu = { open: false, idx: 0, detail: false, list: null };
-export const trainerCard = { open: false, page: 0 }; // page 0 = the card, 1 = the adventure JOURNAL
+// page 0 = the card, then a page of badges for each open region past SINNOH (regions_extra.js; none today), last the adventure JOURNAL
+export const trainerCard = { open: false, page: 0 };
 export const townMap = { open: false, region: 0, idx: 0 };
 // mode 'backups' lists the server's automatic daily saves; list is fetched lazily
 export const optionsMenu = { open: false, idx: 0, mode: 'main', list: null, flash: null, busy: false };

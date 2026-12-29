@@ -1,0 +1,37 @@
+[
+	{
+		"region": "UNOVA", "stem": "Unova", "after": "SINNOH", "open": false,
+		"arrive": {"map": "MAP_UNOVA_HUMILAU_CITY", "file": "UnovaHumilauCity", "x": 23, "y": 25, "captain": [25, 25], "label": "Humilau City (Unova)"},
+		"badges": [
+			{"name": "Wave Badge", "flag": "ENGINE_UNOVA_WAVEBADGE", "leader": "Marlon"},
+			{"name": "Spooky Badge", "flag": "ENGINE_UNOVA_SPOOKYBADGE", "leader": "Shauntal"},
+			{"name": "Insect Badge", "flag": "ENGINE_UNOVA_INSECTBADGE", "leader": "Burgh"},
+			{"name": "Toxic Badge", "flag": "ENGINE_UNOVA_TOXICBADGE", "leader": "Roxie"},
+			{"name": "Basic Badge", "flag": "ENGINE_UNOVA_BASICBADGE", "leader": "Cheren"},
+			{"name": "Garnish Badge", "flag": "ENGINE_UNOVA_GARNISHBADGE", "leader": "Cilan"},
+			{"name": "Jet Badge", "flag": "ENGINE_UNOVA_JETBADGE", "leader": "Skyla"},
+			{"name": "Legend Badge", "flag": "ENGINE_UNOVA_LEGENDBADGE", "leader": "Drayden"}
+		],
+		"fly": [
+			{"name": "Humilau City", "map": "MAP_UNOVA_HUMILAU_CITY", "x": 4, "y": 28, "dot": [26, 4]},
+			{"name": "Undella Town", "map": "MAP_UNOVA_UNDELLA_TOWN", "x": 29, "y": 10, "dot": [24, 7]},
+			{"name": "Lacunosa Town", "map": "MAP_UNOVA_LACUNOSA_TOWN", "x": 9, "y": 16, "dot": [21, 3]},
+			{"name": "Lentimas Town", "map": "MAP_UNOVA_LENTIMAS_TOWN", "x": 25, "y": 14, "dot": [18, 5]},
+			{"name": "Nimbasa City", "map": "MAP_UNOVA_NIMBASA_CITY", "x": 15, "y": 24, "dot": [12, 7]},
+			{"name": "Castelia City", "map": "MAP_UNOVA_CASTELIA_CITY_SOUTH", "x": 39, "y": 8, "dot": [13, 10]},
+			{"name": "Aspertia City", "map": "MAP_UNOVA_ASPERTIA_CITY", "x": 15, "y": 24, "dot": [1, 11]},
+			{"name": "Floccesy Town", "map": "MAP_UNOVA_FLOCCESY_TOWN", "x": 7, "y": 26, "dot": [4, 12]},
+			{"name": "Virbank City", "map": "MAP_UNOVA_VIRBANK_CITY", "x": 15, "y": 10, "dot": [8, 13]},
+			{"name": "Nacrene City", "map": "MAP_UNOVA_NACRENE_CITY", "x": 13, "y": 16, "dot": [18, 10]},
+			{"name": "Striaton City", "map": "MAP_UNOVA_STRIATON_CITY", "x": 33, "y": 18, "dot": [21, 9]},
+			{"name": "Accumula Town", "map": "MAP_UNOVA_ACCUMULA_TOWN", "x": 25, "y": 12, "dot": [23, 11]},
+			{"name": "Nuvema Town", "map": "MAP_UNOVA_NUVEMA_TOWN", "x": 6, "y": 6, "dot": [25, 13]},
+			{"name": "Driftveil City", "map": "MAP_UNOVA_DRIFTVEIL_CITY", "x": 19, "y": 18, "dot": [8, 8]},
+			{"name": "Mistralton City", "map": "MAP_UNOVA_MISTRALTON_CITY", "x": 27, "y": 16, "dot": [5, 5]},
+			{"name": "Icirrus City", "map": "MAP_UNOVA_ICIRRUS_CITY_SOUTH", "x": 13, "y": 4, "dot": [8, 2]},
+			{"name": "Opelucid City", "map": "MAP_UNOVA_OPELUCID_CITY", "x": 33, "y": 24, "dot": [14, 2]},
+			{"name": "Victory Road", "map": "MAP_UNOVA_VICTORY_ROAD_ENTRANCE_NORTH", "x": 15, "y": 6, "dot": [18, 1]},
+			{"name": "Pokemon League", "map": "MAP_UNOVA_PKMN_LEAGUE_ENTRANCE", "x": 7, "y": 10, "dot": [16, 0]}
+		]
+	}
+]

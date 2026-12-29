@@ -4,9 +4,16 @@
 // pickup-ball flags (tools/gen_ball_flags.mjs) read balls the SAME way.
 
 // "<Map>_EventScript_ItemRareCandy2" -> ["rarecandy", "Rare Candy"]
-export function parseBallScript(script) {
+// `ops`: that label's own script, when the map has one. The name is only believed when the script does no more than
+// hand over that one item; a ball that gives two, or says something, runs its script.
+const QUIET = new Set(['lock', 'release', 'end', 'return', 'closemsg', 'waitmsg', 'waitstate']);
+export function parseBallScript(script, ops) {
 	const m = /_EventScript_Item(.+)$/.exec(script || '');
 	if (!m) return null;
+	if (Array.isArray(ops)) {
+		const does = ops.filter(o => !QUIET.has(o.op)), one = does[0];
+		if (does.length && (does.length > 1 || one.op !== 'finditem' || (+one.count || 1) !== 1 || parseItemConst(one.item)?.[0] !== parseBallScript(script)[0])) return null;
+	}
 	// The trailing-digit strip disambiguates repeats ("ItemRareCandy2" -> rarecandy).
 	// For a TM or HM the digits ARE the identity, so stripping them produced the id
 	// "tm" — an unsellable junk item that teaches nothing (tmMoveId needs tm<n>).
@@ -50,6 +57,6 @@ export function parseItemConst(c) {
 }
 
 // a plain pickup ball (not a scripted one) — the same test items.js loadForMap uses
-export function pickupBall(o, crystal, stem) {
-	return parseBallScript(o.script) || (crystal ? parseCrystalBall(o.script, stem) : null);
+export function pickupBall(o, crystal, stem, ops) {
+	return parseBallScript(o.script, ops) || (crystal ? parseCrystalBall(o.script, stem) : null);
 }

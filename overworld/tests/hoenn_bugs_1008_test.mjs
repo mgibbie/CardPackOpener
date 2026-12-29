@@ -42,6 +42,8 @@ const server = http.createServer(async (req, res) => {
 		if (b.action === 'ow-save') return res.end(JSON.stringify({ ok: true }));
 		return res.end(JSON.stringify({ ok: true, state: STATE, friends: [], challenges: [] }));
 	}
+	// the ferry attendant's picture comes in last: people are kept in the map's order all the same (3.)
+	if (u.endsWith('/data/people/beauty.png')) await sleep(500);
 	fs.readFile(path.join(ROOT, u), (e, d) => {
 		if (e) { res.writeHead(404); res.end('nf'); return; }
 		const t = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png' }[path.extname(u)] || 'application/octet-stream';
@@ -120,6 +122,8 @@ try {
 		});
 		A(!/ferry/i.test(r.ferry) && (r.cut || r.text), '3. facing Captain Stern runs his own script, not the FERRY menu', JSON.stringify(r).slice(0, 160));
 		// the attendant still runs the ferry
+		const two = await p.evaluate(() => window.__ow.npcs.list.filter(n => n.tx === 8 && n.ty === 10).map(n => n.ev.script));
+		A(two.length === 2 && /FerryAttendant/.test(two[0]), '3. of the two on her tile the attendant comes first, as on the map, though her picture is the last in', JSON.stringify(two));
 		const f = await p.evaluate(async () => {
 			const O = window.__ow; O.player.tx = 8; O.player.ty = 11; O.player.x = 128; O.player.y = 176; O.player.facing = 'up';
 			for (let i = 0; i < 20 && (O.dialog.blocking || O.cutscene.blocking); i++) { O.cutscene.stop?.(); O.dialog.close?.(); await new Promise(r => setTimeout(r, 50)); }

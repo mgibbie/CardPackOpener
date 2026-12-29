@@ -146,7 +146,25 @@ export class Items {
 		return `${prefix}${this.world.current.map.id}_${ev.x}_${ev.y}`;
 	}
 
-	loadForMap() {
+	// The balls are read before the map's scripts are here. One whose label only LOOKS like a pickup's, while its
+	// script does more than hand over that item, is read again: it keeps its script (ball_parse.js).
+	scriptsRead(scripts) {
+		this.scripts = scripts || {};
+		const evs = this.world.current?.map?.object_events || [];
+		if (evs.some(o => /ITEM_BALL|POKE_BALL/.test(o.graphics_id || '') && parseBallScript(o.script) && !parseBallScript(o.script, this.scripts[o.script]))) this.loadForMap();
+	}
+
+	// A scene brings on a ball that was hidden when the map's balls were read (addobject): that ball alone, so
+	// what you smashed, cut and pushed on this visit stays as it is.
+	showBall(ev) {
+		const { balls, trees, fieldObjs } = this;
+		this.loadForMap(ev);
+		const ball = this.balls.find(b => b.tx === +ev.x && b.ty === +ev.y);
+		Object.assign(this, { balls, trees, fieldObjs });
+		if (ball && !balls.some(b => b.key === ball.key && !b.hidden)) balls.push(ball);
+	}
+
+	loadForMap(shown = null) {
 		this.balls = [];
 		this.trees = [];
 		this.fieldObjs = []; // smashable rocks / cuttable trees (respawn per visit)
@@ -170,7 +188,10 @@ export class Items {
 				continue;
 			}
 			if (g.includes('CUTTABLE_TREE') || g.includes('CUT_TREE')) {
-				this.fieldObjs.push({ tx: +o.x, ty: +o.y, kind: 'cut' });
+				// a tree with its own hide flag stays cut, like the rock above. (The decomps' own trees carry
+				// FLAG_TEMP_ ones, wiped on every entry: those grow back.)
+				if (objectHiddenByFlag(o, !!map._crystal_tileset)) continue;
+				this.fieldObjs.push({ tx: +o.x, ty: +o.y, kind: 'cut', flag: /^FLAG_/.test(o.flag || '') ? o.flag : null });
 				continue;
 			}
 			if (g.includes('BOULDER')) {
@@ -190,7 +211,7 @@ export class Items {
 				// balls carry hide-flags too (scene props, story rewards): a flagged
 				// ball must not sit there grabbable — Birch's bag-scene starter
 				// balls were stacked three-deep on the lab floor
-				if (objectHiddenByFlag(o, !!map._crystal_tileset)) continue;
+				if (o !== shown && objectHiddenByFlag(o, !!map._crystal_tileset)) continue;
 				// Crystal names an item ball's script <Map><Item>; that guess is only
 				// valid on a Crystal map. Applied to Emerald/FireRed it turned EVERY
 				// scripted ball into a junk pickup named after its script: Aqua
@@ -201,7 +222,7 @@ export class Items {
 				// SINNOH's source (pokeemerald-expansion) gives every ball ONE script, Common_EventScript_FindItem, and
 				// names the item in the field the others use for a trainer's sight range
 				const expansion = o.script === 'Common_EventScript_FindItem' && /^ITEM_/.test(String(o.trainer_sight_or_berry_tree_id || '')) ? parseItemConst(o.trainer_sight_or_berry_tree_id) : null;
-				const parsed = expansion || parseBallScript(o.script) || (crystal && !own ? parseCrystalBall(o.script, this.world.current.name) : null);
+				const parsed = expansion || parseBallScript(o.script, this.scripts?.[o.script]) || (crystal && !own ? parseCrystalBall(o.script, this.world.current.name) : null);
 				if (!parsed) {
 					// not an item pickup: a SCRIPTED ball. Talking to it runs its own
 					// authored script (an encounter, a gift, a key item); the script's

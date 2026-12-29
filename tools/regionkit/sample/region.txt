@@ -1,7 +1,7 @@
 region SAMPLE after SINNOH
 	# A small region that shows every form once. It is a sample: the kit will not write it into the game.
 	sample
-	arrive Fern Town@square
+	arrive Fern Town@square, captain @18,8
 	badges FERN BADGE
 	music town sinnoh_MUS_DPP_FLOAROMA ; route sinnoh_MUS_DPP_ROUTE201 ; building sinnoh_MUS_DPP_TWINLEAF
 	music gym sinnoh_MUS_DPP_OREBURGH ; center sinnoh_MUS_DPP_POKECENTER ; mart sinnoh_MUS_DPP_SANDGEM

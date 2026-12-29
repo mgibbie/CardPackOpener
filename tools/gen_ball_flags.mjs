@@ -20,11 +20,13 @@ let balls = 0, scripted = 0;
 for (const f of fs.readdirSync(MAPS).filter(f => f.endsWith('_map.json'))) {
 	let m; try { m = JSON.parse(fs.readFileSync(path.join(MAPS, f), 'utf8')); } catch (e) { continue; }
 	const stem = f.replace(/_map\.json$/, '');
+	let scripts = null;
+	const opsOf = label => { if (!scripts) try { scripts = JSON.parse(fs.readFileSync(path.join(MAPS, '..', 'scripts', stem + '.json'), 'utf8')); } catch (e) { scripts = {}; } return scripts[label]; };
 	for (const o of m.object_events || []) {
 		const g = String(o.graphics_id || '');
 		if (!g.includes('ITEM_BALL') && !g.includes('POKE_BALL')) continue;
 		balls++;
-		if (!pickupBall(o, !!m._crystal_tileset, stem)) { scripted++; continue; }
+		if (!pickupBall(o, !!m._crystal_tileset, stem, opsOf(o.script))) { scripted++; continue; }
 		if (o.flag && o.flag !== '0' && /^(FLAG_|EVENT_)/.test(o.flag)) flags.add(o.flag);
 	}
 	for (const b of m.bg_events || []) if (b.type === 'hidden_item' && b.flag && /^(FLAG_|EVENT_)/.test(b.flag)) flags.add(b.flag);

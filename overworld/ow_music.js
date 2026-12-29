@@ -82,7 +82,9 @@ export function bgmTick() {
 	} else {
 		battle.themeHint = null;               // any finished battle clears its hint
 		const g = bgmGame(), T = BATTLE_THEMES[g], id = world.current?.map?.id;
-		want = blender.open && blender.music ? pick('ow.event', 'blender', EVENT_THEMES.blender)   // the BERRY BLENDER spins to MUS_CYCLING
+		if (S.sceneTune && S.sceneTune.map !== id) S.sceneTune = null;   // a scene's own tune stays on its map (events.js `music`)
+		want = S.sceneTune ? S.sceneTune.id
+			: blender.open && blender.music ? pick('ow.event', 'blender', EVENT_THEMES.blender)   // the BERRY BLENDER spins to MUS_CYCLING
 			: (contestMenu.open && contestMenu.st) ? pick('ow.event', 'contest', EVENT_THEMES.contest) // the stage theme carries the appeal round
 			: S.radioTune ? S.radioTune                // a tuned-in radio takes over the room's music
 			: player.surfing ? (T ? pick('ow.theme', g + '.surf', T.surf) : undefined)

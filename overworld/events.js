@@ -530,6 +530,7 @@ export class Cutscene {
 		const set = this.cur && this.cur.movedActors;
 		if (!set) return;
 		for (const a of set) {
+			if (a) a.emote = null;
 			if (!a || typeof a.moving !== 'boolean') continue;
 			a.moving = false;
 			if (typeof a.jumping === 'boolean') a.jumping = false;
@@ -538,7 +539,7 @@ export class Cutscene {
 		}
 		set.clear();
 	}
-	stop() { this._releaseActors(); this.cur = null; }
+	stop() { this._releaseActors(); const ctx = this.cur?.ctx; this.cur = null; ctx?.stopped?.(); }
 	_finish() { this._releaseActors(); const cb = this.cur?.onDone; this.cur = null; cb?.(); }
 
 	_frame() { const f = this.cur.frames; return f[f.length - 1]; }
@@ -572,9 +573,13 @@ export class Cutscene {
 		return ctx.npcById?.(who) || null;
 	}
 
+	// A step that throws ends its scene there and then (it used to hold the keys until the watchdog came, 20 s later).
+	// The error goes on to whoever started the step, as before.
+	_enter() { try { this._run(); } catch (e) { this.cur?.ctx?.broke?.(); throw e; } }
+
 	// iterative interpreter: run instant ops until one waits (msg/move/wait) or
 	// the program ends. Control flow mutates the frame stack; never recurses.
-	_enter() {
+	_run() {
 		let guard = 0;
 		while (this.cur && guard++ < 100000) {
 			const c = this.cur;
@@ -618,13 +623,14 @@ export class Cutscene {
 					const full = (ctx.partyCount?.() ?? 0) >= 6;
 					// a named gift (Crystal givepoke's nickname/OT args, givepokemail's MAIL)
 					const extra = op.nickname || op.otName || op.item ? { nickname: op.nickname, otName: op.otName, otId: op.otId, item: op.item ? itemId(op.item) : null, mail: op.mail } : null;
-					ctx.giveMon?.(speciesId(op.species), resolveValue(op.level) || 5, extra);
+					// (no level of its own, 0: in the regions past SINNOH it comes at your strongest's)
+					ctx.giveMon?.(speciesId(op.species), resolveValue(op.level) || ctx.postgameLevel?.() || 5, extra);
 					setVar('VAR_RESULT', full ? 1 : 0);   // MON_GIVEN_TO_PC : MON_GIVEN_TO_PARTY
 					break;
 				}
 				// an EGG gift (Crystal's `giveegg`) — the mon arrives unhatched, so it
 				// goes to the party/box as an egg with a step counter, not as a Pokémon
-				case 'giveegg': ctx.giveEgg?.(speciesId(op.species), resolveValue(op.level) || 5); break;
+				case 'giveegg': ctx.giveEgg?.(speciesId(op.species), resolveValue(op.level) || ctx.postgameLevel?.() || 5); break;
 				// a STATIC wild battle: Snorlax in the road, the Sudowoodo posing as a
 				// tree, the Rocket-base Voltorb. Both transpilers lost these — FireRed's
 				// `setwildbattle`/`dowildbattle` vanished outright and Crystal's
@@ -632,8 +638,9 @@ export class Cutscene {
 				// so the scripts ran the whole encounter and simply never fought. It
 				// blocks like a trainer battle, because the script reads the outcome
 				// afterwards and branches on it.
+				// (`boss`: a legendary of the regions past SINNOH, as high as a gym leader's best)
 				case 'wildbattle':
-					if (ctx.wildBattle?.(speciesId(op.species), resolveValue(op.level) || 5, op.noCatch || op.noRun ? { noCatch: !!op.noCatch, noRun: !!op.noRun } : undefined) === 'wait') {
+					if (ctx.wildBattle?.(speciesId(op.species), resolveValue(op.level) || 5, op.noCatch || op.noRun || op.boss ? { noCatch: !!op.noCatch, noRun: !!op.noRun, boss: !!op.boss } : undefined) === 'wait') {
 						this._advance(); c.sub = { kind: 'battle' }; return;
 					}
 					break;
@@ -744,9 +751,10 @@ export class Cutscene {
 					ctx.dialog.open(normalizeText(`{PLAYER} obtained the ${symbolName(d, /^DECOR_/)}!`, ctx)); this._advance(); c.sub = { kind: 'say' }; return;
 				}
 				// `multi_2_vs_2` / `multi_fixed_2_vs_2`: two trainers at once, each with a line for losing
+				// (`whoA`, `whoB`: their objects on the map; both are beaten, whichever of them you spoke to)
 				case 'battle2':
 					this._advance();
-					c.program.__tb__ = [{ op: '__battle', trainer: op.a, with: op.b }, { op: '__wontext', text: op.loseA }, { op: '__wontext', text: op.loseB }, { op: 'return' }].filter(o => o.op !== '__wontext' || o.text);
+					c.program.__tb__ = [{ op: '__battle', trainer: op.a, with: op.b, whoA: op.whoA, whoB: op.whoB, partner: op.partner }, { op: '__wontext', text: op.loseA }, { op: '__wontext', text: op.loseB }, { op: 'return' }].filter(o => o.op !== '__wontext' || o.text);
 					this._goto('__tb__', true);
 					continue;
 				case 'prompt':
@@ -873,7 +881,8 @@ export class Cutscene {
 					// the mode, and passing that built a fallback team (2026-09-30)
 					const tid = /^TRAINER_BATTLE_/.test(a[0] || '') ? (a.find(x => /^TRAINER_(?!BATTLE_)/.test(x)) || a[0]) : a[0];
 					// `canLose` (UNOVA): losing is an outcome too, the script goes on either way with 0 won / 1 lost
-					seq.push(op.canLose ? { op: '__battle', trainer: tid, canLose: true } : { op: '__battle', trainer: tid });
+					// op.partner: a TRAINER_ id who fights at your side in this one battle
+					seq.push({ op: '__battle', trainer: tid, ...(op.canLose && { canLose: true }), ...(op.partner && { partner: op.partner }) });
 					if (op.canLose) seq.push({ op: '__outcometext', win: defeat || null, lose: op.lose || null });
 					else if (defeat) seq.push({ op: '__wontext', text: defeat });
 					// a CONTINUE_SCRIPT battle goes ON to its post script and never comes
@@ -888,7 +897,7 @@ export class Cutscene {
 				}
 				case '__battle':
 					if (op.canLose) setVar('VAR_RESULT', 0);
-					if (ctx.startBattle?.(op.trainer, op.with, !!op.canLose) === 'wait') { this._advance(); c.sub = { kind: 'battle' }; return; }
+					if (ctx.startBattle?.(op.trainer, op.with, !!op.canLose, { whoA: op.whoA, whoB: op.whoB, partner: op.partner }) === 'wait') { this._advance(); c.sub = { kind: 'battle' }; return; }
 					break;
 				case '__wontext':
 					// only shown after a win; on a loss the script was already stopped
@@ -900,8 +909,22 @@ export class Cutscene {
 					break;
 				}
 				case 'say': case 'msg': ctx.dialog.open(resolveText(ctx, op.text)); this._advance(); c.sub = { kind: 'say' }; return;
-				case 'move': { const plan = this._planMove(op); if (plan) { this._advance(); c.sub = plan; return; } break; }
+				case 'move': { const plan = this._planGroup(op); if (plan) { this._advance(); c.sub = plan; return; } break; }
 				case 'wait': this._advance(); c.sub = { kind: 'wait', left: (op.frames || 16) / 60 }; return;
+				// ---- a scene's own means (the regions past SINNOH; tools/regionkit writes them) ----
+				// something over somebody's head for a moment: "!", "?", "heart", "..."
+				case 'emote': {
+					const a = this._actor(op.who); if (!a) break;
+					a.emote = EMOTES[op.kind] || '!'; this._borrow(a);
+					this._advance(); c.sub = { kind: 'emote', actor: a, left: 0.6 }; return;
+				}
+				case 'music': ctx.sceneMusic?.(op.id || null); break;   // (none: the map's own again)
+				case 'sound': if (op.id) ctx.sound?.(op.id); break;
+				case 'black': if (!ctx.black) break; ctx.black(!!op.on, c); this._advance(); c.sub = { kind: 'wait', left: 0.25 }; return;
+				// a battle in the middle of a scene, finished after a reload: everybody back to where they stood (ow_battleresume.js)
+				case 'stageback': if (ctx.stageBack?.(op.stage) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; } break;
+				case 'givemoney': ctx.giveMoney?.(numericOperand(op.amount, op.op) || 0); break;
+				case 'checkplayergender': setVar(op.store || 'VAR_RESULT', ctx.playerGender?.() ? 1 : 0); break;
 				default: break;
 			}
 			this._advance();
@@ -954,6 +977,18 @@ export class Cutscene {
 		return { actor: who, steps };
 	}
 
+	// whom this scene has moved or marked, to be handed back as they were (_releaseActors)
+	_borrow(a) { const c = this.cur; (c.movedActors || (c.movedActors = new Set())).add(a); }
+
+	// `also`: [{who, steps}], others who walk in the same op, all at once; it is over when the last of them is there.
+	// The player first: whoever follows may take the tile the player is leaving.
+	_planGroup(op) {
+		const plans = [op, ...(op.also || [])].map(o => this._planMove(o)).filter(Boolean);
+		if (plans.length < 2) return plans[0] || null;
+		const pl = this.cur.ctx.player;
+		return { kind: 'moves', plans: plans.sort((a, b) => (b.actor === pl) - (a.actor === pl)), k: 0, left: 0 };
+	}
+
 	_planMove(op) {
 		const sn = this._snSteps(op);
 		if (sn !== undefined) return sn.actor && sn.steps.length ? { kind: 'move', actor: sn.actor, steps: sn.steps, k: 0, from: null } : null;
@@ -967,22 +1002,37 @@ export class Cutscene {
 		return { kind: 'move', actor, steps, k: 0, from: null };
 	}
 
-	update(dt) {
+	update(dt) { try { this._step(dt); } catch (e) { this.cur?.ctx?.broke?.(); throw e; } }
+	_step(dt) {
 		const c = this.cur;
 		if (!c || !c.sub) return;
 		const s = c.sub;
 		if (s.kind === 'say') { if (!c.ctx.dialog.blocking) this._resume(); return; }
 		if (s.kind === 'special' || s.kind === 'battle') return; // resumed via resume()
 		if (s.kind === 'wait') { s.left -= dt; if (s.left <= 0) this._resume(); return; }
-		if (s.kind === 'move') {
+		if (s.kind === 'emote') { s.left -= dt; if (s.left <= 0) { s.actor.emote = null; this._resume(); } return; }
+		if (s.kind === 'moves') {
+			for (const w of s.plans) if (!w.done && this._walk(w, dt, s.plans)) w.done = true;
+			s.k = s.plans.reduce((n, w) => n + w.k, 0); s.left = s.plans.reduce((n, w) => n + (w.t || 0), 0);   // (what the stall watch looks at, ow_loop.js)
+			if (s.plans.every(w => w.done)) this._resume();
+			return;
+		}
+		if (s.kind === 'move' && this._walk(s, dt)) this._resume();
+	}
+
+	// one actor's plan, a frame further; true when it is through
+	_walk(s, dt, group) {
+		const c = this.cur;
+		{
 			const actor = s.actor;
 			if (s.from == null) {
-				if (s.k >= s.steps.length) return this._resume();
+				if (s.k >= s.steps.length) return true;
 				const st = s.steps[s.k];
 				if (st.mode === 'face') { if (DIRS[st.dir]) actor.facing = st.dir; s.k++; return; }
 				if (st.mode === 'noop') { s.k++; return; }
 				if (st.mode === 'delay') { s.from = 'delay'; s.t = 0; s.dur = (st.frames || 8) / 60; return; }
 				if (st.mode === 'invisible') { actor.hidden = st.v; s.k++; return; }
+				if (st.mode === 'jump' && !st.dir) { s.from = 'hop'; s.t = 0; return; }   // on the spot
 				const [dx, dy] = DIRS[st.dir] || [0, 0];
 				// only ever a real direction: a step with none used to set facing to
 				// undefined, and the next Z press (ow_input interact) or an NPC's walk
@@ -998,7 +1048,11 @@ export class Cutscene {
 				// moves on, which is what "walk up to the player" meant anyway.
 				{
 					const pl = c.ctx && c.ctx.player;
-					if (pl && actor !== pl && actor.tx + dx === pl.tx && actor.ty + dy === pl.ty) { s.k++; return; }
+					if (pl && actor !== pl && actor.tx + dx === pl.tx && actor.ty + dy === pl.ty) {
+						const his = group && group.find(w => w.actor === pl && !w.done);
+						if (!his) { s.k++; return; }
+						if (!Array.isArray(his.to) || !Array.isArray(his.from) || (his.to[0] === pl.tx && his.to[1] === pl.ty)) return;   // (he is about to leave it: wait)
+					}
 				}
 				s.from = [actor.tx, actor.ty];
 				s.to = [actor.tx + dx, actor.ty + dy];
@@ -1007,6 +1061,15 @@ export class Cutscene {
 				return;
 			}
 			if (s.from === 'delay') { s.t += dt; if (s.t >= s.dur) { s.k++; s.from = null; } return; }
+			if (s.from === 'hop') {
+				this._borrow(actor);
+				s.t = Math.min(1, s.t + dt / HOP_TIME);
+				const up = s.t < 1;
+				if (typeof actor.jumping === 'boolean') { actor.jumping = up; actor.moveT = up ? s.t : 0; }   // (the player: engine.js draws the arc)
+				else actor.py = actor.ty * META - (up ? Math.round(Math.sin(s.t * Math.PI) * 8) : 0);
+				if (!up) { s.k++; s.from = null; }
+				return;
+			}
 			if (!Array.isArray(s.from) || !Array.isArray(s.to)) { s.k++; s.from = null; return; } // malformed step: skip, never throw mid-scene
 			s.t += dt / (s.dur || STEP_TIME.walk);
 			const p = Math.min(1, s.t);
@@ -1016,14 +1079,14 @@ export class Cutscene {
 			// interrupted scene can hand it back instead of stranding them (_releaseActors)
 			if (typeof actor.moving === 'boolean') {
 				actor.moving = p < 1;
-				if (p < 1) (c.movedActors || (c.movedActors = new Set())).add(actor);
+				if (p < 1) this._borrow(actor);
 			}
 			if (p >= 1) {
 				actor.tx = s.to[0]; actor.ty = s.to[1];
 				actor.px = actor.tx * META; actor.py = actor.ty * META;
 				actor.updateElevation?.();   // (the player's: led up a cliff, you stand at its height)
 				s.k++; s.from = null;
-				if (s.k >= s.steps.length) this._resume();
+				if (s.k >= s.steps.length) return true;
 			}
 		}
 	}
@@ -1055,6 +1118,10 @@ const COMMON_MOVEMENTS = {
 	Common_Movement_WalkInPlaceFasterLeft: [{ mode: 'face', dir: 'left' }], Common_Movement_WalkInPlaceFasterUp: [{ mode: 'face', dir: 'up' }],
 	Common_Movement_WalkInPlaceFasterRight: [{ mode: 'face', dir: 'right' }], Common_Movement_WalkInPlaceFasterDown: [{ mode: 'face', dir: 'down' }],
 };
+
+// what may stand over somebody's head, and the words for it
+const EMOTES = { '!': '!', exclaim: '!', '?': '?', question: '?', heart: 'heart', '...': '...', dots: '...' };
+const HOP_TIME = 0.27;   // a jump on the spot (jump_in_place: 16 frames)
 
 function rawStep(st) {
 	if (!st || st.mode !== 'raw') return [st];

@@ -30,13 +30,13 @@ export function namesOf(ctx, units) {
 		maps: Object.fromEntries(units.map(u => [u.mapId, u.stem])), layouts: [...new Set(units.filter(u => u.ground.own).map(u => u.layoutId))].sort(),
 	};
 }
-/** What the engine needs to know of the region as a whole (E4). */
+/** What the engine needs to know of the region as a whole: a row of overworld/regions_extra.json, shut until somebody opens it there. */
 export function regionFile(ctx, units) {
 	const r = ctx.region, a = r.arrive, u = units.includes(ctx.arriveUnit) ? ctx.arriveUnit : null;
 	const led = new Map(); for (const x of units) for (const row of x.rows) if (row.leader) led.set(norm(x.badgeName || ctx.places.get(norm(x.place))?.unit.badgeName || ''), { row, u: x });
 	return JSON.stringify({
-		region: r.name, stem: r.stem, after: r.after,
-		arrive: u ? { map: u.mapId, file: u.stem, x: a.at[0], y: a.at[1], ...(a.captainAt ? { captain: a.captainAt } : {}), label: u.path } : null,
+		region: r.name, stem: r.stem, after: r.after, open: false,
+		arrive: u ? { map: u.mapId, file: u.stem, x: a.at[0], y: a.at[1], captain: a.captainAt, label: `${u.path} (${r.stem})` } : null,
 		badges: r.badges.map(b => { const l = led.get(norm(b.name)); return { name: b.name, flag: ctx.N.badge(b.n), map: l?.u.mapId || null, leader: l?.row.name || null }; }),
 		fly: units.filter(x => x.fly).map(x => { const [fx, fy] = x.at(x.fly.node, x.fly.spot); return { name: x.path, map: x.mapId, x: fx, y: fy }; }),
 		centers: units.flatMap(x => x.rows.filter(w => w.nurse).map(w => ({ map: x.mapId, x: w.x, y: w.y + 2 }))),

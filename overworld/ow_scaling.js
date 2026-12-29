@@ -8,7 +8,7 @@ import * as Story from './events.js';
 import { battle, cutscene, evolution, hud, world } from './ow_core.js';
 import { offerNickname } from './ow_screens.js';
 import { S } from './ow_state.js';
-import { B_OUTCOME_CAUGHT, B_OUTCOME_LOST, B_OUTCOME_RAN, B_OUTCOME_WON } from './ow_story.js';
+import { B_OUTCOME_CAUGHT, B_OUTCOME_LOST, B_OUTCOME_RAN, B_OUTCOME_WON, stageKept } from './ow_story.js';
 import { addCaught, leadMon, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
@@ -40,8 +40,11 @@ export function inJohKanto() { return /^MAP_JOHKANTO_/.test(world.current?.map?.
 // which is mapped onto the same bands under your lead (see WILD_UNDER_LEAD / ROUTE_UNDER_LEAD below).
 export function inSinnoh() { return /^MAP_SINNOH_/.test(world.current?.map?.id || ''); }
 const SINNOH_BANDS = { wild: { lo: 2, hi: 55 }, route: { lo: 4, hi: 60 } };
-// UNOVA comes after the last League: nothing there has a level of its own. A trainer's team stands at your strongest,
-// its ace 1 above; a boss's team 1 above and its ace 2. Never more, a rematch included.
+// The regions past SINNOH come after the last League: nothing there has a level of its own. A trainer's team stands at
+// your strongest, its ace 1 above; a boss's team 1 above and its ace 2. Never more, a rematch included.
+export const POSTGAME_REGIONS = ['UNOVA', 'KALOS', 'ALOLA', 'GALAR', 'HISUI', 'PALDEA', 'RANSEI'];
+const POSTGAME_MAP = new RegExp('^MAP_(' + POSTGAME_REGIONS.join('|') + ')_');
+export function inPostgame() { return POSTGAME_MAP.test(world.current?.map?.id || ''); }
 export function inUnova() { return /^MAP_UNOVA_/.test(world.current?.map?.id || ''); }
 export function unovaFoeLevel(boss, ace) { return postgameLevel((boss ? 1 : 0) + (ace ? 1 : 0)); }
 // the region whose battles are levelled off your lead, or null
@@ -76,7 +79,7 @@ function partyLead() { return Math.max(1, ...((S.party || []).filter(Boolean).ma
 const WILD_BAND = { lo: 50, hi: 78 };
 const WILD_UNDER_LEAD = { weakest: 20, strongest: 5 };
 export function wildEncounterLevel(level) {
-	if (inUnova()) return postgameLevel(Math.floor(Math.random() * 3));
+	if (inPostgame()) return postgameLevel(Math.floor(Math.random() * 3));
 	const region = scaledRegion();
 	if (!region) return level;   // guarded HERE, not at the call site
 	const lead = partyLead();
@@ -276,6 +279,7 @@ function staticObjIndex() {
 	return i >= 0 ? i : null;
 }
 // opts.noCatch (UNOVA's last room): a stand-in nobody can catch, so it is not the legendary of that name you may meet later
+// opts.boss (the regions after it): one of a kind, which stands as high as a boss and has a legendary's music
 export function startScriptedWildBattle(species, level, opts) {
 	if (!species || !battle.data?.species?.[species]) return 'skip';
 	if (!S.party || !leadMon(S.party) || battle.blocking) return 'skip';
@@ -283,8 +287,8 @@ export function startScriptedWildBattle(species, level, opts) {
 	// or beaten either way, the script's battle doesn't happen (nothing to fight)
 	const leg = opts?.noCatch ? null : scriptLegendFor(species);
 	if (leg && Story.getFlag(leg.flag)) { S.lastBattleOutcome = B_OUTCOME_RAN; return 'skip'; }
-	const legend = !!leg || (inUnova() && species === 'genesect') || (inSinnoh() && SINNOH_LEGENDS.includes(species));
-	if (inUnova()) level = legend ? postgameLevel(2) : wildEncounterLevel(level);
+	const legend = !!leg || !!opts?.boss || (inUnova() && species === 'genesect') || (inSinnoh() && SINNOH_LEGENDS.includes(species));
+	if (inPostgame()) level = legend ? postgameLevel(2) : wildEncounterLevel(level);
 	else if (legend) level = scaleLegendaryLevel(level);
 	else if (inSinnoh()) level = wildEncounterLevel(level);   // (DRIFLOON, SPIRITOMB, a honey tree's: they stood at Lv 22 where the grass beside them was yours)
 	Dex.markSeen(species);
@@ -295,7 +299,7 @@ export function startScriptedWildBattle(species, level, opts) {
 	// Power Plant's ELECTRODE item on the floor, unfought (2026-10-06, Instinct).
 	const frames = cutscene.bookmark(1);
 	battle.endSpec = frames
-		? { kind: 'static', map: world.current?.name || null, frames, obj: staticObjIndex(), ...(leg ? { legendFlag: leg.flag } : {}) }
+		? { kind: 'static', map: world.current?.name || null, frames, obj: staticObjIndex(), ...stageKept(), ...(leg ? { legendFlag: leg.flag } : {}) }
 		: { kind: 'wild' };
 	if (legend) battle.themeHint = 'legendary';
 	battle.start(S.party, species, level, result => {

@@ -3,7 +3,7 @@ import { Cursor, refuse } from './grammar.mjs';
 import { falls } from './features.mjs';
 import { memory, readTeam, saveTeam } from './forms.mjs';
 import { key, norm } from './names.mjs';
-import { Play, choice, copy, fresh, plain } from './play.mjs';
+import { Play, TOKEN, choice, copy, fresh, plain } from './play.mjs';
 import { both, flagIs, not, startOf } from './states.mjs';
 
 const strs = (n, from = 1) => { const c = new Cursor(n); c.i = from; const s = c.strs(); return s; };
@@ -63,9 +63,10 @@ function trade(ctx, u, row) {
 	t.nickname ||= t.give.toUpperCase().slice(0, 10);
 	for (const k of row.trade.kids) {
 		const w = norm(k.toks[0]?.v); if (!['ask', 'no', 'done'].includes(w)) refuse(k, 'T2', 'under a trade write: ask "...", no "..." or done "..."');
-		const said = strs(k); said.forEach(s => plain(k, s)); (t.words ||= {})[w] = said.join('\n\n');
+		const said = strs(k).map(s => s.replace(/\{(\w+)\}/g, (m, x) => (x === 'player' ? TOKEN.player : refuse(k, 'T7', `${m}: under a trade only {player} can be said`))));
+		said.forEach(s => plain(k, s)); t[w] = said.join('\n\n');
 	}
-	if (t.words) falls(ctx, row.trade, 'tradeWords', 'the engine says its own words');
+	if (t.ask || t.no || t.done) falls(ctx, row.trade, 'tradeWords', 'the engine says its own words');
 	u.trades.push({ id: ctx.N.own(`${ctx.R}_${key(u.path)}_${row.words}`, row.trade.toks, row.trade, `the trade with ${row.name}`), row: t, who: `${u.stem}:${row.label}` });
 }
 
@@ -73,17 +74,14 @@ function trainer(ctx, u, row) {
 	const p = new Play(ctx, u, row.label, row.words, { row }), b = p.b, st = fresh(), two = row.first, [A, B] = row.node.trainers;
 	const line = (w, i) => p.speech(row[w].node || row.node, st, row[w][i]);
 	const meet = line('meet', 0), lost = line('lost', 0), after = `${row.label}_After`, open = { op: 'branch', kind: 'goto', cond: never(ctx), label: after };
-	const single = { op: 'trainerbattle', args: [A.id, meet, lost] };
-	if (two) {
-		b.emit({ op: 'msg', text: meet }, { op: 'msg', text: line('meet', 1) }, { op: 'battle2', a: A.id, b: B.id, loseA: lost, loseB: line('lost', 1) });
-		b.goto(after); b.shut = false; b.emit({ op: 'end' });
-	}
-	// the always-true branch behind the fight is what the engine runs at every later talk
-	b.emit(single, open, { op: 'end' });
+	// what stands behind the fight is what the engine runs at every later talk: the always-true branch, or a pair's goto.
+	// Each of a pair has a script of his own, for either may be the one who sees you
+	const both = two && [{ op: 'msg', text: meet }, { op: 'msg', text: line('meet', 1) }, { op: 'battle2', a: A.id, b: B.id, whoA: row.local, whoB: two.local, loseA: lost, loseB: line('lost', 1) }];
+	if (two) { b.emit(...both); b.goto(after); } else b.emit({ op: 'trainerbattle', args: [A.id, meet, lost] }, open, { op: 'end' });
 	b.start(after); b.emit({ op: 'call', label: `${u.stem}_EventScript_People` });
-	const talk = `${row.label}_Talk`;
+	const talk = `${row.label}_Talk`; let flag = null;
 	if (row.won) {
-		const flag = memory(ctx, row.won, ctx.N.flag(u.path, row.words, 'WON')), kids = under(row.won);
+		flag = memory(ctx, row.won, ctx.N.flag(u.path, row.words, 'WON')); const kids = under(row.won);
 		b.branch({ flag, state: true }, talk);
 		Object.assign(p, { mark: [{ op: 'setflag', flag }], guard: true }); p.mode = p.modeOf(kids) === 'give' ? 'give' : 'end';
 		const e = p.list(kids, fresh(), false); if (e) { p.note(e); p.finish(row.won, e); }
@@ -93,18 +91,20 @@ function trainer(ctx, u, row) {
 	if (row.rematch) rematch(ctx, u, p, row);
 	const [mine, his] = split(row.talk);
 	p.body(mine, fresh(), row.talk, row.name); b.commit();
-	if (two) second(ctx, u, row, his || mine);
+	if (two) second(ctx, u, row, his || mine, both, flag);
 }
 /** `talk "A" & "B"` */
 function split(n) {
 	const i = n.toks.findIndex(t => t.t === 'sym' && t.v === '&');
 	return i < 0 ? [under(n), null] : [under({ ...n, toks: n.toks.slice(0, i), kids: [] }), under({ ...n, toks: [n.toks[0], ...n.toks.slice(i + 1)], kids: [] })];
 }
-/** The other one of two: an ordinary person whose word starts the same fight, and who has his own talk after. */
-function second(ctx, u, row, talk) {
+/** The other one of two: the same fight, his own talk after. What `won:` hands over comes from the first one's script. */
+function second(ctx, u, row, talk, both, flag) {
 	const r = row.first, p = new Play(ctx, u, r.label, r.words, { row: r }), b = p.b, later = b.fresh('Talk');
-	b.branch({ trainer: row.node.trainers[0].id, state: true }, later); b.goto(row.label);
-	b.start(later); b.emit({ op: 'faceplayer' }); p.body(talk, fresh(), row.talk, r.name); b.commit();
+	b.emit(...both); b.goto(later);
+	b.start(later); b.emit({ op: 'call', label: `${u.stem}_EventScript_People` });
+	if (flag) b.branch({ flag, state: false }, `${row.label}_After`);
+	b.emit({ op: 'faceplayer' }); p.body(talk, fresh(), row.talk, r.name); b.commit();
 }
 /** `rematch daily, team A, B` with `ask "..."` and `beaten "..."` under it. */
 function rematch(ctx, u, p, row) {

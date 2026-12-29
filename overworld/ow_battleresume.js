@@ -143,7 +143,7 @@ function resumeEndHandler(end, savedMap) {
 		if (talker) S.lastTalkedNpc = talker;
 		if (!staticBattleOutcome(result, end.legendFlag || null)) return;
 		if (cutscene.blocking || !end.frames || end.map !== world.current?.name) { saveParty(S.party); return; }
-		const ok = cutscene.runFrom(S.mapScripts, end.frames, cutsceneCtx(talker, end.frames[0].label), () => { saveParty(S.party); });
+		const ok = goOn(S.mapScripts, end, cutsceneCtx(talker, end.frames[0].label));
 		if (!ok) saveParty(S.party);
 	};
 	if (kind === 'tower') return result => {   // the TRAINER TOWER: its script goes on from the battle, counting from where it was
@@ -175,6 +175,7 @@ function resumeEndHandler(end, savedMap) {
 			S.lastBattleOutcome = B_OUTCOME_WON;
 			const t = trainers.list.find(x => x.ev?.script === end.script);
 			if (t) trainers.markDefeated(t);
+			trainers.list.filter(x => end.scripts2?.includes(x.ev?.script)).forEach(x => trainers.markDefeated(x));   // (the other of a pair)
 			saveParty(S.party);
 			for (const id of end.beat || []) setTrainerBeaten(id, true);   // what goto_if_defeated reads
 			if (end.script) onTrainerDefeated(end.script, { silent: true });
@@ -221,13 +222,17 @@ function resumeEndHandler(end, savedMap) {
 	return result => wildBattleEnd(result, !!(safari.on && safariZoneOf(world.current?.map?.id)));
 }
 
+// the script from where the battle left it; before that, if the battle kept them, its people to where they stood
+function goOn(program, end, ctx) {
+	const all = end.stage ? { ...program, __stage__: [{ op: 'stageback', stage: end.stage }] } : program;
+	return cutscene.runFrom(all, end.stage ? [...end.frames, { label: '__stage__', i: 0 }] : end.frames, ctx, () => { saveParty(S.party); });
+}
 // run a scripted battle's remaining script (strainerContinuation, ow_story.js) —
 // only on the map it started on, and only when nothing else is running
 export function resumeScriptAfterBattle(end, talker) {
 	if (!end || !Array.isArray(end.rest) || !Array.isArray(end.frames) || !end.frames.length) return false;
 	if (cutscene.blocking || end.map !== world.current?.name) return false;
-	const program = { ...S.mapScripts, __tbresume__: end.rest };
-	const ok = cutscene.runFrom(program, end.frames, cutsceneCtx(talker || null, end.frames[0].label), () => { saveParty(S.party); });
+	const ok = goOn({ ...S.mapScripts, __tbresume__: end.rest }, end, cutsceneCtx(talker || null, end.frames[0].label));
 	if (!ok) console.warn('[battle-resume] the script after the battle could not be resumed', end.frames.map(f => f.label).join(' > '));
 	return ok;
 }

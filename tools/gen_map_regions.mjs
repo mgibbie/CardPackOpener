@@ -45,13 +45,15 @@ const ROOTS = [
 	['HOENN', 'MAP_SEALED_CHAMBER_OUTER_ROOM'],
 ];
 // regions that live in their own id namespace — claimed before any walk runs
-const PREFIXED = [['JOHKANTO', /^MAP_JOHKANTO_/], ['SINNOH', /^MAP_SINNOH_/], ['UNOVA', /^MAP_UNOVA_/]];
+// the regions past Sinnoh: the engine's own table of them
+const EXTRA = JSON.parse(fs.readFileSync('overworld/regions_extra.json', 'utf8')).map(r => r.region);
+const PREFIXED = ['JOHKANTO', 'SINNOH', ...EXTRA].map(r => [r, new RegExp(`^MAP_${r}_`)]);
 // clone_region.mjs output: MAP_<NAME>_... for a name that isn't a known region
 for (const id of Object.keys(index)) {
 	const m = /^MAP_([A-Z0-9]+)_/.exec(id);
 	if (!m) continue;
 	const p = m[1];
-	if (['PALLET', 'NEW', 'JOHKANTO', 'SINNOH', 'UNOVA'].includes(p)) continue;
+	if (['PALLET', 'NEW', 'JOHKANTO', 'SINNOH', ...EXTRA].includes(p)) continue;
 	if (/^HOENN\d+$/.test(p) || /^KANTO\d+$/.test(p) || /^JOHTO\d+$/.test(p)) {
 		if (!PREFIXED.some(([n]) => n === p)) PREFIXED.push([p, new RegExp('^MAP_' + p + '_')]);
 	}

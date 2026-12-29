@@ -99,6 +99,7 @@ export async function loadMapScripts(stem) {
 		S.mapScripts = { ...scr, ...S.mapScripts };
 		S.mapStrings = { ...str, ...sinnohStrings(pal.map), ...S.mapStrings };
 	}
+	items.scriptsRead(S.mapScripts);
 }
 
 // fire-and-forget: warm the sprites a battle on THIS map would need (party
@@ -163,7 +164,7 @@ export async function refreshMapContent(label, fell = false) {
 	await loadMapScripts(world.current.name);
 	hud.textContent = world.current.map.name || label;
 	// classic sliding area-name banner on entering a new OUTDOOR area (not buildings)
-	if (world.current.map.map_type !== 'MAP_TYPE_INDOOR' && !world.current.map.indoor) showAreaBanner(world.current.map.name);
+	if (world.current.map.map_type !== 'MAP_TYPE_INDOOR' && !world.current.map.indoor) showAreaBanner(world.current.map.title || world.current.map.name);   // (`title`: a place's own name, without its region's)
 	// arriving on a Fly-destination map registers it so you can fly back later
 	markFlyPoint(world.current.map.id);
 	savePos();

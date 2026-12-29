@@ -16,7 +16,7 @@ const HELP = `node tools/regionkit/cli.mjs <region folder> [Place ...]   into a 
    --assume a,b  as if the engine had these parts (see features.mjs)
  describe <region folder> <Place>       what is there, in words
  spots <LAYOUT_ID> [region folder]      the named spots and a letter map
- words <list> [some letters]            what there is: pictures music classes items moves species abilities layouts`;
+ words <list> [some letters]            what there is: pictures music sounds classes items moves species abilities layouts`;
 
 export async function main(argv, say = console.log) {
 	const o = {}, rest = [];
