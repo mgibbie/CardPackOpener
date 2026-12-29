@@ -539,7 +539,7 @@ export class Cutscene {
 		}
 		set.clear();
 	}
-	stop() { const ctx = this.cur?.ctx; this._releaseActors(); this.cur = null; ctx?.stopped?.(); }
+	stop() { this._releaseActors(); const ctx = this.cur?.ctx; this.cur = null; ctx?.stopped?.(); }
 	_finish() { this._releaseActors(); const cb = this.cur?.onDone; this.cur = null; cb?.(); }
 
 	_frame() { const f = this.cur.frames; return f[f.length - 1]; }
