@@ -1,0 +1,76 @@
+{
+ "name": "KalosVictoryRoad_Room1",
+ "about": "one great flight of stairs, four wide, climbs from the mouth of the cave through four galleries to a hall under the roof; the galleries bend round a black lake, and beyond it the way comes down again by turns to the west",
+ "kind": "cave",
+ "sheet": ["hoenn", "Cave"],
+ "moves": ["surf", "smash"],
+ "like": "VictoryRoad_1F",
+ "shelves": [
+  {"points": [[3, 3], [3, 12], [11, 12], [11, 8], [17, 8], [17, 14], [27, 14], [27, 8], [26, 8], [26, 7], [25, 7], [25, 3], [23, 3], [23, 2], [6, 2], [6, 3]], "narrow": true},
+  {"points": [[3, 3], [3, 10], [10, 10], [10, 7], [18, 7], [18, 12], [27, 12], [27, 8], [26, 8], [26, 7], [25, 7], [25, 3], [23, 3], [23, 2], [6, 2], [6, 3]], "narrow": true},
+  {"points": [[3, 3], [3, 8], [9, 8], [9, 6], [19, 6], [19, 10], [27, 10], [27, 8], [26, 8], [26, 7], [25, 7], [25, 3], [23, 3], [23, 2], [6, 2], [6, 3]], "narrow": true},
+  {"points": [[3, 3], [3, 5], [20, 5], [20, 8], [26, 8], [26, 7], [25, 7], [25, 3], [23, 3], [23, 2], [6, 2], [6, 3]], "narrow": true}
+ ],
+ "stamps": [
+  {"what": "way out", "door": [22, 19], "name": "south-door"},
+  {"what": "way out", "door": [3, 15], "name": "west-door"},
+  {"what": "rocks", "x": 27, "y": 16},
+  {"what": "rocks", "x": 19, "y": 17},
+  {"what": "rocks", "x": 26, "y": 9},
+  {"what": "rocks", "x": 18, "y": 13},
+  {"what": "rocks", "x": 27, "y": 13},
+  {"what": "rocks", "x": 3, "y": 7},
+  {"what": "rocks", "x": 8, "y": 13},
+  {"what": "tall rock", "x": 12, "y": 16},
+  {"what": "crystal blue", "x": 18, "y": 2},
+  {"what": "crystal blue", "x": 22, "y": 2},
+  {"what": "crystal blue", "x": 8, "y": 2},
+  {"what": "crystal blue", "x": 11, "y": 2},
+  {"what": "boulder", "x": 25, "y": 4},
+  {"what": "boulder", "x": 3, "y": 11},
+  {"what": "rocks", "x": 10, "y": 4},
+  {"what": "crystal blue", "x": 14, "y": 2},
+  {"what": "rocks", "x": 13, "y": 3}
+ ],
+ "blocks": [
+  {"x": 7, "y": 16, "what": "smash"},
+  {"x": 8, "y": 16, "what": "smash"}
+ ],
+ "trainers": [
+  {"x": 17, "y": 4, "who": "SINNOH_ACE_TRAINER_F", "faces": "right", "sees": 4},
+  {"x": 25, "y": 16, "who": "SINNOH_ACE_TRAINER_M", "faces": "left", "sees": 4},
+  {"x": 8, "y": 9, "who": "BLACK_BELT", "faces": "left", "sees": 4},
+  {"x": 7, "y": 18, "who": "BATTLE_GIRL", "faces": "up", "sees": 3}
+ ],
+ "items": [
+  {"x": 4, "y": 19, "item": "DUSK_BALL"}
+ ],
+ "hidden": [
+  {"x": 12, "y": 18, "item": "X_ATTACK"}
+ ],
+ "marks": {"ace-trainer-alanza": [17, 4], "ace-trainer-bence": [25, 16], "black-belt-markus": [8, 9], "battle-girl-veronique": [7, 18], "dusk-ball": [4, 19], "hidden-x-attack": [12, 18], "ambush-1": [21, 17], "ambush-2": [15, 4], "ambush-3": [6, 14]},
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCmmmmmmmmmmmmmmmmmmCCCCCC",
+  "CCCmmmmmmmmmmmmmmmmmmmmmmmCCCC",
+  "CCCmmmmmmmmmmmmmmmmmmmmmmmCCCC",
+  "CCCmSSmmmmmmmmmmmmmmmmmmmmCCCC",
+  "CCCmmmmmmmmmmmmmmmmmmmmmmmCCCC",
+  "CCCmmmmmmmmmmmmmmmmmmmmmmmmCCC",
+  "CCCmmmmSSmmmmmmmmmmmmSSSSmmmCC",
+  "CCCmmmmmmmmmwwwwwmmmmSSSSmmmCC",
+  "CCCmSSmmmmmmwwwwwmmmmSSSSmmmCC",
+  "CCCmmmmmmmmmwwwwwmmmmSSSSmmmCC",
+  "CCCmmmmSSmmmwwwwwmmmmSSSSmmmCC",
+  "CC...ggg.CCwwwwwwmmmmSSSSmmmCC",
+  "CC...ggg.CCwwwwwwmmmmSSSSmmmCC",
+  "CC...ggg.CCwwwwwwwww........CC",
+  "CCCCCCC..CC..wwwwwwwgggggg...C",
+  "CCCC......CC.wwwww..gggggg...C",
+  "CCCC......CCC.......gggggg..CC",
+  "CCCC.....CCCCCCCCC.........CCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

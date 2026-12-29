@@ -1,0 +1,39 @@
+{
+ "name": "KalosKiloudeCity_Station",
+ "about": "the end of the line: the track stops at the buffers under the wall, the platform goes round behind them, and the way out leads between two columns through the ticket gates",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosStation", "Building"],
+ "stamps": [
+  {"what": "coach", "x": 0, "y": 2},
+  {"what": "coach with an open door", "x": 4, "y": 2, "name": "train"},
+  {"what": "back of the train", "x": 8, "y": 2},
+  {"what": "buffer stop", "x": 13, "y": 3},
+  {"what": "arched window", "x": 2, "y": 0},
+  {"what": "board of departures", "x": 6, "y": 0},
+  {"what": "arched window", "x": 12, "y": 0},
+  {"what": "plant by the wall", "x": 16, "y": 1},
+  {"what": "bench", "x": 1, "y": 8},
+  {"what": "bench", "x": 13, "y": 8},
+  {"what": "plant", "x": 0, "y": 8},
+  {"what": "plant", "x": 16, "y": 8},
+  {"what": "column", "x": 5, "y": 7},
+  {"what": "column", "x": 11, "y": 7},
+  {"what": "ticket gates", "x": 6, "y": 8},
+  {"what": "mat", "x": 8, "y": 11, "name": "mat"}
+ ],
+ "marks": {"quiz-lady": [4, 7], "vs-recorder-man": [12, 7], "conductor": [7, 6], "traveller": [15, 4]},
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  "qqqqqqqqqqqqqqqff",
+  "rrrrrrrrrrrrrqqff",
+  "rrrrrrrrrrrrrqqff",
+  "eeeeeeeeeeeeeeeff",
+  "fffffffffffffffff",
+  ".................",
+  ".................",
+  ".................",
+  "XX.............XX",
+  "XXXXX.......XXXXX"
+ ]
+}

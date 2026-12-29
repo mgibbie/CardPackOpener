@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_POKEMON_LEAGUE_RADIANT_CHAMBER","spots":{"champion":[9,11],"challenger":[9,13]},"doors":{"north-door":{"at":[[9,7]],"from":"up"},"mat":{"at":[[8,18],[9,18],[10,18]],"from":"down"}},"areas":{},"edges":{}}

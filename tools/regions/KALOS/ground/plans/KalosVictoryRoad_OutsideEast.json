@@ -1,0 +1,92 @@
+{
+ "name": "KalosVictoryRoad_OutsideEast",
+ "about": "a stage of grey stone stands on three arches out over the valley, half of its pillars gone, and the rival waits on it; past it stairs go up to a terrace and back over the whole way to the north door",
+ "kind": "wild place",
+ "sheet": ["hoenn", "KalosHills"],
+ "moves": ["smash"],
+ "like": "Route114",
+ "shelves": [
+  {"points": [[0, 0], [0, 21], [8, 21], [8, 17], [23, 17], [23, 21], [31, 21], [31, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 20], [7, 20], [7, 17], [24, 17], [24, 20], [31, 20], [31, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 19], [6, 19], [6, 17], [25, 17], [25, 19], [31, 19], [31, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 18], [5, 18], [5, 17], [26, 17], [26, 18], [31, 18], [31, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 13], [7, 13], [7, 9], [26, 9], [26, 11], [31, 11], [31, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 12], [6, 12], [6, 8], [27, 8], [27, 10], [31, 10], [31, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 3], [10, 3], [10, 5], [18, 5], [18, 3], [31, 3], [31, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 2], [11, 2], [11, 4], [17, 4], [17, 2], [31, 2], [31, 0]], "narrow": true}
+ ],
+ "things": {"arches under the stage": {"ids": [[884, 884, 884, 884, 884, 884, 884, 884, 884, 884, 884, 884, 884, 884], [899, 882, 882, 882, 882, 882, 882, 882, 882, 882, 882, 882, 882, 898], [899, 884, 885, 886, 884, 884, 885, 886, 884, 884, 885, 886, 884, 898], [null, 894, 895, 896, 897, 894, 895, 896, 897, 894, 895, 896, 897, null], [null, 898, null, null, 899, 898, null, null, 899, 898, null, null, 899, null]]}, "pillar of the old stage": {"ids": [[893, 893], [899, 898], [899, 898]]}, "stump of a pillar": {"ids": [[893, 893], [899, 898]]}, "broken wall": {"ids": [[null, 893, 893, 893, 893], [893, 882, 882, 882, 882]]}, "arch of the old stage": {"ids": [[893, 893, 893, 893], [884, 885, 886, 884], [894, 895, 896, 897], [898, null, null, 899]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 0, 0, 1]]}},
+ "stamps": [
+  {"what": "arches under the stage", "x": 9, "y": 17},
+  {"what": "pillar of the old stage", "x": 8, "y": 13},
+  {"what": "pillar of the old stage", "x": 22, "y": 13},
+  {"what": "stump of a pillar", "x": 9, "y": 10},
+  {"what": "stump of a pillar", "x": 21, "y": 10},
+  {"what": "stump of a pillar", "x": 0, "y": 14},
+  {"what": "cave mouth", "door": [2, 13], "name": "west-cave"},
+  {"what": "cave mouth", "door": [14, 5], "name": "north-cave"},
+  {"what": "arch of the old stage", "x": 0, "y": 4},
+  {"what": "broken wall", "x": 27, "y": 5},
+  {"what": "boulder", "x": 11, "y": 14},
+  {"what": "boulder", "x": 19, "y": 12},
+  {"what": "stump of a pillar", "x": 8, "y": 6},
+  {"what": "stump of a pillar", "x": 20, "y": 6},
+  {"what": "boulder", "x": 7, "y": 5},
+  {"what": "boulder", "x": 22, "y": 4},
+  {"what": "boulder", "x": 16, "y": 22},
+  {"what": "boulder", "x": 18, "y": 22}
+ ],
+ "blocks": [
+  {"x": 1, "y": 8, "what": "smash"},
+  {"x": 2, "y": 8, "what": "smash"},
+  {"x": 27, "y": 4, "what": "smash"}
+ ],
+ "items": [
+  {"x": 1, "y": 16, "item": "PP_UP"},
+  {"x": 1, "y": 7, "item": "GARCHOMPITE"},
+  {"x": 30, "y": 4, "item": "ZINC"},
+  {"x": 19, "y": 4, "item": "MAX_ELIXIR"},
+  {"x": 29, "y": 14, "item": "QUICK_BALL"}
+ ],
+ "hidden": [
+  {"x": 7, "y": 5, "item": "REVIVE"},
+  {"x": 22, "y": 4, "item": "PRETTY_WING"}
+ ],
+ "trainers": [
+  {"x": 6, "y": 15, "who": "LITTLE_GIRL", "faces": "left", "sees": 3},
+  {"x": 26, "y": 6, "who": "HEX_MANIAC", "faces": "left", "sees": 4}
+ ],
+ "people": [
+  {"x": 28, "y": 14, "who": "SINNOH_ACE_TRAINER_M", "faces": "left"}
+ ],
+ "areas": {"rival-trigger": [15, 10, 15, 16]},
+ "marks": {"pp-up": [1, 16], "garchompite": [1, 7], "zinc": [30, 4], "max-elixir": [19, 4], "quick-ball": [29, 14], "hidden-revive": [7, 5], "hidden-pretty-wing": [22, 4], "fairy-tale-girl-corinne": [6, 15], "hex-maniac-raziah": [26, 6], "ranger-healer": [28, 14], "rival-stands": [18, 14], "rival-comes-from": [21, 14], "ambush-1": [25, 16], "ambush-2": [4, 10]},
+ "plan": [
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "....,,,...mmmmmmmmm.............",
+  "..........mmmmmmmmm.............",
+  "..........,,,,..,,,,...f........",
+  ".....,....,,,,.,,,,....f........",
+  ".....,mmmmmmmmmmmmmmmmmmSSmmmmmm",
+  "...,,,mmmmmmmmmmmmmmmmmmSSmmmmmm",
+  "n..,,,mm.....####.......11mmmmmm",
+  "n..,,,mm....######......1111mmmm",
+  "mmmmSSmm..########......11111.ff",
+  "mmmmSSmm..#.,#########..11111.ff",
+  "..111111..#..#########....,11..n",
+  "..111111..############..,,,,,,.n",
+  "..111111..############..,,,,,,..",
+  ".........mmmmmmmmmmmmmm.,,,,,,..",
+  "mmmmmmmmmqqqqqqqqqqqqqqmmmmmmmmm",
+  "mmmmmmmmmqqqqqqqqqqqqqqmmmmmmmmm",
+  "mmmmmmmmmqqqqqqqqqqqqqqmmmmmmmmm",
+  "mmmmmmmmmqqqqqqqqqqqqqqmmmmmmmmm",
+  "TTq....qqqqqqqqqqqqqqqqq....qqTT",
+  "TT..uuuuuuuuuuu....uuuuuuuuuu.TT",
+  "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+ ]
+}

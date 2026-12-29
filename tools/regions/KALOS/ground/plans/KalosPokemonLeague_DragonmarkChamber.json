@@ -1,0 +1,37 @@
+{
+ "name": "KalosPokemonLeague_DragonmarkChamber",
+ "about": "a narrow hall between columns opens into a wide one, where two stone dragons sit on either side of the leader's floor and look down on whoever comes along the carpet",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosLeague", "Building"],
+ "stamps": [
+  {"what": "column on dragon", "x": 5, "y": 1},
+  {"what": "column on dragon", "x": 11, "y": 1},
+  {"what": "column on dragon", "x": 3, "y": 12},
+  {"what": "column on dragon", "x": 13, "y": 12},
+  {"what": "stone dragon", "x": 0, "y": 4},
+  {"what": "stone dragon", "x": 12, "y": 4},
+  {"what": "column on dragon", "x": 5, "y": 11},
+  {"what": "column on dragon", "x": 11, "y": 11},
+  {"what": "wide mat", "x": 7, "y": 16, "name": "mat"}
+ ],
+ "marks": {"leader": [8, 5], "challenger": [8, 8]},
+ "plan": [
+  "DDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDDD",
+  "ddddddddddddddddd",
+  "ddddd4444444ddddd",
+  "ddddd4444444ddddd",
+  "ddddd4444444ddddd",
+  "ddddd4444444ddddd",
+  "ddddd44rrr44ddddd",
+  "dd44444rrr44444dd",
+  "dd44444rrr44444dd",
+  "dddddddrrrddddddd",
+  "XXXddddrrrddddXXX",
+  "XXXddddrrrddddXXX",
+  "XXXddddrrrddddXXX",
+  "XXXddddrrrddddXXX",
+  "XXXdddddddddddXXX"
+ ]
+}

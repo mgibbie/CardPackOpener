@@ -1,0 +1,27 @@
+{
+ "name": "KalosRoomSafariMeadow",
+ "about": "a round meadow shut in by trees: one tree stands in the middle on pale grass, the wild grass grows in a ring round it",
+ "kind": "wild place",
+ "sheet": ["hoenn", "KalosTown"],
+ "moves": [],
+ "things": {"worn way out": {"ids": [[36, 36, 36, 36]], "solid": [[0, 0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0], [3, 0]], "about": "the gap in the trees, worn: one leaves by walking down"}},
+ "stamps": [
+  {"what": "worn way out", "x": 6, "y": 12, "name": "way-out"}
+ ],
+ "marks": {"tree": [8, 7], "friend": [10, 8]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTn",
+  "TTTTTTTTTTTTTTTTn",
+  "TTTT..f..f..TTTTn",
+  "TTTT;;;;;;;;TTTTn",
+  "TT.;;;llll;;;.TTn",
+  "TT.;;llllll;;.TTn",
+  "TT.;;llTTll;;.TTn",
+  "TT.;;llTTll;;.TTn",
+  "TT.,,llllll,,.TTn",
+  "TTTT,,llll,,TTTTn",
+  "ffTTf.llll.fTTffn",
+  "TTTTTTllllTTTTTTn",
+  "TTTTTTllllTTTTTTn"
+ ]
+}

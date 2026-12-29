@@ -1,0 +1,30 @@
+{
+ "name": "KalosBattleMaison_Stage",
+ "about": "a stage with the curtain up: a castle by moonlight behind, a star on the boards, an apron that stands out into the seats",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosMaison", "Building"],
+ "stamps": [
+  {"what": "painted scene, a castle by moonlight", "x": 4, "y": 1},
+  {"what": "curtain drawn to the left", "x": 1, "y": 1},
+  {"what": "curtain drawn to the right", "x": 13, "y": 1},
+  {"what": "star on the boards", "x": 5, "y": 5},
+  {"what": "steps to the stage", "x": 7, "y": 9},
+  {"what": "mat", "x": 7, "y": 12, "name": "mat"}
+ ],
+ "marks": {"chatelaine": [8, 5], "challenger": [8, 7], "second-chatelaine": [10, 5], "partner": [6, 7]},
+ "plan": [
+  "MMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWM",
+  "MbbbbbbbbbbbbbbbM",
+  "MbbbbbbbbbbbbbbbM",
+  "MbbbbbbbbbbbbbbbM",
+  "MbbbbbbbbbbbbbbbM",
+  "MeeebbbbbbbbbeeeM",
+  "Maa.eee...eee.aaM",
+  "Maaaa.......aaaaM",
+  "Maaaa.......aaaaM",
+  "MMMMMMM..MMMMMMMM"
+ ]
+}

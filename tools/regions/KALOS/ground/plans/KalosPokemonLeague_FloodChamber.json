@@ -1,0 +1,32 @@
+{
+ "name": "KalosPokemonLeague_FloodChamber",
+ "about": "two high walls of standing water with a narrow lane between them; behind it the leader's floor, a basin, and water that comes down the wall in three places",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosLeague", "Building"],
+ "stamps": [
+  {"what": "waterfall into standing water", "x": 0, "y": 0},
+  {"what": "waterfall into standing water", "x": 14, "y": 0},
+  {"what": "waterfall", "x": 7, "y": 0},
+  {"what": "wide mat", "x": 7, "y": 16, "name": "mat"}
+ ],
+ "marks": {"leader": [8, 6], "challenger": [8, 8]},
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  "mmmmwwuuuuuwwmmmm",
+  "mmmmwwuuuuuwwmmmm",
+  "mmmmw2222222wmmmm",
+  "mmmmw2222222wmmmm",
+  "mmmmw2222222wmmmm",
+  "mmmmw2222222wmmmm",
+  "mmmmmmmwwwmmmmmmm",
+  "mmmmmmmwwwmmmmmmm",
+  "mmmmmmmwwwmmmmmmm",
+  "mmmmmmmwwwmmmmmmm",
+  "nnnnnnnwwwnnnnnnn",
+  "nnnnnnnwwwnnnnnnn",
+  "wwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwww"
+ ]
+}
