@@ -298,6 +298,11 @@ export function hmReq(region, hmId) {
 	return HM_GATE[regionKey(region)]?.[hmId] || 0;
 }
 
+// FLY goes to any place you have been in any region, so it is earned once: the badges one region asks for it, in any
+// region, and it works from all of them (the owner, 2026-12-29). By the ground under you, as the other moves are, a
+// Champion who stepped off the boat in Sinnoh could not fly home until its fourth badge.
+export const flyEarned = () => REGIONS.some(r => count(r) >= hmReq(r, 'fly'));
+
 export function isChampion(region) { return !!state().champion[regionKey(region)]; }
 export function crown(region) {
 	const rk = regionKey(region);

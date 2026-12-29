@@ -1,6 +1,7 @@
 // services.js — Pokemon Center nurses/PCs and Poke Mart clerks, placed
 // programmatically per map id (ported from MapObjects.lua).
 import { getImage, META } from './engine.js';
+import { captainAt } from './sailings.js';
 
 // FireRed-layout centers: nurse at (7,2) (counter row 3), PC console at (12,2)
 const FR_CENTERS = [
@@ -249,9 +250,10 @@ function specFor(mapId) {
 			solid: [[1, 3], [1, 4]],
 		};
 	}
-	// SANDGEM TOWN has no harbour: the ferry that brought you is one sailor on the east side of town
-	if (mapId === SINNOH_FERRY.map) {
-		const [x, y] = SINNOH_FERRY.at;
+	// a region the S.S. ANNE sails to: her captain in its arrival town, harbour or not (sailings.js)
+	const port = captainAt(mapId);
+	if (port) {
+		const [x, y] = port.captain;
 		return { sprites: [{ img: 'sailor', tx: x, ty: y }], zones: [{ kind: 'ferry', tiles: [[x, y]] }], solid: [[x, y]] };
 	}
 	// harbor maps: talking to the sailor (or the dockside) offers the ferry
@@ -261,7 +263,6 @@ function specFor(mapId) {
 	return null;
 }
 
-export const SINNOH_FERRY = { map: 'MAP_SINNOH_SANDGEM_TOWN', at: [28, 11] };
 // region-hopping ferry: dock map -> the other two destinations
 export const FERRY_PORTS = {
 	'MAP_SSANNE_EXTERIOR': 'Vermilion Harbor (Kanto)',

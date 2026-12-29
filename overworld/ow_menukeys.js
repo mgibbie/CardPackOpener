@@ -4,6 +4,7 @@ import { choiceKey, choiceMenu } from './choice.js';
 import { betsPanelOpen } from './ow_bets.js';
 import { phoneKey, phoneMenu } from './phone.js';
 import * as Badges from './badges.js';
+import { HOME_PORT, SAILINGS, captainAt, offeredFrom } from './sailings.js';
 import * as Bag from './bag.js';
 import { statsFor } from './battle.js';
 import * as BUI from './ow_menuskin.js';   // the menus' Balatro-style kit (battleui's API; the battle scene keeps battleui.js)
@@ -82,6 +83,8 @@ export const FERRY_DESTS = [
 	{ label: 'Vermilion Harbor (Kanto)', file: 'SSAnne_Exterior' },
 	{ label: 'Olivine Port (Johto)', file: 'OlivinePort' },
 	{ label: 'Slateport Harbor (Hoenn)', file: 'SlateportCity_Harbor' },
+	// the regions the S.S. ANNE sails to, Sinnoh first (sailings.js: one row a region)
+	...SAILINGS.map(s => ({ label: s.label, file: s.file, x: s.x, y: s.y, sailing: s, requires: () => Badges.isChampion(s.after) })),
 	// post-game island routes — a champion's SEAGALLOP / EON ferry to the orphaned lairs
 	{ label: 'Sevii Islands (Seagallop)', file: 'OneIsland', requires: () => Badges.isChampion('KANTO') },
 	{ label: 'Southern Island (Eon)', file: 'SouthernIsland_Exterior', requires: () => Badges.isChampion('HOENN') },
@@ -99,17 +102,13 @@ export const FERRY_DESTS = [
 	// you simply walk aboard. regionparity_test asserts Scott's cameo is armed in
 	// the corridor; until now that was a map nobody could stand on.
 	{ label: 'S.S. Tidal (Hoenn liner)', file: 'SSTidalCorridor' },
-	// SINNOH, the region after JohKanto: it opens on JohKanto's crown (RED beaten), and the ferry lands you in
-	// SANDGEM TOWN by PROF. ROWAN's lab, where its story starts. The sailor on Sandgem's east side sails back.
-	{ label: 'Sandgem Town (Sinnoh)', file: 'SinnohSandgemTown', x: 12, y: 11, requires: sinnohOpen },
 ];
-// Sinnoh opens to the trainer who has beaten JohKanto's Champion (the owner, 2026-11-15)
-export function sinnohOpen() { return Badges.isChampion('JOHKANTO'); }
 // the destinations offered from here: the same list for the menu's rows and its keys
 // (the rows used to skip only the dock you're on, the keys the locked ones too, so
 // a highlighted SEVII ISLANDS sailed to the S.S. TIDAL — playtest 2026-10-08)
 // (a SEAGALLOP sailor opens the same menu with his own list: ferryMenu.list)
-export const ferryDests = () => ferryMenu.list || FERRY_DESTS.filter(d => d.file !== world.current.name && (!d.requires || d.requires()));
+export const ferryDests = () => ferryMenu.list || offeredFrom(world.current.name, FERRY_DESTS);
+export const FERRY_ROWS = 7;   // (rows on screen at once: a longer list scrolls with the selection)
 
 // THE SEAGALLOP, from a Sevii harbor. Every island's sailor ends in
 // `goto EventScript_ChooseDestFrom(One|Two)Island` / `..FromIsland` (pokefirered
@@ -158,14 +157,17 @@ function ferryKey(k) {
 	const dests = ferryDests();
 	if (k === 'ArrowUp') ferryMenu.idx = (ferryMenu.idx + dests.length - 1) % dests.length;
 	if (k === 'ArrowDown') ferryMenu.idx = (ferryMenu.idx + 1) % dests.length;
+	// ◄► (a pad's shoulders, the list's own arrows): a screenful at a time
+	if (k === 'ArrowLeft') ferryMenu.idx = Math.max(0, ferryMenu.idx - FERRY_ROWS);
+	if (k === 'ArrowRight') ferryMenu.idx = Math.min(dests.length - 1, ferryMenu.idx + FERRY_ROWS);
 	if (k === 'x' || k === 'Escape') { ferryMenu.open = false; ferryMenu.list = null; }
 	if (k === 'z' || k === 'Enter') {
 		const dest = dests[ferryMenu.idx];
-		const seagallop = !!ferryMenu.list;
+		const seagallop = !!ferryMenu.list, anne = world.current.name === HOME_PORT || !!captainAt(world.current.map.id);
 		ferryMenu.open = false; ferryMenu.list = null;
 		moveToMap(dest.file, dest.x, dest.y).then(() => arrivalLine(seagallop
 			? `The SEAGALLOP sets sail...\n\nWelcome to ${dest.label}!`
-			: `The ferry sets sail...\n\nWelcome to ${dest.label}!`));
+			: `The ${anne ? 'S.S. ANNE' : 'ferry'} sets sail...\n\nWelcome to ${dest.label}!`));
 	}
 }
 // inter-region PORTAL destination menu (opened from a portal pad). dests = the two

@@ -16610,6 +16610,7 @@ tm_learnsets.json
 townmap/hoenn.png
 townmap/johto.png
 townmap/kanto.png
+townmap/sevii.png
 townmap/sinnoh.png
 trainer_teams.json
 trainers.json

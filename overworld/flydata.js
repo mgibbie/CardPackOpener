@@ -157,6 +157,8 @@ export const POS = {
 export const IMG = {
 	kanto: { file: 'townmap/kanto.png', w: 240, h: 160 },
 	johkanto: { file: 'townmap/kanto.png', w: 240, h: 160 },
+	// FireRed's three Sevii screens on one sea (tools/build_sevii_townmap.py, which prints SEVII_PX)
+	sevii: { file: 'townmap/sevii.png', w: 336, h: 232 },
 	johto: { file: 'townmap/johto.png', w: 160, h: 144 },
 	hoenn: { file: 'townmap/hoenn.png', w: 240, h: 160 },
 	// Sinnoh's is its source's own region map (tools/build_hoenn_townmap.py --region=sinnoh)
@@ -184,6 +186,10 @@ const HOENN_PX = {
 	MAP_EVER_GRANDE_CITY: [228, 84], MAP_BATTLE_FRONTIER_OUTSIDE_EAST: [172, 124],
 };
 // Sinnoh: read off the assembled art, each on its baked town marker
+const SEVII_PX = {
+	MAP_ONE_ISLAND: [14, 56], MAP_TWO_ISLAND: [78, 64], MAP_THREE_ISLAND: [150, 88], MAP_FOUR_ISLAND: [200, 14],
+	MAP_FIVE_ISLAND: [304, 70], MAP_SIX_ISLAND: [210, 154], MAP_SEVEN_ISLAND: [114, 178],
+};
 const SINNOH_PX = {
 	MAP_SINNOH_TWINLEAF_TOWN: [28, 132], MAP_SINNOH_SANDGEM_TOWN: [44, 124], MAP_SINNOH_JUBILIFE_CITY: [40, 108],
 	MAP_SINNOH_CANALAVE_CITY: [12, 104], MAP_SINNOH_OREBURGH_CITY: [68, 112], MAP_SINNOH_FLOAROMA_TOWN: [44, 84],
@@ -195,6 +201,7 @@ const SINNOH_PX = {
 // marker pixel for a town within its region image, or null if the region has no art
 export function markerPx(region, mapId) {
 	if (region === 'johto') return JOHTO_PX[mapId] || null;
+	if (region === 'sevii') return SEVII_PX[mapId] || null;
 	if (region === 'hoenn') return HOENN_PX[mapId] || null;
 	if (region === 'sinnoh') return SINNOH_PX[mapId] || null;
 	if (region === 'kanto' || region === 'johkanto') {
@@ -207,3 +214,15 @@ export function markerPx(region, mapId) {
 // which region a fly-dest map belongs to (for auto-selecting the starting tab)
 export const REGION_OF = {};
 for (const r of REGION_ORDER) for (const t of FLY[r]) REGION_OF[t.map] = r;
+
+// The page a map belongs on, fly point or not (a route, a cave, a house): a region whose maps carry its name
+// (MAP_SINNOH_..., and every region after it) is known by it; the shared three go by `home`, the region you are in.
+export function regionPage(mapId, home) {
+	const id = String(mapId || '');
+	if (REGION_OF[id]) return REGION_OF[id];
+	const own = REGION_ORDER.find(r => id.startsWith(`MAP_${r.toUpperCase()}_`));
+	if (own) return own;
+	if (/^MAP_(ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN)_ISLAND/.test(id)) return 'sevii';
+	const h = String(home || '').toLowerCase();
+	return ['kanto', 'johto', 'hoenn'].includes(h) ? h : 'kanto';
+}
