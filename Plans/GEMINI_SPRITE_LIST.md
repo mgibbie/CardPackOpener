@@ -1,13 +1,38 @@
-# Sprites to make with Gemini (later)
+# Sprites made with Gemini: who is drawn and who is left
 
-Owner, 2026-12-29: "make me a list of missing gym leader sprites so we can make them with Gemini later also", and "figuring out who should be the gym leader in each Ransei city". Nothing here has been generated yet.
+Owner, 2026-12-29: "make me a list of missing gym leader sprites so we can make them with Gemini later also", and "figuring out who should be the gym leader in each Ransei city". Then: spend what is left of the $100 on them, gym leaders first, and stop at the cap.
 
-**In short**
+## Where it stands (2026-12-29)
 
-- **93 people need a new overworld sheet.** 25 of them are gym leaders: all 17 of Ransei's and all 8 of Paldea's. Start with those.
-- Every gym leader of Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola (captains and kahunas) and Galar, and every clan leader and warden of Hisui, already has a usable sheet. See "Free".
+- **41 of 96 people have a sheet: all 25 gym leaders and 16 others.** 55 are left (52 needed, 3 optional).
+- **The Google account is out of credit** (its answer: HTTP 402). Nobody else can be drawn until the owner adds some in Google AI Studio, under Billing.
+- **Money:** $96.39 of the $100 cap is spent, **$3.61 is left**. The other 55 need about $2 (28 pictures at about 7 cents), so the cap is enough.
+- The sheets are **not in the game yet**. They have been looked at enlarged, front, back, side and every step, but not on a map in the running game.
+
+| | Good | Fair |
+|---|---|---|
+| Ransei leaders (17) | Oichi, Hideyoshi, Motonari, Motochika, Ginchiyo, Shingen, Kenshin, Ujiyasu, Masamune, Nene, Kotaro, Ieyasu, Mitsuhide, No, Nobunaga | Yoshimoto, Yoshihiro |
+| Paldea leaders (8) | Katy, Kofu, Larry, Ryme, Tulip, Grusha | Brassius, Iono |
+| Others (16) | Rika, Poppy, Hassel, Geeta, Crispin, Lacey, Drayton, Okuni, Hanzo, Tadakatsu | Amarys, Keiji, Plumeria, Nita, Evelyn, Dana |
+
+Weak in all of them: the arms do not swing, and from the side Drayton, Katy, Kotaro, Lacey, Larry, Mitsuhide, Okuni and Poppy take very small steps.
+
+**Left, in the order to draw them** (the names are the ones the tool knows):
+
+1. Bosses: `morgan,sordward,shielbert,honey`
+2. Team Star: `giacomo,mela,atticus,ortega,eri`
+3. Paldea's story: `nemona,penny,arven,clavell,clive,sada,turo,jacq,raifort,tyme,salvatore,saguaro,dendra,miriam,kieran,kieran_champion,carmine,perrin,briar,ogre_clan_a,ogre_clan_b,muramasa,cyrano`
+4. Ransei's rivals and villains: `ranmaru,yukimura,hero,heroine,mitsunari,kiyomasa,masanori`
+5. Story people, Alola to Hisui: `wicke,dulse,zossie,phyco,soliera,sina,dexio,emma,peonia,ball_guy,ginter,vessa`
+6. `az`, alone and last: he gets a frame 32 wide, still 32 tall (the tool makes that; the game has not been tried with it)
+7. Optional: `snacksworth,kieran_festival,carmine_festival`
+
+**How to go on:** `node tools/sprites/people.mjs --names morgan,sordward,shielbert,honey`. It draws two people a picture, writes every call in the ledger, skips whoever is drawn, and stops at the cap. The top of that file says how it works, where things go and how to mend a sheet for free. Point `SPRITE_SPEND` at the real ledger and `PEOPLE_WORK` / `PEOPLE_REFS` at the folder with the earlier answers and the reference pictures. They are not in git; without a ledger the tool refuses to draw.
+
+## About the list
+
+- Every gym leader of Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola (captains and kahunas) and Galar, and every clan leader and warden of Hisui, already had a usable sheet. See "Free".
 - No trainer in the overworld game has a separate battle portrait. If you want those too, that is a second list as long as this one.
-- The sprite budget has about $5 left of its $100 cap, so this needs a new cap from the owner first.
 
 **What one sheet is:** the walking sheet the overworld uses: nine 16x32 frames in one row (standing and two steps, facing down, up and left; right is left mirrored). 16 colours at most, drawn like Emerald's people. AZ needs a taller frame. Colours below were judged by eye from art, so check each result against official pictures.
 
@@ -41,100 +66,102 @@ Ransei is played as a gym region, so each of the 17 kingdoms gets one leader. Th
 
 Two of these are design choices, easy to change: Aurora has no ruler of its own in the story (the player holds it), so it goes to Oichi; and Nobunaga is both the last gym and the Champion. If you would rather not meet him twice, Ranmaru can lead Dragnor.
 
-## Needs Gemini
+## The people
+
+Marked (DRAWN, ...) = has a sheet. No mark = still to draw. "Look" is what the drawing was asked for; if a picture and the text differ, the picture is right.
 
 ### 1. Ransei gym leaders (17)
 
-- **Oichi**: Gym leader 1, Normal. Aurora. Partner: Jigglypuff, ace Wigglytuff. 
+- **Oichi** (DRAWN, good): Gym leader 1, Normal. Aurora. Partner: Jigglypuff, ace Wigglytuff. 
   Look: Draw Rank I. Adult, young, slim, fair skin. Dark red-brown hair in one long side ponytail, magenta bow with gold flower. Short pink shoulder cape with gold crests over white long-sleeved kimono top, navy and gold sash; pink skirt, white socks, sandals (skirt length and shoes suggested). Stands out: long red ponytail behind a pink cape. #8A3A40 #F1699E #F4F2F1 #3A4A8C #E3C361. Rank II: hair in two big loops, gold tiara, big pink chest bow, ribbon arch over head.
-- **Hideyoshi**: Gym leader 2, Fire. Ignis. Partner: Monferno, ace Infernape; rematch Reshiram. 
+- **Hideyoshi** (DRAWN, good): Gym leader 2, Fire. Ignis. Partner: Monferno, ace Infernape; rematch Reshiram. 
   Look: Draw Rank II. Adult, short and wiry, tan, big grin, thin moustache. Black-and-gold helmet with a fan of gold spikes like sun rays, short dark hair. Red-orange scarf, cream armour, purple and bronze sleeves; dark trousers, brown boots (suggested). Stands out: gold sunburst helmet, 5 rays. #E0A642 #C53602 #FDF2CC #1A1311 #D99A66. Rank I: gold helmet with curled monkey-ear sides, mustard scarf, orange striped vest, flame-like cloth tail.
-- **Motonari**: Gym leader 3, Grass. Greenleaf. Partner: Servine, ace Serperior. 
+- **Motonari** (DRAWN, good): Gym leader 3, Grass. Greenleaf. Partner: Servine, ace Serperior. 
   Look: Draw Rank II. Adult, average build, tan, light stubble. Messy dark green hair, white peaked hat with gold and orange plume. Huge pointed yellow collar, green cape-coat, gold epaulettes, cream double-breasted front; cream trousers, black boots (suggested). Stands out: yellow collar wider than his head. #43673A #FEEA38 #FDFDE7 #2F4A2C #C79A2E. Rank I: tall black court cap, white-to-navy coat with orange and black panels.
-- **Motochika**: Gym leader 4, Water. Fontaine. Partner: Dewott, ace Samurott. 
+- **Motochika** (DRAWN, good): Gym leader 4, Water. Fontaine. Partner: Dewott, ace Samurott. 
   Look: Draw Rank II. Adult, tall, lean, pale, green face mark. Blond fringe over one eye, royal-blue spiky hair behind. White and blue long coat open on bare chest, gold chain, gold spiked gauntlet on one arm; black trousers, black boots (suggested). Stands out: blond front, blue back hair. #376CC4 #E0C878 #F5F4EF #1D1C1E #D0B048. Rank I: white fringe, dark spikes, white fur collar, teal and gold sash, chains.
-- **Ginchiyo**: Gym leader 5, Electric. Violight. Partner: Luxio, ace Luxray. 
+- **Ginchiyo** (DRAWN, good): Gym leader 5, Electric. Violight. Partner: Luxio, ace Luxray. 
   Look: Draw Rank I. Adult, slim, upright, light tan skin. Short dark brown hair flicking out, white and gold headpiece with two tall ear points. White and pale-lilac plate armour with gold lightning stars, black undersleeves, white cape, dark red sash; white armoured boots (suggested). Stands out: two white points and white cape. #FBFAFB #B7A0B8 #F7C610 (shadow #AD7B10) #4A2E30 #6A2434. Rank II: gold crown with tall blades, gold and white armour, navy cape.
-- **Yoshimoto**: Gym leader 6, Bug. Chrysalia. Partner: Pineco, ace Forretress. 
+- **Yoshimoto** (DRAWN, fair: the side hair is a tall dark mass): Gym leader 6, Bug. Chrysalia. Partner: Pineco, ace Forretress. 
   Look: Draw Rank I. Adult, plump. White-painted round face, red cheek dots, dot eyebrows, tiny moustache; tall black court hat with red cord. Lilac robe, wide green and white sleeves, red-orange bow at waist, gold and orange fan; dark green wide trousers, black shoes (shoes suggested). Stands out: white face under tall black hat. #C8A3D5 #FBFAF8 #232124 #2F5040 #E86A40. Rank II: curled hat with gold crown, high purple collar, two big red-gold fans.
-- **Yoshihiro**: Gym leader 7, Fighting. Pugilis. Partner: Gurdurr, ace Conkeldurr. 
+- **Yoshihiro** (DRAWN, fair: the body is muddled from the side): Gym leader 7, Fighting. Pugilis. Partner: Gurdurr, ace Conkeldurr. 
   Look: Draw Rank I. Large, very broad old man, brown skin. White hair, big white moustache and sideburns, red headband with gold medal. Cream-white barrel armour, one bare shoulder, red chain across body, big pink-mauve metal gauntlets, olive sash; grey armour skirt, dark boots (suggested). Stands out: wide block shape, fill the 16 px width. #E8E0E4 #BB98AB #923F44 #A56B43 #6A5A24. Rank II: huge round white and red shoulder and gauntlets with gold rings.
-- **Shingen**: Gym leader 8, Ground. Terrera. Partner: Rhyperior (partner and ace); rematch Groudon. 
+- **Shingen** (DRAWN, good): Gym leader 8, Ground. Terrera. Partner: Rhyperior (partner and ace); rematch Groudon. 
   Look: Draw Rank I. Large, heavy, tan skin. Enormous shaggy white mane, two gold horns, red mask over upper face, white moustache. Red sleeveless robe over dark red armour, gold armband, red gourd-shaped war fan with four white squares; dark red trousers, brown boots (suggested). Stands out: white mane, gold horns, red face. #982013 #3B1511 #EFF9E4 #C79A3A #463423. Rank II: red mane with white streaks, white horns, gold flame crown.
-- **Kenshin**: Gym leader 9, Psychic. Illusio. Partner: Gallade (partner and ace); rematch Mewtwo. 
+- **Kenshin** (DRAWN, good): Gym leader 9, Psychic. Illusio. Partner: Gallade (partner and ace); rematch Mewtwo. 
   Look: Draw Rank II. Adult, tall, stern, pale. White hood hiding hair, two small wing-like tufts, black and gold visor band. Big purple mantle with gold fringe, white armour, purple and gold bracers, red sash; white armour skirt, dark boots (boots suggested). Stands out: white hood over purple mantle. #F6F6FA #6B4A7B (light #8C69AA) #C7A36A #B02A30 #1C1719. Rank I: plain white hood and scarf, silver brow band, white plate armour, black sleeves, teal-blue sash.
-- **Ujiyasu**: Gym leader 10, Rock. Cragspur. Partner: Boldore, ace Gigalith. 
+- **Ujiyasu** (DRAWN, good): Gym leader 10, Rock. Cragspur. Partner: Boldore, ace Gigalith. 
   Look: Draw Rank I. Adult, tall, broad shoulders, tan, chin stubble. Neck-length swept-back brown hair, black headband with gold plate. Open bright red coat with black and gold shoulder guard, black mesh shirt, black gloves, sword-cane; black trousers and boots (suggested). Stands out: red coat with one big black-gold shoulder block. #B81414 #1A1718 #C79A5A #5A3E24 #C08A5A. Rank II: orange scarf, bronze-black shoulder plates with gold wings, blue hexagon lining.
-- **Masamune**: Gym leader 11, Flying. Avia. Partner: Rufflet, ace Braviary. 
+- **Masamune** (DRAWN, good): Gym leader 11, Flying. Avia. Partner: Rufflet, ace Braviary. 
   Look: Draw Rank I. Adult, young, slim, light tan, smirk, thin black beard along jaw and chin. Black samurai helmet with big lopsided gold crescent, dark brown hair over one eye. Black coat with gold piping and green collar, grey-white front; black trousers, black boots (suggested). Stands out: gold crescent touching both frame edges. #1C1718 #C59C41 #698E44 #C2B6A8 #5A3428. Rank II: crescent with white and red feathers, white plume, green cape with gold eagle shoulder.
-- **Nene**: Gym leader 12, Poison. Viperia. Partner: Golbat, ace Crobat. 
+- **Nene** (DRAWN, good): Gym leader 12, Poison. Viperia. Partner: Golbat, ace Crobat. 
   Look: Draw Rank II. Adult, slim, light skin, brown eyes. Short auburn bob, two very long bat ears. Blue scarf, white shoulder plates, orange-gold wrap top, purple and teal sash, large blue bat-wing cape; blue skirt over dark leggings, tan boots (suggested). Stands out: bat ears and bat-wing cape. #6471B8 #CC944E #BA633D #5A3A78 #F0F1F1. Rank I: one small bat-ear ornament, gold bodice, navy sleeves, no wings.
-- **Kotaro**: Gym leader 13, Dark. Yaksha. Partner: Zorua, ace Zoroark. 
+- **Kotaro** (DRAWN, good): Gym leader 13, Dark. Yaksha. Partner: Zorua, ace Zoroark. 
   Look: Draw Rank I. Adult, tall, thin, grey-white skin, red face marks. Huge flame-red ponytail with teal bead, black and red forehead guard. Mint-green scarf, black mesh ninja suit, striped armour on one arm, metal claws, mint sash; black trousers, split-toe boots (suggested). Stands out: crimson hair against mint scarf. #980D24 #1E181C #ADDEC6 #B8B0B8 #686A65. Rank II: larger mane, fox-ear mask, white fur collar, black and red spiked shoulders.
-- **Ieyasu**: Gym leader 14, Steel. Valora. Partner: Aggron (partner and ace); rematch Registeel. 
+- **Ieyasu** (DRAWN, good): Gym leader 14, Steel. Valora. Partner: Aggron (partner and ace); rematch Registeel. 
   Look: Draw Rank I. Large, sturdy, tan, black goatee. Silver helmet with one tall central blade, side wings, gold laurel ring. Dark grey chest plate with gold circles and yellow band, white and blue shoulder guards, black gloves; grey armour skirt, metal boots (suggested). Stands out: tall silver blade, 4-5 px. #E0BC34 #BFB7AA #43383C #404F9A #1E171A. Rank II: white armour with cyan glow, huge gold laurel leaves behind back, blue scarf and cape.
-- **Mitsuhide**: Gym leader 15, Ice. Nixtorm. Partner: Lapras (partner and ace); rematch Articuno. 
+- **Mitsuhide** (DRAWN, good): Gym leader 15, Ice. Nixtorm. Partner: Lapras (partner and ace); rematch Articuno. 
   Look: Draw Rank II. Adult, tall, slim, very pale. Long dark purple hair, topknot with cyan ice-crystal spikes. One huge gold and white shoulder guard with cyan snowflake, purple coat, white ribbed front, white glove, slate-blue cape with lilac lining; indigo-blue trousers and dark boots (suggested, a sliver of blue shows at the waist). Stands out: cyan ice spikes and one huge shoulder plate. #34253A #693C98 #E0BD5B #52C8DC #F3F1EE. Rank I: hair tied back, one huge blue shoulder guard with cyan ring, dark coat with gold trim.
-- **No**: Gym leader 16, Ghost. Spectra. Partner: Misdreavus, ace Mismagius. 
+- **No** (DRAWN, good): Gym leader 16, Ghost. Spectra. Partner: Misdreavus, ace Mismagius. 
   Look: Draw Rank II. Adult, tall, slim, very pale, dark mauve-brown hair. Wide purple witch hat with red-gold ornament and gold ribbon. Purple high-necked dress, large gold bow, white-to-purple draped sleeves, long black gloves; long purple skirt, black shoes (skirt and shoes suggested). Stands out: witch hat, same outline as Mismagius. #975D9E #3C213B #CA8F26 #F3EAE9 #A01838. Rank I: spiky updo with side curl, magenta and black kimono, purple sash, gold rope.
-- **Nobunaga**: Gym leader 17 and Champion, Dragon. Dragnor (Champion battle in the Infinite Tower). Partner: Hydreigon (gym ace); Champion ace shiny Rayquaza; rematch Zekrom. 
+- **Nobunaga** (DRAWN, good): Gym leader 17 and Champion, Dragon. Dragnor (Champion battle in the Infinite Tower). Partner: Hydreigon (gym ace); Champion ace shiny Rayquaza; rematch Zekrom. 
   Look: Draw Rank II. Adult, tall, broad, light tan, moustache and small goatee. Black hair in high spiky topknot with a gold tie. High purple and gold collar lined red, black armour with gold edges, purple coat with two gold bands and gold chest medal; black trousers and boots (suggested). Stands out: topknot above tall red-purple collar. #5E3290 #1D1920 #C1A063 #A82A10 #E0A878. Rank I: clean-shaven, red cord with tassel, open black vest, purple, gold and cream robe off one shoulder.
 
 ### 2. Paldea gym leaders (8)
 
-- **Katy**: Gym leader, Bug. Cortondo. Partner: Teddiursa (Bug Tera); Ursaring in the rematch. 
+- **Katy** (DRAWN, good): Gym leader, Bug. Cortondo. Partner: Teddiursa (Bug Tera); Ursaring in the rematch. 
   Look: Adult, soft rounded build, fair skin. Huge puffy cream baker's hat almost shoulder-wide, pale mint hair under it with one small side braid. White puff-sleeve blouse, long pale gloves, long brown apron-skirt, white shoes. Colours: hat #FDFCFA / #C8C2B5, hair #7BB594, skirt #714A3C / #46362F, skin #FEDED4.
-- **Brassius**: Gym leader, Grass. Artazon. Partner: Sudowoodo (Grass Tera). 
+- **Brassius** (DRAWN, fair: young and round, not gaunt; the first to draw again): Gym leader, Grass. Artazon. Partner: Sudowoodo (Grass Tera). 
   Look: Thin gaunt adult, pale skin, tired eyes. Messy olive-green bush of hair. Tight high-necked wine-red top with yellow-green thorns, one loose grey-white sleeve, high-waisted brown-black trousers, olive-brown shoes, coiled grey thorny whip at the hip. Colours: hair #828238 / #4A4F35, top #620838 / #9D4373, trousers #554540 / #342732, whip #B5B9BC, skin #FFE6DE.
-- **Iono**: Gym leader and streamer, Electric. Levincia. Partner: Mismagius (Electric Tera) is the ace; Bellibolt is her signature Pokémon. 
+- **Iono** (DRAWN, fair: the long sleeves are missing): Gym leader and streamer, Electric. Levincia. Partner: Mismagius (Electric Tera) is the ace; Bellibolt is her signature Pokémon. 
   Look: Small, teen-sized, fair skin. Waist-long hair, pink on one side and pale blue on the other, round Magnemite clip each side. Oversized bright yellow coat hiding her hands, dark grey tights and boots. Colours: pink #E69BCD, blue #8BBECA / #B1EFED, coat #FFE552 / #D18E2A, tights #50475C, skin #FFE6D6.
-- **Kofu**: Gym leader and chef, Water. Cascarrafa. Partner: Crabominable (Water Tera); also Veluza. 
+- **Kofu** (DRAWN, good): Gym leader and chef, Water. Cascarrafa. Partner: Crabominable (Water Tera); also Veluza. 
   Look: Large, broad older man, warm fair skin. Bald, no glasses, thick dark-blue eyebrows, blue forehead mark, short white beard edged blue. White short-sleeve chef top, long bright blue apron with white wave-frill hem and rope straps, white shoes. Colours: apron #0059B6 / #00366C, wave #36C1FF, white #E8F9FF, skin #FFD6BD / #D6A57B.
-- **Larry**: Gym leader (Normal) and Elite Four (Flying), Normal / Flying. Medali; Pokémon League. Partner: Staraptor (Normal Tera) at the gym; Flamigo at the League. 
+- **Larry** (DRAWN, good): Gym leader (Normal) and Elite Four (Flying), Normal / Flying. Medali; Pokémon League. Partner: Staraptor (Normal Tera) at the gym; Flamigo at the League. 
   Look: Average adult office worker, fair skin, tired eyes. Black hair combed up and back with grey streaks. Charcoal suit, pale grey-blue shirt, pale blue tie, black shoes, dark briefcase. One sprite covers both jobs. Colours: suit #384040 / #585868, shadow #202828, tie and streak #B5C7D2, skin #F8D0B8 / #D8A078.
-- **Ryme**: Gym leader and rapper, Ghost. Montenevera. Partner: Toxtricity (Ghost Tera); also Houndstone. 
+- **Ryme** (DRAWN, good): Gym leader and rapper, Ghost. Montenevera. Partner: Toxtricity (Ghost Tera); also Houndstone. 
   Look: Older adult, dark brown skin. Half black hair, the other half one huge silver braid down one side to the waist, tiny rimless glasses. Black jacket over a short black dress and leggings, gold trim, big gold shoes, microphone at her mouth. Colours: black #2F2F2F / #505050, hair #E4E1DE / #897C70, gold #FFDE6B / #CDA467, skin #9C6B63 / #634242.
-- **Tulip**: Gym leader and make-up artist, Psychic. Alfornada. Partner: Florges (Psychic Tera). 
+- **Tulip** (DRAWN, good): Gym leader and make-up artist, Psychic. Alfornada. Partner: Florges (Psychic Tera). 
   Look: Tall, very slim adult, brown skin. Purple hair with a blunt fringe, rounded buns behind and a thin braid. Short lilac dress with pale puffed sleeves, long bare legs, light heels, one hand near her face. Colours: hair #8B66C5 / #703B97, dress #FFFFFF / #E9D4F8 / #CA99F3, heels #FCF6E9, skin #C88A75 / #7B4A5A.
-- **Grusha**: Gym leader, former pro snowboarder, Ice. Glaseado Mountain. Partner: Altaria (Ice Tera); also Cetitan. 
+- **Grusha** (DRAWN, good): Gym leader, former pro snowboarder, Ice. Glaseado Mountain. Partner: Altaria (Ice Tera); also Cetitan. 
   Look: Slim young man, fair skin. Pale ice-blue hair, partly tied up. Thick blue scarf with pink-red stripes over his mouth. Puffy cream-yellow jacket, dark blue mittens, pale ice-blue snow trousers, chunky navy boots with cream cuffs. Colours: hair and trousers #A7D9E3 / #77A1A9, jacket #E1E49E / #C3C580, stripe #D46477, scarf and boots #3A559C / #27466B.
 
 ### 3. Elite Fours and Champions (12)
 
-- **Rika**: Elite Four, Ground. Pokémon League. Partner: Clodsire. 
+- **Rika** (DRAWN, good): Elite Four, Ground. Pokémon League. Partner: Clodsire. 
   Look: Slim adult woman, boyish, fair skin. Dark green hair in one big side fringe with a feeler-like tuft, long thin low ponytail past the waist. Light grey shirt with rolled sleeves, black braces, tie, gloves and trousers, brown shoes. Colours: hair #57987D / #1C5C42, shirt about #C8C8C8, black #261D2B / #463C4D, shoes #884C2A, skin #FFD5BD.
-- **Poppy**: Elite Four, Steel. Pokémon League. Partner: Tinkaton. 
+- **Poppy** (DRAWN, good): Elite Four, Steel. Pokémon League. Partner: Tinkaton. 
   Look: Very small child, shortest sprite of the set. Glossy black bob with straight fringe, cream hat with blue band hanging behind her head. Lilac-blue smock dress with pale metal-grey bib, oversized dark metal gloves, cream leggings, pale-blue shoes. Colours: dress #CEDFFF / #8E96DC, bib #B8CDD9, hat #FBF8C6, gloves #4E5F6C / #2F3437, skin #FFD7BE.
-- **Hassel**: Elite Four and academy art teacher, Dragon. Pokémon League; Mesagoza academy. Partner: Baxcalibur. 
+- **Hassel** (DRAWN, good): Elite Four and academy art teacher, Dragon. Pokémon League; Mesagoza academy. Partner: Baxcalibur. 
   Look: Tall older man, fair skin. Long wavy blond hair swept back with a small topknot. Teal-green jacket worn like a short cape, dark red patterned waistcoat, red tie, light grey trousers, dark shoes. Colours: hair #F1E18C / #C59C4A, jacket #6DA58B / #2E4C46, tie #B03D41, trousers #8D91A0 / #5C6170, skin #FFD6BD.
-- **Geeta**: Top Champion, head of the league. Pokémon League. Partner: Glimmora (Rock Tera); also Kingambit. 
+- **Geeta** (DRAWN, good): Top Champion, head of the league. Pokémon League. Partner: Glimmora (Rock Tera); also Kingambit. 
   Look: Tall upright adult, brown skin. Enormous black hair to the hips, as wide as the sprite, with royal-blue patches near the top, blue-grey streaks and gold strands. Dark navy-violet trouser suit with blue collar, violet-navy gloves, dark heels. Colours: hair #212121 / #383838, blue #3C45A5, streak #667C93, suit #443871 / #1D134E, gold #FFDE6B, skin #DEA980.
-- **Crispin**: Blueberry Elite Four; loves cooking, Fire. Savanna Biome, Terarium. Partner: Blaziken; also Magmortar. 
+- **Crispin** (DRAWN, good): Blueberry Elite Four; loves cooking, Fire. Savanna Biome, Terarium. Partner: Blaziken; also Magmortar. 
   Look: Energetic teen boy, fair skin. Short spiky pink-red hair with orange tips. Long white chef's tunic flaring over the hips with a red hem, yellow scarf across the chest, short white and blue shorts, red and orange shoes, frying pan over the shoulder. Colours: hair #E3475B / #CC4464, tips #FE9128, white #FFFFFF / #D6D6E6, yellow #F8D968, skin #FCCFB5.
-- **Amarys**: Blueberry Elite Four, Steel. Canyon Biome, Terarium. Partner: Metagross. 
+- **Amarys** (DRAWN, fair: the glasses are soft): Blueberry Elite Four, Steel. Canyon Biome, Terarium. Partner: Metagross. 
   Look: Slim teen girl, very straight posture, brown skin. Dark hair in two tight round buns with silver ornaments, glasses. Fitted royal-blue flight suit with silver plates at shoulders, forearms and lower legs, silver boots. Colours: suit #3652BE / #23358B / #162256, silver #B7BDC2 / #838D96, hair #384040, skin #AE796D.
-- **Lacey**: Blueberry Elite Four, Fairy. Coastal Biome, Terarium. Partner: Excadrill (Fairy Tera). 
+- **Lacey** (DRAWN, good): Blueberry Elite Four, Fairy. Coastal Biome, Terarium. Partner: Excadrill (Fairy Tera). 
   Look: Small prim teen girl, fair skin. Shoulder-length pink hair with side locks and bows. Very long loose pale pink cardigan to the shins, dark pink bow at the neck, slim navy trousers, white shoes. Colours: hair #CF7698 / #914360, cardigan #FCDAF9 / #D1A6D4 / #A176B3, trousers #3652BE / #23358B, skin #FFD6BD.
-- **Drayton**: Blueberry Elite Four, former champion, Dragon. Polar Biome, Terarium. Partner: Archaludon. 
+- **Drayton** (DRAWN, good): Blueberry Elite Four, former champion, Dragon. Polar Biome, Terarium. Partner: Archaludon. 
   Look: Tall relaxed older teen, tan skin. Short messy silver-white hair with one long violet-streaked lock like a feeler. Open black jacket with yellow lines, white T-shirt with blue print, very wide purple trousers with yellow stripes, white and red trainers. Colours: trousers #916BFB / #5C40BF, jacket #302D2B, yellow #F7E073, hair #FFFFFF / #C1C1C1, skin #FCCEAC.
-- **Okuni**: Elite Four 1, Bug/Fire. Beyond Dragnor (from Spectra). Partner: Larvesta, ace Volcarona. 
+- **Okuni** (DRAWN, good): Elite Four 1, Bug/Fire. Beyond Dragnor (from Spectra). Partner: Larvesta, ace Volcarona. 
   Look: Draw Rank I. Small, slim, youthful, light skin. Dark brown bob, black hairband with blue flower. White bare-shouldered shrine dress with red ribbons; red skirt, sandals (suggested). Prop: big open parasol over one shoulder, white with red patches outside, red with pale spots underneath, white scalloped edge; from the front it reads as a red spotted disc with a white rim. #F9F7F3 #C54643 #4D343B #FEDFC3 #FB684E. Rank II: gold parasol, red and white cloak, gold crown.
-- **Hanzo**: Elite Four 2, Ghost/Poison. Beyond Dragnor (from Viperia). Partner: Haunter, ace Gengar. 
+- **Hanzo** (DRAWN, good): Elite Four 2, Ghost/Poison. Beyond Dragnor (from Viperia). Partner: Haunter, ace Gengar. 
   Look: Draw Rank I. Adult, lean. Gold beaked mask over the upper face, dark cloth over the mouth, navy-purple hood, high purple ponytail. Black ninja suit, gold shoulder caps, blue sash; black trousers, split-toe boots (suggested). Stands out: gold mask in a dark hood. #1F1924 #3F3445 #D2B961 #3C4A93 #9C9498. Rank II: taller horned gold mask, purple-to-red scarf-cape.
-- **Keiji**: Elite Four 3, Rock/Fighting. Beyond Dragnor (no home kingdom). Partner: Bastiodon (partner and ace); rematch Terrakion. 
+- **Keiji** (DRAWN, fair: crowded): Elite Four 3, Rock/Fighting. Beyond Dragnor (no home kingdom). Partner: Bastiodon (partner and ace); rematch Terrakion. 
   Look: Draw Rank I. Very tall adult, tan, red eye paint, bare midriff. Huge swept-back blond mane. Red and black shoulder armour, white fur collar, lilac sash with white fur, thick straw-gold rope belt, small gold bell on the chest; purple and black trousers, dark boots (both suggested). #E7C087 #C02020 #BF926D #ECEBEC #9B9ACB. Rank II: dark horned headpiece, orange and white rope, open red coat, black gloves.
-- **Tadakatsu**: Elite Four 4, Steel/Dragon. Beyond Dragnor (from Valora). Partner: Metagross (partner and ace); rematch Dialga. 
+- **Tadakatsu** (DRAWN, good): Elite Four 4, Steel/Dragon. Beyond Dragnor (from Valora). Partner: Metagross (partner and ace); rematch Dialga. 
   Look: Draw Rank I. Very large adult, tan. Silver helmet with gold antlers and dark blue plume. Grey steel armour with a big gold X or chevron, necklace of giant gold beads; dark grey armour legs and boots (suggested). Stands out: gold antlers. #6A656A #C1BDBE #E3BC32 #404A5F #3E3A43. Rank II: white armour with glowing cyan, red gem on the chest, taller antlers.
 
 ### 4. Battle bosses with no sheet anywhere (Kalos, Alola, Galar) (9)
 
-- **Plumeria**: Team Skull admin; title challenger at the League, Poison. Akala Outskirts by the Ruins of Life; Route 15 outside the Aether House, Ula'ula; Pokémon League title defence (Sun/Moon and Ultra Sun/Moon); Battle Tree. Team base: Po Town. Partner: Salazzle. 
+- **Plumeria** (DRAWN, fair: big bare head, plain side): Team Skull admin; title challenger at the League, Poison. Akala Outskirts by the Ruins of Life; Route 15 outside the Aether House, Ula'ula; Pokémon League title defence (Sun/Moon and Ultra Sun/Moon); Battle Tree. Team base: Po Town. Partner: Salazzle. 
   Look: Adult, slim, tan. Hair flat on the skull, split into very long thin ribbons to about the hip on both sides, each side pink AND yellow, tied high with grey skull-shaped rings. Black strappy white-edged crop top with crossed straps over a bare belly, fairly large pink Skull-logo tattoo there, skull pendant. Baggy charcoal trousers, white waistband, white zigzag down her left leg only; grey-brown trainers with white toe caps; black wristband on her left wrist. Standout: the four long pink/yellow ribbons. Colours: pink #E8408F, yellow #F2E04A, skin #C08A62, charcoal #403C3E, white #F0EEEA.
-- **Nita**: Battle Chatelaine, singles; youngest sister. Battle Maison, Kiloude City. 
+- **Nita** (DRAWN, fair: small soft face): Battle Chatelaine, singles; youngest sister. Battle Maison, Kiloude City. 
   Look: Teenager, short, slim, fair. Short puffy scalloped golden-orange curls to the jaw, amber eyes. Tall rose-shaped flared top hat, cream-yellow brim, orange crown. Strapless bodice with black corset, bell skirt with pale gold and olive-bronze vertical stripes and white wavy trim. Short black gloves that stop at the wrist with orange frills, BARE arms; black stockings, yellow heels. Colours: #F0B030, #E07820, #D8C870, #7A6A30, skin #F6DCC4.
-- **Evelyn**: Battle Chatelaine, doubles; third sister. Battle Maison, Kiloude City. 
+- **Evelyn** (DRAWN, fair: small soft face): Battle Chatelaine, doubles; third sister. Battle Maison, Kiloude City. 
   Look: Teenager or young adult, timid stance, slim, fair. Smooth navy chin-length bob with a pale blue streak at the fringe. Rose-shaped top hat, light blue brim, slate-blue crown. Strapless bodice with black corset, bell skirt with mid and navy blue vertical stripes and white wavy trim. Black gloves to just past the elbow, black stockings, pale blue heels. Colours: #2E3A60, #6A7CB0, #7CB8D8, #3C6A98, skin #F6DED0.
-- **Dana**: Battle Chatelaine, triples; second eldest sister. Battle Maison, Kiloude City. 
+- **Dana** (DRAWN, fair: small soft face): Battle Chatelaine, triples; second eldest sister. Battle Maison, Kiloude City. 
   Look: Young adult, bold pose, slim, fair. Rose-pink hair with a sharp cheek-length fringe and two thin tails ending in big curls beside the shoulders. Coral rose-shaped top hat. Strapless bodice with black corset, bell skirt with salmon and wine-red vertical stripes and white wavy trim. Black gloves to the middle of the upper arm, black stockings, pink heels. Colours: #D06070, #E88088, #F0A8A0, #6A2838, skin #F6DCD0.
 - **Morgan**: Battle Chatelaine, rotation; eldest sister. Battle Maison, Kiloude City. 
   Look: Adult, tallest of the four, poised, hands folded, fair. Dark teal-green hair pulled to ONE side into a big sideways corkscrew drill. Rose-shaped top hat, dark green with a mint brim. Strapless bodice with black corset, bell skirt with mint and deep green vertical stripes and white wavy trim. Black gloves up to the armpit, black stockings, pale green heels. Colours: #2C6458, #5AA888, #A8D8B0, #1E4038, skin #F4E0D4.
