@@ -850,7 +850,10 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 			: saved?.x ?? Math.floor(world.current.layout.width / 2);
 		const sy = params.has('y') ? +params.get('y')
 			: saved?.y ?? Math.floor(world.current.layout.height / 2);
+		// a place saved before HOENN's cliffs and rails stood may be one with no way off: none on that map till you leave it (engine.js asBefore)
+		if (saved && saved.map === world.current.name && saved.h == null && !/^MAP_(SINNOH_|SECRET_BASE_)/.test(world.current.map?.id || '')) world.oldPlace = saved.map;
 		player.setTile(sx, sy);
+		if (saved?.h && world.elevationAt(sx, sy) === 15) { player.elev = saved.h; if (player.underBridge()) player.surfing = true; }   // over a bridge, or on the water beneath it
 		resumeTiles(saved);
 		// resuming a save that stood on water means we were surfing
 		if (world.isSurfable(sx, sy)) player.surfing = true;

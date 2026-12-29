@@ -50,7 +50,7 @@ const quiet = page => page.evaluate(() => { const ow = window.__ow; ow.encounter
  */
 const explore = (page, map, starts, bikes) => page.evaluate(async (map, starts, bikes) => {
 	const ow = window.__ow, p = ow.player, w = ow.world; await ow.moveToMap(map, ...starts[0]);
-	const keep = {}; for (const k of ['onArrive', 'canStep', 'onBump', 'pushBoulder', 'onHop', 'onSpin', 'onTooSteep', 'gateBlocks', 'stepRefused']) { keep[k] = p[k]; p[k] = null; }
+	const keep = {}; for (const k of ['onArrive', 'canStep', 'onBump', 'pushBoulder', 'onHop', 'onSpin', 'onTooSteep', 'onNeedsBike', 'gateBlocks', 'stepRefused']) { keep[k] = p[k]; p[k] = null; }
 	const lay = w.current.layout, out = {}; let endless = null;
 	const balls = ow.items.balls.slice();
 	try {
@@ -104,7 +104,8 @@ try {
 		['FourIsland_IcefallCave_B1F', 25, '12,12>* 12,3>* *>12,12 *>15,16'], ['IcePath1F', 120, '4,19>36,27 4,19>37,13 37,5>36,27 37,5>37,13 36,27>4,19 36,27>37,5 37,13>4,19 37,13>37,5'], ['IcePathB1F', 14, '*>*'],
 		['IcePathB2FMahoganySide', 180, '17,1>* *>9,11 *>11,4 *>4,6 *>4,12 *>12,12'], ['IcePathB2FBlackthornSide', 45], ['SinnohSnowpointTemple_B1F', 45], ['SinnohSnowpointTemple_B2F', 40], ['SinnohSnowpointTemple_B3F', 40],
 		['SinnohSnowpointTemple_B4F', 70], ['SinnohSnowpointTemple_B5F', 100], ['Route110_TrickHousePuzzle8', 110],
-		['SeafloorCavern_Room6', 90, '4,1>11,21 14,8>*'], ['SeafloorCavern_Room7', 100], ['SeafoamIslands_B3F', 20, '*>31,4 *>29,5 31,4>* 29,5>* *>31,16 31,16>* *>23,9 *>24,9 23,9>* 24,9>*'], ['SeafoamIslands_B4F', 30, '*>8,17 *>9,17'], ['ViridianCity_Gym', 0], ['SinnohCanalaveCity_Gym', 0],
+		['SeafloorCavern_Room6', 90, '4,1>11,21 14,8>*'], ['SeafloorCavern_Room7', 100], // (few tiles: the ledges have a wall along the water, so from most of them you cannot SURF into the current)
+		['SeafoamIslands_B3F', 18, '*>31,4 *>29,5 31,4>* 29,5>* *>31,16 31,16>* *>23,9 *>24,9 23,9>* 24,9>*'], ['SeafoamIslands_B4F', 9, '*>8,17 *>9,17'], ['ViridianCity_Gym', 0], ['SinnohCanalaveCity_Gym', 0],
 		['Route132', 30], ['Route133', 180], ['Route134', 200], ['GraniteCave_B1F', 1, '*>*'], ['Route111', 1], ['SafariZone_Southwest', 0], ['SinnohRoute209', 1], ['SinnohRoute227', 3], ['SinnohRoute228', 3, '', 1],
 	];
 	for (const [map, carried, oneWay = '', beyond = 0] of ROOMS.filter(r => !process.env.ROOMS || process.env.ROOMS.split(' ').includes(r[0]))) {

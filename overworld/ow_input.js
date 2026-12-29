@@ -288,6 +288,8 @@ export function savePos() {
 		// must still know it, or the exit falls back to whatever door came last
 		dyn: S.dynamicWarp || null,
 		sky: S.sky || null,   // the weather you stand in (ow_weather.js)
+		// the height you stand at: over a bridge or under it. A place saved without one is older than HOENN's cliffs (engine.js asBefore)
+		h: world.asBefore() ? undefined : player.elev,
 		tiles: S.tilesAt || null,   // ...and who the rotating tiles have moved (ow_tiles.js)
 	});
 }

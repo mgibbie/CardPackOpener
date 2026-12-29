@@ -39,6 +39,7 @@ import { openTownMap } from './ow_music.js';
 import { partyMenu } from './ow_menustate.js';
 import { ruinsFloorClosed, ruinsWallClosed } from './unown_puzzle.js';
 import { afterLoadError, backWarp, findLanding, findSurfLanding, moveToMap, refreshMapContent, warpTo } from './ow_transitions.js';
+import { bikeGround } from './bike_ground.js';
 import { crackedFloorStep, holeWarpFor } from './holes.js';
 import { icefallIceStep } from './icefall_ice.js';
 import { gymIceStep, iceFloorBelow, icyStairShut, underIce } from './gym_ice.js';
@@ -63,6 +64,7 @@ export function toggleBike() {
 		hud.textContent = "You don't own a BIKE! The shops in GOLDENROD, MAUVILLE, and CERULEAN are running promos.";
 		return;
 	}
+	if (player.biking && bikeGround(world, player.tx, player.ty)) { hud.textContent = 'There is no room to get off here. Ride on to firm ground first.'; return; }
 	player.biking = !player.biking;
 	const name = Bag.count('machbike') ? 'MACH BIKE' : Bag.count('acrobike') ? 'ACRO BIKE' : 'BICYCLE';
 	hud.textContent = player.biking ? `You got on the ${name}!` : `You got off the ${name}.`;
@@ -439,8 +441,9 @@ async function crossConnection(hit) {
 	const { conn, lx, ly } = hit;
 	try {
 		await world.load(conn.name);
-		const { swept, spin } = player;
+		const { swept, spin, elev } = player;
 		player.setTile(lx, ly);
+		if (world.elevationAt(lx, ly) === 15) player.elev = elev;   // over a bridge, or under it, from one map to the next
 		player.swept = swept; player.spin = spin;   // a current runs on over the edge of the map
 		await refreshMapContent(conn.name);
 	} catch (e) { afterLoadError('crossConnection ' + conn.name, e); }
@@ -454,6 +457,7 @@ player.canFall = () => !!holeWarpFor(world.current?.name);
 player.gateBlocks = (dir, x, y) => checkGateCollision(Story, world.current?.name, dir, x, y,
 	(cx, cy) => { const v = world.gridAt(cx, cy); return v == null ? 1 : (v >> 10) & 3; }, { fast: !!player.biking });
 player.onTooSteep = () => { hud.textContent = 'The slope is too slippery to climb on foot. A bike could get up it (press V, or BIKE in the START menu).'; };
+player.onNeedsBike = (x, y) => { hud.textContent = bikeGround(world, x, y) === 'slope' ? 'The bumps are too steep to climb on foot. A bike could hop them (press V, or BIKE in the START menu).' : 'The rail is too narrow to walk on. A bike could ride along it (press V, or BIKE in the START menu).'; };
 player.onBlockedCracked = () => { hud.textContent = 'The floor here is cracked and unstable — a bike could carry you across (press V, or BIKE in the START menu).'; };
 player.onHop = () => sfx('ledge');
 player.onSpin = () => sfx('flee');   // SE_M_RAZOR_WIND2's stand-in: the port ships no wind
