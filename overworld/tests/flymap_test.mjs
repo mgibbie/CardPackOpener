@@ -51,7 +51,7 @@ for (const r of REGION_ORDER) for (const t of FLY[r]) {
 }
 A(bad.length === 0, `each of the ${seenMaps.size} destinations is a real map, lands in it on a walkable tile, has its dot (and its marker on the art), and is on one page only`, bad.slice(0, 8));
 const art = REGION_ORDER.filter(r => IMG[r]), noArt = art.filter(r => !fs.existsSync(path.join(D, IMG[r].file)));
-A(art.includes('sinnoh') && noArt.length === 0, `pages with map art: ${art.join(', ')} (Sinnoh's is its own region map); each file exists`, noArt);
+A(art.length === REGION_ORDER.length && noArt.length === 0, `pages with map art: ${art.join(', ')} (every page; Sinnoh's is its own region map, the Sevii Isles' FireRed's three screens on one sea); each file exists`, noArt);
 
 // ===== 2. in the game =====
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ogg': 'audio/ogg', '.ttf': 'font/ttf' };

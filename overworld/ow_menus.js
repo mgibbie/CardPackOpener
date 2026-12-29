@@ -28,7 +28,8 @@ import { sfx, syncBgmVolume } from './sound.js';
 import { shopStockNow } from './ow_pvp.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { restoreBackup, runSaveAction } from './ow_saves.js';
-import { BAG_POCKETS, PC_BOXES, PC_BOX_CAP, bagEntries, bagMenu, bpShopMenu, canvasMenuOpen, ferryDests, ferryMenu, getBox, pcMatches, pcMenu, portalMenu, pressKey, sellList, sellPrice, shinyOwnedCount, shopMenu } from './ow_menukeys.js';
+import { HOME_PORT, captainAt } from './sailings.js';
+import { BAG_POCKETS, PC_BOXES, PC_BOX_CAP, bagEntries, bagMenu, bpShopMenu, canvasMenuOpen, FERRY_ROWS, ferryDests, ferryMenu, getBox, pcMatches, pcMenu, portalMenu, pressKey, sellList, sellPrice, shinyOwnedCount, shopMenu } from './ow_menukeys.js';
 import { pokeblockCaseClick } from './pokeblock_case.js';
 import { NEW_GAME_INTRO } from './ow_story.js';
 import { decoTap } from './ow_decor.js';
@@ -409,16 +410,25 @@ export function drawTownMap(W, H) {
 	const towns = Fly.FLY[region];
 	const sel = towns[townMap.idx];
 	menuChrome(W, H, u, 'FLY MAP', '◄► page (a region each)   ▲▼ place   Z: fly   X: close');
-	// region tabs
-	Fly.REGION_ORDER.forEach((r, i) => {
-		const bid = 'townreg:' + i;
-		// (the tabs share the width: a fifth region, Sinnoh, used to fall off the right edge at 150 each)
-		const step = Math.min(150, (W / u - 48) / Fly.REGION_ORDER.length);
-		const b = { id: bid, x: (24 + i * step) * u, y: 62 * u, w: (step - 8) * u, h: 30 * u,
-			label: Fly.REGION_LABEL[r], center: true, tab: true, on: townMap.region === i };
-		S.menuUi.push(b);
-		BUI.button(sctx, b, S.menuHover === bid, u);
-	});
+	// region tabs. They share the width while each still has room for its name; past that the strip shows as many as
+	// fit, with the open page among them, and an arrow at each end turns the page (there will be seventeen).
+	{
+		const n = Fly.REGION_ORDER.length, room = W / u - 48, MIN = 104;
+		const strip = n * MIN > room, side = strip ? 40 : 0;
+		const per = strip ? Math.floor((room - 2 * side) / MIN) : n;
+		const step = Math.min(150, (room - 2 * side) / per);
+		const from = strip ? Math.max(0, Math.min(townMap.region - Math.floor(per / 2), n - per)) : 0;
+		const tab = b => { S.menuUi.push(b); BUI.button(sctx, b, S.menuHover === b.id, u); };
+		if (strip) {
+			tab({ id: 'townpage:prev', x: 24 * u, y: 67 * u, w: 32 * u, h: 28 * u, label: '◄', center: true });
+			tab({ id: 'townpage:next', x: W - 56 * u, y: 67 * u, w: 32 * u, h: 28 * u, label: '►', center: true });
+		}
+		Fly.REGION_ORDER.slice(from, from + per).forEach((r, k) => {
+			const i = from + k;
+			tab({ id: 'townreg:' + i, x: (24 + side + k * step) * u, y: 67 * u, w: (step - 8) * u, h: 28 * u,
+				label: Fly.REGION_LABEL[r], center: true, tab: true, on: townMap.region === i });
+		});
+	}
 	// map panel: dots at normalized grid positions
 	const grid = Fly.GRID[region];
 	const px = 40 * u, py = 108 * u, pw = W - 320 * u, ph = H - 168 * u;
@@ -506,7 +516,7 @@ export function drawTownMap(W, H) {
 	sctx.font = `${Math.round(13 * u)}px m6x11plus, monospace`;
 	sctx.fillText(sel.map === here ? 'You are here' : visited ? 'Visited — Z to fly' : 'Not yet visited', rx + 16 * u, ty); ty += 17 * u;
 	// cross-region progress: this region's gyms, and whether it still owes the current tier's gym
-	const rkey = { kanto: 'KANTO', sevii: 'KANTO', johto: 'JOHTO', hoenn: 'HOENN', johkanto: 'JOHKANTO', sinnoh: 'SINNOH' }[region];
+	const rkey = region === 'sevii' ? 'KANTO' : region.toUpperCase();
 	const shared = ['KANTO', 'JOHTO', 'HOENN'].includes(rkey);
 	sctx.font = `${Math.round(12 * u)}px m6x11plus, monospace`;
 	sctx.fillStyle = BUI.C.text;
@@ -1086,17 +1096,30 @@ export function drawPcMenu(W, H) {
 
 export function drawFerryMenu(W, H) {
 	const u = H / 480;
-	menuChrome(W, H, u, 'FERRY', 'All aboard! Where to, sailor?');
-	const dests = ferryDests();
-	// rows shrink to fit: a champion's list (or a SEAGALLOP's seven stops) ran off the bottom at 64 each
-	const step = Math.min(64, Math.floor(380 / Math.max(1, dests.length)));
-	dests.forEach((d, i) => {
-		const bid = 'sail:' + i;
-		const b = { id: bid, x: 24 * u, y: (90 + i * step) * u, w: W - 48 * u, h: (step - 8) * u,
+	menuChrome(W, H, u, world.current?.name === HOME_PORT || captainAt(world.current?.map?.id) ? 'S.S. ANNE' : 'FERRY', 'All aboard! Where to, sailor?');
+	const dests = ferryDests(), n = dests.length;
+	// A row keeps a finger's height and a long list scrolls: they shrank to fit, and with a region more each time
+	// the S.S. ANNE sails somewhere new they would have ended as lines.
+	const long = n > FERRY_ROWS, step = long ? 53 : Math.min(64, Math.floor(380 / Math.max(1, n)));
+	const top = long ? Math.max(0, Math.min(ferryMenu.idx - Math.floor(FERRY_ROWS / 2), n - FERRY_ROWS)) : 0;
+	const w = W - (long ? 116 : 48) * u;
+	dests.slice(top, top + FERRY_ROWS).forEach((d, k) => {
+		const i = top + k, bid = 'sail:' + i;
+		const b = { id: bid, x: 24 * u, y: (90 + k * step) * u, w, h: (step - 8) * u,
 			label: d.label, big: true, center: true, kbSel: ferryMenu.idx === i };
 		S.menuUi.push(b);
 		BUI.button(sctx, b, S.menuHover === bid || ferryMenu.idx === i, u);
 	});
+	if (!long) return;
+	// a finger's way down the list: a screenful a tap (◄► on a keyboard, the shoulders on a pad)
+	for (const [bid, label, y, on] of [['sailpage:prev', '▲', 90, ferryMenu.idx > 0], ['sailpage:next', '▼', 90 + 5 * step, ferryMenu.idx < n - 1]]) {
+		const b = { id: bid, x: W - 80 * u, y: y * u, w: 56 * u, h: (2 * step - 8) * u, label, big: true, center: true, disabled: !on };
+		S.menuUi.push(b);
+		BUI.button(sctx, b, S.menuHover === bid, u);
+	}
+	sctx.textAlign = 'center';
+	BUI.text(sctx, `${ferryMenu.idx + 1}/${n}`, W - 52 * u, (90 + 3.5 * step) * u, u, { size: 16, color: BUI.C.dim });
+	sctx.textAlign = 'left';
 }
 
 // a restored multichoice: the question, then its options (a grid when the source asks)
@@ -1290,6 +1313,7 @@ export function menuTap(id) {
 	if (kind === 'buy' || kind === 'sell') { shopMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'shopmode') { if (shopMenu.mode !== a) { shopMenu.mode = a; shopMenu.idx = 0; sfx('ui_move'); } return; }
 	if (kind === 'shopscroll') { pressKey(+a > 0 ? 'ArrowDown' : 'ArrowUp'); return; }
+	if (kind === 'sailpage') { pressKey(a === 'prev' ? 'ArrowLeft' : 'ArrowRight'); return; }
 	if (kind === 'sail') { ferryMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'portal') { portalMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'phone') { phoneMenu.idx = +a; pressKey('z'); return; }
@@ -1341,6 +1365,7 @@ export function menuTap(id) {
 	if (kind === 'dex') { dexMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'summary-lead') { if (summaryToLead()) sfx('ui_select'); return; }
 	if (kind === 'summary-move') { summaryMovePick(+a); return; }
+	if (kind === 'townpage') { pressKey(a === 'prev' ? 'ArrowLeft' : 'ArrowRight'); townMap.flash = null; sfx('ui_move'); return; }
 	if (kind === 'townreg') { townMap.region = +a; townMap.idx = 0; townMap.flash = null; sfx('ui_move'); return; }
 	if (kind === 'town') { townMap.idx = +a; townMap.flash = null; sfx('ui_move'); return; }
 	if (kind === 'townfly') { pressKey('z'); return; }

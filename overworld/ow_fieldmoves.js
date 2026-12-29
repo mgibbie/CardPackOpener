@@ -418,7 +418,7 @@ export function useFieldMove(hmId, mon) {
 	// Badges.regionOfMap. HM_GATE.JOHKANTO was unreachable before this.
 	const region = Badges.regionOfMap(world.current?.map?.id, playerRegion());
 	const req = Badges.hmReq(region, hmId);
-	if (req > Badges.count(region)) {
+	if (req > Badges.count(region) && !(hmId === 'fly' && Badges.flyEarned())) {
 		const gb = Badges.list(region)[req - 1];
 		dialog.open(`Sorry! A new POKeMON LEAGUE rule\nprevents using ${HM_FIELD[hmId]?.name || hmId.toUpperCase()} outside of battle\nuntil you have the ${gb ? gb.name : 'right badge'}.`);
 		return;
