@@ -1,0 +1,23 @@
+{
+ "set": "gTileset_Cave",
+ "game": "sinnoh",
+ "notes": "Good for nearly every Sinnoh cave: brown rock (C), dark rock (D), ice rock (I) and ice floor (i), pool edges (p). SpearPillar shows ruins built of nothing but this rock. Lacks: real pillars, crystals, lava. The ice rock has no top corners of its own here: the top edge is repeated, because the pieces the sheet has for them (888, 890) stand on no real map.",
+ "maps": ["SinnohArtisanCave_1F", "SinnohArtisanCave_B1F", "SinnohCelesticTown_Ruins", "SinnohHallOfOrigin", "SinnohIcebergRuins", "SinnohIronIsland_1F", "SinnohIronIsland_B1F_Left", "SinnohIronIsland_B1F_Right", "SinnohIronIsland_B2F_Left", "SinnohIronIsland_B2F_Right", "SinnohIronIsland_B3F", "SinnohIronRuins", "SinnohLakeAcuity_Cavern", "SinnohLakeValor_Cavern", "SinnohLakeVerity_Cavern", "SinnohManiacTunnel", "SinnohMtCoronet_1F_North_Room1", "SinnohMtCoronet_1F_North_Room2", "SinnohMtCoronet_1F_South", "SinnohMtCoronet_1F_TunnelRoom", "SinnohMtCoronet_2F", "SinnohMtCoronet_3F", "SinnohMtCoronet_4F_Room1", "SinnohMtCoronet_4F_Room3", "SinnohMtCoronet_5F", "SinnohMtCoronet_6F", "SinnohMtCoronet_B1F", "SinnohOreburghGate_1F", "SinnohOreburghGate_B1F", "SinnohOreburghMine_B2F", "SinnohRavagedPath", "SinnohRockPeakRuins", "SinnohSinnohVictoryRoad_1F", "SinnohSinnohVictoryRoad_1F_Room1", "SinnohSinnohVictoryRoad_1F_Room2", "SinnohSinnohVictoryRoad_1F_Room3", "SinnohSinnohVictoryRoad_2F", "SinnohSinnohVictoryRoad_B1F", "SinnohSnowpointTemple_1F", "SinnohSnowpointTemple_B1F", "SinnohSnowpointTemple_B2F", "SinnohSnowpointTemple_B3F", "SinnohSnowpointTemple_B4F", "SinnohSnowpointTemple_B5F", "SinnohSolaceonRuins_ManiacTunnelRoom", "SinnohSolaceonRuins_Room1", "SinnohSolaceonRuins_Room1_Northwest", "SinnohSolaceonRuins_Room1_Southeast", "SinnohSolaceonRuins_Room2", "SinnohSolaceonRuins_Room2_Northeast", "SinnohSolaceonRuins_Room2_Southeast", "SinnohSolaceonRuins_Room3", "SinnohSolaceonRuins_Room3_Northwest", "SinnohSolaceonRuins_Room3_Southwest", "SinnohSolaceonRuins_Room4", "SinnohSolaceonRuins_Room4_Southeast", "SinnohSolaceonRuins_Room5", "SinnohSolaceonRuins_Room5_Southeast", "SinnohSolaceonRuins_Room5_Southwest", "SinnohSolaceonRuins_Room6", "SinnohSolaceonRuins_Room6_Northwest", "SinnohSolaceonRuins_Room6_Southeast", "SinnohSolaceonRuins_Room7", "SinnohSpearPillar", "SinnohStarkMountain_Room1", "SinnohStarkMountain_Room2_East", "SinnohStarkMountain_Room2_West", "SinnohStarkMountain_Room3", "SinnohTurnbackCave_Entrance", "SinnohTurnbackCave_GiratinaRoom", "SinnohTurnbackCave_Pillar1", "SinnohTurnbackCave_Pillar2", "SinnohTurnbackCave_Pillar3", "SinnohTurnbackCave_Room1", "SinnohTurnbackCave_Room2", "SinnohTurnbackCave_Room3", "SinnohWaywardCave_1F", "SinnohWaywardCave_B1F"],
+ "letters": {
+  "g": {"blob":[513,513,513,513,513,513,513,513,513],"inner":{"tl":513,"tr":513,"bl":513,"br":513},"thin":{"h":[513,513,null],"v":[513,513,null]},"also":[519],"solid":0,"on":963},
+  "C": {"solid":1,"rock":{"flat":529,"outer":[520,521,522,528,529,530,536,537,538],"inner":[520,521,522,528,529,530,536,537,538],"joint":{"tl":547,"tr":547,"bl":540,"br":539}},"also":[531,543,544,546,548]},
+  "D": {"solid":1,"rock":{"flat":753,"outer":[744,745,746,752,753,754,760,761,762],"inner":[744,745,746,752,753,754,760,761,762],"joint":{"bl":748,"br":747}}},
+  "I": {"solid":1,"rock":{"flat":897,"outer":[889,889,889,896,897,898,904,905,906],"inner":[889,889,889,896,897,898,904,905,906],"joint":{"bl":892,"br":891}}},
+  "i": {"blob":[null,909,null,901,909,901,null,901,null],"inner":{"tl":909,"tr":909,"bl":901,"br":901},"solid":0,"on":897},
+  "p": {"blob":[649,657,641,650,635,648,656,635,648],"inner":{"tl":635,"tr":635,"bl":659,"br":659},"thin":{"h":[656,657,642],"v":[null,648,null]},"also":[640,658],"solid":0,"on":368}
+ },
+ "things": {
+  "boulder": {"ids":[[514]],"solid":[[1]],"over":[[0]],"at":["SinnohArtisanCave_B1F",32,29],"seen":319},
+  "rocks": {"ids":[[515]],"solid":[[1]],"over":[[0]],"at":["SinnohArtisanCave_B1F",18,5],"seen":57},
+  "steps": {"ids":[[516]],"solid":[[0]],"over":[[0]],"at":["SinnohArtisanCave_B1F",32,12],"seen":61},
+  "ladder_up": {"ids":[[527],[535]],"solid":[[1],[0]],"over":[[0],[0]],"at":["SinnohArtisanCave_B1F",38,4],"seen":4,"door":[0,1]},
+  "ladder_down": {"ids":[[575]],"solid":[[0]],"over":[[1]],"at":["SinnohArtisanCave_1F",6,5],"seen":39,"door":[0,0]},
+  "exit_light": {"ids":[[601]],"solid":[[1]],"over":[[0]],"at":["SinnohArtisanCave_1F",10,18],"seen":46},
+  "ice_rocks": {"ids":[[894]],"solid":[[1]],"over":[[0]],"at":["SinnohSnowpointTemple_B5F",3,7],"seen":21}
+ }
+}

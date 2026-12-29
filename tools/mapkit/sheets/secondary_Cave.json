@@ -1,0 +1,39 @@
+{
+ "set": "gTileset_Cave",
+ "game": "emerald",
+ "notes": "The widest cave set: brown rock (C), dark rock (D), pale rosy rock (W) with crystals blue and red, ice rock (I) and ice floor (i), orange rock (O), lava (L), sand floor (s). Good for a plain cave, a tomb, a crystal cave, an ice cave and a fire cave. Lacks: green moss, stalactites in the way, a wide stair, rails and mine props. The lava's edges are mostly null and must be looked up on the real map. The orange rock and the pale rock have fewer inner corners than the brown.",
+ "maps": ["AlteringCave", "AncientTomb", "ArtisanCave_1F", "ArtisanCave_B1F", "CaveOfOrigin_1F", "CaveOfOrigin_B1F", "CaveOfOrigin_Entrance", "CaveOfOrigin_UnusedRubySapphireMap1", "CaveOfOrigin_UnusedRubySapphireMap2", "CaveOfOrigin_UnusedRubySapphireMap3", "DesertRuins", "DesertUnderpass", "GraniteCave_1F", "GraniteCave_B1F", "GraniteCave_B2F", "GraniteCave_StevensRoom", "IslandCave", "MarineCave_End", "MarineCave_Entrance", "Route130", "ScorchedSlab", "SeafloorCavern_Entrance", "SeafloorCavern_Room1", "SeafloorCavern_Room2", "SeafloorCavern_Room3", "SeafloorCavern_Room4", "SeafloorCavern_Room5", "SeafloorCavern_Room8", "SeafloorCavern_Room9", "SealedChamber_InnerRoom", "SealedChamber_OuterRoom", "ShoalCave_HighTideEntranceRoom", "ShoalCave_HighTideInnerRoom", "ShoalCave_LowTideEntranceRoom", "ShoalCave_LowTideIceRoom", "ShoalCave_LowTideInnerRoom", "ShoalCave_LowTideLowerRoom", "ShoalCave_LowTideStairsRoom", "SkyPillar_Entrance", "TerraCave_End", "TerraCave_Entrance", "VictoryRoad_1F", "VictoryRoad_B1F", "VictoryRoad_B2F"],
+ "letters": {
+  "g": {"blob":[529,529,529,529,529,529,513,513,529],"inner":{"tl":513,"tr":529,"bl":529,"br":529},"thin":{"h":[529,529,529],"v":[529,513,null]},"also":[519],"solid":0,"on":521},
+  "C": {"solid":1,"rock":{"flat":529,"outer":[520,521,522,528,529,530,536,537,538],"inner":[520,521,522,528,529,530,536,537,538],"joint":{"tl":547,"tr":547,"bl":540,"br":539}},"also":[531,544,545,546,548,553,554,556,560,561]},
+  "D": {"solid":1,"rock":{"flat":753,"outer":[744,745,746,752,753,754,760,761,762],"inner":[744,745,746,752,753,754,760,761,762],"joint":{"tl":755,"tr":756,"bl":748,"br":747}},"also":[749,751,759,770,771,772,773,778,779]},
+  "s": {"blob":[664,673,666,672,673,674,680,681,682],"inner":{"tl":673,"tr":673,"bl":673,"br":673},"also":[665],"solid":0,"on":529},
+  "W": {"solid":1,"rock":{"flat":819,"outer":[792,818,794,800,819,802,808,809,810],"inner":[792,818,794,800,819,802,808,809,810],"joint":{"tl":804,"tr":804,"bl":797,"br":796}},"also":[791,799,803,805,813,815]},
+  "I": {"solid":1,"rock":{"flat":897,"outer":[888,889,890,896,897,898,904,905,906],"inner":[888,889,890,896,897,898,904,905,906],"joint":{"tr":899,"bl":892,"br":891}},"also":[912]},
+  "i": {"blob":[897,909,897,909,909,909,null,909,null],"inner":{"tl":897,"tr":901,"bl":910,"br":909},"also":[903,908,911],"solid":0,"on":655},
+  "O": {"solid":1,"rock":{"flat":729,"outer":[720,721,722,728,729,730,740,737,738],"inner":[720,721,722,728,729,730,740,737,738],"joint":{"tl":732,"tr":731,"br":723}},"also":[724,739]},
+  "L": {"blob":[null,null,null,null,868,null,866,863,864],"inner":{"tl":null,"tr":null,"bl":868,"br":863},"also":[869,870,871,880,881,882,883],"solid":1,"on":865}
+ },
+ "things": {
+  "cave_mouth": {"ids":[[555],[563]],"solid":[[1],[0]],"over":[[0],[0]],"at":["AncientTomb",8,19],"seen":4,"door":[0,1]},
+  "cave_mouth_dark": {"ids":[[766],[774]],"solid":[[1],[0]],"over":[[0],[0]],"at":["MarineCave_Entrance",14,0],"seen":12,"door":[0,1]},
+  "cave_mouth_pale": {"ids":[[814],[822]],"solid":[[1],[0]],"over":[[0],[0]],"at":["CaveOfOrigin_Entrance",9,4],"seen":1,"door":[0,1]},
+  "steps": {"ids":[[516]],"solid":[[0]],"over":[[0]],"at":["AlteringCave",26,14],"seen":89},
+  "steps_ice": {"ids":[[867]],"solid":[[0]],"over":[[0]],"at":["ShoalCave_LowTideIceRoom",4,13],"seen":1},
+  "ladder_up": {"ids":[[527],[534]],"solid":[[1],[0]],"over":[[0],[0]],"at":["VictoryRoad_B1F",8,2],"seen":6,"door":[0,1]},
+  "ladder_down": {"ids":[[575]],"solid":[[0]],"over":[[1]],"at":["ArtisanCave_1F",6,5],"seen":8,"door":[0,0]},
+  "ladder_hole": {"ids":[[517]],"solid":[[0]],"over":[[0]],"at":["ShoalCave_HighTideInnerRoom",42,4],"seen":13},
+  "exit_light": {"ids":[[601]],"solid":[[1]],"over":[[0]],"at":["AlteringCave",18,23],"seen":23},
+  "exit_light_pale": {"ids":[[825]],"solid":[[1]],"over":[[0]],"at":["CaveOfOrigin_1F",11,18],"seen":2},
+  "boulder": {"ids":[[514]],"solid":[[1]],"over":[[0]],"at":["ArtisanCave_B1F",32,29],"seen":93},
+  "rocks": {"ids":[[515]],"solid":[[1]],"over":[[0]],"at":["ArtisanCave_B1F",18,5],"seen":56},
+  "ice_boulder": {"ids":[[893]],"solid":[[1]],"over":[[0]],"at":["ShoalCave_LowTideIceRoom",3,3],"seen":12},
+  "ice_rocks": {"ids":[[894]],"solid":[[1]],"over":[[0]],"at":["ShoalCave_LowTideIceRoom",6,2],"seen":11},
+  "pale_boulder": {"ids":[[816]],"solid":[[1]],"over":[[0]],"at":["CaveOfOrigin_B1F",9,6],"seen":9},
+  "crystal_blue": {"ids":[[845]],"solid":[[1]],"over":[[0]],"on":"C","at":["CaveOfOrigin_B1F",3,5],"seen":3},
+  "crystal_red": {"ids":[[846]],"solid":[[1]],"over":[[0]],"on":"C","at":["CaveOfOrigin_B1F",15,6],"seen":4},
+  "crystal_blue_in_wall": {"ids":[[799]],"solid":[[1]],"over":[[0]],"on":"C","at":["CaveOfOrigin_B1F",0,1],"seen":9},
+  "crystal_red_in_wall": {"ids":[[806]],"solid":[[1]],"over":[[0]],"on":"C","at":["CaveOfOrigin_B1F",17,5],"seen":3},
+  "bridge_h": {"ids":[[699,699,700],[707,707,708]],"solid":[[0,0,0],[0,0,0]],"over":[[1,1,1],[1,1,1]],"at":["ShoalCave_LowTideInnerRoom",8,5],"seen":8}
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "set": "gTileset_Rustboro",
+ "game": "emerald",
+ "letters": {
+  "#": {"name": "cream paving", "blob": [736, 737, 738, 744, 699, 746, 752, 753, 754], "inner": {"tl": 699, "tr": 699, "bl": 699, "br": 699}, "on": 530}
+ },
+ "notes": "The real city has no patch of paving with all its corners; 738 and 752 are drawn for them all the same."
+}

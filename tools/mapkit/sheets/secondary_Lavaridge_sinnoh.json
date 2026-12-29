@@ -1,0 +1,16 @@
+{
+ "set": "gTileset_Lavaridge",
+ "game": "sinnoh",
+ "notes": "Good for the bare side of a volcano: rosy red rock (C), ash ground (g), burnt tall grass (,), lava lake (L). Lacks: any house, hot springs, lava's inner corners. The best volcano there is outdoors (Route227, StarkMountain).",
+ "maps": ["SinnohRoute227", "SinnohStarkMountain"],
+ "letters": {
+  "g": {"blob":[517,517,517,517,517,517,null,517,null],"inner":{"tl":517,"tr":517,"bl":517,"br":517},"thin":{"v":[517,null,null]},"solid":0,"on":519},
+  ",": {"blob":[null,519,519,519,519,519,519,519,null],"inner":{"tl":519,"tr":null,"bl":519,"br":519},"solid":0,"on":517},
+  "C": {"solid":1,"rock":{"flat":625,"outer":[616,617,618,624,625,626,632,633,634],"inner":[616,617,618,624,625,626,632,633,634],"joint":{"bl":636,"br":635}}},
+  "L": {"blob":[null,null,null,818,819,null,null,null,null],"inner":{"tl":826,"tr":null,"bl":null,"br":null},"also":[810,811,812,820,827,828],"solid":1,"on":517}
+ },
+ "things": {
+  "boulder": {"ids":[[781]],"solid":[[1]],"over":[[0]],"at":["SinnohStarkMountain",25,11],"seen":2},
+  "cave_mouth": {"ids":[[606]],"solid":[[0]],"over":[[0]],"at":["SinnohStarkMountain",14,7],"seen":1,"door":[0,0]}
+ }
+}

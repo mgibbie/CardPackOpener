@@ -1,0 +1,20 @@
+{
+ "set": "gTileset_NavelRock",
+ "game": "firered",
+ "notes": "Good for a white marble cave or a holy place: white rock (C), pale stone floor (g), smooth slabs (x), black holes down. Lacks: pillars, statues, doors.",
+ "maps": ["NavelRock_1F", "NavelRock_Base", "NavelRock_BasePath_B10F", "NavelRock_BasePath_B11F", "NavelRock_BasePath_B1F", "NavelRock_BasePath_B2F", "NavelRock_BasePath_B3F", "NavelRock_BasePath_B4F", "NavelRock_BasePath_B5F", "NavelRock_BasePath_B6F", "NavelRock_BasePath_B7F", "NavelRock_BasePath_B8F", "NavelRock_BasePath_B9F", "NavelRock_Summit", "NavelRock_SummitPath_2F", "NavelRock_SummitPath_3F", "NavelRock_SummitPath_4F", "NavelRock_SummitPath_5F", "SixIsland_DottedHole_1F", "SixIsland_DottedHole_B1F", "SixIsland_DottedHole_B2F", "SixIsland_DottedHole_B3F", "SixIsland_DottedHole_B4F", "SixIsland_DottedHole_SapphireRoom"],
+ "letters": {
+  "g": {"blob":[641,641,641,641,641,641,641,641,641],"inner":{"tl":641,"tr":641,"bl":641,"br":734},"thin":{"v":[647,null,723]},"also":[724,725,726,733],"solid":0,"on":646},
+  "C": {"solid":1,"rock":{"flat":657,"outer":[648,649,650,656,657,658,664,665,666],"inner":[648,649,650,656,657,658,664,665,666],"joint":{"tl":676,"tr":675,"bl":668,"br":667}}},
+  "x": {"blob":[755,756,757,763,null,765,771,772,773],"inner":{"tl":null,"tr":null,"bl":null,"br":null},"thin":{"h":[755,null,757],"v":[755,null,771]},"solid":0,"on":641}
+ },
+ "things": {
+  "boulder": {"ids":[[642]],"solid":[[1]],"over":[[0]],"at":["NavelRock_1F",9,8],"seen":13},
+  "rocks": {"ids":[[643]],"solid":[[1]],"over":[[0]],"at":["NavelRock_1F",5,2],"seen":24},
+  "steps": {"ids":[[644]],"solid":[[0]],"over":[[0]],"at":["NavelRock_Summit",9,14],"seen":2},
+  "ladder_down": {"ids":[[645]],"solid":[[0]],"over":[[0]],"at":["NavelRock_1F",8,4],"seen":2,"door":[0,0]},
+  "hole": {"ids":[[646]],"solid":[[0]],"over":[[0]],"at":["SixIsland_DottedHole_1F",6,5],"seen":17,"door":[0,0]},
+  "ladder_up": {"ids":[[654],[663]],"solid":[[1],[0]],"over":[[0],[0]],"at":["NavelRock_BasePath_B10F",4,3],"seen":8,"door":[0,1]},
+  "exit_light": {"ids":[[713]],"solid":[[1]],"over":[[0]],"at":["NavelRock_1F",8,24],"seen":2}
+ }
+}

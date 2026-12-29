@@ -1,0 +1,118 @@
+{
+ "name": "HisuiDeertrackHeights",
+ "about": "Deertrack Heights: the high pale table land in the middle of the Fieldlands, with the camp on it; up by one stair, down by another",
+ "kind": "route",
+ "sheet": ["hoenn", "Fallarbor"],
+ "like": "Route114",
+ "trees": [
+  "TTTT....................",
+  "TT......................",
+  "........................",
+  "........................",
+  "TT......................",
+  "TT......................",
+  "TT......................",
+  "T.......................",
+  "T.......................",
+  "T.......................",
+  "TT...TT.................",
+  "TTT..TT................T",
+  "TT........TT............",
+  "TT.......TTTTTTT.......T",
+  "TTTTT...TTTTTTTTT....TTT",
+  "TTTTT..TTTTTTTTTTTTTTTTT"
+ ],
+ "plan": [
+  "........mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "........mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "........mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "........mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "......mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "......mmmmmmmmmmmmmmmmSSmmmmmmmmmmmmmmmmmmmmmmmm",
+  "......mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "......mmmmmmmmmmmSSmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "......mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "......mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "......mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmSSmmmmmmmm",
+  "......mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "......mmmmSSmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "..............mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  ".........f.........mmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "...................mmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "..pppppp.....,,,,,,mmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "..pppppp....,,,,,,,mmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "..pppppp.....,,,,,,mmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "..pppp...f....,,,,,mmmmmmmmmmmmmmmSSmm..........",
+  "..............,,,,,mmmmmmmmmmmm..dddddd.........",
+  "...............,,,..mmmmmmmmmmm..dddddd..f......",
+  "..............vvvvv.mmmmmmmmmmmf...ddddf........",
+  "......,,,...............mmmmmmm....dddd...llll..",
+  "......,,,,.....,,,,,....mmmmmmm...........llll..",
+  "....,,,,,,....,,,,,,............,,,,,,..........",
+  "....,,,,,f....,,,,,,...........,,,,,,,,,,,,,....",
+  "....,,,,.......,,,,,...........,,,,,,,,,,,,,,...",
+  "................,,,............,,,,,,..,,,,.....",
+  "................................................",
+  "................................................",
+  "................................................"
+ ],
+ "shelves": [
+  [[8, 0], [8, 3], [6, 4], [6, 12], [13, 12], [14, 13], [18, 13], [19, 14], [19, 20], [20, 21], [20, 22], [23, 22], [24, 23], [24, 24], [30, 24], [30, 19], [37, 19], [38, 18], [47, 18], [47, 0]],
+  [[12, 0], [12, 4], [14, 5], [14, 7], [20, 7], [21, 9], [27, 9], [28, 11], [34, 11], [35, 13], [40, 13], [41, 14], [47, 14], [47, 0]],
+  [[17, 0], [17, 2], [19, 3], [19, 5], [24, 5], [25, 7], [31, 7], [32, 8], [36, 8], [37, 10], [42, 10], [43, 11], [47, 11], [47, 0]],
+  [[23, 0], [23, 2], [29, 2], [30, 4], [35, 4], [36, 6], [41, 6], [42, 7], [47, 7], [47, 0]],
+  [[38, 0], [38, 2], [43, 2], [44, 4], [47, 4], [47, 0]]
+ ],
+ "stamps": [
+  {"what": "house 4x4", "door": [43, 22], "warp": "MAP_HISUI_HEIGHTS_CAMP"},
+  {"what": "grey boulder", "x": 4, "y": 2},
+  {"what": "small grey boulder", "x": 40, "y": 20},
+  {"what": "small grey boulder", "x": 8, "y": 13},
+  {"what": "grey boulder on rock", "x": 9, "y": 1},
+  {"what": "grey boulder on rock", "x": 28, "y": 21},
+  {"what": "grey boulder on rock", "x": 24, "y": 15},
+  {"what": "grey boulder on rock", "x": 45, "y": 12},
+  {"what": "grey boulder on rock", "x": 37, "y": 16},
+  {"what": "grey boulder on rock", "x": 14, "y": 1},
+  {"what": "grey boulder on rock", "x": 33, "y": 6},
+  {"what": "grey boulder on rock", "x": 46, "y": 8},
+  {"what": "grey boulder on rock", "x": 7, "y": 9},
+  {"what": "small grey boulder on rock", "x": 23, "y": 16},
+  {"what": "small grey boulder on rock", "x": 38, "y": 11},
+  {"what": "small grey boulder on rock", "x": 11, "y": 1},
+  {"what": "small grey boulder on rock", "x": 27, "y": 22},
+  {"what": "small grey boulder on rock", "x": 45, "y": 16},
+  {"what": "small grey boulder on rock", "x": 27, "y": 5},
+  {"what": "small grey boulder on rock", "x": 31, "y": 13},
+  {"what": "small grey boulder on rock", "x": 24, "y": 8},
+  {"what": "small grey boulder on rock", "x": 20, "y": 3}
+ ],
+ "reasons": [],
+ "exits": [
+  {"side": "left", "from": 4, "to": 7},
+  {"side": "down", "from": 10, "to": 13},
+  {"side": "right", "from": 24, "to": 25}
+ ],
+ "trainers": [
+  {"x": 24, "y": 11, "who": "HIKER", "faces": "left", "sees": 4},
+  {"x": 9, "y": 22, "who": "CAMPER", "faces": "down", "sees": 3}
+ ],
+ "people": [
+  {"x": 41, "y": 24, "who": "SCIENTIST_1", "faces": "right"},
+  {"x": 29, "y": 16, "who": "CAMPER", "faces": "right"},
+  {"x": 35, "y": 23, "who": "WOMAN_1", "moves": "wander_around"}
+ ],
+ "items": [
+  {"x": 47, "y": 10, "item": "RARE_CANDY"},
+  {"x": 21, "y": 20, "item": "SUPER_POTION"},
+  {"x": 18, "y": 1, "item": "STAR_PIECE"},
+  {"x": 5, "y": 10, "item": "POTION"}
+ ],
+ "hidden": [
+  {"x": 44, "y": 16, "item": "ETHER"}
+ ],
+ "signs": [
+  {"x": 13, "y": 14, "board": "wooden sign"},
+  {"x": 41, "y": 22, "board": "wooden sign"}
+ ]
+}

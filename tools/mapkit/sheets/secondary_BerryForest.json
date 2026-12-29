@@ -1,0 +1,13 @@
+{
+ "set": "gTileset_BerryForest",
+ "game": "firered",
+ "notes": "Same tiles as ViridianForest in another light, on one map (ThreeIsland_BerryForest). Lacks: the same.",
+ "maps": ["ThreeIsland_BerryForest"],
+ "letters": {
+ },
+ "things": {
+  "big_tree": {"ids":[[656,657,658],[664,665,666],[656,657,658],[664,665,666]],"solid":[[1,1,1],[1,1,1],[1,1,1],[1,1,1]],"over":[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],"at":["ThreeIsland_BerryForest",0,1],"seen":101},
+  "flowers": {"ids":[[642]],"solid":[[0]],"over":[[0]],"at":["ThreeIsland_BerryForest",4,5],"seen":57},
+  "round_grass": {"ids":[[644]],"solid":[[0]],"over":[[1]],"at":["ThreeIsland_BerryForest",22,12],"seen":12}
+ }
+}

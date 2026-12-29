@@ -1,0 +1,91 @@
+{
+ "name": "PracticeJungle",
+ "about": "a jungle: the way carved out of narrow trees, long grass on it, a shelf of rock above it that is worth the climb",
+ "kind": "route",
+ "sheet": ["hoenn", "Fortree"],
+ "like": "Route119",
+ "plan": [
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+  "nnnnnnnnnnmmmmmmmmmmmmmmmmmmnnnnnnnnnnnn",
+  "nnnnnnnnnmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnn",
+  "nnnnnnnnmmmmmmmmmmmSSmmmmmmmmmnnnnnnnnnn",
+  "nnnnnnnnmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnn",
+  "nnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnn",
+  "nnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnn",
+  "nnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnn",
+  "nnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnn",
+  "nnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnn",
+  "nnnnnmmmmmmmmmmmmmmmmmmmmmSSmmmmnnnnnnnn",
+  "nnnnnmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnn",
+  "nnnnnnnnnnmmmmmmmmmmmmmmmmmmnnnnnnnnnnnn",
+  "nnnnnnnnnnmmmSSmmmmmmmmmmmmmnnnnnnnnnnnn",
+  "nnnnnnnnn,,,.......mmmmmmmmnnnnnnnnnnnnn",
+  "nnnnnnnnn,,,,.......f...mmnnnnnnnnnnnnnn",
+  "nnnnnnnnn,,,............nnnnnnnnnnnnnnnn",
+  "nnnnnnnnn....;;;;........nnnnnnnnnnnnnnn",
+  "nnnnnnnnnn...;;;;;;.....uu.nnnnnnnnnnnnn",
+  "nnnnnnnnnn....;;;;;;;...uu..fnnnnnnnnnnn",
+  "nnnnnnnnn.....;;;;;;;;..................",
+  "nnnn......f....;;;;;;;;.................",
+  "nnn.uu........;;;;;;;;;.....f..;;;;nnnnn",
+  "nnn.uuu......;;;;;;;;........n.;;;;;nnnn",
+  "nnn..uu......;;;;;;;;......nnnn.;;;;nnnn",
+  "nnnn........;;;;;;;.......nnnnn.;;;nnnnn",
+  "nnnn....nn...;;;;.......nnnnnnnn.;;nnnnn",
+  "nnnnnnnnnnnn..;;;......nnn......nnnnnnnn",
+  "nnnnnnnnnnnnnf.;......nnn.........nnnnnn",
+  "nnnnnnnnnnnnn....;;;;nnn........uu.nnnnn",
+  "nnnnnnnnnnnnnn.f.;;;............uu.nnnnn",
+  "nnnnnnnnnnnnnn....;;..,,,......nnnnnnnnn",
+  "nnnnnnnnnnnnnnn.......,,,,.....nnnnnnnnn",
+  "nnnnnnnnnnnnnnnn....nn.,,,....nnnnnnnnnn",
+  "nnnnnnnnnnnnnnnn....nnnnnnnnnnnnnnnnnnnn",
+  "nnnnnnnnnnnnnnnn....nnnnnnnnnnnnnnnnnnnn"
+ ],
+ "shelves": [
+  [[5, 5], [5, 11], [9, 11], [10, 13], [18, 13], [19, 14], [23, 14], [24, 15], [31, 15], [31, 0], [5, 0]],
+  [[10, 0], [10, 6], [13, 6], [14, 8], [21, 8], [22, 10], [31, 10], [31, 0]],
+  [[17, 0], [17, 3], [22, 3], [23, 5], [31, 5], [31, 0]]
+ ],
+ "stamps": [
+  {"what": "boulder on rock", "x": 23, "y": 12},
+  {"what": "boulder on rock", "x": 11, "y": 8},
+  {"what": "boulder on rock", "x": 24, "y": 7},
+  {"what": "small boulder on rock", "x": 20, "y": 12},
+  {"what": "small boulder on rock", "x": 14, "y": 2},
+  {"what": "small boulder on rock", "x": 7, "y": 9},
+  {"what": "house 4x4", "door": [28, 30], "warp": "MAP_PRACTICE_JUNGLE_HUT"},
+  {"what": "small rock", "x": 11, "y": 19},
+  {"what": "small boulder on rock", "x": 21, "y": 6}
+ ],
+ "exits": [
+  {"side": "right", "from": 20, "to": 21},
+  {"side": "down", "from": 16, "to": 19}
+ ],
+ "trainers": [
+  {"x": 23, "y": 22, "who": "NINJA_BOY", "faces": "left", "sees": 3},
+  {"x": 16, "y": 27, "who": "CAMPER", "faces": "down", "sees": 3}
+ ],
+ "people": [
+  {"x": 28, "y": 21, "who": "HIKER", "faces": "left"}
+ ],
+ "items": [
+  {"x": 25, "y": 3, "item": "LEAF_STONE"},
+  {"x": 33, "y": 24, "item": "SUPER_REPEL"},
+  {"x": 7, "y": 8, "item": "POTION"}
+ ],
+ "hidden": [
+  {"x": 4, "y": 25, "item": "ETHER"}
+ ],
+ "signs": [
+  {"x": 33, "y": 19, "board": "wooden sign"},
+  {"x": 26, "y": 31, "board": "wooden sign"}
+ ],
+ "rooms": [
+  {"name": "clearing", "box": [9, 15, 26, 27], "thing": "long grass on the way"},
+  {"name": "west pocket", "box": [3, 20, 9, 26], "thing": "a puddle and something hidden"},
+  {"name": "east pocket", "box": [29, 21, 36, 26], "thing": "an item in long grass"},
+  {"name": "glade", "box": [20, 26, 35, 34], "thing": "a hut"},
+  {"name": "shelf", "box": [6, 1, 28, 14], "thing": "a leaf stone at the top"}
+ ]
+}

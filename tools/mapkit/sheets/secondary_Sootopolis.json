@@ -1,0 +1,20 @@
+{
+ "set": "gTileset_Sootopolis",
+ "game": "emerald",
+ "notes": "Good for a white stone town built up the inside of a crater, a Greek island or a cliff village: white rock (C), low white walls (q), cream houses, towers with pointed roofs, wide steps, a carved cave gate. Lacks: paving of its own beyond the pale rock, colour, blue domes. The wall's pieces were laid by hand for each terrace, so its corners are uneven: look at them.",
+ "maps": ["SootopolisCity"],
+ "letters": {
+  "C": {"solid":1,"rock":{"flat":729,"outer":[720,721,722,728,729,730,736,737,738],"inner":[720,721,722,728,729,730,736,737,738],"joint":{"tl":731,"tr":732,"bl":724,"br":723}},"also":[717,718,726,747,748,749,755,763,765]},
+  "q": {"blob":[623,577,578,611,577,606,611,553,610],"inner":{"tl":577,"tr":605,"bl":554,"br":552},"thin":{"h":[null,553,null],"v":[null,606,null]},"also":[576,590,593,594,595,596,597,598,604,607,622,560,562,544,546],"solid":1,"on":729}
+ },
+ "things": {
+  "house": {"ids":[[587,588,589],[601,526,602],[533,534,535],[541,542,543]],"solid":[[1,1,1],[1,1,1],[1,1,1],[1,1,1]],"over":[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],"at":["SootopolisCity",8,23],"seen":2,"door":[1,3]},
+  "house_blind": {"ids":[[587,588,589],[525,526,527],[549,566,551],[557,574,559]],"solid":[[1,1,1],[1,1,1],[1,1,1],[1,1,1]],"over":[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],"at":["SootopolisCity",2,6],"seen":1},
+  "tower": {"ids":[[737,569,738],[513,514,536],[521,522,523],[547,532,548],[555,540,556]],"solid":[[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1]],"over":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],"at":["SootopolisCity",8,2],"seen":1,"door":[1,4]},
+  "tower_blind": {"ids":[[737,569,737],[520,528,536],[521,522,523],[529,530,531],[537,538,539]],"solid":[[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1]],"over":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],"at":["SootopolisCity",27,0],"seen":1},
+  "steps": {"ids":[[580]],"solid":[[0]],"over":[[1]],"at":["SootopolisCity",19,6],"seen":30},
+  "steps_wide": {"ids":[[580,581]],"solid":[[0,0]],"over":[[1,1]],"at":["SootopolisCity",19,6],"seen":22},
+  "cave_gate": {"ids":[[593,594,603,594,595],[544,737,545,737,546],[552,553,553,553,554],[560,113,113,113,562]],"solid":[[1,1,1,1,1],[1,1,0,1,1],[1,0,0,0,1],[1,0,0,0,1]],"over":[[0,0,0,0,0],[0,0,1,0,0],[0,1,1,1,0],[0,0,0,0,0]],"at":["SootopolisCity",29,15],"seen":1,"door":[2,1]},
+  "statues": {"ids":[[640]],"solid":[[1]],"over":[[0]],"at":["SootopolisCity",30,19],"seen":4}
+ }
+}

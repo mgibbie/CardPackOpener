@@ -1,0 +1,20 @@
+{
+ "set": "gTileset_VermilionCity",
+ "game": "firered",
+ "notes": "Good for a port: a stone quay with a white kerb against the sea (#), a plank pier (B), pier gate with sea lamps, orange-roofed houses, a truck. Lacks: a town paving, cranes, small boats. Many numbers of # and B are the primary's. Inner corners of both are null: turn the quay with a plain middle.",
+ "maps": ["Route11", "Route6", "SSAnne_Exterior", "VermilionCity"],
+ "with": {"#": [716, 717, 718, 724, 725, 726, 779, 780, 781, 787, 788, 799]},
+ "letters": {
+  "#": {"blob":[805,795,795,770,449,771,770,449,771],"inner":{"tl":null,"tr":null,"bl":null,"br":null},"solid":0,"strict":1,"on":298},
+  "B": {"blob":[445,446,455,453,454,455,null,462,463],"inner":{"tl":null,"tr":null,"bl":null,"br":null},"solid":0,"strict":1,"on":299,"also":[776,777,778]}
+ },
+ "things": {
+  "house": {"ids":[[699,700,700,701],[680,681,681,682],[688,679,675,676],[696,670,763,764]],"solid":[[0,0,0,0],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"over":[[1,1,1,1],[0,0,0,0],[0,0,0,0],[0,0,0,0]],"at":["VermilionCity",27,21],"seen":1,"door":[1,3]},
+  "house_blind": {"ids":[[706,707,708,707,709],[680,681,681,681,682],[677,678,689,675,676],[685,686,697,683,684]],"solid":[[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]],"over":[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],"at":["VermilionCity",25,3],"seen":1},
+  "fan_club": {"ids":[[712,713,713,713,714],[720,721,721,721,722],[728,729,730,731,715],[736,670,738,739,723],[479,null,752,762,757]],"solid":[[0,0,0,0,0],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[0,0,0,0,0]],"over":[[1,1,1,1,1],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[1,0,0,0,0]],"at":["VermilionCity",11,14],"seen":1,"door":[1,3]},
+  "pier_gate": {"ids":[[655,653,null,null,null,655,653],[663,735,null,null,null,719,654],[671,743,747,748,749,727,687],[742,750,724,725,726,751,742]],"solid":[[0,0,0,0,0,0,0],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[0,0,1,1,1,0,0]],"over":[[1,1,0,0,0,1,1],[0,0,0,0,0,0,0],[0,0,1,1,1,0,0],[0,0,0,0,0,0,0]],"at":["VermilionCity",20,32],"seen":1,"door":[2,2]},
+  "pier_lamp": {"ids":[[655,653],[663,735],[671,743]],"solid":[[0,0],[1,1],[1,1]],"over":[[1,1],[0,0],[0,0]],"at":["VermilionCity",20,32],"seen":1},
+  "truck": {"ids":[[789,790,791],[792,793,794]],"solid":[[1,1,1],[1,1,1]],"over":[[0,0,0],[0,0,0]],"at":["SSAnne_Exterior",55,2],"seen":1},
+  "flowerbox": {"ids":[[765,766]],"solid":[[0,0]],"over":[[0,0]],"at":["VermilionCity",20,18],"seen":2}
+ }
+}

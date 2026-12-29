@@ -1,0 +1,111 @@
+{
+ "name": "PracticeSnow",
+ "kind": "route",
+ "sheet": ["sinnoh", "Snowpoint"],
+ "about": "snow, a frozen lookout and a pond",
+ "like": "SinnohRoute217",
+ "trees": [
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TT.....TT..........T",
+  "T..................T",
+  "T..................T",
+  "T..................T",
+  "TT.................T",
+  "TT.......T.........T",
+  "T..................T",
+  "T...........T......T",
+  "T..................T",
+  "TTTT...........T.TTT",
+  "TTTT.............TTT",
+  "TTTTTTTTTT...TT..TTT",
+  "TTTTTTTTTT..TTTTTTTT"
+ ],
+ "plan": [
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggCCCCCCCCCCCCCCCggg",
+  "ggggg,,,,,,,ggggggggggCCggggCCCgggCCCggg",
+  "ggggg,,,,,,,ggggggggggCCggggCCCgggCCCggg",
+  "ggggg,,,,,,,ggggggggggCCggggggggggCCCggg",
+  "ggggg,,,,,,,ggggggggggCCggggggggggCCCggg",
+  "ggggggggggggggggggggggCCggggggggggCCCggg",
+  "ggggggggggggggggggggggCCCCCCSSCCCCCCCggg",
+  "ggggggggggggggggggggggCCCCCCSSCCCCCCCggg",
+  "ggggggggggggggggggggggggggggggggggCCCggg",
+  "ggggggggggggggggggggggggggCCCgggggCCCggg",
+  "ggggggggggggggggggggggggggCCCgggggCCCggg",
+  "gggggggggppppppggggggggggggggggggggggggg",
+  "gggggggggppppppggggggggg,,,,,,,,,,gggggg",
+  "gggggggggppppppggggggggg,,,,,,,,,,gggggg",
+  "gggggggggppppppggggggggg,,,,,,,,,,gggggg",
+  "gggggggggppppppgCCCggggg,,,,,,,,,,gggggg",
+  "ggggggggggggggggCCCggggggggggggggggggggg",
+  "ggggggggggggggggCCCggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggg"
+ ],
+ "height": [
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................2222222222......",
+  "........................2222222222......",
+  "........................2222222222......",
+  "........................2222222222......",
+  "........................2222222222......",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................"
+ ],
+ "stamps": [
+  {"what": "log house", "door": [17, 9]},
+  {"what": "snow rock", "x": 20, "y": 15},
+  {"what": "snow rock", "x": 6, "y": 13},
+  {"what": "snow rock", "x": 34, "y": 22},
+  {"what": "snow rock", "x": 18, "y": 22}
+ ],
+ "exits": [
+  {"side": "down", "from": 20, "to": 23}
+ ],
+ "people": [
+  {"x": 20, "y": 12, "who": "MAN_3"}
+ ],
+ "trainers": [
+  {"x": 22, "y": 18, "sees": 3, "faces": "left", "who": "HIKER"}
+ ],
+ "items": [
+  {"x": 32, "y": 7, "item": "POTION"},
+  {"x": 9, "y": 12, "item": "POTION"}
+ ],
+ "signs": [
+  {"x": 19, "y": 10}
+ ]
+}

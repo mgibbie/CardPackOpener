@@ -1,0 +1,13 @@
+{
+ "set": "gTileset_ViridianForest",
+ "game": "firered",
+ "notes": "Good for a dim forest of very big trees with thick grass (ViridianForest, PatternBush). Only things: the grounds are the primary's. Lacks: fallen trunks, mushrooms, a dark floor.",
+ "maps": ["SixIsland_PatternBush", "ViridianForest"],
+ "letters": {
+ },
+ "things": {
+  "big_tree": {"ids":[[656,657,658],[664,665,666],[656,657,658],[664,665,666]],"solid":[[1,1,1],[1,1,1],[1,1,1],[1,1,1]],"over":[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],"at":["SixIsland_PatternBush",0,0],"seen":205},
+  "flowers": {"ids":[[642]],"solid":[[0]],"over":[[0]],"at":["ViridianForest",39,5],"seen":30},
+  "round_grass": {"ids":[[644]],"solid":[[0]],"over":[[1]],"at":["SixIsland_PatternBush",7,24],"seen":29}
+ }
+}

@@ -1,0 +1,66 @@
+[
+ {
+  "set": "gTileset_Lavaridge",
+  "game": "emerald",
+  "letters": {
+   "C": {"name": "red rock", "solid": true, "rock": {
+    "flat": 625,
+    "outer": [619, 620, 621, 611, 625, 626, 627, 633, 629],
+    "inner": [616, 617, 618, 624, 625, 626, 632, 628, 634],
+    "joint": {"bl": 636, "br": 635},
+    "tall": {"top": 628, "middle": 628, "foot": 628},
+    "against": {"sby": [622, 620, 623, 624, 625, 626, 630, 633, 631]}},
+    "also": [637, 638, 639, 525, 532, 547]},
+   "m": {"name": "red rock to walk on", "like": "C"}
+  }
+ },
+ {
+  "set": "gTileset_Fallarbor",
+  "game": "emerald",
+  "letters": {
+   "C": {"name": "grey rock", "solid": true, "rock": {
+    "flat": 577,
+    "outer": [568, 569, 570, 576, 577, 578, 584, 585, 586],
+    "inner": [571, 572, 573, 579, 577, 581, 587, 612, 589],
+    "joint": {"tl": 563, "tr": 564, "bl": 588, "br": 580},
+    "tall": {"top": 613, "middle": 613, "foot": 612},
+    "against": {"A": [544, 545, 546, 552, 577, 554, 560, 585, 562]}},
+    "also": [592, 593, 594, 611, 614, 615]},
+   "m": {"name": "grey rock to walk on", "like": "C"}
+  },
+  "things": {
+   "grey boulder on rock": {"ids": [[595, 596], [603, 604]], "solid": [[1, 1], [1, 1]], "on": "m"},
+   "small grey boulder on rock": {"ids": [[597]], "solid": [[1]], "on": "m"},
+   "grey boulder": {"ids": [[568, 570], [584, 586]], "solid": [[1, 1], [1, 1]]},
+   "small grey boulder": {"ids": [[623]], "solid": [[1]]}
+  }
+ },
+ {
+  "set": "gTileset_Sootopolis",
+  "game": "emerald",
+  "letters": {
+   "C": {"name": "white rock", "solid": true, "rock": {
+    "flat": 729,
+    "outer": [747, 748, 749, 755, 729, 730, 763, 737, 765],
+    "inner": [720, 721, 722, 728, 729, 730, 736, 737, 738],
+    "joint": {"tl": 731, "tr": 732, "bl": 724, "br": 723},
+    "tall": {"top": 737, "middle": 737, "foot": 737},
+    "against": {"wp~": [744, 745, 746, 728, 729, 730, 760, 737, 762]}},
+    "also": [717, 718]},
+   "m": {"name": "white rock to walk on", "like": "C"}
+  }
+ },
+ {
+  "set": "gTileset_Mossdeep",
+  "game": "emerald",
+  "letters": {
+   "C": {"name": "white rock", "solid": true, "rock": {
+    "flat": 689,
+    "outer": [683, 684, 685, 688, 689, 690, 696, 697, 698],
+    "inner": [680, 681, 682, 688, 689, 690, 696, 697, 698],
+    "joint": {"tl": 692, "tr": 693, "bl": 676, "br": 677},
+    "tall": {"top": 697, "middle": 697, "foot": 697}}},
+   "m": {"name": "white rock to walk on", "like": "C"}
+  }
+ }
+]

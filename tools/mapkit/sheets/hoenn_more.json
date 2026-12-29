@@ -1,0 +1,44 @@
+[
+ {
+  "set": "gTileset_Rustboro",
+  "game": "emerald",
+  "letters": {
+   "g": {"name": "pebbles on the lawn", "fill": [518], "also": [519]},
+   "e": {"name": "pebbles in a gate of the woods", "fill": [517], "below": {"=": 516, ".": 516}, "also": [515]}
+  }
+ },
+ {
+  "set": "gTileset_Mauville",
+  "game": "emerald",
+  "letters": {
+   "g": {"name": "darker lawn", "fill": [517, 516, 517]},
+   "y": {"name": "garden bed", "carpet": [[533, 524, 531, 522, 529, 520, 535, 526], [535, 526, 533, 524, 531, 522, 529, 520], [529, 520, 535, 526, 533, 524, 531, 522], [531, 522, 529, 520, 535, 526, 533, 524]], "also": [521, 523, 525, 527, 528, 530, 532, 534]}
+  }
+ },
+ {
+  "set": "gTileset_Lavaridge",
+  "game": "emerald",
+  "letters": {
+   "k": {"name": "planks", "fill": [686]},
+   "K": {"name": "steps of planks", "level": 0, "fill": [687]},
+   "i": {"name": "steam on the hot sand", "fill": [698, 697]}
+  },
+  "things": {
+   "plank steps to a spring": {"ids": [[668]], "solid": [[0]]}
+  }
+ },
+ {
+  "set": "gTileset_Slateport",
+  "game": "emerald",
+  "letters": {
+   "w": {"more": [], "against": {"q%#": {"blob": [392, 393, 394, 400, 368, 402, 400, 368, 402], "inner": {"tl": 408, "tr": 410}}}}
+  }
+ },
+ {
+  "set": "gTileset_Cave",
+  "game": ["emerald", "sinnoh"],
+  "things": {
+   "ladder out of a hole": {"ids": [[575]], "solid": [[0]], "warp": [0, 0]}
+  }
+ }
+]

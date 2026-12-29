@@ -1,0 +1,18 @@
+{
+ "set": "gTileset_CeruleanCave",
+ "game": "firered",
+ "notes": "Good for a secret late cave: mossy green rock (C) over a blue-grey floor (g), grey boulders. Lacks: other grounds.",
+ "maps": ["CeruleanCave_1F", "CeruleanCave_2F", "CeruleanCave_B1F"],
+ "letters": {
+  "g": {"blob":[723,641,641,641,641,641,731,641,732],"inner":{"tl":641,"tr":641,"bl":641,"br":641},"thin":{"h":[731,641,732],"v":[641,641,641],"one":724},"also":[647],"solid":0,"on":737},
+  "C": {"solid":1,"rock":{"flat":657,"outer":[648,649,650,656,657,658,664,665,666],"inner":[648,649,650,656,657,658,664,665,666],"joint":{"tl":676,"tr":675,"bl":668,"br":667}}}
+ },
+ "things": {
+  "grey_boulder": {"ids":[[642]],"solid":[[1]],"over":[[0]],"at":["CeruleanCave_1F",9,3],"seen":177},
+  "grey_rocks": {"ids":[[643]],"solid":[[1]],"over":[[0]],"at":["CeruleanCave_1F",20,2],"seen":98},
+  "grey_rocks_b": {"ids":[[671]],"solid":[[1]],"over":[[0]],"at":["CeruleanCave_1F",21,1],"seen":31},
+  "ladder_down": {"ids":[[645]],"solid":[[0]],"over":[[0]],"at":["CeruleanCave_1F",1,7],"seen":7,"door":[0,0]},
+  "ladder_up": {"ids":[[654],[662]],"solid":[[1],[0]],"over":[[0],[0]],"at":["CeruleanCave_1F",2,3],"seen":4,"door":[0,1]},
+  "exit_light": {"ids":[[713]],"solid":[[1]],"over":[[0]],"at":["CeruleanCave_1F",33,22],"seen":1}
+ }
+}
