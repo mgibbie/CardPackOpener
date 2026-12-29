@@ -101,11 +101,12 @@ try {
 	const guests = SINNOH_POSTGAME.MAP_SINNOH_ROUTE201.land.filter(s => isFake(s.id)).map(s => s.id);
 	const before = await picks('MAP_SINNOH_ROUTE201', 'land', 600);
 	A(guests.length >= 3 && guests.every(g => !before[g]) && (before.starly || 0) + (before.bidoof || 0) > 300, "before Sinnoh's crown Route 201 is Starly and Bidoof, with none of its fakemon", before);
-	const hoennBefore = await picks('MAP_ROUTE101', 'land', 400);
+	// (6000 rolls: its rarest, the three first partners of encounters_more.js, are one in a hundred each)
+	const hoennBefore = await picks('MAP_ROUTE101', 'land', 6000);
 	await page.evaluate(async () => { (await import('/overworld/badges.js')).crown('SINNOH'); });
 	const after = await picks('MAP_SINNOH_ROUTE201', 'land', 2000), nFake = guests.reduce((a, g) => a + (after[g] || 0), 0);
 	A(guests.every(g => after[g] > 0) && nFake / 2000 > 0.33 && nFake / 2000 < 0.47, `after it, each of its ${guests.length} fakemon turns up, about 4 picks in 10 (${Math.round(nFake / 20)}%)`, after);
-	const hoennAfter = await picks('MAP_ROUTE101', 'land', 400);
+	const hoennAfter = await picks('MAP_ROUTE101', 'land', 6000);
 	A(Object.keys(hoennAfter).every(id => !isFake(id) || hoennBefore[id]) && JSON.stringify(Object.keys(hoennAfter).sort()) === JSON.stringify(Object.keys(hoennBefore).sort()), "Hoenn's Route 101 gives what it gave", [hoennBefore, hoennAfter]);
 	const wetMap = Object.keys(SINNOH_POSTGAME).find(m => (SINNOH_POSTGAME[m].water || []).some(s => isFake(s.id)));
 	const wetPicks = await picks(wetMap, 'water', 800), wetGuests = SINNOH_POSTGAME[wetMap].water.filter(s => isFake(s.id)).map(s => s.id);

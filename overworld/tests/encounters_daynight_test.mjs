@@ -60,7 +60,9 @@ try {
 		return { pidgey, rattata, fakemon };
 	});
 	A(dn.pidgey > dn.rattata * 2, 'Gen-3 DAY reweighting favours the diurnal PIDGEY over the nocturnal RATTATA on Route 1', JSON.stringify(dn));
-	A(dn.fakemon === 0, 'Gen-3 maps never spawn fakemon by DAY (base table only)', String(dn.fakemon));
+	// (none at all by day until 2026-12-29, when the owner asked for a fakemon in every place: encounters_more.js has one
+	// here, for about one roll in twenty)
+	A(dn.fakemon > 20 && dn.fakemon < 150, 'by DAY a Gen-3 route deals its own table, with a fakemon now and then (about 1 in 20)', String(dn.fakemon));
 
 	// AUTHENTIC Johto per-map day/night tables (from pokecrystal) — Sprout Tower is Rattata
 	// by day and Gastly by night; Route 29 gains Hoothoot at night. These override the base
@@ -88,9 +90,10 @@ try {
 
 	// FR/Emerald NIGHT fakemon list: Route 1 uses its base table (pidgey/rattata) by day, but a
 	// fakemon night list after dark (all clean fakemon, num<=0), keyed to the base level range.
+	// Read from the ordinary table (usual): the rarer rows of encounters_more.js bring a HOOTHOOT or so on top.
 	const frem = await page.evaluate(() => {
 		const E = window.__ow.encounters, sp = window.__ow.battle.data.species, MAP = 'MAP_ROUTE1', N = 300;
-		const run = phase => { const set = new Set(); let fakemon = 0, base = 0, hi = 0; for (let i = 0; i < N; i++) { const r = E.pick(MAP, 'land', phase); if (!r) continue; set.add(r.id); if ((sp[r.id]?.num || 0) <= 0) fakemon++; if (r.id === 'pidgey' || r.id === 'rattata') base++; hi = Math.max(hi, r.level); } return { species: [...set], fakemon, base, hi }; };
+		const run = phase => { const set = new Set(); let fakemon = 0, base = 0, hi = 0; for (let i = 0; i < N; i++) { const r = E.usual(MAP, 'land', phase); if (!r) continue; set.add(r.id); if ((sp[r.id]?.num || 0) <= 0) fakemon++; if (r.id === 'pidgey' || r.id === 'rattata') base++; hi = Math.max(hi, r.level); } return { species: [...set], fakemon, base, hi }; };
 		const out = { day: run('day'), night: run('night') };
 		out.nightTypes = out.night.species.map(id => sp[id].types);
 		return out;
