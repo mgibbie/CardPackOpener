@@ -159,7 +159,9 @@ try {
 	A(await M(() => { const T = window.__ow.trainers, t = T.list.find(t => /TrainerMaidR1$/.test(t.ev?.script || '')); return !!T.isDefeated(t); }), 'the maid is still beaten');
 	await shot('reload');
 
-	A(!notFound.filter(u => /overworld\/data\/|\.js$/.test(u)).length, 'nothing of the game was missing', [...new Set(notFound)].slice(0, 8));
+	// (packs/index.json: only the live site has the bundles, a folder of loose files does without, overworld/datapack.js)
+	const lost = [...new Set(notFound)].filter(u => /overworld\/data\/|\.js$/.test(u) && !u.endsWith('/data/packs/index.json'));
+	A(!lost.length, 'nothing of the game was missing', lost.slice(0, 8));
 	A(!errors.length && !said.length, 'the page raised no error', [errors.slice(0, 3), said.slice(0, 3)]);
 } finally {
 	if (browser) await browser.close();
