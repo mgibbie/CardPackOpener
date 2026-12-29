@@ -1,0 +1,40 @@
+{
+ "name": "PracticeVale",
+ "about": "the town of the little region: a pond, a road and a rock that go on over its north side",
+ "kind": "town",
+ "sheet": ["hoenn", "Petalburg"],
+ "plan": [
+  "ppppTTTTTTTTssssTTTTTTCCCCCC",
+  "ppppTTTTTTTTssssTTTTTTCCCCCC",
+  "ppppTTTTTTTTssssTTTTTTCCCCCC",
+  "ppppTTTTTTTTssssTTTTTTCCCCCC",
+  "............ssss..........TT",
+  "............ssss..........TT",
+  "............ssss..........TT",
+  "............ssss..........TT",
+  "TT..........ssss..........TT",
+  "TT..........ssss..........TT",
+  "TT....ssssssssssssssssss..TT",
+  "TT....ssssssssssssssssss..TT",
+  "TT..........ssss..........TT",
+  "TT..........ssss..........TT",
+  "TT..,,,,..............ff..TT",
+  "TT..,,,,..............ff..TT",
+  "TT..,,,,..................TT",
+  "TT..,,,,..................TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "house", "door": [7, 9], "name": "cottage-door"},
+  {"what": "house", "door": [20, 9], "name": "smithy-door"}
+ ],
+ "signs": [
+  {"x": 10, "y": 9, "name": "town-sign"}
+ ],
+ "marks": {"crossing": [13, 11]},
+ "areas": {"yard": [4, 14, 7, 17]},
+ "exits": [
+  {"side": "up", "from": 12, "to": 15}
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "name": "KalosRoomFamilyHouse",
+ "about": "A family house: the kitchen on the left, racing cups behind glass beside the stairs, a sofa before the big television",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "......ooooo",
+  "......ooooo",
+  "......ooooo",
+  "......ooooo",
+  "......ooooo",
+  "......ooooo"
+ ],
+ "stamps": [
+  {"what": "fridge", "x": 0, "y": 0},
+  {"what": "kitchen", "x": 1, "y": 1},
+  {"what": "trophy case", "x": 4, "y": 0},
+  {"what": "stairs up", "x": 8, "y": 0, "name": "stairs"},
+  {"what": "round table on cream", "x": 1, "y": 4},
+  {"what": "chair, faces right", "x": 0, "y": 5},
+  {"what": "chair, faces left", "x": 3, "y": 4},
+  {"what": "big television", "x": 6, "y": 0},
+  {"what": "sofa on green rug", "x": 7, "y": 6},
+  {"what": "low table on green rug", "x": 7, "y": 4},
+  {"what": "plant", "x": 0, "y": 7},
+  {"what": "mat", "x": 4, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 2, "y": 3, "who": "WOMAN_2", "faces": "up"}
+ ],
+ "marks": {"parent": [2, 3], "racing-cups": [5, 3], "television": [6, 3], "by-the-door": [4, 7], "by-the-table": [4, 5]}
+}

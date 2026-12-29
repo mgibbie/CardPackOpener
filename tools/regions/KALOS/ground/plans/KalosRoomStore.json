@@ -1,0 +1,31 @@
+{
+ "name": "KalosRoomStore",
+ "about": "A small shop: the counter with its seller on the left, a stand of POKé BALLS right of the door, bottles in racks along the wall",
+ "kind": "mart",
+ "sheet": ["hoenn", "KalosShop", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "counter", "x": 0, "y": 1},
+  {"what": "clock", "x": 4, "y": 0},
+  {"what": "bottle rack", "x": 5, "y": 0},
+  {"what": "bottle rack", "x": 7, "y": 0},
+  {"what": "shelves on the wall", "x": 9, "y": 0},
+  {"what": "stand of balls", "x": 7, "y": 3, "name": "balls"},
+  {"what": "moving boxes", "x": 9, "y": 6},
+  {"what": "mat", "x": 4, "y": 7, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "MART_EMPLOYEE", "faces": "right"},
+  {"x": 6, "y": 4, "who": "WOMAN_5", "faces": "right"}
+ ],
+ "marks": {"seller": [1, 3], "customer": [6, 4], "before-the-counter": [3, 3], "ball-stand": [8, 6]}
+}

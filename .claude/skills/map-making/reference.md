@@ -304,6 +304,10 @@ drawn as contact sheets but not gone through by eye; the other sets were not dra
 the second column), 5x3 or 5x4 (door in the middle), CENTER 4x4 (5x5 in KANTO), MART 4x3 or 4x4, gym 6x4 to 7x5, flats 5x6 and
 up. Outdoor doors are animated tiles (behaviour 69 hex) and need their warp on the same tile.
 
+Rooms stand on the first set `Building` and one indoor set (`tools/mapkit/sheets/rooms.json`; the README has the table). Usual sizes: house 11x9,
+center 14x9, mart 12x8, gate house 11x9 and a black row, gym 13x20, castle hall 19x17. The mat is 2 tiles wide (3 in a hall), in the last row, and is left
+by walking down; stairs and doorways in the back wall are walked into upwards.
+
 ## 6. What others have written
 In our words. They agree with the numbers unless said.
 - **Empty, oversized maps are the usual beginner's fault**, and the cure is to shrink the map, not to fill it. Two points of

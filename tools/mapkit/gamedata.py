@@ -1,6 +1,7 @@
 """Reads the overworld's maps, layouts and tilesets (read only) and draws them.
 
-The data folder is overworld/data beside this folder's repository, or the folder named by MAPKIT_DATA.
+The data folder is overworld/data beside this folder's repository, or the folder named by MAPKIT_DATA. Folders of the same
+shape can lie over it (MAPKIT_OVERLAY, or --overlay): what a new region adds, looked at first and never written to by the kit.
 A layout's number for a tile holds three things: the metatile (10 bits), whether it blocks (2 bits) and its elevation (4 bits).
 """
 import base64
@@ -23,6 +24,7 @@ REGION = {'emerald': 'HOENN', 'firered': 'KANTO', 'sinnoh': 'SINNOH'}
 MADE = ('Hoenn2_', 'Prototype_', 'Craft_', 'Practice', 'Kalos', 'Unova', 'Alola', 'Galar', 'Hisui', 'Paldea', 'Ransei')
 
 SOLID = 0x400
+GENERAL = 'gTileset_General'      # the primary set of everything outdoors; rooms have gTileset_Building
 
 
 def word(tile, solid=False, elevation=3):
@@ -40,16 +42,35 @@ def hold(map_json, layout_json):
 
 
 more_folders = []        # other folders with maps/ and layouts/ in them, such as the kit's own output for a new region
+overlays = [os.path.abspath(f) for f in os.environ.get('MAPKIT_OVERLAY', '').split(os.pathsep) if f]     # the first one is looked at first
+
+
+def overlay(folders):
+    """lays these folders over the ones that lie there already; what was read before is forgotten"""
+    folders = [os.path.abspath(f) for f in folders]
+    for f in folders:
+        if not os.path.isdir(f):
+            raise ValueError('there is no folder %s to lay over the data' % f)
+    overlays[:] = folders + [f for f in overlays if f not in folders]
+    for kept in (_index, metatiles, doubles, tiles, _extra_ids):
+        kept.cache_clear()
+
+
+def find(path):
+    """the file a path of the data folder stands for, looked for in the overlays first; None when nobody has it"""
+    for folder in overlays + [DATA] + more_folders:
+        if os.path.exists(os.path.join(folder, path)):
+            return os.path.join(folder, path)
 
 
 def read(path):
     if path in _held:
         return _held[path]
-    for folder in [DATA] + more_folders:
+    for folder in overlays + [DATA] + more_folders:
         if os.path.exists(os.path.join(folder, path)):
             with open(os.path.join(folder, path), encoding='utf8') as f:
                 return json.load(f)
-    raise FileNotFoundError(path)
+    raise FileNotFoundError('nobody has %s: not the data (%s), not an overlay (--overlay FOLDER)' % (path, DATA))
 
 
 def map_name(map_id):
@@ -63,12 +84,32 @@ def map_name(map_id):
                 m = json.load(g)
             if m['id'] == map_id:
                 return m['name']
-    return _index().get(map_id)
+    return _extra_ids().get(map_id) or _index().get(map_id)
 
 
 @lru_cache(None)
 def _index():
-    return read('map_index.json')
+    """{map id: name}, the overlays' own lists put into the game's"""
+    out = {}
+    for folder in [DATA] + overlays[::-1]:
+        if os.path.exists(os.path.join(folder, 'map_index.json')):
+            with open(os.path.join(folder, 'map_index.json'), encoding='utf8') as f:
+                out.update(json.load(f))
+    return out
+
+
+@lru_cache(None)
+def _extra_ids():
+    """{map id: name} of the overlays' maps, listed or not"""
+    out = {}
+    for folder in overlays[::-1]:
+        where = os.path.join(folder, 'maps')
+        for f in sorted(os.listdir(where)) if os.path.isdir(where) else []:
+            if f.endswith('_map.json'):
+                with open(os.path.join(where, f), encoding='utf8') as g:
+                    m = json.load(g)
+                out[m['id']] = m['name']
+    return out
 
 
 def file_name(tileset):

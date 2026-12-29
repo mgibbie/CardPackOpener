@@ -102,15 +102,37 @@ def of_sheet(sheet, own=None):
     """{name: stamp} that this sheet can draw: a plan's own things, its tables' things, then the buildings of its two tilesets"""
     out = {}
     for name, t in {**sheet.things, **(own or {})}.items():
-        ids = t['ids']
-        out[name.replace('_', ' ')] = {'ids': ids, 'solid': t.get('solid') or [[1] * len(r) for r in ids], 'elevation': None,
-                                       'door': t.get('warp') or t.get('door'), 'on': t.get('on'), 'seen': t.get('seen', 0)}
+        ids, doors = t['ids'], t.get('doors') or [d for d in (t.get('warp') or t.get('door'),) if d]
+        out[name.replace('_', ' ')] = {'ids': ids, 'solid': t.get('solid') or [[1] * len(r) for r in ids], 'elevation': t.get('elevation'),
+                                       'door': doors[0] if doors else None, 'doors': doors, 'on': t.get('on'), 'seen': t.get('seen', 0)}
     if os.path.exists(PATH):
         with open(PATH, encoding='utf8') as f:
             for name, s in json.load(f).get(sheet.game, {}).items():
-                if s['set'] in ('gTileset_General', sheet.secondary):
+                if sheet.primary == gamedata.GENERAL and s['set'] in (gamedata.GENERAL, sheet.secondary):
                     out.setdefault(name, s)
     return out
+
+
+def own(things, tiles):
+    """a plan's own things looked over before they are used; raises ValueError with what is wrong"""
+    for name, t in things.items():
+        wrong = lambda what: ValueError('the thing "%s": %s' % (name, what))
+        ids = t.get('ids') if isinstance(t, dict) else None
+        if not ids or not all(isinstance(r, list) and r and len(r) == len(ids[0]) for r in ids):
+            raise wrong('"ids" is a list of rows of tile numbers, all of one width')
+        odd = set(t) - {'ids', 'solid', 'elevation', 'door', 'doors', 'warp', 'on', 'about'}
+        if odd:
+            raise wrong('unknown words: %s' % ', '.join(sorted(odd)))
+        for i in (i for r in ids for i in r):
+            if i is not None and not (isinstance(i, int) and HOLE <= i < tiles):
+                raise wrong('there is no tile %s; this sheet has 0 to %d, and %d or null is a hole' % (i, tiles - 1, HOLE))
+        for key in ('solid', 'elevation'):
+            if t.get(key) and [len(r) for r in t[key]] != [len(r) for r in ids]:
+                raise wrong('"%s" has other rows than "ids"' % key)
+        for d in t.get('doors') or [t[k] for k in ('door', 'warp') if t.get(k)]:
+            if not (0 <= d[0] < len(ids[0]) and 0 <= d[1] < len(ids)):
+                raise wrong('the door %s is not on it' % (d,))
+    return things
 
 
 def find(known, name):
@@ -122,11 +144,11 @@ def find(known, name):
     return known[min(fits)[1]] if fits else None
 
 
-def contact_sheet(game, names=None, secondary='gTileset_Petalburg', width=1500):
-    """a picture of the harvested buildings, each with its name"""
+def contact_sheet(game, names=None, secondary='gTileset_Petalburg', width=1500, own=None, primary='gTileset_General'):
+    """a picture of the harvested buildings, each with its name; of the things in "own" (a sheet's, by name) where they are given"""
     from PIL import Image, ImageDraw, ImageFont
     with open(PATH, encoding='utf8') as f:
-        stamps = json.load(f)[game]
+        stamps = json.load(f)[game] if own is None else own
     font, x, y, tall, cells = ImageFont.load_default(12), 4, 4, 0, []
     for name, s in stamps.items():
         if names and not any(n in name for n in names):
@@ -139,12 +161,13 @@ def contact_sheet(game, names=None, secondary='gTileset_Petalburg', width=1500):
     im = Image.new('RGB', (width, y + tall), 'white')
     d = ImageDraw.Draw(im)
     for name, s, x, y in cells:
-        t = gamedata.tiles('gTileset_General', secondary if s['set'] == 'gTileset_General' else s['set'], game)
+        t = gamedata.tiles('gTileset_General', secondary if s['set'] == 'gTileset_General' else s['set'], game) if own is None else gamedata.tiles(primary, secondary, game)
         d.text((x, y), name.replace(' ', '\n', 1) if len(name) > 18 else name, font=font, fill='black')
         for b, row in enumerate(s['ids']):
             for a, i in enumerate(row):
-                if i != HOLE:
+                if i not in (None, HOLE):
                     im.paste(t.picture(i), (x + a * 16, y + 28 + b * 16))
-        dx, dy = s['door']
-        d.rectangle((x + dx * 16, y + 28 + dy * 16, x + dx * 16 + 15, y + 43 + dy * 16), outline='red')
+        if s.get('door'):
+            dx, dy = s['door']
+            d.rectangle((x + dx * 16, y + 28 + dy * 16, x + dx * 16 + 15, y + 43 + dy * 16), outline='red')
     return im

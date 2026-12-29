@@ -1,0 +1,35 @@
+{
+ "name": "KalosRoomHealer",
+ "about": "A healer's shop: a healing machine between racks of bottles, a counter of herbs, one bed for whoever needs it",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "plan": [
+  "BBBBBBBBBBB",
+  "BBBBBBBBBBB",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "bottle rack", "x": 0, "y": 0},
+  {"what": "bottle rack", "x": 2, "y": 0},
+  {"what": "small window", "x": 4, "y": 0},
+  {"what": "healing machine", "x": 5, "y": 0},
+  {"what": "small window", "x": 7, "y": 0},
+  {"what": "bottle rack", "x": 8, "y": 0},
+  {"what": "plant by the wall on timber", "x": 10, "y": 1},
+  {"what": "bed on timber", "x": 9, "y": 4},
+  {"what": "low table on timber", "x": 3, "y": 5, "name": "counter"},
+  {"what": "low table on timber", "x": 5, "y": 5},
+  {"what": "plant on timber", "x": 0, "y": 6},
+  {"what": "mat", "x": 5, "y": 7, "name": "mat"}
+ ],
+ "people": [
+  {"x": 5, "y": 3, "who": "WOMAN_5", "faces": "down"},
+  {"x": 8, "y": 4, "who": "OLD_MAN", "faces": "right"}
+ ],
+ "marks": {"healer": [5, 3], "patient": [8, 4], "healing-machine": [6, 3], "before-the-counter": [4, 6]}
+}

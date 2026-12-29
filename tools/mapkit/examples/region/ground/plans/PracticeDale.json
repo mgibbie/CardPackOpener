@@ -1,0 +1,33 @@
+{
+ "name": "PracticeDale",
+ "about": "the road north of it, two tiles wider to the left",
+ "kind": "route",
+ "sheet": ["hoenn", "Petalburg"],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT............................TT",
+  "TT............................TT",
+  "TT..;;;;;;....................TT",
+  "TT..;;;;;;....................TT",
+  "TT..;;;;;;..,,,,,,......ff....TT",
+  "TT..;;;;;;..,,,,,,......ff....TT",
+  "pppppp......,,,,,,............TT",
+  "pppppp......,,,,,,............TT",
+  "pppppp........ssss............TT",
+  "pppppp........ssss............TT",
+  "ppppppTTTTTTTTssssTTTTTTCCCCCCCC",
+  "ppppppTTTTTTTTssssTTTTTTCCCCCCCC",
+  "ppppppTTTTTTTTssssTTTTTTCCCCCCCC",
+  "ppppppTTTTTTTTssssTTTTTTCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "boulder", "x": 22, "y": 9}
+ ],
+ "items": [
+  {"x": 27, "y": 3, "item": "POTION"}
+ ],
+ "exits": [
+  {"side": "down", "from": 14, "to": 17}
+ ]
+}

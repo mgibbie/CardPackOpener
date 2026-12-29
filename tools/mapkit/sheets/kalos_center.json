@@ -1,0 +1,27 @@
+{
+"set": "gTileset_KalosCenter",
+"game": "emerald",
+"notes": "Hoenn's PokemonCenter set whole (its letters and things, the same tile numbers) with a fitting room's curtain and shelves of goods for the wall behind the shop counter. The room narrows at the corners: c in the row under both ends of the wall and in both corners of the last row.",
+"primary": "gTileset_Building",
+"letters": {
+  "W": {"name": "back wall, 2 rows", "solid": true, "edges": true, "blob": [520, 523, 527, 528, 531, 535, 528, 531, 535], "joins": ""},
+  ".": {"name": "tiled floor", "edges": true, "joins": "ck", "blob": [620, 620, 620, 544, 514, 551, 544, 514, 551]},
+  "c": {"name": "corner of the room, under the wall", "edges": true, "joins": ".", "blob": [536, 536, 543, 544, 514, 551, 552, 552, 567]},
+  "k": {"name": "cut-off corner in the last row", "solid": true, "edges": true, "joins": ".", "blob": [552, 552, 567, 552, 552, 567, 552, 552, 567]}
+},
+"things": {
+  "mat": {"ids": [[515, 516]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "counter": {"ids": [[-1, -1, -1, 586, 587, -1], [584, 546, 547, 594, 595, 585], [592, 554, 555, 519, 603, 593], [600, 545, 545, 517, 545, 601], [608, 620, 621, 622, 623, 518]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 0, 1, 1], [1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0]]},
+  "emblem on the floor": {"ids": [[560, 561, 562, 563], [568, 569, 570, 571], [576, 577, 578, 579]], "solid": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]},
+  "pc": {"ids": [[524], [4], [548]], "solid": [[1], [1], [0]]},
+  "map on the wall": {"ids": [[525, 526], [533, 534], [541, 542]], "solid": [[1, 1], [1, 1], [0, 0]]},
+  "bookshelf": {"ids": [[617, 618], [625, 626], [633, 634]], "solid": [[1, 1], [1, 1], [0, 0]]},
+  "plant in the left corner": {"ids": [[521], [529], [537]], "solid": [[1], [1], [0]]},
+  "red stool": {"ids": [[550]], "solid": [[0]]},
+  "yellow stool": {"ids": [[564]], "solid": [[0]]},
+  "glass table": {"ids": [[573, 574], [581, 582]]},
+  "escalator": {"ids": [[640, 641], [648, 649], [656, 657]], "solid": [[0, 0], [1, 0], [0, 0]], "elevation": [[3, 3], [0, 0], [3, 3]], "door": [1, 1]},
+  "fitting room": {"ids": [[744], [745], [746]], "solid": [[1], [1], [0]]},
+  "shelves of goods": {"ids": [[747, 748], [749, 750]], "solid": [[1, 1], [1, 1]]}
+}
+}

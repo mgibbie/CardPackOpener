@@ -66,6 +66,12 @@ class Votes:
         return out
 
 
+def stray(board, x, y, tile):
+    """the strip of bank that belongs right below water ("below" in a letter's rule), with no water above it"""
+    below = board.sheet.letters.get(board.g[y][x], {}).get('below', {})
+    return bool(y) and tile in below.values() and below.get(board.at(x, y - 1)) != tile
+
+
 class Learned:
     def __init__(self, table, pairs=None):
         self.table, self.pairs = table, pairs
@@ -84,7 +90,8 @@ class Learned:
         for y in range(board.h):
             for x in range(board.w):
                 if (x, y) not in board.fixed and (x, y) not in board.settled and grid[y][x] != NONE:
-                    out[y][x] = self.pick(reasons(grid, x, y), board.sheet.secondary, grid[y][x])
+                    tile = self.pick(reasons(grid, x, y), board.sheet.secondary, grid[y][x])
+                    out[y][x] = grid[y][x] if stray(board, x, y, tile) else tile
                     if out[y][x] != grid[y][x]:
                         swapped.append((x, y))
         if self.pairs:
@@ -111,7 +118,8 @@ class Learned:
                 now = cost(x, y, out[y][x])
                 if now < MEND:
                     continue
-                best = min(((cost(x, y, i), k, i) for k, i in enumerate(sheet.tiles_of(board.g[y][x]))), default=None)
+                best = min(((cost(x, y, i), k, i) for k, i in enumerate(sheet.tiles_of(board.g[y][x]))
+                            if not stray(board, x, y, i)), default=None)
                 if best and best[0] <= now - MEND:
                     out[y][x] = best[2]
 
@@ -133,8 +141,8 @@ class Learned:
         return keep
 
 
-def real_maps(game, secondary=None, least=200):
-    """names of the original games' maps that are drawn with the General sheet, every layout once"""
+def real_maps(game, secondary=None, least=200, primary=gamedata.GENERAL):
+    """names of the original games' maps that are drawn with the General sheet (or another primary), every layout once"""
     out, seen = [], set()
     for f in sorted(os.listdir(os.path.join(gamedata.DATA, 'maps'))):
         if not f.endswith('_map.json') or f.startswith(gamedata.MADE):
@@ -143,7 +151,7 @@ def real_maps(game, secondary=None, least=200):
             m = gamedata.Map(f[:-9])
         except (OSError, KeyError, ValueError):
             continue
-        if m.game == game and m.primary == 'gTileset_General' and m.w * m.h >= least and secondary in (None, m.secondary) \
+        if m.game == game and m.primary == primary and m.w * m.h >= least and secondary in (None, m.secondary) \
                 and m.layout['id'] not in seen:
             seen.add(m.layout['id'])
             out.append(m.name)
@@ -170,16 +178,18 @@ class Pairs:
     is '' when both tiles belong to the primary sheet. Tiles with the very same picture count as one, the lowest of them.
     `once` holds the pairs that a single map has, for the calibration."""
 
-    def __init__(self, seen, once=()):
+    def __init__(self, seen, once=(), sets=None):
         self.seen, self.once = seen, once
+        self.sets = sets or {p[0] for p in seen}      # a set that no real map is drawn with (a new region's own) cannot be judged
 
     def but(self, m):
         """the same without the pairs that only this real map has, to test the kit on it"""
-        return Pairs(self.seen - {p for p, _, _ in self.of(m) if p in self.once})
+        return Pairs(self.seen - {p for p, _, _ in self.of(m) if p in self.once}, sets=self.sets)
 
     def known(self, own, way, a, b, plain):
-        """a real map has this pair, or has it in the sheet's plain colour (`plain` is a sheet's table of those)"""
-        if (own, way, a, b) in self.seen:
+        """a real map has this pair, or has it in the sheet's plain colour (`plain` is a sheet's table of those); a pair of a set
+        that no real map uses counts as seen"""
+        if (own, way, a, b) in self.seen or own not in self.sets:
             return True
         return a in plain and b in plain and (own, way, plain[a], plain[b]) in self.seen
 
@@ -226,28 +236,50 @@ def _write(path, thing):
         z.write(json.dumps(thing, separators=(',', ':'), sort_keys=True).encode())
 
 
-def save(game):
-    names = real_maps(game)
-    learned = Learned(gather(game, names).table()).slim()
-    near, side = collections.defaultdict(list), collections.defaultdict(list)
-    for (reason, own), r in sorted(learned.table.items()):
-        near[own].append(list(reason) + [r])
-    pairs = Pairs.gather(names)
+def _file(game, primary):
+    return os.path.join(HERE, game + ('' if primary == gamedata.GENERAL else '_' + gamedata.file_name(primary)) + '.json.gz')
+
+
+def _rows(pairs):
+    side = collections.defaultdict(list)
     for own, way, i, j in sorted(pairs.seen):
         rows = side['%s|%s' % (own, way)]
         if not rows or rows[-1][0] != i:
             rows.append([i])
         rows[-1].append(j)
-    path = os.path.join(HERE, game + '.json.gz')
-    alike = {str(i): j for i, j in sorted(gamedata.doubles('gTileset_General', game).items())}      # for readers without pictures: the node test
-    _write(path, {'maps': len(names), 'neighbours': near, 'pairs': side, 'alike': alike})
+    return side
+
+
+def save_rooms(game, primary='gTileset_Building'):
+    """the pairs of the games' rooms, for the sets that the kit has a table for (a room's rules need no learned neighbours)"""
+    from sheets import tables
+    sets = {k[1] for k in tables() if len(k) > 2 and k[0] == game and k[2] == primary}
+    names = [n for n in real_maps(game, least=30, primary=primary) if gamedata.Map(n).secondary in sets]
+    if not names:
+        return None
+    pairs = Pairs.gather(names)
+    alike = {str(i): j for i, j in sorted(gamedata.doubles(primary, game).items())}
+    _write(_file(game, primary), {'maps': len(names), 'neighbours': {}, 'pairs': _rows(pairs), 'alike': alike})
+    return _file(game, primary), len(names), 0, len(pairs.seen)
+
+
+def save(game):
+    names = real_maps(game)
+    learned = Learned(gather(game, names).table()).slim()
+    near = collections.defaultdict(list)
+    for (reason, own), r in sorted(learned.table.items()):
+        near[own].append(list(reason) + [r])
+    pairs = Pairs.gather(names)
+    path = _file(game, gamedata.GENERAL)
+    alike = {str(i): j for i, j in sorted(gamedata.doubles(gamedata.GENERAL, game).items())}      # for readers without pictures: the node test
+    _write(path, {'maps': len(names), 'neighbours': near, 'pairs': _rows(pairs), 'alike': alike})
     return path, len(names), len(learned.table), len(pairs.seen)
 
 
 @lru_cache(None)
-def load(game):
-    """(learned neighbours, pairs) of a game, or (None, None) when nothing has been learned for it"""
-    path = os.path.join(HERE, game + '.json.gz')
+def load(game, primary=gamedata.GENERAL):
+    """(learned neighbours, pairs) of a game's outdoors or of its rooms, or (None, None) when nothing has been learned for it"""
+    path = _file(game, primary)
     if not os.path.exists(path):
         return None, None
     with gzip.open(path) as f:
@@ -255,4 +287,4 @@ def load(game):
     table = {(tuple(row[:-1]), own): row[-1] for own, rows in d['neighbours'].items() for row in rows}
     seen = {(*key.split('|'), row[0], j) for key, rows in d['pairs'].items() for row in rows for j in row[1:]}
     pairs = Pairs(seen)
-    return Learned(table, pairs), pairs
+    return Learned(table, pairs) if table else None, pairs

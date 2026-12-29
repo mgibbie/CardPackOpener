@@ -3,6 +3,7 @@
 `lay` draws every letter by its rule in the sheet's table, then puts the trees' crowns over what stands behind them, then
 hands the result to the learned neighbours (learn.py), which swap a tile where real maps agree on another one.
 """
+import gamedata
 import heights
 
 NORTH, SOUTH, WEST, EAST = (0, -1), (0, 1), (-1, 0), (1, 0)
@@ -13,8 +14,8 @@ NONE = -1         # a tile whose letter is ?, when nothing says what stands ther
 class Board:
     """The letters, the heights and what is already fixed (stamps) of one map while it is laid."""
 
-    def __init__(self, sheet, letters, high, fixed=None):
-        self.sheet, self.g, self.high, self.fixed = sheet, letters, high, fixed or {}
+    def __init__(self, sheet, letters, high, fixed=None, under=None):
+        self.sheet, self.g, self.high, self.fixed, self.under = sheet, letters, high, fixed or {}, under or {}
         self.h, self.w = len(letters), len(letters[0])
         self.notes = []       # (x, y, what is wrong)
         self.settled = set()  # tiles that something further off decides, so their neighbours have no say
@@ -141,8 +142,13 @@ def _fill(board, x, y, c, rule):
 
 def _joined(board, c, rule):
     """whether the ground at x, y belongs to the same patch: the same letter, one it joins, or a thing standing on it"""
-    joins = c + rule.get('joins', '') + '?B'
-    return lambda x, y: board.at(x, y) in joins
+    joins = c + rule.get('joins', '')
+    if board.sheet.primary != gamedata.GENERAL:
+        # In a room a thing counts as what it stands on: a cupboard against the wall is wall to the floor below it.
+        on = lambda x, y: board.under.get((min(board.w - 1, max(0, x)), min(board.h - 1, max(0, y))), board.at(x, y)) in joins
+        ends = rule.get('edges')       # and it ends at the map's edge, where ground outdoors goes on. "ns": only above and below
+        return (lambda x, y: (ends == 'ns' or 0 <= x < board.w) and 0 <= y < board.h and on(x, y)) if ends else on
+    return lambda x, y: board.at(x, y) in joins + '?B'
 
 
 def coast(board, x, y, side):

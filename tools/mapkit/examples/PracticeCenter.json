@@ -1,0 +1,35 @@
+{
+ "name": "PracticeCenter",
+ "about": "A Pokemon Center with its counter, the PC and the escalator",
+ "kind": "center",
+ "sheet": ["hoenn", "PokemonCenter", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWW",
+  "c............c",
+  "..............",
+  "..............",
+  "..............",
+  "..............",
+  "..............",
+  "k............k"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 8, "name": "mat"},
+  {"what": "counter", "x": 4, "y": 0, "name": "counter"},
+  {"what": "pc", "x": 10, "y": 0, "name": "pc"},
+  {"what": "map on the wall", "x": 11, "y": 0},
+  {"what": "bookshelf", "x": 2, "y": 0},
+  {"what": "plant in the left corner", "x": 1, "y": 0},
+  {"what": "escalator", "x": 0, "y": 5, "name": "escalator"},
+  {"what": "emblem on the floor", "x": 5, "y": 5},
+  {"what": "glass table", "x": 11, "y": 6},
+  {"what": "red stool", "x": 10, "y": 7},
+  {"what": "yellow stool", "x": 10, "y": 6}
+ ],
+ "people": [
+  {"x": 7, "y": 2, "who": "NURSE", "faces": "down"},
+  {"x": 3, "y": 4, "who": "BOY_1", "faces": "down"}
+ ],
+ "marks": {"nurse": [7, 2]}
+}

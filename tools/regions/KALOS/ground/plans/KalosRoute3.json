@@ -1,0 +1,104 @@
+{
+ "name": "KalosRoute3",
+ "about": "Route 3: out of the woods, up the steps of a low terrace wall between two ledges, past a pond with a field of yellow flowers on its bank and the roofs of the city behind it, to the south gate of Santalune",
+ "kind": "route",
+ "sheet": ["hoenn", "KalosCity"],
+ "moves": ["cut", "surf"],
+ "plan": [
+  "TTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTT",
+  "TT.........h..ssss..............TTTT",
+  "TTYYYYY....h..ssss..n..........nTTTT",
+  "TTYYYYYY......ssss..n..........nTTTT",
+  "TT.YYYY....h.sssss..hhhhhh.hhhhhTTTT",
+  "TTTT.ff....h.ssss....ppppppp....TTTT",
+  "TTTTTTTTTTTT.ssss...pppppppppp..TTTT",
+  "TTTTTTTTTTTT.ssss...pppppppppp....TT",
+  "TTTT........ssss....pppppppppp....TT",
+  "TTTT.....n..ssss...ppppppppppp....TT",
+  "TTTTvvvvvn...sss...ppppppppppp....TT",
+  "TT..,,,,,....ssss..ppppppppppp....TT",
+  "TT,,,,,,,,...ssss..pppppppp.......TT",
+  "TT,,,,,,,,....ssss.pppppppp.TTTTTTTT",
+  "TT,,,,,,,.....ssss...pppppp.TTTTTTTT",
+  "TT.,,,,..TT...ssss............TTTTTT",
+  "TTTT.....TT..ssss....YYYYYYYYYTTTTTT",
+  "TTTTTT.......ssss...YYYYYYYYYYTTTTTT",
+  "TTTTTT......ssss....YYYYYYYYYYTTTTTT",
+  "TTTTTTTT....ssss.....YYYYYYYYYTTTTTT",
+  "TTTTTTTT...ssss......YYYYYYY..TTTTTT",
+  "TTTTTTTT...ssss......,,,..TTTTTTTTTT",
+  "TTTTTTTT...ssss....,,,,,,.TTTTTTTTTT",
+  "TTTT.......ssss....,,,,,,,..TTTTTTTT",
+  "TTTT..f.....sss.....,,,,,...TTTTTTTT",
+  "TTTT.....WWWkkkWWW..........TTTTTTTT",
+  "TTTTvvvvvWWWkkkWWWvvvvvvvvvvTTTTTTTT",
+  "TTTT...,,,..sss...,,,,......TTTTTTTT",
+  "TT...,,,,,..ssss..,,,,,.....TTTTTTTT",
+  "TT..,,,,,,...ssssss...........TTTTTT",
+  "TT..,,,,,.....ssssssssss......TTTTTT",
+  "TTTT.,,,.........sssssssss....TTTTTT",
+  "TTTT................ssssss....TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT...ssss.TTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT...ssss.TTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTT"
+ ],
+ "exits": [
+  {"side": "down", "from": 24, "to": 26},
+  {"side": "up", "from": 14, "to": 17}
+ ],
+ "blocks": [
+  {"x": 11, "y": 4, "what": "cut"}
+ ],
+ "trainers": [
+  {"x": 20, "y": 15, "who": "LITTLE_BOY", "faces": "left", "sees": 3},
+  {"x": 18, "y": 19, "who": "LITTLE_GIRL", "faces": "left", "sees": 3},
+  {"x": 18, "y": 24, "who": "GIRL_1", "faces": "left", "sees": 5},
+  {"x": 9, "y": 18, "who": "SCHOOL_KID_M", "faces": "right", "sees": 4}
+ ],
+ "people": [
+  {"x": 23, "y": 29, "who": "BOY_1", "faces": "down"},
+  {"x": 28, "y": 31, "who": "BOY_2", "faces": "left"},
+  {"x": 27, "y": 33, "who": "GIRL_1", "faces": "left"}
+ ],
+ "stamps": [
+  {"what": "roof behind a hedge", "x": 21, "y": 2},
+  {"what": "small roof behind a hedge", "x": 27, "y": 2},
+  {"what": "cone bush", "x": 26, "y": 3},
+  {"what": "bench", "x": 17, "y": 9},
+  {"what": "cone bush", "x": 13, "y": 2},
+  {"what": "cone bush", "x": 18, "y": 2},
+  {"what": "round bush", "x": 18, "y": 6},
+  {"what": "round bush", "x": 11, "y": 19},
+  {"what": "cone bush", "x": 17, "y": 22},
+  {"what": "round bush", "x": 16, "y": 25}
+ ],
+ "items": [
+  {"x": 5, "y": 12, "item": "SUPER_POTION"},
+  {"x": 32, "y": 9, "item": "DAWN_STONE"},
+  {"x": 3, "y": 3, "item": "REVIVE"}
+ ],
+ "signs": [
+  {"x": 17, "y": 29, "board": "wooden sign", "name": "route-sign"},
+  {"x": 18, "y": 5, "board": "sign", "name": "city-sign"}
+ ],
+ "marks": {
+  "friends-part": [25, 32],
+  "pond-view": [18, 11],
+  "preschooler-oliver": [20, 15],
+  "preschooler-ella": [18, 19],
+  "schoolgirl-bridget": [18, 24],
+  "schoolboy-brighton": [9, 18],
+  "tierno": [23, 29],
+  "trevor": [28, 31],
+  "rival": [27, 33],
+  "super-potion": [5, 12],
+  "dawn-stone": [32, 9],
+  "revive": [3, 3],
+  "thorn-tree": [11, 4]
+ },
+ "areas": {"from-the-woods": [24, 35, 26, 35]}
+}

@@ -47,8 +47,8 @@
    "body": [198, 199], "foot": [22, 23], "crown": {".": [14, 15], "f": [14, 15], ",": [37, 37], ";": [14, 15], "C": [206, 206], "w": [403, 403], "p": [45, 45]}},
    "also": [29, 492, 493, 64]},
   "=": {"name": "fence of posts", "solid": true, "mask": {"": 329, "E": 328, "W": 330, "EW": 329, "N": [320, 322], "S": [320, 322], "NS": [320, 322], "ES": 312, "SW": 314, "NE": 306, "NW": 307, "ESW": 313, "NEW": 329}, "also": [321, 308]},
-  "h": {"name": "flower boxes", "solid": true, "fill": [7], "also": [5, 6]},
-  "o": {"name": "rock in the shallow sea", "solid": true, "level": 0, "fill": [404], "also": [396]}
+  "h": {"name": "flower boxes", "solid": true, "fill": [7]},
+  "o": {"name": "rock in the shallow sea", "solid": true, "level": 0, "fill": [404], "also": [396], "stands": {".": 224, ",": 224, "f": 224, "s": 226, "b": 226, "m": 225}}
  },
  "same": [[468, 470], [469, 471], [1, 2], [141, 135, 213], [142, 135, 214], [121, 145], [334, 335, 368]],
  "things": {

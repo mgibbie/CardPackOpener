@@ -85,7 +85,7 @@
   "............................................"
  ],
  "stamps": [
-  {"what": "way out pale", "door": [7, 33], "warp": "MAP_KALOS_ROUTE9"},
+  {"what": "way out pale", "door": [7, 32], "warp": "MAP_KALOS_ROUTE9"},
   {"what": "crystal blue", "x": 3, "y": 6},
   {"what": "crystal blue in wall", "x": 3, "y": 9},
   {"what": "crystal blue in wall", "x": 2, "y": 8},

@@ -1,0 +1,46 @@
+{
+ "name": "PracticeGym",
+ "about": "A gym: raised blocks to walk round, a trainer at each turn, the leader on the floor at the top",
+ "kind": "gym",
+ "sheet": ["hoenn", "RustboroGym", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  "c...........c",
+  ".............",
+  ".............",
+  ".............",
+  ".eeeeeeeee...",
+  ".wwwwwwwww...",
+  ".wwwwwwwww...",
+  ".............",
+  "...eeeeeeeee.",
+  "...wwwwwwwww.",
+  "...wwwwwwwww.",
+  ".............",
+  ".eee.....eee.",
+  ".www.....www.",
+  ".www.....www.",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 19, "name": "mat"},
+  {"what": "leader's floor", "x": 4, "y": 2},
+  {"what": "sign on the wall", "x": 3, "y": 0},
+  {"what": "sign on the wall", "x": 9, "y": 0},
+  {"what": "statue", "x": 4, "y": 17},
+  {"what": "statue", "x": 9, "y": 17}
+ ],
+ "people": [
+  {"x": 6, "y": 3, "who": "ROXANNE", "faces": "down"},
+  {"x": 8, "y": 18, "who": "MAN_3", "faces": "down"}
+ ],
+ "trainers": [
+  {"x": 11, "y": 8, "who": "YOUNGSTER", "faces": "down", "sees": 3},
+  {"x": 1, "y": 11, "who": "SCHOOL_KID_M", "faces": "down", "sees": 3}
+ ],
+ "marks": {"leader": [6, 3]},
+ "areas": {"battle-floor": [5, 2, 7, 4]}
+}

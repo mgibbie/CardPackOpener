@@ -1,0 +1,10 @@
+{
+ "region": "PRACTICE",
+ "start": "MAP_PRACTICE_VALE",
+ "maps": [
+  {"name": "PracticeVale", "kind": "town", "size": [28, 20], "id": "MAP_PRACTICE_VALE", "layout": "LAYOUT_PRACTICE_VALE", "joins": [{"side": "up", "map": "MAP_PRACTICE_DALE", "offset": -2, "from": 12, "to": 15}], "doors": [{"door": "cottage-door", "map": "MAP_PRACTICE_VALE_COTTAGE", "to": "mat"}, {"door": "smithy-door", "map": "MAP_PRACTICE_VALE_SMITHY", "to": "mat"}]},
+  {"name": "PracticeDale", "kind": "route", "size": [32, 16], "id": "MAP_PRACTICE_DALE", "layout": "LAYOUT_PRACTICE_DALE", "joins": [{"side": "down", "map": "MAP_PRACTICE_VALE", "offset": 2, "from": 14, "to": 17}], "doors": []},
+  {"name": "PracticeVale_Cottage", "kind": "house", "size": [9, 8], "id": "MAP_PRACTICE_VALE_COTTAGE", "layout": "LAYOUT_PRACTICE_ROOM_COTTAGE", "joins": [], "doors": [{"door": "mat", "map": "MAP_PRACTICE_VALE", "to": "cottage-door"}]},
+  {"name": "PracticeVale_Smithy", "kind": "house", "size": [9, 8], "id": "MAP_PRACTICE_VALE_SMITHY", "layout": "LAYOUT_PRACTICE_ROOM_COTTAGE", "joins": [], "doors": [{"door": "mat", "map": "MAP_PRACTICE_VALE", "to": "smithy-door"}]}
+ ]
+}

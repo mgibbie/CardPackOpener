@@ -1,0 +1,34 @@
+{
+ "name": "KalosRoomCottage",
+ "about": "A cottage of one room: white walls with timber, a round table under a red checked cloth by the stove, a bed in the corner",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "plan": [
+  "BBBBBBBBB",
+  "BBBBBBBBB",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "kitchen on timber", "x": 0, "y": 1},
+  {"what": "post", "x": 3, "y": 0},
+  {"what": "small window", "x": 4, "y": 0},
+  {"what": "drawers on timber", "x": 5, "y": 0},
+  {"what": "bookcase on timber", "x": 7, "y": 0},
+  {"what": "round table", "x": 3, "y": 4},
+  {"what": "chair, faces right on timber", "x": 2, "y": 5},
+  {"what": "chair, faces left on timber", "x": 5, "y": 5},
+  {"what": "bed on timber", "x": 7, "y": 4},
+  {"what": "plant on timber", "x": 0, "y": 6},
+  {"what": "mat", "x": 4, "y": 7, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "WOMAN_1", "faces": "up"},
+  {"x": 5, "y": 4, "who": "OLD_MAN", "faces": "left"}
+ ],
+ "marks": {"person-by-the-stove": [1, 3], "person-at-the-table": [5, 4], "bed": [6, 4], "books": [7, 2]}
+}

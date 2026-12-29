@@ -1,0 +1,31 @@
+{
+ "name": "PracticeGateHouse",
+ "about": "A gate house between a town and a road: in at the mat, out at the doorway in the back wall",
+ "kind": "gate",
+ "sheet": ["sinnoh", "Pasos", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "....rrr....",
+  "....rrr....",
+  "....rrr....",
+  "...........",
+  "...........",
+  "XXXXXXXXXXX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 4, "y": 8, "name": "south-door"},
+  {"what": "doorway", "x": 4, "y": 0, "name": "north-door"},
+  {"what": "window, left", "x": 1, "y": 0},
+  {"what": "window, right", "x": 8, "y": 0},
+  {"what": "plant on the left", "x": 0, "y": 7},
+  {"what": "plant on the right", "x": 10, "y": 7},
+  {"what": "glass table", "x": 8, "y": 4},
+  {"what": "chairs, back to back", "x": 1, "y": 5}
+ ],
+ "people": [
+  {"x": 7, "y": 3, "who": "SINNOH_RECEPTIONIST", "faces": "down"}
+ ]
+}

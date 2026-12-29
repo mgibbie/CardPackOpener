@@ -1,0 +1,63 @@
+{
+ "name": "KalosRoute1",
+ "about": "Route 1, the Vaniville Pathway: one lane of pale gravel, an avenue of clipped cones and flower beds between thick trees, with a small round place half way",
+ "kind": "route",
+ "sheet": ["hoenn", "KalosTown"],
+ "like": "Route101",
+ "plan": [
+  "TTTTTTTTTssssTTTTTTTTTTT",
+  "TTTTTTTTTssssTTTTTTTTTTT",
+  "TTTTTTT..ssss..TTTTTTTTT",
+  "TTTTTTT..ssss..TTTTTTTTT",
+  "TTTTTfff.ssss.fffTTTTTTT",
+  "TTTTTfff.ssss.fffTTTTTTT",
+  "TTTTT....ssss......TTTTT",
+  "TTTTT....ssss......TTTTT",
+  "TTT......ssss......TTTTT",
+  "TTT......ssss......TTTTT",
+  "TTT....ssssssss....TTTTT",
+  "TTT....sssssssss...TTTTT",
+  "TTTTT..sssssssss.TTTTTTT",
+  "TTTTT...ssssssss.TTTTTTT",
+  "TTTTT.....ssss.....TTTTT",
+  "TTTTT.....ssss.....TTTTT",
+  "TTTTT.fff.ssss.fffTTTTTT",
+  "TTTTT.fff.ssss.fffTTTTTT",
+  "TTTTTTT...ssss...TTTTTTT",
+  "TTTTTTT...ssss...TTTTTTT",
+  "TTTTTTTTThsssshTTTTTTTTT",
+  "TTTTTTTTThsssshTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "cone bush", "x": 8, "y": 2},
+  {"what": "cone bush", "x": 13, "y": 2},
+  {"what": "cone bush", "x": 8, "y": 6},
+  {"what": "cone bush", "x": 13, "y": 6},
+  {"what": "cone bush", "x": 9, "y": 14},
+  {"what": "cone bush", "x": 14, "y": 14},
+  {"what": "cone bush", "x": 9, "y": 18},
+  {"what": "cone bush", "x": 14, "y": 18},
+  {"what": "bench", "x": 6, "y": 9},
+  {"what": "bench", "x": 14, "y": 9},
+  {"what": "street lamp", "x": 6, "y": 11},
+  {"what": "street lamp", "x": 16, "y": 11},
+  {"what": "round bush", "x": 5, "y": 8},
+  {"what": "round bush", "x": 17, "y": 8},
+  {"what": "round bush", "x": 16, "y": 15},
+  {"what": "round bush", "x": 7, "y": 15}
+ ],
+ "signs": [
+  {"x": 9, "y": 17, "board": "wooden sign", "name": "route-sign"},
+  {"x": 8, "y": 8, "board": "wooden sign", "name": "town-ahead-sign"}
+ ],
+ "exits": [
+  {"side": "down", "from": 10, "to": 13},
+  {"side": "up", "from": 9, "to": 12}
+ ],
+ "marks": {"lane-south": [11, 19], "crossing": [11, 12], "lane-north": [10, 3]},
+ "areas": {"north-bed": [5, 4, 16, 5]},
+ "reasons": [
+  {"what": "turns per 20 steps", "why": "one straight lane: that is what this route is"},
+  {"what": "way, width", "why": "an avenue, with a round place half way"}
+ ]
+}

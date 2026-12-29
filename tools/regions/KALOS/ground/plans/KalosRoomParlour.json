@@ -1,0 +1,34 @@
+{
+ "name": "KalosRoomParlour",
+ "about": "A parlour with green striped walls: two red armchairs on a rug before the fire; a picture in a gold frame between the windows",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "plan": [
+  "GGGGGGGGGGG",
+  "GGGGGGGGGGG",
+  "ggggggggggg",
+  "gooooooooog",
+  "gooooooooog",
+  "gooooooooog",
+  "gooooooooog",
+  "ggggggggggg"
+ ],
+ "stamps": [
+  {"what": "bookcase on salon", "x": 0, "y": 0},
+  {"what": "small window on salon", "x": 2, "y": 0},
+  {"what": "hearth on salon", "x": 4, "y": 0},
+  {"what": "small window on salon", "x": 8, "y": 0},
+  {"what": "painting", "x": 9, "y": 0},
+  {"what": "armchair on green rug", "x": 2, "y": 4},
+  {"what": "armchair on green rug", "x": 7, "y": 4},
+  {"what": "low table on green rug", "x": 4, "y": 5},
+  {"what": "plant on salon", "x": 10, "y": 1},
+  {"what": "plant on salon", "x": 0, "y": 6},
+  {"what": "mat", "x": 5, "y": 7, "name": "mat"}
+ ],
+ "people": [
+  {"x": 6, "y": 4, "who": "OLD_WOMAN", "faces": "up"},
+  {"x": 9, "y": 2, "who": "GENTLEMAN", "faces": "up"}
+ ],
+ "marks": {"host": [6, 4], "guest": [9, 2], "by-the-fire": [5, 3], "books": [1, 2], "by-the-window": [2, 2]}
+}

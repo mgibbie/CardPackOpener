@@ -14,15 +14,16 @@ SHALLOW = {0x16, 0x17}                    # water only where the layout says ele
 JUMP = {0x38: (1, 0), 0x39: (-1, 0), 0x3A: (0, -1), 0x3B: (0, 1)}
 GRASS = {2, 3, 0x24}
 DOOR = {0x69, 0x60, 0x6C}
+COUNTER = 0x80                            # one speaks across it
 D4 = ((0, 1), (0, -1), (1, 0), (-1, 0))
 SIDE = {'up': (0, -1), 'down': (0, 1), 'left': (-1, 0), 'right': (1, 0)}
 
 
 @lru_cache(None)
-def _kinds(secondary, game):
+def _kinds(secondary, game, primary=gamedata.GENERAL):
     """{tile: (what it is when open, what it is when it blocks)}: by the sheet's tables, else by the 8x8 pieces it shares with
     tiles the tables know, else by its colour"""
-    sheet, t = Sheet(game, secondary), gamedata.tiles('gTileset_General', secondary, game)
+    sheet, t, room = Sheet(game, secondary, primary=primary), gamedata.tiles(primary, secondary, game), primary != gamedata.GENERAL
     signs = {i for name, thing in sheet.things.items() if 'sign' in name for row in thing['ids'] for i in row if i and i > 0}
 
     def by_letter(c):
@@ -44,6 +45,8 @@ def _kinds(secondary, game):
         for group, name in ((GRASS, 'tallgrass'), (WATER, 'water'), (SHALLOW, 'shallow'), (JUMP, 'ledge'), (DOOR, 'door')):
             if b in group:
                 return name, 'water' if name == 'shallow' else 'tree' if name == 'tallgrass' else name
+        if room:                       # a floor and what stands on it; nothing in a room grows
+            return 'path', 'built'
         r, g, bl = np.asarray(t.picture(i), dtype=float).reshape(-1, 3).mean(0)
         green = g > r + 12 and g > bl + 8
         floor = 'snow' if min(r, g, bl) > 200 and 'Snow' in secondary else 'lawn' if green and min(r, g, bl) <= 200 else 'path'
@@ -71,7 +74,7 @@ class Ground:
 
     def __init__(self, m):
         self.m, self.w, self.h = m, m.w, m.h
-        kinds = _kinds(m.secondary, m.game)
+        kinds = _kinds(m.secondary, m.game, m.primary)
         water = WATER | WATER_KANTO if m.game == 'firered' else WATER
         self.ids = np.array(m.v) & 0x3FF
         self.elevation = np.array(m.v) >> 12
@@ -103,6 +106,11 @@ class Ground:
     def beside(self, c):
         """the four neighbours of c that are on the map"""
         return [(c[0] + a, c[1] + b) for a, b in D4 if self.inside(c[0] + a, c[1] + b)]
+
+    def facing(self, c):
+        """where one can stand to face c: beside it, or on the far side of a counter"""
+        over = [(c[0] + 2 * a, c[1] + 2 * b) for a, b in D4 if self.inside(c[0] + 2 * a, c[1] + 2 * b) and self.m.behavior(c[0] + a, c[1] + b) == COUNTER]
+        return self.beside(c) + over
 
     def _exits(self):
         """[(side, open tiles on that side where the neighbour lies, connection)]"""

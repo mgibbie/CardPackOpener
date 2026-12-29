@@ -1,0 +1,30 @@
+{
+ "name": "KalosRoomLoft",
+ "about": "A room under the slope of the roof: a bed, moving boxes not yet unpacked, a console before the television, a desk with a computer",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "plan": [
+  "AAAAAAAAA",
+  "AAAAAAAAA",
+  "bbbbbbbbb",
+  "bbbrrrrbb",
+  "bbbrrrrbb",
+  "bbbrrrrbb",
+  "bbbrrrrbb",
+  "bbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "slope, left", "x": 0, "y": 0},
+  {"what": "dormer", "x": 1, "y": 0},
+  {"what": "big television on attic", "x": 3, "y": 0},
+  {"what": "stairs down", "x": 5, "y": 0, "name": "stairs"},
+  {"what": "slope, right", "x": 8, "y": 0},
+  {"what": "bed on timber", "x": 0, "y": 4},
+  {"what": "moving boxes", "x": 7, "y": 6},
+  {"what": "desk with a computer", "x": 7, "y": 3},
+  {"what": "console", "x": 4, "y": 4},
+  {"what": "chair, faces left on red rug", "x": 5, "y": 5},
+  {"what": "plant on timber", "x": 0, "y": 6}
+ ],
+ "marks": {"bed": [2, 4], "television": [3, 2], "computer": [7, 5], "boxes": [6, 7], "console": [4, 5]}
+}
