@@ -1,0 +1,42 @@
+{
+ "name": "KalosTowerOfMastery_Roof",
+ "about": "The round roof: a low wall, a stair in the floor, and nothing round you but sky",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosTower",
+  "Building"
+ ],
+ "like": "LilycoveCity_ContestLobby",
+ "plan": [
+  "sssssssssssssss",
+  "s.............s",
+  "s.............s",
+  "s.............s",
+  "s.............s",
+  "s.............s",
+  "s.............s",
+  "s.............s",
+  "s.............s",
+  "s.............s",
+  "s.............s",
+  "sssssssssssssss",
+  "sssssssssssssss"
+ ],
+ "stamps": [
+  {"what": "round roof", "x": 0, "y": 0},
+  {"what": "way down in the floor", "x": 6, "y": 3, "name": "ramp-down"},
+  {"what": "cloud", "x": 0, "y": 0},
+  {"what": "cloud", "x": 13, "y": 1},
+  {"what": "cloud", "x": 0, "y": 12},
+  {"what": "cloud", "x": 13, "y": 11},
+  {"what": "stone lantern", "x": 4, "y": 3},
+  {"what": "stone lantern", "x": 10, "y": 3}
+ ],
+ "people": [
+  {"x": 7, "y": 8, "who": "LEADER", "faces": "down"},
+  {"x": 5, "y": 8, "who": "BLACK_BELT", "faces": "right"},
+  {"x": 9, "y": 8, "who": "BLACK_BELT", "faces": "left"}
+ ],
+ "marks": {"korrina": [7, 8], "lucario-that-chooses": [5, 8], "lucario-of-korrina": [9, 8], "player-in-the-fight": [7, 10], "mega-ring-given": [7, 9]}
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_SEASIDE_STATION","spots":{"sycamore":[7,6],"diantha":[10,6],"station-hand":[11,10]},"doors":{"monorail":{"at":[[8,4],[9,4]],"from":"up"},"mat":{"at":[[8,11],[9,11]],"from":"down"}},"areas":{},"edges":{}}

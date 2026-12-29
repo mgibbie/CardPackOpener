@@ -1,0 +1,50 @@
+{
+ "name": "KalosTowerOfMastery_2F",
+ "about": "The names of the old masters cut in the wall, and a runner of red before them where one reads them walking",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosTower",
+  "Building"
+ ],
+ "like": "LilycoveCity_ContestLobby",
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".....rrrrrrr.....",
+  ".....rrrrrrr.....",
+  ".......rrr.......",
+  ".......rrr.......",
+  ".......rrr.......",
+  ".......rrr.......",
+  "......rrrrr......",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {"what": "wall comes round, left", "x": 0, "y": 0},
+  {"what": "front comes round, left", "x": 0, "y": 10},
+  {"what": "wall comes round, right", "x": 14, "y": 0},
+  {"what": "front comes round, right", "x": 14, "y": 10},
+  {"what": "ramp down", "door": [12, 2], "name": "ramp-down"},
+  {"what": "ramp up", "door": [4, 2], "name": "ramp-up"},
+  {"what": "names cut in the wall", "x": 7, "y": 0},
+  {"what": "column", "x": 4, "y": 6},
+  {"what": "column", "x": 12, "y": 6},
+  {"what": "stone lantern", "x": 6, "y": 7},
+  {"what": "stone lantern", "x": 10, "y": 7},
+  {"what": "cushion", "x": 2, "y": 8},
+  {"what": "cushion", "x": 2, "y": 6},
+  {"what": "cushion", "x": 14, "y": 6},
+  {"what": "cushion", "x": 14, "y": 8},
+  {"what": "stone bench", "x": 3, "y": 11},
+  {"what": "stone bench", "x": 11, "y": 11}
+ ],
+ "people": [
+  {"x": 9, "y": 4, "who": "OLD_WOMAN", "faces": "up"},
+  {"x": 3, "y": 7, "who": "BLACK_BELT", "faces": "up"}
+ ],
+ "marks": {"reader-of-names": [9, 4], "black-belt": [3, 7], "names": [8, 3]}
+}

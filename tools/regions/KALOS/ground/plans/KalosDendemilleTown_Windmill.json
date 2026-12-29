@@ -1,0 +1,129 @@
+{
+ "name": "KalosDendemilleTown_Windmill",
+ "about": "the ground floor of the mill: stone walls, a round stone floor in the middle that the great wheel turns over, milk in racks and packed crates along the walls",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "KalosRooms",
+  "Building"
+ ],
+ "plan": [
+  "SSSSSSSSSSSSS",
+  "SSSSSSSSSSSSS",
+  "sssssssssssss",
+  "bbssssssssbbb",
+  "bbssssssssbbb",
+  "bsssssssssbbb",
+  "bsssssssssbbb",
+  "bbbssssssbbbb",
+  "bbbssssssbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 10,
+   "name": "mat"
+  },
+  {
+   "what": "bookcase on stone",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "bottle rack on stone",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "bottle rack on stone",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "small window on stone",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "small window on stone",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "small window on stone",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "small window on stone",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "moving boxes",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "moving boxes",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "what": "moving boxes",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "desk with a computer",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "what": "plant on timber",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "what": "plant on timber",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "chair, faces right on timber",
+   "x": 10,
+   "y": 5
+  }
+ ],
+ "people": [
+  {
+   "x": 4,
+   "y": 6,
+   "who": "MAN_4",
+   "faces": "right"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "who": "WOMAN_2",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "miller": [
+   4,
+   6
+  ],
+  "milk-packer": [
+   10,
+   8
+  ],
+  "under-the-wheel": [
+   6,
+   5
+  ]
+ }
+}

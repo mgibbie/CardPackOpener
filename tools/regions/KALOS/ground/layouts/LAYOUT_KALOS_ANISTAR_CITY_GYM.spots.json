@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_ANISTAR_CITY_GYM","spots":{"gym-guide":[10,10],"visitor":[3,9],"carpet-sign-middle":[7,7],"carpet-sign":[7,8]},"doors":{"star-door":{"at":[[7,3]],"from":"up"},"mat":{"at":[[6,11],[7,11]],"from":"down"}},"areas":{"the-carpet-sign":[6,6,8,8]},"edges":{}}

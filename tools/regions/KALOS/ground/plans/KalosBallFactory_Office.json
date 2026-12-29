@@ -1,0 +1,50 @@
+{
+ "name": "KalosBallFactory_Office",
+ "about": "The president's office behind the hall: a gold ball under glass in the middle, binders and cabinets along the wall",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {"what": "filing cabinets", "x": 0, "y": 0},
+  {"what": "window", "x": 3, "y": 0},
+  {"what": "window", "x": 9, "y": 0},
+  {"what": "gold ball under glass", "x": 7, "y": 3},
+  {"what": "shelf of binders", "x": 13, "y": 0},
+  {"what": "tidy desk", "x": 2, "y": 3},
+  {"what": "office chair", "x": 3, "y": 2},
+  {"what": "sofa", "x": 11, "y": 4},
+  {"what": "low table", "x": 12, "y": 6},
+  {"what": "plant by the wall", "x": 2, "y": 0},
+  {"what": "plant", "x": 14, "y": 8},
+  {"what": "desk with a computer", "x": 0, "y": 7},
+  {"what": "water cooler", "x": 12, "y": 0},
+  {"what": "framed front page", "x": 6, "y": 0},
+  {"what": "plant at the left wall", "x": 0, "y": 5},
+  {"what": "plant", "x": 6, "y": 4},
+  {"what": "plant", "x": 9, "y": 4},
+  {"what": "office chair", "x": 1, "y": 9},
+  {"what": "bench", "x": 11, "y": 9},
+  {"what": "office chair", "x": 4, "y": 5},
+  {"what": "mat", "x": 7, "y": 9, "name": "mat"}
+ ],
+ "marks": {
+  "president": [5, 4],
+  "celosia": [6, 6],
+  "bryony": [9, 6],
+  "rival": [8, 8],
+  "you": [7, 8],
+  "worker-1": [10, 7],
+  "worker-2": [4, 7]
+ }
+}

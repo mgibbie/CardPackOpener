@@ -1,0 +1,258 @@
+{
+ "name": "KalosRoute11",
+ "about": "The Miroir Way: green terraces one above the other on a dry hill, joined by long stone stairs that climb to a dark cave; ledges lead back down, and a second cave mouth in the hill can only be left",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "KalosHills"
+ ],
+ "like": "Route114",
+ "lowest": 7,
+ "moves": [
+  "cut"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...........",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.....TTTTTT",
+  "CCCCCCCCCCCCCC.....................ff..TTTTTT",
+  "CCCCCCCCCCCCCC...,,,,,....n..ssss........TTTT",
+  "CCCCCCCCCCCCCC...,,,,,....n..ssssssss....TTTT",
+  "CCCCCCCCCCCCCC.ff.,,,,,,......ssssssss.....TT",
+  "CCCCCCCCCCCCCCCCCCCC........,,,,.n.sssss.n.TT",
+  "CCCCCCCCCCCCCCCCCCCC........,,,,.n.sssss.n.TT",
+  "CCCCCCC..CCCCCCCCCCC.,,,,...........sssss..TT",
+  "TTf..................,,,,...........sssss....",
+  "TT......TT..n....TT..ff.....,,,,,....SSSS....",
+  "TT......TTffn....TT........,,,,,,....SSSS....",
+  "TTTT.n..........,,,.........,,,,,n...sssssff.",
+  "TTTT.n..........,,,.....n........n..sssss..TT",
+  "TT.....,,,,,,,..........n.....sssssssssss..TT",
+  "........,,,,,.......vv......ssssssssss...TTTT",
+  "sssssssss..................sssssss.,,,,,,TTTT",
+  "sssssssss...ff......,,,,...ssss....,,,,,,..TT",
+  "sssssssss.......n...,,,,...ssss......,,,,,.TT",
+  "ssssssssssss....n....n.....SSSS......,,,,,.TT",
+  "....ssssssssss.............SSSS............TT",
+  "TTTT...ssssssss.......,,,,.ssssff............",
+  "TTTT.ff..sssssss......,,,,.ssssss............",
+  "TT..,,,,,.sssssss......,,,,.ssssssssss.....TT",
+  "TT.,,,,,,,..ssssss.....,,,,...sssssssss,,,,TT",
+  "TT.,,,,,,,..sssssss...............sssss,,,,TT",
+  "TT..,,,,,,,,..ssssss.............n.ssss,,,,TT",
+  "TT..,,,,,,,,..sssssssss..........n.ssss...ff.",
+  "TT..n..,,,,,,,.n.sssssssss..........SSSS.....",
+  "TT..n..,,,,,,,.n...sssssssss........SSSS.....",
+  "TTTT..............ff.sssssssssssssssssss...TT",
+  "..TT.....,,,,,..........ssssssssssssssss,,,TT",
+  "TTTTTTTT..,,,,,,.TTvvvvvvvvvvvsssssssss.,,,TT",
+  "TTTTTTTT..,,,,,,.TT........................TT",
+  "TTTTTTTTTTTTTTTTTT..,,,,,,,,..,,,,,,.TTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..,,,,,,,,..,,,,,,.TTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [0, 0],
+    [0, 10],
+    [6, 10],
+    [6, 15],
+    [14, 15],
+    [14, 18],
+    [18, 18],
+    [18, 23],
+    [20, 23],
+    [20, 28],
+    [28, 28],
+    [28, 31],
+    [44, 31],
+    [44, 0]
+   ],
+   "narrow": true
+  },
+  [
+   [0, 0],
+   [0, 9],
+   [7, 9],
+   [7, 14],
+   [15, 14],
+   [15, 17],
+   [19, 17],
+   [19, 22],
+   [21, 22],
+   [21, 27],
+   [29, 27],
+   [29, 30],
+   [44, 30],
+   [44, 0]
+  ],
+  {
+   "points": [
+    [0, 0],
+    [0, 8],
+    [8, 8],
+    [8, 11],
+    [13, 11],
+    [13, 10],
+    [15, 10],
+    [15, 11],
+    [19, 11],
+    [19, 14],
+    [22, 14],
+    [22, 18],
+    [24, 18],
+    [24, 22],
+    [34, 22],
+    [34, 24],
+    [44, 24],
+    [44, 0]
+   ],
+   "narrow": true
+  },
+  [
+   [0, 0],
+   [0, 7],
+   [9, 7],
+   [9, 10],
+   [20, 10],
+   [20, 13],
+   [23, 13],
+   [23, 17],
+   [25, 17],
+   [25, 21],
+   [35, 21],
+   [35, 23],
+   [44, 23],
+   [44, 0]
+  ],
+  {
+   "points": [
+    [0, 0],
+    [0, 6],
+    [13, 6],
+    [13, 9],
+    [25, 9],
+    [25, 11],
+    [34, 11],
+    [34, 13],
+    [44, 13],
+    [44, 0]
+   ],
+   "narrow": true
+  },
+  [
+   [0, 0],
+   [0, 5],
+   [14, 5],
+   [14, 8],
+   [26, 8],
+   [26, 10],
+   [35, 10],
+   [35, 12],
+   [44, 12],
+   [44, 0]
+  ],
+  {
+   "points": [
+    [0, 0],
+    [0, 2],
+    [9, 2],
+    [9, 4],
+    [29, 4],
+    [29, 3],
+    [31, 3],
+    [31, 4],
+    [34, 4],
+    [34, 2],
+    [44, 2],
+    [44, 0]
+   ],
+   "narrow": true
+  },
+  [
+   [0, 0],
+   [0, 1],
+   [10, 1],
+   [10, 3],
+   [33, 3],
+   [33, 1],
+   [44, 1],
+   [44, 0]
+  ]
+ ],
+ "reasons": [
+  {"what": "door cannot be reached", "why": "this mouth is only the way out of Reflection Cave B1F; one drops from it over the ledge onto the lower terrace", "x": 14, "y": 11, "near": 1}
+ ],
+ "exits": [
+  {"side": "left", "from": 18, "to": 21}
+ ],
+ "stamps": [
+  {
+   "what": "cave mouth",
+   "door": [30, 4],
+   "name": "cave-mouth"
+  },
+  {
+   "what": "cave mouth",
+   "door": [14, 11],
+   "name": "slope-mouth"
+  },
+  {"what": "boulder", "x": 0, "y": 17},
+  {"what": "boulder", "x": 0, "y": 22},
+  {"what": "small rock", "x": 33, "y": 35},
+  {"what": "boulder", "x": 26, "y": 17},
+  {"what": "boulder", "x": 17, "y": 16},
+  {"what": "boulder", "x": 0, "y": 33},
+  {"what": "boulder", "x": 44, "y": 11},
+  {"what": "boulder", "x": 44, "y": 14}
+ ],
+ "blocks": [
+  {"x": 4, "y": 15, "what": "cut"}
+ ],
+ "trainers": [
+  {"x": 13, "y": 26, "who": "HEX_MANIAC", "faces": "up", "sees": 3},
+  {"x": 34, "y": 27, "who": "GIRL_2", "faces": "up", "sees": 4},
+  {"x": 33, "y": 18, "who": "SCIENTIST_1", "faces": "up", "sees": 3},
+  {"x": 34, "y": 18, "who": "BLACK_BELT", "faces": "up", "sees": 3},
+  {"x": 28, "y": 6, "who": "SINNOH_BIRD_KEEPER", "faces": "right", "sees": 4}
+ ],
+ "items": [
+  {"x": 3, "y": 12, "item": "TM69"},
+  {"x": 37, "y": 4, "item": "HYPER_POTION"}
+ ],
+ "hidden": [
+  {"x": 26, "y": 35, "item": "SUPER_POTION"},
+  {"x": 24, "y": 6, "item": "THUNDER_STONE"}
+ ],
+ "berries": [
+  {"x": 23, "y": 35}
+ ],
+ "signs": [
+  {"x": 10, "y": 19, "board": "wooden sign", "name": "route-11-sign"},
+  {"x": 34, "y": 6, "board": "wooden sign", "name": "cave-sign"}
+ ],
+ "marks": {
+  "thorn-tree": [4, 15],
+  "tm69": [3, 12],
+  "sitrus-berry": [23, 35],
+  "hidden-super-potion": [26, 35],
+  "hidden-thunder-stone": [24, 6],
+  "hyper-potion": [37, 4],
+  "psychic-emanuel": [13, 26],
+  "battle-girl-gerardine": [34, 27],
+  "brains-frank": [33, 18],
+  "brawn-sly": [34, 18],
+  "sky-trainer-yvette": [28, 6],
+  "sycamore-rings": [6, 19]
+ },
+ "areas": {
+  "thorn-pocket": [2, 11, 5, 13],
+  "lower-terrace": [19, 25, 42, 29],
+  "middle-terrace": [21, 12, 42, 20],
+  "upper-terrace": [15, 5, 42, 11],
+  "only-way-out": [9, 12, 21, 16]
+ }
+}

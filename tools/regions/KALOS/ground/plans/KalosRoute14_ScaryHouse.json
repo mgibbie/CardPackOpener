@@ -1,0 +1,38 @@
+{
+ "name": "KalosRoute14_ScaryHouse",
+ "about": "A dark parlour where one tall chair looks at the wall; things stand under sheets and the clock has stopped",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosHaunt", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "cobweb, left", "x": 0, "y": 0},
+  {"what": "cold hearth", "x": 2, "y": 0},
+  {"what": "portrait turned round", "x": 5, "y": 0},
+  {"what": "boarded window", "x": 8, "y": 0},
+  {"what": "stopped clock", "x": 11, "y": 0},
+  {"what": "dead plant", "x": 12, "y": 1},
+  {"what": "chair that looks at the wall", "x": 4, "y": 3},
+  {"what": "thing under a sheet", "x": 1, "y": 6},
+  {"what": "thing under a sheet", "x": 10, "y": 5},
+  {"what": "thing under a sheet", "x": 11, "y": 7},
+  {"what": "mat", "x": 5, "y": 9, "name": "mat"}
+ ],
+ "marks": {
+  "storyteller": [7, 8],
+  "shauna": [5, 8],
+  "tierno": [8, 8],
+  "trevor": [3, 8],
+  "you": [6, 8]
+ }
+}

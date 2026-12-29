@@ -1,0 +1,48 @@
+{
+ "name": "KalosAnistarCity_Gym",
+ "about": "a small plain room with a violet carpet that leads to a door with nothing but night behind it",
+ "kind": "gym",
+ "sheet": ["hoenn", "KalosGymstars", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M.....ccc.....M",
+  "M.....ccc.....M",
+  "M...ccccccc...M",
+  "M...ccccccc...M",
+  "M...ccccccc...M",
+  "M.....ccc.....M",
+  "M.....ccc.....M",
+  "MMMMMM..MMMMMMM"
+ ],
+ "stamps": [
+  {"what": "door full of night", "door": [7, 3], "name": "star-door"},
+  {"what": "mat", "x": 6, "y": 11, "name": "mat"},
+  {"what": "sign in the carpet", "x": 6, "y": 6, "name": "carpet-sign"},
+  {"what": "hanging with a moon", "x": 3, "y": 1},
+  {"what": "hanging with a moon", "x": 10, "y": 1},
+  {"what": "ball statue", "x": 5, "y": 9},
+  {"what": "ball statue", "x": 9, "y": 9},
+  {"what": "candle on a stand", "x": 5, "y": 4},
+  {"what": "candle on a stand", "x": 9, "y": 4},
+  {"what": "ball of glass on a table", "x": 2, "y": 6},
+  {"what": "cushion", "x": 2, "y": 8},
+  {"what": "cushion", "x": 11, "y": 7},
+  {"what": "cushion", "x": 11, "y": 9},
+  {"what": "ball of glass on a table", "x": 11, "y": 5}
+ ],
+ "people": [
+  {"x": 10, "y": 10, "who": "EXPERT_M", "faces": "left"},
+  {"x": 3, "y": 9, "who": "OLD_MAN", "faces": "up"}
+ ],
+ "marks": {
+  "gym-guide": [10, 10],
+  "visitor": [3, 9],
+  "carpet-sign-middle": [7, 7]
+ },
+ "areas": {
+  "the-carpet-sign": [6, 6, 8, 8]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "name": "KalosSeasideStation",
+ "about": "Seaside Station: one open room on the quay; the monorail's car waits with its door open to the sea wind",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosStation", "Building"],
+ "plan": [
+  "OOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOO",
+  "zzzzzzzzzzzzzzzzz",
+  "zzzzzzzzzzzzzzzzz",
+  "=================",
+  "eeeeeeeeeeeeeeeee",
+  "fffffffffffffffff",
+  ".................",
+  ".hhhhh.....hhhhh.",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {"what": "monorail car on sea", "x": 5, "y": 2, "name": "monorail"},
+  {"what": "a sail", "x": 1, "y": 0},
+  {"what": "a sail", "x": 14, "y": 0},
+  {"what": "column on platform", "x": 0, "y": 6},
+  {"what": "column on platform", "x": 16, "y": 6},
+  {"what": "ticket gates", "x": 6, "y": 7},
+  {"what": "drinks machine", "x": 1, "y": 9},
+  {"what": "bench", "x": 12, "y": 9},
+  {"what": "plant", "x": 16, "y": 10},
+  {"what": "suitcases", "x": 4, "y": 9},
+  {"what": "mat", "x": 8, "y": 11, "name": "mat"}
+ ],
+ "people": [
+  {"x": 7, "y": 6, "who": "SINNOH_ROWAN", "faces": "down"},
+  {"x": 10, "y": 6, "who": "SINNOH_LADY", "faces": "down"},
+  {"x": 11, "y": 10, "who": "SINNOH_RECEPTIONIST", "faces": "left"}
+ ],
+ "marks": {
+  "sycamore": [7, 6],
+  "diantha": [10, 6],
+  "station-hand": [11, 10]
+ }
+}
