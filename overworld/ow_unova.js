@@ -5,19 +5,24 @@
 // it goes on by itself, null means done, undefined that the name is not one of these. Answers go to VAR_RESULT as the
 // source's one result byte has them; names go to STR_VAR_1..3, its three buffers.
 import * as Bag from './bag.js';
+import * as Badges from './badges.js';
 import * as Clock from './clock.js';
+import * as Fly from './flydata.js';
+import { Journal } from './journal.js';
 import * as Story from './events.js';
-import { battle, cutscene, dialog, world } from './ow_core.js';
+import { battle, cutscene, dialog, player, world } from './ow_core.js';
 import { MULTI_B_PRESSED, startChoice } from './choice.js';
 import { getJSON } from './engine.js';
 import { unovaMoveTutor } from './move_tutor.js';
 import { openCredits } from './ow_credits.js';
 import { openRadio, radioMenu } from './ow_features.js';
-import { canvasMenuOpen, pcMenu } from './ow_menukeys.js';
-import { optionsMenu } from './ow_menustate.js';
-import { openDaycare } from './ow_music.js';
+import { PC_BOXES, PC_BOX_CAP, canvasMenuOpen, ferryDests, getBox, pcMenu, setSail } from './ow_menukeys.js';
+import { HOME_PORT } from './sailings.js';
+import { optionsMenu, townMap } from './ow_menustate.js';
+import { openDaycare, openTownMap } from './ow_music.js';
 import { monCalled, openPartyPick, runPartySpecial } from './ow_partypick.js';
-import { recordHallOfFame } from './ow_progression.js';
+import { recordHallOfFame, returnFaintedLegendaries } from './ow_progression.js';
+import { syncOverworldAchievements } from './ow_saves.js';
 import { startScreenShake } from './ow_render.js';
 import { promptRename } from './ow_screens.js';
 import { runScriptLabel, specialWait } from './ow_story.js';
@@ -27,7 +32,7 @@ import * as Dex from './pokedex.js';
 import { sfx } from './sound.js';
 import { localDay } from './time_events.js';
 import { UNOVA_INIT_EVENTS, UNOVA_INIT_VARS } from './unova_init_events.js';
-import { starterMenu } from './main.js';
+import { refreshObjective, starterMenu } from './main.js';
 
 const squash = s => String(s || '').toLowerCase().replace(/^species_/, '').replace(/[^a-z0-9]/g, '');
 const isEgg = m => !!(m && (m.isEgg || m.egg));
@@ -68,6 +73,13 @@ export function menuUnderScript(open, then) {
 	};
 	setTimeout(look, 50);
 	return 'wait';
+}
+
+/** Do something once the running script has come to its end. (A script that is stopped half way never does.) */
+function afterScript(then) {
+	const cur = cutscene.cur, done = cur?.onDone;
+	if (!cur) { then(); return; }
+	cur.onDone = () => { done?.(); then(); };
 }
 
 // ---------- people who do something with a POKeMON ----------
@@ -207,8 +219,13 @@ function grottoTaken(op) {
 }
 
 // ---------- the TOWN MAP on a wall ----------
-// UNOVA has no page in the town map menu yet, so a poster says where you are and what lies next to it.
+// The page of the town map, to look at and not to fly from. While UNOVA is shut it has none (regions_extra.json `open`), and
+// a poster says where you are and what lies next to it.
 const placeName = id => String(id || '').replace(/^MAP(SEC)?_UNOVA_/, '').replace(/_/g, ' ');
+function lookAtMap() {
+	if (!Fly.FLY.unova) return tell(townMapText());
+	return menuUnderScript(() => { openTownMap(); townMap.viewOnly = true; });
+}
 function townMapText() {
 	const map = world.current?.map || {}, here = placeName(/_/.test(map.region_map_section || '') ? map.region_map_section : map.id);
 	const way = { up: 'north', down: 'south', left: 'west', right: 'east' };
@@ -219,26 +236,36 @@ function townMapText() {
 // ---------- the HALL OF FAME ----------
 function hallOfFame() {
 	const team = party().filter(m => !isEgg(m));
+	// (its League is won here: no trainer's name says so to ow_progression.js, as the other regions' Champions do)
+	if (Badges.isExtraRegion('UNOVA') && Badges.crown('UNOVA')) Journal.add('Became the UNOVA Champion!');
 	recordHallOfFame('UNOVA', team);
+	try { returnFaintedLegendaries(); } catch (e) { console.warn('[legend] return failed', e); }
 	healParty(S.party);
 	saveParty(S.party);
+	refreshObjective();
+	syncOverworldAchievements();
 	sfx('fanfare_badge');
 	return tell(`UNOVA's HALL OF FAME opens its book, and your team is written into it:\n\n${team.map(m => `${monCalled(m)}, Lv ${m.level}`).join('\n')}`);
 }
 
 // ---------- phone calls to come ----------
+// They queue up: two scenes may each leave one before you are next outdoors, and the story hangs on some of them. The save
+// keeps them as one string, 'FIRST SECOND'. A call leaves the queue when it has been heard to its end.
 const CALL = 'VAR_UNOVA_CALL', ANYWHERE = new Set(['CHEREN_NIMBASA']);
 let calls = null, dialing = false;
+const callsDue = () => { const v = Story.getVar(CALL); return typeof v === 'string' ? v.split(' ').filter(Boolean) : []; };
+const setCalls = list => Story.setVar(CALL, list.join(' ') || 0);
 async function loadCalls() {
 	if (calls) return calls;
 	const [scr, str] = await Promise.all(['scripts', 'strings'].map(d => getJSON(`data/${d}/UnovaCalls.json`)));
 	return (calls = { scr, str: str || {} });
 }
 function callWaiting() {
-	const call = Story.getVar(CALL);
-	if (!call || typeof call !== 'string' || S.loading || cutscene.blocking || battle.blocking || dialog.blocking || starterMenu.open || canvasMenuOpen()) return null;
+	const due = callsDue();
+	if (!due.length || S.loading || cutscene.blocking || battle.blocking || dialog.blocking || starterMenu.open || canvasMenuOpen()) return null;
 	if (!S.party || !leadMon(S.party) || !/^MAP_UNOVA_/.test(world.current?.map?.id || '')) return null;
-	return ANYWHERE.has(call) || /^MAP_TYPE_(TOWN|CITY|ROUTE)$/.test(world.current.map.map_type || '') ? call : null;
+	const outdoors = /^MAP_TYPE_(TOWN|CITY|ROUTE)$/.test(world.current.map.map_type || '');
+	return due.find(call => outdoors || ANYWHERE.has(call)) || null;
 }
 /** After a step: a call that is due rings, if nothing else is going on. True when it does. */
 export function checkUnovaCall() {
@@ -248,10 +275,11 @@ export function checkUnovaCall() {
 		if (!dialing) { dialing = true; loadCalls().then(() => { dialing = false; checkUnovaCall(); }, e => { dialing = false; console.warn('[unova] calls', e); }); }
 		return false;
 	}
-	const label = 'Un_Call_' + call;
-	Story.setVar(CALL, 0);
-	if (!calls.scr[label]) { console.warn('[unova] no such call:', call); return false; }
-	return talkOnPhone(label);
+	const label = 'Un_Call_' + call, heard = () => setCalls(callsDue().filter(c => c !== call));
+	if (!calls.scr[label]) { console.warn('[unova] no such call:', call); heard(); return false; }
+	if (!talkOnPhone(label)) return false;
+	afterScript(heard);
+	return true;
 }
 function talkOnPhone(label) {
 	S.mapScripts = { ...calls.scr, ...S.mapScripts };
@@ -279,7 +307,7 @@ export function runUnovaSpecial(name, set, op = {}) {
 		case 'UnovaRadio': return menuUnderScript(() => { openRadio(); radioMenu.idx = RADIO_ROW[op.channel] ?? 0; });
 		case 'UnovaDayCare': set(1); return menuUnderScript(openDaycare);   // (1: the man stays where he is)
 		case 'UnovaCredits': return menuUnderScript(() => openCredits(optionsMenu));
-		case 'UnovaTownMap': return tell(townMapText());
+		case 'UnovaTownMap': return lookAtMap();
 		// --- one of your team ---
 		case 'UnovaNameRater': return nameRater();
 		case 'UnovaMoveReminder': return moveReminder(set);
@@ -299,11 +327,17 @@ export function runUnovaSpecial(name, set, op = {}) {
 		}
 		case 'UnovaEvoAdvice': evoAdvice(set); return null;
 		// --- the world ---
-		case 'UnovaDexCount': {
-			const n = Dex.counts();
+		case 'UnovaDexCount': {   // UNOVA's own 156, as BIANCA rates it; her steps end near 250, so the answer is that share of 250
+			const sp = battle.data?.species || {}, n = Dex.counts(id => sp[id]?.num >= 494 && sp[id].num <= 649 && !sp[id].region);
 			Story.setStrVarText(1, String(n.seen));
 			Story.setStrVarText(2, String(n.caught));
-			set(n.caught);
+			set(Math.min(250, Math.round(n.caught / 156 * 250)));
+			return null;
+		}
+		case 'UnovaRoomForMon': set((S.party || []).filter(Boolean).length < 6 || getBox().length < PC_BOXES * PC_BOX_CAP ? 1 : 0); return null;
+		case 'UnovaSailHome': {   // the captain's yes: the S.S. ANNE leaves once the script is over
+			const home = ferryDests().find(d => d.file === HOME_PORT);
+			if (home) afterScript(() => setSail(home));
 			return null;
 		}
 		case 'UnovaGrotto': grotto(op, set); return null;
@@ -312,8 +346,27 @@ export function runUnovaSpecial(name, set, op = {}) {
 		case 'UnovaWeekday': set(new Date().getDay()); return null;
 		case 'UnovaBadgeCount': set(unovaBadgeCount()); return null;
 		case 'UnovaQuake': { const ms = Math.max(1, op.frames | 0) * 1000 / 60; startScreenShake(ms, 0, 2, 50); return specialWait(ms); }
-		case 'UnovaCall': Story.setVar(CALL, !op.call || op.call === 'NONE' ? 0 : op.call); return null;
+		case 'UnovaCall': setCalls(!op.call || op.call === 'NONE' ? [] : [...new Set([...callsDue(), op.call])]); return null;
 		case 'UnovaHallOfFame': return hallOfFame();
 	}
 	return undefined;
+}
+
+// THE ROOMS THAT SHUT BEHIND YOU. A scene walks you in and closes the way back; a save made before a scene's last step was
+// kept (ow_story.js placeAfterScene) can stand on the wrong side of it, the scene spent. Asked at boot: whoever is found
+// where only that scene's steps go, with it played, is put where it ends. [where it is, where to, the scene's var]
+const HALL_OF_FOUR = [(x, y) => y >= 15, [14, 13]], ROOM_OF_FOUR = [(x, y) => y >= 8, [7, 6]];
+const WALKED_IN = {
+	UnovaPkmnLeagueMain: HALL_OF_FOUR,
+	UnovaMarshalsRoom: ROOM_OF_FOUR, UnovaGrimsleysRoom: ROOM_OF_FOUR, UnovaElesasRoom: ROOM_OF_FOUR, UnovaColresssRoom: ROOM_OF_FOUR,
+};
+const GANGWAYS = { UnovaCasteliaPort: [(x, y) => x <= 0 && y === 2, [3, 2]], UnovaVirbankPort: [(x, y) => x >= 9 && y === 2, [6, 2]] };
+export function freeStranded() {
+	const here = world.current?.name, [on, to] = WALKED_IN[here] || GANGWAYS[here] || [];
+	if (!on || !on(player.tx, player.ty)) return false;
+	// (its var is 0 while a hall's walk is still to come, and 1 while a crossing's is)
+	if (!!Story.getVar('VAR_SCENE_' + here) !== !!WALKED_IN[here]) return false;
+	console.warn('[stranded] put at the end of the walk-in of', here);
+	player.setTile(...to);
+	return true;
 }

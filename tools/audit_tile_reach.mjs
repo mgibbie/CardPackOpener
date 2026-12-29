@@ -21,8 +21,11 @@ import { applySinnohMapFix, heightBlocks } from '../overworld/sinnoh_mapfix.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'overworld/data');
+// (OWDATA_OVER=<folder>: changed data files that wait to be copied over overworld/data lie over the ones there)
+const OVER = process.env.OWDATA_OVER ? path.resolve(process.env.OWDATA_OVER) : null;
+const owdata = (...rel) => { const own = OVER && path.join(OVER, ...rel); return own && fs.existsSync(own) ? own : path.join(DATA, ...rel); };
 const COLLISION_MASK = 0x0C00;
-const index = JSON.parse(fs.readFileSync(path.join(DATA, 'map_index.json'), 'utf8'));
+const index = JSON.parse(fs.readFileSync(owdata('map_index.json'), 'utf8'));
 const COLLISION_FIX = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/crystal_collision_fix.json'), 'utf8')).maps || {}; } catch (e) { return {}; } })();
 const cache = new Map();
 export function loadMap(id) {
@@ -30,8 +33,8 @@ export function loadMap(id) {
 	let out = null;
 	const name = index[id];
 	try {
-		const map = JSON.parse(fs.readFileSync(path.join(DATA, 'maps', name + '_map.json'), 'utf8'));
-		const layout = JSON.parse(fs.readFileSync(path.join(DATA, 'layouts', map.layout + '.json'), 'utf8'));
+		const map = JSON.parse(fs.readFileSync(owdata('maps', name + '_map.json'), 'utf8'));
+		const layout = JSON.parse(fs.readFileSync(owdata('layouts', map.layout + '.json'), 'utf8'));
 		// the engine's Crystal collision corrections (tools/gen_crystal_collision_fix.mjs)
 		for (const [x, y, open] of COLLISION_FIX[id] || []) if (layout.map[y]?.[x] != null) layout.map[y][x] = open ? layout.map[y][x] & ~COLLISION_MASK : layout.map[y][x] | COLLISION_MASK;
 		// SINNOH's corrections (overworld/sinnoh_mapfix.js), every story flag set and ROCK CLIMB in hand
@@ -48,7 +51,7 @@ const normDir = d => ({ north: 'up', south: 'down', east: 'right', west: 'left' 
 // the primary sheet's tile capacity). Crystal ledges are a JUMP behavior on the
 // tile you stand on: the hop clears the wall row below it, so a flood that only
 // steps tile to tile never gets past one (Route 5's yard).
-const MB_JUMP = { 0x38: [1, 0], 0x39: [-1, 0], 0x3A: [0, -1], 0x3B: [0, 1] };
+const MB_JUMP = { 0x38: [[1, 0]], 0x39: [[-1, 0]], 0x3A: [[0, -1]], 0x3B: [[0, 1]], 0xEC: [[0, 1], [1, 0]], 0xED: [[0, 1], [-1, 0]] };   // (the last two: a corner ledge, down or to its side)
 const STAIRS = { 0xE8: [1, 1], 0xE9: [-1, 1], 0xEA: [1, -1], 0xEB: [-1, -1] };
 const mangle = n => n.replace('gTileset_', '').replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
 	.replace(/([A-Za-z])(\d+)/g, '$1_$2').toLowerCase().replace(/^_/, '').replace(/__/g, '_');
@@ -61,13 +64,13 @@ function tilesetSide(name, isPrimary, game) {
 	if (name) {
 		const pre = { emerald: 'emerald_', sinnoh: 'sinnoh_' }[game] || '';
 		try {
-			const meta = JSON.parse(fs.readFileSync(path.join(DATA, 'tilesets', `${pre}${isPrimary ? 'primary_' : 'secondary_'}${mangle(name)}_metatiles.json`), 'utf8'));
+			const meta = JSON.parse(fs.readFileSync(owdata('tilesets', `${pre}${isPrimary ? 'primary_' : 'secondary_'}${mangle(name)}_metatiles.json`), 'utf8'));
 			out = { attributes: meta.attributes || [] };
 		} catch (e) { out = { attributes: [] }; }
 		if (isPrimary) {
 			const own = name.replace('gTileset_', ''), gfx = SHARED_GRAPHICS[game]?.[own] ? 'gTileset_' + SHARED_GRAPHICS[game][own] : name;
 			try {
-				const png = fs.readFileSync(path.join(DATA, 'tilesets', `${pre}${mangle(gfx)}_tiles.png`));
+				const png = fs.readFileSync(owdata('tilesets', `${pre}${mangle(gfx)}_tiles.png`));
 				const w = png.readUInt32BE(16), h = png.readUInt32BE(20);
 				out.tilesPerBand = (h / 16 / 8) * (w / 8);
 			} catch (e) { out.tilesPerBand = 640; }
@@ -101,7 +104,7 @@ try {
 	const patches = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/crystal_scriptvar_data.json'), 'utf8')).patches || {};
 	for (const [stem, labels] of Object.entries(patches)) {
 		let id = null;
-		try { id = JSON.parse(fs.readFileSync(path.join(DATA, 'maps', stem + '_map.json'), 'utf8')).id; } catch (e) { continue; }
+		try { id = JSON.parse(fs.readFileSync(owdata('maps', stem + '_map.json'), 'utf8')).id; } catch (e) { continue; }
 		for (const ops of Object.values(labels)) for (const op of ops) {
 			if (op.op !== 'changeblock') continue;
 			(op.cells || []).forEach((v, q) => { if (v != null && (v & COLLISION_MASK) === 0) OPENED.add(id + ':' + (op.x + (q & 1)) + ',' + (op.y + (q >> 1))); });
@@ -120,13 +123,13 @@ const COMMON_WALKS = { Common_Movement_WalkUp: ['up'], Common_Movement_WalkUp2: 
 for (const [k, v] of Object.entries(COMMON_WALKS)) COMMON_WALKS[k] = v.map(dir => ({ dir, mode: 'walk' }));
 const stemToId = new Map();
 const idOfStem = stem => {
-	if (!stemToId.has(stem)) { let id = null; try { id = JSON.parse(fs.readFileSync(path.join(DATA, 'maps', stem + '_map.json'), 'utf8')).id; } catch (e) {} stemToId.set(stem, id); }
+	if (!stemToId.has(stem)) { let id = null; try { id = JSON.parse(fs.readFileSync(owdata('maps', stem + '_map.json'), 'utf8')).id; } catch (e) {} stemToId.set(stem, id); }
 	return stemToId.get(stem);
 };
 try {
 	const shared = {};
 	const addShared = o => { for (const [k, v] of Object.entries(o || {})) if (Array.isArray(v)) shared[k] = v; };
-	try { addShared(JSON.parse(fs.readFileSync(path.join(DATA, 'shared_scripts.json'), 'utf8')).scripts); } catch (e) {}
+	try { addShared(JSON.parse(fs.readFileSync(owdata('shared_scripts.json'), 'utf8')).scripts); } catch (e) {}
 	try { addShared(JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/missing_labels_data.json'), 'utf8')).scripts); } catch (e) {}
 	let mc = {};
 	try { mc = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/multichoice_data.json'), 'utf8')); addShared(mc.shared); } catch (e) {}
@@ -140,7 +143,7 @@ try {
 		const stem = f.slice(0, -5), id = idOfStem(stem);
 		if (!id) continue;
 		let own = {};
-		try { own = JSON.parse(fs.readFileSync(path.join(DATA, 'scripts', f), 'utf8')); } catch (e) { continue; }
+		try { own = JSON.parse(fs.readFileSync(owdata('scripts', f), 'utf8')); } catch (e) { continue; }
 		if (lost[stem]) own = { ...own, ...lost[stem] };
 		const lists = Object.values(own).filter(Array.isArray).concat(Object.values(mc.patches?.[stem] || {}).filter(Array.isArray));
 		const done = new Set();
@@ -191,7 +194,7 @@ try {
 		for (const ops of Object.values(labels)) for (const op of ops) {
 			if (op.op !== 'setmaplayout' || !op.layout) continue;
 			let lay = null;
-			try { lay = JSON.parse(fs.readFileSync(path.join(DATA, 'layouts', op.layout + '.json'), 'utf8')); } catch (e) {}
+			try { lay = JSON.parse(fs.readFileSync(owdata('layouts', op.layout + '.json'), 'utf8')); } catch (e) {}
 			if (lay) { if (!ALT.has(id)) ALT.set(id, []); ALT.get(id).push(lay); }
 		}
 	}
@@ -238,7 +241,7 @@ const sides = (m, x, y) => { if (m.layout.side_walls) return listed(m).get(x + '
 export const heightAt = (m, x, y) => (m.layout.map[y]?.[x] ?? 0) >> 12 & 15;
 export function heightAfter(m, x, y, e, n, nx, ny, d = nx > x ? 'right' : nx < x ? 'left' : ny < y ? 'up' : 'down') {
 	const E = { right: [1, 2], left: [2, 1], up: [4, 8], down: [8, 4] }[d];
-	if (m === n && Math.abs(nx - x) + Math.abs(ny - y) === 1 && (sides(m, x, y) & E[0] || sides(n, nx, ny) & E[1])) return null;
+	if ((m !== n || Math.abs(nx - x) + Math.abs(ny - y) === 1) && (sides(m, x, y) & E[0] || sides(n, nx, ny) & E[1])) return null;
 	const h = heightAt(n, nx, ny);
 	const wet = (q, X, Y) => { const b = behaviorAt(q, X, Y); return b >= 0x10 && b <= 0x1B; };
 	return heightBlocks(e, h) && !wet(m, x, y) && !wet(n, nx, ny) && !n.warps.some(w => w.x === nx && w.y === ny) ? null : h === 15 ? e : h;
@@ -263,7 +266,7 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 	push(m0, sx, sy);
 	while (q.length) {
 		const [m, x, y, e] = q.pop();
-		const step = (n, nx, ny) => { const to = heightAfter(m, x, y, e, n, nx, ny); if (to != null) push(n, nx, ny, to); };
+		const step = (n, nx, ny, d) => { const to = heightAfter(m, x, y, e, n, nx, ny, d); if (to != null) push(n, nx, ny, to); };
 		const w = m.warps.find(w => w.x === x && w.y === y);
 		if (w && /^MAP_/.test(w.dest_map) && w.dest_map !== 'MAP_DYNAMIC') {
 			const d = loadMap(w.dest_map);
@@ -305,15 +308,14 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 		for (const r of RIDES[m.id] || []) { const d = loadMap(r); if (d && d.warps[0]) push(d, d.warps[0].x, d.warps[0].y); }
 		// a ledge hop (engine.js tryMove): standing on a JUMP tile, or stepping onto
 		// one, carries you two tiles that way when the landing is open
-		const hop = MB_JUMP[behaviorAt(m, x, y)];
-		if (hop && walkable(m, x + hop[0] * 2, y + hop[1] * 2)) push(m, x + hop[0] * 2, y + hop[1] * 2);
+		for (const hop of MB_JUMP[behaviorAt(m, x, y)] || []) if (walkable(m, x + hop[0] * 2, y + hop[1] * 2)) push(m, x + hop[0] * 2, y + hop[1] * 2);
 		// diagonal stairs (engine.js stairStep), where the way straight on is shut
 		const st = STAIRS[behaviorAt(m, x, y)];
 		if (st && (!walkable(m, x + st[0], y) || heightAfter(m, x, y, e, m, x + st[0], y) == null) && walkable(m, x + st[0] * 2, y + st[1])) push(m, x + st[0] * 2, y + st[1]);
 		for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
 			const jn = x + dx, jm = y + dy;
 			const j = jn >= 0 && jm >= 0 && jn < m.layout.width && jm < m.layout.height ? MB_JUMP[behaviorAt(m, jn, jm)] : null;
-			if (j && j[0] === dx && j[1] === dy && walkable(m, x + dx * 2, y + dy * 2)) push(m, x + dx * 2, y + dy * 2);
+			if (j && j.some(h => h[0] === dx && h[1] === dy) && walkable(m, x + dx * 2, y + dy * 2)) push(m, x + dx * 2, y + dy * 2);
 		}
 		for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
 			const nx = x + dx, ny = y + dy;
@@ -323,7 +325,7 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 				push(m, nx, ny); // an edge exit past the map's last row
 			} else {
 				const a = across(m, nx, ny);
-				if (a && walkable(a[0], a[1], a[2])) step(a[0], a[1], a[2]);
+				if (a && walkable(a[0], a[1], a[2])) step(a[0], a[1], a[2], dx > 0 ? 'right' : dx < 0 ? 'left' : dy < 0 ? 'up' : 'down');
 			}
 		}
 	}

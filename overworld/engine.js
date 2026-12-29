@@ -97,6 +97,7 @@ const OUTDOOR = new Set(['MAP_TYPE_TOWN', 'MAP_TYPE_CITY', 'MAP_TYPE_ROUTE', 'MA
 const GRASS_UNMARKED = { gTileset_Snowpoint: [0x205 - 0x200] };
 const MB_CRACKED_FLOOR = 0xD2;
 const MB_JUMP = { right: 0x38, left: 0x39, up: 0x3A, down: 0x3B };
+const MB_JUMP_CORNER = { 0xEC: 'right', 0xED: 'left' };   // the corner of a ledge (UNOVA's): down it, or off its side
 const MB_STAIRS = { 0xE8: ['right', 1], 0xE9: ['left', 1], 0xEA: ['right', -1], 0xEB: ['left', -1] };   // diagonal stairs: the way you walk, and down or up a row
 
 const DATA = 'data';
@@ -873,7 +874,7 @@ export class World {
 
 	/** What a metatile of this map's tilesets does, wherever it is or is not yet: { behavior, layer } */
 	tileAttr(id) { const { attr } = metatileOf(this.current.ts, id); return { behavior: attr & BEHAVIOR_MASK, layer: layerTypeOf(attr) }; }
-	isLedge(tx, ty, dir) { return this.behaviorAt(tx, ty) === MB_JUMP[dir]; }
+	isLedge(tx, ty, dir) { const b = this.behaviorAt(tx, ty), side = MB_JUMP_CORNER[b]; return b === MB_JUMP[dir] || !!side && (dir === side || dir === 'down'); }
 	/** Diagonal stairs (UNOVA's): the tile a step `dir` off the stair at (tx, ty) lands on, two across AND one up or down (its other end); null on other ground */
 	stairStep(tx, ty, dir) { const s = MB_STAIRS[this.behaviorAt(tx, ty)]; return s && s[0] === dir ? [tx + DIRS[dir][0] * 2, ty + s[1]] : null; }
 	isTallGrass(tx, ty) { return isGrassBehavior(this.behaviorAt(tx, ty)); }

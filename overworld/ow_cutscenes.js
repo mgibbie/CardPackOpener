@@ -13,6 +13,7 @@ import { dexMilestoneCheck, facePerson, followAsPerson, refreshFollower } from '
 import { clearPartner, PARTNERS, partnerNow, setPartner } from './sinnoh_partners.js';
 import { buildMonForGift } from './ow_gamecorner.js';
 import { shopMenu } from './ow_menukeys.js';
+import { postgameLevel } from './ow_rings.js';
 import { slotsMenu } from './ow_minigames.js';
 import { MART_EXTRAS } from './mart_extras.js';
 import { animateFlash, setFlashLevel } from './ow_render.js';
@@ -129,7 +130,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 			return 'wait';
 		},
 		giveMon: (species, level, extra) => {
-			const mon = battle.data.species[species] && buildMonForGift(species, level);
+			const mon = battle.data.species[species] && buildMonForGift(species, level || (/^MAP_UNOVA_/.test(world.current?.map?.id || '') ? postgameLevel() : 5));
 			// RANDY's KENYA: nickname, the giver as OT, and the MAIL it carries
 			if (mon && extra) {
 				if (extra.nickname) mon.nickname = extra.nickname;

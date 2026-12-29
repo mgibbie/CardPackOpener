@@ -87,16 +87,19 @@ export const isRegistered = key => state().contacts.includes(key);
 
 // the region's professor and home
 const PROF = { JOHTO: 'PROF. ELM', KANTO: 'PROF. OAK', HOENN: 'PROF. BIRCH', UNOVA: 'PROF. JUNIPER' };
+// In UNOVA you are a guest: from when your HOST there has given you their number, the first row is them. (The source keeps its
+// child's MOM there, `UNOVA:MOM`.) Anywhere else it is your own MOM.
+const hostHere = () => isRegistered('UNOVA:MOM') && /^MAP_UNOVA_/.test(world.current?.map?.id || '');
 function builtins() {
 	const r = playerRegion() || 'KANTO';
 	return [
-		{ key: 'MOM', name: 'MOM', cls: '', place: 'HOME', builtin: true },
+		{ key: 'MOM', ...(hostHere() ? { name: 'HOST', place: 'HUMILAU CITY' } : { name: 'MOM', place: 'HOME' }), cls: '', builtin: true },
 		{ key: 'PROF', name: PROF[r] || 'PROF. OAK', cls: '', place: 'LAB', builtin: true },
 	];
 }
 // everyone in the phone: MOM, the professor, then trainers in the order you met them
 export function phoneContacts() {
-	return [...builtins(), ...state().contacts.filter(k => k !== 'UNOVA:MOM').map(contactOf).filter(Boolean)];   // (MOM is always there)
+	return [...builtins(), ...state().contacts.filter(k => k !== 'UNOVA:MOM').map(contactOf).filter(Boolean)];   // (the first row is)
 }
 
 // GIVE THE PHONE. Every region's intro ends with it (afterRival), and a save
@@ -163,11 +166,15 @@ const MOM_LINES = [
 	"MOM: Oh, hello! The house is so quiet without you. I'm proud of you, you know!",
 	"MOM: Hi, honey! Your room is just as you left it. Call me anytime!",
 ];
+const HOST_LINES = [
+	'HOST: Hello! Your room is ready whenever you want it.\n\nThe sea is calm today.',
+	'HOST: Good to hear your voice! Rest your POKeMON now and then, and eat something yourself.',
+];
 
 // ---------- calls ----------
 // what a contact says when YOU call them
 function outgoingText(c) {
-	if (c.key === 'MOM') return pick(MOM_LINES);
+	if (c.key === 'MOM') return pick(hostHere() ? HOST_LINES : MOM_LINES);
 	if (c.key === 'PROF') {
 		const obj = ((document.getElementById('objective') || {}).textContent || '').replace(/^NEXT:\s*/, '');
 		const caught = (() => { try { return Object.values(JSON.parse(localStorage.getItem('magepunk_dex_v1') || '{}').caught || {}).length; } catch (e) { return 0; } })();
@@ -202,8 +209,8 @@ function incomingText(c) {
 }
 export function callContact(c) {
 	if (!c) return;
-	// UNOVA's have a script for it (MOM too, while you are there); our own lines are for when it cannot be fetched
-	if (c.unova || (c.key === 'MOM' && isRegistered('UNOVA:MOM') && /^MAP_UNOVA_/.test(world.current?.map?.id || ''))) {
+	// UNOVA's have a script for it (your HOST too, while you are there); our own lines are for when it cannot be fetched
+	if (c.unova || (c.key === 'MOM' && hostHere())) {
 		// (loaded here: ow_unova.js needs half the game to be there first)
 		import('./ow_unova.js').then(U => U.ringUnova(c.unova ? c.id : 'MOM')).then(ok => ok || callPlain(c), () => callPlain(c));
 		return;

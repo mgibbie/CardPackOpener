@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Unova's people, signs, item balls and scripts from Black & White 3: Genesis, in the op shapes overworld/events.js runs.
 
-    python -B -I tools/import_unova_scripts.py --src <BW3G> [--write --before <dir>] [--check [--before <dir>]] [--additions <file>]
+    python -B -I tools/import_unova_scripts.py --src <BW3G> [--write --before <dir>] [--check [--before <dir>]] [--additions <file>] [--out <dir>]
 
+--out: nothing goes into overworld/data; what differs from it goes to that folder (import_unova.py has the same option).
 Writes overworld/data: maps/Unova*_map.json (events on top of import_unova.build()), scripts/ and strings/Unova*.json,
 UnovaCalls.json (the phone), Unova's keys of berry_trees.json and scripts/_index.json; and in the repo Unova's rows of
 overworld/trades.json and overworld/unova_init_events.js. Nobody else's keys are touched (--before keeps a copy, --check
@@ -19,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(site.getusersitepackages())  # (-I leaves it out, and import_unova.py needs PIL)
 import bw3g_asm as A
 import import_unova as U
+import unova_own as OWN
 
 say = U.say
 notes = Counter()  # choices made for one line or another: printed, no fault
@@ -69,7 +71,7 @@ SPECIAL = {'HealParty': 'HealParty', 'SlotMachine': 'SlotMachine', 'CardFlip': '
 CONTRACT_SPECIALS = set('UnovaPC UnovaRadio UnovaTownMap UnovaNameRater UnovaDayCare UnovaMoveReminder UnovaMoveDeleter UnovaMoveTutor UnovaShowMon UnovaHiddenPower UnovaDVChecker '
                         'UnovaHaircut UnovaStatExp UnovaGrotto UnovaGrottoTaken UnovaTime UnovaBadgeCount UnovaHasSpecies UnovaHappiness UnovaQuake UnovaCall UnovaHallOfFame UnovaCredits '
                         'UnovaWeekday GiveOddEgg SlotMachine CardFlip HealParty PlayersHousePC ToggleDecorationsVisibility ToggleMaptileDecorations PhoneHasContact PhoneAskNumber '
-                        'PhoneRegister DescribeDecoration'.split())
+                        'PhoneRegister DescribeDecoration UnovaEvoAdvice UnovaDexCount UnovaRoomForMon UnovaSailHome'.split())
 GREET = {'MARTTYPE_STANDARD': 'Text_Mart_HowMayIHelpYou', 'MARTTYPE_BITTER': 'Text_HerbShop_Intro', 'MARTTYPE_BARGAIN': 'Text_BargainShop_Intro', 'MARTTYPE_PHARMACY': 'Text_Pharmacist_Intro',
          'MARTTYPE_BOUTIQUE': 'Text_Boutique_Intro', 'MARTTYPE_MARKET': 'Text_Market_Intro'}
 STAT = {1: 'atk', 3: 'spe', 4: 'spa'}
@@ -125,8 +127,8 @@ class Names:
         self.teams = load('trainer_teams.json')
         with open(os.path.join(U.ROOT, 'overworld', 'bag.js'), encoding='utf-8') as f:
             self.items = set(re.findall(r"^\t'?([a-z0-9]+)'?:\s*\{ name:", f.read(), re.M))
-        self.people = {f[:-4] for f in os.listdir(os.path.join(U.DATA, 'people')) if f.endswith('.png')}
-        self.walkers = {squash(f[:-4]) for f in os.listdir(os.path.join(U.DATA, 'pokemon_ow'))}
+        self.people = {f[:-4] for f in U.listing('people') if f.endswith('.png')}
+        self.walkers = {squash(f[:-4]) for f in U.listing('pokemon_ow')}
 
     def has_item(self, ours):
         k = ours.replace('ITEM_', '', 1)
@@ -183,7 +185,7 @@ class Names:
 
 
 def load(name):
-    with open(os.path.join(U.DATA, name), encoding='utf-8') as f:
+    with open(U.data(name), encoding='utf-8') as f:
         return json.load(f)
 
 
@@ -327,7 +329,11 @@ class Writer:
             if t is None:
                 say('unreadable text', f'{label} ({self.stem})')
                 t = ''
-            self.strings[key] = t
+            if label in OWN.WORDS:
+                wrong, right = OWN.WORDS[label]
+                t, n = re.subn(rf'\b{wrong}\b', right, t)
+                if n != 1: say('a word to mend is not there', f'{label}: {wrong} ({n})')
+            self.strings[key] = OWN.LINES.get(key, t)
         return key
 
     def made_up(self, s):
@@ -792,7 +798,7 @@ class Writer:
             say('block change that does not fit', f'{x},{y} {block} ({where})')
             return {'op': 'changeblock', 'x': x, 'y': y, 'cells': []}
         self.edits[(x, y)] = True
-        op = {'op': 'changeblock', 'x': x, 'y': y, 'cells': [mt | (U.SOLID if sh.ts.wall[k] else 0) for mt, k, _ in sh.quads[block]]}
+        op = {'op': 'changeblock', 'x': x, 'y': y, 'cells': [mt | (U.SOLID if sh.solid(block, k) else 0) for mt, k, _ in sh.quads[block]]}
         self.with_walls.setdefault((x, y), []).append((op, [U.EDGES.get(k, 0) for _, k, _ in sh.quads[block]]))
         return op
 
@@ -943,7 +949,10 @@ def write_map(N, flow, name, built, m, info):
             if 'Elevator' not in name: say('door to where you came from', name)
             e['dest_map'], e['dest_warp_id'] = 'MAP_DYNAMIC', 'WARP_ID_DYNAMIC'
     finish(W)
-    once(W, mp['name'], [f['label'] for f in head.get('onFrame', [])] + [e['script'] for e in mp['coord_events']])
+    OWN.lay_over(name, mp, head, W, scene_var(name), say)
+    once(W, mp['name'], [f['label'] for f in head.get('onFrame', [])] + [e['script'] for e in mp['coord_events']] + OWN.ONCE.get(name, []))
+    one_breath(W, mp)
+    handed(W)
     scripts = OrderedDict([('__map__', head)] if head else [])
     scripts.update(W.scripts)
     return mp, scripts, W
@@ -1089,11 +1098,91 @@ def once(W, stem, roots):
             what = re.sub(r'^(ITEM|SPECIES)_', '', op.get('item') if op['op'] == 'give' else op['species'])
             given[what] += 1
             if given[what] > 1: say('scene that gives the same thing twice', f'{l}: {what}')
-            after = next((o for o in ops[i + 1:] if o['op'] in ('branch', 'setvar')), {})
+            after = next((o for o in ops[i + 1:] if o['op'] in ('branch', 'setvar', 'copyvar')), {})
             if after.get('cond', {}).get('var') == 'VAR_RESULT': say('scene that reads whether its gift fitted', l)
             f = f'EVENT_UNOVA_GIVEN_{re.sub("(?<=[a-z0-9])(?=[A-Z])", "_", stem[5:]).upper()}_{what}'
             ops[i] = {'op': 'branch', 'kind': 'call', 'cond': {'flag': f, 'state': False}, 'label': W.sub(f'{l}.__give{i}', [op, {'op': 'setflag', 'flag': f}, {'op': 'return'}])}
             notes['gifts of scenes that are given once'] += 1
+
+
+LEADER_BEATEN = re.compile(r'EVENT_UNOVA_BEAT_\w+$')
+A_BADGE = re.compile(r'ENGINE_UNOVA_\w+BADGE$')
+KEPT = ('setflag', 'clearflag', 'takeitem', 'removemoney', 'takecoins', 'addvar', 'setvar')   # what a save keeps
+
+
+def keeps(op):
+    return op['op'] in KEPT and op.get('var') != 'VAR_RESULT' or op.get('name') == 'UnovaGrottoTaken'
+
+
+def only_words(S, ops):
+    """does this stretch only speak and wait?"""
+    return all(o['op'] in ('msg', 'wait', 'buffer', 'return', 'end') or o.get('name') == 'UnovaQuake' or
+               o['op'] in ('call', 'goto') and only_words(S, S[o['label']]) for o in ops)
+
+
+def hands_over(ops, i):
+    """a gift, or the win that a badge comes with"""
+    return ops[i]['op'] in GIFTS or ops[i]['op'] == 'setflag' and bool(LEADER_BEATEN.match(ops[i]['flag'])) and any(A_BADGE.match(o.get('flag', '')) for o in ops)
+
+
+def breath(S, ops, i, flags):
+    """what follows ops[i] and is kept by a save though words stand before it: (its places, a flag for each person who goes)"""
+    late, gone, spoken = [], [], False
+    for j in range(i + 1, len(ops)):
+        o = ops[j]
+        if keeps(o):
+            if spoken: late.append(j)
+        elif o['op'] in ('msg', 'wait') or o.get('name') == 'UnovaQuake' or o['op'] == 'call' and only_words(S, S[o['label']]): spoken = True
+        elif o['op'] == 'hideobj':
+            f = flags.get(o['who'], '0')
+            if spoken and f != '0' and not any(q.get('flag') == f for q in ops[i:j]): gone.append({'op': 'setflag', 'flag': f})
+        elif o['op'] in ('buffer', 'setvar'): pass
+        # `there was no room for it`: the BAG always has room, and the line before has said so
+        elif o['op'] == 'branch' and o['cond'].get('var') == 'VAR_RESULT' and o['cond']['value'] == 0 and ops[j - 1] == {'op': 'setvar', 'var': 'VAR_RESULT', 'value': 1}: pass
+        else: break
+    return late, gone
+
+
+def one_breath(W, mp):
+    """a gift, a badge, and what says that you have had it. The source says `received!` in between, and a game closed at that box
+    would give it again, or never (a leader who is beaten hands over no badge): all that a save keeps goes before the words"""
+    flags = {o['local_id']: o['flag'] for o in mp['object_events']}
+    S, tails = W.scripts, set()
+    for l, ops in list(S.items()):
+        i = -1
+        while isinstance(ops, list) and i + 1 < len(ops):
+            i += 1
+            if not hands_over(ops, i): continue
+            # the tail that many gifts share can start with the flag or the price: each gets its own
+            last = next((j for j in range(i + 1, len(ops)) if ops[j]['op'] == 'goto'), None)
+            if last is not None and keeps(S[ops[last]['label']][0]) and any(o['op'] == 'msg' for o in ops[i:last]):
+                tails.add(ops[last]['label'])
+                ops[last:] = json.loads(json.dumps(S[ops[last]['label']]))
+            # (a shop asks whether it fitted first: kept only once it did)
+            fits = ops[i + 1] if i + 1 < len(ops) else {}
+            if fits.get('op') == 'branch' and fits['cond'] == {'var': 'VAR_RESULT', 'cmp': 'eq', 'value': 0}: i += 1
+            late, gone = breath(S, ops, i, flags)
+            if not late and not gone: continue
+            moved = [ops[j] for j in late] + gone
+            for j in reversed(late): del ops[j]
+            ops[i + 1:i + 1] = moved
+            notes['gifts and badges that are told of after they are kept'] += 1
+    # (the shared tails nobody comes to now)
+    for l in tails - {o['label'] for ops in S.values() if isinstance(ops, list) for o in ops if 'label' in o}: del S[l]
+
+
+def handed(W):
+    """`do you have the PASS`: a visitor may have one from KANTO. What UNOVA itself gave is asked for, so its story keeps its order"""
+    for l, ops in W.scripts.items():
+        if not isinstance(ops, list): continue
+        for i, op in enumerate(ops):
+            if op['op'] != 'hasitem' or op['item'] not in OWN.HANDED: continue
+            no = ops[i + 1] if i + 1 < len(ops) else {}
+            if no.get('op') != 'branch' or no['cond'] != {'var': 'VAR_RESULT', 'cmp': 'eq', 'value': 0}:
+                say('asks for a thing that KANTO gives too', f'{l}: {op["item"]}')
+                continue
+            ops[i:i + 2] = [dict(no, cond={'flag': OWN.HANDED[op['item']], 'state': False})]
+            notes['things a visitor may bring from KANTO, asked for by the flag of UNOVA giving its own'] += 1
 
 
 # ---------- files ----------
@@ -1124,23 +1213,24 @@ def tree_text(rows):
 
 
 def write(out, trees, trades, start, before):
-    shared = [(os.path.join(U.DATA, k), k.replace('/', '_')) for k in OURS] + [(TRADES, 'trades.json')]
+    put_data = lambda name, s: U.put(name, s.encode('utf-8'))
+    shared = [(U.data(k), k.replace('/', '_')) for k in OURS] + [(TRADES, 'trades.json')]
     os.makedirs(before, exist_ok=True)
     for path, k in shared:
         if not os.path.exists(os.path.join(before, k)): shutil.copy2(path, os.path.join(before, k))
     for stem, f in out.items():
         if 'map' in f:
-            p = os.path.join(U.DATA, 'maps', stem + '_map.json')
+            p = U.data(f'maps/{stem}_map.json')
             if os.path.exists(p):
                 old, new = json.loads(read_file(p)), f['map']
                 theirs = lambda m: {k: v for k, v in m.items() if k not in ('object_events', 'coord_events', 'bg_events', 'warp_events', '_boulders')}
                 if theirs(old) != theirs(new): say('map file differs from what import_unova.py builds', stem)
-            put_file(p, dumps(f['map']))
-        put_file(os.path.join(U.DATA, 'scripts', stem + '.json'), dumps(f['scripts']))
-        put_file(os.path.join(U.DATA, 'strings', stem + '.json'), dumps(f['strings']))
-    p = os.path.join(U.DATA, 'scripts', '_index.json')
-    put_file(p, dumps(sorted({s for s in json.loads(read_file(p)) if not s.startswith('Unova')} | set(out))))
-    p = os.path.join(U.DATA, 'berry_trees.json')
+            put_data(f'maps/{stem}_map.json', dumps(f['map']))
+        put_data(f'scripts/{stem}.json', dumps(f['scripts']))
+        put_data(f'strings/{stem}.json', dumps(f['strings']))
+    p = U.data('scripts/_index.json')
+    put_data('scripts/_index.json', dumps(sorted({s for s in json.loads(read_file(p)) if not s.startswith('Unova')} | set(out))))
+    p = U.data('berry_trees.json')
     raw = read_file(p)
     crlf, raw = '\r\n' in raw, raw.replace('\r\n', '\n')
     rows = OrderedDict((k, v) for k, v in json.loads(raw, object_pairs_hook=OrderedDict).items() if not k.startswith('Un_'))
@@ -1148,7 +1238,7 @@ def write(out, trees, trades, start, before):
     if raw != tree_text(json.loads(raw, object_pairs_hook=OrderedDict)) + end: say('berry_trees.json is laid out another way', 'not written')
     else:
         rows.update(trees)
-        put_file(p, (tree_text(rows) + end).replace('\n', '\r\n' if crlf else '\n'))
+        put_data('berry_trees.json', (tree_text(rows) + end).replace('\n', '\r\n' if crlf else '\n'))
     raw = read_file(TRADES)
     t = json.loads(raw, object_pairs_hook=OrderedDict)
     if raw.rstrip('\r\n') != dumps(t): say('trades.json is laid out another way', 'not written')
@@ -1156,8 +1246,8 @@ def write(out, trees, trades, start, before):
         t['trades'] = OrderedDict([(k, v) for k, v in t['trades'].items() if v.get('source') != 'unova'] + list(trades[0].items()))
         t['npcs'] = OrderedDict([(k, v) for k, v in t['npcs'].items() if not v.startswith('INGAME_TRADE_UN_')] + list(trades[1].items()))
         put_file(TRADES, dumps(t) + raw[len(raw.rstrip('\r\n')):])
-    put_file(INIT, js_state(*start))
-    print('written to', U.DATA)
+    put_file(INIT, js_state(*start).replace('\n', '\r\n') if '\r\n' in read_file(INIT) else js_state(*start))
+    print('written to', U.OUT or U.DATA)
 
 
 # ---------- the check: only what is on the disk, against the source counted from its bare text ----------
@@ -1165,7 +1255,7 @@ def check(src, before, additions):
     bad = Counter()
     miss = lambda kind, what: bad.update([(kind, what)])
     N, sources = Names(), U.script_files(src)
-    names = [n for n in U.load_maps(src) if os.path.exists(os.path.join(U.DATA, 'maps', U.our_stem(n) + '_map.json'))]
+    names = [n for n in U.load_maps(src) if os.path.exists(U.data(f'maps/{U.our_stem(n)}_map.json'))]
     index, byid = load('map_index.json'), {}
     maps = {n: load(f'maps/{U.our_stem(n)}_map.json') for n in names}
     for mp in maps.values(): byid[mp['id']] = mp
@@ -1193,6 +1283,7 @@ def check(src, before, additions):
         for f in head.get('onFrame', []):
             if not isinstance(f['value'], int): miss('scene number that is no number', stem)
         reached, todo = set(), [f['label'] for f in head.get('onFrame', [])] + [head.get('onTransition')]
+        flags = {o['local_id']: o['flag'] for o in mp['object_events']} if mp else {}
         if mp:
             for e in mp['object_events'] + mp['bg_events'] + mp['coord_events']:
                 k = e.get('script')
@@ -1202,14 +1293,15 @@ def check(src, before, additions):
                 if e.get('trainer_type') == 'TRAINER_TYPE_NORMAL':
                     goes(k + '.__after', stem)
                     todo.append(k + '.__after')
-            todo += [b['label'] for b in mp.get('_boulders', [])]
+            todo += [b['label'] for b in mp.get('_boulders', [])] + OWN.CALLED.get(stem[5:], [])
         else: todo += [k for k in S if re.match('Un_Call(ee)?_', k)]
         for l, ops in S.items():
             if l == '__map__': continue
             if l.endswith('Radio') or '_Text_' in l or '_EventScript_' in l: miss('label events.js would misread', l)
             if not ops or ops[-1]['op'] not in ('end', 'return', 'goto', 'warpxy', 'warp'): miss('script that runs off its end', f'{stem}: {l}')
-            for op in ops:
+            for i, op in enumerate(ops):
                 k, where = op['op'], f'{stem}: {l}'
+                if hands_over(ops, i) and any(breath(S, ops, i, flags)): miss('told of before a save keeps it', where)
                 count[k] += 1
                 if k not in OPS: miss('op nobody runs', f'{where}: {k}')
                 if 'label' in op: goes(op['label'], where)
@@ -1235,7 +1327,7 @@ def check(src, before, additions):
                 if k == 'special':
                     count['special ' + op['name']] += 1
                     if op['name'] not in specials and not re.search(r'\b' + op['name'] + r'\b', extra): miss('special nobody knows', f'{where}: {op["name"]}')
-                if k == 'setvar' and op['var'].startswith('VAR_SCENE_') and op['var'][10:] not in {m['name'] for m in maps.values()}: miss('scene of a map that is not there', f'{where}: {op["var"]}')
+                if k == 'setvar' and op['var'].startswith('VAR_SCENE_') and op['var'] not in OWN.SCENES and op['var'][10:] not in {m['name'] for m in maps.values()}: miss('scene of a map that is not there', f'{where}: {op["var"]}')
                 if k == 'setvar' and op['var'].startswith('VAR_OBJ_GFX') and not N.drawn(op['value']): miss('no picture', op['value'])
                 if k == 'changeblock' and len(op['cells']) != 4: miss('block change without four cells', where)
                 for f in [op.get('flag'), op.get('cond', {}).get('flag')]:
@@ -1264,7 +1356,7 @@ def check(src, before, additions):
                 x, y, sprite = [s.strip() for s in l[12:].split(',')[:3]]
                 gone += sprite in GONE or not (0 <= int(x) < size['width'] and 0 <= int(y) < size['height'])
         speaks = sum(1 for e in mp['bg_events'] if e.get('script') in {script_label(A.std[s]) for s in TILE_STD.values()} and not e.get('facing')) if A.std else 0
-        for what, have, want in (('object_event', len(mp['object_events']), raw['object_event'] - gone), ('coord_event', len(mp['coord_events']), raw['coord_event']),
+        for what, have, want in (('object_event', len(mp['object_events']), raw['object_event'] - gone), ('coord_event', len(mp['coord_events']), raw['coord_event'] + OWN.TILES.get(n, 0)),
                                  ('warp_event', len(mp['warp_events']), raw['warp_event'])):
             if have != want: miss('count differs from the source', f'{n}: {what} {have}, source {want}')
         if not raw['bg_event'] <= len(mp['bg_events']) <= raw['bg_event'] + speaks: miss('count differs from the source', f"{n}: bg_event {len(mp['bg_events'])}, source {raw['bg_event']} + up to {speaks}")
@@ -1309,7 +1401,7 @@ def check(src, before, additions):
     calls = program(CALLS, None)
     stems = {mp['name'] for mp in maps.values()} | {CALLS}
     for d in ('scripts', 'strings'):
-        for f in os.listdir(os.path.join(U.DATA, d)):
+        for f in U.listing(d):
             if f.startswith('Unova') and f[:-5] not in stems: miss('file of no map', f'{d}/{f}')
     asked = {op['call'] for s in stems for l, ops in load(f'scripts/{s}.json').items() if l != '__map__' for op in ops if op.get('name') == 'UnovaCall'}
     for c in asked:
@@ -1321,11 +1413,11 @@ def check(src, before, additions):
             stem, l = k.split(':')
             if t not in trades['trades'] or l not in load(f'scripts/{stem}.json'): miss('trade nobody offers', k)
             count['trades'] += 1
-    init = read_file(INIT)
+    init = read_file(INIT).replace('\r\n', '\n')
     count['flags set at the start'] = len(re.findall(r"^\t'EVENT_UNOVA_\w+',$", init, re.M))
     if len(re.findall(r'^\tVAR_OBJ_GFX_ID_UN\d:', init, re.M)) != 7: miss('start state', 'not seven variable people')
     if before:
-        for path, k, ours in ((os.path.join(U.DATA, 'scripts', '_index.json'), 'scripts__index.json', None), (os.path.join(U.DATA, 'berry_trees.json'), 'berry_trees.json', 'Un_'), (TRADES, 'trades.json', None)):
+        for path, k, ours in ((U.data('scripts/_index.json'), 'scripts__index.json', None), (U.data('berry_trees.json'), 'berry_trees.json', 'Un_'), (TRADES, 'trades.json', None)):
             old, new = json.loads(read_file(os.path.join(before, k))), json.loads(read_file(path))
             if isinstance(old, list): old, new = [s for s in old if not s.startswith('Unova')], [s for s in new if not s.startswith('Unova')]
             elif ours: old, new = [x for x in old.items() if not x[0].startswith(ours)], [x for x in new.items() if not x[0].startswith(ours)]
@@ -1348,7 +1440,9 @@ def main():
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--before', help='the folder that keeps the shared files as they were')
     ap.add_argument('--additions', help='the list of specials asked for beside the contract')
+    ap.add_argument('--out', help='write there, not into overworld/data')
     a = ap.parse_args()
+    U.OUT = a.out
     if a.write and not a.before: ap.error('--write needs --before')
     if a.write or not a.check:
         N, out, trees, trades, start = build(a.src)

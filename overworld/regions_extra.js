@@ -1,0 +1,46 @@
+// regions_extra.js — THE REGIONS PAST SINNOH, one table for the whole engine (regions_extra.json): a list of the
+// region.json files tools/regionkit writes, a row a region. Read once at boot, before the first map. A row's
+//   region   its name (map ids are MAP_<REGION>_...)        stem   its files' first word       after   whose Champion opens it
+//   open     true: players see it. Until then only its rules are known (its badges, its field moves, the region its
+//            maps are in), so that whoever builds it can walk it; no ferry, no fly page, no page in the badge case
+//   arrive   { map, file, x, y, captain, label }  where the S.S. ANNE puts you ashore (sailings.js)
+//   needs    { file, key } a data file (under data/) and what must be in it: the data is a site of its own and can be older
+//            than this code. Without it the region stays shut, whatever `open` says
+//   badges   [{ name, flag, leader }] in order, more than eight or fewer as well: the badge is yours once the story sets `flag`
+//   gates    { surf: 6 } a field move that asks for that many of its badges; without it, none: you come as a champion
+//   fly      [{ name, map, x, y, dot: [col, row], px: [x, y] }]  its page of the fly map (dot and px can be left out)
+//   image    { file, w, h }  the page's picture, under data/
+import * as Badges from './badges.js';
+import * as Fly from './flydata.js';
+import { getJSON } from './engine.js';
+import { SAILINGS } from './sailings.js';
+
+export const EXTRA_REGIONS = [];
+/** The open ones that have badges: a page each in the badge case. */
+export const badgePages = () => EXTRA_REGIONS.filter(r => r.open && (r.badges || []).length);
+
+/** Whether players are let into it: its row says so, and its data is there. */
+export const regionOpen = name => EXTRA_REGIONS.some(r => r.region === name && r.open);
+
+/** Take one row in; `getFlag` reads the story's flags. */
+export function addRegion(row, getFlag) {
+	if (EXTRA_REGIONS.some(r => r.region === row.region) || !Badges.registerRegion(row, getFlag)) return false;
+	EXTRA_REGIONS.push(row);
+	if (!row.open) return true;
+	if ((row.fly || []).length) Fly.addFlyPage(row);
+	const a = row.arrive;
+	if (a && !SAILINGS.some(s => s.region === row.region)) SAILINGS.push({ region: row.region, after: row.after || 'SINNOH', label: a.label, map: a.map, file: a.file, x: a.x, y: a.y, captain: a.captain || [a.x, a.y] });
+	return true;
+}
+
+async function dataThere({ file, key }) {
+	try { return key in await getJSON('data/' + file); } catch (e) { return false; }
+}
+export async function init(getFlag) {
+	try {
+		for (const row of await fetch(new URL('./regions_extra.json', import.meta.url)).then(r => r.json())) {
+			if (row.open && row.needs && !await dataThere(row.needs)) { console.warn(row.region + ' stays shut: its data is not there yet', row.needs.file); row.open = false; }
+			addRegion(row, getFlag);
+		}
+	} catch (e) { console.warn('regions_extra.json failed to load: the regions past SINNOH are not listed', e); }
+}

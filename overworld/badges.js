@@ -195,14 +195,39 @@ export const HM_GATE = {
 	// Platinum: Rock Smash 1, Cut 2, Defog 3 (no such move here), Fly 4, Surf 5, Strength 6, Rock Climb 7, Waterfall 8
 	SINNOH: { rocksmash: 1, cut: 2, flash: 0, fly: 4, surf: 5, strength: 6, rockclimb: 7, waterfall: 8, dive: 0 },
 };
+// A region whose GYMS can be beaten in more than one order names the badge a move asks for, not how many: UNOVA's people say
+// which it is when they hand the move over. (Its count above stays for a move that is not named here.)
+export const HM_BADGE = {
+	UNOVA: { flash: 'wave', cut: 'spooky', fly: 'toxic', strength: 'basic', surf: 'garnish', waterfall: 'jet', whirlpool: 'jet' },
+};
 
 const KEY = 'magepunk_badges_v1';
 const REGIONS = ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO', 'SINNOH'];
 
 export function regionKey(r) {
 	const u = String(r || '').toUpperCase();
-	return REGIONS.includes(u) ? u : 'KANTO';
+	return REGIONS.includes(u) || EXTRA.has(u) ? u : 'KANTO';
 }
+
+// THE REGIONS PAST SINNOH (regions_extra.js). Each badge has its story flag, and holding it is that flag: the scripts
+// set it and ask for it, so the two can never disagree, and no old save needs a repair. They stand apart from REGIONS:
+// nothing the shared climb counts (the tier, the level cap, where FLY was earned) looks at them.
+const EXTRA = new Map();   // region -> does the story hold this flag?
+export const isExtraRegion = r => EXTRA.has(String(r || '').toUpperCase());
+export function registerRegion({ region, badges, gates }, getFlag) {
+	const rk = String(region || '').toUpperCase();
+	if (!rk || REGIONS.includes(rk)) return false;
+	EXTRA.set(rk, getFlag || (() => false));
+	HM_GATE[rk] = { ...gates };   // (no gate: whoever sails there is a champion)
+	BADGES[rk] = (badges || []).map(b => ({ id: b.id || b.name.toLowerCase().replace(/ badge$/, '').replace(/[^a-z0-9]/g, ''), name: b.name, leader: b.leader || '', flag: b.flag }));
+	(badges || []).forEach((b, i) => {
+		const script = b.script || b.flag;   // (the kit's leaders have no label of their own here: the flag stands for it)
+		GYM_SCRIPT[script] = [rk, BADGES[rk][i].id];
+		BADGE_BY_CEREMONY[script] = b.flag;
+	});
+	return true;
+}
+const owns = (rk, b, owned) => !!owned[b.id] || !!(b.flag && EXTRA.get(rk)?.(b.flag));
 
 // { badges: { KANTO:{boulder:true,...}, ... }, champion: { KANTO:true, ... } }
 let _state = null;
@@ -238,7 +263,8 @@ function fresh() {
 export function _reset() { _state = null; }
 
 export function has(region, id) {
-	return !!state().badges[regionKey(region)]?.[id];
+	const rk = regionKey(region), b = EXTRA.has(rk) && BADGES[rk].find(x => x.id === id);
+	return b ? owns(rk, b, state().badges[rk] || {}) : !!state().badges[rk]?.[id];
 }
 
 // award a badge; returns true only if it was newly earned (for the toast/dialog)
@@ -253,15 +279,15 @@ export function earn(region, id) {
 }
 
 export function count(region) {
-	const owned = state().badges[regionKey(region)] || {};
-	return BADGES[regionKey(region)].reduce((n, b) => n + (owned[b.id] ? 1 : 0), 0);
+	const rk = regionKey(region), owned = state().badges[rk] || {};
+	return BADGES[rk].reduce((n, b) => n + (owns(rk, b, owned) ? 1 : 0), 0);
 }
 
 // ordered [{ id, name, leader, earned }] for the trainer card
 export function list(region) {
 	const rk = regionKey(region);
 	const owned = state().badges[rk] || {};
-	return BADGES[rk].map(b => ({ ...b, earned: !!owned[b.id] }));
+	return BADGES[rk].map(b => ({ ...b, earned: owns(rk, b, owned) }));
 }
 
 // what a battle script means for progression, or null if it's an ordinary trainer
@@ -289,13 +315,21 @@ export function badgeName(region, id) {
 // The map id is the only honest source. Unprefixed border maps (Silver Cave,
 // Indigo Plateau) belong to Johto and keep the fallback.
 export function regionOfMap(mapId, fallback) {
-	const id = String(mapId || '');
-	return /^MAP_JOHKANTO_/.test(id) ? 'JOHKANTO' : /^MAP_SINNOH_/.test(id) ? 'SINNOH' : regionKey(fallback);
+	const id = String(mapId || ''), own = /^MAP_([A-Z0-9]+)_/.exec(id)?.[1];
+	return own === 'JOHKANTO' || own === 'SINNOH' || EXTRA.has(own) ? own : regionKey(fallback);
 }
 
 // badges required to use an HM field move in this region (0 = always allowed)
 export function hmReq(region, hmId) {
 	return HM_GATE[regionKey(region)]?.[hmId] || 0;
+}
+
+/** The badge you lack to use a field move in this region ({ id, name, leader }), null when you may use it. */
+export function badgeWanted(region, hmId) {
+	const rk = regionKey(region), named = HM_BADGE[rk]?.[hmId];
+	if (named) return has(rk, named) ? null : list(rk).find(b => b.id === named) || null;
+	const req = hmReq(rk, hmId);
+	return req > count(rk) ? list(rk)[req - 1] || { id: '', name: 'right badge', leader: '' } : null;
 }
 
 // FLY goes to any place you have been in any region, so it is earned once: the badges one region asks for it, in any

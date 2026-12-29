@@ -6,9 +6,12 @@
 //   after    whose Champion must be beaten first: JohKanto's for Sinnoh, Sinnoh's for every region after it
 //   label    the ferry menu's row, and the welcome line
 //   map/file its arrival town; x, y where you step ashore; captain the tile the captain stands on
+//   script   a script of that map that is the captain's talk, where they have words of their own (else: the ferry menu)
 export const SAILINGS = [
 	// PROF. ROWAN's lab, where Sinnoh's story starts; the captain is on Sandgem's east side
 	{ region: 'SINNOH', after: 'JOHKANTO', label: 'Sandgem Town (Sinnoh)', map: 'MAP_SINNOH_SANDGEM_TOWN', file: 'SinnohSandgemTown', x: 12, y: 11, captain: [28, 11] },
+	// the south shore: the captain at the water's edge below you, on neither the way to MARLON's house nor the way to ROUTE 13
+	{ region: 'UNOVA', after: 'SINNOH', label: 'Humilau City (Unova)', map: 'MAP_UNOVA_HUMILAU_CITY', file: 'UnovaHumilauCity', x: 9, y: 33, captain: [9, 34], script: 'Un_HumilauCaptainScript' },
 ];
 
 export const HOME_PORT = 'SSAnne_Exterior';   // Vermilion Harbor, where the S.S. ANNE lies

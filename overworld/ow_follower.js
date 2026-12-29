@@ -181,6 +181,8 @@ export function updateFollower(dt) {
 export function drawFollower(ctx, camX, camY) {
 	if (!follower || player.mounted) return;
 	if (follower.person) { drawPerson(ctx, camX, camY); return; }
+	// after a door it is on your own tile until your first step: behind you, not on top of you (as drawPerson)
+	if (!follower.moving && follower.tx === player.tx && follower.ty === player.ty) return;
 	const img = followSheet(follower.id);
 	if (!img) {
 		if (followCache.get(follower.id) !== 'none') return; // sheets still loading

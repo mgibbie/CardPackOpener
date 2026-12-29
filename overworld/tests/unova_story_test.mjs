@@ -1,0 +1,596 @@
+// unova_story_test.mjs — UNOVA's way in and its story, from the S.S. ANNE to the HALL OF FAME.
+//   1. the sailing: its row, where it puts you ashore, the captain (in nobody's way) and what they say, the way home to KANTO
+//   2. the arrival: met once; a save that already has its starter, or one from before the captain was there, is not met again
+//   3. the starter: with a place in the team, with a full team (to the BOX), with no room anywhere; once, whatever you press next
+//   4. the host at the door, from either tile; what they say after the League; their number in the phone
+//   5. our own lines are in the data, and fit the text box
+//   6. the mends: the CHAMPION's room both times round, the corners of ledges, CUT trees, a move's own badge, CHEREN's gym,
+//      phone calls that queue, the black round a room, CAITLIN, BIANCA's count; scenes on a doorstep and on a map's first
+//      row, no way out of a cave over its mouth, a wall between two maps from both sides
+//   7. the HALL OF FAME: UNOVA's Champion, once for each win, and where you wake up
+//   8. a page closed in the middle of a scene and opened again: nothing lost, nobody shut in; and what else the mends hold
+// No browser: the whole game boots in node on a stand-in page and runs the real scripts of the real maps.
+//   node overworld/tests/unova_story_test.mjs        (OWDATA_OVER=<folder>: files there are used before overworld/data's)
+import fs from 'fs';
+import { resolveObjectURL } from 'buffer';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const OW = path.resolve(HERE, '..'), D = path.join(OW, 'data'), OVER = process.env.OWDATA_OVER || '';
+let pass = 0, fail = 0;
+const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra !== undefined ? '\n      ' + String(typeof extra === 'string' ? extra : JSON.stringify(extra)).slice(0, 900) : '')); } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const dataFile = f => { const o = OVER && path.join(OVER, f); return o && fs.existsSync(o) ? o : path.join(D, f); };
+const J = f => JSON.parse(fs.readFileSync(dataFile(f), 'utf8'));
+
+// ===== the page that is not there (as unova_engine_test.mjs) =====
+const el = () => new Proxy(function () {}, {
+	get: (t, k) => k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator ? function* () {} : k === 'then' ? undefined : k in t && k !== 'name' && k !== 'length' ? t[k] : (t[k] = el()),
+	set: (t, k, v) => { t[k] = v; return true; }, apply: () => el(), construct: () => el(),
+});
+const store = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => { m.delete(k); }, key: i => [...m.keys()][i] ?? null, get length() { return m.size; }, clear: () => m.clear() }; };
+const Quiet = class { observe() {} disconnect() {} };
+const fromDisk = async url => {
+	const u = String(url).split('?')[0], f = u.startsWith('file:') ? fileURLToPath(u) : u.startsWith('data/') ? dataFile(u.slice(5)) : path.join(OW, u);
+	return !/^(https?:|\/)/.test(u) && fs.existsSync(f) && fs.statSync(f).isFile() ? new Response(fs.readFileSync(f)) : new Response('null', { status: 404 });
+};
+// how big a picture is: a tileset's says how many of its tiles are its own, and so what each tile does
+const sizeOf = async url => {
+	const b = url.startsWith('blob:') ? Buffer.from(await resolveObjectURL(url)?.arrayBuffer() || []) : Buffer.from(await (await fromDisk(url)).arrayBuffer());
+	return b.length > 24 && b.readUInt32BE(12) === 0x49484452 ? [b.readUInt32BE(16), b.readUInt32BE(20)] : [64, 64];
+};
+const page = {
+	window: globalThis, document: el(), history: el(), localStorage: store(), sessionStorage: store(),
+	location: { href: 'http://localhost/overworld/', origin: 'http://localhost', protocol: 'http:', host: 'localhost', hostname: 'localhost', pathname: '/overworld/', search: '?map=SSAnne_Exterior', hash: '', reload() {}, assign() {}, replace() {} },
+	addEventListener() {}, removeEventListener() {}, requestAnimationFrame: () => 0, matchMedia: () => ({ matches: false, addEventListener() {} }),
+	innerWidth: 800, innerHeight: 600, devicePixelRatio: 1, MutationObserver: Quiet, ResizeObserver: Quiet, IntersectionObserver: Quiet, fetch: fromDisk,
+	Image: class { constructor() { this.width = this.height = this.naturalWidth = this.naturalHeight = 64; this.complete = true; this.dataset = {}; } set src(v) { sizeOf(String(v)).then(([w, h]) => { this.width = this.naturalWidth = w; this.height = this.naturalHeight = h; this.onload?.({}); }); } addEventListener(k, f) { if (k === 'load') setTimeout(f, 0); } decode() { return Promise.resolve(); } },
+};
+for (const [k, value] of Object.entries(page)) Object.defineProperty(globalThis, k, { value, writable: true, configurable: true });
+const odd = [];
+process.on('unhandledRejection', e => odd.push(String(e?.stack || e).slice(0, 300)));
+// a save from before UNOVA
+localStorage.setItem('magepunk_region', 'kanto');
+localStorage.setItem('magepunk_story', JSON.stringify({ flags: { intro_started: true, intro_greeted: true, intro_done: true, story_seeded: true, newgame_flags_seeded: true }, vars: {} }));
+
+const { starterMenu } = await import('../main.js');
+document.querySelector = document.getElementById = () => null; document.querySelectorAll = () => [];
+const { S } = await import('../ow_state.js');
+for (let i = 0; i < 800 && S.loading !== false; i++) await sleep(25);
+await sleep(300);
+const { battle, blockers, cutscene, dialog, evolution, items, npcs, player, services, trainers, world } = await import('../ow_core.js');
+const Story = await import('../events.js'), Bag = await import('../bag.js'), Badges = await import('../badges.js'), Phone = await import('../phone.js'), Dex = await import('../pokedex.js');
+const { checkCoordTrigger, checkOnFrame, nationalDexEnabled, runMapSetupScripts, runScriptLabel } = await import('../ow_story.js');
+const { canvasMenuOpen, ferryDests, ferryMenu, getBox, pcMenu, pressKey, setBox, setSail, PC_BOXES, PC_BOX_CAP } = await import('../ow_menukeys.js');
+const { loadMapScripts, moveToMap } = await import('../ow_transitions.js');
+const { fade } = await import('../ow_fade.js');
+const { HOME_PORT, SAILINGS, captainAt } = await import('../sailings.js');
+const U = await import('../ow_unova.js');
+const { interact } = await import('../ow_input.js');
+const { freeBoxedIn, obstacleHint } = await import('../ow_fieldmoves.js');
+const { repairSaves } = await import('../ow_progression.js');
+const { LEGENDARY_ENCOUNTERS } = await import('../ow_legendaries.js');
+const { resumeSavedBattle, resumeScriptAfterBattle } = await import('../ow_battleresume.js');
+const { drawFollower, setFollowerSpecies } = await import('../ow_follower.js');
+const { battleThemeRole } = await import('../ow_music.js');
+const { postgameLevel } = await import('../ow_rings.js');
+const { safeLoad } = await import('../safestore.js');
+const { buildMon } = await import('../battle.js');
+
+A(!S.loading && world.current?.name === 'SSAnne_Exterior' && battle.data?.species, 'the game boots at the port of VERMILION', [S.loading, world.current?.name]);
+starterMenu.open = false;
+// from here on the screen's own clock is ours: a fade is over at once
+globalThis.requestAnimationFrame = f => { fade.alpha = fade.target; return setTimeout(f, 0); };
+const mon = (id, level, more = {}) => Object.assign(buildMon(id, level, battle.data), more);
+const team = n => ['pikachu', 'snorlax', 'gengar', 'dragonite', 'alakazam', 'lapras'].slice(0, n).map((id, i) => mon(id, 70 - i));
+const V = v => Story.getVar(v), flag = f => Story.getFlag(f);
+let said = [];
+const reallyOpen = dialog.open.bind(dialog);
+dialog.open = (text, ...r) => { said.push(text); return reallyOpen(text, ...r); };
+let fights = [];
+battle.startTrainer = (party, foes, info, onEnd) => { setTimeout(() => { fights.push(info?.trainerId || info?.id || info?.name || foes.map(f => f.speciesId).join()); onEnd('victory'); }, 3); return true; };
+battle.start = (party, species, level, onEnd) => { setTimeout(() => { fights.push(species + ' Lv ' + level); onEnd('victory'); }, 3); return true; };
+
+/** Everything that runs, to its end. A yes-or-no question gets the next of `answers` (else yes); a menu is left with X. */
+async function go(answers = [], secs = 8) {
+	const left = [...answers], until = Date.now() + secs * 1000;
+	for (let still = 0; Date.now() < until && still < 6;) {
+		if (S.loading || cutscene.blocking || dialog.blocking || canvasMenuOpen()) still = 0; else { still++; await sleep(4); continue; }
+		player.moving = false;
+		cutscene.update(0.5); dialog.update(99);
+		if (dialog.blocking) pressKey(/^Z = Yes/.test(said.at(-1)) && left.length ? left.shift() : 'z');
+		else if (canvasMenuOpen()) pressKey(left.length ? left.shift() : 'x');
+		await new Promise(setImmediate);
+	}
+	const over = !cutscene.blocking && !dialog.blocking && !canvasMenuOpen() && !S.loading;
+	if (!over) { odd.push(`stuck on ${world.current.name}: ${S.lastScriptLabel} ${JSON.stringify(cutscene.cur?.sub?.kind)}`); cutscene.stop(); dialog.pages = null; }
+	return over;
+}
+/** A new save of UNOVA: none of its flags, vars, badges; a team of n. */
+function anew(n = 1) {
+	for (const f of [...KNOWN.flags]) Story.clearFlag(f);
+	// never written, as in a real one: a 0 that was written lets a scene start that would not start for a player
+	const st = JSON.parse(localStorage.getItem('magepunk_story') || '{}'); for (const v of KNOWN.vars) delete st.vars?.[v];
+	localStorage.setItem('magepunk_story', JSON.stringify(st)); const w = console.warn; console.warn = () => {}; Story.reloadStory(); console.warn = w;   // (it says so when a save changed under it)
+	Story.clearFlag('UNOVA_BEGUN');
+	items.collected.clear(); localStorage.removeItem('magepunk_phone_v1'); Phone._resetForTest(); Phone.givePhone();
+	S.party = team(n); setBox([]); said = []; fights = [];
+}
+// every flag and var UNOVA's scripts name
+const KNOWN = { flags: new Set(), vars: new Set(['VAR_UNOVA_CALL', 'VAR_SCENE_UnovaAshore', 'VAR_UNOVA_HOST_CHAMPION']) };
+const scripts = {};
+const INDEX = J('map_index.json'), FILES = Object.values(INDEX).filter(f => /^Unova/.test(f));
+for (const f of FILES) for (const kind of ['scripts/' + f, `maps/${f}_map`]) { try { const t = fs.readFileSync(dataFile(kind + '.json'), 'utf8'); if (kind.startsWith('s')) scripts[f] = JSON.parse(t); for (const m of t.matchAll(/"((?:EVENT|ENGINE)_(?:UNOVA|TEMPORARY)[A-Z0-9_]*)"/g)) KNOWN.flags.add(m[1]); for (const m of t.matchAll(/"(VAR_SCENE_Unova\w+)"/g)) KNOWN.vars.add(m[1]); } catch { } }
+const enter = async (file, x, y) => { said = []; await moveToMap(file, x, y); };
+const seen = id => [...npcs.list, ...items.balls].find(n => n.ev?.local_id === id && !n.hidden);
+const own = JSON.parse(fs.readFileSync(path.join(OW, '../tools/unova_lines.json'), 'utf8'));
+const STR = {};
+for (const f of [...FILES, 'UnovaCalls']) { try { Object.assign(STR, J(`strings/${f}.json`)); } catch { } }
+/** a line by its label: ours, or (what we did not write is in the data only) the source's */
+const line = k => own['Un_Text_' + k]?.join('\n\n') || STR['Un_Text_' + k];
+const norm = t => String(t || '').replace(/\s+/g, ' ').replace(/\{\w+\}|PLAYER/g, '').trim();
+const heard = k => { const w = norm(line(k)).slice(0, 24); return !!w && said.some(s => norm(s).includes(w)); };
+
+// ===== 1. the sailing =====
+const row = SAILINGS.find(s => s.region === 'UNOVA');
+{
+	A(SAILINGS.filter(s => s.region === 'UNOVA').length === 1 && row.after === 'SINNOH' && row.map === 'MAP_UNOVA_HUMILAU_CITY' && captainAt(row.map) === row, 'one sailing to HUMILAU CITY, behind SINNOH', row);
+	const dest = () => ferryDests().find(d => d.file === 'UnovaHumilauCity');
+	A(world.current.name === HOME_PORT && !dest(), 'the S.S. ANNE does not offer it before SINNOH has its Champion');
+	for (const r of ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO', 'SINNOH']) Badges.crown(r);
+	A(!!dest(), "...and does once SINNOH's League is won", ferryDests().map(d => d.file));
+	anew(6);
+	await setSail(dest()); const holding = cutscene.blocking || dialog.blocking;
+	A(holding && await go() && world.current.name === 'UnovaHumilauCity' && player.tx === row.x && player.ty === row.y, 'the ship puts you ashore where its row says', [world.current.name, player.tx, player.ty]);
+	A(heard('HumilauCaptainArrivalText') && said.length === 1 && V('VAR_SCENE_UnovaAshore') === 1, 'the captain has a word for you as you come ashore, and nothing talks over it', said);
+	A(flag('UNOVA_BEGUN') && flag('ENGINE_UNOVA_FLYPOINT_HUMILAU'), 'the state its story starts from is laid down, and HUMILAU is a place to fly to');
+	// on foot: every tile that can be reached with the captain standing there, and the same without them
+	const [cx, cy] = row.captain, dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+	const dry = (x, y) => world.isPassable(x, y) && !world.isSurfable(x, y);
+	const reach = shut => { const s = new Set([row.x + ',' + row.y]), todo = [[row.x, row.y]]; while (todo.length) { const [x, y] = todo.pop(); for (const [i, j] of dirs) { const k = `${x + i},${y + j}`; if (!s.has(k) && k !== shut && dry(x + i, y + j)) { s.add(k); todo.push([x + i, y + j]); } } } return s; };
+	const all = reach(''), round = reach(`${cx},${cy}`);
+	A(all.has(`${cx},${cy}`) && !world.warpAt(cx, cy) && !world.warpAt(row.x, row.y), 'the captain and you stand on ground that can be stood on');
+	A(round.size === all.size - 1 && round.size > 100, `the captain is in nobody's way: the other ${round.size} tiles can all be walked to round them`, [all.size, round.size]);
+	A(![...npcs.list, ...items.balls].some(n => [[cx, cy], [row.x, row.y]].some(([x, y]) => (n.ev ? +n.ev.x : n.tx) === x && (n.ev ? +n.ev.y : n.ty) === y)), 'nobody of the town has that place');
+	A(services.kindAt(cx, cy) === 'ferry' && services.blocks(cx, cy), 'they are there', services.spec);
+	const near = npcs.list.find(n => n.wander && Math.abs(n.homeX - cx) <= n.rangeX && Math.abs(n.homeY - cy) <= n.rangeY);
+	A(near && npcs.occupied(cx, cy, near) && !npcs.occupied(cx + 1, cy, near), 'and whoever strolls about beside them does not walk onto their place', near?.ev?.local_id);
+	// what they say
+	player.setTile(cx, cy - 1); player.facing = 'down'; said = [];
+	interact(); await sleep(5);
+	A(S.lastScriptLabel === 'Un_HumilauCaptainScript' && !ferryMenu.open, 'spoken to, they have words of their own, not the ferry menu', S.lastScriptLabel);
+	await go(['x']);
+	A(heard('HumilauCaptainText') && heard('HumilauCaptainNoText') && world.current.name === 'UnovaHumilauCity', 'a no: you stay', said);
+	said = []; interact(); await go(['z']);
+	A(heard('HumilauCaptainYesText') && world.current.name === HOME_PORT, 'a yes: the S.S. ANNE takes you home to VERMILION', [world.current.name, said]);
+	A(said.at(-1)?.includes('Welcome to'), '...and says so on arrival', said);
+	Story.setFlag('EVENT_UNOVA_BEAT_POKEMON_LEAGUE');
+	await enter(row.file, row.x, row.y); await go(); said = [];
+	player.setTile(cx, cy - 1); player.facing = 'down'; interact(); await go(['x']);
+	A(heard('HumilauCaptainChampionText') && !heard('HumilauCaptainText'), "they have heard when you are UNOVA's Champion", said);
+}
+
+// ===== 2. the arrival, for every kind of save =====
+{
+	anew(6);
+	await enter(row.file, row.x, row.y); await go();
+	const first = said.length; await enter(row.file, row.x, row.y); await go();
+	A(first === 1 && said.length === 0, 'you are met once, not each time you come back', [first, said]);
+	anew(6); Story.setFlag('UNOVA_BEGUN'); Story.setFlag('EVENT_UNOVA_GOT_SNIVY'); Story.setFlag('EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM'); Story.setVar('VAR_SCENE_UnovaHumilauCity', 1);
+	await enter(row.file, row.x, row.y); await go();
+	A(!said.length && V('VAR_SCENE_UnovaAshore') === 1, 'a save from before, its starter already chosen, is not met as a newcomer', said);
+	const keep = [...KNOWN.flags].filter(flag).join();
+	U.seedUnova();
+	A([...KNOWN.flags].filter(flag).join() === keep, '...and nothing it has done is laid down again');
+}
+
+{
+	anew(1); await enter('UnovaHumilauCity', 9, 16); await go(); Story.clearFlag('national_dex_enabled');
+	A(!Badges.isChampion('UNOVA') && nationalDexEnabled(), "the POKeDEX has every region's POKeMON in UNOVA, before its League is won", [Badges.isChampion('UNOVA')]);
+}
+// ===== 3. the starter =====
+const HOUSE = 'UnovaMarlonsHouse', balls = [['SNIVY', 3], ['TEPIG', 4], ['OSHAWOTT', 5]];
+const arrive = async n => { anew(n); await enter(HOUSE, 4, 6); await go(); said = []; };
+const reachFor = async (x, answers) => { player.setTile(x, 3); player.facing = 'up'; said = []; interact(); return go(answers); };
+{
+	await enter(HOUSE, 4, 6);   // (its scene is met the first time only)
+	await arrive(3);
+	A(V('VAR_SCENE_UnovaMarlonsHouse') === 1 && !!seen('MARLONS_WIFE'), "MARLON's wife asks you to choose", [V('VAR_SCENE_UnovaMarlonsHouse'), player.tx, player.ty]);
+	await reachFor(3, ['x']);
+	A(S.party.length === 3 && !flag('EVENT_UNOVA_GOT_SNIVY') && seen('MARLONS_HOUSE_POKE_BALL1'), 'a no leaves the ball on the table', said);
+	for (const [name, x] of balls) {
+		await arrive(3);
+		const ok = await reachFor(x), got = S.party[3];
+		A(ok && S.party.length === 4 && got.speciesId === name.toLowerCase() && !getBox().length && flag('EVENT_UNOVA_GOT_' + name) && flag('EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM') && !heard('StarterToBoxText'), `${name} joins a team that has a place`, [S.party.map(m => m.speciesId), said]);
+		A(got.level === postgameLevel() && got.level >= 40, `...as strong as UNOVA is for that team (Lv ${got.level})`, [got.level, postgameLevel()]);
+		A(V('VAR_SCENE_UnovaMarlonsHouse') === 2 && V('VAR_SCENE_UnovaHumilauCity') === 1 && Bag.count('townmap') >= 0 && flag('EVENT_UNOVA_GIVEN_MARLONS_HOUSE_TOWN_MAP'), '...and the way is open, with a TOWN MAP');
+		const left = balls.filter(b => b[0] !== name)[0];
+		await reachFor(left[1]);
+		A(S.party.length === 4 && !getBox().length, '...a second ball gives nothing', said);
+		await enter(HOUSE, 4, 6); await go();
+		A(!balls.some(([m], i) => m === name && seen('MARLONS_HOUSE_POKE_BALL' + (i + 1))), '...and the chosen one is gone from the table when you come back');
+	}
+	await arrive(6);
+	A(await reachFor(4) && S.party.length === 6 && getBox().length === 1 && getBox()[0].speciesId === 'tepig' && heard('StarterToBoxText'), 'with a full team it goes to the BOX, and they say so', [S.party.length, getBox().map(m => m?.speciesId), said]);
+	A(flag('EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM') && V('VAR_SCENE_UnovaHumilauCity') === 1, '...and the story goes on');
+	// closed at the first line after the yes: it is yours, once, and the next word with anybody goes on from there
+	await arrive(6);
+	player.setTile(4, 3); player.facing = 'up'; interact();
+	for (let i = 0; i < 300 && !heard('StarterToBoxText'); i++) { cutscene.update(0.5); dialog.update(99); if (dialog.blocking) pressKey('z'); await sleep(1); }
+	const written = safeLoad('magepunk_box_v1', []).length === 1 && flag('EVENT_UNOVA_GOT_TEPIG');
+	cutscene.stop(); dialog.pages = null;
+	await enter(HOUSE, 4, 6); await go(); await reachFor(3);
+	A(written && getBox().length === 1 && heard('WifeText_Directions') && flag('EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM'), 'a game closed in the middle has given one, and goes on from there', [written, getBox().length, said]);
+	// no room anywhere
+	anew(6); setBox(Array.from({ length: PC_BOXES * PC_BOX_CAP }, () => ({ speciesId: 'rattata', name: 'RATTATA', level: 3 })));
+	await enter(HOUSE, 4, 6); await go(); await reachFor(5);
+	A(heard('StarterBoxesFullText') && !flag('EVENT_UNOVA_GOT_OSHAWOTT') && getBox().length === PC_BOXES * PC_BOX_CAP && S.party.length === 6, 'with no room anywhere nothing is given and nothing lost', said);
+	player.setTile(4, 7); said = []; checkCoordTrigger(); await go();
+	A(heard('StarterBoxesFullText') && player.ty === 7, '...you may leave the house to make room', [said, player.ty]);
+	await enter('UnovaHumilauCity', 9, 16); await go();
+	A(!seen('HUMILAUCITY_PC_BLOCKER'), "...and nobody stands before the POKeMON CENTER's PC");
+	anew(6); await enter('UnovaHumilauCity', 9, 16); await go();
+	A(!!seen('HUMILAUCITY_PC_BLOCKER'), '(with room, they do until you have chosen)');
+}
+
+// ===== 4. the host =====
+{
+	const HOST = 'UnovaPlayersHouse1F', MOM = 'PLAYERSHOUSE1F_MOM1';
+	for (const x of [6, 7]) {
+		anew(6);
+		await enter(HOST, x, 6); const at = () => { const n = seen(MOM); return n && [n.tx, n.ty].join(); }, from = at();
+		player.setTile(x, 6); said = [];
+		const met = checkCoordTrigger(); await go();
+		A(met && heard('MarlonLookingForYouText') && flag('ENGINE_UNOVA_POKEGEAR') && V('VAR_SCENE_UnovaPlayersHouse1F') === 1 && Phone.isRegistered('UNOVA:MOM'), `coming in at (${x},6) your host meets you, and gives you their number`, [met, said]);
+		const back = at(); said = []; player.setTile(x, 6); const twice = checkCoordTrigger();
+		A(back === from && !twice, '...goes back to where they stood, and does not do it again', [from, back, twice]);
+	}
+	const first = () => Phone.phoneContacts()[0];
+	A(first().name === 'HOST' && first().place === 'HUMILAU CITY' && first().key === 'MOM', 'in UNOVA the first number is your HOST', first());
+	Phone.givePhone();
+	await enter(HOST, 7, 5); await go();
+	A(!said.length, 'before the League they say nothing by themselves', said);
+	Story.setFlag('EVENT_UNOVA_BEAT_POKEMON_LEAGUE');
+	await enter(HOST, 7, 5); await go(); const once = heard('HostChampionText') && said.length === 1;
+	await enter(HOST, 7, 5); await go();
+	A(once && !said.length, "after the League they have a word for UNOVA's Champion, once", said);
+	await enter(HOME_PORT); await go();
+	A(first().name === 'MOM', 'and at home the first number is MOM again', first());
+}
+
+// ===== 5. our own words =====
+{
+	const missing = [];
+	for (const [k, pages] of Object.entries(own)) if (STR[k] !== pages.join('\n\n')) missing.push(k);
+	A(Object.keys(own).length >= 150 && !missing.length, `${Object.keys(own).length} lines of our own are what the data says`, missing.slice(0, 12));
+	// as dialog.js breaks them: 36 letters to a line, two lines to a page
+	const wide = [], names = t => t.replace(/\{PLAYER\}/g, 'ABCDEFGHIJKL').replace(/\{STR_VAR_\d\}/g, 'MASTER BALL');
+	for (const [k, pages] of Object.entries(own)) for (const p of pages) {
+		dialog.open(names(p)); const lines = dialog.pages.flat();
+		if (lines.some(l => l.length > 36) || dialog.pages.some(q => q.length > 2) || names(p).split('\n').length > 2 || dialog.pages.length > 1) wide.push([k, dialog.pages]);
+		dialog.pages = null;
+	}
+	A(!wide.length, 'every page of them is one box: two lines of 36 letters', wide.slice(0, 5));
+	A(!Object.values(own).flat().some(t => /\bMOM\b/.test(t)), 'nobody in them calls the host your MOM');
+}
+
+// ===== 6. the mends =====
+{   // the CHAMPION's room: the first time through, and again as Champion
+	const ROOM = 'UnovaChampionsRoom';
+	for (const [scene, what] of [[0, 'the first time'], [1, 'after a defeat'], [2, 'as Champion, again']]) {
+		anew(6); Story.setFlag('EVENT_UNOVA_GOT_TEPIG'); Story.setFlag('EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM'); Story.setVar('VAR_SCENE_UnovaChampionsRoom', scene); if (scene === 2) Story.setFlag('EVENT_UNOVA_BEAT_POKEMON_LEAGUE');
+		U.seedUnova(); Story.setVar('VAR_SCENE_UnovaHallOfFame', 1);
+		S.party[1].curHP = 1; Object.assign(S.party[2], { curHP: 0, status: 'par' });
+		const gone = Object.values(LEGENDARY_ENCOUNTERS).flat().find(e => e?.flag && !Dex.isCaught(e.species)).flag; Story.setFlag(gone);
+		const hof = safeLoad('magepunk_hof', []).length, maps = [], load = world.load.bind(world), walked = [];
+		world.load = f => { maps.push(f); return load(f); };
+		const put = Object.getOwnPropertyDescriptor(player, 'tx');
+		await enter(ROOM, 7, 18);
+		let tx = player.tx, ty = player.ty; const watch = setInterval(() => { if (player.tx !== tx || player.ty !== ty) { tx = player.tx; ty = player.ty; walked.push([world.current.name, tx, ty, world.current.name === ROOM && !world.isPassable(tx, ty) && !world.warpAt(tx, ty)]); } }, 0);
+		const over = await go([], 25); clearInterval(watch); world.load = load; void put;
+		A(over && maps.includes('UnovaHallOfFame') && flag('EVENT_UNOVA_BEAT_POKEMON_LEAGUE'), `the CHAMPION beaten ${what}: the HALL OF FAME`, [maps, world.current.name, player.tx, player.ty, fights]);
+		A(!walked.some(w => w[3]), '...and on the way you walk through no wall', walked.filter(w => w[3]));
+		A(safeLoad('magepunk_hof', []).length === hof + 1 && safeLoad('magepunk_hof', []).at(-1).region === 'UNOVA' && Badges.isChampion('UNOVA'), "...UNOVA's own line in its book, UNOVA's Champion");
+		A(world.current.name === 'UnovaPlayersHouse2F' && player.tx === 3 && player.ty === 3 && !player.hidden && S.party.length === 6 && S.party.every(m => m.curHP === m.maxHP && !m.status), '...and you wake up in your room in HUMILAU, everybody well', [world.current.name, player.tx, player.ty, player.hidden, S.party.map(m => [m.curHP, m.maxHP, m.status])]);
+		A(!flag(gone), '...and a legendary POKeMON you had knocked out is there again', gone);
+		// (2 is the CHAMPION who waits: left on the scene after the credits, the next climb ended in bed, with nobody fought)
+		A(V('VAR_SCENE_UnovaChampionsRoom') === 2, '...and the CHAMPION waits up there for the next climb', V('VAR_SCENE_UnovaChampionsRoom'));
+		if (scene === 0) A(!flag('EVENT_UNOVA_ASPERTIA_CITY_BLOCKER') && String(V('VAR_UNOVA_CALL')).includes('BIANCA_MEMBERS_CARD'), '...and what comes after the League is on its way: a call about the MEMBERS CARD', V('VAR_UNOVA_CALL'));
+	}
+}
+{   // the corners of ledges
+	const at = [];
+	for (const [f, x, y] of [['UnovaSeasideCave1F', 4, 16], ['UnovaSeasideCave1F', 14, 16], ['UnovaGiantChasmB1F', 17, 16], ['UnovaHumilauCity', 7, 30]]) {
+		await enter(f, x, y); cutscene.stop(); dialog.pages = null; at.push([world.behaviorAt(x, y), ...['down', 'left', 'right', 'up'].map(d => world.isLedge(x, y, d))]);
+	}
+	A(at.some(a => a[0] === 0xEC) && at.some(a => a[0] === 0xED) && at.every(([b, d, l, r, u]) => (b === 0xEC || b === 0xED) && d && !u && r === (b === 0xEC) && l === (b === 0xED)), 'the corner of a ledge, the right one and the left, is left downwards or off its side, and never climbed', at);
+}
+/** One step as the key makes it: what came of it, and the script it set off. */
+async function step(dir) {
+	S.lastScriptLabel = null; player.tryMove(dir); const out = player.moveOutcome;
+	for (let i = 0; i < 80 && player.moving; i++) player.update(0.05, null, false);
+	for (let i = 0; i < 40 && !S.lastScriptLabel && (S.loading || i < 10); i++) await sleep(5);
+	const label = S.lastScriptLabel; await go(); return [out, label, world.current.name, player.tx, player.ty];
+}
+{   // a scene on the doorstep comes before the door
+	const got = [];
+	for (const [f, x, y, d, v, n, label, to] of [['UnovaMarlonsHouse', 4, 6, 'down', 'VAR_SCENE_UnovaMarlonsHouse', 1, 'Un_MarlonsHouseTryToLeaveScript', 'UnovaMarlonsHouse'], ['UnovaMarlonsHouse', 5, 6, 'down', 'VAR_SCENE_UnovaMarlonsHouse', 1, 'Un_MarlonsHouseTryToLeaveScript', 'UnovaMarlonsHouse'],
+		['UnovaRoute23West', 52, 5, 'up', 'VAR_SCENE_UnovaRoute23West', 0, 'Un_R23Badge7Script', 'UnovaRoute23West'], ['UnovaSeasideCave1F', 5, 32, 'down', 'VAR_SCENE_UnovaSeasideCave1F', 0, 'Un_SeasideCaveUpperFloorScript', 'UnovaUndellaTown']]) {
+		anew(6); U.seedUnova(); if (n) Story.setVar(v, n); await enter(f, x, y); await go();
+		const r = await step(d); if (r[1] !== label || r[2] !== to) got.push([f, x, y, d, r]);
+	}
+	A(!got.length, "MARLON's house, the last badge check and SEASIDE CAVE: the scene on the doorstep is played, and then the door, where the scene lets you through", got);
+	anew(6); U.seedUnova(); Story.setVar('VAR_SCENE_UnovaMarlonsHouse', 2); await enter('UnovaMarlonsHouse', 4, 6); await go();
+	const out = await step('down'); A(out[2] === 'UnovaHumilauCity', '...and where there is none, the door is a door', out);
+}
+{   // ...and so does one on the first row of a map you walk into
+	const got = [];
+	for (const [f, x, y, d, label] of [['UnovaRoute19', -1, 19, 'right', 'Un_FloccesyTownJuniperScript2'], ['UnovaNacreneOutskirt', -1, 9, 'right', 'Un_NacreneCityLenoraScript2']]) {
+		anew(6); U.seedUnova(); const w = J('layouts/' + J(`maps/${f}_map.json`).layout + '.json').width;
+		await enter(f, x < 0 ? w - 1 : x, y); await go(); const r = await step(d); if (r[1] !== label) got.push([f, w - 1, y, r]);
+	}
+	A(!got.length, 'FLOCCESY TOWN and NACRENE CITY: whoever waits at the edge of town is met on the first step into it', got);
+}
+{   // a cave's mouth leads out by its door and no other way; a wall where two maps meet is one from both
+	const got = [];
+	for (const [f, x, y, d] of [['UnovaGiantChasm1F', 15, 3, 'up'], ['UnovaRoute8', 14, 21, 'down'], ['UnovaIcirrusCitySouth', 30, 0, 'up']]) {
+		anew(6); U.seedUnova(); await enter(f, x, y); await go(); const r = await step(d); if (r[0] !== 'bump') got.push([f, x, y, d, r]);
+	}
+	A(!got.length, 'nobody climbs out over the mouth of GIANT CHASM, or up the cliff between ROUTE 8 and ICIRRUS CITY', got);
+}
+{   // the black round a room is no floor
+	const open = [];
+	for (const [f, x, y] of [['UnovaCasteliaBridgeGate', 0, 8], ['UnovaCasteliaBridgeGate', 3, 8], ['UnovaMistraltonAirport', 7, 3], ['UnovaP2Lab', 21, 8], ['UnovaVirbankComplexB2F', 1, 1]]) {
+		await enter(f, x, y); await go();
+		if (world.current.name !== f || world.isPassable(x, y)) open.push([f, x, y, world.current.name]);
+	}
+	A(!open.length, 'nobody walks off the edge of a room into the black', open);
+}
+{   // CUT trees
+	const bad = [];
+	for (const [f, x, y] of [['UnovaRoute2', 14, 8], ['UnovaRoute13', 7, 41], ['UnovaRoute16', 25, 20], ['UnovaRoute23West', 34, 7], ['UnovaRoute23West', 6, 13], ['UnovaLostlornForest', 14, 9], ['UnovaPinwheelForest', 24, 37], ['UnovaDreamyard', 13, 16], ['UnovaVictoryRoadGrove', 6, 13]]) {
+		await enter(f, x, y + 1); await go();
+		const o = items.fieldObjAt(x, y); if (o?.kind !== 'cut') bad.push([f, x, y, o?.kind]);
+	}
+	A(!bad.length, 'a tree CUT can fell is one, on nine places of UNOVA', bad);
+}
+{   // a move asks for the badge its giver named, not for a number of them
+	anew(6); await enter('UnovaHumilauCity', 9, 16); await go();
+	const want = { flash: 'wave', cut: 'spooky', fly: 'toxic', strength: 'basic', surf: 'garnish', waterfall: 'jet', whirlpool: 'jet' };
+	const none = Object.entries(want).filter(([hm, b]) => Badges.badgeWanted('UNOVA', hm)?.id !== b);
+	A(!none.length, 'UNOVA: each field move names its own badge', none);
+	for (const b of ['legend', 'insect', 'toxic', 'wave']) Badges.earn('UNOVA', b);
+	A(Badges.badgeWanted('UNOVA', 'surf')?.id === 'garnish' && Badges.badgeWanted('UNOVA', 'cut')?.id === 'spooky' && !Badges.badgeWanted('UNOVA', 'flash'), 'four others are not that badge', Badges.badgeWanted('UNOVA', 'surf'));
+	S.party[0].moves.push({ id: 'cut', name: 'Cut', pp: 30 });
+	A(/SPOOKY/i.test(obstacleHint('cut')), 'a tree tells the team that knows CUT which one', obstacleHint('cut'));
+	Badges.earn('UNOVA', 'garnish');
+	A(!Badges.badgeWanted('UNOVA', 'surf') && Badges.badgeWanted('UNOVA', 'strength')?.id === 'basic', '...and with it the move is yours');
+	A(['cut', 'fly', 'surf', 'strength'].every(h => !!Badges.badgeWanted('KANTO', h) === (Badges.hmReq('KANTO', h) > Badges.count('KANTO'))), 'in the older regions it is still their number that counts');
+}
+{   // CHEREN's gym cannot be shut for good
+	const B = 'EVENT_UNOVA_ASPERTIA_CITY_BLOCKER', city = async () => { await enter('UnovaAspertiaCity', 20, 20); await go(); return !!seen('ASPERTIACITY_BLOCKER'); };
+	anew(6); U.seedUnova(); Story.clearFlag(B);
+	const before = await city();
+	Story.setFlag('EVENT_UNOVA_BEAT_VIRBANK_COMPLEX_BRONIUS'); Story.clearFlag(B);
+	const after = await city();
+	Story.setFlag('ENGINE_UNOVA_BASICBADGE'); Story.clearFlag(B);
+	A(before && !after && await city(), "the child before CHEREN's gym: there until BRONIUS is beaten, never between that and the badge, and back with it", [before, after]);
+}
+{   // two calls left before you are next outdoors
+	anew(6); await enter('UnovaHumilauPokecenter1F', 5, 5); await go(); said = [];
+	S.mapScripts = { ...S.mapScripts, Un_Test: [{ op: 'special', name: 'UnovaCall', call: 'BIANCA_P2' }, { op: 'special', name: 'UnovaCall', call: 'CHEREN_MISTRALTON' }, { op: 'special', name: 'UnovaCall', call: 'BIANCA_P2' }, { op: 'end' }] };
+	runScriptLabel('Un_Test', null); await go();
+	const n = String(V('VAR_UNOVA_CALL')).split(' ').length;
+	Story.setVar('VAR_SCENE_UnovaAshore', 1);
+	await enter('UnovaRoute13', 20, 20); await go();
+	const rung = [];
+	for (let i = 0; i < 60 && V('VAR_UNOVA_CALL'); i++) { if (U.checkUnovaCall() || cutscene.blocking) { rung.push(S.lastScriptLabel); await go(); } await sleep(10); }
+	A(n === 2 && rung.join() === 'Un_Call_BIANCA_P2,Un_Call_CHEREN_MISTRALTON' && !V('VAR_UNOVA_CALL'), 'two calls that wait both ring, in their order, each once', [n, rung, V('VAR_UNOVA_CALL')]);
+	Story.setVar('VAR_UNOVA_CALL', 'BIANCA_P2'); U.checkUnovaCall();
+	const mid = cutscene.blocking; cutscene.stop(); dialog.pages = null;
+	A(mid && V('VAR_UNOVA_CALL') === 'BIANCA_P2', 'a call cut off in the middle is not lost: it rings again', V('VAR_UNOVA_CALL'));
+	Story.setVar('VAR_UNOVA_CALL', 0);
+}
+{   // CAITLIN
+	const say = scripts.UnovaMembersRoom['Un_MembersRoom_MapScripts.Sunday'], q = say.find(o => o.op === 'branch');
+	anew(6); U.seedUnova(); await enter('UnovaMembersRoom', 5, 5); await go();
+	const who = async () => { S.mapScripts = scripts.UnovaMembersRoom; runScriptLabel('Un_MembersRoom_MapScripts.Sunday', null); await go(); return ['MARLON', 'CAITLIN'].filter(n => { const o = seen('MEMBERSROOM_' + n); return o && !o.hidden; }).join(); };
+	const a = await who(); Story.setFlag('EVENT_UNOVA_BEAT_CYNTHIA'); const b = await who();
+	A(a === 'MARLON' && b === 'CAITLIN', 'the MEMBERS ROOM on a Sunday: MARLON, and CAITLIN once CYNTHIA is beaten', [a, b, q?.cond]);
+}
+{   // BIANCA counts what UNOVA has
+	const sp = battle.data.species, un = Object.keys(sp).filter(id => sp[id].num >= 494 && sp[id].num <= 649 && !sp[id].region);
+	const count = async () => { runScriptLabel('Un_Test', null); await go(); return V('VAR_RESULT'); };
+	S.mapScripts = { ...S.mapScripts, Un_Test: [{ op: 'special', name: 'UnovaDexCount' }, { op: 'end' }] };
+	for (const id of Object.keys(sp).filter(id => sp[id].num < 100 && !sp[id].region)) Dex.markCaught(id);
+	const c0 = await count(), base = un.filter(id => Dex.isCaught?.(id)).length;
+	for (const id of un) Dex.markCaught(id);
+	A(c0 <= Math.round(250 * Math.max(base, 6) / 156) && await count() === 250, 'a hundred POKeMON of KANTO are not an answer to her, all of UNOVA is', [c0, V('VAR_RESULT'), un.length]);
+}
+
+// ===== 8. the page closed in the middle, and opened again =====
+/** Everything that runs, up to the first moment that `there()` holds. */
+async function until(there, secs = 8) {
+	const end = Date.now() + secs * 1000;
+	while (!there() && Date.now() < end) {
+		player.moving = false;
+		cutscene.update(0.5); dialog.update(99);
+		if (there()) break;
+		if (dialog.blocking) pressKey('z'); else if (canvasMenuOpen()) pressKey('x');
+		await new Promise(setImmediate);
+	}
+	return there();
+}
+/** The page closes here and is opened again: what the save holds, taken up in the order of main.js's boot (which is held to it below). */
+async function reload(story = () => {}) {
+	cutscene.stop(); dialog.pages = null; battle.endSpec = null;
+	for (let i = 0; i < 200 && S.loading; i++) await sleep(5);
+	const w = console.warn; console.warn = () => {}; Story.reloadStory();
+	const at = safeLoad('magepunk_pos_v1', null); said = [];
+	await world.load(at.map); player.hidden = false; player.moving = false; player.setTile(at.x, at.y);
+	repairSaves(); U.freeStranded();
+	Story.clearTempFlags();
+	await npcs.loadForMap(); await trainers.loadForMap(); npcs.list = npcs.list.filter(n => !trainers.list.some(t => t.ev === n.ev)); items.loadForMap();
+	await loadMapScripts(world.current.name); await runMapSetupScripts(true); checkOnFrame();
+	const resumed = await story(); console.warn = w;
+	if (!resumed) freeBoxedIn();
+	await go();
+	return [world.current.name, player.tx, player.ty];
+}
+/** the tiles you can walk to from where you stand */
+function reach() {
+	const seenAt = new Set([player.tx + ',' + player.ty]), todo = [[player.tx, player.ty]];
+	for (const [x, y] of todo) for (const [dir, [dx, dy]] of Object.entries({ up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] })) {
+		const k = (x + dx) + ',' + (y + dy);
+		if (!seenAt.has(k) && world.isPassable(x + dx, y + dy) && !player.blocked?.(x + dx, y + dy) && !world.edgeBlocked(x, y, dir) && !world.wallBetween(x, y, dir)) { seenAt.add(k); todo.push([x + dx, y + dy]); }
+	}
+	return seenAt;
+}
+{   // main.js does it in that order
+	const boot = fs.readFileSync(path.join(OW, 'main.js'), 'utf8'), at = ['resumeTiles(saved)', 'repairSaves();', 'freeStranded();', 'npcs.loadForMap()', 'runMapSetupScripts(true)', 'checkOnFrame();', 'resumeSavedBattle();', 'if (!battleResumed) freeBoxedIn();'].map((s, i, all) => boot.indexOf(s, i ? boot.indexOf(all[i - 1]) : 0));
+	A(at.every((n, i) => n > 0 && (!i || n > at[i - 1])), 'the page takes a save up in this order: its repairs, whoever a scene had shut in, the people, the map, its scenes, the battle, whoever cannot take a step', at);
+}
+const LEADERS = { MARLON: ['HumilauGym', 'WAVE'], SHAUNTAL: ['LentimasGym', 'SPOOKY'], BURGH: ['CasteliaGym', 'INSECT'], ROXIE: ['VirbankGym', 'TOXIC'], CHEREN: ['AspertiaGym', 'BASIC'], CILAN: ['StriatonGym', 'GARNISH'], SKYLA: ['MistraltonGym1F', 'JET'], DRAYDEN: ['OpelucidGym', 'LEGEND'] };
+{   // a badge cannot be lost
+	const lost = [], twice = [];
+	for (const [leader, [gym, badge]] of Object.entries(LEADERS)) {
+		const f = 'Unova' + gym, own1 = Object.keys(scripts[f]).find(l => l.endsWith(leader[0] + leader.slice(1).toLowerCase() + 'Script'));
+		anew(3); U.seedUnova(); await enter(f, player.tx, player.ty); player.hidden = false; await go();
+		runScriptLabel(own1, null);
+		const box = 'Received' + badge[0] + badge.slice(1).toLowerCase() + 'BadgeText';
+		if (!await until(() => dialog.blocking && heard(box))) { lost.push([leader, 'the box is never shown', said.slice(-2)]); cutscene.stop(); dialog.pages = null; continue; }
+		cutscene.stop(); dialog.pages = null;   // the page closes on `received the badge`
+		if (!flag('EVENT_UNOVA_BEAT_' + leader) || !flag(`ENGINE_UNOVA_${badge}BADGE`) || !Badges.has('UNOVA', badge.toLowerCase())) lost.push([leader, flag('EVENT_UNOVA_BEAT_' + leader), flag(`ENGINE_UNOVA_${badge}BADGE`)]);
+		if (leader === 'BURGH' && V('VAR_SCENE_UnovaCasteliaCityStreets') !== 1) lost.push([leader, 'CHEREN does not come']);
+		fights = []; runScriptLabel(own1, null); await go(); if (fights.length) twice.push(leader);
+	}
+	A(!lost.length, 'a LEADER is beaten and the page closes at the box that tells of the badge: the badge is yours, from all eight', lost);
+	A(!twice.length, '...and none of them fights you twice', twice);
+	const late = [];
+	for (const [leader, [, badge]] of Object.entries(LEADERS)) {
+		anew(1); Story.setFlag('EVENT_UNOVA_BEAT_' + leader); const w = console.warn; console.warn = () => {}; repairSaves(); console.warn = w;
+		if (Object.values(LEADERS).filter(l => flag(`ENGINE_UNOVA_${l[1]}BADGE`)).map(l => l[1]).join() !== badge) late.push(leader);
+		if (leader === 'BURGH' && V('VAR_SCENE_UnovaCasteliaCityStreets') !== 1) late.push('BURGH: CHEREN');
+	}
+	Story.setVar('VAR_SCENE_UnovaCasteliaCityStreets', 2); repairSaves();
+	A(!late.length && V('VAR_SCENE_UnovaCasteliaCityStreets') === 2, 'a save whose badge was lost that way has it when it is loaded, and nobody else has', late);
+}
+{   // what a scene or a person gives is given once
+	const early = [];
+	for (const f of FILES) for (const [l, ops] of Object.entries(scripts[f] || {})) if (Array.isArray(ops)) ops.forEach((o, i) => {
+		if (!['give', 'givemon', 'giveegg'].includes(o.op)) return;
+		let told = false;
+		for (const p of ops.slice(i + 1)) {
+			if (p.op === 'msg') told = true;
+			else if (p.op === 'setflag' || p.op === 'takeitem' || p.op === 'removemoney') { if (told) { early.push(l); break; } }
+			else if (!['buffer', 'wait', 'setvar'].includes(p.op) && !(p.op === 'branch' && p.cond.var === 'VAR_RESULT' && p.cond.value === 0)) break;
+		}
+	});
+	A(!early.length, 'no gift of UNOVA is told of before the save knows that you have had it', [early.length, early.slice(0, 6)]);
+	anew(1); U.seedUnova(); await enter('UnovaAspertiaCity', 20, 20); await go();
+	const n0 = Bag.count('scopelens');
+	const talk = () => runScriptLabel('Un_AspertiaCityScopeGuyScript', null);
+	talk(); const got = await until(() => dialog.blocking && Bag.count('scopelens') > n0); cutscene.stop(); dialog.pages = null;
+	talk(); await go();
+	A(got && Bag.count('scopelens') === n0 + 1, 'closed at the box with the SCOPE LENS, and asked again: there is one', [n0, Bag.count('scopelens')]);
+}
+{   // the League shuts its doors behind you, and the reload is on the right side of them
+	const out = [], old = [];
+	for (const [f, x, y, gx, gy] of [['UnovaPkmnLeagueMain', 13, 19, 10, 6], ['UnovaPkmnLeagueMain', 14, 19, 10, 6], ['UnovaMarshalsRoom', 7, 13, 7, 5], ['UnovaGrimsleysRoom', 7, 13, 7, 5], ['UnovaElesasRoom', 7, 13, 7, 5], ['UnovaColresssRoom', 7, 13, 7, 5]]) {
+		anew(6); U.seedUnova(); await enter(f, x, y); await go();
+		const end = [player.tx, player.ty], v = V('VAR_SCENE_' + f), at = await reload(), r = reach();
+		if (!v || at.join() !== [f, ...end].join() || !r.has(gx + ',' + gy)) out.push([f, x, v, end, at, r.size]);
+		// a save the page had closed on before that: the place is the door's
+		localStorage.setItem('magepunk_pos_v1', JSON.stringify({ ...safeLoad('magepunk_pos_v1', {}), map: f, x, y }));
+		const was = await reload(); if (!reach().has(gx + ',' + gy)) old.push([f, x, was]);
+	}
+	A(!out.length, 'loaded again after the walk into the League and each of its four rooms: you stand where it ended, with the way on open', out);
+	A(!old.length, '...and a save that was caught in the door before is put there too', old);
+	anew(6); U.seedUnova(); await enter('UnovaMarshalsRoom', 7, 13); cutscene.stop();
+	const again = await reload(); A(again.join() === 'UnovaMarshalsRoom,7,6' && V('VAR_SCENE_UnovaMarshalsRoom') === 1, '...and closed in the middle of the walk, it is walked again', again);
+}
+{   // the WORLD TOURNAMENT's first room, whose door has a wall in front of it
+	const ROOM = 'UnovaPWTQualifierRoom', left = at => at[0] !== ROOM;
+	anew(6); U.seedUnova(); await enter(ROOM, 0, 5);
+	const specs = [], fight = battle.startTrainer; battle.startTrainer = (...a) => { const ok = fight(...a); queueMicrotask(() => specs.push(JSON.parse(JSON.stringify(battle.endSpec || null)))); return ok; };
+	const won = await until(() => V('VAR_SCENE_UnovaPWTQualifierRoom') === 1, 15); battle.startTrainer = fight;
+	const a = await reload();
+	A(won && left(a), 'the qualifiers won, and the page closed on the way out: you come out of the room', a);
+	// closed in the middle of the first battle, and won after the reload
+	A(specs.length === 2 && specs[0]?.at?.[0] === 9 && specs[1]?.at?.[0] === 9, '...and a battle there knows where the scene had you', specs.map(s => s?.at));
+	const foe = mon('pikachu', 5);
+	anew(6); U.seedUnova(); await enter(ROOM, 0, 5); fights = [];
+	localStorage.setItem('magepunk_battle_v1', JSON.stringify({ id: 'test', map: ROOM, end: specs[0], snap: { isTrainer: true, foe, foes: [foe], info: {} } }));
+	const b = await reload(resumeSavedBattle);
+	A(left(b) && flag('EVENT_UNOVA_FINISHED_PWT_QUALIFIER') && fights.length === 2, '...so a page closed in the first battle goes on from it, to the second and out at the door, and not from the start', [b, fights]);
+	// what follows a battle leaves you in the middle of a room
+	anew(6); U.seedUnova(); await enter('UnovaMarshalsRoom', 7, 13); cutscene.stop();
+	resumeScriptAfterBattle({ map: 'UnovaMarshalsRoom', rest: [], frames: [{ label: '__tbresume__', i: 0 }], at: [7, 6, 'up'] }, null); await go();
+	const kept = safeLoad('magepunk_pos_v1', {}); A(kept.map === 'UnovaMarshalsRoom' && kept.x === 7 && kept.y === 6, '...and the place such a scene ends in is the one that is saved', [kept.map, kept.x, kept.y]);
+}
+{   // the ferry's crossing
+	const got = [];
+	for (const [f, x, y] of [['UnovaCasteliaPort', 0, 2], ['UnovaVirbankPort', 9, 2]]) {
+		anew(6); U.seedUnova(); Story.setVar('VAR_SCENE_' + f, 1); await enter(f, x, y); await go();
+		const end = [player.tx, player.ty], at = await reload();
+		if (V('VAR_SCENE_' + f) !== 0 || at.join() !== [f, ...end].join() || end[0] === x) got.push([f, end, at]);
+		localStorage.setItem('magepunk_pos_v1', JSON.stringify({ ...safeLoad('magepunk_pos_v1', {}), map: f, x, y }));
+		const was = await reload(); if (was[1] === x) got.push([f, 'an older save', was]);
+	}
+	A(!got.length, 'loaded again after the ferry, either way: you stand on the quay, not on the gangway', got);
+}
+{   // what a CHAMPION of KANTO may have in the BAG is not what UNOVA gives
+	for (const it of ['ITEM_S_S_TICKET', 'ITEM_PASS', 'ITEM_LIFT_KEY']) if (!Bag.count(Story.itemId(it))) Bag.addItem(Story.itemId(it), 1);
+	const got = [];
+	for (const [f, l, no, yes, given] of [['UnovaVirbankPort', 'Un_VirbankPortFerryManScript', 'VirbankPortNoTicketText', 'VirbankPortHaveTicketText', 'EVENT_UNOVA_VIRBANK_COMPLEX_OUTSIDE_FERRY_TICKET'],
+		['UnovaCasteliaPort', 'Un_CasteliaPortFerryManScript', 'CasteliaPortNoTicketText', 'CasteliaPortHaveTicketText', 'EVENT_UNOVA_VIRBANK_COMPLEX_OUTSIDE_FERRY_TICKET'],
+		['UnovaNimbasaSubway', 'Un_NimbasaSubwayOfficerScript', 'NimbasaSubwayNoPassText', 'NimbasaSubwayHavePassText', 'EVENT_UNOVA_GIVEN_NIMBASA_PARK_OUTSIDE_PASS'],
+		['UnovaAspertiaSubway', 'Un_AspertiaSubwayOfficerScript', 'AspertiaSubwayNoPassText', 'AspertiaSubwayHavePassText', 'EVENT_UNOVA_GIVEN_NIMBASA_PARK_OUTSIDE_PASS'],
+		['UnovaVirbankComplexElevator', 'Un_VirbankComplexElevatorScript', 'VirbankComplexElevatorNoKeyText', null, 'EVENT_UNOVA_GIVEN_VIRBANK_COMPLEX_OUTSIDE_LIFT_KEY']]) {
+		anew(6); U.seedUnova(); await enter(f, player.tx, player.ty); player.hidden = false; await go(); said = [];
+		runScriptLabel(l, null); await go(); if (!heard(no)) got.push([l, 'without it', said]);
+		Story.setFlag(given); said = []; runScriptLabel(l, null); await until(() => !cutscene.blocking || canvasMenuOpen() || (yes && heard(yes))); const menu = canvasMenuOpen();
+		if (yes ? !heard(yes) : !menu || heard(no)) got.push([l, 'with it', said]);
+		cutscene.stop(); dialog.pages = null; if (menu) pressKey('x'); player.hidden = false; await go();
+	}
+	A(!got.length, 'the ferry, the TUBELINE and the lift of VIRBANK COMPLEX ask for what UNOVA gave you, not for what you brought', got);
+}
+{   // the lead POKeMON, after a door
+	anew(6); U.seedUnova(); await enter('UnovaHumilauPokecenter1F', 5, 5); await go(); setFollowerSpecies('pikachu');
+	const f = window.__ow.follower, drawn = () => { let n = 0; const c = new Proxy({}, { get: (t, k) => k === 'drawImage' ? () => { n++; } : k in t ? t[k] : () => {}, set: (t, k, v) => { t[k] = v; return true; } }); drawFollower(c, 0, 0); return n; }, drawnAt = by => { f.ty = player.ty + by; const n = drawn(); f.ty = player.ty; return n; };
+	for (let i = 0; i < 40 && !drawnAt(1); i++) await sleep(25);
+	Object.assign(f, { tx: player.tx, ty: player.ty, moving: false }); const onYou = drawn();
+	Object.assign(f, { ty: player.ty + 1 }); const beside = drawn();
+	Object.assign(f, { ty: player.ty, moving: true }); const walking = drawn(); f.moving = false;
+	A(onYou === 0 && beside === 1 && walking === 1, 'the POKeMON that follows you does not stand on top of you after a door, and is there from the first step', [onYou, beside, walking]);
+}
+{   // the music of a fight
+	const role = n => battleThemeRole({ isTrainer: true, info: { displayName: n } });
+	A(role('Plasma Sage Rood') === 'evilboss' && role('Galactic Boss Cyrus') === role('Plasma Sage Rood'), "a sage of TEAM PLASMA fights to a boss's music", [role('Plasma Sage Rood'), role('Galactic Boss Cyrus')]);
+}
+{   // the code can be there before the data
+	const { init, EXTRA_REGIONS, regionOpen } = await import('../regions_extra.js');
+	const rows = [...EXTRA_REGIONS], real = globalThis.fetch, w = console.warn, table = JSON.parse(fs.readFileSync(path.join(OW, 'regions_extra.json'), 'utf8'));
+	const boot = async key => {
+		EXTRA_REGIONS.length = 0; console.warn = () => {};
+		globalThis.fetch = u => String(u).includes('regions_extra.json') ? Promise.resolve(new Response(JSON.stringify(table.map(r => ({ ...r, needs: { ...r.needs, key } }))))) : real(u);
+		await init(f => Story.getFlag(f)); await moveToMap(HOME_PORT); await go(); globalThis.fetch = real; console.warn = w; return [regionOpen('UNOVA'), ferryDests().some(d => d.file === 'UnovaHumilauCity')];
+	};
+	const key = table.find(r => r.region === 'UNOVA').needs?.key, old = await boot('Un_NotThereYet'), now = await boot(key);
+	EXTRA_REGIONS.splice(0, EXTRA_REGIONS.length, ...rows);
+	A(old.join() === 'false,false', 'the site has the new code and the old data: no ship sails to UNOVA', old);
+	A(now.join() === 'true,true', "...and with the captain's script in the data it does", now);
+}
+{   // our words for the source's slips
+	const slips = /\b(PLAMSA|TRANSCIEVER|knowledgable|aready|TOUNAMENT|contruction|EMPOREUM|artifical|irresistable|renowed|FLOCESSY|comptible|clowining)\b|lab om|\b(I'll be)\s+\2\b/, bad = Object.entries(STR).filter(([, t]) => slips.test(t)).map(([k]) => k);
+	A(Object.keys(STR).length > 1000 && !bad.length, 'no line of UNOVA has one of the slips we know of', bad);
+	const guru = norm(line('UndellaPokecenterFishingGuruText')).match(/\d+/g) || [];
+	A(guru.every(n => +n === PC_BOX_CAP), 'what they say about the BOXES in UNDELLA TOWN is so', guru);
+	const clay = ['2ndDraw', '3rdDraw', '2ndSemi', 'FinalRound'].filter(k => !/CHAMPION \{PLAYER\}/.test(STR[`Un_Text_PwtBackRoomClay${k}Text`]));
+	A(!clay.length, 'CLAY calls you what you are, at every draw', clay);
+}
+
+A(!odd.length, 'nothing went wrong behind the scenes', odd.slice(0, 6));
+console.log(`\n${fail ? 'FAIL' : 'PASS'}  ${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

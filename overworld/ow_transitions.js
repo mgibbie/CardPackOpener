@@ -54,6 +54,9 @@ import {
 world.flagSet = f => f === 'FLAG_SYS_GAME_CLEAR' ? Badges.isChampion('SINNOH') : !!Story.getFlag(f);
 S.mapStrings = {}; S.mapScripts = {};
 const scriptCache = new Map();
+// what the banner calls a place: its `title`; on a map of UNOVA, whose names are file names, its section of the region (the
+// floors of a cave share one, so the banner is not slid in again at each); else its name
+const areaTitle = m => m.title || (/^MAPSEC_UNOVA_(.+)$/.exec(m.region_map_section || '')?.[1] || '').replace(/_/g, ' ') || m.name;
 export async function loadMapScripts(stem) {
 	S.mapScripts = {}; S.mapStrings = {};
 	Story.setScriptMap(stem, !!world.current?.map?._crystal_tileset);   // its file-scoped `.equ` constants (and Crystal's own NUM_BADGES)
@@ -117,6 +120,9 @@ function warmBattleSprites() {
 	} catch { /* prefetch is best-effort */ }
 }
 
+// whoever strolls about does not walk onto a service's own people (services.js draws them; they are not in npcs.list)
+npcs.taken = (tx, ty) => services.blocks(tx, ty);
+
 // the per-map fix-ups a map needs every time it loads — on entry (refreshMapContent)
 // AND on boot, which loads the saved map directly and used to skip them: a game
 // resumed in Shoal Cave's high-tide Inner Room had none of its eight exits
@@ -163,7 +169,7 @@ export async function refreshMapContent(label, fell = false) {
 	await loadMapScripts(world.current.name);
 	hud.textContent = world.current.map.name || label;
 	// classic sliding area-name banner on entering a new OUTDOOR area (not buildings)
-	if (world.current.map.map_type !== 'MAP_TYPE_INDOOR' && !world.current.map.indoor) showAreaBanner(world.current.map.name);
+	if (world.current.map.map_type !== 'MAP_TYPE_INDOOR' && !world.current.map.indoor) showAreaBanner(areaTitle(world.current.map));
 	// arriving on a Fly-destination map registers it so you can fly back later
 	markFlyPoint(world.current.map.id);
 	savePos();

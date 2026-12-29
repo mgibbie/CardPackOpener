@@ -16,6 +16,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer-core';
 import { FLY, IMG, REGION_ORDER, markerPx, regionPage } from '../flydata.js';
+import * as RegionsExtra from '../regions_extra.js';
 import { HOME_PORT, SAILINGS, captainAt, isPostgame, offeredFrom } from '../sailings.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -31,6 +32,8 @@ const J = f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'));
 
 // ===== 1. who sails where =====
 const index = J('map_index.json');
+// (the regions past Sinnoh come from a table, as at boot)
+for (const row of JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/regions_extra.json'), 'utf8'))) RegionsExtra.addRegion(row, () => false);
 {
 	const bad = [];
 	for (const s of SAILINGS) {
@@ -45,6 +48,11 @@ const index = J('map_index.json');
 	}
 	A(bad.length === 0 && SAILINGS[0].region === 'SINNOH' && SAILINGS[0].after === 'JOHKANTO', `each region's arrival town is a map, its landing and its captain on open ground (${SAILINGS.length})`, bad);
 	A(captainAt('MAP_SINNOH_SANDGEM_TOWN') === SAILINGS[0] && !captainAt('MAP_VERMILION_CITY'), 'the captain is found by his town');
+	// UNOVA is in both tables (sailings.js and regions_extra.json): the ferry lists it once
+	const un = SAILINGS.filter(s => s.region === 'UNOVA'), a = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/regions_extra.json'), 'utf8')).find(r => r.region === 'UNOVA').arrive;
+	A(un.length === 1 && un[0].map === 'MAP_UNOVA_HUMILAU_CITY' && un[0].after === 'SINNOH' && captainAt('MAP_UNOVA_HUMILAU_CITY') === un[0], "the S.S. ANNE sails to Humilau City in UNOVA, on Sinnoh's Champion, and its captain waits there", un);
+	A(un[0] && [a.map, a.file, a.x, a.y, a.captain.join()].join() === [un[0].map, un[0].file, un[0].x, un[0].y, un[0].captain.join()].join(), 'and both tables put you ashore at the same place', [a, un[0]]);
+	const past = SAILINGS.filter(s => s.region !== 'SINNOH').map(s => ' ' + s.file).join('');
 	// two regions past Sinnoh, as their rows will look
 	const post = ['A', 'B'].map(n => ({ region: n, after: 'SINNOH', label: n, map: 'MAP_' + n, file: n, x: 1, y: 1, captain: [2, 2] }));
 	SAILINGS.push(...post);
@@ -54,7 +62,7 @@ const index = J('map_index.json');
 	A(isPostgame(post[0]) && !isPostgame(SAILINGS[0]), 'Sinnoh is part of the full game; what opens after it is not');
 	A(from(HOME_PORT) === 'OlivinePort SinnohSandgemTown', "JohKanto's Champion: the S.S. ANNE sails to Sinnoh and no farther", from(HOME_PORT));
 	champs.add('SINNOH');
-	A(from(HOME_PORT) === 'OlivinePort SinnohSandgemTown A B', "Sinnoh's Champion: to every region at once", from(HOME_PORT));
+	A(from(HOME_PORT) === 'OlivinePort SinnohSandgemTown' + past + ' A B', "Sinnoh's Champion: to every region at once", from(HOME_PORT));
 	A(from('OlivinePort') === HOME_PORT + ' SinnohSandgemTown', 'they sail from Kanto only (Sinnoh keeps the docks it had)', from('OlivinePort'));
 	A(from('A') === HOME_PORT && from('B') === HOME_PORT, 'and each sails home to Kanto', [from('A'), from('B')]);
 	A(from('SinnohSandgemTown').startsWith(HOME_PORT), "as does Sandgem's", from('SinnohSandgemTown'));
@@ -65,8 +73,8 @@ const index = J('map_index.json');
 {
 	const got = [['MAP_SINNOH_ROUTE202', 'HOENN'], ['MAP_JOHKANTO_ROUTE1', 'johto'], ['MAP_FIVE_ISLAND_MEADOW', 'kanto'], ['MAP_GRANITE_CAVE_1F', 'hoenn'], ['MAP_ROUTE1', 'KANTO'], ['MAP_ROUTE1', null], ['MAP_LAKE_OF_RAGE', 'kanto']].map(([m, h]) => regionPage(m, h));
 	A(got.join() === 'sinnoh,johkanto,sevii,hoenn,kanto,kanto,johto', 'the fly map opens on the region the map is in', got);
-	REGION_ORDER.push('unova'); const u = regionPage('MAP_UNOVA_ROUTE_4', 'kanto'); REGION_ORDER.pop();
-	A(u === 'unova', 'and a new region needs nothing but its page', u);
+	REGION_ORDER.push('kalos'); const u = regionPage('MAP_KALOS_ROUTE_4', 'kanto'); REGION_ORDER.pop();
+	A(u === 'kalos' && regionPage('MAP_UNOVA_ROUTE_4', 'kanto') === 'unova', 'and a new region needs nothing but its page', u);
 }
 
 // ===== 4. in the game =====

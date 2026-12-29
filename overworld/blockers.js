@@ -41,7 +41,7 @@ function condMet(cond) {
 	if (cond.item) return Bag.count(cond.item) > 0;
 	if (cond.flag) return Story.getFlag(cond.flag);
 	// HM field-move availability stays region-local (an ability, not a tier gate)
-	if (cond.hm) return Badges.count(region()) >= Badges.hmReq(region(), cond.hm);
+	if (cond.hm) return !Badges.badgeWanted(region(), cond.hm);
 	return false;
 }
 

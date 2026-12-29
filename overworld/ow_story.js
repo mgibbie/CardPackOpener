@@ -83,10 +83,22 @@ import {
 	STARTERS, refreshObjective, starterMenu, urlPinnedMap,
 } from './main.js';
 
+// Where you stand is saved when YOU step (player.onArrive), and a scene's steps are not yours: a reload after one that had
+// walked you into a room put you back in its door, with the scene spent and the door shut behind you. In the regions past
+// SINNOH, a scene that ends with you somewhere else than it began saves that place. Call it as the scene begins, and what
+// it gives back when the scene is over. (Not from a warp's own tile: the map behind it saves you, and there is no way off.)
+export function placeAfterScene() {
+	const map = world.current, x = player.tx, y = player.ty;
+	return () => {
+		if (S.loading || (world.current === map && player.tx === x && player.ty === y)) return;
+		if (Badges.isExtraRegion(Badges.regionOfMap(world.current?.map?.id)) && !world.warpAt(player.tx, player.ty)) savePos();
+	};
+}
+
 // ---------- ported map-script triggers ----------
 // resolve a script label (an NPC's `script`, a coord_event, a map trigger) and
 // run it through the interpreter with the current map's strings
-export function runScriptLabel(label, talker) {
+export function runScriptLabel(label, talker, then) {   // (`then`: once the scene has reached its end)
 	if (cutscene.blocking || !label) return false;
 	S.lastScriptLabel = label;   // diagnostics + tests: which script the last interaction started
 	// VAR_LAST_TALKED resolves to whoever this script was started ON. Recorded
@@ -120,7 +132,8 @@ export function runScriptLabel(label, talker) {
 	// notePostBattleFinished: onDone fires only when the scene REACHES ITS END.
 	// cutscene.stop() drops the scene without it, which is exactly the signal a
 	// post-battle beat needs — an interrupted beat stays un-done and is retried.
-	cutscene.run(S.mapScripts, label, cutsceneCtx(talker, label), () => { saveParty(S.party); notePostBattleFinished(); });
+	const keepPlace = placeAfterScene();
+	cutscene.run(S.mapScripts, label, cutsceneCtx(talker, label), () => { saveParty(S.party); notePostBattleFinished(); keepPlace(); then?.(); });
 	return true;
 }
 
@@ -180,7 +193,9 @@ function strainerContinuation() {
 	const seq = cutscene.cur?.program?.__tb__;
 	if (top.label !== '__tb__' || !Array.isArray(seq)) return {};
 	const rest = seq.slice(top.i).map(o => ({ ...o }));
-	return { map: world.current?.name || null, rest, frames: frames.map((f, n) => n === frames.length - 1 ? { label: '__tbresume__', i: 0 } : f) };
+	return { map: world.current?.name || null, rest, frames: frames.map((f, n) => n === frames.length - 1 ? { label: '__tbresume__', i: 0 } : f),
+		// (past SINNOH: where the scene had walked you to, which is not where you are saved. Its steps go on from here)
+		...(Badges.isExtraRegion(Badges.regionOfMap(world.current?.map?.id)) ? { at: [player.tx, player.ty, player.facing] } : {}) };
 }
 // one mon of a trainer's team, with the moves the decomp gives it unless its level was raised for a rematch
 function teamMon(e, level, ownMoves) {
@@ -743,7 +758,7 @@ export function loadFiredPlot() {
 }
 export function markPlotFired(key) { const s = loadFiredPlot(); if (!s.has(key)) { s.add(key); safeSave('magepunk_plot_fired', [...s]); } }
 
-export function checkCoordTrigger() {
+export function checkCoordTrigger(then) {
 	const evs = world.current.map.coord_events || [];
 	for (const e of evs) {
 		if (+e.x !== player.tx || +e.y !== player.ty) continue;
@@ -758,7 +773,7 @@ export function checkCoordTrigger() {
 			}
 			// (a script that runs as you pass, without stopping you: MT. PYRE's fog, ROUTE 111's sand)
 			if (e.var === 'TRIGGER_RUN_IMMEDIATELY') { runScriptLabel(e.script); if (cutscene.blocking) return true; continue; }
-			return runScriptLabel(e.script);
+			return runScriptLabel(e.script, null, then);
 		}
 	}
 	return false;
@@ -1325,7 +1340,8 @@ export function nationalDexEnabled() {
 	if (Story.getFlag(NATIONAL_DEX_FLAG)) return true;
 	let saved = null;
 	try { saved = localStorage.getItem('magepunk_region'); } catch (e) {}
-	return Badges.isChampion(Badges.regionOfMap(world.current?.map?.id, saved));
+	const here = Badges.regionOfMap(world.current?.map?.id, saved);
+	return Badges.isExtraRegion(here) || Badges.isChampion(here);   // (whoever sails past SINNOH has it)
 }
 export function runSpecial(name, store, op) {
 	// the PHONE's specials (converted Crystal scripts, Emerald's restored register)
@@ -1912,12 +1928,16 @@ export function completeVillainBeat(region, beat) {
 // choose to the party (or the PC when the party is full) and hands the script back. It never replaces a party.
 export const SINNOH_STARTERS = ['turtwig', 'chimchar', 'piplup'];
 export function openSinnohStarterGift() {
-	if (Story.getFlag('sinnoh_starter_given')) { setTimeout(() => cutscene.resume(), 0); return; }
-	starterMenu.gift = { ids: SINNOH_STARTERS, level: 5, region: 'SINNOH' };
+	openStarterGift({ ids: SINNOH_STARTERS, level: 5, region: 'SINNOH', flag: 'sinnoh_starter_given', pick: 'VAR_SINNOH_STARTER_MON', from: 'PROF. ROWAN' });
+}
+/** Any region's gift of three: `flag` says it was given, `pick` keeps which of them (0-2), `from` is who gives it. */
+export function openStarterGift(gift) {
+	if (Story.getFlag(gift.flag)) { setTimeout(() => cutscene.resume(), 0); return; }
+	starterMenu.gift = gift;
 	starterMenu.phase = 'pick';
 	starterMenu.col = 0;
 	starterMenu.open = true;
-	for (const id of SINNOH_STARTERS) {
+	for (const id of gift.ids) {
 		if (starterMenu.sprites[id]) continue;
 		const sp = battle.data.species[id];
 		if (sp?.sprite) getImage(`data/pokemon/${sp.sprite}`).then(img => { starterMenu.sprites[id] = img; }).catch(() => {});
@@ -1930,9 +1950,9 @@ export function finishStarterGift(col) {
 	const id = g.ids[col] || g.ids[0];
 	const mon = buildMonForGift(id, g.level);
 	const to = giveGift(mon);
-	Story.setFlag('sinnoh_starter_given');
-	Story.setVar('VAR_SINNOH_STARTER_MON', col);
-	Journal.add(`Received ${(mon.name || id).toUpperCase()} from PROF. ROWAN`);
+	Story.setFlag(g.flag);
+	if (g.pick) Story.setVar(g.pick, col);
+	Journal.add(`Received ${(mon.name || id).toUpperCase()} from ${g.from}`);
 	const name = (mon.name || id).toUpperCase();
 	dialog.open(`You received ${name}!` + (to === 'box' ? `\n\n${name} was sent to the PC.` : ''), () => cutscene.resume());
 }
