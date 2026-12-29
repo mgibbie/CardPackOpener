@@ -123,6 +123,8 @@ try {
 		const f = await p.evaluate(async () => {
 			const O = window.__ow; O.player.tx = 8; O.player.ty = 11; O.player.x = 128; O.player.y = 176; O.player.facing = 'up';
 			for (let i = 0; i < 20 && (O.dialog.blocking || O.cutscene.blocking); i++) { O.cutscene.stop?.(); O.dialog.close?.(); await new Promise(r => setTimeout(r, 50)); }
+			// ARCHIE (no script) shares the attendant's tile while his hide flag is clear; whose picture came first was chance
+			O.npcs.list.sort((a, b) => (b.ev?.script === '0x0') - (a.ev?.script === '0x0'));
 			O.interact();
 			await new Promise(r => setTimeout(r, 200));
 			return JSON.stringify(O.openCanvasMenus ? O.openCanvasMenus() : '');
