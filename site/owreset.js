@@ -65,9 +65,9 @@ export const OW_RESET_KEYS = [
 	'magepunk_base_v1', 'magepunk_decor_v1',
 	// the Crystal player's-room decorations (bed / poster / ... slots)
 	'magepunk_crystal_deco_v1',
-	// Trainer Hill best time; the one-shot venue events (generator, fossils,
+	// Trainer Tower: the climb under way, the best times and which prizes are yours; Trainer Hill best times; the one-shot venue events (generator, fossils,
 	// ruins inscriptions, soot sack + ash); a playing glass flute
-	'magepunk_trainerhill_v1', 'magepunk_events_v1', 'magepunk_flute_v1',
+	'magepunk_trainertower_v1', 'magepunk_trainerhill_v1', 'magepunk_events_v1', 'magepunk_flute_v1',
 	// the adventure journal, the last repel used, and a battle left mid-fight
 	// (the battle snapshot used to survive a reset — a fresh save would then try
 	// to resume a fight belonging to the deleted game)

@@ -4,10 +4,13 @@ import { MAX_LEVEL } from './badges.js';
 import * as Bag from './bag.js';
 import { buildMon as battleBuildMon } from './battle.js';
 import * as BUI from './ow_menuskin.js';   // the menus' Balatro-style kit (battleui's API; the battle scene keeps battleui.js)
+import * as Story from './events.js';
 import { Journal } from './journal.js';
 import { battle, cutscene, dialog, evolution, hud, npcs, sctx, world } from './ow_core.js';
 import { menuChrome } from './ow_menus.js';
 import { S } from './ow_state.js';
+import { runScriptLabel } from './ow_story.js';
+import { flyTo } from './ow_transitions.js';
 import { healParty, leadMon, saveParty } from './party.js';
 import { safeLoad, safeSave } from './safestore.js';
 import * as Slots from './slots.js';
@@ -40,13 +43,28 @@ const HILL_THEMES = {
 	'3F': ['machoke', 'graveler', 'hitmonchan', 'sudowoodo'],
 	'4F': ['skarmory', 'dragonair', 'magneton', 'lairon'],
 };
+// the four ways the attendant offers: whom the guards bring
+export const HILL_MODES = ['NORMAL', 'VARIETY', 'UNIQUE', 'EXPERT'];
+const HILL_POOLS = {
+	1: ['vileplume', 'arcanine', 'starmie', 'ampharos', 'altaria', 'gardevoir', 'flygon', 'claydol', 'banette', 'absol', 'walrein', 'heracross'],   // every type there is
+	2: ['smeargle', 'castform', 'kecleon', 'shuckle', 'spinda', 'delibird', 'dunsparce', 'wobbuffet', 'chimecho', 'farfetchd', 'torkoal', 'luvdisc'],   // ones you seldom meet
+	3: ['metagross', 'salamence', 'tyranitar', 'milotic', 'gengar', 'alakazam', 'slaking', 'swampert', 'blaziken', 'sceptile', 'gyarados', 'snorlax'],
+};
+/** Best seconds in each of the four. */
+export function hillBestTimes() { const s = safeLoad(HILL_KEY, {}) || {}; return HILL_MODES.map((_, i) => (i ? s.bests?.[i] : s.best) || 0); }
+export function startHillRun(mode = 0) {
+	S.hillRun = { start: Date.now(), mode: HILL_MODES[mode] ? mode : 0, beatenSet: {}, guards: {} };
+	Story.setVar('VAR_TRAINER_HILL_IS_ACTIVE', 1);
+	hud.textContent = 'The clock is running — up the HILL!';
+}
 const hillElapsed = () => S.hillRun ? Math.floor((Date.now() - S.hillRun.start) / 1000) : 0;
-const hillTimeStr = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+export const hillTimeStr = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 export function hillGuardsLeft(key) {
 	return (S.hillRun?.guards?.[key] || [[], []]).filter((_, i) => !S.hillRun.beatenSet[`${key}:${i}`]).length;
 }
 // inject this floor's unbeaten guards as real NPC objects before npcs load
 export function hillPrepFloor(label) {
+	if (S.hillRun && !/^TrainerHill_/.test(label)) S.hillRun = null;   // you left the building
 	const key = HILL_FLOORS[label];
 	if (!key) return;
 	const map = world.current?.map;
@@ -87,11 +105,12 @@ export function hillGuardAt(fx, fy) {
 export function startHillBattle(key, idx) {
 	const lead = leadMon(S.party);
 	const lv = Math.max(20, Math.min(MAX_LEVEL, lead?.level || 20));   // (your lead's level, to the top of the game)
-	const pool = HILL_THEMES[key];
-	const foes = [0, 1].map(() => battleBuildMon(pool[Math.floor(Math.random() * pool.length)], lv, battle.data)).filter(Boolean);
+	const mode = S.hillRun?.mode || 0, pool = [...(HILL_POOLS[mode] || HILL_THEMES[key])].sort(() => Math.random() - 0.5);
+	const foes = pool.slice(0, mode === 3 ? 3 : 2).map(id => battleBuildMon(id, lv, battle.data)).filter(Boolean);
 	if (!foes.length) return;
 	battle.endSpec = null; // leaving mid-bout voids the run anyway (it's in-memory)
-	battle.startTrainer(S.party, foes, { displayName: `HILL GUARD ${key}-${idx + 1}` }, result => {
+	const pair = S.party.filter(m => m.curHP > 0 && !m.isEgg && !m.egg).length >= 2;   // (tag battles, as the attendant says; with one POKéMON, one at a time)
+	battle.startTrainer(S.party, foes, { displayName: `HILL GUARD ${key}-${idx + 1}`, double: pair && foes.length > 1 }, result => {
 		if (result === 'victory') {
 			S.hillRun.beatenSet[`${key}:${idx}`] = true;
 			Bag.earn(lv * 40);
@@ -106,7 +125,9 @@ export function startHillBattle(key, idx) {
 		} else if (result === 'defeat') {
 			S.hillRun = null;
 			healParty(S.party);
+			S.hillLost = true;   // (the attendant has something to say about it: trainer_hill.js)
 			hud.textContent = 'The Trainer Hill challenge ends — party healed.';
+			flyTo('MAP_TRAINER_HILL_ENTRANCE', 9, 6);
 		}
 	});
 }
@@ -124,20 +145,14 @@ export function hillWarp(w) {
 	return null;
 }
 export function hillReceptionTalk() {
-	const best = safeLoad(HILL_KEY, {})?.best;
 	if (S.hillRun) {
 		dialog.open(`RECEPTION: You're ${hillTimeStr(hillElapsed())} in, climbing well!\n\nRetire from the challenge?   Z = Retire   X = Keep going`, d => {
-			if (d !== 'x') { S.hillRun = null; hud.textContent = 'You retired from the Trainer Hill challenge.'; }
+			if (d !== 'x') { S.hillRun = null; Story.setVar('VAR_TRAINER_HILL_IS_ACTIVE', 0); hud.textContent = 'You retired from the Trainer Hill challenge.'; }
 		});
 		return;
 	}
 	if (!S.party.length) { dialog.open('RECEPTION: You need POKeMON to take the HILL!'); return; }
-	dialog.open(`RECEPTION: Welcome to TRAINER HILL!\n\nFour floors, two HILL GUARDS each, and the\nclock runs until the roof. Prizes by your time!${best ? `\nYour best: ${hillTimeStr(best)}.` : ''}\n\nTake the challenge?   Z = Yes   X = No`, d => {
-		if (d === 'x') return;
-		S.hillRun = { start: Date.now(), beatenSet: {}, guards: {} };
-		sfx('ui_select');
-		hud.textContent = 'The clock is running — up the HILL!';
-	});
+	runScriptLabel('TrainerHill_Entrance_EventScript_EntryTrigger');   // the same welcome as walking up to the desk
 }
 export function hillPrizeTalk() {
 	if (!S.hillRun) { dialog.open('GENTLEMAN: Magnificent view, no? Take the\nchallenge from the entrance to earn it properly!'); return; }
@@ -145,8 +160,9 @@ export function hillPrizeTalk() {
 	const prize = secs <= 480 ? 'ppmax' : secs <= 720 ? 'rarecandy' : secs <= 960 ? 'starpiece' : 'nugget';
 	Bag.addItem(prize, 1);
 	const st = safeLoad(HILL_KEY, {});
-	const isBest = !st.best || secs < st.best;
-	if (isBest) { st.best = secs; safeSave(HILL_KEY, st); }
+	const mode = S.hillRun.mode || 0, was = mode ? st.bests?.[mode] : st.best;
+	const isBest = !was || secs < was;
+	if (isBest) { if (mode) st.bests = { ...st.bests, [mode]: secs }; else st.best = secs; safeSave(HILL_KEY, st); }
 	if (!st.cleared) { st.cleared = true; safeSave(HILL_KEY, st); Journal.add(`Conquered Trainer Hill in ${hillTimeStr(secs)}!`); }
 	S.hillRun = null;
 	sfx('levelup');

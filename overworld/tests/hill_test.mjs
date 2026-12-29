@@ -134,11 +134,12 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 			const ow = window.__ow, p = ow.player;
 			p.tx = 11; p.ty = 7; p.px = 11 * 16; p.py = 7 * 16; p.facing = 'up';
 			ow.interact();
-			return ow.dialog.blocking;
+			return ow.dialog.blocking || ow.cutscene.blocking;
 		});
 		A(desk, 'the reception desk offers the challenge');
-		await closeDialog('z');
-		A(await page.evaluate(() => !!window.__ow.hillRun), 'signing up starts the clock');
+		// (YES, then the first of the four ways: Z all through; trainer_hill.js, tower_hill_test.mjs)
+		for (let i = 0; i < 60 && await page.evaluate(() => window.__ow.dialog.blocking || window.__ow.cutscene.blocking); i++) { await page.keyboard.press('z'); await new Promise(r => setTimeout(r, 130)); }
+		A(await page.evaluate(() => !!window.__ow.hillRun && !window.__ow.cutscene.blocking), 'signing up starts the clock');
 
 		// 1F: two guards injected onto passable floor, the stairs barred
 		const floor = await page.evaluate(async () => {

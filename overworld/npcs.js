@@ -204,7 +204,7 @@ export class NPCs {
 	// (items.js obstacles, props). Shared by loadForMap and spawn.
 	async build(ev) {
 		if (itemsOwns(ev.graphics_id)) return null;          // items.js draws and drives these
-		const look = /^Sinnoh/.test(this.world.current?.name || '') ? objectGfx(ev) : ev.graphics_id;
+		const look = /^(Sinnoh|TrainerTower)/.test(this.world.current?.name || '') ? objectGfx(ev) : ev.graphics_id;
 		const deco = this.decoSprite && this.decoSprite(ev);
 		if (deco) { const n = new NPC(ev, deco.img); n.deco = deco; return n; }
 		// a scripted FOSSIL object — FireRed's Mt. Moon B2F DOME / HELIX pair, which

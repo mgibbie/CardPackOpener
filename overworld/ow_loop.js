@@ -23,6 +23,7 @@ import { drawDeckSelect, drawNpcTrade, drawPlayerMenu, drawTrade, drawTrainerMen
 import { drawReplayMenu, replayMenu } from './ow_battletape.js';
 import { worldCast } from './ow_worldcast.js';
 import { S } from './ow_state.js';
+import { towerTick } from './trainer_tower.js';
 import { checkIntroTrigger } from './ow_story.js';
 import { contestMenu, drawContest, drawUnownDex, unownDex } from './ow_venues.js';
 import { blender, drawBerryBlender } from './minigames/blender/blender.js';
@@ -142,6 +143,7 @@ export function tick(now) {
 		}
 	} else { S.loadWatchStart = null; S.loadWatchFrom = world.current?.name || null; }   // the map a load would start FROM
 	if (S.loading || !world.current) return;
+	towerTick(now);
 	if (S.postBattleCatchUpArmed && !S.loading && !cutscene.blocking && !dialog.blocking && !battle.blocking
 		&& openCanvasMenus().length === 0) {
 		S.postBattleCatchUpArmed = false;

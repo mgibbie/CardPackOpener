@@ -19,6 +19,7 @@ import * as Quest from './quest.js';
 import { rivalFlag } from './rivals.js';
 import { safeLoad, safeSave } from './safestore.js';
 import { healedFirst } from './sinnoh_partners.js';
+import { towerOutcome } from './trainer_tower.js';
 import { isTabPaused } from './tab_lock.js';
 
 // ---------- leave-and-resume for battles ----------
@@ -144,6 +145,12 @@ function resumeEndHandler(end, savedMap) {
 		if (cutscene.blocking || !end.frames || end.map !== world.current?.name) { saveParty(S.party); return; }
 		const ok = cutscene.runFrom(S.mapScripts, end.frames, cutsceneCtx(talker, end.frames[0].label), () => { saveParty(S.party); });
 		if (!ok) saveParty(S.party);
+	};
+	if (kind === 'tower') return result => {   // the TRAINER TOWER: its script goes on from the battle, counting from where it was
+		towerOutcome(result);
+		if (cutscene.blocking || !end.frames || end.map !== world.current?.name) return;
+		for (const [v, n] of Object.entries(end.vars || {})) Story.setVar(v, n);
+		cutscene.runFrom(S.mapScripts, end.frames, cutsceneCtx(null, end.frames[0].label), () => { saveParty(S.party); });
 	};
 	if (kind === 'trainer') return result => {
 		if (result === 'victory') {

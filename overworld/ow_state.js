@@ -21,6 +21,7 @@ export const S = {
 	trainerTeams: undefined,      // canonical TRAINER_id -> {class, party}
 	mailWaiting: undefined,       // async matches waiting on ME (START-menu badge); written by ow_pvp.js
 	fluteState: undefined,        // the glass-workshop flute in use (Route 113); written by ow_menukeys.js
+	hillLost: undefined,          // you lost upstairs in TRAINER HILL and the attendant hasn't said so yet; trainer_hill.js
 	hillRun: undefined,           // the Trainer Hill run in progress ({ start, beatenSet, guards }) or null; ow_minigames.js
 	tilesAt: undefined,           // where a rotating-tile room's people stand: { map, at: { 'x,y': [tx, ty, facing] } }; ow_tiles.js
 	sky: undefined,               // the weather over this map, by its decomp name ('RAIN', 'ROUTE119_CYCLE'); ow_weather.js
