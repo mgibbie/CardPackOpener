@@ -4,30 +4,28 @@ Owner, 2026-12-29: "make me a list of missing gym leader sprites so we can make 
 
 ## Where it stands (2026-12-29)
 
-- **41 of 96 people have a sheet: all 25 gym leaders and 16 others.** 55 are left (52 needed, 3 optional).
-- **The Google account is out of credit** (its answer: HTTP 402). Nobody else can be drawn until the owner adds some in Google AI Studio, under Billing.
-- **Money:** $96.39 of the $100 cap is spent, **$3.61 is left**. The other 55 need about $2 (28 pictures at about 7 cents), so the cap is enough.
+- **51 of 96 people have a sheet: all 25 gym leaders and 26 others.** 45 are left (42 needed, 3 optional).
+- **The Google account is out of credit again** (its answer: HTTP 402): it took ten more people, then stopped. Nobody else can be drawn until the owner adds some in Google AI Studio, under Billing.
+- **Money:** $96.73 of the $100 cap is spent, **$3.27 is left**. The last ten people cost 34 cents, so the other 45 need about $1.60 and the cap is enough, with some over to redraw Brassius and Iono.
 - The sheets are **not in the game yet**. They have been looked at enlarged, front, back, side and every step, but not on a map in the running game.
 
 | | Good | Fair |
 |---|---|---|
 | Ransei leaders (17) | Oichi, Hideyoshi, Motonari, Motochika, Ginchiyo, Shingen, Kenshin, Ujiyasu, Masamune, Nene, Kotaro, Ieyasu, Mitsuhide, No, Nobunaga | Yoshimoto, Yoshihiro |
 | Paldea leaders (8) | Katy, Kofu, Larry, Ryme, Tulip, Grusha | Brassius, Iono |
-| Others (16) | Rika, Poppy, Hassel, Geeta, Crispin, Lacey, Drayton, Okuni, Hanzo, Tadakatsu | Amarys, Keiji, Plumeria, Nita, Evelyn, Dana |
+| Others (26) | Rika, Poppy, Hassel, Geeta, Crispin, Lacey, Drayton, Okuni, Hanzo, Tadakatsu, Morgan, Sordward, Shielbert, Honey, Giacomo, Mela, Atticus, Eri, Nemona | Amarys, Keiji, Plumeria, Nita, Evelyn, Dana, Ortega |
 
 Weak in all of them: the arms do not swing, and from the side Drayton, Katy, Kotaro, Lacey, Larry, Mitsuhide, Okuni and Poppy take very small steps.
 
 **Left, in the order to draw them** (the names are the ones the tool knows):
 
-1. Bosses: `morgan,sordward,shielbert,honey`
-2. Team Star: `giacomo,mela,atticus,ortega,eri`
-3. Paldea's story: `nemona,penny,arven,clavell,clive,sada,turo,jacq,raifort,tyme,salvatore,saguaro,dendra,miriam,kieran,kieran_champion,carmine,perrin,briar,ogre_clan_a,ogre_clan_b,muramasa,cyrano`
-4. Ransei's rivals and villains: `ranmaru,yukimura,hero,heroine,mitsunari,kiyomasa,masanori`
-5. Story people, Alola to Hisui: `wicke,dulse,zossie,phyco,soliera,sina,dexio,emma,peonia,ball_guy,ginter,vessa`
-6. `az`, alone and last: he gets a frame 32 wide, still 32 tall (the tool makes that; the game has not been tried with it)
-7. Optional: `snacksworth,kieran_festival,carmine_festival`
+1. Paldea's story: `penny,arven,clavell,clive,sada,turo,jacq,raifort,tyme,salvatore,saguaro,dendra,miriam,kieran,kieran_champion,carmine,perrin,briar,ogre_clan_a,ogre_clan_b,muramasa,cyrano`
+2. Ransei's rivals and villains: `ranmaru,yukimura,hero,heroine,mitsunari,kiyomasa,masanori`
+3. Story people, Alola to Hisui: `wicke,dulse,zossie,phyco,soliera,sina,dexio,emma,peonia,ball_guy,ginter,vessa`
+4. `az`, alone and last: he gets a frame 32 wide, still 32 tall (the tool makes that; the game has not been tried with it)
+5. Optional: `snacksworth,kieran_festival,carmine_festival`
 
-**How to go on:** `node tools/sprites/people.mjs --names morgan,sordward,shielbert,honey`. It draws two people a picture, writes every call in the ledger, skips whoever is drawn, and stops at the cap. The top of that file says how it works, where things go and how to mend a sheet for free. Point `SPRITE_SPEND` at the real ledger and `PEOPLE_WORK` / `PEOPLE_REFS` at the folder with the earlier answers and the reference pictures. They are not in git; without a ledger the tool refuses to draw.
+**How to go on:** `node tools/sprites/people.mjs --names penny,arven,clavell,clive`. It draws two people a picture, writes every call in the ledger, skips whoever is drawn, and stops at the cap. The top of that file says how it works, where things go and how to mend a sheet for free. Point `SPRITE_SPEND` at the real ledger and `PEOPLE_WORK` / `PEOPLE_REFS` at the folder with the earlier answers and the reference pictures. They are not in git; without a ledger the tool refuses to draw.
 
 ## About the list
 
@@ -163,33 +161,33 @@ Marked (DRAWN, ...) = has a sheet. No mark = still to draw. "Look" is what the d
   Look: Teenager or young adult, timid stance, slim, fair. Smooth navy chin-length bob with a pale blue streak at the fringe. Rose-shaped top hat, light blue brim, slate-blue crown. Strapless bodice with black corset, bell skirt with mid and navy blue vertical stripes and white wavy trim. Black gloves to just past the elbow, black stockings, pale blue heels. Colours: #2E3A60, #6A7CB0, #7CB8D8, #3C6A98, skin #F6DED0.
 - **Dana** (DRAWN, fair: small soft face): Battle Chatelaine, triples; second eldest sister. Battle Maison, Kiloude City. 
   Look: Young adult, bold pose, slim, fair. Rose-pink hair with a sharp cheek-length fringe and two thin tails ending in big curls beside the shoulders. Coral rose-shaped top hat. Strapless bodice with black corset, bell skirt with salmon and wine-red vertical stripes and white wavy trim. Black gloves to the middle of the upper arm, black stockings, pink heels. Colours: #D06070, #E88088, #F0A8A0, #6A2838, skin #F6DCD0.
-- **Morgan**: Battle Chatelaine, rotation; eldest sister. Battle Maison, Kiloude City. 
+- **Morgan** (DRAWN, good): Battle Chatelaine, rotation; eldest sister. Battle Maison, Kiloude City. 
   Look: Adult, tallest of the four, poised, hands folded, fair. Dark teal-green hair pulled to ONE side into a big sideways corkscrew drill. Rose-shaped top hat, dark green with a mint brim. Strapless bodice with black corset, bell skirt with mint and deep green vertical stripes and white wavy trim. Black gloves up to the armpit, black stockings, pale green heels. Colours: #2C6458, #5AA888, #A8D8B0, #1E4038, skin #F4E0D4.
-- **Sordward**: Post-game boss, self-styled royal brother. Slumbering Weald (Sword), joint fight at Wedgehurst, stadiums and the Energy Plant, later the Star Tournament at Wyndon. Partner: Sirfetch'd (also Golisopod, Doublade, Bisharp). 
+- **Sordward** (DRAWN, good): Post-game boss, self-styled royal brother. Slumbering Weald (Sword), joint fight at Wedgehurst, stadiums and the Energy Plant, later the Star Tournament at Wyndon. Partner: Sirfetch'd (also Golisopod, Doublade, Bisharp). 
   Look: Slim adult man, pale, blond. Hair swept UP into one tall slanting blade with small side flicks as the sword guard (about 8 px high). Royal blue tail coat with matching waistcoat and trousers, white frilled shirt, dark bow tie. Colours: hair #E8CC60, shade #B89838, suit #2C3C80, shirt #F4F0EC, skin #F4D8C0.
-- **Shielbert**: Post-game boss, self-styled royal brother. Slumbering Weald (Shield), joint fight at Wedgehurst, stadiums and the Energy Plant, later the Star Tournament at Wyndon. Partner: Sirfetch'd (also Bronzong, Falinks, Klinklang). 
+- **Shielbert** (DRAWN, good): Post-game boss, self-styled royal brother. Slumbering Weald (Shield), joint fight at Wedgehurst, stadiums and the Energy Plant, later the Star Tournament at Wyndon. Partner: Sirfetch'd (also Bronzong, Falinks, Klinklang). 
   Look: Slim adult man, pale, blond. Hair spread WIDE, low peak in the middle and points out to both sides, like a shield. Same tail coat, waistcoat and trousers as Sordward in bright red, white frilled shirt, dark bow tie. Colours: hair #E8CC60, shade #B89838, suit #D02428, shirt #F4F0EC, skin #F4D8C0.
-- **Honey**: Matron of the Master Dojo, optional boss. Master Dojo, Isle of Armor (opens by donating Watts to the dojo). Partner: Team: Blissey, Galarian Darmanitan, Salazzle, Gallade, Togekiss, and Gigantamax Venusaur or Blastoise. 
+- **Honey** (DRAWN, good): Matron of the Master Dojo, optional boss. Master Dojo, Isle of Armor (opens by donating Watts to the dojo). Partner: Team: Blissey, Galarian Darmanitan, Salazzle, Gallade, Togekiss, and Gigantamax Venusaur or Blastoise. 
   Look: Adult, tall and curvy, fair skin. Chestnut hair to the shoulder flipped out at the ends, teal eyeshadow, green leaf earrings. Leaf-green knit top to the hip, shoulders cut open plus a round hole at the side of the waist, loose three-quarter sleeves; dark brown braided belt with a gold ring buckle. Long white trousers, green shoes with a little purple. Standout: leaf-green top against white trousers. Colours: hair #9A5A34, green #6CBC28, dark green #3C7C20, white #F0F2F6, belt #4A3028.
 - **AZ**: 3,000-year-old wandering king, last battle after the League. Route 13, Geosenge Town, Lysandre Labs; battle in Lumiose City after the League. Partner: Team: Torkoal, Golurk, Sigilyph; his Floette is a companion, not in the team. 
   Look: GIANT, about 3 m, near twice a normal adult (32x48 or taller frame), thin and stooped. White hair to the hips hiding his eyes, rust-brown knit cap, long green scarf. Tattered dark brown coat, big backpack, key on a chain at his neck. Fingerless gloves, grey-blue trousers, mismatched heavy brown boots, one with a grey metal brace at the knee. Standout: white hair curtain and height. Colours: hair #E8E8EC, cap #A05038, scarf #4A8468, coat #463C38, trousers #6A7088.
 
 ### 5. Team Star bosses (5)
 
-- **Giacomo**: Team Star boss, Segin Squad, Dark. West Province (Area One). Partner: Pawniard; Segin Starmobile. 
+- **Giacomo** (DRAWN, good): Team Star boss, Segin Squad, Dark. West Province (Area One). Partner: Pawniard; Segin Starmobile. 
   Look: Teen boy, fair skin, dark eye make-up. Black hair in big side points, white-grey cap with dark red and green patches, large grey headphones round the neck. Baggy black jacket over gold-yellow top, black trousers, white shoes with green toes, grey laptop. Colours: black #202020, pale #F2F2F2 / #B8B8B8, gold #B69D40 / #EDCC52, skin #ECCCAF.
-- **Mela**: Team Star boss, Schedar Squad, Fire. East Province (Area One). Partner: Torkoal; Schedar Starmobile. 
+- **Mela** (DRAWN, good): Team Star boss, Schedar Squad, Fire. East Province (Area One). Partner: Torkoal; Schedar Starmobile. 
   Look: Short slight teen girl, fair skin. Bright red hair with a pale cream-blond tuft on top. White cropped top, black spiked sleeves, giant red armoured boots with black soles, wider than her shoulders. Colours: red #DD3C44 / #A22D32 / #5E1E21, tuft #F6EABA, black #2D2F2C, white #E0ECF8, skin #F9DFC8.
-- **Atticus**: Team Star boss, Navi Squad, Poison. Tagtree Thicket. Partner: Revavroom; Navi Starmobile. 
+- **Atticus** (DRAWN, good): Team Star boss, Navi Squad, Poison. Tagtree Thicket. Partner: Revavroom; Navi Starmobile. 
   Look: Slim teen in a ninja costume, only a strip of face showing. Purple hood and mask, dark green sleeves and leg wraps, near-black undersuit, pale split-toe sandals. Colours: purple #8B0E83 / #720F6B / #41123E, green #1B6E42 / #165935, black #2A2C3B.
-- **Ortega**: Team Star boss, Ruchbah Squad, Fairy. North Province (Area Three). Partner: Dachsbun; Ruchbah Starmobile. 
+- **Ortega** (DRAWN, fair: his long coat hides his legs and his hair is too pale): Team Star boss, Ruchbah Squad, Fairy. North Province (Area Three). Partner: Dachsbun; Ruchbah Starmobile. 
   Look: Small short teen boy, fair skin. Rounded pale pink-lilac hair, small red bow tie. Fancy long dusty-pink and pearl-grey coat with wide flared sleeves, flared trousers, pale blue-grey shoes, tall gold star-topped staff. Colours: hair #F8DAE4 / #D3ABB6, coat #F0E5E3 / #948887, lining #AD8792, staff #F1DE8F / #8B7E48, skin #FFE9DB.
-- **Eri**: Team Star boss, Caph Squad, Fighting. North Province (Area Two). Partner: Annihilape; Caph Starmobile. 
+- **Eri** (DRAWN, good): Team Star boss, Caph Squad, Fighting. North Province (Area Two). Partner: Annihilape; Caph Starmobile. 
   Look: Tall athletic teen girl, tan skin. Long pale ash-green hair in wavy tails, black pointed crown band, grey-blue wrestler face paint with pink and black marks. Silver-white armoured outfit with spiked shoulders, bare midriff, white boots. Colours: silver #F9F9F9 / #C6C6C6 / #868686, hair #DBDBD1, paint #86B8CF, black #201E21, skin #DCB69F.
 
 ### 6. Rivals and main story, Paldea and its two extra areas (23)
 
-- **Nemona**: Rival and friend, Champion-ranked trainer. Mesagoza and across Paldea. Partner: Final starter weak to yours; also Lycanroc and Pawmot. 
+- **Nemona** (DRAWN, good): Rival and friend, Champion-ranked trainer. Mesagoza and across Paldea. Partner: Final starter weak to yours; also Lycanroc and Pawmot. 
   Look: Slim teen girl, tan skin, freckles. Black hair in a high ponytail with one curling green front lock. White shirt, tie and shorts orange (Scarlet) or purple (Violet), black leggings, white and red-pink trainers, black and crimson brace on one forearm. Colours: hair #202828, lock #499C6D, shorts #E45B32 or #6B57B5, shirt #D8EDF9, skin #EDBA96.
 - **Penny**: Classmate; secretly Cassiopeia, founder of Team Star, Eevee forms (Fairy Tera ace). Mesagoza academy. Partner: Sylveon (Fairy Tera). 
   Look: Small slouched teen girl, fair skin. Short bob, red over the fringe and light blue behind, big round glasses. Oversized dark grey hoodie with small yellow print, pale grey patched jeans, dark grey boots, brown Eevee backpack with thick cream fluff round her shoulders. Colours: red #C34B52, blue #9DC8E9, hoodie #656565 / #464646, fluff #F4EFD5, bag #7A6252.

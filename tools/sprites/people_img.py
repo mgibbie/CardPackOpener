@@ -55,7 +55,7 @@ def refs(out, files):
 def solid(a):
     """the figure, not the page: far from the key colour, the soft green fringe left out"""
     r, g, b = a[..., 0].astype(int), a[..., 1].astype(int), a[..., 2].astype(int)
-    return ~((g > 150) & (g - np.maximum(r, b) > 70))
+    return ~((g > 150) & (g - np.maximum(r, b) > 100))   # (a leaf-green jumper is 72 off: it stays)
 
 
 def cut(raw, job, outdir, only=''):
