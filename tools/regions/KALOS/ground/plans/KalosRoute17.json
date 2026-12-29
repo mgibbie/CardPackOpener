@@ -1,0 +1,268 @@
+{
+ "name": "KalosRoute17",
+ "about": "one road sunk deep between two banks of snowed rock: it bends down, up and down again; firs stand on the banks, a tarn lies in a hollow off the road, and pockets open at both ends",
+ "kind": "route",
+ "sheet": [
+  "sinnoh",
+  "Snowpoint"
+ ],
+ "like": "SinnohRoute217",
+ "lowest": 5,
+ "moves": [
+  "smash"
+ ],
+ "fray": 0,
+ "things": {
+  "snow at the border": {
+   "ids": [[513], [513], [513], [522]],
+   "solid": [[0], [0], [0], [0]],
+   "elevation": [[0], [0], [0], [0]]
+  },
+  "shore": {
+   "ids": [[549]],
+   "solid": [[0]]
+  },
+  "rim corners": {
+   "ids": [[null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 530, 531, 531, 531, 531, 531, 531, 531, 532], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 530, 531, 531, 531, 531, 531, 532, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 530, 531, 531, 531, 531, 531, 531, 531, 532, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 530, 531, 531, 531, 531, 531, 532, 531, 531, 532, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 531, 531, 532, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [530, 531, 531, 531, 531, 531, 531, 532, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, 530, 531, 531, 531, 531, 532, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 530, 531, 531, 531, 531, 531, 531, 531, 532], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 540, null, null, null, null, null, null, 538, 530, 531, 531, 531, 531, 531, 532, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 540, 531, 531, 531, 531, 531, 531, 531, 531, 538, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, 540, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, null, null, null, null, null, null, null], [null, null, null, null, null, null, 540, 531, 531, 531, 532, null, null, null, null, null, null, null, null, null, 530, 531, 531, 531, 531, 531, 531, 532, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, 531, 531, 531, 532, 540, null, null, null, null, null, null, null, null, null, 538, 530, 531, 531, 531, 531, 532, 540, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, 540, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 538, null, null, null, null, 540, 531, 531, 531, 531, 531, 532, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, null, null, null, null, 531, 531, 531, 531, 531, 532, 540, null, null, null, null, null, null, null, null, null, 538, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 540, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 538, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, 531, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]],
+   "solid": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+  },
+  "deep snow": {
+   "ids": [[null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, 522, 523, 522, 523, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, null, null, null], [null, null, null, null, null, null, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, null, null, 522, 523, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, null, null], [null, null, null, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, null, null, null], [522, 523, 522, 523, null, null, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, null, null, 522, 523, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, 522, 523], [null, 522, 523, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, null], [522, 523, 522, 523, null, null, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, null, null], [null, null, null, null, null, null, null, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, null, null], [null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, 522, 523, null, null, 522, 523, null, null, null, null, null, 522, 523, null, null, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, 522, 523, 522, 523, 522, 523, 522, 523, null, null, null, 522, 523, 522, 523, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 522, 523, 522, 523, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]],
+   "solid": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+  },
+  "firs of the east edge, upper": {
+   "ids": [[528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [536, 537, 536, 537]],
+   "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]
+  },
+  "firs of the east edge, lower": {
+   "ids": [[522, 523, 522, 523], [528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [520, 521, 520, 521], [528, 529, 528, 529], [520, 521, 520, 521]],
+   "solid": [[0, 0, 0, 0], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]
+  }
+ },
+ "plan": [
+  "TTTTggggTTTTTTTTTTTTTTTTTTTTTTTTTTTTggggTTTTTTTTTTTTTTTTTTTTTTgggggggggTTTT",
+  "TTTTggggTTTTTTTTTTTTTTTTTTTTTTTTTTTTggggTTTTTTTTTTTTTTTTTTTTTTgggggggggTTTT",
+  "TTTTggggTTTTTTTTTTTTTTTTTTTTTTTTTTTTggggggggggggggTTgggggggggggggggggggTTTT",
+  "TTTTggggTTTTTTTTTTTTTTTTTTTTTTTTTTTTggggggggggggggTTgggggggggggggg,,,,,TTTT",
+  "TTTTggggggggggggggggTTTTTTTTTTTTTTTTgggggggggggggggggggg,,,,,,ggg,,,,,,TTTT",
+  "TTTTggggggggggggggggTTTTTTTTTTTTTTTTgggggggggggggggggg,,,,,,ggggggg,,,,TTTT",
+  "TTTTggggggggggggggggggggggggTTTTTTgggggggggggggggggggg,,,,gggggggggggggTTTT",
+  "TTTTggggggggggggggggggggggggTTTTTTgggggggggggggggggggggggggggggggggggggTTTT",
+  "TTTTggggggg,,,,,ggggggggggggTTTTTTgggggggggggggggggggggggggggggggggggggTTTT",
+  "TTTTggggggg,,,,,ggggggggggggTTTTTTgggggggggggggggggggggggggggggggggggggTTTT",
+  "ggggggggggggg,,,gggggggggggggggggggggggggggggggggggggggggggggggggggggggTTTT",
+  "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggTTTT",
+  "ggggggggggggggggggggggggggggggggggggggggggggggggTTTTggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggggggggggggggggTTTTgggggggggggggg,,,,,gggg",
+  "TTTTgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg,,,,,,ggggg",
+  "TTTT,,,ggggggggggggggggggggggggggggggggggggggggggggggggggggggggg,,,,,gggggg",
+  "TTTTgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggTTTT",
+  "TTTTggggggggggggggggggggggggggggggggggggggggggppppgggggggggggggggggggggTTTT",
+  "TTTTTTTTggggTTTTgggggggggggggggggggggg,,,,,gggppppgggggggggggggggggggggTTTT",
+  "TTTTTTTT,,ggTTTTggggg,,,,,,ggggggggggg,,,,ggpppppppgggggggggggggTTTTgggTTTT",
+  "TTTT,,,,,,ggTTTTggggg,,,,,,,,ggggggggg,,,,ggpppppppgggggggggggggTTTTgggTTTT",
+  "TTTT,,,,,gggTTTTgggggg,,,,,,,,gggggggggg,,,pppppp,,,ggTTTTTTTTTTTTTTgggTTTT",
+  "TTTTggTTTTggTTTTgggggggggggggggggggggggggggppppppg,,ggTTTTTTTTTTTTTTgggTTTT",
+  "TTTTggTTTTggTTTTggggggggggggggggTTTTggggggggggggggggggTTTTTTTTTTTTTTgggTTTT",
+  "TTTT,,,gggggTTTTTTggggggggggggggTTTTggggggggggggggggggTTTTTTTTTTTTTTgggTTTT",
+  "TTTTggggggggTTTTTTTTTTTTTTTTTTTTTTTTTTTTggggggggggggggTTTTTTTTTTTTTTgggTTTT",
+  "TTTTTTTTTTggTTTTTTTTTTTTTTTTTTTTTTTTTTTTggggggggggggggTTTTTTTTTTTTTTgggTTTT",
+  "TTTTTTTTTTggTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTgggTTTT"
+ ],
+ "shelves": [
+  {"points": [[4, 0], [70, 0], [70, 1], [64, 1], [63, 2], [63, 3], [54, 3], [53, 4], [53, 5], [47, 5], [47, 4], [46, 3], [40, 3], [39, 4], [39, 9], [38, 9], [37, 10], [37, 13], [34, 13], [33, 14], [33, 15], [27, 15], [27, 14], [26, 13], [24, 13], [24, 10], [23, 9], [16, 9], [16, 8], [15, 7], [4, 7]], "narrow": true},
+  {"points": [[62, 6], [70, 6], [70, 9], [66, 9], [65, 10], [65, 11], [62, 11]], "narrow": true},
+  {"points": [[45, 9], [53, 9], [54, 10], [55, 10], [55, 17], [56, 18], [61, 18], [62, 17], [62, 16], [70, 16], [70, 27], [10, 27], [10, 15], [17, 15], [17, 19], [18, 20], [20, 20], [20, 21], [21, 22], [29, 22], [30, 21], [30, 20], [37, 20], [37, 21], [38, 22], [42, 22], [42, 23], [43, 24], [51, 24], [52, 23], [52, 16], [51, 15], [45, 15]], "narrow": true},
+  {"points": [[5, 0], [69, 0], [63, 0], [62, 1], [62, 2], [53, 2], [52, 3], [52, 4], [48, 4], [48, 3], [47, 2], [39, 2], [38, 3], [38, 8], [37, 8], [36, 9], [36, 12], [33, 12], [32, 13], [32, 14], [28, 14], [28, 13], [27, 12], [25, 12], [25, 9], [24, 8], [17, 8], [17, 7], [16, 6], [5, 6]], "narrow": true},
+  {"points": [[63, 7], [69, 7], [69, 8], [65, 8], [64, 9], [64, 10], [63, 10]], "narrow": true},
+  {"points": [[46, 10], [52, 10], [53, 11], [54, 11], [54, 18], [55, 19], [62, 19], [63, 18], [63, 17], [69, 17], [69, 27], [11, 27], [11, 16], [16, 16], [16, 20], [17, 21], [19, 21], [19, 22], [20, 23], [30, 23], [31, 22], [31, 21], [36, 21], [36, 22], [37, 23], [41, 23], [41, 24], [42, 25], [52, 25], [53, 24], [53, 15], [52, 14], [46, 14]], "narrow": true},
+  {"points": [[6, 0], [39, 0], [39, 1], [38, 1], [37, 2], [37, 7], [36, 7], [35, 8], [35, 11], [32, 11], [31, 12], [31, 13], [29, 13], [29, 12], [28, 11], [26, 11], [26, 8], [25, 7], [18, 7], [18, 6], [17, 5], [6, 5]], "narrow": true}
+ ],
+ "exits": [
+  {"side": "left", "from": 10, "to": 13},
+  {"side": "right", "from": 12, "to": 15}
+ ],
+ "stamps": [
+  {"what": "shore", "x": 43, "y": 23},
+  {"what": "shore", "x": 44, "y": 23},
+  {"what": "shore", "x": 45, "y": 23},
+  {"what": "shore", "x": 46, "y": 23},
+  {"what": "shore", "x": 47, "y": 23},
+  {"what": "shore", "x": 48, "y": 23},
+  {"what": "shore", "x": 49, "y": 21},
+  {"what": "shore", "x": 50, "y": 21},
+  {"what": "rim corners", "x": 10, "y": 6},
+  {"what": "deep snow", "x": 12, "y": 5},
+  {"what": "snow rock", "x": 65, "y": 5},
+  {"what": "snow rock", "x": 17, "y": 10},
+  {"what": "snow rock", "x": 17, "y": 14},
+  {"what": "snow rock", "x": 41, "y": 12},
+  {"what": "snow rock", "x": 33, "y": 19},
+  {"what": "snow rock", "x": 24, "y": 21},
+  {"what": "snow rock", "x": 51, "y": 16},
+  {"what": "snow rock", "x": 4, "y": 16},
+  {"what": "snow rock", "x": 65, "y": 15},
+  {"what": "snow rock", "x": 4, "y": 8},
+  {"what": "firs of the east edge, upper", "x": 71, "y": 0},
+  {"what": "firs of the east edge, lower", "x": 71, "y": 15},
+  {"what": "snow at the border", "x": 0, "y": 10}
+ ],
+ "blocks": [
+  {"x": 17, "y": 12, "what": "smash"},
+  {"x": 22, "y": 17, "what": "smash"},
+  {"x": 33, "y": 17, "what": "smash"},
+  {"x": 41, "y": 10, "what": "smash"},
+  {"x": 58, "y": 11, "what": "smash"},
+  {"x": 62, "y": 4, "what": "smash"},
+  {"x": 62, "y": 5, "what": "smash"}
+ ],
+ "trainers": [
+  {"x": 63, "y": 14, "who": "SINNOH_BIRD_KEEPER", "faces": "left", "sees": 4}
+ ],
+ "items": [
+  {"x": 69, "y": 3, "item": "TIMER_BALL"},
+  {"x": 70, "y": 5, "item": "ICICLE_PLATE"},
+  {"x": 8, "y": 24, "item": "CALCIUM"},
+  {"x": 68, "y": 10, "item": "RARE_CANDY"}
+ ],
+ "hidden": [
+  {"x": 69, "y": 15, "item": "PARALYZE_HEAL"}
+ ],
+ "signs": [
+  {"x": 9, "y": 9, "board": "sign", "name": "route-17-sign"},
+  {"x": 25, "y": 16, "board": "sign", "name": "buried-sign-west"},
+  {"x": 50, "y": 7, "board": "sign", "name": "buried-sign-east"}
+ ],
+ "marks": {
+  "ice-boulder-1": [
+   17,
+   12
+  ],
+  "ice-boulder-2": [
+   22,
+   17
+  ],
+  "ice-boulder-3": [
+   33,
+   17
+  ],
+  "ice-boulder-4": [
+   41,
+   10
+  ],
+  "ice-boulder-5": [
+   58,
+   11
+  ],
+  "north-east-boulder-1": [
+   62,
+   4
+  ],
+  "north-east-boulder-2": [
+   62,
+   5
+  ],
+  "sky-trainer-anila": [
+   63,
+   14
+  ],
+  "timer-ball": [
+   69,
+   3
+  ],
+  "icicle-plate": [
+   70,
+   5
+  ],
+  "calcium": [
+   8,
+   24
+  ],
+  "rare-candy": [
+   68,
+   10
+  ],
+  "hidden-paralyze-heal": [
+   69,
+   15
+  ],
+  "mamoswine": [
+   11,
+   11
+  ],
+  "mamoswine-ride": [
+   10,
+   11
+  ],
+  "step-down-east": [
+   68,
+   13
+  ],
+  "shut-by-snow": [
+   13,
+   12
+  ]
+ },
+ "areas": {
+  "west-gate": [
+   0,
+   8,
+   11,
+   14
+  ],
+  "east-gate": [
+   64,
+   10,
+   74,
+   15
+  ],
+  "snow-1": [
+   12,
+   8,
+   17,
+   14
+  ],
+  "snow-2": [
+   18,
+   10,
+   26,
+   21
+  ],
+  "snow-3": [
+   27,
+   14,
+   37,
+   21
+  ],
+  "snow-4": [
+   38,
+   4,
+   46,
+   15
+  ],
+  "snow-5": [
+   54,
+   4,
+   61,
+   17
+  ],
+  "south-west-maze": [
+   4,
+   15,
+   11,
+   26
+  ],
+  "north-east-pocket": [
+   62,
+   2,
+   70,
+   5
+  ],
+  "pond": [
+   43,
+   17,
+   50,
+   22
+  ]
+ }
+}
