@@ -10,6 +10,7 @@ import { LOCKED_WARPS } from './locked_warps_data.js';
 import { applySinnohMapFix, heightBlocks, sinnohDue } from './sinnoh_mapfix.js';
 import { DEAD_WARPS } from './crystal_dead_warps_data.js';
 import { forcedMove } from './forced_moves.js';
+import { bikeStep } from './bike_ground.js';
 // a script-lockable warp cell's value as its LAYOUT ships it, captured the first
 // time the layout object is seen (before any setmetatile reaches it): the bundle
 // cache and the shared JSON keep a closed door closed across visits, which the GBA
@@ -588,6 +589,7 @@ export class World {
 	async load(name) {
 		const b = await this._renderedBundle(name);
 		this.current = b;
+		if (this.oldPlace && this.oldPlace !== name) this.oldPlace = null;
 		this.warps = (b.map.warp_events || []).map(w => ({ ...w, x: +w.x, y: +w.y }));
 		// Crystal warp_events on a square that is not a warp tile (a landing, a G/S
 		// leftover): the GBC never fires them underfoot, so neither do we. Burned Tower
@@ -736,6 +738,16 @@ export class World {
 		return n;
 	}
 
+	/** A place saved before HOENN had cliffs, walls and rails (2026-12-28) may be one there is no way off now: until you
+	 *  leave that map it is as it was. (ow_input.js savePos marks every place saved since; main.js reads the mark.) */
+	asBefore() { return !!this.oldPlace && this.oldPlace === this.current?.name; }
+	/** Is the step from (tx, ty) one tile `dir` barred by a wall the tiles themselves have along an edge (MB_IMPASSABLE_EAST
+	 *  and the rest: 0x30 E, W, N, S, NE, NW, SE, SW; 0xC0 N and S, 0xC1 E and W)? The LILYCOVE CONTEST HALL's stands are full of them. */
+	wallBetween(tx, ty, dir) {
+		const E = { right: [1, 2], left: [2, 1], up: [4, 8], down: [8, 4] }[dir]; if (!E || this.asBefore()) return false;
+		const own = this.current?.layout?.game !== 'firered', of = (x, y) => { const b = this.behaviorAt(x, y); return b >= 0x30 && b <= 0x37 ? [1, 2, 4, 8, 5, 6, 9, 10][b - 0x30] : own && b === 0xC0 ? 12 : own && b === 0xC1 ? 3 : 0; };
+		return !!(of(tx, ty) & E[0]) || !!(of(tx + DIRS[dir][0], ty + DIRS[dir][1]) & E[1]);
+	}
 	/** Is the step from (tx, ty) one tile `dir` barred by a side wall? The tile you stand on may have a wall along the
 	 *  edge you would cross, or the tile you would enter one along its facing edge (pokecrystal GetMovementPermissions). */
 	edgeBlocked(tx, ty, dir) {
@@ -743,9 +755,9 @@ export class World {
 		const E = { right: [1, 2, 1, 0], left: [2, 1, -1, 0], up: [4, 8, 0, -1], down: [8, 4, 0, 1] }[dir]; if (!E) return false;
 		return !!((sw.get(tx + ',' + ty) || 0) & E[0]) || !!((sw.get((tx + E[2]) + ',' + (ty + E[3])) || 0) & E[1]);
 	}
-	/** Is the step from (tx, ty) one tile `dir`, for one at height `elev`, up or down a cliff? (SINNOH, and a SECRET BASE's slide and stand; water and doors aside) */
+	/** Is the step from (tx, ty) one tile `dir`, for one at height `elev`, up or down a cliff? (Water and doors aside. CRYSTAL's maps are flat, all of height 0.) */
 	heightBlocked(tx, ty, dir, elev) {
-		if (!/^MAP_(SINNOH_|SECRET_BASE_)/.test(this.current?.map?.id || '')) return false;
+		if (this.asBefore()) return false;
 		const nx = tx + DIRS[dir][0], ny = ty + DIRS[dir][1];
 		return heightBlocks(elev, this.elevationAt(nx, ny)) && !this.isSurfable(tx, ty) && !this.isSurfable(nx, ny) && !this.warpAt(nx, ny);
 	}
@@ -1028,6 +1040,7 @@ export class Player {
 
 	setTile(tx, ty) {
 		this.tx = tx; this.ty = ty;
+		this.elev = 0;   // set down on a bridge you are at no height yet: you may walk off it either way
 		this.px = tx * META; this.py = ty * META;
 		this.moving = false; this.jumping = false;
 		this.swept = false; this.spin = null; this.forced = null;   // set down here: you stand until you take a step
@@ -1045,6 +1058,9 @@ export class Player {
 		const e = this.world?.elevationAt?.(this.tx, this.ty) ?? 0;
 		if (e !== 15) this.elev = e;
 	}
+
+	/** Is this the water beneath a bridge? Its cell is the bridge's own (15), so only the height you came at tells. */
+	underBridge() { return this.elev === 1 && this.world.elevationAt?.(this.tx, this.ty) === 15; }
 
 	// Why the last attempted step did or did not start. A refusal that reports
 	// nothing is indistinguishable from "no input arrived", which is exactly how a
@@ -1073,8 +1089,14 @@ export class Player {
 		if (!open) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }   // walls thud too, not just blockers
 		// a side wall along the edge between the two tiles (Crystal's ledge tops and sides): on foot only
 		if (!this.surfing && this.world.edgeBlocked?.(this.tx, this.ty, dir)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
-		if (this.world.heightBlocked?.(this.tx, this.ty, dir, this.elev)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
+		if (this.world.wallBetween?.(this.tx, this.ty, dir)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
+		// a cliff, or the side of a bridge. (A surfer lands wherever there is floor, and passes under a bridge.)
+		if (!this.surfing && this.world.heightBlocked?.(this.tx, this.ty, dir, this.elev)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
 		if (!this.biking && this.world.tooSteep?.(nx, ny, dir)) { this.moveOutcome = 'slope'; this.onTooSteep?.(); return; }
+		// a rail, or a bumpy slope: by BIKE only, and along it (bike_ground.js)
+		const ride = this.surfing ? null : bikeStep(this.world, this.tx, this.ty, dx, dy, this.biking);
+		if (ride === 'foot') { this.moveOutcome = 'rail'; this.onNeedsBike?.(nx, ny); return; }
+		if (ride === 'across') { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
 		// a step the map itself refuses (Snowpoint Gym's icy stairs, until its ice is all cracked)
 		if (this.stepRefused?.(nx, ny, dir)) { this.moveOutcome = 'bump'; this.onBump?.(nx, ny); return; }
 		// a WATERFALL (MB_WATERFALL 0x13) is a current that pushes the surfer south
@@ -1102,8 +1124,9 @@ export class Player {
 		// a rotating gate's arm across the step (CheckForObjectEventCollision asks only
 		// once nothing else is in the way): it turns and lets you through, or it can't
 		if (this.gateBlocks && this.gateBlocks(dir, nx, ny)) { this.moveOutcome = 'gate'; this.onBump?.(nx, ny); return; }
-		this.beginMove(nx, ny, META, false);
+		this.beginMove(nx, ny, META, ride === 'hop');
 		this.moveOutcome = 'moved';
+		if (ride === 'hop') this.onHop?.();
 	}
 
 	/** The ground's own move, before any key's: true if it carried the player a step (forced_moves.js). */
@@ -1112,9 +1135,10 @@ export class Player {
 		const f = forcedMove(this, held);
 		if (!f) return false;
 		const bump = this.onBump, steep = this.onTooSteep;
+		const needs = this.onNeedsBike; this.onNeedsBike = null;
 		this.onBump = this.onTooSteep = null;   // (a wall ahead only gives you back control; it says nothing)
 		this.forced = f;
-		try { this.tryMove(f.dir); } finally { this.onBump = bump; this.onTooSteep = steep; }
+		try { this.tryMove(f.dir); } finally { this.onBump = bump; this.onTooSteep = steep; this.onNeedsBike = needs; }
 		if (!this.moving) { this.forced = null; this.spin = null; return false; }
 		if (f.fresh) this.onSpin?.();
 		return true;
@@ -1154,7 +1178,8 @@ export class Player {
 				this.px = this.moveTo[0]; this.py = this.moveTo[1];
 				this.moving = false; this.jumping = false; this.forced = null;
 				this.updateElevation();
-				if (this.surfing && !this.world.isSurfable(this.tx, this.ty)) this.surfing = false;
+				// (under a bridge the sea goes on: ROUTE 110's, 119's, 120's. You came at the water's height, 1.)
+				if (this.surfing && !this.world.isSurfable(this.tx, this.ty) && !this.underBridge()) this.surfing = false;
 				// ...and the inverse, which is a rescue rather than a rule: Johto and
 				// JohKanto shipped with no water behaviors at all, so their sea routes
 				// were walkable floor and a save could be sitting in the middle of one.

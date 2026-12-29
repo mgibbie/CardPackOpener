@@ -228,11 +228,14 @@ function across(m, x, y) {
 	}
 	return null;
 }
-// SINNOH's heights (overworld/sinnoh_mapfix.js heightBlocks): the height you stand at after a step from (x, y) at height `e`,
-// or null where the step is up or down a cliff
+// a wall along an edge of the tile itself (engine.js wallBetween): the sides walled off, as bits 1 E, 2 W, 4 N, 8 S
+const sides = (m, x, y) => { const b = behaviorAt(m, x, y), own = m.layout.game !== 'firered'; return b >= 0x30 && b <= 0x37 ? [1, 2, 4, 8, 5, 6, 9, 10][b - 0x30] : own && b === 0xC0 ? 12 : own && b === 0xC1 ? 3 : 0; };
+// Heights (overworld/sinnoh_mapfix.js heightBlocks): the height you stand at after a step from (x, y) of `m` at height `e` to
+// (nx, ny) of `n`, the way `d`; or null where the step is up or down a cliff, or through a wall between the two tiles
 export const heightAt = (m, x, y) => (m.layout.map[y]?.[x] ?? 0) >> 12 & 15;
-export function heightAfter(m, x, y, e, n, nx, ny) {
-	if (m.layout.game !== 'sinnoh' || n.layout.game !== 'sinnoh') return 0;
+export function heightAfter(m, x, y, e, n, nx, ny, d = nx > x ? 'right' : nx < x ? 'left' : ny < y ? 'up' : 'down') {
+	const E = { right: [1, 2], left: [2, 1], up: [4, 8], down: [8, 4] }[d];
+	if (m === n && Math.abs(nx - x) + Math.abs(ny - y) === 1 && (sides(m, x, y) & E[0] || sides(n, nx, ny) & E[1])) return null;
 	const h = heightAt(n, nx, ny);
 	const wet = (q, X, Y) => { const b = behaviorAt(q, X, Y); return b >= 0x10 && b <= 0x1B; };
 	return heightBlocks(e, h) && !wet(m, x, y) && !wet(n, nx, ny) && !n.warps.some(w => w.x === nx && w.y === ny) ? null : h === 15 ? e : h;

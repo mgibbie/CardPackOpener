@@ -1,6 +1,7 @@
 // ow_diagnostics.js — input diagnostics: openCanvasMenus() and gateReport(), which name every movement gate at once (?owlog=1 traces the rest). Split from main.js.
 import { choiceMenu } from './choice.js';
 import { phoneMenu } from './phone.js';
+import { bikeStep } from './bike_ground.js';
 import { battle, cutscene, dialog, evolution, factorySpec, player, pvp, trainers, world } from './ow_core.js';
 import { fade, fading } from './ow_fade.js';
 import { decoMenu, radioMenu, socialMenu } from './ow_features.js';
@@ -69,9 +70,14 @@ export function aheadReport(dir = player.facing) {
 		}
 	}
 	const passable = !!world.isPassable(x, y), water = !!world.isSurfable(x, y);
+	const step = player.surfing ? null : bikeStep(world, player.tx, player.ty, dx, dy, player.biking), ride = step === 'hop' ? null : step;
 	const refusal = (player.surfing ? !(water || passable) : !passable) ? 'wall'
 		: !player.surfing && water ? 'water (needs SURF)'
 		: player.surfing && dir !== 'down' && world.behaviorAt(x, y) === 0x13 ? 'waterfall'
+		: !player.surfing && world.edgeBlocked?.(player.tx, player.ty, dir) || world.wallBetween?.(player.tx, player.ty, dir) ? 'a wall along the edge of the tile'
+		: !player.surfing && world.heightBlocked?.(player.tx, player.ty, dir, player.elev) ? `height (you ${player.elev}, there ${world.elevationAt(x, y)})`
+		: !player.biking && world.tooSteep?.(x, y, dir) ? 'slope (needs a BIKE)'
+		: ride ? ride === 'foot' ? 'rail or bumps (needs a BIKE)' : 'rail (it does not go that way)'
 		: world.isCrackedFloor?.(x, y) && !player.biking && !player.canFall?.() ? 'cracked floor'
 		: player.blocked && player.blocked(x, y) ? 'object (NPC/trainer/blocker/boulder)'
 		: null;

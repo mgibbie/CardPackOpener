@@ -990,6 +990,7 @@ export class Cutscene {
 			if (p >= 1) {
 				actor.tx = s.to[0]; actor.ty = s.to[1];
 				actor.px = actor.tx * META; actor.py = actor.ty * META;
+				actor.updateElevation?.();   // (the player's: led up a cliff, you stand at its height)
 				s.k++; s.from = null;
 				if (s.k >= s.steps.length) this._resume();
 			}
