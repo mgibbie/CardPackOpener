@@ -11,10 +11,55 @@ home in our four regions, then the regions of generations 5 to 9, then RANSEI.
 - **Fan games** (Fire Ash, Golden Crown): import their maps and credit them.
 - A region or part of one that nobody has made is **built by hand**: research first, then time spent getting better at
   map making, then the building. The look is the GBA's, like Hoenn. **The whole map and the full story.**
-- Order: Unova, Kalos, Alola, Galar (with the Isle of Armor and the Crown Tundra), Hisui, Paldea (with Kitakami and the
+- Building order: Unova, Kalos, Alola, Galar (with the Isle of Armor and the Crown Tundra), Hisui, Paldea (with Kitakami and the
   Blueberry Academy). Then **Ransei**, from POKéMON CONQUEST.
 - You arrive with your whole team, and the region's professor gives you one of its starters as well.
+- **How the regions open (owner, 2026-12-29).** KANTO, JOHTO and HOENN together, joined by the portals; then JohKanto;
+  then SINNOH; and when SINNOH's League is won, **every other region at once, in any order**. The **S.S. ANNE** sails to
+  all of them. A region whose first town is not on the water has a boat captain there to talk to. (The order in the line
+  above is the order they are BUILT in, never the order they must be played in.)
+- **Wild POKéMON (owner, 2026-12-29).** All 1025 but the legendaries can be caught in the first four regions (KANTO, JOHTO,
+  HOENN, JohKanto), with at least 350 fakemon. Every region has all of its own POKéMON, in the places the main games have
+  them. Every region has fakemon, and no map is without one: wherever wild POKéMON can be met, at least one of those on
+  its list is a fakemon.
 - Work goes on without waiting; each part is merged when its full gate is green.
+
+## The way there: the S.S. ANNE
+- One crown opens it: SINNOH's. No region ever asks for another of the new regions first, in its gates, its story or its
+  text; each one's story must read right whether it is the first you visit or the last.
+- She is back at VERMILION HARBOR once CYNTHIA is beaten, and her captain asks where to. Every region that is built is on
+  the list from that day; one that is not built yet is not shown.
+- Each region has a captain in the town you arrive in who takes you back to KANTO. Where the town has no
+  water it is only a captain to talk to: no harbour is drawn that the real town does not have.
+- The first visit to each region is by ship, so its arrival scene is always seen. After that FLY reaches any town you
+  have been to, in any region (see below).
+- Levels follow your team, so any order is fair.
+
+### Getting about (owner, 2026-12-29)
+- **Boats go from KANTO.** VERMILION HARBOR sails to SINNOH once JohKanto's League is won (as today), and to every
+  post-game region once CYNTHIA, SINNOH's Champion, is beaten. It is the S.S. ANNE's own list, with more places
+  on it (the owner, 2026-12-29): no new boat and no new dock.
+- **Every post-game region sails back to KANTO** (and so does SINNOH).
+- **JohKanto is reached from JOHTO**, once the Leagues of KANTO, JOHTO and HOENN are all won. (True today: the Magnet
+  Train and the road past Victory Road; `johkanto_gate.js`.)
+- **FLY goes to any town you have been to, in any region, from any region.** So every region has a fly map of its own: its
+  picture, every town on it, and its landing tile in front of the POKeMON CENTER. No region is finished without one.
+- **The fly map switches between regions**: one region a page, left and right to turn it, by key, pad and touch. It has to
+  hold all of them (about 17 pages with SEVII, Isle of Armor, Crown Tundra, Kitakami and so on), so the row of tabs, which
+  is full at six, becomes a region name with arrows and a list to pick from.
+- SEVII's page has no picture today and needs one.
+
+## Wild POKéMON
+Counted on 2026-12-29, caught in the wild itself (not by evolving, breeding or a rift): the first four regions have 524
+of the 927 that are not legendary or mythical, and 148 of the 623 fakemon. JOHTO and JohKanto have no fakemon.
+- **What counts as catching:** the POKéMON itself in the grass, the water, a cave, on a rod, in a headbutted tree or under a
+  smashed rock. An evolved one lives where the levels are high enough for it.
+- **The real tables stay the common ones.** Newcomers share the rarer part of each table, by type and by place.
+- **A region's own** (KANTO and JohKanto 1-151, JOHTO 152-251, HOENN 252-386, SINNOH 387-493, UNOVA 494-649 and so on) stand
+  where one of that region's own games has them. One the games only give you as a gift gets a place that suits it.
+- **Every later region** meets the same rule in its own stage: its natives in their real places, and fakemon.
+- Ultra Beasts and Paradox POKéMON stay with the legendaries, behind HOOPA's rings, until their regions open.
+- A test counts all of this and fails when a species loses its last place.
 
 ## What there is to work from (checked 2026-12-28)
 | Region | Source | How much of it |
@@ -49,7 +94,8 @@ REGI, the EON pair, DEOXYS, MEW, and Sinnoh's) do not change.
 | 2 | Unova: the ground | A converter from BW3G's tiles to ours, every map, door and edge. The importer lists every command it does not know, so nothing is dropped in silence (Sinnoh's lesson) | Every map can be walked to, or is on a short list with the reason |
 | 3 | Unova: the people | Signs, people, items, hidden items, shops, trades, berry trees; its text, kept with the other regions' text outside the public repo | Every person and sign speaks; no unknown command is left unexplained |
 | 4 | Unova: the battles | Trainers, gyms, the League, wild POKéMON; the post-game's levels | Every trainer is level with your strongest, or 1 or 2 above |
-| 5 | Unova: the story | BW3G's own, with lines that call you a beginner changed for a visiting CHAMPION; the professor's starter; how you get there | A walker plays it from the harbour to the Hall of Fame with real key presses |
+| 4b | Wild POKéMON in the regions we have | The rule above, for KANTO, JOHTO, HOENN, JohKanto and SINNOH. It touches nothing of Unova's, so it can land before or after stages 3 to 5 | The counting test passes, and fails on the old tables |
+| 5 | Unova: the story | BW3G's own, with lines that call you a beginner changed for a visiting CHAMPION; the professor's starter; the S.S. ANNE and Unova's captain (the ship every later region uses) | A walker plays it from the harbour to the Hall of Fame with real key presses |
 | 6 | Unova's legends go home | The 13 move to their own places | Each can be met once, and met again after fainting it |
 | 7 | Getting better at maps | See below | The owner's eye: practice maps shown beside Hoenn's own |
 | 8 | Kalos | Research, convert Fire Ash's maps, correct and dress them, build the missing ones (Vaniville, Aquacorde, Routes 1-3, 9 and 16, Santalune Forest, Ambrette, Glittering Cave, the Tower of Mastery, Azure Bay, the Power Plant, the Lost Hotel, Pokémon Village, Victory Road, the League, Kiloude), then people, battles, story, legends | As stages 2 to 6 |

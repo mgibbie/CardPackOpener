@@ -143,4 +143,5 @@ export const OPTION_ACTIONS = [
 	{ id: 'controls', label: 'CONTROLS', hint: 'Rebind keys; controller layout, buttons and rumble' },
 	// playtesters: opens /bugs/ with where you are attached (the server checks who may file)
 	{ id: 'bugreport', label: 'REPORT A BUG', hint: 'Playtesters: tell Michael what broke (opens a form)' },
+	{ id: 'credits', label: 'CREDITS', hint: 'Who made the maps, art and music' },   // ow_credits.js
 ];

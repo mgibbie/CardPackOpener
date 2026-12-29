@@ -5,7 +5,8 @@ import { getJSON, getImage, META, elevCompatible } from './engine.js';
 import { MAX_LEVEL } from './badges.js';
 import { buildMon } from './battle.js';
 import { safeLoad, safeSave } from './safestore.js';
-import { objectHiddenByFlag } from './events.js';
+import { getFlag, objectHiddenByFlag } from './events.js';
+import { objectGfx } from './npcs.js';
 import { TRAINER_GROUP } from './trainer_pairs.js';
 import { coverOf, drawCover, hopOf, readyCover, showsTrainer, REVEAL_TIME } from './trainer_cover.js';
 import { extraArt, lookId } from './people_looks.js';
@@ -320,7 +321,8 @@ export class Trainers {
 		return all.includes(t) ? all : [t, ...all];
 	}
 
-	isDefeated(t) { return this.partnersOf(t).some(p => this.defeated.has(this.keyOf(p))); }
+	// (`beat`, UNOVA: beaten too while that flag is set, as a gym's trainers are by its leader, until the VS Seeker re-arms them)
+	isDefeated(t) { return this.partnersOf(t).some(p => this.defeated.has(this.keyOf(p)) || (!!p.ev?.beat && getFlag(p.ev.beat) && !this.rematch[this.keyOf(p)])); }
 
 	markDefeated(t) {
 		this.reloadDefeated();   // rebase on the stored record, then add only this win
@@ -374,7 +376,8 @@ export class Trainers {
 			const storyFlagged = !!(ev.flag && ev.flag !== '0');
 			const claimedByBeat = storyFlagged && !!(this.spawnFlagged && this.spawnFlagged(ev));
 			// gfx map first, then guess from the id (OBJ_EVENT_GFX_BROCK -> brock.png)
-			const look = lookId(ev, this.world.current.map.id), file = peopleFile(this.gfx, look);
+			// (UNOVA dresses a few by a var)
+			const look = lookId(ev, this.world.current.map.id, /GFX_VAR_UN/.test(ev.graphics_id || '') ? objectGfx(ev) : ev.graphics_id), file = peopleFile(this.gfx, look);
 			// missing sprite (e.g. Hoenn leaders) must NOT hide a battleable trainer —
 			// use their real people_extra art, else a generic
 			const { img, late } = await entrySprite([file ? `data/people/${file}` : null, spritePath(look, true)]);

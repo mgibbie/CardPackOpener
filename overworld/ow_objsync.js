@@ -27,7 +27,8 @@
 // `forceShown` and left alone, like the villain grunts a quest beat populates).
 // Crystal maps are not touched: its scripts `disappear`/`appear` their objects
 // explicitly, and its object flags already follow those ops.
-import { objectHiddenByFlag } from './events.js';
+// (Except the people who keep hours, UNOVA's: they go and come by the clock, by the same out-of-sight rule.)
+import { objectHiddenByFlag, timeMatches } from './events.js';
 import { cutscene, npcs, player, trainers, world } from './ow_core.js';
 
 // the GBA object window around the player, in tiles (RemoveObjectEventIfOutsideView:
@@ -39,11 +40,40 @@ export function inObjectView(x, y, px = player.tx, py = player.ty) {
 }
 
 const spawning = new Set();   // evs whose late spawn is in flight
+const keepsHours = ev => !!ev && (!!ev.hours || !!ev.time_mask);
+function syncHours(out) {
+	for (const o of [...(npcs.list || []), ...(trainers.list || [])]) {
+		if (!keepsHours(o.ev) || o.forceShown || inObjectView(+o.ev.x, +o.ev.y) || inObjectView(o.tx, o.ty)) continue;
+		if (!o.hidden && !timeMatches(o.ev)) { o.hidden = o.timeHidden = true; out.hidden.push(o.ev); }
+		else if (o.timeHidden && !objectHiddenByFlag(o.ev)) { o.hidden = o.timeHidden = false; out.shown.push(o.ev); }
+	}
+	bringOn(out, ev => keepsHours(ev) && !inObjectView(+ev.x, +ev.y));
+}
+// objects left out when the map loaded whose reason to be hidden is gone
+function bringOn(out, when) {
+	const skipped = npcs.flagSkipped || [];
+	for (let i = skipped.length - 1; i >= 0; i--) {
+		const ev = skipped[i];
+		if (spawning.has(ev) || objectHiddenByFlag(ev) || !when(ev)) continue;
+		skipped.splice(i, 1);
+		if ((npcs.list || []).some(n => n.ev === ev)) continue;
+		spawning.add(ev);
+		const gen = npcs._loadGen;
+		npcs.build(ev).then(n => {
+			spawning.delete(ev);
+			// a newer map load owns the list now, or something else spawned it meanwhile
+			if (!n || gen !== npcs._loadGen || npcs.list.some(o => o.ev === ev)) return;
+			npcs.list.push(n);
+		}).catch(() => spawning.delete(ev));
+		out.shown.push(ev);
+	}
+}
 
 // one pass; returns what it changed (tests read it)
 export function syncFlaggedObjects() {
 	const map = world.current?.map;
 	const out = { hidden: [], shown: [] };
+	if (map && !cutscene.blocking && player && (map.object_events || []).some(keepsHours)) syncHours(out);
 	if (!map || map._crystal_tileset || cutscene.blocking || !player) return out;
 	// leave: built visible, flag set since, and out of the window
 	for (const o of [...(npcs.list || []), ...(trainers.list || [])]) {
@@ -62,21 +92,6 @@ export function syncFlaggedObjects() {
 		out.shown.push(o.ev);
 	}
 	// appear: hidden by its flag at load, flag clear now, home tile in the window
-	const skipped = npcs.flagSkipped || [];
-	for (let i = skipped.length - 1; i >= 0; i--) {
-		const ev = skipped[i];
-		if (spawning.has(ev) || objectHiddenByFlag(ev) || !inObjectView(+ev.x, +ev.y)) continue;
-		skipped.splice(i, 1);
-		if ((npcs.list || []).some(n => n.ev === ev)) continue;
-		spawning.add(ev);
-		const gen = npcs._loadGen;
-		npcs.build(ev).then(n => {
-			spawning.delete(ev);
-			// a newer map load owns the list now, or something else spawned it meanwhile
-			if (!n || gen !== npcs._loadGen || npcs.list.some(o => o.ev === ev)) return;
-			npcs.list.push(n);
-		}).catch(() => spawning.delete(ev));
-		out.shown.push(ev);
-	}
+	bringOn(out, ev => inObjectView(+ev.x, +ev.y));
 	return out;
 }

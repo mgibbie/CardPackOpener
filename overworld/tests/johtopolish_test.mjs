@@ -61,13 +61,15 @@ let allSigns = 0, allText = 0; const allMissing = [];
 for (const f of fs.readdirSync(MAPS)) {
 	if (!f.endsWith('_map.json')) continue;
 	const m = JSON.parse(fs.readFileSync(path.join(MAPS, f), 'utf8'));
+	// UNOVA's signs are not in sign_texts.json: each runs its own script (unova_people_test reads every one)
+	const own = /^Unova/.test(f) ? JSON.parse(fs.readFileSync(path.join(MAPS, '../scripts', f.replace('_map', '')), 'utf8')) : {};
 	for (const b of (m.bg_events || [])) {
 		if (!/sign/i.test(b.type || '') || !b.script || NOT_A_SIGN.test(b.script)) continue;
 		// Battle Frontier record boards + cave-entrance puzzle triggers are
 		// interactive machinery, not signs, and correctly stay silent
 		if (/^BattleFrontier_|_EventScript_Show\w*Results|CaveEntrance|^0x0$/.test(b.script)) continue;
 		allSigns++;
-		if (SIGNS[b.script]) allText++; else allMissing.push(f.replace('_map.json', '') + ':' + b.script);
+		if (SIGNS[b.script] || own[b.script]) allText++; else allMissing.push(f.replace('_map.json', '') + ':' + b.script);
 	}
 }
 A(allSigns > 1300, `the whole game has a big signpost population (${allSigns})`);

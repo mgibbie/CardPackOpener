@@ -118,7 +118,8 @@ export class Encounters {
 		const grp = this.data[mapId]?.[kind];
 		const pg = POSTGAME[mapId]?.[kind];
 		if (!grp && !pg) return null;
-		if (Math.random() >= encounterChance(mapId, grp?.rate ?? POSTGAME_RATE, !grp)) return null;
+		if (grp?.raw && world.behaviorAt?.(tx, ty) === 0x23) return null;   // (UNOVA: nothing is met on ice)
+		if (Math.random() >= encounterChance(mapId, grp?.rate ?? POSTGAME_RATE, !grp || !!grp.raw)) return null;
 		const pick = outbreakPick(mapId, kind) || this.pick(mapId, kind);
 		// REPEL turns away anything weaker than your lead. Rolling first and then
 		// discarding is deliberate: it keeps the encounter RATE honest, so a repel
@@ -164,6 +165,7 @@ export class Encounters {
 		// any map without a code night table — time-of-day is synthesized here)
 		const grp = this.data[mapId]?.[kind];
 		if (!grp || !grp.slots?.length) return null;
+		if (grp.raw) return this.weightedPick(slotsFor('base', mapId, kind, null, grp.slots), phase, true);   // (UNOVA's: the source has one list for every hour)
 		const base = this.weightedPick(slotsFor('base', mapId, kind, null, grp.slots), phase);
 		if (!base) return null;
 		// NIGHT overlay: after dark, some LAND encounters are night dwellers not on the base

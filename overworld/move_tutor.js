@@ -65,6 +65,15 @@ export function crystalMoveTutor() {
 	return 'wait';
 }
 
+// UNOVA's (DRIFTVEIL): the script names the move, and is told 0 taught, 1 not
+export function unovaMoveTutor(move) {
+	result = ok => (ok ? 0 : 1);
+	const mid = tutorMove(move);
+	if (!mid || !battle.data?.moves?.[mid] || !(S.party || []).length) { Story.setVar('VAR_RESULT', 1); return; }
+	pickMon(mid);
+	return 'wait';
+}
+
 function pickMon(mid, idx = 0) {
 	const info = battle.data.moves[mid];
 	openPartyPick({

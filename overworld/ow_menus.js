@@ -47,6 +47,7 @@ import {
 	STARTERS, starterMenu,
 } from './main.js';
 import { padSettingRows } from './ow_gamepad.js';
+import { drawCredits } from './ow_credits.js';
 import { factoryTap } from './ow_factory.js';
 
 // ---------- full-resolution menus (the site's Balatro-style kit via ow_menuskin.js + the m6x11 pixel font) ----------
@@ -806,6 +807,10 @@ export function drawOptions(W, H) {
 		optionList(W, H, u, 'SERVER BACKUPS', 'One automatic save kept per day, plus UNDO.  Z: restore', rows, optionsMenu.idx, 'bkp:', optionsMenu.flash);
 		return;
 	}
+	if (optionsMenu.mode === 'credits') {
+		drawCredits(sctx, W, H, optionsMenu, { chrome: (title, sub) => menuChrome(W, H, u, title, sub), ui: () => S.menuUi, hover: S.menuHover });
+		return;
+	}
 	menuChrome(W, H, u, 'OPTIONS', 'Arrows: ▲▼ pick   ◄► change   X: close');
 	OPTION_KEYS.forEach((key, i) => {
 		const o = Settings.OPTIONS[key];
@@ -952,7 +957,7 @@ export function drawShopMenu(W, H) {
 		const idx = start + i;
 		const it = Bag.ITEMS[row.id];
 		const bid = (selling ? 'sell:' : 'buy:') + idx;
-		const price = selling ? sellPrice(row.id) : it.price;
+		const price = selling ? sellPrice(row.id) : (shopMenu.prices?.[row.id] ?? it.price);
 		const b = { id: bid, x: 24 * u, y: (104 + i * 48) * u, w: W - 118 * u, h: 42 * u,
 			label: it.name, sub: selling ? `have ${row.n}` : `have ${Bag.count(row.id)}`,
 			right: `$${price}`, kbSel: shopMenu.idx === idx };
@@ -1382,6 +1387,7 @@ export function menuTap(id) {
 	if (kind === 'pbc' || kind === 'pba' || kind === 'pbm' || kind === 'pby') { pokeblockCaseClick(kind, a); return; }
 	if (kind === 'opt') { optionsMenu.idx = +a; Settings.cycle(OPTION_KEYS[+a], 1); syncBgmVolume(); sfx('ui_move'); return; }
 	if (kind === 'optact') { optionsMenu.idx = OPTION_KEYS.length + (+a); sfx('ui_select'); runSaveAction(OPTION_ACTIONS[+a]?.id); return; }
+	if (kind === 'crd') { sfx('ui_select'); optionsKey(a === 'prev' ? 'ArrowLeft' : 'z'); return; }
 	if (kind === 'ctl') { optionsMenu.idx = +a; optionsKey('z'); return; }
 	if (kind === 'bkp') {
 		const i = +a;

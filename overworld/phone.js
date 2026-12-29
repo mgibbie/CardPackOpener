@@ -53,7 +53,24 @@ export function mergePhoneTeams(teams) {
 }
 // a map's scripts with the phone versions laid over them
 export function phoneScriptOverrides(stem) { return (DATA && DATA.scriptOverrides && DATA.scriptOverrides[stem]) || {}; }
-export const contactFor = key => BY_KEY.get(key) || null;
+// UNOVA's: known by the key its scripts register ('UNOVA:YOUNGSTER_DAN'). They never ring you. Call one, and once a day
+// they want a rematch and wait for it (engine/phone/scripts: ENGINE_DAN = asked today, .._READY_FOR_REMATCH = waiting).
+const UNOVA_AT = { DAN: 'ROUTE 13', FREDDY: 'the LENTIMAS OUTSKIRTS', ERIC: 'ROUTE 5', LACEY: 'ROUTE 4', SOPHIE: 'ROUTE 19', ARIANA: 'ROUTE 3', CARLA: 'ROUTE 2',
+	CLARISSA: 'ROUTE 1', JENNY: 'ROUTE 18', MARCO: 'ROUTE 6', PARKER: 'ROUTE 7', DEAN: 'the VILLAGE BRIDGE', LOIS: 'ROUTE 8' };
+const UNOVA_CHAT = {
+	CHEREN: ["CHEREN: You again? Good. Tell me how your team is holding up.\n\nPlan the next fight before you walk into it, and you will be fine."],
+	BIANCA: ["BIANCA: Oh, hi! I was just writing up some notes for the PROFESSOR!\n\nHave you met anyone cute out there? POKeMON, I mean!"],
+};
+const unovaMade = new Map();
+function contactOf(key) {
+	const at = BY_KEY.get(key) || unovaMade.get(key);
+	if (at || !/^UNOVA:\w+$/.test(key || '')) return at || null;
+	const name = key.split(/[:_]/).pop(), c = { key, id: key.slice(6), region: 'UNOVA', name, cls: '', place: UNOVA_AT[name] || 'UNOVA', unova: true };
+	if (UNOVA_AT[name]) { c.dayFlag = 'ENGINE_UNOVA_' + name; c.readyFlag = c.dayFlag + '_READY_FOR_REMATCH'; }
+	unovaMade.set(key, c);
+	return c;
+}
+export const contactFor = key => contactOf(key);
 export function contactForTrainer(t) {
 	const stem = world.current && world.current.name;
 	return (t && t.ev && BY_OBJECT.get(`${stem}:${t.ev.script}`)) || null;
@@ -69,7 +86,7 @@ export const hasPhone = () => !!state().has;
 export const isRegistered = key => state().contacts.includes(key);
 
 // the region's professor and home
-const PROF = { JOHTO: 'PROF. ELM', KANTO: 'PROF. OAK', HOENN: 'PROF. BIRCH' };
+const PROF = { JOHTO: 'PROF. ELM', KANTO: 'PROF. OAK', HOENN: 'PROF. BIRCH', UNOVA: 'PROF. JUNIPER' };
 function builtins() {
 	const r = playerRegion() || 'KANTO';
 	return [
@@ -79,7 +96,7 @@ function builtins() {
 }
 // everyone in the phone: MOM, the professor, then trainers in the order you met them
 export function phoneContacts() {
-	return [...builtins(), ...state().contacts.map(k => BY_KEY.get(k)).filter(Boolean)];
+	return [...builtins(), ...state().contacts.filter(k => k !== 'UNOVA:MOM').map(contactOf).filter(Boolean)];   // (MOM is always there)
 }
 
 // GIVE THE PHONE. Every region's intro ends with it (afterRival), and a save
@@ -102,7 +119,7 @@ export function grantPhoneIfDue() {
 
 export function register(key) {
 	const s = state();
-	if (!BY_KEY.has(key) || s.contacts.includes(key)) return 'known';
+	if (!contactOf(key) || s.contacts.includes(key)) return 'known';
 	if (s.contacts.length >= PHONE_CAP) return 'full';
 	s.contacts.push(key);
 	save();
@@ -140,6 +157,7 @@ const CHAT = [
 ];
 const WANTS = "{NAME}: I've gotten a lot stronger since our battle!\n\nI'm on {PLACE}. Come battle me again!";
 const REMIND = "{NAME}: Hey! Did you forget our rematch?\n\nI'm waiting for you on {PLACE}!";
+const UNOVA_DONE = '{NAME}: That was a good battle we had!\n\nLet us rest for today. Call me again tomorrow!';
 const MOM_LINES = [
 	"MOM: Hi, sweetie! Are you eating properly? Don't forget to rest your POKeMON at a POKeMON CENTER!",
 	"MOM: Oh, hello! The house is so quiet without you. I'm proud of you, you know!",
@@ -155,6 +173,11 @@ function outgoingText(c) {
 		const caught = (() => { try { return Object.values(JSON.parse(localStorage.getItem('magepunk_dex_v1') || '{}').caught || {}).length; } catch (e) { return 0; } })();
 		return `${c.name}: Hello, {PLAYER}! How's your POKeDEX coming along?` + (caught ? ` ${caught} caught so far. Wonderful!` : '')
 			+ (obj ? `\n\nYour next goal: ${obj}` : '');
+	}
+	if (c.unova) {
+		if (!c.dayFlag) return fillT(c, pick(UNOVA_CHAT[c.name] || CHAT));
+		if (!Story.getFlag(c.dayFlag)) { Story.setFlag(c.dayFlag); setReady(c, true); return fillT(c, WANTS); }
+		return fillT(c, isReady(c) ? REMIND : UNOVA_DONE);
 	}
 	const T = c.texts || {};
 	if (canRematch(c) && isReady(c)) return fillT(c, T.reminder || REMIND);
@@ -179,6 +202,16 @@ function incomingText(c) {
 }
 export function callContact(c) {
 	if (!c) return;
+	// UNOVA's have a script for it (MOM too, while you are there); our own lines are for when it cannot be fetched
+	if (c.unova || (c.key === 'MOM' && isRegistered('UNOVA:MOM') && /^MAP_UNOVA_/.test(world.current?.map?.id || ''))) {
+		// (loaded here: ow_unova.js needs half the game to be there first)
+		import('./ow_unova.js').then(U => U.ringUnova(c.unova ? c.id : 'MOM')).then(ok => ok || callPlain(c), () => callPlain(c));
+		return;
+	}
+	callPlain(c);
+}
+function callPlain(c) {
+	if (dialog.blocking) return;
 	sfx('notice');
 	dialog.open(say(`Calling ${c.name}...\n\n` + outgoingText(c)));
 }
@@ -219,7 +252,7 @@ export function runPhoneSpecial(name, store, op) {
 		case 'PhoneHasContact': out(isRegistered(op.contact) ? 1 : 0); return true;
 		case 'PhoneRegister': {
 			const r = hasPhone() ? register(op.contact) : 'no-phone';
-			if (r === 'ok') hud.textContent = `Registered ${(BY_KEY.get(op.contact) || {}).name || 'a trainer'} in your PHONE.`;
+			if (r === 'ok') hud.textContent = `Registered ${(contactOf(op.contact) || {}).name || 'a trainer'} in your PHONE.`;
 			return true;
 		}
 		case 'PhoneAskNumber': {

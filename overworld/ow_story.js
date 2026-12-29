@@ -42,8 +42,9 @@ import { BOSS_CLASSES } from './trainers.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { openRadio, playerTID } from './ow_features.js';
 import { startNpcTrade } from './ow_screens.js';
-import { bossLevelFor, inJohKanto, inScaledRegion, johkantoLeagueKind, routeTrainerLevel, startCutscene, startMarowakBattle, startScriptedWildBattle } from './ow_scaling.js';
-import { enterSafariMode, exitSafariMode, leagueLobbyArrival, whiteOut } from './ow_places.js';
+import { runUnovaSpecial } from './ow_unova.js';
+import { bossLevelFor, inJohKanto, inScaledRegion, inUnova, johkantoLeagueKind, routeTrainerLevel, startCutscene, startMarowakBattle, startScriptedWildBattle, unovaFoeLevel } from './ow_scaling.js';
+import { enterSafariMode, exitSafariMode, leagueLobbyArrival, noteHealPoint, whiteOut } from './ow_places.js';
 import { PC_BOXES, PC_BOX_CAP, getBox, openSeagallopMenu, seagallopSpawn, tmMoveId } from './ow_menukeys.js';
 import { hoennEliteAfter } from './elite_four_scripts.js';
 import { enterHallOfFame, leagueGateMessage, notePostBattleFinished, onTrainerDefeated, playerRegion } from './ow_progression.js';
@@ -191,12 +192,16 @@ function teamMon(e, level, ownMoves) {
 		}).filter(Boolean);
 		if (!mon.moves.length) mon.moves = [{ id: 'tackle', name: 'Tackle', pp: 35, maxPp: 35 }];
 	}
+	if (mon && e.item && Bag.ITEMS[e.item]) mon.heldItem = e.item;   // (UNOVA's teams)
+	if (mon && e.shiny) mon.shiny = true;
 	return mon;
 }
 // `other`: a second trainer who fights beside the first (SINNOH's two-on-two battles): both teams, turn about, so
 // each side of the double opens with one of each
-export function startScriptedBattle(trainerId, scriptLabel, talker, other) {
-	if (!S.party || !leadMon(S.party)) { Story.setVar('VAR_RESULT', 1); return 'skip'; }
+// `canLose` (UNOVA): the script goes on after a loss too, with Crystal's answers, 0 won and 1 lost (events.js)
+export function startScriptedBattle(trainerId, scriptLabel, talker, other, canLose = false) {
+	const WON = canLose ? 0 : 1, LOST = canLose ? 1 : 0;
+	if (!S.party || !leadMon(S.party)) { Story.setVar('VAR_RESULT', WON); return 'skip'; }
 	// SINNOH's Elite Four and Champion are ordinary people you talk to, so their battles start here and not at a
 	// trainer's sight line (main.js trainers.onEngage, where the other Leagues' eight-badge gate sits): same gate
 	{
@@ -216,6 +221,7 @@ export function startScriptedBattle(trainerId, scriptLabel, talker, other) {
 	const roster = scriptLabel && trainers.data?.rosters?.[scriptLabel];
 	let foeParty = [];
 	let className = team?.class || roster?.class || 'Trainer';
+	const isBoss = !!team?.boss || BOSS_CLASSES.has(className);
 	// Same rule as trainers.levelScale: in JohKanto a BOSS is levelled off you (ace
 	// two above your strongest, the rest one), everything else scales relatively.
 	const srcParty = team?.party?.length ? team.party : (roster?.party || []);
@@ -234,13 +240,14 @@ export function startScriptedBattle(trainerId, scriptLabel, talker, other) {
 		if (BOSS_CLASSES.has(className)) return bossLevelFor('gym', (e.l || 0) >= aceLv);
 		return routeTrainerLevel(e.l);
 	};
-	const foeLevel = (e) => baseLevel(e) + bump;
+	const foeLevel = (e) => inUnova() ? unovaFoeLevel(isBoss, (e.l || 0) >= aceLv) : baseLevel(e) + bump;
 	if (team?.party?.length) {
-		foeParty = team.party.map(e => teamMon(e, foeLevel(e), !bump)).filter(Boolean);
+		foeParty = team.party.map(e => teamMon(e, foeLevel(e), !bump || inUnova())).filter(Boolean);
 	}
 	const team2 = other ? S.trainerTeams[other.replace(/^TRAINER_/, '')] : null;
 	if (team2?.party?.length) {
-		const theirs = team2.party.map(e => teamMon(e, inScaledRegion() ? routeTrainerLevel(e.l) : e.l, true)).filter(Boolean), first = foeParty;
+		const ace2 = Math.max(0, ...team2.party.map(e => e.l || 0));
+		const theirs = team2.party.map(e => teamMon(e, inUnova() ? unovaFoeLevel(!!team2.boss, (e.l || 0) >= ace2) : inScaledRegion() ? routeTrainerLevel(e.l) : e.l, true)).filter(Boolean), first = foeParty;
 		foeParty = [];
 		for (let i = 0; i < Math.max(first.length, theirs.length); i++) foeParty.push(...[first[i], theirs[i]].filter(Boolean));
 	}
@@ -257,12 +264,12 @@ export function startScriptedBattle(trainerId, scriptLabel, talker, other) {
 			if (mon) foeParty.push(mon);
 		}
 	}
-	if (!foeParty.length) { Story.setVar('VAR_RESULT', 1); return 'skip'; }
+	if (!foeParty.length) { Story.setVar('VAR_RESULT', WON); return 'skip'; }
 	const high = Math.max(5, ...foeParty.map(m => m.level));
 	const info = {
 		displayName: (cpName || team?.name || roster?.name ? `${className} ${cpName || team?.name || roster.name}` : className) + (bump ? ' (rematch)' : ''),
 		defeatText: '', money: high * 8,
-		boss: BOSS_CLASSES.has(className), // gym leaders / E4 / champions via scripts
+		boss: isBoss, // gym leaders / E4 / champions via scripts
 	};
 	if (team2) {
 		info.displayName += ' & ' + [team2.class !== className && team2.class, team2.name].filter(Boolean).join(' ');
@@ -273,9 +280,10 @@ export function startScriptedBattle(trainerId, scriptLabel, talker, other) {
 	const pal = partnerBattle();   // (SINNOH: whoever walks with you)
 	if (pal) info.partner = pal.partner;
 	battle.endSpec = { kind: 'strainer', beat, script: talker?.ev?.script || null, ...strainerContinuation(), ...pal?.end };
+	if (canLose) battle.endSpec.canLose = true;
 	const onEnd = result => {
 		if (result === 'victory') {
-			Story.setVar('VAR_RESULT', 1);
+			Story.setVar('VAR_RESULT', WON);
 			S.lastBattleOutcome = B_OUTCOME_WON;
 			if (talker && trainers.list.includes(talker)) trainers.markDefeated(talker);
 			beat.forEach(t => setTrainerBeaten(t, true));   // what goto_if_defeated reads
@@ -291,8 +299,9 @@ export function startScriptedBattle(trainerId, scriptLabel, talker, other) {
 			cutscene.resume(); // continue the script (defeat text, post-battle)
 		} else {
 			// blacked out / fled: heal and abandon the rest of the script
-			Story.setVar('VAR_RESULT', 0);
+			Story.setVar('VAR_RESULT', LOST);
 			S.lastBattleOutcome = B_OUTCOME_LOST;
+			if (canLose) { healParty(S.party); saveParty(S.party); cutscene.resume(); return; }
 			if (result === 'defeat') whiteOut();
 			cutscene.stop();
 		}
@@ -460,6 +469,7 @@ function expireDailyFlags(travel) {
 // boot load / a setup re-run, which must leave the save untouched) or null (not in
 // a setup pass: a script the player started)
 let _setupMode = null;
+export const inMapSetup = () => !!_setupMode;
 // a special that holds its script (its `waitstate`) for `ms`, then runs `then`.
 // Resumes only the script that asked: a setup script that hit it was stopped.
 export function specialWait(ms, then) {
@@ -550,7 +560,7 @@ export async function runMapSetupScripts(isBoot, opts) {
 	world.restoreLockedCells();      // a reloaded map starts from its layout's doors, as the GBA's does
 	ashFalls();                      // ...and ROUTE 113's grass is ashy again (ash.js)
 	const evs = world.current?.map?.object_events || [];
-	const vis = () => evs.map(ev => (Story.objectHiddenByFlag(ev) ? 1 : 0) + (/^(Sinnoh|TrainerTower)/.test(world.current.name) && /GFX_VAR_/.test(ev.graphics_id || '') ? objectGfx(ev) : '')).join('');   // (who a VAR person is, too: ON_TRANSITION dresses them)
+	const vis = () => evs.map(ev => (Story.objectHiddenByFlag(ev) ? 1 : 0) + (/^(Sinnoh|TrainerTower|Unova)/.test(world.current.name) && /GFX_VAR_/.test(ev.graphics_id || '') ? objectGfx(ev) : '')).join('');   // (who a VAR person is, too: ON_TRANSITION dresses them)
 	const before = vis();
 	// after the snapshot: the objects it hides (Sky Pillar's sleeping RAYQUAZA) were
 	// loaded with the map, so the reload below must see the change
@@ -668,7 +678,7 @@ export function checkOnFrame() {
 	const meta = S.mapScripts.__map__;
 	if (!meta || !meta.onFrame) return;
 	for (const e of meta.onFrame) {
-		if (e.value === 0 && !Story.hasVar(e.var) && !ZERO_IS_START_VARS.has(e.var) && !ZERO_IS_START_LABELS.has(e.label)) continue;
+		if (e.value === 0 && !Story.hasVar(e.var) && !ZERO_IS_START_VARS.has(e.var) && !ZERO_IS_START_LABELS.has(e.label) && !/^VAR_SCENE_Unova/.test(e.var)) continue;
 		if (plotBlocked(e.label)) continue; // never runs here (see plotBlocked)
 		if (Story.getVar(e.var) === e.value && S.mapScripts[e.label]) {
 			runScriptLabel(e.label);
@@ -1326,6 +1336,8 @@ export function runSpecial(name, store, op) {
 	const living = () => (S.party || []).filter(m => m.curHP > 0);
 	// SINNOH's own (ow_sinnoh.js): its honey trees, roamers, daily picks, and the scripted wild battles
 	if (/^(Sinnoh(?!ChooseStarter)|SnWild)/.test(name || '')) { const r = runSinnohSpecial(name, set); if (r !== undefined) return r === null ? undefined : r; }
+	// UNOVA's (ow_unova.js)
+	if (/^Unova/.test(name || '')) { const r = runUnovaSpecial(name, set, op || {}); if (r !== undefined) return r === null ? undefined : r; }
 	// the Battle Frontier's town (ow_frontier_town.js): its prizes, lounges, tutors and records
 	for (const run of [runTowerSpecial, runHillSpecial]) { const r = run(name, set, op); if (r !== undefined) return r === null ? undefined : r; }
 	{ const r = runFrontierSpecial(name, set); if (r !== undefined) return r === null ? undefined : r; }
@@ -1336,7 +1348,10 @@ export function runSpecial(name, store, op) {
 		// Crystal names it HealParty; FireRed/Emerald name it HealPlayerParty. Only the
 		// latter was handled, so every Crystal "your party is healed" moment (10, incl.
 		// the end of the Slowpoke Well beat) silently healed nobody. Found by the audit.
-		case 'HealPlayerParty': case 'HealParty': healParty(S.party); return;
+		case 'HealPlayerParty': case 'HealParty':
+			healParty(S.party);
+			if (world.current?.map?._spawn) noteHealPoint();   // (UNOVA's nurses speak their own script)
+			return;
 		// PROF. ROWAN's gift: one of Sinnoh's three, at Lv5 (Sinnoh's opening is not played: you arrive a Champion)
 		case 'SinnohChooseStarter': openSinnohStarterGift(); return 'wait';
 		// a Sevii harbor's SEAGALLOP sailor (events.js stubs seagallop.inc's menus onto this)

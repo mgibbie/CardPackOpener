@@ -27,6 +27,13 @@ export function itemsOwns(graphicsId) {
 		|| g.includes('BERRY_TREE') || g.includes('FRUIT_TREE');
 }
 
+// a thing pushed like a boulder that looks like something else (UNOVA's gym fans): its sheet, once it is here
+const looks = new Map();
+function lookOf(name) {
+	if (!looks.has(name)) { looks.set(name, null); getImage(`data/people/${name}.png`).then(im => looks.set(name, im), () => {}); }
+	return looks.get(name);
+}
+
 const COLLECTED_KEY = 'magepunk_collected_v1';
 const BERRY_KEY = 'magepunk_berrytimes_v1'; // tree key -> last-harvest timestamp (24h regrowth)
 const HARVEST_AMOUNT = 2;
@@ -173,7 +180,7 @@ export class Items {
 				// FRLG keeps the flag that reveals it on the floor BELOW in the
 				// object's trainer_type (GetBoulderRevealFlagByLocalIdAndMap)
 				const reveal = /^FLAG_/.test(o.trainer_type || '') ? o.trainer_type : null;
-				this.fieldObjs.push({ tx: +o.x, ty: +o.y, kind: 'boulder', flag: /^(FLAG|EVENT)_/.test(o.flag || '') ? o.flag : null, reveal }); // Crystal's are EVENT_*
+				this.fieldObjs.push({ tx: +o.x, ty: +o.y, kind: 'boulder', flag: /^(FLAG|EVENT)_/.test(o.flag || '') ? o.flag : null, reveal, who: o.local_id || null, look: /_FAN_BOULDER$/.test(g) ? 'unova_fan' : null }); // Crystal's are EVENT_*
 				continue;
 			}
 			// POKE_BALL is Crystal's spelling. items.js only ever matched ITEM_BALL, so
@@ -190,16 +197,16 @@ export class Items {
 				// Hideout's Electrodes ("Found _EVENT SCRIPT_ELECTRODE2!", 2026-10-01),
 				// the Power Plant Electrodes, the Rocket Hideout SILPH SCOPE and LIFT
 				// KEY, the EEVEE / BELDUM / Dojo gift balls.
-				const crystal = !!map._crystal_tileset;
+				const crystal = !!map._crystal_tileset, own = /^Un_/.test(o.script || '');   // (UNOVA's name their item, or run a script)
 				// SINNOH's source (pokeemerald-expansion) gives every ball ONE script, Common_EventScript_FindItem, and
 				// names the item in the field the others use for a trainer's sight range
 				const expansion = o.script === 'Common_EventScript_FindItem' && /^ITEM_/.test(String(o.trainer_sight_or_berry_tree_id || '')) ? parseItemConst(o.trainer_sight_or_berry_tree_id) : null;
-				const parsed = expansion || parseBallScript(o.script) || (crystal ? parseCrystalBall(o.script, this.world.current.name) : null);
+				const parsed = expansion || parseBallScript(o.script) || (crystal && !own ? parseCrystalBall(o.script, this.world.current.name) : null);
 				if (!parsed) {
 					// not an item pickup: a SCRIPTED ball. Talking to it runs its own
 					// authored script (an encounter, a gift, a key item); the script's
 					// hide (removeobject) takes it away. Never minted as an item.
-					if (!crystal && o.script && o.script !== '0x0') {
+					if ((!crystal || own) && o.script && o.script !== '0x0') {
 						const key = this.keyFor('', o);
 						// LEGACY: before scripted balls, New Mauville's Voltorbs were a one-off
 						// ambush that recorded a FOUGHT ball in `collected` (not its hide flag).
@@ -340,7 +347,9 @@ export class Items {
 		for (const o of this.fieldObjs) {
 			if (o.tile) continue;   // a block tree: the map tile already draws it
 			const x = o.tx * META - camX, y = o.ty * META - camY;
-			if (o.kind === 'boulder') {
+			const pic = o.look && lookOf(o.look);
+			if (pic) ctx.drawImage(pic, 0, pic.height - META, META, META, x, y, META, META);
+			else if (o.kind === 'boulder') {
 				// a big rounded strength boulder filling the tile
 				ctx.fillStyle = '#8c837a';
 				ctx.beginPath(); ctx.ellipse(x + 8, y + 9, 7.5, 7, 0, 0, Math.PI * 2); ctx.fill();

@@ -323,6 +323,7 @@ export function runPostBattleScript(script, t, keyOverride) {
 	if (!script || cutscene.blocking) return false;
 	const elite = hoennEliteAfter(script);   // (HOENN's Elite Four: the door behind them opens)
 	if (elite && S.mapScripts[elite.label]) return runScriptLabel(elite.label, t || null);
+	if (S.mapScripts[script + '.__after']) return false;   // (UNOVA's trainers run their own script to its end; `.Script` is what is said later)
 	const label = script + '.Script';
 	const ops = S.mapScripts[label];
 	if (!Array.isArray(ops) || scriptIsDisplayOnly(ops)) return false;
@@ -465,6 +466,7 @@ export function catchUpPostBattleScripts() {
 		const script = t.ev && t.ev.script;
 		if (!script || !trainers.defeated.has(key)) continue;
 		if (done.has(key)) continue;
+		if (S.mapScripts[script + '.__after']) continue;   // (UNOVA's: see runPostBattleScript)
 		if ((st.tries[key] || 0) >= MAX_POSTBATTLE_TRIES) continue;   // give up, don't loop
 		const ops = S.mapScripts[script + '.Script'];
 		if (!Array.isArray(ops) || scriptIsDisplayOnly(ops)) continue;
@@ -688,7 +690,7 @@ export function healUnrecordedChampions() {
 }
 
 // snapshot the winning team into the Hall of Fame log (magepunk_hof)
-function recordHallOfFame(region, roster) {
+export function recordHallOfFame(region, roster) {
 	try {
 		const hof = safeLoad('magepunk_hof', []);
 		const team = (roster || []).filter(Boolean).map(m => ({ species: m.speciesId, name: m.name, level: m.level }));

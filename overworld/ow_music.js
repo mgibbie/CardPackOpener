@@ -18,6 +18,7 @@ import * as Settings from './settings.js';
 import { bgm, sfx, syncBgmVolume } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { OPTION_ACTIONS, OPTION_KEYS, optionsMenu, townMap } from './ow_menustate.js';
+import { creditsKey } from './ow_credits.js';
 import { flyTo, hasFlyPoint } from './ow_transitions.js';
 import { PAD_ROWS, padSettingPick } from './ow_gamepad.js';
 import { BATTLE_THEMES, EVENT_THEMES } from './bgm_themes.js';
@@ -133,6 +134,7 @@ export function optionsKey(k) {
 		}
 		return;
 	}
+	if (om.mode === 'credits') { creditsKey(om, k, OPTION_KEYS.length + OPTION_ACTIONS.findIndex(a => a.id === 'credits')); return; }
 	const total = OPTION_KEYS.length + OPTION_ACTIONS.length;
 	if (k === 'ArrowUp') om.idx = (om.idx + total - 1) % total;
 	if (k === 'ArrowDown') om.idx = (om.idx + 1) % total;

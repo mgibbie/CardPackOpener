@@ -99,7 +99,7 @@ import {
 import {
 	bossLevelFor, cycleForm, formsOf, gymLevelFor, inJohKanto, inScaledRegion, johkantoLeagueKind,
 	routeTrainerLevel, scaleLegendaryLevel, startCutscene, startScriptedWildBattle,
-	wildEncounterLevel,
+	wildEncounterLevel, inUnova, unovaFoeLevel,
 } from './ow_scaling.js';
 // ow_input.js: ow_input.js — keyboard input: held-key tracking, the movement gates, the run button, and the item/repel helpers bound to input.
 import {
@@ -453,6 +453,14 @@ player.pushBoulder = (bx, by, dx, dy) => {
 		for (const f of row.set) Story.setFlag(f);
 		dialog.open(row.text);
 	}
+	// UNOVA's maps say it themselves (`_boulders`): which boulder falls where, the flag it leaves and what then happens
+	const fall = (world.current?.map?._boulders || []).find(b => +b.x === tx && +b.y === ty && (!b.who || b.who === obj.who));
+	if (fall) {
+		sfx('ledge');
+		items.removeFieldObj(obj);
+		if (fall.flag) Story.setFlag(fall.flag);
+		if (fall.label && S.mapScripts[fall.label]) runScriptLabel(fall.label);
+	}
 	return true;
 };
 
@@ -513,6 +521,7 @@ trainers.onEngage = t => {
 // would either bunch up under your lead or ramp past it depending on when you
 // arrived, and the point of a postgame gym is that it is always just ahead.
 trainers.levelScale = (l, o) => {
+	if (inUnova()) return unovaFoeLevel(!!o?.boss, !!o?.ace);
 	const league = johkantoLeagueKind(o?.script);
 	if (league) return bossLevelFor(league, !!o.ace) + (o.bump || 0);
 	if (!inScaledRegion()) return l;   // (JohKanto, and Sinnoh after it)

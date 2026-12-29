@@ -45,6 +45,7 @@ import { FADE_SPEED, fade } from './ow_fade.js';
 import { drawUnownPuzzle, unownPuzzle } from './unown_puzzle.js';
 import { cardFlip, drawCardFlip } from './minigames/cardflip/cardflip.js';
 import { checkScreen, gateReport, openCanvasMenus } from './ow_diagnostics.js';
+import { oskOpen } from '../site/osk.js';
 import {
 	MOVE_STARVE_LIMIT, REJECT_STARVE_LIMIT, SCALE, ctx, fitCanvas, frame, lastRejectAt,
 	rejectedMoves, starterMenu, tickObjective,
@@ -160,7 +161,7 @@ export function tick(now) {
 	// production, with the fly prompt still on screen. openCanvasMenus() is the
 	// same list gateReport uses, so this cannot drift from what actually blocks.
 	if (cutscene.blocking && !dialog.blocking && !battle.blocking && !pvp.blocking && !evolution.blocking
-		&& !starterMenu.open && openCanvasMenus().length === 0) {
+		&& !starterMenu.open && openCanvasMenus().length === 0 && !oskOpen()) {   // (naming a POKeMON takes as long as it takes)
 		// MEASURE STALLS, IN GAME TIME. This used to be 30s of WALL-CLOCK time since
 		// the scene went quiet — but the scene itself runs on game time, which the
 		// tick caps at 50ms a frame. On a slow device (a playtest browser measured

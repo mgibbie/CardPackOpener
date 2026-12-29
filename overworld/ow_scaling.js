@@ -16,6 +16,7 @@ import { whiteOut } from './ow_places.js';
 import { dexMilestoneCheck, scriptLegendFor } from './ow_follower.js';
 import { SINNOH_LEGENDS } from './ow_sinnoh.js';
 import { cutsceneCtx } from './ow_cutscenes.js';
+import { postgameLevel } from './ow_rings.js';
 
 
 // ---------- postgame level scaling ----------
@@ -39,6 +40,10 @@ export function inJohKanto() { return /^MAP_JOHKANTO_/.test(world.current?.map?.
 // which is mapped onto the same bands under your lead (see WILD_UNDER_LEAD / ROUTE_UNDER_LEAD below).
 export function inSinnoh() { return /^MAP_SINNOH_/.test(world.current?.map?.id || ''); }
 const SINNOH_BANDS = { wild: { lo: 2, hi: 55 }, route: { lo: 4, hi: 60 } };
+// UNOVA comes after the last League: nothing there has a level of its own. A trainer's team stands at your strongest,
+// its ace 1 above; a boss's team 1 above and its ace 2. Never more, a rematch included.
+export function inUnova() { return /^MAP_UNOVA_/.test(world.current?.map?.id || ''); }
+export function unovaFoeLevel(boss, ace) { return postgameLevel((boss ? 1 : 0) + (ace ? 1 : 0)); }
 // the region whose battles are levelled off your lead, or null
 export function scaledRegion() { return inJohKanto() ? 'JOHKANTO' : inSinnoh() ? 'SINNOH' : null; }
 export function inScaledRegion() { return !!scaledRegion(); }
@@ -71,6 +76,7 @@ function partyLead() { return Math.max(1, ...((S.party || []).filter(Boolean).ma
 const WILD_BAND = { lo: 50, hi: 78 };
 const WILD_UNDER_LEAD = { weakest: 20, strongest: 5 };
 export function wildEncounterLevel(level) {
+	if (inUnova()) return postgameLevel(Math.floor(Math.random() * 3));
 	const region = scaledRegion();
 	if (!region) return level;   // guarded HERE, not at the call site
 	const lead = partyLead();
@@ -269,15 +275,17 @@ function staticObjIndex() {
 	const i = ev ? (world.current?.map?.object_events || []).indexOf(ev) : -1;
 	return i >= 0 ? i : null;
 }
-export function startScriptedWildBattle(species, level) {
+// opts.noCatch (UNOVA's last room): a stand-in nobody can catch, so it is not the legendary of that name you may meet later
+export function startScriptedWildBattle(species, level, opts) {
 	if (!species || !battle.data?.species?.[species]) return 'skip';
 	if (!S.party || !leadMon(S.party) || battle.blocking) return 'skip';
 	// a legendary the tile system also places here shares its flag: once caught
 	// or beaten either way, the script's battle doesn't happen (nothing to fight)
-	const leg = scriptLegendFor(species);
+	const leg = opts?.noCatch ? null : scriptLegendFor(species);
 	if (leg && Story.getFlag(leg.flag)) { S.lastBattleOutcome = B_OUTCOME_RAN; return 'skip'; }
-	const legend = !!leg || (inSinnoh() && SINNOH_LEGENDS.includes(species));
-	if (legend) level = scaleLegendaryLevel(level);
+	const legend = !!leg || (inUnova() && species === 'genesect') || (inSinnoh() && SINNOH_LEGENDS.includes(species));
+	if (inUnova()) level = legend ? postgameLevel(2) : wildEncounterLevel(level);
+	else if (legend) level = scaleLegendaryLevel(level);
 	else if (inSinnoh()) level = wildEncounterLevel(level);   // (DRIFLOON, SPIRITOMB, a honey tree's: they stood at Lv 22 where the grass beside them was yours)
 	Dex.markSeen(species);
 	S.scriptedWildCount = (S.scriptedWildCount || 0) + 1;   // a scripted ball's encounter happened (ow_input runScriptedBall)
@@ -294,7 +302,7 @@ export function startScriptedWildBattle(species, level) {
 		if (!staticBattleOutcome(result, leg?.flag)) return;
 		runOnResumeAfterBattle();
 		cutscene.resume();
-	});
+	}, null, opts || {});
 	return 'wait';
 }
 // FireRed's `special StartMarowakBattle` (Pokémon Tower 6F). Unimplemented, it

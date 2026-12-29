@@ -1,9 +1,9 @@
 // unova_maps_test.mjs — UNOVA's ground: its maps, sheets and layouts are in the game's data and can be walked
-// (tools/import_unova.py; Plans/POSTGAME_PLAN.md stage 2). People, scripts and music are later stages.
+// (tools/import_unova.py; Plans/POSTGAME_PLAN.md stage 2). Its people and scripts: unova_people_test.mjs.
 //   * every Unova map has its file, its layout and its sheet, under names of its own
 //   * cells name metatiles that exist; metatiles name tiles the sheet has room for
 //   * every warp and connection leads to an Unova map and to a warp that exists
-//   * from Humilau City you can walk, surf and climb to every map but the eight that a script opens (listed below), and
+//   * from Humilau City you can walk, surf and climb to every map but the six that a script opens (listed below), and
 //     never out of Unova: nothing of the region is reachable before its boat is
 //   * diagonal stairs: each lands on floor (two squares across, one up or down), and its partner brings you back
 //   * in a browser, real keys: a stair in Opelucid City, down and up again; a side wall stops you
@@ -33,7 +33,7 @@ const index = J('map_index.json');
 const ids = Object.keys(index).filter(k => k.startsWith('MAP_UNOVA_'));
 A(ids.length === 282, `${ids.length} Unova maps are in the map index (282)`);
 A(ids.every(k => index[k].startsWith('Unova')) && !Object.entries(index).some(([k, v]) => !k.startsWith('MAP_UNOVA_') && /^Unova/.test(v)), 'each under a name of its own (MAP_UNOVA_* -> Unova*)');
-const maps = {}, missing = [], badLayout = [], badCell = [], badWarp = [], sheets = new Map();
+const maps = {}, missing = [], badLayout = [], badCell = [], badWarp = [], lifts = [], sheets = new Map();
 for (const id of ids) { const f = `maps/${index[id]}_map.json`; if (has(f)) maps[id] = J(f); else missing.push(f); }
 for (const [id, m] of Object.entries(maps)) {
 	if (m.id !== id || !String(m.layout).startsWith('LAYOUT_UNOVA_') || !has(`layouts/${m.layout}.json`)) { badLayout.push(id); continue; }
@@ -55,19 +55,19 @@ for (const [id, m] of Object.entries(maps)) {
 	if (L.map.some(r => r.some(c => (c & 0x3FF) >= n))) badCell.push(id);
 	if ((L.side_walls || []).some(([x, y, e]) => x < 0 || y < 0 || x >= L.width || y >= L.height || !(e > 0 && e < 16))) badLayout.push(id + ' side walls');
 	for (const c of m.connections || []) if (!maps[c.map]) badWarp.push(`${id} connects to ${c.map}`);
-	for (const w of m.warp_events || []) { const d = maps[w.dest_map]; if (!d) badWarp.push(`${id} warps to ${w.dest_map}`); else if (!(+w.dest_warp_id < d.warp_events.length)) badWarp.push(`${id} -> ${w.dest_map} warp ${w.dest_warp_id}`); }
+	for (const w of m.warp_events || []) { const d = maps[w.dest_map]; if (w.dest_map === 'MAP_DYNAMIC') lifts.push(id); else if (!d) badWarp.push(`${id} warps to ${w.dest_map}`); else if (!(+w.dest_warp_id < d.warp_events.length)) badWarp.push(`${id} -> ${w.dest_map} warp ${w.dest_warp_id}`); }
 }
 A(missing.length === 0, `every map has its file, and each of the ${sheets.size} sheets in use its picture and metatiles`, missing.slice(0, 8));
 A(badLayout.length === 0, 'every map has a layout of its own, whose rows match its size', badLayout.slice(0, 6));
 A(badCell.length === 0, 'cells name metatiles their sheet has, and metatiles name tiles their picture has', badCell.slice(0, 6));
 A(badWarp.length === 0, 'every warp and connection leads to an Unova map, at a warp that exists', badWarp.slice(0, 8));
+A(lifts.sort().join() === 'MAP_UNOVA_CASTELIA_PLAZA_ELEVATOR,MAP_UNOVA_CASTELIA_PLAZA_ELEVATOR,MAP_UNOVA_VIRBANK_COMPLEX_ELEVATOR,MAP_UNOVA_VIRBANK_COMPLEX_ELEVATOR', '...but the doors of the two lifts, which lead to the floor you chose', lifts);
 const lacking = ['HUMILAU_CITY', 'UNDELLA_TOWN', 'LACUNOSA_TOWN', 'OPELUCID_CITY', 'ICIRRUS_CITY_NORTH', 'MISTRALTON_CITY', 'DRIFTVEIL_CITY', 'NIMBASA_CITY', 'NACRENE_CITY', 'STRIATON_CITY', 'ACCUMULA_TOWN', 'NUVEMA_TOWN', 'ASPERTIA_CITY', 'FLOCCESY_TOWN', 'VIRBANK_CITY', 'LENTIMAS_TOWN'].filter(n => !maps['MAP_UNOVA_' + n]);
 A(lacking.length === 0 && maps.MAP_UNOVA_CASTELIA_CITY_NORTH, 'its towns are there', lacking);
 
 // ===== 2. walked end to end =====
-// what only a script opens, by the source's own files (stage 3 brings the scripts):
-const SCRIPTED = ['VIRBANK_COMPLEX_B1F', 'VIRBANK_COMPLEX_B2F',                    // the lift, with its key
-	'SEASIDE_CAVE_B1F', 'SEASIDE_CAVE_B2F', 'SEASIDE_CAVE_CHAMBER',               // the bridge you pass under, boulders in pits
+// what only a script opens, by the source's own files:
+const SCRIPTED = ['SEASIDE_CAVE_B1F', 'SEASIDE_CAVE_B2F', 'SEASIDE_CAVE_CHAMBER',               // the bridge you pass under, boulders in pits
 	'CHAMPIONS_ROOM_ENTRANCE', 'CHAMPIONS_ROOM', 'HALL_OF_FAME'];                  // the League's own warps
 const seen = flood('MAP_UNOVA_HUMILAU_CITY', 9, 33);
 const cut = ids.filter(i => !seen.has(i)).map(i => i.slice(10)).sort();

@@ -400,12 +400,17 @@ def mangle(s):
 ENV_TYPE = {'TOWN': 'MAP_TYPE_TOWN', 'ROUTE': 'MAP_TYPE_ROUTE', 'INDOOR': 'MAP_TYPE_INDOOR', 'GATE': 'MAP_TYPE_INDOOR', 'CAVE': 'MAP_TYPE_UNDERGROUND',
             'DUNGEON': 'MAP_TYPE_UNDERGROUND', 'ENVIRONMENT_5': 'MAP_TYPE_ROUTE'}
 SIDE = {'north': 'up', 'south': 'down', 'east': 'right', 'west': 'left'}
-WARP_KINDS = set('PIT PIT_68 DOOR LADDER STAIRCASE CAVE WARP_PANEL WARP_CARPET_DOWN WARP_CARPET_LEFT WARP_CARPET_UP WARP_CARPET_RIGHT'.split())
+# what the source's CheckWarpCollision takes for a warp (not PIT_68: a hole a boulder falls into and nobody else)
+WARP_KINDS = set('PIT DOOR LADDER STAIRCASE CAVE WARP_PANEL WARP_CARPET_DOWN WARP_CARPET_LEFT WARP_CARPET_UP WARP_CARPET_RIGHT'.split())
 
 
 # not places: the link rooms and the floor that led to them (no stairs go there), and the empty copies the hack swaps in
 # for a dual edge (load_maps joins both sides itself)
 LEFT_OUT = re.compile(r'^(Mobile\w+Room|TradeCenter|TimeCapsule|Colosseum|Pokecenter2F|\w+ConnectionDummy)$')
+
+
+# two block files the source's repo kept as text, which cost each a carriage return: where it goes back in
+LOST_BYTE = {'NuvemaLab': 20, 'WellspringCaveB1F': 219}
 
 
 def script_files(src):
@@ -423,6 +428,7 @@ def build(src):
     colours, tilesets, sheets, made = Colours(src), {}, {}, OrderedDict()
     roofs = {r: shades(os.path.join(src, 'gfx', 'tilesets', 'roofs', r + '.png')) for r in set(ROOF_BY_GROUP) if r}
     consts = {m['const'] for m in maps.values() if not LEFT_OUT.match(m['name'])}
+    maps_env = {our_id(m['const']): m['env'] for m in maps.values()}
     scripts = script_files(src)
     for m in maps.values():
         gone = [k for k in ('tileset', 'blk', 'size') if not m.get(k)]
@@ -445,6 +451,8 @@ def build(src):
         w, h = m['size']
         with open(os.path.join(src, m['blk']), 'rb') as f:
             blk = f.read()
+        if m['name'] in LOST_BYTE and len(blk) == w * h - 1:
+            blk = blk[:LOST_BYTE[m['name']]] + bytes([13]) + blk[LOST_BYTE[m['name']]:]
         if len(blk) != w * h:
             say('blocks and size differ', f"{m['name']} {len(blk)} for {w}x{h}")
             blk += bytes([m['border']]) * max(0, w * h - len(blk))
@@ -477,8 +485,14 @@ def build(src):
         if m['name'] not in scripts:
             say('map without a script file', m['name'])
         asm = code(read(src, 'maps', scripts[m['name']])) if m['name'] in scripts else []
-        # a block a script rebuilds may be a door that is not there yet
-        redone = {(int(c[1]) // 2, int(c[2]) // 2) for c in (re.match(r'changeblock\s+(\d+)\s*,\s*(\d+)', l) for l in asm) if c}
+        # the blocks a script lays anew: there a door may not be built yet, or a hole be filled
+        redone = defaultdict(set)
+        for l in asm:
+            c = re.match(r'changeblock\s+(\d+)\s*,\s*(\d+)\s*,\s*(\$?\w+)', l)
+            if c:
+                redone[int(c[1]) // 2, int(c[2]) // 2].add(num(c[3]))
+            elif l.startswith('changeblock'):
+                say('block change not understood', f"{m['name']}: {l}")
         warps = []
         for c in (re.match(r'warp_event\s+(-?\d+)\s*,\s*(-?\d+)\s*,\s*(\w+)\s*,\s*(-?\d+)', l) for l in asm):
             if not c:
@@ -490,7 +504,20 @@ def build(src):
             if not (0 <= x < w * 2 and 0 <= y < h * 2):
                 say('warp off the map', f"{m['name']} {x},{y}")
                 e['inert'] = True
-            elif kinds[y][x] not in WARP_KINDS and (x // 2, y // 2) not in redone:
+            elif (x // 2, y // 2) in redone:
+                # the game asks the square as it is NOW: `on` is every value of it that is a warp (engine.js warpAt)
+                here = {(grid[y][x], kinds[y][x])}
+                for b in redone[x // 2, y // 2]:
+                    mt, kind, _ = sh.quads[b][y % 2 * 2 + x % 2]
+                    here.add((mt | (SOLID if sh.ts.wall[kind] else 0), kind))
+                on = sorted({v for v, k in here if k in WARP_KINDS})
+                if set(on) & {v for v, k in here if k not in WARP_KINDS}:
+                    say('a warp and plain ground look alike', f"{m['name']} {x},{y}")
+                if not on:
+                    e['inert'] = True
+                elif len({v for v, _ in here}) > len(on):
+                    e['on'] = on
+            elif kinds[y][x] not in WARP_KINDS:
                 e['inert'] = True
             warps.append(e)
         outside, cave = m['env'] in ('TOWN', 'ROUTE'), m['env'] in ('CAVE', 'DUNGEON')
@@ -505,6 +532,9 @@ def build(src):
               'object_events': [], 'warp_events': warps, 'coord_events': [], 'bg_events': [],
               '_crystal_tileset': m['tileset'], '_crystal_width_blocks': w, '_crystal_height_blocks': h, '_crystal_border_block': m['border'],
               '_source': 'BW3G ' + m['name'], '_fish': m['fish'], '_events_halved': True, '_warp_ids_rebased': True, '_coord_events_injected': True}
+        # a POKeMON CENTER (and the WORLD TOURNAMENT's hall) you walk into from outside is where you wake up from then on
+        if m['tileset'] in ('TILESET_POKECENTER', 'TILESET_BATTLE_TOWER') and any(maps_env.get(e['dest_map']) in ('TOWN', 'ROUTE') for e in warps):
+            mp['_spawn'] = True
         out[m['name']] = (mp, layout, sh, kinds)
     # a warp must have a place to land, and an edge a way back
     byid = {mp['id']: mp for mp, *_ in out.values()}
@@ -554,7 +584,7 @@ def main():
     ims = {s.name: s.files() for s in sheets}
     print(f'{len(out)} maps, {len(sheets)} sheets, biggest {max(len(s.metatiles) for s in sheets)} metatiles / {max(len(s.tiles) for s in sheets)} tiles')
     warps = [e for mp, *_ in out.values() for e in mp['warp_events']]
-    print('warps:', len(warps), 'of them landing places only:', sum(1 for e in warps if e.get('inert')))
+    print('warps:', len(warps), 'of them landing places only:', sum(1 for e in warps if e.get('inert')), 'and there only while their block is:', sum(1 for e in warps if 'on' in e))
     for (k, w), n in sorted(problems.items()):
         print(f'  ? {k}: {w}' + (f' (x{n})' if n > 1 else ''))
     if a.preview:

@@ -16,6 +16,7 @@ import { battle, blockers, cutscene, dialog, encounters, hud, items, npcs, playe
 import { roamerHere, shoalWarp, startRoamerBattle } from './ow_features.js';
 import { checkAwakeningTrigger } from './ow_legendaries.js';
 import { checkRingScene } from './ow_rings.js';
+import { checkUnovaCall } from './ow_unova.js';
 import { maybePortalTutorial, tmMoveId } from './ow_menukeys.js';
 import { hillWarp } from './ow_minigames.js';
 import { spawnStepFx } from './ow_render.js';
@@ -642,6 +643,8 @@ function afterStep() {
 	try { if (!cutscene.blocking) checkAwakeningTrigger(); } catch (e) { console.warn('[awakening] step trigger failed', e); if (cutscene.blocking) cutscene.stop(); }
 	// SINNOH is won: HOOPA lets go of the rings (ow_rings.js)
 	if (checkRingScene()) return;
+	// a phone call one of UNOVA's scenes left to come (ow_unova.js)
+	if (checkUnovaCall()) return;
 	// a static legendary sitting on this tile
 	if (!cutscene.blocking && !battle.blocking && checkLegendaryTrigger()) return;
 	// trainer sight lines take priority over grass

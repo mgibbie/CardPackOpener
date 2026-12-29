@@ -18,6 +18,7 @@ import { askText } from '../site/osk.js';
 import { saveParty } from './party.js';
 import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 import { sfx } from './sound.js';
+import { localDay } from './time_events.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { contestKey, contestMenu, unownDex, unownDexKey } from './ow_venues.js';
 import { blender, blenderKey } from './minigames/blender/blender.js';
@@ -211,7 +212,21 @@ export function maybePortalTutorial(qb) {
 		+ 'GYM badges now come in THIRDS — you must beat this tier’s GYM in ALL THREE regions before the next one opens anywhere.\n\n'
 		+ 'Look for the glowing PORTAL pad beside any GYM town’s POKeMON CENTER. It flies you to the other regions’ same-tier GYM towns. Beat their GYMS, then come back to advance!');
 }
-export const shopMenu = { open: false, idx: 0, mode: 'buy', fromScript: false };
+// (`only` = a script's own list, which is then all it sells; `prices` = its own prices, UNOVA's)
+export const shopMenu = { open: false, idx: 0, mode: 'buy', fromScript: false, only: null, prices: null };
+// A bargain below what we buy the thing back for would be endless money: such a one is sold once a day.
+const boughtVar = id => 'VAR_BARGAIN_DAY_' + id;
+function buyHere(id) {
+	const p = shopMenu.prices?.[id];
+	if (p == null) return Bag.buy(id) ? `Bought ${Bag.ITEMS[id].name}!` : null;
+	if (!Bag.ITEMS[id]) return null;
+	const bargain = p < sellPrice(id);
+	if (bargain && Story.getVar(boughtVar(id)) === localDay()) return 'SOLD OUT';
+	if (!Bag.spend(p)) return null;
+	Bag.addItem(id);
+	if (bargain) Story.setVar(boughtVar(id), localDay());
+	return `Bought ${Bag.ITEMS[id].name}!`;
+}
 // items the mart will buy back (must have a price); sell yields half
 export function sellList() {
 	return Object.entries(Bag.getBag())
@@ -322,9 +337,9 @@ function shopKey(k) {
 	if (k === 'z' || k === 'Enter') {
 		if (shopMenu.mode === 'buy') {
 			const id = shopStockNow()[shopMenu.idx];
-			const bought = Bag.buy(id);
-			sfx(bought ? 'money' : 'ui_denied');
-			shopMenu.flash = bought ? `Bought ${Bag.ITEMS[id].name}!` : 'Not enough money!';
+			const bought = buyHere(id), soldOut = bought === 'SOLD OUT';
+			sfx(bought && !soldOut ? 'money' : 'ui_denied');
+			shopMenu.flash = soldOut ? 'Sold out! There is another tomorrow.' : bought || 'Not enough money!';
 		} else {
 			const entry = sellList()[shopMenu.idx];
 			if (entry) {
@@ -339,7 +354,7 @@ function shopKey(k) {
 		}
 	}
 	if (k === 'x' || k === 'Escape') {
-		shopMenu.open = false;
+		shopMenu.open = false; shopMenu.only = null; shopMenu.prices = null;
 		// a script-opened mart (clerk `openmart`) resumes its script on close
 		if (shopMenu.fromScript) { shopMenu.fromScript = false; cutscene.resume(); }
 	}
@@ -417,7 +432,17 @@ function castRod(id, item) {
 		return;
 	}
 	// 60% the fish bites; the rod tier decides which slot band you can hook (encounters.fish)
-	const hit = Math.random() <= 0.6 ? encounters.fish(world.current.map.id, item.tier) : null;
+	const waters = encounters.data?.[world.current.map.id]?.fishing;   // (UNOVA's waters each have a bite chance of their own)
+	const luck = Math.random();
+	// (and there a line that hooks nothing may still bring something up: one thing for each rod)
+	const find = waters?.finds && luck > waters.rate / 100 && luck <= waters.upto / 100 ? waters.finds[item.tier - 1] : null;
+	if (find) {
+		Bag.addItem(find);
+		sfx('item_get');
+		dialog.open(`You cast the ${item.name}...\n\nYou fished up a ${Bag.ITEMS[find].name}!`);
+		return;
+	}
+	const hit = luck <= (waters?.raw ? waters.rate / 100 : 0.6) ? encounters.fish(world.current.map.id, item.tier) : null;
 	if (!hit) { dialog.open(`You cast the ${item.name}...\n\nNot even a nibble.`); return; }
 	hit.method = 'fish'; // so LURE BALL knows this was a hooked catch
 	dialog.open(`You cast the ${item.name}...\n\nOh! A bite!`, () => startWildBattle(hit));
@@ -783,7 +808,7 @@ export function pressKey(k) {
 	if (betsPanelOpen()) return;   // (a spectator's Bets panel is open: it has the keys and the controller, ow_bets.js)
 	// the little sounds: every open menu ticks, confirms and cancels audibly —
 	// one hook covers all of them; battle and dialog beep from their own paths
-	if (!dialog.blocking && !battle.blocking && !cutscene.blocking && canvasMenuOpen()) {
+	if (!dialog.blocking && !battle.blocking && (!cutscene.blocking || S.scriptMenu) && canvasMenuOpen()) {
 		if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k)) sfx('ui_move');
 		else if (k === 'z' || k === 'Enter') sfx('ui_select');
 		else if (k === 'x' || k === 'Escape') sfx('ui_cancel');
@@ -822,7 +847,8 @@ export function pressKey(k) {
 	// scripted fight is keyboard/A-B-dead (only direct taps on the battle's own
 	// buttons worked — the pointer handlers already check battle first).
 	if (battle.blocking) { battle.key(k); return; }
-	if (cutscene.blocking) return; // a running cutscene swallows all other input
+	// a running cutscene swallows all other input (but for a menu of the game its script has opened, ow_unova.js)
+	if (cutscene.blocking && !(S.scriptMenu && (canvasMenuOpen() || evolution.blocking))) return;
 	if (evolution.blocking) { evolution.key(k); return; }
 	if (pvp.blocking) { pvp.key(k); return; }
 	if (factorySpec.blocking) { factorySpec.key(k); return; }

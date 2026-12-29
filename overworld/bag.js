@@ -286,7 +286,7 @@ export const ITEMS = {
 	fullincense: { name: 'FULL INCENSE', price: 2000, kind: 'misc' },
 	luckincense: { name: 'LUCK INCENSE', price: 2000, kind: 'misc' },
 	pureincense: { name: 'PURE INCENSE', price: 2000, kind: 'misc' },
-	bigroot:     { name: 'BIG ROOT',     price: 1000, kind: 'misc' },
+	bigroot:     { name: 'BIG ROOT',     price: 1000, kind: 'held', held: { drainBoost: 1.3 } },   // draining moves and LEECH SEED heal its holder 1.3x
 	gripclaw:    { name: 'GRIP CLAW',    price: 1000, kind: 'misc' },
 	ironball:    { name: 'IRON BALL',    price: 1000, kind: 'misc' },
 	laggingtail: { name: 'LAGGING TAIL', price: 1000, kind: 'misc' },
@@ -310,6 +310,26 @@ export const ITEMS = {
 	dowsingmachine: { name: 'DOWSING MCHN', price: 0, kind: 'key' },
 	pokeradar:   { name: 'POKe RADAR',   price: 0, kind: 'key' },
 	journal:     { name: 'JOURNAL',      price: 0, kind: 'key' },
+	// UNOVA's: what its scripts, item balls and shops hand over that no other region has. The two evolution items
+	// carry their own evolutions (addItemEvos, below); the rocks make the weather their holder calls last 8 turns;
+	// the AIR BALLOON keeps GROUND moves off until a hit pops it; the ZOOM LENS helps whoever moves second. METAL
+	// POWDER and MIRACLEBERRY are only held by its trainers' POKeMON.
+	boardingpass:{ name: 'BOARDING PASS', price: 0, kind: 'key' },   // the planes at MISTRALTON and LENTIMAS
+	memberscard: { name: 'MEMBERS CARD', price: 0, kind: 'key' },    // the mall's top floor
+	datadisk:    { name: 'DATA DISK',    price: 0, kind: 'key' },
+	coverfossil: { name: 'COVER FOSSIL', price: 0, kind: 'key' },
+	plumefossil: { name: 'PLUME FOSSIL', price: 0, kind: 'key' },
+	casteliacone:{ name: 'CASTELIACONE', price: 100, kind: 'cure', cures: 'any' },
+	shellstone:  { name: 'SHELL STONE',  price: 2100, kind: 'stone', evolves: { karrablast: 'escavalier', shelmet: 'accelgor' } },
+	magicribbon: { name: 'MAGIC RIBBON', price: 3000, kind: 'stone', evolves: { eevee: 'sylveon' } },
+	damprock:    { name: 'DAMP ROCK',    price: 200, kind: 'held', held: { weatherRock: 'rain' } },
+	heatrock:    { name: 'HEAT ROCK',    price: 200, kind: 'held', held: { weatherRock: 'sun' } },
+	smoothrock:  { name: 'SMOOTH ROCK',  price: 200, kind: 'held', held: { weatherRock: 'sand' } },
+	icyrock:     { name: 'ICY ROCK',     price: 200, kind: 'held', held: { weatherRock: 'hail' } },
+	airballoon:  { name: 'AIR BALLOON',  price: 2000, kind: 'held', held: { airBalloon: true } },
+	zoomlens:    { name: 'ZOOM LENS',    price: 200, kind: 'held', held: { zoomLens: 1.2 } },
+	metalpowder: { name: 'METAL POWDER', price: 10,  kind: 'held', held: { dittoDef: 1.5 } },
+	miracleberry:{ name: 'MIRACLEBERRY', price: 150, kind: 'held', held: { cure: 'any' } },
 
 	// ---- the long tail the three decomps hand out ----
 	// specialty balls (catch rate follows the ball's usual role; the situational
@@ -375,6 +395,7 @@ export const ITEMS = {
 	xdefend:     { name: 'X DEFEND',   price: 550,  kind: 'xitem', boost: { def: 1 } },
 	xspeed:      { name: 'X SPEED',    price: 350,  kind: 'xitem', boost: { spe: 1 } },
 	xspecial:    { name: 'X SPECIAL',  price: 350,  kind: 'xitem', boost: { spa: 1 } },
+	xspdef:      { name: 'X SP. DEF',  price: 350,  kind: 'xitem', boost: { spd: 1 } },
 	xaccuracy:   { name: 'X ACCURACY', price: 950,  kind: 'xitem', boost: { acc: 1 } },
 	direhit:     { name: 'DIRE HIT',   price: 650,  kind: 'xitem', crit: true },
 	guardspec:   { name: 'GUARD SPEC.', price: 700, kind: 'xitem', guard: true },
@@ -455,6 +476,12 @@ export const ITEMS = {
 	hm7: { name: 'HM07 WATERFALL',  price: 0, kind: 'hm' },
 	hm8: { name: 'HM08 DIVE',       price: 0, kind: 'hm' },
 	hmrockclimb: { name: 'HM ROCK CLIMB', price: 0, kind: 'hm' },   // SINNOH's own (items.js CODE_ITEM_BALLS: ROUTE 217)
+	// UNOVA's five, named by their move: listed so that teaching one never uses it up
+	hmcut:       { name: 'HM CUT',       price: 0, kind: 'hm' },
+	hmfly:       { name: 'HM FLY',       price: 0, kind: 'hm' },
+	hmsurf:      { name: 'HM SURF',      price: 0, kind: 'hm' },
+	hmstrength:  { name: 'HM STRENGTH',  price: 0, kind: 'hm' },
+	hmwaterfall: { name: 'HM WATERFALL', price: 0, kind: 'hm' },
 
 	// vitamins — +10 EVs in one stat (252/stat, 510 total; stats fold in on recalc)
 	hpup:    { name: 'HP UP',    price: 4900, kind: 'vitamin', stat: 'hp' },
@@ -509,7 +536,26 @@ export const ITEMS = {
 	tmbulkup:        { name: 'TM BULK UP',        price: 2500, kind: 'tm' },
 	tmroost:         { name: 'TM ROOST',          price: 2000, kind: 'tm' },
 	tmstealthrock:   { name: 'TM STEALTH ROCK',   price: 2500, kind: 'tm' },
+	// sold only in UNOVA (NIMBASA's TM shop, the mall): a counter needs a name and a price
+	tmreflect:       { name: 'TM REFLECT',        price: 2000, kind: 'tm' },
+	tmlightscreen:   { name: 'TM LIGHT SCREEN',   price: 2000, kind: 'tm' },
+	tmbulldoze:      { name: 'TM BULLDOZE',       price: 2500, kind: 'tm' },
+	tmblizzard:      { name: 'TM BLIZZARD',       price: 5000, kind: 'tm' },
+	tmthunder:       { name: 'TM THUNDER',        price: 5000, kind: 'tm' },
+	tmfireblast:     { name: 'TM FIRE BLAST',     price: 5000, kind: 'tm' },
+	tmhyperbeam:     { name: 'TM HYPER BEAM',     price: 7500, kind: 'tm' },
 };
+
+// Evolutions an item brings with it (`evolves: { species: target }`), laid over the species data when a battle
+// loads it. Only added, never replaced: the LINKING CORD still works on KARRABLAST and SHELMET.
+export function addItemEvos(data) {
+	for (const [param, it] of Object.entries(ITEMS)) for (const [from, target] of Object.entries(it.evolves || {})) {
+		if (!data?.species?.[from] || !data.species[target]) continue;
+		const ext = (data.extra ||= {})[from] ||= {};
+		if (!(ext.evos ||= []).some(e => e.type === 'item' && e.param === param)) ext.evos.push({ type: 'item', param, target });
+	}
+	return data;
+}
 
 // MEGA EVOLUTION (mega.js): the KEY STONE (the 8th gym leader hands it over,
 // ow_mega.js), a MEGA STONE per Mega (held; battle.js reads `megaStone` — sold at
