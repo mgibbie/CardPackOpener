@@ -441,7 +441,9 @@ export function interact() {
 	if (!svc && !world.current?.map?._crystal_tileset && world.behaviorAt(fx, fy) === MB_PC
 		&& !(world.current?.map?.bg_events || []).some(b => b.x === fx && b.y === fy)) svc = 'pc';
 	if (svc === 'ferry') {
-		const who = npcs.list.find(n => (n.covers ? n.covers(fx, fy) : n.tx === fx && n.ty === fy));
+		// (somebody with nothing to say, script 0x0, answers for nobody: Slateport's ARCHIE stands on the attendant's own
+		// tile, and the list's order is the order the pictures came in)
+		const who = npcs.list.find(n => n.ev?.script && n.ev.script !== '0x0' && (n.covers ? n.covers(fx, fy) : n.tx === fx && n.ty === fy));
 		if (who && who.ev?.script && !/Ferry|Gangway|Sailor/i.test(who.ev.script)) svc = null;
 		// OLIVINE PORT is Crystal's own harbor: its sailors ARE the S.S. AQUA's crew,
 		// with the decomp's boarding script (ticket check, the trip). The ferry's
