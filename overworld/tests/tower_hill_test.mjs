@@ -82,7 +82,13 @@ try {
 		}
 		return { ...(await now()), menus, said: await page.evaluate(() => window.__say) };
 	};
-	const press = async k => { await page.keyboard.down(k); await sleep(120); await page.keyboard.up(k); await sleep(500); };
+	/** Hold a key till the game has taken it: you set off, or twenty frames went by. (Timed in ms, a press fell between two frames of a busy machine.) */
+	const hold = async k => {
+		await page.keyboard.down(k);
+		await page.evaluate(() => new Promise(done => { const p = window.__ow.player, x = p.tx, y = p.ty; let n = 0; const f = () => (p.moving || p.tx !== x || p.ty !== y || ++n > 20 ? done() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
+		await page.keyboard.up(k);
+	};
+	const press = async k => { await hold(k); await sleep(500); };
 	const tower = () => page.evaluate(() => { const t = window.__ow.tower?.(); return t ? JSON.parse(JSON.stringify(t)) : null; });
 	const people = () => page.evaluate(() => window.__ow.npcs.list.filter(n => !n.hidden).map(n => ({ gfx: decodeURI(n.img?.src || '').split('/').pop().replace(/\W.*/, ''), at: [n.tx, n.ty] })));
 	const fights = () => page.evaluate(() => window.__fights.splice(0));

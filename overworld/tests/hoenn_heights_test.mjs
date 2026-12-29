@@ -38,7 +38,7 @@ const shoot = async (page, name) => { if (!SHOTS) return; fs.mkdirSync(SHOTS, { 
 const step = async (page, k, wait = 500) => { await page.keyboard.down(k); await sleep(90); await page.keyboard.up(k); await sleep(wait); };
 const where = page => page.evaluate(() => { const p = window.__ow.player; return { at: [p.tx, p.ty], facing: p.facing, surfing: p.surfing, moving: p.moving, map: window.__ow.world.current.name }; });
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const quiet = page => page.evaluate(() => { const ow = window.__ow; ow.encounters.roll = () => null; ow.trainers.checkSight = () => false; for (const t of ow.trainers.list) if ('range' in t) t.range = 0; });
+const quiet = page => page.evaluate(() => { const ow = window.__ow; ow.encounters.roll = () => null; ow.trainers.checkSight = () => false; for (const t of ow.trainers.list) if ('range' in t) t.range = 0; for (const n of ow.npcs.list) if (n.wander) { n.wander = false; n.tx = n.ty = -99; } });   // (and nobody strolls into the way: ROUTE 110's bridge has a man who does)
 const say = page => page.evaluate(() => document.querySelector('#hud')?.textContent || '');
 const go = (page, url) => page.goto(`http://localhost:${PORT}/overworld/index.html${url}`, { waitUntil: 'domcontentloaded' }).then(() => ready(page));
 
@@ -57,8 +57,14 @@ try {
 	const put = (map, x, y, o = {}) => page.evaluate(async (map, x, y, o) => { const ow = window.__ow, p = ow.player; if (ow.world.current.name !== map) await ow.moveToMap(map, x, y); p.surfing = !!o.surf; p.biking = !!o.bike; p.setTile(x, y); if (o.h) p.elev = o.h; p.facing = o.facing || 'down'; }, map, x, y, o).then(() => sleep(700)).then(() => quiet(page));
 	const still = async () => { for (let i = 0; i < 60; i++) { const a = await where(page); await sleep(150); const b = await where(page); if (same(a, b) && !b.moving) return b; } return where(page); };
 	const K = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
+	/** Hold a key till the game has taken it: you set off, or twenty frames went by. (Timed in ms, a press fell between two frames of a busy machine.) */
+	const hold = async k => {
+		await page.keyboard.down(k);
+		await page.evaluate(() => new Promise(done => { const p = window.__ow.player, x = p.tx, y = p.ty; let n = 0; const f = () => (p.moving || p.tx !== x || p.ty !== y || ++n > 20 ? done() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
+		await page.keyboard.up(k);
+	};
 	/** Press a way until you stand on a new tile, or are plainly refused (the first press may only turn you). */
-	const walk = async ways => { let at = await still(); for (const w of ways.split(' ')) for (let i = 0; i < 3; i++) { const was = at; await page.keyboard.down(K[w]); await sleep(110); await page.keyboard.up(K[w]); at = await still(); if (!same(at.at, was.at) || at.map !== was.map) break; } return at; };
+	const walk = async ways => { let at = await still(); for (const w of ways.split(' ')) for (let i = 0; i < 3; i++) { const was = at; await hold(K[w]); at = await still(); if (!same(at.at, was.at) || at.map !== was.map) break; } return at; };
 
 	// ===== 1. cliffs =====
 	await put('Route114', 14, 52); let at = await walk('down');
@@ -70,6 +76,8 @@ try {
 	await put('Route119', 13, 83); at = await walk('down down down'); A(same(at.at, [13, 86]), 'ROUTE 119: the path runs on under the bridge', at);
 	await put('Route119', 13, 83); at = await walk('down left'); A(same(at.at, [13, 84]), '...and under it you cannot step up onto the bridge', at);
 	at = await walk('right'); A(same(at.at, [13, 84]), '...on either side', at);
+	const stroll = await page.evaluate(() => { const ow = window.__ow, n = Object.assign(Object.create(ow.npcs.list[0]), { tx: 13, ty: 84, homeX: 13, homeY: 84, rangeX: 3, rangeY: 3, ev: { elevation: ow.player.elev } }), c = { world: ow.world, occupied: () => false }; return [n.canStep(12, 84, c, 'left'), n.canStep(14, 84, c, 'right'), n.canStep(13, 85, c, 'down')]; });
+	A(same(stroll, [false, false, true]), '...nor does anybody who strolls about there', stroll);
 	await put('Route119', 11, 84); at = await walk('right right right right'); A(same(at.at, [15, 84]), 'the bridge itself is walked straight over', at);
 	at = await walk('left left up'); A(same(at.at, [13, 84]), '...and nobody drops off its side', at);
 
