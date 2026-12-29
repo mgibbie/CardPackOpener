@@ -104,6 +104,7 @@ for c in j['cells']:
     if c['pose'] == 'front': box(c, 5, 7, 13, 13, SKIN); box(c, 6, 9, 7, 11, INK); box(c, 11, 9, 12, 11, INK)
     if s: box(c, 3, 7, 9, 13, SKIN); box(c, 5, 9, 6, 11, INK)
     box(c, 3, 15, 15, 23, INK); box(c, 4, 15, 14, 22, coat)              # the body
+    box(c, 4, 19, 14, 21, (110, 182, 38))                                # a leaf-green belt: green, but not the page's
     for x in ((4, 10) if not s else (6,)): box(c, x, 23, x + 5, 30, INK); box(c, x + 1, 23, x + 4, 29, SHOE)
     a[c['y'] * b + 4:c['y'] * b + 9, c['x'] * b + 2:c['x'] * b + 7] = (200, 0, 200)       # the crumb
 g = (a == (0, 255, 0)).all(-1); a = np.where(g[..., None], a, np.clip(a + noise.integers(-5, 6, a.shape), 0, 255))
@@ -119,7 +120,7 @@ for n in ('ann', 'bob'):
     r = o[n] = {'poses': {}}
     for p in ('front', 'back', 'side'):
         f = np.array(Image.open(f'{folder}/{n}.{p}.png').convert('RGBA')); k = f[..., 3] > 0; q = f[k][:, :3].astype(int)
-        r['poses'][p] = {'size': [f.shape[1], f.shape[0]], 'green': int(((q[:, 1] > 200) & (q[:, 0] < 60)).sum()), 'crumb': int(((q[:, 0] > 150) & (q[:, 1] < 40) & (q[:, 2] > 150)).sum()),
+        r['poses'][p] = {'size': [f.shape[1], f.shape[0]], 'green': int(((q[:, 1] > 200) & (q[:, 0] < 60)).sum()), 'leaf': int(((q[:, 1] > 165) & (q[:, 1] < 200) & (q[:, 0] > 90) & (q[:, 0] < 130)).sum()), 'crumb': int(((q[:, 0] > 150) & (q[:, 1] < 40) & (q[:, 2] > 150)).sum()),
                          'red': int(((q[:, 0] > 170) & (q[:, 1] < 70)).sum()), 'blue': int(((q[:, 2] > 150) & (q[:, 0] < 70)).sum())}
     im = Image.open(f'{sheets}/{n}.png'); r['mode'] = im.mode; s = np.array(im.convert('RGBA')); k = s[..., 3] > 0; r['size'] = [s.shape[1], s.shape[0]]
     r['colours'] = len(np.unique(s[k][:, :3], axis=0)); c = [s[:, i * 16:i * 16 + 16] for i in range(9)]
@@ -145,6 +146,7 @@ print(json.dumps(o))
 			const ps = Object.values(g.poses), mine = n === 'ann' ? 'red' : 'blue', other = n === 'ann' ? 'blue' : 'red';
 			A(ps.every((q) => q[mine] > 1000 && !q[other]), `${n}: all three figures are ${n}'s own`, JSON.stringify(g.poses));
 			A(ps.every((q) => !q.green && !q.crumb), `${n}: no green and no crumb left on them`, JSON.stringify(g.poses));
+			A(ps.every((q) => q.leaf > 4500), `${n}: leaf-green clothes are not taken for the page (Honey lost her jumper)`, JSON.stringify(g.poses));
 			A(ps.every((q) => Math.abs(q.size[1] - 28 * 16) <= 2), `${n}: as tall as drawn`, JSON.stringify(ps.map((q) => q.size)));
 			A(g.size[0] === 144 && g.size[1] === 32 && g.mode === 'P', `${n}: nine frames of 16x32 in one row, with a palette`, `${g.size} ${g.mode}`);
 			A(g.colours >= 4 && g.colours <= 15, `${n}: 15 colours at most beside clear`, g.colours);
