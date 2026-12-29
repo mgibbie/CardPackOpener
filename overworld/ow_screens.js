@@ -303,7 +303,7 @@ export function startItems() {
 	// carry, so the POKé FLUTE station can play beside Vermilion's SNORLAX
 	if (Story.getFlag('ENGINE_RADIO_CARD')) items.push('RADIO');
 	items.push('TOWN MAP', 'PC');
-	if (!player.surfing) items.push(player.biking ? 'ON FOOT' : 'BIKE');
+	if (!player.mounted) items.push(player.biking ? 'ON FOOT' : 'BIKE');
 	// GAMES: the site's Games switcher (Home and every game), reachable with the
 	// buttons alone — a hold of Esc / Start+Select / the ⚙️ open it too
 	items.push('CARD', 'QUEST', 'REPLAYS', 'SAVE', 'OPTION', 'GAMES', 'EXIT');   // (REPLAYS: your battles, to watch again: ow_battletape.js)

@@ -5,7 +5,7 @@ import * as MP from '../battlecards/mpmode.js';
 import * as Badges from './badges.js';
 import * as Bag from './bag.js';
 import * as BUI from './ow_menuskin.js';   // the menus' Balatro-style kit (battleui's API; the battle scene keeps battleui.js)
-import { META, getImage } from './engine.js';
+import { META, diveBob, getImage } from './engine.js';
 import { battle, dialog, player, pvp, sctx, world } from './ow_core.js';
 import { anyMenuOpen, menuChrome } from './ow_menus.js';
 import { S } from './ow_state.js';
@@ -569,6 +569,8 @@ export async function enterMatch(matchId, spectator, matchObj, side) {
 // ---------- multiplayer presence & visiting ----------
 let friendSprite = null; // green_normal.png, loaded lazily for friend ghosts
 getImage('data/sprites/green_normal.png').then(img => { friendSprite = img; }).catch(() => {});
+let friendDive = null;   // ...and under water (tools/gen_diver.py)
+getImage('fx/green_dive.png').then(img => { friendDive = img; }).catch(() => {});
 // every friend currently standing on my map, rendered as a live ghost
 export const ghosts = new Map(); // username -> { tx, ty, facing, px, py }
 
@@ -803,11 +805,13 @@ export function drawFriendGhosts(ctx, camX, camY) {
 		const mirror = g.facing === 'right';
 		const frameX = { down: 0, up: 1, left: 2, right: 2 }[g.facing] * 16;
 		ctx.save();
-		const x = Math.round(g.px - camX), y = Math.round(g.py - 16 - camY + bob);
-		if (mirror) { ctx.translate(x + 16, y); ctx.scale(-1, 1); }
-		else ctx.translate(x, y);
+		const dive = world.underwater && friendDive, side = dive ? 8 : 0;
+		const x = Math.round(g.px - camX), y = Math.round(g.py - 16 - camY + (dive ? diveBob() : bob));
+		if (mirror) { ctx.translate(x + 16 + side, y); ctx.scale(-1, 1); }
+		else ctx.translate(x - side, y);
 		ctx.globalAlpha = 0.92;
-		ctx.drawImage(friendSprite, frameX, 0, 16, 32, 0, 0, 16, 32);
+		if (dive) ctx.drawImage(friendDive, frameX * 2, 0, 32, 32, 0, 0, 32, 32);
+		else ctx.drawImage(friendSprite, frameX, 0, 16, 32, 0, 0, 16, 32);
 		ctx.restore();
 		ctx.fillStyle = '#fff';
 		ctx.font = '6px monospace';

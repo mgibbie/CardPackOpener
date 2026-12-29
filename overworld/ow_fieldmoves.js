@@ -57,7 +57,7 @@ import {
 // water, so surfing dismounts it.
 const BIKES = ['bicycle', 'machbike', 'acrobike'];
 export function toggleBike() {
-	if (S.loading || player.moving || player.surfing) return;
+	if (S.loading || player.moving || player.mounted) return;
 	// you need to OWN a bike now (getting off always works) — the shops in
 	// Goldenrod, Mauville, and Cerulean hand out free promotional ones
 	if (!player.biking && !BIKES.some(b => Bag.count(b) > 0)) {
