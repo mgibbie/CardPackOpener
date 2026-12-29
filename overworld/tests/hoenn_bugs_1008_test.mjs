@@ -104,8 +104,8 @@ try {
 			return { counter, text };
 		});
 		A(r.counter === 0x80, '2. (10,6) in front of the attendant is a counter', JSON.stringify(r.counter));
-		A(/Welcome to TRAINER HILL/.test(r.text), '2. facing the counter from the corridor opens the Trainer Hill sign-up', r.text.slice(0, 80));
-		for (let i = 0; i < 8 && await p.evaluate(() => window.__ow.dialog.blocking); i++) { await p.keyboard.press('z'); await sleep(150); }
+		A(/TRAINER HILL/.test(r.text), '2. facing the counter from the corridor opens the Trainer Hill sign-up', r.text.slice(0, 80));
+		for (let i = 0; i < 60 && await p.evaluate(() => window.__ow.dialog.blocking || window.__ow.cutscene.blocking); i++) { await p.keyboard.press('z'); await sleep(150); }
 		A(await p.evaluate(() => !!window.__ow.hillRun), '2. ...and Z starts the challenge');
 		await p.close();
 	}

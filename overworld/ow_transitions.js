@@ -5,6 +5,8 @@ import { applySubvarFix } from './subvar_fix.js';
 import { scriptVarPatches } from './crystal_scriptvar.js';
 import { mapLayoutPatches } from './maplayout.js';
 import { hoennPatches } from './hoenn_lost.js';
+import { inTower, towerPatches } from './trainer_tower.js';
+import { withHill } from './trainer_hill.js';
 import { sinnohBorrowed, sinnohPatches, sinnohStrings } from './sinnoh_lost.js';
 import { phoneScriptOverrides } from './phone.js';
 import { frontierStrings, withFrontier } from './ow_frontier_town.js';
@@ -65,6 +67,9 @@ export async function loadMapScripts(stem) {
 		// (their intros showed "...").
 		const first = stem.replace(/_(B\d+F|\d+F)$/, '_1F');
 		if (first !== stem) str = { ...(await getJSON(`data/strings/${first}.json`).catch(() => ({}))), ...str };
+		// ...and the TRAINER TOWER and TRAINER HILL keep all of theirs in the lobby's
+		const lobby = inTower(stem) ? 'TrainerTower_Lobby' : /^TrainerHill_/.test(stem) ? 'TrainerHill_Entrance' : stem;
+		if (lobby !== stem) str = { ...(await getJSON(`data/strings/${lobby}.json`).catch(() => ({}))), ...str };
 		const lent = await sinnohBorrowed(stem, getJSON, choicePatches);   // (Hoenn's own words, where a SINNOH script goes on into a Hoenn map's)
 		scriptCache.set(stem, { scr: { ...lent.scr, ...scr }, str: { ...lent.str, ...str } });
 	}
@@ -83,8 +88,9 @@ export async function loadMapScripts(stem) {
 	// + each label's restored multichoice (choice.js; a map's own copy still wins
 	// over the shared one) + the PHONE's restored trainer scripts
 	// + the decomp's label fall-through (fallthrough.js: the leaders' TMs)
-	S.mapScripts = applySubvarFix(applyFallthrough(stem, applySailFix(withFrontier(stem, { ...sharedScripts, ...sharedChoicePatches(), ...(c.scr || {}), ...scriptVarPatches(stem), ...choicePatches(stem), ...pickPatches(stem, c.scr || {}), ...hoennPatches(stem), ...mapLayoutPatches(stem), ...sinnohPatches(stem, c.scr || {}), ...phoneScriptOverrides(stem) })), !!world.current?.map?._crystal_tileset));
+	S.mapScripts = applySubvarFix(applyFallthrough(stem, applySailFix(withFrontier(stem, { ...sharedScripts, ...sharedChoicePatches(), ...(c.scr || {}), ...scriptVarPatches(stem), ...choicePatches(stem), ...pickPatches(stem, c.scr || {}), ...hoennPatches(stem), ...mapLayoutPatches(stem), ...towerPatches(stem), ...sinnohPatches(stem, c.scr || {}), ...phoneScriptOverrides(stem) })), !!world.current?.map?._crystal_tileset));
 	S.mapStrings = { ...(c.str || {}), ...pickStrings(stem, c.str || {}), ...sinnohStrings(stem), ...frontierStrings(stem) };
+	withHill(stem, S.mapScripts);   // TRAINER HILL's own commands
 	// SINNOH: someone who joined you on another map still has what they say there
 	const pal = partnerNow();
 	if (pal?.script && pal.map && pal.map !== stem && !S.mapScripts[pal.script]) {

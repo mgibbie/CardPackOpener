@@ -56,9 +56,12 @@ class NPC {
 		this.stepParity = 0;
 	}
 
-	canStep(nx, ny, ctx) {
+	canStep(nx, ny, ctx, dir = null) {
 		if (Math.abs(nx - this.homeX) > this.rangeX || Math.abs(ny - this.homeY) > this.rangeY) return false;
 		if (!ctx.world.isPassable(nx, ny)) return false;
+		// cliffs, a bridge's side and walls along a tile's edge hold for them as for you (engine.js)
+		const at = ctx.world.elevationAt?.(this.tx, this.ty) || 0, h = at && at !== 15 ? at : Number(this.ev?.elevation) || 0;
+		if (dir && (ctx.world.wallBetween?.(this.tx, this.ty, dir) || ctx.world.heightBlocked?.(this.tx, this.ty, dir, h))) return false;
 		if (ctx.world.warpAt(nx, ny)) return false; // don't wander into doors
 		if (ctx.occupied(nx, ny, this)) return false;
 		return true;
@@ -98,7 +101,7 @@ class NPC {
 			this.facing = dir;
 			const [dx, dy] = DIRS[dir];
 			const nx = this.tx + dx, ny = this.ty + dy;
-			if (this.canStep(nx, ny, ctx)) {
+			if (this.canStep(nx, ny, ctx, dir)) {
 				this.moveFrom = [this.px, this.py];
 				this.moveTo = [nx * META, ny * META];
 				this.moveT = 0;
@@ -204,7 +207,7 @@ export class NPCs {
 	// (items.js obstacles, props). Shared by loadForMap and spawn.
 	async build(ev) {
 		if (itemsOwns(ev.graphics_id)) return null;          // items.js draws and drives these
-		const look = /^Sinnoh/.test(this.world.current?.name || '') ? objectGfx(ev) : ev.graphics_id;
+		const look = /^(Sinnoh|TrainerTower)/.test(this.world.current?.name || '') ? objectGfx(ev) : ev.graphics_id;
 		const deco = this.decoSprite && this.decoSprite(ev);
 		if (deco) { const n = new NPC(ev, deco.img); n.deco = deco; return n; }
 		// a scripted FOSSIL object — FireRed's Mt. Moon B2F DOME / HELIX pair, which

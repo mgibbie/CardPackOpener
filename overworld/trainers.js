@@ -148,10 +148,10 @@ function standInSheet(w, h) {
 	catch (e) { return { width: w, height: h }; }
 }
 // A sheet's frame: 16x32 for people, 16x16 for small children; nine SQUARE frames side by side for the wide ones
-// (SINNOH's POKéMON, 32 or 64 wide, and three of its people), which were all cut at 16 and drew a sliver of the first.
+// (SINNOH's POKéMON, 32 or 64 wide, and three of its people; KANTO's BIKERS have a tenth), which were all cut at 16 and drew a sliver of the first.
 export function sheetCell(img) {
 	const w = img?.width || 0, h = img?.height || 0;
-	return h >= 32 && w === h * 9 ? [h, h] : [16, Math.min(32, h || 32)];
+	return h >= 32 && (w === h * 9 || w === h * 10) ? [h, h] : [16, Math.min(32, h || 32)];
 }
 export const sheetFrames = img => Math.floor((img?.width || 0) / sheetCell(img)[0]);
 // one frame, its feet on the tile at (px, py) and centred on it

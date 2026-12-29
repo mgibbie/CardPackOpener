@@ -12,6 +12,8 @@ import { SINNOH_NEW_GAME_FLAGS } from './sinnoh_newgame.js';
 import { runSinnohSpecial } from './ow_sinnoh.js';
 import * as Frontier from './frontier.js';
 import { runFrontierSpecial } from './ow_frontier_town.js';
+import { runTowerSpecial } from './trainer_tower.js';
+import { HILL_SCENES, runHillSpecial } from './trainer_hill.js';
 import { runPartySpecial } from './ow_partypick.js';
 import { sinnohDexCounts } from './sinnoh_dex.js';
 import * as Daycare from './daycare.js';
@@ -548,7 +550,7 @@ export async function runMapSetupScripts(isBoot, opts) {
 	world.restoreLockedCells();      // a reloaded map starts from its layout's doors, as the GBA's does
 	ashFalls();                      // ...and ROUTE 113's grass is ashy again (ash.js)
 	const evs = world.current?.map?.object_events || [];
-	const vis = () => evs.map(ev => (Story.objectHiddenByFlag(ev) ? 1 : 0) + (/^Sinnoh/.test(world.current.name) && /GFX_VAR_/.test(ev.graphics_id || '') ? objectGfx(ev) : '')).join('');   // (who a VAR person is, too: ON_TRANSITION dresses them)
+	const vis = () => evs.map(ev => (Story.objectHiddenByFlag(ev) ? 1 : 0) + (/^(Sinnoh|TrainerTower)/.test(world.current.name) && /GFX_VAR_/.test(ev.graphics_id || '') ? objectGfx(ev) : '')).join('');   // (who a VAR person is, too: ON_TRANSITION dresses them)
 	const before = vis();
 	// after the snapshot: the objects it hides (Sky Pillar's sleeping RAYQUAZA) were
 	// loaded with the map, so the reload below must see the change
@@ -657,7 +659,9 @@ export const ZERO_IS_START_VARS = new Set(['VAR_MAP_SCENE_POKEMON_LEAGUE']);
 // League run (ow_progression enterHallOfFame).
 export const ZERO_IS_START_LABELS = new Set(['PokemonLeague_ChampionsRoom_EventScript_EnterRoom',
 	'PokemonLeague_HallOfFame_EventScript_EnterRoom', 'EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame',
-	'PokemonLeague_ChampionRoom_EventScript_EnterRoom', 'PokemonLeague_HallOfFameRoom_EventScript_EnterHallOfFame']);   // (SINNOH's two)
+	'PokemonLeague_ChampionRoom_EventScript_EnterRoom', 'PokemonLeague_HallOfFameRoom_EventScript_EnterHallOfFame',   // (SINNOH's two)
+	'TrainerTower_Lobby_EventScript_Enter', 'TrainerTower_EventScript_EnterFloor',
+	'TrainerHill_Entrance_EventScript_ExitChallenge', 'TrainerHill_Elevator_EventScript_EnterElevator']);
 export function checkOnFrame() {
 	if (cutscene.blocking) return;
 	if (runCrystalEntryScene()) return;
@@ -712,7 +716,7 @@ export const PLOT_BLOCKED = new Set([
 // those rooms would fire a challenge-flow script and warp the player. The whole
 // family is inert; the native implementation owns these buildings.
 export const plotBlocked = label => typeof label === 'string' && (PLOT_BLOCKED.has(label)
-	|| /^(Sn_)?BattleFrontier_/.test(label) || label.startsWith('TrainerHill_')
+	|| /^(Sn_)?BattleFrontier_/.test(label) || (label.startsWith('TrainerHill_') && !HILL_SCENES.has(label))
 	|| /_BattleTent/.test(label));
 export const PLOT_ONESHOT = {
 	MeetMomLeftScript: 'jo_mom', MeetMomRightScript: 'jo_mom',
@@ -1323,6 +1327,7 @@ export function runSpecial(name, store, op) {
 	// SINNOH's own (ow_sinnoh.js): its honey trees, roamers, daily picks, and the scripted wild battles
 	if (/^(Sinnoh(?!ChooseStarter)|SnWild)/.test(name || '')) { const r = runSinnohSpecial(name, set); if (r !== undefined) return r === null ? undefined : r; }
 	// the Battle Frontier's town (ow_frontier_town.js): its prizes, lounges, tutors and records
+	for (const run of [runTowerSpecial, runHillSpecial]) { const r = run(name, set, op); if (r !== undefined) return r === null ? undefined : r; }
 	{ const r = runFrontierSpecial(name, set); if (r !== undefined) return r === null ? undefined : r; }
 	// "Which POKeMON?" and what is then done with it (ow_partypick.js)
 	{ const r = runPartySpecial(name, set, localStorage.getItem('magepunk_name') || 'PLAYER'); if (r !== undefined) return r === null ? undefined : r; }

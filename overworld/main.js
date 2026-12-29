@@ -6,6 +6,7 @@ import { choiceMenu, loadChoiceData } from './choice.js';
 import { loadFallthroughData } from './fallthrough.js';
 import { loadMapLayoutData } from './maplayout.js';
 import { loadHoennLost } from './hoenn_lost.js';
+import { loadTrainerTower, tower, towerMon } from './trainer_tower.js';
 import { loadSinnohLost } from './sinnoh_lost.js';
 import { ELITE_FOUR_SCRIPTS } from './elite_four_scripts.js';
 import { loadCrystalScriptVarData } from './crystal_scriptvar.js';
@@ -763,6 +764,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	await T(loadChoiceData);   // every multichoice the transpile dropped (choice.js)
 	await T(loadFallthroughData);
 	await T(loadHoennLost);       // what HOENN's dropped (hoenn_lost.js)
+	await T(loadTrainerTower);    // SEVEN ISLAND's TRAINER TOWER (trainer_tower.js)
 	await T(loadSinnohLost);      // what SINNOH's importer dropped (sinnoh_lost.js)
 	await T(loadMapLayoutData);   // the decomps' setmaplayoutindex (maplayout.js)   // the decomp's label fall-through (fallthrough.js)
 	await T(loadCrystalScriptVarData);   // Crystal's dropped script-var comparisons (crystal_scriptvar.js)
@@ -1050,7 +1052,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		friendsKey, drawFriendsMenu, refreshFriendBadges, friendAction,
 		KEY_ACTIONS, get keyBinds() { return S.keyBinds; }, translateKey, assignKeyBind, optionsKey,
 		Slots, get slotsMenu() { return slotsMenu; }, slotsKey, drawSlots, crystalSlots, stepCrystalSlots, roulette, stepRoulette,
-		get hillRun() { return S.hillRun; }, set hillRun(v) { S.hillRun = v; }, hillReceptionTalk, hillPrizeTalk, hillWarp, hillPrepFloor, hillGuardAt, startHillBattle, hillGuardsLeft, HILL_FLOORS,
+		get hillRun() { return S.hillRun; }, set hillRun(v) { S.hillRun = v; }, hillReceptionTalk, hillPrizeTalk, hillWarp, hillPrepFloor, hillGuardAt, startHillBattle, hillGuardsLeft, HILL_FLOORS, tower, towerMon,
 		miscEvents, museumBackfill, museumPaintTalk, museumCuratorTalk, drawMuseum, ruinsWordTalk, fossilPick, fossilUnderpassTalk, fossilManiacTalk, generatorTalk, MUSEUM_PAINTINGS, FOSSIL_MONS,
 		useGadget, HM_FIELD, dexList, dexKey, HEADBUTT_MAPS, HEADBUTT_SETS,
 		toggleBike, bikeShopTalk, silphDoorsApply, silphDoorAt, SILPH_DOORS, get fluteState() { return S.fluteState; }, set fluteState(v) { S.fluteState = v; },
