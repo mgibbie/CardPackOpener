@@ -152,5 +152,6 @@ Do ALL of it without asking questions; keep replies phone-short.
 Cloud notes: background commands stop at 30 min, so run the full gate as `run-all.mjs`, then
 `run-all.mjs --resume` until it finishes. Each new cloud session starts fresh: "start setup"
 again (or put `bash tools/cloud/setup.sh` in the environment's setup script so it's cached).
-After adding files to `overworld/data` (and deploying them to magepunk-owdata), refresh the
-list with `node tools/cloud/fetch-owdata.mjs --write-manifest`.
+After changing files in `overworld/data`: `node tools/cloud/stage-owdata.mjs --out <new folder> --write-manifest <files you changed>`, then
+`npx wrangler pages deploy <folder> --project-name=magepunk-owdata --branch=main --commit-dirty=true` (it uploads what is live plus only your files, and
+bundles the later regions' maps: the host holds 20,000 files), and commit the manifest.
