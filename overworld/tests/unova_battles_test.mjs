@@ -19,7 +19,7 @@ const J = f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'));
 globalThis.fetch = async url => { const f = path.join(D, String(url).replace(/^data\//, '')); return fs.existsSync(f) ? new Response(fs.readFileSync(f)) : new Response('', { status: 404 }); };
 const Bag = await import('../bag.js');
 const { Battle, buildMon } = await import('../battle.js');
-const { Encounters } = await import('../encounters.js');
+const { Encounters, moreRows } = await import('../encounters.js');
 
 const every = J('trainer_teams.json'), wilds = J('encounters.json'), index = J('map_index.json');
 const ids = Object.keys(every).filter(k => /^UNOVA_/.test(k)), teams = ids.map(id => ({ id, ...every[id] }));
@@ -100,10 +100,10 @@ A([...land, ...water, ...fishing].every(t => t.raw && t.rate > 0 && t.rate <= 10
 	const enc = new Encounters(); enc.data = wilds;
 	const odd = [];
 	for (const t of [...land, ...water]) for (const phase of ['morning', 'day', 'night']) for (let i = 0; i < 12; i++) {
-		const got = enc.pick(t.map, land.includes(t) ? 'land' : 'water', phase);
-		if (!got || !t.slots.some(s => s.id === got.id)) odd.push(`${t.map} ${phase} ${got?.id}`);
+		const kind = land.includes(t) ? 'land' : 'water', got = enc.pick(t.map, kind, phase);
+		if (!got || ![...t.slots, ...moreRows(t.map, kind, phase)].some(s => s.id === got.id)) odd.push(`${t.map} ${phase} ${got?.id}`);
 	}
-	A(!odd.length, 'only what the table lists comes out, by day and by night (no night guests from other regions)', odd);
+	A(!odd.length, 'only what the table and its rarer rows (encounters_more.js) list comes out, by day and by night (no night guests from other regions)', odd);
 	const dry = fishing.filter(t => [1, 2, 3].some(rod => !enc.fish(t.map, rod)));
 	A(!dry.length, 'every rod catches something wherever there is a fishing table', dry.map(t => t.map));
 }

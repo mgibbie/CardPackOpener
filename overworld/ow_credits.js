@@ -14,7 +14,7 @@ export const CREDITS = [
 		['Tools and help', ['Rangi (Polished Map, Tilemap Studio)', 'FIQ', 'Luna', 'Bloodless']],
 		['Built on', ['pokecrystal, by the pret community']],
 	] },
-	{ title: 'UNOVA\'S PEOPLE', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [
+	{ title: 'PEOPLE OF JOHTO AND UNOVA', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [
 		['Pictures of people', ['Reinhartmax and the FIRE ASH team']],
 	] },
 	{ title: 'KALOS, ALOLA, GALAR', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [

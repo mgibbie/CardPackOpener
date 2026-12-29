@@ -82,7 +82,7 @@ export function ordinaryRows(map, champion = false) {
 export function rollChance(map, kind) {
 	if (kind === 'fishing') return 0.6;
 	const g = enc[map]?.[kind];
-	return !g ? 0.25 : Math.min(1, CRYSTAL_RATE_MAPS.has(map) ? g.rate / 100 : g.rate / 180);
+	return !g ? 0.25 : Math.min(1, CRYSTAL_RATE_MAPS.has(map) || g.raw ? g.rate / 100 : g.rate / 180);
 }
 
 // ---------- every place there is ----------

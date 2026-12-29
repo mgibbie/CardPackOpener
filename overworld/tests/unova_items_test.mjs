@@ -128,7 +128,7 @@ const C = await import('../ow_credits.js');
 const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const shown = flat(JSON.stringify(C.CREDITS));
 const doc = read('Plans/ART_CREDITS.md').split('\n## ').slice(1);
-const promised = doc.flatMap(sec => [...sec.matchAll(/\*\*([^*]+)\*\*/g)].map(m => m[1]).concat([...sec.matchAll(/^- [^:\n]+: (.+)$/gm)].flatMap(m => m[1].replace(/ \([^)]*\)/g, '').split(', '))));
+const promised = doc.flatMap(sec => [...sec.matchAll(/\*\*([^*]+)\*\*/g)].map(m => m[1].replace(/\s+/g, ' ')).concat([...sec.matchAll(/^- [^:\n]+: (.+)$/gm)].flatMap(m => m[1].replace(/ \([^)]*\)/g, '').split(', '))));
 const absent = [...new Set(promised)].filter(n => !shown.includes(flat(n).replace(/^the pret/, 'pret')));
 A(promised.length > 25 && !absent.length, `every maker Plans/ART_CREDITS.md names is on the page (${new Set(promised).size})`, absent);
 for (const per of [0.45, 0.6]) {   // the font's own widths fall between (m6x11plus: about half its size)
