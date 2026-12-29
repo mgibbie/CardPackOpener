@@ -1,0 +1,17 @@
+region SAMPLE after SINNOH
+	# A small region that shows every form once. It is a sample: the kit will not write it into the game.
+	sample
+	arrive Fern Town@square
+	badges FERN BADGE
+	music town sinnoh_MUS_DPP_FLOAROMA ; route sinnoh_MUS_DPP_ROUTE201 ; building sinnoh_MUS_DPP_TWINLEAF
+	music gym sinnoh_MUS_DPP_OREBURGH ; center sinnoh_MUS_DPP_POKECENTER ; mart sinnoh_MUS_DPP_SANDGEM
+	center ground LAYOUT_SINNOH_SANDGEM_TOWN_POKEMON_CENTER_1F nurse @7,2
+	mart ground LAYOUT_SINNOH_SANDGEM_TOWN_MART clerk @1,3
+	picture keeper = policeman
+	cast PIP bug_catcher
+	event letter found "PIP has the letter back"
+	places
+		Fern Town
+		Fern Gym
+		Route 1
+		Route 2

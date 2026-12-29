@@ -1,0 +1,7 @@
+place Route 2              kind route
+	south -> Fern Town
+	sign @13,9 "ROUTE 2. The road ends here, for now."
+	person sinnoh_hiker @9,3, looks around
+		"I walked all the way to the end of the road." "It is a very short road."
+	item Rare Candy @18,3
+	wild grass: BUDEW 50, KRICKETOT 50

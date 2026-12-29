@@ -139,9 +139,13 @@ export const BY_PATH = [
 	// (the map kit is Python, and its tables and example maps are JSON: no suite names them, so their path selects the one that
 	// checks them. A change to only the skill's .md or a picture is in IGNORE and selects nothing.)
 	{ re: /^tools\/mapkit\/|^\.claude\/skills\/map-making\//, suites: ['map_kit_test.mjs'], why: 'the map kit changed: its tables, its example maps and the map-making skill' },
+	// (the region kit reads places written as .txt, and its test compiles the examples in GUIDE.md: see SOURCE_TEXT)
+	{ re: /^tools\/regionkit\/|^tools\/regions\//, suites: ['region_kit_test.mjs'], why: 'the region kit or a region written with it changed' },
 ];
 // never affects a suite
 const IGNORE = [/\.(md|txt|png|jpg|jpeg|gif|webp|svg|ico|wav|mp3|ogg)$/i, /^Plans\//, /^wiki\//, /^\.github\//, /^docs?\//];
+// ...but these text files are source: a region's places, and the guide whose examples the kit's test compiles
+const SOURCE_TEXT = /^tools\/regions\/.*\.txt$|^tools\/regionkit\/.*\.(txt|md)$/;
 // identifiers too generic to select on
 const STOP = new Set(['function', 'const', 'return', 'export', 'import', 'await', 'async', 'catch', 'finally', 'false', 'true', 'null', 'undefined',
 	'this', 'else', 'while', 'break', 'continue', 'typeof', 'length', 'push', 'state', 'player', 'value', 'result', 'error', 'string', 'number',
@@ -224,7 +228,7 @@ export function selectSuites({ base, files: filesIn, diffFor, contentFor, suiteF
 	const getDiff = diffFor || (f => diffOf(f, mb));
 	const suites = new Map(), broad = new Set();
 	const pick = (f, why) => { if (!allSuites.includes(f)) return; if (!suites.has(f)) suites.set(f, []); if (!suites.get(f).includes(why)) suites.get(f).push(why); };
-	const relevant = files.filter(f => !IGNORE.some(r => r.test(f)) && !/^overworld\/data\//.test(f));
+	const relevant = files.filter(f => (SOURCE_TEXT.test(f) || !IGNORE.some(r => r.test(f))) && !/^overworld\/data\//.test(f));
 	const battlecards = relevant.some(f => /^(battlecards|server)\//.test(f));
 	// a core file forces FULL unless its whole diff is one its CORE entry calls quick
 	const quickCore = [];

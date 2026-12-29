@@ -1,0 +1,52 @@
+place Route 1              kind route
+	north -> Fern Town
+	mark middle @11,23
+	mark west @4,23
+	mark east @19,23
+
+	sign @13,3 "ROUTE 1. FERN TOWN is to the north."
+	trainer NELL picnicker @4,5, faces right, sees 4
+		PACHIRISU
+		meet "You looked at me. Now we have to."
+		beaten "I should have looked away."
+		talk "I practise not looking. It is hard."
+	trainer BRAM bug_catcher @19,11, faces left, sees 3
+		KRICKETOT, BURMY
+		meet "Shh! They only sing when somebody loses."
+		beaten "Listen. That is my song."
+		talk "KRICKETOT sings for free now."
+	trainer IDA & UWE  lass & camper  @9,17 & @10,17, faces up, sees 2
+		SHINX & STARLY
+		meet "We walk together," & "so we fight together."
+		beaten "You split us up!" & "I ran into her."
+		talk "We are still together." & "We are. Just slower."
+
+	item Poke Ball @20,3
+	item 2 of Potion @20,15, from letter found
+	hidden Repel @3,19
+	berry Oran @18,13
+	boulder @7,23
+	cut @16,23
+	item Great Ball @3,22
+	item Ether @20,22
+	reach @west from @middle needs STRENGTH
+	reach @east from @middle needs CUT
+	wild grass: BIDOOF 40, STARLY 40, SHINX 15, rare BUNEARY
+
+	person PIP bug_catcher @13,13, faces left, from scene The lost letter
+		"I know it by heart now. Do you want to hear it?"
+
+	scene The lost letter    once, step on @10,8..@11,8
+		PIP enters from north to @10,6
+		PIP runs beside you
+		PIP "Stop! Do not move your feet!" "There is a letter somewhere here."
+		ask "Help PIP look for it?"
+			yes: PIP "Good. You take the left leaf."
+			no: PIP "Then at least let me look under you."
+		PIP "Wait. You are standing on it! That calls for a battle."
+		battle PIP (BURMY, BIDOOF)
+			beaten "The letter won. It always does."
+		heal
+		give Oran Berry 3 "For your team. And for not tearing it."
+		set letter found
+		PIP goes home
