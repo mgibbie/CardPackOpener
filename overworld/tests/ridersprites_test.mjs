@@ -49,7 +49,7 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 
 		const out = await page.evaluate(async () => {
 			const p = window.__ow.player, o = {};
-			o.bikeLoaded = !!p.bikeImg && p.bikeImg.width === 288;   // 18 frames of 16x32
+			o.bikeLoaded = !!p.bikeImg && p.bikeImg.width === 288;   // 9 frames of 32x32
 			o.surfLoaded = !!p.surfImg && p.surfImg.width === 288;
 			o.walkFrames = p.img.width === 144;                       // 9-frame walk sheet
 			// mode → sheet selection
@@ -74,6 +74,51 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 		A(out.bikeSheet, 'biking → the bike sheet (not just faster walking)');
 		A(out.surfSheet, 'surfing → the surf-mount sheet (not the blue ellipse)');
 		A(out.surfWins, 'surfing outranks biking for the sprite');
+		// ---- what is DRAWN: until 2026-12-28 the 32-wide mounts were cut 16 wide, so you saw half of RED on the bike and half
+		// a mount without him on the water; and under water he walked. Each way he can look, the picture must be one whole frame.
+		const drawn = await page.evaluate(() => {
+			const p = window.__ow.player, cv = () => { const c = document.createElement('canvas'); c.width = 48; c.height = 48; return c.getContext('2d', { willReadFrequently: true }); };
+			const bits = g => [...g.getImageData(0, 0, 48, 48).data].map((v, i, d) => d[i - i % 4 + 3] ? v : 0).join();
+			const look = (name, frames) => ['down', 'up', 'left', 'right'].filter(f => {
+				p.facing = f; const a = cv(); p.draw(a, p.px - 16, p.py - 16);
+				const got = bits(a), img = p.rideImg(), w = name === 'walk' ? 16 : 32;
+				return !frames[f === 'right' ? 'left' : f].some(n => [0, 1, 2, 3, 4].some(dy => {
+					if (dy && name !== 'dive') return false;
+					const b = cv(); if (f === 'right') { b.translate(48, 0); b.scale(-1, 1); } b.drawImage(img, n * w, 0, w, 32, 24 - w / 2, dy, w, 32); return bits(b) === got;
+				}));
+			}).join();
+			const std = { down: [0], up: [1], left: [2] }, o = {};
+			p.moving = false; o.walk = look('walk', std);
+			p.biking = true; o.bike = look('bike', std); p.biking = false;
+			p.surfing = true; o.surf = look('surf', { down: [0, 1], up: [2, 3], left: [4, 5] }); p.surfing = false;
+			return o;
+		});
+		A(drawn.walk === '', 'on foot: a whole frame, each way', drawn.walk);
+		A(drawn.bike === '', 'on the bike: the whole of RED and the bike, each way', drawn.bike);
+		A(drawn.surf === '', 'surfing: RED on his mount, each way', drawn.surf);
+
+		await page.evaluate(() => window.__ow.moveToMap('Underwater_Route124', 20, 20));
+		await waitFor(() => page.evaluate(() => window.__ow.world.current.name === 'Underwater_Route124' && !window.__ow.gateReport().loading), 15000);
+		await waitFor(() => page.evaluate(() => !!window.__ow.player.diveImg), 8000);
+		const dive = await page.evaluate(() => {
+			const p = window.__ow.player, img = p.rideImg(), W = 48;
+			const px = f => { p.facing = f; const c = document.createElement('canvas'); c.width = W; c.height = 48; const g = c.getContext('2d'); p.draw(g, p.px - 16, p.py - 16); const d = g.getImageData(0, 0, W, 48).data; let l = W, r = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) { const x = (i >> 2) % W; l = Math.min(l, x); r = Math.max(r, x); } return [l, r]; };
+			const o = { sheet: !!p.diveImg && img === p.diveImg, size: img.width + 'x' + img.height, wide: ['down', 'up', 'left', 'right'].map(px), mounted: p.mounted, surfing: p.surfing };
+			window.__ow.toggleBike?.(); o.biking = p.biking; return o;
+		});
+		A(dive.sheet && dive.size === '96x32' && !dive.surfing, 'under water you ride the POKeMON that dives, not your own two feet', JSON.stringify(dive));
+		A(dive.wide.every(([l, r]) => r - l >= 17 && l >= 8 && r < 40), 'the diver is drawn whole, each way', JSON.stringify(dive.wide));
+		A(dive.mounted, 'nobody walks behind you down there');
+		const friend = await page.evaluate(async () => {
+			const { drawFriendGhosts, ghosts } = await import('/overworld/ow_pvp.js'), p = window.__ow.player; ghosts.clear();
+			ghosts.set('pal', { px: p.px, py: p.py, path: [], facing: 'down', facingReported: 'down', missed: 0 });
+			const c = document.createElement('canvas'); c.width = 48; c.height = 60; const g = c.getContext('2d'); drawFriendGhosts(g, p.px - 16, p.py - 28); ghosts.clear();
+			const d = g.getImageData(0, 26, 48, 34).data; let l = 48, r = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) { const x = (i >> 2) % 48; l = Math.min(l, x); r = Math.max(r, x); } return [l, r];
+		});
+		A(friend[1] - friend[0] >= 17, 'a friend down there with you is a diver too', JSON.stringify(friend));
+		await page.evaluate(() => window.__ow.moveToMap('PalletTown', 6, 8));
+		await waitFor(() => page.evaluate(() => window.__ow.world.current.name === 'PalletTown' && !window.__ow.gateReport().loading), 15000);
+		A(await page.evaluate(() => window.__ow.player.rideImg() === window.__ow.player.img && !window.__ow.player.mounted), 'back on land: on foot again');
 		A(errors.length === 0, 'no page errors while drawing biking + surfing', errors[0]);
 		await page.close();
 	} catch (e) { A(false, 'harness crashed: ' + e.message); console.error(e); }

@@ -178,7 +178,7 @@ export function updateFollower(dt) {
 	}
 }
 export function drawFollower(ctx, camX, camY) {
-	if (!follower || player.surfing) return;
+	if (!follower || player.mounted) return;
 	if (follower.person) { drawPerson(ctx, camX, camY); return; }
 	const img = followSheet(follower.id);
 	if (!img) {

@@ -922,6 +922,7 @@ export class World {
 		if (owner?.map?._crystal_tileset) return 0;
 		return (v >> GRID.ELEVATION_SHIFT) & 15;
 	}
+	get underwater() { return this.current?.map?.map_type === 'MAP_TYPE_UNDERWATER'; }
 	isSurfable(tx, ty) {
 		if (this.gridAt(tx, ty) == null) return false;
 		// UNDERWATER the diver swims freely over every open cell: Emerald blocks a
@@ -1006,6 +1007,11 @@ const FRAMES = { DOWN_STILL: 0, UP_STILL: 1, LEFT_STILL: 2, DOWN_W1: 3, DOWN_W2:
 const STILL = { down: FRAMES.DOWN_STILL, up: FRAMES.UP_STILL, left: FRAMES.LEFT_STILL, right: FRAMES.LEFT_STILL };
 const TURNING = ['down', 'left', 'up', 'right'], STILL_SPIN = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WALKS = { down: [FRAMES.DOWN_W1, FRAMES.DOWN_W2], up: [FRAMES.UP_W1, FRAMES.UP_W2], left: [FRAMES.LEFT_W1, FRAMES.LEFT_W2], right: [FRAMES.LEFT_W1, FRAMES.LEFT_W2] };
+// mounts: which way a surf or dive sheet's frames look; `n` beats of `s` seconds; and the rise and fall of a diver
+// (field_effect_helpers.c SpriteCB_UnderwaterSurfBlob: a pixel every four frames, four down and four up)
+const MOUNT = { down: 0, up: 1, left: 2, right: 2 };
+const rideBeat = (n, s) => STILL_SPIN ? 0 : Math.floor(performance.now() / 1000 / s) % n;
+export const diveBob = () => { const t = rideBeat(8, 4 / 60); return t < 5 ? t : 8 - t; };
 const DIRS = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] };
 const JUMP_Y = [0, -2, -4, -6, -8, -9, -10, -10, -10, -9, -8, -7, -6, -4, -2, 0];
 
@@ -1030,12 +1036,13 @@ export class Player {
 
 	async init() {
 		this.img = await getImage(`${DATA}/sprites/red_normal.png`);
-		// the real ride sheets (decomp, same 9-frame layout as the walk sheet):
+		// the real ride sheets (decomp; nine frames like the walk sheet, but 32 wide, not 16):
 		// wired in draw() so biking and surfing show a proper mount instead of a
 		// speed change and a plain blue ellipse. Best-effort — a missing sheet
 		// falls back to the walk sprite (+ the drawn ellipse for surf).
 		this.bikeImg = await getImage(`${DATA}/people/red_bike.png`).catch(() => null);
 		this.surfImg = await getImage(`${DATA}/people/red_surf.png`).catch(() => null);
+		this.diveImg = await getImage('fx/red_dive.png').catch(() => null);   // under water (tools/gen_diver.py)
 	}
 
 	setTile(tx, ty) {
@@ -1213,10 +1220,16 @@ export class Player {
 		}
 	}
 
+	// on the sea bed: you ride the POKeMON that took you down, wherever you go there
+	get diving() { return !!this.world?.underwater; }
+	// on a POKeMON's back, in the water or under it: nobody walks behind you
+	get mounted() { return this.surfing || this.diving; }
+
 	// the sprite sheet for the current mode: surf mount / bike / walk. Each ride
 	// sheet draws the character ON the mount, so it replaces the walk sprite.
 	rideImg() {
-		return this.surfing ? (this.surfImg || this.img)
+		return this.diving && this.diveImg ? this.diveImg
+			: this.surfing ? (this.surfImg || this.img)
 			: this.biking ? (this.bikeImg || this.img)
 			: this.img;
 	}
@@ -1245,13 +1258,16 @@ export class Player {
 			frame = STILL[facing];
 		}
 		let y = this.py - 16 - camY;
+		if (sheet === this.surfImg) frame = MOUNT[facing] * 2 + rideBeat(2, 0.4);   // two frames each way, by the clock: it rides the swell standing still too
+		else if (sheet === this.diveImg) { frame = MOUNT[facing]; y += diveBob(); }
 		if (this.jumping) y += JUMP_Y[Math.min(15, Math.floor(this.moveT * 16))];
 		const x = this.px - camX;
 		const mirror = facing === 'right';
 		ctx.save();
-		if (mirror) { ctx.translate(x + 16, y); ctx.scale(-1, 1); }
-		else ctx.translate(x, y);
-		ctx.drawImage(sheet, frame * 16, 0, 16, 32, 0, 0, 16, 32);
+		const fw = sheet === this.img ? 16 : 32, side = (fw - 16) / 2;   // a mount is two tiles wide, half a tile over each side of yours
+		if (mirror) { ctx.translate(x + 16 + side, y); ctx.scale(-1, 1); }
+		else ctx.translate(x - side, y);
+		ctx.drawImage(sheet, frame * fw, 0, fw, 32, 0, 0, fw, 32);
 		ctx.restore();
 	}
 }
