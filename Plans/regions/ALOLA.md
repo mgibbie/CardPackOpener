@@ -12,16 +12,17 @@ Ours, not the games'. What is still the owner's to decide is gathered at the end
 6. **SOLGALEO and LUNALA.** Play the flutes at the Altar by day and NEBBY becomes SOLGALEO, by night LUNALA. The second COSMOG, from the mirrored world, grows into the other, so both can be had.
 7. **Levels.** No level in this file is used: everybody follows the strongest of your team, as the plan says. **Totems** and kahunas are at the top of that range (2 above), a totem's helpers level with you. No line about obeying: a CHAMPION's team obeys.
 8. **"Champion" means Alola's own League.** Every "after the League" or "when Champion" below looks at Alola's, not at the title you came with.
-9. **No gyms, no badges.** The passport's four **kahuna stamps** and the trials' crystals do a badge's work. What opens what is the table "Order and prizes".
-10. **Rides and moves.** The rides are handed over as in the games. Where an old move does the same, a POKéMON of yours that knows it will do instead, but **only once the ride has been given**, so that nothing opens early: Rock Smash with TAUROS, Surf with LAPRAS, Strength with MACHAMP. MUDSDALE, SHARPEDO and STOUTLAND are rides only. FLY works from the start to places already seen, but never past a ferry you have not yet taken.
+9. **No gyms, no badges.** The passport's four **kahuna stamps** and the trials' crystals do a badge's work. What opens what is the table "Order and prizes"; what stands in the road until then is "Choke points".
+10. **Rides and moves.** The rides are handed over as in the games. Where an old move does the same, a POKéMON of yours that knows it will do instead, but **only once the ride has been given**, so that nothing opens early: Rock Smash with TAUROS, Surf with LAPRAS, Strength with MACHAMP. MUDSDALE, SHARPEDO and STOUTLAND are rides only. FLY works from the start, but only to places you have stood in. CUT, WATERFALL, DIVE, ROCK CLIMB, FLASH and the bicycle open nothing here: a cliff in the way is sheer. An ESCAPE ROPE puts you back at the door you came in by, never at another.
 11. **No other later region is needed.** The bosses of TEAM RAINBOW ROCKET come from other worlds and say who they are: LYSANDRE and GHETSIS here are not the men of KALOS's and UNOVA's stories, know nothing of them, and give nothing of them away. COLRESS, SINA, DEXIO, LOOKER, ANABEL, GRIMSLEY and RYUKI introduce themselves and never say you have met. Where you may have met one already (COLRESS and GRIMSLEY in UNOVA's League, SINA and DEXIO in KALOS), one extra line may follow, only if that region's own flag is set; without it the scene reads whole.
 12. **The Wilds of Ultra Space show no legendary of another region**: those have their own homes in our game. They keep their ordinary POKéMON and one fakemon each.
 13. **Wild POKéMON, homes for all of Alola's own, the fly map:** the section "Our additions", after the legendaries.
 14. **For the last audit:** the table "Places by kind" is the full list. Nothing on it may be missing from the built region.
+15. **One path inside (owner).** The regions open in any order, but inside Alola there is **one path**. After every trial, every kahuna and every great fight stands **one choke point**: a spot on the road on that nobody passes until that fight is won, with no way round it by land, water, ride, ferry or FLY. The section "Choke points" is the list, in order; `tools/regions/ALOLA/chokes.json` says the same for a machine, and `node tools/regions/chokes.mjs ALOLA` proves it. Where another line of this file seems to say otherwise, that section wins. No choke point shuts you in: healing, the way back and the captain to KANTO stay open.
 
 **Still the owner's to decide**
 - **ZYGARDE** can live in only one region: KALOS's Terminus Cave (**our default: build to this unless the owner says otherwise**) or Resolution Cave here. Every ZYGARDE, Cell, Core and Cube further down is then the source's record and is not built. With KALOS as its home, the Route 16 trailer is only a laboratory, DEXIO's fight there gives another prize, and GUZZLORD's old lair is what waits in Resolution Cave.
-- **The beast hunt with LOOKER and ANABEL** (S/M only). We suggest building it, after RAINBOW ROCKET: it is the best of S/M's late story, and a beast is not one of a kind, so meeting it in Alola as well as in its own world breaks nothing.
+- **The beast hunt with LOOKER and ANABEL** (S/M only). We suggest building it, after RAINBOW ROCKET (steps 52 to 56 of "Choke points"; without it, the last two choke points on Poni open when GIOVANNI is beaten): it is the best of S/M's late story, and a beast is not one of a kind, so meeting it in Alola as well as in its own world breaks nothing.
 - **LUSAMINE joined with NIHILEGO** in Ultra Space (S/M's climax) cannot stand beside US/UM's in one telling. We leave it out.
 - **MELTAN and MELMETAL** belong to no place in any of the four games; "Our additions" has a suggestion.
 - **The side parks** (Festival Plaza, Poké Pelago, the Photo Club, Mantine Surf): which of them come with the region, and which later.
@@ -31,7 +32,7 @@ Ours, not the games'. What is still the owner's to decide is gathered at the end
 2. Melemele, Akala, Aether Paradise, Ula'ula, Poni: every place, each island with its own grid and join table.
 3. Ultra Space and TEAM ROCKET'S CASTLE.
 4. The story, scene by scene.
-5. The island challenge: trials, grand trials, the League.
+5. The island challenge: order and prizes, the choke points, trials, grand trials, the League.
 6. Rivals and villains, fight by fight.
 7. Legendaries; then our additions: fakemon, homes, the fly map.
 8. Everything else: starters, rides, gifts, trades, quests, daily things, side games, people, the feel of the place.
@@ -81,21 +82,21 @@ Rough place of each on a map 40 wide and 23 tall (column, row of its middle; fro
 
 | From | To | By | Opens |
 |---|---|---|---|
-| Hau'oli Marina | Heahea City | KUKUI's boat, then ferry | grand trial 1 |
-| Heahea / Hano | Aether Paradise | FABA's boat | grand trial 2 |
-| Aether Paradise | Malie City | boat | after the first visit |
-| Malie City | Aether Paradise | GLADION's boat, by night | grand trial 3 |
-| Aether Paradise | Seafolk Village | boat | after the raid |
-| Any ferry hall | any other seen before | ferry | then on |
+| Hau'oli Marina | Heahea City | KUKUI's boat, then ferry | grand trial 1 (HALA) |
+| Hano Grand Resort | Aether Paradise | FABA's boat | grand trial 2 (OLIVIA); the ferry from Heahea after the first visit |
+| Aether Paradise | Malie City | boat | after the first visit (NIHILEGO driven back) |
+| Malie City | Aether Paradise, the works quay | GLADION's boat, by night | grand trial 3 (NANU) |
+| Aether Paradise | Seafolk Village | boat | after the raid (LUSAMINE) |
+| Any ferry hall | any other you have stood in | ferry | from the first visit to Aether on; no hall names a place before the story has taken you there |
 | Seafolk Village | Exeggutor Island | rowing boat | after the Ruins of Hope |
-| Altar on Poni | Ultra Space | on SOLGALEO or LUNALA | the end of the story |
-| Big Wave, Heahea, Ula'ula, Poni beaches (US/UM) | the next one round | MANTINE | after grand trial 1 |
-| Any landing place | any seen | CHARIZARD | trial 3 |
+| Altar on Poni | Ultra Space | on SOLGALEO or LUNALA | the city once NECROZMA has fled the Altar; the beast worlds after ULTRA NECROZMA; the Wilds and the mirrored world after the League |
+| Big Wave, Heahea, Ula'ula, Poni beaches (US/UM) | the next one round | MANTINE | after grand trial 1, and only to a beach you have already walked onto (Heahea's counts from grand trial 1) |
+| Any landing place | any you have stood in | CHARIZARD (your own FLY: from the start) | trial 3 |
 
 There is no way to surf from one island to another: each has its own closed bit of sea.
 
 **Order of play, place by place (level of the wild POKéMON in brackets, rough)**
-Outskirts, Route 1, Iki Town, Trainers' School (2-6); Hau'oli, Route 2, Cemetery, Berry Fields, Verdant Cavern (7-11); Route 3, Meadow, Seaward Cave, Kala'e Bay (9-14); **HALA**. Heahea, Route 4, Paniola, Ranch, Route 5, Brooklet Hill (13-18); Route 6, Royal Avenue, Route 7, Wela (16-20); Route 8, Lush Jungle (17-22); Diglett's Tunnel, Route 9, Konikoni, Memorial Hill, Outskirts (19-25); **OLIVIA**. Hano, Aether Paradise. Malie, Route 10, Hokulani (25-29); Route 11, 12, Blush, Route 13, Tapu Village, Route 14, Megamart (28-33); Route 15, 16, Meadow, Route 17, Po Town (31-38); **NANU**; Aether Paradise again. Seafolk, Wilds, Ancient Path, Breaker Coast, Exeggutor Island, Canyon, Altar (40-47; US/UM to 52); **HAPU**. Mount Lanakila (42-54), the League (54-60). After it: Haina's ruins, Poni Grove to the Battle Tree (54-65), Resolution Cave, Ultra Space.
+Outskirts, Route 1, Iki Town, Trainers' School (2-6); Hau'oli, Route 2, Cemetery, Berry Fields, Verdant Cavern (7-11); Route 3, Meadow, Seaward Cave, Kala'e Bay (9-14); **HALA**. Heahea, Route 4, Paniola, Ranch, Route 5, Brooklet Hill (13-18); Route 6, Royal Avenue, Route 7, Wela (16-20); Route 8, Lush Jungle (17-22); Diglett's Tunnel, Route 9, Konikoni, Memorial Hill, Outskirts (19-25); **OLIVIA**. Hano, Aether Paradise. Malie, its garden, Route 10, Hokulani, the garden again (25-29); Route 11, 12, Blush, Route 13, Tapu Village, Route 14, Megamart (28-33); Route 15, 16, Meadow, Route 17, Po Town (31-38); **NANU**; Aether Paradise again. Seafolk, Wilds, Ancient Path, Breaker Coast, Exeggutor Island, Ancient Path again, Canyon, Altar, Megalo Tower, MINA's round of the islands (40-47; US/UM to 52); **HAPU**. Mount Lanakila (42-54), the League (54-60). After it, in this order: Iki Town's feast, Poni Grove, TEAM ROCKET'S CASTLE, Poni Plains and Meadow, LOOKER's calls, Resolution Cave, Poni Coast to the Battle Tree (54-65). Beside that road, and open from the title on: the four guardians, the mirrored world, the Wilds of Ultra Space.
 
 For our game the levels are not used (decision 7): they only show which place is meant to be harder than which.
 
@@ -140,12 +141,12 @@ road up the west coast and over the north, a green slope down the east, a crater
 | Hau'oli Outskirts | N | Route 1 | open road |
 | Hau'oli Outskirts | S | Kukui's lab, beach, Melemele Sea | sand; the sea needs LAPRAS |
 | Route 1 | W | Trainers' School, then Hau'oli Beachfront | open road |
-| Route 1 | N | Iki Town (stairs), Route 3 | Route 3 end is shut until the trial is done |
+| Route 1 | N | Iki Town (stairs), Route 3 | the Route 3 end has the same barrier as Route 2, open after ILIMA's trial |
 | Route 1 | S | Ten Carat Hill | breakable rocks: TAUROS |
 | Hau'oli Beachfront | W | Shopping District | road |
 | Shopping District | S | Marina; (US/UM) Big Wave Beach beyond it | road |
 | Shopping District | N | Route 2 | a stubborn TAUROS stands in the road until the story moves it |
-| Marina | sea | Heahea City, Malie City, Seafolk Village, Aether Paradise | ferry, as the story opens them |
+| Marina | sea | Heahea City, Malie City, Seafolk Village, Aether Paradise | ferry, as the story opens them (see "Choke points"): Heahea after HALA, Malie and Aether after the first visit to Aether, Seafolk after the raid |
 | Route 2 | E | Hau'oli Cemetery, Berry Fields | side paths |
 | Route 2 | NW | Verdant Cavern | by HALA's leave, after the TAUROS |
 | Route 2 | N | Route 3 | a barrier, open after ILIMA's trial |
@@ -326,7 +327,7 @@ A blue-and-white ferry terminal on a concrete pier, a lower dock to the east. Si
 - both pairs: Vending Machine, Fresh Water 200
 
 ## Big Wave Beach (US/UM only)
-- **Fire Ash:** no. **Joins:** N to the Marina side of Hau'oli; S end to Sandy Cave; Mantine Surf to and from Akala (Heahea Beach) and Poni Beach.
+- **Fire Ash:** no. **Joins:** N to the Marina side of Hau'oli; S end to Sandy Cave; Mantine Surf to and from Akala (Heahea Beach, after HALA) and Poni Beach (once you have walked onto it).
 - **Size:** about 2 screens wide, 4 tall. **Look:** white sand, big rolling waves, surfboards stuck upright, two palm-thatched huts, tents on a slope in the NE.
 - **Who:** surfers; a Skull grunt annoying a MANTINE (beat him: Fresh Water); surfer CARLTON at the top of the slope; the youngster who tells of the school ghosts.
 - **Huts:** a Beach Point shop (Berry Juice 1, Full Heal 1, Max Potion 2, vitamins 2, Ether 4, Max Revive 24, Rare Candy 48, PP Up 48) and a move tutor paid in BP (Snore 4, Heal Bell 8,
@@ -399,7 +400,7 @@ A blue-and-white ferry terminal on a concrete pier, a lower dock to the east. Si
   Balls); **GUZMA's parents' house** opposite (TM87 after his defeat; golf trophies); the **PC** at the top (Hau hands you 3 Revives; trade a SPEAROW for a MACHOP in S/M, a HAWLUCHA in US/UM).
 - **Items:** Super Potion behind the truck; Star Piece behind rocks S of the motel (TAUROS); Heal Ball on the ledges by the cemetery turning; Revive on the ledge N by the PC; Super Potion by
   Isabella; hidden Repel/Ether at the truck, Stardust in a NE palm. Berry tree NE of the PC.
-- **US/UM:** a lost MEOWTH to chase round the route (stare, do not grab): X Speed, X Attack, X Sp. Atk. The trial guide at the Route 3 gate lets you work the barrier once a day.
+- **US/UM:** a lost MEOWTH to chase round the route (stare, do not grab): X Speed, X Attack, X Sp. Atk. After ILIMA's trial the guide at the Route 3 gate lets you work the barrier once a day; before it, nobody touches it.
 
 **Wild:**
 - *Grass/ground*
@@ -499,7 +500,7 @@ A blue-and-white ferry terminal on a concrete pier, a lower dock to the east. Si
 
 ## Route 3
 - **Fire Ash:** yes, 901 Route 3 (60x91), cliffs; about right.
-- **Joins:** W the barrier at the top of Route 2; a cave door off the N stretch to Melemele Meadow; S down to Route 1 (stairs, a one-way feel but passable both ways: unsure).
+- **Joins:** W the barrier at the top of Route 2; a cave door off the N stretch to Melemele Meadow; S down to Route 1 (stairs, a one-way feel but passable both ways: unsure), with a second barrier at their foot. Both barriers open together, after ILIMA's trial.
 - **Size:** about 5 screens wide along the north, then 4 tall down the east side; a high bridge over a ravine at the turn.
 - **Look:** bare tan-brown cliffs with grass tufts; the shadows of birds wheel over the path and drop on you.
 - **Items:** Heal Ball right of the N grass, Sharp Beak in the birds' alcove (hidden Stardust beside it), Soothe Bell from a man just before the bridge, Super Potion S of the bridge, Nest Ball by the
@@ -716,26 +717,26 @@ south-west (Konikoni and the graves) and a crescent beach off the south-east (Ha
 | Heahea City | W | ferry terminal: Hau'oli, Malie, Seafolk, Aether Paradise | boat |
 | Heahea City | N | Tide Song Hotel; (US/UM) Heahea Beach | open |
 | Heahea City | N (centre) | Route 4 | open |
-| Heahea City | N (east part) | Route 6 | a man with a STOUTLAND blocks the street from the west side until you come down Route 6 |
-| Heahea City | S | Diglett's Tunnel | OLIVIA lets you by with all three trials done |
-| Heahea City | E | Hano Grand Resort, over a bridge | after the grand trial |
+| Heahea City | N (east part) | Route 6 | a man with a STOUTLAND blocks the street from the west side until you come down Route 6, so after LANA's trial |
+| Heahea City | S | Diglett's Tunnel | OLIVIA stands in the door until all three trials are done |
+| Heahea City | E | Hano Grand Resort, over a bridge | the bridge's gate opens after OLIVIA's grand trial |
 | Route 4 | N | Paniola Town; (US/UM) Pikachu Valley | open |
 | Paniola Town | N | Paniola Ranch | open |
 | Paniola Town | E pocket | small yard reached only from Route 6 | |
 | Paniola Ranch | N | Route 5 | open |
 | Paniola Ranch | S/SE | Route 6 | three SUDOWOODO block it until LANA's trial is done |
 | Route 5 (S half) | W | Brooklet Hill by a cave door beside the PC | open |
-| Route 5 (S half) | N | Route 5 (N half) | cliff: no way up; Skull grunts also bar the grass |
+| Route 5 (S half) | N | Route 5 (N half) | cliff: no way up, by ROCK CLIMB neither; Skull grunts also bar the grass |
 | Route 6 | S / E | Heahea / Royal Avenue | open |
 | Royal Avenue | NE | Route 7 | open |
 | Route 7 | W / N | Wela Volcano Park / Dividing Peak Tunnel | tunnel's barrier opens after KIAWE's trial |
-| Dividing Peak Tunnel | N | Route 8 | |
+| Dividing Peak Tunnel | N | Route 8 | open; no other way reaches Route 8 before KIAWE's trial |
 | Route 8 | S (west end) | Route 5 (N half) -> Lush Jungle | captain's gate opens for the trial |
-| Lush Jungle cave | E | a ledge on Route 8 (TM53) | MACHAMP |
-| Diglett's Tunnel | S | Route 9; by another hole the lighthouse of Konikoni | heavy block: MACHAMP |
+| Lush Jungle cave | E | a ledge on Route 8 (TM53) | MACHAMP, so not before Poni |
+| Diglett's Tunnel | S | Route 9; by another hole the lighthouse of Konikoni | Route 9 open; the lighthouse hole has a heavy block: MACHAMP, so not before Poni |
 | Route 9 | NW / E | Konikoni City / Memorial Hill | |
 | Memorial Hill | E | Akala Outskirts | |
-| Akala Outskirts | N | Ruins of Life | |
+| Akala Outskirts | N | Ruins of Life | PLUMERIA and her grunts sit across the path until she is beaten |
 | Hano Grand Resort | E | Hano Beach | |
 
 ## Heahea City
@@ -1373,13 +1374,14 @@ LUSAMINE's mansion into a castle (see "Team Rocket's Castle").
 
 | From | Side | To | How |
 |---|---|---|---|
-| Dock | sea | Hau'oli, Heahea, Malie, Seafolk Village | ferry once the story has been here; GLADION's boat takes you to Seafolk after the raid |
+| Dock | sea | Hau'oli, Heahea, Malie, Seafolk Village | ferry once the first visit is over; GLADION's boat takes you to Seafolk after the raid, and the ferry only after that |
+| Works quay (the back half of the dock) | sea / shutter | Malie by GLADION's boat / front dock | [ours] behind a steel shutter: GLADION lands you here after NANU; the shutter goes up when FABA is beaten at the lift |
 | Dock | lift | Entrance | |
-| Entrance | lift | Conservation Area, Dock, B2F | B2F only from the raid on |
-| Entrance | N / S | outside court / rear lawns | doors open from the raid on |
+| Entrance | lift | Conservation Area, Dock, B2F | B2F only once FABA is beaten on the works quay |
+| Entrance | N / S | outside court / rear lawns | both locked until FABA is beaten the second time, in the hall |
 | B2F hallway | side doors | Lab A, Lab B | |
 | Outside court | N | LUSAMINE's mansion | locked till GUZMA is beaten |
-| Mansion hall | N | her room | |
+| Mansion hall | N | her room | the RECON SQUAD stand before the door until they are beaten |
 | Her room | glowing panel | Preservation Room | |
 
 ## Aether Paradise, all floors
@@ -1400,7 +1402,7 @@ LUSAMINE's mansion into a castle (see "Team Rocket's Castle").
 **First visit (after OLIVIA), in order:** 1. FABA meets you and HAU at the dock and shows you up to the hall. 2. WICKE takes over and leads you to the Conservation Area. 3. LUSAMINE talks of saving every POKéMON.
 4. The air tears open and NIHILEGO floats out: a battle with a Lv 27 NIHILEGO whose Sp. Def and Defense are lifted (which of the two: unsure); no ball works, and it slips back through the hole. 5. US/UM: the ULTRA RECON SQUAD arrive and explain the beasts. 6. LUSAMINE sends you on to Ula'ula by boat.
 
-**Raid (after Po Town), in order:** 1. GLADION brings you and HAU in his boat; dock workers fight (6 of them). 2. FABA at the lift: beat him and he lets you down to B2F. 3. Three workers in the hallway; HAU joins for a double in Lab B; read both files, then Lab A. 4. Back at 1F, doubles beside HAU and then GLADION; FABA with a worker once more:
+**Raid (after NANU), in order:** 1. GLADION brings you and HAU in his boat to the works quay, the back half of the dock; dock workers fight (6 of them). His boat waits there and takes you back to Malie whenever you ask. 2. FABA at the lift: beat him and he lets you down to B2F. 3. Three workers in the hallway; HAU joins for a double in Lab B; read both files, then Lab A. 4. Back at 1F, doubles beside HAU and then GLADION; FABA with a worker once more:
 he unlocks the court. 5. The court: two Skull grunts, then GUZMA. 6. US/UM: DULSE or SOLIERA fights in the mansion hall. 7. LUSAMINE's room and the Preservation Room: her battle. 8. She forces COSMOG (NEBBY) to open a hole; beasts appear over every island and the guardians and kahunas fight them; LUSAMINE and GUZMA step through. COSMOG is spent and turns into COSMOEM.
 9. Next morning LILLIE, in new clothes, asks for help at the altar on Poni; GLADION gives the Master Ball and the Sun or Moon Flute; his boat takes you to Seafolk Village.
 
@@ -1475,13 +1477,13 @@ meadow and rain the north.
 
 | From | Side | To | How |
 |---|---|---|---|
-| Malie City | E | ferry: Hau'oli, Heahea, Seafolk, Aether Paradise | causeway to the terminal |
+| Malie City | E | ferry: Hau'oli, Heahea, Seafolk, Aether Paradise | causeway to the terminal; Seafolk only after the raid. GLADION's boat lies at the end of the pier |
 | Malie City | N | Malie Garden | open |
 | Malie City | NW | Outer Cape | open |
 | Malie City | W | Route 10 | after the garden scene |
-| Malie City | S | Route 11 | after SOPHOCLES's trial |
+| Malie City | S | Route 11 | a trial barrier, open after SOPHOCLES's trial |
 | Route 10 | bus stop | Mount Hokulani | bus, or on foot by the road |
-| Route 11 | E | Route 12 | captain's gate |
+| Route 11 | E | Route 12 | captain's gate, open after GUZMA is beaten in Malie Garden [ours] |
 | Route 12 | W | Blush Mountain | MUDSDALE ground |
 | Route 12 | S | Secluded Shore (S/M), Ula'ula Beach (US/UM) | |
 | Route 12 | W (south end) | Route 13 | MUDSDALE |
@@ -1489,16 +1491,17 @@ meadow and rain the north.
 | Route 13 | W | Tapu Village | |
 | Haina Desert | far end | Ruins of Abundance | |
 | Tapu Village | S | Route 14 | |
-| Tapu Village | W | Route 15 | |
-| Tapu Village | N | Mount Lanakila | shut till the story sends you to the League |
+| Tapu Village | W | Route 15 | a trial barrier, open after ACEROLA's trial [ours] |
+| Tapu Village | N | Mount Lanakila | the lift stands still until HAPU's stamp, the fourth |
 | Route 14 | end | old Thrifty Megamart | trial |
-| Route 15 | N shore | Aether House; Route 16 | water: SHARPEDO breaks the rocks |
+| Route 15 | N shore | Aether House; Route 16 | water: SHARPEDO breaks the rocks. To Route 16 only after PLUMERIA at Aether House [ours] |
+| Aether House | N | Route 16 | grunts hold the path until PLUMERIA is beaten [ours] |
 | Route 16 | N | Ula'ula Meadow | |
 | Ula'ula Meadow | E | Lake of the Sunne (Moon, UM) / Moone (Sun, US) | |
 | Ula'ula Meadow | N | Route 17 | |
 | Route 17 | N | Po Town | NANU opens the door in the wall |
 | Po Town | N | Shady House | |
-| Mount Lanakila | top | Pokemon League | |
+| Mount Lanakila | top | Pokemon League | past the crater, where NECROZMA must be met |
 
 (Which version has which name in the ordinary world, from what the mirrored world asks for: Sun and Ultra Sun have the Lake of the Moone there and the Altar of the Sunne on Poni; Moon and Ultra Moon the other way round. We need only one of each.)
 
@@ -1662,7 +1665,7 @@ raise levels after the League. Prize first time: Surge Badge (a souvenir, no eff
 - US/UM: Electrium Z, PP Max, Professor's Mask
 
 ## Route 11
-- **Fire Ash:** yes, 952 (60x30). **Joins:** N Malie, E Route 12 through a captain's gate. **Size:** about 4x2 screens.
+- **Fire Ash:** yes, 952 (60x30). **Joins:** N Malie (a barrier until SOPHOCLES's trial), E Route 12 through a captain's gate (jammed until GUZMA is beaten in Malie Garden). **Size:** about 4x2 screens.
 - **Look:** a soft green lane between hedges with a thick bamboo stand in the middle; grass patches both sides.
 - **Items:** TM74 inside the bamboo, Quick Ball E of CLAYTON, Big Mushroom near each end, Tiny Mushroom above the bamboo; hidden Stardust, second hidden Stardust (S/M) or Star Piece and PP Up (US/UM). ALVARO's TM66 (US/UM). A girl heals the party.
 
@@ -1724,7 +1727,7 @@ raise levels after the League. Prize first time: Surge Badge (a souvenir, no eff
 - both pairs: Lure Ball, Sun Stone, TM63, Timer Ball, Zinc
 
 ## Secluded Shore (S/M) and Ula'ula Beach (US/UM)
-- **Fire Ash:** no. **Joins:** N to Route 12; Mantine Surf to Heahea Beach and Poni Beach (US/UM). **Size:** about 3x2 screens.
+- **Fire Ash:** no. **Joins:** N to Route 12; Mantine Surf to Heahea Beach and Poni Beach (US/UM). No MANTINE brings you here before you have walked down from Route 12. **Size:** about 3x2 screens.
 - **Look:** a pale cove under orange cliffs; in US/UM surf huts and a board rack are added.
 - **S/M:** berry tree in the E, a man with a SLOWPOKE, hidden Pearls and Big Pearls in the sand.
 - **US/UM:** BP shop (as on the other beaches) and tutor: Iron Head, Pain Split, Tailwind, Thunder Punch, Zen Headbutt, Trick, Drill Run, Magic Coat, Ice Punch, Wonder Room 8; Aqua Tail, Icy Wind, Seed Bomb, Laser Focus 12; Endeavor, Focus Punch 16. Revive in the W; bottle with a letter (for KAINOA); Comet Shard for
@@ -1913,7 +1916,7 @@ raise levels after the League. Prize first time: Surge Badge (a souvenir, no eff
 - **Look:** a white one-storey children's home with teal trim on a grassy point; toys, drawings, low tables.
 - **People:** ACEROLA, two children and their YUNGOOS (or A-RATTATA in the Moon side: unsure). HUNTER has an ELEKID and wants a fight.
 - **Items:** Rare Candy; PP Up for tidying up after the League; a PORYGON Lv 30 and an Up-Grade in ACEROLA's room (S/M after the League, US/UM after the RAINBOW ROCKET story).
-- **Story:** PLUMERIA comes for revenge; meanwhile grunts take the YUNGOOS; after Shady House LILLIE has been taken too, GLADION is furious and fights you, then NANU walks you to Malie.
+- **Story:** PLUMERIA comes for revenge; meanwhile grunts take the YUNGOOS; the back room stays locked until you bring it home [ours]; after Shady House LILLIE has been taken too, GLADION is furious and fights you, then NANU walks you to Malie.
 
 **Wild:**
 - *Special*
@@ -1926,7 +1929,7 @@ raise levels after the League. Prize first time: Surge Badge (a souvenir, no eff
 - US/UM: PP Up, Purple Petal, Rare Candy, Upgrade
 
 ## Route 16
-- **Fire Ash:** no. **Joins:** S Route 15 / Aether House, N Ula'ula Meadow. **Size:** about 2x2 screens.
+- **Fire Ash:** no. **Joins:** S Route 15 / Aether House (held by grunts until PLUMERIA is beaten), N Ula'ula Meadow. **Size:** about 2x2 screens.
 - **Look:** green slope by the sea, a stair of planks, a PC, one Aether trailer with wires round it.
 - **PC:** the café worker is being bothered by a grunt (US/UM; Moomoo Milk). **Trailer:** the machine that puts ZYGARDE together (S/M); SINA and DEXIO (US/UM: DEXIO fights, then gives a 10% ZYGARDE and the Cube).
 - **Items:** PP Up in the E, TM81 behind the trailer, berry tree W of the PC. A fisherman is locked in a staring match with a STARMIE: a POKéMON with Tickle ends it (Comet Shard). (One source has him on the northernmost beach of Route 15: unsure.)
@@ -2190,7 +2193,7 @@ raise levels after the League. Prize first time: Surge Badge (a souvenir, no eff
 # PONI ISLAND (the fourth island, almost empty)
 
 Colour: purple. Guardian TAPU FINI. The old kahuna is dead; his granddaughter HAPU takes the seat during the story (ground). One captain, MINA, who paints and has no trial of her own in S/M (fairy; in US/UM hers is the last trial, run over all four islands).
-Hardly any town: a harbour of house boats, one farm, a ruined road, then a canyon that fills the middle. Everything past Poni Grove opens only after the League.
+Hardly any town: a harbour of house boats, one farm, a ruined road, then a canyon that fills the middle. Poni Grove and everything past it open only after the League, one stretch after another.
 Shape: ragged and tall. Beach and boats SW, ruined road along the S, purple breaker coast SE, canyon in the middle, plains NE, cliffs running N to one huge hollow tree.
 
 ```
@@ -2219,22 +2222,22 @@ Shape: ragged and tall. Beach and boats SW, ruined road along the S, purple brea
 
 | From | Side | To | How |
 |---|---|---|---|
-| Seafolk Village | ferry | Hau'oli, Heahea, Malie, Aether Paradise | |
-| Seafolk Village | rowing boat | Exeggutor Island | the village chief, in the story and after |
+| Seafolk Village | ferry | Hau'oli, Heahea, Malie, Aether Paradise | from your first landing with GLADION on |
+| Seafolk Village | rowing boat | Exeggutor Island | the village chief, once HAPU is kahuna |
 | Seafolk Village | N | Poni Wilds (its S end) | |
 | Poni Wilds | E | Ancient Poni Path | |
 | Poni Wilds | W | Poni Beach (US/UM) | sand |
-| Poni Beach (US/UM) | sea | Big Wave Beach, Ula'ula Beach | Mantine Surf |
-| Ancient Poni Path | N | Vast Poni Canyon | gate opens when HAPU is kahuna |
+| Poni Beach (US/UM) | sea | Big Wave Beach, Ula'ula Beach | Mantine Surf, once you have walked onto this beach |
+| Ancient Poni Path | N | Vast Poni Canyon | gate opens when HAPU has seen both flutes and the last grunts are beaten |
 | Ancient Poni Path | N/E corner | Poni Grove (its S end) | after the League |
 | Ancient Poni Path | E (S part) | Poni Breaker Coast | |
 | Poni Breaker Coast | E | Ruins of Hope | between two statues |
-| Vast Poni Canyon | N | Altar | after the trial |
-| Poni Grove | N/E | Poni Plains | |
-| Poni Plains | W/NW | Poni Meadow | climb a leaning tree |
-| Poni Plains | N | Poni Coast | |
+| Vast Poni Canyon | N | Altar | after the trial of KOMMO-O |
+| Poni Grove | N/E | Poni Plains | once BLACEPHALON and STAKATAKA are dealt with [ours] |
+| Poni Plains | W/NW | Poni Meadow | climb a leaning tree, once GIOVANNI is beaten and the camp round it is gone [ours] |
+| Poni Plains | N | Poni Coast | once GUZZLORD is dealt with [ours] |
 | Poni Plains | NW corner | Plains Grotto | US/UM |
-| Poni Meadow | W | Resolution Cave | |
+| Poni Meadow | W | Resolution Cave | a police rope until LOOKER's fourth call is done [ours] |
 | Poni Coast | N | Poni Gauntlet | |
 | Poni Gauntlet | N | Battle Tree | |
 
@@ -2306,7 +2309,7 @@ Shape: ragged and tall. Beach and boats SW, ruined road along the S, purple brea
 - **Who:** surfers. No POKéMON trainer to fight, no shop and no tutor are recorded here (the other surf beaches of Melemele and Akala have both).
 - **The surf:** the last course of the four, so the longest and the most crowded with rocks, SHARPEDO, WAILMER and WAILORD. Coming first in a surf here gives a Big Nugget.
 - **Items:** Max Repel at the top of the beach; hidden Pearl behind a surfer; hidden Big Pearl behind the scoreboard; one more between two rocks behind it.
-- **Story:** none found. Whether you can land here on a MANTINE before the story brings you to Poni: unsure.
+- **Story:** none found. Whether the games let you land here on a MANTINE before the story brings you to Poni: unsure. Ours do not: the first visit is on foot, from Poni Wilds.
 
 **Wild:** none recorded.
 **Trainers:** none recorded.
@@ -2318,7 +2321,7 @@ Shape: ragged and tall. Beach and boats SW, ruined road along the S, purple brea
 - **Look:** golden earth, broken orange mud-brick walls and pillars of an old town, stone lanterns, dry grass; one farm with a well, a paddock and a small wooden house.
 - **HAPU's house:** her grandmother; MACHAMP joins the Ride Pager here; a MILTANK outside heals; a MEOWTH guards an Awakening by the bed; hidden Revival Herb in the yard.
 - **Items:** Adrenaline Orb in the S grass, Shiny Stone NE of the house, TM79 (S/M) or TM55 (US/UM) on a ledge reached from the Breaker Coast ramp, Max Revive under water (US/UM); hidden PP Up by RAYMOND, hidden Max Potion behind a pillar in the NE.
-- **Story:** two last Skull grunts bar the way N; beat them; PLUMERIA comes, says sorry, asks you to save GUZMA and gives Poisonium Z. After the League: DEXIO (a Key Stone and Alakazite; in US/UM this fight is at the edge of Poni Plains). US/UM: WICKE and HAU bring you TYPE: NULL with all its memory discs.
+- **Story:** when you come back with the second flute, two last Skull grunts bar the way N; beat them; PLUMERIA comes, says sorry, asks you to save GUZMA and gives Poisonium Z. After the League: DEXIO (a Key Stone and Alakazite; in US/UM this fight is at the edge of Poni Plains). US/UM: WICKE and HAU bring you TYPE: NULL with all its memory discs.
 
 **Wild:**
 - *Grass/ground*
@@ -2376,7 +2379,7 @@ Shape: ragged and tall. Beach and boats SW, ruined road along the S, purple brea
 - **Fire Ash:** no. **Joins:** boat to Seafolk Village. **Size:** about 3x4 screens: a beach at the SE and a path that winds up round a hill to a stone stand at the NW top.
 - **Look:** jungle green, red flowers, palms that turn out to be A-EXEGGUTOR standing about, a shallow rain cave at the SW, a view of the sea.
 - **Items:** Prism Scale N; hidden Big Pearl in the cave, Heart Scale in the red flowers, PP Up N of the TAUROS rocks (US/UM); the Sun or Moon Flute on the stand.
-- **Story:** an A-EXEGGUTOR Lv 40 blocks the way: fight it. Rain drives you and LILLIE into the cave, where she tells of her mother and of a kind stranger once met in the rain. US/UM: later HAPU holds her grand trial at the top; EXEGGUTOR bend their necks and lift you up the steps.
+- **Story:** an A-EXEGGUTOR Lv 40 blocks the way: fight it. Rain drives you and LILLIE into the cave, where she tells of her mother and of a kind stranger once met in the rain. US/UM: later, after MINA's trial, HAPU holds her grand trial at the top; EXEGGUTOR bend their necks and lift you up the steps. Until then the top is out of reach.
 
 **Wild:**
 - *Grass/ground*
@@ -2513,7 +2516,7 @@ Shape: ragged and tall. Beach and boats SW, ruined road along the S, purple brea
 - US/UM: Beast Ball
 
 ## Poni Grove
-- **Fire Ash:** no. **Joins:** S/W Ancient Poni Path, N/E Poni Plains (a fallen gate or guide opens it after the League). **Size:** about 3x2 screens.
+- **Fire Ash:** no. **Joins:** S/W Ancient Poni Path, N/E Poni Plains. HAPU's fence at the S end opens to Alola's CHAMPION; the N end opens when the loose beasts are dealt with. **Size:** about 3x2 screens.
 - **Look:** tall jungle, broad leaves, a brook, slanting light, old stone steps. PINSIR and MIENFOO country.
 - **Items:** Max Potion E of the entry, X Sp. Atk by ROY, Max Ether; hidden Elixir in the E, hidden Max Elixir. JACKSON and ROY are the strong trainers. US/UM: ZOSSIE or SOLIERA's pair tell of loose beasts: two BLACEPHALON (US) or STAKATAKA (UM), 5 Beast Balls.
 
@@ -2536,7 +2539,7 @@ Shape: ragged and tall. Beach and boats SW, ruined road along the S, purple brea
 ## Poni Plains
 - **Fire Ash:** no. **Joins:** S Grove, W/NW Meadow, N Coast. **Size:** about 5x4 screens, the widest open field in Alola.
 - **Look:** wind-blown gold-green grass at several heights with one-way ledges, one trainer-tips sign in the middle, rocky knolls in the W, a berry tree W.
-- **Items:** X Defense, Star Piece (S/M), TM24 (S/M), Comet Shard, Carbos, Power Anklet (US/UM); hidden PP Max on a tree. COLE fights after all the others: TM60. US/UM: LOOKER stands near the N exit (Red Card).
+- **Items:** X Defense, Star Piece (S/M), TM24 (S/M), Comet Shard, Carbos, Power Anklet (US/UM); hidden PP Max on a tree. COLE fights after all the others: TM60. US/UM: LOOKER stands near the N exit (Red Card); ours has a rope across it until GUZZLORD is dealt with.
 
 **Wild:**
 - *Grass/ground*
@@ -2895,7 +2898,7 @@ LUSAMINE's mansion in Aether Paradise, turned by TEAM RAINBOW ROCKET into a cast
 
 - **Warp maze in the 1F left wing, in short:** the ambush room has panels NW, bottom left and bottom right. The loop through NW holds the ELECTRODE ball and the Iron Ball and comes back; bottom left leads to the room with the wall of grunts, seven panels cut into a left, a middle and a right part. Upper left is a dead end, bottom left goes to the middle, N from there runs through three rooms (Guard Spec.) back to the same room, S goes to the left part; its bottom right panel starts the true way: PERSIAN room, second ELECTRODE, GOLBAT room, Rare Candy corner, Max Potion corner, a room of four panels (S dead end, N a Revive, W the hall before ARCHIE).
 - **Items:** listed per room below; the left-wing ones above (Guard Spec., Rare Candy, Max Potion, Revive) come from a walkthrough and are not in the room lists. Two easy ones to miss: Cell Battery in the statue wing, Zinc and HP Up in the arrow wing.
-- **Going in:** four grunts along Aether's main building, then a double beside LILLIE (her CLEFAIRY) against FABA and a worker, then a double beside GUZMA at the castle door. LILLIE then stays in the bedroom and heals the party whenever asked. ARCHIE and MAXIE can be done in either order; each has a switch behind the painting in his room. With both pressed, a grunt lets slip that upstairs the card key and two more switches open the mirror in the bedroom.
+- **Going in:** four grunts along Aether's main building, then a double beside LILLIE (her CLEFAIRY) against FABA and a worker, then a double beside GUZMA at the castle door. LILLIE then stays in the bedroom and heals the party whenever asked. ARCHIE and MAXIE each have a switch behind the painting in their rooms. In the games they can be done in either order; **ours have one order**: ARCHIE, whose switch lowers the red posts before the right wing; MAXIE, whose switch brings the grunt with the card key for the stairs; LYSANDRE, whose switch turns the arrow floor of the left wing the right way; CYRUS, whose Galactic Key opens the mirror in the bedroom; GHETSIS; GIOVANNI. LILLIE's healing and the way out by the S door are open all the time.
 - **The end:** GIOVANNI has knocked LUSAMINE out and wants an army of ULTRA BEASTS; he offers you a place and fights whatever the answer. He takes the loss calmly and steps aside. COLRESS turns the castle back into the mansion; FABA pretends he was helping and ends up a trainee; WICKE pays 55 Big Nuggets; GIOVANNI is last seen choosing another world.
 
 **Trainers (Main Building):**
@@ -3004,7 +3007,8 @@ Told once for both pairs. **[S/M]** and **[US/UM]** mark what only one pair has.
 | 46 | HAU. KUKUI comes later, among those who want your title |
 | 47 | the feast, and LILLIE's walk to TAPU KOKO |
 | 49 | GLADION leaves, LILLIE stays (48 is dropped) |
-| 50, 52 to 56 | after the League, in any order; RAINBOW ROCKET first if the player follows the calls |
+| 50, 53, 54, 56 | after the League, **in one order**: the feast (47, 49), the loose beasts in Poni Grove (53), RAINBOW ROCKET (54), the beast hunt (50), RED and BLUE at the Battle Tree (56). "Choke points" says what holds each back |
+| 52, 55, and the guardians and side quests of 56 | beside that road, open from the title on, in any order: nothing hangs on them |
 | 51 | dropped: NECROZMA is met on the climb |
 
 A player who has done other regions first changes nothing here: nobody asks, and nobody knows.
@@ -3062,7 +3066,7 @@ A player who has done other regions first changes nothing here: nobody asks, and
 44. **[US/UM]** *Exeggutor Island.* HAPU's grand trial.
 
 **The League and after**
-45. *Mount Lanakila.* GLADION at the lift, then the ice caves. **[S/M]** HAU before the door. **[US/UM]** NECROZMA lies in the crater half way up; you share the light of your ring with it and may catch it (Lv 65). After that, if you like, LILLIE waits by the ruins on Mahalo Trail, where NEBBY asks to be caught (Lv 60).
+45. *Mount Lanakila.* GLADION at the lift, then the ice caves. **[S/M]** HAU before the door. **[US/UM]** NECROZMA lies in the crater half way up; you share the light of your ring with it and may catch it (Lv 65); nobody goes higher before that. After that, if you like, LILLIE waits by the ruins on Mahalo Trail, where NEBBY asks to be caught (Lv 60).
 46. *Alola's first League.* Four fights, then the throne: KUKUI himself **[S/M]** or HAU **[US/UM]**. You are the first champion.
 47. *Iki Town, night.* A feast; everybody you met is there. **[S/M]** LILLIE takes you to TAPU KOKO, who wants a fight.
 48. **[S/M]** *Hau'oli Marina, morning.* LILLIE sails for Kanto with her sick mother. HAU cries.
@@ -3093,21 +3097,104 @@ Barricades: each trial place has a gate with trial guides in yellow shirts besid
 
 | # | Captain / kahuna | Type | Place | Prize | Opens |
 |---|---|---|---|---|---|
-| T1 | ILIMA | normal | Verdant Cavern, Route 2 | Normalium Z | Route 3 |
+| T1 | ILIMA | normal | Verdant Cavern, Route 2 | Normalium Z | Route 3, from both ends |
 | K1 | HALA | fighting | Iki Town stage | Fightinium Z | TAUROS; the boat to Akala |
-| T2 | LANA | water | Brooklet Hill | Waterium Z | LAPRAS; the SUDOWOODO on Route 5 to 6 |
-| T3 | KIAWE | fire | Wela Volcano Park | Firium Z | CHARIZARD (fly); Route 8's trial door |
+| T2 | LANA | water | Brooklet Hill | Waterium Z | LAPRAS; the SUDOWOODO between Paniola Ranch and Route 6 |
+| T3 | KIAWE | fire | Wela Volcano Park | Firium Z | CHARIZARD (fly); the Dividing Peak Tunnel to Route 8 |
 | T4 | MALLOW | grass | Lush Jungle | Grassium Z | Diglett's Tunnel |
-| K2 | OLIVIA | rock | Ruins of Life | Rockium Z | Hano Resort, Aether, Ula'ula |
-| T5 | SOPHOCLES | electric | Hokulani Observatory | Electrium Z | the way out of Malie W |
-| T6 | ACEROLA | ghost | old Megamart, Route 14 | Ghostium Z | Route 15 |
-| K3 | NANU | dark | Malie City, at night | Darkinium Z | the raid; Poni |
+| K2 | OLIVIA | rock | Ruins of Life | Rockium Z | Hano Resort, and from it Aether |
+| T5 | SOPHOCLES | electric | Hokulani Observatory | Electrium Z | Route 11, S of Malie |
+| T6 | ACEROLA | ghost | old Megamart, Route 14 | Ghostium Z | Route 15; Haina Desert |
+| K3 | NANU | dark | Malie City, at night | Darkinium Z | GLADION's boat to the raid (Poni follows LUSAMINE) |
 | T7 | none | dragon | Vast Poni Canyon | Dragonium Z | the Altar |
-| K4 | HAPU | ground | S/M canyon mouth, before T7; US/UM Exeggutor Island, after T8 | Groundium Z | S/M the canyon; US/UM Mount Lanakila |
-| T8 (US/UM) | MINA | fairy | Seafolk Village and four islands | Fairium Z | K4 |
-| T9 (US/UM) | ILIMA again | normal | Verdant Cavern, after the League | trial guide's clothes, then an Everstone | |
+| K4 | HAPU | ground | S/M canyon mouth, before T7; US/UM Exeggutor Island, after T8 | Groundium Z | S/M the canyon; US/UM and ours Mount Lanakila |
+| T8 (US/UM) | MINA | fairy | Seafolk Village and four islands | Fairium Z | K4, at the top of Exeggutor Island |
+| T9 (US/UM) | ILIMA again | normal | Verdant Cavern, after the League | trial guide's clothes, then an Everstone | nothing: a side fight |
 
 Other crystals come from people or stands: Flyinium (KAHILI's place, Ten Carat Hill), Poisonium (PLUMERIA), Buginium, Steelium, Psychium, Icium and so on. They are in the item lists of the places.
+
+## Choke points
+
+The one path through Alola, in 57 steps. The number is the step's place in the path. After each fight **one spot on the road on** is shut until it is won; the last column names every other way there is, and what shuts that. The machine's copy, with every road, is `tools/regions/ALOLA/chokes.json`; run `node tools/regions/chokes.mjs ALOLA` after any change and keep the two alike.
+
+| Step | After whom | The shut road, and the spot | What stands there | What opens it | Other ways round, and what shuts them |
+|---|---|---|---|---|---|
+| 4 | **TEAM SKULL at the harbour, then ILIMA's test** (Hau'oli City) | N end of Hau'oli's shopping street, where Route 2 begins | A stubborn TAUROS stands across the road at the N end of Hau'oli's shopping street. | HALA leads the TAUROS away once you have fought ILIMA. | Route 1 does reach Route 3, but the lower barrier there is down until the trial of ILIMA. The sea needs LAPRAS, and no shore of Route 2 can be landed on. |
+| 5 | **ILIMA** (Verdant Cavern) | Route 2, N of the CENTER, at the turning E to Route 3 | A striped trial barrier with a guide in a yellow shirt, on the road past the CENTER of Route 2. | ILIMA's word after the totem; the guide lifts the barrier. | Route 3's other end, at the top of Route 1, has the same barrier and the same word opens it. Melemele Meadow, Seaward Cave and Kala'e Bay are reached only through Route 3 (Kala'e Bay by sea too: LAPRAS, much later). |
+| 7 | **HALA** (Iki Town) | Hau'oli's Marina, the pier and the ferry desk | KUKUI's boat lies tied up at the Marina, and the ferry desk sells no ticket to anyone without HALA's stamp. | The 1st stamp. KUKUI casts off; from then on the ferry to Heahea sails too. | MANTINE at Big Wave Beach carries nobody without the stamp. No water joins two islands. FLY knows no place on Akala yet. The S.S. ANNE goes to KANTO only. |
+| 9 | **LANA** (Brooklet Hill) | Paniola Ranch, the SE gate to Route 6 | Three SUDOWOODO stand like a hedge across the ranch's gate to Route 6. | LANA's sprinkling can, lent after her trial: they run from the water. | Heahea's street to Route 6 has the man with the STOUTLAND, who makes room only once the three have run. Paniola Town's E yard is walled off from the town. The cliff in the middle of Route 5 is sheer: no ROCK CLIMB, no ledge up. |
+| 11 | **KIAWE** (Wela Volcano Park) | Route 7, the S mouth of the Dividing Peak Tunnel | A trial barrier across the S mouth of the tunnel, with a guide beside it. | KIAWE's word after the totem. | Route 7's bay is closed by reefs and does not touch Route 8's shore. Route 5's upper half is above the sheer cliff. CHARIZARD lands only where you have stood. |
+| 12 | **MALLOW** (Lush Jungle) | Heahea City, the door of Diglett's Tunnel at its S edge | OLIVIA stands in the tunnel door at the edge of Heahea and asks to see three crystals. | The crystals of LANA, KIAWE and MALLOW together (after the talk with BURNET at the laboratory). | No other land way leads S. The tunnel's second hole comes out at Konikoni's lighthouse, on the far side, behind a block for MACHAMP. Konikoni's pier takes no boat from Heahea, and Heahea's beach is a closed bay. |
+| 13 | **PLUMERIA** (Akala Outskirts) | Akala Outskirts, the N end, before the Ruins of Life | PLUMERIA and her grunts sit across the path at the N end, before the ruins. [ours] | Beating her; they leave. | The ruins stand on a headland with one path; below it is cliff on every side, and LAPRAS cannot land there. |
+| 14 | **OLIVIA** (Ruins of Life) | Heahea City, the bridge E to Hano Grand Resort | The gate on the bridge to the resort; the porter lets through only the names on FABA's list. | The 2nd stamp: AETHER's invitation then lies at the gate in your name. | Hano Beach is joined to the resort only, and a net closes its bay. The ferries of Hau'oli and Heahea sail neither to Aether nor to Malie yet. |
+| 15 | **NIHILEGO** (Aether Paradise) | Aether Paradise, the front dock: the boat for Malie | The boat for Malie lies at the front dock, and takes nobody on before the visit is over. | Driving NIHILEGO back. LUSAMINE sends you on, and every ferry hall then sells tickets to the halls you have seen. | The ferries of Hau'oli and Heahea name Malie only with that pass. MANTINE goes to Ula'ula Beach only when you have walked onto it. No sea way. |
+| 16 | **HAU on the pier, then KUKUI in the garden** (Malie Garden) | Malie City, the W gate to Route 10 | The bus stands across the gate to Route 10 with its door shut; the driver waits for KUKUI, who paid for the seats. [ours] | KUKUI walks out of the garden with you. | Malie's gate to Route 11 is shut as well (SOPHOCLES). Outer Cape is a dead end. |
+| 17 | **MOLAYNE at the door, then SOPHOCLES** (Hokulani Observatory) | Malie City, the S gate to Route 11 | A trial barrier across Malie's gate to Route 11, with a guide. [ours] | SOPHOCLES's word after the totem. | Route 10 and Mount Hokulani end at the summit; their cliffs are sheer. The sea off Outer Cape is closed by rocks. Ula'ula Beach is behind Route 12. |
+| 18 | **GUZMA** (Malie Garden) | Route 11, the E end: the captain's gate to Route 12 | The captain's gate at the end of Route 11. TEAM SKULL have jammed it and run off with its bar. [ours] | GUZMA throws the bar down when he goes; the guide on Route 11 lifts the gate. | No other land way leaves Route 11. MANTINE from Heahea Beach lands at Ula'ula Beach only when you have stood there, and that lies behind this gate. |
+| 19 | **HAPU lends MUDSDALE** (Route 12) | Route 12, the S end, where the road turns W to Route 13 | A strip of loose rubble across the road at the end of Route 12. | Riding MUDSDALE. No POKéMON of your own will do, and TAUROS slips. | The same rubble closes Blush Mountain, a dead end. The two beaches beside Route 12 are closed coves. |
+| 20 | **ACEROLA** (Thrifty Megamart ruin) | Tapu Village, the W end, where Route 15 begins | A trial barrier with a guide on the path out of Tapu Village to Route 15. [ours] | ACEROLA's word after the totem; she walks ahead to Aether House. | The sea off Route 14 ends at rocks that only SHARPEDO breaks, and GRIMSLEY lends SHARPEDO on Route 15 itself. The lift to Mount Lanakila stands still until HAPU's stamp. The gate of Haina Desert opens with this trial too, and is a dead end. |
+| 21 | **PLUMERIA** (Aether House) | Aether House, the N path up to Route 16 | Grunts hold the path from Aether House up to Route 16. [ours] | Beating PLUMERIA: they run for Po Town with the YUNGOOS. | The water way from Route 15 to Route 16 has a grunt on a raft tied between its last rocks; he goes with the others. Route 17 and Po Town are reached only through Route 16. |
+| 22 | **NANU at the wall** (Route 17) | Route 17, the N end: the door in the wall of Po Town | The iron door in the high wall, with grunts before it. | NANU unlocks it once the grunts have lost to you. | The wall goes all round the town. CHARIZARD lands inside only once you have been in. |
+| 23 | **GUZMA in his room** (Shady House) | Aether House, the door of the back room | The door of the back room in Aether House is locked; the children open only to whoever brings the YUNGOOS home. [ours] | The YUNGOOS from Shady House. GLADION is waiting inside. | It is a room with one door. The road on from here is a boat, GLADION's, and it waits for NANU, who waits for this room. |
+| 25 | **NANU** (Malie City) | Malie City, the end of the pier: GLADION's boat for the works quay | GLADION's boat lies dark at the end of Malie's pier. He takes nobody aboard who has not beaten a third kahuna. | The 3rd stamp; GLADION casts off. | The ferry still goes to Aether's front dock, and there a steel shutter cuts off the works quay, the lift does not stop at B2F and the hall's N door is locked. No boat goes to Poni. |
+| 26 | **The dock workers, then FABA** (Aether works quay) | Aether Paradise, the works quay: the goods lift to B2F | FABA stands before the goods lift, with the key in his coat. | Beating him. | The front lift does not stop at B2F, and the shutter between the two docks is down. |
+| 27 | **The labs, then FABA once more** (Aether Paradise) | Aether Paradise, 1F: the N door of the hall | The N door of the entrance hall, locked by FABA. | Beating FABA and the workers beside HAU and GLADION. | The door to the rear lawns has the same lock, and the lawns are fenced off from the court. The island's wall drops straight into the sea: no landing. |
+| 28 | **GUZMA** (Aether court) | Aether Paradise, the court: the front door of the mansion | GUZMA stands before the door of the mansion. | Beating him; he gives way. | The mansion has one door, and its garden wall is closed. |
+| 29 | **The RECON SQUAD in the hall** (LUSAMINE's mansion) | The mansion's hall: the door of LUSAMINE's room | The squad stand before the door of her room and the warp in it. | Beating them. | The warp in LUSAMINE's room is the only way into the Preservation Room. |
+| 30 | **LUSAMINE** (Preservation Room) | Aether Paradise, the front dock: the boat for Seafolk Village | GLADION's boat for Poni waits at the dock and does not sail while his mother is lost; and no ferry hall in Alola sells a ticket to Poni. | LUSAMINE beaten; the boat sails the next morning. | The ferries of Hau'oli, Heahea and Malie name Seafolk only after this crossing. MANTINE lands at Poni Beach only when you have stood there. No sea way. |
+| 31 | **HAPU becomes kahuna** (Ruins of Hope) | Seafolk Village, the rowing boat to Exeggutor Island | The chief's rowing boat is tied up: he rows nobody there without a kahuna's word. | HAPU, kahuna since a moment ago, gives it. | Reefs lie between the village and the island, too tight for LAPRAS or SHARPEDO. No other boat goes. |
+| 33 | **The last grunts, then PLUMERIA** (Ancient Poni Path) | Ancient Poni Path, the N gate to Vast Poni Canyon | The old gate past HAPU's house, with the grunts before it. | Both flutes shown to HAPU, and the grunts beaten. | Poni Grove, the other way N, is closed until the League. Breaker Coast ends at the Ruins of Hope. The canyon walls are sheer and its water has no outlet. |
+| 35 | **The canyon: KOMMO-O** (Vast Poni Canyon) | Vast Poni Canyon, the N end of the trial corridor, below the stair to the Altar | A trial gate at the far end of the corridor, below the long stair. [ours] | The crystal of KOMMO-O, laid in the stone. | The Altar has one stair. CHARIZARD lands there only when you have been there. |
+| 36 | **NECROZMA joined to the sun or moon beast** (Altar) | The Altar: the hole in the sky to Ultra Megalopolis | The hole in the sky over the Altar, with NECROZMA before it. Nobody flies in without a beast that opens holes. | NECROZMA flees through it, and the other beast carries you after. | On this first flight there is only the one hole, to the city. The holes to the beast worlds and to the Wilds show later. |
+| 37 | **ULTRA NECROZMA** (Megalo Tower) | Seafolk Village, the hatch of the WHISCASH boat | The hatch of the WHISCASH boat is bolted: under a black sky MINA holds no trial. [ours] | The light comes back over Alola, and MINA unbolts it. | One hatch, one gangway. Mount Lanakila's lift and the top of Exeggutor Island are closed by later steps, Poni Grove by the League. |
+| 38 | **MINA and the seven petals** (MINA's boat) | Exeggutor Island, the foot of the last steps to its top | The broken path to the high ground of the trial, where only the necks of the EXEGGUTOR reach, and they do not bend. | MINA's crystal: HAPU calls, and the EXEGGUTOR lift you. | The high ground is sheer all round: no ROCK CLIMB, no water, no landing place. |
+| 39 | **HAPU** (Exeggutor Island top) | Tapu Village, the N edge: the lift to Mount Lanakila | The lift at the edge of Tapu Village, which runs only for a passport with four stamps. | The 4th stamp. | The cliff beside the lift is sheer and icy: no ROCK CLIMB, nothing for TAUROS or MACHAMP. Haina Desert does not touch the mountain. |
+| 41 | **NECROZMA in the crater** (Mount Lanakila) | Mount Lanakila, the crater between the mid-point and the high side | The crater on the only way up, with NECROZMA lying across the path in the dark. | Beating or catching it. | One path. FLASH does nothing against that dark. CHARIZARD lands at the summit only when you have been there. |
+| 42 | **The four in any order, then HAU** (Pokemon League) | Ancient Poni Path, the NE corner: the way into Poni Grove | HAPU's fence at the corner of Ancient Poni Path, open to a CHAMPION of Alola and to nobody else. | The title. | Poni Plains, the Meadow and the coast beyond are joined to nothing else. The canyon has no way E. No landing place there has been seen. |
+| 44 | **BLACEPHALON and STAKATAKA, for the squad** (Poni Grove) | Poni Grove, the N end: the steps to Poni Plains | The squad hold a net of light across the N end of the Grove, so that nothing gets out onto the plains. [ours] | The beasts beaten or caught; the squad take the net down and go home. | The Grove is the only way N. No landing place on the plains or beyond has been seen. |
+| 45 | **RAINBOW ROCKET at the door: FABA beside LILLIE, then the grunts beside GUZMA** (Aether court) | Aether Paradise, the court: the castle's S door | The castle's door, where the mansion's stood, with grunts before it. | Beating FABA in the main building, then those at the door with GUZMA beside you. | The castle has one door. |
+| 46 | **ARCHIE** (Castle left wing) | Castle 1F, main hall: the mouth of the right wing | Posts stand up out of the floor before the right wing. [ours] | The switch in ARCHIE's room. | The two wings meet only in the main hall. |
+| 47 | **MAXIE** (Castle right wing) | Castle 1F, main hall: the stairs to the upper hall | The door at the head of the stairs, with a card lock. | Both switches pressed, and the card key a grunt lets go of. | One stair; the warp panels of the ground floor stay on the ground floor. |
+| 48 | **LYSANDRE** (Castle upper right wing) | Castle 2F, upper hall: the mouth of the left wing | The arrow floor at the mouth of the upper left wing runs the wrong way and carries you back to the hall. [ours] | The switch in LYSANDRE's room turns the arrows. | The upper wings meet only in the upper hall. |
+| 49 | **CYRUS** (Castle upper left wing) | Castle 2F: the mirror in the bedroom, the door to GHETSIS | The big mirror in the bedroom, which is a door. | The Galactic Key from his room. | No other door. The bedroom before the mirror, where LILLIE heals you, stays open. |
+| 50 | **GHETSIS** (Castle LUSAMINE's room) | LUSAMINE's room in the castle: the warp | GHETSIS holds LILLIE before the warp. | Beating him. | No other warp leads there. |
+| 51 | **GIOVANNI** (Castle Preservation Room) | Poni Plains, the W side: the leaning tree up to Poni Meadow | RAINBOW ROCKET grunts camp round the leaning tree on the plains, waiting for beasts, and let nobody climb it. [ours] | GIOVANNI's defeat: the camp is empty the same day. | The Meadow lies on a high shelf and the leaning tree is the only way up; Resolution Cave is behind it. The way to the coast is shut until GUZZLORD. |
+| 55 | **KARTANA on Route 17, then CELESTEELA** (Malie Garden) | Poni Meadow, the W end: the mouth of Resolution Cave | The world police's rope across the mouth of the cave; ANABEL's officer turns back everybody, a CHAMPION too. [ours] | CELESTEELA caught or beaten: ANABEL has the rope taken down for you. | The cave has one mouth. |
+| 56 | **GUZZLORD** (Resolution Cave) | Poni Plains, the N exit to Poni Coast | LOOKER stands at the N exit of the plains with a rope across the road: nobody goes on while GUZZLORD is near. [ours] | GUZZLORD caught or beaten. | The coast is reached only from here, the Gauntlet and the Battle Tree only from the coast. No boat, no MANTINE; no landing place there has been seen. |
+
+**The steps between, which shut nothing of their own:** 1 HALA gives the starter; HAU; LILLIE on the Plank Bridge (Iki Town); 2 EMILY's class at the school (Trainers' School); 3 The festival fight with HAU (Iki Town); 6 HAU on Route 3; NEBBY in the flowers; the squad (Seaward Cave); 8 HAU, then GLADION on the road (Route 5 (south)); 10 The MASKED ROYAL's four-way fight (Royal Avenue); 24 GLADION, in anger (Children's room); 32 The rain, the second flute (Exeggutor Island); 34 The squad's last test (Vast Poni Canyon); 40 GLADION at the lift (Mount Lanakila); 43 The feast, LILLIE's walk to TAPU KOKO, GLADION's leaving (Iki Town); 52 ANABEL, then NIHILEGO (Diglett's Tunnel); 53 BUZZWOLE, then PHEROMOSA in Verdant Cavern (Melemele Meadow); 54 XURKITREE (Lush Jungle); 57 RED or BLUE, then the Battle Tree (Battle Tree). The last of them ends the path.
+
+**What holds a step back when you can already walk to its place.** Many scenes happen where you have been before. These do not begin early:
+- **2. EMILY's class at the school** (Trainers' School): The class asks for you only when you come back from Iki Town with a starter; until then the school yard is just a yard.
+- **3. The festival fight with HAU** (Iki Town): The torches of Iki Town are lit only on the evening after EMILY's class.
+- **4. TEAM SKULL at the harbour, then ILIMA's test** (Hau'oli City): ILIMA and the two grunts are in the street only on the morning after the festival.
+- **7. HALA** (Iki Town): HALA lights the stage only when LILLIE has come back with NEBBY from Seaward Cave.
+- **9. LANA** (Brooklet Hill): LANA comes to the cave door beside the CENTER on Route 5 only when GLADION and the grunts have gone.
+- **11. KIAWE** (Wela Volcano Park): KIAWE sits in the ring hall on Royal Avenue until the four-way fight is over; without him the guides keep the crater gate shut.
+- **18. GUZMA** (Malie Garden): TEAM SKULL come to the garden only when the trial of SOPHOCLES is over.
+- **25. NANU** (Malie City): He stands in the street by night only after GLADION at Aether House.
+- **27. The labs, then FABA once more** (Aether Paradise): FABA and his workers come up to the hall only when both files in the labs have been read; by day only the desk is there.
+- **33. The last grunts, then PLUMERIA** (Ancient Poni Path): They come only when the second flute is in your bag; until then HAPU's gate stands shut with nobody at it.
+- **35. The canyon: KOMMO-O** (Vast Poni Canyon): The squad stand on the way to the trial corridor until they have fought you.
+- **41. NECROZMA in the crater** (Mount Lanakila): GLADION stands before the lift cage until he has had his fight; the crater is higher up.
+- **43. The feast, LILLIE's walk to TAPU KOKO, GLADION's leaving** (Iki Town): The feast is on the night after the first title.
+- **44. BLACEPHALON and STAKATAKA, for the squad** (Poni Grove): The squad call only on the morning after the feast; until then the Grove holds only its wild POKéMON.
+- **45. RAINBOW ROCKET at the door: FABA beside LILLIE, then the grunts beside GUZMA** (Aether court): LILLIE and WICKE call only when the squad have gone home; until then the mansion is the mansion.
+- **52. ANABEL, then NIHILEGO** (Diglett's Tunnel): The card from LOOKER comes only when GIOVANNI is gone; he and ANABEL then wait at the motel on Route 8.
+- **53. BUZZWOLE, then PHEROMOSA in Verdant Cavern** (Melemele Meadow): LOOKER's second call, at the motel on Route 2, comes only after NIHILEGO; no beast shows itself before its call.
+- **54. XURKITREE** (Lush Jungle): LOOKER's third call, back at Route 8, comes only after BUZZWOLE and PHEROMOSA.
+- **55. KARTANA on Route 17, then CELESTEELA** (Malie Garden): LOOKER's fourth call, at the motel on Route 13, comes only after XURKITREE.
+
+**Rules for all of them**
+- **By water:** each island has its own closed bit of sea; no water joins two islands. LAPRAS (or SURF) comes from LANA, SHARPEDO from GRIMSLEY on Route 15, which is after ACEROLA.
+- **By field move:** Rock Smash, SURF and STRENGTH work only once TAUROS, LAPRAS and MACHAMP have been given (decision 10). MACHAMP comes on Poni, after LUSAMINE. No other move opens anything.
+- **By air:** FLY and CHARIZARD go only where you have stood.
+- **By boat and MANTINE:** a ferry hall or a beach has a name on the list only once the story has taken you there on its own road.
+- **By ESCAPE ROPE:** back to the door you came in by.
+- **Never shut in.** From every step the way back to a CENTER and to Hau'oli's Marina is open: the ferries from Akala and Aether on, GLADION's boat during the raid, the hole back to the Altar from Ultra Megalopolis, LILLIE's healing and the S door in the castle. Inside a trial you may give up and walk out.
+- **Beside the path**, shutting nothing, open from the step named: Ten Carat Hill (HALA), Melemele Sea (LANA), Konikoni City (MALLOW), Haina Desert (ACEROLA), Ten Carat Hill's undersea cave (SHARPEDO), Blush Mountain (MUDSDALE), SOLGALEO or LUNALA at Mahalo Trail (NECROZMA in the crater), the beast worlds (ULTRA NECROZMA), the four guardians, the inside of the Ruins of Conflict, the mirrored world, the Wilds of Ultra Space and ILIMA's joke (the League).
+- **The League's four** may be fought in any order: together they are one step.
+- **Without the beast hunt** (the owner's call), steps 52 to 56 fall away and GIOVANNI opens Resolution Cave and Poni Coast as well.
 
 # Trials
 
@@ -3146,7 +3233,7 @@ Other crystals come from people or stands: Flyinium (KAHILI's place, Ten Carat H
 - **Totem:** KOMMO-O Lv 45, all stats +1, Mental Herb; helpers SCIZOR 32, HAKAMO-O 32. US/UM: Lv 49, Roseli Berry; helpers SCIZOR 46, NOIVERN 48.
 
 ## T8 MINA, the flower trial (US/UM)
-- **Task:** fight MINA (MAWILE, GRANBULL, RIBOMBEE 51) for the Pink Petal, then go round the captains. Each offers to carry you to the next.
+- **Task:** fight MINA (MAWILE, GRANBULL, RIBOMBEE 51) for the Pink Petal, then go round the captains. Each offers to carry you to the next. Ours go in the order of this table, one after another: a captain has no petal for you before the one above has given his.
 
 | Captain | Where | Team (all Lv 51) | Petal |
 |---|---|---|---|
@@ -3318,7 +3405,7 @@ Two at a time from Ultra Megalopolis, blue-white skin, silver suits with glass v
 | 7 | The Altar, Megalopolis, Megalo Tower, Poni Grove | none; they lend the ride, give POIPOLE and 5 Beast Balls |
 
 ## TEAM RAINBOW ROCKET (US/UM, after the League)
-GIOVANNI of TEAM ROCKET gathers the bosses of other worlds where each one won. First sign: a grunt at the Festival Plaza's Battle Agency (Eject Button). Then LILLIE and WICKE call for help at Aether Paradise. The whole run (four grunts, two doubles, five bosses with their legendaries, GIOVANNI with MEWTWO) is under "TEAM ROCKET'S CASTLE". Once it is over a few grunts are still about on Route 13.
+GIOVANNI of TEAM ROCKET gathers the bosses of other worlds where each one won. First sign: a grunt at the Festival Plaza's Battle Agency (Eject Button). Then, when the squad have gone home from Poni Grove, LILLIE and WICKE call for help at Aether Paradise. The whole run (four grunts, two doubles, five bosses with their legendaries, GIOVANNI with MEWTWO) is under "TEAM ROCKET'S CASTLE". Once it is over a few grunts are still about on Route 13.
 
 # Legendaries
 
@@ -3326,15 +3413,15 @@ GIOVANNI of TEAM ROCKET gathers the bosses of other worlds where each one won. F
 
 | POKéMON | Lv | Where | When |
 |---|---|---|---|
-| SOLGALEO (S, US) / LUNALA (M, UM) | 55 / 60 | S/M at the Altar; US/UM at Mahalo Trail | S/M after Ultra Space; US/UM once NECROZMA is met, before the League |
+| SOLGALEO (S, US) / LUNALA (M, UM) | 55 / 60 | S/M at the Altar; US/UM at Mahalo Trail | S/M after Ultra Space; US/UM once NECROZMA is met in the crater, before the League |
 | NECROZMA | 75 / 65 | S/M Ten Carat Hill, the hidden meadow; US/UM the crater on Mount Lanakila | S/M end of the beast hunt; US/UM on the climb before the League |
 | COSMOG, a second one | 5 | the lake on Ula'ula, in the mirrored world | after the League |
 | TAPU KOKO, LELE, BULU, FINI | 60 | the four Ruins | after the League |
 | ZYGARDE (source only: ours lives in KALOS) | 30, 50 / 60, 63 | S/M put together on Route 16; US/UM Resolution Cave and a gift on Route 16 | S/M once Route 16 is reached; US/UM after the League |
 | TYPE: NULL | 40 / 60 | S/M from GLADION at Aether; US/UM from WICKE and HAU on the Ancient Poni Path (one) | after the League |
-| ULTRA BEASTS | 55 to 70 / 60 | S/M over the islands; US/UM in their worlds | S/M after the League; US/UM from the first flight on |
+| ULTRA BEASTS | 55 to 70 / 60 | S/M over the islands; US/UM in their worlds | ours: in their worlds once ULTRA NECROZMA is beaten; over the islands at LOOKER's calls |
 | POIPOLE | 40 | US/UM, gift on Megalo Tower (or later in Ultra Megalopolis) | after ULTRA NECROZMA |
-| BLACEPHALON (US) / STAKATAKA (UM) | 60, two | Poni Grove | after the League |
+| BLACEPHALON (US) / STAKATAKA (UM) | 60, two | Poni Grove | after the League, the morning after the feast |
 
 MAGEARNA, MARSHADOW and ZERAORA are not met anywhere in the games; they came from gift codes. They wait in HOOPA's rings until this region opens. Our homes for them, not the games': **MAGEARNA** in a boat-builder's workshop at Seafolk Village, **MARSHADOW** in the back room of the old Megamart after dark, **ZERAORA** at the power station on Blush Mountain; all three after Alola's League. Legendaries here stand 1 above your strongest, NECROZMA and the sun and moon beasts 2.
 
@@ -3359,7 +3446,7 @@ Each at the altar at the back of its ruins, Lv 60, once the League is won. In US
 | TAPU FINI | Hope, Poni | Muddy Water, Aqua Ring, Hydro Pump |
 
 ## The beast hunt (S/M)
-The woman you lodge with hands you a card from somebody "from the police": go to the motel on Route 8. LOOKER and ANABEL, now of a world police; ANABEL tests you first. WICKE sends Beast Balls. Then one beast after another; at each stage LOOKER calls a meeting, you go to the island, talk to one of the kahunas' side (NANU, MINA) for a test, and search the grass or cave named. When a beast is near the music turns strange. Each has one stat raised by two stages at the start.
+The woman you lodge with hands you a card from somebody "from the police": go to the motel on Route 8. LOOKER and ANABEL, now of a world police; ANABEL tests you first. WICKE sends Beast Balls. Then one beast after another; at each stage LOOKER calls a meeting, you go to the island, talk to one of the kahunas' side (NANU, MINA) for a test, and search the grass or cave named. When a beast is near the music turns strange. **Ours** begins when GIOVANNI is beaten and keeps the order of the table, with both beasts of a pair, one after the other; no beast shows itself before its call. Each has one stat raised by two stages at the start.
 
 | # | Beast | Lv, number | Where | Before it | Raised | Moves |
 |---|---|---|---|---|---|---|
@@ -3501,7 +3588,7 @@ The guardians, the beasts, NECROZMA and the rest are under "Legendaries".
 ## The fly map: where you land
 In front of the POKéMON CENTER at **Hau'oli City, Heahea City, Paniola Town, Royal Avenue, Konikoni City, Malie City, Tapu Village, Seafolk Village** (the PC boat) and the **League** (the summit's); also **Route 2, Route 5, Route 8 and Route 16**, whose centers stand in the open. Hau'oli's own list of buildings and the one by the Trainers' School both name a center: use the one in the city.
 Without one: **Iki Town**, before HALA's stage; **Aether Paradise**, on the dock. **Po Town** has a wrecked one with two grunts behind the desk who do the healing: land in front of it, once NANU has opened the gate.
-The games let you land in many more spots (the list is under "Poké Ride"); towns come first.
+The games let you land in many more spots (the list is under "Poké Ride"); towns come first. A spot is on the map only once you have stood in it, so FLY never passes a choke point.
 
 # Everything else
 
@@ -3523,7 +3610,7 @@ A pager calls a trained POKéMON; you wear a riding suit. No party member has to
 | MUDSDALE | HAPU, Route 12 | walks over rough stony ground | a third off |
 | SHARPEDO | GRIMSLEY, Route 15 | fast at sea, breaks rocks in water | two thirds off |
 | MACHAMP | HAPU's grandmother, Ancient Poni Path | pushes big blocks | |
-| MANTINE (US/UM) | from the surf beaches, after HALA | wave riding between islands | |
+| MANTINE (US/UM) | from the surf beaches, after HALA | wave riding between islands, to beaches you have walked onto | |
 
 - **Cracked rocks (TAUROS):** Routes 1, 2, 3, 6, 17, Diglett's Tunnel, Lush Jungle, Mount Lanakila, Po Town, Poni Coast, Poni Plains, Resolution Cave, Seaward Cave, Ten Carat Hill, Vast Poni Canyon, Verdant Cavern, Wela Volcano.
 - **Rough ground (MUDSDALE):** Route 12, Haina Desert, Resolution Cave, Ultra Desert, Vast Poni Canyon.
@@ -3531,7 +3618,7 @@ A pager calls a trained POKéMON; you wear a riding suit. No party member has to
 - **Water (LAPRAS):** Routes 1, 7, 8, 14, 15, Brooklet Hill, Hano Beach, Kala'e Bay, Melemele Sea, Poni Grove, Sandy Cave, Seaward Cave, Secluded Shore, Ten Carat Hill, Vast Poni Canyon.
 - **Rocks in water (SHARPEDO):** Routes 8, 15, Melemele Sea, Sandy Cave, Vast Poni Canyon.
 - **Landing places (CHARIZARD):** Routes 1, 2, 5, 8, 16; Iki Town, Hau'oli City and Cemetery, Verdant Cavern, Melemele Meadow, Ten Carat Hill; Heahea, Paniola Town and Ranch, Royal Avenue, Wela Volcano, Lush Jungle, Konikoni, Memorial Hill, Hano Resort; Aether Paradise; Malie, Mount Hokulani, Blush Mountain, Tapu Village, the lakes, Po Town, Mount Lanakila; Seafolk Village, Exeggutor Island, Vast Poni Canyon, both altars, Poni Meadow, Battle Tree; the four Ruins; the four surf beaches (US/UM).
-- For our game: decision 10. Rock Smash, Surf and Strength stand in for TAUROS, LAPRAS and MACHAMP once those have been given; the other rides stay rides.
+- For our game: decision 10. Rock Smash, Surf and Strength stand in for TAUROS, LAPRAS and MACHAMP once those have been given; the other rides stay rides. No ride, and no move that stands in for one, gets past a choke point before its time.
 
 ## Gifts
 

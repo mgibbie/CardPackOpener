@@ -49,6 +49,11 @@ home in our four regions, then the regions of generations 5 to 9, then RANSEI.
   is full at six, becomes a region name with arrows and a list to pick from.
 - SEVII's page has no picture today and needs one.
 
+## One path inside each region (owner, 2026-12-29)
+The later regions open together, in any order. Inside each one there is a single path, and after every gym a choke point that
+cannot be passed until that gym is beaten. Where they stand: the table "Choke points" in each `Plans/regions/<REGION>.md`, and
+`tools/regions/<REGION>/chokes.json`, which `region_chokes_test` proves. A stage is not done until its region is built that way.
+
 ## Wild POKéMON
 Counted on 2026-12-29, caught in the wild itself (not by evolving, breeding or a rift): the first four regions have 524
 of the 927 that are not legendary or mythical, and 148 of the 623 fakemon. JOHTO and JohKanto have no fakemon.
@@ -58,7 +63,7 @@ of the 927 that are not legendary or mythical, and 148 of the 623 fakemon. JOHTO
 - **A region's own** (KANTO and JohKanto 1-151, JOHTO 152-251, HOENN 252-386, SINNOH 387-493, UNOVA 494-649 and so on) stand
   where one of that region's own games has them. One the games only give you as a gift gets a place that suits it.
 - **Every later region** meets the same rule in its own stage: its natives in their real places, and fakemon.
-- Ultra Beasts and Paradox POKéMON stay with the legendaries, behind HOOPA's rings, until their regions open.
+- Ultra Beasts and Paradox POKéMON stay with the legendaries, behind HOOPA's rings, until their regions open: the Ultra Beasts in ALOLA, the Paradox POKéMON in PALDEA (owner, 2026-12-29).
 - A test counts all of this and fails when a species loses its last place.
 
 ## What there is to work from (checked 2026-12-28)
@@ -102,7 +107,7 @@ REGI, the EON pair, DEOXYS, MEW, and Sinnoh's) do not change.
 | 9 | Alola | The same, with the island trials in place of gyms | The same |
 | 10 | Galar, the Isle of Armor, the Crown Tundra | The same; about half is built by hand | The same |
 | 11 | Hisui | By hand, round its five nobles | The same |
-| 12 | Paldea, Kitakami, the Blueberry Academy | By hand: three paths (gyms, titans, Team Star) | The same |
+| 12 | Paldea, Kitakami, the Blueberry Academy | By hand: gyms, titans and Team Star woven into one path | The same |
 | 13 | Ransei | By hand: its 17 kingdoms, each a castle with its warlord, joined by routes we invent. Planned in full when we get there | Its own plan |
 | 14 | The audit | Every region, KANTO, JOHTO, HOENN and SINNOH among them, held against the games it comes from: each town, route, cave and building that is missing is listed, then built. `Plans/regions/<REGION>.md` keeps the list from the day a region is begun | Nothing on a list without its place, or the reason it has none |
 

@@ -7,11 +7,12 @@ Everything here is told in our own words. What we could not confirm says **unsur
 What the owner has settled is marked **(owner)**. The rest are our defaults: a builder can work from them, and the owner may change any. The open ones are listed last.
 
 - **Any order (owner).** Galar opens with all the other later regions when SINNOH's League is won. Nothing here needs, names or counts on another of them.
-- **Arrival (the ship is the owner's, the town ours):** by the S.S. ANNE at **HULBURY**, Galar's true harbour, with your whole team. Her captain stands on the docks and sails back to KANTO. At first the only way on is the train to WEDGEHURST: GALAR MINE NO. 2 and ROUTE 5 are shut.
+- **One path inside (owner).** Inside Galar there is one set order, and after every gym stands a choke point that cannot be passed until its leader is beaten, with no way round. The open Wild Area is cut at one spot, the bridge N of NORTH LAKE MILOCH. All of them are in the table "Choke points" below.
+- **Arrival (the ship is the owner's, the town ours):** by the S.S. ANNE at **HULBURY**, Galar's true harbour, with your whole team. Her captain stands on the docks and sails back to KANTO. At first the only way on is the train to WEDGEHURST: GALAR MINE NO. 2, ROUTE 5 and the stadium are shut, and the train sells no other stop.
 - **Starter:** MAGNOLIA, with SONIA beside her, gives GROOKEY, SCORBUNNY or SOBBLE in the laboratory in **WEDGEHURST**.
 - **Why you are here:** LEON gives the visiting CHAMPION a wild card into the Gym Challenge. HOP is the one who starts out new. The retold scenes are at the head of part 6.
-- **Order of play:** WEDGEHURST, POSTWICK, the WEALD, ROUTE 2, the south Wild Area, MOTOSTOKE, ROUTE 3, TURFFIELD, HULBURY, MOTOSTOKE's gym, the north Wild Area, HAMMERLOCKE, STOW-ON-SIDE, BALLONLEA, CIRCHESTER, SPIKEMUTH, HAMMERLOCKE's gym, WYNDON and the Cup, then ETERNATUS and LEON; after that the two wolves.
-- **The Isle of Armor and the Crown Tundra** are open from the day you reach WEDGEHURST, by train, with no pass to buy. Their stories stand alone.
+- **Order of play (fixed):** WEDGEHURST, POSTWICK, the WEALD, ROUTE 2, the south Wild Area, MOTOSTOKE, ROUTE 3, TURFFIELD, HULBURY, GALAR MINE NO. 2, MOTOSTOKE's gym, the north Wild Area, HAMMERLOCKE, STOW-ON-SIDE, BALLONLEA, CIRCHESTER, SPIKEMUTH, HAMMERLOCKE's gym, WYNDON and the Cup, then ETERNATUS and LEON; after that the giants and the two wolves, then the Isle of Armor, then the Crown Tundra.
+- **The Isle of Armor and the Crown Tundra** are the last two stretches of the one path. The Isle opens after HOP's last battle in the WEALD: SONIA hands you the ARMOR PASS. The Tundra opens after MUSTARD's battle in earnest: he hands you the CROWN PASS [ours: who gives them]. Nothing is bought.
 - **No levels are set (owner).** Foes are level with your strongest or 1 or 2 above. The numbers here are the game's own and only show who is the stronger. The badge caps on catching are dropped.
 - **Wild POKéMON:** the source's tables are the common part. Each place also has its fakemon **(owner: at least one everywhere)**, written "Fakemon (ours, rare)". Natives the game only gives or evolves have places of ours (part 8, "Natives with no wild home").
 - **Both versions:** one game, so what only Sword or only Shield has is all here.
@@ -25,9 +26,81 @@ What the owner has settled is marked **(owner)**. The rest are our defaults: a b
 - ZACIAN and ZAMAZENTA, GLASTRIER and SPECTRIER, REGIELEKI and REGIDRAGO: one of each pair or both (both, the second once the first is done).
 - Whether legends from other regions stay "fought, not kept" here, and what is given in place of COSMOG, POIPOLE and TYPE: NULL (yes; the presents in part 8, "Us").
 - What stands in for SPIRITOMB's "speak to 32 other players" (speak to 32 different people in the Wild Area and the Crown Tundra).
+- The locks marked [ours] in the table "Choke points", and the order of PEONY's clues: the king, the titans, the birds (as written there).
+
+## Choke points
+The one path, step by step. Fights the region is built round are in bold. `tools/regions/GALAR/chokes.json` says the same with every road, and `node tools/regions/chokes.mjs GALAR` proves that nobody gets past. **[ours]** marks what we invented.
+
+- **What you bring opens nothing.** Field moves learned elsewhere do nothing here. Galar has one of its own, the bike on water, from ROUTE 9 on (after step 12). A bicycle from elsewhere rides on land only. An ESCAPE ROPE goes back to the mouth you came in by.
+- **Taxi and trains.** The Flying Taxi goes only to towns where you have been in play. **[ours]** Trains sell only stations you have reached: WEDGEHURST from the first day, the MEETUP SPOT and MOTOSTOKE with the endorsement, HAMMERLOCKE and WYNDON once you have walked in.
+- **Never shut in.** HULBURY, its CENTER, the captain and the train to WEDGEHURST are open from the first day to the last. The trains back from the Isle and the Tundra always run.
+- **A place met twice** in another state (the altar, the pitch in WYNDON, the summit, the dojo's back court) has a name of its own in the table.
+
+| After whom | Shut road | What stands there | What opens it | Other ways round, and what shuts them |
+|---|---|---|---|---|
+| 1 MAGNOLIA and SONIA: the starter (WEDGEHURST) | POSTWICK to SLUMBERING WEALD | The wooden gate W of POSTWICK, with a WOOLOO butting at it and HOP's family watching it | HOP's first battle in the garden; then the gate is found broken | None: the wood joins POSTWICK only |
+| 2 the wolf in the fog (SLUMBERING WEALD) | WEDGEHURST to ROUTE 2 | SONIA's YAMPER sits across the foot of the N stair: her grandmother is not at the lake house yet [ours] | Coming back out of the wood with LEON | None: ROUTE 2 joins WEDGEHURST only |
+| 3 MAGNOLIA, HOP and LEON at the lake house (ROUTE 2) | WEDGEHURST to MEETUP SPOT | The ticket gate in WEDGEHURST station: no seat inland without a letter for the Gym Challenge | LEON's letter | HULBURY station asks for the same letter and sells only WEDGEHURST before it; no road leaves the S valley on foot (mountains and lake) |
+| 4 signing up and the opening ceremony (MOTOSTOKE) | MOTOSTOKE to ROUTE 3 | The W gate of MOTOSTOKE, kept shut by League staff until the season is open | The ceremony in the stadium | The E gate to the OUTSKIRTS waits for NESSA, the bridge N of NORTH LAKE MILOCH for KABU |
+| 5 BEDE in GALAR MINE (GALAR MINE) | GALAR MINE to ROUTE 4 | BEDE stands in the N mouth of the mine | Beating him | None: the ledge over ROUTE 3 only drops back S; TURFFIELD's other road, ROUTE 5, waits for MILO at both ends |
+| 6 **MILO** (TURFFIELD) | TURFFIELD to ROUTE 5 | League staff with a barrier on the stone bridge E of TURFFIELD | The GRASS BADGE | The HULBURY end of ROUTE 5 has the same barrier under its arch. HULBURY itself can be reached by train, but the doors of its stadium stay shut until the GRASS BADGE, and its mine until NESSA is beaten |
+| 7 **NESSA** (HULBURY STADIUM) | HULBURY to GALAR MINE NO. 2 | TEAM YELL stand in the mine's mouth on the E side of HULBURY | The WATER BADGE and the dinner with ROSE | The mine's other end: MOTOSTOKE's E gate is shut until the WATER BADGE. By train you can be in MOTOSTOKE early, but KABU is not in his gym: he is in this mine |
+| 8 BEDE, TEAM YELL and KABU in the mine (GALAR MINE NO. 2) | MOTOSTOKE to MOTOSTOKE STADIUM | The challengers' door in MOTOSTOKE STADIUM is locked; a card says that KABU is training in the mine [ours] | Driving TEAM YELL off with KABU | None: his hall and the pitch have that one door |
+| 9 **KABU** (MOTOSTOKE STADIUM) | NORTH LAKE MILOCH to MOTOSTOKE RIVERBANK | A barred timber gate at the S end of the wooden bridge, with League staff: the N half of the Wild Area is for three badges [ours] | Three badges; MILO, NESSA and KABU swing it open and wave you off | The river beside it: the bike does not float before ROUTE 9, and a weir under the bridge stops a swimmer anyway [ours]. ROUTE 5's bridge passes high over with no way down. The railway sells no ticket to HAMMERLOCKE before you have walked in. HAMMERLOCKE's S gate has a guard who wants the same three badges |
+| 10 **BEA or ALLISTER, then BEDE at the mural** (STOW-ON-SIDE) | STOW-ON-SIDE to GLIMWOOD TANGLE | A steward and a rope across the path right of the stadium: stone is falling from the old mural [ours: the steward] | The badge, then beating BEDE at the mural; the wall has come down and the path is safe | None: canyon cliffs on both sides, and GLIMWOOD TANGLE and BALLONLEA are a dead end with no other road |
+| 11 **OPAL** (BALLONLEA) | HAMMERLOCKE to ROUTE 7 | A crowd packed under the E gate of HAMMERLOCKE | Five badges: OPAL walks through it to fetch BEDE and it parts | ROUTE 7 joins else only ROUTE 8, which lies behind it, and the ROUTE 9 TUNNEL, which is shut at both ends until PIERS is beaten |
+| 12 **GORDIE or MELONY** (CIRCHESTER) | CIRCHESTER to ROUTE 9 | A snowdrift as high as the roofs fills the SE gate of CIRCHESTER [ours] | The badge: the leader's own POKéMON clears it after the match | The ROUTE 9 TUNNEL is shut at both ends until PIERS is beaten, and TEAM YELL hold the E half of ROUTE 7. No water leads to the bay from anywhere but ROUTE 9, and the bike floats only from there on |
+| 13 **PIERS** (SPIKEMUTH) | SPIKEMUTH to ROUTE 9 TUNNEL | The great shutter of SPIKEMUTH, down across the tunnel's E end | The DARK BADGE: PIERS has it raised | Back over the bay and by CIRCHESTER you can walk to HAMMERLOCKE, but the doors of its stadium stay shut until seven badges. The tunnel's mouth on ROUTE 9 is behind the same shutter, and TEAM YELL sit before its W end on ROUTE 7 |
+| 14 **RAIHAN** (HAMMERLOCKE STADIUM) | HAMMERLOCKE to WHITE HILL STATION | The platform gate for the N train in HAMMERLOCKE station | Eight badges | None on foot: no road leaves HAMMERLOCKE N. No station sells WYNDON before you have walked in from ROUTE 10, and the taxi flies only where you have been |
+| 15 **MARNIE and HOP: the semi-finals, then ERIC** (WYNDON STADIUM) | WYNDON to ROSE TOWER | The monorail is stopped on OLEANA's order | Winning both matches; only that evening is ERIC in town with the key, and he gives it up when he is beaten the third time | None: the tower's hill has no path |
+| 16 **OLEANA on the roof** (ROSE TOWER) | WYNDON STADIUM to WYNDON STADIUM, the finals | The doors to the pitch: no finals before the Champion is back | Beating OLEANA; LEON comes back with you and the finals are called | None: the pitch has the one tunnel |
+| 17 **BEDE, NESSA, BEA or ALLISTER, RAIHAN: the finals** (WYNDON STADIUM, the finals) | SLUMBERING WEALD to SLUMBERING WEALD, the altar | The gate at POSTWICK, nailed up since the first visit, and behind it the fog, which turns everybody round | The Darkest Day: HOP has the gate open and the fog lets you two through | None: the wood is a dead end |
+| 18 the RUSTED SWORD and the RUSTED SHIELD (SLUMBERING WEALD, the altar) | HAMMERLOCKE STADIUM to ENERGY PLANT | RAIHAN and his people hold the stadium's lift and let nobody down | Coming back with HOP and the two relics | None: the plant has only that lift and the one up to the summit |
+| 19 **ROSE** (ENERGY PLANT) | ENERGY PLANT to TOWER SUMMIT | ROSE stands before the second lift and has it locked | Beating him | None: nothing else climbs the tower, and the taxi does not land there |
+| 20 **ETERNATUS** (TOWER SUMMIT) | WYNDON STADIUM, the finals to WYNDON STADIUM, LEON's match | The pitch in WYNDON is closed: no final while the sky is red and LEON is hurt | ETERNATUS caught, and three days gone | None: the match is only there |
+| 21 **LEON** (WYNDON STADIUM, LEON's match) | SLUMBERING WEALD to SLUMBERING WEALD, after the League | The gate at POSTWICK is barred again and HOP has the key [ours: the key] | Being CHAMPION: HOP asks you to bring the relics back with him | None: the wood is a dead end |
+| 22 to 29 SORDWARD and SHIELBERT at the altar, then the giants one by one | the pitch doors of TURFFIELD, HULBURY, MOTOSTOKE, then the laboratory in WEDGEHURST, then the pitch doors of STOW-ON-SIDE, BALLONLEA, CIRCHESTER, HAMMERLOCKE | The doors are shut; nothing goes on behind them before its turn [ours: the fixed order] | Each one done; HOP rings and names the next (after MOTOSTOKE it is SONIA who calls) | None: no giant wakes before its turn |
+| 30 the giant of HAMMERLOCKE, and a stop at SPIKEMUTH (HAMMERLOCKE STADIUM, the giant) | ENERGY PLANT to TOWER SUMMIT, the brothers | The brothers have locked the lift from the plant to the summit | Calming the giant of HAMMERLOCKE; PIERS and MARNIE come along from SPIKEMUTH and the lift is opened | None: nothing else climbs the tower |
+| 31 **SORDWARD, SHIELBERT and the first wolf** (TOWER SUMMIT, the brothers) | SLUMBERING WEALD to SLUMBERING WEALD, the other wolf | The other wolf's fog lies over the inner wood and turns everybody round | The wolf on the roof caught; HOP runs after the other one and calls you | None: the wood is a dead end |
+| 32 **HOP, his best** (SLUMBERING WEALD, the other wolf) | WEDGEHURST to ARMOR STATION | A SLOWPOKE lies in the ticket gate of the Isle's platform in WEDGEHURST station and cannot be shifted | The ARMOR PASS: when the gate clicks the SLOWPOKE wakes, and runs or is caught | None: the Isle's sea touches no other water of Galar, and the taxi flies there only after a first visit |
+| 33 **KLARA or AVERY at the station** (ARMOR STATION) | ARMOR STATION to FIELDS OF HONOR | KLARA or AVERY in the station's only door | Beating her or him | None: the station has the one door; the train back is free |
+| 34 **MUSTARD tries you out** (MASTER DOJO) | FIELDS OF HONOR to SOOTHING WETLANDS | A student of the dojo with a white rope across the N bridge [ours] | The dojo's uniform | The river mouth W to COURAGEOUS CAVERN has the same rope until the third trial; off the beach a pack of SHARPEDO turns you back until a tower is climbed |
+| 35 **the first trial: the three SLOWPOKE** (SOOTHING WETLANDS) | SOOTHING WETLANDS to FOREST OF FOCUS | A student's white rope between the first trees of the FOREST [ours] | Bringing HONEY the three uniforms | The river W to CHALLENGE BEACH, the cave mouth and BRAWLERS' CAVE are roped until the third trial; the sea has its SHARPEDO |
+| 36 **the second trial: MAX MUSHROOMS and the rival** (WARM-UP TUNNEL) | MASTER DOJO to MASTER DOJO, the back court | The back doors of the dojo hall are barred | The three MAX MUSHROOMS in HONEY's pot | None: a cliff stands round the court. On the road itself the tunnel's N mouth to POTBOTTOM DESERT is choked with fallen rock until this trial is done [ours] |
+| 37 **the third trial: KLARA or AVERY on the court** (MASTER DOJO, the back court) | SOOTHING WETLANDS to CHALLENGE BEACH | A white rope over the river path W of the WETLANDS [ours] | KUBFU at your side: MUSTARD has all the ropes taken in | The FOREST's W edge, both mouths of COURAGEOUS CAVERN and its river mouth in the FIELDS, BRAWLERS' CAVE, and the way up from TRAINING LOWLANDS to CHALLENGE ROAD are all roped; the sea has its SHARPEDO |
+| 38 **KUBFU and MUSTARD in one of the towers** (TOWER OF WATERS) | CHALLENGE BEACH to HONEYCALM SEA | A pack of SHARPEDO turns every rider back a few squares off the shore, all round the Isle [ours: that no one gets past them] | URSHIFU at your side: the pack gives way | The same pack lies off the FIELDS, LOOP LAGOON, both sides of CHALLENGE BEACH and TRAINING LOWLANDS, so no shore lets you out |
+| 39 HOP and the lost PETILIL (FOREST OF FOCUS) | HONEYCALM SEA to HONEYCALM ISLAND | COMBEE swarm round the landing of HONEYCALM ISLAND and let no one ashore [ours] | The sweet scent of the APPLIN tree on you | The island has the one landing; cliffs elsewhere |
+| 40 the giant VESPIQUEN (HONEYCALM ISLAND) | none needed | - | - | Leads straight to 41: MUSTARD keeps his jacket on until URSHIFU has eaten the soup with MAX HONEY in it |
+| 41 **MUSTARD in earnest** (MASTER DOJO, the back court) | WEDGEHURST to CROWN TUNDRA STATION | The ticket gate of the Tundra's platform in WEDGEHURST station | The CROWN PASS, which MUSTARD gives you [ours: that it is he] | None: the mountains S of POSTWICK have no way through, and the taxi flies there only after a first visit |
+| 42 **PEONY** (CROWN TUNDRA STATION) | CROWN TUNDRA STATION to SLIPPERY SLOPE | PEONY and PEONIA quarrel in the station's only door | Battling him | None: the station has the one door; the train back is free |
+| 43 the first adventure: SUICUNE (MAX LAIR) | SLIPPERY SLOPE to FREEZINGTON | PEONY has left his baggage sledge across the path S and wants to see the lair first [ours] | One trip into the lair, won or lost | None: a snow cliff on both sides of the path |
+| 44 **CALYREX in the village** (FREEZINGTON) | FREEZINGTON to FROSTPOINT FIELD | The mayor keeps the barriers down at the ways out: something eats the fields at night [ours] | The wooden crown on the statue and the battle with CALYREX, who asks to be taken to the old plots | The S way and the E way both have the barrier; nothing else leaves the village but the path back N |
+| 45 **GLASTRIER or SPECTRIER** (FREEZINGTON) | SNOWSLIDE SLOPE to TUNNEL TO THE TOP | A wall of old ice in the mouth of the TUNNEL [ours] | The horse breaks it as it runs home; you follow with the REINS | The side mouth in the alcove of SNOWSLIDE SLOPE is frozen shut the same way |
+| 46 **CALYREX on its horse** (CROWN SHRINE) | GIANT'S BED to ROCK PEAK RUINS | The door of the ROCK PEAK RUINS is a blank slab with no riddle on it [ours] | The king is back, and the old writing on the first door shines; then its riddle | None: every temple has the one door, and the doors wake one after another |
+| 47 **REGIROCK** (ROCK PEAK RUINS) | GIANT'S BED to IRON RUINS | The blank door of the IRON RUINS [ours] | REGIROCK beaten; then its riddle | None: one door |
+| 48 **REGISTEEL** (IRON RUINS) | SNOWSLIDE SLOPE to ICEBERG RUINS | The blank door of the ICEBERG RUINS [ours] | REGISTEEL beaten; then its riddle | None: one door |
+| 49 **REGICE** (ICEBERG RUINS) | GIANT'S BED to GIANT'S FOOT | Boulders marked with the titans' dots fill the gap E of GIANT'S BED [ours] | REGICE beaten: they roll aside | None: FRIGID SEA, ROARING-SEA CAVES and THREE-POINT PASS all lie behind GIANT'S FOOT, and none of them touches BALLIMERE LAKE; the boulders stand in the river as well |
+| 50 **REGIELEKI or REGIDRAGO** (SPLIT-DECISION RUINS) | GIANT'S BED to GIANT'S BED, the great den | The great den in the ring of rocks is dark and closed | The first of the two caught; the other one's pattern may be lit afterwards | None: it is one pit |
+| 51 **REGIGIGAS** (GIANT'S BED, the great den) | GIANT'S BED to BALLIMERE LAKE | The giant's sleep has tipped great slabs over the path and the river S [ours] | REGIGIGAS beaten: it lifts them before it goes back to sleep | Path and river are shut by the same slabs; OLD CEMETERY has only its N way; LAKESIDE CAVE and DYNA TREE HILL lie behind the lake |
+| 52 **ARTICUNO, ZAPDOS and MOLTRES** (DYNA TREE HILL) | MAX LAIR to MAX LAIR, the wormholes | The lair's inner door: the scientist keeps it shut, and there is no note under PEONY's doormat yet | All three clues done; then the note | None: the lair has the one inner door |
+| 53 the ULTRA BEASTS and NECROZMA (MAX LAIR, the wormholes) | the end of the path | - | - | Nothing lies behind it |
+
+**Also shut by the same steps**
+- By 3: the railway's inland stops, from HULBURY and WEDGEHURST alike.
+- By 6: the E arch of ROUTE 5 in HULBURY; the doors of HULBURY STADIUM.
+- By 7: the E gate of MOTOSTOKE to the OUTSKIRTS.
+- By 9: the S gate of HAMMERLOCKE (three badges); tickets to HAMMERLOCKE.
+- By 12: every water in Galar, because the bike floats only from ROUTE 9 on: AXEW'S EYE, LAKE OF OUTRAGE, the islands in the lakes, the lake and far shore of ROUTE 2, CIRCHESTER BAY.
+- By 13: the doors of HAMMERLOCKE STADIUM (seven badges); both ends of the ROUTE 9 TUNNEL.
+- By 14: tickets to WYNDON.
+- By 21: the BATTLE TOWER.
+- By 36: POTBOTTOM DESERT. By 37: BRAWLERS' CAVE, CHALLENGE ROAD, COURAGEOUS CAVERN, LOOP LAGOON, both towers. By 38: the four seas round the Isle.
+- By 44: OLD CEMETERY and SNOWSLIDE SLOPE. By 49: ROARING-SEA CAVES, FRIGID SEA, THREE-POINT PASS. By 51: LAKESIDE CAVE and DYNA TREE HILL.
+
+**Side things** hang behind the place they are in and have no order among themselves: ZARUDE in the FOREST OF FOCUS (from 35), VIRIZION in GIANT'S BED (from 44), COBALION at FRIGID SEA (from 49), TERRAKION in LAKESIDE CAVE (from 51), then KELDEO, the dens, the guardians, the second of each pair.
 
 ## Fly map: three pages
-Each town's landing tile is in front of its CENTER.
+Each town's landing tile is in front of its CENTER. The taxi goes only to places where you have been.
 
 | Page | Landing places |
 |---|---|
@@ -47,7 +120,7 @@ The pictures: the main land is a tall page, N up, with the Wild Area in its midd
   DARMANITAN, FARFETCH'D, CORSOLA, YAMASK, MEOWTH and MR. MIME below is the **Galarian** one. SLOWPOKE is Galarian on the
   Isle of Armor. Unsure: whether each of these in the Isle's and Tundra's dens or trades is the plain form.
 - **Sword / Shield.** Where the two games differ both are given. We are one game, so we can use both.
-- **"Bike on water"** means the ROTOM BIKE after its second upgrade (given on ROUTE 9). It is Galar's SURF. There is no
+- **"Bike on water"** means the ROTOM BIKE after its second upgrade (given on ROUTE 9, so after CIRCHESTER's badge). It is Galar's SURF. There is no
   other field move in the region: no CUT, no STRENGTH, no FLASH. FLY is the Flying Taxi (a CORVIKNIGHT with a cab).
 - **Levels** are the game's own. In our post-game foes are level with your strongest, or 1 or 2 above, so read them only
   as "who is stronger than whom".
@@ -103,7 +176,7 @@ court; the rest of the family lives here too). LEON's room holds the CHARMANDER 
 - Hop: Wooloo Lv3, Sobble Lv5 or Grookey Lv5 or Scorbunny Lv5
 **Wild:** none.
 **Items:** three MAX REVIVE from SONIA on the way to the Weald at the end; the MASTER BALL from PROFESSOR MAGNOLIA after you are Champion.
-**Gate:** the Weald is shut off after the first scene there until the end of the story.
+**Gate:** the Weald opens after HOP's first battle. It is shut off again after the first scene there until the Darkest Day (scene 31), once more until you are Champion (35), and its inner wood until the wolf on the roof is done (39).
 **Fire Ash:** no map.
 
 ## SLUMBERING WEALD
@@ -174,8 +247,8 @@ have the POKéDEX; a crowd at the station when LEON arrives.
 - Shielbert: Bronzong Lv62, Falinks Lv62, Klinklang Lv62
 **Items:** RARE CANDY E of the laboratory; REVIVE hidden in a rock by the N way out; TM40 Swift from HOP at the station; CAMPING GEAR from your mother as you board;
 POKé DOLL in the bushes by the boutique.
-**Gates:** the train is what you need the endorsement for. The Isle of Armor's line is blocked by a SLOWPOKE (Lv12) lying at the ticket
-gate: meet it and it runs or is caught. The line to the Crown Tundra opens with its pass.
+**Gates:** the stair N to ROUTE 2 has SONIA's YAMPER lying across it until you are back from the WEALD [ours]. The train inland is what you need the endorsement for. The Isle of Armor's line is blocked by a SLOWPOKE (Lv12) lying at the ticket
+gate until you hold the ARMOR PASS (after HOP's last battle): then it runs or is caught. The line to the Crown Tundra opens with the CROWN PASS (after MUSTARD's battle in earnest).
 **Fire Ash:** yes, 985 (50x45), with a house, CENTER and lab interiors (986-988). A good first draft.
 
 ## ROUTE 2
@@ -212,7 +285,7 @@ hidden down the river (bike).
 **Items, by bike on water:** RARE CANDY hidden by the tree on the middle island; PP MAX on top of the island; PRISM SCALE hidden in
 the lake; TM69 Psycho Cut in the far-left alcove by the sign; PSYCHIC SEED on a spit down the river S of the lake; WATER STONE hidden by
 the bridge halfway down that river; MAX ETHER hidden in the NW bushes.
-**Gates:** the lake needs the bike's second upgrade.
+**Gates:** the road opens once you are back from the WEALD. The lake needs the bike's second upgrade.
 **Fire Ash:** no map.
 
 ## MEETUP SPOT (WILD AREA STATION)
@@ -277,7 +350,7 @@ your starter) from LEON at the lift; SILK SCARF by a container and POKé DOLL hi
 station; TM02 Pay Day on the canal side; X ACCURACY hidden by a container in the W; NUGGET hidden at the end of the alley below the stairs W of the
 S CENTER; REVIVAL HERB hidden at a hedged tree by the uniform shop; 2 PARALYZE HEAL hidden right of the lift; 3 BURN
 HEAL above the left fountain, REPEL hidden at the right one; two POKé BALLS hidden by bins in the SE; BLACK GLASSES and 3 GREAT BALL (one walkthrough; exact spot unsure); 2 BURN HEAL from MARNIE.
-**Gates:** on the first visit you may leave only W, to ROUTE 3, after the opening ceremony. The E side opens from MINE NO. 2.
+**Gates:** on the first visit you may leave only W, to ROUTE 3, after the opening ceremony (and back S into the south Wild Area). The E gate opens with NESSA's badge. KABU's door in the stadium opens after GALAR MINE NO. 2, where he is until then; the ceremony uses only the hall and the pitch.
 **Fire Ash:** no map. A town we must build: the gear lift, two levels and chimneys are what make it.
 
 ## ROUTE 3
@@ -388,11 +461,11 @@ Water at the first right going down, Fire past the CENTER by the river. Prize: E
 **Items:** FRESH WATER hidden in the fountain on the hill; 3 X ATTACK at the pillars in the W; LEAF STONE hidden far W, S of the hill; 2 REVIVE from SONIA; EVERSTONE hidden SE of the
 stadium; TM97 Brutal Swing E of its doors; MAX REVIVE W of the flower shop by the stadium; ENERGY ROOT by a bush on the E road; TM11 Solar Beam
 on a small island down the river (bike on water). BALL GUY: FRIEND BALL.
-**Gate:** ROUTE 5 is open only with MILO's badge (checked on a second walkthrough).
+**Gate:** ROUTE 5 is open only with MILO's badge (checked on a second walkthrough): League staff and a barrier on the stone bridge E of town [ours: what stands there].
 **Fire Ash:** no map.
 
 ## ROUTE 5
-**Joins:** W to TURFFIELD, E to HULBURY.
+**Joins:** W to TURFFIELD, E to HULBURY. Both ends are shut until MILO is beaten. No way leads from the viaduct down to BRIDGE FIELD.
 **Size:** 7x2, a third of it bridge.
 **Look:** a broad dirt road, dark iron fences, blue-green conifers; the POKéMON NURSERY of stone with a mossy roof; then a **huge
 stone viaduct** that crosses high over the Wild Area, with a view both ways; last a great arch before HULBURY.
@@ -456,11 +529,11 @@ market on the front, long wooden docks, a blue stadium on piles by the water, an
 - Rates and weather: appendix A.
 **Items:** X SP. DEF hidden (one walkthrough); SHELL BELL on the SE docks; MAGNET S of the market; 5 NET BALL on the dock under the stadium; FULL HEAL hidden by the W stairs; 2
 SUPER POTION by bins in the E; TM82 Electroweb behind the lighthouse; TM79 Retaliate from SONIA after the gym.
-**Gates:** the gym waits for NESSA; the mine opens after dinner with ROSE; until then TEAM YELL stand before it.
+**Gates:** the stadium's doors and the arch to ROUTE 5 stay shut until MILO is beaten, though you landed here first. Then the gym waits for NESSA; the mine opens after dinner with ROSE; until then TEAM YELL stand before it.
 **Fire Ash:** no map.
 
 ## GALAR MINE NO. 2
-**Joins:** N to HULBURY, W to MOTOSTOKE OUTSKIRTS.
+**Joins:** N to HULBURY, W to MOTOSTOKE OUTSKIRTS. Shut at both ends until NESSA is beaten.
 **Size:** 4x3.
 **Look:** a dark blue cave, wet, with shining pools and rainbow crystals; rails and carts; a cooler, stranger place than the first mine.
 **Layout:** BEDE near the start; FRANCIS; YVONNE; the Team Yell pair teasing a CARKOL; VINCENT; KABU at the far end.
@@ -541,7 +614,7 @@ tower on it: this tower is the head of the ENERGY PLANT below.
 2 REVIVE from SONIA in the vault; 2 X ATTACK hidden by the W CENTER; SUPER REPEL hidden by a pillar at the salon; STRAWBERRY SWEET by
 the POKé BALL statue and RARE CANDY hidden by the wall N of it; WISE GLASSES by the NE building; DIRE HIT hidden round the corner
 to the station.
-**Gates:** the S gate's guard wants three badges. E is blocked by a crowd until you have five (after BALLONLEA).
+**Gates:** the S gate's guard wants three badges. E is blocked by a crowd until you have five (after BALLONLEA). The stadium's doors want seven (after SPIKEMUTH). The N train wants eight. The lift down to the ENERGY PLANT is held by RAIHAN until you come with the sword and the shield.
 **Fire Ash:** yes, 440 (104x38), with house, CENTER, stadium and arena. The best of its Galar maps.
 
 ## ROUTE 6
@@ -606,7 +679,7 @@ MARACTUS; the BALL GUY (HEAVY BALL).
 **Wild:** none.
 **Items:** on the SW roofs, by ladder: TM74 Venoshock and hidden METAL COAT; 2 X SP. ATK hidden by a pot, SW; down the S ladder: ROCKY HELMET, 3 RARE
 BONE hidden by pots; CRACKED POT up the NE ladder; DUSK STONE behind the CENTER; MAX REVIVE hidden in the round court; REVIVE from SONIA.
-**Gate:** the way N needs this town's badge and the mural scene.
+**Gate:** the way N needs this town's badge and the mural scene. Until then a steward keeps a rope across the path: stone is falling from the old wall [ours: the steward].
 **Fire Ash:** yes, 526 (55x55) with house and stadium.
 
 ## GLIMWOOD TANGLE
@@ -658,7 +731,7 @@ CENTER; EVIOLITE for beating ELENA.
 **Joins:** W to HAMMERLOCKE, N to ROUTE 8, E to ROUTE 9 TUNNEL.
 **Size:** 4x2.
 **Look:** green upland under a **crenellated stone viaduct** with an arch, and mountains behind; a small bridge and a hollow in the S.
-**Layout:** W bridge with HOP; MILA; BRUCE; a berry tree by the N way out; the E half, shut off by Team Yell until SPIKEMUTH is done, has RENEE's camp at the top.
+**Layout:** W bridge with HOP; MILA; BRUCE; a berry tree by the N way out; the E half, shut off by Team Yell until PIERS is beaten, has RENEE's camp at the top.
 **Trainers**
 - Hop: Trevenant Lv34, Heatmor Lv34, Snorlax Lv35, Boltund Lv35, Inteleon Lv37 or Rillaboom Lv37 or Cinderace Lv37
 - Model Mila: Ribombee Lv35, Vespiquen Lv36
@@ -710,7 +783,7 @@ grass in STEAMDRIFT WAY.
 **Fire Ash:** no map.
 
 ## CIRCHESTER
-**Joins:** SW to ROUTE 8, SE to ROUTE 9.
+**Joins:** SW to ROUTE 8, SE to ROUTE 9. **Gate:** the SE gate to ROUTE 9 lies under a snowdrift as high as the roofs until the badge is won; the leader's own POKéMON clears it [ours].
 **Size:** 4x4.
 **Look:** a fine old spa town in deep snow: curved terraces of brown-pink stone, tall windows, wide stairs, yellow flags, snowmen, and in the
 middle of a round square the **HERO'S BATH**, a great steaming basin of hot water. The stadium stands above it in the N.
@@ -796,14 +869,14 @@ sunbathers; BLACK BELT on CARTER's beach; MAX REVIVE on the middle island; PROTE
 beach. Berry tree: WIKI, AGUAV, IAPAPA, PETAYA, APICOT.
 **Items, OUTER SPIKEMUTH:** SCOPE LENS in the small fenced corner N; 3 DIRE HIT hidden by crates SE; 3 GUARD SPEC. hidden by boxes at the hidden way in. Berry tree: LUM,
 ROSELI, CHOPLE, TANGA, SALAC.
-**Gate:** bike on water, given here.
+**Gate:** bike on water, given here. The way in from CIRCHESTER needs its badge; the TUNNEL's mouth stays shut until PIERS is beaten.
 **Fire Ash:** 976 (66x45) is named so but shows grass, no snow and no bay. Not usable for the bay.
 
 ## ROUTE 9 TUNNEL
 **Joins:** W to ROUTE 7, E to ROUTE 9 and SPIKEMUTH's big door.
 **Size:** 3x1.
 **Look:** a plain round road tunnel with lamps. LEON runs through it.
-**Gate:** opens once PIERS is beaten. Its W end comes out on the E half of ROUTE 7 (SAFETY GOGGLES, TM58).
+**Gate:** all its mouths open once PIERS is beaten. Its W end comes out on the E half of ROUTE 7 (SAFETY GOGGLES, TM58).
 **Trainers, wild, items:** none listed.
 **Fire Ash:** no map.
 
@@ -856,7 +929,7 @@ TM98 Stomping Tantrum; down to the wall gate of WYNDON.
 - Rates and weather: appendix A.
 **Items:** 2 X ATTACK hidden by a cart at the station; MAX REVIVE in the SE grass; COMET SHARD in the NE grass; POWER HERB; PP UP hidden at the cliff W of the tent; TM98 Stomping Tantrum.
 **Shop:** the station has a small one.
-**Gate:** eight badges.
+**Gate:** eight badges, for the train in HAMMERLOCKE. No station sells WYNDON before you have walked in by this road.
 **Fire Ash:** no map.
 
 ## WYNDON
@@ -921,11 +994,11 @@ POKéMON for ranked battles. TYPE: NULL is given here with all its memories afte
   - Macro Cosmos's Oleana: Froslass Lv50, Tsareena Lv50, Salazzle Lv50, Milotic Lv51, Garbodor Lv52
 **BATTLE TOWER:** single and double battles against ten ranks of trainers; LEON waits before each new class. Ranks and prizes: part 7, "The BATTLE TOWER".
 **Items, courtyard:** RARE CANDY SW, ELECTRIC SEED NW, CELL BATTERY NE, TM93 Eerie Impulse hidden behind the sign.
-**Gate:** the monorail needs the key that ERIC has; or you being Champion.
+**Gate:** the monorail needs the key that ERIC has, and he is in town only on the evening after both semi-finals. The BATTLE TOWER opens once you are Champion.
 **Fire Ash:** no map.
 
 ## The ENERGY PLANT and TOWER SUMMIT
-**Joins:** by lift down from HAMMERLOCKE STADIUM; by another lift up to the top of the tower on its roof.
+**Joins:** by lift down from HAMMERLOCKE STADIUM; by another lift up to the top of the tower on its roof. **Gates:** the first lift opens with the sword and the shield, the second when ROSE is beaten. After the League the second is locked again until the giant of HAMMERLOCKE is calmed.
 **Size:** plant 2x2, a round hall; summit 2x2, a round roof.
 **Look:** below, glowing tubes full of red light round a dark dais where the great core hung; above, a broken ring of a parapet under a black and red sky.
 **Trainers**
@@ -944,7 +1017,8 @@ POKéMON for ranked battles. TYPE: NULL is given here with all its memories afte
 
 One open country between the south and HAMMERLOCKE, about a third of the main land. MOTOSTOKE's walls stand in its middle on the W side and cut it in two: the
 **south half** (seven or so zones round two lake systems) and the **north half**, reached by the river under the town. A high
-**stone bridge (ROUTE 5)** and a **railway viaduct** cross over it. No walls between zones; you see the next one's landmark from each.
+**stone bridge (ROUTE 5)** and a **railway viaduct** cross over it. No walls between zones, but for **one gate**; you see the next one's landmark from each.
+**The gate [ours]:** the wooden bridge from NORTH LAKE MILOCH to MOTOSTOKE RIVERBANK is the only join of the two halves. A barred timber gate with League staff stands at its S end until you have three badges (KABU). The river beside it cannot be ridden before ROUTE 9, and a weir under the bridge stops a rider afterwards too. So the south half is open from the endorsement on, the north half from KABU on, and the zones over water (AXEW'S EYE, LAKE OF OUTRAGE) from ROUTE 9 on.
 
 **How it works in the real game**
 - Weather is set by zone and changes daily: clear, cloud, rain, thunder, snow, blizzard, sun, sandstorm, fog. It decides which POKéMON are out.
@@ -1058,7 +1132,7 @@ TINY MUSHROOM hidden by the grass where WINGULL are.
 **Berry trees:** none listed.
 
 ## AXEW'S EYE
-**Joins:** an island in EAST LAKE AXEWELL, by bike on water only. **Size:** 1x1. **Dens:** 2.
+**Joins:** an island in EAST LAKE AXEWELL, by bike on water only. **Size:** 1x1. **Dens:** 2. That means after CIRCHESTER's badge.
 **Look:** a round grassy island with one great tree, the pupil in the eye of the lake. Rare, strong things live here.
 **Wild**
 - Berry tree (Lv35-40): Greedent, Cherubi
@@ -1108,7 +1182,7 @@ TINY MUSHROOM hidden by the grass where WINGULL are.
 **Berry trees:** S of the large rock: SITRUS, CHESTO, ASPEAR, LEPPA, QUALOT, GANLON.
 
 ## NORTH LAKE MILOCH
-**Joins:** S to SOUTH LAKE MILOCH and GIANT'S SEAT, W to EAST LAKE AXEWELL, N by a wooden bridge to MOTOSTOKE RIVERBANK. **Size:** 3x2. **Dens:** 6.
+**Joins:** S to SOUTH LAKE MILOCH and GIANT'S SEAT, W to EAST LAKE AXEWELL, N by a wooden bridge to MOTOSTOKE RIVERBANK (**gate: three badges**). **Size:** 3x2. **Dens:** 6.
 **Look:** the lake's upper arm, reeds, a cliff that looks down on GIANT'S SEAT, the river coming in from the N.
 **Wild**
 - Berry tree (Lv14-16): Skwovet, Cherubi
@@ -1126,7 +1200,7 @@ TINY MUSHROOM hidden by the grass where WINGULL are.
 **Berry trees:** by river in the N: RAWST, PERSIM, HONDEW, ASPEAR, PETAYA.
 
 ## MOTOSTOKE RIVERBANK
-**Joins:** S over the bridge to NORTH LAKE MILOCH, N to BRIDGE FIELD. **Size:** 2x3. **Dens:** 8.
+**Joins:** S over the bridge to NORTH LAKE MILOCH (**gate: three badges**), N to BRIDGE FIELD. **Size:** 2x3. **Dens:** 8.
 **Look:** a narrow green valley between the town's brick wall and the cliff, with the river and the tall brown pillars of the **railway viaduct** overhead, big pipes out of
 the wall.
 **Wild**
@@ -1247,7 +1321,7 @@ the wall.
 **Berry trees:** on high cliff by Lake of outrage: GANLON, TAMATO, QUALOT, APICOT, LUM, LEFTOVERS.
 
 ## HAMMERLOCKE HILLS
-**Joins:** N to HAMMERLOCKE's gate, S to GIANT'S CAP, DUSTY BOWL and GIANT'S MIRROR, W over a strip of water to LAKE OF OUTRAGE. **Size:** 5x2. **Dens:** 14.
+**Joins:** N to HAMMERLOCKE's gate (three badges), S to GIANT'S CAP, DUSTY BOWL and GIANT'S MIRROR, W over a strip of water to LAKE OF OUTRAGE. **Size:** 5x2. **Dens:** 14.
 **Look:** steps and slopes below the castle wall.
 **People:** a seller of fine foods, one a day at 2200 (BOILED EGG, FRUIT BUNCH, MOOMOO CHEESE, SMOKE-POKE TAIL).
 **Wild**
@@ -1262,7 +1336,7 @@ the wall.
 **Berry trees:** S of Hammerlocke entrance: SITRUS, KELPSY, HONDEW, IAPAPA, MAGO, LEFTOVERS; in N W: LEPPA, POMEG, GREPA, WACAN, PETAYA, LEFTOVERS, PAYAPA.
 
 ## LAKE OF OUTRAGE
-**Joins:** E, over a strip of water, to GIANT'S CAP and HAMMERLOCKE HILLS. **Size:** 3x4. **Dens:** 8. By bike on water only.
+**Joins:** E, over a strip of water, to GIANT'S CAP and HAMMERLOCKE HILLS. **Size:** 3x4. **Dens:** 8. By bike on water only. That means after CIRCHESTER's badge.
 **Look:** a wild NW corner: green hills, a **ring of stones**, a big lone tree, a lake and an islet. The strongest POKéMON of the main land.
 **Wild**
 - Berry tree (Lv50-52): Greedent, Cherubi
@@ -1286,7 +1360,10 @@ ideas only.
 # Part 3: the Isle of Armor
 
 A warm, wild island E of the main land, once bought and wrapped round by one man: MUSTARD, an old Champion, who built his dojo there. You come by train from WEDGEHURST with the
-ARMOR PASS. The whole island is like the Wild Area: zones without walls, weather, dens, POKéMON that walk behind you. **No Fire Ash maps of any of it.**
+ARMOR PASS, after HOP's last battle in the WEALD. The whole island is like the Wild Area: zones without walls, weather, dens, POKéMON that walk behind you. **No Fire Ash maps of any of it.**
+
+**The Isle opens in rings [ours].** MUSTARD's students stretch **white ropes** where a new pupil may not go yet, and take them in trial by trial: the N bridge with the uniform; the FOREST OF FOCUS, the LOWLANDS and WARM-UP TUNNEL after the first trial; POTBOTTOM DESERT after the second (fallen rock);
+CHALLENGE BEACH, the caves, CHALLENGE ROAD and the towers after the third. Off every shore a **pack of SHARPEDO** turns the bike back until URSHIFU is at your side. The spots are in the table "Choke points".
 
 **Things of the whole island**
 - **151 lost DIGLETT** (Alolan): only three hairs show above the ground. The DIGLETT TRAINER at the station marks how many are left in each zone and rewards you with Alolan POKéMON: 5 MEOWTH, 10
@@ -1298,10 +1375,10 @@ ARMOR PASS. The whole island is like the Wild Area: zones without walls, weather
 - **MAX MUSHROOMS** grow on cave walls after dens are cleared; three make MAX SOUP, which gives or takes the Gigantamax gift.
 - **Weather:** clear, cloud, rain, thunder, sun and fog. Never snow. In POTBOTTOM DESERT sand in place of thunder.
 - **REGINA,** the girl who swaps: near the caves, a new wish each time (how often: unsure); she gives the other form of the Galarian POKéMON you show, always Lv15: MEOWTH, MR. MIME, ZIGZAGOON, STUNFISK and WEEZING in their old forms, EXEGGUTOR and MAROWAK in their Alolan ones; FARFETCH'D and DARUMAKA in Sword only, CORSOLA and PONYTA in Shield only.
-- **Levels** come in two sets: about 10 to 30 if you come early, 58 to 75 if you are Champion.
+- **Levels** come in two sets: about 10 to 30 if you come early, 58 to 75 if you are Champion. With us you always come as Champion, so the second set is the one that tells.
 
 ## ARMOR STATION and FIELDS OF HONOR
-**Joins:** N to SOOTHING WETLANDS over a bridge; S to WORKOUT SEA; MASTER DOJO in its middle; COURAGEOUS CAVERN by a river mouth W. **Size:** 5x3. **Dens:** 20 on its page.
+**Joins:** N to SOOTHING WETLANDS over a bridge (rope until the uniform); S to WORKOUT SEA (SHARPEDO until a tower); MASTER DOJO in its middle; COURAGEOUS CAVERN by a river mouth W (rope until the third trial). **Size:** 5x3. **Dens:** 20 on its page.
 **Look:** a white beach under low cliffs with flowers, the round station house and crates; a slope up to green lawns and the dojo; a bridge over the river; ledges that look over the WETLANDS and the sea.
 **Buildings:** the STATION: a scientist (MARK CHARM for the full Isle POKéDEX), a woman who sells clothes (3000 W), trains.
 **People:** KLARA or AVERY at the door; the DIGLETT TRAINER; berry seller (ORAN, CHERI, CHESTO, PECHA 80); two ingredient sellers; a watt trader (POKé BALL 10 W, GREAT 30, ULTRA 40, POTION 10, SUPER 40,
@@ -1336,7 +1413,8 @@ ENERGY ROOT, mushrooms, LARGE LEEK, GREAT BALL.
 **upgrades HONEY asks WATTS for:** hair stylist 5000, Rotomi 10,000 and 20,000, drinks 30,000, 40,000 and 50,000, more ingredients 100,000, vitamins 200,000, 300,000 and 400,000, a card background 500,000, her League Card
 800,000, a battle with her 1,000,000, and her rare card 3,280,000.
 **Gifts:** EXP. CHARM (HYDE); BULBASAUR or SQUIRTLE that can Gigantamax (first trial); KUBFU Lv10 (after the third); PORYGON Lv25 (HYDE).
-**Trainers** (first sets in an early visit, second as Champion; MUSTARD's last team in full after HONEYCALM ISLAND)
+**Gate:** the back court's doors are barred until the MAX SOUP is cooked (second trial).
+**Trainers** (the games' first sets are for an early visit, the second as Champion; with us the visit is always as Champion; MUSTARD's last team in full after HONEYCALM ISLAND)
 - Dojo Master Mustard: Mienfoo Lv13, Shinx Lv13
 - Dojo Master Mustard: Mienfoo Lv61, Shinx Lv61
 - Klara: Skorupi Lv23, Weezing Lv24, Whirlipede Lv24, Slowbro Lv25
@@ -1354,7 +1432,7 @@ ENERGY ROOT, mushrooms, LARGE LEEK, GREAT BALL.
 - Dojo Master Mustard: Mienshao Lv78, Luxray Lv78, Lycanroc Lv80, Corviknight Lv79, Kommo-o Lv80, Urshifu Lv80
 
 ## SOOTHING WETLANDS
-**Joins:** S to FIELDS OF HONOR; N to FOREST OF FOCUS; W along the river to CHALLENGE BEACH and a cave mouth of COURAGEOUS CAVERN; E to BRAWLERS' CAVE. **Size:** 4x4. **Dens:** 18.
+**Joins:** S to FIELDS OF HONOR; N to FOREST OF FOCUS; W along the river to CHALLENGE BEACH and a cave mouth of COURAGEOUS CAVERN; E to BRAWLERS' CAVE. **Size:** 4x4. **Dens:** 18. Ropes: N until the first trial is done; W, the cave mouth and E until the third.
 **Look:** shallow pools in yellow grass with orange flowers, logs, mud; a small lake with DREDNAW; a pond with a one-tree island; a river bank W.
 **Wild**
 - Berry tree (Lv13-18): Skwovet, Applin
@@ -1371,7 +1449,7 @@ cliff at COURAGEOUS CAVERN; hidden in the plants by the river MINTS of every nat
 **Berry trees:** next to marsh in S: PINK APRICORN, SALAC, MAGO; by N wall: GANLON, YELLOW APRICORN, IAPAPA; next to N wall: GREEN APRICORN, AGUAV, APICOT; by river: LIECHI, RED APRICORN, FIGY.
 
 ## FOREST OF FOCUS
-**Joins:** S to SOOTHING WETLANDS; N over a bridge to TRAINING LOWLANDS; W to CHALLENGE BEACH. **Size:** 4x3. **Dens:** 12.
+**Joins:** S to SOOTHING WETLANDS; N over a bridge to TRAINING LOWLANDS; W to CHALLENGE BEACH. **Size:** 4x3. **Dens:** 12. The W edge is roped until the third trial is done.
 **Look:** a dark, damp jungle of tall trees, vines and ferns, cut by a stream with small wooden bridges; two paths, S and N of the water; a dead end with a berry tree. It rains a lot.
 **Wild**
 - Berry tree (Lv13-18): Skwovet, Applin, Emolga
@@ -1388,7 +1466,7 @@ mushrooms, OLD GATEAU, WISHING PIECE, GALARICA TWIG.
 **Berry trees:** behind tree in South of forest: MIRACLE SEED; by Challenge Beach entrance: BLACK APRICORN, RED APRICORN, BLUE APRICORN, YELLOW APRICORN; by Soothing Wetlands Entrance: WHITE APRICORN, SITRUS; in alcove by Passimian/Oranguru: SITRUS, PINK APRICORN; in northern alcove: BLUE APRICORN, BLACK APRICORN; by river: BLUE APRICORN, SITRUS, WHITE APRICORN, YELLOW APRICORN; near river by grass: YELLOW APRICORN, SITRUS, BLACK APRICORN; by bridge: GREEN APRICORN.
 
 ## CHALLENGE BEACH and the TOWER OF WATERS
-**Joins:** E to SOOTHING WETLANDS and FOREST OF FOCUS; N to HONEYCALM SEA; W, past the tower, to STEPPING-STONE SEA; a cave mouth to COURAGEOUS CAVERN. The tower stands on a sandbar W. **Size:** 4x3. **Dens:** 16.
+**Joins:** E to SOOTHING WETLANDS and FOREST OF FOCUS; N to HONEYCALM SEA; W, past the tower, to STEPPING-STONE SEA; a cave mouth to COURAGEOUS CAVERN. The tower stands on a sandbar W. **Size:** 4x3. **Dens:** 16. Every way in is roped until the third trial is done; the seas have SHARPEDO until a tower is climbed.
 **Look:** a wide yellow beach, two rocks with a gap, a river mouth, and a **plank bridge with lanterns** to a tall **blue tower** of five floors.
 **Wild**
 - Berry tree (Lv13-18): Skwovet, Applin
@@ -1418,7 +1496,7 @@ mushrooms, OLD GATEAU, WISHING PIECE, GALARICA TWIG.
   - Dojo Master Mustard: Kubfu Lv30 @Focus Sash or Kubfu Lv70 @Focus Sash
 
 ## COURAGEOUS CAVERN
-**Joins:** N to SOOTHING WETLANDS and CHALLENGE BEACH; E to FIELDS OF HONOR by the river; SW to LOOP LAGOON. **Size:** 5x4. **Dens:** 12.
+**Joins:** N to SOOTHING WETLANDS and CHALLENGE BEACH; E to FIELDS OF HONOR by the river; SW to LOOP LAGOON. **Size:** 5x4. **Dens:** 12. All its mouths are roped until the third trial is done.
 **Look:** a big brown cave with a river running through it (bike). A first round room with a den; down the river to a hall with a great pillar; one path slopes down to a room with three dens (TR37 Taunt), the other over the water to the LAGOON.
 **People:** a girl high up in the cave wants to swap for a FARFETCH'D.
 **Wild**
@@ -1452,7 +1530,7 @@ mushrooms, OLD GATEAU, WISHING PIECE, GALARICA TWIG.
 **Berry trees:** on central Island: QUALOT.
 
 ## BRAWLERS' CAVE
-**Joins:** W to SOOTHING WETLANDS, N and up to CHALLENGE ROAD. **Size:** 3x4. **Dens:** 2.
+**Joins:** W to SOOTHING WETLANDS, N and up to CHALLENGE ROAD. **Size:** 3x4. **Dens:** 2. Roped until the third trial is done.
 **Look:** a tall brown cave; a stream at the bottom; the path climbs round a giant pillar, over a bridge, out at the top.
 **Wild**
 - Water (Lv40-45): Poliwag, Barboach
@@ -1489,7 +1567,7 @@ mushrooms, OLD GATEAU, WISHING PIECE, GALARICA TWIG.
   - Dojo Master Mustard: Kubfu Lv30 @Focus Sash or Kubfu Lv70 @Focus Sash
 
 ## TRAINING LOWLANDS
-**Joins:** S to FOREST OF FOCUS; NE to WARM-UP TUNNEL; E to CHALLENGE ROAD and by it to BRAWLERS' CAVE; W to HONEYCALM SEA. **Size:** 5x3. **Dens:** 14.
+**Joins:** S to FOREST OF FOCUS; NE to WARM-UP TUNNEL; E to CHALLENGE ROAD and by it to BRAWLERS' CAVE; W to HONEYCALM SEA. **Size:** 5x3. **Dens:** 14. The ways E are roped until the third trial is done; the sea has SHARPEDO until a tower is climbed.
 **Look:** a big sunny meadow in a ring, wide trees, mounds, red flowers, a small lake with an island, a beach W, the plateau's brown wall N. TAUROS, MILTANK and KANGASKHAN herds.
 **People:** DIGGING PA by the tunnel (one source puts him by LOOP LAGOON).
 **Wild**
@@ -1508,7 +1586,7 @@ ETHER, LARGE LEEK; beach: pearls.
 **Berry trees:** by Brawlers' Cave: COBA, WHITE APRICORN; in lake: GREPA.
 
 ## WARM-UP TUNNEL
-**Joins:** S to TRAINING LOWLANDS, N to POTBOTTOM DESERT. **Size:** 2x2, one fork.
+**Joins:** S to TRAINING LOWLANDS, N to POTBOTTOM DESERT. **Size:** 2x2, one fork. The N mouth is choked with rock until the second trial is done.
 **Look:** a short warm brown cave with roots; left ends at TR76 Stealth Rock, right at the MAX MUSHROOMS of the second trial.
 **Trainers**
 - Klara: Slowpoke Lv18, Koffing Lv18, Whirlipede Lv19
@@ -1533,7 +1611,7 @@ ETHER, LARGE LEEK; beach: pearls.
 hidden in sand: ARMORITE ORE, SHINY STONE, SUN STONE, STARDUST, WISHING PIECE, MAX REPEL, QUICK and ULTRA BALL.
 
 ## WORKOUT SEA
-**Joins:** N to FIELDS OF HONOR; runs W to STEPPING-STONE SEA. **Size:** 7x3, S and E of the island. **Dens:** 14.
+**Joins:** N to FIELDS OF HONOR; runs W to STEPPING-STONE SEA. **Size:** 7x3, S and E of the island. **Dens:** 14. Opens when a tower is climbed.
 **Look:** bright open sea with islands: a beach W, a large green one S, sandy ones with a rock, a grassy one NE with a big tree. SHARPEDO rush at you. A **WAILORD (Lv80) as big as a house** swims here.
 **People:** the TWIG lady on the largest island; LADY CLEAR on another.
 **Wild**
@@ -1588,7 +1666,7 @@ GALARICA CUFF for 8 TWIGS; feathers hidden in the sea.
 **Berry trees:** the one tree: POMEG.
 
 ## HONEYCALM SEA
-**Joins:** S to CHALLENGE BEACH, E to TRAINING LOWLANDS, W to INSULAR SEA; holds HONEYCALM ISLAND. **Size:** 4x3. **Dens:** 10.
+**Joins:** S to CHALLENGE BEACH, E to TRAINING LOWLANDS, W to INSULAR SEA; holds HONEYCALM ISLAND. **Size:** 4x3. **Dens:** 10. Opens when a tower is climbed.
 **Look:** calm green-blue water, an inlet E with a den, a small sandbank S.
 **Wild**
 - Grass (Lv43-48): Tentacool
@@ -1603,7 +1681,7 @@ GALARICA CUFF for 8 TWIGS; feathers hidden in the sea.
 **Berry trees:** none listed.
 
 ## HONEYCALM ISLAND
-**Joins:** by water from HONEYCALM SEA. **Size:** 3x3. **Dens:** 2.
+**Joins:** by water from HONEYCALM SEA. **Size:** 3x3. **Dens:** 2. COMBEE let no one land until you carry the scent of the APPLIN tree [ours].
 **Look:** **six small islands round a middle one like a honeycomb**, all flowers, and in the centre one huge round tree full of honey.
 **Wild**
 - Grass (Lv43-48): Blipbug, Combee, Petilil, Happiny
@@ -1620,11 +1698,11 @@ GALARICA CUFF for 8 TWIGS; feathers hidden in the sea.
 
 # Part 4: the Crown Tundra
 
-The cold S end of Galar, below the main land. You come by train from WEDGEHURST with the CROWN PASS. Mountains in the middle, snow W, a frozen sea E, green lake country S. Again no
-walls between zones, weather, dens, POKéMON walking behind you. Wild levels are 60 and up on any visit (tables in appendix A); a few of the big ones are higher.
+The cold S end of Galar, below the main land. You come by train from WEDGEHURST with the CROWN PASS, after MUSTARD's battle in earnest. Mountains in the middle, snow W, a frozen sea E, green lake country S. Again no
+walls between zones but for the choke points, weather, dens, POKéMON walking behind you. Wild levels are 60 and up on any visit (tables in appendix A); a few of the big ones are higher.
 
 **Things of the whole land**
-- **PEONY's three clues** (the lost king, the titans, the birds) are free: do them in any order. See part 6.
+- **PEONY's three clues** come one after another: the lost king, the titans, the birds [ours: the games leave them free]. Each opens the ground of the next. See part 6 and "Choke points".
 - **Footprints** of three beasts, 50 each, for SONIA.
 - **GALARICA TWIGS** again: 15 for the WREATH, in the N end of ROARING-SEA CAVES.
 - **DYNITE ORE:** the Tundra's money, won in the MAX LAIR.
@@ -1634,7 +1712,7 @@ walls between zones, weather, dens, POKéMON walking behind you. Wild levels are
 **Fire Ash:** map 983 (70x50) is one snow field for the whole Tundra; 981 (50x36) is FREEZINGTON; 982 (60x30) a house in it; 989 (35x25) the SPLIT-DECISION RUINS. Nothing else.
 
 ## SLIPPERY SLOPE
-**Joins:** the train station at its W end; MAX LAIR at its E end; S down to FREEZINGTON. **Size:** 4x2. **Dens:** 10 on its page.
+**Joins:** the train station at its W end; MAX LAIR at its E end; S down to FREEZINGTON. **Size:** 4x2. **Dens:** 10 on its page. PEONY's sledge lies across the way S until the first trip into the lair [ours].
 **Look:** a snowy hill with big blue-green spruces and teal grass poking through the snow; a track between fences; the first view over the whole valley.
 **Building:** CROWN TUNDRA STATION, small and wooden, with a shop and a scientist (full Tundra POKéDEX: 50 RARE CANDY, 3 GOLD BOTTLE CAPS and a copy of the crown).
 **People:** PEONY and his daughter PEONIA, quarrelling at the station door.
@@ -1662,7 +1740,7 @@ can be caught, but you keep only one at the end. After three wins there is an en
 **Trainer:** PEONY, after NECROZMA has been met: PERRSERKER 74, SCIZOR 73, BRONZONG 73, AGGRON 74, COPPERAJAH 74; prize ABILITY PATCH and BEAST BALL.
 
 ## FREEZINGTON
-**Joins:** N to SLIPPERY SLOPE, S to FROSTPOINT FIELD; the S and E ways lead to it too. **Size:** 3x3 (Fire Ash 50x36 tiles).
+**Joins:** N to SLIPPERY SLOPE, S to FROSTPOINT FIELD; the S and E ways lead to it too, both behind the mayor's barriers until the battle with CALYREX [ours]. **Size:** 3x3 (Fire Ash 50x36 tiles).
 **Look:** a poor, quiet village: a handful of half-timbered houses with steep snowy roofs, three fenced carrot plots with little growing in them, a weathered **stone statue of a king on a horse without its head-dress**
 by a vegetable patch, a low cliff with the mayor's house.
 **Buildings:** no Center, no Mart. PEONY's rented house (a bed, a table with the wooden "pillow", a stove that heals you); the MAYOR's house on the hill with old picture books; three or four homes.
@@ -1688,7 +1766,7 @@ the fields; hidden: BOTTLE CAP by the SW house's tree, WISHING PIECE by the spad
 **Berry trees:** the one tree: PETAYA, LIECHI, YACHE, CHARTI, MICLE.
 
 ## GIANT'S BED
-**Joins:** N to FROSTPOINT FIELD (NW) and SNOWSLIDE SLOPE (NE); S to OLD CEMETERY and by river to BALLIMERE LAKE; E to GIANT'S FOOT. Holds the IRON RUINS (W wall) and the ROCK PEAK RUINS (SE). **Size:** 6x5, the largest. **Dens:** 32.
+**Joins:** N to FROSTPOINT FIELD (NW) and SNOWSLIDE SLOPE (NE); S to OLD CEMETERY and by river to BALLIMERE LAKE; E to GIANT'S FOOT. Holds the IRON RUINS (W wall) and the ROCK PEAK RUINS (SE). **Size:** 6x5, the largest. **Dens:** 32. **Gates [ours]:** the gap E is full of marked boulders until REGICE is beaten; the path and the river S lie under fallen slabs until REGIGIGAS is.
 **Look:** a wide yellow-green meadow with lone spruces, a stream and ponds, broken brick walls, a farm plot in the middle, a **ring of four rocks round one den** in the N.
 **People:** CALYREX by the farm plot during the story.
 **Wild**
@@ -1720,7 +1798,7 @@ TR75 Stone Edge, ASSAULT VEST at the ROCK PEAK RUINS; RAZOR CLAW by a tree in th
 **Berry trees:** none listed.
 
 ## SNOWSLIDE SLOPE
-**Joins:** S to GIANT'S BED, N to TUNNEL TO THE TOP; ICEBERG RUINS on its W side. **Size:** 4x4, climbing. **Dens:** 18.
+**Joins:** S to GIANT'S BED, N to TUNNEL TO THE TOP; ICEBERG RUINS on its W side. **Size:** 4x4, climbing. **Dens:** 18. The TUNNEL waits for the horse, the temple for REGISTEEL.
 **Look:** snow with **white birches** and brick ruins, blizzards; a farm plot; a path that winds up a cliff over the temple.
 **People:** a watt trader at the foot: every TR at 1000 to 8000 W, HYPER POTION 80, BALLS 20 to 100, one ARMORITE ORE a day 2980.
 **Wild**
@@ -1736,7 +1814,7 @@ WISHING PIECE and REVIVE, at the den in the alcove you reach from inside the tun
 **Berry trees:** none listed.
 
 ## TUNNEL TO THE TOP
-**Joins:** S to SNOWSLIDE SLOPE, N to PATH TO THE PEAK; a side mouth to an alcove of SNOWSLIDE SLOPE. **Size:** 3x4 on two levels.
+**Joins:** S to SNOWSLIDE SLOPE, N to PATH TO THE PEAK; a side mouth to an alcove of SNOWSLIDE SLOPE. **Size:** 3x4 on two levels. Both its S mouths are frozen shut until the horse has run home through them [ours].
 **Look:** a tall icy blue cave round a pit with **steaming hot springs** far below; ledges along the wall; a loop from the upper path back down.
 **Wild**
 - Seen walking about (Lv60-65): Zubat, Carbink, Snorunt, Bagon, Clefairy, Audino, Gible
@@ -1767,7 +1845,7 @@ WISHING PIECE and REVIVE, at the den in the alcove you reach from inside the tun
 **Items:** TR11 Psychic by the outer wall; MAX REVIVE far left of the door; BOTTLE CAP hidden right of it.
 
 ## GIANT'S FOOT
-**Joins:** W to GIANT'S BED, N to ROARING-SEA CAVES (a river runs out of them). **Size:** 3x3. **Dens:** 10.
+**Joins:** W to GIANT'S BED, N to ROARING-SEA CAVES (a river runs out of them). **Size:** 3x3. **Dens:** 10. Opens after REGICE.
 **Look:** a meadow with a river, brick ruins E and W, a farm plot, fences.
 **Wild**
 - Berry tree (Lv60-65): Skwovet, Greedent
@@ -1824,7 +1902,7 @@ WISHING PIECE and REVIVE, at the den in the alcove you reach from inside the tun
 **Berry trees:** none listed.
 
 ## BALLIMERE LAKE
-**Joins:** N by river and path to GIANT'S BED; NE to LAKESIDE CAVE; DYNA TREE HILL on a neck of land. **Size:** 6x5. **Dens:** 30.
+**Joins:** N by river and path to GIANT'S BED; NE to LAKESIDE CAVE; DYNA TREE HILL on a neck of land. **Size:** 6x5. **Dens:** 30. Opens after REGIGIGAS.
 **Look:** the warm green S end: bright grass, a big clear lake with islets, cliffs, broken walls S, a **single gravestone** SE.
 **Special:** the lone grave: SPIRITOMB (Lv72) once you have spoken to enough other players (32: four sources agree). Speak to the grave, go out of the zone and come back: it stands there. For us: another count. A cooking pot behind a tree on a small islet: KELDEO.
 **Wild**
@@ -1873,6 +1951,7 @@ All one room, 1x1 to 2x1: brick walls, a tall statue on the N wall, a floor of r
 | IRON RUINS | W wall of GIANT'S BED | grey | whistle at the door | REGISTEEL |
 | SPLIT-DECISION RUINS | THREE-POINT PASS | yellow left, magenta right | all three titans in the team | REGIELEKI or REGIDRAGO, by the pattern you light: only one, for good |
 
+**Order [ours]:** ROCK PEAK RUINS after CALYREX is king again, IRON RUINS after REGIROCK, ICEBERG RUINS after REGISTEEL, then the way E to the SPLIT-DECISION RUINS after REGICE, and REGIGIGAS last. A door whose turn has not come is blank: no riddle can be read on it. Then its riddle is asked as in the table.
 **For us:** the first three titans have their home in HOENN. Here each wakes, is fought, and turns back to stone with its eyes alight; it is not caught. The SPLIT-DECISION RUINS ask for all three to have been **beaten**, not for three in the team. REGIELEKI and REGIDRAGO live here and are caught.
 **Fire Ash:** 989 is a roofless brick court with two statues: right for the last.
 
@@ -1918,6 +1997,7 @@ All one room, 1x1 to 2x1: brick walls, a tall statue on the N wall, a floor of r
 
 **Rings:** MOTOSTOKE - 3 - mine - 4 - TURFFIELD - 5 - HULBURY - mine 2 - OUTSKIRTS - MOTOSTOKE is the first. HAMMERLOCKE - 7 - 8 - CIRCHESTER - 9 - SPIKEMUTH - TUNNEL - 7 is the second.
 HAMMERLOCKE to BALLONLEA is a dead-end branch. The Wild Area is the only walk from S to N.
+No ring can be walked the wrong way round: the first is shut at ROUTE 5, the mine and the OUTSKIRTS until its leaders are beaten, the second at CIRCHESTER's SE gate and at the TUNNEL. HAMMERLOCKE's E gate opens after the branch to BALLONLEA. The table "Choke points" has each.
 
 ## The main land as a rough grid
 North is up. One row is about 32 pixels of the game's own map; "=" is rail only.
@@ -2089,10 +2169,10 @@ Our own telling, in order. **For us** the player comes as a visiting CHAMPION, s
 **Unsure** (remembered, not on any page we read): LEON's ten years as Champion (written: ROSE endorsed him when he was ten, and nobody has beaten him since), that HOP cries after the semi-final, that CALYREX speaks through a floating PEONY, that RAIHAN keeps the crowd out in scene 32.
 
 ## Our opening: scenes 1 to 6 for a visiting CHAMPION
-1. **The docks of HULBURY.** The S.S. ANNE ties up near the lighthouse. Her captain says he will wait: he sails to KANTO whenever you ask. A poster of LEON hangs over the market. SONIA has come to meet the ship with her YAMPER: her grandmother has asked for you by name. The gym is shut, and the mine and ROUTE 5 are closed until the season opens, so the way on is the train.
+1. **The docks of HULBURY.** The S.S. ANNE ties up near the lighthouse. Her captain says he will wait: he sails to KANTO whenever you ask. A poster of LEON hangs over the market. SONIA has come to meet the ship with her YAMPER: her grandmother has asked for you by name. The gym is shut, and the mine and ROUTE 5 are closed, so the way on is the train, which sells only WEDGEHURST to a guest without a letter.
 2. **WEDGEHURST.** At the station a crowd is round LEON, who came to meet you and went to the wrong platform. HOP, his younger brother, wants to see your team and never stops asking questions. He has not started out yet.
 3. **The welcome.** In the laboratory MAGNOLIA sets three BALLS on SONIA's desk: GROOKEY, SCORBUNNY, SOBBLE. One is yours, as a guest's gift. HOP takes the one yours beats, LEON the third. HOP's first battle is with you, in the garden in POSTWICK.
-4. **The wood.** As in the source: the broken gate, the lost WOOLOO, the fog of the SLUMBERING WEALD, the wolf no attack can touch. Your team's strength makes no difference to it, and that is what frightens HOP.
+4. **The wood.** As in the source: the broken gate, the lost WOOLOO, the fog of the SLUMBERING WEALD, the wolf no attack can touch. Your team's strength makes no difference to it, and that is what frightens HOP. Only after this does SONIA's YAMPER get up from the stair to ROUTE 2.
 5. **The lake house.** On ROUTE 2 MAGNOLIA tells what Dynamax is. HOP battles you to show he is ready. LEON writes two letters: HOP's endorsement, and a guest's wild card for you, a CHAMPION from abroad who will walk the Gym Challenge from its first gym.
 6. **Two falling stars.** As in the source: two WISHING STARS, two bands.
 
@@ -2112,8 +2192,8 @@ No scene names another of the later regions or counts on one having been seen. H
 11. **TURFFIELD.** YAMPER leads you to SONIA on a hill: the giant drawn in the grass shows the Dynamax storm. MILO's GRASS BADGE.
 12. **The bike.** On ROUTE 5 TEAM YELL want a man's new bicycle. You help; it is yours. HOP on the bridge, bruised from a loss to BEDE.
 13. **HULBURY.** ROSE and his secretary OLEANA hold court. NESSA is not in her gym but at the lighthouse; fetch her; WATER BADGE. Dinner with ROSE, who asks SONIA to look into the legend.
-14. **GALAR MINE NO. 2.** BEDE again; then TEAM YELL picking on CARKOL; KABU himself helps drive them off.
-15. **MOTOSTOKE again.** MARNIE battles you at the inn. KABU, where most challengers give up; FIRE BADGE. The three leaders wave you off into the Wild Area.
+14. **GALAR MINE NO. 2.** BEDE again; then TEAM YELL picking on CARKOL; KABU himself, who has been training here, helps drive them off and goes back to his gym.
+15. **MOTOSTOKE again.** MARNIE battles you at the inn. KABU, where most challengers give up; FIRE BADGE. The three leaders open the gate on the bridge N of NORTH LAKE MILOCH and wave you off into the north Wild Area.
 16. **HAMMERLOCKE.** The gate opens for three badges. ROSE and OLEANA speak with BEDE about WISHING STARS; the stadium is also a power plant. RAIHAN lets SONIA and you into the vault: four tapestries show two young people, a falling star, a storm, and a sword and shield. So there were **two heroes**.
 17. **The desert road.** TEAM YELL sit round a sleeping SILICOBRA on ROUTE 6.
 18. **STOW-ON-SIDE.** HOP tries out a new team and loses. BEA's or ALLISTER's badge. A crash: BEDE, with ROSE's COPPERAJAH, is breaking the old mural for WISHING STARS. You beat him; ROSE sees it and **throws him out of the Challenge**. The wall falls and behind it is an ancient statue: two heroes **and two wolves**.
@@ -2136,14 +2216,15 @@ No scene names another of the later regions or counts on one having been seen. H
 
 ## After the League
 35. **The altar again.** You and HOP bring the sword and shield back. HOP asks for a battle. SONIA comes with her book. Two men with hair like a sword and a shield, **SORDWARD and SHIELBERT**, say they are the heroes' true heirs and that her book lies; they take the relics.
-36. **Giants in the stadiums.** They feed WISHING STARS to POKéMON. At TURFFIELD (TSAREENA), HULBURY (GYARADOS) and MOTOSTOKE (TORKOAL) you calm giants with the leaders, HOP and PIERS.
-37. **The laboratory.** They break in on WEDGEHURST; SONIA's new assistant was their spy. Then STOW (CONKELDURR in Sword, DUSKNOIR in Shield), BALLONLEA (BEDE, now leader, wants a battle first), CIRCHESTER (GIGALITH in Sword, FROSLASS in Shield), HAMMERLOCKE (HAXORUS), and a stop at MARNIE's SPIKEMUTH.
+36. **Giants in the stadiums.** They feed WISHING STARS to POKéMON. At TURFFIELD (TSAREENA), HULBURY (GYARADOS) and MOTOSTOKE (TORKOAL), in this order, you calm giants with the leaders, HOP and PIERS. HOP rings before each.
+37. **The laboratory.** They break in on WEDGEHURST; SONIA's new assistant was their spy. Then STOW (CONKELDURR in Sword, DUSKNOIR in Shield), BALLONLEA (BEDE, now leader, wants a battle first), CIRCHESTER (GIGALITH in Sword, FROSLASS in Shield), HAMMERLOCKE (HAXORUS), and a stop at MARNIE's SPIKEMUTH, in this order too.
 38. **The roof.** In the plant you beat the brothers one after another. They shower ZAMAZENTA (Sword) or ZACIAN (Shield) with energy to prove it a brute; it rages; the other wolf comes to your side. When it is over **the one of your game stays to be caught** (Lv70).
-39. **HOP's answer.** HOP follows the other wolf into the WEALD and calms it; it goes with him. One last battle with him, his best. He finds out what he wants: to be a professor. The brothers say sorry.
+39. **HOP's answer.** HOP follows the other wolf into the WEALD and calms it; it goes with him. One last battle with him, his best. He finds out what he wants: to be a professor. The brothers say sorry. SONIA hands you an ARMOR PASS that came for the new Champion [ours]: the way to the Isle.
 40. **Life goes on.** LEON runs the BATTLE TOWER in ROSE TOWER; MARNIE leads SPIKEMUTH, BEDE BALLONLEA; the Champion Cup can be entered again and again; OLEANA helps out in GALAR MINE.
 
 ## The Isle of Armor
-1. At the station a SLOWPOKE gets in your way. **KLARA** (Sword, a failed singer) or **AVERY** (Shield, vain, from a family of psychics) takes you for a rival, battles you, and tells you the dojo is closed. It is not.
+Always after scene 39.
+1. At WEDGEHURST station a SLOWPOKE gets in your way. **KLARA** (Sword, a failed singer) or **AVERY** (Shield, vain, from a family of psychics) takes you for a rival, battles you, and tells you the dojo is closed. It is not.
 2. DIGLETT TRAINER by the bridge: one of his 151 is before your feet.
 3. The dojo. An old man in tracksuit trousers slides about like a boy: **MUSTARD**, LEON's teacher and Champion for 18 years. He tests you, laughs, and HONEY gives you the uniform.
 4. **First trial: speed.** Three SLOWPOKE have eaten the uniforms and run off, very fast. Corner them in SOOTHING WETLANDS. Prize: BULBASAUR or SQUIRTLE.
@@ -2151,16 +2232,17 @@ No scene names another of the later regions or counts on one having been seen. H
 6. **Third trial: a battle** in the back court. KLARA or AVERY has rigged the floor (TOXIC SPIKES or PSYCHIC TERRAIN). You win anyway and MUSTARD gives you **KUBFU**, shy and small. The rival is ashamed and stays to train.
 7. Show KUBFU the island: friendship grows at viewpoints.
 8. **The towers.** Choose one: WATERS or DARKNESS. KUBFU climbs alone, five floors, MUSTARD at the top with a KUBFU of his own. It reads the scroll and becomes **URSHIFU**, Rapid or Single Strike.
-9. As Champion: HOP comes looking for MAX HONEY that will let URSHIFU eat the soup. In the FOREST OF FOCUS a lost PETILIL must be led to its LILLIGANT, on foot, slowly; they know where the APPLIN tree is. On HONEYCALM ISLAND the honey tree wakes a giant VESPIQUEN.
-10. MUSTARD takes his jacket off and battles you in earnest. Later the rival, grown honest, has become a gym leader and battles once a day, as MUSTARD does.
+9. Once KUBFU has become URSHIFU: HOP comes looking for MAX HONEY that will let URSHIFU eat the soup. In the FOREST OF FOCUS a lost PETILIL must be led to its LILLIGANT, on foot, slowly; they know where the APPLIN tree is. On HONEYCALM ISLAND the honey tree wakes a giant VESPIQUEN.
+10. When URSHIFU has eaten, MUSTARD takes his jacket off and battles you in earnest. Beaten, he gives you the CROWN PASS [ours]: the way to the Tundra. Later the rival, grown honest, has become a gym leader and battles once a day, as MUSTARD does.
 
 ## The Crown Tundra
-Arrival: **PEONY,** a loud, kind, armoured man (ROSE's younger brother, once a Champion himself) wants an expedition with his daughter **PEONIA;** she wants the MAX LAIR. He takes you instead, after a battle. In the MAX LAIR you clear a first adventure (SUICUNE). In FREEZINGTON he hands you three clues, an expedition uniform and a MASTER BALL.
+Always after MUSTARD's battle in earnest. The clues are done in their order.
+Arrival: **PEONY,** a loud, kind, armoured man (ROSE's younger brother, once a Champion himself) wants an expedition with his daughter **PEONIA;** she wants the MAX LAIR. He takes you instead, after a battle. In the MAX LAIR you go on a first adventure (SUICUNE); won or lost, the way to FREEZINGTON is open after it. In FREEZINGTON he hands you three clues, an expedition uniform and a MASTER BALL.
 - **Clue 1, the king.** (a) PEONY's odd wooden pillow is a wooden crown: put it on the headless statue. (b) **CALYREX** appears, small, with a huge head and no strength, and speaks through PEONY while he floats in a trance. A test battle (Lv80, cannot be caught). (c) Nobody believes in him any more. Ask round the village, find him by the plots in GIANT'S BED, look in the mayor's books: king and horse, bound by a carrot.
 (d) Buy seeds, and **choose**: ICEROOT in the snow of SNOWSLIDE SLOPE calls GLASTRIER, SHADEROOT in the OLD CEMETERY calls SPECTRIER. (e) The horse raids the village fields. You beat it (Lv75); it runs, leaving hair. (f) The mayor weaves REINS OF UNITY from the hair and a shining petal. (g) At CROWN SHRINE you lay a carrot in the basket;
 the horse comes; CALYREX holds the reins; an old quarrel ends. (h) King on horse, it asks to be caught: Lv80. The village fields grow again.
-- **Clue 2, the titans.** Four temples (part 4) and a last giant under GIANT'S BED.
-- **Clue 3, the birds.** At DYNA TREE HILL three birds that look like the KANTO ones fight over the fruit, see you and scatter: ARTICUNO (Psychic/Flying) in the snow, which splits in three (the one with its wings raised is real; choose wrong and it flees); ZAPDOS (Fighting/Flying) runs on the plains of the Wild Area; MOLTRES (Dark/Flying) circles the ISLE OF ARMOR.
+- **Clue 2, the titans.** After the king. Four temples in their order (part 4) and a last giant under GIANT'S BED. When it stirs, the way S to BALLIMERE LAKE is free.
+- **Clue 3, the birds.** After the last giant. At DYNA TREE HILL three birds that look like the KANTO ones fight over the fruit, see you and scatter: ARTICUNO (Psychic/Flying) in the snow, which splits in three (the one with its wings raised is real; choose wrong and it flees); ZAPDOS (Fighting/Flying) runs on the plains of the Wild Area; MOLTRES (Dark/Flying) circles the ISLE OF ARMOR.
 - **Clue 4.** When all three are done, a note under PEONY's doormat. In the MAX LAIR wormholes have opened: ULTRA BEASTS, and at the last **NECROZMA**. PEONIA at last goes with her father. PEONY can be battled in the lair, and LEON rings: the Galarian Star Tournament is on.
 - **SONIA's footprints** (from the tree SE of FREEZINGTON): 50 of each send you to COBALION, TERRAKION, VIRIZION; cook a curry with all three and KELDEO comes.
 - **For us:** in clues 2 and 4, the first adventure and the footprints, the legends of other regions are met and fought, not kept, and nobody says where else they live (part 8, "Us").
@@ -2472,15 +2554,15 @@ More of theirs stand under WEDGEHURST and the towns in their trainer lists.
 | ZACIAN (Sword) / ZAMAZENTA (Shield) | 70 | TOWER SUMMIT, above HAMMERLOCKE STADIUM | after the brothers. The other one goes with HOP |
 | TYPE: NULL | 50 | BATTLE TOWER lobby | gift after the League, with every MEMORY |
 | KUBFU | 10 | MASTER DOJO | after the third trial; URSHIFU at a tower |
-| REGIROCK, REGICE, REGISTEEL | 70 | three temples | see part 4; 7 badges |
-| REGIELEKI or REGIDRAGO | 70 | SPLIT-DECISION RUINS | one of the two; 7 badges |
-| REGIGIGAS | 100 (the game's data too) | GIANT'S BED, den in the ring of rocks | all five titans in the team; a giant battle alone |
+| REGIROCK, REGICE, REGISTEEL | 70 | three temples | see part 4: in this order ROCK PEAK, IRON, ICEBERG, after CALYREX is king again |
+| REGIELEKI or REGIDRAGO | 70 | SPLIT-DECISION RUINS | one of the two; after REGICE |
+| REGIGIGAS | 100 (the game's data too) | GIANT'S BED, den in the ring of rocks | in the games all five titans in the team; with us when the four temples are done; a giant battle alone |
 | ARTICUNO (Galar) | 70 | first DYNA TREE HILL, then roams SNOWSLIDE SLOPE, FROSTPOINT FIELD, GIANT'S BED, OLD CEMETERY | find the true one of three; flees |
 | ZAPDOS (Galar) | 70 | first DYNA TREE HILL, then ROLLING FIELDS, DAPPLED GROVE, WATCHTOWER RUINS, WEST and EAST LAKE AXEWELL | chase it by bike, head it off |
 | MOLTRES (Galar) | 70 | first DYNA TREE HILL, then over FIELDS OF HONOR, SOOTHING WETLANDS, CHALLENGE BEACH, LOOP LAGOON, WORKOUT, STEPPING-STONE, INSULAR and HONEYCALM SEA | flies in rings; whistle, or meet it over the water |
 | GLASTRIER or SPECTRIER | 75 | fields of FREEZINGTON, then CROWN SHRINE | by the carrot you grow |
 | CALYREX | 80 | CROWN SHRINE | as Champion, on its horse; first met at FREEZINGTON |
-| COBALION, TERRAKION, VIRIZION | 70 | FRIGID SEA; LAKESIDE CAVE; GIANT'S BED | 50 footprints each |
+| COBALION, TERRAKION, VIRIZION | 70 | FRIGID SEA; LAKESIDE CAVE; GIANT'S BED | 50 footprints each; from the day their ground is open |
 | KELDEO | 65 | islet in BALLIMERE LAKE | curry with the three |
 | COSMOG | 5 | FREEZINGTON | gift after the horse |
 | POIPOLE | 20 | MAX LAIR | gift after five ULTRA BEASTS |
@@ -2562,7 +2644,7 @@ URSHIFU comes from KUBFU at the two towers, one for each style.
 - **WATT and other collectors:** 151 DIGLETT on the Isle, the DIGGING DUO, DIGGING PA and MA, ARMORITE and DYNITE ORE, 50 footprints times three, Max Mushrooms.
 - **Clothes:** boutiques in WEDGEHURST, MOTOSTOKE, HAMMERLOCKE, CIRCHESTER and WYNDON; hair salons in the last four.
 - **BATTLE CAFES** at MOTOSTOKE, HAMMERLOCKE and WYNDON: a double battle a day for a cake.
-- **Gates.** By badge: ROUTE 5 (first), HAMMERLOCKE from the Wild Area (three), the rest by story. By bike on water: islands in lakes, ROUTE 9's bay. By level: you cannot catch above your badge's cap (not for us). Nothing is cut, pushed or lit.
+- **Gates.** One after every gym and every great fight: the table "Choke points" near the top has them all. By badge in the games: ROUTE 5 (first), HAMMERLOCKE from the Wild Area (three), the rest by story. By bike on water: islands in lakes, ROUTE 9's bay. By level: you cannot catch above your badge's cap (not for us). Nothing is cut, pushed or lit.
 
 ## Fire Ash: every Galar map it has
 | Our place | Map | Size | Use |
@@ -2599,7 +2681,7 @@ about 11 of the 17 Wild Area zones; the whole ISLE OF ARMOR; all of the CROWN TU
 # Part 10: what we do not know
 
 ## Unsure
-- Whether these touch: DUSTY BOWL and GIANT'S CAP; WATCHTOWER RUINS and EAST LAKE AXEWELL; EAST LAKE AXEWELL and SOUTH LAKE MILOCH.
+- Whether these touch: DUSTY BOWL and GIANT'S CAP; WATCHTOWER RUINS and EAST LAKE AXEWELL; EAST LAKE AXEWELL and SOUTH LAKE MILOCH. The one path does not hang on it: the proof takes all three as open.
 - Whether the weather-rock man of HAMMERLOCKE gives by the day or by the weather.
 - Which house in WYNDON swaps the DURALUDON.
 - Items marked "one walkthrough": seen on one page only.
@@ -2607,7 +2689,7 @@ about 11 of the 17 Wild Area zones; the whole ISLE OF ARMOR; all of the CROWN TU
 - Which form (Galarian or not) stands in some DLC tables.
 - Which Fire Ash "Wild Area" map is which zone.
 - The points of the story listed as remembered at the head of part 6.
-- Whether to win against SUICUNE's adventure is needed before the three clues, or only to try it.
+- Whether to win against SUICUNE's adventure is needed in the games before the three clues, or only to try it. With us one trip, won or lost, is needed and enough.
 
 ## Thin (known gap, worth another look)
 - **Sizes and shapes** are our proposals everywhere, drawn from the region map, zone maps and walkthroughs. Squares are not published.

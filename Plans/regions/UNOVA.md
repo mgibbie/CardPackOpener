@@ -43,6 +43,9 @@ Read out of the source's own data and set down in our words on 2026-12-29. **[ou
 
 ## Decisions we made
 - **Any order.** Unova opens with all the other later regions when SINNOH's League is won. Nothing here asks for another of them.
+- **One path inside (owner).** Inside Unova there is one set order, and after every gym stands one choke point that cannot be passed until its
+  leader is beaten, with no way round: MARLON, SHAUNTAL, BURGH, ROXIE, CHEREN, CILAN, SKYLA, DRAYDEN. The source left two of the
+  eight loose (ROXIE and CHEREN); we shut those. The section "Choke points" is the list, in order.
 - **Arrival [ours]:** the S.S. ANNE puts you ashore at **HUMILAU CITY**, where the source's story starts and which stands in the
   sea. Her **captain** waits on the boardwalk by the shore and sails back to KANTO. The source has two other harbours,
   VIRBANK and CASTELIA; their ferry runs only between the two.
@@ -61,19 +64,55 @@ Read out of the source's own data and set down in our words on 2026-12-29. **[ou
 |---|---|---|---|---|---|
 | 1 | HUMILAU | MARLON | Water | WAVE | REVERSAL MOUNTAIN |
 | 2 | LENTIMAS | SHAUNTAL, novelist, once of the ELITE FOUR | Ghost | SPOOKY | CUT, and with it LOSTLORN FOREST |
-| 3 | CASTELIA | BURGH | Bug | INSECT | |
-| 4 | VIRBANK | ROXIE | Poison | TOXIC | FLY |
-| 5 | ASPERTIA | CHEREN | Normal | BASIC | |
+| 3 | CASTELIA | BURGH | Bug | INSECT | the halls of NIMBASA PARK, and in them the RAIL PASS |
+| 4 | VIRBANK | ROXIE | Poison | TOXIC | FLY, and the key to the lift of VIRBANK COMPLEX [ours] |
+| 5 | ASPERTIA | CHEREN | Normal | BASIC | STRENGTH, and SKYARROW BRIDGE [ours: the bridge] |
 | 6 | STRIATON | CILAN | Grass | GARNISH | SURF |
 | 7 | MISTRALTON | SKYLA | Flying | JET | WATERFALL |
 | 8 | OPELUCID | DRAYDEN, who is also mayor | Dragon | LEGEND | with the other seven, ROUTE 23 |
 
-**Other gates:** the RAIL PASS, from CHEREN, for the subway between NIMBASA and ASPERTIA; SKYARROW BRIDGE, under repair until VIRBANK is
-done; DRIFTVEIL DRAWBRIDGE, raised, so the way is through CASTELIA SEWERS; VILLAGE BRIDGE, shut until late in the story; DRAYDEN, away
+**Other gates:** the RAIL PASS, from CHEREN, for the subway between NIMBASA and ASPERTIA; SKYARROW BRIDGE, under repair until CHEREN is
+beaten [ours; the source: until VIRBANK is done]; DRIFTVEIL DRAWBRIDGE, raised, so the way is through CASTELIA SEWERS; VILLAGE BRIDGE, shut until late in the story; DRAYDEN, away
 until DRAGONSPIRAL TOWER is settled; the FERRY TICKET (VIRBANK and CASTELIA) and the BOARDING PASS (LENTIMAS and MISTRALTON).
 
 FLY and the badge: the plan lets you fly to any town already visited, in any region. So the TOXIC badge gates only the move, never
 the fly map [ours].
+
+## Choke points
+The one path, step by step. The gyms and the LEAGUE are in bold. `tools/regions/UNOVA/chokes.json` says the same with every road, and
+`node tools/regions/chokes.mjs UNOVA` proves that nobody gets past. **[ours]** marks what we invented; all else stands in the source. Numbers in
+brackets are squares on that map (across, down).
+
+- **What you bring opens nothing.** A field move works here only with Unova's own badge for it (the table above). A PASS, S.S. TICKET or LIFT KEY from
+  an older region opens nothing either: officer, ferryman and lift ask whether Unova has given you its own. Unova has no rock to smash,
+  no place to DIVE and no face for ROCK CLIMB. An ESCAPE ROPE goes back to the mouth you came in by.
+- **FLY** goes only to towns where you have been in play, so it never leads past a choke point.
+- **Never shut in.** None of them stands behind you: the way back and a POKéMON CENTER are open at every step, and the captain on HUMILAU's boardwalk
+  always takes you to KANTO. Whoever stops you moves you one square back, no more. Only the LEAGUE shuts its doors behind you, as every LEAGUE
+  does: you leave it by winning or by losing.
+- **Side places** hang behind the step that opens the road to them, and have no order among themselves.
+
+| # | After whom | The road that is shut, and the spot | What stands there | What opens it | Other ways round, and what shuts them |
+|---|---|---|---|---|---|
+| 1 | The present in MARLON's house (HUMILAU) | HUMILAU to ROUTE 22, the W edge (1,9) | A neighbour who calls you back | The present | The MARINE TUBE has somebody at its door (17,30) until MARLON is met; the sea wants SURF |
+| 2 | INFER on ROUTE 12 | ROUTE 13 to UNDELLA TOWN, row 12 | Four people across the path | The first battle with INFER, won or lost | The MARINE TUBE, as above |
+| 3 | MARLON met on UNDELLA's shore | His gym door in HUMILAU (8,24) | Somebody waiting for him | Meeting him; the MARINE TUBE opens as well | None: the gym has one door |
+| 4 | **MARLON** (HUMILAU) | UNDELLA TOWN to REVERSAL MOUNTAIN (4,9) | A man at the cave's mouth, who walks into your way | WAVE BADGE | VILLAGE BRIDGE's gate house on ROUTE 12 is shut until ZINZOLIN; ROUTE 21 and the SEASIDE CAVE want SURF (CILAN); the officers of ROUTE 23 ask for one badge after the other |
+| 5 | **SHAUNTAL** (LENTIMAS) | LOSTLORN FOREST to ROUTE 16 (14,9) | A tree that wants CUT | SPOOKY BADGE. HM CUT lies in the STRANGE HOUSE | None on foot; the plane waits for SKYLA |
+| 6 | **BURGH** (CASTELIA) | NIMBASA PARK to its halls (7,9) | A PLASMA grunt before the gate. The RAIL PASS is only to be had inside | INSECT BADGE: CHEREN meets you at the gym and drives the grunt off | SKYARROW BRIDGE waits for CHEREN's badge; the DRAWBRIDGE is up; the CASTELIA SEWERS' door is across water; the ferry's ticket lies in VIRBANK |
+| 7 | PLASMA under the park | NIMBASA to ASPERTIA, by rail | The officer at the subway's gates | The RAIL PASS, from CHEREN | The ferry, whose ticket lies on the grounds of VIRBANK COMPLEX |
+| 8 | **ROXIE** (VIRBANK) | VIRBANK COMPLEX to its floors below: the lift (15,45) | CHEREN on the grounds (5,30) keeps the LIFT KEY: a pipe is broken and the air down there is full of poison [ours] | TOXIC BADGE, then a word with CHEREN | None: the lift is the only way down. All that is onward hangs on BRONIUS below, for CHEREN goes home only after him |
+| 9 | BRONIUS (VIRBANK COMPLEX, below) | CHEREN's gym door in ASPERTIA (6,24) | A youngster waiting for him | BRONIUS beaten: CHEREN goes home | None: the gym has one door |
+| 10 | **CHEREN** (ASPERTIA) | CASTELIA to SKYARROW BRIDGE: the gate house (6,3 and 6,4) | Two officers: the bridge is under repair | BASIC BADGE; BIANCA rings that the bridge is finished [ours; the source opens it after BRONIUS] | ROUTE 1, HUMILAU and the sewers' door want SURF; the DRAWBRIDGE is up; RELIC PASSAGE's boulders want STRENGTH, his own badge |
+| 11 | **CILAN** (STRIATON) | ROUTE 1 to ROUTE 17: the sea | The water, which wants SURF | GARNISH BADGE. HM SURF is in BIANCA's laboratory | HUMILAU to ROUTE 21, the SEASIDE CAVE and the CASTELIA SEWERS are the same water |
+| 12 | GORM (P2 LAB) | CASTELIA SEWERS to RELIC PASSAGE (33,1) | A PLASMA grunt on the ladder | GORM beaten | RELIC CASTLE's lowest floor is reached only from the passage |
+| 13 | CLAY's tournament | DRIFTVEIL to ROUTE 6: across DRIFTVEIL (14 to 16,14) | Three officers side by side | The end of the tournament | The DRAWBRIDGE: two grunts in its W door, an officer at the ROUTE 5 end |
+| 14 | SKYLA met on CELESTIAL TOWER | Her gym door in MISTRALTON (6,6 and 7,6) | Somebody who says she is out | Meeting her on the tower | None: the gym has one door |
+| 15 | **SKYLA** (MISTRALTON) | SEASIDE CAVE to its lower half, on B1F (12 to 15, 6 and 7) | A waterfall as wide as the cave, which wants WATERFALL | JET BADGE. HM WATERFALL comes from the shelter in DRIFTVEIL | None: the stair down stands behind the falls. TWIST MOUNTAIN is walled up until after the LEAGUE. Her plane goes to LENTIMAS, which is back |
+| 16 | ZINZOLIN (SEASIDE CAVE, the bottom) | ROUTE 12 to VILLAGE BRIDGE: the gate house (5,4 and 5,5) | An officer: nobody crosses | ZINZOLIN beaten | ICIRRUS from the other side: TWIST MOUNTAIN, as above |
+| 17 | The roof of DRAGONSPIRAL TOWER | DRAYDEN's gym door in OPELUCID (17,6) | IRIS: he is not at home. She is there from your first step into the city [ours; the source puts her there only when you cross the line of her welcome, (40,25 to 27), and FLY lands you W of it] | The roof | None: the gym has one door |
+| 18 | **DRAYDEN** (OPELUCID) | ROUTE 23 to VICTORY ROAD, its W part (52,4 and 53,4) | The last of the badge officers | LEGEND BADGE | Water leads round some of the officers before him, but not round him |
+| 19 | **THE LEAGUE**: the four in any order, then JUNIPER | TWIST MOUNTAIN to its inside | Rock in the ICIRRUS mouth; a boulder behind the ROUTE 7 mouth | The HALL OF FAME, then N in the MEMBERS' ROOM | None: it has the two mouths |
 
 ## The story in short
 1. **HUMILAU.** The starter; MARLON is out and must be found: ROUTE 22, then UNDELLA by way of ROUTE 13 and LACUNOSA. Five trainers hold a contest on ROUTE 14. Home through
