@@ -1,6 +1,6 @@
 # The atlas of Kalos
 
-Made by `atlas_make.py`; do not edit. 324 maps on 199 layouts, 51 joins, 302 doors, about 1295 screens of ground.
+Made by `atlas_make.py`; do not edit. 324 maps on 199 layouts, 51 joins, 307 doors, about 1295 screens of ground.
 
 Sizes are in tiles. A join reads: side, neighbour, the opening on this map, and the offset of the neighbour. The lift in a tall building is a
 script's work; its floors are also linked by stairs. Pads in one map (LAVERRE's gym, LYSANDRE LABS) are doors that lead to the same map.
@@ -9,24 +9,35 @@ The one thing of a map is made of the Kalos set, not of Hoenn's lawn, and fills 
 wall or trees. It is what a player tells a friend about the place. Up to 6 columns or rows along any side may be solid trees, rock or water: the size
 is the outside, not the amount to fill. What lies in a room that several places share says nothing of who lives there.
 
-## Sheets still to be drawn
+## The sheets of the rooms
 
-- `kalos:cafe`: a cafe and a restaurant: zinc counter, round tables, chairs, pictures, a coffee machine, wall lamps, a red version for LYSANDRE
-- `kalos:boutique`: a clothes shop: rails, a tall mirror, a changing cabin, hat stands, a carpet
-- `kalos:office`: offices and a newspaper: desks, screens, filing cabinets, water cooler, lift doors
-- `kalos:hotel`: a hotel: desk with keys, sofas, carpet runner, beds, lift doors, luggage
-- `kalos:palace`: a palace inside: gold and white walls, mirrors, chandeliers, a wide stair, four-poster bed, statues
-- `kalos:castle`: a poor castle and a chateau inside: bare stone, tapestries, a long table, armour, candles
-- `kalos:laboratory`: laboratories: SYCAMORE's, the FOSSIL LAB, LYSANDRE LABS and the HQ (red and black): tubes, screens, cages, lift
-- `kalos:station`: railway and monorail halls: brown brick, ticket gates, a platform edge, a train's side
-- `kalos:aquarium`: tanks from floor to ceiling, blue light, the big golden MAGIKARP
-- `kalos:prism`: inside PRISM TOWER: steel lattice, yellow lights, screens, quiz doors
-- `kalos:gyms`: the other gyms: web hall, climbing wall, roller rink, tree with ropes, doll's house, star paths, turning ice
-- `kalos:works`: BALL FACTORY and POWER PLANT inside: conveyor belts, a great magnet ring, panels, pipes
-- `kalos:league`: the League's castle: a round hall, and chambers of fire, water, iron, dragons and light
-- `kalos:maison`: BATTLE MAISON: a theatre in purple and gold, box seats, a stage
-- `kalos:ruin`: LOST HOTEL and the SCARY HOUSE: torn wallpaper, broken beds, painted walls, boarded windows
-- `kalos:tower`: TOWER OF MASTERY inside: pale round stone, the giant statue, a ramp along the wall
+In a plan: `["hoenn", "KalosCafe", "Building"]`.
+
+- `KalosCafe`: a cafe, a restaurant with white cloths, and the same cafe all in red for LYSANDRE
+- `KalosBoutique`: a clothes shop, BOUTIQUE COUTURE and the two hairdressers
+- `KalosOffice`: offices, a newspaper, the black office, a studio with its stage, the BATTLE INSTITUTE's courts
+- `KalosHotel`: a marble lobby, corridors and suites, and the plain hotels of the small towns
+- `KalosCourt`: PARFUM PALACE inside: gold and ivory walls, mirrors, chandeliers, a wide stair, a bed with a roof, the garden seen from above
+- `KalosKeep`: SHABBONEAU CASTLE in bare stone, and the BATTLE CHATEAU in green and wood
+- `KalosLaboratory`: SYCAMORE's laboratory, the FOSSIL LAB, and the light rooms of the HQ
+- `KalosLysandre`: LYSANDRE LABS and the HQ's basement, red and black: arrow floors, cells, tubes, the great root
+- `KalosStation`: railway and monorail halls: brown brick, ticket gates, a platform edge, trains, the sea behind glass
+- `KalosAquarium`: tanks from floor to ceiling, blue light, a glass tunnel, the big golden MAGIKARP
+- `KalosPrism`: inside PRISM TOWER: steel, yellow lights, screens, quiz doors
+- `KalosGymweb`: SANTALUNE's gym: a gallery of photographs, and the web hall
+- `KalosGymrock`: CYLLAGE's gym: a climbing wall with a waterfall
+- `KalosGymrink`: SHALOUR's gym: a roller rink with rails
+- `KalosGymtree`: COUMARINE's gym: a hollow tree with ropes
+- `KalosGymdoll`: LAVERRE's gym: a doll's house grown large
+- `KalosGymstars`: ANISTAR's gym: a plain room, and paths of light in the night
+- `KalosGymice`: SNOWBELLE's gym: floors of ice that turn
+- `KalosPowerhouse`: POWER PLANT and BALL FACTORY inside: belts that carry, pipes, coils, the great core
+- `KalosLeague`: the League's castle and the gate before VICTORY ROAD: chambers of fire, water, iron, dragons and light
+- `KalosMaison`: BATTLE MAISON: a theatre in purple and gold, its counters and its stage
+- `KalosRuin`: LOST HOTEL, the north: torn wallpaper, broken beds, painted walls, a ballroom
+- `KalosKitchen`: LOST HOTEL, the south: a dead kitchen and its cellar
+- `KalosHaunt`: the SCARY HOUSE of Route 14
+- `KalosTower`: TOWER OF MASTERY inside: pale stone, the giant statue, a ramp, the roof in the sky
 
 ## Batch 1a
 
@@ -89,9 +100,9 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `pokemon-center-door` to KalosSantaluneCity_PokemonCenter `mat`; `boutique-door` to KalosSantaluneCity_Boutique `mat`; `cafe-door` to KalosSantaluneCity_Cafe `mat`; `west-house-door` to KalosSantaluneCity_WestHouse `mat`; `fountain-west-house-door` to KalosSantaluneCity_FountainWestHouse `mat`; `fountain-east-house-door` to KalosSantaluneCity_FountainEastHouse `mat`; `school-door` to KalosSantaluneCity_School `mat`; `gym-door` to KalosSantaluneCity_Gym `mat`
 - **KalosSantaluneCity_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosSantaluneCity `pokemon-center-door`
-- **KalosSantaluneCity_Boutique** mart 11x9, kalos:boutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
+- **KalosSantaluneCity_Boutique** mart 11x9, KalosBoutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
   - doors: `mat` to KalosSantaluneCity `boutique-door`
-- **KalosSantaluneCity_Cafe** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
+- **KalosSantaluneCity_Cafe** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
   - doors: `mat` to KalosSantaluneCity `cafe-door`
 - **KalosSantaluneCity_WestHouse** house 9x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_COTTAGE`: white walls with timber, a round table with a red checked cloth by the stove
   - doors: `mat` to KalosSantaluneCity `west-house-door`
@@ -101,15 +112,15 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosSantaluneCity `fountain-east-house-door`
 - **KalosSantaluneCity_School** hall 13x11, PokemonSchool: one long blackboard, and eight single desks that face it
   - doors: `mat` to KalosSantaluneCity `school-door`
-- **KalosSantaluneCity_Gym** gym 17x12, kalos:gyms: a gallery of photographs, with a pole down through the floor
-  - doors: `mat` to KalosSantaluneCity `gym-door`; `pole` to KalosSantaluneCity_GymWebHall `pole`
-- **KalosSantaluneCity_GymWebHall** gym 23x25, kalos:gyms: a spider's web as big as the hall, walked on its threads
-  - doors: `pole` to KalosSantaluneCity_Gym `pole`
+- **KalosSantaluneCity_Gym** gym 17x12, KalosGymweb: a gallery of photographs, with a pole down through the floor
+  - doors: `mat` to KalosSantaluneCity `gym-door`; `pole` to KalosSantaluneCity_GymWebHall `pole`; `photograph` to KalosSantaluneCity_GymWebHall `photograph`
+- **KalosSantaluneCity_GymWebHall** gym 23x25, KalosGymweb: a spider's web as big as the hall, walked on its threads
+  - doors: `pole` to KalosSantaluneCity_Gym `pole`; `photograph` to KalosSantaluneCity_Gym `photograph`
 
 ## Batch 2
 
 ### Route 22
-- **KalosRoute22** route 75x36, KalosCity: steps of ledges beside a waterfall, the League's gate at the end
+- **KalosRoute22** route 75x36, KalosRoutes: steps of ledges beside a waterfall, the League's gate at the end
   - left: KalosSantaluneCity, 16-19 in pale gravel, offset -4
   - doors: `waterfall-cave` to KalosChamberOfEmptiness `mouth`; `victory-road-gate` to KalosVictoryRoad_Gate `west`
 
@@ -123,7 +134,7 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `lumiose-gate` to KalosLumioseCity_Route4Gate `south`
 
 ### Route 5
-- **KalosRoute5** route 75x40, KalosCity: a slope of purple flowers under the skaters' ramps
+- **KalosRoute5** route 75x40, KalosRoutes: a slope of purple flowers under the skaters' ramps
   - left: KalosCamphrierTown, 30-33 in pale gravel, offset 10
   - doors: `lumiose-gate` to KalosLumioseCity_Route5Gate `south`
 
@@ -192,71 +203,71 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosLumioseCityMagentaPlaza `magenta-pokemon-center-door`
 - **KalosLumioseCity_NorthPokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosLumioseCityNorthBoulevardEast `north-pokemon-center-door`
-- **KalosLumioseCity_SycamoresLab_1F** hall 17x12, kalos:laboratory: pictures of every MEGA EVOLUTION known so far
+- **KalosLumioseCity_SycamoresLab_1F** hall 17x12, KalosLaboratory: pictures of every MEGA EVOLUTION known so far
   - doors: `mat` to KalosLumioseCitySouthBoulevardEast `sycamores-lab-door`; `stairs-up` to KalosLumioseCity_SycamoresLab_2F `stairs-down`
-- **KalosLumioseCity_SycamoresLab_2F** hall 17x12, kalos:laboratory: machines, and a garden behind glass
+- **KalosLumioseCity_SycamoresLab_2F** hall 17x12, KalosLaboratory: machines, and a garden behind glass
   - doors: `stairs-down` to KalosLumioseCity_SycamoresLab_1F `stairs-up`; `stairs-up` to KalosLumioseCity_SycamoresLab_3F `stairs-down`
-- **KalosLumioseCity_SycamoresLab_3F** hall 15x11, kalos:laboratory: the professor's desk under the skylight
+- **KalosLumioseCity_SycamoresLab_3F** hall 15x11, KalosLaboratory: the professor's desk under the skylight
   - doors: `stairs-down` to KalosLumioseCity_SycamoresLab_2F `stairs-up`
-- **KalosLumioseCity_PRVideoStudio** hall 15x10, kalos:office: a stage with a painted sky and one camera
+- **KalosLumioseCity_PRVideoStudio** hall 15x10, KalosOffice: a stage with a painted sky and one camera
   - doors: `mat` to KalosLumioseCitySouthBoulevardWest `pr-video-studio-door`
-- **KalosLumioseCity_CoiffureClips** mart 11x9, kalos:boutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: three barber's chairs in a row
+- **KalosLumioseCity_CoiffureClips** mart 11x9, KalosBoutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: three barber's chairs in a row
   - doors: `mat` to KalosLumioseCitySouthBoulevardEast `coiffure-clips-door`
-- **KalosLumioseCity_RestaurantLeNah** house 15x10, kalos:cafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: the paint is new, the cloths are not
+- **KalosLumioseCity_RestaurantLeNah** house 15x10, KalosCafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: the paint is new, the cloths are not
   - doors: `mat` to KalosLumioseCitySouthBoulevardWest `restaurant-le-nah-door`
-- **KalosLumioseCity_CafeIntroversion** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: every table has just one chair
+- **KalosLumioseCity_CafeIntroversion** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: every table has just one chair
   - doors: `mat` to KalosLumioseCitySouthBoulevardWest `cafe-introversion-door`
-- **KalosLumioseCity_CafeSoleil** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: film posters, and DIANTHA's table by the window
+- **KalosLumioseCity_CafeSoleil** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: film posters, and DIANTHA's table by the window
   - doors: `mat` to KalosLumioseCitySouthBoulevardEast `cafe-soleil-door`
-- **KalosLumioseCity_CafeShutterbug** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: photographs on strings above the tables
+- **KalosLumioseCity_CafeShutterbug** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: photographs on strings above the tables
   - doors: `mat` to KalosLumioseCitySouthBoulevardWest `cafe-shutterbug-door`
 - **KalosLumioseCity_StoneEmporium** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: stones that glow in their cases
   - doors: `mat` to KalosLumioseCityVernalAvenue `stone-emporium-door`
 - **KalosLumioseCity_Herboriste** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: bunches of bitter herbs from the beams
   - doors: `mat` to KalosLumioseCityVernalAvenue `herboriste-door`
-- **KalosLumioseCity_FriseurFurfrou** mart 11x9, kalos:boutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a FURFROU on the table, half done
+- **KalosLumioseCity_FriseurFurfrou** mart 11x9, KalosBoutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a FURFROU on the table, half done
   - doors: `mat` to KalosLumioseCityVernalAvenue `friseur-furfrou-door`
-- **KalosLumioseCity_BoutiqueCouture** mart 17x11, kalos:boutique: a guard at the door and prices nobody says aloud
+- **KalosLumioseCity_BoutiqueCouture** mart 17x11, KalosBoutique: a guard at the door and prices nobody says aloud
   - doors: `mat` to KalosLumioseCityVernalAvenue `boutique-couture-door`
-- **KalosLumioseCity_LumiosePress_1F** house 15x10, kalos:office: yesterday's front page, framed
+- **KalosLumioseCity_LumiosePress_1F** house 15x10, KalosOffice: yesterday's front page, framed
   - doors: `mat` to KalosLumioseCityEstivalAvenue `lumiose-press-door`; `stairs-up` to KalosLumioseCity_LumiosePress_2F `stairs-down`
-- **KalosLumioseCity_LumiosePress_2F** house 15x10, kalos:office: ALEXA's desk under a hill of paper
+- **KalosLumioseCity_LumiosePress_2F** house 15x10, KalosOffice: ALEXA's desk under a hill of paper
   - doors: `stairs-down` to KalosLumioseCity_LumiosePress_1F `stairs-up`
 - **KalosLumioseCity_LotoIdCenter** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: the wheel with the day's number
   - doors: `mat` to KalosLumioseCityEstivalAvenue `loto-id-center-door`
-- **KalosLumioseCity_CafeRouleau** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
+- **KalosLumioseCity_CafeRouleau** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
   - doors: `mat` to KalosLumioseCityEstivalAvenue `cafe-rouleau-door`
 - **KalosLumioseCity_PokeBallBoutique** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: one ball to a cushion
   - doors: `mat` to KalosLumioseCityAutumnalAvenue `poke-ball-boutique-door`
 - **KalosLumioseCity_JuiceShoppe** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: a press that sings, and berries in baskets
   - doors: `mat` to KalosLumioseCityAutumnalAvenue `juice-shoppe-door`
-- **KalosLumioseCity_RestaurantLeYeah** house 15x10, kalos:cafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: candles, and a waiter for every table
+- **KalosLumioseCity_RestaurantLeYeah** house 15x10, KalosCafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: candles, and a waiter for every table
   - doors: `mat` to KalosLumioseCityAutumnalAvenue `restaurant-le-yeah-door`
-- **KalosLumioseCity_RestaurantLeWow** house 15x10, kalos:cafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: a chandelier over the only free table
+- **KalosLumioseCity_RestaurantLeWow** house 15x10, KalosCafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: a chandelier over the only free table
   - doors: `mat` to KalosLumioseCityHibernalAvenue `restaurant-le-wow-door`
-- **KalosLumioseCity_CafeUltimo** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
+- **KalosLumioseCity_CafeUltimo** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
   - doors: `mat` to KalosLumioseCityHibernalAvenue `cafe-ultimo-door`
-- **KalosLumioseCity_CafesOffice_1F** house 13x9, kalos:office: a porter who knows every name
+- **KalosLumioseCity_CafesOffice_1F** house 13x9, KalosOffice: a porter who knows every name
   - doors: `mat` to KalosLumioseCityHibernalAvenue `cafes-office-door`; `stairs-up` to KalosLumioseCity_CafesOffice_4F `stairs-down`
-- **KalosLumioseCity_CafesOffice_4F** house 13x9, kalos:office: a room full of coffee samples
+- **KalosLumioseCity_CafesOffice_4F** house 13x9, KalosOffice: a room full of coffee samples
   - doors: `stairs-down` to KalosLumioseCity_CafesOffice_1F `stairs-up`
 - **KalosLumioseCity_GaletteStand** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: the hot plate, and a queue marked on the floor
   - doors: `mat` to KalosLumioseCityNorthBoulevardEast `galette-stand-door`
-- **KalosLumioseCity_CafeTriste** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: rain painted on the window
+- **KalosLumioseCity_CafeTriste** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: rain painted on the window
   - doors: `mat` to KalosLumioseCityNorthBoulevardWest `cafe-triste-door`
-- **KalosLumioseCity_CafeAction** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: fencing swords crossed over the counter
+- **KalosLumioseCity_CafeAction** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: fencing swords crossed over the counter
   - doors: `mat` to KalosLumioseCityNorthBoulevardEast `cafe-action-door`
-- **KalosLumioseCity_BattleInstitute** hall 17x13, kalos:office: two halves, single and double, and a scoreboard between
+- **KalosLumioseCity_BattleInstitute** hall 17x13, KalosOffice: two halves, single and double, and a scoreboard between
   - doors: `mat` to KalosLumioseCityNorthBoulevardWest `battle-institute-door`
-- **KalosLumioseCity_BlackOffice_1F** house 13x9, kalos:office: black marble and nobody at the desk
+- **KalosLumioseCity_BlackOffice_1F** house 13x9, KalosOffice: black marble and nobody at the desk
   - doors: `mat` to KalosLumioseCityNorthBoulevardEast `black-office-door`; `stairs-up` to KalosLumioseCity_BlackOffice_2F `stairs-down`
-- **KalosLumioseCity_BlackOffice_2F** house 13x9, kalos:office: a light that goes out when you come in
+- **KalosLumioseCity_BlackOffice_2F** house 13x9, KalosOffice: a light that goes out when you come in
   - doors: `stairs-down` to KalosLumioseCity_BlackOffice_1F `stairs-up`; `stairs-up` to KalosLumioseCity_BlackOffice_3F `stairs-down`
-- **KalosLumioseCity_BlackOffice_3F** house 13x9, kalos:office: one HEX MANIAC and no reason for her
+- **KalosLumioseCity_BlackOffice_3F** house 13x9, KalosOffice: one HEX MANIAC and no reason for her
   - doors: `stairs-down` to KalosLumioseCity_BlackOffice_2F `stairs-up`
-- **KalosLumioseCity_NorthOffice** house 13x9, kalos:office, shares `LAYOUT_KALOS_ROOM_OFFICE`: desks in rows and one that is far too tidy
+- **KalosLumioseCity_NorthOffice** house 13x9, KalosOffice, shares `LAYOUT_KALOS_ROOM_OFFICE`: desks in rows and one that is far too tidy
   - doors: `mat` to KalosLumioseCityNorthBoulevardWest `north-office-door`
-- **KalosLumioseCity_SushiHighRoller** house 15x10, kalos:cafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: plates that go round on a little river
+- **KalosLumioseCity_SushiHighRoller** house 15x10, KalosCafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: plates that go round on a little river
   - doors: `mat` to KalosLumioseCityRougePlaza `sushi-high-roller-door`
 - **KalosLumioseCity_LookerBureau** house 13x10, KalosRooms: an old sofa, a full board of clues, a bed for ESPURR
   - doors: `mat` to KalosLumioseCityRougePlaza `looker-bureau-door`
@@ -278,17 +289,17 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `south` to KalosRoute5 `lumiose-gate`; `north` to KalosLumioseCitySouthBoulevardWest `route-5-gate`
 
 ### Prism Tower
-- **KalosPrismTower_1F** gym 15x12, kalos:prism: BONNIE before the lift, arms spread
+- **KalosPrismTower_1F** gym 15x12, KalosPrism: BONNIE before the lift, arms spread
   - doors: `mat` to KalosLumioseCityCentricoPlaza `prism-tower-door`; `stairs-up` to KalosPrismTower_2F `stairs-down`
-- **KalosPrismTower_2F** gym 15x14, kalos:prism, shares `LAYOUT_KALOS_ROOM_QUIZ_FLOOR`: three doors under one great screen
+- **KalosPrismTower_2F** gym 15x14, KalosPrism, shares `LAYOUT_KALOS_ROOM_QUIZ_FLOOR`: three doors under one great screen
   - doors: `stairs-down` to KalosPrismTower_1F `stairs-up`; `stairs-up` to KalosPrismTower_3F `stairs-down`
-- **KalosPrismTower_3F** gym 15x14, kalos:prism, shares `LAYOUT_KALOS_ROOM_QUIZ_FLOOR`: three doors under one great screen
+- **KalosPrismTower_3F** gym 15x14, KalosPrism, shares `LAYOUT_KALOS_ROOM_QUIZ_FLOOR`: three doors under one great screen
   - doors: `stairs-down` to KalosPrismTower_2F `stairs-up`; `stairs-up` to KalosPrismTower_4F `stairs-down`
-- **KalosPrismTower_4F** gym 15x14, kalos:prism, shares `LAYOUT_KALOS_ROOM_QUIZ_FLOOR`: three doors under one great screen
+- **KalosPrismTower_4F** gym 15x14, KalosPrism, shares `LAYOUT_KALOS_ROOM_QUIZ_FLOOR`: three doors under one great screen
   - doors: `stairs-down` to KalosPrismTower_3F `stairs-up`; `stairs-up` to KalosPrismTower_5F `stairs-down`
-- **KalosPrismTower_5F** gym 15x14, kalos:prism, shares `LAYOUT_KALOS_ROOM_QUIZ_FLOOR`: three doors under one great screen
+- **KalosPrismTower_5F** gym 15x14, KalosPrism, shares `LAYOUT_KALOS_ROOM_QUIZ_FLOOR`: three doors under one great screen
   - doors: `stairs-down` to KalosPrismTower_4F `stairs-up`; `stairs-up` to KalosPrismTower_Top `stairs-down`
-- **KalosPrismTower_Top** gym 17x16, kalos:prism: CLEMONT's workshop floor with the whole city below the glass
+- **KalosPrismTower_Top** gym 17x16, KalosPrism: CLEMONT's workshop floor with the whole city below the glass
   - doors: `stairs-down` to KalosPrismTower_5F `stairs-up`
 
 ### Lumiose Museum
@@ -300,31 +311,31 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `stairs-down` to KalosLumioseMuseum_2F `stairs-up`
 
 ### Lumiose Station
-- **KalosLumioseStation** hall 28x20, kalos:station: the TMV behind the ticket gates
+- **KalosLumioseStation** hall 28x20, KalosStation: the TMV behind the ticket gates
   - doors: `mat` to KalosLumioseCityNorthBoulevardWest `station-door`; `train` to KalosKiloudeCity_Station `train`
 
 ### Hotel Richissime
-- **KalosHotelRichissime_Lobby** hall 28x13, kalos:hotel: a marble floor so clean it shows you
+- **KalosHotelRichissime_Lobby** hall 28x13, KalosHotel: a marble floor so clean it shows you
   - doors: `mat` to KalosLumioseCityNorthBoulevardEast `hotel-richissime-door`; `stairs-up` to KalosHotelRichissime_2F `stairs-down`
-- **KalosHotelRichissime_2F** hall 28x12, kalos:hotel: a long red carpet and doors that all want something
+- **KalosHotelRichissime_2F** hall 28x12, KalosHotel: a long red carpet and doors that all want something
   - doors: `stairs-down` to KalosHotelRichissime_Lobby `stairs-up`; `stairs-up` to KalosHotelRichissime_3F `stairs-down`
-- **KalosHotelRichissime_3F** hall 28x12, kalos:hotel: a cleaning cart in the middle of the way
+- **KalosHotelRichissime_3F** hall 28x12, KalosHotel: a cleaning cart in the middle of the way
   - doors: `stairs-down` to KalosHotelRichissime_2F `stairs-up`; `stairs-up` to KalosHotelRichissime_4F `stairs-down`
-- **KalosHotelRichissime_4F** hall 28x12, kalos:hotel: a wedding party that lost its rings
+- **KalosHotelRichissime_4F** hall 28x12, KalosHotel: a wedding party that lost its rings
   - doors: `stairs-down` to KalosHotelRichissime_3F `stairs-up`; `stairs-up` to KalosHotelRichissime_5F `stairs-down`
-- **KalosHotelRichissime_5F** hall 28x12, kalos:hotel: the grand suites, and a very quiet corridor
+- **KalosHotelRichissime_5F** hall 28x12, KalosHotel: the grand suites, and a very quiet corridor
   - doors: `stairs-down` to KalosHotelRichissime_4F `stairs-up`
 
 ### Lysandre Café and Lysandre Labs
-- **KalosLysandreLabs_Cafe** house 15x10, kalos:cafe: everything red, and a bookcase nobody reads
+- **KalosLysandreLabs_Cafe** house 15x10, KalosCafe: everything red, and a bookcase nobody reads
   - doors: `mat` to KalosLumioseCityAutumnalAvenue `cafe-lysandre-door`; `bookcase` to KalosLysandreLabs_B1F `lift`
-- **KalosLysandreLabs_B1F** hall 45x36, kalos:laboratory: floors of arrows that carry you off
+- **KalosLysandreLabs_B1F** hall 45x36, KalosLysandre: floors of arrows that carry you off
   - doors: `lift` to KalosLysandreLabs_Cafe `bookcase`; `far-lift` to KalosLysandreLabs_B2F `lift`; `locked-lift` to KalosLysandreLabs_HiddenFloor `lift`; `pad-a1` to KalosLysandreLabs_B1F `pad-a2`; `pad-a2` to KalosLysandreLabs_B1F `pad-a1`; `pad-b1` to KalosLysandreLabs_B1F `pad-b2`; `pad-b2` to KalosLysandreLabs_B1F `pad-b1`; `pad-c1` to KalosLysandreLabs_B1F `pad-c2`; `pad-c2` to KalosLysandreLabs_B1F `pad-c1`
-- **KalosLysandreLabs_B2F** hall 17x22, kalos:laboratory: cells, and somebody very tall in one of them
+- **KalosLysandreLabs_B2F** hall 17x22, KalosLysandre: cells, and somebody very tall in one of them
   - doors: `lift` to KalosLysandreLabs_B1F `far-lift`; `stairs-down` to KalosLysandreLabs_B3F `stairs-up`
-- **KalosLysandreLabs_B3F** hall 17x22, kalos:laboratory: two buttons, one red, one blue
+- **KalosLysandreLabs_B3F** hall 17x22, KalosLysandre: two buttons, one red, one blue
   - doors: `stairs-up` to KalosLysandreLabs_B2F `stairs-down`
-- **KalosLysandreLabs_HiddenFloor** hall 28x20, kalos:laboratory: the EXPANSION SUIT's empty stand
+- **KalosLysandreLabs_HiddenFloor** hall 28x20, KalosLysandre: the EXPANSION SUIT's empty stand
   - doors: `lift` to KalosLysandreLabs_B1F `locked-lift`
 
 ## Batch 4
@@ -339,9 +350,9 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosCamphrierTown `pokemon-center-door`
 - **KalosCamphrierTown_CassiussHouse** house 11x9, KalosRooms, shares `LAYOUT_KALOS_ROOM_HOUSE`: the PC with the whole storage system in it
   - doors: `mat` to KalosCamphrierTown `cassiuss-house-door`
-- **KalosCamphrierTown_HotelCamphrier** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
+- **KalosCamphrierTown_HotelCamphrier** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
   - doors: `mat` to KalosCamphrierTown `hotel-camphrier-door`; `stairs` to KalosCamphrierTown_HotelCamphrier_2F `stairs`
-- **KalosCamphrierTown_HotelCamphrier_2F** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
+- **KalosCamphrierTown_HotelCamphrier_2F** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
   - doors: `stairs` to KalosCamphrierTown_HotelCamphrier `stairs`
 - **KalosCamphrierTown_NorthWestHouse** house 10x9, KalosRooms, shares `LAYOUT_KALOS_ROOM_STONE_HOUSE`: stone walls, copper pans beside a hearth
   - doors: `mat` to KalosCamphrierTown `north-west-house-door`
@@ -350,11 +361,11 @@ is the outside, not the amount to fill. What lies in a room that several places 
 - **KalosShabboneauCastle** wild place 30x24, KalosCastle: a small proud castle that has sold its furniture
   - down: KalosCamphrierTown, 12-14 in pale gravel, offset -8
   - doors: `castle-door` to KalosShabboneauCastle_1F `mat`
-- **KalosShabboneauCastle_1F** hall 17x12, kalos:castle: light squares on the wall where pictures hung
+- **KalosShabboneauCastle_1F** hall 17x12, KalosKeep: light squares on the wall where pictures hung
   - doors: `mat` to KalosShabboneauCastle `castle-door`; `stairs-up` to KalosShabboneauCastle_2F `stairs-down`
-- **KalosShabboneauCastle_2F** hall 17x12, kalos:castle: the lord's table, laid for one
+- **KalosShabboneauCastle_2F** hall 17x12, KalosKeep: the lord's table, laid for one
   - doors: `stairs-down` to KalosShabboneauCastle_1F `stairs-up`; `bedroom` to KalosShabboneauCastle_Bedroom `mat`
-- **KalosShabboneauCastle_Bedroom** house 9x9, kalos:castle: a bed far too big for the room
+- **KalosShabboneauCastle_Bedroom** house 9x9, KalosKeep: a bed far too big for the room
   - doors: `mat` to KalosShabboneauCastle_2F `bedroom`
 
 ### Route 7
@@ -376,11 +387,11 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosBerryField `farmhouse-door`
 
 ### Battle Chateau
-- **KalosBattleChateau** hall 45x20, kalos:castle: the round lounge with every rank's colours
+- **KalosBattleChateau** hall 45x20, KalosKeep: the round lounge with every rank's colours
   - doors: `mat` to KalosRoute7 `battle-chateau-door`; `west-room` to KalosBattleChateau_WestRoom `mat`; `east-room` to KalosBattleChateau_EastRoom `mat`
-- **KalosBattleChateau_WestRoom** hall 15x13, kalos:castle: a carpet that marks where a noble stands
+- **KalosBattleChateau_WestRoom** hall 15x13, KalosKeep: a carpet that marks where a noble stands
   - doors: `mat` to KalosBattleChateau `west-room`
-- **KalosBattleChateau_EastRoom** hall 15x13, kalos:castle: windows on the river, and a carpet for two
+- **KalosBattleChateau_EastRoom** hall 15x13, KalosKeep: windows on the river, and a carpet for two
   - doors: `mat` to KalosBattleChateau `east-room`
 
 ### Route 6
@@ -392,13 +403,13 @@ is the outside, not the amount to fill. What lies in a room that several places 
 - **KalosParfumPalace** wild place 36x26, KalosPalace: gilded gates and a front of a hundred windows
   - down: KalosRoute6, 16-19 in pale gravel, offset 8
   - doors: `palace-door` to KalosParfumPalace_1F `mat`
-- **KalosParfumPalace_1F** hall 45x24, kalos:palace: the mirror hall
+- **KalosParfumPalace_1F** hall 45x24, KalosCourt: the mirror hall
   - doors: `mat` to KalosParfumPalace `palace-door`; `garden-door` to KalosParfumPalaceGarden `palace-back-door`; `stairs-up` to KalosParfumPalace_2F `stairs-down`; `library` to KalosParfumPalace_Library `mat`
-- **KalosParfumPalace_2F** hall 45x20, kalos:palace: the balcony over the garden
+- **KalosParfumPalace_2F** hall 45x20, KalosCourt: the balcony over the garden
   - doors: `stairs-down` to KalosParfumPalace_1F `stairs-up`; `bedroom` to KalosParfumPalace_Bedroom `mat`
-- **KalosParfumPalace_Library** hall 17x13, kalos:palace: a book about a king from long ago
+- **KalosParfumPalace_Library** hall 17x13, KalosCourt: a book about a king from long ago
   - doors: `mat` to KalosParfumPalace_1F `library`
-- **KalosParfumPalace_Bedroom** house 13x10, kalos:palace: a bed with a roof and curtains
+- **KalosParfumPalace_Bedroom** house 13x10, KalosCourt: a bed with a roof and curtains
   - doors: `mat` to KalosParfumPalace_2F `bedroom`
 - **KalosParfumPalaceGarden** wild place 45x40, KalosPalace: four hedge mazes round a fountain, and a FURFROU loose in them
   - doors: `palace-back-door` to KalosParfumPalace_1F `garden-door`
@@ -421,9 +432,9 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `pokemon-center-door` to KalosAmbretteTown_PokemonCenter `mat`; `hotel-ambrette-door` to KalosAmbretteTown_HotelAmbrette `mat`; `west-house-door` to KalosAmbretteTown_WestHouse `mat`; `aquarium-door` to KalosAmbretteAquarium_1F `mat`; `fossil-lab-door` to KalosFossilLab `mat`; `route-9-gate` to KalosAmbretteTown_Route9Gate `west`
 - **KalosAmbretteTown_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosAmbretteTown `pokemon-center-door`
-- **KalosAmbretteTown_HotelAmbrette** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
+- **KalosAmbretteTown_HotelAmbrette** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
   - doors: `mat` to KalosAmbretteTown `hotel-ambrette-door`; `stairs` to KalosAmbretteTown_HotelAmbrette_2F `stairs`
-- **KalosAmbretteTown_HotelAmbrette_2F** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
+- **KalosAmbretteTown_HotelAmbrette_2F** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
   - doors: `stairs` to KalosAmbretteTown_HotelAmbrette `stairs`
 - **KalosAmbretteTown_WestHouse** house 9x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_COTTAGE`: white walls with timber, a round table with a red checked cloth by the stove
   - doors: `mat` to KalosAmbretteTown `west-house-door`
@@ -431,13 +442,13 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `west` to KalosAmbretteTown `route-9-gate`; `east` to KalosRoute9 `ambrette-gate`
 
 ### Ambrette Aquarium
-- **KalosAmbretteAquarium_1F** hall 30x14, kalos:aquarium: a golden MAGIKARP as big as a door
+- **KalosAmbretteAquarium_1F** hall 30x14, KalosAquarium: a golden MAGIKARP as big as a door
   - doors: `mat` to KalosAmbretteTown `aquarium-door`; `stairs-down` to KalosAmbretteAquarium_B1F `stairs-up`
-- **KalosAmbretteAquarium_B1F** hall 30x14, kalos:aquarium: a tunnel of glass with the sea on both sides
+- **KalosAmbretteAquarium_B1F** hall 30x14, KalosAquarium: a tunnel of glass with the sea on both sides
   - doors: `stairs-up` to KalosAmbretteAquarium_1F `stairs-down`; `back-door` to KalosRoute8 `aquarium-back-door`
 
 ### Fossil Lab
-- **KalosFossilLab** hall 28x13, kalos:laboratory: the machine that wakes old bones
+- **KalosFossilLab** hall 28x13, KalosLaboratory: the machine that wakes old bones
   - doors: `mat` to KalosAmbretteTown `fossil-lab-door`
 
 ### Route 9
@@ -463,19 +474,19 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosCyllageCity `quiz-house-door`
 - **KalosCyllageCity_MassageHouse** house 11x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_PARLOUR`: one long couch
   - doors: `mat` to KalosCyllageCity `massage-house-door`
-- **KalosCyllageCity_Boutique** mart 11x9, kalos:boutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
+- **KalosCyllageCity_Boutique** mart 11x9, KalosBoutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
   - doors: `mat` to KalosCyllageCity `boutique-door`
-- **KalosCyllageCity_HotelCyllage** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
+- **KalosCyllageCity_HotelCyllage** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
   - doors: `mat` to KalosCyllageCity `hotel-cyllage-door`; `stairs` to KalosCyllageCity_HotelCyllage_2F `stairs`
-- **KalosCyllageCity_HotelCyllage_2F** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
+- **KalosCyllageCity_HotelCyllage_2F** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
   - doors: `stairs` to KalosCyllageCity_HotelCyllage `stairs`
-- **KalosCyllageCity_HealingCafe** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
+- **KalosCyllageCity_HealingCafe** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
   - doors: `mat` to KalosCyllageCity `healing-cafe-door`
 - **KalosCyllageCity_SouthEastHouse** house 10x9, KalosRooms, shares `LAYOUT_KALOS_ROOM_STONE_HOUSE`: stone walls, copper pans beside a hearth
   - doors: `mat` to KalosCyllageCity `south-east-house-door`
 - **KalosCyllageCity_WaterHouse** house 9x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_COTTAGE`: the sea seen through the floor boards
   - doors: `mat` to KalosCyllageCity `water-house-door`
-- **KalosCyllageCity_Gym** gym 25x36, kalos:gyms: a cliff indoors, climbed by its coloured holds
+- **KalosCyllageCity_Gym** gym 25x36, KalosGymrock: a cliff indoors, climbed by its coloured holds
   - doors: `mat` to KalosCyllageCity `gym-door`
 
 ## Batch 6
@@ -492,9 +503,9 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `pokemon-center-door` to KalosGeosengeTown_PokemonCenter `mat`; `hotel-marine-snow-door` to KalosGeosengeTown_HotelMarineSnow `mat`; `west-cabin-door` to KalosGeosengeTown_WestCabin `mat`; `stone-house-door` to KalosGeosengeTown_StoneHouse `mat`; `south-house-door` to KalosGeosengeTown_SouthHouse `mat`; `stone-door` to KalosFlareHQ_Entrance `mat`
 - **KalosGeosengeTown_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosGeosengeTown `pokemon-center-door`
-- **KalosGeosengeTown_HotelMarineSnow** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
+- **KalosGeosengeTown_HotelMarineSnow** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
   - doors: `mat` to KalosGeosengeTown `hotel-marine-snow-door`; `stairs` to KalosGeosengeTown_HotelMarineSnow_2F `stairs`
-- **KalosGeosengeTown_HotelMarineSnow_2F** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
+- **KalosGeosengeTown_HotelMarineSnow_2F** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
   - doors: `stairs` to KalosGeosengeTown_HotelMarineSnow `stairs`
 - **KalosGeosengeTown_WestCabin** house 9x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_COTTAGE`: white walls with timber, a round table with a red checked cloth by the stove
   - doors: `mat` to KalosGeosengeTown `west-cabin-door`
@@ -532,22 +543,22 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosShalourCity `next-west-house-door`
 - **KalosShalourCity_BerryTradersHouse** house 10x9, KalosRooms, shares `LAYOUT_KALOS_ROOM_STONE_HOUSE`: berries in jars from floor to ceiling
   - doors: `mat` to KalosShalourCity `berry-traders-house-door`
-- **KalosShalourCity_Gym** gym 27x25, kalos:gyms: a roller rink with rails to ride
+- **KalosShalourCity_Gym** gym 27x25, KalosGymrink: a roller rink with rails to ride
   - doors: `mat` to KalosShalourCity `gym-door`
 
 ### Tower of Mastery
 - **KalosTowerOfMastery** wild place 36x34, KalosIsland: a tower that fills its own island
   - down: KalosShalourCity, 16-19 in pale gravel, offset -10
   - doors: `tower-door` to KalosTowerOfMastery_1F `mat`
-- **KalosTowerOfMastery_1F** hall 30x22, kalos:tower: a statue of MEGA LUCARIO that reaches the third floor
+- **KalosTowerOfMastery_1F** hall 30x22, KalosTower: a statue of MEGA LUCARIO that reaches the third floor
   - doors: `ramp-up` to KalosTowerOfMastery_2F `ramp-down`; `mat` to KalosTowerOfMastery `tower-door`
-- **KalosTowerOfMastery_2F** hall 17x13, kalos:tower: old names cut in the wall of the ramp
+- **KalosTowerOfMastery_2F** hall 17x13, KalosTower: old names cut in the wall of the ramp
   - doors: `ramp-down` to KalosTowerOfMastery_1F `ramp-up`; `ramp-up` to KalosTowerOfMastery_3F `ramp-down`
-- **KalosTowerOfMastery_3F** hall 17x13, kalos:tower: a mat where masters kneel
+- **KalosTowerOfMastery_3F** hall 17x13, KalosTower: a mat where masters kneel
   - doors: `ramp-down` to KalosTowerOfMastery_2F `ramp-up`; `ramp-up` to KalosTowerOfMastery_4F `ramp-down`
-- **KalosTowerOfMastery_4F** hall 17x13, kalos:tower: a window on the sandbank
+- **KalosTowerOfMastery_4F** hall 17x13, KalosTower: a window on the sandbank
   - doors: `ramp-down` to KalosTowerOfMastery_3F `ramp-up`; `ramp-up` to KalosTowerOfMastery_Roof `ramp-down`
-- **KalosTowerOfMastery_Roof** hall 15x13, kalos:tower: nothing round you but sky
+- **KalosTowerOfMastery_Roof** hall 15x13, KalosTower: nothing round you but sky
   - doors: `ramp-down` to KalosTowerOfMastery_4F `ramp-up`
 
 ## Batch 7
@@ -579,9 +590,9 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `hotel-coumarine-door` to KalosCoumarineCityCoast_HotelCoumarine `mat`; `harbour-house-door` to KalosCoumarineCityCoast_HarbourHouse `mat`; `seaside-station-door` to KalosSeasideStation `mat`
 - **KalosCoumarineCityCliff** city 45x36, KalosHarbour: a tree so great that the gym is inside it
   - doors: `pokemon-center-door` to KalosCoumarineCityCliff_PokemonCenter `mat`; `east-house-door` to KalosCoumarineCityCliff_EastHouse `mat`; `west-house-door` to KalosCoumarineCityCliff_WestHouse `mat`; `gym-door` to KalosCoumarineCityCliff_Gym `mat`; `hillcrest-station-door` to KalosHillcrestStation `mat`; `route-13-gate` to KalosRoute13_CoumarineGate `west`
-- **KalosCoumarineCityCoast_HotelCoumarine** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
+- **KalosCoumarineCityCoast_HotelCoumarine** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
   - doors: `mat` to KalosCoumarineCityCoast `hotel-coumarine-door`; `stairs` to KalosCoumarineCityCoast_HotelCoumarine_2F `stairs`
-- **KalosCoumarineCityCoast_HotelCoumarine_2F** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
+- **KalosCoumarineCityCoast_HotelCoumarine_2F** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
   - doors: `stairs` to KalosCoumarineCityCoast_HotelCoumarine `stairs`
 - **KalosCoumarineCityCoast_HarbourHouse** house 11x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_PARLOUR`: green stripes, two armchairs on a rug before the fire
   - doors: `mat` to KalosCoumarineCityCoast `harbour-house-door`
@@ -591,13 +602,13 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosCoumarineCityCliff `east-house-door`
 - **KalosCoumarineCityCliff_WestHouse** house 11x9, KalosRooms, shares `LAYOUT_KALOS_ROOM_HOUSE`: yellow walls, a long table and a wall of books
   - doors: `mat` to KalosCoumarineCityCliff `west-house-door`
-- **KalosCoumarineCityCliff_Gym** gym 23x40, kalos:gyms: ropes from branch to branch up a hollow tree
+- **KalosCoumarineCityCliff_Gym** gym 23x40, KalosGymtree: ropes from branch to branch up a hollow tree
   - doors: `mat` to KalosCoumarineCityCliff `gym-door`
 
 ### Coumarine's monorail: Seaside Station and Hillcrest Station
-- **KalosSeasideStation** hall 17x12, kalos:station: a car waiting with its doors open to the sea wind
+- **KalosSeasideStation** hall 17x12, KalosStation: a car waiting with its doors open to the sea wind
   - doors: `mat` to KalosCoumarineCityCoast `seaside-station-door`; `monorail` to KalosHillcrestStation `monorail`
-- **KalosHillcrestStation** hall 17x12, kalos:station: the bay behind the platform's glass
+- **KalosHillcrestStation** hall 17x12, KalosStation: the bay behind the platform's glass
   - doors: `mat` to KalosCoumarineCityCliff `hillcrest-station-door`; `monorail` to KalosSeasideStation `monorail`
 
 ### Route 13
@@ -607,13 +618,13 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `west` to KalosCoumarineCityCliff `route-13-gate`; `east` to KalosRoute13 `coumarine-gate`
 
 ### Kalos Power Plant
-- **KalosPowerPlant_Hall** hall 17x12, kalos:works: warning lamps, and a key card's slot
+- **KalosPowerPlant_Hall** hall 17x12, KalosPowerhouse: warning lamps, and a key card's slot
   - doors: `mat` to KalosRoute13 `power-plant-door`; `corridor-door` to KalosPowerPlant_Corridor `hall-door`
-- **KalosPowerPlant_Corridor** hall 30x12, kalos:works: pipes along one long wall
+- **KalosPowerPlant_Corridor** hall 30x12, KalosPowerhouse: pipes along one long wall
   - doors: `hall-door` to KalosPowerPlant_Hall `corridor-door`; `cubicles-door` to KalosPowerPlant_Cubicles `corridor-door`
-- **KalosPowerPlant_Cubicles** hall 30x13, kalos:works: desks left in a hurry
+- **KalosPowerPlant_Cubicles** hall 30x13, KalosPowerhouse: desks left in a hurry
   - doors: `corridor-door` to KalosPowerPlant_Corridor `cubicles-door`; `reactor-door` to KalosPowerPlant_Reactor `cubicles-door`
-- **KalosPowerPlant_Reactor** hall 30x22, kalos:works: a ring of lightning round the great core
+- **KalosPowerPlant_Reactor** hall 30x22, KalosPowerhouse: a ring of lightning round the great core
   - doors: `cubicles-door` to KalosPowerPlant_Cubicles `reactor-door`
 
 ## Batch 8
@@ -622,7 +633,7 @@ is the outside, not the amount to fill. What lies in a room that several places 
 - **KalosRoute14** route 60x64, KalosWood: boards over a swamp, and a lonely playground
   - up: KalosLaverreCity, 26-29 in pale gravel, offset 2
   - doors: `scary-house-door` to KalosRoute14_ScaryHouse `mat`; `lumiose-gate` to KalosLumioseCity_Route14Gate `north`
-- **KalosRoute14_ScaryHouse** house 13x10, kalos:ruin: one chair, facing the wrong way
+- **KalosRoute14_ScaryHouse** house 13x10, KalosHaunt: one chair, facing the wrong way
   - doors: `mat` to KalosRoute14 `scary-house-door`
 
 ### Laverre City
@@ -632,9 +643,9 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `pokemon-center-door` to KalosLaverreCity_PokemonCenter `mat`; `boutique-door` to KalosLaverreCity_Boutique `mat`; `healing-cafe-door` to KalosLaverreCity_HealingCafe `mat`; `ribbon-house-door` to KalosLaverreCity_RibbonHouse `mat`; `east-house-door` to KalosLaverreCity_EastHouse `mat`; `fan-club-door` to KalosLaverreCity_FanClub `mat`; `gym-door` to KalosLaverreCity_Gym `mat`; `route-15-gate` to KalosLaverreCity_Route15Gate `west`
 - **KalosLaverreCity_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosLaverreCity `pokemon-center-door`
-- **KalosLaverreCity_Boutique** mart 11x9, kalos:boutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
+- **KalosLaverreCity_Boutique** mart 11x9, KalosBoutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
   - doors: `mat` to KalosLaverreCity `boutique-door`
-- **KalosLaverreCity_HealingCafe** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
+- **KalosLaverreCity_HealingCafe** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
   - doors: `mat` to KalosLaverreCity `healing-cafe-door`
 - **KalosLaverreCity_RibbonHouse** house 9x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_COTTAGE`: ribbons for effort, in every colour
   - doors: `mat` to KalosLaverreCity `ribbon-house-door`
@@ -642,7 +653,7 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosLaverreCity `east-house-door`
 - **KalosLaverreCity_FanClub** house 11x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_PARLOUR`: green stripes, two armchairs on a rug before the fire
   - doors: `mat` to KalosLaverreCity `fan-club-door`
-- **KalosLaverreCity_Gym** gym 45x36, kalos:gyms: a dolls' house of nine rooms, grown to your size
+- **KalosLaverreCity_Gym** gym 45x36, KalosGymdoll: a dolls' house of nine rooms, grown to your size
   - doors: `mat` to KalosLaverreCity `gym-door`; `pad-a1` to KalosLaverreCity_Gym `pad-a2`; `pad-a2` to KalosLaverreCity_Gym `pad-a1`; `pad-b1` to KalosLaverreCity_Gym `pad-b2`; `pad-b2` to KalosLaverreCity_Gym `pad-b1`; `pad-c1` to KalosLaverreCity_Gym `pad-c2`; `pad-c2` to KalosLaverreCity_Gym `pad-c1`; `pad-d1` to KalosLaverreCity_Gym `pad-d2`; `pad-d2` to KalosLaverreCity_Gym `pad-d1`; `pad-e1` to KalosLaverreCity_Gym `pad-e2`; `pad-e2` to KalosLaverreCity_Gym `pad-e1`; `pad-f1` to KalosLaverreCity_Gym `pad-f2`; `pad-f2` to KalosLaverreCity_Gym `pad-f1`; `pad-g1` to KalosLaverreCity_Gym `pad-g2`; `pad-g2` to KalosLaverreCity_Gym `pad-g1`; `pad-h1` to KalosLaverreCity_Gym `pad-h2`; `pad-h2` to KalosLaverreCity_Gym `pad-h1`
 - **KalosLaverreCity_Route15Gate** gate 13x8, Pasos, shares `LAYOUT_KALOS_ROOM_GATE_WE`: a guard behind the counter and a board with the weather
   - doors: `west` to KalosLaverreCity `route-15-gate`; `east` to KalosRoute15 `laverre-gate`
@@ -651,9 +662,9 @@ is the outside, not the amount to fill. What lies in a room that several places 
 - **KalosBallFactory** wild place 34x26, KalosWorks: POKé BALLS as big as houses on the roof
   - down: KalosLaverreCity, 15-17 in pale gravel, offset -10
   - doors: `factory-door` to KalosBallFactory_Hall `mat`
-- **KalosBallFactory_Hall** hall 45x30, kalos:works: belts that carry balls, and you
+- **KalosBallFactory_Hall** hall 45x30, KalosPowerhouse: belts that carry balls, and you
   - doors: `mat` to KalosBallFactory `factory-door`; `office-door` to KalosBallFactory_Office `mat`
-- **KalosBallFactory_Office** house 15x10, kalos:office: a gold ball under glass
+- **KalosBallFactory_Office** house 15x10, KalosOffice: a gold ball under glass
   - doors: `mat` to KalosBallFactory_Hall `office-door`
 
 ### Route 15
@@ -663,9 +674,9 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `laverre-gate` to KalosLaverreCity_Route15Gate `east`; `ruin-stairs` to KalosLostHotel_North `stairs`
 
 ### Lost Hotel
-- **KalosLostHotel_North** hall 45x30, kalos:ruin: a ballroom that punks have painted
+- **KalosLostHotel_North** hall 45x30, KalosRuin: a ballroom that punks have painted
   - doors: `stairs` to KalosRoute15 `ruin-stairs`
-- **KalosLostHotel_South** hall 45x30, kalos:ruin: a kitchen with rubbish that moves
+- **KalosLostHotel_South** hall 45x30, KalosKitchen: a kitchen with rubbish that moves
   - doors: `stairs` to KalosRoute16 `ruin-stairs`
 
 ### Route 16
@@ -718,9 +729,9 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `pokemon-center-door` to KalosAnistarCity_PokemonCenter `mat`; `boutique-door` to KalosAnistarCity_Boutique `mat`; `healing-cafe-door` to KalosAnistarCity_HealingCafe `mat`; `center-house-door` to KalosAnistarCity_CenterHouse `mat`; `sundial-house-door` to KalosAnistarCity_SundialHouse `mat`; `west-house-door` to KalosAnistarCity_WestHouse `mat`; `gym-door` to KalosAnistarCity_Gym `mat`; `route-18-gate` to KalosAnistarCity_Route18Gate `north`
 - **KalosAnistarCity_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosAnistarCity `pokemon-center-door`
-- **KalosAnistarCity_Boutique** mart 11x9, kalos:boutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
+- **KalosAnistarCity_Boutique** mart 11x9, KalosBoutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
   - doors: `mat` to KalosAnistarCity `boutique-door`
-- **KalosAnistarCity_HealingCafe** house 12x9, kalos:cafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
+- **KalosAnistarCity_HealingCafe** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
   - doors: `mat` to KalosAnistarCity `healing-cafe-door`
 - **KalosAnistarCity_CenterHouse** house 11x9, KalosRooms, shares `LAYOUT_KALOS_ROOM_HOUSE`: yellow walls, a long table and a wall of books
   - doors: `mat` to KalosAnistarCity `center-house-door`
@@ -728,23 +739,23 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosAnistarCity `sundial-house-door`
 - **KalosAnistarCity_WestHouse** house 9x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_COTTAGE`: white walls with timber, a round table with a red checked cloth by the stove
   - doors: `mat` to KalosAnistarCity `west-house-door`
-- **KalosAnistarCity_Gym** gym 15x12, kalos:gyms: a plain small room with a door full of night
+- **KalosAnistarCity_Gym** gym 15x12, KalosGymstars: a plain small room with a door full of night
   - doors: `mat` to KalosAnistarCity `gym-door`; `star-door` to KalosAnistarCity_GymStars `star-door`
-- **KalosAnistarCity_GymStars** gym 34x34, kalos:gyms: paths of light round a planet
-  - doors: `star-door` to KalosAnistarCity_Gym `star-door`
+- **KalosAnistarCity_GymStars** gym 34x34, KalosGymstars: paths of light round a planet
+  - doors: `star-door` to KalosAnistarCity_Gym `star-door`; `warp-a1` to KalosAnistarCity_GymStars `warp-a2`; `warp-a2` to KalosAnistarCity_GymStars `warp-a1`; `warp-b1` to KalosAnistarCity_GymStars `warp-b2`; `warp-b2` to KalosAnistarCity_GymStars `warp-b1`; `warp-c1` to KalosAnistarCity_GymStars `warp-c2`; `warp-c2` to KalosAnistarCity_GymStars `warp-c1`; `warp-d1` to KalosAnistarCity_GymStars `warp-d2`; `warp-d2` to KalosAnistarCity_GymStars `warp-d1`
 - **KalosAnistarCity_Route18Gate** gate 11x10, Pasos, shares `LAYOUT_KALOS_ROOM_GATE_SN`: a guard behind the counter and a board with the weather
   - doors: `south` to KalosRoute18 `anistar-gate`; `north` to KalosAnistarCity `route-18-gate`
 
 ### Team Flare Secret HQ
-- **KalosFlareHQ_Entrance** hall 15x12, kalos:laboratory: a lift behind a door that was a rock
+- **KalosFlareHQ_Entrance** hall 15x12, KalosLaboratory: a lift behind a door that was a rock
   - doors: `mat` to KalosGeosengeTown `stone-door`; `lift` to KalosFlareHQ_Corridor `lift`
-- **KalosFlareHQ_Corridor** hall 45x20, kalos:laboratory: a corridor of glass with laboratories on both sides
+- **KalosFlareHQ_Corridor** hall 45x20, KalosLaboratory: a corridor of glass with laboratories on both sides
   - doors: `lift` to KalosFlareHQ_Entrance `lift`; `west-lab` to KalosFlareHQ_WestLab `mat`; `east-lab` to KalosFlareHQ_EastLab `mat`; `stairs-down` to KalosFlareHQ_Basement `stairs-up`
-- **KalosFlareHQ_WestLab** hall 13x10, kalos:laboratory: three POKé BALLS on a table, none of them empty
+- **KalosFlareHQ_WestLab** hall 13x10, KalosLaboratory: three POKé BALLS on a table, none of them empty
   - doors: `mat` to KalosFlareHQ_Corridor `west-lab`
-- **KalosFlareHQ_EastLab** hall 13x10, kalos:laboratory: a map of every stone on Route 10
+- **KalosFlareHQ_EastLab** hall 13x10, KalosLaboratory: a map of every stone on Route 10
   - doors: `mat` to KalosFlareHQ_Corridor `east-lab`
-- **KalosFlareHQ_Basement** hall 30x30, kalos:laboratory: the great flower's root, and the one who sleeps in it
+- **KalosFlareHQ_Basement** hall 30x30, KalosLysandre: the great flower's root, and the one who sleeps in it
   - doors: `stairs-up` to KalosFlareHQ_Corridor `stairs-down`
 
 ## Batch 10
@@ -777,15 +788,15 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `pokemon-center-door` to KalosCouriwayTown_PokemonCenter `mat`; `hotel-couriway-door` to KalosCouriwayTown_HotelCouriway `mat`; `south-house-door` to KalosCouriwayTown_SouthHouse `mat`; `station-door` to KalosCouriwayStation `mat`
 - **KalosCouriwayTown_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosCouriwayTown `pokemon-center-door`
-- **KalosCouriwayTown_HotelCouriway** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
+- **KalosCouriwayTown_HotelCouriway** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_LOBBY`: the front desk with its board of keys
   - doors: `mat` to KalosCouriwayTown `hotel-couriway-door`; `stairs` to KalosCouriwayTown_HotelCouriway_2F `stairs`
-- **KalosCouriwayTown_HotelCouriway_2F** house 15x10, kalos:hotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
+- **KalosCouriwayTown_HotelCouriway_2F** house 15x10, KalosHotel, shares `LAYOUT_KALOS_ROOM_HOTEL_ROOMS`: a corridor with a carpet and three open rooms
   - doors: `stairs` to KalosCouriwayTown_HotelCouriway `stairs`
 - **KalosCouriwayTown_SouthHouse** house 9x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_COTTAGE`: white walls with timber, a round table with a red checked cloth by the stove
   - doors: `mat` to KalosCouriwayTown `south-house-door`
 
 ### Couriway Station
-- **KalosCouriwayStation** hall 28x13, kalos:station: a clock that is the loudest thing here
+- **KalosCouriwayStation** hall 28x13, KalosStation: a clock that is the loudest thing here
   - doors: `mat` to KalosCouriwayTown `station-door`
 
 ### Route 19
@@ -801,7 +812,7 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `pokemon-center-door` to KalosSnowbelleCity_PokemonCenter `mat`; `boutique-door` to KalosSnowbelleCity_Boutique `mat`; `north-house-door` to KalosSnowbelleCity_NorthHouse `mat`; `south-west-house-door` to KalosSnowbelleCity_SouthWestHouse `mat`; `north-west-house-door` to KalosSnowbelleCity_NorthWestHouse `mat`; `gym-door` to KalosSnowbelleCity_Gym `mat`
 - **KalosSnowbelleCity_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosSnowbelleCity `pokemon-center-door`
-- **KalosSnowbelleCity_Boutique** mart 11x9, kalos:boutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
+- **KalosSnowbelleCity_Boutique** mart 11x9, KalosBoutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a mirror taller than you between the clothes rails
   - doors: `mat` to KalosSnowbelleCity `boutique-door`
 - **KalosSnowbelleCity_NorthHouse** house 11x9, KalosRooms, shares `LAYOUT_KALOS_ROOM_FAMILY_HOUSE`: racing cups behind glass beside the stairs
   - doors: `mat` to KalosSnowbelleCity `north-house-door`; `stairs` to KalosSnowbelleCity_NorthHouse_2F `stairs`
@@ -811,7 +822,7 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosSnowbelleCity `south-west-house-door`
 - **KalosSnowbelleCity_NorthWestHouse** house 10x9, KalosRooms, shares `LAYOUT_KALOS_ROOM_STONE_HOUSE`: stone walls, copper pans beside a hearth
   - doors: `mat` to KalosSnowbelleCity `north-west-house-door`
-- **KalosSnowbelleCity_Gym** gym 28x30, kalos:gyms: floors of ice that turn a quarter when you ask
+- **KalosSnowbelleCity_Gym** gym 28x30, KalosGymice: floors of ice that turn a quarter when you ask
   - doors: `mat` to KalosSnowbelleCity `gym-door`
 
 ### Route 20
@@ -840,7 +851,7 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosRoute21 `draco-tutors-house-door`
 
 ### Victory Road
-- **KalosVictoryRoad_Gate** gate 17x14, kalos:league: a black hall that lights a lamp for each badge
+- **KalosVictoryRoad_Gate** gate 17x14, KalosLeague: a black hall that lights a lamp for each badge
   - doors: `west` to KalosRoute22 `victory-road-gate`; `east` to KalosRoute21 `victory-road-gate`; `north` to KalosVictoryRoad_Room1 `south-door`
 - **KalosVictoryRoad_Room1** cave 30x22, Cave: the stairs go up into the dark
   - doors: `south-door` to KalosVictoryRoad_Gate `north`; `west-door` to KalosVictoryRoad_OutsideWest `south-cave`
@@ -862,19 +873,19 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `pokemon-center-door` to KalosPokemonLeague_PokemonCenter `mat`; `road-cave` to KalosVictoryRoad_Room4 `north-door`; `castle-door` to KalosPokemonLeague_Hall `mat`
 - **KalosPokemonLeague_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosPokemonLeague `pokemon-center-door`
-- **KalosPokemonLeague_Hall** hall 30x24, kalos:league: four doors and four statues round one light
+- **KalosPokemonLeague_Hall** hall 30x24, KalosLeague: four doors and four statues round one light
   - doors: `mat` to KalosPokemonLeague `castle-door`; `champion-door` to KalosPokemonLeague_RadiantChamber `mat`; `north-east-door` to KalosPokemonLeague_BlazingChamber `mat`; `south-east-door` to KalosPokemonLeague_FloodChamber `mat`; `north-west-door` to KalosPokemonLeague_IronworksChamber `mat`; `south-west-door` to KalosPokemonLeague_DragonmarkChamber `mat`
-- **KalosPokemonLeague_BlazingChamber** hall 17x17, kalos:league: fire that falls like water
+- **KalosPokemonLeague_BlazingChamber** hall 17x17, KalosLeague: fire that falls like water
   - doors: `mat` to KalosPokemonLeague_Hall `north-east-door`
-- **KalosPokemonLeague_FloodChamber** hall 17x17, kalos:league: water that parts for you
+- **KalosPokemonLeague_FloodChamber** hall 17x17, KalosLeague: water that parts for you
   - doors: `mat` to KalosPokemonLeague_Hall `south-east-door`
-- **KalosPokemonLeague_IronworksChamber** hall 17x17, kalos:league: swords taller than the walls
+- **KalosPokemonLeague_IronworksChamber** hall 17x17, KalosLeague: swords taller than the walls
   - doors: `mat` to KalosPokemonLeague_Hall `north-west-door`
-- **KalosPokemonLeague_DragonmarkChamber** hall 17x17, kalos:league: two stone dragons that breathe
+- **KalosPokemonLeague_DragonmarkChamber** hall 17x17, KalosLeague: two stone dragons that breathe
   - doors: `mat` to KalosPokemonLeague_Hall `south-west-door`
-- **KalosPokemonLeague_RadiantChamber** hall 19x19, kalos:league: light through a rose of glass, and DIANTHA in it
+- **KalosPokemonLeague_RadiantChamber** hall 19x19, KalosLeague: light through a rose of glass, and DIANTHA in it
   - doors: `mat` to KalosPokemonLeague_Hall `champion-door`; `north-door` to KalosPokemonLeague_HallOfFame `mat`
-- **KalosPokemonLeague_HallOfFame** hall 15x12, kalos:league: the machine that remembers
+- **KalosPokemonLeague_HallOfFame** hall 15x12, KalosLeague: the machine that remembers
   - doors: `mat` to KalosPokemonLeague_RadiantChamber `north-door`
 
 ### Kiloude City
@@ -890,13 +901,13 @@ is the outside, not the amount to fill. What lies in a room that several places 
   - doors: `mat` to KalosKiloudeCity `south-east-house-door`
 - **KalosKiloudeCity_SouthHouse** house 11x8, KalosRooms, shares `LAYOUT_KALOS_ROOM_PARLOUR`: green stripes, two armchairs on a rug before the fire
   - doors: `mat` to KalosKiloudeCity `south-house-door`
-- **KalosKiloudeCity_Station** hall 17x12, kalos:station: one platform and the end of the line
+- **KalosKiloudeCity_Station** hall 17x12, KalosStation: one platform and the end of the line
   - doors: `mat` to KalosKiloudeCity `station-door`; `train` to KalosLumioseStation `train`
 
 ### Battle Maison
-- **KalosBattleMaison** hall 30x20, kalos:maison: five counters under a gold ceiling
+- **KalosBattleMaison** hall 30x20, KalosMaison: five counters under a gold ceiling
   - doors: `mat` to KalosKiloudeCity `battle-maison-door`; `stage-door` to KalosBattleMaison_Stage `mat`
-- **KalosBattleMaison_Stage** hall 17x13, kalos:maison: a stage with the curtain up
+- **KalosBattleMaison_Stage** hall 17x13, KalosMaison: a stage with the curtain up
   - doors: `mat` to KalosBattleMaison `stage-door`
 
 ### Friend Safari

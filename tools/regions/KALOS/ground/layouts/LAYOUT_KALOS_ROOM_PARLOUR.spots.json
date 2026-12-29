@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_KALOS_ROOM_PARLOUR","spots":{"host":[6,4],"guest":[9,2],"by-the-fire":[5,3],"books":[1,2],"by-the-window":[2,2]},"doors":{"mat":{"at":[[5,7],[6,7]],"from":"down"}},"areas":{},"edges":{}}
+{"layout":"LAYOUT_KALOS_ROOM_PARLOUR","spots":{"host":[5,4],"guest":[9,2],"by-the-fire":[5,3],"books":[1,2],"by-the-window":[2,2]},"doors":{"mat":{"at":[[5,7],[6,7]],"from":"down"}},"areas":{},"edges":{}}

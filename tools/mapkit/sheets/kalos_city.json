@@ -63,6 +63,7 @@
   "rose rock on brick": {"ids": [[951, 952], [953, 954]], "solid": [[1, 1], [1, 1]], "over": [[0, 0], [0, 0]], "on": 1},
   "town sign": {"ids": [[955]], "solid": [[1]], "over": [[0]], "on": 1},
   "town sign on paving": {"ids": [[956]], "solid": [[1]], "over": [[0]], "on": 1},
-  "town sign on brick": {"ids": [[957]], "solid": [[1]], "over": [[0]], "on": 1}
+  "town sign on brick": {"ids": [[957]], "solid": [[1]], "over": [[0]], "on": 1},
+  "boulder on rock": {"ids": [[147, 148], [958, 959]], "solid": [[1, 1], [1, 1]], "on": "m"}
 }
 }

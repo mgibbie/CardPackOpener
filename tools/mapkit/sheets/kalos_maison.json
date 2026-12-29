@@ -1,0 +1,42 @@
+{
+"set": "gTileset_KalosMaison",
+"game": "emerald",
+"notes": "The BATTLE MAISON. M the wall from above (gold), W its face of purple cloth under the gold ceiling, 3 rows or 4, . cream marble, c purple carpet; for the stage: b the boards, e the front of the stage (one row, straight under the boards), a seats.",
+"primary": "gTileset_Building",
+"letters": {
+  "M": {"name": "the wall from above, black inside", "blob": [512, 513, 514, 515, null, 516, 517, 518, 519], "inner": {"tl": 520, "tr": 521, "bl": 522, "br": 523}, "thin": {"h": [524, 525, 526], "v": [527, 528, 529], "one": 530}, "solid": true, "joins": "X"},
+  "W": {"name": "the wall, 2 rows", "solid": true, "edges": true, "blob": [531, 532, 533, 535, 536, 537, 539, 540, 541], "thin": {"v": [534, 538, 542], "h": [539, 540, 541], "one": 542}},
+  ".": {"name": "floor of cream marble", "blob": [543, 544, 544, 545, 546, 546, 545, 546, 546], "inner": {"tl": 547, "tr": 546, "bl": 546, "br": 546}, "thin": {"h": [543, 544, 544], "v": [543, 545, 545], "one": 543}, "joins": "cb", "edges": true},
+  "b": {"name": "boards of the stage", "blob": [548, 549, 549, 550, 551, 551, 550, 551, 551], "inner": {"tl": 552, "tr": 551, "bl": 551, "br": 551}, "thin": {"h": [548, 549, 549], "v": [548, 550, 550], "one": 548}, "joins": ".e", "edges": true},
+  "c": {"name": "purple carpet with a gold line, 2 wide or more", "blob": [553, 554, 555, 556, 557, 558, 559, 560, 561], "inner": {"tl": 562, "tr": 563, "bl": 564, "br": 565}, "thin": {"h": [566, 567, 568], "v": [569, 570, 571], "one": 572}},
+  "e": {"name": "front of the stage with its foot-lights, one row under the boards", "solid": true, "fill": [573]},
+  "a": {"name": "seats seen from behind, solid", "solid": true, "fill": [574]}
+},
+"things": {
+  "mat": {"ids": [[6, 7]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "arch, singles": {"ids": [[575, 576, 577, 578], [579, 580, 581, 582], [583, 584, 585, 586], [587, 588, 589, 590]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], "note": "in a wall of 4 rows"},
+  "counter, singles": {"ids": [[591, 592, 593, 594], [595, 596, 597, 598]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]], "note": "4 x 2, talked across at its two middle tiles; whoever serves stands on the row above"},
+  "arch, doubles": {"ids": [[575, 576, 577, 578], [579, 599, 600, 582], [583, 601, 602, 586], [587, 603, 604, 590]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], "note": "in a wall of 4 rows"},
+  "counter, doubles": {"ids": [[591, 592, 593, 594], [605, 606, 607, 608]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]], "note": "4 x 2, talked across at its two middle tiles; whoever serves stands on the row above"},
+  "arch, triples": {"ids": [[575, 576, 577, 578], [579, 609, 610, 582], [583, 611, 612, 586], [587, 613, 614, 590]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], "note": "in a wall of 4 rows"},
+  "counter, triples": {"ids": [[591, 592, 593, 594], [615, 616, 617, 618]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]], "note": "4 x 2, talked across at its two middle tiles; whoever serves stands on the row above"},
+  "arch, rotation": {"ids": [[575, 576, 577, 578], [579, 619, 620, 582], [583, 621, 622, 586], [587, 623, 624, 590]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], "note": "in a wall of 4 rows"},
+  "counter, rotation": {"ids": [[591, 592, 593, 594], [625, 626, 627, 628]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]], "note": "4 x 2, talked across at its two middle tiles; whoever serves stands on the row above"},
+  "arch, pairs of friends": {"ids": [[575, 576, 577, 578], [579, 629, 630, 582], [583, 631, 632, 586], [587, 633, 634, 590]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], "note": "in a wall of 4 rows"},
+  "counter, pairs of friends": {"ids": [[591, 592, 593, 594], [635, 636, 637, 638]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]], "note": "4 x 2, talked across at its two middle tiles; whoever serves stands on the row above"},
+  "gold column": {"ids": [[639], [640], [641], [642]], "solid": [[1], [1], [1], [1]]},
+  "stage door": {"ids": [[643, 644, 645], [646, 647, 648], [649, 650, 651]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2], "note": "3 x 3, in a wall of 3 rows or 4, its foot on the last"},
+  "chandelier": {"ids": [[652, 653, 654], [655, 656, 657], [658, 659, 660]], "solid": [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "over": [[1, 1, 1], [1, 1, 1], [1, 1, 1]], "note": "hangs over the player; on . only, away from the wall"},
+  "prize counter": {"ids": [[661, 662, 663, 664, 665], [666, 667, 668, 669, 670]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "note": "5 x 2, talked across"},
+  "sofa": {"ids": [[671, 672, 673], [674, 675, 676]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "clipped tree in a gold tub": {"ids": [[677], [678]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "cord between posts": {"ids": [[679, 680, 681], [682, 683, 684]], "solid": [[0, 0, 0], [1, 1, 1]], "over": [[1, 1, 1], [0, 0, 0]]},
+  "board of the longest rows": {"ids": [[685, 686, 687], [688, 689, 690]], "solid": [[1, 1, 1], [1, 1, 1]], "note": "on the wall"},
+  "ball statue": {"ids": [[691], [692]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "painted scene, a castle by moonlight": {"ids": [[693, 694, 695, 693, 696, 697, 698, 699, 697], [700, 701, 702, 703, 704, 705, 706, 707, 708], [709, 710, 711, 712, 713, 714, 715, 716, 717]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1]], "note": "9 x 3, in a wall of 3 rows, a drawn curtain on each side of it"},
+  "curtain drawn to the left": {"ids": [[718, 719, 720], [721, 722, 723], [724, 725, 726], [727, 728, 729], [730, 731, null], [732, 733, null]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 0], [1, 1, 0]], "note": "3 x 6: three rows of the wall and three of the boards"},
+  "curtain drawn to the right": {"ids": [[734, 735, 736], [737, 738, 739], [740, 741, 742], [743, 744, 745], [null, 746, 747], [null, 748, 749]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [0, 1, 1], [0, 1, 1]], "note": "3 x 6: three rows of the wall and three of the boards"},
+  "steps to the stage": {"ids": [[750, 751, 752]], "solid": [[0, 0, 0]], "note": "in the row of e, walked up and down"},
+  "star on the boards": {"ids": [[753, 754, 755, 756, 757, 758, 759], [760, 761, 762, 763, 764, 765, 766], [767, 768, 769, 770, 771, 772, 773]], "solid": [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]], "note": "walked on; the battle is fought here"}
+}
+}

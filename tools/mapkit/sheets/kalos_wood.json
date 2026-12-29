@@ -42,6 +42,7 @@
   "flower tub": {"ids": [[871]], "solid": [[1]], "over": [[0]], "on": 1},
   "flower tub on autumn": {"ids": [[872]], "solid": [[1]], "over": [[0]], "on": 1},
   "town sign": {"ids": [[873]], "solid": [[1]], "over": [[0]], "on": 1},
-  "town sign on autumn": {"ids": [[874]], "solid": [[1]], "over": [[0]], "on": 1}
+  "town sign on autumn": {"ids": [[874]], "solid": [[1]], "over": [[0]], "on": 1},
+  "boulder on rock": {"ids": [[147, 148], [875, 876]], "solid": [[1, 1], [1, 1]], "on": "m"}
 }
 }

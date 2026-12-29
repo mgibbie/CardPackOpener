@@ -148,7 +148,7 @@ rock's face, its bottom row the wall one sees from the south. So a mountain of f
     "shelves": [[[8, 0], [8, 3], [6, 4], [6, 12], [13, 12], ..], [[12, 0], [12, 4], [14, 5], ..]]
 
 Corners are tiles and belong to the shelf. An outline makes only the face: the top is drawn with the letters that `plan` has there, so write `m`
-(rock) inside it, or the plateau is lawn and the report has no `ROCK` number. Step the corners diagonally, keep 3 to 9 tiles between two outlines and let them run off the map's edge. Put `S`, two
+(rock) inside it, or the plateau is lawn and the report has no `ROCK` number. For a tall face lay narrow outlines one inside the other, 1 or 2 tiles apart, with their left and right edges stepped; for a place to walk, keep 3 to 9 tiles between two outlines and let them run off the map's edge. Put `S`, two
 wide, into a face looking south for the stairs, one row for one level. `HisuiDeertrackHeights` is made this way.
 
 ### What goes well and what does not

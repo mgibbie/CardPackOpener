@@ -217,6 +217,17 @@ class Plan:
             if not w.get('map') and not w.get('name'):
                 raise PlanError('a warp says where it leads ("map") or what it is called ("name")')
             self._door([(w['x'], w['y'])], w.get('name'), (w['map'], str(w.get('id', 0))) if w.get('map') else None, w.get('from'))
+        self._own_doors()
+
+    def _own_doors(self):
+        """doors that the atlas leads to another door of this map: the number of the warp they come out of"""
+        own = self.map_id
+        for name, one in self.doors.items():
+            listed = self.place.get('doors', {}).get(name) or {}
+            to = self.doors.get(listed.get('to'))
+            if listed.get('map') == own and to:
+                n = next(i for i, w in enumerate(self.warps) if w[:2] == tuple(to['at'][0]))
+                self.warps = [w[:2] + (own, str(n)) if w[:2] in {tuple(c) for c in one['at']} else w for w in self.warps]
 
     def _door(self, at, name, target, way):
         """tiles that lead away: a warp for each, and under one name when the door has one"""

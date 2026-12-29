@@ -1,7 +1,7 @@
 """KalosCastle: Shabboneau, the Battle Chateau and Route 7. Its grounds serve palace.py too."""
 from build import Layer, Set
 from castles import castle, chateau, drawbridge, well
-from grounds import fence, gravel as road, gravel_colours, letter, paved
+from grounds import fence, gravel as road, gravel_colours, letter, paved, rock_boulder
 from houses import big_house, cottage
 from street import FLOWER_COLOURS, hedge
 from town import flowers, GLASS, GROUND, GROUND_COLOURS, pictures, props, water
@@ -23,7 +23,7 @@ def gravel(x, y):
     return 'p' if s in (0, 9) else 'q' if s in (4,) else 'P'
 
 
-FLOWERS = {'Y': ('yellow', 'y', 'Y'), 'R': ('red', 'P', 'T'), 'V': ('purple', 'u', 'U')}
+FLOWERS = {'Y': ('yellow', 'y', 'Y'), 'R': ('red', 'P', 'T'), 'V': ('purple', 'U', 'V')}
 
 
 def grounds(s, colours):
@@ -52,6 +52,7 @@ def make(general):
     s.thing('stone cottage', pictures(s, 'grey', cottage()), 1, door=(2, 4), grounds=walks)
     s.thing('stone house', pictures(s, 'grey', big_house()), 1, door=(2, 5), grounds=walks)
     props(s, walks, ('round bush', 'cone bush', 'street lamp', 'town sign', 'flower tub'))
+    rock_boulder(s)
     return s, ('Shabboneau, the Battle Chateau and Route 7: grey castle with a drawbridge, pale chateau with flags, two grey stone houses, well, clipped bushes; lozenge paving (#), pale '
                'gravel (r), moat (c), hedge (h), a pale gravel road without a kerb (s), yellow, red and purple flowers as tall grass (Y R V). A thing by its plain name stands on the lawn; '
                '"x on paving", "x on gravel" on those.')

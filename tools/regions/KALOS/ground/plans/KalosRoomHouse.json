@@ -1,6 +1,6 @@
 {
  "name": "KalosRoomHouse",
- "about": "A house of readers in yellow and check: books along the back wall, one long laid table, a low table on a rug for the evening",
+ "about": "A house of readers in yellow and check: books along the back wall, one long laid table, a low table on a rug for the evening, two boxes of books not yet on a shelf",
  "kind": "house",
  "sheet": ["hoenn", "KalosRooms", "Building"],
  "plan": [
@@ -9,9 +9,9 @@
   "ccccccccccc",
   "ccccccccccc",
   "ccccccccccc",
-  "ccccccrrrrr",
-  "ccccccrrrrr",
-  "ccccccrrrrr",
+  "cccccrrrrrc",
+  "cccccrrrrrc",
+  "cccccrrrrrc",
   "ccccccccccc"
  ],
  "stamps": [
@@ -23,15 +23,15 @@
   {"what": "cupboard on yellow", "x": 9, "y": 0},
   {"what": "long table on yellow", "x": 2, "y": 3, "name": "long-table"},
   {"what": "chair, faces right on yellow", "x": 1, "y": 4},
-  {"what": "chair, faces left on yellow", "x": 6, "y": 3},
-  {"what": "low table", "x": 8, "y": 6},
-  {"what": "chair, faces right on red rug", "x": 7, "y": 6},
-  {"what": "plant on yellow", "x": 0, "y": 7},
+  {"what": "chair, faces left on yellow", "x": 6, "y": 4},
+  {"what": "low table", "x": 7, "y": 6},
+  {"what": "chair, faces right on red rug", "x": 6, "y": 6},
+  {"what": "moving boxes on yellow", "x": 0, "y": 6},
   {"what": "mat", "x": 4, "y": 8, "name": "mat"}
  ],
  "people": [
   {"x": 8, "y": 3, "who": "OLD_MAN", "faces": "up"},
   {"x": 1, "y": 3, "who": "WOMAN_1", "faces": "right"}
  ],
- "marks": {"by-the-books": [8, 3], "by-the-table": [1, 3], "second-seat": [6, 4], "by-the-door": [6, 7]}
+ "marks": {"by-the-books": [8, 3], "by-the-table": [1, 3], "second-seat": [6, 3], "by-the-door": [6, 7]}
 }

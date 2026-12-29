@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_KALOS_ROUTE1","spots":{"lane-south":[11,19],"crossing":[11,12],"lane-north":[10,3],"route-sign":[9,17],"town-ahead-sign":[8,8]},"doors":{},"areas":{"north-bed":[5,4,16,5]},"edges":{"south":{"from":10,"to":13},"north":{"from":9,"to":12}}}
+{"layout":"LAYOUT_KALOS_ROUTE1","spots":{"lane-south":[11,19],"crossing":[11,12],"lane-north":[10,3],"route-sign":[9,17],"town-ahead-sign":[8,9]},"doors":{},"areas":{"north-bed":[5,4,17,7]},"edges":{"south":{"from":10,"to":13},"north":{"from":9,"to":12}}}

@@ -82,6 +82,7 @@ class Ground:
         self.walk, self.wet, self.jump = np.zeros((m.h, m.w), bool), np.zeros((m.h, m.w), bool), {}
         self.warps = [(e['x'], e['y'], e.get('dest_map')) for e in m.map.get('warp_events') or [] if self.inside(e['x'], e['y'])]
         doors = {(x, y) for x, y, _ in self.warps}
+        self.hop = self._hops()
         for y in range(m.h):
             for x in range(m.w):
                 b, solid = m.behavior(x, y), m.solid(x, y)
@@ -99,6 +100,17 @@ class Ground:
         self.exits = self._exits()
         self.things = things(m)
         self.reach = self._flood()
+
+    def _hops(self):
+        """{tile: the tile a warp carries one to} for the warps that stay in this map, such as the panels of a gym"""
+        all_, own, hop = self.m.map.get('warp_events') or [], self.m.map.get('id'), {}
+        for e in all_ if own else ():
+            i = str(e.get('dest_warp_id', ''))
+            if e.get('dest_map') == own and i.isdigit() and int(i) < len(all_):
+                to = all_[int(i)]
+                if (to['x'], to['y']) != (e['x'], e['y']) and self.inside(e['x'], e['y']) and self.inside(to['x'], to['y']):
+                    hop[e['x'], e['y']] = to['x'], to['y']
+        return hop
 
     def inside(self, x, y):
         return 0 <= x < self.w and 0 <= y < self.h
@@ -128,7 +140,10 @@ class Ground:
         return out
 
     def steps(self, x, y, swim=True, blocked=()):
-        """(x, y, direction, tiles crossed) of every move from x, y. A ledge is jumped in its own direction only."""
+        """(x, y, direction, tiles crossed) of every move from x, y. A ledge is jumped in its own direction only.
+        A warp that stays in the map is one step in no direction."""
+        if (x, y) in self.hop and self.hop[x, y] not in blocked:
+            yield (*self.hop[x, y], (0, 0), 1)
         for a, b in D4:
             nx, ny = x + a, y + b
             if not self.inside(nx, ny) or (nx, ny) in blocked:

@@ -7,6 +7,7 @@ of 16 px (a screen is 15 x 10). Nothing here is measured off a game's map."""
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+KIT = os.path.join(HERE, '..', '..', '..', 'mapkit', 'sheets')
 NOTES = os.path.join(HERE, '..', '..', '..', '..', 'Plans', 'regions', 'KALOS.md')
 MAPS, JOINS, DOORS, AT = {}, [], [], {}
 BACK = {'up': 'down', 'down': 'up', 'left': 'right', 'right': 'left'}
@@ -51,6 +52,11 @@ def door(a, da, b, db='mat'):
     DOORS.append((a, da, b, db))
 
 
+def inside(name):
+    """one of the sets for rooms, see ROOM_SHEETS"""
+    return ['hoenn', 'Kalos' + name, 'Building']
+
+
 # rooms that several buildings share: one layout, one plan, several maps
 HOUSE, CENTER = ['hoenn', 'KalosRooms', 'Building'], ['hoenn', 'KalosCenter', 'Building']
 SHOP, GATE, HALL = ['hoenn', 'KalosShop', 'Building'], ['sinnoh', 'Pasos', 'Building'], ['sinnoh', 'LilycoveMuseum', 'Building']
@@ -63,18 +69,18 @@ COMMON = {
     'NEIGHBOURS': (11, 9, 'house', HOUSE, 'a long table with chairs pulled out for guests, the stairs behind it'),
     'HEALER': (11, 8, 'house', HOUSE, 'a healing machine between racks of bottles'),
     'LOFT': (9, 8, 'house', HOUSE, 'a bed under the slope of the roof'),
-    'CAFE': (12, 9, 'house', 'kalos:cafe', 'a zinc counter and small round tables'),
-    'RESTAURANT': (15, 10, 'house', 'kalos:cafe', 'white cloths, and room in the middle for a fight'),
-    'BOUTIQUE': (11, 9, 'mart', 'kalos:boutique', 'a mirror taller than you between the clothes rails'),
+    'CAFE': (12, 9, 'house', inside('Cafe'), 'a zinc counter and small round tables'),
+    'RESTAURANT': (15, 10, 'house', inside('Cafe'), 'white cloths, and room in the middle for a fight'),
+    'BOUTIQUE': (11, 9, 'mart', inside('Boutique'), 'a mirror taller than you between the clothes rails'),
     'STORE': (11, 8, 'mart', SHOP, 'a stand of POKé BALLS right of the door'),
     'BOTTLE_SHOP': (11, 8, 'mart', SHOP, 'a whole wall of bottles, a low rack before it'),
-    'OFFICE': (13, 9, 'house', 'kalos:office', 'desks in rows and one that is far too tidy'),
-    'HOTEL_LOBBY': (15, 10, 'house', 'kalos:hotel', 'the front desk with its board of keys'),
-    'HOTEL_ROOMS': (15, 10, 'house', 'kalos:hotel', 'a corridor with a carpet and three open rooms'),
+    'OFFICE': (13, 9, 'house', inside('Office'), 'desks in rows and one that is far too tidy'),
+    'HOTEL_LOBBY': (15, 10, 'house', inside('Hotel'), 'the front desk with its board of keys'),
+    'HOTEL_ROOMS': (15, 10, 'house', inside('Hotel'), 'a corridor with a carpet and three open rooms'),
     'CENTER': (15, 10, 'center', CENTER, 'the nurse in the middle, the fitting room left, the shop counters right'),
     'GATE_WE': (13, 8, 'gate', GATE, 'a guard behind the counter and a board with the weather'),
     'GATE_SN': (11, 10, 'gate', GATE, 'a guard behind the counter and a board with the weather'),
-    'QUIZ_FLOOR': (15, 14, 'gym', 'kalos:prism', 'three doors under one great screen'),
+    'QUIZ_FLOOR': (15, 14, 'gym', inside('Prism'), 'three doors under one great screen'),
     'SAFARI_MEADOW': (17, 13, 'wild place', ['hoenn', 'KalosTown'], 'a round meadow with one tree in the middle'),
 }
 
@@ -120,23 +126,33 @@ def gate(name, place, first, second, flat):
         door(a, d, name, side)
 
 
-SHEET_WISHES = {
-    'kalos:cafe': 'a cafe and a restaurant: zinc counter, round tables, chairs, pictures, a coffee machine, wall lamps, a red version for LYSANDRE',
-    'kalos:boutique': 'a clothes shop: rails, a tall mirror, a changing cabin, hat stands, a carpet',
-    'kalos:office': 'offices and a newspaper: desks, screens, filing cabinets, water cooler, lift doors',
-    'kalos:hotel': 'a hotel: desk with keys, sofas, carpet runner, beds, lift doors, luggage',
-    'kalos:palace': 'a palace inside: gold and white walls, mirrors, chandeliers, a wide stair, four-poster bed, statues',
-    'kalos:castle': 'a poor castle and a chateau inside: bare stone, tapestries, a long table, armour, candles',
-    'kalos:laboratory': 'laboratories: SYCAMORE\'s, the FOSSIL LAB, LYSANDRE LABS and the HQ (red and black): tubes, screens, cages, lift',
-    'kalos:station': 'railway and monorail halls: brown brick, ticket gates, a platform edge, a train\'s side',
-    'kalos:aquarium': 'tanks from floor to ceiling, blue light, the big golden MAGIKARP',
-    'kalos:prism': 'inside PRISM TOWER: steel lattice, yellow lights, screens, quiz doors',
-    'kalos:gyms': 'the other gyms: web hall, climbing wall, roller rink, tree with ropes, doll\'s house, star paths, turning ice',
-    'kalos:works': 'BALL FACTORY and POWER PLANT inside: conveyor belts, a great magnet ring, panels, pipes',
-    'kalos:league': 'the League\'s castle: a round hall, and chambers of fire, water, iron, dragons and light',
-    'kalos:maison': 'BATTLE MAISON: a theatre in purple and gold, box seats, a stage',
-    'kalos:ruin': 'LOST HOTEL and the SCARY HOUSE: torn wallpaper, broken beds, painted walls, boarded windows',
-    'kalos:tower': 'TOWER OF MASTERY inside: pale round stone, the giant statue, a ramp along the wall',
+# the sheets of the rooms: what each one holds, for whoever draws a room (all beside `Building`; letters and things: tools/mapkit letters, stamps)
+ROOM_SHEETS = {
+    'KalosCafe': 'a cafe, a restaurant with white cloths, and the same cafe all in red for LYSANDRE',
+    'KalosBoutique': 'a clothes shop, BOUTIQUE COUTURE and the two hairdressers',
+    'KalosOffice': 'offices, a newspaper, the black office, a studio with its stage, the BATTLE INSTITUTE\'s courts',
+    'KalosHotel': 'a marble lobby, corridors and suites, and the plain hotels of the small towns',
+    'KalosCourt': 'PARFUM PALACE inside: gold and ivory walls, mirrors, chandeliers, a wide stair, a bed with a roof, the garden seen from above',
+    'KalosKeep': 'SHABBONEAU CASTLE in bare stone, and the BATTLE CHATEAU in green and wood',
+    'KalosLaboratory': 'SYCAMORE\'s laboratory, the FOSSIL LAB, and the light rooms of the HQ',
+    'KalosLysandre': 'LYSANDRE LABS and the HQ\'s basement, red and black: arrow floors, cells, tubes, the great root',
+    'KalosStation': 'railway and monorail halls: brown brick, ticket gates, a platform edge, trains, the sea behind glass',
+    'KalosAquarium': 'tanks from floor to ceiling, blue light, a glass tunnel, the big golden MAGIKARP',
+    'KalosPrism': 'inside PRISM TOWER: steel, yellow lights, screens, quiz doors',
+    'KalosGymweb': 'SANTALUNE\'s gym: a gallery of photographs, and the web hall',
+    'KalosGymrock': 'CYLLAGE\'s gym: a climbing wall with a waterfall',
+    'KalosGymrink': 'SHALOUR\'s gym: a roller rink with rails',
+    'KalosGymtree': 'COUMARINE\'s gym: a hollow tree with ropes',
+    'KalosGymdoll': 'LAVERRE\'s gym: a doll\'s house grown large',
+    'KalosGymstars': 'ANISTAR\'s gym: a plain room, and paths of light in the night',
+    'KalosGymice': 'SNOWBELLE\'s gym: floors of ice that turn',
+    'KalosPowerhouse': 'POWER PLANT and BALL FACTORY inside: belts that carry, pipes, coils, the great core',
+    'KalosLeague': 'the League\'s castle and the gate before VICTORY ROAD: chambers of fire, water, iron, dragons and light',
+    'KalosMaison': 'BATTLE MAISON: a theatre in purple and gold, its counters and its stage',
+    'KalosRuin': 'LOST HOTEL, the north: torn wallpaper, broken beds, painted walls, a ballroom',
+    'KalosKitchen': 'LOST HOTEL, the south: a dead kitchen and its cellar',
+    'KalosHaunt': 'the SCARY HOUSE of Route 14',
+    'KalosTower': 'TOWER OF MASTERY inside: pale stone, the giant statue, a ramp, the roof in the sky',
 }
 
 # ------------------------------------------------------------------ A. Vaniville to Santalune, and Routes 4 and 22
@@ -169,13 +185,13 @@ shared(SC, P, 'FountainWestHouse', 'HOUSE')
 shared(SC, P, 'FountainEastHouse', 'STONE_HOUSE')
 own(SC + '_School', P, 'hall', 13, 11, ['hoenn', 'PokemonSchool', 'Building'], 'one long blackboard, and eight single desks that face it')
 door(SC, 'school-door', SC + '_School')
-own(SC + '_Gym', P, 'gym', 17, 12, 'kalos:gyms', 'a gallery of photographs, with a pole down through the floor')
-own(SC + '_GymWebHall', P, 'gym', 23, 25, 'kalos:gyms', 'a spider\'s web as big as the hall, walked on its threads')
-door(SC, 'gym-door', SC + '_Gym'); door(SC + '_Gym', 'pole', SC + '_GymWebHall', 'pole')
+own(SC + '_Gym', P, 'gym', 17, 12, inside('Gymweb'), 'a gallery of photographs, with a pole down through the floor')
+own(SC + '_GymWebHall', P, 'gym', 23, 25, inside('Gymweb'), 'a spider\'s web as big as the hall, walked on its threads')
+door(SC, 'gym-door', SC + '_Gym'); door(SC + '_Gym', 'pole', SC + '_GymWebHall', 'pole'); door(SC + '_Gym', 'photograph', SC + '_GymWebHall', 'photograph')
 P = 'Route 4'; R4 = 'KalosRoute4'
 out(R4, P, 'route', 45, 60, 'KalosPalace', 'clipped gardens in patterns round a great fountain')
 P = 'Route 22'; R22 = 'KalosRoute22'
-out(R22, P, 'route', 75, 36, 'KalosCity', 'steps of ledges beside a waterfall, the League\'s gate at the end')
+out(R22, P, 'route', 75, 36, 'KalosRoutes', 'steps of ledges beside a waterfall, the League\'s gate at the end')
 P = 'Chamber of Emptiness'; CE = 'KalosChamberOfEmptiness'
 out(CE, P, 'cave', 17, 24, 'KalosCrystal', 'a bare round room with one stone in the exact middle')
 door(R22, 'waterfall-cave', CE, 'mouth')
@@ -236,10 +252,10 @@ def floors(stem, place, kind, sheet, sizes, street, dname):
 
 
 lum(SE, 'SouthPokemonCenter', 'CENTER'); lum(MA, 'MagentaPokemonCenter', 'CENTER'); lum(NE, 'NorthPokemonCenter', 'CENTER')
-floors(L + '_SycamoresLab', P, 'hall', 'kalos:laboratory', (
+floors(L + '_SycamoresLab', P, 'hall', inside('Laboratory'), (
     ('1F', 17, 12, 'pictures of every MEGA EVOLUTION known so far'), ('2F', 17, 12, 'machines, and a garden behind glass'),
     ('3F', 15, 11, 'the professor\'s desk under the skylight')), SE, 'sycamores-lab-door')
-own(L + '_PRVideoStudio', P, 'hall', 15, 10, 'kalos:office', 'a stage with a painted sky and one camera')
+own(L + '_PRVideoStudio', P, 'hall', 15, 10, inside('Office'), 'a stage with a painted sky and one camera')
 door(SW, 'pr-video-studio-door', L + '_PRVideoStudio')
 lum(SE, 'CoiffureClips', 'BOUTIQUE', 'three barber\'s chairs in a row')
 lum(SW, 'RestaurantLeNah', 'RESTAURANT', 'the paint is new, the cloths are not')
@@ -249,9 +265,9 @@ lum(SW, 'CafeShutterbug', 'CAFE', 'photographs on strings above the tables')
 lum(VE, 'StoneEmporium', 'STORE', 'stones that glow in their cases')
 lum(VE, 'Herboriste', 'STORE', 'bunches of bitter herbs from the beams')
 lum(VE, 'FriseurFurfrou', 'BOUTIQUE', 'a FURFROU on the table, half done')
-own(L + '_BoutiqueCouture', P, 'mart', 17, 11, 'kalos:boutique', 'a guard at the door and prices nobody says aloud')
+own(L + '_BoutiqueCouture', P, 'mart', 17, 11, inside('Boutique'), 'a guard at the door and prices nobody says aloud')
 door(VE, 'boutique-couture-door', L + '_BoutiqueCouture')
-floors(L + '_LumiosePress', P, 'house', 'kalos:office', (
+floors(L + '_LumiosePress', P, 'house', inside('Office'), (
     ('1F', 15, 10, 'yesterday\'s front page, framed'), ('2F', 15, 10, 'ALEXA\'s desk under a hill of paper')), ES, 'lumiose-press-door')
 lum(ES, 'LotoIdCenter', 'STORE', 'the wheel with the day\'s number')
 lum(ES, 'CafeRouleau', 'CAFE')
@@ -260,14 +276,14 @@ lum(AU, 'JuiceShoppe', 'STORE', 'a press that sings, and berries in baskets')
 lum(AU, 'RestaurantLeYeah', 'RESTAURANT', 'candles, and a waiter for every table')
 lum(HI, 'RestaurantLeWow', 'RESTAURANT', 'a chandelier over the only free table')
 lum(HI, 'CafeUltimo', 'CAFE')
-floors(L + '_CafesOffice', P, 'house', 'kalos:office', (
+floors(L + '_CafesOffice', P, 'house', inside('Office'), (
     ('1F', 13, 9, 'a porter who knows every name'), ('4F', 13, 9, 'a room full of coffee samples')), HI, 'cafes-office-door')
 lum(NE, 'GaletteStand', 'STORE', 'the hot plate, and a queue marked on the floor')
 lum(NW, 'CafeTriste', 'CAFE', 'rain painted on the window')
 lum(NE, 'CafeAction', 'CAFE', 'fencing swords crossed over the counter')
-own(L + '_BattleInstitute', P, 'hall', 17, 13, 'kalos:office', 'two halves, single and double, and a scoreboard between')
+own(L + '_BattleInstitute', P, 'hall', 17, 13, inside('Office'), 'two halves, single and double, and a scoreboard between')
 door(NW, 'battle-institute-door', L + '_BattleInstitute')
-floors(L + '_BlackOffice', P, 'house', 'kalos:office', (
+floors(L + '_BlackOffice', P, 'house', inside('Office'), (
     ('1F', 13, 9, 'black marble and nobody at the desk'), ('2F', 13, 9, 'a light that goes out when you come in'),
     ('3F', 13, 9, 'one HEX MANIAC and no reason for her')), NE, 'black-office-door')
 lum(NW, 'NorthOffice', 'OFFICE')
@@ -277,30 +293,30 @@ door(RO, 'looker-bureau-door', L + '_LookerBureau')
 lum(MA, 'CanalHouse', 'STONE_HOUSE'); lum(JA, 'TerraceHouse', 'HOUSE'); lum(JA, 'CornerHouse', 'PARLOUR')
 
 T = 'KalosPrismTower'; P = 'Prism Tower'
-own(T + '_1F', P, 'gym', 15, 12, 'kalos:prism', 'BONNIE before the lift, arms spread')
+own(T + '_1F', P, 'gym', 15, 12, inside('Prism'), 'BONNIE before the lift, arms spread')
 door(HUB, 'prism-tower-door', T + '_1F')
 prev = T + '_1F'
 for k in (2, 3, 4, 5):
     n = room('%s_%dF' % (T, k), P, 'QUIZ_FLOOR')
     door(prev, 'stairs-up', n, 'stairs-down'); prev = n
-own(T + '_Top', P, 'gym', 17, 16, 'kalos:prism', 'CLEMONT\'s workshop floor with the whole city below the glass')
+own(T + '_Top', P, 'gym', 17, 16, inside('Prism'), 'CLEMONT\'s workshop floor with the whole city below the glass')
 door(prev, 'stairs-up', T + '_Top', 'stairs-down')
 floors('KalosLumioseMuseum', 'Lumiose Museum', 'hall', HALL, (
     ('1F', 30, 14, 'the desk with the audio guides, and a hall of landscapes'), ('2F', 30, 14, 'portraits that all look one way'),
     ('3F', 30, 14, 'one very large picture, alone on its wall')), NW, 'museum-door')
-floors('KalosHotelRichissime', 'Hotel Richissime', 'hall', 'kalos:hotel', (
+floors('KalosHotelRichissime', 'Hotel Richissime', 'hall', inside('Hotel'), (
     ('Lobby', 28, 13, 'a marble floor so clean it shows you'), ('2F', 28, 12, 'a long red carpet and doors that all want something'),
     ('3F', 28, 12, 'a cleaning cart in the middle of the way'), ('4F', 28, 12, 'a wedding party that lost its rings'),
     ('5F', 28, 12, 'the grand suites, and a very quiet corridor')), NE, 'hotel-richissime-door')
-ST = own('KalosLumioseStation', 'Lumiose Station', 'hall', 28, 20, 'kalos:station', 'the TMV behind the ticket gates')
+ST = own('KalosLumioseStation', 'Lumiose Station', 'hall', 28, 20, inside('Station'), 'the TMV behind the ticket gates')
 door(NW, 'station-door', ST)
 
 P = 'Lysandre Café and Lysandre Labs'; LL = 'KalosLysandreLabs'
-own(LL + '_Cafe', P, 'house', 15, 10, 'kalos:cafe', 'everything red, and a bookcase nobody reads')
-own(LL + '_B1F', P, 'hall', 45, 36, 'kalos:laboratory', 'floors of arrows that carry you off')
-own(LL + '_B2F', P, 'hall', 17, 22, 'kalos:laboratory', 'cells, and somebody very tall in one of them')
-own(LL + '_B3F', P, 'hall', 17, 22, 'kalos:laboratory', 'two buttons, one red, one blue')
-own(LL + '_HiddenFloor', P, 'hall', 28, 20, 'kalos:laboratory', 'the EXPANSION SUIT\'s empty stand')
+own(LL + '_Cafe', P, 'house', 15, 10, inside('Cafe'), 'everything red, and a bookcase nobody reads')
+own(LL + '_B1F', P, 'hall', 45, 36, inside('Lysandre'), 'floors of arrows that carry you off')
+own(LL + '_B2F', P, 'hall', 17, 22, inside('Lysandre'), 'cells, and somebody very tall in one of them')
+own(LL + '_B3F', P, 'hall', 17, 22, inside('Lysandre'), 'two buttons, one red, one blue')
+own(LL + '_HiddenFloor', P, 'hall', 28, 20, inside('Lysandre'), 'the EXPANSION SUIT\'s empty stand')
 door(AU, 'cafe-lysandre-door', LL + '_Cafe'); door(LL + '_Cafe', 'bookcase', LL + '_B1F', 'lift')
 door(LL + '_B1F', 'far-lift', LL + '_B2F', 'lift'); door(LL + '_B2F', 'stairs-down', LL + '_B3F', 'stairs-up')
 door(LL + '_B1F', 'locked-lift', LL + '_HiddenFloor', 'lift')
@@ -309,16 +325,16 @@ for k in 'abc':
 
 # ------------------------------------------------------------------ C. Camphrier and the river road
 P = 'Route 5'; R5 = 'KalosRoute5'
-out(R5, P, 'route', 75, 40, 'KalosCity', 'a slope of purple flowers under the skaters\' ramps')
+out(R5, P, 'route', 75, 40, 'KalosRoutes', 'a slope of purple flowers under the skaters\' ramps')
 P = 'Camphrier Town'; CA = 'KalosCamphrierTown'
 out(CA, P, 'town', 45, 44, 'KalosTown', 'old walls round a town that shrank inside them')
 center(CA, P); shared(CA, P, 'CassiussHouse', 'HOUSE', 'the PC with the whole storage system in it')
 hotel(CA, P, 'HotelCamphrier'); shared(CA, P, 'NorthWestHouse', 'STONE_HOUSE')
 P = 'Shabboneau Castle'; SH = 'KalosShabboneauCastle'
 out(SH, P, 'wild place', 30, 24, 'KalosCastle', 'a small proud castle that has sold its furniture')
-own(SH + '_1F', P, 'hall', 17, 12, 'kalos:castle', 'light squares on the wall where pictures hung')
-own(SH + '_2F', P, 'hall', 17, 12, 'kalos:castle', 'the lord\'s table, laid for one')
-own(SH + '_Bedroom', P, 'house', 9, 9, 'kalos:castle', 'a bed far too big for the room')
+own(SH + '_1F', P, 'hall', 17, 12, inside('Keep'), 'light squares on the wall where pictures hung')
+own(SH + '_2F', P, 'hall', 17, 12, inside('Keep'), 'the lord\'s table, laid for one')
+own(SH + '_Bedroom', P, 'house', 9, 9, inside('Keep'), 'a bed far too big for the room')
 door(SH, 'castle-door', SH + '_1F'); door(SH + '_1F', 'stairs-up', SH + '_2F', 'stairs-down'); door(SH + '_2F', 'bedroom', SH + '_Bedroom')
 P = 'Route 7'; R7 = 'KalosRoute7'
 out(R7, P, 'route', 90, 24, 'KalosCastle', 'SNORLAX asleep across the bridge')
@@ -328,18 +344,18 @@ BF = 'KalosBerryField'
 out(BF, 'The berry field', 'wild place', 30, 22, 'KalosCastle', 'six rows of six soft plots')
 shared(BF, 'The berry field', 'Farmhouse', 'COTTAGE')
 P = 'Battle Chateau'; BC = 'KalosBattleChateau'
-own(BC, P, 'hall', 45, 20, 'kalos:castle', 'the round lounge with every rank\'s colours')
-own(BC + '_WestRoom', P, 'hall', 15, 13, 'kalos:castle', 'a carpet that marks where a noble stands')
-own(BC + '_EastRoom', P, 'hall', 15, 13, 'kalos:castle', 'windows on the river, and a carpet for two')
+own(BC, P, 'hall', 45, 20, inside('Keep'), 'the round lounge with every rank\'s colours')
+own(BC + '_WestRoom', P, 'hall', 15, 13, inside('Keep'), 'a carpet that marks where a noble stands')
+own(BC + '_EastRoom', P, 'hall', 15, 13, inside('Keep'), 'windows on the river, and a carpet for two')
 door(R7, 'battle-chateau-door', BC); door(BC, 'west-room', BC + '_WestRoom'); door(BC, 'east-room', BC + '_EastRoom')
 P = 'Route 6'; R6 = 'KalosRoute6'
 out(R6, P, 'route', 60, 44, 'KalosPalace', 'an avenue as straight as a ruler, wild grass behind both rows of trees')
 P = 'Parfum Palace'; PP = 'KalosParfumPalace'
 out(PP, P, 'wild place', 36, 26, 'KalosPalace', 'gilded gates and a front of a hundred windows')
-own(PP + '_1F', P, 'hall', 45, 24, 'kalos:palace', 'the mirror hall')
-own(PP + '_2F', P, 'hall', 45, 20, 'kalos:palace', 'the balcony over the garden')
-own(PP + '_Library', P, 'hall', 17, 13, 'kalos:palace', 'a book about a king from long ago')
-own(PP + '_Bedroom', P, 'house', 13, 10, 'kalos:palace', 'a bed with a roof and curtains')
+own(PP + '_1F', P, 'hall', 45, 24, inside('Court'), 'the mirror hall')
+own(PP + '_2F', P, 'hall', 45, 20, inside('Court'), 'the balcony over the garden')
+own(PP + '_Library', P, 'hall', 17, 13, inside('Court'), 'a book about a king from long ago')
+own(PP + '_Bedroom', P, 'house', 13, 10, inside('Court'), 'a bed with a roof and curtains')
 out(PP + 'Garden', P, 'wild place', 45, 40, 'KalosPalace', 'four hedge mazes round a fountain, and a FURFROU loose in them')
 door(PP, 'palace-door', PP + '_1F'); door(PP + '_1F', 'garden-door', PP + 'Garden', 'palace-back-door')
 door(PP + '_1F', 'stairs-up', PP + '_2F', 'stairs-down'); door(PP + '_1F', 'library', PP + '_Library'); door(PP + '_2F', 'bedroom', PP + '_Bedroom')
@@ -361,10 +377,10 @@ P = 'Ambrette Town'; AM = 'KalosAmbretteTown'
 out(AM, P, 'town', 45, 34, 'KalosCoast', 'a town on two shelves of a cliff')
 center(AM, P); hotel(AM, P, 'HotelAmbrette'); shared(AM, P, 'WestHouse', 'COTTAGE')
 AA = 'KalosAmbretteAquarium'
-own(AA + '_1F', 'Ambrette Aquarium', 'hall', 30, 14, 'kalos:aquarium', 'a golden MAGIKARP as big as a door')
-own(AA + '_B1F', 'Ambrette Aquarium', 'hall', 30, 14, 'kalos:aquarium', 'a tunnel of glass with the sea on both sides')
+own(AA + '_1F', 'Ambrette Aquarium', 'hall', 30, 14, inside('Aquarium'), 'a golden MAGIKARP as big as a door')
+own(AA + '_B1F', 'Ambrette Aquarium', 'hall', 30, 14, inside('Aquarium'), 'a tunnel of glass with the sea on both sides')
 door(AM, 'aquarium-door', AA + '_1F'); door(AA + '_1F', 'stairs-down', AA + '_B1F', 'stairs-up'); door(AA + '_B1F', 'back-door', R8, 'aquarium-back-door')
-own('KalosFossilLab', 'Fossil Lab', 'hall', 28, 13, 'kalos:laboratory', 'the machine that wakes old bones')
+own('KalosFossilLab', 'Fossil Lab', 'hall', 28, 13, inside('Laboratory'), 'the machine that wakes old bones')
 door(AM, 'fossil-lab-door', 'KalosFossilLab')
 P = 'Route 9'; R9 = 'KalosRoute9'
 out(R9, P, 'route', 60, 24, 'KalosCoast', 'spikes of rock that only a RHYHORN walks over')
@@ -379,7 +395,7 @@ center(CY, P); shared(CY, P, 'BicycleShop', 'STORE', 'bicycles hung from the cei
 shared(CY, P, 'QuizHouse', 'HOUSE'); shared(CY, P, 'MassageHouse', 'PARLOUR', 'one long couch')
 shared(CY, P, 'Boutique', 'BOUTIQUE'); hotel(CY, P, 'HotelCyllage'); shared(CY, P, 'HealingCafe', 'CAFE')
 shared(CY, P, 'SouthEastHouse', 'STONE_HOUSE'); shared(CY, P, 'WaterHouse', 'COTTAGE', 'the sea seen through the floor boards')
-own(CY + '_Gym', P, 'gym', 25, 36, 'kalos:gyms', 'a cliff indoors, climbed by its coloured holds')
+own(CY + '_Gym', P, 'gym', 25, 36, inside('Gymrock'), 'a cliff indoors, climbed by its coloured holds')
 door(CY, 'gym-door', CY + '_Gym'); door(CY, 'cave-mouth', CC, 'north-west-mouth')
 P = 'Route 10'; R10 = 'KalosRoute10'
 out(R10, P, 'route', 45, 60, 'KalosWood', 'rows and rows of standing stones, older than anybody can say')
@@ -388,11 +404,11 @@ out(GE, P, 'town', 45, 34, 'KalosWood', 'three great stones at the end of the on
 center(GE, P); hotel(GE, P, 'HotelMarineSnow'); shared(GE, P, 'WestCabin', 'COTTAGE')
 shared(GE, P, 'StoneHouse', 'STONE_HOUSE'); shared(GE, P, 'SouthHouse', 'HOUSE')
 P = 'Team Flare Secret HQ'; HQ = 'KalosFlareHQ'
-own(HQ + '_Entrance', P, 'hall', 15, 12, 'kalos:laboratory', 'a lift behind a door that was a rock')
-own(HQ + '_Corridor', P, 'hall', 45, 20, 'kalos:laboratory', 'a corridor of glass with laboratories on both sides')
-own(HQ + '_WestLab', P, 'hall', 13, 10, 'kalos:laboratory', 'three POKé BALLS on a table, none of them empty')
-own(HQ + '_EastLab', P, 'hall', 13, 10, 'kalos:laboratory', 'a map of every stone on Route 10')
-own(HQ + '_Basement', P, 'hall', 30, 30, 'kalos:laboratory', 'the great flower\'s root, and the one who sleeps in it')
+own(HQ + '_Entrance', P, 'hall', 15, 12, inside('Laboratory'), 'a lift behind a door that was a rock')
+own(HQ + '_Corridor', P, 'hall', 45, 20, inside('Laboratory'), 'a corridor of glass with laboratories on both sides')
+own(HQ + '_WestLab', P, 'hall', 13, 10, inside('Laboratory'), 'three POKé BALLS on a table, none of them empty')
+own(HQ + '_EastLab', P, 'hall', 13, 10, inside('Laboratory'), 'a map of every stone on Route 10')
+own(HQ + '_Basement', P, 'hall', 30, 30, inside('Lysandre'), 'the great flower\'s root, and the one who sleeps in it')
 door(GE, 'stone-door', HQ + '_Entrance'); door(HQ + '_Entrance', 'lift', HQ + '_Corridor', 'lift')
 door(HQ + '_Corridor', 'west-lab', HQ + '_WestLab'); door(HQ + '_Corridor', 'east-lab', HQ + '_EastLab')
 door(HQ + '_Corridor', 'stairs-down', HQ + '_Basement', 'stairs-up')
@@ -418,16 +434,16 @@ P = 'Shalour City'; SL = 'KalosShalourCity'
 out(SL, P, 'city', 60, 54, 'KalosIsland', 'a sandbank the tide gives back, and the tower at its end')
 center(SL, P); shared(SL, P, 'EastHouse', 'HOUSE'); shared(SL, P, 'WestHouse', 'COTTAGE'); shared(SL, P, 'NextWestHouse', 'PARLOUR')
 shared(SL, P, 'BerryTradersHouse', 'STONE_HOUSE', 'berries in jars from floor to ceiling')
-own(SL + '_Gym', P, 'gym', 27, 25, 'kalos:gyms', 'a roller rink with rails to ride')
+own(SL + '_Gym', P, 'gym', 27, 25, inside('Gymrink'), 'a roller rink with rails to ride')
 door(SL, 'gym-door', SL + '_Gym'); door(SL, 'cave-mouth', RC + '_1F', 'north-mouth')
 P = 'Tower of Mastery'; TM = 'KalosTowerOfMastery'
 out(TM, P, 'wild place', 36, 34, 'KalosIsland', 'a tower that fills its own island')
-own(TM + '_1F', P, 'hall', 30, 22, 'kalos:tower', 'a statue of MEGA LUCARIO that reaches the third floor')
+own(TM + '_1F', P, 'hall', 30, 22, inside('Tower'), 'a statue of MEGA LUCARIO that reaches the third floor')
 prev = TM + '_1F'
 for k, memo in ((2, 'old names cut in the wall of the ramp'), (3, 'a mat where masters kneel'), (4, 'a window on the sandbank')):
-    n = own('%s_%dF' % (TM, k), P, 'hall', 17, 13, 'kalos:tower', memo)
+    n = own('%s_%dF' % (TM, k), P, 'hall', 17, 13, inside('Tower'), memo)
     door(prev, 'ramp-up', n, 'ramp-down'); prev = n
-own(TM + '_Roof', P, 'hall', 15, 13, 'kalos:tower', 'nothing round you but sky')
+own(TM + '_Roof', P, 'hall', 15, 13, inside('Tower'), 'nothing round you but sky')
 door(TM, 'tower-door', TM + '_1F'); door(prev, 'ramp-up', TM + '_Roof', 'ramp-down')
 P = 'Route 12'; R12 = 'KalosRoute12'
 out(R12, P, 'route', 75, 44, 'KalosHarbour', 'pasture rails above a white beach')
@@ -443,11 +459,11 @@ out(CO, P, 'city', 45, 34, 'KalosHarbour', 'market stalls on the quay under the 
 out(CL, P, 'city', 45, 36, 'KalosHarbour', 'a tree so great that the gym is inside it')
 hotel(CO, P, 'HotelCoumarine'); shared(CO, P, 'HarbourHouse', 'PARLOUR')
 center(CL, P); shared(CL, P, 'EastHouse', 'COTTAGE'); shared(CL, P, 'WestHouse', 'HOUSE')
-own(CL + '_Gym', P, 'gym', 23, 40, 'kalos:gyms', 'ropes from branch to branch up a hollow tree')
+own(CL + '_Gym', P, 'gym', 23, 40, inside('Gymtree'), 'ropes from branch to branch up a hollow tree')
 door(CL, 'gym-door', CL + '_Gym')
 P = 'Coumarine\'s monorail: Seaside Station and Hillcrest Station'
-own('KalosSeasideStation', P, 'hall', 17, 12, 'kalos:station', 'a car waiting with its doors open to the sea wind')
-own('KalosHillcrestStation', P, 'hall', 17, 12, 'kalos:station', 'the bay behind the platform\'s glass')
+own('KalosSeasideStation', P, 'hall', 17, 12, inside('Station'), 'a car waiting with its doors open to the sea wind')
+own('KalosHillcrestStation', P, 'hall', 17, 12, inside('Station'), 'the bay behind the platform\'s glass')
 door(CO, 'seaside-station-door', 'KalosSeasideStation'); door(CL, 'hillcrest-station-door', 'KalosHillcrestStation')
 door('KalosSeasideStation', 'monorail', 'KalosHillcrestStation', 'monorail')
 P = 'Route 13'; R13 = 'KalosRoute13'
@@ -455,10 +471,10 @@ out(R13, P, 'route', 75, 54, 'KalosWorks', 'sand that moves toward you, and turb
 gate(R13 + '_CoumarineGate', P, (CL, 'route-13-gate'), (R13, 'coumarine-gate'), True)
 gate(L + '_Route13Gate', 'Lumiose City', (R13, 'lumiose-gate'), (MA, 'route-13-gate'), True)
 P = 'Kalos Power Plant'; PW = 'KalosPowerPlant'
-own(PW + '_Hall', P, 'hall', 17, 12, 'kalos:works', 'warning lamps, and a key card\'s slot')
-own(PW + '_Corridor', P, 'hall', 30, 12, 'kalos:works', 'pipes along one long wall')
-own(PW + '_Cubicles', P, 'hall', 30, 13, 'kalos:works', 'desks left in a hurry')
-own(PW + '_Reactor', P, 'hall', 30, 22, 'kalos:works', 'a ring of lightning round the great core')
+own(PW + '_Hall', P, 'hall', 17, 12, inside('Powerhouse'), 'warning lamps, and a key card\'s slot')
+own(PW + '_Corridor', P, 'hall', 30, 12, inside('Powerhouse'), 'pipes along one long wall')
+own(PW + '_Cubicles', P, 'hall', 30, 13, inside('Powerhouse'), 'desks left in a hurry')
+own(PW + '_Reactor', P, 'hall', 30, 22, inside('Powerhouse'), 'a ring of lightning round the great core')
 door(R13, 'power-plant-door', PW + '_Hall'); door(PW + '_Hall', 'corridor-door', PW + '_Corridor', 'hall-door')
 door(PW + '_Corridor', 'cubicles-door', PW + '_Cubicles', 'corridor-door'); door(PW + '_Cubicles', 'reactor-door', PW + '_Reactor', 'cubicles-door')
 join(SL, 'up', TM, 26, 16, 4)
@@ -468,28 +484,28 @@ join(R12, 'right', CO, 18, 14, 4)
 # ------------------------------------------------------------------ H, I. the north: Laverre, Dendemille, Anistar
 P = 'Route 14'; R14 = 'KalosRoute14'
 out(R14, P, 'route', 60, 64, 'KalosWood', 'boards over a swamp, and a lonely playground')
-own(R14 + '_ScaryHouse', P, 'house', 13, 10, 'kalos:ruin', 'one chair, facing the wrong way')
+own(R14 + '_ScaryHouse', P, 'house', 13, 10, inside('Haunt'), 'one chair, facing the wrong way')
 door(R14, 'scary-house-door', R14 + '_ScaryHouse')
 gate(L + '_Route14Gate', 'Lumiose City', (RO, 'route-14-gate'), (R14, 'lumiose-gate'), False)
 P = 'Laverre City'; LA = 'KalosLaverreCity'
 out(LA, P, 'city', 56, 46, 'KalosWood', 'the thousand-year tree with the gym in its roots')
 center(LA, P); shared(LA, P, 'Boutique', 'BOUTIQUE'); shared(LA, P, 'HealingCafe', 'CAFE')
 shared(LA, P, 'RibbonHouse', 'COTTAGE', 'ribbons for effort, in every colour'); shared(LA, P, 'EastHouse', 'HOUSE'); shared(LA, P, 'FanClub', 'PARLOUR')
-own(LA + '_Gym', P, 'gym', 45, 36, 'kalos:gyms', 'a dolls\' house of nine rooms, grown to your size')
+own(LA + '_Gym', P, 'gym', 45, 36, inside('Gymdoll'), 'a dolls\' house of nine rooms, grown to your size')
 door(LA, 'gym-door', LA + '_Gym')
 for k in 'abcdefgh':
     door(LA + '_Gym', 'pad-%s1' % k, LA + '_Gym', 'pad-%s2' % k)
 P = 'Poké Ball Factory'; BA = 'KalosBallFactory'
 out(BA, P, 'wild place', 34, 26, 'KalosWorks', 'POKé BALLS as big as houses on the roof')
-own(BA + '_Hall', P, 'hall', 45, 30, 'kalos:works', 'belts that carry balls, and you')
-own(BA + '_Office', P, 'house', 15, 10, 'kalos:office', 'a gold ball under glass')
+own(BA + '_Hall', P, 'hall', 45, 30, inside('Powerhouse'), 'belts that carry balls, and you')
+own(BA + '_Office', P, 'house', 15, 10, inside('Office'), 'a gold ball under glass')
 door(BA, 'factory-door', BA + '_Hall'); door(BA + '_Hall', 'office-door', BA + '_Office')
 P = 'Route 15'; R15 = 'KalosRoute15'
 out(R15, P, 'route', 75, 50, 'KalosWood', 'red leaves over a road that half fell away')
 gate(LA + '_Route15Gate', 'Laverre City', (LA, 'route-15-gate'), (R15, 'laverre-gate'), True)
 P = 'Lost Hotel'; LH = 'KalosLostHotel'
-own(LH + '_North', P, 'hall', 45, 30, 'kalos:ruin', 'a ballroom that punks have painted')
-own(LH + '_South', P, 'hall', 45, 30, 'kalos:ruin', 'a kitchen with rubbish that moves')
+own(LH + '_North', P, 'hall', 45, 30, inside('Ruin'), 'a ballroom that punks have painted')
+own(LH + '_South', P, 'hall', 45, 30, inside('Kitchen'), 'a kitchen with rubbish that moves')
 P = 'Route 16'; R16 = 'KalosRoute16'
 out(R16, P, 'route', 56, 46, 'KalosWood', 'a lake under yellow trees with one fishing hut')
 shared(R16, P, 'FishingHut', 'COTTAGE', 'rods on every wall')
@@ -515,9 +531,11 @@ P = 'Anistar City'; AN = 'KalosAnistarCity'
 out(AN, P, 'city', 60, 40, 'KalosHills', 'a pink crystal dial turning over the sea')
 center(AN, P); shared(AN, P, 'Boutique', 'BOUTIQUE'); shared(AN, P, 'HealingCafe', 'CAFE')
 shared(AN, P, 'CenterHouse', 'HOUSE'); shared(AN, P, 'SundialHouse', 'STONE_HOUSE'); shared(AN, P, 'WestHouse', 'COTTAGE')
-own(AN + '_Gym', P, 'gym', 15, 12, 'kalos:gyms', 'a plain small room with a door full of night')
-own(AN + '_GymStars', P, 'gym', 34, 34, 'kalos:gyms', 'paths of light round a planet')
+own(AN + '_Gym', P, 'gym', 15, 12, inside('Gymstars'), 'a plain small room with a door full of night')
+own(AN + '_GymStars', P, 'gym', 34, 34, inside('Gymstars'), 'paths of light round a planet')
 door(AN, 'gym-door', AN + '_Gym'); door(AN + '_Gym', 'star-door', AN + '_GymStars', 'star-door')
+for k in 'abcd':
+    door(AN + '_GymStars', 'warp-%s1' % k, AN + '_GymStars', 'warp-%s2' % k)
 join(R14, 'up', LA, 26, 24, 4)
 join(LA, 'up', BA, 25, 15, 3)
 join(R15, 'right', DE, 18, 16, 4)
@@ -545,7 +563,7 @@ door(TC + '_B1F', 'way-down', TC + '_B2F', 'way-up'); door(TC + '_B2F', 'way-dow
 P = 'Couriway Town'; CW = 'KalosCouriwayTown'
 out(CW, P, 'town', 48, 42, 'KalosHills', 'waterfalls behind the arches of a railway')
 center(CW, P); hotel(CW, P, 'HotelCouriway'); shared(CW, P, 'SouthHouse', 'COTTAGE')
-own('KalosCouriwayStation', 'Couriway Station', 'hall', 28, 13, 'kalos:station', 'a clock that is the loudest thing here')
+own('KalosCouriwayStation', 'Couriway Station', 'hall', 28, 13, inside('Station'), 'a clock that is the loudest thing here')
 door(CW, 'station-door', 'KalosCouriwayStation')
 P = 'Route 19'; R19 = 'KalosRoute19'
 out(R19, P, 'route', 75, 50, 'KalosWood', 'a rope bridge over a purple swamp')
@@ -553,7 +571,7 @@ P = 'Snowbelle City'; SB = 'KalosSnowbelleCity'
 out(SB, P, 'city', 60, 44, SNOW, 'a circle of pale stones in the snow before the gym')
 center(SB, P); shared(SB, P, 'Boutique', 'BOUTIQUE'); two(SB, P, 'NorthHouse')
 shared(SB, P, 'SouthWestHouse', 'COTTAGE'); shared(SB, P, 'NorthWestHouse', 'STONE_HOUSE')
-own(SB + '_Gym', P, 'gym', 28, 30, 'kalos:gyms', 'floors of ice that turn a quarter when you ask')
+own(SB + '_Gym', P, 'gym', 28, 30, inside('Gymice'), 'floors of ice that turn a quarter when you ask')
 door(SB, 'gym-door', SB + '_Gym')
 P = 'Route 20'; R20 = 'KalosRoute20'
 out(R20, P, 'route', 60, 58, 'KalosForest', 'glades that look alike, one of them full of sun')
@@ -576,7 +594,7 @@ join(SB, 'left', R21, 18, 16, 4)
 
 # ------------------------------------------------------------------ K, L. Victory Road, the League, Kiloude
 P = 'Victory Road'; VR = 'KalosVictoryRoad'
-own(VR + '_Gate', P, 'gate', 17, 14, 'kalos:league', 'a black hall that lights a lamp for each badge')
+own(VR + '_Gate', P, 'gate', 17, 14, inside('League'), 'a black hall that lights a lamp for each badge')
 door(R22, 'victory-road-gate', VR + '_Gate', 'west'); door(R21, 'victory-road-gate', VR + '_Gate', 'east')
 for n, kind, w, h, sheet, memo in (
     ('_Room1', 'cave', 30, 22, 'Cave', 'the stairs go up into the dark'),
@@ -594,13 +612,13 @@ door(VR + '_Room3', 'east-door', VR + '_OutsideFarEast', 'west-cave'); door(VR +
 P = 'Pokémon League'; LG = 'KalosPokemonLeague'
 out(LG, P, 'wild place', 45, 38, 'KalosCastle', 'a cathedral of a castle at the end of a white lawn')
 center(LG, P); door(VR + '_Room4', 'north-door', LG, 'road-cave')
-own(LG + '_Hall', P, 'hall', 30, 24, 'kalos:league', 'four doors and four statues round one light')
-own(LG + '_BlazingChamber', P, 'hall', 17, 17, 'kalos:league', 'fire that falls like water')
-own(LG + '_FloodChamber', P, 'hall', 17, 17, 'kalos:league', 'water that parts for you')
-own(LG + '_IronworksChamber', P, 'hall', 17, 17, 'kalos:league', 'swords taller than the walls')
-own(LG + '_DragonmarkChamber', P, 'hall', 17, 17, 'kalos:league', 'two stone dragons that breathe')
-own(LG + '_RadiantChamber', P, 'hall', 19, 19, 'kalos:league', 'light through a rose of glass, and DIANTHA in it')
-own(LG + '_HallOfFame', P, 'hall', 15, 12, 'kalos:league', 'the machine that remembers')
+own(LG + '_Hall', P, 'hall', 30, 24, inside('League'), 'four doors and four statues round one light')
+own(LG + '_BlazingChamber', P, 'hall', 17, 17, inside('League'), 'fire that falls like water')
+own(LG + '_FloodChamber', P, 'hall', 17, 17, inside('League'), 'water that parts for you')
+own(LG + '_IronworksChamber', P, 'hall', 17, 17, inside('League'), 'swords taller than the walls')
+own(LG + '_DragonmarkChamber', P, 'hall', 17, 17, inside('League'), 'two stone dragons that breathe')
+own(LG + '_RadiantChamber', P, 'hall', 19, 19, inside('League'), 'light through a rose of glass, and DIANTHA in it')
+own(LG + '_HallOfFame', P, 'hall', 15, 12, inside('League'), 'the machine that remembers')
 door(LG, 'castle-door', LG + '_Hall'); door(LG + '_Hall', 'champion-door', LG + '_RadiantChamber')
 door(LG + '_RadiantChamber', 'north-door', LG + '_HallOfFame')
 for d, n in (('north-east-door', '_BlazingChamber'), ('south-east-door', '_FloodChamber'),
@@ -610,11 +628,11 @@ P = 'Kiloude City'; KI = 'KalosKiloudeCity'
 out(KI, P, 'city', 60, 36, 'KalosHills', 'a theatre in a small far town that has nothing else')
 center(KI, P); shared(KI, P, 'CenterHouse', 'HOUSE'); shared(KI, P, 'NorthWestHouse', 'COTTAGE')
 shared(KI, P, 'SouthEastHouse', 'STONE_HOUSE'); shared(KI, P, 'SouthHouse', 'PARLOUR')
-own(KI + '_Station', P, 'hall', 17, 12, 'kalos:station', 'one platform and the end of the line')
+own(KI + '_Station', P, 'hall', 17, 12, inside('Station'), 'one platform and the end of the line')
 door(KI, 'station-door', KI + '_Station'); door(ST, 'train', KI + '_Station', 'train')
 P = 'Battle Maison'; BM = 'KalosBattleMaison'
-own(BM, P, 'hall', 30, 20, 'kalos:maison', 'five counters under a gold ceiling')
-own(BM + '_Stage', P, 'hall', 17, 13, 'kalos:maison', 'a stage with the curtain up')
+own(BM, P, 'hall', 30, 20, inside('Maison'), 'five counters under a gold ceiling')
+own(BM + '_Stage', P, 'hall', 17, 13, inside('Maison'), 'a stage with the curtain up')
 door(KI, 'battle-maison-door', BM); door(BM, 'stage-door', BM + '_Stage')
 P = 'Friend Safari'; FS = 'KalosFriendSafari'
 own(FS + '_Hut', P, 'hall', 23, 13, HOUSE, 'eighteen small doors, each in its type\'s colour')
@@ -728,8 +746,8 @@ def check():
         first = sizes.setdefault(m['layout'], (m['name'], now))
         if first[1] != now:
             errors.append('%s and %s share a layout, and differ in size, kind or doors' % (first[0], m['name']))
-        if isinstance(m['sheet'], str) and m['sheet'] not in SHEET_WISHES:
-            errors.append('%s: the sheet %s is described nowhere' % (m['name'], m['sheet']))
+        if not os.path.exists(os.path.join(KIT, words(m['sheet'][1]).lower() + '.json')) and m['sheet'][1].startswith('Kalos'):
+            errors.append('%s: the sheet %s is not drawn' % (m['name'], m['sheet'][1]))
     seen, q = set(), ['MAP_' + words(START)]
     while q:
         i = q.pop()
@@ -753,7 +771,7 @@ def main():
     batches = [dict(id=b, places=ps, maps=[m['name'] for p in ps for m in MAPS.values() if m['place'] == p]) for b, ps in BATCHES]
     rows = [{k: m[k] for k in ('name', 'place', 'kind', 'size', 'sheet', 'memorable', 'id', 'layout', 'joins', 'doors')} for m in MAPS.values()]
     with open(os.path.join(HERE, 'atlas.json'), 'w', encoding='utf8', newline='\n') as f:
-        head = {'region': 'KALOS', 'start': 'MAP_' + words(START), 'within': WITHIN, 'sheetWishes': SHEET_WISHES, 'batches': batches}
+        head = {'region': 'KALOS', 'start': 'MAP_' + words(START), 'within': WITHIN, 'batches': batches}
         f.write('{\n' + ''.join(' %s: %s,\n' % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in head.items()))
         f.write(' "maps": [\n' + ',\n'.join('  ' + json.dumps(r, ensure_ascii=False) for r in rows) + '\n ]\n}\n')
     by, layouts = {m['id']: m for m in MAPS.values()}, {m['layout']: m['size'][0] * m['size'][1] for m in MAPS.values()}
@@ -764,13 +782,13 @@ def main():
         'The one thing of a map is made of the Kalos set, not of Hoenn\'s lawn, and fills a third of a screen: 14 tiles of flowers and more, leaning on water, a',
         'wall or trees. It is what a player tells a friend about the place. Up to 6 columns or rows along any side may be solid trees, rock or water: the size',
         'is the outside, not the amount to fill. What lies in a room that several places share says nothing of who lives there.', '',
-        '## Sheets still to be drawn', ''] + ['- `%s`: %s' % kv for kv in SHEET_WISHES.items()]
+        '## The sheets of the rooms', '', 'In a plan: `["hoenn", "KalosCafe", "Building"]`.', ''] + ['- `%s`: %s' % kv for kv in ROOM_SHEETS.items()]
     for b in batches:
         text += ['', '## Batch ' + b['id']]
         for p in b['places']:
             text += ['', '### ' + p]
             for m in (m for m in MAPS.values() if m['place'] == p):
-                sheet = m['sheet'] if isinstance(m['sheet'], str) else m['sheet'][1]
+                sheet = m['sheet'][1]
                 text.append('- **%s** %s %dx%d, %s%s: %s' % (m['name'], m['kind'], *m['size'], sheet, ', shares `%s`' % m['layout'] if m['shared'] else '', m['memorable']))
                 text += ['  - %s: %s, %d-%d%s, offset %d' % (j['side'], by[j['map']]['name'], j['from'], j['to'], ' in ' + j['road'] if j['road'] else '', j['offset']) for j in m['joins']]
                 if m['doors']:

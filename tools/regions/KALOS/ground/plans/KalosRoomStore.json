@@ -3,6 +3,11 @@
  "about": "A small shop: the counter with its seller on the left, a stand of POKé BALLS right of the door, bottles in racks along the wall",
  "kind": "mart",
  "sheet": ["hoenn", "KalosShop", "Building"],
+ "things": {
+  "shade beside the counter": {"ids": [[518], [518], [514]], "solid": [[0], [0], [0]]},
+  "shade below the counter": {"ids": [[522, 520, 520]], "solid": [[0, 0, 0]]},
+  "shelves in a row": {"ids": [[547, 548], [552, 553], [545, 561]], "solid": [[1, 1], [1, 1], [0, 0]]}
+ },
  "plan": [
   "WWWWWWWWWWW",
   "WWWWWWWWWWW",
@@ -15,10 +20,12 @@
  ],
  "stamps": [
   {"what": "counter", "x": 0, "y": 1},
+  {"what": "shade beside the counter", "x": 3, "y": 3},
+  {"what": "shade below the counter", "x": 0, "y": 5},
   {"what": "clock", "x": 4, "y": 0},
   {"what": "bottle rack", "x": 5, "y": 0},
   {"what": "bottle rack", "x": 7, "y": 0},
-  {"what": "shelves on the wall", "x": 9, "y": 0},
+  {"what": "shelves in a row", "x": 9, "y": 0},
   {"what": "stand of balls", "x": 7, "y": 3, "name": "balls"},
   {"what": "moving boxes", "x": 9, "y": 6},
   {"what": "mat", "x": 4, "y": 7, "name": "mat"}

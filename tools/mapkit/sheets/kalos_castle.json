@@ -46,6 +46,7 @@
   "town sign on gravel": {"ids": [[908]], "solid": [[1]], "over": [[0]], "on": 1},
   "flower tub": {"ids": [[909]], "solid": [[1]], "over": [[0]], "on": 1},
   "flower tub on paving": {"ids": [[910]], "solid": [[1]], "over": [[0]], "on": 1},
-  "flower tub on gravel": {"ids": [[911]], "solid": [[1]], "over": [[0]], "on": 1}
+  "flower tub on gravel": {"ids": [[911]], "solid": [[1]], "over": [[0]], "on": 1},
+  "boulder on rock": {"ids": [[147, 148], [912, 913]], "solid": [[1, 1], [1, 1]], "on": "m"}
 }
 }

@@ -71,6 +71,7 @@
   "town sign on paving": {"ids": [[989]], "solid": [[1]], "over": [[0]], "on": 1},
   "town sign on cobbles": {"ids": [[990]], "solid": [[1]], "over": [[0]], "on": 1},
   "bench": {"ids": [[991, 992]], "solid": [[1, 1]], "over": [[0, 0]], "on": 1},
-  "bench on paving": {"ids": [[993, 994]], "solid": [[1, 1]], "over": [[0, 0]], "on": 1}
+  "bench on paving": {"ids": [[993, 994]], "solid": [[1, 1]], "over": [[0, 0]], "on": 1},
+  "boulder on rock": {"ids": [[147, 148], [995, 996]], "solid": [[1, 1], [1, 1]], "on": "m"}
 }
 }

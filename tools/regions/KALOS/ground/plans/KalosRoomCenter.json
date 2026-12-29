@@ -3,7 +3,8 @@
  "about": "A Pokemon Center: the nurse in the middle, two fitting rooms with red curtains on the left, the shop counters under their shelves on the right",
  "kind": "center",
  "sheet": ["hoenn", "KalosCenter", "Building"],
- "things": {"shop counters": {"ids": [[717, 718, 718, 718, null], [725, 726, 736, 726, 727]], "solid": [[1, 0, 1, 0, 1], [1, 1, 1, 1, 1]]}},
+ "things": {"shop counters": {"ids": [[717, 718, 718, 718, 719], [725, 726, 736, 726, 727], [620, 620, 620, 620, 620]], "solid": [[1, 0, 1, 0, 1], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]]},
+  "curtains": {"ids": [[744, 744], [745, 745], [620, 620]], "solid": [[1, 1], [1, 1], [0, 0]]}},
  "plan": [
   "WWWWWWWWWWWWWWW",
   "WWWWWWWWWWWWWWW",
@@ -14,13 +15,12 @@
   "...............",
   "...............",
   "...............",
-  "k.............k"
+  "..............."
  ],
  "stamps": [
   {"what": "mat", "x": 6, "y": 9, "name": "mat"},
   {"what": "counter", "x": 4, "y": 0, "name": "counter"},
-  {"what": "fitting room", "x": 1, "y": 0, "name": "fitting-room"},
-  {"what": "fitting room", "x": 2, "y": 0, "name": "fitting-room-2"},
+  {"what": "curtains", "x": 1, "y": 0, "name": "fitting-room"},
   {"what": "pc", "x": 3, "y": 0, "name": "pc"},
   {"what": "shelves of goods", "x": 11, "y": 0},
   {"what": "shelves of goods", "x": 13, "y": 0},

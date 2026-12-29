@@ -11,11 +11,11 @@
   "TTTTTTTTTTTT.rrrr.TTTTTTTTTTTT",
   "TThh.hhhh..h.rrrr.h..hhhh.hhTT",
   "TT==========.rrrr.==========TT",
-  "TT...........rrrr...........TT",
-  "TT...........rrrr.....6.....TT",
-  "TTTTff.......rrrr.....6.....TT",
-  "TTTTff.......rrrr.....6.....TT",
-  "TT...........rrrr.....6dddddTT",
+  "TT..fff......rrrr...........TT",
+  "TT...........rrrr.....h.....TT",
+  "TTTTff.......rrrr.....h.....TT",
+  "TTTTff.......rrrr.....h.....TT",
+  "TT...........rrrr.....hdddddTT",
   "TT........rrrrrrrrrrr..dddddTT",
   "TT........rrrrrrrrrrr.666666TT",
   "TT........rrr....rrrr.......TT",
@@ -24,9 +24,9 @@
   "TThhhhh...rrr....rrrr.......TT",
   "TT.7777...rrrrrrrrrrr.......TT",
   "TT........rrrrrrrrrrrrrrrrr.TT",
-  "TT.7777.....rrrrrrr.........TT",
-  "TTTT....ff......ff..TTTTTTTTTT",
-  "TTTT....ff......ff..TTTTTTTTTT",
+  "TT....77....rrrrrrr.........TT",
+  "TTTTTT..ff......ffTTTTTTTTTTTT",
+  "TTTTTT..ff......ffTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
@@ -59,7 +59,7 @@
   {"what": "cone bush", "x": 11, "y": 8},
   {"what": "cone bush", "x": 9, "y": 19},
   {"what": "round bush", "x": 9, "y": 8},
-  {"what": "round bush", "x": 27, "y": 19}
+  {"what": "bench", "x": 9, "y": 6}
  ],
  "exits": [
   {"side": "up", "from": 13, "to": 16}

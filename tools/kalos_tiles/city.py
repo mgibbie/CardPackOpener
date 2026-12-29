@@ -1,6 +1,6 @@
 """KalosCity: Santalune and Routes 2, 3 and 22; its houses, school and gym serve other small cities as well."""
 from build import Layer, Set
-from grounds import fence, gravel, gravel_colours, steps, terrace
+from grounds import fence, gravel, gravel_colours, steps, terrace, rock_boulder
 from houses import BALL, big_house, cottage, CUP, gym, HAT, school, shop, timber_house
 from parts import ashlar
 from street import FLOWER_COLOURS, fountain, GARDEN_COLOURS, hedge, lattice
@@ -30,5 +30,6 @@ def make(general):
     s.behind('roof behind a hedge', 'cottage').behind('small roof behind a hedge', 'small cottage')
     s.thing('fountain with roses', [Layer(fountain(), 'garden')], 1, grounds=streets)
     props(s, streets, PROPS)
+    rock_boulder(s)
     return s, ('Santalune, Routes 2, 3 and 22: cream walls under green slate, half timber, boutique, cafe, school, gym, a fountain with roses, rose rocks, '
                'peach slabs (#), brick (q), green lattice (=), hedge (h), yellow flowers as tall grass (Y), a pale gravel road (s), broad steps (k) in the wall of a terrace (W).' + ON)

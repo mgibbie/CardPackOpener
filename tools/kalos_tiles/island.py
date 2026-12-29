@@ -1,5 +1,6 @@
 """KalosIsland: Shalour, and the tower on its tidal island."""
 from build import Layer, Set
+from city_houses import gate_house
 from city import gym
 from coast import CREST, FLOOR_COLOURS, SEA, shore
 from grounds import gravel, gravel_colours
@@ -17,6 +18,7 @@ def make(general):
     s.thing('sea tower', [Layer(sea_tower(), 'crest')], 8, door=(4, 14), open_=((4, 15),), grounds=('lawn', 'sand'))
     s.thing('gym', pictures(s, 'crest', gym()), 1, door=(3, 5), grounds=streets)
     s.thing('cottage', pictures(s, 'crest', cottage()), 1, door=(2, 4), grounds=streets)
+    s.thing('kalos gate house', [Layer(gate_house(), 'crest')], 1, door=(2, 3), grounds=streets)
     s.thing('bluff house', [Layer(bluff_house(), 'sea')], 1, door=(2, 3), grounds=streets)
     props(s, streets, ('street lamp', 'bench', 'parasol table', 'flower tub', 'town sign'))
     return s, ('Shalour: the white tower for the tidal island (nine wide, sixteen high; its last row is the rock with the steps, "sea tower on sand" for the beach), gym, '

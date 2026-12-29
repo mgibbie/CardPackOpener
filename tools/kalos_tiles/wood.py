@@ -1,7 +1,7 @@
 """KalosWood: Laverre in its autumn wood, and Geosenge with its standing stones."""
 from build import Layer, Set
 from country import BARK_COLOURS, CAP_COLOURS, dolmen, frost, great_tree, log_fence, log_house, MEGALITH_COLOURS, mushroom, plank_bridge, stone, VIOLET_COLOURS
-from grounds import fence, gravel, gravel_colours, letter
+from grounds import fence, gravel, gravel_colours, letter, rock_boulder
 from street import FLOWER_COLOURS
 from town import flowers, GROUND, props
 
@@ -28,5 +28,6 @@ def make(general):
         s.thing(name, [Layer(stone(w, h, seed), 'stone')], over, grounds=both, on=True)
     s.thing('stone gate', [Layer(dolmen(), 'stone')], 2, on=True)
     props(s, both, ('parasol table', 'bench', 'flower tub', 'town sign'))
+    rock_boulder(s)
     return s, ('Laverre: the gym in a great hollow tree, log houses, mushrooms in three sizes, red and violet, log fence (=), a pale gravel road (s), autumn grass (q), pink flowers as tall '
                'grass (R), a plank bridge (one stamp for each tile of its length). Geosenge: small, standing and great stones, a stone gate that is walked through. "x on autumn".')

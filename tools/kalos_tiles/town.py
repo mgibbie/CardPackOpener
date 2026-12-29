@@ -1,6 +1,6 @@
 """KalosTown: Vaniville, Aquacorde, Santalune and the roads between them (Routes 1 to 3 and 22); Camphrier's streets too."""
 from build import GRASS, Layer, Set
-from grounds import canal, fence, gravel, gravel_colours, letter, paved, steps, STONE, terrace
+from grounds import canal, fence, gravel, gravel_colours, letter, paved, steps, STONE, terrace, rock_boulder
 from houses import BALL, big_house, cottage, garage, gate, gym, HAT, HEART, POTION, school, shop, stable, timber_house
 from parts import ashlar
 from street import (ball_bush, bench, bloom, bridge, cone_bush, FLOWER_COLOURS, flower_box, fountain, GARDEN_COLOURS, hay, hedge, lamp, low_wall, parasol, rose_rock,
@@ -112,5 +112,6 @@ def make(general):
     bridges(s, streets[:2])
     props(s, streets, [n for n in PROPS if n not in ('rose rock', 'planter pink', 'bench')])
     props(s, streets[:2], ['bench'])
+    rock_boulder(s)
     return s, ('Vaniville, Aquacorde, Route 1 and Camphrier\'s streets: slate cottages, half timber, three shops under blinds, a garage, a stable with its trough and hay, a town gate and its '
                'low wall (=), peach slabs (#), grey setts (r), a river between stone banks (c) with bridges, a fountain, clipped bushes, a pale gravel road (s), broad steps (k) in the wall of a terrace (W). "town gate on road", "on cobbles", "on paving": the road, four wide, comes through under it.' + ON)

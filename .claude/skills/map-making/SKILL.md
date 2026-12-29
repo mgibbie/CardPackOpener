@@ -154,6 +154,11 @@ Smaller ones, all made more than once:
   report. `about`, `rooms` and names say only what the picture shows.
 - **A `reasons` line to silence a remark.** It may name any fail, look or style line (`{"what": "empty rectangle", "why": ".."}`), and it is for a place
   that is meant so, not for one that is not finished.
+- **A big room dressed at the back wall only.** The lower third needs a group of its own, a table with chairs or seats on a carpet, or the room is too big.
+- **Things that begin, hang or guard nowhere.** Pipes, belts and cables end in a wall or a machine; a light lies under its window; a rope guards something.
+- **A mat beside the middle of its carpet.** Way in, carpet, stairs and statues share one line; an odd carpet needs a mat of odd width.
+- **Water nobody sees.** A lake behind trees or rock is lost: open a view from the road.
+- **A plain boulder on bare rock** brings its square of lawn. Take the one `on rock`, or the letter `o`.
 - **A pond's step under a tree.** Keep one tile of plain lawn between the corner of a pond and trees or flowers.
 
 ## Mending a map that came from somewhere else

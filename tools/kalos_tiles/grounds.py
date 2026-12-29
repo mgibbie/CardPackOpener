@@ -159,3 +159,24 @@ SIDES = {''.join(c for c, b in zip('NESW', (1, 2, 4, 8)) if n & b): n for n in r
 def fence(set_, bank, draw, name, ground='lawn', behaviour=0, **rule):
     """a letter whose tile goes by its four neighbours: draw(which of N 1, E 2, S 4, W 8 go on) gives the picture"""
     return {'name': name, 'solid': True, 'mask': {k: set_.ground_tile([Layer(draw(v), bank)], behaviour, ground) for k, v in SIDES.items()}, **rule}
+
+
+def rock_boulder(s):
+    """General's big boulder has the grey rim of one that stands on a lawn. The same on rock: its own pieces, the rim in the rock's shade."""
+    import base64
+    import numpy as np
+    pal = gamedata.read('tilesets/emerald_general_pal.json')
+    metas = gamedata.read('tilesets/emerald_primary_general_metatiles.json')['metatiles']
+    raw = np.frombuffer(base64.b64decode(pal['idx']), np.uint8)
+    flat = np.stack([raw >> 4, raw & 15], 1).reshape(pal['h'], pal['w'])
+    foot = []
+    for i in (155, 156):
+        upper = []
+        for t in metas[i][4:]:
+            n = t & 0x3FF
+            px = flat[n // 16 * 8:n // 16 * 8 + 8, n % 16 * 8:n % 16 * 8 + 8].copy()
+            px = px[:, ::-1] if t & 0x400 else px
+            px = px[::-1] if t & 0x800 else px
+            upper.append(s.piece(np.where(px == 5, 12, px).astype(np.uint8), 'g3'))
+        foot.append(s.metatile(metas[i][:4], upper, 1 << 29))
+    s.things['boulder on rock'] = {'ids': [[147, 148], foot], 'solid': [[1, 1], [1, 1]], 'on': 'm'}

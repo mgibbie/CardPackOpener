@@ -1,6 +1,6 @@
 {
  "name": "KalosRoomHealer",
- "about": "A healer's shop: a healing machine between racks of bottles, a counter of herbs, one bed for whoever needs it",
+ "about": "A healer's shop: a healing machine between racks of bottles, a table of herbs, two chairs for those who wait, one bed for whoever needs it",
  "kind": "house",
  "sheet": ["hoenn", "KalosRooms", "Building"],
  "plan": [
@@ -23,9 +23,9 @@
   {"what": "plant by the wall on timber", "x": 10, "y": 1},
   {"what": "bed on timber", "x": 9, "y": 4},
   {"what": "low table on timber", "x": 3, "y": 5, "name": "counter"},
-  {"what": "low table on timber", "x": 5, "y": 5},
-  {"what": "plant on timber", "x": 0, "y": 6},
-  {"what": "mat", "x": 5, "y": 7, "name": "mat"}
+  {"what": "chair, faces right on timber", "x": 1, "y": 4},
+  {"what": "chair, faces right on timber", "x": 1, "y": 5},
+    {"what": "mat", "x": 5, "y": 7, "name": "mat"}
  ],
  "people": [
   {"x": 5, "y": 3, "who": "WOMAN_5", "faces": "down"},

@@ -1,6 +1,6 @@
 {
  "name": "KalosRoomNeighbours",
- "about": "A house next door: a long table in the middle, always laid for guests, a fire on the back wall, the stairs beside it",
+ "about": "A house next door: a long table always laid for guests with two chairs pulled out for them, a fire on the back wall between two small windows, the stairs beside it, a desk with a computer on the right",
  "kind": "house",
  "sheet": ["hoenn", "KalosRooms", "Building"],
  "plan": [
@@ -16,16 +16,16 @@
  ],
  "stamps": [
   {"what": "kitchen on timber", "x": 0, "y": 1},
-  {"what": "post", "x": 3, "y": 0},
-  {"what": "hearth", "x": 4, "y": 0},
+  {"what": "small window", "x": 3, "y": 0},
+  {"what": "hearth on timber", "x": 4, "y": 0},
   {"what": "stairs up on timber", "x": 8, "y": 0, "name": "stairs"},
-  {"what": "post", "x": 7, "y": 0},
+  {"what": "small window", "x": 7, "y": 0},
   {"what": "long table on timber", "x": 3, "y": 4},
   {"what": "chair, faces right on timber", "x": 2, "y": 4},
-  {"what": "chair, faces right on timber", "x": 2, "y": 5},
+  {"what": "chair, faces right on timber", "x": 1, "y": 5},
   {"what": "chair, faces left on timber", "x": 7, "y": 5},
-  {"what": "chair, faces left on timber", "x": 7, "y": 4},
-  {"what": "plant on timber", "x": 10, "y": 6},
+  {"what": "chair, faces left on timber", "x": 8, "y": 4},
+  {"what": "desk with a computer", "x": 9, "y": 6},
   {"what": "mat", "x": 4, "y": 8, "name": "mat"}
  ],
  "people": [

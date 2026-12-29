@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_ROOM_BOUTIQUE","spots":{"seller":[1,2],"before-the-counter":[2,4],"before-the-mirror":[7,3],"customer":[7,5],"before-the-cabin":[9,3],"counter":[1,3],"cabin":[9,2],"mirror":[6,2]},"doors":{"mat":{"at":[[2,8],[3,8]],"from":"down"}},"areas":{},"edges":{}}

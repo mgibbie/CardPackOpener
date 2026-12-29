@@ -1,6 +1,6 @@
 {
  "name": "KalosRoomCottage",
- "about": "A cottage of one room: white walls with timber, a round table under a red checked cloth by the stove, a bed in the corner",
+ "about": "A cottage of one room: white walls with timber, a round table under a red checked cloth by the stove, a bed in the corner, crates of stores by the door",
  "kind": "house",
  "sheet": ["hoenn", "KalosRooms", "Building"],
  "plan": [
@@ -23,7 +23,7 @@
   {"what": "chair, faces right on timber", "x": 2, "y": 5},
   {"what": "chair, faces left on timber", "x": 5, "y": 5},
   {"what": "bed on timber", "x": 7, "y": 4},
-  {"what": "plant on timber", "x": 0, "y": 6},
+  {"what": "moving boxes", "x": 0, "y": 5},
   {"what": "mat", "x": 4, "y": 7, "name": "mat"}
  ],
  "people": [

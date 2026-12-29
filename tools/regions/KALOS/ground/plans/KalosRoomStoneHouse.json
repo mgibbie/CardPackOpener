@@ -1,6 +1,6 @@
 {
  "name": "KalosRoomStoneHouse",
- "about": "A tall old house of stone: copper pans over the fire, one long laid table for the whole household",
+ "about": "A tall old house of stone: copper pans over the fire, one long laid table for the whole household, a chair drawn up to the books",
  "kind": "house",
  "sheet": ["hoenn", "KalosRooms", "Building"],
  "plan": [
@@ -25,8 +25,8 @@
   {"what": "chair, faces right on stone", "x": 2, "y": 5},
   {"what": "chair, faces right on stone", "x": 2, "y": 6},
   {"what": "chair, faces left on stone", "x": 7, "y": 6},
-  {"what": "plant on stone", "x": 9, "y": 4},
-  {"what": "plant on stone", "x": 0, "y": 7},
+  {"what": "chair, faces left on stone", "x": 8, "y": 3},
+  {"what": "plant on stone", "x": 9, "y": 6},
   {"what": "mat", "x": 4, "y": 8, "name": "mat"}
  ],
  "people": [

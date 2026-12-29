@@ -1,7 +1,8 @@
 """KalosCoast: Ambrette, Cyllage and Shalour, and the shore between them."""
 from build import Layer, Set
+from city_houses import gate_house
 from canvas import Canvas
-from grounds import fence, gravel, gravel_colours, letter, paved
+from grounds import fence, gravel, gravel_colours, letter, paved, rock_boulder
 from houses import shop
 from seaside import aquarium, BIKE, bluff_house, cliff_house, laboratory, sea_hotel, white_rail
 from street import FLOWER_COLOURS
@@ -56,6 +57,7 @@ def make(general):
     streets = ('lawn', 'asphalt', 'earth')
     s.thing('bluff house', [Layer(bluff_house(), 'sea')], 1, door=(2, 3), grounds=streets)
     s.thing('wide bluff house', [Layer(bluff_house(6, 32, (8, 64)), 'sea')], 1, door=(2, 3), grounds=streets)
+    s.thing('kalos gate house', [Layer(gate_house(), 'sea')], 1, door=(2, 3), grounds=('lawn', 'asphalt'))
     s.thing('cliff house', [Layer(cliff_house(), 'rock')], 0, door=(1, 3), grounds=('rock',))
     s.thing('wide cliff house', [Layer(cliff_house(6, 32, (8, 64)), 'rock')], 0, door=(2, 3), grounds=('rock',))
     s.thing('aquarium', [Layer(aquarium(), 'sea')], 1, door=(3, 6), grounds=('lawn', 'earth'))
@@ -65,6 +67,7 @@ def make(general):
     for name, across in (('road dash across', True), ('road dash along', False)):
         s.thing(name, [Layer(paint(across), 'floor')], 0, open_=((0, 0),), grounds=('asphalt',))
     props(s, streets, ('street lamp', 'bench', 'parasol table', 'flower tub', 'town sign'))
+    rock_boulder(s)
     return s, ('Ambrette and Cyllage: white houses under blue tiles, houses cut into the cliff (their backs go against a rock wall), aquarium, fossil laboratory, '
                'sea hotel, bicycle shop; soft grey slabs (#), asphalt (r) with painted dashes, tan earth (q), white rail (=), a pale gravel road (g). A thing by its plain name stands on '
                'the lawn, or on the first ground it has; "x on asphalt", "x on earth".')
