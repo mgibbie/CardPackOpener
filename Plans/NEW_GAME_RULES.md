@@ -76,6 +76,8 @@ rules engine, pure: `view()` / `label()`), `js/save.js` (run + device replays), 
   bet widget and the player's "riding" badge by itself.
 
 ## 5. The rest of a new game's checklist
+- **Fun**: the plan has a row for each of the twenty mechanics in `Plans/FUN_MECHANICS.md` (owner, 2026-12-29), and
+  each is checked in the running game before it ships.
 - `overworld/tests/game_rules.mjs`: its row (copy Pears', change the names); `game_rules_test.mjs` passes.
 - `overworld/tests/select-changed.mjs` `LANES`: its row (paths, suite-name pattern, 1–3 boot suites).
 - The home page tile (`index.html`), `sitemap.xml`, `site/topbar.js`'s analytics label.
