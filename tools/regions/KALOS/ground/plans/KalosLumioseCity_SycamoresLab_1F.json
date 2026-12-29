@@ -1,0 +1,51 @@
+{
+ "name": "KalosLumioseCity_SycamoresLab_1F",
+ "about": "The hall of the professor's old house: four golden frames with the known MEGA EVOLUTIONS along the wall, a dark stone on a stand below them, and a reading corner behind two bookcases",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosLaboratory", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {"what": "picture of a mega dragon", "x": 2, "y": 0, "name": "picture-dragon"},
+  {"what": "picture of a mega turtle", "x": 5, "y": 0, "name": "picture-turtle"},
+  {"what": "sign of Mega Evolution", "x": 8, "y": 0, "name": "mega-sign"},
+  {"what": "picture of a mega flower", "x": 11, "y": 0, "name": "picture-flower"},
+  {"what": "stairs up", "x": 14, "y": 0, "name": "stairs-up"},
+  {"what": "meteorite", "x": 8, "y": 4, "name": "mega-stone"},
+  {"what": "plant by the wall", "x": 0, "y": 1},
+  {"what": "low bookcase", "x": 0, "y": 5},
+  {"what": "low bookcase", "x": 2, "y": 5},
+  {"what": "table with a laptop", "x": 1, "y": 8},
+  {"what": "stool", "x": 3, "y": 8},
+  {"what": "stool", "x": 0, "y": 9},
+  {"what": "stack of boxes", "x": 0, "y": 10},
+  {"what": "bin", "x": 1, "y": 11},
+  {"what": "drawing table", "x": 15, "y": 5, "name": "drawing-table"},
+  {"what": "stool", "x": 14, "y": 6},
+  {"what": "table with a laptop", "x": 12, "y": 8, "name": "reception"},
+  {"what": "stool", "x": 13, "y": 7},
+  {"what": "plant", "x": 7, "y": 10},
+  {"what": "plant", "x": 10, "y": 10},
+  {"what": "plant", "x": 16, "y": 10},
+  {"what": "mat", "x": 8, "y": 11, "name": "mat"}
+ ],
+ "people": [
+  {"x": 13, "y": 7, "who": "WOMAN_2", "faces": "down"},
+  {"x": 6, "y": 3, "who": "SINNOH_SCIENTIST_F", "faces": "up"},
+  {"x": 3, "y": 8, "who": "BOY_1", "faces": "left"},
+  {"x": 14, "y": 6, "who": "SCIENTIST_1", "faces": "right"}
+ ],
+ "marks": {"lysandre": [7, 7], "sycamore": [10, 7], "before-the-pictures": [8, 3], "player-stop": [8, 8], "guide": [12, 3]}
+}

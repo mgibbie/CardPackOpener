@@ -1,0 +1,38 @@
+{
+ "name": "KalosLumioseCity_PRVideoStudio",
+ "about": "A stage with a red curtain and a painted sky, one camera and two lamps before it",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "VVVVVVVVVVVVVVV",
+  "VVVVVVVVVVVVVVV",
+  "vvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvv"
+ ],
+ "stamps": [
+  {"what": "stage with a painted sky", "x": 4, "y": 0, "name": "stage"},
+  {"what": "studio camera", "x": 7, "y": 6, "name": "camera"},
+  {"what": "spotlight", "x": 2, "y": 4},
+  {"what": "spotlight", "x": 12, "y": 4},
+  {"what": "table of screens", "x": 0, "y": 0, "name": "screens"},
+  {"what": "office chair on studio", "x": 1, "y": 3},
+  {"what": "plant by the wall on studio", "x": 14, "y": 1},
+  {"what": "plant on studio", "x": 0, "y": 8},
+  {"what": "office chair on studio", "x": 2, "y": 8},
+  {"what": "office chair on studio", "x": 4, "y": 8},
+  {"what": "studio mat", "x": 12, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 9, "y": 8, "who": "CAMERAMAN", "faces": "up"},
+  {"x": 1, "y": 3, "who": "WOMAN_2", "faces": "up"},
+  {"x": 11, "y": 6, "who": "LASS", "faces": "left"},
+  {"x": 4, "y": 8, "who": "BOY_2", "faces": "up"}
+ ],
+ "marks": {"lens-girl": [11, 6], "before-the-stage": [7, 5], "operator": [9, 8]}
+}

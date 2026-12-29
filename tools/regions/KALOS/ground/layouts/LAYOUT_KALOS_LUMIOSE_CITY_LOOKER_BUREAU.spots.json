@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_LUMIOSE_CITY_LOOKER_BUREAU","spots":{"looker":[7,3],"looker-at-the-board":[8,2],"emma":[10,8],"emma-asleep":[7,8],"mimi":[10,5],"player-stop":[6,6],"fight-player":[5,8],"by-the-sofa":[6,5],"desk":[8,4],"espurrs-bed":[11,5],"sofa":[3,5],"table":[8,8]},"doors":{"mat":{"at":[[5,9],[6,9]],"from":"down"}},"areas":{"board-of-clues":[5,2,10,2]},"edges":{}}

@@ -1,0 +1,34 @@
+{
+ "name": "KalosLumioseCity_CafesOffice_1F",
+ "about": "A narrow entrance: the lift straight ahead, a porter behind his counter in a lodge of his own, and a gold ball under glass that the cafés won together",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "WWWWWWWIWWWWW",
+  "WWWWWWWIWWWWW",
+  ".......I.....",
+  ".......W.....",
+  ".......W.....",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "stairs up", "x": 0, "y": 0, "name": "stairs-up"},
+  {"what": "lift", "x": 3, "y": 0},
+  {"what": "water cooler", "x": 6, "y": 1},
+  {"what": "noticeboard", "x": 9, "y": 0, "name": "board-of-names"},
+  {"what": "clock", "x": 12, "y": 0},
+  {"what": "reception desk", "x": 8, "y": 3, "name": "desk"},
+  {"what": "gold ball under glass", "x": 11, "y": 6},
+  {"what": "bench", "x": 7, "y": 7},
+  {"what": "plant at the left wall", "x": 0, "y": 7},
+  {"what": "mat", "x": 3, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 10, "y": 3, "who": "SINNOH_GENTLEMAN", "faces": "down"},
+  {"x": 10, "y": 7, "who": "WOMAN_5", "faces": "right"}
+ ],
+ "marks": {"porter": [10, 3], "desk-front": [10, 5], "before-the-lift": [3, 2]}
+}

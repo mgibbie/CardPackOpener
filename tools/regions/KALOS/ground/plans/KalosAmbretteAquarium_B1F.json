@@ -1,0 +1,71 @@
+{
+ "name": "KalosAmbretteAquarium_B1F",
+ "about": "the lower hall: a tunnel of glass through the sea, fish over and under it, and a back door to the beach",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosAquarium", "Building"],
+ "plan": [
+  "AAAAAADwzzzzzzzzzzzzzzwDDDDDDD",
+  "AAAAAADwzzzzzzzzzzzzzzwDDDDDDD",
+  "AAAAAAfuzzzzzzzzzzzzzzufffffff",
+  "AAAAAAfuzzzzzzzzzzzzzzufffffff",
+  "fffffffuzzzzzzzzzzzzzzufffffff",
+  "fffffffuzzzzzzzzzzzzzzufffffff",
+  "fffffffuuuuuuuuuuuuuuuufffffff",
+  "fffffffuuuuuuuuuuuuuuuufffffff",
+  "fffffffuuuuuuuuuuuuuuuufffffff",
+  "fffffffuzzzzzzzzzzzzzzufffffff",
+  "fffffffuzzzzzzzzzzzzzzufffffff",
+  "fffffffuzzzzzzzzzzzzzzufffffff",
+  "fffffffuzzzzzzzzzzzzzzufffffff",
+  "fffffffuzzzzzzzzzzzzzzufffffff"
+ ],
+ "stamps": [
+  {"what": "stairs up on deep", "x": 26, "y": 0, "name": "stairs-up"},
+  {"what": "mat", "x": 2, "y": 13, "name": "back-door"},
+  {"what": "jellyfish", "x": 1, "y": 1},
+  {"what": "jellyfish", "x": 3, "y": 1},
+  {"what": "seaweed", "x": 4, "y": 2},
+  {"what": "rocks and a star", "x": 1, "y": 3},
+  {"what": "plate on deep", "x": 6, "y": 1},
+  {"what": "seat on deep", "x": 2, "y": 5},
+  {"what": "seat on deep", "x": 3, "y": 5},
+  {"what": "round tank on deep", "x": 0, "y": 7},
+  {"what": "plant on deep", "x": 0, "y": 12},
+  {"what": "plant on deep", "x": 5, "y": 12},
+  {"what": "rib of the tunnel", "x": 9, "y": 6},
+  {"what": "rib of the tunnel", "x": 12, "y": 6},
+  {"what": "rib of the tunnel", "x": 15, "y": 6},
+  {"what": "rib of the tunnel", "x": 18, "y": 6},
+  {"what": "great ray on sea", "x": 12, "y": 2},
+  {"what": "shoal of blue fish on sea", "x": 9, "y": 1},
+  {"what": "coral on sea", "x": 19, "y": 3},
+  {"what": "coral on sea", "x": 9, "y": 11},
+  {"what": "rocks and a star on sea", "x": 16, "y": 11},
+  {"what": "red carp on sea", "x": 13, "y": 10},
+  {"what": "pink hearts on sea", "x": 18, "y": 1},
+  {"what": "seaweed on sea", "x": 20, "y": 10},
+  {"what": "jellyfish on sea", "x": 12, "y": 12},
+  {"what": "plate on deep", "x": 24, "y": 1},
+  {"what": "pool of sea stars on deep", "x": 25, "y": 8},
+  {"what": "seat on deep", "x": 24, "y": 9},
+  {"what": "seat on deep", "x": 26, "y": 11},
+  {"what": "seat on deep", "x": 27, "y": 11},
+  {"what": "plant on deep", "x": 29, "y": 12},
+  {"what": "plant on deep", "x": 23, "y": 12}
+ ],
+ "people": [
+  {"x": 4, "y": 8, "who": "FISHERMAN", "faces": "left"},
+  {"x": 13, "y": 7, "who": "LITTLE_GIRL", "faces": "up"},
+  {"x": 24, "y": 5, "who": "WOMAN_2", "faces": "left"}
+ ],
+ "rooms": [
+  {"name": "jelly-room", "box": [0, 0, 6, 13], "thing": "a tank of jellyfish, a round tank and the back door to the beach"},
+  {"name": "glass-tunnel", "box": [7, 0, 22, 13], "thing": "the tunnel of glass with the sea on both sides"},
+  {"name": "star-room", "box": [23, 0, 29, 13], "thing": "the stairs and a pool of stars to rest at"}
+ ],
+ "marks": {
+  "old-rod-man": [4, 8],
+  "tunnel-child": [13, 7],
+  "deep-visitor": [24, 5]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "name": "KalosShabboneauCastle_1F",
+ "about": "The bare hall of the old castle: pale squares on the wall where pictures hung, a carpet that leads to nothing, a table without chairs and one glass case that nobody sold",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosKeep", "Building"],
+ "plan": [
+  "BBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBB",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbrrrbbbbbbb",
+  "bbbbbbbrrrbbbbbbb",
+  "bbbbbbbrrrbbbbbbb",
+  "bbbbbbbrrrbbbbbbb",
+  "bbbbbbbrrrbbbbbbb",
+  "bbbbbbbrrrbbbbbbb",
+  "bbbbbbbrrrbbbbbbb",
+  "bbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "stairs up on stone", "x": 14, "y": 0, "name": "stairs-up"},
+  {"what": "wide mat", "x": 7, "y": 11, "name": "mat"},
+  {"what": "stone column", "x": 4, "y": 3},
+  {"what": "stone column", "x": 12, "y": 3},
+  {"what": "stone column", "x": 4, "y": 7},
+  {"what": "stone column", "x": 12, "y": 7},
+  {"what": "bare table", "x": 0, "y": 5},
+  {"what": "chest on stone", "x": 0, "y": 9},
+  {"what": "bare table", "x": 14, "y": 9},
+  {"what": "armour on stone", "x": 0, "y": 1},
+  {"what": "pale square", "x": 1, "y": 0},
+  {"what": "arrow slit", "x": 3, "y": 0},
+  {"what": "faded tapestry", "x": 4, "y": 0},
+  {"what": "wide pale square", "x": 7, "y": 0},
+  {"what": "pale square", "x": 11, "y": 0},
+  {"what": "arrow slit", "x": 13, "y": 0},
+  {"what": "candles on stone", "x": 6, "y": 2},
+  {"what": "candles on stone", "x": 10, "y": 2},
+  {"what": "glass case on stone", "x": 14, "y": 5}
+ ],
+ "people": [
+  {"x": 2, "y": 4, "who": "OLD_MAN", "faces": "down"}
+ ],
+ "marks": {
+  "shauna": [13, 7],
+  "black-belt": [7, 7],
+  "runner-comes-in": [8, 10],
+  "glass-case": [14, 7],
+  "lord": [2, 4]
+ }
+}

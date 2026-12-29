@@ -1,0 +1,104 @@
+{
+ "name": "KalosBerryField",
+ "about": "A berry farm south of Route 7: a fenced field with six beds of soft brown soil, six rows of six berry plants in all, the farmhouse with its well, and two compost bays against a fence",
+ "kind": "wild place",
+ "sheet": ["hoenn", "KalosCastle"],
+ "plan": [
+  "TTTTTTTTTTTTnsssnnTTTTTTTTTTTT",
+  "TTTTTTTTTTTTnsssnnTTTTTTTTTTTT",
+  "TTTTTT.......ssss.........TTTT",
+  "TTTTTT..fff..ssssss...f.f.TTTT",
+  "TT.......ff....sssss..ff....TT",
+  "TT================sss......fTT",
+  "TT=..............=ssss.....fTT",
+  "TT=dddd.dddd.dddd=ssss......TT",
+  "TT=dddd.dddd.dddd=ssss......TT",
+  "TT=dddd.dddd.dddd.ssss......TT",
+  "TT=dddd.dddd.dddd.sssssssss.TT",
+  "TT=...............ssssssss..TT",
+  "TT=..............=..ssssss..TT",
+  "TT=dddd.dddd.dddd=..........TT",
+  "TT=dddd.dddd.dddd=.=========TT",
+  "TT=dddd.dddd.dddd=.=ddd=ddd=TT",
+  "TT=dddd.dddd.dddd=.=ddd=ddd=TT",
+  "TT=..............=.=ddd=ddd=TT",
+  "TT.===============..........TT",
+  "TT...fff.,,,,,,,............TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "exits": [
+  {"side": "up", "from": 13, "to": 15}
+ ],
+ "stamps": [
+  {"what": "stone cottage", "door": [24, 9], "name": "farmhouse-door"},
+  {"what": "well", "x": 26, "y": 11},
+  {"what": "flower tub", "x": 27, "y": 9},
+  {"what": "round bush", "x": 12, "y": 2},
+  {"what": "cone bush", "x": 20, "y": 2},
+  {"what": "cone bush", "x": 6, "y": 2},
+  {"what": "round bush", "x": 16, "y": 19},
+  {"what": "round bush", "x": 3, "y": 19},
+  {"what": "round bush", "x": 27, "y": 7}
+ ],
+ "signs": [
+  {"x": 19, "y": 3, "board": "wooden sign", "name": "field-sign"}
+ ],
+ "items": [
+  {"x": 3, "y": 17, "item": "MIRACLE_SEED"}
+ ],
+ "berries": [
+  {"x": 4, "y": 7},
+  {"x": 5, "y": 7},
+  {"x": 9, "y": 7},
+  {"x": 10, "y": 7},
+  {"x": 14, "y": 7},
+  {"x": 15, "y": 7},
+  {"x": 4, "y": 8},
+  {"x": 5, "y": 8},
+  {"x": 9, "y": 8},
+  {"x": 10, "y": 8},
+  {"x": 14, "y": 8},
+  {"x": 15, "y": 8},
+  {"x": 4, "y": 9},
+  {"x": 5, "y": 9},
+  {"x": 9, "y": 9},
+  {"x": 10, "y": 9},
+  {"x": 14, "y": 9},
+  {"x": 15, "y": 9},
+  {"x": 4, "y": 13},
+  {"x": 5, "y": 13},
+  {"x": 9, "y": 13},
+  {"x": 10, "y": 13},
+  {"x": 14, "y": 13},
+  {"x": 15, "y": 13},
+  {"x": 4, "y": 14},
+  {"x": 5, "y": 14},
+  {"x": 9, "y": 14},
+  {"x": 10, "y": 14},
+  {"x": 14, "y": 14},
+  {"x": 15, "y": 14},
+  {"x": 4, "y": 15},
+  {"x": 5, "y": 15},
+  {"x": 9, "y": 15},
+  {"x": 10, "y": 15},
+  {"x": 14, "y": 15},
+  {"x": 15, "y": 15}
+ ],
+ "people": [
+  {"x": 22, "y": 12, "who": "WOMAN_2", "faces": "down"},
+  {"x": 23, "y": 18, "who": "MAN_4", "faces": "up"}
+ ],
+ "marks": {
+  "farm-woman": [22, 12],
+  "compost-man": [23, 18],
+  "compost-left": [21, 17],
+  "compost-right": [25, 17],
+  "sprinklotad": [10, 11],
+  "field-gate": [17, 10],
+  "well": [25, 12]
+ },
+ "areas": {
+  "field": [3, 6, 16, 17]
+ }
+}

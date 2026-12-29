@@ -1,0 +1,37 @@
+{
+ "name": "KalosPrismTower_1F",
+ "about": "The foot of the tower: lines of light in the steel floor lead to the lift, brass posts and lamps on both sides",
+ "kind": "gym",
+ "sheet": ["hoenn", "KalosPrism", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M.............M",
+  "M......l......M",
+  "M......l......M",
+  "M..lllllllll..M",
+  "M......l......M",
+  "M......l......M",
+  "M......l......M",
+  "MMMMMM..MMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 11, "name": "mat"},
+  {"what": "lift door", "x": 6, "y": 1, "name": "stairs-up"},
+  {"what": "plan of the tower", "x": 3, "y": 2},
+  {"what": "plan of the tower", "x": 10, "y": 2},
+  {"what": "brass post", "x": 5, "y": 5},
+  {"what": "brass post", "x": 9, "y": 5},
+  {"what": "bench", "x": 1, "y": 5},
+  {"what": "bench", "x": 11, "y": 5},
+  {"what": "spot-light", "x": 2, "y": 8},
+  {"what": "spot-light", "x": 11, "y": 8}
+ ],
+ "people": [
+  {"x": 8, "y": 4, "who": "LITTLE_GIRL", "faces": "left"},
+  {"x": 4, "y": 9, "who": "GENTLEMAN", "faces": "up"}
+ ],
+ "marks": {"bonnie": [7, 4], "bonnie-aside": [8, 4], "guide": [4, 9], "looker-ticket": [13, 10], "player-stop": [7, 6], "before-the-plan": [3, 4]}
+}

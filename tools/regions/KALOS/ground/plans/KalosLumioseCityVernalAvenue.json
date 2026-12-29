@@ -1,0 +1,326 @@
+{
+ "name": "KalosLumioseCityVernalAvenue",
+ "about": "Vernal Avenue: shop windows under striped awnings on both sides of a street of setts that sways between them; Boutique Couture and the salon on the left, the stone shop and a herbalist with her flower boxes on the right, the way to the tower at the top",
+ "kind": "city",
+ "sheet": ["hoenn", "KalosLumiose"],
+ "plan": [
+  "nnnnnnnnnnnnnn######nnnnnnnnnnnnnn",
+  "nnnnnn######nn######nn.fffffnnnnnn",
+  "###############rrrr############nnn",
+  "###############rrrr############nnn",
+  "###############rrrr############nnn",
+  "##############rrrrr############nnn",
+  "##############rrrrr############..n",
+  "##############rrrrr############ffn",
+  "#############rrrrrr############ffn",
+  "#############rrrrrr############ffn",
+  "#############rrrrrr############..n",
+  "n############rnnnrr############..n",
+  "n############rnnnrr############..n",
+  "#############rfffrr###ffffff###..n",
+  "n############rrrrrr###nnffff#####n",
+  "n############rrrrrr##############n",
+  "#############rrrrrr###############",
+  "##########nn##rrrrr###############",
+  "##########nn##rrrrrr##############",
+  "##########ff###rrrrr##############",
+  "##########ff###rrrrr##############",
+  "##########ff###rrrrr##############",
+  "###############rrrrr##############",
+  "###############rrrrr##############",
+  "###############rrrrr#############n",
+  "###############rrrrr#############n",
+  "###############rrrr###############",
+  "###############rrrr###############",
+  "##################################",
+  "##################################"
+ ],
+ "exits": [
+  {"side": "up", "from": 15, "to": 18},
+  {"side": "down", "from": 15, "to": 18}
+ ],
+ "things": {
+  "house with red shop windows, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 611, 610, 611, 612],
+    [613, 614, 614, 614, 614, 615],
+    [644, 645, 645, 645, 645, 646],
+    [634, 635, 636, 637, 636, 648]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "tall shop, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 611, 610, 611, 612],
+    [609, 610, 611, 610, 611, 612],
+    [613, 614, 614, 614, 614, 615],
+    [631, 632, 632, 632, 632, 633],
+    [634, 635, 636, 637, 638, 639]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ],
+   "door": [4, 9]
+  },
+  "narrow low house with blue shop windows, shut behind": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600],
+    [601, 602, 603, 604],
+    [605, 606, 607, 608],
+    [613, 614, 614, 615],
+    [631, 632, 632, 633],
+    [634, 635, 636, 648]
+   ],
+   "solid": [
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "plain shop, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 611, 610, 611, 612],
+    [613, 614, 614, 614, 614, 615],
+    [631, 632, 632, 632, 632, 633],
+    [634, 635, 636, 637, 638, 639]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ],
+   "door": [4, 8]
+  },
+  "low shop, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [613, 614, 614, 614, 614, 615],
+    [631, 632, 632, 632, 632, 633],
+    [634, 635, 636, 637, 638, 639]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ],
+   "door": [4, 7]
+  },
+  "roof of the next street, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "narrow roof of the next street, shut behind": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600]
+   ],
+   "solid": [
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "corner roof of the next street, 4 rows, shut behind": {
+   "ids": [
+    [null, 697, 698, null],
+    [699, 700, 701, 702],
+    [703, 704, 705, 706],
+    [707, 708, 709, 710]
+   ],
+   "solid": [
+    [0, 1, 1, 0],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  }
+ },
+ "stamps": [
+  {"what": "house with red shop windows, shut behind", "x": 0, "y": 2},
+  {"what": "tall shop, shut behind", "x": 6, "y": 1, "name": "boutique-couture-door"},
+  {"what": "narrow low house with blue shop windows, shut behind", "x": 0, "y": 17},
+  {"what": "plain shop, shut behind", "x": 4, "y": 16, "name": "friseur-furfrou-door"},
+  {"what": "narrow low house with blue shop windows, shut behind", "x": 21, "y": 2},
+  {"what": "low shop, shut behind", "x": 25, "y": 2, "name": "stone-emporium-door"},
+  {"what": "low shop, shut behind", "x": 22, "y": 16, "name": "herboriste-door"},
+  {"what": "house with red shop windows, shut behind", "x": 28, "y": 15},
+  {"what": "roof of the next street, shut behind", "x": 0, "y": 27},
+  {"what": "narrow roof of the next street, shut behind", "x": 6, "y": 27},
+  {"what": "narrow roof of the next street, shut behind", "x": 10, "y": 27},
+  {"what": "corner roof of the next street, 4 rows, shut behind", "x": 20, "y": 26},
+  {"what": "narrow roof of the next street, shut behind", "x": 24, "y": 27},
+  {"what": "roof of the next street, shut behind", "x": 28, "y": 27},
+  {"what": "street lamp", "x": 13, "y": 3},
+  {"what": "street lamp", "x": 19, "y": 3},
+  {"what": "street lamp", "x": 12, "y": 8},
+  {"what": "street lamp", "x": 19, "y": 11},
+  {"what": "street lamp", "x": 12, "y": 15},
+  {"what": "street lamp", "x": 20, "y": 16},
+  {"what": "street lamp", "x": 13, "y": 21},
+  {"what": "street lamp", "x": 20, "y": 22},
+  {"what": "street lamp", "x": 14, "y": 25},
+  {
+   "what": "plane tree",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "what": "plane tree",
+   "x": 29,
+   "y": 11
+  },
+  {"what": "parasol table", "x": 2, "y": 11},
+  {"what": "parasol table", "x": 25, "y": 10},
+  {"what": "bench", "x": 5, "y": 13},
+  {"what": "bench", "x": 24, "y": 15},
+  {"what": "bench", "x": 28, "y": 25},
+  {"what": "flower tub", "x": 7, "y": 11},
+  {"what": "flower tub", "x": 11, "y": 11},
+  {"what": "flower tub", "x": 22, "y": 10},
+  {"what": "flower tub", "x": 30, "y": 10},
+  {"what": "flower tub", "x": 22, "y": 24},
+  {"what": "flower tub", "x": 27, "y": 24},
+  {"what": "flower tub", "x": 11, "y": 23},
+  {"what": "flower tub", "x": 5, "y": 25},
+  {
+   "what": "planter pink",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "what": "planter pink",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "what": "planter pink",
+   "x": 23,
+   "y": 24
+  },
+  {
+   "what": "planter pink",
+   "x": 24,
+   "y": 24
+  },
+  {
+   "what": "planter pink",
+   "x": 31,
+   "y": 24
+  },
+  {
+   "what": "planter pink",
+   "x": 32,
+   "y": 24
+  },
+  {
+   "what": "planter pink",
+   "x": 1,
+   "y": 25
+  },
+  {
+   "what": "planter pink",
+   "x": 2,
+   "y": 25
+  },
+  {
+   "what": "planter pink",
+   "x": 14,
+   "y": 29
+  }
+ ],
+ "signs": [
+  {"x": 13, "y": 26, "board": "sign", "name": "vernal-avenue-sign"},
+  {"x": 12, "y": 11, "board": "sign", "name": "boutique-sign"},
+  {"x": 21, "y": 24, "board": "sign", "name": "herboriste-sign"},
+  {"x": 13, "y": 5, "board": "sign", "name": "centrico-plaza-sign"}
+ ],
+ "people": [
+  {"x": 11, "y": 12, "who": "GENTLEMAN", "faces": "down"},
+  {"x": 6, "y": 12, "who": "BEAUTY", "faces": "up"},
+  {"x": 27, "y": 10, "who": "HIKER", "faces": "up"},
+  {"x": 25, "y": 25, "who": "OLD_WOMAN", "faces": "up"},
+  {"x": 16, "y": 17, "who": "LASS", "moves": "wander_up_and_down"},
+  {"x": 6, "y": 26, "who": "POKEFAN_F", "faces": "up"},
+  {"x": 16, "y": 6, "who": "BOY_1", "faces": "up"}
+ ],
+ "marks": {
+  "guard-of-the-boutique": [11, 12],
+  "lady-at-the-window": [6, 12],
+  "stone-collector": [27, 10],
+  "woman-of-the-herbs": [25, 25],
+  "lass": [16, 17],
+  "woman-with-a-furfrou": [6, 26],
+  "boy-looking-at-the-tower": [16, 6],
+  "boutique-front": [10, 11],
+  "clemont-meeting": [17, 25]
+ },
+ "areas": {
+  "way-to-centrico-plaza": [15, 1, 18, 2],
+  "way-to-south-boulevard": [15, 27, 18, 28]
+ }
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_LUMIOSE_CITY_BLACK_OFFICE_2F","spots":{"girl-start":[3,3],"girl-end":[3,8],"player-stop":[9,3],"under-the-lamp":[11,5],"behind-you":[11,2],"lamp":[11,4]},"doors":{"stairs-down":{"at":[[10,1]],"from":"up"},"stairs-up":{"at":[[1,1]],"from":"up"}},"areas":{"glide":[3,3,3,8]},"edges":{}}

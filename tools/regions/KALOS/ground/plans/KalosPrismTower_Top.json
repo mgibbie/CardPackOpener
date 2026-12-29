@@ -1,0 +1,42 @@
+{
+ "name": "KalosPrismTower_Top",
+ "about": "A workshop above the city: three walls of glass, a machine half made, coils that crackle, and a window in the floor",
+ "kind": "gym",
+ "sheet": ["hoenn", "KalosPrism", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWM",
+  "M...............M",
+  "M...............M",
+  "M...............M",
+  "M...............M",
+  "M...............M",
+  "M...............M",
+  "M....ggggggg....M",
+  "M....ggggggg....M",
+  "M....ggggggg....M",
+  "M...............M",
+  "MMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "glass wall, the city below", "x": 1, "y": 1},
+  {"what": "glass wall, the city below", "x": 6, "y": 1},
+  {"what": "glass wall, the city below", "x": 11, "y": 1},
+  {"what": "leader's place", "x": 6, "y": 6, "name": "leaders-place"},
+  {"what": "workbench", "x": 1, "y": 6},
+  {"what": "machine in the making", "x": 12, "y": 6},
+  {"what": "coil that crackles", "x": 2, "y": 9},
+  {"what": "coil that crackles", "x": 13, "y": 9},
+  {"what": "cogs on the floor", "x": 1, "y": 13},
+  {"what": "cogs on the floor", "x": 5, "y": 5},
+  {"what": "lift that goes down", "x": 13, "y": 12, "name": "stairs-down"}
+ ],
+ "people": [
+  {"x": 8, "y": 7, "who": "LEADER", "faces": "down"},
+  {"x": 4, "y": 8, "who": "LITTLE_GIRL", "faces": "right"}
+ ],
+ "marks": {"clemont": [8, 7], "player": [8, 10], "bonnie": [4, 8], "at-the-window": [8, 5], "at-the-bench": [2, 8]}
+}

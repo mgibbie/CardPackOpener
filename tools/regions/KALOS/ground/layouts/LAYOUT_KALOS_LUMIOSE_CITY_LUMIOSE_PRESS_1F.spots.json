@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_LUMIOSE_CITY_LUMIOSE_PRESS_1F","spots":{"clerk":[2,5],"desk-front":[2,7],"before-the-front-page":[7,2],"alexa":[7,6],"by-the-door":[7,8],"front-page":[7,1],"desk":[2,6]},"doors":{"stairs-up":{"at":[[12,1]],"from":"up"},"mat":{"at":[[7,9],[8,9]],"from":"down"}},"areas":{},"edges":{}}

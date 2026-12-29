@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_PRISM_TOWER_1F","spots":{"bonnie":[7,4],"bonnie-aside":[8,4],"guide":[4,9],"looker-ticket":[13,10],"player-stop":[7,6],"before-the-plan":[3,4]},"doors":{"mat":{"at":[[6,11],[7,11]],"from":"down"},"stairs-up":{"at":[[7,3]],"from":"up"}},"areas":{},"edges":{}}

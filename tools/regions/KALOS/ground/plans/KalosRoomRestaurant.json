@@ -1,0 +1,46 @@
+{
+ "name": "KalosRoomRestaurant",
+ "about": "A dining room with a ladder and a pail of fresh paint by the wall, patched cloths on two tables, and one laid table with candles on a red carpet",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosCafe", "Building"],
+ "plan": [
+  "YYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYY",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "cccccrrrrrrcccc",
+  "cccccrrrrrrcccc",
+  "cccccrrrrrrcccc",
+  "cccccrrrrrrcccc",
+  "cccccrrrrrrcccc",
+  "ccccccccccccccc"
+ ],
+ "stamps": [
+  {"what": "window on restaurant", "x": 1, "y": 0},
+  {"what": "sideboard on restaurant", "x": 4, "y": 0},
+  {"what": "picture on restaurant", "x": 6, "y": 0},
+  {"what": "window on restaurant", "x": 8, "y": 0},
+  {"what": "wine rack", "x": 11, "y": 0},
+  {"what": "ladder and paint", "x": 13, "y": 0, "name": "ladder"},
+  {"what": "table with candles on carpet", "x": 7, "y": 5, "name": "grand-table"},
+  {"what": "chair, faces right on carpet", "x": 6, "y": 6},
+  {"what": "chair, faces left on carpet", "x": 9, "y": 6},
+  {"what": "table with a patched cloth", "x": 1, "y": 3},
+  {"what": "chair, faces right on restaurant", "x": 0, "y": 4},
+  {"what": "chair, faces left on restaurant", "x": 3, "y": 4},
+  {"what": "table with a patched cloth", "x": 1, "y": 7},
+  {"what": "chair, faces right on restaurant", "x": 0, "y": 8},
+  {"what": "chair, faces left on restaurant", "x": 3, "y": 8},
+  {"what": "table with a white cloth", "x": 12, "y": 5},
+  {"what": "chair, faces right on restaurant", "x": 11, "y": 6},
+  {"what": "chair, faces left on restaurant", "x": 14, "y": 6},
+  {"what": "plant on restaurant", "x": 14, "y": 8},
+  {"what": "mat for the restaurant", "x": 7, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 5, "y": 3, "who": "SINNOH_WAITER", "faces": "down"},
+  {"x": 0, "y": 4, "who": "OLD_WOMAN", "faces": "right"},
+  {"x": 11, "y": 6, "who": "GENTLEMAN", "faces": "right"}
+ ],
+ "marks": {"waiter": [5, 3], "seat": [6, 6], "cook-1": [9, 6], "cook-2": [9, 4], "cook-3": [5, 5], "cook-4": [10, 7], "cook-5": [7, 3], "by-the-door": [8, 8]}
+}

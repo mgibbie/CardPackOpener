@@ -1,0 +1,80 @@
+{
+ "name": "KalosShabboneauCastle",
+ "about": "Shabboneau Castle: a small proud castle of grey stone on an island in its moat, a drawbridge, a bare court whose hedge has gaps, and a short walk round the moat to a well under the trees",
+ "kind": "wild place",
+ "sheet": ["hoenn", "KalosCastle"],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT.ccccccccccccccccc..TTTTTT",
+  "TTTTccccccccccccccccccc.TTTTTT",
+  "TT.ccc...hhhh........ccc..TTTT",
+  "TT.ccch.f.........ff.ccc..TTTT",
+  "TT.ccchff............ccc..TTTT",
+  "TT.ccch..............cccf.TTTT",
+  "TTfccc...............cccffTTTT",
+  "TTfccc...............ccc..TTTT",
+  "TT.ccc..............hccc....TT",
+  "TT.ccch...........ffhccc....TT",
+  "TT.ccch............fhccc....TT",
+  "TT.ccch..............ccc....TT",
+  "TT.ccc...rrrrrrrrr...ccc....TT",
+  "TTfccc....rrrrrrr....cccsss.TT",
+  "TT.cccccccccccccccccccccss..TT",
+  "TT..ccccccccccccccccccccss..TT",
+  "TTTT.cccccccccccccccccc.ssffTT",
+  "TTTT..ff....sss...sssssss...TT",
+  "TTTTTT.f....ssssssssssssTTTTTT",
+  "TTTTTT......sssssss.....TTTTTT",
+  "TTTTTTTTTTTTsssnTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTsssnTTTTTTTTTTTTTT"
+ ],
+ "exits": [
+  {"side": "down", "from": 12, "to": 14}
+ ],
+ "stamps": [
+  {"what": "castle", "door": [13, 13], "name": "castle-door"},
+  {"what": "drawbridge deck on water", "x": 12, "y": 16},
+  {"what": "drawbridge deck on water", "x": 12, "y": 17},
+  {"what": "drawbridge deck on water", "x": 12, "y": 18},
+  {"what": "drawbridge foot", "x": 12, "y": 19},
+  {"what": "cone bush", "x": 8, "y": 13},
+  {"what": "cone bush", "x": 18, "y": 13},
+  {"what": "flower tub", "x": 11, "y": 19},
+  {"what": "street lamp", "x": 9, "y": 19},
+  {"what": "well", "x": 25, "y": 12},
+  {"what": "round bush", "x": 6, "y": 4},
+  {"what": "round bush", "x": 6, "y": 8},
+  {"what": "boulder", "x": 7, "y": 10},
+  {"what": "round bush", "x": 6, "y": 14},
+  {"what": "round bush", "x": 20, "y": 4},
+  {"what": "round bush", "x": 20, "y": 13},
+  {"what": "boulder", "x": 19, "y": 8},
+  {"what": "round bush", "x": 8, "y": 4},
+  {"what": "round bush", "x": 13, "y": 4},
+  {"what": "flower tub", "x": 27, "y": 15},
+  {"what": "cone bush", "x": 25, "y": 9},
+  {"what": "boulder", "x": 8, "y": 20},
+  {"what": "round bush", "x": 2, "y": 17},
+  {"what": "round bush", "x": 2, "y": 11},
+  {"what": "round bush", "x": 24, "y": 10},
+  {"what": "boulder", "x": 27, "y": 17}
+ ],
+ "signs": [
+  {"x": 15, "y": 19, "board": "town sign", "name": "castle-sign"}
+ ],
+ "people": [
+  {"x": 24, "y": 16, "who": "OLD_MAN", "faces": "left"},
+  {"x": 10, "y": 21, "who": "WOMAN_5", "faces": "right"},
+  {"x": 11, "y": 15, "who": "MAN_3", "faces": "right"}
+ ],
+ "marks": {
+  "drawbridge": [13, 17],
+  "court": [13, 15],
+  "before-the-door": [13, 14],
+  "old-man-at-the-moat": [24, 16],
+  "visitor": [10, 21],
+  "man-in-the-court": [11, 15],
+  "well": [25, 15]
+ }
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_ROOM_HOTEL_ROOMS","spots":{"west-room":[1,4],"middle-room":[7,4],"east-room":[10,4],"guest-west":[3,3],"guest-middle":[8,3],"guest-east":[13,4],"corridor":[7,8]},"doors":{"stairs":{"at":[[5,7]],"from":"up"}},"areas":{},"edges":{}}

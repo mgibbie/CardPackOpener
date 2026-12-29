@@ -1,0 +1,68 @@
+{
+ "name": "KalosLumioseMuseum_3F",
+ "about": "One picture of six gold-framed panels, alone over a gallery; broad wooden stairs and a pink carpet climb to it, and on the wall below hangs a canvas with nothing on it",
+ "kind": "hall",
+ "sheet": ["sinnoh", "LilycoveMuseum", "Building"],
+ "things": {
+  "top of the wall, left": {"ids": [[633, 633, 633, 633, 633, 634], [633, 633, 633, 633, 633, 634], [633, 633, 633, 633, 633, 634], [633, 633, 633, 633, 633, 634], [633, 633, 633, 633, 633, 634], [633, 633, 633, 633, 633, 634], [633, 633, 633, 633, 633, 633], [633, 633, 633, 633, 633, 633]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "top of the wall, right": {"ids": [[632, 633, 633, 633, 633, 633], [632, 633, 633, 633, 633, 633], [632, 633, 633, 633, 633, 633], [632, 633, 633, 633, 633, 633], [632, 633, 633, 633, 633, 633], [632, 633, 633, 633, 633, 633], [633, 633, 633, 633, 633, 633], [633, 633, 633, 633, 633, 633]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "light on the floor, left": {"ids": [[616, 617, 616, 617, 616, 617, 616, 617, 616, 617, 616, 617], [617, 616, 617, 616, 617, 616, 617, 616, 617, 616, 617, 616], [616, 617, 616, 617, 616, 617, 616, 617, 616, 617, 616, 617]], "solid": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]},
+  "light on the floor, right": {"ids": [[616, 617, 616, 617, 616, 617, 616, 617, 616, 617, 616, 617], [617, 616, 617, 616, 617, 616, 617, 616, 617, 616, 617, 616], [616, 617, 616, 617, 616, 617, 616, 617, 616, 617, 616, 617]], "solid": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]},
+  "great picture": {"ids": [[606, 607, 604, 605, 610, 611], [602, 603, 608, 609, 602, 603]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "empty canvas": {"ids": [[600, 601]], "solid": [[1, 1]]}
+ },
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWW.......rrrr.......WWWWWW",
+  "WWWWWW.......rrrr.......WWWWWW",
+  "WWWWWW.......rrrr.......WWWWWW",
+  "WWWWWWeeeeeeeSSSSeeeeeeeWWWWWW",
+  "WWWWWWWWWWWWWSSSSWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWSSSSWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWSSSSWWWWWWWWWWWWW",
+  ".............rrrr.............",
+  ".............rrrr.............",
+  ".............rrrr.............",
+  ".............................."
+ ],
+ "height": [
+  "..............................",
+  "..............................",
+  "..............................",
+  "......111111111111111111......",
+  "......111111111111111111......",
+  "......111111111111111111......",
+  "......1111111....1111111......",
+  "..............................",
+  "..............................",
+  "..............................",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000"
+ ],
+ "stamps": [
+  {"what": "top of the wall, left", "x": 0, "y": 0},
+  {"what": "top of the wall, right", "x": 24, "y": 0},
+  {"what": "great picture", "x": 12, "y": 1},
+  {"what": "statue, right of a door", "x": 9, "y": 2},
+  {"what": "statue, left of a door", "x": 20, "y": 2},
+  {"what": "light on the floor, left", "x": 1, "y": 11},
+  {"what": "light on the floor, right", "x": 17, "y": 11},
+  {"what": "doorway", "x": 2, "y": 8, "name": "stairs-down"},
+  {"what": "statue, right of a door", "x": 11, "y": 9},
+  {"what": "statue, left of a door", "x": 18, "y": 9},
+  {"what": "empty canvas", "x": 24, "y": 8}
+ ],
+ "people": [
+  {"x": 13, "y": 5, "who": "SINNOH_LADY", "faces": "up"},
+  {"x": 25, "y": 11, "who": "SINNOH_ARTIST", "faces": "up"},
+  {"x": 16, "y": 4, "who": "SCHOOL_KID_M", "faces": "up"},
+  {"x": 28, "y": 10, "who": "SINNOH_POLICEMAN", "faces": "left"}
+ ],
+ "areas": {"viewing-carpet": [13, 3, 16, 5]},
+ "marks": {"before-the-picture": [15, 4], "painted-wall": [24, 10], "essentia": [24, 10], "essentia-player": [24, 12], "emma": [20, 11], "looker": [20, 12], "guard": [28, 10]},
+ "reasons": [{"what": "neighbours are in no real map", "why": "the kit has not learned the two real rooms this set was drawn for; every pair here is laid as they lay it"}]
+}
