@@ -23,9 +23,9 @@ home in our four regions, then the regions of generations 5 to 9, then RANSEI.
 | Kalos | Fire Ash (RPG Maker, GBA style, open map files) | 45 or so places: Lumiose, all the gym towns, Routes 4-8, 10-15, 17-22, Parfum Palace, Reflection Cave, Frost Cavern, Terminus Cave |
 | Alola | Fire Ash | 45 or so: Hau'oli, Iki, Paniola, Royal Avenue, Malie, Tapu Village, Seafolk Village, eleven routes, Aether Paradise, the ruins, the Poni Canyon, Mount Lanakila |
 | Galar | Fire Ash | 25 or so: Wyndon, Hammerlocke, Stow-on-Side, Ballonlea, Spikemuth, Wedgehurst, six Wild Area maps, Freezington. Half the towns are missing |
-| Hisui | Golden Crown says it has it (not opened: its download page asks for a person) | Unknown |
+| Hisui | None: built by hand | - |
 | Paldea, Kitakami, Blueberry Academy | None found | Built by hand |
-| Ransei | Radical Ransei (a fan game the owner has) may hold some of it: to be looked at | Unknown |
+| Ransei | None: Radical Ransei does not have it, for all its name. Built by hand. The source game has only its 17 kingdoms, no roads between them, so the routes are **our own invention** | - |
 
 Fire Ash's maps are at exactly twice our tile size, in FireRed's style, so they convert cleanly. They follow the
 cartoon and are bare in places (long blank walls of trees, empty lawns), so they are a **first draft**: each one is
@@ -55,9 +55,10 @@ REGI, the EON pair, DEOXYS, MEW, and Sinnoh's) do not change.
 | 8 | Kalos | Research, convert Fire Ash's maps, correct and dress them, build the missing ones (Vaniville, Aquacorde, Routes 1-3, 9 and 16, Santalune Forest, Ambrette, Glittering Cave, the Tower of Mastery, Azure Bay, the Power Plant, the Lost Hotel, Pokémon Village, Victory Road, the League, Kiloude), then people, battles, story, legends | As stages 2 to 6 |
 | 9 | Alola | The same, with the island trials in place of gyms | The same |
 | 10 | Galar, the Isle of Armor, the Crown Tundra | The same; about half is built by hand | The same |
-| 11 | Hisui | Built round its five nobles; from Golden Crown if its files open, or else by hand | The same |
+| 11 | Hisui | By hand, round its five nobles | The same |
 | 12 | Paldea, Kitakami, the Blueberry Academy | By hand: three paths (gyms, titans, Team Star) | The same |
-| 13 | Ransei | Its 17 kingdoms, each a castle with its warlord. Planned in full when we get there | Its own plan |
+| 13 | Ransei | By hand: its 17 kingdoms, each a castle with its warlord, joined by routes we invent. Planned in full when we get there | Its own plan |
+| 14 | The audit | Every region, KANTO, JOHTO, HOENN and SINNOH among them, held against the games it comes from: each town, route, cave and building that is missing is listed, then built. `Plans/regions/<REGION>.md` keeps the list from the day a region is begun | Nothing on a list without its place, or the reason it has none |
 
 A stage may be more than one PR. Nothing is stacked: each is cut from `main` after the last one is merged.
 
@@ -82,3 +83,5 @@ are and what they bring, wild POKéMON, items, the story scenes in order, and wh
 - Another maker's text goes only where the other regions' text is, never into the public repo. Every source is credited
   in `Plans/ART_CREDITS.md` and in the game.
 - Characters are not redrawn from the newer games: a person with no sprite gets an original one (the `pixel-art` skill).
+- The data site (magepunk-owdata) holds 16,615 files and its host allows 20,000. Unova adds about 1,000; from Kalos on a
+  region's maps are packed together instead of one file each.

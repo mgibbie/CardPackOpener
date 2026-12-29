@@ -49,6 +49,7 @@ const normDir = d => ({ north: 'up', south: 'down', east: 'right', west: 'left' 
 // tile you stand on: the hop clears the wall row below it, so a flood that only
 // steps tile to tile never gets past one (Route 5's yard).
 const MB_JUMP = { 0x38: [1, 0], 0x39: [-1, 0], 0x3A: [0, -1], 0x3B: [0, 1] };
+const STAIRS = { 0xE8: [1, 1], 0xE9: [-1, 1], 0xEA: [1, -1], 0xEB: [-1, -1] };
 const mangle = n => n.replace('gTileset_', '').replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
 	.replace(/([A-Za-z])(\d+)/g, '$1_$2').toLowerCase().replace(/^_/, '').replace(/__/g, '_');
 const SHARED_GRAPHICS = { firered: { SilphCo: 'Condominiums' } };
@@ -229,7 +230,9 @@ function across(m, x, y) {
 	return null;
 }
 // a wall along an edge of the tile itself (engine.js wallBetween): the sides walled off, as bits 1 E, 2 W, 4 N, 8 S
-const sides = (m, x, y) => { const b = behaviorAt(m, x, y), own = m.layout.game !== 'firered'; return b >= 0x30 && b <= 0x37 ? [1, 2, 4, 8, 5, 6, 9, 10][b - 0x30] : own && b === 0xC0 ? 12 : own && b === 0xC1 ? 3 : 0; };
+// (and Crystal's, which UNOVA's layouts carry as a list)
+const listed = m => m.walls ||= new Map((m.layout.side_walls || []).map(([x, y, e]) => [x + ',' + y, e]));
+const sides = (m, x, y) => { if (m.layout.side_walls) return listed(m).get(x + ',' + y) || 0; const b = behaviorAt(m, x, y), own = m.layout.game !== 'firered'; return b >= 0x30 && b <= 0x37 ? [1, 2, 4, 8, 5, 6, 9, 10][b - 0x30] : own && b === 0xC0 ? 12 : own && b === 0xC1 ? 3 : 0; };
 // Heights (overworld/sinnoh_mapfix.js heightBlocks): the height you stand at after a step from (x, y) of `m` at height `e` to
 // (nx, ny) of `n`, the way `d`; or null where the step is up or down a cliff, or through a wall between the two tiles
 export const heightAt = (m, x, y) => (m.layout.map[y]?.[x] ?? 0) >> 12 & 15;
@@ -304,6 +307,9 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 		// one, carries you two tiles that way when the landing is open
 		const hop = MB_JUMP[behaviorAt(m, x, y)];
 		if (hop && walkable(m, x + hop[0] * 2, y + hop[1] * 2)) push(m, x + hop[0] * 2, y + hop[1] * 2);
+		// diagonal stairs (engine.js stairStep), where the way straight on is shut
+		const st = STAIRS[behaviorAt(m, x, y)];
+		if (st && (!walkable(m, x + st[0], y) || heightAfter(m, x, y, e, m, x + st[0], y) == null) && walkable(m, x + st[0] * 2, y + st[1])) push(m, x + st[0] * 2, y + st[1]);
 		for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
 			const jn = x + dx, jm = y + dy;
 			const j = jn >= 0 && jm >= 0 && jn < m.layout.width && jm < m.layout.height ? MB_JUMP[behaviorAt(m, jn, jm)] : null;
@@ -324,7 +330,7 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 	return seen;
 }
 
-const START = { JOHTO: ['MAP_NEW_BARK_TOWN', 13, 6], KANTO: ['MAP_PALLET_TOWN', 6, 8], HOENN: ['MAP_LITTLEROOT_TOWN', 10, 10], SINNOH: ['MAP_SINNOH_TWINLEAF_TOWN', 10, 10] };
+const START = { JOHTO: ['MAP_NEW_BARK_TOWN', 13, 6], KANTO: ['MAP_PALLET_TOWN', 6, 8], HOENN: ['MAP_LITTLEROOT_TOWN', 10, 10], SINNOH: ['MAP_SINNOH_TWINLEAF_TOWN', 10, 10], UNOVA: ['MAP_UNOVA_HUMILAU_CITY', 9, 33] };
 // SINNOH, with everybody who never leaves their cell (no flag, no walking) as solid as they are in play: the maps, doors,
 // people and items that are then out of reach, though the ground runs on to them
 export function shutBehind(start) {
