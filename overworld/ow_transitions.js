@@ -102,6 +102,7 @@ export async function loadMapScripts(stem) {
 		S.mapScripts = { ...scr, ...S.mapScripts };
 		S.mapStrings = { ...str, ...sinnohStrings(pal.map), ...S.mapStrings };
 	}
+	items.scriptsRead(S.mapScripts);
 }
 
 // fire-and-forget: warm the sprites a battle on THIS map would need (party

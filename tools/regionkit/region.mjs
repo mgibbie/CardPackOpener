@@ -36,7 +36,7 @@ export function readRegion(ctx) {
 	const FORMS = {
 		sample() { r.sample = true; },
 		stem(c) { r.stem = c.words(); },
-		arrive(c) { r.arrive = { node: c.node, place: c.words(), spot: c.spot() }; if (c.sym(',')) { if (!c.eat('captain')) c.unknown(); r.arrive.captain = c.spot(); } },
+		arrive(c) { r.arrive = { node: c.node, place: c.words(), spot: c.spot() }; if (c.end) refuse(c.node, 'T2', 'where does the captain of the S.S. ANNE stand, who takes you home? write: arrive PLACE@spot, captain @spot'); if (!c.sym(',') || !c.eat('captain')) c.unknown(); r.arrive.captain = c.spot(); },
 		badges(c) { do { const name = c.words(); if (!name) c.unknown(); r.badges.push({ name, n: r.badges.length + 1 }); } while (c.sym(',')); },
 		music(c) { const k = c.oneOf('town', 'city', 'route', 'sea', 'cave', 'underwater', 'building', 'gym', 'center', 'mart'); if (!k) c.unknown(); r.music[k] = c.of(T.music, 'W5'); },
 		center(c) { r.center = desk(c, 'nurse'); },
@@ -66,7 +66,7 @@ export function readRegion(ctx) {
 		FORMS[row.word](c); if (row.word !== 'places') c.done();
 	});
 	if (!r.places.length) ctx.rep.err(top, 'R1', 'region.txt names no places');
-	if (!r.arrive) ctx.rep.err(top, 'T2', 'region.txt needs a line: arrive PLACE@spot');
+	if (!r.arrive) ctx.rep.err(top, 'T2', 'region.txt needs a line: arrive PLACE@spot, captain @spot');
 	return r;
 }
 export { shown };

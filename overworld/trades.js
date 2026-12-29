@@ -36,6 +36,10 @@ export function forScript(mapName, label) {
 	return key ? { key, ...DATA.trades[key] } : null;
 }
 
+// a trader's own words, when his row has them: `ask` (the offer), `no` (you would rather not), `done` (thanks, and what
+// he says ever after). Without them he says the stock lines.
+export const ownWords = t => ({ ask: t.ask || null, no: t.no || null, done: t.done || null });
+
 // one trade per save; the flag doubles as "already traded" dialogue
 export const flagFor = key => 'trade_done_' + String(key).toLowerCase();
 

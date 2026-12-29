@@ -9,7 +9,7 @@ Write a region in plain text. The kit makes the maps, scripts, teams and names, 
 	node tools/regionkit/cli.mjs tools/regions/UNOVA "Route 1" --write      only that place
 	node tools/regionkit/cli.mjs describe tools/regions/UNOVA "Route 1"
 	node tools/regionkit/cli.mjs spots LAYOUT_SINNOH_ETERNA_CITY_HOUSE1
-	node tools/regionkit/cli.mjs words pictures lass       what there is: pictures music classes items moves species abilities layouts
+	node tools/regionkit/cli.mjs words pictures lass       what there is: pictures music sounds classes items moves species abilities layouts
 
 `spots` draws the ground with its numbers and says what each letter means. A single place is written only when every place it leads to
 is in the game already (or is written with it); write a new region whole the first time.
@@ -33,7 +33,7 @@ A spot is `@12,3`, a name from the ground `@square`, a mark `@west`, or a step f
 ## region.txt
 
 	region UNOVA after SINNOH
-		arrive Harbour@pier                          where you come ashore
+		arrive Harbour@pier, captain @pier+2,0       where you come ashore, and where the captain who sails you home stands
 		badges FIRST BADGE, SECOND BADGE
 		music town MUS_A ; route MUS_B               also city sea cave underwater building gym center mart
 		center ground LAYOUT_X nurse @7,2            the ground of every `use center`
@@ -49,6 +49,8 @@ A spot is `@12,3`, a name from the ground `@square`, a mark `@west`, or a step f
 			Harbour
 			Route 1
 			Far Moor todo                            named, not written yet
+
+The captain of the S.S. ANNE never moves: give him an open tile of his own, beside the landing and never on it, that shuts no way.
 
 ```region
 	picture keeper = policeman ; helper = lass
@@ -188,15 +190,16 @@ Under a state, in a sign, or in a scene. On a `person` line a comma stands befor
 			done "Be good to it."
 ```
 
-The three lines beneath are the trader's own words. Until the engine reads them it says its stock lines, and the kit warns.
+The three lines beneath are the trader's own words; `{player}` works in them, the other three do not. Without them he says the stock lines.
 
 ## Trainers
 
 Only the species, **weakest first**. Levels follow the player and are never written.
+In brackets, each part if you want it: `SPECIES (Ability; Move, Move, Move, Move; holding Item; shiny)`. What you leave out the engine picks.
 
 ```field
 	trainer NELL lass @4,5, faces right, sees 3
-		SHINX, BIDOOF (Tackle, Growl; holding Oran Berry)
+		SHINX, BIDOOF (Simple; Tackle, Growl; holding Oran Berry; shiny)
 		meet "You looked!"
 		beaten "I looked away."
 		talk "It is hard not to look."
@@ -216,10 +219,13 @@ Only the species, **weakest first**. Levels follow the player and are never writ
 		talk "Still together." & "Just slower."
 ```
 
+A pair fights side by side: whichever of the two sees you, or is spoken to, both step in, and both are beaten together.
+`won:` and `rematch` belong to the pair, not to one of them.
+
 The word before the name comes from the picture; `class Beauty` on the line, or `class picture = Beauty` in region.txt, sets it. A picture without one gives a warning.
 
 Three things sound alike. `beaten "..."` is what the trainer says when he has lost. `won:` is what happens when **you** win,
-`lost:` when you lose; `lost:` only after `may lose` (example at the end).
+`lost:` when you lose; `lost:` only after `may lose` (example under "Fights and parts of their own").
 
 A gym: `badge NAME`, one `leader`, and what opens when.
 
@@ -254,7 +260,7 @@ A gym: `badge NAME`, one `leader`, and what opens when.
 	item Potion#second @3,22, from bell rung
 	hidden Repel @3,19
 	berry Oran @18,13
-	cut @16,23
+	cut @16,23, stays
 	boulder @7,23
 	mark middle @11,23
 	mark east @19,23
@@ -321,6 +327,7 @@ A place that looks different later: another ground of the same size.
 		PIP runs beside you
 		PIP "Did you hear that?"
 		ANNA !
+		ANNA jumps
 		ANNA walks to @12,10
 		ANNA faces PIP
 		ANNA "It was me."
@@ -344,11 +351,17 @@ A place that looks different later: another ground of the same size.
 			ran: ANNA "Run!"
 ```
 
-Also: `you walk to @x`, `you walk down 1`, `NAME appears at @x`, `NAME vanishes`, `NAME stays`, `NAME leaves by @door1`,
-`NAME faces you|@x|left`, `ANNA and PIP walk to @1,2, @2,2`, `everyone leaves south`.
+Also: `NAME jumps`, `you walk to @x`, `you walk down 1`, `NAME appears at @x`, `NAME vanishes`, `NAME stays`, `NAME leaves by @door1`,
+`NAME faces you|@x|left`, `everyone leaves south`. Over a head: `NAME !`, `NAME ?`, `NAME heart`, `NAME ...`.
+
+`ANNA and PIP walk to @1,2, @2,2`: they set out together, each to his own place, and the next line waits for the last of them.
+Whoever finds his next tile taken stands still for a step.
 
 - The kit walks everybody round closed tiles, people and you, from **every** tile the scene can start on.
 - Losing a fight sends you away and the scene starts over next time. So nothing may be given or set before a fight.
+- A game closed in the middle of a scene plays it again from the start. What was given or taken is not given or taken twice; the kit
+  remembers each thing by its name, so a scene that is in the game already keeps its gifts (or says `renamed`). Write `take` right before
+  the `give` it pays for: closed between the two, a scene that waits for the thing you gave away would not start again.
 - All who came must `leave`, `go home`, or `stay` (then a `person` line `from scene TITLE` must stand on that very tile).
 
 A rival whose team depends on what you chose: one scene for each choice, on the same tiles, and a `#tag` for each team.
@@ -384,14 +397,36 @@ A rival whose team depends on what you chose: one scene for each choice, on the 
 
 A mould in region.txt can be used in every place. `todo "what is missing"` stands anywhere; `--release` refuses it.
 
-## When the engine lacks a part
+## Fights and parts of their own
 
-Some forms need a part of the engine that may not be there yet (R5; the list is in `features.mjs`): your own shop goods,
-`battle NAME (...), may lose` with `won:` and `lost:`, `no catching`, `give pokemon`, `give egg`, `give money`, `move reminder`,
-`move deleter`, `name rater`, `day care`, `teaches`, `morning`/`day`/`night`, `wild grass only these`, `music`, `sound`, `black`, `light`.
-Where the kit can stand in for it, it warns instead. `--assume shops` compiles as if the part were there.
+- `battle PIP (...) with ANNA (...)`: ANNA, who must be there too, fights at your side with her own team, for this one battle.
+- `battle NAME (...), may lose`: the story goes on either way, with `won:` and `lost:`.
+- `battle wild X, boss` (and `fight, boss` under `standing`): one of a kind; it stands above your own levels as a legend does.
+- `no catching` goes behind it in the same way: `battle wild X, boss, no catching`.
+- `music NAME` until `music off` or until you leave the map; `sound fanfare badge` once (`words sounds` lists them).
+- `black` shuts the picture, `light` opens it. A scene that ends, or breaks, lets go of it by itself.
+- `give pokemon` and `give egg` never have a level: they come at the player's own.
 
-```field assume=shops,desks,clock,giftLevel,canLose,noCatch,giveMoney,music,black
+```field
+	person ANNA lass @13,12
+		"I am good in a fight."
+	scene Side by side   once, talk to ANNA
+		PIP enters from north to @10,6
+		PIP ?
+		ANNA ...
+		ANNA and PIP walk to @15,11, @11,8
+		ANNA heart
+		battle PIP (SHINX) with ANNA (STARLY)
+			beaten "Two against one!"
+		PIP leaves north
+		ANNA goes home
+	standing SHINX @18,19
+		"It looks down on you."
+		fight, boss, no catching
+			gone: "It bows, and is gone."
+```
+
+```field
 	person ANNA lass @13,12
 		sells Potion, Rare Candy 9000
 	person MAX man @15,15
@@ -428,7 +463,19 @@ Where the kit can stand in for it, it warns instead. `--assume shops` compiles a
 		PIP leaves north
 ```
 
-Levels: until the engine lets them follow the player in a new region, trainers stand at 1 to 6 and wild ones at 1. The kit warns once, and `--release` refuses it.
+Levels follow the player in every region past Sinnoh (`POSTGAME_REGIONS` in `overworld/ow_scaling.js`): trainers, wild ones, gifts and eggs.
+A region with a name that is not in that list stands at levels 1 to 6; add the name there first.
+
+An engine that lacks a part a form needs is refused (R5), or the kit stands in for it and warns; the list is in `features.mjs`.
+`--assume shops` compiles as if the part were there.
+
+## The region's row
+
+The kit writes `region.json`: where the ship lands, the badges, the places to fly to. Copy it as a row into `overworld/regions_extra.json`.
+That gives the region its page in the badge case, its page on the fly map and its berth on the S.S. ANNE, but only once its `open` says `true`.
+It stays `false` until the owner opens the region. What the row knows by itself, shut or open: which region a map is in, and that field moves ask for no badge.
+By hand, if you want them: `"gates": { "surf": 6 }` (that move needs six of its badges), `dot` and `px` for each fly place, `image` for the map's picture.
+Then `node tools/gen_map_regions.mjs`.
 
 Not built (T4): quests with counters, double and horde fights by a word, photo, haircut and dress desks, `may lose` against two.
 What to write instead:
@@ -440,7 +487,7 @@ What to write instead:
 | a horde | a plain wild list |
 | a skater, a trainer on wheels | a trainer who `paces` or `looks around` |
 | roller skates, another ride | `give BICYCLE` once, or an event people talk about |
-| words for a boy and for a girl | one line that fits both (`if you are a girl:` waits for the engine, R5) |
+| words for a boy and for a girl | the boy's: the player is always RED (`if you are a girl:` compiles, and is never true) |
 | two wild lists for one kind of ground | one list, shares added |
 | a present picked by the shop, a photo, a haircut | a person with `daily:` and a small gift |
 Puzzles tied to one map of the old games (cans, beams, ice, cracked floors: R6) cannot be placed.
@@ -449,3 +496,4 @@ Puzzles tied to one map of the old games (cans, beams, ice, cracked floors: R6) 
 
 T text, W a name that does not exist, G ground, D doors and ways, P people, O order of events, S scenes, R region and engine.
 Each has a wrong text and a right twin in `refusals.mjs`, and `overworld/tests/region_kit_test.mjs` compiles both.
+What the kit asks of the engine is tried in the game by `overworld/tests/region_engine_test.mjs`.

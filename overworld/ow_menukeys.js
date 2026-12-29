@@ -5,7 +5,7 @@ import { betsPanelOpen } from './ow_bets.js';
 import { phoneKey, phoneMenu } from './phone.js';
 import * as Badges from './badges.js';
 import { HOME_PORT, SAILINGS, captainAt, isPostgame, offeredFrom } from './sailings.js';
-import { regionOpen } from './regions_extra.js';
+import { badgePages, regionOpen } from './regions_extra.js';
 import * as Bag from './bag.js';
 import { statsFor } from './battle.js';
 import * as BUI from './ow_menuskin.js';   // the menus' Balatro-style kit (battleui's API; the battle scene keeps battleui.js)
@@ -81,13 +81,16 @@ export function drawBpShopMenu(W, H) {
 	});
 }
 export const ferryMenu = { open: false, idx: 0, list: null };
+function sailingRow(s) {
+	return { label: s.label, file: s.file, x: s.x, y: s.y, sailing: s,
+		requires: () => Badges.isChampion(s.after) && (!isPostgame(s) || regionOpen(s.region)) };   // (regions_extra.js: open, and its data there)
+}
 export const FERRY_DESTS = [
 	{ label: 'Vermilion Harbor (Kanto)', file: 'SSAnne_Exterior' },
 	{ label: 'Olivine Port (Johto)', file: 'OlivinePort' },
 	{ label: 'Slateport Harbor (Hoenn)', file: 'SlateportCity_Harbor' },
 	// the regions the S.S. ANNE sails to, Sinnoh first (sailings.js: one row a region)
-	...SAILINGS.map(s => ({ label: s.label, file: s.file, x: s.x, y: s.y, sailing: s,
-		requires: () => Badges.isChampion(s.after) && (!isPostgame(s) || regionOpen(s.region)) })),   // (regions_extra.js: open, and its data there)
+	...SAILINGS.map(sailingRow),
 	// post-game island routes — a champion's SEAGALLOP / EON ferry to the orphaned lairs
 	{ label: 'Sevii Islands (Seagallop)', file: 'OneIsland', requires: () => Badges.isChampion('KANTO') },
 	{ label: 'Southern Island (Eon)', file: 'SouthernIsland_Exterior', requires: () => Badges.isChampion('HOENN') },
@@ -110,7 +113,12 @@ export const FERRY_DESTS = [
 // (the rows used to skip only the dock you're on, the keys the locked ones too, so
 // a highlighted SEVII ISLANDS sailed to the S.S. TIDAL — playtest 2026-10-08)
 // (a SEAGALLOP sailor opens the same menu with his own list: ferryMenu.list)
-export const ferryDests = () => ferryMenu.list || offeredFrom(world.current.name, FERRY_DESTS);
+export const ferryDests = () => {
+	if (ferryMenu.list) return ferryMenu.list;
+	// (a region past SINNOH comes with its table, after this list was made: beside the others)
+	for (const s of SAILINGS) if (!FERRY_DESTS.some(d => d.sailing === s)) FERRY_DESTS.splice(FERRY_DESTS.findIndex(d => d.sailing) + SAILINGS.indexOf(s), 0, sailingRow(s));
+	return offeredFrom(world.current.name, FERRY_DESTS);
+};
 export const FERRY_ROWS = 7;   // (rows on screen at once: a longer list scrolls with the selection)
 
 // THE SEAGALLOP, from a Sevii harbor. Every island's sailor ends in
@@ -890,7 +898,8 @@ export function pressKey(k) {
 	if (optionsMenu.open) { optionsKey(k); return; }
 	if (questMenu.open) { questKey(k); return; }
 	if (trainerCard.open) {
-		if (k === 'ArrowLeft' || k === 'ArrowRight') { trainerCard.page = 1 - trainerCard.page; return; }
+		// (the card, a page of badges for each region past SINNOH that is open, the journal)
+		if (k === 'ArrowLeft' || k === 'ArrowRight') { const n = 2 + badgePages().length; trainerCard.page = (trainerCard.page + (k === 'ArrowLeft' ? n - 1 : 1)) % n; return; }
 		if (k === 's') { shareTrainerCard(); return; } // snapshot -> share/save
 		if (k === 'x' || k === 'z' || k === 'Escape' || k === 'Enter') trainerCard.open = false;
 		return;

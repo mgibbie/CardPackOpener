@@ -3,7 +3,7 @@
 const ground = name => `LAYOUT_SAMPLE_${name}`;
 export const BASE = {
 	'region.txt': `region TRIAL after SINNOH
-	arrive Field@start
+	arrive Field@start, captain @19,7
 	badges STONE BADGE
 	music route sinnoh_MUS_DPP_ROUTE201 ; town sinnoh_MUS_DPP_FLOAROMA ; building sinnoh_MUS_DPP_TWINLEAF ; gym sinnoh_MUS_DPP_OREBURGH
 	cast PIP bug_catcher
@@ -69,6 +69,7 @@ export const CASES = [
 	['W3', 'no move', fight('SHINX (Tackel)'), fight('SHINX (Tackle)')],
 	['W4', 'no picture', '\tperson nobodys_picture @13,12, "Hi."\n', '\tperson lass @13,12, "Hi."\n'],
 	['W5', 'no music', '\tmusic MUS_NOPE\n', '\tmusic sinnoh_MUS_DPP_LAKE\n'],
+	['W5', 'no sound', man('\n\t\tthen: "Listen." ; sound klonk'), man('\n\t\tthen: "Listen." ; sound door')],
 	['W6', 'no room', { Y: '\tdoor @door3 -> room Shed\n' }, { Y: '\tdoor @door3 -> room Shed\n', H: '\troom Shed   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1\n' }],
 	['W7', 'no spot', '\titem Potion @nowhere\n', '\titem Potion @start+1,0\n'],
 	['W8', 'no layout', { sub: { F: [ground('ROUTE_1'), 'LAYOUT_SAMPLE_NOWHERE'] } }, {}],
@@ -108,6 +109,13 @@ export const CASES = [
 	['G11', 'but this map is', BOB('@4,3') + '\tstate after bell rung:\n\t\tground LAYOUT_SAMPLE_FERN_TOWN\n', BOB('@4,3') + '\tstate after bell rung:\n\t\tground LAYOUT_TRIAL_NORTH\n'],
 	['S14', 'throws you back every time', { F: scene('every time, step on @10,8..@11,8, until bell rung', '"A cold wind."', 'you walk down 1'), Y: BOB('@10,7') }, { F: scene('every time, step on @10,8..@11,8, until bell rung', '"A cold wind."', 'you walk down 1') + BOB('@13,12') }],
 	['D9', 'come out on a closed tile', { sub: { R: ['Field@start', 'Field@0,0'] } }, {}],
+	['T2', 'where does the captain', { sub: { R: [', captain @19,7', ''] } }, {}],
+	['D9', 'where the captain of the S.S. ANNE stands', { sub: { R: ['@19,7', '@10,12'] } }, {}],
+	['D9', 'where the captain of the S.S. ANNE stands', { sub: { R: ['Field@start', 'Yard@square'] }, Y: '\tfly @19,7\n' }, { sub: { R: ['Field@start', 'Yard@square'] }, Y: '\tfly @18,7\n' }],
+	['G1', 'the captain of the S.S. ANNE stands on a closed tile', { sub: { R: ['@19,7', '@0,0'] } }, {}],
+	['G3', 'the captain of the S.S. ANNE and ANNA stand on one tile', man(', "Hi."', '@19,7'), man(', "Hi."', '@18,7')],
+	['G5', 'the captain of the S.S. ANNE stands in the only way to', { sub: { R: ['Field@start, captain @19,7', 'Yard@square, captain @15,7'] } }, { sub: { R: ['Field@start, captain @19,7', 'Yard@square, captain @16,7'] } }],
+	['T7', 'only {player} can be said', man('\n\t\ttrade BIDOOF for SHINX\n\t\t\task "Your {pokemon}?"'), man('\n\t\ttrade BIDOOF for SHINX\n\t\t\task "Well, {player}?"')],
 	['D10', 'there is a way round', { G: fight('GEODUDE').replace('@4,5', '@3,11'), sub: { G: ['\tleader', '\topens @6,9 when all beaten, shut like @4,9\n\tleader'] } }, { G: fight('GEODUDE').replace('@4,5', '@3,11'), sub: { G: ['\tleader', '\topens @1,9..@11,9 when all beaten, shut like @4,9\n\tleader'] } }, { warn: true }],
 	['P1', 'losing line', fight('SHINX').replace('\t\tbeaten "Oh."\n', ''), fight('SHINX')],
 	['P2', 'more than 6', fight(Array(7).fill('SHINX').join(', ')), fight(Array(6).fill('SHINX').join(', '))],
@@ -150,8 +158,8 @@ export const CASES = [
 	['O6', 'nothing here would be called', { ledger: { flags: ['FLAG_TRIAL_EV_OLD_BELL'] }, F: BOB('@4,3'), R: '\trenamed FLAG_TRIAL_EV_OLD_BELL -> FLAG_TRIAL_EV_NEW_BELL\n' }, { ledger: { flags: ['FLAG_TRIAL_EV_OLD_BELL'] }, F: BOB('@4,3'), R: '\trenamed FLAG_TRIAL_EV_OLD_BELL -> FLAG_TRIAL_EV_BELL_RUNG\n' }, { also: 'O6' }],
 	['W7', 'nothing in the game knows the flag', { R: '\toutside ferry open = FLAG_SYS_GAME_CLAER\n', F: man(', from outside ferry open, "Hi."') }, { R: '\toutside ferry open = FLAG_SYS_GAME_CLEAR\n', F: man(', from outside ferry open, "Hi."') }, { also: ['O3', 'P4'] }],
 	['W11', 'tells no class', fight('SHINX').replace('lass', 'OLD_MAN_1'), fight('SHINX', ', class Gentleman').replace('lass', 'OLD_MAN_1'), { warn: true }],
-	['R5', 'gender', man('\n\t\tif you are a girl: "Miss."\n\t\tthen: "Sir."'), man('\n\t\tthen: "You."')],
-	['R5', 'levels 1 to 6', {}, null, { warn: true }],
+	['R5', 'gender', man('\n\t\tif you are a girl: "Miss."\n\t\tthen: "Sir."'), man('\n\t\tthen: "You."'), { lack: ['gender'] }],
+	['R5', 'levels 1 to 6', {}, null, { warn: true, lack: ['levels'] }],
 	['S7', 'walk round', { sub: { R: ['Field@start', 'Yard@square'] }, F: scene('once, step on @10,8', '"A cold wind."') + '\titem Potion @4,12\n' }, { sub: { R: ['Field@start', 'Yard@square'] }, F: scene(step, '"A cold wind."') + '\titem Potion @4,12\n' }, { warn: true }],
 	['S8', 'two scenes start', scene(step, '"One."') + scene(step, '"Two."').replace('Test', 'Other'), scene(step, '"One."') + scene('once, step on @10,9..@11,9', '"Two."').replace('Test', 'Other')],
 	['S9', 'nothing can follow a warp', talk('warp to Yard@square', '"Where?"'), talk('"Where?"', 'warp to Yard@square')],
@@ -161,7 +169,7 @@ export const CASES = [
 	['S13', 'goes round for ever', talk('ask "Well?"\n\t\t\tyes: ask again\n\t\t\tno: ask again'), talk('ask "Well?"\n\t\t\tno: "Please." ; ask again')],
 	['R1', 'has no file', { sub: { R: ['\t\tGym\n', '\t\tGym\n\t\tMoor\n'] } }, { sub: { R: ['\t\tGym\n', '\t\tGym\n\t\tMoor todo\n'] } }],
 	['D6', 'never', { sub: { F: [ground('ROUTE_1'), 'LAYOUT_TRIAL_NORTH'] } }, { sub: { F: [ground('ROUTE_1'), 'LAYOUT_TRIAL_NORTH'], R: ['\t\tGym\n', '\t\tGym\n\t\tMoor todo\n'] }, Y: '\tdoor @door3 -> Moor@door\n' }],
-	['R5', 'needs an engine part', scene(step, 'PIP enters from north to @10,6', 'battle PIP (SHINX), may lose', '\tbeaten "Oh."', 'PIP leaves north'), scene(step, 'PIP enters from north to @10,6', 'battle PIP (SHINX)', '\tbeaten "Oh."', 'PIP leaves north')],
+	['R5', 'needs an engine part', scene(step, 'PIP enters from north to @10,6', 'battle PIP (SHINX), may lose', '\tbeaten "Oh."', 'PIP leaves north'), scene(step, 'PIP enters from north to @10,6', 'battle PIP (SHINX)', '\tbeaten "Oh."', 'PIP leaves north'), { lack: ['canLose'] }],
 	['R6', 'tied to one map', '\tthin ice @4,3..@8,5\n', man(', "Hi."')],
 	['R7', 'todo', { F: '\ttodo "a lake"\n', }, {}, { release: true }],
 ];

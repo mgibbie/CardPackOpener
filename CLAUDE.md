@@ -64,7 +64,8 @@ A fresh clone has neither (see "start setup").
 ## Making a new game (owner's house rules)
 Every game in the Games switcher follows `Plans/NEW_GAME_RULES.md`: the Balatro / Micatro UI kit with button sounds,
 keyboard + controller + touch through `site/input.js` and the switcher, **stars** as the only currency, and live
-spectating + replays + clip links + spectator bets. Reference implementation: Pair of Pears. The `new-game` skill
+spectating + replays + clip links + spectator bets. Reference implementation: Pair of Pears. A game made from scratch
+also works in all twenty mechanics of `Plans/FUN_MECHANICS.md` (owner, 2026-12-29). The `new-game` skill
 (`.claude/skills/new-game/`) is the step-by-step. `overworld/tests/game_rules_test.mjs` (in every quick gate) fails
 when a switcher game misses a rule or a registry; the games that predate the rules have frozen waivers in
 `overworld/tests/game_rules.mjs`, and a new game never gets one.

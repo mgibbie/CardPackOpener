@@ -26,7 +26,7 @@ import { LOCKED_WARPS } from './locked_warps_data.js';
 import { dueEntryScene } from './crystal_entry_scenes.js';
 import { reconcileAwakeningResolution } from './awakening_sync.js';
 import { Journal } from './journal.js';
-import { battle, cutscene, dialog, hud, npcs, player, trainers, world } from './ow_core.js';
+import { battle, cutscene, dialog, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { S } from './ow_state.js';
 import { openUnownDex } from './ow_venues.js';
@@ -43,7 +43,7 @@ import { BOSS_CLASSES } from './trainers.js';
 import { openRadio, playerTID } from './ow_features.js';
 import { startNpcTrade } from './ow_screens.js';
 import { runUnovaSpecial } from './ow_unova.js';
-import { bossLevelFor, inJohKanto, inScaledRegion, inUnova, johkantoLeagueKind, routeTrainerLevel, startCutscene, startMarowakBattle, startScriptedWildBattle, unovaFoeLevel } from './ow_scaling.js';
+import { bossLevelFor, inJohKanto, inPostgame, inScaledRegion, johkantoLeagueKind, routeTrainerLevel, startCutscene, startMarowakBattle, startScriptedWildBattle, unovaFoeLevel } from './ow_scaling.js';
 import { enterSafariMode, exitSafariMode, leagueLobbyArrival, noteHealPoint, whiteOut } from './ow_places.js';
 import { PC_BOXES, PC_BOX_CAP, getBox, openSeagallopMenu, seagallopSpawn, tmMoveId } from './ow_menukeys.js';
 import { hoennEliteAfter } from './elite_four_scripts.js';
@@ -59,10 +59,10 @@ import { checkPokeMail } from './pokemail.js';
 import { moveToMap, warpTo } from './ow_transitions.js';
 import { mapRegionOf } from './region_sync.js';
 import { objectGfx } from './npcs.js';
-import { partnerBattle } from './sinnoh_partners.js';
+import { besideYou, partnerBattle } from './sinnoh_partners.js';
 import { fadeTo, REDUCED_MOTION_OW } from './ow_fade.js';
 import { savePos } from './ow_input.js';
-import { cutsceneCtx } from './ow_cutscenes.js';
+import { cutsceneCtx, npcById } from './ow_cutscenes.js';
 import { unownPuzzleSpecial } from './unown_puzzle.js';
 import { checkRelicanthWailord, shouldDoBrailleRegicePuzzle } from './braille_puzzles.js';
 import { ensurePersonality, isMirageIslandPresent, lotteryTicket, lottoTicketString, mirageRndAsOf, pickLotteryTicket, updatePerDay, updateShoalTideFlag } from './time_events.js';
@@ -197,6 +197,8 @@ function strainerContinuation() {
 		// (past SINNOH: where the scene had walked you to, which is not where you are saved. Its steps go on from here)
 		...(Badges.isExtraRegion(Badges.regionOfMap(world.current?.map?.id)) ? { at: [player.tx, player.ty, player.facing] } : {}) };
 }
+// ...and where that script's people stand, in the regions past SINNOH (ow_cutscenes.js sceneStage)
+export function stageKept() { const stage = cutscene.cur?.ctx?.stageNow?.(); return stage ? { stage } : {}; }
 // one mon of a trainer's team, with the moves the decomp gives it unless its level was raised for a rematch
 function teamMon(e, level, ownMoves) {
 	const mon = battleBuildMon(e.s, level, battle.data);
@@ -208,13 +210,24 @@ function teamMon(e, level, ownMoves) {
 		if (!mon.moves.length) mon.moves = [{ id: 'tackle', name: 'Tackle', pp: 35, maxPp: 35 }];
 	}
 	if (mon && e.item && Bag.ITEMS[e.item]) mon.heldItem = e.item;   // (UNOVA's teams)
+	if (mon && e.ability) mon.ability = e.ability;
 	if (mon && e.shiny) mon.shiny = true;
 	return mon;
+}
+// a trainer who fights at your side for one battle because the script says so, with the team he has as a trainer
+function scriptPartner(id) {
+	const team = S.trainerTeams[id.replace(/^TRAINER_/, '')];
+	if (!team?.party?.length) { console.warn('[battle] no team for the partner', id); return null; }
+	const ace = Math.max(0, ...team.party.map(e => e.l || 0));
+	const party = team.party.map(e => teamMon(e, inPostgame() ? unovaFoeLevel(false, (e.l || 0) >= ace) : inScaledRegion() ? routeTrainerLevel(e.l) : e.l, true)).filter(Boolean);
+	return besideYou(team.name || team.class || 'Partner', party, id);
 }
 // `other`: a second trainer who fights beside the first (SINNOH's two-on-two battles): both teams, turn about, so
 // each side of the double opens with one of each
 // `canLose` (UNOVA): the script goes on after a loss too, with Crystal's answers, 0 won and 1 lost (events.js)
-export function startScriptedBattle(trainerId, scriptLabel, talker, other, canLose = false) {
+// `extra.whoA`, `extra.whoB`: the two people on the map, who have both lost, whichever you spoke to; `extra.partner`: a TRAINER_ id who
+// fights beside you this once
+export function startScriptedBattle(trainerId, scriptLabel, talker, other, canLose = false, extra = {}) {
 	const WON = canLose ? 0 : 1, LOST = canLose ? 1 : 0;
 	if (!S.party || !leadMon(S.party)) { Story.setVar('VAR_RESULT', WON); return 'skip'; }
 	// SINNOH's Elite Four and Champion are ordinary people you talk to, so their battles start here and not at a
@@ -255,14 +268,14 @@ export function startScriptedBattle(trainerId, scriptLabel, talker, other, canLo
 		if (BOSS_CLASSES.has(className)) return bossLevelFor('gym', (e.l || 0) >= aceLv);
 		return routeTrainerLevel(e.l);
 	};
-	const foeLevel = (e) => inUnova() ? unovaFoeLevel(isBoss, (e.l || 0) >= aceLv) : baseLevel(e) + bump;
+	const foeLevel = (e) => inPostgame() ? unovaFoeLevel(isBoss, (e.l || 0) >= aceLv) : baseLevel(e) + bump;
 	if (team?.party?.length) {
-		foeParty = team.party.map(e => teamMon(e, foeLevel(e), !bump || inUnova())).filter(Boolean);
+		foeParty = team.party.map(e => teamMon(e, foeLevel(e), !bump || inPostgame())).filter(Boolean);
 	}
 	const team2 = other ? S.trainerTeams[other.replace(/^TRAINER_/, '')] : null;
 	if (team2?.party?.length) {
 		const ace2 = Math.max(0, ...team2.party.map(e => e.l || 0));
-		const theirs = team2.party.map(e => teamMon(e, inUnova() ? unovaFoeLevel(!!team2.boss, (e.l || 0) >= ace2) : inScaledRegion() ? routeTrainerLevel(e.l) : e.l, true)).filter(Boolean), first = foeParty;
+		const theirs = team2.party.map(e => teamMon(e, inPostgame() ? unovaFoeLevel(!!team2.boss, (e.l || 0) >= ace2) : inScaledRegion() ? routeTrainerLevel(e.l) : e.l, true)).filter(Boolean), first = foeParty;
 		foeParty = [];
 		for (let i = 0; i < Math.max(first.length, theirs.length); i++) foeParty.push(...[first[i], theirs[i]].filter(Boolean));
 	}
@@ -292,15 +305,18 @@ export function startScriptedBattle(trainerId, scriptLabel, talker, other, canLo
 		info.money *= 2;
 	}
 	const beat = [trainerId, other].filter(t => /^TRAINER_/.test(t || ''));
-	const pal = partnerBattle();   // (SINNOH: whoever walks with you)
+	const pal = (/^TRAINER_/.test(extra.partner || '') && scriptPartner(extra.partner)) || partnerBattle();   // (SINNOH: whoever walks with you; its two-on-two battles say `partner: true`)
 	if (pal) info.partner = pal.partner;
-	battle.endSpec = { kind: 'strainer', beat, script: talker?.ev?.script || null, ...strainerContinuation(), ...pal?.end };
+	battle.endSpec = { kind: 'strainer', beat, script: talker?.ev?.script || null, ...strainerContinuation(), ...stageKept(), ...pal?.end };
 	if (canLose) battle.endSpec.canLose = true;
+	const both = [extra.whoA, extra.whoB].filter(Boolean).map(npcById).filter(t => t !== talker && trainers.list.includes(t));
+	if (both.length) battle.endSpec.scripts2 = both.map(t => t.ev.script);
 	const onEnd = result => {
 		if (result === 'victory') {
 			Story.setVar('VAR_RESULT', WON);
 			S.lastBattleOutcome = B_OUTCOME_WON;
 			if (talker && trainers.list.includes(talker)) trainers.markDefeated(talker);
+			both.forEach(t => trainers.markDefeated(t));
 			beat.forEach(t => setTrainerBeaten(t, true));   // what goto_if_defeated reads
 			saveParty(S.party);
 			// badge/crown; the script's own speech announces it. A battle started by a
@@ -568,6 +584,18 @@ export function applyRestedSceneOutcomes(mapName) {
 	}
 }
 
+function runSetupPass() {
+	try { leagueLobbyArrival(world.current?.name); } catch (e) { console.warn('[plot] league lobby reset failed', e); }   // (KANTO's League lobby: a run in progress is over)
+	try { runCrystalCallbacks(); } catch (e) { console.warn('[plot] crystal callback failed', e); if (cutscene.blocking) cutscene.stop(); }
+	try { runChamberWallScene(); } catch (e) { console.warn('[plot] chamber wall scene failed', e); if (cutscene.blocking) cutscene.stop(); }
+	try { runMapOnLoad(); } catch (e) { console.warn('[plot] onLoad failed', e); if (cutscene.blocking) cutscene.stop(); }
+	try { runMapTransition(); } catch (e) { console.warn('[plot] onTransition failed', e); if (cutscene.blocking) cutscene.stop(); }
+}
+/** The setup once more, in the middle of a visit: a scene has broken off (ow_cutscenes.js). */
+export function mapSetupAgain() {
+	_setupMode = 'load';
+	try { runSetupPass(); } finally { _setupMode = null; }
+}
 export async function runMapSetupScripts(isBoot, opts) {
 	const travel = !isBoot && !!(opts && opts.travel);
 	expireDailyFlags(travel);
@@ -584,13 +612,6 @@ export async function runMapSetupScripts(isBoot, opts) {
 	const run = () => {
 		_setupMode = travel ? 'travel' : 'load';
 		try { runSetupPass(); } finally { _setupMode = null; }
-	};
-	const runSetupPass = () => {
-		try { leagueLobbyArrival(world.current?.name); } catch (e) { console.warn('[plot] league lobby reset failed', e); }   // (KANTO's League lobby: a run in progress is over)
-		try { runCrystalCallbacks(); } catch (e) { console.warn('[plot] crystal callback failed', e); if (cutscene.blocking) cutscene.stop(); }
-		try { runChamberWallScene(); } catch (e) { console.warn('[plot] chamber wall scene failed', e); if (cutscene.blocking) cutscene.stop(); }
-		try { runMapOnLoad(); } catch (e) { console.warn('[plot] onLoad failed', e); if (cutscene.blocking) cutscene.stop(); }
-		try { runMapTransition(); } catch (e) { console.warn('[plot] onTransition failed', e); if (cutscene.blocking) cutscene.stop(); }
 	};
 	S.pendingLayout = null;
 	run();
@@ -610,6 +631,9 @@ export async function runMapSetupScripts(isBoot, opts) {
 	await npcs.loadForMap();
 	await trainers.loadForMap();
 	npcs.list = npcs.list.filter(n => !trainers.list.some(t => t.ev === n.ev));
+	// the balls too: a flag the setup has just changed shows or hides them like anyone. In the regions past SINNOH
+	// only: GIRATINA's GRISEOUS ORB lies in its room from the start, and is to be had right after the battle
+	if (inPostgame()) items.loadForMap();
 	run();
 	try { hideResolvedLegendaryObjects(); } catch (e) { console.warn('[legendary] hide failed', e); }   // the reload brought them back
 }
@@ -1368,6 +1392,9 @@ export function runSpecial(name, store, op) {
 			healParty(S.party);
 			if (world.current?.map?._spawn) noteHealPoint();   // (UNOVA's nurses speak their own script)
 			return;
+		// a nurse who speaks her own script: this is where you wake up from now on. Not part of healing, which a
+		// field medic does too (the regions past SINNOH; UNOVA's CENTERs note it by their maps' `_spawn`)
+		case 'SetHealPoint': noteHealPoint(); return;
 		// PROF. ROWAN's gift: one of Sinnoh's three, at Lv5 (Sinnoh's opening is not played: you arrive a Champion)
 		case 'SinnohChooseStarter': openSinnohStarterGift(); return 'wait';
 		// a Sevii harbor's SEAGALLOP sailor (events.js stubs seagallop.inc's menus onto this)

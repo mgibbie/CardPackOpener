@@ -150,7 +150,7 @@ function deeds(stage) {
 		const o = person(n, c, st); if (!o) c.unknown(); return toward(a.e, stage.placed(n, o).e);
 	};
 	const person = (n, c, st) => { let r = null; const w = c.longest(x => (exists(x) ? x : null)); if (w) r = stage.who(n, st, w); return r; };
-	const exists = w => !w.includes('!') && (u.rows.some(r => r.name && r.gfx && r.kind !== 'item' && norm(r.name) === norm(w)) || ctx.region.casts.has(norm(w)));
+	const exists = w => !/[!?]|\.\.\./.test(w) && (u.rows.some(r => r.name && r.gfx && r.kind !== 'item' && norm(r.name) === norm(w)) || ctx.region.casts.has(norm(w)));
 	const beside = (n, c, st, a) => {
 		const you = c.eat('you'), o = you ? { e: stage.you(n, st), name: 'you' } : stage.placed(n, person(n, c, st) || c.unknown());
 		const p = stage.path(n, st, a, (x, y) => Math.abs(x - o.e.x) + Math.abs(y - o.e.y) === 1 && !(k(x, y) !== k(a.e.x, a.e.y) && stage.taken(n, st, [a.id], a.player).has(k(x, y))), { said: `the side of ${o.name}` });
@@ -186,6 +186,19 @@ function deeds(stage) {
 		const goals = all.map((a, i) => { if (i) c.need(','); return u.at(n, c.spot()); }); c.done();
 		if (new Set(goals.map(p => k(...p))).size < goals.length) refuse(n, 'S2', 'two of them would stand on one tile');
 		const ways = all.map((a, i) => stage.path(n, st, a, goals[i], { but: all.map(o => o.id) }));
+		const paths = new Map(all.map(a => [a, []]));
+		if (ctx.F.has('together')) for (;;) {
+			// a step for each at a time; who finds the next tile taken stands still for one, and the longest way goes first
+			const now = new Set(all.map(a => k(a.e.x, a.e.y))), order = all.map((a, i) => [a, ways[i]]).filter(([, w]) => w.length).sort((p, q) => q[1].length - p[1].length);
+			if (!order.length) { const [one, ...more] = all.filter(a => paths.get(a).some(s => s.dir)).map(a => ({ who: a.id, steps: paths.get(a) })); if (one) play.b.emit({ op: 'move', ...one, ...(more.length ? { also: more } : {}) }); return; }
+			let went = false;
+			for (const [a, w] of order) {
+				const to = [a.e.x + STEP[w[0]][0], a.e.y + STEP[w[0]][1]];
+				if (now.has(k(...to))) { paths.get(a).push({ mode: 'delay', frames: mode === 'fast' ? 8 : 16 }); continue; }
+				now.delete(k(a.e.x, a.e.y)); now.add(k(...to)); paths.get(a).push({ dir: w[0], mode }); [a.e.x, a.e.y] = to; a.e.face = w.shift(); went = true;
+			}
+			if (!went) refuse(n, 'S2', 'they stand in each other\'s way; let one walk first');
+		}
 		while (ways.some(w => w.length)) {
 			let went = false;
 			all.forEach((a, i) => {
@@ -197,8 +210,15 @@ function deeds(stage) {
 			if (!went) refuse(n, 'S2', 'they stand in each other\'s way; let one walk first');
 		}
 	};
+	/** `with NAME (SPECIES, ...)`: who fights at your side in this one battle. */
+	function friend(n, c, st) {
+		needs(ctx, c, 'partner'); const a = person(n, c, st) || refuse(n, 'W10', `nobody called ${c.words()} here; add a person or a cast line`); stage.here(n, a);
+		if (!c.sym('(')) refuse(n, 'P1', `${a.name} has no team; write: with ${a.name} (SPECIES, SPECIES)`);
+		const id = ctx.N.own(ctx.N.trainer(u.path, a.name, stage.s.title, 'BESIDE YOU'), n, n, `${a.name} at your side`);
+		saveTeam(ctx, { id, name: a.name }, classOf(ctx, a.r.who || { said: '', picture: '' }, n), readTeam(ctx, c, n)); c.need(')'); return id;
+	}
 	function battle(play, n, c, answers, st, rest) {
-		if (c.eat('wild')) { const id = c.of(ctx.T.species, 'W2'); const noCatch = (c.sym(','), c.eat('no catching')); if (noCatch) needs(ctx, c, 'noCatch'); c.done(); return play.wildFight(n, id, answers, st, rest, { noCatch }); }
+		if (c.eat('wild')) { const id = c.of(ctx.T.species, 'W2'); let noCatch = false, boss = false; while (c.sym(',')) if (c.eat('no catching')) { needs(ctx, c, 'noCatch'); noCatch = true; } else if (c.eat('boss')) boss = true; else c.unknown(); c.done(); return play.wildFight(n, id, answers, st, rest, { noCatch, boss }); }
 		const teams = [], b = play.b;
 		do {
 			const a = person(n, c, st) || refuse(n, 'W10', `nobody called ${c.words()} here; add a person or a cast line`); stage.here(n, a); if (c.kind('tag')) c.i++;
@@ -206,6 +226,7 @@ function deeds(stage) {
 			teams.push([a, readTeam(ctx, c, n)]); c.need(')');
 		} while (c.sym('&'));
 		if (teams.length > 2) refuse(n, 'T2', 'two at once are the most');
+		const pal = c.eat('with') ? friend(n, c, st) : null;
 		c.sym(','); const may = c.eat('may lose'); c.sym(',');
 		const lost = []; const words = d => { do lost.push(d.strs()); while (d.sym('&')); d.done(); };
 		const old = d => { if (word(d) === 'lost' && d.toks[1]?.t === 'str') refuse(d, 'T2', `what ${teams[0][0].name} says when you win is written: beaten "..." ("lost:" is what happens when you lose)`); };
@@ -215,16 +236,16 @@ function deeds(stage) {
 		if (lost.length !== teams.length || !lost[0].length) refuse(n, 'P1', `${teams[lost.length]?.[0].name || teams[0][0].name} has no losing line; write: beaten "..."`);
 		if (st.changed && !may) refuse(n, 'S1', `a fight that can be lost comes after something has changed (line ${st.changed.line})`);
 		const ids = n.fighters.map((t, i) => { saveTeam(ctx, t, classOf(ctx, teams[i][0].r.who || { said: '', picture: '' }, n), teams[i][1]); return t.id; });
-		const texts = lost.map(l => play.speech(n, st, l));
+		const texts = lost.map(l => play.speech(n, st, l)), beside = pal ? { partner: pal } : {};
 		if (teams.length === 2 && may) refuse(n, 'T4', '"may lose" against two is not built yet');
 		if (may) {
 			needs(ctx, c, 'canLose'); const won = b.fresh('Won'), gone = b.fresh('Lost');
-			b.emit({ op: 'trainerbattle', args: [ids[0], texts[0]], canLose: true }); b.branch({ var: 'VAR_RESULT', cmp: 'eq', value: 0 }, won); b.goto(gone);
+			b.emit({ op: 'trainerbattle', args: [ids[0], texts[0]], canLose: true, ...beside }); b.branch({ var: 'VAR_RESULT', cmp: 'eq', value: 0 }, won); b.goto(gone);
 			return play.fork(st, [{ label: won, nodes: play.pick(blocks, 'won') }, { label: gone, nodes: play.pick(blocks, 'lost') }], rest);
 		}
 		// a scene that starts again does not repeat a fight that is won
 		const next = b.fresh('Next'); b.branch({ trainer: ids.at(-1), state: true }, next);
-		if (teams.length === 2) b.emit({ op: 'battle2', a: ids[0], b: ids[1], loseA: texts[0], loseB: texts[1] }); else b.emit({ op: 'trainerbattle', args: [ids[0], texts[0]] });
+		if (teams.length === 2) b.emit({ op: 'battle2', a: ids[0], b: ids[1], whoA: teams[0][0].id, whoB: teams[1][0].id, loseA: texts[0], loseB: texts[1], ...beside }); else b.emit({ op: 'trainerbattle', args: [ids[0], texts[0]], ...beside });
 		b.goto(next); b.start(next); return st;
 	}
 	return function stageDeed(n, c, answers, st, rest) {
@@ -246,7 +267,8 @@ function deeds(stage) {
 		this.only(answers);
 		if (c.kind('str')) { const s = c.strs(); c.done(); stage.here(n, a); this.say(n, st, s, named(a.name)); return st; }
 		if (c.is('and')) { const all = [a]; while (c.eat('and')) all.push(person(n, c, st) || refuse(n, 'W10', 'nobody of that name here; add a person or a cast line')); together2(this, n, c, st, all); return st; }
-		if (c.sym('!') || c.eat('!')) { c.done(); stage.here(n, a); falls(ctx, n, 'emote', 'a short wait instead of the "!"'); b.emit(ctx.F.has('emote') ? { op: 'emote', who: a.id, kind: 'exclaim' } : { op: 'wait', frames: 20 }); return st; }
+		const mark = c.oneOf('!', '?', '...', 'heart');
+		if (mark) { c.done(); stage.here(n, a); falls(ctx, n, 'emote', `a short wait instead of the "${mark}"`); b.emit(ctx.F.has('emote') ? { op: 'emote', who: a.id, kind: mark } : { op: 'wait', frames: 20 }); return st; }
 		if (c.eat('walks')) walk(this, n, c, st, a, 'walk');
 		else if (c.eat('runs')) walk(this, n, c, st, a, 'fast');
 		else if (c.eat('faces')) {
@@ -314,7 +336,7 @@ function write(ctx, u, s, base, texts, at) {
 	const used = new Set(), enter = ctx.N.tempVar('ENTER');
 	const marks = () => (s.every ? [] : [{ op: 'setflag', flag: s.flag }, ...(s.step ? [{ op: 'setvar', var: s.var, value: 1 }] : [])]);
 	const play = new Play(ctx, u, base, s.words, {
-		texts, guard: !s.every, stageDeed: deeds(stage),
+		texts, guard: !s.every, oneByOne: !s.every, stageDeed: deeds(stage),
 		close(node, st, how) { if (how === 'now' && !s.every) this.kept(node, st); curtain(stage, node, st, how); ends.push({ how, from: at, you: st.you && !st.you.lost ? [st.you.x, st.you.y] : null, flags: new Map(st.flags) }); const l = how === 'now' ? later : done; used.add(l); this.b.goto(l); },
 		leaving() { this.b.emit(...marks()); }, leaves: s.every ? [] : [[s.flag, true]],
 	});

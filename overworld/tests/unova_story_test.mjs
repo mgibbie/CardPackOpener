@@ -570,12 +570,13 @@ const LEADERS = { MARLON: ['HumilauGym', 'WAVE'], SHAUNTAL: ['LentimasGym', 'SPO
 	A(role('Plasma Sage Rood') === 'evilboss' && role('Galactic Boss Cyrus') === role('Plasma Sage Rood'), "a sage of TEAM PLASMA fights to a boss's music", [role('Plasma Sage Rood'), role('Galactic Boss Cyrus')]);
 }
 {   // the code can be there before the data
-	const { init, EXTRA_REGIONS, regionOpen } = await import('../regions_extra.js');
-	const rows = [...EXTRA_REGIONS], real = globalThis.fetch, w = console.warn, table = JSON.parse(fs.readFileSync(path.join(OW, 'regions_extra.json'), 'utf8'));
+	const { init, EXTRA_REGIONS, regionOpen } = await import('../regions_extra.js'), { getJSON } = await import('../engine.js');
+	// (the table as the game holds it: read once, and kept)
+	const rows = [...EXTRA_REGIONS], w = console.warn, table = await getJSON(new URL('../regions_extra.json', import.meta.url).href), asIs = table.map(r => ({ ...r }));
 	const boot = async key => {
 		EXTRA_REGIONS.length = 0; console.warn = () => {};
-		globalThis.fetch = u => String(u).includes('regions_extra.json') ? Promise.resolve(new Response(JSON.stringify(table.map(r => ({ ...r, needs: { ...r.needs, key } }))))) : real(u);
-		await init(f => Story.getFlag(f)); await moveToMap(HOME_PORT); await go(); globalThis.fetch = real; console.warn = w; return [regionOpen('UNOVA'), ferryDests().some(d => d.file === 'UnovaHumilauCity')];
+		table.forEach((r, i) => Object.assign(r, asIs[i], r.region === 'UNOVA' && { open: true, needs: { ...asIs[i].needs, key } }));
+		await init(f => Story.getFlag(f)); await moveToMap(HOME_PORT); await go(); console.warn = w; return [regionOpen('UNOVA'), ferryDests().some(d => d.file === 'UnovaHumilauCity')];
 	};
 	const key = table.find(r => r.region === 'UNOVA').needs?.key, old = await boot('Un_NotThereYet'), now = await boot(key);
 	EXTRA_REGIONS.splice(0, EXTRA_REGIONS.length, ...rows);

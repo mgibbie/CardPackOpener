@@ -7,6 +7,8 @@
 //   label    the ferry menu's row, and the welcome line
 //   map/file its arrival town; x, y where you step ashore; captain the tile the captain stands on
 //   script   a script of that map that is the captain's talk, where they have words of their own (else: the ferry menu)
+// (The regions past Sinnoh have theirs in regions_extra.json, and regions_extra.js adds them here once they are open. A row
+// written here as well, UNOVA's with its captain's talk, is the one that counts; it is offered only once the region is open.)
 export const SAILINGS = [
 	// PROF. ROWAN's lab, where Sinnoh's story starts; the captain is on Sandgem's east side
 	{ region: 'SINNOH', after: 'JOHKANTO', label: 'Sandgem Town (Sinnoh)', map: 'MAP_SINNOH_SANDGEM_TOWN', file: 'SinnohSandgemTown', x: 12, y: 11, captain: [28, 11] },

@@ -13,15 +13,17 @@ import { dexMilestoneCheck, facePerson, followAsPerson, refreshFollower } from '
 import { clearPartner, PARTNERS, partnerNow, setPartner } from './sinnoh_partners.js';
 import { buildMonForGift } from './ow_gamecorner.js';
 import { shopMenu } from './ow_menukeys.js';
-import { postgameLevel } from './ow_rings.js';
+import { sceneBlack, setSceneBlack } from './ow_fade.js';
+import { sfx } from './sound.js';
 import { slotsMenu } from './ow_minigames.js';
 import { MART_EXTRAS } from './mart_extras.js';
 import { animateFlash, setFlashLevel } from './ow_render.js';
 import { setSky } from './ow_weather.js';
 import { rotateTiles } from './ow_tiles.js';
-import { startScriptedWildBattle } from './ow_scaling.js';
+import { inPostgame, startScriptedWildBattle } from './ow_scaling.js';
+import { postgameLevel } from './ow_rings.js';
 import { S } from './ow_state.js';
-import { inMapSetup, runSpecial, setTrainerBeaten, specialWait, startScriptedBattle, trainerBeaten } from './ow_story.js';
+import { inMapSetup, mapSetupAgain, runSpecial, setTrainerBeaten, specialWait, startScriptedBattle, trainerBeaten } from './ow_story.js';
 import { flyTo, moveToMap, warpTo } from './ow_transitions.js';
 import { addCaught, healParty, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
@@ -104,10 +106,72 @@ export function npcById(localId) {
 	if (ev) return list.find(n => n.ev === ev) || null;
 	return null;
 }
+// A scene that did not come to its end: an error in it, or the watchdog (ow_loop.js). It is over at once, and its people
+// are back at their places, so that it can be played again from the start.
+export function breakScene(msg) {
+	const ctx = cutscene.cur?.ctx;
+	cutscene.stop();
+	hud.textContent = msg;
+	ctx?.offStage?.();
+}
+// Whom a scene in a region past SINNOH has had to do with, on the map it began on: what offStage() sends home, and what a
+// battle in the middle of the scene keeps for a reload (stageNow -> endSpec.stage -> events.js `stageback`).
+const HOME_FACE = { UP: 'up', LEFT: 'left', RIGHT: 'right' };
+function sceneStage() {
+	const map = world.current, met = new Set(), here = () => world.current === map;
+	return {
+		meet: n => { if (n?.ev) met.add(n); return n; },
+		home() {
+			if (!here() || !met.size) return;
+			placed = { map: null, at: {} };
+			for (const n of met) { putObj(n, +n.ev.x, +n.ev.y); n.facing = HOME_FACE[/_FACE_(UP|LEFT|RIGHT)$/.exec(n.ev.movement_type || '')?.[1]] || 'down'; n.forceShown = false; }
+			mapSetupAgain();   // (who is there at all, and where, is what the map says on the way in)
+			for (const n of met) if (!n.forceShown) n.hidden = n.flagHidden = Story.objectHiddenByFlag(n.ev);
+		},
+		now(tune) {
+			const black = sceneBlack.target === 1 && sceneBlack.owner === cutscene.cur;
+			if (!here() || !(met.size || black || tune)) return null;
+			const at = {}; for (const n of met) if (n.ev.local_id) at[n.ev.local_id] = [n.tx, n.ty, n.facing, !!n.hidden];
+			return { you: [player.tx, player.ty, player.facing], at, black, tune: tune || null };
+		},
+		back(st, hide) {
+			const late = [], put = (n, x, y, facing) => {
+				n.hidden = n.flagHidden = false; n.forceShown = true; putObj(n, x, y); n.facing = facing; met.add(n);
+				if (/^FLAG_TEMP_/.test(n.ev.flag || '')) Story.clearFlag(n.ev.flag);
+			};
+			for (const [who, [x, y, facing, gone]] of Object.entries(st.at || {})) {
+				const n = npcById(who), ev = !n && (world.current?.map?.object_events || []).find(o => o.local_id === who);
+				if (gone) hide(who); else if (n) put(n, x, y, facing);
+				else if (ev) late.push(npcs.spawn(ev).then(sp => { if (sp) put(sp, x, y, facing); }).catch(() => null));
+			}
+			if (st.you) { player.setTile(st.you[0], st.you[1]); player.facing = st.you[2]; }
+			if (st.black) { setSceneBlack(true, cutscene.cur); sceneBlack.alpha = 1; }
+			return late;
+		},
+	};
+}
 // the bridge a running cutscene uses to touch the game
 export function cutsceneCtx(talker, scriptLabel) {
+	const stage = inPostgame() && !inMapSetup() ? sceneStage() : null;
+	const tune = { was: null, now: undefined };   // the tune this scene has put on, and the one before it
+	const sceneMusic = id => {
+		if (tune.now === undefined) tune.was = S.sceneTune || null;
+		S.sceneTune = tune.now = id ? { id, map: world.current?.map?.id } : null;
+	};
 	return {
-		dialog, player, npcById, talker: talker || null,
+		dialog, player, npcById: stage ? who => stage.meet(npcById(who)) : npcById, talker: talker || null,
+		// broken off (the map's own setup is stopped by whoever ran it)
+		broke: () => { if (!inMapSetup()) breakScene('A scene broke off.'); },
+		stopped: () => { if (tune.now !== undefined && (S.sceneTune || null) === tune.now) S.sceneTune = tune.was; },
+		offStage: () => stage?.home(),
+		stageNow: () => stage?.now(tune.now?.id && S.sceneTune === tune.now ? tune.now.id : null) || null,
+		stageBack(st) {
+			const late = stage && st ? stage.back(st, this.hideObj) : [];
+			if (stage && st?.tune) sceneMusic(st.tune);
+			if (!late.length) return undefined;
+			Promise.all(late).then(() => cutscene.resume());
+			return 'wait';
+		},
 		scriptLabel: scriptLabel || null,
 		strings: S.mapStrings,
 		common: commonStrings,
@@ -129,8 +193,10 @@ export function cutsceneCtx(talker, scriptLabel) {
 			});
 			return 'wait';
 		},
+		// what a gift with no level of its own comes at: your strongest's in a region past SINNOH, elsewhere nothing
+		postgameLevel: () => (inPostgame() ? postgameLevel(0) : 0),
 		giveMon: (species, level, extra) => {
-			const mon = battle.data.species[species] && buildMonForGift(species, level || (/^MAP_UNOVA_/.test(world.current?.map?.id || '') ? postgameLevel() : 5));
+			const mon = battle.data.species[species] && buildMonForGift(species, level);
 			// RANDY's KENYA: nickname, the giver as OT, and the MAIL it carries
 			if (mon && extra) {
 				if (extra.nickname) mon.nickname = extra.nickname;
@@ -163,7 +229,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 		warpCheck: () => { const w = world.warpAt(player.tx, player.ty); if (!w) return false; warpTo(w.dest_map, w.dest_warp_id); return true; },
 		// a ferry arrival lands on a tile, not a door (see sail_fix.js)
 		warpXy: (mapId, x, y) => flyTo(mapId, x, y),
-		setObjXy: (who, x, y) => { const n = npcById(who); if (n) putObj(n, x, y); else placedHere()[who] = [x, y]; },
+		setObjXy: (who, x, y) => { const n = npcById(who); stage?.meet(n); if (n) putObj(n, x, y); else placedHere()[who] = [x, y]; },
 		// SINNOH: this person walks with you from here on, and is no longer one of the map's (sinnoh_partners.js)
 		joinPartner: (who, key, script) => {
 			const n = npcById(who), at = n ? [n.tx, n.ty] : [];
@@ -194,6 +260,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 		// are driven by systems this port does not model and are left alone.
 		hideObj: who => {
 			const n = npcById(who); if (!n) return;
+			stage?.meet(n);
 			n.hidden = true;
 			const f = n.ev && n.ev.flag;
 			if (f && f !== '0' && !/^FLAG_DECORATION_|^FLAG_HIDE_SECRET_BASE/.test(f)) Story.setFlag(f);
@@ -207,16 +274,17 @@ export function cutsceneCtx(talker, scriptLabel) {
 			const n = npcById(who);
 			const ev = n ? n.ev : ((world.current?.map?.object_events || []).find(o => o.local_id === who) || crystalObjectEvent(world.current?.map, who));
 			// shown by the script whatever its flag says: ow_objsync must not take it back
-			if (n) { n.hidden = false; n.flagHidden = false; n.forceShown = true; }
+			if (n) { n.hidden = false; n.flagHidden = false; n.forceShown = true; stage?.meet(n); }
 			const f = ev && ev.flag;
 			if (f && /^EVENT_/.test(f)) Story.clearFlag(f);
+			if (!n && ev && /ITEM_BALL|POKE_BALL/.test(ev.graphics_id || '')) { items.showBall(ev); return; }
 			// FR/E `addobject` spawns the object even while its hide flag is set (the
 			// flag is read on map load only) — the scene-only actors new_game_flags.js
 			// keeps hidden: spawn it for this visit and hold the script until it stands
 			// (UNOVA's `appear` in the middle of a scene does the same; while a map is being set up the reload brings them)
 			const unova = /^MAP_UNOVA_/.test(world.current?.map?.id || '') && !inMapSetup();
 			if (!n && ev && (unova || (!world.current?.map?._crystal_tileset && f && /^FLAG_/.test(f)))) {
-				npcs.spawn(ev).catch(() => null).then(sp => { if (sp) { sp.forceShown = true; const at = placedHere()[who]; if (at) putObj(sp, ...at); } cutscene.resume(); });
+				npcs.spawn(ev).catch(() => null).then(sp => { if (sp) { sp.forceShown = true; stage?.meet(sp); const at = placedHere()[who]; if (at) putObj(sp, ...at); } cutscene.resume(); });
 				return 'wait';
 			}
 		},
@@ -228,7 +296,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 				if (op.walls) world.setSideWall(op.x + dx, op.y + dy, op.walls[q]);   // (UNOVA: the new block's own edges)
 			});
 		},
-		startBattle: (trainerId, other, canLose) => startScriptedBattle(trainerId, scriptLabel, talker, other, canLose),
+		startBattle: (trainerId, other, canLose, extra) => startScriptedBattle(trainerId, scriptLabel, talker, other, canLose, extra),
 		trainerDefeated: trainerId => trainerBeaten(trainerId),          // goto_if_defeated (events.js)
 		setTrainerFlag: (trainerId, on) => setTrainerBeaten(trainerId, on), // settrainerflag / cleartrainerflag
 		wildBattle: (species, level, opts) => startScriptedWildBattle(species, level, opts),
@@ -248,6 +316,14 @@ export function cutsceneCtx(talker, scriptLabel) {
 		multichoice: op => startChoice(op),          // the restored FireRed/Emerald menu (choice.js)
 		money: () => Bag.getMoney(),
 		spendMoney: n => { Bag.spend(n); },
+		giveMoney: n => { Bag.earn(n); },
+		sound: id => sfx(id),
+		// a scene's own tune, until it says otherwise or you leave the map (ow_music.js bgmTick)
+		sceneMusic,
+		black: (on, owner) => setSceneBlack(on, owner),
+		// `checkplayergender`: 1 for a girl. There is one look in this game, RED's; if a second one is ever to be
+		// chosen, this is where the scripts ask for it
+		playerGender: () => 0,
 		coins: () => Bag.getCoins(),                  // Crystal checkcoins / takecoins
 		spendCoins: n => { Bag.spendCoins(n); },
 		giveCoins: n => { Bag.addCoins(n); },

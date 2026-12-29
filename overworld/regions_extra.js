@@ -11,8 +11,8 @@
 //   fly      [{ name, map, x, y, dot: [col, row], px: [x, y] }]  its page of the fly map (dot and px can be left out)
 //   image    { file, w, h }  the page's picture, under data/
 import * as Badges from './badges.js';
-import * as Fly from './flydata.js';
 import { getJSON } from './engine.js';
+import * as Fly from './flydata.js';
 import { SAILINGS } from './sailings.js';
 
 export const EXTRA_REGIONS = [];
@@ -38,7 +38,7 @@ async function dataThere({ file, key }) {
 }
 export async function init(getFlag) {
 	try {
-		for (const row of await fetch(new URL('./regions_extra.json', import.meta.url)).then(r => r.json())) {
+		for (const row of await getJSON(new URL('./regions_extra.json', import.meta.url).href)) {   // (the boot waits for it: a stalled or lost request is tried again)
 			if (row.open && row.needs && !await dataThere(row.needs)) { console.warn(row.region + ' stays shut: its data is not there yet', row.needs.file); row.open = false; }
 			addRegion(row, getFlag);
 		}

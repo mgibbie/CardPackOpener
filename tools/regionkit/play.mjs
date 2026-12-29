@@ -14,7 +14,7 @@ const STATE = new Set(['once', 'daily', 'before', 'after', 'on', 'by', 'with', '
 const ANSWER = new Set(['yes', 'no', 'else', 'leave', 'won', 'lost', 'gone', 'ran', 'right', 'wrong', 'done']);
 const LATER = new Set(['quest', 'collect', 'counter', 'photo', 'haircut', 'dress', 'restaurant', 'double', 'horde', 'inverse', 'call']);
 const HANDS = /^(give|take|badge)$/;
-const TOKEN = { player: '{PLAYER}', item: '{STR_VAR_1}', pokemon: '{STR_VAR_2}', number: '{STR_VAR_3}' };
+export const TOKEN = { player: '{PLAYER}', item: '{STR_VAR_1}', pokemon: '{STR_VAR_2}', number: '{STR_VAR_3}' };
 export const word = n => (n.toks[0]?.t === 'w' ? n.toks[0].v.toLowerCase() : '');
 const isState = n => STATE.has(word(n)) && (n.head || word(n) === 'daily');
 const some = (nodes, f) => nodes.some(n => f(n) || some(n.kids, f));
@@ -212,8 +212,18 @@ export class Play {
 		const shout = w !== said && said === String(said).toUpperCase() && (this.actorName(said) || this.stageDeed);
 		if (!shout && LATER.has(w)) later(n, w);
 		if (this.stageDeed) { const r = this.stageDeed(n, c, answers, st, rest); if (r !== undefined) return r; }
-		if (!shout && Object.hasOwn(DEEDS, w)) { c.i = 1; return DEEDS[w].call(this, c, answers, st, rest, n); }
+		if (!shout && Object.hasOwn(DEEDS, w)) {
+			const run = () => { c.i = 1; return DEEDS[w].call(this, c, answers, st, rest, n); };
+			return (w === 'give' || w === 'take') && (this.oneByOne || (rest && this.mark?.[0].op === 'setflag')) ? this.onlyOnce(n, run) : run();
+		}
 		return this.small(n, c, st, answers);
+	}
+	/** What is seen again, as the game was closed in the middle, must not change hands again: each thing has its own memory, set with it. */
+	onlyOnce(n, run) {
+		const b = this.b, N = this.ctx.N, end = n.toks.findIndex(t => t.t === 'str'), what = (end < 0 ? n.toks : n.toks.slice(0, end)).map(t => t.v).filter(v => /^[A-Za-z]/.test(v)); let name;
+		for (let i = 1; !name || name.clash; i++) name = N.keep(N.flag('GOT', this.unit.path, this.words, ...what, i > 1 && String(i)), n.toks, n, 'a gift');
+		const had = b.fresh('Had'); b.branch({ flag: name.name, state: true }, had); b.emit({ op: 'setflag', flag: name.name });
+		const r = run(); b.goto(had); b.start(had); return r;
 	}
 	/** Outside a scene people may speak by name. */
 	small(n, c, st, answers) {
@@ -234,8 +244,9 @@ export class Play {
 		this.loose(n, st, this.T.itemName(id)); const item = this.T.itemSym(id);
 		// what a sign hides is found; what a person gives is received
 		if (!this.row && !this.stageDeed) this.b.emit({ op: 'finditem', item, count });
-		else { this.b.emit({ op: 'give', item, count }); this.tell(`{PLAYER} received ${count > 1 ? `{STR_VAR_1} x${count}` : 'one {STR_VAR_1}'}!`, { op: 'buffer', dst: 'STR_VAR_1', kind: 'item', src: item }); }
+		else this.b.emit({ op: 'give', item, count });
 		this.did(n, st, true); st.has.set(id, (st.has.get(id) || 0) + count); st.last.item = id; st.last.number = count; this.gave(st, rest);
+		if (this.row || this.stageDeed) this.tell(`{PLAYER} received ${count > 1 ? `{STR_VAR_1} x${count}` : 'one {STR_VAR_1}'}!`, { op: 'buffer', dst: 'STR_VAR_1', kind: 'item', src: item });
 	}
 	event(c, st, rest, n, on) {
 		const w = c.words(); c.done(); const e = this.ctx.events.get(norm(w));
@@ -247,7 +258,7 @@ export class Play {
 	wildFight(n, id, ans, st, rest, o = {}) {
 		const b = this.b; this.only(ans, 'gone', 'ran');
 		if (st.changed) refuse(n, 'S1', `a fight that can be lost comes after something has changed (line ${st.changed.line})`);
-		b.emit({ op: 'wildbattle', species: id, level: 1, ...(o.noCatch ? { noCatch: true } : {}) });
+		b.emit({ op: 'wildbattle', species: id, level: 1, ...(o.noCatch ? { noCatch: true } : {}), ...(o.boss ? { boss: true } : {}) });
 		const ran = b.fresh('Ran'), gone = b.fresh('Gone'); b.branch({ var: 'VAR_RESULT', cmp: 'eq', value: 4 }, ran); b.goto(gone);
 		return this.fork(st, [
 			{ label: gone, nodes: this.pick(ans, 'gone'), first: s => { if (o.won) { b.emit(...o.won); s.took = true; this.did(n, s); s.changed = n; } } },
@@ -394,13 +405,15 @@ const DEEDS = {
 		b.start(egg); this.tell('An EGG knows nothing yet.'); b.goto(out); b.start(out); return st;
 	},
 	music(c, ans, st) { needs(this.ctx, c, 'music'); this.b.emit({ op: 'music', id: c.eat('off') ? null : c.of(this.T.music, 'W5') }); c.done(); return st; },
-	sound(c, ans, st) { needs(this.ctx, c, 'music'); this.b.emit({ op: 'sound', id: c.words() }); c.done(); return st; },
+	sound(c, ans, st) { needs(this.ctx, c, 'music'); this.b.emit({ op: 'sound', id: c.of(this.T.sounds, 'W5') }); c.done(); return st; },
 	black(c, ans, st) { needs(this.ctx, c, 'black'); c.done(); this.b.emit({ op: 'black', on: true }); return st; },
 	light(c, ans, st) { needs(this.ctx, c, 'black'); c.done(); this.b.emit({ op: 'black', on: false }); return st; },
 	fight(c, ans, st, rest, n) {
 		const row = this.row; if (!row?.species) refuse(n, 'T2', 'fight stands in a "standing" block; elsewhere write a scene with: battle wild SPECIES');
-		c.sym(','); const noCatch = c.eat('no catching'); if (noCatch) needs(this.ctx, c, 'noCatch'); c.done();
-		return this.wildFight(n, row.species, ans, st, rest, { noCatch, won: [{ op: 'setflag', flag: row.gone }, { op: 'hideobj', who: row.local }] });
+		let noCatch = false, boss = false;
+		while (c.sym(',')) if (c.eat('no catching')) { needs(this.ctx, c, 'noCatch'); noCatch = true; } else if (c.eat('boss')) boss = true; else c.unknown();
+		c.done();
+		return this.wildFight(n, row.species, ans, st, rest, { noCatch, boss, won: [{ op: 'setflag', flag: row.gone }, { op: 'hideobj', who: row.local }] });
 	},
 	battle(c) { return refuse(c.node, 'T2', 'a fight like this belongs in a scene (scene TITLE  once, talk to NAME)'); },
 	todo(c, ans, st, rest, n) { this.ctx.rep.todos.push({ file: n.file, line: n.line, code: 'R7', msg: `todo: "${c.str() || ''}"` }); return st; },

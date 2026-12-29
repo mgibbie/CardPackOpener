@@ -140,7 +140,9 @@ export const BY_PATH = [
 	// checks them. A change to only the skill's .md or a picture is in IGNORE and selects nothing.)
 	{ re: /^tools\/mapkit\/|^\.claude\/skills\/map-making\//, suites: ['map_kit_test.mjs'], why: 'the map kit changed: its tables, its example maps and the map-making skill' },
 	// (the region kit reads places written as .txt, and its test compiles the examples in GUIDE.md: see SOURCE_TEXT)
-	{ re: /^tools\/regionkit\/|^tools\/regions\//, suites: ['region_kit_test.mjs'], why: 'the region kit or a region written with it changed' },
+	{ re: /^tools\/regionkit\/|^tools\/regions\//, suites: ['region_kit_test.mjs', 'region_engine_test.mjs'], why: 'the region kit or a region written with it changed' },
+	// (the table of the regions past Sinnoh is JSON: no suite's import names it)
+	{ re: /^overworld\/regions_extra\.json$/, suites: ['region_kit_test.mjs', 'region_engine_test.mjs'], why: 'the table of the regions past Sinnoh changed' },
 ];
 // never affects a suite
 const IGNORE = [/\.(md|txt|png|jpg|jpeg|gif|webp|svg|ico|wav|mp3|ogg)$/i, /^Plans\//, /^wiki\//, /^\.github\//, /^docs?\//];

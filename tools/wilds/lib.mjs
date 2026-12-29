@@ -89,7 +89,11 @@ export function rollChance(map, kind) {
 /** The region of each map (the map editor's table, which has the copies and the regions still being built too). */
 export const WILD_REGIONS = Object.fromEntries(Object.entries(J('overworld/map_regions.json')).flatMap(([r, l]) => l.map(m => [m.id, r])));
 const LOOSE = { MAP_MOUNT_MOON: 'JOHKANTO', MAP_VERMILION_PORT: 'JOHKANTO', MAP_DIGLETTS_CAVE: 'JOHKANTO' };   // CRYSTAL's KANTO, not in the editor's table or under another name
-export const wildRegion = map => LOOSE[map] || WILD_REGIONS[map] || /^MAP_(JOHKANTO|SINNOH|UNOVA|HOENN2)_/.exec(map)?.[1] || 'OTHER';
+/** The regions past Sinnoh (overworld/regions_extra.json) whose wild lists are written: tools/wilds/<REGION>.json. */
+const TABLE = J('overworld/regions_extra.json').map(r => r.region);
+export const EXTRA_REGIONS = TABLE.filter(r => fs.existsSync(path.join(ROOT, `tools/wilds/${r}.json`)));
+const PREFIX = new RegExp(`^MAP_(${['JOHKANTO', 'SINNOH', 'HOENN2', ...TABLE].join('|')})_`);
+export const wildRegion = map => LOOSE[map] || WILD_REGIONS[map] || PREFIX.exec(map)?.[1] || 'OTHER';
 /** Every map with a wild table of any kind, but for HOENN2: that copy of HOENN is kept for its own builder. */
 export const WILD_MAPS = [...new Set([...Object.keys(enc), ...Object.keys(POSTGAME)])].filter(map => !map.startsWith('MAP_HOENN2_')).sort();
 /** The trees that answer a HEADBUTT, by map id: { common, rare } rows of [weight, species, level] (ow_fieldmoves.js). */

@@ -132,7 +132,7 @@ function trainer(ctx, u, c, node, leader) {
 	node.trainers.forEach((t, i) => { if (teams[i]) saveTeam(ctx, t, cls(i), teams[i]); t.row = row; });
 	u.trainers.push(...node.trainers);
 	if (two) {
-		const w = node.who[1], b = newRow(ctx, u, node, { kind: 'person', second: row, who: w, name: w.name || w.said, words: key([w.name || w.said, w.tag || ''].join(' ')), gfx: GFX(w.picture), move: row.move, faces: row.faces, cond: row.cond, trainer: node.trainers[1] });
+		const w = node.who[1], b = newRow(ctx, u, node, { kind: 'person', second: row, who: w, name: w.name || w.said, words: key([w.name || w.said, w.tag || ''].join(' ')), gfx: GFX(w.picture), move: row.move, faces: row.faces, cond: row.cond, trainer: node.trainers[1], sight: row.sight, allRound: row.allRound });
 		[b.x, b.y] = u.at(node, spots[1]); row.first = b;
 	}
 }
@@ -177,8 +177,8 @@ const field = (gfx, move, script) => (ctx, u, c, node) => {
 	[row.x, row.y] = u.at(node, c.spot());
 	if (c.sym(',')) {
 		if (!c.eat('stays')) c.unknown();
-		if (move !== 'ROCK SMASH') c.fail('R5', 'needs an engine part this checkout has not got (a tree or boulder that stays gone)');
-		row.flag = memory(ctx, node, ctx.N.flag('ROCK', u.path, row.words));
+		if (move === 'CUT') needs(ctx, c, 'treeGone'); else if (move !== 'ROCK SMASH') c.fail('R5', 'needs an engine part this checkout has not got (a boulder that stays where it was pushed)');
+		row.flag = memory(ctx, node, ctx.N.flag(move === 'CUT' ? 'TREE' : 'ROCK', u.path, row.words));
 	}
 	c.done();
 };

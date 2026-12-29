@@ -86,14 +86,15 @@ function once(ctx, u, e, at, start, plan, seen, twice) {
 		const a = plan[i] ?? 0; took.push([a, n]); return a;
 	};
 	const values = v => { const all = new Set([0]); for (const l of Object.values(file)) if (Array.isArray(l)) for (const o of l) if (o.op === 'branch' && o.cond.var === v && typeof o.cond.value === 'number') all.add(o.cond.value); return [...all, Math.max(...all) + 1]; };
-	const flag = f => { if (!set.has(f)) { set.add(f); if (pick(2)) E.setFlag(f); } return f; };
+	const got = f => f.startsWith(`FLAG_${ctx.R}_GOT_`);   // (had already: the same way with less in it)
+	const flag = f => { if (got(f)) return f; if (!set.has(f)) { set.add(f); if (pick(2)) E.setFlag(f); } return f; };
 	const vari = v => { if (/^VAR_(TEMP_)?/.test(v) && (v.startsWith(`VAR_${ctx.R}_`) || v.startsWith(`VAR_TEMP_${ctx.R}_`)) && !set.has(v)) { set.add(v); const all = values(v); E.setVar(v, all[pick(all.length)]); } return v; };
 	const lasting = f => f.startsWith(`FLAG_${ctx.R}_`);
 	// the same script, but each question is put to the oracle the moment the interpreter reads it
 	const program = Object.fromEntries(Object.entries(file).filter(([, l]) => Array.isArray(l)).map(([name, l]) => [name, l.map(o => {
 		if (o.op === 'branch' && o.cond.flag) return { ...o, cond: { state: o.cond.state, get flag() { return flag(o.cond.flag); } } };
 		if (o.op === 'branch' && o.cond.var) return { ...o, cond: { cmp: o.cond.cmp, value: o.cond.value, get var() { return vari(o.cond.var); } } };
-		if (o.op === 'setflag' || o.op === 'clearflag') return { op: o.op, get flag() { set.add(o.flag); if (lasting(o.flag)) changes.push(o.flag); return o.flag; } };
+		if (o.op === 'setflag' || o.op === 'clearflag') return { op: o.op, get flag() { set.add(o.flag); if (lasting(o.flag) && !got(o.flag)) changes.push(o.flag); return o.flag; } };
 		if (o.op === 'setvar') return { ...o, get var() { set.add(o.var); return o.var; } };
 		if (o.op === 'random') return { op: 'setvar', var: 'VAR_RESULT', get value() { return pick(+o.max); } };
 		if (o.op === 'call' && o.label === people && !e.setup) return { op: 'release' };
@@ -108,7 +109,7 @@ function once(ctx, u, e, at, start, plan, seen, twice) {
 		warp(map, id, x, y) { c.gone = { map, x, y }; }, setObjXy(who, x, y) { const a = actors.get(who); if (a) { a.tx = x; a.ty = y; moved.add(a); } },
 		hideObj(who) { const f = actors.get(who)?.row.flag; if (f && f !== '0') { set.add(f); E.setFlag(f); } }, showObj() {}, setMetatile() {}, changeBlock() {},
 		startBattle: beat, trainerDefeated(id) { if (!trainers.has(id)) trainers.set(id, !!pick(2)); return trainers.get(id); }, setTrainerFlag(id, v) { trainers.set(id, v); },
-		wildBattle() { E.setVar('VAR_RESULT', [1, 4, 7][pick(3)]); }, openMart() {}, money() { const n = cs.cur.frames.at(-1); const need = +n.ops[n.i].amount; if (!money.has(need)) money.set(need, pick(2) ? 0 : need); return money.get(need); }, spendMoney() { money.clear(); },
+		wildBattle() { E.setVar('VAR_RESULT', [1, 4, 7][pick(3)]); }, openMart() {}, money() { const n = cs.cur.frames.at(-1); const need = +n.ops[n.i].amount; if (!money.has(need)) money.set(need, pick(2) ? 0 : need); return money.get(need); }, spendMoney() { money.clear(); }, giveMoney() { changes.push('money'); money.clear(); },
 		special(name, store) { const v = store || 'VAR_RESULT', all = values(v); E.setVar(v, all[pick(all.length)]); },
 		multichoice(o) { const n = (o.options || []).length, i = pick(n + (o.ignoreB === false ? 1 : 0)); E.setVar('VAR_RESULT', i === n ? 127 : i); },
 	};

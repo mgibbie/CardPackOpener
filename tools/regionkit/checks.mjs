@@ -56,7 +56,7 @@ export function check(ctx) {
 	for (const u of ctx.units) {
 		const from = w.from(u), at = w.reached.get(u);
 		for (const o of u.opens || []) { const own = new Set(o.tiles.map(t => k(...t))), shut = w.walk(u, from, { shut: own }); if ([...at].every(t => own.has(t) || shut.has(t))) rep.warn(o.node, 'D10', `shutting (${o.tiles[0]}) keeps nobody out: there is a way round`); }
-		shutIn(ctx, w, u, from, at); wanderers(ctx, w, u, from, at); wild(ctx, u, at); reaches(ctx, w, u); newGround(ctx, w, u, from);
+		shutIn(ctx, w, u, from, at); if (u === ctx.arriveUnit) captain(ctx, w, u, from); wanderers(ctx, w, u, from, at); wild(ctx, u, at); reaches(ctx, w, u); newGround(ctx, w, u, from);
 		for (const s of u.scenes) if (s.step) round(ctx, w, u, s);
 	}
 	if (!rep.errors.length) back(ctx, w);
@@ -111,8 +111,10 @@ function newGround(ctx, w, u, from) {
 
 /** Where something puts you down must be free. */
 function landings(ctx) {
+	const a = ctx.region.arrive, port = ctx.arriveUnit, his = (u, x, y) => u === port && a.captainAt[0] === x && a.captainAt[1] === y;
 	const free = (node, u, [x, y], flags) => {
 		land(node, u, [x, y]);
+		if (his(u, x, y)) ctx.rep.err(node, 'D9', `you would come out on (${x},${y}) of ${u.path}, where the captain of the S.S. ANNE stands`);
 		const r = u.rows.find(o => o.x === x && o.y === y && o.kind !== 'cast' && dnf(o.cond).some(l => l.every(a => !flags?.has(a.key) || flags.get(a.key) === a.on)));
 		if (r) ctx.rep.err(node, 'D9', `you would come out on (${x},${y}) of ${u.path}, where ${r.name} may stand`);
 	};
@@ -121,7 +123,17 @@ function landings(ctx) {
 		for (const d of u.doors) if (d.oneway) ctx.rep.guard(d.node, () => free(d.node, d.target.unit, d.target.unit.at(d.node, d.target.spot)));
 		if (u.fly) ctx.rep.guard(u.fly.node, () => free(u.fly.node, u, u.at(u.fly.node, u.fly.spot)));
 	}
-	const a = ctx.region.arrive; if (ctx.arriveUnit) ctx.rep.guard(a.node, () => free(a.node, ctx.arriveUnit, a.at));
+	if (!port) return;
+	ctx.rep.guard(a.node, () => free(a.node, port, a.at));
+	const [x, y] = a.captainAt, r = port.rows.find(o => o.x === x && o.y === y && o.kind !== 'cast'), n = port.ground.nearest(x, y);
+	if (!port.ground.open(x, y)) ctx.rep.err(a.node, 'G1', `the captain of the S.S. ANNE stands on a closed tile (${x},${y})${n ? `; the nearest open tile is @${n[0]},${n[1]}` : ''}`);
+	else if (r) ctx.rep.err(a.node, 'G3', `the captain of the S.S. ANNE and ${r.name} stand on one tile (${x},${y})`);
+}
+/** The captain of the S.S. ANNE never moves (services.js puts him there). */
+/** He never moves, so he may cut nothing off, wherever you come in: a door you came out of is no way to that door. */
+function captain(ctx, w, u, from) {
+	const { node, captainAt } = ctx.region.arrive, t = k(...captainAt), m = from.filter(p => k(...p) !== t).flatMap(p => lost(w, u, w.walk(u, [p]))(w.walk(u, [p], { shut: [t] })))[0];
+	if (m) ctx.rep.err(node, 'G5', `the captain of the S.S. ANNE stands in the only way to ${m.name}`);
 }
 
 /** Each thing for itself: does it stand where it can stand? `v`: which look of the ground. */
@@ -134,7 +146,7 @@ function places(ctx, u, v, clean) {
 		const { x, y } = r, err = (code, msg) => rep.err(where(r.node), code, msg + on);
 		if (isDoor(g.at(x, y)) || u.doors.some(d => d.tiles.some(t => t[0] === x && t[1] === y))) return err('G7', `${r.name} stands on a door`);
 		if (r.kind !== 'berry' && !g.open(x, y)) return err('G1', `${r.name} stands on a closed tile (${x},${y})${free(x, y)}`);
-		if (r.kind === 'trainer' && r.sight && !r.allRound) for (const w of r.move.replace('FACE_', '').split('_AND_')) if (DIR[w]) {
+		if ((r.kind === 'trainer' || r.second) && r.sight && !r.allRound) for (const w of r.move.replace('FACE_', '').split('_AND_')) if (DIR[w]) {
 			const s = g.sight(x, y, DIR[w]);
 			if (s.n < r.sight) err(s.edge ? 'G9' : 'G8', s.edge ? `${r.name} sees ${r.sight} ${DIR[w]}, past the edge of the map (${s.n})` : `${r.name} sees ${r.sight} ${DIR[w]}, but the way is shut after ${s.n}${s.n ? `; write: sees ${s.n}` : free(x, y)}`);
 		}
