@@ -31,7 +31,9 @@ KEEP=30                            # retain this many most-recent dumps
 mkdir -p backups
 FILE="backups/${DB}-$(date +%Y%m%d-%H%M%S).sql"
 echo "Exporting $DB (remote) -> $FILE"
-npx --yes wrangler@4 d1 export "$DB" --remote --output="$FILE"
+# --skip-confirmation: wrangler asks "Ok to proceed?" before a remote export. Task Scheduler gives this script a
+# console nobody looks at, so the question waited there for days and every later backup was skipped meanwhile.
+npx --yes wrangler@4 d1 export "$DB" --remote --skip-confirmation --output="$FILE"
 # prune older dumps beyond KEEP
 ls -1t "backups/${DB}-"*.sql 2>/dev/null | tail -n "+$((KEEP + 1))" | xargs -r rm -f
 n=$(ls -1 "backups/${DB}-"*.sql 2>/dev/null | wc -l | tr -d ' ')
