@@ -79,6 +79,9 @@ const finish = (page) => page.evaluate(async () => {
 		const L = P.legal(); P.press(L.find((x) => x.t === 'fight' && x.a.t === 'play' && x.a.tgt) || L.find((x) => x.t === 'fight' && x.a.t === 'pick') || L.find((x) => x.t === 'fight' && x.a.t === 'done') || L.find((x) => x.t === 'fight' && x.a.t === 'end'));
 		if (P.run().phase === 'combat') await wait(20);
 	}
+	// (the levels won may give a key item that asks for a card first now and then: a Ruby, a Dragon Scale. The reward
+	//  cannot be left until it is answered; these checks are about how a fight ends, so the question is put aside)
+	delete P.run().choices;
 	const st = document.getElementById('stage'), w = document.querySelector('.ps-outroword');
 	// (if the fight is still on, what was left says why)
 	const stuck = P.run().phase === 'combat' ? { loops: g, foes: P.run().combat.units.filter((u) => u.side === 'foe' && !u.fainted).map((u) => [u.name, u.hp, u.types, Object.keys(u.c)]), hands: P.run().combat.units.filter((u) => u.side === 'you').map((u) => [u.name, u.fainted, u.energy, u.hand.map((x) => x.id)]), legal: P.legal().map((x) => x.a && x.a.t).join() } : null;
