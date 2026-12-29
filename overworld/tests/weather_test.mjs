@@ -131,6 +131,24 @@ const setDay = (page, n) => page.evaluate(async d => {
 		await go(page, 'Route119', 6, 33);
 		A((await sky(page)).sky === 'storm', 'ROUTE 119: out of the WEATHER INSTITUTE into the rain belt');
 
+		// ---- the looks: each sky laid over plain grey, and measured
+		const look = async (map, x, y, name) => {
+			await go(page, map, x, y); if (name) await page.evaluate(n => window.__ow.setSky(n), name);
+			await waitFor(() => page.evaluate(() => { const f = window.__ow.weatherFx; return f.type === window.__ow.mapWeatherNow() && f.fade === 1; }), 8000);
+			return page.evaluate(async () => {
+				const { drawWeather } = await import('/overworld/ow_render.js'), parts = window.__ow.weatherFx.parts.splice(0);   // (no bubbles: the water itself)
+				const W = 240, H = 160, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d');
+				g.fillStyle = '#969696'; g.fillRect(0, 0, W, H); drawWeather(g); window.__ow.weatherFx.parts.push(...parts);
+				const d = g.getImageData(0, 0, W, H).data; let r = 0, b = 0, lo = 255, hi = 0, step = 0;
+				for (let i = 0; i < d.length; i += 4) { r += d[i]; b += d[i + 2]; lo = Math.min(lo, d[i]); hi = Math.max(hi, d[i]); if ((i / 4) % W) step = Math.max(step, Math.abs(d[i] - d[i - 4])); }
+				return { red: Math.round(r / W / H), blue: Math.round(b / W / H), lo, hi, step };
+			});
+		};
+		const sea = await look('Underwater_Route124', 20, 20), fog = await look('MtPyre_Exterior', 20, 5), cloud = await look('Route120', 28, 70, 'WEATHER_SUNNY_CLOUDS');
+		A(sea.blue - sea.red > 40 && sea.red > 40, 'under water everything is the blue of the sea, and can still be made out', JSON.stringify(sea));
+		A(fog.hi - fog.lo > 15 && fog.step <= 6, 'fog: one shade runs into the next, no contour lines', JSON.stringify(fog));
+		A(cloud.hi - cloud.lo > 70, 'clouds stand out, their shadow under them', JSON.stringify(cloud));
+
 		// ---- battle
 		await go(page, 'Route111', 20, 60);
 		await page.evaluate(() => { window.__ow.startWildBattle({ id: 'sandshrew', level: 10 }, false); });

@@ -235,7 +235,7 @@ const RAIN = {
 	draw(ctx, p) { ctx.strokeStyle = 'rgba(170,200,255,0.55)'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 1.4, p.y - p.spec.len); ctx.stroke(); },
 };
 const WEATHER_SPEC = {
-	// n: particle count · tint [r,g,b,a] multiply wash · per-particle draw+move · sheet: the drifting layer
+	// n: particle count · tint [r,g,b,a] multiply wash · glow: light laid on after it · per-particle draw+move · sheet: the drifting layer
 	rain: RAIN,
 	storm: { ...RAIN, n: 120, tint: [60, 76, 120, 0.28], bolts: true },
 	downpour: { ...RAIN, n: 190, tint: [48, 62, 104, 0.36], vx: -110, vy: 720, len: 12, bolts: true },
@@ -243,21 +243,23 @@ const WEATHER_SPEC = {
 	hail: { n: 70, tint: [150, 170, 200, 0.16], vx: -20, vy: 200, len: 0, draw(ctx, p) { square(ctx, p, 2, 'rgba(230,240,255,0.85)'); } },
 	ash: { n: 60, tint: [90, 80, 78, 0.20], vx: 12, vy: 55, len: 0, draw(ctx, p) { square(ctx, p, 2, `rgba(120,110,108,${p.a})`); } },
 	snow: { n: 80, tint: [160, 178, 214, 0.22], vx: -10, vy: 42, sway: 12, draw(ctx, p) { square(ctx, p, p.a > 0.55 ? 2 : 1, 'rgba(255,255,255,0.92)'); } },
-	bubbles: { n: 16, tint: [44, 104, 176, 0.42], vx: 0, vy: -34, sway: 9, sheet: { of: 'fog', a: 0.16, vx: 6 }, draw(ctx, p) {
+	bubbles: { n: 20, tint: [62, 128, 186, 0.7], glow: [0, 96, 120, 0.2], vx: 0, vy: -34, sway: 9, sheet: { of: 'fog', a: 0.24, vx: 6, rgb: [120, 214, 240] }, draw(ctx, p) {
 		const r = p.a > 0.6 ? 2.5 : 1.5;
 		ctx.strokeStyle = 'rgba(214,240,255,0.8)'; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.stroke();
 		ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(Math.round(p.x - r / 2), Math.round(p.y - r / 2), 1, 1);
 	} },
-	fog: { n: 0, tint: [190, 198, 214, 0.25], sheet: { of: 'fog', a: 0.5, vx: 11 } },
-	clouds: { n: 0, tint: [200, 208, 224, 0.12], sheet: { of: 'clouds', a: 0.45, vx: 7 } },
+	fog: { n: 0, tint: [190, 198, 214, 0.25], sheet: { of: 'fog', a: 0.62, vx: 11, over: { a: 0.4, vx: -5, dx: 97, dy: 71 } } },
+	clouds: { n: 0, tint: [200, 208, 224, 0.12], sheet: { of: 'clouds', a: 0.62, vx: 7, shadow: { a: 0.2, dx: 10, dy: 30, rgb: [24, 40, 72] } } },
 	shade: { n: 0, tint: [64, 84, 96, 0.34] },
 };
-// the two sheets: soft puffs on a tile that repeats, cut to a few steps of white as a GBA blend would be
-const SHEET = { fog: { w: 256, h: 192, puffs: 44, r: [20, 46], a: 0.34 }, clouds: { w: 384, h: 320, puffs: 0, r: [14, 26], a: 0.9, banks: 5 } };
+// the two sheets, on a tile that repeats. Fog: long low drifts, one shade running into the next (cut to steps, their edges
+// lay over the ground like contour lines). Cloud: heaped puffs with a firm edge, the light on top of them, and `shadow` under.
+const SHEET = { fog: { w: 256, h: 192, puffs: 52, r: [22, 48], a: 0.24, flat: 0.55 }, clouds: { w: 384, h: 320, puffs: 0, r: [10, 20], a: 1, banks: 6 } };
 const sheets = {};
-function weatherSheet(name) {
-	if (sheets[name]) return sheets[name];
-	const { w, h, puffs, r, a, banks } = SHEET[name];
+function weatherSheet(name, rgb = [255, 255, 255]) {
+	const key = name + rgb;
+	if (sheets[key]) return sheets[key];
+	const { w, h, puffs, r, a, banks, flat = 1 } = SHEET[name];
 	const c = document.createElement('canvas'); c.width = w; c.height = h;
 	const g = c.getContext('2d', { willReadFrequently: true });
 	let seed = 7;
@@ -265,22 +267,31 @@ function weatherSheet(name) {
 	const list = [];
 	for (let i = 0; i < puffs; i++) list.push([rnd() * w, rnd() * h, r[0] + rnd() * (r[1] - r[0])]);
 	for (let b = 0; b < (banks || 0); b++) {   // a cloud: a row of puffs, the middle ones biggest
-		const x = (b * 0.41 % 1) * w, y = (b + 0.5) / banks * h;
-		for (let k = -2; k <= 2; k++) list.push([x + k * 17, y + rnd() * 8 - Math.abs(k) * -3, r[1] - Math.abs(k) * 5]);
+		const x = (b * 0.41 % 1) * w, y = (b + 0.5) / banks * h, n = 2 + b % 2;
+		for (let k = -n; k <= n; k++) { const rad = Math.max(r[0], (r[1] - Math.abs(k) * 3) * (0.8 + rnd() * 0.45)); list.push([x + k * 16, y - rad * 0.75, rad]); }   // (all on one level: flat below, heaped above)
 	}
 	for (const [x, y, rad] of list) for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) {
 		if (x + ox + rad < 0 || x + ox - rad > w || y + oy + rad < 0 || y + oy - rad > h) continue;
-		const grd = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad);
-		grd.addColorStop(0, `rgba(255,255,255,${a})`); grd.addColorStop(1, 'rgba(255,255,255,0)');
-		g.fillStyle = grd; g.fillRect(x + ox - rad, y + oy - rad, rad * 2, rad * 2);
+		const grd = g.createRadialGradient(0, 0, 0, 0, 0, rad);
+		for (let s = 0; s <= 8; s++) grd.addColorStop(s / 8, `rgba(255,255,255,${a * (banks ? Math.min(1, (8 - s) / 3) : (1 + Math.cos(Math.PI * s / 8)) / 2)})`);
+		g.setTransform(1, 0, 0, flat, x + ox, y + oy);
+		g.fillStyle = grd; g.fillRect(-rad, -rad, rad * 2, rad * 2);
 	}
 	const px = g.getImageData(0, 0, w, h);
-	for (let i = 0; i < px.data.length; i += 4) { px.data[i] = px.data[i + 1] = px.data[i + 2] = 255; px.data[i + 3] = Math.round(px.data[i + 3] / 255 * 5) * 51; }
-	g.putImageData(px, 0, 0);
-	return sheets[name] = c;
+	const d = px.data, was = banks ? d.slice() : null, plain = String(rgb) === '255,255,255';
+	for (let i = 0; i < d.length; i += 4) {
+		[d[i], d[i + 1], d[i + 2]] = rgb;
+		if (!banks) continue;
+		const v = was[i + 3], up = was[(i - w * 4 * 9 + d.length) % d.length + 3];   // (how thick it is nine pixels up: thinner there, and this is its lit top)
+		d[i + 3] = v < 70 ? 0 : v < 105 ? 120 : v < 150 ? 200 : 255;
+		if (plain && v >= 105 && up >= 250) { d[i] = 214; d[i + 1] = 226; d[i + 2] = 244; }
+	}
+	g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(px, 0, 0);
+	return sheets[key] = c;
 }
-function drawSheet(ctx, { of, a, vx }, fade, now) {
-	const img = weatherSheet(of), [cx, cy] = cameraPos();
+function drawSheet(ctx, { of, a, vx, rgb, dx = 0, dy = 0, shadow, over }, fade, now) {
+	if (shadow) drawSheet(ctx, { of, vx, ...shadow }, fade, now);
+	const img = weatherSheet(of, rgb), cam = cameraPos(), cx = cam[0] - dx, cy = cam[1] - dy;
 	const drift = REDUCED_MOTION_OW ? 0 : now / 1000 * vx;
 	const wrap = (v, n) => ((v % n) + n) % n;
 	ctx.save();
@@ -288,6 +299,7 @@ function drawSheet(ctx, { of, a, vx }, fade, now) {
 	for (let x = -wrap(Math.round(cx - drift), img.width); x < VIEW_W; x += img.width)
 		for (let y = -wrap(cy, img.height); y < VIEW_H; y += img.height) ctx.drawImage(img, x, y);
 	ctx.restore();
+	if (over) drawSheet(ctx, { of, rgb, ...over }, fade, now);   // (a second sheet across the first, so the drifts never look the same twice)
 }
 function spawnWeatherPart(spec, anywhere) {
 	const p = {
@@ -326,6 +338,7 @@ export function drawWeather(ctx) {
 	ctx.globalAlpha = spec.tint[3] * fade;
 	ctx.fillStyle = `rgb(${spec.tint[0]},${spec.tint[1]},${spec.tint[2]})`;
 	ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+	if (spec.glow) { ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = spec.glow[3] * fade; ctx.fillStyle = `rgb(${spec.glow.slice(0, 3)})`; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }
 	ctx.restore();
 	if (spec.sheet) drawSheet(ctx, spec.sheet, fade, now);
 	if (REDUCED_MOTION_OW) return;
