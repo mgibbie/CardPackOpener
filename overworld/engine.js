@@ -96,6 +96,7 @@ const OUTDOOR = new Set(['MAP_TYPE_TOWN', 'MAP_TYPE_CITY', 'MAP_TYPE_ROUTE', 'MA
 const GRASS_UNMARKED = { gTileset_Snowpoint: [0x205 - 0x200] };
 const MB_CRACKED_FLOOR = 0xD2;
 const MB_JUMP = { right: 0x38, left: 0x39, up: 0x3A, down: 0x3B };
+const MB_STAIRS = { 0xE8: ['right', 1], 0xE9: ['left', 1], 0xEA: ['right', -1], 0xEB: ['left', -1] };   // diagonal stairs: the way you walk, and down or up a row
 
 const DATA = 'data';
 
@@ -523,7 +524,8 @@ export class World {
 		// Crystal's side walls (tools/gen_crystal_collision_fix.mjs): floor with a wall along an edge. 'x,y' -> edges
 		// (1 right, 2 left, 4 up, 8 down). A map with none (every FRLG / Emerald map) has no table.
 		const sw = (await getJSON('crystal_side_walls.json').catch(() => null))?.maps?.[map.id];
-		map.sideWalls = sw && sw.length ? new Map(sw.map(([x, y, e]) => [x + ',' + y, e])) : null;
+		const walls = [...(sw || []), ...(layout.side_walls || [])];   // (UNOVA's come with its layouts: tools/import_unova.py)
+		map.sideWalls = walls.length ? new Map(walls.map(([x, y, e]) => [x + ',' + y, e])) : null;
 		applySinnohMapFix(map, layout, this.flagSet);   // SINNOH's broken stairs, sealed ledges and SHAYMIN's path (sinnoh_mapfix.js)
 		captureLockedPristine(name, layout);
 		const ts = await loadTilesetsFor(layout);
@@ -857,6 +859,8 @@ export class World {
 	/** What a metatile of this map's tilesets does, wherever it is or is not yet: { behavior, layer } */
 	tileAttr(id) { const { attr } = metatileOf(this.current.ts, id); return { behavior: attr & BEHAVIOR_MASK, layer: layerTypeOf(attr) }; }
 	isLedge(tx, ty, dir) { return this.behaviorAt(tx, ty) === MB_JUMP[dir]; }
+	/** Diagonal stairs (UNOVA's): the tile a step `dir` off the stair at (tx, ty) lands on, two across AND one up or down (its other end); null on other ground */
+	stairStep(tx, ty, dir) { const s = MB_STAIRS[this.behaviorAt(tx, ty)]; return s && s[0] === dir ? [tx + DIRS[dir][0] * 2, ty + s[1]] : null; }
 	isTallGrass(tx, ty) { return isGrassBehavior(this.behaviorAt(tx, ty)); }
 	// Does THIS map have any grass to encounter in? Caves and interiors have none
 	// — their land table is meant to fire on the floor itself (gen 3 does the
@@ -1088,6 +1092,14 @@ export class Player {
 				this.onHop?.();
 				return;
 			}
+		}
+		// diagonal stairs: where the way straight on is shut, the stair you stand on carries you up or down as you cross
+		const stair = !this.surfing && this.world.stairStep?.(this.tx, this.ty, dir);
+		if (stair && (!this.world.isPassable(nx, ny) || this.world.edgeBlocked(this.tx, this.ty, dir))) {
+			if (!this.world.isPassable(...stair) || this.blocked?.(...stair)) { this.moveOutcome = 'bump'; this.onBump?.(...stair); return; }
+			this.beginMove(...stair, META * 2, false);
+			this.moveOutcome = 'stairs';
+			return;
 		}
 		// while surfing, water is open sea; stepping ashore ends the ride
 		const open = this.surfing
