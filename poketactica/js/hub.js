@@ -1459,8 +1459,8 @@ export function createHub(ctx) {
 	function loadWild() {
 		if (H.wild || H.wildLoading || !ctx.getJSON) return;
 		H.wildLoading = true;
-		Promise.all([ctx.getJSON('/overworld/data/encounters.json'), ctx.getJSON('/overworld/map_regions.json')]).then(([enc, regions]) => {
-			H.wild = wildIndex(enc, regions);
+		Promise.all([ctx.getJSON('/overworld/data/encounters.json'), ctx.getJSON('/overworld/map_regions.json'), import('../../overworld/encounters_more.js').catch(() => ({}))]).then(([enc, regions, rare]) => {
+			H.wild = wildIndex(enc, regions, rare.MORE);
 			if (H.screen === 'book') { const f = H.focus; book(H.bookTab); setFocus(f, true); }
 		}).catch(() => { H.wildLoading = false; });
 	}

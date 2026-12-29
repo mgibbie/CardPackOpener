@@ -18,6 +18,7 @@ const S = rd('species_battle.json'), AB = nameAbilities(rd('species_abilities.js
 const MV = rd('moves_battle.json'), ENC = rd('encounters.json'), ROST = rd('trainers.json').rosters;
 const DN = (await import('../overworld/encounters_daynight.js')).DAYNIGHT;
 const FREM = (await import('../overworld/encounters_frem_night.js')).FREM_NIGHT;
+const MORE = (await import('../overworld/encounters_more.js')).MORE;
 const abName = id => (AB._names && AB._names[id]) || id.replace(/(^|[-_])(\w)/g, (_, s, c) => (s ? ' ' : '') + c.toUpperCase());
 const speciesIds = Object.keys(S);
 
@@ -67,6 +68,13 @@ function encountersFor(mapId) {
 	if (DN[mapId]?.land) for (const ph of ['morning', 'day', 'night']) if (DN[mapId].land[ph]?.length) out.push({ method: 'grass (' + ph + ')', rate: landRate, slots: slotMap(DN[mapId].land[ph]) });
 	// FireRed/Emerald fakemon night list
 	if (FREM[mapId]?.land?.night?.length) out.push({ method: 'grass (night)', rate: landRate, slots: slotMap(FREM[mapId].land.night) });
+	// the rarer ones beside those tables (their weight is a percent of the place's rolls)
+	const ROD = { 1: 'old rod', 2: 'good rod', 3: 'super rod' }, name = { land: 'grass', water: 'water', fishing: 'fishing', rock_smash: 'rock_smash', headbutt: 'headbutt', bug_contest: 'bug-catching contest' };
+	for (const kind of Object.keys(name)) {
+		const by = {};
+		for (const s of MORE[mapId]?.[kind] || []) (by[[s.rod ? ROD[s.rod] : name[kind], 'rare', s.time === 'day' ? 'by day' : s.time === 'night' ? 'at night' : ''].filter(Boolean).join(', ')] ||= []).push(s);
+		for (const how of Object.keys(by)) out.push({ method: how, rate: base[kind]?.rate || landRate, slots: slotMap(by[how]) });
+	}
 	return out;
 }
 for (const r in regions) for (const mapId in regions[r].maps) {

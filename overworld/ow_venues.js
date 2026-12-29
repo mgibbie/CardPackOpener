@@ -5,11 +5,12 @@ import * as BUI from './ow_menuskin.js';   // the menus' Balatro-style kit (batt
 import { CATS, Contest, RANKS } from './contest.js';
 import { getImage } from './engine.js';
 import { Journal } from './journal.js';
-import { battle, dialog, hud, sctx, world } from './ow_core.js';
+import { battle, dialog, encounters, hud, sctx, world } from './ow_core.js';
 import { menuChrome, monRow, optionList } from './ow_menus.js';
 import { S } from './ow_state.js';
 import { addCaught, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
+import * as Clock from './clock.js';
 import { safeLoad, safeSave } from './safestore.js';
 import { addDecor, decorRow } from './hoenn_decor.js';
 import { sfx } from './sound.js';
@@ -45,6 +46,8 @@ export function bugContestRoll() {
 	if (!bugContest.active || world.current?.map?.id !== 'MAP_NATIONAL_PARK') return null;
 	if (Bag.count('sportball') <= 0) return null;
 	if (Math.random() > 0.12) return null;
+	const rare = encounters.rarer('MAP_NATIONAL_PARK', 'bug_contest', Clock.phase());   // a bug of encounters_more.js, now and then
+	if (rare) return rare;
 	const total = BUG_TABLE.reduce((s, e) => s + e.w, 0);
 	let r = Math.random() * total;
 	for (const e of BUG_TABLE) {

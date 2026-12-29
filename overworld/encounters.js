@@ -14,6 +14,7 @@ import { DAYNIGHT } from './encounters_daynight.js';
 import { FREM_NIGHT } from './encounters_frem_night.js';
 import { POSTGAME } from './encounters_postgame.js';
 import { SINNOH_POSTGAME } from './encounters_sinnoh_postgame.js';
+import { MORE } from './encounters_more.js';
 import { isChampion } from './badges.js';
 import { outbreakPick } from './sinnoh_outbreak.js';
 import { CRYSTAL_RATE_MAPS } from './encounter_games.js';
@@ -58,6 +59,20 @@ const DIURNAL = new Set([
 // where the base table is all-diurnal — night creatures that suit grass/woods anywhere
 const NIGHT_POOL = ['hoothoot', 'zubat', 'oddish', 'venonat', 'murkrow', 'spinarak', 'poochyena', 'gastly'];
 const NIGHT_OVERLAY_CHANCE = 0.28;
+
+// THE RARER ONES (encounters_more.js, tools/gen_wilds.mjs): each place's newcomers, beside whatever ordinary table answers.
+// A row's w is the percent of the place's rolls it asks for: 5 for most, 3 or 2 for the strong, 2 or 1 for a starter. All
+// the rows that fit the hour and the rod get together what they ask for, and never more than MORE_MAX of the rolls, so the
+// usual species of a place stay its usual ones and one newcomer alone is met about once in twenty.
+export const MORE_MAX = 0.33;
+/** the rarer rows of a place that can come now: [] when it has none. tier: the rod, for fishing. */
+export function moreRows(mapId, kind, phase, tier = 0) {
+	const rows = MORE[mapId]?.[kind];
+	if (!rows?.length) return [];
+	return slotsFor('more', mapId, kind, null, rows).filter(s => (!s.time || (s.time === 'night') === (phase === 'night')) && (kind !== 'fishing' || s.rod === tier));
+}
+/** the share of a place's rolls those rows get (0 to MORE_MAX) */
+export const moreShare = rows => Math.min(MORE_MAX, rows.reduce((n, s) => n + s.w, 0) / 100);
 
 // weight multiplier for a species at the given Clock phase ('day' | 'night' | 'morning')
 function phaseFactor(id, phase) {
@@ -114,8 +129,19 @@ export class Encounters {
 
 	// a table pick, time-of-day aware. `phase` defaults to the live Clock phase; pass it
 	// explicitly (e.g. for tests) to force a time of day. Used for wild rolls AND the
-	// double-battle partner pick.
+	// double-battle partner pick. A share of the picks comes from the place's rarer rows; the rest is its ordinary table.
 	pick(mapId, kind = 'land', phase = Clock.phase()) {
+		return this.rarer(mapId, kind, phase) || this.usual(mapId, kind, phase);
+	}
+
+	// one of the place's rarer POKéMON, or null when this roll is an ordinary one
+	rarer(mapId, kind, phase, tier = 0) {
+		const rows = moreRows(mapId, kind, phase, tier);
+		return rows.length && Math.random() < moreShare(rows) ? this.weightedPick(rows, phase, true) : null;
+	}
+
+	// a pick from the ordinary table of this place and hour
+	usual(mapId, kind, phase) {
 		// SINNOH after its Champion: the source's own post-game table with the fakemon that live on this map
 		// (tools/gen_sinnoh_postgame.mjs). Before the crown the map's ordinary table stands, below.
 		const sn = SINNOH_POSTGAME[mapId]?.[kind];
@@ -162,10 +188,18 @@ export class Encounters {
 		const [lo, hi] = ({ 1: [0, 1], 2: [2, 4], 3: [5, 9] })[tier] || [0, 1];
 		const slots = all.slice(lo, hi + 1);
 		if (!slots.length) return null;
+		const more = this.rarer(mapId, 'fishing', Clock.phase(), tier);
+		if (more) return more;
 		const total = slots.reduce((s, x) => s + x.w, 0);
 		let r = Math.random() * total, slot = slots[0];
 		for (const s of slots) { r -= s.w; if (r <= 0) { slot = s; break; } }
 		return { id: slot.id, level: slot.min + Math.floor(Math.random() * (slot.max - slot.min + 1)) };
+	}
+
+	// HEADBUTT: what a slammed tree of this map drops. table: rows of [weight, species, level] (headbutt_data.js), with the
+	// map's rarer ones beside them like everywhere else.
+	headbutt(mapId, table) {
+		return this.rarer(mapId, 'headbutt', Clock.phase()) || this.weightedPick(table.map(([w, id, level]) => ({ id, min: level, max: level, w })), null, true);
 	}
 
 	// weighted slot pick. `raw` uses the slots' own weights (an authentic time-specific

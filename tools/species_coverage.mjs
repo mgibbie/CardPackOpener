@@ -7,6 +7,7 @@
 //   daynight    encounters_daynight.js — the Gen-2 morning/day/night GRASS tables
 //               for Johto + JohKanto, which OVERRIDE the base table, so a species
 //               that only appears at night lives here and nowhere else
+//   more        encounters_more.js — the rarer rows beside every one of those tables
 //   starter     the 3x3 region picker (STARTERS in main.js)
 //   legendary   LEGENDARY_ENCOUNTERS (ow_legendaries.js + legendaries_postgame.js)
 //   trade       trades.json — the mon an NPC hands over
@@ -92,6 +93,13 @@ if (!process.argv.includes('--ignore-postgame')) {
 		const r = regionOf[m[1]] || 'OTHER';
 		for (const q of m[2].matchAll(/id:'([a-z0-9_]+)'/g)) noteWild(q[1], r);
 	}
+}
+
+// the rarer rows beside every table (encounters_more.js, tools/gen_wilds.mjs). They were made from what the tables above
+// leave out, so the postgame generators must not see them either: the same flag hides them.
+if (!process.argv.includes('--ignore-postgame')) {
+	const { MORE } = await import('../overworld/encounters_more.js');
+	for (const [mapId, t] of Object.entries(MORE)) for (const rows of Object.values(t)) for (const s of rows) noteWild(s.id, regionOf[mapId] || 'OTHER');
 }
 
 // starters — the 3x3 region picker

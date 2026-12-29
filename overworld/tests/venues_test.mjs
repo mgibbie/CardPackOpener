@@ -15,6 +15,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { overworldSource } from './owsource.mjs';   // main.js + the modules split out of it
+import { MORE } from '../encounters_more.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../../');
@@ -115,6 +116,9 @@ for (let n = 1; n <= 8; n++) {
 			let pick = null;
 			for (let i = 0; i < 500 && !pick; i++) pick = ow.bugContestRoll();
 			o.pick = pick;
+			// ...the bugs of encounters_more.js ahead of it: past the first roll (is there a bug at all), a low one brings theirs
+			const real = Math.random; Math.random = () => 0;
+			try { o.rarer = ow.bugContestRoll(); } finally { Math.random = real; }
 			// first catch becomes the entry
 			const scyther = { speciesId: 'scyther', name: 'SCYTHER', level: 14, maxHP: 45, stats: { atk: 40, def: 30, spa: 20, spd: 30, spe: 40 } };
 			o.first = ow.bugContestCatch(scyther);
@@ -126,8 +130,10 @@ for (let n = 1; n <= 8; n++) {
 			return o;
 		});
 		A(bug.dayLogicPure, 'Tue/Thu/Sat gating matches the calendar');
-		A(bug.pick && ['caterpie', 'weedle', 'metapod', 'kakuna', 'paras', 'venonat', 'butterfree', 'beedrill', 'scyther', 'pinsir'].includes(bug.pick.id),
+		const rarer = MORE.MAP_NATIONAL_PARK.bug_contest.map(s => s.id);
+		A(bug.pick && ['caterpie', 'weedle', 'metapod', 'kakuna', 'paras', 'venonat', 'butterfree', 'beedrill', 'scyther', 'pinsir', ...rarer].includes(bug.pick.id),
 			'the contest bug table takes over in the park', JSON.stringify(bug.pick));
+		A(bug.rarer && rarer.includes(bug.rarer.id), 'and the rarer bugs of the wild lists come to it', JSON.stringify(bug.rarer));
 		A(bug.first === true && bug.entry === 'SCYTHER', 'the first catch becomes the kept entry');
 		A(bug.second === true && bug.promptUp, 'a second catch raises the swap prompt');
 		await closeDialog(); // X = keep the old entry

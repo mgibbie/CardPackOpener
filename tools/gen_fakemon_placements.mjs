@@ -27,7 +27,7 @@ const out = {}; for (const id of [...fake].sort()) out[id] = [];
 const add = (id, p) => { if (fake.has(id)) out[id].push(p); };
 const mapName = (id) => String(id).replace(/^MAP_/, '').toLowerCase().replace(/_/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase());
 const lv = (s) => (s.min === s.max || s.max == null ? String(s.min) : s.min + '-' + s.max);
-const KIND = { land: 'grass', water: 'surfing', fishing: 'fishing', rock_smash: 'Rock Smash' };
+const KIND = { land: 'grass', water: 'surfing', fishing: 'fishing', rock_smash: 'Rock Smash', headbutt: 'Headbutt', bug_contest: 'the Bug-Catching Contest' };
 const share = (slots, s) => { const t = slots.reduce((a, q) => a + (q.w || 1), 0); return Math.round((s.w || 1) / t * 100) + '%'; };
 // a table: [{id,min,max,w}], listed under its swap key  wild:<table>:<MAP>:<kind>:<phase|->:<i>
 const table = (tbl, map, kind, phase, slots, how) => { if (!Array.isArray(slots)) return; slots.forEach((s, i) => add(s.id, { k: 'wild', key: ['wild', tbl, map, kind, phase || '-', i].join(':'), where: mapName(map), how: how + ', ' + share(slots, s) + ' of the table', lv: lv(s) })); };
@@ -46,6 +46,10 @@ for (const [map, t] of Object.entries(POSTGAME)) for (const [kind, v] of Object.
 }
 const { SINNOH_POSTGAME } = await imp('encounters_sinnoh_postgame.js');
 for (const [map, t] of Object.entries(SINNOH_POSTGAME)) for (const [kind, slots] of Object.entries(t)) table('snpg', map, kind, null, slots, (KIND[kind] || kind) + " (Sinnoh, after its Champion)");
+// the rarer rows beside any of those tables: their w is already a percent of the place's rolls (encounters.js moreShare)
+const { MORE } = await imp('encounters_more.js');
+const ROD = { 1: 'Old Rod', 2: 'Good Rod', 3: 'Super Rod' };
+for (const [map, t] of Object.entries(MORE)) for (const [kind, slots] of Object.entries(t)) slots.forEach((s, i) => add(s.id, { k: 'wild', key: ['wild', 'more', map, kind, '-', i].join(':'), where: mapName(map), how: (s.rod ? ROD[s.rod] : KIND[kind] || kind) + (s.time === 'night' ? ' at night' : s.time === 'day' ? ' by day' : '') + ', a rare one: about ' + s.w + '% of the place', lv: lv(s) }));
 const { HEADBUTT_SETS } = await imp('headbutt_data.js');
 for (const [set, tiers] of Object.entries(HEADBUTT_SETS)) for (const [tier, rows] of Object.entries(tiers || {})) for (const r of rows || []) if (Array.isArray(r)) add(r[1], { k: 'wild', where: 'Headbutt trees (' + set + ')', how: r[0] + '% of a ' + tier + ' tree', lv: String(r[2]) });
 

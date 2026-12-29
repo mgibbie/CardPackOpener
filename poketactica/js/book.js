@@ -20,9 +20,9 @@ import { DUNGEONS as MM_DUNGEONS, kindsOf } from './mm/dungeons.js';
 export const DEX_MAX = 1025;
 export const GENS = Object.freeze([[1, 151], [152, 251], [252, 386], [387, 493], [494, 649], [650, 721], [722, 809], [810, 905], [906, 1025]]);
 export const genOf = (num) => GENS.findIndex(([a, b]) => num >= a && num <= b) + 1;
-const HIDDEN_REGIONS = new Set(['HOENN2']);   // (gleep's region)
-const REGION_NAME = { KANTO: 'Kanto', JOHTO: 'Johto', HOENN: 'Hoenn', SINNOH: 'Sinnoh', JOHKANTO: 'JohKanto', OTHER: '' };
-const HOW = { land: 'grass', water: 'surfing', fishing: 'fishing', rock_smash: 'Rock Smash' };
+const HIDDEN_REGIONS = new Set(['HOENN2', 'UNOVA']);   // (gleep's region; and UNOVA until its door opens: nobody can go there yet)
+const REGION_NAME = { KANTO: 'Kanto', JOHTO: 'Johto', HOENN: 'Hoenn', SINNOH: 'Sinnoh', JOHKANTO: 'JohKanto', UNOVA: 'Unova', OTHER: '' };
+const HOW = { land: 'grass', water: 'surfing', fishing: 'fishing', rock_smash: 'Rock Smash', headbutt: 'Headbutt', bug_contest: 'Bug-Catching Contest' };
 export const WHERE_SHOWN = 4;   // (overworld places listed per Pokémon; the rest are counted)
 
 /** The book's entries: one per National Dex number (its plainest species id: the shortest), in order. -> [{ id, num }] */
@@ -60,18 +60,22 @@ export function bookState(col, data) {
 }
 
 /** Where each species lives in the overworld's wild. enc = encounters.json, regions = map_regions.json.
- *  -> Map speciesId -> [{ region, map, how, min, max }] (HOENN2 left out; one line per map and way) */
-export function wildIndex(enc, regions) {
+ *  more = the overworld's rarer rows (encounters_more.js MORE: map -> way -> rows), listed after a map's own.
+ *  -> Map speciesId -> [{ region, map, how, min, max }] (HIDDEN_REGIONS left out; one line per map and way) */
+export function wildIndex(enc, regions, more = null) {
 	const regionOf = new Map(), nameOf = new Map();
 	for (const [r, list] of Object.entries(regions || {})) if (Array.isArray(list)) for (const m of list) { regionOf.set(m.id, r); nameOf.set(m.id, m.name); }
 	const out = new Map();
 	const label = (region, mapId) => { const raw = nameOf.get(mapId) || mapId, r = region ? region.toLowerCase() : null; return prettyMap(r && raw.toLowerCase().startsWith(r) && raw.length > r.length ? raw.slice(r.length).replace(/^_/, '') : raw); };   // ('SinnohRoute216' under Sinnoh: 'Route 216')
-	for (const [mapId, tables] of Object.entries(enc || {})) {
+	// (a place with rarer rows and no table of its own in encounters.json: JohKanto's, whose tables are in code)
+	const all = { ...(enc || {}) }; for (const m of Object.keys(more || {})) all[m] ||= {};
+	for (const [mapId, tables] of Object.entries(all)) {
 		const region = regionOf.get(mapId) || null;
 		if (HIDDEN_REGIONS.has(region)) continue;
-		for (const [how, t] of Object.entries(tables || {})) {
-			const seen = new Map();
-			for (const s of (t && t.slots) || []) {
+		const rare = (more && more[mapId]) || {};
+		for (const how of new Set([...Object.keys(tables || {}), ...Object.keys(rare)])) {
+			const t = (tables || {})[how], seen = new Map();
+			for (const s of [...((t && t.slots) || []), ...(rare[how] || [])]) {
 				const k = s.id, o = seen.get(k);
 				if (o) { o.min = Math.min(o.min, s.min); o.max = Math.max(o.max, s.max); } else seen.set(k, { region, map: label(region, mapId), how: HOW[how] || how, min: s.min, max: s.max });
 			}

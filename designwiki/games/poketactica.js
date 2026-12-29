@@ -8,6 +8,7 @@ import { fields } from './poketactica_fields.js';
 import * as FIG from '../../poketactica/js/figurine.js';
 import { evolutionsOf, FRIEND_LEVEL } from '../../poketactica/js/evolve.js';
 import { GENS, genOf, dexList, evolvesFrom, whereToFind, wildIndex } from '../../poketactica/js/book.js';
+import { MORE } from '../../overworld/encounters_more.js';
 import { HELD, EVO, CANDY, KIT, polishNeed, heldNote } from '../../poketactica/js/goods.js';
 import * as GEAR from '../../poketactica/js/gear.js';
 import { goodIconSrc } from '../../poketactica/js/goodicons.js';
@@ -64,7 +65,7 @@ function dexKey(id) { const n = species[id].num; return n > 0 ? n : 1e6 - n; }
 const FIGS = [...IN_BOOK.map((x) => x.id), ...OTHERS].map((id) => ({ id, name: nm(id), num: species[id].num, types: species[id].types, total: total(id), kind: bookIds.has(id) ? 'book' : species[id].num > 0 ? 'form' : 'new' }));
 const KIND = { book: 'In the figurine book', form: 'Another form', new: 'Fan-made species' };
 const lazy = (fn) => { let v, done = false; return () => { if (!done) { v = fn(); done = true; } return v; }; };
-const wild = lazy(() => wildIndex(encounters, mapIndex));
+const wild = lazy(() => wildIndex(encounters, mapIndex, MORE));
 /** move id -> [[species id, level]]: who learns it, soonest first. */
 const learners = lazy(() => { const m = new Map(); for (const f of FIGS) for (const [lv, mv] of FIG.stretchedLearnset(species[f.id])) { if (!m.has(mv)) m.set(mv, new Map()); const x = m.get(mv); if (!x.has(f.id) || x.get(f.id) > lv) x.set(f.id, lv); } return new Map([...m].map(([k, v]) => [k, [...v].sort((a, b) => a[1] - b[1])])); });
 const havers = lazy(() => { const m = new Map(); for (const f of FIGS) for (const a of abilities[f.id] || []) { if (!m.has(a)) m.set(a, []); m.get(a).push(f.id); } return m; });

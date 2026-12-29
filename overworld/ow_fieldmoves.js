@@ -246,9 +246,8 @@ export const HM_FIELD = {
 		if (world.isPassable(player.tx + dx, player.ty + dy)) { dialog.open('Face a tree first — THEN slam it!'); return; }
 		const table = HEADBUTT_SETS[set][Math.random() < 0.1 ? 'rare' : 'common'];
 		if (Math.random() < 0.2 || !table.length) { dialog.open('You slammed into the tree...\n\nNothing came out but leaves.'); return; }
-		let r = Math.random() * table.reduce((s, e) => s + e[0], 0), pick = table[table.length - 1];
-		for (const e of table) { r -= e[0]; if (r <= 0) { pick = e; break; } }
-		dialog.open('You slammed into the tree!\n\nSomething dropped out!', () => startWildBattle({ id: pick[1], level: pick[2] }));
+		const pick = encounters.headbutt(world.current.map.id, table);
+		dialog.open('You slammed into the tree!\n\nSomething dropped out!', () => startWildBattle(pick));
 	} },
 	sweetscent: { name: 'SWEET SCENT', use() {
 		const pick = encounters.pick(world.current.map.id, player.surfing ? 'water' : 'land');

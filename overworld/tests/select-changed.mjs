@@ -133,6 +133,8 @@ export const BY_PATH = [
 	// (controls sweep B6: the overworld's input door, its menus' key router and the minigames' tap / key handlers
 	// select the three ways to play it: keyboard alone, the controller, and touch)
 	{ re: /^overworld\/(main|ow_input|ow_gamepad|ow_keybinds|ow_menukeys|ow_menus|ow_screens|ow_loop|ow_minigames|ow_gamecorner|ow_crystalslots|ow_roulette|unown_puzzle|contest_ui|ow_leaveguard|ow_saves|choice)\.js$|^overworld\/minigames\/|^site\/(input|gamepad|switcher)\.js$/, suites: ['ow_keyboard_scheme_test.mjs', 'ow_touch_controls_test.mjs', 'ow_gamepad_test.mjs', 'ow_save_prompt_test.mjs'], why: 'the overworld controls changed: keyboard, controller and touch play' },
+	// (the region files the wild lists are made from are JSON, and no suite names them)
+	{ re: /^tools\/wilds\//, suites: ['wild_lists_test.mjs'], why: 'the wild lists changed' },
 	{ re: /^(server|functions)\//, diff: /micasurvivor|msurv/i, suites: ['micasurvivor_dlc_base_unchanged_test.mjs', 'micasurvivor_expedition_plumbing_test.mjs', 'micasurvivor_server_test.mjs'], why: 'the MicaSurvivor server actions changed: the DLC base-unchanged golden runs, the Expedition plumbing and the server actions' },
 ];
 // never affects a suite
