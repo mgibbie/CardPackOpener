@@ -8,7 +8,7 @@
 //               for Johto + JohKanto, which OVERRIDE the base table, so a species
 //               that only appears at night lives here and nowhere else
 //   starter     the 3x3 region picker (STARTERS in main.js)
-//   legendary   LEGENDARY_ENCOUNTERS in main.js
+//   legendary   LEGENDARY_ENCOUNTERS (ow_legendaries.js + legendaries_postgame.js)
 //   trade       trades.json — the mon an NPC hands over
 //   gift        `givemon` in any of the 1548 transpiled map scripts (fossils,
 //               Eevee, Lapras, the Hitmons, Togepi's egg, ...)
@@ -100,17 +100,17 @@ if (!process.argv.includes('--ignore-postgame')) {
 	const body = main.slice(at, main.indexOf('\n];', at));
 	for (const m of body.matchAll(/'([a-z0-9_]+)'/g)) add(m[1], 'starter');
 }
-// legendaries — the 87 generated placements, one at the bottom of each dungeon
+// legendaries — the ones behind HOOPA's rings, one at the bottom of each dungeon
 {
 	const pg = fs.readFileSync('overworld/legendaries_postgame.js', 'utf8');
-	for (const m of pg.matchAll(/species:\s*'([a-z0-9_]+)'/g)) add(m[1], 'legendary');
+	for (const m of pg.matchAll(/\bring\('([a-z0-9_]+)'/g)) add(m[1], 'legendary');
 }
-// ...and the hand-placed table in main.js. Note the name: LEGENDARY_ENCOUNTERS is
+// ...and the hand-placed table in ow_legendaries.js. Note the name: LEGENDARY_ENCOUNTERS is
 // now the MERGE of the two, so reading from it here would find a spread
 // expression and no species at all.
 {
-	const at = main.indexOf('const HAND_PLACED_LEGENDS');
-	const body = main.slice(at, main.indexOf('\n};', at));
+	const src = fs.readFileSync('overworld/ow_legendaries.js', 'utf8'), at = src.indexOf('const HAND_PLACED_LEGENDS');
+	const body = src.slice(at, src.indexOf('\n};', at));
 	for (const m of body.matchAll(/species:\s*'([a-z0-9_]+)'/g)) add(m[1], 'legendary');
 }
 // in-game trades hand over a real mon
@@ -143,6 +143,8 @@ const scriptGifts = new Map();               // species -> the script file that 
 			const hit = speciesKey(m[1]);
 			if (hit) { add(hit, 'static'); }
 		}
+		// SINNOH's scripts start theirs through a special (ow_sinnoh.js): a battle on the spot, or a POKeMON set roaming
+		for (const m of raw.matchAll(/(?:SnWild|SinnohAddRoamer)__([A-Z0-9_]+?)__\d+/g)) { const hit = speciesKey(m[1]); if (hit) add(hit, 'static'); }
 		if (!/"(givemon|giveegg)"/.test(raw)) continue;
 		// every species this file ever puts in a var — the indirect candidates
 		const viaVar = [...raw.matchAll(/"value":\s*"(SPECIES_[A-Z0-9_]+)"/g)].map(m => m[1]);

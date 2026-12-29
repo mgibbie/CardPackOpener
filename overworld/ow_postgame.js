@@ -1,28 +1,32 @@
-// ow_postgame.js — the postgame arc as guidance: JohKanto's gyms, the legendary hunt's counter and rumors, and the objective / quest-log rows that point at them (split from main.js).
+// ow_postgame.js — the postgame arc as guidance: JohKanto's gyms, the legendary hunt's counter (it starts when SINNOH is won: ow_rings.js) and rumors, and the objective / quest-log rows that point at them (split from main.js).
 import * as Badges from './badges.js';
 import { SHARED_REGIONS, johKantoOpen } from './johkanto_gate.js';
 import * as Story from './events.js';
 import { battle } from './ow_core.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
+import { SINNOH_ROSTER } from './ow_sinnoh.js';
 import * as Dex from './pokedex.js';
 
 // ---------- the postgame arc, as guidance ----------
-// The content exists (JohKanto's 8 gyms, the Mt Silver league, 87+ placed
-// legendaries); this is the layer that TELLS the player so. Lives here rather
+// The content exists (JohKanto's 8 gyms, the Mt Silver league, SINNOH, then the legendaries); this is the layer that TELLS the player so. Lives here rather
 // than quest.js because it reads the legendary registry, which is main's.
 const JOHKANTO_GYMS = [
 	['BROCK', 'PEWTER CITY'], ['MISTY', 'CERULEAN CITY'], ['LT. SURGE', 'VERMILION CITY'],
 	['ERIKA', 'CELADON CITY'], ['JANINE', 'FUCHSIA CITY'], ['SABRINA', 'SAFFRON CITY'],
 	['BLAINE', 'CINNABAR ISLAND'], ['BLUE', 'VIRIDIAN CITY'],
 ];
+// every legendary the game holds: the placed ones (a map may hold several: an array) and SINNOH's, met by its scripts
+export function legendRoster() {
+	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER])];
+}
 export function legendStats() {
-	const species = [...new Set(Object.values(LEGENDARY_ENCOUNTERS).map(e => e.species))];
+	const species = legendRoster();
 	return { caught: species.filter(s => Dex.isCaught(s)).length, total: species.length };
 }
-// one uncaught legend's lair, as a rumor — the hunt had NO structure: no
-// counter, no hints, just blind flood-crawling three regions' dungeons
+// one uncaught legend's lair, as a rumor: only one that is standing there now (its gate open, and not already beaten)
 function legendRumor() {
-	const entry = Object.entries(LEGENDARY_ENCOUNTERS).find(([, e]) => !Dex.isCaught(e.species));
+	const entry = Object.entries(LEGENDARY_ENCOUNTERS).flatMap(([map, v]) => [v].flat().map(e => [map, e]))
+		.find(([, e]) => !Dex.isCaught(e.species) && !Story.getFlag(e.flag) && (!e.requires || e.requires()));
 	if (!entry) return null;
 	const pretty = entry[0].replace(/^MAP_(JOHKANTO_)?/, '').replace(/_/g, ' ');
 	return `Rumor places ${(battle.data?.species?.[entry[1].species]?.name || entry[1].species).toUpperCase()} in ${pretty}.`;
@@ -46,14 +50,14 @@ export function postgameObjective() {
 		return `The KANTO of old awaits — ${8 - jk} of its GYMS remain.`;
 	}
 	// SINNOH opens on that crown: until its League is won it is where the game points
-	if (Badges.isChampion('JOHKANTO') && !Badges.isChampion('SINNOH')) {
+	if (!Badges.isChampion('SINNOH')) {
 		const sn = Badges.count('SINNOH');
 		if (!Story.getFlag('sinnoh_starter_given')) return 'RED has fallen. A new land is open: any FERRY now sails to SANDGEM TOWN in SINNOH, where PROF. ROWAN is expecting you.';
 		return sn >= 8 ? 'All 8 SINNOH badges! The SINNOH POKeMON LEAGUE waits beyond Victory Road.' : `SINNOH awaits: ${8 - sn} of its GYMS remain.`;
 	}
 	const { caught, total } = legendStats();
-	if (caught >= total) return 'RED has fallen and every legend is caught. The world is yours to wander.';
-	return `RED has fallen. ${total - caught} legendary POKeMON still hide in the deep places (${caught}/${total}). ${legendRumor() || ''}`;
+	if (caught >= total) return 'Every League is won and every legend is caught. The world is yours to wander.';
+	return `HOOPA's rings are open! ${total - caught} legendary POKeMON still hide in the deep places (${caught}/${total}). ${legendRumor() || ''}`;
 }
 // quest-log rows for the same arc (appended to the region log by drawQuest)
 export function postgameLog() {
@@ -65,6 +69,6 @@ export function postgameLog() {
 	}));
 	rows.push({ label: 'RED — MT SILVER', state: Story.getFlag('beat_red') ? 'done' : (jk >= 8 ? 'current' : 'locked') });
 	const { caught, total } = legendStats();
-	rows.push({ label: `LEGENDS — ${caught}/${total}`, state: caught >= total ? 'done' : (Story.getFlag('beat_red') ? 'current' : 'locked') });
+	rows.push({ label: `LEGENDS — ${caught}/${total}`, state: caught >= total ? 'done' : (Badges.isChampion('SINNOH') ? 'current' : 'locked') });
 	return rows;
 }

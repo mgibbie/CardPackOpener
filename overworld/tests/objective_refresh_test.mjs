@@ -44,7 +44,7 @@ const BADGES = {
 		HOENN: all(['stone', 'knuckle', 'dynamo', 'heat', 'balance', 'feather', 'mind', 'rain']),
 		JOHKANTO: all(['boulder', 'cascade', 'thunder', 'rainbow', 'soul', 'marsh', 'volcano', 'earth']),
 	},
-	champion: { JOHTO: true, KANTO: true, HOENN: true },
+	champion: { JOHTO: true, KANTO: true, HOENN: true, JOHKANTO: true, SINNOH: true },
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let pass = 0, fail = 0;
@@ -82,7 +82,7 @@ try {
 		localStorage.setItem('magepunk_party_v1', JSON.stringify(party));
 		localStorage.setItem('magepunk_region', 'JOHTO');
 		localStorage.setItem('magepunk_badges_v1', JSON.stringify(badges));
-		localStorage.setItem('magepunk_story', JSON.stringify({ flags: { intro_done: true, story_seeded: true, intro_started: true, intro_greeted: true, beat_red: true }, vars: {} }));
+		localStorage.setItem('magepunk_story', JSON.stringify({ flags: { intro_done: true, story_seeded: true, intro_started: true, intro_greeted: true, beat_red: true, postgame_rings_told: true }, vars: {} }));
 	}, STATE, PARTY, BADGES);
 	await page.goto(`http://localhost:${PORT}/overworld/index.html?map=NewBarkTown`, { waitUntil: 'domcontentloaded' });
 	for (let i = 0; i < 300 && !(await page.evaluate(() => !!(window.__ow?.battle?.data && window.__ow.world.current)).catch(() => false)); i++) await sleep(100);
@@ -99,8 +99,8 @@ try {
 		const press = k => dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
 		const Dex = await import('./pokedex.js');
 		// the rumor names the first uncaught entry of the registry
-		const [mapId, e0] = Object.entries(O.LEGENDARY_ENCOUNTERS).find(([, e]) => !Dex.isCaught((Array.isArray(e) ? e[0] : e).species));
-		const e = Array.isArray(e0) ? e0[0] : e0;
+		const [mapId, e0] = Object.entries(O.LEGENDARY_ENCOUNTERS).flatMap(([m, v]) => [v].flat().map(x => [m, x])).find(([, x]) => !Dex.isCaught(x.species) && (!x.requires || x.requires()));
+		const e = e0;
 		const map0 = O.world.current.name;
 		O.startLegendaryBattle(e);
 		for (let i = 0; i < 200 && !(b.active && ['menu', 'choose'].includes(b.active.phase)); i++) { if (O.dialog.blocking) press('z'); await new Promise(r => setTimeout(r, 60)); }

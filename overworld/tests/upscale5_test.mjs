@@ -118,9 +118,11 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 			// all eight -> RED
 			for (const id of ['rainbow', 'soul', 'marsh', 'volcano', 'earth']) B.earn('JOHKANTO', id);
 			out.allBadges = ow.postgameObjective();
-			// beat RED -> the hunt, with a live rumor
-			ow.Story.setFlag('beat_red');
-			out.afterRed = ow.postgameObjective();
+			// beat RED -> SINNOH; its crown -> the hunt, with a live rumor
+			ow.Story.setFlag('beat_red'); B.crown('JOHKANTO');
+			out.sinnoh = ow.postgameObjective(); out.logRed = ow.postgameLog().map(r => `${r.state}:${r.label}`);
+			B.crown('SINNOH');
+			out.afterSinnoh = ow.postgameObjective();
 			out.log = ow.postgameLog().map(r => `${r.state}:${r.label}`);
 			return out;
 		});
@@ -129,8 +131,10 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 		A(/PROF\. ELM/.test(arc.afterCrown) && /S\.S\. AQUA/.test(arc.afterCrown), 'the GRAND CHAMPION crown sends you to PROF. ELM and the S.S. AQUA', arc.afterCrown);
 		A(/5 of its GYMS/i.test(arc.mid), '...and counts down as badges land', arc.mid);
 		A(/RED waits at the summit/i.test(arc.allBadges), 'all 16 badges point at RED', arc.allBadges);
-		A(/legendary POKeMON still hide/.test(arc.afterRed) && /Rumor places .+ in .+/.test(arc.afterRed),
-			'after RED the hunt takes over, with a rumor naming a real lair', arc.afterRed);
+		A(/SINNOH/.test(arc.sinnoh) && !/legendary/.test(arc.sinnoh) && arc.logRed.some(r => /^locked:LEGENDS/.test(r)),
+			'after RED the game points at SINNOH, and the legends wait', arc.sinnoh);
+		A(/legendary POKeMON still hide/.test(arc.afterSinnoh) && /Rumor places .+ in .+/.test(arc.afterSinnoh),
+			"after SINNOH's League the hunt takes over, with a rumor naming a real lair", arc.afterSinnoh);
 		A(arc.log.some(r => /done:MISTY — CERULEAN CITY/.test(r)) && arc.log.some(r => /done:RED — MT SILVER/.test(r))
 			&& arc.log.some(r => /LEGENDS — \d+\/\d+/.test(r)),
 			'the quest log carries the OLD KANTO rows, RED, and the legend count', JSON.stringify(arc.log.slice(0, 4)));

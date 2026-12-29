@@ -302,7 +302,7 @@ for (const [mapId, node] of Object.entries(POSTGAME)) {
 
 // ---------- report ----------
 console.log(`ordinary roots needing a home: ${ordinary.length}  (incl. ${regionals.length} regional variants)`);
-console.log(`legendaries/mythicals (placed separately by gen_legendary_placements.mjs): ${roots.filter(isLegendary).length}`);
+console.log(`legendaries/mythicals (placed separately: legendaries_postgame.js): ${roots.filter(isLegendary).length}`);
 console.log('');
 for (const line of report) console.log(line);
 console.log('');

@@ -1,5 +1,5 @@
-// legendary_placement_test.mjs — the 87 legendaries that had no home anywhere now
-// sit at the bottom of 87 dungeons, and every one of those tiles is reachable.
+// legendary_placement_test.mjs — the 75 legendaries that belong to no region here come through HOOPA's rings, one at the
+// bottom of each of 75 dungeons, once SINNOH's League is won (owner, 2026-12-28), and every one of those tiles is reachable.
 //
 // This is the assertion that matters. A legendary is anchored to a TILE and fires
 // when you step onto it, so a coordinate picked off a layout by eye is a legendary
@@ -39,11 +39,14 @@ const mainSrc = overworldSource();
 const ids = Object.keys(POSTGAME_LEGENDS);
 
 // ---------- the table itself ----------
-A(ids.length === 87, `${ids.length} legendaries are placed`, String(ids.length));
+A(ids.length === 75, `${ids.length} legendaries are placed`, String(ids.length));
 A(ids.every(m => /^MAP_[A-Z0-9_]+$/.test(m)), 'every key is a map id');
 const species = ids.map(m => POSTGAME_LEGENDS[m].species);
 A(new Set(species).size === species.length, 'no species is placed twice');
 A(species.every(s => bat[s]), 'every species exists in the game', species.filter(s => !bat[s]).join(','));
+// SINNOH's own are met in SINNOH (they stood in other regions' caves before it was playable)
+const { SINNOH } = { SINNOH: ['uxie', 'mesprit', 'azelf', 'dialga', 'palkia', 'heatran', 'regigigas', 'giratina', 'cresselia', 'darkrai', 'shaymin', 'arceus'] };
+A(!species.some(s => SINNOH.includes(s)), 'none of SINNOH\'s legendaries is placed outside SINNOH', species.filter(s => SINNOH.includes(s)).join(','));
 const flags = ids.map(m => POSTGAME_LEGENDS[m].flag);
 A(new Set(flags).size === flags.length, 'every flag is distinct, so a save gets one of each');
 
@@ -58,16 +61,24 @@ A(clash.length === 0, 'no dungeon is double-booked with the hand-placed legendar
 A(ids.every(m => typeof POSTGAME_LEGENDS[m].requires === 'function'), 'every one is gated behind a requirement');
 const bst = s => Object.values(bat[s].baseStats || {}).reduce((a, b) => a + b, 0);
 const chained = ids.filter(m => /legendsCaught/.test(String(POSTGAME_LEGENDS[m].requires)));
-A(chained.length >= 8, `${chained.length} of the strongest also need other legendaries caught first`, String(chained.length));
+A(chained.length >= 5, `${chained.length} of the strongest also need other legendaries caught first`, String(chained.length));
 A(chained.every(m => bst(POSTGAME_LEGENDS[m].species) >= 680), 'and those are exactly the BST 680+ ones');
 A(legendsCaught() === 0, 'a fresh save has caught none of them');
 // with no badges at all, nothing may be available
 const openNow = ids.filter(m => { try { return POSTGAME_LEGENDS[m].requires(); } catch { return false; } });
-A(openNow.length === 0, 'none of them is reachable before the region is beaten', `${openNow.length} open`);
+A(openNow.length === 0, 'none of them is there on a new save', `${openNow.length} open`);
+const Badges = await import('../badges.js'), Story = await import('../events.js');
+const open = () => ids.filter(m => POSTGAME_LEGENDS[m].requires()).length;
+for (const r of ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO']) Badges.crown(r);
+A(open() === 0, 'four crowns open no ring: the full game ends with SINNOH', `${open()} open`);
+Badges.crown('SINNOH');
+A(open() === ids.length - chained.length, "SINNOH's crown opens every ring but the mightiest", `${open()} open`);
+for (const s of SINNOH.slice(0, 8)) Story.setFlag('legend_caught_' + s);
+A(legendsCaught() === 8 && open() === ids.length, 'the stand-ins a save caught before still count towards the mightiest', `${legendsCaught()} counted, ${open()} open`);
 
 // ---------- levels and presentation ----------
-const lvls = ids.map(m => POSTGAME_LEGENDS[m].level);
-A(Math.min(...lvls) >= 60 && Math.max(...lvls) <= 80, 'levels sit in the postgame band', `${Math.min(...lvls)}-${Math.max(...lvls)}`);
+A(ids.every(m => POSTGAME_LEGENDS[m].ring && POSTGAME_LEGENDS[m].level === undefined), 'every one stands in a ring, and none has a level of its own');
+A(ids.every(m => POSTGAME_LEGENDS[m].over === (bst(POSTGAME_LEGENDS[m].species) >= 680 ? 2 : 1)), 'they come 1 over the strongest of your team, the mightiest 2');
 A(ids.every(m => (POSTGAME_LEGENDS[m].intro || '').length > 20), 'every one has an intro line');
 A(ids.every(m => POSTGAME_LEGENDS[m].dex === bat[POSTGAME_LEGENDS[m].species].num), 'dex numbers match the species');
 
@@ -135,7 +146,7 @@ try {
 		}, spots.slice(i, i + CHUNK));
 		bad.push(...res);
 	}
-	A(bad.length === 0, 'all 87 tiles are walkable and connected to an entrance',
+	A(bad.length === 0, 'all 75 tiles are walkable and connected to an entrance',
 		bad.slice(0, 5).map(b => `${b.species}@${b.map.replace('MAP_', '')}: ${b.why}`).join(' | '));
 } catch (e) {
 	A(false, 'harness crashed: ' + e.message);

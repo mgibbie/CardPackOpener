@@ -15,6 +15,7 @@ import { Journal } from './journal.js';
 import { battle, blockers, cutscene, dialog, encounters, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { roamerHere, shoalWarp, startRoamerBattle } from './ow_features.js';
 import { checkAwakeningTrigger } from './ow_legendaries.js';
+import { checkRingScene } from './ow_rings.js';
 import { maybePortalTutorial, tmMoveId } from './ow_menukeys.js';
 import { hillWarp } from './ow_minigames.js';
 import { spawnStepFx } from './ow_render.js';
@@ -640,6 +641,8 @@ function afterStep() {
 	if (!cutscene.blocking && shouldDoBrailleRegicePuzzle()) { runScriptLabel('IslandCave_EventScript_OpenRegiEntrance'); return; }
 	// a due awakening beat on this map (e.g. WALLACE's pointer right after the clash)
 	try { if (!cutscene.blocking) checkAwakeningTrigger(); } catch (e) { console.warn('[awakening] step trigger failed', e); if (cutscene.blocking) cutscene.stop(); }
+	// SINNOH is won: HOOPA lets go of the rings (ow_rings.js)
+	if (checkRingScene()) return;
 	// a static legendary sitting on this tile
 	if (!cutscene.blocking && !battle.blocking && checkLegendaryTrigger()) return;
 	// trainer sight lines take priority over grass

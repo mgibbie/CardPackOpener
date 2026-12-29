@@ -18,6 +18,7 @@ import * as Dex from './pokedex.js';
 import * as Settings from './settings.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { legendStats } from './ow_postgame.js';
+import { postgameLevel } from './ow_rings.js';
 
 
 // ---------- follower (lead POKeMON walks behind you, HG/SS style) ----------
@@ -304,7 +305,7 @@ export function startLegendaryBattle(e) {
 	dialog.open(e.intro, () => {
 		battle.themeHint = /^regi(rock|ce|steel)/.test(e.species) ? 'regi' : 'legendary';
 		battle.endSpec = { kind: 'legendary', species: e.species, flag: e.flag };
-		battle.start(S.party, e.species, scaleLegendaryLevel(e.level), result => {
+		battle.start(S.party, e.species, e.ring ? postgameLevel(e.over) : scaleLegendaryLevel(e.level), result => {
 			if (result === 'caught' && battle.lastCaught) {
 				Dex.markCaught(battle.lastCaught.speciesId); dexMilestoneCheck();
 				const where = addCaught(S.party, battle.lastCaught);
