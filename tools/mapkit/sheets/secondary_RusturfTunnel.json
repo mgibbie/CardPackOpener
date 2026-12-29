@@ -1,0 +1,18 @@
+{
+ "set": "gTileset_RusturfTunnel",
+ "game": "emerald",
+ "notes": "Good for a mossy green tunnel or a cave under a forest: green rock (C), green-brown floor (g), boulders on the floor and on the ledges. Lacks: water edges, ladders. Only one map uses it.",
+ "maps": ["RusturfTunnel"],
+ "letters": {
+  "g": {"blob":[null,513,null,null,513,null,null,513,null],"inner":{"tl":513,"tr":513,"bl":513,"br":514},"also":[519],"solid":0,"on":543},
+  "C": {"solid":1,"rock":{"flat":529,"outer":[520,521,522,528,529,530,536,537,538],"inner":[520,521,522,528,529,530,536,537,538],"joint":{"bl":540,"br":539}},"also":[544,545,546,563,564,572,576,577]}
+ },
+ "things": {
+  "boulder": {"ids":[[515]],"solid":[[1]],"over":[[0]],"at":["RusturfTunnel",3,4],"seen":8},
+  "boulders": {"ids":[[516]],"solid":[[1]],"over":[[0]],"at":["RusturfTunnel",3,5],"seen":4},
+  "boulder_on_top": {"ids":[[517]],"solid":[[1]],"over":[[0]],"at":["RusturfTunnel",1,0],"seen":15},
+  "boulders_on_top": {"ids":[[518]],"solid":[[1]],"over":[[0]],"at":["RusturfTunnel",0,0],"seen":12},
+  "steps": {"ids":[[543]],"solid":[[0]],"over":[[1]],"at":["RusturfTunnel",8,3],"seen":3},
+  "exit_light": {"ids":[[593]],"solid":[[1]],"over":[[0]],"at":["RusturfTunnel",4,11],"seen":3}
+ }
+}

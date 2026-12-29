@@ -1,0 +1,19 @@
+{
+ "set": "gTileset_RockTunnel",
+ "game": "firered",
+ "notes": "Good for a cold blue-grey mountain cave: rock (C), olive slab floor (g), striped soil (s). Lacks: water, ladders of its own colour.",
+ "maps": ["RockTunnel_1F", "RockTunnel_B1F", "SixIsland_AlteringCave"],
+ "letters": {
+  "g": {"blob":[641,641,641,641,641,641,641,641,641],"inner":{"tl":641,"tr":641,"bl":641,"br":641},"thin":{"h":[731,null,732],"v":[null,641,641],"one":731},"also":[647,725,726,733,734],"solid":0,"on":757},
+  "s": {"blob":[755,756,757,763,764,765,771,772,773],"inner":{"tl":760,"tr":761,"bl":768,"br":769},"solid":0,"on":641},
+  "C": {"solid":1,"rock":{"flat":657,"outer":[648,649,650,656,657,658,664,665,666],"inner":[648,649,650,656,657,658,664,665,666],"joint":{"tl":676,"tr":675,"bl":668,"br":667}}}
+ },
+ "things": {
+  "boulder": {"ids":[[642]],"solid":[[1]],"over":[[0]],"at":["RockTunnel_1F",7,1],"seen":94},
+  "rocks": {"ids":[[643]],"solid":[[1]],"over":[[0]],"at":["RockTunnel_1F",6,1],"seen":92},
+  "steps": {"ids":[[644]],"solid":[[0]],"over":[[0]],"at":["SixIsland_AlteringCave",26,14],"seen":2},
+  "ladder_down": {"ids":[[645]],"solid":[[0]],"over":[[0]],"at":["RockTunnel_1F",4,2],"seen":1,"door":[0,0]},
+  "ladder_up": {"ids":[[654],[662]],"solid":[[1],[0]],"over":[[0],[0]],"at":["RockTunnel_B1F",2,2],"seen":4,"door":[0,1]},
+  "exit_light": {"ids":[[713]],"solid":[[1]],"over":[[0]],"at":["RockTunnel_1F",18,38],"seen":2}
+ }
+}

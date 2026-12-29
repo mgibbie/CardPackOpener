@@ -1,0 +1,10 @@
+{
+ "set": "gTileset_Snowpoint",
+ "game": "sinnoh",
+ "border": [[528, 529], [520, 521]],
+ "letters": {
+  "T": {"name": "big trees under snow", "solid": true, "level": 0, "trees": {
+   "body": [[528, 529], [520, 521]], "foot": [536, 537], "crown": {"g": [522, 523], ".": [522, 523], ",": [524, 525]}}}
+ },
+ "notes": "On this set the big trees are the snowy ones; they stand on snow (g)."
+}

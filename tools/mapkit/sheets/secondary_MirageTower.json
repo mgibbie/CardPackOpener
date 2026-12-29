@@ -1,0 +1,21 @@
+{
+ "set": "gTileset_MirageTower",
+ "game": "emerald",
+ "notes": "Good for a sandstone ruin or a pyramid's inside: yellow rock (C), yellow floor (g), sand (s), a floor that cracks underfoot. Lacks: carved walls, pillars, doors, hieroglyphs. The floor g has no edges of its own: it is laid from wall to wall.",
+ "maps": ["MirageTower_1F", "MirageTower_2F", "MirageTower_3F", "MirageTower_4F"],
+ "letters": {
+  "g": {"blob":[572,null,null,null,null,null,null,null,null],"inner":{"tl":null,"tr":null,"bl":null,"br":null},"solid":0,"on":529},
+  "C": {"solid":1,"rock":{"flat":529,"outer":[520,521,522,528,529,530,536,537,538],"inner":[520,521,522,528,529,530,536,537,538],"joint":{"bl":540,"br":539}},"also":[523]},
+  "s": {"blob":[664,665,666,672,673,666,680,681,682],"inner":{"tl":673,"tr":673,"bl":673,"br":673},"also":[674],"solid":0,"on":529}
+ },
+ "things": {
+  "rock": {"ids":[[514]],"solid":[[1]],"over":[[0]],"at":["MirageTower_1F",15,4],"seen":12},
+  "rocks": {"ids":[[515]],"solid":[[1]],"over":[[0]],"at":["MirageTower_3F",18,5],"seen":6},
+  "ladder_up": {"ids":[[526],[534]],"solid":[[1],[0]],"over":[[0],[0]],"at":["MirageTower_2F",18,11],"seen":1,"door":[0,1]},
+  "ladder_down": {"ids":[[575]],"solid":[[0]],"over":[[1]],"at":["MirageTower_2F",15,2],"seen":1,"door":[0,0]},
+  "ladder_hole": {"ids":[[517]],"solid":[[0]],"over":[[0]],"at":["MirageTower_3F",18,12],"seen":2,"door":[0,0]},
+  "steps": {"ids":[[516]],"solid":[[0]],"over":[[0]],"at":["MirageTower_4F",6,6],"seen":1},
+  "exit_light": {"ids":[[601]],"solid":[[1]],"over":[[0]],"at":["MirageTower_1F",10,15],"seen":1},
+  "cracked_floor": {"ids":[[559]],"solid":[[0]],"over":[[0]],"at":["MirageTower_2F",2,4],"seen":14}
+ }
+}

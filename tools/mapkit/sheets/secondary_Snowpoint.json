@@ -1,0 +1,20 @@
+{
+ "set": "gTileset_Snowpoint",
+ "game": "sinnoh",
+ "notes": "The best snow set: snow (g), snowy tall grass (,), rock under snow (C), snowy trees, log houses, log bridge, a temple, side stairs. Lacks: a cleared street, frozen lake outdoors, lamps, more than one house. The temple's roof is the snow tile itself, blocking.",
+ "maps": ["SinnohAcuityLakefront", "SinnohLakeAcuity", "SinnohLakeAcuity_LowWater", "SinnohMtCoronet_Outside_North", "SinnohMtCoronet_Outside_South", "SinnohRoute216", "SinnohRoute217", "SinnohSnowpointCity"],
+ "with": {"g": [522, 523, 524, 531]},
+ "letters": {
+  "g": {"blob":[513,513,513,513,513,513,513,513,513],"inner":{"tl":513,"tr":513,"bl":513,"br":513},"thin":{"h":[513,513,513],"v":[513,513,513],"one":513},"solid":0,"on":517},
+  "C": {"solid":1,"rock":{"flat":513,"outer":[530,531,532,538,513,540,546,547,548],"inner":[530,531,532,538,513,540,546,547,548],"joint":{"bl":518,"br":519}}},
+  ",": {"blob":[517,517,517,517,517,517,517,517,517],"inner":{"tl":517,"tr":517,"bl":517,"br":517},"thin":{"h":[517,517,517],"v":[517,517,517],"one":517},"solid":0,"on":513}
+ },
+ "things": {
+  "log_house": {"ids":[[600,601,602,603],[608,609,609,610],[616,617,619,620],[624,33,627,628]],"solid":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"over":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],"at":["SinnohSnowpointCity",2,17],"seen":3,"door":[1,3]},
+  "temple": {"ids":[[533,534,542,534,542,534,542,534,542,535],[541,null,null,null,null,null,null,null,null,543],[541,null,null,null,null,null,null,null,null,543],[541,null,null,null,null,null,null,null,null,543],[552,553,553,554,555,555,556,557,557,558],[560,561,561,562,563,563,564,565,565,566],[568,569,569,570,484,484,572,569,569,573]],"solid":[[1,1,1,1,1,1,1,1,1,1],[1,0,0,0,0,0,0,0,0,1],[1,0,0,0,0,0,0,0,0,1],[1,0,0,0,0,0,0,0,0,1],[1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1],[0,0,0,1,1,1,1,0,0,0]],"over":[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[1,1,1,0,0,0,0,1,1,1]],"at":["SinnohSnowpointCity",12,1],"seen":1,"door":[4,6]},
+  "snowy_tree": {"ids":[[522,523],[528,529],[536,537]],"solid":[[0,0],[1,1],[1,1]],"over":[[1,1],[0,0],[0,0]],"at":["SinnohRoute217",9,33],"seen":30},
+  "snow_rock": {"ids":[[516]],"solid":[[1]],"over":[[0]],"at":["SinnohMtCoronet_Outside_North",14,9],"seen":15},
+  "stairs_side": {"ids":[[653],[155],[155],[655],[531]],"solid":[[0],[0],[0],[0],[1]],"over":[[0],[0],[0],[0],[0]],"at":["SinnohRoute216",38,24],"seen":4},
+  "log_bridge": {"ids":[[648,649],[648,649],[648,649],[648,649],[648,649],[648,649]],"solid":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"over":[[1,1],[1,1],[1,1],[1,1],[1,1],[1,1]],"at":["SinnohRoute216",47,19],"seen":18}
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "set": "gTileset_Facility",
+ "game": "emerald",
+ "notes": "An indoor set whose outdoor use is the ghost mountain's: graves old and new, mist on the summit, an altar rock. Good for a graveyard and a holy mountain top (Mt Pyre). Lacks: a chapel, iron gates, bare trees. Only its things are tabled; its floors are for the inside of ships and hideouts.",
+ "maps": ["AbandonedShip_CaptainsOffice", "AbandonedShip_Deck", "AquaHideout_1F", "AquaHideout_B1F", "AquaHideout_B2F", "AquaHideout_UnusedRubyMap1", "AquaHideout_UnusedRubyMap2", "AquaHideout_UnusedRubyMap3", "LilycoveCity_Harbor", "MossdeepCity_SpaceCenter_1F", "MossdeepCity_SpaceCenter_2F", "MtChimney_CableCarStation", "MtPyre_1F", "MtPyre_2F", "MtPyre_3F", "MtPyre_4F", "MtPyre_5F", "MtPyre_6F", "MtPyre_Exterior", "MtPyre_Summit", "NewMauville_Entrance", "RustboroCity_DevonCorp_2F", "SlateportCity_SternsShipyard_1F", "SlateportCity_SternsShipyard_2F"],
+ "letters": {
+ },
+ "things": {
+  "grave_old": {"ids":[[804]],"solid":[[1]],"over":[[0]],"at":["MtPyre_Exterior",9,8],"seen":25},
+  "grave": {"ids":[[805]],"solid":[[1]],"over":[[0]],"at":["MtPyre_Exterior",15,5],"seen":30},
+  "grave_b": {"ids":[[806]],"solid":[[1]],"over":[[0]],"at":["MtPyre_1F",13,2],"seen":66},
+  "summit_mist": {"ids":[[818]],"solid":[[1]],"over":[[0]],"at":["MtPyre_Exterior",19,0],"seen":20},
+  "altar_rock": {"ids":[[810]],"solid":[[1]],"over":[[0]],"at":["MtPyre_Summit",23,2],"seen":3}
+ }
+}

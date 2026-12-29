@@ -1,0 +1,22 @@
+{
+ "set": "gTileset_Cave",
+ "game": "firered",
+ "notes": "Good for the plain brown-red cave: rock (C), grey-brown floor (g), yellow sand (s), a warp plate, holes. Lacks: ice, crystals, lava.",
+ "maps": ["FiveIsland_LostCave_Entrance", "FiveIsland_LostCave_Room1", "FiveIsland_LostCave_Room10", "FiveIsland_LostCave_Room11", "FiveIsland_LostCave_Room12", "FiveIsland_LostCave_Room13", "FiveIsland_LostCave_Room14", "FiveIsland_LostCave_Room2", "FiveIsland_LostCave_Room3", "FiveIsland_LostCave_Room4", "FiveIsland_LostCave_Room5", "FiveIsland_LostCave_Room6", "FiveIsland_LostCave_Room7", "FiveIsland_LostCave_Room8", "FiveIsland_LostCave_Room9", "KantoVictoryRoad_1F", "KantoVictoryRoad_2F", "KantoVictoryRoad_3F", "MtMoon_1F", "MtMoon_B1F", "MtMoon_B2F", "ThreeIsland_DunsparceTunnel"],
+ "letters": {
+  "g": {"blob":[641,641,641,641,641,641,641,641,641],"inner":{"tl":641,"tr":641,"bl":641,"br":641},"thin":{"h":[731,641,732],"v":[647,null,641],"one":724},"also":[723,725,726,733,734],"solid":0,"on":721},
+  "C": {"solid":1,"rock":{"flat":657,"outer":[648,649,650,656,657,658,664,665,666],"inner":[648,649,650,656,657,658,664,665,666],"joint":{"tl":727,"tr":675,"bl":668,"br":667}}},
+  "s": {"blob":[755,756,757,763,764,765,771,772,773],"inner":{"tl":760,"tr":761,"bl":768,"br":769},"thin":{"h":[null,756,757]},"solid":0,"on":641}
+ },
+ "things": {
+  "boulder": {"ids":[[642]],"solid":[[1]],"over":[[0]],"at":["FiveIsland_LostCave_Room10",4,2],"seen":217},
+  "rocks": {"ids":[[643]],"solid":[[1]],"over":[[0]],"at":["KantoVictoryRoad_1F",15,1],"seen":169},
+  "steps": {"ids":[[644]],"solid":[[0]],"over":[[0]],"at":["KantoVictoryRoad_1F",10,9],"seen":20},
+  "ladder_down": {"ids":[[645]],"solid":[[0]],"over":[[0]],"at":["FiveIsland_LostCave_Entrance",5,5],"seen":9,"door":[0,0]},
+  "hole": {"ids":[[646]],"solid":[[0]],"over":[[0]],"at":["KantoVictoryRoad_3F",34,18],"seen":1,"door":[0,0]},
+  "exit_light": {"ids":[[713]],"solid":[[1]],"over":[[0]],"at":["FiveIsland_LostCave_Entrance",5,9],"seen":16},
+  "warp_plate": {"ids":[[704]],"solid":[[0]],"over":[[0]],"at":["KantoVictoryRoad_1F",20,16],"seen":4},
+  "ladder_up": {"ids":[[654],[662]],"solid":[[1],[0]],"over":[[0],[0]],"at":["KantoVictoryRoad_2F",3,2],"seen":9,"door":[0,1]},
+  "crater_wall_mouth": {"ids":[[777,710]],"solid":[[1,1]],"over":[[0,0]],"at":["FiveIsland_LostCave_Room14",9,5],"seen":10}
+ }
+}

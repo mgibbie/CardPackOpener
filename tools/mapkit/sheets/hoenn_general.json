@@ -1,0 +1,72 @@
+[{
+ "set": "gTileset_General",
+ "game": ["emerald", "sinnoh"],
+ "border": [[468, 469], [476, 477]],
+ "letters": {
+  ".": {"name": "lawn", "fill": [1], "below": {"p": 2, "w": 2}, "also": [211, 212]},
+  ",": {"name": "tall grass", "fill": [13]},
+  ";": {"name": "long grass", "fill": [21]},
+  "f": {"name": "flowers", "fill": [4]},
+  "s": {"name": "sand path", "blob": [280, 281, 282, 288, 289, 290, 296, 297, 298], "joins": "bC"},
+  "l": {"name": "pale grass", "blob": [464, 465, 466, 472, 473, 474, 480, 481, 482]},
+  "d": {"name": "brown dirt", "blob": [331, 332, 333, 267, 268, 269, 275, 276, 277], "also": [259, 260, 261, 302, 303, 310, 311]},
+  "r": {"name": "pale path", "blob": [256, 257, 258, 264, 265, 266, 272, 273, 274], "also": [94]},
+  "b": {"name": "beach", "blob": [280, 281, 282, 288, 292, 290, 296, 297, 298], "joins": "s",
+   "against": {
+    "w": {"blob": [283, 284, 285, 291, 292, 293, 299, 300, 301], "inner": {"tl": 317, "tr": 318, "bl": 325, "br": 326}},
+    "~": {"blob": [405, 406, 407, 413, 292, 415, 421, 422, 423], "inner": {"tl": 389, "tr": 390, "bl": 397, "br": 398}}}},
+  "p": {"name": "pond", "level": 1, "blob": [176, 177, 178, 184, 161, 186, 184, 161, 186], "inner": {"tl": 192, "tr": 194}, "joins": "C", "coast": true, "also": [195, 196, 203, 204, 189, 197, 205, 387, 395]},
+  "u": {"name": "puddle", "blob": [200, 201, 202, 208, 209, 210, 216, 217, 218], "joins": "C"},
+  "w": {"name": "sea", "level": 1, "fill": [368], "coast": true,
+   "against": {".,;fslrdTn": {"blob": [392, 393, 394, 400, 368, 402, 400, 368, 402], "inner": {"tl": 408, "tr": 410}}},
+   "also": [334, 335, 369, 376, 377, 384, 385, 327, 342, 179, 185, 187, 188, 193]},
+  "~": {"name": "shallow sea", "level": 1, "blob": [429, 430, 431, 437, 414, 439, 445, 446, 447], "inner": {"tl": 420, "tr": 419, "bl": 412, "br": 411}, "joins": "bC.,;fslrdTn"},
+  "C": {"name": "rock", "solid": true, "rock": {
+   "flat": 113,
+   "outer": [104, 105, 106, 112, 113, 114, 120, 121, 122],
+   "inner": [107, 108, 109, 115, 113, 117, 123, 124, 125],
+   "joint": {"tl": 190, "tr": 191, "bl": 137, "br": 116},
+   "tall": {"top": 124, "middle": 169, "foot": 145},
+   "against": {
+    "bs": [128, 129, 130, 136, 113, 138, 144, 145, 146],
+    "p": [152, 153, 154, 160, 113, 162, 168, 121, 170],
+    "w": [370, 379, 372, 378, 113, 380, 386, 121, 388],
+    "~": [350, 129, 351, 358, 113, 359, 366, 121, 367]}},
+   "also": [163, 164, 171, 172, 147, 148, 155, 156, 180, 182, 183, 181, 223, 215, 219, 220, 373, 374, 381, 382, 118, 119, 238, 239, 131, 132, 139, 140, 343, 371]},
+  "m": {"name": "rock to walk on", "like": "C"},
+  "S": {"name": "stairs", "level": 0, "pair": [175, 207]},
+  "/": {"name": "muddy slope", "fill": [232]},
+  "v": {"name": "ledge down", "solid": true, "ledge": "down", "fill": [135], "holds": "Cm", "over": {"s": 151, "b": 151, "C": 143, "m": 143}, "ends": [213, 214], "corners": [141, 142], "also": [229, 230, 157, 158, 173, 174]},
+  "<": {"name": "ledge left", "solid": true, "ledge": "left", "fill": [133], "top": 110, "also": [149, 165, 262]},
+  ">": {"name": "ledge right", "solid": true, "ledge": "right", "fill": [134], "top": 111, "also": [150, 166, 263]},
+  "T": {"name": "big trees", "solid": true, "level": 0, "trees": {
+   "body": [[468, 469], [476, 477]], "foot": [484, 485], "foot_end": [486, 487], "shift": [499, 498],
+   "crown": {".": [462, 463], "f": [462, 463], ",": [454, 455], "C": [494, 495], "m": [496, 497], "w": [502, 503], "p": [510, 511], "r": [490, 491], "n": [500, 501], "shore": [488, 489]}},
+   "also": [470, 471, 478, 479, 508, 509]},
+  "n": {"name": "narrow trees", "solid": true, "level": 0, "narrow": {
+   "body": [198, 199], "foot": [22, 23], "crown": {".": [14, 15], "f": [14, 15], ",": [37, 37], ";": [14, 15], "C": [206, 206], "w": [403, 403], "p": [45, 45]}},
+   "also": [29, 492, 493, 64]},
+  "=": {"name": "fence of posts", "solid": true, "mask": {"": 329, "E": 328, "W": 330, "EW": 329, "N": [320, 322], "S": [320, 322], "NS": [320, 322], "ES": 312, "SW": 314, "NE": 306, "NW": 307, "ESW": 313, "NEW": 329}, "also": [321, 308]},
+  "h": {"name": "flower boxes", "solid": true, "fill": [7], "also": [5, 6]},
+  "o": {"name": "rock in the shallow sea", "solid": true, "level": 0, "fill": [404], "also": [396]}
+ },
+ "same": [[468, 470], [469, 471], [1, 2], [141, 135, 213], [142, 135, 214], [121, 145], [334, 335, 368]],
+ "things": {
+  "sign": {"ids": [[3]], "solid": [[1]]},
+  "wooden sign": {"ids": [[27]], "solid": [[1]]},
+  "sea rocks": {"ids": [[336, 337], [344, 345]], "solid": [[1, 1], [1, 1]]},
+  "boulder": {"ids": [[224]], "solid": [[1]]},
+  "boulder on sand": {"ids": [[226]], "solid": [[1]], "on": "s"},
+  "small boulder on rock": {"ids": [[225]], "solid": [[1]], "on": "m"},
+  "boulder on rock": {"ids": [[147, 148], [155, 156]], "solid": [[1, 1], [1, 1]], "on": "m"},
+  "small rock": {"ids": [[131, 132], [139, 140]], "solid": [[1, 1], [1, 1]]},
+  "cave mouth": {"ids": [[159], [167]], "solid": [[1], [0]], "warp": [0, 1], "on": "C"},
+  "waterfall": {"ids": [[179, 179], [185, 185]], "solid": [[0, 0], [0, 0]]}
+ },
+ "notes": "Shelves: a letter's rule plus 'also' (its rarer tiles, read back from real maps and used where the learned neighbours ask for them)."
+},
+{
+ "set": "gTileset_General",
+ "game": "emerald",
+ "same": [[198, 199], [22, 23], [14, 15]]
+}]

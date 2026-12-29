@@ -1,0 +1,195 @@
+{
+ "lines": {
+  "town": {
+   "open share, 90th screen": 0.8206,
+   "open share, median screen": 0.7101,
+   "open share, median screen, least": 0.3737,
+   "empty rectangle, tiles": 56.4,
+   "empty rectangle, short side": 5.0,
+   "one tile, rectangle": 31.2,
+   "different tiles, 10th screen": 28.0154,
+   "different tiles, median screen": 42.1,
+   "commonest tile, 90th screen": 0.4953,
+   "kinds of thing, median screen": 4.6,
+   "screens with nobody, door, sign or item": 0.0858,
+   "dull screens": 0.0058,
+   "longest straight edge": 18.8,
+   "straight edges, 90th": 6.88,
+   "longest tree edge": 12.0,
+   "longest straight on the way": 21.7,
+   "turns per 20 steps": 0.0,
+   "walk with nothing new": 11.9,
+   "way, width": 11.15,
+   "ground 1-2 wide, share": 0.4699
+  },
+  "city": {
+   "open share, 90th screen": 0.8133,
+   "open share, median screen": 0.64,
+   "open share, median screen, least": 0.4129,
+   "empty rectangle, tiles": 126.0,
+   "empty rectangle, short side": 6.5,
+   "one tile, rectangle": 37.5,
+   "different tiles, 10th screen": 22.5,
+   "different tiles, median screen": 35.5,
+   "commonest tile, 90th screen": 0.4733,
+   "kinds of thing, median screen": 4.0,
+   "screens with nobody, door, sign or item": 0.1937,
+   "dull screens": 0.0565,
+   "longest straight edge": 24.0,
+   "straight edges, 90th": 10.0,
+   "longest tree edge": 16.6,
+   "longest straight on the way": 38.0,
+   "turns per 20 steps": 0.4651,
+   "walk with nothing new": 21.7,
+   "way, width": 7.45,
+   "ground 1-2 wide, share": 0.3444
+  },
+  "route": {
+   "open share, 90th screen": 0.8753,
+   "open share, median screen": 0.6828,
+   "open share, median screen, least": 0.4147,
+   "empty rectangle, tiles": 115.2,
+   "empty rectangle, short side": 6.1,
+   "one tile, rectangle": 55.5,
+   "different tiles, 10th screen": 10.9,
+   "different tiles, median screen": 20.0,
+   "commonest tile, 90th screen": 0.5444,
+   "kinds of thing, median screen": 3.0,
+   "screens with nobody, door, sign or item": 0.5369,
+   "dull screens": 0.0543,
+   "longest straight edge": 42.1,
+   "straight edges, 90th": 14.83,
+   "longest tree edge": 22.5,
+   "longest grass edge": 12.4,
+   "longest straight on the way": 55.6,
+   "turns per 20 steps": 0.3301,
+   "walk with nothing new": 33.4,
+   "way, width": 8.2,
+   "ground 1-2 wide, share": 0.5486,
+   "biggest grass patch": 76.2
+  },
+  "wild place": {
+   "open share, 90th screen": 0.8473,
+   "open share, median screen": 0.6752,
+   "open share, median screen, least": 0.325,
+   "empty rectangle, tiles": 81.3,
+   "empty rectangle, short side": 6.1,
+   "one tile, rectangle": 60.3,
+   "different tiles, 10th screen": 11.7,
+   "different tiles, median screen": 19.0,
+   "commonest tile, 90th screen": 0.668,
+   "kinds of thing, median screen": 2.0,
+   "screens with nobody, door, sign or item": 0.5941,
+   "dull screens": 0.2722,
+   "longest straight edge": 30.5,
+   "straight edges, 90th": 10.03,
+   "longest tree edge": 20.7,
+   "longest grass edge": 16.2,
+   "longest straight on the way": 32.4,
+   "turns per 20 steps": 1.1899,
+   "walk with nothing new": 44.4,
+   "way, width": 10.4,
+   "ground 1-2 wide, share": 0.5392,
+   "biggest grass patch": 71.0
+  },
+  "cave": {
+   "open share, 90th screen": 0.72,
+   "open share, median screen": 0.5808,
+   "open share, median screen, least": 0.1688,
+   "empty rectangle, tiles": 82.8,
+   "empty rectangle, short side": 7.0,
+   "one tile, rectangle": 63.8,
+   "different tiles, 10th screen": 9.7143,
+   "different tiles, median screen": 14.0,
+   "commonest tile, 90th screen": 0.6464,
+   "kinds of thing, median screen": 2.2,
+   "screens with nobody, door, sign or item": 0.5718,
+   "dull screens": 0.2855,
+   "longest straight edge": 22.0,
+   "straight edges, 90th": 8.0,
+   "longest tree edge": 3.0,
+   "longest straight on the way": 25.0,
+   "turns per 20 steps": 1.5544,
+   "walk with nothing new": 33.0,
+   "way, width": 6.5,
+   "ground 1-2 wide, share": 0.6887
+  }
+ },
+ "broken": {
+  "town HOENN": {
+   "maps": 7,
+   "median": 3,
+   "0-2": 0.43
+  },
+  "town KANTO": {
+   "maps": 10,
+   "median": 1,
+   "0-2": 0.9
+  },
+  "town SINNOH": {
+   "maps": 8,
+   "median": 9,
+   "0-2": 0.0
+  },
+  "city HOENN": {
+   "maps": 9,
+   "median": 2,
+   "0-2": 0.56
+  },
+  "city KANTO": {
+   "maps": 7,
+   "median": 1,
+   "0-2": 0.86
+  },
+  "city SINNOH": {
+   "maps": 9,
+   "median": 7,
+   "0-2": 0.11
+  },
+  "route HOENN": {
+   "maps": 18,
+   "median": 1,
+   "0-2": 0.72
+  },
+  "route KANTO": {
+   "maps": 22,
+   "median": 2,
+   "0-2": 0.82
+  },
+  "route SINNOH": {
+   "maps": 32,
+   "median": 4,
+   "0-2": 0.12
+  },
+  "wild place HOENN": {
+   "maps": 15,
+   "median": 1,
+   "0-2": 0.93
+  },
+  "wild place KANTO": {
+   "maps": 25,
+   "median": 1,
+   "0-2": 0.76
+  },
+  "wild place SINNOH": {
+   "maps": 32,
+   "median": 4,
+   "0-2": 0.31
+  },
+  "cave HOENN": {
+   "maps": 67,
+   "median": 1,
+   "0-2": 0.84
+  },
+  "cave KANTO": {
+   "maps": 36,
+   "median": 1,
+   "0-2": 0.67
+  },
+  "cave SINNOH": {
+   "maps": 59,
+   "median": 4,
+   "0-2": 0.31
+  }
+ }
+}

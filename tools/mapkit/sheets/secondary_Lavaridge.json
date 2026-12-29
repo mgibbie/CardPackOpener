@@ -1,0 +1,21 @@
+{
+ "set": "gTileset_Lavaridge",
+ "game": "emerald",
+ "notes": "Good for a volcano's side and a hot-spring village: red rock (C), red ground (g), lava pools (L), spring pools with a stone rim (U), a spa's hot sand (y), dead and ashen trees. Lacks: more than one kind of house, lava rivers with bends (L is confirmed only as small pools), a black basalt rock. Many corners of y, U and L are null.",
+ "maps": ["FieryPath", "JaggedPass", "LavaridgeTown", "MagmaHideout_1F", "MagmaHideout_2F_1R", "MagmaHideout_2F_2R", "MagmaHideout_2F_3R", "MagmaHideout_3F_1R", "MagmaHideout_3F_2R", "MagmaHideout_3F_3R", "MagmaHideout_4F", "MtChimney", "Route112"],
+ "with": {"y": [664, 672]},
+ "letters": {
+  "y": {"blob":[null,null,null,null,680,650,null,657,658],"inner":{"tl":null,"tr":null,"bl":null,"br":652},"also":[697,698],"solid":0,"on":1},
+  "U": {"blob":[669,675,667,null,675,null,null,691,null],"inner":{"tl":677,"tr":675,"bl":null,"br":null},"also":[665,666,673,681,682,684,685,689,690,692,693,699,700,797],"solid":1,"on":668},
+  "C": {"solid":1,"rock":{"flat":625,"outer":[616,617,618,624,625,626,632,628,634],"inner":[616,617,618,624,625,626,632,628,634],"joint":{"tl":639,"tr":639,"bl":636,"br":635}},"also":[627,629,633]},
+  "g": {"blob":[776,776,776,776,776,776,null,776,776],"inner":{"tl":776,"tr":776,"bl":776,"br":776},"thin":{"h":[null,776,null],"v":[null,776,null]},"also":[519],"solid":0,"on":784},
+  "L": {"blob":[null,null,null,null,819,820,null,827,828],"inner":{"tl":null,"tr":null,"bl":540,"br":540},"also":[811,818,810,812,826],"solid":1,"on":776}
+ },
+ "things": {
+  "heated_sand_seat": {"ids":[[664],[672]],"solid":[[0],[0]],"over":[[1],[0]],"at":["LavaridgeTown",3,8],"seen":2},
+  "pool": {"ids":[[665,666,667,667,668,669],[673,675,700,675,675,677],[673,699,797,797,699,677],[681,682,675,700,684,685],[689,690,691,691,692,693]],"solid":[[1,1,1,1,0,1],[1,0,0,0,0,1],[1,0,0,0,0,1],[1,0,0,0,0,1],[1,1,1,1,1,1]],"over":[[0,0,0,0,0,0],[0,0,1,0,0,0],[0,1,0,0,1,0],[0,1,0,1,1,0],[0,0,0,0,0,0]],"at":["LavaridgeTown",2,2],"seen":1},
+  "gym": {"ids":[[426,427,427,427,427,428],[434,435,435,435,435,436],[440,441,442,435,443,444],[448,449,450,453,451,671],[456,457,458,461,459,679]],"solid":[[0,0,0,0,0,0],[1,1,1,1,1,1],[1,1,1,1,1,1],[1,1,1,1,1,1],[0,0,1,1,1,1]],"over":[[1,1,1,1,1,1],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]],"at":["LavaridgeTown",2,11],"seen":1,"door":[3,4]},
+  "volcano_tree": {"ids":[[728,729],[738,739]],"solid":[[1,1],[1,1]],"over":[[0,0],[0,0]],"at":["JaggedPass",1,25],"seen":7},
+  "ash_tree": {"ids":[[704,705],[712,713]],"solid":[[1,1],[1,1]],"over":[[0,0],[0,0]],"at":["JaggedPass",25,0],"seen":8}
+ }
+}

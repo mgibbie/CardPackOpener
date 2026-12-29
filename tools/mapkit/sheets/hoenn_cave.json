@@ -1,0 +1,57 @@
+[{
+ "set": "gTileset_Cave",
+ "game": ["emerald", "sinnoh"],
+ "border": [[529, 529], [529, 529]],
+ "walls": true,
+ "letters": {
+  ".": {"name": "cave floor", "fill": [513], "also": [580, 583]},
+  "C": {"name": "cave rock", "solid": true, "rock": {
+   "flat": 529,
+   "outer": [520, 521, 522, 528, 529, 530, 536, 537, 538],
+   "inner": [544, 521, 546, 528, 529, 530, 536, 537, 538],
+   "joint": {"tl": 547, "tr": 547, "bl": 540, "br": 539},
+   "against": {
+    "w": [618, 627, 620, 626, 529, 628, 611, 612, 613],
+    "q": [860, 861, 862, 634, 529, 636, 691, 692, 693],
+    "~": [621, 622, 623, 675, 529, 677, 683, 684, 685],
+    "s": [624, 619, 625, 528, 529, 530, 616, 537, 617]}},
+   "also": [545, 548, 595, 596, 597, 598, 599, 560, 561, 549, 550, 531, 553, 554, 556]},
+  "m": {"name": "upper floor", "like": "C"},
+  "w": {"more": [635]},
+  "q": {"name": "dark water", "level": 1, "blob": [649, 657, 641, 650, 659, 648, 650, 659, 648], "inner": {"tl": 658, "tr": 656}, "joins": "C", "also": [640, 642]},
+  "~": {"more": [629]},
+  "s": {"name": "cave sand", "blob": [664, 665, 666, 672, 673, 674, 680, 681, 682], "joins": "C", "also": [667, 668, 669]},
+  "S": {"name": "stairs", "level": 0, "fill": [516]},
+  "v": {"name": "ledge down", "solid": true, "ledge": "down", "fill": [593], "ends": [588, 589], "also": [594, 590, 591, 576, 577, 578, 579]},
+  "<": {"name": "ledge left", "solid": true, "ledge": "left", "fill": [568], "top": 568, "also": [570]},
+  ">": {"name": "ledge right", "solid": true, "ledge": "right", "fill": [569], "top": 569, "also": [571]},
+  "o": {"name": "rock", "solid": true, "level": 0, "fill": [514], "also": [515, 592, 610, 614]}
+ },
+ "same": [[514, 515], [545, 547, 548, 521, 627, 622], [368, 635]],
+ "things": {
+  "tall rock": {"ids": [[543], [551]], "solid": [[1], [1]]},
+  "ladder down": {"ids": [[517]], "solid": [[0]], "warp": [0, 0]},
+  "ladder up": {"ids": [[527], [535]], "solid": [[1], [0]], "warp": [0, 1]},
+  "way out": {"ids": [[600, 601, 602]], "solid": [[1, 1, 1]], "warp": [1, 0]},
+  "way out pale": {"ids": [[824, 825, 826]], "solid": [[1, 1, 1]], "warp": [1, 0]},
+  "cave mouth": {"ids": [[523, 524, 525], [531, 532, 533]], "solid": [[1, 1, 1], [1, 0, 1]], "warp": [1, 1], "on": "C"}
+ }
+},
+{
+ "set": "gTileset_Cave",
+ "game": "emerald",
+ "colours": {
+  "orange": {"C": "O", "o": {"fill": [725]}},
+  "grey": {"C": "D", ".": {"fill": [757]}, "o": {"fill": [749]}},
+  "pale": {"C": "W", ".": {"fill": [795]}, "o": {"fill": [816]}},
+  "ice": {"C": "I", ".": {"fill": [901]}, "o": {"fill": [893]}, "S": {"fill": [867]}, "v": {"fill": [647], "ends": [631, 639]}}
+ }
+},
+{
+ "set": "gTileset_Cave",
+ "game": "sinnoh",
+ "colours": {
+  "grey": {"C": "D", ".": {"fill": [757]}, "o": {"fill": [749]}},
+  "ice": {"C": "I", ".": {"fill": [901]}, "o": {"fill": [893]}, "S": {"fill": [867]}, "v": {"fill": [647], "ends": [631, 639]}}
+ }
+}]

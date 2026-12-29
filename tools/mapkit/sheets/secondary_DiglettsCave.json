@@ -1,0 +1,18 @@
+{
+ "set": "gTileset_DiglettsCave",
+ "game": "firered",
+ "notes": "Good for a low earthen burrow: olive rock (C), red-brown soil (g), sand (s). Lacks: water edges, steps. C's middle also has holes and roots, listed in also.",
+ "maps": ["DiglettsCave_B1F", "DiglettsCave_NorthEntrance", "DiglettsCave_SouthEntrance", "SevenIsland_SevaultCanyon_TanobyKey"],
+ "letters": {
+  "g": {"blob":[641,641,null,641,641,641,null,641,null],"inner":{"tl":641,"tr":641,"bl":641,"br":null},"thin":{"h":[null,641,null],"v":[647,null,null]},"also":[725,726,733,734],"solid":0,"on":773},
+  "s": {"blob":[null,764,null,764,764,764,null,772,773],"inner":{"tl":764,"tr":764,"bl":768,"br":769},"also":[763,765,771],"solid":0,"on":641},
+  "C": {"solid":1,"rock":{"flat":657,"outer":[720,721,722,728,657,730,736,737,738],"inner":[720,721,722,728,657,730,736,737,738],"joint":{"tl":676,"tr":675,"bl":668,"br":667}},"also":[649,650,656,658,664,665,702,703,706]}
+ },
+ "things": {
+  "boulder": {"ids":[[642]],"solid":[[1]],"over":[[0]],"at":["DiglettsCave_B1F",7,14],"seen":13},
+  "rocks": {"ids":[[643]],"solid":[[1]],"over":[[0]],"at":["DiglettsCave_B1F",7,7],"seen":19},
+  "ladder_down": {"ids":[[687]],"solid":[[0]],"over":[[0]],"at":["DiglettsCave_NorthEntrance",6,4],"seen":2,"door":[0,0]},
+  "ladder_up": {"ids":[[655],[663]],"solid":[[1],[0]],"over":[[0],[0]],"at":["DiglettsCave_B1F",3,2],"seen":2,"door":[0,1]},
+  "exit_light": {"ids":[[713]],"solid":[[1]],"over":[[0]],"at":["DiglettsCave_NorthEntrance",4,7],"seen":2}
+ }
+}

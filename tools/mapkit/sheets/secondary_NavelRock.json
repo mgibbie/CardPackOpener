@@ -1,0 +1,17 @@
+{
+ "set": "gTileset_NavelRock",
+ "game": "emerald",
+ "notes": "Good for a pale-gold holy cave: light rock (C), dark olive rock (D) for the far wall, ladders. Lacks: water. Only seven small rooms use it, so few corners are confirmed.",
+ "maps": ["NavelRock_B1F", "NavelRock_Bottom", "NavelRock_Down01", "NavelRock_Down02", "NavelRock_Entrance", "NavelRock_Fork", "NavelRock_Top"],
+ "letters": {
+  "g": {"blob":[null,513,null,513,513,513,null,513,null],"inner":{"tl":513,"tr":513,"bl":513,"br":513},"thin":{"one":729},"also":[519],"solid":0,"on":575},
+  "C": {"solid":1,"rock":{"flat":529,"outer":[528,583,530,528,529,530,536,537,538],"inner":[528,583,530,528,529,530,536,537,538],"joint":{"bl":540,"br":539}},"also":[720,722,736,737,738,723,724,732]},
+  "D": {"solid":1,"rock":{"flat":868,"outer":[859,860,861,867,868,869,875,876,877],"inner":[859,860,861,867,868,869,875,876,877],"joint":{"tl":838,"tr":839}},"also":[883,884]}
+ },
+ "things": {
+  "rocks": {"ids":[[515]],"solid":[[1]],"over":[[0]],"at":["NavelRock_Entrance",6,3],"seen":4},
+  "steps": {"ids":[[516]],"solid":[[0]],"over":[[0]],"at":["NavelRock_Fork",13,10],"seen":3},
+  "ladder_up": {"ids":[[527],[535]],"solid":[[1],[0]],"over":[[0],[0]],"at":["NavelRock_B1F",4,2],"seen":4,"door":[0,1]},
+  "exit_light": {"ids":[[601]],"solid":[[1]],"over":[[0]],"at":["NavelRock_Entrance",10,27],"seen":1}
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "set": "gTileset_Underwater",
+ "game": "emerald",
+ "notes": "Good for the sea floor: violet ground (g), rock (C), seaweed that hides wild Pok\u00e9mon (,), a dark hole to go down. Lacks: coral, wrecks, broken columns.",
+ "maps": ["Underwater_MarineCave", "Underwater_Route105", "Underwater_Route124", "Underwater_Route125", "Underwater_Route126", "Underwater_Route127", "Underwater_Route128", "Underwater_Route129", "Underwater_Route134", "Underwater_SeafloorCavern", "Underwater_SealedChamber", "Underwater_SootopolisCity"],
+ "letters": {
+  "g": {"blob":[640,552,642,552,552,642,640,552,642],"inner":{"tl":552,"tr":552,"bl":552,"br":552},"thin":{"h":[649,552,649],"v":[640,640,640],"one":632},"also":[633,634,648,650],"solid":0,"on":681},
+  "C": {"solid":1,"rock":{"flat":531,"outer":[522,523,524,530,531,532,538,539,540],"inner":[522,523,524,530,531,532,538,539,540],"joint":{"tl":546,"tr":547,"bl":519,"br":518}},"also":[525,526,527,533,535,541,542,543,544,545]},
+  ",": {"blob":[513,513,513,513,513,513,513,513,513],"inner":{"tl":513,"tr":513,"bl":513,"br":513},"solid":0,"on":534}
+ },
+ "things": {
+  "rock": {"ids":[[559]],"solid":[[1]],"over":[[0]],"at":["Underwater_Route105",8,4],"seen":69},
+  "dark_hole": {"ids":[[613,614,615],[621,622,623]],"solid":[[1,1,1],[1,0,1]],"over":[[0,0,0],[0,0,0]],"at":["Underwater_Route126",44,64],"seen":3,"door":[1,1]}
+ }
+}

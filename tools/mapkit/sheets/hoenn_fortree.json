@@ -1,0 +1,10 @@
+{
+ "set": "gTileset_Fortree",
+ "game": "emerald",
+ "letters": {
+  ".": {"more": [], "below": {";": 520}},
+  ",": {"name": "tall grass", "fill": [13]},
+  "t": {"name": "undergrowth, nothing lives in it", "blob": [600, 609, null, 608, 609, 609, 616, 609, 618], "inner": {"tl": 609, "tr": 609, "bl": 609, "br": 609}, "thin": {"h": [600, 601, null], "v": [null, 608, null]}, "also": [610, 617], "on": 587}
+ },
+ "notes": "Only this set has the foot of the long grass, so long grass belongs on its maps. Its own undergrowth looks like grass and has no wild Pokemon, so it is t and not the comma."
+}

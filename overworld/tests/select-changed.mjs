@@ -136,6 +136,9 @@ export const BY_PATH = [
 	// (the region files the wild lists are made from are JSON, and no suite names them)
 	{ re: /^tools\/wilds\//, suites: ['wild_lists_test.mjs'], why: 'the wild lists changed' },
 	{ re: /^(server|functions)\//, diff: /micasurvivor|msurv/i, suites: ['micasurvivor_dlc_base_unchanged_test.mjs', 'micasurvivor_expedition_plumbing_test.mjs', 'micasurvivor_server_test.mjs'], why: 'the MicaSurvivor server actions changed: the DLC base-unchanged golden runs, the Expedition plumbing and the server actions' },
+	// (the map kit is Python, and its tables and example maps are JSON: no suite names them, so their path selects the one that
+	// checks them. A change to only the skill's .md or a picture is in IGNORE and selects nothing.)
+	{ re: /^tools\/mapkit\/|^\.claude\/skills\/map-making\//, suites: ['map_kit_test.mjs'], why: 'the map kit changed: its tables, its example maps and the map-making skill' },
 ];
 // never affects a suite
 const IGNORE = [/\.(md|txt|png|jpg|jpeg|gif|webp|svg|ico|wav|mp3|ogg)$/i, /^Plans\//, /^wiki\//, /^\.github\//, /^docs?\//];

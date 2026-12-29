@@ -1,0 +1,30 @@
+{
+ "set": "gTileset_Cave",
+ "game": "firered",
+ "border": [[657, 657], [657, 657]],
+ "walls": true,
+ "letters": {
+  ".": {"name": "cave floor", "fill": [641]},
+  "C": {"name": "cave rock", "solid": true, "rock": {
+   "flat": 657,
+   "outer": [648, 649, 650, 656, 657, 658, 664, 665, 666],
+   "inner": [648, 675, 650, 656, 657, 658, 737, 737, 737],
+   "joint": {"bl": 668, "br": 667},
+   "tall": {"top": 708, "middle": 708, "foot": 665}},
+   "also": [719, 740, 707, 709, 710, 711, 672, 673, 674, 676, 785, 787, 788, 789, 790, 780, 781, 782]},
+  "m": {"name": "upper floor", "like": "C"},
+  "g": {"name": "raised floor", "level": 0, "blob": [720, 721, 722, 728, 729, 730, 736, 737, 738], "joins": "S", "also": [723, 724, 731, 732]},
+  "x": {"name": "darkness", "solid": true, "fill": [754]},
+  "s": {"name": "cave sand", "blob": [755, 756, 757, 763, 764, 765, 771, 772, 773], "inner": {"tl": 760, "tr": 761, "bl": 768, "br": 769}, "joins": "C"},
+  "S": {"name": "stairs", "level": 0, "fill": [644]},
+  "v": {"name": "ledge down", "solid": true, "ledge": "down", "fill": [706], "ends": [706, 706], "also": [700, 701, 702, 703, 705, 744, 745]},
+  "o": {"name": "rock", "solid": true, "level": 0, "fill": [642, 643]}
+ },
+ "same": [[642, 643]],
+ "things": {
+  "tall rock": {"ids": [[671], [679]], "solid": [[1], [1]]},
+  "ladder down": {"ids": [[645]], "solid": [[0]], "warp": [0, 0]},
+  "ladder up": {"ids": [[654], [662]], "solid": [[1], [0]], "warp": [0, 1]},
+  "hole": {"ids": [[646]], "solid": [[0]], "warp": [0, 0]}
+ }
+}

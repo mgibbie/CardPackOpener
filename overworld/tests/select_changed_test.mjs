@@ -16,6 +16,7 @@ const SUITES = {
 	'duels_tribes_x_test.mjs': "byId.duels_brewster_the_brutal.tribe",
 	'helper_user_test.mjs': "import { overworldSource } from './owsource.mjs'",
 	'unrelated_test.mjs': "nothing to see here",
+	'map_kit_test.mjs': "checks tables and maps",
 	'micasurvivor_dlc_base_unchanged_test.mjs': "golden runs of the base modes",
 	'touchpad_css_test.mjs': "document.querySelector('#t-start')",
 	'fluteui_test.mjs': "S.fluteState",
@@ -90,6 +91,12 @@ const nonSmoke = r => picked(r).filter(s => !SMOKE.includes(s));
 	A(!r4.suites.has(G), 'a server change elsewhere does not');
 	const r5 = run(['micasurvivor/README.md', 'overworld/ow_x.js'], { 'overworld/ow_x.js': '+	y = 2;' });
 	A(!r5.suites.has(G), 'nor does the MicaSurvivor README or an overworld change');
+}
+// the map kit is Python and JSON that no suite names: its path selects its test
+{
+	const K = 'map_kit_test.mjs';
+	for (const f of ['tools/mapkit/lay.py', 'tools/mapkit/sheets/hoenn_general.json', 'tools/mapkit/learned/emerald.json.gz', 'tools/mapkit/examples/KalosGeosenge.json']) A(run([f]).suites.has(K), `${f} selects the map kit's test`);
+	A(!run(['tools/mapkit/README.md']).suites.has(K) && !run(['tools/other/lay.py']).suites.has(K), '...its README alone does not, nor does another tool');
 }
 // core files fall back to the full gate
 {

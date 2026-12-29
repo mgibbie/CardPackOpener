@@ -1,0 +1,16 @@
+{
+ "set": "gTileset_Sunnyshore",
+ "game": "sinnoh",
+ "notes": "Good for a bright town on walkways over the sea: grey gravel (#), blue-white walkways with rails (%), a cycling road's deck (x), a lighthouse, yellow houses. Lacks: a full set of rail corners: % mixes floor and rail pieces and its right-hand corners must be looked at. x is confirmed as a long straight deck only.",
+ "maps": ["SinnohRoute206", "SinnohRoute223", "SinnohSunyshoreCity"],
+ "letters": {
+  "#": {"blob":[516,517,518,524,524,526,532,533,534],"inner":{"tl":525,"tr":525,"bl":525,"br":525},"thin":{"h":[516,517,518]},"also":[535],"solid":0,"on":268},
+  "%": {"blob":[562,562,567,564,562,563,550,543,562],"inner":{"tl":562,"tr":562,"bl":541,"br":540},"thin":{"v":[null,548,null]},"also":[539,542,551,556,557,558,559,560,561,565,566,530],"solid":0,"on":368},
+  "x": {"blob":[null,681,null,680,681,682,null,681,null],"inner":{"tl":681,"tr":681,"bl":681,"br":681},"also":[688,689],"solid":0,"on":1}
+ },
+ "things": {
+  "round_bush": {"ids":[[519]],"solid":[[1]],"over":[[0]],"at":["SinnohSunyshoreCity",52,5],"seen":10},
+  "yellow_house": {"ids":[[596,594,598,597],[600,601,601,603],[608,602,610,611],[616,33,618,619]],"solid":[[1,1,1,0],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"over":[[0,0,0,1],[0,0,0,0],[0,0,0,0],[0,0,0,0]],"at":["SinnohSunyshoreCity",16,27],"seen":1,"door":[1,3]},
+  "lighthouse": {"ids":[[268,605,268],[612,613,614],[620,621,622],[628,629,630],[636,637,638],[644,645,646],[652,653,654],[660,661,662],[668,461,670]],"solid":[[0,0,0],[0,0,0],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1]],"over":[[0,1,0],[1,1,1],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],"at":["SinnohSunyshoreCity",58,36],"seen":1,"door":[1,8]}
+ }
+}

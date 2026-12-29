@@ -1,0 +1,24 @@
+{
+ "set": "gTileset_MeteorFalls",
+ "game": "emerald",
+ "notes": "Good for a wet lilac cave of falling water, terraces and gold-lit columns: violet rock (C), pale floor (g), a small crater. Lacks: a green or dark side. The falls are those of the primary, coloured by this set.",
+ "maps": ["MeteorFalls_1F_1R", "MeteorFalls_1F_2R", "MeteorFalls_B1F_1R", "MeteorFalls_B1F_2R", "MeteorFalls_StevensCave"],
+ "letters": {
+  "g": {"blob":[513,542,null,513,513,513,513,513,513],"inner":{"tl":513,"tr":513,"bl":513,"br":513},"thin":{"h":[null,513,513],"v":[null,513,null],"one":513},"also":[519,548,553],"solid":0,"on":574},
+  "C": {"solid":1,"rock":{"flat":513,"outer":[520,521,522,528,513,530,536,537,538],"inner":[520,521,522,528,513,530,536,537,538],"joint":{"tl":552,"br":531}},"also":[532,533,534,544,545,546,554,560,561,562,580,581,582,583,588,589,591]}
+ },
+ "things": {
+  "rocks": {"ids":[[527]],"solid":[[1]],"over":[[0]],"at":["MeteorFalls_1F_1R",28,17],"seen":11},
+  "rocks_b": {"ids":[[526]],"solid":[[1]],"over":[[0]],"at":["MeteorFalls_1F_1R",28,4],"seen":11},
+  "crater": {"ids":[[642,643],[650,651]],"solid":[[0,0],[0,0]],"over":[[1,1],[1,1]],"at":["MeteorFalls_1F_1R",2,5],"seen":5},
+  "gold_fall_top": {"ids":[[596],[604]],"solid":[[1],[1]],"over":[[0],[0]],"at":["MeteorFalls_1F_1R",6,1],"seen":5},
+  "gold_column": {"ids":[[612,613],[620,621],[628,629]],"solid":[[1,1],[1,1],[1,1]],"over":[[0,0],[0,0],[0,0]],"at":["MeteorFalls_1F_1R",1,0],"seen":5},
+  "gold_column_tall": {"ids":[[614,615],[622,623],[622,623],[622,623],[630,631]],"solid":[[1,1],[1,1],[1,1],[1,1],[1,1]],"over":[[0,0],[0,0],[0,0],[0,0],[0,0]],"at":["MeteorFalls_1F_1R",19,10],"seen":1},
+  "purple_terrace": {"ids":[[597,598],[605,606]],"solid":[[0,0],[1,1]],"over":[[1,1],[0,0]],"at":["MeteorFalls_1F_1R",5,28],"seen":18},
+  "steps": {"ids":[[514]],"solid":[[0]],"over":[[1]],"at":["MeteorFalls_1F_1R",27,10],"seen":20},
+  "ladder_up": {"ids":[[524]],"solid":[[0]],"over":[[0]],"at":["MeteorFalls_B1F_1R",5,6],"seen":4,"door":[0,0]},
+  "ladder_hole": {"ids":[[525]],"solid":[[0]],"over":[[1]],"at":["MeteorFalls_1F_1R",5,4],"seen":4,"door":[0,0]},
+  "exit_light": {"ids":[[585]],"solid":[[1]],"over":[[0]],"at":["MeteorFalls_1F_1R",6,40],"seen":2},
+  "cave_mouth": {"ids":[[582],[590]],"solid":[[1],[0]],"over":[[0],[1]],"at":["MeteorFalls_1F_1R",10,2],"seen":3,"door":[0,1]}
+ }
+}

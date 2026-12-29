@@ -1,0 +1,22 @@
+{
+ "set": "gTileset_SeafoamIslands",
+ "game": "firered",
+ "notes": "The best ice cave: blue-white rock (C), frosty floor (g), slippery ice (i), a mossy patch (,), ice boulders, ladders, holes. Lacks: crystals, icicles. The waterfall is on the primary's sheet.",
+ "maps": ["FourIsland_IcefallCave_1F", "FourIsland_IcefallCave_B1F", "FourIsland_IcefallCave_Back", "FourIsland_IcefallCave_Entrance", "SeafoamIslands_1F", "SeafoamIslands_B1F", "SeafoamIslands_B2F", "SeafoamIslands_B3F", "SeafoamIslands_B4F"],
+ "with": {"g": [835, 842, 844, 851]},
+ "letters": {
+  "g": {"blob":[725,641,641,641,641,641,733,641,641],"inner":{"tl":641,"tr":641,"bl":641,"br":641},"thin":{"h":[731,641,732],"v":[723,641,731],"one":724},"also":[647,726,734],"solid":0,"on":729},
+  "C": {"solid":1,"rock":{"flat":657,"outer":[648,649,650,656,657,658,664,665,666],"inner":[648,649,650,656,657,658,664,665,666],"joint":{"tl":854,"tr":853,"bl":668,"br":667}}},
+  ",": {"blob":[755,756,757,763,764,765,771,772,773],"inner":{"tl":760,"tr":761,"bl":768,"br":769},"thin":{"h":[755,756,null]},"solid":0,"on":641},
+  "i": {"blob":[857,null,null,857,843,843,857,843,null],"inner":{"tl":843,"tr":843,"bl":null,"br":843},"thin":{"h":[857,857,null],"v":[857,null,null]},"solid":0,"on":851}
+ },
+ "things": {
+  "ice_boulder": {"ids":[[642]],"solid":[[1]],"over":[[0]],"at":["FourIsland_IcefallCave_1F",12,2],"seen":179},
+  "ice_rocks": {"ids":[[643]],"solid":[[1]],"over":[[0]],"at":["FourIsland_IcefallCave_1F",8,6],"seen":174},
+  "steps": {"ids":[[644]],"solid":[[0]],"over":[[0]],"at":["SeafoamIslands_1F",25,7],"seen":30},
+  "ladder_down": {"ids":[[645]],"solid":[[0]],"over":[[0]],"at":["FourIsland_IcefallCave_Entrance",9,7],"seen":13,"door":[0,0]},
+  "hole": {"ids":[[646]],"solid":[[0]],"over":[[0]],"at":["SeafoamIslands_1F",21,8],"seen":8,"door":[0,0]},
+  "ladder_up": {"ids":[[654],[662]],"solid":[[1],[0]],"over":[[0],[0]],"at":["FourIsland_IcefallCave_1F",2,7],"seen":9,"door":[0,1]},
+  "exit_light": {"ids":[[713]],"solid":[[1]],"over":[[0]],"at":["FourIsland_IcefallCave_1F",3,18],"seen":5}
+ }
+}
