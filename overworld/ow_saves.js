@@ -13,7 +13,8 @@ import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 import { isTabPaused } from './tab_lock.js';
 import * as Savefile from './savefile.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
-import { LEGENDARY_ENCOUNTERS, awState } from './ow_legendaries.js';
+import { awState } from './ow_legendaries.js';
+import { legendRoster } from './ow_postgame.js';
 import { optionsMenu } from './ow_menustate.js';
 import { choiceMenu, startChoice } from './choice.js';
 import {
@@ -34,10 +35,7 @@ export function overworldSummary() {
 	for (const r of REGS) { badges[r] = Badges.count(r); champ[r] = Badges.isChampion(r); }
 	// caught legendaries: species the Dex records as CAUGHT — not the legend_caught_*
 	// flag, which is also set when a legendary is defeated (main.js: catch vs victory)
-	const roster = new Set();
-	for (const v of Object.values(LEGENDARY_ENCOUNTERS))
-		for (const e of (Array.isArray(v) ? v : [v])) roster.add(e.species);
-	const legends = [...roster].filter(s => Dex.isCaught(s));
+	const legends = legendRoster().filter(s => Dex.isCaught(s));
 	const villains = ['villain_kanto_hideout', 'villain_kanto_silph', 'villain_johto_slowpoke',
 		'villain_johto_hq', 'villain_hoenn_hideout', 'villain_hoenn_climax'].filter(f => Story.getFlag(f));
 	return {

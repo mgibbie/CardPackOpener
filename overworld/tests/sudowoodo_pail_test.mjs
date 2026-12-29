@@ -223,11 +223,9 @@ try {
 		for (const k of water) { const [x, y] = k.split(',').map(Number); for (const [dx, dy] of N4) if (w.isPassable(x + dx, y + dy) && !w.isSurfable(x + dx, y + dy)) shore.push([x + dx, y + dy]); }
 		const land = flood(shore, (x, y) => w.isPassable(x, y) && !w.isSurfable(x, y));
 		const touches = !!door && [...shore.map(([x, y]) => x + ',' + y), ...land].includes(door.x + ',' + door.y);
-		const L = await import('./legendaries_postgame.js');
-		return { door: door ? [door.x, door.y] : null, eastWater: water.size, landing: land.size, touches, azelf: L.POSTGAME_LEGENDS?.MAP_ARTISAN_CAVE_B1F?.species || null };
+		return { door: door ? [door.x, door.y] : null, eastWater: water.size, landing: land.size, touches };
 	});
 	A(west.door && west.touches, '3. ...and from the east edge the pond reaches the ARTISAN CAVE B1F door', JSON.stringify(west));
-	A(west.azelf === 'azelf', '3. AZELF waits in ARTISAN CAVE B1F', JSON.stringify(west));
 	// back again: it stays gone
 	await W(async () => { const O = window.__ow; await O.moveToMap('BattleFrontier_OutsideEast', 55, 62); for (let i = 0; i < 100 && O.world.current?.name !== 'BattleFrontier_OutsideEast'; i++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 600)); });
 	A(!(await sudo()).present, '3. on the next visit it is still gone', JSON.stringify(await sudo()));

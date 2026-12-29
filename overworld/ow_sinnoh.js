@@ -88,6 +88,8 @@ const BG_MET = ['FLAG_HIDE_FOREST_CHERYL', 'FLAG_SN_RECEIVED_RIOLU_EGG', 'FLAG_S
 // SINNOH's legendaries, each met by a script of its own. They are levelled like every other region's (ow_scaling.js), and one that
 // fainted uncaught is back after the next HALL OF FAME (ow_progression.js returnFaintedLegendaries): FLAG_SN_DONE_<NAME> says it is over.
 export const SINNOH_LEGENDS = ['arceus', 'azelf', 'uxie', 'darkrai', 'dialga', 'palkia', 'giratina', 'heatran', 'regice', 'regigigas', 'regirock', 'registeel', 'shaymin'];
+// ...and the two that fly (roamers): a full roster has them too
+export const SINNOH_ROSTER = [...SINNOH_LEGENDS, 'mesprit', 'cresselia'];
 export const sinnohDoneFlag = species => 'FLAG_SN_DONE_' + species.toUpperCase();
 
 export function runSinnohSpecial(name, set) {

@@ -13,6 +13,7 @@ import { startCutscene } from './ow_scaling.js';
 import { RAYQUAZA_CRY_DONE, RAYQUAZA_SLEEPING_HIDE, nativeAwakeningEngaged, reconcileAwakeningResolution } from './awakening_sync.js';
 import { playerRegion } from './ow_progression.js';
 import { legendariesHere } from './ow_follower.js';
+import { drawRing } from './ow_rings.js';
 import {
 	starterMenu,
 } from './main.js';
@@ -119,9 +120,8 @@ const HAND_PLACED_LEGENDS = {
 			requires: () => Story.getFlag('EVENT_RELEASED_THE_BEASTS'), intro: 'A volcanic roar — ENTEI blocks your path!' },
 	],
 };
-// ...plus the 87 that had no home anywhere, one at the bottom of each of 87
-// dungeons (legendaries_postgame.js, generated). The hand-placed table wins on a
-// collision, but the generator skips any map named above so there are none.
+// ...plus the ones that belong to no region here, each in one of HOOPA's rings at the bottom of a dungeon once SINNOH
+// is won (legendaries_postgame.js). The hand-placed table wins on a collision; legendary_placement_test allows none.
 export const LEGENDARY_ENCOUNTERS = { ...POSTGAME_LEGENDS, ...HAND_PLACED_LEGENDS };
 // a Pokemon's overworld sprite, loaded on demand from data/pokemon_ow/<id>.png
 const owMonCache = new Map();
@@ -146,6 +146,7 @@ function owMonSprite(id) {
 }
 export function drawLegendary(ctx, camX, camY) {
 	for (const e of legendariesHere()) {
+		if (e.ring) drawRing(ctx, e.x, e.y, camX, camY);
 		const img = owMonSprite(e.species);
 		if (!img) continue;
 		const cx = e.x * META + META / 2, by = e.y * META + META; // bottom-centre on the tile
