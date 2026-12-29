@@ -1,0 +1,40 @@
+{
+ "name": "KalosTerminusCave_2FLeft",
+ "about": "the miners' resting place: one closed room where the track runs in under a timber and stops, stones set in a ring to sit on, and a yellow light in the middle that nobody put out",
+ "kind": "cave",
+ "sheet": ["hoenn", "KalosCrystal"],
+ "like": "GraniteCave_1F",
+ "plan": [
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCC.....CCCCCCC",
+  "CCC......CCCC..CC",
+  "CC.............CC",
+  "CC..ggggg.CC...CC",
+  "CC..ggggg.....CCC",
+  "CCC.ggggg.....CCC",
+  "CCC......CC....CC",
+  "CCCCC..CC......CC",
+  "CCCCC.ttttttttCCC",
+  "CCCC..t......CCCC",
+  "CCCCC.tCC...CCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "ladder down", "door": [14, 3], "name": "stairs"},
+  {"what": "mine cart", "x": 12, "y": 9},
+  {"what": "boulder", "x": 4, "y": 5},
+  {"what": "boulder", "x": 7, "y": 4},
+  {"what": "boulder", "x": 4, "y": 7},
+  {"what": "rocks", "x": 8, "y": 7},
+  {"what": "rocks", "x": 3, "y": 4},
+  {"what": "rocks", "x": 10, "y": 12},
+  {"what": "rocks", "x": 14, "y": 7},
+  {"what": "small amber crystal", "x": 6, "y": 6},
+  {"what": "mine timber", "x": 5, "y": 10}
+ ],
+ "marks": {
+  "lunch-box": [6, 7]
+ }
+}
