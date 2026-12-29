@@ -100,7 +100,7 @@ try {
 			if (v.slots) { seen.slots++; if (shot && SHOTS && seen.slots === 1) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, shot + '.png') }); } await page.keyboard.press('KeyX'); await sleep(250); continue; }
 			if (v.by === 'battle') { if (v.battle) seen.battles.push(v.battle); await sleep(900); if (shot && SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await sleep(2500); await page.screenshot({ path: path.join(SHOTS, shot + '.png') }); } await page.evaluate(() => window.__ow.battle.finish('victory')); await sleep(900); continue; }
 			if (v.says && seen.says.at(-1) !== v.says) seen.says.push(v.says);
-			await page.keyboard.press('KeyZ'); await sleep(200);
+			await page.keyboard.press(/nickname to this/.test(seen.says.slice(-2).join()) && /X = No/.test(v.says) ? 'KeyX' : 'KeyZ'); await sleep(200);   // (no nickname: YES opens the box to type one in)
 		}
 		return { ...seen, end: await look(page) };
 	};

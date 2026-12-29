@@ -108,9 +108,9 @@ try {
 						if (b.blocking && a) { if (a.phase === 'menu') a.menuIdx = 0; if (a.phase === 'moves') a.moveIdx = 0; if (['bag', 'switch'].includes(a.phase)) b.key('x'); else b.key('z'); return; }
 						// a townsperson may now ask a question (2026-10-07: Viridian's Dream
 						// Eater tutor works and opens his pick-a-POKeMON menu) — decline it, as
-						// a player pressing B would, rather than leave the menu blocking
+						// a player pressing B would, rather than leave the menu blocking (since 2026-12-28 he opens the party screen)
 						const C = await import('./choice.js');
-						if (C.choiceMenu.open) { dispatchEvent(new KeyboardEvent('keydown', { key: 'x', bubbles: true })); return; }
+						if (C.choiceMenu.open || W.partyPick?.open) { dispatchEvent(new KeyboardEvent('keydown', { key: 'x', bubbles: true })); return; }
 						W.dialog.revealed = 1e9; W.dialog.key('z');
 					} catch (e) {}
 				});
