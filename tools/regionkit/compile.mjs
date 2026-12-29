@@ -24,11 +24,11 @@ import { WAYS, link } from './ways.mjs';
 export const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../overworld');
 const tables = new Map();
 
-/** o: { data, engine, assume[], release } */
+/** o: { data, engine, assume[], lack[], release } */
 export async function compile(dir, o = {}) {
 	const engineDir = path.resolve(o.engine || ENGINE), dataDir = path.resolve(o.data || path.join(engineDir, 'data')), at = `${dataDir}|${engineDir}`;
 	if (!tables.has(at)) tables.set(at, readTables(dataDir, engineDir));
-	const T = await tables.get(at), rep = new Report(), F = readFeatures(engineDir, o.assume || []);
+	const T = await tables.get(at), rep = new Report(), F = readFeatures(engineDir, o.assume, o.lack);
 	const ctx = {
 		rep, T, F, dir: path.resolve(dir), engineDir, dataDir, places: new Map(), units: [], trainers: [], teams: {}, scenes: [], events: new Map(), moulds: new Map(), falls: [],
 		unwritten: new Set(), opts: { ...o, release: !!o.release }, compat: elevCompatible,
