@@ -1,0 +1,20 @@
+place Fern Gym             kind gym, ground LAYOUT_SINNOH_OREBURGH_CITY_GYM
+	badge FERN BADGE
+	door @mat -> Fern Town@door2
+
+	guide @8,14, faces left
+		before badge: "BRACKEN is behind the fence. It opens when you have beaten everyone here."
+		after badge: "Leaves, bugs, and you. What a day!"
+	trainer NORA lass @3,11, faces right, sees 3
+		SUNKERN, BUDEW
+		meet "Do not step on the seedlings!"
+		beaten "They grew faster than I did."
+		talk "Every fern was once a curl."
+	opens @1,9..@11,9 when all beaten, shut like @4,9
+
+	leader BRACKEN sinnoh_gardenia @6,3, faces down
+		TANGELA (Growth, Absorb; holding Oran Berry), ROSELIA (Mega Drain)
+		meet "Forests are patient. Are you?"
+		beaten "You waited for the right moment. Well done."
+		won: "This is yours. Keep it out of the sun." ; badge ; give TM Mega Drain "It drinks what the other one loses."
+		talk "The road to the north is open to you now."

@@ -17,6 +17,7 @@ const SUITES = {
 	'helper_user_test.mjs': "import { overworldSource } from './owsource.mjs'",
 	'unrelated_test.mjs': "nothing to see here",
 	'map_kit_test.mjs': "checks tables and maps",
+	'region_kit_test.mjs': "compiles the sample region",
 	'micasurvivor_dlc_base_unchanged_test.mjs': "golden runs of the base modes",
 	'touchpad_css_test.mjs': "document.querySelector('#t-start')",
 	'fluteui_test.mjs': "S.fluteState",
@@ -97,6 +98,12 @@ const nonSmoke = r => picked(r).filter(s => !SMOKE.includes(s));
 	const K = 'map_kit_test.mjs';
 	for (const f of ['tools/mapkit/lay.py', 'tools/mapkit/sheets/hoenn_general.json', 'tools/mapkit/learned/emerald.json.gz', 'tools/mapkit/examples/KalosGeosenge.json']) A(run([f]).suites.has(K), `${f} selects the map kit's test`);
 	A(!run(['tools/mapkit/README.md']).suites.has(K) && !run(['tools/other/lay.py']).suites.has(K), '...its README alone does not, nor does another tool');
+}
+// a region's places are .txt, and they are source: they select the region kit's test, where other text selects nothing
+{
+	const K = 'region_kit_test.mjs';
+	for (const f of ['tools/regionkit/compile.mjs', 'tools/regionkit/GUIDE.md', 'tools/regionkit/sample/places/Route1.txt', 'tools/regions/KALOS/places/Route1.txt', 'tools/regions/KALOS/names.json']) A(run([f]).suites.has(K), `${f} selects the region kit's test`);
+	A(!run(['tools/other/notes.txt']).suites.has(K) && !run(['Plans/regions/KALOS.md']).suites.has(K), '...other text files do not');
 }
 // core files fall back to the full gate
 {

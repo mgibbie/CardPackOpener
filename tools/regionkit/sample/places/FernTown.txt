@@ -1,0 +1,54 @@
+place Fern Town            kind town
+	fly @square
+	south -> Route 1
+	north -> Route 2       closed until FERN BADGE by OTTO "The bridge is only for people with the FERN BADGE."
+	door @door1 -> room House
+	door @door2 -> Fern Gym@mat
+	use center @door3
+	use mart @door4
+
+	sign @8,11
+		before FERN BADGE: "FERN TOWN. Green all year." "Someone is waiting at the GYM."
+		after FERN BADGE: "FERN TOWN. Green all year." "Home of a new champion of ferns!"
+	sign @12,6 "FERN TOWN GYM. LEADER: BRACKEN. Please wipe your shoes."
+
+	person OTTO keeper @12,2, faces left
+		before FERN BADGE: "I stand here so that nobody falls off the bridge."
+		after FERN BADGE: "A FERN BADGE! Then you know how to fall. Go on."
+	person little_boy @16,8, wanders 1
+		once: "I found this in the grass, and my pockets are full." ; give Great Ball
+		then: "Is it still round?"
+	person sinnoh_aroma_lady @6,14, faces down
+		daily: "The bushes gave too much again. Take some." ; give one of Oran Berry, Pecha Berry, Persim Berry
+		then: "Come back tomorrow. Bushes do not hurry."
+	person CLIFF hiker @18,14, faces left
+		trade BIDOOF for BUNEARY named CLOVER, holding Oran Berry
+	person MILA lass @13,14, faces left
+		before letter found: "I wrote my brother PIP a letter. The wind was faster than he was."
+		after letter found: "He read it three times already."
+	hidden Antidote @2,15
+
+	scene Thanks for the letter    once, on enter by south, after letter found
+		MILA walks beside you
+		MILA "You found it! PIP came running past me and did not even stop."
+		give Super Potion 2 "That is all I have in my bag."
+		MILA goes home
+
+	room House       ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1
+		person mom @7,4, faces left
+			before letter found: "PIP is out on ROUTE 1, looking under every leaf."
+			after letter found: "A letter for him, and he reads it to all of us."
+		read @5,4 "Two cups of tea. Both are cold."
+	room Attic       ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1
+		person old_man_1 @2,4, faces right
+			before tea poured:
+				choose "Which tea shall it be, {player}?" Nettle, Mint, None
+					Nettle: "It stings only once." ; set tea poured
+					Mint: "Cold hands, warm cup." ; set tea poured
+					None: "Then sit, at least."
+			then: "Drink it while it is hot."
+		quiz @6,4 "The clock says: how many leaves has a lucky clover?" Three, *Four, Five
+			right: "Tick. That is right."
+			wrong: "Tock. Count again."
+	on House, Attic:
+		lift @9,1: House@9,2, Attic@9,2
