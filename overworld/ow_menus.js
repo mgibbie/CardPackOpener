@@ -38,7 +38,7 @@ import { replayMenu } from './ow_battletape.js';
 import { KEY_ACTIONS } from './ow_keybinds.js';
 import { levelCapNow, playerRegion } from './ow_progression.js';
 import { gcMenu, vfMenu } from './ow_gamecorner.js';
-import { daycareMenu, daycareOptions, halfParty, halfPartyNeed, moveShop, nameRater, optionsKey, tradeMenu } from './ow_music.js';
+import { daycareMenu, daycareOptions, halfParty, halfPartyNeed, moveShop, nameRater, optionsKey, partyPick, tradeMenu } from './ow_music.js';
 import { OPTION_ACTIONS, OPTION_KEYS, THINGS_TO_DO, cardsMenu, deckSelect, dexMenu, optionsMenu, partyMenu, playerMenu, questMenu, runMenu, startMenu, todoRows, townMap, trade, trainerCard } from './ow_menustate.js';
 import { hasFlyPoint } from './ow_transitions.js';
 import { legendStats, postgameLog, postgameObjective } from './ow_postgame.js';
@@ -102,10 +102,11 @@ export function monRow(id, x, y, w, h, mon, selected, u, note) {
 	}
 	sctx.fillStyle = mon.curHP > 0 ? BUI.C.text : BUI.C.faint;
 	sctx.font = `${Math.round(17 * u)}px m6x11plus, monospace`;
-	sctx.fillText(mon.name, x + h + 6 * u, y + 22 * u);
+	const called = mon.nickname || mon.name;
+	sctx.fillText(called, x + h + 6 * u, y + 22 * u);
 	if (mon.shiny) { // gold star on the party row
 		sctx.fillStyle = BUI.C.gold;
-		sctx.fillText('★', x + h + 8 * u + sctx.measureText(mon.name).width, y + 22 * u);
+		sctx.fillText('★', x + h + 8 * u + sctx.measureText(called).width, y + 22 * u);
 		sctx.fillStyle = mon.curHP > 0 ? BUI.C.text : BUI.C.faint;
 	}
 	sctx.fillStyle = BUI.C.dim;
@@ -766,6 +767,13 @@ export function drawHalfParty(W, H) {
 	if (halfParty.flash) { sctx.fillStyle = BUI.C.accent; sctx.font = `${Math.round(15 * u)}px m6x11plus, monospace`; sctx.fillText(halfParty.flash, 24 * u, H - 18 * u); }
 }
 
+// "Which POKeMON?" (ow_partypick.js); CLOSE is the way out, as X is
+export function drawPartyPick(W, H) {
+	const u = H / 480;
+	menuChrome(W, H, u, partyPick.title, partyPick.prompt);
+	S.party.forEach((m, i) => monRow('pp:' + i, 24 * u, (76 + i * 62) * u, W - 48 * u, 56 * u, m, partyPick.idx === i, u, partyPick.notes[i]));
+}
+
 export function drawOptions(W, H) {
 	const u = H / 480;
 	if (optionsMenu.mode === 'controls') {
@@ -1339,6 +1347,7 @@ export function menuTap(id) {
 	if (kind === 'dc') { daycareMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'dcdep') { daycareMenu.idx = +a; pressKey('z'); return; }
 	if (kind === 'nr') { nameRater.idx = +a; pressKey('z'); return; }
+	if (kind === 'pp') { partyPick.idx = +a; pressKey('z'); return; }
 	if (kind === 'hp3') { halfParty.idx = +a; pressKey('z'); return; }
 	if (kind === 'hp3go') { halfParty.idx = S.party.length; pressKey('z'); return; }
 	if (kind === 'ms') { moveShop.idx = +a; pressKey('z'); return; }

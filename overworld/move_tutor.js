@@ -17,6 +17,7 @@ import { startChoice, MULTI_B_PRESSED } from './choice.js';
 import * as Story from './events.js';
 import { battle, cutscene, dialog } from './ow_core.js';
 import { canLearn } from './ow_menukeys.js';
+import { openPartyPick } from './ow_partypick.js';
 import { S } from './ow_state.js';
 import { saveParty } from './party.js';
 
@@ -64,38 +65,39 @@ export function crystalMoveTutor() {
 	return 'wait';
 }
 
-function pickMon(mid) {
-	const info = battle.data.moves[mid], party = S.party || [];
-	const tag = m => m.moves.some(x => x.id === mid) ? ' (LEARNED)' : canLearn(m, mid) ? '' : ' (NOT ABLE)';
-	startChoice({
-		options: [...party.map(m => (m.nickname || m.name) + tag(m)), 'CANCEL'], ignoreB: false, list: 'MOVE_TUTOR',
-		promptText: `Teach ${info.name} to which POKeMON?`,
+function pickMon(mid, idx = 0) {
+	const info = battle.data.moves[mid];
+	openPartyPick({
+		title: `TEACH ${info.name.toUpperCase()}`, prompt: 'To which POKeMON?   Z chooses  -  X cancels', list: 'MOVE_TUTOR', idx,
+		note: m => m.moves.some(x => x.id === mid) ? 'LEARNED' : canLearn(m, mid) ? 'ABLE' : 'NOT ABLE',
 		onPick: i => {
-			if (i === MULTI_B_PRESSED || i >= party.length) return finish(false);
-			const mon = party[i], name = mon.nickname || mon.name;
-			if (mon.moves.some(x => x.id === mid)) return dialog.open(`${name} already knows ${info.name}.`, () => pickMon(mid));
-			if (!canLearn(mon, mid)) return dialog.open(`${name} can't learn ${info.name}.`, () => pickMon(mid));
-			if (mon.moves.length < 4) {
-				mon.moves.push({ id: mid, name: info.name, pp: info.pp, maxPp: info.pp });
-				saveParty(S.party);
-				return dialog.open(`${name} learned ${info.name}!`, () => finish(true));
-			}
-			pickForget(mon, mid);
+			if (i < 0) return finish(false);
+			const mon = S.party[i], name = mon.nickname || mon.name, again = () => pickMon(mid, i);
+			if (mon.moves.some(x => x.id === mid)) return dialog.open(`${name} already knows ${info.name}.`, again);
+			if (!canLearn(mon, mid)) return dialog.open(`${name} can't learn ${info.name}.`, again);
+			teachMove(mon, mid, () => finish(true), again);
 		},
 	});
 }
 
-function pickForget(mon, mid) {
+/** `mon` learns a move, forgetting one of four for it: `done()` once it knows it, `back()` when you keep the four. */
+export function teachMove(mon, mid, done, back) {
 	const info = battle.data.moves[mid], name = mon.nickname || mon.name;
-	startChoice({
+	const learnt = { id: mid, name: info.name, pp: info.pp, maxPp: info.pp };
+	if (mon.moves.length < 4) {
+		mon.moves.push(learnt);
+		saveParty(S.party);
+		return dialog.open(`${name} learned ${info.name}!`, done);
+	}
+	return startChoice({
 		options: [...mon.moves.map(x => x.name), 'STOP LEARNING'], ignoreB: false, list: 'MOVE_TUTOR_FORGET',
 		promptText: `${name} already knows four moves. Forget which move for ${info.name}?`,
 		onPick: j => {
-			if (j === MULTI_B_PRESSED || j >= mon.moves.length) return dialog.open(`${name} did not learn ${info.name}.`, () => pickMon(mid));
+			if (j === MULTI_B_PRESSED || j >= mon.moves.length) return dialog.open(`${name} did not learn ${info.name}.`, back);
 			const old = mon.moves[j];
-			mon.moves[j] = { id: mid, name: info.name, pp: info.pp, maxPp: info.pp };
+			mon.moves[j] = learnt;
 			saveParty(S.party);
-			dialog.open(`1, 2, and... Poof!\n${name} forgot ${old.name}.\nAnd...\n${name} learned ${info.name}!`, () => finish(true));
+			dialog.open(`1, 2, and... Poof!\n${name} forgot ${old.name}.\nAnd...\n${name} learned ${info.name}!`, done);
 		},
 	});
 }

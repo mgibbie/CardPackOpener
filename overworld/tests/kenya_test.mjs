@@ -109,7 +109,7 @@ try {
 	};
 	// talk, answer every message / yes-no with Z; at the party pick, choose slot `pick`
 	const talk = (pick = 0) => W(async pick => {
-		const O = window.__ow, C = await import('./choice.js');
+		const O = window.__ow, C = await import('./choice.js'), P = O.partyPick;
 		const press = k => dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
 		const seen = []; let picked = false;
 		O.interact();
@@ -117,9 +117,9 @@ try {
 		while (Date.now() - t0 < 15000) {
 			const d = O.dialog.blocking, c = O.cutscene.blocking;
 			if (d && O.dialog.pages) { const p = O.dialog.pages.flat().join(' '); if (seen[seen.length - 1] !== p) seen.push(p); }
-			if (C.choiceMenu.open && C.choiceMenu.list === 'CHECK_POKEMAIL') { picked = true; C.choiceMenu.idx = pick; }
-			if (C.choiceMenu.open || d) press('z');
-			if (!d && !c && !C.choiceMenu.open) { if (++calm >= 15) break; } else calm = 0;
+			if (P.open && P.list === 'CHECK_POKEMAIL') { picked = true; P.idx = pick; }
+			if (C.choiceMenu.open || P.open || d) press('z');
+			if (!d && !c && !C.choiceMenu.open && !P.open) { if (++calm >= 15) break; } else calm = 0;
 			await new Promise(r => setTimeout(r, 40));
 		}
 		return { seen, picked };

@@ -75,6 +75,7 @@ async function session(map, x, y, seedParty, region = 'kanto') {
 		const press = k => dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
 		const t0 = Date.now(); let calm = 0;
 		while (Date.now() - t0 < 15000) {
+			if (O.partyPick.open) return 'menu:' + O.partyPick.list;   // (the party picker, ow_partypick.js)
 			if (C.choiceMenu.open) return 'menu:' + C.choiceMenu.list;
 			const d = O.dialog.blocking, c = O.cutscene.blocking;
 			if (!d && !c) { if (++calm >= 10) return 'idle'; } else calm = 0;
@@ -83,8 +84,8 @@ async function session(map, x, y, seedParty, region = 'kanto') {
 		}
 		return 'timeout';
 	});
-	const menu = () => page.evaluate(async () => { const c = (await import('./choice.js')).choiceMenu; return { open: c.open, options: c.options.slice(), list: c.list }; });
-	const pickIdx = async i => { await page.evaluate(async i => { const c = (await import('./choice.js')).choiceMenu; c.idx = i; }, i); await page.keyboard.press('z'); await sleep(120); };
+	const menu = () => page.evaluate(async () => { const c = (await import('./choice.js')).choiceMenu, p = window.__ow.partyPick; return p.open ? { open: true, options: p.notes.slice(), list: p.list } : { open: c.open, options: c.options.slice(), list: c.list }; });
+	const pickIdx = async i => { await page.evaluate(async i => { const c = (await import('./choice.js')).choiceMenu, p = window.__ow.partyPick; (p.open ? p : c).idx = i; }, i); await page.keyboard.press('z'); await sleep(120); };
 	const talk = async (fx, fy, facing) => { await page.evaluate((x, y, f) => { const P = window.__ow.player; P.tx = x; P.ty = y; P.x = x * 16; P.y = y * 16; P.facing = f; window.__said = []; }, fx, fy, facing); await page.keyboard.press('z'); await sleep(150); return drive(); };
 	const party = () => page.evaluate(() => JSON.parse(localStorage.getItem('magepunk_party_v1')).map(m => ({ s: m.speciesId, moves: m.moves.map(x => x.id) })));
 	const flag = f => page.evaluate(async f => (await import('./events.js')).getFlag(f), f);
@@ -101,8 +102,8 @@ try {
 		const s = await session(ROOM, 5, 5, [mon('rattata', 'RATTATA', ['tackle']), mon('clefairy', 'CLEFAIRY', ['pound', 'growl'])]);
 		let r = await s.talk(5, 5, 'up');
 		let m = await s.menu();
-		A(r === 'menu:MOVE_TUTOR' && m.options.length === 3 && /NOT ABLE/.test(m.options[0]) && !/NOT ABLE/.test(m.options[1]) && m.options[2] === 'CANCEL',
-			'1. the Metronome tutor opens a party pick: RATTATA (NOT ABLE), CLEFAIRY, CANCEL', JSON.stringify({ r, m, said: (await s.said()).slice(0, 200) }));
+		A(r === 'menu:MOVE_TUTOR' && m.options.join() === 'NOT ABLE,ABLE',
+			'1. the Metronome tutor opens a party pick: RATTATA (NOT ABLE), CLEFAIRY (ABLE)', JSON.stringify({ r, m, said: (await s.said()).slice(0, 200) }));
 		await s.pickIdx(0);
 		r = await s.drive();
 		A(r === 'menu:MOVE_TUTOR', '1. a NOT ABLE mon is refused and the pick comes back', r);
@@ -121,7 +122,7 @@ try {
 	{
 		const s = await session(ROOM, 5, 5, [mon('clefairy', 'CLEFAIRY', ['pound'])]);
 		await s.talk(5, 5, 'up');
-		await s.pickIdx(1);   // CANCEL
+		await s.page.keyboard.press('x'); await sleep(120);   // out of the picker
 		await s.drive();
 		const p = await s.party();
 		A(!p[0].moves.includes('metronome') && await s.flag('FLAG_TUTOR_METRONOME') !== true, '2. CANCEL: nothing learned, the flag stays clear', JSON.stringify(p));
