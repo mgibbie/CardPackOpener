@@ -561,19 +561,20 @@ export function tryArrowWarpBump() {
 	enterWarp(w);
 	return true;
 }
-// Loaded with no step to take (past SINNOH): a door whose tile is walled in, or the people of a scene that broke off when
-// the page closed standing all round you. No step means nothing that a step starts, so what lies on the tile happens now:
-// its scene, or else its door.
+// Loaded past SINNOH. Your place is saved as you step on to a tile, before its scene: with the page closed while the scene
+// spoke, you came back beyond whoever was sending you home, and went on past them. So a scene due on your tile plays now.
+// And with no step to take (a door whose tile is walled in, the people of a scene that broke off standing all round you)
+// the tile's door opens by itself, for no step means nothing that a step starts.
 export function freeBoxedIn() {
 	if (S.loading || cutscene.blocking || dialog.blocking || battle.blocking || player.moving || player.surfing) return false;
 	if (!Badges.isExtraRegion(Badges.regionOfMap(world.current?.map?.id))) return false;
+	if (checkCoordTrigger()) return true;
 	const { tx, ty } = player;
 	const open = (x, y) => world.isPassable(x, y) && !world.isSurfable(x, y) && !player.blocked?.(x, y);
 	const way = Object.entries({ up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }).some(([dir, [dx, dy]]) =>
-		(world.isLedge(tx + dx, ty + dy, dir) && open(tx + 2 * dx, ty + 2 * dy))
+		((world.isLedge(tx, ty, dir) || world.isLedge(tx + dx, ty + dy, dir)) && open(tx + 2 * dx, ty + 2 * dy))   // (UNOVA's ledges are jumped from the tile itself)
 		|| (open(tx + dx, ty + dy) && !world.edgeBlocked(tx, ty, dir) && !world.wallBetween(tx, ty, dir) && !world.heightBlocked(tx, ty, dir, player.elev)));
 	if (way) return false;
-	if (checkCoordTrigger()) return true;
 	const w = world.warpAt(tx, ty);
 	if (w) enterWarp(w);
 	return !!w;

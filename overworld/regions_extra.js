@@ -16,8 +16,16 @@ import * as Fly from './flydata.js';
 import { SAILINGS } from './sailings.js';
 
 export const EXTRA_REGIONS = [];
-/** The open ones that have badges: a page each in the badge case. */
-export const badgePages = () => EXTRA_REGIONS.filter(r => r.open && (r.badges || []).length);
+let flagOf = () => false;   // the story's flags
+/** The open ones that have badges: a page each in the badge case, from when you may sail there, or have been. */
+export const badgePages = () => EXTRA_REGIONS.filter(r => r.open && (r.badges || []).length
+	&& (Badges.isChampion(r.after || 'SINNOH') || Badges.isChampion(r.region) || Badges.count(r.region) > 0 || flagOf(r.region + '_BEGUN')));
+/** Whether a friend's visit is no way in to this map: past SINNOH every way on hangs on a badge, and a visit sets you down
+ *  beyond them all. Only that region's Champion, who has been everywhere, may be taken there. -> the region, or null */
+export function shutToVisits(file) {
+	const r = EXTRA_REGIONS.find(e => String(file || '').startsWith(e.stem));
+	return r && !Badges.isChampion(r.region) ? r.region : null;
+}
 
 /** Whether players are let into it: its row says so, and its data is there. */
 export const regionOpen = name => EXTRA_REGIONS.some(r => r.region === name && r.open);
@@ -25,7 +33,7 @@ export const regionOpen = name => EXTRA_REGIONS.some(r => r.region === name && r
 /** Take one row in; `getFlag` reads the story's flags. */
 export function addRegion(row, getFlag) {
 	if (EXTRA_REGIONS.some(r => r.region === row.region) || !Badges.registerRegion(row, getFlag)) return false;
-	EXTRA_REGIONS.push(row);
+	EXTRA_REGIONS.push(row); flagOf = getFlag || flagOf;
 	if (!row.open) return true;
 	if ((row.fly || []).length) Fly.addFlyPage(row);
 	const a = row.arrive;

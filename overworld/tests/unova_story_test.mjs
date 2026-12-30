@@ -9,6 +9,8 @@
 //      row, no way out of a cave over its mouth, a wall between two maps from both sides
 //   7. the HALL OF FAME: UNOVA's Champion, once for each win, and where you wake up
 //   8. a page closed in the middle of a scene and opened again: nothing lost, nobody shut in; and what else the mends hold
+//   9. a choke point after every gym: nobody goes on without that leader's badge, by no way round, not with the page closed
+//      while the scene speaks, nor by a visit to a friend; and no older save is shut in
 // No browser: the whole game boots in node on a stand-in page and runs the real scripts of the real maps.
 //   node overworld/tests/unova_story_test.mjs        (OWDATA_OVER=<folder>: files there are used before overworld/data's)
 import fs from 'fs';
@@ -68,7 +70,9 @@ const { fade } = await import('../ow_fade.js');
 const { HOME_PORT, SAILINGS, captainAt } = await import('../sailings.js');
 const U = await import('../ow_unova.js');
 const { interact } = await import('../ow_input.js');
-const { freeBoxedIn, obstacleHint } = await import('../ow_fieldmoves.js');
+const { freeBoxedIn, obstacleHint, useFieldMove } = await import('../ow_fieldmoves.js');
+const { leaveGuard } = await import('../ow_leaveguard.js');
+const { BLOCKERS } = await import('../blockers.js');
 const { repairSaves } = await import('../ow_progression.js');
 const { LEGENDARY_ENCOUNTERS } = await import('../ow_legendaries.js');
 const { resumeSavedBattle, resumeScriptAfterBattle } = await import('../ow_battleresume.js');
@@ -541,12 +545,13 @@ const LEADERS = { MARLON: ['HumilauGym', 'WAVE'], SHAUNTAL: ['LentimasGym', 'SPO
 	A(!got.length, 'loaded again after the ferry, either way: you stand on the quay, not on the gangway', got);
 }
 {   // what a CHAMPION of KANTO may have in the BAG is not what UNOVA gives
-	for (const it of ['ITEM_S_S_TICKET', 'ITEM_PASS', 'ITEM_LIFT_KEY']) if (!Bag.count(Story.itemId(it))) Bag.addItem(Story.itemId(it), 1);
+	for (const it of ['ITEM_S_S_TICKET', 'ITEM_PASS', 'ITEM_LIFT_KEY', 'ITEM_MEMBERS_CARD']) if (!Bag.count(Story.itemId(it))) Bag.addItem(Story.itemId(it), 1);
 	const got = [];
 	for (const [f, l, no, yes, given] of [['UnovaVirbankPort', 'Un_VirbankPortFerryManScript', 'VirbankPortNoTicketText', 'VirbankPortHaveTicketText', 'EVENT_UNOVA_VIRBANK_COMPLEX_OUTSIDE_FERRY_TICKET'],
 		['UnovaCasteliaPort', 'Un_CasteliaPortFerryManScript', 'CasteliaPortNoTicketText', 'CasteliaPortHaveTicketText', 'EVENT_UNOVA_VIRBANK_COMPLEX_OUTSIDE_FERRY_TICKET'],
 		['UnovaNimbasaSubway', 'Un_NimbasaSubwayOfficerScript', 'NimbasaSubwayNoPassText', 'NimbasaSubwayHavePassText', 'EVENT_UNOVA_GIVEN_NIMBASA_PARK_OUTSIDE_PASS'],
 		['UnovaAspertiaSubway', 'Un_AspertiaSubwayOfficerScript', 'AspertiaSubwayNoPassText', 'AspertiaSubwayHavePassText', 'EVENT_UNOVA_GIVEN_NIMBASA_PARK_OUTSIDE_PASS'],
+		['UnovaShoppingMallNine', 'Un_MallMemberScript', 'MallNotMemberText', 'MallMemberText', 'EVENT_UNOVA_GOT_MEMBERS_CARD'],
 		['UnovaVirbankComplexElevator', 'Un_VirbankComplexElevatorScript', 'VirbankComplexElevatorNoKeyText', null, 'EVENT_UNOVA_GIVEN_VIRBANK_COMPLEX_OUTSIDE_LIFT_KEY']]) {
 		anew(6); U.seedUnova(); await enter(f, player.tx, player.ty); player.hidden = false; await go(); said = [];
 		runScriptLabel(l, null); await go(); if (!heard(no)) got.push([l, 'without it', said]);
@@ -554,7 +559,7 @@ const LEADERS = { MARLON: ['HumilauGym', 'WAVE'], SHAUNTAL: ['LentimasGym', 'SPO
 		if (yes ? !heard(yes) : !menu || heard(no)) got.push([l, 'with it', said]);
 		cutscene.stop(); dialog.pages = null; if (menu) pressKey('x'); player.hidden = false; await go();
 	}
-	A(!got.length, 'the ferry, the TUBELINE and the lift of VIRBANK COMPLEX ask for what UNOVA gave you, not for what you brought', got);
+	A(!got.length, 'the ferry, the TUBELINE, the SHOPPING MALL and the lift of VIRBANK COMPLEX ask for what UNOVA gave you, not for what you brought', got);
 }
 {   // the lead POKeMON, after a door
 	anew(6); U.seedUnova(); await enter('UnovaHumilauPokecenter1F', 5, 5); await go(); setFollowerSpecies('pikachu');
@@ -583,6 +588,17 @@ const LEADERS = { MARLON: ['HumilauGym', 'WAVE'], SHAUNTAL: ['LentimasGym', 'SPO
 	A(old.join() === 'false,false', 'the site has the new code and the old data: no ship sails to UNOVA', old);
 	A(now.join() === 'true,true', "...and with the captain's script in the data it does", now);
 }
+{   // ...and the music table in the browser can be a day older than UNOVA
+	const { bgmTick } = await import('../ow_music.js'), Music = await import('../ow_music.js'), net = globalThis.fetch, asked = [];
+	const old = Object.fromEntries(Object.entries(Music.musicMap).filter(([k]) => !/^MAP_UNOVA/.test(k)));
+	for (const k of Object.keys(Music.musicMap)) if (!(k in old)) delete Music.musicMap[k];
+	globalThis.fetch = async (u, o) => { if (/music_map/.test(String(u))) asked.push(String(u)); return net(u, o); };
+	await enter('SSAnne_Exterior'); await go(); bgmTick(); const before = asked.length;
+	await enter('UnovaHumilauCity', 9, 16); await go(); for (let i = 0; i < 100 && !Music.musicMap.MAP_UNOVA_HUMILAU_CITY; i++) await sleep(5);
+	for (let i = 0; i < 5; i++) { bgmTick(); await sleep(2); }
+	globalThis.fetch = net;
+	A(before === 0 && asked.length === 1 && /\?r=\d+$/.test(asked[0]) && !!Music.musicMap.MAP_UNOVA_HUMILAU_CITY && Music.musicMap.MAP_PALLET_TOWN, 'a browser that kept the music table from before UNOVA asks for it again there, once, past what it kept: UNOVA has its music', [before, asked, Music.musicMap.MAP_UNOVA_HUMILAU_CITY]);
+}
 {   // our words for the source's slips
 	const slips = /\b(PLAMSA|TRANSCIEVER|knowledgable|aready|TOUNAMENT|contruction|EMPOREUM|artifical|irresistable|renowed|FLOCESSY|comptible|clowining)\b|lab om|\b(I'll be)\s+\2\b/, bad = Object.entries(STR).filter(([, t]) => slips.test(t)).map(([k]) => k);
 	A(Object.keys(STR).length > 1000 && !bad.length, 'no line of UNOVA has one of the slips we know of', bad);
@@ -590,6 +606,247 @@ const LEADERS = { MARLON: ['HumilauGym', 'WAVE'], SHAUNTAL: ['LentimasGym', 'SPO
 	A(guru.every(n => +n === PC_BOX_CAP), 'what they say about the BOXES in UNDELLA TOWN is so', guru);
 	const clay = ['2ndDraw', '3rdDraw', '2ndSemi', 'FinalRound'].filter(k => !/CHAMPION \{PLAYER\}/.test(STR[`Un_Text_PwtBackRoomClay${k}Text`]));
 	A(!clay.length, 'CLAY calls you what you are, at every draw', clay);
+}
+
+// ===== 9. a choke point after every gym: nobody goes on without that leader's badge (owner, 2026-12-29) =====
+const PATH = ['MARLON', 'SHAUNTAL', 'BURGH', 'ROXIE', 'CHEREN', 'CILAN', 'SKYLA', 'DRAYDEN'], badgeOf = leader => LEADERS[leader][1];
+const LIFTKEY = 'EVENT_UNOVA_GIVEN_VIRBANK_COMPLEX_OUTSIDE_LIFT_KEY', BRIDGE = 'VAR_SCENE_UnovaCasteliaBridgeGate', TOWER = 'EVENT_UNOVA_FINISHED_DRAGONSPIRAL_TOWER';
+const beat = leader => { Story.setFlag('EVENT_UNOVA_BEAT_' + leader); Story.setFlag(`ENGINE_UNOVA_${badgeOf(leader)}BADGE`); };
+/** a champion of other regions in UNOVA: a team that knows every field move, the older regions' items, and the badges of the first n leaders */
+function visitor(n) {
+	anew(6); localStorage.removeItem('magepunk_badges_v1'); Badges._reset(); U.seedUnova();
+	for (const id of ['cut', 'surf', 'waterfall', 'strength']) S.party[0].moves.push({ id, name: id, pp: 15 });
+	for (const it of ['ITEM_S_S_TICKET', 'ITEM_PASS', 'ITEM_LIFT_KEY', 'ITEM_MEMBERS_CARD']) if (!Bag.count(Story.itemId(it))) Bag.addItem(Story.itemId(it), 1);
+	PATH.slice(0, n).forEach(beat);
+	player.surfing = player.biking = false; player.hidden = false; said = [];
+}
+const WAYS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+/** Every tile of this map you come to from where you stand, by the game's own step; and by CUT, SURF and WATERFALL as far as the badges go.
+ *  In doubt it lets you by: whatever can be moved (a boulder, a ball) is out of the way, and the stairs from one part of the map to another
+ *  are taken. Tiles in `stops` send you back, so nothing is reached over them. */
+function roam(stops = []) {
+	const can = hm => !Badges.badgeWanted('UNOVA', hm), M = world.current.map, been = new Set(), all = new Set(), todo = [];
+	const shut = new Set(stops.map(String)), hooks = {};
+	for (const h of ['onBump', 'onHop', 'onBlockedCracked', 'onTooSteep', 'onNeedsBike']) { hooks[h] = player[h]; player[h] = null; }
+	const balls = items.balls; items.balls = [];
+	for (const o of [...items.fieldObjs]) if (o.kind === 'boulder') items.removeFieldObj(o);
+	const add = (x, y, surf) => {
+		const k = [x, y, !!surf, player.elev].join(); if (shut.has(x + ',' + y) || been.has(k)) return;
+		been.add(k); all.add(x + ',' + y); todo.push([x, y, !!surf, player.elev]);
+	};
+	const from = [player.tx, player.ty]; add(...from, player.surfing);
+	for (const [x, y, surf, elev] of todo) {
+		const put = () => { player.setTile(x, y); player.surfing = surf; player.elev = elev; player.biking = false; };
+		const w = world.warpAt(x, y); if (w?.dest_map === M.id) { const to = M.warp_events[+w.dest_warp_id]; if (to) { player.elev = 0; add(+to.x, +to.y, false); } }
+		for (const [dir, [dx, dy]] of Object.entries(WAYS)) {
+			put(); player.tryMove(dir);
+			if (player.moving) { player.moving = false; player.updateElevation(); add(player.tx, player.ty, player.surfing && world.isSurfable(player.tx, player.ty)); continue; }
+			let nx = x + dx, ny = y + dy;
+			if (!surf && can('surf') && world.isSurfable(nx, ny)) add(nx, ny, true);
+			if (can('cut') && items.fieldObjAt(nx, ny)?.kind === 'cut') add(nx, ny, false);
+			if (surf && can('waterfall') && world.behaviorAt(nx, ny) === 0x13) { while (world.behaviorAt(nx, ny) === 0x13) { nx += dx; ny += dy; } add(nx, ny, world.isSurfable(nx, ny)); }
+		}
+	}
+	Object.assign(player, hooks); items.balls = balls; player.surfing = false; player.setTile(...from);
+	return all;
+}
+/** ...and again from every tile whose scene moves the map itself (a bridge up or down), once that has been played */
+async function roamAll(stops) {
+	const all = roam(stops), done = new Set(), f = world.current.name;
+	for (;;) {
+		const e = (world.current.map.coord_events || []).find(c => all.has(c.x + ',' + c.y) && !done.has(c.x + ',' + c.y) && scripts[f][c.script]?.some(o => o.op === 'changeblock'));
+		if (!e) return all;
+		done.add(e.x + ',' + e.y); player.setTile(+e.x, +e.y); runScriptLabel(e.script, null); await go(); for (const k of roam(stops)) all.add(k);
+	}
+}
+const CASE = (l, f, from, to, more) => ({ l, f: 'Unova' + f, from, to: [to].flat().map(t => 'MAP_UNOVA_' + t), stops: [], ...more });
+const CHOKES = [
+	CASE('MARLON', 'UndellaTown', [25, 8], 'REVERSAL_MOUNTAIN_B1F', { stops: [[4, 9]], before: () => Story.setVar('VAR_SCENE_UnovaUndellaTown', 1) }),
+	CASE('SHAUNTAL', 'LostlornForest', [36, 5], 'ROUTE_16_LOSTLORN_GATE', { move: ['cut', 14, 10, 'up'] }),
+	CASE('BURGH', 'NimbasaParkOutside', [4, 9], ['NIMBASA_PARK_COASTER_ROOM', 'NIMBASA_PARK_RUNWAY'], { stops: [[7, 9]],
+		opens: async () => { Story.setVar('VAR_SCENE_UnovaCasteliaCityStreets', 1); await enter('UnovaCasteliaCityStreets', 4, 16); runScriptLabel('Un_CherenAppears', null); await go(); } }),
+	CASE('CHEREN', 'CasteliaBridgeGate', [2, 6], 'SKYARROW_BRIDGE', { stops: [[6, 3], [6, 4]] }),
+	CASE('CILAN', 'Route1', [20, 2], 'ROUTE_1_R_17_GATE', { move: ['surf', null] }),
+	CASE('CILAN', 'Route17', [38, 28], 'P2_LAB_ENTRANCE', { move: ['surf', null] }),
+	CASE('SKYLA', 'SeasideCaveB1F', [13, 12], 'SEASIDE_CAVE_B2F', { move: ['waterfall', 13, 8, 'up'] }),
+	CASE('DRAYDEN', 'Route23West', [64, 10], 'VICTORY_ROAD_ENTRANCE_SOUTH_RIGHT', { stops: [[52, 4], [53, 4]] }),
+];
+{   // held by what stands there: the tiles that send you back, the moves that are refused; and with the badge, open
+	const past = [], shut = [], round = [], none = [];
+	for (const c of CHOKES) {
+		const n = PATH.indexOf(c.l), at = async k => { visitor(k); c.before?.(); if (k > n) await c.opens?.(); await enter(c.f, ...c.from); await go(); said = []; };
+		const ends = () => world.current.map.warp_events.filter(w => c.to.includes(w.dest_map)).map(w => w.x + ',' + w.y);
+		// a step on to it, from every side you can come from; twice, for the second time is another
+		const tread = async (k, x, y) => {
+			await at(k); const near = roam(c.stops), out = [];
+			for (const [dir, [dx, dy]] of Object.entries(WAYS)) if (near.has((x - dx) + ',' + (y - dy))) for (let i = 0; i < 2; i++) {
+				await at(k); player.setTile(x - dx, y - dy); player.tryMove(dir); if (!player.moving) continue; player.setTile(x - dx, y - dy);
+				for (let j = 0; j <= i; j++) { if (world.current.name !== c.f) break; player.setTile(x - dx, y - dy); await step(dir); }
+				out.push(world.current.name === c.f && near.has(player.tx + ',' + player.ty) && !(player.tx === x && player.ty === y));
+			}
+			return out;
+		};
+		for (const [x, y] of c.stops) {
+			const a = await tread(n, x, y), b = await tread(n + 1, x, y);
+			if (!a.length || a.includes(false)) past.push([c.l, c.f, x, y, a]);
+			if (!b.length || b.includes(true)) shut.push([c.l, c.f, x, y, b]);
+		}
+		if (c.move) for (const k of [n, n + 1]) {
+			let [hm, x, y, dir] = c.move; await at(k);
+			if (x == null) for (const t of roam()) { const [a, b] = t.split(',').map(Number); dir = Object.keys(WAYS).find(d => world.isSurfable(a + WAYS[d][0], b + WAYS[d][1]) && !world.isSurfable(a, b)); if (dir) { x = a; y = b; break; } }
+			await at(k); player.setTile(x, y); player.facing = dir; const [fx, fy] = [x + WAYS[dir][0], y + WAYS[dir][1]], tree = () => items.fieldObjAt(fx, fy)?.kind === 'cut';
+			const had = hm === 'cut' ? tree() : hm === 'surf' ? world.isSurfable(fx, fy) : player.surfing && world.behaviorAt(fx, fy) === 0x13;
+			useFieldMove(hm, S.party[0]); await go();
+			const did = hm === 'cut' ? !tree() : hm === 'surf' ? player.surfing : player.ty < 6, told = said.some(s => norm(s).includes('until you have the ' + badgeOf(c.l)) || /until you have the/i.test(s) && s.toUpperCase().includes(badgeOf(c.l)));
+			if (!had) none.push([c.l, c.f, hm, x, y, dir]); if (k === n && (did || !told)) past.push([c.l, c.f, hm, x, y, said]); if (k > n && !did) shut.push([c.l, c.f, hm, x, y, said]);
+		}
+		await at(n); const r = await roamAll(c.stops), over = ends().filter(k => r.has(k)); if (over.length || r.size < 5 || !ends().length) round.push([c.l, c.f, r.size, over]);
+		await at(n + 1); const o = await roamAll([]); if (!ends().some(k => o.has(k))) none.push([c.l, c.f, 'never', o.size]);
+		if (process.env.SHOW) console.log(c.l, c.f, r.size, '->', o.size, ends().join(' '));
+	}
+	// the page closed while the scene speaks, and opened again: your place was saved on the tile itself
+	const slipped = [], silent = [], leaves = [];
+	for (const c of CHOKES) for (const [x, y] of c.stops) for (const [dir, [dx, dy]] of Object.entries(WAYS)) for (const late of [false, true]) {
+		const n = PATH.indexOf(c.l), at = async () => { visitor(n); c.before?.(); await enter(c.f, ...c.from); await go(); };
+		await at(); const near = roam(c.stops); if (!near.has((x - dx) + ',' + (y - dy))) continue;
+		player.setTile(x - dx, y - dy); player.tryMove(dir); if (!player.moving) continue;
+		for (let i = 0; i < 80 && player.moving; i++) player.update(0.05, null, false);
+		if (!await until(() => cutscene.blocking && (!late || dialog.blocking))) { silent.push([c.l, x, y, dir]); continue; }
+		if (leaveGuard().state !== 'block') leaves.push([c.l, x, y]);
+		const r = await reload(), here = r[1] + ',' + r[2];
+		if (r[0] !== c.f || !near.has(here) || c.stops.some(s => s.join() === here)) slipped.push([c.l, dir, late, r]);
+	}
+	A(!silent.length && !slipped.length, '...and with the page closed while it speaks, and opened again, you are still before it', [silent, slipped]);
+	A(!leaves.length, '...nor does the Games switcher take you away from it', leaves);
+	A(!past.length, "a leader's way on is shut without their badge: the tile sends you back, the move is refused, whatever you brought and however often you try", past);
+	A(!shut.length, '...and with it, it is open', shut);
+	A(!round.length, '...with no way round on that map, by land or by water', round);
+	A(!none.length, '...and it is the way: with the badge you come through', none);
+}
+{   // a visit to a friend is no way past them either
+	const { savePos } = await import('../ow_input.js'), { applyFriends, visitWorld, leaveVisit } = await import('../ow_pvp.js'), { hasFlyPoint } = await import('../ow_transitions.js'), places = await import('../ow_places.js'), { healPoint } = places;
+	const net = globalThis.fetch; let there;
+	globalThis.fetch = async (u, o) => /api\/mp/.test(String(u)) ? new Response(JSON.stringify({ ok: true, presence: there, friends: [] })) : net(u, o);
+	const CITY = 'MAP_UNOVA_OPELUCID_CITY', f = { username: 'f' };
+	const all = () => JSON.stringify([world.current.name, player.tx, player.ty, safeLoad('magepunk_pos_v1', null), safeLoad('magepunk_flypoints', []), healPoint(), JSON.parse(localStorage.getItem('magepunk_story')), S.visiting, world.lastWarpSource, S.dynamicWarp, places.lastOutdoor]);
+	const home = async () => { visitor(0); await enter('UnovaHumilauCity', 9, 16); await go(); if (hasFlyPoint(CITY)) throw new Error('OPELUCID CITY is known already'); return all(); };
+	const odd1 = [];
+	for (const [map, x, y] of [['UnovaOpelucidCity', 33, 25], ['UnovaOpelucidPokecenter1F', 5, 5]]) {
+		there = { map, x, y }; const before = await home(); await visitWorld(f); const told = said.some(s => /f is in UNOVA/.test(s)); await go();
+		if (S.visiting) { await leaveVisit(); await go(); }
+		if (all() !== before || !told || hasFlyPoint(CITY)) odd1.push([map, told, all().slice(0, 300)]);
+	}
+	A(!odd1.length, 'a friend is in OPELUCID CITY: without the crown of UNOVA you are not taken there, and nothing of your save changes', odd1);
+	// from a friend's world in an older region, on whose heels you would come to UNOVA
+	const old = [], EON = 'magepunk_flypoints';
+	for (const how of ['follow', 'exit', 'closed']) {
+		await enter('PalletTown', 8, 12); await go(); visitor(0); localStorage.setItem(EON, '["MAP_PALLET_TOWN"]');
+		await enter('UnovaHumilauPokecenter1F', 5, 5); await go(); if (hasFlyPoint('MAP_CERULEAN_CITY')) old.push([how, 'CERULEAN CITY is known already']);
+		world.lastWarpSource = { map: 'MAP_UNOVA_HUMILAU_CITY', warp: 1 }; S.dynamicWarp = { map: 'MAP_UNOVA_HUMILAU_CITY', x: 9, y: 16 }; savePos(); const before = all();
+		there = { map: 'CeruleanCity', x: 22, y: 20 }; await visitWorld(f); await go(); places.noteOutdoor();   // (where an ESCAPE ROPE goes)
+		await applyFriends({ friends: [{ username: 'f', online: true, map: 'CeruleanCity_PokemonCenter_1F', x: 7, y: 5 }] }); await go(); S.friends = [];
+		world.lastWarpSource = { map: 'MAP_CERULEAN_CITY', warp: 0 }; S.dynamicWarp = null;   // (in by a door, there)
+		const visit = [world.current.name, S.visiting?.username].join(); places.noteHealPoint(); savePos();
+		if (how === 'follow') { said = []; await applyFriends({ friends: [{ username: 'f', online: true, map: 'UnovaOpelucidCity', x: 33, y: 25 }] }); await go(); S.friends = []; if (!said.some(s => /went on to UNOVA/.test(s))) old.push([how, said]); }
+		if (how === 'exit') await leaveVisit();
+		if (how === 'closed') { S.visiting = null; await reload(); ({ back: world.lastWarpSource, dyn: S.dynamicWarp } = safeLoad('magepunk_pos_v1', null)); }   // (a new page knows only what was saved)
+		await go(); if (visit !== 'CeruleanCity_PokemonCenter_1F,f' || all() !== before) old.push([how, visit, all().split(',').filter(x => !before.includes(x)), before.split(',').filter(x => !all().includes(x))]);
+	}
+	A(!old.length, "after a visit you stand where you were, by EXIT, by a friend who goes on to UNOVA and with the page closed; the place you wake up and the places you fly to are your own, and so are the doors that lead back", old);
+	visitor(8); Badges.crown('UNOVA'); there = { map: 'UnovaOpelucidCity', x: 33, y: 25 }; await enter('UnovaHumilauCity', 9, 16); await go();
+	await visitWorld(f); await go(); const champ = [world.current.name, S.visiting?.username].join(); await leaveVisit(); await go();
+	A(champ === 'UnovaOpelucidCity,f' && world.current.name === 'UnovaHumilauCity' && !S.visiting, "UNOVA's Champion is taken there, and home again", [champ, world.current.name]);
+	there = { map: 'NoSuchPlace', x: 1, y: 1 }; const w = console.warn; console.warn = () => {}; await visitWorld(f); await go(); console.warn = w;
+	const save1 = safeLoad('magepunk_pos_v1', null); player.setTile(10, 16); savePos(); const save2 = safeLoad('magepunk_pos_v1', null);
+	A(!S.visiting && world.current.name === 'UnovaHumilauCity' && save2.x === 10 && save1.x !== 10, 'a friend whose map does not load: you stay, and your steps are still saved', [S.visiting, world.current.name, save1, save2]);
+	localStorage.removeItem('magepunk_badges_v1'); Badges._reset();
+	globalThis.fetch = net;
+}
+{   // the move itself asks for its own badge, not for so many
+	visitor(5); beat('SKYLA'); await enter('UnovaRoute17', 38, 28); await go();
+	let spot = null; for (const t of roam()) { const [a, b] = t.split(',').map(Number), d = Object.keys(WAYS).find(k => world.isSurfable(a + WAYS[k][0], b + WAYS[k][1]) && !world.isSurfable(a, b)); if (d) { spot = [a, b, d]; break; } }
+	const surf = async () => { player.surfing = false; player.setTile(spot[0], spot[1]); player.facing = spot[2]; said = []; useFieldMove('surf', S.party[0]); await go(); const on = player.surfing; player.surfing = false; return [on, said.some(s => /until you have the garnish/i.test(norm(s)))].join(); };
+	const guard = async () => { const M = world.current.map.id, was = BLOCKERS[M]; BLOCKERS[M] = [{ id: 'test', cond: { hm: 'surf' }, sprite: { kind: 'person', img: 'gym_guy' }, tx: 1, ty: 1, solid: [[1, 1]], msg: '' }]; blockers.loadForMap(); const on = blockers.blocks(1, 1); if (was) BLOCKERS[M] = was; else delete BLOCKERS[M]; blockers.loadForMap(); return !!on; };
+	const six = Badges.count('UNOVA'), no = [await surf(), await guard()].join(); beat('CILAN'); const yes = [await surf(), await guard()].join();
+	A(spot && six === 6 && no === 'false,true,true' && yes === 'true,false,false', 'six badges of UNOVA, and not the GARNISHBADGE: SURF is refused and names it, and whoever stands there till you can SURF stays; with it the water is yours', [spot, six, no, yes]);
+}
+{   // a way out over a ledge is a way out
+	const MAP = 'UnovaSeasideCave1F'; visitor(8); await enter(MAP, 5, 30); await go();
+	const L = world.current.layout, free = (x, y) => world.isPassable(x, y) && !world.isSurfable(x, y); let at = null;
+	for (let y = 1; y < L.height - 2 && !at; y++) for (let x = 1; x < L.width - 1 && !at; x++) if (free(x, y) && !free(x, y + 1) && free(x, y + 2) && world.isLedge(x, y, 'down') && !world.warpAt(x, y)) at = [x, y];
+	const blocked = player.blocked, warpAt = world.warpAt, door = world.current.map.warp_events[0];
+	const boxed = async land => { player.setTile(...at); player.blocked = (x, y) => !(land && x === at[0] && y === at[1] + 2); world.warpAt = (x, y) => x === at[0] && y === at[1] ? door : null; let r; try { r = freeBoxedIn(); } finally { player.blocked = blocked; world.warpAt = warpAt; } await go(); for (let i = 0; i < 100 && S.loading; i++) await sleep(5); return [r, world.current.name === MAP].join(); };
+	player.setTile(...at); player.tryMove('down'); const hop = player.moveOutcome; player.moving = false;
+	const jump = at && await boxed(true), shut = at && await boxed(false);
+	A(hop === 'hop' && jump === 'false,true' && shut === 'true,false', 'opened again on a tile whose only way out is a jump down a ledge, you stay; with that shut as well its door opens', [at, hop, jump, shut]);
+}
+{   // ROXIE's: the key to the lift
+	const YARD = 'UnovaVirbankComplexOutside', LIFT = 'UnovaVirbankComplexElevator', KEY = 'liftkey', cheren = () => seen('VIRBANKCOMPLEXOUTSIDE_CHEREN');
+	const word = async () => { player.setTile(5, 31); player.facing = 'up'; said = []; await interact(); await go(); };
+	const lift = async () => { await enter(LIFT, 2, 2); await go(); said = []; runScriptLabel('Un_VirbankComplexElevatorScript', null); await until(() => !cutscene.blocking || canvasMenuOpen()); const menu = canvasMenuOpen(); cutscene.stop(); dialog.pages = null; if (menu) pressKey('x'); await go(); return [menu, heard('VirbankComplexElevatorNoKeyText')].join(); };
+	visitor(3); await enter(YARD, 15, 5); await go();
+	const n0 = Bag.count(KEY), got = [];
+	for (let i = 0; i < 2; i++) { await word(); got.push([heard('ComplexCherenBadgeFirstText'), flag(LIFTKEY), Bag.count(KEY) - n0, !!cheren(), cheren()?.tx, cheren()?.ty].join()); }
+	A(n0 > 0 && got.every(g => g === 'true,false,0,true,5,30'), "CHEREN keeps the LIFT KEY as long as you have no TOXICBADGE: he says so, as often as you ask, and stays where he stands", got);
+	const no = await lift(); A(no === 'false,true', "...and the lift does not go, whatever key you brought", no);
+	beat('ROXIE'); await enter(YARD, 15, 5); await go(); await word();
+	const then = [heard('ComplexCherenBadgeFirstText'), flag(LIFTKEY), Bag.count(KEY) - n0, !!cheren()].join(), up = await lift();
+	await enter(YARD, 15, 5); await go();
+	A(then === 'false,true,1,false' && up === 'true,false' && !cheren(), '...with the badge he gives it to you, goes, and the lift takes you down, though you asked him before', [then, up, !!cheren()]);
+	// the floors below have no other door
+	const FLOOR = /^MAP_UNOVA_VIRBANK_COMPLEX_B\dF$/, doors = [];
+	for (const f of FILES) {
+		const m = J(`maps/${f}_map.json`); if (FLOOR.test(m.id)) continue;
+		if ((m.warp_events || []).some(w => FLOOR.test(w.dest_map)) || (m.connections || []).some(c => FLOOR.test(c.map))) doors.push(f);
+		if (Object.entries(scripts[f] || {}).some(([l, ops]) => Array.isArray(ops) && ops.some(o => FLOOR.test(o.map || '')) && !(f === LIFT && /^Un_VirbankComplexElevatorScript\.__floor/.test(l)))) doors.push(f + ' script');
+	}
+	A(!doors.length, '...and the lift is the only way down', doors);
+	// a save that has the key from before
+	visitor(3); Story.setFlag(LIFTKEY); await enter(YARD, 15, 5); await go(); const here = !!cheren(), n1 = Bag.count(KEY); await word();
+	const old = [here, heard('ComplexCherenBadgeFirstText'), !!cheren(), Bag.count(KEY) - n1, flag(LIFTKEY)].join(), goes = await lift();
+	A(old === 'true,false,false,0,true' && goes === 'true,false', '...and a save that has the LIFT KEY without the badge keeps it: CHEREN goes on his way, the lift goes', [old, goes]);
+	await enter('UnovaVirbankComplexB1F', 7, 1); await go(); const below = await reload();
+	A(below[0] === 'UnovaVirbankComplexB1F' && roam().has('7,0') && await lift() === 'true,false', '...and is not shut in below', below);
+}
+{   // CHEREN's: the bridge
+	const GATE = 'UnovaCasteliaBridgeGate', due = () => String(V('VAR_UNOVA_CALL') || '');
+	const cross = async (x, y, dir = 'right') => { await enter(GATE, dir === 'right' ? x - 1 : x + 1, y); await go(); await step(dir); return [player.tx, player.ty].join(); };
+	const ask = async () => { said = []; S.mapScripts = { ...S.mapScripts, ...J('scripts/UnovaCalls.json') }; S.mapStrings = { ...S.mapStrings, ...J('strings/UnovaCalls.json') }; runScriptLabel('Un_BiancaPhoneCalleeScript', null); await go(); return [heard('BiancaPhoneAspertiaGymText'), heard('BiancaPhoneNuvemaText')].join(); };
+	visitor(4); Story.setFlag(LIFTKEY); await enter('UnovaVirbankComplexB1F', 9, 9); await go(); fights = [];
+	runScriptLabel('Un_VirbankComplexBroniusScript', null); await go();
+	const beaten = flag('EVENT_UNOVA_BEAT_VIRBANK_COMPLEX_BRONIUS') && fights.length === 1, call = due(), back = [await cross(6, 3), await cross(6, 4), await cross(6, 3)], says = await ask();
+	A(beaten && !call && back.join(' ') === '5,3 5,4 5,3', 'BRONIUS beaten: no call, and SKYARROW BRIDGE is shut as before', [beaten, call, back]);
+	A(says === 'true,false', '...and BIANCA, when you ring her, says that CHEREN waits for you', [says, said]);
+	await enter('UnovaAspertiaGym', player.tx, player.ty); player.hidden = false; await go(); runScriptLabel('Un_AspertiaGymCherenScript', null);
+	const told = await until(() => dialog.blocking && heard('ReceivedBasicBadgeText')); cutscene.stop(); dialog.pages = null;   // the page closes on `received the badge`
+	A(told && due() === 'BIANCA_VIRBANK', "...and with CHEREN's badge her call about the bridge is due, whenever the page closes", [told, due()]);
+	await enter('UnovaRoute20', 20, 10); await go();
+	const rung = []; for (let i = 0; i < 60; i++) { if (U.checkUnovaCall() || cutscene.blocking) { rung.push(S.lastScriptLabel); await go(); } else if (!due()) break; await sleep(10); }
+	for (let i = 0; i < 5; i++) { if (U.checkUnovaCall()) rung.push('again'); await sleep(10); }
+	const v = V(BRIDGE), free = [await cross(6, 3), await cross(6, 4)], now = await ask();
+	A(rung.join() === 'Un_Call_BIANCA_VIRBANK' && v === 1 && free.join(' ') === '6,3 6,4', '...it rings once, and both tiles let you by', [rung, v, free]);
+	A(now === 'false,true', '...and from then on she sends you to the bridge and NUVEMA TOWN', [now, said]);
+	// the call lost
+	visitor(5); const lost = [V(BRIDGE), due()], way = [await cross(6, 3), await cross(6, 4)];
+	A(!lost[0] && !lost[1] && way.join(' ') === '6,3 6,4', 'the BASICBADGE opens the bridge, whatever became of the call', [lost, way]);
+	// a save from before that is past it without the badge
+	visitor(4); Story.setVar(BRIDGE, 1); await enter('UnovaSkyarrowBridge', 20, 5); await go(); const on = [world.current.name, player.tx, player.ty].join(), again = (await reload()).join();
+	const ways = [await cross(6, 3, 'left'), await cross(6, 4, 'left'), await cross(6, 3), await cross(6, 4)];
+	A(on === again && ways.join(' ') === '6,3 6,4 6,3 6,4', 'a save that is over the bridge without the BASICBADGE stays there, and goes both ways', [on, again, ways]);
+	visitor(4); const home = [await cross(6, 3, 'left'), await cross(6, 4, 'left')]; await enter(GATE, 7, 13); await go(); const all = roam([]);
+	A(home.join(' ') === '5,3 5,4' && all.has('2,7'), '...and if it never heard the call, the officers only send it on to CASTELIA CITY', [home, all.size]);
+}
+{   // DRAYDEN's own door: IRIS
+	const CITY = 'UnovaOpelucidCity', IRIS = 'EVENT_UNOVA_OPELUCID_CITY_IRIS', SCENE = 'VAR_SCENE_UnovaOpelucidCity', at = () => { const o = seen('OPELUCIDCITY_IRIS'); return o ? [o.tx, o.ty].join() : 'gone'; };
+	visitor(7); await enter(CITY, 48, 26); await go();
+	const first = at(), r = roam();   // (nobody has welcomed you yet; FLY would set you down W of that line)
+	A(first === '17,6' && r.has('16,7') && !r.has('17,5') && !V(SCENE), "IRIS stands before DRAYDEN's gym from your first step into OPELUCID CITY", [first, r.size, r.has('17,5')]);
+	const line = [40, 26]; player.setTile(41, 26); const met = await step('left'), after = at();
+	A(met[1] === 'Un_OpelucidCityIrisScript2' && V(SCENE) === 1 && after === '17,6' && !roam().has('17,5'), '...she still welcomes you, and goes back to it', [met, V(SCENE), after]);
+	visitor(7); Story.setFlag(TOWER); Story.setFlag(IRIS); await enter(CITY, 48, 26); await go(); player.setTile(line[0] + 1, line[1]); const past = await step('left');
+	A(!past[1] && past[3] === 40 && at() === 'gone' && roam().has('17,5'), 'DRAGONSPIRAL TOWER done before you met her here: no welcome any more, and the gym is open', [past, at()]);
+	visitor(7); Story.setFlag(TOWER); Story.clearFlag(IRIS); Story.setVar(SCENE, 1); await enter(CITY, 33, 25); await go();
+	A(at() === 'gone' && roam().has('17,5'), '...and a save that she had shut out of the gym for good has it open the next time it comes', at());
 }
 
 A(!odd.length, 'nothing went wrong behind the scenes', odd.slice(0, 6));

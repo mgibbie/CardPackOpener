@@ -29,7 +29,7 @@ WORDS = {'DragonspiralTower1FDraydenText': ('PLAMSA', 'PLASMA'), 'BiancaPhoneP2L
          'BikerR4BeatenText': ('comptible', 'compatible'), 'HarlequinR7NorthBeatenText': ('clowining', 'clowning')}
 # what a visitor from KANTO may have in the BAG already: here it counts once UNOVA has given its own. Item -> the flag of that
 HANDED = {'ITEM_S_S_TICKET': 'EVENT_UNOVA_VIRBANK_COMPLEX_OUTSIDE_FERRY_TICKET', 'ITEM_PASS': 'EVENT_UNOVA_GIVEN_NIMBASA_PARK_OUTSIDE_PASS',
-          'ITEM_LIFT_KEY': 'EVENT_UNOVA_GIVEN_VIRBANK_COMPLEX_OUTSIDE_LIFT_KEY'}
+          'ITEM_LIFT_KEY': 'EVENT_UNOVA_GIVEN_VIRBANK_COMPLEX_OUTSIDE_LIFT_KEY', 'ITEM_MEMBERS_CARD': 'EVENT_UNOVA_GOT_MEMBERS_CARD'}
 
 END = {'op': 'end'}
 
@@ -44,13 +44,11 @@ def special(name, **k): return dict({'op': 'special', 'name': name}, **k)
 def if_flag(f, state, label, kind='goto'): return {'op': 'branch', 'kind': kind, 'cond': {'flag': f, 'state': state}, 'label': label}
 def if_var(v, how, n, label, kind='goto'): return {'op': 'branch', 'kind': kind, 'cond': {'var': v, 'cmp': how, 'value': n}, 'label': label}
 def walk(who, *steps): return {'op': 'move', 'who': who, 'steps': [{'dir': d, 'mode': 'walk'} for d in steps]}
+def badge(b): return f'ENGINE_UNOVA_{b}BADGE'
 
 
-def lay_over(name, mp, head, W, scene, say):
-    """the scenes of map `name`, once they are written; `scene` = the map's scene variable, `say` reports what is not as it was"""
-    todo = {'HumilauCity': humilau, 'MarlonsHouse': starter, 'PlayersHouse1F': host, 'ChampionsRoom': champion,
-            'AspertiaCity': aspertia, 'MembersRoom': caitlin, 'NacreneMuseum': fossils, 'StrangeHouseRooms': ghost}.get(name)
-    if not todo: return
+def hands(name, W, say):
+    """how a place is changed: `at` finds the op that we change, `write` adds a script of ours with its lines"""
     S = W.scripts
 
     def at(label, test, what):
@@ -59,19 +57,35 @@ def lay_over(name, mp, head, W, scene, say):
         if len(found) != 1: say('own scenes: not as it was', f'{name}: {label}: {what} ({len(found)})')
         return found[0] if found else 0
 
+    def write(label, *ops):
+        if label in S: say('own scenes: a label of the source', label)
+        S[label] = list(ops)
+        for o in ops:
+            if o['op'] == 'msg' and o['text'] not in W.strings: W.strings[o['text']] = LINES[o['text']]
+    return at, write
+
+
+def lay_over(name, mp, head, W, scene, say):
+    """the scenes of map `name`, once they are written; `scene` = the map's scene variable, `say` reports what is not as it was"""
+    todo = {'HumilauCity': humilau, 'MarlonsHouse': starter, 'PlayersHouse1F': host, 'ChampionsRoom': champion,
+            'AspertiaCity': aspertia, 'MembersRoom': caitlin, 'NacreneMuseum': fossils, 'StrangeHouseRooms': ghost,
+            'VirbankComplexOutside': complex_, 'VirbankComplexB1F': bronius, 'AspertiaGym': aspertia_gym, 'CasteliaBridgeGate': bridge, 'OpelucidCity': opelucid}.get(name)
+    if not todo: return
+    S = W.scripts
+    at, write = hands(name, W, say)
+
     def setup(*ops):
         """also done each time the map is entered"""
         l = f'Un_{name}.__setup'
         if l not in S: S[l] = [dict(END)]
         head['onTransition'] = l
         S[l][-1:-1] = list(ops)
-
-    def write(label, *ops):
-        if label in S: say('own scenes: a label of the source', label)
-        S[label] = list(ops)
-        for o in ops:
-            if o['op'] == 'msg' and o['text'] not in W.strings: W.strings[o['text']] = LINES[o['text']]
     todo(S, write, setup, at, mp, head, scene)
+
+
+def lay_over_calls(W, say):
+    """what is said over the phone, which is no map"""
+    calls(W.scripts, *hands('Calls', W, say))
 
 
 # ---------- the way in ----------
@@ -197,3 +211,53 @@ def ghost(S, write, setup, at, mp, head, scene):
     done = ops.pop(at(l, lambda o: o['op'] == 'setvar', 'the end'))
     ops.insert(at(l, lambda o: o['op'] == 'give', 'the HM') + 1, done)
     ops.insert(at(l, lambda o: o['op'] == 'showobj', 'the ghost') + 1, setflag('EVENT_UNOVA_STRANGE_HOUSE_GHOST'))
+
+
+# ---------- every leader holds a way that stays shut without their badge (Plans/regions/UNOVA.md, `Choke points`) ----------
+def complex_(S, write, setup, at, mp, head, scene):
+    # the key to the lift is ROXIE's to open: CHEREN gives it to who has the TOXICBADGE. (Closed after the key, before CHEREN has
+    # walked off: they still go, badge or no badge)
+    l = 'Un_VirbankComplexOutsideCherenScript'
+    i = at(l, lambda o: o['op'] == 'faceplayer', 'the greeting') + 1
+    rest = S[l][i:]
+    S[l][i:] = [if_flag(HANDED['ITEM_LIFT_KEY'], True, l + '.Key'), if_flag(badge('TOXIC'), False, l + '.BadgeFirst'), go(l + '.Key')]
+    write(l + '.Key', *rest)
+    write(l + '.BadgeFirst', msg('ComplexCherenBadgeFirstText'), END)
+
+
+def bronius(S, write, setup, at, mp, head, scene):
+    # SKYARROW BRIDGE is not BRONIUS's to open any more
+    l = 'Un_VirbankComplexBroniusScript.DoorOpened'
+    S[l].pop(at(l, lambda o: o.get('call') == 'BIANCA_VIRBANK', 'the call'))
+
+
+def aspertia_gym(S, write, setup, at, mp, head, scene):
+    # it is CHEREN's: BIANCA rings with the news right after the badge, and both are kept before a word is said
+    l = 'Un_AspertiaGymCherenScript'
+    won = S[l].pop(at(l, lambda o: o.get('flag') == badge('BASIC'), 'the badge'))
+    i = at(l, lambda o: o == setflag('EVENT_UNOVA_BEAT_CHEREN'), 'the win') + 1
+    S[l][i:i] = [won, special('UnovaCall', call='BIANCA_VIRBANK')]
+
+
+def bridge(S, write, setup, at, mp, head, scene):
+    # the badge is enough, whatever became of the call
+    write('Un_CasteliaBridgeOpen', if_flag(badge('BASIC'), False, 'Un_CasteliaBridgeOpen.Done'), setvar(scene, 1), END)
+    write('Un_CasteliaBridgeOpen.Done', END)
+    setup(run('Un_CasteliaBridgeOpen'))
+
+
+def calls(S, at, write):
+    # between BRONIUS and the badge BIANCA sends you to CHEREN, not to the bridge
+    l = 'Un_BiancaPhoneCalleeScript'
+    i = at(l, lambda o: o.get('label') == l + '.nuvema', 'the bridge') + 1
+    S[l][i:i] = [if_flag('EVENT_UNOVA_BEAT_VIRBANK_COMPLEX_BRONIUS', True, l + '.aspertia_gym')]
+    write(l + '.aspertia_gym', msg('BiancaPhoneAspertiaGymText'), go(l + '.done'))
+
+
+def opelucid(S, write, setup, at, mp, head, scene):
+    # IRIS stands before DRAYDEN's gym until the tower is done, and never after it. The source puts IRIS there at the line of the welcome,
+    # which FLY passes over: then the gym stood open too early, or the welcome came after the tower and shut it for good
+    IRIS = 'EVENT_UNOVA_OPELUCID_CITY_IRIS'
+    write('Un_OpelucidIris', if_flag('EVENT_UNOVA_FINISHED_DRAGONSPIRAL_TOWER', True, 'Un_OpelucidIris.Back'), {'op': 'clearflag', 'flag': IRIS}, END)
+    write('Un_OpelucidIris.Back', setflag(IRIS), setvar(scene, 1), END)
+    setup(run('Un_OpelucidIris'))

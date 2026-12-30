@@ -119,7 +119,7 @@ leg('park', async w => {
 	await w.gets(['VAR_SCENE_UnovaNimbasaParkBasement=2', '@pass'], { map: B, x: [4, 5], y: 16 }, 'NEO TEAM PLASMA under the park, and the PASS of the subway');
 });
 leg('toxic', async w => {
-	const S = U('NIMBASA_SUBWAY'), F = U('FLOCCESY_TOWN');
+	const S = U('NIMBASA_SUBWAY'), O = U('VIRBANK_COMPLEX_OUTSIDE'), L = U('VIRBANK_COMPLEX_ELEVATOR');
 	await w.goes({ map: S }, 'the subway of NIMBASA CITY');
 	await w.speak(S, 'NimbasaSubwayOfficerScript', 'the PASS shown at the gate');
 	await w.goes({ map: U('ASPERTIA_SUBWAY'), x: 11, y: 6 }, 'the train to ASPERTIA CITY, and out at the gate there', { until: s => s.map === U('ASPERTIA_SUBWAY') && s.y > 9 });
@@ -127,6 +127,13 @@ leg('toxic', async w => {
 	await w.cannot('enter ASPERTIA GYM yet: CHEREN is away', { map: U('ASPERTIA_GYM') });
 	await w.gets('VAR_SCENE_UnovaFloccesyTown=1', { map: U('ROUTE_20') }, 'PROF. JUNIPER in FLOCCESY TOWN');
 	await w.goes({ map: U('VIRBANK_CITY') }, 'VIRBANK CITY');
+	// (the works of VIRBANK CITY are for whoever has beaten ROXIE)
+	await w.goes({ map: O }, 'the works of VIRBANK CITY, before the gym');
+	await w.goes({ map: O, x: 6, y: 38 }, 'up the stairs');
+	const { said } = await w.speak(O, 'VirbankComplexOutsideCherenScript', 'CHEREN, by the wall');
+	A(said.join(' ').includes('TOXICBADGE') && !(await w.has('liftkey')), 'he wants to see the TOXICBADGE first, and keeps the LIFT KEY', said);
+	await w.goes({ map: L }, 'the lift'); await w.look(L, 3, 0, { settle: { pick: [['.', 1]] } });
+	await w.cannot('go below without ROXIE', { map: U('VIRBANK_COMPLEX_B1F') });
 	await w.badge(U('VIRBANK_GYM'), 'VirbankGymRoxieScript', 'toxic', 'ROXIE');
 });
 leg('ticket', async w => {
@@ -146,6 +153,13 @@ leg('ticket', async w => {
 	await w.gets('@ssticket', { map: O, x: 22, y: 12 }, 'the S.S. TICKET lies in the yard');
 });
 leg('basic', async w => {
+	// (the S.S. TICKET takes you to CASTELIA CITY, but the bridge there is for whoever has beaten CHEREN)
+	await w.goes({ map: U('VIRBANK_PORT') }, 'the port of VIRBANK CITY, before the gym');
+	await w.speak(U('VIRBANK_PORT'), 'VirbankPortFerryManScript', 'the ferry to CASTELIA CITY');
+	await w.goes({ map: U('CASTELIA_BRIDGE_GATE') }, 'the gate before SKYARROW BRIDGE');
+	await w.cannot('cross SKYARROW BRIDGE before CHEREN is beaten', { map: U('SKYARROW_BRIDGE') });
+	await w.goes({ map: U('CASTELIA_PORT') }, 'back to the port');
+	await w.speak(U('CASTELIA_PORT'), 'CasteliaPortFerryManScript', 'the ferry back');
 	await w.goes({ map: U('ASPERTIA_CITY') }, 'back to ASPERTIA CITY');
 	await w.badge(U('ASPERTIA_GYM'), 'AspertiaGymCherenScript', 'basic', 'CHEREN');
 });

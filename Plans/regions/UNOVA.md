@@ -65,15 +65,15 @@ Read out of the source's own data and set down in our words on 2026-12-29. **[ou
 |---|---|---|---|---|---|
 | 1 | HUMILAU | MARLON | Water | WAVE | FLASH, and with it REVERSAL MOUNTAIN |
 | 2 | LENTIMAS | SHAUNTAL, novelist, once of the ELITE FOUR | Ghost | SPOOKY | CUT, and with it LOSTLORN FOREST |
-| 3 | CASTELIA | BURGH | Bug | INSECT | |
-| 4 | VIRBANK | ROXIE | Poison | TOXIC | FLY |
-| 5 | ASPERTIA | CHEREN | Normal | BASIC | STRENGTH |
+| 3 | CASTELIA | BURGH | Bug | INSECT | the halls of NIMBASA PARK, and in them the RAIL PASS |
+| 4 | VIRBANK | ROXIE | Poison | TOXIC | FLY, and the key to the lift of VIRBANK COMPLEX [ours] |
+| 5 | ASPERTIA | CHEREN | Normal | BASIC | STRENGTH, and SKYARROW BRIDGE [ours: the bridge] |
 | 6 | STRIATON | CILAN | Grass | GARNISH | SURF |
 | 7 | MISTRALTON | SKYLA | Flying | JET | WATERFALL, WHIRLPOOL |
 | 8 | OPELUCID | DRAYDEN, who is also mayor | Dragon | LEGEND | with the other seven, ROUTE 23 |
 
-**Other gates:** the RAIL PASS, from CHEREN, for the subway between NIMBASA and ASPERTIA; SKYARROW BRIDGE, under repair until VIRBANK is
-done; DRIFTVEIL DRAWBRIDGE, raised, so the way is through CASTELIA SEWERS; VILLAGE BRIDGE, shut until late in the story; DRAYDEN, away
+**Other gates:** the RAIL PASS, from CHEREN, for the subway between NIMBASA and ASPERTIA; SKYARROW BRIDGE, under repair until CHEREN is
+beaten [ours; the source: until VIRBANK is done]; DRIFTVEIL DRAWBRIDGE, raised, so the way is through CASTELIA SEWERS; VILLAGE BRIDGE, shut until late in the story; DRAYDEN, away
 until DRAGONSPIRAL TOWER is settled; the FERRY TICKET (VIRBANK and CASTELIA) and the BOARDING PASS (LENTIMAS and MISTRALTON).
 
 FLY and the badge: the plan lets you fly to any town already visited, in any region. So the TOXIC badge gates only the move, never

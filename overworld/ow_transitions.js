@@ -210,7 +210,7 @@ function loadFlyPoints() {
 	return flyPoints;
 }
 export function markFlyPoint(mapId) {
-	if (!mapId || !Fly.REGION_OF[mapId]) return;
+	if (!mapId || !Fly.REGION_OF[mapId] || S.visiting) return;   // (not by way of a friend's world: ow_pvp.js)
 	const fp = loadFlyPoints();
 	if (fp.has(mapId)) return;
 	fp.add(mapId);

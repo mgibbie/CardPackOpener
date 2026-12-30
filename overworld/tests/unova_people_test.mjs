@@ -41,8 +41,8 @@ const objs = all.flatMap(f => f.map.object_events.map(o => ({ ...o, stem: f.stem
 const ops = all.flatMap(f => labelsOf(f.prog).flatMap(k => f.prog[k].map(o => ({ o, at: `${f.stem}:${k}` }))));
 const count = op => ops.filter(x => x.o.op === op).length;
 const COUNTS = {
-	maps: [stems.length, 282], labels: [all.reduce((n, f) => n + labelsOf(f.prog).length, 0), 4693], ops: [ops.length, 16034],
-	texts: [all.reduce((n, f) => n + Object.keys(f.strings).length, 0), 3206], people: [objs.length, 1370],
+	maps: [stems.length, 282], labels: [all.reduce((n, f) => n + labelsOf(f.prog).length, 0), 4701], ops: [ops.length, 16054],
+	texts: [all.reduce((n, f) => n + Object.keys(f.strings).length, 0), 3208], people: [objs.length, 1370],
 	trainers: [objs.filter(o => o.trainer_type === 'TRAINER_TYPE_NORMAL').length, 355],
 	'item balls': [objs.filter(o => o.script === 'Common_EventScript_FindItem').length, 331],
 	'hidden items': [all.reduce((n, f) => n + f.map.bg_events.filter(b => b.type === 'hidden_item').length, 0), 134],

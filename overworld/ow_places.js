@@ -34,6 +34,7 @@ import { moveToMap, warpTo } from './ow_transitions.js';
 // falling back to the region's home town for a save that has never healed.
 const HEAL_KEY = 'magepunk_healpoint_v1';
 export function noteHealPoint() {
+	if (S.visiting) return;   // (a friend's world is not a place you have come to: ow_pvp.js)
 	safeSave(HEAL_KEY, {
 		map: world.current.name, x: player.tx, y: player.ty,
 		name: world.current.map?.name || world.current.name,
@@ -103,6 +104,7 @@ export function whiteOut() {
 
 export let lastOutdoor = null;
 export function noteOutdoor() {
+	if (S.visiting) return;
 	const t = world.current?.map?.map_type || '';
 	if (t !== 'MAP_TYPE_INDOOR' && t !== 'MAP_TYPE_UNDERGROUND' && !world.current?.map?.indoor) {
 		lastOutdoor = { map: world.current.name, x: player.tx, y: player.ty };

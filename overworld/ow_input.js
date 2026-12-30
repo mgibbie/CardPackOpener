@@ -277,6 +277,7 @@ S.factoryStandalone = false;
 export function savePos() {
 	if (S.factoryStandalone) return; // the mini-game never persists position
 	if (window.__followTest) return; // the follower-test arena must never become your saved position
+	if (S.visiting) return;          // a friend's world: EXIT, or the page opened again, puts you back where you were (ow_pvp.js)
 	// `back` rides along because a few Crystal maps leave by a -1 "return to
 	// where you came from" warp (Pokecenter2F, the dept-store elevators, the Fast
 	// Ship). That source lived only in memory, so reloading inside one of them

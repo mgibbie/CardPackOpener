@@ -136,6 +136,16 @@ async function play(ops, { each = null, turns = 400, dt = 0.1, talker = null } =
 	const there = r => { try { return r.needs.key in JSON.parse(fs.readFileSync(path.join(D, r.needs.file), 'utf8')); } catch (e) { return false; } };
 	const LIVE = TABLE.filter(r => r.open && there(r)).map(r => r.region), pages = () => Regions.badgePages().map(r => r.region).join();
 	const round = n => { trainerCard.page = 0; for (let p = 1; p <= n; p++) card('ArrowRight', p); card('ArrowRight', 0); };
+	// a page of badges is for whoever may sail there, or has been
+	{
+		const seen = {}, crowns = () => localStorage.getItem('magepunk_badges_v1'), kept = crowns(), back = () => { if (kept == null) localStorage.removeItem('magepunk_badges_v1'); else localStorage.setItem('magepunk_badges_v1', kept); Badges._reset(); };
+		for (const r of LIVE) Story.clearFlag(r + '_BEGUN');
+		seen.none = pages(); Badges.crown('SINNOH'); seen.champion = pages(); back();
+		for (const r of LIVE) Badges.crown(r); seen.crowned = pages(); back();
+		const flags = TABLE.filter(r => LIVE.includes(r.region)).map(r => r.badges[0].flag); flags.forEach(f => Story.setFlag(f)); seen.badge = pages(); flags.forEach(f => Story.clearFlag(f));
+		for (const r of LIVE) Story.setFlag(r + '_BEGUN'); seen.begun = pages();
+		A(seen.none === '' && ['champion', 'crowned', 'badge', 'begun'].every(k => seen[k] === LIVE.join()), 'a page of badges of a region past SINNOH: not for a new player; for SINNOH\'s Champion, and for whoever has set foot there, holds one of its badges or its crown', [LIVE, seen]);
+	}
 	A(TABLE.length > 0 && TABLE.every(r => !r.open || (r.needs?.file && r.needs.key)), 'a region of the table that is open says which data it needs', TABLE.map(r => [r.region, r.open, r.needs]));
 	const index = JSON.parse(fs.readFileSync(path.join(D, 'map_index.json'), 'utf8'));
 	const lost = TABLE.flatMap(r => [r.arrive, ...(r.fly || [])].filter(p => p && !index[p.map]).map(p => p.map));

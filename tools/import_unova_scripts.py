@@ -984,6 +984,7 @@ def write_calls(N, flow):
                     W.scripts['Un_Call_' + c.replace('SPECIALCALL_', '')] = [{'op': 'goto', 'label': W.label(a[6], {'call': c, 'caller': ph})}]
     W.run()
     finish(W)
+    OWN.lay_over_calls(W, say)
     return W
 
 
