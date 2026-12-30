@@ -15642,6 +15642,7 @@ tilesets/primary_un_cave_b_metatiles.json
 tilesets/primary_un_cave_metatiles.json
 tilesets/primary_un_cave_ruins_b_metatiles.json
 tilesets/primary_un_cave_ruins_metatiles.json
+tilesets/primary_un_cellar_metatiles.json
 tilesets/primary_un_champions_room_b_metatiles.json
 tilesets/primary_un_champions_room_c_metatiles.json
 tilesets/primary_un_champions_room_metatiles.json
@@ -15669,6 +15670,7 @@ tilesets/primary_un_icirrus_b_metatiles.json
 tilesets/primary_un_icirrus_metatiles.json
 tilesets/primary_un_lab_metatiles.json
 tilesets/primary_un_lentimas_metatiles.json
+tilesets/primary_un_liberty_metatiles.json
 tilesets/primary_un_mansion_metatiles.json
 tilesets/primary_un_mart_metatiles.json
 tilesets/primary_un_mistralton_metatiles.json
@@ -15680,6 +15682,7 @@ tilesets/primary_un_pkmn_league_b_metatiles.json
 tilesets/primary_un_pkmn_league_metatiles.json
 tilesets/primary_un_players_house_metatiles.json
 tilesets/primary_un_players_room_metatiles.json
+tilesets/primary_un_pledge_metatiles.json
 tilesets/primary_un_pokecenter_metatiles.json
 tilesets/primary_un_port_b_metatiles.json
 tilesets/primary_un_port_c_metatiles.json
@@ -16040,6 +16043,7 @@ tilesets/un_cave_b_tiles.png
 tilesets/un_cave_ruins_b_tiles.png
 tilesets/un_cave_ruins_tiles.png
 tilesets/un_cave_tiles.png
+tilesets/un_cellar_tiles.png
 tilesets/un_champions_room_b_tiles.png
 tilesets/un_champions_room_c_tiles.png
 tilesets/un_champions_room_tiles.png
@@ -16067,6 +16071,7 @@ tilesets/un_icirrus_b_tiles.png
 tilesets/un_icirrus_tiles.png
 tilesets/un_lab_tiles.png
 tilesets/un_lentimas_tiles.png
+tilesets/un_liberty_tiles.png
 tilesets/un_mansion_tiles.png
 tilesets/un_mart_tiles.png
 tilesets/un_mistralton_tiles.png
@@ -16078,6 +16083,7 @@ tilesets/un_pkmn_league_b_tiles.png
 tilesets/un_pkmn_league_tiles.png
 tilesets/un_players_house_tiles.png
 tilesets/un_players_room_tiles.png
+tilesets/un_pledge_tiles.png
 tilesets/un_pokecenter_tiles.png
 tilesets/un_port_b_tiles.png
 tilesets/un_port_c_tiles.png
