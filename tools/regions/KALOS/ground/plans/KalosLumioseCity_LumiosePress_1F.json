@@ -1,0 +1,42 @@
+{
+ "name": "KalosLumioseCity_LumiosePress_1F",
+ "about": "The newspaper's hall: yesterday's front page framed on the wall, and under it this morning's papers in a heap that people walk round",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "YYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYY",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc"
+ ],
+ "stamps": [
+  {"what": "window on press", "x": 1, "y": 0},
+  {"what": "clock on press", "x": 4, "y": 0},
+  {"what": "water cooler on press", "x": 5, "y": 1},
+  {"what": "framed front page", "x": 6, "y": 0, "name": "front-page"},
+  {"what": "noticeboard on press", "x": 9, "y": 0},
+  {"what": "stairs up on press", "x": 11, "y": 0, "name": "stairs-up"},
+  {"what": "plant by the wall on press", "x": 14, "y": 1},
+  {"what": "bundles of newspapers", "x": 0, "y": 2},
+  {"what": "reception desk on press", "x": 0, "y": 5, "name": "desk"},
+  {"what": "bundles of newspapers", "x": 6, "y": 4},
+  {"what": "bundles of newspapers", "x": 8, "y": 4},
+  {"what": "sofa on press", "x": 11, "y": 5},
+  {"what": "low table on press", "x": 11, "y": 7},
+  {"what": "plant at the left wall on press", "x": 0, "y": 8},
+  {"what": "plant on press", "x": 14, "y": 8},
+  {"what": "press mat", "x": 7, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 2, "y": 5, "who": "SINNOH_RECEPTIONIST", "faces": "down"},
+  {"x": 5, "y": 5, "who": "YOUNGSTER", "faces": "right"},
+  {"x": 9, "y": 2, "who": "GENTLEMAN", "faces": "up"}
+ ],
+ "marks": {"clerk": [2, 5], "desk-front": [2, 7], "before-the-front-page": [7, 2], "alexa": [7, 6], "by-the-door": [7, 8]}
+}

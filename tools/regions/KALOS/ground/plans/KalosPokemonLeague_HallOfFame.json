@@ -1,0 +1,29 @@
+{
+ "name": "KalosPokemonLeague_HallOfFame",
+ "about": "a small white apse with the machine that remembers, between two pairs of columns",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosLeague", "Building"],
+ "stamps": [
+  {"what": "machine that remembers", "x": 5, "y": 1},
+  {"what": "column on light", "x": 2, "y": 2},
+  {"what": "column on light", "x": 12, "y": 2},
+  {"what": "column on light", "x": 2, "y": 7},
+  {"what": "column on light", "x": 12, "y": 7},
+  {"what": "wide mat", "x": 6, "y": 11, "name": "mat"}
+ ],
+ "marks": {"machine": [7, 5]},
+ "plan": [
+  "LLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLL",
+  "lllllllllllllll",
+  "lll555555555lll",
+  "lll555rrr555lll",
+  "lll555rrr555lll",
+  "lll555rrr555lll",
+  "lll555rrr555lll",
+  "lll555rrr555lll",
+  "XXllllrrrllllXX",
+  "XXlllllllllllXX"
+ ]
+}

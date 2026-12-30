@@ -1,0 +1,43 @@
+{
+ "name": "KalosRoomHotelRooms",
+ "about": "The upper floor of a small town hotel: a corridor with a green carpet and three open rooms, one for a guest alone, one to sit in and one for two",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosHotel", "Building"],
+ "plan": [
+  "YYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYY",
+  "ccccJccccJccccc",
+  "ccccJccccJccccc",
+  "ccccJccccJccccc",
+  "JJJcJJJJcJJJJcJ",
+  "YYYcYYYYcYYYYcY",
+  "YYYcYYYYcYYYYcY",
+  "coooooooooooooc",
+  "coooooooooooooc"
+ ],
+ "stamps": [
+  {"what": "bed", "x": 0, "y": 1},
+  {"what": "bedside table", "x": 2, "y": 1},
+  {"what": "double bed", "x": 11, "y": 1},
+  {"what": "bedside table", "x": 14, "y": 1},
+  {"what": "stairs down", "x": 4, "y": 6, "name": "stairs"},
+  {"what": "plain room door", "x": 10, "y": 6},
+  {"what": "plant at the left wall on plain", "x": 0, "y": 8},
+  {"what": "sofa", "x": 5, "y": 2},
+  {"what": "low table", "x": 5, "y": 4},
+  {"what": "picture", "x": 1, "y": 6},
+  {"what": "window with curtains", "x": 5, "y": 0},
+  {"what": "plant by the wall on plain", "x": 10, "y": 1},
+  {"what": "plant by the wall on plain", "x": 8, "y": 1}
+ ],
+ "people": [],
+ "marks": {
+  "west-room": [1, 4],
+  "middle-room": [7, 4],
+  "east-room": [10, 4],
+  "guest-west": [3, 3],
+  "guest-middle": [8, 3],
+  "guest-east": [13, 4],
+  "corridor": [7, 8]
+ }
+}

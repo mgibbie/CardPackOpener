@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_TERMINUS_CAVE_2F_RIGHT","spots":{"tm31":[8,4],"dragon-scale":[12,9],"hidden-normal-gem":[3,11]},"doors":{"high-door":{"at":[[4,7]],"from":"down"},"low-door":{"at":[[5,14]],"from":"down"},"high-stairs":{"at":[[13,3]],"from":"up"},"low-stairs":{"at":[[14,12]],"from":"up"}},"areas":{},"edges":{}}

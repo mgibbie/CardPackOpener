@@ -1,0 +1,172 @@
+[{
+"set": "gTileset_Building",
+"game": ["emerald", "sinnoh"],
+"notes": "What every room has. The table of the second set adds floor, walls and furniture.",
+"letters": {
+  "X": {"name": "black, outside the room", "solid": true, "fill": [1]}
+},
+"things": {
+  "tv": {"ids": [[2]]},
+  "pc": {"ids": [[4]]}
+}
+}, {
+"set": "gTileset_GenericBuilding", "primary": "gTileset_Building",
+"game": ["emerald", "sinnoh"],
+"notes": "A small house: cream wall two rows high, plank floor. Furniture that stands against the wall is three rows high and is put on the wall's top row; its lowest row is floor.",
+"letters": {
+  "W": {"name": "back wall, 2 rows", "solid": true, "edges": true, "blob": [517, 517, 517, 525, 525, 525, 525, 525, 525], "thin": {"h": [525, 525, 525]}},
+  ".": {"name": "plank floor", "edges": true, "joins": "r", "blob": [548, 548, 548, 569, 547, 547, 569, 547, 547], "thin": {"v": [548, 569, 569], "h": [548, 548, 548], "one": 548}},
+  "r": {"name": "peach rug", "blob": [565, 566, 567, 573, 574, 575, 581, 582, 583]}
+},
+"things": {
+  "mat": {"ids": [[520, 521]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "stairs up": {"ids": [[514, 515, 516], [522, 523, 524]], "solid": [[1, 1, 1], [1, 0, 1]], "elevation": [[0, 0, 0], [0, 0, 0]], "door": [1, 1]},
+  "stairs down": {"ids": [[514, 515, 516], [522, 537, 524]], "solid": [[1, 1, 1], [1, 0, 1]], "elevation": [[0, 0, 0], [0, 0, 0]], "door": [1, 1]},
+  "window": {"ids": [[519], [527]]},
+  "cupboard": {"ids": [[646, 647], [654, 655], [662, 663]], "solid": [[1, 1], [1, 1], [0, 0]]},
+  "drawers": {"ids": [[633, 634], [641, 642], [649, 650]], "solid": [[1, 1], [1, 1], [0, 0]]},
+  "plant by the wall": {"ids": [[656], [664]]},
+  "plant": {"ids": [[546], [554]], "solid": [[0], [1]]},
+  "bed": {"ids": [[602, 603], [610, 611]]},
+  "table": {"ids": [[586, 587], [594, 595]]},
+  "table on the rug": {"ids": [[584, 585], [592, 593]], "on": "r"},
+  "chair, faces right": {"ids": [[555]], "solid": [[0]]},
+  "chair, faces left": {"ids": [[556]], "solid": [[0]]},
+  "chair on the rug, faces right": {"ids": [[737]], "solid": [[0]], "on": "r"},
+  "chair on the rug, faces left": {"ids": [[738]], "solid": [[0]], "on": "r"}
+}
+}, {
+"set": "gTileset_BrendansMaysHouse", "primary": "gTileset_Building",
+"game": "emerald",
+"notes": "A bigger house with a kitchen: cream wall two rows high, darker planks.",
+"letters": {
+  "W": {"name": "back wall, 2 rows", "solid": true, "edges": true, "blob": [622, 622, 622, 550, 550, 550, 550, 550, 550], "thin": {"h": [550, 550, 550]}},
+  ".": {"name": "plank floor", "edges": true, "blob": [516, 517, 517, 516, 513, 513, 516, 513, 513], "thin": {"v": [516, 516, 516], "h": [516, 517, 517], "one": 516}}
+},
+"things": {
+  "mat": {"ids": [[514, 515]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "stairs up in the right corner": {"ids": [[527, 543, 543, 543], [520, 521, 525, 589], [528, 529, 533, 534], [612, 517, 519, 517]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 0, 1, 1], [0, 0, 0, 0]], "elevation": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [3, 3, 3, 3]], "door": [1, 2]},
+  "window": {"ids": [[542]]},
+  "kitchen": {"ids": [[560, 561, 562, 563, 564], [568, 569, 570, 571, 572]]},
+  "tv and shelf": {"ids": [[-1, -1, 578], [576, 577, 2], [584, 585, 586]], "solid": [[0, 0, 0], [1, 1, 1], [0, 0, 0]]},
+  "blue rug with table and chairs": {"ids": [[536, 537, 538, 539, 540, 541], [544, 545, 546, 547, 548, 549], [552, 553, 554, 555, 556, 557]], "solid": [[0, 0, 1, 1, 0, 0], [0, 0, 1, 1, 0, 0], [0, 0, 0, 0, 0, 0]]}
+}
+}, {
+"set": "gTileset_PokemonCenter", "primary": "gTileset_Building",
+"game": ["emerald", "sinnoh"],
+"notes": "The Pokemon Center. Its room narrows at the corners: c in the row under both ends of the wall and in both corners of the last row.",
+"letters": {
+  "W": {"name": "back wall, 2 rows", "solid": true, "edges": true, "blob": [520, 523, 527, 528, 531, 535, 528, 531, 535], "joins": ""},
+  ".": {"name": "tiled floor", "edges": true, "joins": "ck", "blob": [620, 620, 620, 544, 514, 551, 544, 514, 551]},
+  "c": {"name": "corner of the room, under the wall", "edges": true, "joins": ".", "blob": [536, 536, 543, 544, 514, 551, 552, 552, 567]},
+  "k": {"name": "cut-off corner in the last row", "solid": true, "edges": true, "joins": ".", "blob": [552, 552, 567, 552, 552, 567, 552, 552, 567]}
+},
+"things": {
+  "mat": {"ids": [[515, 516]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "counter": {"ids": [[-1, -1, -1, 586, 587, -1], [584, 546, 547, 594, 595, 585], [592, 554, 555, 519, 603, 593], [600, 545, 545, 517, 545, 601], [608, 620, 621, 622, 623, 518]],
+    "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 0, 1, 1], [1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0]]},
+  "emblem on the floor": {"ids": [[560, 561, 562, 563], [568, 569, 570, 571], [576, 577, 578, 579]], "solid": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]},
+  "pc": {"ids": [[524], [4], [548]], "solid": [[1], [1], [0]]},
+  "map on the wall": {"ids": [[525, 526], [533, 534], [541, 542]], "solid": [[1, 1], [1, 1], [0, 0]]},
+  "bookshelf": {"ids": [[617, 618], [625, 626], [633, 634]], "solid": [[1, 1], [1, 1], [0, 0]]},
+  "plant in the left corner": {"ids": [[521], [529], [537]], "solid": [[1], [1], [0]]},
+  "red stool": {"ids": [[550]], "solid": [[0]]},
+  "yellow stool": {"ids": [[564]], "solid": [[0]]},
+  "glass table": {"ids": [[573, 574], [581, 582]]},
+  "escalator": {"ids": [[640, 641], [648, 649], [656, 657]], "solid": [[0, 0], [1, 0], [0, 0]], "elevation": [[3, 3], [0, 0], [3, 3]], "door": [1, 1]}
+}
+}, {
+"set": "gTileset_Shop", "primary": "gTileset_Building",
+"game": ["emerald", "sinnoh"],
+"notes": "The mart. The seller stands behind the counter, at 1,2 of its stamp, and one speaks to him across it.",
+"letters": {
+  "W": {"name": "back wall, 2 rows", "solid": true, "edges": true, "blob": [528, 530, 533, 536, 538, 541, 536, 538, 541]},
+  ".": {"name": "green tiles", "edges": true, "blob": [544, 520, 520, 522, 513, 513, 532, 513, 540], "thin": {"v": [520, 522, 522], "h": [520, 520, 520], "one": 520}}
+},
+"things": {
+  "mat": {"ids": [[534, 535]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "counter": {"ids": [[-1, -1, 554], [544, 520, 562], [792, 569, 570], [800, 577, 578]], "solid": [[0, 0, 1], [0, 0, 1], [1, 0, 1], [1, 1, 1]]},
+  "clock": {"ids": [[546], [580]]},
+  "glass case": {"ids": [[531], [539]]},
+  "shelves on the wall": {"ids": [[547, 548], [552, 553], [560, 561]], "solid": [[1, 1], [1, 1], [0, 0]]},
+  "shelves": {"ids": [[555, 556], [563, 564], [571, 572]]},
+  "plant in the right corner": {"ids": [[549], [557]], "solid": [[0], [1]]}
+}
+}, {
+"set": "gTileset_Pasos", "primary": "gTileset_Building",
+"game": "sinnoh",
+"notes": "A gate house: way in below, way out in the back wall or at another mat. The red mat hangs over the room's last row into the black: put a row of X under the floor; the mats to the west and the east hang out the same way: a column of X beside the floor.",
+"letters": {
+  "W": {"name": "back wall, 2 rows", "solid": true, "edges": true, "blob": [513, 513, 513, 512, 512, 512, 512, 512, 512]},
+  ".": {"name": "yellow floor", "edges": true, "joins": "r", "blob": [536, 536, 536, 536, 514, 514, 536, 514, 514], "thin": {"v": [536, 536, 536], "h": [536, 536, 536], "one": 536}},
+  "I": {"name": "low wall from the back wall into the room", "solid": true, "blob": [521, 521, 521, 529, 529, 529, 537, 537, 537], "thin": {"v": [521, 529, 537], "one": 537}},
+  "r": {"name": "blue rug", "blob": [544, 545, 546, 552, 553, 554, 560, 561, 562]}
+},
+"things": {
+  "mat": {"ids": [[515, 516, 517], [523, 524, 525]], "solid": [[0, 0, 0], [1, 1, 1]], "door": [1, 0]},
+  "mat to the west": {"ids": [[547, 548], [555, 556], [563, 564]], "solid": [[1, 0], [1, 0], [1, 0]], "elevation": [[0, 3], [0, 3], [0, 3]], "door": [1, 1]},
+  "mat to the east": {"ids": [[549, 550], [557, 558], [565, 566]], "solid": [[0, 1], [0, 1], [0, 1]], "elevation": [[3, 0], [3, 0], [3, 0]], "door": [0, 1]},
+  "doorway": {"ids": [[531, 532, 533], [539, 540, 541]], "solid": [[1, 1, 1], [1, 0, 1]], "elevation": [[0, 0, 0], [0, 0, 0]], "door": [1, 1]},
+  "window, left": {"ids": [[518, 519], [526, 527]]},
+  "window, right": {"ids": [[534, 535], [542, 543]]},
+  "plant on the left": {"ids": [[520], [528]], "solid": [[0], [1]]},
+  "plant on the right": {"ids": [[538], [530]], "solid": [[0], [1]]},
+  "glass table": {"ids": [[584, 585], [592, 593]]},
+  "chairs, back to back": {"ids": [[600, 601]], "solid": [[0, 0]]}
+}
+}, {
+"set": "gTileset_RustboroGym", "primary": "gTileset_Building",
+"game": "emerald",
+"notes": "A gym of raised blocks one walks between. w is a block: its last row is the face, so a block is two rows or more; e is the row of floor right above a block, on which its rim is drawn.",
+"letters": {
+  "W": {"name": "back wall, 2 rows", "solid": true, "edges": true, "joins": "c", "blob": [517, 518, 519, 525, 526, 527, 525, 526, 527]},
+  "c": {"name": "foot of the wall in the two corners", "solid": true, "edges": true, "joins": "W.", "blob": [533, 533, 535, 533, 533, 535, 533, 533, 535]},
+  ".": {"name": "pink tiles", "edges": true, "joins": "e", "blob": [514, 515, 515, 534, 513, 513, 534, 513, 513], "inner": {"tl": 567}, "thin": {"v": [514, 534, 534], "h": [514, 515, 515], "one": 514}},
+  "w": {"name": "raised block", "solid": true, "blob": [544, 545, 546, 544, 545, 546, 552, 553, 554], "inner": {"bl": 541, "tr": 549}, "thin": {"v": [547, 547, 555], "h": [552, 553, 554], "one": 555}},
+  "e": {"name": "floor right above a raised block", "joins": "", "blob": [536, 537, 538, 536, 537, 538, 536, 537, 538], "thin": {"h": [536, 537, 538], "v": [539, 539, 539], "one": 539}}
+},
+"things": {
+  "mat": {"ids": [[6, 7]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "leader's floor": {"ids": [[520, 521, 522, 523, 524], [528, 529, 530, 531, 532]], "solid": [[1, 0, 0, 0, 1], [1, 0, 0, 0, 1]]},
+  "sign on the wall": {"ids": [[543], [551]]},
+  "statue": {"ids": [[542], [550]], "solid": [[0], [1]]}
+}
+}, {
+"set": "gTileset_LilycoveMuseum", "primary": "gTileset_Building",
+"game": "sinnoh",
+"notes": "A great hall of a castle or an old manor: green walls three rows high, stone floor, a gallery with wooden stairs. The gallery is a level higher: its height is 1 in the plan's \"height\". The stone floor is one on which wild Pokemon can appear, should the map be given any.",
+"letters": {
+  "W": {"name": "wall, 3 rows", "solid": true, "edges": "ns", "blob": [632, 633, 634, 640, 641, 642, 648, 649, 650]},
+  ".": {"name": "stone floor", "fill": [666]},
+  "e": {"name": "edge of the gallery, right above a wall", "edges": "ns", "blob": [655, 659, 647, 655, 659, 647, 655, 659, 647], "thin": {"h": [655, 659, 647]}},
+  "S": {"name": "wooden stairs", "level": 0, "fill": [660]},
+  "r": {"name": "pink carpet, 2 wide or more", "blob": [661, 663, 662, 661, 664, 662, 661, 664, 662]}
+},
+"things": {
+  "mat": {"ids": [[6, 665, 7]], "solid": [[0, 0, 0]], "elevation": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]]},
+  "doorway": {"ids": [[618, 619, 620], [626, 658, 628]], "solid": [[1, 1, 1], [1, 0, 1]], "elevation": [[0, 0, 0], [0, 0, 0]], "door": [1, 1]},
+  "statue, left of a door": {"ids": [[644], [652]]},
+  "statue, right of a door": {"ids": [[645], [653]]}
+}
+}, {
+"set": "gTileset_PokemonSchool", "primary": "gTileset_Building",
+"game": "emerald",
+"notes": "A school: a wall three rows high with wide windows, one long blackboard, grey slabs, single desks. Row 0 is 'W', row 1 'w', row 2 'v', the first row of floor 'u'. The board takes the wall's rows 1 and 2 and the first of floor. The desks face it.",
+"letters": {
+  "W": {"name": "top of the wall", "solid": true, "fill": [520]},
+  "w": {"name": "wall between the windows", "solid": true, "fill": [528]},
+  "v": {"name": "foot of the wall", "fill": [536]},
+  "u": {"name": "first row of floor, a red edge along the wall", "edges": true, "blob": [544, 545, 545, 544, 545, 545, 544, 545, 545], "thin": {"h": [544, 545, 545]}},
+  ".": {"name": "grey slabs", "edges": true, "joins": "u", "blob": [514, 513, 513, 514, 513, 513, 514, 513, 513], "thin": {"v": [514, 514, 514], "h": [514, 513, 513], "one": 513}}
+},
+"things": {
+  "mat": {"ids": [[6, 7]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "tall window": {"ids": [[521, 521], [529, 530], [537, 538]], "solid": [[1, 1], [1, 1], [0, 0]]},
+  "blackboard": {"ids": [[521, 521, 521, 521], [552, 553, 554, 555], [560, 561, 562, 563], [568, 545, 545, 569]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [0, 0, 0, 0]]},
+  "light switch": {"ids": [[523]]},
+  "teacher's desk": {"ids": [[548, 549]]},
+  "desk": {"ids": [[524], [532]], "solid": [[1], [0]]},
+  "desk with a book": {"ids": [[525], [533]], "solid": [[1], [0]]},
+  "desk, its chair pushed over": {"ids": [[526], [534]], "solid": [[1], [0]]}
+}
+}]

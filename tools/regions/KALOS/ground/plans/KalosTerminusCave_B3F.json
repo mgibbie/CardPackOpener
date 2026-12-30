@@ -1,0 +1,50 @@
+{
+ "name": "KalosTerminusCave_B3F",
+ "about": "a round floor alone in the dark, a narrow path from it to each corner over the drop, and green grass at the end of each where no sun has ever been",
+ "kind": "cave",
+ "sheet": ["hoenn", "KalosCrystal"],
+ "like": "MtMoon_B2F",
+ "things": {
+  "drop": {"ids": [[null, null, null, null, null, null, 571, 594, 594, 594, 570, null, null, null, null, null, null], [null, null, null, null, null, null, 571, 512, 512, 512, 512, 570, null, null, null, null, null], [null, null, null, null, null, null, 571, 512, 512, 512, 570, null, null, null, null, null, null], [null, 571, 594, 570, null, null, null, 571, 512, 570, null, null, null, 571, 594, 570, null], [571, 512, 512, 512, 570, null, null, null, null, null, null, null, 571, 512, 512, 570, null], [571, 512, 512, 512, 570, null, null, null, null, null, null, null, 571, 512, 512, 512, 570], [571, 512, 512, 512, 570, null, null, null, null, null, null, null, 571, 512, 512, 512, 570], [null, 571, 512, 512, 570, null, null, null, null, null, null, null, 571, 512, 512, 512, 570], [null, 571, 512, 512, 570, null, null, null, null, null, null, null, 571, 512, 512, 570, null], [null, 571, 512, 570, null, null, null, 571, 594, 570, null, null, null, 571, 570, null, null], [null, null, null, null, null, null, 571, 512, 512, 512, 570, null, null, null, null, null, null], [null, null, null, null, null, 571, 512, 512, 512, 512, 570, null, null, null, null, null, null], [null, null, null, null, null, 571, 512, 512, 512, 512, 512, 570, null, null, null, null, null], [null, null, null, null, null, null, 571, 512, 512, 570, null, null, null, null, null, null, null]], "solid": [[0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0], [0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]]}
+ },
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCC",
+  "CCC,,CCCCCCCCCC,CCC",
+  "CC,,99CqqqqqCC9,,CC",
+  "CC,99..qqqqqqC.99CC",
+  "CCC9...qqqqq...9CCC",
+  "CCqqq...qqq...qqqCC",
+  "Cqqqqq..ggg..qqqqCC",
+  "Cqqqqq.ggggg.qqqqqC",
+  "Cqqqqq.ggggg.qqqqqC",
+  "CCqqqq.ggggg.qqqqqC",
+  "CCqqqq..ggg..qqqqCC",
+  "CCqqq...qqq...qqCCC",
+  "CCC9...qqqqq...99CC",
+  "CC99..qqqqqq..99,CC",
+  "CC,99CqqqqqqqC9,,CC",
+  "CCC,,CCqqqqCCC,,CCC",
+  "CCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "drop", "x": 1, "y": 2},
+  {"what": "ladder out of a hole", "door": [9, 10], "name": "way-up"},
+  {"what": "small amber crystal", "x": 7, "y": 6},
+  {"what": "small amber crystal", "x": 11, "y": 10}
+ ],
+ "items": [
+  {"x": 3, "y": 3, "item": "GRISEOUS_ORB"},
+  {"x": 3, "y": 13, "item": "ADAMANT_ORB"},
+  {"x": 15, "y": 13, "item": "LUSTROUS_ORB"}
+ ],
+ "hidden": [
+  {"x": 15, "y": 3, "item": "BIG_NUGGET"}
+ ],
+ "marks": {
+  "zygarde": [9, 7],
+  "griseous-orb": [3, 3],
+  "adamant-orb": [3, 13],
+  "lustrous-orb": [15, 13],
+  "hidden-big-nugget": [15, 3]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "name": "KalosLysandreLabs_Cafe",
+ "about": "Everything is red: walls, floor, tables, bottles; at the back a bookcase has slid aside from a stair in the wall",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosCafe", "Building"],
+ "plan": [
+  "BBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBB",
+  "bbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "red zinc counter", "x": 0, "y": 2},
+  {"what": "red bottles", "x": 1, "y": 0},
+  {"what": "red wall lamp", "x": 4, "y": 0},
+  {"what": "red emblem", "x": 5, "y": 0},
+  {"what": "red wall lamp", "x": 7, "y": 0},
+  {"what": "red bookcase, open", "x": 9, "y": 0, "name": "bookcase"},
+  {"what": "red bookcase", "x": 11, "y": 0},
+  {"what": "red sofa", "x": 11, "y": 5},
+  {"what": "red round table", "x": 11, "y": 7},
+  {"what": "red chair, faces right", "x": 10, "y": 8},
+  {"what": "red chair, faces left", "x": 13, "y": 8},
+  {"what": "red round table", "x": 2, "y": 6},
+  {"what": "red chair, faces right", "x": 1, "y": 7},
+  {"what": "red chair, faces left", "x": 4, "y": 7},
+  {"what": "red mat", "x": 6, "y": 9, "name": "mat"},
+  {"what": "plant by the wall on red", "x": 14, "y": 1},
+  {"what": "plant at the left wall on red", "x": 0, "y": 8}
+ ],
+ "people": [
+  {"x": 2, "y": 2, "who": "SINNOH_WAITER", "faces": "down"},
+  {"x": 7, "y": 4, "who": "SINNOH_WAITRESS", "faces": "down"},
+  {"x": 8, "y": 8, "who": "SINNOH_SOCIALITE", "faces": "up"}
+ ],
+ "areas": {"choke-olympia": [9, 1, 10, 1], "before-the-back": [8, 3, 12, 3]},
+ "marks": {"waiter": [6, 5], "waitress": [7, 4], "behind-the-counter": [2, 2], "before-the-bookcase": [9, 3], "player-stop": [6, 7], "lysandre": [9, 7], "sycamore": [8, 7]}
+}

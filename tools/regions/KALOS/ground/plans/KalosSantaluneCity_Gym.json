@@ -1,0 +1,40 @@
+{
+ "name": "KalosSantaluneCity_Gym",
+ "about": "A gallery: framed photographs of insects on two walls, a lake at evening in the middle, and a brass pole that goes down through the floor",
+ "kind": "gym",
+ "sheet": ["hoenn", "KalosGymweb", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWM",
+  "M...............M",
+  "M...............M",
+  "M.MMMM.=...=....M",
+  "M.WWWW.=...=....M",
+  "M.WWWW.=...=....M",
+  "M...............M",
+  "M...............M",
+  "M...............M",
+  "MMMMMMM..MMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "photograph, a butterfly", "x": 1, "y": 1, "name": "photo-butterfly"},
+  {"what": "photograph, a beetle", "x": 4, "y": 1, "name": "photo-beetle"},
+  {"what": "photograph, a lake at evening", "x": 7, "y": 1, "name": "photo-lake"},
+  {"what": "photograph with a way behind it, shut", "x": 12, "y": 1, "name": "photograph"},
+  {"what": "photograph, flowers", "x": 2, "y": 6, "name": "photo-flowers"},
+  {"what": "photograph, dew on a web", "x": 4, "y": 6, "name": "photo-web"},
+  {"what": "pole down", "x": 8, "y": 5, "name": "pole"},
+  {"what": "desk with a guest book", "x": 12, "y": 8, "name": "guest-book"},
+  {"what": "bench", "x": 2, "y": 9},
+  {"what": "ball statue", "x": 6, "y": 9},
+  {"what": "ball statue", "x": 9, "y": 9},
+  {"what": "camera on a stand", "x": 15, "y": 4},
+  {"what": "mat", "x": 7, "y": 11, "name": "mat"}
+ ],
+ "people": [
+  {"x": 10, "y": 9, "who": "MAN_3", "faces": "left"},
+  {"x": 7, "y": 3, "who": "WOMAN_5", "faces": "up"}
+ ],
+ "marks": {"gym-guide": [10, 9], "visitor": [7, 3], "before-the-photograph": [13, 3], "above-the-pole": [9, 4]}
+}

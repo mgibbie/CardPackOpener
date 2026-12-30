@@ -1,0 +1,51 @@
+{
+ "name": "KalosLumioseCity_BoutiqueCouture",
+ "about": "A cream couture house behind a line of velvet ropes, with one white and gold gown on a stand in the middle of its plum carpet",
+ "kind": "mart",
+ "sheet": ["hoenn", "KalosBoutique", "Building"],
+ "plan": [
+  "YYYYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYYYY",
+  "ccccccooooooccccc",
+  "ccccccooooooccccc",
+  "ccccccooooooccccc",
+  "ccccccooooooccccc",
+  "ccccccooooooccccc",
+  "ccccccccccccccccc",
+  "ccccccccccccccccc",
+  "ccccccccccccccccc"
+ ],
+ "stamps": [
+  {"what": "grand counter", "x": 0, "y": 3, "name": "counter"},
+  {"what": "handbags in niches", "x": 1, "y": 1},
+  {"what": "column", "x": 5, "y": 1},
+  {"what": "drawing of a dress on couture", "x": 7, "y": 1},
+  {"what": "drawing of a dress on couture", "x": 10, "y": 1},
+  {"what": "column", "x": 12, "y": 1},
+  {"what": "grand changing cabin", "x": 13, "y": 1, "name": "changing-cabin"},
+  {"what": "tall mirror on couture", "x": 15, "y": 1},
+  {"what": "gown on a podium on plum", "x": 8, "y": 4, "name": "gown"},
+  {"what": "jewels under glass", "x": 14, "y": 6, "name": "jewels"},
+  {"what": "table of shoes on couture", "x": 1, "y": 6},
+  {"what": "mannequin in white on couture", "x": 4, "y": 5},
+  {"what": "mannequin in blue on couture", "x": 13, "y": 5},
+  {"what": "velvet rope", "x": 2, "y": 8},
+  {"what": "velvet rope", "x": 5, "y": 8},
+  {"what": "velvet rope", "x": 10, "y": 8},
+  {"what": "velvet rope", "x": 13, "y": 8},
+  {"what": "plant at the left wall on couture", "x": 0, "y": 8},
+  {"what": "plant on couture", "x": 16, "y": 8},
+  {"what": "plum pouf", "x": 3, "y": 9},
+  {"what": "plum pouf", "x": 13, "y": 9},
+  {"what": "grand mat", "x": 8, "y": 10, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "WOMAN_5", "faces": "down"},
+  {"x": 7, "y": 9, "who": "SINNOH_POLICEMAN", "faces": "right"},
+  {"x": 15, "y": 5, "who": "SINNOH_LADY", "faces": "up"},
+  {"x": 7, "y": 6, "who": "WOMAN_2", "faces": "right"}
+ ],
+ "areas": {"gap-in-the-ropes": [8, 8, 9, 8]},
+ "marks": {"guard": [7, 9], "gap-left": [8, 8], "gap-right": [9, 8], "clerk": [1, 3], "counter-front": [1, 5]}
+}

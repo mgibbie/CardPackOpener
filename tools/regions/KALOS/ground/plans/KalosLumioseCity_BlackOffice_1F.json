@@ -1,0 +1,29 @@
+{
+ "name": "KalosLumioseCity_BlackOffice_1F",
+ "about": "Black marble on both sides of a niche, a long desk in it with nobody behind it, and one pool of light on the floor",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "XXXXBBBBBXXXX",
+  "XXXXBBBBBXXXX",
+  "BBBBbbbbbBBBB",
+  "BBBBbbbbbBBBB",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "black window", "x": 5, "y": 0},
+  {"what": "black reception desk", "x": 4, "y": 2, "name": "desk"},
+  {"what": "black stairs up", "x": 9, "y": 2, "name": "stairs-up"},
+  {"what": "black window", "x": 0, "y": 2},
+  {"what": "lamp, lit", "x": 6, "y": 4, "name": "lamp"},
+  {"what": "light on the floor", "x": 5, "y": 6},
+  {"what": "black sofa", "x": 0, "y": 5},
+  {"what": "black sofa", "x": 10, "y": 6},
+  {"what": "black mat", "x": 6, "y": 8, "name": "mat"}
+ ],
+ "marks": {"empty-desk": [6, 4], "under-the-lamp": [6, 6], "desk-front": [6, 4]}
+}

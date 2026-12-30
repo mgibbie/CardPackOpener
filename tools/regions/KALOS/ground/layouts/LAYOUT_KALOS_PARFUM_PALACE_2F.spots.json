@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_PARFUM_PALACE_2F","spots":{"fireworks-player":[22,13],"fireworks-shauna":[23,13],"owner":[21,12],"butler":[24,12],"by-the-stairs":[11,4],"by-the-bedroom":[34,4]},"doors":{"stairs-down":{"at":[[11,2]],"from":"up"},"bedroom":{"at":[[34,2]],"from":"up"}},"areas":{"balcony":[0,11,44,13]},"edges":{}}

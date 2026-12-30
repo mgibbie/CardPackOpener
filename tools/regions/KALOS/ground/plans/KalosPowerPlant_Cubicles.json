@@ -1,0 +1,60 @@
+{
+ "name": "KalosPowerPlant_Cubicles",
+ "about": "The second corridor: rows of cubicles whose desks were left in a hurry",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosPowerhouse", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "..............................",
+  "..............................",
+  "...uuuuuuuuuuu...uuuuuuuuuuu..",
+  "...u....u....u...u....u....u..",
+  "...u....u....u...u....u....u..",
+  "..............................",
+  "...uuuuuu...uuuuuuuuuuuuuuuu..",
+  "...u....u...u....u....u....u..",
+  "...u....u...u....u....u....u..",
+  "..............................",
+  ".............................."
+ ],
+ "stamps": [
+  {"what": "door", "x": 1, "y": 0, "name": "corridor-door"},
+  {"what": "door", "x": 26, "y": 0, "name": "reactor-door"},
+  {"what": "warning lamp", "x": 5, "y": 0},
+  {"what": "warning lamp", "x": 25, "y": 0},
+  {"what": "switchboard", "x": 12, "y": 0},
+  {"what": "cupboard with dials", "x": 18, "y": 0},
+  {"what": "cupboard with dials", "x": 19, "y": 0},
+  {"what": "cupboard with dials", "x": 8, "y": 0},
+  {"what": "desk left in a hurry", "x": 5, "y": 5},
+  {"what": "desk left in a hurry", "x": 10, "y": 5},
+  {"what": "desk left in a hurry", "x": 19, "y": 5},
+  {"what": "desk left in a hurry", "x": 14, "y": 9},
+  {"what": "desk left in a hurry", "x": 18, "y": 9},
+  {"what": "table with a laptop", "x": 24, "y": 5},
+  {"what": "table with a laptop", "x": 4, "y": 9},
+  {"what": "fallen chair", "x": 15, "y": 6},
+  {"what": "fallen chair", "x": 16, "y": 11},
+  {"what": "papers on the floor", "x": 9, "y": 7},
+  {"what": "papers on the floor", "x": 21, "y": 10},
+  {"what": "stool", "x": 26, "y": 6},
+  {"what": "stool", "x": 6, "y": 10},
+  {"what": "coil", "x": 0, "y": 8},
+  {"what": "coil", "x": 28, "y": 8}
+ ],
+ "people": [
+  {"x": 10, "y": 9, "who": "MAN_3", "faces": "down"},
+  {"x": 15, "y": 5, "who": "SCIENTIST_1", "faces": "down"},
+  {"x": 23, "y": 11, "who": "MAN_4", "faces": "left"}
+ ],
+ "items": [
+  {"x": 25, "y": 10, "item": "ZAP_PLATE"}
+ ],
+ "marks": {
+  "zap-plate": [25, 10],
+  "worker-tm43": [10, 9],
+  "scientist-magnet": [15, 5],
+  "man-fresh-water": [23, 11]
+ }
+}

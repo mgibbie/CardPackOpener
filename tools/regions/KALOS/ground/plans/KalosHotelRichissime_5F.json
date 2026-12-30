@@ -1,0 +1,46 @@
+{
+ "name": "KalosHotelRichissime_5F",
+ "about": "The grand suites: a four-poster bed behind one wall, a bathroom of blue tiles behind another, and a corridor without a sound",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosHotel", "Building"],
+ "plan": [
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "gggggggggggggggggggggggggggg",
+  "grrrrrrrrrrrrrrrrrrrrrrrrrrg",
+  "grrrrrrrrrrrrrrrrrrrrrrrrrrg",
+  "IIIIIIggIIIIIIIIIIIIIIIIIIII",
+  "GGGGGGggGGGGGGGGGGGIVVVVVVVV",
+  "GGGGGGggGGGGGGGGGGGIVVVVVVVV",
+  "rrrrrggggggggggggggGvvvvvvvv",
+  "rrrrrggggggggggggggGvvvvvvvv",
+  "rrrrrggggggggggggggvvvvvvvvv",
+  "gggggggggggggggggggvvvvvvvvv"
+ ],
+ "stamps": [
+  {"what": "grand stairs down on corridor", "x": 0, "y": 0, "name": "stairs-down"},
+  {"what": "grand lift on corridor", "x": 4, "y": 0},
+  {"what": "room door", "x": 8, "y": 0},
+  {"what": "picture on corridor", "x": 11, "y": 0},
+  {"what": "window with curtains on corridor", "x": 14, "y": 0},
+  {"what": "room door", "x": 19, "y": 0},
+  {"what": "window with curtains on corridor", "x": 23, "y": 0},
+  {"what": "plant by the wall on corridor", "x": 27, "y": 1},
+  {"what": "four-poster bed", "x": 10, "y": 6},
+  {"what": "red room bedside table", "x": 14, "y": 7},
+  {"what": "red room bedside table", "x": 9, "y": 7},
+  {"what": "dark wardrobe", "x": 16, "y": 6},
+  {"what": "washbasin", "x": 21, "y": 7},
+  {"what": "bath next to the wall", "x": 24, "y": 8},
+  {"what": "window with curtains on corridor", "x": 1, "y": 6},
+  {"what": "grand sofa on red", "x": 1, "y": 8},
+  {"what": "grand low table on red", "x": 1, "y": 10},
+  {"what": "plant on corridor", "x": 5, "y": 10},
+  {"what": "luggage on corridor", "x": 17, "y": 10}
+ ],
+ "people": [
+  {"x": 23, "y": 10, "who": "LASS", "faces": "up"}
+ ],
+ "areas": {"suite": [0, 8, 18, 11], "bathroom": [20, 8, 27, 11], "corridor": [0, 2, 27, 4]},
+ "marks": {"bathroom-girl": [23, 10], "malva": [13, 10], "malva-front": [11, 10], "suite-door": [6, 7], "lost-thing-1": [16, 11], "lost-thing-2": [4, 10], "door-1": [9, 2], "door-2": [20, 2], "lift-front": [4, 2]}
+}

@@ -1,0 +1,110 @@
+{
+ "name": "KalosSantaluneForest",
+ "about": "Santalune Forest: a dark wood of great trunks; one winding path from the south, up the east side, west through three halls, each with a shaft of light, out in the north-west; dead ends west, north-west and north",
+ "kind": "wild place",
+ "sheet": ["hoenn", "KalosForest"],
+ "like": "PetalburgWoods",
+ "plan": [
+  "TTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTn",
+  "TTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTn",
+  "TTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTn",
+  "TTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTn",
+  "TTTTTT...ss...TTTTTTTTTT..........TTTTTTTTTTTTTT",
+  "TTTTTT.f.ss...TTTTTTTTTT.....,,,,,TTTTTTTTTTTTTT",
+  "TTTT......ss...TTTTTTTT......,,,,,TTTTTT....TTTT",
+  "TTTT......ss...TTTTTTTT.......,,,,TTTTTT....TTTT",
+  "TT.,,,..TT.ssf..TTTTTTTT..........TTTTTT...,,,TT",
+  "TT.,,,..TT.sss..TTTTTTTT..........TTTTTT..,,,,TT",
+  "TT,,,.TTTTTTss..TTTTTTTTTTTT..TTTTTTTTTTTTTT,,TT",
+  "TT,,,,TTTTTTss..TTTTTTTTTTTT..TTTTTTTTTTTTTT..TT",
+  "TT,,,.TTTTTT.ss.....TT........TT..............TT",
+  "TT,,,,TTTTTT.ss.....TT.......fTT.........,,,,,TT",
+  "TTTT..TT.....ss.....TT..................,,,,,,TT",
+  "TTTT..TT.....ss.....TT....sssssssss.....,,,,,,TT",
+  "TTTT.......TT.ss....TT....sssssssss......,,,,,TT",
+  "TTTT.f..f..TT.ssf...TT....ss.....ssssss.f.....TT",
+  "TTTT......TT..ssssss...f...ss.TT.ssssssssssss.TT",
+  "TTTT......TT..sssssssssssssss.TT......sssssss.TT",
+  "TT,,,,...TT..,,,,,,ssssssssss.TTTTTTTTTTTTss..TT",
+  "TT,,,,,..TT.,,,,,,....,,,,....TTTTTTTTTTTTss.fTT",
+  "TT,,,,,TTTTTTTTTTTTTTTT.,,.....TTTTTTTTTTTTss.TT",
+  "TT,,,,,TTTTTTTTTTTTTTTT.,,.....TTTTTTTTTTTTss.TT",
+  "TT,,,,TTTTTTTTTTTTTTTTTTTTvvvvvvvvTTTTTTTT.ss.TT",
+  "TT.,,,TTTTTTTTTTTTTTTTTTTT........TTTTTTTTsss.TT",
+  "TT....TTTTTTTTTTTTTTTTTTTT.......TTTTTT...ssTTTT",
+  "TT....TTTTTTTTTTTTTTTTTTTT.......TTTTTT..ss.TTTT",
+  "TT..f..TTTTTTTTTTTTTT..,,,,.......TT.,,,.ss...TT",
+  "TT.....TTTTTTTTTTTTTT..,,,,,......TT,,,.ss....TT",
+  "TTTT.......TTTTTTTT..f..,,,,......f.,,ssss..,,TT",
+  "TTTT.......TTTTTTTT...........sssssssssss.....TT",
+  "TTTTTT...fTTTTTTTT.....sssssssssssssssTT....TTTT",
+  "TTTTTT....TTTTTTTT.....sssssssss......TT....TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTn",
+  "TTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTn",
+  "TTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTn",
+  "TTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTn",
+  "TTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTn",
+  "TTTTTTTTTTTTTTTTTTTTTTsssTTTTTTTTTTTTTTTTTTTTTTn"
+ ],
+ "exits": [
+  {"side": "down", "from": 22, "to": 24},
+  {"side": "up", "from": 8, "to": 10}
+ ],
+ "trainers": [
+  {"x": 34, "y": 33, "who": "YOUNGSTER", "faces": "up", "sees": 3},
+  {"x": 31, "y": 8, "who": "LASS", "faces": "left", "sees": 2},
+  {"x": 17, "y": 16, "who": "LASS", "faces": "left", "sees": 3}
+ ],
+ "people": [
+  {"x": 11, "y": 9, "who": "BOY_1", "faces": "down"},
+  {"x": 12, "y": 10, "who": "BOY_2", "faces": "left"},
+  {"x": 8, "y": 6, "who": "GIRL_1", "faces": "down"}
+ ],
+ "items": [
+  {"x": 7, "y": 33, "item": "POTION"},
+  {"x": 2, "y": 9, "item": "ANTIDOTE"},
+  {"x": 33, "y": 8, "item": "POKE_BALL"}
+ ],
+ "hidden": [
+  {"x": 18, "y": 33, "item": "PINSIRITE"}
+ ],
+ "marks": {
+  "shauna-waits": [24, 32],
+  "friends-meet": [9, 7],
+  "light-hall": [24, 19],
+  "youngster-joey": [34, 33],
+  "lass-anna": [31, 8],
+  "lass-lise": [17, 16],
+  "tierno": [11, 9],
+  "trevor": [12, 10],
+  "rival": [8, 6],
+  "potion": [7, 33],
+  "antidote": [2, 9],
+  "poke-ball": [33, 8],
+  "mega-stone": [18, 33]
+ },
+ "areas": {"way-in": [22, 36, 24, 36], "way-out": [8, 3, 10, 3], "hall": [12, 12, 39, 23]},
+ "signs": [
+  {"x": 20, "y": 32, "board": "dark wooden sign", "name": "south-sign"},
+  {"x": 12, "y": 6, "board": "dark wooden sign", "name": "north-sign"}
+ ],
+ "stamps": [
+  {"what": "light shaft", "x": 35, "y": 12},
+  {"what": "light shaft", "x": 22, "y": 12},
+  {"what": "narrow light shaft", "x": 16, "y": 12},
+  {"what": "great trunk", "x": 24, "y": 4},
+  {"what": "fallen trunk", "x": 27, "y": 26},
+  {"what": "dark small rock", "x": 43, "y": 16},
+  {"what": "fallen trunk", "x": 3, "y": 18},
+  {"what": "mossy stump", "x": 28, "y": 22},
+  {"what": "mossy stump", "x": 44, "y": 30},
+  {"what": "mossy stump", "x": 19, "y": 30},
+  {"what": "big red mushroom", "x": 40, "y": 6},
+  {"what": "small red mushroom", "x": 42, "y": 7},
+  {"what": "small red mushroom", "x": 7, "y": 31},
+  {"what": "small red mushroom", "x": 45, "y": 24},
+  {"what": "small red mushroom", "x": 12, "y": 18},
+  {"what": "small red mushroom", "x": 22, "y": 28},
+  {"what": "small red mushroom", "x": 5, "y": 6}
+ ]
+}

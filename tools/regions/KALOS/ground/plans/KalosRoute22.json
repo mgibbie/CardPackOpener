@@ -1,0 +1,146 @@
+{
+ "name": "KalosRoute22",
+ "about": "Détourner Way: from the paving of Santalune City past a running track of red clay behind white rails and down three ledges like steps, close under a high waterfall, to the pillared hall before Victory Road; the cave behind the falls lies on the green shelf above them",
+ "kind": "route",
+ "sheet": ["hoenn", "KalosRoutes"],
+ "moves": ["cut", "surf", "waterfall", "strength"],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTnTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTnTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT..TTTTTT...===============.......wwwwwwww..mmmmmmmmmmmmmmmmmmmmTT",
+  "TTTTTTTTTT..TTTTTTYY.=.............=......wwwwwwwwww.mmmmmmmmmmmmmmmmmmmmTT",
+  "TTTT....TT....TTYYYY.=.ttttttttttt.=......wwwwwwwwww.mmmmmmmmmmmmmmmmmmmmTT",
+  "TTTT....TT....TTYYYY.=.ttttttttttt.=......wwwwwwwww..mmmmmmmmmmmmmmmmmmmmTT",
+  "TTTT....TT..YYYYYYYY.=.tt.......tt.=.......wwwwwwww.....mmmmmmmmmmmmmmmmmTT",
+  "TTTT....TT.YYYYYYYY..=.tt.......tt.=.....f.wwwwwwww......................TT",
+  "TTTTTT.TT..YYYYYY....=.ttttttttttt.=........wwwwww.......sssss...........TT",
+  "TTTTTT.TT...YYYY.....=.ttttttttttt.=........wwwwww.....sssssss...,,,,....TT",
+  "TT...................=.............=.....,,,wwwwwww.sssssssss.....,,,....TT",
+  "TT.......======......=====....======.....,,,wwwwwww.ssssss...............TT",
+  "TT.............TTTT......................,,,,wwwwww......,,,,............TT",
+  "TT..f..........TTTT......vvvvvvvvvvvvv....,,.wwwww....,,,,,..............TT",
+  "TT.................TTTTTT...,,,,,,,..........wwww...,,,,,,...............TT",
+  "TT.................TTTTTT..,,,,,,,,,.........wwww........................TT",
+  "ssssssssssssss.......TTTTTT.vvvvvvvvvv.......wwww........................TT",
+  "sssssssssssssssssss..TTTTTT......,,,,,.......wwww........................TT",
+  "sssssssssssssssssssssss.TTTT...,,,,,,,.......wwww........................TT",
+  "ssss........ssssssssssssTTTT.vvvvvvvvv...wwwwwwwwwwww....................TT",
+  "TTTT.............sssssssssssss...........wwwwwwwwwwwww...................TT",
+  "TTTT.,,,,,,.........ssssssssssssss.ff..wwwwwsssssssssss.........#########TT",
+  "TT.,,,,,,,,,,...........ssssssssssssssswwwwssssssssssssssssss...#########TT",
+  "TT.,,,,,,,,,,,....YYYY.....sssssssssssssssssssssssssssssssssssss#########TT",
+  "TTTT.,,,,,,,,,,..YYYYYY...,,,,,,,,,.ssssssssssss.........sssssss#########TT",
+  "TTTT...,,,,,,,..YYYYYY....,,,,,,,,,,,....................................TT",
+  "TTTTTT...,,,,...YYYYYYTTTTTTTTTT..,,,,,.................TTTT=======TTTTTTTT",
+  "TTTTTT................TTTTTTTTTT.............vvvvvvvvvvvTTTT.......TTTTTTTT",
+  "TTTT..f..........TTTTTTTTTTTTTTTTTT......,,,,,,,,,,.......TTTT...TTTTTTTTTT",
+  "TTTT.............TTTTTTTTTTTTTTTTTT....,,,,,,,,,,,,,,,,,..TTTT...TTTTTTTTTT",
+  "TTTTTT............TTTTTTTTTTTTTTTTTTTT..,,,,,,,,,,,,,,,,.....TTTTTTTTTTTTTT",
+  "TTTTTT............TTTTTTTTTTTTTTTTTTTT..........,,,,,,,......TTTTTTTTTTTTTT",
+  "TTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTnTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTnTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {"points": [[38, 0], [38, 18], [61, 18], [62, 13], [74, 13], [74, 0]], "narrow": true},
+  {"points": [[39, 0], [39, 17], [60, 17], [61, 12], [74, 12], [74, 0]], "narrow": true},
+  [[40, 0], [40, 16], [59, 16], [60, 11], [74, 11], [74, 0]],
+  {"points": [[52, 0], [52, 5], [55, 5], [56, 7], [74, 7], [74, 0]], "narrow": true},
+  [[53, 0], [53, 4], [56, 4], [57, 6], [74, 6], [74, 0]]
+ ],
+ "exits": [
+  {"side": "left", "from": 16, "to": 19}
+ ],
+ "stamps": [
+  {"what": "high waterfall", "x": 45, "y": 15},
+  {"what": "cave mouth", "door": [59, 7], "name": "waterfall-cave"},
+  {"what": "league hall", "door": [68, 19], "name": "victory-road-gate"},
+  {"what": "sea rocks", "x": 43, "y": 19},
+  {"what": "sea rocks", "x": 49, "y": 19},
+  {"what": "start line", "x": 28, "y": 8},
+  {"what": "hurdle", "x": 27, "y": 4},
+  {"what": "hurdle", "x": 30, "y": 5},
+  {"what": "hurdle", "x": 23, "y": 7},
+  {"what": "round bush", "x": 44, "y": 27},
+  {"what": "cone bush", "x": 8, "y": 10},
+  {"what": "cone bush", "x": 26, "y": 6},
+  {"what": "cone bush", "x": 30, "y": 6},
+  {"what": "bench", "x": 4, "y": 14},
+  {"what": "bench", "x": 57, "y": 20},
+  {"what": "cone bush", "x": 5, "y": 19},
+  {"what": "street lamp on paving", "x": 66, "y": 22},
+  {"what": "street lamp on paving", "x": 70, "y": 22},
+  {"what": "cone bush", "x": 64, "y": 19},
+  {"what": "cone bush", "x": 72, "y": 19},
+  {"what": "round bush", "x": 27, "y": 16},
+  {"what": "round bush", "x": 28, "y": 19},
+  {"what": "boulder on rock", "x": 55, "y": 2},
+  {"what": "boulder on rock", "x": 66, "y": 4},
+  {"what": "small boulder on rock", "x": 70, "y": 3},
+  {"what": "small boulder on rock", "x": 62, "y": 3},
+  {"what": "boulder", "x": 59, "y": 20},
+  {"what": "boulder", "x": 58, "y": 14}
+ ],
+ "blocks": [
+  {"x": 6, "y": 9, "what": "cut"},
+  {"x": 63, "y": 9, "what": "strength"}
+ ],
+ "trainers": [
+  {"x": 10, "y": 13, "who": "SCHOOL_KID_M", "faces": "down", "sees": 4},
+  {"x": 14, "y": 21, "who": "GIRL_1", "faces": "up", "sees": 3},
+  {"x": 15, "y": 10, "who": "LASS", "faces": "left", "sees": 4},
+  {"x": 31, "y": 9, "who": "RUNNING_TRIATHLETE_F", "faces": "left", "sees": 4},
+  {"x": 31, "y": 15, "who": "YOUNGSTER", "faces": "right", "sees": 4},
+  {"x": 37, "y": 22, "who": "LASS", "faces": "down", "sees": 3},
+  {"x": 56, "y": 21, "who": "WOMAN_5", "faces": "down", "sees": 4},
+  {"x": 63, "y": 25, "who": "MAN_3", "faces": "up", "sees": 5}
+ ],
+ "items": [
+  {"x": 6, "y": 4, "item": "ELIXIR"},
+  {"x": 36, "y": 14, "item": "SUPER_POTION"},
+  {"x": 42, "y": 9, "item": "DRACO_PLATE"},
+  {"x": 71, "y": 9, "item": "TM26"}
+ ],
+ "people": [
+  {"x": 44, "y": 21, "who": "FISHERMAN", "faces": "up"}
+ ],
+ "hidden": [
+  {"x": 58, "y": 20, "item": "FULL_RESTORE"},
+  {"x": 57, "y": 14, "item": "MAX_ELIXIR"}
+ ],
+ "berries": [
+  {"x": 10, "y": 30}
+ ],
+ "signs": [
+  {"x": 8, "y": 15, "board": "wooden sign", "name": "route-sign"},
+  {"x": 63, "y": 20, "board": "sign", "name": "gate-sign"},
+  {"x": 20, "y": 11, "board": "wooden sign", "name": "track-sign"}
+ ],
+ "marks": {
+  "rising-star-louise": [31, 9],
+  "lass-elin": [15, 10],
+  "rising-star-loic": [31, 15],
+  "schoolboy-rabbie": [10, 13],
+  "schoolgirl-mackenzie": [14, 21],
+  "lass-elsa": [37, 22],
+  "ace-trainer-hilde": [56, 21],
+  "ace-trainer-adelbert": [63, 25],
+  "super-potion": [36, 14],
+  "elixir": [6, 4],
+  "draco-plate": [42, 9],
+  "tm26": [71, 9],
+  "tanga-berry": [10, 30],
+  "below-the-falls": [47, 21],
+  "before-the-cave": [59, 8],
+  "before-the-gate": [68, 21],
+  "track": [28, 9],
+  "hidden-full-restore": [58, 20],
+  "hidden-max-elixir": [57, 14]
+ },
+ "areas": {
+  "from-the-city": [0, 16, 0, 19],
+  "ledge-steps": [25, 13, 38, 19],
+  "running-track": [22, 3, 34, 10]
+ }
+}

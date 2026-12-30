@@ -1,0 +1,40 @@
+{
+ "name": "KalosPokemonLeague_RadiantChamber",
+ "about": "a white room as high as a church: a rose of glass over the last door, its light on the middle of a floor laid like a flower, and the champion stands in it",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosLeague", "Building"],
+ "stamps": [
+  {"what": "light of the rose", "x": 7, "y": 10},
+  {"what": "rose of glass", "x": 7, "y": 0},
+  {"what": "champion's door on light", "x": 7, "y": 5, "name": "north-door"},
+  {"what": "column on light", "x": 2, "y": 5},
+  {"what": "column on light", "x": 16, "y": 5},
+  {"what": "column on light", "x": 5, "y": 5},
+  {"what": "column on light", "x": 13, "y": 5},
+  {"what": "column on light", "x": 4, "y": 14},
+  {"what": "column on light", "x": 14, "y": 14},
+  {"what": "wide mat", "x": 8, "y": 18, "name": "mat"}
+ ],
+ "marks": {"champion": [9, 11], "challenger": [9, 13]},
+ "plan": [
+  "LLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLL",
+  "lllllll55555lllllll",
+  "lllll555555555lllll",
+  "ll55555lllll55555ll",
+  "ll55555lllll55555ll",
+  "ll55555lllll55555ll",
+  "ll55555lllll55555ll",
+  "ll55555lllll55555ll",
+  "XXllllllrrrllllllXX",
+  "XXllllllrrrllllllXX",
+  "XXXXllllrrrllllXXXX",
+  "XXXXlllllllllllXXXX"
+ ]
+}

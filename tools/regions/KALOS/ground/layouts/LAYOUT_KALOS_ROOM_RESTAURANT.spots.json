@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_ROOM_RESTAURANT","spots":{"waiter":[5,3],"seat":[6,6],"cook-1":[9,6],"cook-2":[9,4],"cook-3":[5,5],"cook-4":[10,7],"cook-5":[7,3],"by-the-door":[8,8],"ladder":[13,2],"grand-table":[7,6]},"doors":{"mat":{"at":[[7,9],[8,9]],"from":"down"}},"areas":{},"edges":{}}

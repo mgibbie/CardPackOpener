@@ -1,0 +1,33 @@
+{
+ "name": "KalosLumioseCity_BlackOffice_3F",
+ "about": "A black room that turns a corner; behind it one lamp is lit, and a girl stands in its light",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "BBBBBBBXXXXXX",
+  "BBBBBBBXXXXXX",
+  "bbbbbbbBBBBBB",
+  "bbbbbbbBBBBBB",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "black stairs down", "x": 0, "y": 0, "name": "stairs-down"},
+  {"what": "black window", "x": 3, "y": 0},
+  {"what": "black window", "x": 8, "y": 2},
+  {"what": "clock on black", "x": 12, "y": 2},
+  {"what": "lamp, lit", "x": 10, "y": 4, "name": "lamp"},
+  {"what": "light on the floor", "x": 9, "y": 6},
+  {"what": "black sofa", "x": 3, "y": 2},
+  {"what": "black desk", "x": 0, "y": 7}
+ ],
+ "people": [
+  {"x": 2, "y": 5, "who": "BATTLE_GIRL", "faces": "up"},
+  {"x": 10, "y": 6, "who": "HEX_MANIAC", "faces": "down"}
+ ],
+ "items": [{"x": 12, "y": 8, "item": "EXPERT_BELT"}],
+ "marks": {"hex-maniac": [10, 6], "battle-girl": [2, 5], "expert-belt-item": [12, 8]}
+}

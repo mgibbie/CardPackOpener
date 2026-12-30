@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_BERRY_FIELD","spots":{"farm-woman":[22,12],"compost-man":[23,18],"compost-left":[21,17],"compost-right":[25,17],"sprinklotad":[10,11],"field-gate":[17,10],"well":[25,12],"miracle-seed":[3,17],"field-sign":[19,3]},"doors":{"farmhouse-door":{"at":[[24,9]],"from":"up"}},"areas":{"field":[3,6,16,17]},"edges":{"north":{"from":13,"to":15}}}

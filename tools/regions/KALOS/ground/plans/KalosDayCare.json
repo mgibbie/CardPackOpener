@@ -1,0 +1,47 @@
+{
+ "name": "KalosDayCare",
+ "about": "The Day Care: a warm room with a stone hearth, a green and a red rug before it, the places of the two POKeMON that stay, a desk for the names and two small tables",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "plan": [
+  "BBBBBBBBBBBBB",
+  "BBBBBBBBBBBBB",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbooobrrrbbb",
+  "bbbooobrrrbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "hearth on timber", "x": 5, "y": 0},
+  {"what": "bookcase on timber", "x": 0, "y": 0},
+  {"what": "small window", "x": 3, "y": 0},
+  {"what": "painting on timber", "x": 9, "y": 0},
+  {"what": "small window", "x": 8, "y": 0},
+  {"what": "drawers on timber", "x": 11, "y": 0},
+  {"what": "desk with a computer", "x": 11, "y": 4},
+  {"what": "round table", "x": 1, "y": 6},
+  {"what": "chair, faces right on timber", "x": 0, "y": 7},
+  {"what": "chair, faces left on timber", "x": 3, "y": 7},
+  {"what": "plant by the wall on timber", "x": 2, "y": 1},
+  {"what": "low table on timber", "x": 9, "y": 7},
+  {"what": "chair, faces right on timber", "x": 8, "y": 7},
+  {"what": "chair, faces left on timber", "x": 11, "y": 7},
+  {"what": "plant on timber", "x": 12, "y": 7},
+  {"what": "plant on timber", "x": 0, "y": 4},
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 11, "y": 6, "who": "OLD_WOMAN", "faces": "left"},
+  {"x": 6, "y": 5, "who": "OLD_MAN", "faces": "up"}
+ ],
+ "marks": {
+  "day-care-woman": [11, 6],
+  "day-care-man": [6, 5],
+  "pokemon-left": [4, 4],
+  "pokemon-right": [8, 4],
+  "egg": [6, 3]
+ }
+}

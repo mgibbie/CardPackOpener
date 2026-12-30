@@ -1,0 +1,40 @@
+{
+ "name": "KalosPowerPlant_Hall",
+ "about": "The power plant's entrance hall: two warning lamps turn beside a door that waits for a key card",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosPowerhouse", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".......lllll.....",
+  "........lll......",
+  ".................",
+  ".................",
+  "~~~............~~",
+  ".................",
+  ".uuuuu.......====",
+  ".....u.......=...",
+  ".............=...",
+  ".............=..."
+ ],
+ "stamps": [
+  {"what": "warning lamp", "x": 7, "y": 0},
+  {"what": "warning lamp", "x": 11, "y": 0},
+  {"what": "door", "x": 8, "y": 0, "name": "corridor-door"},
+  {"what": "slot for a key card", "x": 11, "y": 1},
+  {"what": "switchboard", "x": 2, "y": 0},
+  {"what": "cupboard with dials", "x": 14, "y": 0},
+  {"what": "cupboard with dials", "x": 15, "y": 0},
+  {"what": "cupboard with dials", "x": 0, "y": 0},
+  {"what": "coil", "x": 3, "y": 3},
+  {"what": "coil", "x": 13, "y": 3},
+  {"what": "desk left in a hurry", "x": 2, "y": 9},
+  {"what": "fallen chair", "x": 6, "y": 10},
+  {"what": "papers on the floor", "x": 11, "y": 6},
+  {"what": "table with a laptop", "x": 15, "y": 9},
+  {"what": "mat", "x": 9, "y": 11, "name": "mat"}
+ ],
+ "marks": {
+  "pass-reader": [11, 2]
+ }
+}

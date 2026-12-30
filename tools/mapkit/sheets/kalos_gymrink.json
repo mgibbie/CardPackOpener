@@ -1,0 +1,31 @@
+{
+"set": "gTileset_KalosGymrink",
+"game": "emerald",
+"notes": "The gym of SHALOUR. M the wall from above, W its face (2 or 3 rows, the glowing strip on top), . the polished rink, s the pale side floor with the counter, b a padded bank (solid) round the rink, r a rail (plain walking), l a painted line. The four \"rail that carries\" pieces go IN a run of r (the letter r under them) and slide the player that way.",
+"primary": "gTileset_Building",
+"letters": {
+  "M": {"name": "the wall from above, black inside", "blob": [512, 513, 514, 515, null, 516, 517, 518, 519], "inner": {"tl": 520, "tr": 521, "bl": 522, "br": 523}, "thin": {"h": [524, 525, 526], "v": [527, 528, 529], "one": 530}, "solid": true, "joins": "X"},
+  "W": {"name": "the wall, 2 rows", "solid": true, "edges": true, "blob": [531, 532, 533, 535, 536, 537, 539, 540, 541], "thin": {"v": [534, 538, 542], "h": [539, 540, 541], "one": 542}},
+  ".": {"name": "polished rink", "blob": [543, 544, 544, 545, 546, 546, 545, 546, 546], "inner": {"tl": 547, "tr": 546, "bl": 546, "br": 546}, "thin": {"h": [543, 544, 544], "v": [543, 545, 545], "one": 543}, "joins": "lr", "edges": true},
+  "s": {"name": "the side of the rink, where shoes are allowed", "blob": [548, 549, 549, 550, 551, 551, 550, 551, 551], "inner": {"tl": 552, "tr": 551, "bl": 551, "br": 551}, "thin": {"h": [548, 549, 549], "v": [548, 550, 550], "one": 548}, "joins": "", "edges": true},
+  "b": {"name": "padded bank round the rink, 1 wide", "blob": [553, 554, 555, 556, 557, 558, 559, 560, 561], "inner": {"tl": 562, "tr": 563, "bl": 564, "br": 565}, "thin": {"h": [566, 567, 568], "v": [569, 570, 571], "one": 572}, "solid": true, "joins": ""},
+  "r": {"name": "rail to ride, 1 wide; bends and turntables come of themselves", "mask": {"": 573, "N": 574, "E": 573, "NE": 575, "S": 574, "NS": 574, "ES": 576, "NES": 577, "W": 573, "NW": 578, "EW": 573, "NEW": 579, "SW": 580, "NSW": 581, "ESW": 582, "NESW": 583}},
+  "l": {"name": "line painted on the rink, walked on", "mask": {"": 584, "N": 585, "E": 586, "NE": 587, "S": 588, "NS": 589, "ES": 590, "NES": 591, "W": 592, "NW": 593, "EW": 594, "NEW": 595, "SW": 596, "NSW": 597, "ESW": 598, "NESW": 599}}
+},
+"things": {
+  "mat": {"ids": [[6, 7]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "rail that carries right": {"ids": [[600]], "solid": [[0]], "note": "moves the player on by itself, in the way it faces"},
+  "rail that carries left": {"ids": [[601]], "solid": [[0]], "note": "moves the player on by itself, in the way it faces"},
+  "rail that carries up": {"ids": [[602]], "solid": [[0]], "note": "moves the player on by itself, in the way it faces"},
+  "rail that carries down": {"ids": [[603]], "solid": [[0]], "note": "moves the player on by itself, in the way it faces"},
+  "emblem of the hall": {"ids": [[604, 605, 606, 607, 608, 609, 604], [610, 611, 612, 613, 614, 615, 616], [617, 618, 619, 620, 621, 622, 623], [624, 625, 626, 627, 628, 629, 630], [631, 632, 633, 634, 635, 636, 637], [638, 639, 640, 641, 642, 643, 644], [604, 645, 646, 647, 648, 649, 604]], "solid": [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]], "note": "7 x 7, painted on the floor, walked on"},
+  "ball statue": {"ids": [[650], [651]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "leader's place": {"ids": [[652, 653, 653, 653, 654], [655, 656, 657, 658, 659], [660, 661, 662, 663, 664], [665, 666, 666, 666, 667]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "note": "walked on; it stands clear of the wall"},
+  "counter where skates are lent": {"ids": [[668, 669, 670, 671, 672], [673, 674, 674, 674, 675]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "note": "talked across"},
+  "shelf of skates": {"ids": [[676, 677, 678], [679, 680, 681], [682, 683, 684]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "bench": {"ids": [[685, 686, 687]], "solid": [[1, 1, 1]]},
+  "cone": {"ids": [[688]], "solid": [[1]]},
+  "ball of mirrors": {"ids": [[689, 690, 691], [692, 693, 694]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "loudspeaker": {"ids": [[695, 696], [697, 698]], "solid": [[1, 1], [1, 1]]}
+}
+}

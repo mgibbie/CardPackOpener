@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_KILOUDE_CITY_STATION","spots":{"quiz-lady":[4,7],"vs-recorder-man":[12,7],"conductor":[7,6],"traveller":[15,4]},"doors":{"train":{"at":[[5,4],[6,4]],"from":"up"},"mat":{"at":[[8,11],[9,11]],"from":"down"}},"areas":{},"edges":{}}

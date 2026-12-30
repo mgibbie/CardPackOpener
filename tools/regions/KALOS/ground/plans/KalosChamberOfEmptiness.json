@@ -1,0 +1,53 @@
+{
+ "name": "KalosChamberOfEmptiness",
+ "about": "Chamber of Emptiness: one bare round room of rock with a single stone in its exact middle, and a small niche behind it",
+ "kind": "cave",
+ "sheet": ["hoenn", "KalosCrystal"],
+ "plan": [
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCC...CCCCCCC",
+  "CCCCCCC...CCCCCCC",
+  "CCCCCCC...CCCCCCC",
+  "CCCCCC.....CCCCCC",
+  "CCCC.........CCCC",
+  "CCC...........CCC",
+  "CCC....ggg....CCC",
+  "CCC...ggggg...CCC",
+  "CCC..ggggggg..CCC",
+  "CCC..ggggggg..CCC",
+  "CCC..ggggggg..CCC",
+  "CCC...ggggg...CCC",
+  "CCC....ggg....CCC",
+  "CCCC.........CCCC",
+  "CCCCCC.....CCCCCC",
+  "CCCCCCC...CCCCCCC",
+  "CCCCCCC...CCCCCCC",
+  "CCCCCCC...CCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "door": [8, 20], "name": "mouth"},
+  {"what": "tall rock", "x": 8, "y": 11}
+ ],
+ "items": [
+  {"x": 8, "y": 14, "item": "SPOOKY_PLATE"},
+  {"x": 8, "y": 3, "item": "BANETTITE"}
+ ],
+ "marks": {
+  "the-stone": [8, 12],
+  "spooky-plate": [8, 14],
+  "banettite": [8, 3]
+ },
+ "areas": {
+  "round-room": [3, 7, 13, 17]
+ },
+ "reasons": [
+  {"what": "open share, median screen", "why": "one round room with a stone in its middle: the emptiness is the place"},
+  {"what": "different tiles, median screen", "why": "the same: bare rock, a worn floor and the stone, nothing else"},
+  {"what": "kinds of thing, median screen", "why": "the same"}
+ ]
+}

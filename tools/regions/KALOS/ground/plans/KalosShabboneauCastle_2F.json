@@ -1,0 +1,47 @@
+{
+ "name": "KalosShabboneauCastle_2F",
+ "about": "The lord's dining hall upstairs: a long table laid for one, two suits of armour and a worn carpet",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosKeep", "Building"],
+ "plan": [
+  "BBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBB",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbpppppppbbbbb",
+  "bbbbbpppppppbbbbb",
+  "bbbbbpppppppbbbbb",
+  "bbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "stairs down on stone", "x": 1, "y": 0, "name": "stairs-down"},
+  {"what": "doorway on stone", "x": 13, "y": 0, "name": "bedroom"},
+  {"what": "tapestry red on stone", "x": 5, "y": 0},
+  {"what": "tapestry red on stone", "x": 10, "y": 0},
+  {"what": "lord's table", "x": 5, "y": 4},
+  {"what": "armour on stone", "x": 4, "y": 1},
+  {"what": "armour on stone", "x": 12, "y": 1},
+  {"what": "stone column", "x": 1, "y": 4},
+  {"what": "stone column", "x": 15, "y": 4},
+  {"what": "chest on stone", "x": 0, "y": 10},
+  {"what": "bare table", "x": 14, "y": 8},
+  {"what": "candles on stone", "x": 3, "y": 8},
+  {"what": "candles on stone", "x": 13, "y": 8},
+  {"what": "wide pale square", "x": 7, "y": 0}
+ ],
+ "people": [
+  {"x": 8, "y": 9, "who": "GENTLEMAN", "faces": "up"}
+ ],
+ "marks": {
+  "lords-table": [8, 7],
+  "by-the-stairs": [2, 3]
+ },
+ "items": [
+  {"x": 16, "y": 10, "item": "MAWILITE"},
+  {"x": 2, "y": 11, "item": "ESCAPE_ROPE"}
+ ]
+}

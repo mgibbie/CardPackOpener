@@ -1,0 +1,128 @@
+{
+ "name": "KalosTowerOfMastery",
+ "about": "One great white tower that fills its own rock in the bay, trees packed behind it, with a bare sandbank for a doorstep",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "KalosIsland"
+ ],
+ "like": "Route124",
+ "map": {"border": [[368, 368], [368, 368]]},
+ "moves": [
+  "surf"
+ ],
+ "things": {
+  "step edge 10": {"ids": [[129, 129, 129, 129, 129, 129, 129, 129, 129, 129]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "on": "C", "about": "the edge of a step seen from above, 10 wide"},
+  "step edge 4": {"ids": [[129, 129, 129, 129]], "solid": [[1, 1, 1, 1]], "on": "C", "about": "the edge of a step seen from above, 4 wide"},
+  "step edge 3": {"ids": [[129, 129, 129]], "solid": [[1, 1, 1]], "on": "C", "about": "the edge of a step seen from above, 3 wide"},
+  "step edge 2": {"ids": [[129, 129]], "solid": [[1, 1]], "on": "C", "about": "the edge of a step seen from above, 2 wide"},
+  "plain sand 4": {"ids": [[292], [292], [292], [292]], "solid": [[0], [0], [0], [0]], "on": "b", "about": "sand beside the gravel road, without an edge, 4 long"},
+  "plain sand 3": {"ids": [[292], [292], [292]], "solid": [[0], [0], [0]], "on": "b", "about": "sand beside the gravel road, without an edge, 3 long"},
+  "plain sand 6": {"ids": [[292], [292], [292], [292], [292], [292]], "solid": [[0], [0], [0], [0], [0], [0]], "on": "b", "about": "sand beside the gravel road, without an edge, 6 long"}
+ },
+ "plan": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwCCCCCCCCCCCCCCwwwwwwCCCCC",
+  "wwwwwwwwwwwC............CwwwwwwCCCCC",
+  "wwwwwwwwwwwC.TT......TT.CwwwwwwCCCCC",
+  "CCCCwwwCCCCC.TT......TT.CCCCwwwCCCCC",
+  "CCCCwwwC...................CwwwwwCCC",
+  "CCCCwwwC.TTTTTT......TTTT..Cwwwwwwww",
+  "CCCCwwwC.TTTTTT......TTTT..Cwwwwwwww",
+  "wwwwwCCC.TTTTTT........TT..CCCwwwwww",
+  "wwwwwC...TTTTTT........TT....Cwwwwww",
+  "wwwwwC.TTTTTT.............n..Cwwwwww",
+  "ww~~~C.TTTTTTf..........TTn..Cwwwwww",
+  "w~~~CC.TTTTTTf.........nTTff.CCw~~ww",
+  "w~~~C..TTTTTT..........n......Cw~~~w",
+  "w~~~C.TT.................f.TT.Cb~~~w",
+  "ww~~C.TT..ff.............n.TT.Cb~~~w",
+  "ww~~C.hh.................nff..Cb~~ww",
+  "wwwbC.........ggggggg.....ff..Cbbwww",
+  "wwwbCCC.......ggggggg.......CCCbbbww",
+  "wwwbbbC..ff...ggggggg....ff.Cbbbbbww",
+  "wwwbbbC.====..ggggggg...===.Cbbbbbww",
+  "wwwbbbC.......SSSSSSS.......Cbbbbbww",
+  "wwwwbbCCCCCCCCSSSSSSSCCCCCCCCbbbbwww",
+  "www~~~bbbbbbbbgggggggbbbbbbbbbbbwwww",
+  "www~~~bbbbbbbbgggggggbbbbbbbbbbbwwww",
+  "wwwwwwwwbbbbbbgggggggbbbbbbbbb~~wwww",
+  "wwwwwwwwwwbbbbbggggggbbbbbbb~~~~wwww",
+  "wwwwwwwwwwwwbbbggggggbbbb~~~~wwwwwww",
+  "wCCCCCwww~~~bbbbggggbbbbwwwwwwwwwwww",
+  "wCCCCCwww~~~wbbbggggbbbb~~wwwCCCCCww",
+  "wCCCCCwwww~~~bbbggggbbbb~~wwwCCCCCww",
+  "wwwCCCwwww~~~bbbggggbbbw~~wwwCCCCCww",
+  "wwwwwwwwwwwwwwbbggggbbwwwwwwwwCCCCww",
+  "wwwwwwwwwwwwwwwbggggbwwwwwwwwwwwwwww"
+ ],
+ "shelves": [
+  {"points": [[11, 1], [24, 1], [24, 4], [27, 4], [27, 8], [29, 8], [29, 12], [30, 12], [30, 18], [28, 18], [28, 22], [6, 22], [6, 18], [4, 18], [4, 12], [5, 12], [5, 8], [7, 8], [7, 4], [11, 4]], "narrow": true},
+  [[12, 2], [23, 2], [23, 5], [26, 5], [26, 9], [28, 9], [28, 13], [29, 13], [29, 17], [27, 17], [27, 21], [7, 21], [7, 17], [5, 17], [5, 13], [6, 13], [6, 9], [8, 9], [8, 5], [12, 5]],
+  [[0, 4], [3, 4], [3, 7], [0, 7]],
+  [[31, 1], [35, 1], [35, 5], [33, 5], [33, 4], [31, 4]],
+  [[1, 28], [5, 28], [5, 31], [3, 31], [3, 30], [1, 30]],
+  [[29, 29], [33, 29], [33, 32], [30, 32], [30, 31], [29, 31]]
+ ],
+ "exits": [
+  {"side": "down", "from": 16, "to": 19}
+ ],
+ "stamps": [
+  {"what": "sea tower", "door": [17, 18], "name": "tower-door"},
+  {"what": "street lamp", "x": 12, "y": 18},
+  {"what": "street lamp", "x": 22, "y": 18},
+  {"what": "bench", "x": 10, "y": 17},
+  {"what": "sea rocks", "x": 5, "y": 2},
+  {"what": "sea rocks", "x": 8, "y": 0},
+  {"what": "sea rocks", "x": 27, "y": 1},
+  {"what": "sea rocks", "x": 29, "y": 5},
+  {"what": "sea rocks", "x": 0, "y": 10},
+  {"what": "sea rocks", "x": 33, "y": 9},
+  {"what": "sea rocks", "x": 0, "y": 21},
+  {"what": "sea rocks", "x": 34, "y": 24},
+  {"what": "sea rocks", "x": 31, "y": 27},
+  {"what": "sea rocks", "x": 8, "y": 30},
+  {"what": "sea rocks", "x": 26, "y": 31},
+  {"what": "sea rocks", "x": 0, "y": 26},
+  {"what": "sea rocks", "x": 34, "y": 27},
+  {"what": "sea rocks", "x": 4, "y": 32},
+  {"what": "sea rocks", "x": 1, "y": 1},
+  {"what": "boulder on sand", "x": 6, "y": 23},
+  {"what": "boulder on sand", "x": 11, "y": 25},
+  {"what": "boulder on sand", "x": 25, "y": 23},
+  {"what": "boulder on sand", "x": 23, "y": 26},
+  {"what": "boulder on sand", "x": 13, "y": 29},
+  {"what": "boulder on sand", "x": 21, "y": 30},
+  {"what": "boulder on sand", "x": 29, "y": 23},
+  {"what": "step edge 10", "x": 13, "y": 2},
+  {"what": "step edge 4", "x": 9, "y": 5},
+  {"what": "step edge 3", "x": 23, "y": 5},
+  {"what": "step edge 2", "x": 7, "y": 9},
+  {"what": "step edge 2", "x": 26, "y": 9},
+  {"what": "plain sand 4", "x": 13, "y": 23},
+  {"what": "plain sand 4", "x": 15, "y": 28},
+  {"what": "plain sand 4", "x": 20, "y": 28},
+  {"what": "plain sand 3", "x": 14, "y": 26},
+  {"what": "plain sand 6", "x": 21, "y": 23}
+ ],
+ "people": [
+  {"x": 22, "y": 25, "who": "BLACK_BELT", "faces": "down"},
+  {"x": 13, "y": 27, "who": "RUNNING_TRIATHLETE_F", "faces": "right"},
+  {"x": 9, "y": 24, "who": "LASS", "faces": "up"}
+ ],
+ "items": [
+  {"x": 27, "y": 23, "item": "MAX_ETHER"}
+ ],
+ "hidden": [
+  {"x": 12, "y": 25, "item": "STARDUST"}
+ ],
+ "marks": {
+  "max-ether": [27, 23],
+  "hidden-stardust": [12, 25],
+  "black-belt": [22, 25],
+  "skater": [13, 27],
+  "girl-looking-up": [9, 24],
+  "first-sight": [17, 26],
+  "gate-shut": [17, 19]
+ }
+}

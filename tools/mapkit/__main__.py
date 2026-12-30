@@ -25,8 +25,9 @@ def view_points(m, ends=(), step=8):
     import style
     g = Ground(m)
     way = style.main_way(g, [cells for _, cells in ends])
+    corners = [(x, y) for y in (4, g.h - 5) for x in (7, g.w - 8)] if g.w > 20 and g.h > 14 else []        # where towns thin out
     if way:
-        return way[::step] + ([way[-1]] if (len(way) - 1) % step else [])
+        return way[::step] + ([way[-1]] if (len(way) - 1) % step else []) + corners
     ground = {(x, y) for y in range(g.h) for x in range(g.w) if g.walk[y, x] and g.reach[y, x]}
     out = []
     for y in range(5, max(6, g.h), 9):
@@ -35,6 +36,17 @@ def view_points(m, ends=(), step=8):
             if near and near not in out:
                 out.append(near)
     return out
+
+
+def region(a):
+    import region as world
+    r = world.run(a.region, only=a.only, so_far=a.so_far, write=not a.dry)
+    print(r.text())
+    for name, im in r.pictures(a.scale) if a.out else ():
+        save_picture(im, os.path.join(a.out, name + '.png'))
+    if a.maps:
+        print('%d maps in %s' % (r.write_maps(a.maps), a.maps))
+    return 1 if r.fails else 0
 
 
 def windows(a):
@@ -62,7 +74,7 @@ def lay(a):
     if a.windows:
         import picture
         g = Ground(built.game_map)
-        save_picture(picture.windows(built.game_map, g.things, view_points(built.game_map, checks._ends(g, p.d))), os.path.join(a.out, p.name + '_windows.png'))
+        save_picture(picture.windows(built.game_map, g.things, view_points(built.game_map, checks._ends(g, p))), os.path.join(a.out, p.name + '_windows.png'))
     with open(os.path.join(a.out, p.name + '.txt'), 'w', encoding='utf8', newline='\n') as f:
         f.write(report.text() + '\n')
     return 1 if report.fails else 0
@@ -92,7 +104,7 @@ def check(a):
     import style
     gamedata.more_folders += [os.path.abspath(f) for f in a.beside]
     m = gamedata.Map(a.map)
-    r = checks.check(m, a.kind or style.kind_of(m, 0))
+    r = checks.check(m, a.kind or ('house' if m.primary != gamedata.GENERAL else style.kind_of(m, 0)))
     print(r.text())
     if a.out:
         save_picture(r.picture(), a.out)
@@ -126,6 +138,9 @@ def learn_all(a):
     for game in [a.game] if a.game else list(gamedata.REGION):
         path, maps, near, pairs = learn.save(game)
         print('%s: %d maps, %d neighbours, %d pairs, %d bytes' % (os.path.basename(path), maps, near, pairs, os.path.getsize(path)), flush=True)
+        rooms = learn.save_rooms(game)
+        if rooms:
+            print('%s: %d rooms, %d pairs' % (os.path.basename(rooms[0]), rooms[1], rooms[3]), flush=True)
     print('stamps.json:', stamps.save(), flush=True)
     _, broken = style.calibrate()
     print('style.json: lines broken by the real maps')
@@ -136,11 +151,12 @@ def learn_all(a):
 def stamps_list(a):
     import stamps
     from sheets import Sheet
-    known = stamps.of_sheet(Sheet(a.game, 'gTileset_' + a.secondary))
+    sheet = Sheet(a.game, 'gTileset_' + a.secondary)
+    known = stamps.of_sheet(sheet)
     for name, s in sorted(known.items()):
         print('%-34s %dx%d%s' % (name, len(s['ids'][0]), len(s['ids']), '  door %d,%d' % tuple(s['door']) if s.get('door') else ''))
     if a.out:
-        save_picture(stamps.contact_sheet(a.game, None, 'gTileset_' + a.secondary), a.out)
+        save_picture(stamps.contact_sheet(a.game, None, 'gTileset_' + a.secondary, own=known, primary=sheet.primary), a.out)
 
 
 def letters(a):
@@ -157,7 +173,8 @@ def letters(a):
 def beside(a):
     import learn
     from sheets import Sheet
-    own, pairs, s = 'gTileset_' + a.secondary, learn.load(a.game)[1], Sheet(a.game, 'gTileset_' + a.secondary)
+    own, s = 'gTileset_' + a.secondary, Sheet(a.game, 'gTileset_' + a.secondary)
+    pairs = learn.load(a.game, s.primary)[1]
     say = lambda i: '%d%s' % (i, '' if s.read(i) == '?' else '"%s"' % s.read(i))
     seen = [p for p in pairs.seen if p[0] in ('', own)]
     for word, found in (('left of', [i for _, w, i, j in seen if w == 'e' and j == a.tile]), ('right of', [j for _, w, i, j in seen if w == 'e' and i == a.tile]),
@@ -168,7 +185,7 @@ def beside(a):
 def show(a):
     import picture
     if a.what == 'tiles':
-        im = picture.sheet('gTileset_General', 'gTileset_' + (a.name or 'Petalburg'), a.game, a.name is not None)
+        im = picture.sheet('gTileset_' + a.primary, 'gTileset_' + (a.name or 'Petalburg'), a.game, a.name is not None)
     else:
         gamedata.more_folders += [os.path.abspath(f) for f in a.beside]
         m = gamedata.Map(a.name)
@@ -183,6 +200,7 @@ def main():
 
     def command(name, run, about):
         c = subs.add_parser(name, help=about, description=about)
+        c.add_argument('--overlay', action='append', default=[], metavar='FOLDER', help='a folder like overworld/data that is looked at before it (several: say it again; or MAPKIT_OVERLAY)')
         c.set_defaults(run=run)
         return c
     c = command('lay', lay, 'plan in; layout, map, report and picture out')
@@ -191,10 +209,18 @@ def main():
     c.add_argument('--beside', nargs='*', default=[], help='folders with maps laid earlier, so exits can be held against them')
     c.add_argument('--rules-only', action='store_true', help='without the learned neighbours')
     c.add_argument('--alone', action='store_true', help='the picture without the real map')
-    c.add_argument('--windows', action='store_true', help='also a picture of the game\'s screen at every eighth step of the way')
+    c.add_argument('--windows', action='store_true', help='also a picture of the game\'s screen at every eighth step of the way, and its four corners')
     c = command('examples', examples, 'lays the plans of examples/ again; run it after a table or a plan changes')
     c.add_argument('--out', help='another folder than examples/ itself')
     c.add_argument('--no-pictures', action='store_true')
+    c = command('region', region, 'lays every plan of tools/regions/<REGION>/ground/plans and checks the world as one: joins, edges, doors, what is missing')
+    c.add_argument('region', help='such as KALOS: a folder of tools/regions, or a path to one')
+    c.add_argument('--out', help='where the pictures go (region.png, seams/); without it none are made')
+    c.add_argument('--maps', metavar='FOLDER', help='also writes them there as the game reads them, joins and doors linked, to try them in it')
+    c.add_argument('--only', nargs='*', default=[], metavar='MAP', help='only these maps, with their joins and doors')
+    c.add_argument('--so-far', action='store_true', help='work in progress: a map without a plan is listed, not failed')
+    c.add_argument('--dry', action='store_true', help='do not write ground/layouts')
+    c.add_argument('--scale', type=int, default=4, help='pixels for a tile in the picture of the region')
     c = command('windows', windows, 'the game\'s screen (15 by 10 tiles) at places of a map: every eighth step of the way, or --at')
     c.add_argument('map')
     c.add_argument('--at', nargs='*', default=[], metavar='X,Y')
@@ -230,11 +256,14 @@ def main():
     c.add_argument('what', choices=('map', 'tiles'))
     c.add_argument('name', nargs='?')
     c.add_argument('--game', choices=games, default='emerald')
+    c.add_argument('--primary', default='General', help='the primary set of the tiles: General, or Building for rooms')
     c.add_argument('--box', type=int, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1'), help='a crop with every tile\'s number')
     c.add_argument('--beside', nargs='*', default=[])
     c.add_argument('--out', required=True)
     a = top.parse_args()
     try:
+        if a.overlay:
+            gamedata.overlay(a.overlay)
         sys.exit(a.run(a) or 0)
     except (ValueError, FileNotFoundError) as e:
         sys.exit('mapkit: %s' % e)

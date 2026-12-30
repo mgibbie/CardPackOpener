@@ -19,14 +19,16 @@ ASIDE = {'s': '1', 'l': '2', 'd': '3', 'r': '4', '#': '5', '=': '6', 'h': '7', '
 @lru_cache(None)
 def tables():
     """{(game, tileset): table}, every file of sheets/ merged. A file holds one table or a list of them. The secondary_*.json
-    files are read first, so that a table written by hand has the last word on a letter."""
+    files are read first, so that a table written by hand has the last word on a letter. A table whose "primary" is not
+    gTileset_General (rooms) goes under (game, tileset, primary): a few secondary sets are drawn with both."""
     out, found = {}, []
     for path in sorted(glob.glob(os.path.join(HERE, '*.json')), key=lambda p: (not os.path.basename(p).startswith('secondary_'), p)):
         with open(path, encoding='utf8') as f:
             t = json.load(f)
         found += t if isinstance(t, list) else [t]
     for t, game in ((t, game) for t in found for game in _listed(t.get('game', 'emerald'))):
-        have = out.setdefault((game, t['set']), {'letters': {}, 'things': {}, 'colours': {}, 'same': [], 'with': {}})
+        rooms = (t['primary'],) if t.get('primary', gamedata.GENERAL) != gamedata.GENERAL else ()
+        have = out.setdefault((game, t['set']) + rooms, {'letters': {}, 'things': {}, 'colours': {}, 'same': [], 'with': {}})
         for part in ('letters', 'things', 'colours', 'with'):
             for k, v in t.get(part, {}).items():
                 have[part][k] = v
@@ -45,7 +47,7 @@ def _numbers(rule):
     out = []
 
     def walk(v, key=None):
-        if key in ('crown', 'solid', 'level', 'on', 'strict'):
+        if key in ('crown', 'solid', 'level', 'on', 'strict', 'stands'):
             return
         if isinstance(v, bool):
             return
@@ -75,10 +77,14 @@ def _side_by_side(rule, other):
 
 
 class Sheet:
-    def __init__(self, game, secondary, colour=None):
+    def __init__(self, game, secondary, colour=None, primary=None):
+        """`primary` is gTileset_General unless the secondary's only table names another; a real map says its own"""
         self.game, self.secondary, self.split = game, secondary, gamedata.PRIMARY_TILES[game]
-        first = tables().get((game, 'gTileset_General'), {'letters': {}, 'things': {}, 'same': [], 'colours': {}})
-        second = tables().get((game, secondary), {'letters': {}, 'things': {}, 'same': [], 'colours': {}})
+        others = [k[2] for k in tables() if len(k) > 2 and k[:2] == (game, secondary)] if (game, secondary) not in tables() else []
+        self.primary = primary or (others or [gamedata.GENERAL])[0]
+        nothing = {'letters': {}, 'things': {}, 'same': [], 'colours': {}}
+        first = tables().get((game, self.primary), nothing)
+        second = tables().get((game, secondary) if self.primary == gamedata.GENERAL else (game, secondary, self.primary), nothing)
         self.letters, self.things = dict(first['letters']), dict(first['things'])
         taken = {}
         for c, rule in second['letters'].items():
@@ -90,13 +96,17 @@ class Sheet:
                 rest = {k: {**self.letters[c][k], **v} if isinstance(v, dict) and k in self.letters[c] else v for k, v in rule.items() if k != 'more'}
                 rule = {**self.letters[c], **rest, 'also': self.letters[c].get('also', []) + rule['more']}
             self.letters[c] = rule
+        stands, own = first['letters'].get('o', {}).get('stands'), second['letters']
+        if stands and 'stands' in self.letters['o']:       # a boulder is painted on its ground: on a ground of the secondary's own there is none, unless it says so
+            stands = {taken.get(c, c): i for c, i in stands.items() if c in taken or c not in own and not (c == 'm' and 'C' in own)}
+            self.letters['o'] = {**self.letters['o'], 'stands': {**stands, **own.get('o', {}).get('stands', {})}}
         for c, digit in taken.items():     # the two grounds run into each other without an edge
             for a, b in ((c, digit), (digit, c)):
                 self.letters[a] = {**self.letters[a], 'joins': self.letters[a].get('joins', '') + b}
         self.things.update(second['things'])
         self.border = second.get('border') or first.get('border')
         self.walls = second.get('walls', False)       # a cave: its rock goes on above every floor
-        self.known = bool(first['letters'])
+        self.known = bool(self.letters)
         if colour and colour not in second['colours']:
             raise ValueError('%s has no colour "%s"; it has: %s' % (secondary, colour, ', '.join(second['colours']) or 'none'))
         # the same letters in another colour: each takes another letter's rule, or a few numbers of its own
@@ -122,7 +132,7 @@ class Sheet:
             if wide:
                 self.letters[c] = {**rule, **wide}
         self._reading = self._read_table()
-        self.pictures = gamedata.doubles('gTileset_General', game)
+        self.pictures = gamedata.doubles(self.primary, game)
         for c, ids in second.get('with', {}).items():      # grounds of the town's own that run into one another without an edge
             if c in self.letters and c not in self.rocks:
                 more = ''.join(sorted({self._reading.get(i, c) for i in ids} - {c}))

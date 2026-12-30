@@ -1,0 +1,47 @@
+{
+ "name": "KalosBattleChateau_EastRoom",
+ "about": "The river room of the chateau: three wide windows on the water, and a long carpet with two rings for a pair",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosKeep", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "......rrr......",
+  "......rrr......",
+  "......rrr......",
+  "..............."
+ ],
+ "stamps": [
+  {"what": "river window", "x": 1, "y": 0},
+  {"what": "river window", "x": 6, "y": 0},
+  {"what": "river window", "x": 11, "y": 0},
+  {"what": "carpet for two nobles", "x": 4, "y": 5},
+  {"what": "armour", "x": 4, "y": 1},
+  {"what": "armour", "x": 10, "y": 1},
+  {"what": "wide mat", "x": 6, "y": 12, "name": "mat"},
+  {"what": "column", "x": 0, "y": 3},
+  {"what": "column", "x": 14, "y": 3},
+  {"what": "armchair", "x": 1, "y": 3},
+  {"what": "low table", "x": 3, "y": 4},
+  {"what": "armchair", "x": 12, "y": 3},
+  {"what": "low table", "x": 10, "y": 4},
+  {"what": "long table", "x": 0, "y": 9},
+  {"what": "candles", "x": 4, "y": 9},
+  {"what": "sofa", "x": 11, "y": 9},
+  {"what": "low table", "x": 11, "y": 11},
+  {"what": "candles", "x": 10, "y": 9}
+ ],
+ "people": [],
+ "marks": {
+  "noble-left": [5, 6],
+  "noble-right": [9, 6],
+  "challenger": [7, 9]
+ }
+}

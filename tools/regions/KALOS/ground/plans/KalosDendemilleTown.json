@@ -1,0 +1,586 @@
+{
+ "name": "KalosDendemilleTown",
+ "about": "a farm village on a slope in the first frost: a stream drops from the rock in the north-west and runs south under a stone bridge of two arches; over the bridge a tall white windmill stands on its terrace above ploughed fields",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "KalosHills"
+ ],
+ "like": "FallarborTown",
+ "moves": [
+  "surf",
+  "cut"
+ ],
+ "fray": 0.12,
+ "plan": [
+  "TTTTnmmmmmmmppmmmm..qq.qTTTT..TTTTn.nTT..TTTT",
+  "TTTTnmmmmmmmppmmmm..qq.qTTTTqqTTTTn.nTTqqTTTT",
+  "TTTT...mmmmmppmmmm..qqssTTqqqqqqqqq..qqqqqqTT",
+  "TTTT.....mmmmmmmmm..qqssTTqqqqqqqqq..qqqqqqTT",
+  "TTTTqqqqq...........ssssqqqqqqqqq.q..qqqqqqTT",
+  "TTTTqqqqqq.ccccccc..ssssqqq.qqqqqnq..qqqqq.TT",
+  "TTqqqqqqqq.cccccccf.qsssqqqnqqqqqnq..qqqqqn..",
+  "TTqqqqqqqq.ccccccc..qsssqqqnqqqqqqq..qqqqqn..",
+  "TTqqqqqqq...ccccccf.qssssssqqqqqqqq...sss....",
+  "TTqqqqqqq...cccccc..sssssssssqqqqqq....SS....",
+  "TTqqqqqqss..cccccc..ssssqqsssqqqqqqn..sss....",
+  "TT......ss...cccccc.ssssqqsssqqqqssnsssssqnq.",
+  "TT......ss..ncccccc..SSS.qsssqqqqsssssssqqnq.",
+  "TT......ss..nccccccnssss..qqsssssss..........",
+  "TT......ss...ccccccnssss..qqsssssqq..........",
+  "TT.......sssssccccccccsssss......SS........TT",
+  "ssssssssssssssccccccccssssssqqqqqssqqqqqqqqTT",
+  "ssssssssssssssccccccccssssssqqqqqssq6666666TT",
+  "sssssssssss...ccccccccsssss66666666q6fffff6TT",
+  "ssss.....ss...cccccccc.ssss6hhhhhq6q6fffff6q.",
+  "TT.......ss...ccccccccfsssn6.....q6qqddddd6q.",
+  "TTqqqqfqqss.TT.cccccc..sssn6hhhhhqqqqddddd6q.",
+  "TTqqqqqqqsssTT.cccccc.fsss.6.....qqq6ddddd6q.",
+  "TTqqqqqqqsss...cccccc..sssn6hhhhhq6q6ddddd6q.",
+  "TTTTqqqqqsssn.cccccc..sss..6...qqq6qqqqqq....",
+  "TTTTqqqq.sssn.cccccc..sss..qqqqqqqqqqqqqq..TT",
+  "TT.......sss..ccccccTTsss..qqqqqqqTTqqqqqqqTT",
+  "TT......sss...ccccccTTsss.qqqqqqqqTTqhhhhhqq.",
+  "TT..fff.sss.ncccccc....sssqqqqqqqqTTqhhhhhqq.",
+  "TT..fff.sss.ncccccc....sssqqqqqqqqTTqqhhhhqTT",
+  "TT...ssssss..cccccc.TT.sss.qqqqqqqqqqqqqqqqTT",
+  "TT...sssss...cccccc.TT.sssss.qqqqssssqqqqqq..",
+  "TTTTqqqqqqqqccccccTTTT.ssssssssss......ssssqq",
+  "TTTT..qqqqqfccccccTTTT.ssssssssssssssssssss..",
+  "TTTTTTqqqqqfccccccTTTT......sssssssssssssqqqq",
+  "TTTTTT..qqq.ccccccTTTT..f.qqf.qqqssss..ssqqqq",
+  "TTTTTTTT...cccccc.TTTTTT.fqqqnqqqqqq.n..f....",
+  "TTTTTTTT...cccccc.TTTTTT.fff.n.......n...TTTT",
+  "TTTTTTTTTTncccccc.TTTTTTTTTT....TTTTTTTT.TTTT",
+  "TTTTTTTTTTncccccc.TTTTTTTTTT....TTTTTTTT....."
+ ],
+ "shelves": [
+  [
+   [
+    19,
+    0
+   ],
+   [
+    19,
+    12
+   ],
+   [
+    24,
+    12
+   ],
+   [
+    25,
+    15
+   ],
+   [
+    35,
+    15
+   ],
+   [
+    36,
+    13
+   ],
+   [
+    44,
+    13
+   ],
+   [
+    44,
+    0
+   ]
+  ],
+  [
+   [
+    35,
+    0
+   ],
+   [
+    35,
+    4
+   ],
+   [
+    36,
+    9
+   ],
+   [
+    42,
+    9
+   ],
+   [
+    43,
+    8
+   ],
+   [
+    44,
+    8
+   ],
+   [
+    44,
+    0
+   ]
+  ],
+  [
+   [
+    5,
+    0
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    17,
+    0
+   ]
+  ]
+ ],
+ "exits": [
+  {
+   "side": "left",
+   "from": 16,
+   "to": 19
+  },
+  {
+   "side": "up",
+   "from": 20,
+   "to": 23
+  },
+  {
+   "side": "right",
+   "from": 32,
+   "to": 35
+  }
+ ],
+ "stamps": [
+  {
+   "what": "viaduct on water",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "what": "center 4x4",
+   "door": [
+    4,
+    14
+   ],
+   "name": "pokemon-center-door"
+  },
+  {
+   "what": "cottage",
+   "door": [
+    8,
+    9
+   ],
+   "name": "move-house-door"
+  },
+  {
+   "what": "cottage on frost",
+   "door": [
+    39,
+    7
+   ],
+   "name": "north-east-house-door"
+  },
+  {
+   "what": "brick cottage",
+   "door": [
+    6,
+    29
+   ],
+   "name": "south-west-house-door"
+  },
+  {
+   "what": "windmill on frost",
+   "door": [
+    30,
+    12
+   ],
+   "name": "windmill-door"
+  },
+  {
+   "what": "waterfall",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "what": "globe lamp",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "what": "globe lamp",
+   "x": 22,
+   "y": 18
+  },
+  {
+   "what": "globe lamp",
+   "x": 24,
+   "y": 18
+  },
+  {
+   "what": "globe lamp",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "what": "globe lamp",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "what": "globe lamp",
+   "x": 27,
+   "y": 30
+  },
+  {
+   "what": "globe lamp on frost",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "what": "bench",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "what": "bench",
+   "x": 9,
+   "y": 34
+  },
+  {
+   "what": "flower tub",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "what": "flower tub",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "what": "small boulder on rock",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "what": "boulder on rock",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "what": "boulder on rock",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "what": "boulder",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "boulder",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "what": "bench on frost",
+   "x": 31,
+   "y": 31
+  }
+ ],
+ "people": [
+  {
+   "x": 25,
+   "y": 17,
+   "who": "SCIENTIST_1",
+   "faces": "left"
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "who": "MAN_3",
+   "faces": "left"
+  },
+  {
+   "x": 28,
+   "y": 14,
+   "who": "EXPERT_F",
+   "faces": "down"
+  },
+  {
+   "x": 31,
+   "y": 3,
+   "who": "GENTLEMAN",
+   "faces": "down"
+  },
+  {
+   "x": 38,
+   "y": 32,
+   "who": "HIKER",
+   "faces": "left"
+  },
+  {
+   "x": 38,
+   "y": 10,
+   "who": "MAN_2",
+   "faces": "up"
+  },
+  {
+   "x": 35,
+   "y": 20,
+   "who": "EXPERT_M",
+   "faces": "left"
+  },
+  {
+   "x": 32,
+   "y": 25,
+   "who": "LITTLE_GIRL",
+   "faces": "right"
+  },
+  {
+   "x": 10,
+   "y": 20,
+   "who": "BOY_1",
+   "faces": "right"
+  },
+  {
+   "x": 12,
+   "y": 30,
+   "who": "FISHERMAN",
+   "faces": "right"
+  },
+  {
+   "x": 3,
+   "y": 18,
+   "who": "LASS",
+   "faces": "left"
+  },
+  {
+   "x": 22,
+   "y": 7,
+   "who": "HIKER",
+   "faces": "up"
+  },
+  {
+   "x": 27,
+   "y": 33,
+   "who": "WOMAN_1",
+   "faces": "up"
+  },
+  {
+   "x": 8,
+   "y": 24,
+   "who": "OLD_MAN",
+   "faces": "down"
+  },
+  {
+   "x": 6,
+   "y": 33,
+   "who": "YOUNGSTER",
+   "faces": "left"
+  }
+ ],
+ "items": [
+  {
+   "x": 39,
+   "y": 22,
+   "item": "BIG_ROOT"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 41,
+   "y": 30,
+   "item": "NUGGET"
+  },
+  {
+   "x": 8,
+   "y": 12,
+   "item": "HEAL_BALL"
+  },
+  {
+   "x": 5,
+   "y": 9,
+   "item": "X_SPEED"
+  }
+ ],
+ "berries": [
+  {
+   "x": 28,
+   "y": 28
+  },
+  {
+   "x": 30,
+   "y": 28
+  },
+  {
+   "x": 32,
+   "y": 28
+  }
+ ],
+ "signs": [
+  {
+   "x": 5,
+   "y": 20,
+   "board": "town sign",
+   "name": "dendemille-sign"
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "board": "town sign",
+   "name": "windmill-sign"
+  },
+  {
+   "x": 24,
+   "y": 5,
+   "board": "wooden sign",
+   "name": "frost-cavern-sign"
+  },
+  {
+   "x": 39,
+   "y": 36,
+   "board": "wooden sign",
+   "name": "route-17-sign"
+  }
+ ],
+ "marks": {
+  "sycamore": [
+   25,
+   17
+  ],
+  "dexio": [
+   25,
+   16
+  ],
+  "moomoo-milk-seller": [
+   28,
+   14
+  ],
+  "big-nugget-man": [
+   31,
+   3
+  ],
+  "mamoswine-keeper": [
+   38,
+   32
+  ],
+  "north-east-man": [
+   38,
+   10
+  ],
+  "field-farmer": [
+   35,
+   20
+  ],
+  "berry-girl": [
+   32,
+   25
+  ],
+  "bridge-boy": [
+   10,
+   20
+  ],
+  "stream-fisherman": [
+   12,
+   30
+  ],
+  "route-15-lass": [
+   3,
+   18
+  ],
+  "cavern-hiker": [
+   22,
+   7
+  ],
+  "gate-road-walker": [
+   27,
+   33
+  ],
+  "south-west-gardener": [
+   8,
+   24
+  ],
+  "frost-boy": [
+   6,
+   33
+  ],
+  "big-root": [
+   39,
+   22
+  ],
+  "hidden-nugget": [
+   41,
+   30
+  ],
+  "hidden-heal-ball": [
+   8,
+   12
+  ],
+  "hidden-x-speed": [
+   5,
+   9
+  ],
+  "fly-landing": [
+   5,
+   16
+  ],
+  "mamoswine": [
+   39,
+   29
+  ],
+  "before-the-windmill": [
+   30,
+   14
+  ],
+  "on-the-bridge": [
+   18,
+   17
+  ],
+  "ride-starts": [
+   40,
+   33
+  ]
+ },
+ "areas": {
+  "choke-abomasnow": [44, 32, 44, 35],
+  "east-gate": [
+   44,
+   32,
+   44,
+   35
+  ],
+  "bridge": [
+   14,
+   16,
+   21,
+   17
+  ],
+  "fields": [
+   27,
+   17,
+   42,
+   31
+  ],
+  "windmill-terrace": [
+   20,
+   1,
+   35,
+   14
+  ],
+  "north-road": [
+   20,
+   0,
+   23,
+   5
+  ]
+ }
+}

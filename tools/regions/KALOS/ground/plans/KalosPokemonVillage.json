@@ -1,0 +1,120 @@
+{
+ "name": "KalosPokemonVillage",
+ "about": "a round meadow in a deep wood, yellow and lilac with flowers to the edge of the trees; three huts patched from scrap stand about a ring of stones, and a river comes down over a fall in the west",
+ "kind": "wild place",
+ "sheet": ["hoenn", "KalosWorks"],
+ "like": "Route119",
+ "moves": ["surf", "waterfall", "cut"],
+ "things": {
+  "stove hut with a curtain": {"ids": [[743, 744, 745, 746], [747, 748, 749, 749], [750, 751, 752, 753], [754, 755, 756, 757]], "solid": [[0, 0, 0, 0], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 0, 1]], "door": [2, 3]}
+ },
+ "plan": [
+  "mmmmmmmmmmmmmmmmmm.TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "mmmmmmmmmmmmmmmmmm.TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "mmmmmmmmmmmmmmmmmm.TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "mmmmmmmmppppmmmmmm.TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "mmmmmmmppppppmmmmm.TTTTTT......VVVVTTTTTTTTTT",
+  "mmmmmmmppppppmmmmm.TTTTTT......VVVVTTTTTTTTTT",
+  "mmmmmmmmppppmmmmmm.TT..........VVVVVVTTTTTTTT",
+  "mmmmmmmmmmmmmm.....TT.........VVVVVVVTTTTTTTT",
+  "mmmmmmmmmmmmmm...TT...........V.VVVVVVVTTTTTT",
+  "mmmmmm...........TT...............VVV..TTTTTT",
+  "mmmmmm..pppppp....................VVsssssssss",
+  "mmmmmm..ppppppp......,,,,........ssssssssssss",
+  "mmmmmm..ppppppp.......,,,....fsssssssssssssss",
+  "mmmmmm...pppppp.Y.............sssssssssssssss",
+  "mmmmmm...pppppp.YY..ff.......sssss.....TTTTTT",
+  ".........ppppp.......ff..llllssss......TTTTTT",
+  "TT.......ppppp...YY.....lllll.....,,,..TTTTTT",
+  "TT....VVVppppp...YYY.uu.llllll...,,,,..TTTTTT",
+  "TT....VVV.pppp......uuu..lllll....,,,....TTTT",
+  "TTfff..VVVppppp.....uuu..lll..........ff.TTTT",
+  "TTff...VVVppppp.......................fffTTTT",
+  "TT..VVVVV.pppppp.................,,,.....TTTT",
+  "TTTTVVVVV..ppppp................,,.......TTTT",
+  "TTTT.......ppppp....,,,.............YYYY.TTTT",
+  "TTTT.TTn..pppppppVV............fffYYYYYYYTTTT",
+  "TTTT.TTn..pppppppVV.....fff....ff.YYYYYYYTTTT",
+  "TT...VVVVppppppppVVV...fff.,,,...Y.YYYYTTTTTT",
+  "TT...VVVppppppppppVV....VVV,,,,..Y..YYYTTTTTT",
+  "TT..VVV.ppppppppppVV..VVVVV.,,,.YYY..YYTTTTTT",
+  "TTff..ff.pppppppppVV..VVVVV..YYYYYYY..YTTTTTT",
+  "TTTT.ffffppppppppVVTTTTVVVV...YYYYYYYTTTTTTTT",
+  "TTTT............VV.TTTTVVVV...YYYYYYYTTTTTTTT",
+  "TTTTTTTTTTnTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTnTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTnTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTnTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {"points": [[0, 0], [0, 15], [6, 15], [6, 9], [14, 9], [14, 7], [18, 7], [18, 0]], "narrow": true},
+  [[0, 0], [0, 14], [5, 14], [5, 8], [13, 8], [13, 6], [17, 6], [17, 0]]
+ ],
+ "exits": [
+  {"side": "right", "from": 10, "to": 13}
+ ],
+ "stamps": [
+  {"what": "green bin", "x": 20, "y": 10}, {"what": "green bin", "x": 26, "y": 9}, {"what": "green bin", "x": 38, "y": 23}, {"what": "green bin", "x": 33, "y": 10}, {"what": "tyre on a tree", "x": 16, "y": 18},
+  {"what": "waterfall", "x": 9, "y": 7},
+  {"what": "waterfall", "x": 9, "y": 9},
+  {"what": "cave mouth", "door": [3, 15], "name": "cave-mouth"},
+  {"what": "hut with a blue cloth", "x": 22, "y": 6},
+  {"what": "stove hut with a curtain", "door": [31, 10], "name": "hut-door"},
+  {"what": "low hut", "x": 34, "y": 20},
+  {"what": "crates", "x": 27, "y": 8},
+  {"what": "crates", "x": 39, "y": 22},
+  {"what": "crates", "x": 18, "y": 10},
+  {"what": "boulder", "x": 25, "y": 14},
+  {"what": "boulder", "x": 33, "y": 15},
+  {"what": "boulder", "x": 23, "y": 16},
+  {"what": "boulder", "x": 30, "y": 17},
+  {"what": "boulder", "x": 23, "y": 19},
+  {"what": "boulder", "x": 26, "y": 20},
+  {"what": "boulder", "x": 29, "y": 19},
+  {"what": "small rock", "x": 36, "y": 15},
+  {"what": "small rock", "x": 5, "y": 19},
+  {"what": "boulder", "x": 7, "y": 25},
+  {"what": "boulder", "x": 17, "y": 12},
+  {"what": "small boulder on rock", "x": 2, "y": 5},
+  {"what": "small boulder on rock", "x": 14, "y": 3},
+  {"what": "small boulder on rock", "x": 3, "y": 11},
+  {"what": "boulder on rock", "x": 3, "y": 8},
+  {"what": "boulder on rock", "x": 15, "y": 4},
+  {"what": "boulder", "x": 20, "y": 15}
+ ],
+ "people": [
+  {"x": 26, "y": 17, "who": "EXPERT_M", "faces": "down"}
+ ],
+ "items": [
+  {"x": 3, "y": 28, "item": "PIXIE_PLATE"},
+  {"x": 2, "y": 3, "item": "TM29"},
+  {"x": 20, "y": 8, "item": "FULL_RESTORE"},
+  {"x": 35, "y": 30, "item": "MAX_ETHER"}
+ ],
+ "hidden": [
+  {"x": 18, "y": 20, "item": "PRETTY_WING"}
+ ],
+ "blocks": [
+  {"x": 4, "y": 25, "what": "cut"}
+ ],
+ "marks": {
+  "choke-league": [3, 16],
+  "bin-1": [20, 11],
+  "bin-2": [26, 10],
+  "bin-3": [38, 24],
+  "bin-4": [33, 11],
+  "wulfric": [26, 17],
+  "cut-tree": [4, 25],
+  "pixie-plate": [3, 28],
+  "tm29": [2, 3],
+  "full-restore": [20, 8],
+  "max-ether": [35, 30],
+  "hidden-pretty-wing": [18, 20],
+  "guard": [3, 16],
+  "furfrou": [30, 22],
+  "fletchling": [21, 24],
+  "tyre": [18, 20],
+  "fly-landing": [35, 12],
+  "wulfric-leaves": [35, 15]
+ }
+}

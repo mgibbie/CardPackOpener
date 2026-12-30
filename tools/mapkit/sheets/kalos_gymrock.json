@@ -1,0 +1,30 @@
+{
+"set": "gTileset_KalosGymrock",
+"game": "emerald",
+"notes": "The gym of CYLLAGE. M the wall from above, W its face (2 or 3 rows), . blue mats. The cliff: k a step one walks on, f its face below it (solid), h coloured holds in the face (climbed both ways: put h in f, from a step down to the next), d a low place that is jumped down only (one row of face, not two). u waterfall and p pool, both solid; \"spring in the rock\" goes on f above the fall.",
+"primary": "gTileset_Building",
+"letters": {
+  "M": {"name": "the wall from above, black inside", "blob": [512, 513, 514, 515, null, 516, 517, 518, 519], "inner": {"tl": 520, "tr": 521, "bl": 522, "br": 523}, "thin": {"h": [524, 525, 526], "v": [527, 528, 529], "one": 530}, "solid": true, "joins": "X"},
+  "W": {"name": "the wall, 2 rows", "solid": true, "edges": true, "blob": [531, 532, 533, 535, 536, 537, 539, 540, 541], "thin": {"v": [534, 538, 542], "h": [539, 540, 541], "one": 542}},
+  ".": {"name": "floor of blue mats", "blob": [543, 544, 544, 545, 546, 546, 545, 546, 546], "inner": {"tl": 547, "tr": 546, "bl": 546, "br": 546}, "thin": {"h": [543, 544, 544], "v": [543, 545, 545], "one": 543}, "joins": "hd", "edges": true},
+  "f": {"name": "face of the cliff, 1 row or more", "blob": [548, 549, 550, 551, 552, 553, 554, 555, 556], "inner": {"tl": 552, "tr": 552, "bl": 552, "br": 552}, "thin": {"h": [557, 558, 559], "v": [560, 561, 562], "one": 563}, "solid": true, "joins": "hd"},
+  "k": {"name": "step of the cliff, walked on", "blob": [564, 565, 566, 567, 565, 568, 569, 570, 571], "inner": {"tl": 572, "tr": 573, "bl": 565, "br": 565}, "thin": {"h": [574, 570, 575], "v": [576, 577, 578], "one": 579}, "joins": ""},
+  "h": {"name": "coloured holds on the face: climbed up and down", "fill": [580, 581, 582]},
+  "d": {"name": "a low place in the face: jumped down, never up; 1 row, floor or step below", "blob": [583, 584, 585, 583, 584, 585, 583, 584, 585], "inner": {"tl": 584, "tr": 584, "bl": 584, "br": 584}, "thin": {"h": [583, 584, 585], "v": [586, 586, 586], "one": 586}, "joins": "f"},
+  "u": {"name": "waterfall, 2 to 5 wide", "blob": [587, 588, 589, 590, 591, 592, 593, 594, 595], "inner": {"tl": 591, "tr": 591, "bl": 591, "br": 591}, "thin": {"h": [596, 597, 598], "v": [599, 600, 601], "one": 602}, "solid": true, "joins": ""},
+  "p": {"name": "pool of clear water in a stone rim", "blob": [603, 604, 605, 606, 607, 608, 609, 610, 611], "inner": {"tl": 612, "tr": 613, "bl": 614, "br": 615}, "thin": {"h": [616, 617, 618], "v": [619, 620, 621], "one": 622}, "solid": true}
+},
+"things": {
+  "mat": {"ids": [[6, 7]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "spring in the rock": {"ids": [[623, 624, 625], [626, 627, 628]], "solid": [[1, 1, 1], [1, 1, 1]], "note": "3 wide, on f right above a waterfall 3 wide"},
+  "ball statue": {"ids": [[629], [630]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "leader's place": {"ids": [[631, 632, 632, 632, 633], [634, 635, 636, 637, 638], [639, 640, 641, 642, 643], [644, 645, 645, 645, 646]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "note": "walked on; it stands clear of the wall"},
+  "practice wall": {"ids": [[647, 648, 649], [650, 651, 652], [653, 654, 655]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "bench": {"ids": [[656, 657]], "solid": [[1, 1]]},
+  "shelf of climbing shoes": {"ids": [[658, 659], [660, 661]], "solid": [[1, 1], [1, 1]]},
+  "coil of rope": {"ids": [[662], [663]], "solid": [[1], [1]]},
+  "boulder": {"ids": [[664]], "solid": [[1]]},
+  "boulder on the mats": {"ids": [[665]], "solid": [[1]]},
+  "flag of the summit": {"ids": [[666], [667]], "solid": [[0], [1]], "over": [[1], [0]]}
+}
+}

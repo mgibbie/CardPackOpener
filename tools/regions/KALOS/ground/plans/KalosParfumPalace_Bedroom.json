@@ -1,0 +1,40 @@
+{
+ "name": "KalosParfumPalace_Bedroom",
+ "about": "The back room of the palace: a bed with a roof and curtains between two curtained windows, and two chairs on a rose carpet",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosCourt", "Building"],
+ "plan": [
+  "RRRRRRRRRRRRR",
+  "RRRRRRRRRRRRR",
+  "RRRRRRRRRRRRR",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbpppppppbbb",
+  "bbbpppppppbbb",
+  "bbbpppppppbbb",
+  "bbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "bed with a roof", "x": 4, "y": 1},
+  {"what": "window with curtains on rose", "x": 0, "y": 0},
+  {"what": "window with curtains on rose", "x": 10, "y": 0},
+  {"what": "vase of roses by the wall on rose", "x": 3, "y": 2},
+  {"what": "vase of roses by the wall on rose", "x": 9, "y": 2},
+  {"what": "gilded chair on rose", "x": 11, "y": 4},
+  {"what": "candles on rose", "x": 0, "y": 4},
+  {"what": "armchair on rose", "x": 0, "y": 7},
+  {"what": "armchair on rose", "x": 11, "y": 7},
+  {"what": "mat", "x": 6, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 10, "y": 5, "who": "WOMAN_2", "faces": "left"}
+ ],
+ "marks": {
+  "by-the-bed": [3, 5],
+  "rest": [9, 5]
+ },
+ "items": [
+  {"x": 1, "y": 5, "item": "AMULET_COIN"}
+ ]
+}

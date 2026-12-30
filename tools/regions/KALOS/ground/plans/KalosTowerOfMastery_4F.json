@@ -1,0 +1,50 @@
+{
+ "name": "KalosTowerOfMastery_4F",
+ "about": "A window on the sandbank, a bench turned to it, and the room where the LUCARIO live",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosTower",
+  "Building"
+ ],
+ "like": "LilycoveCity_ContestLobby",
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "......rrrrr......",
+  "......rrrrr......",
+  "......rrrrr......",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {"what": "wall comes round, left", "x": 0, "y": 0},
+  {"what": "front comes round, left", "x": 0, "y": 10},
+  {"what": "wall comes round, right", "x": 14, "y": 0},
+  {"what": "front comes round, right", "x": 14, "y": 10},
+  {"what": "ramp down", "door": [12, 2], "name": "ramp-down"},
+  {"what": "ramp up", "door": [4, 2], "name": "ramp-up"},
+  {"what": "window on the sandbank", "x": 7, "y": 0},
+  {"what": "stone bench", "x": 7, "y": 5},
+  {"what": "column", "x": 5, "y": 6},
+  {"what": "column", "x": 11, "y": 6},
+  {"what": "cushion", "x": 2, "y": 7},
+  {"what": "cushion", "x": 14, "y": 7},
+  {"what": "stone lantern", "x": 1, "y": 4},
+  {"what": "stone lantern", "x": 15, "y": 4},
+  {"what": "cushion", "x": 2, "y": 9},
+  {"what": "cushion", "x": 14, "y": 9}
+ ],
+ "people": [
+  {"x": 3, "y": 8, "who": "BLACK_BELT", "faces": "right"},
+  {"x": 13, "y": 8, "who": "BLACK_BELT", "faces": "left"},
+  {"x": 8, "y": 9, "who": "WOMAN_1", "faces": "up"}
+ ],
+ "marks": {"lucario-one": [3, 8], "lucario-two": [13, 8], "keeper-of-lucario": [8, 9], "view-of-the-sandbank": [8, 3]}
+}

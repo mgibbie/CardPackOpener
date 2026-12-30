@@ -1,0 +1,48 @@
+{
+ "name": "KalosLumioseCity_SycamoresLab_2F",
+ "about": "A clean white floor of machines round a garden behind glass",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosLaboratory", "Building"],
+ "plan": [
+  "HHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHH",
+  "fffffffffffffffff",
+  "fffffffffffffffff",
+  "fffffffffffffffff",
+  "fffffffffffffffff",
+  "fffffffffffffffff",
+  "fffffffffffffffff",
+  "fffffffffffffffff",
+  "fffffffffffffffff",
+  "fffffffffffffffff",
+  "fffffffffffffffff"
+ ],
+ "stamps": [
+  {"what": "stairs down on clean", "x": 14, "y": 0, "name": "stairs-down"},
+  {"what": "stairs up on clean", "x": 0, "y": 0, "name": "stairs-up"},
+  {"what": "garden behind glass", "x": 5, "y": 0, "name": "garden"},
+  {"what": "tube of blue light on clean", "x": 3, "y": 0},
+  {"what": "tube of green light on clean", "x": 11, "y": 0},
+  {"what": "screens over a desk on clean", "x": 0, "y": 5, "name": "screens"},
+  {"what": "cupboard with dials on clean", "x": 3, "y": 5},
+  {"what": "stool on clean", "x": 1, "y": 8},
+  {"what": "ball machine on clean", "x": 13, "y": 5, "name": "ball-machine"},
+  {"what": "cupboard with drawers on clean", "x": 15, "y": 4},
+  {"what": "cupboard with slots on clean", "x": 16, "y": 4},
+  {"what": "table with a laptop on clean", "x": 7, "y": 6},
+  {"what": "table with a laptop on clean", "x": 9, "y": 6},
+  {"what": "stool on clean", "x": 7, "y": 8},
+  {"what": "stool on clean", "x": 10, "y": 8},
+  {"what": "drawing table on clean", "x": 5, "y": 9},
+  {"what": "plant on clean", "x": 0, "y": 10},
+  {"what": "stack of boxes on clean", "x": 15, "y": 10},
+  {"what": "stack of boxes on clean", "x": 16, "y": 10},
+  {"what": "bin on clean", "x": 14, "y": 11}
+ ],
+ "people": [
+  {"x": 1, "y": 8, "who": "SCIENTIST_1", "faces": "up"},
+  {"x": 12, "y": 6, "who": "SINNOH_SCIENTIST_M", "faces": "right"},
+  {"x": 8, "y": 3, "who": "SINNOH_SCIENTIST_F", "faces": "up"}
+ ],
+ "marks": {"luxury-ball-researcher": [12, 6], "poke-radar-researcher": [1, 8], "garden-front": [8, 3]}
+}

@@ -1,0 +1,38 @@
+{
+"set": "gTileset_KalosGymtree",
+"game": "emerald",
+"notes": "The gym of COUMARINE. M the bark from above, W its inner face (2 or 3 rows), g the green hollow (solid), . a platform of boards over it (2 wide or more; its lip hangs in its own last row), r a branch 1 wide to walk on (one step of it between two platforms runs up and down; across needs 2), m moss on the ground floor. \"print to swing from\" stands at the edge of a platform, and the end of \"rope that swings ..\" meets it over g: the rope carries the player. \"slide down\" does the same, 3 wide.",
+"primary": "gTileset_Building",
+"letters": {
+  "M": {"name": "the wall from above, black inside", "blob": [512, 513, 514, 515, null, 516, 517, 518, 519], "inner": {"tl": 520, "tr": 521, "bl": 522, "br": 523}, "thin": {"h": [524, 525, 526], "v": [527, 528, 529], "one": 530}, "solid": true, "joins": "X"},
+  "W": {"name": "the wall, 2 rows", "solid": true, "edges": true, "blob": [531, 532, 533, 535, 536, 537, 539, 540, 541], "thin": {"v": [534, 538, 542], "h": [539, 540, 541], "one": 542}},
+  "g": {"name": "the green hollow below, not walked", "fill": [543], "solid": true},
+  ".": {"name": "platform of boards, any shape from 2 wide", "blob": [545, 546, 547, 548, 544, 549, 550, 551, 552], "inner": {"tl": 553, "tr": 554, "bl": 555, "br": 556}, "thin": {"h": [557, 558, 559], "v": [560, 561, 562], "one": 563}, "joins": ""},
+  "m": {"name": "moss at the foot of the tree", "blob": [564, 565, 565, 566, 567, 567, 566, 567, 567], "inner": {"tl": 568, "tr": 567, "bl": 567, "br": 567}, "thin": {"h": [564, 565, 565], "v": [564, 566, 566], "one": 564}, "joins": "", "edges": true},
+  "r": {"name": "branch one walks along, 1 wide", "mask": {"": 569, "N": 569, "E": 570, "NE": 571, "S": 569, "NS": 569, "ES": 572, "NES": 573, "W": 570, "NW": 574, "EW": 570, "NEW": 575, "SW": 576, "NSW": 577, "ESW": 578, "NESW": 579}}
+},
+"things": {
+  "mat": {"ids": [[6, 7]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "rope that swings right": {"ids": [[580, null, null, null, 581], [582, 583, 584, 585, 586]], "solid": [[1, 1, 1, 1, 1], [0, 0, 0, 0, 0]], "note": "over g, between two platforms: its lower row is open and carries the player across"},
+  "rope that swings left": {"ids": [[580, null, null, null, 581], [587, 588, 589, 590, 591]], "solid": [[1, 1, 1, 1, 1], [0, 0, 0, 0, 0]], "note": "over g, between two platforms: its lower row is open and carries the player across"},
+  "long rope that swings right": {"ids": [[592, 593, null, null, null, 594, 595], [596, 597, 598, 584, 599, 600, 601]], "solid": [[1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0]], "note": "over g, between two platforms: its lower row is open and carries the player across"},
+  "long rope that swings left": {"ids": [[592, 593, null, null, null, 594, 595], [602, 603, 604, 589, 605, 606, 607]], "solid": [[1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0]], "note": "over g, between two platforms: its lower row is open and carries the player across"},
+  "rope that swings up": {"ids": [[608], [609], [610], [609], [611]], "solid": [[0], [0], [0], [0], [0]], "note": "over g, between two platforms: it is open and carries the player across"},
+  "rope that swings down": {"ids": [[612], [613], [614], [613], [615]], "solid": [[0], [0], [0], [0], [0]], "note": "over g, between two platforms: it is open and carries the player across"},
+  "print to swing from, right": {"ids": [[616]], "solid": [[0]], "note": "a print of two soles on a red board: a script starts the swing"},
+  "print to swing from, left": {"ids": [[617]], "solid": [[0]], "note": "a print of two soles on a red board: a script starts the swing"},
+  "print to swing from, up": {"ids": [[618]], "solid": [[0]], "note": "a print of two soles on a red board: a script starts the swing"},
+  "trunk": {"ids": [[619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]], "note": "6 wide, 2 rows that repeat: lay as many as the tree is high"},
+  "trunk, 6 high": {"ids": [[619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "trunk, 10 high": {"ids": [[619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "trunk, 16 high": {"ids": [[619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623], [619, 620, 536, 621, 622, 623]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "foot of the trunk": {"ids": [[null, 619, 620, 536, 621, 622, 623, null], [null, 619, 624, 625, 626, 622, 623, null], [627, 628, 629, 630, 631, 632, 633, 634], [635, 636, 637, 638, 639, 640, 641, 642]], "solid": [[0, 1, 1, 1, 1, 1, 1, 0], [0, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]], "note": "8 wide, roots and a hole, on m; stands under \"trunk\", one tile further left"},
+  "top of the trunk": {"ids": [[643, 644, 645, 646, 647, 648], [649, 650, 651, 652, 653, 654], [619, 655, 656, 657, 658, 623]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]], "note": "6 wide: the trunk ends here, cut, with its rings"},
+  "ball statue": {"ids": [[659], [660]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "leader's place": {"ids": [[661, 662, 662, 662, 663], [664, 665, 666, 667, 668], [669, 670, 671, 672, 673], [674, 675, 675, 675, 676]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "note": "walked on; it stands clear of the wall"},
+  "slide down": {"ids": [[677, 678, 679], [677, 678, 679], [677, 678, 679], [680, 681, 682]], "solid": [[1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1]], "note": "3 wide, 4 high: its middle lane slides the player down; a platform above and below"},
+  "planter with red berries": {"ids": [[683, 684], [685, 686]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]]},
+  "lantern": {"ids": [[687], [688]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "bough of leaves": {"ids": [[689, 690, 691], [692, 693, 694]], "solid": [[1, 1, 1], [1, 1, 1]], "note": "over g only"}
+}
+}

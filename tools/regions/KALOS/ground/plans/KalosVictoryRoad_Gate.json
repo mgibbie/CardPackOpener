@@ -1,0 +1,41 @@
+{
+ "name": "KalosVictoryRoad_Gate",
+ "about": "a black hall: eight lamps burn in a ring round the floor where the badges are counted, one for each badge, and the great door stands in the north",
+ "kind": "gate",
+ "sheet": ["hoenn", "KalosLeague", "Building"],
+ "stamps": [
+  {"what": "great door", "door": [8, 2], "name": "north"},
+  {"what": "mat to the west", "door": [1, 8], "name": "west"},
+  {"what": "mat to the east", "door": [15, 8], "name": "east"},
+  {"what": "banner on gate", "x": 3, "y": 1},
+  {"what": "banner on gate", "x": 12, "y": 1},
+  {"what": "badge lamp, lit", "x": 4, "y": 11},
+  {"what": "badge lamp, lit", "x": 2, "y": 10},
+  {"what": "badge lamp, lit", "x": 2, "y": 4},
+  {"what": "badge lamp, lit", "x": 4, "y": 3},
+  {"what": "badge lamp, lit", "x": 12, "y": 3},
+  {"what": "badge lamp, lit", "x": 14, "y": 4},
+  {"what": "badge lamp, lit", "x": 14, "y": 10},
+  {"what": "badge lamp, lit", "x": 12, "y": 11}
+ ],
+ "trainers": [
+  {"x": 5, "y": 8, "who": "SINNOH_ACE_TRAINER_M", "faces": "left", "sees": 3}
+ ],
+ "marks": {"choke-wulfric-1": [1, 7], "choke-wulfric-2": [2, 8], "choke-wulfric-3": [1, 9], "badge-lamp-1": [4, 11], "badge-lamp-2": [2, 10], "badge-lamp-3": [2, 4], "badge-lamp-4": [4, 3], "badge-lamp-5": [12, 3], "badge-lamp-6": [14, 4], "badge-lamp-7": [14, 10], "badge-lamp-8": [12, 11], "ace-trainer-robbie": [5, 8], "badge-guard": [8, 4]},
+ "plan": [
+  "XGGGGGGGGGGGGGGGX",
+  "XGGGGGGGGGGGGGGGX",
+  "XGGGGGGGGGGGGGGGX",
+  "Xgggggg777ggggggX",
+  "Xggggg77777gggggX",
+  "Xgggg7777777ggggX",
+  "Xgggg7777777ggggX",
+  "Xg7777777777777gX",
+  "Xg7777777777777gX",
+  "Xg7777777777777gX",
+  "Xgggg7777777ggggX",
+  "Xggggg77777gggggX",
+  "XXXgggggggggggXXX",
+  "XXXgggggggggggXXX"
+ ]
+}

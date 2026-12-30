@@ -1,0 +1,43 @@
+{
+ "name": "KalosLumioseCity_LumiosePress_2F",
+ "about": "The newsroom: one desk under a hill of paper in the middle, and the others keep their distance",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "YYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYY",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc"
+ ],
+ "stamps": [
+  {"what": "stairs down on press", "x": 11, "y": 0, "name": "stairs-down"},
+  {"what": "copying machine on press", "x": 0, "y": 1},
+  {"what": "noticeboard on press", "x": 2, "y": 0},
+  {"what": "filing cabinets on press", "x": 4, "y": 0},
+  {"what": "window on press", "x": 6, "y": 0},
+  {"what": "shelf of binders on press", "x": 9, "y": 0},
+  {"what": "ALEXA's desk", "x": 5, "y": 4, "name": "alexas-desk"},
+  {"what": "office chair on press", "x": 7, "y": 3},
+  {"what": "desk with a computer on press", "x": 0, "y": 4},
+  {"what": "office chair on press", "x": 1, "y": 3},
+  {"what": "desk with a computer on press", "x": 11, "y": 6},
+  {"what": "office chair on press", "x": 12, "y": 5},
+  {"what": "bundles of newspapers", "x": 0, "y": 8},
+  {"what": "bundles of newspapers", "x": 12, "y": 8},
+  {"what": "bundles of newspapers", "x": 0, "y": 6},
+  {"what": "water cooler on press", "x": 14, "y": 1},
+  {"what": "plant on press", "x": 14, "y": 8}
+ ],
+ "people": [
+  {"x": 7, "y": 3, "who": "SINNOH_LADY", "faces": "down"},
+  {"x": 1, "y": 3, "who": "MAN_3", "faces": "down"},
+  {"x": 12, "y": 5, "who": "WOMAN_2", "faces": "down"}
+ ],
+ "marks": {"alexa": [9, 5], "before-alexas-desk": [7, 7], "tour-stop": [4, 6]}
+}

@@ -1,0 +1,933 @@
+{
+ "name": "KalosFrostCavern_1F",
+ "about": "the first floor of the ice cave: a hall of sliding ice behind the mouth, a camp fire on bare ground between that ice and the next, and south of the camp a dark river that runs east to a shore with a ladder down",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "Cave"
+ ],
+ "colour": "ice",
+ "like": "ShoalCave_LowTideIceRoom",
+ "map": {
+  "border": [
+   [
+    897,
+    897
+   ],
+   [
+    897,
+    897
+   ]
+  ]
+ },
+ "moves": [
+  "surf"
+ ],
+ "things": {
+  "ice ladder up": {
+   "ids": [
+    [
+     887
+    ],
+    [
+     895
+    ]
+   ],
+   "solid": [
+    [
+     1
+    ],
+    [
+     0
+    ]
+   ],
+   "door": [
+    0,
+    1
+   ]
+  },
+  "ice ladder down": {
+   "ids": [
+    [
+     907
+    ]
+   ],
+   "solid": [
+    [
+     0
+    ]
+   ],
+   "door": [
+    0,
+    0
+   ]
+  },
+  "ice mouth": {
+   "ids": [
+    [
+     902
+    ],
+    [
+     825
+    ]
+   ],
+   "solid": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "door": [
+    0,
+    0
+   ]
+  },
+  "camp fire": {
+   "ids": [
+    [
+     869,
+     871
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "still water": {
+   "ids": [
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     659,
+     659,
+     659,
+     659,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     null,
+     null,
+     null,
+     659,
+     659,
+     659,
+     659,
+     659,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     659,
+     659,
+     659,
+     659,
+     659,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     null,
+     null,
+     null,
+     659,
+     659,
+     659,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     659,
+     659,
+     659,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     659,
+     659,
+     659,
+     659,
+     null,
+     659,
+     659,
+     659,
+     659,
+     659,
+     null,
+     null
+    ],
+    [
+     659,
+     659,
+     659,
+     659,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     659,
+     659
+    ],
+    [
+     null,
+     null,
+     null,
+     659,
+     659,
+     659,
+     659,
+     659,
+     659,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     659,
+     659,
+     659
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     null,
+     659,
+     659,
+     659,
+     659,
+     659,
+     659,
+     659,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     null,
+     null,
+     659
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     659,
+     659,
+     null,
+     null,
+     null,
+     null,
+     null,
+     659,
+     659,
+     659,
+     659,
+     659,
+     659,
+     659,
+     659,
+     null,
+     null,
+     659
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.........CCCCCCC",
+  "CCCCCCCCC.......CCCCCCCCCCCCCCCCCCCCCCCC.o.......CCCCCCC",
+  "CCCCCCCCC.......CCCCCCCCCCCCCCCCCCCCCC..............CCCC",
+  "CCCCCCC.............CCCCCCCCCCCCCCCCCC.........o....CCCC",
+  "CCCCCCC..iiiiiiiiiiiCCCCCCCCCCCCCCCCCC..............CCCC",
+  "CCCC.iiiiiiiiiiiiiiiiiCCCCCCCCCCCCCCC..iiiiiiiSSiiiiiCCC",
+  "CCCC.iiiiiiiiiiiCCiiiiCCCCCCCCCCCCCCC..iiiiiiiiiiiiiiCCC",
+  "CCCC.iiiiiiiiiiiCCiiiiCCCCCCCCCCCCCCC..iiiiiiiiiiiiiiCCC",
+  "CCCC.iiiiCCCCiiiiiiiiiCCCCCCCCCCCCCCC..iiiiCCCiiiiiiiCCC",
+  "CCCCiiiiiCCCC..iiiiiii..CCCCCCCCCCCCC..iiiiCCCiiiiiiiCCC",
+  "CCCCiiiiiCCCC..iiiiiii......CCCCCCCCCCiiiiiiiiiiiiii.CCC",
+  "CCCC..iiiiiiiiiiiiiiii.............CCCiiiiiiiiiiiiii.CCC",
+  "CCCCiiiiiiiiiiiiiiiiii.............CCCiiiiiiiiiCCCii.CCC",
+  "CCCCiiiiiiiiiiiiCCCiii..C.....gggg...CiiiiiiiiiCCCii.CCC",
+  "CCCCCCCCiiiiiiiiCCCii..CC...gggggggo.CiiiiiiiiiCCCii.CCC",
+  "CCCCCCCCiiiiiiiiCCCii..CCo.gggggggg..CiiiCCiiiiiiiii.CCC",
+  "CCCCCC..iiiiiiiiiiiii..CC..ggggggg.....iiCCiiiiiiiiiCCCC",
+  "CCCCCC..iiiiiiiiiiiii..CC.gggggggg..o..iiiiiiiiiiiiiCCCC",
+  "CCCCCCCCiiiiiiiiiiiiiCCCC...gggg.......iiiiiiiiiiiiiCCCC",
+  "CCCCCCCCiiiiiiiiiiiiiCCCC................iiiiiiii...CCCC",
+  "CCCCCCCCCCC....CCCCCCCCCCCo.........CCCCCiiiiiiiiCCCCCCC",
+  "CCCCCCCCCCC....CCCCCCCCCCC........o.CCCCC........CCCCCCC",
+  "CCCCCCCCCCo.......CCCCCCCC..........CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCC........CCCCCCCCCCqqqqqCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCC.CC......o.CCCCCCCCCqqqqqqqqqCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCC..CC.........CCCCqqqqqqqqqqqqqCCCqqqCCCC..iii..CC",
+  "CCCCCCC.......CCC...CCqqqqqqqqqqqqqqqqqqqqqqqqq..iii.oCC",
+  "CCCCCCC.......CCC...CCqqqqqqqqqqqqqqqqqqqqqqqqqqq.....CC",
+  "CCCCCCC.o...........CCCCCqqqqqqqqqqqqqqqqqqqqqqqq.....CC",
+  "CCCCCCCCCo........oCCCCCCCCCCCqqqqqqqqqqqqqqqqCCqoC...CC",
+  "CCCCCCCCC..........CCCCCCCCCCCqqqCCCCCqqqqqqqqCCqCC...CC",
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [
+   [
+    38,
+    4
+   ],
+   [
+    38,
+    9
+   ],
+   [
+    41,
+    9
+   ],
+   [
+    42,
+    10
+   ],
+   [
+    50,
+    10
+   ],
+   [
+    51,
+    9
+   ],
+   [
+    52,
+    9
+   ],
+   [
+    52,
+    4
+   ]
+  ]
+ ],
+ "reasons": [
+  {
+   "what": "open share",
+   "why": "a floor of sliding ice has to lie open: the slides from rock to rock are the puzzle, and rocks as thick as in a plain cave would stop every slide at once"
+  }
+ ],
+ "stamps": [
+  {
+   "what": "camp fire",
+   "x": 30,
+   "y": 21
+  },
+  {
+   "what": "rocks",
+   "x": 28,
+   "y": 22
+  },
+  {
+   "what": "rocks",
+   "x": 33,
+   "y": 21
+  },
+  {
+   "what": "rocks",
+   "x": 31,
+   "y": 23
+  },
+  {
+   "what": "ice boulder",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "what": "ice boulder",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "what": "ice boulder",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "what": "ice rocks",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "what": "ice boulder",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "what": "ice boulder",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "what": "ice boulder",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "what": "ice boulder",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "what": "ice rocks",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "what": "ice boulder",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "what": "ice boulder",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "what": "ice boulder",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "what": "ice boulder",
+   "x": 46,
+   "y": 24
+  },
+  {
+   "what": "ice boulder",
+   "x": 49,
+   "y": 11
+  },
+  {
+   "what": "ice rocks",
+   "x": 47,
+   "y": 16
+  },
+  {
+   "what": "ice boulder",
+   "x": 50,
+   "y": 22
+  },
+  {
+   "what": "ice boulder",
+   "x": 39,
+   "y": 13
+  },
+  {
+   "what": "ice boulder",
+   "x": 41,
+   "y": 25
+  },
+  {
+   "what": "ice rocks",
+   "x": 50,
+   "y": 19
+  },
+  {
+   "what": "ice rocks",
+   "x": 43,
+   "y": 12
+  },
+  {
+   "what": "ice boulder",
+   "x": 42,
+   "y": 18
+  },
+  {
+   "what": "ice boulder",
+   "x": 45,
+   "y": 21
+  },
+  {
+   "what": "ice rocks",
+   "x": 38,
+   "y": 19
+  },
+  {
+   "what": "still water",
+   "x": 22,
+   "y": 28
+  },
+  {
+   "what": "ice mouth",
+   "door": [
+    12,
+    36
+   ],
+   "name": "mouth"
+  },
+  {
+   "what": "ice ladder up",
+   "door": [
+    44,
+    6
+   ],
+   "name": "stairs-up"
+  },
+  {
+   "what": "ice ladder up",
+   "door": [
+    12,
+    6
+   ],
+   "name": "west-stairs-up"
+  },
+  {
+   "what": "ice ladder down",
+   "door": [
+    52,
+    34
+   ],
+   "name": "water-way"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 17,
+   "y": 30,
+   "who": "HIKER",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 13,
+   "y": 14,
+   "who": "SINNOH_ACE_TRAINER_F",
+   "faces": "right",
+   "sees": 4
+  },
+  {
+   "x": 45,
+   "y": 25,
+   "who": "SINNOH_ACE_TRAINER_M",
+   "faces": "up",
+   "sees": 4
+  }
+ ],
+ "people": [
+  {
+   "x": 31,
+   "y": 19,
+   "who": "SINNOH_ACE_TRAINER_M",
+   "faces": "down"
+  },
+  {
+   "x": 33,
+   "y": 22,
+   "who": "HIKER",
+   "faces": "left"
+  }
+ ],
+ "items": [
+  {
+   "x": 34,
+   "y": 18,
+   "item": "HYPER_POTION"
+  },
+  {
+   "x": 48,
+   "y": 30,
+   "item": "NEVER_MELT_ICE"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 30,
+   "y": 19,
+   "item": "DUSK_BALL"
+  },
+  {
+   "x": 9,
+   "y": 34,
+   "item": "ICE_HEAL"
+  }
+ ],
+ "marks": {
+  "hiker-alain": [
+   17,
+   30
+  ],
+  "ace-trainer-cordelia": [
+   13,
+   14
+  ],
+  "ace-trainer-neil": [
+   45,
+   25
+  ],
+  "camp-healer": [
+   31,
+   19
+  ],
+  "camp-guest": [
+   33,
+   22
+  ],
+  "hyper-potion": [
+   34,
+   18
+  ],
+  "never-melt-ice": [
+   48,
+   30
+  ],
+  "hidden-dusk-ball": [
+   30,
+   19
+  ],
+  "hidden-ice-heal": [
+   9,
+   34
+  ],
+  "camp-fire": [
+   30,
+   22
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "name": "KalosLumioseCity_BlackOffice_2F",
+ "about": "A black block of wall fills the middle of the floor, so that one never sees the whole room; a sofa against it, two desks and a lamp that is out",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "BBBBBBBBBBBBB",
+  "BBBBBBBBBBBBB",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbBBBBBbbbb",
+  "bbbbBBBBBbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "black stairs down", "x": 9, "y": 0, "name": "stairs-down"},
+  {"what": "black stairs up", "x": 0, "y": 0, "name": "stairs-up"},
+  {"what": "black window", "x": 5, "y": 0},
+  {"what": "lamp, out", "x": 11, "y": 3, "name": "lamp"},
+  {"what": "black desk", "x": 0, "y": 5},
+  {"what": "black desk", "x": 10, "y": 7},
+  {"what": "black sofa", "x": 5, "y": 7}
+ ],
+ "areas": {"glide": [3, 3, 3, 8]},
+ "marks": {"girl-start": [3, 3], "girl-end": [3, 8], "player-stop": [9, 3], "under-the-lamp": [11, 5], "behind-you": [11, 2]}
+}

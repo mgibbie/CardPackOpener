@@ -1,0 +1,43 @@
+{
+ "name": "KalosRoomCafe",
+ "about": "A small cafe with room for few: a zinc counter under a wall of bottles, a window, three round tables with chairs, and stools along the counter",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosCafe", "Building"],
+ "plan": [
+  "WWWWWWWWWWWW",
+  "WWWWWWWWWWWW",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............"
+ ],
+ "stamps": [
+  {"what": "bottles", "x": 1, "y": 0},
+  {"what": "wall lamp", "x": 4, "y": 0},
+  {"what": "zinc counter", "x": 0, "y": 2, "name": "counter"},
+  {"what": "window", "x": 5, "y": 0},
+  {"what": "slate", "x": 8, "y": 0, "name": "slate"},
+  {"what": "picture", "x": 9, "y": 0},
+  {"what": "stool", "x": 2, "y": 4},
+  {"what": "stool", "x": 4, "y": 4},
+  {"what": "round table", "x": 8, "y": 3},
+  {"what": "chair, faces right", "x": 7, "y": 4},
+  {"what": "chair, faces left", "x": 10, "y": 4},
+  {"what": "round table with flowers", "x": 2, "y": 6},
+  {"what": "chair, faces right", "x": 1, "y": 7},
+  {"what": "chair, faces left", "x": 4, "y": 7},
+  {"what": "round table", "x": 9, "y": 6},
+  {"what": "chair, faces right", "x": 8, "y": 7},
+  {"what": "plant by the wall", "x": 11, "y": 1},
+  {"what": "plant", "x": 0, "y": 4},
+  {"what": "mat", "x": 6, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 2, "y": 2, "who": "COOK", "faces": "down"},
+  {"x": 10, "y": 4, "who": "WOMAN_5", "faces": "left"}
+ ],
+ "marks": {"seller": [2, 2], "before-the-counter": [3, 4], "guest-1": [10, 4], "guest-2": [7, 4], "guest-3": [1, 7], "guest-4": [4, 7], "standing": [6, 6]}
+}

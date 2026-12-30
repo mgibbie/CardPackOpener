@@ -1,0 +1,36 @@
+{
+ "name": "KalosPokemonLeague_IronworksChamber",
+ "about": "six swords, taller than the walls, driven into the floor in a wedge that points at the leader's plate of steel, and a great gear in the wall behind it",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosLeague", "Building"],
+ "stamps": [
+  {"what": "gear on the wall", "x": 7, "y": 0},
+  {"what": "giant sword by the wall", "x": 3, "y": 0},
+  {"what": "giant sword by the wall", "x": 11, "y": 0},
+  {"what": "giant sword by the wall", "x": 0, "y": 2},
+  {"what": "giant sword by the wall", "x": 14, "y": 2},
+  {"what": "giant sword", "x": 2, "y": 9},
+  {"what": "giant sword", "x": 12, "y": 9},
+  {"what": "wide mat", "x": 7, "y": 16, "name": "mat"}
+ ],
+ "marks": {"leader": [8, 5], "challenger": [8, 7]},
+ "plan": [
+  "XXXIIIIIIIIIIIXXX",
+  "XXXIIIIIIIIIIIXXX",
+  "IIIIIIIIIIIIIIIII",
+  "IIIiiiiiiiiiiiIII",
+  "IIIiii33333iiiIII",
+  "iiiiii33333iiiiii",
+  "iiiiii33333iiiiii",
+  "iiiiii33333iiiiii",
+  "iiiiii33333iiiiii",
+  "iiiiiii333iiiiiii",
+  "iiiiiii333iiiiiii",
+  "iiiiiii333iiiiiii",
+  "iiiiiii333iiiiiii",
+  "iiiiiii333iiiiiii",
+  "XXiiiii333iiiiiXX",
+  "XXiiiii333iiiiiXX",
+  "XXiiiiiiiiiiiiiXX"
+ ]
+}

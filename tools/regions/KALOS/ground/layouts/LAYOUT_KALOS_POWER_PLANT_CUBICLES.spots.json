@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_POWER_PLANT_CUBICLES","spots":{"zap-plate":[25,10],"worker-tm43":[10,9],"scientist-magnet":[15,5],"man-fresh-water":[23,11]},"doors":{"corridor-door":{"at":[[2,1]],"from":"up"},"reactor-door":{"at":[[27,1]],"from":"up"}},"areas":{},"edges":{}}

@@ -1,0 +1,42 @@
+{
+ "name": "KalosLumioseCity_LookerBureau",
+ "about": "A rented room with an old red sofa, pictures pinned side by side over the desk, boxes never unpacked and a small bed by the wall",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "plan": [
+  "BBBBBBBBBBBBB",
+  "BBBBBBBBBBBBB",
+  "bbbbbbbbbbbbb",
+  "bbooooobbbbbb",
+  "bbooooobbbbbb",
+  "bbooooobbbbbb",
+  "bbooooobbbbbb",
+  "bbooooobbbbbb",
+  "bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "kitchen on timber", "x": 0, "y": 1},
+  {"what": "small window", "x": 3, "y": 0},
+  {"what": "painting on timber", "x": 5, "y": 0},
+  {"what": "painting on timber", "x": 7, "y": 0},
+  {"what": "painting on timber", "x": 9, "y": 0},
+  {"what": "bookcase on timber", "x": 11, "y": 0},
+  {"what": "desk with a computer", "x": 8, "y": 3, "name": "desk"},
+  {"what": "bed on timber", "x": 11, "y": 4, "name": "espurrs-bed"},
+  {"what": "sofa on green rug", "x": 3, "y": 4, "name": "sofa"},
+  {"what": "low table on green rug", "x": 3, "y": 6},
+  {"what": "round table", "x": 8, "y": 7, "name": "table"},
+  {"what": "chair, faces right on timber", "x": 7, "y": 8},
+  {"what": "chair, faces left on timber", "x": 10, "y": 8},
+  {"what": "moving boxes", "x": 0, "y": 6},
+  {"what": "moving boxes", "x": 0, "y": 8},
+  {"what": "plant on timber", "x": 12, "y": 8},
+  {"what": "mat", "x": 5, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 7, "y": 3, "who": "SINNOH_LOOKER", "faces": "right"}
+ ],
+ "areas": {"board-of-clues": [5, 2, 10, 2]},
+ "marks": {"looker": [7, 3], "looker-at-the-board": [8, 2], "emma": [10, 8], "emma-asleep": [7, 8], "mimi": [10, 5], "player-stop": [6, 6], "fight-player": [5, 8], "by-the-sofa": [6, 5]}
+}

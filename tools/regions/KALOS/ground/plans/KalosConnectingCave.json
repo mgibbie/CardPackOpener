@@ -1,0 +1,98 @@
+{
+ "name": "KalosConnectingCave",
+ "about": "Connecting Cave: a short way through the hill under a roost of ZUBAT, and above it a longer one that bends round a dark lake and ends at a heavy boulder; brown rock, a raised shelf, low ledges",
+ "kind": "cave",
+ "sheet": ["hoenn", "KalosCrystal"],
+ "like": "GraniteCave_1F",
+ "moves": ["strength"],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCC.....CCCCCCCC........o.CC.....CCCCCCCCCC",
+  "CCCC.o.....CCCCC.o...........o........CCCCCCC",
+  "CCC.........CCC.....qqqq...o...o.....o....CCC",
+  "CCC......o.CCCo....qqqqqqqq....CCCC........CC",
+  "CCCC......oCCC.vvvoqqqqqqqqq..oCCCC........CC",
+  "CCCC................qqqqqqqq....CCC.......CCC",
+  "CCCCC.......o.........qqqq......CCCCo.ggg.oCC",
+  "CCCCC.....CCCCC...o.gggggg...o.CCCCCC.gggg.CC",
+  "CCCC....oCCCCCCCCC.ggggggg....CCCCCCCC....CCC",
+  "CCCC....CCCCCCCCCCCC.......CCCCCCCCCCC...CCCC",
+  "CCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCmmmmmmmmmCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCmmmmmmmmmCCCCCCCCC.....CCC",
+  "CCCC.....CCCCCCCC..mmmmmmmmm.CCCCCC......o.CC",
+  "CCC.......oCCCCC....mmSSmm.....CCC..qqqq...CC",
+  "CCCo....................gggggg.o..o.qqqqq..CC",
+  "CCC.................gggggggggg........qqq.CCC",
+  "CCCCvvvvvo...o..o..ggggggggg.....o........CCC",
+  "CCCC...gggg..C.......gggg...oCCCCCCC.......CC",
+  "CCCCCC.gggg.CCCCC........CCCCCCCCCCCCC.....CC",
+  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCC...CCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [[19, 14], [27, 14], [27, 16], [25, 16], [25, 17], [20, 17], [20, 16], [19, 16]]
+ ],
+ "reasons": [
+  {"what": "cannot be reached from the way in", "why": "the short way and the long way never meet inside the hill: that is the place"}
+ ],
+ "stamps": [
+  {"what": "way out", "door": [40, 23], "name": "east-mouth-south"},
+  {"what": "way out", "door": [8, 23], "name": "west-mouth"},
+  {"what": "way out", "door": [39, 11], "name": "east-mouth-north"},
+  {"what": "way out", "door": [6, 12], "name": "north-west-mouth"},
+  {"what": "tall rock", "x": 30, "y": 16},
+  {"what": "tall rock", "x": 28, "y": 19},
+  {"what": "tall rock", "x": 4, "y": 16},
+  {"what": "tall rock", "x": 42, "y": 18},
+  {"what": "tall rock", "x": 28, "y": 4},
+  {"what": "tall rock", "x": 16, "y": 4},
+  {"what": "tall rock", "x": 4, "y": 4},
+  {"what": "tall rock", "x": 41, "y": 5},
+  {"what": "tall rock", "x": 27, "y": 9},
+  {"what": "rocks", "x": 18, "y": 18},
+  {"what": "bats asleep 1", "x": 21, "y": 17},
+  {"what": "bats asleep 2", "x": 24, "y": 17},
+  {"what": "bats asleep 3", "x": 26, "y": 16},
+  {"what": "bats asleep 2", "x": 18, "y": 15},
+  {"what": "bats asleep 1", "x": 28, "y": 15}
+ ],
+ "blocks": [
+  {"x": 12, "y": 7, "what": "strength"}
+ ],
+ "trainers": [
+  {"x": 37, "y": 7, "who": "SINNOH_BREEDER_F", "faces": "right", "sees": 4}
+ ],
+ "people": [
+  {"x": 21, "y": 15, "who": "WOMAN_1", "faces": "down"},
+  {"x": 15, "y": 8, "who": "HIKER", "faces": "left"}
+ ],
+ "items": [
+  {"x": 8, "y": 3, "item": "TM40"}
+ ],
+ "rooms": [
+  {"name": "pond room", "box": [32, 15, 42, 23], "thing": "a pond behind the way out"},
+  {"name": "roost", "box": [14, 15, 33, 22], "thing": "a raised shelf with somebody resting on it"},
+  {"name": "room above the sea", "box": [3, 16, 13, 23], "thing": "a ledge that is short down and long up"},
+  {"name": "breeder corner", "box": [35, 4, 42, 11], "thing": "a breeder on worn ground"},
+  {"name": "hall of the lake", "box": [14, 2, 31, 11], "thing": "the dark lake, a way round it on both sides"},
+  {"name": "last gallery", "box": [3, 2, 11, 12], "thing": "TM40 behind the heavy boulder"}
+ ],
+ "marks": {
+  "heavy-block": [12, 7],
+  "pokemon-breeder-mercy": [37, 7],
+  "healer": [21, 15],
+  "heavy-block-hiker": [15, 8],
+  "tm40": [8, 3],
+  "roost": [24, 19]
+ },
+ "areas": {
+  "short-way": [3, 15, 42, 23],
+  "zubat-roost": [14, 15, 33, 22],
+  "upper-way": [13, 2, 42, 11],
+  "behind-the-block": [3, 2, 11, 12]
+ }
+}

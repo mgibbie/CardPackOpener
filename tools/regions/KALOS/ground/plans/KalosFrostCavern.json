@@ -1,0 +1,498 @@
+{
+ "name": "KalosFrostCavern",
+ "about": "the foot of a hill of snow: a log bridge over a cold river, firs under snow, and in the east a waterfall of which one half runs and the other half is frozen; the cave mouth is up on the terraces",
+ "kind": "wild place",
+ "sheet": [
+  "sinnoh",
+  "Snowpoint"
+ ],
+ "like": "SinnohRoute216",
+ "lowest": 5,
+ "moves": [
+  "surf",
+  "waterfall"
+ ],
+ "fray": 0.12,
+ "things": {
+  "shore": {"ids": [[549]], "solid": [[0]]},
+  "east bank": {"ids": [[186]], "solid": [[0]]},
+  "frozen fall": {
+   "ids": [
+    [
+     562,
+     563,
+     564
+    ],
+    [
+     616,
+     618,
+     620
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "mouth": {
+   "ids": [
+    [
+     539
+    ]
+   ],
+   "solid": [
+    [
+     0
+    ]
+   ],
+   "door": [
+    0,
+    0
+   ]
+  }
+ },
+ "plan": [
+  "TTTTTTggggggggTTTTTTgggggggggTTggTTTTTTTTTTTT",
+  "TTTTTTggggggggTTTTTTgggggggggTTggTTTTTTTTTTTT",
+  "TTTTTTggggggggggggggggggggggggggggggppppppppp",
+  "TTTTTTggggggggggggggggggggggggggggggppppppppp",
+  "TTTTTTgggggggggggggggggggggggTTgggppppppppppp",
+  "TTTTTTgggggggggggggggggggggggTTgggppppppppppp",
+  "TTTTgggggggggggggggggggggggggTTgggppgg,,,,gTT",
+  "TTTTgggggggggggggggggggggggggTTgggppgg,,,,gTT",
+  "TTTTggggggggggggggggggSSgggggTTgggppgg,,,,gTT",
+  "TTTTgggggggggggggggggggggggggTTggggggggggggTT",
+  "TTTTggggggggggggggggggggggggggggggggggggggggg",
+  "TTTTgggggggggg,,,,,,,,gggggggggggpppppppggggg",
+  "TTTTTTgggggSSggg,,,,,,ggggg,,ggggpppppppgggTT",
+  "TTTTTTgggggggggggggggggggg,,,ggpppppppppgggTT",
+  "TTTTggggggggg,,,,,gggggggggggggpppppppppgggTT",
+  "TTTTggggggggg,,,,,gggggggggggggpppppppppgggTT",
+  "TTgggggggggg,,,,,,,gggggggggpppppppppppggggTT",
+  "TTgg,,,,,gggggggggggggggggggpppppppppppggggTT",
+  "TTTT,,,,,gggpppppppppppppppppppppppppppTTTTTT",
+  "TTTTggggggggpppppppppppppppppppppppppppTTTTTT",
+  "TTggggggggpppppppppppppppppppppgg,,,,,,ggggTT",
+  "TTggggggggpppppppppppppppppppppgg,,,,,,ggggTT",
+  "TTTT,,ggggppggggggggggggggggggggggg,,,,ggggTT",
+  "TTTT,,ggggppggggggggggg,,,,,,ggggggggggggggTT",
+  "TTg,,,,,ggppggggggggggg,,,,,,gggggggggggggggg",
+  "TTg,,,,,ggppggggggggggg,,,,gggggggggggggggggg",
+  "TTg,,,,,ggpp,,,,ggggggg,,,,gggggggggggggggTTg",
+  "TTggggggggpp,,,,gggggggggggggggggggg,,,,,gTTg",
+  "TTTTggggggppggggggggggggggggTTggggggggTTTTTTg",
+  "TTTTggggggppggggggggggggggggTTggggggggTTTTTTg",
+  "TTTTTTggTTppggTTgggg,,,,TTggTTTTggggggggTTTTg",
+  "TTTTTTggTTppggTTgggg,,,,TTggTTTTggggggggTTTTg",
+  "TTTTTTTTTTppTTTTTTggggTTTTTTTTTTggTTTTTTTTTTg",
+  "TTTTTTTTTTppTTTTTTggggTTTTTTTTTTggTTTTTTTTTTg"
+ ],
+ "shelves": [
+  [
+   [
+    6,
+    0
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    14,
+    12
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    22,
+    14
+   ],
+   [
+    24,
+    12
+   ],
+   [
+    27,
+    12
+   ],
+   [
+    28,
+    9
+   ],
+   [
+    28,
+    0
+   ]
+  ],
+  [
+   [
+    9,
+    0
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    11,
+    7
+   ],
+   [
+    11,
+    10
+   ],
+   [
+    18,
+    10
+   ],
+   [
+    20,
+    8
+   ],
+   [
+    25,
+    8
+   ],
+   [
+    25,
+    0
+   ]
+  ],
+  [
+   [
+    12,
+    0
+   ],
+   [
+    12,
+    3
+   ],
+   [
+    14,
+    5
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    18,
+    6
+   ],
+   [
+    18,
+    4
+   ],
+   [
+    21,
+    4
+   ],
+   [
+    21,
+    0
+   ]
+  ],
+  [
+   [
+    31,
+    0
+   ],
+   [
+    31,
+    8
+   ],
+   [
+    33,
+    10
+   ],
+   [
+    44,
+    10
+   ],
+   [
+    44,
+    0
+   ]
+  ]
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 18,
+   "to": 21
+  }
+ ],
+ "stamps": [
+  {"what": "shore", "x": 36, "y": 6},
+  {"what": "shore", "x": 37, "y": 6},
+  {"what": "shore", "x": 38, "y": 6},
+  {"what": "shore", "x": 39, "y": 6},
+  {"what": "shore", "x": 40, "y": 6},
+  {"what": "shore", "x": 41, "y": 6},
+  {"what": "shore", "x": 39, "y": 16},
+  {"what": "shore", "x": 31, "y": 20},
+  {"what": "shore", "x": 32, "y": 20},
+  {"what": "shore", "x": 33, "y": 20},
+  {"what": "shore", "x": 34, "y": 20},
+  {"what": "shore", "x": 35, "y": 20},
+  {"what": "shore", "x": 36, "y": 20},
+  {"what": "shore", "x": 37, "y": 20},
+  {"what": "shore", "x": 38, "y": 20},
+  {"what": "shore", "x": 12, "y": 22},
+  {"what": "shore", "x": 13, "y": 22},
+  {"what": "shore", "x": 14, "y": 22},
+  {"what": "shore", "x": 15, "y": 22},
+  {"what": "shore", "x": 16, "y": 22},
+  {"what": "shore", "x": 17, "y": 22},
+  {"what": "shore", "x": 18, "y": 22},
+  {"what": "shore", "x": 19, "y": 22},
+  {"what": "shore", "x": 20, "y": 22},
+  {"what": "shore", "x": 21, "y": 22},
+  {"what": "shore", "x": 22, "y": 22},
+  {"what": "shore", "x": 23, "y": 22},
+  {"what": "shore", "x": 24, "y": 22},
+  {"what": "shore", "x": 25, "y": 22},
+  {"what": "shore", "x": 26, "y": 22},
+  {"what": "shore", "x": 27, "y": 22},
+  {"what": "shore", "x": 28, "y": 22},
+  {"what": "shore", "x": 29, "y": 22},
+  {"what": "shore", "x": 30, "y": 22},
+  {"what": "east bank", "x": 35, "y": 6},
+  {"what": "east bank", "x": 38, "y": 16},
+  {"what": "east bank", "x": 30, "y": 20},
+  {"what": "east bank", "x": 11, "y": 22},
+  {
+   "what": "waterfall",
+   "x": 34,
+   "y": 9
+  },
+  {
+   "what": "frozen fall",
+   "x": 36,
+   "y": 9
+  },
+  {
+   "what": "log bridge",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "what": "mouth",
+   "door": [
+    16,
+    6
+   ],
+   "name": "cave-mouth"
+  },
+  {
+   "what": "snowy tree",
+   "x": 24,
+   "y": 14
+  },
+  {
+   "what": "snowy tree",
+   "x": 6,
+   "y": 22
+  },
+  {
+   "what": "snowy tree",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "what": "snowy tree",
+   "x": 30,
+   "y": 24
+  },
+  {
+   "what": "snowy tree",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "snowy tree",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "what": "snow rock",
+   "x": 22,
+   "y": 16
+  },
+  {
+   "what": "snow rock",
+   "x": 32,
+   "y": 22
+  },
+  {
+   "what": "snow rock",
+   "x": 39,
+   "y": 8
+  },
+  {
+   "what": "snow rock",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "snow rock",
+   "x": 26,
+   "y": 1
+  },
+  {
+   "what": "snow rock",
+   "x": 41,
+   "y": 14
+  },
+  {
+   "what": "snowy tree",
+   "x": 34,
+   "y": 26
+  },
+  {
+   "what": "snowy tree",
+   "x": 40,
+   "y": 23
+  },
+  {
+   "what": "snow rock",
+   "x": 33,
+   "y": 22
+  },
+  {
+   "what": "snow rock",
+   "x": 33,
+   "y": 23
+  },
+  {
+   "what": "snow rock",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "what": "snow rock",
+   "x": 10,
+   "y": 14
+  }
+ ],
+ "trainers": [
+  {
+   "x": 18,
+   "y": 12,
+   "who": "HIKER",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 23,
+   "y": 15,
+   "who": "SINNOH_BIRD_KEEPER",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 17,
+   "y": 26,
+   "who": "SINNOH_BIRD_KEEPER",
+   "faces": "right",
+   "sees": 4
+  },
+  {
+   "x": 27,
+   "y": 23,
+   "who": "SINNOH_ARTIST",
+   "faces": "up",
+   "sees": 2
+  }
+ ],
+ "items": [
+  {
+   "x": 42,
+   "y": 7,
+   "item": "TM71"
+  },
+  {
+   "x": 41,
+   "y": 12,
+   "item": "HEART_SCALE"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 27,
+   "y": 22,
+   "item": "X_SP_DEF"
+  },
+  {
+   "x": 14,
+   "y": 7,
+   "item": "ESCAPE_ROPE"
+  }
+ ],
+ "signs": [
+  {
+   "x": 29,
+   "y": 22,
+   "board": "sign",
+   "name": "photo-spot-sign"
+  },
+  {
+   "x": 22,
+   "y": 25,
+   "board": "sign",
+   "name": "frost-cavern-sign"
+  }
+ ],
+ "marks": {
+  "hiker-ross": [
+   18,
+   12
+  ],
+  "sky-trainer-celso": [
+   23,
+   15
+  ],
+  "sky-trainer-era": [
+   17,
+   26
+  ],
+  "artist-salvador": [
+   27,
+   23
+  ],
+  "hidden-x-sp-def": [
+   27,
+   22
+  ],
+  "hidden-escape-rope": [
+   14,
+   7
+  ],
+  "tm71": [
+   42,
+   7
+  ],
+  "heart-scale": [
+   41,
+   12
+  ]
+ }
+}

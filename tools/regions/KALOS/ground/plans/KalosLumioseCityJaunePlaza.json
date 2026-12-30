@@ -1,0 +1,588 @@
+{
+ "name": "KalosLumioseCityJaunePlaza",
+ "about": "Jaune Plaza: the yellow obelisk stands on a high brick terrace, and one broad flight of grey stairs goes down through the terrace wall to the quay of the canal; the bridge is further west, and south of the water houses stand round a cross street that ends at the gate house of Route 16",
+ "kind": "city",
+ "sheet": ["hoenn", "KalosLumiose"],
+ "plan": [
+  "####nnnnnnnnnn####nn######nnnn######",
+  "##########nnnn####nn################",
+  "##########..##rrrr##################",
+  "##########nn##rrrr##################",
+  "##########nn##rrrr##################",
+  "##########nn##rrrr##################",
+  "##########nn##rrrr##################",
+  "##########..##rrrr##################",
+  "##########ff##rrrr##################",
+  "##########ff##rrrr##################",
+  "n#############rrrr#################n",
+  "n##################################n",
+  "##############qqqqqqqq##############",
+  "############qqqqqqqqqqqq############",
+  "###########qqqqqqqqqqqqqq###########",
+  "##########qqnnnnqqqqnnnnqq##########",
+  "#########qqqffffqqqqffffqqq#########",
+  "#########qqqqqqqqqqqqqqqqqq#########",
+  "#########qqqqqqqqqqqqqqqqqq#########",
+  "#########qqqqqqqqqqqqqqqqqq#########",
+  "##########qqnnnnqqqqnnnnqq##########",
+  "nfffffff###qffffqqqqffffq#########nn",
+  "n.cccc.f####qqqqqqqqqqqq##########nn",
+  "n.cccc.f######qqqqqqqq#######.nnnnnn",
+  "n.cccc.######################fffffnn",
+  "n#################################..",
+  "===============######===============",
+  "###############SSSSSS###############",
+  "###############SSSSSS###############",
+  "####################################",
+  "n##################################n",
+  "n####rrrr##########################n",
+  "#####rrrr###########################",
+  "===##rrrr##=====###=====###=====##==",
+  "cccc=rrrr=cccccccccccccccccccccccccc",
+  "cccc=rrrr=cccccccccccccccccccccccccc",
+  "cccc=rrrr=cccccccccccccccccccccccccc",
+  "cccc=rrrr=cccccccccccccccccccccccccc",
+  "===##rrrr####=====###=====###=======",
+  "#####rrrrrr#########################",
+  "nnnnn#rrrrr#################........",
+  "nffff###rrrrrr##############........",
+  "n#######rrrrrrrrr###########nffffff.",
+  "n###########rrrrr###########n...TTTT",
+  "##############rrrr##########nfffTTTT",
+  "##############rrrr##########n.TTTTTT",
+  "##############rrrr##########n.TTTTTT",
+  "##########nn##rrrr##########.......n",
+  "##########nn##rrrr#################n",
+  "##########nn##rrrr#################n",
+  "##########nn##rrrr#################n",
+  "##########ff##rrrr#################n",
+  "##########ff##rrrr#################n",
+  "##############rrrrrrrrrrrrrrrrrrr##n",
+  "n#############rrrrrrrrrrrrrrrrrrr##n",
+  "n##rrrrrrrrrrrrrrr##################",
+  "###rrrrrrrrrrrrrrr##################",
+  "##############rrrr##################",
+  "##############rrrr##nffffn##########",
+  "##########nnn#rrrr##n....n##########",
+  "##########nnn#rrrr##nccccn##########",
+  "##########nnn#rrrr##nccccn##########",
+  "##########...#rrrr##nccccn##########",
+  "##########fff#rrrr##nccccn##########",
+  "##########fff#rrrr##.ffff.##########",
+  "##############rrrr##################",
+  "##############rrrr##################",
+  "##############rrrr##################",
+  "####################################",
+  "####################################"
+ ],
+ "exits": [
+  {"side": "up", "from": 14, "to": 17},
+  {"side": "down", "from": 14, "to": 17}
+ ],
+ "things": {
+  "narrow tall house without a door, shut behind": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600],
+    [601, 602, 603, 604],
+    [605, 606, 607, 608],
+    [609, 610, 611, 612],
+    [609, 610, 611, 612],
+    [613, 614, 614, 615],
+    [616, 617, 619, 620],
+    [621, 622, 625, 626]
+   ],
+   "solid": [
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "house without a door, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 611, 610, 611, 612],
+    [613, 614, 614, 614, 614, 615],
+    [616, 617, 618, 618, 619, 620],
+    [621, 622, 623, 623, 625, 626]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "tall house without a door, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 611, 610, 611, 612],
+    [609, 610, 611, 610, 611, 612],
+    [613, 614, 614, 614, 614, 615],
+    [616, 617, 618, 618, 619, 620],
+    [621, 622, 623, 623, 625, 626]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "narrow house without a door, shut behind": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600],
+    [601, 602, 603, 604],
+    [605, 606, 607, 608],
+    [609, 610, 611, 612],
+    [613, 614, 614, 615],
+    [616, 617, 619, 620],
+    [621, 622, 625, 626]
+   ],
+   "solid": [
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "corner house without a door, shut behind": {
+   "ids": [
+    [null, 697, 698, null],
+    [699, 700, 701, 702],
+    [703, 704, 705, 706],
+    [707, 708, 709, 710],
+    [711, 712, 713, 714],
+    [715, 716, 717, 718],
+    [719, 720, 721, 722],
+    [723, 724, 724, 725],
+    [726, 623, 623, 729]
+   ],
+   "solid": [
+    [0, 1, 1, 0],
+    [0, 1, 1, 0],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "narrow low house without a door, shut behind": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600],
+    [601, 602, 603, 604],
+    [605, 606, 607, 608],
+    [613, 614, 614, 615],
+    [616, 617, 619, 620],
+    [621, 622, 625, 626]
+   ],
+   "solid": [
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "quay wall": {
+   "ids": [
+    [614],
+    [623]
+   ],
+   "solid": [
+    [1],
+    [1]
+   ]
+  },
+  "narrow low house without a door": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600],
+    [601, 602, 603, 604],
+    [605, 606, 607, 608],
+    [613, 614, 614, 615],
+    [616, 617, 619, 620],
+    [621, 622, 625, 626]
+   ],
+   "solid": [
+    [0, 0, 0, 0],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "low house without a door": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [613, 614, 614, 614, 614, 615],
+    [616, 617, 618, 618, 619, 620],
+    [621, 622, 623, 623, 625, 626]
+   ],
+   "solid": [
+    [0, 0, 0, 0, 0, 0],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "house without a door": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 611, 610, 611, 612],
+    [613, 614, 614, 614, 614, 615],
+    [616, 617, 618, 618, 619, 620],
+    [621, 622, 623, 623, 625, 626]
+   ],
+   "solid": [
+    [0, 0, 0, 0, 0, 0],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "narrow roof of the next street, shut behind": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600]
+   ],
+   "solid": [
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "roof and eaves of the next street, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "roof of the next street, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "plane tree, crown over cobbles, foot on paving": {
+   "ids": [
+    [655, 656],
+    [651, 652],
+    [653, 654]
+   ],
+   "solid": [
+    [0, 0],
+    [0, 0],
+    [1, 1]
+   ]
+  }
+ },
+ "stamps": [
+  {"what": "narrow tall house without a door, shut behind", "x": 0, "y": 0},
+  {"what": "house without a door, shut behind", "x": 4, "y": 1},
+  {"what": "tall house without a door, shut behind", "x": 20, "y": 0},
+  {"what": "narrow house without a door, shut behind", "x": 26, "y": 1},
+  {"what": "tall house without a door, shut behind", "x": 30, "y": 0},
+  {"what": "obelisk yellow", "x": 17, "y": 15},
+  {"what": "corner house without a door, shut behind", "x": 0, "y": 12},
+  {"what": "narrow low house without a door, shut behind", "x": 32, "y": 13},
+  {"what": "quay wall", "x": 0, "y": 27},
+  {"what": "quay wall", "x": 1, "y": 27},
+  {"what": "quay wall", "x": 2, "y": 27},
+  {"what": "quay wall", "x": 3, "y": 27},
+  {"what": "quay wall", "x": 4, "y": 27},
+  {"what": "quay wall", "x": 5, "y": 27},
+  {"what": "quay wall", "x": 6, "y": 27},
+  {"what": "quay wall", "x": 7, "y": 27},
+  {"what": "quay wall", "x": 8, "y": 27},
+  {"what": "quay wall", "x": 9, "y": 27},
+  {"what": "quay wall", "x": 10, "y": 27},
+  {"what": "quay wall", "x": 11, "y": 27},
+  {"what": "quay wall", "x": 12, "y": 27},
+  {"what": "quay wall", "x": 13, "y": 27},
+  {"what": "quay wall", "x": 14, "y": 27},
+  {"what": "quay wall", "x": 21, "y": 27},
+  {"what": "quay wall", "x": 22, "y": 27},
+  {"what": "quay wall", "x": 23, "y": 27},
+  {"what": "quay wall", "x": 24, "y": 27},
+  {"what": "quay wall", "x": 25, "y": 27},
+  {"what": "quay wall", "x": 26, "y": 27},
+  {"what": "quay wall", "x": 27, "y": 27},
+  {"what": "quay wall", "x": 28, "y": 27},
+  {"what": "quay wall", "x": 29, "y": 27},
+  {"what": "quay wall", "x": 30, "y": 27},
+  {"what": "quay wall", "x": 31, "y": 27},
+  {"what": "quay wall", "x": 32, "y": 27},
+  {"what": "quay wall", "x": 33, "y": 27},
+  {"what": "quay wall", "x": 34, "y": 27},
+  {"what": "quay wall", "x": 35, "y": 27},
+  {"what": "terrace house", "x": 0, "y": 44, "name": "terrace-house-door"},
+  {"what": "narrow low house without a door", "x": 6, "y": 45},
+  {"what": "corner house", "x": 20, "y": 43, "name": "corner-house-door"},
+  {"what": "narrow low house without a door", "x": 24, "y": 44},
+  {
+   "what": "gate house",
+   "door": [32, 50],
+   "name": "route-16-gate"
+  },
+  {"what": "low house without a door", "x": 0, "y": 58},
+  {"what": "narrow low house without a door", "x": 6, "y": 58},
+  {"what": "narrow low house without a door", "x": 26, "y": 57},
+  {"what": "house without a door", "x": 30, "y": 56},
+  {"what": "narrow roof of the next street, shut behind", "x": 0, "y": 67},
+  {"what": "narrow roof of the next street, shut behind", "x": 4, "y": 67},
+  {"what": "roof and eaves of the next street, shut behind", "x": 8, "y": 66},
+  {"what": "roof and eaves of the next street, shut behind", "x": 18, "y": 66},
+  {"what": "roof and eaves of the next street, shut behind", "x": 24, "y": 66},
+  {"what": "roof of the next street, shut behind", "x": 30, "y": 67},
+  {"what": "street lamp", "x": 13, "y": 3},
+  {"what": "street lamp", "x": 18, "y": 5},
+  {"what": "street lamp", "x": 13, "y": 7},
+  {"what": "street lamp", "x": 18, "y": 9},
+  {"what": "street lamp", "x": 8, "y": 24},
+  {"what": "street lamp", "x": 27, "y": 23},
+  {"what": "street lamp", "x": 11, "y": 30},
+  {"what": "street lamp", "x": 23, "y": 29},
+  {"what": "street lamp", "x": 12, "y": 44},
+  {"what": "street lamp", "x": 18, "y": 45},
+  {"what": "street lamp", "x": 13, "y": 50},
+  {"what": "street lamp", "x": 18, "y": 56},
+  {"what": "street lamp", "x": 13, "y": 57},
+  {"what": "street lamp", "x": 18, "y": 63},
+  {"what": "street lamp", "x": 13, "y": 63},
+  {"what": "street lamp", "x": 28, "y": 49},
+  {"what": "parasol table", "x": 27, "y": 29},
+  {"what": "parasol table", "x": 30, "y": 31},
+  {"what": "parasol table", "x": 27, "y": 12},
+  {"what": "parasol table", "x": 29, "y": 15},
+  {"what": "parasol table", "x": 22, "y": 40},
+  {"what": "parasol table", "x": 25, "y": 41},
+  {"what": "bench on brick", "x": 12, "y": 18},
+  {"what": "bench on brick", "x": 22, "y": 18},
+  {"what": "bench", "x": 4, "y": 11},
+  {"what": "bench", "x": 25, "y": 32},
+  {"what": "bench", "x": 13, "y": 32},
+  {"what": "bench", "x": 4, "y": 53},
+  {"what": "bench", "x": 22, "y": 57},
+  {"what": "bench", "x": 30, "y": 21},
+  {"what": "bench", "x": 24, "y": 11},
+  {
+   "what": "plane tree",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "what": "plane tree",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "what": "plane tree",
+   "x": 28,
+   "y": 18
+  },
+  {
+   "what": "plane tree",
+   "x": 2,
+   "y": 29
+  },
+  {
+   "what": "plane tree",
+   "x": 33,
+   "y": 29
+  },
+  {
+   "what": "plane tree",
+   "x": 18,
+   "y": 39
+  },
+  {
+   "what": "plane tree, crown over cobbles, foot on paving",
+   "x": 26,
+   "y": 54
+  },
+  {"what": "flower tub", "x": 14, "y": 25},
+  {"what": "flower tub", "x": 21, "y": 25},
+  {"what": "flower tub", "x": 30, "y": 51},
+  {"what": "flower tub", "x": 34, "y": 51},
+  {"what": "flower tub", "x": 20, "y": 52},
+  {"what": "flower tub", "x": 24, "y": 52},
+  {"what": "flower tub", "x": 1, "y": 53},
+  {"what": "flower tub", "x": 7, "y": 29},
+  {
+   "what": "planter pink",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "what": "planter pink",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "what": "planter pink",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "what": "planter pink",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "what": "planter pink",
+   "x": 8,
+   "y": 53
+  },
+  {
+   "what": "planter pink",
+   "x": 9,
+   "y": 53
+  },
+  {
+   "what": "planter pink",
+   "x": 26,
+   "y": 52
+  },
+  {
+   "what": "planter pink",
+   "x": 27,
+   "y": 52
+  },
+  {"what": "canal mouth east", "x": 3, "y": 35},
+  {"what": "canal mouth west", "x": 10, "y": 35},
+  {"what": "cab", "x": 20, "y": 56}
+ ],
+ "signs": [
+  {"x": 12, "y": 10, "board": "sign", "name": "jaune-plaza-sign"},
+  {"x": 21, "y": 29, "board": "sign", "name": "canal-sign"},
+  {"x": 29, "y": 47, "board": "sign", "name": "route-16-sign"},
+  {"x": 12, "y": 2, "board": "sign", "name": "north-boulevard-sign"},
+  {"x": 13, "y": 65, "board": "sign", "name": "south-boulevard-sign"},
+  {"x": 11, "y": 39, "board": "sign", "name": "bridge-sign"}
+ ],
+ "people": [
+  {"x": 16, "y": 6, "who": "BOY_2", "moves": "wander_up_and_down"},
+  {"x": 13, "y": 13, "who": "OLD_MAN", "faces": "down"},
+  {"x": 20, "y": 18, "who": "GIRL_2", "faces": "left"},
+  {"x": 23, "y": 25, "who": "WOMAN_3", "faces": "down"},
+  {"x": 30, "y": 25, "who": "CAMERAMAN", "faces": "down"},
+  {"x": 17, "y": 32, "who": "FISHERMAN", "faces": "down"},
+  {"x": 29, "y": 30, "who": "POKEFAN_M", "faces": "left"},
+  {"x": 6, "y": 36, "who": "RUNNING_TRIATHLETE_F", "faces": "down"},
+  {"x": 27, "y": 39, "who": "TWIN", "faces": "up"},
+  {"x": 31, "y": 52, "who": "GENTLEMAN", "faces": "left"},
+  {"x": 15, "y": 48, "who": "BEAUTY", "moves": "wander_up_and_down"},
+  {"x": 6, "y": 54, "who": "WOMAN_5", "faces": "left"},
+  {"x": 23, "y": 65, "who": "SCHOOL_KID_M", "faces": "up"},
+  {"x": 5, "y": 43, "who": "OLD_WOMAN", "faces": "up"},
+  {"x": 3, "y": 32, "who": "LITTLE_BOY", "faces": "down"},
+  {"x": 22, "y": 11, "who": "WOMAN_2", "faces": "down"}
+ ],
+ "marks": {
+  "old-man": [13, 13],
+  "girl-at-the-obelisk": [20, 18],
+  "woman-at-the-railing": [23, 25],
+  "cameraman": [30, 25],
+  "fisherman-on-the-quay": [17, 32],
+  "man-with-a-hat": [29, 30],
+  "runner-on-the-bridge": [6, 36],
+  "twin": [27, 39],
+  "guard-of-route-16": [31, 52],
+  "neighbour": [6, 54],
+  "school-kid": [23, 65],
+  "woman-by-the-flowers": [5, 43],
+  "boy-on-the-quay": [3, 32],
+  "woman-under-the-lamps": [22, 11],
+  "yellow-obelisk": [17, 20],
+  "bridge-middle": [6, 35],
+  "west-stairs": [16, 28],
+  "east-stairs": [19, 28],
+  "choke-factory": [32, 51],
+  "cab-stand": [19, 56]
+ },
+ "areas": {
+  "way-to-north-boulevard": [14, 0, 17, 1],
+  "way-to-south-boulevard": [14, 68, 17, 69],
+  "bridge": [5, 34, 8, 37],
+  "jaune-plaza": [9, 12, 26, 23]
+ }
+}

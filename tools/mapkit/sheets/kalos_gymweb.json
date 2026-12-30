@@ -1,0 +1,43 @@
+{
+"set": "gTileset_KalosGymweb",
+"game": "emerald",
+"notes": "The gym of SANTALUNE. Above: M the wall from above, W its face (2 rows), . boards, = red rope on stands; photographs hang on the two rows of W. \"pole down\" is the way below, \"photograph with a way behind it\" the way back in, \"..., shut\" the same before VIOLA is beaten. Below: N and D the dark hall's walls (D 3 rows), v the dark (solid), \"great web\" 17 by 17 on v, t more thick thread, b a deck of boards; from t or the web one steps onto b.",
+"primary": "gTileset_Building",
+"letters": {
+  "M": {"name": "the wall from above, black inside", "blob": [512, 513, 514, 515, null, 516, 517, 518, 519], "inner": {"tl": 520, "tr": 521, "bl": 522, "br": 523}, "thin": {"h": [524, 525, 526], "v": [527, 528, 529], "one": 530}, "solid": true, "joins": "X"},
+  "W": {"name": "the wall, 2 rows", "solid": true, "edges": true, "blob": [531, 532, 533, 535, 536, 537, 539, 540, 541], "thin": {"v": [534, 538, 542], "h": [539, 540, 541], "one": 542}},
+  ".": {"name": "floor of honey-coloured boards", "blob": [543, 544, 544, 545, 546, 546, 545, 546, 546], "inner": {"tl": 547, "tr": 546, "bl": 546, "br": 546}, "thin": {"h": [543, 544, 544], "v": [543, 545, 545], "one": 543}, "joins": "=", "edges": true},
+  "v": {"name": "the dark below the web, solid", "solid": true, "fill": [548]},
+  "D": {"name": "the dark hall's wall; its foot is lost in the dark", "solid": true, "edges": true, "blob": [549, 550, 551, 553, 554, 555, 557, 558, 559], "thin": {"v": [552, 556, 560], "h": [557, 558, 559], "one": 560}},
+  "N": {"name": "the dark hall's wall from above", "blob": [561, 562, 563, 564, null, 565, 566, 567, 568], "inner": {"tl": 569, "tr": 570, "bl": 571, "br": 572}, "thin": {"h": [573, 574, 575], "v": [576, 577, 578], "one": 579}, "solid": true, "joins": "X"},
+  "b": {"name": "deck of boards that hangs in the dark hall", "blob": [580, 581, 582, 583, 546, 584, 585, 586, 587], "inner": {"tl": 588, "tr": 589, "bl": 590, "br": 591}, "thin": {"h": [592, 593, 594], "v": [595, 596, 597], "one": 598}},
+  "t": {"name": "a thick thread, walked on", "solid": false, "mask": {"": 599, "N": 600, "E": 601, "NE": 602, "S": 603, "NS": 604, "ES": 605, "NES": 606, "W": 607, "NW": 608, "EW": 609, "NEW": 610, "SW": 611, "NSW": 612, "ESW": 613, "NESW": 614}},
+  "=": {"name": "red rope on brass stands", "solid": true, "mask": {"": 881, "N": 881, "E": 882, "NE": 882, "S": 883, "NS": 883, "ES": 884, "NES": 884, "W": 885, "NW": 885, "EW": 886, "NEW": 886, "SW": 887, "NSW": 887, "ESW": 888, "NESW": 888}}
+},
+"things": {
+  "mat": {"ids": [[6, 7]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "thread, across": {"ids": [[609]], "solid": [[0]], "note": "where t meets the great web, whose tiles it does not see"},
+  "thread, upright": {"ids": [[604]], "solid": [[0]], "note": "where t meets the great web, whose tiles it does not see"},
+  "thread, a knot": {"ids": [[614]], "solid": [[0]], "note": "where t meets the great web, whose tiles it does not see"},
+  "great web": {"ids": [[null, null, null, null, 615, 616, 617, 617, 618, 619, 620, 621, 622, null, null, null, null], [null, null, null, 623, 624, 625, null, 626, 627, 628, null, 629, 630, 631, null, null, null], [null, null, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, null, null], [null, 645, 646, 647, 648, 649, 650, 617, 651, 619, 652, 653, 654, 655, 656, 657, null], [658, 659, 660, 661, 662, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674], [675, 676, 677, 678, 679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689, 690, 691], [692, null, 693, 694, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, null, 706], [692, 626, 707, 692, 708, 709, 710, 711, 712, 713, 714, 715, 716, 706, 717, 628, 706], [718, 719, 720, 721, 620, 720, 722, 723, 724, 725, 726, 620, 727, 728, 729, 730, 731], [732, 733, 734, 732, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 745, 746, 744], [732, null, 747, 748, 749, 750, 701, 751, 752, 753, 697, 754, 755, 756, 757, null, 744], [758, 759, 760, 761, 762, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774], [775, 776, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789, 790, 791], [null, 792, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802, 803, 804, 805, 806, null], [null, null, 807, 808, 809, 810, 811, 812, 683, 813, 814, 815, 816, 817, 818, null, null], [null, null, null, 819, 820, 821, null, 733, 822, 746, null, 823, 824, 825, null, null, null], [null, null, null, null, 826, 827, 620, 798, 828, 800, 800, 829, 830, null, null, null, null]], "solid": [[1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1], [1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1], [1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1], [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1], [0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0], [0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0], [0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0], [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0], [0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0], [0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0], [0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0], [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1], [1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1], [1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1], [1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]], "note": "on v. The thick threads are walked, six are cut; letter t goes on from the middle of its four sides, \"thread, across\" from its lower left corner"},
+  "anchor thread, across": {"ids": [[831]], "solid": [[1]], "note": "thin, solid: from the web to a wall, so that it hangs on something"},
+  "anchor thread, upright": {"ids": [[832]], "solid": [[1]], "note": "thin, solid: from the web to a wall, so that it hangs on something"},
+  "photograph, a butterfly": {"ids": [[833, 834], [835, 836]], "solid": [[1, 1], [1, 1]]},
+  "photograph, dew on a web": {"ids": [[837, 838], [839, 840]], "solid": [[1, 1], [1, 1]]},
+  "photograph, a beetle": {"ids": [[841, 842], [843, 844]], "solid": [[1, 1], [1, 1]]},
+  "photograph, flowers": {"ids": [[845, 846], [847, 848]], "solid": [[1, 1], [1, 1]]},
+  "photograph, a lake at evening": {"ids": [[849, 850, 851, 852], [853, 854, 855, 856]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]]},
+  "pole down": {"ids": [[null, 857, null], [858, 859, 860], [861, 862, 863]], "solid": [[0, 0, 0], [1, 0, 1], [1, 0, 1]], "over": [[0, 1, 0], [0, 0, 0], [0, 0, 0]], "door": [1, 1], "note": "the tile of the door is the pole itself"},
+  "foot of the pole": {"ids": [[null, 857, null], [864, 865, 866], [867, 868, 869]], "solid": [[1, 1, 1], [0, 0, 0], [0, 0, 0]], "over": [[0, 1, 0], [0, 0, 0], [0, 0, 0]], "door": [1, 1], "note": "the tile of the door is the pole itself"},
+  "desk with a guest book": {"ids": [[870, 871, 872], [873, 874, 875]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "bench": {"ids": [[876, 877]], "solid": [[0, 0]]},
+  "camera on a stand": {"ids": [[878], [879]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "camera on the deck": {"ids": [[880], [879]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "ball statue": {"ids": [[889], [890]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "tent": {"ids": [[null, 891, 892, null], [893, 894, 895, 896], [897, 898, 899, 900], [901, 902, 903, 904]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]},
+  "photo lamp": {"ids": [[905, 906], [907, 908], [909, 910]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "photograph that is a door": {"ids": [[911, 912, 913], [914, 915, 916], [917, 918, 919]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2], "note": "on the dark hall's wall, its foot on the wall's last row"},
+  "photograph with a way behind it": {"ids": [[920, 921, 922], [923, 924, 925]], "solid": [[1, 1, 1], [1, 0, 1]], "door": [1, 1], "note": "on both rows of the wall; its door is taken by walking up"},
+  "photograph with a way behind it, shut": {"ids": [[926, 927, 928], [929, 930, 931]], "solid": [[1, 1, 1], [1, 1, 1]], "door": [1, 1], "note": "the same before VIOLA is beaten: its door is wall. A script lays the open one over it"}
+}
+}

@@ -1,0 +1,140 @@
+{
+ "name": "KalosFlareHQ_Entrance",
+ "about": "a white room behind the stone hut: a lift in a door that was a rock, and glass walls with tubes of light on both sides of the way to it",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosLaboratory",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHH",
+  "fffffffffffffff",
+  "fffffffffffffff",
+  "fffffffffffffff",
+  "gggggffffffgggg",
+  "gggggffffffgggg",
+  "fffffffffffffff",
+  "fffffffffffffff",
+  "fffffffffffffff",
+  "fffffffffffffff",
+  "fffffffffffffff"
+ ],
+ "stamps": [
+  {
+   "what": "door that was a rock",
+   "door": [
+    7,
+    2
+   ],
+   "name": "lift"
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "tube of blue light on clean",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "tube of green light on clean",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "cupboard with dials on clean",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "cupboard with slots on clean",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "plant by the wall on clean",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "what": "plant by the wall on clean",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "what": "table with a laptop on clean",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "stool on clean",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "what": "drawing table on clean",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "bin on clean",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "what": "plant on clean",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "what": "plant on clean",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "stool on clean",
+   "x": 11,
+   "y": 9
+  }
+ ],
+ "people": [
+  {
+   "x": 7,
+   "y": 4,
+   "who": "SINNOH_GENTLEMAN",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "lysandre": [
+   7,
+   4
+  ],
+  "player": [
+   7,
+   7
+  ],
+  "lysandre-leaves": [
+   7,
+   3
+  ]
+ },
+ "areas": {
+  "before-the-lift": [
+   4,
+   3,
+   10,
+   4
+  ]
+ }
+}

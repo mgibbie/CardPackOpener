@@ -1,0 +1,66 @@
+{
+ "name": "KalosRoute2",
+ "about": "Route 2, the Avance Trail: a clearing below the dark edge of the wood; the way winds up through three lawns, the first tall grass on both sides of it, a pond under the trees, and two ledges lead back down",
+ "kind": "route",
+ "sheet": ["hoenn", "KalosCity"],
+ "like": "Route102",
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTsssTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTsssTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTn.sss.nTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTn.sss.nTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTn....ssss..fnTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTn...,ssssss.nTTTTTTTTTTTTTT",
+  "TTTTT...nTTTT.,,,,.sssssss.nTTTTTTTTTTTT",
+  "TTTTT...nTTTT,,,,,...sssss.nTTTTTTTTTTTT",
+  "TTTppppp....,,,,,,,.....sss.n..ff.TTTTTT",
+  "TTTpppppp....,,,,,,.....ssssn..f.fTTTTTT",
+  "TTTpppppp.TTvvvvvvvvvvTT.sss...fffTTTTTT",
+  "TTT..pppp.TT..........TTssss..,,..TTTTTT",
+  "TTTTT...TT......sssssssssss..,,,TTTTTTTT",
+  "TTTTT.f.TT..ssssssssssss....,,,,TTTTTTTT",
+  "TTTTTTTTT..ssssssss..,,.TT,,,,TTTTTTTTTT",
+  "TTTTTTTTT..sssss..,,,,,.TT,,,,TTTTTTTTTT",
+  "TTTTTTT....sss..TTvvvvvvvvvvvvvvTTTTTTTT",
+  "TTTTTTT.f..sss..TT..........ff..TTTTTTTT",
+  "TTTTT.,,,..ssss.........,,,,..TTTTTTTTTT",
+  "TTTTT,,,,...sssssss...,,,,,,,.TTTTTTTTTT",
+  "TTT.,,,,,f...sssssss..,,,,,,,,TTTTTTTTTT",
+  "TTT.,,,,,..f...sssss...,,,,,,,TTTTTTTTTT",
+  "TTTTT,,,.TT......ssss....,,,TTTTTTTTTTTT",
+  "TTTTT....TT......ssss.......TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "round bush", "x": 16, "y": 22},
+  {"what": "round bush", "x": 22, "y": 22},
+  {"what": "round bush", "x": 32, "y": 9},
+  {"what": "round bush", "x": 7, "y": 6},
+  {"what": "bench", "x": 5, "y": 7},
+  {"what": "cone bush", "x": 13, "y": 12}
+ ],
+ "exits": [
+  {"side": "down", "from": 18, "to": 21},
+  {"side": "up", "from": 19, "to": 21}
+ ],
+ "signs": [
+  {"x": 15, "y": 21, "board": "wooden sign", "name": "route-sign"},
+  {"x": 16, "y": 5, "board": "wooden sign", "name": "tips-sign"}
+ ],
+ "trainers": [
+  {"x": 23, "y": 4, "who": "YOUNGSTER", "faces": "left", "sees": 3}
+ ],
+ "marks": {
+  "youngster-austin": [23, 4],
+  "catching-lesson": [20, 18],
+  "lesson-shauna": [19, 18],
+  "lesson-neighbour": [21, 18],
+  "north-ledge": [15, 9],
+  "south-ledge": [23, 15],
+  "lesson-grass": [23, 18],
+  "pond": [8, 8],
+  "wood-edge": [20, 2]
+ },
+ "areas": {"first-grass": [22, 18, 28, 21]}
+}

@@ -1,0 +1,51 @@
+{
+ "name": "KalosHotelRichissime_4F",
+ "about": "The walls between the rooms are away for a wedding: an arch of flowers, a tall cake and long tables, and everybody looks for two rings",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosHotel", "Building"],
+ "plan": [
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "gggggggggggggggggggggggggggg",
+  "ggggggggggrrrrrrrrgggggggggg",
+  "ggggggggggrrrrrrrrgggggggggg",
+  "ggggggggggrrrrrrrrgggggggggg",
+  "ggggggggggrrrrrrrrgggggggggg",
+  "ggggggggggrrrrrrrrgggggggggg",
+  "ggggggggggrrrrrrrrgggggggggg",
+  "ggggggggggrrrrrrrrgggggggggg",
+  "ggggggggggrrrrrrrrgggggggggg",
+  "ggggggggggrrrrrrrrgggggggggg"
+ ],
+ "stamps": [
+  {"what": "grand stairs up on corridor", "x": 0, "y": 0, "name": "stairs-up"},
+  {"what": "grand lift on corridor", "x": 4, "y": 0},
+  {"what": "window with curtains on corridor", "x": 7, "y": 0},
+  {"what": "window with curtains on corridor", "x": 18, "y": 0},
+  {"what": "grand stairs down on corridor", "x": 25, "y": 0, "name": "stairs-down"},
+  {"what": "picture on corridor", "x": 11, "y": 0},
+  {"what": "picture on corridor", "x": 15, "y": 0},
+  {"what": "room door", "x": 22, "y": 0},
+  {"what": "wedding arch on red", "x": 12, "y": 4, "name": "arch"},
+  {"what": "bouquet on a pillar next to the wall on corridor", "x": 8, "y": 2},
+  {"what": "bouquet on a pillar next to the wall on corridor", "x": 18, "y": 2},
+  {"what": "long table with a white cloth", "x": 2, "y": 4},
+  {"what": "long table with a white cloth", "x": 22, "y": 4},
+  {"what": "long table with a white cloth", "x": 5, "y": 8},
+  {"what": "long table with a white cloth", "x": 20, "y": 8},
+  {"what": "wedding cake", "x": 2, "y": 8, "name": "cake"},
+  {"what": "luggage on corridor", "x": 26, "y": 8},
+  {"what": "two rings", "x": 25, "y": 11, "name": "rings"},
+  {"what": "plant on corridor", "x": 0, "y": 10},
+  {"what": "plant on corridor", "x": 27, "y": 10}
+ ],
+ "people": [
+  {"x": 13, "y": 7, "who": "SINNOH_GENTLEMAN", "faces": "right"},
+  {"x": 14, "y": 7, "who": "SINNOH_LADY", "faces": "left"},
+  {"x": 6, "y": 7, "who": "OLD_WOMAN", "faces": "up"},
+  {"x": 20, "y": 7, "who": "RICH_BOY", "faces": "right"},
+  {"x": 9, "y": 9, "who": "GIRL_1", "faces": "right"},
+  {"x": 4, "y": 3, "who": "COOK", "faces": "down"}
+ ],
+ "marks": {"groom": [13, 7], "bride": [14, 7], "before-the-arch": [13, 9], "guest-1": [6, 7], "guest-2": [20, 7], "guest-3": [9, 9], "beside-the-rings": [24, 11], "lift-front": [4, 2]}
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_HOTEL_RICHISSIME_5F","spots":{"bathroom-girl":[23,10],"malva":[13,10],"malva-front":[11,10],"suite-door":[6,7],"lost-thing-1":[16,11],"lost-thing-2":[4,10],"door-1":[9,2],"door-2":[20,2],"lift-front":[4,2]},"doors":{"stairs-down":{"at":[[1,1]],"from":"up"}},"areas":{"suite":[0,8,18,11],"bathroom":[20,8,27,11],"corridor":[0,2,27,4]},"edges":{}}

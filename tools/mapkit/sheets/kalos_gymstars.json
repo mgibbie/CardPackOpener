@@ -1,0 +1,38 @@
+{
+"set": "gTileset_KalosGymstars",
+"game": "emerald",
+"notes": "The gym of ANISTAR. The room: M the wall from above, W its face (3 rows, the door of night fills them), . the floor, c the carpet. The hall of stars: s the night (solid), l a path of light, 1 wide or more. No walls there: the night itself is the edge, to the last row of the map.",
+"primary": "gTileset_Building",
+"letters": {
+  "M": {"name": "the wall from above, black inside", "blob": [512, 513, 514, 515, null, 516, 517, 518, 519], "inner": {"tl": 520, "tr": 521, "bl": 522, "br": 523}, "thin": {"h": [524, 525, 526], "v": [527, 528, 529], "one": 530}, "solid": true, "joins": "X"},
+  "W": {"name": "the wall, 2 rows", "solid": true, "edges": true, "blob": [531, 532, 533, 535, 536, 537, 539, 540, 541], "thin": {"v": [534, 538, 542], "h": [539, 540, 541], "one": 542}},
+  ".": {"name": "plain floor", "blob": [543, 544, 544, 545, 546, 546, 545, 546, 546], "inner": {"tl": 547, "tr": 546, "bl": 546, "br": 546}, "thin": {"h": [543, 544, 544], "v": [543, 545, 545], "one": 543}, "joins": "c", "edges": true},
+  "c": {"name": "violet carpet with a gold line, 2 wide or more", "blob": [548, 549, 550, 551, 552, 553, 554, 555, 556], "inner": {"tl": 557, "tr": 558, "bl": 559, "br": 560}, "thin": {"h": [561, 562, 563], "v": [564, 565, 566], "one": 567}},
+  "s": {"name": "night full of stars, not walked", "solid": true, "fill": [568, 569, 570, 571, 568, 572, 568, 573, 568, 574, 575, 568]},
+  "l": {"name": "path of light over nothing, 1 wide or more", "blob": [576, 577, 578, 579, 580, 581, 582, 583, 584], "inner": {"tl": 585, "tr": 586, "bl": 587, "br": 588}, "thin": {"h": [589, 590, 591], "v": [592, 593, 594], "one": 595}}
+},
+"things": {
+  "mat": {"ids": [[6, 7]], "solid": [[0, 0]], "elevation": [[0, 0]], "doors": [[0, 0], [1, 0]]},
+  "door full of night": {"ids": [[596, 597, 598], [599, 600, 601], [602, 603, 604]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2], "note": "3 x 3, in a wall of 3 rows"},
+  "gate of light": {"ids": [[605, 606, 607], [608, 609, 610], [611, 612, 613]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2], "note": "3 x 3; the way back; a path of light 1 wide goes on below its middle"},
+  "sign in the carpet": {"ids": [[614, 615, 616], [617, 618, 619], [620, 621, 622]], "solid": [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "note": "an open eye in a star, walked on; the script may drop the player from its middle tile"},
+  "warp of light, gold": {"ids": [[623]], "solid": [[0]], "door": [0, 0], "note": "a warp panel; name both of a pair as doors of the plan"},
+  "warp of light, rose": {"ids": [[624]], "solid": [[0]], "door": [0, 0], "note": "a warp panel; name both of a pair as doors of the plan"},
+  "warp of light, violet": {"ids": [[625]], "solid": [[0]], "door": [0, 0], "note": "a warp panel; name both of a pair as doors of the plan"},
+  "great planet with its ring": {"ids": [[null, null, null, null, null, null, null, null, null, null, null], [null, null, null, 626, 627, 628, 629, 630, null, null, null], [null, null, 631, 632, 633, 634, 635, 636, 637, 638, 639], [null, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649], [650, 651, 652, 653, 654, 655, 656, 657, 658, 659, null], [660, 661, 662, 663, 664, 665, 666, 667, 668, null, null], [null, null, null, 669, 670, 671, 672, 673, null, null, null], [null, null, null, null, null, null, null, null, null, null, null]], "solid": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "note": "11 x 8, in the night; the middle of the hall"},
+  "blue planet": {"ids": [[674, 675, 676, 677], [678, 679, 680, 681], [682, 683, 684, 685], [686, 687, 688, 689]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]},
+  "moon": {"ids": [[690, 691], [692, 693]], "solid": [[1, 1], [1, 1]]},
+  "crescent and star": {"ids": [[694, 695, 696], [697, 698, 699], [700, 701, 702]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "whirl of stars": {"ids": [[null, 703, 704, 705, null], [706, 707, 708, 709, 710], [711, 712, 713, 714, 715], [null, 716, 717, 718, null]], "solid": [[0, 1, 1, 1, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 1, 1, 1, 0]]},
+  "stars in the shape of a cup": {"ids": [[719, null, null, 720], [721, 722, 723, 724], [725, 726, 727, 728]], "solid": [[1, 0, 0, 1], [1, 1, 1, 1], [1, 1, 1, 1]]},
+  "stars in the shape of a wing": {"ids": [[null, null, 729, 730], [731, 732, 733, null], [734, null, null, null]], "solid": [[0, 0, 1, 1], [1, 1, 1, 0], [1, 0, 0, 0]]},
+  "falling star": {"ids": [[null, 735, 736], [737, 738, null]], "solid": [[0, 1, 1], [1, 1, 0]]},
+  "ball statue": {"ids": [[739], [740]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "ball statue on the light": {"ids": [[741], [742]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "leader's place": {"ids": [[743, 744, 744, 744, 745], [746, 747, 748, 749, 750], [751, 752, 753, 754, 755], [756, 757, 757, 757, 758]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "note": "walked on; it stands clear of the wall"},
+  "ball of glass on a table": {"ids": [[759, 760], [761, 762]], "solid": [[1, 1], [1, 1]]},
+  "hanging with a moon": {"ids": [[763, 764], [765, 766]], "solid": [[1, 1], [1, 1]]},
+  "candle on a stand": {"ids": [[767], [768]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "cushion": {"ids": [[769, 770]], "solid": [[0, 0]], "note": "walked on"}
+}
+}
