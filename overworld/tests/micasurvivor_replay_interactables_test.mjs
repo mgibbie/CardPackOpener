@@ -249,7 +249,8 @@ try {
 			H.step(30);
 			for (const p of pickT('altar', 3)) use('altar', p, () => H.step(30, 1 / 30, () => { H.go(p.x, p.y + 4); if (p.used) return false; }));
 			for (const p of pickT('bigchest', 1)) use('bigchest', p, () => H.step(150, 1 / 30, () => { H.go(p.x, p.y + 20); if (!W.propsAround(p.x, p.y, 40).includes(p)) return false; }));
-			for (const p of pickT('trap', 2)) use('trap', p, () => { H.go(p.x, p.y - 8); H.step(3); });
+			// (a move that dashes carries you 40-100 units off in three steps, past the trap: stand on it until it goes off)
+			for (const p of pickT('trap', 2)) use('trap', p, () => H.step(60, 1 / 30, () => { if (!W.propsAround(p.x, p.y, 40).includes(p)) return false; H.go(p.x, p.y - 8); }));
 			for (const t of ['chest', 'rock', 'grass']) for (const p of pickT(t, 3)) use(t, p, () => { H.go(p.x + 30, p.y); H.step(2); W.damageProp(p, 9999); H.step(2); });
 			// a live snapshot (what a friend watching sees): the props broken near you
 			const last = out.uses[out.uses.length - 1], lp = G.Spectate.pubSnap({ ev: [], kd: [], w: 0 }).wa;
