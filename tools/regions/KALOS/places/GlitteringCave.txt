@@ -1,0 +1,139 @@
+# Narrow ways full of shadows, then a mine with a cart track: TEAM FLARE digs here for fossils to sell.
+place Glittering Cave   kind cave
+	floor Passages   ground LAYOUT_KALOS_GLITTERING_CAVE_PASSAGES
+	floor Mine   ground LAYOUT_KALOS_GLITTERING_CAVE_MINE
+
+	on Passages:
+		door @mouth -> Route 9@cave-mouth
+		door @mine-way -> floor Mine@passages-way
+		person hiker#mouth @8,29, faces left
+			before cave free: "Follow the amber crystals, and you come to the mine." "The blue ones only show you a wall. A pretty wall."
+			then: "The red suits left their lamps burning." "I went round and put them all out. I like the crystals better."
+		person super_nerd#round-room @12,19, faces left
+			before kalos champion: "This big one lights the whole room. I read my letters here." "Then a shadow turned the page for me."
+			then: "I held my LEAGUE magazine up to the crystal, and there you were." "Upside down, but you."
+
+		# ---- the shadows on the wall
+		mould shadow(TITLE, AT, WHO, LINE)
+			scene TITLE   once, step on AT
+				shake
+				"LINE"
+				battle wild WHO
+		use shadow(The first shadow, @first-shadow, MACHOP, A shadow lifts its arms. You have not lifted yours.)
+		use shadow(The second shadow, @second-shadow, CUBONE, A small shadow comes round the corner. It is wearing a skull.)
+		use shadow(The third shadow, @third-shadow, RHYHORN, The whole wall goes dark at once.)
+		use shadow(The fourth shadow, @fourth-shadow, MAWILE, One shadow. Two mouths.)
+		use shadow(The fifth shadow, @fifth-shadow, ONIX, This shadow does not seem to end.)
+		use shadow(The sixth shadow, @sixth-shadow, KANGASKHAN, A big shadow... and a little one that waves.)
+
+		item Hard Stone @hard-stone
+		item TM Shadow Claw @tm65
+		rock @rock-before-the-revive
+		item Revive @revive
+		item Kangaskhanite @kangaskhanite, from ring stronger
+		wild floor: MACHOP 30, CUBONE 20, RHYHORN 10, ONIX 10, LUNATONE 10, SOLROCK 10, GEOMOSS 12, KANGASKHAN 5, MAWILE 5
+
+	on Mine:
+		mark before-him @33,6
+
+		# ---- TEAM FLARE, digging
+		trainer GRUNT flare#mine-one @flare-grunt-1, faces up, sees 3, until cave free
+			ZUBAT, HOUNDOUR
+			meet "Halt! This is a mine. Mine, as in: OURS. TEAM FLARE's!"
+			beaten "My glasses are fogged. I saw nothing."
+			talk "Do you like the suit? It costs more than your house." "It is far too warm down here."
+		trainer GRUNT flare#mine-two @flare-grunt-2, faces left, sees 3, until cave free
+			GULPIN, ELECTRIKE
+			meet "No visitors! We are looking for old bones. They fetch a lovely price!"
+			beaten "You fetch no price at all."
+			talk "Dig, dig, dig. When I joined, they spoke of a beautiful world." "Nobody spoke of shovels."
+		person LEFT GRUNT flare#mine-three @flare-grunt-3, faces up, until flare sent home
+			"Hand it over, professor! We know you have found two!"
+		person RIGHT GRUNT flare#mine-four @flare-grunt-4, faces up, until flare sent home
+			"Nobody helps you down here. Nobody even knows."
+		mould side-by-side(HERS, YOURS)
+			scene Two against two YOURS   once, step on @32,15..@34,15, if YOURS chosen and not flare sent home
+				LEFT GRUNT !
+				LEFT GRUNT faces down
+				RIGHT GRUNT faces down
+				LEFT GRUNT "Who let you in? Go and play outside, child."
+				RIGHT GRUNT "This man has two fossils and will not share. We are only helping him to share."
+				SERENA enters from south to beside you
+				SERENA "I heard them from the entrance. Two of them, two of us. That seems fair to me."
+				SERENA "Left or right, {player}? You choose. I take what is over."
+				LEFT GRUNT "TEAM FLARE takes both!"
+				battle LEFT GRUNT#mine-YOURS (SCRAGGY) & RIGHT GRUNT#mine-YOURS (CROAGUNK) with SERENA (ESPURR, ABSOL, HERS)
+					beaten "That was not in the plan!" & "There was a plan?"
+				LEFT GRUNT "This is not worth it. The boss wants money, not a black eye!"
+				RIGHT GRUNT "Out! Everybody out! And bring the good shovel!"
+				black
+				LEFT GRUNT vanishes
+				RIGHT GRUNT vanishes
+				set flare sent home
+				light
+				heal
+				SERENA "Red suits, and dark glasses in a cave. Who are these people?"
+				SERENA "Go and see to him. I will make sure that they really leave."
+				SERENA leaves south
+		use side-by-side(FENNEKIN, chespin)
+		use side-by-side(FROAKIE, fennekin)
+		use side-by-side(CHESPIN, froakie)
+
+		# ---- the man they had in the corner
+		person PROFESSOR scientist#cornered @cornered-scientist, faces down, until cave free
+			before flare sent home: "Stay back! They mean it!"
+			then: "Are they gone? Are they truly gone?"
+		scene One of two   once, talk to PROFESSOR, if flare sent home and not cave free
+			PROFESSOR "You came all the way down here for me? Then my colleague has worried after all. I hope he kept the tea warm."
+			PROFESSOR "I had both of them under my coat all the time. A JAW, and a SAIL. One hundred million years old!"
+			PROFESSOR "I can carry one. The other one shall be yours, for what you have done."
+			choose "Which fossil will you take?" The JAW FOSSIL, The SAIL FOSSIL
+				The JAW FOSSIL:
+					sound item_get
+					"{player} got the JAW FOSSIL."
+					set jaw fossil taken
+				The SAIL FOSSIL:
+					sound item_get
+					"{player} got the SAIL FOSSIL."
+					set sail fossil taken
+				leave:
+					PROFESSOR "Take your time. It has been waiting longer than you have."
+					end for now
+			PROFESSOR "Bring it to the laboratory in AMBRETTE. We have a machine there... no, you must see it for yourself!"
+			PROFESSOR "And tell the keeper of the aquarium that his beach is his own again."
+			black
+			PROFESSOR vanishes
+			set cave free
+			light
+			"He is off down the track, with his coat over his arm."
+
+		# ---- afterwards
+		person hiker#track @19,15, faces up, from cave free
+			before weapon stopped: "The track is ours again! We are taking the carts out one by one." "They had filled one with biscuits."
+			before kalos champion: "What they dug for here paid for that weapon." "I have thought about it a good deal, swinging this pick."
+			then: "Something opened deep in the rock, after your fight at the LEAGUE." "Try the cracked stones again. There are older things under them now."
+		person worker_m#sorting @10,19, faces down, from cave free
+			"I put the stones back where they dug. Round ones with round ones." "It calms me."
+
+		item Escape Rope @escape-rope
+		item Old Amber @old-amber
+		rock @old-amber-rock-1
+		rock @old-amber-rock-2
+		rock @old-amber-rock-3
+		rock @9,22
+		rock @24,20
+		rock @36,20
+		mould old-stone(TAG, AT, STONE)
+			person breakable_rock#TAG AT, until TAG stone split
+				before kalos champion: "A cracked rock, as hard as the day it was made." "Something is shut up inside, very deep."
+				then: "The crack has opened wide since your last visit. One good blow, and it falls apart." ; sound hit_super ; give STONE ; set TAG stone split
+		use old-stone(armor, @fossil-rock-1, Armor Fossil)
+		use old-stone(skull, @fossil-rock-2, Skull Fossil)
+		use old-stone(cover, @fossil-rock-3, Cover Fossil)
+		use old-stone(plume, @fossil-rock-4, Plume Fossil)
+		use old-stone(root, @fossil-rock-5, Root Fossil)
+		use old-stone(claw, @fossil-rock-6, Claw Fossil)
+		use old-stone(dome, @pit-rock-1, Dome Fossil)
+		use old-stone(helix, @pit-rock-2, Helix Fossil)
+		wild floor: WOOBAT 70, FERROSEED 15, REBBLE 12, rare TYRUNT, rare AMAURA
+		wild rocks: DWEBBLE 65, ONIX 35

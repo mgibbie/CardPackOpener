@@ -1,0 +1,130 @@
+# TEAM FLARE drinks the power of Kalos here, until ALIANA is beaten. Later the staff are back, and something warm sits in the reactor.
+place Kalos Power Plant   kind building, music sinnoh_MUS_DPP_GALACTIC_HQ
+	floor Hall   ground LAYOUT_KALOS_POWER_PLANT_HALL
+	floor Corridor   ground LAYOUT_KALOS_POWER_PLANT_CORRIDOR
+	floor Cubicles   ground LAYOUT_KALOS_POWER_PLANT_CUBICLES
+	floor Reactor   ground LAYOUT_KALOS_POWER_PLANT_REACTOR
+	on Hall:
+		door @mat -> Route 13@power-plant-door
+		door @corridor-door -> floor Corridor@hall-door
+		read @pass-reader+0,-1
+			before power back: "The reader blinks green. The name beside your photo is JEAN-LUC, and he has a beard."
+			then: "The reader blinks green. Somebody has put in a new name: {player}."
+		read @10,8 "VISITORS PLEASE WAIT HERE." "The magazines are nine years old."
+		person woman_2#desk @8,7, faces down, from power back
+			before weapon stopped: "KALOS POWER PLANT, good day! The visit is free. The noise as well."
+			then: "They wanted our power for that thing in GEOSENGE!" "I have asked for it to be put on the bill."
+		person worker_m#hall @3,3, faces down, from power back
+			"They locked us in the canteen. For four days." "There is no pudding left in this plant."
+	on Corridor:
+		door @cubicles-door -> floor Cubicles@corridor-door
+		trainer GRUNT flare#first @grunt-1, faces left, sees 4, until power back
+			SCRAGGY, CROAGUNK
+			meet "How did you... that is the pass of JEAN-LUC!"
+			beaten "JEAN-LUC never fought like that."
+			talk "Was the photo not enough of a hint? The beard?"
+		trainer GRUNT flare#second @grunt-2, faces left, sees 4, until power back
+			CROAGUNK, GOLBAT
+			meet "All the power of KALOS runs under your feet, and it runs to US!"
+			beaten "Now it runs down my knees."
+			talk "Where it goes? I do not ask. I get a suit and lunch."
+		read @13,8 "A plan on the wall. All the lines run to LUMIOSE." "One was drawn in by hand, in red. It runs west."
+		person worker_f#office @20,8, faces down, from power back
+			before weapon stopped: "Somebody drew a red line on our plan." "It ends in the middle of GEOSENGE. There is nothing there but stones!"
+			then: "So THAT was the red line. I have rubbed it out." "Twice."
+	on Cubicles:
+		door @reactor-door -> floor Reactor@cubicles-door
+		item Zap Plate @zap-plate
+		person worker_m#flame @worker-tm43, faces down, from power back
+			once: "While we sat in the canteen I learned something from my PONYTA. Running in circles." "It gets faster each time round. Here." ; give TM Flame Charge
+			then: "Round and round. The boss calls it a break. I call it research."
+		person scientist#magnet @scientist-magnet, faces down, from power back
+			once: "This has been stuck to my coat since I started here. I am twenty years older, it is not." ; give Magnet "Keep it away from the reactor. And from your keys."
+			then: "Without the magnet I feel light." "My pens have fallen down."
+		person balding_man#water @man-fresh-water, faces left, from power back
+			daily: "Hot in here, yes? The canteen gives a bottle a day to each visitor." ; give Fresh Water
+			then: "One bottle a day." "We count now. Because of the pudding."
+		read @8,10 "A desk. JEAN-LUC, says the little sign." "Beside it lies a very small comb."
+	on Reactor:
+		trainer GRUNT flare#north-west @grunt-1, faces right, sees 3, until power back
+			MIGHTYENA
+			meet "Who let you in? This is the hot part!"
+			beaten "Phew. I needed that break."
+			talk "It is forty degrees in this suit."
+		trainer GRUNT flare#north-east @grunt-2, faces left, sees 3, until power back
+			SCRAGGY, GOLBAT
+			meet "Not this way round! The other way round is shut as well!"
+			beaten "Both ways are open. I see."
+			talk "It is a circle. You would have come past me anyhow."
+		trainer GRUNT flare#west @grunt-3, faces up, sees 2, until power back
+			GOLBAT, MIGHTYENA
+			meet "Do you hear that humming? That is money!"
+			beaten "And that was my last lamp going out."
+			talk "Suits like ours cost five million. I am still paying."
+		trainer GRUNT flare#east @grunt-4, faces up, sees 2, until power back
+			SWALOT
+			meet "SWALOT swallows, the machine swallows, I swallow nothing!"
+			beaten "All right. That I have to swallow."
+			talk "Go on round. ALIANA is waiting. She hates that."
+		trainer GRUNT flare#south-west @grunt-5, faces up, sees 2, until power back
+			LIEPARD, SWALOT
+			meet "Six of us on one round walk. Do you never get tired?"
+			beaten "You do not. I do."
+			talk "I only counted the lamps here." "Four hundred and six."
+		trainer GRUNT flare#south-east @grunt-6, faces up, sees 2, until power back
+			CROAGUNK, SCRAGGY, LIEPARD
+			meet "I am the last grunt! After me it gets serious!"
+			beaten "It was already serious, then."
+			talk "Good luck with ALIANA's temper." "I have said nothing."
+		trainer ADMIN flare-admin#reactor @admin, faces left, sees 4, until power back
+			HOUNDOOM
+			meet "A CHAMPION from abroad, who mends other people's lamps." "Do you know how much light a new world needs?"
+			beaten "Less than I thought. It just went out for me."
+			talk "ALIANA! It is for you!"
+		person ALIANA aliana#reactor @aliana, faces left, until power back
+			"I do not talk to anybody who has not got past my ADMIN."
+		scene The lights of KALOS   once, talk to ALIANA, if ADMIN#reactor beaten and not power back
+			ALIANA "So. You put my people to bed one after another, and I have to write the report."
+			ALIANA "It is very simple. KALOS makes power, KALOS wastes it on shop windows. We have a better use for it."
+			ALIANA "No, I will not tell you which. I only tell you that it is nearly full."
+			SINA appears at @sina
+			DEXIO appears at @dexio
+			ALIANA !
+			DEXIO "Hold it right there! For the lamps of KALOS!"
+			SINA "For the lamps of KALOS! We are two heroes whom nobody knows!"
+			"Two heroes in masks and capes. They look like SINA and DEXIO, in masks and capes."
+			DEXIO "Traveller, whose name we cannot know, {player}! Let us look after your team."
+			heal
+			SINA "The rest is up to you. Our capes are caught in the door."
+			ALIANA "Is this a theatre? Very well. MIGHTYENA!"
+			battle ALIANA#reactor (MIGHTYENA)
+				beaten "Hm! That was not in the plan."
+			ALIANA "Take your lamps, then. What we needed we have. You come four days too late."
+			ALIANA "MABLE will laugh at me. Everybody will, except LYSANDRE. He never laughs."
+			black
+			ALIANA vanishes
+			sound door
+			wait 1
+			light
+			shake
+			"The hum grows deeper, and one by one the lamps turn from red to white." "Up in the north LUMIOSE lights up, street by street."
+			SINA "The city shines! And nobody will ever know who we were."
+			DEXIO "Take this, {player}. I mean: stranger."
+			give 5 of Full Restore
+			SINA "Away, comrade! The professor... the PROFESSION calls!"
+			SINA vanishes
+			DEXIO vanishes
+			set power back
+
+		person scientist#round @8,4, faces down, from power back
+			before weapon stopped: "They took out as much as the whole of KALOS uses in a year." "Where do you put so much? What needs so much?"
+			before kalos champion: "Now I know what needs so much." "I have not slept well since."
+			then: "The reactor is two degrees too warm, and in a good mood." "Go and see. There is somebody on the bridge."
+		person worker_f#round @20,18, faces down, from power back
+			"Two people in capes ran through here. The one lost a shoe." "It is in the lost property. Size thirty-nine."
+		standing VOLCANION @legend, here if kalos champion
+			"The air over the bridge shimmers with heat." "It looks at you through its own steam, and it is not surprised."
+			cry VOLCANION
+			fight, boss
+				gone: "The steam clears." "It is a good deal cooler on the bridge."
+				ran: "It has gone back to where it is warmest."

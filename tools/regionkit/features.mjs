@@ -22,6 +22,8 @@ const SIGNS = {
 	partner: ['events.js', /op\.partner\b.*TRAINER_/, 'a friend at your side'],
 	gender: ['events.js', /checkplayergender/i, 'whether you are a boy or a girl'],
 	tradeWords: ['trades.js', /\.ask\b/, 'a trader\'s own words'],
+	cry: ['sound.js', /'cry:'/, 'the cry of a POKeMON in a scene'],
+	tradeAny: ['trades.js', /wantsAny/, 'a trader who takes any POKeMON'],
 	pairs: ['events.js', /op\.whoB/, 'two trainers who are both beaten at once'],
 	together: ['events.js', /op\.also/, 'two people who walk at the same time'],
 	treeGone: ['ow_fieldmoves.js', /kind === 'cut'.*setFlag/, 'a tree that stays gone'],

@@ -31,6 +31,7 @@ export function openScenes(ctx, u) {
 			if (c.sym(',')) continue;
 			if (c.eat('step on')) {
 				s.step = u.tiles(s.node, c.spot());
+				while (c.sym(',')) { if (!c.kind('spot')) break; s.step.push(...u.tiles(s.node, c.spot())); }
 				for (const [x, y] of s.step) if (!u.ground.open(x, y)) refuse(s.node, 'G1', `nobody can step on (${x},${y}); the tile is closed`);
 			} else if (c.eat('on enter')) {
 				s.enter = true;

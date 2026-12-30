@@ -1,0 +1,290 @@
+# The town at the end of the line: warm stone, orange roofs, a theatre where people fight, and nobody in a hurry.
+place Kiloude City   kind city, ground LAYOUT_KALOS_KILOUDE_CITY
+	fly @35,16
+	door @center-house-door -> room Center House
+	door @north-west-house-door -> room North West House
+	door @south-east-house-door -> room South East House
+	door @south-house-door -> room South House
+	door @station-door -> room Station
+	door @battle-maison-door -> Battle Maison@mat
+	door @friend-safari-door -> Friend Safari Hut@mat
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("TM Overheat 80000, TM Wild Charge 50000, TM Giga Impact 90000, TM Reflect 30000, TM Light Screen 30000")
+		person old_man_1#judge @by-the-table-west, faces right
+			if friendship 220: "I judged POKéMON for forty years." "The one in front would give its last bite for you." "I never had a box for that on the form."
+			if friendship 120: "I judged POKéMON for forty years." "The one in front was born with a good deal." "It learned the rest from you."
+			then: "I judged POKéMON for forty years." "The one in front has gifts that it has not shown you. Ask nicely."
+		person ace-f#rest @by-the-table-east, faces up
+			before maison won: "I won two fights at the MAISON and lost the third." "The lady thanked me. I have never been sent home so politely."
+			then: "You beat one of the four sisters?" "Sit here. No, here, where people can see that I know you."
+
+	sign @town-sign
+		"KILOUDE CITY." "End of the line. Take your time."
+	sign @maison-sign
+		"BATTLE MAISON." "Doors open. Applause is free."
+	sign @safari-sign
+		"FRIEND SAFARI." "Bring your own BALLS and your own friends."
+
+	# ---- SERENA: first the MAISON, then the north end
+	person SERENA serena#maison @16,15, faces down, until maison won
+		"{player}. I took the first train. You took the second." "Four sisters run this house, and they are very, very good."
+		"Win a round in there. Then come to the north end of the town." "I have something to settle, and I want you warm."
+	person SERENA serena#north @rival-stands, faces down, from maison won, until absolite given
+		"One moment, {player}."
+	person SERENA serena#daily @rival-stands, faces down, from absolite given
+		daily: "Again? I am not tired. Are you?" "Catch your breath. Then say the word." ; set serena ready
+		then: "One day, {player}. It is in my diary, without a date." "Tomorrow I will be here again. The people bring chairs."
+	scene The north end chespin   once, talk to SERENA#north, if chespin chosen and maison won and not absolite given
+		SERENA "You won at the MAISON. I heard the clapping from up here."
+		SERENA "We have fought five times. I have thought about every one." "I would like to try a sixth."
+		battle SERENA#kiloude-chespin (MEOWSTIC, CLEFABLE, JOLTEON, ALTARIA, ABSOL (holding Absolite), DELPHOX)
+			beaten "Still you. And I am glad of it, which is new."
+		heal
+		SERENA "ABSOL carries a stone that I found on my travels. There were two." "They lay side by side. One is for you, so that we stay even."
+		give Absolite
+		set absolite given
+		SYCAMORE enters from north to @42,3
+		SYCAMORE "There you both are! I got lost for an hour. What a town!"
+		SYCAMORE "{player}, listen. The old sundial in ANISTAR has begun to hum." "GURKINN heard it first. He thinks it answers your MEGA RING."
+		SYCAMORE "Go and hold the ring up to it." "If he is right, KALOS is full of stones that nobody could see."
+		SERENA "Go. I will walk the PROFESSOR to his train, or he will miss it." "Then I will be here. I am not done with you."
+		SYCAMORE leaves north
+		SERENA leaves north
+	scene Once a day CHESPIN   every time, talk to SERENA#daily, if chespin chosen and absolite given and serena ready
+		SERENA "Then let us begin. No holding back."
+		battle SERENA#daily-chespin (MEOWSTIC, CLEFABLE, JOLTEON, ALTARIA, ABSOL (holding Absolite), DELPHOX)
+			beaten "One day, {player}."
+		heal
+		SERENA "I will walk that off, once round the town. Until tomorrow!"
+		SERENA leaves north
+		unset serena ready
+	scene The north end fennekin   once, talk to SERENA#north, if fennekin chosen and maison won and not absolite given
+		SERENA "You won at the MAISON. I heard the clapping from up here."
+		SERENA "We have fought five times. I have thought about every one." "I would like to try a sixth."
+		battle SERENA#kiloude-fennekin (MEOWSTIC, CLEFABLE, FLAREON, ALTARIA, ABSOL (holding Absolite), GRENINJA)
+			beaten "Still you. And I am glad of it, which is new."
+		heal
+		SERENA "ABSOL carries a stone that I found on my travels. There were two." "They lay side by side. One is for you, so that we stay even."
+		give Absolite
+		set absolite given
+		SYCAMORE enters from north to @42,3
+		SYCAMORE "There you both are! I got lost for an hour. What a town!"
+		SYCAMORE "{player}, listen. The old sundial in ANISTAR has begun to hum." "GURKINN heard it first. He thinks it answers your MEGA RING."
+		SYCAMORE "Go and hold the ring up to it." "If he is right, KALOS is full of stones that nobody could see."
+		SERENA "Go. I will walk the PROFESSOR to his train, or he will miss it." "Then I will be here. I am not done with you."
+		SYCAMORE leaves north
+		SERENA leaves north
+	scene Once a day FENNEKIN   every time, talk to SERENA#daily, if fennekin chosen and absolite given and serena ready
+		SERENA "Then let us begin. No holding back."
+		battle SERENA#daily-fennekin (MEOWSTIC, CLEFABLE, FLAREON, ALTARIA, ABSOL (holding Absolite), GRENINJA)
+			beaten "One day, {player}."
+		heal
+		SERENA "I will walk that off, once round the town. Until tomorrow!"
+		SERENA leaves north
+		unset serena ready
+	scene The north end froakie   once, talk to SERENA#north, if froakie chosen and maison won and not absolite given
+		SERENA "You won at the MAISON. I heard the clapping from up here."
+		SERENA "We have fought five times. I have thought about every one." "I would like to try a sixth."
+		battle SERENA#kiloude-froakie (MEOWSTIC, CLEFABLE, VAPOREON, ALTARIA, ABSOL (holding Absolite), CHESNAUGHT)
+			beaten "Still you. And I am glad of it, which is new."
+		heal
+		SERENA "ABSOL carries a stone that I found on my travels. There were two." "They lay side by side. One is for you, so that we stay even."
+		give Absolite
+		set absolite given
+		SYCAMORE enters from north to @42,3
+		SYCAMORE "There you both are! I got lost for an hour. What a town!"
+		SYCAMORE "{player}, listen. The old sundial in ANISTAR has begun to hum." "GURKINN heard it first. He thinks it answers your MEGA RING."
+		SYCAMORE "Go and hold the ring up to it." "If he is right, KALOS is full of stones that nobody could see."
+		SERENA "Go. I will walk the PROFESSOR to his train, or he will miss it." "Then I will be here. I am not done with you."
+		SYCAMORE leaves north
+		SERENA leaves north
+	scene Once a day FROAKIE   every time, talk to SERENA#daily, if froakie chosen and absolite given and serena ready
+		SERENA "Then let us begin. No holding back."
+		battle SERENA#daily-froakie (MEOWSTIC, CLEFABLE, VAPOREON, ALTARIA, ABSOL (holding Absolite), CHESNAUGHT)
+			beaten "One day, {player}."
+		heal
+		SERENA "I will walk that off, once round the town. Until tomorrow!"
+		SERENA leaves north
+		unset serena ready
+
+	trainer ANTON ace-m @ace-trainer-anton, faces left, sees 4
+		WEEZING, BRONZONG, EELEKTROSS
+		meet "Everybody goes to the MAISON to fight. I stand here and get the ones who are lost."
+		beaten "You were not lost at all."
+		talk "The stage has a roof, a carpet and a clerk." "I have a wall."
+
+	# ---- before the theatre
+	person woman_2#theatre @theatre-goer-1, faces right
+		before maison won: "I come every evening for the clapping." "I never know who won."
+		then: "It was you they were clapping for!" "I clapped too, out here. My hands are quite red."
+	person gentleman#theatre @theatre-goer-2, faces left
+		"NITA fights quickly, EVELYN softly." "DANA is loud and MORGAN is late. I love them all, from row nine."
+	person tourist-m#theatre @theatre-goer-3, faces left
+		"Purple curtains! Gold on the ceiling!" "I have not seen the fights yet. I am still at the ceiling."
+	person noble-f#theatre @theatre-goer-4, faces right
+		before maison won: "One dresses for the MAISON, you know." "That cap is a brave choice."
+		then: "I see that people are wearing caps now." "I have ordered one."
+	person child-f#theatre @theatre-goer-5, faces up
+		"When I am big I will be the fifth sister." "I have told them. They will keep a dress for me."
+	person old_woman#theatre @theatre-goer-6, faces up
+		"I made the curtain, sixty years ago." "If you look closely, one of the tassels is a sock."
+
+	# ---- the basin
+	person old_man_2#basin @man-by-the-basin, faces right
+		"I dug this basin with my brother." "He wanted it square. He has not said a word about it since."
+	person lass_frlg#basin @girl-by-the-basin, faces left
+		"The water is warm all year." "The palm trees put their feet in when nobody looks."
+	person boy#twin @twin-at-the-basin, faces up
+		"I am the older twin. By a minute." "She has been catching up ever since."
+	person child-f#twin @twin-at-the-basin-2, faces up
+		"He is the older twin, he says." "I let him go first, to see whether it was safe."
+
+	# ---- the streets
+	person man#street @street-1, faces down
+		"I moved here for a week." "That was in the year of the big melons."
+	person woman_3#street @street-2, faces up
+		"Every roof is orange. It is a rule." "My neighbour painted his red. It faded into the right colour."
+	person worker_m#street @street-3, faces down
+		"I lay the paving. No two stones are alike." "I had two alike once. I broke one."
+	person mom#street @street-4, faces left
+		"My son watches the MAISON from a tree." "I pay the tree a visit at supper time."
+	person skater-m#street @street-5, faces down
+		if roller skates: "You have skates! RINKA's old ones? I know that squeak." "Do not try this paving. My teeth still hum."
+		then: "This town is all cracks. Pretty cracks." "I carry my skates, and think of LUMIOSE."
+	person fat_man#street @street-6, faces up
+		"I am waiting for the shade." "It comes to this wall at four. We are old friends."
+	person fan-f#street @street-7, faces down
+		"The CENTER is on my way to everything." "I go in, I am healed, I come out. I was never hurt."
+	person punk-guy#street @street-8, faces right
+		"I came here to be frightening." "An old lady gave me a melon. I said thank you. It is over."
+	person belt#street @street-9, faces down
+		"I train on the hot stones, barefoot." "It makes me fast."
+	person balding_man#street @street-10, faces right
+		before maison won: "A young lady got off the first train and asked for the MAISON." "She did not look at one single palm tree."
+		before absolite given: "A young lady walks about at the north end, all day long." "She talks to her POKéMON. It is about you, I believe."
+		then: "I took my own chair up to the north end." "Best seat in KILOUDE, and no ticket."
+	person painter#street @street-11, faces right
+		"I came to paint the light." "It will not come any closer. I have asked."
+	person garcon#street @street-12, faces left
+		"I served in LUMIOSE for ten years." "Here people say please. I dropped a tray."
+	person old_man_1#street @street-13, faces down
+		"I drove the slow train, before there was a fast one." "It took two days. People got married on it."
+	person child-m#street @street-14, faces up
+		"I counted all the palm trees. There are many." "That is as far as I can count."
+	person hex#revive @hex-maniac-revive, faces down
+		after petals shown: "I still smell flowers." "It is awful. It is lovely. Go away. Come back."
+		before petals shown:
+			if FLORGES in the party or VENUSAUR in the party or VILEPLUME in the party or CHERRIM in the party or MEGANIUM in the party:
+				"Heh... you have one that can raise a storm of petals." "I could not breathe for joy. Take this. For the fright."
+				give Revive
+				set petals shown
+			else: "Heh... I dream of a storm made of petals." "A FLORGES could raise one. A VENUSAUR. A VILEPLUME." "A CHERRIM or a MEGANIUM as well. Bring me one. Heh..."
+
+	# ---- by the station
+	person man_2#recorder @man-with-vs-recorder, faces down
+		"My brother stands in the station and gives his RECORDERS away." "I stand here and tell people. We share the work."
+	person tourist-f#station @station-1, faces right
+		"The train slides in without a sound." "I missed it twice, sitting right beside it."
+	person woman_1#station @station-2, faces down
+		"I meet every train." "I am not waiting for anybody. I like the faces."
+
+	# ---- the north
+	person woman_2#outfit @woman-colourful-outfit, faces right
+		once: "Stop! Red! At last, somebody in red!" "All here is orange. I had begun to forget the other colours." "Take this. It is the brightest thing that I own." ; give Star Piece
+		then: "Your cap is the news of the week." "I told a man in beige. He sat down."
+	person fairy-girl#north @north-1, faces down
+		"There is a hedge all round this town." "Beyond it are fields, and then more fields. I looked."
+	person ranger-m#north @north-2, faces right
+		"The SAFARI is only a hut from outside." "It has eighteen doors inside. I have been through eleven."
+	person boy#north @north-3, faces down
+		"I live in the house down there, with too many sisters." "Up here I can hear myself. I hum."
+	person schoolgirl#north @north-4, faces left
+		before maison won: "It is quiet up here. I do my sums on the wall." "The answer is always the wall."
+		before absolite given: "She said I could stay if I am quiet." "She is practising how to say hello to somebody."
+		then: "I saw it all! I sat on my sums!" "She did say hello very well."
+	person breeder-f#safari @safari-friend, faces up
+		"Your friends each have a meadow in there." "So make many friends, and odd ones."
+
+	item Nugget @nugget
+	hidden PP Up @hidden-pp-up
+	hidden Max Revive @hidden-max-revive
+
+	# ============ the house beside the CENTER
+	room Center House   ground LAYOUT_KALOS_ROOM_HOUSE
+		mark bookcase @8,1 ; mark plates @long-table
+		person old_woman#home @second-seat, faces left
+			"Five trains a day, and I bake for each one." "The driver says there is flour on the signals."
+		person man#home @by-the-books, faces up
+			before ring stronger: "I read about stones that sleep under the ground." "The last page is missing. Naturally."
+			then: "The stones have woken up! It is in the paper." "So that was on the last page."
+		read @bookcase
+			"FROM LUMIOSE TO KILOUDE BY RAIL, in two volumes." "The second one is only the view on the left."
+		read @plates
+			"Five plates, five cakes." "One has a bite out of it, and flour round the bite."
+
+	# ============ two girls, one of them loud
+	room North West House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		mark bookcase @7,1
+		person NORA lass_frlg#sky @person-at-the-table, faces left
+			once: "Do you know how to frighten a FLETCHLING?" "Carry it up, and let go. It is only frightened once." "That is all there is in this machine. You may have it." ; give TM Sky Drop
+			then: "Carry it up, and let go." "Then catch it again. That part is not in the machine."
+		person RAZZIA punk-girl#ice @person-by-the-stove, faces up
+			if KYUREM in the party: "What have you got there? The soup is freezing over!" "It is only half of something. I know that feeling." "I hope that it finds the rest."
+			then: "Loud music, hot soup. That is my day." "I dream of a dragon as cold as the end of the world." "Then I add pepper."
+		read @bookcase
+			"Records, not books." "LOUD. LOUDER. LOUD, THE QUIET YEARS."
+
+	# ============ the child with the steel
+	room South East House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		mark bookcase @8,1
+		person OSKAR child-m#cannon @child, faces left
+			once: "My KLINK goes FWASH! And then it is all white!" "Mum says not in the kitchen. So you must have it." ; give TM Flash Cannon
+			then: "FWASH!" "That was only me. It is quieter now."
+		person mom#cook @cook, faces up
+			"The kitchen used to be blue." "Then there was a flash. I am getting used to white."
+		read @bookcase
+			"Pots, jars, and one burnt spoon under glass."
+
+	# ============ the quiet house
+	room South House   ground LAYOUT_KALOS_ROOM_PARLOUR
+		mark shelf @2,1
+		person old_man_2#host @host, faces down
+			before absolite given: "I sold this town its first umbrella." "It has been in the window for thirty years."
+			then: "It rained on Tuesday! Four drops!" "They came running to look at my umbrella."
+		person old_woman#guest @guest, faces down
+			"He tells the one about the umbrella." "I tell him it will rain. We have been happy."
+		read @shelf
+			"A shelf of travel books. All of them open at KILOUDE."
+
+	# ============ the station
+	room Station   ground LAYOUT_KALOS_KILOUDE_CITY_STATION
+		door @train -> Lumiose Station@train
+		person worker_m#conductor @conductor, faces down
+			"The fast train to LUMIOSE stands ready." "It is always ready. I am the one who needs a moment."
+		person old_man_1#recorder @vs-recorder-man, faces down
+			before recorder talk:
+				if Vs. Recorder:
+					"Fresh off the train! And with a VS. RECORDER in the bag!"
+					"Hold on to it. They do not make them twice."
+				else:
+					"Fresh off the train! You have a fight ahead of you."
+					"I fought all my life, and remembered it wrong." "Take this. It remembers right."
+					give Vs. Recorder
+				set recorder talk
+			then: "I looked at my first fight last night." "I had told it quite differently."
+		person woman_3#quiz @quiz-lady, faces right
+			before quiz lady won:
+				"Quiz time! One question, one prize."
+				choose "What stands still while the whole world runs past it?" A stone, A traveller, A pause
+					A stone: "It does stand still. But it does not look out of a window."
+					A traveller:
+						"Right! He sits in the train and does not move a foot."
+						give Max Revive
+						set quiz lady won
+					A pause: "Oh, that is good. It is wrong, but it is good."
+					leave: "I ask everybody. It passes the time."
+			then: "I have only the one question." "I am working on a second. It is about cheese."
+		person tourist-m#traveller @traveller, faces down
+			"I found the end of the platform." "There is nothing here. It was worth it."

@@ -1,0 +1,142 @@
+# Golden grass taller than you, a cliff path, a grey lake with one very patient house on it, and rails near the city.
+place Route 16   kind route, ground LAYOUT_KALOS_ROUTE16
+	north -> Route 15, offset -10
+	door @fishing-hut-door -> room Fishing Hut
+	door @ruin-stairs -> Lost Hotel South@stairs
+	door @lumiose-gate -> Lumiose City Jaune Plaza Route 16 Gate@east
+	mark cliff-stairs @47,29 ; mark ruin-wall @31,14 ; mark pier @27,21
+
+	sign @route-16-sign
+		"ROUTE 16, the SAD WAY." "LUMIOSE CITY is through the gate. It is louder there."
+	sign @fishing-sign
+		"FISHING HUT. Come in quietly." "They can hear you. The fish, too."
+	sign @hill-sign
+		"NORTH: ROUTE 15, by the boulders." "WEST: LUMIOSE CITY, by the lake."
+	read @ruin-wall
+		"Wild roses grow where the dining room was." "You can still see the hooks for the hats."
+	read @pier
+		"Letters are cut into the planks: ONE MORE HOUR." "Under it, in newer letters: SO HE SAID."
+	read @rail-west
+		"A rail, ground smooth by skates." "In the middle there is a dent the shape of a knee."
+	read @rail-east
+		"A shorter rail." "SKATE AT YOUR OWN RISK, says a small plate. Somebody has skated over it."
+
+	# ---- the cliff path
+	trainer CLARA sky-f @sky-trainer-clara, faces left, sees 1
+		EMOLGA, SWELLOW
+		meet "From up here I can see where you come from. And where you will land!"
+		beaten "I came down faster than I went up."
+		talk "The wind over the lake is always a little sad." "It lifts well, though."
+	trainer GAVIN sky-m @sky-trainer-gavin, faces down, sees 2
+		CHIMECHO, VIBRAVA, TALONFLAME
+		meet "Three of mine are up already. Send up yours!"
+		beaten "All three down. That was a short flight."
+		talk "I put a bell on the wind and flew after it." "That was CHIMECHO, as it turned out."
+	trainer LEE ranger-m @ranger-lee, faces right, sees 4
+		SANDSLASH, CRAWDAUNT
+		meet "The hotel over there is falling down! I am here so that nobody falls down with it!"
+		beaten "And who catches me?"
+		talk "Go down those stairs if you must." "But say good day first. Punks like manners. They would never admit it."
+	trainer BJORN ranger-m @ranger-bjorn, faces right, sees 4
+		SLIGGOO
+		meet "Hold on! It rained last week, and SLIGGOO is still in a good mood!"
+		beaten "He is dry now. Poor thing."
+		talk "A rock behind that boulder sparkles a little after rain." "I only look after the grass. Do as you like."
+	trainer OSANNA hex @hex-maniac-osanna, faces left, sees 4
+		PUMPKABOO
+		meet "The grass is taller than you. Do you know what is taller than the grass?"
+		beaten "Nothing is. I only wanted to know if you would look up."
+		talk "They sing at dusk, the little pumpkins." "Always the same song. I have learned the second voice."
+	trainer ACHLYS & EOS hex & hex @mysterious-sister-achlys & @mysterious-sister-eos, faces right, sees 3, class Mysterious Sisters
+		ALAKAZAM & GARDEVOIR
+		meet "I bring the evening." & "I bring the morning."
+		beaten "It is getting late." & "It is getting early."
+		talk "We never see each other, except here." & "And then she always wants to fight."
+	trainer ALICE fairy-girl @fairy-tale-girl-alice, faces down, sees 3
+		KLEFKI, MAWILE
+		meet "Which of these keys opens the golden gate? Guess wrong and you get bitten!"
+		beaten "That was not in the book."
+		talk "The golden gate is only the gate to LUMIOSE." "But if you squint at sunset..."
+
+	# ---- the paved end, near the city
+	trainer JET skater-m @skater-jet, faces right, sees 3
+		DELCATTY, SWANNA
+		meet "Out of the way! I cannot brake! ...I can fight, though!"
+		beaten "At last, something that stopped me."
+		talk "I have been trying to brake since LUMIOSE."
+	trainer OLLE skater-m @skater-olle, faces left, sees 4
+		MANECTRIC
+		meet "MANECTRIC pulls, I roll! Clear the road!"
+		beaten "He has sat down. End of the line."
+		talk "My MANECTRIC keeps sniffing at the grass over there." "As if something were lying in it that is not there yet."
+
+	# ---- the lake
+	trainer FINN fisher @fisherman-finn, faces down, sees 3
+		BASCULIN, BASCULIN
+		meet "Shh! ...Oh, too late. Then we may as well make some noise!"
+		beaten "They swim better than they fight."
+		talk "Red stripe or blue stripe, they both bite." "I have a finger for each to prove it."
+	trainer SEWARD fisher @fisherman-seward, faces down, sees 3
+		WHISCASH
+		meet "Did you feel that? The ground shook! WHISCASH wants a fight!"
+		beaten "That was not the ground. That was my stomach."
+		talk "When WHISCASH thrashes about, the earth shakes." "When I thrash about, my chair breaks."
+	trainer WADE fisher @fisherman-wade, faces down, sees 3
+		POLIWHIRL, POLIWHIRL
+		meet "Look me in the eye! No, do not look at the bellies! Too late, eh?"
+		beaten "They have made ME dizzy now."
+		talk "If you look long enough at a POLIWHIRL you fall asleep." "I have been here since spring."
+	person old_man_1#lake @21,29, faces up
+		before broadcast heard: "They call it the sad way. I walk it every day, and I am quite cheerful." "Perhaps it is the ducks who are sad."
+		before weapon stopped: "Today even I find it sad." "I shall go round once more. Just in case."
+		then: "The lake was as flat as a plate that day." "Then the light went by overhead, and all the fish jumped at once."
+	person little_girl#ball @32,36, looks around
+		before weapon stopped: "Everybody comes here to be alone." "It gets quite crowded."
+		before kalos champion: "Half of LUMIOSE walked out here the day after, only to look at the grass." "Nobody said a word. It was nice."
+		then: "I bet my brother that the CHAMPION would come by here one day." "He owes me an ice cream now."
+
+	# ---- things
+	item Rare Candy @rare-candy
+	item Fist Plate @fist-plate
+	item Dive Ball @dive-ball
+	item Max Potion @max-potion
+	item Manectite @manectite, from ring stronger
+	item Houndoominite @manectite+1,0, from ring stronger
+	hidden Rare Candy#rock @rock-candy
+	hidden Max Revive @hidden-max-revive
+	hidden Big Mushroom @hidden-big-mushroom
+	hidden Repel @hidden-repel
+	berry Lum @lum-berry
+	cut @cut-tree
+	boulder @boulder-hut
+	boulder @north-boulder
+	reach @rare-candy from @hill-sign needs CUT
+	reach @fist-plate from @hill-sign needs STRENGTH
+	reach @hidden-repel from @hill-sign
+
+	# ---- wild
+	wild grass: WEEPINBELL 12, FLOATZEL 12, SKORUPI 12, FOONGUS 22, KLEFKI 11, PHANTUMP 12, PUMPKABOO 32, MURKROW 6, MUMBAO 10, rare AROMATISSE, rare SLURPUFF, rare GOURGEIST
+	wild water: LOMBRE 66, FLOATZEL 34, DARSCALE 12
+	# the engine reads the ten places in order: 1-2 Old Rod, 3-5 Good Rod, 6-10 Super Rod
+	wild rods: POLIWAG 50, POLIWAG 50, BASCULIN 35, BASCULIN 35, POLIWHIRL 30, POLIWHIRL 30, POLIWHIRL 20, POLIWHIRL 15, BASCULIN 20, BASCULIN 15
+
+	# ============ the hut on the lake
+	room Fishing Hut   ground LAYOUT_KALOS_ROOM_COTTAGE
+		person fisher#hut @person-at-the-table, faces up
+			once:
+				"You walk like somebody who has never waited for anything." "Sit. We will wait a little together."
+				black
+				wait 1
+				light
+				if Super Rod: "...There. That was an hour. And I see you own a SUPER ROD already." "Then you know. Come back when you know many POKéMON as well."
+				else: "...There. That was an hour. You did not ask once how long it takes." ; give Super Rod "Now go and annoy the big ones."
+			if caught 60 and not deep balls given:
+				"Sixty kinds you have caught, and more! That takes one who can wait." ; give 20 of Dive Ball "I made them for the fish at the bottom. They are too deep for my knees." ; set deep balls given
+			if deep balls given: "The deep ones do not bite. They think it over." "One throw, and then patience."
+			then: "The small ones bite because they are hungry. The big ones bite because they are bored." "Catch sixty kinds of POKéMON and I will give you something for the deep."
+		person fisher#stove @person-by-the-stove, faces right
+			before broadcast heard: "He talks. I fry." "It is a fair arrangement for everybody but the fish."
+			before weapon stopped: "He has not said a word since that voice." "He only waits. He is good at it."
+			then: "He caught nothing for three days after that business." "Then the biggest one of his life. He let it go."
+		read @books
+			"FISH OF THE LAKE, a thin book." "FISH THAT GOT AWAY, in twelve volumes."

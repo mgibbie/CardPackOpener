@@ -14,7 +14,7 @@ import { clearPartner, PARTNERS, partnerNow, setPartner } from './sinnoh_partner
 import { buildMonForGift } from './ow_gamecorner.js';
 import { shopMenu } from './ow_menukeys.js';
 import { sceneBlack, setSceneBlack } from './ow_fade.js';
-import { sfx } from './sound.js';
+import { byName, sfx } from './sound.js';
 import { slotsMenu } from './ow_minigames.js';
 import { MART_EXTRAS } from './mart_extras.js';
 import { animateFlash, setFlashLevel } from './ow_render.js';
@@ -317,7 +317,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 		money: () => Bag.getMoney(),
 		spendMoney: n => { Bag.spend(n); },
 		giveMoney: n => { Bag.earn(n); },
-		sound: id => sfx(id),
+		sound: byName,
 		// a scene's own tune, until it says otherwise or you leave the map (ow_music.js bgmTick)
 		sceneMusic,
 		black: (on, owner) => setSceneBlack(on, owner),

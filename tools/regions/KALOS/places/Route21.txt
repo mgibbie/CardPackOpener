@@ -1,0 +1,83 @@
+# Route 21, Dernière Way: the last road, short for those who know it
+place Route 21   kind route, ground LAYOUT_KALOS_ROUTE21, music sinnoh_MUS_DPP_ROUTE228
+	east -> Snowbelle City, offset -2
+	door @victory-road-gate -> Victory Road Gate@east
+
+	sign @route-sign
+		"ROUTE 21. DERNIÈRE WAY." "West: VICTORY ROAD. East: SNOWBELLE CITY."
+	sign @victory-road-sign
+		"VICTORY ROAD, by the gate house. All eight badges of KALOS are asked for here."
+
+	# ---- people
+	person sinnoh_gentleman#road @49,18, faces left
+		before kalos champion: "Many walk this road once, and walk it back the same evening." "I sit here and wave to both kinds."
+		then: "I waved to you when you went up, remember?" "I knew it. I say that to all of them, but I knew it."
+	person old_man_1#rocks @12,28, faces right
+		"The rocks down here were pushed into place by one man, to keep his pond quiet." "He forgot to leave himself a way out. He lives in LUMIOSE CITY now."
+	person MACHOKE MACHOKE @25,32, faces left
+		"MACHOKE shows you how to push. It pushes the air."
+
+	# ---- the house of the DRACO METEOR
+	door @draco-tutors-house-door -> room Draco Tutors House
+	room Draco Tutors House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		person old_woman#draco @hearth, faces down
+			"I was up on every mountain in KALOS to see where the stars fall." "A DRAGON that is fond of you can call one down."
+			ask "The move is DRACO METEOR. ¥8000, and we do it in the garden. Shall I show it?"
+			yes: teaches Draco Meteor for money 8000
+			no: "Good. The roof has only just been mended."
+		person little_girl#granddaughter @child, faces left
+			before kalos champion: "Granny says the hole in the garden is a pond." "It was a star!"
+			then: "You are the one from the television!" "Granny has made another hole, she was so pleased."
+		read @books "Maps of the sky, with crosses drawn in. The last cross is this house."
+
+	# ---- trainers
+	trainer MIREILLE ace-f @ace-trainer-mireille, faces right, sees 4
+		SABLEYE, CRUSTLE
+		meet "Straight from WULFRIC's? Then you still have ice on your sleeves!"
+		beaten "Ice on mine, now."
+		talk "He told me: beat one in ten who come by here. I am at none in four."
+	trainer ELINA & SEAN ace-f & ace-m @ace-duo-elina & @ace-duo-sean, faces right, sees 3
+		WAILORD & VILEPLUME
+		meet "The big one is mine." & "The one that smells is mine."
+		beaten "The big one fell over." & "It still smells."
+		talk "We go up together," & "or we do not go up."
+	trainer LOUIS veteran-m @veteran-louis, faces up, sees 3
+		HIPPOWDON, AURORUS
+		meet "I have seen four CHAMPIONs come and go. Hold still, I want to see a fifth!"
+		beaten "There. I have seen one."
+		talk "DIANTHA bought a cup of coffee from me once. She paid with a photograph."
+	trainer EVAN ace-m @ace-trainer-evan, faces right, sees 2
+		CHANDELURE
+		meet "It is dark in VICTORY ROAD. I bring my own lamp!"
+		beaten "Out goes the lamp."
+		talk "If you push a rock into a corner, go out and come back in. It will be where it was."
+	trainer TRISHA veteran-f @veteran-trisha, faces right, sees 3
+		TYRANTRUM
+		meet "I stand before the gate and he stands beside me. Nobody has complained yet."
+		beaten "He would like to go home now."
+		talk "Behind me is the gate house. Behind that, the road goes up and does not come down."
+
+	# ---- things
+	item TM Solar Beam @tm22
+	item Insect Plate @insect-plate
+	item Elixir @elixir
+	item PP Up @pp-up
+	item Repeat Ball @repeat-ball
+	berry Figy @figy-tree
+	hidden Guard Spec @hidden-guard-spec
+	hidden Big Pearl @hidden-pearl-string
+	boulder @27,28
+	boulder @21,28
+	boulder @21,29
+	boulder @21,30
+	boulder @21,32
+	boulder @21,33
+	boulder @13,31
+	boulder @13,32
+	boulder @7,31
+	cut @29,5
+	cut @7,36
+
+	wild grass: URSARING 22, FLOATZEL 21, SPINDA 19, ALTARIA 18, SCYTHER 10, YUVIRRO 5, FORELK 5, rare TALONFLAME, rare FLORGES
+	wild water: LOMBRE 60, FLOATZEL 32, BLUBBARK 8
+	wild rods: POLIWAG 33, POLIWHIRL 32, BASCULIN 32, DRATINI 2, DRAGONAIR 2

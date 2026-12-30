@@ -1,0 +1,195 @@
+# The upper rim, west half: the station, the museum, the Battle Institute, two back alleys.
+place Lumiose City North Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_NORTH_BOULEVARD_WEST, section Lumiose City
+	east -> Lumiose City Rouge Plaza, offset 0
+	south -> Lumiose City Magenta Plaza, offset 0
+	south-2 -> Lumiose City Autumnal Avenue, offset 36
+	door @cafe-triste-door -> room Cafe Triste
+	door @battle-institute-door -> room Battle Institute   closed until kalos champion by REMBRANDT "We are not open yet. We measure trainers, and we have nobody to measure them against."
+	door @north-office-door -> room North Office
+	door @museum-door -> Lumiose Museum 1F@mat
+	door @station-door -> Lumiose Station@mat
+
+	# ---- signs
+	sign @station-sign
+		before parade over: "LUMIOSE STATION." "Trains: ask the conductor. He likes to be asked."
+		then: "LUMIOSE STATION." "The fast train to KILOUDE CITY. TMV PASS only."
+	sign @museum-sign
+		before case three closed: "LUMIOSE MUSEUM." "Three floors. No running, no touching, no licking."
+		then: "LUMIOSE MUSEUM." "Third floor: WET PAINT."
+	sign @magenta-plaza-sign "MAGENTA PLAZA, straight down."
+	sign @autumnal-avenue-sign "AUTUMNAL AVENUE, down to the tower."
+	sign @rouge-plaza-sign "ROUGE PLAZA, to the right."
+	sign @north-boulevard-sign "NORTH BOULEVARD, west half." "Mind the skaters. They do not mind you."
+
+	person ISIDORE cab-man#cab @15,21, faces down
+		if money 710:
+			choose "Where to? It is 710, wherever it is." VERT PLAZA, BLEU PLAZA, MAGENTA PLAZA, JAUNE PLAZA, The hotel, Nowhere
+				VERT PLAZA: take money 710 ; "Straight down, then!" ; warp to Lumiose City South Boulevard East@cab-stand
+				BLEU PLAZA: take money 710 ; "Hold on to your hat!" ; warp to Lumiose City South Boulevard West@cab-stand
+				MAGENTA PLAZA: take money 710 ; "I know a short cut!" ; warp to Lumiose City Magenta Plaza@cab-stand
+				JAUNE PLAZA: take money 710 ; "Over the canal we go!" ; warp to Lumiose City Jaune Plaza@cab-stand
+				The hotel: take money 710 ; "Very grand. Wipe your shoes." ; warp to Lumiose City North Boulevard East@cab-stand
+				Nowhere: "Then I will wait for the train. It never comes."
+				leave: "Then I will wait for the train. It never comes."
+		then: "710 is the fare, and you have not got it." "He honks once, quite softly."
+	scene ISIDORE settles the bill   once, talk to ISIDORE, if power back and not money 710
+		ISIDORE "No 710? Hm." "Some drivers call the police. I call my POKéMON."
+		battle ISIDORE#bill (RAPIDASH, DODRIO)
+			beaten "I ran out of road!"
+		heal
+		ISIDORE "Keep what you have won. It will pay for the next ride."
+
+	# ---- LOOKER's call, for whoever comes by train
+	scene The call at the station   once, on enter by @station-door, after ring stronger, until looker calls
+		sound ui_select
+		"Your HOLO CASTER rings. A man in a long coat looks over his shoulder."
+		"LOOKER: Psst. Is this the CHAMPION? Do not say yes. Cough."
+		"LOOKER: I have opened a bureau in this city, and I need you."
+		"LOOKER: ROUGE PLAZA, along the boulevard to the right. The side street." "The brown door. The picture goes out."
+		set looker calls
+
+	# ---- the people
+	person ACHAZ sailor#station @conductor, faces down
+		before parade over: "The trains are washed, the rails are straight, the clocks agree." "Only the timetable is empty. It is to be used after a great day, they say."
+		then: "The fast train to KILOUDE leaves when it is full, or when you get in."
+	person tourist-f#bags @traveller, faces right
+		before parade over: "I have been waiting for the train to KILOUDE since the dark week." "I know every brick. This one is my favourite."
+		then: "The train is running! And now I have grown fond of the bench."
+	person CLOVIS boy#west @boy, faces up
+		before case three closed: "At the station you can hear the trains that do not go." "It is a very long silence."
+		then: "The three in leather carry the bags for old people now." "They growl while they do it."
+	person NOEMIE woman_2#museum @woman-before-the-museum, faces up
+		before case three closed: "I go to the museum when it rains. I know all the pictures by their wet coats."
+		before case four closed: "ESSENTIA, in letters as high as a man, across the wall! It is the first thing in there my son has liked."
+		then: "They wiped the wall clean. My son cried."
+	person tourist-m#beard @museum-ticket, faces up, from looker calls, until case one closed
+		"A man with a crooked beard has just gone in, very fast." "He told me that he was a group."
+	person ADELAIDE schoolgirl#basin @girl-at-the-basin, faces right
+		before weapon risen: "PRISM TOWER lies in this water if you stand on one leg." "Two legs also work, but it is not the same."
+		then: "The water shook, and the tower in it broke into pieces." "The real one did not. I looked at once."
+	person REMBRANDT belt#institute @guard-of-the-institute, faces down
+		before kalos champion: "BATTLE INSTITUTE. We weigh, we measure, we count." "We open as soon as KALOS has a new CHAMPION to compare with. The last one only ever signed napkins."
+		then: "Now we have a yard stick. It is you." "Go in. Five fights, and a number on a card."
+	person EDMEE clerk#office @clerk-of-the-office, faces down
+		before power back: "No light."
+		before weapon stopped: "Eleven typewriters stand up there and one electric one." "Guess which one they all wanted when the dark was over."
+		then: "I typed: WE ARE STILL HERE. Three hundred copies." "I hung them up everywhere."
+	person TITOUAN skater-m#flip @skater-back-flip, looks around
+		once: "The BACK FLIP! You run at the wall, up, over, and land where you were." "Everything you own falls out of your pockets. Pick it up quickly."
+		then: "Run, up, over. You did it! Or very nearly." "Your cap did it, anyhow."
+	person GEDEON man_2#east @man, faces left
+		before kalos champion: "My wife says I should stop looking at the INSTITUTE and go in." "I am a baker."
+		then: "I went in! I came fifth of five." "The others asked whether I would come again. With bread."
+	person lass#east @lass, faces left
+		before weapon stopped: "That is my father, over there. He looks at the INSTITUTE." "I look at him. It is cheaper than the cinema."
+		then: "He made three hundred rolls on that night, and gave them all away." "That is MY father."
+
+	# ---- the two back alleys: people who fight for the pleasure of it
+	trainer DIDIER punk-guy#west-alley @trainer-of-the-west-alley, faces down
+		KRICKETUNE, SKORUPI
+		meet "This wall is ours. The other wall is ours too."
+		beaten "All right, you may have one wall."
+		talk "Which wall do you want? Take the dry one."
+	trainer SOLANGE punk-girl#west-alley @second-trainer-of-the-west-alley, faces left
+		PURRLOIN, HOUNDOUR
+		meet "Good people do not come here. So what are you?"
+		beaten "Good, then. How annoying."
+		talk "DIDIER is only here because of me." "Do not tell him that I know it."
+	hidden Black Sludge @west-alley-end
+	trainer VICTORIN painter#east-alley @48,4, faces left
+		SMEARGLE, SMEARGLE
+		meet "I paint on this wall. Then the wall comes to me and complains."
+		beaten "Now there is a spot in the shape of me."
+		talk "Two SMEARGLE, one bucket. That cannot go well."
+	trainer FLAVIE lass#east-alley @second-trainer-of-the-east-alley, faces right
+		SWIRLIX, PACHIRISU
+		meet "I am waiting for VICTORIN to paint me. I have been waiting since May. Come on, fight!"
+		beaten "And in the same dress, too!"
+		talk "He has painted the bucket. Twice."
+	hidden Rare Candy @east-alley-end
+
+	# ============ Café Triste
+	person LEOPOLD gentleman#triste @guest-of-cafe-triste, faces up
+		"CAFé TRISTE. They play the same sad song from nine to nine." "I laughed out loud in there once. They asked me to leave."
+	room Cafe Triste   ground LAYOUT_KALOS_ROOM_CAFE
+		person clerk#triste @seller, faces down
+			before weapon stopped: "Coffee, black. Sugar, if you must."
+			then: "On the day after, we gave every guest a slice of cake." "It was a sad cake. But it was cake."
+		person ALPHONSE old_man_1#triste @guest-1, faces left
+			"I come here to miss somebody." "She sits over there. We come here together."
+		person HERMINE old_woman#triste @guest-2, faces right
+			"He always sits at the other table, so that he can miss me." "It was romantic for the first forty years."
+		person GOTHORITA GOTHORITA#triste @guest-3, faces up
+			cry GOTHORITA ; "GOTHORITA sighs, and stirs a cup that is empty."
+		person psychic-m#training @guest-4, faces up
+			if friendship 200 and not training ribbon:
+				"A POKéMON that has been trained and fed and praised. One sees it at once." ; sound item_get ; "He ties a TRAINING RIBBON on it and wipes away a tear." ; give Macho Brace "This too. It was mine, when I still had hopes." ; set training ribbon
+			before training ribbon: "I have a ribbon for a POKéMON that has given its best and is happy." "One of the two is missing. Come again."
+			then: "It wears the ribbon well. I am glad." "This is my glad face."
+		read @slate "SOUP OF THE DAY: YESTERDAY'S." "CAKE: NONE. IT WAS TOO CHEERFUL."
+
+	# ============ the North Office
+	room North Office   ground LAYOUT_KALOS_ROOM_OFFICE
+		person THEODORE man#boss @boss, faces down
+			before weapon stopped: "This office counts the lamps of LUMIOSE. We were very quiet for a week."
+			then: "All lamps present." "I read out the list, and they cheered. For a list!"
+		person clerk#north @clerk, faces right
+			"I sort letters. People who do not know where to write to write to us." "This one is for the moon."
+		person worker_f#north @by-the-tidy-desk, faces right
+			once: "This desk has belonged to nobody since the reform. Everybody puts things in its drawer." "There, that has lain in it for a year. Take it, before I have to count it." ; give PP Up
+			then: "I have already found a new thing in the drawer." "A sandwich. That one we do not give away."
+		read @tidy-desk "A tidy desk. The calendar shows a day in spring." "Nobody dares to tear it off."
+
+	# ============ the Battle Institute: five fights and a number
+	room Battle Institute   ground LAYOUT_KALOS_LUMIOSE_CITY_BATTLE_INSTITUTE
+		person ERNESTINE scientist#judge @judge, faces down
+			if NAPOLEON#institute-1 beaten and OLYMPE#institute-2 beaten and HIPPOLYTE#institute-3 beaten and EUDORA#institute-4 beaten and ARTEMIS#institute-5 beaten and not institute rank:
+				"Five fights. Let me add it up." "Speed, courage, posture, and nobody bit the furniture." ; sound fanfare badge ; "6000 marks! The seventh rank. MASTER." "We had to send for a longer card." ; give PP Max "The house's prize. It has been in the case since we opened." ; set institute rank
+			before institute rank: "Two courts, five trainers, three POKéMON each." "Take them in any order. I count the marks when you have met all five."
+			daily: "A CHAMPION at practice! The young ones learn just by standing about." "Take a little something for the trouble." ; give one of HP Up, Protein, Iron, Calcium, Zinc, Carbos
+			then: "The five fight again every day." "My small thanks also come only once a day."
+		read @9,2
+			before institute rank: "MASTER: nobody. The line has been dusted."
+			then: "MASTER: {player}. 6000 marks." "Below it a baker, with 40."
+		trainer NAPOLEON ace-m#institute-1 @single-rival, faces down
+			SLURPUFF, MALAMAR, TALONFLAME
+			meet "Short, clean, correct. That is a fight. Begin!"
+			beaten "Short, clean, and correct. Hm."
+			talk "I have written down every step you took."
+			rematch daily, team SLURPUFF, MALAMAR, TALONFLAME
+				ask "I have studied my notes. Again?"
+				beaten "That was not in my notes."
+		trainer OLYMPE ace-f#institute-2 @single-player, faces up
+			AROMATISSE, BARBARACLE, PANGORO
+			meet "They call this the slow court. It is slow because people are lying on it."
+			beaten "Now I am lying on it."
+			talk "Eighty marks for style, though. I asked."
+			rematch daily, team AROMATISSE, BARBARACLE, PANGORO
+				ask "Eighty marks are not enough for me. Again?"
+				beaten "Seventy. It is getting worse."
+		trainer HIPPOLYTE veteran-m#institute-3 @double-rival, faces down
+			GOGOAT, CLAWITZER, NOIVERN
+			meet "I taught the judge to count. Let me teach you to lose."
+			beaten "She has learned to count too well."
+			talk "I lost every year, and every year a little better."
+			rematch daily, team GOGOAT, CLAWITZER, NOIVERN
+				ask "Shall we see whether I lose better today?"
+				beaten "Better. Distinctly better."
+		trainer EUDORA veteran-f#institute-4 @double-rival-2, faces down
+			FLORGES, HELIOLISK, AVALUGG
+			meet "A flower, a lamp and an iceberg. Guess which one is the difficult one."
+			beaten "You did not need to guess."
+			talk "It is the flower. It is always the flower."
+			rematch daily, team FLORGES, HELIOLISK, AVALUGG
+				ask "The flower is offended. Will you make it up to her?"
+				beaten "Now she is really offended."
+		trainer ARTEMIS psychic-f#institute-5 @double-player, faces up
+			MEOWSTIC, AEGISLASH, GOODRA
+			meet "I know already how this ends. I shall do it anyway."
+			beaten "Yes. Like that."
+			talk "Tomorrow somebody sneezes in the second round. It is you."
+			rematch daily, team MEOWSTIC, AEGISLASH, GOODRA
+				ask "I have seen this fight as well. Do you want to know, or do you want to fight?"
+				beaten "I could have told you."
+		person GEDEON man_2#institute @by-the-door, faces up
+			"I am having a rest between my first fight and my last one." "They were the same fight."

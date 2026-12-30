@@ -1,0 +1,342 @@
+# Grey diamonds underfoot, yellow lamps, the sea far below, and out on the headland a pink clock nobody built.
+place Anistar City   kind city, ground LAYOUT_KALOS_ANISTAR_CITY
+	badge PSYCHIC BADGE
+	west -> Route 17, offset 4
+	door @boutique-door -> room Boutique
+	door @healing-cafe-door -> room Healing Cafe
+	door @center-house-door -> room Center House
+	door @sundial-house-door -> room Sundial House
+	door @west-house-door -> room West House
+	door @gym-door -> room Gym
+	door @route-18-gate -> room Route 18 Gate@north   closed until weapon stopped by AUBIN "We are mending the arch of the gate. Nobody passes until it holds." "ROUTE 18 is not going anywhere. Nor are you, I am afraid."
+	fly @fly-landing
+
+	sign @anistar-sign
+		"ANISTAR CITY." "The sun goes down here first."
+	sign @gym-sign
+		"ANISTAR CITY GYM. LEADER: OLYMPIA." "She knew that you would read this."
+	sign @sundial-sign
+		"THE SUNDIAL. Age: unknown. Maker: unknown." "Please do not lean your bicycle against it."
+	sign @route-18-sign
+		if weapon stopped: "SOUTH: ROUTE 18, by the gate house." "THE ARCH HOLDS AGAIN."
+		else: "SOUTH: ROUTE 18, by the gate house." "CLOSED FOR REPAIRS."
+	read @sundial
+		if night: "In the dark the crystal glows on by itself, pink, like the last of the evening."
+		then: "Pink crystal, taller than a house. It turns slowly in the light, and hums." "The shadow falls on no number. There are no numbers."
+	use photo-spot(@47,18, "The SUNDIAL behind you, the sea behind that. Wait for the light... now!")
+
+	# ---- SINA, by the road
+	person SINA sina @sina, faces left
+		once: "So you came by MAMOSWINE! You still have snow in your collar." "The professor sends you these. He says you will know what for." ; give 10 of Repeat Ball "I asked him to tell ME what for. He smiled."
+		before PSYCHIC BADGE: "I am measuring the SUNDIAL. Every day it is as large as the day before." "That is a result as well, says the professor."
+		before broadcast heard: "The seventh badge! And you still have snow in your collar."
+		before weapon stopped: "I have rung the professor nine times. He only says: I ought to have seen it." "Go to LUMIOSE. Please."
+		before kalos champion: "You did it. All of KALOS is asleep, or crying, or eating cake." "I am doing all three."
+		then: "CHAMPION! I have written it in the margin of my measurements." "Day two hundred: SUNDIAL as large as ever. CHAMPION somewhat larger."
+
+	# ---- SERENA, a little further in
+	mould evening-fight(YOURS, FORM, HERS)
+		scene SERENA and HERS in the evening   once, step on @11,14..@11,21, if YOURS chosen, until broadcast heard
+			you walk to @11,17
+			you face left
+			SERENA enters from west to @rival
+			SERENA !
+			SERENA "I saw MAMOSWINE from the wall, and somebody on top who was holding on with both hands. I knew it was you."
+			SERENA "TREVOR has written to me. The red coats are after everything that gives off light, he says."
+			SERENA "I have thought about it all morning, and it makes me furious. I do not want to fight while I am furious. So let us fight first."
+			battle SERENA#anistar-YOURS (MEOWSTIC, FORM, ABSOL, HERS)
+				beaten "Good. Now I am calm. How do you do that?"
+			heal
+			SERENA "At first I wanted to be better than you. Then I wanted to be as good. Now I only want to stand next to you when it matters."
+			SERENA "And I think it will matter soon."
+			SERENA "The GYM is up in the north. OLYMPIA already knows how it will end. Ask her nothing, or she tells you!"
+			SERENA leaves west
+	use evening-fight(chespin, JOLTEON, DELPHOX)
+	use evening-fight(fennekin, FLAREON, GRENINJA)
+	use evening-fight(froakie, VAPOREON, CHESNAUGHT)
+
+	# ---- one voice over the whole land, the moment you leave the gym
+	scene Wiped clean   once, on enter by @gym-door, if PSYCHIC BADGE, until broadcast heard
+		"Your HOLO CASTER lights up by itself. So do all the others in the city, behind every window."
+		LYSANDRE appears at @holo-caster+1,0
+		LYSANDRE "People of KALOS. This is LYSANDRE. I speak for TEAM FLARE. I have always spoken for it."
+		LYSANDRE "I asked you once who should be allowed to keep what is beautiful. You were a long time answering."
+		LYSANDRE "I have given, all my life. And every hand that took, came back empty and wanted more. There are too many hands."
+		LYSANDRE "So I shall wipe the table clean. Three thousand years ago a king built a weapon in our land. We have dug it out."
+		LYSANDRE "It will wake. Nothing will be left but us, and a world that is quiet and lovely for ever."
+		LYSANDRE "To all who are not of TEAM FLARE: I am sorry. I mean that. Farewell."
+		LYSANDRE vanishes
+		"The picture goes out. Somewhere in the city a cup breaks."
+		music off
+		wait 1
+		SERENA enters from west to @28,8
+		SERENA faces you
+		SERENA "That was no joke. You saw his face. He was CRYING."
+		SERENA "He drank coffee with us! He asked me what I wanted to be!"
+		SERENA "His café in LUMIOSE, the red one. TREVOR always said the room behind it was too short for the house."
+		SERENA "You can FLY there. I will get the others together. If he hides a weapon, there is a door to it, and you will find it."
+		set broadcast heard
+		SERENA "Be careful. I mean it. I have not beaten you yet."
+		SERENA leaves west
+
+	# ---- the gate in the south
+	person AUBIN worker_m#gate @workman-1, faces up, until weapon stopped
+		before broadcast heard: "We are mending the arch of the gate. Nobody passes until it holds." "ROUTE 18 is not going anywhere. Nor are you, I am afraid."
+		then: "The world is ending, he says. Well, the arch is not done." "Go and stop him, and I will have it finished when you come back."
+	person worker_m#stones @workman-2, faces up, until weapon stopped
+		before broadcast heard: "I hold the ladder." "There is nobody on it. But if there were!"
+		then: "I hold the ladder tight." "One has to hold on to something today."
+	person worker_f#plans @workman-3, faces right, until weapon stopped
+		before broadcast heard: "Someone turned this plan upside down." "We have built half the arch into the ground."
+		then: "If we live, the arch will be a very good one." "I have drawn a little heart on the last stone."
+	person worker_m#after @workman-3, faces up, from weapon stopped
+		"The arch holds! We all jumped up and down on it." "Go through, you first. No, there is no reason."
+	person backpacker#gate @gate-traveller, faces right
+		before broadcast heard: "I have been standing at this gate for three days." "I have learned to lay stones. They pay me now."
+		before weapon stopped: "I wanted to see the mountains one last time." "Now I look at the wall and imagine them."
+		then: "Off to COURIWAY! ...Although, they have offered me a contract."
+
+	# ---- the square and the streets
+	person noble-f#square @square-lady, faces right
+		before broadcast heard: "At six in the evening the whole square turns gold." "At five past six everybody wants to be my husband."
+		before weapon stopped: "He said FOR EVER as others say GOOD DAY." "I have shut all my shutters and opened them again."
+		then: "This evening I looked at the gold for longer than usual." "It is not to be taken for granted, I find."
+	person gentleman#square @square-gentleman, faces left
+		before kalos champion: "Count the diamonds in the paving. Grey, grey, light grey." "I am at four thousand. Do not step on that one."
+		then: "Forgive me, are you not... No, do not move! You are standing on four thousand and twelve."
+	person little_girl#basin @basin-girl, faces down
+		"If you throw in a coin, you may wish for something." "If you take out a coin, somebody else's wish comes to you. I have eleven."
+	person veteran-m#gym @gym-guide, faces right
+		before PSYCHIC BADGE: "I went in there as a young man and asked OLYMPIA what would become of me." "She said: you will stand outside and tell people about it."
+		before broadcast heard: "She told me this morning that you would come out smiling." "She did not smile herself. I did not care for that."
+		before weapon stopped: "So that is what she saw." "Forty years I have stood here, and never did I want so much for her to be wrong."
+		then: "I asked her whether she had seen it end well." "She said: no. That is why I hoped."
+	person painter#lookout @lookout-artist, faces right
+		"I paint the sea from up here, every evening, always the same sea." "Nobody has bought one. They say it is too different each time."
+	person sinnoh_gentleman#cafe @cafe-guest, faces left
+		before broadcast heard: "My doctor told me to walk. So I walk to the café." "The café is uphill. It counts."
+		then: "I had my coffee when that voice came. I finished it, too." "If one is to go, then not thirsty."
+	person beauty#shopper @shopper, faces up
+		before kalos champion: "I bought a hat here for the wind." "The wind has it now."
+		then: "Somebody on ROUTE 18 is wearing my hat! It is a DODUO." "It suits it. I say no more."
+	person little_boy#stairs @stair-boy, faces up
+		"Forty-four steps up and forty-three down." "I have counted ten times. One step only goes up."
+	person old_man_1#headland @headland-walker, faces right
+		"My grandfather's grandfather asked who set up the SUNDIAL." "His grandfather had already asked the same."
+	person psychic-m#sundial @sundial-watcher, faces up
+		before absolite given: "Put your ear to the crystal. No, closer. It is thinking." "It has been thinking longer than there have been people."
+		before ring stronger: "It has got brighter since you came up here." "It is looking at your ring. I am quite jealous."
+		then: "It has told you something! What? What does it sound like?" "...Warm? That is no sound. Yet I know what you mean."
+	person tourist-f#sundial @sundial-photographer, faces up
+		before weapon stopped: "Ninety pictures, and on each it is a different pink!"
+		then: "On the evening of the light the SUNDIAL went quite white. Only for a breath." "That is the picture on which my thumb is."
+	person sinnoh_lady#headland @headland-lady, faces right
+		"From here one sees three lighthouses." "On clear nights one of them answers."
+	person balding_man#west @west-street-man, faces up
+		before broadcast heard: "A neighbour of mine tells the oldest tale in KALOS to anybody who sits down." "He used to have more chairs."
+		before weapon stopped: "The old man next door did not even look up when the voice came." "He said: it is that story again."
+		then: "The old man next door has written one more page." "You are on it. He says your hair was difficult."
+	person furisode#garden @garden-couple-she, faces right
+		before kalos champion: "He says he will ask me something when the lamp goes on." "The lamp has gone on nine times now."
+		then: "He has asked! It was whether I had seen his umbrella."
+	person fan-m#garden @garden-couple-he, faces left
+		before kalos champion: "I am waiting for the lamp." "...It was on just now? Tomorrow, then."
+		then: "It did not come out right." "Tomorrow, when the lamp goes on."
+	person little_boy#garden @garden-boy, faces down
+		"The flower bed has a hole in it, and warm air comes out." "Mother says it is the kitchen of the house below. I say DRAGON."
+	person sailor#strand @strand-sailor, faces right
+		"The boats go round this headland in a wide curve." "The needle of the compass wants to look at the SUNDIAL, too."
+	person fisher#strand @strand-fisherman, faces right
+		before weapon stopped: "Nothing bites here. Nothing has ever bitten here." "That is why I have this whole beach to myself."
+		then: "The morning after that light, something bit. The first time in thirty years!" "I was so startled that I let go of the rod."
+	person lass#cliff @cliff-girl, faces down
+		"Drop a leaf from here and it comes back up." "So does a hat. So does my little brother's soup."
+	person lass_frlg#west @west-lass, faces right
+		before broadcast heard: "My aunt lives in DENDEMILLE, one MAMOSWINE from here."
+		before weapon stopped: "I have written to my aunt. MAMOSWINE has the letter." "I hope he does not eat it this time."
+		then: "My aunt has written back. It says: EAT SOMETHING." "Everything is all right again."
+
+	# ---- things
+	hidden Super Repel @hidden-super-repel
+	hidden Escape Rope @hidden-escape-rope
+	hidden Stardust @hidden-pretty-wing
+	hidden Sun Stone @hidden-sun-stone
+
+	# ---- after everything: GURKINN and the thing the SUNDIAL gives to a ring
+	person GURKINN gurkinn @sycamore, faces down, from absolite given, until ring stronger
+		"..."
+	scene What the SUNDIAL gives   once, talk to GURKINN, if absolite given, until ring stronger
+		GURKINN "There you are. I have climbed down a tower and up a cliff for you. At my age!"
+		GURKINN "Your friend SERENA told me that you both beat your heads together in KILOUDE, and that nobody won for a long time."
+		GURKINN "In our family we say: the first ring is given for strength. The second time, it is given for what you did with it."
+		GURKINN "Hold your ring up to the crystal. Not so shyly. It has waited longer than you."
+		black
+		sound heal
+		"Pink light runs down your arm. It is warm, like a hand."
+		sound levelup
+		light
+		GURKINN "Ha! It has taken. Look how it burns!"
+		GURKINN "MEGA STONES sleep all over KALOS, and nobody sees them. Your ring will see them now. Where one lies there will be a glint in the grass."
+		GURKINN "My great-great-grandfather found two in his life. I found one. KORRINA wants to know how many you will find. She has bet on it."
+		set ring stronger
+		GURKINN "Go and look, CHAMPION. And I am going to sit down."
+		black
+		GURKINN vanishes
+		wait 1
+		light
+
+	# ============ the CENTER
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("TM Blizzard 70000, TM Thunder 70000, TM Fire Blast 70000, TM Focus Blast 70000, TM Hyper Beam 90000")
+		use bonding(@by-the-table-west, right, Rare Candy)
+		person hex#hours @by-the-table-east, faces left
+			if morning and not anistar morning gift: "In the morning I am generous, and copy other people." ; give TM Psych Up "It copies whatever the other one is brewing up. Come back by day." ; set anistar morning gift
+			if day and not anistar noon gift: "By day I am generous, and hot-tempered." ; give TM Flamethrower "Not indoors. Come back when it is dark." ; set anistar noon gift
+			if night and not anistar evening gift: "At night I am generous, and not quite here." ; give TM Substitute "Somebody stands there in your place. Speak to me once more. I may be somebody else." ; set anistar evening gift
+			if night and not anistar midnight gift: "At night there are two of me. This is from the other one." ; give TM Double Team "She says hello. So do I." ; set anistar midnight gift
+			then: "This hour has been given away." "I am another person in the morning, and by day, and at night. Ask all of me."
+		person woman_1#center @9,5, faces left
+			before broadcast heard: "That one over there changes with the clock." "I have set my watch by her. It is right."
+			before weapon stopped: "The nurse has put out blankets. Nobody lies down on them." "We all just stand here."
+			then: "It is loud in here again." "I asked somebody to be quiet, and was so glad that I could."
+
+	# ============ the boutique
+	room Boutique   ground LAYOUT_KALOS_ROOM_BOUTIQUE
+		mark dark-shelf @5,2
+		person woman_2#seller @seller, faces down
+			sells Silk Scarf 9800, Twisted Spoon 9800, Spell Tag 9800
+		person gentleman#customer @customer, faces up
+			before PSYCHIC BADGE: "OLYMPIA buys her cloaks here. The lining is a map of the stars." "She turned one down once. A star was in the wrong place."
+			then: "You stood before her cloak? Was the lining right?" "I sewed that star, you know. I have not slept since."
+		read @mirror "In this mirror it is always evening." "It must be the lamp."
+		read @cabin "A sign hangs on the curtain: BACK SOON." "Two shoes stand under it."
+		read @dark-shelf "Hats against the wind." "Every one has a string. The strings have strings."
+
+	# ============ a cup with a view
+	room Healing Cafe   ground LAYOUT_KALOS_ROOM_CAFE
+		person woman_1#cafe @seller, faces down
+			if money 250:
+				ask "A pot of evening tea is 250, and your POKéMON lie down on the balcony. Would you like that?"
+					yes: take money 250 ; heal "There they are again. They have looked at the sea."
+					no: "The view costs nothing. Stay as long as you like."
+			then: "The tea is 250. The view costs nothing."
+		person old_woman#guest @guest-1, faces left
+			before broadcast heard: "I come for the sunset. Every day I think: it was better yesterday." "Then I come again."
+			then: "It has never gone down so beautifully as on the day after." "I said so out loud. Everybody nodded."
+		person psychic-f#guest @guest-3, faces right
+			before PSYCHIC BADGE: "I trained with OLYMPIA. I read tea leaves now." "Yours say: do not drink the leaves."
+			then: "The leaves said you would win." "They also said rain. They are only leaves."
+		read @slate "TODAY: evening tea, sundial cake." "THE CAKE HAS NO NUMBERS EITHER."
+
+	# ============ the house beside the CENTER
+	room Center House   ground LAYOUT_KALOS_ROOM_HOUSE
+		person boy#power @by-the-table, faces right
+			once: "Every POKéMON has something in it that nobody can see. I hear it go click." ; give TM Hidden Power "Now you can hear it too. It is a different click in each."
+			then: "My sister says I have a hidden power as well." "It is leaving the door open."
+		person lass#power @second-seat, faces left
+			before weapon stopped: "He holds his ear to everything." "To the cat, to the cupboard, to me."
+			then: "On that evening he sat under the table and said: it does not go click." "Then it went click. Then we laughed."
+		read @by-the-books
+			"THE THOUSAND SOUNDS OF INSIDE." "From page forty somebody has only drawn cats."
+
+	# ============ the house beside the SUNDIAL: three evenings
+	room Sundial House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		person old_man_2#evenings @table-end, faces right
+			if sundial evening three: "Three evenings, and I have told nobody else so much in years." "The piece of star looks well on you."
+			daily:
+				if sundial evening two: "The third evening! We were two old friends today, yours and I. We did not say a word." ; heal "Here. This fell on my roof the night my wife moved in. A third of it belongs to you, and I have never been good at fractions." ; give Star Piece "Take all of it." ; set sundial evening three
+				if sundial evening one and not sundial evening two: "You came back! Today we looked at the sea, yours and I." "It leaned on me. One more evening?" ; heal "Till tomorrow." ; set sundial evening two
+				if not sundial evening one: "I am alone here with the clock out there. Would you leave me one of your POKéMON for the evening? Three evenings, no more." ; black ; wait 1 ; light ; heal "Thank you. It listened the whole time. Come again tomorrow." ; set sundial evening one
+			then: "Not every evening at once." "Tomorrow. I will put the kettle on."
+		person child-f#evenings @child, faces left
+			"Grandfather talks to the SUNDIAL. It hums." "He says that is a better talk than with most people."
+		read @books
+			"A box with letters, tied up in pink ribbon." "It is none of your business."
+		read @hearth
+			"Two chairs stand by the hearth." "Only one of them is worn."
+
+	# ============ the tale, and the girl who reads
+	room West House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		person old_man_1#tale @person-by-the-stove, faces right
+			before weapon stopped: "Sit. It is the oldest tale in KALOS. Eight hundred years after a great war all the woods here died in one night." "And with them all that lived in them. Only one thing flew away over the hills, red and black, full to the brim." "Then a stag came, with seven colours in its antlers, and gave everything back. It cost it all it had. It has been a tree since."
+			before kalos champion: "They say one of the two woke down there, at the edge of GEOSENGE." "You have seen it. Do not tell me. I would have to write everything again."
+			then: "I have a new ending for the oldest tale." "It has a CHAMPION in it. People like that."
+		person psychic-f#memories @person-at-the-table, faces up
+			if friendship 200: "May I? ...Oh. The one at the head of your team." "It remembers a day when nothing at all happened, and you were there. It thinks of that one most."
+			then: "I read what POKéMON remember. ...The one at the head of your team remembers a fight, and food." "And you, a little out of focus. Spend some time with it, and come again."
+		read @books
+			"The same tale in forty books." "In each of them the stag has a different number of antlers."
+
+	# ============ the gate house of ROUTE 18
+	room Route 18 Gate   ground LAYOUT_KALOS_ROOM_GATE_SN
+		door @south -> Route 18@anistar-gate
+		person policeman#gate @guard, faces left
+			before kalos champion: "ROUTE 18 goes down through the gorge to COURIWAY." "There is a mine beside it. Whatever is in there was not dug by miners."
+			then: "The CHAMPION! Papers? No, I am joking." "...Have you got them with you, though?"
+		person hiker#gate @traveller, faces up
+			"The rails into the old mine still shine." "Nobody has driven on them for years."
+		read @weather-board
+			"ANISTAR: evening, all day." "ROUTE 18: wind from below."
+		use bonding(@bonding, right, Super Repel)
+
+	# ============ the gym: a small plain room
+	room Gym   ground LAYOUT_KALOS_ANISTAR_CITY_GYM
+		door @star-door -> room Gym Stars@star-door
+		guide @gym-guide, faces left
+			before badge: "It is a very small gym, you think. Everybody thinks so." "Walk over the sign in the middle of the carpet. And do not scream, the last one did."
+			after badge: "You came back down! I mean up. I mean out." "She told me you would win. She told me yesterday."
+		person woman_3#visitor @visitor, faces right
+			before PSYCHIC BADGE: "I only wanted to ask her where I had left my glasses." "She said: on your nose. She is good."
+			then: "Now I wanted to ask her what will be for dinner." "One should not overdo it."
+		scene The carpet falls away   once, step on @7,7..@7,8
+			"The sign on the carpet lights up under your feet."
+			sound door
+			shake
+			"The carpet folds itself up. The walls go out like lamps, one after the other."
+			black
+			wait 1
+			"There is nothing under you but stars."
+			warp to Anistar City Gym Stars@16,30
+
+	# ============ the gym: paths over nothing
+	room Gym Stars   ground LAYOUT_KALOS_ANISTAR_CITY_GYM_STARS
+		door @warp-a1 -> room Gym Stars@warp-a2
+		door @warp-b1 -> room Gym Stars@warp-b2
+		door @warp-c1 -> room Gym Stars@warp-c2
+		door @warp-d1 -> room Gym Stars@warp-d2
+		person super_nerd#stars @star-gazer, faces up
+			before PSYCHIC BADGE: "The Great SPOINK is up there, and the Little SPOINK." "I came in to fight. That was on Thursday."
+			then: "You have a new star, there on your coat." "I am going to call it after you."
+		trainer PASCHAL psychic-m#paschal @paschal, faces down, sees 3
+			EXEGGUTOR
+			meet "Six heads against yours! Three of them are EXEGGUTOR's, two are my doubts, one is mine!"
+			beaten "Not one of the six had seen it coming."
+			talk "If the path ends, stand on the bright tile." "The path goes on. Only somewhere else."
+		trainer HARRY psychic-m#harry @harry, faces up, sees 4
+			MEDICHAM
+			meet "I have not eaten for eleven hours, to be light enough for this path!"
+			beaten "I believe I saw a sandwich there for a moment."
+			talk "One does not fall here." "I have tried. One merely feels silly."
+		trainer ARTHUR psychic-m#arthur @arthur, faces up, sees 4
+			REUNICLUS
+			meet "Think of a number! ...It is your last one!"
+			beaten "I thought of a number, too. It was nought."
+			talk "OLYMPIA told me that I should lose today." "I came all the same. It might have been a test."
+		trainer ARACHNA hex#arachna @arachna, faces left, sees 4
+			JYNX
+			meet "The stars are the eyes of all who have turned round here. Do turn round!"
+			beaten "Now it is I who am turning round."
+			talk "That was a lie about the eyes." "They are lamps. I change the bulbs."
+		trainer MELANIE hex#melanie @melanie, faces down, sees 4
+			GARDEVOIR
+			meet "GARDEVOIR sees what is to come, and it says: oh dear."
+			beaten "It meant me. It might have said so."
+			talk "She is behind the next bright tile." "She has been waiting since before you were born, a little."
+
+		leader OLYMPIA olympia @olympia, faces down
+			SIGILYPH (Magic Guard; Psychic, Air Slash, Light Screen, Reflect), SLOWKING (Oblivious; Psychic, Calm Mind, Power Gem, Yawn), MEOWSTIC (Infiltrator; Psychic, Calm Mind, Fake Out, Shadow Ball)
+			meet "You take the left foot first. Yes. So I saw it." "I am OLYMPIA. What the stars say, I say after them." "They show me a fight, and then a cloud before the sun. Let us begin with the fight."
+			beaten "So it was. So it is."
+			won: "The PSYCHIC BADGE. I had it in my hand before you came in." ; badge ; give TM Calm Mind "A quiet head sees further. You will need one. Soon."
+			talk "I see a man who weeps while he does a terrible thing." "And I see you. After that it is too bright to see anything." "Go. Not everything I see has to be so."

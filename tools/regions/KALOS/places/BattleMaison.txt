@@ -1,0 +1,439 @@
+# A theatre in purple and gold. You ask at a counter, you walk up the carpet, and four sisters see to the rest.
+place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
+	door @mat -> Kiloude City@battle-maison-door
+	door @stage-door -> room Stage
+	mark poster-west @7,5 ; mark poster-east @20,5
+
+	# ---- the counters: one for each sister, one for friends
+	person noble-m#singles @clerk-singles, faces down
+		if maison singles: "The stage is yours. Up the carpet, through the great door."
+		if nita beaten:
+			"NITA's grand round. The same stage." "But she brings three from the storm clouds."
+			ask "Will you go up?"
+				yes:
+					"Splendid. Up the carpet, through the great door."
+					set maison singles
+					unset maison doubles
+					unset maison triples
+					unset maison rotation
+					unset maison friends
+				no: "The door is not going anywhere."
+		then:
+			"NITA's round. Three fights, one after another." "Your team is healed in between. NITA is the third."
+			ask "Will you go up?"
+				yes:
+					"Splendid. Up the carpet, through the great door."
+					set maison singles
+					unset maison doubles
+					unset maison triples
+					unset maison rotation
+					unset maison friends
+				no: "Then enjoy the carpet. It is very deep."
+	person garcon#doubles @clerk-doubles, faces down
+		if maison doubles: "The stage is yours. Up the carpet, through the great door."
+		if evelyn beaten:
+			"EVELYN's grand round." "Three swift ones and a dragon come with her."
+			ask "Will you try it?"
+				yes:
+					"Splendid. Up the carpet, through the great door."
+					set maison doubles
+					unset maison singles
+					unset maison triples
+					unset maison rotation
+					unset maison friends
+				no: "The door is not going anywhere."
+		then:
+			"EVELYN's round. Three fights, with a rest between them." "She comes last, with four POKéMON."
+			ask "Will you try it?"
+				yes:
+					"Splendid. Up the carpet, through the great door."
+					set maison doubles
+					unset maison singles
+					unset maison triples
+					unset maison rotation
+					unset maison friends
+				no: "Then enjoy the carpet. It is very deep."
+	person garcon#triples @clerk-triples, faces down
+		if maison triples: "The stage is yours. Up the carpet, through the great door."
+		if dana beaten:
+			"DANA's grand round. Three birds, three statues." "The floor has been made stronger."
+			ask "Shall I open the door?"
+				yes:
+					"Splendid. Up the carpet, through the great door."
+					set maison triples
+					unset maison singles
+					unset maison doubles
+					unset maison rotation
+					unset maison friends
+				no: "The door is not going anywhere."
+		then:
+			"DANA's round. Two fights, and then DANA." "She brings all six. Bring sandwiches."
+			ask "Shall I open the door?"
+				yes:
+					"Splendid. Up the carpet, through the great door."
+					set maison triples
+					unset maison singles
+					unset maison doubles
+					unset maison rotation
+					unset maison friends
+				no: "Then enjoy the carpet. It is very deep."
+	person noble-m#rotation @clerk-rotation, faces down
+		if maison rotation: "The stage is yours. Up the carpet, through the great door."
+		if morgan beaten:
+			"MORGAN's grand round." "Those who come with her have a great deal of patience."
+			ask "May I write you down?"
+				yes:
+					"Splendid. Up the carpet, through the great door."
+					set maison rotation
+					unset maison singles
+					unset maison doubles
+					unset maison triples
+					unset maison friends
+				no: "The door is not going anywhere."
+		then:
+			"MORGAN's round. Three fights." "The eldest comes last, and late."
+			ask "May I write you down?"
+				yes:
+					"Splendid. Up the carpet, through the great door."
+					set maison rotation
+					unset maison singles
+					unset maison doubles
+					unset maison triples
+					unset maison friends
+				no: "Then enjoy the carpet. It is very deep."
+	person noble-f#friends @clerk-pairs-of-friends, faces down
+		if maison friends: "Your friend is on the stairs already." "Up the carpet, through the great door."
+		then:
+			"The round for friends. One friend at your side, two sisters across from you."
+			"A young lady named SHAUNA has put her name down beside yours."
+			ask "Will you go up together?"
+				yes:
+					"Splendid. Up the carpet, through the great door."
+					set maison friends
+					unset maison singles
+					unset maison doubles
+					unset maison triples
+					unset maison rotation
+				no: "She says that she can wait. She says it very quickly."
+
+	# ---- the prizes: only for those who have won
+	person garcon#left @left-prize-clerk, faces down
+		before maison won: "Prizes are for guests who have won a round." "It is not me. It is the sisters. They are strict about it."
+		then: sells Protein 9800, Iron 9800, Calcium 9800, Zinc 9800, Carbos 9800, HP Up 9800, White Herb 20000, Weakness Policy 20000, Protector 20000, Whipped Dream 20000, Sachet 20000, Electirizer 20000, Magmarizer 20000, Dubious Disc 20000, Up-Grade 20000, Reaper Cloth 20000, Wise Glasses 30000, Muscle Band 30000, Scope Lens 30000, Zoom Lens 30000, Wide Lens 30000, Choice Specs 40000, Choice Band 40000, Choice Scarf 40000, Focus Band 30000, Focus Sash 40000, Assault Vest 40000, Razor Claw 30000, Razor Fang 30000, Bright Powder 30000, Life Orb 40000, Iron Ball 30000, Air Balloon 30000, Rare Candy 30000, Ability Capsule 150000
+	person garcon#right @right-prize-clerk, faces down
+		before maison won: "Machines, for guests who have won a round." "You may look at the boxes. They are very good boxes."
+		then: sells TM Round 10000, TM Incinerate 10000, TM Swagger 20000, TM Quash 20000, TM Roar 20000, TM Smack Down 30000, TM Sludge Wave 30000, TM Steel Wing 30000, TM Explosion 40000, TM Retaliate 40000, TM Volt Switch 40000, TM Dream Eater 40000
+
+	# ---- the guests
+	person tourist-f#carpet @guest-on-the-carpet, faces right
+		before maison won: "I have a ticket for row nine." "I walked in, looked up, and forgot to sit down."
+		if nita bowed and evelyn bowed and dana bowed and morgan bowed: "All four bowed to you, in the grand rounds!" "The old usher took off his hat. He sleeps in that hat."
+		then: "I saw you up there! I threw a flower." "It was a paper one. I was in a hurry."
+	person old_man_1#board @guest-at-the-board, faces right
+		"They used to fight three at a time on that stage." "There was a wheel in the floor, too. It stuck." "Now they come one by one, and the house is twice as loud."
+	read @poster-west
+		"NITA, EVELYN, DANA, MORGAN." "FOUR SISTERS, ONE STAGE."
+	read @poster-east
+		"TO OUR GUESTS: SHOUT AS YOU PLEASE." "NO FRUIT IS TO BE THROWN."
+
+	# ============ behind the great door
+	room Stage   ground LAYOUT_KALOS_BATTLE_MAISON_STAGE
+		mark curtain @8,3
+		read @curtain
+			"The purple curtain. It smells of dust and roses."
+			"Somebody behind it is counting under her breath."
+		person NITA nita @13,5, faces left, here if maison singles or maison friends, "The floor is yours."
+		person LOTTE ace-f @3,5, faces right, here if maison singles, "After you."
+		person BASTIEN veteran-m @3,6, faces right, here if maison singles, "After you."
+		person EVELYN evelyn @4,4, faces down, here if maison doubles or maison friends, "The floor is yours."
+		person PAUL schoolboy @13,6, faces left, here if maison doubles, "After you."
+		person ODETTE noble-f @13,7, faces left, here if maison doubles, "After you."
+		person DANA dana @12,4, faces down, here if maison triples, "The floor is yours."
+		person BASILE belt @4,8, faces right, here if maison triples, "After you."
+		person CLAIRE ranger-f @3,7, faces right, here if maison triples, "After you."
+		person MORGAN morgan @11,4, faces down, here if maison rotation, "The floor is yours."
+		person ISIDORE psychic-m @5,4, faces down, here if maison rotation, "After you."
+		person MADELEINE veteran-f @12,8, faces left, here if maison rotation, "After you."
+		scene NITA first round   every time, step on @7,9..@9,9, if maison singles and not nita beaten
+			you walk to @challenger
+			you face up
+			LOTTE walks to @chatelaine
+			LOTTE faces down
+			LOTTE "I only came to look at the ceiling. Then I had a number."
+			battle LOTTE#first (LINOONE (holding Focus Sash), LUDICOLO (holding Leftovers), MANECTRIC (holding Life Orb))
+				beaten "The ceiling is still lovely."
+			heal
+			LOTTE goes home
+			BASTIEN walks to @chatelaine
+			BASTIEN faces down
+			BASTIEN "I have three suits for this stage. This is the lucky one."
+			battle BASTIEN#first (DONPHAN (holding Rocky Helmet), MILOTIC (holding Leftovers), STARAPTOR (holding Choice Band))
+				beaten "I shall burn the suit."
+			heal
+			BASTIEN goes home
+			NITA walks to @chatelaine
+			NITA faces down
+			"The whole house stands up."
+			NITA "I am NITA, the third sister and the quickest. Blink later, please."
+			battle NITA#first (WIGGLYTUFF, PURUGLY, GRUMPIG)
+				beaten "Oh! That was quick, and I was not the quick one."
+			heal
+			NITA "From now on the grand round is open to you." "Ask at the counter where you asked today."
+			set nita beaten
+			set maison won
+			black
+			LOTTE vanishes
+			BASTIEN vanishes
+			NITA vanishes
+			unset maison singles
+			light
+		scene NITA grand round   every time, step on @7,9..@9,9, if maison singles and nita beaten
+			you walk to @challenger
+			you face up
+			LOTTE walks to @chatelaine
+			LOTTE faces down
+			LOTTE "I only came to look at the ceiling. Then I had a number."
+			battle LOTTE#grand (LINOONE (holding Focus Sash), LUDICOLO (holding Leftovers), MANECTRIC (holding Life Orb))
+				beaten "The ceiling is still lovely."
+			heal
+			LOTTE goes home
+			BASTIEN walks to @chatelaine
+			BASTIEN faces down
+			BASTIEN "I have three suits for this stage. This is the lucky one."
+			battle BASTIEN#grand (DONPHAN (holding Rocky Helmet), MILOTIC (holding Leftovers), STARAPTOR (holding Choice Band))
+				beaten "I shall burn the suit."
+			heal
+			BASTIEN goes home
+			NITA walks to @chatelaine
+			NITA faces down
+			"The whole house stands up."
+			NITA "You came back! Then meet the three who live in the weather."
+			battle NITA#grand (TORNADUS, THUNDURUS, LANDORUS)
+				beaten "They have gone back to the sky, rather offended. Bravo!"
+			heal
+			NITA "Come back when you like. The light stays on."
+			set nita bowed
+			black
+			LOTTE vanishes
+			BASTIEN vanishes
+			NITA vanishes
+			unset maison singles
+			light
+		scene EVELYN first round   every time, step on @7,9..@9,9, if maison doubles and not maison singles and not evelyn beaten
+			you walk to @challenger
+			you face up
+			PAUL walks to @chatelaine
+			PAUL faces down
+			PAUL "I have two who hold hands. They let go when it gets serious."
+			battle PAUL#first (PLUSLE (holding Quick Claw), MINUN (holding Quick Claw), AMPHAROS (holding Sitrus Berry))
+				beaten "They are holding hands again."
+			heal
+			PAUL goes home
+			ODETTE walks to @chatelaine
+			ODETTE faces down
+			ODETTE "Do mind my gown. It has won more often than I have."
+			battle ODETTE#first (LOPUNNY (holding Muscle Band), GLACEON (holding Wise Glasses), GOTHITELLE (holding Expert Belt))
+				beaten "The gown will hear of this."
+			heal
+			ODETTE goes home
+			EVELYN walks to @chatelaine
+			EVELYN faces down
+			"The whole house stands up."
+			EVELYN "EVELYN... the youngest. Please do not clap yet. I get shy."
+			battle EVELYN#first (PRIMEAPE, PERSIAN, PACHIRISU, LUMINEON)
+				beaten "You may clap now. For you, I mean."
+			heal
+			EVELYN "From now on the grand round is open to you." "Ask at the counter where you asked today."
+			set evelyn beaten
+			set maison won
+			black
+			PAUL vanishes
+			ODETTE vanishes
+			EVELYN vanishes
+			unset maison doubles
+			light
+		scene EVELYN grand round   every time, step on @7,9..@9,9, if maison doubles and not maison singles and evelyn beaten
+			you walk to @challenger
+			you face up
+			PAUL walks to @chatelaine
+			PAUL faces down
+			PAUL "I have two who hold hands. They let go when it gets serious."
+			battle PAUL#grand (PLUSLE (holding Quick Claw), MINUN (holding Quick Claw), AMPHAROS (holding Sitrus Berry))
+				beaten "They are holding hands again."
+			heal
+			PAUL goes home
+			ODETTE walks to @chatelaine
+			ODETTE faces down
+			ODETTE "Do mind my gown. It has won more often than I have."
+			battle ODETTE#grand (LOPUNNY (holding Muscle Band), GLACEON (holding Wise Glasses), GOTHITELLE (holding Expert Belt))
+				beaten "The gown will hear of this."
+			heal
+			ODETTE goes home
+			EVELYN walks to @chatelaine
+			EVELYN faces down
+			"The whole house stands up."
+			EVELYN "You again. That is easier. I have four who outrun the wind."
+			battle EVELYN#grand (SUICUNE, ENTEI, RAIKOU, LATIOS)
+				beaten "They stopped running. They looked at you. So did I."
+			heal
+			EVELYN "Come back when you like. The light stays on."
+			set evelyn bowed
+			black
+			PAUL vanishes
+			ODETTE vanishes
+			EVELYN vanishes
+			unset maison doubles
+			light
+		scene DANA first round   every time, step on @7,9..@9,9, if maison triples and not maison singles and not maison doubles and not dana beaten
+			you walk to @challenger
+			you face up
+			BASILE walks to @chatelaine
+			BASILE faces down
+			BASILE "Six arms, and that is only the last one. OSU!"
+			battle BASILE#first (HARIYAMA (holding Leftovers), MEDICHAM (holding Expert Belt), MACHAMP (holding White Herb))
+				beaten "OSU... ow."
+			heal
+			BASILE goes home
+			CLAIRE walks to @chatelaine
+			CLAIRE faces down
+			CLAIRE "I sleep under trees and fight under chandeliers."
+			battle CLAIRE#first (DRIFBLIM (holding Sitrus Berry), LEAFEON (holding Bright Powder), GARCHOMP (holding Focus Sash))
+				beaten "I am going back to the trees."
+			heal
+			CLAIRE goes home
+			DANA walks to @chatelaine
+			DANA faces down
+			"The whole house stands up."
+			DANA "DANA, second sister! I bring six, because I cannot choose!"
+			battle DANA#first (DRAGALGE, WHIMSICOTT, MAGCARGO, MAGNETON, PILOSWINE, GIRAFARIG)
+				beaten "HA! Now that was a show! Did you hear the balcony?"
+			heal
+			DANA "From now on the grand round is open to you." "Ask at the counter where you asked today."
+			set dana beaten
+			set maison won
+			black
+			BASILE vanishes
+			CLAIRE vanishes
+			DANA vanishes
+			unset maison triples
+			light
+		scene DANA grand round   every time, step on @7,9..@9,9, if maison triples and not maison singles and not maison doubles and dana beaten
+			you walk to @challenger
+			you face up
+			BASILE walks to @chatelaine
+			BASILE faces down
+			BASILE "Six arms, and that is only the last one. OSU!"
+			battle BASILE#grand (HARIYAMA (holding Leftovers), MEDICHAM (holding Expert Belt), MACHAMP (holding White Herb))
+				beaten "OSU... ow."
+			heal
+			BASILE goes home
+			CLAIRE walks to @chatelaine
+			CLAIRE faces down
+			CLAIRE "I sleep under trees and fight under chandeliers."
+			battle CLAIRE#grand (DRIFBLIM (holding Sitrus Berry), LEAFEON (holding Bright Powder), GARCHOMP (holding Focus Sash))
+				beaten "I am going back to the trees."
+			heal
+			CLAIRE goes home
+			DANA walks to @chatelaine
+			DANA faces down
+			"The whole house stands up."
+			DANA "Three birds and three statues! We carried them in all day!"
+			battle DANA#grand (ARTICUNO, ZAPDOS, MOLTRES, REGIROCK, REGICE, REGISTEEL)
+				beaten "The statues are bowing. I did not know that they could bend!"
+			heal
+			DANA "Come back when you like. The light stays on."
+			set dana bowed
+			black
+			BASILE vanishes
+			CLAIRE vanishes
+			DANA vanishes
+			unset maison triples
+			light
+		scene MORGAN first round   every time, step on @7,9..@9,9, if maison rotation and not maison singles and not maison doubles and not maison triples and not morgan beaten
+			you walk to @challenger
+			you face up
+			ISIDORE walks to @chatelaine
+			ISIDORE faces down
+			ISIDORE "I knew that you would come, and stand just there."
+			battle ISIDORE#first (CLAYDOL (holding Leftovers), BANETTE (holding Life Orb), GALLADE (holding Scope Lens))
+				beaten "I had hoped to be wrong about the rest."
+			heal
+			ISIDORE goes home
+			MADELEINE walks to @chatelaine
+			MADELEINE faces down
+			MADELEINE "My knees are bad, and my temper is excellent. Begin."
+			battle MADELEINE#first (SKARMORY (holding Rocky Helmet), GASTRODON (holding Leftovers), HYDREIGON (holding Choice Specs))
+				beaten "Now my temper is bad as well."
+			heal
+			MADELEINE goes home
+			MORGAN walks to @chatelaine
+			MORGAN faces down
+			"The whole house stands up."
+			MORGAN "I am MORGAN, the eldest. I am late. I was watching you."
+			battle MORGAN#first (SAWSBUCK, MANTINE, KLEFKI, SWALOT)
+				beaten "What I saw from the box was only half of it."
+			heal
+			MORGAN "From now on the grand round is open to you." "Ask at the counter where you asked today."
+			set morgan beaten
+			set maison won
+			black
+			ISIDORE vanishes
+			MADELEINE vanishes
+			MORGAN vanishes
+			unset maison rotation
+			light
+		scene MORGAN grand round   every time, step on @7,9..@9,9, if maison rotation and not maison singles and not maison doubles and not maison triples and morgan beaten
+			you walk to @challenger
+			you face up
+			ISIDORE walks to @chatelaine
+			ISIDORE faces down
+			ISIDORE "I knew that you would come, and stand just there."
+			battle ISIDORE#grand (CLAYDOL (holding Leftovers), BANETTE (holding Life Orb), GALLADE (holding Scope Lens))
+				beaten "I had hoped to be wrong about the rest."
+			heal
+			ISIDORE goes home
+			MADELEINE walks to @chatelaine
+			MADELEINE faces down
+			MADELEINE "My knees are bad, and my temper is excellent. Begin."
+			battle MADELEINE#grand (SKARMORY (holding Rocky Helmet), GASTRODON (holding Leftovers), HYDREIGON (holding Choice Specs))
+				beaten "Now my temper is bad as well."
+			heal
+			MADELEINE goes home
+			MORGAN walks to @chatelaine
+			MORGAN faces down
+			"The whole house stands up."
+			MORGAN "The three who guard the weak ask to see you. So does a fourth."
+			battle MORGAN#grand (COBALION, TERRAKION, VIRIZION, LATIAS)
+				beaten "They came to judge you, and left without a word. That is praise."
+			heal
+			MORGAN "Come back when you like. The light stays on."
+			set morgan bowed
+			black
+			ISIDORE vanishes
+			MADELEINE vanishes
+			MORGAN vanishes
+			unset maison rotation
+			light
+		scene The round for friends   every time, step on @7,9..@9,9, if maison friends and not maison singles and not maison doubles and not maison triples and not maison rotation
+			you walk to @challenger
+			SHAUNA appears at @partner
+			SHAUNA faces up
+			you face up
+			SHAUNA "I came as fast as I could! Is my hair all right?" "No, do not look at me. Look at them!"
+			NITA and EVELYN walk to @second-chatelaine, @chatelaine
+			NITA faces down
+			EVELYN faces down
+			NITA "Two of you? Then two of us. We share one team tonight." "I go first. I always go first."
+			EVELYN "You two look so happy. I will try not to spoil it."
+			battle NITA#friends (WIGGLYTUFF, PERSIAN, PURUGLY, PACHIRISU, LUMINEON, GRUMPIG) with SHAUNA (DELCATTY, GOODRA)
+				beaten "EVELYN! That was our last one!"
+			heal
+			EVELYN "I did not spoil it."
+			SHAUNA "We did it! On a stage! With lights!" "TIERNO will not believe it. TREVOR will ask for the score."
+			set maison won
+			black
+			SHAUNA vanishes
+			NITA vanishes
+			EVELYN vanishes
+			unset maison friends
+			light

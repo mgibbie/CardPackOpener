@@ -1,0 +1,98 @@
+# Route 18, Vallée Étroite Way: from the gate of Anistar down to Couriway, the old mine to the east
+place Route 18   kind route, ground LAYOUT_KALOS_ROUTE18, music sinnoh_MUS_DPP_ROUTE210
+	south -> Couriway Town, offset -4
+	door @anistar-gate -> Anistar City Route 18 Gate@south
+	door @inverse-house-door -> room Inverse House
+	door @cave-high-door -> Terminus Cave 2F Right@high-door
+	door @cave-low-door -> Terminus Cave 2F Right@low-door
+
+	# ---- signs
+	sign @route-18-sign
+		"ROUTE 18. VALLÉE ÉTROITE WAY." "North: ANISTAR CITY. South: COURIWAY TOWN."
+	sign @mine-sign
+		"TERMINUS MINE. Closed for good." "The rails end where the ground does. Mind the edge."
+	sign @inverse-house-sign
+		"THE INVERSE HOUSE." "Come in backwards, if you can."
+
+	# ---- people
+	person old_man_1#rails @gate-foot, faces right
+		once: "I laid the sleepers of these rails, forty years ago." "Coal went north, bread came south." "Now the grass has them, and I walk here for my knees."
+		after ICEBERG BADGE: "All eight of the badges, and you still walk?" "Good. So do I."
+		then: "The rails still cross the river. They are the only bridge we have."
+	person lass#river @river-view, faces down
+		before three friends beaten: "Three young people crossed here this morning." "One was dancing, one was counting POKéMON, one was laughing." "They said they would wait beyond COURIWAY."
+		after kalos champion: "I saw you on every screen in town!" "And here you are, on our old bridge."
+		then: "Sit still, and you hear the falls of COURIWAY from here."
+	person hiker#mine @36,37, faces right
+		before kalos champion: "Two ways lead into the mine from here." "The high one is short and leads nowhere much." "The low one goes down, and down."
+		then: "They say the ground under the mine has stopped humming." "Or somebody went and hummed back."
+
+	# ---- trainers, north to south
+	trainer LASS SARA lass @lass-sara, faces right, sees 3, class Lass
+		GRANBULL, DEDENNE
+		meet "My GRANBULL only looks cross!"
+		beaten "Now he really is cross."
+		talk "He sulks in the grass, and DEDENNE tickles him until he stops."
+	trainer JAYDEN youngster @youngster-jayden, faces left, sees 4
+		SCOLIPEDE, PINSIR
+		meet "Bugs! Big ones! Look!"
+		beaten "You looked, all right."
+		talk "I found both of them under the same log."
+	trainer ORESTES hiker @hiker-orestes, faces left, sees 4
+		STUNFISK
+		meet "Stop right there! You nearly trod on him!"
+		beaten "He is flat enough already."
+		talk "People take him for a puddle." "He takes that as praise."
+	trainer JEREMY sky-m @sky-trainer-jeremy, faces left, sees 4
+		NINJASK, DRIFBLIM, FLYGON
+		meet "From up there you were a dot. A dot with a good team."
+		beaten "Down I come!"
+		talk "The wind off the falls carries you to the mine in one breath."
+	trainer YANIS belt @black-belt-yanis, faces right, sees 4
+		SAWK, PANGORO
+		meet "I hit this cliff every day. Today I hit you!"
+		beaten "The cliff never hit back."
+		talk "The cliff is winning, too." "But slowly."
+	trainer JUSTINE battle_girl @battle-girl-justine, faces left, sees 3
+		MIENSHAO
+		meet "One POKéMON is enough when it is this fast."
+		beaten "You were faster by a sleeve."
+		talk "We race the river to COURIWAY each morning. It cheats. It never stops."
+
+	# ---- things
+	item Hyper Potion @hyper-potion
+	item X Defend @x-defense
+	item Ether @ether
+	item Honey @honey
+	item Max Ether @max-ether
+	item PP Up @pp-up
+	cut @cut-pp-up
+	cut @cut-wacan
+	berry Cheri @wacan-berry
+	hidden Poke Ball @hidden-poke-ball
+	rock @rock-super-repel
+	rock @25,17
+	hidden Super Repel @rock-super-repel
+
+	wild grass: GURDURR 18, TORKOAL 16, SANDSLASH 14, GRAVELER 14, DURANT 10, HEATMOR 10, LAIRON 8, PUPITAR 5, SHEEBIT 6, CRAGOAT 6, rare PYROAR
+	wild rocks: GRAVELER 95, SHUCKLE 5
+
+	# ---- the house where everything is the other way about
+	room Inverse House   ground LAYOUT_KALOS_ROOM_HOUSE
+		trainer INVER inver @by-the-table, faces right
+			KECLEON, FLAREON, WEAVILE
+			meet "Goodbye! Do go away, and sit down." "In here I say things the wrong way round. My team does not. Ready?"
+			beaten "Hooray! I lost!"
+			talk "Come back yesterday, and we fight again."
+			won: "Take this out of my drawer. I have no use for it at all. So I kept it." ; give one of Sun Stone, Moon Stone, Fire Stone, Thunder Stone, Water Stone, Leaf Stone, Shiny Stone, Dusk Stone, Dawn Stone, Everstone, Rare Candy
+			rematch daily, team MAGCARGO, JOLTEON, AMOONGUSS
+				ask "Is it yesterday already? A fight?"
+				beaten "Beaten again! What a fine day."
+		person little_girl#inverse @by-the-door, faces up
+			after INVER beaten: "Grandfather lost? Then he will sing all evening." "That is a pity. He sings forwards."
+			then: "Grandfather puts on his hat to go to bed." "He says the rest of KALOS has it wrong."
+		person woman_2#inverse @second-seat, faces left
+			daily: "Father hides the berries where we keep the soap." "Take one. I washed it." ; give Sitrus Berry
+			then: "He used to keep the books of the mine. Forwards, backwards, it always came out right."
+		read @9,1
+			"All the books stand with their backs to the wall." "You would have to pull one out to see what it is."

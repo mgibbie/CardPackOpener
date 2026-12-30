@@ -1,0 +1,118 @@
+# The north-east spoke: Le Wow, Café Ultimo, and the office of the cafés.
+place Lumiose City Hibernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_HIBERNAL_AVENUE, section Lumiose City
+	north -> Lumiose City North Boulevard East, offset 1
+	west -> Lumiose City Centrico Plaza, offset 0
+	door @restaurant-le-wow-door -> room Restaurant Le Wow
+	door @cafe-ultimo-door -> room Cafe Ultimo
+	door @cafes-office-door -> room Cafes Office 1F
+
+	sign @hibernal-avenue-sign "HIBERNAL AVENUE, the avenue of winter." "Snow is ordered for December."
+	sign @centrico-plaza-sign "To the left: CENTRICO PLAZA."
+	sign @basin-sign "THE ROUND BASIN. No bathing." "DUCKLETT excepted."
+	sign @north-boulevard-sign "NORTH BOULEVARD, straight up." "Hotel, galettes, museum, trains."
+
+	person BERENICE noble-f#wow @guest-of-le-wow, faces right
+		before kalos champion: "I have saved for Le WOW for eleven years." "Now I stand here, and I am not hungry."
+		then: "The CHAMPION eats at Le WOW, they say." "I am hungry again."
+	person GERAUD man_2#ultimo @guest-of-cafe-ultimo, faces down
+		"CAFé ULTIMO: the last coffee before the wind of the boulevard." "I have had four last coffees."
+	person boy#hibernal @boy, faces up
+		before weapon stopped: "If you spin on the lamp post, the whole avenue spins." "Do not eat first."
+		then: "I was on the lamp post when the ground shook." "For once it was not me."
+	person woman_1#pond @woman-at-the-pond, faces up
+		before broadcast heard: "At noon the basin is a mirror." "I do my hair in it."
+		before weapon stopped: "The water has rings, and nobody has thrown anything."
+		then: "It is quite smooth again." "I looked for an hour, to be sure."
+	person old_man_2#basin @woman-at-the-basin, faces right
+		"My wife is on the other side. We quarrelled in spring." "We wave."
+	person old_woman#basin @boy-at-the-basin, faces left
+		"That is my husband over there. He waves." "I will go round tomorrow. Or he will."
+	person clerk#office @clerk-of-the-office, faces up
+		before kalos champion: "The office of the cafés. Thirty cafés, one stamp." "I have the stamp."
+		then: "Two hundred guests a day ask to sit where you sat." "We have eleven such chairs now."
+	person NARCISSE fisher#basin @fisherman, faces up
+		"Three hours, and one shoe." "A left one. I have the right one from last week."
+	person lass_frlg#hibernal @lass-looking-at-the-tower, faces left
+		before VOLTAGE BADGE: "CLEMONT is up there. He built the lift himself." "So it asks you things."
+		then: "The top of the tower flashed three times." "That was you, was it not?"
+
+	# ============ Le Wow
+	room Restaurant Le Wow   ground LAYOUT_KALOS_ROOM_RESTAURANT
+		person ACHILLE garcon#wow @waiter, faces down
+			if money 100000 and not wow seated:
+				ask "Good evening. It is always evening at Le WOW. The great menu is 100000."
+					yes: take money 100000 ; set wow seated ; "Your name is on the chair, in gold. Now speak to the cooks. All three."
+					no: "I shall forget that you asked. It is a courtesy of the house."
+			before wow seated: "The great menu is 100000." "The small menu is a glass of water and my best wishes."
+			if CHRISTOPHE#wow-1 beaten and MORRIS#wow-2 beaten and PAULA#wow-3 beaten and not wow eaten:
+				"In thirty years nobody has finished the great menu." "May I shake your hand?" ; give Big Mushroom 20 "The last course. One smells them as far as the plaza." ; set wow eaten
+			before wow eaten: "The cooks would like a word with you, and a fight." "One after another. We are not in a hurry here."
+			if money 100000:
+				ask "The great menu once more, without the fighting? 100000."
+					yes: take money 100000 ; give Big Mushroom 16 "On silver. The silver stays here."
+					no: "Very wise. One grows round."
+			then: "Your chair is dusted every morning." "The great menu is still 100000."
+		trainer CHRISTOPHE chef#wow-1 @cook-1, faces right, from wow seated
+			QWILFISH, AMOONGUSS, ALOMOMOLA, AUDINO, FERROTHORN, DRUDDIGON
+			meet "Six starters! Nobody has ever reached the second."
+			beaten "You ate the decoration as well!"
+			talk "QWILFISH is never on the plate. It only watches."
+			rematch daily, team QWILFISH, AMOONGUSS, ALOMOMOLA, AUDINO, FERROTHORN, DRUDDIGON
+				ask "A few small starters?"
+				beaten "Not a crumb left!"
+		trainer MORRIS chef#wow-2 @cook-2, faces down, from wow seated
+			FLOATZEL, WOBBUFFET, BASTIODON, LUCARIO, TOGEKISS, MILOTIC
+			meet "The main course is served under silver. Lift the lid, if you dare."
+			beaten "The lid is on the floor, and so am I."
+			talk "WOBBUFFET carries the plates. He bows, and they come back."
+			rematch daily, team FLOATZEL, WOBBUFFET, BASTIODON, LUCARIO, TOGEKISS, MILOTIC
+				ask "The silver is polished. Once more?"
+				beaten "And now it is scratched."
+		trainer PAULA chef#wow-3 @cook-4, faces up, from wow seated
+			CHATOT, EXPLOUD, AURORUS
+			meet "And now the ice. With music!"
+			beaten "It is melting!"
+			talk "CHATOT sings the bill. People pay to make it stop."
+			rematch daily, team CHATOT, EXPLOUD, AURORUS
+				ask "One more scoop?"
+				beaten "Nothing left but the wafer."
+		read @grand-table "Eleven forks." "One would need a map."
+
+	# ============ Café Ultimo
+	room Cafe Ultimo   ground LAYOUT_KALOS_ROOM_CAFE
+		person garcon#ultimo @seller, faces down
+			before weapon stopped: "The last coffee? Or the very last?"
+			then: "On that evening everybody ordered the very last one." "The next day they came back for another."
+		person EUGENE sinnoh_gentleman#ultimo @guest-1, faces left
+			on Monday: "On Mondays I bring my MR. MIME." "He is holding up the wall."
+			on Wednesday: "On Wednesdays I bring my SPRITZEE." "You smell her before you see her."
+			on Friday: "On Fridays I bring my GLAMEOW." "She brings me, to be exact."
+			then: "I bring a different one along each day." "This one sees to the cream."
+		person woman_3#ultimo @guest-3, faces right
+			"I write letters here, and never send them." "The answers would only make me sad."
+		person SNUBBULL SNUBBULL#ultimo @11,5, faces left
+			cry SNUBBULL ; "It has cream on its nose, and nothing to say about it."
+		read @slate "THE LAST. THE VERY LAST. ONE FOR THE ROAD."
+
+	# ============ the office of the cafés
+	room Cafes Office 1F   ground LAYOUT_KALOS_LUMIOSE_CITY_CAFES_OFFICE_1F
+		door @stairs-up -> room Cafes Office 4F@stairs-down
+		person MARIUS old_man_1#porter @porter, faces down
+			before weapon stopped: "Smell and taste is on the fourth floor." "The stairs go there and nowhere else. We never asked them why."
+			then: "The lift got stuck when the ground shook. Four tasters in it." "They came out knowing each other very well."
+		read @3,1 "The lift. A card hangs on it: OUT OF ORDER SINCE SPRING."
+		read @2,1 "4: SMELL AND TASTE. 3: SPOONS. 2: COMPLAINTS (OUT TO LUNCH)."
+		person woman_2#office @3,5, faces right
+			"I came with a complaint in March." "The chair is very comfortable."
+	room Cafes Office 4F   ground LAYOUT_KALOS_LUMIOSE_CITY_CAFES_OFFICE_4F
+		person ROSEMONDE woman_1#scent @star-piece-person, faces down
+			if (SPRITZEE in the party or AROMATISSE in the party or ROSELIA in the party or GLOOM in the party or VILEPLUME in the party or BELLOSSOM in the party) and not rosemonde smelled:
+				"Wait. Do not move. That scent!" "I have looked for it for eight years. It was in your pocket." ; give Star Piece "It shines, but it smells of nothing. Take it." ; set rosemonde smelled
+			before rosemonde smelled: "I am looking for a scent. Sweet, a little green, with paws." "If one of your POKéMON has it, come close."
+			then: "I have it in a bottle now." "The bottle is on the high shelf. I am not made of stone."
+		person OLIVE sinnoh_middle_aged_woman#prism @prism-scale-person, faces down
+			once: "I judge cups by their shine. This came with a cup from the sea, and it beats the cup." ; give Prism Scale "There is a water POKéMON that would grow beautiful over it."
+			then: "Now I compare every cup with that scale." "None of them wins."
+		person FLORENT man#taster @taster, faces left
+			"That one is nuts, smoke, a little rain." "This one is coffee."
+		read @8,5 "Forty small cups, each with a number." "Number 17 has gone."

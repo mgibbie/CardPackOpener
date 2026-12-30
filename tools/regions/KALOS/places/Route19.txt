@@ -1,0 +1,147 @@
+# Route 19, Grande Vallée Way: the long bridge over the marsh, in the rain
+place Route 19   kind route, ground LAYOUT_KALOS_ROUTE19, music sinnoh_MUS_DPP_ROUTE210, weather rain
+	east -> Couriway Town, offset -24
+	west -> Snowbelle City, offset 18
+
+	# ---- signs
+	sign @couriway-sign
+		"ROUTE 19. GRANDE VALLÉE WAY." "East: COURIWAY TOWN. West: over the bridge."
+	sign @bridge-sign
+		"The long bridge. Two planks wide." "Those who come out give way to those who go home."
+	sign @snowbelle-sign
+		"ROUTE 19. GRANDE VALLÉE WAY." "South-west: SNOWBELLE CITY. Button up."
+
+	# ---- the three friends on the bridge
+	person SHAUNA shauna @shauna, faces right, until three friends beaten
+		"My turn is over. TIERNO is next! Do not let him start dancing."
+	person TIERNO tierno @tierno, faces right, until three friends beaten
+		"I lost the beat somewhere in the second bar." "TREVOR is waiting. He has a list."
+	person TREVOR trevor @trevor, faces right, until three friends beaten
+		"I had it all worked out on paper."
+
+	# the free plank beside each of them, for whoever would slip by
+	shut @40,8, back right, until shauna on the bridge by SHAUNA "Oh no you do not! Me first!"
+	shut @32,7, back right, until tierno on the bridge by TIERNO "No skipping a beat! Now it is my dance."
+	shut @25,8, back right, until three friends beaten by TREVOR "Excuse me. I am still on my list."
+
+	mould shauna-fight(HERS, YOURS)
+		scene SHAUNA and HERS   once, step on @41,7..@41,8, if YOURS chosen and not shauna on the bridge
+			SHAUNA !
+			SHAUNA faces you
+			SHAUNA "{player}! You came! I told the boys you would come."
+			SHAUNA "We heard about GEOSENGE. All of it. I cried, and then I ate a whole cake."
+			SHAUNA "The last GYM is over there, so this is the last bridge where we can catch you."
+			SHAUNA "One after another, all three of us. No crossing before that!"
+			battle SHAUNA#bridge-YOURS (DELCATTY, GOODRA, HERS)
+				beaten "Aww! But it was a pretty one, was it not?"
+			heal
+			SHAUNA "I will remember this for ever. That was me at my very best."
+			set shauna on the bridge
+			SHAUNA goes home
+	use shauna-fight(GRENINJA, chespin)
+	use shauna-fight(CHESNAUGHT, fennekin)
+	use shauna-fight(DELPHOX, froakie)
+
+	scene TIERNO on the bridge   once, step on @33,7..@33,8, after shauna on the bridge
+		TIERNO jumps
+		TIERNO faces you
+		TIERNO "Hey hey, {player}! Feel how the planks swing? One, two, one, two!"
+		TIERNO "My whole team knows the step now. Watch!"
+		battle TIERNO#bridge (TALONFLAME, ROSERADE, CRAWDAUNT)
+			beaten "And down! What a finish!"
+		heal
+		TIERNO "You never dance, but you always hit the beat. How?"
+		set tierno on the bridge
+		TIERNO goes home
+
+	scene TREVOR on the bridge   once, step on @26,7..@26,8, after tierno on the bridge
+		TREVOR faces you
+		TREVOR "Good day, {player}. It is raining, my pages are wet, and I am very happy."
+		TREVOR "I have seen so many POKéMON in KALOS. I would like to see yours again."
+		battle TREVOR#bridge (RAICHU, AERODACTYL, FLORGES)
+			beaten "I shall write that down. In ink."
+		heal
+		SHAUNA and TIERNO run to @28,7, @28,8
+		SHAUNA "That was all of us! Now you may cross."
+		TIERNO "You were a CHAMPION before you met us. We only got to dance along."
+		TREVOR "We learned more from losing to you than from all my pages."
+		SHAUNA "Here. WULFRIC wants to see people climb. So climb!"
+		if HM Waterfall: SHAUNA "You have it already? Of course you have. Then take a hug."
+		else: give HM Waterfall
+		SHAUNA "With the badge of SNOWBELLE your POKéMON swims straight up a waterfall."
+		SHAUNA "Bye, {player}! We will be watching. In the front row!"
+		set three friends beaten
+		everyone leaves east
+
+	# ---- people
+	person man_2#umbrella @70,10, faces left
+		before three friends beaten: "Three children stand on the bridge and stop everybody." "They let me through. They said I was not {player}."
+		after kalos champion: "It rained on the day you won, too." "We stood out here with a radio and did not notice."
+		then: "The bridge is empty again. I miss the noise."
+	person woman_1#west @8,30, faces right
+		before ICEBERG BADGE: "One step more to the west and the rain is white." "WULFRIC says that is only rain with more patience."
+		then: "WULFRIC came by, whistling. He only whistles when he has lost well."
+	person gentleman#under @45,35, faces up
+		"From down here you see the bridge from below." "Somebody has written names on every plank. Hearts, too."
+
+	# ---- trainers
+	trainer SERA sky-f @sky-trainer-sera, faces down, sees 2
+		NOCTOWL, AERODACTYL
+		meet "Rain is nothing! Above it, the sun shines. I went to look."
+		beaten "Back down into the wet."
+		talk "My suit takes a day to dry. It has never been dry."
+	trainer CLEMENTINE ranger-f @ranger-clementine, faces up, sees 3
+		ALOMOMOLA
+		meet "She mends everybody in this marsh. Now she needs a walk."
+		beaten "She will mend herself, too."
+		talk "Every hurt POKéMON here finds its way to her. Or she finds it."
+	trainer SHINOBU ranger-m @ranger-shinobu, faces left, sees 3
+		ZANGOOSE, BEARTIC
+		meet "Halfway from the marsh to the snow. I keep one of each."
+		beaten "Neither wet nor cold was enough."
+		talk "BEARTIC walks home to SNOWBELLE on his day off."
+	trainer CORAL SWIMMER_F_LAND @40,24, faces down, sees 2
+		STUNFISK
+		meet "Do not step on the... too late. Fight!"
+		beaten "He says you tickle."
+		talk "Swimming in a marsh is good for the skin. That is what I tell people."
+	trainer JOSETTE hex @hex-maniac-josette, faces left, sees 3
+		PUMPKABOO, PUMPKABOO
+		meet "A small one and a big one. The small one frightens me."
+		beaten "Hee... now you frighten me."
+		talk "They glow at night. The HAUNTER come to warm themselves."
+	trainer IVY & ORRICK ranger-f & ranger-m @ranger-ivy & @ranger-orrick, faces down, sees 2
+		TAUROS & MILTANK
+		meet "We pull carts out of the mud," & "and TRAINERs, now and then."
+		beaten "Now we are stuck ourselves." & "Push, dear."
+		talk "TAUROS pulls." & "MILTANK is the one who says where."
+	trainer AMBRE ranger-f#ambre @ranger-ambre, faces left, sees 1
+		EMOLGA, GRUMPIG
+		meet "The marsh is closed to people without a team!"
+		beaten "Then it is open. Wide open."
+		talk "Behind the big rock lies something nobody has fetched. It takes STRENGTH."
+	trainer LOVELYN fairy-girl @fairy-tale-girl-lovelyn, faces left, sees 3
+		MR. MIME, AROMATISSE, AZUMARILL
+		meet "Once upon a time, a stranger came through the reeds..."
+		beaten "...and won. I shall change the end."
+		talk "In my story the marsh was a lake that somebody forgot to love."
+
+	# ---- things
+	item Max Revive @max-revive
+	item PP Up @pp-up
+	item HP Up @hp-up
+	item Star Piece @rare-bone
+	item TM Sludge Bomb @tm36
+	item Toxic Plate @toxic-plate
+	boulder @strength-rock
+	hidden Net Ball @hidden-net-ball
+	hidden Timer Ball @hidden-timer-ball
+	hidden Antidote @hidden-antidote
+	hidden Damp Rock @hidden-damp-rock
+	hidden Escape Rope @hidden-escape-rope
+	berry Aspear @yache-berry
+
+	wild grass: QUAGSIRE 24, DRAPION 14, SLIGGOO 14, WEEPINBELL 12, KARRABLAST 8, SHELMET 8, STUNFISK 5, HAUNTER 4, CARNIVINE 4, ARBOK 2, GLIGAR 2, MIASMEDIC 5, rare GOODRA
+	wild water: QUAGSIRE 46, STUNFISK 31, SLIGGOO 15, CASSNAIL 8
+	# all three rods in one list
+	wild rods: POLIWAG 34, BARBOACH 23, POLIWHIRL 32, WHISCASH 10, POLITOED 2

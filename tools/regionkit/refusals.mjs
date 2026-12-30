@@ -38,6 +38,8 @@ export const HUT = `	room Hut   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1
 `;
 export const FILE = { F: 'places/Field.txt', Y: 'places/Yard.txt', H: 'places/Yard.txt', G: 'places/Gym.txt', R: 'region.txt' };
 
+/** The route with a second opening in its north side, and a lake behind it. */
+const lake = { sub: { F: ['LAYOUT_SAMPLE_ROUTE_1', 'LAYOUT_TRIAL_TWO'], R: ['\t\tYard\n', '\t\tYard\n\t\tLake\n'] }, files: { 'places/Lake.txt': `place Lake   kind route, ground ${ground('FERN_TOWN')}\n\tsouth -> Field\n` } };
 const man = (what, at = '@13,12') => `\tperson ANNA lass ${at}${what}\n`;
 const fight = (party, more = '') => `\ttrainer NELL lass @4,5, faces down${more}\n\t\t${party}\n\t\tmeet "Hi."\n\t\tbeaten "Oh."\n\t\ttalk "Bye."\n`;
 const scene = (head, ...deeds) => `\tscene Test   ${head}\n${deeds.map(d => `\t\t${d}\n`).join('')}`;
@@ -50,6 +52,8 @@ const shut = c => ({ F: ['north -> Yard', `north -> Yard   closed until ${c} by 
 const PIT = '\troom Pit   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1\n', ladder = '\t\thole @4,6 -> Yard@square\n';
 const go = to => man(`\n\t\task "Go?"\n\t\t\tyes: warp to ${to}\n\t\t\tno: "Stay."`);
 const gymFirst = 'badges WATER BADGE, STONE BADGE', nell = more => fight('SHINX') + `\t\t${more}\n`;
+/** A tower that is nothing but floors. */
+const tower = (to, more) => ({ sub: { R: ['\t\tGym\n', '\t\tGym\n\t\tTower\n'] }, Y: `\tdoor @door3 -> ${to}@mat\n`, files: { 'places/Tower.txt': `place Tower   kind building\n\tfloor 1F   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1\n\tfloor 2F   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1\n\tstairs 1F@2,3 <-> 2F@2,3\n\ton 1F:\n\t\tdoor @mat -> Yard@door3\n${more}` } });
 const FIELD_GYM = `place Field Gym   kind building, ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1\n\tdoor @mat -> Yard@door3\n\tperson BOB man @4,5, "Hi."\n`;
 const fieldGym = title => ({ sub: { R: ['\t\tGym\n', '\t\tGym\n\t\tField Gym\n'] }, Y: '\tdoor @door3 -> Field Gym@mat\n', F: man(', "Hi."') + scene('once, talk to ANNA', '"One."').replace('Test', 'Gym Open'), files: { 'places/FieldGym.txt': FIELD_GYM + scene('once, talk to BOB', '"Two."').replace('Test', title) } });
 
@@ -72,6 +76,8 @@ export const CASES = [
 	['W5', 'no sound', man('\n\t\tthen: "Listen." ; sound klonk'), man('\n\t\tthen: "Listen." ; sound door')],
 	['W6', 'no room', { Y: '\tdoor @door3 -> room Shed\n' }, { Y: '\tdoor @door3 -> room Shed\n', H: '\troom Shed   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1\n' }],
 	['W7', 'no spot', '\titem Potion @nowhere\n', '\titem Potion @start+1,0\n'],
+	['W6', 'is made only of floors', tower('Tower', ''), tower('Tower 1F', ''), { also: 'D1' }],
+	['W8', 'is made only of floors', tower('Tower 1F', '\tperson BOB man @4,5, "Hi."\n'), tower('Tower 1F', '\ton 1F:\n\t\tperson BOB man @4,5, "Hi."\n')],
 	['W8', 'no layout', { sub: { F: [ground('ROUTE_1'), 'LAYOUT_SAMPLE_NOWHERE'] } }, {}],
 	['W9', 'both an event and an item', `${man('\n\t\tbefore Potion: "Hi." ; set Potion\n\t\tthen: "Bye."')}`, `${man('\n\t\tbefore first hello: "Hi." ; set first hello\n\t\tthen: "Bye."')}`],
 	['W10', 'nobody called', scene(step, 'BOB "Hi."'), scene(step, 'you "Hi."').replace('you "Hi."', '"Hi."')],
@@ -116,6 +122,13 @@ export const CASES = [
 	['G3', 'the captain of the S.S. ANNE and ANNA stand on one tile', man(', "Hi."', '@19,7'), man(', "Hi."', '@18,7')],
 	['G5', 'the captain of the S.S. ANNE stands in the only way to', { sub: { R: ['Field@start, captain @19,7', 'Yard@square, captain @15,7'] } }, { sub: { R: ['Field@start, captain @19,7', 'Yard@square, captain @16,7'] } }],
 	['T7', 'only {player} can be said', man('\n\t\ttrade BIDOOF for SHINX\n\t\t\task "Your {pokemon}?"'), man('\n\t\ttrade BIDOOF for SHINX\n\t\t\task "Well, {player}?"')],
+	['D10', 'there is a way round', '\tshut @12,13, back up, until bell rung by BOB "Not yet."\n' + BOB('@4,16'), '\tshut @10,8..@11,8, back up, until bell rung by BOB "Not yet."\n' + BOB('@4,4'), { warn: true }],
+	['D8', 'nobody can be sent back up', '\tshut @14,2, back up, until bell rung "Bolted."\n' + BOB('@4,16'), '\tshut @10,2..@11,2, back down, until bell rung "Bolted."\n' + BOB('@4,16')],
+	['D8', 'stopped on the closed tile', '\tshut @0,2, back down, until bell rung "Bolted."\n' + BOB('@4,16'), '\tshut @10,2..@11,2, back down, until bell rung "Bolted."\n' + BOB('@4,16')],
+	['D4', 'the north-2 edge of', { sub: { F: ['north -> Yard', 'north-2 -> Yard'] } }, {}, { also: ['D1', 'D2', 'D3', 'O3'] }],
+	['D2', 'the north-2 edge already leads', { F: '\tnorth-2 -> Lake\n\tnorth-2 -> Yard\n', ...lake }, { F: '\tnorth-2 -> Lake\n', ...lake }],
+	['G12', 'is drawn solid', '\topens @9,1 when bell rung\n' + BOB('@4,16'), '\topens @9,1 when bell rung, open like @10,1\n' + BOB('@4,16')],
+	['T2', 'deep snow waits for one event', '\tdeep snow @2,16..@21,18 until Potion\n', '\tdeep snow @2,16..@21,18 until bell rung\n' + BOB('@4,13')],
 	['D10', 'there is a way round', { G: fight('GEODUDE').replace('@4,5', '@3,11'), sub: { G: ['\tleader', '\topens @6,9 when all beaten, shut like @4,9\n\tleader'] } }, { G: fight('GEODUDE').replace('@4,5', '@3,11'), sub: { G: ['\tleader', '\topens @1,9..@11,9 when all beaten, shut like @4,9\n\tleader'] } }, { warn: true }],
 	['P1', 'losing line', fight('SHINX').replace('\t\tbeaten "Oh."\n', ''), fight('SHINX')],
 	['P2', 'more than 6', fight(Array(7).fill('SHINX').join(', ')), fight(Array(6).fill('SHINX').join(', '))],

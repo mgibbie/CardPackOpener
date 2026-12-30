@@ -7,6 +7,8 @@ Write a region in plain text. The kit makes the maps, scripts, teams and names, 
 	node tools/regionkit/cli.mjs tools/regions/UNOVA --release    look, and refuse every todo and stand-in
 	node tools/regionkit/cli.mjs tools/regions/UNOVA --write      into overworld/data and the shared tables
 	node tools/regionkit/cli.mjs tools/regions/UNOVA "Route 1" --write      only that place
+	node tools/regionkit/cli.mjs tools/regions/UNOVA "Route 1" --mine --check   read only that place; the others count as not written
+	    --more DIR,DIR     (any command) tilesets/, layouts/ and people/ the game does not have yet
 	node tools/regionkit/cli.mjs describe tools/regions/UNOVA "Route 1"
 	node tools/regionkit/cli.mjs spots LAYOUT_SINNOH_ETERNA_CITY_HOUSE1
 	node tools/regionkit/cli.mjs words pictures lass       what there is: pictures music sounds classes items moves species abilities layouts
@@ -42,7 +44,8 @@ A spot is `@12,3`, a name from the ground `@square`, a mark `@west`, or a step f
 		class keeper = Policeman                     the word before a trainer's name
 		cast PIP bug_catcher                         somebody who only comes in scenes
 		outside ferry open = FLAG_SOMEWHERE          a flag of another region, to ask about; the game must know it
-		event bell rung "note for yourself"
+		event bell rung "note for yourself"          an event with a line here may be asked for before the place that sets it is written
+		only one of wet chosen, hot chosen           events of which never two are set; scenes and people on one tile may then ask one each
 		retired FLAG_UNOVA_OLD                       gone on purpose (saves may still hold it)
 		renamed FLAG_UNOVA_OLD -> FLAG_UNOVA_NEW     the kit keeps using the old name; also VAR_, TRAINER_ and MAP_ names
 		places
@@ -87,6 +90,32 @@ You are stopped on the edge or before the door. When there is no room to stand t
 
 	north -> Route 2   closed at @10,3..@11,3 until bell rung by OTTO "Not yet."
 
+With nobody at it, the door itself is locked (or the bar across the road says enough). Only doors and `shut` may do without a person:
+
+```town
+	door @door4 -> room Attic   closed until bell rung "It is locked."
+	room Attic   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1
+	person MAX man @8,13
+		before bell rung: "Ding." ; set bell rung
+		then: "Try the attic now."
+```
+
+To shut a way in the middle of a map, name the whole row and which way you are sent back. One person stands on it or beside it.
+The kit warns when there is a way round:
+
+```field
+	shut @10,8..@11,8, back up, until bell rung by OTTO "The road is up. Come back later."
+	person OTTO man @11,8, until bell rung, "Mind the hole."
+	person ANNA lass @13,6
+		before bell rung: "Ding." ; set bell rung
+		then: "Off you go."
+```
+
+A side with two openings has two names, as `cli.mjs spots` shows them: `south-2 -> Route 4` is that opening only, and `south -> Route 3`
+is every opening of the side that no other line names (a road and the water beside it may lead to the same place).
+
+`deep snow @a..@b, @c..@d until EVENT` sends you back from the outside until the event is set; from inside you may always walk out.
+
 `use center @door3` and `use mart @door4` make the whole room, with nurse, clerk, door and way back. Under a mart, `sells ...`
 gives it goods; people and things under either are added to the room.
 
@@ -106,7 +135,10 @@ Floors and ways inside:
 		read @6,4 "The same cup of tea on every floor."
 ```
 
+`drop @3,3 -> @3,6` lets you down inside one room (a rope, a slide); `hole` does the same with a fall.
+
 A cave or a tower may be made only of floors: leave out `ground` in the `place` line, and give one to each `floor`.
+People and signs then stand under `on 1F:`, and other places say which floor they lead to: `door @cave -> Low Cave 1F@mouth`.
 
 	place Low Cave   kind cave
 	floor 1F   ground LAYOUT_X
@@ -190,7 +222,7 @@ Under a state, in a sign, or in a scene. On a `person` line a comma stands befor
 			done "Be good to it."
 ```
 
-The three lines beneath are the trader's own words; `{player}` works in them, the other three do not. Without them he says the stock lines.
+`trade anything for BUNEARY` takes whatever you pick. The three lines beneath are the trader's own words; `{player}` works in them, the other three do not. Without them he says the stock lines.
 
 ## Trainers
 
@@ -304,6 +336,20 @@ In a cave say `floor`; `wild cave:` is the same.
 
 `switch` turns on and off again; `*` marks the right answer; `order` wants its spots pressed from left to right as written.
 
+`opens @x when COND` (under a gym also `when all beaten`) shuts tiles that are drawn open, with the look of a closed one: `, shut like @y`.
+A tile drawn **solid** opens the other way about, and may be a door. Say what it looks like then:
+
+```field
+	opens @9,1 when bell rung, open like @10,1
+	door @9,1 -> room Vault
+	room Vault   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1
+	person ANNA lass @13,12
+		before bell rung: "Ding." ; set bell rung
+		then: "The rock moved!"
+```
+
+`open tile 412` and `shut tile 9` take a number of the tileset. Real doors shut this way too: `opens @door2 when COND, shut like @wall`.
+
 A place that looks different later: another ground of the same size.
 
 ```field
@@ -316,7 +362,7 @@ A place that looks different later: another ground of the same size.
 
 ## Scenes
 
-`scene TITLE   once, HOW IT STARTS[, after X]`. How: `step on @a..@b`, `on enter`, `on enter by south`, `talk to NAME`.
+`scene TITLE   once, HOW IT STARTS[, after X]`. How: `step on @a..@b` (or `@a, @b, @c`), `on enter`, `on enter by south`, `talk to NAME`.
 `every time, step on ...` for one that repeats; it must leave you off the tile. You cannot walk until a scene ends.
 
 ```field
@@ -403,7 +449,7 @@ A mould in region.txt can be used in every place. `todo "what is missing"` stand
 - `battle NAME (...), may lose`: the story goes on either way, with `won:` and `lost:`.
 - `battle wild X, boss` (and `fight, boss` under `standing`): one of a kind; it stands above your own levels as a legend does.
 - `no catching` goes behind it in the same way: `battle wild X, boss, no catching`.
-- `music NAME` until `music off` or until you leave the map; `sound fanfare badge` once (`words sounds` lists them).
+- `music NAME` until `music off` or until you leave the map; `sound fanfare badge` once (`words sounds` lists them); `cry SNORLAX` is the voice of a POKéMON.
 - `black` shuts the picture, `light` opens it. A scene that ends, or breaks, lets go of it by itself.
 - `give pokemon` and `give egg` never have a level: they come at the player's own.
 

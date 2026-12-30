@@ -1,0 +1,135 @@
+# A town on two levels over the sea: the CENTER and the aquarium above, the hotel, the laboratory and the RHYHORN gate below.
+place Ambrette Town   kind town, ground LAYOUT_KALOS_AMBRETTE_TOWN
+	fly @fly-landing
+	north -> Route 8, offset -10
+	use center @pokemon-center-door
+		use counter()
+		person woman_3#center @by-the-table-west, faces down
+			before cave free: "No beach today, says the keeper. And tomorrow no beach." "I packed four towels."
+			before weapon stopped: "The beach door is open again!" "I went down, I got sunburnt, I came back. A lovely day."
+			then: "We carried everybody up here when the ground shook." "The fish stayed calm. They did not even look."
+		person fisher#center @by-the-table-east, faces left
+			"The man downstairs in the aquarium has more rods than hands." "Ask him nicely for the old one."
+	door @hotel-ambrette-door -> room Hotel Ambrette
+	door @west-house-door -> room West House
+	door @aquarium-door -> Ambrette Aquarium 1F@mat
+	door @fossil-lab-door -> Fossil Lab@mat
+	door @route-9-gate -> room Route 9 Gate@west
+
+	read @ambrette-sign from below
+		"AMBRETTE TOWN." "Whatever sinks, we find it."
+	read @aquarium-sign from below
+		"AMBRETTE AQUARIUM." "Do not knock on the glass."
+	read @hotel-sign from below
+		"HOTEL AMBRETTE." "Every room with a view of the sea, or of the other rooms."
+	sign @laboratory-sign
+		"FOSSIL LABORATORY." "Bring us a stone, take home a friend."
+
+	# ---- the upper town
+	person woman_1#smash @tm94-woman, faces down
+		once: "My garden was one big rock. I taught my POKéMON to break it, and now I have a garden." "I do not need this any more. There are plenty of rocks left for you!" ; give TM Rock Smash
+		then: "Cracked rocks go to pieces at one blow." "Sometimes somebody lives inside. Say sorry."
+	person punk-guy#swap @punk-guy, faces right
+		daily:
+			ask "Yo. I only collect the red and white ones. Got a POKé BALL? You get a blue one."
+				yes:
+					if Poke Ball: take Poke Ball ; give Dive Ball "Sweet. Same time tomorrow."
+					else:
+						"You have none? Man. Come back with one."
+						end for now
+				no:
+					"Your loss. Or mine."
+					end for now
+		then: "One a day. I have principles."
+	person old_man_2#sea @sea-gazer, faces down
+		before cave free: "Red suits on the beach, that is what the keeper saw." "I saw them too. They cannot swim."
+		before weapon stopped: "The tide goes out, the tide comes in." "I am here to see that it does."
+		then: "One evening the tide did not come." "I waited all night. It came at six."
+	person little_boy#aquarium @aquarium-visitor, faces up
+		"I want to see the gold one!" "Mum says it is not real gold. Mum has not asked it."
+	person youngster#stairs @stairs-youngster, faces left
+		"Ninety steps down to the hotel. My sister slides."
+	# ---- the lower town
+	person ASSISTANT scientist#asks @laboratory-assistant, faces down
+		before cave free:
+			once: "You are a TRAINER? Oh, thank goodness. My colleague went to GLITTERING CAVE for fossils, and he is not back." "He is never late. He is far too dull to be late." "Please, would you go and look? Take the RHYHORN behind the gate house, down there in the east."
+			then: "GLITTERING CAVE, through the gate in the east." "I keep his tea warm. This is the fourth cup."
+		before kalos champion: "He is back, and has not stopped talking!" "Thank you. Go in, he has a machine to show you."
+		then: "He is writing a book about that day." "In the book he hits one of them with a shovel."
+	person tourist-m#hotel @hotel-guest, faces right
+		before cave free: "I asked for a room by the beach." "They gave me one, and then they shut the beach."
+		then: "At last I can hear children and not only gulls." "I liked the gulls better."
+	person lass#pool @pool-girl, faces left
+		"There is one fish in this pool, and I am the only one who knows." "Oh."
+	person hiker#gate @gate-hiker, faces up
+		before CLIFF BADGE: "ROUTE 9 is all spikes. Your shoes will not do it." "The RHYHORN will. It loves it."
+		then: "Your shoes have been in CYLLAGE. I see it by the chalk." "Did you get up GRANT's wall? I did not."
+	person fisher#shore @shore-fisherman, faces left
+		"The laboratory wants stones, the aquarium wants fish." "I sold a stone fish once. Both were at my door."
+	person tuber_m_land#sand @sand-boy, faces down
+		before kalos champion: "It is a castle! Can you not see it?" "That is the tower. That is me, on the tower."
+		then: "This is the LEAGUE. That is DIANTHA, and that shell is you." "You are winning."
+	rock @11,30
+	rock @19,30
+	hidden X Attack @hidden-x-attack
+	hidden Heart Scale @hidden-heart-scale
+
+	wild rocks: DWEBBLE 66, BINACLE 34
+	wild water: TENTACOOL 60, WAILMER 28, FINJOY 12
+	wild rods: LUVDISC 40, HORSEA 12, CLAUNCHER 16, SKRELP 16, RELICANTH 10, CLAWITZER 3, DRAGALGE 3, SEADRA 1
+
+	# ============ the hotel
+	room Hotel Ambrette   ground LAYOUT_KALOS_ROOM_HOTEL_LOBBY
+		door @stairs -> room Hotel Ambrette 2F@stairs
+		person sinnoh_receptionist#desk @clerk, faces down
+			ask "HOTEL AMBRETTE. Will you lie down for an hour? The sea does the rest."
+				yes: heal "You talked in your sleep. About fish."
+				no: "The sea will wait."
+		person schoolgirl#nature @guest-by-the-sofa, faces up
+			once: "I write a diary on what my POKéMON does in each place. In grass it does this, by the sea it does that." "I know it by heart now. You take it!" ; give TM Nature Power
+			then: "In this lobby it only makes the chairs shake."
+		use bonding(@guest-by-the-window, down, X Sp Def)
+		person woman_3#ribbon @guest-by-the-stairs, faces left
+			on Monday:
+				daily: "Ribbons! Today I have ALERT RIBBONS." "Green, with a little bell. This one is for your team." ; sound item_get ; "Your POKéMON wears it for the rest of the day."
+				then: "One bell is enough for one team." "Two, and nobody sleeps."
+			then: "My MONDAYS are for AMBRETTE." "You are early, or late, as you like it."
+
+	room Hotel Ambrette 2F   ground LAYOUT_KALOS_ROOM_HOTEL_ROOMS
+		mark east-shelf @14,2
+		person tourist-f#west @guest-west, faces down
+			before cave free: "We came for the beach, and got a closed door with a view." 
+			then: "Sand in the bed, sand in the tea." "This is how a holiday should be!"
+		person sinnoh_middle_aged_woman#middle @guest-middle, faces down
+			"My husband dives for stones. He has been down for a while." "He is on the beach, reading. I can see him from here."
+		person ELENA sinnoh_lady#east @east-room, faces left
+			trade anything for EEVEE named PRALINE, holding Rare Candy
+				ask "I travel from hotel to hotel with a young EEVEE. It wants a TRAINER, and I want company. Will you give me anybody you like for it?"
+				no "I understand. One does not give a friend away for a sweet."
+				done "How lovely! PRALINE carries her own supper. Be good to her!"
+		read @east-shelf "THE BIG BOOK OF SMALL FISH." "And THE SMALL BOOK OF BIG FISH."
+
+	# ============ the house west of the laboratory
+	room West House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		mark round-table @3,4 ; mark crates @0,5
+		person lass_frlg#fast @person-at-the-table, faces left
+			daily: "Is it fast? Is it? Let it run round the table!" "One, two... it is back! I did not even say three!" "Fast ones get a berry, for their feet." ; give Oran Berry
+			then: "I once ran round the table myself." "I got to nine."
+		person old_man_1#smith @person-by-the-stove, faces up
+			once: "She stops them all with her clock. She was born in a hurry." "This is from me, for a POKéMON that wants to stand firm." ; give HP Up
+			then: "Up on the cliff they have the wind." "Down here we have her."
+		read @round-table "A clock, a list, and very many crossed out names." "NINJASK is at the top."
+		read @crates "Old nets and old floats." "They still smell of good days."
+
+	# ============ the gate house
+	room Route 9 Gate   ground LAYOUT_KALOS_ROOM_GATE_WE
+		door @east -> Route 9@ambrette-gate
+		mark weather @9,2
+		person GUARD sinnoh_policeman#gate @guard, faces down
+			before cave free: "ROUTE 9 lies behind me. Do not walk on the spikes, ride the RHYHORN." "Four in red suits went out this morning. They paid it in biscuits."
+			before kalos champion: "The red suits came back at a run. The RHYHORN was behind them."
+			then: "The RHYHORN wears a medal now. It is chocolate." "It was. It was chocolate."
+		person hiker#helmet @traveller, faces up
+			once: "I fell on the spikes, head first. See this? Not a scratch on me." "The spikes were sorry. Here, a helmet for one of yours." ; give Rocky Helmet
+			then: "Whoever hits the helmet hurts himself." "I learned that at the hair dresser's."
+		read @weather "ROUTE 9: dry, windy, sharp."

@@ -1,0 +1,198 @@
+# The three balls on the café table, SHAUNA's first fight under the gate, and the bridge that waits for GRACE's word.
+place Aquacorde Town   kind town, ground LAYOUT_KALOS_AQUACORDE_TOWN
+	fly @fly-landing
+	south -> Route 1, offset 7
+	north -> Route 2, offset -4
+	door @ball-shop-door -> room Ball Shop
+	door @potion-shop-door -> room Potion Shop
+	door @healers-shop-door -> room Healers Shop
+	door @stair-house-door -> room Stair House
+	mark fountain @18,20 ; mark high-bench @19,10
+
+	sign @town-sign
+		"AQUACORDE TOWN." "Built on stone, beside running water."
+	sign @blue-sign
+		"UP THE STEPS: POKé BALLS. A HEALER." "DOWN THE STEPS: POTIONS. THE CAFé."
+	use photo-spot(@photo-spot, "The river, the bridge, and you.")
+	read @fountain
+		"Coins lie on the bottom." "Somebody has thrown in a button."
+
+	# ---- the bridge: first the table, then the letter
+	shut @14,5..@16,5, back down, until letter in hand by MARCEL "Are you the one they wait for? Four friends, down at the café." "They have ordered twice already."
+	person MARCEL boy @boy-on-the-bridge, faces left
+		before starter chosen: "I count the boats." "None yet. There are four people at the café who keep looking this way."
+		before letter in hand: "You have one! I saw it from up here!" "The girl with the pigtails saw you too. She wants a fight."
+		before letter read: "Your friend stands at the far end." "She says nobody goes ahead."
+		then: "I count the boats. One!" "No. That was a duck."
+	shut @14,2..@16,2, back down, until letter read by SERENA "GRACE has not seen the letter yet." "All five together, or not at all. I will wait here."
+	person SERENA serena#bridge @bridge-north, faces down, from letter in hand, until letter read
+		"The letter is for GRACE. It is only a short walk back." "Then we go over this bridge together."
+
+	# ---- the four at the café
+	person SERENA serena#table @neighbour, faces right, until letter in hand
+		before starter chosen: "Come and sit. The table is TIERNO's idea, the order is mine."
+		then: "I read about mine all winter." "It looks at me as if it had read about me."
+	person SHAUNA shauna @shauna, faces down, until letter read
+		before starter chosen: "I have been good. I have not peeked!" "Once. I peeked once."
+		before letter in hand: "Going already? I will be right behind you!"
+		then: "You are too strong! I love it." "Hurry back. We keep your chair."
+	person TIERNO tierno @tierno, faces left, until letter read
+		before starter chosen: "Hey hey! Come round the table!"
+		then: "I will catch one that can dance." "All the others may watch."
+	person TREVOR trevor @trevor, faces right, until letter read
+		before starter chosen: "The... the box is quite safe." "I held it with both hands."
+		then: "I want to fill every page." "One neat page after the other."
+
+	scene The wobbly chair   once, step on @17,25..@18,25, until starter chosen
+		SHAUNA runs beside you
+		SHAUNA "You found it! TREVOR has counted the balls eleven times."
+		SHAUNA "The café is to the left of the fountain. Come on!"
+		SHAUNA goes home
+
+	scene Three balls   once, step on @13,16..@13,22, until starter chosen
+		TIERNO !
+		TIERNO "There! That has to be our fifth!"
+		you walk to @cafe-table
+		you face left
+		TIERNO "I am TIERNO. I dance. This is TREVOR. He counts."
+		TREVOR "H-hello. It is an honour."
+		TIERNO "Now, friends need a name for each other." "What do we call you?"
+		choose "TIERNO taps the table." Big One, Champ, Red Cap, Just my name
+			Big One: SHAUNA "Big? He is not even as tall as SERENA!"
+			Champ: TREVOR "That... that is only the truth."
+			Red Cap: SERENA "Then you may never take it off."
+			Just my name: SERENA "{player}, then. Good. It suits you."
+			leave: TIERNO "No answer? A quiet one. I like it."
+		TIERNO "Then that is settled. And now, the box!"
+		TIERNO jumps
+		"TIERNO sets three POKé BALLS on the table."
+		SERENA "Professor SYCAMORE sent one for each of us, and the first choice is the guest's."
+		SHAUNA "It does not matter how many you have. This one is from KALOS!"
+		choose "Which one comes with you?" CHESPIN, FENNEKIN, FROAKIE
+			CHESPIN:
+				ask "CHESPIN, the grass one with the hard hood. Is it to be this one?"
+					yes: set chespin chosen ; give pokemon CHESPIN
+					no: ask again
+			FENNEKIN:
+				ask "FENNEKIN, the fire one with the hot ears. Is it to be this one?"
+					yes: set fennekin chosen ; give pokemon FENNEKIN
+					no: ask again
+			FROAKIE:
+				ask "FROAKIE, the water one with the scarf of foam. Is it to be this one?"
+					yes: set froakie chosen ; give pokemon FROAKIE
+					no: ask again
+			leave: TIERNO "Take your time. They are asleep." ; ask again
+		set starter chosen
+		if chespin chosen: SERENA "Then FENNEKIN is mine." ; SHAUNA "And FROAKIE comes to me! Look at its little face!"
+		if fennekin chosen: SERENA "Then FROAKIE is mine." ; SHAUNA "And CHESPIN comes to me! Look at its little face!"
+		if froakie chosen: SERENA "Then CHESPIN is mine." ; SHAUNA "And FENNEKIN comes to me! Look at its little face!"
+		TREVOR "TIERNO and I had ours last week." "I have... I have something else for you."
+		"TREVOR put the pages of KALOS into your POKéDEX!"
+		TIERNO "And I have a letter. From the professor, for GRACE, by your hand."
+		sound item_get
+		"You put the professor's LETTER in an inside pocket."
+		SERENA "She lives with him under her roof. She should hear it first."
+
+	# ---- under the gate: SHAUNA cannot wait. The one she took is weak to yours
+	mould first-fight(HERS, YOURS)
+		scene SHAUNA and HERS   once, step on @17,25..@18,25, if starter chosen and YOURS chosen and not letter in hand
+			SHAUNA "Wait! Wait for me!"
+			SHAUNA runs beside you
+			SHAUNA "Mine has never had a fight. Yours has never had one with ME."
+			SHAUNA "One round, before you go? Please!"
+			battle SHAUNA#aquacorde-YOURS (HERS)
+				beaten "Oh! That was quick. That was wonderful!"
+			heal
+			SHAUNA "There, everybody is patched up." "That was my first fight, and it was with a CHAMPION!"
+			SHAUNA "Now run to GRACE with that letter. SERENA wants to be over the bridge before dark."
+			set letter in hand
+			SHAUNA goes home
+	use first-fight(FROAKIE, chespin)
+	use first-fight(CHESPIN, fennekin)
+	use first-fight(FENNEKIN, froakie)
+
+	# ---- the upper square, by the river
+	person woman_1#river @lady-at-the-river, faces left
+		"The river comes down from the hills in the north." "By the time it is here it has calmed down."
+	person woman_3#shopper @shopper, wanders 1
+		before factory news: "A POKé BALL costs two hundred here." "In LUMIOSE they charge the same, and do not smile."
+		before factory free: "The shelf in the ball shop is empty by noon." "Something is wrong at the factory."
+		then: "The balls are back." "I bought nine. I have one POKéMON."
+	person man#look-out @couple-at-the-look-out, faces up
+		"We come up here every evening." "She looks at the river. I look at my feet. It is high."
+	person woman_2#look-out @25,7, faces up
+		"On a clear day you see the light of PRISM TOWER." "He says he sees it. His eyes are shut."
+	person mom#square @mother-on-the-square, faces right
+		before parade over: "Stay where I can see you, I said." "So now he stands in front of me."
+		then: "He waved a flag at your parade until the stick broke."
+	person little_boy#square @child-on-the-square, faces left
+		"I am a guard. Nobody goes past me." "You may. You are bigger."
+	read @high-bench
+		"A bench with a view of the bridge." "Two names are cut into it, and a heart."
+
+	# ---- the lower square
+	person GILLES man#potion @potion-man, faces right
+		once: "Up the steps, down the steps, all day. I sell POTIONS." "Here, one for nothing. Then you know where the shop is." ; give Potion
+		then: "The shop is over there, past the fountain." "The second one is not for nothing."
+	person garcon#cafe @waiter, faces left
+		before letter read: "One table, four guests, eleven lemonades." "And you, please?"
+		before kalos champion: "Your friends left a very large tip." "And one shoe."
+		then: "The chair you sat on has a sign now." "It still wobbles."
+	person old_woman#fountain @fountain-gazer, faces up
+		"I throw in a coin every morning." "Then I sit here to see that nobody takes it."
+	person lass_frlg#gate @man-at-the-gate, faces left
+		"ROUTE 1 goes south, and ends at VANIVILLE." "It is the shortest route in KALOS. I have run it."
+	person tourist-m#shop @man-before-the-potion-shop, faces left
+		"I came for one night. That was three weeks ago." "The bread is to blame."
+	person old_man_1#bench @old-man-on-the-bench, faces right
+		before az met: "My grandfather told of a man as tall as a door." "He walked through here, and never sat down."
+		then: "You have met him? As tall as a door?" "Then he is still walking."
+	person child-f#garden @girl-in-the-garden, wanders 1
+		"The bushes are cut to a point." "I tried it on my brother's hair."
+
+	# ============ the green awning
+	room Ball Shop   ground LAYOUT_KALOS_ROOM_STORE
+		mark ball-rack @8,3 ; mark clock @4,1
+		person clerk @seller, faces right
+			sells Poke Ball
+		person schoolboy#customer @customer, faces right
+			before factory free: "Does the POKéMON see out when it is inside?" "I asked the lady. She said: buy one and ask it."
+			then: "I asked mine if it can see out." "It went back in to look."
+		read @ball-rack "POKé BALLS, polished and stacked." "One is a painted egg."
+		read @clock "It says ten to four. It said so this morning."
+
+	# ============ the bottle over the door
+	room Potion Shop   ground LAYOUT_KALOS_ROOM_BOTTLE_SHOP
+		mark shelf @6,4 ; mark boxes @9,6
+		person woman_2#keeper @seller, faces right
+			sells Potion
+		person backpacker#customer @customer, faces down
+			"Half my bag is POTIONS." "The other half is for the empty bottles."
+		read @shelf "Small bottles, large bottles." "The large ones are for show."
+		read @boxes "FULL, says one box. EMPTY, says the other." "Both are full."
+
+	# ============ the healer: she stands in for a CENTER
+	room Healers Shop   ground LAYOUT_KALOS_ROOM_HEALER
+		mark machine @6,1 ; mark herbs @3,5
+		person HEALER old_woman @healer, faces down
+			ask "No red roof in this town, only me. Shall I look after your POKéMON?"
+				yes: heal "Good as new. No, put your money away."
+				no: "Then I will put the kettle on."
+		person fan-m#patient @patient, faces left
+			"She healed my WHISMUR, and then my knee." "She asked me which of us was louder."
+		read @machine "It hums, and smells of mint."
+		read @herbs "Dried leaves in little heaps." "Each heap has a name on it, in a very small hand."
+
+	# ============ the house by the steps
+	room Stair House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		mark bookcase @8,1 ; mark pans @1,1 ; mark hot-hearth @5,2 ; mark long-table @4,5
+		person chef#home @cook, faces up
+			before kalos champion: "Onion soup needs patience." "I have none, so I stir."
+			then: "The soup for the CHAMPION! Is it you?" "Sit, sit. It will be ready tomorrow."
+		person little_girl#home @child, faces left
+			before starter chosen: "From my window I see the café." "They have a box. They look at it all the time!"
+			then: "I saw it from my window!" "You all got one. I got soup."
+		read @bookcase "SOUPS OF THE NORTH. SOUPS OF THE SOUTH." "WHAT TO DO WITH OLD BREAD."
+		read @pans "Copper pans, from large to small." "The smallest would fit a JOLTIK."
+		read @hot-hearth "The pot is as big as the child."
+		read @long-table "Six bowls, and a great deal of bread."

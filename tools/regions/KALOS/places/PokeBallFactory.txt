@@ -1,0 +1,206 @@
+# A guard who likes to talk, belts that run the wrong way until somebody throws the lever, and CELOSIA and BRYONY in the president's office.
+place Poké Ball Factory   kind route, ground LAYOUT_KALOS_BALL_FACTORY, music firered_MUS_ROUTE11
+	south -> Laverre City, offset -10
+	door @factory-door -> room Hall   closed until scene The long talk by GUARD "Closed. Also shut." "And if you ask again, it will be locked as well."
+	mark big-ball @5,9 ; mark crates @23,9
+
+	sign @factory-sign
+		if factory free: "POKé BALL FACTORY. OPEN." "Every ball is dropped once before it leaves."
+		else: "POKé BALL FACTORY. OPEN." "Over it hangs a paper: NOT TODAY. NOT TOMORROW."
+	read @big-ball
+		"The largest POKé BALL in KALOS." "It is hollow, and it does not open. People have tried."
+	read @crates
+		if factory free: "Full crates, ready for the truck."
+		else: "Crates with a red flame stamped on them." "They are empty. They are waiting to be filled."
+
+	# ---- two friends, one guard
+	person GUARD flare#door @factory-guard, faces down, until scene The long talk
+		"Closed. Also shut." "And if you ask again, it will be locked as well."
+	person SHAUNA shauna#yard @shauna, faces down, until scene The long talk
+		"Psst! Come over here first."
+	person TREVOR trevor#yard @trevor, faces down, until scene The long talk
+		"H-he has looked at us eleven times."
+	scene The long talk   once, step on @15,22..@16,22, until factory free
+		SHAUNA !
+		you walk to @talk-spot
+		you face up
+		SHAUNA "You are here! There is a man in red before the door, and he does not move."
+		TREVOR "I counted. He blinks once a minute."
+		SHAUNA "We will get him away from there. TREVOR, you ask him something. Anything!"
+		TREVOR "Something... l-long?"
+		SHAUNA "The longest thing you know."
+		TREVOR walks to @16,12
+		TREVOR faces GUARD
+		TREVOR "Excuse me, sir. Is it true that there are twenty different wing patterns of VIVILLON?"
+		GUARD "...What?"
+		TREVOR "I should like to describe all of them. If you came over here, you would see better."
+		GUARD ...
+		GUARD walks to @guard-moved
+		TREVOR walks to @13,11
+		SHAUNA walks to @14,12
+		GUARD faces left
+		TREVOR faces right
+		SHAUNA faces up
+		GUARD "And the third one has STRIPES, you say?"
+		SHAUNA faces you
+		SHAUNA heart
+		black
+		GUARD vanishes
+		TREVOR vanishes
+		SHAUNA vanishes
+		wait 1
+		light
+	person GUARD flare#listening @guard-moved, faces left, from scene The long talk, until factory free
+		"Not now. We are at the eleventh pattern." "It has SPOTS."
+	person TREVOR trevor#talking @13,11, faces right, from scene The long talk, until factory free
+		"The t-twelfth one comes from where it snows..."
+	person SHAUNA shauna#talking @14,12, faces up, from scene The long talk, until factory free
+		"Go, go, go! He has forgotten the door!" "I had no idea there were so many. Now I want one of each."
+	person worker_m#yard @14,13, faces left, from factory free
+		before broadcast heard: "The red suits left through the hedge." "Two of them are still in it, I think."
+		before weapon stopped: "We work double shifts. If the world ends, it will not be for want of POKé BALLS."
+		then: "First truck out today went to GEOSENGE." "They have a lot to catch up on."
+	person woman_2#yard @19,16, looks around, from factory free
+		"The hedges are cut every Friday." "On Saturday we look for the gardener."
+
+	# ---- in and behind the hedges
+	item Max Ether @max-ether
+	item Max Revive @max-revive
+	hidden Burn Heal @hidden-burn-heal
+	hidden Poke Ball @hidden-poke-ball
+	hidden Hyper Potion @hidden-hyper-potion
+	hidden Dusk Ball @hidden-dusk-ball
+	reach @max-ether from @talk-spot
+	reach @max-revive from @talk-spot
+
+	# ============ the hall of the belts
+	room Hall   ground LAYOUT_KALOS_BALL_FACTORY_HALL
+		door @office-door -> room Office
+		mark lever @4,15 ; mark in-belt-end @30,15 ; mark tank @20,9 ; mark clock @13,22 ; mark spare-parts @7,17
+		# the two short belts in the west run down until the lever is thrown; then they carry you up to the north side
+		opens @10,10..@11,15 when factory belt turned, shut like @36,12
+		sign @lever
+			if factory belt turned: "The lever points UP." "The belt hums as if it had never done anything else."
+			else:
+				"A lever with two words: UP and DOWN." "It points DOWN."
+				ask "Push it to UP?"
+					yes: set factory belt turned ; sound ball_open ; shake ; "The belts beside you stop. Then they start again, the other way."
+					no: "You let it be."
+		read @clock "The clock says it is time for lunch." "It says so all day."
+		read @tank "Red paint. Stir well." "Somebody has dipped a boot in it."
+
+		trainer GRUNT flare#entrance @grunt-1, faces down, sees 4, until factory free
+			TOXICROAK
+			meet "How did you get past the door? He had ONE thing to do!"
+			beaten "Now I have to write a report."
+			talk "How do you spell TOXICROAK?"
+		trainer GRUNT flare#west @grunt-2, faces right, sees 4, until factory free
+			GOLBAT, MIGHTYENA
+			meet "Hands off the lever! We need the balls to go DOWN, to the trucks!"
+			beaten "All right, all right. Up, down, what do I care."
+			talk "The lever is behind me." "I did not say that."
+		trainer GRUNT flare#north @grunt-3, faces left, sees 4, until factory free
+			SCRAGGY, MIGHTYENA
+			meet "Every ball in this hall belongs to us. That one too. And that one."
+			beaten "Take one, then. Just the one!"
+			talk "I had counted up to nine thousand." "Then you came. Where was I?"
+		trainer GRUNT flare#east @grunt-4, faces left, sees 4, until factory free
+			SWALOT
+			meet "SWALOT has eaten a whole crate. Look at him! Do not make him jump!"
+			beaten "He jumped."
+			talk "You can hear them roll about inside."
+		trainer ADMIN flare-admin#belt @admin, faces left, sees 3, until factory free
+			SCRAGGY, HOUNDOOM
+			meet "So it is you. Our leader speaks of you at table, you know." "He says it is a pity. I say it is a chance."
+			beaten "Now I see what he means by a pity."
+			talk "The office is right behind me." "There are two ladies in it who do not lose their temper. They lost it years ago."
+
+		person worker_f#nurse @healing-worker, faces down
+			before factory free: "Ssh! I hid here among the spare parts." "I mend machines. I can mend tired POKéMON as well. Give me yours." ; heal "There. Oiled and tightened."
+			then: "You need not hide here any more. Neither do I." "Let me see your team all the same." ; heal "Good as new, and less squeaky."
+		person worker_m#line @23,22, faces down, from factory free
+			"They wanted the lot, with no bill and no thanks." "The bill I could have forgiven."
+		person worker_f#line @18,8, faces down, from factory free
+			"Red half, white half, button. Red half, white half..." "Please do not talk to me, or I put two buttons on."
+		person worker_m#east @39,15, faces down, from factory free
+			"We found one of their boots in the paint." "It has gone out in a crate, I am afraid."
+
+		item Quick Ball @quick-ball
+		item Timer Ball @timer-ball
+		item Metal Coat @metal-coat
+		reach @timer-ball from @spare-parts needs factory belt turned
+		reach @quick-ball from @spare-parts needs factory belt turned
+		reach @metal-coat from @spare-parts needs factory belt turned
+
+		# ---- the two before the office
+		person CELOSIA celosia#hall @celosia, faces down, until factory office opened
+			"..."
+		person BRYONY bryony#hall @bryony, faces down, until factory office opened
+			"..."
+		scene Two ladies before a door   once, step on @38,5..@44,5, until factory office opened
+			CELOSIA !
+			CELOSIA "Somebody has come up by the belt. By the belt, BRYONY. Like a parcel."
+			BRYONY "Four grunts, one ADMIN. The chance that one person beats all of them was under two in a hundred."
+			CELOSIA "And yet it stands there."
+			BRYONY "Then the two in a hundred is used up. Come, the president has not signed yet."
+			CELOSIA and BRYONY leave by @office-door
+			set factory office opened
+
+	# ============ the president's office
+	room Office   ground LAYOUT_KALOS_BALL_FACTORY_OFFICE
+		mark plans @3,3 ; mark show-case @12,4
+		person PRESIDENT gentleman#factory @president, faces down
+			before factory free: "I sign nothing! ...Not without my glasses!"
+			before weapon stopped: "They wanted every ball we make, for ever, for nothing." "I am a man of business. For nothing!"
+			then: "I read what they wanted the balls for." "I have signed one thing today. It sends a crate to every CENTER, free."
+		person worker_m#office @worker-1, faces left
+			before factory free: "They locked us in here with him." "He has told us about his first POKé BALL. Twice."
+			then: "He tells it a third time now, with you in it."
+		person worker_f#office @worker-2, faces right
+			before factory free: "I had just got the button to click right."
+			then: "Did you hear? Click. That is a GOOD click."
+		read @plans "A drawing of a ball with two buttons." "WHAT WOULD THE SECOND ONE DO? it says."
+		read @show-case "The first ball this house ever made." "It is square."
+
+		mould office-fight(YOURS, HERS)
+			scene Beside SERENA and HERS   once, on enter, if YOURS chosen, until factory free
+				CELOSIA appears at @celosia
+				BRYONY appears at @bryony
+				you walk to @you
+				SERENA enters from south to @rival
+				SERENA faces you
+				SERENA "I ran the whole way! SHAUNA is still at the door. They have got to pattern sixteen."
+				SERENA "Two of them, two of us. I was hoping you would leave me something."
+				SERENA faces up
+				you face up
+				CELOSIA "One more time, president. You join TEAM FLARE, or we take the factory without you."
+				PRESIDENT "And what would I get for five million?"
+				CELOSIA "A place in the beautiful world that is coming. There will not be many."
+				PRESIDENT "I make balls for EVERYBODY. That is what the word means!"
+				BRYONY "The parcel is here. It has brought a friend."
+				SERENA "You talk about beauty, and you lock people in an office."
+				CELOSIA "Beauty needs a closed door now and then."
+				BRYONY "Two against two. That is at least tidy. Shall we?"
+				battle CELOSIA#factory-YOURS (MANECTRIC) & BRYONY#factory-YOURS (LIEPARD) with SERENA (MEOWSTIC, ABSOL, HERS)
+					beaten "My MANECTRIC! And its fur was just right!" & "Under one in a hundred. I shall have to do the sum again."
+				heal
+				CELOSIA "Let them keep their factory. We have two trucks full already."
+				BRYONY "That is one in the sum that comes out right."
+				CELOSIA and BRYONY leave south
+				set factory free
+				PRESIDENT "They are gone! You are free, the machines are free, and I can go to lunch!"
+				PRESIDENT "Every year we make ONE that never misses. This year's is yours."
+				give Master Ball
+				PRESIDENT "And this lump of gold holds down my papers. The papers can fly."
+				give Nugget
+				SHAUNA enters from south to @9,8
+				TREVOR enters from south to @9,7
+				SHAUNA "Did we miss it? We heard shouting, and then the guard ran off with his notebook!"
+				TREVOR "He... he wanted to know how it ends. There are twenty."
+				SERENA "They said two trucks were gone already. What does anybody want with so many POKé BALLS?"
+				TREVOR "You could take all the POKéMON in KALOS with that." "I... I did not like that sum."
+				SERENA "Then we had better be quicker than they are. The gate to ROUTE 15 will be open now."
+				SERENA and SHAUNA and TREVOR leave south
+		use office-fight(chespin, BRAIXEN)
+		use office-fight(fennekin, FROGADIER)
+		use office-fight(froakie, QUILLADIN)

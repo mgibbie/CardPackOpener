@@ -1,0 +1,54 @@
+# The berry farm: thirty-six plots behind a fence, half of them yours to pick, and two bins that make good earth.
+place The Berry Field   kind route, ground LAYOUT_KALOS_BERRY_FIELD
+	north -> Route 7, offset -17
+	door @farmhouse-door -> room Farmhouse
+	mark bin-left @21,16 ; mark bin-right @25,16
+
+	sign @field-sign
+		"THE BERRY FIELD." "Pick what is ripe. Shut the gate."
+	person woman_2#farm @farm-woman, faces down
+		once: "Thirty-six plots, and my back says ten." "Would you take the field off my hands? Pick what you like, whenever you like." ; give Oran Berry ; give Pecha Berry ; "One of each, so you know what grows here." "Leave the watering can. It hangs by the well."
+		before weapon stopped: "Three rows bear and three rows rest." "Pick a tree clean, and it starts again by itself."
+		then: "Not a leaf moved that day. Then the rain came, and all of it grew at once." "I have never seen such LEPPA."
+	person fat_man#compost @compost-man, faces up
+		daily: "Left bin, right bin. Peel goes in, black gold comes out." "RICH, SURPRISE and BOOST, I call them. I dug a load into your rows." "And look what sprouted on the heap in the night!" ; give one of Leppa Berry, Sitrus Berry, Lum Berry
+		then: "SURPRISE is the one you should not smell."
+	person PSYDUCK PSYDUCK#can @sprinklotad, faces down
+		cry PSYDUCK ; "PSYDUCK waters the rows out of its own beak." "Nobody taught it. Nobody can stop it."
+	read @bin-left
+		"Peel, stalks and one boot." "It is warm, and it hums."
+	read @bin-right
+		"Black earth, as soft as cake." "Do not eat it."
+
+	# ---- the rows that bear; between them the rows that rest
+	berry Oran @4,6
+	berry Oran @6,6
+	berry Oran @8,6
+	berry Pecha @11,6
+	berry Pecha @13,6
+	berry Pecha @15,6
+	berry Cheri @4,10
+	berry Cheri @6,10
+	berry Chesto @8,10
+	berry Chesto @11,10
+	berry Rawst @13,10
+	berry Rawst @15,10
+	berry Aspear @4,14
+	berry Aspear @6,14
+	berry Leppa @8,14
+	berry Leppa @11,14
+	berry Persim @13,14
+	berry Persim @15,14
+	item Miracle Seed @miracle-seed
+
+	room Farmhouse   ground LAYOUT_KALOS_ROOM_COTTAGE
+		mark round-table @3,4 ; mark crates @0,5
+		person old_woman#jam @person-by-the-stove, faces up
+			daily: "Jam, jam, jam. Hold the spoon a moment." "Thank you. My hand was asleep. Here, for the road." ; give Oran Berry
+			then: "Forty jars. He eats forty-one."
+		person old_man_1#jam @person-at-the-table, faces left
+			before snorlax gone: "SNORLAX ate a whole harvest here once."
+			before kalos champion: "SNORLAX came down here before it lay on the bridge." "It ate row four. Then it was tired. So would you be."
+			then: "They say a CHAMPION works our field." "I told them it was only you."
+		read @round-table "Bread, butter and nine kinds of jam." "The tenth is missing. He is chewing."
+		read @crates "Berries, sorted by colour." "The blue ones have been sorted twice."

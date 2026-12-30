@@ -11,7 +11,7 @@ const fits = (c, known) => dnf(c).some(l => l.every(a => !known.has(a.key) || kn
 /** Is `c` true because of `known` alone? */
 const surely = (c, known) => dnf(c).some(l => l.every(a => known.get(a.key) === a.on));
 
-class Graph {
+export class Graph {
 	/** `known`: flags as they are now; `swap`: { u, g }, another ground for one map. */
 	constructor(w, known = new Map(), swap = null) {
 		Object.assign(this, { w, known, swap, maps: new Map(), free: new Set() });

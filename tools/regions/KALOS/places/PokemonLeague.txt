@@ -1,0 +1,155 @@
+# The Pokémon League of Kalos: a lawn, a castle like a cathedral, four chambers and a white one
+place Pokémon League   kind route, ground LAYOUT_KALOS_POKEMON_LEAGUE, music sinnoh_MUS_DPP_LEAGUE_OUTSIDE
+	fly @34,33
+	door @road-cave -> Victory Road Room 4@north-door
+	door @castle-door -> room Hall
+
+	sign @league-sign
+		"POKéMON LEAGUE OF KALOS. Four chambers, one CHAMPION."
+	use photo-spot(@photo-spot, "The whole castle, both towers, and you: small, but in front.")
+
+	person old_man_1#turned-back @veteran-who-turned-back, faces right
+		before kalos champion: "Forty years ago I walked up that road. I stood here and looked at the door." "Then I went home again. I had left the stove on." "I had not left the stove on. Go in, you. Do not think of stoves."
+		then: "So it can be done. From here you walk in, and you come out a CHAMPION." "I think I shall go and look at the hall tomorrow. Only look."
+	person woman_1#lawn @8,30, faces down
+		before kalos champion: "I water this lawn twice a day. Half of those who go in come out and sit on it." "They pull out the grass. I do not say anything."
+		then: "You are the first in years who has not pulled out my grass." "So I hung out a flag."
+	person schoolboy#lawn @31,30, faces left
+		before kalos champion: "My mum is in there fighting! She said ten minutes." "That was at breakfast."
+		then: "My mum was beaten by the lady in armour! No, it was a man." "She was so happy that she cried."
+
+	use center @pokemon-center-door
+		use counter()
+		person ace-f#center @by-the-table-west, faces right
+			before kalos champion: "Whoever goes in with four full bags comes out with four empty ones." "Buy twice what you think. Then buy it again."
+			then: "They showed your last fight on the big screen in here." "NURSE dropped a whole tray. She cheered first, though."
+		person sinnoh_gentleman#center @by-the-table-east, faces left
+			before kalos champion: "Fire in the north-east, water in the south-east. Steel in the north-west, dragons in the south-west." "The order is your own affair."
+			then: "The four like a second visit. Ask them on any day." "Bring something for DRASNA. She always gives, nobody ever brings."
+
+	# ==== the round hall: four doors, and a fifth that waits for the four seals
+	room Hall   ground LAYOUT_KALOS_POKEMON_LEAGUE_HALL, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		door @north-east-door -> room Blazing Chamber
+		door @south-east-door -> room Flood Chamber
+		door @north-west-door -> room Ironworks Chamber
+		door @south-west-door -> room Dragonmark Chamber
+		door @champion-door -> room Radiant Chamber
+			closed until MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten by AMBROSE "Four seals must burn on the floor before this door opens. Start with whichever you fear least."
+		person AMBROSE garcon#hall @13,3, faces down
+			after kalos champion: "The door is open for you, CHAMPION. It is always open for you now."
+			if MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten: "All four seals are burning, and the pit is full of light." "Behind this door it is very quiet. Go in when you are ready."
+			then: "Welcome to the hall of the four seals." "Four doors, four masters. The fifth door opens when they have all lost." "I have been standing before it for nine years. It has opened twice."
+		read @18,7
+			if MALVA beaten: "The seal of FIRE burns red."
+			then: "The seal of FIRE. The stone is warm, but dark."
+		read @18,15
+			if SIEBOLD beaten: "The seal of WATER shines blue."
+			then: "The seal of WATER. A drop runs down it, and it is dark."
+		read @10,7
+			if WIKSTROM beaten: "The seal of STEEL gleams like a drawn sword."
+			then: "The seal of STEEL. Polished, and dark."
+		read @10,15
+			if DRASNA beaten: "The seal of the DRAGON glows, and seems to breathe."
+			then: "The seal of the DRAGON. An eye of stone, and it is shut."
+		read @14,13
+			if MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten: "Light rises out of the pit, as high as the roof."
+			if MALVA beaten or SIEBOLD beaten or WIKSTROM beaten or DRASNA beaten: "Far down in the pit something has begun to shine."
+			then: "A deep round pit. Cold air comes up out of it."
+		scene The fifth door   once, on enter, if MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten
+			shake
+			"All four seals burn. Light shoots up out of the pit!"
+			sound fanfare badge
+			"In the north of the hall a heavy door swings open."
+
+	# ==== fire
+	room Blazing Chamber   ground LAYOUT_KALOS_POKEMON_LEAGUE_BLAZING_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		trainer MALVA malva @leader, faces down
+			TORKOAL (White Smoke; Curse, Flame Wheel, Stone Edge, Earthquake), PYROAR (Rivalry; Hyper Voice, Noble Roar, Flamethrower, Wild Charge), CHANDELURE (Flame Body; Flamethrower, Confuse Ray, Confide, Shadow Ball), TALONFLAME (Flame Body; Quick Attack, Brave Bird, Flare Blitz, Flail)
+			meet "You. I had to read your name aloud on the news. Three evenings running." "Yes, I wore red with them. I liked their fire. I did not know what he wanted to burn." "You put it out, and I have not forgiven you, and you were right." "I dislike all three of those things. So hold still."
+			beaten "Out. Just like that, a second time."
+			won: "The seal is yours. Take it, and do not look so kind." ; "On the news tonight I shall say that you were lucky." ; "Nobody will believe me. I am a very bad liar."
+			talk after kalos champion: "CHAMPION. I read that out, too. I only stumbled once."
+			talk "Go and annoy somebody else. There are three more doors."
+			rematch daily, team TORKOAL, PYROAR, CHANDELURE, TALONFLAME
+				ask "No cameras today. Shall I burn your sleeves again?"
+				beaten "That does not go on the news."
+
+	# ==== water
+	room Flood Chamber   ground LAYOUT_KALOS_POKEMON_LEAGUE_FLOOD_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		trainer SIEBOLD siebold @leader, faces down
+			CLAWITZER (Mega Launcher; Dragon Pulse, Water Pulse, Aura Sphere, Dark Pulse), STARMIE (Illuminate; Psychic, Light Screen, Surf, Dazzling Gleam), GYARADOS (Intimidate; Waterfall, Ice Fang, Dragon Dance, Earthquake), BARBARACLE (Tough Claws; Stone Edge, Razor Shell, Cross Chop, X-Scissor)
+			meet "Wash your hands. Good. Now we may speak." "I cook, and I fight. People say a dish is gone when the plate is empty." "But you taste it for years. A battle is the same. It is gone, and it stays." "Four courses. I hope you have come hungry!"
+			beaten "And not a crumb left on the plate."
+			won: "The seal of WATER is yours. My compliments to your kitchen." ; "You season with courage. A little too much. Leave it exactly like that."
+			talk after kalos champion: "For the evening you won I have named a soup after you. It is hot, and it does not give up."
+			talk "I am still tasting it. Hush."
+			rematch daily, team CLAWITZER, STARMIE, GYARADOS, BARBARACLE
+				ask "The table is laid again. Shall I serve?"
+				beaten "Finer than yesterday."
+
+	# ==== steel
+	room Ironworks Chamber   ground LAYOUT_KALOS_POKEMON_LEAGUE_IRONWORKS_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		trainer WIKSTROM wikstrom @leader, faces down
+			KLEFKI (Prankster; Spikes, Torment, Dazzling Gleam, Flash Cannon), PROBOPASS (Sturdy; Power Gem, Earth Power, Flash Cannon, Discharge), SCIZOR (Technician; X-Scissor, Iron Head, Bullet Punch, Night Slash), AEGISLASH (Stance Change; Sacred Sword, Iron Head, King's Shield, Shadow Claw)
+			meet "Halt, bold wanderer! Thou standest before WIKSTROM, knight of the steel hall!" "These swords in the floor were left by those who came before thee." "I pray thee, mind thy toes. I have not minded mine." "Now draw! Let it be an honest fight, and a loud one!"
+			beaten "Struck! My helmet rings like a bell!"
+			won: "The seal of STEEL is thine, and with it my hand." ; "Forgive the glove. It comes off only on Sundays."
+			talk after kalos champion: "Hail, CHAMPION! I would kneel, but then I should not get up again."
+			talk "Ride on, friend! Or walk on. The horse may not come in here."
+			rematch daily, team KLEFKI, PROBOPASS, SCIZOR, AEGISLASH
+				ask "Shall we cross blades once more, friend?"
+				beaten "Another dent! I shall wear it with pride."
+
+	# ==== dragons
+	room Dragonmark Chamber   ground LAYOUT_KALOS_POKEMON_LEAGUE_DRAGONMARK_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		trainer DRASNA drasna @leader, faces down
+			DRUDDIGON (Rough Skin; Dragon Tail, Revenge, Retaliate, Chip Away), ALTARIA (Natural Cure; Dragon Pulse, Moonblast, Sing, Cotton Guard), DRAGALGE (Poison Point; Sludge Bomb, Surf, Thunderbolt, Dragon Pulse), NOIVERN (Frisk; Flamethrower, Boomburst, Air Slash, Dragon Pulse)
+			meet "Oh, a visitor! Come in, come in. Are you warm enough? Have a biscuit." "My grandparents were from SINNOH. They told me of the DRAGONS there every night." "So I went and made friends with some. They are dears. They only look like that." "Now eat up, and then we will be quite dreadful to one another. Yes?"
+			beaten "Oh my! That was over quickly, wasn't it?"
+			won: "Here is my seal, dear. And take a biscuit for each of your POKéMON." ; "Do put on a scarf. It is draughty behind the fifth door."
+			talk after kalos champion: "I told everybody: that is the one who finished the biscuits!"
+			talk "They are all asleep now. Look, that one is dreaming of you."
+			rematch daily, team DRUDDIGON, ALTARIA, DRAGALGE, NOIVERN
+				ask "Back so soon? They have been asking for you. Another round?"
+				beaten "You will spoil them!"
+
+	# ==== the white chamber
+	room Radiant Chamber   ground LAYOUT_KALOS_POKEMON_LEAGUE_RADIANT_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		door @north-door -> room Hall Of Fame
+			closed until kalos champion by DIANTHA "That door is for later. First you and I."
+		trainer DIANTHA diantha @champion, faces down
+			HAWLUCHA (Limber; Poison Jab, Flying Press, Swords Dance, X-Scissor), TYRANTRUM (Strong Jaw; Head Smash, Dragon Claw, Earthquake, Crunch), AURORUS (Refrigerate; Thunder, Blizzard, Reflect, Light Screen), GOURGEIST (Pickup; Trick-or-Treat, Phantom Force, Seed Bomb, Shadow Sneak), GOODRA (Sap Sipper; Focus Blast, Dragon Pulse, Fire Blast, Muddy Water), GARDEVOIR (Synchronize; Thunderbolt, Moonblast, Psychic, Shadow Ball; holding Gardevoirite)
+			meet "{player}. We met in a café, do you remember? I had a feeling then." "In films I know how it ends. I have read the last page." "Here I never know. That is why I love this room more than any stage." "You stood under the flower at GEOSENGE when I could only watch the news." "KALOS wants to thank you. I would rather fight you. Will you allow me?"
+			beaten "And... curtain. Oh, that was beautiful."
+			won: "Look at them. They are out of breath, and they are happy. Yours and mine." ; "I did not hold back. I want you to know that. Not one step." ; "{player}, CHAMPION of KALOS. Come. There is one more room, and it is yours." ; set kalos champion ; black ; warp to Pokémon League Hall Of Fame@7,8
+			talk "I have lines to learn for a new film. I am better at them in here." "It is a story about somebody who loses, and is glad."
+			rematch daily, team HAWLUCHA, TYRANTRUM, AURORUS, GOURGEIST, GOODRA, GARDEVOIR
+				ask "The stage is free, CHAMPION. Shall we play it once more, with another ending?"
+				beaten "The same ending. I would not change a word."
+
+	# ==== the hall of fame, and home
+	room Hall Of Fame   ground LAYOUT_KALOS_POKEMON_LEAGUE_HALL_OF_FAME, music emerald_MUS_HALL_OF_FAME_ROOM
+		scene The names of KALOS   once, on enter, if kalos champion
+			DIANTHA appears at @9,8
+			you walk to @7,6
+			DIANTHA walks to @8,6
+			DIANTHA faces you
+			DIANTHA "This machine has kept every CHAMPION of KALOS, and everybody who fought beside them."
+			DIANTHA "Mine is in there. My hair was dreadful. Nobody will ever change it now."
+			DIANTHA "Put your POKé BALLS down here. One after the other. Let it look at them."
+			you face up
+			sound heal
+			wait 1
+			"One light after the other goes on above your team."
+			sound fanfare victory
+			"{player} and the whole team are written down in the HALL OF FAME!"
+			DIANTHA "There. In a thousand years somebody will read that, and wonder who you were."
+			DIANTHA "And now listen. Can you hear it? No? In LUMIOSE CITY you would hear it."
+			DIANTHA "The professor has shut the whole boulevard. They are all waiting for you."
+			DIANTHA "Go home, CHAMPION. Slowly, please. They have been practising the cheering."
+			black
+			DIANTHA vanishes
+			heal
+			warp to Lumiose City Centrico Plaza@parade-player
+		read @machine
+			"The machine hums. Name after name goes by, and the last one is yours."

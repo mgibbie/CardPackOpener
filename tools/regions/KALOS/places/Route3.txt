@@ -1,0 +1,82 @@
+# Out of the wood and up the terrace: the five part here, the pond lies on the right, and the roofs of the city look over the hedge.
+place Route 3   kind route, ground LAYOUT_KALOS_ROUTE3
+	south -> Santalune Forest, offset 16
+	north -> Santalune City, offset -12
+	mark hedge-bench @17,9 ; mark shore @18,13
+
+	sign @route-sign
+		"ROUTE 3, OUVERT WAY." "Mind the steps. They were here first."
+	sign @city-sign
+		"SANTALUNE CITY. GYM OF THE LEADER VIOLA." "Smile as you enter."
+	read @hedge-bench
+		"From here you see both the pond and the roofs." "The seat is worn on the pond side."
+
+	# ---- the five part at the foot of the steps
+	person SERENA serena#parting @rival, faces left, from letter read, until scene Four ways from here
+		"One moment, {player}."
+	person TIERNO tierno#parting @tierno, faces down, from letter read, until scene Four ways from here
+		"Fresh air! My feet want a song!"
+	person TREVOR trevor#parting @trevor, faces left, from letter read, until scene Four ways from here
+		"The sun is... it is very bright."
+	scene Four ways from here   once, step on @24,36..@26,36, if letter read
+		SHAUNA enters from south to @27,35
+		SHAUNA "Out! I can see the sky again. All of it!"
+		you walk to @friends-part
+		SHAUNA walks to @25,33
+		TIERNO "This is where I turn off. Somebody by the pond has a POKéMON that hops on one leg."
+		TREVOR "I will take the hedges. Nobody ever... ever looks in the hedges."
+		SHAUNA "And I want to see the shops!"
+		SERENA "Then we meet again in LUMIOSE. The professor will be waiting for all of us."
+		SERENA walks to @26,32
+		SERENA "This is for you. A small book, RULES FOR THE ROAD." "You must know all of it, but it is polite to give one."
+		sound item_get
+		"SERENA put RULES FOR THE ROAD in your bag's side pocket. Page one says: LOOK BOTH WAYS."
+		SERENA "In SANTALUNE there is a GYM. VIOLA leads it, and nobody goes on to LUMIOSE without her badge."
+		SERENA "I will have it before supper. Will you?"
+		SHAUNA leaves north
+		TIERNO leaves north
+		TREVOR leaves north
+		SERENA leaves north
+
+	# ---- the trainers
+	trainer BRIDGET schoolgirl @schoolgirl-bridget, faces left, sees 4
+		BIDOOF
+		meet "Our homework is: find somebody stronger." "I think I am done."
+		beaten "Full marks for you."
+		talk "Now I have to write a page about it." "How do you spell CHAMPION?"
+	trainer ELLA child-f @preschooler-ella, faces left, sees 4
+		PICHU
+		meet "Mine is little and I am little!" "So you have to be careful!"
+		beaten "You were careful. A bit."
+		talk "When it grows up I will grow up too." "We shook on it."
+	trainer BRIGHTON schoolboy @schoolboy-brighton, faces right, sees 4
+		PANSAGE, PANSEAR, PANPOUR
+		meet "Grass, fire, water. I have an answer for everything!"
+		beaten "You asked in the wrong order."
+		talk "They share one banana." "That is harder than any fight."
+	trainer OLIVER child-m @preschooler-oliver, faces left, sees 3
+		CATERPIE, AZURILL
+		meet "Stop! You have to say the password!"
+		beaten "That was not the password!"
+		talk "The password is AZURILL." "Do not tell OLIVER. No, wait. I am OLIVER."
+
+	# ---- by the water
+	person old_man_2#angler @pond-view, faces right
+		before cafe talk: "There is a stone on the far bank that shines at noon." "I have looked at it for thirty years. I cannot swim."
+		if Dawn Stone: "That is it! That is the shine!" "Smaller than I thought. So was I, once."
+		then: "On still days a MASQUERAIN writes on the water." "I cannot read its hand."
+	person woman_3#stairs @13,24, faces down
+		before BUG BADGE: "VIOLA took my picture on these steps." "She took forty. I blinked in thirty-nine."
+		if broadcast heard and not weapon stopped: "I came out here to think." "It is the same sky as yesterday, is it not?"
+		then: "Forty pictures, and she gave me the one where I blink." "She says it is the best."
+
+	item Super Potion @super-potion
+	item Dawn Stone @dawn-stone
+	cut @thorn-tree
+	item Revive @revive
+	reach @dawn-stone from @shore needs SURF
+	reach @revive from @shore needs CUT
+
+	wild grass: BIDOOF 20, BUNNELBY 20, FLETCHLING 20, PIDGEY 10, AZURILL 10, BURMY 10, PIKACHU 5, DUNSPARCE 5, POGOROO 10
+	wild water: MASQUERAIN 66, MARILL 34, FLOATOY 15, rare FROAKIE
+	wild rods: MAGIKARP 50, MAGIKARP 50, GOLDEEN 33, GOLDEEN 32, CORPHISH 35, GYARADOS 17, GYARADOS 16, GYARADOS 32, SEAKING 30, CRAWDAUNT 5

@@ -22,8 +22,10 @@ export function dnf(c) {
 	if (c.k === 'or') return c.a.flatMap(dnf);
 	return c.a.map(dnf).reduce((all, d) => all.flatMap(x => d.map(y => [...x, ...y])), [[]]);
 }
+/** Two answers that cannot both be true: the thing and its opposite, or two events of one `only one of` line. */
+const apart = (x, y) => (x.key === y.key ? x.on !== y.on : x.on && y.on && !!x.one && x.one === y.one);
 /** Can both be true at once? */
-export const together = (a, b) => dnf(both(a, b)).some(l => !l.some((x, i) => l.some((y, j) => j > i && x.key === y.key && x.on !== y.on)));
+export const together = (a, b) => dnf(both(a, b)).some(l => !l.some((x, i) => l.some((y, j) => j > i && apart(x, y))));
 /** When a scene waits to be played: not played yet (unless it is one for every time), and its own condition. */
 export const startOf = s => both(s.every ? TRUE : flagIs(s.flag, false), s.cond);
 /** The plain "flag is set" this condition is, or null. */
@@ -83,7 +85,7 @@ export function readCond(ctx, unit, c) {
 		if (ev) {
 			const words = c.toks.slice(start, c.i).map(t => t.v).join(' ');
 			if (ctx.T.items.find(words)) c.fail('W9', `"${words}" is both an event and an item; write "item ${words}"`);
-			ev.asked.push(c.node); return { ...flagIs(ev.flag), event: ev };
+			ev.asked.push(c.node); return { ...flagIs(ev.flag), event: ev, one: ctx.region.only.get(norm(ev.name)) };
 		}
 		const who = c.longest(w => (ctx.trainerNamed(unit, w) ? w : null), 8);
 		if (who) {

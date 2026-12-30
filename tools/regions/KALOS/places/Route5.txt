@@ -1,0 +1,132 @@
+# Versant Road: out of the gate of Lumiose, through the skate park and down the lilac slopes to Camphrier.
+place Route 5   kind route, ground LAYOUT_KALOS_ROUTE5
+	west -> Camphrier Town, offset 10
+	door @lumiose-gate -> Lumiose City South Boulevard West Route 5 Gate@south
+
+	sign @route-sign
+		"ROUTE 5, VERSANT ROAD." "Down the steps: CAMPHRIER TOWN."
+	sign @park-sign
+		"SKATE PARK." "Whoever falls gets up by himself."
+	sign @camphrier-sign
+		"CAMPHRIER TOWN, straight ahead." "The wall is older than the road."
+
+	# ---- KORRINA before the gate, and the LUCARIO that would rather stay
+	person KORRINA korrina @korrina, faces left, until lucario took a liking
+		"One moment! These two are not done looking at you."
+	person CALM LUCARIO LUCARIO#left @lucario-left, faces right, until lucario took a liking
+		"It listens to something nobody else can hear."
+	person KEEN LUCARIO LUCARIO#right @lucario-right, faces up, until lucario took a liking
+		cry LUCARIO ; "It has not taken its eyes off you."
+	scene Two LUCARIO   once, step on @65,7, @66,8, @67,7, until lucario took a liking
+		KORRINA !
+		KORRINA faces you
+		KORRINA "Sorry! Did we block the gate?" "I am KORRINA. The wheels are mine, the manners are not."
+		cry LUCARIO
+		KEEN LUCARIO heart
+		KORRINA "Well, look at that!" "It reads the aura of people. It has never done that for a stranger."
+		KORRINA "The two of them grew up together and quarrel over everything. Even over you, it seems."
+		ask "KORRINA laughs. Do you like it too?"
+			yes: KEEN LUCARIO jumps ; KORRINA "Oh dear. Now it will be dreaming all the way home."
+			no: KEEN LUCARIO ... ; KORRINA "Do not mind him. He sulks, and then he trains twice as hard."
+		KORRINA "We live by the sea, in SHALOUR. If you come that far, bring that aura along."
+		you walk to @64,8
+		KORRINA "New wheels in LUMIOSE first. Come on, you two!"
+		set lucario took a liking
+		KORRINA leaves by @lumiose-gate
+		CALM LUCARIO leaves by @lumiose-gate
+		KEEN LUCARIO leaves by @lumiose-gate
+
+	# ---- TIERNO and TREVOR above the town
+	person TIERNO tierno @tierno, faces right, until flute won
+		if not TIERNO#route5 beaten: "Hey hey! I am trying a step for two claws and a tail." "I will show you before you reach the town."
+		then: "One, two, and snap! No. One, two..." "It wants to lead. So do I."
+	person TREVOR trevor @trevor, faces left, until flute won
+		if caught 60: "Your POKéDEX is... so full." "Mine has a nice cover."
+		then: "I write down where, when, and what the weather was." "The weather is the hard part."
+	scene TIERNO dances   once, step on @3,30..@3,33, until flute won
+		TIERNO runs beside you
+		TIERNO "Hey hey, not so fast! You have not seen it dance!"
+		TIERNO "I looked for a partner with rhythm, and look what pinched me in the toe!"
+		battle TIERNO#route5 (CORPHISH)
+			beaten "It lost the beat, but what a beat!"
+		heal
+		TREVOR runs beside you
+		TREVOR "I... I saw it all. May I compare our pages? It will not take long."
+		if caught 60: TREVOR "Oh. Oh my. Please, never show me that again."
+		else: TREVOR "I am ahead! A little. I had a lot of free time."
+		TREVOR "This was in the grass up there. Things that live in trees come down for it."
+		give Honey "Spread it when the grass is too quiet."
+		TIERNO "CAMPHRIER is just ahead. They say there is a castle with nothing in it. I love it already!"
+		TIERNO goes home
+		TREVOR goes home
+
+	# ---- the trainers, from the gate down to the town
+	trainer WINNIE skater-f @roller-skater-winnie, faces left, sees 4
+		BUNNELBY, SKIDDO
+		meet "I cannot stop! Fight me while I roll!"
+		beaten "That stopped me."
+		talk "The trick is to fall on the soft side." "I have not found it yet."
+	trainer FLORIN skater-m @roller-skater-florin, faces down, sees 2
+		DODUO
+		meet "Two heads, two legs, no brakes!"
+		beaten "Both heads say it was my fault."
+		talk "DODUO beats me down the ramp every time." "And it takes the stairs."
+	trainer HEIKE backpacker @backpacker-heike, faces left, sees 4
+		SENTRET
+		meet "I have carried this bag up here. I will not be passed by for nothing!"
+		beaten "The bag feels heavier now."
+		talk "SENTRET stands on its tail and tells me what is behind the hill." "Mostly another hill."
+	trainer HAMISH star-m @rising-star-hamish, faces down, sees 3
+		KADABRA
+		meet "It bent my last spoon to say that you were coming."
+		beaten "It knew that too. It might have told me."
+		talk "I eat soup with a fork these days."
+	trainer ANTHONY youngster @youngster-anthony, faces left, sees 4
+		CARVANHA, PANCHAM
+		meet "One bites and one glares. Pick your side!"
+		beaten "They are doing it to me now!"
+		talk "CARVANHA lives in our bath." "Nobody in our house takes baths."
+	trainer KEITA youngster#keita @youngster-keita, faces down, sees 2
+		PANSAGE
+		meet "You came down my steps! Everybody who does has to fight."
+		beaten "All right, all right. They are everybody's steps."
+		talk "Chew a leaf from PANSAGE's head and you feel better." "It did not like that I tried."
+	trainer FAITH & JOY little_girl & little_girl#joy @twin-faith & @twin-joy, faces down, sees 3, class Twins
+		PLUSLE & MINUN
+		meet "She is the plus." & "And she is the minus."
+		beaten "Then we make nothing!" & "That is only sums."
+		talk "There is something round under the grass here." & "We were going to say so. After the fight."
+	trainer TYSON star-m#tyson @rising-star-tyson, faces right, sees 4
+		BIDOOF, ODDISH
+		meet "Nobody takes my team seriously. Will you?"
+		beaten "You did! Thank you. Ouch."
+		talk "BIDOOF chewed through a fence for me." "It was not the fence I meant."
+
+	# ---- people by the way
+	person fisher#pond @58,31, faces down
+		before weapon stopped: "Not one bite since the morning." "The water is good company, so I stay."
+		then: "The ground shook, and the whole pond stood up." "Then it lay down again. Still no bite."
+	person woman_3#slope @34,28, faces up
+		before power back: "The slope is at its best this week." "I have said so for eleven weeks."
+		before kalos champion: "At night you could not tell where LUMIOSE was." "Now it shines right up to the lilac."
+		then: "You are in the paper, between the weather and the lilac."
+
+	# ---- things
+	item TM Hone Claws @tm01
+	item Super Potion @super-potion-1
+	item Super Potion#shelf @super-potion-2
+	item X Attack @x-attack
+	item Great Ball @great-ball
+	hidden Paralyze Heal @hidden-paralyze-heal
+	hidden Super Potion#rock @hidden-super-potion
+	berry Oran @oran-berry
+
+	# ---- the thorn bushes round the Sharp Beak
+	cut @28,6
+	cut @27,5
+	cut @29,5
+	cut @28,4
+	item Sharp Beak @sharp-beak
+	reach @sharp-beak from @before-the-gate needs CUT
+
+	wild grass: BUNNELBY 40, SKIDDO 40, FURFROU 30, PANCHAM 30, DODUO 20, GULPIN 20, KITLING 18, AVEDEN 14, ABRA 10, PLUSLE 10, MINUN 10, SCRAGGY 5

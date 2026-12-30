@@ -47,7 +47,7 @@ export function startNpcTrade(trade, talker) {
 		dialog.open(own(trade, 'done') || `How's ${trade.nickname || monName(trade.give)} doing?\n\nI'm glad we traded.`);
 		return;
 	}
-	dialog.open(own(trade, 'ask') || `I have a ${monName(trade.give)}.\n\nWould you trade me your ${monName(trade.want)} for it?`, () => {
+	dialog.open(own(trade, 'ask') || `I have a ${monName(trade.give)}.\n\nWould you trade me ${Trades.wantsAny(trade) ? 'any POKeMON of yours' : `your ${monName(trade.want)}`} for it?`, () => {
 		tradeMenu.open = true; tradeMenu.trade = trade; tradeMenu.idx = 0;
 		tradeMenu.flash = null; tradeMenu.talker = talker || null;
 	});
@@ -60,7 +60,7 @@ export function npcTradeKey(k) {
 	if (k !== 'z' && k !== 'Enter') return;
 	const given = S.party[tradeMenu.idx];
 	if (!given || !t) return;
-	if (given.speciesId !== t.want) {
+	if (!Trades.accepts(t, given)) {
 		tradeMenu.flash = `That's not a ${monName(t.want)}!`;
 		return;
 	}
@@ -74,8 +74,8 @@ export function npcTradeKey(k) {
 	Dex.markSeen(got.speciesId); Dex.markCaught(got.speciesId); dexMilestoneCheck();
 	Story.setFlag(Trades.flagFor(t.key));
 	tradeMenu.open = false;
-	dialog.open(`You traded your ${monName(t.want)} for ${got.name}!\n\n${own(t, 'done') || 'Thanks — take good care of it!'}`);
-	hud.textContent = `Traded ${monName(t.want)} for ${got.name} (Lv${got.level}).`;
+	dialog.open(`You traded your ${monName(given.speciesId)} for ${got.name}!\n\n${own(t, 'done') || 'Thanks — take good care of it!'}`);
+	hud.textContent = `Traded ${monName(given.speciesId)} for ${got.name} (Lv${got.level}).`;
 }
 export function drawNpcTrade(W, H) {
 	const u = H / 480;

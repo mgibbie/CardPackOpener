@@ -1,0 +1,240 @@
+# A town of wood and mushrooms round a pond. VALERIE's dolls' house, three factory hands who are not allowed in, and a gate that waits for POKé BALLS.
+place Laverre City   kind city, ground LAYOUT_KALOS_LAVERRE_CITY
+	badge FAIRY BADGE
+	fly @fly-landing
+	south -> Route 14, offset -2
+	north -> Poké Ball Factory, offset 10
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Protein, Iron, Calcium, Zinc, Carbos, HP Up")
+		use bonding(@by-the-table-west, right, Repel)
+		person woman_1#center @by-the-table-east, faces up
+			before factory free: "I wanted one POKé BALL. One!" "The clerk looked at me as if I had asked for the moon."
+			then: "I have a POKé BALL now." "I keep it in a drawer. It is for best."
+		person ranger-m#center @9,5, faces left
+			"Have you been in the old house on ROUTE 14?" "I patrol there. I patrol AROUND there."
+	door @boutique-door -> room Boutique
+	door @healing-cafe-door -> room Healing Cafe
+	door @ribbon-house-door -> room Ribbon House
+	door @east-house-door -> room East House
+	door @fan-club-door -> room Fan Club
+	door @gym-door -> room Gym
+	door @route-15-gate -> room Route 15 Gate@west   closed until factory free by MILO "Nobody goes out by this gate without POKé BALLS in the shop." "It is the rule. ROUTE 15 is rough."
+	mark old-tree @9,14
+
+	sign @town-sign
+		"LAVERRE CITY." "Older than its oldest tree."
+	sign @gym-sign
+		"LAVERRE CITY GYM. LEADER: VALERIE." "Fairies, and very fine sleeves."
+	sign @healing-cafe-sign
+		"HEALING CAFé." "A cup for you, a rest for them."
+	sign @route-15-sign
+		"EAST GATE. ROUTE 15, the BRUN WAY." "DENDEMILLE is at its other end."
+	sign @factory-sign
+		"NORTH: the POKé BALL FACTORY." "Visitors are welcome. Fingers are not."
+	sign @boutique-sign
+		"BOUTIQUE. Black, dark black, and lace."
+	read @old-tree
+		"The tree is fifteen hundred years old." "It has a gym inside, and has not noticed."
+	read @fishing-place
+		"A flat stone at the edge of the pond." "Many people have sat here a long time."
+	read @islet
+		"A little island, all mushrooms." "Something has bitten a piece out of one."
+
+	# ---- the road to the factory: shut until SHAUNA and TREVOR come with the news
+	shut @25,1..@27,1, back down, until factory news by BASTIEN "The factory is shut. We work there, and nobody lets us in." "So nobody else goes in. That is fair."
+	person BASTIEN worker_m#hand @n-way-shut, faces down, until factory news
+		"The factory is shut. We work there, and nobody lets us in." "So nobody else goes in. That is fair."
+	person worker_f#hand @n-way-shut-west, faces down, until factory news
+		"People in red suits came with a paper." "It said HOLIDAY. We did not ask for a holiday."
+	person worker_m#hand-two @n-way-shut-east, faces down, until factory news
+		"I paint the red halves." "Do you know how many white balls there will be if I am not there?"
+
+	# ---- the gate in the east
+	person MILO worker_m#gate @gate-man, faces right
+		before factory free: "No POKé BALLS in the shop, no way through my gate." "The factory is late. The factory was never late."
+		if not tiny doll given and (FLABEBE in the party or JOLTIK in the party or DEDENNE in the party or KLEFKI in the party or DIGLETT in the party or BUDEW in the party or COMBEE in the party or CATERPIE in the party or WEEDLE in the party or PICHU in the party or CLEFFA in the party or AZURILL in the party or SPRITZEE in the party or SCATTERBUG in the party or FLETCHLING in the party or ROTOM in the party): "Oh! Look how SMALL that one is! It would fit in my thermos!" ; give Poke Doll "Here. It is taller than your friend." ; set tiny doll given
+		if tiny doll given: "All day I open a gate that is four metres high." "Small things do me good."
+		then: "The gate is open. The shop has POKé BALLS again." "Bring me something really small one day. A foot at most."
+
+	# ---- SHAUNA and TREVOR, the moment you leave the gym with the badge
+	scene News from the factory   once, on enter by @gym-door, if FAIRY BADGE, until factory news
+		SHAUNA enters from south to @12,17
+		TREVOR enters from south to @11,17
+		SHAUNA "There you are! And you have the badge! I knew it, I told TREVOR."
+		TREVOR "We... we wanted to see how POKé BALLS are made." "The gate was open. And then it was not."
+		SHAUNA "There are people in red suits inside, and the workers are standing in the road!"
+		TREVOR "Every shop in KALOS gets its balls from there." "If they stay in, nobody will catch anything. Anywhere."
+		SHAUNA "So we are going to look. TREVOR says he is not. He is."
+		TREVOR "I... I have told the men in the road that you will see to it."
+		set factory news
+		SHAUNA "It is the road in the north. Come on, TREVOR!"
+		SHAUNA and TREVOR leave south
+
+	# ---- people of the town
+	person hex#gengar @hex-maniac-gengarite, faces right
+		before kalos champion: "You see me? Most people walk straight through." "There is a stone I keep for somebody who is not afraid of anything."
+		once: "Now you have looked at the worst of KALOS, and you still sleep at night." "Then this can come out of my sleeve." ; give Gengarite "Feed it a GENGAR. Not by hand."
+		then: "My sleeve is so light now." "Sometimes at night it still laughs."
+	person super_nerd#ex-flare @ex-flare-dusk-stone, faces down
+		before factory free: "You did not see me. Red? No, I never wear red." "Not since Tuesday."
+		once: "You threw them out of the factory. Good." "I was one of them. It cost five million to join, and they kept my umbrella." ; give Dusk Stone "It was in the pocket of the suit."
+		before weapon stopped: "They talk a great deal about a beautiful world." "Nobody ever told me who would live in it."
+		then: "I read it in the paper with my hand before my eyes." "I might have been down there."
+	person child-f#huge @girl-huge-pokemon, faces down
+		if not huge doll given and (ONIX in the party or STEELIX in the party or WAILORD in the party or GYARADOS in the party or MILOTIC in the party or ARBOK in the party or DRAGONAIR in the party or SERPERIOR in the party or KYOGRE in the party or LUGIA in the party or RAYQUAZA in the party or XERNEAS in the party or YVELTAL in the party or HO-OH in the party or DIALGA in the party or PALKIA in the party): "It is BIGGER THAN OUR HOUSE! Can it look in at my window?" ; give Poke Doll "It wants to live with a giant. Take care of it." ; set huge doll given
+		if huge doll given: "I am going to be three metres tall." "I have started already."
+		then: "I like them HUGE. Three metres and up." "Have you got one? A long one counts."
+	person youngster_frlg#mill @youngster-tm41, faces right
+		once: "Do you know what my brother does? He says my name till I hit him." "Then he says: you hit me. It is a move! I wrote it down." ; give TM Torment "Use it on somebody else's brother."
+		then: "Two can play at that." "Now he is the one who gets sent to bed."
+	person old_woman#mushrooms @old-woman, faces right
+		before weapon stopped: "In my youth you could sit under that mushroom in the rain." "Now you can hang washing under it."
+		then: "The day that thing went up in GEOSENGE the mushrooms all closed." "I did not know they could."
+	person little_boy#pond @pond-child, faces left
+		before FAIRY BADGE: "I threw a stone into the pond and it came back." "It was a wet stone. So it was in there!"
+		then: "VALERIE came by. She walks so softly that the pond does not notice."
+	person woman_3#shopper @shopper, faces right
+		before factory free: "I asked the lady in the boutique for something cheerful." "She offered me dark grey."
+		then: "The trucks go by my window again." "One lost a ball. It rolled all the way to the pond."
+	person old_man_1#bridge @29,16, faces down
+		"The planks were laid for people with small feet." "Go over it slowly, and it does not complain."
+	person mom#north @34,7, paces 2
+		before factory news: "My husband works at the factory. He is home all day now." "Please do something."
+		before broadcast heard: "He is back at work. He paints the red halves." "It is so quiet. I am so happy."
+		before weapon stopped: "We heard the voice, right in the kitchen." "He went to work all the same. Balls will be needed, he said."
+		then: "My husband sends you his regards, and a ball with a smile on it." "He was not supposed to paint the smile."
+
+	# ---- things
+	item Ether @ether
+	item Medichamite @medichamite, from ring stronger
+	hidden Ultra Ball @well-ultra-ball
+	hidden Ultra Ball#yard @well-ultra-ball-2
+	hidden Leaf Stone @hidden-leaf-stone
+	hidden Tiny Mushroom @hidden-tiny-mushroom
+	reach @medichamite from @fly-landing
+
+	# the engine reads the ten places in order: 1-2 Old Rod, 3-5 Good Rod, 6-10 Super Rod
+	wild rods: POLIWAG 50, POLIWAG 50, BASCULIN 35, BASCULIN 35, POLIWHIRL 30, POLIWHIRL 30, POLIWHIRL 25, BASCULIN 15, BASCULIN 10, BRAILIP 20
+
+	# ============ black, dark black, and lace
+	room Boutique   ground LAYOUT_KALOS_ROOM_BOUTIQUE
+		mark dark-shelf @5,2
+		person woman_2#seller @seller, faces down
+			sells Silk Scarf 9800, Black Glasses 9800, Pink Bow 9800
+		person beauty#customer @customer, faces up
+			before FAIRY BADGE: "VALERIE draws half of what hangs here." "The other half is what she threw away."
+			then: "Did she sew the badge on for you?" "She does that for the ones she likes."
+		read @mirror "You look good in black." "Everybody does, in this light."
+		read @cabin "The curtain is drawn." "Somebody in there is counting buttons."
+		read @dark-shelf "Frills, sorted by size." "The largest box says: FOR FUNERALS OR FUN."
+
+	# ============ a cup for you, a rest for them
+	room Healing Cafe   ground LAYOUT_KALOS_ROOM_CAFE
+		person woman_1#cafe @seller, faces down
+			if money 250:
+				ask "One cup of mushroom tea is 250, and your POKéMON lie down in the back. Shall I?"
+					yes: take money 250 ; heal "They are up again. One of them has eaten the cushion."
+					no: "Sit anyway. The chairs are free."
+			then: "The tea is 250. For a glass of water you need nothing at all."
+		person old_man_2#guest @guest-2, faces left
+			before factory free: "Every noon the factory hands sat there. Eleven soups." "Now they stand in a road and I hear myself chew."
+			then: "They are back. Eleven soups and a great noise." "I should have enjoyed the quiet."
+		person furisode#guest @guest-4, faces right
+			before FAIRY BADGE: "The sleeves are the hard part." "I have dipped mine in the tea four times today."
+			then: "You won against her? In THOSE trousers?" "She must have liked your heart."
+		read @slate "TODAY: mushroom tea." "TOMORROW: the same tea, a day older."
+
+	# ============ the ribbon
+	room Ribbon House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		person woman_3#ribbon @person-by-the-stove, faces right
+			if laverre ribbon tied: "The ribbon still sits straight." "So it has not been lazy."
+			if friendship 200: "Let me see the one that walks in front. Oh, how hard it has worked!" "Hold still, you." ; sound item_get ; "She ties a small green ribbon round its neck. It says: FOR EFFORT." ; set laverre ribbon tied
+			then: "I have a ribbon for one that has given its best." "Yours is still saving a little for later. I can see it."
+		person old_man_1#ribbon @person-at-the-table, faces up
+			"She cuts, I roll." "We have been married for forty-one kilometres of ribbon."
+		read @books "KNOTS. MORE KNOTS." "HOW TO UNDO A KNOT, unread."
+
+	# ============ three voices, one song
+	room East House   ground LAYOUT_KALOS_ROOM_HOUSE
+		person IVY lass_frlg#grass @by-the-table, faces right
+			"We are three sisters, and we fight in one voice. I am the green part." "Is there a grass one with you that would like to learn it?" ; teaches Grass Pledge
+		person ASH woman_2#fire @second-seat, faces left
+			"Fire comes in on the second beat." "Bring me the one that began with a small flame." ; teaches Fire Pledge
+		person MARINA woman_1#water @by-the-books, faces down
+			"I hold the low note. Water always finds the low note." "Shall yours sing along?" ; teaches Water Pledge
+		person little_boy#east @by-the-door, faces left
+			"They sing all day." "I asked for a brother. I got a third voice."
+		read @long-table "Three cups, three notebooks." "On all three it says: IVY COMES IN TOO EARLY."
+
+	# ============ the Fan Club
+	room Fan Club   ground LAYOUT_KALOS_ROOM_PARLOUR
+		person old_man_2#chair @host, faces down
+			if friendship 200: "Look how yours keeps looking back to see if you are there!" "Membership is for life. You are in it already."
+			if friendship 100: "It trusts you. It would eat out of your hand." "Give it another month and it will eat out of your pocket."
+			then: "It is not sure of you yet. Walk with it. Talk to it." "Say something nice about its feet."
+		person fan-f#club @guest, faces down
+			before kalos champion: "I voted for SLURPUFF. We all vote for our own." "So every year everybody wins."
+			then: "You have taken over DIANTHA's chair? Then you may vote twice." "It will change nothing."
+		person fan-m#club @by-the-window, faces right
+			"My LICKITUNG licked the window from outside." "It was I who had to come in and say so."
+		read @books "CLUB MINUTES, VOLUME 31." "Everybody showed pictures. It got late."
+
+	# ============ the gate house to the east
+	room Route 15 Gate   ground LAYOUT_KALOS_ROOM_GATE_WE
+		door @east -> Route 15@laverre-gate
+		person policeman#gate @guard, faces down
+			before broadcast heard: "ROUTE 15 used to be a village." "The leaves have not noticed that everybody left."
+			before weapon stopped: "They say to stay in the house. This is a gate house." "So I am doing it right."
+			then: "Good day! Mind the punks in the old hotel." "They mind nobody."
+		person hiker#gate @traveller, faces up
+			"I came over from DENDEMILLE with cold feet." "Now I have warm feet, and cannot think why I would go back."
+		read @weather-board "LAVERRE: mist. ROUTE 15: leaves." "DENDEMILLE: bring a coat."
+
+	# ============ the dolls' house
+	room Gym   ground LAYOUT_KALOS_LAVERRE_CITY_GYM
+		door @pad-a1 -> room Gym@pad-a2
+		door @pad-b1 -> room Gym@pad-b2
+		door @pad-c1 -> room Gym@pad-c2
+		door @pad-d1 -> room Gym@pad-d2
+		door @pad-e1 -> room Gym@pad-e2
+		door @pad-f1 -> room Gym@pad-f2
+		door @pad-g1 -> room Gym@pad-g2
+		door @pad-h1 -> room Gym@pad-h2
+		mark doll-table @25,28 ; mark doll-bed @5,17 ; mark doll-bath @32,17 ; mark doll-shelf @24,32
+
+		guide @gym-guide, faces left
+			before badge: "Welcome to the dolls' house! There are no stairs, only golden panels." "Each one goes to another room, and back. So nobody is lost for long."
+			after badge: "You found the last room! I have worked here for six years." "I have only ever seen the hall."
+		read @doll-table "A tea table for giants, or for dolls." "The cake is painted plaster."
+		read @doll-shelf "Cups as large as buckets." "They have been dusted this morning."
+		read @doll-bed "A bed with nine pillows." "Under the lowest one lies a pea."
+		read @doll-bath "The bathtub is full of buttons."
+
+		trainer KALI furisode#kali @furisode-girl-kali, faces right, sees 4
+			DEDENNE, AZUMARILL
+			meet "You came by the panel in the hall! Everybody takes that one!"
+			beaten "And everybody else goes back again."
+			talk "I polish the panels. Gold shows every shoe."
+		trainer BLOSSOM furisode#blossom @furisode-girl-blossom, faces down
+			KLEFKI, KIRLIA, GRANBULL
+			meet "Ssh! The dolls are asleep. Let us fight on tiptoe."
+			beaten "That was not on tiptoe!"
+			talk "KLEFKI has the keys to all nine rooms." "There are no doors. Do not tell it."
+		trainer KATHERINE furisode#katherine @furisode-girl-katherine, faces up
+			SLURPUFF
+			meet "This is the kitchen. Whoever comes in gets whisked!"
+			beaten "All my cream has gone flat."
+			talk "One more panel, and you stand before her." "Straighten your collar."
+		trainer LINNEA furisode#linnea @furisode-girl-linnea, faces left
+			AROMATISSE
+			meet "Nobody ever comes to my room. It is not on the way to anything!"
+			beaten "Still, it was nice to have a visitor."
+			talk "People only find me by mistake." "The best things are found by mistake."
+
+		leader VALERIE valerie @valerie, faces down
+			MAWILE (Hyper Cutter; Feint Attack, Crunch, Iron Defense), MR. MIME (Soundproof; Light Screen, Reflect, Psychic, Dazzling Gleam), SYLVEON (Cute Charm; Dazzling Gleam, Quick Attack, Swift, Charm)
+			meet "Oh. Is it a guest, or is it a draught? You are so quiet." "I sew what POKéMON would wear if they wished to. They never tell me; I have to look." "Let me look at yours. Closely, please."
+			beaten "How they moved! I shall need a new pencil."
+			won: "This badge is the shape of a wing. I drew it on a rainy day in JOHTO." ; badge ; give TM Dazzling Gleam "It is light, cut very fine. Do not look into it."
+			talk "I came from JOHTO with one needle and a trunk of cloth." "The needle is still the same."

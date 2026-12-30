@@ -134,8 +134,11 @@ async function play(ops, { each = null, turns = 400, dt = 0.1, talker = null } =
 	const shut = () => { trainerCard.open = false; trainerCard.page = 0; };
 	A(TABLE.length > 0 && TABLE.every(r => r.open === false), 'no region of the table is open', TABLE.map(r => [r.region, r.open]));
 	const index = JSON.parse(fs.readFileSync(path.join(D, 'map_index.json'), 'utf8'));
-	const lost = TABLE.flatMap(r => [r.arrive, ...(r.fly || [])].filter(p => p && !index[p.map]).map(p => p.map));
-	A(!lost.length && TABLE.every(r => index[r.arrive.map] === r.arrive.file), 'every place it names is there', lost);
+	// a shut region may be written before its maps are in the data folder: then not ONE of them is there (kalos_story_test holds
+	// the row of KALOS against the region as it compiles). Half of a region is always a fault, and so is an open one without maps
+	const waits = r => !r.open && !Object.keys(index).some(m => m.startsWith(`MAP_${r.region}_`)), landed = TABLE.filter(r => !waits(r));
+	const lost = landed.flatMap(r => [r.arrive, ...(r.fly || [])].filter(p => p && !index[p.map]).map(p => p.map));
+	A(landed.length > 0 && !lost.length && landed.every(r => index[r.arrive.map] === r.arrive.file), `every place it names is there${landed.length < TABLE.length ? ` (still to land: ${TABLE.filter(waits).map(r => r.region)})` : ''}`, lost);
 	A(Regions.EXTRA_REGIONS.length === TABLE.length && tableAsked.length === 2 && tableAsked.every(o => o?.signal), 'the boot asks for the table again when the line drops, and no request can hang it for good', { listed: Regions.EXTRA_REGIONS.length, asked: tableAsked.length });
 	A(Regions.EXTRA_REGIONS.length === TABLE.length && !Regions.badgePages().length && Fly.REGION_ORDER.join() === 'kanto,sevii,johto,johkanto,hoenn,sinnoh' && !TABLE.some(r => Sail.captainAt(r.arrive.map)), 'so nobody sees one: no page of badges, no fly page, no sailing', [Regions.badgePages(), Fly.REGION_ORDER]);
 	trainerCard.page = 0; card('ArrowRight', 1); card('ArrowRight', 0); shut();

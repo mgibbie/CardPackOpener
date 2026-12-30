@@ -1,0 +1,349 @@
+# The lower rim of the wheel, east half: the gate of Route 4, the professor's lab, Café Soleil, the CENTER where FLY lands.
+place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_SOUTH_BOULEVARD_EAST, section Lumiose City
+	fly @fly-landing
+	north-2 -> Lumiose City Jaune Plaza, offset 56
+	west -> Lumiose City South Boulevard West, offset 0
+	north -> Lumiose City Vernal Avenue, offset -8
+	door @sycamores-lab-door -> room Sycamores Lab 1F
+	door @coiffure-clips-door -> room Coiffure Clips
+	door @cafe-soleil-door -> room Cafe Soleil
+	door @route-4-gate -> room Route 4 Gate@north
+
+	# ---- signs
+	sign @south-boulevard-sign "SOUTH BOULEVARD. The road bends." "Follow it and you come back to where you began."
+	sign @lumi-cab-sign "LUMI CAB. 710 a ride, to any plaza." "The bill comes before the ride."
+	sign @center-sign "POKéMON CENTER, SOUTH." "Second counter: TECHNICAL MACHINES."
+	sign @vert-plaza-sign "VERT PLAZA. The green stone is one of five."
+	sign @lab-sign "SYCAMORE POKéMON LAB. Three floors." "If he does not answer, try again. He is reading."
+	sign @route-4-sign "ROUTE 4, to SANTALUNE CITY." "Please do not pick the hedges."
+	sign @gogoat-shuttle-sign "GOGOAT SHUTTLE. 200 a ride." "GOGOAT knows the way. Do not steer."
+	read @vert-obelisk
+		"A tall green stone. It is smooth up to the height of a child."
+		"Above that it is rough."
+
+	# ---- the way to JAUNE PLAZA: no light, no way
+	shut @70,1..@73,1, back down, until power back by ARMAND "No light up there, so the shutter stays down." "Not one lamp, all the way to the canal."
+	person ARMAND sinnoh_policeman#shutter @71,2, faces down, until power back
+		"The whole north of LUMIOSE went dark, and the shutters came down by themselves."
+		"They want light to go up again. So do I. I have stood here for days."
+
+	# ---- SINA and DEXIO bring you in from the gate
+	person SINA sina#gate @sina, faces right, until professor beaten
+		"The lab is the grand old house to the left of the green stone." "He forgets to eat. Please hurry."
+	person DEXIO dexio#gate @dexio, faces left, until professor beaten
+		"Three floors, and he is always on the top one." "Mind the books on the stairs."
+	scene Two at the gate   once, on enter by @route-4-gate, until professor beaten
+		DEXIO "This is it. LUMIOSE CITY."
+		SINA "Well, half of it. The other half has no light."
+		SINA "This street runs round the whole city like the rim of a wheel. PRISM TOWER is the hub."
+		DEXIO "The professor waits in his lab. Go left, past the green stone. It is the house with the big door."
+		SINA "He has read your name aloud all week." "Do let him win one round."
+		DEXIO "SINA!"
+
+	# ---- LOOKER's call
+	scene The call at the south gate   once, on enter, after ring stronger, until looker calls
+		sound ui_select
+		"Your HOLO CASTER rings. A man in a long coat looks over his shoulder."
+		"LOOKER: Psst. Is this the CHAMPION? Do not say yes. Cough."
+		"LOOKER: Good. That was a good cough."
+		"LOOKER: I have opened a bureau in this city, and I need you."
+		"LOOKER: It is off ROUGE PLAZA, in the side street. Tell nobody."
+		"LOOKER: There is a sign on the door. The picture goes out."
+		set looker calls
+
+	# ---- the cab and the GOGOAT
+	person REMI cab-man-2#cab @cab-driver, faces down
+		if money 710 and not power back:
+			"Half my city is dark, so I have half a map."
+			ask "I can take you to BLEU PLAZA. That is 710. Get in?"
+				yes: take money 710 ; "Hold on to your hat!" ; warp to Lumiose City South Boulevard West@cab-stand
+				no: "It is not far on foot. I should not say so."
+		if power back and money 710:
+			choose "Where to? It is 710, wherever it is." BLEU PLAZA, MAGENTA PLAZA, JAUNE PLAZA, The station, The hotel, Nowhere
+				BLEU PLAZA: take money 710 ; "Hold on to your hat!" ; warp to Lumiose City South Boulevard West@cab-stand
+				MAGENTA PLAZA: take money 710 ; "I know a short cut!" ; warp to Lumiose City Magenta Plaza@cab-stand
+				JAUNE PLAZA: take money 710 ; "Over the canal we go!" ; warp to Lumiose City Jaune Plaza@cab-stand
+				The station: take money 710 ; "Catching a train? We shall see." ; warp to Lumiose City North Boulevard West@cab-stand
+				The hotel: take money 710 ; "Very grand. Wipe your shoes." ; warp to Lumiose City North Boulevard East@cab-stand
+				Nowhere: "Then I will read my paper."
+				leave: "Then I will read my paper."
+		then: "710 is the fare, and you have not got it." "Walking is free. So is looking at my cab."
+	scene REMI settles the bill   once, talk to REMI, if power back and not money 710
+		REMI "No 710? Hm." "Some drivers call the police. I call my POKéMON."
+		battle REMI#bill (PIDGEOTTO, RATICATE)
+			beaten "Well driven! Well fought, I mean."
+		heal
+		REMI "Keep what you have won. It will pay for the next ride."
+	person ODETTE woman_1#gogoat @gogoat-keeper, faces up
+		if money 200 and not power back:
+			"GOGOAT will not go into the dark. He has more sense than I."
+			ask "He goes along the boulevard for 200. To BLEU PLAZA?"
+				yes: take money 200 ; cry GOGOAT ; "GOGOAT sets off before you have sat down." ; warp to Lumiose City South Boulevard West@27,14
+				no: "Then only pat him. Behind the horns."
+		if power back and money 200:
+			choose "Take hold of the horns and he feels where you want to go. 200, please." PRISM TOWER, VERNAL AVENUE, ESTIVAL AVENUE, AUTUMNAL AVENUE, HIBERNAL AVENUE, ROUGE PLAZA, Not today
+				PRISM TOWER: take money 200 ; cry GOGOAT ; "Off he goes, at a trot." ; warp to Lumiose City Centrico Plaza@17,19
+				VERNAL AVENUE: take money 200 ; cry GOGOAT ; "Off he goes, at a trot." ; warp to Lumiose City Vernal Avenue@16,14
+				ESTIVAL AVENUE: take money 200 ; cry GOGOAT ; "Off he goes, at a trot." ; warp to Lumiose City Estival Avenue@14,24
+				AUTUMNAL AVENUE: take money 200 ; cry GOGOAT ; "Off he goes, at a trot." ; warp to Lumiose City Autumnal Avenue@16,16
+				HIBERNAL AVENUE: take money 200 ; cry GOGOAT ; "Off he goes, at a trot." ; warp to Lumiose City Hibernal Avenue@15,16
+				ROUGE PLAZA: take money 200 ; cry GOGOAT ; "Off he goes, at a trot." ; warp to Lumiose City Rouge Plaza@20,14
+				Not today: "He does not mind. He has hay."
+				leave: "He does not mind. He has hay."
+		then: "A ride is 200. He eats most of it."
+	person GOGOAT GOGOAT @78,15, faces down
+		cry GOGOAT ; "GOGOAT chews. It has the look of someone who knows every street."
+
+	# ---- the people of the boulevard
+	person BLANDINE woman_2#soleil @woman-at-the-cafe, faces up
+		before cafe talk: "DIANTHA is in there. DIANTHA, of the films!" "I have walked past the window eleven times."
+		before kalos champion: "I got her name on a napkin." "Then I wiped my mouth with it."
+		then: "So the film star was the CHAMPION all along." "And you beat her. Would you sign a napkin?"
+	person NINON little_girl#vert @girl-at-the-obelisk, faces up
+		"If you put your ear to the stone, you hear the traffic."
+		"If you take it away, you hear it too."
+	person LOU skater-m#start @skater-running-start, looks around
+		once: "The RUNNING START! Three quick steps, then let the wheels do it." "I will show you. Watch my feet, not my face."
+		if roller skates: "I see RINKA has been at your shoes." "Three steps, then roll. VERT PLAZA is the place for it."
+		then: "Three quick steps and roll." "The hard part is the wall."
+	person man#pond @man-at-the-pond, faces up
+		before power back: "The fountain still runs. Somebody forgot to tell it."
+		then: "At night the tower stands in the water upside down." "I like that one better. No queue."
+	person backpacker#route-4 @man-from-route-4, faces left
+		before cafe talk: "I came through the gardens. The bees looked at me first, then at my jam."
+		before weapon stopped: "ROUTE 5 is hills and skaters." "I stay on this side, with my jam."
+		then: "I felt the ground shake as far as here." "The jam is safe."
+	person SYLVIE woman_3#hair @woman-with-new-hair, faces down
+		before red cafe talk: "Do you see anything different? Look closely." "Closer. It is half as long as it was!"
+		before kalos champion: "Red was the colour of the season." "Now everybody dyes it back, and quickly."
+		then: "I asked for the CHAMPION's cut." "It turns out that it is a cap."
+	person boy#vernal @boy-of-vernal-avenue, faces down
+		before power back: "The shutter at the far end is down, so I cannot get to the tower." "I live behind it."
+		then: "I live by the tower. My room is never dark now." "I sleep with a sock over my eyes."
+	person lass#boulevard @lass, faces right
+		before weapon risen: "I walked round the whole boulevard once." "I ended here. I wanted to end somewhere else."
+		before weapon stopped: "Everybody looks at the sky to the west." "The bakers have shut. The bakers!"
+		then: "The bakers are open again." "Then it is over, whatever it was."
+	person TILL scientist#lab @assistant, faces down
+		before professor beaten: "The professor is on the third floor." "He asked me twice if you had come, and once if it was Monday."
+		before mega ring: "He is pleased with you." "He hums. He only hums when a page is finished."
+		then: "He travels again. I water his plants." "He asked me to talk to them. I read them the post."
+	person old_woman#basin @woman-behind-the-basin, faces up
+		"I threw in a coin and wished for quiet." "Then the skaters came. I want my coin back."
+	person tourist-m#boulevard @tourist, faces up
+		before power back: "My book says that PRISM TOWER can be seen from anywhere." "The book was printed when it had light."
+		then: "Twelve photographs of the tower." "In all twelve my wife is pointing at it."
+	person boy#hoop @boy, wanders 1
+		"I count the balconies." "Every time I get to forty, somebody waters her flowers on me."
+
+	# ============ the CENTER of the south
+	use center @south-pokemon-center-door
+		use counter()
+		use second-counter("TM Sunny Day 50000, TM Rain Dance 50000, TM Swords Dance 30000, TM Struggle Bug 10000, TM Bulldoze 10000")
+		person EUSEBE old_man_2#miles @by-the-table-west, faces right
+			daily: "I am the man who counts POKé MILES. Every step you take is worth something." "Let me see... Yes. That is enough for this." ; give one of Great Ball, Super Potion, Repel, Ether
+			then: "Walk some more and come again tomorrow." "I count while I sit. It is a gift."
+		person woman_1#trainer @by-the-table-east, faces left
+			before power back: "Three CENTERS in this city, and two are behind the shutters."
+			before broadcast heard: "All three are open again." "I still come to this one. The nurse knows my knee."
+			before weapon stopped: "It came out of every HOLO CASTER at once." "Even the nurse stopped smiling."
+			then: "The nurse smiles again. I checked." "She asked me to stop checking."
+
+	# ============ the professor's lab
+	room Sycamores Lab 1F   ground LAYOUT_KALOS_LUMIOSE_CITY_SYCAMORES_LAB_1F
+		door @stairs-up -> room Sycamores Lab 2F@stairs-down
+		person VALENTIN scientist#guide @guide, faces down
+			before professor beaten: "Welcome! The professor is upstairs, two floors up." "There is no lift. He says that thinking needs stairs."
+			before mega ring: "One stone for the POKéMON, one for the trainer." "We have the first kind. The second kind we have only read about."
+			then: "Is that it, on your arm? May I look?" "Ten years with drawings, and then it walks in at the door."
+		person woman_2#reception @12,8, faces left
+			before power back: "The professor's post comes in at the north station." "So for now we have no post. He has not noticed."
+			before kalos champion: "Nine sacks of post in one morning." "He used the first sack as a chair."
+			then: "People leave flowers here for you." "I put them on his desk. He thinks they are for him."
+		read @picture-dragon "A framed drawing: CHARIZARD, black, with blue fire at its jaws." "Under it: SEEN ONCE."
+		read @picture-turtle "A framed drawing: BLASTOISE with one great cannon." "Under it: STAND WELL BACK."
+		read @picture-flower "A framed drawing: VENUSAUR, more flower than frog." "Under it: IT SMELLED OF RAIN."
+		read @mega-sign "MEGA EVOLUTION. A change that lasts one battle and no longer." "What wakes it? Nobody here knows yet."
+		read @mega-stone "A round stone behind glass, with a twist of colour inside." "It is warm on one side."
+		read @drawing-table "Stones, drawn from every side." "One of them has been drawn by a child, and it is the best."
+
+		scene The man with the red mane   once, on enter by @stairs-up, if professor beaten and not cafe talk
+			LYSANDRE enters from @mat to @lysandre
+			you walk to @player-stop
+			SYCAMORE enters from @stairs-up to @sycamore
+			SYCAMORE "Ah, good! {player}, this is LYSANDRE. He pays for half of my books."
+			you face LYSANDRE
+			LYSANDRE "So you are one of the five." "I am always glad to meet somebody who has been chosen for something."
+			LYSANDRE "Most people only take. A few of us give." "It is the few who must decide what becomes of the world."
+			SYCAMORE "He built the HOLO CASTER, you know. Half of KALOS talks through his little boxes."
+			LYSANDRE "I hope to see what you make of your gift, {player}." "Beauty should not be wasted. Good day."
+			LYSANDRE leaves by @mat
+			SYCAMORE "He says such things. He means well, I believe."
+			SERENA enters from @mat to @before-stairs
+			SERENA "{player}! There you are. Have you got a minute?"
+			SERENA "I want to ask you something. Not here. CAFé SOLEIL, along the boulevard to the west."
+			SERENA leaves by @mat
+			SYCAMORE leaves by @stairs-up
+		mark before-stairs @9,8
+
+	room Sycamores Lab 2F   ground LAYOUT_KALOS_LUMIOSE_CITY_SYCAMORES_LAB_2F
+		door @stairs-up -> room Sycamores Lab 3F@stairs-down
+		person ISALINE scientist#balls @luxury-ball-researcher, faces right
+			once: "I test POKé BALLS for comfort. I cannot get in, so I ask the POKéMON." "They all like this one best." ; give Luxury Ball 3
+			then: "The black ones win every time." "Soft inside, I am told. Mostly by snoring."
+		person NOE scientist#radar @poke-radar-researcher, faces up
+			before kalos champion: "This machine listens to tall grass." "At the moment it hears my stomach."
+			before radar lent:
+				"The CHAMPION! Then you can carry it. It is a POKé RADAR."
+				"Walk in the grass, and it shows you what else is moving."
+				give Poke Radar ; set radar lent
+			on Monday: "The radar man's tip for Monday: SMEARGLE." "Look on ROUTE 7."
+			on Tuesday: "The radar man's tip for Tuesday: ABSOL." "Look on ROUTE 8, high up."
+			on Wednesday: "The radar man's tip for Wednesday: EEVEE." "Look on ROUTE 10, among the stones."
+			on Thursday: "The radar man's tip for Thursday: GOOMY." "Look on ROUTE 14, where it is wet."
+			on Friday: "The radar man's tip for Friday: KLEFKI." "Look on ROUTE 15. Hold on to your keys."
+			on Saturday: "The radar man's tip for Saturday: SNEASEL." "Look on ROUTE 17, in the snow."
+			then: "The radar man's tip for Sunday: RALTS." "Look on ROUTE 4. Be gentle."
+		read @garden "Grass under glass. A bell on a string shows when something walks in it."
+
+	room Sycamores Lab 3F   ground LAYOUT_KALOS_LUMIOSE_CITY_SYCAMORES_LAB_3F
+		person SYCAMORE sycamore#office @sycamore, faces down
+			before professor beaten: "One moment. I am at the end of a page."
+			before mega ring: "MEGA EVOLUTION, {player}! It needs a stone, and a bond. And something else." "Go and find out what. I will read faster until then."
+			before broadcast heard: "So it was a ring. A ring!" "I looked for it in books, and it was in a tower by the sea."
+			before weapon stopped: "He sat in that chair and talked of a better world." "I poured him tea. Go, {player}. Please."
+			if caught 721 and not charm given:
+				"Let me see your POKéDEX. No, let me sit down first."
+				"Every page. Every single page is full!"
+				sound item_get
+				"SYCAMORE hangs an egg-shaped charm on your bag, and then a shining one."
+				give Shiny Charm ; set charm given
+			before kalos champion: "I should have asked him better questions." "I shall ask everybody better questions from now on."
+			then: "I am always about to leave for somewhere." "Then a CHAMPION comes in, and I stay for tea."
+		person MARGAUX scientist#shelf @shelf-researcher, faces up
+			if seen 30 and not swipe given: "Thirty kinds and more in your POKéDEX? Then you will want to catch some of them." "This hits hard and still leaves them standing." ; give TM False Swipe ; set swipe given
+			before swipe given: "Show me a POKéDEX with thirty kinds in it, and I have something for you."
+			then: "The books are in order now." "He will have taken one out by the evening."
+		read @professors-desk "Letters, a cup, a letter in the cup."
+		read @starter-table
+			before professor beaten: "Three POKé BALLS from KANTO, side by side."
+			if bulbasaur chosen: "One stand is empty. A green leaf lies on it."
+			if charmander chosen: "One stand is empty. It is still a little warm."
+			if squirtle chosen: "One stand is empty, in a ring of water."
+			then: "Two empty stands and a crumb of bread."
+		read @skylight "The big window. You can see PRISM TOWER from here." "There is a ring on the sill, from a coffee cup."
+		read @drawing-table "A map of KALOS. Somebody has drawn a line round the stones at GEOSENGE, twice."
+
+		scene The professor's test   once, on enter by @stairs-down, until professor beaten
+			SYCAMORE !
+			SYCAMORE walks beside you
+			SYCAMORE "{player}! At last! I am SYCAMORE. Forgive the books."
+			SYCAMORE "A CHAMPION from over the sea, in my office." "I have read every line about you, and a line is never enough."
+			SYCAMORE "So let me read you properly. I have three from KANTO here, and I am not very good."
+			battle SYCAMORE#lab (BULBASAUR, CHARMANDER, SQUIRTLE)
+				beaten "Magnificent! I lost, and I have never learned more."
+			heal
+			SYCAMORE "Now I know what I wanted to know. Come to the table."
+			SYCAMORE walks to @rival-1
+			you walk to @starter-front
+			SYCAMORE "They have come a long way as well. One of them should go on with you."
+			choose "Which one comes with you?" BULBASAUR, CHARMANDER, SQUIRTLE
+				BULBASAUR:
+					ask "BULBASAUR, with the seed on its back. Is it to be this one?"
+						yes: set bulbasaur chosen ; give pokemon BULBASAUR named BULBASAUR, holding Venusaurite
+						no: ask again
+				CHARMANDER:
+					ask "CHARMANDER, with the flame on its tail. Is it to be this one?"
+						yes: set charmander chosen ; give pokemon CHARMANDER named CHARMANDER, holding Charizardite X
+						no: ask again
+				SQUIRTLE:
+					ask "SQUIRTLE, with the shell. Is it to be this one?"
+						yes: set squirtle chosen ; give pokemon SQUIRTLE named SQUIRTLE, holding Blastoisinite
+						no: ask again
+				leave: SYCAMORE "Do take your time. I have not got a watch." ; ask again
+			set professor beaten
+			SYCAMORE "It carries a stone. Keep the two together." "In the oldest books such a stone lets a POKéMON grow past its last form."
+			SYCAMORE "Only for one battle. Then it is itself again. We call it MEGA EVOLUTION."
+			SYCAMORE "How is it done? Nobody can tell me." "Five friends, five roads. I hope that one of you finds the answer."
+			SYCAMORE goes home
+
+	# ============ hair
+	room Coiffure Clips   ground LAYOUT_KALOS_ROOM_BOUTIQUE
+		person CLIPS woman_3#hairdresser @seller, faces down
+			if money 1500:
+				choose "What shall it be? A trim is 1500. The full works are 3000." A trim, The full works, Nothing
+					A trim: take money 1500 ; black ; "Snip. Snip, snip." ; light ; "There! Neat all round." "What? No. Put the cap back on, it is part of it."
+					The full works:
+						if money 3000: take money 3000 ; black ; "Snip. Splash. Snip. Puff." ; light ; "I have never done better work." "And you will wear a cap over it. Very well."
+						else: "That is 3000, my dear. I can do half of it, but you will look like it."
+					Nothing: "Then at least take the cap off when you sleep."
+					leave: "Then at least take the cap off when you sleep."
+			then: "A trim is 1500, dear. Under that cap nobody will see it."
+		person sinnoh_rich_boy#clips @customer, faces up
+			before red cafe talk: "Everybody wants red this year." "I said yes, and now I look like a traffic light."
+			then: "I have let it grow out." "Red is not what it was."
+		read @mirror "A mirror with lamps all round." "The one in it looks like a CHAMPION who has walked a long way."
+		read @cabin "Capes on hooks, and a broom that has seen every colour."
+
+	# ============ Café Soleil
+	room Cafe Soleil   ground LAYOUT_KALOS_ROOM_CAFE
+		mark film-table @5,5
+		person garcon#soleil @seller, faces down
+			before cafe talk: "Do you see who is sitting there? I have poured the same cup four times."
+			before kalos champion: "She left her glove here." "I have put it under glass."
+			then: "A film star and a CHAMPION at my tables." "I am having the tables gilded."
+		person LYSANDRE lysandre#soleil @guest-2, faces down, here if professor beaten and not cafe talk
+			"One moment, please."
+		person DIANTHA diantha#talk @film-table, faces right, here if professor beaten and not cafe talk
+			"Good day to you."
+		person SERENA serena#soleil @guest-4, faces up, here if professor beaten and not cafe talk
+			"Sit down. I have kept you a chair."
+		person fan-f#soleil @guest-1, faces left
+			before cafe talk: "Do not look. Do not look! Did she look?"
+			before kalos champion: "I have seen all her films." "In the last one she says nothing for an hour. I cried."
+			then: "In her new film she loses a battle." "She says she had good practice."
+		person old_man_1#soleil @guest-3, faces right
+			"This is the best table for watching the boulevard." "That is why I am facing the wall. It is so loud."
+		read @slate "TODAY: onion tart. Coffee. More coffee."
+		person DIANTHA diantha#later @5,6, faces down, from kalos champion
+			trade anything for RALTS named GRACIE, holding Gardevoirite
+				ask "{player}! I hoped you would come by. I should like to give you something of mine. A RALTS, and the stone that belongs to her. Give me anyone you like for her. I would not mind who."
+				no "I understand. I will be sitting here."
+				done "Take care of her. She feels what you feel, so do feel something nice."
+
+		scene The table by the window   once, on enter, if professor beaten and not cafe talk
+			you walk to @8,6
+			LYSANDRE "You play a young girl better than anybody, DIANTHA." "Would you not like to stay as you are now, young and lovely for ever?"
+			DIANTHA "What a strange wish. No. I have been young. Next I shall be something else."
+			DIANTHA "I should like to play an old woman, and to be one." "One cannot do it well without the years."
+			LYSANDRE "And I would stop the clock, if I could, before the beautiful things grow ugly."
+			LYSANDRE ...
+			LYSANDRE faces you
+			LYSANDRE "The professor's guest. You see, one meets everybody here." "I will leave you the table."
+			LYSANDRE leaves by @mat
+			DIANTHA faces you
+			DIANTHA "He gives so much, and he is so sad about it." "You are {player}, are you not? A trainer?"
+			DIANTHA "So am I, when nobody is filming." "Perhaps one day we shall have a battle, you and I. I must run."
+			DIANTHA leaves by @mat
+			SERENA walks beside you
+			SERENA "DIANTHA. She spoke to us. To you, I mean."
+			SERENA "I wanted to ask you what it is like, being so far ahead. Then I heard myself, and it sounded silly."
+			SERENA "So I tell you instead. I measure myself against you." "One day it will come out even."
+			SERENA "There is a castle past CAMPHRIER TOWN, over by ROUTE 5. The guard at the west gate will let you through."
+			SERENA leaves by @mat
+			set cafe talk
+
+	# ============ the gate house of Route 4
+	room Route 4 Gate   ground LAYOUT_KALOS_ROOM_GATE_SN
+		door @south -> Route 4@lumiose-gate
+		person sinnoh_policeman#route-4 @guard, faces left
+			before power back: "Welcome to LUMIOSE. Please excuse the north." "It will be light again. They say so every morning."
+			before weapon risen: "Welcome to LUMIOSE. All lamps are lit." "I counted them. It was a slow night."
+			before weapon stopped: "People are leaving by this gate with their beds on their backs."
+			before kalos champion: "They have all come back. So have the beds."
+			then: "Welcome home, CHAMPION." "I am told to say that to nobody else."
+		person tourist-f#route-4 @traveller, faces right
+			"Two gardens, one bee, and I ran all the way." "It was a very large bee."
+		read @weather-board
+			before power back: "LUMIOSE today: fine in the south. In the north, dark."
+			then: "LUMIOSE today: fine. All avenues open."

@@ -1,0 +1,140 @@
+# MURAILLE COAST: a clifftop road, and under it a beach. The two never meet; the aquarium's back door is the only way down.
+place Route 8   kind route, ground LAYOUT_KALOS_ROUTE8
+	north -> Cyllage City, offset 2
+	south -> Ambrette Town, offset 10
+	door @cave-mouth -> Connecting Cave@west-mouth
+	door @aquarium-back-door -> Ambrette Aquarium B1F@back-door
+
+	sign @cave-sign
+		"CONNECTING CAVE, through to ROUTE 7."
+	sign @ambrette-sign
+		"SOUTH: AMBRETTE TOWN." "Fossils, fish, and one hotel."
+	sign @cyllage-sign
+		"NORTH: CYLLAGE CITY." "Uphill all the way."
+	sign @pit-sign
+		"THE PIT. The pillars are for looking at."
+
+	# ---- the clifftop: two old friends of the professor
+	person SINA sina @sina, faces down, until coastal pages given
+		"Look, DEXIO! Isn't that..."
+	person DEXIO dexio @dexio, faces down, until coastal pages given
+		"It is. Come over here a moment!"
+	scene The coastal pages   once, step on @34,18..@35,18
+		SINA !
+		SINA "{player}! The professor said you would come by the cliff!"
+		you walk to @34,21
+		DEXIO "We watch the sea for him. More POKéMON live along this coast than in all the woods behind us."
+		SINA "Your POKéDEX only knows the middle of KALOS so far. May I? It only takes a moment."
+		sound item_get
+		"The coastal pages were added to the POKéDEX."
+		DEXIO "The beach is right below, but there is no way down from here. The people of AMBRETTE have one."
+		SINA "Look into the rock pools. And look up, too. Everything flies here!"
+		set coastal pages given
+		SINA leaves south
+		DEXIO leaves south
+
+	trainer PAULETTE star-f @rising-star-paulette, faces left, sees 3
+		AXEW
+		meet "I have won eight in a row on this cliff. You are number nine!"
+		beaten "Eight is a good number, too."
+		talk "AXEW sharpens its tusks on the cave sign." "That is why nobody can read the last line."
+	trainer RHYS star-m @rising-star-rhys, faces left, sees 3
+		PANCHAM, SKIDDO, GOLDEEN
+		meet "Land, land and water! I thought of everything!"
+		beaten "I had not thought of you."
+		talk "GOLDEEN travels in a bucket. I change the water at the hotel."
+	trainer CADOC belt @black-belt-cadoc, faces right, sees 3
+		MACHOP
+		meet "I shout at the sea every morning. Today I shout at you! HAAA!"
+		beaten "My voice is gone."
+		talk "The sea shouts back." "It has never lost."
+
+	# ---- the sky trainers on the heights
+	trainer HOWE sky-m#howe @sky-trainer-howe, faces down, sees 2
+		DRIFLOON, PIDGEOTTO
+		meet "I came with the wind from the west. It let go of me here!"
+		beaten "I am coming down."
+		talk "Lean on the wind, and it holds you." "Until it stops. Always ask it first."
+	trainer AVEZA sky-f @sky-trainer-aveza, faces right, sees 3
+		SKIPLOOM, SWOOBAT
+		meet "Heads up! No, higher!"
+		beaten "That took the wind out of me."
+		talk "From up there the beach looks like a crumb." "A crumb with FISHERMEN on it."
+	trainer COLM sky-m#colm @sky-trainer-colm, faces down, sees 3
+		MANTYKE, JUMPLUFF
+		meet "Half of my team swims through the air. Ask it how. I dare you!"
+		beaten "It says it does not know either."
+		talk "MANTYKE jumped out of the bay and forgot to fall." "I took it along."
+	person hiker#heights @on-the-heights, faces down
+		before cave free: "Two in red suits went by with shovels." "Good shovels. I was a little jealous."
+		before weapon stopped: "On a clear day you can see CYLLAGE, and a man climbing its wall." "He waves. He should hold on."
+		then: "On the bad day the whole sea lay flat like a plate." "Then the first wave came, and I cried like a child."
+	person woman_1#cave @39,10, faces down
+		"Take a deep breath! Salt, thyme, and a little bat." "The bat is from the cave."
+
+	# ---- the beach
+	trainer WHARTON fisher#wharton @fisherman-wharton, faces up, sees 3
+		TENTACOOL, TENTACOOL, TENTACOOL
+		meet "Three times I threw the line, and three times the same. Look!"
+		beaten "I am going to throw them back."
+		talk "They came back to me. All three." "I shall have to give them names."
+	trainer SHAD fisher#shad @13,26, faces right, sees 3
+		SHELLDER, STARYU
+		meet "Not a bite since breakfast. You will do!"
+		beaten "I should have stayed in bed."
+		talk "SHELLDER bit me, that is true." "I do not count that as a bite."
+	trainer GENEVIEVE swimmer_f_land#genevieve @14,11, faces right, sees 3
+		WINGULL, PSYDUCK
+		meet "I swim from CYLLAGE to AMBRETTE and back. You are my half-way stone!"
+		beaten "Then I float for a while."
+		talk "PSYDUCK swims badly. It stands up a lot."
+	trainer MARISSA swimmer_f_land#marissa @16,33, faces right, sees 3
+		MASQUERAIN
+		meet "The eyes on its wings are not its eyes. Now you looked!"
+		beaten "And I looked away. Silly."
+		talk "It cannot swim at all." "It comes along to hold my towel."
+	trainer ESTABAN swimmer_m_land#estaban @13,6, faces right, sees 3
+		SKRELP, HORSEA
+		meet "Do not tread on the weed. The weed is mine!"
+		beaten "The weed gives up."
+		talk "HORSEA squirts at the FISHERMEN." "I have asked it not to. I did not ask loudly."
+	trainer RAMSES swimmer_m_land#ramses @18,43, faces right, sees 3
+		TENTACOOL
+		meet "Something has been holding my foot for an hour. Let us find out what!"
+		beaten "It was TENTACOOL. It is ALWAYS TENTACOOL."
+		talk "It let go. Now my foot feels lonely."
+	person swimmer_m_land#dowser @dowsing-swimmer, faces up
+		once:
+			"I lost my bath key here. I walked the whole beach with a machine that beeps." "It found a boot, a spoon and a crown. It did not find the key."
+			if Itemfinder: "You have such a machine already? Then take what mine dug up. I do not need it to swim." ; give Star Piece
+			else: give Itemfinder "You try it. I shall use the window."
+		before kalos champion: "It beeps louder the nearer you are." "It also beeps at lunch time. I do not know why."
+		then: "The key was in my other trunks." "Do not tell the CHAMPIONS you know. Oh. You are one."
+	person old_man_1#gate @24,38, faces left
+		"That is the back door of the aquarium." "Some days a PSYDUCK gets out, and brings me the morning paper."
+	rock @19,14
+	rock @17,28
+	rock @18,21
+
+	# ---- things
+	item Leaf Stone @leaf-stone
+	item HP Up @hp-up
+	item Heart Scale @heart-scale
+	item TM Roost @tm19
+	boulder @boulder-below-the-cave
+	item Water Stone @water-stone
+	item Pearl @pearl
+	item Rare Candy @rare-candy
+	hidden Super Potion @hidden-super-potion
+	hidden Escape Rope @hidden-escape-rope
+	hidden Pearl @hidden-pearl
+	hidden Ultra Ball @hidden-ultra-ball
+	hidden Heart Scale#beach @hidden-heart-scale
+	hidden Heart Scale#islet @islet-heart-scale
+	hidden Stardust @hidden-stardust
+	berry Iapapa @mago-berry
+
+	wild grass: DRIFLOON 40, MIENFOO 40, SPOINK 30, INKAY 30, ABSOL 30, ZANGOOSE 20, SEVIPER 20, COTYLIT 18, BAGON 10, TAILLOW 8, WINGULL 8, rare FLETCHINDER
+	wild rocks: DWEBBLE 66, BINACLE 34
+	wild water: TENTACOOL 60, WAILMER 28, STARPHIN 12
+	wild rods: LUVDISC 40, CLAUNCHER 16, SKRELP 16, QWILFISH 12, STARYU 6, SHELLDER 6, CLAWITZER 3, DRAGALGE 3, STARMIE 1, CLOYSTER 1

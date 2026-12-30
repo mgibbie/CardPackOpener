@@ -1,0 +1,239 @@
+place Hotel Richissime   kind building
+
+	floor Lobby   ground LAYOUT_KALOS_HOTEL_RICHISSIME_LOBBY
+	floor 2F   ground LAYOUT_KALOS_HOTEL_RICHISSIME_2F
+	floor 3F   ground LAYOUT_KALOS_HOTEL_RICHISSIME_3F
+	floor 4F   ground LAYOUT_KALOS_HOTEL_RICHISSIME_4F
+	floor 5F   ground LAYOUT_KALOS_HOTEL_RICHISSIME_5F
+
+	# a thing somebody has lost: it lies there only on the day you do that work
+	mould lost-thing(TAG, AT, FOUND, LINE)
+		person ITEM_BALL#TAG AT, here if job lost and not FOUND
+			then:
+				sound item_get ; "LINE" ; set FOUND
+				if lost one and lost two and lost three: set lost finished
+	# a room to be made: @above is the door, on the day you do that work
+	mould room-to-do(AT, DONE, LINE, ELSE)
+		read AT
+			if job rooms and not DONE:
+				black ; wait 1 ; light ; "LINE" ; set DONE
+				if room one and room two and room three: set rooms finished
+			if job rooms: "This room is done. The pillow has a crease in the middle, as it should."
+			then: "ELSE"
+
+	# ============ the lobby
+	on Lobby:
+		door @mat -> Lumiose City North Boulevard East@hotel-richissime-door
+		door @stairs-up -> floor 2F@stairs-down
+		lift @13,2: Lobby@13,3, 2F@4,2, 3F@4,2, 4F@4,2, 5F@4,2
+
+		# ---- one job a day at the desk
+		person HONORINE sinnoh_socialite#desk @clerk, faces down
+			if rooms finished and not wages paid:
+				set wages paid ; unset job rooms
+				"Three rooms, three creases. The guests have noticed nothing. That is the highest praise."
+				give money 9000
+				"Your wages. Come back tomorrow, beds do not stay made."
+			if lost finished and not wages paid:
+				set wages paid ; unset job lost
+				"The glove, the bell and the teeth! The gentleman with the teeth could not even say how glad he is."
+				give money 8000
+				"Your wages. By tomorrow they will have lost something else."
+			if desk done and not wages paid:
+				set wages paid
+				if desk slip: "Well. Nobody is hurt." ; give money 4000 ; "Half wages. Tomorrow is another day, for all of us."
+				else: "Three guests, three smiles! I shall have to be careful of my chair." ; give money 10000 ; "Your wages, and a little more."
+			if job desk: "The brass bell on the counter, beside the flowers. Ring it, and the guests will come."
+			if job rooms: "Three rooms on 2F are waiting for you. The doors are along the back wall."
+			if job lost: "A glove, a bell, a set of teeth. One on 2F, one on 3F, one on 5F." "Look on the floor. Guests never look on the floor."
+			daily:
+				unset wages paid ; unset rooms finished ; unset lost finished ; unset desk done ; unset desk slip
+				unset room one ; unset room two ; unset room three ; unset lost one ; unset lost two ; unset lost three
+				"HOTEL RICHISSIME. You are not a guest, I see that at once. But you have willing hands."
+				choose "We pay for one job a day. Which one will you have?" The rooms, Lost things, The front desk, Nothing today
+					The rooms: "Three rooms on 2F. Knock, sheets, pillow, crease. Then come back to me." ; set job rooms
+					Lost things: "A glove, a bell and a set of teeth. One on 2F, one on 3F, one on 5F." "Bring them to me. The teeth in a handkerchief, please." ; set job lost
+					The front desk: "Then stand at my counter and ring the brass bell when you are ready. Smile. No, less." ; set job desk
+					Nothing today: "Then I shall do it all myself, as ever." ; end for now
+					leave: "Then I shall do it all myself, as ever." ; end for now
+			then: "One job a day. The hotel would like to have you again tomorrow." "The hotel does not say that to everybody."
+
+		read @5,4
+			if job desk:
+				unset job desk
+				"A guest comes to the desk with four suitcases."
+				choose "He asks: Where is the wedding, please?" On 2F, On 4F, On the roof
+					On 2F: "He goes up, and comes back with a chambermaid's hat on." ; set desk slip
+					On 4F: "He thanks you and goes up to the music."
+					On the roof: "He goes up. It is raining. He comes back." ; set desk slip
+					leave: "He waits. He takes a sweet from the bowl, and then another." ; set desk slip
+				"A lady comes. She has a map, and holds it upside down."
+				choose "She asks: Which way to the station?" West, East, Straight up
+					West: "West along the boulevard, past the plaza. She turns the map round and beams."
+					East: "She comes back an hour later. She has seen a power plant." ; set desk slip
+					Straight up: "She looks at the ceiling for some time." ; set desk slip
+					leave: "She asks the flower pot." ; set desk slip
+				"A boy comes. The SKIDDO from the front door is with him."
+				choose "He asks: Can it have a room?" Certainly not, A bed downstairs, Has it booked?
+					Certainly not: "The SKIDDO lies down in front of the lift. It takes four men." ; set desk slip
+					A bed downstairs: "The SKIDDO goes back to its place outside, content that it was asked."
+					Has it booked?: "It had. Under the name of SKIDDO. It goes back to its place outside."
+					leave: "The SKIDDO eats the guest book." ; set desk slip
+				set desk done ; "Then nobody else comes. HONORINE looks up from her list."
+			then: "A brass bell, polished bright." "Beside it lies a card: ONCE IS ENOUGH."
+
+		read @9,3 "2F AND 3F: ROOMS. 4F: BANQUET HALL. 5F: SUITES." "The lift is slow. The stairs are slower."
+		person sinnoh_gentleman#porter @porter, faces down
+			before broadcast heard: "I carry the suitcases up, and in the morning down again." "I have never seen what is in one. I dream of it."
+			before weapon stopped: "Half the house has left. They forgot their suitcases." "Now I could look. I do not want to any more."
+			then: "They are all back. They asked for their suitcases, and I had them ready, by name."
+		person PIERROT star-m#piano @pianist, faces left
+			before fourth case told: "I play what the guests do not notice. When they look up, I have made a mistake."
+			before case four closed: "The foreign lady asked me for a song this morning, and an hour later she did not know me." "And both times she had the same hat."
+			then: "For you I play something one notices."
+		read @23,8 "A black piano. In it lies a note: HE CAN PLAY LOUD TOO. WE HAVE ASKED HIM NOT TO."
+		use bonding(@bonding, left, Nugget)
+		person TOUR GUIDE tourist-m#ticket @looker-ticket, faces up, from looker calls, until case one closed
+			before ticket hotel:
+				"On this carpet a king once lost a button. We shall now all look for it."
+				"The man is on his knees and wears a chambermaid's cap over a sun hat."
+				sound item_get
+				"He finds a LOOKER TICKET instead, is much surprised, and gives it to you."
+				set ticket hotel
+			then: "I am still looking for the button. Do not wait for me."
+		person woman_3#lobby @10,11, faces right
+			before looker calls: "I do not live here. I only sit here, and look like it." "You should try it, there are sweets."
+			then: "Somebody sits behind the paper there all day, and the paper has two holes." "I find that nice. One feels looked after."
+
+		# ---- LOOKER's fourth case: the foreign lady, and who else looks like her
+		person FOREIGN LADY noble-f#false @foreign-lady, faces down, from fourth case told, until scene A lady who smells of paint
+			before wall guard unmasked: "Oh, my POKéMON! In the night! Three of them, from my own pillow!" "Go to the museum, they say the thief writes on walls there."
+			before CHALMERS#butler beaten: "I am so very sad. Please go away." "She smiles while she says it."
+			then: "I am so very sad."
+		trainer CHALMERS sinnoh_gentleman#butler @chalmers, faces left, here if fourth case told
+			BRAVIARY
+			meet "One moment. The thief wears any face she likes. Why not yours?"
+				"I am CHALMERS, butler to my lady. If you are the real one, you will fight like the real one."
+			beaten "That was real. I beg your pardon, and so does BRAVIARY."
+			talk:
+				if case four closed: "My lady sleeps with one eye open now. I sleep with both, for the first time in weeks." "The scent, you know. One should always trust the nose." ; end
+				if wall guard unmasked: "I have served my lady for thirty years. She always smells of violets." "The one beside me smells of paint. I did not want to say it aloud. Will you speak to her?" ; end
+				"They took my lady's three POKéMON, and nobody broke a lock." "The guard at the MUSEUM, on the third floor, should know more. If he is the guard."
+		scene A lady who smells of paint   once, talk to FOREIGN LADY, if wall guard unmasked and CHALMERS#butler beaten and not case four closed
+			FOREIGN LADY "I am so very sad. Please go away."
+			CHALMERS "My lady. What is the name of my BRAVIARY?"
+			FOREIGN LADY ...
+			FOREIGN LADY "Question not foreseen."
+			battle FOREIGN LADY#lace (WHIMSICOTT, GRANBULL, MAWILE)
+				beaten "Second face damaged. Changing."
+			CHALMERS !
+			"The dress goes out like a lamp. Before you stands a slim figure in a black suit, and where the face should be there is a smooth dark glass."
+			"It bends its head, as if it were listening to somebody far away."
+			battle FOREIGN LADY#glass (PERSIAN)
+				beaten "Wearer is tired. Breaking off."
+			"The glass goes clear for a moment. Behind it is a girl's face, and its eyes are shut."
+			"She is asleep."
+			sound flee
+			black
+			FOREIGN LADY vanishes
+			wait 1
+			light
+			"The suit is gone. On the carpet lie three POKé BALLs, set down neatly in a row."
+			LOOKER enters from @mat to @lift-front
+			LOOKER "Too late! I ran. I always run. Partner, did you see her?"
+			LOOKER ...
+			LOOKER "Asleep, you say. A girl." "I do not like that. I do not like that at all."
+			CHALMERS "The POKéMON are all three here. My lady is in her bath and knows nothing. I should like it to stay so."
+			give Nugget 3 "From the household money."
+			LOOKER "CASE FOUR is closed, partner, but I do not feel like closing it." "Come to the bureau. EMMA should be home by now."
+			set case four closed
+			LOOKER leaves by @mat
+		person VIOLETTA noble-f#real @16,8, faces up, from case four closed
+			"So you are the one who found them! CHALMERS says you did it while I was in the bath." "I do my best thinking there. I had already decided that you would."
+
+	# ============ 2F: rooms
+	on 2F:
+		door @stairs-up -> floor 3F@stairs-down
+		use room-to-do(@9,1, room one, "Knock, sheets, pillow, crease. Under the bed lies nothing. You are nearly sorry.", "DO NOT DISTURB. Behind the door somebody is practising a speech.")
+		use room-to-do(@15,1, room two, "The sheets are full of biscuit crumbs. You make the bed round a sleeping SKITTY.", "DO NOT DISTURB. It smells of biscuits.")
+		use room-to-do(@22,1, room three, "This guest has made his own bed. You make it once more, to be safe.", "DO NOT DISTURB. Behind the door somebody is folding something.")
+		use lost-thing(lost-two, @27,10, lost one, "A single glove. It is still holding a tram ticket.")
+		person fan-m#room @guest-1, faces right
+			before weapon stopped: "The bed is so soft that I sank in, and had to ring for help."
+			then: "I sleep on the floor now. I like to feel that the ground is there."
+		person veteran-f#room @guest-2, faces up
+			before kalos champion: "Every TRAINER should sleep in a good bed once, before the LEAGUE." "Not in the night before. One oversleeps."
+			then: "The CHAMPION, in my corridor! I would not have worn slippers."
+		person sinnoh_rich_boy#room @guest-3, faces left
+			"Father has bought me the whole corridor." "I run up and down it. It is not as much fun as it looked."
+
+	# ============ 3F: rooms, and the maid
+	on 3F:
+		door @stairs-up -> floor 4F@stairs-down
+		person SIDONIE sinnoh_maid#cart @maid, faces right
+			if job rooms: "Your rooms are on 2F, these are mine." "And no creases in the corners, please. That is my signature."
+			then: "On Mondays all the guests are new. On Fridays I know what they eat in bed."
+		read @13,4 "The cleaning cart. Forty towels, a duster, and a book with a bookmark in it." "The book is called THE BUTLER WAS IT NOT."
+		use lost-thing(lost-three, @lost-thing-2, lost two, "A little silver bell. It rings once, and somewhere a door opens hopefully.")
+		person scientist#room @guest-1, faces right
+			before broadcast heard: "I am here for a congress on power stations. Theirs in the desert was very well guarded." "Too well, if you ask me. What does one guard in sand?"
+			then: "I read the plans again. The current went to GEOSENGE, all of it, for years." "And I admired their fence."
+		person kimono_girl#room @guest-2, faces up
+			"I have come from far away to see the tower. My window looks out at the other side." "So I look at the reflection, in a puddle."
+		person sailor#room @guest-3, faces left
+			"No sea far and wide, and still I sway. It is a very good hotel." "It is a very soft carpet."
+
+	# ============ 4F: a wedding
+	on 4F:
+		door @stairs-up -> floor 5F@stairs-down
+		person ANATOLE sinnoh_gentleman#groom @groom, faces right
+			before broadcast heard: "The wedding is on Saturday. We are practising standing."
+			before weapon stopped: "We were going to wait until Saturday. Now we are doing it today. One never knows."
+			then: "We are married! And the world is still there. I had hoped for the first, and not dared to ask for the second."
+		person ROSELINE furisode#bride @bride, faces left
+			before broadcast heard: "He is to say one word, and he has it on a slip of paper."
+			before weapon stopped: "He said it without the paper."
+			then: "Four floors up, the sky white from end to end, and he asks me whether I would like some cake." "I said the word a second time."
+		person old_man_2#wedding @guest-1, faces right
+			before weapon stopped: "I am the bride's grandfather. I cry already at the rehearsal, then I am dry on the day."
+			then: "I was not dry on the day."
+		person noble-m#wedding @guest-2, faces left
+			"I belong to the groom's side. Or I am in the wrong hall. The cake is good, so I have not asked."
+		person child-f#wedding @guest-3, faces up
+			before weapon stopped: "I carry the flowers. I have already eaten one."
+			then: "I carried the flowers. There were eleven of them, and I am full."
+		read @12,7 "An arch of white roses. A COMBEE is asleep in one of them, and has been left there."
+		read @2,9 "The cake has seven storeys. At the top stand two little figures of sugar and a SPRITZEE." "The SPRITZEE is real. It does not move, because of the applause."
+		read @25,11
+			before weapon stopped: "Two rings on a cushion. Inside is engraved: TILL SATURDAY." "The engraver ran out of room."
+			then: "An empty cushion, with two round dents in it."
+
+	# ============ 5F: suites
+	on 5F:
+		use lost-thing(lost-five, @lost-thing-2, lost three, "A set of teeth, in a glass. They look friendly.")
+		person ISABEAU lass#bath @bathroom-girl, faces down
+			once: "Psst! Shut the door. I sing here, because in a bathroom everybody has a great voice." "Listen: LA! And again: LA! Did you hear? It grows each time!" ; give TM Echoed Voice "It works with POKéMON too, and without tiles."
+			then: "LA! LA! LA! The gentleman in the next suite has knocked on the wall." "I think he wants an encore."
+		person tourist-f#suite @18,2, faces down
+			before fifth case told: "The suite in the middle is let to a newsreader. She has ordered eleven red cushions."
+			then: "The newsreader has not read the news for days." "She stands there and waits for somebody."
+		person MALVA malva#hotel @malva, faces left, from fifth case told, until case five closed
+			before malva beaten: "She does not turn round. In the window you see her smile."
+			then: "Under the café, on the first floor down, there is a lift that never went anywhere. Now it does." "Go to the girl. I detest unfinished business."
+		scene The woman in red glasses   once, talk to MALVA, if fifth case told and not malva beaten
+			MALVA "The bureau of lost socks sends its CHAMPION. I had expected you sooner."
+			MALVA "You want to know who signs with a flame. I used to. We all did."
+			MALVA "I believed him, you know. LYSANDRE. A beautiful world! I read it to all of KALOS from a slip of paper."
+			MALVA "And you broke it. I have not quite made up my mind whether I hate you for that. Let us find out."
+			battle MALVA#hotel (PYROAR)
+				beaten "Hm. No. I do not. How annoying."
+			MALVA "XEROSIC. He was never caught. He sits under the café, on a floor that is on no plan."
+			MALVA "He has built a suit that walks by itself. It only needs somebody to be inside, and to be asleep."
+			MALVA "A girl without a home, he said to me. Nobody would ask after her. I put down the telephone."
+			MALVA "I should have done more than put down the telephone."
+			MALVA "The LYSANDRE LABS, first floor down, the lift to the right of the other. I have just had it switched on. Go."
+			set malva beaten
+		read @6,6
+			before fifth case told: "SUITE 1. A red card: NO INTERVIEWS."
+			then: "SUITE 1. Eleven red cushions, and none of them sat on."
+		read @20,1 "SUITE 3. Behind the door somebody is singing scales in a bath."

@@ -1,0 +1,163 @@
+# Couriway Town: falls on both sides, the bridge in the middle, the station in the south-east
+place Couriway Town   kind town, ground LAYOUT_KALOS_COURIWAY_TOWN, music sinnoh_MUS_DPP_FLOAROMA
+	north -> Route 18, offset 4
+	west -> Route 19, offset 24
+	door @hotel-couriway-door -> room Hotel Couriway
+	door @south-house-door -> room South House
+	door @station-door -> Couriway Station@mat
+	fly @fly-landing
+
+	# ---- signs
+	sign @town-sign
+		"COURIWAY TOWN." "Where the water comes down, and everybody looks up."
+	sign @station-sign
+		if parade over: "COURIWAY STATION." "Trains to LUMIOSE and KILOUDE, when they run."
+		else: "COURIWAY STATION." "No trains until further notice."
+	use photo-spot(@photo-spot-sign, "The great falls, with you in front.")
+
+	# ---- people
+	person PHIL phil @phil, faces down
+		after kalos champion: "Hold that face! The CHAMPION, the falls, and no fog!" "I waited three weeks for this light."
+		then: "The falls never hold still for me." "You might. Try the sign over there."
+	person little_girl#revive @girl-with-revive, faces down
+		once: "Do you know NUZZLE? You rub cheeks, and it goes bzzt!"
+		if DEDENNE in the party or PACHIRISU in the party or EMOLGA in the party or PIKACHU in the party:
+			before cheeks rubbed: "Oh! That one knows how to NUZZLE!" "Bzzt! Hee hee! Here, you can have this." ; give Revive ; set cheeks rubbed
+			then: "Bzzt! My hair is standing up again!"
+		then: "DEDENNE does it. PACHIRISU too. Bring me one some day!"
+	person old_man_1#bridge @old-man-on-the-bridge, faces right
+		before couriway bridge talk: "A tall man in a white coat went out on the bridge." "He has been looking at the water for an hour. Go and say a kind word."
+		after kalos champion: "I told the water about you. It went on falling." "It does that with all my news."
+		then: "The professor walked away lighter than he came."
+	person woman_2#road @woman-by-the-road, faces left
+		before three friends beaten: "It always rains on ROUTE 19, past the marsh." "Three youngsters went out there without a coat between them."
+		before ICEBERG BADGE: "Past the marsh the rain turns to snow." "That is how you know you are in SNOWBELLE."
+		then: "You came back dry? Over the marsh? Then you are somebody."
+	person backpacker#traveller @traveller, faces down
+		after parade over: "Did you hear? The trains will run again!" "I have slept on this bench for a week. I have named it."
+		then: "I came for the train to KILOUDE. The board says no." "So I watch the water. It is always on time."
+	person hiker#falls @hiker-at-the-falls, faces up
+		after ICEBERG BADGE: "Now you could climb a waterfall yourself." "There is a ledge up there I have wondered about for years."
+		then: "See that ledge behind the falls? Something lies on it." "Only a POKéMON that swims straight up could fetch it."
+	person fisher @fisherman, faces right
+		"With an old rod I catch POLIWAG. With a good one, BASCULIN." "With the best one I catch a cold. I stay longer."
+	person boy#marsh @boy-from-the-marsh, faces down
+		before kalos champion: "I lost a shoe in the marsh. A QUAGSIRE brought it back." "It was not my shoe."
+		then: "Is it true that the marsh is where you learned to win?" "I practise there too. So far I practise falling."
+	person lass#gorge @walker-from-the-gorge, faces right
+		"I walked down from ANISTAR along the gorge." "One hears COURIWAY for an hour before one sees it."
+	person gentleman#stroller @stroller, faces up
+		before kalos champion: "The ground shook when that thing at GEOSENGE went down." "The falls stopped for one breath. I swear it. One breath."
+		then: "Good day, CHAMPION. The falls look better with you in town."
+	person lass_frlg#map @girl-with-the-map, faces up
+		"My map says the mine on ROUTE 18 has five floors." "Somebody crossed out a sixth. Why would you cross out a floor?"
+	person woman_1#gorge @woman-from-the-gorge, faces down
+		"In the war, they say, people carried this town here stone by stone." "They wanted to sleep where it is never silent."
+	person boy#river @28,19, faces right
+		before couriway bridge talk: "If you shout at the falls, nobody hears you. I told them everything." "The man on the bridge is trying it too. But without shouting."
+		then: "I shouted a new one today. It is a secret. Between me and the falls."
+
+	# ---- SYCAMORE on the bridge
+	person SYCAMORE sycamore @sycamore, faces right, until couriway bridge talk
+		"Hm? Oh. I was listening to the water."
+	mould professor(TITLE, ROW, COMING, FIRST)
+		scene TITLE   once, step on ROW, if weapon stopped and not couriway bridge talk
+			COMING
+			SYCAMORE faces you
+			SYCAMORE "FIRST"
+			SYCAMORE ...
+			SYCAMORE "LYSANDRE was my friend. I heard him say beautiful, and pure, again and again."
+			SYCAMORE "I never asked what he meant to do with everybody else."
+			SYCAMORE "You stopped him. I should have. I am ashamed, and I am grateful."
+			wait 1
+			SYCAMORE "Would you fight a professor? I think better afterwards."
+			battle SYCAMORE#bridge-TITLE (VENUSAUR, CHARIZARD, BLASTOISE)
+				beaten "Splendid. There goes the fog."
+			heal
+			SYCAMORE "I once gave you a POKéMON. Today you gave me back my nerve."
+			SYCAMORE "SNOWBELLE CITY has the last GYM. After that there is only the road to the LEAGUE."
+			SYCAMORE "Go on. This time I shall be watching properly."
+			set couriway bridge talk
+			SYCAMORE leaves east
+	use professor(BRIDGE, @28,23..@28,26, SYCAMORE !, "{player}. I hoped it would be you. No, I knew it.")
+	use professor(ROAD, @3,32..@3,35, SYCAMORE vanishes ; SYCAMORE appears at @11,33 ; SYCAMORE runs beside you, "{player}! Wait! You crossed the town, and I was looking at water.")
+
+	# ---- things
+	item Max Potion @max-potion
+	item Gyaradosite @gyaradosite, from ring stronger
+	item TM Rock Slide @tm80
+	hidden Ether @hidden-ether
+	hidden Stardust @hidden-pretty-wing
+	hidden Stardust#two @hidden-pretty-wing-2
+	hidden Prism Scale @hidden-prism-scale
+
+	wild water: LOMBRE 60, FLOATZEL 32, BULLFOUNT 8
+	# one list for all three rods (the kit has no more): old, good and super added up
+	wild rods: POLIWAG 34, POLIWHIRL 30, BASCULIN 33, BULLFOUNT 3
+
+	# ---- the CENTER
+	use center @pokemon-center-door
+		use counter()
+		person fat_man#center @by-the-table-west, faces right
+			before three friends beaten: "The road west? Rain, mud and QUAGSIRE." "I ordered soup and I am staying."
+			then: "You crossed the marsh and came back?" "I ordered more soup, to think about that."
+		person woman_3#center @by-the-table-east, faces left
+			after kalos champion: "My son asked for your autograph. He is thirty-four."
+			then: "You can hear the falls in here, under the machines." "NURSE says nobody in this town wakes up at night."
+
+	# ---- the hotel
+	room Hotel Couriway   ground LAYOUT_KALOS_ROOM_HOTEL_LOBBY
+		door @stairs -> room Hotel Couriway 2F@stairs
+		person sinnoh_lady#desk @clerk, faces down
+			ask "HOTEL COURIWAY, good day. Will you rest a while?"
+				yes: black ; heal ; light ; "The falls sing everybody to sleep. Come again."
+				no: "The falls will be here. So shall we."
+		person sinnoh_middle_aged_woman#ribbon @guest-by-the-sofa, faces down
+			on Friday:
+				daily: "It is Friday! On Fridays I tie ribbons round everybody's POKéMON." "There. How fine you look. And a little powder for you." ; give Stardust
+				then: "One ribbon a week, or the bow loses its meaning."
+			then: "On Fridays I tie ribbons. On the other days I iron them."
+		person gentleman#quiz @guest-by-the-window, faces down
+			before couriway quiz won:
+				choose "What falls all day and is never hurt?" Snow, The water, My nephew
+					The water: "Ha! You looked out of the window. Clever. This is for you." ; give TM Scald ; set couriway quiz won
+					Snow: "Too soft a fall. Look out of the window, and ask me again."
+					My nephew: "He is hurt every time. Look out of the window, and ask me again."
+					leave: "Take your time. I have paid until Sunday."
+			then: "I am working on another riddle. It is about soup."
+		person tourist-m#stairs @guest-by-the-stairs, faces left
+			after parade over: "We missed the parade. Then we found out there was one."
+			then: "We booked a room with a view of the falls." "They are so close that the view is wet."
+		read @13,7
+			"A guest book. The last page is blotted by water." "Somebody wrote: Dry towels, please."
+
+	room Hotel Couriway 2F   ground LAYOUT_KALOS_ROOM_HOTEL_ROOMS
+		use bonding(@guest-east, left, X Attack)
+		person tourist-f#west @guest-west, faces down
+			after kalos champion: "I lay here and watched you beat DIANTHA." "The people next door knocked. They wanted to see it again."
+			then: "I counted waterfalls until I fell asleep." "Then I counted them in my dream. One was missing."
+		person little_girl#middle @guest-middle, faces down
+			"My sister and I take turns with the bath." "Whoever sings longest goes first. She knows only one song."
+
+	# ---- the south house
+	room South House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		person old_woman#starter @person-at-the-table, faces down
+			before starter guessed:
+				"You came to KALOS a CHAMPION, and still you took one from the box."
+				choose "Now tell an old woman. Which one was it?" CHESPIN, FENNEKIN, FROAKIE
+					CHESPIN:
+						if chespin chosen: "I knew it. You walk like somebody with leaves in the bag." ; give Miracle Seed ; set starter guessed
+						else: "You blinked. It was another. Ask your own memory, and come again."
+					FENNEKIN:
+						if fennekin chosen: "I knew it. You stand where it is warm." ; give Charcoal ; set starter guessed
+						else: "You blinked. It was another. Ask your own memory, and come again."
+					FROAKIE:
+						if froakie chosen: "I knew it. You came in with wet shoes." ; give Mystic Water ; set starter guessed
+						else: "You blinked. It was another. Ask your own memory, and come again."
+					leave: "A secret? At my age I collect them."
+			then: "The first one from the box remembers the box. Be good to it."
+		person old_man_2#stove @person-by-the-stove, faces right
+			after kalos champion: "She told the whole town she guessed your first POKéMON." "She has told it better every day."
+			then: "She guesses everything. My birthday. The weather. Who eats the jam."
+		read @books
+			"Twelve books about waterfalls. The thirteenth is about silence." "It has never been opened."

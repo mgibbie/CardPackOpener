@@ -406,6 +406,7 @@ const DEEDS = {
 	},
 	music(c, ans, st) { needs(this.ctx, c, 'music'); this.b.emit({ op: 'music', id: c.eat('off') ? null : c.of(this.T.music, 'W5') }); c.done(); return st; },
 	sound(c, ans, st) { needs(this.ctx, c, 'music'); this.b.emit({ op: 'sound', id: c.of(this.T.sounds, 'W5') }); c.done(); return st; },
+	cry(c, ans, st) { needs(this.ctx, c, 'cry'); this.b.emit({ op: 'sound', id: `cry:${c.of(this.T.species, 'W2')}` }); c.done(); return st; },
 	black(c, ans, st) { needs(this.ctx, c, 'black'); c.done(); this.b.emit({ op: 'black', on: true }); return st; },
 	light(c, ans, st) { needs(this.ctx, c, 'black'); c.done(); this.b.emit({ op: 'black', on: false }); return st; },
 	fight(c, ans, st, rest, n) {

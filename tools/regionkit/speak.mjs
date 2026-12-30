@@ -1,6 +1,6 @@
 // speak.mjs: the script of everything you can talk to or press: people, trainers, balls, signs, levers, lifts.
 import { Cursor, refuse } from './grammar.mjs';
-import { falls } from './features.mjs';
+import { falls, needs } from './features.mjs';
 import { memory, readTeam, saveTeam } from './forms.mjs';
 import { key, norm } from './names.mjs';
 import { Play, TOKEN, choice, copy, fresh, plain } from './play.mjs';
@@ -54,10 +54,11 @@ function nurse(ctx, p, row) {
 	if (ctx.F.has('healPoint')) b.emit({ op: 'special', name: 'SetHealPoint' });
 	p.say(row.node, st, words.done); b.end(); b.start(no); p.say(row.node, st, words.no); b.end();
 }
-/** `trade WANT for GIVE named X, holding Y`: the engine holds the whole talk itself. */
+/** `trade WANT for GIVE named X, holding Y`: the engine holds the whole talk itself. WANT may be `anything`. */
 function trade(ctx, u, row) {
 	const c = new Cursor(row.trade); c.i = 1; const T = ctx.T;
-	const want = c.of(T.species, 'W2', ['for']); if (!c.eat('for')) c.unknown();
+	const any = c.eat('anything'), want = any ? 'any' : c.of(T.species, 'W2', ['for']); if (!c.eat('for')) c.unknown();
+	if (any) needs(ctx, c, 'tradeAny');
 	const t = { source: ctx.R.toLowerCase(), want, give: c.of(T.species, 'W2', ['named', 'holding']), nickname: null, otName: key(row.name).replace(/_/g, ' ').slice(0, 10), otId: [...row.name].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 65536, 7), heldItem: null };
 	while (!c.end) { if (c.eat('named')) t.nickname = c.words('holding').toUpperCase().slice(0, 10); else if (c.eat('holding')) t.heldItem = c.longest(w => T.held.find(w)) || c.of(T.items, 'W1'); else if (!c.sym(',')) c.unknown(); }
 	t.nickname ||= t.give.toUpperCase().slice(0, 10);

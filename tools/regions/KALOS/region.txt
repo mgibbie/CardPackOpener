@@ -1,0 +1,257 @@
+region KALOS after SINNOH
+	# The frame of Kalos. Every place shares what stands here; a place's own things stand in its own file.
+	arrive Vaniville Town@fly-landing, captain @captain
+	badges BUG BADGE, CLIFF BADGE, RUMBLE BADGE, PLANT BADGE, VOLTAGE BADGE, FAIRY BADGE, PSYCHIC BADGE, ICEBERG BADGE
+
+	music town sinnoh_MUS_DPP_SANDGEM ; city sinnoh_MUS_DPP_HEARTHOME ; route sinnoh_MUS_DPP_ROUTE201
+	music sea emerald_MUS_ROUTE122 ; cave firered_MUS_MT_MOON ; underwater emerald_MUS_UNDERWATER
+	music building firered_MUS_PALLET ; gym emerald_MUS_GYM ; center sinnoh_MUS_DPP_POKECENTER ; mart emerald_MUS_POKE_MART
+
+	# The shop stands inside every CENTER of Kalos: @clerk-1 and @clerk-2, see the moulds below.
+	center ground LAYOUT_KALOS_ROOM_CENTER nurse @7,2
+	mart ground LAYOUT_KALOS_ROOM_STORE clerk @1,3, faces right
+
+	# ---- the named people. The first word is what a writer writes: person SERENA serena @x
+	picture serena = kalos_serena ; shauna = kalos_shauna ; tierno = kalos_tierno ; trevor = kalos_trevor
+	picture sycamore = kalos_sycamore ; sina = sinnoh_ace_trainer_f ; dexio = sinnoh_ace_trainer_m
+	picture viola = kalos_viola ; grant = kalos_grant ; korrina = kalos_korrina ; ramos = kalos_ramos
+	picture clemont = kalos_clemont ; valerie = kalos_valerie ; olympia = kalos_olympia ; wulfric = kalos_wulfric
+	picture malva = kalos_malva ; siebold = kalos_siebold ; wikstrom = kalos_wikstrom ; drasna = kalos_drasna ; diantha = kalos_diantha
+	picture lysandre = kalos_lysandre ; xerosic = kalos_xerosic
+	picture aliana = kalos_aliana ; bryony = kalos_bryony ; celosia = kalos_celosia ; mable = kalos_mable
+	picture gurkinn = kalos_gurkinn ; az = kalos_az ; bonnie = sinnoh_little_girl ; alexa = reporter_f ; grace = sinnoh_middle_aged_woman
+	picture looker = sinnoh_looker ; emma = lass_frlg ; essentia = rocket_f ; cassius = super_nerd ; bonding = gentleman_frlg
+	picture inver = trainer_tower_dude ; phil = cameraman
+	picture nita = kalos_nita ; evelyn = kalos_evelyn ; dana = kalos_dana ; morgan = kalos_morgan
+
+	class serena = Pokémon Trainer ; shauna = Pokémon Trainer ; tierno = Pokémon Trainer ; trevor = Pokémon Trainer
+	class sycamore = Pokémon Prof. ; az = Pokémon Trainer ; emma = Pokémon Trainer ; essentia = Pokémon Trainer
+	class korrina = Leader
+	class malva = Elite Four ; siebold = Elite Four ; wikstrom = Elite Four ; drasna = Elite Four ; diantha = Champion
+	class lysandre = Team Flare ; xerosic = Team Flare ; aliana = Team Flare ; bryony = Team Flare ; celosia = Team Flare ; mable = Team Flare
+	class inver = Psychic
+	class nita = Battle Chatelaine ; evelyn = Battle Chatelaine ; dana = Battle Chatelaine ; morgan = Battle Chatelaine
+
+	# ---- the trainers of the road. One word for each class of the source, with the picture that comes nearest
+	picture flare = kalos_flare_grunt ; flare-admin = kalos_flare_grunt
+	class flare = Team Flare ; flare-admin = Team Flare
+	picture punk-guy = kalos_punk_guy ; punk-girl = kalos_punk_girl ; chef = kalos_chef ; garcon = sinnoh_waiter
+	class punk-guy = Punk Guy ; punk-girl = Punk Girl ; chef = Chef
+	picture skater-m = sinnoh_cyclist_m ; skater-f = sinnoh_battle_girl ; furisode = kimono_girl
+	class skater-m = Roller Skater ; skater-f = Roller Skater ; furisode = Furisode Girl
+	picture star-m = cooltrainer_m ; star-f = cooltrainer_f ; ace-m = sinnoh_ace_trainer_m ; ace-f = sinnoh_ace_trainer_f
+	class star-m = Rising Star ; star-f = Rising Star ; ace-m = Ace Trainer ; ace-f = Ace Trainer
+	picture veteran-m = gentleman ; veteran-f = sinnoh_socialite ; tourist-m = sinnoh_collector ; tourist-f = woman_2
+	class veteran-m = Veteran ; veteran-f = Veteran ; tourist-m = Tourist ; tourist-f = Tourist
+	picture hex = sinnoh_bruja ; psychic-m = sinnoh_psychic_m ; psychic-f = sinnoh_psychic_f ; fairy-girl = sinnoh_parasol_lady
+	class hex = Hex Maniac ; psychic-m = Psychic ; psychic-f = Psychic ; fairy-girl = Fairy Tale Girl
+	picture ranger-m = sinnoh_ranger_m ; ranger-f = sinnoh_ranger_f ; breeder-m = sinnoh_breeder_m ; breeder-f = sinnoh_breeder_f
+	class ranger-m = Pokémon Ranger ; ranger-f = Pokémon Ranger ; breeder-m = Pokémon Breeder ; breeder-f = Pokémon Breeder
+	picture backpacker = sinnoh_hiker ; gardener = old_man_1 ; sky-m = sinnoh_bird_keeper ; sky-f = sinnoh_bird_keeper
+	class backpacker = Backpacker ; gardener = Gardener ; sky-m = Sky Trainer ; sky-f = Sky Trainer
+	picture schoolboy = youngster_frlg ; schoolgirl = sinnoh_school_kid_f ; child-m = little_boy ; child-f = little_girl
+	class schoolboy = Schoolboy ; schoolgirl = Schoolgirl ; child-m = Preschooler ; child-f = Preschooler
+	picture fan-m = sinnoh_pokefan_m ; fan-f = sinnoh_pokefan_f ; belt = blackbelt ; painter = sinnoh_artist
+	class fan-m = Poké Fan ; fan-f = Poké Fan ; belt = Black Belt ; painter = Artist
+	picture cab-man = man ; cab-man-2 = man_2 ; cab-bald = balding_man ; cab-woman = woman_1
+	class cab-man = Cab Driver ; cab-man-2 = Cab Driver ; cab-bald = Cab Driver ; cab-woman = Cab Driver
+	picture alley-boy = boy ; alley-girl = lass_frlg ; alley-little = little_girl ; alley-small = sinnoh_little_girl
+	class alley-boy = Street Kid ; alley-girl = Street Kid ; alley-little = Street Kid ; alley-small = Street Kid
+	# The Battle Chateau: the rank goes on the line, for it grows (class Baron, Viscount, Earl, Marquis, Duke; Baroness ... Duchess)
+	picture noble-m = sinnoh_gentleman ; noble-f = sinnoh_lady
+
+	# ---- people who may come in a scene without standing on the map
+	cast GRACE grace ; SERENA serena ; SHAUNA shauna ; TIERNO tierno ; TREVOR trevor ; SYCAMORE sycamore ; SINA sina ; DEXIO dexio
+	cast ALEXA alexa ; KORRINA korrina ; GURKINN gurkinn ; LYSANDRE lysandre ; DIANTHA diantha ; AZ az ; LOOKER looker ; EMMA emma
+	cast XEROSIC xerosic ; ALIANA aliana ; BRYONY bryony ; CELOSIA celosia ; MABLE mable ; BONNIE bonnie ; PHIL phil ; WULFRIC wulfric
+
+	# ---- the way through, step by step (chokes.json). The table with places, tiles and people is the writers' EVENTS.md
+	event friends called "0 Vaniville: SERENA and SHAUNA have called for you; Route 1 opens"
+	event starter chosen "1 Aquacorde: a ball was taken from TIERNO's box"
+	event chespin chosen "1 Aquacorde: yours is CHESPIN, SERENA's FENNEKIN, SHAUNA's FROAKIE"
+	event fennekin chosen "1 Aquacorde: yours is FENNEKIN, SERENA's FROAKIE, SHAUNA's CHESPIN"
+	event froakie chosen "1 Aquacorde: yours is FROAKIE, SERENA's CHESPIN, SHAUNA's FENNEKIN"
+	only one of chespin chosen, fennekin chosen, froakie chosen
+	event letter in hand "1 Aquacorde: SHAUNA is beaten and you carry the professor's letter"
+	event letter read "1 DONE. Vaniville: GRACE has read it; the bridge of Aquacorde opens"
+	event professor beaten "3 Lumiose, lab: SYCAMORE is beaten, his KANTO starter is yours"
+	event cafe talk "3 DONE. Lumiose, Café Soleil: LYSANDRE, DIANTHA and SERENA; the gate of Route 5 opens"
+	event flute sought "4 Shabboneau Castle: you know that the flute is at Parfum Palace"
+	event flute won "4 Parfum Palace: the owner gave you the Poké Flute"
+	event snorlax gone "4 DONE. Route 7: the bridge is free"
+	event cave free "5 DONE. Glittering Cave: TEAM FLARE is out and the scientist home; the beach door opens"
+	event jaw fossil taken "5 Glittering Cave: the fossil of a TYRUNT"
+	event sail fossil taken "5 Glittering Cave: the fossil of an AMAURA"
+	event korrina met "7 DONE. Geosenge: KORRINA lost in the street; the backpackers go"
+	event tower fight won "8 DONE. Tower of Mastery: SERENA lost; the gym of Shalour opens"
+	event mega ring "9 Tower of Mastery, top: the Mega Ring is on your arm"
+	event surf given "9 Shalour, gate house: SERENA gave HM03"
+	event fly given "10 Coumarine: SYCAMORE gave HM02"
+	event plant pass "11 Route 13: the Power Plant Pass is yours"
+	event power back "11 DONE. Kalos Power Plant: ALIANA is beaten; the lights and the north half of Lumiose are back"
+	event az met "11 Route 13: AZ has passed you on the road"
+	event red cafe talk "12 DONE. Café Lysandre, after the VOLTAGE BADGE: the King's Rock; the gate of Route 14 opens"
+	event factory news "13 DONE. Laverre, after the FAIRY BADGE: SHAUNA and TREVOR bring the news; the hands go"
+	event factory free "14 DONE. Poké Ball Factory: CELOSIA and BRYONY are beaten; Routes 15 and 16 open"
+	event abomasnow free "15 DONE. Frost Cavern: MABLE is beaten; MAMOSWINE is home, Route 17 can be ploughed"
+	event broadcast heard "16 Anistar, after the PSYCHIC BADGE: LYSANDRE has spoken to all Kalos"
+	event bookcase open "16 DONE. Café Lysandre: waiter and waitress beaten; the way into the Labs"
+	event lift unlocked "17 Lysandre Labs B1F: MABLE lost and gave up the lift key (an event, no item)"
+	event weapon risen "17 DONE. Lysandre Labs, bottom: a button is pressed; the stone door of Geosenge opens"
+	event xerneas woken "18 the base: the tree was the one that woke"
+	event yveltal woken "18 the base: the cocoon was the one that woke"
+	only one of xerneas woken, yveltal woken
+	event weapon stopped "18 DONE. The base: LYSANDRE is beaten and the base fallen in; Route 18 opens"
+	event three friends beaten "19 DONE. Route 19: SHAUNA, TIERNO and TREVOR; HM05"
+	event wulfric met "20 DONE. Pokémon Village: WULFRIC goes home; the gym of Snowbelle opens"
+	event ledge fight won "22 DONE. Victory Road: SERENA on the ledge"
+	event kalos champion "23 DONE. Pokémon League: DIANTHA is beaten"
+
+	# ---- side stories that run through several places
+	event exp share given "2 Santalune: ALEXA, after the BUG BADGE"
+	event roller skates "2 Santalune: RINKA's Roller Skates (no item: the bicycle does their work)"
+	event bulbasaur chosen "3 the lab: the KANTO starter you took"
+	event charmander chosen "3 the lab: the KANTO starter you took"
+	event squirtle chosen "3 the lab: the KANTO starter you took"
+	only one of bulbasaur chosen, charmander chosen, squirtle chosen
+	event parade over "23 Lumiose, Centrico Plaza: medals, AZ and his FLOETTE; the morning after in Vaniville"
+	event tmv pass "after 23 Lumiose Station: SINA and DEXIO gave the pass; the ticket gates open"
+	event absolite given "after 23 Kiloude: SERENA lost there and gave the stone"
+	event ring stronger "after 23 Anistar sundial, after absolite given: the Mega Stones of Kalos can be found, LOOKER calls"
+	event looker calls "case 1 Lumiose: LOOKER rang; the bureau on ROUGE PLAZA is open"
+	event ticket center "case 1 a Looker Ticket: the north CENTER"
+	event ticket tower "case 1 a Looker Ticket: PRISM TOWER"
+	event ticket herboriste "case 1 a Looker Ticket: the HERBORISTE"
+	event ticket hotel "case 1 a Looker Ticket: HOTEL RICHISSIME"
+	event ticket museum "case 1 a Looker Ticket: the MUSEUM"
+	event case one closed "the five tickets are in"
+	event case two closed "EMMA and MIMI live at the bureau"
+	event case three closed "peace with the LUMIOSE GANG at the station"
+	event case four closed "ESSENTIA's three fights, the museum, the hotel"
+	event malva beaten "case 5 HOTEL RICHISSIME: MALVA sends you to the hidden floor"
+	event case five closed "the Labs, hidden floor: EMMA is out of the suit, LOOKER is gone"
+
+	# ---- the shops inside the CENTERS
+	mould counter()
+		person clerk#counter @clerk-1, faces down
+			sells standard
+	mould second-counter(GOODS)
+		person clerk#second @clerk-2, faces down
+			sells GOODS
+
+	# ---- a man of TEAM FLARE who fights: use grunt(fields, @4,5, right, 4, "GOLBAT, LIEPARD", "...", "...", "...")
+	mould grunt(TAG, AT, WAY, FAR, TEAM, MEET, BEATEN, TALK)
+		trainer GRUNT flare#TAG AT, faces WAY, sees FAR
+			TEAM
+			meet "MEET"
+			beaten "BEATEN"
+			talk "TALK"
+
+	# ---- a row of tiles that is shut, and the one who stands there and says why
+	mould guard(WHO, PIC, AT, WAY, ROW, BACK, COND, LINE)
+		shut ROW, back BACK, until COND by WHO "LINE"
+		person WHO PIC AT, faces WAY, until COND
+			"LINE"
+
+	# ---- MR. BONDING's little blessing, once a day
+	mould bonding(AT, WAY, GIFT)
+		person MR. BONDING bonding AT, faces WAY
+			daily: "The name is BONDING. MR. BONDING." "Let us be friends for a minute." ; give GIFT
+			then: "One blessing a day." "More would spoil it."
+
+	# ---- a Photo Spot: PHIL and his camera
+	mould photo-spot(AT, LINE)
+		sign AT
+			"PHOTO SPOT." "LINE"
+			ask "PHIL the cameraman comes running up. Have your picture taken?"
+				yes: sound ui_select ; black ; wait 1 ; light ; "Click! PHIL looks at it, and is delighted."
+				no: "PHIL puts the cap back on his camera."
+
+	places
+		Vaniville Town
+		Route 1
+		Aquacorde Town
+		Route 2
+		Santalune Forest
+		Route 3
+		Santalune City
+		Route 22
+		Chamber of Emptiness
+		Route 4
+		Lumiose City South Boulevard East
+		Lumiose City South Boulevard West
+		Lumiose City Vernal Avenue
+		Lumiose City Estival Avenue
+		Lumiose City Centrico Plaza
+		Lumiose City Rouge Plaza
+		Lumiose City Magenta Plaza
+		Lumiose City Jaune Plaza
+		Lumiose City Autumnal Avenue
+		Lumiose City Hibernal Avenue
+		Lumiose City North Boulevard West
+		Lumiose City North Boulevard East
+		Route 5
+		Camphrier Town
+		Shabboneau Castle
+		Route 7
+		Route 6
+		Parfum Palace
+		Parfum Palace Garden
+		The Berry Field
+		The Day Care
+		Battle Chateau
+		Connecting Cave
+		Route 8
+		Ambrette Town
+		Ambrette Aquarium
+		Fossil Lab
+		Route 9
+		Glittering Cave
+		Cyllage City
+		Route 10
+		Geosenge Town
+		Route 11
+		Reflection Cave
+		Shalour City
+		Tower of Mastery
+		Route 12
+		Baa de Mer Ranch
+		Azure Bay
+		Sea Spirit's Den
+		Coumarine City
+		Seaside Station
+		Hillcrest Station
+		Coumarine City Cliff
+		Route 13
+		Kalos Power Plant
+		Prism Tower
+		Lumiose Museum
+		Hotel Richissime
+		Lumiose Station
+		Route 14
+		Laverre City
+		Poké Ball Factory
+		Route 15
+		Lost Hotel
+		Route 16
+		Dendemille Town
+		Frost Cavern
+		Route 17
+		Anistar City
+		Lysandre Labs
+		Team Flare Secret HQ
+		Route 18
+		Terminus Cave
+		Couriway Town
+		Couriway Station
+		Route 19
+		Snowbelle City
+		Route 20
+		Pokémon Village
+		Route 21
+		Victory Road
+		Pokémon League
+		Kiloude City
+		Battle Maison
+		Friend Safari
+		Unknown Dungeon

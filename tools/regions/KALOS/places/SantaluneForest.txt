@@ -1,0 +1,96 @@
+# One path through the dark: up the east side, west through three halls of light. SHAUNA walks behind you and mends what is hurt.
+place Santalune Forest   kind route, ground LAYOUT_KALOS_SANTALUNE_FOREST
+	south -> Route 2, offset 3
+	north -> Route 3, offset -16
+	music firered_MUS_VIRIDIAN_FOREST
+	mark fallen-trunk @28,27 ; mark great-trunk @24,5
+
+	sign @south-sign
+		"SANTALUNE FOREST." "One path in, one path out. The rest is trees."
+	sign @north-sign
+		"NORTH: ROUTE 3 AND SANTALUNE CITY." "Look back once. The wood likes it."
+
+	# ---- the way in: SHAUNA has caught up
+	scene Right behind you   once, step on @22,34..@24,34, if letter read, until scene The hall of light
+		SHAUNA enters from south to beside you
+		SHAUNA "Found you! It is dark in here. Good dark, not bad dark."
+		SHAUNA "I will go behind and you go in front." "If one of yours gets hurt, turn round. I have a whole bag for that."
+		give Paralyze Heal "This is for the PIKACHU. They tingle."
+		SHAUNA walks to @shauna-waits
+		SHAUNA stays
+	person SHAUNA shauna#south @shauna-waits, faces up, from scene Right behind you, until scene A twig cracks
+		ask "Is anybody hurt? Hold still, it is only a plaster."
+			yes: heal "There. All brave, all better."
+			no: "Then on you go. I am right here."
+	scene A twig cracks   once, step on @42,25..@45,25, after scene Right behind you
+		"A twig cracks behind you." "Then a small voice says sorry to it."
+	scene The hall of light   once, step on @29,14..@29,17, after scene A twig cracks
+		SHAUNA enters from east to beside you
+		SHAUNA "Wait. Oh, stop. Look up."
+		SHAUNA "The light comes down like something being poured."
+		SHAUNA "I will wait here a bit. I want to remember this one."
+		SHAUNA walks to @light-hall
+		SHAUNA stays
+	person SHAUNA shauna#light @light-hall, faces up, from scene The hall of light, until scene Running feet
+		ask "I am saving this light for later. Shall I look after your team meanwhile?"
+			yes: heal "There. They looked at the light, too."
+			no: "It gets better, the longer you look."
+
+	scene Running feet   once, step on @4,14..@5,14, @12,11..@15,11, after scene The hall of light
+		"Feet come running through the wood, and stop." "Somebody has found a mushroom."
+
+	# ---- the last clearing: all five
+	person TIERNO tierno#wood @tierno, faces down, from letter read, until scene All five
+		"Hey hey! Out of the trees at last!"
+	person TREVOR trevor#wood @trevor, faces left, from letter read, until scene All five
+		"I had to sharpen it twice already."
+	person SERENA serena#wood @rival, faces down, from letter read, until scene All five
+		"There you are."
+	scene All five   once, step on @6,6..@11,6, @13,6..@14,6, if scene A twig cracks and scene Running feet
+		TIERNO !
+		TIERNO "Here comes the CHAMPION! And he has leaves in his hair!"
+		SHAUNA enters from south to beside you
+		SHAUNA "I kept up! Mostly. I stopped to look at the light."
+		TREVOR "I wrote down eleven kinds." "The... the twelfth bit my pencil."
+		SERENA "You came through that without hurrying." "I will remember how that looked."
+		give Poke Ball "One more. It rolled under my bed, and it belongs with the others."
+		SERENA "ROUTE 3 is just outside. Come, all of you, before TIERNO dances."
+		TIERNO "Too late!"
+		TIERNO jumps
+		everyone leaves north
+
+	# ---- the three in the wood
+	trainer JOEY youngster @youngster-joey, faces left, sees 4
+		SCATTERBUG, FLETCHLING
+		meet "Do not step there! ...Good. Now you may look me in the eye."
+		beaten "You stepped on my plan."
+		talk "There was a line of ants." "They have right of way."
+	trainer ANNA lass @lass-anna, faces right, sees 2
+		PIKACHU
+		meet "Sh! You will frighten... too late. It has seen you."
+		beaten "It wanted to hide. I should have listened."
+		talk "My PIKACHU found me here, not I it." "It had been following my sandwich."
+	trainer LISE lass @lass-lise, faces up, sees 3
+		WEEDLE, BUNNELBY
+		meet "You walk like somebody who knows the way." "Prove it."
+		beaten "All right. That way is north."
+		talk "I have been lost here since Tuesday." "I do not mind any more."
+
+	# ---- those who are here for the wood
+	person painter#wood @41,17, faces left
+		before kalos champion: "Green, says everybody. A green wood." "I have used nine colours, and none is green."
+		then: "I have painted you in, very small." "You are the red spot."
+	person hiker#wood @5,25, faces up
+		"West is a dead end. North-west is a dead end." "I have checked them both. Twice, by mistake."
+	read @fallen-trunk
+		"It fell long ago. New trees grow out of its back."
+	read @great-trunk
+		"Four people could not reach round this trunk." "High up, somebody has carved a P."
+
+	item Potion @potion
+	item Antidote @antidote
+	item Poke Ball @poke-ball
+	item Pinsirite @mega-stone, from ring stronger
+	item Heracronite @mega-stone+1,0, from ring stronger
+
+	wild grass: SCATTERBUG 20, WEEDLE 15, CATERPIE 15, PANSAGE 10, PANSEAR 10, PANPOUR 10, FLETCHLING 10, PIKACHU 6, KAKUNA 2, METAPOD 2, NIMFLORA 10, BERRYUM 10, rare CHESPIN

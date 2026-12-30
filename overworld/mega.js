@@ -98,6 +98,11 @@ export const TRAINER_MEGAS = [
 	{ name: 'BRUNO', species: ['heracross'] },            // the Silver Cave rematch team
 	{ name: 'BLUE', species: ['pidgeot'] },
 	{ name: 'BROCK', species: ['steelix'] },
+	// Kalos: the four who Mega Evolve in its story
+	{ name: 'KORRINA', species: ['lucario'] },
+	{ name: 'LYSANDRE', species: ['gyarados'] },
+	{ name: 'SERENA', species: ['absol'] },                // your rival
+	{ name: 'DIANTHA', species: ['gardevoir'] },
 ];
 const lastWord = s => String(s || '').replace(/\(rematch\)/i, '').trim().split(/\s+/).pop().toUpperCase();
 // the ace to arm for a trainer named `displayName`, or null

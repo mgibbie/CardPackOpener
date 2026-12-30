@@ -1,0 +1,25 @@
+# Couriway Station: the hall by the falls. The trains stand still until the parade is over.
+place Couriway Station   kind building, ground LAYOUT_KALOS_COURIWAY_STATION, music sinnoh_MUS_DPP_CANALAVE
+	door @mat -> Couriway Town@station-door
+
+	person old_woman#uturn @tm89-lady, faces up
+		once: "I missed one train in my life. I turned round, and went home." "Best evening I ever had. Here, learn it from me." ; give TM U-turn
+		after tmv pass: "You have the PASS! Then sit by the window." "And if you do not like it there, turn round."
+		then: "I come for the benches. You meet nobody nicer than people who wait."
+	person sinnoh_policeman#gate @11,4, faces down
+		if tmv pass: "A PASS for the fast train! It leaves from LUMIOSE." "From here we only wave at it."
+		after parade over: "They are cleaning the rails. In LUMIOSE the fast train is running." "Ask in the big hall there."
+		then: "The fast train goes through here without stopping." "When it goes. Since that night at GEOSENGE it does not."
+	person man_2#timetable @13,7, faces up
+		after parade over: "Look, a new timetable! I had only just learned the old one."
+		then: "Every train on this board says: late." "One says: very late. I like that one. It is honest."
+	person little_boy#trains @21,11, faces left
+		before kalos champion: "When I am big I will drive the train." "And I will stop here. Every time. For my granny."
+		then: "Did you come on the train? CHAMPIONs should come on the train."
+	read @4,1
+		"To the north platform. The shutter is down."
+	read @9,1
+		"To the south platform. Behind the glass a clean, empty rail."
+	item Rare Candy @rare-candy
+	hidden Poke Ball @hidden-poke-ball
+	hidden Burn Heal @hidden-burn-heal

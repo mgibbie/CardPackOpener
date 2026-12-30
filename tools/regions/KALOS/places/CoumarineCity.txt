@@ -1,0 +1,137 @@
+# The lower town: harbour, hotel, market, and the station of the only way up.
+place Coumarine City   kind city, ground LAYOUT_KALOS_COUMARINE_CITY_COAST
+	west -> Route 12, offset -4
+	door @hotel-coumarine-door -> room Hotel Coumarine
+	door @harbour-house-door -> room Harbour House
+	door @seaside-station-door -> Seaside Station@mat
+
+	sign @seaside-station-sign
+		"SEASIDE STATION. MONORAIL TO THE CLIFF." "FREE. HOLD ON TO YOUR HAT."
+	sign @hotel-sign
+		"HOTEL COUMARINE. EVERY ROOM LOOKS AT THE SEA." "THE CELLAR TOO, IN SPRING."
+	sign @coumarine-sign
+		"COUMARINE CITY, THE LOWER TOWN." "SALT BELOW, LEAVES ABOVE."
+	sign @quay-sign
+		"HARBOUR. MIND THE ROPES."
+	sign @view-sign
+		"LOOKOUT. ON A CLEAR DAY YOU SEE THE TOWER OF SHALOUR."
+	sign @market-sign
+		"MARKET. INCENSE, BERRIES, FLOWERS."
+
+	person fisher#good @fisherman-good-rod, faces right
+		once:
+			"You came over the water, and you did not fish once on the way?"
+			if Good Rod: "Oh, you own a GOOD ROD. Then it is only laziness. I like that."
+			else: "I cannot look at that. Here." ; give Good Rod "It is the second best one. I keep the best."
+		then: "LUVDISC near the wall, REMORAID further out." "The big ones laugh at us both."
+	person kimono_girl#docks @woman-on-the-docks, faces down
+		once: "I row backwards, so that I see where I have been." "It has taught me something. Take it." ; give TM Trick Room
+		then: "The slow boat arrives first, if you turn the sea round."
+	person schoolgirl#quiz @quiz-girl, faces down
+		daily:
+			if quiz of the hill two: "You have won everything I have! Ask ME something. No, do not."
+			else:
+				if quiz of the hill one:
+					"The second question is harder. I made it up in the bath."
+					choose "What has a bed and never sleeps?" A river, SNORLAX, The hotel
+						A river: "Right! I was sure you would say SNORLAX." ; give TM Acrobatics ; set quiz of the hill two
+						SNORLAX: "Everybody says SNORLAX! Come back tomorrow."
+						The hotel: "Hm! That is nearly good. But no. Tomorrow!"
+						leave: "Think it over in bed."
+				else:
+					"One question a day. One prize each time you are right."
+					choose "What rides up the cliff all day and never gets anywhere?" A HIKER, The monorail, The sun
+						The monorail: "Right! You looked at it, that is cheating, but right." ; give TM Embargo ; set quiz of the hill one
+						A HIKER: "They do get somewhere. To the top. Come back tomorrow."
+						The sun: "Pretty. But wrong. Tomorrow!"
+						leave: "The question will still be here tomorrow."
+		then: "One question a day. The others are not ready yet."
+	person lass#secret @girl-by-the-hotel, faces down
+		once: "Psst. Come closer." "I put a coin in the harbour and wished that my brother gets seasick." ; "Now I feel better. This is about telling secrets." ; give TM Confide
+		then: "My brother is quite green today." "I have not told anybody but you."
+	person little_boy#ferry @boy-from-the-ferry, faces down
+		before kalos champion: "Our ship stopped here three days ago, and Papa will not leave the market."
+		then: "I saw you on the screen, on the ship, in the middle of the sea!" "Everybody ran to one side. The captain shouted."
+	person sailor#quay @sailor-1, faces down
+		before weapon stopped: "Ships from everywhere tie up here." "Lately they stay only an hour. The crews do not like the news."
+		then: "Seven ships today! Yesterday nine!" "I have no rope left."
+	person gentleman#sea @gentleman-by-the-sea, faces down
+		"I own a yacht. That white one." "I get seasick, so I stand here and look at it."
+	person woman_3#shop @shopper, faces up
+		"Incense for the bedroom, incense for the bathroom." "My husband has moved to the balcony."
+	person boy#wingull @boy-with-wingull, faces right
+		"WINGULL eats my bread every day." "Today I hid it. He ate my hat."
+	person WINGULL WINGULL#hat @boy-with-wingull+1,0, faces left
+		"There is a bit of straw in its beak."
+	person cameraman#view @camera-man, faces left
+		before power back: "The lamps on the cliff have gone dim since last week. No good for pictures."
+		then: "One waits for the light. That is the whole trade." "Today it is right, and you stand in it."
+
+	# ---- the market
+	person woman_1#berries @berry-keeper, faces down
+		daily:
+			choose "Good morning! One berry a day is free for whoever greets me nicely." Cheri, Rawst, Pecha, Aspear
+				Cheri: give Cheri Berry
+				Rawst: give Rawst Berry
+				Pecha: give Pecha Berry
+				Aspear: give Aspear Berry
+				leave: "Then the WINGULL gets it."
+		then: "One a day! The bush needs its sleep too."
+	person woman_2#flowers @flower-keeper, faces down
+		"Flowers from up on the cliff. RAMOS grows them." "He counts them before he gives them to me, and he counts them after."
+
+	hidden Elixir @hidden-elixir
+	hidden Awakening @hidden-awakening
+	hidden Heart Scale @hidden-heart-scale-beach
+
+	wild water: TENTACOOL 74, MANTYKE 15, CORSOREEF 10, LAPRAS 1
+	wild rods: LUVDISC 50, LUVDISC 50, REMORAID 60, CHINCHOU 25, CORSOREEF 15, ALOMOMOLA 40, ALOMOMOLA 25, OCTILLERY 25, LANTURN 5, CORSOREEF 5
+
+	person INCENSE SELLER sinnoh_middle_aged_woman#incense @incense-keeper, faces down
+		"Nine kinds! You smell them all at once. I smell nothing any more." ; sells Sea Incense 9600, Lax Incense 9600, Rose Incense 9600, Pure Incense 9600, Rock Incense 9600, Odd Incense 9600, Luck Incense 9600, Full Incense 9600, Wave Incense 9600
+
+	# ============ the hotel
+	room Hotel Coumarine   ground LAYOUT_KALOS_ROOM_HOTEL_LOBBY
+		door @stairs -> room Hotel Coumarine 2F@stairs
+		person gentleman#desk @clerk, faces right
+			before power back: "Welcome. The lift hums, but it does not lift." "Please take the stairs."
+			before weapon stopped:
+				ask "Welcome. A room by the sea, with a bath for six. Will you rest a little?"
+					yes: black ; heal ; light ; "Good morning. Your towels were eaten. It happens."
+					no: "The sea will wait."
+			then:
+				ask "Welcome back. The guests have come back too. Will you rest a little?"
+					yes: black ; heal ; light ; "Good morning. Nobody dreamed badly tonight."
+					no: "Then a pleasant walk to you."
+		person rich_boy#lobby @guest-by-the-window, faces down
+			"I count ships from here." "When there are none, I count windows. Four."
+		person lass#egg @guest-by-the-sofa, faces left
+			before lucky egg given:
+				if friendship 220: "It has not looked away from you once since you came in!" "This is for two who belong together." ; give Lucky Egg ; set lucky egg given
+				else: "I collect friendships. I only look at them, I do not take them." "Yours in front there is nearly ready."
+			then: "It has done something with that egg already. I can tell."
+		person RIBBON WOMAN SINNOH_SOCIALITE#ribbon @4,6, faces down
+			on Sunday: "Sunday is the day of smiles. Hold still, little one." ; sound levelup ; "She ties on a yellow ribbon. It smiles." ; "It suits you both."
+			on Thursday: "Thursday, my careless day. Where did I put the ribbon... ah, on my hat." ; sound levelup ; "She ties on a loose ribbon. It already hangs askew."
+			then: "I am here on Sundays and Thursdays, with ribbons." "Today I am here without."
+		read @11,5 "A paper: LYSANDRE LABS SHOWS A NEW HOLO CASTER. Somebody has drawn a moustache on it."
+	room Hotel Coumarine 2F   ground LAYOUT_KALOS_ROOM_HOTEL_ROOMS
+		person tourist-m#two @guest-west, faces down
+			"I came for one night." "Then I saw the window. That was in the spring."
+		person woman_2#two @guest-middle, faces down
+			before weapon stopped: "The little box said ten days ago that all would be beautiful." "It is beautiful. I do not trust it."
+			then: "I threw my HOLO CASTER into the harbour." "Now a CLAUNCHER gets the news."
+		person sailor#two @guest-east, faces left
+			"I cannot sleep in a bed that stands still."
+		read @4,4 "On the pillow lies a chocolate. Half a chocolate."
+
+	# ============ the house on the harbour
+	room Harbour House   ground LAYOUT_KALOS_ROOM_PARLOUR
+		mark fire @5,2 ; mark books @1,1
+		person old_man_2#scarf @host, faces down
+			once: "Forty years I stood at the wheel with this scarf on, and never a cold." "Now I have a stove. You have the wind." ; give Silk Scarf
+			then: "Without the scarf I feel like a passenger."
+		person old_woman#scarf @guest, faces down
+			"He gave you the scarf? I have knitted him nine." "He always says it is the same one."
+		read @fire "A ship in a bottle. In the bottle's sea swims a very small WAILORD."
+		read @books "Forty logbooks. All of them end with: HOME AGAIN."

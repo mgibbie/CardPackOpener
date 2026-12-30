@@ -38,7 +38,7 @@ function people(ctx, u) {
 	const g = u.ground;
 	for (const o of u.opens || []) ctx.rep.guard(o.node, () => {
 		const shut = b.fresh('Shut'), on = b.fresh('On'); o.cond = openCond(u, o);
-		b.test(o.cond, shut); b.emit(...o.tiles.map(([x, y]) => tileOp(u, x, y, g.tile(x, y), false))); b.goto(on);
+		b.test(o.cond, shut); b.emit(...o.tiles.map(([x, y]) => tileOp(u, x, y, o.look ?? g.tile(x, y), false))); b.goto(on);
 		b.start(shut); b.emit(...o.tiles.map(([x, y]) => tileOp(u, x, y, o.tile, true))); b.goto(on); b.start(on);
 	});
 	for (const s of u.switches || []) {
@@ -168,6 +168,9 @@ function mapFile(ctx, u) {
 			...u.hiddens.map(h => ({ type: 'hidden_item', x: h.x, y: h.y, elevation: 3, item: ctx.T.itemSym(h.item), flag: h.flag })),
 		],
 	};
+	// a warp of the engine is always walked into, unless the map says that its tile decides
+	const doors = (u.opens || []).flatMap(o => o.tiles.filter(([x, y]) => isDoor(u.ground.at(x, y)))); if (doors.length) m.shutWarps = doors.map(([x, y]) => `${x},${y}`);
+	if (u.snows) m.deepSnow = { areas: u.snows.flatMap(s => s.areas), ride: u.snows[0].ride };
 	return m;
 }
 const KIND = { town: 'TOWN', city: 'CITY', route: 'ROUTE', sea: 'OCEAN_ROUTE', cave: 'UNDERGROUND', underwater: 'UNDERWATER' };

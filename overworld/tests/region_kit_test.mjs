@@ -13,9 +13,12 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { compile } from '../../tools/regionkit/compile.mjs';
 import { main } from '../../tools/regionkit/cli.mjs';
+import { Ground } from '../../tools/regionkit/ground.mjs';
+import { elevCompatible } from '../engine.js';
 import { parseBallScript } from '../ball_parse.js';
 import { ledgerOf, mergeText, prove, writeOut, writeReal } from '../../tools/regionkit/merge.mjs';
 import { BASE, CASES, FILE, HUT } from '../../tools/regionkit/refusals.mjs';
+import { gateTiles } from '../../tools/regionkit/ways.mjs';
 import { playRegion } from './region_play_lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../../');
@@ -48,6 +51,11 @@ function lay(c = {}) {
 		for (const [x, y] of cells) l.map[y][x] = l.map[0][0];
 		fs.writeFileSync(path.join(TRIAL, `ground/layouts/${id}.json`), JSON.stringify(l));
 	}
+	// and one with a second opening in its north side, named in its spots as the ground's writers name them
+	const two = structuredClone(route); two.id = 'LAYOUT_TRIAL_TWO';
+	for (const y of [0, 1]) for (const x of [4, 5]) two.map[y][x] = two.map[y][10];
+	fs.writeFileSync(path.join(TRIAL, 'ground/layouts/LAYOUT_TRIAL_TWO.json'), JSON.stringify(two));
+	fs.writeFileSync(path.join(TRIAL, 'ground/layouts/LAYOUT_TRIAL_TWO.spots.json'), JSON.stringify({ spots: {}, doors: {}, areas: {}, edges: { north: { from: 10, to: 11 }, 'north-2': { from: 4, to: 5 } } }));
 	for (const [k, [was, is]] of Object.entries(o.sub || {})) {
 		if (!files[FILE[k]].includes(was)) throw new Error(`the trial region has no "${was}"`);
 		files[FILE[k]] = files[FILE[k]].replace(was, () => is);
@@ -61,6 +69,13 @@ function lay(c = {}) {
 
 async function nodePart() {
 	const before = untouched();
+
+	// heights are walked as the game walks them: a stair (0) joins any two, a bridge (15) leaves you yours, a cliff stops you
+	const slab = (...hs) => { const g = new Ground({ id: 'SLAB', width: 1, height: hs.length, map: hs.map(h => [h << 12]) }, null, [], elevCompatible); return [g.flood([[0, 0]]).size, (g.walk([0, 0], [0, hs.length - 1]) || []).length]; };
+	A(`${slab(7, 0, 5)} ${slab(7, 5, 5)} ${slab(7, 15, 5)} ${slab(5, 15, 5)}` === '3,2 1,0 2,0 3,2', 'a stair between two heights is walked, a cliff and the side of a bridge are not', [slab(7, 0, 5), slab(7, 5, 5), slab(7, 15, 5), slab(5, 15, 5)]);
+	// a door on a mat at the foot of an open floor: you can step onto it from beside, so the ones beside it are guarded too
+	const floor = open => { const g = new Ground({ id: 'FLOOR', width: 5, height: 3, map: [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [open ? 0 : 0x400, 0, 1, 1, open ? 0 : 0x400].map((c, x) => (x === 1 && !open ? 0x400 : c))] }, null, [], elevCompatible); g.beh[2][2] = g.beh[2][3] = 0x65; return gateTiles({ ground: g }, { way: { tiles: [[2, 2], [3, 2]], from: 'down' } }).tiles.map(String).sort().join(' '); };
+	A(floor(true) === '1,2 2,1 3,1 4,2' && floor(false) === '2,1 3,1', 'nobody walks round a closed way out by stepping onto its mat from the side', [floor(true), floor(false)]);
 
 	// 1. the sample
 	const one = await compile(SAMPLE, {}), two = await compile(SAMPLE, {});
@@ -145,6 +160,42 @@ async function outputs(sample) {
 	const nell = '\ttrainer NELL lass @4,5, faces down\n\t\tSHINX\n\t\tmeet "Hi."\n\t\tbeaten "Oh."\n\t\ttalk "Bye."\n';
 	let b = await compile(lay({ sub: { R: ['\tplaces\n', '\tmart ground LAYOUT_SINNOH_SANDGEM_TOWN_MART clerk @1,3, faces up\n\tplaces\n'] }, Y: '\tuse mart @door4\n' }), {});
 	A(b.ok && row(b, 'TrialYard_Mart', 'CLERK').movement_type.endsWith('FACE_UP'), 'or where region.txt says', print(b));
+	// what Kalos asked of the ground
+	const route2 = { sub: { F: ['LAYOUT_SAMPLE_ROUTE_1', 'LAYOUT_TRIAL_TWO'], R: ['\t\tYard\n', '\t\tYard\n\t\tLake\n'] }, files: { 'places/Lake.txt': 'place Lake   kind route, ground LAYOUT_SAMPLE_FERN_TOWN\n\tsouth -> Field\n' } };
+	b = await compile(lay({ ...route2, F: '\tnorth-2 -> Lake\n' }), {});
+	const field = x => get(x, 'data/maps/TrialField_map.json'), joins = (field(b).connections || []).map(c => `${c.map} ${c.direction} ${c.offset}`).sort().join();
+	A(b.ok && joins === 'MAP_TRIAL_LAKE up -6,MAP_TRIAL_YARD up 0', 'a side with two openings leads to two places, each over its own', print(b) || joins);
+	b = await compile(lay(`\tdeep snow @2,16..@4,18, @14,16..@19,18 until bell rung\n${bell}`), {});
+	A(b.ok && JSON.stringify(field(b).deepSnow) === JSON.stringify({ areas: [[2, 16, 4, 18], [14, 16, 19, 18]], ride: 'FLAG_TRIAL_EV_BELL_RUNG' }), 'deep snow is written into the map with the event that treads a way', print(b) || field(b).deepSnow);
+	b = await compile(lay({ F: `\tdeep snow @2,13..@21,13 until bell rung\n${bell.replace('@4,3', '@4,27')}`, sub: { R: ['Field@start', 'Yard@square'] } }), {});
+	A(!b.ok && /bell rung|nobody|reach/.test(print(b)), 'and the walker does not go through it', print(b));
+	b = await compile(lay(`\topens @9,1 when bell rung, open like @10,1\n\tdoor @9,1 -> room Den\n\troom Den   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1\n${bell}`), {});
+	const tiles = JSON.parse(fs.readFileSync(path.join(TRIAL, 'ground/layouts/LAYOUT_SAMPLE_ROUTE_1.json'), 'utf8')).map, set = ops(b).filter(o => /setmetatile/i.test(o.op) && o.x === 9 && o.y === 1);
+	A(b.ok && set.some(o => JSON.stringify(o).includes(String(tiles[1][10] & 0x3FF))) && field(b).coord_events.some(c => c.x === 9 && c.y === 1) && ops(b).some(o => o.op === 'warp' && o.map === 'MAP_TRIAL_FIELD_DEN'), 'a door drawn as a wall opens, and leads on', print(b) || set.length ? { e: print(b), set } : ops(b).map(o => o.op).filter((o, i, l) => l.indexOf(o) === i));
+	b = await compile(lay(`\tshut @10,2..@11,2, back down, until bell rung by BOB "Not yet."\n${bell}`), {});
+	const rows2 = field(b).coord_events.filter(c => c.y === 2 && (c.x === 10 || c.x === 11));
+	A(b.ok && rows2.length === 2, 'one person shuts a whole row of tiles', print(b) || field(b).coord_events);
+	b = await compile(lay({ F: bell, sub: { Y: ['-> room Hut', '-> room Hut   closed until bell rung "The door is locked."'] } }), {});
+	A(b.ok && Object.values(get(b, 'data/strings/TrialYard.json')).some(s => /locked/.test(s)), 'a door may be locked with nobody at it', print(b));
+	b = await compile(lay({ F: bell, Y: '\topens @door1 when bell rung, shut like @5,3\n' }), {});
+	A(b.ok && ops(b).some(o => o.op === 'setmetatile' && o.x === 5 && o.y === 5 && o.impassable) && get(b, 'data/maps/TrialYard_map.json').shutWarps?.join() === '5,5', 'a real door stays shut until a script opens it', print(b));
+	const tower = CASES.find(c => c[0] === 'W6' && /only of floors/.test(c[1]))[3];
+	b = await compile(lay(tower), {});
+	A(b.ok && b.files.has('data/maps/TrialTower_1F_map.json') && b.files.has('data/maps/TrialTower_2F_map.json') && !b.files.has('data/maps/TrialTower_map.json') && get(b, 'data/maps/TrialTower_2F_map.json').warp_events.length === 1, 'a tower may be made only of floors, and is no map itself', print(b) || [...b.files.keys()]);
+	b = await compile(lay({ H: '\t\tdrop @5,2 -> @5,6\n' }), {});
+	A(b.ok, 'a rope lets you down inside one room', print(b));
+	// a writer looks at his own places while others write theirs
+	const far = { sub: { R: ['\tplaces\n', '\tevent bridge mended "in the Yard"\n\tplaces\n'] }, F: '\tperson ANNA lass @13,12\n\t\tafter bridge mended: "It holds."\n\t\tthen: "It is broken."\n', files: { 'places/Gym.txt': 'place Gym   rubbish\n' } };
+	b = await compile(lay(far), { mine: ['Field', 'Yard'] });
+	A(b.ok && [...b.files.keys()].every(f => !/Gym/.test(f)) && b.report.warnings.some(e => /bridge mended/.test(e.msg)), '--mine reads only the places named, and takes the events of region.txt on trust', print(b) || b.report.warnings.map(e => e.msg));
+	b = await compile(lay({ ...far, files: {} }), {});
+	A(!b.ok && /bridge mended/.test(print(b)), '...but the whole region does not', print(b));
+	const more = path.join(TMP, 'more'); fs.mkdirSync(path.join(more, 'layouts'), { recursive: true }); fs.mkdirSync(path.join(more, 'people'), { recursive: true });
+	const trial = lay('\tperson ANNA trial_lady @13,12, "Hi."\n'); fs.renameSync(path.join(trial, 'ground/layouts/LAYOUT_SAMPLE_ROUTE_1.json'), path.join(more, 'layouts/LAYOUT_SAMPLE_ROUTE_1.json'));
+	fs.copyFileSync(path.join(DATA, 'people/lass.png'), path.join(more, 'people/trial_lady.png'));
+	const without = await compile(trial, {}); b = await compile(trial, { more: [more] });
+	A(!without.ok && b.ok, '--more takes layouts and people from another folder too', print(b) || print(without));
+
 	b = await compile(lay(`${person}\t\tonce: give TM Infestation ; give TM Hidden Power\n\t\tthen: "Bye."\n`), {});
 	const given = ops(b).filter(o => o.op === 'give').map(o => o.item), said = Object.values(get(b, 'data/strings/TrialField.json'));
 	A(given.join() === 'ITEM_TM_INFESTATION,ITEM_TM_HIDDEN_POWER' && said.some(s => /received one/i.test(s)), 'a TM goes by the name of its move, and somebody gives it', { given, said, e: print(b) });
@@ -223,6 +274,31 @@ async function parts(ops, get, row) {
 	b = await compile(lay('\tperson CLIFF hiker @15,15\n\t\ttrade BIDOOF for BUNEARY\n\t\t\task "Well, {player}?"\n'), {});
 	const words = Object.values(b.rows['trades.json'] || {}).flatMap(x => (x.ask ? [x] : Object.values(x))).find(x => x?.ask)?.ask, E = await import('../events.js');
 	A(b.ok && E.normalizeText(words || '', { playerName: 'MAY' }) === 'Well, MAY?', 'a trader calls you by your name', { e: print(b), words });
+	// events of which never two are set: a rival for each starter needs no "and not the others"
+	const pick = { Y: `	person BOB man @4,2
+		before wet chosen or hot chosen:
+			choose "Which?" Wet, Hot
+				Wet: set wet chosen
+				Hot: set hot chosen
+		then: "Yours."
+	scene Wet one   once, step on @10,8..@11,8, if wet chosen
+		"Drip."
+	scene Hot one   once, step on @10,8..@11,8, if hot chosen
+		"Hiss."
+` };
+	b = await compile(lay(pick), {});
+	const alone = await compile(lay({ ...pick, sub: { R: ['	places\n', '	only one of wet chosen, hot chosen\n	places\n'] } }), {});
+	A(!b.ok && /S8/.test(print(b)) && alone.ok, 'events that shut each other out need no "and not"', { b: print(b), alone: print(alone) });
+	// a cry is a sound of its own, and a scene may start on tiles that do not lie in one block
+	b = await compile(lay('\tscene Howl   once, step on @10,8, @11,8\n\t\tcry SHINX\n\t\t"It howls."\n'), {});
+	const howl = ops(b).find(o => o.op === 'sound'), played = [], Snd = await import('../sound.js');
+	globalThis.Audio = class { constructor(u) { this.u = u; } cloneNode() { return this; } play() { played.push(this.u); return Promise.resolve(); } };
+	Snd.byName(howl?.id); Snd.byName('door'); delete globalThis.Audio;
+	A(b.ok && howl?.id === 'cry:shinx' && played.join() === 'data/sounds/cries/shinx.ogg,data/sounds/sfx/door.ogg', 'a scene can let a POKeMON cry', { e: print(b), howl, played });
+	A(b.ok && Object.values(b.files.size ? get(b, 'data/maps/TrialField_map.json').coord_events : []).length === 2, 'a scene may start on tiles named one by one', print(b));
+	b = await compile(lay('\tperson ELENA lass @15,15\n\t\ttrade anything for EEVEE\n'), {});
+	const free = Object.values(b.rows['trades.json']?.trades || {}).find(x => x.give === 'eevee'), Tr = await import('../trades.js');
+	A(b.ok && Tr.accepts(free, { speciesId: 'bidoof' }) && Tr.accepts(free, { speciesId: 'onix' }) && !Tr.accepts({ want: 'onix' }, { speciesId: 'bidoof' }), 'a trader may take anything', { e: print(b), free });
 
 	// closed in the middle: at each line that is said, the game is shut and the whole thing starts over
 	const cutOff = (k, label) => {

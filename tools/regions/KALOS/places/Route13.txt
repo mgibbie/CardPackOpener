@@ -1,0 +1,142 @@
+# The Lumiose Badlands: red sand, pipes, a hard wind, and a power plant with somebody in it who should not be there.
+place Route 13   kind route, ground LAYOUT_KALOS_ROUTE13, weather sandstorm
+	door @coumarine-gate -> room Coumarine Gate@east
+	door @lumiose-gate -> Lumiose City Magenta Plaza Route 13 Gate@west
+	door @power-plant-door -> Kalos Power Plant Hall@mat   closed until plant pass "A slot beside the door glows red." "It wants a pass."
+
+	sign @sign-coumarine
+		"ROUTE 13, THE LUMIOSE BADLANDS." "NORTH-WEST: COUMARINE CITY."
+	sign @sign-power-plant
+		"KALOS POWER PLANT. ENTRANCE EAST." "ENTRY WITH A PASS ONLY."
+	sign @sign-lumiose
+		"LUMIOSE CITY, THIS WAY." "SHAKE OUT YOUR SHOES FIRST."
+	sign @sign-badlands
+		"IF A HEAP OF SAND FOLLOWS YOU, IT IS NO HEAP OF SAND."
+	sign @sign-river-bed
+		"HERE RAN A RIVER." "SOMEBODY HAS WRITTEN BELOW: COME BACK."
+	sign @sign-wind
+		"MIND THE WIND. IT COMES FROM THE LEFT."
+	read @shut-door-1+0,-1 "Shut. Behind it something hums."
+	read @shut-door-2+0,-1 "NO ENTRY. PIPES." "The door is hot."
+	read @shut-door-3+0,-1 "Shut, and rusted into its frame."
+	read @shut-door-4+0,-1 "STAFF ONLY, says the door. MAIN DOOR WEST, says a paper on it."
+
+	# ---- the man with the pass
+	shut @35,28..@36,28, back up, until plant pass by GRUNT "Hey! Nobody goes south!" "There is nothing there. Only the plant. And nobody is in it. Go away."
+	trainer GRUNT flare#pass @flare-grunt, faces up, sees 3, until plant pass
+		GOLBAT, HOUNDOOM
+		meet "Halt! Behind me there is nothing at all!" "And for that nothing one needs a pass, and I have it, right here in my hand!"
+		beaten "My pass! The wind has my pass!"
+		talk "It flew off to the north-east. Over there, by the big stone." "Without the pass nobody goes south. Not even I!"
+	person THE PASS ITEM_BALL#pass @power-plant-pass, here if GRUNT#pass beaten and not plant pass
+		"A card, caught on the big stone. KALOS POWER PLANT, it says." ; sound item_get ; "{player} takes the POWER PLANT PASS." ; set plant pass ; "Down in the south a man in red has run off to look for it."
+
+	# ---- the gate of LUMIOSE has no power
+	shut @choke-plant, back down, until power back by GASPARD "Sorry! The gate runs on power, and there is none. Half of LUMIOSE is dark." "The PLANT in the south does not answer. Somebody ought to look."
+	person GASPARD worker_m#gate @power-cut-3, faces right
+		before plant pass: "We can mend the gate. We cannot mend the POWER PLANT from here." "Red suits stand on the way to it. They say it is nothing."
+		before power back: "You have a pass for the PLANT? A real one?" "Then you are the only one in all LUMIOSE. South, past the narrow place!"
+		then: "Opens, shuts, opens, shuts! I could watch it all day." "LUMIOSE has light again, right up to the north end."
+	person worker_m#second @power-cut-2, faces left
+		before power back: "I hold the torch." "It is day, I know. It is about solidarity."
+		then: "I hold the torch still. One never knows."
+	person worker_f#third @70,21, faces up, until power back
+		"The soup has gone cold as well. That runs on power too."
+
+	# ---- the old man who is far too tall
+	scene A very tall man   once, step on @35,27..@36,27, if power back and not az met
+		"The wind drops all at once."
+		AZ enters from west to @33,24
+		AZ faces down
+		AZ "...A flower. Have you seen a flower that flies?"
+		AZ "A small POKéMON holds it. It was given life, and it was too much. She looked at me, and she went."
+		AZ "They took a key from me. It hung here. They know what it opens. They do not know what it costs."
+		AZ ...
+		AZ "You have a light step. That is good. Walk on."
+		AZ leaves west
+		"The wind comes up again. In the sand there are footprints as long as your arm."
+		set az met
+
+	person tourist-m#tent @20,20, faces down
+		before kalos champion: "I pitch my tent. The wind takes it. I fetch it. That is my whole holiday."
+		then: "The CHAMPION! Hold this pole for a moment, will you?" "...Thank you. It is gone again."
+	person hiker#magnet @24,20, faces right
+		"The needle of my compass goes round and round here. MAGNETON feel it too." "Up in the north-west lies a THUNDER STONE. That would make one of them happy."
+	person skater-f#rail @skater-rail-2+0,1, faces up
+		"The old pipes are the best rails in KALOS." "If you fall off, you fall softly."
+	person skater-m#rail @skater-rail-1+0,1, faces right
+		"Wind from behind: fast. Wind from in front: standing still, but with style."
+	person scientist#river @49,26, faces down
+		before power back: "This river bed has been dry for a hundred years." "Now the ground shakes a little at night, too. That comes from the PLANT."
+		then: "Quiet at last under the sand." "The JERBOLTA have come out again. They dig where it is dry."
+
+	item PP Up @pp-up
+	item Smooth Rock @smooth-rock
+	item Hyper Potion @hyper-potion
+	item TM Charge Beam @tm57
+	item Rare Candy @rare-candy
+	item Stardust @stardust
+	item Burn Heal @burn-heal
+	item Thunder Stone @thunder-stone
+	item Flame Plate @flame-plate
+	item X Accuracy @x-accuracy
+	item Sun Stone @sun-stone
+	hidden Nest Ball @hidden-nest-ball
+	hidden Guard Spec @hidden-guard-spec
+	hidden Fire Stone @hidden-fire-stone
+	rock @hyper-potion-rock
+	rock @tm57-rock
+	rock @tm57-rock-2
+	rock @rare-candy-rock
+	rock @stardust-rock
+	rock @burn-heal-rock
+	rock @thunder-stone-rock
+
+	# ---- heaps of sand that run after you: the ground has no tile for a list, so each stands where you can see it
+	mould heap(WHO, TAG, AT, LINE)
+		person WHO HEAP WHO#TAG AT, wanders 1
+			"It ducks into the sand and waits."
+		scene A heap TAG   every time, talk to WHO HEAP#TAG, if PLANT BADGE
+			"LINE"
+			cry WHO
+			battle wild WHO
+				gone: "Only sand. For now."
+				ran: "The heap runs a little way after you, and gives up."
+	use heap(DUGTRIO, heap-north, @31,20, "The heap of sand has three heads.")
+	use heap(DUGTRIO, heap-east, @55,26, "The heap of sand comes nearer when you look away.")
+	use heap(DUGTRIO, heap-west, @20,28, "The heap was over there a moment ago.")
+	use heap(TRAPINCH, heap-river, @45,22, "A round hole in the sand, and at the bottom of it a mouth.")
+	use heap(TRAPINCH, heap-neck, @33,36, "The sand slides away under your foot. Something pulls.")
+	use heap(TRAPINCH, heap-far, @20,50, "Two eyes look out of the sand. They do not blink.")
+	use heap(GIBLE, heap-plant, @48,41, "The heap of sand has a fin.")
+	use heap(GIBLE, heap-south, @30,50, "Something has bitten a piece out of the stone here.")
+	use heap(HELIOLISK, heap-sun, @58,49, "It has spread its frill to the sun, and is not pleased about your shadow.")
+
+	wild rocks: GRAVELER 56, SLUGMA 30, JERBOLTA 8, LUNAPUP 6
+
+	# ============ the gate house of COUMARINE
+	room Coumarine Gate   ground LAYOUT_KALOS_ROOM_GATE_WE
+		door @west -> Coumarine City Cliff@route-13-gate
+		person policeman#gate @guard, faces down
+			before power back: "The board flickers. The power comes and goes from the south." "Today it mostly goes."
+			before weapon stopped: "The board burns steadily again. So do I."
+			then: "Sand on the way in, sand on the way out." "I am glad it is only sand."
+		person punk-guy#sludge @traveller, faces up
+			once: "The wind has ruined my hair. Three hours of work!" "This stuff holds it no more. You take it. Do not ask what is in it." ; give Black Sludge
+			then: "Now I use MUK. He holds."
+		read @weather-board
+			"COUMARINE: mild. ROUTE 13: wind, wind, sand." "LUMIOSE: ---"
+		scene Two in a hurry   once, on enter by @west, if PLANT BADGE
+			SINA enters from @east to @5,5
+			DEXIO enters from @east to @5,4
+			SINA "Stop, {player}! Please stop. We have run all the way from LUMIOSE."
+			DEXIO "The professor sends us. This is the third part of the POKéDEX: MOUNTAIN KALOS."
+			sound item_get
+			"Your POKéDEX now has the pages of MOUNTAIN KALOS."
+			SINA "How did we get here, you ask? On foot, and we were the last ones through the gate."
+			DEXIO "After us it went dark. The whole north of the city. Nobody knows why."
+			SINA "We have a suspicion, and a very good plan. We cannot tell you about it."
+			DEXIO "It has to do with capes."
+			SINA "DEXIO!"
+			SINA leaves by @east
+			DEXIO leaves by @east

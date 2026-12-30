@@ -1,0 +1,219 @@
+# Firs, a rope bridge, three floors of ice. Something howls at the top, and two MAMOSWINE have run up to it and cannot help.
+place Frost Cavern   kind route, ground LAYOUT_KALOS_FROST_CAVERN, weather snow
+	south -> Dendemille Town, offset -2
+	door @cave-mouth -> room 1F@mouth
+	mark firs @13,24 ; mark falls-foot @26,20
+
+	sign @frost-cavern-sign
+		"FROST CAVERN, over the bridge." "One at a time on the ropes. MAMOSWINE: go round."
+	use photo-spot(@photo-spot-sign, "The falls behind you, and snow on your nose. Hold still!")
+	read @firs
+		"Someone has scratched marks into the bark." "The highest one says: SNOW, LAST WINTER. It is over your head."
+
+	trainer ROSS hiker @hiker-ross, faces left, sees 2
+		VIBRAVA
+		meet "That wind up there? No, that is my VIBRAVA!"
+		beaten "Now one can hear the wind."
+		talk "Whatever howls in there, it is not the wind either." "Wind stops to breathe now and then."
+	trainer CELSO sky-m @sky-trainer-celso, faces left, sees 4
+		CARNIVINE, SWANNA
+		meet "CARNIVINE does not fly, he hangs. But he hangs very HIGH!"
+		beaten "He has let go."
+		talk "Over the falls the air goes up like a lift." "At the top you should not look down. I looked."
+	trainer ERA sky-f @sky-trainer-era, faces right, sees 4
+		CRYOGONAL
+		meet "I caught a snowflake on my glove. It was as big as the glove!"
+		beaten "Melted. No, only a little bent."
+		talk "They say no two snowflakes are alike." "Mine says so too, and looks very pleased."
+	trainer SALVADOR painter @artist-salvador, faces up, sees 1
+		SMEARGLE
+		meet "You are standing in my picture! Now I shall have to paint you out by force!"
+		beaten "Stay, then. You give the snow some scale."
+		talk "White on white on white." "At the fair they asked me when I was going to start."
+
+	item TM Stone Edge @tm71
+	item Heart Scale @heart-scale
+	hidden X Sp Def @hidden-x-sp-def
+	hidden Escape Rope @hidden-escape-rope
+	reach @tm71 from @frost-cavern-sign needs SURF, WATERFALL
+	reach @heart-scale from @frost-cavern-sign needs SURF
+
+	wild water: POLIWHIRL 66, FLOATZEL 34, GLASLUG 12
+	# the engine reads the ten places in order: 1-2 Old Rod, 3-5 Good Rod, 6-10 Super Rod
+	wild rods: POLIWAG 50, POLIWAG 50, BASCULIN 35, BASCULIN 35, POLIWHIRL 30, POLIWHIRL 35, POLIWHIRL 35, BASCULIN 20, BASCULIN 5, BASCULIN 5
+
+	# ============ the first floor, and a camp with a fire
+	room 1F   ground LAYOUT_KALOS_FROST_CAVERN_1F
+		door @stairs-up -> room 2F@stairs-down
+		door @west-stairs-up -> room 2F@west-stairs-down
+		door @water-way -> room 1F Room 2@water-way
+		wild cave: JYNX 20, PILOSWINE 20, BEARTIC 20, BERGMITE 20, HAUNTER 16, CRYOGONAL 4, VANILLITE 12, CUBCHOO 7, SMOOCHUM 2, SNOPACH 12, COLARVA 10, rare AURORUS, rare AVALUGG
+		wild water: POLIWHIRL 66, FLOATZEL 34, GLASLUG 12
+		trainer CORDELIA ace-f @ace-trainer-cordelia, faces right, sees 4
+			DOUBLADE
+			meet "On the ice you cannot turn back. Neither can I!"
+			beaten "And there I slid past my own victory."
+			talk "Before you push off, look where you will stop." "That is good advice, and not only here."
+		trainer NEIL ace-m @ace-trainer-neil, faces up, sees 3
+			RAICHU, GOLDUCK, MAROWAK
+			meet "Thunder, water, bone! Nobody has an answer to all three!"
+			beaten "You had an answer to all three."
+			talk "Down by the camp the river leads off to the east." "Whoever can SURF finds a small room there, and it glows blue."
+		trainer ALAIN hiker @hiker-alain, faces left, sees 4
+			GRAVELER, GRAVELER, CARBINK
+			meet "Two rocks and a jewel! I found the jewel while looking for a third rock!"
+			beaten "Now I have three rocks."
+			talk "I climb down here because it is warmer than at home." "My wife says I should stop leaving the window open."
+		person ace-f#camp @camp-healer, faces down
+			before abomasnow free: "We made camp here when the howling began. You look cold. Come to the fire, all of you." ; heal "Better. If you have to turn round up there, the fire is still burning."
+			then: "The howling has stopped, and I cannot sleep for the quiet." ; heal "There. The fire is staying, and so am I, a little."
+		person backpacker#camp @camp-guest, faces left
+			before abomasnow free: "Two MAMOSWINE went past in the night. They did not even stop for the soup." "Behind them came people in red. They did stop for the soup."
+			then: "The two MAMOSWINE came by again, and THIS time they had soup." "There is no more soup."
+		read @camp-fire
+			"A small fire on a flat stone." "The ice all round it is dripping, but keeps its distance."
+		item Hyper Potion @hyper-potion
+		item Never-Melt Ice @never-melt-ice
+		hidden Dusk Ball @hidden-dusk-ball
+		hidden Ice Heal @hidden-ice-heal
+		reach @never-melt-ice from @mouth+0,-1 needs SURF
+
+	# ============ the blue room behind the river
+	room 1F Room 2   ground LAYOUT_KALOS_FROST_CAVERN_1F_ROOM2
+		wild cave: JYNX 20, PILOSWINE 20, BEARTIC 20, BERGMITE 20, HAUNTER 16, CRYOGONAL 4, VANILLITE 12, CUBCHOO 7, SMOOCHUM 2, SNOPACH 12, COLARVA 10, rare AURORUS, rare AVALUGG
+		wild water: POLIWHIRL 66, FLOATZEL 34, GLASLUG 12
+		read @ice-rock
+			if EEVEE in the party and not frost blue splinter: "The blue rock is so cold that it burns. EEVEE lays a paw on it and does not take it away." "A splinter comes loose with a clear little sound." ; give Ice Stone "Hold it to EEVEE, and it knows what it wants to be." ; set frost blue splinter
+			if frost blue splinter: "The blue rock glows." "Where the splinter was, the ice has grown again."
+			then: "A rock with blue light in it. It is so cold that it burns." "In the frost on it there are small paw prints. They go up to it, and larger ones go away."
+		item Icy Rock @icy-rock
+
+	# ============ the second floor, two ways up that meet in the middle
+	room 2F   ground LAYOUT_KALOS_FROST_CAVERN_2F
+		door @stairs-up -> room 3F@stairs-down
+		wild cave: JYNX 20, PILOSWINE 20, BEARTIC 20, BERGMITE 20, HAUNTER 16, CRYOGONAL 4, VANILLITE 12, CUBCHOO 7, SMOOCHUM 2, SNOPACH 12, COLARVA 10, rare AURORUS, rare AVALUGG
+		wild water: POLIWHIRL 66, FLOATZEL 34, GLASLUG 12
+		trainer DELMON hiker @hiker-delmon, faces right, sees 4
+			RELICANTH, RHYDON
+			meet "I dug one of these out of the rock! The other one dug ME out!"
+			beaten "Dig, RHYDON. I want to sink into the ground."
+			talk "RELICANTH lay in the ice here for a hundred million years." "He was not even late for lunch."
+		trainer EOIN & WOLF psychic-m & belt @22,18 & @23,18, faces down, sees 2, class Brains and Brawn
+			GRUMPIG & HARIYAMA
+			meet "I have worked out exactly where you will stand." & "I push."
+			beaten "I had not worked out THAT." & "It pushed."
+			talk "He carries me over the ice." & "He tells me where to."
+		trainer KINSEY battle_girl @battle-girl-kinsey, faces left, sees 4
+			SAWK, MIENSHAO
+			meet "Punching ice makes hard hands! Here, feel! No, with your POKéMON!"
+			beaten "Ow. The ice hits more softly."
+			talk "One thousand times left, one thousand times right." "At nine hundred the wall fell down. I had to look for a new one."
+		trainer ALONZO belt @black-belt-alonzo, faces up, sees 2
+			SCRAFTY, THROH
+			meet "Whoever stands still in here freezes! So hold on tight!"
+			beaten "At least I am warm now."
+			talk "On the floor above, they have a cage. I do not hit people." "Today I thought about it."
+		item Ice Heal @ice-heal
+		item Dire Hit @dire-hit
+		item Max Repel @max-repel
+		hidden Ice Heal#rock @hidden-ice-heal
+		hidden Super Potion @hidden-super-potion
+		hidden Pearl @hidden-pearl
+
+	# ============ the top: ABOMASNOW and the people in red
+	room 3F   ground LAYOUT_KALOS_FROST_CAVERN_3F
+		wild cave: JYNX 20, PILOSWINE 20, BEARTIC 20, BERGMITE 20, HAUNTER 16, CRYOGONAL 4, VANILLITE 12, CUBCHOO 7, SMOOCHUM 2, SNOPACH 12, COLARVA 10, rare AURORUS, rare AVALUGG
+		trainer BRENT hiker @hiker-brent, faces down, sees 3
+			PROBOPASS
+			meet "My compass points at PROBOPASS. ALWAYS at PROBOPASS! I have been lost since Monday!"
+			beaten "He has turned his nose away. So THAT is north!"
+			talk "Follow the nose, I thought." "It was the wrong nose."
+		trainer KENJI belt @black-belt-kenji, faces left, sees 4
+			GURDURR
+			meet "GURDURR trains with a steel beam, I train with GURDURR!"
+			beaten "I think I would rather have the beam."
+			talk "Red coats came by. I asked them for a bout." "They asked whether it cost anything."
+		trainer GABRIELLE battle_girl @battle-girl-gabrielle, faces up, sees 4
+			MEDICHAM
+			meet "I stand on one leg on the ice until somebody comes. Eleven hours! And now YOU come!"
+			beaten "My other leg has gone to sleep."
+			talk "Behind me a slide runs off at a slant, up into a side room." "Fall with it, do not fight it."
+		trainer GRUNT flare#cavern @flare-grunt, faces down, sees 3, until abomasnow free
+			GOLBAT, MANECTRIC
+			meet "Private howling! Go away!"
+			beaten "I am too cold to be angry."
+			talk "They gave us suits for this. Thin ones, but of a very good cut."
+
+		person MABLE mable @flare-mable, faces up, until abomasnow free
+			"Not now. I am taking a reading."
+		person ABOMASNOW ABOMASNOW#cage @abomasnow, faces down, until abomasnow free
+			"HROOOO!" "It has its back to the wall, and nowhere to go."
+		person MAMOSWINE MAMOSWINE#big @25,6, faces right, until abomasnow free
+			"MWOOH!" "It stamps, and does not dare to go nearer."
+		person BROTHER MAMOSWINE#small @33,6, faces left, until abomasnow free
+			"MWOO..." "It is shaking, and not from the cold."
+
+		scene What howls up here   once, step on @28,14..@29,14, until abomasnow free
+			"From the cave in front of you comes a howl. Snow falls from the ceiling."
+			TREVOR enters from south to @28,15
+			TREVOR "{player}! W-wait for me!"
+			you face down
+			TREVOR "The camp people said the red coats were up here. So I ran. I never run!"
+			TREVOR "That is an ABOMASNOW. It is not angry. It is afraid. I have read how they sound."
+			TREVOR "I am afraid too. But I am coming with you."
+			you walk to @29,13
+			TREVOR walks to @28,13
+			MABLE faces down
+			MABLE "Company! And I had just got it to howl the right note."
+			MABLE "When an ABOMASNOW is cornered it gives off a force that we could make good use of. So I corner it. Science!"
+			TREVOR "That is n-not science! That is just being cruel with a notebook!"
+			MABLE "Oh, a little professor. And you, I know you. You are the one who came out of our factory with the president's ball."
+			MABLE "Our leader wants everything on this mountain that gives off light. He will not get it with you standing in the snow. HOUNDOOM!"
+			battle MABLE#cavern (HOUNDOOM)
+				beaten "In this cold even HOUNDOOM goes out!"
+			heal
+			MABLE "Two hours of howling, and now the needle stands at nothing. You have ruined a very good curve."
+			MABLE "Keep your snowman. The thing we are building will not miss one snowman."
+			black
+			MABLE vanishes
+			wait 1
+			you walk to @player-before-abomasnow
+			TREVOR walks to @28,8
+			light
+			you face up
+			TREVOR faces up
+			ABOMASNOW ...
+			cry ABOMASNOW
+			"ABOMASNOW lets its arms sink. It looks at you for a long time."
+			"Then it digs in its own snow and holds something out to you."
+			give Abomasite
+			TREVOR "It likes you. That m-means you may keep it, I think."
+			TREVOR "And look, the two over there! They have the bells of the stall in DENDEMILLE on. They came to help it!"
+			cry MAMOSWINE
+			TREVOR "They heard it howl, all the way down in the town. ...I heard it as well. I took longer."
+			TREVOR faces you
+			TREVOR "She said, the thing we are building. I will write that down. SERENA must hear it."
+			TREVOR "With the MAMOSWINE home again, the road to ANISTAR will soon be ploughed. Go ahead. I will see the three of them down."
+			set abomasnow free
+			black
+			ABOMASNOW vanishes
+			MAMOSWINE vanishes
+			BROTHER vanishes
+			TREVOR vanishes
+			wait 1
+			light
+		person TREVOR trevor#cavern @trevor, faces up, from abomasnow free, until broadcast heard
+			"They are home. I walked behind them the whole way." "Now I am back to write down how it sounds when nobody frightens it." "It hums."
+		person ABOMASNOW ABOMASNOW#free @29,7, wanders 1, from abomasnow free
+			before weapon stopped: "ABOMASNOW hums, deep down, like a stove."
+			then: "ABOMASNOW lifts its head and puts a cold hand on yours." "Then it goes on humming."
+
+		item Ether @ether
+		item Zinc @zinc
+		item TM Frost Breath @tm79
+		item Scizorite @scizorite, from ring stronger
+		hidden PP Up @hidden-pp-up
+		hidden Elixir @hidden-elixir
+		reach @tm79 from @stairs-down+0,1
+		reach @zinc from @stairs-down+0,1
+		reach @ether from @stairs-down+0,1

@@ -1,0 +1,109 @@
+# The south-west spoke: the newspaper, the daily number and the skaters' café.
+place Lumiose City Estival Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_ESTIVAL_AVENUE, section Lumiose City
+	south -> Lumiose City South Boulevard West, offset -36
+	east -> Lumiose City Centrico Plaza, offset -30
+	door @lumiose-press-door -> room Lumiose Press 1F
+	door @loto-id-center-door -> room Loto Id Center
+	door @cafe-rouleau-door -> room Cafe Rouleau
+
+	sign @estival-avenue-sign "ESTIVAL AVENUE, the avenue of summer."
+	sign @press-square-sign "PRESS SQUARE." "Yesterday's paper may be sat upon."
+	sign @loto-id-sign "LOTO-ID CENTER. One draw a day." "Bring your POKéMON and your luck."
+	sign @centrico-plaza-sign "To the right: CENTRICO PLAZA."
+
+	person EDMOND man#press @reporter, faces down
+		before red cafe talk: "Who put the light out? The POWER PLANT says: a cable." "A cable in a red suit?"
+		before factory free: "I asked at the red café for a word with the owner." "I got a very good coffee and no word."
+		before broadcast heard: "First the plant, then the POKé BALL FACTORY." "I draw lines on a map. They all end here."
+		before weapon stopped: "He told everybody himself." "The greatest story of my life, and I had it one minute late."
+		then: "I have written it all down, and left out the end." "Nobody saw the end but you."
+	person old_man_2#paper @reader-with-a-paper, faces right
+		before broadcast heard: "The paper says: fine weather, no change." "I like a paper with no change in it."
+		before weapon stopped: "I began with the back page today." "Even the crossword says FLOWER."
+		before kalos champion: "The front page is one word: ALIVE."
+		then: "A picture of you, across four columns." "I made a hat of it. A very fine hat."
+	person fat_man#parasols @man-under-the-parasols, faces up
+		"I come for the shade and stay for the cake." "Then I am hot, and need the shade again."
+	person CORENTIN skater-m#turn @skater-360, looks around
+		once: "Now the 360! Wheels together, arms in, and do not look at anything." "Whee! And you see the whole square at once."
+		then: "Once round, and you are where you began." "Only a little prouder."
+	person little_girl#turn @girl-watching-the-skater, faces left
+		"He has fallen eleven times." "I clap each time, so that he does not stop."
+	person FLORE skater-f#rouleau @guest-of-cafe-rouleau, faces down
+		before weapon stopped: "CAFé ROULEAU! One may roll right up to the counter." "Getting away from it again is the hard part."
+		then: "When the ground shook we all rolled to one side of the café." "We called it a trick."
+	person boy#estival @boy, faces right
+		before broadcast heard: "At four in the morning this avenue belongs to me and one MEOWTH." "I am not supposed to know that."
+		then: "Everybody was so quiet on that day." "I heard the lamps hum. I had never heard them before."
+	person tourist-f#estival @tourist, faces right
+		before kalos champion: "My guide book has the avenues in the wrong order." "I have been to summer twice, and never to autumn."
+		then: "Did the parade really come by here? I was in the museum." "Three hours. For a duck."
+	person old_man_1#estival @old-reader, faces down
+		"I read the last page first." "At my age one likes to be sure of it."
+	person lass_frlg#estival @lass, faces up
+		before kalos champion: "I want to write for the PRESS. I wrote about my street." "They said: more street, less me."
+		then: "They printed me! Eight lines." "They are about your shoes."
+
+	# ============ the newspaper
+	room Lumiose Press 1F   ground LAYOUT_KALOS_LUMIOSE_CITY_LUMIOSE_PRESS_1F
+		door @stairs-up -> room Lumiose Press 2F@stairs-down
+		person PERRINE woman_1#press @clerk, faces down
+			before press tour: "The LUMIOSE PRESS, good day. If it burns, tell me first, then the firemen." "ALEXA is up the stairs. She shows people round when she ought to write."
+			then: "I telephone, I type, I water the fern." "The fern was on the front page once. It was a thin week."
+		person HILAIRE man_2#press @by-the-door, faces left
+			before broadcast heard: "Run, run! The page closes at six!" "It is always six."
+			before weapon stopped: "Three days, he said. We print twice a day now." "In case there is no third."
+			then: "For three days nobody told us when to close the page." "We just wrote."
+		read @front-page
+			before power back: "Front page: DARK! Below it, small: PRICE OF CANDLES DOUBLED."
+			before factory free: "Front page: LIGHT AGAIN! Below it: WHO WAS IT?"
+			before broadcast heard: "Front page: POKé BALLS AT LAST. A child holds up five."
+			before weapon stopped: "Front page, in the largest letters they have: DO NOT PANIC."
+			before kalos champion: "Front page: THE SKY IS STILL THERE."
+			then: "Front page: KALOS HAS A CHAMPION. The cap is bigger than the headline."
+	room Lumiose Press 2F   ground LAYOUT_KALOS_LUMIOSE_CITY_LUMIOSE_PRESS_2F
+		person ALEXA alexa#press @alexa, faces down
+			before press tour: "One line, and I am yours. Wait by the desks, do."
+			before weapon stopped: "My sister prints insects, and I print people." "We both wait until they hold still."
+			then: "VIOLA wants the picture, I want the words." "You could give us both, you know. No? One day."
+		scene ALEXA shows you round   once, step on @tour-stop, until press tour
+			ALEXA !
+			ALEXA walks beside you
+			ALEXA "You came! I am ALEXA. VIOLA of SANTALUNE is my little sister."
+			ALEXA "This is where the paper is made. Here one writes, there one shortens, and over there one cries."
+			ALEXA "A newspaper is yesterday, folded." "But somebody tells a lie today. And that must be in it tomorrow."
+			ALEXA "There are people in red suits in KALOS. They pay for everything, and never say what for."
+			ALEXA "If you see something, tell me. If I see something, I print it. Agreed?"
+			give Rare Candy "Our prize for the best letter of the week. Nobody wrote one."
+			set press tour
+			ALEXA goes home
+		read @alexas-desk "Three cold cups, a map of KALOS, and a photograph of a SURSKIT."
+		person schoolgirl#press @2,3, faces down
+			"I shorten. Yesterday I made four pages into one word." "They kept it."
+
+	# ============ the daily number
+	room Loto Id Center   ground LAYOUT_KALOS_ROOM_STORE
+		person LUCE clerk#loto @seller, faces right
+			daily:
+				"Welcome to LOTO-ID! We draw a number, and look whether one of your POKéMON has it."
+				sound ui_select
+				"The wheel turns, and turns, and..."
+				give one of Moomoo Milk, Moomoo Milk, Moomoo Milk, Moomoo Milk, Moomoo Milk, Moomoo Milk, Moomoo Milk, PP Up, PP Up, PP Up, PP Up, PP Max, PP Max, Rare Candy, Rare Candy, Master Ball
+				"It fits! That is your prize. Come again tomorrow."
+			then: "One draw a day." "The wheel must rest. It gets dizzy."
+		person AMEDEE balding_man#loto @customer, faces up
+			"I have worked it all out. I win on the third of next month." "I have already bought the hat."
+		read @balls "The big prize under glass: a MASTER BALL." "Fingerprints all over it, and all from one man."
+
+	# ============ the skaters' café
+	room Cafe Rouleau   ground LAYOUT_KALOS_ROOM_CAFE
+		person clerk#rouleau @seller, faces down
+			"Hold on to the counter. Now order." "The other way round, and I find you by the door."
+		person skater-m#rouleau @guest-1, faces left
+			before kalos champion: "Five tricks this city knows. I can do four." "The fifth nobody will show me. They say it needs an empty street."
+			then: "There is a trick called after you now." "You fall, get up, and win."
+		person skater-f#counter @guest-4, faces up
+			"I learned on the stones of the south gate." "Since then my teeth are loose, and I am never afraid."
+		person old_woman#rouleau @guest-3, faces right
+			"I come for the noise. At home it is so quiet that I hear the soup."
+		read @slate "LEMON FIZZ. BANANA. PLASTERS, FREE."

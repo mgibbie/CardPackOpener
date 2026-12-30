@@ -1,0 +1,173 @@
+# The tower in the sea: one ring for five friends, a fight for it, and on the roof the ring itself.
+place Tower of Mastery   kind route, ground LAYOUT_KALOS_TOWER_OF_MASTERY
+	south -> Shalour City, offset -10
+	door @tower-door -> room 1F
+
+	item Max Ether @max-ether
+	hidden Stardust @hidden-stardust
+	person belt#rock @black-belt, faces down
+		"Every morning I hit this rock a thousand times." "The rock says nothing. I respect that."
+	person skater-m#sand @skater, faces right
+		"Wheels and wet sand. I learn everything the slow way."
+	person lass#foot @girl-looking-up, faces up
+		before mega ring: "How many stones are in it? I always lose count at the first window."
+		then: "There was a light up there, and a shape in it!" "I lost count again."
+
+	wild water: TENTACOOL 76, MANTYKE 14, TUBAREEL 10
+	wild rods: LUVDISC 50, LUVDISC 50, REMORAID 60, CHINCHOU 25, TUBAREEL 15, ALOMOMOLA 40, ALOMOMOLA 25, OCTILLERY 25, LANTURN 5, TUBAREEL 5
+
+	# ============ the hall
+	room 1F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_1F
+		door @ramp-up -> room 2F@ramp-down
+		read @14,12
+			"A LUCARIO of stone, twice as tall as a man, with long locks in a wind that is not there."
+
+		person GURKINN gurkinn @gurkinn, faces down
+			before tower fight won: "One ring. I wish it were five." "Settle it between you, and settle it well."
+			before RUMBLE BADGE: "The ring waits at the top, and my granddaughter waits in her GYM." "She will not hand over the one without the other."
+			before mega ring: "She is up on the roof. She took the ramps on wheels." "I have asked her not to do that since she was five."
+			before weapon stopped: "One stone in the ring, one with the POKéMON." "The rest is between you two, and I cannot teach it."
+			before kalos champion: "So the light that hurts came out of the same old well as ours." "Use yours gently."
+			then: "Guru of a CHAMPION! I have put it on my card."
+		person SERENA serena#hall @rival, faces up, until tower fight won
+			before ring promised: "Quiet. He is about to begin."
+			then: "Ready when you are."
+		person SHAUNA shauna#hall @shauna, faces up, until tower fight won
+			before ring promised: "Look at that statue! Look at its hair!"
+			then: "I cannot watch! I am going to watch."
+		person TIERNO tierno#hall @tierno, faces up, until tower fight won
+			before ring promised: "This hall has an echo. An echo is a beat."
+			then: "I would only have danced with it anyway."
+		person TREVOR trevor#hall @trevor, faces up, until tower fight won
+			before ring promised: "I am writing everything down. Please speak slowly."
+			then: "I... I would have been afraid to lose it."
+		person KORRINA korrina#hall @korrina-waits, faces down, until tower fight won
+			before ring promised: "Grandfather does the talking. I do the rest."
+			then: "Well? Who of you two? I am getting cold wheels."
+
+		scene One ring for five   once, on enter, if korrina met
+			KORRINA "That is the one, grandfather! That is {player}!"
+			you walk to @player-in-the-scene
+			GURKINN "Welcome to the TOWER OF MASTERY. I am GURKINN, the Mega Evolution Guru."
+			KORRINA "He is my grandfather. The other thing is on his card."
+			GURKINN "Long ago a LUCARIO stood on this rock beside a friend, and went past its last form."
+			GURKINN "Our family has kept the secret since. Two stones, and one bond."
+			TREVOR "P-past its last form! Which page do I put that on?"
+			GURKINN "The stone for a person sits in a MEGA RING. I have one ring. Only one."
+			SHAUNA "One? There are five of us!"
+			TIERNO "I have my dancing. Count me out!"
+			TREVOR "And I only want to write about it."
+			SHAUNA "Then it is {player} or SERENA! You are the strongest anyway."
+			SERENA "I would like it. I will not pretend that I would not."
+			SERENA "But not as a present. Come to me when you are ready, {player}, and we will see."
+			set ring promised
+
+		mould ring-fight(HERS, YOURS)
+			scene The ring and HERS   once, talk to SERENA, if YOURS chosen and ring promised
+				SERENA "All of it, please. I would notice."
+				battle SERENA#tower-YOURS (MEOWSTIC, ABSOL, HERS)
+					beaten "That was all of mine."
+				heal
+				SERENA "It is yours. It is even the right way round." "I will find something of my own."
+				SHAUNA jumps
+				SHAUNA "That was the best fight I ever did not watch!"
+				GURKINN "Then it is settled. And nobody shouted. My generation shouted."
+				KORRINA "Not so fast! The ring is mine to hand over, and I give it to nobody who has not beaten me."
+				KORRINA "My GYM is in the middle of town. Come at once!"
+				KORRINA leaves by @mat
+				TIERNO and TREVOR walk to @13,19, @12,19
+				TIERNO leaves by @mat
+				TREVOR leaves by @mat
+				SHAUNA leaves by @mat
+				SERENA "Go on. She does not like to wait. I do not mind it."
+				SERENA leaves by @mat
+				set tower fight won
+		use ring-fight(BRAIXEN, chespin)
+		use ring-fight(FROGADIER, fennekin)
+		use ring-fight(QUILLADIN, froakie)
+
+		person belt#hall @black-belt, faces right
+			"A thousand kicks a day, on this one flagstone." "It is a little lower than the others now."
+		person skater-f#hall @skater, faces left
+			"KORRINA comes down the ramps backwards." "GURKINN shuts his eyes. I count the bumps."
+		person belt#pupil @pupil, faces down
+			before mega ring: "First you sweep the hall for a year. Then they tell you the secret." "It is month eleven."
+			then: "They told me the secret! It was: keep sweeping."
+
+	# ============ the names
+	room 2F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_2F
+		door @ramp-up -> room 3F@ramp-down
+		read @names+0,-1
+			before mega ring: "The names of all who ever wore the ring here, cut in the wall." "Below the last name there is a smooth place."
+			then: "The names of all who ever wore the ring here." "The last one is fresh: {player}."
+		person old_woman#names @reader-of-names, faces up
+			"My great-grandmother is in the third row." "She wore the ring to milk the cows, they say."
+		person belt#second @black-belt, faces right
+			"I guard the names." "Nobody has ever tried to steal one."
+
+	# ============ the masters
+	room 3F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_3F
+		door @ramp-up -> room 4F@ramp-down
+		item TM Low Sweep @tm47
+		person old_man_1#master @master, faces down
+			before mega ring: "Kneel down, breathe in, think of your POKéMON." "You are thinking of lunch. Everybody does."
+			then: "You kneel down once and get the ring." "I have knelt for fifty years. I got knees."
+		person belt#knee @kneeling-black-belt, faces right
+			"..." "I may not talk. Please go on."
+		person skater-m#knee @kneeling-skater, faces left
+			"Kneeling with wheels on is the hard part."
+
+	# ============ the room of LUCARIO
+	room 4F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_4F
+		door @ramp-up -> room Roof@ramp-down
+		person LUCARIO LUCARIO#west @lucario-one, faces right
+			"It holds out a paw and feels the air round you." "It nods."
+		person LUCARIO LUCARIO#east @lucario-two, faces left
+			"It sits with its eyes shut." "One ear follows you."
+		person ISAURE ace-f#keeper @keeper-of-lucario, faces up
+			"The grown ones live up here with us." "They know who comes before the door opens. It makes surprises difficult."
+		read @view-of-the-sandbank+0,-1
+			"Through the slit you see the sand bank, the town, and somebody on wheels."
+
+	# ============ under the open sky
+	room Roof   ground LAYOUT_KALOS_TOWER_OF_MASTERY_ROOF
+		person KORRINA korrina#roof @korrina, faces up, here if RUMBLE BADGE and not mega ring
+			"Do not look down. I did once."
+		person HER LUCARIO LUCARIO#hers @lucario-of-korrina, faces up, here if RUMBLE BADGE and not mega ring
+			"It stands beside KORRINA like her shadow."
+		person LUCARIO LUCARIO#yours @lucario-that-chooses, faces up, here if RUMBLE BADGE and not lucario came
+			before mega ring: "It has watched the ramp since morning."
+			then:
+				"LUCARIO is still here, looking at the ramp."
+				ask "Shall it come with you?"
+					yes: give pokemon LUCARIO, holding Lucarionite ; set lucario came
+					no: "It sits down again. It has time."
+		person belt#roof @4,3, faces down
+			before RUMBLE BADGE: "From up here you see the whole bay." "And how far one falls."
+			then: "I sweep the roof." "The wind helps. The wind also hinders."
+
+		scene The ring on the roof   once, on enter, if RUMBLE BADGE
+			you walk to @7,7
+			KORRINA "There you are! Is it not grand? Here the first one did it, on these very stones."
+			KORRINA "The ring is yours, that is settled. But a ring in a box teaches nobody anything."
+			KORRINA "So I show you first, and you see it from the front. LUCARIO! Past the last form!"
+			cry LUCARIO
+			battle KORRINA#roof (LUCARIO (holding Lucarionite))
+				beaten "Did you see the light? Did you SEE it?"
+			heal
+			KORRINA "That is all it is: a stone, a stone, and the two of you."
+			sound fanfare badge
+			"{player} puts on the MEGA RING."
+			if Key Stone: KORRINA "You carry a KEY STONE of your own? Then it has only been waiting for its ring."
+			else: KORRINA "The KEY STONE sits in the middle. Never polish it. It does that itself." ; give Key Stone
+			set mega ring
+			LUCARIO walks to @6,7
+			LUCARIO heart
+			KORRINA "Oh. He has made up his mind, you know. He did that back in GEOSENGE."
+			LUCARIO goes home
+			ask "LUCARIO wants to come with you. Take it along?"
+				yes: give pokemon LUCARIO, holding Lucarionite ; set lucario came ; KORRINA "Take good care of him! He likes the window side."
+				no: KORRINA "Then he waits here. He is stubborn. I know nobody like that."
+			KORRINA "There are more such stones, all over KALOS. Keep your eyes open. I am off, I have a GYM!"
+			KORRINA leaves by @ramp-down
+			HER LUCARIO vanishes

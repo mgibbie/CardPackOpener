@@ -1,0 +1,12 @@
+# Above: the other end of the single rail.
+place Hillcrest Station   kind building, ground LAYOUT_KALOS_HILLCREST_STATION
+	door @mat -> Coumarine City Cliff@hillcrest-station-door
+	door @monorail -> Seaside Station@monorail
+
+	person old_man_1#beat @metronome-man, faces right
+		once: "Tick, tock, tick, tock. Do you hear the wheels? They keep time better than I do." "I taught that beat to a TOGEPI. Now you." ; give TM Metronome "What comes out, nobody knows. That is the music."
+		then: "Tick, tock." "...I missed one. Because of you."
+	person STATION HAND worker_f#hand @station-hand, faces right
+		before PLANT BADGE: "Mind the step. Straight out, then up the lawns: CENTER, GYM, tree." "The tree IS the GYM."
+		before weapon stopped: "My brother works at the bottom. We wave to each other once a minute."
+		then: "My brother came up to see me! After eleven years!" "He was ill the whole way."

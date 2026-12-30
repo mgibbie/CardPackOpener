@@ -1,0 +1,64 @@
+# The hill between the town of stones and the cave of glass.
+place Route 11   kind route, ground LAYOUT_KALOS_ROUTE11
+	west -> Geosenge Town, offset 6
+	door @cave-mouth -> Reflection Cave 1F@south-mouth
+	door @slope-mouth -> Reflection Cave B1F@slope-mouth
+	mark spare-tile @7,18
+
+	sign @route-11-sign
+		"ROUTE 11, THE MIROIR WAY." "WEST: GEOSENGE TOWN."
+	sign @cave-sign
+		"REFLECTION CAVE." "THE WAY TO SHALOUR CITY. NO RUNNING ON GLASS."
+
+	cut @thorn-tree
+	item TM Rock Polish @tm69
+	item Hyper Potion @hyper-potion
+	berry Sitrus @sitrus-berry
+	hidden Super Potion @hidden-super-potion
+	hidden Thunder Stone @hidden-thunder-stone
+
+	# ---- the professor calls
+	scene A call about bonds   once, step on @3,16..@3,22
+		sound ui_select
+		"Your HOLO CASTER rings. A small blue professor stands on the road."
+		SYCAMORE appears at @5,19
+		SYCAMORE "{player}! Is this a good moment? You are outdoors, I hear wind. Splendid."
+		if mega ring: SYCAMORE "You wear the ring already! And I had prepared such a nice speech."
+		else: SYCAMORE "I am told you go towards SHALOUR. There is a tower there, and an old man in it."
+		SYCAMORE "They study MEGA EVOLUTION. A POKéMON goes past its last form, and then comes back."
+		SYCAMORE "It takes two stones, one for each of you. And it takes trust. Nobody has measured the trust."
+		SYCAMORE "Ask the old man how it began. And eat something!"
+		SYCAMORE vanishes
+		"The road is empty again."
+
+	# ---- those who fight here
+	trainer EMANUEL psychic-m @psychic-emanuel, faces right, sees 4
+		SOLOSIS, SIGILYPH
+		meet "I dreamed about this road, and about you on it." "In the dream I won."
+		beaten "It was an ordinary dream, then."
+		talk "Last night I dreamed of a door." "It had no handle. I pushed for hours."
+	trainer GERARDINE battle_girl @battle-girl-gerardine, faces left, sees 3
+		MIENFOO
+		meet "I run up this hill six times a day!" "You are the first thing that did not move aside."
+		beaten "Seven times, then. As a punishment."
+		talk "The hill gets no smaller." "I get no slower. We are even."
+	trainer FRANK & SLY scientist & belt @brains-frank & @brawn-sly, faces down, sees 2
+		MR. MIME & MACHOKE
+		meet "I do the thinking." & "I do the rest."
+		beaten "I had not thought of that." & "Me neither."
+		talk "We share one lunch." "I worked out the halves." & "His half is bigger." "I noticed that. Me!"
+	trainer YVETTE sky-f @sky-trainer-yvette, faces down, sees 3
+		WINGULL, EMOLGA, STARAVIA
+		meet "From up here I saw your shadow before I saw you." "It looked confident."
+		beaten "Down again. The ground is harder every time."
+		talk "The wind comes over the cliff at noon." "Then even I can be a bird for a bit."
+
+	# ---- walkers
+	person woman_1#rest @20,30, faces left
+		before weapon risen: "SHALOUR by dark, my husband says." "He says it every noon."
+		before weapon stopped: "The birds went up all at once. All of them." "Then the ground growled."
+		then: "Quiet again. I counted the birds." "They are all back."
+	person gardener#berry @22,33, faces right
+		"That SITRUS tree belongs to nobody." "I only water it. Take what you need."
+
+	wild grass: HARIYAMA 18, STARAVIA 18, CHINGLING 10, STUNKY 10, SAWK 9, THROH 9, NIDORINO 6, NIDORINA 6, DEDENNE 4, CUPRA 5, SPARRUFF 5

@@ -1,0 +1,218 @@
+# The start. GRACE's house is your lodging; the gate opens when SERENA and SHAUNA have called for you.
+place Vaniville Town   kind town, ground LAYOUT_KALOS_VANIVILLE_TOWN
+	fly @fly-landing
+	north -> Route 1, offset 3
+	door @graces-house-door -> room Graces House
+	door @rivals-house-door -> room Rivals House
+	door @west-house-door -> room West House
+	mark water-trough @26,11
+
+	sign @town-sign
+		before parade over: "VANIVILLE TOWN." "A small place that wakes early."
+		then: "VANIVILLE TOWN." "The five friends set out from here."
+
+	# ---- the gate: GASTON, until you have been called for
+	shut @14,5..@15,5, back down, until friends called by GASTON "Off already? GRACE will have my head." "Her door is east of the square."
+	person GASTON old_man_1#gate @15,5, faces down, until friends called
+		before first night over: "The captain sent word of a CHAMPION." "GRACE has your room. Blue roof, east of the square."
+		before dressed: "Good morning! You look..." "well. Is there no mirror in that house?"
+		then: "I heard a doorbell just now." "Somebody wants you at GRACE's door."
+	person GASTON old_man_1#broom @16,6, faces down, from friends called
+		before letter read: "The gate stands open." "It is ROUTE 1 first, then AQUACORDE."
+		before kalos champion: "Leaves again. I sweep them out, and the wind reads the sign and comes in."
+		then: "I have told everybody at the gate." "Then I told the ones who had left."
+
+	# ---- the people of the square
+	person little_girl#wall @girl-at-the-wall, faces up
+		"There are ninety-one bricks up to that corner." "Do not talk to me. One, two..."
+	person fan-f#neighbour @neighbour, faces left
+		before friends called: "Oh! You are the guest." "GRACE has aired that room three times since Sunday."
+		before letter read: "SERENA ran past with her hair still wet." "It must be important."
+		if broadcast heard and not weapon stopped: "That man was on every screen in town." "I have shut all my windows."
+		then: "Five of you went out of that gate." "I count you all when you come home."
+	person child-m#square @boy-in-the-square, wanders 1
+		before starter chosen: "I am going to have a CHESPIN." "Or a FROAKIE. Or both, on my head."
+		then: "Did you see all three at once?" "I would never have picked in time."
+	person woman_2#garage @woman-at-the-garage, faces up
+		before power back: "The spare part comes from LUMIOSE." "With half the city dark, it does not come."
+		then: "The part is here! Now I only need the rest of the car."
+	person gentleman#reader @reader, faces up
+		before mega ring: "This book says a bond can change the shape of a POKéMON." "It says so in very small print."
+		then: "So it is true, what the book says?" "Then I must read it from the start."
+	person old_man_2#tree @man-at-the-old-tree, faces left
+		"My grandfather leaned on this tree." "It has never once complained."
+	person gardener#beds @gardener, faces left
+		daily: "Too many berries, too few pies." "Take one along." ; give one of Oran Berry, Pecha Berry, Cheri Berry
+		then: "Come by tomorrow. They ripen while I look the other way."
+	person old_woman#beds @old-woman-in-the-garden, faces up
+		"He waters them. I tell them stories." "Mine grow faster."
+	person lass_frlg#daughter @neighbours-daughter, faces left
+		before parade over: "The FLETCHLING on GRACE's roof has a favourite window." "Guess whose it is now."
+		then: "I saw you in the parade!" "I waved. You waved at the man beside me."
+
+	# ---- GRACE's yard
+	person RHYHORN RHYHORN @rhyhorn, faces left
+		before first night over: "RHYHORN snorts, and goes on chewing."
+		then:
+			ask "RHYHORN lowers its broad back. Climb on?"
+				yes: cry RHYHORN ; black ; shake ; "Round the yard. Round it again." "Over the trough, very nearly." ; light ; "Your knees shake. RHYHORN looks proud."
+				no: "RHYHORN puffs, and nudges its trough."
+	read @water-trough "Clean water. There is a tooth mark in the rim."
+
+	# ---- the landing: GRACE has heard the ship
+	scene The landing   once, on enter by @fly-landing, until first night over
+		GRACE enters from @graces-house-door to beside you
+		GRACE "There you are! You are {player}." "I heard the ship's horn from my kitchen."
+		GRACE "I am GRACE. You will lodge with me for as long as you like KALOS."
+		GRACE "Professor SYCAMORE wrote to me." "Four young ones are setting out, and he wants one with them who has seen the world."
+		GRACE "That is for tomorrow. My house is the one with the blue roof, by the yard." "Your bed is up the stairs."
+		GRACE leaves by @graces-house-door
+
+	# ---- the morning: from GRACE's doorstep there are three ways to go, and all three are here
+	scene Called for   once, step on @18,11, @20,11, @19,12, if dressed, until parade over
+		SERENA enters from @rivals-house-door to beside you
+		SERENA "Good morning. I am SERENA. I live next door."
+		SHAUNA enters from @rivals-house-door to @21,13
+		SHAUNA "And I am SHAUNA! Hi! Is it true? A real CHAMPION, in our street?"
+		SERENA "Professor SYCAMORE has a list of five names." "Four are ours. The fifth is yours."
+		SHAUNA "TIERNO and TREVOR have the box! It has come all the way from LUMIOSE!"
+		SERENA "They are waiting in AQUACORDE, the next town north." "At the café by the water."
+		SHAUNA jumps
+		SHAUNA "Last one there gets the wobbly chair!"
+		SERENA "She means it. Come when you are ready."
+		SHAUNA and SERENA walk to @15,7, @14,7
+		set friends called
+		everyone leaves north
+
+	# ---- after the parade: SHAUNA at the door, with the one she took at the café
+	person SHAUNA shauna#froakie @call-outside, faces left, here if parade over and chespin chosen
+		trade anything for FROAKIE
+			ask "Morning, {player}! I have an idea, and it is a good one. You have never had a FROAKIE from me. Take mine, and give me anything you like. Anything at all!"
+			no "Then I will ask again. I am good at asking."
+			done "Now we each have a bit of the other's journey. I love it already!"
+	person SHAUNA shauna#chespin @call-outside, faces left, here if parade over and fennekin chosen
+		trade anything for CHESPIN
+			ask "Morning, {player}! I have an idea, and it is a good one. You have never had a CHESPIN from me. Take mine, and give me anything you like. Anything at all!"
+			no "Then I will ask again. I am good at asking."
+			done "Now we each have a bit of the other's journey. I love it already!"
+	person SHAUNA shauna#fennekin @call-outside, faces left, here if parade over and froakie chosen
+		trade anything for FENNEKIN
+			ask "Morning, {player}! I have an idea, and it is a good one. You have never had a FENNEKIN from me. Take mine, and give me anything you like. Anything at all!"
+			no "Then I will ask again. I am good at asking."
+			done "Now we each have a bit of the other's journey. I love it already!"
+
+	# ============ GRACE's house
+	room Graces House   ground LAYOUT_KALOS_ROOM_FAMILY_HOUSE
+		mark cups @2,1 ; mark fire @4,2 ; mark big-screen @6,1 ; mark fridge @3,4
+		door @stairs -> room Graces House 2F@stairs
+		person GRACE grace @parent, faces up
+			before first night over: "Soup is on. Your room is up the stairs, and the bed is made."
+			before dressed: "Good morning, {player}!" "Is that what CHAMPIONS wear? There is a mirror in your room."
+			before friends called: "There was a knock while you slept." "Go and look outside. They will not have gone far."
+			before starter chosen: "AQUACORDE is just up the lane." "It would not do to keep a box like that waiting."
+			then:
+				if parade over: "My lodger, on every screen in KALOS." "I told the whole street you like your eggs soft."
+				else: "Is it you? Shoes off, then sit down."
+				ask "Will you rest a little?"
+					yes: heal "There. All of you look better for it."
+					no: "Then at least eat something."
+		read @cups "Nine racing cups, all won on the back of a RHYHORN." "GRACE, first place. GRACE, first place..."
+		read @fire "The fire is low. A pot of soup hangs over it."
+		read @big-screen
+			if parade over: "They are showing the parade again." "There you are, squinting into the sun."
+			if weapon stopped: "NEWS: GEOSENGE is digging out its street." "Nobody in the town was hurt."
+			if broadcast heard: "Every channel shows the same red coat." "GRACE has turned the sound off."
+			if factory free: "NEWS: the POKé BALL FACTORY is at work again. The shelves are full."
+			if power back: "NEWS: PRISM TOWER shines over LUMIOSE once more!"
+			then: "NEWS: the north of LUMIOSE CITY is still without light." "Nobody can say why."
+		read @fridge "Milk, cheese, half a tart." "A note on the tart says GUEST."
+
+		scene The professor's letter   once, on enter, if letter in hand and not letter read
+			GRACE !
+			GRACE walks beside you
+			GRACE "Back so soon? And with a letter!" "That is SYCAMORE's hand. Nobody else writes so crookedly."
+			GRACE ...
+			GRACE "He asks if I can spare you for a while." "He means the whole of KALOS, on foot, by all its GYMS."
+			GRACE "He says the five of you may find out something nobody has yet." "Well. My washing up can wait."
+			if Town Map: GRACE "You have a TOWN MAP already? Then I will draw our house on it."
+			else: GRACE "You will want a map for that." ; give Town Map
+			give Potion "And one of these. RHYHORN riders never leave without."
+			GRACE "And this is a HOLO CASTER." "Your friends can call you on it, and the news comes in by itself."
+			GRACE "Go on, then. My door is never locked."
+			set letter read
+			GRACE goes home
+
+		scene The morning after   once, on enter, if parade over
+			GRACE walks beside you
+			GRACE "Good morning, {player}. No bird today. I shooed it off."
+			GRACE "You came home last night with a medal round your neck, and fell asleep in your shoes."
+			GRACE "SHAUNA is at the front door." "She says she has an idea, so be careful."
+			GRACE goes home
+
+	room Graces House 2F   ground LAYOUT_KALOS_ROOM_LOFT
+		mark pillow @1,4 ; mark mirror @8,2 ; mark big-screen @3,1 ; mark desk @7,4 ; mark game @4,4 ; mark crates @7,7
+		person FLETCHLING FLETCHLING @3,5, faces left, here if first night over and not friends called
+			before dressed: cry FLETCHLING ; "FLETCHLING pulls at your sleeve." "It is a pyjama sleeve."
+			then: "FLETCHLING hops to the window and back."
+		read @pillow
+			before first night over:
+				ask "The bed is soft, and the crossing was long. Go to sleep?"
+					yes: black ; heal ; wait 1 ; "..." ; cry FLETCHLING ; "Tap. Tap. Tap." ; light ; "A FLETCHLING stands on your pillow. It is morning!" "You are still in your pyjamas." ; set first night over
+					no: "Not yet, then."
+			before dressed: "The bed is still warm. The FLETCHLING says no."
+			then:
+				ask "Your bed. Lie down for a while?"
+					yes: black ; heal ; wait 1 ; light ; "You feel as good as new."
+					no: "Later, then."
+		read @mirror
+			if first night over and not dressed: "Shirt. Jacket. Cap." "Much better. That is a CHAMPION." ; set dressed
+			then: "The face of somebody who has seen the world." "There are crumbs on it."
+		read @big-screen "A cook is burning the same pancake for the third time."
+		read @desk "Mail for the guest: one." "GRACE writes: SOUP IS READY."
+		read @game "A game about a small man in a big forest." "The best score belongs to GRACE."
+		read @crates "Boxes marked CUPS and MORE CUPS."
+
+		scene Still in your pyjamas   once, step on @6,2, if first night over and not dressed
+			cry FLETCHLING
+			"You cannot go out in your pyjamas." "There is a mirror against the wall."
+			you walk down 1
+
+	# ============ next door: SERENA's people
+	room Rivals House   ground LAYOUT_KALOS_ROOM_NEIGHBOURS
+		mark laid-table @5,4 ; mark desk @9,6
+		door @stairs -> room Rivals House 2F@stairs
+		person SERENA'S MOTHER sinnoh_socialite @parent, faces up
+			before friends called: "You are GRACE's guest! SERENA is upstairs, pretending not to be excited."
+			before tower fight won: "SERENA writes that you never seem to hurry." "She underlined it."
+			if broadcast heard and not weapon stopped: "She called me. She said not to worry." "So now I worry."
+			if parade over: "She lost to you, and she tells everyone." "I have never seen her so pleased."
+			then: "She says she lost to you again." "She has bought a new notebook."
+		person SERENA'S FATHER sinnoh_gentleman @by-the-table, faces left
+			before kalos champion: "We were both trainers once, my wife and I." "Now we argue about who was better."
+			then: "Two CHAMPIONS in one street, almost." "The post now comes twice a day."
+		read @laid-table "The table is laid for five." "Somebody is always expected."
+		read @desk "SERENA's lists. TRAIN MORE. SLEEP MORE." "ASK {player} HOW."
+
+	room Rivals House 2F   ground LAYOUT_KALOS_ROOM_LOFT
+		mark pillow @1,4 ; mark big-screen @3,1 ; mark desk @7,4 ; mark crates @7,7
+		read @pillow "The blanket has no crease in it."
+		read @desk
+			before mega ring: "SERENA has a page open: THE TOWER AT SHALOUR."
+			then: "SERENA has a page open: HOW TO LOSE WELL." "She has not finished it."
+		read @crates "Notebooks, numbered 1 to 14."
+		read @big-screen "It is off. A paper on it says: ONLY AFTER TRAINING."
+
+	# ============ the west house: two sons who want to be off
+	room West House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		mark bookcase @7,1 ; mark crates @1,6
+		person PASCAL man @person-by-the-stove, faces up
+			before letter read: "Two sons, two rucksacks." "Both packed since spring."
+			before kalos champion: "They ask me every evening where you are." "I say: further than last night."
+			then: "Now they want to beat you." "I said: first, the dishes."
+		person LOUIS boy @person-at-the-table, faces left
+			before kalos champion: "When I am ten I go to ROUTE 2." "When I am eleven I go to the LEAGUE."
+			then: "You did it before I was ten!" "Now I need a new plan."
+		person little_boy#remi @5,6, looks around
+			"I packed my pillow." "LOUIS says that trainers have no pillows. Is that so?"
+		read @bookcase "A HUNDRED WALKS IN KALOS." "Someone has ticked off two."
+		read @crates "Two rucksacks, a rope, and one pillow."

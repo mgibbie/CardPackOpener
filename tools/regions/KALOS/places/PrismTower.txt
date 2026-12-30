@@ -1,0 +1,230 @@
+place Prism Tower   kind gym
+	badge VOLTAGE BADGE
+
+	# The 5th Gym of KALOS. Nobody comes in before the tower is lit: CLEMONT stands before the door till then.
+	floor 1F   ground LAYOUT_KALOS_PRISM_TOWER_1F
+	floor 2F   ground LAYOUT_KALOS_ROOM_QUIZ_FLOOR
+	floor 3F   ground LAYOUT_KALOS_ROOM_QUIZ_FLOOR
+	floor 4F   ground LAYOUT_KALOS_ROOM_QUIZ_FLOOR
+	floor 5F   ground LAYOUT_KALOS_ROOM_QUIZ_FLOOR
+	floor Top   ground LAYOUT_KALOS_PRISM_TOWER_TOP
+
+	# ============ the foot of the tower
+	on 1F:
+		door @mat -> Lumiose City Centrico Plaza@prism-tower-door
+		door @stairs-up -> floor 2F@stairs-down
+
+		scene The quiz begins   once, on enter by @mat, until VOLTAGE BADGE
+			BONNIE enters from @stairs-up to @bonnie
+			BONNIE jumps
+			BONNIE "There you are! Welcome to the great, the one and only, PRISM TOWER QUIZ!"
+			BONNIE "I am BONNIE, and I ask the questions. My big brother built the machine, but the questions are mine."
+			BONNIE "There are four floors. On every floor I show you a POKéMON, but only its shadow."
+			BONNIE "Three TRAINERS each give an answer. One of them is right. Go to the one you believe, and win!"
+			BONNIE "If you were right, the lift goes up. If you were wrong, there is a nasty noise, and you choose again."
+			BONNIE "Look at the screens on the wall if you are not sure. I drew them all myself."
+			BONNIE walks to @bonnie-aside
+			BONNIE faces down
+			BONNIE "This way, please! I take the stairs and am up before you. I always am."
+			BONNIE stays
+		person BONNIE bonnie#aside @bonnie-aside, faces down, from scene The quiz begins, until VOLTAGE BADGE
+			"Into the lift! Four shadows, twelve answers, one CLEMONT."
+			"I get to press the buzzer. It is the best thing about the whole tower."
+
+		guide @guide, faces up
+			before badge: "CLEMONT's POKéMON are quick, and all of them love electricity." "GROUND attacks stop them, but his EMOLGA flies over the ground." "Bring a second plan for that one."
+			after badge: "Lights on in the whole city, and lights out for CLEMONT!" "I have not seen him so happy since his last invention did not explode."
+
+		person TOUR GUIDE tourist-m#ticket @looker-ticket, faces left, from looker calls, until case one closed
+			before ticket tower:
+				"And here on the right you see PRISM TOWER, from the inside. That is why you do not see it."
+				"The man wears a sun hat, dark glasses, and a moustache that is upside down."
+				sound item_get
+				"He drops a LOOKER TICKET, coughs, and looks at it until you pick it up."
+				set ticket tower
+			then: "I know no detective. The tour is over." "I say it as a stranger."
+
+		person woman_1#visitor @2,8, faces right
+			before VOLTAGE BADGE: "I only came to ride in the lift. Now I have to know what a DEDENNE is."
+			before broadcast heard: "I have learned the four shadows by heart." "Now the girl has drawn new ones. In green."
+			before weapon stopped: "They say the tower would be the last thing one sees." "I thought I would look at it from the inside."
+			then: "The tower stands. We stand. The lift does not, it is Tuesday's turn to break."
+		person sinnoh_worker#cables @12,7, faces up
+			before weapon stopped: "Every cable in the city ends here. I know them all by the colour." "Some are grey. Those I know by the smell."
+			then: "When the weapon fired, all the lamps in the tower went blue for one second." "I have pulled out every cable since. I cannot find that second."
+
+		read @3,3
+			before VOLTAGE BADGE: "PRISM TOWER. 1F HALL. 2F TO 5F: QUIZ, DO NOT RUN. TOP: THE GYM LEADER."
+			then: "PRISM TOWER. Below it, in crayon: THESE BEAT MY BROTHER. Your name is there. It has a star."
+
+	# (the lift stands free on the floor: it is shut on all four sides)
+	# ============ first shadow: PIKACHU, third answer
+	on 2F:
+		door @stairs-up -> floor 3F@stairs-down
+		shut @11,12, back left, until FINNIAN#finnian beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @10,11, back left, until FINNIAN#finnian beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @12,11, back right, until FINNIAN#finnian beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @11,10, back up, until FINNIAN#finnian beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		person BONNIE bonnie#two @bonnie, faces left, until VOLTAGE BADGE
+			before FINNIAN#finnian beaten: "Look at the screen, look at the three. Which one would you believe?" "I am not allowed to help. I am hopping, but that is not a hint."
+			then: "Right! The lift is open. Next floor!"
+		scene First question   once, on enter by @stairs-down, until VOLTAGE BADGE
+			BONNIE "First question! Lights, music, shadow!"
+			sound ui_open
+			BONNIE "Who is that POKéMON? Long ears with a tip, round cheeks, and a tail like a flash of lightning!"
+			BONNIE "Number one, number two or number three? Go and tell them!"
+		read @5,6 "The shadow on the screen has long ears, round cheeks," "and a tail with corners in it, like lightning."
+		read @9,6 "The same shadow. In the corner it says in crayon:" "DRAWN BY BONNIE. IT IS A MOUSE."
+		trainer ARNO schoolboy#arno @answer-one, faces down
+			PACHIRISU
+			meet "Number one! That is a PACHIRISU. I have one, so I should know."
+			beaten "Mine has a curly tail. Now I see it."
+			talk "I would have said it again. I only have the one answer."
+			won: sound ui_denied ; "BZZZT! The screen turns red. The lift does not move."
+		trainer SHERLOCK schoolboy#sherlock @answer-two, faces down
+			STUNFISK
+			meet "Number two! Remove what is impossible, and what is left is a STUNFISK, from above."
+			beaten "I had removed too much."
+			talk "A STUNFISK has no ears. It was in my notes all the time."
+			won: sound ui_denied ; "BZZZT! The screen turns red. The lift does not move."
+		trainer FINNIAN schoolboy#finnian @answer-three, faces down
+			DEDENNE
+			meet "Number three! It is a PIKACHU. Everybody knows a PIKACHU."
+			beaten "Right answer, wrong end of the fight."
+			talk "The easy ones are the hardest. One thinks there is a trick."
+			won: sound fanfare victory ; "DING! PIKACHU jumps out of the shadow. The lamp above the lift is green."
+
+	# ============ second shadow: FLETCHLING, first answer
+	on 3F:
+		door @stairs-up -> floor 4F@stairs-down
+		shut @11,12, back left, until ESTEL#estel beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @10,11, back left, until ESTEL#estel beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @12,11, back right, until ESTEL#estel beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @11,10, back up, until ESTEL#estel beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		person BONNIE bonnie#three @bonnie, faces left, until VOLTAGE BADGE
+			before ESTEL#estel beaten: "It is a bird! I may say that much. I drew the beak three times."
+			then: "Right! I used to have that one at my window, on ROUTE 4." "Up you go!"
+		scene Second question   once, on enter by @stairs-down, until VOLTAGE BADGE
+			BONNIE "Second question! This one is small and says good morning very early!"
+			sound ui_open
+			BONNIE "Who is that POKéMON? A little round bird, no crest, no mask, and its long tail ends in a V!"
+			BONNIE "Three answers, three stars of tomorrow! Which one shines?"
+		read @5,6 "The shadow of a small round bird." "Its tail is long and splits at the end, like a V."
+		read @9,6 "The same bird. In the corner it says in crayon:" "IT LIVES NEAR SANTALUNE AND IS RED IN FRONT."
+		trainer ESTEL star-f#estel @answer-one, faces down
+			RAICHU
+			meet "Number one! That is a FLETCHLING. I heard it before I saw it."
+			beaten "I sang well, all the same."
+			talk "The lift is behind you. It will not wait, it is a machine."
+			won: sound fanfare victory ; "DING! A FLETCHLING flies across the screen. The lamp above the lift is green."
+		trainer NELLY star-f#nelly @answer-two, faces down
+			MAGNETON
+			meet "Number two! A PIDGEY. When it is a bird, it is a PIDGEY. That is how I learned it."
+			beaten "There are more birds now than in my book."
+			talk "A PIDGEY has a crest. Small, but it is there."
+			won: sound ui_denied ; "BZZZT! The screen turns red. The lift does not move."
+		trainer HELEN star-f#helen @answer-three, faces down
+			MANECTRIC
+			meet "Number three! HAWLUCHA, from behind, a long way off!"
+			beaten "Very far off, then."
+			talk "A HAWLUCHA wears a mask. I said it for the applause."
+			won: sound ui_denied ; "BZZZT! The screen turns red. The lift does not move."
+
+	# ============ third shadow: PANPOUR, third answer
+	on 4F:
+		door @stairs-up -> floor 5F@stairs-down
+		shut @11,12, back left, until RICO#rico beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @10,11, back left, until RICO#rico beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @12,11, back right, until RICO#rico beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @11,10, back up, until RICO#rico beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		person BONNIE bonnie#four @bonnie, faces left, until VOLTAGE BADGE
+			before RICO#rico beaten: "All three have nearly the same name! I am so proud of this one."
+			then: "Right! One more floor. My brother is combing his hair up there."
+		scene Third question   once, on enter by @stairs-down, until VOLTAGE BADGE
+			BONNIE "Third question, and now it gets mean!"
+			sound ui_open
+			BONNIE "Who is that POKéMON? A little ape! There are three of them. Look at the head, only at the head!"
+			BONNIE "A leaf, a flame or a fountain? Three answers, and the clock ticks. There is no clock. I tick."
+		read @5,6 "The shadow of a small ape." "The tuft on its head falls to both sides in round drops, like a fountain."
+		read @9,6 "The same ape. In the corner it says in crayon:" "IT IS WET."
+		trainer MATHIS ace-m#mathis @answer-one, faces down
+			LANTURN
+			meet "Number one. PANSAGE. The tuft is a leaf, plainly."
+			beaten "Not so plainly."
+			talk "A leaf stands up. This one hangs. I shall remember it."
+			won: sound ui_denied ; "BZZZT! The screen turns red. The lift does not move."
+		trainer MAXIM ace-m#maxim @answer-two, faces down
+			ELECTRODE
+			meet "Number two. PANSEAR. I see fire everywhere, it is a gift."
+			beaten "It was not fire."
+			talk "ELECTRODE and I agree too quickly. That is our weakness."
+			won: sound ui_denied ; "BZZZT! The screen turns red. The lift does not move."
+		trainer RICO ace-m#rico @answer-three, faces down
+			AMPHAROS
+			meet "Number three. PANPOUR. The tuft is a fountain. Shall we?"
+			beaten "Well seen, and well fought."
+			talk "One more shadow. The last one is the prettiest."
+			won: sound fanfare victory ; "DING! PANPOUR squirts water at the screen. The lamp above the lift is green."
+
+	# ============ fourth shadow: VIVILLON, second answer
+	on 5F:
+		door @stairs-up -> floor Top@stairs-down
+		shut @11,12, back left, until LYDIE#lydie beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @10,11, back left, until LYDIE#lydie beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @12,11, back right, until LYDIE#lydie beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		shut @11,10, back up, until LYDIE#lydie beaten "The lift does not move." "On the little lamp above it stands: RIGHT ANSWERS ONLY."
+		person BONNIE bonnie#five @bonnie, faces left, until VOLTAGE BADGE
+			before LYDIE#lydie beaten: "I needed a whole box of crayons for the wings, and now it is only a shadow!"
+			then: "All four! ALL FOUR! I must run up and tell him!"
+		scene Last question   once, on enter by @stairs-down, until VOLTAGE BADGE
+			BONNIE "The last question! Please hold hands with your POKéMON!"
+			sound ui_open
+			BONNIE "Who is that POKéMON? Two feelers, two big wings, and it does not look the same anywhere in the world!"
+			BONNIE "Behind this one is only CLEMONT. He is easier than my questions. Do not tell him."
+		read @5,6 "The shadow of a butterfly with wide, round wings." "The pattern on them changes while you look: snow, sand, garden, sea."
+		read @9,6 "The same wings. In the corner it says in crayon:" "THE ONE IN MY GARDEN IS PINK."
+		trainer ABIGAIL fan-f#abigail @answer-one, faces down
+			MINUN
+			meet "Number one! A BUTTERFREE! My grandmother had one on her wallpaper."
+			beaten "Then it was wallpaper."
+			talk "BUTTERFREE always looks the same. That is what is so nice about it."
+			won: sound ui_denied ; "BZZZT! The screen turns red. The lift does not move."
+		trainer LYDIE fan-f#lydie @answer-two, faces down
+			PLUSLE
+			meet "Number two! VIVILLON! I have one from every place I ever went on holiday!"
+			beaten "You collect too, I see. Victories."
+			talk "In KALOS alone I know three patterns. The world is large, and I have little leave."
+			won: sound fanfare victory ; "DING! A VIVILLON opens its wings over the whole screen. The lamp above the lift is green."
+		trainer TARA fan-f#tara @answer-three, faces down
+			PIKACHU
+			meet "Number three! It is PIKACHU in a costume! It is always PIKACHU!"
+			beaten "It was not PIKACHU. It was not even a costume."
+			talk "One day it will be PIKACHU again, and I shall be here."
+			won: sound ui_denied ; "BZZZT! The screen turns red. The lift does not move."
+
+	# ============ the top
+	on Top:
+		person BONNIE bonnie#top @bonnie, faces right, until VOLTAGE BADGE
+			"Go on! He pretends to read, but he has heard you." "He has been holding the book the wrong way round for ten minutes."
+		leader CLEMONT clemont#leader @clemont, faces down
+			EMOLGA (Static; Volt Switch, Quick Attack, Aerial Ace), MAGNETON (Sturdy; Thunderbolt, Electric Terrain, Mirror Shot), HELIOLISK (Dry Skin; Thunderbolt, Quick Attack, Grass Knot)
+			meet "So BONNIE let you through. She wrote the questions, I only wired the buzzers."
+				"When the city was dark I sat on the steps outside and could not get into my own Gym." "That was a good lesson. One should build a door that also opens without electricity."
+				"But now there is electricity, and plenty. My POKéMON have waited for weeks to be allowed to use it!"
+			beaten "Your passion! I shall need a stronger fuse for that."
+			won: "I built a machine to give out the badge. It gave it to the wall." "So, by hand. The VOLTAGE BADGE is yours." ; badge ; give TM Thunderbolt "And THUNDERBOLT with it. Please not indoors."
+				"One thing more. A man in a black suit with a red mane rang up and asked for you. Mr. LYSANDRE."
+				"He waits in his café, the red one, in the alley off AUTUMNAL AVENUE. The gate of ROUTE 14 opens when you have been there."
+			talk:
+				if case five closed: "BONNIE tells everybody that she knows a detective, and she means EMMA." "Now she wants a buzzer for the bureau. I am building it." ; end
+				if kalos champion: "I saw you from here on the day of the parade. The whole city was one crowd." "I had set the tower to glitter. It glittered for you, and a little for my sister." ; end
+				if weapon stopped: "I measured it. If the weapon had fired where it was aimed, there would be no tower now." "Thank you is a small word for that. I have built a machine that says it louder. It is broken." ; end
+				if broadcast heard: "He used the HOLO CASTER. My tower sent it out. My own tower!" "I have pulled the plug. Now go, before he finds another." ; end
+				"Mr. LYSANDRE's HOLO CASTER runs over my tower." "He is a great inventor. I should like to be as sure of anything as he is of everything."
+		read @8,4
+			before weapon stopped: "Through the glass you see all of LUMIOSE, round as a wheel." "The avenues are its spokes, and you stand on the hub."
+			then: "Through the glass you see all of LUMIOSE." "Far off in the west, by GEOSENGE, the sky has a mended look."
+		read @2,7
+			before VOLTAGE BADGE: "On the bench lies a machine with eleven arms." "On a slip it says: BADGE GIVER. DO NOT STAND IN FRONT OF THE WALL."
+			then: "On the bench lies a new machine." "On a slip it says: THANK YOU MACHINE. VERY LOUD."
+

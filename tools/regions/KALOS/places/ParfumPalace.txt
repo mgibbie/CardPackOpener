@@ -1,0 +1,146 @@
+# Gold and cream behind a golden gate. The owner has the flute, and has lost his FURFROU; one thing goes for the other.
+place Parfum Palace   kind route, ground LAYOUT_KALOS_PARFUM_PALACE
+	south -> Route 6, offset 8
+	door @palace-door -> room 1F
+
+	sign @palace-sign
+		"PARFUM PALACE." "Entry: 1000. Exit: free."
+	use photo-spot(@photo-spot, "All that gold, and you in front of it.")
+
+	# ---- the golden gate and its toll
+	shut @17,20..@18,20, back down, until palace toll paid by GATEKEEPER "The golden gate opens for those who have paid. Speak to me, please."
+	person GATEKEEPER sinnoh_policeman @gatekeeper, faces left
+		before palace toll paid:
+			ask "One visitor, 1000. It is a great deal of palace for the money. Will you pay?"
+				yes:
+					if money 1000: take money 1000 ; set palace toll paid ; "Thank you. You need not pay again. The gate remembers a face, and so do I."
+					else: set palace toll paid ; "That is all you have? Then keep it, and go in. Do not tell the owner."
+				no: "Then look through the bars. Looking is free on this side."
+		before flute won: "You have paid. In you go."
+		before kalos champion: "Fireworks, by day! I thought the kitchen had gone up."
+		then: "The owner says I should have let the CHAMPION in for nothing." "He has not said it to his purse."
+
+	person SHAUNA shauna @shauna, faces down, from flute sought, until furfrou lost
+		"There you are! Look at the size of that door!" "The owner is inside, and somebody in there is shouting. After you!"
+	person woman_2#photo @photo-woman, faces down
+		once: "I came for a picture and stood here until I was hungry." "I packed two of these. Have one." ; give Oran Berry
+		then: "Smile with your eyes, says PHIL." "I have been trying for an hour."
+	person woman_3#lawn @9,12, faces right
+		before broadcast heard: "One lawn for walking, one for looking at." "I am standing on the wrong one, I think."
+		before weapon stopped: "The people in red never paid at the gate." "They said soon there would be no gates."
+		then: "I have paid three times this week." "One must be glad that there still is a palace."
+	person old_man_2#lawn @24,12, faces left
+		"My family kept the clocks here for a hundred years." "They are all a little slow. We were a slow family."
+	wild water: MAGIKARP 60, GOLDEEN 35, SELKID 15
+	wild rods: MAGIKARP 40, GOLDEEN 35, GYARADOS 15, SEAKING 6, CORPHISH 3, CRAWDAUNT 1
+
+	# ============ the hall
+	room 1F   ground LAYOUT_KALOS_PARFUM_PALACE_1F
+		door @garden-door -> Parfum Palace Garden@palace-back-door
+		door @stairs-up -> room 2F@stairs-down
+		door @library -> room Library
+		mark mirror @13,12 ; mark bust @36,19 ; mark dinner @38,10
+		person OWNER gentleman @owner, faces down, here if not furfrou found or flute won
+			before flute sought: "Another visitor! Look, but do not lean on anything." "It is all real. I had it weighed."
+			before flute won: "My FURFROU! My only one! It ran into the garden, straight at the mazes!" "Bring it back, and ask me for whatever you like."
+			before kalos champion: "It sleeps at my feet now, and I have had the garden gate oiled." "Play my flute well. It cost more than CAMPHRIER."
+			then: "I told them all: this child once chased my dog." "They will not believe me. Say it once, loudly, please."
+		person BUTLER sinnoh_waiter @butler, faces left, here if not furfrou found or flute won
+			before flute won: "It is the third time this week." "Between us: it likes the mud."
+			once: "You have been kind to the FURFROU, and patient with the master." "This has kept me standing for thirty years." ; give TM Protect
+			before weapon stopped: "Fireworks at noon. I had four minutes to find the matches."
+			then: "On the bad day the master asked me to sit at his table." "We had soup. He has told nobody."
+		person FURFROU FURFROU#feet @21,9, faces up, from flute won
+			cry FURFROU ; "There is a leaf in its fur. It is hiding it from the owner."
+		person SHAUNA shauna#hall @shauna, faces up, from flute sought, until furfrou lost
+			"Shh. He is still shouting."
+		person man#hall @28,20, faces left
+			"Every mirror here makes you a little taller." "I asked where one can buy them."
+		person woman_1#west @6,13, faces up
+			"This was the room for hats." "Only hats. The king had one head, like the rest of us."
+		person woman_2#east @35,10, faces right
+			before power back: "The table is laid for thirty guests." "He eats in the kitchen with the butler, I am told."
+			then: "He had candles lit when LUMIOSE went dark." "All of them. You could see it from ROUTE 7."
+		person old_man_1#east @39,13, faces up
+			"Three thousand years ago a king ruled KALOS from the north." "The one who built this only wanted to be mistaken for him."
+		read @mirror "You, in a gold frame." "It suits you."
+		read @bust "A marble bust of the owner." "The marble one has more hair."
+		read @dinner "Thirty silver plates." "In the last one lies a dog biscuit."
+		scene The lost FURFROU   once, on enter by @mat, if flute sought and not furfrou lost
+			you walk to @22,11
+			SHAUNA faces you
+			SHAUNA "{player}! That is him. He has not stopped since I came in."
+			OWNER "Gone! Three hours of brushing, and gone! Through that door, with mud waiting outside!"
+			BUTLER "The master means his FURFROU."
+			SHAUNA "Sir? We came about the POKé FLUTE. SNORLAX is on the bridge again, and nobody can pass."
+			OWNER "Flutes! Bridges! Who can think of bridges!"
+			OWNER "Bring me my FURFROU, and you may have the flute, and the case it lies in!"
+			SHAUNA "That is a yes. Did you hear? That is a yes!"
+			SHAUNA "The garden is behind the little door in the west room. I will have a look round. Come quickly!"
+			set furfrou lost
+			SHAUNA leaves by @garden-door
+
+	# ============ upstairs, with the balcony over the garden
+	room 2F   ground LAYOUT_KALOS_PARFUM_PALACE_2F
+		door @bedroom -> room Bedroom
+		mark statue @4,9 ; mark lamps @20,12
+		person SHAUNA shauna#balcony @fireworks-shauna, faces down, from fireworks ready, until flute won
+			"Come here, next to me! You can see all four mazes."
+		person OWNER gentleman#balcony @owner, faces right, from fireworks ready, until flute won
+			"To the railing, to the railing! They are the blue ones. Blue is dear."
+		person woman_2#gallery @9,12, faces down
+			before flute won: "You can see everybody get lost down there." "I have been here since breakfast."
+			then: "Those fireworks! I dropped my hat into the maze." "It is still there. I can see it."
+		person man_2#gallery @37,12, faces down
+			"Four mazes, and each has one thing in it worth having." "I know where. I do not know how."
+		read @statue "THE KING, three thousand years ago." "Nobody knew his face, so they gave him a beard."
+		read @lamps "Behind the glass the garden lies like a map."
+		scene Fireworks by day   once, step on @22,12, @22,13, @24,13, @23,12, if fireworks ready and not flute won
+			SHAUNA faces you
+			SHAUNA "There you are! He has told them to use everything they have."
+			OWNER "Butler! NOW!"
+			black
+			sound ball_open
+			light
+			SHAUNA jumps
+			SHAUNA "Oh! It is red, and now it is raining gold!"
+			black
+			sound ball_open
+			light
+			SHAUNA "It is the middle of the day, and it is still the best thing I ever saw."
+			SHAUNA "I will remember this one. You, me, and a dog full of mud."
+			SHAUNA heart
+			OWNER "Hm! Hm. There is something in my eye. Smoke, no doubt."
+			OWNER "A word is a word. The lords of CAMPHRIER gave it to my grandfather. It has not been played since."
+			if Poke Flute: OWNER "What? You own a POKé FLUTE already? Then this one was meant to be heard with yours. Take the tune at least, it is written inside the lid."
+			else: give Poke Flute "Wake that mountain, and tell it whose flute it was!"
+			set flute won
+			SHAUNA "Then SNORLAX is yours, {player}. You play better than I sing!"
+			SHAUNA "I am going down to say goodbye to the FURFROU. See you on the other side of the bridge!"
+			SHAUNA leaves by @stairs-down
+			OWNER leaves by @stairs-down
+
+	# ============ the library
+	room Library   ground LAYOUT_KALOS_PARFUM_PALACE_LIBRARY
+		mark king-book @7,7 ; mark mega-book @3,3 ; mark west-shelf @1,7 ; mark east-shelf @15,7
+		person schoolgirl#reader @reader, faces up
+			before weapon stopped: "I have read this page six times." "A king who builds something so terrible, out of love. It cannot be true."
+			then: "It was true, all of it." "I put the book back very carefully."
+		read @king-book
+			"THE KING OF LONG AGO." "He lost the POKéMON he loved in a war, and built a machine to bring it back."
+			"It came back. He was still angry, and turned the machine on the war itself." "Here two pages are torn out."
+		read @mega-book
+			"ON MEGA EVOLUTION." "Some POKéMON rise beyond their last form for the length of one battle."
+			"It needs a stone for the POKéMON, a stone for the TRAINER, and trust." "In the margin: ASK IN SHALOUR."
+		read @west-shelf "HEDGES. MORE HEDGES. HEDGES AND THEIR ENEMIES."
+		read @east-shelf "Forty years of bills for gold leaf." "They are bound in gold leaf."
+
+	# ============ the back room, where your team may rest
+	room Bedroom   ground LAYOUT_KALOS_PARFUM_PALACE_BEDROOM
+		mark bed @4,5 ; mark couch @10,5
+		person MAID sinnoh_maid#bedroom @10,4, faces down
+			ask "The guest bed is made. Will your POKéMON lie down a little?"
+				yes: heal "There. I shall brush the bed afterwards."
+				no: "The door is open all day."
+		read @bed "The owner's bed. There is a hollow at the foot end." "It has the shape of a FURFROU."
+		item Amulet Coin @1,5

@@ -116,12 +116,24 @@ function openPlace(ctx, name, nodes, listed) {
 	return place;
 }
 
+/** A tower or a cave made only of floors: the place itself is no map; it keeps the badge, the music and the ways between floors. */
+const BETWEEN = ['stairs', 'hole', 'warps'];
+function hollow(ctx, p) {
+	const u = p.unit;
+	if (u.groundName || p.units.length < 2 || ctx.T.hasLayout(`LAYOUT_${ctx.region.name}_${key(u.path)}`) || ctx.hasLayout(`LAYOUT_${ctx.region.name}_${key(u.path)}`)) return false;
+	u.music ||= ctx.region.music[u.kind] || null;
+	for (const n of u.lines) ctx.rep.guard(n, () => { if (!BETWEEN.includes(n.toks[0]?.v)) refuse(n, 'W8', `${u.path} is made only of floors; put this line under one of them (on ${p.units[1].room}:)`); });
+	for (const n of [u.fly?.node, u.looks[0], u.markLines?.[0][2]]) if (n) ctx.rep.guard(n, () => refuse(n, 'W8', `${u.path} is made only of floors; put this line under one of them (on ${p.units[1].room}:)`));
+	p.units[1].lines.push(...u.lines.filter(n => BETWEEN.includes(n.toks[0]?.v)));
+	return u.hollow = true;
+}
+
 /** Loads the ground of a map; without one nothing more can be said about it. */
 function lay(ctx, u) {
 	const r = ctx.region, own = u.groundName || u.path;
 	const full = /^LAYOUT_/.test(own) ? own : `LAYOUT_${r.name}_${key(own)}`;
 	u.layoutId = full;
-	u.ground = loadGround(full, [path.join(ctx.dir, 'ground', 'layouts'), path.join(ctx.T.dataDir, 'layouts')], ctx.T.dataDir, ctx.compat);
+	u.ground = loadGround(full, ctx.T.layoutDirs(ctx.dir), ctx.T.dirs, ctx.compat);
 	if (!u.ground) refuse(u.groundNode || u.node, 'W8', `no layout "${full}"${u.groundName ? '' : `; ${u.room ? 'this room' : 'this place'} has no \`ground\` line, so that is the name looked for`}`);
 	for (const [m, s, n] of u.markLines || []) { if (u.marks[m]) refuse(n, 'T2', `two marks are called ${m}`); u.marks[m] = u.at(n, s); }
 	if (!u.music) u.music = u.sameMusic ? ctx.places.get(norm(u.place))?.unit.music : null;
@@ -132,23 +144,25 @@ function lay(ctx, u) {
 /** Another ground a map may have (`state after X:`). */
 export function groundOf(ctx, id) {
 	const m = (ctx.grounds ||= new Map());
-	if (!m.has(id)) m.set(id, loadGround(id, [path.join(ctx.dir, 'ground', 'layouts'), path.join(ctx.T.dataDir, 'layouts')], ctx.T.dataDir, ctx.compat));
+	if (!m.has(id)) m.set(id, loadGround(id, ctx.T.layoutDirs(ctx.dir), ctx.T.dirs, ctx.compat));
 	return m.get(id);
 }
 
 export function openPlaces(ctx) {
 	const dir = path.join(ctx.dir, 'places'), files = new Map(listFiles(dir).map(f => [path.basename(f, '.txt').toLowerCase(), f]));
+	const mine = ctx.opts.mine && new Set(ctx.opts.mine.map(norm));
 	ctx.places = new Map(); ctx.units = [];
 	for (const l of ctx.region.places) {
 		const f = files.get(stem(l.name).toLowerCase()); files.delete(stem(l.name).toLowerCase());
+		if (mine && !mine.has(norm(l.name))) { ctx.unwritten.add(norm(l.name)); (ctx.others ||= []).push(l.name); continue; }
 		if (!f) {
-			if (l.todo && !ctx.opts.release) { ctx.rep.todos.push({ file: l.node.file, line: l.node.line, code: 'R7', msg: `todo: ${l.name} has no file` }); ctx.unwritten.add(norm(l.name)); continue; }
+			if (l.todo && !ctx.opts.release) { ctx.rep.todos.push({ file: l.node.file, line: l.node.line, code: 'R7', msg: `todo: ${l.name} has no file` }); ctx.unwritten.add(norm(l.name)); (ctx.others ||= []).push(l.name); continue; }
 			ctx.rep.err(l.node, 'R1', `${l.name} is named in region.txt but has no file (places/${stem(l.name)}.txt)`); continue;
 		}
 		ctx.rep.guard(l.node, () => { const p = openPlace(ctx, l.name, readFile(f, `places/${path.basename(f)}`, ctx.rep, ctx.moulds), l); ctx.places.set(norm(l.name), p); });
 	}
 	for (const f of files.values()) ctx.rep.err({ file: `places/${path.basename(f)}`, line: 1 }, 'R1', 'this file is for a place that region.txt does not name');
-	for (const p of ctx.places.values()) for (const u of p.units) ctx.rep.guard(u.node, () => { lay(ctx, u); ctx.units.push(u); });
+	for (const p of ctx.places.values()) for (const u of hollow(ctx, p) ? p.units.slice(1) : p.units) ctx.rep.guard(u.node, () => { lay(ctx, u); ctx.units.push(u); });
 }
 
 /** `School`, `Route 3`, `Frost Cavern B1F`: the map somebody means, seen from `u`. */
@@ -164,8 +178,9 @@ export function readTarget(ctx, u, c) {
 	const room = c.eat('room') || c.eat('floor');
 	const w = c.words('closed'), spot = c.kind('spot') ? c.take('spot') : null;
 	const t = unitNamed(ctx, u, w);
+	if (t?.hollow) c.fail('W6', `${t.place} is made only of floors; say which, as in ${ctx.places.get(norm(t.place)).units[1].path}`);
 	if (!t || (room && t.place !== u.place)) {
-		if (ctx.unwritten.has(norm(w))) return { todo: true };
+		if (ctx.unwritten.has(norm(w)) || (!room && (ctx.others || []).some(n => key(w).startsWith(`${key(n)}_`)))) return { todo: true };
 		c.fail('W6', room ? `no room "${w}" in ${u.place}` : `no place "${w}"`);
 	}
 	return { unit: t, spot };

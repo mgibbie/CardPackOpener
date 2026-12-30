@@ -1,0 +1,75 @@
+# MENHIR TRAIL: rows and rows of grey stones. Nobody knows who set them up, until the day everybody does.
+place Route 10   kind route, ground LAYOUT_KALOS_ROUTE10
+	south -> Cyllage City, offset 20
+	north -> Geosenge Town, offset -6
+
+	sign @route-10-sign
+		"ROUTE 10, MENHIR TRAIL." "NORTH: GEOSENGE TOWN. SOUTH: CYLLAGE CITY."
+	sign @stones-sign
+		before weapon stopped: "THE STONES. Older than any town. Who put them here, and why, nobody knows."
+		then: "THE STONES." "Under the old words somebody has scratched: THEY WERE LOVED."
+
+	# ---- the people of the trail
+	person woman_1#sea @before-the-sea, faces up
+		before weapon stopped: "Walk up slowly. The stones come closer the longer you look." "They do not move. I checked. Twice."
+		then: "I lay a flower down here each morning." "It is a long row. I shall be busy for some years."
+	person old_man_1#steps @steps, faces right
+		before weapon stopped: "My grandmother said good evening to every stone on her way home." "I asked her why. She said: it costs nothing."
+		then: "They fell in that old war, POKéMON after POKéMON, and each one got a stone." "My grandmother knew it, I think. She just did not say."
+	person hiker#arch @16,8, faces left
+		before korrina met: "Under the arch and up the hill, and you are in GEOSENGE." "There is a girl on skates up there. Do not stand in the road."
+		before weapon stopped: "One strong enough can push the boulders in the east." "I am strong enough to look at them."
+		then: "I felt it through my boots, that day. The stones shook, each in its own time." "Like a heart. Like many hearts."
+
+	trainer ROBERT psychic-m#robert @psychic-robert, faces right, sees 3
+		SOLOSIS
+		meet "The stones think. They are thinking of you."
+		beaten "They did not think of that."
+		talk "Listen. No, more quietly."
+	trainer FUMIKO tourist-f#fumiko @tourist-fumiko, faces right, sees 3
+		SKIPLOOM, DUNSPARCE, AZUMARILL
+		meet "Would you hold my camera? No? Then hold this!"
+		beaten "I forgot to press the button."
+		talk "I have four hundred pictures of stones." "My sister will want to see every one."
+	trainer SAYID psychic-m#sayid @psychic-sayid, faces left, sees 3
+		MEDITITE, KIRLIA
+		meet "I came to empty my head. You are filling it again!"
+		beaten "Ah. Empty."
+		talk "KIRLIA danced here at sunrise, between the stones." "She was sad about something. She did not say what."
+	trainer TOMOKO tourist-f#tomoko @tourist-tomoko, faces right, sees 2
+		DRIFLOON, PACHIRISU, HIPPOPOTAS
+		meet "One stone, two stones, three... now you made me lose count!"
+		beaten "I shall start again at the sea."
+		talk "Yesterday I had two hundred and twelve." "The day before, two hundred and nine."
+
+	# ---- TEAM FLARE among the stones
+	trainer GRUNT flare#stones @grunt-among-the-stones, faces right, sees 4, until weapon stopped
+		HOUNDOUR, GOLBAT
+		meet "Off with you! This row has been counted. And the next one, too!"
+		beaten "I shall write down: one child, strong."
+		talk "They want to know which stones are still warm." "Stones! Warm! I only do as I am told."
+	trainer GRUNT flare#map @grunt-with-a-map, faces down, sees 1, until weapon stopped
+		ELECTRIKE, CROAGUNK
+		meet "Did you see my map? You did? Then I cannot let you go!"
+		beaten "I was holding it upside down anyway."
+		talk "All the lines on it run to GEOSENGE." "I did not say that. The map said it."
+	trainer GRUNT flare#arch @grunt-by-the-arch, faces down, sees 3, until weapon stopped
+		GULPIN
+		meet "Everybody who goes to GEOSENGE is written down. Name? No, wait. Fight first!"
+		beaten "I shall write: went by, fast."
+		talk "I have been here for a week, and I dream of stones." "In the dream they are not stones."
+
+	# ---- things
+	item Thunder Stone @thunder-stone
+	item X Accuracy @x-accuracy
+	item Mind Plate @mind-plate
+	boulder @boulder-in-the-gap
+	boulder @boulder-in-the-pocket
+	item TM Thunder Wave @tm73
+	reach @tm73 from @arch needs STRENGTH
+	hidden Revive @hidden-revive
+	hidden Burn Heal @hidden-burn-heal
+	hidden Paralyze Heal @hidden-paralyze-heal
+	berry Iapapa @iapapa-berry
+
+	wild grass: GOLETT 40, SNUBBULL 40, SIGILYPH 30, HOUNDOUR 30, ELECTRIKE 30, HAWLUCHA 25, EEVEE 25, RUFFEN 16, SNUGGLOW 16, EMOLGA 10, YANMA 8, NOSEPASS 8, rare BRAIXEN, rare DELPHOX

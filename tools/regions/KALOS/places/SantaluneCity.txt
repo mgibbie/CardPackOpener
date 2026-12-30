@@ -1,0 +1,265 @@
+# VIOLA's city: brick laid in rings about a fountain. ALEXA minds the north gate until her sister has given you the badge.
+place Santalune City   kind city, ground LAYOUT_KALOS_SANTALUNE_CITY
+	fly @fly-landing
+	badge BUG BADGE
+	south -> Route 3, offset 12
+	north -> Route 4, offset -8
+	east -> Route 22, offset 4
+	door @boutique-door -> room Boutique
+	door @cafe-door -> room Cafe
+	door @west-house-door -> room West House
+	door @fountain-west-house-door -> room Fountain West House
+	door @fountain-east-house-door -> room Fountain East House
+	door @school-door -> room School
+	door @gym-door -> room Gym
+	mark stone-roselia @25,20 ; mark gate-talk @14,4
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("X Speed, X Attack, X Defend, Guard Spec., Dire Hit, X Accuracy, X Special, X Sp. Def")
+		person tourist-f#rest @by-the-table-east, faces up
+			before BUG BADGE: "The NURSE asked me to smile, and I said cheese." "This whole city is like that."
+			before kalos champion: "Left counter, right counter." "I stood between them until they both looked away."
+			then: "I sat in your chair!" "I mean, you once sat in mine."
+
+	sign @city-sign
+		"SANTALUNE CITY." "Follow the brick. It goes round, and so will you."
+	sign @gym-sign
+		"SANTALUNE GYM. LEADER: VIOLA." "She sees you before you see her."
+	sign @school-sign
+		"TRAINERS' SCHOOL." "Open to all who can sit still."
+	sign @route-22-sign
+		"EAST: ROUTE 22." "The way to VICTORY ROAD. No short cuts."
+	sign @route-4-sign
+		"NORTH: ROUTE 4, AND LUMIOSE CITY."
+	read @stone-roselia
+		"A stone ROSELIA pours water from both its flowers." "Its nose is shiny. People pat it for luck."
+
+	# ---- the north gate: ALEXA, VIOLA's elder sister
+	shut @12,2..@14,2, back down, until BUG BADGE by ALEXA "Not without the badge. My sister would never forgive me." "The GYM is east of the school."
+	person REPORTER alexa#street @alexa, faces up, until scene A reporter in a hurry
+		"One moment. I am counting my pencils."
+	scene A reporter in a hurry   once, step on @12,3..@15,3, if not cafe talk
+		REPORTER !
+		REPORTER vanishes
+		ALEXA appears at @alexa
+		you walk to @gate-talk
+		ALEXA runs beside you
+		ALEXA "Stop, stop! Is it you? The CHAMPION from over the sea?"
+		ALEXA "ALEXA, of the LUMIOSE PRESS. I smelled a story as soon as the ship came in."
+		if BUG BADGE:
+			ALEXA "And you wear my sister's badge already! VIOLA beat me to the story. She always does."
+			ALEXA "Walk on, walk on. I will just see you through the gate."
+		else:
+			ALEXA "You are on your way to LUMIOSE. But this gate is my sister's rule. First her badge, then the road."
+			ALEXA "She is VIOLA. Her GYM is east of the school, and she will want to take your picture."
+			ALEXA "I will stand by the gate, so that nobody says I told you and went to lunch."
+		ALEXA walks to @15,3
+		ALEXA faces down
+		ALEXA stays
+	person ALEXA alexa#gate @15,3, faces down, from scene A reporter in a hurry, until cafe talk
+		before BUG BADGE: "VIOLA, the GYM, the badge. In that order." "I will keep the road warm."
+		before exp share given:
+			"You have it! I heard the shutter from here." "This was given to me for a story. It lets the whole team learn from one fight."
+			if Exp. Share: "You carry one already? Then I keep mine, and you keep your good name."
+			else: give Exp. Share
+			"Now go on. LUMIOSE is a big city, and it does not wait."
+			set exp share given
+		then: "I will write about you in the PRESS." "Is {player} written with a big letter? It is now."
+
+	scene Something from ALEXA   once, step on @12,1..@14,1, if BUG BADGE and scene A reporter in a hurry and not exp share given and not cafe talk
+		ALEXA !
+		ALEXA "Not so fast! I have something for you. I heard the shutter from here."
+		ALEXA "This was given to me for a story. It lets the whole team learn from one fight."
+		if Exp. Share:
+			ALEXA "You carry one already? Then I keep mine, and you keep your good name."
+		else:
+			give Exp. Share
+		ALEXA "Now go on. LUMIOSE is a big city, and it does not wait."
+		set exp share given
+
+	# ---- RINKA, on the steps of the GYM
+	trainer RINKA skater-f @rinka, faces down, sees 3
+		ZIGZAGOON
+		meet "Mind your toes! I can start, I can turn, and one day I will learn to stop."
+		beaten "Whoa! You stopped me. Nobody has ever stopped me."
+		talk "Push, push, glide." "The falling down comes by itself."
+		won: "You need something under those shoes. These are my old ones, and they still sing." ; sound item_get ; "RINKA buckles a pair of ROLLER SKATES under your shoes!" ; "On smooth brick they fly. On grass they are only shoes." ; set roller skates
+
+	# ---- the round square
+	person lass_frlg#fountain @girl-at-the-fountain, faces up
+		before BUG BADGE: "I threw a coin in and wished for a VIVILLON." "It splashed me. Was that a yes?"
+		before kalos champion: "It worked! A SCATTERBUG sat on my shoe." "I am going to wait."
+		then: "My SCATTERBUG has wrapped itself up." "Any day now. I am being very quiet."
+	person old_man_1#square @old-man-in-the-square, wanders 1
+		before power back: "Round the fountain to the left in the morning." "To the right in the evening. So I end up where I began."
+		if broadcast heard and not weapon stopped: "He called us ugly, that man in red." "I have walked round this square for sixty years. He never did."
+		then: "Left in the morning, right in the evening." "The ROSELIA nods to me. It is the water."
+	person woman_1#cafe @woman-at-the-table, faces left
+		before factory news: "The coffee is small and the chair is hard." "I come every day."
+		before factory free: "Not one POKé BALL to be had in the whole city." "The waiter carries his in a sugar tin."
+		then: "They sell POKé BALLS again." "I ordered a cake to celebrate, and then another."
+	person boy#pond @boy-at-the-pond, faces left
+		"I am waiting for a big one to jump." "It jumped before I got here. My brother saw it."
+	person schoolboy#center @boy-outside-the-center, faces up
+		before BUG BADGE: "My CATERPIE lost in the GYM." "VIOLA took such a nice picture of it that it wants to go again."
+		before kalos champion: "I saw your picture in the GYM window!" "You look as if you knew."
+		then: "You are the CHAMPION now." "My CATERPIE bows. That is what that is."
+	person man#street @man-on-the-street, paces 2
+		before cafe talk: "Everybody in LUMIOSE wants to live here." "Everybody here wants to live in LUMIOSE. The road is worn out from it."
+		before power back: "My train ticket says LUMIOSE NORTH." "They say it is dark there. I shall walk, then."
+		then: "I was in LUMIOSE for a day." "I was run over by a GOGOAT, a cab and a poet."
+	person schoolgirl#yard @pupil, faces down
+		before kalos champion: "Break is over when the bell rings." "I have sat on the bell."
+		then: "The teacher asked who would like to be CHAMPION." "The whole class stood up. The desks fell over."
+	person gardener#tubs @29,27, faces up
+		"The tubs were empty when I came to this city." "Now the BUTTERFREE know my first name."
+
+	hidden Antidote @lamp-antidote
+	hidden Super Potion @flowerpot-super-potion
+	hidden Great Ball @chair-great-ball
+
+	# ============ hats and bags
+	room Boutique   ground LAYOUT_KALOS_ROOM_BOUTIQUE
+		person MARGOT woman_2#seller @seller, faces down
+			choose "Hats and bags, and an honest word. What shall we try on you?" A straw hat, A tall hat, A bag
+				A straw hat: "Now you look as if you had lost a SKIDDO."
+				A tall hat: "You are taller. You are not better."
+				A bag: "You carry one already, and it has seen more than all of mine."
+				leave: "Quite right. The cap stays."
+		person rich_boy#mirror @before-the-mirror, faces left
+			before roller skates: "I have tried on nineteen hats." "The first one was the best. It has been sold."
+			then: "RINKA came in on her skates." "She bought a hat, and went out through the wrong wall."
+		read @mirror
+			"There you are, from top to toe." "The mirror makes you a little taller. It is that sort of shop."
+
+	# ============ the café
+	room Cafe   ground LAYOUT_KALOS_ROOM_CAFE
+		person garcon#counter @seller, faces down
+			sells Lemonade, Fresh Water, Moomoo Milk
+		person tourist-m#guest @guest-2, faces right
+			before power back: "I asked for the bill an hour ago." "They brought me a second cake. I shall ask again tomorrow."
+			then: "I have the bill now." "I should not have asked."
+		person old_woman#guest @guest-3, faces right
+			if broadcast heard and not weapon stopped: "The screen is off, on my word." "People should finish their soup first."
+			then: "ALEXA used to do her homework at this table." "VIOLA took pictures of her doing it."
+		read @slate
+			"TODAY: ONION SOUP. TOMORROW: ONION SOUP." "SUNDAY: A SURPRISE. (ONIONS.)"
+
+	# ============ the girl who sees how much you are liked
+	room West House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		mark bookcase @7,1
+		person ELOISE lass_frlg @person-at-the-table, faces left
+			if friendship 220: "Oh! The one in front would follow you into the sea." "It would even carry your shoes."
+			if friendship 150: "The first one in your team likes you very much." "It checks that you are still there."
+			if friendship 80: "The first one in your team is getting used to you." "It has begun to share its food."
+			then: "The first one in your team is not sure about you yet." "Walk together. Say its name now and then."
+		person mom#stove @person-by-the-stove, faces up
+			"My daughter hears what POKéMON feel." "I hear what soup feels. It feels hot."
+		read @bookcase
+			"HOW TO LISTEN. HOW TO LISTEN HARDER." "Both look as good as new."
+
+	# ============ CLIFF and his FARFETCH'D
+	room Fountain West House   ground LAYOUT_KALOS_ROOM_HOUSE
+		mark bookcase @8,1 ; mark plates @long-table
+		person CLIFF hiker @second-seat, faces left
+			trade BUNNELBY for FARFETCH'D named CHIVE
+				ask "I dig, and my FARFETCH'D sulks. A BUNNELBY, now, that would dig with me! Have you one to swap?"
+				no "Then I dig alone, and it sulks alone."
+				done "Look at those ears! Those are ears for a tunnel. Be good to CHIVE. It likes its leek clean."
+		person CLIFF'S SISTER woman_3 @by-the-books, faces up
+			"He has dug up the garden, the yard and the street." "He says he is looking for something. He has not said what."
+		read @bookcase
+			"STONES. MORE STONES. A NOVEL ABOUT A STONE."
+		read @plates
+			"Two plates, one leek." "One end of the leek has been chewed."
+
+	# ============ the boy with the ball
+	room Fountain East House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		mark bookcase @8,1 ; mark pot @hearth+0,-1
+		person ENZO boy @child, faces left
+			once: "Are you the one with all the badges?" "I saved this ball for my first POKéMON." "But I sneeze when I am near them. So it is for you." ; give Great Ball
+			before kalos champion: "Did you catch something in it?" "Something without fur, please."
+			then: "The CHAMPION has MY ball!" "I told the whole street. I only sneezed twice."
+		person old_man_2#cook @cook, faces up
+			"Half the street eats here." "The other half has tasted it."
+		read @bookcase
+			"A row of empty jars, each with a name on it." "They are for sneezes, says a label."
+		read @pot
+			"Something is simmering. It has been, by the look of it, for a week."
+
+	# ============ the school
+	room School   ground LAYOUT_KALOS_SANTALUNE_CITY_SCHOOL
+		mark blackboard @4,2 ; mark lost-desk @1,5
+		person THE TEACHER sinnoh_middle_aged_woman @teacher, faces down
+			once: "Class, stand up! No, not on the chairs." "We have a visitor who has already seen what we read about." "The school keeps a cupboard for guests. Three of these, for the strong." ; give X Attack 3 ; "And three of these, for the patient." ; give X Defend 3
+			before kalos champion: "The boldest and the most careful sit at one desk." "By the end of term they will have swapped."
+			then: "I taught the lesson about you this morning." "They corrected me twice."
+		person schoolboy#types @pupil-1, faces up
+			"Water beats fire, fire beats grass, grass beats water." "And the bell beats everybody."
+		person schoolgirl#sleep @pupil-2, faces up
+			"A POKéMON that sleeps cannot fight." "I know just how it feels."
+		person child-m#poison @pupil-3, faces up
+			"Poison hurts a little, and then a little more." "Like arithmetic."
+		person child-f#burn @pupil-4, faces up
+			"One that is burnt hits only half as hard." "One that is frozen does nothing at all. My brother is frozen on Mondays."
+		read @blackboard
+			"ASLEEP. POISONED. BURNT. FROZEN. PARALYZED." "Beneath it, very small: HUNGRY."
+		read @type-chart
+			"A chart of all the types, and what each fears." "FAIRY has been added at the edge, in red chalk."
+		read @lost-desk
+			"An empty desk. V. AND A. is cut into it, with a heart round it, and a line through the heart."
+
+	# ============ the gym, upstairs: the photographs
+	room Gym   ground LAYOUT_KALOS_SANTALUNE_CITY_GYM
+		door @pole -> room Gym Web Hall@pole
+		opens @photograph when BUG BADGE, open like @pole
+		stairs Gym@photograph <-> Gym Web Hall@photograph
+		guide @gym-guide, faces down
+			before badge: "A CHAMPION! Then I will keep it short." "Down the pole is a web as wide as the hall. Only the thick threads hold." "VIOLA's POKéMON have wings. Fire and stones worry them."
+			after badge: "Did you hear the click?" "She caught you just as you won."
+		person woman_2#visitor @visitor, faces up
+			before badge: "I have looked at this one for an hour." "I think it moved."
+			then: "There is a new one, with you in it." "They have hung it beside the beetle."
+		read @photo-butterfly
+			"A VIVILLON on the rim of a cup." "The title says: SHARING."
+		read @photo-beetle
+			"A HERACROSS, asleep under a leaf too small for it."
+		read @photo-lake
+			"SURSKIT on a lake at dawn, eleven of them." "Each has drawn one ring on the water."
+		read @photo-flowers
+			"Flowers, says the title." "Look long enough, and one of them looks back."
+		read @photo-web
+			"A web with dew on it." "ALEXA is standing behind it, quite out of focus."
+		read @guest-book
+			before badge: "The guest book. SO BEAUTIFUL. SO MANY LEGS. WHERE IS THE WAY OUT?"
+			then: "The guest book. Under your name somebody has written: HELD STILL."
+		read @photograph
+			"A photograph taller than a door: VIOLA's tent, by night." "A draught comes from behind it."
+
+	# ============ the gym, below: the web
+	room Gym Web Hall   ground LAYOUT_KALOS_SANTALUNE_CITY_GYM_WEB_HALL
+		trainer DAVID youngster @youngster-david, faces left, sees 5
+			LEDYBA
+			meet "Down the pole and straight to me! Tread on the thick ones."
+			beaten "I felt the web shake. That was me."
+			talk "If a thread hums, step off it." "If it stops humming, step off faster."
+		trainer ZACHARY youngster @youngster-zachary, faces up, sees 1
+			SPEWPA
+			meet "Hold on to something. No, not to me!"
+			beaten "I am hanging by a thread."
+			talk "My SPEWPA thinks that this is all its own work." "I have not told it."
+		trainer CHARLOTTE lass @lass-charlotte, faces right, sees 4
+			KAKUNA, COMBEE
+			meet "I was afraid of spiders once." "Then I got lost in here, and had no time for it."
+			beaten "Oh, now I have time again."
+			talk "The thick threads go round and round." "The way to VIOLA is up and to the right."
+		leader VIOLA viola @viola, faces left
+			SURSKIT (Swift Swim; Bubble, Water Sport, Quick Attack), VIVILLON (Shield Dust; Harden, Tackle, Infestation)
+			meet "Stay like that! Chin up. Now you look like somebody who has come a long way." "ALEXA told me: a CHAMPION, with KALOS still before him." "I look at things for a living. Let me look at how you fight!"
+			beaten "There! That face. I have never caught that one before."
+			won: "Out of focus for one blink, and it was over." "This belongs to you. Do not smudge it." ; badge ; "It makes CUT work anywhere in KALOS. The thorn trees have had it too easy." ; give TM Infestation "INFESTATION. It lets nobody go. A little like me, with a good subject."
+			talk "Your picture is still wet." "Go past the tent. The way out is a photograph, and it is my best."
+		read @tent
+			"VIOLA's tent. Eleven cameras, one pillow." "The pillow is not much used."
+		item Net Ball @net-ball

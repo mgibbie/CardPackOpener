@@ -1,0 +1,95 @@
+# One long drift with a road somewhere under it. Nobody walks here until MAMOSWINE has ploughed it.
+place Route 17   kind route, ground LAYOUT_KALOS_ROUTE17, weather snow, music sinnoh_MUS_DPP_SNOWPOINT
+	west -> Dendemille Town, offset -22
+	east -> Anistar City, offset -4
+	deep snow @12,8..@17,14, @18,10..@26,21, @27,14..@37,21, @38,4..@46,15, @54,4..@61,17 until drifts ploughed
+	# the blocks of ice: the five on the road go on the first ride, the two in the north-east when you ask for it
+	opens @ice-boulder-1 when drifts ploughed, shut like @17,10
+	opens @ice-boulder-2 when drifts ploughed, shut like @17,10
+	opens @ice-boulder-3 when drifts ploughed, shut like @17,10
+	opens @ice-boulder-4 when drifts ploughed, shut like @17,10
+	opens @ice-boulder-5 when drifts ploughed, shut like @17,10
+	opens @north-east-boulder-1..@north-east-boulder-2 when corner ploughed, shut like @17,10
+
+	sign @route-17-sign
+		if drifts ploughed: "ROUTE 17, the MAMOSWINE WAY." "Keep to the trench. The rest is only snow that looks like road."
+		else: "ROUTE 17, the MAMOSWINE WAY." "ONLY ON MAMOSWINE'S BACK."
+	sign @buried-sign-west
+		"Only the top line looks out of the snow." "...OT STAND STILL."
+	sign @buried-sign-east
+		"The snow has swallowed the sign up to its hat." "Somebody has put a scarf round it."
+
+	# ---- MAMOSWINE at the west end
+	person MAMOSWINE MAMOSWINE#west @mamoswine, faces left, here if abomasnow free and not mamoswine in the east
+		if not drifts ploughed:
+			"MAMOSWINE looks at the drift. The drift is higher than MAMOSWINE." "It snorts, and goes down on its knees for you."
+			ask "Climb on its back?"
+				yes: cry MAMOSWINE ; "It lowers its tusks and walks INTO the snow." ; black ; shake ; sound hit_normal ; wait 1 ; shake ; sound hit_super ; "Something large and icy breaks in two in front of you. Then another." ; shake ; sound hit_normal ; wait 1 ; set drifts ploughed ; set mamoswine in the east ; light ; "The road lies open behind you, straight as a string." "MAMOSWINE shakes itself. Now you are the drift." ; warp to Route 17@step-down-east
+				no: "It stays on its knees a moment longer, to be polite."
+		then:
+			"Fresh snow has fallen into the trench. MAMOSWINE would like to see to it."
+			choose "Where to?" THE EAST END, THE CORNER
+				THE EAST END: cry MAMOSWINE ; black ; shake ; wait 1 ; set mamoswine in the east ; light ; warp to Route 17@step-down-east
+				THE CORNER: "It turns its head to the north-east, where two blocks of ice shut off a corner. It has been wanting to do that." ; cry MAMOSWINE ; black ; shake ; sound hit_super ; wait 1 ; shake ; set corner ploughed ; set mamoswine in the east ; light ; "The two blocks are only crumbs now. MAMOSWINE has trotted on to the east end, very pleased." ; warp to Route 17@step-down-east
+				leave: "It yawns. A cloud comes out."
+	# ---- and at the east end, once you have ridden there
+	person MAMOSWINE MAMOSWINE#east @step-down-east+1,-1, faces left, here if mamoswine in the east
+		"MAMOSWINE is eating snow. It has plenty."
+		choose "Where to?" DENDEMILLE, THE CORNER
+			DENDEMILLE: cry MAMOSWINE ; black ; shake ; wait 1 ; unset mamoswine in the east ; light ; warp to Route 17@mamoswine-ride
+			THE CORNER: "Two blocks of ice shut off the corner in the north-east. MAMOSWINE looks at them as you look at cake." ; cry MAMOSWINE ; black ; shake ; sound hit_super ; wait 1 ; shake ; set corner ploughed ; light ; "The two blocks are only crumbs now. MAMOSWINE has trotted on to the east end, very pleased." ; warp to Route 17@step-down-east
+			leave: "It goes on eating."
+
+	# ---- people
+	person ranger-m#snow @8,12, faces right
+		before abomasnow free: "I dig, and it snows. I dig, and it snows." "Without MAMOSWINE nobody gets through here. The last one who tried came back as a snowman."
+		before drifts ploughed: "He is back! Look at the size of him!" "Climb on. The snow has got used to winning, it needs a lesson."
+		before weapon stopped: "Now that he ploughs, I only dig out the signs." "One of them I have never found."
+		then: "On the evening of the light the snow here was pink." "Then it was white again, and I went on digging."
+	person old_woman#sunday @66,12, faces left
+		before weapon stopped: "He has brought you, has he? Then the trench is open. I am going to see my sister." "Not today. When my feet are warm."
+		then: "My sister came to ME, for once. On his back, at eighty!" "She shouted FASTER, he says. I mean, I say."
+
+	trainer ANILA sky-f @sky-trainer-anila, faces left, sees 4
+		BUTTERFREE, ROTOM
+		meet "Everybody goes THROUGH the snow! I go over it!"
+		beaten "Down into the snow, head first."
+		talk "From above, the trench looks like a long blue ribbon." "And MAMOSWINE is the bow."
+
+	# ---- things
+	item Timer Ball @timer-ball
+	item Icicle Plate @icicle-plate
+	item Calcium @calcium
+	item Rare Candy @rare-candy
+	hidden Paralyze Heal @hidden-paralyze-heal
+	reach @timer-ball from @step-down-east needs corner ploughed
+	reach @icicle-plate from @step-down-east needs corner ploughed
+
+	# ---- wild: the ground has no tile that hides anything, so the ones of this road stand about in the open snow
+	standing DELIBIRD @21,14
+		"DELIBIRD is packing its bag. It takes things out, looks at them, and puts them in again."
+		fight
+			gone: "A small parcel's worth of footprints leads away."
+			ran: "It has shut its bag and gone on its round."
+	standing SNOVER @31,16
+		"A little fir with snow on it." "The little fir has eyes."
+		fight
+			gone: "Only a round hole in the snow."
+			ran: "It has gone to stand among the other firs. You cannot tell which."
+	standing SNEASEL @35,19
+		"SNEASEL is digging for something. It looks at you: MINE."
+		fight
+			gone: "It had been digging for a glove."
+			ran: "It has taken the glove along."
+	scene A heap of fur   once, step on @43,13
+		"You have stepped on something soft. It is a heap of fur, snowed in to the ears."
+		cry FAFURR
+		battle wild FAFURR
+			gone: "The snow is flat and warm where it lay."
+			ran: "The heap has got up and gone."
+	scene A tree in the road   once, step on @57,9
+		"There is a tree in the middle of the road. It was not here a moment ago."
+		cry ARBLIZEN
+		battle wild ARBLIZEN
+			gone: "The road has no tree in it any more."
+			ran: "It has gone back to the wood. One root after the other."
