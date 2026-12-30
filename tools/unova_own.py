@@ -3,9 +3,12 @@
 # The source's story is about a child who leaves home. Ours comes by ship from KANTO as a visiting CHAMPION, with a whole team.
 #   tools/unova_lines.json   the lines that do not fit that visitor, in our own words: text label -> its pages
 #   lay_over(...)            the scenes: the captain who takes you home, the host, the present, and the mends of the story
+#   unova_own_legends.py     how the thirteen legendaries are met, in the source's maps and in our eight rooms
 # The lines and the ops are ours. The labels and flags are the source's (its own flag names, with UNOVA put in).
 import json
 import os
+
+import unova_own_legends as LEGENDS
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'unova_lines.json'), encoding='utf-8') as f:
     LINES = {k: '\n\n'.join(v) for k, v in json.load(f).items()}
@@ -14,9 +17,9 @@ LEAGUE = 'EVENT_UNOVA_BEAT_POKEMON_LEAGUE'
 CHOSEN = 'EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM'   # the starter is yours and MARLON's wife has said where to go
 STARTERS = ('SNIVY', 'TEPIG', 'OSHAWOTT')
 # scene vars of ours that are no map's
-SCENES = {'VAR_SCENE_UnovaAshore'}
+SCENES = {'VAR_SCENE_UnovaAshore'} | LEGENDS.SCENES
 # labels no person, sign or scene names: the engine calls them. The captain is a sailings.js row, not one of the map's people
-CALLED = {'HumilauCity': ['Un_HumilauCaptainScript']}
+CALLED = {'HumilauCity': ['Un_HumilauCaptainScript'], **LEGENDS.CALLED}
 # scene tiles we add to the source's
 TILES = {'PlayersHouse1F': 2}
 # people who hand a thing over, then walk away for good: closed in between, they are still there, but give no second one
@@ -70,17 +73,19 @@ def lay_over(name, mp, head, W, scene, say):
     todo = {'HumilauCity': humilau, 'MarlonsHouse': starter, 'PlayersHouse1F': host, 'ChampionsRoom': champion,
             'AspertiaCity': aspertia, 'MembersRoom': caitlin, 'NacreneMuseum': fossils, 'StrangeHouseRooms': ghost,
             'VirbankComplexOutside': complex_, 'VirbankComplexB1F': bronius, 'AspertiaGym': aspertia_gym, 'CasteliaBridgeGate': bridge, 'OpelucidCity': opelucid}.get(name)
-    if not todo: return
+    legend = LEGENDS.MAPS.get(name)
+    if not todo and not legend: return
     S = W.scripts
     at, write = hands(name, W, say)
 
     def setup(*ops):
         """also done each time the map is entered"""
-        l = f'Un_{name}.__setup'
+        l = f'Un_{name[5:] if name in LEGENDS.ROOMS else name}.__setup'
         if l not in S: S[l] = [dict(END)]
         head['onTransition'] = l
         S[l][-1:-1] = list(ops)
-    todo(S, write, setup, at, mp, head, scene)
+    if todo: todo(S, write, setup, at, mp, head, scene)
+    if legend: legend(LEGENDS.Place(S, write, setup, at, mp, head, W.strings, LINES))
 
 
 def lay_over_calls(W, say):

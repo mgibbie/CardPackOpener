@@ -21,8 +21,11 @@ import { SHOAL_ITEM_FLAGS, resetShoalItemsIfDue, updatePerDay } from './time_eve
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { offerNickname } from './ow_screens.js';
 import { whiteOut } from './ow_places.js';
-import { dexMilestoneCheck } from './ow_follower.js';
+import { dexMilestoneCheck, legendFaintedNotice } from './ow_follower.js';
 import { bgmTick } from './ow_music.js';
+import { postgameLevel } from './ow_rings.js';
+import { setSky, skyAfter } from './ow_weather.js';
+import { UNOVA_ROADS, UNOVA_ROAMERS, roadName, spent, unovaRoads } from './ow_unova_legends.js';
 import { warpTo } from './ow_transitions.js';
 import {
 	MP_ON,
@@ -424,22 +427,34 @@ export const ROAMERS = {
 	articuno: { region: 'SINNOH', level: 60, flag: 'sinnoh_roamer_articuno' },
 	zapdos: { region: 'SINNOH', level: 60, flag: 'sinnoh_roamer_zapdos' },
 	moltres: { region: 'SINNOH', level: 60, flag: 'sinnoh_roamer_moltres' },
+	// UNOVA's quarrelling brothers, from the storm over ROUTE 7 on: each has its own sky where it goes (ow_unova_legends.js)
+	...UNOVA_ROAMERS,
 };
+// (one of UNOVA's that is caught, or fainted since the last HALL OF FAME, is on no road: a ring may have had it before)
+const offTheRoads = cfg => !!cfg.home && spent(cfg);
+const roadsOf = cfg => cfg.region === 'UNOVA' ? unovaRoads() : ROAM_ROUTES[cfg.region];
 export const ROAM_ROUTES = {
 	JOHTO: ['Route29', 'Route30', 'Route31', 'Route32', 'Route33', 'Route34', 'Route35', 'Route36', 'Route37', 'Route38', 'Route39', 'Route42', 'Route43', 'Route44', 'Route45', 'Route46'],
 	HOENN: ['Route110', 'Route111', 'Route112', 'Route113', 'Route114', 'Route115', 'Route116', 'Route117', 'Route118', 'Route119', 'Route120', 'Route121'],
 	SINNOH: ['SinnohRoute201', 'SinnohRoute202', 'SinnohRoute203', 'SinnohRoute204', 'SinnohRoute205_South', 'SinnohRoute206', 'SinnohRoute207', 'SinnohRoute208', 'SinnohRoute209', 'SinnohRoute215', 'SinnohRoute218', 'SinnohRoute221', 'SinnohRoute222'],
+	UNOVA: UNOVA_ROADS,   // (all of them; three only once the road goes there: unovaRoads)
 };
 export function roamState() { return safeLoad(ROAM_KEY, {}); }
 function saveRoam(st) { safeSave(ROAM_KEY, st); }
-// every map change, each active roamer bolts to a random route of its region
+// every map change, each active roamer bolts to a random route of its region. UNOVA's two are never both on one road, and
+// the one whose road you are coming onto is still there: the log says where they are (ow_unova_legends.js)
 export function roamersOnMapChange() {
 	const st = roamState();
 	let changed = false;
 	for (const [key, cfg] of Object.entries(ROAMERS)) {
-		if (st[key]?.down) continue;
-		if (cfg.flag ? !Story.getFlag(cfg.flag) : (Badges.count(cfg.region) || 0) < 4) continue;
-		const pool = ROAM_ROUTES[cfg.region];
+		if (st[key]?.down || offTheRoads(cfg)) continue;
+		const let_ = cfg.home ? cfg.let : cfg.flag;   // (at home `flag` is the catch's)
+		if (let_ ? !Story.getFlag(let_) : (Badges.count(cfg.region) || 0) < 4) continue;
+		const other = cfg.home && Object.keys(UNOVA_ROAMERS).find(k => k !== key && st[k] && !st[k].down && !offTheRoads(ROAMERS[k]));
+		const taken = other ? roadName(st[other].map) : '';
+		const pool = roadsOf(cfg).filter(m => !taken || roadName(m) !== taken);
+		const road = cfg.home && st[key] ? roadName(st[key].map) : '';
+		if (road && road !== taken && road === roadName(world.current?.name)) continue;
 		if (!st[key]) {
 			st[key] = { map: pool[Math.floor(Math.random() * pool.length)], hp: null, seen: false };
 			Journal.add(`Rumors spread of a strange POKeMON roaming ${cfg.region}...`);
@@ -451,11 +466,24 @@ export function roamersOnMapChange() {
 		}
 	}
 	if (changed) saveRoam(st);
+	const sky = ROAMERS[roamerHere()]?.sky;
+	if (sky) setSky(sky);
 }
 export const roamerHere = () => Object.keys(ROAMERS).find(k => {
 	const st = roamState()[k];
-	return st && !st.down && st.map === world.current?.name;
+	return st && !st.down && st.map === world.current?.name && !offTheRoads(ROAMERS[k]);
 }) || null;
+// a HALL OF FAME: a brother that fainted, and was never caught, is on the roads again (ow_progression.js)
+export function returnUnovaRoamers() {
+	const st = roamState(), back = [];
+	for (const [key, cfg] of Object.entries(UNOVA_ROAMERS)) {
+		if (Dex.isCaught(key) || !Story.getFlag(cfg.flag)) continue;
+		Story.clearFlag(cfg.flag); Story.clearFlag(cfg.ko);
+		if (st[key]?.down) { delete st[key]; saveRoam(st); }
+		back.push(key);
+	}
+	return back;
+}
 export function roamerEnd(key) {
 	return result => {
 		const st = roamState();
@@ -465,10 +493,15 @@ export function roamerEnd(key) {
 			hud.textContent = `${battle.lastCaught.name} ${where === 'party' ? 'joined the party!' : 'was sent to the box'}`;
 			offerNickname(battle.lastCaught);
 			st[key] = { down: true }; saveRoam(st);
+			if (ROAMERS[key]?.home) Story.setFlag(ROAMERS[key].flag);
+			skyAfter(ROAMERS[key]);
 			syncOverworldAchievements();
 		} else if (result === 'victory') {
 			st[key] = { down: true }; saveRoam(st); // fainted — gone for this save, like the classics
-			hud.textContent = 'The roaming POKeMON fainted... it will not be seen again.';
+			if (ROAMERS[key]?.home) { Story.setFlag(ROAMERS[key].flag); Story.setFlag(ROAMERS[key].ko); }
+			skyAfter(ROAMERS[key]);
+			if (ROAMERS[key]?.home) legendFaintedNotice(ROAMERS[key]);   // (UNOVA's are back after a HALL OF FAME, as every legendary)
+			else hud.textContent = 'The roaming POKeMON fainted... it will not be seen again.';
 			evolution.check(S.party, battle.data);
 		} else if (result === 'defeat') {
 			whiteOut();
@@ -485,13 +518,14 @@ export function roamerEnd(key) {
 }
 export function startRoamerBattle(key) {
 	if (!S.party || !leadMon(S.party) || battle.blocking) return;
-	const st = roamState();
+	const st = roamState(), cfg = ROAMERS[key];
 	Dex.markSeen(key);
+	if (cfg.met) Story.setFlag(cfg.met);
 	if (st[key]) { st[key].seen = true; saveRoam(st); }
 	battle.themeHint = 'legendary';
 	battle.endSpec = { kind: 'roamer', roamer: key };
-	battle.start(S.party, key, ROAMERS[key].level, roamerEnd(key), null,
-		{ roamer: { hp: st[key]?.hp ?? null, status: st[key]?.status || null } });
+	battle.start(S.party, key, cfg.over ? postgameLevel(cfg.over) : cfg.level, roamerEnd(key), null,
+		{ roamer: { hp: st[key]?.hp ?? null, status: st[key]?.status || null }, moves: cfg.moves });
 }
 
 // ---------- the Johto RADIO ----------
@@ -553,9 +587,9 @@ export function oakTalkText() {
 	const sightings = [];
 	for (const key of Object.keys(ROAMERS)) {
 		const r = st[key];
-		if (!r || r.down || !r.map) continue;
+		if (!r || r.down || !r.map || offTheRoads(ROAMERS[key])) continue;
 		const nm = (battle.data?.species?.[key]?.name || key).toUpperCase();
-		sightings.push(`${nm} near ${r.map.replace(/^Route/, 'ROUTE ')}`);
+		sightings.push(`${nm} near ${roadName(r.map)}`);
 	}
 	if (!sightings.length) return "PROF. OAK'S PKMN TALK: ...and remember, different POKeMON appear by day and by night! Keep exploring, and you'll fill that POKeDEX.";
 	return 'PROF. OAK\'S PKMN TALK: We have sighting reports! ' + sightings.join('.  ') + '.  Go get \'em!';

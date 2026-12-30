@@ -1,7 +1,7 @@
 // postgame_rings_test.mjs — the legendaries with no region of their own come through HOOPA's rings, and only once the
 // full game is won (owner, 2026-12-28: "The full game is completed after Sinnoh").
 //
-//   1. JohKanto's Champion finds no legend at the bottom of Slowpoke Well, and no scene plays outdoors
+//   1. JohKanto's Champion finds no legend at the bottom of Mt Moon, and no scene plays outdoors
 //   2. SINNOH's crown: HOOPA lets go of the rings, once, on the next step outdoors
 //   3. the legend stands in its ring (drawn), and the battle is 1 level over the strongest of your team; the mightiest are 2 over
 //   4. a hand-placed legend keeps its own rule (never under its own level)
@@ -96,8 +96,8 @@ try {
 	// ===== 1 =====
 	await step();
 	A(!/ring/.test(await saying()), "1. with four crowns no scene plays: SINNOH is not won", await saying());
-	await go('SlowpokeWellB1F');
-	A(await here() === '', '1. ...and nothing waits at the bottom of SLOWPOKE WELL', await here());
+	await go('MtMoon_B2F');
+	A(await here() === '', '1. ...and nothing waits at the bottom of MT MOON', await here());
 
 	// ===== 2 =====
 	await page.evaluate(() => window.__ow.Badges.crown('SINNOH'));
@@ -118,7 +118,9 @@ try {
 
 	// ===== 3 =====
 	await go('SlowpokeWellB1F');
-	A(await here() === 'virizion', '3. VIRIZION waits in SLOWPOKE WELL', await here());
+	A(await here() === '', '3. SLOWPOKE WELL had VIRIZION\'s ring: she lives in UNOVA now', await here());
+	await go('MtMoon_B2F');
+	A(await here() === 'volcanion', '3. VOLCANION waits in MT MOON', await here());
 	const drawn = await page.evaluate(async () => {
 		const O = window.__ow, R = await import('./ow_rings.js');
 		const e = O.legendariesHere()[0];
@@ -130,20 +132,20 @@ try {
 		return { gold, sky };
 	});
 	A(drawn.gold > 150 && drawn.sky > 200, '3. its ring is drawn: gold, with another sky inside', JSON.stringify(drawn));
-	if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'rings-virizion.png') });
+	if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'rings-volcanion.png') });
 	const lv = await page.evaluate(async () => {
 		const O = window.__ow, b = O.battle, out = {};
 		const start = b.start; b.start = (p, sp, level) => { out[sp] = level; };
 		const fight = e => { O.startLegendaryBattle(e); for (let i = 0; i < 40 && O.dialog.blocking; i++) O.dialog.key('z'); };
 		const T = O.LEGENDARY_ENCOUNTERS;
-		fight(T.MAP_SLOWPOKE_WELL_B1F); fight(T.MAP_MT_EMBER_EXTERIOR);
+		fight(T.MAP_MT_MOON_B2F); fight(T.MAP_ROCK_TUNNEL_B1F);
 		fight(T.MAP_MARINE_CAVE_END);                        // hand-placed, Lv70
-		O.party[0].level = 500; fight(T.MAP_TIN_TOWER_6F);   // nothing passes the last level
+		O.party[0].level = 500; fight(T.MAP_ROCK_TUNNEL_1F);   // nothing passes the last level
 		O.party[0].level = 20; fight(T.MAP_POWER_PLANT);     // hand-placed, Lv50: never down
 		O.party[0].level = 90; b.start = start;
 		return out;
 	});
-	A(lv.virizion === 91 && lv.reshiram === 92 && lv.victini === 500, '3. they come 1 over the strongest of your team (Lv90: 91), the mightiest 2 (92), and never past the last level', JSON.stringify(lv));
+	A(lv.volcanion === 91 && lv.xerneas === 92 && lv.yveltal === 500, '3. they come 1 over the strongest of your team (Lv90: 91), the mightiest 2 (92), and never past the last level', JSON.stringify(lv));
 
 	// ===== 4 =====
 	A(lv.kyogre === 90 && lv.zapdos === 50, "4. a region's own legend meets your strongest, and is never under its own level", JSON.stringify(lv));

@@ -16,6 +16,7 @@ import { WILD_BASE } from './encounters_postgame.js';
 import { whiteOut } from './ow_places.js';
 import { dexMilestoneCheck, scriptLegendFor } from './ow_follower.js';
 import { SINNOH_LEGENDS } from './ow_sinnoh.js';
+import { spent } from './ow_unova_legends.js';
 import { cutsceneCtx } from './ow_cutscenes.js';
 import { postgameLevel } from './ow_rings.js';
 
@@ -289,7 +290,7 @@ export function startScriptedWildBattle(species, level, opts) {
 	// a legendary the tile system also places here shares its flag: once caught
 	// or beaten either way, the script's battle doesn't happen (nothing to fight)
 	const leg = opts?.noCatch ? null : scriptLegendFor(species);
-	if (leg && Story.getFlag(leg.flag)) { S.lastBattleOutcome = B_OUTCOME_RAN; return 'skip'; }
+	if (leg && spent(leg)) { S.lastBattleOutcome = B_OUTCOME_RAN; return 'skip'; }
 	const legend = !!leg || !!opts?.boss || (inUnova() && species === 'genesect') || (inSinnoh() && SINNOH_LEGENDS.includes(species));
 	if (inPostgame()) level = legend ? postgameLevel(2) : wildEncounterLevel(level);
 	else if (legend) level = scaleLegendaryLevel(level);
