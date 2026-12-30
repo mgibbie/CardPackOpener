@@ -54,6 +54,9 @@ import {
 world.flagSet = f => f === 'FLAG_SYS_GAME_CLEAR' ? Badges.isChampion('SINNOH') : !!Story.getFlag(f);
 S.mapStrings = {}; S.mapScripts = {};
 const scriptCache = new Map();
+// what the banner calls a place: its `title`; on a map of UNOVA, whose names are file names, its section of the region (the
+// floors of a cave share one, so the banner is not slid in again at each); else its name
+const areaTitle = m => m.title || (/^MAPSEC_UNOVA_(.+)$/.exec(m.region_map_section || '')?.[1] || '').replace(/_/g, ' ') || m.name;
 export async function loadMapScripts(stem) {
 	S.mapScripts = {}; S.mapStrings = {};
 	Story.setScriptMap(stem, !!world.current?.map?._crystal_tileset);   // its file-scoped `.equ` constants (and Crystal's own NUM_BADGES)
@@ -118,6 +121,9 @@ function warmBattleSprites() {
 	} catch { /* prefetch is best-effort */ }
 }
 
+// whoever strolls about does not walk onto a service's own people (services.js draws them; they are not in npcs.list)
+npcs.taken = (tx, ty) => services.blocks(tx, ty);
+
 // the per-map fix-ups a map needs every time it loads — on entry (refreshMapContent)
 // AND on boot, which loads the saved map directly and used to skip them: a game
 // resumed in Shoal Cave's high-tide Inner Room had none of its eight exits
@@ -135,7 +141,7 @@ export function applyMapFixups(label, { boot = false } = {}) {
 	try { reconcileMirageFossils(); } catch (e) { console.warn('[mirage] fossil carry-over failed', e); }
 }
 /** What the place you stand in is called (`title`: its own name, without its region's). */
-export const placeName = () => world.current?.map?.title || world.current?.map?.name || '';
+export const placeName = () => (world.current?.map ? areaTitle(world.current.map) : '') || '';
 export async function refreshMapContent(label, fell = false) {
 	await syncRegionToMap(world.current.name);   // before anything below reads the region
 	setFlashLevel(0);   // a dark gym's own dark stays in the gym (its ON_TRANSITION sets it again)
@@ -168,7 +174,7 @@ export async function refreshMapContent(label, fell = false) {
 	// classic sliding area-name banner on entering a new OUTDOOR area (not buildings)
 	if (world.current.map.map_type !== 'MAP_TYPE_INDOOR' && !world.current.map.indoor) showAreaBanner(placeName());
 	// arriving on a Fly-destination map registers it so you can fly back later
-	markFlyPoint(world.current.map.id);
+	if (!S.visiting) markFlyPoint(world.current.map.id);   // (not a town you only see on a visit to a friend)
 	savePos();
 	S.loading = false;
 	refreshFollower();
@@ -206,7 +212,7 @@ function loadFlyPoints() {
 	return flyPoints;
 }
 export function markFlyPoint(mapId) {
-	if (!mapId || !Fly.REGION_OF[mapId]) return;
+	if (!mapId || !Fly.REGION_OF[mapId] || S.visiting) return;   // (not by way of a friend's world: ow_pvp.js)
 	const fp = loadFlyPoints();
 	if (fp.has(mapId)) return;
 	fp.add(mapId);

@@ -200,7 +200,7 @@ try {
 			for (const [map, list] of Object.entries(Bl.BLOCKERS)) for (const b of list) out.push({ map, id: b.id, region: Bl.blockerRegion(b), tier: JSON.stringify(b.cond).includes('"badge"'), said: Bl.refusal(b), msg: b.msg });
 			return out;
 		});
-		A(rows.every(r => r.region), 'every blocker belongs to a region by its table (k_/j_/h_)', JSON.stringify(rows.filter(r => !r.region).map(r => r.id)));
+		A(rows.every(r => r.region), 'every blocker belongs to a region by its table (k_/j_/h_/s_/x_)', JSON.stringify(rows.filter(r => !r.region).map(r => r.id)));
 		// the tester: Kanto 8, Johto 8, Hoenn 7 (tier 7)
 		const k = rows.find(r => r.id === 'k_league'), j = rows.find(r => r.id === 'j_league'), h = rows.find(r => r.id === 'h_league');
 		A(/You hold all 8 KANTO badges/.test(k.said), 'audit: the Kanto League guard (Route 22) explains the tier', k.said);

@@ -36,10 +36,11 @@ const REGIONS = ['KANTO', 'JOHTO', 'HOENN'];
 // the corridor badge (water/dive tiles or a code-seeded cut tree / rock enforce it in
 // game). Only the matching ones live here; mismatches (Cinnabar/Mossdeep/Blackthorn,
 // where the corridor badge is higher than the HM) are badge-guard BLOCKERS instead.
+// (CinnabarIsland and MossdeepCity stood here at Surf(5) until 2026-12-29: the owner's rule is a choke after EVERY gym, so
+// the islands themselves now wait for the 6th badge, and the patrol boats of blockers.js are what must hold them.)
 const TERRAIN_GATES = {
-	KANTO: { CinnabarIsland: 5 },                          // Surf(5) — island reached by sea
 	JOHTO: { GoldenrodCity: 2, CianwoodCity: 4 },          // Ilex Cut(2), Route40/41 Surf(4)
-	HOENN: { FortreeCity: 5, SootopolisCity: 7, MossdeepCity: 5, EverGrandeCity: 5 }, // Surf(5)/Dive(7)/Surf(5)/Surf(5)
+	HOENN: { FortreeCity: 5, SootopolisCity: 7, EverGrandeCity: 5 }, // Surf(5)/Dive(7)/Surf(5)
 };
 
 // the safe badge-corridor gateNeed (proven strand-free by quest_reach.mjs)

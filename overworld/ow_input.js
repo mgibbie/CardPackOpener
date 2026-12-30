@@ -16,6 +16,7 @@ import { bikeShopTalk, obstacleHint, silphDoorAt, syncBikeFlags } from './ow_fie
 import { FACILITY_LOBBIES, counterHolds, frontier, startFacility } from './ow_frontier.js';
 import { bagMenu, ferryMenu, menuBlocking, openBpShop, pcMenu, portalMenu, shopMenu } from './ow_menukeys.js';
 import { hillGuardAt, hillPrizeTalk, hillReceptionTalk, startHillBattle } from './ow_minigames.js';
+import { captainAt } from './sailings.js';
 import { S } from './ow_state.js';
 import { runScriptLabel } from './ow_story.js';
 import { dollCounterTalk } from './dept_dolls.js';
@@ -275,6 +276,7 @@ export function repelWoreOff() {
 S.factoryStandalone = false;
 export function savePos() {
 	if (S.factoryStandalone) return; // the mini-game never persists position
+	if (S.visiting) return; // in a friend's world: your own place is the one you left (ow_pvp.js visitWorld)
 	if (window.__followTest) return; // the follower-test arena must never become your saved position
 	// `back` rides along because a few Crystal maps leave by a -1 "return to
 	// where you came from" warp (Pokecenter2F, the dept-store elevators, the Fast
@@ -466,7 +468,11 @@ export function interact() {
 		shopMenu.extra = (clerk && clerk.ev && MART_EXTRAS[clerk.ev.script]) || [];
 		return;
 	}
-	if (svc === 'ferry') { ferryMenu.list = null; ferryMenu.open = true; ferryMenu.idx = 0; return; }
+	if (svc === 'ferry') {
+		const cap = captainAt(world.current.map.id);
+		if (cap?.script && S.mapScripts?.[cap.script]) { runScriptLabel(cap.script); return; }   // (a captain with words of their own)
+		ferryMenu.list = null; ferryMenu.open = true; ferryMenu.idx = 0; return;
+	}
 	if (svc === 'bugcontest') { bugOfficerTalk(); return; }
 	if (svc === 'bikeshop') { bikeShopTalk(); return; }
 	if (svc === 'dollcounter') { dollCounterTalk(); return; }

@@ -326,6 +326,9 @@ export const HM_FIELD = {
 		const pal = partnerNow(); if (pal) { dialog.open(`You can't leave ${pal.name} behind!`); return; }
 		const [fx, fy] = facingTile();
 		if (tooFast(world, fx, fy)) { dialog.open('The current is much too fast to SURF here!'); return; }
+		// a guard on the shore, or the boat that patrols it (blockers.js), turns a surfer back like anybody else
+		const no = blockers.messageAt(fx, fy);
+		if (no) { dialog.open(no); return; }
 		if (world.isSurfable(fx, fy)) {
 			dialog.open('You surfed out onto the water!', () => { player.surfing = true; player.biking = false; player.beginMove(fx, fy, META, true); });
 			return;
@@ -401,7 +404,7 @@ export function obstacleHint(kind) {
 		const knower = (S.party || []).find(m => m && (m.moves || []).some(mv => mv && mv.id === o.move));
 		const disc = Object.keys(Bag.getBag() || {}).find(id => Bag.count(id) > 0 && tmMoveId(id) === o.move);
 		const region = Badges.regionOfMap(world.current?.map?.id, playerRegion());
-		const req = Badges.hmReq(region, o.move), gb = req > Badges.count(region) ? Badges.list(region)[req - 1] : null;
+		const gb = Badges.badgeWanted(region, o.move);
 		if (!knower && !disc) next = '';   // (neither the move nor its disc yet: the story will bring it)
 		else if (gb) next = `But ${name} can't be used outside of battle\nuntil you have the ${gb.name}.`;
 		else if (knower) next = `${knower.name} knows ${name}.\n\nOpen the party menu, choose ${knower.name}\nand pick ${name}.`;
@@ -417,10 +420,9 @@ export function useFieldMove(hmId, mon) {
 	// the region you are STANDING in, not the one you started in — see
 	// Badges.regionOfMap. HM_GATE.JOHKANTO was unreachable before this.
 	const region = Badges.regionOfMap(world.current?.map?.id, playerRegion());
-	const req = Badges.hmReq(region, hmId);
-	if (req > Badges.count(region) && !(hmId === 'fly' && Badges.flyEarned())) {
-		const gb = Badges.list(region)[req - 1];
-		dialog.open(`Sorry! A new POKeMON LEAGUE rule\nprevents using ${HM_FIELD[hmId]?.name || hmId.toUpperCase()} outside of battle\nuntil you have the ${gb ? gb.name : 'right badge'}.`);
+	const gb = Badges.badgeWanted(region, hmId);
+	if (gb && !(hmId === 'fly' && Badges.flyEarned())) {
+		dialog.open(`Sorry! A new POKeMON LEAGUE rule\nprevents using ${HM_FIELD[hmId]?.name || hmId.toUpperCase()} outside of battle\nuntil you have the ${gb.name}.`);
 		return;
 	}
 	HM_FIELD[hmId]?.use(mon);
@@ -447,6 +449,9 @@ async function crossConnection(hit) {
 		if (world.elevationAt(lx, ly) === 15) player.elev = elev;   // over a bridge, or under it, from one map to the next
 		player.swept = swept; player.spin = spin;   // a current runs on over the edge of the map
 		await refreshMapContent(conn.name);
+		// some of UNOVA's scenes lie on the very row you come in by (FLOCCESY TOWN, NACRENE CITY, the floors of ICIRRUS CITY),
+		// and no step ends there: the one that brought you ended on the map before
+		if (world.current.map?.id?.startsWith('MAP_UNOVA_') && !cutscene.blocking && !battle.blocking) checkCoordTrigger();
 	} catch (e) { afterLoadError('crossConnection ' + conn.name, e); }
 }
 
@@ -544,7 +549,12 @@ player.onArrive = () => {
 	// wants the arrow's direction held). Regice's lap runs along Island Cave's
 	// bottom row, straight across the exit at (8,29) (bug:1792491795239).
 	if (w && arrowWarpDir(player.tx, player.ty) && arrowWarpDir(player.tx, player.ty) !== player.facing) w = null;
-	if (!w) savePos();
+	// UNOVA lays some of its scenes on the doorstep itself (MARLON's house, the last badge check, the UNDELLA mouth of
+	// SEASIDE CAVE). The scene comes first; whoever still stands in the door when it is over goes through it.
+	if (w && world.current.map?.id?.startsWith('MAP_UNOVA_') && !cutscene.blocking) {
+		const x = player.tx, y = player.ty, map = world.current;
+		if (checkCoordTrigger(() => { if (world.current === map && player.tx === x && player.ty === y) enterWarp(w); })) return;
+	}
 	if (w) { enterWarp(w); return; }
 	afterStep();
 };
@@ -564,6 +574,24 @@ export function tryArrowWarpBump() {
 	arrowWarpAt = performance.now();
 	enterWarp(w);
 	return true;
+}
+// Loaded past SINNOH. Your place is saved as you step on to a tile, before its scene: with the page closed while the scene
+// spoke, you came back beyond whoever was sending you home, and went on past them. So a scene due on your tile plays now.
+// And with no step to take (a door whose tile is walled in, the people of a scene that broke off standing all round you)
+// the tile's door opens by itself, for no step means nothing that a step starts.
+export function freeBoxedIn() {
+	if (S.loading || cutscene.blocking || dialog.blocking || battle.blocking || player.moving || player.surfing) return false;
+	if (!Badges.isExtraRegion(Badges.regionOfMap(world.current?.map?.id))) return false;
+	if (checkCoordTrigger()) return true;
+	const { tx, ty } = player;
+	const open = (x, y) => world.isPassable(x, y) && !world.isSurfable(x, y) && !player.blocked?.(x, y);
+	const way = Object.entries({ up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }).some(([dir, [dx, dy]]) =>
+		((world.isLedge(tx, ty, dir) || world.isLedge(tx + dx, ty + dy, dir)) && open(tx + 2 * dx, ty + 2 * dy))   // (UNOVA's ledges are jumped from the tile itself)
+		|| (open(tx + dx, ty + dy) && !world.edgeBlocked(tx, ty, dir) && !world.wallBetween(tx, ty, dir) && !world.heightBlocked(tx, ty, dir, player.elev)));
+	if (way) return false;
+	const w = world.warpAt(tx, ty);
+	if (w) enterWarp(w);
+	return !!w;
 }
 const ARROW_WARPS = { 0x62: 'right', 0x63: 'left', 0x64: 'up', 0x65: 'down' };
 function arrowWarpDir(x, y) { return ARROW_WARPS[world.behaviorAt(x, y)] || null; }
@@ -645,8 +673,11 @@ function afterStep() {
 	}
 	// a coord_event trigger on this tile (var-gated) runs its ported story script.
 	// Guard it: a throwing plot script must not break stepping onto the tile.
+	// The place is saved only if none does: whoever turns you back here (VALOR LAKEFRONT, JUBILIFE's north) stops a STEP onto
+	// his tile, so a reload while he speaks must not leave you standing on it, free to walk on. It puts you before it instead.
 	try {
-		if (!cutscene.blocking && checkCoordTrigger()) return;
+		if (!cutscene.blocking && checkCoordTrigger()) { if (!cutscene.blocking) savePos(); return; }
+		savePos();
 		if (!cutscene.blocking) checkOnFrame();
 	} catch (e) { console.warn('[plot] coord/onFrame trigger failed', e); if (cutscene.blocking) cutscene.stop(); }
 	// Island Cave: the step that finishes Regice's lap back under the braille opens

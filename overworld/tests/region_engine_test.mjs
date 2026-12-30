@@ -132,7 +132,21 @@ async function play(ops, { each = null, turns = 400, dt = 0.1, talker = null } =
 {
 	const card = (k, want) => { trainerCard.open = true; pressKey(k); A(trainerCard.page === want, `the card, ${Regions.badgePages().length} pages of badges: ${k} turns to page ${want}`, trainerCard.page); };
 	const shut = () => { trainerCard.open = false; trainerCard.page = 0; };
-	A(TABLE.length > 0 && TABLE.every(r => r.open === false), 'no region of the table is open', TABLE.map(r => [r.region, r.open]));
+	// (UNOVA is open, and what it `needs` may not be in the data this runs on: then it is shut like the rest)
+	const there = r => { try { return r.needs.key in JSON.parse(fs.readFileSync(path.join(D, r.needs.file), 'utf8')); } catch (e) { return false; } };
+	const LIVE = TABLE.filter(r => r.open && there(r)).map(r => r.region), pages = () => Regions.badgePages().map(r => r.region).join();
+	const round = n => { trainerCard.page = 0; for (let p = 1; p <= n; p++) card('ArrowRight', p); card('ArrowRight', 0); };
+	// a page of badges is for whoever may sail there, or has been
+	{
+		const seen = {}, crowns = () => localStorage.getItem('magepunk_badges_v1'), kept = crowns(), back = () => { if (kept == null) localStorage.removeItem('magepunk_badges_v1'); else localStorage.setItem('magepunk_badges_v1', kept); Badges._reset(); };
+		for (const r of LIVE) Story.clearFlag(r + '_BEGUN');
+		seen.none = pages(); Badges.crown('SINNOH'); seen.champion = pages(); back();
+		for (const r of LIVE) Badges.crown(r); seen.crowned = pages(); back();
+		const flags = TABLE.filter(r => LIVE.includes(r.region)).map(r => r.badges[0].flag); flags.forEach(f => Story.setFlag(f)); seen.badge = pages(); flags.forEach(f => Story.clearFlag(f));
+		for (const r of LIVE) Story.setFlag(r + '_BEGUN'); seen.begun = pages();
+		A(seen.none === '' && ['champion', 'crowned', 'badge', 'begun'].every(k => seen[k] === LIVE.join()), 'a page of badges of a region past SINNOH: not for a new player; for SINNOH\'s Champion, and for whoever has set foot there, holds one of its badges or its crown', [LIVE, seen]);
+	}
+	A(TABLE.length > 0 && TABLE.every(r => !r.open || (r.needs?.file && r.needs.key)), 'a region of the table that is open says which data it needs', TABLE.map(r => [r.region, r.open, r.needs]));
 	const index = JSON.parse(fs.readFileSync(path.join(D, 'map_index.json'), 'utf8'));
 	// a shut region may be written before its maps are in the data folder: then not ONE of them is there (kalos_story_test holds
 	// the row of KALOS against the region as it compiles). Half of a region is always a fault, and so is an open one without maps
@@ -140,10 +154,11 @@ async function play(ops, { each = null, turns = 400, dt = 0.1, talker = null } =
 	const lost = landed.flatMap(r => [r.arrive, ...(r.fly || [])].filter(p => p && !index[p.map]).map(p => p.map));
 	A(landed.length > 0 && !lost.length && landed.every(r => index[r.arrive.map] === r.arrive.file), `every place it names is there${landed.length < TABLE.length ? ` (still to land: ${TABLE.filter(waits).map(r => r.region)})` : ''}`, lost);
 	A(Regions.EXTRA_REGIONS.length === TABLE.length && tableAsked.length === 2 && tableAsked.every(o => o?.signal), 'the boot asks for the table again when the line drops, and no request can hang it for good', { listed: Regions.EXTRA_REGIONS.length, asked: tableAsked.length });
-	A(Regions.EXTRA_REGIONS.length === TABLE.length && !Regions.badgePages().length && Fly.REGION_ORDER.join() === 'kanto,sevii,johto,johkanto,hoenn,sinnoh' && !TABLE.some(r => Sail.captainAt(r.arrive.map)), 'so nobody sees one: no page of badges, no fly page, no sailing', [Regions.badgePages(), Fly.REGION_ORDER]);
-	trainerCard.page = 0; card('ArrowRight', 1); card('ArrowRight', 0); shut();
+	A(TABLE.every(r => Regions.regionOpen(r.region) === LIVE.includes(r.region)) && pages() === LIVE.join() && Fly.REGION_ORDER.join() === ['kanto,sevii,johto,johkanto,hoenn,sinnoh', ...LIVE.map(r => r.toLowerCase())].join(), 'those with their data there are open, with a page of badges and a fly page; nobody sees another', [LIVE, pages(), Fly.REGION_ORDER]);
+	round(LIVE.length + 1); shut();
 	A(Badges.regionOfMap('MAP_UNOVA_CASTELIA_CITY_SOUTH', 'HOENN') === 'UNOVA' && Badges.regionOfMap('MAP_PETALBURG_CITY', 'HOENN') === 'HOENN' && Badges.regionOfMap('MAP_SINNOH_X', 'HOENN') === 'SINNOH', 'a map past SINNOH is in its own region, the others where they were');
-	A(['cut', 'surf', 'waterfall', 'fly'].every(m => Badges.hmReq('UNOVA', m) === 0) && Badges.hmReq('HOENN', 'surf') === 5, 'field moves ask for none of its badges; elsewhere as ever', ['surf', 'waterfall'].map(m => Badges.hmReq('UNOVA', m)));
+	const gates = TABLE.find(r => r.region === 'UNOVA').gates || {};
+	A(['cut', 'surf', 'waterfall', 'fly', 'strength'].every(m => Badges.hmReq('UNOVA', m) === (gates[m] || 0)) && Badges.hmReq('HOENN', 'surf') === 5, 'field moves ask for as many of its badges as its row says, and for none where it says nothing; elsewhere as ever', ['surf', 'waterfall'].map(m => Badges.hmReq('UNOVA', m)));
 	A(Badges.count('UNOVA') === 0 && Badges.list('UNOVA').length === 8, 'UNOVA has eight badges, none yours');
 	const toxic = TABLE.find(r => r.region === 'UNOVA').badges.find(b => /TOXIC/i.test(b.name));
 	await play([{ op: 'setflag', flag: toxic.flag }, END]);
@@ -153,7 +168,7 @@ async function play(ops, { each = null, turns = 400, dt = 0.1, talker = null } =
 	const row = { region: 'KALOS', name: 'KALOS', stem: 'Kalos', after: 'SINNOH', open: false, gates: { surf: 1 }, arrive: { map: 'MAP_KALOS_PORT', file: 'KalosPort', x: 3, y: 4, label: 'Port (Kalos)' }, badges: [{ name: 'BUG BADGE', flag: 'FLAG_KALOS_BADGE_1', leader: 'VIOLA' }, { name: 'CLIFF BADGE', flag: 'FLAG_KALOS_BADGE_2', leader: 'GRANT' }], fly: [{ name: 'Port', map: 'MAP_KALOS_PORT', x: 3, y: 4 }] };
 	const real = Regions.EXTRA_REGIONS.findIndex(r => r.region === 'KALOS'); if (real >= 0) Regions.EXTRA_REGIONS.splice(real, 1);   // (its real row, once it has one)
 	Regions.addRegion(row, Story.getFlag);
-	A(Badges.regionOfMap('MAP_KALOS_PORT') === 'KALOS' && Badges.hmReq('KALOS', 'surf') === 1 && !Regions.badgePages().length && !Fly.REGION_ORDER.includes('kalos') && !Sail.captainAt('MAP_KALOS_PORT'), 'a row that is shut: its rules hold, and nobody is shown it');
+	A(Badges.regionOfMap('MAP_KALOS_PORT') === 'KALOS' && Badges.hmReq('KALOS', 'surf') === 1 && pages() === LIVE.join() && !Fly.REGION_ORDER.includes('kalos') && !Sail.captainAt('MAP_KALOS_PORT'), 'a row that is shut: its rules hold, and nobody is shown it');
 	const mine = Regions.EXTRA_REGIONS.findIndex(r => r.region === 'KALOS'); if (mine >= 0) Regions.EXTRA_REGIONS.splice(mine, 1);
 	Regions.addRegion({ ...row, open: true }, Story.getFlag);
 	A(Fly.REGION_ORDER.at(-1) === 'kalos' && Fly.regionPage('MAP_KALOS_ANYWHERE', 'KANTO') === 'kalos' && Fly.FLY.kalos?.length === 1, 'open, it has its page on the fly map', Fly.REGION_ORDER);
@@ -162,8 +177,8 @@ async function play(ops, { each = null, turns = 400, dt = 0.1, talker = null } =
 	A(!champ && !before.includes('Port (Kalos)') && after.includes('Port (Kalos)') && back.length === 1 && FERRY_DESTS.filter(d => d.label === 'Port (Kalos)').length === 1, 'the S.S. ANNE sails there once you are SINNOH\'s Champion, and its captain sails home', { before, after, back });
 	A(!!Sail.captainAt('MAP_KALOS_PORT'), '...he stands at the port');
 	Story.setFlag('FLAG_KALOS_BADGE_1');
-	A(Regions.badgePages().length === 1 && Badges.list('KALOS').map(b => b.earned).join() === 'true,false', 'and its badges have a page');
-	card('ArrowRight', 1); card('ArrowRight', 2); card('ArrowRight', 0); card('ArrowLeft', 2);
+	A(pages() === [...LIVE, 'KALOS'].join() && Badges.list('KALOS').map(b => b.earned).join() === 'true,false', 'and its badges have a page');
+	round(LIVE.length + 2); card('ArrowLeft', LIVE.length + 2);
 	trainerCard.page = 0; menuTap('cardpg:right'); const tapped = trainerCard.page; menuTap('cardpg:left');
 	A(tapped === 1 && trainerCard.page === 0, 'a finger turns the pages too', [tapped, trainerCard.page]);
 	shut();
@@ -355,7 +370,7 @@ const actor = (id, x, y, script = null) => ({ tx: x, ty: y, px: x * 16, py: y * 
 	A(rings !== under && hud.textContent === under, '...and hanging up the phone puts it back', [rings, hud.textContent]);
 	delete m.title; await refreshMapContent('UnovaNuvemaTown'); const stem = said0(); document.createElement = real;
 	A(titled === 'SANTALUNE CITY' && stem !== titled, 'the banner says the place\'s own name', [titled, stem]);
-	A(under === 'Santalune City' && hud.textContent === m.name, '...and so does the line under the screen; a place without one shows its file\'s, as ever', [under, hud.textContent]);
+	A(under === 'Santalune City' && hud.textContent === 'NUVEMA TOWN' && stem === 'NUVEMA TOWN', '...and so does the line under the screen; a town of UNOVA without one shows its section\'s', [under, hud.textContent]);
 
 	const t = { key: 'RG_TRADE', give: 'eevee', want: 'pikachu', nickname: 'EEVY', ask: 'Mine for yours?', no: 'Pity.', done: 'We are even.' }, plain = { key: 'RG_PLAIN', give: 'eevee', want: 'pikachu', nickname: 'EEVY' };
 	const read = () => { for (let i = 0; i < 20 && dialog.blocking; i++) { dialog.update(9); pressKey('z'); } };

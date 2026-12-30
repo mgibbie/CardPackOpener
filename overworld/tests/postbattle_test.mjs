@@ -68,7 +68,7 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 	// no path left to Bugsy. Done is now COMPLETION; tries is the loop guard.
 	A(/function notePostBattleFinished/.test(mn) && /markPostBattleDone\(postBattlePending\)/.test(mn),
 		'a beat is marked DONE only when its scene reaches the end');
-	A(/notePostBattleFinished\(\); \}\);/.test(mn),
+	A(/cutscene\.run\(S\.mapScripts, label, .*\(\) => \{.*notePostBattleFinished\(\);.*\}\);/.test(mn),
 		"...hooked to cutscene.run's onDone, which a stopped scene never calls");
 	A(/MAX_POSTBATTLE_TRIES = 3/.test(mn) && />= MAX_POSTBATTLE_TRIES\) continue/.test(mn),
 		'a bounded try counter is the loop guard instead');

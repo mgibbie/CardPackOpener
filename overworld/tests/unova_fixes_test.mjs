@@ -257,7 +257,7 @@ const over = () => { battle.active = null; };
 	A(t.ok, '(from any other you do run)', t);
 	t = await tries(ball, all, { gone: false, turn: false, balls: 0 });
 	A(t.ok, 'a BALL stays in the BAG', t);
-	t = await tries(ball, { noCatch: true }, { gone: false, balls: 1 });
+	t = await tries(b => { b.foe.stats.atk = b.foe.stats.spa = 1; ball(); }, { noCatch: true }, { gone: false, balls: 1 });   // (it hits back: weak, or now and then your one POKéMON faints)
 	A(t.ok, "(a ghost's, the MAROWAK of Kanto, is spent, as ever)", t);
 	const move = id => b => { const m = { id, name: battle.data.moves[id].name, pp: 5, maxPp: 5 }; b.me.moves = [m]; b.me.stats.spe = 999; battle.startQueue(() => battle.resolveTurn(m)); };
 	const left = [], stay = [];

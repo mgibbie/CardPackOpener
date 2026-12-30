@@ -360,11 +360,17 @@ const SAVE_REPAIRS = [
 	// proves the save was inside Meteor Falls, where the scene plays.
 	{ when: 'FLAG_MET_PROF_COZMO', set: ['FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA', 'FLAG_HIDE_METEOR_FALLS_TEAM_AQUA',
 		'FLAG_HIDE_ROUTE_112_TEAM_MAGMA', 'FLAG_MET_ARCHIE_METEOR_FALLS', 'FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT'] },
+	// UNOVA's LEADERS: the badge used to come after the box that tells of it, so a page closed at that box left a LEADER
+	// beaten for good and a badge nobody could give (tools/import_unova_scripts.py one_breath now gives it first).
+	// BURGH's also sends CHEREN to the streets of CASTELIA
+	...[['MARLON', 'WAVE'], ['SHAUNTAL', 'SPOOKY'], ['BURGH', 'INSECT'], ['ROXIE', 'TOXIC'], ['CHEREN', 'BASIC'], ['CILAN', 'GARNISH'], ['SKYLA', 'JET'], ['DRAYDEN', 'LEGEND']]
+		.map(([leader, badge]) => ({ when: 'EVENT_UNOVA_BEAT_' + leader, set: ['ENGINE_UNOVA_' + badge + 'BADGE'], vars: leader === 'BURGH' ? { VAR_SCENE_UnovaCasteliaCityStreets: 1 } : {} })),
 ];
 export function repairSaves() {
 	for (const r of SAVE_REPAIRS) {
 		if (!Story.getFlag(r.when)) continue;
 		for (const f of r.set) if (!Story.getFlag(f)) { Story.setFlag(f); console.warn('[save-repair]', r.when, '->', f); }
+		for (const [v, n] of Object.entries(r.vars || {})) if (!Story.getVar(v)) { Story.setVar(v, n); console.warn('[save-repair]', r.when, '->', v, n); }   // (only one never set)
 	}
 }
 // The watchdog stopping a beat is the ENVIRONMENT failing, not the beat — on a

@@ -253,52 +253,52 @@ export const MORE = {
 		water: [{id:'slowpoke',min:15,max:20,w:5},{id:'koffing',min:15,max:20,w:5},{id:'bubbalo',min:15,max:20,w:5}],
 	},
 	'MAP_JOHKANTO_CERULEAN_CITY': {
-		water: [{id:'poliwrath',min:53,max:57,w:3},{id:'arghonaut',min:53,max:57,w:3},{id:'drala',min:53,max:57,w:3}],
+		water: [{id:'poliwrath',min:62,max:66,w:3},{id:'arghonaut',min:62,max:66,w:3},{id:'drala',min:62,max:66,w:3}],
 	},
 	'MAP_JOHKANTO_CINNABAR_ISLAND': {
 		water: [{id:'staryu',min:30,max:35,w:5},{id:'dewott',min:30,max:35,w:2},{id:'wugtrio',min:30,max:35,w:5},{id:'thrashark',min:30,max:35,w:5}],
-		fishing: [{id:'shellder',min:68,max:76,w:5,rod:2},{id:'horsea',min:68,max:76,w:5,rod:2},{id:'omanyte',min:68,max:76,w:5,rod:2},{id:'omastar',min:72,max:76,w:5,rod:3},{id:'kabuto',min:68,max:76,w:5,rod:2},{id:'kabutops',min:72,max:76,w:5,rod:3},{id:'krilowatt',min:68,max:70,w:2,rod:2}],
+		fishing: [{id:'shellder',min:70,max:78,w:5,rod:2},{id:'horsea',min:70,max:78,w:5,rod:2},{id:'omanyte',min:70,max:78,w:5,rod:2},{id:'omastar',min:74,max:78,w:5,rod:3},{id:'kabuto',min:70,max:78,w:5,rod:2},{id:'kabutops',min:74,max:78,w:5,rod:3},{id:'krilowatt',min:70,max:72,w:2,rod:2}],
 	},
 	'MAP_JOHKANTO_FUCHSIA_CITY': {
 		water: [{id:'bubbalo',min:10,max:20,w:5},{id:'finjoy',min:10,max:20,w:5}],
-		fishing: [{id:'gyarados',min:66,max:70,w:3,rod:3},{id:'dratini',min:66,max:70,w:5,rod:3},{id:'dragonair',min:66,max:70,w:5,rod:3},{id:'dragonite',min:66,max:70,w:2,rod:3},{id:'krilowatt',min:62,max:64,w:2,rod:2}],
+		fishing: [{id:'gyarados',min:57,max:61,w:3,rod:3},{id:'dratini',min:57,max:61,w:5,rod:3},{id:'dragonair',min:57,max:61,w:5,rod:3},{id:'dragonite',min:57,max:61,w:2,rod:3},{id:'krilowatt',min:53,max:55,w:2,rod:2}],
 	},
 	'MAP_JOHKANTO_PALLET_TOWN': {
 		water: [{id:'brionne',min:30,max:35,w:2},{id:'prinplup',min:30,max:35,w:2},{id:'lumineon',min:31,max:35,w:5},{id:'dewott',min:30,max:35,w:2},{id:'gobblin',min:30,max:35,w:5}],
 		fishing: [{id:'shellder',min:30,max:40,w:5,rod:3},{id:'gastrodon',min:40,max:40,w:5,rod:3},{id:'palafin',min:40,max:40,w:5,rod:3},{id:'selkid',min:20,max:20,w:5,rod:2},{id:'brainoar',min:40,max:40,w:3,rod:3},{id:'moreel',min:20,max:20,w:5,rod:2},{id:'sharfin',min:10,max:10,w:5,rod:1},{id:'sandray',min:20,max:20,w:5,rod:2}],
 	},
 	'MAP_JOHKANTO_POWER_PLANT': {
-		land: [{id:'raichu',min:56,max:64,w:5},{id:'magneton',min:56,max:64,w:5},{id:'electrode',min:56,max:64,w:5},{id:'weezing',min:56,max:64,w:5},{id:'electabuzz',min:56,max:64,w:5},{id:'klinklang',min:56,max:64,w:3},{id:'yatagaryu',min:64,max:64,w:2},{id:'nuzzeltama',min:56,max:64,w:3}],
+		land: [{id:'raichu',min:65,max:73,w:5},{id:'magneton',min:65,max:73,w:5},{id:'electrode',min:65,max:73,w:5},{id:'weezing',min:65,max:73,w:5},{id:'electabuzz',min:65,max:73,w:5},{id:'klinklang',min:65,max:73,w:3},{id:'yatagaryu',min:73,max:73,w:2},{id:'nuzzeltama',min:65,max:73,w:3}],
 	},
 	'MAP_JOHKANTO_ROCK_TUNNEL_1F': {
-		land: [{id:'charmeleon',min:50,max:58,w:2},{id:'machoke',min:50,max:58,w:5},{id:'machamp',min:50,max:58,w:3},{id:'graveler',min:50,max:58,w:5},{id:'garchomp',min:50,max:58,w:2},{id:'terrabbit',min:50,max:58,w:5},{id:'torratta',min:50,max:58,w:3},{id:'incalith',min:50,max:58,w:3}],
+		land: [{id:'charmeleon',min:62,max:70,w:2},{id:'machoke',min:62,max:70,w:5},{id:'machamp',min:62,max:70,w:3},{id:'graveler',min:62,max:70,w:5},{id:'garchomp',min:62,max:70,w:2},{id:'terrabbit',min:62,max:70,w:5},{id:'torratta',min:62,max:70,w:3},{id:'incalith',min:62,max:70,w:3}],
 	},
 	'MAP_JOHKANTO_ROCK_TUNNEL_B1F': {
-		land: [{id:'charizard',min:50,max:58,w:2},{id:'golbat',min:50,max:58,w:5},{id:'golem',min:50,max:58,w:5},{id:'marowak',min:50,max:58,w:5},{id:'kangaskhan',min:50,max:58,w:5},{id:'saharaja',min:50,max:58,w:3},{id:'darikau',min:50,max:58,w:3},{id:'crekrock',min:50,max:58,w:3}],
+		land: [{id:'charizard',min:62,max:70,w:2},{id:'golbat',min:62,max:70,w:5},{id:'golem',min:62,max:70,w:5},{id:'marowak',min:62,max:70,w:5},{id:'kangaskhan',min:62,max:70,w:5},{id:'saharaja',min:62,max:70,w:3},{id:'darikau',min:62,max:70,w:3},{id:'crekrock',min:62,max:70,w:3}],
 	},
 	'MAP_JOHKANTO_ROUTE_1': {
-		land: [{id:'pidgeot',min:71,max:77,w:5},{id:'florges',min:71,max:77,w:3},{id:'accelgor',min:71,max:77,w:5},{id:'appletun',min:71,max:77,w:5},{id:'mezmora',min:71,max:77,w:3},{id:'elescent',min:71,max:77,w:3},{id:'ivanosaur',min:71,max:77,w:3},{id:'bombeezle',min:71,max:77,w:3},{id:'fyrmite',min:71,max:77,w:3}],
+		land: [{id:'pidgeot',min:62,max:68,w:5},{id:'florges',min:62,max:68,w:3},{id:'accelgor',min:62,max:68,w:5},{id:'appletun',min:62,max:68,w:5},{id:'mezmora',min:62,max:68,w:3},{id:'elescent',min:62,max:68,w:3},{id:'ivanosaur',min:62,max:68,w:3},{id:'bombeezle',min:62,max:68,w:3},{id:'fyrmite',min:62,max:68,w:3}],
 	},
 	'MAP_JOHKANTO_ROUTE_10_NORTH': {
-		land: [{id:'electabuzz',min:56,max:64,w:5},{id:'jolteon',min:56,max:64,w:3},{id:'electivire',min:56,max:64,w:3},{id:'magnezone',min:56,max:64,w:3},{id:'zebstrika',min:56,max:64,w:5},{id:'bellibolt',min:56,max:64,w:5},{id:'voltasu',min:56,max:64,w:5},{id:'fuzzabod',min:56,max:64,w:3}],
+		land: [{id:'electabuzz',min:62,max:70,w:5},{id:'jolteon',min:62,max:70,w:3},{id:'electivire',min:62,max:70,w:3},{id:'magnezone',min:62,max:70,w:3},{id:'zebstrika',min:62,max:70,w:5},{id:'bellibolt',min:62,max:70,w:5},{id:'voltasu',min:62,max:70,w:5},{id:'fuzzabod',min:62,max:70,w:3}],
 		water: [{id:'dratini',min:10,max:15,w:5},{id:'protowatt',min:10,max:15,w:5}],
-		fishing: [{id:'dragonair',min:60,max:64,w:5,rod:3},{id:'arghonaut',min:56,max:58,w:3,rod:2}],
+		fishing: [{id:'dragonair',min:66,max:70,w:5,rod:3},{id:'arghonaut',min:62,max:64,w:3,rod:2}],
 	},
 	'MAP_JOHKANTO_ROUTE_11': {
-		land: [{id:'hypno',min:56,max:64,w:5,time:'night'},{id:'snorlax',min:56,max:64,w:3},{id:'togekiss',min:56,max:64,w:3},{id:'simisage',min:56,max:64,w:5},{id:'ribombee',min:56,max:64,w:5},{id:'luxelong',min:56,max:64,w:3},{id:'sarcovile',min:56,max:64,w:3},{id:'regirice',min:56,max:64,w:3},{id:'muzafara',min:56,max:64,w:3}],
+		land: [{id:'hypno',min:53,max:61,w:5,time:'night'},{id:'snorlax',min:53,max:61,w:3},{id:'togekiss',min:53,max:61,w:3},{id:'simisage',min:53,max:61,w:5},{id:'ribombee',min:53,max:61,w:5},{id:'luxelong',min:53,max:61,w:3},{id:'sarcovile',min:53,max:61,w:3},{id:'regirice',min:53,max:61,w:3},{id:'muzafara',min:53,max:61,w:3}],
 	},
 	'MAP_JOHKANTO_ROUTE_12': {
 		water: [{id:'slowpoke',min:25,max:25,w:5},{id:'drizzile',min:25,max:25,w:2},{id:'finlock',min:25,max:25,w:5},{id:'bullfount',min:25,max:25,w:5}],
 	},
 	'MAP_JOHKANTO_ROUTE_13': {
-		land: [{id:'gloom',min:62,max:69,w:5},{id:'weepinbell',min:62,max:69,w:5},{id:'farfetchd',min:62,max:69,w:5},{id:'chansey',min:62,max:69,w:5},{id:'ditto',min:62,max:69,w:5},{id:'obsidia',min:62,max:69,w:3},{id:'forelk',min:62,max:69,w:3}],
+		land: [{id:'gloom',min:53,max:60,w:5},{id:'weepinbell',min:53,max:60,w:5},{id:'farfetchd',min:53,max:60,w:5},{id:'chansey',min:53,max:60,w:5},{id:'ditto',min:53,max:60,w:5},{id:'obsidia',min:53,max:60,w:3},{id:'forelk',min:53,max:60,w:3}],
 		water: [{id:'slowpoke',min:25,max:25,w:5},{id:'brailip',min:25,max:25,w:5},{id:'sharkaic',min:25,max:25,w:5}],
 	},
 	'MAP_JOHKANTO_ROUTE_14': {
-		land: [{id:'venomoth',min:62,max:69,w:5},{id:'exeggcute',min:62,max:69,w:5},{id:'exeggutor',min:62,max:69,w:3},{id:'scyther',min:62,max:69,w:3},{id:'tauros',min:62,max:69,w:5},{id:'grassybara',min:62,max:69,w:3},{id:'scornpion',min:62,max:69,w:3},{id:'squelchpup',min:62,max:69,w:3},{id:'zapmunk',min:62,max:69,w:3}],
+		land: [{id:'venomoth',min:53,max:60,w:5},{id:'exeggcute',min:53,max:60,w:5},{id:'exeggutor',min:53,max:60,w:3},{id:'scyther',min:53,max:60,w:3},{id:'tauros',min:53,max:60,w:5},{id:'grassybara',min:53,max:60,w:3},{id:'scornpion',min:53,max:60,w:3},{id:'squelchpup',min:53,max:60,w:3},{id:'zapmunk',min:53,max:60,w:3}],
 	},
 	'MAP_JOHKANTO_ROUTE_15': {
-		land: [{id:'nidoqueen',min:62,max:69,w:3},{id:'nidoking',min:62,max:69,w:3},{id:'chansey',min:62,max:69,w:5},{id:'pinsir',min:62,max:69,w:3},{id:'bewear',min:62,max:69,w:3},{id:'hatterene',min:62,max:69,w:3},{id:'regivegi',min:62,max:69,w:3},{id:'taquana',min:62,max:69,w:3},{id:'ragdraghoul',min:62,max:69,w:3},{id:'imitacean',min:62,max:69,w:3}],
+		land: [{id:'nidoqueen',min:53,max:60,w:3},{id:'nidoking',min:53,max:60,w:3},{id:'chansey',min:53,max:60,w:5},{id:'pinsir',min:53,max:60,w:3},{id:'bewear',min:53,max:60,w:3},{id:'hatterene',min:53,max:60,w:3},{id:'regivegi',min:53,max:60,w:3},{id:'taquana',min:53,max:60,w:3},{id:'ragdraghoul',min:53,max:60,w:3},{id:'imitacean',min:53,max:60,w:3}],
 	},
 	'MAP_JOHKANTO_ROUTE_16': {
 		land: [{id:'doduo',min:59,max:66,w:5},{id:'snorlax',min:59,max:66,w:3},{id:'garbodor',min:59,max:66,w:5},{id:'revavroom',min:59,max:66,w:3},{id:'toxtricity',min:59,max:66,w:3},{id:'wackyderm',min:59,max:66,w:3},{id:'steedle',min:59,max:66,w:3},{id:'dreamonic',min:59,max:66,w:3,time:'night'},{id:'kuranpu',min:59,max:66,w:3,time:'night'}],
@@ -307,72 +307,72 @@ export const MORE = {
 		land: [{id:'rapidash',min:59,max:66,w:3},{id:'dodrio',min:59,max:66,w:5},{id:'eevee',min:59,max:66,w:5},{id:'ursaluna',min:59,max:66,w:3},{id:'gogoat',min:59,max:66,w:3},{id:'vaseon',min:59,max:66,w:3},{id:'nezan',min:59,max:66,w:3},{id:'namechu',min:59,max:66,w:3},{id:'mouskrow',min:59,max:66,w:5}],
 	},
 	'MAP_JOHKANTO_ROUTE_18': {
-		land: [{id:'doduo',min:59,max:66,w:5},{id:'dodrio',min:59,max:66,w:5},{id:'lickitung',min:59,max:66,w:5},{id:'dragonite',min:59,max:66,w:2},{id:'pharigax',min:59,max:66,w:3},{id:'quezabeast',min:59,max:66,w:3},{id:'ouijanaut',min:59,max:66,w:3},{id:'rocmynah',min:59,max:66,w:3},{id:'mynalittle',min:59,max:66,w:3}],
+		land: [{id:'doduo',min:53,max:60,w:5},{id:'dodrio',min:53,max:60,w:5},{id:'lickitung',min:53,max:60,w:5},{id:'dragonite',min:55,max:60,w:2},{id:'pharigax',min:53,max:60,w:3},{id:'quezabeast',min:53,max:60,w:3},{id:'ouijanaut',min:53,max:60,w:3},{id:'rocmynah',min:53,max:60,w:3},{id:'mynalittle',min:53,max:60,w:3}],
 	},
 	'MAP_JOHKANTO_ROUTE_19': {
 		water: [{id:'starmie',min:30,max:35,w:3},{id:'lapras',min:30,max:35,w:3},{id:'vaporeon',min:30,max:35,w:3},{id:'kilowattrel',min:30,max:35,w:5},{id:'thrashark',min:30,max:35,w:5}],
-		fishing: [{id:'kingler',min:72,max:76,w:5,rod:3},{id:'horsea',min:68,max:76,w:5,rod:2},{id:'seadra',min:72,max:76,w:5,rod:3},{id:'staryu',min:72,max:76,w:5,rod:3},{id:'krilowatt',min:68,max:70,w:2,rod:2}],
+		fishing: [{id:'kingler',min:74,max:78,w:5,rod:3},{id:'horsea',min:70,max:78,w:5,rod:2},{id:'seadra',min:74,max:78,w:5,rod:3},{id:'staryu',min:74,max:78,w:5,rod:3},{id:'krilowatt',min:70,max:72,w:2,rod:2}],
 	},
 	'MAP_JOHKANTO_ROUTE_2': {
-		land: [{id:'bulbasaur',min:50,max:57,w:2},{id:'butterfree',min:50,max:57,w:5},{id:'weedle',min:50,max:57,w:5},{id:'kakuna',min:50,max:57,w:5},{id:'beedrill',min:50,max:57,w:5},{id:'pikachu',min:50,max:57,w:5},{id:'miasmaw',min:50,max:57,w:2},{id:'jumbao',min:50,max:57,w:2}],
+		land: [{id:'bulbasaur',min:62,max:69,w:2},{id:'butterfree',min:62,max:69,w:5},{id:'weedle',min:62,max:69,w:5},{id:'kakuna',min:62,max:69,w:5},{id:'beedrill',min:62,max:69,w:5},{id:'pikachu',min:62,max:69,w:5},{id:'miasmaw',min:62,max:69,w:2},{id:'jumbao',min:62,max:69,w:2}],
 	},
 	'MAP_JOHKANTO_ROUTE_20': {
 		water: [{id:'seel',min:30,max:35,w:5},{id:'dewgong',min:31,max:35,w:5},{id:'cloyster',min:30,max:35,w:3},{id:'lapras',min:30,max:35,w:3},{id:'gobblin',min:30,max:35,w:5}],
-		fishing: [{id:'blastoise',min:72,max:76,w:2,rod:3},{id:'slowbro',min:72,max:76,w:5,rod:3},{id:'shellder',min:68,max:76,w:5,rod:2},{id:'glavinug',min:68,max:70,w:3,rod:2}],
+		fishing: [{id:'blastoise',min:74,max:78,w:2,rod:3},{id:'slowbro',min:74,max:78,w:5,rod:3},{id:'shellder',min:70,max:78,w:5,rod:2},{id:'glavinug',min:70,max:72,w:3,rod:2}],
 	},
 	'MAP_JOHKANTO_ROUTE_21': {
-		land: [{id:'venusaur',min:68,max:73,w:2},{id:'vileplume',min:68,max:73,w:5},{id:'victreebel',min:68,max:73,w:5},{id:'mrmime',min:68,max:73,w:5},{id:'magmar',min:68,max:73,w:5},{id:'flareon',min:68,max:73,w:3},{id:'thermigon',min:68,max:73,w:3},{id:'wisdaum',min:68,max:73,w:3}],
+		land: [{id:'venusaur',min:70,max:75,w:2},{id:'vileplume',min:70,max:75,w:5},{id:'victreebel',min:70,max:75,w:5},{id:'mrmime',min:70,max:75,w:5},{id:'magmar',min:70,max:75,w:5},{id:'flareon',min:70,max:75,w:3},{id:'thermigon',min:70,max:75,w:3},{id:'wisdaum',min:70,max:75,w:3}],
 		water: [{id:'staryu',min:30,max:35,w:5},{id:'starmie',min:30,max:35,w:3},{id:'quaxwell',min:30,max:35,w:2},{id:'brionne',min:30,max:35,w:2},{id:'pearlizz',min:30,max:35,w:5}],
-		fishing: [{id:'seadra',min:72,max:75,w:5,rod:3},{id:'syrentide',min:68,max:70,w:3,rod:2}],
+		fishing: [{id:'seadra',min:74,max:77,w:5,rod:3},{id:'syrentide',min:70,max:72,w:3,rod:2}],
 	},
 	'MAP_JOHKANTO_ROUTE_22': {
-		land: [{id:'nidoranf',min:71,max:77,w:5},{id:'nidoranm',min:71,max:77,w:5},{id:'ponyta',min:71,max:77,w:5},{id:'rhyhorn',min:71,max:77,w:5},{id:'rhydon',min:71,max:77,w:5},{id:'laissure',min:71,max:77,w:2},{id:'berryum',min:71,max:77,w:5}],
+		land: [{id:'nidoranf',min:62,max:68,w:5},{id:'nidoranm',min:62,max:68,w:5},{id:'ponyta',min:62,max:68,w:5},{id:'rhyhorn',min:62,max:68,w:5},{id:'rhydon',min:62,max:68,w:5},{id:'laissure',min:66,max:68,w:2},{id:'berryum',min:62,max:68,w:5}],
 		water: [{id:'privatyke',min:5,max:10,w:5}],
 		fishing: [{id:'gyarados',min:30,max:40,w:3,rod:3},{id:'araquanid',min:40,max:40,w:5,rod:3},{id:'drednaw',min:40,max:40,w:5,rod:3},{id:'simipour',min:40,max:40,w:5,rod:3},{id:'privatyke',min:20,max:20,w:5,rod:2},{id:'aqualisk',min:20,max:20,w:5,rod:2}],
 	},
 	'MAP_JOHKANTO_ROUTE_24': {
-		land: [{id:'ivysaur',min:53,max:61,w:2},{id:'bellsprout',min:53,max:61,w:5},{id:'jynx',min:53,max:61,w:5},{id:'florges',min:53,max:61,w:3},{id:'gogoat',min:53,max:61,w:3},{id:'orbeetle',min:53,max:61,w:3},{id:'uvulentil',min:53,max:61,w:3},{id:'picocacto',min:53,max:61,w:3},{id:'miasmedic',min:53,max:61,w:5}],
-		water: [{id:'wartortle',min:53,max:57,w:3},{id:'cresceidon',min:53,max:57,w:3}],
-		fishing: [{id:'cresceidon',min:53,max:55,w:3,rod:2}],
+		land: [{id:'ivysaur',min:62,max:70,w:2},{id:'bellsprout',min:62,max:70,w:5},{id:'jynx',min:62,max:70,w:5},{id:'florges',min:62,max:70,w:3},{id:'gogoat',min:62,max:70,w:3},{id:'orbeetle',min:62,max:70,w:3},{id:'uvulentil',min:62,max:70,w:3},{id:'picocacto',min:62,max:70,w:3},{id:'miasmedic',min:62,max:70,w:5}],
+		water: [{id:'wartortle',min:62,max:66,w:3},{id:'cresceidon',min:62,max:66,w:3}],
+		fishing: [{id:'cresceidon',min:62,max:64,w:3,rod:2}],
 	},
 	'MAP_JOHKANTO_ROUTE_25': {
-		land: [{id:'butterfree',min:53,max:61,w:5},{id:'wigglytuff',min:53,max:61,w:5},{id:'parasect',min:53,max:61,w:5},{id:'bellsprout',min:53,max:61,w:5},{id:'weepinbell',min:53,max:61,w:5},{id:'serperior',min:53,max:61,w:2},{id:'mumbao',min:53,max:61,w:5}],
-		water: [{id:'squirtle',min:53,max:57,w:2},{id:'wartortle',min:53,max:57,w:3},{id:'mermeidon',min:53,max:57,w:3}],
-		fishing: [{id:'samurott',min:53,max:55,w:2,rod:2},{id:'surfish',min:53,max:55,w:3,rod:2},{id:'caraprisma',min:53,max:55,w:3,rod:2}],
+		land: [{id:'butterfree',min:62,max:70,w:5},{id:'wigglytuff',min:62,max:70,w:5},{id:'parasect',min:62,max:70,w:5},{id:'bellsprout',min:62,max:70,w:5},{id:'weepinbell',min:62,max:70,w:5},{id:'serperior',min:62,max:70,w:2},{id:'mumbao',min:62,max:70,w:5}],
+		water: [{id:'squirtle',min:62,max:66,w:2},{id:'wartortle',min:62,max:66,w:3},{id:'mermeidon',min:62,max:66,w:3}],
+		fishing: [{id:'samurott',min:62,max:64,w:2,rod:2},{id:'surfish',min:62,max:64,w:3,rod:2},{id:'caraprisma',min:62,max:64,w:3,rod:2}],
 	},
 	'MAP_JOHKANTO_ROUTE_3': {
-		land: [{id:'charmander',min:50,max:57,w:2},{id:'arbok',min:50,max:57,w:5},{id:'clefairy',min:50,max:57,w:5,time:'night'},{id:'aerodactyl',min:50,max:57,w:3},{id:'bisharp',min:52,max:57,w:5,time:'night'},{id:'archeops',min:50,max:57,w:3},{id:'winotinger',min:50,max:57,w:3},{id:'draconix',min:50,max:57,w:3},{id:'newtox',min:50,max:57,w:3}],
+		land: [{id:'charmander',min:62,max:69,w:2},{id:'arbok',min:62,max:69,w:5},{id:'clefairy',min:62,max:69,w:5,time:'night'},{id:'aerodactyl',min:62,max:69,w:3},{id:'bisharp',min:64,max:69,w:5,time:'night'},{id:'archeops',min:62,max:69,w:3},{id:'winotinger',min:62,max:69,w:3},{id:'draconix',min:62,max:69,w:3},{id:'newtox',min:62,max:69,w:3}],
 	},
 	'MAP_JOHKANTO_ROUTE_4': {
-		land: [{id:'sandslash',min:53,max:61,w:5},{id:'clefable',min:53,max:61,w:5},{id:'volcarona',min:59,max:61,w:3},{id:'braviary',min:54,max:61,w:3},{id:'archaludon',min:53,max:61,w:2},{id:'mudsdale',min:53,max:61,w:3},{id:'shroudra',min:53,max:61,w:3},{id:'kungfowl',min:53,max:61,w:3},{id:'bramboon',min:53,max:61,w:3},{id:'razorvile',min:53,max:61,w:3}],
+		land: [{id:'sandslash',min:62,max:70,w:5},{id:'clefable',min:62,max:70,w:5},{id:'volcarona',min:68,max:70,w:3},{id:'braviary',min:63,max:70,w:3},{id:'archaludon',min:62,max:70,w:2},{id:'mudsdale',min:62,max:70,w:3},{id:'shroudra',min:62,max:70,w:3},{id:'kungfowl',min:62,max:70,w:3},{id:'bramboon',min:62,max:70,w:3},{id:'razorvile',min:62,max:70,w:3}],
 		water: [{id:'protowatt',min:5,max:10,w:5}],
 	},
 	'MAP_JOHKANTO_ROUTE_5': {
-		land: [{id:'jigglypuff',min:65,max:72,w:5},{id:'gloom',min:65,max:72,w:5},{id:'mankey',min:65,max:72,w:5},{id:'alakazam',min:65,max:72,w:3},{id:'hitmonlee',min:65,max:72,w:5},{id:'shograth',min:65,max:72,w:3,time:'night'},{id:'nekofish',min:65,max:72,w:3},{id:'thrashvine',min:65,max:72,w:3}],
+		land: [{id:'jigglypuff',min:62,max:69,w:5},{id:'gloom',min:62,max:69,w:5},{id:'mankey',min:62,max:69,w:5},{id:'alakazam',min:62,max:69,w:3},{id:'hitmonlee',min:62,max:69,w:5},{id:'shograth',min:62,max:69,w:3,time:'night'},{id:'nekofish',min:62,max:69,w:3},{id:'thrashvine',min:62,max:69,w:3}],
 	},
 	'MAP_JOHKANTO_ROUTE_6': {
-		land: [{id:'pidgeot',min:56,max:64,w:5},{id:'jigglypuff',min:56,max:64,w:5},{id:'hitmonchan',min:56,max:64,w:5},{id:'braviary',min:56,max:64,w:3},{id:'nymphlora',min:56,max:64,w:3},{id:'smotherene',min:56,max:64,w:3},{id:'traplent',min:56,max:64,w:3},{id:'tarspook',min:56,max:64,w:5}],
+		land: [{id:'pidgeot',min:50,max:58,w:5},{id:'jigglypuff',min:50,max:58,w:5},{id:'hitmonchan',min:50,max:58,w:5},{id:'braviary',min:54,max:58,w:3},{id:'nymphlora',min:50,max:58,w:3},{id:'smotherene',min:50,max:58,w:3},{id:'traplent',min:50,max:58,w:3},{id:'tarspook',min:50,max:58,w:5}],
 		water: [{id:'protowatt',min:5,max:10,w:5}],
-		fishing: [{id:'inteleon',min:56,max:58,w:2,rod:2},{id:'electruxo',min:56,max:58,w:3,rod:2}],
+		fishing: [{id:'inteleon',min:50,max:52,w:2,rod:2},{id:'electruxo',min:50,max:52,w:3,rod:2}],
 	},
 	'MAP_JOHKANTO_ROUTE_7': {
 		land: [{id:'vulpix',min:59,max:65,w:5},{id:'ninetales',min:59,max:65,w:3},{id:'persian',min:59,max:65,w:5,time:'night'},{id:'growlithe',min:59,max:65,w:5},{id:'eevee',min:59,max:65,w:5},{id:'porygon',min:59,max:65,w:5},{id:'giragira',min:59,max:65,w:3,time:'night'},{id:'feliger',min:59,max:65,w:2,time:'day'}],
 	},
 	'MAP_JOHKANTO_ROUTE_8': {
-		land: [{id:'growlithe',min:65,max:72,w:5},{id:'arcanine',min:65,max:72,w:3},{id:'kadabra',min:65,max:72,w:5},{id:'gastly',min:65,max:72,w:5,time:'night'},{id:'haunter',min:65,max:72,w:5,time:'night'},{id:'gengar',min:65,max:72,w:3,time:'night'},{id:'dragapult',min:65,max:72,w:2,time:'night'},{id:'nymare',min:65,max:72,w:3,time:'night'},{id:'navighast',min:65,max:72,w:3,time:'day'}],
+		land: [{id:'growlithe',min:53,max:60,w:5},{id:'arcanine',min:53,max:60,w:3},{id:'kadabra',min:53,max:60,w:5},{id:'gastly',min:53,max:60,w:5,time:'night'},{id:'haunter',min:53,max:60,w:5,time:'night'},{id:'gengar',min:53,max:60,w:3,time:'night'},{id:'dragapult',min:60,max:60,w:2,time:'night'},{id:'nymare',min:53,max:60,w:3,time:'night'},{id:'navighast',min:55,max:60,w:3,time:'day'}],
 	},
 	'MAP_JOHKANTO_ROUTE_9': {
-		land: [{id:'venomoth',min:53,max:61,w:5,time:'night'},{id:'mankey',min:53,max:61,w:5},{id:'primeape',min:53,max:61,w:5},{id:'hydreigon',min:61,max:61,w:2,time:'night'},{id:'goodra',min:53,max:61,w:2},{id:'archaludon',min:53,max:61,w:2},{id:'darishoyru',min:53,max:61,w:3,time:'night'},{id:'mubori',min:53,max:61,w:3},{id:'empirilla',min:53,max:61,w:3},{id:'owlminous',min:53,max:61,w:3}],
-		water: [{id:'arghonaut',min:53,max:57,w:3}],
-		fishing: [{id:'arghonaut',min:53,max:55,w:3,rod:2}],
+		land: [{id:'venomoth',min:62,max:70,w:5,time:'night'},{id:'mankey',min:62,max:70,w:5},{id:'primeape',min:62,max:70,w:5},{id:'hydreigon',min:70,max:70,w:2,time:'night'},{id:'goodra',min:62,max:70,w:2},{id:'archaludon',min:62,max:70,w:2},{id:'darishoyru',min:62,max:70,w:3,time:'night'},{id:'mubori',min:62,max:70,w:3},{id:'empirilla',min:62,max:70,w:3},{id:'owlminous',min:62,max:70,w:3}],
+		water: [{id:'arghonaut',min:62,max:66,w:3}],
+		fishing: [{id:'arghonaut',min:62,max:64,w:3,rod:2}],
 	},
 	'MAP_JOHKANTO_VERMILION_CITY': {
 		water: [{id:'squirtle',min:30,max:35,w:2},{id:'wugtrio',min:30,max:35,w:5},{id:'drizzile',min:30,max:35,w:2},{id:'quaxwell',min:30,max:35,w:2},{id:'tubjaw',min:30,max:35,w:5}],
-		fishing: [{id:'shellder',min:56,max:64,w:5,rod:2},{id:'horsea',min:56,max:64,w:5,rod:2},{id:'dragalge',min:56,max:64,w:5,rod:3},{id:'primarina',min:56,max:58,w:2,rod:1},{id:'syrentide',min:56,max:58,w:3,rod:1},{id:'torahaze',min:56,max:64,w:3,rod:3}],
+		fishing: [{id:'shellder',min:50,max:58,w:5,rod:2},{id:'horsea',min:50,max:58,w:5,rod:2},{id:'dragalge',min:50,max:58,w:5,rod:3},{id:'primarina',min:50,max:52,w:2,rod:1},{id:'syrentide',min:50,max:52,w:3,rod:1},{id:'torahaze',min:50,max:58,w:3,rod:3}],
 	},
 	'MAP_JOHKANTO_VIRIDIAN_CITY': {
-		water: [{id:'snaelstrom',min:71,max:78,w:3}],
-		fishing: [{id:'snaelstrom',min:71,max:73,w:3,rod:2}],
+		water: [{id:'snaelstrom',min:62,max:69,w:3}],
+		fishing: [{id:'snaelstrom',min:62,max:64,w:3,rod:2}],
 	},
 	'MAP_KANTO_SAFARI_ZONE_NORTH': {
 		land: [{id:'dipplin',min:30,max:32,w:5},{id:'lopunny',min:30,max:32,w:5},{id:'floragato',min:23,max:32,w:2},{id:'torterra',min:32,max:32,w:2},{id:'sawsbuck',min:32,max:32,w:5},{id:'silkent',min:30,max:32,w:3,time:'day'},{id:'argalis',min:30,max:32,w:5,time:'night'}],

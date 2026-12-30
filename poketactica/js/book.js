@@ -20,7 +20,7 @@ import { DUNGEONS as MM_DUNGEONS, kindsOf } from './mm/dungeons.js';
 export const DEX_MAX = 1025;
 export const GENS = Object.freeze([[1, 151], [152, 251], [252, 386], [387, 493], [494, 649], [650, 721], [722, 809], [810, 905], [906, 1025]]);
 export const genOf = (num) => GENS.findIndex(([a, b]) => num >= a && num <= b) + 1;
-const HIDDEN_REGIONS = new Set(['HOENN2', 'UNOVA']);   // (gleep's region; and UNOVA until its door opens: nobody can go there yet)
+const HIDDEN_REGIONS = new Set(['HOENN2']);   // (gleep's region: nobody can go there yet)
 const REGION_NAME = { KANTO: 'Kanto', JOHTO: 'Johto', HOENN: 'Hoenn', SINNOH: 'Sinnoh', JOHKANTO: 'JohKanto', UNOVA: 'Unova', OTHER: '' };
 const HOW = { land: 'grass', water: 'surfing', fishing: 'fishing', rock_smash: 'Rock Smash', headbutt: 'Headbutt', bug_contest: 'Bug-Catching Contest' };
 export const WHERE_SHOWN = 4;   // (overworld places listed per Pokémon; the rest are counted)
@@ -87,7 +87,7 @@ export function wildIndex(enc, regions, more = null) {
 }
 /** "CeladonCity_Condominiums_1F" / "MAP_ROUTE_26" -> "Celadon City Condominiums 1F" / "Route 26" */
 export function prettyMap(s) {
-	return String(s).replace(/^MAP_/, '').replace(/^(SINNOH|JOHKANTO)_/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/([A-Za-z])(\d)/g, '$1 $2')
+	return String(s).replace(/^MAP_/, '').replace(/^(SINNOH|JOHKANTO|UNOVA)_/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/([A-Za-z])(\d)/g, '$1 $2')
 		.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\b(B ?)?(\d+) ?F\b/gi, (_, b, n) => (b ? 'B' : '') + n + 'F').replace(/\s+/g, ' ').trim();
 }
 

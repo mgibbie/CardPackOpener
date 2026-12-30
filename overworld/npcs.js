@@ -299,6 +299,7 @@ export class NPCs {
 	// tile occupied by an NPC (current tile or the one it's stepping into)?
 	occupied(tx, ty, self = null) {
 		if (this.player && this.player.tx === tx && this.player.ty === ty) return true;
+		if (this.taken?.(tx, ty)) return true;   // someone who is no object of the map: a clerk, the S.S. ANNE's captain
 		return this.list.some(n => n !== self && n.covers(tx, ty));
 	}
 

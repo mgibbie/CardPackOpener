@@ -14,12 +14,13 @@ events at CRYSTAL's own squares. What is new here, against the JOHTO build:
     python tools/import_unova.py --src <BW3G checkout> --write    the data folder (gitignored; deployed on its own)
     ... --preview <dir> [--only Name,Name]                        a picture of every map
 """
-import argparse, json, os, re
+import argparse, io, json, os, re
 from collections import Counter, OrderedDict, defaultdict
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIN = ROOT.split(os.sep + '.worktrees' + os.sep)[0]
+CUT_BLOCKS = os.path.join(ROOT, 'overworld', 'cut_blocks.json')
 DATA = os.environ.get('MAGEPUNK_OWDATA') or os.path.join(MAIN, 'overworld', 'data')
 SOLID = 0xC00
 FLIP_X, FLIP_Y = 0x400, 0x800
@@ -28,6 +29,34 @@ problems = Counter()
 
 def say(kind, what):
     problems[(kind, what)] += 1
+
+
+# overworld/data is one folder for every worktree and every running game. With --out <dir> nothing is written there: what
+# differs from it goes to <dir>, under the same names, and is read from there first (the two importers run one after the other)
+OUT = None
+
+
+def data(name):
+    """where to read a data file"""
+    p = OUT and os.path.join(OUT, name)
+    return p if p and os.path.exists(p) else os.path.join(DATA, name)
+
+
+def listing(folder):
+    return sorted({f for d in (DATA, OUT) if d and os.path.isdir(os.path.join(d, folder)) for f in os.listdir(os.path.join(d, folder))})
+
+
+def put(name, b):
+    """write a data file; into OUT only if it is not what DATA has"""
+    p, old = os.path.join(OUT or DATA, name), os.path.join(DATA, name)
+    if OUT and os.path.exists(old):
+        with open(old, 'rb') as f:
+            if f.read() == b:
+                if os.path.exists(p): os.remove(p)
+                return
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'wb') as f:
+        f.write(b)
 
 
 def read(src, *p):
@@ -259,7 +288,7 @@ def shades(path):
 
 BEHAVIOR = {'TALL_GRASS': 0x02, 'TALL_GRASS_10': 0x02, 'LONG_GRASS': 0x02, 'WATER': 0x15, 'WATER_21': 0x15, 'CUT_28': 0x15, 'WHIRLPOOL': 0x15,
             'WATERFALL': 0x13, 'WATERFALL_UP': 0x13, 'ICE': 0x23, 'COUNTER': 0x80,
-            'HOP_RIGHT': 0x38, 'HOP_LEFT': 0x39, 'HOP_UP': 0x3A, 'HOP_DOWN': 0x3B, 'HOP_DOWN_RIGHT': 0x3B, 'HOP_DOWN_LEFT': 0x3B,
+            'HOP_RIGHT': 0x38, 'HOP_LEFT': 0x39, 'HOP_UP': 0x3A, 'HOP_DOWN': 0x3B, 'HOP_DOWN_RIGHT': 0xEC, 'HOP_DOWN_LEFT': 0xED,   # (a ledge's corner: down it, or off its side)
             'CURRENT_RIGHT': 0x50, 'CURRENT_LEFT': 0x51, 'CURRENT_UP': 0x52, 'CURRENT_DOWN': 0x53,
             'WALK_RIGHT': 0x40, 'WALK_LEFT': 0x41, 'WALK_UP': 0x42, 'WALK_DOWN': 0x43,
             'WALK_RIGHT_ALT': 0x40, 'WALK_LEFT_ALT': 0x41, 'WALK_UP_ALT': 0x42, 'WALK_DOWN_ALT': 0x43,
@@ -355,6 +384,10 @@ class Sheet:
                 q.append((mt, kind, any(x[0] is None for x in cells)))
             self.quads.append(q)
 
+    def solid(self, b, kind):
+        """is this square of block `b` a wall? The source takes all of block 0 for one (home/map.asm, GetCoordTile), whatever its collision says"""
+        return b == 0 or self.ts.wall[kind]
+
     def tile_ref(self, px, a):
         """8x8 colours -> tile number and flips, sharing a tile with its mirror images"""
         fx, fy = bool(a & 0x20), bool(a & 0x40)
@@ -404,6 +437,10 @@ SIDE = {'north': 'up', 'south': 'down', 'east': 'right', 'west': 'left'}
 WARP_KINDS = set('PIT DOOR LADDER STAIRCASE CAVE WARP_PANEL WARP_CARPET_DOWN WARP_CARPET_LEFT WARP_CARPET_UP WARP_CARPET_RIGHT'.split())
 
 
+# out of these the source walks you one step DOWN before you have a say (player_movement.asm, .warps)
+OUT_DOWN = {'DOOR', 'STAIRCASE', 'CAVE'}
+
+
 # not places: the link rooms and the floor that led to them (no stairs go there), and the empty copies the hack swaps in
 # for a dual edge (load_maps joins both sides itself)
 LEFT_OUT = re.compile(r'^(Mobile\w+Room|TradeCenter|TimeCapsule|Colosseum|Pokecenter2F|\w+ConnectionDummy)$')
@@ -421,6 +458,64 @@ def script_files(src):
             for m in re.finditer(r'^(\w+)_MapScripts:', read(src, 'maps', f), re.M):
                 out[m[1]] = f
     return out
+
+
+def shut_doors(out, redone):
+    """Our player stands in a doorway and may turn any way. Behind or beside some of them is ground nobody was meant to
+    tread: the black around a cave, the top of a cliff, and round it a way past every gate. Those sides get a wall. Ground
+    that is reached some other way too (from any door, over any edge) is left open: somebody may come at the door from there."""
+    byid = {mp['id']: n for n, (mp, *_) in out.items()}
+    side = {n: defaultdict(int, {(x, y): e for x, y, e in lay.get('side_walls', [])}) for n, (_, lay, *_) in out.items()}
+    door = {n: {(e['x'], e['y']) for e in mp['warp_events'] if not e.get('inert')} for n, (mp, *_) in out.items()}
+
+    def is_free(n, x, y):
+        """now, or after a script has laid its block anew"""
+        _, lay, sh, _ = out[n]
+        if not (0 <= x < lay['width'] and 0 <= y < lay['height']): return False
+        if not lay['map'][y][x] & SOLID: return True
+        return any(not sh.solid(b, sh.quads[b][y % 2 * 2 + x % 2][1]) for b in redone[n].get((x // 2, y // 2), ()))
+
+    def step(n, x, y, dx, dy):
+        off, on = {(1, 0): (1, 2), (-1, 0): (2, 1), (0, -1): (4, 8), (0, 1): (8, 4)}[dx, dy]
+        return is_free(n, x + dx, y + dy) and not side[n][x, y] & off and not side[n][x + dx, y + dy] & on
+
+    def over(n, x, y):
+        """the squares beyond the edge, and the side each of the two has there"""
+        mp, lay, *_ = out[n]
+        for c in mp['connections']:
+            m, o = byid.get(c['map']), c['offset']
+            if not m: continue
+            w, h = out[m][1]['width'], out[m][1]['height']
+            if c['direction'] == 'up' and y == 0: yield m, x - o, h - 1, 4, 8
+            if c['direction'] == 'down' and y == lay['height'] - 1: yield m, x - o, 0, 8, 4
+            if c['direction'] == 'left' and x == 0: yield m, w - 1, y - o, 2, 1
+            if c['direction'] == 'right' and x == lay['width'] - 1: yield m, 0, y - o, 1, 2
+    ways = ((0, 1), (0, -1), (1, 0), (-1, 0))
+    todo = [(n, x + dx, y + dy) for n in out for x, y in door[n] for dx, dy in (ways[:1] if out[n][3][y][x] in OUT_DOWN else ways) if step(n, x, y, dx, dy)]
+    seen = set()
+    while todo:
+        n, x, y = at = todo.pop()
+        if at in seen or (x, y) in door[n] or not is_free(*at): continue
+        seen.add(at)
+        todo += [(n, x + dx, y + dy) for dx, dy in ways if step(n, x, y, dx, dy)]
+        todo += [o[:3] for o in over(*at)]
+    for n, (_, lay, _, kinds) in out.items():
+        for x, y in door[n]:
+            if kinds[y][x] not in OUT_DOWN: continue
+            for (dx, dy), bit in zip(ways[1:], (4, 1, 2)):
+                if step(n, x, y, dx, dy) and (n, x + dx, y + dy) not in seen and (x + dx, y + dy) not in door[n]:
+                    side[n][x, y] |= bit
+                    say('doors with a side shut', n)
+    # A wall where two maps join is drawn on one of them, and our game asks the map you are on: the other gets it too
+    for n in out:
+        for (x, y), e in list(side[n].items()):
+            for m, x2, y2, off, on in over(n, x, y):
+                if e & off and not side[m][x2, y2] & on and is_free(m, x2, y2) and is_free(n, x, y):
+                    side[m][x2, y2] |= on
+                    say('a wall two maps share', f'{n} {x},{y} / {m} {x2},{y2}')
+    for n, (_, lay, *_) in out.items():
+        walls = [[x, y, e] for (x, y), e in sorted(side[n].items(), key=lambda s: s[0][::-1]) if e]
+        if walls: lay['side_walls'] = walls
 
 
 def build(src):
@@ -446,7 +541,7 @@ def build(src):
             n = sum(1 for k in sheets if k[0] == m['tileset'])
             sheets[key] = Sheet(tilesets[m['tileset']], roofs.get(rn), key[2], 'Un' + tilesets[m['tileset']].name + (chr(65 + n) if n else ''))
         made[m['name']] = (m, sheets[key])
-    out = OrderedDict()
+    out, anew = OrderedDict(), {}
     for m, sh in made.values():
         w, h = m['size']
         with open(os.path.join(src, m['blk']), 'rb') as f:
@@ -472,7 +567,7 @@ def build(src):
                     x, y = bx * 2 + k % 2, by * 2 + k // 2
                     if broken:
                         say('tile never drawn', f"{m['name']} block {b}")
-                    grid[y][x] = mt | (SOLID if sh.ts.wall[kind] else 0)
+                    grid[y][x] = mt | (SOLID if sh.solid(b, kind) else 0)
                     kinds[y][x] = kind
                     if kind in EDGES:
                         walls.append([x, y, EDGES[kind]])
@@ -509,7 +604,7 @@ def build(src):
                 here = {(grid[y][x], kinds[y][x])}
                 for b in redone[x // 2, y // 2]:
                     mt, kind, _ = sh.quads[b][y % 2 * 2 + x % 2]
-                    here.add((mt | (SOLID if sh.ts.wall[kind] else 0), kind))
+                    here.add((mt | (SOLID if sh.solid(b, kind) else 0), kind))
                 on = sorted({v for v, k in here if k in WARP_KINDS})
                 if set(on) & {v for v, k in here if k not in WARP_KINDS}:
                     say('a warp and plain ground look alike', f"{m['name']} {x},{y}")
@@ -535,7 +630,8 @@ def build(src):
         # a POKeMON CENTER (and the WORLD TOURNAMENT's hall) you walk into from outside is where you wake up from then on
         if m['tileset'] in ('TILESET_POKECENTER', 'TILESET_BATTLE_TOWER') and any(maps_env.get(e['dest_map']) in ('TOWN', 'ROUTE') for e in warps):
             mp['_spawn'] = True
-        out[m['name']] = (mp, layout, sh, kinds)
+        out[m['name']], anew[m['name']] = (mp, layout, sh, kinds), redone
+    shut_doors(out, anew)
     # a warp must have a place to land, and an edge a way back
     byid = {mp['id']: mp for mp, *_ in out.values()}
     for mp in byid.values():
@@ -548,6 +644,30 @@ def build(src):
             if not any(b['map'] == mp['id'] and b['offset'] == -c['offset'] for b in back):
                 say('edge with no way back', f"{mp['name']} {c['direction']} {c['map'][10:]} {c['offset']}")
     return out, list(sheets.values())
+
+
+# ---------- the trees CUT fells ----------
+def cut_rows(src, out):
+    """the rows overworld/items.js puts back at every visit and CUT takes away: a tree is painted into its block, and falls by the
+    block becoming another (tools/gen_cut_blocks.mjs does the same for CRYSTAL's own maps)"""
+    lists, label, at = defaultdict(dict), {}, None
+    for l in code(read(src, 'data', 'events', 'field_move_blocks.asm')):
+        if re.match(r'\w+BlockPointers:', l): cut = l.startswith('CutTree')
+        elif (m := re.match(r'dbw\s+(\w+)\s*,\s*(\.\w+)', l)) and cut: label[m[2]] = m[1]
+        elif re.match(r'\.\w+:', l): at = label.get(l[:-1]) if cut else None
+        elif (m := re.match(r'db\s+([^,]+),([^,]+),(.+)', l)) and at and not num(m[3]): lists[at][num(m[1])] = num(m[2])   # (1 = tall grass: never in the way)
+    rows, stuck = OrderedDict(), []
+    for name, (mp, lay, sh, kinds) in out.items():
+        for y, r in enumerate(kinds):
+            for x, k in enumerate(r):
+                if k != 'CUT_TREE': continue
+                v, q = lay['map'][y][x], y % 2 * 2 + x % 2
+                new = {sh.quads[repl][q][0] | (SOLID if sh.solid(repl, sh.quads[repl][q][1]) else 0) for b, repl in lists[mp['_crystal_tileset']].items() if sh.quads[b][q][0] == v & 0x3FF and sh.quads[b][q][1] == k}
+                if len(new) != 1:
+                    stuck.append(f'{name} {x},{y}')
+                    continue
+                rows.setdefault(mp['id'], []).append([x, y, v, new.pop()])
+    return rows, stuck
 
 
 def picture(layout, sheet_im, sheet):
@@ -579,7 +699,10 @@ def main():
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--preview')
     ap.add_argument('--only')
+    ap.add_argument('--out', help='write there, not into overworld/data')
     a = ap.parse_args()
+    global OUT
+    OUT = a.out
     out, sheets = build(a.src)
     ims = {s.name: s.files() for s in sheets}
     print(f'{len(out)} maps, {len(sheets)} sheets, biggest {max(len(s.metatiles) for s in sheets)} metatiles / {max(len(s.tiles) for s in sheets)} tiles')
@@ -594,19 +717,27 @@ def main():
                 picture(lay, ims[sh.name][0], sh).save(os.path.join(a.preview, n + '.png'))
     if a.write:
         def dump(p, o):
-            with open(os.path.join(DATA, p), 'w', encoding='utf8', newline='\n') as f:
-                f.write(json.dumps(o, ensure_ascii=False, separators=(',', ':')))
+            put(p, json.dumps(o, ensure_ascii=False, separators=(',', ':')).encode('utf8'))
         for name, (im, js) in ims.items():
-            im.save(os.path.join(DATA, 'tilesets', mangle(name) + '_tiles.png'), optimize=True)
+            b = io.BytesIO()
+            im.save(b, 'PNG', optimize=True)
+            put(f'tilesets/{mangle(name)}_tiles.png', b.getvalue())
             dump(f'tilesets/primary_{mangle(name)}_metatiles.json', js)
-        with open(os.path.join(DATA, 'map_index.json'), encoding='utf8') as f:
+        with open(data('map_index.json'), encoding='utf8') as f:
             idx = json.load(f)
         for mp, lay, *_ in out.values():
             dump(f"maps/{mp['name']}_map.json", mp)
             dump(f"layouts/{lay['id']}.json", lay)
             idx[mp['id']] = mp['name']
         dump('map_index.json', idx)
-        print('written to', DATA)
+        with open(CUT_BLOCKS, encoding='utf8') as f:
+            cut = json.load(f)
+        rows, stuck = cut_rows(a.src, out)
+        cut['maps'] = {**{k: v for k, v in cut['maps'].items() if not k.startswith('MAP_UNOVA_')}, **rows}
+        with open(CUT_BLOCKS, 'w', encoding='utf8', newline='\n') as f:
+            f.write(json.dumps(cut, separators=(',', ':')) + '\n')
+        print('trees CUT fells:', ', '.join(f"{k[10:]} {' '.join(f'({x},{y})' for x, y, *_ in v)}" for k, v in rows.items()), '| for show:', stuck)
+        print('written to', OUT or DATA)
 
 
 if __name__ == '__main__':

@@ -192,6 +192,20 @@ export const LOCKED_WARPS = {
 		"48,25",
 		"51,36"
 	],
+	"UnovaCasteliaGym": [
+		"2,38"
+	],
+	"UnovaIcirrusCitySouth": [
+		"4,13"
+	],
+	"UnovaStrangeHouse1F": [
+		"7,0",
+		"13,0",
+		"19,0"
+	],
+	"UnovaUndellaTown": [
+		"11,7"
+	],
 	"WillsRoom": [
 		"4,2",
 		"5,2"

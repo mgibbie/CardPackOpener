@@ -1,5 +1,6 @@
 // ow_music.js — background music (the per-map BGM table, region/time/battle/event overrides, the BGM tick), plus the service-counter menus that followed it in main.js: DAY CARE, NAME RATER, move deleter, the multi-battle party picker, the town map and the options keys.
 // Split out of main.js (Plans/MAIN_JS_SPLIT_PLAN.md, phase 3); cut and paste only.
+import * as Badges from './badges.js';
 import * as Clock from './clock.js';
 import { Contest } from './contest.js';
 import * as Daycare from './daycare.js';
@@ -40,8 +41,9 @@ export let musicMap = null;
 // which game's soundtrack governs here: the map's own track says; a map with
 // no music falls back to the region
 export function bgmGame() {
-	// (a Sinnoh map is Sinnoh's whatever its track: its marts, caves and gyms play FireRed's and Emerald's)
-	if (/^MAP_SINNOH_/.test(world.current?.map?.id || '')) return 'sinnoh';
+	// (a Sinnoh map is Sinnoh's whatever its track: its marts, caves and gyms play FireRed's and Emerald's. UNOVA borrows
+	// every track it has from the others, so its fights are Sinnoh's too: tools/gen_unova_bgm.mjs)
+	if (/^MAP_(SINNOH|UNOVA)_/.test(world.current?.map?.id || '')) return 'sinnoh';
 	const k = musicMap?.[world.current?.map?.id];
 	if (k) return k.split('_')[0];
 	const r = playerRegion();
@@ -65,7 +67,7 @@ export function battleThemeRole(a) {
 	const n = a.info?.displayName || '';
 	if (/Champion/i.test(n)) return 'champion';
 	if (/Elite Four/i.test(n)) return 'elite';
-	if (/Aqua Leader|Magma Leader|Giovanni|Galactic Boss/i.test(n)) return 'evilboss';
+	if (/Aqua Leader|Magma Leader|Giovanni|Galactic Boss|Plasma Sage/i.test(n)) return 'evilboss';
 	if (/Rocket|Team Aqua|Team Magma|Aqua |Magma |Grunt|Galactic/i.test(n)) return 'evil';
 	if (/Rival/i.test(n)) return 'rival';
 	if (/^(Gym )?Leader\b/i.test(n)) return jk ? 'kantoGym' : 'gym';
@@ -74,6 +76,7 @@ export function battleThemeRole(a) {
 let bgmWant = null;
 export function bgmTick() {
 	if (!musicMap) return;
+	askAgain();
 	let want;
 	if (battle.blocking) {
 		const a = battle.active;
@@ -96,7 +99,16 @@ export function bgmTick() {
 	if (want !== bgmWant) { bgmWant = want; bgm(want); }
 }
 export function syncMapBgm() { bgmTick(); }
-getJSON('data/music_map.json').then(m => { musicMap = m || {}; syncMapBgm(); }).catch(() => { musicMap = {}; });
+const loadMusic = (again = '') => getJSON('data/music_map.json' + again).then(m => { musicMap = m || {}; syncMapBgm(); }).catch(() => { musicMap ||= {}; });
+// The table this browser kept may be a day old, and the region you stand in newer than that: no place past SINNOH had its
+// music until the next day. A place there with no row has the table asked for again, once.
+let asked = false;
+function askAgain() {
+	const id = world.current?.map?.id;
+	if (asked || !id || id in musicMap || !Badges.isExtraRegion(Badges.regionOfMap(id))) return;
+	asked = true; loadMusic(`?r=${Date.now()}`);
+}
+loadMusic();
 getJSON('data/contest.json').then(d => Contest.init(d)).catch(() => Contest.init(null));
 
 export function optionsKey(k) {

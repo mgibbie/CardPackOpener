@@ -50,9 +50,13 @@ Read out of the source's own data and set down in our words on 2026-12-29. **[ou
   sea. Her **captain** waits on the boardwalk by the shore and sails back to KANTO. The source has two other harbours,
   VIRBANK and CASTELIA; their ferry runs only between the two.
 - **Who you are:** a visiting CHAMPION with a whole team, a guest of PROFESSOR BIANCA and of MARLON. The source gives you
-  a house and a mother in HUMILAU: she becomes your **host** [ours].
+  a house and a mother in HUMILAU: she becomes your **host** [ours]. They meet you at the door and are the first number in the
+  phone while you are in Unova. After the HALL OF FAME you wake up in the room upstairs.
 - **Starter:** SNIVY, TEPIG or OSHAWOTT, at MARLON's house, sent by PROFESSOR BIANCA (as in the source). His wife hands it over
   while he is out. The other two are met later: the shelter in DRIFTVEIL and the restaurant in CASTELIA give second ones.
+  With a full team it goes to a BOX; with no room anywhere nothing is given and you may go and make some.
+- **Words of ours** stand in `tools/unova_lines.json` by the label they replace, scenes of ours in `tools/unova_own.py`; the importer lays
+  both over what it converts.
 - **Levels** follow your strongest. The source's limits on how high a level obeys are dropped.
 - **Your badges elsewhere open nothing here.** A field move works in Unova only with the badge below, even if your team knows it.
 - **"CHAMPION" means Unova's own League** in every gate below.
@@ -62,13 +66,13 @@ Read out of the source's own data and set down in our words on 2026-12-29. **[ou
 ## Gyms, badges and what each opens
 | # | City | Leader | Type | Badge | Opens |
 |---|---|---|---|---|---|
-| 1 | HUMILAU | MARLON | Water | WAVE | REVERSAL MOUNTAIN |
+| 1 | HUMILAU | MARLON | Water | WAVE | FLASH, and with it REVERSAL MOUNTAIN |
 | 2 | LENTIMAS | SHAUNTAL, novelist, once of the ELITE FOUR | Ghost | SPOOKY | CUT, and with it LOSTLORN FOREST |
 | 3 | CASTELIA | BURGH | Bug | INSECT | the halls of NIMBASA PARK, and in them the RAIL PASS |
 | 4 | VIRBANK | ROXIE | Poison | TOXIC | FLY, and the key to the lift of VIRBANK COMPLEX [ours] |
 | 5 | ASPERTIA | CHEREN | Normal | BASIC | STRENGTH, and SKYARROW BRIDGE [ours: the bridge] |
 | 6 | STRIATON | CILAN | Grass | GARNISH | SURF |
-| 7 | MISTRALTON | SKYLA | Flying | JET | WATERFALL |
+| 7 | MISTRALTON | SKYLA | Flying | JET | WATERFALL, WHIRLPOOL |
 | 8 | OPELUCID | DRAYDEN, who is also mayor | Dragon | LEGEND | with the other seven, ROUTE 23 |
 
 **Other gates:** the RAIL PASS, from CHEREN, for the subway between NIMBASA and ASPERTIA; SKYARROW BRIDGE, under repair until CHEREN is
@@ -76,7 +80,7 @@ beaten [ours; the source: until VIRBANK is done]; DRIFTVEIL DRAWBRIDGE, raised, 
 until DRAGONSPIRAL TOWER is settled; the FERRY TICKET (VIRBANK and CASTELIA) and the BOARDING PASS (LENTIMAS and MISTRALTON).
 
 FLY and the badge: the plan lets you fly to any town already visited, in any region. So the TOXIC badge gates only the move, never
-the fly map [ours].
+the fly map [ours]. A move asks for the badge named here, not for a number of them: the cities can be done in more than one order.
 
 ## Choke points
 The one path, step by step. The gyms and the LEAGUE are in bold. `tools/regions/UNOVA/chokes.json` says the same with every road, and
