@@ -1,0 +1,43 @@
+{
+ "name": "KalosRoomHotelLobby",
+ "about": "The lobby of a small town hotel: the front desk with its board of keys, a green runner to the window, a sofa under the stairs, and luggage and the cleaning cart waiting",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosHotel", "Building"],
+ "plan": [
+  "YYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYY",
+  "ccccccccccccccc",
+  "cccccccoocccccc",
+  "cccccccoocccccc",
+  "cccccccoocccccc",
+  "cccccccoocccccc",
+  "cccccccoocccccc",
+  "cccccccoocccccc",
+  "ccccccccccccccc"
+ ],
+ "stamps": [
+  {"what": "front desk", "x": 0, "y": 2},
+  {"what": "board of keys", "x": 2, "y": 0},
+  {"what": "window with curtains", "x": 7, "y": 0},
+  {"what": "stairs up", "x": 11, "y": 0, "name": "stairs"},
+  {"what": "plant by the wall on plain", "x": 14, "y": 1},
+  {"what": "picture", "x": 5, "y": 0},
+  {"what": "mat", "x": 7, "y": 9, "name": "mat"},
+  {"what": "sofa", "x": 11, "y": 5},
+  {"what": "low table", "x": 11, "y": 7},
+  {"what": "plant on plain", "x": 14, "y": 6},
+  {"what": "luggage", "x": 1, "y": 7},
+  {"what": "plant at the left wall on plain", "x": 0, "y": 5},
+  {"what": "cleaning cart on plain", "x": 4, "y": 6}
+ ],
+ "people": [
+  {"x": 2, "y": 2, "who": "WOMAN_2", "faces": "down"}
+ ],
+ "marks": {
+  "clerk": [2, 2],
+  "guest-by-the-sofa": [10, 6],
+  "guest-by-the-window": [8, 3],
+  "guest-by-the-stairs": [13, 3],
+  "guest-left": [4, 7]
+ }
+}

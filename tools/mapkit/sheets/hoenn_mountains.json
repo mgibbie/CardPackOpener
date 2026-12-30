@@ -26,7 +26,8 @@
     "tall": {"top": 613, "middle": 613, "foot": 612},
     "against": {"A": [544, 545, 546, 552, 577, 554, 560, 585, 562]}},
     "also": [592, 593, 594, 611, 614, 615]},
-   "m": {"name": "grey rock to walk on", "like": "C"}
+   "m": {"name": "grey rock to walk on", "like": "C"},
+   "o": {"more": [], "stands": {".": 623, ",": 623, "f": 623, "m": 597}}
   },
   "things": {
    "grey boulder on rock": {"ids": [[595, 596], [603, 604]], "solid": [[1, 1], [1, 1]], "on": "m"},

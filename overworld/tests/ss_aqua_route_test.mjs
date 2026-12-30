@@ -175,6 +175,24 @@ try {
 			return { n: ws.length, blocked: ws.some(w => G.doorBlocked(O.world, w.x, w.y)) };
 		});
 		A(door.n > 0 && !door.blocked, '3. ...and the passage\'s door into VERMILION CITY is open', JSON.stringify(door));
+		// the pointer names the gyms in the order the guards hold (blockers.js), whatever a save beat out of turn
+		const order = await W(page, async () => {
+			const P = await import('./ow_postgame.js'), S = await import('./events.js'), B = window.__ow.Badges, was = localStorage.getItem('magepunk_badges_v1'), out = {};
+			const say = (...ids) => { ids.forEach(b => B.earn('JOHKANTO', b)); return P.postgameObjective(); };
+			out.none = say();   // (the ship has let you off; the POWER PLANT is still dead)
+			S.setFlag('EVENT_RESTORED_POWER_TO_KANTO', true); out.brockFirst = say('boulder'); out.log = P.postgameLog().filter(r => r.state !== 'locked').map(r => r.label + ' ' + r.state);
+			out.janine = say('marsh'); out.misty = say('soul', 'thunder', 'rainbow');
+			S.setFlag('EVENT_RETURNED_MACHINE_PART', true); out.back = say();
+			// BLUE is away from his GYM until you have met him on CINNABAR ISLAND
+			S.setFlag('EVENT_VIRIDIAN_GYM_BLUE', true); out.away = say('cascade', 'volcano');
+			S.clearFlag('EVENT_VIRIDIAN_GYM_BLUE'); out.blue = say();
+			localStorage.setItem('magepunk_badges_v1', was); B._reset();
+			return out;
+		});
+		A(/Next: SABRINA, SAFFRON CITY/.test(order.none) && /Next: SABRINA/.test(order.brockFirst) && /Next: JANINE/.test(order.janine), '3. the pointer names SABRINA first, then JANINE, also for a save that beat BROCK out of turn', JSON.stringify(order));
+		A(/POWER PLANT/.test(order.misty) && /Next: MISTY, CERULEAN CITY/.test(order.back), '3. ...and the POWER PLANT before MISTY, who stays away until it runs', JSON.stringify(order));
+		A(/BLUE.*CINNABAR ISLAND/.test(order.away) && /Next: BLUE, VIRIDIAN CITY/.test(order.blue), '3. ...and CINNABAR ISLAND before BLUE, who is not in his GYM until you met him there', JSON.stringify(order));
+		A(order.log.some(r => /^BROCK.*done$/.test(r)) && order.log.some(r => /^SABRINA.*current$/.test(r)), '3. ...and the quest log ticks the gym you really beat', JSON.stringify(order.log));
 		A(errors.length === 0, '3. no page errors', JSON.stringify(errors.slice(0, 3)));
 		await page.close();
 	}

@@ -1,0 +1,88 @@
+{
+ "name": "KalosVictoryRoad_OutsideWest",
+ "about": "a long bridge of grey stone goes from one cliff to the other over a gorge, and far under it a river runs past the broken wall and the arch of an old castle",
+ "kind": "wild place",
+ "sheet": ["hoenn", "KalosHills"],
+ "moves": ["strength"],
+ "like": "Route114",
+ "shelves": [
+  {"points": [[0, 0], [0, 16], [8, 16], [8, 14], [15, 14], [15, 12], [21, 12], [21, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 10], [7, 10], [7, 13], [16, 13], [16, 11], [21, 11], [21, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 9], [8, 9], [8, 12], [17, 12], [17, 10], [21, 10], [21, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 8], [1, 8], [1, 5], [10, 5], [10, 3], [21, 3], [21, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 4], [9, 4], [9, 2], [21, 2], [21, 0]], "narrow": true},
+  {"points": [[0, 20], [9, 20], [9, 22], [15, 22], [15, 20], [21, 20], [21, 29], [17, 29], [17, 31], [0, 31]], "narrow": true},
+  {"points": [[0, 21], [8, 21], [8, 23], [16, 23], [16, 21], [21, 21], [21, 28], [16, 28], [16, 30], [0, 30]], "narrow": true},
+  {"points": [[0, 22], [7, 22], [7, 24], [17, 24], [17, 22], [21, 22], [21, 27], [15, 27], [15, 29], [0, 29]], "narrow": true},
+  {"points": [[0, 23], [6, 23], [6, 26], [0, 26]], "narrow": true},
+  {"points": [[0, 24], [5, 24], [5, 25], [0, 25]], "narrow": true}
+ ],
+ "things": {"stone bridge, north to south": {"ids": [[884, 884, 884, 884], [882, 882, 882, 882], [883, 883, 883, 883], [882, 882, 882, 882], [883, 883, 883, 883], [899, 882, 882, 898], [899, 882, 882, 898], [892, 882, 882, 891], [892, 882, 882, 891], [892, 882, 882, 891], [892, 882, 882, 891], [899, 882, 882, 898], [883, 883, 883, 883], [882, 882, 882, 882], [883, 883, 883, 883], [884, 884, 884, 884]], "solid": [[1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1]], "elevation": [[15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15]]}, "broken wall of the old castle": {"ids": [[null, null, 893, 893, 893, 893], [null, 893, 882, 882, 882, 882], [null, 882, 884, 885, 886, 884], [893, 883, 894, 895, 896, 897], [882, 882, 898, null, null, 899]]}},
+ "stamps": [
+  {"what": "stone bridge, north to south", "x": 10, "y": 10},
+  {"what": "broken wall of the old castle", "x": 16, "y": 13},
+  {"what": "cave mouth", "door": [4, 26], "name": "south-cave"},
+  {"what": "cave mouth", "door": [16, 3], "name": "north-cave"},
+  {"what": "cave mouth", "door": [3, 10], "name": "ledge-cave"},
+  {"what": "small boulder on rock", "x": 5, "y": 12},
+  {"what": "small boulder on rock", "x": 5, "y": 14},
+  {"what": "boulder", "x": 6, "y": 7}
+ ],
+ "trainers": [
+  {"x": 11, "y": 16, "who": "HIKER", "faces": "down", "sees": 4}
+ ],
+ "blocks": [
+  {"x": 4, "y": 13, "what": "strength"}
+ ],
+ "items": [
+  {"x": 5, "y": 13, "item": "RARE_CANDY"}
+ ],
+ "hidden": [
+  {"x": 6, "y": 7, "item": "HYPER_POTION"},
+  {"x": 18, "y": 6, "item": "FULL_HEAL"}
+ ],
+ "reasons": [
+  {"what": "cannot be reached", "x": 5, "y": 13, "near": 0, "why": "the ledge below the bridge has its own door, from the west part of the second cave; the two ways meet inside"},
+  {"what": "cannot be reached", "x": 3, "y": 10, "near": 0, "why": "the ledge below the bridge has its own door, from the west part of the second cave; the two ways meet inside"},
+  {"what": "cannot be reached", "x": 11, "y": 16, "near": 0, "why": "the ledge below the bridge has its own door, from the west part of the second cave; the two ways meet inside"},
+  {"what": "cannot be reached", "x": 6, "y": 7, "near": 0, "why": "the ledge below the bridge has its own door, from the west part of the second cave; the two ways meet inside"},
+  {"what": "cannot be reached", "x": 18, "y": 6, "near": 0, "why": "the ledge below the bridge has its own door, from the west part of the second cave; the two ways meet inside"},
+  {"what": "cannot be reached", "x": 4, "y": 26, "near": 0, "why": "the ledge below the bridge has its own door, from the west part of the second cave; the two ways meet inside"},
+  {"what": "cannot be reached", "x": 16, "y": 3, "near": 0, "why": "the ledge below the bridge has its own door, from the west part of the second cave; the two ways meet inside"}
+ ],
+ "marks": {"backpacker-farid": [11, 16], "rare-candy": [5, 13], "hidden-hyper-potion": [6, 7], "hidden-full-heal": [18, 6], "ambush-1": [8, 27], "ambush-2": [13, 6]},
+ "plan": [
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmm..n..111..ff",
+  "mmmmmmmmmm..n11111n.ff",
+  "mm.,,,.....111111.n...",
+  "mm.,,,...n.1111..,,,,.",
+  "mm.......n.11..,,,,,,.",
+  "mmmmmmmm...11..,,,mmmm",
+  "mmmmmmmm........mmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmqqqqqq",
+  "mmmmmmmmmmmmmmmmqqqqqq",
+  "mmmmmmmmmq....nq......",
+  "mmmmmmmmmq....nq......",
+  "qqq..uuuuuuuuuuu......",
+  "uuuuuuuuuuuuuuuuuuuuuu",
+  "uuuuuuuuuuuuuuuuuuuuuu",
+  "mmmmmmmmuuuuuuuummmmmm",
+  "mmmmmmmmmqqqqqqmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmm,,,,",
+  "mmmmmmmmmmmmmmmm..,,,,",
+  "mmmmmmmmmm.11.n.n,,,,,",
+  "mmmmmmm..1111.n.n,,,,.",
+  "...1111111111..mmmmmmm",
+  "...1111111.....mmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmTTTT",
+  "mmmmmmmmmmmmmmmmmmTTTT"
+ ]
+}

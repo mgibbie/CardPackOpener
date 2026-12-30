@@ -1,0 +1,57 @@
+{
+ "name": "KalosTerminusCave_2FRight",
+ "about": "a small cave on two levels behind the gorge: a door to the outside on each, one over the other; the loading track still runs to the lower door, and a low ledge drops down between them",
+ "kind": "cave",
+ "sheet": ["hoenn", "KalosCrystal"],
+ "like": "GraniteCave_1F",
+ "reasons": [
+  {"what": "cannot be reached", "x": 8, "y": 4, "near": 1, "why": "the upper half is left by jumping down the ledge; the way back up is through the floor below, by its two ladders"},
+  {"what": "cannot be reached", "x": 4, "y": 7, "near": 1, "why": "the upper half is left by jumping down the ledge; the way back up is through the floor below, by its two ladders"},
+  {"what": "cannot be reached", "x": 13, "y": 3, "near": 1, "why": "the upper half is left by jumping down the ledge; the way back up is through the floor below, by its two ladders"}
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCC....CCCC..CC",
+  "CCC............CC",
+  "CC..............C",
+  "CC..............C",
+  "CCC....CCC.....CC",
+  "CCCC.CCCCCCvvvvCC",
+  "CCCCCCCCCCC....CC",
+  "CCCC...CCC.....CC",
+  "CCC.............C",
+  "CC...tttttttt...C",
+  "CC...t......t...C",
+  "CCCC.t.CCCC.t..CC",
+  "CCCCC.CCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "door": [4, 7], "name": "high-door"},
+  {"what": "way out", "door": [5, 14], "name": "low-door"},
+  {"what": "ladder down", "door": [13, 3], "name": "high-stairs"},
+  {"what": "ladder down", "door": [14, 12], "name": "low-stairs"},
+  {"what": "mine cart", "x": 8, "y": 10},
+  {"what": "mine timber", "x": 4, "y": 11},
+  {"what": "small blue crystal on plain", "x": 3, "y": 4},
+  {"what": "small amber crystal", "x": 6, "y": 9},
+  {"what": "small amber crystal", "x": 15, "y": 10},
+  {"what": "rocks", "x": 14, "y": 5},
+  {"what": "rocks", "x": 9, "y": 3},
+  {"what": "rocks", "x": 4, "y": 9}
+ ],
+ "items": [
+  {"x": 8, "y": 4, "item": "TM31"},
+  {"x": 12, "y": 9, "item": "DRAGON_SCALE"}
+ ],
+ "hidden": [
+  {"x": 3, "y": 11, "item": "NORMAL_GEM"}
+ ],
+ "marks": {
+  "tm31": [8, 4],
+  "dragon-scale": [12, 9],
+  "hidden-normal-gem": [3, 11]
+ }
+}

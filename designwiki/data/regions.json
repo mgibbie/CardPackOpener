@@ -45801,50 +45801,50 @@
       "slots": [
        {
         "species": "charmeleon",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 2
        },
        {
         "species": "machoke",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "machamp",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "graveler",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "garchomp",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 2
        },
        {
         "species": "terrabbit",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "torratta",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "incalith",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        }
       ]
@@ -46084,50 +46084,50 @@
       "slots": [
        {
         "species": "charizard",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 2
        },
        {
         "species": "golbat",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "golem",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "marowak",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "kangaskhan",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "saharaja",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "darikau",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "crekrock",
-        "minLevel": 50,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        }
       ]
@@ -46367,56 +46367,56 @@
       "slots": [
        {
         "species": "pidgeot",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 5
        },
        {
         "species": "florges",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 3
        },
        {
         "species": "accelgor",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 5
        },
        {
         "species": "appletun",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 5
        },
        {
         "species": "mezmora",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 3
        },
        {
         "species": "elescent",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 3
        },
        {
         "species": "ivanosaur",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 3
        },
        {
         "species": "bombeezle",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 3
        },
        {
         "species": "fyrmite",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 3
        }
       ]
@@ -46781,50 +46781,50 @@
       "slots": [
        {
         "species": "electabuzz",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "jolteon",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "electivire",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "magnezone",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "zebstrika",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "bellibolt",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "voltasu",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "fuzzabod",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        }
       ]
@@ -46853,8 +46853,8 @@
       "slots": [
        {
         "species": "dragonair",
-        "minLevel": 60,
-        "maxLevel": 64,
+        "minLevel": 66,
+        "maxLevel": 70,
         "weight": 5
        }
       ]
@@ -46865,8 +46865,8 @@
       "slots": [
        {
         "species": "arghonaut",
-        "minLevel": 56,
-        "maxLevel": 58,
+        "minLevel": 62,
+        "maxLevel": 64,
         "weight": 3
        }
       ]
@@ -47106,8 +47106,8 @@
       "slots": [
        {
         "species": "hypno",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 53,
+        "maxLevel": 61,
         "weight": 5
        }
       ]
@@ -47118,50 +47118,50 @@
       "slots": [
        {
         "species": "snorlax",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 53,
+        "maxLevel": 61,
         "weight": 3
        },
        {
         "species": "togekiss",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 53,
+        "maxLevel": 61,
         "weight": 3
        },
        {
         "species": "simisage",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 53,
+        "maxLevel": 61,
         "weight": 5
        },
        {
         "species": "ribombee",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 53,
+        "maxLevel": 61,
         "weight": 5
        },
        {
         "species": "luxelong",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 53,
+        "maxLevel": 61,
         "weight": 3
        },
        {
         "species": "sarcovile",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 53,
+        "maxLevel": 61,
         "weight": 3
        },
        {
         "species": "regirice",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 53,
+        "maxLevel": 61,
         "weight": 3
        },
        {
         "species": "muzafara",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 53,
+        "maxLevel": 61,
         "weight": 3
        }
       ]
@@ -47482,44 +47482,44 @@
       "slots": [
        {
         "species": "gloom",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "weepinbell",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "farfetchd",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "chansey",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "ditto",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "obsidia",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "forelk",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        }
       ]
@@ -47883,56 +47883,56 @@
       "slots": [
        {
         "species": "venomoth",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "exeggcute",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "exeggutor",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "scyther",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "tauros",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "grassybara",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "scornpion",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "squelchpup",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "zapmunk",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        }
       ]
@@ -48218,62 +48218,62 @@
       "slots": [
        {
         "species": "nidoqueen",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "nidoking",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "chansey",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "pinsir",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "bewear",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "hatterene",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "regivegi",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "taquana",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "ragdraghoul",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "imitacean",
-        "minLevel": 62,
-        "maxLevel": 69,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        }
       ]
@@ -49269,56 +49269,56 @@
       "slots": [
        {
         "species": "doduo",
-        "minLevel": 59,
-        "maxLevel": 66,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "dodrio",
-        "minLevel": 59,
-        "maxLevel": 66,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "lickitung",
-        "minLevel": 59,
-        "maxLevel": 66,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "dragonite",
-        "minLevel": 59,
-        "maxLevel": 66,
+        "minLevel": 55,
+        "maxLevel": 60,
         "weight": 2
        },
        {
         "species": "pharigax",
-        "minLevel": 59,
-        "maxLevel": 66,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "quezabeast",
-        "minLevel": 59,
-        "maxLevel": 66,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "ouijanaut",
-        "minLevel": 59,
-        "maxLevel": 66,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "rocmynah",
-        "minLevel": 59,
-        "maxLevel": 66,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "mynalittle",
-        "minLevel": 59,
-        "maxLevel": 66,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        }
       ]
@@ -49589,50 +49589,50 @@
       "slots": [
        {
         "species": "bulbasaur",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 2
        },
        {
         "species": "butterfree",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "weedle",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "kakuna",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "beedrill",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "pikachu",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "miasmaw",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 2
        },
        {
         "species": "jumbao",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 2
        }
       ]
@@ -50008,50 +50008,50 @@
       "slots": [
        {
         "species": "venusaur",
-        "minLevel": 68,
-        "maxLevel": 73,
+        "minLevel": 70,
+        "maxLevel": 75,
         "weight": 2
        },
        {
         "species": "vileplume",
-        "minLevel": 68,
-        "maxLevel": 73,
+        "minLevel": 70,
+        "maxLevel": 75,
         "weight": 5
        },
        {
         "species": "victreebel",
-        "minLevel": 68,
-        "maxLevel": 73,
+        "minLevel": 70,
+        "maxLevel": 75,
         "weight": 5
        },
        {
         "species": "mrmime",
-        "minLevel": 68,
-        "maxLevel": 73,
+        "minLevel": 70,
+        "maxLevel": 75,
         "weight": 5
        },
        {
         "species": "magmar",
-        "minLevel": 68,
-        "maxLevel": 73,
+        "minLevel": 70,
+        "maxLevel": 75,
         "weight": 5
        },
        {
         "species": "flareon",
-        "minLevel": 68,
-        "maxLevel": 73,
+        "minLevel": 70,
+        "maxLevel": 75,
         "weight": 3
        },
        {
         "species": "thermigon",
-        "minLevel": 68,
-        "maxLevel": 73,
+        "minLevel": 70,
+        "maxLevel": 75,
         "weight": 3
        },
        {
         "species": "wisdaum",
-        "minLevel": 68,
-        "maxLevel": 73,
+        "minLevel": 70,
+        "maxLevel": 75,
         "weight": 3
        }
       ]
@@ -50098,8 +50098,8 @@
       "slots": [
        {
         "species": "seadra",
-        "minLevel": 72,
-        "maxLevel": 75,
+        "minLevel": 74,
+        "maxLevel": 77,
         "weight": 5
        }
       ]
@@ -50110,8 +50110,8 @@
       "slots": [
        {
         "species": "syrentide",
-        "minLevel": 68,
-        "maxLevel": 70,
+        "minLevel": 70,
+        "maxLevel": 72,
         "weight": 3
        }
       ]
@@ -50495,44 +50495,44 @@
       "slots": [
        {
         "species": "nidoranf",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 5
        },
        {
         "species": "nidoranm",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 5
        },
        {
         "species": "ponyta",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 5
        },
        {
         "species": "rhyhorn",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 5
        },
        {
         "species": "rhydon",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 5
        },
        {
         "species": "laissure",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 66,
+        "maxLevel": 68,
         "weight": 2
        },
        {
         "species": "berryum",
-        "minLevel": 71,
-        "maxLevel": 77,
+        "minLevel": 62,
+        "maxLevel": 68,
         "weight": 5
        }
       ]
@@ -50922,56 +50922,56 @@
       "slots": [
        {
         "species": "ivysaur",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 2
        },
        {
         "species": "bellsprout",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "jynx",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "florges",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "gogoat",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "orbeetle",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "uvulentil",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "picocacto",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "miasmedic",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        }
       ]
@@ -50982,14 +50982,14 @@
       "slots": [
        {
         "species": "wartortle",
-        "minLevel": 53,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 66,
         "weight": 3
        },
        {
         "species": "cresceidon",
-        "minLevel": 53,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 66,
         "weight": 3
        }
       ]
@@ -51000,8 +51000,8 @@
       "slots": [
        {
         "species": "cresceidon",
-        "minLevel": 53,
-        "maxLevel": 55,
+        "minLevel": 62,
+        "maxLevel": 64,
         "weight": 3
        }
       ]
@@ -51343,44 +51343,44 @@
       "slots": [
        {
         "species": "butterfree",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "wigglytuff",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "parasect",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "bellsprout",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "weepinbell",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "serperior",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 2
        },
        {
         "species": "mumbao",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        }
       ]
@@ -51391,20 +51391,20 @@
       "slots": [
        {
         "species": "squirtle",
-        "minLevel": 53,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 66,
         "weight": 2
        },
        {
         "species": "wartortle",
-        "minLevel": 53,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 66,
         "weight": 3
        },
        {
         "species": "mermeidon",
-        "minLevel": 53,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 66,
         "weight": 3
        }
       ]
@@ -51415,20 +51415,20 @@
       "slots": [
        {
         "species": "samurott",
-        "minLevel": 53,
-        "maxLevel": 55,
+        "minLevel": 62,
+        "maxLevel": 64,
         "weight": 2
        },
        {
         "species": "surfish",
-        "minLevel": 53,
-        "maxLevel": 55,
+        "minLevel": 62,
+        "maxLevel": 64,
         "weight": 3
        },
        {
         "species": "caraprisma",
-        "minLevel": 53,
-        "maxLevel": 55,
+        "minLevel": 62,
+        "maxLevel": 64,
         "weight": 3
        }
       ]
@@ -51789,44 +51789,44 @@
       "slots": [
        {
         "species": "charmander",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 2
        },
        {
         "species": "arbok",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "aerodactyl",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 3
        },
        {
         "species": "archeops",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 3
        },
        {
         "species": "winotinger",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 3
        },
        {
         "species": "draconix",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 3
        },
        {
         "species": "newtox",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 3
        }
       ]
@@ -51837,14 +51837,14 @@
       "slots": [
        {
         "species": "clefairy",
-        "minLevel": 50,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "bisharp",
-        "minLevel": 52,
-        "maxLevel": 57,
+        "minLevel": 64,
+        "maxLevel": 69,
         "weight": 5
        }
       ]
@@ -52169,62 +52169,62 @@
       "slots": [
        {
         "species": "sandslash",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "clefable",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "volcarona",
-        "minLevel": 59,
-        "maxLevel": 61,
+        "minLevel": 68,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "braviary",
-        "minLevel": 54,
-        "maxLevel": 61,
+        "minLevel": 63,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "archaludon",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 2
        },
        {
         "species": "mudsdale",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "shroudra",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "kungfowl",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "bramboon",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "razorvile",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        }
       ]
@@ -52518,44 +52518,44 @@
       "slots": [
        {
         "species": "jigglypuff",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "gloom",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "mankey",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "alakazam",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 3
        },
        {
         "species": "hitmonlee",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 5
        },
        {
         "species": "nekofish",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 3
        },
        {
         "species": "thrashvine",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 3
        }
       ]
@@ -52566,8 +52566,8 @@
       "slots": [
        {
         "species": "shograth",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 62,
+        "maxLevel": 69,
         "weight": 3
        }
       ]
@@ -52897,50 +52897,50 @@
       "slots": [
        {
         "species": "pidgeot",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 50,
+        "maxLevel": 58,
         "weight": 5
        },
        {
         "species": "jigglypuff",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 50,
+        "maxLevel": 58,
         "weight": 5
        },
        {
         "species": "hitmonchan",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 50,
+        "maxLevel": 58,
         "weight": 5
        },
        {
         "species": "braviary",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 54,
+        "maxLevel": 58,
         "weight": 3
        },
        {
         "species": "nymphlora",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 50,
+        "maxLevel": 58,
         "weight": 3
        },
        {
         "species": "smotherene",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 50,
+        "maxLevel": 58,
         "weight": 3
        },
        {
         "species": "traplent",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 50,
+        "maxLevel": 58,
         "weight": 3
        },
        {
         "species": "tarspook",
-        "minLevel": 56,
-        "maxLevel": 64,
+        "minLevel": 50,
+        "maxLevel": 58,
         "weight": 5
        }
       ]
@@ -52963,14 +52963,14 @@
       "slots": [
        {
         "species": "inteleon",
-        "minLevel": 56,
-        "maxLevel": 58,
+        "minLevel": 50,
+        "maxLevel": 52,
         "weight": 2
        },
        {
         "species": "electruxo",
-        "minLevel": 56,
-        "maxLevel": 58,
+        "minLevel": 50,
+        "maxLevel": 52,
         "weight": 3
        }
       ]
@@ -53528,20 +53528,20 @@
       "slots": [
        {
         "species": "growlithe",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "arcanine",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "kadabra",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        }
       ]
@@ -53552,32 +53552,32 @@
       "slots": [
        {
         "species": "gastly",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "haunter",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 5
        },
        {
         "species": "gengar",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        },
        {
         "species": "dragapult",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 60,
+        "maxLevel": 60,
         "weight": 2
        },
        {
         "species": "nymare",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 53,
+        "maxLevel": 60,
         "weight": 3
        }
       ]
@@ -53588,8 +53588,8 @@
       "slots": [
        {
         "species": "navighast",
-        "minLevel": 65,
-        "maxLevel": 72,
+        "minLevel": 55,
+        "maxLevel": 60,
         "weight": 3
        }
       ]
@@ -54003,20 +54003,20 @@
       "slots": [
        {
         "species": "venomoth",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "hydreigon",
-        "minLevel": 61,
-        "maxLevel": 61,
+        "minLevel": 70,
+        "maxLevel": 70,
         "weight": 2
        },
        {
         "species": "darishoyru",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        }
       ]
@@ -54027,44 +54027,44 @@
       "slots": [
        {
         "species": "mankey",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "primeape",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 5
        },
        {
         "species": "goodra",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 2
        },
        {
         "species": "archaludon",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 2
        },
        {
         "species": "mubori",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "empirilla",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        },
        {
         "species": "owlminous",
-        "minLevel": 53,
-        "maxLevel": 61,
+        "minLevel": 62,
+        "maxLevel": 70,
         "weight": 3
        }
       ]
@@ -54075,8 +54075,8 @@
       "slots": [
        {
         "species": "arghonaut",
-        "minLevel": 53,
-        "maxLevel": 57,
+        "minLevel": 62,
+        "maxLevel": 66,
         "weight": 3
        }
       ]
@@ -54087,8 +54087,8 @@
       "slots": [
        {
         "species": "arghonaut",
-        "minLevel": 53,
-        "maxLevel": 55,
+        "minLevel": 62,
+        "maxLevel": 64,
         "weight": 3
        }
       ]
@@ -54331,20 +54331,20 @@
       "slots": [
        {
         "species": "kingler",
-        "minLevel": 72,
-        "maxLevel": 76,
+        "minLevel": 74,
+        "maxLevel": 78,
         "weight": 5
        },
        {
         "species": "seadra",
-        "minLevel": 72,
-        "maxLevel": 76,
+        "minLevel": 74,
+        "maxLevel": 78,
         "weight": 5
        },
        {
         "species": "staryu",
-        "minLevel": 72,
-        "maxLevel": 76,
+        "minLevel": 74,
+        "maxLevel": 78,
         "weight": 5
        }
       ]
@@ -54355,14 +54355,14 @@
       "slots": [
        {
         "species": "horsea",
-        "minLevel": 68,
-        "maxLevel": 76,
+        "minLevel": 70,
+        "maxLevel": 78,
         "weight": 5
        },
        {
         "species": "krilowatt",
-        "minLevel": 68,
-        "maxLevel": 70,
+        "minLevel": 70,
+        "maxLevel": 72,
         "weight": 2
        }
       ]
@@ -54889,14 +54889,14 @@
       "slots": [
        {
         "species": "blastoise",
-        "minLevel": 72,
-        "maxLevel": 76,
+        "minLevel": 74,
+        "maxLevel": 78,
         "weight": 2
        },
        {
         "species": "slowbro",
-        "minLevel": 72,
-        "maxLevel": 76,
+        "minLevel": 74,
+        "maxLevel": 78,
         "weight": 5
        }
       ]
@@ -54907,14 +54907,14 @@
       "slots": [
        {
         "species": "shellder",
-        "minLevel": 68,
-        "maxLevel": 76,
+        "minLevel": 70,
+        "maxLevel": 78,
         "weight": 5
        },
        {
         "species": "glavinug",
-        "minLevel": 68,
-        "maxLevel": 70,
+        "minLevel": 70,
+        "maxLevel": 72,
         "weight": 3
        }
       ]

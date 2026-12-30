@@ -117,7 +117,7 @@ async function nodePart() {
 	await outputs(one);
 
 	// 4. the guide
-	const guide = fs.readFileSync(path.join(KIT, 'GUIDE.md'), 'utf8'), wrong = [];
+	const guide = fs.readFileSync(path.join(KIT, 'GUIDE.md'), 'utf8').replace(/\r/g, ''), wrong = [];
 	const leader = BASE[FILE.G].slice(BASE[FILE.G].indexOf('	leader'));   // (a gym has one leader: the guide's stands in for the trial's)
 	let n = 0;
 	for (const m of guide.matchAll(/^```(\w+)(?: assume=(\S+))?\r?\n([\s\S]*?)^```/gm)) {

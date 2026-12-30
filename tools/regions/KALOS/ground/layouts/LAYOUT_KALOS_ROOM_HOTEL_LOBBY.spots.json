@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_ROOM_HOTEL_LOBBY","spots":{"clerk":[2,2],"guest-by-the-sofa":[10,6],"guest-by-the-window":[8,3],"guest-by-the-stairs":[13,3],"guest-left":[4,7]},"doors":{"stairs":{"at":[[12,1]],"from":"up"},"mat":{"at":[[7,9],[8,9]],"from":"down"}},"areas":{},"edges":{}}

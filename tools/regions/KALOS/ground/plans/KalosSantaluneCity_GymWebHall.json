@@ -1,0 +1,63 @@
+{
+ "name": "KalosSantaluneCity_GymWebHall",
+ "about": "A dark hall with a spider's web as big as itself. Its thick threads are walked, some are cut, and only the way round by the east reaches VIOLA's deck",
+ "kind": "gym",
+ "sheet": ["hoenn", "KalosGymweb", "Building"],
+ "plan": [
+  "NNNNNNNNNNNNNNNNNNNNNNN",
+  "NDDDDDDDDDDDDDDDDDDDDDN",
+  "NDDDDDDDDDDDDDDDDDDDDDN",
+  "NDDDDDDDDDDDDDDDDDDDDDN",
+  "NvvvvvvvvvvvvbbbbbbbbbN",
+  "NvvvvvvvvvvvvbbbbbbbbbN",
+  "NvvvvvvvvvvvvbbbbbbbbbN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NvvvvvvvvvvvvvvvvvvvvvN",
+  "NbbbvvvvvvvvvvvvvvvvvvN",
+  "NbbbvvvvvvvvvvvvvvvvvvN",
+  "NbbbvvvvvvvvvvvvvvvvvvN",
+  "NNNNNNNNNNNNNNNNNNNNNNN"
+ ],
+ "stamps": [
+  {"what": "great web", "x": 3, "y": 7},
+  {"what": "anchor thread, upright", "x": 11, "y": 4},
+  {"what": "anchor thread, upright", "x": 11, "y": 5},
+  {"what": "anchor thread, upright", "x": 11, "y": 6},
+  {"what": "anchor thread, across", "x": 1, "y": 15},
+  {"what": "anchor thread, across", "x": 2, "y": 15},
+  {"what": "anchor thread, across", "x": 20, "y": 15},
+  {"what": "anchor thread, across", "x": 21, "y": 15},
+  {"what": "foot of the pole", "x": 1, "y": 21, "name": "pole"},
+  {"what": "tent", "x": 13, "y": 2, "name": "tent"},
+  {"what": "thread, across", "x": 4, "y": 23},
+  {"what": "thread, across", "x": 5, "y": 23},
+  {"what": "thread, across", "x": 6, "y": 23},
+  {"what": "photo lamp", "x": 17, "y": 2},
+  {"what": "photograph that is a door", "x": 19, "y": 1, "name": "photograph"},
+  {"what": "camera on the deck", "x": 21, "y": 4}
+ ],
+ "people": [
+  {"x": 18, "y": 5, "who": "LEADER", "faces": "left"}
+ ],
+ "trainers": [
+  {"x": 8, "y": 23, "who": "YOUNGSTER", "faces": "left", "sees": 3},
+  {"x": 11, "y": 11, "who": "YOUNGSTER", "faces": "up", "sees": 3},
+  {"x": 15, "y": 15, "who": "LASS", "faces": "right", "sees": 4}
+ ],
+ "items": [
+  {"x": 11, "y": 15, "item": "NET_BALL"}
+ ],
+ "marks": {"viola": [18, 5], "before-viola": [17, 5], "web-middle": [11, 15], "youngster-david": [8, 23], "youngster-zachary": [11, 11], "lass-charlotte": [15, 15], "net-ball": [11, 15]}
+}

@@ -1,0 +1,71 @@
+{
+ "name": "KalosUnknownDungeon",
+ "about": "a bare cave: dark still water at its foot with blue crystals standing in the light of the mouth, a neck two wide, and then a round chamber where the stones lie in a ring, pushed away from one worn place in the middle",
+ "kind": "cave",
+ "sheet": ["hoenn", "KalosCrystal"],
+ "like": "CeruleanCave_B1F",
+ "moves": ["smash"],
+ "reasons": [
+  {"what": "dull screens", "why": "the empty round chamber is what the place is for"},
+  {"what": "kinds of thing", "why": "one creature stands here and nothing else"},
+  {"what": "screens with nobody", "why": "one creature stands here and nothing else"}
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCC....CCCCCCC",
+  "CCCC........CCCCC",
+  "CCC..........CCCC",
+  "CCC...gggg...CCCC",
+  "CC...gggggg...CCC",
+  "CC...gggggg...CCC",
+  "CC....gggg....CCC",
+  "CCC...........CCC",
+  "CCCC.........CCCC",
+  "CCCCCC.gg...CCCCC",
+  "CCCCCCC.gg.CCCCCC",
+  "CCCCCCCC..CCCCCCC",
+  "CCCCCC..gg...CCCC",
+  "CC......gg....CCC",
+  "CC...ggg..qqqCCCC",
+  "CCC..gg.qqqqqqqCC",
+  "CCCC..gqqqqqqqqqC",
+  "CCC...gqqqqqqqqCC",
+  "CC...ggqqqqqqqCCC",
+  "CCC..gg.qqqqqCCCC",
+  "CCCC.gg..CCCCCCCC",
+  "CCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "door": [6, 22], "name": "mouth"},
+  {"what": "rocks", "x": 5, "y": 4},
+  {"what": "rocks", "x": 10, "y": 4},
+  {"what": "rocks", "x": 4, "y": 8},
+  {"what": "rocks", "x": 11, "y": 8},
+  {"what": "rocks", "x": 7, "y": 3},
+  {"what": "rocks", "x": 12, "y": 14},
+  {"what": "boulder", "x": 4, "y": 5},
+  {"what": "boulder", "x": 11, "y": 6},
+  {"what": "boulder", "x": 6, "y": 10},
+  {"what": "boulder", "x": 9, "y": 10},
+  {"what": "boulder", "x": 8, "y": 3},
+  {"what": "boulder", "x": 9, "y": 15},
+  {"what": "small blue crystal on plain", "x": 8, "y": 21},
+  {"what": "small blue crystal on plain", "x": 11, "y": 15},
+  {"what": "small blue crystal on plain", "x": 5, "y": 20},
+  {"what": "small blue crystal on plain", "x": 5, "y": 15},
+  {"what": "blue crystal on plain", "x": 4, "y": 17}
+ ],
+ "blocks": [
+  {"x": 3, "y": 15, "what": "smash"}
+ ],
+ "marks": {
+  "oval-stone-rock": [3, 15],
+  "mewtwo": [8, 6],
+  "mewtwonite": [8, 5],
+  "oval-stone": [3, 15]
+ },
+ "areas": {
+  "bare-place": [5, 5, 10, 8]
+ }
+}

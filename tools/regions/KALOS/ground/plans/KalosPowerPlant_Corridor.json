@@ -1,0 +1,48 @@
+{
+ "name": "KalosPowerPlant_Corridor",
+ "about": "The first corridor: the pipes run the whole length of one wall, and an office stands open at its side",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosPowerhouse", "Building"],
+ "plan": [
+  "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+  "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+  "..............................",
+  "..............................",
+  "..............................",
+  ".................uuuuuuuuuuuuu",
+  "==.......======..u......u.....",
+  ".......~......=..u......u.....",
+  ".......~......=...............",
+  ".......~......=...............",
+  ".......~~~~~~~=...............",
+  "..............=..............."
+ ],
+ "stamps": [
+  {"what": "door on piped", "x": 2, "y": 0, "name": "hall-door"},
+  {"what": "door on piped", "x": 25, "y": 0, "name": "cubicles-door"},
+  {"what": "warning lamp on piped", "x": 6, "y": 0},
+  {"what": "warning lamp on piped", "x": 14, "y": 0},
+  {"what": "warning lamp on piped", "x": 22, "y": 0},
+  {"what": "coil", "x": 2, "y": 3},
+  {"what": "coil", "x": 7, "y": 3},
+  {"what": "desk left in a hurry", "x": 19, "y": 6},
+  {"what": "desk left in a hurry", "x": 26, "y": 6},
+  {"what": "table with a laptop", "x": 21, "y": 6},
+  {"what": "table with a laptop", "x": 28, "y": 9},
+  {"what": "fallen chair", "x": 20, "y": 9},
+  {"what": "stool", "x": 27, "y": 10},
+  {"what": "papers on the floor", "x": 23, "y": 9},
+  {"what": "papers on the floor", "x": 18, "y": 3}
+ ],
+ "trainers": [
+  {"x": 11, "y": 3, "who": "TEAM_AQUA_MEMBER_M", "faces": "left", "sees": 4},
+  {"x": 21, "y": 3, "who": "TEAM_AQUA_MEMBER_F", "faces": "left", "sees": 4}
+ ],
+ "marks": {
+  "grunt-1": [11, 3],
+  "grunt-2": [21, 3]
+ },
+ "areas": {
+  "office": [17, 6, 29, 11]
+ }
+}

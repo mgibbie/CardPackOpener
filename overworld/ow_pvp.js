@@ -16,7 +16,7 @@ import * as TL from './ow_tradelog.js';
 import { battleLabel, frontier } from './ow_frontier.js';
 import { getBox, setBox, shopMenu } from './ow_menukeys.js';
 import { mailMenu, openDeckSelect } from './ow_screens.js';
-import { POS_KEY } from './ow_input.js';
+import { POS_KEY, savePos } from './ow_input.js';
 import { saveBeforeLeave } from './ow_leaveguard.js';
 import { TRADE_CATS, TRADE_STEPS, deckSelect, emptyOffer, trade } from './ow_menustate.js';
 import * as Stars from '../site/stars.js';
@@ -660,9 +660,12 @@ export async function visitWorld(f) {
 ${GATE_TEXT}`); return; }
 	const shut = shutToVisits(file);
 	if (shut) { dialog.open(`${f.username} is in ${shut}.\n\nOnly a CHAMPION of ${shut} can be\ntaken there by a friend.`); return; }
+	// A visit leaves nothing behind: your place stays the one you leave now (savePos, the FLY points and where you wake up all
+	// wait until you are home), so a friend's world is no way past a guard. EXIT, or a reload, puts you back there.
+	savePos();
 	S.visiting = { username: f.username };
 	await moveToMap(file, p.x, p.y);
-	if (world.current?.name !== file) { S.visiting = null; return; }   // (their map did not load: you are where you were, and it says so)
+	if (world.current?.name !== file) { S.visiting = null; return; }   // (it did not load: you never left)
 	heartbeat();
 	dialog.open(`You warped into ${f.username}'s world!\n\nPress START and pick EXIT to return home.`);
 }
@@ -670,8 +673,9 @@ export async function leaveVisit() {
 	S.visiting = null;
 	ghosts.clear();
 	const home = safeLoad(POS_KEY, null);
-	if (home) { world.lastWarpSource = home.back || null; S.dynamicWarp = home.dyn || null; }   // (the doors that lead back where you came from: not where you went in and out meanwhile)
+	world.lastWarpSource = home?.back || null; S.dynamicWarp = home?.dyn || null;   // your own doors back, not the friend's
 	await moveToMap(home?.map ? (world.fileFor(home.map) || home.map) : 'PalletTown', home?.x, home?.y);
+	if (home && world.current?.name === home.map && world.isSurfable(home.x, home.y)) { player.setTile(home.x, home.y); player.surfing = true; savePos(); }   // you left from the water
 }
 
 // one poll of every friend's presence: update ghosts for those on my map,

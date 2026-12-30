@@ -1,0 +1,50 @@
+{
+ "name": "KalosHotelRichissime_3F",
+ "about": "A cleaning cart stands across the corridor where the carpet has been taken up; the way past it is through the room with two doors",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosHotel", "Building"],
+ "things": {
+  "cart across the corridor": {"ids": [[858, 859], [860, 861], [862, 863]], "solid": [[1, 1], [1, 1], [1, 1]]}
+ },
+ "plan": [
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "gggggggggggggggggggggggggggg",
+  "grrrrrrrrrggggggrrrrrrrrrrrg",
+  "grrrrrrrrrggggggrrrrrrrrrrrg",
+  "IIIIggIIIIggIIIIIggIIIIIggII",
+  "GGGGggGIGGggGGGGGggGGIGGggGG",
+  "GGGGggGIGGggGGGGGggGGIGGggGG",
+  "gggggggIgggggggggggggIgggggg",
+  "gggggggIgggggggggggggIgggggg",
+  "gggggggIgggggggggggggIgggggg",
+  "gggggggIgggggggggggggIgggggg"
+ ],
+ "stamps": [
+  {"what": "grand stairs down on corridor", "x": 0, "y": 0, "name": "stairs-down"},
+  {"what": "grand lift on corridor", "x": 4, "y": 0},
+  {"what": "room door", "x": 8, "y": 0},
+  {"what": "picture on corridor", "x": 11, "y": 0},
+  {"what": "room door, open", "x": 14, "y": 0},
+  {"what": "picture on corridor", "x": 17, "y": 0},
+  {"what": "room door", "x": 21, "y": 0},
+  {"what": "grand stairs up on corridor", "x": 25, "y": 0, "name": "stairs-up"},
+  {"what": "cart across the corridor", "x": 13, "y": 2, "name": "cleaning-cart"},
+  {"what": "red double bed", "x": 13, "y": 7},
+  {"what": "red room bedside table", "x": 16, "y": 7},
+  {"what": "luggage on corridor", "x": 19, "y": 10},
+  {"what": "dark wardrobe", "x": 19, "y": 6},
+  {"what": "plant at the left wall on corridor", "x": 8, "y": 10},
+  {"what": "window with curtains on corridor", "x": 0, "y": 6},
+  {"what": "grand sofa on corridor", "x": 0, "y": 8},
+  {"what": "plant on corridor", "x": 6, "y": 10},
+  {"what": "red bed", "x": 22, "y": 7},
+  {"what": "red room bedside table", "x": 26, "y": 7},
+  {"what": "plant on corridor", "x": 27, "y": 10}
+ ],
+ "people": [
+  {"x": 12, "y": 3, "who": "SINNOH_MAID", "faces": "right"}
+ ],
+ "areas": {"room-1": [0, 8, 6, 11], "room-2": [8, 8, 20, 11], "room-3": [22, 8, 27, 11]},
+ "marks": {"maid": [12, 3], "guest-1": [4, 9], "guest-2": [17, 9], "guest-3": [25, 9], "west-of-the-cart": [11, 4], "east-of-the-cart": [16, 4], "lost-thing-1": [0, 10], "lost-thing-2": [12, 11], "lost-thing-3": [26, 11], "lift-front": [4, 2]}
+}

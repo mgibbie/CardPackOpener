@@ -1,0 +1,58 @@
+{
+ "name": "PracticeCastleHall",
+ "about": "The great hall of a castle: a carpet to wide stairs, a gallery above, a door at the back of it and two under it",
+ "kind": "hall",
+ "sheet": ["sinnoh", "LilycoveMuseum", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWW",
+  "...................",
+  "...................",
+  "...................",
+  "eeeeeeeeSSSeeeeeeee",
+  "WWWWWWWWSSSWWWWWWWW",
+  "WWWWWWWWSSSWWWWWWWW",
+  "WWWWWWWWSSSWWWWWWWW",
+  "........rrr........",
+  "........rrr........",
+  "........rrr........",
+  "........rrr........",
+  "........rrr........",
+  "........rrr........",
+  "..................."
+ ],
+ "height": [
+  "...................",
+  "...................",
+  "...................",
+  "1111111111111111111",
+  "1111111111111111111",
+  "1111111111111111111",
+  "11111111...11111111",
+  "...................",
+  "...................",
+  "...................",
+  "0000000000000000000",
+  "0000000000000000000",
+  "0000000000000000000",
+  "0000000000000000000",
+  "0000000000000000000",
+  "0000000000000000000",
+  "0000000000000000000"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 8, "y": 16, "name": "mat"},
+  {"what": "doorway", "x": 8, "y": 1, "name": "throne-door"},
+  {"what": "doorway", "x": 2, "y": 8, "name": "west-door"},
+  {"what": "doorway", "x": 14, "y": 8, "name": "east-door"},
+  {"what": "statue, left of a door", "x": 1, "y": 9},
+  {"what": "statue, right of a door", "x": 5, "y": 9},
+  {"what": "statue, left of a door", "x": 13, "y": 9},
+  {"what": "statue, right of a door", "x": 17, "y": 9}
+ ],
+ "people": [
+  {"x": 5, "y": 13, "who": "SINNOH_GENTLEMAN", "faces": "down"}
+ ],
+ "areas": {"gallery": [0, 3, 18, 6]}
+}

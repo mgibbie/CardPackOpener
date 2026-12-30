@@ -1,0 +1,41 @@
+{
+ "name": "KalosHillcrestStation",
+ "about": "Hillcrest Station: one room at the edge of the cliff; behind the platform's glass lies the whole bay",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosStation", "Building"],
+ "plan": [
+  "GGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGG",
+  "qqqqqqqqqqqqqqqqq",
+  "qqqqqqqqqqqqqqqqq",
+  "bbbbbbbbbbbbbbbbb",
+  "eeeeeeeeeeeeeeeee",
+  "fffffffffffffffff",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {"what": "monorail car", "x": 7, "y": 4, "name": "monorail"},
+  {"what": "the bay", "x": 1, "y": 0},
+  {"what": "buffer stop", "x": 15, "y": 4},
+  {"what": "bench on platform", "x": 2, "y": 8},
+  {"what": "column on platform", "x": 0, "y": 8},
+  {"what": "column on platform", "x": 16, "y": 8},
+  {"what": "suitcases", "x": 1, "y": 10},
+  {"what": "plant", "x": 7, "y": 10},
+  {"what": "plant", "x": 14, "y": 10},
+  {"what": "bench on platform", "x": 12, "y": 8},
+  {"what": "mat", "x": 10, "y": 11, "name": "mat"}
+ ],
+ "people": [
+  {"x": 4, "y": 10, "who": "GENTLEMAN", "faces": "right"},
+  {"x": 8, "y": 9, "who": "SINNOH_RECEPTIONIST", "faces": "right"}
+ ],
+ "marks": {
+  "metronome-man": [4, 10],
+  "station-hand": [8, 9]
+ }
+}

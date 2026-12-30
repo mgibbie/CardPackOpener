@@ -1,0 +1,55 @@
+{
+ "name": "KalosParfumPalace_Library",
+ "about": "The palace library: shelves along the wall and in the room, two windows, a place to read in each corner, and on a blue carpet an old book about a king from long ago",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosCourt", "Building"],
+ "plan": [
+  "RRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRR",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbrrrrrbbbbbb",
+  "bbbbbbrrrrrbbbbbb",
+  "bbbbbbrrrrrbbbbbb",
+  "bbbbbbrrrrrbbbbbb",
+  "bbbbbbrrrrrbbbbbb",
+  "bbbbbbrrrrrbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "wide mat", "x": 7, "y": 12, "name": "mat"},
+  {"what": "portrait on rose", "x": 8, "y": 1},
+  {"what": "old book on blue carpet", "x": 7, "y": 6},
+  {"what": "candles on rose", "x": 5, "y": 6},
+  {"what": "candles on rose", "x": 11, "y": 6},
+  {"what": "bookcase", "x": 0, "y": 1},
+  {"what": "bookcase", "x": 2, "y": 1},
+  {"what": "bookcase", "x": 13, "y": 1},
+  {"what": "bookcase", "x": 15, "y": 1},
+  {"what": "window with curtains on rose", "x": 4, "y": 0},
+  {"what": "window with curtains on rose", "x": 10, "y": 0},
+  {"what": "bookcase in the room", "x": 0, "y": 5},
+  {"what": "bookcase in the room", "x": 2, "y": 5},
+  {"what": "bookcase in the room", "x": 13, "y": 5},
+  {"what": "bookcase in the room", "x": 15, "y": 5},
+  {"what": "armchair on rose", "x": 0, "y": 10},
+  {"what": "candles on rose", "x": 2, "y": 10},
+  {"what": "gilded chair on rose", "x": 5, "y": 3},
+  {"what": "gilded chair on rose", "x": 11, "y": 3},
+  {"what": "sofa on rose", "x": 13, "y": 10},
+  {"what": "candles on rose", "x": 12, "y": 10}
+ ],
+ "people": [
+  {"x": 2, "y": 8, "who": "OLD_MAN", "faces": "up"},
+  {"x": 14, "y": 8, "who": "WOMAN_2", "faces": "up"}
+ ],
+ "marks": {
+  "book-about-the-king": [7, 8],
+  "book-about-mega-evolution": [3, 4],
+  "shelf-west": [1, 8],
+  "shelf-east": [15, 8],
+  "reader": [8, 9]
+ }
+}

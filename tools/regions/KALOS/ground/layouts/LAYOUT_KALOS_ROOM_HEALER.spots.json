@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_ROOM_HEALER","spots":{"healer":[5,3],"patient":[8,4],"healing-machine":[6,3],"before-the-counter":[4,6],"counter":[3,5]},"doors":{"mat":{"at":[[5,7],[6,7]],"from":"down"}},"areas":{},"edges":{}}

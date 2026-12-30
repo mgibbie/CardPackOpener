@@ -1,0 +1,104 @@
+{
+ "name": "KalosTerminusCave_B2F",
+ "about": "a cave torn by something huge: three claw marks run slanting through the floor out of the eastern wall, the middle one wider than any way round it; amber ore stands bare where they broke the rock",
+ "kind": "cave",
+ "sheet": ["hoenn", "KalosCrystal"],
+ "like": "VictoryRoad_B2F",
+ "moves": ["smash"],
+ "rooms": [
+  {"name": "landing", "box": [3, 2, 15, 8], "thing": "the ladder beside a raised ledge"},
+  {"name": "torn hall", "box": [9, 4, 28, 17], "thing": "three claw marks"},
+  {"name": "west nook", "box": [2, 8, 11, 18], "thing": "rocks fallen where the middle mark ends"},
+  {"name": "south way", "box": [4, 18, 27, 21], "thing": "the way down on a worn floor"}
+ ],
+ "things": {
+  "gashes": {"ids": [[null, null, null, null, null, null, null, null, null, null, null, null, 571, 570, null, null, null, null, null], [null, null, null, null, null, 571, 594, 594, 570, null, null, 571, 512, 512, 594, 570, null, null, null], [null, null, null, null, null, 571, 512, 512, 570, null, null, 571, 512, 512, 512, 570, null, null, null], [null, null, null, null, 571, 512, 512, 570, null, null, 571, 512, 512, 512, 570, null, null, null, null], [null, null, null, null, 571, 512, 512, 570, null, 571, 512, 512, 512, 512, 570, null, 571, 594, 570], [null, null, null, 571, 512, 570, null, null, null, 571, 512, 512, 512, 570, null, null, 571, 512, 570], [null, null, null, 571, 570, null, null, 571, 594, 512, 512, 512, 570, null, null, 571, 512, 512, 570], [null, null, null, null, null, null, 571, 512, 512, 512, 512, 570, null, null, 571, 512, 512, 570, null], [null, null, null, null, null, null, 571, 512, 512, 512, 570, null, null, 571, 512, 512, 570, null, null], [null, null, null, null, 571, 594, 512, 512, 512, 570, null, null, null, 571, 512, 570, null, null, null], [null, null, null, 571, 512, 512, 512, 570, null, null, null, 571, 594, 512, 570, null, null, null, null], [null, null, 571, 512, 512, 512, 570, null, null, null, null, 571, 512, 570, null, null, null, null, null], [571, 594, 512, 512, 570, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [571, 512, 570, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]], "solid": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1], [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1], [0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0], [0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]}
+ },
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCmmmmmmCCCCCCCCCCCCCCCCCCCCC",
+  "CCCmmmmmm.....CCCCCCCCCCCCCCCC",
+  "CCCmmmmmm......CC.....qqCCCCCC",
+  "CCCmmSSmm......qqqq..qqqqq..CC",
+  "CCC............qqqq..qqqqq..CC",
+  "CC............qqqq..qqqqq...CC",
+  "CC...ggg......qqqq.qqqqqq.qqqC",
+  "CCC..gggg....qqq...qqqqq..qqqC",
+  "CCCC.gggg....qq..qqqqqq..qqqqC",
+  "CCCCCC.ggg......qqqqqq..qqqqCC",
+  "CCCCCCC.gg......qqqqq..qqqqCCC",
+  "CCCCCC..gg....qqqqqq...qqqCCCC",
+  "CCC..........qqqqq...qqqqCCCCC",
+  "CC..........qqqqq....qqqCCCCCC",
+  "CC........qqqqq.........CCCCCC",
+  "CC...gg...qqq............CCCCC",
+  "CCC..ggggg.......CCCC.....CCCC",
+  "CCCC...gggggg...CCCCCC.ggg.CCC",
+  "CCCCC.....gggggggggggggggg.CCC",
+  "CCCCCCC......CC..ggggggg..CCCC",
+  "CCCCCCCCCCCCCCCCCCCC..CCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [[3, 2], [8, 2], [8, 5], [3, 5]]
+ ],
+ "stamps": [
+  {"what": "gashes", "x": 10, "y": 4},
+  {"what": "ladder out of a hole", "door": [11, 4], "name": "way-up"},
+  {"what": "ladder down", "door": [24, 20], "name": "way-down"},
+  {"what": "amber crystal", "x": 4, "y": 14},
+  {"what": "amber crystal", "x": 18, "y": 15},
+  {"what": "small amber crystal", "x": 3, "y": 15},
+  {"what": "small amber crystal", "x": 27, "y": 7},
+  {"what": "small amber crystal", "x": 20, "y": 4},
+  {"what": "small amber crystal", "x": 11, "y": 11},
+  {"what": "small amber crystal", "x": 17, "y": 17},
+  {"what": "rocks", "x": 8, "y": 17},
+  {"what": "rocks", "x": 4, "y": 19},
+  {"what": "rocks", "x": 24, "y": 18},
+  {"what": "rocks", "x": 7, "y": 18},
+  {"what": "rocks", "x": 15, "y": 18},
+  {"what": "boulder", "x": 7, "y": 16},
+  {"what": "boulder", "x": 3, "y": 8},
+  {"what": "boulder", "x": 9, "y": 18}
+ ],
+ "items": [
+  {"x": 19, "y": 4, "item": "TM30"},
+  {"x": 3, "y": 16, "item": "ELIXIR"},
+  {"x": 5, "y": 18, "item": "DUSK_STONE"},
+  {"x": 27, "y": 5, "item": "FULL_HEAL"},
+  {"x": 4, "y": 3, "item": "REAPER_CLOTH"}
+ ],
+ "blocks": [
+  {"x": 13, "y": 4, "what": "smash"},
+  {"x": 4, "y": 9, "what": "smash"},
+  {"x": 3, "y": 6, "what": "smash"},
+  {"x": 26, "y": 5, "what": "smash"},
+  {"x": 11, "y": 21, "what": "smash"},
+  {"x": 14, "y": 20, "what": "smash"},
+  {"x": 23, "y": 17, "what": "smash"},
+  {"x": 2, "y": 15, "what": "smash"},
+  {"x": 25, "y": 20, "what": "smash"}
+ ],
+ "marks": {
+  "tm30": [19, 4],
+  "elixir": [3, 16],
+  "dusk-stone": [5, 18],
+  "full-heal": [27, 5],
+  "reaper-cloth": [4, 3],
+  "max-repel-rock": [13, 4],
+  "find-rock-1": [4, 9],
+  "find-rock-2": [3, 6],
+  "find-rock-3": [26, 5],
+  "find-rock-4": [11, 21],
+  "find-rock-5": [14, 20],
+  "find-rock-6": [23, 17],
+  "find-rock-7": [2, 15],
+  "find-rock-8": [25, 20],
+  "max-repel": [13, 4]
+ },
+ "areas": {
+  "gashes": [9, 4, 27, 17]
+ }
+}

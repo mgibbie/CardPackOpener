@@ -63,7 +63,7 @@ export const GATED_MAPS = {
 		VermilionCity: 2,
 		CeladonCity: 3,
 		FuchsiaCity: 4,
-		CinnabarIsland: 5, // reached by SURF (usable at 5 badges); BLAINE's gym stays gym-door-gated at 6
+		CinnabarIsland: 6, // reached by SURF; waits for SABRINA (the patrol boats of blockers.js), as BLAINE's gym door does
 		// League approach (needs all 8)
 		Route23: 8, KantoVictoryRoad_1F: 8, KantoVictoryRoad_2F: 8, KantoVictoryRoad_3F: 8,
 		IndigoPlateau_Exterior: 8, IndigoPlateau: 8,
@@ -83,7 +83,7 @@ export const GATED_MAPS = {
 		MauvilleCity: 2,
 		LavaridgeTown: 3,
 		FortreeCity: 5,
-		MossdeepCity: 5, // reached by SURF (usable at 5 badges); TATE&LIZA's gym stays gym-door-gated at 6
+		MossdeepCity: 6, // reached by SURF; waits for WINONA (the patrol boats of blockers.js), as TATE&LIZA's gym door does
 		SootopolisCity: 7,
 		// League approach (needs all 8)
 		EverGrandeCity: 5, // reached by SURF; the League/Victory Road DOORS inside stay gated at 8 + the climax
@@ -415,6 +415,12 @@ export function gateFor(region, destMap) {
 	return GATED_MAPS[rk]?.[destMap] ?? 0;
 }
 
+// Does fromMap lie behind destMap: one of its own houses, or a place that only it leads to (rocks cut ROUTE 125 off
+// from ROUTE 124)? Stepping back out of there is going home, whatever the gate asks. (Saves stood on CINNABAR and in MOSSDEEP with 5
+// badges before those gates moved to 6: without this the MART's own door would have shut them in.)
+const LIES_BEHIND = { CinnabarIsland: /^PokemonMansion_/, MossdeepCity: /^Route125$/ };
+const comesHome = (destMap, fromMap) => !!fromMap && (fromMap.startsWith(destMap + '_') || !!LIES_BEHIND[destMap]?.test(fromMap));
+
 // if entering destMap is locked at the current badge count, return {need, msg};
 // else null. `fromMap` (where you're coming from) makes this strand-proof: you
 // may always RETREAT or move laterally — a move is only blocked when it advances
@@ -435,6 +441,7 @@ export function blocked(region, destMap, fromMap) {
 	// for the others to catch up. JohKanto maps aren't gated here (gateFor returns 0).
 	if (globalTier() >= need) return null;          // the tier is unlocked everywhere
 	if (need <= gateFor(rk, fromMap)) return null;  // retreat / lateral — never blocked
+	if (comesHome(destMap, fromMap)) return null;
 	// name the badge the LAGGING regions still owe (the player's own region may already
 	// hold it), so the message points at what actually blocks progress
 	const laggers = laggingRegions();

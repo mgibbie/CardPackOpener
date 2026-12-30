@@ -13,7 +13,7 @@ import { getImage, META, drawOwMon } from './engine.js';
 import * as Badges from './badges.js';
 import * as Bag from './bag.js';
 import * as Story from './events.js';
-import { globalTier, laggingRegions, nextGym } from './quest.js';
+import { GYMS, globalTier, laggingRegions, nextGym } from './quest.js';
 
 // The region you are STANDING in. `magepunk_region` is only ever KANTO/JOHTO/
 // HOENN, so an HM-gated blocker in Gen-2 Kanto was reading another region's
@@ -27,6 +27,7 @@ function condMet(cond) {
 	if (!cond) return false;
 	if (cond.all) return cond.all.every(condMet);
 	if (cond.any) return cond.any.some(condMet);
+	if (cond.not) return !condMet(cond.not);
 	// a tier guard drops only when gym `badge` is cleared in EVERY shared region
 	// (globalTier), matching Quest.blocked — otherwise the sprite would vanish while
 	// the quest gate still bounced you (the old invisible-wall bug).
@@ -38,6 +39,9 @@ function condMet(cond) {
 	// blocked Route 36 after Whitney was beaten (playtest 2026-09-25). The region is
 	// named, not inferred: region() falls back to the STARTING region off JohKanto.
 	if (cond.gymBadge) return Badges.has(cond.gymBadge[0], cond.gymBadge[1]);
+	// a region that keeps its own count (SINNOH): N of ITS badges, whichever they are, so an old save that took
+	// them out of order always finds a gym open to it
+	if (cond.regionBadges) return Badges.count(cond.regionBadges[0]) >= cond.regionBadges[1];
 	if (cond.item) return Bag.count(cond.item) > 0;
 	if (cond.flag) return Story.getFlag(cond.flag);
 	// HM field-move availability stays region-local (an ability, not a tier gate)
@@ -48,6 +52,14 @@ function condMet(cond) {
 // ---- the authentic gate graph (filled per region) ----
 // BLOCKERS[MAP_id] = [{ id, sprite:{kind:'person'|'mon', img}, tx, ty,
 //                       solid?:[[x,y]...] (defaults to the sprite tile), cond, msg }]
+//   out: 'left'|'right'|'up'|'down'  the way on to the next stretch. Such a guard stops only a step going OUT: from
+//        beyond him (or on his own tiles) you always walk home past him, so no save is ever shut in.
+//   sprites: [{ img, tx, ty, face? }]  several people of one guard, drawn among the walkers. Facing you by default.
+//        { img, patrol: 'water'|'land' } goes along the solid line instead, to stay in front of you.
+const line = (x0, y0, x1, y1) => { const l = []; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) l.push([x, y]); return l; };
+const CYCLING_ROAD = 'GATE GUARD: CYCLING ROAD is steep and fast, even for a good BIKE. We ask for the FOREST BADGE these days. Show me 2 badges and off you go!';
+const CINNABAR_PATROL = 'COAST GUARD: Turn around, please! The volcano on CINNABAR ISLAND is rumbling, and only trainers with 6 badges may land. SABRINA in SAFFRON CITY has the sixth.';
+const MOSSDEEP_PATROL = 'COAST GUARD: Hold it there! The sea around MOSSDEEP CITY is closed for a rocket test. Trainers with 6 badges may pass. Have you beaten WINONA in FORTREE CITY yet?';
 export const BLOCKERS = {
 	// ---------------- KANTO ----------------
 	// Pewter -> Route 3: a GYM GUIDE bars the east road until you beat BROCK
@@ -96,8 +108,18 @@ export const BLOCKERS = {
 		msg: 'GYM GUIDE: The SAFFRON gates are backed up. Take the CELADON road once you’ve earned the THUNDER BADGE.' }],
 	// Fuchsia approach from Route 18 (west, Cycling Road) — the RAINBOW-tier road
 	MAP_FUCHSIA_CITY: [{ id: 'k_fuchsia', gates: 'FuchsiaCity', cond: { badge: 4 }, sprite: { kind: 'person', img: 'gym_guy' },
-		tx: 0, ty: 19, solid: [[0, 18], [0, 19], [0, 20]],
+		tx: 0, ty: 19, solid: [[0, 18], [0, 19], [0, 20]], out: 'right',
 		msg: 'GYM GUIDE: FUCHSIA and its SAFARI ZONE are just past here — for trainers with the RAINBOW BADGE. Come back after ERIKA!' }],
+	// ...and from ROUTE 15 (east), where the edge only bounced you back. They stand on ROUTE 15's side, where you see them
+	MAP_ROUTE15: [{ id: 'k_fuchsia_east', gates: 'FuchsiaCity', cond: { badge: 4 }, tx: 0, ty: 11, solid: line(0, 10, 0, 12), out: 'left',
+		sprites: [{ img: 'policeman', tx: 0, ty: 10 }, { img: 'gym_guy', tx: 0, ty: 11 }, { img: 'policeman', tx: 0, ty: 12 }],
+		msg: 'GYM GUIDE: FUCHSIA CITY starts right here! KOGA is a tricky one, so we only let trainers with 4 badges by. Go and see ERIKA in CELADON first.' }],
+	// CINNABAR ISLAND waits for SABRINA: a patrol boat on each of the two seas that lead to it (and a SAILOR on ROUTE 21's beach,
+	// two rows up from the edge, where the MANSION's roof does not hide them)
+	MAP_ROUTE20: [{ id: 'k_cinnabar_east', gates: 'CinnabarIsland', cond: { badge: 6 }, tx: 0, ty: 10, solid: line(0, 0, 0, 19), out: 'left',
+		sprites: [{ img: 'mr_brineys_boat', patrol: 'water' }], msg: CINNABAR_PATROL }],
+	MAP_ROUTE21_SOUTH: [{ id: 'k_cinnabar_north', gates: 'CinnabarIsland', cond: { badge: 6 }, tx: 12, ty: 47, solid: line(0, 47, 23, 47), out: 'down',
+		sprites: [{ img: 'mr_brineys_boat', patrol: 'water' }, { img: 'sailor', patrol: 'land' }], msg: CINNABAR_PATROL }],
 
 	// ---------------- JOHTO ----------------
 	// Azalea approach (from Route 33, the EAST edge) — gated by the ZEPHYR BADGE
@@ -160,6 +182,13 @@ export const BLOCKERS = {
 			tx: 18, ty: 28, solid: [[18, 28]],
 			msg: 'OFFICER: VICTORY ROAD is closed. Return with all 8 badges once the SEAFLOOR crisis is over.' },
 	],
+	// MOSSDEEP CITY waits for WINONA: a patrol boat on the seas that lead to it, ROUTE 124 (west) and ROUTE 127 (south).
+	// None on ROUTE 125 (north): rocks cut its west corner, by ROUTE 124, off from the rest, so MOSSDEEP is the only way in
+	// there and a save on it, or in SHOAL CAVE, is on its way home
+	MAP_ROUTE124: [{ id: 'h_mossdeep_west', gates: 'MossdeepCity', cond: { badge: 6 }, tx: 79, ty: 58, solid: line(79, 40, 79, 79), out: 'right',
+		sprites: [{ img: 'mr_brineys_boat', patrol: 'water' }], msg: MOSSDEEP_PATROL }],
+	MAP_ROUTE127: [{ id: 'h_mossdeep_south', gates: 'MossdeepCity', cond: { badge: 6 }, tx: 28, ty: 0, solid: line(0, 0, 79, 0), out: 'up',
+		sprites: [{ img: 'mr_brineys_boat', patrol: 'water' }], msg: MOSSDEEP_PATROL }],
 	// Mauville approach from the south (Route 110 / Slateport) — the KNUCKLE-tier road
 	MAP_MAUVILLE_CITY: [{ id: 'h_mauville', gates: 'MauvilleCity', cond: { badge: 2 }, sprite: { kind: 'person', img: 'gym_guy' },
 		tx: 15, ty: 19, solid: [[12, 19], [13, 19], [14, 19], [15, 19], [16, 19], [17, 19], [18, 19]],
@@ -176,6 +205,92 @@ export const BLOCKERS = {
 	MAP_ROUTE104: [{ id: 'h_dewford', gates: 'DewfordTown', cond: { badge: 1 }, sprite: { kind: 'person', img: 'sailor' },
 		tx: 12, ty: 53, solid: [[12, 53], [13, 53], [15, 53]],
 		msg: 'MR. BRINEY: Ahoy! I’ll not sail to DEWFORD ’til ye’ve proven yerself — come back with the STONE BADGE, sonny!' }],
+
+	// ---------------- SINNOH ----------------
+	// One line from gym to gym (the owner, 2026-12-29). JUBILIFE's story holds the north until ROARK; PSYDUCK, SURF,
+	// ROCK CLIMB and WATERFALL hold the rest. These stand where a trainer who came with a BIKE could skip ahead.
+	// After ROARK: the two ways south and east out of ETERNA's half, ROUTE 207's cave and CYCLING ROAD, wait for GARDENIA
+	MAP_SINNOH_ROUTE207: [{ id: 's_route207', cond: { regionBadges: ['SINNOH', 2] }, tx: 52, ty: 6, solid: [[51, 6], [52, 6]], out: 'up',
+		sprites: [{ img: 'breakable_rock_frlg', tx: 51, ty: 6 }, { img: 'sinnoh_hiker', tx: 52, ty: 6 }],
+		msg: 'HIKER: Rocks came down inside MT. CORONET! I only let trainers with 2 badges through here. Up north in ETERNA CITY, GARDENIA has the FOREST BADGE.' }],
+	MAP_SINNOH_ROUTE206_SOUTH: [{ id: 's_cycling_south', cond: { regionBadges: ['SINNOH', 2] }, tx: 4, ty: 3, solid: line(3, 3, 5, 3), out: 'up',
+		sprites: [{ img: 'sinnoh_worker', tx: 3, ty: 3 }, { img: 'sinnoh_policeman', tx: 4, ty: 3 }, { img: 'sinnoh_worker', tx: 5, ty: 3 }], msg: CYCLING_ROAD }],
+	// (nobody stands at the north end for a save that rode up here before the guards came and has not beaten ROARK: without
+	// ROCK SMASH, which his badge allows, this road may be its only way back to him)
+	MAP_SINNOH_ROUTE206_NORTH: [{ id: 's_cycling_north', cond: { any: [{ regionBadges: ['SINNOH', 2] }, { not: { gymBadge: ['SINNOH', 'coal'] } }] }, tx: 4, ty: 7, solid: line(3, 7, 5, 7), out: 'down',
+		sprites: [{ img: 'sinnoh_worker', tx: 3, ty: 7 }, { img: 'sinnoh_policeman', tx: 4, ty: 7 }, { img: 'sinnoh_worker', tx: 5, ty: 7 }], msg: CYCLING_ROAD }],
+	// After GARDENIA: the gate house east of HEARTHOME waits for FANTINA
+	MAP_SINNOH_ROUTE209_ACCESS: [{ id: 's_route209', cond: { regionBadges: ['SINNOH', 3] }, tx: 8, ty: 5, solid: line(8, 4, 8, 6), out: 'right',
+		sprites: [{ img: 'sinnoh_policeman', tx: 8, ty: 4 }, { img: 'sinnoh_policeman', tx: 8, ty: 5 }, { img: 'sinnoh_policeman', tx: 8, ty: 6 }],
+		msg: 'OFFICER: ROUTE 209 is for trainers with 3 badges. FANTINA’s GYM is right here in HEARTHOME CITY. Win there and we’ll step aside!' }],
+	// After FANTINA: both roads to PASTORIA wait for MAYLENE
+	MAP_SINNOH_ROUTE212_ACCESS: [{ id: 's_route212', cond: { regionBadges: ['SINNOH', 4] }, tx: 4, ty: 7, solid: line(3, 7, 5, 7), out: 'down',
+		sprites: [{ img: 'sinnoh_worker', tx: 3, ty: 7 }, { img: 'sinnoh_policeman', tx: 4, ty: 7 }, { img: 'sinnoh_worker', tx: 5, ty: 7 }],
+		msg: 'OFFICER: The rain has turned ROUTE 212 into a swamp. You need 4 badges to go down there. MAYLENE in VEILSTONE CITY could test you!' }],
+	MAP_SINNOH_ROUTE214_ACCESS: [{ id: 's_route214', cond: { regionBadges: ['SINNOH', 4] }, tx: 4, ty: 4, solid: line(3, 4, 5, 4), out: 'down',
+		sprites: [{ img: 'sinnoh_policeman', tx: 3, ty: 4 }, { img: 'sinnoh_policeman', tx: 4, ty: 4 }, { img: 'sinnoh_policeman', tx: 5, ty: 4 }],
+		msg: 'OFFICER: Going south to ROUTE 214? Not before you hold 4 badges. MAYLENE is in the GYM here in VEILSTONE CITY.' }],
+	// After MAYLENE: the way round by ETERNA to CELESTIC TOWN waits for WAKE (PSYDUCK shuts the other one)
+	MAP_SINNOH_ROUTE211_WEST: [{ id: 's_route211', cond: { regionBadges: ['SINNOH', 5] }, tx: 29, ty: 9, out: 'up',
+		sprites: [{ img: 'sinnoh_worker', tx: 29, ty: 9 }],
+		msg: 'WORKER: We’re propping up the tunnel to CELESTIC TOWN. It’s no place for a trainer with fewer than 5 badges. Have you met WAKE in PASTORIA CITY?' }],
+	// After WAKE: MT. CORONET's way to ROUTE 216 and SNOWPOINT waits for BYRON
+	MAP_SINNOH_MT_CORONET_1F_NORTH_ROOM1: [{ id: 's_coronet', cond: { regionBadges: ['SINNOH', 6] }, tx: 12, ty: 4, solid: line(12, 3, 12, 5), out: 'left',
+		sprites: [{ img: 'sinnoh_galaxy_grunt_m', tx: 12, ty: 3 }, { img: 'sinnoh_galaxy_grunt_f', tx: 12, ty: 4 }, { img: 'sinnoh_galaxy_grunt_m', tx: 12, ty: 5 }],
+		msg: 'GRUNT: TEAM GALACTIC is searching this cave! Nobody with fewer than 6 badges gets past us. Go and bother BYRON in CANALAVE CITY instead!' }],
+
+	// ---------------- JOHKANTO ----------------
+	// One line here too: SABRINA, JANINE, LT. SURGE, ERIKA, BROCK, MISTY, BLAINE, BLUE (the owner, 2026-12-29). CUT holds
+	// LT. SURGE and ERIKA until 2 badges, SURF the POWER PLANT (and so MISTY) until 5, OAK holds MT. SILVER until 8. The
+	// SNORLAX of VERMILION (DIGLETT'S CAVE, ROUTE 11) and the closed UNDERGROUND PATH wait for the POWER PLANT as well.
+	// After SABRINA: SAFFRON's east gate house, the one way to LAVENDER and FUCHSIA
+	MAP_JOHKANTO_ROUTE_8_SAFFRON_GATE: [{ id: 'x_route8', cond: { regionBadges: ['JOHKANTO', 1] }, tx: 5, ty: 4, solid: line(5, 4, 5, 5), out: 'right',
+		sprites: [{ img: 'policeman', tx: 5, ty: 4 }, { img: 'policeman', tx: 5, ty: 5 }],
+		msg: 'OFFICER: The trainers out on ROUTE 8 play rough. Show me 1 KANTO BADGE first. SABRINA’s GYM is here in SAFFRON CITY.' }],
+	// After LT. SURGE: the two ways to CELADON CITY, SAFFRON's west gate house and CYCLING ROAD
+	MAP_JOHKANTO_ROUTE_7_SAFFRON_GATE: [{ id: 'x_route7', cond: { regionBadges: ['JOHKANTO', 3] }, tx: 4, ty: 4, solid: line(4, 4, 4, 5), out: 'left',
+		sprites: [{ img: 'policeman', tx: 4, ty: 4 }, { img: 'policeman', tx: 4, ty: 5 }],
+		msg: 'OFFICER: You need 3 KANTO BADGES to go on to CELADON CITY. With 2 you can CUT the tree at LT. SURGE’s GYM in VERMILION. Try him!' }],
+	MAP_JOHKANTO_ROUTE_18: [{ id: 'x_cycling', cond: { regionBadges: ['JOHKANTO', 3] }, tx: 5, ty: 6, solid: line(5, 6, 5, 7), out: 'left',
+		sprites: [{ img: 'policeman', tx: 5, ty: 6 }, { img: 'biker', tx: 5, ty: 7 }],
+		msg: 'OFFICER: CYCLING ROAD goes all the way up to CELADON CITY. It’s for trainers with 3 KANTO BADGES. LT. SURGE in VERMILION has one for you, if you can take it.' }],
+	// After ERIKA: the ways to CERULEAN CITY, SAFFRON's north gate house, ROCK TUNNEL, and the ridge on both sides
+	// of it (from the bend by LAVENDER, and by ROUTE 12, you can climb it and walk round the whole tunnel along the map's edge)
+	MAP_JOHKANTO_ROUTE_5_SAFFRON_GATE: [{ id: 'x_route5', cond: { regionBadges: ['JOHKANTO', 4] }, tx: 4, ty: 1, solid: line(4, 1, 5, 1), out: 'up',
+		sprites: [{ img: 'policeman', tx: 4, ty: 1 }, { img: 'policeman', tx: 5, ty: 1 }],
+		msg: 'OFFICER: Heading north to CERULEAN CITY? That takes 4 KANTO BADGES. ERIKA’s GYM in CELADON CITY is just west of here.' }],
+	MAP_JOHKANTO_ROUTE_10_SOUTH: [{ id: 'x_rocktunnel', cond: { regionBadges: ['JOHKANTO', 4] }, tx: 7, ty: 2, solid: line(6, 2, 7, 2), out: 'up',
+		sprites: [{ img: 'breakable_rock_frlg', tx: 6, ty: 2 }, { img: 'hiker', tx: 7, ty: 2 }],
+		msg: 'HIKER: Rocks fell at the mouth of ROCK TUNNEL! I’ll only take a trainer with 4 KANTO BADGES through. Have you been to see ERIKA in CELADON CITY?' },
+	{ id: 'x_ridge', cond: { regionBadges: ['JOHKANTO', 4] }, tx: 0, ty: 11, solid: [[0, 11], [19, 11]], out: 'up',
+		sprites: [{ img: 'hiker', tx: 0, ty: 11 }, { img: 'hiker', tx: 19, ty: 11 }],
+		msg: 'HIKER: The ridge is loose up here, all the way to ROUTE 9. I only let trainers with 4 KANTO BADGES climb on. ERIKA’s GYM is in CELADON CITY, west of SAFFRON.' }],
+	// After MISTY: the two seas to CINNABAR and SEAFOAM, before FUCHSIA's south gate house and from PALLET TOWN
+	MAP_JOHKANTO_FUCHSIA_CITY: [{ id: 'x_route19', cond: { regionBadges: ['JOHKANTO', 6] }, tx: 7, ty: 34, solid: line(7, 34, 8, 34), out: 'down',
+		sprites: [{ img: 'policeman', tx: 7, ty: 34 }, { img: 'sailor', tx: 8, ty: 34 }],
+		msg: 'OFFICER: The sea by the volcano is still wild. Nobody swims out from here with fewer than 6 KANTO BADGES. MISTY in CERULEAN CITY knows all about water!' }],
+	MAP_JOHKANTO_PALLET_TOWN: [{ id: 'x_pallet', cond: { regionBadges: ['JOHKANTO', 6] }, tx: 5, ty: 17, solid: line(4, 17, 7, 17), out: 'down',
+		sprites: [{ img: 'mr_brineys_boat', patrol: 'water' }],
+		msg: 'COAST GUARD: Halt! The sea to CINNABAR ISLAND is rough since the volcano blew. Come back with 6 KANTO BADGES. MISTY in CERULEAN CITY could make a swimmer of you!' }],
+	// After BLAINE: BLUE's door
+	MAP_JOHKANTO_VIRIDIAN_CITY: [{ id: 'x_viridian', cond: { regionBadges: ['JOHKANTO', 7] }, tx: 32, ty: 8, out: 'up',
+		sprites: [{ img: 'gym_guy', tx: 32, ty: 8 }],
+		msg: 'GYM GUIDE: Yo! BLUE takes on nobody with fewer than 7 KANTO BADGES. BLAINE moved his GYM to the SEAFOAM ISLANDS, out at sea by CINNABAR. Start there!' }],
+};
+
+// The gyms of the two regions that keep their own count, in the order their guards hold (the owner, 2026-12-29), which in
+// JOHKANTO is not the order of the badge case: [leader, town, badge]
+export const GYM_LINE = {
+	JOHKANTO: [
+		['SABRINA', 'SAFFRON CITY', 'marsh'], ['JANINE', 'FUCHSIA CITY', 'soul'], ['LT. SURGE', 'VERMILION CITY', 'thunder'],
+		['ERIKA', 'CELADON CITY', 'rainbow'], ['BROCK', 'PEWTER CITY', 'boulder'], ['MISTY', 'CERULEAN CITY', 'cascade'],
+		['BLAINE', 'SEAFOAM ISLANDS', 'volcano'], ['BLUE', 'VIRIDIAN CITY', 'earth'],
+	],
+	SINNOH: [
+		['ROARK', 'OREBURGH CITY', 'coal'], ['GARDENIA', 'ETERNA CITY', 'forest'], ['FANTINA', 'HEARTHOME CITY', 'relic'],
+		['MAYLENE', 'VEILSTONE CITY', 'cobble'], ['WAKE', 'PASTORIA CITY', 'fen'], ['BYRON', 'CANALAVE CITY', 'mine'],
+		['CANDICE', 'SNOWPOINT CITY', 'icicle'], ['VOLKNER', 'SUNYSHORE CITY', 'beacon'],
+	],
 };
 
 // GIVERS[MAP_id] = [{ id, img, tx, ty, item, name, count?, prereq?, onceFlag,
@@ -211,24 +326,49 @@ function neededImages() {
 	for (const arr of Object.values(BLOCKERS)) for (const b of arr) {
 		if (b.sprite?.kind === 'mon') mons.add(b.sprite.img);
 		else if (b.sprite?.img) people.add(b.sprite.img);
+		for (const s of b.sprites || []) people.add(s.img);
 	}
 	for (const arr of Object.values(GIVERS)) for (const g of arr) if (g.img) people.add(g.img);
 	return { people: [...people], mons: [...mons] };
 }
 
+// Is somebody at (px, py) already past the guard on tile (x, y), out where he does not let you go (or on his own line)?
+// Then he is no wall: every step from there leads home.
+const AHEAD = { left: (px, py, x) => px < x, right: (px, py, x) => px > x, up: (px, py, x, y) => py < y, down: (px, py, x, y) => py > y };
+function isPast(b, px, py, x, y) {
+	return !!b.out && (AHEAD[b.out](px, py, x, y) || tilesOf(b).some(([a, c]) => a === px && c === py));
+}
+const FACING_YOU = { left: 'right', right: 'left', up: 'down', down: 'up' };
+const FRAME = { down: 0, up: 1, left: 2, right: 2 };
+// the boat's sheet has a painted ground (its corner's colour) where the people's have none: take it out
+function cutOut(img) {
+	const c = document.createElement('canvas');
+	c.width = img.width; c.height = img.height;
+	const g = c.getContext('2d');
+	g.drawImage(img, 0, 0);
+	const d = g.getImageData(0, 0, c.width, c.height), p = d.data, [r, gr, bl, a] = p;
+	if (!a) return img;
+	for (let i = 0; i < p.length; i += 4) if (p[i] === r && p[i + 1] === gr && p[i + 2] === bl) p[i + 3] = 0;
+	g.putImageData(d, 0, 0);
+	return c;
+}
+
 export class Blockers {
 	constructor(world) {
 		this.world = world;
+		this.player = null;   // (main.js hands it over: a guard with an `out` asks where you stand)
 		this.list = [];    // active blockers on the current map (condition still unmet)
 		this.givers = [];  // givers on the current map
 		this.people = {};
 		this.mons = {};
 	}
 
-	async init() {
+	async init(player = null) {
+		this.player = player;
 		const { people, mons } = neededImages();
 		await Promise.all(people.map(async n => { this.people[n] = await getImage(`data/people/${n}.png`).catch(() => null); }));
 		await Promise.all(mons.map(async n => { this.mons[n] = await getImage(`data/pokemon_ow/${n}.png`).catch(() => null); }));
+		if (this.people.mr_brineys_boat) this.people.mr_brineys_boat = cutOut(this.people.mr_brineys_boat);
 	}
 
 	loadForMap() {
@@ -236,6 +376,8 @@ export class Blockers {
 		setBlockerMap(id);   // HM gates read the region of the map you are on
 		this.list = (BLOCKERS[id] || []).filter(b => !condMet(b.cond)); // present only while unmet
 		this.givers = (GIVERS[id] || []).slice();
+		this.shown = new Map();    // a guard with an `out`: how much of him is to be seen (he steps aside as you come home)
+		this.patrols = new Map();  // a patrol: where along its line it is
 	}
 
 	// A guard on the EDGE of the next map over (Mahogany's GYM GUIDE stands on its
@@ -254,20 +396,28 @@ export class Blockers {
 		const here = curMapId;
 		setBlockerMap(id);   // its conditions read the region of the map it stands on
 		try {
-			return BLOCKERS[id].find(b => !condMet(b.cond) && tilesOf(b).some(([x, y]) => x === hit.lx && y === hit.ly)) || null;
+			const p = this.player, px = p ? hit.lx - (tx - p.tx) : null, py = p ? hit.ly - (ty - p.ty) : null;   // you, as that map counts
+			return BLOCKERS[id].find(b => !condMet(b.cond) && tilesOf(b).some(([x, y]) => x === hit.lx && y === hit.ly)
+				&& !(p && isPast(b, px, py, hit.lx, hit.ly))) || null;
 		} finally { setBlockerMap(here); }
+	}
+
+	// the active blocker of this map that holds a tile against you
+	nearBlocker(tx, ty) {
+		const p = this.player;
+		return this.list.find(b => tilesOf(b).some(([x, y]) => x === tx && y === ty) && !(p && isPast(b, p.tx, p.ty, tx, ty))) || null;
 	}
 
 	// solid if an active blocker (or a giver) covers the tile
 	blocks(tx, ty) {
-		return this.list.some(b => tilesOf(b).some(([x, y]) => x === tx && y === ty))
+		return !!this.nearBlocker(tx, ty)
 			|| this.givers.some(g => g.tx === tx && g.ty === ty)
 			|| !!this.farBlocker(tx, ty);
 	}
 
 	// the blocker occupying a tile (for the face+A / bump message)
 	kindAt(tx, ty) {
-		return this.list.find(b => tilesOf(b).some(([x, y]) => x === tx && y === ty)) || this.farBlocker(tx, ty);
+		return this.nearBlocker(tx, ty) || this.farBlocker(tx, ty);
 	}
 
 	messageAt(tx, ty) { const b = this.kindAt(tx, ty); return b ? refusal(b) : null; }
@@ -284,6 +434,51 @@ export class Blockers {
 		Bag.registerName(g.item, g.name || String(g.item).toUpperCase());
 		Story.setFlag(g.onceFlag);
 		return g.give;
+	}
+
+	// The guards made of several people, and the patrols, for the loop to draw among everybody else in y order
+	sprites(now = performance.now()) {
+		const dt = Math.min(0.1, Math.max(0, (now - (this.drawnAt ?? now)) / 1000)), p = this.player, out = [];
+		this.drawnAt = now;
+		for (const b of this.list) {
+			if (!b.sprites) continue;
+			// coming home you walk through his line: he is gone by the time you get to it, and back behind you
+			const near = !!p && !!b.out && tilesOf(b).some(([x, y]) => isPast(b, p.tx, p.ty, x, y) && Math.max(Math.abs(p.tx - x), Math.abs(p.ty - y)) <= 2);
+			const was = this.shown.get(b.id), alpha = was == null ? (near ? 0 : 1) : Math.max(0, Math.min(1, was + (near ? -dt : dt) * 6));
+			this.shown.set(b.id, alpha);
+			b.sprites.forEach((s, i) => {
+				const img = this.people[s.img];
+				if (!img) return;
+				const at = s.patrol ? this.patrolAt(b, s, i, dt) : { x: s.tx, y: s.ty };
+				if (!at || !alpha) return;
+				const face = s.face || FACING_YOU[b.out] || 'down', small = img.height === 16, w = small ? 16 : s.img === 'mr_brineys_boat' ? 32 : 16, h = small ? 16 : 32;
+				const frame = small ? 0 : FRAME[face];
+				// (the boat is two tiles wide and lies half a tile further out than the line it guards)
+				const [ox, oy] = w === 32 ? { left: [-8, 0], right: [8, 0], up: [0, -8], down: [0, 8] }[b.out] : [0, 0];
+				const x = Math.round(at.x * META + (META - w) / 2 + ox), y = Math.round(at.y * META + META - h + oy + (w === 32 ? 8 : 0));
+				out.push({ py: at.y * META, draw: (ctx, camX, camY) => {
+					ctx.save();
+					ctx.globalAlpha *= alpha;
+					ctx.translate(x - camX, y - camY);
+					if (face === 'right' && !small) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+					ctx.drawImage(img, frame * w, 0, w, h, 0, 0, w, h);
+					ctx.restore();
+				} });
+			});
+		}
+		return out;
+	}
+
+	// a patrol keeps abreast of you along its line, on the tiles it can be on
+	patrolAt(b, s, i, dt) {
+		const along = b.out === 'left' || b.out === 'right' ? 1 : 0, key = b.id + ':' + i, you = this.player ? [this.player.tx, this.player.ty][along] : 0;
+		let st = this.patrols.get(key);
+		if (!st) this.patrols.set(key, st = { tiles: tilesOf(b).filter(([x, y]) => s.patrol === 'water' ? this.world.isSurfable(x, y) : this.world.isPassable(x, y) && !this.world.isSurfable(x, y)), pos: null });
+		if (!st.tiles.length) return null;
+		const goal = st.tiles.reduce((best, t) => Math.abs(t[along] - you) < Math.abs(best[along] - you) ? t : best)[along];
+		st.pos = st.pos == null ? goal : st.pos + Math.max(-dt * 9, Math.min(dt * 9, goal - st.pos));
+		const [x, y] = st.tiles[0];
+		return along ? { x, y: st.pos } : { x: st.pos, y };
 	}
 
 	draw(ctx, camX, camY) {
@@ -315,8 +510,8 @@ export class Blockers {
 // false and could not tell why (bug:1794357919392: Kanto 8, Johto 8, Hoenn 7 at the
 // Route 22 officer). When the guard's own region is already there and only the
 // other regions lag, the guard says what is really required, in his own voice.
-// The guard's region is the table's (k_/j_/h_), never `magepunk_region`.
-const REGION_OF_ID = { k: 'KANTO', j: 'JOHTO', h: 'HOENN' };
+// The guard's region is the table's (k_/j_/h_/s_, x_ for JOHKANTO), never `magepunk_region`.
+const REGION_OF_ID = { k: 'KANTO', j: 'JOHTO', h: 'HOENN', s: 'SINNOH', x: 'JOHKANTO' };
 export function blockerRegion(b) { return REGION_OF_ID[String(b && b.id || '').split('_')[0]] || null; }
 // the tier a cond waits on (0 = none), and whether everything else in it already holds
 function tierNeed(cond) {
@@ -326,9 +521,20 @@ function tierNeed(cond) {
 	return 0;
 }
 function restMet(cond) { return !cond.all || cond.all.every(c => c.badge != null || condMet(c)); }
+// A guard with an `out` sends you to the gym his count stands for. A save that took its gyms out of turn may have won
+// that one already and still be short: then he names the first it has not won.
+const countNeed = cond => cond.badge ?? cond.regionBadges?.[1] ?? Math.max(0, ...(cond.any || []).map(countNeed));
+function wonAlready(b, rk) {
+	const need = b.out && rk ? countNeed(b.cond) : 0, held = need ? Badges.count(rk) : 0;
+	const gyms = need ? GYM_LINE[rk] || GYMS[rk].map((g, i) => [g.leader, g.town, Badges.list(rk)[i].id]) : [];
+	if (held >= need || !Badges.has(rk, gyms[need - 1][2])) return null;
+	const [leader, town] = gyms.find(([, , id]) => !Badges.has(rk, id)), badges = rk === 'JOHKANTO' ? 'KANTO BADGES' : 'badges';
+	return `${b.msg.split(':')[0]}: You need ${need} ${badges} to pass here, and you hold ${held}. ${leader}’s GYM in ${town} is still waiting for you!`;
+}
 export function refusal(b) {
 	if (!b) return null;
-	const need = tierNeed(b.cond), rk = blockerRegion(b);
+	const need = tierNeed(b.cond), rk = blockerRegion(b), other = wonAlready(b, rk);
+	if (other) return other;
 	if (!need || !rk || globalTier() >= need || Badges.count(rk) < need || !restMet(b.cond)) return b.msg;
 	const towns = laggingRegions().filter(r => r !== rk).map(r => nextGym(r)?.town).filter(Boolean);
 	const who = /^([A-Z][A-Z .’']*):/.exec(b.msg || '');

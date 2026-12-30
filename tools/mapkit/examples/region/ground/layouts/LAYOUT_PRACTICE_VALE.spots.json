@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PRACTICE_VALE","spots":{"crossing":[13,11],"town-sign":[10,9]},"doors":{"cottage-door":{"at":[[7,9]],"from":"up"},"smithy-door":{"at":[[20,9]],"from":"up"}},"areas":{"yard":[4,14,7,17]},"edges":{"north":{"from":12,"to":15}}}

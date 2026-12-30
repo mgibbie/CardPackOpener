@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PRACTICE_CENTER","spots":{"nurse":[7,2],"counter":[6,4],"pc":[10,2]},"doors":{"mat":{"at":[[6,8],[7,8]],"from":"down"},"escalator":{"at":[[1,6]],"from":"up"}},"areas":{},"edges":{}}

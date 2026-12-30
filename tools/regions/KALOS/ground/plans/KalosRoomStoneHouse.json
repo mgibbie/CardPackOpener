@@ -1,0 +1,37 @@
+{
+ "name": "KalosRoomStoneHouse",
+ "about": "A tall old house of stone: copper pans over the fire, one long laid table for the whole household, a chair drawn up to the books",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "plan": [
+  "SSSSSSSSSS",
+  "SSSSSSSSSS",
+  "ssssssssss",
+  "ssssssssss",
+  "ssssssssss",
+  "ssssssssss",
+  "ssssssssss",
+  "ssssssssss",
+  "ssssssssss"
+ ],
+ "stamps": [
+  {"what": "small window on stone", "x": 0, "y": 0},
+  {"what": "copper pans", "x": 1, "y": 0},
+  {"what": "kitchen on stone", "x": 1, "y": 1},
+  {"what": "hearth", "x": 4, "y": 0},
+  {"what": "small window on stone", "x": 7, "y": 0},
+  {"what": "bookcase on stone", "x": 8, "y": 0},
+  {"what": "long table", "x": 3, "y": 5},
+  {"what": "chair, faces right on stone", "x": 2, "y": 5},
+  {"what": "chair, faces right on stone", "x": 2, "y": 6},
+  {"what": "chair, faces left on stone", "x": 7, "y": 6},
+  {"what": "chair, faces left on stone", "x": 8, "y": 3},
+  {"what": "plant on stone", "x": 9, "y": 6},
+  {"what": "mat", "x": 4, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 3, "y": 3, "who": "WOMAN_4", "faces": "up"},
+  {"x": 7, "y": 5, "who": "LITTLE_BOY", "faces": "left"}
+ ],
+ "marks": {"cook": [3, 3], "child": [7, 5], "hearth": [5, 3], "books": [8, 2], "table-end": [2, 5]}
+}

@@ -1,0 +1,118 @@
+{
+ "name": "KalosRoute21",
+ "about": "the last flowers before the League's wall: the road winds through beds of red and orange blossom, climbs stone steps and ends at a gate house under a cliff five storeys high",
+ "kind": "route",
+ "sheet": ["hoenn", "KalosWood"],
+ "moves": ["surf", "cut", "strength"],
+ "like": "Route123",
+ "shelves": [
+  {"points": [[0, 0], [0, 20], [7, 20], [7, 22], [20, 22], [20, 19], [26, 19], [26, 13], [24, 13], [24, 7], [27, 7], [27, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 12], [11, 12], [11, 10], [16, 10], [16, 8], [19, 8], [19, 5], [23, 5], [23, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 11], [10, 11], [10, 9], [15, 9], [15, 7], [18, 7], [18, 4], [22, 4], [22, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 5], [12, 5], [12, 2], [17, 2], [17, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 4], [11, 4], [11, 1], [16, 1], [16, 0]], "narrow": true}
+ ],
+ "stamps": [
+  {"what": "log house", "door": [6, 16], "name": "victory-road-gate"},
+  {"what": "great stone", "x": 1, "y": 15},
+  {"what": "great stone", "x": 9, "y": 14},
+  {"what": "small stone", "x": 11, "y": 20},
+  {"what": "small stone", "x": 16, "y": 20},
+  {"what": "boulder", "x": 28, "y": 5},
+  {"what": "boulder", "x": 30, "y": 5},
+  {"what": "log house", "door": [52, 8], "name": "draco-tutors-house-door"},
+  {"what": "small rock", "x": 54, "y": 20},
+  {"what": "boulder", "x": 27, "y": 27},
+  {"what": "boulder", "x": 27, "y": 29},
+  {"what": "boulder", "x": 21, "y": 27},
+  {"what": "boulder", "x": 21, "y": 31},
+  {"what": "boulder", "x": 21, "y": 34},
+  {"what": "boulder", "x": 14, "y": 31},
+  {"what": "boulder", "x": 12, "y": 32}
+ ],
+ "exits": [
+  {"side": "right", "from": 16, "to": 19}
+ ],
+ "trainers": [
+  {"x": 13, "y": 19, "who": "EXPERT_F", "faces": "right", "sees": 3},
+  {"x": 38, "y": 31, "who": "EXPERT_M", "faces": "up", "sees": 3},
+  {"x": 17, "y": 31, "who": "SINNOH_ACE_TRAINER_M", "faces": "right", "sees": 2},
+  {"x": 52, "y": 18, "who": "COOLTRAINER_F", "faces": "right", "sees": 4},
+  {"x": 37, "y": 21, "who": "SINNOH_ACE_TRAINER_F", "faces": "right", "sees": 3},
+  {"x": 37, "y": 22, "who": "SINNOH_ACE_TRAINER_M", "faces": "right", "sees": 3}
+ ],
+ "signs": [
+  {"x": 17, "y": 18, "board": "wooden sign", "name": "victory-road-sign"},
+  {"x": 48, "y": 15, "board": "wooden sign", "name": "route-sign"}
+ ],
+ "items": [
+  {"x": 29, "y": 9, "item": "REPEAT_BALL"},
+  {"x": 48, "y": 32, "item": "INSECT_PLATE"},
+  {"x": 41, "y": 33, "item": "TM22"},
+  {"x": 3, "y": 30, "item": "ELIXIR"},
+  {"x": 3, "y": 36, "item": "PP_UP"}
+ ],
+ "blocks": [
+  {"x": 29, "y": 5, "what": "cut"},
+  {"x": 27, "y": 28, "what": "strength"},
+  {"x": 21, "y": 28, "what": "strength"},
+  {"x": 21, "y": 29, "what": "strength"},
+  {"x": 21, "y": 30, "what": "strength"},
+  {"x": 21, "y": 32, "what": "strength"},
+  {"x": 21, "y": 33, "what": "strength"},
+  {"x": 13, "y": 31, "what": "strength"},
+  {"x": 13, "y": 32, "what": "strength"},
+  {"x": 7, "y": 31, "what": "strength"},
+  {"x": 7, "y": 36, "what": "cut"}
+ ],
+ "berries": [
+  {"x": 29, "y": 3}
+ ],
+ "hidden": [
+  {"x": 55, "y": 12, "item": "GUARD_SPEC"},
+  {"x": 47, "y": 9, "item": "PEARL_STRING"}
+ ],
+ "marks": {"veteran-trisha": [13, 19], "repeat-ball": [29, 9], "figy-tree": [29, 3], "hidden-guard-spec": [55, 12], "hidden-pearl-string": [47, 9], "insect-plate": [48, 32], "tm22": [41, 33], "veteran-louis": [38, 31], "ace-trainer-evan": [17, 31], "elixir": [3, 30], "pp-up": [3, 36], "ace-trainer-mireille": [52, 18], "ace-duo-elina": [37, 21], "ace-duo-sean": [37, 22]},
+ "plan": [
+  "mmmmmmmmmmmmmmmmmm..TT......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "mmmmmmmmmmmmmmmmmmTTTT......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "mmmmmmmmmmmmmmmmmmTT....TTTT........uuuuu...TTTTTT....TTTTTT",
+  "mmmmmmmmmmmmm...........TTTT......uuuuuuuuu.TTTTTT....TTTTTT",
+  "mmmmmmmmmmmmm..TT..mmmm.TTTT.....uuuuuuuuuuu..TT........TTTT",
+  "mmmmmmmmmmmmTT.TT..mmmTTTTTT....uuuuu..uuuuuTTTT..f.....TTTT",
+  "..........TTTT........TT.......uuuuu.TT.uuuuTTTT.ff....fTTTT",
+  ".TT.......TT....mmm.TT......ff.uuuuu.TT..uu...TT.f.....fTTTT",
+  ".TT..TT.ff......mmm.TT....TTfffuuuuuu...uu.....RR.......TTTT",
+  "...ffTT....mmmmm......TT..TTf...uuuuuuuuuu.....RR..1111.TTTT",
+  "...........mmmmm.,,,,.TT..TT.....uuuuuuuu..TT.RRR.11111...TT",
+  "mmmmmmmmmmm.....,,,,,,....TT......uuuuu..TTTT..RR11111RR..TT",
+  "mmmmmmmmmmm.....TTTT,.....TTTTTT.......TTTTTTTT..1111.RRTTTT",
+  ".............ff.TTTT..TT..TTTTTT...TTTTTT..TTTT..111.RRRTTTT",
+  "............ffff..TT..TT..TTTTTT.TTTTTT.......ff..11.lll..TT",
+  "............fff...TT,,TTTTTTTTTT.TT...,,,,...ff...111lll..TT",
+  "..............TT...,,,TTTTTTTTTT....,,,,,,,......sssssssssss",
+  "ff...ssssss...TT...,TTTTTTTTTTTT..,,,,,,,,,,..ssssssssssssss",
+  "ff..ssssssssssssss..TTTTTT..TT...,,,,,,....sssssssssssssssss",
+  "ffffssssssssssssss.........,TT,..,,,,...ssssssssssssssssssss",
+  ".....sssssssssssss.........,,,,,....ssssssssssssssss....TTTT",
+  "TT..TT......ssssss..........,,,,sssssssssssssss...RRR...TTTT",
+  "TTTTTT.......SS.........ssss,,sssssssssss.....RRRR......TTTT",
+  "..TT..TTTT..sssssssssssssssssssssssss.....RRRRRRR.......TTTT",
+  "TT..TTTTTT..ssssssssssssssssssssTTTT.fff.RRRRRRR.uuuuu..TTTT",
+  "TTTTTTTT..TTTTTTTTTTTTTTTTTT.===TTTT.ff.RRRRfnfuuuuuuuu.TTTT",
+  "TTTT..TT..TTTTTTTTTTTTTTTTTT..,,,...TTTTRRRffnuuuuuuuuuuTTTT",
+  "TT....TT.....TT...1111111....,,,,,..TTTTRRfffnuuuuuuuuuuTTTT",
+  "TT....TT.fff.TT.1111111111...,,,,,..........TT..uuuuuuuuTTTT",
+  "TTfffTT.ffffTT.111111111111..,,,,,,.......TTTT..uuuuuuu.TTTT",
+  "TTff.TT.fff.TT.111111111111..,,,,,...dddddTTTT....uuuu.fTTTT",
+  "TT......TT.....11111111111TT..,,,...ddddddTTTT....,,,,,fTTTT",
+  "TT..TTTTTT......1111111111TT.......dddddddTTTT...,,,,,,.TTTT",
+  "TT..TTTT........111111111.TT...fff.ddddddd..TT...,,,,,,,TTTT",
+  "TT.RRR.n.f..TTTTTTTT,111..TTTTTTTTTTTTTTTT.TTTTTT.,,,,TTTTTT",
+  "TT.RR..nff..TTTTTTTT,.....TTTTTTTTTTTTTTTT.TTTTTT..,,,TTTTTT",
+  "TT.......fTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

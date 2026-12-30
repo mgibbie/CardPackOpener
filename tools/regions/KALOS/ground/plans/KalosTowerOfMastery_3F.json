@@ -1,0 +1,57 @@
+{
+ "name": "KalosTowerOfMastery_3F",
+ "about": "A mat with the ball of the masters woven in it, cushions round it: here they kneel, and the skaters learn to sit still",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosTower",
+  "Building"
+ ],
+ "like": "LilycoveCity_ContestLobby",
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {"what": "wall comes round, left", "x": 0, "y": 0},
+  {"what": "front comes round, left", "x": 0, "y": 10},
+  {"what": "wall comes round, right", "x": 14, "y": 0},
+  {"what": "front comes round, right", "x": 14, "y": 10},
+  {"what": "ramp down", "door": [4, 2], "name": "ramp-down"},
+  {"what": "ramp up", "door": [12, 2], "name": "ramp-up"},
+  {"what": "banner", "x": 7, "y": 1},
+  {"what": "torch", "x": 6, "y": 1},
+  {"what": "torch", "x": 9, "y": 1},
+  {"what": "mat of the masters", "x": 6, "y": 5},
+  {"what": "cushion", "x": 5, "y": 5},
+  {"what": "cushion", "x": 5, "y": 8},
+  {"what": "cushion", "x": 11, "y": 5},
+  {"what": "cushion", "x": 11, "y": 8},
+  {"what": "cushion", "x": 7, "y": 10},
+  {"what": "cushion", "x": 9, "y": 10},
+  {"what": "column", "x": 3, "y": 4},
+  {"what": "column", "x": 13, "y": 4},
+  {"what": "stone lantern", "x": 2, "y": 9},
+  {"what": "stone lantern", "x": 14, "y": 9}
+ ],
+ "people": [
+  {"x": 8, "y": 4, "who": "OLD_MAN", "faces": "down"},
+  {"x": 4, "y": 7, "who": "BLACK_BELT", "faces": "right"},
+  {"x": 12, "y": 7, "who": "RUNNING_TRIATHLETE_F", "faces": "left"}
+ ],
+ "items": [
+  {"x": 8, "y": 11, "item": "TM47"}
+ ],
+ "marks": {"tm47": [8, 11], "master": [8, 4], "kneeling-black-belt": [4, 7], "kneeling-skater": [12, 7]}
+}

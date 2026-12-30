@@ -1,0 +1,33 @@
+{
+ "name": "KalosShabboneauCastle_Bedroom",
+ "about": "The bedchamber of the old castle, and in it a bed far too big for the room",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosKeep", "Building"],
+ "plan": [
+  "BBBBBBBBB",
+  "BBBBBBBBB",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "arrow slit", "x": 1, "y": 0},
+  {"what": "arrow slit", "x": 7, "y": 0},
+  {"what": "giant bed", "x": 2, "y": 2},
+  {"what": "chest on stone", "x": 0, "y": 6},
+  {"what": "candles by the wall on stone", "x": 8, "y": 1},
+  {"what": "candles by the wall on stone", "x": 0, "y": 1},
+  {"what": "wide mat", "x": 3, "y": 8, "name": "mat"},
+  {"what": "tapestry red on stone", "x": 2, "y": 0},
+  {"what": "tapestry red on stone", "x": 5, "y": 0},
+  {"what": "candles on stone", "x": 8, "y": 6}
+ ],
+ "people": [],
+ "marks": {
+  "by-the-bed": [7, 5]
+ }
+}

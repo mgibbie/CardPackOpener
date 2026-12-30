@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_ROOM_NEIGHBOURS","spots":{"parent":[2,3],"by-the-fire":[5,3],"by-the-door":[4,7],"by-the-table":[8,5],"by-the-stairs":[8,3]},"doors":{"stairs":{"at":[[9,1]],"from":"up"},"mat":{"at":[[4,8],[5,8]],"from":"down"}},"areas":{},"edges":{}}

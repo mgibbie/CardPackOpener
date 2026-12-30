@@ -1,0 +1,74 @@
+{
+ "name": "KalosVictoryRoad_OutsideFarEast",
+ "about": "a waterfall four tiles wide comes down beside the last bridge: from the quiet pool above it the river runs under the grey stone and away to the west",
+ "kind": "wild place",
+ "sheet": ["hoenn", "KalosHills"],
+ "moves": ["surf", "waterfall"],
+ "like": "Route114",
+ "shelves": [
+  {"points": [[0, 0], [0, 10], [11, 10], [11, 12], [21, 12], [21, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 9], [12, 9], [12, 11], [21, 11], [21, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 5], [2, 5], [2, 3], [13, 3], [13, 10], [21, 10], [21, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 4], [1, 4], [1, 2], [14, 2], [14, 9], [21, 9], [21, 0]], "narrow": true},
+  {"points": [[16, 0], [16, 1], [21, 1], [21, 0]], "narrow": true},
+  {"points": [[0, 16], [11, 16], [11, 18], [21, 18], [21, 25], [0, 25]], "narrow": true},
+  {"points": [[0, 17], [10, 17], [10, 19], [21, 19], [21, 25], [0, 25]], "narrow": true},
+  {"points": [[0, 18], [4, 18], [4, 22], [0, 22]], "narrow": true},
+  {"points": [[0, 19], [3, 19], [3, 21], [0, 21]], "narrow": true}
+ ],
+ "things": {"stone bridge, north to south": {"ids": [[884, 884, 884, 884], [882, 882, 882, 882], [883, 883, 883, 883], [899, 882, 882, 898], [899, 882, 882, 898], [892, 882, 882, 891], [892, 882, 882, 891], [892, 882, 882, 891], [883, 883, 883, 883], [882, 882, 882, 882], [884, 884, 884, 884]], "solid": [[1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1]], "elevation": [[15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15], [15, 15, 15, 15]]}, "broad waterfall": {"ids": [[187, 179, 179, 188], [185, 185, 185, 185], [185, 185, 185, 185], [185, 185, 185, 185]], "solid": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]}, "deep pool": {"ids": [[161, 161, 161, 161]], "solid": [[0, 0, 0, 0]], "elevation": [[1, 1, 1, 1]], "about": "deep water, so that WATERFALL can be used from it"},
+  "rock in the river": {"ids": [[205]]}},
+ "stamps": [
+  {"what": "deep pool", "x": 16, "y": 13},
+  {"what": "stone bridge, north to south", "x": 5, "y": 8},
+  {"what": "broad waterfall", "x": 16, "y": 9},
+  {"what": "cave mouth", "door": [2, 22], "name": "west-cave"},
+  {"what": "cave mouth", "door": [7, 3], "name": "north-cave"},
+  {"what": "boulder", "x": 12, "y": 21},
+  {"what": "rock in the river", "x": 14, "y": 14},
+  {"what": "rock in the river", "x": 18, "y": 16},
+  {"what": "rock in the river", "x": 2, "y": 14},
+  {"what": "rock in the river", "x": 11, "y": 14}
+ ],
+ "hidden": [
+  {"x": 12, "y": 21, "item": "X_DEFENSE"}
+ ],
+ "items": [
+  {"x": 21, "y": 5, "item": "MAX_ETHER"},
+  {"x": 15, "y": 2, "item": "TM02"}
+ ],
+ "trainers": [
+  {"x": 20, "y": 8, "who": "HIKER", "faces": "up", "sees": 2},
+  {"x": 15, "y": 22, "who": "ARTIST", "faces": "left", "sees": 4},
+  {"x": 4, "y": 6, "who": "SINNOH_ACE_TRAINER_F", "faces": "right", "sees": 4}
+ ],
+ "marks": {"hidden-x-defense": [12, 21], "max-ether": [21, 5], "tm02": [15, 2], "hiker-corwin": [20, 8], "artist-vincent": [15, 22], "ace-trainer-michele": [4, 6], "ambush-1": [13, 22], "ambush-2": [11, 6]},
+ "plan": [
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmm......n",
+  "mmmmmmmmmmmmmmm.uuuu.n",
+  "mm.ff.111.,,,mm.uuuuu.",
+  "mm....111.,,,mmuuuuuu.",
+  "..,,..11111,,mmuuuuuun",
+  "n.,,..11111,,mmuuuuu.n",
+  "n.,,,....11..mm.uuuu..",
+  "mmmmmmmmmSSmmmmmmmmmmm",
+  "mmmmmmmmmSSmmmmmmmmmmm",
+  "...........mmmmmmmmmmm",
+  "uuuu.......mmmmmmmmmmm",
+  "uuuuuuuuuuuuuuuuuuuu..",
+  "uuuuuuuuuuuuuuuuuuuuuu",
+  "uuuuuuuuuuuuuuuuuuuuuu",
+  "mmmmmmmmmmm.uuuuuuuu..",
+  "mmmmmmmmmmmmuuuuuuuu..",
+  "mmmmm.....mmmmmmmmmmmm",
+  "mmmmm.11..mmmmmmmmmmmm",
+  "mmmmm.11.n....,,,,,..n",
+  "mmmmm111.n....,,,,,..n",
+  "mmmmm111........,,,ff.",
+  "..111111.......,,,,ff.",
+  "TT111111..TTTTTTTTTTTT",
+  "TT........TTTTTTTTTTTT"
+ ]
+}

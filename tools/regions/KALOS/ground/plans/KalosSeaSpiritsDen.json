@@ -1,0 +1,41 @@
+{
+ "name": "KalosSeaSpiritsDen",
+ "about": "Sea Spirit's Den: one bare round room in an islet, with a pool at its back that glows though no light reaches it",
+ "kind": "cave",
+ "sheet": ["hoenn", "KalosCrystal"],
+ "plan": [
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCC........CCC",
+  "CCCC...~~~....CCC",
+  "CCCC..~~~~~~..CCC",
+  "CCC...~~~~~~..CCC",
+  "CCC....~~~~...CCC",
+  "CCC...........CCC",
+  "CCC...........CCC",
+  "CCCC.........CCCC",
+  "CCCCC.......CCCCC",
+  "CCCCCCC...CCCCCCC",
+  "CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "door": [8, 12], "name": "mouth"},
+  {"what": "small blue crystal on plain", "x": 4, "y": 5},
+  {"what": "rocks", "x": 12, "y": 9},
+  {"what": "boulder", "x": 4, "y": 10},
+  {"what": "small blue crystal on plain", "x": 12, "y": 5}
+ ],
+ "items": [
+  {"x": 3, "y": 6, "item": "SPLASH_PLATE"}
+ ],
+ "marks": {
+  "splash-plate": [3, 6],
+  "roaming-bird": [8, 9],
+  "bird-seen-from": [8, 11]
+ },
+ "areas": {
+  "round-room": [3, 4, 13, 11]
+ }
+}

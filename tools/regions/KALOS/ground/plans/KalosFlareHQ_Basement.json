@@ -1,0 +1,300 @@
+{
+ "name": "KalosFlareHQ_Basement",
+ "about": "a black hall under the laboratories: cables as thick as trees drain two sleepers side by side, a dry white tree on the left (life) and a red cocoon in the great root on the right (death)",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosLysandre",
+  "Building"
+ ],
+ "plan": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kDDDDDDDDDDDDDDDDDDDDDDDDDDDDk",
+  "kDDDDDDDDDDDDDDDDDDDDDDDDDDDDk",
+  "k____________________________k",
+  "k______________~~______~~____k",
+  "k______________~________~____k",
+  "k______________~________~~~~~k",
+  "k~~~~~~~______~~________~____k",
+  "k______~________________~____k",
+  "k______~_cccc_____cccc__~____k",
+  "k______~cccccc___cccccc_~____k",
+  "k______~cccccc___cccccc_~____k",
+  "kkk____~_cccc_____cccc__~____k",
+  "kkk____~____________kkkkk____k",
+  "kDD____kkkk_________kkkkk____k",
+  "kDD____kkkk_________DDDDD____k",
+  "k______DDDD_________DDDDD____k",
+  "k______DDDD_____________p____k",
+  "k_______________________p____k",
+  "k_______________________p____k",
+  "k_______________________p____k",
+  "kkkkkkkkkkkkkkkkk_______p____k",
+  "kDDDDDDDDDDDDDDDD_______p____k",
+  "kDDDDDDDDDDDDDDDD_______p____k",
+  "k_______________________pppppk",
+  "k____________________________k",
+  "k____________________________k",
+  "k____________________________k",
+  "k____________________________k",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "stamps": [
+  {"what": "white tree", "x": 8, "y": 1, "name": "tree"},
+  {
+   "what": "root and the sleeper, red",
+   "x": 17,
+   "y": 1,
+   "name": "root"
+  },
+  {
+   "what": "stairs up",
+   "x": 3,
+   "y": 22,
+   "name": "stairs-up"
+  },
+  {
+   "what": "great machine",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "tube of red light",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "what": "stack of boxes",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "great machine",
+   "x": 26,
+   "y": 1
+  },
+  {
+   "what": "tube of blue light",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "what": "cupboard with drawers",
+   "x": 28,
+   "y": 1
+  },
+  {
+   "what": "table with a laptop",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "what": "stool",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "what": "cupboard with dials",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "what": "cupboard with slots",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "what": "red button",
+   "x": 25,
+   "y": 9
+  },
+  {
+   "what": "stool",
+   "x": 25,
+   "y": 11
+  },
+  {
+   "what": "stack of boxes",
+   "x": 28,
+   "y": 8
+  },
+  {
+   "what": "drawing table",
+   "x": 26,
+   "y": 12
+  },
+  {
+   "what": "screens over a desk",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "what": "great machine",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "what": "screens over a desk",
+   "x": 11,
+   "y": 22
+  },
+  {
+   "what": "tube of red light",
+   "x": 8,
+   "y": 22
+  },
+  {
+   "what": "tube of blue light",
+   "x": 14,
+   "y": 22
+  },
+  {
+   "what": "cupboard with dials",
+   "x": 6,
+   "y": 22
+  },
+  {
+   "what": "cupboard with slots",
+   "x": 7,
+   "y": 22
+  },
+  {
+   "what": "table with a laptop",
+   "x": 10,
+   "y": 26
+  },
+  {
+   "what": "stool",
+   "x": 12,
+   "y": 27
+  },
+  {
+   "what": "stack of boxes",
+   "x": 1,
+   "y": 27
+  },
+  {
+   "what": "stack of boxes",
+   "x": 2,
+   "y": 27
+  },
+  {
+   "what": "stack of boxes",
+   "x": 1,
+   "y": 25
+  },
+  {
+   "what": "drawing table",
+   "x": 19,
+   "y": 25
+  },
+  {
+   "what": "stool",
+   "x": 21,
+   "y": 26
+  },
+  {
+   "what": "stack of boxes",
+   "x": 28,
+   "y": 27
+  },
+  {
+   "what": "stack of boxes",
+   "x": 27,
+   "y": 27
+  },
+  {
+   "what": "stool",
+   "x": 22,
+   "y": 18
+  }
+ ],
+ "people": [
+  {
+   "x": 16,
+   "y": 25,
+   "who": "WOMAN_4",
+   "faces": "left"
+  },
+  {
+   "x": 22,
+   "y": 21,
+   "who": "WOMAN_5",
+   "faces": "down"
+  },
+  {
+   "x": 13,
+   "y": 19,
+   "who": "SINNOH_SCIENTIST_F",
+   "faces": "right"
+  },
+  {
+   "x": 14,
+   "y": 15,
+   "who": "WOMAN_1",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "xerneas": [10, 9],
+  "yveltal": [19, 9],
+  "admin-1": [
+   16,
+   25
+  ],
+  "admin-2": [
+   22,
+   21
+  ],
+  "admin-3": [
+   13,
+   19
+  ],
+  "admin-4": [
+   14,
+   15
+  ],
+  "player": [
+   15,
+   11
+  ],
+  "lysandre": [
+   15,
+   13
+  ],
+  "rival": [
+   14,
+   11
+  ],
+  "arrival": [
+   4,
+   24
+  ],
+  "weapon-panel": [
+   15,
+   8
+  ]
+ },
+ "areas": {
+  "to-xerneas": [8, 8, 13, 12],
+  "to-yveltal": [17, 8, 22, 12],
+  "before-the-root": [
+   14,
+   8,
+   16,
+   13
+  ],
+  "hall-gate": [
+   11,
+   14,
+   19,
+   17
+  ],
+  "east-gap": [
+   17,
+   20,
+   24,
+   24
+  ]
+ }
+}

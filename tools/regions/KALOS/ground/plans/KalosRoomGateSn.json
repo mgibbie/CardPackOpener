@@ -1,0 +1,40 @@
+{
+ "name": "KalosRoomGateSn",
+ "about": "A gate house: a guard behind a long counter, a green board that shows the weather on the road, a glass table by the window",
+ "kind": "gate",
+ "sheet": ["sinnoh", "Pasos", "Building"],
+ "things": {
+  "counter": {"ids": [[576, 577, 577, 577, 578]], "solid": [[1, 1, 1, 1, 1]]},
+  "long counter": {"ids": [[521], [529], [529], [529], [529], [537]], "solid": [[1], [1], [1], [1], [1], [1]]},
+  "weather board": {"ids": [[586, 587], [594, 595], [602, 603]], "solid": [[1, 1], [1, 1], [1, 1]]}
+ },
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "....rrr....",
+  "....rrr....",
+  "....rrr....",
+  "....rrr....",
+  "....rrr....",
+  "....rrr....",
+  "...........",
+  "XXXXXXXXXXX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 4, "y": 8, "name": "south"},
+  {"what": "doorway", "x": 4, "y": 0, "name": "north"},
+  {"what": "long counter", "x": 8, "y": 1, "name": "counter"},
+  {"what": "weather board", "x": 2, "y": 0, "name": "weather-board"},
+  {"what": "window, left", "x": 0, "y": 0},
+  {"what": "window, right", "x": 9, "y": 0},
+  {"what": "glass table", "x": 1, "y": 5},
+  {"what": "chairs, back to back", "x": 1, "y": 7},
+  {"what": "plant on the left", "x": 0, "y": 2},
+  {"what": "plant on the right", "x": 10, "y": 7}
+ ],
+ "people": [
+  {"x": 9, "y": 4, "who": "SINNOH_POLICEMAN", "faces": "left"}
+ ],
+ "areas": {"way": [4, 2, 6, 8]},
+ "marks": {"guard": [9, 4], "counter-front": [7, 4], "before-the-board": [2, 3], "bonding": [2, 4], "traveller": [3, 6], "middle": [5, 5]}
+}

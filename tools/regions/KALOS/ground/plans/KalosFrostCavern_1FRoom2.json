@@ -1,0 +1,270 @@
+{
+ "name": "KalosFrostCavern_1FRoom2",
+ "about": "a small still room at the end of the dark water: the ice rock stands glowing on a white step above a pool that never moves",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "Cave"
+ ],
+ "colour": "ice",
+ "like": "ShoalCave_LowTideIceRoom",
+ "map": {
+  "border": [
+   [
+    897,
+    897
+   ],
+   [
+    897,
+    897
+   ]
+  ]
+ },
+ "things": {
+  "ice ladder up": {
+   "ids": [
+    [
+     887
+    ],
+    [
+     895
+    ]
+   ],
+   "solid": [
+    [
+     1
+    ],
+    [
+     0
+    ]
+   ],
+   "door": [
+    0,
+    1
+   ]
+  },
+  "ice rock": {
+   "ids": [
+    [
+     632
+    ]
+   ],
+   "solid": [
+    [
+     1
+    ]
+   ]
+  },
+  "hanging ice": {
+   "ids": [
+    [
+     894
+    ]
+   ],
+   "solid": [
+    [
+     1
+    ]
+   ]
+  },
+  "still water": {
+   "ids": [
+    [
+     null,
+     null,
+     null,
+     659,
+     659,
+     659,
+     null
+    ],
+    [
+     null,
+     659,
+     659,
+     659,
+     null,
+     659,
+     659
+    ],
+    [
+     659,
+     659,
+     null,
+     null,
+     null,
+     659,
+     659
+    ],
+    [
+     659,
+     659,
+     null,
+     null,
+     659,
+     659,
+     null
+    ],
+    [
+     null,
+     659,
+     659,
+     659,
+     659,
+     null,
+     null
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCo...o.CCCCCC",
+  "CCCCCC.o....oo.CCCCC",
+  "CCCCCC.o.......CCCCC",
+  "CCC.......SS....CCCC",
+  "CCC...........o.CCCC",
+  "CCC.....o..qqq..CCCC",
+  "CCC.o....qqqqqq..CCC",
+  "CCCo....qqqqqqq..CCC",
+  "CCCC..ooqqqqqq.oCCCC",
+  "CCCC..o..qqqq...CCCC",
+  "CCCCC.....CCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    8,
+    6
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    15,
+    2
+   ]
+  ]
+ ],
+ "stamps": [
+  {
+   "what": "still water",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "what": "ice ladder up",
+   "door": [
+    5,
+    8
+   ],
+   "name": "water-way"
+  },
+  {
+   "what": "ice rock",
+   "x": 10,
+   "y": 3
+  }
+ ],
+ "items": [
+  {
+   "x": 15,
+   "y": 8,
+   "item": "ICY_ROCK"
+  }
+ ],
+ "marks": {
+  "ice-rock": [
+   10,
+   3
+  ],
+  "ice-rock-front": [
+   10,
+   4
+  ],
+  "icy-rock": [
+   15,
+   8
+  ]
+ },
+ "areas": {
+  "near-ice-rock": [
+   8,
+   3,
+   12,
+   5
+  ]
+ }
+}

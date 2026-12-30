@@ -1,0 +1,49 @@
+{
+ "name": "KalosSantaluneCity_School",
+ "about": "A classroom: one long blackboard between tall windows with the teacher's desk before it, two green type charts on the wall, eight single desks in a wide bow",
+ "kind": "hall",
+ "sheet": ["hoenn", "PokemonSchool", "Building"],
+ "things": {
+  "whole teacher's desk": {"ids": [[540, 541], [548, 549]], "solid": [[1, 1], [1, 1]]},
+  "type chart": {"ids": [[522]], "solid": [[1]]}
+ },
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "wwwwwwwwwwwww",
+  "vvvvvvvvvvvvv",
+  "uuuuuuuuuuuuu",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "tall window", "x": 1, "y": 0},
+  {"what": "tall window", "x": 10, "y": 0},
+  {"what": "blackboard", "x": 4, "y": 0},
+  {"what": "light switch", "x": 3, "y": 1},
+  {"what": "whole teacher's desk", "x": 5, "y": 3, "name": "teacher-table"},
+  {"what": "type chart", "x": 8, "y": 1, "name": "type-chart"},
+  {"what": "type chart", "x": 9, "y": 1},
+  {"what": "mat", "x": 6, "y": 10, "name": "mat"},
+  {"what": "desk", "x": 1, "y": 5, "name": "desk-1"},
+  {"what": "desk with a book", "x": 3, "y": 6, "name": "desk-2"},
+  {"what": "desk", "x": 9, "y": 6, "name": "desk-3"},
+  {"what": "desk", "x": 11, "y": 5, "name": "desk-4"},
+  {"what": "desk, its chair pushed over", "x": 1, "y": 8, "name": "desk-5"},
+  {"what": "desk", "x": 4, "y": 8, "name": "desk-6"},
+  {"what": "desk", "x": 8, "y": 8, "name": "desk-7"},
+  {"what": "desk", "x": 11, "y": 8, "name": "desk-8"}
+ ],
+ "people": [
+  {"x": 7, "y": 4, "who": "MAN_3", "faces": "down"},
+  {"x": 3, "y": 7, "who": "SCHOOL_KID_M", "faces": "up"},
+  {"x": 9, "y": 7, "who": "GIRL_1", "faces": "up"},
+  {"x": 11, "y": 9, "who": "LITTLE_BOY", "faces": "up"},
+  {"x": 4, "y": 9, "who": "LITTLE_GIRL", "faces": "up"}
+ ],
+ "marks": {"teacher": [7, 4], "board-front": [4, 4], "type-chart-front": [8, 3], "pupil-1": [3, 7], "pupil-2": [9, 7], "pupil-3": [11, 9], "pupil-4": [4, 9], "by-the-door": [8, 10]}
+}

@@ -1,0 +1,35 @@
+{
+ "name": "KalosRoomNeighbours",
+ "about": "A house next door: a long table always laid for guests with two chairs pulled out for them, a fire on the back wall between two small windows, the stairs beside it, a desk with a computer on the right",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "plan": [
+  "BBBBBBBBBBB",
+  "BBBBBBBBBBB",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "kitchen on timber", "x": 0, "y": 1},
+  {"what": "small window", "x": 3, "y": 0},
+  {"what": "hearth on timber", "x": 4, "y": 0},
+  {"what": "stairs up on timber", "x": 8, "y": 0, "name": "stairs"},
+  {"what": "small window", "x": 7, "y": 0},
+  {"what": "long table on timber", "x": 3, "y": 4},
+  {"what": "chair, faces right on timber", "x": 2, "y": 4},
+  {"what": "chair, faces right on timber", "x": 1, "y": 5},
+  {"what": "chair, faces left on timber", "x": 7, "y": 5},
+  {"what": "chair, faces left on timber", "x": 8, "y": 4},
+  {"what": "desk with a computer", "x": 9, "y": 6},
+  {"what": "mat", "x": 4, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 2, "y": 3, "who": "WOMAN_5", "faces": "up"}
+ ],
+ "marks": {"parent": [2, 3], "by-the-fire": [5, 3], "by-the-door": [4, 7], "by-the-table": [8, 5], "by-the-stairs": [8, 3]}
+}

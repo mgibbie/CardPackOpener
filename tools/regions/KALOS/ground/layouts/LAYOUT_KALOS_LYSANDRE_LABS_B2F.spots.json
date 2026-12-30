@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_LYSANDRE_LABS_B2F","spots":{"az":[3,13],"player-stop":[6,13],"lysandre":[7,13],"az-out":[6,15],"cell-gate":[5,14],"arrival":[8,3],"lysandre-leaves":[8,4],"guard":[12,14]},"doors":{"lift":{"at":[[8,2]],"from":"up"},"stairs-down":{"at":[[13,18]],"from":"up"}},"areas":{"before-the-cell":[6,12,10,14]},"edges":{}}

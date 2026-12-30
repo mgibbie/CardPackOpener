@@ -140,6 +140,8 @@ export function applyMapFixups(label, { boot = false } = {}) {
 	hillPrepFloor(label); // must precede npcs.loadForMap — it injects the guards
 	try { reconcileMirageFossils(); } catch (e) { console.warn('[mirage] fossil carry-over failed', e); }
 }
+/** What the place you stand in is called (`title`: its own name, without its region's). */
+export const placeName = () => (world.current?.map ? areaTitle(world.current.map) : '') || '';
 export async function refreshMapContent(label, fell = false) {
 	await syncRegionToMap(world.current.name);   // before anything below reads the region
 	setFlashLevel(0);   // a dark gym's own dark stays in the gym (its ON_TRANSITION sets it again)
@@ -168,11 +170,11 @@ export async function refreshMapContent(label, fell = false) {
 	noteOutdoor();
 	if (world.current.map._spawn) noteHealPoint();   // UNOVA's rule: walking into a CENTER is enough to wake up there
 	await loadMapScripts(world.current.name);
-	hud.textContent = world.current.map.name || label;
+	hud.textContent = placeName() || label;
 	// classic sliding area-name banner on entering a new OUTDOOR area (not buildings)
-	if (world.current.map.map_type !== 'MAP_TYPE_INDOOR' && !world.current.map.indoor) showAreaBanner(areaTitle(world.current.map));
+	if (world.current.map.map_type !== 'MAP_TYPE_INDOOR' && !world.current.map.indoor) showAreaBanner(placeName());
 	// arriving on a Fly-destination map registers it so you can fly back later
-	markFlyPoint(world.current.map.id);
+	if (!S.visiting) markFlyPoint(world.current.map.id);   // (not a town you only see on a visit to a friend)
 	savePos();
 	S.loading = false;
 	refreshFollower();

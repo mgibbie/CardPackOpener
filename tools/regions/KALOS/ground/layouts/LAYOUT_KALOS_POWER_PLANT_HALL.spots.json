@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_POWER_PLANT_HALL","spots":{"pass-reader":[11,2]},"doors":{"corridor-door":{"at":[[9,1]],"from":"up"},"mat":{"at":[[9,11],[10,11]],"from":"down"}},"areas":{},"edges":{}}

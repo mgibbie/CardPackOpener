@@ -75,6 +75,23 @@ try {
 	});
 	A(after.n1 === 1 && after.n2 === 1, 'FUJI grants the POKe FLUTE exactly once', JSON.stringify(after));
 
+	// SINNOH's guards count SINNOH's own badges, stand among the people, and turn you back only on the way OUT
+	await page.evaluate(async () => { await window.__ow.moveToMap('SinnohRoute209_Access', 4, 5); });
+	await waitFor(() => page.evaluate(() => window.__ow.world.current?.name === 'SinnohRoute209_Access'), 8000);
+	const s = await page.evaluate(() => {
+		const { blockers: b, player: p, Badges: B } = window.__ow, line = () => [4, 5, 6].map(y => b.blocks(8, y)), at = x => p.setTile(x, 5);
+		const r = {};
+		at(7); r.out = line(); r.seen = b.sprites().length; r.msg = b.messageAt(8, 5);
+		at(9); r.home = line();
+		at(8); r.on = line();   // a save made on the very tile he stands on now
+		at(7); for (const g of B.list('SINNOH').slice(0, 3)) B.earn('SINNOH', g.id);
+		b.loadForMap(); r.open = line(); r.gone = b.sprites().length;
+		return r;
+	});
+	A(s.out.every(Boolean) && s.seen === 3 && /3 badges/.test(s.msg), 'ROUTE 209: three OFFICERS shut the way east until the 3rd badge of SINNOH', JSON.stringify(s));
+	A(!s.home.some(Boolean) && !s.on.some(Boolean), 'ROUTE 209: from beyond them, or from their own tiles, you walk home', JSON.stringify(s));
+	A(!s.open.some(Boolean) && s.gone === 0, 'ROUTE 209: with 3 badges they are gone', JSON.stringify(s));
+
 	const fatal = errors.filter(e => !/Failed to load resource/i.test(e));
 	A(fatal.length === 0, 'no uncaught client errors during the run', fatal.slice(0, 4).join(' | '));
 } catch (e) {

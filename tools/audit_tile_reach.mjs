@@ -207,7 +207,12 @@ const RIDES = {};
 for (const [a, b, why] of [
 	['MAP_ROUTE112_CABLE_CAR_STATION', 'MAP_MT_CHIMNEY_CABLE_CAR_STATION', 'the Cable Car (ow_story.js cable car scenes)'],
 ]) { (RIDES[a] ||= []).push(b); (RIDES[b] ||= []).push(a); void why; }
+// What a test may take back from the optimism (choke_points_sinnoh_test.mjs): `shut(m, x, y)` true = that cell is solid for
+// this player (water without SURF, a rock without ROCK SMASH, a guard), `step(from, to)` false = that one step is refused.
+// Both ends are [map, x, y, height]; it sees every step the flood takes. Unset, nothing changes.
+export const RULES = { shut: null, step: null };
 export function walkable(m, x, y) {
+	if (RULES.shut && RULES.shut(m, x, y)) return false;
 	// a door is always enterable (engine.js isPassable) — including the exits
 	// upstream puts one row past the edge (FRLG rest houses, Slateport harbor)
 	if (m.warps.some(w => w.x === x && w.y === y)) return true;
@@ -251,8 +256,10 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 	const q = [];
 	const carried = new Set(), s0 = m => !carried.has(m.id) && carried.add(m.id);   // a map's scripted trips: once
 	const deep = new Set();   // map:x,y,height: a bridge is walked over and under
+	let from = null;
 	const push = (m, x, y, e = 0) => {
 		if (limit && !limit.has(m.id)) return;
+		if (RULES.step && from && RULES.step(from, [m, x, y, e]) === false) return;
 		let s = seen.get(m.id);
 		if (!s) seen.set(m.id, s = new Set());
 		const k = x + ',' + y, kd = m.id + ':' + k + ',' + e;
@@ -265,7 +272,7 @@ export function flood(startId, sx, sy, { maps: limit } = {}) {
 	if (!m0) throw new Error('no map ' + startId);
 	push(m0, sx, sy);
 	while (q.length) {
-		const [m, x, y, e] = q.pop();
+		const [m, x, y, e] = from = q.pop();
 		const step = (n, nx, ny, d) => { const to = heightAfter(m, x, y, e, n, nx, ny, d); if (to != null) push(n, nx, ny, to); };
 		const w = m.warps.find(w => w.x === x && w.y === y);
 		if (w && /^MAP_/.test(w.dest_map) && w.dest_map !== 'MAP_DYNAMIC') {

@@ -1,0 +1,44 @@
+{
+ "name": "KalosLumioseCity_SycamoresLab_3F",
+ "about": "The professor's office: his desk stands in the light that falls through the sloping window, and three balls wait on a table in the white corner where he works",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosLaboratory", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  ".....iiii......",
+  ".....iiii......",
+  ".....iiii......",
+  ".....iiii......",
+  "........fffffff",
+  "........fffffff",
+  "........fffffff",
+  "........fffffff"
+ ],
+ "stamps": [
+  {"what": "stairs down", "x": 0, "y": 0, "name": "stairs-down"},
+  {"what": "skylight", "x": 5, "y": 0, "name": "skylight"},
+  {"what": "professor's desk on light", "x": 5, "y": 4, "name": "professors-desk"},
+  {"what": "bookcase", "x": 9, "y": 1},
+  {"what": "bookcase", "x": 11, "y": 1},
+  {"what": "bookcase", "x": 13, "y": 1},
+  {"what": "plant by the wall", "x": 4, "y": 1},
+  {"what": "three balls on a table", "x": 9, "y": 8, "name": "starter-table"},
+  {"what": "ball machine on clean", "x": 13, "y": 8},
+  {"what": "low bookcase", "x": 8, "y": 5},
+  {"what": "low bookcase", "x": 10, "y": 5},
+  {"what": "low bookcase", "x": 12, "y": 5},
+  {"what": "stack of boxes", "x": 14, "y": 5},
+  {"what": "drawing table", "x": 0, "y": 5, "name": "drawing-table"},
+  {"what": "stool", "x": 2, "y": 6},
+  {"what": "table with a laptop", "x": 0, "y": 8},
+  {"what": "stool", "x": 2, "y": 9},
+  {"what": "plant", "x": 5, "y": 9}
+ ],
+ "people": [
+  {"x": 6, "y": 3, "who": "SINNOH_ROWAN", "faces": "down"},
+  {"x": 12, "y": 3, "who": "SCIENTIST_1", "faces": "up"}
+ ],
+ "marks": {"sycamore": [6, 3], "shelf-researcher": [12, 3], "before-the-desk": [6, 6], "starter-front": [10, 10], "rival-1": [8, 9], "rival-2": [12, 9]}
+}

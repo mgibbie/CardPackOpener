@@ -326,6 +326,9 @@ export const HM_FIELD = {
 		const pal = partnerNow(); if (pal) { dialog.open(`You can't leave ${pal.name} behind!`); return; }
 		const [fx, fy] = facingTile();
 		if (tooFast(world, fx, fy)) { dialog.open('The current is much too fast to SURF here!'); return; }
+		// a guard on the shore, or the boat that patrols it (blockers.js), turns a surfer back like anybody else
+		const no = blockers.messageAt(fx, fy);
+		if (no) { dialog.open(no); return; }
 		if (world.isSurfable(fx, fy)) {
 			dialog.open('You surfed out onto the water!', () => { player.surfing = true; player.biking = false; player.beginMove(fx, fy, META, true); });
 			return;
@@ -496,7 +499,17 @@ function fallThroughFloor(mapId) {
 	}, 450);
 }
 
+// Snow too deep to walk in: a map's `deepSnow: { areas: [[x0, y0, x1, y1], ..], ride: 'FLAG_..' }` lets a step into it only
+// while that flag is set (the scene that puts you on a POKeMON's back sets it; a FLAG_TEMP_ one ends with the map). From
+// snow you already stand in, the way out is open: a ride that ended there never holds you.
+function deepSnowShut(x, y) {
+	const snow = world.current?.map?.deepSnow;
+	if (!snow || Story.getFlag(snow.ride)) return false;
+	const at = (a, b) => snow.areas.some(([x0, y0, x1, y1]) => a >= x0 && a <= x1 && b >= y0 && b <= y1);
+	return at(x, y) && !at(player.tx, player.ty);
+}
 player.stepRefused = (x, y, dir) => {
+	if (deepSnowShut(x, y)) { hud.textContent = 'The snow is too deep to walk through.'; return true; }
 	if (!icyStairShut(world, x, y, dir)) return false;
 	hud.textContent = 'The stairs are slick with ice. Crack every square of the floor once to open them.';
 	return true;
@@ -536,7 +549,6 @@ player.onArrive = () => {
 	// wants the arrow's direction held). Regice's lap runs along Island Cave's
 	// bottom row, straight across the exit at (8,29) (bug:1792491795239).
 	if (w && arrowWarpDir(player.tx, player.ty) && arrowWarpDir(player.tx, player.ty) !== player.facing) w = null;
-	if (!w) savePos();
 	// UNOVA lays some of its scenes on the doorstep itself (MARLON's house, the last badge check, the UNDELLA mouth of
 	// SEASIDE CAVE). The scene comes first; whoever still stands in the door when it is over goes through it.
 	if (w && world.current.map?.id?.startsWith('MAP_UNOVA_') && !cutscene.blocking) {
@@ -550,11 +562,13 @@ player.onArrive = () => {
 // the bump repeats every held frame, and warpTo only sets S.loading after its fade)
 let arrowWarpAt = 0;
 let sealSaidAt = -1e9;   // (when a sealed map edge last said why: holding the key into it does not repeat the line every step)
+// The key that brought you through a door does not take you out again: a gate house's back doorway is entered going up
+// and left going up, so whoever still held UP was put out at once. It counts anew once it has been let go (ow_loop.js tick).
 export function tryArrowWarpBump() {
 	if (S.loading || cutscene.blocking || dialog.blocking || battle.blocking) return false;
 	if (performance.now() - arrowWarpAt < 1500) return false;
 	const d = arrowWarpDir(player.tx, player.ty);
-	if (!d || d !== player.facing) return false;
+	if (!d || d !== player.facing || d === player.heldThrough) return false;
 	const w = world.warpAt(player.tx, player.ty);
 	if (!w || ruinsFloorClosed(world.current.name, w) || ruinsWallClosed(world.current.name, w)) return false;
 	arrowWarpAt = performance.now();
@@ -582,6 +596,7 @@ export function freeBoxedIn() {
 const ARROW_WARPS = { 0x62: 'right', 0x63: 'left', 0x64: 'up', 0x65: 'down' };
 function arrowWarpDir(x, y) { return ARROW_WARPS[world.behaviorAt(x, y)] || null; }
 function enterWarp(w) {
+	player.heldThrough = player.facing;
 	{
 		const dest = parseInt(w.dest_warp_id, 10);
 		if (dest === -1) { backWarp(); return; } // backward warp — never gated
@@ -658,8 +673,11 @@ function afterStep() {
 	}
 	// a coord_event trigger on this tile (var-gated) runs its ported story script.
 	// Guard it: a throwing plot script must not break stepping onto the tile.
+	// The place is saved only if none does: whoever turns you back here (VALOR LAKEFRONT, JUBILIFE's north) stops a STEP onto
+	// his tile, so a reload while he speaks must not leave you standing on it, free to walk on. It puts you before it instead.
 	try {
-		if (!cutscene.blocking && checkCoordTrigger()) return;
+		if (!cutscene.blocking && checkCoordTrigger()) { if (!cutscene.blocking) savePos(); return; }
+		savePos();
 		if (!cutscene.blocking) checkOnFrame();
 	} catch (e) { console.warn('[plot] coord/onFrame trigger failed', e); if (cutscene.blocking) cutscene.stop(); }
 	// Island Cave: the step that finishes Regice's lap back under the braille opens

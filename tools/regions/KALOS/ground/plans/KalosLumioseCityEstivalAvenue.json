@@ -1,0 +1,426 @@
+{
+ "name": "KalosLumioseCityEstivalAvenue",
+ "about": "Estival Avenue: parasols by the dozen on a brick square before the pointed corner house of the Lumiose Press, with the Loto-ID Center and Cafe Rouleau on the other side of the setts that climb from South Boulevard and turn towards the tower",
+ "kind": "city",
+ "sheet": ["hoenn", "KalosLumiose"],
+ "plan": [
+  "nnnnnnnnnnnnnn.nnnnnn.nn.nnnnn",
+  "nnnnnn......nnffffffffnnfffffn",
+  "##############################",
+  "##############################",
+  "##############rrrrrrrrrrrrrrr#",
+  "#############rrrrrrrrrrrrrrrr#",
+  "#############rrr##############",
+  "#############rrr##############",
+  "#############rrrr#############",
+  "#############rrrr#############",
+  "#############rrrr#############",
+  "n############rrrr#############",
+  "n############rrrr#############",
+  "###qqqqqqq####rrr#############",
+  "##qqqqqqqqq###rrr#############",
+  "nqqqqqqqqqqq##rrr#############",
+  "nqqqqqqqqqqq##rrr#############",
+  "nqqqqqqqqqqq##rrr############n",
+  "nqqqqqqqqqqq##rrr############n",
+  "nqqqqqqqqqqq##rrr############n",
+  "nqqqqqqqqqqq##rrr##ffff.fff##n",
+  "##qqqqqqqqq##rrrr#############",
+  "###qqqqqqq###rrrr#############",
+  "n############rrr##############",
+  "n.ffffff..###rrr##############",
+  "#############rrr##############",
+  "#############rrr##############",
+  "#############rrr##############",
+  "############rrrr##############",
+  "############rrrr##############",
+  "############rrr###############",
+  "############rrr##############n",
+  "############rrr##############n",
+  "############rrr###############",
+  "n###########rrr#############nn",
+  "n###########rrr############fnn",
+  "##########nnrrr############fnn",
+  "##########nnrrr############fnn",
+  "##########nn####n##########fnn",
+  "##########nn####n##########fnn"
+ ],
+ "exits": [
+  {"side": "down", "from": 12, "to": 15},
+  {"side": "right", "from": 3, "to": 6}
+ ],
+ "things": {
+  "low house without a door, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [613, 614, 614, 614, 614, 615],
+    [616, 617, 618, 618, 619, 620],
+    [621, 622, 623, 623, 625, 626]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "corner house, shut behind": {
+   "ids": [
+    [null, 697, 698, null],
+    [699, 700, 701, 702],
+    [703, 704, 705, 706],
+    [707, 708, 709, 710],
+    [711, 712, 713, 714],
+    [715, 716, 717, 718],
+    [719, 720, 721, 722],
+    [723, 724, 724, 725],
+    [726, 727, 728, 729]
+   ],
+   "solid": [
+    [0, 1, 1, 0],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ],
+   "door": [2, 8]
+  },
+  "tall shop, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 611, 610, 611, 612],
+    [609, 610, 611, 610, 611, 612],
+    [613, 614, 614, 614, 614, 615],
+    [631, 632, 632, 632, 632, 633],
+    [634, 635, 636, 637, 638, 639]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ],
+   "door": [4, 9]
+  },
+  "house with red shop windows, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 611, 610, 611, 612],
+    [613, 614, 614, 614, 614, 615],
+    [644, 645, 645, 645, 645, 646],
+    [634, 635, 636, 637, 636, 648]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "terrace cafe, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 640, 641, 611, 612],
+    [613, 614, 642, 643, 614, 615],
+    [644, 645, 645, 645, 645, 646],
+    [634, 635, 647, 638, 636, 648]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ],
+   "door": [3, 8]
+  },
+  "low house with blue shop windows, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [613, 614, 614, 614, 614, 615],
+    [631, 632, 632, 632, 632, 633],
+    [634, 635, 636, 637, 636, 648]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "house without a door, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600],
+    [601, 602, 603, 602, 603, 604],
+    [605, 606, 607, 606, 607, 608],
+    [609, 610, 611, 610, 611, 612],
+    [613, 614, 614, 614, 614, 615],
+    [616, 617, 618, 618, 619, 620],
+    [621, 622, 623, 623, 625, 626]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "narrow low house without a door, shut behind": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600],
+    [601, 602, 603, 604],
+    [605, 606, 607, 608],
+    [613, 614, 614, 615],
+    [616, 617, 619, 620],
+    [621, 622, 625, 626]
+   ],
+   "solid": [
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "roof of the next street, shut behind": {
+   "ids": [
+    [595, 596, 596, 596, 596, 596],
+    [597, 598, 597, 598, 597, 598],
+    [599, 600, 599, 600, 599, 600]
+   ],
+   "solid": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+   ]
+  },
+  "narrow roof and upper windows of the next street, shut behind": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600],
+    [601, 602, 603, 604],
+    [605, 606, 607, 608]
+   ],
+   "solid": [
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  },
+  "narrow roof of the next street, shut behind": {
+   "ids": [
+    [595, 596, 596, 596],
+    [597, 598, 597, 598],
+    [599, 600, 599, 600]
+   ],
+   "solid": [
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
+   ]
+  }
+ },
+ "stamps": [
+  {"what": "low house without a door, shut behind", "x": 0, "y": 3},
+  {"what": "corner house, shut behind", "x": 6, "y": 2, "name": "lumiose-press-door"},
+  {"what": "parasol table on brick", "x": 3, "y": 14},
+  {"what": "parasol table on brick", "x": 6, "y": 14},
+  {"what": "parasol table on brick", "x": 9, "y": 14},
+  {"what": "parasol table on brick", "x": 2, "y": 17},
+  {"what": "parasol table on brick", "x": 5, "y": 17},
+  {"what": "parasol table on brick", "x": 8, "y": 17},
+  {"what": "parasol table on brick", "x": 3, "y": 20},
+  {"what": "parasol table on brick", "x": 6, "y": 20},
+  {"what": "parasol table on brick", "x": 9, "y": 20},
+  {"what": "tall shop, shut behind", "x": 18, "y": 7, "name": "loto-id-center-door"},
+  {"what": "house with red shop windows, shut behind", "x": 24, "y": 8},
+  {"what": "terrace cafe, shut behind", "x": 18, "y": 22, "name": "cafe-rouleau-door"},
+  {"what": "low house with blue shop windows, shut behind", "x": 24, "y": 23},
+  {"what": "house without a door, shut behind", "x": 0, "y": 25},
+  {"what": "narrow low house without a door, shut behind", "x": 6, "y": 26},
+  {"what": "roof of the next street, shut behind", "x": 0, "y": 37},
+  {"what": "narrow roof and upper windows of the next street, shut behind", "x": 6, "y": 35},
+  {"what": "narrow roof of the next street, shut behind", "x": 17, "y": 37},
+  {"what": "roof of the next street, shut behind", "x": 21, "y": 37},
+  {"what": "street lamp", "x": 12, "y": 7},
+  {"what": "street lamp", "x": 17, "y": 2},
+  {"what": "street lamp", "x": 23, "y": 2},
+  {"what": "street lamp", "x": 17, "y": 9},
+  {"what": "street lamp", "x": 13, "y": 14},
+  {"what": "street lamp", "x": 17, "y": 18},
+  {"what": "street lamp", "x": 12, "y": 22},
+  {"what": "street lamp", "x": 16, "y": 25},
+  {"what": "street lamp", "x": 11, "y": 28},
+  {"what": "street lamp", "x": 16, "y": 32},
+  {"what": "street lamp", "x": 11, "y": 33},
+  {
+   "what": "plane tree",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "what": "plane tree",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "what": "plane tree",
+   "x": 10,
+   "y": 25
+  },
+  {
+   "what": "plane tree",
+   "x": 16,
+   "y": 34
+  },
+  {"what": "bench", "x": 20, "y": 2},
+  {"what": "bench", "x": 3, "y": 11},
+  {"what": "bench", "x": 20, "y": 19},
+  {"what": "bench", "x": 26, "y": 32},
+  {"what": "bench", "x": 2, "y": 35},
+  {"what": "flower tub", "x": 9, "y": 11},
+  {"what": "flower tub", "x": 6, "y": 11},
+  {"what": "flower tub", "x": 21, "y": 17},
+  {"what": "flower tub", "x": 24, "y": 31},
+  {"what": "flower tub", "x": 3, "y": 34},
+  {"what": "flower tub", "x": 23, "y": 17},
+  {
+   "what": "planter pink",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "what": "planter pink",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "what": "planter pink",
+   "x": 25,
+   "y": 17
+  },
+  {
+   "what": "planter pink",
+   "x": 26,
+   "y": 17
+  },
+  {
+   "what": "planter pink",
+   "x": 25,
+   "y": 31
+  },
+  {
+   "what": "planter pink",
+   "x": 26,
+   "y": 31
+  },
+  {
+   "what": "planter pink",
+   "x": 6,
+   "y": 34
+  },
+  {
+   "what": "planter pink",
+   "x": 7,
+   "y": 34
+  },
+  {"what": "parasol table", "x": 18, "y": 32},
+  {"what": "parasol table", "x": 22, "y": 32}
+ ],
+ "signs": [
+  {"x": 10, "y": 23, "board": "sign", "name": "press-square-sign"},
+  {"x": 17, "y": 17, "board": "sign", "name": "loto-id-sign"},
+  {"x": 11, "y": 31, "board": "sign", "name": "estival-avenue-sign"},
+  {"x": 25, "y": 3, "board": "sign", "name": "centrico-plaza-sign"}
+ ],
+ "people": [
+  {"x": 7, "y": 12, "who": "MAN_1", "faces": "down"},
+  {"x": 5, "y": 16, "who": "WOMAN_1", "faces": "down"},
+  {"x": 7, "y": 19, "who": "GENTLEMAN", "faces": "left"},
+  {"x": 24, "y": 18, "who": "CYCLING_TRIATHLETE_M", "faces": "down"},
+  {"x": 26, "y": 19, "who": "LITTLE_GIRL", "faces": "left"},
+  {"x": 21, "y": 33, "who": "BEAUTY", "faces": "left"},
+  {"x": 13, "y": 31, "who": "BOY_2", "moves": "wander_up_and_down"},
+  {"x": 21, "y": 5, "who": "POKEFAN_M", "faces": "right"},
+  {"x": 14, "y": 13, "who": "OLD_MAN", "faces": "left"},
+  {"x": 8, "y": 34, "who": "LASS", "faces": "right"}
+ ],
+ "marks": {
+  "reporter": [7, 12],
+  "reader-with-a-paper": [5, 16],
+  "man-under-the-parasols": [7, 19],
+  "skater-360": [24, 18],
+  "girl-watching-the-skater": [26, 19],
+  "guest-of-cafe-rouleau": [21, 33],
+  "boy": [13, 31],
+  "tourist": [21, 5],
+  "old-reader": [14, 13],
+  "lass": [8, 34]
+ },
+ "areas": {
+  "way-to-south-boulevard": [12, 38, 15, 39],
+  "way-to-centrico-plaza": [28, 3, 29, 6]
+ }
+}

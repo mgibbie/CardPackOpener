@@ -26,8 +26,9 @@ Short answers to what a builder has to know first. The reasons are in the sectio
 - **Starter**: a travelling scholar is the region's professor and gives you an **EEVEE**. You are the young lord of Aurora: a CHAMPION from over the sea who takes an empty seat.
 - **Levels**: no level is assigned. Everyone is level with your strongest, or 1 or 2 above. The link of the source stands for friendship here (8.2), never for strength.
 - **17 castles stand for 17 gyms**, each lord with the crest of their kingdom. Who leads which, and how they look: section 9.4.
-- **The order** is the steps of 2.4 and no other: Ignis; Greenleaf and Fontaine; Violight, Chrysalia and Pugilis; Terrera and Illusio; Cragspur, Viperia, Avia and Yaksha; Valora, Spectra and Nixtorm;
-  then **OICHI at Aurora**; last Dragnor. Inside a step any order is free. The numbers 1 to 17 in 9.4 are only labels.
+- **One path inside (owner).** The seventeen castles are taken in one order and no other: Ignis, Greenleaf, Fontaine, Violight, Chrysalia, Pugilis, Terrera, Illusio, Cragspur, Yaksha, Viperia, Avia, Spectra, Valora, Nixtorm, then **OICHI at Aurora**,
+  then Dragnor; the Infinite Tower is last. After every lord stands one **choke point** on the road onward, which nobody passes until that lord is beaten, by land, by water, by boat or by FLY. They are listed under "Choke points", after 2.5. The order and the choke points are
+  [INV]; the source's own order is in 2.4, and ours never goes against it. The numbers 1 to 17 in 9.4 are only labels.
 - **Aurora's crest** is lent to you with the seat on the first day. OICHI fights you for it when you hold sixteen (that one included), just before Dragnor.
 - **The League is the Infinite Tower**: OKUNI, HANZŌ, KEIJI and TADAKATSU hold four of its nine floors, ARCEUS the last, and **NOBUNAGA is the Champion** on its roof (5.3). He is Dragnor's lord as well.
 - **The rival** is the hero or heroine you did not pick, with the scholar's other EEVEE; YUKIMURA is the second (5.4). KEIJI turns up to teach, and fights only in the tower.
@@ -289,21 +290,37 @@ Valora, Spectra and Nixtorm; last Dragnor.
 the hero changes form, and from then on the other of the two can no longer be attacked. When you beat the lord in his own castle both SHINGEN and
 KENSHIN join you, and the other kingdom comes with its lord, without a fight. Ours [INV] keeps both castles as fights, because each has a crest.
 
-| Step | Crests held | What opens | How it is shut before |
+**Our order** [INV]: one path through all seventeen, each castle leading to the next. Where the source leaves the choice open, the map decided: the next castle is the one the last one's road leads to. "Opens" lists every road; the one in **bold** is the road
+of the choke point, and the others are short cuts back into country you know.
+
+| Step | Beaten | What opens | How it is shut before |
 |---|---|---|---|
-| 0 | none | R01, Aurora's farm | Aurora's other gates are barred by its own guards while raiders are about |
-| 1 | Ignis | R02, R03, R04, R05 up to the toll gate, R06, R07, R08 up to the toll gate | Ignis's soldiers hold both bridges |
-| 2 | Greenleaf and Fontaine | R05 and R08 north of their toll gates, R09, R10, R11, R12, R13, R14, R15 as far as its middle, R23 up to the ring | Toll gates; the north bank wants proof that both river lords stand with you |
-| 3 | Violight, Pugilis, Chrysalia | R15 east half, R16, R22, R23 east half, R47 | A palisade of SHINGEN's and one of KENSHIN's: they will test you first |
-| 4 | Terrera and Illusio | R17, R18, R19, R20 up to the last bridge, R21, R24 to R39, R49 | NOBUNAGA's black banners and pickets |
-| 5 | Cragspur, Viperia, Avia, Yaksha | R20 last bridge, R38 north end, R40, R43, R46, R48, the Backbone Cave, R45 | MITSUHIDE's ice barriers and a steel gate |
-| 6 | Valora, Spectra, Nixtorm; then OICHI's fight won in Aurora | R41, R42, R44 | Dragnor's three gatehouses: each one takes one of the three crests, and opens only with OICHI at your side |
-| 7 | Dragnor | The Infinite Tower | The beam (section 5) |
-| After | the ending | The eight legend places, sites at their third level, the episodes | - |
+| 1 | The raid on Aurora | **R01**; Aurora's farm | Aurora's gates are barred by its own guards while raiders are about |
+| 2 | HIDEYOSHI, Ignis | **R04**, R05 up to its toll gate; R02, Aurora's ravine | Ignis's west gatehouse; Aurora's west gate and the ravine's |
+| 3 | MOTONARI, Greenleaf | **R06**; R03 | Greenleaf's south gate, a hedge grown shut; Aurora's south gate |
+| 4 | MOTOCHIKA, Fontaine | **R05 north of its toll gate**; R07, R08 up to its toll gate | The ONIX; the fall over Fontaine's east arch, and Ignis's east gate |
+| 5 | GINCHIYO, Violight | **R13**, R14 | A fence with current in it |
+| 6 | YOSHIMOTO, Chrysalia | **R15 up to the palisade**, R12, R11, R23 up to SHINGEN's gate; R08, R09 and R10 from the Pugilis end | The PokéMari ball |
+| 7 | YOSHIHIRO, Pugilis; then the siege of Pugilis | **R23 east of SHINGEN's gate**; the far ends of R08, R09 and R10 | SHINGEN's gate; R08's toll gate, Ignis's north gate, a fallen pylon at Violight |
+| 8 | SHINGEN, Terrera; then the siege of Chrysalia | **R22**, R15 east of the palisade, R16; R47 from Illusio's side | Terrera's north gate |
+| 9 | KENSHIN, Illusio | **R17**, R19, R34; R18, R20 up to the iron bridge, R21 up to Avia's gate, R24, the palisade on R15, R47 to Chrysalia | Illusio's gates, Terrera's upper east gate, the chain at Chrysalia's stage; the black banners outside |
+| 10 | UJIYASU, Cragspur | **R29**, R30; R25, R26, R27, R28, R49; R33 and R35 up to their gaps | Cragspur's gates of boulders, Terrera's lower east gate, the chained boat stage on R08 |
+| 11 | KOTARŌ, Yaksha | **R31**, R32; R33 from the east | The doors of the covered bridge |
+| 12 | NENE, Viperia | **R37**, R36, R38's south half, R39; R33's basket; R35 from the top | Viperia's north gate |
+| 13 | MASAMUNE, Avia; then MITSUHIDE's first fight | **R38's north half**; R21, R35's rope ladder | MITSUHIDE's ice; Avia's west gate |
+| 14 | NŌ, Spectra | **R40**; R43 up to the drawbridge | A steel gate over the rails |
+| 15 | IEYASU, Valora | **R43 past the drawbridge**; R20's iron bridge, R48 | The crane; the bridge drawn up; patrol boats |
+| 16 | MITSUHIDE, Nixtorm | **R42**; R41 and R44 up to Dragnor's gatehouses; R45, the Backbone Cave, R46 | Ice barriers; Valora's lift; two gates at Spectra |
+| 17 | OICHI, Aurora | **Dragnor's gatehouse on R42** | Three locks, one for each northern crest, and soldiers who open only to OICHI |
+| 18 | NOBUNAGA, Dragnor | **The Infinite Tower**; Dragnor's gatehouses on R41 and R44 | No beam, no way up (section 5) |
+| 19 | The tower and its CHAMPION | The eight legend places, sites at their third level, the episodes | - |
 
 A player who already has SURF, FLY, STRENGTH and the rest must not be able to go round: water that would do so is blocked by rock
 stacks, falls or a patrol boat until its step. FLY works between castle towns that have been visited. No gate asks for another
 new region.
+
+**Field moves** [INV]. FLY works from the first day, but only to towns you have been in. The others wake with a crest of Ransei: CUT Greenleaf, SURF Fontaine, FLASH Violight, STRENGTH Pugilis, ROCK SMASH Terrera, ROCK CLIMB Cragspur, DIVE Viperia, WATERFALL Avia. No choke point
+gives way to a field move, and none needs one.
 
 ### 2.5 The fly map [INV]
 One page of its own in the FLY screen: the land drawn as on the source's map (it is the shape of ARCEUS), with a mark for each castle town. A town can be flown to once you have been there, from
@@ -329,6 +346,34 @@ landing places; the tower's stair is in Dragnor.
 | Spectra | (81, 25) | (10, 28) |
 | Nixtorm | (59, 17) | (26, 34) |
 | Dragnor | (75, 16) | (33, 23) |
+
+## Choke points
+[INV], on the owner's rule. One row for each step of 2.4, in the order they are played. `tools/regions/RANSEI/chokes.json` says the same with every road of the region in it, and `node tools/regions/chokes.mjs RANSEI` proves that none can be passed early.
+None of them shuts you in: the way back, FLY and a place to heal are open at every step, and the captain on Aurora's beach always takes you to KANTO.
+
+| # | After whom | The road that is shut, and the spot | What stands there | What opens it | Other ways round, and what shuts them |
+|---|---|---|---|---|---|
+| 1 | The raid on Aurora | Aurora to R01 Paddy Road. Aurora's north gate (30, 0) | Barred by its own guards while the raiders are in the hay field | NAGAYASU and KOROKU beaten in the hay field, OICHI beside you | Aurora Farm's gate (8, 0) opens at the same time. West gate (0, 10) and the ravine (39, 22) are barred until the IGNIS CREST, south gate (30, 39) until the GREENLEAF CREST. The sea off the beach leads nowhere but to the captain |
+| 2 | HIDEYOSHI, Ignis | Ignis to R04 Cinder Causeway. Ignis's west gatehouse (0, 30) | HIDEYOSHI's spearmen across the head of the Cinder Causeway | The IGNIS CREST | R02 from Aurora: its west gate (0, 10) is barred until the same crest. R03: Aurora's south gate, until the GREENLEAF CREST. R08: Ignis's east gate (39, 20), until the FONTAINE CREST. R09: Ignis's north gate (30, 0), until the PUGILIS CREST |
+| 3 | MOTONARI, Greenleaf | Greenleaf to R06 Old Coast Road. Greenleaf's south gate (30, 39) | A hedge grown shut over the arch, and MOTONARI's gardener with the only shears | The GREENLEAF CREST. CUT does nothing to this hedge | R03 from Aurora: its south gate (30, 39) waits for the same crest. R08 and R07: Ignis's east gate (39, 20), until the FONTAINE CREST. R05 to the north: the toll gate, until the FONTAINE CREST |
+| 4 | MOTOCHIKA, Fontaine | R05 Orchard Road. The toll gate on Orchard Road, row 38 | A tame ONIX lies across the road, and the official wakes it for nobody | The FONTAINE CREST beside Greenleaf's: proof that both river lords stand with you | R09: Ignis's north gate (30, 0). R08: its own toll gate at row 36, with a fence of stakes through reeds and water to both banks, so no SURF goes round it. Both until the PUGILIS CREST. R49 by SURF or boat: a reef lies along R08's sea edge, and its one gap, at the stage (39, 50), is chained until the CRAGSPUR CREST |
+| 5 | GINCHIYO, Violight | Violight to R13 Lantern Grade. Violight's north gate (9, 0) | A fence with current in it across the foot of the Lantern Grade | The VIOLIGHT CREST: GINCHIYO throws the switch | R10: Violight's east gate (39, 9), a pylon fallen across the cut, until the PUGILIS CREST. R09 and R08's north half: until the PUGILIS CREST. By SURF along the glowing shore: the water ends at a cliff at both ends of the town |
+| 6 | YOSHIMOTO, Chrysalia | R14 Mulberry Road to R15 Thornwall Road. The east end of Mulberry Road, columns 96-98 | YOSHIMOTO's giant PokéMari ball, stuck fast between the ridge and the sea wall | The CHRYSALIA CREST: he has it rolled home. STRENGTH does not move it | R47 by SURF or boat: a chain and KENSHIN's patrol boats at the stage (39, 12), until the ILLUSIO CREST. R10, R09 and R08's north half: until the PUGILIS CREST |
+| 7 | YOSHIHIRO, Pugilis | R23 Banner Road. Banner Road, column 38, from cliff to cliff | SHINGEN's red gate, with his men on it | The PUGILIS CREST, and the siege of Pugilis (YUKIMURA, KUNOICHI) driven off | R12, R15 and R22: the palisade across R15 at column 62, until the ILLUSIO CREST. R49 and R25 from the sea: the boat stage on R08, until the CRAGSPUR CREST |
+| 8 | SHINGEN, Terrera | Terrera to R22 Caravan Road. Terrera's north gate (10, 0) | SHINGEN's cavalry in the caravan yard | The TERRERA CREST, and the siege of Chrysalia (AYA, KANETSUGU) driven off; SHINGEN's cart takes you there and back | R15: the palisade at column 62, until the ILLUSIO CREST. R47: the chain at Chrysalia's stage, until the ILLUSIO CREST. R24: Terrera's upper east gate (39, 9), until the ILLUSIO CREST. R25: Terrera's lower east gate (39, 30), until the CRAGSPUR CREST |
+| 9 | KENSHIN, Illusio | Illusio to R17 Dreamers' Road. Illusio's east gate (39, 30), by the lake | KENSHIN keeps it shut because NOBUNAGA's black banners stand outside | The ILLUSIO CREST | R18: Illusio's north gate (6, 0), and R24: Terrera's upper east gate (39, 9), wait for the same crest. R25: Terrera's lower east gate (39, 30) and R49: the stage on R08, until the CRAGSPUR CREST |
+| 10 | UJIYASU, Cragspur | Cragspur to R29 Boulder Descent. Cragspur's south gate (20, 39) | A gate of boulders at the head of the Boulder Descent, worked from the castle | The CRAGSPUR CREST | The gates of R26 (0, 30), R33 (39, 9) and R35 (30, 0), Terrera's lower east gate to R25 (39, 30) and the boat stage of R49 on R08 (39, 50) wait for the same crest; the sluice from R49 to Terrera Farm opens only from the sea side. STRENGTH and ROCK SMASH do not shift the boulders, and the town's stream leaves by a grating under the south wall. Past that, R33 is cut at its cable basket until the VIPERIA CREST and R35 at its rope ladder until the AVIA CREST; the rock overhangs at both, so ROCK CLIMB is no help. R21: Avia's west gate (0, 9), until the AVIA CREST |
+| 11 | KOTARŌ, Yaksha | R30 Umbral Woods to R31 Moonless Bridge. The west doors of the Moonless Bridge, column 0 | Shut from within, with a painted ZORUA on them that laughs | The YAKSHA CREST held up to the painted eyes | R33: the cable basket hangs on the far side of the gap, until the VIPERIA CREST. R35: the rope ladder is drawn up, until the AVIA CREST. R21: Avia's west gate, until the AVIA CREST. The strait under the bridge has no landing for SURF |
+| 12 | NENE, Viperia | Viperia to R37 Fogbank Road. Viperia's north gate (9, 0) in the palisade | A pupil of the ninja school at each post, and gas in the ditch | The VIPERIA CREST | R33 only leads back to Cragspur. R35: the rope ladder, until the AVIA CREST. R20 and R21: Avia's west gate (0, 9), until the AVIA CREST |
+| 13 | MASAMUNE, Avia | R38 Candle Road. The middle of Candle Road, rows 38-39 | A wall of ice from fir wood to sea cliff, and MITSUHIDE before it | The AVIA CREST (with it all four castles of the east) and the first fight with MITSUHIDE, who then lets the ice down | R20: the iron bridge to Valora (rows 14-24) is up until the VALORA CREST, and the walls of the dry gorge under it overhang, so ROCK CLIMB is no help. R48 by SURF: patrol boats at R18's shore until the VALORA CREST. The sea beside R37 and R38 ends at a cliff |
+| 14 | NŌ, Spectra | Spectra to R40 Foundry Road. Spectra's west gate (0, 9) | A steel gate over the rails of Foundry Road | The SPECTRA CREST: NŌ sends word down the line and the first cart comes | R20: the iron bridge, until the VALORA CREST. R44: the graveyard gate (8, 0), and R46: the sealed torii (32, 0), until the NIXTORM CREST. The sea east of the town runs up to R46's cliff and has no landing there. R48: patrol boats, until the VALORA CREST |
+| 15 | IEYASU, Valora | R43 Old Docks. The middle of the Old Docks, columns 40-44 | The drawbridge, raised, and its crane locked by IEYASU's clerk | The VALORA CREST: the crane lowers it | Under the drawbridge a boom of logs with a net to the bottom stops SURF and DIVE, and is drawn in when the bridge comes down. R48 by SURF: the patrol boats are IEYASU's and go home with the same crest. R46, the Backbone Cave and R45: Spectra's torii (32, 0), until the NIXTORM CREST. R41: the lift goes no higher than its half-way stop, until the NIXTORM CREST |
+| 16 | MITSUHIDE, Nixtorm | Nixtorm to R42 Snowline Road. Nixtorm's east gate (39, 9) | An ice barrier across the start of the Snowline Road | The NIXTORM CREST: MITSUHIDE lets it melt | R41 (Valora's lift, 30, 0), R44 (Spectra's graveyard gate, 8, 0) and R45 (the ice tunnel behind the keep, 30, 0) wait for the same crest. All three roads to Dragnor still end at its shut gatehouses |
+| 17 | OICHI, Aurora | R42 Snowline Road to Dragnor. Dragnor's gatehouse on R42 (0, 9) | Three locks, one for each northern crest, and soldiers who open to nobody but their lord's sister | OICHI beaten in Aurora's hay field, so that she comes with you, and the crests of Spectra, Valora and Nixtorm | R41's gatehouse (0, 30) and R44's (39, 30) are walled up from within until the DRAGNOR CREST; SHINGEN and KENSHIN stand before them. The seas behind Nixtorm and Spectra touch no shore of Dragnor |
+| 18 | NOBUNAGA, Dragnor | Dragnor to The Infinite Tower. The roof of Dragnor's tower | The way up is bare air until the beams meet at the mast | NOBUNAGA beaten, and with him the seventeenth crest: the beams meet and a ring comes down | There is none: the tower hangs in the sky, and FLY has no mark for it |
+| 19 | The tower and its CHAMPION | - | Nothing: it is the end of the path | - | - |
+
+A builder's check for each row: the gate fills the whole width of the road or the arch; the land beside it is cliff, wall or thick wood; and the person or thing in the way has a line that names the lord who is still to be beaten.
 
 ## 3. The seventeen kingdoms
 
@@ -388,14 +433,14 @@ In our game an outdoor site's walkers go in the grass, water kinds in the water 
 - **Shop** [S]: L1 EMERALD GRACE 700, CERULEAN GRACE 700, CRIMSON GRACE 700, COUPLINK 500, DUMBBELL 800, WEAK SPOT LENS 1200, HARMONY FLUTE
   1200; L2 EXCELLINK 1000, HARMONY HARP 2500; L3 IDYLLINK 1500, LUCKY CHARM 2400, HARMONY DRUM 5000, TARGET CHARM 2400, SLEEPTIGHT SALTS 2500.
 - **Items** [INV]: RARE CANDY on the hill; GREAT BALL x3 behind the mill. Hidden: LUCKY COIN in the well's rim, SILK SCARF under the pine.
-- **Gates**: R02, R03 and the ravine are barred until Ignis's crest.
+- **Gates**: all are barred until the raid is beaten off, which opens R01 and the farm. R02 and the ravine wait for Ignis's crest, R03 for Greenleaf's.
 - **Battlefield** [S], 24 x 20: a farm field with log fences and hay. No trap; it is the lesson. In the source NAGAYASU (BIDOOF) and KOROKU
   (TEPIG) of Ignis attack, and the hero's EEVEE and OICHI's JIGGLYPUFF defend; 20 turns. Ours: you defend it with the EEVEE just given, OICHI beside you
   (a double), against those two.
 - **Garrison** (named warriors): Princess CHACHA (NORMAL; MINCCINO, CINCCINO); Princess HATSU (NORMAL; JIGGLYPUFF, WIGGLYTUFF, IGGLYBUFF); Tea Master UJISATO (NORMAL, GRASS; SNIVY, SERVINE, SERPERIOR).
-- **Lord**: OICHI [INV as the lord to beat: in the main story the player rules here]. The AURORA CREST is lent to you with the seat on the first day. When Valora, Spectra and Nixtorm have fallen she asks
+- **Lord**: OICHI [INV as the lord to beat: in the main story the player rules here]. The AURORA CREST is lent to you with the seat on the first day. When Spectra, Valora and Nixtorm have fallen she asks
   you home, to the hay field: she wants to know that you are ready to face her brother. DRAGONAIR, CINCCINO, AUDINO, SNORLAX, JOLTEON, WIGGLYTUFF. **Prize** [INV]: the AURORA CREST is yours for good, and a MOON STONE. From
-  then on she goes with you, and Dragnor's gatehouses open.
+  then on she goes with you, and Dragnor's gatehouse on R42 opens.
 - **Special place** [S]: the **Mysterious Ruins**, ARCEUS's (section 6).
 
 #### Aurora Farm (wild place)
@@ -436,7 +481,7 @@ PokéWiki has it otherwise: not listed there: WOOPER, JIGGLYPUFF.
 - **Ground**: brown rock and ash, grey flagstone path, orange lava with a two-tile black rim. A warm glow; ash falls as slow grey snow.
 - **Plan**: the way in from R01 at (9, 39) climbs a broad stair of twelve steps to a terrace with torches (6-18, 22-28). The keep is at the top in the north-west
   (4-17, 3-13), above a second stair. The lava river comes from the cone in the north-east (28-38, 0-12), falls beside the keep, and is crossed by one black
-  stone bridge at (22-25, 18-20) on the way to R08 (39, 20). R04 leaves in the west at (0, 30) through a gatehouse; R09 in the north at (30, 0) along the crater's side.
+  stone bridge at (22-25, 18-20) on the way to R08 (39, 20). R04 leaves in the west at (0, 30) through a gatehouse; R09 in the north at (30, 0) along the crater's side. **Gates**: R04 waits for Ignis's crest, R08 for Fontaine's, R09 for Pugilis's.
   The olive wood fills (26-39, 27-39).
 - **Landmarks**: the stair with the red carpet; the lava bridge; a bathhouse that steams.
 
@@ -495,7 +540,7 @@ PokéWiki has it otherwise: at level 3 LAMPENT.
 - **Ground**: deep green lawns broken by paving, hedges two tiles high, petals on the ground, glass that shines blue-white.
 - **Plan**: the whole town is one hedge garden. R02 comes in at the east (39, 9), R05 at the north (9, 0), R06 at the south (30, 39). The hedge maze is a true
   one (12-29, 10-29) with four gaps, and the dome with the castle is its centre (16-25, 15-23). The outer ring path has the houses, so nobody must solve the
-  maze to pass through. The farm gate is west (0, 20), the ravine south (8, 39).
+  maze to pass through. The farm gate is west (0, 20), the ravine south (8, 39). **Gate**: R06's arch is grown shut until Greenleaf's crest.
 - **Landmarks**: the dome; the stump (3-8, 28-33), hollow, with a stair inside to a look-out; the pool with lotus.
 
 | Building | Where | Inside, and who |
@@ -549,7 +594,7 @@ PokéWiki has it otherwise: at level 3 LAMPENT.
   bridges; round tan boulders with streams running off; wide falls to the sea in the east.
 - **Ground**: half the town is ankle-deep water (walkable, with rings). White slabs, tan rock, teal ponds.
 - **Plan**: in from R03 at (9, 0), over a red bridge to a round place (12-24, 14-24) with a fountain of eight jets. The keep fills the south-east (22-37, 20-34),
-  with water running down its front into a moat. R07 leaves east at (39, 9) under an arch of falling water; R06 west at (0, 8); the farm west at (0, 29); the
+  with water running down its front into a moat. You can come by R06 as well; both roads open with Greenleaf's crest. R07 leaves east at (39, 9) under an arch of falling water, too strong to pass until Fontaine's crest; R06 west at (0, 8); the farm west at (0, 29); the
   ravine south at (10, 39) by a stair cut beside a stream.
 - **Landmarks**: the round fountain; the arch; two OSHAWOTT statues that spit water when stepped between.
 
@@ -590,7 +635,7 @@ PokéWiki has it otherwise: at level 2 DEWOTT.
 #### Fontaine Ravine (wild place)
 - **Place** cell (8, 33). **Size** 40 x 40 tiles (2.7 screens wide, 4 tall). **Joins** north, columns 0-39: Fontaine.
 - **Named warriors here**: Sailor YOSHITAKA (WATER, DRAGON; PANPOUR, SIMIPOUR).
-- **Plan**: a stair of five pools down to the sea; the path crosses each pool's lip. Twin falls at the top. A sea cave at the bottom (WATERFALL to come back up) with a
+- **Plan**: a stair of five pools down to the sea; the path crosses each pool's lip. Twin falls at the top. A sea cave at the bottom (pegs in the rock beside the fall lead back up; later WATERFALL is quicker) with a
   door that is only dry after the dam has been opened in the castle: RAINBOW GLASS, a thing to sell (an item in the source [S]). Hidden: SHOAL SALT x2.
 
 | Level | Wild POKéMON [S] |
@@ -606,8 +651,8 @@ PokéWiki has it otherwise: at level 2 PRINPLUP.
 - **Name** [S]: Shiden, "violet lightning". **Look** [S]: always night. A keep of brass and black machinery with big glowing globes, power lines and lit
   pylons, grey asphalt with yellow dots, a mauve wall, a shore that glows teal with white crystals. Seven pale towers on the region map.
 - **Ground**: dark blue-grey paving, yellow studs along the roads, purple shadows; pools of yellow light round every lamp.
-- **Plan**: a main street runs from R05 at (30, 39) north to a crossing at (28-32, 18-21); one way goes east to R10 (39, 9), one north-west to R13 (9, 0). The
-  castle stands in the south-west (4-20, 20-36) with a square of coloured lamps before it (18-24, 24-30). The glowing shore is the whole west edge.
+- **Plan**: a main street runs from R05 at (30, 39) north to a crossing at (28-32, 18-21); one way goes east to R10 (39, 9), shut by a fallen pylon until Pugilis's crest, one north-west to R13 (9, 0), shut by a fence with current in it until Violight's. The
+  castle stands in the south-west (4-20, 20-36) with a square of coloured lamps before it (18-24, 24-30). The glowing shore is the whole west edge, and its water ends at a cliff in the north and in the south.
 - **Landmarks**: seven lamp towers, one at each bend (they can be counted for a man at the lodge who gives a prize: THUNDERSTONE); the globes on the keep, which
   dim and flare; crystals on the shore.
 
@@ -664,7 +709,7 @@ PokéWiki has it otherwise: at level 3 GALVANTULA.
 - **Name** [S]: Sanagi, "pupa"; early papers had Botanic. **Look** [S]: a purple-roofed keep and a wall with a purple cap; a garden of raked white gravel with stepping
   stones, red bridges, ponds edged with stones, stone lanterns; pale green meadow and the sea to the west.
 - **Plan**: R14 passes along the south; the gate (18-21, 36-39) opens on a straight path of stepping stones to a pond with a red arched bridge (14-25, 22-28). The keep is north (12-28, 4-16) on the
-  headland. The gravel garden is west of the pond (3-12, 18-30), the lanes with houses east of it (27-37, 18-34). A boat stage is on the east shore (39, 12) for R47.
+  headland. The gravel garden is west of the pond (3-12, 18-30), the lanes with houses east of it (27-37, 18-34). A boat stage is on the east shore (39, 12) for R47, chained until Illusio's crest.
 - **Landmarks**: the red bridge; nine stone lanterns in the gravel (stepping on the gravel leaves footprints, and a gardener rakes them away); a mulberry tree hung with cocoons.
 
 | Building | Where | Inside, and who |
@@ -769,7 +814,7 @@ PokéWiki has it otherwise: at level 3 GURDURR.
 - **Place** cell (16, 18). **Size** 40 x 40 tiles (2.7 screens wide, 4 tall). **Joins** north, columns 0-19: R22 Caravan Road; east, rows 0-19: R24 Great Sand; east, rows 20-39: R25 Strand Road; south, columns 0-39: Terrera Farm; west, rows 20-39: R23 Banner Road.
 - **Name** [S]: Daichi, "great earth". **Look** [S]: a tall red-and-orange tower castle with black line drawings, on a white square bordered by clipped hedges; sand, mesas,
   palms, a white track, a long raised rail or pipe; a town of white houses set in a grid.
-- **Plan**: streets in a grid, three by three blocks of flat-roofed white houses (2-24, 16-38). The castle square is north-east (22-38, 3-18). The caravan yard with three wells lies by R22's gate (10, 0). R24
+- **Plan**: streets in a grid, three by three blocks of flat-roofed white houses (2-24, 16-38). The castle square is north-east (22-38, 3-18). The caravan yard with three wells lies by R22's gate (10, 0). **Gates**: R22 opens with Terrera's crest once the siege of Chrysalia is over, R24 with Illusio's, R25 with Cragspur's. R24
   leaves east at (39, 9), R25 east at (39, 30), R23 west (0, 30), the farm south (20, 39). The raised pipe crosses the whole town from west to east on row 14 and brings water from the hills; one can walk along the top of it (up by the
   tower at 3, 13): four roofs can only be reached that way.
 - **Landmarks**: the red tower; the pipe; a sundial as wide as a house (12-15, 27-30).
@@ -826,7 +871,7 @@ PokéWiki has it otherwise: at level 3 KROKOROK, RHYDON, QUAGSIRE; not listed th
 - **Name** [S]: Genmu, "dream and fantasy". **Look** [S]: grey rock with bunches of glowing pink crystal; dense blue-green conifers; small brown-roofed hamlets in the woods and
   on the cliffs; round rocks with grass on top; a big lake. The castle hangs on crystals.
 - **Plan**: three shelves of rock. The road comes from R16 at the west (0, 20), through the lower hamlet (3-14, 14-28), to the lake shore (15-30, 24-36). A stair (18-20, 12-22) climbs to the upper hamlet (6-18, 4-12) and the crystal bridge to the
-  castle in the north-east (23-37, 3-15). R17 leaves east at (39, 30) round the lake; R18 leaves north at (6, 0).
+  castle in the north-east (23-37, 3-15). R17 leaves east at (39, 30) round the lake; R18 leaves north at (6, 0). Both gates open with Illusio's crest.
 - **Landmarks**: the hanging castle, whose reflection in the lake shows a room that is not there; pink crystals that chime when passed; the great tree (32-38, 18-24).
 
 | Building | Where | Inside, and who |
@@ -845,7 +890,7 @@ PokéWiki has it otherwise: at level 3 KROKOROK, RHYDON, QUAGSIRE; not listed th
 - **Battlefield and puzzle** [S], 32 x 32: platforms in the air; the three largest hold banners; one-square platforms slide; pairs of teleport plates in orange, blue and green whose partners change. KENSHIN too sends a raid first (AYA with CUBCHOO, YATARŌ with DRILBUR,
   SEN with RALTS, KANETSUGU with KIRLIA, KAGEKATSU with ABRA), then meets you (GALLADE). **Ours**: three colours of plate, and a chime that changes the pairs in a fixed order of three; stand on each great platform once.
 - **Garrison** (named warriors): Captain KAGEKATSU (PSYCHIC; RALTS, KIRLIA, GALLADE); Strongman YATARŌ (GRASS, PSYCHIC; TREECKO, GROVYLE, SCEPTILE); Princess SEN (PSYCHIC; CHIMECHO, CHINGLING).
-- **Lord**: KENSHIN, with AYA and KANETSUGU before him. AYA [INV]: FROSLASS, BEARTIC, MISMAGIUS; KANETSUGU: ALAKAZAM, GOTHITELLE, MUSHARNA. KENSHIN: GALLADE, GARDEVOIR, LUCARIO, METAGROSS, ESPEON, MACHAMP. **Prize** [INV]: ILLUSIO CREST, DAWN STONE. [S] You fight for only one of Terrera and Illusio; the other's lord then joins with his castle (2.4).
+- **Lord**: KENSHIN, with AYA and KANETSUGU before him. AYA [INV]: FROSLASS, BEARTIC, MISMAGIUS; KANETSUGU: ALAKAZAM, GOTHITELLE, MUSHARNA. KENSHIN: GALLADE, GARDEVOIR, LUCARIO, METAGROSS, ESPEON, MACHAMP. **Prize** [INV]: ILLUSIO CREST, DAWN STONE. [S] You fight for only one of Terrera and Illusio; the other's lord then joins with his castle (2.4). Here he is the second of the two, after SHINGEN.
 - **Special place** [S]: the **Mystery Rock**, MEWTWO's. [S] EEVEE with a link of 70% that wins here can become ESPEON.
 
 #### Illusio Floating Rock (wild place)
@@ -876,8 +921,8 @@ PokéWiki has it otherwise: at level 2 KIRLIA.
 - **Place** cell (26, 18). **Size** 40 x 40 tiles (2.7 screens wide, 4 tall). **Joins** north, columns 0-19: R34 Deepwood Road; north, columns 20-39: R35 Summit Road; east, rows 0-19: R33 Fang Pass; east, rows 20-39: Cragspur Park; south, columns 0-39: R29 Boulder Descent; west, rows 20-39: R26 Quarry Gate.
 - **Name** [S]: Kigan, "strange rock". **Look** [S]: a black-roofed castle of red timber with gold ornament and side towers, on a shelf among rounded tan crags; a village on the
   mountain; a blue stream; small bright-green trees.
-- **Plan**: a crossroads town, with roads out on all sides: R34 (10, 0) and R35 (30, 0) in the north, R33 (39, 9) east, the park (39, 30) east, R29 (20, 39) south, R26 (0, 30) west. The cross is a round
-  market place (16-24, 22-30). The castle shelf is two levels up in the north-west (3-16, 6-18), reached by a ramp from the market. Houses are built on ledges between domes of rock; the stream runs from (28, 0) to (24, 39), with three stone bridges.
+- **Plan**: a crossroads town, with roads out on all sides: R34 (10, 0) and R35 (30, 0) in the north, R33 (39, 9) east, the park (39, 30) east, R29 (20, 39) south, R26 (0, 30) west. You come in by R34; R26, R29, R33 and R35 are shut by gates of boulders until Cragspur's crest. The cross is a round
+  market place (16-24, 22-30). The castle shelf is two levels up in the north-west (3-16, 6-18), reached by a ramp from the market. Houses are built on ledges between domes of rock; the stream runs from (28, 0) to (24, 39), with three stone bridges, and leaves by a grating under the south wall.
 - **Landmarks**: a dome of rock shaped like a sleeping giant (28-36, 13-20); the ramp with gold lamps; the signpost with six arms.
 
 | Building | Where | Inside, and who |
@@ -929,7 +974,7 @@ PokéWiki has it otherwise: at level 3 SHIELDON; not listed there: SANDILE.
 - **Place** cell (32, 17). **Size** 40 x 40 tiles (2.7 screens wide, 4 tall). **Joins** north, columns 0-19: R37 Fogbank Road; east, rows 0-39: Viperia Park; south, columns 0-39: R32 Bogfoot Road; west, rows 20-39: R33 Fang Pass.
 - **Name** [S]: Dokuga, "poison fang". **Look** [S]: a brown-and-gold keep with wheels like cogs and with tanks, over a violet moat of poison; a wooden palisade and gatehouse; thorny teal thickets with purple flowers;
   a misty path over a yellow-green bog; grey cones in the west.
-- **Plan**: the palisade makes a ring (6-34, 8-34). In from the west at R33 (0, 30), out south to R32 (20, 39), north to R37 (9, 0), east to the park (39, 20). Boardwalks run over the bog (one tile wide outside the ring, two inside). The castle is an island in the moat at the centre
+- **Plan**: the palisade makes a ring (6-34, 8-34). You first come in from the south, R32 (20, 39). R33 is west (0, 30), R37 north (9, 0), shut until Viperia's crest, the park east (39, 20). Boardwalks run over the bog (one tile wide outside the ring, two inside). The castle is an island in the moat at the centre
   (14-26, 13-24), its drawbridge to the south.
 - **Landmarks**: the turning cog on the keep; steaming vats; a huge purple flower that shuts at noon.
 
@@ -1027,7 +1072,7 @@ PokéWiki has it otherwise: at level 2 PAWNIARD; at level 3 KROKOROK; not listed
 ### 3.13 AVIA (FLYING)
 - **Place** cell (25, 11). **Size** 40 x 40 tiles (2.7 screens wide, 4 tall). **Joins** north, columns 0-39: R39 Windmill Road; east, rows 20-39: R35 Summit Road; east, rows 0-19: R36 Feather Road; west, rows 0-19: R21 Cloud Stair.
 - **Name** [S]: Tsubasa, "wing". **Look** [S]: white pillars and dark roofs standing out of a sea of cloud; yellow-green islands on top of the clouds; small watchtowers; a rainbow that starts from a needle of stone.
-- **Plan**: islands on cloud. West island (0-14, 4-22) with the gate of R21 (0, 9); middle island (15-28, 14-34) with the town; north island (12-30, 0-10) with the castle and R39's gate (20, 0); east strip (30-39, 4-36) with R36's gate (39, 9) and R35's stair (39, 30). Wooden bridges join them; wind socks show
+- **Plan**: islands on cloud. West island (0-14, 4-22) with the gate of R21 (0, 9), shut until Avia's crest; middle island (15-28, 14-34) with the town; north island (12-30, 0-10) with the castle and R39's gate (20, 0); east strip (30-39, 4-36) with R36's gate (39, 9) and R35's stair (39, 30). Wooden bridges join them; wind socks show
   gusts that push you a tile on the bridges.
 - **Landmarks**: the needle and its rainbow (34, 20); the row of white pillars; a bell for calling a boat of the sky (FLY point).
 
@@ -1061,7 +1106,7 @@ PokéWiki has it otherwise: at level 2 PAWNIARD; at level 3 KROKOROK; not listed
 PokéWiki has it otherwise: at level 3 GOLBAT; not listed there: SCYTHER.
 
 #### Avia Snowy Mountain (wild place)
-- **Doors** [INV]: from the middle of R35 by a side stair, or by the castle's back door (28, 2) with the crest. A slope 30 x 40, a summit 20 x 20 above the clouds. **Named warriors here**: Veteran TSUNAMOTO (FLYING, ICE; SNORUNT, GLALIE).
+- **Doors** [INV]: from the middle of R35 by a side stair, or by the castle's back door (28, 2), both roped off until Avia's crest. A slope 30 x 40, a summit 20 x 20 above the clouds. **Named warriors here**: Veteran TSUNAMOTO (FLYING, ICE; SNORUNT, GLALIE).
 - **Plan**: wind from the west every few steps; snow walls give shelter; an eyrie of BRAVIARY on top (one egg-shaped stone: OVAL STONE). Hidden: NUGGET in the eyrie.
 
 | Level | Wild POKéMON [S] |
@@ -1075,7 +1120,7 @@ PokéWiki has it otherwise: at level 3 GOLBAT.
 ### 3.14 VALORA (STEEL)
 - **Place** cell (22, 5). **Size** 40 x 40 tiles (2.7 screens wide, 4 tall). **Joins** north, columns 20-39: R41 Gilded Grade; east, rows 0-19: R40 Foundry Road; east, rows 20-39: Valora Park; south, columns 0-19: R20 Cloudfoot Road; west, rows 0-19: R43 Old Docks.
 - **Name** [S]: Fukutsu, "never give way". **Look** [S]: blocks of steel with strips of glowing cyan, blue tiles, red rails, buildings like bunkers; brown terraces of rock and a teal lake with dark woods. On the region map: a grey quay with an enormous hall.
-- **Plan**: quay town. R20 comes in at the south-west (9, 39) through a rolling gate. The great hall (the castle) is the whole north-east (16-36, 4-22). West side: the harbour with cranes and wooden piers (0-10, 4-30) and R43's gate (0, 9). R40 leaves east (39, 9) by a tunnel under the hall; the park is east (39, 30); R41 north (30, 0) by a lift up the rock. Rails in the ground, and a crane that moves
+- **Plan**: quay town. You first come in from the east, R40. R20 comes in at the south-west (9, 39) through a rolling gate, once the iron bridge is down. The great hall (the castle) is the whole north-east (16-36, 4-22). West side: the harbour with cranes and wooden piers (0-10, 4-30) and R43's gate (0, 9). R40 leaves east (39, 9) by a tunnel under the hall; the park is east (39, 30); R41 north (30, 0) by a lift up the rock (the whole way only with Nixtorm's crest). Rails in the ground, and a crane that moves
   containers about (they make different ways each hour).
 - **Landmarks**: the hall's cyan lines, which pulse; the crane; an anchor as tall as a house (6-8, 20-24).
 
@@ -1126,7 +1171,7 @@ PokéWiki has it otherwise: at level 2 PAWNIARD; at level 3 LAIRON, SHIELDON.
 ### 3.15 SPECTRA (GHOST)
 - **Place** cell (31, 5). **Size** 40 x 40 tiles (2.7 screens wide, 4 tall). **Joins** north, columns 0-19: R44 Lanternfire Road; north, columns 20-39: R46 Ribbon Road; south, columns 0-39: R38 Candle Road; west, rows 0-19: R40 Foundry Road.
 - **Name** [S]: Mitama, "honoured spirit". **Look** [S]: a keep lit in magenta with a string of great pink beads like MISDREAVUS's; flames and lights that float; a bare yard with a low purple wall; black fir woods; one pale path.
-- **Plan**: the pale path comes from R38 in the south (9, 39), winds between leaning houses (6-24, 22-34), and climbs to the yard (14-30, 14-20) and the keep (12-32, 2-13). R40 is west (0, 9); R44 north-west (8, 0) by a graveyard; R46 north-east (32, 0) by the sea cliff, behind a sealed torii gate. The whole east is sea with a drowned bell tower (34-39, 20-26).
+- **Plan**: the pale path comes from R38 in the south (9, 39), winds between leaning houses (6-24, 22-34), and climbs to the yard (14-30, 14-20) and the keep (12-32, 2-13). R40 is west (0, 9), shut by a steel gate until Spectra's crest; R44 north-west (8, 0) by a graveyard; R46 north-east (32, 0) by the sea cliff, behind a sealed torii gate. Both of these wait for Nixtorm's crest. The whole east is sea with a drowned bell tower (34-39, 20-26).
 - **Landmarks**: the beads, which sway without wind; the drowned tower, which rings at midnight; will-o'-the-wisps that lead you to the right door if you follow, and to a hidden item if you do not.
 
 | Building | Where | Inside, and who |
@@ -1173,7 +1218,7 @@ PokéWiki has it otherwise: at level 3 LAMPENT, DUSCLOPS, HAUNTER.
 ### 3.16 NIXTORM (ICE)
 - **Place** cell (17, 1). **Size** 40 x 40 tiles (2.7 screens wide, 4 tall). **Joins** north, columns 0-39: R45 Frostback Trail; east, rows 0-19: R42 Snowline Road; south, columns 20-39: R43 Old Docks.
 - **Name** [S]: Fubuki, "blizzard". **Look** [S]: a white-and-gold keep on a shelf of ice over a cliff; a stair of ice; a frozen lake; firs under snow; blue-white peaks.
-- **Plan**: in from the old docks in the south-east (30, 39), up a street with snow walls to the lake (6-28, 16-28), which one walks round or slides over. The keep is above it in the north-west (4-18, 2-13), up the ice stair. R42 leaves east (39, 9); R45 leaves north (30, 0) behind the keep through a tunnel in the ice. Houses with lit windows and steep roofs stand along the street
+- **Plan**: in from the old docks in the south-east (30, 39), up a street with snow walls to the lake (6-28, 16-28), which one walks round or slides over. The keep is above it in the north-west (4-18, 2-13), up the ice stair. R42 leaves east (39, 9); R45 leaves north (30, 0) behind the keep through a tunnel in the ice. Ice shuts both until Nixtorm's crest. Houses with lit windows and steep roofs stand along the street
   (20-36, 26-37).
 - **Landmarks**: the ice stair; the lake, with a ship frozen in it; snow figures of the lord's enemies that the children knock down.
 
@@ -1222,7 +1267,7 @@ PokéWiki has it otherwise: at level 2 DRATINI.
 ### 3.17 DRAGNOR (DRAGON)
 - **Place** cell (26, 1). **Size** 40 x 40 tiles (2.7 screens wide, 4 tall). **Joins** east, rows 20-39: R44 Lanternfire Road; south, columns 0-39: Dragnor Ravine; west, rows 20-39: R41 Gilded Grade; west, rows 0-19: R42 Snowline Road.
 - **Name** [S]: Ryū, "dragon". **Look** [S]: a black-and-gold tower with rings of gold; gatehouses with purple roofs, red doors and spikes; a round paved place with an emblem, and a road of golden stone; grey cliffs, a cave mouth, torches, dark green woods, yellow rock.
-- **Plan**: the golden road enters at the west from both R41 (0, 30) and R42 (0, 9), and at the east from R44 (39, 30); each entry has a gatehouse. The three roads meet at the round place (13-27, 18-32), and the tower stands north of it (12-28, 1-15). Houses are few and rich (3-10, 14-26; 30-37, 6-24). The ravine is south (20, 39).
+- **Plan**: the golden road enters at the west from both R41 (0, 30) and R42 (0, 9), and at the east from R44 (39, 30); each entry has a gatehouse. The one on R42 opens when OICHI comes with you; the other two are walled up from within until Dragnor's crest. The three roads meet at the round place (13-27, 18-32), and the tower stands north of it (12-28, 1-15). Houses are few and rich (3-10, 14-26; 30-37, 6-24). The ravine is south (20, 39).
 - **Landmarks**: the tower with its rings and mast; the emblem in the pavement, seventeen fields that light one by one with your crests; dragon-mouth torches.
 
 | Building | Where | Inside, and who |
@@ -1272,9 +1317,9 @@ The source has only bridges, passes and faint lines on a painted map. "On the ma
 lists and items are ours. Each wild list is made from what the source has in the wild places of the kingdoms on either side, so a kind is met near where it belongs.
 
 Rules used so that no road is dull: the path bends at least once a screen; every screen has a thing to look at; every road has a side pocket with something in it; no field of grass is wider than a
-screen; the trees and the light change at each border. A border stone with both kingdoms' signs stands where the colours change. "Rare" = about one in twenty.
+screen; the trees and the light change at each border. Where a road is shut, and until when: 2.4 and "Choke points". A border stone with both kingdoms' signs stands where the colours change. "Rare" = about one in twenty.
 
-### 4.1 The south-west (steps 0 to 2)
+### 4.1 The south-west and the west (steps 1 to 8)
 
 #### R01 Paddy Road
 - **Place** cell (8, 24). **Size** 20 x 60 tiles (1.3 screens wide, 6 tall). **Joins** north, columns 0-19: Ignis; south, columns 0-19: Aurora.
@@ -1297,7 +1342,7 @@ screen; the trees and the light change at each border. A border stone with both 
 - **Place** cell (8, 29). **Size** 20 x 40 tiles (1.3 screens wide, 4 tall). **Joins** north, columns 0-19: Aurora; south, columns 0-19: Fontaine.
 - **Named warriors here**: Lancer HARUTAKA (NORMAL, GROUND; GIBLE, GABITE, GARCHOMP).
 - On the map: a bridge. **Ground**: a long stone weir in shallow water; you walk along its top with water pouring over on the left.
-- **Path**: one screen straight, two steps down to a gravel bank, up again by a broken sluice, then the red bridge into Fontaine. **Landmark**: a row of seven stone OSHAWOTT.
+- **Path**: one screen straight, two steps down to a gravel bank, up again by a broken sluice, then the red bridge into Fontaine. **Landmark**: a row of seven stone OSHAWOTT. Open from Greenleaf's crest.
 - **Wild**: water MAGIKARP, WOOPER, PIPLUP; bank WOOPER, MINCCINO; rare BIBAREL. **Items**: FRESH WATER; hidden PEARL in the third statue.
 
 #### R04 Cinder Causeway
@@ -1311,7 +1356,7 @@ screen; the trees and the light change at each border. A border stone with both 
 - **Place** cell (2, 21). **Size** 20 x 120 tiles (1.3 screens wide, 12 tall). **Joins** north, columns 0-19: Violight; east, rows 40-59: R04 Cinder Causeway; south, columns 0-19: Greenleaf.
 - **Named warriors here**: Tea Master MURASHIGE (GRASS, DRAGON; TREECKO, GROVYLE, SCEPTILE); Page HIDEAKI (BUG, FIRE; VENIPEDE, WHIRLIPEDE, SCOLIPEDE).
 - On the map: a bridge near Violight's south-east. **Ground**, south to north: hedges, a pear orchard in rows, a wood that grows darker, a long bridge (rows 22-34) beyond which it is evening, then asphalt with yellow studs.
-- **Path**: twelve screens. Orchard rows with ladders and baskets to go round (rows 80-119), a fallen tree, the toll gate at row 38 (opens at step 2), the bridge. R04 joins on the east side.
+- **Path**: twelve screens. Orchard rows with ladders and baskets to go round (rows 80-119), a fallen tree, the toll gate at row 38 (a choke point: opens with Fontaine's crest), the bridge. R04 joins on the east side.
 - **Landmark**: the toll gate, whose barrier is a tame ONIX; the lamps on the bridge.
 - **Buildings**: orchard keeper's house (4-8, 76-79), a family of four who give you one pear a day (heals one POKéMON); the toll house (12-15, 40-43), a bored official.
 - **Wild**: grass SEWADDLE, COTTONEE, CARNIVINE, TREECKO; rare SNIVY; north of the bridge SHINX, MAREEP, rare PICHU. **Items**: GREEN SHARD, ETHER, SITRUS x3; hidden BIG ROOT in the wood, PARLYZ HEAL under the bridge's end.
@@ -1338,7 +1383,7 @@ screen; the trees and the light change at each border. A border stone with both 
 - **Place** cell (10, 20). **Size** 40 x 120 tiles (2.7 screens wide, 12 tall). **Joins** north, columns 0-39: Pugilis; east, rows 40-79: R49 Rainbow Shoals; south, columns 0-39: R07 Falls Road; west, rows 40-79: Ignis.
 - **Named warriors here**: Scholar TOKITAKA (FIGHTING, FIRE; TIMBURR, GURDURR, CONKELDURR); Strongman TADATSUNE (FIGHTING; MACHOP, MACHOKE, MACHAMP).
 - On the map: bridges Ignis-Pugilis and Fontaine-Pugilis. **Ground**: tall reeds in brackish water, boardwalks on two levels, Ignis's brown shore to the west.
-- **Path**: zigzag boardwalks; the toll gate at row 36 (opens at step 2); then a causeway with stone champions into Pugilis. R49's boat stage is at (39, 50).
+- **Path**: zigzag boardwalks; the toll gate at row 36 (opens with Pugilis's crest), with stakes through the water on both sides; then a causeway with stone champions into Pugilis. R49's boat stage is at (39, 50), chained until Cragspur's crest; it is the one gap in the reef along the sea edge.
 - **Landmark**: a watch hut on stilts with windsocks; a man inside counts birds (STARLY) and always loses count at 99. **Wild**: reeds WOOPER, BIDOOF; north MACHOP, TIMBURR; water MAGIKARP, SPHEAL.
 - **Items**: HYPER POTION, MAX REPEL; hidden DIVE BALL, IRON.
 
@@ -1346,14 +1391,14 @@ screen; the trees and the light change at each border. A border stone with both 
 - **Place** cell (9, 20). **Size** 20 x 40 tiles (1.3 screens wide, 4 tall). **Joins** north, columns 0-19: R11 Wrestlers' Meadow; south, columns 0-19: Ignis.
 - **Named warriors here**: Princess ASAHI (GROUND, FIRE; DRILBUR, EXCADRILL).
 - On the map: a bridge at Ignis's north. **Ground**: one arched bridge of black stone, 30 tiles long; warm wind and ash flakes to the middle, clear sky after.
-- **Path**: over the arch; half way a broken parapet lets you drop to a ledge below and walk back under the bridge. **Landmark**: the bridge itself, with a poet's niche in its middle pier (he sells one bad verse for 10).
+- **Path**: from the Pugilis side first, for Ignis's gate opens with Pugilis's crest: over the arch; half way a broken parapet lets you drop to a ledge below and walk back under the bridge. **Landmark**: the bridge itself, with a poet's niche in its middle pier (he sells one bad verse for 10).
 - **Wild**: on the ledge MACHOP, TEPIG; rare MONFERNO. **Items**: RED SHARD on the ledge; hidden CHARCOAL in the niche.
 
 #### R10 Pylon Gap
 - **Place** cell (3, 19). **Size** 60 x 20 tiles (4 screens wide, 2 tall). **Joins** east, rows 0-19: R11 Wrestlers' Meadow; west, rows 0-19: Violight.
 - **Named warriors here**: Page TADASUMI (WATER, ELECTRIC; BLITZLE, ZEBSTRIKA); Veteran DŌSETSU (ELECTRIC; SHINX, LUXIO, LUXRAY).
 - On the map: a mountain pass, Violight to Pugilis. **Ground**: a brown rock cut with cables overhead; blue night in the west, dawn in the east.
-- **Path**: round the feet of three pylons, up steps and down. **Landmark**: the middle pylon, with an EMOLGA's nest.
+- **Path**: round the feet of three pylons, up steps and down. A fourth lies across the cut at Violight's gate until YOSHIHIRO's wrestlers lift it (Pugilis's crest). **Landmark**: the middle pylon, with an EMOLGA's nest.
 - **Wild**: grass SHINX, JOLTIK, BLITZLE, TIMBURR; rare EMOLGA. **Items**: IRON, SUPER REPEL; hidden YELLOW SHARD at the third pylon.
 
 #### R11 Wrestlers' Meadow
@@ -1381,7 +1426,7 @@ screen; the trees and the light change at each border. A border stone with both 
 - **Place** cell (1, 15). **Size** 100 x 20 tiles (6.7 screens wide, 2 tall). **Joins** north, columns 40-79: Chrysalia; east, rows 0-19: R15 Thornwall Road; south, columns 0-19: R13 Lantern Grade.
 - **Named warriors here**: Gourmet UJIHIRO (BUG; SEWADDLE, SWADLOON, LEAVANNY); Spy SENA (BUG; BEEDRILL).
 - On the map: the one coast road through Chrysalia, with a spur to the castle. **Ground**: mulberry orchards, silk hung on lines, the ridge to the south, a glimpse of sea to the north in the west part.
-- **Path**: through the drying silk, curtains two tiles high, whose way through is not straight. **Landmark**: the silk, in the kingdom's purple.
+- **Path**: through the drying silk, curtains two tiles high, whose way through is not straight. At the east end (columns 96-98) YOSHIMOTO's giant PokéMari ball shuts the road until Chrysalia's crest (a choke point). **Landmark**: the silk, in the kingdom's purple.
 - **Building**: silk dryers' long house (70-78, 4-8): women who sing at work; bring back their lost SEWADDLE (it is in the curtains) for a SILK SCARF.
 - **Wild**: grass SEWADDLE, PINECO, VENIPEDE, JOLTIK; rare BEEDRILL. **Items**: SITRUS x2, HYPER POTION; hidden HONEY.
 
@@ -1389,7 +1434,7 @@ screen; the trees and the light change at each border. A border stone with both 
 - **Place** cell (6, 15). **Size** 120 x 20 tiles (8 screens wide, 2 tall). **Joins** east, rows 0-19: R16 Mirror Bend; south, columns 20-39: R12 Cocoon Pass; south, columns 100-119: R22 Caravan Road; west, rows 0-19: R14 Mulberry Road.
 - **Named warriors here**: Lancer MUNENORI (BUG, STEEL; SCYTHER, SCIZOR); Adventurer KAMANOSUKE (BUG, FIRE; SCYTHER, SCIZOR); Courtier FUJITAKA (PSYCHIC, ICE; LAPRAS).
 - On the map: the coast road's east end, which forks to Pugilis, Terrera and Illusio. **Ground**: bramble walls, the sound of the sea to the north, the mountain wall to the south with two openings (R12, R22).
-- **Path**: weaving through brambles with two dead ends that hold items. The palisade across column 62 opens at step 3. **Landmark**: that palisade, half SHINGEN's red and half KENSHIN's white; the two garrisons shout at each other over it and, off duty, play dice through a hole.
+- **Path**: weaving through brambles with two dead ends that hold items. The palisade across column 62 opens with Illusio's crest. **Landmark**: that palisade, half SHINGEN's red and half KENSHIN's white; the two garrisons shout at each other over it and, off duty, play dice through a hole.
 - **Wild**: grass PINECO, VENIPEDE, SCRAGGY; SANDILE by R22; rare RALTS in the east. **Items**: ULTRA BALL x2, FULL HEAL; hidden METAL COAT in the south pocket.
 
 #### R16 Mirror Bend
@@ -1412,10 +1457,10 @@ screen; the trees and the light change at each border. A border stone with both 
 - **Place** cell (12, 19). **Size** 80 x 20 tiles (5.3 screens wide, 2 tall). **Joins** east, rows 0-19: Terrera; south, columns 0-39: Pugilis Farm; south, columns 40-79: Terrera Park; west, rows 0-19: Pugilis.
 - **Named warriors here**: Adventurer SEIKAI (FIGHTING, FIRE; TIMBURR, GURDURR, CONKELDURR).
 - On the map: the pass from Pugilis's east to Terrera's south-west. **Ground**: meadow thinning to sand; low red cliffs; forty banners in rows.
-- **Path**: slalom between the banner rows; SHINGEN's gate at column 38 (opens at step 3). Pugilis Farm's gate is south at (20, 19), Terrera Park's at (60, 19).
+- **Path**: slalom between the banner rows; SHINGEN's gate at column 38 (a choke point: opens with Pugilis's crest, when the siege of Pugilis is over). Pugilis Farm's gate is south at (20, 19), Terrera Park's at (60, 19).
 - **Landmark**: the banners; a stone where two armies once stopped because it was dinner time. **Wild**: grass MACHOP, BIDOOF; sand SANDILE, WOOPER, MINCCINO. **Items**: SOFT SAND, HYPER POTION; hidden NUGGET at the seventeenth banner.
 
-### 4.2 The middle and the east (step 4)
+### 4.2 The middle and the east (steps 9 to 13)
 
 #### R17 Dreamers' Road
 - **Place** cell (17, 14). **Size** 80 x 20 tiles (5.3 screens wide, 2 tall). **Joins** east, rows 0-19: R19 Four Winds Cross; west, rows 0-19: Illusio.
@@ -1444,14 +1489,14 @@ screen; the trees and the light change at each border. A border stone with both 
 - **Place** cell (21, 7). **Size** 40 x 120 tiles (2.7 screens wide, 12 tall). **Joins** north, columns 20-39: Valora; east, rows 80-99: R21 Cloud Stair; south, columns 0-39: R19 Four Winds Cross; west, rows 80-119: R18 Mirage Shore.
 - **Named warriors here**: Strategist KAZUMASA (STEEL; SHIELDON, BASTIODON); Rafter Ninja KATSU (STEEL; ARON, LAIRON, AGGRON).
 - On the map: the road north under Avia's west wall, and the bridge to Valora. **Ground**: a green mountain wall on the east with cloud pouring down it like water, fir wood on the west; in the north the cloud stops and steel girders begin.
-- **Path**: three terraces. R21's stair goes up on the east side in the south; the last bridge (rows 14-24) is iron and shut until step 5. **Landmark**: a stone bird ten tiles long cut in the wall; a lift basket on a rope.
+- **Path**: three terraces. R21's stair goes up on the east side in the south; the last bridge (rows 14-24) is iron, over a dry gorge with overhanging walls, and drawn up until Valora's crest. **Landmark**: a stone bird ten tiles long cut in the wall; a lift basket on a rope.
 - **Wild**: grass STARLY, RUFFLET, SCRAGGY, GASTLY (in cloud); north LITWICK, ARON. **Items**: SHARP BEAK, HYPER POTION x2, CALCIUM; hidden IRON BALL, SYLPH'S FEATHERS.
 
 #### R21 Cloud Stair
 - **Place** cell (23, 11). **Size** 40 x 20 tiles (2.7 screens wide, 2 tall). **Joins** east, rows 0-19: Avia; west, rows 0-19: R20 Cloudfoot Road.
 - **Named warriors here**: nobody named.
 - On the map: the pass, Illusio's east to Avia's west. **Ground**: broad steps with turf and cloud. **Path**: stair, landing, stair, turned three times. **Landmark**: the gate with wings, and the first look down on the sea of cloud.
-- **Wild**: STARLY, ZUBAT, RUFFLET. **Items**: hidden BRIGHTPOWDER on the third landing. No trainers; a guard salutes.
+- **Wild**: STARLY, ZUBAT, RUFFLET. **Items**: hidden BRIGHTPOWDER on the third landing. No trainers; a guard salutes, and keeps the gate shut until Avia's crest.
 
 #### R24 Great Sand
 - **Place** cell (18, 16). **Size** 80 x 60 tiles (5.3 screens wide, 6 tall). **Joins** north, columns 60-79: R19 Four Winds Cross; west, rows 40-59: Terrera.
@@ -1503,7 +1548,7 @@ screen; the trees and the light change at each border. A border stone with both 
 #### R31 Moonless Bridge
 - **Place** cell (30, 24). **Size** 60 x 20 tiles (4 screens wide, 2 tall). **Joins** north, columns 40-59: R32 Bogfoot Road; west, rows 0-19: R30 Umbral Woods.
 - **Named warriors here**: nobody named.
-- On the map: the bridge, Yaksha to Viperia. **Ground**: a covered bridge of dark wood over a black strait; bog mist in the east. **Path**: two floors inside: windows above, stores below, joined by three ladders. **Landmark**: the names of the builders cut in the beams, half of them with DARK signs and half with POISON.
+- On the map: the bridge, Yaksha to Viperia. **Ground**: a covered bridge of dark wood over a black strait; bog mist in the east. **Path**: two floors inside: windows above, stores below, joined by three ladders. The west doors (column 0) are shut until Yaksha's crest (a choke point). **Landmark**: the names of the builders cut in the beams, half of them with DARK signs and half with POISON.
 - **Wild**: ZUBAT, GASTLY. **Items**: hidden DUSK BALL x3 on the lower floor. No trainers fixed.
 
 #### R32 Bogfoot Road
@@ -1515,7 +1560,7 @@ screen; the trees and the light change at each border. A border stone with both 
 #### R33 Fang Pass
 - **Place** cell (28, 18). **Size** 80 x 20 tiles (5.3 screens wide, 2 tall). **Joins** east, rows 0-19: Viperia; west, rows 0-19: Cragspur.
 - **Named warriors here**: Strategist HARUYUKI (FLYING, GROUND; RUFFLET, BRAVIARY).
-- On the map: the pass, Cragspur to Viperia. **Ground**: two rows of pointed grey rocks like teeth; tan in the west, violet haze in the east. **Path**: in and out between the teeth, and a cable basket over a gap. **Landmark**: the Tongue, a red carpet of moss with a bench.
+- On the map: the pass, Cragspur to Viperia. **Ground**: two rows of pointed grey rocks like teeth; tan in the west, violet haze in the east. **Path**: in and out between the teeth, and a cable basket over a gap (columns 38-42), which hangs on the Viperia side until Viperia's crest. **Landmark**: the Tongue, a red carpet of moss with a bench.
 - **Wild**: ARON, EKANS, SKORUPI, ROGGENROLA. **Items**: HYPER POTION; hidden RARE STONE under the last tooth.
 
 #### R34 Deepwood Road
@@ -1528,7 +1573,7 @@ screen; the trees and the light change at each border. A border stone with both 
 #### R35 Summit Road
 - **Place** cell (27, 12). **Size** 20 x 120 tiles (1.3 screens wide, 12 tall). **Joins** south, columns 0-19: Cragspur; west, rows 0-19: Avia.
 - **Named warriors here**: Rafter Ninja OTSŪ (FLYING; DRIFLOON, DRIFBLIM).
-- On the map: the pass, Cragspur to Avia. **Ground**: rock, then alpine grass, then cloud, and above it blue sky. **Path**: twelve screens: nine hairpins, two caves of one room, a rope ladder; ledges to come down fast. A side stair at row 40 goes to Avia Snowy Mountain.
+- On the map: the pass, Cragspur to Avia. **Ground**: rock, then alpine grass, then cloud, and above it blue sky. **Path**: twelve screens: nine hairpins, two caves of one room, a rope ladder (row 44), drawn up until Avia's crest; ledges to come down fast. A side stair at row 40 goes to Avia Snowy Mountain.
 - **Landmark**: Halfway Hut (4-9, 62-65: healer, soup); the point where you come out above the cloud. **Wild**: ROGGENROLA, ARON; higher STARLY, RUFFLET, SCRAGGY; caves ZUBAT, BOLDORE. **Items**: SHARP BEAK, CARBOS; hidden NUGGET behind the hut, OVAL STONE.
 
 #### R36 Feather Road
@@ -1546,7 +1591,7 @@ screen; the trees and the light change at each border. A border stone with both 
 #### R38 Candle Road
 - **Place** cell (31, 7). **Size** 40 x 80 tiles (2.7 screens wide, 8 tall). **Joins** north, columns 0-39: Spectra; south, columns 0-39: R37 Fogbank Road; west, rows 40-79: R39 Windmill Road.
 - **Named warriors here**: Princess ASA (POISON, GHOST; DRIFLOON, DRIFBLIM); Strategist MASANOBU (GHOST, FIRE; LITWICK, LAMPENT, CHANDELURE).
-- On the map: Avia's north-east bridge to Spectra's south-west. **Ground**: black firs, a pale path, candles on stones. **Path**: gentle bends; each trainer you beat lights ten candles, and the dark gets smaller. The north half opens at step 5. **Landmark**: a rest shed (24-29, 48-51) whose guests have left their tea still hot.
+- On the map: Avia's north-east bridge to Spectra's south-west. **Ground**: black firs, a pale path, candles on stones. **Path**: gentle bends; each trainer you beat lights ten candles, and the dark gets smaller. A wall of ice at rows 38-39 shuts the north half until Avia's crest and MITSUHIDE's first fight (a choke point). **Landmark**: a rest shed (24-29, 48-51) whose guests have left their tea still hot.
 - **Wild**: LITWICK, DUSKULL, GASTLY; rare MISDREAVUS. **Items**: SPELL TAG, ULTRA BALL; hidden CLEANSE TAG in the shed.
 
 #### R39 Windmill Road
@@ -1555,43 +1600,43 @@ screen; the trees and the light change at each border. A border stone with both 
 - On the map: Avia's north side, toward Spectra. **Ground**: green downs above the cloud with six windmills and buckwheat in flower, darker eastward. **Path**: from mill to mill, with moving shadows of sails. **Landmark**: the mills; one can be entered (the Miller's, 44-49, 14-19, three floors 8 x 8: the wind lifts you to the roof, ZINC).
 - **Wild**: STARLY, RUFFLET, MINCCINO; east GASTLY, DUSKULL. **Items**: LEPPA x2, HYPER POTION; hidden WHITE HERB.
 
-### 4.3 The north (steps 5 and 6)
+### 4.3 The north (steps 14 to 18)
 
 #### R40 Foundry Road
 - **Place** cell (24, 5). **Size** 140 x 20 tiles (9.3 screens wide, 2 tall). **Joins** east, rows 0-19: Spectra; west, rows 0-19: Valora.
 - **Named warriors here**: Princess TOKU (STEEL; ARON, LAIRON, AGGRON); Courtier TOMONORI (STEEL, DRAGON; AXEW, FRAXURE, HAXORUS).
-- On the map: the bridge, Valora to Spectra. **Ground**: a tunnel with cyan lights (columns 0-40), slag heaps and rails, then black firs and an iron bridge (columns 90-104). **Path**: rail carts carry you when you step on them, with three stops. **Landmark**: a cold furnace where a LAMPENT lives.
+- On the map: the bridge, Valora to Spectra. **Ground**: a tunnel with cyan lights (columns 0-40), slag heaps and rails, then black firs and an iron bridge (columns 90-104). **Path**: rail carts carry you when you step on them, with three stops. You come from Spectra, whose steel gate opens with Spectra's crest. **Landmark**: a cold furnace where a LAMPENT lives.
 - **Wild**: LITWICK, ARON, PAWNIARD; east DUSKULL. **Items**: METAL COAT, IRON, FULL RESTORE; hidden MAGNET, STARDUST.
 
 #### R41 Gilded Grade
 - **Place** cell (23, 2). **Size** 60 x 60 tiles (4 screens wide, 6 tall). **Joins** east, rows 0-19: Dragnor; south, columns 0-19: Valora.
 - **Named warriors here**: Courtier YOSHITERU (STEEL; BELDUM, METANG, METAGROSS).
-- On the map: Valora's north bridge to Dragnor. **Ground**: golden-yellow rock, a road of gold stone with a black edge. **Path**: a square spiral of three levels with drawbridges; soldiers in black at the corners. The lift from Valora arrives in the south.
+- On the map: Valora's north bridge to Dragnor. **Ground**: golden-yellow rock, a road of gold stone with a black edge. **Path**: a square spiral of three levels with drawbridges; soldiers in black at the corners. The lift from Valora arrives in the south, from Nixtorm's crest on. Dragnor's gatehouse at the far end stays shut until Dragnor's crest, so this road is a side trip until then.
 - **Landmark**: seventeen stone lords with their faces turned away; those you have beaten have turned round. **Wild**: ARON, EKANS, DEINO; rare AXEW. **Items**: MAX POTION, RARE CANDY; hidden DRAGON FANG behind the empty eighteenth base.
 
 #### R42 Snowline Road
 - **Place** cell (19, 1). **Size** 140 x 20 tiles (9.3 screens wide, 2 tall). **Joins** east, rows 0-19: Dragnor; west, rows 0-19: Nixtorm.
 - **Named warriors here**: Strongman MITSUTADA (ICE; SPHEAL, SEALEO, WALREIN); Swordswoman KITSUNO (DRAGON; DRATINI, DRAGONAIR, DRAGONITE).
-- On the map: the border of Nixtorm and Dragnor. **Ground**: ice in the west half, yellow rock in the east; the snowline is a real line. **Path**: ice slides in the west, stairs in the east, a roofed gallery against avalanches in the middle. **Landmark**: a hot spring exactly on the line, half of it frozen.
+- On the map: the border of Nixtorm and Dragnor. **Ground**: ice in the west half, yellow rock in the east; the snowline is a real line. **Path**: ice slides in the west, stairs in the east, a roofed gallery against avalanches in the middle. This is the road to Dragnor: it opens with Nixtorm's crest, and the gatehouse at its east end with OICHI (a choke point). **Landmark**: a hot spring exactly on the line, half of it frozen.
 - **Wild**: SNORUNT, CUBCHOO, SPHEAL; east DEINO; rare GIBLE. **Items**: NEVERMELTICE, FULL HEAL; hidden ICY ROCK, DRAGON SCALE.
 
 #### R43 Old Docks
 - **Place** cell (18, 3). **Size** 80 x 60 tiles (5.3 screens wide, 6 tall). **Joins** north, columns 0-19: Nixtorm; east, rows 40-59: Valora; south, columns 0-39: R48 Hollow Strait.
 - **Named warriors here**: Rafter Ninja HATSUME (STEEL, FIRE; PAWNIARD, BISHARP).
-- On the map: the wooden piers west of Valora and the thin quay to Nixtorm. **Ground**: old piers over grey water, ice floes in the west, warehouses. **Path**: a maze of piers on two levels, with a drawbridge moved by a crane. R48 comes in from the south by water.
+- On the map: the wooden piers west of Valora and the thin quay to Nixtorm. **Ground**: old piers over grey water, ice floes in the west, warehouses. **Path**: a maze of piers on two levels, with a drawbridge (columns 40-44) moved by a crane, raised until Valora's crest (a choke point); till then a boom and a net shut the water under it. R48 comes in from the south by water.
 - **Landmark**: a warship on the slip that nobody has finished. **Buildings**: warehouse (50-58, 40-47: a crate puzzle, and the travelling merchant's store); harbour office (64-68, 42-45: an official who counts SPHEAL).
 - **Wild**: water SPHEAL, SEALEO, MAGIKARP; piers EKANS, LITWICK. **Items**: WATER STONE, IRON; hidden PEARL x2, HYPER POTION.
 
 #### R44 Lanternfire Road
 - **Place** cell (28, 2). **Size** 80 x 60 tiles (5.3 screens wide, 6 tall). **Joins** south, columns 60-79: Spectra; west, rows 0-19: Dragnor.
 - **Named warriors here**: Swordswoman GOTOKU (DRAGON; DEINO, ZWEILOUS, HYDREIGON).
-- On the map: the border of Dragnor and Spectra. **Ground**: dark wood and yellow rock, blue fire in iron baskets. **Path**: up in broad bends to Dragnor's east gatehouse; the blue fires change places while your back is turned. **Landmark**: a graveyard of old swords, points down.
+- On the map: the border of Dragnor and Spectra. **Ground**: dark wood and yellow rock, blue fire in iron baskets. **Path**: up in broad bends to Dragnor's east gatehouse, shut until Dragnor's crest; the blue fires change places while your back is turned. **Landmark**: a graveyard of old swords, points down.
 - **Wild**: DUSKULL, LITWICK, DEINO; rare DRIFLOON. **Items**: FIRE STONE, MAX REVIVE; hidden SPELL TAG.
 
 #### R45 Frostback Trail
 - **Place** cell (17, 0). **Size** 100 x 20 tiles (6.7 screens wide, 2 tall). **Joins** south, columns 0-39: Nixtorm; by cave: the Backbone Cave.
 - **Named warriors here**: nobody named.
-- On the map: Nixtorm's land behind Dragnor. **Ground**: the ice ridge along the top of the world, the open sea with icebergs to the north. **Path**: along the ridge over ice bridges; one gives way when crossed and shows a lower path. **Landmark**: northern lights; the back of Dragnor's tower with its mast.
+- On the map: Nixtorm's land behind Dragnor. **Ground**: the ice ridge along the top of the world, the open sea with icebergs to the north. **Path**: along the ridge over ice bridges; one gives way when crossed and shows a lower path. Open from Nixtorm's crest. **Landmark**: northern lights; the back of Dragnor's tower with its mast.
 - No trainers: the quiet road. A wanderer in a tent gives soup (heals). **Wild**: SNORUNT, CUBCHOO; rare BEARTIC; water SPHEAL. **Items**: BLUE SHARD, MAX ELIXIR; hidden NEVERMELTICE. East end: the Backbone Cave.
 
 #### The Backbone Cave
@@ -1602,7 +1647,7 @@ screen; the trees and the light change at each border. A border stone with both 
 #### R46 Ribbon Road
 - **Place** cell (32, 1). **Size** 20 x 80 tiles (1.3 screens wide, 8 tall). **Joins** south, columns 0-19: Spectra; by cave: the Backbone Cave.
 - **Named warriors here**: nobody named.
-- On the map: Nixtorm's far cape, down to Spectra. **Ground**: cliff-top moor by the north-east sea, pale grass, prayer ribbons on ropes. **Path**: along the ropes to a sealed gate at the south end (it opens from this side, or at step 5). **Landmark**: the sea arch at the end of the land; the ribbons, each with a wish.
+- On the map: Nixtorm's far cape, down to Spectra. **Ground**: cliff-top moor by the north-east sea, pale grass, prayer ribbons on ropes. **Path**: along the ropes to a sealed gate at the south end (it opens with Nixtorm's crest). **Landmark**: the sea arch at the end of the land; the ribbons, each with a wish.
 - No trainers. **Wild**: DUSKULL, SNORUNT, GASTLY; rare MISDREAVUS. **Items**: HP UP; hidden MOON STONE at the arch.
 
 ### 4.4 The water routes (SURF, or a boatman)
@@ -1610,21 +1655,21 @@ screen; the trees and the light change at each border. A border stone with both 
 #### R47 Stack Sound
 - **Place** cell (5, 13). **Size** 140 x 40 tiles (9.3 screens wide, 4 tall). **Joins** east, rows 0-39: R16 Mirror Bend; west, rows 0-39: Chrysalia.
 - **Named warriors here**: Sailor TSUNENAGA (FLYING; EMOLGA).
-- On the map: shallow sea with rock stacks, Chrysalia to Illusio. **Ground**: teal shallows, fourteen stacks, three sandbars. **Path**: a north lane whose currents carry you east and a south lane that carries you west; landings on two bars. **Landmark**: a stack with a red gate on top.
+- On the map: shallow sea with rock stacks, Chrysalia to Illusio. **Ground**: teal shallows, fourteen stacks, three sandbars. **Path**: a north lane whose currents carry you east and a south lane that carries you west; landings on two bars. Chrysalia's stage is chained until Illusio's crest. **Landmark**: a stack with a red gate on top.
 - **Wild**: water MAGIKARP, SPHEAL; rare GYARADOS; on the bars, rare ANORITH. **Items**: PEARL, DIVE BALL x3; hidden BIG PEARL.
 - **Hidden spot, Red Gate Stack**: 10 x 10, steps from the south lane: a view of both shores, and WINGED BOOTS.
 
 #### R48 Hollow Strait
 - **Place** cell (16, 6). **Size** 80 x 100 tiles (5.3 screens wide, 10 tall). **Joins** north, columns 40-79: R43 Old Docks; south, columns 0-79: R18 Mirage Shore.
 - **Named warriors here**: nobody named.
-- On the map: the shallow sea from Illusio's bay north to Valora's piers. **Ground**: green water turning grey, buoys, sunken quays. **Path**: buoys mark the channel; patrol boats send you back until step 5. **Landmark**: a drowned gatehouse whose roof you pass over.
+- On the map: the shallow sea from Illusio's bay north to Valora's piers. **Ground**: green water turning grey, buoys, sunken quays. **Path**: buoys mark the channel; IEYASU's patrol boats send you back until Valora's crest. **Landmark**: a drowned gatehouse whose roof you pass over.
 - **Wild**: water SPHEAL, SEALEO, MAGIKARP; rare LAPRAS (after the ending). **Items**: BIG PEARL; hidden STAR PIECE.
 - **Hidden spot, the Drowned Gate** (DIVE): 12 x 10: METAL COAT, BLUE SHARD, a carved name nobody can read.
 
 #### R49 Rainbow Shoals
 - **Place** cell (12, 22). **Size** 200 x 40 tiles (13.3 screens wide, 4 tall). **Joins** east, rows 0-39: R27 Southsand; west, rows 0-39: R08 Reed Road.
 - **Named warriors here**: nobody named.
-- On the map: sea with rock stacks south of Terrera. **Ground**: bright shallows over coral, spray with rainbows, Terrera's sluice wall on the north side (opened from here, it drains the farm's dry canal and gives a short cut). **Path**: thirteen screens, three lanes between reefs. Fontaine's boatbuilder also rows you over once his ship is done.
+- On the map: sea with rock stacks south of Terrera. **Ground**: bright shallows over coral, spray with rainbows, Terrera's sluice wall on the north side (opened from here, it drains the farm's dry canal and gives a short cut). **Path**: thirteen screens, three lanes between reefs. Fontaine's boatbuilder also rows you over once his ship is done. All of this waits for Cragspur's crest.
 - **Landmark**: twelve pillars of rock in a ring. **Wild**: water MAGIKARP, WOOPER; rare PANPOUR, GYARADOS. **Items**: WATER STONE, PEARL x2; hidden SEA INCENSE, BIG PEARL. No trainers fixed (two swimmers may be added).
 - **Hidden spot, the Ring of Pillars**: 12 x 12, only at low tide: old offerings and a RAINBOW GLASS to sell.
 
@@ -1645,22 +1690,22 @@ Red Gate Stack (R47), Drowned Gate (R48), Ring of Pillars (R49), the Backbone Ca
 | 4 | Aurora Ravine | It opens a month or two later, before Ignis is attacked: a second lesson at the small waterfall, with a WOOPER and a MEOWTH. | Opens with Ignis's crest. |
 | 5 | Ignis | The answer to the raid: Ignis is taken. HIDEYOSHI takes it well. | First castle. HIDEYOSHI laughs, admits he wanted to see who had the seat, and becomes your loudest friend. MITSUNARI, KIYOMASA and MASANORI blame each other. |
 | 6 | Ignis, after | KEIJI, a tall fair-haired wanderer who likes a good time, teaches how to win warriors over. | KEIJI sits on the lava bridge with a rice cake and teaches it. **First fight with the rival** beside him (5.4). |
-| 7 | Greenleaf, Fontaine (either first) | Advisers say which to attack; both are taken. | MOTONARI would sooner finish his chapter; MOTOCHIKA wants a song about it. Each says that lords in the north are falling one after another. |
-| 8 | A night at Aurora | OICHI tells the rest of the legend, and that a lord in the north, NOBUNAGA, is joining the kingdoms by force in order to destroy Ransei. | Sleep at Aurora's lodge (or step on R05/R08's border) and the scene plays on the hill under the pine. She does not say how she knows him. |
+| 7 | Greenleaf, then Fontaine | Advisers say which to attack; both are taken, either first. | MOTONARI would sooner finish his chapter; MOTOCHIKA wants a song about it. Each says that lords in the north are falling one after another. |
+| 8 | A night at Aurora | OICHI tells the rest of the legend, and that a lord in the north, NOBUNAGA, is joining the kingdoms by force in order to destroy Ransei. | Sleep at Aurora's lodge (or pass the toll gate on R05) after Fontaine, and the scene plays on the hill under the pine. She does not say how she knows him. |
 | 9 | Violight | Taken; a month later KEIJI explains the finer points of linking. | GINCHIYO will not lose to an outsider; MUNESHIGE calms her. KEIJI teaches in the lamp square. **Second fight with the rival** there. |
 | 10 | Chrysalia | Taken. | YOSHIMOTO agrees to talk only after a game of PokéMari (the puzzle). |
 | 11 | Pugilis | Taken; the hero's link becomes perfect; an old scholar explains strength and stats. | YOSHIHIRO thanks you for the fight. The scholar returns: your EEVEE's stone (one of your choice). |
-| 12 | The middle | News: NOBUNAGA now holds the eight kingdoms of the north and east, and only Terrera and Illusio stand between you and him. | A messenger on R15. The palisade: SHINGEN and KENSHIN have both sent word that they need nobody's help. |
-| 13 | Terrera, Illusio (either first) | You march on one of them. That lord refuses to join, then raids you; the hero is changed in the fight into a stronger form (the source's second rank); you also win if the raid's turns run out. Beaten in his own castle, he joins, and his old rival with him: the second kingdom is never fought for. | Each sends his two followers to a castle you hold (a siege at Pugilis from SHINGEN, at Chrysalia from KENSHIN: a set of fights with your lords beside you); then the castles, both of them (the source lets you fight for only one). EEVEE's friend, OICHI, gives you the lord's coat. |
+| 12 | The middle | News: NOBUNAGA now holds the eight kingdoms of the north and east, and only Terrera and Illusio stand between you and him. | A messenger at YOSHIHIRO's feast. You have seen the palisade on R15 on the way from Chrysalia: SHINGEN and KENSHIN have both sent word that they need nobody's help. |
+| 13 | Terrera, then Illusio | You march on one of them, whichever you like. That lord refuses to join, then raids you; the hero is changed in the fight into a stronger form (the source's second rank); you also win if the raid's turns run out. Beaten in his own castle, he joins, and his old rival with him: the second kingdom is never fought for. | Each sends his two followers to a castle you hold: a set of fights with your lords beside you. First SHINGEN's siege of Pugilis, on the day you win its crest, then his castle; then KENSHIN's siege of Chrysalia, to which SHINGEN's cart takes you and brings you back, then his (the source lets you fight for only one). EEVEE's friend, OICHI, gives you the lord's coat. |
 | 14 | The border, that night | All sit down to a meal together. NOBUNAGA walks in with ZEKROM, calls the legend a danger, and says that his vassals must be beaten first and that he waits in Dragnor. OICHI tells everyone he is her elder brother. | On R19's round place. He tests you: **first fight with NOBUNAGA**, one POKéMON (ZEKROM), which you may lose without harm. OICHI tells everyone the truth. |
 | 15 | Cragspur | Taken; UJIYASU lost to NOBUNAGA before you came, and will not join. After the **first** of NOBUNAGA's kingdoms falls, whichever it is, KEIJI brings a FIRE, a THUNDER and a WATER STONE. | KEIJI camps on R34 and turns up at the feast with the stones. **Third fight with the rival.** |
-| 16 | Avia | Taken; MASAMUNE says that he will be the one to unite Ransei. A month after the **second** of NOBUNAGA's kingdoms falls, whichever it is, comes the keepsake, the JIGGLYPUFF CHARM. | MASAMUNE says he will be your rival from now on and forgets it by supper. The charm on the needle under the rainbow. |
-| 17 | Viperia, Yaksha | Taken. NENE lost to NOBUNAGA and holds Viperia by his leave; HIDEYOSHI fights beside her there and then goes back to NOBUNAGA. KOTARŌ enjoys being beaten. | HIDEYOSHI has gone to fetch his wife and must fight you or sleep outdoors. KOTARŌ lets slip that NOBUNAGA pays him nothing: he only likes the noise. |
-| 18 | After the four | MITSUHIDE comes to warn the hero to stop. | At R38's border: **first fight with MITSUHIDE** (three POKéMON). He doubts, and it shows. |
-| 19 | Valora | Taken from IEYASU, TADAKATSU and INA. IEYASU will wait and see how your battle with NOBUNAGA ends. | IEYASU has counted everything and thinks you will win; he opens his gate when the count is right. |
-| 20 | Spectra | Taken from NŌ. Asked for her husband's reasons, she tells you to go and ask him. | She has been waiting with tea. She serves her husband out of love, not belief. |
+| 16 | Yaksha, then Viperia | Taken. NENE lost to NOBUNAGA and holds Viperia by his leave; HIDEYOSHI fights beside her there and then goes back to NOBUNAGA. KOTARŌ enjoys being beaten. | HIDEYOSHI has gone to fetch his wife and must fight you or sleep outdoors. KOTARŌ lets slip that NOBUNAGA pays him nothing: he only likes the noise. |
+| 17 | Avia | Taken; MASAMUNE says that he will be the one to unite Ransei. A month after the **second** of NOBUNAGA's kingdoms falls, whichever it is, comes the keepsake, the JIGGLYPUFF CHARM. | MASAMUNE says he will be your rival from now on and forgets it by supper. The charm on the needle under the rainbow. |
+| 18 | After the four | MITSUHIDE comes to warn the hero to stop. | At the wall of ice half way up R38: **first fight with MITSUHIDE** (three POKéMON). He doubts, and it shows. Beaten, he lets the ice down. |
+| 19 | Spectra | Taken from NŌ. Asked for her husband's reasons, she tells you to go and ask him. | She has been waiting with tea. She serves her husband out of love, not belief. |
+| 20 | Valora | Taken from IEYASU, TADAKATSU and INA. IEYASU will wait and see how your battle with NOBUNAGA ends. | IEYASU has counted everything and thinks you will win; he opens his gate when the count is right. |
 | 21 | Nixtorm | Taken from MITSUHIDE; GRACIA goes with him. OICHI says that she once overheard NOBUNAGA planning to destroy Ransei; MITSUHIDE had not known. | **Second fight with MITSUHIDE**, his castle. He asks you to stop NOBUNAGA, since he could not. When all three northern castles have fallen OICHI calls you home to Aurora for **her fight** (3.1). |
-| 22 | Dragnor's gatehouses | - | OICHI is with you. Three gates, three crests. HIDEYOSHI, SHINGEN and KENSHIN each hold one road behind you. **Fourth fight with the rival** on R41, and YUKIMURA's last at the gatehouse of R42. |
+| 22 | Dragnor's gatehouses | - | OICHI is with you. Three locks, three crests. You go in by R42, and HIDEYOSHI holds it behind you; SHINGEN stands before the shut gatehouse on R41, KENSHIN before R44's. **Fourth fight with the rival** in R42's roofed gallery, and YUKIMURA's last at its gatehouse. |
 | 23 | Dragnor | RANMARU begs OICHI not to fight her own brother. The last castle: NOBUNAGA, RANMARU and the rest are beaten; he laughs, and gives Dragnor up. | RANMARU, then **the second fight with NOBUNAGA**. He does not give up the crest: he climbs. |
 | 24 | Dragnor's roof | From every one of the seventeen castles a beam of light goes up and meets at the mast on the tower; the Infinite Tower appears in the sky. | The beams are drawn on the region map, one by one, in the order you won them. Your crests on the pavement light up. |
 | 25 | The Infinite Tower | The hero and OICHI go in and climb with a few companions. | Nine floors (5.3). OICHI beside you. Four masters hold four of them: OKUNI, HANZŌ, KEIJI, TADAKATSU. |
@@ -1680,26 +1725,26 @@ Puzzles, teams and prizes in full are in section 3. Teams are [INV] and all are 
 
 | Step | Castle | Before the lord | Lord and last POKéMON | The puzzle in short | Prize |
 |---|---|---|---|---|---|
-| 0 | Aurora, first day | - | A double beside OICHI against NAGAYASU and KOROKU | Hay field | AURORA CREST, lent |
-| 1 | Ignis | garrison of 3 | HIDEYOSHI, INFERNAPE | Pillars of lava | IGNIS CREST, FIRE STONE |
-| 2 | Greenleaf | 3 | MOTONARI, SERPERIOR | Banners, tunnels of grass, vine bridge | GREENLEAF CREST, MIRACLE SEED |
-| 2 | Fontaine | 3 | MOTOCHIKA, SAMUROTT | Two dams, three water levels | FONTAINE CREST, WATER STONE |
-| 3 | Violight | 3, MUNESHIGE | GINCHIYO, LUXRAY | Buttons and coloured current | VIOLIGHT CREST, MAGNET |
-| 3 | Chrysalia | 4 | YOSHIMOTO, FORRETRESS | Rolling balls and paper screens | CHRYSALIA CREST, SILVERPOWDER |
-| 3 | Pugilis | 3 | YOSHIHIRO, CONKELDURR | Wrestlers who push, the bell | PUGILIS CREST, BLACK BELT |
-| 4 | Terrera | 3, KUNOICHI, YUKIMURA | SHINGEN, RHYPERIOR | Lifts and sandstorms | TERRERA CREST, PROTECTOR |
-| 4 | Illusio | 3, AYA, KANETSUGU | KENSHIN, GALLADE | Teleport plates whose pairs change | ILLUSIO CREST, DAWN STONE |
-| 5 | Cragspur | 4, KAI | UJIYASU, GIGALITH | Boulders rolled at switches | CRAGSPUR CREST, HARD STONE |
-| 5 | Viperia | 3, HIDEYOSHI (a double) | NENE, CROBAT | Rooms joined by trapdoors | VIPERIA CREST, POISON BARB |
-| 5 | Avia | 4, MAGOICHI | MASAMUNE, BRAVIARY | Springboards and levers | AVIA CREST, SHARP BEAK |
-| 5 | Yaksha | 4 | KOTARŌ, ZOROARK | Dark hall, gift boxes | YAKSHA CREST, BLACKGLASSES |
-| 6 | Valora | 4, INA | IEYASU, AGGRON | Cog plates and cameras | VALORA CREST, METAL COAT |
-| 6 | Spectra | 4 | NŌ, MISMAGIUS | Statues that move unseen | SPECTRA CREST, SPELL TAG |
-| 6 | Nixtorm | 4, GRACIA | MITSUHIDE, LAPRAS | Ice, spikes, cracked floes | NIXTORM CREST, NEVERMELTICE |
-| 6, last | Aurora | - | OICHI, WIGGLYTUFF | Hay field | AURORA CREST for good, MOON STONE |
-| 7 | Dragnor | 4, RANMARU | NOBUNAGA, HYDREIGON | Bands of nodes by type | DRAGNOR CREST, DRAGON FANG |
+| 1 | Aurora, first day | - | A double beside OICHI against NAGAYASU and KOROKU | Hay field | AURORA CREST, lent |
+| 2 | Ignis | garrison of 3 | HIDEYOSHI, INFERNAPE | Pillars of lava | IGNIS CREST, FIRE STONE |
+| 3 | Greenleaf | 3 | MOTONARI, SERPERIOR | Banners, tunnels of grass, vine bridge | GREENLEAF CREST, MIRACLE SEED |
+| 4 | Fontaine | 3 | MOTOCHIKA, SAMUROTT | Two dams, three water levels | FONTAINE CREST, WATER STONE |
+| 5 | Violight | 3, MUNESHIGE | GINCHIYO, LUXRAY | Buttons and coloured current | VIOLIGHT CREST, MAGNET |
+| 6 | Chrysalia | 4 | YOSHIMOTO, FORRETRESS | Rolling balls and paper screens | CHRYSALIA CREST, SILVERPOWDER |
+| 7 | Pugilis | 3 | YOSHIHIRO, CONKELDURR | Wrestlers who push, the bell | PUGILIS CREST, BLACK BELT |
+| 8 | Terrera | 3, KUNOICHI, YUKIMURA | SHINGEN, RHYPERIOR | Lifts and sandstorms | TERRERA CREST, PROTECTOR |
+| 9 | Illusio | 3, AYA, KANETSUGU | KENSHIN, GALLADE | Teleport plates whose pairs change | ILLUSIO CREST, DAWN STONE |
+| 10 | Cragspur | 4, KAI | UJIYASU, GIGALITH | Boulders rolled at switches | CRAGSPUR CREST, HARD STONE |
+| 11 | Yaksha | 4 | KOTARŌ, ZOROARK | Dark hall, gift boxes | YAKSHA CREST, BLACKGLASSES |
+| 12 | Viperia | 3, HIDEYOSHI (a double) | NENE, CROBAT | Rooms joined by trapdoors | VIPERIA CREST, POISON BARB |
+| 13 | Avia | 4, MAGOICHI | MASAMUNE, BRAVIARY | Springboards and levers | AVIA CREST, SHARP BEAK |
+| 14 | Spectra | 4 | NŌ, MISMAGIUS | Statues that move unseen | SPECTRA CREST, SPELL TAG |
+| 15 | Valora | 4, INA | IEYASU, AGGRON | Cog plates and cameras | VALORA CREST, METAL COAT |
+| 16 | Nixtorm | 4, GRACIA | MITSUHIDE, LAPRAS | Ice, spikes, cracked floes | NIXTORM CREST, NEVERMELTICE |
+| 17 | Aurora | - | OICHI, WIGGLYTUFF | Hay field | AURORA CREST for good, MOON STONE |
+| 18 | Dragnor | 4, RANMARU | NOBUNAGA, HYDREIGON | Bands of nodes by type | DRAGNOR CREST, DRAGON FANG |
 
-"Step" is the step of 2.4 that this crest helps to complete: the castle itself can be reached one step earlier. Within a step the order is free, except that Aurora comes after the other three of step 6.
+"Step" is the step of 2.4, and the rows stand in the order they are played. No castle can be reached before the one above it is won; OICHI alone is at your side from the first day, and fights only when you hold sixteen crests.
 HIDEYOSHI's team at Viperia [INV]: INFERNAPE, SIMISEAR, DARMANITAN, beside NENE's first three.
 
 ### 5.3 The finale [S beats, INV floors]
@@ -1731,23 +1776,23 @@ second EEVEE on the day you get the first. A friend, not an enemy, and never bit
 | 1 | Ignis, lava bridge, after the crest | STARLY, MINCCINO, EEVEE | "You have the seat. Do you have the rest?" |
 | 2 | Violight, lamp square, after the crest | STARAVIA, BIBAREL, MUNNA, EEVEE's evolution (one that is strong against yours, if yours has evolved) | They have been winning warriors over on their own |
 | 3 | Cragspur, after the crest | STARAPTOR, CINCCINO, MUSHARNA, PUPITAR, the evolution | They mean to go to Dragnor alone |
-| 4 | R41, second drawbridge | STARAPTOR, CINCCINO, SNORLAX, LUCARIO, TYRANITAR, the evolution | They have thought better of it, and hold the road for you |
+| 4 | R42, the roofed gallery | STARAPTOR, CINCCINO, SNORLAX, LUCARIO, TYRANITAR, the evolution | They have thought better of it, and hold the road for you |
 | After | "Two Heroes of Ransei" (5.7) | The same, at 2 above your strongest | All seventeen again, side by side |
 
 - **YUKIMURA** (FIRE, FLYING; CHARIZARD), SHINGEN's man, is the second rival: honest and hot-headed. The siege of Pugilis; SHINGEN's castle; then once more, as a friend, at the gatehouse of R42: DARMANITAN, STARAPTOR, BRAVIARY, RHYPERIOR, INFERNAPE, CHARIZARD.
 - **KEIJI** (ROCK, FIGHTING; BASTIODON) is the **teacher**. He turns up after a stretch of the story and explains something [S]: winning warriors over (Ignis), linking (Violight), and at Cragspur he brings a FIRE, a THUNDER and a WATER STONE. He fights
   you first on the tower's sixth floor. After the ending he waits in Cragspur Cave with TERRAKION.
-- **The three boys**, MITSUNARI (PAWNIARD), KIYOMASA (FRAXURE) and MASANORI (KROKOROK), are the comic trouble: one small fight each on R04, R02 and R03 after Ignis's crest, one POKéMON each, and each sure that the other two started it. After the ending their partners are BISHARP, HAXORUS and KROOKODILE.
+- **The three boys**, MITSUNARI (PAWNIARD), KIYOMASA (FRAXURE) and MASANORI (KROKOROK), are the comic trouble: one small fight each, on R04 and R02 after Ignis's crest and on R03 after Greenleaf's, one POKéMON each, and each sure that the other two started it. After the ending their partners are BISHARP, HAXORUS and KROOKODILE.
 - **NOBUNAGA's people**: plain soldiers in black and purple with a round gold crest; RANMARU carries the orders; MITSUHIDE, NŌ and IEYASU command. They are loyal, not wicked, and go home when it is over.
 
 ### 5.5 The other side: every fight
 | Who | Where | Team |
 |---|---|---|
 | NAGAYASU, KOROKU (of Ignis) | Aurora castle (double) [S]; again on R01 | BIDOOF; TEPIG [S] |
-| The rival | Ignis, Violight, Cragspur, R41 | See 5.4 |
-| MITSUNARI, KIYOMASA, MASANORI | R04, R02, R03, after Ignis | One each (5.4) |
+| The rival | Ignis, Violight, Cragspur, R42 | See 5.4 |
+| MITSUNARI, KIYOMASA, MASANORI | R04 and R02 after Ignis, R03 after Greenleaf | One each (5.4) |
 | YUKIMURA alone | The gatehouse of R42 | Six (5.4) |
-| OICHI | Aurora, the hay field, end of step 6 | Six (3.1) |
+| OICHI | Aurora, the hay field, step 17 | Six (3.1) |
 | OKUNI, HANZŌ, KEIJI, TADAKATSU | The Infinite Tower | Six each (5.3) |
 | YUKIMURA, KUNOICHI (of Terrera) | The siege of Pugilis; then the castle | Three each (3.8) |
 | AYA, KANETSUGU (of Illusio) | The siege of Chrysalia; then the castle | Three each (3.9) |
@@ -1758,7 +1803,7 @@ second EEVEE on the day you get the first. A friend, not an enemy, and never bit
 | KOTARŌ | Yaksha castle; hides on R30 as a statue | Six (3.12) |
 | RANMARU | Dragnor castle | LUCARIO, DRAGONITE, AGGRON |
 | NOBUNAGA | 2: Dragnor castle; 3: the roof | Six (3.17); six (5.3) |
-| The black banners | Pickets at R17's west end, R18's east end, R24's middle (step 4) | The named warriors of those roads, or two unnamed soldiers each with ARON, PAWNIARD, LITWICK |
+| The black banners | Pickets at R17's west end, R18's east end, R24's middle (from Illusio's crest, step 9) | The named warriors of those roads, or two unnamed soldiers each with ARON, PAWNIARD, LITWICK |
 
 ### 5.6 The scholar and the starter
 - [S] A travelling doctor of POKéMON visits a kingdom in some months and gives advice; the hero's EEVEE is there from the start and may become any of its eight forms (table in section 10). There is no laboratory and no name for him on the pages read [UNSURE whether he has one].
@@ -2253,6 +2298,7 @@ form of a person: I first, II after they have grown. The rank not drawn is free 
 | 17 | Dragnor | DRAGON | **NOBUNAGA** (also Champion) | DRAGON, ELECTRIC | HYDREIGON | KIYOMASA | Rank II |
 
 - In all sixteen kingdoms the player conquers, the lord of the main story also has the kingdom's type as their first. Nobody had to be moved, and nobody leads two.
+- **The numbers** are labels, not the order: that is in 2.4.
 - **Aurora** is the one open seat, since the player rules it. OICHI takes it: NORMAL is her first type, she is at your side from the start, and the source puts her in charge there in several episodes. She is NOBUNAGA's sister, so the first crest and the last are held by the same family.
 - **NOBUNAGA is Dragnor's lord and the Champion**, in two fights, as in the source. If one person should not have both: RANMARU leads Dragnor (he would be the only lord off his kingdom's type) and NOBUNAGA is Champion only. In the source's last episode RANMARU does mind Dragnor.
 - **FAIRY**: the source has seventeen types and no such kingdom, and we add none. JIGGLYPUFF and WIGGLYTUFF are NORMAL/FAIRY in our game, which still suits Aurora.
@@ -2356,7 +2402,7 @@ In the main story, the defenders of Cragspur, Avia, Viperia, Yaksha, Valora, Nix
 
 #### 9. Illusio (PSYCHIC): KENSHIN
 - **Partner and ace:** GALLADE. **Rematch:** MEWTWO.
-- **Why:** main-story ruler; PSYCHIC first. In the source the player chooses Terrera or Illusio: beat SHINGEN in Terrera and KENSHIN joins with his kingdom without a fight; beat KENSHIN in Illusio and SHINGEN does the same. So whichever gym is taken second can be framed as a friendly test he asks for. **Runner-up:** KANETSUGU (PSYCHIC only; ALAKAZAM), his own follower, a good gym second.
+- **Why:** main-story ruler; PSYCHIC first. In the source the player chooses Terrera or Illusio: beat SHINGEN in Terrera and KENSHIN joins with his kingdom without a fight; beat KENSHIN in Illusio and SHINGEN does the same. Here SHINGEN comes first, so KENSHIN's castle can be framed as a friendly test he asks for. **Runner-up:** KANETSUGU (PSYCHIC only; ALAKAZAM), his own follower, a good gym second.
 - **Way of being** [INV]: speaks little; feels most alive in battle.
 - **Rank II (draw this). Adult, tall.** White hood hiding the hair, with two small wing-like tufts and a black and gold visor band; pale skin, stern face. Big purple mantle with gold fringe, white armour, purple and gold bracers, red sash; white armour skirt, dark boots.
   - Stands out: white hood over a purple mantle.
@@ -2997,12 +3043,15 @@ These notes take the first answer everywhere, so that a builder can begin. Each 
 1. The player is the young lord of Aurora. Or: a visitor beside a separate hero.
 2. EEVEE alone as the starter. Or: a choice of CHIMCHAR, SNIVY and OSHAWOTT.
 3. The ten legends are partners of lords, fought and not caught. Or: to be caught by those who have not got them.
-4. 49 roads. The source's map has 34 borders, and every one has its road here; only R09, R24, R48 and R49 could go and leave every border with a road. A deeper cut (R45, R46, the Backbone Cave, R47) loses the borders Nixtorm - Spectra and Chrysalia - Illusio.
+4. 49 roads. The source's map has 34 borders, and every one has its road here; only R09, R24, R48 and R49 could go and leave every border with a road. A deeper cut (R45, R46, the Backbone Cave, R47) loses the borders Nixtorm - Spectra and Chrysalia - Illusio. None of these eight is on the one path, so any cut leaves the choke points standing.
 5. A League in the Infinite Tower, with four masters and NOBUNAGA as Champion. Or: no League, only the Round of Seventeen.
 6. NOBUNAGA has two seats, Dragnor and Champion. Or: RANMARU leads Dragnor.
 7. The rival is the other hero. Or: KEIJI, or nobody.
 8. The 37 episodes as short errands: the 17 castle lords' first, the rest later. Or: all at once.
 9. The fakemon of 10.2 are suggestions.
+10. The order of the castles where the source leaves it open. Ours follows the roads: Greenleaf before Fontaine; Violight, Chrysalia, Pugilis; Terrera before Illusio; Cragspur, Yaksha, Viperia, Avia; Spectra, Valora, Nixtorm. Another order needs other choke points.
+11. Which crest wakes which field move (2.4).
+12. Only R42 leads into Dragnor before its lord is beaten. Or: all three gatehouses open together with OICHI.
 
 ## 14. The pages used
 - Serebii, the Pokémon Conquest section (serebii.net/conquest): the pages on POKéMON, warlords, kingdoms and fields, swarms, items, episodes and legendaries.

@@ -51,11 +51,14 @@ const sizes = GYMS.map(([k]) => teamOf(k).length);
 A(sizes.every(n => n === 6), 'every gym fields six POKeMON', sizes.join(','));
 
 // the ramp: aces must ascend across the eight. This is the inversion that made
-// gym five easier than gym one.
+// gym five easier than gym one. These are the AUTHORED numbers, in the order they
+// were written; nobody meets them: every leader is levelled off your lead (below),
+// so the order the gyms are met in (SABRINA first, BLUE last, choke_points_johkanto_test)
+// never has a step down.
 const aces = GYMS.map(([k]) => aceOf(k).l);
-A(aces.every((l, i) => i === 0 || l > aces[i - 1]), 'the ace level ascends across all eight gyms', aces.join(' '));
+A(aces.every((l, i) => i === 0 || l > aces[i - 1]), 'the authored ace level ascends down the list', aces.join(' '));
 const weakest = GYMS.map(([k]) => Math.min(...teamOf(k).map(p => p.l)));
-A(weakest.every((l, i) => i === 0 || l >= weakest[i - 1]), 'and so does the floor — no gym is a step backwards', weakest.join(' '));
+A(weakest.every((l, i) => i === 0 || l >= weakest[i - 1]), 'and so does the floor — no roster is a step backwards', weakest.join(' '));
 // inside a team, the ace is the strongest thing the leader owns
 const bst = id => Object.values(bat[id]?.baseStats || {}).reduce((a, b) => a + b, 0);
 const badAce = GYMS.filter(([k]) => teamOf(k).some(p => bst(p.s) > bst(aceOf(k).s)));

@@ -1,0 +1,24 @@
+{
+ "name": "PracticeRoomCottage",
+ "about": "one room for two houses: the plan is called after the layout",
+ "kind": "house",
+ "sheet": ["hoenn", "GenericBuilding", "Building"],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 3, "y": 7, "name": "mat"},
+  {"what": "cupboard", "x": 0, "y": 0},
+  {"what": "window", "x": 4, "y": 0},
+  {"what": "table", "x": 5, "y": 3},
+  {"what": "plant", "x": 0, "y": 6}
+ ],
+ "marks": {"by-the-table": [4, 4]}
+}

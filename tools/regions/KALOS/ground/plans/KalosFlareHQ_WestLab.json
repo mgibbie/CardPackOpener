@@ -1,0 +1,113 @@
+{
+ "name": "KalosFlareHQ_WestLab",
+ "about": "a small white laboratory: a table with three balls in the middle, and the machines that filled them round the walls",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosLaboratory",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHH",
+  "HHHHHHHHHHHHH",
+  "fffffffffffff",
+  "fffffffffffff",
+  "fffffffffffff",
+  "fffffffffffff",
+  "ggggfffffffff",
+  "ggggfffffffff",
+  "fffffffffffff",
+  "fffffffffffff"
+ ],
+ "stamps": [
+  {
+   "what": "three balls on a table",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "screens over a desk on clean",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "tube of green light on clean",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "tube of green light on clean",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "cupboard with drawers on clean",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "cupboard with drawers on clean",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "ball machine on clean",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "ball machine on clean",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "what": "stool on clean",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "bin on clean",
+   "x": 12,
+   "y": 9
+  }
+ ],
+ "people": [
+  {
+   "x": 8,
+   "y": 3,
+   "who": "SINNOH_SCIENTIST_M",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "scientist": [
+   8,
+   3
+  ],
+  "before-the-balls": [
+   6,
+   6
+  ]
+ }
+}

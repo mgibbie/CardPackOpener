@@ -1,0 +1,37 @@
+{
+ "name": "KalosLumioseCity_CafesOffice_4F",
+ "about": "A tasting room: shelves of coffee tins, sacks in the corner and a long table of little cups",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "stairs down", "x": 0, "y": 0, "name": "stairs-down"},
+  {"what": "window", "x": 3, "y": 0},
+  {"what": "shelf of coffee", "x": 7, "y": 0},
+  {"what": "shelf of coffee", "x": 10, "y": 0},
+  {"what": "table of coffee samples", "x": 4, "y": 4, "name": "samples"},
+  {"what": "table of coffee samples", "x": 7, "y": 4},
+  {"what": "sacks of coffee", "x": 11, "y": 4},
+  {"what": "sacks of coffee", "x": 11, "y": 6},
+  {"what": "sacks of coffee", "x": 9, "y": 7},
+  {"what": "desk with a computer", "x": 1, "y": 7},
+  {"what": "office chair", "x": 2, "y": 6},
+  {"what": "plant at the left wall", "x": 0, "y": 4}
+ ],
+ "people": [
+  {"x": 2, "y": 6, "who": "MAN_3", "faces": "down"},
+  {"x": 8, "y": 3, "who": "SINNOH_WAITER", "faces": "down"},
+  {"x": 5, "y": 6, "who": "WOMAN_2", "faces": "up"}
+ ],
+ "marks": {"star-piece-person": [5, 6], "prism-scale-person": [2, 6], "taster": [8, 3], "samples-front": [8, 6]}
+}

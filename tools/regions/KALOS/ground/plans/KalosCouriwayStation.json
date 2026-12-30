@@ -1,0 +1,61 @@
+{
+ "name": "KalosCouriwayStation",
+ "about": "Couriway Station: an empty track that ends at a red and white buffer, one bench on the platform, and a golden clock taller than a door that fills the quiet hall",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosStation", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "............qqqqqqqqqqqqqqqq",
+  "............rrrrrrrrrrrrrrrr",
+  "............rrrrrrrrrrrrrrrr",
+  "............eeeeeeeeeeeeeeee",
+  "............ffffffffffffffff",
+  "............ffffffffffffffff",
+  "................hhhhhhhhhhhh",
+  "............................",
+  "............................",
+  "............................",
+  "............................"
+ ],
+ "stamps": [
+  {"what": "arch", "x": 3, "y": 0},
+  {"what": "arch", "x": 8, "y": 0},
+  {"what": "arched window", "x": 14, "y": 0},
+  {"what": "arched window", "x": 23, "y": 0},
+  {"what": "board of departures", "x": 17, "y": 0},
+  {"what": "poster of the train", "x": 12, "y": 0},
+  {"what": "buffer stop", "x": 12, "y": 2},
+  {"what": "the great clock", "x": 4, "y": 3},
+  {"what": "column", "x": 1, "y": 4},
+  {"what": "column", "x": 10, "y": 4},
+  {"what": "column", "x": 12, "y": 8},
+  {"what": "drinks machine", "x": 0, "y": 0},
+  {"what": "plant", "x": 14, "y": 11},
+  {"what": "bench on platform", "x": 15, "y": 6},
+  {"what": "bench on platform", "x": 20, "y": 6},
+  {"what": "bench", "x": 20, "y": 9},
+  {"what": "plant on platform", "x": 27, "y": 6},
+  {"what": "plant", "x": 0, "y": 10},
+  {"what": "suitcases", "x": 23, "y": 9},
+  {"what": "plant", "x": 11, "y": 2},
+  {"what": "mat", "door": [9, 12], "name": "mat"},
+  {"what": "plant", "x": 27, "y": 11}
+ ],
+ "people": [
+  {"x": 6, "y": 10, "who": "OLD_WOMAN", "faces": "up"}
+ ],
+ "items": [
+  {"x": 26, "y": 7, "item": "RARE_CANDY"}
+ ],
+ "hidden": [
+  {"x": 18, "y": 7, "item": "POKE_BALL"},
+  {"x": 21, "y": 11, "item": "BURN_HEAL"}
+ ],
+ "marks": {
+  "rare-candy": [26, 7],
+  "hidden-poke-ball": [18, 7],
+  "hidden-burn-heal": [21, 11],
+  "tm89-lady": [6, 10]
+ }
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_SHABBONEAU_CASTLE","spots":{"drawbridge":[13,17],"court":[13,15],"before-the-door":[13,14],"old-man-at-the-moat":[24,16],"visitor":[10,21],"man-in-the-court":[11,15],"well":[25,15],"castle-sign":[15,19]},"doors":{"castle-door":{"at":[[13,13]],"from":"up"}},"areas":{},"edges":{"south":{"from":12,"to":14}}}

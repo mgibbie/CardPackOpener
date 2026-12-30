@@ -41,7 +41,7 @@ import { bgmTick, daycareMenu, halfParty, moveShop, nameRater, partyPick, tradeM
 import { cardsMenu, deckSelect, dexMenu, drawWaterAnim, optionsMenu, partyMenu, playerMenu, questMenu, runMenu, startMenu, townMap, trade, trainerCard } from './ow_menustate.js';
 import { persistBattle } from './ow_battleresume.js';
 import { syncFlaggedObjects } from './ow_objsync.js';
-import { findLanding } from './ow_transitions.js';
+import { findLanding, placeName } from './ow_transitions.js';
 import { FADE_SPEED, fade, sceneBlack, sceneBlackTick } from './ow_fade.js';
 import { drawEmote } from './trainers.js';
 import { drawUnownPuzzle, unownPuzzle } from './unown_puzzle.js';
@@ -103,6 +103,7 @@ export function tick(now) {
 	// replayed later as a stale step out of a dialog, a battle or a warp
 	const tapNow = S.tapDir;
 	S.tapDir = null;
+	if (!heldKeys.includes(player.heldThrough)) player.heldThrough = null;   // the direction held since a door was taken (ow_fieldmoves.js); let go, it counts anew
 	// advance the warp fade before any `loading` bail so it keeps animating in the
 	// loading=false windows on either side of a map swap (it sits at full black
 	// during the load itself, when the loop bails and the screen is frozen anyway)
@@ -137,7 +138,7 @@ export function tick(now) {
 			// the NEW map — saying otherwise, over the old map's HUD, sent a tester
 			// looking for Lavaridge while standing on Route 112 (bug:1793302854206)
 			if (world.current && S.loadWatchFrom && world.current.name !== S.loadWatchFrom)
-				hud.textContent = `${world.current.map?.name || world.current.name} — loading was slow; some things may still be appearing.`;
+				hud.textContent = `${placeName() || world.current.name} — loading was slow; some things may still be appearing.`;
 			else if (world.current) hud.textContent = "Loading got stuck — you're back where you were.";
 			else showLoadRetry();
 			// a map drawn without its tilesheets (a stalled download) must not stay
@@ -364,6 +365,7 @@ export function tick(now) {
 			? (editView.entities ? [...npcs.list, ...trainers.list] : [])
 			: [...npcs.list, ...trainers.list, player];
 		if (!editView.on && follower && !player.mounted) sprites.push({ py: follower.py, draw: drawFollower, follow: true });
+		sprites.push(...blockers.sprites());   // guards stand among the people too
 		sprites.push(...decorSprites());   // dolls and cushions stand among the people
 		sprites.sort((a, b) => a.py - b.py);
 		// GBA draw priority from ELEVATION (engine.js drawsAboveTop): an object up

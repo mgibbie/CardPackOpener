@@ -1,0 +1,48 @@
+{
+ "name": "KalosBattleChateau_WestRoom",
+ "about": "A quiet side room of the chateau: a purple carpet with one pale ring that marks where a noble stands, seats for those who look on",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosKeep", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "......rrr......",
+  "......rrr......",
+  "......rrr......",
+  "......rrr......",
+  "..............."
+ ],
+ "stamps": [
+  {"what": "carpet for one noble", "x": 5, "y": 4},
+  {"what": "tapestry red", "x": 5, "y": 0},
+  {"what": "tapestry red", "x": 8, "y": 0},
+  {"what": "banner baron", "x": 1, "y": 0},
+  {"what": "banner grand duke", "x": 13, "y": 0},
+  {"what": "armour", "x": 3, "y": 1},
+  {"what": "armour", "x": 11, "y": 1},
+  {"what": "column", "x": 2, "y": 3},
+  {"what": "column", "x": 12, "y": 3},
+  {"what": "candles by the wall", "x": 7, "y": 1},
+  {"what": "wide mat", "x": 6, "y": 12, "name": "mat"},
+  {"what": "chest", "x": 0, "y": 5},
+  {"what": "glass case", "x": 13, "y": 5},
+  {"what": "sofa", "x": 1, "y": 8},
+  {"what": "low table", "x": 1, "y": 10},
+  {"what": "candles", "x": 4, "y": 8},
+  {"what": "armchair", "x": 10, "y": 8},
+  {"what": "armchair", "x": 12, "y": 8},
+  {"what": "low table", "x": 11, "y": 10},
+  {"what": "candles", "x": 14, "y": 8}
+ ],
+ "people": [],
+ "marks": {
+  "noble": [7, 5],
+  "challenger": [7, 8]
+ }
+}

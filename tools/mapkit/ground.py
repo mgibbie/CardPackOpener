@@ -11,18 +11,20 @@ from sheets import Sheet
 WATER = set(range(0x10, 0x16)) | {0x19, 0x50, 0x51, 0x52, 0x53}
 WATER_KANTO = {0x1A, 0x1B}
 SHALLOW = {0x16, 0x17}                    # water only where the layout says elevation 1
+BELT = {0x40: (1, 0), 0x41: (-1, 0), 0x42: (0, -1), 0x43: (0, 1)}     # whoever stands on one is carried that way
 JUMP = {0x38: (1, 0), 0x39: (-1, 0), 0x3A: (0, -1), 0x3B: (0, 1)}
 GRASS = {2, 3, 0x24}
 DOOR = {0x69, 0x60, 0x6C}
+COUNTER = 0x80                            # one speaks across it
 D4 = ((0, 1), (0, -1), (1, 0), (-1, 0))
 SIDE = {'up': (0, -1), 'down': (0, 1), 'left': (-1, 0), 'right': (1, 0)}
 
 
 @lru_cache(None)
-def _kinds(secondary, game):
+def _kinds(secondary, game, primary=gamedata.GENERAL):
     """{tile: (what it is when open, what it is when it blocks)}: by the sheet's tables, else by the 8x8 pieces it shares with
     tiles the tables know, else by its colour"""
-    sheet, t = Sheet(game, secondary), gamedata.tiles('gTileset_General', secondary, game)
+    sheet, t, room = Sheet(game, secondary, primary=primary), gamedata.tiles(primary, secondary, game), primary != gamedata.GENERAL
     signs = {i for name, thing in sheet.things.items() if 'sign' in name for row in thing['ids'] for i in row if i and i > 0}
 
     def by_letter(c):
@@ -44,6 +46,8 @@ def _kinds(secondary, game):
         for group, name in ((GRASS, 'tallgrass'), (WATER, 'water'), (SHALLOW, 'shallow'), (JUMP, 'ledge'), (DOOR, 'door')):
             if b in group:
                 return name, 'water' if name == 'shallow' else 'tree' if name == 'tallgrass' else name
+        if room:                       # a floor and what stands on it; nothing in a room grows
+            return 'path', 'built'
         r, g, bl = np.asarray(t.picture(i), dtype=float).reshape(-1, 3).mean(0)
         green = g > r + 12 and g > bl + 8
         floor = 'snow' if min(r, g, bl) > 200 and 'Snow' in secondary else 'lawn' if green and min(r, g, bl) <= 200 else 'path'
@@ -71,7 +75,7 @@ class Ground:
 
     def __init__(self, m):
         self.m, self.w, self.h = m, m.w, m.h
-        kinds = _kinds(m.secondary, m.game)
+        kinds = _kinds(m.secondary, m.game, m.primary)
         water = WATER | WATER_KANTO if m.game == 'firered' else WATER
         self.ids = np.array(m.v) & 0x3FF
         self.elevation = np.array(m.v) >> 12
@@ -79,6 +83,7 @@ class Ground:
         self.walk, self.wet, self.jump = np.zeros((m.h, m.w), bool), np.zeros((m.h, m.w), bool), {}
         self.warps = [(e['x'], e['y'], e.get('dest_map')) for e in m.map.get('warp_events') or [] if self.inside(e['x'], e['y'])]
         doors = {(x, y) for x, y, _ in self.warps}
+        self.hop = self._hops()
         for y in range(m.h):
             for x in range(m.w):
                 b, solid = m.behavior(x, y), m.solid(x, y)
@@ -97,12 +102,28 @@ class Ground:
         self.things = things(m)
         self.reach = self._flood()
 
+    def _hops(self):
+        """{tile: the tile a warp carries one to} for the warps that stay in this map, such as the panels of a gym"""
+        all_, own, hop = self.m.map.get('warp_events') or [], self.m.map.get('id'), {}
+        for e in all_ if own else ():
+            i = str(e.get('dest_warp_id', ''))
+            if e.get('dest_map') == own and i.isdigit() and int(i) < len(all_):
+                to = all_[int(i)]
+                if (to['x'], to['y']) != (e['x'], e['y']) and self.inside(e['x'], e['y']) and self.inside(to['x'], to['y']):
+                    hop[e['x'], e['y']] = to['x'], to['y']
+        return hop
+
     def inside(self, x, y):
         return 0 <= x < self.w and 0 <= y < self.h
 
     def beside(self, c):
         """the four neighbours of c that are on the map"""
         return [(c[0] + a, c[1] + b) for a, b in D4 if self.inside(c[0] + a, c[1] + b)]
+
+    def facing(self, c):
+        """where one can stand to face c: beside it, or on the far side of a counter"""
+        over = [(c[0] + 2 * a, c[1] + 2 * b) for a, b in D4 if self.inside(c[0] + 2 * a, c[1] + 2 * b) and self.m.behavior(c[0] + a, c[1] + b) == COUNTER]
+        return self.beside(c) + over
 
     def _exits(self):
         """[(side, open tiles on that side where the neighbour lies, connection)]"""
@@ -112,15 +133,28 @@ class Ground:
                 continue
             along = self.w if c['direction'] in ('up', 'down') else self.h
             other = neighbour(c['map'])
-            length = (other.w if c['direction'] in ('up', 'down') else other.h) if other else along
-            cells = [edge(self, c['direction'], i) for i in range(max(0, c['offset']), min(along, c['offset'] + length))]
+            if other:
+                first, last = c['offset'], c['offset'] + (other.w if c['direction'] in ('up', 'down') else other.h) - 1
+            else:                          # a neighbour that is not there yet: the plan knows how wide its exit is
+                first, last = getattr(self.m, 'openings', {}).get((c['direction'], c['map']), (c['offset'], along - 1))
+            cells = [edge(self, c['direction'], i) for i in range(max(0, first), min(along, last + 1))]
             cells = [(x, y) for x, y in cells if self.walk[y, x] or self.wet[y, x]]
             if cells:
                 out.append((c['direction'], cells, c))
         return out
 
     def steps(self, x, y, swim=True, blocked=()):
-        """(x, y, direction, tiles crossed) of every move from x, y. A ledge is jumped in its own direction only."""
+        """(x, y, direction, tiles crossed) of every move from x, y. A ledge is jumped in its own direction only.
+        A warp that stays in the map is one step in no direction. A belt carries one on its own way and no other, until
+        something stands in it."""
+        moves = list(self._moves(x, y, swim, blocked))
+        belt = BELT.get(self.m.behavior(x, y))
+        return [m for m in moves if m[2] == belt] or moves if belt else moves
+
+    def _moves(self, x, y, swim, blocked):
+        """the same as if nothing carried one"""
+        if (x, y) in self.hop and self.hop[x, y] not in blocked:
+            yield (*self.hop[x, y], (0, 0), 1)
         for a, b in D4:
             nx, ny = x + a, y + b
             if not self.inside(nx, ny) or (nx, ny) in blocked:

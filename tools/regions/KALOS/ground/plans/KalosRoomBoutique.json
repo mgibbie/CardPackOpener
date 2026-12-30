@@ -1,0 +1,36 @@
+{
+ "name": "KalosRoomBoutique",
+ "about": "A small boutique: clothes rails on a rose carpet with a tall mirror between them, a counter with hats behind it, a changing cabin in the corner",
+ "kind": "mart",
+ "sheet": ["hoenn", "KalosBoutique", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "....rrrrrr.",
+  "....rrrrrr.",
+  "....rrrrrr.",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "shelf of hats", "x": 1, "y": 0},
+  {"what": "shop counter", "x": 0, "y": 2, "name": "counter"},
+  {"what": "drawing of a dress", "x": 4, "y": 0},
+  {"what": "drawing of a dress", "x": 5, "y": 0},
+  {"what": "changing cabin", "x": 9, "y": 0, "name": "cabin"},
+  {"what": "tall mirror", "x": 6, "y": 0, "name": "mirror"},
+  {"what": "short clothes rail on rose", "x": 4, "y": 5},
+  {"what": "short clothes rail on rose", "x": 8, "y": 5},
+  {"what": "table of shoes", "x": 1, "y": 5},
+  {"what": "mannequin in red", "x": 10, "y": 6},
+  {"what": "plant at the left wall", "x": 0, "y": 7},
+  {"what": "mat", "x": 2, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 2, "who": "WOMAN_2", "faces": "down"},
+  {"x": 7, "y": 5, "who": "BEAUTY", "faces": "up"}
+ ],
+ "marks": {"seller": [1, 2], "before-the-counter": [2, 4], "before-the-mirror": [7, 3], "customer": [7, 5], "before-the-cabin": [9, 3]}
+}

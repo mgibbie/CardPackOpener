@@ -1,0 +1,441 @@
+{
+ "name": "KalosFlareHQ_Corridor",
+ "about": "a white corridor that steps down between laboratories behind glass; a door with a code shuts its last hall, where the stair goes down",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosLaboratory",
+  "Building"
+ ],
+ "plan": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwHHHHHHHHHwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwHHHHHHHHHwwwwwwwwwwwwwwwwwwwwHHHHHHHHHw",
+  "wwwwwwfffffffffwwwwwwwwwwwwwwwwwwwwHHHHHHHHHw",
+  "wwwwwwfffffffffwwwwwwwHHHHHHHHHHHwwfffffffffw",
+  "wwwwwwfffffffffwwwwwwwHHHHHHHHHHHwwfffffffffw",
+  "wHHHHwgggggggffwHHHHHwfffffffffffwwfffffffffw",
+  "wHHHHwgggggggffwHHHHHwfffffffffffwwfffffffffw",
+  "wffffffffffffffffffffwfffffffffffwwfffffffffw",
+  "wffffffffffffffffffffwfffffffffffwwggggggfffw",
+  "wffffffffffffffffffffwfffffffffffwwggggggfffw",
+  "wffffffffffffffffffffwfffffffffffwwfffffffffw",
+  "wggffggggggggwwwwffffwffgggggggggwwfffffffffw",
+  "wggffggggggggwwwwffffwffgggggggggwwfffffffffw",
+  "wffffffffffffwwwwffffffffffffffffwwfffffffffw",
+  "wffffffffffffwwwwfffffffffffffffffffffffffffw",
+  "wffffffffffffwwwwfffffffffffffffffffffffffffw",
+  "wffffffffffffwwwwffffffffffffffffwwfffffffffw",
+  "wffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "stamps": [
+  {
+   "what": "lift",
+   "x": 1,
+   "y": 6,
+   "name": "lift"
+  },
+  {
+   "what": "lift",
+   "x": 17,
+   "y": 6,
+   "name": "west-lab"
+  },
+  {
+   "what": "lift",
+   "x": 36,
+   "y": 2,
+   "name": "east-lab"
+  },
+  {
+   "what": "stairs down on clean",
+   "x": 40,
+   "y": 2,
+   "name": "stairs-down"
+  },
+  {
+   "what": "screens over a desk on clean",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "what": "tube of blue light on clean",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "what": "cupboard with dials on clean",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "what": "cupboard with slots on clean",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "what": "cupboard with drawers on clean",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "what": "stool on clean",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "bin on clean",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "what": "plant on clean",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "plant on clean",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "what": "table with a laptop on clean",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "what": "table with a laptop on clean",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "what": "stool on clean",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "what": "stool on clean",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "what": "drawing table on clean",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "what": "ball machine on clean",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "what": "bin on clean",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "what": "stool on clean",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "what": "tube of green light on clean",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "what": "tube of blue light on clean",
+   "x": 31,
+   "y": 4
+  },
+  {
+   "what": "table with a laptop on clean",
+   "x": 25,
+   "y": 8
+  },
+  {
+   "what": "drawing table on clean",
+   "x": 29,
+   "y": 8
+  },
+  {
+   "what": "stool on clean",
+   "x": 27,
+   "y": 9
+  },
+  {
+   "what": "stool on clean",
+   "x": 30,
+   "y": 10
+  },
+  {
+   "what": "plant on clean",
+   "x": 24,
+   "y": 10
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 32,
+   "y": 9
+  },
+  {
+   "what": "plant on clean",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "what": "plant on clean",
+   "x": 32,
+   "y": 14
+  },
+  {
+   "what": "bin on clean",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "what": "plant by the wall on clean",
+   "x": 35,
+   "y": 3
+  },
+  {
+   "what": "plant by the wall on clean",
+   "x": 39,
+   "y": 3
+  },
+  {
+   "what": "plant by the wall on clean",
+   "x": 43,
+   "y": 3
+  },
+  {
+   "what": "ball machine on clean",
+   "x": 36,
+   "y": 6
+  },
+  {
+   "what": "stool on clean",
+   "x": 38,
+   "y": 7
+  },
+  {
+   "what": "table with a laptop on clean",
+   "x": 35,
+   "y": 12
+  },
+  {
+   "what": "cupboard with slots on clean",
+   "x": 37,
+   "y": 11
+  },
+  {
+   "what": "cupboard with dials on clean",
+   "x": 38,
+   "y": 11
+  },
+  {
+   "what": "cupboard with drawers on clean",
+   "x": 39,
+   "y": 11
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 43,
+   "y": 13
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 43,
+   "y": 15
+  },
+  {
+   "what": "stack of boxes on clean",
+   "x": 42,
+   "y": 15
+  },
+  {
+   "what": "plant on clean",
+   "x": 35,
+   "y": 16
+  },
+  {
+   "what": "bin on clean",
+   "x": 43,
+   "y": 12
+  },
+  {
+   "what": "garden behind glass",
+   "x": 24,
+   "y": 4
+  }
+ ],
+ "trainers": [
+  {
+   "x": 10,
+   "y": 9,
+   "who": "TEAM_AQUA_MEMBER_F",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 10,
+   "y": 10,
+   "who": "TEAM_AQUA_MEMBER_M",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 28,
+   "y": 15,
+   "who": "TEAM_AQUA_MEMBER_F",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 28,
+   "y": 16,
+   "who": "TEAM_AQUA_MEMBER_M",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 41,
+   "y": 7,
+   "who": "TEAM_AQUA_MEMBER_F",
+   "faces": "down",
+   "sees": 4
+  },
+  {
+   "x": 42,
+   "y": 7,
+   "who": "TEAM_AQUA_MEMBER_M",
+   "faces": "down",
+   "sees": 4
+  }
+ ],
+ "people": [
+  {
+   "x": 8,
+   "y": 17,
+   "who": "SCIENTIST_2",
+   "faces": "up"
+  },
+  {
+   "x": 27,
+   "y": 8,
+   "who": "SINNOH_SCIENTIST_F",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "admin-1": [
+   10,
+   9
+  ],
+  "grunt-1": [
+   10,
+   10
+  ],
+  "admin-2": [
+   28,
+   15
+  ],
+  "grunt-2": [
+   28,
+   16
+  ],
+  "admin-3": [
+   41,
+   7
+  ],
+  "grunt-3": [
+   42,
+   7
+  ],
+  "scientist-1": [
+   8,
+   17
+  ],
+  "scientist-2": [
+   27,
+   8
+  ],
+  "rival-1": [
+   7,
+   10
+  ],
+  "player-1": [
+   7,
+   9
+  ],
+  "rival-2": [
+   24,
+   16
+  ],
+  "player-2": [
+   24,
+   15
+  ],
+  "rival-3": [
+   42,
+   11
+  ],
+  "player-3": [
+   41,
+   11
+  ],
+  "shauna": [
+   32,
+   16
+  ],
+  "code-panel": [
+   31,
+   15
+  ],
+  "shauna-waits": [
+   19,
+   9
+  ],
+  "arrival": [
+   2,
+   9
+  ]
+ },
+ "areas": {
+  "code-door": [
+   33,
+   15,
+   34,
+   16
+  ],
+  "first-fight": [
+   6,
+   8,
+   8,
+   11
+  ],
+  "second-fight": [
+   23,
+   14,
+   25,
+   17
+  ],
+  "third-fight": [
+   41,
+   10,
+   43,
+   12
+  ]
+ }
+}

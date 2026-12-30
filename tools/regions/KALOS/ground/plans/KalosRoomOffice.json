@@ -1,0 +1,43 @@
+{
+ "name": "KalosRoomOffice",
+ "about": "An office of three crowded desks pushed together, and one across the room with nothing on it",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "filing cabinets", "x": 0, "y": 0},
+  {"what": "window", "x": 2, "y": 0},
+  {"what": "clock", "x": 5, "y": 0},
+  {"what": "window", "x": 8, "y": 0},
+  {"what": "copying machine", "x": 6, "y": 1},
+  {"what": "shelf of binders", "x": 11, "y": 0},
+  {"what": "water cooler", "x": 5, "y": 1},
+  {"what": "desk with a computer", "x": 0, "y": 4},
+  {"what": "office chair", "x": 1, "y": 3},
+  {"what": "desk with a computer", "x": 3, "y": 4},
+  {"what": "office chair", "x": 4, "y": 3},
+  {"what": "desk with a computer", "x": 1, "y": 7},
+  {"what": "office chair", "x": 2, "y": 6},
+  {"what": "tidy desk", "x": 9, "y": 4, "name": "tidy-desk"},
+  {"what": "office chair", "x": 10, "y": 3},
+  {"what": "plant", "x": 12, "y": 7},
+  {"what": "plant at the left wall", "x": 0, "y": 7},
+  {"what": "mat", "x": 6, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "MAN_3", "faces": "down"},
+  {"x": 2, "y": 6, "who": "WOMAN_2", "faces": "down"},
+  {"x": 7, "y": 3, "who": "MAN_5", "faces": "right"}
+ ],
+ "marks": {"by-the-tidy-desk": [8, 5], "clerk": [1, 3], "boss": [7, 3]}
+}

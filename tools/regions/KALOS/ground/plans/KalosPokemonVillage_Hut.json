@@ -1,0 +1,37 @@
+{
+ "name": "KalosPokemonVillage_Hut",
+ "about": "one low room under a roof of old boards, and nobody at home: a heap of green leaves in the corner for a bed, a rag of green cloth before it, boxes in a pile, and not one chair",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosRooms", "Building"],
+ "things": {
+  "heap of leaves": {"ids": [[687, 687, null], [687, 687, 687], [687, 687, 687]], "solid": [[1, 1, 0], [1, 1, 1], [1, 1, 1]]}
+ },
+ "plan": [
+  "AAAAAAAAA",
+  "AAAAAAAAA",
+  "bbbbbbbbb",
+  "bbbbbbbbb",
+  "bbbooobbb",
+  "bbbooobbb",
+  "bbbbbbbbb",
+  "bbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "dormer", "x": 4, "y": 0},
+  {"what": "slope, left", "x": 0, "y": 0},
+  {"what": "slope, right", "x": 8, "y": 0},
+  {"what": "heap of leaves", "x": 0, "y": 3},
+  {"what": "moving boxes", "x": 6, "y": 2},
+  {"what": "moving boxes", "x": 7, "y": 4},
+  {"what": "mat", "door": [4, 7], "name": "mat"}
+ ],
+ "hidden": [
+  {"x": 8, "y": 7, "item": "HONEY"}
+ ],
+ "marks": {
+  "hidden-honey": [8, 7],
+  "bed": [3, 4],
+  "boxes": [6, 4],
+  "window": [4, 2]
+ }
+}

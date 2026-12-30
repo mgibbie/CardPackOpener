@@ -136,6 +136,33 @@ As models to redraw from they are worth more than anything else in the gaps abov
 | ice cave with boulders in many sizes | `UnIcePath`: UnovaIcirrusCave |
 | old Japanese town: dark tiled roofs, white walls, tall wooden towers | `CrJohto4`: EcruteakCity; `CrJohto10`: VioletCity |
 
+## The sets drawn for Kalos
+
+Drawn by `tools/kalos_tiles`, each a second set for Hoenn's `General` (`["hoenn", "KalosTown"]`). They fill many of the gaps above, and any
+region may use them. Their letters are their own (`python -B tools/mapkit letters emerald KalosTown`); General's `= h # r s` stay to be had
+as `6 7 5 4 1` where a set takes the letter.
+
+| Place | Set |
+|---|---|
+| European village and small town: timber houses, stone cottages, a walled river | `KalosTown`, `KalosCity` |
+| Big old European city: terraces with balconies, cafes, obelisks, a canal | `KalosLumiose`; its iron tower, museum and station `KalosLandmarks` |
+| Castle with round towers, moat, drawbridge, chateau | `KalosCastle` |
+| Palace and its garden: gilded gate, fountains, hedges | `KalosPalace` |
+| Seaside town, houses in the cliff, aquarium | `KalosCoast` |
+| Abbey tower on an island | `KalosIsland` |
+| Old harbour with a monorail | `KalosHarbour` |
+| Autumn wood, great mushrooms, a house in a tree, standing stones | `KalosWood` |
+| Deep dark wood: blue-green trees, shafts of light, great trunks, mushrooms, a dim path | `KalosForest` (no buildings; its own letters `. , ; T n l f v s`) |
+| Hill town: windmill, sundial, viaduct, frosted grass | `KalosHills` |
+| Factory, power plant, poor huts | `KalosWorks` |
+| Crystal cave with large crystals in three colours, a mine | `KalosCrystal` (all of Hoenn's `Cave`, and the crystals) |
+| Rooms of a European house, its shop, its Pokemon Centre | `KalosRooms`, `KalosShop`, `KalosCenter` (each a second set for `Building`; furniture as stamps) |
+| Fields of one flower colour that walk like tall grass | `KalosCity`, `KalosCastle`, `KalosWood`, `KalosWorks` |
+
+In `KalosLumiose` and `KalosLandmarks` things and the railing `=` stand on the cream slabs `#` (obelisks and the tower on brick `q`); in the others on
+the lawn, or on what their name says. For snow take Sinnoh's `Snowpoint`: there the ground is `g`, and a drawn road, a pond or a fence
+shows a rim of green lawn on it, so leave the way bare snow.
+
 ## What to draw first
 
 Ordered by how many of the new regions ask for it:

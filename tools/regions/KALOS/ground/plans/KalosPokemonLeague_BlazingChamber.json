@@ -1,0 +1,36 @@
+{
+ "name": "KalosPokemonLeague_BlazingChamber",
+ "about": "a round floor in a lake of fire: three falls of fire pour from the wall, and one causeway leads over",
+ "kind": "hall",
+ "sheet": ["hoenn", "KalosLeague", "Building"],
+ "stamps": [
+  {"what": "firefall", "x": 1, "y": 0},
+  {"what": "firefall", "x": 7, "y": 0},
+  {"what": "firefall", "x": 13, "y": 0},
+  {"what": "column on fire", "x": 3, "y": 13},
+  {"what": "column on fire", "x": 13, "y": 13},
+  {"what": "column on fire", "x": 5, "y": 13},
+  {"what": "column on fire", "x": 11, "y": 13},
+  {"what": "wide mat", "x": 7, "y": 16, "name": "mat"}
+ ],
+ "marks": {"leader": [8, 6], "challenger": [8, 8]},
+ "plan": [
+  "FFFFFFFFFFFFFFFFF",
+  "FFFFFFFFFFFFFFFFF",
+  "FFFFFFFFFFFFFFFFF",
+  "vvvvvvvvvvvvvvvvv",
+  "vvvvvfffffffvvvvv",
+  "vvvvff11111ffvvvv",
+  "vvvvff11111ffvvvv",
+  "vvvvff11111ffvvvv",
+  "vvvvff11111ffvvvv",
+  "vvvvff11111ffvvvv",
+  "vvvvvfffffffvvvvv",
+  "vvvvvvvfffvvvvvvv",
+  "vvvvvvvfffvvvvvvv",
+  "vvfffffffffffffvv",
+  "vvfffffffffffffvv",
+  "fffffffffffffffff",
+  "fffffffffffffffff"
+ ]
+}

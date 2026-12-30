@@ -1,0 +1,40 @@
+{
+ "name": "KalosRoomQuizFloor",
+ "about": "A quiz floor: a great screen with a dark shape on it, three numbered doors under it, and lines of light that join them",
+ "kind": "gym",
+ "sheet": ["hoenn", "KalosPrism", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M.............M",
+  "M..l...l...l..M",
+  "M..lllllllll..M",
+  "M......l......M",
+  "M......l......M",
+  "M......l......M",
+  "MMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "great screen, eared shape", "x": 4, "y": 1},
+  {"what": "quiz door one", "x": 2, "y": 4, "name": "door-one"},
+  {"what": "quiz door two", "x": 6, "y": 4, "name": "door-two"},
+  {"what": "quiz door three", "x": 10, "y": 4, "name": "door-three"},
+  {"what": "lift that goes down", "x": 2, "y": 10, "name": "stairs-down"},
+  {"what": "lift that goes up", "x": 10, "y": 10, "name": "stairs-up"},
+  {"what": "ball statue", "x": 1, "y": 7},
+  {"what": "ball statue", "x": 13, "y": 7}
+ ],
+ "people": [
+  {"x": 3, "y": 7, "who": "SCHOOL_KID_M", "faces": "down"},
+  {"x": 7, "y": 7, "who": "SCHOOL_KID_M", "faces": "down"},
+  {"x": 11, "y": 7, "who": "SCHOOL_KID_M", "faces": "down"},
+  {"x": 8, "y": 10, "who": "LITTLE_GIRL", "faces": "left"}
+ ],
+ "areas": {"question": [3, 8, 11, 9]},
+ "marks": {"screen": [7, 9], "answer-one": [3, 7], "answer-two": [7, 7], "answer-three": [11, 7], "bonnie": [8, 10], "player-stop": [7, 10], "before-the-lift-up": [9, 11], "above-the-lift-up": [11, 9], "beside-the-lift-up": [13, 11]}
+}

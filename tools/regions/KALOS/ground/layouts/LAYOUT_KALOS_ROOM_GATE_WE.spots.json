@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_KALOS_ROOM_GATE_WE","spots":{"guard":[6,2],"counter-front":[6,4],"before-the-board":[9,3],"traveller":[3,7],"middle":[6,5],"counter":[6,3],"weather-board":[9,2]},"doors":{"west":{"at":[[1,5]],"from":"left"},"east":{"at":[[11,5]],"from":"right"}},"areas":{"way":[2,4,10,6]},"edges":{}}

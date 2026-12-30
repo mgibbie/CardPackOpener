@@ -288,11 +288,16 @@ const metatileJson = (name, isPrimary, game) =>
 // black room (2026-12-28). Theirs are tools/gen_secret_base_tiles.py's, already coloured for the pair.
 const baseKind = name => (/^gTileset_SecretBase\w/.test(name || '') ? mangle(name).replace('secret_base_', '') : null);
 
+// Tile 0 is the empty tile in the GBA sets, so a block's 0 draws nothing. The Crystal sets have no empty tile: outdoors
+// theirs is the plain pavement (forest and park: the grass), and leaving it out paved JOHTO's and JOHKANTO's streets black
+// (found 2026-12-29). Indoors it is the dark outside the walls, which stays black.
+const TILE0_IS_GROUND = /^gTileset_Cr(Johto|Kanto|Forest|Park|BattleTowerOutside)/;
+
 // ---------- tileset bundle for one layout ----------
 // { img, tilesPerBand, bandH } per primary/secondary + metatiles/attributes
 async function loadTilesetsFor(layout) {
 	const game = layout.game;
-	const ts = { game };
+	const ts = { game, tile0: TILE0_IS_GROUND.test(layout.primary_tileset || '') };
 
 	const base = baseKind(layout.secondary_tileset);
 	async function side(name, isPrimary) {
@@ -401,7 +406,6 @@ const layerTypeOf = attr => (attr & 0x60000000) >>> 29;
 
 // ---------- tile drawing ----------
 function drawTileTo(ctx, ts, tileId, dx, dy) {
-	if (!tileId) return;
 	const index = tileId & TILE_INDEX_MASK;
 	const fx = (tileId & FLIP_X) !== 0, fy = (tileId & FLIP_Y) !== 0;
 	const pal = (tileId & PAL_MASK) >> 12;
@@ -437,11 +441,11 @@ export function drawMetatileTo(ctxBottom, ctxTop, ts, metatileId, dx, dy) {
 	if (!tiles) return;
 	const covered = layerTypeOf(attr) === LAYER_COVERED;
 	for (let i = 0; i < 4; i++) {
-		drawTileTo(ctxBottom, ts, tiles[i], dx + (i % 2) * TILE, dy + ((i / 2) | 0) * TILE);
+		if (tiles[i] || ts.tile0) drawTileTo(ctxBottom, ts, tiles[i], dx + (i % 2) * TILE, dy + ((i / 2) | 0) * TILE);
 	}
 	const topCtx = covered ? ctxBottom : ctxTop;
 	for (let i = 4; i < 8; i++) {
-		drawTileTo(topCtx, ts, tiles[i], dx + ((i - 4) % 2) * TILE, dy + (((i - 4) / 2) | 0) * TILE);
+		if (tiles[i]) drawTileTo(topCtx, ts, tiles[i], dx + ((i - 4) % 2) * TILE, dy + (((i - 4) / 2) | 0) * TILE);
 	}
 }
 

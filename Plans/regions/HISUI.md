@@ -16,7 +16,10 @@ Short answers to what a builder has to know first. The reasons are in the sectio
 - **Levels**: every opponent is level with your strongest, or 1 or 2 above. All level numbers in these notes are the source game's. They only show who is
   stronger than whom.
 - **Gates**: a **star for each noble calmed** opens the next area, in place of research points (section 9). The five are calmed in the game's order: KLEAVOR,
-  LILLIGANT, ARCANINE, ELECTRODE, AVALUGG. This is the only fixed order inside the region.
+  LILLIGANT, ARCANINE, ELECTRODE, AVALUGG. The lakes, the peak and the plates after the credits have a fixed order too: see the next line.
+- **One path inside (owner).** "In any order" is only about Hisui among the other regions. Inside Hisui there is one path, and after every noble, every lake and every other great fight one spot on the road on is shut until that fight is won,
+  with no way round: section "Choke points". The lakes go VERITY, VALOR, ACUITY [ours]. Your team's field moves work here only once the ride that does the same is yours: SURF, WATERFALL and DIVE with BASCULEGION, ROCK CLIMB with SNEASLER,
+  flight spots with BRAVIARY, STRENGTH and ROCK SMASH with URSALUNA, the bicycle's run-up jumps with WYRDEER, CUT with KLEAVOR's star; FLASH from the first day [ours]. FLY goes only to marks you have been to. The same path, for the checker: `tools/regions/HISUI/chokes.json`.
 - **What counts as the crown**: the second dragon at the Temple (mission 18). VOLO and GIRATINA are the hardest fight after it, ARCEUS the very end.
 - **Hall of Origin**: suggest all the plates and VOLO beaten, not "catch all the others": with every region's POKéMON in our game that count would be unfair here.
 - **The nobles**: the arena, the dodging and the balms stay, with an easier setting after two losses (section 15).
@@ -49,11 +52,11 @@ The game is all about height, and the GBA has only cliffs, ledges and stairs. Su
 |---|---|
 | A slope you can walk up | A path with stairs or a gap in the cliff |
 | A slope you slide down | A ledge (one way, jump down) |
-| A cliff that needs SNEASLER | ROCK CLIMB wall, or a "SNEASLER" ride spot (a rough wall tile) |
-| Open water that needs BASCULEGION | SURF; the sea's far parts can need the ride |
-| A drop or gap that needs BRAVIARY | A flight spot: a perch tile that carries you to another perch |
+| A cliff that needs SNEASLER | ROCK CLIMB wall (your own ROCK CLIMB works only after mission 11's SNEASLER), or a "SNEASLER" ride spot (a rough wall tile) |
+| Open water that needs BASCULEGION | SURF, but only after BASCULEGION is won (mission 10); the sea's far parts can need the ride |
+| A drop or gap that needs BRAVIARY | A flight spot: a perch tile that carries you to another perch (after BRAVIARY, mission 12). No flight ends behind a road that is still shut |
 | A hidden thing dug by URSALUNA | Hidden item that only shows (a sparkle) while riding URSALUNA |
-| A gallop and jump on WYRDEER | The bike: a run-up slope (mud slope) and a gap to jump |
+| A gallop and jump on WYRDEER | The bike: a run-up slope (mud slope) and a gap to jump (after WYRDEER, mission 7). No road of the story hangs on one |
 
 ### The region in a paragraph
 Hisui is SINNOH long ago, before it was called that, and nearly empty of people. One village stands on the west coast;
@@ -87,14 +90,14 @@ should be walked. Suggest these joins (they follow the whole-region map, on whic
 | From | Side | To | Opens when |
 |---|---|---|---|
 | Jubilife Village | east gate | Obsidian Fieldlands (its north-west gate) | after VOLO's battle, mission 2 |
-| Jubilife Village | south gate | Prelude Beach (path of a screen and a half, then west to the sand) | after the entry trial; open sea beyond |
+| Jubilife Village | south gate | Prelude Beach (path of a screen and a half, then west to the sand) | always open: it is how you come in, and the way back to the captain; the sea beyond joins no other map |
 | Obsidian Fieldlands | east gate, past the pond in Grueling Grove | Crimson Mirelands (its west gate) | after KLEAVOR, mission 7 |
-| Obsidian Fieldlands | north gate, the river's head (by water) | Coronet Highlands (its south-west gate, below Fabled Spring) | mission 11 |
+| Obsidian Fieldlands | north gate, the river's head (by water) | Coronet Highlands (its south-west gate, below Fabled Spring) | after ELECTRODE, mission 11 (and BASCULEGION); before that it would lead round Wayward Cave, MELLI and INGO |
 | Crimson Mirelands | north gate, behind the Shrouded Ruins | Cobalt Coastlands (its west gate) | after LILLIGANT, mission 9 |
-| Crimson Mirelands | north-west gate, up the west river's valley | Coronet Highlands (its south-east gate) | mission 11 |
-| Coronet Highlands | north-west gate, above Cloudcap Pass | Alabaster Icelands (its south gate) | after ELECTRODE, mission 12 |
-| Coronet Highlands | peak | Temple of Sinnoh, then the Hall of Origin | mission 17; mission 27 |
-| Cobalt Coastlands | a hidden track west from Windbreak Stand | Ancient Retreat (its east side) | mission 13 (cast out of the village: VOLO takes you there in a scene; on foot after that) |
+| Crimson Mirelands | north-west gate, up the west river's valley | Coronet Highlands (its south-east gate) | after ARCANINE, mission 10 |
+| Coronet Highlands | north-west gate, above Cloudcap Pass | Alabaster Icelands (its south gate) | after ELECTRODE, mission 11 |
+| Coronet Highlands | peak | Temple of Sinnoh, then the Hall of Origin | the Stone Portal with the RED CHAIN, the Temple after BENI, both mission 17; the Hall in mission 27 |
+| Cobalt Coastlands | a hidden track west from Windbreak Stand | Ancient Retreat (its east side) | after AVALUGG, mission 13 (cast out of the village: VOLO takes you there in a scene; on foot after that) |
 | Prelude Beach | the pier, by the S.S. ANNE | KANTO (VERMILION HARBOR) | always: in from SINNOH's crown on, and back whenever you ask the captain |
 
 The arrival by sea: people come to Hisui from other lands by ship and land at **Prelude Beach**. It is the natural place
@@ -104,7 +107,7 @@ for our player's ship to land too, just as the game's hero wakes on that same sa
 On the region picture (per cent of its width and height, north up): Jubilife Village (30, 52); Obsidian Fieldlands
 (43, 62); Crimson Mirelands (72, 57); Coronet Highlands (52, 40); Cobalt Coastlands (87, 31); Alabaster Icelands (42, 11);
 the Ancient Retreat is a small riverside spot between the Highlands and the Coastlands, about (64, 35).
-Every join above runs both ways, and each has its gate row in both areas' tables.
+Every join above runs both ways, and each has its gate row in both areas' tables. What shuts each one is in "Choke points".
 
 ```
             W                                                    E
@@ -120,6 +123,64 @@ Every join above runs both ways, and each has its gate row in both areas' tables
   Beach ~~~~~~~~~ sea ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   S
 ```
+
+---
+
+## Choke points
+
+One path from the beach to ARCEUS (owner's rule). The number is the step's place in the whole order; the great fights are in bold. A road is shut from the first day until the one named in the second column is beaten, on every save, whatever you hold from
+elsewhere. Marks: **[ours]** = we put it there; the others are the source game's own hindrance, or grow out of it. Checked with `node tools/regions/chokes.mjs HISUI`: change this table and `tools/regions/HISUI/chokes.json` together.
+
+| # | After whom | Shut road and exact spot | What stands there | What opens it | Other ways round, and what shuts them |
+|---|---|---|---|---|---|
+| 1 | The entry trial and VOLO (Jubilife Village) | Jubilife Village to Fieldlands west gate: the village's east gate | The tall wooden east gate is barred, with a guard in the watch tower and VOLO before it | LAVENTON gives the starter and VOLO is beaten; the guard lifts the bar | By sea from Prelude Beach: SURF does not work before BASCULEGION, and the sea there joins no other map; the practice field outside the wall is ringed by hills and leads only to the beach |
+| 2 | REI or AKARI (Jubilife Village) | Aspiration Hill to Deertrack Path: the bridge at the foot of the hill, (45, 29) | A guard with a pole across the bridge at the foot of the hill (45, 29) | REI or AKARI beaten (mission 5) | Horseshoe Plains to Deertrack Heights is water and then a cliff (SNEASLER); Horseshoe Plains to Grueling Grove is water (BASCULEGION) |
+| 4 | Two clans, one hall (Jubilife Village) | Tidewater Dam to The Heartwood: the south-east end of the log dam, and the tunnel's south mouth (95, 60) | Two PEARL CLAN watchers with a rope at the far end of the logs: their lord is mad and the wood is closed [ours] | ADAMAN, IRIDA and KAMADO turn to you (mission 6); the watchers take the rope down | A third watcher with a rope stands inside the south mouth of Oreburrow Tunnel and leaves at the same moment; there is no other way into the wood |
+| 5 | LIAN, WYRDEER and IRIDA (The Heartwood) | The Heartwood to Grandtree Arena: the path between the two fences of posts, just west of (88, 86) | LIAN stands in the path between the two fences of posts | LIAN beaten, the balm made, WYRDEER won and IRIDA beaten (mission 7) | The fences run to the cliff on both sides; the arena has no other side open |
+| 6 | **KLEAVOR** (Grandtree Arena) | Fieldlands east gate to Mirelands west gate: the east gate (97, 14) | Trees that KLEAVOR felled in his rage lie across the track past the pond in Grueling Grove (97, 14), behind a pole gate with a SECURITY CORPS guard [ours] | KLEAVOR is calm: the CONSTRUCTION CORPS saws a way through and the guard lets the first star by | The trunks are too thick for CUT; the river head at the north gate needs BASCULEGION, leads to the mountain and is shut until ELECTRODE; no sea road joins the areas |
+| 8 | URSALUNA, and AREZU found (Sludge Mound) | Cloudpool Ridge to Brava Arena: the landing half-way up the long stairs | Two DIAMOND CLAN guards on the landing half-way up the long stairs [ours] | URSALUNA has found AREZU north of Scarlet Bog and ADAMAN has given the balm (mission 8) | The high ground from the Shrouded Ruins is grown shut with thorns until LILLIGANT herself is calm |
+| 9 | **LILLIGANT** (Brava Arena) | Mirelands north gate to Coastlands west gate: the north gate (56, 4) | A living hedge of thorns and flowers, grown by LILLIGANT in her frenzy, fills the road behind the Shrouded Ruins (56, 4) [ours] | LILLIGANT is calm: the hedge withers | The hedge runs from cliff to cliff and no CUT works on it; the north-west gate is shut until ARCANINE; the river up from Lake Valor joins no other area |
+| 10 | IRIDA (Coastlands Camp) | Coastlands Camp to Windbreak Stand: the fork at the camp's edge | IRIDA stands where the two roads out of the camp part [ours] | IRIDA beaten (mission 10) | The other road, to Crossing Slope, leaves from the same spot and is shut by her too |
+| 12 | ISCAN, the DUSCLOPS and BASCULEGION (Ginkgo Landing) | Ginkgo Landing to Tranquility Cove: the beach at Ginkgo Landing | The sea: no POKéMON of yours swims these waters before the lord of the water does | ISCAN is shown the DUSCLOPS from Deadwood Haunt and BASCULEGION is won | Every way onto the water in Hisui waits for the same thing |
+| 13 | The MISS FORTUNES (Firespit Island) | Firespit Island to Molten Arena: the path at the volcano's foot, where it turns north | CLOVER, COIN and CHARM hold the narrow path at the foot of the volcano | All three beaten in a row | Lava pools bar the straight way; the water round the north side has no landing |
+| 14 | **ARCANINE** (Molten Arena) | Mirelands north-west gate to Highlands south-east gate: the north-west gate (21, 1) | A gate of lashed poles from rock face to rock face, over the path and the river (21, 1), kept by one watcher from each clan: nobody goes up the mountain without both clans' word [ours] | ARCANINE is calm: IRIDA's word joins the one ADAMAN gave for LILLIGANT, and the watchers swing the gate open | The poles stand in the river too, so BASCULEGION cannot swim under; the river head of the Fieldlands is full of lightning until ELECTRODE; the sea joins the Highlands nowhere, for the east river goes under fallen rock before it meets the coast |
+| 15 | ADAMAN (Jubilife Village) | Heavenward Lookout to Wayward Cave: the lower mouth of Wayward Cave (77, 79) | INGO stands in the lower mouth of the cave, over the little bridge (77, 79), and waits for word from ADAMAN [ours] | ADAMAN beaten in the village (mission 11): INGO goes ahead with a lamp | The cliff to Lonely Spring needs SNEASLER; the river under the little bridge has sheer banks and no landing; the river on the west side is shut until ELECTRODE |
+| 16 | MELLI and his SKUNTANK (Wayward Wood) | Wayward Wood to Ancient Quarry: the top of the steps, south-east side of the pit | MELLI and SKUNTANK stand at the top of the steps on the south side of the pit | MELLI beaten | The way west to Fabled Spring is a cliff (SNEASLER) |
+| 17 | INGO and SNEASLER (Sonorous Path) | Sonorous Path to Clamberclaw Cliffs: the cliff north of the path | A tall cliff, with INGO at its foot | INGO beaten: SNEASLER carries you up, and your own ROCK CLIMB works | Celestica Trail to Primeval Grotto and Bolderoll Ravine to Stonetooth Rows are cliffs as well, and so are the shores of the west lake: every way up needs SNEASLER |
+| 18 | MELLI, three at once (Sacred Plaza) | Sacred Plaza to Moonview Arena: the foot of the white stairs, north-west corner of the Plaza | MELLI stands across the foot of the white stone stairs | MELLI beaten a second time | The arena is a disc over the edge of the mountain; the stairs are its only way |
+| 19 | **ELECTRODE** (Moonview Arena) | Highlands north-west gate to Icelands south gate: the north-west gate (24, 28), and the river gate (21, 97) | A cloud full of lightning sits in the cleft above Cloudcap Pass (24, 28) and throws everyone back [ours] | ELECTRODE is calm: he draws the lightning to himself and the cloud lifts | No other road, cliff or water leads into the Icelands; the Stone Portal goes only to the peak and is shut until the RED CHAIN |
+| 21 | GAERIC, and SABI on the ledge (Snowfields Camp) | Snowfields Camp to Whiteout Valley: the valley's mouth, north of the camp (52, 89) | GAERIC fills the narrow mouth of the valley, just north of the camp | GAERIC beaten (mission 12) | It is the only way out of the camp; Crevasse Passage and the Wastes both lie behind him; the ledge where SABI sits is a dead end |
+| 22 | SABI and BRAVIARY (Snowpoint Temple) | Avalugg's Legacy to Avalugg's Legacy, the top: the overhang on the ice block (58, 43) | The last wall of the ice block leans out over you: no cliff walker can hold on | SABI and then BRAVIARY beaten on the roof: BRAVIARY carries you up from the perch at its foot | SNEASLER and ROCK CLIMB stop at the overhang; there is no stair and no cave up |
+| 23 | The ETERNAL ICE (Avalugg's Legacy, the top) | Icepeak Camp to Icepeak Arena: the slope's end, at the stone altar below (22, 47) | GAERIC and VOLO wait at the stone altar before the bowl; the wind out of it would freeze anyone without the balm | The ETERNAL ICE is brought and GAERIC makes the balm | The cliff between the arena and Snowfall Hot Spring is glazed with ice by the same wind until AVALUGG is calm |
+| 24 | **AVALUGG** (Icepeak Arena) | Windbreak Stand to Ancient Retreat: the gap west of the tall trees (13, 42) | A wall of thicket and rock with no gap that anyone can see, west of the tall trees (13, 42) | AVALUGG is calm and the sky turns red: you are cast out and VOLO shows you the gap (mission 13) | No other side of the Retreat opens: its hills are the edge of the map, and no flight spot looks down on it |
+| 25 | COGITA (Ancient Retreat) | Lake Verity to Verity Cavern: the isle in Lake Verity (15, 45) | A smooth wall of rock on the isle | COGITA has told of the lakes: the phone lights up and the wall opens (mission 14) | The wall is the only door of the cavern |
+| 26 | **Verity: alpha GOODRA and MESPRIT** (Verity Cavern) | Lake Valor to Valor Cavern: the isle in Lake Valor | The same smooth wall on the isle of Lake Valor [ours] | MESPRIT's plume, held to the wall | The lake can be reached by water or over the ring of cliffs, but the wall is the only door of the cavern |
+| 27 | **Valor: alpha OVERQWIL and AZELF** (Valor Cavern) | Lake Acuity to Acuity Cavern: the isle in Lake Acuity (48, 13) | The same smooth wall on the isle of Lake Acuity [ours] | AZELF's fang, held to the wall | The lake can be reached up the frozen river, from the terrace or from the temple shelf, but the wall is the only door of the cavern |
+| 28 | **Acuity: alpha ZOROARK and UXIE** (Acuity Cavern) | Shrouded Ruins to Shrouded Ruins, the inner room: the four doors of the inner room | The four arched doors of the walled inner room are closed by stone slabs [ours] | Plume, fang and claw together: the slabs sink | All four doors are closed alike and the walls have no gap |
+| 29 | The RED CHAIN (Shrouded Ruins, the inner room) | Cloudcap Pass to Stone Portal: the Portal's mouth (34, 29) | A great slab closes the Portal's mouth (34, 29); when KAMADO marches, his men roll it aside and two of them stand in its place [ours] | The RED CHAIN in your hands: they step aside (mission 17) | The slope above the Portal is sheer and glazed; no cliff walker, flight spot or other cave goes to the peak |
+| 30 | **BENI** (Stone Portal) | Stone Portal to Temple of Sinnoh: the hall in the Portal's passage | BENI stands in the hall where the passage widens, before the way out | BENI beaten | The Portal is the only way to the peak |
+| 31 | **KAMADO and the first dragon** (Temple of Sinnoh) | Primeval Grotto to Primeval Grotto, the cave: the two doors in the cliff (43, 60) | Both doors of the cave in the cliff (43, 60) are closed by fallen rock [ours] | The second dragon tears out of the rift and the whole mountain shakes: the rock falls away and the red vein shows | The two doors are the only ways in, and both fall open at the same moment; ROCK SMASH does nothing to them |
+| 32 | CHARM and the ORIGIN ORE (Primeval Grotto, the cave) | Temple of Sinnoh to Temple of Sinnoh, the far end: the middle of the Temple's great floor | The wind out of the rift blows down the great floor and pushes everyone back to the entry [ours] | The ORIGIN BALL is made and LAVENTON is at your side (mission 18) | The floor is the only way to the far end; the edge of the peak is open air |
+| 33 | **The second dragon, in its ORIGIN form** (Temple of Sinnoh, the far end) | Grueling Grove to Grueling Grove, the hive hollow: behind the pond in the grove (86, 15) | A wall of old wax and a cloud of angry COMBEE close the small hollow behind the pond [ours] | The sky is healed and COGITA has given the first hint: the COMBEE settle and the wax is open | The hollow has one mouth; trees and a bank close the rest |
+| 35 | **MESPRIT, AZELF and UXIE again, in the order of the lakes** (Acuity Cavern) | Molten Arena to Lava Dome Sanctum: the cave mouth east of the arena | A crust of cooled lava closes the cave mouth beside the arena [ours] | The DRACO PLATE is won: the crust cracks and glows | The cave has one mouth; PALINA watches it and nothing breaks the crust before |
+| 37 | **CRESSELIA** (Moonview Arena) | Snowpoint Temple to Snowpoint Temple, the cellar: the end of the cellar corridor | The end wall of the cellar corridor; SABI and ADAMAN wait there | The DREAD PLATE is won and the STONE, IRON and ICICLE PLATES are set in the wall | The wall is the only way; no other stair goes down |
+| 40 | **VOLO and GIRATINA** (Temple of Sinnoh, the far end) | Temple of Sinnoh, the far end to Hall of Origin: the end of the Temple's floor | Nothing but open sky at the end of the floor | VOLO beaten and all the plates in hand: the AZURE FLUTE makes the stair of light | There is no other way up, on foot or in the air |
+
+**Steps between, with no road of their own.** They wait for the step before them, so none can be done early: 3 MAI and KRICKETUNE (Deertrack Heights); 7 COIN (the abandoned camp; then CALABA lets you to URSALUNA); 11 PALINA (Veilstone Cape; then ISCAN opens
+his hut); 20 REI or AKARI in the village after ELECTRODE (GAERIC fights nobody before); 34 VESPIQUEN; 36 HEATRAN; 38 REGIGIGAS; 39 KAMADO on the pier. 41 is ARCEUS, the end.
+
+**Ways that would spoil it, for all of Hisui.**
+- FLY: only to marks of section 1b that you have been to. The marks behind a shut road are not on the map yet.
+- Field moves: each with its ride or star (list at the top of this file). On the water before BASCULEGION, one line: the lord of these waters lets nobody by. The same for cliffs before SNEASLER.
+- ESCAPE ROPE, DIG, TELEPORT: back to the mouth you came in by, or to the last camp you healed at. Never on.
+- Boats: only the captain's, to KANTO and back to where you left.
+- Rides: BRAVIARY's flights go from perch to perch. No flight ends behind a shut road.
+
+**Nobody is shut in.** Every shut road is on the way on, never on the way back. The camp or the village behind you heals. In the cast-out days (from 24 to 29) the village's gates and its beach are shut, but nothing you need is there: the camps heal, COGITA's house
+is a shelter, and the captain waits at Ginkgo Landing (section 1b). The checker can only open roads, so it does not show those days. In the caverns, the inner room and the Portal the way out stays open during the whole step.
+
+**Side places** need no order among each other; each hangs behind the step that opens its road. The ones with a lock of their own: Seaside Hollow (AVALUGG's star, request 66), Secret Hollow (after the crown, request 99), Turnback Cave (after VOLO and GIRATINA,
+request 91). Lake Verity, Sandgem Flats, Ramanas Island, the far sea, Lake Valor and The Moor open with BASCULEGION; Lonely Spring and Fabled Spring with MELLI's first defeat; Primeval Grotto, Stonetooth Rows and all above the Cliffs with SNEASLER.
 
 ---
 
@@ -256,7 +317,7 @@ SPIRITOMB, one of them on Prelude Beach. The RARE CANDY in your chest. DRIFLOON 
 - LAVENTON finds you here. The ceremony with fire at the end of each part of the story, and the feast, are in the village.
   KAMADO waits on the pier for his last match (mission 25). New settlers land here from ships (mission 9).
 - A second way in: a trail runs west from the Training Grounds' practice field down to the sand.
-- **The captain** of the S.S. ANNE stands at the land end of the pier, from your first day to the last: talk to him to sail back to KANTO. The ship herself lies
+- **The captain** of the S.S. ANNE stands at the land end of the pier, from your first day to the last (in the cast-out days at Ginkgo Landing: section 1b): talk to him to sail back to KANTO. The ship herself lies
   far out, a dark shape on the horizon: she is too big for this shore, and nobody here builds her a harbour.
 - DRIFLOON plays with a child by the hut in the evening (request 7).
 
@@ -319,8 +380,8 @@ P Windswept Run, Q Tidewater Dam, R The Heartwood, S Grandtree Arena, T Lake Ver
 | Place | Where (%) | Joins | Shape and look |
 |---|---|---|---|
 | Gate from Jubilife | (23, 2) | Out to Jubilife Village (its east gate); south-east Fieldlands Camp (road) | A road comes in from the north-west between two hills |
-| North gate | (63, 1), the river's head | Out to the Coronet Highlands' south-west gate, by water (suggest); south Horseshoe Plains (up the river, by water) | Our own: the river comes in between high banks; no road, you go up it on the water |
-| East gate | (97, 14) | Out to the Crimson Mirelands' west gate (suggest); west Grueling Grove (road, suggest) | Our own: past the pond in the grove a track goes out through the hills |
+| North gate | (63, 1), the river's head | Out to the Coronet Highlands' south-west gate, by water (suggest); south Horseshoe Plains (up the river, by water) | Our own: the river comes in between high banks; no road, you go up it on the water. Until ELECTRODE is calm lightning runs over the water in the narrows and turns you back |
+| East gate | (97, 14) | Out to the Crimson Mirelands' west gate (suggest); west Grueling Grove (road, suggest) | Our own: past the pond in the grove a track goes out through the hills. Shut by felled trees and a pole gate until KLEAVOR is calm |
 | **Fieldlands Camp** | (34, 11) | North-west Gate from Jubilife (road); south-east Aspiration Hill (slope down) | A grassy shelf above the plains with a view over everything. Two white tents, a fire, a work bench, crates, a supply clerk, LAVENTON. Suggest 1.5 x 1 screens |
 | **Aspiration Hill** | (40, 20) | North-west Fieldlands Camp (slope down); west Floaro Gardens (the only way in, a gap between hills); east Horseshoe Plains; south Deertrack Path (a guarded bridge at the hill's foot, where the river's west arm is narrowest, about (45, 29)) | One long, gentle slope down from the camp with single trees. First lessons in throwing a ball. Height 27 to 57 |
 | **Floaro Gardens** | (16, 17) | East Aspiration Hill (the only way in, a gap between hills) | A round hollow ringed by trees and full of flowers of every colour, hidden from the road. SHAYMIN's place. Suggest 2 x 2. Height 36 to 64 |
@@ -453,16 +514,16 @@ R Sludge Mound, S Cottonsedge Prairie, T Droning Meadow, U Ursa's Ring, V Holm o
 | Place | Where (%) | Joins | Shape and look |
 |---|---|---|---|
 | West gate | (2, 40) | Out to the Obsidian Fieldlands' east gate (suggest); east Golden Lowlands (muddy road) | A muddy road between low banks |
-| North gate | (56, 4) | Out to the Cobalt Coastlands' west gate (suggest); south Shrouded Ruins (road, suggest) | Our own: a road behind the temple's platform through the cream-coloured high ground |
-| North-west gate | (21, 1) | Out to the Coronet Highlands' south-east gate (suggest); south Mirelands Camp (through a small wood and past the abandoned camp, up the river's valley) | Our own: a path beside the west river where it comes out of the hills |
+| North gate | (56, 4) | Out to the Cobalt Coastlands' west gate (suggest); south Shrouded Ruins (road, suggest) | Our own: a road behind the temple's platform through the cream-coloured high ground. Shut by a hedge of thorns until LILLIGANT is calm |
+| North-west gate | (21, 1) | Out to the Coronet Highlands' south-east gate (suggest); south Mirelands Camp (through a small wood and past the abandoned camp, up the river's valley) | Our own: a path beside the west river where it comes out of the hills. Shut by a gate of poles over path and river until ARCANINE is calm |
 | **Mirelands Camp** | (25, 42) | East Golden Lowlands (the camp stands in it); north North-west gate (through a small wood and past the abandoned camp, up the river's valley); east Solaceon Ruins (a narrow bridge over the west river) | A dry shelf by the west river: tents, fire, work bench. North of it, through a small wood, an abandoned camp site (COIN fights you there) |
 | **Golden Lowlands** | (29, 42), on both banks round the camp | West West gate (muddy road); west Mirelands Camp (the camp stands in it); south Gapejaw Bog (along the west bank); north Cloudpool Ridge (climb) | Open plain of yellow grass with a few trees; UNOWN D. Suggest 3 x 2. Height 48 to 72, mostly 54 |
 | **Solaceon Ruins** | (36, 40); the room under (44, 34) | West Mirelands Camp (a narrow bridge over the west river); north-east Diamond Heath (climb); south-east Scarlet Bog (down the east bank) | An earth ramp climbs from the bridge to a small square of white columns and one arch that looks south-west; one broken column hangs in the air. A long shaft goes down to **one big bare room**: dark grey blocks, blue-grey floor, a plaque in the middle of the back wall. CALABA stands outside. The room fills with UNOWN once you have all 28. Height 47 to 60 outside; the UNOWN room 59, inside a cone-shaped hill (44, 37) |
 | **Diamond Heath** | (50, 27) | South-west Solaceon Ruins (climb); west Cloudpool Ridge; south-east Diamond Settlement; north-east Shrouded Ruins (climb) | Dry red heath with boulders; RHYHORN. The road the clan uses to climb to the arena. Height 59 to 104, mostly 92 |
 | **Diamond Settlement** | (58, 33), homes at (56 to 61, 31 to 34) | North-west Diamond Heath; south Bolderoll Slope; east Lake Valor (over the ring of cliffs) | See below. Height 74 to 93 |
 | **Cloudpool Ridge** | (37, 24) | South Golden Lowlands (climb); east Diamond Heath; north Brava Arena (long stairs) | A ridge with thick trees on its east side and mist in its hollows. Height 62 to 107, mostly 100 |
-| **Brava Arena** | the round top (41, 12); pond (31, 10) | South Cloudpool Ridge (long stairs); east Shrouded Ruins (over the high ground) | A **round plateau** at the north edge. A long wooden stairway climbs to it; half-way is a landing with columns and a grey altar with two bowls of blue-green stones; the way in is paved, between two marble columns. LILLIGANT's seat. A small pond lies in the high ground beside it; a woman by the lake north of it gives the OLD GATEAU recipe. Height 101 to 132 |
-| **Shrouded Ruins** | (56, 15) | South-west Diamond Heath (climb); north North gate (road, suggest); west Brava Arena (over the high ground) | A **square temple on a platform**: marble columns round a walled inner room with four arched doors, a broad stairway on the west. Inside, a big stone tablet with four low blocks behind it, traces of gold edge and sky-blue paint. Piles of dark rock to the west and south, a cone-shaped idol on a knoll to the east. GHOST POKéMON at night. The RED CHAIN is made here; SPIRITOMB rises here. Height about 120 |
+| **Brava Arena** | the round top (41, 12); pond (31, 10) | South Cloudpool Ridge (long stairs); east Shrouded Ruins (over the high ground; grown shut with thorns until LILLIGANT is calm [ours]) | A **round plateau** at the north edge. A long wooden stairway climbs to it; half-way is a landing with columns and a grey altar with two bowls of blue-green stones; the way in is paved, between two marble columns. LILLIGANT's seat. A small pond lies in the high ground beside it; a woman by the lake north of it gives the OLD GATEAU recipe. Height 101 to 132 |
+| **Shrouded Ruins** | (56, 15) | South-west Diamond Heath (climb); north North gate (road, suggest); west Brava Arena (over the high ground; grown shut with thorns until LILLIGANT is calm [ours]) | A **square temple on a platform**: marble columns round a walled inner room with four arched doors, a broad stairway on the west. Inside, a big stone tablet with four low blocks behind it, traces of gold edge and sky-blue paint. Piles of dark rock to the west and south, a cone-shaped idol on a knoll to the east. GHOST POKéMON at night. The RED CHAIN is made here; SPIRITOMB rises here. Height about 120 |
 | **Lake Valor** | (73, 29) | West Diamond Settlement (over the ring of cliffs); south-west Bolderoll Slope (down the river, by water) | A round lake; **Valor Cavern** on the island in its middle. You climb over the ring (SNEASLER) or come up the river. Height 79 to 97 |
 | **Bolderoll Slope** | (59, 48) | North Diamond Settlement; north-east Lake Valor (down the river, by water); south-west Scarlet Bog; east Cottonsedge Prairie (over the east river) | A long slope strewn with round boulders. GEODUDE's place. Height 42 to 84 |
 | **Scarlet Bog** | (51, 57) | North-west Solaceon Ruins (down the east bank); north-east Bolderoll Slope; west Gapejaw Bog (over the west river); south Sludge Mound; south-east Bogbound Camp | Red-brown **mud pools** with strips of firm ground winding between them; walking in the mud is slow. Alpha SKUNTANK in the middle. Height 41 to 59, mostly 42 |
@@ -750,12 +811,12 @@ X Stone Portal, Y Temple of Sinnoh.
 | Place | Where (%) | Joins | Shape and look |
 |---|---|---|---|
 | South-east gate | (91, 94) | Out to the Crimson Mirelands' north-west gate (suggest); north-west Highlands Camp (climb) | A climb between boulders |
-| South-west gate | (21, 97) | Out to the Obsidian Fieldlands' north gate, by water (suggest); north Fabled Spring (down the river, by water; suggest) | Our own: the west lake's river leaves here towards the Fieldlands |
-| North-west gate | (24, 28) | Out to the Alabaster Icelands' south gate (suggest); south-east Cloudcap Pass (suggest) | Our own: a cleft in the snow above Cloudcap Pass |
+| South-west gate | (21, 97) | Out to the Obsidian Fieldlands' north gate, by water (suggest); north Fabled Spring (down the river, by water; suggest) | Our own: the west lake's river leaves here towards the Fieldlands. Shut by lightning over the water until ELECTRODE is calm |
+| North-west gate | (24, 28) | Out to the Alabaster Icelands' south gate (suggest); south-east Cloudcap Pass (suggest) | Our own: a cleft in the snow above Cloudcap Pass. Shut by a thundercloud until ELECTRODE is calm |
 | **Highlands Camp** | (88, 90) | South-east South-east gate (climb); north-west Heavenward Lookout | Tents on a shelf |
 | **Heavenward Lookout** | (83, 87) | South-east Highlands Camp; north-west Wayward Cave (a small bridge over the river, then the lower mouth); north Lonely Spring (cliff) | A grass balcony with the best view of the peak and the rift over it. The **lower mouth** of Wayward Cave is just over the bridge (77, 79). Height 25 to 49 |
 | **Wayward Cave** | mouths (77, 79) and (73, 84) | South-east Heavenward Lookout (a small bridge over the river, then the lower mouth); west Wayward Wood (the upper mouth) | A one-level **maze of tunnels in the dark**, many of them dead ends; torches on the walls light the right way; alpha CROBAT sits on the straight way, and INGO goes the long way round it; a small spring in a wide open room near the west end. At first the only way up the mountain. Suggest 5 x 4, FLASH helps, the lit torches mark the way |
-| **Wayward Wood** | (62, 87); it runs (43 to 68, 76 to 95) | East Wayward Cave (the upper mouth); north-west Ancient Quarry (steps); west Fabled Spring (far off, round the south of the Quarry; unsure on foot) | Thick, still wood in a bowl; HERACROSS and STANTLER. Height about 52 |
+| **Wayward Wood** | (62, 87); it runs (43 to 68, 76 to 95) | East Wayward Cave (the upper mouth); north-west Ancient Quarry (steps); west Fabled Spring (far off, round the south of the Quarry; a cliff, SNEASLER [ours]) | Thick, still wood in a bowl; HERACROSS and STANTLER. Height about 52 |
 | **Ancient Quarry** | (51, 82) | South-east Wayward Wood (steps); north-east Sonorous Path (the pit's far end) | A **long pit cut in orange clay and stone** with square ledges and half-cut blocks: the Temple's stone came from here. BRONZOR float in it. Suggest 4 x 3. Height floor 87, sides 66 to 90 |
 | **Sonorous Path** | (69, 69) | South-west Ancient Quarry (the pit's far end); east Mountain Camp; north Clamberclaw Cliffs (cliff); west Celestica Trail | A path between rocks that hums in the wind. SHINX family, bears. Height 41 to 65 |
 | **Mountain Camp** | (81, 67) | West Sonorous Path; north-east Lonely Spring | Second camp (after request 65), under a tall cliff |
@@ -763,19 +824,22 @@ X Stone Portal, Y Temple of Sinnoh.
 | **Clamberclaw Cliffs** | (67, 50) | South Sonorous Path (cliff); west Celestica Ruins | Stacked cliffs with a spring pond at (68, 49). SNEASLER's home; without her you cannot go on. DARKRAI at night, much later. Height 92 to 146 |
 | **Celestica Ruins** | (50, 46); it runs (40 to 62, 40 to 52) | East Clamberclaw Cliffs; west Sacred Plaza; south-west Primeval Grotto (cliff) | Flat ground above the Cliffs and the Trail, in two halves. **West, the higher**: two rows of broken columns with a crumbled base between them, on which only the legs of a GIRATINA statue are left. **East, the lower**: square foundations, rings of pillars, and a statue of DIALGA and one of PALKIA that **face each other**. Crates and chests about; some hide a POKéMON. Height 99 to 173, mostly 133 |
 | **Celestica Trail** | (56, 69); it runs (44 to 66, 62 to 76) | East Sonorous Path; west Bolderoll Ravine (a bridge over the west river (27, 80)); north-west Primeval Grotto (cliff) | A long deep gorge; ONIX in its walls. Height 64 to 71 |
-| **Primeval Grotto** | (43, 60); it runs (38 to 58, 54 to 63) | South-east Celestica Trail (cliff); north-east Celestica Ruins (cliff); north-west Sacred Plaza (cliff) | A long wooded valley, and in its cliff a **cave of two rooms**, each with its own door (south and west). A red glowing vein by the south door (the ORIGIN ORE); in the second room the bones of a RAMPARDOS and a BASTIODON. Height about 107 |
+| **Primeval Grotto** | (43, 60); it runs (38 to 58, 54 to 63) | South-east Celestica Trail (cliff); north-east Celestica Ruins (cliff); north-west Sacred Plaza (cliff); west Bolderoll Ravine (the west lake and its river, by water, then a cliff) | A long wooded valley, and in its cliff a **cave of two rooms**, each with its own door (south and west). A red glowing vein by the south door (the ORIGIN ORE); in the second room the bones of a RAMPARDOS and a BASTIODON. Height about 107 |
 | **Sacred Plaza** | (32, 51): upper part (26 to 37, 46 to 50), lower (28 to 35, 53 to 60) | East Celestica Ruins; south-east Primeval Grotto (cliff); north-west Summit Camp; north-west Moonview Arena (white stone stairs); south-west Stonetooth Rows; north Cloudcap Pass | A ruined paved square on a plateau. Alpha LUXRAY. Height 127 to 155 |
 | **Summit Camp** | (24, 46) | South-east Sacred Plaza; north-east Cloudcap Pass | Third camp: KAMADO's soldiers pitch it in mission 17 |
 | **Moonview Arena** | (11, 42) | South-east Sacred Plaza (white stone stairs) | A **round stone disc** on the mountain's edge under open sky. ELECTRODE's seat; later CRESSELIA |
 | **Stonetooth Rows** | (19, 57) | North-east Sacred Plaza; south Bolderoll Ravine (cliff) | Rows of standing stones like teeth. ROTOM; MISMAGIUS at night. Height 128 to 143 |
-| **Bolderoll Ravine** | (20, 76) | East Celestica Trail (a bridge over the west river (27, 80)); north Stonetooth Rows (cliff); south Fabled Spring | A dry ravine full of round boulders. Alpha GOLEM. Height 70 to 94 |
-| **Fabled Spring** | (23, 90), its tree alcove about (15, 86) | East Wayward Wood (far off, round the south of the Quarry; unsure on foot); north Bolderoll Ravine; south South-west gate (down the river, by water; suggest) | A round still pool in a hollow, with one tree. CLEFAIRY dance at full moon. Height 70 |
+| **Bolderoll Ravine** | (20, 76) | East Celestica Trail (a bridge over the west river (27, 80)); north Stonetooth Rows (cliff); north-east Primeval Grotto (up the river to the west lake, by water, then a cliff); south Fabled Spring | A dry ravine full of round boulders. Alpha GOLEM. Height 70 to 94 |
+| **Fabled Spring** | (23, 90), its tree alcove about (15, 86) | East Wayward Wood (far off, round the south of the Quarry; a cliff, SNEASLER [ours]); north Bolderoll Ravine; south South-west gate (down the river, by water; suggest) | A round still pool in a hollow, with one tree. CLEFAIRY dance at full moon. Height 70 |
 | **Cloudcap Pass** | (29, 38) | South Sacred Plaza; south-west Summit Camp; north-east Stone Portal (snow slope); north-west North-west gate (suggest) | A white pass among clouds; electric POKéMON. Alpha ELECTIVIRE. Height 173 to 197 |
-| **Stone Portal** | (34, 29) | South-west Cloudcap Pass (snow slope); north-west Temple of Sinnoh (a last slope) | A cave mouth framed in cut stone. Inside **one straight rising passage** that widens to a hall (BENI waits there) and comes out near the top |
+| **Stone Portal** | (34, 29) | South-west Cloudcap Pass (snow slope); north-west Temple of Sinnoh (a last slope) | A cave mouth framed in cut stone. Closed by a slab, then by KAMADO's two guards, until you hold the RED CHAIN [ours]. Inside **one straight rising passage** that widens to a hall (BENI waits there) and comes out near the top |
 | **Temple of Sinnoh** | (21, 6) | South-east Stone Portal (a last slope) | See below |
 
 **Water.** In the east a river runs from the coast (94, 67) south-west to a pool (71, 76) and out (70, 96). In the west a lake
 (29, 67) empties south (26, 80; bridge) and leaves at (21, 94).
+- *East river [ours]*: both its ends, at the coast (94, 67) and at (70, 96), go under fallen rock: nothing swims in or out. The banks are sheer all along, so from the little bridge (77, 79) the water brings you nowhere: not to the Quarry, not to
+  Sonorous Path, not to Lonely Spring.
+- *West lake [ours]*: up the river from the bridge at the Ravine you come to the lake, but every shore of it is the foot of a cliff. North to Primeval Grotto it is a climb for SNEASLER, so the water does not lead round INGO. Down from the Grotto you may jump or glide.
 
 **The way up in the story**: Camp, Lookout, Wayward Cave, Wood, Quarry, Sonorous Path, Clamberclaw Cliffs, Celestica
 Ruins, Sacred Plaza, Moonview; later Summit Camp, Stone Portal, Temple.
@@ -801,11 +865,11 @@ ledge to Celestica Trail, west along it past STEELIX, up the cliff on the right,
 |---|---|---|---|
 | Highlands South-east | 4 x 4 | gate, camp, Lookout, bridge, cave mouth | S the Crimson Mirelands (road); W Wayward Cave (lower mouth); N Sonorous Path and Lonely Spring (cliff) |
 | Wayward Cave | 5 x 4 | maze | E Highlands South-east (lower mouth); W Wayward Wood and Quarry (upper mouth) |
-| Wayward Wood and Quarry | 5 x 5 | wood, pit | E Wayward Cave (upper mouth); N Sonorous Path and Lonely Spring; W Far West (unsure) |
+| Wayward Wood and Quarry | 5 x 5 | wood, pit | E Wayward Cave (upper mouth); N Sonorous Path and Lonely Spring; W Far West (cliff) |
 | Sonorous Path and Lonely Spring | 5 x 4 | path, Mountain Camp, spring | S Highlands South-east (cliff); S Wayward Wood and Quarry; N Clamberclaw and Celestica Ruins (cliff); W Celestica Trail and Grotto |
 | Clamberclaw and Celestica Ruins | 5 x 4 | cliffs in three heights, ruins | S Sonorous Path and Lonely Spring (cliff); W Sacred Plaza and Moonview; S Celestica Trail and Grotto (cliff) |
 | Celestica Trail and Grotto | 4 x 5 + 2 x 2 | gorge, valley, cave | E Sonorous Path and Lonely Spring; N Clamberclaw and Celestica Ruins (cliff); W Far West (bridge); N Sacred Plaza and Moonview (cliff) |
-| Far West | 3 x 6 | Rows, Ravine, Fabled Spring | E Wayward Wood and Quarry (unsure); E Celestica Trail and Grotto (bridge); N Sacred Plaza and Moonview; S the Obsidian Fieldlands (water) |
+| Far West | 3 x 6 | Rows, Ravine, Fabled Spring | E Wayward Wood and Quarry (cliff); E Celestica Trail and Grotto (bridge); N Sacred Plaza and Moonview; S the Obsidian Fieldlands (water) |
 | Sacred Plaza and Moonview | 5 x 4 | plaza, camp, stairs, arena | E Clamberclaw and Celestica Ruins; S Celestica Trail and Grotto (cliff); S Far West; N Cloudcap Pass |
 | Cloudcap Pass | 4 x 4 | pass, Portal's mouth | S Sacred Plaza and Moonview; N the Alabaster Icelands (road); E Stone Portal (cave) |
 | Stone Portal | 2 x 6 | passage and hall | W Cloudcap Pass (cave); N Temple / Spear Pillar |
@@ -926,16 +990,16 @@ P Glacier Terrace, Q Secret Hollow, R Lake Acuity, S Pearl Settlement, T Heart's
 | **Whiteout Valley** | (54, 83) | South Snowfields Camp; north Bonechill Wastes; east Crevasse Passage (cave mouth at the valley's east end) | A narrow valley, firs both sides. Height about 37 |
 | **Crevasse Passage** | (68, 84) | West Whiteout Valley (cave mouth at the valley's east end); north-west Bonechill Wastes (the cave's other mouth) | A short cave way; one large room in the middle with ore in it |
 | **Bonechill Wastes** | (56, 62) | South Whiteout Valley; south-east Crevasse Passage (the cave's other mouth); north Avalugg's Legacy; south-west Hibernal Cave (cave); west Arena's Approach (through a neck with firs, about (38, 64)) | The great open plain: snow, cracks in the ice, blue ice blocks. A **big round hole** in the snow drops into Icepeak Cavern. TORNADUS in snowstorms. Height 31; the holes and caves below 12 to 20 |
-| **Avalugg's Legacy** | (58, 43), ice blocks at (51 to 62, 58 to 67) | South Bonechill Wastes; west Glacier Terrace; north-east Pearl Settlement (a stone bridge over the ice river (62, 32)); north Lake Acuity (up the frozen river) | A **towering block of old ice**, blue and flat-topped, left (they say) by an AVALUGG. The top is reached only by BRAVIARY or a hard climb: the ETERNAL ICE is there. Height ground 30 |
+| **Avalugg's Legacy** | (58, 43), ice blocks at (51 to 62, 58 to 67) | South Bonechill Wastes; west Glacier Terrace; north-east Pearl Settlement (a stone bridge over the ice river (62, 32)); north Lake Acuity (up the frozen river) | A **towering block of old ice**, blue and flat-topped, left (they say) by an AVALUGG. The top is reached only by BRAVIARY: the last wall leans out, and SNEASLER can not hold on. The ETERNAL ICE is there. Height ground 30 |
 | **Icebound Falls** | (36, 81); it runs (31 to 42, 72 to 86) | North-east Hibernal Cave (cave); north-west Arena's Approach | A hook-shaped valley with a **frozen waterfall** at its south end. CRAIG waits at its foot. Height floor 30, top 69 to 86 |
 | **Hibernal Cave** | (45, 72) | North-east Bonechill Wastes (cave); south-west Icebound Falls (cave) | See Caves below |
 | **Avalanche Slopes** | (15, 81) | North-east Arena's Approach; east Ice Column Chamber (cave mouth) | Steep empty snow in the far south-west. The alpha GARCHOMP, the strongest wild one in Hisui. ALOLAN VULPIX were loose here. Height 23 to 69, mostly 50 |
 | **Ice Column Chamber** | (23, 80), under ground; mouth at the Slopes' north-east end | West Avalanche Slopes (cave mouth) | See Caves below |
 | **Arena's Approach** | (24, 64); it runs (14 to 40, 55 to 69) | East Bonechill Wastes (through a neck with firs, about (38, 64)); south-east Icebound Falls; south-west Avalanche Slopes; north Icepeak Camp | A long valley of firs leading up to the arena. Height about 32 |
 | **Icepeak Camp** | (21, 55) | South Arena's Approach; north Icepeak Arena (slope) | Second camp (after request 78). Height 54 to 66 |
-| **Icepeak Arena** | (22, 47) | South Icepeak Camp (slope); north-east Snowfall Hot Spring (cliff) | A **bowl of ice** ringed by ice peaks; a stone altar before it. AVALUGG |
-| **Snowfall Hot Spring** | (26, 40) | South-west Icepeak Arena (cliff); east Glacier Terrace (cliff; no way on foot found, unsure) | A steaming pool in the snow, POKéMON sitting in it. Height about 51 |
-| **Glacier Terrace** | (38, 36): woods (36 to 45, 33 to 46), steps north (30 to 38, 16 to 32) | West Snowfall Hot Spring (cliff; no way on foot found, unsure); east Avalugg's Legacy; north-east Secret Hollow (rocks to break; the spot unsure); north-east Lake Acuity (climb) | Broad steps of ice. Height woods 30, steps 60 to 81 |
+| **Icepeak Arena** | (22, 47) | South Icepeak Camp (slope); north-east Snowfall Hot Spring (cliff, glazed with ice until AVALUGG is calm [ours]) | A **bowl of ice** ringed by ice peaks; a stone altar before it. AVALUGG |
+| **Snowfall Hot Spring** | (26, 40) | South-west Icepeak Arena (cliff, glazed until AVALUGG is calm [ours]); east Glacier Terrace (cliff, SNEASLER [ours]) | A steaming pool in the snow, POKéMON sitting in it. Height about 51 |
+| **Glacier Terrace** | (38, 36): woods (36 to 45, 33 to 46), steps north (30 to 38, 16 to 32) | West Snowfall Hot Spring (cliff, SNEASLER [ours]); east Avalugg's Legacy; north-east Secret Hollow (rocks to break; the spot unsure); north-east Lake Acuity (climb) | Broad steps of ice. Height woods 30, steps 60 to 81 |
 | **Secret Hollow** | unsure, about (42, 27) | South-west Glacier Terrace (rocks to break; the spot unsure) | One small cave |
 | **Lake Acuity** | (48, 14), isle (48, 13) | South-west Glacier Terrace (climb); south Avalugg's Legacy (up the frozen river); east Snowpoint Temple (the shelf between them) | Keyhole-shaped lake, half ice; **Acuity Cavern** on the isle. Height 103 to 107 |
 | **Pearl Settlement** | (66, 29), up to (68, 23) | South-west Avalugg's Legacy (a stone bridge over the ice river (62, 32)); north Snowpoint Temple (cliff); south-east Heart's Crag (along the ice river) | See below. Height 25 to 53 |
@@ -947,7 +1011,7 @@ P Glacier Terrace, Q Secret Hollow, R Lake Acuity, S Pearl Settlement, T Heart's
   Wastes*: a long passage from west to east with an entrance at each end; in the middle a hub with four ice columns, two
   thick and two thin, and a round side room (ZORUA). At one passage's south end stands the **Ice Rock** (EEVEE becomes GLACEON). *Under Arena's
   Approach*: the smallest piece, one or two rooms. A third, small piece lies high up by
-  Icepeak Arena, about (35, 45): BERGMITE, MISDREAVUS, ZORUA. The big one under the Wastes covers (51 to 64, 54 to 62).
+  Icepeak Arena, about (35, 45): BERGMITE, MISDREAVUS, ZORUA. Its hole is on Glacier Terrace's side and it is a dead end: no way through to the arena [ours]. The big one under the Wastes covers (51 to 64, 54 to 62).
 - **Ice Column Chamber**: an L-shaped cave, door at the north-east end of Avalanche Slopes; a narrow way south with one column
   in it that makes a small loop. Alpha FROSLASS.
 - **Hibernal Cave**: a short way through the mountain between the Wastes and Icebound Falls; pictures of nobles and legends
@@ -1065,12 +1129,20 @@ P Glacier Terrace, Q Secret Hollow, R Lake Acuity, S Pearl Settlement, T Heart's
 | The bridge at Aspiration Hill | REI or AKARI beaten (mission 5); then the guard steps aside |
 | Crimson Mirelands | KLEAVOR calm (mission 7) |
 | Cobalt Coastlands | LILLIGANT calm (mission 9) |
-| Coronet Highlands | ARCANINE calm (mission 10) |
+| The sea, the rivers, every road by water | BASCULEGION (mission 10) |
+| Coronet Highlands | ARCANINE calm (mission 10); the south-west gate by water only with ELECTRODE calm |
 | Alabaster Icelands | ELECTRODE calm (mission 11) |
-| The lakes, then the Temple | AVALUGG calm and the sky red (mission 13); the RED CHAIN (16) |
+| Ancient Retreat | AVALUGG calm and the sky red (mission 13) |
+| Verity Cavern | COGITA's word (mission 13) |
+| Valor Cavern | MESPRIT's plume (mission 14) |
+| Acuity Cavern | AZELF's fang (mission 15) |
+| The inner room of the Shrouded Ruins | UXIE's claw, with the other two (mission 16) |
+| The Stone Portal | the RED CHAIN (mission 16) |
+| The Temple | BENI beaten (mission 17) |
+| The Temple's far end | KAMADO beaten, then the ORIGIN BALL (mission 18) |
 | Hall of Origin | VOLO beaten and all the plates in hand (mission 27). The owner may prefer the game's rule |
 
-The rides open as in the table above, with the mission named there; SURF, ROCK CLIMB and FLY from your own team work from the first day only where no gate of the story is passed by.
+The rides open as in the table above, with the mission named there. SURF, ROCK CLIMB and the rest from your own team open with the ride that does the same, not before; FLY goes only to marks you have been to. The whole path, with every way round, is in "Choke points".
 
 ### The missions to the credits
 1. **From the sky.** A voice sends you off to find every POKéMON; you wake on Prelude Beach with a strange phone, three small
@@ -1080,11 +1152,11 @@ The rides open as in the table above, with the mission named there; SURF, ROCK C
 2. **The trial.** You choose one of the three and get 20 POKé BALLS. VOLO battles you at the gate. In the Fieldlands you catch a
    BIDOOF, a STARLY and a SHINX. You get the uniform and meet KAMADO.
 3. **Settling in.** 3,000 money; you make your first ball at the Craftworks and pick up clothes from ANTHE.
-4. **First research.** You are given a crafting kit and learn to make potions out on Horseshoe Plains; back with enough pages for your first star,
+4. **First research.** You are given a crafting kit and learn to make potions out on Horseshoe Plains; back with your first pages (the game gives a star for them; ours come from the nobles),
    you are treated to dinner.
 5. **The big KRICKETUNE.** REI or AKARI battles you; ZISU teaches the quick and the strong style; VOLO springs out at you; the guard opens the bridge. MAI of
    the DIAMOND CLAN tests you, and together you see off an alpha KRICKETUNE on Deertrack Heights. A camp is built there.
-6. **Two clans, one hall.** ADAMAN and IRIDA quarrel outside GALAXY HALL. The lord KLEAVOR has gone mad, and the two clans and KAMADO turn to you.
+6. **Two clans, one hall.** ADAMAN and IRIDA quarrel outside GALAXY HALL. The lord KLEAVOR has gone mad, and the two clans and KAMADO turn to you. Until then PEARL CLAN watchers keep both ways into The Heartwood shut [ours].
 7. **KLEAVOR.** Across the river, by the dam and its alpha BIBAREL, or by the Worn Bridge and Oreburrow Tunnel and its alpha
    GRAVELER. LIAN battles you, then a balm is made of what the lord likes best. You get the CELESTICA FLUTE and WYRDEER. IRIDA
    tests you. You throw balm at KLEAVOR until he is himself again; he leaves you a plate.
@@ -1095,7 +1167,7 @@ The rides open as in the table above, with the mission named there; SURF, ROCK C
 10. **ARCANINE.** In the Coastlands IRIDA battles you. PALINA, at Veilstone Cape, tells you that her old lord died and that his young heir is the
     one in a frenzy. ISCAN, who fears ghosts, asks for a DUSCLOPS from Deadwood Haunt; then BASCULEGION carries you. The three MISS FORTUNES
     steal and run to Firespit Island; you beat all three in a row, then calm the new ARCANINE.
-11. **ELECTRODE.** ADAMAN battles you, IRIDA has a word at the Training Grounds. INGO leads you through Wayward Cave while MELLI puts the torches out
+11. **ELECTRODE.** ADAMAN battles you in the village; before that INGO lets nobody into Wayward Cave [ours]. IRIDA has a word at the Training Grounds. INGO leads you through Wayward Cave while MELLI puts the torches out
     and they are lit again; MELLI battles you, VOLO turns up in the Quarry, INGO battles you. SNEASLER carries you up. MELLI
     stands before Moonview Arena and fights with three at once; then the balls of lightning.
 12. **AVALUGG.** REI or AKARI battles you, then GAERIC. SABI, a child, waits on a ledge west of the first camp and flies off to Snowpoint Temple; you
@@ -1108,15 +1180,17 @@ The rides open as in the table above, with the mission named there; SURF, ROCK C
     plume.
 15. **Valor.** An alpha OVERQWIL; then AZELF, who vanishes and comes back while you throw balms; a fang.
 16. **Acuity.** An alpha ZOROARK; then UXIE's riddle, how many eyes: COMBEE 6, ZUBAT 0, UNOWN 1, MAGNETON 3, DUSCLOPS 1, so 60131. A
-    claw. (14, 15, 16 in any order.) At the Shrouded Ruins the three make the **RED CHAIN**, and VOLO brings word that KAMADO marches
+    claw. (14, 15, 16 in this order: the plume opens Valor's wall and the fang opens Acuity's [ours]. The game leaves the order free.) At the Shrouded Ruins the three make the **RED CHAIN**, and VOLO brings word that KAMADO marches
     on the peak.
 17. **On the mountain.** A MAX REVIVE from an admirer at the gate; Summit Camp; BENI bars the Stone Portal, KAMADO the Temple. KAMADO yields and gives you
-    10 ULTRA BALLS. The first of the two dragons comes and you catch it; then the other tears its way out of the rift, and all fall back.
+    10 ULTRA BALLS. The first of the two dragons comes and you catch it; then the other tears its way out of the rift, and all fall back. The mountain shakes, and the fallen rock before the cave in Primeval Grotto comes loose [ours].
 18. **The other one.** LAVENTON has a plan. In Primeval Grotto you take ORIGIN ORE past CHARM; a new ball is made of it in the village.
     At the Temple the second dragon, in its ORIGIN form, is calmed with balms between its attacks, and caught. The sky heals; the Temple
     is a ruin now. A feast; the credits.
 
 ### After the credits
+**In this order only [ours]:** COGITA gives one hint at a time, and the next place stays shut or empty until the plate before it is won. The requests of section 13 go on beside it.
+
 19-20. VOLO asks you to look for the rest of the plates with him; COGITA gives the hints. An alpha VESPIQUEN 60 at Grueling Grove's pond has STONE.
 21. The three lakes again: MESPRIT, AZELF and UXIE each wait in their cavern, and this time it is an ordinary battle, after which they can be caught. DRACO.
 22. HEATRAN: balls of mud break its shield of fire. IRON.
@@ -1416,7 +1490,7 @@ Side jobs, from people or from the board in LAVENTON's room. "After": M = missio
 | 63 | ANTHE | 45 | A WORMADAM | clothes |
 | 64 | WARD | M10 | Research GASTLY | LINKING CORD |
 | 65 | ESHIM, Highlands | M11 | Two BRONZOR | **Mountain Camp** |
-| 66 | The sea's legend | rank 5 | section 11 | 3 COMET SHARDS |
+| 66 | The sea's legend | the fifth star (AVALUGG) | section 11 | 3 COMET SHARDS |
 | 67 | ASTAIR (board) | M11 | CLEFAIRY's dance, full moon, Fabled Spring | 5 SALT CAKES |
 | 68 | GULLY, Highlands Camp | M11 | NOSEPASS in Wayward Cave | BLACK AUGURITE |
 | 69 | ZEKE | 58 | WANDA south-east of Lonely Spring | 2 STAR PIECES |
@@ -1453,7 +1527,7 @@ Side jobs, from people or from the board in LAVENTON's room. "After": M = missio
 | 100 | (follows 99 at once) | 99 | Highlands Camp, SABI: 3 great crowds. ADAMAN brings the clan's thanks | 30 APRICORN, 30 TUMBLESTONE, 20 BALLS OF MUD |
 | 101 | MAI, front gate | 100 | Snowfields Camp, LIAN and MELLI: 3 great crowds, in a snowstorm. ADAMAN and IRIDA come | 30 IRON, 20 CASTER FERN, 20 BALLS OF MUD |
 | 102 | (starts itself) | 101 | MAI, ADAMAN and IRIDA lead you to the Fieldlands to see the sun rise. No battle | DAWN STONE, SEED OF MASTERY, 3 EXP. CANDY XL |
-| 103 | KOCHIKA, in CYLLENE's office | M19 | Alpha ONIX 60 at the back of the wide room in the middle of Oreburrow Tunnel; the north mouth is shut by boulders you break, the south one is open; it can not be caught | 20 IRON, GRIT ROCK |
+| 103 | KOCHIKA, in CYLLENE's office | M19 | Alpha ONIX 60 at the back of the wide room in the middle of Oreburrow Tunnel; by then boulders have fallen in the north mouth (they are not there in mission 7) and you break them, the south one is open; it can not be caught | 20 IRON, GRIT ROCK |
 | 104 | ZISU, Training Grounds | M19 | RESS at the front gate: BIDOOF, STARLY, SHINX, all 63 | 3 GRIT ROCKS |
 | 105 | The balloon man, Summit Camp | 79, M19 (perhaps 15 and 47 too: unsure) | 40 of 60 balloons in 1 minute 50, on WYRDEER, BRAVIARY, SNEASLER and BASCULEGION (course in section 6) | 5 NUGGETS |
 | 106 | ADAMAN, Ginkgo Landing | 102 | Beat him with ORIGIN DIALGA alone (ours: with any one POKéMON alone) | Path of Tenacity, DIAMOND |
@@ -1588,7 +1662,8 @@ The small caves that belong to a place above (Tidal Passage, Turnback Cave, Hibe
 - The village: exact plots of shops, houses and quarters; whether the SUPPLY CORPS is in GALAXY HALL's basement (pages disagree); a kitchen and some fields that
   are only names in the game's list.
 - Secret Hollow's exact mouth: one page has it a short way north of Icepeak Camp over the river, the map data suggest the east side of Glacier Terrace, about (42, 27).
-- Whether you can walk from Snowfall Hot Spring to Glacier Terrace, and from Wayward Wood west to Fabled Spring, without a ride.
+- Whether the game lets you walk from Snowfall Hot Spring to Glacier Terrace, and from Wayward Wood west to Fabled Spring, without a ride. In ours both are cliffs for SNEASLER, so that nobody walks round MELLI.
+- Which of the Mirelands' river crossings are fords. The checker's file takes the ones not marked as water for fords; none of them leads past a shut road.
 - Whether 105 also needs 15 and 47; the Mirelands' balloon race (its name exists; no page
   gives a request for it).
 - Alpha GLIGAR's level; whether alpha GARDEVOIR stands by day or by night; alpha CARNIVINE in the Highlands, 52 or 57; WHISCASH, 64 or 69.
