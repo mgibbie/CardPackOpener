@@ -53,7 +53,12 @@
   {"what": "tall rock", "x": 4, "y": 4},
   {"what": "tall rock", "x": 41, "y": 5},
   {"what": "tall rock", "x": 27, "y": 9},
-  {"what": "rocks", "x": 18, "y": 18}
+  {"what": "rocks", "x": 18, "y": 18},
+  {"what": "bats asleep 1", "x": 21, "y": 17},
+  {"what": "bats asleep 2", "x": 24, "y": 17},
+  {"what": "bats asleep 3", "x": 26, "y": 16},
+  {"what": "bats asleep 2", "x": 18, "y": 15},
+  {"what": "bats asleep 1", "x": 28, "y": 15}
  ],
  "blocks": [
   {"x": 12, "y": 7, "what": "strength"}

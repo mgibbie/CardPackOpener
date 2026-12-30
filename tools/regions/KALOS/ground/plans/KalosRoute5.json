@@ -152,7 +152,13 @@
   "oran-berry": [8, 36],
   "before-the-gate": [66, 7],
   "flower-slope": [47, 20],
-  "broad-steps": [63, 15]
+  "broad-steps": [63, 15],
+  "super-potion-1": [30, 6],
+  "super-potion-2": [55, 16],
+  "twin-faith": [52, 28],
+  "twin-joy": [53, 28],
+  "hidden-paralyze-heal": [43, 10],
+  "hidden-super-potion": [45, 32]
  },
  "areas": {
   "to-camphrier": [0, 30, 0, 33],

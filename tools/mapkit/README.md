@@ -56,7 +56,7 @@ jungle, and six rooms (see Rooms). `examples/region` is a little world of four m
 | `steps` | how many rows deep a cliff without numbers is (2) |
 | `walls` | rock goes on above the highest ground, as in a cave (on for caves) |
 | `stamps` | `{"what": "center", "door": [6, 10], "warp": ["MAP_X", 0]}`, or `x` and `y` of its top left corner in place of `door` |
-| `things` | stamps of the plan's own: `{"gate": {"ids": [[..]], "solid": [[..]]}}`, then used by name in `stamps`. Also `door` or `doors`, `elevation`, `about`; `null` in `ids` leaves the ground, no `solid` means it blocks as a whole |
+| `things` | stamps of the plan's own: `{"gate": {"ids": [[..]], "solid": [[..]]}}`, then used by name in `stamps`. Also `door` or `doors`, `about`, and `elevation`, rows like `ids`: 0 to 15 is that tile's own, `null` leaves it to the kit; `null` in `ids` leaves the ground, no `solid` means it blocks as a whole |
 | `things_from` | files with such stamps, `["castle-stamps.json"]`, looked for from the plan's own folder: for what several maps share |
 | `marks`, `areas` | places with a name: `{"fountain": [17, 14]}` and `{"yard": [x0, y0, x1, y1]}`; see Names |
 | `fray` | loosens the rims of tall grass: `true` (a fifth of the rim) or a share |
@@ -140,7 +140,8 @@ One line of numbers serves ground and rock. Low ground is 0, the lowest row of a
 ground on top of a cliff two rows deep is 2. A tile of rock gets an edge on every side where the neighbour's number is
 smaller. Mostly the kit can count it: write a digit or two on the ground that is high, and `S` where the stairs go. Give the
 rock its own numbers when a cliff should have an odd number of steps or a bump. In the layout the lowest ground gets
-elevation 3 and every level above it two more; stairs 0, water 1, a bridge 15.
+elevation 3 and every level above it two more; stairs 0, water 1, a bridge 15. A cave mouth or a door set into a face takes no level of its own when
+all of them are in use, and a thing cut out of a real map takes the level of the ground it is put on, not the one it had there.
 
 **`shelves` is the better way for a mountain.** Each outline is one level higher than what it lies on, and its rim becomes the
 rock's face, its bottom row the wall one sees from the south. So a mountain of five levels is five outlines, one inside the other:
@@ -171,8 +172,10 @@ wide, into a face looking south for the stairs, one row for one level. `HisuiDee
 
 **Fail**: the map is wrong. A place that cannot be reached, a pocket one cannot leave, an exit that is shut or does not meet
 the next map, a person or an item in a wall, a
-level that changes with no stairs, half a tree, a letter without a tile, too many neighbours that no real map
+level that changes with no stairs, a bridge whose two ends lie at different heights (it is drawn flat; `reasons` can excuse one), half a tree, a letter without a tile, too many neighbours that no real map
 has (15% of all, 35% in rooms and in towns and cities whose buildings are their own, 1% within one block of the same letter).
+
+A belt that carries you (0x40 to 0x43) is a way in its own direction only, so what lies behind one must have another way out.
 
 A mountain that is a texture fails too: `ROCK` in the report is the share of plain rock top that lies in runs of 4 tiles or more. Real mountains have
 .45 to .9; under .45 is a look, under .23 a fail.
@@ -220,14 +223,19 @@ A plan in such a folder takes an exit's neighbour and offset from the atlas; it 
 offset, or one the atlas does not have, or a join that the plan has no exit for, is a fail.
 
 **Fail**: a map with no plan or of another size; a join whose way back is missing or has the wrong offset; an opening shut on one side, land against water in it,
-two heights at the border, a road that stops or is shifted there, a second way over the border by land; a door that is only in the atlas or only in the plan, or that
+two heights at the border, a road that stops or is shifted there (it may go on as snow), a second way over the border by land; a door that is only in the atlas or only in the plan, or that
 does not lead back; a map nobody can come to. **Look**: a second way by water, one side open and the other shut, trees beside rock at the border and the like.
 Each map's own fails count too; `lay` on the plan shows them in full. Ends 1 when something fails.
 
-`--so-far` lists maps without a plan and does not fail them. `--only` takes the names of a few maps, with what they join. `--dry` writes no layouts.
+`--so-far` lists maps without a plan and does not fail them; an exit to one of them counts as open from its `from` to its `to`. `--only` takes the names of a few maps, with what they join. `--dry` writes no layouts.
 `--out` makes `region.png` (all maps where they join, four pixels to a tile, rooms below, grey what has no plan) and `seams/`, a picture across each join
 at the game's size, with what is wrong ringed. `--maps FOLDER` writes what was laid as the game reads it (`maps/`, `layouts/`, `map_index.json`), with every
 join and door linked: served over `overworld/data`, such a folder can be walked before the region has people.
+
+**The story's shut roads**: name the tiles that a person, a locked door or a turn-back tile fills `choke-<step>` (a mark or an area) and write the steps
+into `chokes.json` beside the atlas. `node tools/regions/flood.mjs KALOS` then walks the whole region step by step, by the engine's rules, and says where there is a way
+round, what cannot be reached and where one is shut in; `--why 7` shows the way. It needs `tile_behaviours.json` there, what the tiles do under your feet:
+`--behaviours --overlay <folder with the tilesets>` writes it, again after a tileset or a map's sheet changed. `overworld/tests/kalos_ground_test.mjs` runs it on every change.
 
 **Drawing two maps that join**: whatever reaches the border must go on over it in the same columns: trees on trees, rock on rock at the same number,
 the road at the same width. Copy the last two rows of the neighbour's plan as your first two and go on from there.

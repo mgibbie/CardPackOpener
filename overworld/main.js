@@ -52,7 +52,7 @@ import {
 } from './ow_cutscenes.js';
 // ow_transitions.js: ow_transitions.js — map transitions: moveToMap/warpTo/flyTo, per-map script loading, Fly points (split from main.js).
 import {
-	applyMapFixups, flyTo, hasFlyPoint, loadMapScripts, markFlyPoint, moveToMap, warpTo,
+	applyMapFixups, flyTo, hasFlyPoint, loadMapScripts, markFlyPoint, moveToMap, placeName, warpTo,
 } from './ow_transitions.js';
 // ow_battleresume.js: ow_battleresume.js — leave-and-resume for battles: the periodic battle snapshot, and rebuilding the right battle ending from it after a reload.
 import {
@@ -893,7 +893,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		// map's scripts and run its setup again (its callbacks place objects by the overlay's ops)
 		startOverlayHeal(getJSON, async () => { if (!world.current || cutscene.blocking) return; await loadMapScripts(world.current.name); await runMapSetupScripts(false); });
 		S.postBattleCatchUpArmed = true;   // the boot path never ran the catch-up at all
-		hud.textContent = world.current.map.name || startMap;
+		hud.textContent = placeName() || startMap;
 		markFlyPoint(world.current.map.id);
 		S.loading = false;
 		await runMapSetupScripts(true);
@@ -951,7 +951,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	if (MP_ON) {
 		S.mpAccount = MP.cachedState() || await MP.freshState();
 		if (S.factoryStandalone) hud.textContent = 'BATTLE FACTORY' + (S.mpAccount?.username ? `  ·  ${S.mpAccount.username}` : '');
-		else hud.textContent = `${world.current.map.name || startMap}  ·  ${S.mpAccount?.username || ''} (${S.mpAccount?.friendCode || '……'})`;
+		else hud.textContent = `${placeName() || startMap}  ·  ${S.mpAccount?.username || ''} (${S.mpAccount?.friendCode || '……'})`;
 		// POLL CADENCE. Every call is a Cloudflare function request, and the free plan
 		// allows 100,000 a day. Presence used to poll every ~1.4s and challenges every
 		// 2s whatever was happening: ~4,000 requests an hour per open tab, which ran

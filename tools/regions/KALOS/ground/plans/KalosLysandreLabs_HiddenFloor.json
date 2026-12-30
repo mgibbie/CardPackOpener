@@ -65,5 +65,13 @@
   {"x": 17, "y": 9, "who": "SINNOH_ACE_TRAINER_F", "faces": "left", "sees": 3}
  ],
  "areas": {"neck": [10, 9, 17, 11]},
- "marks": {"suit": [14, 6], "emma": [14, 8], "xerosic": [16, 7], "xerosic-shut": [14, 7], "player": [14, 10], "looker": [13, 11], "notes-1": [2, 8], "notes-2": [22, 6], "notes-3": [24, 8], "notes-4": [21, 13], "suit-stand": [14, 6], "malva": [17, 12]}
+ "marks": {
+  "suit": [14, 6], "emma": [14, 8], "xerosic": [16, 7], "xerosic-shut": [14, 7], "player": [14, 10], "looker": [13, 11], "notes-1": [2, 8], "notes-2": [22, 6], "notes-3": [24, 8], "notes-4": [21, 13], "suit-stand": [14, 6], "malva": [17, 12],
+  "sonia": [8, 17],
+  "ernst": [12, 15],
+  "sedna": [18, 14],
+  "eris": [17, 17],
+  "justus": [11, 9],
+  "nix": [17, 9]
+ }
 }

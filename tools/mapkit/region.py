@@ -22,6 +22,7 @@ BACK = {'up': 'down', 'down': 'up', 'left': 'right', 'right': 'left'}
 BESIDE = {'up': 'above', 'down': 'below', 'left': 'to the left of', 'right': 'to the right of'}
 GREEN = {'lawn', 'flower', 'tallgrass'}
 DEEP, ODD_SEAM = 8, 0.35       # how far a seam's picture reaches to either side; the share of odd neighbours that is worth a look
+ROAD = ('path', 'snow')                    # a drawn road goes on in one, or in open snow, where the sheets know no road
 MISSING, NIGHT = (120, 120, 126), (24, 24, 28)
 
 
@@ -146,6 +147,7 @@ class World:
                     m['warp_events'] = [dict(w) for w in one.map['warp_events']]
                 gamedata.hold(m, one.layout)
                 self.maps[p['id']] = gamedata.Map(p['name'])
+                self.maps[p['id']].openings = one.game_map.openings
         ground.neighbour.cache_clear()
         for i, m in self.maps.items():
             self.grounds[i] = Ground(m)
@@ -288,7 +290,7 @@ class World:
                     found['shut'].append(i)
                 elif mine != theirs:
                     found['water'].append(i)
-                elif (x == 'path') != (y == 'path'):
+                elif 'path' in (x, y) and not (x in ROAD and y in ROAD):
                     found['road'].append(i)
             elif mine and theirs:
                 found['swim' if 'water' in (mine, theirs) else 'beyond'].append(i)
@@ -304,7 +306,7 @@ class World:
         say('level', self.fail, 'the two sides have different heights')
         road = found['road']
         if road:
-            whole = not any(a.kind[c[1], c[0]] == b.kind[d[1], d[0]] == 'path' for c, d in ((edge(a, j['side'], i), edge(b, BACK[j['side']], i - j['offset'])) for i in opening if i in span))
+            whole = not any(a.kind[c[1], c[0]] in ROAD and b.kind[d[1], d[0]] in ROAD for c, d in ((edge(a, j['side'], i), edge(b, BACK[j['side']], i - j['offset'])) for i in opening if i in span))
             (self.fail if whole or len(road) > 1 else self.look)(p, 'the join %s: %s at %s' % (name, 'the road stops at the border' if whole else 'the road is shifted or of another width', _runs(road)))
         say('beyond', self.look if len(found['beyond']) < 3 else self.fail, 'both sides are open beyond the opening of the atlas')
         say('swim', self.look, 'a second way over the border, by water,')

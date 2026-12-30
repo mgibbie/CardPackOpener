@@ -11,6 +11,7 @@ from sheets import Sheet
 WATER = set(range(0x10, 0x16)) | {0x19, 0x50, 0x51, 0x52, 0x53}
 WATER_KANTO = {0x1A, 0x1B}
 SHALLOW = {0x16, 0x17}                    # water only where the layout says elevation 1
+BELT = {0x40: (1, 0), 0x41: (-1, 0), 0x42: (0, -1), 0x43: (0, 1)}     # whoever stands on one is carried that way
 JUMP = {0x38: (1, 0), 0x39: (-1, 0), 0x3A: (0, -1), 0x3B: (0, 1)}
 GRASS = {2, 3, 0x24}
 DOOR = {0x69, 0x60, 0x6C}
@@ -132,8 +133,11 @@ class Ground:
                 continue
             along = self.w if c['direction'] in ('up', 'down') else self.h
             other = neighbour(c['map'])
-            length = (other.w if c['direction'] in ('up', 'down') else other.h) if other else along
-            cells = [edge(self, c['direction'], i) for i in range(max(0, c['offset']), min(along, c['offset'] + length))]
+            if other:
+                first, last = c['offset'], c['offset'] + (other.w if c['direction'] in ('up', 'down') else other.h) - 1
+            else:                          # a neighbour that is not there yet: the plan knows how wide its exit is
+                first, last = getattr(self.m, 'openings', {}).get((c['direction'], c['map']), (c['offset'], along - 1))
+            cells = [edge(self, c['direction'], i) for i in range(max(0, first), min(along, last + 1))]
             cells = [(x, y) for x, y in cells if self.walk[y, x] or self.wet[y, x]]
             if cells:
                 out.append((c['direction'], cells, c))
@@ -141,7 +145,14 @@ class Ground:
 
     def steps(self, x, y, swim=True, blocked=()):
         """(x, y, direction, tiles crossed) of every move from x, y. A ledge is jumped in its own direction only.
-        A warp that stays in the map is one step in no direction."""
+        A warp that stays in the map is one step in no direction. A belt carries one on its own way and no other, until
+        something stands in it."""
+        moves = list(self._moves(x, y, swim, blocked))
+        belt = BELT.get(self.m.behavior(x, y))
+        return [m for m in moves if m[2] == belt] or moves if belt else moves
+
+    def _moves(self, x, y, swim, blocked):
+        """the same as if nothing carried one"""
         if (x, y) in self.hop and self.hop[x, y] not in blocked:
             yield (*self.hop[x, y], (0, 0), 1)
         for a, b in D4:

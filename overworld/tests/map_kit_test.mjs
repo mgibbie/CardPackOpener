@@ -468,6 +468,66 @@ function kitAtWork(python) {
 		]) { const r = region(change, ['--dry', ...(args || [])]); A((r.status !== 0 || what === 'trees against rock') && words.test(r.text), `region: ${what} is found`, r.text.slice(0, 1200)); }
 		const soFar = region(({ plans }) => { delete plans.Dale; }, ['--dry', '--so-far']);
 		A(soFar.status === 0 && /NO PLAN YET: PracticeDale/.test(soFar.text) && !fs.existsSync(path.join(soFar.home, 'ground/layouts')), 'region: --so-far lists what has no plan and does not fail it; --dry writes nothing', soFar.text.slice(0, 600));
+
+		// (8) heights, borders and belts that shut a way without a word
+		const banks = high => ({ plan: put(rows(20, 12).map((r, y) => y === 6 ? r : put([r], 8, 0, 'TT')[0]), 0, 0, '........TT..........'), exits: [{ side: 'left', from: 4, to: 7 }, { side: 'right', from: 4, to: 7 }],
+			things: { plank: { ids: [[1, 1]], solid: [[0, 0]], elevation: [[15, 15]] }, 'far bank': { ids: Array(12).fill(Array(10).fill(1)), solid: Array(12).fill(Array(10).fill(0)), elevation: Array(12).fill(Array(10).fill(high)) } },
+			stamps: [{ what: 'plank', x: 8, y: 6 }, { what: 'far bank', x: 10, y: 0 }] });
+		const uneven = lay(banks(5)), under = lay({ ...banks(5), reasons: [{ what: 'banks of different heights', why: 'the lower road runs under it' }] });
+		tells(/8,6 +the bridge has banks of different heights \(3 at 7,6, 5 at 10,6\)/, uneven.text, lay(banks(3)).text, 'a bridge between two heights that nobody can cross is found');
+		A(/LOOK[^]*the bridge has banks[^\n]*on purpose: the lower road/.test(under.text), 'and a plan may say that the lower one is a way under it', under.text.slice(0, 700));
+		A(uneven.words && uneven.words[6][12] >> 12 === 5 && uneven.words[6][9] >> 12 === 15 && uneven.words[6][5] >> 12 === 3, "a plan's own thing stands at the elevation it gives, whichever that is");
+		A(/an elevation is 0 to 15 or null, not 16/.test(lay(banks(16)).text), 'and one that the game does not have is refused');
+		const stair = { plan: rows(24, 14), height: rows(24, 14).map((r, y) => y === 7 ? '000000060001122334455555' : '000000000001122334455555') };
+		const mouth = lay({ ...stair, stamps: [{ what: 'cave mouth', x: 7, y: 6, name: 'hole', warp: { map: 'MAP_DYNAMIC' } }] });
+		A(/7 levels of ground/.test(lay(stair).text) && mouth.words && mouth.words[7][7] >> 12 === 0, 'a cave mouth above the highest ground takes no level from it', mouth.text.slice(0, 500));
+		const roof = lay({ plan: rows(20, 14), height: rows(20, 14).map(() => '0'.repeat(6) + '1'.repeat(14)), stamps: [{ what: 'house 4x4', x: 10, y: 5, name: 'home-door' }] });
+		A(roof.words && roof.words[5][11] >> 12 === 5 && roof.words[4][11] >> 12 === 5, 'the ground behind a house cut out of a real map is at the height of this map', roof.text.slice(0, 500));
+		const lost = put(put(put(put(rows(20, 14), 0, 8, 'TTTTTT'), 0, 9, 'TTTTTT'), 0, 12, 'TTTTTT'), 0, 13, 'TTTTTT'); for (const y of [10, 11]) put(lost, 4, y, 'TT');
+		const island = map => lay({ plan: lost, exits: [{ side: 'left', from: 2, to: 5, ...map }], items: [{ x: 2, y: 10, item: 'POTION' }] }).text;
+		A([{}, { map: 'MAP_PRACTICE_NOWHERE' }].every(m => /2,10 +item cannot be reached/.test(island(m))), 'an exit to a map that is not there yet is no wider than the plan says', island({ map: 'MAP_PRACTICE_NOWHERE' }).slice(0, 700));
+		const inside = (code, ...more) => { const o = spawnSync(python, ['-B', '-c', 'import sys, json; sys.path.insert(0, sys.argv[1])\n' + code, KIT, ...more], { encoding: 'utf8', cwd: ROOT, env }); try { return JSON.parse(o.stdout); } catch { return (o.stderr || '').slice(-600); } };
+		const BLANK = `import plan, ground
+blank = lambda *rows: plan.Plan({'name': 'PracticeTrial', 'kind': 'route', 'sheet': ['hoenn', 'Petalburg'], 'plan': rows})
+`;
+		const shore = inside(BLANK + `p = blank(*['.' * 12] * 3, *['...~~~~.....'] * 3, *['.' * 12] * 3)
+p.sheet.letters['R'] = {'name': 'flowers', 'fill': [13]}
+p.letters[6][3:7] = 'RRRR'
+print(json.dumps(plan.Built(p).ids[5][3:7]))`);
+		A(JSON.stringify(shore) === '[414,414,414,414]', 'the shallow sea lies against a flower bed as it does against grass', JSON.stringify(shore));
+		const carried = inside(BLANK + `m = plan.Built(blank(*['.' * 12] * 5)).game_map
+real = m.behavior
+m.behavior = lambda x, y: 0x40 if y == 2 and 3 <= x <= 5 else 0x42 if (x, y) == (6, 2) else real(x, y)
+g = ground.Ground(m)
+way = lambda x, y, shut=(): sorted(s[:2] for s in g.steps(x, y, True, shut))
+print(json.dumps([way(4, 2), way(6, 2), way(4, 2, {(5, 2)}), (2, 2) in g.far([(4, 2)], True, {(6, 1)} | {(x, y) for x in range(12) for y in (0, 1, 3, 4)}), len(way(8, 2))]))`);
+		A(JSON.stringify(carried) === JSON.stringify([[[5, 2]], [[6, 1]], [[3, 2], [4, 1], [4, 3]], false, 4]), 'a belt carries one on its own way only, until something stands in it', JSON.stringify(carried));
+		const seam = inside(`import region, os
+from ground import edge
+def said(vale, dale):
+    w = region.World(region.Atlas(os.path.join(sys.argv[2], 'atlas.json'))).lay(write=False)
+    a, b = w.grounds['MAP_PRACTICE_VALE'], w.grounds['MAP_PRACTICE_DALE']
+    for g, side, now in ((a, 'up', vale), (b, 'down', dale)):
+        for i in range(g.w):
+            x, y = edge(g, side, i)
+            if now and g.walk[y, x]:
+                g.kind[y, x] = now
+    w.check()
+    return [t for _, t in w.fails + w.looks if 'the road' in t]
+print(json.dumps([said(None, None), said(None, 'snow'), said('path', 'snow'), said('snow', 'lawn'), said('path', 'lawn')]))`, WORLD);
+		A(Array.isArray(seam) && seam.slice(0, 4).every(s => !s.length) && /the road stops at the border/.test(seam[4]), 'a road goes on in snow, and snow beside lawn is no road that stops', JSON.stringify(seam));
+		const wide = inside(`import region, os, ground
+w = region.World(region.Atlas(os.path.join(sys.argv[2], 'atlas.json')))
+real = ground.neighbour
+w.lay(write=False)
+g = w.grounds['MAP_PRACTICE_VALE']
+there = [len(cells) for _, cells, _ in g._exits()]
+gone = lambda i: None
+gone.cache_clear = lambda: None
+ground.neighbour = gone
+e = {(plan_side, way['map']): (way['from'], way['to']) for p in w.plans.values() if p.name == 'PracticeVale' for way in p.exits for plan_side in (way['side'],)}
+print(json.dumps([[e[c['direction'], c['map']] for _, _, c in g._exits()], [[min(i), max(i)] for i in ([x if d in ('up', 'down') else y for x, y in cells] for d, cells, _ in g._exits())]]))`, WORLD);
+		A(Array.isArray(wide) && wide[0].length && JSON.stringify(wide[0]) === JSON.stringify(wide[1]), 'the same for a whole region with a place still missing', JSON.stringify(wide));
 	} finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 

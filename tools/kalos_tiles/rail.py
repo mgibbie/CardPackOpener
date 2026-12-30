@@ -141,3 +141,50 @@ def blue_rail(near):
     if not (n and s or e and w) or (n or s) and (e or w):
         c.box(5, 1, 10, 15, 'K', 'B').v_line(6, 2, 14, 'A')
     return c
+
+
+def hotel(station, cottage):
+    """a front of two storeys, five wide and six high, of the station's own pieces and the cottage's shutters: a cornice with a
+    sign on it, a striped awning over the door"""
+    c = Canvas(80, 96)
+
+    def lay(x, y, src, columns, rows):
+        for j, b in enumerate(rows):
+            for i, a in enumerate(columns):
+                c.px[(y + j) * 8:(y + j + 1) * 8, (x + i) * 8:(x + i + 1) * 8] = src.px[b * 8:b * 8 + 8, a * 8:a * 8 + 8]
+    lay(0, 1, station, (0, 1, 5, 6, 7, 8, 9, 10, 14, 15), (6, 7))
+    lay(2, 0, station, range(5, 11), (5,))
+    for y in range(3, 11):
+        lay(0, y, station, (0, 5, 5, 5, 5, 5, 5, 5, 5, 15), (8,))
+    lay(0, 11, station, (0, 5, 5, 5, 5, 5, 5, 5, 5, 15), (13,))
+    lay(2, 6, station, range(5, 11), (9, 10))
+    for x, y in ((1, 3), (4, 3), (7, 3), (1, 8), (7, 8)):
+        lay(x, y, cottage, (1, 2), (7, 8))
+    lay(4, 10, station, (6, 7), (12, 13))
+    c.rect(20, 3, 59, 14, 'v').box(22, 3, 57, 15, 'K', 'q')
+    for x in range(24, 56, 8):                       # four stars on the sign
+        c.art(x, 6, ['   w   ', '   w   ', 'wwwwwww', ' wwwww ', ' ww ww ', 'ww   ww'])
+    return c
+
+
+def yacht():
+    """a small sailing boat at rest, three wide and three high"""
+    c = Canvas(48, 48)
+    for y in range(3, 26):                           # the two sails, on either side of the mast
+        for x in range(26 - round((y - 3) * .8), 26):
+            c.dot(x, y, 'e' if 17 <= y <= 19 else 'v' if y > 23 else 'w')
+        for x in range(29, 30 + round((y - 3) * .6)):
+            c.dot(x, y, 'v' if y > 23 or x == 29 else 'w')
+    c.outline('K')
+    c.box(10, 27, 24, 33, 'K', 'w').h_line(12, 22, 30, 'Q').h_line(12, 22, 29, 'G').v_line(17, 29, 30, 'w')
+    c.v_line(26, 1, 33, 'K').v_line(27, 1, 33, 't').v_line(28, 1, 33, 'K')
+    for y in range(33, 45):
+        a, b = 3 + (y - 33) // 3, 46 - (y - 33) * 3 // 4
+        c.h_line(a, b, y, 'K' if y in (33, 44) else 't' if y == 34 else 'R' if y in (37, 38) else 'q' if y > 41 else 'v' if y == 41 else 'w')
+        c.dot(a, y, 'K').dot(b, y, 'K')
+    for x in range(5, 40):
+        if x % 8 < 6:
+            c.dot(x, 45, 'r')
+        if x % 8 in (2, 3, 4):
+            c.dot(x, 46, 'r')
+    return c

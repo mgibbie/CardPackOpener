@@ -17,6 +17,8 @@ DARK_COLOURS = '1c1a2c 3c3b4e 2b2a3b 55556c 8484a0 d5414a 9a2a3a 5e1c30 c6c8d6 6
 DARK = {c: i for i, c in enumerate(' KflhgrRqwcCoxyz')}
 RED = '24182c f69a83 d94a4a 982d3c 5a1c34 ffe08a f6a04a 3a2036 ffffff f6d5c5'.split()
 PALE = '2c3048 ffffff dfe4ee a3aec6 646e92 c9f2ff 7cc4ea 3c4260 ffffff f6d5c5'.split()
+TREE_COLOURS = '2c3048 ffffff dfe6f2 a9b6d0 c6c8d6 75758c 8ae0f6 ffe08a f08296 b48ae8'.split()
+TREE = {c: i for i, c in enumerate(' KabdgGcyrv')}
 ROOT = {c: i for i, c in enumerate(' KabcdyYk*s')}
 
 
@@ -180,17 +182,53 @@ def suit_stand():
 
 
 # ---- the root ----
-def root_and_sleeper():
-    """the great flower's root, and the one who sleeps in it: six wide and seven high; palettes red, or pale"""
-    c = Canvas(96, 112, ROOT)
+def grow(c, limbs, tones):
+    """limbs of wood on the left half of a picture, each (points, thick at its foot, thick at its tip); tones: line, shade, body, light"""
     beads = []
-
-    def limb(points, r0, r1):
+    for points, r0, r1 in limbs:
         for i in range(91):
             t = i / 90 * (len(points) - 1)
             k = min(int(t), len(points) - 2)
             u = t - k
             beads.append((points[k][0] * (1 - u) + points[k + 1][0] * u, points[k][1] * (1 - u) + points[k + 1][1] * u, r0 + (r1 - r0) * i / 90))
+    for k in range(4):                                         # each tone over the one before, so limbs run together
+        for x, y, r in beads:
+            size, dx = ((r, 0), (r - 1, 0), (r - 2, -.6), (r * .3, -r * .38))[k]
+            for b in range(int(y - r) - 1, int(y + r) + 2):
+                for a in range(int(x - r) - 1, min(c.w // 2, int(x + r) + 2)):
+                    if size > .4 and (a - x - dx) ** 2 + (b - y) ** 2 <= size * size:
+                        c.dot(a, b, tones[k])
+
+
+def white_tree():
+    """the one who gives life, asleep as a dry white tree: antlers for branches, a light of another colour on each tip; six wide and
+    seven high. A cable is clamped to its root on both sides, on the last row"""
+    c = Canvas(96, 112, TREE)
+    grow(c, [([(47, 101), (47, 60), (48, 44)], 9, 7),                                    # the trunk
+             ([(44, 72), (38, 54), (26, 42), (22, 26), (26, 10)], 5.4, 1.7),             # the great antler
+             ([(27, 42), (14, 40), (6, 30), (6, 20)], 3.6, 1.6), ([(22, 28), (14, 20), (13, 9)], 2.8, 1.5),
+             ([(46, 50), (42, 32), (38, 22), (39, 6)], 4, 1.6),
+             ([(43, 86), (38, 97), (28, 103.5), (-8, 103.5)], 7, 6.5), ([(46, 98), (43, 112)], 5, 4)], 'Kdba')
+    for x, y, light in ((26, 8, 'c'), (13, 7, 'y'), (6, 18, 'r'), (39, 4, 'v')):
+        for a in range(-2, 3):
+            for b in range(-2, 3):
+                if abs(a) + abs(b) < 4 - (abs(a) == 2 or abs(b) == 2):
+                    c.dot(x + a, y + b, 'K' if abs(a) == 2 or abs(b) == 2 else light)
+        c.dot(x - 1, y - 1, 'a')
+    for x, y, n in ((47, 58, 5), (47, 74, 5)):    # grain
+        c.v_line(x, y, y + n, 'd')
+    for x in range(0, 6):                                                               # the clamp
+        for y in range(96, 112):
+            c.dot(x, y, 'K' if x in (0, 5) or y in (96, 111) else 'g' if y < 100 else 'G' if y < 107 else 'K')
+    c.dot(2, 102, 'r').dot(3, 102, 'r').dot(2, 103, 'r').dot(3, 103, 'r')
+    return c.mirror()
+
+
+def root_and_sleeper():
+    """the great flower's root, and the one who sleeps in it: six wide and seven high; palettes red, or pale"""
+    c = Canvas(96, 112, ROOT)
+    limbs = []
+    limb = lambda *l: limbs.append(l)
     limb([(44, -4), (42, 14), (30, 26), (24, 44), (27, 66), (36, 84)], 7, 6)
     limb([(20, -4), (16, 12), (10, 26), (12, 46), (6, 64)], 5, 3.4)
     limb([(30, 26), (18, 32), (4, 30), (-4, 36)], 5, 3.5)
@@ -199,13 +237,7 @@ def root_and_sleeper():
     limb([(40, 84), (38, 96), (33, 108)], 5.5, 2)
     limb([(24, 42), (13, 52), (4, 55.5), (-6, 55.5)], 5, 7)       # on the fourth row it is as thick as a cable, and goes on as one
     limb([(47, 86), (47, 100), (46, 109)], 5, 2)
-    for k in range(4):                                         # line, shade, body, light, each over the one before, so limbs run together
-        for x, y, r in beads:
-            size, dx, tone = ((r, 0, 'K'), (r - 1, 0, 'c'), (r - 2, -.6, 'b'), (r * .3, -r * .38, 'a'))[k]
-            for b in range(int(y - r) - 1, int(y + r) + 2):
-                for a in range(int(x - r) - 1, min(48, int(x + r) + 2)):
-                    if size > .4 and (a - x - dx) ** 2 + (b - y) ** 2 <= size * size:
-                        c.dot(a, b, tone)
+    grow(c, limbs, 'Kcba')
     for y in range(24, 90):                                    # the cocoon
         for x in range(48):
             d = ((x - 47.5) / 19.5) ** 2 + ((y - 57) / 32) ** 2
@@ -233,7 +265,7 @@ def root_and_sleeper():
 
 def make(general):
     del general
-    s = Hall('gTileset_KalosLysandre', {'dark': DARK_COLOURS, 'gear': f.GEAR_COLOURS, 'red': RED, 'pale': PALE}, {'fac': ('facility', (6,)), 'lab': ('lab', (8,))})
+    s = Hall('gTileset_KalosLysandre', {'dark': DARK_COLOURS, 'gear': f.GEAR_COLOURS, 'red': RED, 'pale': PALE, 'tree': TREE_COLOURS}, {'fac': ('facility', (6,)), 'lab': ('lab', (8,))})
     a = s.letters
     s.wall('black', 'D', 'dark', DARK, black_top, black_low, 'red panels over black')
     s.cap('k', 'dark', DARK, 'KRqK', 'top of a red wall')
@@ -275,4 +307,5 @@ def make(general):
     root = root_and_sleeper()
     for n in ('red', 'pale'):
         s.put('root and the sleeper, ' + n, [(root, n)], ('top', 'low') + ('open',) * 5, ['black'], note='a cable (letter ~) goes on from it to the left and to the right on its fourth row')
-    return s, 'drawn here: walls, floors, arrows, bars, pipes, cables, machines and the root; furniture from Hoenn\'s Lab and Facility'
+    s.put('white tree', [(white_tree(), 'tree')], ('top', 'low') + ('open',) * 5, ['black'], note='a cable (letter ~) goes on from its clamps to the left and to the right on its last row')
+    return s, 'drawn here: walls, floors, arrows, bars, pipes, cables, machines, the root and the white tree; furniture from Hoenn\'s Lab and Facility'

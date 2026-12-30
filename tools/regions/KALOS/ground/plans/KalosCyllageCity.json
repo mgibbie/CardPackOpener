@@ -40,11 +40,11 @@
   "w~~~~~~~~wwwwww..nn####..nf.SSS.................====..====.........mmmmmmmm",
   "~~bbbbbbbwwwwww...n#####....rrr......................................mmmmmm",
   "~~......bww####....#####hh..rrr..f..f...........f......n..........ff.....TT",
-  "wb......bww####ww..#####..rrrrrrrrrrrrrrrrr........f...n.f.......n.......TT",
-  "wb......bwwww##ww.n.####..rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr..f..n...n.....TTTT",
-  "wb.....fbwwww##ww.nn####fnrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.....n...f.....TTTT",
-  "wbf.....b~~####ww..n####nn.f..fhh....f..rrrrrrrrrrnrrrrr.mm..n...........TT",
-  "wbb....bb~~####ww.f.###.n.TTTT.ff..f.......hhh....nn.rrrmmmm.n....f......TT",
+  "wb......bww####www.#####..rrrrrrrrrrrrrrrrr........f...n.f.......n.......TT",
+  "wb......bwwww##wwwn.####..rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr..f..n...n.....TTTT",
+  "wb.....fbwwww##wwwnn####fnrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.....n...f.....TTTT",
+  "wbf.....b~~####www.n####nn.f..fhh....f..rrrrrrrrrrnrrrrr.mm..n...........TT",
+  "wbb....bb~~####wwwf.###.n.TTTT.ff..f.......hhh....nn.rrrmmmm.n....f......TT",
   "~~bbbbbbb~~~w##ww.f.###...TTTT......TT.......fTTTTfn.rrrmmmm.............TT",
   "~~bbbbbbb~~~w##ww.==###...===.......TT===.===.TTTT...rrrmmmm.............TT",
   "w~~bbbb~~~~~~##bb....SS..............................rrrmmmm...............",
@@ -163,7 +163,6 @@
   {"what": "bench", "x": 9, "y": 14},
   {"what": "bench", "x": 9, "y": 16},
   {"what": "bench", "x": 67, "y": 12},
-  {"what": "bench", "x": 17, "y": 35},
   {"what": "flower tub", "x": 18, "y": 20},
   {"what": "flower tub", "x": 26, "y": 20},
   {"what": "flower tub", "x": 30, "y": 45},
@@ -199,7 +198,10 @@
   {"what": "boulder", "x": 65, "y": 37},
   {"what": "boulder", "x": 70, "y": 38},
   {"what": "boulder", "x": 69, "y": 46},
-  {"what": "parasol table", "x": 32, "y": 44}
+  {"what": "parasol table", "x": 32, "y": 44},
+  {"what": "fishing boat", "x": 11, "y": 31},
+  {"what": "rowing boat", "x": 11, "y": 35},
+  {"what": "fishing boat", "x": 15, "y": 35}
  ],
  "blocks": [
   {"x": 71, "y": 46, "what": "smash"},
@@ -213,8 +215,8 @@
  "people": [
   {"x": 17, "y": 48, "who": "SINNOH_ROARK", "faces": "right"},
   {"x": 22, "y": 46, "who": "BOY_1", "faces": "down"},
-  {"x": 11, "y": 8, "who": "BLACK_BELT", "faces": "down"},
-  {"x": 12, "y": 8, "who": "HIKER", "faces": "down"},
+  {"x": 10, "y": 10, "who": "BLACK_BELT", "faces": "down"},
+  {"x": 13, "y": 10, "who": "HIKER", "faces": "down"},
   {"x": 16, "y": 18, "who": "OLD_MAN", "faces": "left"},
   {"x": 22, "y": 24, "who": "WOMAN_3", "faces": "up"},
   {"x": 24, "y": 28, "who": "GENTLEMAN", "faces": "right"},
@@ -292,10 +294,12 @@
   "route-10-bridge": [12, 7],
   "race-half-way": [29, 26],
   "grant-after-race": [43, 9],
-  "boat-1": [11, 31],
-  "boat-2": [11, 35],
-  "boat-3": [15, 36],
-  "old-rod-water": [12, 40]
+  "boat-1": [11, 33],
+  "boat-2": [11, 34],
+  "boat-3": [14, 36],
+  "old-rod-water": [12, 40],
+  "bridge-guard-1-aside": [10, 10],
+  "bridge-guard-2-aside": [13, 10]
  },
  "areas": {
   "shore": [9, 42, 22, 55],
@@ -309,6 +313,7 @@
   "second-terrace": [28, 22, 62, 31],
   "third-terrace": [34, 12, 73, 21],
   "gym-terrace": [35, 3, 59, 10],
-  "spur": [65, 22, 73, 40]
+  "spur": [65, 22, 73, 40],
+  "choke-grant": [11, 8, 12, 8]
  }
 }

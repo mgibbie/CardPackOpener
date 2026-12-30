@@ -27,7 +27,7 @@
   "TTTT.....ssssssssssssssssssssssssssssssssssss",
   "TTTT...............ssssssssssssssssssssssssss",
   "TT.................ssssssssss.........sssssss",
-  "TT..................ssss.......ppp.ff...sssss",
+  "TT..................ssss.......ppp.ff...ssss.",
   "TT...=====......f...ssss......pppp...........",
   "TT...=fff.......f...ssss......pppp.n.fff.n.TT",
   "TT...=fff...ss......ssss......pp...n.....n.TT",
@@ -40,8 +40,8 @@
   "TTTTn...........n..ssss.......ssssssss...TTTT",
   "TT..n...........n..ssss...............===TTTT",
   "TT...ffff..........ssss......................",
-  "TTTT.fff...........ssss............n.....mmmm",
-  "TTTT........ssssssssssss==ff.....fff..mmmmmmm",
+  "TTTT.fff...........ssss..................mmmm",
+  "TTTT........ssssssssssss..ff.....fff..mmmmmmm",
   "TTTTTT...===..ssssssssss....====..ff..mmmmmmm",
   "TTTTTT..............ssss.............mmmmmmmm",
   "TTTTTTTTTTTTTTTTTT..ssss..TTTTTTTTTTmmmmmmmmm",
@@ -57,7 +57,7 @@
  ],
  "exits": [
   {"side": "down", "from": 20, "to": 23},
-  {"side": "right", "from": 12, "to": 15}
+  {"side": "right", "from": 12, "to": 14}
  ],
  "stamps": [
   {"what": "stone door, shut", "door": [6, 4], "name": "stone-door"},
@@ -97,14 +97,15 @@
   {"what": "small red mushroom", "x": 4, "y": 15},
   {"what": "small red mushroom", "x": 40, "y": 28},
   {"what": "small violet mushroom", "x": 39, "y": 11},
-  {"what": "small violet mushroom", "x": 14, "y": 24}
+  {"what": "small violet mushroom", "x": 14, "y": 24},
+  {"what": "boulder", "x": 44, "y": 15}
  ],
  "people": [
   {"x": 29, "y": 17, "who": "FISHERMAN", "faces": "right"},
   {"x": 8, "y": 21, "who": "OLD_WOMAN", "faces": "down"},
   {"x": 29, "y": 29, "who": "LITTLE_BOY", "faces": "up"},
-  {"x": 40, "y": 12, "who": "HIKER", "faces": "left"},
-  {"x": 40, "y": 13, "who": "HIKER", "faces": "left"},
+  {"x": 44, "y": 12, "who": "HIKER", "faces": "left"},
+  {"x": 44, "y": 14, "who": "HIKER", "faces": "left"},
   {"x": 27, "y": 10, "who": "CAMERAMAN", "faces": "left"},
   {"x": 21, "y": 7, "who": "OLD_MAN", "faces": "up"},
   {"x": 18, "y": 20, "who": "WOMAN_2", "faces": "right"},
@@ -133,8 +134,8 @@
   "soft-sand": [25, 20],
   "south-house-gardener": [8, 21],
   "stone-boy": [29, 29],
-  "backpacker-north": [40, 12],
-  "backpacker-south": [40, 13],
+  "backpacker-north": [44, 12],
+  "backpacker-south": [44, 14],
   "photo-man": [27, 10],
   "three-stones-man": [21, 7],
   "cabin-neighbour": [18, 20],
@@ -153,7 +154,8 @@
   "hedge-boy": [10, 31],
   "lane-girl": [8, 4],
   "yard-man": [36, 3],
-  "garden-girl": [3, 17]
+  "garden-girl": [3, 17],
+  "choke-labs": [6, 4]
  },
- "areas": {"the-round": [18, 4, 25, 9], "lane-of-stones": [5, 5, 18, 12], "way-east": [40, 12, 40, 15], "middle-of-town": [19, 11, 24, 15], "tables": [30, 25, 37, 28]}
+ "areas": {"the-round": [18, 4, 25, 9], "lane-of-stones": [5, 5, 18, 12], "way-east": [40, 12, 43, 14], "middle-of-town": [19, 11, 24, 15], "tables": [30, 25, 37, 28], "choke-skater": [44, 12, 44, 14]}
 }

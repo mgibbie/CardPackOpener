@@ -3,6 +3,7 @@
  "about": "A road under brown and gold leaves that half fell away, with roofless log houses on both sides of a river",
  "kind": "route",
  "sheet": ["hoenn", "KalosWood"],
+ "colour": "autumn",
  "moves": ["surf", "smash", "strength", "waterfall"],
  "things": {
   "boards": {"ids": [[795], [796]], "solid": [[0], [0]], "about": "two rows of planks laid over wet ground"},
@@ -39,7 +40,7 @@
   "TTTT.qqqq....ssssqqqqq....qqqqqsss.pppppp.ssssssssssssssssqqqqq..qqqqssssss",
   "TTTT.qqqq.....sss.qqqqq..qqqqqsssspppppp..sssssssss....ssssqqqq..qqqqssssss",
   "TTTT.qqqTT........qqqqqqqqqqq.ss..ppppppTTssss..sss......ssqqqq..qqqqq.TTTT",
-  "TTTT....TT........qqqqqqq.qqqn....ppppppTTTTTT.ssss.......qqqqTTTTqqqq.TTTT",
+  "TTTT....TT........qqqqqqq.qqqn....ppppppTTnnnn.ssss.......qqqqnnnnqqqq.TTTT",
   "TTTTn......TT.....qqqqqqTT.nTTRRRpppppppo......ssssqqqTTTTqqq......qqqnTTTT",
   "TTTTn......TT..,,,,qqqqqTT.nTTRRRppppppp........qqqqqqTTTT..,,,,,.....nTTTT",
   "TTTTTTTTTTTTTT.,,,,,....TTTT.RRRppppppp.......qqqqqqTTTTn..,,,,,,.TT...TTTT",
@@ -72,7 +73,7 @@
   [[5, 31], [23, 31], [23, 33], [25, 33], [25, 38], [12, 38], [12, 39], [8, 39], [8, 37], [4, 37], [4, 33], [5, 33]]
  ],
  "reasons": [
-  {"what": "cannot be reached from the exit", "why": "the water at the south edge and the cliff above it are entered only from Route 16, as in the notes; the two parts of this map do not meet"}
+  {"what": "cannot be reached from the exit", "why": "the pool at the south edge, its waterfall and the cliff are entered by SURF and WATERFALL from Route 16, over the same join (offset 10) as the road; the two parts of this map do not meet"}
  ],
  "exits": [
   {"side": "right", "from": 18, "to": 21},

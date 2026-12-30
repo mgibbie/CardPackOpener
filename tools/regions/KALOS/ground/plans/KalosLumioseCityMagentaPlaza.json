@@ -39,12 +39,12 @@
   "##################rrrrr#############",
   "n##################rrrrr###########n",
   "n##################rrrrr###########n",
-  "n=====##====#====##rrrrr##=====#===n",
-  "nccccccccccccccccc=rrrrr=ccccccccccn",
-  "nccccccccccccccccc=rrrrr=ccccccccccn",
-  "nccccccccccccccccc=rrrrr=ccccccccccn",
-  "nccccccccccccccccc=rrrrr=ccccccccccn",
-  "n===#=====##=====##rrrrr##====#====n",
+  "======##====#====##rrrrr##=====#====",
+  "cccccccccccccccccc=rrrrr=ccccccccccc",
+  "cccccccccccccccccc=rrrrr=ccccccccccc",
+  "cccccccccccccccccc=rrrrr=ccccccccccc",
+  "cccccccccccccccccc=rrrrr=ccccccccccc",
+  "====#=====##=====##rrrrr##====#=====",
   "###################rrrrr###########n",
   "####.....#########qqqqqqqqqq#######n",
   "####fffff#######qqqqqqqqqqqqqq#####n",
@@ -517,7 +517,10 @@
    "what": "planter pink",
    "x": 35,
    "y": 12
-  }
+  },
+  {"what": "canal mouth east", "x": 17, "y": 37},
+  {"what": "canal mouth west", "x": 25, "y": 37},
+  {"what": "cab", "x": 23, "y": 22}
  ],
  "signs": [
   {"x": 23, "y": 21, "board": "sign", "name": "autumnal-avenue-sign"},
@@ -555,7 +558,8 @@
   "cyclist": [19, 28],
   "magenta-obelisk": [22, 49],
   "on-the-bridge": [21, 38],
-  "center-ticket": [27, 16]
+  "center-ticket": [27, 16],
+  "cab-stand": [22, 23]
  },
  "areas": {
   "way-to-north-boulevard": [14, 0, 17, 1],

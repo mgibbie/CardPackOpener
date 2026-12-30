@@ -58,7 +58,7 @@ const { FERRY_DESTS, canvasMenuOpen, ferryDests, pressKey } = await import('../o
 const { nationalDexEnabled, runMapSetupScripts, runScriptLabel } = await import('../ow_story.js'), { refreshMapContent } = await import('../ow_transitions.js');
 const { healPoint } = await import('../ow_places.js'), { npcTradeKey, startNpcTrade } = await import('../ow_screens.js'), { HM_FIELD } = await import('../ow_fieldmoves.js');
 const { bgmTick } = await import('../ow_music.js'), { BATTLE_SAVE_KEY, resumeSavedBattle } = await import('../ow_battleresume.js');
-const { breakScene } = await import('../ow_cutscenes.js');
+const { breakScene } = await import('../ow_cutscenes.js'), { ringFrom } = await import('../phone.js'), { heldKeys } = await import('../ow_input.js'), { tick } = await import('../ow_loop.js');
 const Trades = await import('../trades.js'), { buildMon } = await import('../battle.js');
 
 A(!S.loading && world.current?.name === 'UnovaNuvemaTown' && battle.data?.species, 'the game boots', [S.loading, world.current?.name]);
@@ -345,10 +345,14 @@ const actor = (id, x, y, script = null) => ({ tx: x, ty: y, px: x * 16, py: y * 
 {
 	const made = [], real = document.createElement, m = world.current.map;
 	document.createElement = t => { const e = real(t); made.push(e); return e; };
+	const { hud } = await import('../ow_core.js');
 	const said0 = () => made.filter(e => e.id === 'area-banner').at(-1)?.textContent;
-	m.title = 'Santalune City'; await refreshMapContent('UnovaNuvemaTown'); const titled = said0();
+	m.title = 'Santalune City'; await refreshMapContent('UnovaNuvemaTown'); const titled = said0(), under = hud.textContent;
+	ringFrom({ name: 'PIP', cls: '' }); const rings = hud.textContent; while (dialog.blocking) { dialog.update(9); pressKey('z'); }
+	A(rings !== under && hud.textContent === under, '...and hanging up the phone puts it back', [rings, hud.textContent]);
 	delete m.title; await refreshMapContent('UnovaNuvemaTown'); const stem = said0(); document.createElement = real;
 	A(titled === 'SANTALUNE CITY' && stem !== titled, 'the banner says the place\'s own name', [titled, stem]);
+	A(under === 'Santalune City' && hud.textContent === m.name, '...and so does the line under the screen; a place without one shows its file\'s, as ever', [under, hud.textContent]);
 
 	const t = { key: 'RG_TRADE', give: 'eevee', want: 'pikachu', nickname: 'EEVY', ask: 'Mine for yours?', no: 'Pity.', done: 'We are even.' }, plain = { key: 'RG_PLAIN', give: 'eevee', want: 'pikachu', nickname: 'EEVY' };
 	const read = () => { for (let i = 0; i < 20 && dialog.blocking; i++) { dialog.update(9); pressKey('z'); } };
@@ -359,6 +363,29 @@ const actor = (id, x, y, script = null) => ({ tx: x, ty: y, px: x * 16, py: y * 
 
 	Story.setVar('VAR_RESULT', 9); Story.setVar('VAR_RG_G', 9); await play([{ op: 'checkplayergender' }, { op: 'checkplayergender', store: 'VAR_RG_G' }, END]);
 	A(V('VAR_RESULT') === 0 && V('VAR_RG_G') === 0, 'checkplayergender answers: RED is a boy', [V('VAR_RESULT'), V('VAR_RG_G')]);
+}
+
+// ===== Route 17's snow, and the back doorway of a gate house =====
+{
+	const m = world.current.map, keep = m.warp_events, at = [player.tx, player.ty], elev = player.elev, step = d => { player.setTile(X, Y); player.tryMove(d); const o = player.moveOutcome; player.setTile(player.tx, player.ty); return o; };
+	const real = { isPassable: world.isPassable, isSurfable: world.isSurfable, behaviorAt: world.behaviorAt, heightBlocked: world.heightBlocked, edgeBlocked: world.edgeBlocked }, own = Object.keys(real).filter(k => Object.hasOwn(world, k));
+	Object.assign(world, { isPassable: (x, y) => y === Y || y === Y + 1, isSurfable: () => false, behaviorAt: (x, y) => y === Y && (x === X || x === X + 3) ? 0x64 : 0, heightBlocked: () => false, edgeBlocked: () => false });
+	m.deepSnow = { areas: [[X + 1, Y, X + 2, Y + 1]], ride: 'FLAG_TEMP_RG_RIDE' }; Story.clearFlag('FLAG_TEMP_RG_RIDE');
+	const foot = [step('right'), step('left')]; Story.setFlag('FLAG_TEMP_RG_RIDE'); const rides = step('right'); Story.clearFlag('FLAG_TEMP_RG_RIDE');
+	m.deepSnow.areas = [[X, Y, X + 1, Y]]; const out = [step('right'), step('left')]; delete m.deepSnow;
+	A([...foot, rides].join() === 'bump,moved,moved', 'deep snow is shut on foot and open to who rides', [...foot, rides]);
+	A(out.join() === 'moved,moved', '...and lets go whoever stands in it', out);
+
+	const door = (x, to) => ({ x, y: Y, elevation: 0, dest_map: m.id, dest_warp_id: String(to) });
+	const evs = m.coord_events, warps = world.warps, raf = globalThis.requestAnimationFrame; m.coord_events = []; world.warps = m.warp_events = [door(X, 1), door(X + 3, 0)];
+	world.load = async () => {}; globalThis.requestAnimationFrame = f => { Fade.fade.alpha = Fade.fade.target; return setTimeout(() => f(performance.now()), 5); };   // (the map stays; the screen darkens at once)
+	const run = async (held, ms) => { const was = []; heldKeys.length = 0; if (held) heldKeys.push(held); for (const t = performance.now(); performance.now() - t < ms; await sleep(16)) { if (was.at(-1) !== player.tx - X) was.push(player.tx - X); } return was.join(); };
+	player.setTile(X, Y + 1); player.facing = 'up'; player.biking = false; tick(performance.now());
+	const held = await run('up', 2600), let0 = await run(null, 100), again = await run('up', 1200); heldKeys.length = 0;
+	A(held === '0,3' && let0 === '3', 'a doorway to the north keeps you, however long you hold UP', [held, let0]);
+	A(again === '3,0', '...and UP pressed anew takes you out', again);
+	for (const k of Object.keys(real)) if (own.includes(k)) world[k] = real[k]; else delete world[k];
+	delete world.load; globalThis.requestAnimationFrame = raf; m.warp_events = keep; m.coord_events = evs; world.warps = warps; player.setTile(...at); player.elev = elev;
 }
 
 A(!canvasMenuOpen() && !odd.length, 'nothing went wrong behind the scenes', odd.slice(0, 3));

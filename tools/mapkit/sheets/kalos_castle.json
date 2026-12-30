@@ -1,7 +1,7 @@
 {
 "set": "gTileset_KalosCastle",
 "game": "emerald",
-"notes": "Shabboneau, the Battle Chateau and Route 7: grey castle with a drawbridge, pale chateau with flags, two grey stone houses, well, clipped bushes; lozenge paving (#), pale gravel (r), moat (c), hedge (h), a pale gravel road without a kerb (s), yellow, red and purple flowers as tall grass (Y R V). A thing by its plain name stands on the lawn; \"x on paving\", \"x on gravel\" on those.",
+"notes": "Shabboneau, the Battle Chateau and Route 7: grey castle with a drawbridge, pale chateau with flags, two grey stone houses, well, clipped bushes; lozenge paving (#), pale gravel (r), moat (c), hedge (h), a pale gravel road without a kerb (s), yellow, red and purple flowers as tall grass (Y R V), ploughed soil (z), a compost bin, a painter's easel (also \"on road\"). A thing by its plain name stands on the lawn; \"x on paving\", \"x on gravel\" on those.",
 "letters": {
   "#": {"name": "grey slabs with lozenges", "blob": [512, 513, 514, 515, 516, 517, 518, 519, 520], "inner": {"tl": 521, "tr": 522, "bl": 523, "br": 524}, "thin": {"h": [525, 526, 527], "v": [528, 529, 530], "one": 531}},
   "r": {"name": "pale gravel with a stone kerb", "blob": [532, 533, 534, 535, 536, 537, 538, 539, 540], "inner": {"tl": 541, "tr": 542, "bl": 543, "br": 544}, "thin": {"h": [545, 546, 547], "v": [548, 549, 550], "one": 551}},
@@ -10,7 +10,8 @@
   "h": {"name": "clipped hedge", "solid": true, "mask": {"": 574, "N": 575, "E": 576, "NE": 577, "S": 578, "NS": 579, "ES": 580, "NES": 581, "W": 582, "NW": 583, "EW": 584, "NEW": 585, "SW": 586, "NSW": 587, "ESW": 588, "NESW": 589}},
   "Y": {"name": "yellow flowers, as tall grass", "fill": [590]},
   "R": {"name": "red flowers, as tall grass", "fill": [591]},
-  "V": {"name": "purple flowers, as tall grass", "fill": [592]}
+  "V": {"name": "purple flowers, as tall grass", "fill": [592]},
+  "z": {"name": "ploughed soil, for a row of berries", "blob": [924, 925, 926, 927, 928, 929, 930, 931, 932], "inner": {"tl": 928, "tr": 928, "bl": 928, "br": 928}, "thin": {"h": [933, 934, 935], "v": [936, 937, 938], "one": 939}}
 },
 "things": {
   "castle": {"ids": [[593, 594, null, null, null, null, null, 593, 594], [595, 596, 597, 598, 598, 598, 599, 595, 596], [600, 601, 602, 603, 603, 603, 604, 600, 601], [605, 606, 602, 607, 607, 607, 604, 605, 606], [608, 609, 610, 611, 611, 611, 612, 613, 614], [615, 616, 617, 618, 619, 620, 617, 621, 622], [608, 623, 617, 624, 625, 626, 617, 627, 614], [615, 616, 617, 628, 629, 630, 617, 621, 622], [631, 632, 633, 634, 635, 636, 633, 637, 638]], "solid": [[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1]], "over": [[1, 1, 0, 0, 0, 0, 0, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]], "door": [4, 8]},
@@ -47,6 +48,9 @@
   "flower tub": {"ids": [[909]], "solid": [[1]], "over": [[0]], "on": 1},
   "flower tub on paving": {"ids": [[910]], "solid": [[1]], "over": [[0]], "on": 1},
   "flower tub on gravel": {"ids": [[911]], "solid": [[1]], "over": [[0]], "on": 1},
-  "boulder on rock": {"ids": [[147, 148], [912, 913]], "solid": [[1, 1], [1, 1]], "on": "m"}
+  "boulder on rock": {"ids": [[147, 148], [912, 913]], "solid": [[1, 1], [1, 1]], "on": "m"},
+  "easel": {"ids": [[914], [915]], "solid": [[0], [1]], "over": [[1], [0]], "on": 1},
+  "easel on road": {"ids": [[916], [917]], "solid": [[0], [1]], "over": [[1], [0]], "on": 1},
+  "compost bin": {"ids": [[918, 919, 920], [921, 922, 923]], "solid": [[0, 0, 0], [1, 1, 1]], "over": [[1, 1, 1], [0, 0, 0]]}
 }
 }

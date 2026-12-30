@@ -1,10 +1,11 @@
 """KalosHarbour: Coumarine, below at the harbour and above on the hill, with the monorail between."""
+import gamedata
 from build import Layer, Set
 from coast import SEA
 from country import BARK_COLOURS, great_tree
 from grounds import fence, gravel, gravel_colours, letter, paved
 from houses import cottage
-from rail import bollard, rail_bay, rail_station, stall
+from rail import bollard, hotel, rail_bay, rail_station, stall, yacht
 from seaside import bluff_house, white_rail
 from street import FLOWER_COLOURS
 from town import GROUND, pictures, props
@@ -37,9 +38,15 @@ def make(general):
     s.thing('harbour house', [Layer(bluff_house(), 'sea')], 1, door=(2, 3), grounds=streets)
     s.thing('cottage', pictures(s, 'sea', cottage(cover='tiles')), 1, door=(2, 4), grounds=streets[:2])
     for name, cloth, goods in (('red stall', '*P', 'yY'), ('violet stall', '*U', 'pP'), ('green stall', '*L', 'uU')):
-        s.thing(name, [Layer(stall(*cloth, goods), 'flower')], 1, grounds=streets)
+        s.thing(name, [Layer(stall(*cloth, goods), 'flower')], 1, grounds=('paving',))
     s.thing('bollard', [Layer(bollard(), 'g5')], 0, grounds=streets[1:], on=True)
     props(s, streets, ('street lamp', 'bench', 'flower tub', 'town sign'))
+    s.thing('hotel', [Layer(hotel(rail_station(), cottage(cover='tiles')[0]), 'sea')], 2, door=(2, 5))
+    s.grounds['sea'] = gamedata.read('tilesets/emerald_primary_general_metatiles.json')['metatiles'][368][:4]
+    boat = yacht()
+    s.thing('yacht', [Layer(boat, 'sea')], 0, grounds=('sea',))
+    boat.px = boat.px[:, ::-1]
+    s.thing('yacht to the left', [Layer(boat, 'sea')], 0, grounds=('sea',))
     return s, ('Coumarine: monorail stations and the track between them (bays of four tiles, set side by side; the beam goes over the player, only the foot of the leg '
                'is solid; the car is two bays, back then front), the gym in a great tree, blue-roofed houses, market stalls, bollards, blue-grey cobbles (#), dark '
-               'quay stones (r), white rail (=), a pale gravel road (g). "x on paving", "x on quay".')
+               'quay stones (r), white rail (=), a pale gravel road (g), a hotel of two storeys, yachts on the deep water. "x on paving", "x on quay".')

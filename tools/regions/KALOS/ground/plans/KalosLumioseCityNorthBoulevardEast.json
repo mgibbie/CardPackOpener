@@ -528,7 +528,8 @@
   {"what": "bench", "x": 40, "y": 4},
   {"what": "bench", "x": 53, "y": 18},
   {"what": "bench", "x": 33, "y": 17},
-  {"what": "bench", "x": 37, "y": 4}
+  {"what": "bench", "x": 37, "y": 4},
+  {"what": "cab", "x": 48, "y": 18}
  ],
  "signs": [
   {"x": 1, "y": 16, "board": "sign", "name": "rouge-plaza-sign"},
@@ -567,7 +568,9 @@
   "girl": [39, 14],
   "alley-end": [19, 4],
   "hotel-ticket": [49, 13],
-  "black-office-front": [9, 11]
+  "black-office-front": [9, 11],
+  "cab-stand": [47, 19],
+  "second-trainer-of-the-back-alley": [18, 7]
  },
  "areas": {
   "way-to-rouge-plaza": [0, 12, 1, 16],

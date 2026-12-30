@@ -21,7 +21,7 @@
  "trainers": [
   {"x": 5, "y": 8, "who": "SINNOH_ACE_TRAINER_M", "faces": "left", "sees": 3}
  ],
- "marks": {"badge-lamp-1": [4, 11], "badge-lamp-2": [2, 10], "badge-lamp-3": [2, 4], "badge-lamp-4": [4, 3], "badge-lamp-5": [12, 3], "badge-lamp-6": [14, 4], "badge-lamp-7": [14, 10], "badge-lamp-8": [12, 11], "ace-trainer-robbie": [5, 8], "badge-guard": [8, 4]},
+ "marks": {"choke-wulfric-1": [1, 7], "choke-wulfric-2": [2, 8], "choke-wulfric-3": [1, 9], "badge-lamp-1": [4, 11], "badge-lamp-2": [2, 10], "badge-lamp-3": [2, 4], "badge-lamp-4": [4, 3], "badge-lamp-5": [12, 3], "badge-lamp-6": [14, 4], "badge-lamp-7": [14, 10], "badge-lamp-8": [12, 11], "ace-trainer-robbie": [5, 8], "badge-guard": [8, 4]},
  "plan": [
   "XGGGGGGGGGGGGGGGX",
   "XGGGGGGGGGGGGGGGX",

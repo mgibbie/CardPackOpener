@@ -19,7 +19,7 @@
   "TT.......======......=====....======.....,,,wwwwwww.ssssss...............TT",
   "TT.............TTTT......................,,,,wwwwww......,,,,............TT",
   "TT..f..........TTTT......vvvvvvvvvvvvv....,,.wwwww....,,,,,..............TT",
-  "TT.................TTTTTT...,,,,,,,..........wwww...,,,,,,,..............TT",
+  "TT.................TTTTTT...,,,,,,,..........wwww...,,,,,,...............TT",
   "TT.................TTTTTT..,,,,,,,,,.........wwww........................TT",
   "ssssssssssssss.......TTTTTT.vvvvvvvvvv.......wwww........................TT",
   "sssssssssssssssssss..TTTTTT......,,,,,.......wwww........................TT",
@@ -78,7 +78,9 @@
   {"what": "boulder on rock", "x": 55, "y": 2},
   {"what": "boulder on rock", "x": 66, "y": 4},
   {"what": "small boulder on rock", "x": 70, "y": 3},
-  {"what": "small boulder on rock", "x": 62, "y": 3}
+  {"what": "small boulder on rock", "x": 62, "y": 3},
+  {"what": "boulder", "x": 59, "y": 20},
+  {"what": "boulder", "x": 58, "y": 14}
  ],
  "blocks": [
   {"x": 6, "y": 9, "what": "cut"},
@@ -132,7 +134,9 @@
   "below-the-falls": [47, 21],
   "before-the-cave": [59, 8],
   "before-the-gate": [68, 21],
-  "track": [28, 9]
+  "track": [28, 9],
+  "hidden-full-restore": [58, 20],
+  "hidden-max-elixir": [57, 14]
  },
  "areas": {
   "from-the-city": [0, 16, 0, 19],

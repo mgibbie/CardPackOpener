@@ -39,6 +39,6 @@
   {"x": 7, "y": 4, "who": "SINNOH_WAITRESS", "faces": "down"},
   {"x": 8, "y": 8, "who": "SINNOH_SOCIALITE", "faces": "up"}
  ],
- "areas": {"before-the-back": [8, 3, 12, 3]},
+ "areas": {"choke-olympia": [9, 1, 10, 1], "before-the-back": [8, 3, 12, 3]},
  "marks": {"waiter": [6, 5], "waitress": [7, 4], "behind-the-counter": [2, 2], "before-the-bookcase": [9, 3], "player-stop": [6, 7], "lysandre": [9, 7], "sycamore": [8, 7]}
 }

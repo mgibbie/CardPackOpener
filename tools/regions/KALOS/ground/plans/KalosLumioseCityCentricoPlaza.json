@@ -369,7 +369,13 @@
   "crowd-1": [14, 19],
   "crowd-2": [19, 19],
   "crowd-3": [12, 14],
-  "crowd-4": [21, 14]
+  "crowd-4": [21, 14],
+  "parade-player": [17, 26],
+  "parade-sycamore": [15, 25],
+  "parade-friends": [18, 27],
+  "az-enters": [17, 28],
+  "az-fights": [17, 23],
+  "floette-comes-down": [16, 21]
  },
  "areas": {
   "way-to-autumnal-avenue": [0, 15, 1, 18],
@@ -377,6 +383,7 @@
   "way-to-estival-avenue": [0, 33, 1, 36],
   "way-to-vernal-avenue": [15, 38, 18, 39],
   "forecourt": [11, 17, 22, 19],
-  "round-stage": [12, 23, 21, 28]
+  "round-stage": [12, 23, 21, 28],
+  "choke-plant": [15, 38, 18, 38]
  }
 }

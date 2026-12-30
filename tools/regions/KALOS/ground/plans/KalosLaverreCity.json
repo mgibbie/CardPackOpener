@@ -147,6 +147,7 @@
   {"x": 37, "y": 37, "board": "wooden sign", "name": "boutique-sign"}
  ],
  "marks": {
+  "choke-factory": [50, 25],
   "youngster-tm41": [23, 40],
   "ether": [39, 30],
   "hex-maniac-gengarite": [22, 6],
@@ -158,9 +159,9 @@
   "shopper": [35, 36],
   "fly-landing": [18, 36],
   "e-gate-shut": [50, 25],
-  "n-way-shut": [26, 3],
-  "n-way-shut-west": [25, 3],
-  "n-way-shut-east": [27, 3],
+  "n-way-shut": [26, 1],
+  "n-way-shut-west": [25, 1],
+  "n-way-shut-east": [27, 1],
   "medichamite": [11, 40],
   "fishing-place": [32, 31],
   "bridge": [27, 18],
@@ -172,6 +173,7 @@
   "hidden-tiny-mushroom": [39, 12]
  },
  "areas": {
+  "choke-valerie": [25, 1, 27, 1],
   "gym-grove": [5, 4, 20, 15],
   "pond": [16, 17, 38, 29],
   "market-side": [33, 30, 50, 40]

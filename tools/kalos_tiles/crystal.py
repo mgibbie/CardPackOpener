@@ -9,6 +9,7 @@ import sheets
 from build import extend, Layer
 from canvas import Canvas
 from grounds import SIDES
+from small_things import bats
 
 SHARD = {' ': 0, 'K': 1, 'a': 2, 'b': 3, 'c': 4, 'd': 5, 'e': 6, '*': 7, 'o': 8, 'w': 9, 'W': 10, 'v': 11, 'V': 12, 'i': 13, 'I': 14, 'j': 15}
 MINE = '412931 cda473 a47b52 7b5a41 5a4139 dee6ee 9ca4b4 6a7383'.split()
@@ -142,6 +143,9 @@ def make(general):
     s.letters['t'] = {'name': 'mine track', 'mask': {k: s.ground_tile([Layer(track(v), 'amber')], 0, 'plain') for k, v in SIDES.items()}}
     s.thing('mine cart', [Layer(cart(), 'amber')], 0, grounds=('plain',), on=True)
     s.thing('mine timber', [Layer(timber(), 'amber')], 2, open_=[(1, 2)], grounds=('plain',), on=True)
+    s.grounds['face'] = s.meta[537 - 512][:4]                  # the straight foot of a wall
+    for k in range(3):
+        s.thing('bats asleep %d' % (k + 1), [Layer(bats(k), 'violet')], 0, grounds=('face',))
     s.things = {k: v for k, v in s.things.items() if not k.endswith(' on pale') and (not k.endswith(' on plain') or 'blue' in k)}
     return s, ('Hoenn\'s Cave set whole (its letters, things and colours; the same tile numbers) with large crystals, a mine\'s track, cart and timber added. '
-               'Blue and violet crystals stand on the colour "pale", amber ones, the track (t), the cart and the timber on the plain brown floor; a blue one on brown is "blue crystal on plain".')
+               'Blue and violet crystals stand on the colour "pale", amber ones, the track (t), the cart and the timber on the plain brown floor; a blue one on brown is "blue crystal on plain". "bats asleep 1" to 3 hang on the straight foot of a wall.')

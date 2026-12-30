@@ -3,6 +3,7 @@ import math
 
 from canvas import Canvas
 from parts import eave, GLASS_DOOR, plaster
+from street import FLOWER
 
 
 def ball(c, cx, cy, r, base=True):
@@ -186,3 +187,93 @@ def crates():
         c.h_line(24 - half, 24 + half, y, 'w').dot(24 + half, y, 'v')
         c.dot(24 + half - 1, y, 'v')
     return c.outline('K')
+
+
+# ---- what stands about: pipes, a bin, a tyre on a rope
+
+ROUND = 'KrrRRRRqqQK'                     # a tube eleven thick, from its lit side to its dark one
+
+
+def tube(c, a, b, at, upright=False):
+    """a tube from a to b, both inside; `at` is its lit edge"""
+    for i, k in enumerate(ROUND):
+        c.v_line(at + i, a, b, k) if upright else c.h_line(a, b, at + i, k)
+    return c
+
+
+def collar(c, a, at, upright=False):
+    """a rusty ring round a tube, four long and a little wider than it"""
+    x0, y0, x1, y1 = (at - 1, a, at + 11, a + 3) if upright else (a, at - 1, a + 3, at + 11)
+    c.box(x0, y0, x1, y1, 'K', 't')
+    return c.v_line(x1 - 1, y0 + 1, y1 - 1, 'E') if upright else c.h_line(x0 + 1, x1 - 1, y1 - 1, 'E')
+
+
+def pipe(near):
+    """a thick pipe over the ground: straight, bent, forked, or with a ring at its end, where it goes into a wall"""
+    c = Canvas(16, 16, WORKS)
+    n, e, s, w = near & 1, near & 2, near & 4, near & 8
+    if n or s or not near:
+        tube(c, 0 if n or not s or not (e or w) else 3, 15 if s or not (e or w) else 12, 2, True)
+    if e or w:
+        for x in (5, 9):
+            if not s:
+                c.v_line(x, 13, 15, 'Q')
+        tube(c, 0 if w or not (n or s) else 3, 15 if e or not (n or s) else 12, 2)
+    if (e or w) and (n or s):
+        c.box(1, 1, 13, 13, 'K', 'R').h_line(2, 12, 2, 'r').v_line(2, 2, 12, 'r').h_line(3, 12, 12, 'Q').v_line(12, 3, 12, 'Q')
+        for x in (4, 10):
+            for y in (4, 10):
+                c.dot(x, y, 'Q')
+    elif near in (1, 4) or not near:
+        collar(c, 12 if n else 0, 2, True)
+    elif near in (2, 8):
+        collar(c, 0 if e else 12, 2)
+    else:
+        (c.h_line if n else c.v_line)(3, 11, 0, 'Q')             # a seam
+    return c
+
+
+def pipe_bridge():
+    """the pipe goes up, over a road three wide, and down again: five wide and three high, its road is walked under it"""
+    c = Canvas(80, 48, WORKS)
+    tube(c, 8, 71, 4)
+    for x, out in ((0, 8), (64, 2)):
+        tube(c, 8, 40, x + 2, True)
+        for y in (2, 34):
+            c.box(x + 1, y - 1, x + 13, y + 11, 'K', 'R').h_line(x + 2, x + 12, y, 'r').v_line(x + 2, y, y + 10, 'r').h_line(x + 3, x + 12, y + 10, 'Q').v_line(x + 12, y + 1, y + 10, 'Q')
+        c.paste(tube(Canvas(3, 16, WORKS), 0, 2, 2), 0 if out == 8 else 77, 32)
+        collar(c, 20, x + 2, True)
+    return collar(collar(c, 22, 4), 54, 4)
+
+
+def green_bin():
+    """a green bin with its lid on, one wide and two high"""
+    c = Canvas(16, 32, WORKS)
+    c.fill(lambda x, y: 11 <= y <= 30 and abs(x - 7.5) < 6.4 - (y - 11) * .06, lambda x, y: 'q' if x > 9 or x in (4, 7) else 'R').outline('K', box=(0, 11, 15, 31))
+    c.box(1, 7, 14, 11, 'K', 'R').h_line(2, 13, 8, 'r').h_line(2, 13, 10, 'q').h_line(5, 10, 5, 'K').dot(5, 6, 'K').dot(10, 6, 'K').h_line(6, 9, 6, 'q')
+    return c.fill(lambda x, y: abs(x - 7.5) + abs(y - 21) < 3.6, '*')
+
+
+def bent_tree():
+    """a small tree that leans, with one long bough to the right: three wide and three high; a rope hangs from the bough"""
+    c = Canvas(48, 48, FLOWER)
+    for y in range(14, 47):
+        x, half = 9 + (46 - y) * .12, 3 if y < 42 else 3 + (y - 41) // 2
+        c.fill(lambda i, j: abs(i - x) <= half, lambda i, j: 't' if i < x - 1 else 'K' if i > x + 1 else 'T', (0, y, 23, y))
+    for x in range(12, 43):
+        y = 17 - (x - 12) * .16 + (x > 34) * (x - 34) * .3
+        c.fill(lambda i, j: abs(j - y) <= (2 if x < 30 else 1), lambda i, j: 't' if j < y else 'T', (x, 5, x, 24))
+    c.outline('K').v_line(35, 15, 23, 't').v_line(36, 15, 23, 'K')
+    for cx, cy, r in ((12, 9, 8), (22, 7, 6), (4, 14, 4), (42, 11, 5)):
+        c.fill(lambda x, y: (x - cx) ** 2 + ((y - cy) * 1.15) ** 2 <= r * r, lambda x, y: 'l' if (x - cx) + (y - cy) < -r * .3 and (x + y) % 3 else 'D' if (x - cx) + (y - cy) > r * .75 else 'L')
+        ring = lambda x, y: r * r < (x - cx) ** 2 + ((y - cy) * 1.15) ** 2 <= (r + 1) ** 2
+        c.fill(lambda x, y: ring(x, y) and c.get(x, y) == 0, 'D')
+    return c
+
+
+def tyre():
+    """the tyre on its rope, in the picture of the tree's own size: it hangs in the third column, from the second row down"""
+    c = Canvas(48, 48, WORKS)
+    c.v_line(35, 24, 28, 'v').v_line(36, 24, 28, 'V')
+    c.fill(lambda x, y: 10 < (x - 35.5) ** 2 + (y - 35.5) ** 2 <= 56, lambda x, y: 'K' if (x - 35.5) ** 2 + (y - 35.5) ** 2 > 42 or (x - 35.5) ** 2 + (y - 35.5) ** 2 < 16 else 'q' if x + y < 69 else 'Q')
+    return c

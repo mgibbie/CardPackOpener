@@ -201,7 +201,10 @@ class Plan:
                         covers.setdefault(owner[x + a, y + b], (x + a, y + b))
                     owner[x + a, y + b] = s['what']
                     self.fixed[x + a, y + b] = i
-                    self.stamp_words[x + a, y + b] = bool(one['solid'][b][a]), (one.get('elevation') or [[None] * len(row)] * (b + 1))[b][a]
+                    level = (one.get('elevation') or [[None] * len(row)] * (b + 1))[b][a]
+                    if 'set' in one and level not in (0, 15):     # cut out of a real map: it stood on that map's ground, not on this one's
+                        level = None
+                    self.stamp_words[x + a, y + b] = bool(one['solid'][b][a]), level
                     if not one.get('on'):
                         self.under.setdefault((x + a, y + b), self.letters[y + b][x + a])
                         self.letters[y + b][x + a] = '?'
@@ -371,12 +374,17 @@ class Built:
         self.layout, self.map = self._layout(), self._map()
         gamedata.hold(self.map, self.layout)
         self.game_map = gamedata.Map(plan.name)
+        self.game_map.openings = {(SIDES[e['side']], e['map']): (e['from'], e['to']) for e in plan.exits if e.get('map')}     # for a neighbour that is not there yet
 
     def _elevations(self):
         p, t = self.plan, gamedata.tiles(self.plan.primary, self.plan.secondary, self.plan.game)
         self.solid = [[self._solid(x, y) for x in range(p.w)] for y in range(p.h)]
         fixed_level = lambda x, y: p.sheet.letters.get(p.letters[y][x], {}).get('level')
-        used = sorted({p.high[y][x] for y in range(p.h) for x in range(p.w) if not self.solid[y][x] and fixed_level(x, y) is None})
+        doors = {(x, y) for x, y, _, _ in p.warps if 0 <= x < p.w and 0 <= y < p.h and t.behavior(self.ids[y][x]) in stamps.DOORS}
+        ground = [(p.high[y][x], (x, y) in doors) for y in range(p.h) for x in range(p.w) if not self.solid[y][x] and fixed_level(x, y) is None]
+        used = sorted({v for v, _ in ground})
+        if len(used) > MOST_LEVELS:           # a door in a face stands at a height where nobody walks, and needs no level of its own
+            used = sorted({v for v, door in ground if not door})
         if len(used) > MOST_LEVELS:
             raise PlanError('%d levels of ground; the game has room for %d' % (len(used), MOST_LEVELS))
         lowest = p.d.get('lowest', GROUND)          # a map that goes on from its neighbour's upper level starts higher
@@ -391,7 +399,7 @@ class Built:
                 c, own = p.letters[y][x], p.stamp_words.get((x, y), (0, None))[1]
                 if self.solid[y][x]:
                     e = 0
-                elif own in (0, 15):
+                elif own is not None:
                     e = own
                 elif c != '?' and fixed_level(x, y) is not None:
                     e = fixed_level(x, y)
@@ -401,9 +409,8 @@ class Built:
                     e = number.get(p.high[y][x], lowest)
                 row.append(e)
             out.append(row)
-        for x, y, _, _ in p.warps:            # a door is stepped into from any level
-            if 0 <= x < p.w and 0 <= y < p.h and t.behavior(self.ids[y][x]) in stamps.DOORS:
-                out[y][x] = 0
+        for x, y in doors:                    # a door is stepped into from any level
+            out[y][x] = 0
         return out
 
     def _solid(self, x, y):

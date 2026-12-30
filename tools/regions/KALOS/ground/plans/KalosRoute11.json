@@ -33,7 +33,7 @@
   "sssssssss..................sssssss.,,,,,,TTTT",
   "sssssssss...ff......,,,,...ssss....,,,,,,..TT",
   "sssssssss.......n...,,,,...ssss......,,,,,.TT",
-  "ssssssssssss....n....n.....SSSS......,,,,,.TT",
+  ".sssssssssss....n....n.....SSSS......,,,,,.TT",
   "....ssssssssss.............SSSS............TT",
   "TTTT...ssssssss.......,,,,.ssssff............",
   "TTTT.ff..sssssss......,,,,.ssssss............",
@@ -187,7 +187,7 @@
   {"what": "door cannot be reached", "why": "this mouth is only the way out of Reflection Cave B1F; one drops from it over the ledge onto the lower terrace", "x": 14, "y": 11, "near": 1}
  ],
  "exits": [
-  {"side": "left", "from": 18, "to": 21}
+  {"side": "left", "from": 18, "to": 20}
  ],
  "stamps": [
   {
@@ -207,7 +207,8 @@
   {"what": "boulder", "x": 17, "y": 16},
   {"what": "boulder", "x": 0, "y": 33},
   {"what": "boulder", "x": 44, "y": 11},
-  {"what": "boulder", "x": 44, "y": 14}
+  {"what": "boulder", "x": 44, "y": 14},
+  {"what": "boulder", "x": 0, "y": 21}
  ],
  "blocks": [
   {"x": 4, "y": 15, "what": "cut"}

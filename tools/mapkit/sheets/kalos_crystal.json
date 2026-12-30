@@ -1,7 +1,7 @@
 {
 "set": "gTileset_KalosCrystal",
 "game": "emerald",
-"notes": "Hoenn's Cave set whole (its letters, things and colours; the same tile numbers) with large crystals, a mine's track, cart and timber added. Blue and violet crystals stand on the colour \"pale\", amber ones, the track (t), the cart and the timber on the plain brown floor; a blue one on brown is \"blue crystal on plain\".",
+"notes": "Hoenn's Cave set whole (its letters, things and colours; the same tile numbers) with large crystals, a mine's track, cart and timber added. Blue and violet crystals stand on the colour \"pale\", amber ones, the track (t), the cart and the timber on the plain brown floor; a blue one on brown is \"blue crystal on plain\". \"bats asleep 1\" to 3 hang on the straight foot of a wall.",
 "colours": {"orange": {"C": "O", "o": {"fill": [725]}}, "grey": {"C": "D", ".": {"fill": [757]}, "o": {"fill": [749]}}, "pale": {"C": "W", ".": {"fill": [795]}, "o": {"fill": [816]}}, "ice": {"C": "I", ".": {"fill": [901]}, "o": {"fill": [893]}, "S": {"fill": [867]}, "v": {"fill": [647], "ends": [631, 639]}}},
 "same": [[514, 515], [545, 547, 548, 521, 627, 622], [368, 635]],
 "with": {},
@@ -70,6 +70,12 @@
   "amber crystal": {"ids": [[991, 992], [993, 994], [995, 996]], "solid": [[0, 0], [1, 1], [1, 1]], "over": [[1, 1], [0, 0], [0, 0]], "on": 1},
   "small amber crystal": {"ids": [[997]], "solid": [[1]], "over": [[0]], "on": 1},
   "mine cart": {"ids": [[1005, 1006], [1007, 1008]], "solid": [[1, 1], [1, 1]], "over": [[0, 0], [0, 0]], "on": 1},
-  "mine timber": {"ids": [[1009, 1010, 1011], [1012, 1013, 1014], [1015, null, 1016]], "solid": [[0, 0, 0], [0, 0, 0], [1, 0, 1]], "over": [[1, 1, 1], [1, 1, 1], [0, 0, 0]], "on": 1}
+  "mine timber": {"ids": [[1009, 1010, 1011], [1012, 1013, 1014], [1015, null, 1016]], "solid": [[0, 0, 0], [0, 0, 0], [1, 0, 1]], "over": [[1, 1, 1], [1, 1, 1], [0, 0, 0]], "on": 1},
+  "bats asleep 1": {"ids": [[1017]], "solid": [[1]], "over": [[0]]},
+  "bats asleep 1 on face": {"ids": [[1017]], "solid": [[1]], "over": [[0]]},
+  "bats asleep 2": {"ids": [[1018]], "solid": [[1]], "over": [[0]]},
+  "bats asleep 2 on face": {"ids": [[1018]], "solid": [[1]], "over": [[0]]},
+  "bats asleep 3": {"ids": [[1019]], "solid": [[1]], "over": [[0]]},
+  "bats asleep 3 on face": {"ids": [[1019]], "solid": [[1]], "over": [[0]]}
 }
 }

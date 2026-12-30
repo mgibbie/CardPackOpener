@@ -1,7 +1,8 @@
 {
 "set": "gTileset_KalosWood",
 "game": "emerald",
-"notes": "Laverre: the gym in a great hollow tree, log houses, mushrooms in three sizes, red and violet, log fence (=), a pale gravel road (s), autumn grass (q), pink flowers as tall grass (R), a plank bridge (one stamp for each tile of its length). Geosenge: small, standing and great stones, a stone gate that is walked through. \"x on autumn\".",
+"notes": "Laverre: the gym in a great hollow tree, log houses, mushrooms in three sizes, red and violet, log fence (=), a pale gravel road (s), autumn grass (q), pink flowers as tall grass (R), a plank bridge (one stamp for each tile of its length). Geosenge: small, standing and great stones, a stone gate that is walked through. A swing, and a red slide (its foot at height 0). \"x on autumn\". Colour \"autumn\": the big trees in rust, the narrow ones in gold.",
+"colours": {"autumn": {"T": {"trees": {"body": [[877, 878], [879, 880]], "foot": [881, 882], "foot_end": [883, 884], "shift": [885, 886], "crown": {".": [887, 888], "f": [887, 888], ",": [889, 890], "C": [891, 892], "m": [893, 894], "w": [895, 896], "p": [897, 898], "r": [899, 900], "n": [901, 902], "shore": [903, 904], "q": [905, 906], "s": [907, 908]}}}, "n": {"narrow": {"body": [909, 909], "foot": [910, 910], "crown": {".": [911, 911], "f": [911, 911], ",": [912, 912], ";": [911, 911], "C": [913, 913], "w": [914, 914], "p": [915, 915], "q": [916, 916], "s": [917, 917]}}}}},
 "letters": {
   "q": {"name": "autumn grass", "blob": [512, 513, 514, 515, 516, 517, 518, 519, 520], "inner": {"tl": 521, "tr": 522, "bl": 523, "br": 524}, "thin": {"h": [525, 526, 527], "v": [528, 529, 530], "one": 531}},
   "s": {"name": "pale gravel road", "blob": [532, 533, 534, 535, 536, 537, 538, 539, 540], "joins": "qbC"},
@@ -43,6 +44,8 @@
   "flower tub on autumn": {"ids": [[872]], "solid": [[1]], "over": [[0]], "on": 1},
   "town sign": {"ids": [[873]], "solid": [[1]], "over": [[0]], "on": 1},
   "town sign on autumn": {"ids": [[874]], "solid": [[1]], "over": [[0]], "on": 1},
-  "boulder on rock": {"ids": [[147, 148], [875, 876]], "solid": [[1, 1], [1, 1]], "on": "m"}
+  "boulder on rock": {"ids": [[147, 148], [875, 876]], "solid": [[1, 1], [1, 1]], "on": "m"},
+  "swing": {"ids": [[918, 919, 920], [921, 922, 923]], "solid": [[0, 0, 0], [1, 1, 1]], "over": [[1, 1, 1], [0, 0, 0]]},
+  "red slide": {"ids": [[924, 924], [924, 924]], "solid": [[0, 0], [0, 0]], "elevation": [[null, null], [0, 0]]}
 }
 }

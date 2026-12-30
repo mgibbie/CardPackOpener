@@ -27,7 +27,7 @@
   ".........ppppp.......ff..llllssss......TTTTTT",
   "TT.......ppppp...YY.....lllll.....,,,..TTTTTT",
   "TT....VVVppppp...YYY.uu.llllll...,,,,..TTTTTT",
-  "TT....VVV.pppp...YYYuuu..lllll....,,,....TTTT",
+  "TT....VVV.pppp......uuu..lllll....,,,....TTTT",
   "TTfff..VVVppppp.....uuu..lll..........ff.TTTT",
   "TTff...VVVppppp.......................fffTTTT",
   "TT..VVVVV.pppppp.................,,,.....TTTT",
@@ -54,14 +54,15 @@
   {"side": "right", "from": 10, "to": 13}
  ],
  "stamps": [
+  {"what": "green bin", "x": 20, "y": 10}, {"what": "green bin", "x": 26, "y": 9}, {"what": "green bin", "x": 38, "y": 23}, {"what": "green bin", "x": 33, "y": 10}, {"what": "tyre on a tree", "x": 16, "y": 18},
   {"what": "waterfall", "x": 9, "y": 7},
   {"what": "waterfall", "x": 9, "y": 9},
   {"what": "cave mouth", "door": [3, 15], "name": "cave-mouth"},
   {"what": "hut with a blue cloth", "x": 22, "y": 6},
   {"what": "stove hut with a curtain", "door": [31, 10], "name": "hut-door"},
   {"what": "low hut", "x": 34, "y": 20},
-  {"what": "crates", "x": 26, "y": 8},
-  {"what": "crates", "x": 38, "y": 22},
+  {"what": "crates", "x": 27, "y": 8},
+  {"what": "crates", "x": 39, "y": 22},
   {"what": "crates", "x": 18, "y": 10},
   {"what": "boulder", "x": 25, "y": 14},
   {"what": "boulder", "x": 33, "y": 15},
@@ -97,6 +98,7 @@
   {"x": 4, "y": 25, "what": "cut"}
  ],
  "marks": {
+  "choke-league": [3, 16],
   "bin-1": [20, 11],
   "bin-2": [26, 10],
   "bin-3": [38, 24],
@@ -108,7 +110,7 @@
   "full-restore": [20, 8],
   "max-ether": [35, 30],
   "hidden-pretty-wing": [18, 20],
-  "guard": [3, 17],
+  "guard": [3, 16],
   "furfrou": [30, 22],
   "fletchling": [21, 24],
   "tyre": [18, 20],

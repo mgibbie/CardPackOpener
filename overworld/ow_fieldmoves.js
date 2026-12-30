@@ -494,7 +494,17 @@ function fallThroughFloor(mapId) {
 	}, 450);
 }
 
+// Snow too deep to walk in: a map's `deepSnow: { areas: [[x0, y0, x1, y1], ..], ride: 'FLAG_..' }` lets a step into it only
+// while that flag is set (the scene that puts you on a POKeMON's back sets it; a FLAG_TEMP_ one ends with the map). From
+// snow you already stand in, the way out is open: a ride that ended there never holds you.
+function deepSnowShut(x, y) {
+	const snow = world.current?.map?.deepSnow;
+	if (!snow || Story.getFlag(snow.ride)) return false;
+	const at = (a, b) => snow.areas.some(([x0, y0, x1, y1]) => a >= x0 && a <= x1 && b >= y0 && b <= y1);
+	return at(x, y) && !at(player.tx, player.ty);
+}
 player.stepRefused = (x, y, dir) => {
+	if (deepSnowShut(x, y)) { hud.textContent = 'The snow is too deep to walk through.'; return true; }
 	if (!icyStairShut(world, x, y, dir)) return false;
 	hud.textContent = 'The stairs are slick with ice. Crack every square of the floor once to open them.';
 	return true;
@@ -542,11 +552,13 @@ player.onArrive = () => {
 // the bump repeats every held frame, and warpTo only sets S.loading after its fade)
 let arrowWarpAt = 0;
 let sealSaidAt = -1e9;   // (when a sealed map edge last said why: holding the key into it does not repeat the line every step)
+// The key that brought you through a door does not take you out again: a gate house's back doorway is entered going up
+// and left going up, so whoever still held UP was put out at once. It counts anew once it has been let go (ow_loop.js tick).
 export function tryArrowWarpBump() {
 	if (S.loading || cutscene.blocking || dialog.blocking || battle.blocking) return false;
 	if (performance.now() - arrowWarpAt < 1500) return false;
 	const d = arrowWarpDir(player.tx, player.ty);
-	if (!d || d !== player.facing) return false;
+	if (!d || d !== player.facing || d === player.heldThrough) return false;
 	const w = world.warpAt(player.tx, player.ty);
 	if (!w || ruinsFloorClosed(world.current.name, w) || ruinsWallClosed(world.current.name, w)) return false;
 	arrowWarpAt = performance.now();
@@ -556,6 +568,7 @@ export function tryArrowWarpBump() {
 const ARROW_WARPS = { 0x62: 'right', 0x63: 'left', 0x64: 'up', 0x65: 'down' };
 function arrowWarpDir(x, y) { return ARROW_WARPS[world.behaviorAt(x, y)] || null; }
 function enterWarp(w) {
+	player.heldThrough = player.facing;
 	{
 		const dest = parseInt(w.dest_warp_id, 10);
 		if (dest === -1) { backWarp(); return; } // backward warp — never gated

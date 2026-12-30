@@ -37,12 +37,12 @@
   "n##################################n",
   "n####rrrr##########################n",
   "#####rrrr###########################",
-  "n==##rrrr##=====###=====###=====###n",
-  "nccc=rrrr=cccccccccccccccccccccccccn",
-  "nccc=rrrr=cccccccccccccccccccccccccn",
-  "nccc=rrrr=cccccccccccccccccccccccccn",
-  "nccc=rrrr=cccccccccccccccccccccccccn",
-  "n==##rrrr####=====###=====###=====#n",
+  "===##rrrr##=====###=====###=====##==",
+  "cccc=rrrr=cccccccccccccccccccccccccc",
+  "cccc=rrrr=cccccccccccccccccccccccccc",
+  "cccc=rrrr=cccccccccccccccccccccccccc",
+  "cccc=rrrr=cccccccccccccccccccccccccc",
+  "===##rrrr####=====###=====###=======",
   "#####rrrrrr#########################",
   "nnnnn#rrrrr#################........",
   "nffff###rrrrrr##############........",
@@ -526,7 +526,10 @@
    "what": "planter pink",
    "x": 27,
    "y": 52
-  }
+  },
+  {"what": "canal mouth east", "x": 3, "y": 35},
+  {"what": "canal mouth west", "x": 10, "y": 35},
+  {"what": "cab", "x": 20, "y": 56}
  ],
  "signs": [
   {"x": 12, "y": 10, "board": "sign", "name": "jaune-plaza-sign"},
@@ -572,7 +575,9 @@
   "yellow-obelisk": [17, 20],
   "bridge-middle": [6, 35],
   "west-stairs": [16, 28],
-  "east-stairs": [19, 28]
+  "east-stairs": [19, 28],
+  "choke-factory": [32, 51],
+  "cab-stand": [19, 56]
  },
  "areas": {
   "way-to-north-boulevard": [14, 0, 17, 1],

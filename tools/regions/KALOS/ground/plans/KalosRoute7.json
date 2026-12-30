@@ -16,16 +16,16 @@
   "CCCCCCCC..YYY.ccrrrrrrrrrrrrrcc.............cccc..VVVV............ssssssssssssssssssssssss",
   "CCCCCCCCC.YYYY..rrrrrrrrrrrrr...=====.......cccc.........ssssssssssssssss..........sssssss",
   "CCCCCCCCC.YYYY..rrrrrrrrrrrrr...=..ff.......cccc..ccccc..ssssssssss...................TTTT",
-  "CCCCCCCCC..YYY..rrrrrrrrrrrrr...=ppp........ccccccccccccccccccccc.......ff............TTTT",
+  "CCCCCCCCC...YY..rrrrrrrrrrrrr...=ppp........ccccccccccccccccccccc.......ff............TTTT",
   "CCCCCCCCC........rrrrrrrrrrr..f.=ppp........ccccccccccccccccccccccc.TT.f............TTTTTT",
   ".CCCCCCCC........rrrrrrrrrrr..f.=.....sss...ccccccccccccccccccccccc.TT....,,,,,,....TTTTTT",
   "....ssssssssssssssssssssssss....===...ssss..ccccccccccccccccccccccc.....,,,,,,,,,,,...TTTT",
   "....sssssssssssssssssssssssss..........sss......ccccccc........cccc....,,,,,,,,,,,,,..TTTT",
   ".fTT.....sssssssssssssssssssssssss.....sss.............ssssss..cccc.......TTTT,,,,,,,...TT",
   "..TT.......YYYYYYY......ssssssssssssssssss..sssssssssssssssss..cccc...ff..TTTT,,,,,,,,..TT",
-  "TT...f...YYYYYYYYYYVVVV.....ssssssssssssssssssssssssssssssss....ccccTTf.........,,,,,,..TT",
+  "TT...f...YYYYYYYYYYVVVV.....ssssssssssssssssssssssssssssssss....ccccTTf..........,,,,,..TT",
   "TT.ff.....YYYYYYYYYYVVVVVV....sssssss,,,,,ssss..................ccccTT..................TT",
-  "TT.ff.TT...YYYYYY....VVVVVV...ssss..,,,,,,,,TTTTTTff..TTTTTTTT.cccccTTTTTT..ff....ffTTTTTT",
+  "TT.ff.TT...YYYYYY....VVVVV....ssss..,,,,,,,,TTTTTTff..TTTTTTTT.cccccTTTTTT..ff....ffTTTTTT",
   "TT.fffTT......................ssss.,,,,,,,,,TTTTTT.f..TTTTTTTT.cccc.TTTTTT...f.....fTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTsssnTTTTTTTTTTTTTTTTTTTTTTTTTTTTnccccnTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTsssnTTTTTTTTTTTTTTTTTTTTTTTTTTTTnccccnTTTTTTTTTTTTTTTTTTTTTT"
@@ -78,7 +78,13 @@
   {"what": "round bush", "x": 72, "y": 18},
   {"what": "cone bush", "x": 59, "y": 5},
   {"what": "round bush", "x": 52, "y": 20},
-  {"what": "round bush", "x": 43, "y": 4}
+  {"what": "round bush", "x": 43, "y": 4},
+  {"what": "easel", "x": 80, "y": 18},
+  {"what": "easel", "x": 26, "y": 19},
+  {"what": "easel", "x": 29, "y": 19},
+  {"what": "easel", "x": 11, "y": 11},
+  {"what": "easel", "x": 49, "y": 9},
+  {"what": "easel", "x": 30, "y": 9}
  ],
  "signs": [
   {"x": 78, "y": 5, "board": "sign", "name": "route-6-sign"},
@@ -133,11 +139,19 @@
   "fisherman": [43, 9],
   "ambush-bush-east": [76, 12],
   "ambush-bush-middle": [53, 9],
-  "ambush-bush-west": [8, 18]
+  "ambush-bush-west": [8, 18],
+  "heal-ball": [61, 19],
+  "x-sp-def": [19, 20],
+  "pp-up": [12, 9],
+  "tiny-mushroom": [4, 18],
+  "silver-powder": [1, 6],
+  "artist-mona": [27, 20],
+  "artist-paolo": [28, 20]
  },
  "areas": {
   "bridge": [57, 11, 59, 14],
   "day-care-yard": [33, 10, 36, 13],
-  "chateau-court": [17, 12, 27, 13]
+  "chateau-court": [17, 12, 27, 13],
+  "choke-flute": [57, 12, 59, 12]
  }
 }

@@ -29,7 +29,7 @@
   {"what": "broken wall", "x": 27, "y": 5},
   {"what": "boulder", "x": 11, "y": 14},
   {"what": "boulder", "x": 19, "y": 12},
-  {"what": "stump of a pillar", "x": 8, "y": 6},
+  {"what": "stump of a pillar", "x": 6, "y": 6},
   {"what": "stump of a pillar", "x": 20, "y": 6},
   {"what": "boulder", "x": 7, "y": 5},
   {"what": "boulder", "x": 22, "y": 4},
@@ -59,8 +59,8 @@
  "people": [
   {"x": 28, "y": 14, "who": "SINNOH_ACE_TRAINER_M", "faces": "left"}
  ],
- "areas": {"rival-trigger": [15, 10, 15, 16]},
- "marks": {"pp-up": [1, 16], "garchompite": [1, 7], "zinc": [30, 4], "max-elixir": [19, 4], "quick-ball": [29, 14], "hidden-revive": [7, 5], "hidden-pretty-wing": [22, 4], "fairy-tale-girl-corinne": [6, 15], "hex-maniac-raziah": [26, 6], "ranger-healer": [28, 14], "rival-stands": [18, 14], "rival-comes-from": [21, 14], "ambush-1": [25, 16], "ambush-2": [4, 10]},
+ "areas": {"hop-back-west": [11, 6, 11, 7], "rival-trigger": [15, 10, 15, 16]},
+ "marks": {"choke-ledge": [9, 16], "pp-up": [1, 16], "garchompite": [1, 7], "zinc": [30, 4], "max-elixir": [19, 4], "quick-ball": [29, 14], "hidden-revive": [7, 5], "hidden-pretty-wing": [22, 4], "fairy-tale-girl-corinne": [6, 15], "hex-maniac-raziah": [26, 6], "ranger-healer": [28, 14], "rival-stands": [18, 14], "rival-comes-from": [21, 14], "ambush-1": [25, 16], "ambush-2": [4, 10]},
  "plan": [
   "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
   "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
@@ -68,8 +68,8 @@
   "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
   "....,,,...mmmmmmmmm.............",
   "..........mmmmmmmmm.............",
-  "..........,,,,..,,,,...f........",
-  ".....,....,,,,.,,,,....f........",
+  "..........<,,,..,,,,...f........",
+  ".....,....<,,,.,,,,....f........",
   ".....,mmmmmmmmmmmmmmmmmmSSmmmmmm",
   "...,,,mmmmmmmmmmmmmmmmmmSSmmmmmm",
   "n..,,,mm.....####.......11mmmmmm",

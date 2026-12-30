@@ -68,5 +68,11 @@
   {"x": 23, "y": 17, "who": "LASS", "faces": "left"}
  ],
  "areas": {"gates-west-line": [7, 10, 11, 10], "gates-east-line": [16, 10, 20, 10], "platform": [0, 6, 27, 8]},
- "marks": {"gate-1": [8, 10], "gate-2": [10, 10], "gate-3": [17, 10], "gate-4": [19, 10], "conductor": [13, 6], "before-the-gates": [8, 11], "gatekeeper": [6, 11], "sycamore": [13, 17], "sina": [12, 17], "dexio": [15, 17], "player-stop": [14, 18], "nix": [22, 15], "eris": [24, 15], "sedna": [23, 16], "gang-player": [23, 18], "emma": [20, 17]}
+ "marks": {
+  "gate-1": [8, 10], "gate-2": [10, 10], "gate-3": [17, 10], "gate-4": [19, 10], "conductor": [13, 6], "before-the-gates": [8, 11], "gatekeeper": [6, 11], "sycamore": [13, 17], "sina": [12, 17], "dexio": [15, 17], "player-stop": [14, 18], "nix": [22, 15], "eris": [24, 15], "sedna": [23, 16], "gang-player": [23, 18], "emma": [20, 17],
+  "choke-league-1": [8, 10],
+  "choke-league-2": [10, 10],
+  "choke-league-3": [17, 10],
+  "choke-league-4": [19, 10]
+ }
 }

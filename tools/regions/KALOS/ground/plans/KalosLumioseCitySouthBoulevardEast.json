@@ -17,10 +17,10 @@
   "######frrrr######################.ffff.####.ffff.#####################rrrr##########",
   "######frrrr######################n....n####n....n#####################rrrr########fn",
   "#######rrrr######################nffffn####nffffn###########rrrrrrrrrrrrrr########fn",
-  "###rrrrrrrrrrrrrrrrrrrrrrrrrrrrr#......#rr#......rrrrrrrrrrrrrrrrrrrrrrrrr########nn",
+  "###rrrrrrrrrrrrrrrrrrrrrrrrrrrrr#......#rr#......rrrrrrrrrrrrrrrrrrrrrrrrr##======nn",
   "###rrrrrrffnnffrrrrrr.ffnnff.rrr#======#rr#======rffnnffrrrrr.ffnnff.rrrrr########nn",
   "###rrrrrrrrrrrrrrrrrr.ffnnff.rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.ffnnff.rrrrr########fn",
-  "#################rrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqq#######rrrrrrrrrrrrrr########fn",
+  "#################rrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqq#######rrrrrrrrrrrrrr####====fn",
   "################################rrrrrrrrrrqqqqqqqqqqqqqq############################",
   "#########################################qqqqqqqqqqqqqqqq###########################",
   "########################################qq.nn.qqqqqq.nn.qq##########################",
@@ -453,13 +453,8 @@
   },
   {
    "what": "plane tree",
-   "x": 75,
-   "y": 14
-  },
-  {
-   "what": "plane tree",
-   "x": 79,
-   "y": 14
+   "x": 80,
+   "y": 10
   },
   {
    "what": "plane tree",
@@ -556,7 +551,8 @@
    "what": "planter pink",
    "x": 23,
    "y": 11
-  }
+  },
+  {"what": "cab", "x": 18, "y": 18}
  ],
  "signs": [
   {"x": 23, "y": 24, "board": "sign", "name": "center-sign"},
@@ -603,13 +599,16 @@
   "vert-obelisk": [48, 22],
   "sina": [61, 25],
   "dexio": [63, 25],
-  "arrival-from-route-4": [62, 24]
+  "arrival-from-route-4": [62, 24],
+  "cab-stand": [20, 19],
+  "gogoat-stand": [79, 15]
  },
  "areas": {
   "way-to-vernal-avenue": [7, 1, 10, 2],
   "way-to-jaune-plaza": [70, 1, 73, 2],
   "way-to-the-west": [1, 12, 1, 16],
   "vert-plaza": [40, 16, 57, 26],
-  "lab-garden": [39, 10, 42, 13]
+  "lab-garden": [39, 10, 42, 13],
+  "choke-plant": [70, 1, 73, 1]
  }
 }

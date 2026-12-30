@@ -200,6 +200,8 @@
   {"x": 23, "y": 18, "board": "wooden sign", "name": "causeway-sign"}
  ],
  "marks": {
+  "choke-korrina": [52, 27],
+  "choke-tower": [43, 28],
   "hidden-x-sp-atk": [50, 26],
   "hiker-by-the-town-sign": [25, 42],
   "hiker-by-the-causeway-sign": [22, 19],

@@ -12,6 +12,8 @@
   {"what": "commonest tile", "why": "open snow is one tile; Snowpoint City breaks the same lines"}
  ],
  "things": {
+  "west bank": {"ids": [[184]], "solid": [[0]]},
+  "east bank": {"ids": [[186]], "solid": [[0]]},
   "pale stone": {"ids": [[632, 635], [560, 566], [568, 573]], "solid": [[0, 0], [1, 1], [1, 1]]},
   "fence of four": {"ids": [[576, 577, 577, 578]], "solid": [[1, 1, 1, 1]]},
   "fence of six": {"ids": [[576, 577, 577, 577, 577, 578]], "solid": [[1, 1, 1, 1, 1, 1]]},
@@ -83,6 +85,12 @@
   {"side": "left", "from": 18, "to": 21}
  ],
  "stamps": [
+  {"what": "west bank", "x": 44, "y": 32},
+  {"what": "west bank", "x": 45, "y": 33},
+  {"what": "east bank", "x": 51, "y": 33},
+  {"what": "west bank", "x": 46, "y": 34},
+  {"what": "east bank", "x": 50, "y": 34},
+  {"what": "snow rock", "x": 2, "y": 18},
   {"what": "frozen fall", "x": 31, "y": 3},
   {"what": "curtain of ice", "x": 22, "y": 11},
   {"what": "narrow curtain of ice", "x": 34, "y": 11},
@@ -135,7 +143,7 @@
   {"what": "snowy tree", "x": 30, "y": 7}
  ],
  "people": [
-  {"x": 3, "y": 20, "who": "BLACK_BELT", "faces": "right"},
+  {"x": 2, "y": 20, "who": "BLACK_BELT", "faces": "right"},
   {"x": 43, "y": 33, "who": "LITTLE_GIRL", "faces": "right"},
   {"x": 43, "y": 22, "who": "WOMAN_2", "faces": "left"},
   {"x": 20, "y": 13, "who": "BOY_1", "faces": "up"},
@@ -157,12 +165,13 @@
   {"x": 52, "y": 26, "board": "sign", "name": "photo-spot-sign"}
  ],
  "marks": {
+  "choke-fetch": [30, 18],
   "full-restore": [9, 36],
   "hidden-full-heal": [17, 14],
   "hidden-icy-rock": [28, 9],
   "hidden-x-sp-atk": [17, 9],
   "gym-guard": [30, 18],
-  "west-guard": [3, 20],
+  "west-guard": [2, 20],
   "girl-with-gracidea": [43, 33],
   "warm-coat-woman": [43, 22],
   "boy-at-the-ice": [20, 13],
@@ -173,7 +182,8 @@
   "ring-of-stones": [30, 23]
  },
  "areas": {
-  "west-gate": [2, 18, 2, 21],
+  "choke-wulfric": [2, 19, 2, 21],
+  "west-gate": [2, 19, 2, 21],
   "ring": [24, 21, 36, 25],
   "south-gate": [28, 41, 31, 41],
   "east-gate": [57, 20, 57, 23]

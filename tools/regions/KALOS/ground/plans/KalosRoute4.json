@@ -266,7 +266,11 @@
   "net-ball": [7, 13],
   "before-the-gate": [22, 7],
   "fountain": [21, 36],
-  "golden-statue": [21, 18]
+  "golden-statue": [21, 18],
+  "hidden-honey-1": [9, 38],
+  "hidden-honey-2": [24, 26],
+  "hidden-honey-3": [8, 14],
+  "hidden-super-potion": [37, 9]
  },
  "areas": {
   "from-santalune": [20, 59, 23, 59],

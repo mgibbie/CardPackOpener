@@ -67,5 +67,8 @@
   "old-rod-man": [4, 8],
   "tunnel-child": [13, 7],
   "deep-visitor": [24, 5]
+ },
+ "areas": {
+  "choke-fossil": [2, 13, 3, 13]
  }
 }

@@ -5,9 +5,9 @@
  "sheet": ["hoenn", "KalosCity"],
  "plan": [
   "TTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTssssTTTTTT........TTTT....TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTssssTTTTTT........TTTT....TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTsss.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTsss.TTTTTT........TTTT....TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTsss.TTTTTT........TTTT....TTTTTTTTTTTTTT",
   "TT..TTTT...ssss...TTTT........TTTT........TTTTTTTTTT",
   "TT..TTTT...sss....TTTT........TTTT........TTTTTTTTTT",
   "TTTTYYYY..sss..............................YYYTTTTTT",
@@ -107,7 +107,8 @@
   {"what": "street lamp", "x": 30, "y": 39},
   {"what": "round bush", "x": 45, "y": 39},
   {"what": "planter white", "x": 42, "y": 9},
-  {"what": "cone bush", "x": 9, "y": 15}
+  {"what": "cone bush", "x": 9, "y": 15},
+  {"what": "cone bush", "x": 15, "y": 1}
  ],
  "signs": [
   {"x": 25, "y": 40, "board": "town sign", "name": "city-sign"},
@@ -150,7 +151,7 @@
   "flowerpot-super-potion": [40, 26],
   "chair-great-ball": [39, 24]
  },
- "areas": {"north-gate": [12, 2, 15, 2], "south-gate": [26, 41, 29, 41], "east-gate": [48, 20, 48, 23], "square": [16, 11, 35, 27]},
+ "areas": {"north-gate": [12, 2, 14, 2], "south-gate": [26, 41, 29, 41], "east-gate": [48, 20, 48, 23], "square": [16, 11, 35, 27], "choke-viola": [12, 2, 14, 2]},
  "reasons": [
   {"what": "open share", "why": "a city of wide squares"},
   {"what": "way, width", "why": "the round square is the middle of the city"}

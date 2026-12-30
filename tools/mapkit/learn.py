@@ -72,6 +72,14 @@ def stray(board, x, y, tile):
     return bool(y) and tile in below.values() and below.get(board.at(x, y - 1)) != tile
 
 
+def bare(board, x, y, tile, ruled):
+    """open water where the letter's own rule draws the bank: a shore must not lose a piece of its rim to fit its neighbours"""
+    rule = board.sheet.letters.get(board.g[y][x], {})
+    if 'coast' not in rule or 'blob' not in rule or tile != rule['blob'][4]:
+        return False
+    return ruled != tile and ruled in rule['blob'] + list(rule.get('inner', {}).values())
+
+
 class Learned:
     def __init__(self, table, pairs=None):
         self.table, self.pairs = table, pairs
@@ -119,7 +127,7 @@ class Learned:
                 if now < MEND:
                     continue
                 best = min(((cost(x, y, i), k, i) for k, i in enumerate(sheet.tiles_of(board.g[y][x]))
-                            if not stray(board, x, y, i)), default=None)
+                            if not stray(board, x, y, i) and not bare(board, x, y, i, grid[y][x])), default=None)
                 if best and best[0] <= now - MEND:
                     out[y][x] = best[2]
 

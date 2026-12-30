@@ -203,6 +203,10 @@
   "yache-berry": [6, 20]
  },
  "areas": {
+  "choke-friends": [40, 7, 40, 8],
+  "trevor-stops": [25, 7, 25, 8],
+  "tierno-stops": [32, 7, 32, 8],
+  "shauna-stops": [40, 7, 40, 8],
   "bridge": [18, 7, 48, 8]
  }
 }

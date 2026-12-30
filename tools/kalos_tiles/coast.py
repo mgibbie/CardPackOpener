@@ -4,6 +4,7 @@ from city_houses import gate_house
 from canvas import Canvas
 from grounds import fence, gravel, gravel_colours, letter, paved, rock_boulder
 from houses import shop
+from small_things import fishing_boat, rowing_boat, spikes
 from seaside import aquarium, BIKE, bluff_house, cliff_house, laboratory, sea_hotel, white_rail
 from street import FLOWER_COLOURS
 from town import GLASS, INK, pictures, props, WOOD
@@ -68,6 +69,12 @@ def make(general):
         s.thing(name, [Layer(paint(across), 'floor')], 0, open_=((0, 0),), grounds=('asphalt',))
     props(s, streets, ('street lamp', 'bench', 'parasol table', 'flower tub', 'town sign'))
     rock_boulder(s)
+    s.grounds['sea'], s.grounds['stone'] = [0x41C6, 0x41C7, 0x41C7, 0x41C6], [0x3084, 0x308B, 0x309A, 0x309B]          # General's, 368 and 113
+    s.thing('fishing boat', [Layer(fishing_boat(), 'sea')], 1, grounds=('sea',))
+    s.thing('rowing boat', [Layer(rowing_boat(), 'sea')], 0, grounds=('sea',))
+    for name, other in (('pointed rock', False), ('pointed rock 2', True)):
+        s.thing(name, [Layer(spikes(other), 'g3')], 0, grounds=('stone',))
+        s.things[name]['on'] = 'm'
     return s, ('Ambrette and Cyllage: white houses under blue tiles, houses cut into the cliff (their backs go against a rock wall), aquarium, fossil laboratory, '
-               'sea hotel, bicycle shop; soft grey slabs (#), asphalt (r) with painted dashes, tan earth (q), white rail (=), a pale gravel road (g). A thing by its plain name stands on '
+               'sea hotel, bicycle shop; soft grey slabs (#), asphalt (r) with painted dashes, tan earth (q), white rail (=), a pale gravel road (g); a fishing boat and a rowing boat for the open sea (w), pointed rock (two kinds, solid) for the flat rock (m). A thing by its plain name stands on '
                'the lawn, or on the first ground it has; "x on asphalt", "x on earth".')

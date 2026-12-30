@@ -499,7 +499,7 @@ In a plan: `["hoenn", "KalosCafe", "Building"]`.
 ### Geosenge Town
 - **KalosGeosengeTown** town 45x34, KalosWood: three great stones at the end of the only street
   - down: KalosRoute10, 20-23 in pale gravel, offset 6
-  - right: KalosRoute11, 12-15 in pale gravel, offset -6
+  - right: KalosRoute11, 12-14 in pale gravel, offset -6
   - doors: `pokemon-center-door` to KalosGeosengeTown_PokemonCenter `mat`; `hotel-marine-snow-door` to KalosGeosengeTown_HotelMarineSnow `mat`; `west-cabin-door` to KalosGeosengeTown_WestCabin `mat`; `stone-house-door` to KalosGeosengeTown_StoneHouse `mat`; `south-house-door` to KalosGeosengeTown_SouthHouse `mat`; `stone-door` to KalosFlareHQ_Entrance `mat`
 - **KalosGeosengeTown_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosGeosengeTown `pokemon-center-door`
@@ -516,7 +516,7 @@ In a plan: `["hoenn", "KalosCafe", "Building"]`.
 
 ### Route 11
 - **KalosRoute11** route 45x40, KalosHills: ledges down a dry hill, sun on the cave's mirrors above
-  - left: KalosGeosengeTown, 18-21 in pale gravel, offset 6
+  - left: KalosGeosengeTown, 18-20 in pale gravel, offset 6
   - doors: `cave-mouth` to KalosReflectionCave_1F `south-mouth`; `slope-mouth` to KalosReflectionCave_B1F `slope-mouth`
 
 ### Reflection Cave

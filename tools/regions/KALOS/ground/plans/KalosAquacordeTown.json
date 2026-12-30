@@ -108,7 +108,7 @@
   "child-on-the-square": [18, 12],
   "man-at-the-gate": [23, 22]
  },
- "areas": {"cafe": [5, 17, 11, 21]},
+ "areas": {"cafe": [5, 17, 11, 21], "choke-starter": [14, 2, 16, 2]},
  "people": [
   {"x": 14, "y": 18, "who": "MAN_3", "faces": "right"},
   {"x": 8, "y": 17, "who": "GIRL_1", "faces": "left"},

@@ -164,7 +164,14 @@
   "butler": [23, 30],
   "shauna": [21, 14],
   "fishing": [12, 14],
-  "fireworks": [22, 20]
+  "fireworks": [22, 20],
+  "hm01": [5, 35],
+  "super-potion": [9, 33],
+  "guard-spec": [13, 20],
+  "antidote": [37, 18],
+  "hidden-x-sp-atk": [7, 31],
+  "hidden-pretty-wing": [30, 22],
+  "hidden-rare-candy": [23, 28]
  },
  "areas": {
   "maze-north-west": [4, 15, 16, 23],

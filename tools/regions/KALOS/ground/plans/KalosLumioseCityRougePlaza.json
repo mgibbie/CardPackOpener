@@ -396,7 +396,7 @@
   {"x": 17, "y": 26, "who": "OLD_MAN", "faces": "up"}
  ],
  "marks": {
-  "guard-of-route-14": [18, 9],
+  "guard-of-route-14": [18, 7],
   "boy-at-the-obelisk": [15, 13],
   "guest-of-the-sushi": [5, 26],
   "man-in-the-lane": [25, 24],
@@ -405,7 +405,9 @@
   "boy": [30, 13],
   "man-at-the-pool": [17, 26],
   "rouge-obelisk": [17, 16],
-  "looker": [30, 26]
+  "looker": [30, 26],
+  "choke-clemont": [18, 7],
+  "guard-of-route-14-aside": [18, 9]
  },
  "areas": {
   "way-to-north-boulevard-west": [0, 12, 1, 16],

@@ -454,7 +454,8 @@
    "what": "plane tree",
    "x": 26,
    "y": 11
-  }
+  },
+  {"what": "cab", "x": 12, "y": 20}
  ],
  "signs": [
   {"x": 3, "y": 14, "board": "sign", "name": "station-sign"},
@@ -498,7 +499,10 @@
   "gang-3": [10, 15],
   "museum-ticket": [36, 12],
   "west-alley-end": [14, 3],
-  "east-alley-end": [48, 3]
+  "east-alley-end": [48, 3],
+  "cab-stand": [14, 21],
+  "second-trainer-of-the-west-alley": [14, 8],
+  "second-trainer-of-the-east-alley": [47, 8]
  },
  "areas": {
   "way-to-rouge-plaza": [63, 12, 64, 16],

@@ -129,6 +129,9 @@ def own(things, tiles):
         for key in ('solid', 'elevation'):
             if t.get(key) and [len(r) for r in t[key]] != [len(r) for r in ids]:
                 raise wrong('"%s" has other rows than "ids"' % key)
+        for e in (e for r in t.get('elevation') or [] for e in r):
+            if e is not None and e not in range(16):
+                raise wrong('an elevation is 0 to 15 or null, not %s' % (e,))
         for d in t.get('doors') or [t[k] for k in ('door', 'warp') if t.get(k)]:
             if not (0 <= d[0] < len(ids[0]) and 0 <= d[1] < len(ids)):
                 raise wrong('the door %s is not on it' % (d,))

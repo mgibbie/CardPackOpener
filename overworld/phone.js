@@ -239,7 +239,7 @@ export function ringFrom(c) {
 	const banner = `PHONE: ${c.name} is calling!`;
 	hud.textContent = banner;
 	dialog.open(say(`Ring ring... It's ${c.cls ? c.cls + ' ' : ''}${c.name}!\n\n` + incomingText(c)), () => {
-		if (hud.textContent === banner) hud.textContent = (world.current && world.current.map && world.current.map.name) || '';
+		if (hud.textContent === banner) hud.textContent = world.current?.map?.title || world.current?.map?.name || '';
 	});
 	return true;
 }

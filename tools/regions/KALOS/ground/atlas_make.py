@@ -427,7 +427,7 @@ join(CY, 'down', R8, 14, 16, 4)
 join(R8, 'down', AM, 30, 20, 4)
 join(CY, 'up', R10, 10, 30, 4)
 join(R10, 'up', GE, 14, 20, 4)
-join(GE, 'right', R11, 12, 18, 4)
+join(GE, 'right', R11, 12, 18, 3)
 
 # ------------------------------------------------------------------ E, F, G. Shalour, the bay, Coumarine, the badlands
 P = 'Shalour City'; SL = 'KalosShalourCity'

@@ -112,6 +112,7 @@ def check(m, kind='route', plan=None, notes=()):
         _in_a_wall(r, g)
         _in_no_doorway(r, g)
         _levels(r, g, plan)
+        _bridges(r, g)
         _rooms(r, g, plan)
         for piece in pieces(_mask(g, [(x, y) for y in range(g.h) for x in range(g.w) if plan.letters[y][x] in ',;' and g.walk[y, x] and g.kind[y, x] != 'tallgrass'])):
             if len(piece) > 2:             # one or two are the crown of a tree before the grass
@@ -269,6 +270,21 @@ def _in_a_wall(r, g):
         for p in g.things[k]:
             if not _open(g, p[0], p[1]):
                 r.fail(p[0], p[1], '%s stands in a wall, a tree or a house' % k)
+
+
+def _bridges(r, g):
+    """a bridge between two heights: on it one keeps the height one came with, so nobody gets off at a bank of another. Steps
+    (0) beside it would let one change; ground that only passes under it is for a plan's "reasons" to say"""
+    for piece in pieces((g.elevation == 15) & (g.walk | g.wet)):
+        banks = {}
+        for c in piece:
+            for x, y in g.beside(c):
+                if _open(g, x, y) and g.elevation[y, x] != 15:
+                    banks.setdefault(int(g.elevation[y, x]), (x, y))
+        land = sorted(set(banks) - {0, 1})
+        if len(land) > 1 and 0 not in banks:
+            r.fail(*piece[0], 'the bridge has banks of different heights (%s): nobody who steps on at one gets off at the other; level them, or put steps at one end. If the lower one is a way under it, say so in "reasons"'
+                   % ', '.join('%d at %d,%d' % (e, *banks[e]) for e in land))
 
 
 def _in_no_doorway(r, g):

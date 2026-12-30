@@ -185,7 +185,12 @@
   "boy-at-the-west-way": [7, 24],
   "castle-gate": [20, 7],
   "south-gate": [17, 38],
-  "west-way": [3, 23]
+  "west-way": [3, 23],
+  "star-piece": [21, 40],
+  "ether": [9, 40],
+  "potion": [3, 27],
+  "x-attack": [8, 32],
+  "hidden-antidote": [24, 18]
  },
  "areas": {
   "square": [15, 16, 28, 23],

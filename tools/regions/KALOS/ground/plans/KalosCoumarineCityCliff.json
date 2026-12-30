@@ -72,7 +72,6 @@
   {"x": 8, "y": 12, "who": "WOMAN_2", "faces": "left"},
   {"x": 29, "y": 21, "who": "GIRL_1", "faces": "left"},
   {"x": 15, "y": 31, "who": "GENTLEMAN", "faces": "up"},
-  {"x": 35, "y": 32, "who": "HIKER", "faces": "right"},
   {"x": 18, "y": 12, "who": "OLD_MAN", "faces": "right"},
   {"x": 39, "y": 18, "who": "LITTLE_GIRL", "faces": "down"},
   {"x": 6, "y": 28, "who": "CAMERAMAN", "faces": "up"}
@@ -88,11 +87,12 @@
   {"x": 7, "y": 18, "board": "sign", "name": "bay-view-sign"}
  ],
  "marks": {
+  "choke-ramos": [39, 30],
   "tierno": [9, 19],
   "woman-at-the-rail": [8, 12],
   "girl-on-the-steps": [29, 21],
   "traveller": [15, 31],
-  "hiker-by-the-gate": [35, 32],
+  "hiker-by-the-gate": [39, 30],
   "gardener": [18, 12],
   "child-with-budew": [39, 18],
   "rail-watcher": [6, 28],
@@ -101,8 +101,6 @@
   "rival-waits": [25, 17],
   "rival-comes": [25, 20],
   "lysandre-call": [25, 16],
-  "badge-gate-1": [35, 31],
-  "badge-gate-2": [35, 32],
   "monorail": [3, 25]
  },
  "areas": {

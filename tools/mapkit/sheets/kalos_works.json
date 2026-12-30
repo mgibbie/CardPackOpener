@@ -1,12 +1,15 @@
 {
 "set": "gTileset_KalosWorks",
 "game": "emerald",
-"notes": "Laverre's ball factory: hall, round tanks painted as balls, green gate (walked through in its middle two tiles; \"on road\" lets the gravel road (s), four wide, through) and green iron fence (=). The power plant of Route 13: the same hall in the desert's colours and panels for the sun, \"x on sand\" too. The village in the far wood: three huts patched from scrap (no doors that open), crates, yellow (Y) and lilac (V) flowers as tall grass.",
+"notes": "Laverre's ball factory: hall, round tanks painted as balls, green gate (walked through in its middle two tiles; \"on road\" lets the gravel road (s), four wide, through) and green iron fence (=). The power plant of Route 13: the same hall in the desert's colours and panels for the sun, \"x on sand\" too. The village in the far wood: three huts patched from scrap (no doors that open), crates, yellow (Y) and lilac (V) flowers as tall grass, a green bin, a tyre that hangs on a tree. Colour \"badland\": the sand in red; there every thing is \"x on red sand\", with a steel fence (I), thick pipes (%: straight, bent, forked, a ring where one ends at a wall) and a pipe over a road three wide.",
+"colours": {"badland": {"1": {"blob": [790, 791, 792, 793, 794, 795, 796, 797, 798], "joins": "bCmsSI%"}, "s": {"joins": "bCm1SI%"}, "C": {"rock": {"flat": 113, "outer": [814, 815, 816, 817, 113, 818, 819, 145, 820], "inner": [799, 800, 801, 802, 803, 804, 805, 806, 807], "joint": {"tl": 808, "tr": 809, "bl": 810, "br": 811}, "tall": {"top": 806, "middle": 812, "foot": 813}, "against": {"bs": [814, 815, 816, 817, 113, 818, 819, 145, 820], "p": [152, 153, 154, 160, 113, 162, 168, 121, 170], "w": [370, 379, 372, 378, 113, 380, 386, 121, 388], "~": [350, 815, 351, 358, 113, 359, 366, 121, 367]}}}, "S": {"pair": [821, 822]}, "o": {"stands": {".": 224, ",": 224, "f": 224, "s": 226, "b": 226, "m": 225, "1": 823}}}},
 "letters": {
   "=": {"name": "green iron fence", "solid": true, "mask": {"": 512, "N": 513, "E": 514, "NE": 515, "S": 512, "NS": 516, "ES": 514, "NES": 515, "W": 517, "NW": 518, "EW": 519, "NEW": 520, "SW": 517, "NSW": 518, "ESW": 521, "NESW": 520}},
   "s": {"name": "pale gravel road", "blob": [522, 523, 524, 525, 526, 527, 528, 529, 530], "joins": "bC"},
   "Y": {"name": "yellow flowers, as tall grass", "fill": [531]},
-  "V": {"name": "lilac flowers, as tall grass", "fill": [532]}
+  "V": {"name": "lilac flowers, as tall grass", "fill": [532]},
+  "I": {"name": "steel fence on red sand", "solid": true, "mask": {"": 867, "N": 868, "E": 869, "NE": 870, "S": 867, "NS": 871, "ES": 869, "NES": 870, "W": 872, "NW": 873, "EW": 874, "NEW": 875, "SW": 872, "NSW": 873, "ESW": 876, "NESW": 875}},
+  "%": {"name": "thick pipe on red sand", "solid": true, "mask": {"": 877, "N": 878, "E": 879, "NE": 880, "S": 877, "NS": 881, "ES": 882, "NES": 883, "W": 884, "NW": 885, "EW": 886, "NEW": 887, "SW": 888, "NSW": 889, "ESW": 890, "NESW": 891}}
 },
 "things": {
   "kalos gate house": {"ids": [[533, 534, 534, 534, 535], [536, 537, 538, 539, 540], [541, 542, 543, 544, 545], [546, 547, 548, 549, 550]], "solid": [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "over": [[1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "door": [2, 3]},
@@ -29,6 +32,17 @@
   "bench on sand": {"ids": [[784, 785]], "solid": [[1, 1]], "over": [[0, 0]], "on": 1},
   "town sign": {"ids": [[786]], "solid": [[1]], "over": [[0]], "on": 1},
   "town sign on sand": {"ids": [[787]], "solid": [[1]], "over": [[0]], "on": 1},
-  "boulder on rock": {"ids": [[147, 148], [788, 789]], "solid": [[1, 1], [1, 1]], "on": "m"}
+  "boulder on rock": {"ids": [[147, 148], [788, 789]], "solid": [[1, 1], [1, 1]], "on": "m"},
+  "boulder on red sand": {"ids": [[823]], "solid": [[1]], "on": "s"},
+  "kalos gate house on red sand": {"ids": [[824, 825, 825, 825, 826], [827, 537, 538, 539, 828], [829, 542, 543, 544, 830], [831, 547, 548, 549, 832]], "solid": [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "over": [[1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "door": [2, 3]},
+  "power plant on red sand": {"ids": [[833, 834, 835, null, null, null, null, null, null, null], [836, 837, 838, null, 839, null, 839, null, 839, null], [840, 841, 842, 843, 844, 843, 844, 843, 844, 845], [846, 622, 622, 622, 622, 622, 622, 622, 622, 847], [848, 625, 626, 627, 628, 629, 630, 626, 631, 849], [850, 634, 635, 636, 637, 638, 639, 635, 640, 851], [852, 643, 643, 644, 645, 646, 647, 643, 643, 853], [854, 650, 650, 651, 652, 653, 654, 650, 650, 855]], "solid": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "over": [[1, 1, 1, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 0, 1, 0, 1, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "door": [4, 7]},
+  "sun panel on red sand": {"ids": [[856, 857, 858], [859, 860, 861]], "solid": [[0, 0, 0], [1, 1, 1]], "over": [[1, 1, 1], [0, 0, 0]]},
+  "street lamp on red sand": {"ids": [[862], [863]], "solid": [[0], [1]], "over": [[1], [0]], "on": 1},
+  "bench on red sand": {"ids": [[864, 865]], "solid": [[1, 1]], "over": [[0, 0]], "on": 1},
+  "town sign on red sand": {"ids": [[866]], "solid": [[1]], "over": [[0]], "on": 1},
+  "pipe over a road on red sand": {"ids": [[892, 893, 894, 893, 895], [896, null, null, null, 896], [897, null, null, null, 898]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [1, 0, 0, 0, 1]], "over": [[1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [0, 0, 0, 0, 0]]},
+  "pipe over a road": {"ids": [[892, 900, 901, 900, 895], [896, null, null, null, 896], [897, null, null, null, 898]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [1, 0, 0, 0, 1]], "over": [[1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [0, 0, 0, 0, 0]]},
+  "green bin": {"ids": [[906], [907]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "tyre on a tree": {"ids": [[908, 909, 910], [911, 912, 913], [914, 915, 916]], "solid": [[0, 0, 0], [0, 0, 0], [1, 1, 1]], "over": [[1, 1, 1], [1, 1, 1], [0, 0, 0]]}
 }
 }

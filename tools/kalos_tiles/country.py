@@ -329,3 +329,17 @@ def frost(colours):
         s = (x + y // 4 * 5) % 8, y % 4
         return light if s in ((1, 1), (3, 1), (2, 2)) else mid if s in ((6, 3), (5, 2), (7, 2)) else main
     return colour
+
+
+def swing():
+    """a frame of two posts and a bar, with a wide seat on two ropes in the middle; 48x32, of four pieces"""
+    c = Canvas(48, 32, BARK)
+    for x, k in zip(range(12, 16), 'KbBK'):
+        c.v_line(x, 0, 31, k)
+    for y, k in zip(range(1, 5), 'KNbK'):
+        c.h_line(16, 23, y, k)
+    c.v_line(20, 3, 26, 'K').v_line(21, 5, 25, 'N')
+    for y, k in zip(range(25, 30), 'KNbBK'):
+        c.h_line(18, 23, y, k)
+    c.v_line(17, 26, 28, 'K')
+    return c.mirror()

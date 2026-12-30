@@ -1,6 +1,6 @@
 {
  "name": "KalosFlareHQ_Basement",
- "about": "a black hall under the laboratories: red cables as thick as trees run from the walls to a great root, and something sleeps in it",
+ "about": "a black hall under the laboratories: cables as thick as trees drain two sleepers side by side, a dry white tree on the left (life) and a red cocoon in the great root on the right (death)",
  "kind": "hall",
  "sheet": [
   "hoenn",
@@ -11,17 +11,17 @@
   "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
   "kDDDDDDDDDDDDDDDDDDDDDDDDDDDDk",
   "kDDDDDDDDDDDDDDDDDDDDDDDDDDDDk",
-  "k_______~~~~______~~~~~~_____k",
-  "k_______~______________~_____k",
-  "k_______~_________~~~__~_____k",
-  "k_______~_~~________~__~~~~~~k",
-  "k_______~_~_________~________k",
-  "k~~~~~~~~_~_________~________k",
-  "k_________~_cccccc__~________k",
-  "k_________~cccccccc_~________k",
-  "k_________~cccccccc_~________k",
-  "kkk_______~cccccccc_~________k",
-  "kkk_______~__cccc___kkkkk____k",
+  "k____________________________k",
+  "k______________~~______~~____k",
+  "k______________~________~____k",
+  "k______________~________~~~~~k",
+  "k~~~~~~~______~~________~____k",
+  "k______~________________~____k",
+  "k______~_cccc_____cccc__~____k",
+  "k______~cccccc___cccccc_~____k",
+  "k______~cccccc___cccccc_~____k",
+  "kkk____~_cccc_____cccc__~____k",
+  "kkk____~____________kkkkk____k",
   "kDD____kkkk_________kkkkk____k",
   "kDD____kkkk_________DDDDD____k",
   "k______DDDD_________DDDDD____k",
@@ -40,9 +40,10 @@
   "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
  ],
  "stamps": [
+  {"what": "white tree", "x": 8, "y": 1, "name": "tree"},
   {
    "what": "root and the sleeper, red",
-   "x": 12,
+   "x": 17,
    "y": 1,
    "name": "root"
   },
@@ -109,8 +110,8 @@
   },
   {
    "what": "stool",
-   "x": 24,
-   "y": 10
+   "x": 25,
+   "y": 11
   },
   {
    "what": "stack of boxes",
@@ -235,6 +236,8 @@
   }
  ],
  "marks": {
+  "xerneas": [10, 9],
+  "yveltal": [19, 9],
   "admin-1": [
    16,
    25
@@ -251,12 +254,8 @@
    14,
    15
   ],
-  "legendary": [
-   14,
-   9
-  ],
   "player": [
-   14,
+   15,
    11
   ],
   "lysandre": [
@@ -264,7 +263,7 @@
    13
   ],
   "rival": [
-   13,
+   14,
    11
   ],
   "arrival": [
@@ -272,15 +271,17 @@
    24
   ],
   "weapon-panel": [
-   17,
-   9
+   15,
+   8
   ]
  },
  "areas": {
+  "to-xerneas": [8, 8, 13, 12],
+  "to-yveltal": [17, 8, 22, 12],
   "before-the-root": [
-   11,
+   14,
    8,
-   19,
+   16,
    13
   ],
   "hall-gate": [

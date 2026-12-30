@@ -6,6 +6,7 @@ from canvas import Canvas
 from city_houses import (corner_house, gate_house, hotel, obelisk, OBELISK_COLOURS, red_cafe, terrace)
 from grounds import fence, GOLD, LEAF
 from houses import CUP, HAT
+from small_things import cab, canal_mouth
 from street import FLOWER_COLOURS
 from town import BLUE, GLASS, GROUND_COLOURS, INK, ON, pavings, props, water, WOOD
 
@@ -88,6 +89,11 @@ def make(general):
     house('hotel', hotel(), 'night', (4, 11))
     for gem in ('green', 'blue', 'magenta', 'red', 'yellow'):
         s.thing('obelisk ' + gem, [Layer(obelisk(gem), 'obelisk')], 3, grounds=('brick',))
+    s.thing('cab', [Layer(cab(), 'cream')], 1, grounds=('paving', 'cobbles'))
+    s.grounds['water'] = s.meta[s.letters['c']['blob'][4] - 512][:4]
+    for end, east in (('west', False), ('east', True)):
+        s.thing('canal mouth ' + end, [Layer(canal_mouth(east), 'g0')], 0, grounds=('water',))
     return s, ('Lumiose, its streets: terraces of cream stone (they stand side by side, wall to wall), corner house, red cafe, hotel, gate house, five obelisks, '
                'plane trees; cream slabs (#), grey setts (r), brick (q), canal (c), iron railing (=). Houses stand on the slabs, the obelisks on brick; '
+               'a cab ("cab" on the slabs, "cab on cobbles"); a canal ends under a street with "canal mouth east" or "canal mouth west" on its two middle rows; '
                'the small things on the slabs by their plain name, or "x on cobbles", "x on brick". The tower, station and museum are in KalosLandmarks.')

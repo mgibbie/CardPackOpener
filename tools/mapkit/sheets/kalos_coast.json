@@ -1,7 +1,7 @@
 {
 "set": "gTileset_KalosCoast",
 "game": "emerald",
-"notes": "Ambrette and Cyllage: white houses under blue tiles, houses cut into the cliff (their backs go against a rock wall), aquarium, fossil laboratory, sea hotel, bicycle shop; soft grey slabs (#), asphalt (r) with painted dashes, tan earth (q), white rail (=), a pale gravel road (g). A thing by its plain name stands on the lawn, or on the first ground it has; \"x on asphalt\", \"x on earth\".",
+"notes": "Ambrette and Cyllage: white houses under blue tiles, houses cut into the cliff (their backs go against a rock wall), aquarium, fossil laboratory, sea hotel, bicycle shop; soft grey slabs (#), asphalt (r) with painted dashes, tan earth (q), white rail (=), a pale gravel road (g); a fishing boat and a rowing boat for the open sea (w), pointed rock (two kinds, solid) for the flat rock (m). A thing by its plain name stands on the lawn, or on the first ground it has; \"x on asphalt\", \"x on earth\".",
 "letters": {
   "#": {"name": "soft grey slabs", "blob": [512, 513, 514, 515, 516, 517, 518, 519, 520], "inner": {"tl": 521, "tr": 522, "bl": 523, "br": 524}, "thin": {"h": [525, 526, 527], "v": [528, 529, 530], "one": 531}},
   "r": {"name": "asphalt with a pale kerb", "blob": [532, 533, 534, 535, 536, 537, 538, 539, 540], "inner": {"tl": 541, "tr": 542, "bl": 543, "br": 544}, "thin": {"h": [545, 546, 547], "v": [548, 549, 550], "one": 551}},
@@ -50,6 +50,14 @@
   "town sign": {"ids": [[906]], "solid": [[1]], "over": [[0]], "on": 1},
   "town sign on asphalt": {"ids": [[907]], "solid": [[1]], "over": [[0]], "on": 1},
   "town sign on earth": {"ids": [[908]], "solid": [[1]], "over": [[0]], "on": 1},
-  "boulder on rock": {"ids": [[147, 148], [909, 910]], "solid": [[1, 1], [1, 1]], "on": "m"}
+  "boulder on rock": {"ids": [[147, 148], [909, 910]], "solid": [[1, 1], [1, 1]], "on": "m"},
+  "fishing boat": {"ids": [[911, 912], [913, 914]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]]},
+  "fishing boat on sea": {"ids": [[911, 912], [913, 914]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]]},
+  "rowing boat": {"ids": [[915, 916]], "solid": [[1, 1]], "over": [[0, 0]]},
+  "rowing boat on sea": {"ids": [[915, 916]], "solid": [[1, 1]], "over": [[0, 0]]},
+  "pointed rock": {"ids": [[917]], "solid": [[1]], "over": [[0]], "on": "m"},
+  "pointed rock on stone": {"ids": [[917]], "solid": [[1]], "over": [[0]], "on": "m"},
+  "pointed rock 2": {"ids": [[918]], "solid": [[1]], "over": [[0]], "on": "m"},
+  "pointed rock 2 on stone": {"ids": [[918]], "solid": [[1]], "over": [[0]], "on": "m"}
 }
 }
