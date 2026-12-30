@@ -275,6 +275,7 @@ export function repelWoreOff() {
 S.factoryStandalone = false;
 export function savePos() {
 	if (S.factoryStandalone) return; // the mini-game never persists position
+	if (S.visiting) return; // in a friend's world: your own place is the one you left (ow_pvp.js visitWorld)
 	if (window.__followTest) return; // the follower-test arena must never become your saved position
 	// `back` rides along because a few Crystal maps leave by a -1 "return to
 	// where you came from" warp (Pokecenter2F, the dept-store elevators, the Fast

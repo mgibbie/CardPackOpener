@@ -11,6 +11,7 @@ import { S } from './ow_state.js';
 import { B_OUTCOME_CAUGHT, B_OUTCOME_LOST, B_OUTCOME_RAN, B_OUTCOME_WON, stageKept } from './ow_story.js';
 import { addCaught, leadMon, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
+import { WILD_BASE } from './encounters_postgame.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { whiteOut } from './ow_places.js';
 import { dexMilestoneCheck, scriptLegendFor } from './ow_follower.js';
@@ -21,12 +22,12 @@ import { postgameLevel } from './ow_rings.js';
 
 // ---------- postgame level scaling ----------
 // JOHKANTO is the postgame region. Its roster is authored for a team that has
-// just won a League — Lv50-77 across the eight gym territories — but the cap now
+// just won a League — Lv50-78 along the way from gym to gym — but the cap now
 // runs to 255, so without this the whole region turns into a formality the moment
 // you out-level it, which is exactly the content the coverage work just filled.
 //
 // The scale is RELATIVE, not a flat "match the player": multiplying keeps the
-// gym-order ramp intact, so Brock's territory stays easier than Blue's at every
+// gym-order ramp intact, so the first stretch stays easier than the last at every
 // player level. And it only ever scales UP, capped by the level cap and by your
 // own lead — the region can meet you, never outrun you.
 const JOHKANTO_DESIGN_LEVEL = 60;   // the middle of the authored 50-77 band
@@ -61,16 +62,17 @@ function partyLead() { return Math.max(1, ...((S.party || []).filter(Boolean).ma
 // grass, is relentless in a way a route trainer every few screens is not.
 //
 // So the authored band maps onto a band under your lead, the same way the route
-// trainers' does, just lower. That keeps Brock's routes easier than Blue's at
-// every player level, and stacks the region into a readable ladder:
+// trainers' does, just lower. That keeps the first gym's routes easier than the
+// last one's at every player level, and stacks the region into a readable ladder:
 //
 //   wild  lead-20..-5   ·   route trainer  lead-12..-2
 //   gym   lead+1/+2     ·   elite  +2/+3   ·   champion  +3/+5
 //
 // 50 and 78 are the measured span of encounters_postgame.js, not a guess. The
-// three JohKanto maps with no postgame roster (Celadon, Pallet, Route 12) hold
-// authentic Crystal water tables down at Lv2 — those clamp to the bottom of the
-// band, which is right: nothing in the endgame region should be a Lv2 Goldeen.
+// waters with no postgame roster (Celadon, Pallet, Route 12...) and the two caves
+// that kept Crystal's names (Mt. Moon, Diglett's Cave) hold its own tables, down
+// at Lv2: those start at the level of the stretch their map is on (WILD_BASE), so
+// nothing in the endgame region is a Lv2 Goldeen, nor weaker than the map before.
 //
 // Never DOWN, and deliberately not clamped by the level cap. The cap is keyed on
 // badges in the three shared regions and says what you *should* be; your lead
@@ -80,8 +82,9 @@ const WILD_BAND = { lo: 50, hi: 78 };
 const WILD_UNDER_LEAD = { weakest: 20, strongest: 5 };
 export function wildEncounterLevel(level) {
 	if (inPostgame()) return postgameLevel(Math.floor(Math.random() * 3));
-	const region = scaledRegion();
-	if (!region) return level;   // guarded HERE, not at the call site
+	const base = WILD_BASE[world.current?.map?.id] || 0, region = scaledRegion();
+	if (!region && !base) return level;   // guarded HERE, not at the call site
+	level = Math.max(level, base);
 	const lead = partyLead();
 	if (lead <= JOHKANTO_DESIGN_LEVEL) return level;
 	const band = region === 'SINNOH' ? SINNOH_BANDS.wild : WILD_BAND;

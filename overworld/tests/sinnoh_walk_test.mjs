@@ -123,7 +123,7 @@ leg('veilstone', async w => {
 	await w.reload();
 });
 leg('pastoria', async w => {
-	await w.cannot('take ROUTE 210 past the PSYDUCK', { map: S('ROUTE210_NORTH') }, { limit: id => id !== S('ROUTE211_WEST') });   // the way round, by MT. CORONET, only leads to CELESTIC TOWN a badge early
+	await w.cannot('take ROUTE 210 past the PSYDUCK', { map: S('ROUTE210_NORTH') });   // (nor by the way round, MT. CORONET and CELESTIC TOWN: the WORKER on ROUTE 211 waits for WAKE)
 	await w.goes({ map: S('PASTORIA_CITY') }, 'by the lakefront and the hotel to PASTORIA CITY');
 	await w.goes({ map: S('PASTORIA_CITY'), x: 15, y: 28 }, 'BARRY before the GYM of PASTORIA');
 	await w.badge(5, S('PASTORIA_CITY_GYM'), 'EventScript_Leader', 'WAKE');

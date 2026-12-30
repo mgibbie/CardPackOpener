@@ -1,9 +1,14 @@
-// johkanto_wilds_test.mjs — JohKanto's wild encounters keep their territory ramp
-// at every player level.
+// johkanto_wilds_test.mjs — JohKanto's wild encounters keep their ramp at every
+// player level.
+//
+// The ramp follows the road (the owner, 2026-12-29: one fixed order, SABRINA,
+// JANINE, LT. SURGE, ERIKA, BROCK, MISTY, BLAINE, BLUE): a map's level is the
+// stretch it opens on (WILD_BASE), no longer the type its gym teaches. So the
+// lowest is ROUTE 6, on the first stretch, and BROCK's ROUTE 2 comes fifth.
 //
 // The old relative multiply had two faults. It CLAMPED AT YOUR LEAD, so once you
-// were strong every territory from Erika's up pinned flat to the same number and
-// the eight-territory ramp — the thing the entire postgame roster is organised
+// were strong everything from the middle up pinned flat to the same number and
+// the ramp — the thing the entire postgame roster is organised
 // around — disappeared exactly when the region was meant to be at its hardest. And
 // a wild mon at precisely your lead, on every step through the grass, is
 // relentless in a way a route trainer every few screens is not.
@@ -99,42 +104,48 @@ A(!/scalePostgameLevel/.test(mainSrc), 'and the old relative scaler is gone, not
 
 		const r = await page.evaluate(() => {
 			const ow = window.__ow, w = ow.world;
-			w.current = { ...(w.current || {}), map: { ...(w.current?.map || {}), id: 'MAP_JOHKANTO_ROUTE_2' } };
+			w.current = { ...(w.current || {}), map: { ...(w.current?.map || {}), id: 'MAP_JOHKANTO_ROUTE_6' } };
 			const f = ow.wildEncounterLevel;
+			const on = (id, l) => { w.current.map.id = id; return f(l); };
 			return {
 				inJK: ow.inJohKanto(),
-				brock: f(50), erika: f(64), blue: f(78), stray: f(2),
+				first: f(50), mid: f(64), last: f(78), stray: f(2),
+				// maps with POKeMON of their own from CRYSTAL (Lv2..35), each by the stretch it lies on
+				late: [['MAP_JOHKANTO_CELADON_CITY', 59], ['MAP_MOUNT_MOON', 62], ['MAP_DIGLETTS_CAVE', 62], ['MAP_JOHKANTO_PALLET_TOWN', 62], ['MAP_JOHKANTO_ROUTE_20', 70]]
+					.map(([id, base]) => ({ id, got: on(id, 2), want: on('MAP_JOHKANTO_ROUTE_6', base) })),
 				route: [ow.routeTrainerLevel(23), ow.routeTrainerLevel(38)],
 				gym: [ow.gymLevelFor(false), ow.gymLevelFor(true)],
 			};
 		});
 		A(r.inJK === true, 'standing in JohKanto');
 		// the bug: these used to pin flat at the lead
-		A(r.brock < r.erika && r.erika < r.blue,
-			"the eight-territory ramp survives — Brock's routes are still weaker than Blue's",
-			JSON.stringify({ brock: r.brock, erika: r.erika, blue: r.blue }));
-		A(r.brock >= 128 && r.blue <= 146, 'and all of it lands 5-20 under a Lv150 party', JSON.stringify(r));
-		A(r.blue < 150, 'nothing wild reaches your lead — the grass is not relentless', String(r.blue));
+		A(r.first < r.mid && r.mid < r.last,
+			'the ramp survives — the first stretch is still weaker than the last',
+			JSON.stringify({ first: r.first, mid: r.mid, last: r.last }));
+		A(r.first >= 128 && r.last <= 146, 'and all of it lands 5-20 under a Lv150 party', JSON.stringify(r));
+		A(r.last < 150, 'nothing wild reaches your lead — the grass is not relentless', String(r.last));
 		// Celadon/Pallet/Route 12 keep authentic Crystal water tables down at Lv2
 		A(r.stray >= 128, 'a Lv2 leftover from an unrostered map is lifted into the region, not left as a Lv2', String(r.stray));
+		A(r.late.every(x => x.got === x.want && x.got > r.stray), '...and to the level of its own stretch, not to the bottom of the region', JSON.stringify(r.late));
 
 		// the ladder: wilds sit under route trainers, which sit under the gyms
-		A(Math.max(r.brock, r.blue) <= Math.max(...r.route),
-			'wilds sit below the route trainers', JSON.stringify({ wild: [r.brock, r.blue], route: r.route }));
+		A(Math.max(r.first, r.last) <= Math.max(...r.route),
+			'wilds sit below the route trainers', JSON.stringify({ wild: [r.first, r.last], route: r.route }));
 		A(Math.max(...r.route) < r.gym[0], 'and the route trainers below the gym leaders', JSON.stringify({ route: r.route, gym: r.gym }));
 
 		// a real roll through the encounter module comes back in band
 		const rolled = await page.evaluate(() => {
 			const ow = window.__ow;
 			const got = [];
+			ow.world.current.map.id = 'MAP_JOHKANTO_ROUTE_6';
 			for (let i = 0; i < 300; i++) {
-				const p = ow.encounters.pick('MAP_JOHKANTO_ROUTE_2', 'land', 'day');
+				const p = ow.encounters.pick('MAP_JOHKANTO_ROUTE_6', 'land', 'day');
 				if (p) got.push(ow.wildEncounterLevel(p.level));
 			}
 			return { n: got.length, min: Math.min(...got), max: Math.max(...got) };
 		});
 		A(rolled.n > 0, 'the route still rolls encounters', JSON.stringify(rolled));
-		A(rolled.min >= 130 && rolled.max <= 145, '...and every one of them is in band', JSON.stringify(rolled));
+		A(rolled.min >= 130 && rolled.max <= 136, '...and every one of them is in the band of the first stretch (Lv50-58)', JSON.stringify(rolled));
 
 		// END TO END: the hook, not the function.
 		// This is the assertion that matters. The scaler existed, was exported and was
@@ -144,8 +155,8 @@ A(!/scalePostgameLevel/.test(mainSrc), 'and the old relative scaler is gone, not
 		// known encounter, start the real battle, and read the level off the foe.
 		const endToEnd = await page.evaluate(async () => {
 			const ow = window.__ow, w = ow.world;
-			w.current = { ...(w.current || {}), map: { ...(w.current?.map || {}), id: 'MAP_JOHKANTO_ROUTE_2' } };
-			ow.startWildBattle({ id: 'rattata', level: 50 });   // authored Brock-territory level
+			w.current = { ...(w.current || {}), map: { ...(w.current?.map || {}), id: 'MAP_JOHKANTO_ROUTE_6' } };
+			ow.startWildBattle({ id: 'rattata', level: 50 });   // authored first-stretch level
 			const t0 = Date.now();
 			while (!ow.battle.active && Date.now() - t0 < 15000) await new Promise(r => setTimeout(r, 50));
 			return { foe: ow.battle.active?.foe?.level ?? null };
@@ -165,13 +176,15 @@ A(!/scalePostgameLevel/.test(mainSrc), 'and the old relative scaler is gone, not
 		// on arrival, before you have outgrown it, the region plays as authored
 		const fresh = await page.evaluate(() => {
 			const ow = window.__ow, w = ow.world;
-			w.current = { ...(w.current || {}), map: { ...(w.current?.map || {}), id: 'MAP_JOHKANTO_ROUTE_2' } };
+			w.current = { ...(w.current || {}), map: { ...(w.current?.map || {}), id: 'MAP_JOHKANTO_ROUTE_6' } };
 			ow.party[0].level = 60;
-			const out = { brock: ow.wildEncounterLevel(50), blue: ow.wildEncounterLevel(78) };
+			const out = { first: ow.wildEncounterLevel(50), last: ow.wildEncounterLevel(78) };
+			w.current.map.id = 'MAP_MOUNT_MOON';
+			out.cave = ow.wildEncounterLevel(6);   // CRYSTAL's own ZUBAT
 			ow.party[0].level = 150;
 			return out;
 		});
-		A(fresh.brock === 50 && fresh.blue === 78,
+		A(fresh.first === 50 && fresh.last === 78 && fresh.cave === 62,
 			'a fresh League winner meets the roster exactly as authored — the scaler only ever lifts',
 			JSON.stringify(fresh));
 
