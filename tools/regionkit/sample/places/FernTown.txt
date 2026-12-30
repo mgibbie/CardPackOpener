@@ -15,7 +15,7 @@ place Fern Town            kind town
 	person OTTO keeper @12,2, faces left
 		before FERN BADGE: "I stand here so that nobody falls off the bridge."
 		after FERN BADGE: "A FERN BADGE! Then you know how to fall. Go on."
-	person little_boy @16,8, wanders 1
+	person little_boy @17,8, wanders 1
 		once: "I found this in the grass, and my pockets are full." ; give Great Ball
 		then: "Is it still round?"
 	person sinnoh_aroma_lady @6,14, faces down
