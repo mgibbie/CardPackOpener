@@ -3,7 +3,7 @@
 //   * every Unova map has its file, its layout and its sheet, under names of its own
 //   * cells name metatiles that exist; metatiles name tiles the sheet has room for
 //   * every warp and connection leads to an Unova map and to a warp that exists
-//   * from Humilau City you can walk, surf and climb to every map but the six that a script opens (listed below), and
+//   * from Humilau City you can walk, surf and climb to every map but the eleven that a script opens (listed below), and
 //     never out of Unova: nothing of the region is reachable before its boat is
 //   * diagonal stairs: each lands on floor (two squares across, one up or down), and its partner brings you back
 //   * in a browser, real keys: a stair in Opelucid City, down and up again; a side wall stops you
@@ -31,7 +31,7 @@ const mangle = name => name.replace('gTileset_', '').replace(/([a-z0-9])([A-Z])/
 // ===== 1. the data =====
 const index = J('map_index.json');
 const ids = Object.keys(index).filter(k => k.startsWith('MAP_UNOVA_'));
-A(ids.length === 282, `${ids.length} Unova maps are in the map index (282)`);
+A(ids.length === 290, `${ids.length} Unova maps are in the map index (290)`);
 A(ids.every(k => index[k].startsWith('Unova')) && !Object.entries(index).some(([k, v]) => !k.startsWith('MAP_UNOVA_') && /^Unova/.test(v)), 'each under a name of its own (MAP_UNOVA_* -> Unova*)');
 const maps = {}, missing = [], badLayout = [], badCell = [], badWarp = [], lifts = [], sheets = new Map();
 for (const id of ids) { const f = `maps/${index[id]}_map.json`; if (has(f)) maps[id] = J(f); else missing.push(f); }
@@ -68,7 +68,10 @@ A(lacking.length === 0 && maps.MAP_UNOVA_CASTELIA_CITY_NORTH, 'its towns are the
 // ===== 2. walked end to end =====
 // what only a script opens, by the source's own files:
 const SCRIPTED = ['SEASIDE_CAVE_B1F', 'SEASIDE_CAVE_B2F', 'SEASIDE_CAVE_CHAMBER',               // the bridge you pass under, boulders in pits
-	'CHAMPIONS_ROOM_ENTRANCE', 'CHAMPIONS_ROOM', 'HALL_OF_FAME'];                  // the League's own warps
+	'CHAMPIONS_ROOM_ENTRANCE', 'CHAMPIONS_ROOM', 'HALL_OF_FAME',                   // the League's own warps
+	// the legendaries' rooms (ours; walked in unova_legends_walk_test.mjs): two ways over a map's edge, and an island the
+	// boat goes to. (The three behind a door that a script lays count as open here, like every door that comes and goes.)
+	'PLEDGE_GROVE', 'ABUNDANT_SHRINE', 'LIBERTY_GARDEN', 'LIBERTY_LIGHTHOUSE', 'LIBERTY_CELLAR'];
 const seen = flood('MAP_UNOVA_HUMILAU_CITY', 9, 33);
 const cut = ids.filter(i => !seen.has(i)).map(i => i.slice(10)).sort();
 A(JSON.stringify(cut) === JSON.stringify([...SCRIPTED].sort()), `from Humilau City you reach ${ids.length - cut.length} of ${ids.length} maps; the rest wait for a script`, cut);

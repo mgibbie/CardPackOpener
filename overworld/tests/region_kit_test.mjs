@@ -177,7 +177,7 @@ async function outputs(sample) {
 	for (const t of new Set(tables)) { fs.mkdirSync(path.dirname(path.join(game, t)), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'overworld', t), path.join(game, t)); }
 	for (const d of ['maps', 'strings', 'layouts']) fs.mkdirSync(path.join(game, 'data', d), { recursive: true });
 	const dir = lay(nell), aim = async () => { const k = await compile(dir, {}); Object.assign(k.ctx, { engineDir: game, dataDir: path.join(game, 'data') }); return k; };
-	const refused = fn => { try { fn(); return ''; } catch (e) { return `${e.code} ${e.message}`; } }, index = () => Object.keys(JSON.parse(fs.readFileSync(path.join(game, 'data/map_index.json'), 'utf8'))).filter(k => /_TRIAL_/.test(k));
+	const refused = fn => { try { fn(); return ''; } catch (e) { return `${e.code} ${e.message}`; } }, index = () => Object.keys(JSON.parse(fs.readFileSync(path.join(game, 'data/map_index.json'), 'utf8'))).filter(k => /^MAP_TRIAL_/.test(k));
 	let w = refused(() => writeOut(sample, path.join(game, 'data'), []));
 	A(!/^R4/.test(w), 'a folder of its own may be anywhere', w);
 	Object.assign(sample.ctx, { engineDir: game, dataDir: path.join(game, 'data') });

@@ -275,6 +275,7 @@ export class Battle {
 		// skips every fresh-encounter roll (held item, Synchronize, intro)
 		const restore = opts?.restore || null;
 		const foe = restore ? restore.foe : buildMon(wildId, wildLevel, this.data);
+		if (foe && !restore && opts?.moves) foe.moves = opts.moves.map(id => makeMove(id, this.data));   // (a legendary with moves of its own)
 		if (foe && !restore && Math.random() < 0.15) {
 			foe.heldItem = Bag.WILD_HELD[Math.floor(Math.random() * Bag.WILD_HELD.length)];
 		}
@@ -629,7 +630,7 @@ export class Battle {
 			megaMine: a.party.map((m, i) => (m?.megaForm ? [i, m.megaForm] : null)).filter(Boolean),
 			terrain: a.terrain, fieldFx: a.fieldFx,
 			turnCount: a.turnCount || 0, lastMove: a.lastMove, runAttempts: a.runAttempts || 0,
-			safari: !!a.safari, noCatch: a.noCatch || undefined, noRun: a.noRun || undefined,
+			safari: !!a.safari, noCatch: a.noCatch || undefined, noRun: a.noRun || undefined, roamer: a.roamer || undefined,
 		};
 	}
 	// reapply the snapshot onto a freshly-built active. Switch-in abilities

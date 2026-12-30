@@ -198,6 +198,13 @@ export const LOCKED_WARPS = {
 	"UnovaIcirrusCitySouth": [
 		"4,13"
 	],
+	"UnovaMistraltonCave3F": [
+		"5,1"
+	],
+	"UnovaPinwheelForest": [
+		"15,5",
+		"16,5"
+	],
 	"UnovaStrangeHouse1F": [
 		"7,0",
 		"13,0",
@@ -205,6 +212,9 @@ export const LOCKED_WARPS = {
 	],
 	"UnovaUndellaTown": [
 		"11,7"
+	],
+	"UnovaVictoryRoadCave3F": [
+		"9,14"
 	],
 	"WillsRoom": [
 		"4,2",

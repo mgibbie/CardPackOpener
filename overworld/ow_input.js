@@ -28,7 +28,7 @@ import { sfx } from './sound.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { fossilManiacTalk, fossilPick, fossilUnderpassTalk, generatorTalk, lastOutdoor, museumCuratorTalk, museumPaintTalk, noteHealPoint, ruinsWordTalk, safariZoneOf } from './ow_places.js';
 import { gcMenu } from './ow_gamecorner.js';
-import { facePerson, legendaryHere, personAt, startLegendaryBattle } from './ow_follower.js';
+import { facePerson, legendariesHere, personAt, startLegendaryBattle } from './ow_follower.js';
 import { partnerNow } from './sinnoh_partners.js';
 import { openDaycare, openMoveShop, openNameRater, openTownMap } from './ow_music.js';
 import { DAYCARE_MAPS, DELETER_MAPS, MOM_SCRIPTS, NAMERATER_MAPS, ghostAt, momTalk, playerMenu } from './ow_menustate.js';
@@ -407,8 +407,9 @@ export function interact() {
 		return;
 	}
 	// a static legendary on the faced tile — walk up and challenge it
-	const leg = legendaryHere();
-	if (leg && fx === leg.x && fy === leg.y) { startLegendaryBattle(leg); return; }
+	// (a map may hold several: UNOVA's two dragons stand side by side)
+	const leg = legendariesHere().find(l => l.x === fx && l.y === fy);
+	if (leg) { startLegendaryBattle(leg); return; }
 	// a Silph Co shutter with no CARD KEY in the bag
 	if (silphDoorAt(fx, fy) && !Bag.count('cardkey')) {
 		dialog.open('A heavy security shutter bars the way.\nThe card reader blinks RED.\n\nIt wants a CARD KEY.');

@@ -20,7 +20,7 @@
 		{"id":"zinzolin","kind":"story","name":"ZINZOLIN in the SEASIDE CAVE","at":"SEASIDE CAVE, below the falls","gives":"the officers let you over VILLAGE BRIDGE","choke":{"road":["ROUTE 12","VILLAGE BRIDGE"],"shut":"the gate house on ROUTE 12 (5,4 and 5,5): the bridge is out","opens":"ZINZOLIN beaten","round":"ICIRRUS CITY from the other side: TWIST MOUNTAIN is walled up until after the LEAGUE"}},
 		{"id":"roof","kind":"story","name":"DRAGONSPIRAL TOWER, the roof","at":"DRAGONSPIRAL TOWER","gives":"JUNIPER is free; DRAYDEN goes home"},
 		{"id":"drayden","kind":"gym","name":"DRAYDEN","at":"OPELUCID CITY","gives":"LEGENDBADGE","waits":"IRIS stands before the gym's door (17,6) from your first step into the city [ours: from the first step] until the roof of DRAGONSPIRAL TOWER is done","choke":{"road":["ROUTE 23","VICTORY ROAD"],"shut":"the last officer on ROUTE 23, in its W part (52,4 and 53,4)","opens":"the LEGENDBADGE","round":"none: water goes round some of the seven officers before him, but not round him, and VICTORY ROAD has no other door"}},
-		{"id":"league","kind":"league","name":"the four in any order, then PROFESSOR JUNIPER","at":"POKéMON LEAGUE","gives":"the HALL OF FAME","choke":{"road":["TWIST MOUNTAIN","TWIST MOUNTAIN, the inside"],"shut":"the mouths of TWIST MOUNTAIN are walled up","opens":"the HALL OF FAME, and then N in the MEMBERS' ROOM","round":"a boulder inside shuts the ROUTE 7 end from within, and the ICIRRUS mouth is solid rock until N speaks"}},
+		{"id":"league","kind":"league","name":"the four in any order, then PROFESSOR JUNIPER","at":"POKéMON LEAGUE","gives":"the HALL OF FAME","choke":{"road":["TWIST MOUNTAIN","TWIST MOUNTAIN, the inside"],"shut":"the mouths of TWIST MOUNTAIN are walled up","opens":"the HALL OF FAME, and then N in N's ROOM","round":"a boulder inside shuts the ROUTE 7 end from within, and the ICIRRUS mouth is solid rock until N speaks"}},
 		{"id":"genesect","kind":"story","name":"GENESECT","at":"TWIST MOUNTAIN, the inside","gives":"the made POKéMON, which can be caught at last"}
 	],
 	"roads": [
@@ -32,6 +32,7 @@
 		["LACUNOSA TOWN","ROUTE 12"],
 		["ROUTE 13","UNDELLA TOWN","infer"],
 		["UNDELLA TOWN","ROUTE 14"],
+		["ROUTE 14","ABUNDANT SHRINE"],
 		["UNDELLA TOWN","MARINE TUBE"],
 		["HUMILAU CITY","MARINE TUBE","met"],
 		["UNDELLA TOWN","REVERSAL MOUNTAIN","marlon"],
@@ -51,6 +52,7 @@
 		["NIMBASA CITY","ASPERTIA CITY","pass"],
 		["ASPERTIA CITY","ROUTE 19"],
 		["ROUTE 19","FLOCCESY TOWN"],
+		["FLOCCESY TOWN","PLEDGE GROVE"],
 		["FLOCCESY TOWN","ROUTE 20"],
 		["ROUTE 20","FLOCCESY RANCH"],
 		["ROUTE 20","VIRBANK CITY"],
@@ -58,7 +60,9 @@
 		["VIRBANK CITY","CASTELIA CITY","pass"],
 		["VIRBANK COMPLEX","VIRBANK COMPLEX, the floors below","roxie"],
 		["CASTELIA CITY","SKYARROW BRIDGE","cheren"],
+		["CASTELIA CITY","LIBERTY GARDEN","burgh"],
 		["SKYARROW BRIDGE","PINWHEEL FOREST"],
+		["PINWHEEL FOREST","RUMINATION FIELD","pwt"],
 		["PINWHEEL FOREST","NACRENE OUTSKIRTS"],
 		["NACRENE OUTSKIRTS","NACRENE CITY"],
 		["NACRENE CITY","ROUTE 3"],
@@ -84,6 +88,7 @@
 		["DRIFTVEIL DRAWBRIDGE","ROUTE 5","pwt"],
 		["DRIFTVEIL CITY","ROUTE 6","pwt"],
 		["ROUTE 6","MISTRALTON CAVE"],
+		["MISTRALTON CAVE","GUIDANCE CHAMBER"],
 		["ROUTE 6","CHARGESTONE CAVE"],
 		["CHARGESTONE CAVE","MISTRALTON CITY"],
 		["MISTRALTON CITY","ROUTE 7"],
@@ -101,6 +106,7 @@
 		["ROUTE 8","ICIRRUS CITY"],
 		["ICIRRUS CITY","DRAGONSPIRAL TOWER"],
 		["ROUTE 23","VICTORY ROAD","drayden"],
+		["VICTORY ROAD","TRIAL CHAMBER"],
 		["VICTORY ROAD","POKéMON LEAGUE"],
 		["TWIST MOUNTAIN","TWIST MOUNTAIN, the inside","league"],
 		["TWIST MOUNTAIN, the inside","ICIRRUS CITY","league"]
@@ -114,6 +120,7 @@
 		"ROUTE 23": "open from GIANT CHASM as far as the first officer. Each of the seven after him wants one badge, in the order they are won",
 		"inside other places": "the ICIRRUS cave, SHOPPING MALL NINE (on ROUTE 9) and the BATTLE COMPANY (in CASTELIA) have no road past them and are counted with the place they stand at",
 		"after the LEAGUE": "the MEMBERS' ROOM, ALDER's house and CAITLIN's villa open with the HALL OF FAME",
-		"not built yet": "each hangs behind the step its neighbour has. Liberty Garden: CASTELIA's port, by a boat of its own (after BURGH). Pledge Grove: FLOCCESY. Abundant Shrine: ROUTE 14, once the two storm POKéMON are met. Guidance Chamber: MISTRALTON CAVE. Rumination Field: PINWHEEL FOREST. Trial Chamber: VICTORY ROAD. If a road is ever built that joins two stretches (Route 10, Route 15 with Marvelous Bridge, the Clay Tunnel), it must be shut until the later of the two is open"
+		"rooms of our own": "the LIBERTY GARDEN, the PLEDGE GROVE, the ABUNDANT SHRINE, the GUIDANCE CHAMBER, the RUMINATION FIELD and the TRIAL CHAMBER each have one way in and out. The RUMINATION FIELD opens when COBALION is met in the GUIDANCE CHAMBER, the TRIAL CHAMBER when TERRAKION is heard; the roads here ask only for the latest step such a player must have done",
+		"not built yet": "if a road is ever built that joins two stretches (Route 10, Route 15 with Marvelous Bridge, the Clay Tunnel), it must be shut until the later of the two is open"
 	}
 }
