@@ -326,6 +326,9 @@ export const HM_FIELD = {
 		const pal = partnerNow(); if (pal) { dialog.open(`You can't leave ${pal.name} behind!`); return; }
 		const [fx, fy] = facingTile();
 		if (tooFast(world, fx, fy)) { dialog.open('The current is much too fast to SURF here!'); return; }
+		// a guard on the shore, or the boat that patrols it (blockers.js), turns a surfer back like anybody else
+		const no = blockers.messageAt(fx, fy);
+		if (no) { dialog.open(no); return; }
 		if (world.isSurfable(fx, fy)) {
 			dialog.open('You surfed out onto the water!', () => { player.surfing = true; player.biking = false; player.beginMove(fx, fy, META, true); });
 			return;
@@ -544,7 +547,6 @@ player.onArrive = () => {
 	// wants the arrow's direction held). Regice's lap runs along Island Cave's
 	// bottom row, straight across the exit at (8,29) (bug:1792491795239).
 	if (w && arrowWarpDir(player.tx, player.ty) && arrowWarpDir(player.tx, player.ty) !== player.facing) w = null;
-	if (!w) savePos();
 	if (w) { enterWarp(w); return; }
 	afterStep();
 };
@@ -645,8 +647,11 @@ function afterStep() {
 	}
 	// a coord_event trigger on this tile (var-gated) runs its ported story script.
 	// Guard it: a throwing plot script must not break stepping onto the tile.
+	// The place is saved only if none does: whoever turns you back here (VALOR LAKEFRONT, JUBILIFE's north) stops a STEP onto
+	// his tile, so a reload while he speaks must not leave you standing on it, free to walk on. It puts you before it instead.
 	try {
-		if (!cutscene.blocking && checkCoordTrigger()) return;
+		if (!cutscene.blocking && checkCoordTrigger()) { if (!cutscene.blocking) savePos(); return; }
+		savePos();
 		if (!cutscene.blocking) checkOnFrame();
 	} catch (e) { console.warn('[plot] coord/onFrame trigger failed', e); if (cutscene.blocking) cutscene.stop(); }
 	// Island Cave: the step that finishes Regice's lap back under the braille opens

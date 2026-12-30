@@ -365,6 +365,7 @@ export function tick(now) {
 			? (editView.entities ? [...npcs.list, ...trainers.list] : [])
 			: [...npcs.list, ...trainers.list, player];
 		if (!editView.on && follower && !player.mounted) sprites.push({ py: follower.py, draw: drawFollower, follow: true });
+		sprites.push(...blockers.sprites());   // guards stand among the people too
 		sprites.push(...decorSprites());   // dolls and cushions stand among the people
 		sprites.sort((a, b) => a.py - b.py);
 		// GBA draw priority from ELEVATION (engine.js drawsAboveTop): an object up

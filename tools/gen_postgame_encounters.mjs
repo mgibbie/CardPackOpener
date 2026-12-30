@@ -39,8 +39,8 @@
 // (morning/day/night), so one route can hold ~21 species and the region does not
 // have to be a soup. Water types prefer water and fishing slots.
 //
-// Levels run 50-77 by gym order — this is post-Champion content, entered by a
-// team that just won a League.
+// Levels run 50-78 along the way from gym to gym (STRETCHES) — this is
+// post-Champion content, entered by a team that just won a League.
 //
 //   node tools/gen_postgame_encounters.mjs           (report)
 //   node tools/gen_postgame_encounters.mjs --write   (write encounters_postgame.js)
@@ -88,24 +88,42 @@ ordinary.push(...regionals);
 
 // ---------- territories ----------
 const TERRITORIES = [
-	{ gym: 'Brock', types: ['Rock', 'Ground', 'Steel'], lvl: 50,
+	{ gym: 'Brock', types: ['Rock', 'Ground', 'Steel'],
 		maps: ['PEWTER_CITY', 'ROUTE_2', 'ROUTE_3', 'ROCK_TUNNEL_1F', 'ROCK_TUNNEL_B1F'] },
-	{ gym: 'Misty', types: ['Water', 'Ice'], lvl: 53,
+	{ gym: 'Misty', types: ['Water', 'Ice'],
 		maps: ['CERULEAN_CITY', 'CERULEAN_GYM', 'ROUTE_4', 'ROUTE_24', 'ROUTE_25', 'ROUTE_9'] },
-	{ gym: 'Lt. Surge', types: ['Electric', 'Flying'], lvl: 56,
+	{ gym: 'Lt. Surge', types: ['Electric', 'Flying'],
 		maps: ['VERMILION_CITY', 'POWER_PLANT', 'ROUTE_6', 'ROUTE_11', 'ROUTE_10_NORTH', 'ROUTE_10_SOUTH'] },
-	{ gym: 'Erika', types: ['Grass', 'Bug'], lvl: 59,
+	{ gym: 'Erika', types: ['Grass', 'Bug'],
 		maps: ['CELADON_CITY', 'ROUTE_7', 'ROUTE_16', 'ROUTE_17', 'ROUTE_18'] },
-	{ gym: 'Janine', types: ['Poison', 'Dark'], lvl: 62,
+	{ gym: 'Janine', types: ['Poison', 'Dark'],
 		maps: ['FUCHSIA_CITY', 'ROUTE_12', 'ROUTE_13', 'ROUTE_14', 'ROUTE_15'] },
-	{ gym: 'Sabrina', types: ['Psychic', 'Fairy'], lvl: 65,
+	{ gym: 'Sabrina', types: ['Psychic', 'Fairy'],
 		maps: ['SAFFRON_CITY', 'LAVENDER_TOWN', 'ROUTE_5', 'ROUTE_8'] },
-	{ gym: 'Blaine', types: ['Fire', 'Dragon'], lvl: 68,
+	{ gym: 'Blaine', types: ['Fire', 'Dragon'],
 		maps: ['CINNABAR_ISLAND', 'PALLET_TOWN', 'ROUTE_19', 'ROUTE_20', 'ROUTE_21'] },
-	{ gym: 'Blue', types: ['Fighting', 'Ghost'], lvl: 71,
+	{ gym: 'Blue', types: ['Fighting', 'Ghost'],
 		maps: ['VIRIDIAN_CITY', 'ROUTE_1', 'ROUTE_22'] },
 ];
 const MAPID = m => 'MAP_JOHKANTO_' + m;
+
+// ---------- levels ----------
+// A map's wild levels start at the base of the STRETCH it opens on: the guards of
+// overworld/blockers.js lead from gym to gym in one order (Sabrina, Janine, Lt.
+// Surge, Erika, Brock, Misty, Blaine, Blue), and a territory's own type says
+// nothing about when you get there. So levels never fall along the way, whichever
+// gym's types a map holds (tests/choke_points_johkanto_test.mjs walks it).
+const STRETCHES = [
+	{ badges: 0, lvl: 50, maps: ['VERMILION_CITY', 'ROUTE_6', 'SAFFRON_CITY'] },
+	{ badges: 1, lvl: 53, maps: ['ROUTE_8', 'LAVENDER_TOWN', 'ROUTE_10_SOUTH', 'ROUTE_11', 'ROUTE_12', 'ROUTE_13', 'ROUTE_14', 'ROUTE_15', 'FUCHSIA_CITY', 'ROUTE_18'] },
+	{ badges: 3, lvl: 59, maps: ['CELADON_CITY', 'ROUTE_7', 'ROUTE_16', 'ROUTE_17'] },
+	{ badges: 4, lvl: 62, maps: ['ROUTE_5', 'CERULEAN_CITY', 'CERULEAN_GYM', 'ROUTE_24', 'ROUTE_25', 'ROUTE_9', 'ROUTE_10_NORTH', 'ROCK_TUNNEL_1F', 'ROCK_TUNNEL_B1F', 'ROUTE_4', 'ROUTE_3', 'PEWTER_CITY', 'ROUTE_2', 'VIRIDIAN_CITY', 'ROUTE_22', 'ROUTE_1', 'PALLET_TOWN'] },
+	{ badges: 5, lvl: 65, maps: ['POWER_PLANT'] },
+	{ badges: 6, lvl: 70, maps: ['ROUTE_21', 'CINNABAR_ISLAND', 'ROUTE_20', 'ROUTE_19'] },
+];
+const baseOf = m => STRETCHES.find(s => s.maps.includes(m)).lvl;
+// The caves between them that keep Crystal's own tables (and its names)
+const CAVES = { MAP_MOUNT_MOON: 62, MAP_DIGLETTS_CAVE: 62 };
 
 // Indoor by map_type, a dungeon in practice: 216 walkable tiles, Zapdos at the
 // end of it, and Voltorb/Electrode wild in every game it appears in. The
@@ -221,7 +239,7 @@ for (let ti = 0; ti < TERRITORIES.length; ti++) {
 			if (si >= slots.length) { spill.push(list[k]); continue; }
 			const s = slots[si];
 			used.add(key(s));
-			const [min, max] = levelFor(t.lvl, k, list.length);
+			const [min, max] = levelFor(baseOf(s.m), k, list.length);
 			const node = (POSTGAME[MAPID(s.m)] ??= {});
 			const bucket = s.kind === 'land'
 				? ((node.land ??= {})[s.ph] ??= [])
@@ -232,7 +250,7 @@ for (let ti = 0; ti < TERRITORIES.length; ti++) {
 		}
 	}
 	report.push(`  ${t.gym.padEnd(10)} ${String(pool.length).padStart(3)} roots  ->  ${t.maps.length} maps, ` +
-		`${landSlots.length} land + ${waterSlots.length} water + ${fishSlots.length} fishing rare slots  (Lv${t.lvl}-${t.lvl + 8})`);
+		`${landSlots.length} land + ${waterSlots.length} water + ${fishSlots.length} fishing rare slots`);
 }
 
 // ---------- spill: anything a territory could not seat goes wherever there is room ----------
@@ -245,11 +263,11 @@ if (spill.length) {
 	const free = [];
 	for (let i = KEEP.land; i < LAND_W.length; i++)
 		for (const t of TERRITORIES) for (const m of t.maps) { if (capacity(m)?.land) for (const ph of PHASES)
-			if (!taken.has(`${MAPID(m)}land${ph}${i}`)) free.push({ m, kind: 'land', ph, i, lvl: t.lvl }); }
+			if (!taken.has(`${MAPID(m)}land${ph}${i}`)) free.push({ m, kind: 'land', ph, i, lvl: baseOf(m) }); }
 	for (let i = KEEP.fishing; i < FISH_W.length; i++)
-		for (const t of TERRITORIES) for (const m of t.maps) { if (capacity(m)?.fishing && existingWet(MAPID(m), 'fishing').length >= KEEP.fishing && !taken.has(`${MAPID(m)}fishing${i}`)) free.push({ m, kind: 'fishing', i, lvl: t.lvl }); }
+		for (const t of TERRITORIES) for (const m of t.maps) { if (capacity(m)?.fishing && existingWet(MAPID(m), 'fishing').length >= KEEP.fishing && !taken.has(`${MAPID(m)}fishing${i}`)) free.push({ m, kind: 'fishing', i, lvl: baseOf(m) }); }
 	for (let i = KEEP.water; i < WATER_W.length; i++)
-		for (const t of TERRITORIES) for (const m of t.maps) { if (capacity(m)?.water && existingWet(MAPID(m), 'water').length >= KEEP.water && !taken.has(`${MAPID(m)}water${i}`)) free.push({ m, kind: 'water', i, lvl: t.lvl }); }
+		for (const t of TERRITORIES) for (const m of t.maps) { if (capacity(m)?.water && existingWet(MAPID(m), 'water').length >= KEEP.water && !taken.has(`${MAPID(m)}water${i}`)) free.push({ m, kind: 'water', i, lvl: baseOf(m) }); }
 	let fi = 0;
 	for (const id of spill.splice(0)) {
 		if (fi >= free.length) { spill.push(id); continue; }
@@ -267,12 +285,12 @@ if (spill.length) {
 // partial table would silently delete the common slots. Rebuild each one whole:
 // the kept head comes from the existing roster, the tail from the roots above.
 let grafted = 0, headless = 0;
-// which territory a map belongs to, for the level lift below
+// the base of every map, for the level lift below
 const bandOf = {};
-for (const t of TERRITORIES) for (const m of t.maps) bandOf[MAPID(m)] = t.lvl;
+for (const t of TERRITORIES) for (const m of t.maps) bandOf[MAPID(m)] = baseOf(m);
 // The kept species stay authentic, but their LEVELS do not: a Lv10 Goldeen next
 // to a Lv56 Bergmite reads as a bug, and this is post-Champion content. Lift the
-// head into the territory's band, preserving each entry's relative spread.
+// head into the map's band, preserving each entry's relative spread.
 const lift = (s, base) => ({ ...s, min: base + (s.min - s.max), max: base + 2 });
 for (const [mapId, node] of Object.entries(POSTGAME)) {
 	const base = bandOf[mapId] ?? 50;
@@ -353,7 +371,7 @@ if (WRITE) {
 //
 // A land map carries three 7-slot rosters (morning/day/night), so time of day is
 // real capacity and a route holds up to 21 species without becoming a soup.
-// Levels run 50-77 by gym order: this is post-Champion content.
+// Levels run 50-78 along the way from gym to gym: this is post-Champion content.
 //
 // encounters.js consults this FIRST, ahead of DAYNIGHT and the base table. It has
 // to be a separate module: all 23 JohKanto maps with a land table are already in
@@ -362,6 +380,13 @@ if (WRITE) {
 // pokecrystal, so writing here would be eaten by the next regeneration.
 export const POSTGAME = {
 ${body}
+};
+// The level each map's wild POKeMON start at. Nothing met there is lower: the
+// tables this file does not carry are Crystal's own, down at Lv2, and
+// ow_scaling.js lifts them to this before anything else.
+export const WILD_BASE = {
+${STRETCHES.map(s => '\t' + s.maps.map(m => MAPID(m) + ': ' + s.lvl).join(', ') + ',').join('\n')}
+\t${Object.entries(CAVES).map(([m, l]) => m + ': ' + l).join(', ')},
 };
 `);
 	console.log('\nwrote overworld/encounters_postgame.js');

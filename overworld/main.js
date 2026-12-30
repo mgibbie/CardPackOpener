@@ -763,7 +763,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	if (!S.factoryStandalone) setTimeout(keyStoneCatchUp, 4000);
 	await services.init();
 	await arcade.init();
-	await blockers.init();
+	await blockers.init(player);
 	await items.init();
 	signTexts = await getJSON('data/sign_texts.json').catch(() => ({}));
 	S.trainerTeams = await getJSON('data/trainer_teams.json').catch(() => ({}));

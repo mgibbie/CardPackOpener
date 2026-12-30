@@ -168,7 +168,7 @@ export async function refreshMapContent(label, fell = false) {
 	// classic sliding area-name banner on entering a new OUTDOOR area (not buildings)
 	if (world.current.map.map_type !== 'MAP_TYPE_INDOOR' && !world.current.map.indoor) showAreaBanner(placeName());
 	// arriving on a Fly-destination map registers it so you can fly back later
-	markFlyPoint(world.current.map.id);
+	if (!S.visiting) markFlyPoint(world.current.map.id);   // (not a town you only see on a visit to a friend)
 	savePos();
 	S.loading = false;
 	refreshFollower();
