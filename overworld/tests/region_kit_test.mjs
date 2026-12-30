@@ -128,7 +128,7 @@ async function nodePart() {
 		if (!b.ok) wrong.push(`line ${guide.slice(0, m.index).split('\n').length}: ${print(b)}`);
 	}
 	A(n >= 15 && !wrong.length, `all ${n} examples of GUIDE.md compile`, wrong);
-	const shown = [...guide.matchAll(/^```(?:field|town|room|gym|leader)\b.*\n([\s\S]*?)^```/gm)].map(m => m[1]).join(''), top = guide.match(/^\t+arrive .*/m)?.[0] || '';
+	const shown = [...guide.matchAll(/^```(?:field|town|room|gym|leader)\b.*\r?\n([\s\S]*?)^```/gm)].map(m => m[1]).join(''), top = guide.match(/^\t+arrive .*/m)?.[0] || '';
 	A(/^\t\tANNA jumps/m.test(shown) && /[A-Z] \(Simple; Tackle, Growl; holding Oran Berry; shiny\)/.test(shown) && /, captain @/.test(top), 'they show a jump, a whole member of a team and the captain', top);
 	A(untouched() === before, 'the game\'s data and shared tables are untouched');
 }

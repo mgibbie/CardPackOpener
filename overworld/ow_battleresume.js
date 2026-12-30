@@ -1,7 +1,7 @@
 // ow_battleresume.js — leave-and-resume for battles: the periodic battle snapshot, and rebuilding the right battle ending from it after a reload.
 // Split out of main.js (Plans/MAIN_JS_SPLIT_PLAN.md, phase 3); cut and paste only.
 import * as Story from './events.js';
-import { battle, cutscene, evolution, hud, pvp, trainers, world } from './ow_core.js';
+import { battle, cutscene, evolution, hud, player, pvp, trainers, world } from './ow_core.js';
 import { roamerEnd } from './ow_features.js';
 import { dexMilestoneCheck, legendFaintedNotice } from './ow_follower.js';
 import { frontier } from './ow_frontier.js';
@@ -12,8 +12,9 @@ import { offerNickname } from './ow_screens.js';
 import { S } from './ow_state.js';
 import { staticBattleOutcome } from './ow_scaling.js';
 import { cutsceneCtx, npcById } from './ow_cutscenes.js';
-import { B_OUTCOME_WON, afterRival, completeVillainBeat, runScriptLabel, setTrainerBeaten } from './ow_story.js';
+import { B_OUTCOME_WON, afterRival, completeVillainBeat, placeAfterScene, runScriptLabel, setTrainerBeaten } from './ow_story.js';
 import { addCaught, healParty, saveParty } from './party.js';
+import * as Badges from './badges.js';
 import * as Dex from './pokedex.js';
 import * as Quest from './quest.js';
 import { rivalFlag } from './rivals.js';
@@ -223,16 +224,18 @@ function resumeEndHandler(end, savedMap) {
 }
 
 // the script from where the battle left it; before that, if the battle kept them, its people to where they stood
-function goOn(program, end, ctx) {
+function goOn(program, end, ctx, keepPlace = placeAfterScene()) {
 	const all = end.stage ? { ...program, __stage__: [{ op: 'stageback', stage: end.stage }] } : program;
-	return cutscene.runFrom(all, end.stage ? [...end.frames, { label: '__stage__', i: 0 }] : end.frames, ctx, () => { saveParty(S.party); });
+	return cutscene.runFrom(all, end.stage ? [...end.frames, { label: '__stage__', i: 0 }] : end.frames, ctx, () => { saveParty(S.party); keepPlace(); });
 }
 // run a scripted battle's remaining script (strainerContinuation, ow_story.js) —
 // only on the map it started on, and only when nothing else is running
 export function resumeScriptAfterBattle(end, talker) {
 	if (!end || !Array.isArray(end.rest) || !Array.isArray(end.frames) || !end.frames.length) return false;
 	if (cutscene.blocking || end.map !== world.current?.name) return false;
-	const ok = goOn({ ...S.mapScripts, __tbresume__: end.rest }, end, cutsceneCtx(talker || null, end.frames[0].label));
+	const keepPlace = placeAfterScene();   // (before you are put anywhere: it compares with where you are saved)
+	if (end.at) { player.setTile(end.at[0], end.at[1]); player.facing = end.at[2]; }   // where the scene had you (strainerContinuation)
+	const ok = goOn({ ...S.mapScripts, __tbresume__: end.rest }, end, cutsceneCtx(talker || null, end.frames[0].label), keepPlace);
 	if (!ok) console.warn('[battle-resume] the script after the battle could not be resumed', end.frames.map(f => f.label).join(' > '));
 	return ok;
 }
@@ -243,6 +246,8 @@ export function resumeSavedBattle() {
 	// a battle that already ENDED here (a stale copy written back by another tab)
 	let ended = null; try { ended = localStorage.getItem(BATTLE_ENDED_KEY); } catch (e) {}
 	if (saved.id && saved.id === ended) { console.warn('[battle-resume] refused: that battle already ended', saved.id); return false; }
+	// (the regions past SINNOH) a scene that plays as you come in was begun again by this load: it goes on from its battle instead
+	if (cutscene.blocking && saved.end?.at && saved.end.map === world.current?.name && Badges.isExtraRegion(Badges.regionOfMap(world.current.map?.id))) cutscene.stop();
 	const ending = resumeEndHandler(saved.end, saved.map), onEnd = saved.end?.partner ? healedFirst(ending) : ending;
 	// decided before the page went away: land its ending, don't refight it
 	if (saved.decided) {

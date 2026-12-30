@@ -36,6 +36,10 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 	const small = [...have].filter(k => fs.statSync(path.join(bgmDir, k + '.ogg')).size < 30000);
 	A(small.length === 0, 'no truncated audio files', small.slice(0, 5).join(', '));
 
+	// (a map with no row keeps the last one's track playing)
+	const mute = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/data/map_index.json'), 'utf8'))).filter(id => /^MAP_UNOVA_/.test(id) && !map[id]);
+	A(mute.length === 0, 'every map of UNOVA has a track', mute.length + ': ' + mute.slice(0, 5).join(', '));
+
 	// the provenance proof: the SAME constant, two different songs
 	A(map.MAP_CELADON_CITY_GAME_CORNER === 'firered_MUS_GAME_CORNER'
 		&& map.MAP_MAUVILLE_CITY_GAME_CORNER === 'emerald_MUS_GAME_CORNER',

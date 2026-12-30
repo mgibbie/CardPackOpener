@@ -16123,5 +16123,6 @@ townmap/johto.png
 townmap/kanto.png
 townmap/sevii.png
 townmap/sinnoh.png
+townmap/unova.png
 trainer_teams.json
 trainers.json

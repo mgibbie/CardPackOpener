@@ -4,8 +4,8 @@ import { choiceKey, choiceMenu } from './choice.js';
 import { betsPanelOpen } from './ow_bets.js';
 import { phoneKey, phoneMenu } from './phone.js';
 import * as Badges from './badges.js';
-import { HOME_PORT, SAILINGS, captainAt, offeredFrom } from './sailings.js';
-import { badgePages } from './regions_extra.js';
+import { HOME_PORT, SAILINGS, captainAt, isPostgame, offeredFrom } from './sailings.js';
+import { badgePages, regionOpen } from './regions_extra.js';
 import * as Bag from './bag.js';
 import { statsFor } from './battle.js';
 import * as BUI from './ow_menuskin.js';   // the menus' Balatro-style kit (battleui's API; the battle scene keeps battleui.js)
@@ -81,7 +81,10 @@ export function drawBpShopMenu(W, H) {
 	});
 }
 export const ferryMenu = { open: false, idx: 0, list: null };
-function sailingRow(s) { return { label: s.label, file: s.file, x: s.x, y: s.y, sailing: s, requires: () => Badges.isChampion(s.after) }; }
+function sailingRow(s) {
+	return { label: s.label, file: s.file, x: s.x, y: s.y, sailing: s,
+		requires: () => Badges.isChampion(s.after) && (!isPostgame(s) || regionOpen(s.region)) };   // (regions_extra.js: open, and its data there)
+}
 export const FERRY_DESTS = [
 	{ label: 'Vermilion Harbor (Kanto)', file: 'SSAnne_Exterior' },
 	{ label: 'Olivine Port (Johto)', file: 'OlivinePort' },
@@ -173,10 +176,11 @@ function ferryKey(k) {
 		const dest = dests[ferryMenu.idx];
 		const seagallop = !!ferryMenu.list, anne = world.current.name === HOME_PORT || !!captainAt(world.current.map.id);
 		ferryMenu.open = false; ferryMenu.list = null;
-		moveToMap(dest.file, dest.x, dest.y).then(() => arrivalLine(seagallop
-			? `The SEAGALLOP sets sail...\n\nWelcome to ${dest.label}!`
-			: `The ${anne ? 'S.S. ANNE' : 'ferry'} sets sail...\n\nWelcome to ${dest.label}!`));
+		setSail(dest, seagallop ? 'SEAGALLOP' : anne ? 'S.S. ANNE' : 'ferry');
 	}
+}
+export function setSail(dest, ship = 'S.S. ANNE') {
+	return moveToMap(dest.file, dest.x, dest.y).then(() => arrivalLine(`The ${ship} sets sail...\n\nWelcome to ${dest.label}!`));
 }
 // inter-region PORTAL destination menu (opened from a portal pad). dests = the two
 // other shared regions' same-tier gym towns (portals.js destsFor); + a Cancel row.

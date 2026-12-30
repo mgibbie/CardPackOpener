@@ -195,6 +195,11 @@ export const HM_GATE = {
 	// Platinum: Rock Smash 1, Cut 2, Defog 3 (no such move here), Fly 4, Surf 5, Strength 6, Rock Climb 7, Waterfall 8
 	SINNOH: { rocksmash: 1, cut: 2, flash: 0, fly: 4, surf: 5, strength: 6, rockclimb: 7, waterfall: 8, dive: 0 },
 };
+// A region whose GYMS can be beaten in more than one order names the badge a move asks for, not how many: UNOVA's people say
+// which it is when they hand the move over. (Its count above stays for a move that is not named here.)
+export const HM_BADGE = {
+	UNOVA: { flash: 'wave', cut: 'spooky', fly: 'toxic', strength: 'basic', surf: 'garnish', waterfall: 'jet', whirlpool: 'jet' },
+};
 
 const KEY = 'magepunk_badges_v1';
 const REGIONS = ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO', 'SINNOH'];
@@ -317,6 +322,14 @@ export function regionOfMap(mapId, fallback) {
 // badges required to use an HM field move in this region (0 = always allowed)
 export function hmReq(region, hmId) {
 	return HM_GATE[regionKey(region)]?.[hmId] || 0;
+}
+
+/** The badge you lack to use a field move in this region ({ id, name, leader }), null when you may use it. */
+export function badgeWanted(region, hmId) {
+	const rk = regionKey(region), named = HM_BADGE[rk]?.[hmId];
+	if (named) return has(rk, named) ? null : list(rk).find(b => b.id === named) || null;
+	const req = hmReq(rk, hmId);
+	return req > count(rk) ? list(rk)[req - 1] || { id: '', name: 'right badge', leader: '' } : null;
 }
 
 // FLY goes to any place you have been in any region, so it is earned once: the badges one region asks for it, in any

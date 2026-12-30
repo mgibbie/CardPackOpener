@@ -122,7 +122,7 @@ import {
 } from './ow_screens.js';
 // ow_fieldmoves.js: ow_fieldmoves.js — field systems: the Mach Bike, Silph Co locked doors, the Route 113 glass workshop, Dive, and the HM field moves.
 import {
-	HM_FIELD, SILPH_DOORS, bikeShopTalk, diveTo, fieldMovesOf, openPartyAction,
+	HM_FIELD, SILPH_DOORS, bikeShopTalk, diveTo, fieldMovesOf, freeBoxedIn, openPartyAction,
 	silphDoorAt, silphDoorsApply, toggleBike, useFieldMove,
 } from './ow_fieldmoves.js';
 // ow_legendaries.js: ow_legendaries.js — the static legendary encounters and the Hoenn legendary-awakening chain.
@@ -230,6 +230,7 @@ import * as Settings from './settings.js';
 import * as Badges from './badges.js';
 import * as Trades from './trades.js';
 import * as RegionsExtra from './regions_extra.js';
+import { freeStranded } from './ow_unova.js';
 import * as Quest from './quest.js';
 import { EXTRA_DIVE } from './divelinks.js';
 import { crystalTrainerHeader } from './crystal_trainers.js';
@@ -872,6 +873,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		if (world.isSurfable(sx, sy)) player.surfing = true;
 		arriveSky();
 		repairSaves();   // before the map's objects are read, so a repaired hide takes effect on THIS load
+		freeStranded();   // ...and before the map's own setup: a scene that had walked you in, and shut the door (ow_unova.js)
 		await syncRegionToMap(world.current.name);   // a save resumed in another region's town (flown there) is in THAT region
 		applyMapFixups(world.current.name, { boot: true });   // what refreshMapContent does on entry (Shoal exits, Silph doors, Hill guards)
 		// the real games wipe the TEMP flag range on every map transition, BEFORE the
@@ -912,6 +914,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		// same foe, same HP, same field (like resuming a dungeon run)
 		let battleResumed = false;
 		try { battleResumed = resumeSavedBattle(); } catch (e) { console.warn('[battle-resume] failed', e); }
+		try { if (!battleResumed) freeBoxedIn(); } catch (e) { console.warn('[stranded] the boot check failed', e); }
 		// heal saves stranded before resume existed: a starter in hand but the
 		// intro flags never landed (left mid-rival-battle), gating all progression
 		if (!battleResumed && S.party && !Story.getFlag('intro_done')) {

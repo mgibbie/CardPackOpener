@@ -10,7 +10,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer-core';
-import { BADGES } from '../badges.js';
+import { BADGES, registerRegion } from '../badges.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../../');
@@ -24,9 +24,13 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 
 // ---- disk side: the badge set drives the file set (JOHKANTO maps to kanto art)
 const ART_REGION = { KANTO: 'kanto', JOHTO: 'johto', HOENN: 'hoenn', JOHKANTO: 'kanto', SINNOH: 'sinnoh' };
+// (the regions past SINNOH are rows of a table, drawn once they are open)
+const EXTRA = JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/regions_extra.json'), 'utf8')).filter(r => r.open && r.badges?.length);
+for (const r of EXTRA) { registerRegion(r, () => false); ART_REGION[r.region] = r.region.toLowerCase(); }
 const files = new Set();
 for (const [region, list] of Object.entries(BADGES)) for (const b of list) files.add(`${ART_REGION[region]}_${b.id}.png`);
-A(files.size === 32, 'the badge tables need exactly 32 distinct sprites (Kanto, Johto, Hoenn, Sinnoh; JohKanto uses the Kanto set)', files.size);
+const WANT = 32 + EXTRA.reduce((n, r) => n + r.badges.length, 0);
+A(files.size === WANT && EXTRA.some(r => r.region === 'UNOVA' && r.badges.length === 8), `the badge tables need exactly ${WANT} distinct sprites (Kanto, Johto, Hoenn, Sinnoh, Unova; JohKanto uses the Kanto set)`, files.size);
 let missing = 0, badSize = 0;
 for (const f of files) {
 	const p = path.join(ROOT, 'overworld', 'fx', 'badges', f);
@@ -37,6 +41,10 @@ for (const f of files) {
 }
 A(missing === 0, 'every badge sprite exists in overworld/fx/badges', missing);
 A(badSize === 0, 'every badge sprite is 16x16', badSize);
+{
+	const seen = new Map(); for (const f of files) { const p = path.join(ROOT, 'overworld/fx/badges', f); if (fs.existsSync(p)) { const k = fs.readFileSync(p).toString('base64'); seen.set(k, [...(seen.get(k) || []), f]); } }
+	A(![...seen.values()].some(l => l.length > 1), 'and no two are the same picture', [...seen.values()].filter(l => l.length > 1).join(' | '));
+}
 
 (async () => {
 	const server = http.createServer((req, res) => {
@@ -84,18 +92,18 @@ A(badSize === 0, 'every badge sprite is 16x16', badSize);
 			}
 			return bad;
 		}, [...files]);
-		A(fetched.length === 0, 'all 32 badge sprites serve as PNG', fetched.join(','));
+		A(fetched.length === 0, `all ${WANT} badge sprites serve as PNG`, fetched.join(','));
 
 		// sprites decode; JOHKANTO resolves to the same element as KANTO
-		await page.evaluate(() => { window.__ow.badgeSprite('KANTO', 'boulder'); window.__ow.badgeSprite('JOHTO', 'zephyr'); window.__ow.badgeSprite('HOENN', 'stone'); });
+		await page.evaluate(() => { window.__ow.badgeSprite('KANTO', 'boulder'); window.__ow.badgeSprite('JOHTO', 'zephyr'); window.__ow.badgeSprite('HOENN', 'stone'); window.__ow.badgeSprite('UNOVA', 'wave'); });
 		const loaded = await waitFor(() => page.evaluate(() =>
-			[['KANTO', 'boulder'], ['JOHTO', 'zephyr'], ['HOENN', 'stone']].every(([r, id]) => window.__ow.badgeSprite(r, id)?.width === 16)), 10000);
+			[['KANTO', 'boulder'], ['JOHTO', 'zephyr'], ['HOENN', 'stone'], ['UNOVA', 'wave']].every(([r, id]) => window.__ow.badgeSprite(r, id)?.width === 16)), 10000);
 		A(loaded, 'badge sprites decode at 16x16');
 		const shared = await page.evaluate(() => window.__ow.badgeSprite('JOHKANTO', 'boulder') === window.__ow.badgeSprite('KANTO', 'boulder'));
 		A(shared, "JOHKANTO shares KANTO's art (same badges)");
 
 		// the ghost is a same-footprint darkened silhouette
-		const ghost = await page.evaluate(() => {
+		const ghosts = await page.evaluate(() => {
 			const ow = window.__ow;
 			const read = el => {
 				const c = document.createElement('canvas'); c.width = 16; c.height = 16;
@@ -105,11 +113,13 @@ A(badSize === 0, 'every badge sprite is 16x16', badSize);
 				for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { sum += d[i] + d[i + 1] + d[i + 2]; n++; }
 				return { avg: sum / (n * 3), n };
 			};
-			const s = read(ow.badgeSprite('KANTO', 'boulder')), g = read(ow.badgeGhost('KANTO', 'boulder'));
-			return { sn: s.n, gn: g.n, sAvg: s.avg, gAvg: g.avg };
+			return [['KANTO', 'boulder'], ['UNOVA', 'wave']].map(([r, id]) => {
+				const s = read(ow.badgeSprite(r, id)), g = read(ow.badgeGhost(r, id));
+				return { sn: s.n, gn: g.n, sAvg: s.avg, gAvg: g.avg };
+			});
 		});
-		A(ghost.sn > 0 && ghost.gn === ghost.sn, 'ghost keeps the badge silhouette (same opaque footprint)', `${ghost.gn} vs ${ghost.sn}`);
-		A(ghost.gAvg < ghost.sAvg * 0.5, 'ghost is a dark silhouette (well under half the sprite brightness)', `${Math.round(ghost.gAvg)} vs ${Math.round(ghost.sAvg)}`);
+		for (const ghost of ghosts) A(ghost.sn > 0 && ghost.gn === ghost.sn, 'ghost keeps the badge silhouette (same opaque footprint)', `${ghost.gn} vs ${ghost.sn}`);
+		for (const ghost of ghosts) A(ghost.gAvg < ghost.sAvg * 0.5, 'ghost is a dark silhouette (well under half the sprite brightness)', `${Math.round(ghost.gAvg)} vs ${Math.round(ghost.sAvg)}`);
 
 		// the card renders with art in every row state: earned (KANTO), partial
 		// (JOHTO), all-ghost (HOENN), and the JohKanto postgame row
@@ -119,6 +129,9 @@ A(badSize === 0, 'every badge sprite is 16x16', badSize);
 			jk: window.__ow.Badges.isChampion('JOHTO'), kanto: window.__ow.Badges.count('KANTO'), johto: window.__ow.Badges.count('JOHTO'),
 		}));
 		A(rows.jk && rows.kanto === 8 && rows.johto === 2, 'seeded badge case reached the card', JSON.stringify(rows));
+		// UNOVA's badges are its story's: a flag of its scripts is the badge
+		const un = await page.evaluate(() => { const { Badges: B, Story } = window.__ow, a = B.count('UNOVA'); Story.setFlag('ENGINE_UNOVA_WAVEBADGE'); return [a, B.count('UNOVA'), B.list('UNOVA').filter(b => b.earned).map(b => b.id).join()]; });
+		A(un.join() === '0,1,wave', "UNOVA's WAVE BADGE is yours once the story holds its flag", un.join());
 		A(errors.length === 0, 'the Trainer Card renders the badge art without error', errors[0]);
 		await page.close();
 	} catch (e) { A(false, 'harness crashed: ' + e.message); console.error(e); }

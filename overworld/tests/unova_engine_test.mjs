@@ -56,7 +56,7 @@ const { shopStockNow } = await import('../ow_pvp.js');
 const { applyMapFixups, refreshMapContent } = await import('../ow_transitions.js');
 const U = await import('../ow_unova.js'), Init = await import('../unova_init_events.js');
 const { choiceMenu } = await import('../choice.js'), { radioMenu } = await import('../ow_features.js');
-const { daycareMenu, partyPick } = await import('../ow_music.js'), { optionsMenu } = await import('../ow_menustate.js');
+const { daycareMenu, partyPick } = await import('../ow_music.js'), { optionsMenu, townMap } = await import('../ow_menustate.js'), Fly = await import('../flydata.js'), Badges = await import('../badges.js'), { LOCKED_WARPS } = await import('../locked_warps_data.js');
 const { syncFlaggedObjects } = await import('../ow_objsync.js'), Time = await import('../time_events.js');
 const { interact } = await import('../ow_input.js'), Scaling = await import('../ow_scaling.js');
 const { crystalTrainerHeader } = await import('../crystal_trainers.js');
@@ -87,6 +87,7 @@ async function go(keys = [], turns = 400) {
 	if (!over) { cutscene.stop(); dialog.pages = null; S.scriptMenu = false; for (const m of [shopMenu, pcMenu, partyPick, choiceMenu, radioMenu, daycareMenu, optionsMenu]) m.open = false; }
 	return over;
 }
+Story.setVar('VAR_SCENE_UnovaAshore', 1);   // (the captain has met you: their scene would hold the controls whenever HUMILAU is loaded here)
 /** Run a script. True when it came to its end by itself. */
 async function play(ops, keys = [], labels = {}) {
 	S.mapScripts = { ...labels, Un_Test: ops };
@@ -188,11 +189,37 @@ battle.startTrainer = (party, foes, info, onEnd) => {
 	world.behaviorAt = at;
 }
 
+// ===== 2b. coming ashore, and the doors its scripts shut =====
+{
+	const J = f => JSON.parse(fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8')), row = J('overworld/regions_extra.json').find(r => r.region === 'UNOVA'), { arrive } = row, back = world.current.name;
+	await world.load(arrive.file); await refreshMapContent(arrive.file);
+	const seen = new Set([arrive.x + ',' + arrive.y]), doors = new Set(), todo = [[arrive.x, arrive.y]];
+	while (todo.length) {
+		const [x, y] = todo.pop(), w = world.warpAt(x, y); if (w) { doors.add(w.dest_map); continue; }
+		for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = `${x + i},${y + j}`; if (!seen.has(k) && world.isPassable(x + i, y + j) && !world.isSurfable(x + i, y + j)) { seen.add(k); todo.push([x + i, y + j]); } }
+	}
+	const [cx, cy] = arrive.captain, open = (x, y) => world.isPassable(x, y) && !world.isSurfable(x, y) && !world.warpAt(x, y);
+	A(open(arrive.x, arrive.y) && open(cx, cy) && Math.abs(cx - arrive.x) + Math.abs(cy - arrive.y) <= 3 && seen.has(arrive.captain.join()) && ['MARLONS_HOUSE', 'HUMILAU_GYM', 'HUMILAU_POKECENTER_1F'].every(n => doors.has('MAP_UNOVA_' + n)), 'where the ship puts you ashore, the captain, the CENTER, the first house and the GYM can be walked to', [...doors]);
+	const wrong = [], list = Object.entries(LOCKED_WARPS).filter(([m]) => /^Unova/.test(m));
+	for (const [m, cells] of list) {
+		await world.load(m);
+		const blocks = []; JSON.stringify(J(`overworld/data/scripts/${m}.json`), (k, v) => { if (v?.op === 'changeblock') blocks.push(v); return v; });
+		for (const c of cells) {
+			const [x, y] = c.split(',').map(Number), g = world.current.layout.map, was = g[y][x], door = () => { const b = world.behaviorAt(x, y); return b >= 0x60 && b <= 0x6e; };
+			const vals = [was, ...blocks.flatMap(o => o.cells.flatMap((v, q) => v != null && o.x + (q & 1) === x && o.y + (q >> 1) === y ? [v] : []))], got = new Set();
+			for (const v of vals) { g[y][x] = v; const open = world.isPassable(x, y); got.add(open); if (open !== (!(v & 0xC00) || door())) wrong.push([m, c, v]); }
+			g[y][x] = was; if (got.size !== 2) wrong.push([m, c, 'never shut, or never open']);
+		}
+	}
+	A(list.length === 4 && !wrong.length, 'a door a script shuts is a wall until a script opens it: ' + list.map(([m, c]) => m + ' ' + c.length).join(', '), wrong);
+	await world.load(back); await refreshMapContent(back);
+}
+
 // ===== 3. the specials =====
 const answer = async (name, more, keys) => { Story.setVar('VAR_RESULT', 99); return await play([special(name, more), END], keys) ? V('VAR_RESULT') : 'stuck'; };
 const buffer = async n => { const s = said; S.mapStrings = { Un_Text_B: `<{STR_VAR_${n}}>` }; await play([{ op: 'msg', text: 'Un_Text_B' }, END]); const r = said[0]; said = s; return r; };
 {   // menus of the game, under a script, by keys alone
-	const seen = {}, under = (name, more, keys, got) => play([special(name, more), mark(got), END], [() => { seen[name] = { pc: pcMenu.open, radio: radioMenu.open, day: daycareMenu.open, credits: optionsMenu.open && optionsMenu.mode, held: cutscene.blocking && V('VAR_T_GOT') !== got }; }, ...keys]).then(ok => ok && V('VAR_T_GOT') === got && seen[name]?.held);
+	const seen = {}, under = (name, more, keys, got) => play([special(name, more), mark(got), END], [() => { seen[name] = { pc: pcMenu.open, radio: radioMenu.open, day: daycareMenu.open, credits: optionsMenu.open && optionsMenu.mode, map: townMap.open && townMap.viewOnly && Fly.REGION_ORDER[townMap.region], held: cutscene.blocking && V('VAR_T_GOT') !== got }; }, ...keys]).then(ok => ok && V('VAR_T_GOT') === got && seen[name]?.held);
 	A(await under('UnovaPC', {}, ['x', 'x', 'x'], 11) && seen.UnovaPC.pc, 'UnovaPC: the storage PC opens, takes keys, and the script waits for it', seen.UnovaPC);
 	A(await under('UnovaRadio', { channel: 'MAPRADIO_POKEMON_CHANNEL' }, ['x', 'x'], 12) && seen.UnovaRadio.radio, 'UnovaRadio: the radio', seen.UnovaRadio);
 	A(await under('UnovaDayCare', {}, ['x', 'x', 'x'], 13) && seen.UnovaDayCare.day, 'UnovaDayCare: the DAY CARE', seen.UnovaDayCare);
@@ -200,7 +227,10 @@ const buffer = async n => { const s = said; S.mapStrings = { Un_Text_B: `<{STR_V
 	A(!S.scriptMenu, 'and afterwards a running script has the keys again');
 	S.mapScripts = { Un_Test: [{ op: 'wait', frames: 9999 }, END] }; runScriptLabel('Un_Test', null); pressKey('Enter');
 	A(!canvasMenuOpen(), 'a script with no such menu up still swallows every key'); cutscene.stop();
-	A(await play([special('UnovaTownMap'), END]) && /NUVEMA TOWN/.test(said[0]), 'UnovaTownMap: says where you are', said);
+	A(await under('UnovaTownMap', {}, ['x'], 15) && seen.UnovaTownMap.map === 'unova' && !townMap.open, "UnovaTownMap: UNOVA's page of the town map, to look at", seen.UnovaTownMap);
+	const page = Fly.FLY.unova; delete Fly.FLY.unova;
+	A(await play([special('UnovaTownMap'), END]) && /NUVEMA TOWN/.test(said[0]), '...and while it has no page, a line that says where you are', said);
+	Fly.FLY.unova = page;
 }
 const [PIKA, LAX] = S.party, egg = mon('togepi', 5, { isEgg: true });
 A(await answer('UnovaShowMon', {}, ['ArrowDown', 'z']) === Story.resolveValue('SPECIES_SNORLAX') && await buffer(1) === '<SNORLAX>', 'UnovaShowMon: the one you point at, its name in the first buffer', V('VAR_RESULT'));
@@ -277,7 +307,9 @@ A(await answer('UnovaBadgeCount') === 2 && U.UNOVA_BADGES.length === 8, "...then
 	A(V('VAR_T_GOT') === 21 && real.now() - t0 >= 180, 'UnovaQuake: shakes, and the script waits for it', real.now() - t0);
 }
 S.party.forEach(m => { m.curHP = 1; });
+A(!Badges.isChampion('UNOVA') && Badges.isExtraRegion('UNOVA'), 'UNOVA has a table of badges, and no Champion yet');
 await play([special('UnovaHallOfFame'), END]);
+A(Badges.isChampion('UNOVA'), 'UnovaHallOfFame: its League is won');
 A(PIKA.curHP === PIKA.maxHP && /PIKACHU, Lv 40/.test(said.join()) && !/TOGEPI/.test(said.join()), 'UnovaHallOfFame: your team is written down and healed (no EGG)', said);
 A(await play([special('UnovaNoSuchThing'), mark(22), END]) && V('VAR_T_GOT') === 22, 'a special nobody knows holds nothing up');
 
@@ -429,7 +461,7 @@ map.object_events = evs0; if (boulders0) map._boulders = boulders0;
 	A(dan && ready && one !== two && two !== three && /DAN/.test(one), 'call one: they want a rematch, then wait for it, then are done for the day', [one, two, three]);
 	Time.updateDailyFlags(day + 1);
 	A(!flag('ENGINE_UNOVA_DAN') && flag('ENGINE_UNOVA_TOXICBADGE'), 'the next day they may ask again, and the badge is still yours');
-	Phone.register('UNOVA:MOM'); A(Phone.phoneContacts().filter(c => c.name === 'MOM').length === 1, 'MOM is in it once');
+	Phone.register('UNOVA:MOM'); A(Phone.phoneContacts().filter(c => c.key.endsWith('MOM')).length === 1, 'MOM (in UNOVA your HOST) is in it once');
 	A(!Phone.contactFor('NOWHERE:NOBODY') && Phone.register('NOWHERE:NOBODY') === 'known' && !Phone.isRegistered('NOWHERE:NOBODY'), 'a number nobody has is no number');
 }
 

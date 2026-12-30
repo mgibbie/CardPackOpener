@@ -7,6 +7,7 @@ import { battle } from './ow_core.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { SINNOH_ROSTER } from './ow_sinnoh.js';
 import * as Dex from './pokedex.js';
+import * as Fly from './flydata.js';
 
 // ---------- the postgame arc, as guidance ----------
 // The content exists (JohKanto's 8 gyms, the Mt Silver league, SINNOH, then the legendaries); this is the layer that TELLS the player so. Lives here rather
@@ -60,9 +61,19 @@ export function postgameObjective() {
 		if (!Story.getFlag('sinnoh_starter_given')) return 'RED has fallen. A new land is open: any FERRY now sails to SANDGEM TOWN in SINNOH, where PROF. ROWAN is expecting you.';
 		return sn >= 8 ? 'All 8 SINNOH badges! The SINNOH POKeMON LEAGUE waits beyond Victory Road.' : `SINNOH awaits: ${8 - sn} of its GYMS remain.`;
 	}
+	// UNOVA opens on SINNOH's, once its row says so (regions_extra.json), and is next
+	if (Badges.isExtraRegion('UNOVA') && Fly.FLY.unova && !Badges.isChampion('UNOVA')) {
+		const un = Badges.count('UNOVA');
+		if (!Story.getFlag('UNOVA_BEGUN')) return `A new land is open: from VERMILION HARBOR the S.S. ANNE now sails to HUMILAU CITY in UNOVA. ${huntLine()}`;   // (the hunt goes on until you sail)
+		if (un >= 8) return 'All 8 UNOVA badges! The UNOVA POKeMON LEAGUE waits beyond Victory Road.';
+		return un || Story.getFlag('EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM') ? `UNOVA awaits: ${8 - un} of its GYMS remain.` : 'You are ashore in UNOVA. MARLON, who runs the GYM in HUMILAU CITY, lives by the water: call at the house.';
+	}
+	return huntLine() || 'Every League is won and every legend is caught. The world is yours to wander.';
+}
+// the legendaries still out there, and where one is ('' once all are caught)
+function huntLine() {
 	const { caught, total } = legendStats();
-	if (caught >= total) return 'Every League is won and every legend is caught. The world is yours to wander.';
-	return `HOOPA's rings are open! ${total - caught} legendary POKeMON still hide in the deep places (${caught}/${total}). ${legendRumor() || ''}`;
+	return caught >= total ? '' : `HOOPA's rings are open! ${total - caught} legendary POKeMON still hide in the deep places (${caught}/${total}). ${legendRumor() || ''}`;
 }
 // quest-log rows for the same arc (appended to the region log by drawQuest)
 export function postgameLog() {

@@ -95,7 +95,9 @@ const harvest = (ts, block, q) => {
 	return best ? +best[0] : null;
 };
 
-const out = {};
+// (UNOVA's rows come from its own importer, tools/import_unova.py: they are kept)
+const dst = path.join(ROOT, 'overworld', 'cut_blocks.json');
+const out = Object.fromEntries(Object.entries(JSON.parse(read(dst)).maps).filter(([id]) => id.startsWith('MAP_UNOVA_')));
 let trees = 0;
 const unresolved = [];
 for (const m of maps) {
@@ -116,7 +118,6 @@ for (const m of maps) {
 		}
 	}
 }
-const dst = path.join(ROOT, 'overworld', 'cut_blocks.json');
 fs.writeFileSync(dst, JSON.stringify({ generated: 'tools/gen_cut_blocks.mjs', maps: out }) + '\n');
 console.log(`${trees} cut trees on ${Object.keys(out).length} maps -> ${path.relative(ROOT, dst)}`);
 for (const [id, list] of Object.entries(out)) console.log('  ' + id + ': ' + list.map(([x, y]) => `(${x},${y})`).join(' '));

@@ -83,6 +83,8 @@ A(FIGURINE_BALLS === BALLS2, 'the overworld\'s figurine balls are the book\'s ta
 	A(noOw.every((w) => w.k !== 'wild') && noOw.some((w) => w.k === 'ball'), 'before the overworld\'s places load: the rest shows');
 	A(Bk.prettyMap('RockTunnel_B1F') === 'Rock Tunnel B1F' && Bk.prettyMap('MAP_SINNOH_ROUTE212_SOUTH') === 'Route 212 South' && Bk.prettyMap('MAP_ROUTE_26') === 'Route 26', 'place names read as names', [Bk.prettyMap('RockTunnel_B1F'), Bk.prettyMap('MAP_SINNOH_ROUTE212_SOUTH')]);
 	const sinnoh = wild.get('sneasel').find((p) => p.region === 'SINNOH');
+	const unova = [...wild.values()].flat().filter((p) => p.region === 'UNOVA');
+	A(unova.length > 100 && !unova.some((p) => /^Unova/i.test(p.map)), 'UNOVA is open: its wild places are listed, by name', [unova.length, unova[0]]);
 	A(sinnoh && !/^Sinnoh/.test(sinnoh.map), 'no region twice ("Sinnoh · Route 216", not "Sinnoh · Sinnoh Route 216")', sinnoh);
 }
 

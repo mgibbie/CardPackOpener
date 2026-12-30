@@ -24,6 +24,7 @@ import { observe } from '../site/machine.js';
 import { moveToMap } from './ow_transitions.js';
 import { GATE_TEXT, blocksEntry } from './johkanto_gate.js';
 import { loadMapRegions } from './region_sync.js';
+import { shutToVisits } from './regions_extra.js';
 import {
 	MP_ON,
 } from './main.js';
@@ -645,7 +646,8 @@ export async function heartbeat(force, withFriends) {
 	} catch (e) { return null; }
 }
 
-// load a friend's current map at their position and follow them live
+// load a friend's current map at their position and follow them live. While S.visiting is set nothing of where you are is
+// kept (savePos, markFlyPoint, noteHealPoint, noteOutdoor): your own place stays the saved one, and leaveVisit goes there.
 export async function visitWorld(f) {
 	const data = await MP.call('presence', { username: f.username });
 	const p = data.presence;
@@ -656,6 +658,8 @@ export async function visitWorld(f) {
 	if (blocksEntry(world.current?.name, file)) { dialog.open(`${f.username} is in the KANTO of old.
 
 ${GATE_TEXT}`); return; }
+	const shut = shutToVisits(file);
+	if (shut) { dialog.open(`${f.username} is in ${shut}.\n\nOnly a CHAMPION of ${shut} can be\ntaken there by a friend.`); return; }
 	// A visit leaves nothing behind: your place stays the one you leave now (savePos, the FLY points and where you wake up all
 	// wait until you are home), so a friend's world is no way past a guard. EXIT, or a reload, puts you back there.
 	savePos();
@@ -719,7 +723,7 @@ export async function coPresenceTick() {
 
 // a friends list (from `friends`, or a heartbeat withFriends): update ghosts for those on
 // my map, follow a visited friend across maps, drop friends who left
-async function applyFriends(data) {
+export async function applyFriends(data) {
 	{
 		if (data && data.friends) S.friends = data.friends;
 		const here = new Set();
@@ -732,6 +736,8 @@ async function applyFriends(data) {
 					if (blocksEntry(world.current?.name, theirFile)) { dialog.open(`${S.visiting.username} went on to the KANTO of old.
 
 ${GATE_TEXT}`); await leaveVisit(); return; }
+					const shut = shutToVisits(theirFile);
+					if (shut) { dialog.open(`${S.visiting.username} went on to ${shut}.\n\nOnly a CHAMPION of ${shut} can be\ntaken there by a friend.`); await leaveVisit(); return; }
 					await moveToMap(theirFile, f.x, f.y);
 				}
 			}

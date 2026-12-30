@@ -118,11 +118,16 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 			// all eight -> RED
 			for (const id of ['rainbow', 'soul', 'marsh', 'volcano', 'earth']) B.earn('JOHKANTO', id);
 			out.allBadges = ow.postgameObjective();
-			// beat RED -> SINNOH; its crown -> the hunt, with a live rumor
+			// beat RED -> SINNOH; its crown -> UNOVA (regions_extra.json); that one's -> the hunt, with a live rumor
 			ow.Story.setFlag('beat_red'); B.crown('JOHKANTO');
 			out.sinnoh = ow.postgameObjective(); out.logRed = ow.postgameLog().map(r => `${r.state}:${r.label}`);
 			B.crown('SINNOH');
-			out.afterSinnoh = ow.postgameObjective();
+			out.unova = [ow.postgameObjective()];
+			for (const f of ['UNOVA_BEGUN', 'EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM', 'ENGINE_UNOVA_WAVEBADGE']) { ow.Story.setFlag(f); out.unova.push(ow.postgameObjective()); }
+			for (const b of ow.RegionsExtra.EXTRA_REGIONS.find(r => r.region === 'UNOVA').badges) ow.Story.setFlag(b.flag);
+			out.unova.push(ow.postgameObjective());
+			B.crown('UNOVA');
+			out.afterUnova = ow.postgameObjective();
 			out.log = ow.postgameLog().map(r => `${r.state}:${r.label}`);
 			return out;
 		});
@@ -133,8 +138,10 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 		A(/RED waits at the summit/i.test(arc.allBadges), 'all 16 badges point at RED', arc.allBadges);
 		A(/SINNOH/.test(arc.sinnoh) && !/legendary/.test(arc.sinnoh) && arc.logRed.some(r => /^locked:LEGENDS/.test(r)),
 			'after RED the game points at SINNOH, and the legends wait', arc.sinnoh);
-		A(/legendary POKeMON still hide/.test(arc.afterSinnoh) && /Rumor places .+ in .+/.test(arc.afterSinnoh),
-			"after SINNOH's League the hunt takes over, with a rumor naming a real lair", arc.afterSinnoh);
+		A([/S\.S\. ANNE.*HUMILAU CITY in UNOVA/, /MARLON/, /8 of its GYMS/, /7 of its GYMS/, /UNOVA POKeMON LEAGUE/].every((re, i) => re.test(arc.unova[i])),
+			"after SINNOH's League it points at UNOVA: the ship, the first house, its GYMS one by one, its League", JSON.stringify(arc.unova));
+		A(/legendary POKeMON still hide/.test(arc.afterUnova) && /Rumor places .+ in .+/.test(arc.afterUnova),
+			"after UNOVA's the hunt takes over, with a rumor naming a real lair", arc.afterUnova);
 		A(arc.log.some(r => /done:MISTY — CERULEAN CITY/.test(r)) && arc.log.some(r => /done:RED — MT SILVER/.test(r))
 			&& arc.log.some(r => /LEGENDS — \d+\/\d+/.test(r)),
 			'the quest log carries the OLD KANTO rows, RED, and the legend count', JSON.stringify(arc.log.slice(0, 4)));
