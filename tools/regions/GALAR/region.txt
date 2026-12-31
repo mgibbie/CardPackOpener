@@ -151,6 +151,14 @@ region GALAR after SINNOH
 	event light swallowed "53 DONE. Max Lair: the beasts, then NECROZMA; PEONIA goes with her father"
 
 	# ---- side stories that run through several places
+	event flock one "Turffield Stadium: the flock is through the first gate"
+	event stray one "Turffield Stadium: a stray" ; event stray two "Turffield Stadium: a stray" ; event stray three "Turffield Stadium: a stray"
+	event bridge battle "7 the viaduct: HOP lost on the bridge"
+	event toxel taken "Route 5 Nursery: TOXEL"
+	event blue one "Hulbury Stadium: a wheel" ; event blue two "Hulbury Stadium: a wheel" ; event red turned "Hulbury Stadium: a wheel" ; event yellow turned "Hulbury Stadium: a wheel"
+	event retaliate given "Hulbury Stadium: SONIA in the front row"
+	event bede drops "8 Mine No. 2: BEDE among the crystals"
+	event brothers chased "26 Wedgehurst: the brothers have run into the laboratory"
 	event letter taken "Turffield: an old letter for FRANK in BALLONLEA"
 	event footprints asked "after 44 Freezington: SONIA counts footprints"
 	event cobalion met "Frigid Sea" ; event terrakion met "Lakeside Cave" ; event virizion met "Giant's Bed"

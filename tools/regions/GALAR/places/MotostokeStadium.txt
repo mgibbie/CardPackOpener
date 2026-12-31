@@ -2,7 +2,7 @@
 place Motostoke Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_GALAR_STADIUM_MOTOSTOKE, section MOTOSTOKE STADIUM, music emerald_MUS_B_DOME_LOBBY
 	door @mat -> Motostoke Terrace@stadium-door
 	door @changing-door -> room Changing Room   closed until mine cleared "Locked. A card hangs on the door: KABU IS TRAINING IN MINE NO. 2. PLEASE FETCH HIM IF IT IS URGENT."
-	door @pitch-door -> room Pitch@side-tunnel   closed until not relics home or hulbury calm "Stewards hold the door. Behind it something is breathing."
+	door @pitch-door -> room Pitch@side-tunnel   closed until hulbury calm "Stewards hold the door. Behind it something is breathing."
 
 	badge FIRE BADGE
 	person KIT staff-f#signing @11,10, faces down, until signed up
@@ -77,7 +77,6 @@ place Motostoke Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 			ROSE appears at @16,14
 			NESSA appears at @13,14
 			MILO appears at @14,14
-			KABU appears at @15,14
 			OPAL appears at @17,14
 			BEA appears at @18,14
 			GORDIE appears at @19,14
@@ -88,7 +87,7 @@ place Motostoke Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 			ROSE "I am ROSE, and I declare the season OPEN! Eight leaders! Eight badges! And at the very end, one CHAMPION!"
 			HOP "Seven. I count seven."
 			ROSE "One of them sends his regrets. PIERS. He does not do stadiums. It would not be PIERS otherwise. HA HA!"
-			ROSE "Beside me: MILO, who begins! NESSA! KABU! BEA! OPAL! GORDIE! And RAIHAN, who has never yet let anybody past quickly!"
+			ROSE "Beside me: MILO, who begins! NESSA! KABU, back there, already warming up! BEA! OPAL! GORDIE! And RAIHAN, who has never yet let anybody past quickly!"
 			RAIHAN "Smile, everybody! That is one for the album!"
 			ROSE "TURFFIELD first! The west road is open! GALAR is looking at you! Now RUN!"
 			HOP "My NUMBER is on a BIG SCREEN, {player}! I have never been so SCARED! It is the BEST day of my LIFE!"
@@ -97,7 +96,6 @@ place Motostoke Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 			ROSE vanishes
 			NESSA vanishes
 			MILO vanishes
-			KABU vanishes
 			OPAL vanishes
 			BEA vanishes
 			GORDIE vanishes
@@ -114,7 +112,7 @@ place Motostoke Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 			rematch daily, team TORKOAL, NINETALES, ARCANINE, SALAZZLE, CENTISKORCH
 				ask "I have changed one thing in my training. Would you like to know what?"
 				beaten "Then I shall change one thing more."
-		person HOP hop#giant @8,11, faces right, here if hulbury calm and not motostoke calm
+		person HOP hop#giant @8,11, faces right, here if season open and hulbury calm and not motostoke calm
 			"It is HOT in here!"
 		person KABU kabu#giant @9,14, faces up, here if hulbury calm and not motostoke calm
 			"Quietly. It hears with its feet."

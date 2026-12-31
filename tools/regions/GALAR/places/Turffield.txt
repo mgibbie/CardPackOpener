@@ -1,13 +1,132 @@
+# A farming town under a giant cut in the turf. The first badge, a riddle in stone, and SONIA's legend.
 place Turffield   kind town, ground LAYOUT_GALAR_TURFFIELD, section TURFFIELD
 	south -> Route 4, offset 8
 	east -> Route 5, offset 4
-	door @pokemon-center-door -> room Pokémon Center
 	door @flower-shop-door -> room Flower Shop
 	door @north-house-door -> room North House
 	door @river-house-door -> room River House
 	door @stadium-door -> Turffield Stadium@mat
 
-	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	sign @town-sign "TURFFIELD." "THE GROUND REMEMBERS EVERYTHING."
+	sign @stadium-sign "TURFFIELD STADIUM. LEADER: MILO." "PLEASE WIPE YOUR FEET. ESPECIALLY THE WOOLOO."
+	sign @signpost-to-the-giant "WEST: THE GIANT. IT IS ON THE LEFT. IT IS HARD TO MISS."
+	sign @road-sign "EAST: ROUTE 5 AND HULBURY."
+	sign @south-sign "SOUTH: ROUTE 4."
+	read @giant-sign "THE GIANT OF TURFFIELD. Age: unknown. Mown twice a year, by MILO, with scissors round the edges."
+	read @turf-giant "White lines in the green, each as long as a street. A giant, and a black swirl above it, and below it very small people. The small people are not running away."
+
+	person staff-m#bridge @50,18, faces left, until GRASS BADGE
+		"The bridge is closed to challengers without a GRASS BADGE. It is stone. It can wait."
+	shut @choke-milo-bridge, back left, until GRASS BADGE "The LEAGUE has put a barrier across the bridge. It opens for a GRASS BADGE."
+	# ---- SONIA and the giant
+	person YAMPER YAMPER#dog @yamper, faces left, here if not yamper followed
+		"Yip! It runs three steps to the west, looks round, and runs back. You are too slow."
+	person SONIA sonia#giant @sonia, faces up, here if not yamper followed
+		"Hm. Hmm. HMMM."
+	scene The giant in the grass   once, talk to SONIA#giant, if not yamper followed
+		SONIA "You found me! YAMPER fetched you, did he not? He fetches everybody. Yesterday he fetched a cow."
+		SONIA "Look at it. A giant and a storm. That is the DARKEST DAY. A black storm over GALAR, and POKéMON as big as mountains."
+		SONIA "And then a hero came, with a sword and a shield, and it was over. That is in every children's book."
+		SONIA "But WHO? What was he called? Which sword? Nobody has ever asked! Three thousand years, and NOBODY asks!"
+		SONIA "I do believe I have just found my work, {player}. How horrible. GRANNY will be unbearable."
+		SONIA "These are for you. Because you listened, and did not yawn once."
+		give Revive 2
+		set yamper followed
+		black
+		SONIA vanishes
+		YAMPER vanishes
+		light
+
+	# ---- the riddle in stone
+	person DAFYDD old_man_1#riddle @riddle-man, faces left
+		before scene The third stone: "Three stones in this town are awake. The first sleeps lower than the flowers are sold, on their left. It is GREEN." "The second stands at the first turning on the right, on the way down. It is WET. The third is by the river, past the red roof. It BURNS." "In that order. Otherwise they are only stones."
+		then: "You spoke with all three? Me they have never answered. Sixty years. They probably do not care for my singing."
+	scene The first stone   once, step on @17,28..@19,28
+		"On the stone somebody has scratched a leaf. It feels warm, as if a hand had just been lying on it."
+	scene The second stone   once, step on @34,26..@36,26, if scene The first stone
+		"A drop, scratched in stone. There really is one hanging on it. It never falls."
+	scene The third stone   once, step on @40,38..@42,38, if scene The second stone
+		"A flame. The stone hums, and behind it something rolls out of the grass. It has been lying there for a very long time."
+		give Expert Belt
+
+	# ---- people of the town
+	person woman_2#washing @20,29, faces up
+		"You can buy your nose full of flowers in there. I go in just to breathe."
+	person boy#sprint @39,21, faces right
+		before GRASS BADGE: "I am going to be a challenger too! In four years! I am training already, by looking at the stadium!"
+		then: "You have the GRASS BADGE! Can I touch it? ...It is only metal. But GOOD metal."
+	person man#hedge @24,15, faces down
+		"The stones were here before the houses. The houses were built where the stones left room. One does not push them."
+	person little_boy#mud @10,32, faces left
+		"I am not dirty. I am FROM here."
+	person man#overlook @22,8, faces up
+		"Up here the wind tells you what the weather will be. It is always right. It is always wind."
+	person sinnoh_ruin_maniac#lines @3,13, faces right
+		before heirs lost: "I have measured the giant! It is EXACTLY as big as it is!"
+		then: "The two with the hair wanted to dig it up. DIG IT UP! MILO asked them not to. Very quietly. They ran."
+	person little_girl#sheep @3,21, faces up
+		"I count WOOLOO to fall asleep. In the morning my dad comes and I am at nine hundred."
+	person hiker#bridge @53,7, faces left
+		"The big bridge on ROUTE 5 goes right over the WILD AREA! Do not look down. No, DO look down!"
+	person youngster#stone @3,31, faces down
+		"If you stand in the middle of the stones and shout, nothing comes back. Where does it GO?"
+	person boy#ball @40,3, faces left
+		"From here you hear the whole stadium roar. When it roars twice, MILO has apologised to somebody."
+	person old_woman#bench @45,20, faces left
+		before GRASS BADGE: "MILO carried my shopping home. And my wardrobe. In ONE go."
+		then: "MILO told everyone about you. That you beat him FAIRLY. He was so pleased that he baked."
+	person lass#pigtail @14,21, faces up
+		"Is the giant a good one or a bad one? My gran says: it is a TALL one."
+	person angler#river @41,33, faces right
+		"Shh. ...No, talk all you like. In here nothing has bitten since spring. I come for the shh."
+	person old_woman#gate @36,28, faces down
+		"The river comes from the hill and goes to HULBURY. The young people do as well."
+	person little_girl#north @21,20, faces up
+		"I left my ball up there. It rolled down. Now it is down here. So everything is fine."
+	item TM Brutal Swing @item-tm97-brutal-swing
+	item TM Solar Beam @item-tm11-solar-beam
+	standing CRAWDAUNT#strong @strong-crawdaunt
+		"It guards its bit of river as if there were gold in it. There is mud in it."
+		fight
+	item X Attack @5,37
+	item X Attack#at-6-36 @6,36
+	item X Attack#at-6-38 @6,38
+	item Max Revive @31,16
+	item Energy Root @47,21
+	hidden Fresh Water @20,7
+	hidden Leaf Stone @2,24
+	hidden Everstone @44,13
+	wild grass: SPROCKO 5, CUBBUG 5, CRAWDAUNT 1
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Miracle Seed, TM Absorb 10000, TM Grass Knot 10000")
+		person woman_2#ctr @4,6, faces right
+			"The nurse gave my GOSSIFLEUR a pot. It ASKED for a pot."
+		person boy#ctr @10,7, faces left
+			before GRASS BADGE: "FIRE against GRASS! I have learnt that! I just have not got any FIRE."
+			then: "The next one is NESSA. WATER! Now I HAVE some FIRE, and now it is wrong again!"
+
 	room Flower Shop   ground LAYOUT_GALAR_TURFFIELD_FLOWER_SHOP
+		person FLORA beauty @seller, faces down
+			"Flowers, seeds, honey! The bees are not for sale. We have asked them."
+			sells Honey, Oran Berry, Pecha Berry, Cheri Berry, Rawst Berry, Miracle Seed
+		person woman_2#shop @9,8, faces up
+			"I should like a flower that needs nothing, costs nothing and lasts for ever. They have shown me a stone."
+		person little_girl#shop @3,4, faces left
+			once: "I help here! I may water everything that does not run away! Here, this one ran away and came back." ; give Leaf Stone
+			then: "Now I am watering the doormat. It is growing too, I think."
+
 	room North House   ground LAYOUT_GALAR_ROOM_COTTAGE
+		person old_man_2#north @3,3, faces down
+			"MILO's grandfather and I raced WOOLOO. Not against each other. Just raced them. We lost."
+		person old_woman#north @8,3, faces down
+			once: "You have the look of someone who has forgotten to eat. Take it along. No arguing." ; give Moomoo Milk 2
+			then: "Have you drunk it? There is more. There is ALWAYS more. We have a cow and no plan."
+
 	room River House   ground LAYOUT_GALAR_ROOM_COTTAGE
+		person woman_1#river @2,3, faces down
+			"The river sings at night. In the day it only hums."
+		person man#river @8,3, faces down
+			"My brother has gone to HULBURY. He says the sea is a river that has finished. He has become very clever there."

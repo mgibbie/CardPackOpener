@@ -118,6 +118,8 @@ place Motostoke Terrace   kind city, ground LAYOUT_GALAR_MOTOSTOKE_TERRACE, sect
 			"This counter is reserved! For MARNIE! Both sides of it!"
 		person SHRILL yell-f#inn @team-yell-2, faces left, here if signed up and not inn cleared
 			"MAAAR-NIE! MAAAR-NIE! ...Your turn, love, sing the second line!"
+		person MARNIE marnie#mat @14,13, faces up, here if signed up and not inn cleared
+			"In a moment. I want to hear if they get to a second verse."
 		person sinnoh_receptionist#desk @19,4, faces down
 			if signed up and not inn cleared: "They have been singing at me for an hour. I only asked for their NAMES."
 			before signed up: "The rooms are for challengers. Sign up at the stadium first, and then come and sleep."
@@ -139,9 +141,7 @@ place Motostoke Terrace   kind city, ground LAYOUT_GALAR_MOTOSTOKE_TERRACE, sect
 				beaten "My throat! It is all scratchy now!"
 			battle SHRILL#inn (NICKIT, ZIGZAGOON_GALAR)
 				beaten "I am a SOPRANO! One does not battle a SOPRANO!"
-			black
-			MARNIE appears at @16,13
-			light
+			MARNIE walks to @15,11
 			LOUD !
 			MARNIE "What are you lot doin'?"
 			SHRILL "MARNIE! We are only keepin' it nice and QUIET for you!"

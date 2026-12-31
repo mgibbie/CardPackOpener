@@ -1,6 +1,115 @@
+# TEAM YELL and the bicycle, a nursery, and the foot of the great bridge.
 place Route 5   kind route, ground LAYOUT_GALAR_ROUTE5, section ROUTE 5
 	west -> Turffield, offset -4
 	east -> Route 5 Viaduct, offset 1
 	door @nursery-door -> room Nursery
 
+	sign @signpost "WEST: TURFFIELD. EAST: THE GREAT BRIDGE AND HULBURY." "POKéMON NURSERY: FOLLOW THE CRYING."
+	sign @bridge-sign "THE GREAT BRIDGE. FIFTY ARCHES." "SPITTING OVER THE EDGE IS FORBIDDEN. SO IS JUMPING. ONE WOULD THINK THAT GOES WITHOUT SAYING."
+
+	trainer GILLIAN reporter_f @7,13, faces down, sees 3, class Reporter
+		HELIOPTILE, EMOLGA
+		meet "GALAR TV! We are LIVE! What are you feeling at this moment? Tell us with a BATTLE!"
+		beaten "And cut! No! Do NOT cut! Why did you cut?"
+		talk "We are doing a piece about the new challengers. The working title is: OH DEAR."
+	trainer CAM cameraman @9,18, faces up, sees 2, class Cameraman
+		KLINK, MAGNEMITE
+		meet "Left a bit. Bit more. Good. Now fight."
+		beaten "I had the cap on the lens."
+		talk "GILLIAN talks, I hold the camera. Both of us think that the other one has it easy."
+	trainer STUART cook @47,7, faces left, sees 2
+		APPLIN, CHERUBI
+		meet "The curry is on the fire! We have got EXACTLY four minutes!"
+		beaten "Three minutes to spare. You may stir."
+		talk "The secret is the apple. The APPLIN does not know that yet."
+	trainer DEBRA breeder-f @33,20, faces left, sees 4
+		MINCCINO, STEENEE
+		meet "They have both been brushed! Do not breathe on them!"
+		beaten "Dust. EVERYWHERE dust."
+		talk "MINCCINO sweeps up after STEENEE, STEENEE stamps after MINCCINO. I just stand by."
+	trainer ADRIAN breeder-m @46,21, faces up, sees 3
+		STUFFUL, CUTIEFLY, RALTS
+		meet "That was the nursery's own flower bed. You trod in it. I SAW it."
+		beaten "Never mind. It was only parsley."
+		talk "STUFFUL has hugged a fence post down. We say: it did well."
+
+	# ---- TEAM YELL and the bicycle
+	person LOUD yell-m#bike @54,22, faces right, here if not bike given
+		"Hand it OVER! MARNIE needs a BIKE!"
+	person SHRILL yell-f#bike @58,21, faces left, here if not bike given
+		"Ring the BELL! Ring it! Oh, he will not even let us RING it!"
+	person PEDAR old_man_2#bike @bike-man, faces down, here if not bike given
+		"Help! They are SINGING at me!"
+	scene TEAM YELL and the bicycle   once, step on @51,19..@51,23, if not bike given
+		PEDAR "You there! These two want my bicycle! The only one of its kind! It has a ROTOM in it!"
+		LOUD "It is for MARNIE! So she can win FASTER!"
+		SHRILL "She does not even know she WANTS one! It is a SURPRISE!"
+		battle LOUD#bike (ZIGZAGOON_GALAR, THIEVUL)
+			beaten "Did you see that? DID you? He just... BAM!"
+		battle SHRILL#bike (SABLEYE, LINOONE_GALAR)
+			beaten "My face paint is running! With EMOTION!"
+		LOUD "We are goin'! But we are goin' LOUDLY!"
+		black
+		LOUD vanishes
+		SHRILL vanishes
+		light
+		PEDAR "Phew. Seven years I have been building it, and they called it a BIKE. It is a ROTOM BIKE!"
+		PEDAR "You ought to have it. With me it only stands in the shed and is bored. It has told me so."
+		set bike given
+		give Bicycle
+		PEDAR "One day it will be able to float as well. I am still working on that. At the moment it can sink."
+		black
+		PEDAR vanishes
+		light
+	person HOP hop#foot @hop-at-the-foot, faces right, here if bike given and not bridge battle
+		"A bike with a FACE! I am not jealous! I am a BIT jealous! I am running on ahead, over the bridge!"
+
+	person fat_man#camp @45,15, faces up
+		once: "Everything I own is in this tent. And two mushrooms too many. Do you want one?" ; give Big Mushroom
+		then:
+			"The curry over there is STUART's. The one here is mine. Mine is better. Do not tell him that I said so. Do tell him."
+			heal "That did you good. It does ME good too, watching somebody eat."
+	person angler#pond @44,24, faces left
+		"The pond has no name. I call it MARGARET. It does not mind."
+	person hiker#cliff @5,10, faces right
+		"TURFFIELD down there, HULBURY over there, and between them nothing but weather. I love nothing but weather."
+	person little_boy#fence @36,10, faces right
+		"There is a TENT in there! I bet someone LIVES in it! I want to live in a tent! With my mum!"
+	person little_girl#nursery @29,25, faces right
+		"The POKéMON at the nursery go in as two and come out as three. Nobody will explain it to me."
+	person old_man_1#bridge @58,11, faces down
+		"In my day one paid a toll on the bridge. One potato. There were rich bridge keepers, in my day."
+	person lass#stile @18,19, faces right
+		before bike given: "Up ahead two people are shouting. On a road with so many COWS on it! That is not polite."
+		then: "You can ride through tall grass with that! It gets caught in the spokes, but it is FAST!"
+	person woman_1#nursery @27,16, faces left
+		"Two POKéMON at a time, no more! The last ones have eaten the fence."
+	standing BLISSEY @nursery-pokemon-1
+		"It has a bib on, and one over its arm. You never know."
+	standing WOOLOO#nursery @nursery-pokemon-2
+		"This one was only going to stay for a weekend. That was in spring."
+	item Heal Ball @item-heal-ball
+	item Heal Ball#2 @item-heal-ball-2
+	item Heal Ball#3 @item-heal-ball-3
+	item Shed Shell @item-shed-shell
+	item TM Attract @item-tm31-attract
+	standing ELDEGOSS#strong @strong-eldegoss
+		"White fluff drifts past. Every flake is looking at you."
+		fight
+	hidden Big Mushroom @40,5
+	hidden Big Mushroom#at-40-6 @40,6
+	wild grass: STUFFUL 18, DOTTLER 13, SWIRLIX 11, SPRITZEE 11, ESPURR 10, MINCCINO 9, SKWOVET 8, WOBBUFFET 5, NUZLEAF 5, APPLIN 5, LOMBRE 5, BIRBIE 5, BERRYUM 5, DRIFLOON 2, DEWPIDER 2, NINCADA 2, FARFETCHD_GALAR 1, ELDEGOSS 1
+	wild rods: MAGIKARP 70, CHEWTLE 20, GOLDEEN 10
+
 	room Nursery   ground LAYOUT_GALAR_ROUTE5_NURSERY
+		person NAN sinnoh_breeder_f#keeper @nursery-woman, faces down
+			day care
+		person TILDA woman_1#toxel @toxel-woman, faces down
+			before toxel taken: "Hold him for a moment, will you? ...Now he is laughing! He NEVER laughs! With me he just crackles." "He is called nothing yet. I cannot keep him, I have carpets. Would you...? Oh, THANK you." ; set toxel taken ; give pokemon TOXEL
+			then: "Does he laugh? Does he sleep? Does he still give little shocks? You get used to it. My hair is just like this now."
+		standing TOXEL @baby-toxel, until toxel taken
+			"It crackles softly, and grins."
+		person little_boy#nursery @2,6, faces down
+			"I was in here for a day too, when I was little. My mum came to fetch me AGAIN."
+		person little_girl#nursery @10,6, faces up
+			"If you listen at an egg, you can hear it being bored."

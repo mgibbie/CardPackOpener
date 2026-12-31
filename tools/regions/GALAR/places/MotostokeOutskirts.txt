@@ -1,4 +1,25 @@
+# A short road along the edge, with half of GALAR lying below it.
 place Motostoke Outskirts   kind route, ground LAYOUT_GALAR_MOTOSTOKE_OUTSKIRTS, section MOTOSTOKE OUTSKIRTS
 	door @mine-mouth -> Mine No. 2@west-mouth
 	door @motostoke-gate -> Motostoke@east-gate, open ground
 
+	sign @mine-sign "GALAR MINE NO. 2. DAMP."
+	sign @brink-board "THE BRINK. A GOOD PLACE FOR LOOKING. A BAD PLACE FOR HATS."
+	trainer CAROLINE sinnoh_lady @32,5, faces left, sees 4
+		YAMPER, SWOOBAT
+		meet "My YAMPER has a pedigree! It goes back further than MINE!"
+		beaten "It has rolled in something. In the middle of its pedigree."
+		talk "One promenades here. One does not WALK. Walking is for people with a destination."
+	trainer RAYMOND staff-m#raymond @18,11, faces left, sees 3
+		GROWLITHE, HERDIER
+		meet "Halt! Routine check! Routine BATTLE!"
+		beaten "Everything in order. More than in order."
+		talk "I guard the gate. The gate stands there by itself, but it likes the company."
+	person old_man_1#brink @12,11, faces down
+		"From here you see the lakes, and at night the red lights in the dens. My wife says: like a town. I say: like eyes."
+	item Amulet Coin @39,8
+	item Great Ball @40,12
+	item Great Ball#at-41-13 @41,13
+	item Great Ball#at-42-12 @42,12
+	hidden PP Up @38,12
+	wild grass: NOCTOWL 19, SUDOWOODO 15, ROGGENROLA 15, PAWNIARD 10, SCRAGGY 9, CROAGUNK 9, KOFFING 8, HATENNA 5, CHEWTLE 5, NEZUTAMA 5, CARDIWING 5, IMPIDIMP 2, RABOOT 2, SAWK 1, THROH 1, SALANDIT 1

@@ -23,13 +23,13 @@ place Wedgehurst   kind town, ground LAYOUT_GALAR_WEDGEHURST, section WEDGEHURST
 	shut @choke-wood, back down, until wood seen by YAMPER "YAMP! ...That was a no."
 
 	# ---- after the season
-	person SORDWARD sordward#lab @sordward, faces down, here if motostoke calm and not lab raided
+	person SORDWARD sordward#lab @sordward, faces down, here if motostoke calm and not lab raided and not brothers chased
 		"A laboratory! How charming! And how very easy to get into."
-	person SHIELBERT shielbert#lab @shielbert, faces down, here if motostoke calm and not lab raided
+	person SHIELBERT shielbert#lab @shielbert, faces down, here if motostoke calm and not lab raided and not brothers chased
 		"We are of ROYAL blood. We do not break in. We are let in, by staff."
-	person HOP hop#lab @39,17, faces right, here if motostoke calm and not lab raided
+	person HOP hop#lab @39,17, faces right, here if motostoke calm and not lab raided and not brothers chased
 		"SONIA is in there! And these two will not let me through!"
-	scene The brothers at the laboratory   once, step on @37,16..@37,17, if motostoke calm and not lab raided
+	scene The brothers at the laboratory   once, step on @37,16..@37,17, if motostoke calm and not lab raided and not brothers chased
 		HOP "{player}! You came! They are carrying things OUT! SONIA's things!"
 		SORDWARD "Not things. EVIDENCE. The young lady writes that GALAR was saved by two nobodies and two dogs."
 		SHIELBERT "While everybody can see on our heads who saved GALAR. A sword. And a shield. It GROWS like that."
@@ -48,6 +48,7 @@ place Wedgehurst   kind town, ground LAYOUT_GALAR_WEDGEHURST, section WEDGEHURST
 		SHIELBERT vanishes
 		light
 		HOP "SONIA! Quick, inside!"
+		set brothers chased
 		black
 		HOP vanishes
 		light
@@ -164,11 +165,11 @@ place Wedgehurst   kind town, ground LAYOUT_GALAR_WEDGEHURST, section WEDGEHURST
 			before galar champion: "PROFESSOR SONIA! I was the first to say it to her! She asked me why I write everything down twice."
 			then: "The book? No, I did not send anybody any pages of the book. Why does everybody ask?"
 
-		person SONIA sonia#raid @8,10, faces down, here if motostoke calm and not lab raided
+		person SONIA sonia#raid @8,10, faces down, here if brothers chased and not lab raided
 			"My notes! Two years! And PADDOCK held the DOOR open for them!"
-		person HOP hop#raid @12,12, faces up, here if motostoke calm and not lab raided
+		person HOP hop#raid @12,12, faces up, here if brothers chased and not lab raided
 			"I should have been faster."
-		scene The spy with the kettle   once, talk to SONIA#raid, if scene The brothers at the laboratory and not lab raided
+		scene The spy with the kettle   once, talk to SONIA#raid, if brothers chased and not lab raided
 			SONIA "I am all right. My notes are not. They have taken the whole box of WISHING STARS, and every page about the relics."
 			SONIA "PADDOCK let them in. My own assistant! He made me tea every morning. BAD tea. I should have known."
 			HOP "They are feeding the stars to POKéMON. That is why TURFFIELD, that is why the GYARADOS!"

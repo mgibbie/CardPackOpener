@@ -1,4 +1,88 @@
+# The wet blue mine. BEDE at the top, TEAM YELL and a CARKOL at the bottom, and at the far end the man everybody is looking for.
 place Mine No. 2   kind cave, ground LAYOUT_GALAR_MINE_NO2, section GALAR MINE NO. 2
 	door @north-mouth -> Hulbury@mine-mouth
 	door @west-mouth -> Motostoke Outskirts@mine-mouth
 
+	person BEDE bede#mine2 @bede, faces up, here if not mine cleared and not bede drops
+		"Nothing. Not one. All this glitter, and it is only STONES."
+	scene BEDE among the crystals   once, step on @35,17..@40,17, if not mine cleared and not bede drops
+		BEDE "You. Of course. Wherever I look for WISHING STARS there is already somebody standing in the light."
+		BEDE "Do you know how many I have found? Fifty-one. For the CHAIRMAN. He said WELL DONE, BEDE. He said it to his telephone, but he meant me."
+		battle BEDE#mine2 (SOLOSIS, GOTHITA, PONYTA_GALAR, HATENNA)
+			beaten "That... I was thinking of something more important."
+		BEDE "You have a talent for turning up. I grant you that. It is not a talent that one puts on a poster."
+		set bede drops
+		black
+		BEDE vanishes
+		light
+	trainer FRANCIS worker#francis @27,17, faces right, sees 1
+		CARKOL, KLINK
+		meet "The cart is stuck, the lamp is out, and now YOU! Fine! At least something is happening!"
+		beaten "And now the wheel is off."
+		talk "Down here the walls glow by themselves. We only bring the lamps out of habit."
+	trainer YVONNE worker#yvonne @45,32, faces down, sees 2
+		ROGGENROLA, TIMBURR, BOLDORE
+		meet "This side tunnel is MINE. I mean: it is a mine. And it is mine."
+		beaten "Have it. It only goes to the wall."
+		talk "I have been digging here for a year. I have found one claw. It was not even fresh."
+	trainer VINCENT staff-m#vincent @19,14, faces right, sees 3
+		DRILBUR, ONIX
+		meet "The rails end here! Tickets, please! Ah. No train. Then a battle, please!"
+		beaten "Your ticket is valid."
+		talk "The line was meant to go right through to MOTOSTOKE. Then the ONIX moved in. The ONIX was here before."
+	# ---- TEAM YELL, a CARKOL, and KABU
+	person LOUD yell-m#mine2 @15,31, faces left, here if not mine cleared
+		"COAL! It has got COAL on its back! That is FREE PAINT!"
+	person SHRILL yell-f#mine2 @15,33, faces left, here if not mine cleared
+		"Hold it STILL! I want to do a MORPEKO!"
+	person CARKOL CARKOL#mine2 @13,32, faces right, here if not mine cleared
+		"It has drawn in its head. Smoke is coming out of it in small, offended puffs."
+	scene TEAM YELL and the CARKOL   once, step on @17,31..@17,33, if not mine cleared
+		LOUD "Stop! STOP! There is an artist at work here! We are makin' BANNERS! For MARNIE! Out of COAL!"
+		SHRILL "And it will not hold STILL!"
+		HOP enters from west to @14,32
+		HOP "{player}! Good! There are two of them and one of me, and it is one CARKOL too sad!"
+		battle LOUD#mine2 (THIEVUL, LIEPARD)
+			beaten "He is black and white and I am BLACK and BLUE!"
+		battle SHRILL#mine2 (LINOONE_GALAR, PANCHAM)
+			beaten "My banner! It only says MAR!"
+		KABU enters from west to @12,31
+		KABU "What is this noise? One trains here."
+		LOUD "KABU! The REAL one! Can you... could you sign this? It only says MAR so far!"
+		KABU "The CARKOL has a home, and it is not a pencil. Go now. And say sorry to it. Properly."
+		SHRILL "...Sorry, CARKOL."
+		black
+		LOUD vanishes
+		SHRILL vanishes
+		CARKOL vanishes
+		light
+		KABU "You stepped in for it without anybody watching. That tells me more than a badge does."
+		KABU "I have been away from my stadium for too long. The door is open now. Come when you are ready. I am always ready. It is a bad habit."
+		HOP "He TALKED to us! KABU! {player}, he has trained in this hole since FOUR in the morning!"
+		HOP "I am off to MOTOSTOKE! West, over the OUTSKIRTS! Last one there washes the CARKOL!"
+		set mine cleared
+		black
+		KABU vanishes
+		HOP vanishes
+		light
+	person worker_m#late @14,33, faces right, from mine cleared
+		"The CARKOL is back at work. Somebody has painted half a MORPEKO on it. It will not let us wash it off."
+	item TM Mud Shot @item-tm53-mud-shot
+	item TM Sand Tomb @item-tm49-sand-tomb
+	item Dusk Ball @item-dusk-ball-1
+	item Dusk Ball#2 @item-dusk-ball-2
+	item Dusk Ball#3 @item-dusk-ball-3
+	item Grip Claw @item-grip-claw
+	standing GASTRODON#strong @50,22
+		"It is lying in the pool and is a slightly different blue from the pool."
+		fight
+	standing DREDNAW#strong @strong-drednaw
+		"Something under the water has just bitten a rail in two."
+		fight
+	standing STUNFISK_GALAR#strong @strong-stunfisk
+		"A rusty trap, open. It blinks."
+		fight
+	hidden Soft Sand @5,21
+	hidden Star Piece @3,23
+	wild floor: SHELLOS 25, WIMPOD 25, CHEWTLE 12, NOIBAT 10, BINACLE 8, SCRAGGY 8, CROAGUNK 8, SHUCKLE 5, STUNFISK_GALAR 1, GASTRODON 1, DREDNAW 1
+	wild rods: BARBOACH 55, CHEWTLE 30, CORPHISH 15
