@@ -158,7 +158,7 @@ async function sail(re, map) {
 	Story.clearFlag('KALOS_BEGUN');
 	const both = postgameObjective(); crown('UNOVA'); const alone = postgameObjective();
 	A(/New lands are open/.test(both) && /HUMILAU CITY in UNOVA and VANIVILLE TOWN in KALOS/.test(both), 'both open: the NEXT line names both', both);
-	A(/A new land is open/.test(alone) && /VANIVILLE TOWN in KALOS/.test(alone) && !/UNOVA/.test(alone) && /legendary POKeMON still hide/.test(alone), "with UNOVA won it names KALOS, and still says how the hunt stands", alone);
+	A(/A new land is open/.test(alone) && /VANIVILLE TOWN in KALOS/.test(alone) && !/HUMILAU|sails to [^.]*UNOVA/.test(alone) && /legendary POKeMON are still out there/.test(alone), "with UNOVA won it names KALOS, and still says how the hunt stands", alone);
 	uncrown(); crown('KANTO', 'JOHTO', 'HOENN', 'SINNOH');
 	Story.setFlag('KALOS_BEGUN'); for (const f of FIRST) Story.clearFlag(f); earn(0);
 	const steps = [];

@@ -91,19 +91,19 @@ MOVES = [
     (r'_gymstars$', r'^candle', {**CANDLE, 'part': [[0, 0, 32, 8]]}),
     (r'_gymtree$', r'^lantern', {**LAMP, 'part': [[3, 1, 13, 14]]}),
     # the League
-    (r'_league$', r'^L:v ', {**SLOW, 'name': 'lava', 'do': 'swell', 'ink': 'fire', 'body': '#f67b29', 'ax': 1.4, 'ay': 1}),
-    (r'_league$', r'^pit of light', {**SLOW, 'name': 'light', 'do': 'rings', 'ink': 'fire white', 'round': [39.5, 39.5, 25], 'a': 1.8}),
-    (r'_league$', r'^L:u ', water('water', '#52a4ee', lap='#9cdeff')),
-    (r'_league$', r'^L:[mn] ', water('water', '#9cdeff', lap='#e6ffff')),
-    (r'_league$', r'^door of (fire|water)', {**SLOW, 'name': 'door', 'do': 'swell', 'ax': 0, 'ay': 1.5, 'part': [[11, 18, 38, 48]]}),
-    (r'_league$', r'^statue of fire', {**FIRE, 'ink': 'fire red dark', 'part': [[0, 0, 32, 31]], 'long': 26, 'lift': 0, 'a': 1.4, 'ms': 201}),
-    (r'_league$', r'^statue of water', {**CRYSTAL, 'name': 'drop', 'ink': 'blue', 'part': [[0, 0, 32, 31]]}),
-    (r'_league$', r'^firefall', {**FALL, 'name': 'firefall', 'ink': 'fire', 'runs': True, 'part': [[8, 20, 41, 52]], 'also': [
+    (r'_(league|hall)$', r'^L:v ', {**SLOW, 'name': 'lava', 'do': 'swell', 'ink': 'fire', 'body': '#f67b29', 'ax': 1.4, 'ay': 1}),
+    (r'_(league|hall)$', r'^pit of light', {**SLOW, 'name': 'light', 'do': 'rings', 'ink': 'fire white', 'round': [39.5, 39.5, 25], 'a': 1.8}),
+    (r'_(league|hall)$', r'^L:u ', water('water', '#52a4ee', lap='#9cdeff')),
+    (r'_(league|hall)$', r'^L:[mn] ', water('water', '#9cdeff', lap='#e6ffff')),
+    (r'_(league|hall)$', r'^door of (fire|water)', {**SLOW, 'name': 'door', 'do': 'swell', 'ax': 0, 'ay': 1.5, 'part': [[11, 18, 38, 48]]}),
+    (r'_(league|hall)$', r'^statue of fire', {**FIRE, 'ink': 'fire red dark', 'part': [[0, 0, 32, 31]], 'long': 26, 'lift': 0, 'a': 1.4, 'ms': 201}),
+    (r'_(league|hall)$', r'^statue of water', {**CRYSTAL, 'name': 'drop', 'ink': 'blue', 'part': [[0, 0, 32, 31]]}),
+    (r'_(league|hall)$', r'^firefall', {**FALL, 'name': 'firefall', 'ink': 'fire', 'runs': True, 'part': [[8, 20, 41, 52]], 'also': [
         {'do': 'swell', 'ink': 'fire', 'ax': 0, 'ay': 1, 'part': [[0, 53, 48, 64]]}]}),
-    (r'_league$', r'^waterfall', {**FALL, 'runs': True, 'part': [[8, 20, 41, 52]], 'also': [
+    (r'_(league|hall)$', r'^waterfall', {**FALL, 'runs': True, 'part': [[8, 20, 41, 52]], 'also': [
         {'do': 'swell', 'ink': 'blue white', 'ax': 0, 'ay': 1, 'part': [[0, 53, 48, 64]]}]}),
-    (r'_league$', r'^badge lamp, lit', {**FIRE, 'part': [[0, 0, 16, 16]]}),
-    (r'_league$', r'^machine that remembers', {'name': 'screen', 'do': 'rings', 'ink': 'blue', 'part': [[17, 8, 62, 31]], 'middle': (39.5, 19.5), 'a': 2, 'long': 32, 'n': 8, 'ms': 268}),
+    (r'_(league|hall)$', r'^badge lamp, lit', {**FIRE, 'part': [[0, 0, 16, 16]]}),
+    (r'_(league|hall)$', r'^machine that remembers', {'name': 'screen', 'do': 'rings', 'ink': 'blue', 'part': [[17, 8, 62, 31]], 'middle': (39.5, 19.5), 'a': 2, 'long': 32, 'n': 8, 'ms': 268}),
     (r'_lysandre$', r'^L:1 ', way(BELT, 'right', ink='#6ae0ee #2d86a8')),
     (r'_lysandre$', r'^L:2 ', way(BELT, 'left', ink='#6ae0ee #2d86a8')),
     (r'_lysandre$', r'^L:3 ', way(BELT, 'up', ink='#6ae0ee #2d86a8')),
@@ -136,6 +136,7 @@ STILL = [
     (r'_coast$', r'^sea hotel', 'a house, the sea is only in its name'),
     (r'_island$', r'^sea tower', 'a house, the sea is only in its name'),
     (r'_office$', r'^water cooler', 'a closed bottle'),
+    (r'_hall$', r'^dull statue', 'its lord is beaten: the light has gone out of it'),
     (r'_league$', r'^column on fire', 'a stone column in the light of the lava'),
     (r'_haunt$', r'^cold hearth', 'no fire has burned in it for years'),
     (r'_gymweb$', r'^photograph', 'a photograph'),
