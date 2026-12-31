@@ -53,7 +53,7 @@ function run(P, entry, from, plan) {
 	}
 	return { ev, forks, assume, st };
 }
-function* ways(P, entry, from, most) {
+export function* ways(P, entry, from, most) {
 	const todo = [[]];
 	for (let n = 0; todo.length && n < most; n++) {
 		const plan = todo.pop(), r = run(P, entry, from, plan); yield r;
