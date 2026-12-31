@@ -353,7 +353,17 @@ async function sail(re, map) {
 	A(!before && !far && there(), 'ROUTE 13: the pass that flew off the GRUNT lies by the big stone at once, not only when you come back', [before, far, there()]);
 	player.facing = 'right'; interact(); await until(() => flag(GOT) && !cutscene.blocking && !dialog.blocking); await sleep(5);
 	A(flag(GOT) && !there(), 'and once taken it lies there no more', [flag(GOT), there()]);
-	Story.clearFlag(GOT); stop();
+	Story.clearFlag(GOT);
+	// a TRAINER whose hour comes while you stand there: the masters of the SUSHI HIGH ROLLER, called up by paying at the door
+	// (only people came on; the five one had just paid 500000 for were not there until one left and came back)
+	const { trainers } = await import('../ow_core.js'), SUSHI = 'KalosLumioseCityRougePlaza_SushiHighRoller', SEAT = 'FLAG_KALOS_EV_SUSHI_SEATED', masters = () => trainers.list.filter(t => !t.hidden && /_Sushi$|Sushi\d$/.test(t.ev.script)).length;
+	Story.clearFlag(SEAT); await visit(SUSHI, 6, 7);
+	const none = masters(), theirs = (world.current.map.object_events || []).filter(o => /Sushi\d$/.test(o.script)); for (const o of theirs) Story.clearFlag(o.flag);
+	syncFlaggedObjects(); await until(() => masters() >= theirs.length); syncFlaggedObjects(); await sleep(5);
+	A(none === 0 && theirs.length === 5 && masters() === 5, 'the five masters one has paid for stand there at once, each of them once', [none, theirs.length, masters()]);
+	for (const o of theirs) Story.setFlag(o.flag); player.setTile(60, 60); syncFlaggedObjects(); const gone = masters(); for (const o of theirs) Story.clearFlag(o.flag); player.setTile(6, 7); syncFlaggedObjects();
+	A(gone === 0 && masters() === 5, 'and one sent off comes back when called again', [gone, masters()]);
+	stop();
 }
 // ===== 8. what the menus say =====
 {

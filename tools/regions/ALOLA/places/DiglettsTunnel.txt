@@ -57,29 +57,33 @@ place Diglett's Tunnel   kind cave, ground LAYOUT_ALOLA_DIGLETTS_TUNNEL
 			"This is OUR tunnel. Since ten minutes ago."
 		person HAU hau#tunnel @hau, faces up, here if burnet heard and not tunnel grunts gone
 			"{player}! Come over here! They are pulling DIGLETT out of the ground, by the HAIR!"
-		scene Hair pulling   once, step on @27,16..@38,16, if burnet heard and not tunnel grunts gone
-			HAU "{player}! Good that you are here! Those two pull at the DIGLETT, by the HAIR! That is so MEAN!"
-			TALL GRUNT "Golden hair! It brings money, yo! Who cares if they squeak?"
-			HAU "I care! And {player} cares! And PELE cares, and she is a VOLCANO!"
-			SHORT GRUNT "...Is that true? With the volcano?"
-			TALL GRUNT "Rubbish! Come here, you!"
-			battle TALL GRUNT#tunnel (SALANDIT, EKANS)
-				beaten "My hair! It got my hair!"
-			"Out of the ground beside you come three golden heads. And beside those three more. And three more."
-			SHORT GRUNT "There are... a lot of them. They are looking at us."
-			HAU "They only want to say good day!"
-			SHORT GRUNT "WE ARE GOING!"
-			black
-			TALL GRUNT vanishes
-			SHORT GRUNT vanishes
-			light
-			HAU "HA! We are a good team! You did the fighting, and I did the volcano!"
-			give Max Ether "HAU presses something into your hand. It sticks a little. It was next to a MALASADA."
-			HAU "OLIVIA's town is just behind! KONIKONI! It smells of soup and of jewels there. I'll go ahead, before it is all eaten!"
-			set tunnel grunts gone
-			black
-			HAU vanishes
-			light
+		mould hair(WHERE, RANGE)
+			scene Hair pulling WHERE   once, step on RANGE, if burnet heard and not tunnel grunts gone
+				you walk to @33,17
+				HAU "{player}! Good that you are here! Those two pull at the DIGLETT, by the HAIR! That is so MEAN!"
+				TALL GRUNT "Golden hair! It brings money, yo! Who cares if they squeak?"
+				HAU "I care! And {player} cares! And PELE cares, and she is a VOLCANO!"
+				SHORT GRUNT "...Is that true? With the volcano?"
+				TALL GRUNT "Rubbish! Come here, you!"
+				battle TALL GRUNT#tunnel (SALANDIT, EKANS)
+					beaten "My hair! It got my hair!"
+				"Out of the ground beside you come three golden heads. And beside those three more. And three more."
+				SHORT GRUNT "There are... a lot of them. They are looking at us."
+				HAU "They only want to say good day!"
+				SHORT GRUNT "WE ARE GOING!"
+				black
+				TALL GRUNT vanishes
+				SHORT GRUNT vanishes
+				light
+				HAU "HA! We are a good team! You did the fighting, and I did the volcano!"
+				give Max Ether "HAU presses something into your hand. It sticks a little. It was next to a MALASADA."
+				HAU "OLIVIA's town is just behind! KONIKONI! It smells of soup and of jewels there. I'll go ahead, before it is all eaten!"
+				set tunnel grunts gone
+				black
+				HAU vanishes
+				light
+		use hair(west, @27,16..@34,16)
+		use hair(east, @35,16..@38,16)
 		person aether-f#lower @aether-staff, faces right, here if burnet heard and not plumeria lost
 			before tunnel grunts gone: "Two hooligans went past me, down there. I noted down their shoe size."
 			then: "You drove them off? How good. We have written a report about it as well. It is a long one. You are not in it."

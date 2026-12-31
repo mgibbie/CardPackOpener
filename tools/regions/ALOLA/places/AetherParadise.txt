@@ -195,6 +195,7 @@ place Aether Paradise   kind building
 			"This is a GOODS lift. You are not goods."
 		shut @choke-faba1, back down, until goods lift by FABA "Not one step further!"
 		scene The key in the coat   once, step on @22,11..@23,11, if ULA'ULA STAMP and not goods lift
+			FABA walks to @22,9
 			FABA "You again. With the cap. Through the BACK DOOR, like the milk."
 			FABA "I invite you, I show you the garden, and you come back as a BURGLAR. And you, GLADION. Your father's jacket does not suit you."
 			black
@@ -603,11 +604,13 @@ place Aether Paradise   kind building
 		read @18,10 "In this one there is a CLEFAIRY. She is looking at the ceiling. The plate says: FOR EVER."
 		person LUSAMINE lusamine#end @lusamine-stands, faces up, here if squad aside and not lusamine lost
 			"Do you see how still they are? So nothing can happen to them."
-		person GUZMA guzma#end @guzma-stands, faces left, here if squad aside and not lusamine lost
+		person GUZMA guzma#end @13,10, faces left, here if squad aside and not lusamine lost
 			"Don't look at the blocks. I've stopped looking at them."
 		person LILLIE lillie#end @9,9, faces right, here if squad aside and not lusamine lost
 			"{player}! NEBBY is in there! In that CAGE!"
 		scene For ever   once, step on @11,14..@12,14, if squad aside and not lusamine lost
+			you walk to @11,12
+			LILLIE walks to @10,11
 			LUSAMINE faces you
 			LUSAMINE "How rude. Nobody comes in here. This room is only for those I love."
 			LILLIE "They are FROZEN, MOTHER!"
@@ -640,7 +643,7 @@ place Aether Paradise   kind building
 			"The crack closes. The cage lies open. In it is something small and hard, like a stone with a star inside."
 			LILLIE "NEBBY? NEBBY!"
 			black
-			GLADION appears at @13,15
+			GLADION appears at @13,14
 			light
 			GLADION "Out there TAPU KOKO is chasing something with ten arms over the sea. HALA is standing on the beach with his jacket off. They are holding them. For today."
 			GLADION "...She is through, isn't she."

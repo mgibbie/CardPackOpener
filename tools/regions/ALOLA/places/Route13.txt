@@ -73,6 +73,7 @@ place Route 13   kind route, ground LAYOUT_ALOLA_ROUTE13
 		person NANU nanu#room @7,5, faces left, here if third call and not fourth call
 			"I was only passing. For four hours."
 		scene The fourth meeting   once, step on @6,6..@7,6, if xurkitree caught up and not fourth call
+			LOOKER walks to @5,4
 			LOOKER "Codename: ELECTRICIAN! Good work! All of KONIKONI has warm soup again!"
 			ANABEL "Two are left, LOOKER. Show the map."
 			LOOKER "Both on this island! Number one, KARTANA. As thin as paper, and it cuts through STEEL. It cut a telegraph pole on ROUTE 17 into slices. Very even slices."

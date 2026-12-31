@@ -105,6 +105,7 @@ place Aether House   kind town, ground LAYOUT_ALOLA_AETHER_HOUSE
 			wait 1
 			light
 			LILLIE "The YUNGOOS! They climbed in at the window! They have got the YUNGOOS!"
+			ACEROLA walks to @10,5
 			ACEROLA "THAT is LOW! He is a BABY!"
 			PLUMERIA "I'm not proud of it. The boss wants to see you. In PO TOWN. Alone. He said I was to bring something you'd come after."
 			PLUMERIA "The kid gets it back. I promise you that. I don't promise much."

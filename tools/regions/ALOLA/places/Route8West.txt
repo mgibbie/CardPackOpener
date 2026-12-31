@@ -96,6 +96,7 @@ place Route 8 West   kind route, ground LAYOUT_ALOLA_ROUTE8_WEST, section Route 
 			before nihilego caught up: "It has not done anything. It has only lost its way. Please remember that when you see it."
 			then: "They say it smells of thunder over there. Take something that sleeps deeply. It sends you to sleep, too."
 		scene The first meeting   once, step on @2,6..@3,6, if looker called and not anabel tried
+			LOOKER walks to @2,4
 			LOOKER "Aha! {player}! You received my card, which nobody was meant to see!"
 			LOOKER "The affair is this. In the last days holes have opened in the sky, and beasts from the other side have come through. We call them ULTRA BEASTS."
 			LOOKER "The other police do not believe us. ALOLA has four kahunas. And one CHAMPION. So, you."
@@ -111,6 +112,7 @@ place Route 8 West   kind route, ground LAYOUT_ALOLA_ROUTE8_WEST, section Route 
 			LOOKER "When it is done, we meet in the motel on ROUTE 2! Never twice in the same room! That is the first rule!"
 			LOOKER "The second I have forgotten!"
 			set anabel tried
+			LOOKER goes home
 		person MINA mina#motel @7,5, faces left, here if pheromosa caught up and not xurkitree caught up
 			before third call: "Oh. It is you. I was only painting the wallpaper. It was too brown."
 			then: "It is made of wires, and of light. I'd love to paint it, but it does not sit still. Or it does, and then the paint boils."

@@ -35,7 +35,7 @@ place Ancient Poni Path   kind route, ground LAYOUT_ALOLA_ANCIENT_PONI_PATH
 		battle SKULL SISTER#last-two (EKANS, MAREANIE, RATICATE_ALOLA)
 			beaten "Good. NOW it's over."
 		heal
-		PLUMERIA appears at @25,13
+		PLUMERIA appears at @25,12
 		PLUMERIA "That's enough, you two."
 		SKULL SISTER "Big sister!"
 		PLUMERIA "I've been looking for you everywhere. The others are at the MEGAMART. They're learning to stack shelves. NANU's making soup. It's terrible soup. Go and eat it."
@@ -45,7 +45,7 @@ place Ancient Poni Path   kind route, ground LAYOUT_ALOLA_ANCIENT_PONI_PATH
 		SKULL GRUNT vanishes
 		SKULL SISTER vanishes
 		light
-		PLUMERIA walks to @25,12
+		PLUMERIA walks to @25,11
 		you face down
 		PLUMERIA "So. Now you. I practised this on the boat, and now it's gone."
 		PLUMERIA "I had the YUNGOOS taken so that you'd come. I knew that LILLIE would go with FABA. I told myself: not my child. That was the worst thing I've ever said, and I said it only to myself."

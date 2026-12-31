@@ -92,6 +92,7 @@ place Heahea City East   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY_EAST, sectio
 		person LILLIE lillie#ring @5,8, faces right, here if mallow trial and not burnet heard
 			"The professor's wife sent for me too. NEBBY is quite still. It knows this room."
 		scene PROFESSOR BURNET's ring   once, step on @7,9..@9,9, if mallow trial and not burnet heard
+			BURNET walks to @7,7
 			BURNET "This is it, my ring. Do not lean on it. An intern leaned on it once. He was back by the evening, but his shoes were not."
 			BURNET "I am BURNET. My husband is called KUKUI, and he sends you his regards. He has a black eye. From a POKéMON, he says."
 			BURNET "Now. Between our world and others there is a skin. Now and then it tears. We call the tear an ULTRA WORMHOLE."
@@ -106,6 +107,7 @@ place Heahea City East   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY_EAST, sectio
 			BURNET "Take this. It lay beside the ring one morning. It does not come from here, and it does good to whoever holds it."
 			give Wide Lens
 			set burnet heard
+			BURNET goes home
 			LILLIE "I shall stay here a while and read. {player}? Please do not say anything. About the bag."
 			black
 			LILLIE vanishes

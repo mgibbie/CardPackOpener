@@ -68,6 +68,7 @@ place Wela Volcano Park   kind route, ground LAYOUT_ALOLA_WELA_VOLCANO_PARK
 			cry MAROWAK_ALOLA ; "It counts the beat with one foot."
 		scene The dance   once, step on @11,15..@12,15, if royal fought and not kiawe trial
 			you walk to @11,13
+			KIAWE walks to @13,12
 			you face up
 			KIAWE "Alola! I dance in the dome so that I am seen. Here I dance so that YOU see."
 			KIAWE "They will dance. Then they dance once more. You tell me what was different. Right or wrong, somebody will want to fight afterwards. It is that sort of mountain."
@@ -111,7 +112,7 @@ place Wela Volcano Park   kind route, ground LAYOUT_ALOLA_WELA_VOLCANO_PARK
 				ran: "The great fire goes down to a little flame. It has seen how you look. That is enough for it."
 			black
 			BIGMAROWAK vanishes
-			KIAWE walks to @11,10
+			KIAWE walks to @11,11
 			light
 			heal
 			KIAWE "You SAW it. You were afraid, and you looked all the same. That is the whole secret of dancing. And of volcanoes."

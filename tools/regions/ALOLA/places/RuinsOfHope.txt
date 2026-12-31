@@ -8,7 +8,7 @@ place Ruins of Hope   kind cave, ground LAYOUT_ALOLA_RUINS_OF_HOPE
 	person LILLIE lillie#ruins @12,14, faces up, here if hapu met and not hapu kahuna
 		"I have only just got here. I did not want to go in to her. One doesn't interrupt somebody who is asking something."
 	scene The stone falls   once, step on @7,18..@13,18, if hapu met and not hapu kahuna
-		you walk to @10,16
+		you walk to @10,14
 		"HAPU is standing before the inner door. She has taken off her hat."
 		HAPU "TAPU FINI. It is me again."
 		HAPU "I have brought carrots. I do not know if you like carrots. My grandfather always said you liked fish. I am not so good at fish."
@@ -22,7 +22,6 @@ place Ruins of Hope   kind cave, ground LAYOUT_ALOLA_RUINS_OF_HOPE
 		HAPU jumps
 		HAPU "..."
 		HAPU "It is quite warm."
-		you walk to @10,14
 		LILLIE "HAPU! Is that... does that mean..."
 		HAPU "It means that I have work to do."
 		HAPU "Alola. I am HAPU. I am the kahuna of PONI. ...I must practise that. It squeaked at the end."

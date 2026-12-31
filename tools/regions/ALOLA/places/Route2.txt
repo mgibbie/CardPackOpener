@@ -121,6 +121,8 @@ place Route 2   kind route, ground LAYOUT_ALOLA_ROUTE2
 			before second call: "Hm. Him you know, her you know. Me you also know. Bad luck."
 			then: "Ten years ago there were three of us as well." "Do not look at me like that. Go and catch something."
 		scene The second meeting   once, step on @6,6..@7,6, if nihilego caught up and not second call
+			LOOKER walks to @5,5
+			ANABEL walks to @5,4
 			LOOKER "Ah! {player}! Codename: PUNCTUAL. Sit down. No, there is no chair. Stand comfortably."
 			LOOKER "Two more holes have opened, both on this island. Two beasts have come out, and neither has gone home."
 			ANABEL "One is all muscle. One is all speed. They have not hurt anyone so far. It is only a matter of time."
@@ -133,6 +135,8 @@ place Route 2   kind route, ground LAYOUT_ALOLA_ROUTE2
 			ANABEL ...
 			LOOKER "Of course. Of course she stays."
 			set second call
+			ANABEL goes home
+			LOOKER goes home
 
 	room Motel Room 4   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
 		person woman_1#room @6,5, faces left

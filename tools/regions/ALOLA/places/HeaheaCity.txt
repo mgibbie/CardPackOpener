@@ -19,8 +19,9 @@ place Heahea City   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY
 
 	# ---- the landing
 	scene Two at the quay   once, step on @17,28..@18,28, if akala reached
-		KUKUI enters from south to @17,25
-		HAU enters from south to @18,25
+		you walk up 3
+		KUKUI enters from south to @16,24
+		HAU enters from south to @19,24
 		black
 		LILLIE appears at @18,26
 		light

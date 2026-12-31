@@ -189,6 +189,7 @@ place Trainers' School   kind town, ground LAYOUT_ALOLA_TRAINERS_SCHOOL
 			if class greeted and JOEY beaten and MIA beaten and HIROMI beaten and JOSEPH beaten: "All four? Before lunch?"
 			then: "JOEY, MIA, HIROMI in the yard. JOSEPH in the classroom." "I hear everything through this window. Everything."
 		scene Teacher against guest   once, step on @9,6..@12,6, if class greeted and JOEY beaten and MIA beaten and HIROMI beaten and JOSEPH beaten and not school done
+			EMILY walks to @12,5
 			EMILY "I watched all four from the window. JOEY wept a little. He wept like somebody who has learnt something."
 			EMILY "Now it is my turn. If I send them to you and do not go myself, what sort of a teacher am I?"
 			battle EMILY (TORRACAT (Intimidate; Fire Fang, Lick, Bite, Double Kick), MAGNETON)

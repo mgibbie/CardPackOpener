@@ -8,9 +8,9 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 	person LILLIE lillie#altar @12,17, faces down, here if canyon trial and not flutes played and not sky black
 		"I waited for you. One should not do this kind of thing alone."
 	scene Two flutes   once, step on @11,20..@13,20, if canyon trial and not flutes played and not sun beast and not moon beast and not sky black
+		you walk to @12,18
 		LILLIE "{player}. We are there."
 		LILLIE "I waited for you. I have learned that one can go alone, and that one doesn't HAVE to."
-		you walk to @12,18
 		LILLIE "I'll take the moon side. You take the sun. I practised, on the way. It sounds like a kettle. But it is a tune."
 		LILLIE walks to @19,16
 		you walk to @5,16
@@ -18,7 +18,12 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 		you face up
 		"You play. She plays. It is not beautiful, and it does not quite fit, and then all of a sudden it fits."
 		shake
+		black
+		you walk to @11,18
+		LILLIE walks to @13,18
+		you face up
 		COSMOEM appears at @12,15
+		light
 		LILLIE "NEBBY!"
 		"The small, hard, dark thing has floated out of the bag. It hangs over the platform, and out of the disc on the wall falls light, as wide as a door, straight on to it."
 		black
@@ -49,16 +54,17 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 		black
 		LILLIE vanishes
 		light
-	person LILLIE lillie#sky @19,16, faces up, from scene Two flutes, until sky black
-		"Come. Up there, to the two beasts of stone. I don't want to call alone."
 	person SOLGALEO SOLGALEO#altar @12,15, faces up, here if sun beast and not sky black
 		cry SOLGALEO ; "It is looking up at the sky between the two beasts of stone. Its mane is standing on end."
 	person LUNALA LUNALA#altar @12,15, faces up, here if moon beast and not sky black
 		cry LUNALA ; "It is looking up at the sky between the two beasts of stone. All its stars have gone small."
 	mould dark-thing(BEAST, KIND, JOINED)
-		scene The dark thing over KIND   once, step on @11,13..@13,13, if BEAST and not sky black
+		scene The dark thing over KIND   once, step on @11,13..@13,13, if BEAST and flutes played and not light back and not sky black
+			black
 			you walk to @12,13
 			you face down
+			LILLIE appears at @13,14
+			light
 			LILLIE "NEBBY. Can you open the sky? Once more? My MOTHER is in there."
 			shake
 			"The sky over the two beasts of stone tears open. But nobody has opened it. Somebody comes OUT."
@@ -67,7 +73,6 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 			LUSAMINE appears at @11,11
 			light
 			GUZMA "Shut it! SHUT IT! Shut the hole!"
-			LILLIE walks to @13,14
 			LILLIE "MOTHER!"
 			GUZMA "She's alive. I carried her. The jellyfish let go of her, because... because there was something BEHIND it. The jellyfish ran AWAY, do you understand? From IT!"
 			"Something black falls out of the sky. It has no face. It has edges."
@@ -88,8 +93,8 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 			wait 1
 			"First the sea goes dark. Then the islands. Then the sky. It does not get night. Night has stars."
 			NECROZMA vanishes
-			DULSE appears at @11,16
-			ZOSSIE appears at @13,16
+			DULSE appears at @11,15
+			ZOSSIE appears at @13,15
 			light
 			DULSE "So. Now you know what it looks like at home."
 			LILLIE "It has flown back through the hole. With NEBBY. {player}... it has taken NEBBY with it."
@@ -152,6 +157,7 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 		"You're BACK! You're all BACK!"
 	scene Light   once, on enter, if light back and not nebby greeted
 		"The sun is rising. It is the wrong time for it. Nobody complains."
+		LILLIE walks to @13,17
 		LILLIE "You're BACK! {player}! It has got light! And NEBBY fell out of the sky, right on top of me! It is so HEAVY now!"
 		LILLIE "MOTHER opened her eyes. She said: your ribbon is crooked. Then she cried. Then she tied it for me."
 		LILLIE "GLADION is coming with the boat. She has to lie down for a long time. The doctor says: the poison is slow, but we are slower. That's meant to be GOOD."

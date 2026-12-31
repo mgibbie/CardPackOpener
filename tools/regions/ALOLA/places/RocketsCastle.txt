@@ -123,6 +123,7 @@ place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
 		scene GUZMA and the door   once, step on @28,14..@30,14, if court seen and not castle open
 			you walk to @29,14
 			GUZMA walks to @30,14
+			GUZMA faces you
 			GUZMA "You! OF COURSE you! Good. I was only WARMING UP."
 			GUZMA "In there is LUSAMINE. She was the first grown-up who said that I was good at something. That it was the wrong thing isn't HER fault. ...Well. A BIT."
 			LEFT GUARD "There are two of you now. That changes nothing. The door has got a big R on it."
@@ -493,13 +494,14 @@ place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
 			light
 			"Then there is only a little wind where it stood."
 			GIOVANNI "...Ah. So it was waiting for somebody to show it that one may."
-			COLRESS enters from south to @12,10
+			COLRESS enters from south to @12,9
 			COLRESS "WHERE DO YOU BELONG? Pardon me. That's what it says on the button."
 			GIOVANNI "Spare yourself the trouble, professor. I know the way. There are a great many worlds. In one of them they will be glad of me."
 			black
 			GIOVANNI vanishes
 			LILLIE appears at @13,7
 			light
+			you face up
 			LILLIE "MOTHER? Mother. It's me."
 			LUSAMINE "...LILLIE. I threw a vase at him."
 			LILLIE "I know. Everybody's talking about it."

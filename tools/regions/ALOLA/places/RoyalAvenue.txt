@@ -123,9 +123,9 @@ place Royal Avenue   kind town, ground LAYOUT_ALOLA_ROYAL_AVENUE
 			"I put on a mask too. My sister said: hello, TOBY."
 
 	room Battle Royal Dome Ring   ground LAYOUT_ALOLA_ROYAL_AVENUE_BATTLE_ROYAL_DOME_RING
-		person THE ROYAL royal#ring @8,7, faces right, here if called to the ring and not royal fought
+		person THE ROYAL royal#ring @9,8, faces right, here if called to the ring and not royal fought
 			"HA! The red corner is mine! Because of the boots!"
-		person HAU hau#ring @14,7, faces left, here if called to the ring and not royal fought
+		person HAU hau#ring @14,8, faces left, here if called to the ring and not royal fought
 			"I am so nervous that I have put my shoes on the wrong way round!"
 		person GLADION gladion#ring @14,10, faces left, here if called to the ring and not royal fought
 			"Come. Let us get it over with."
@@ -136,7 +136,7 @@ place Royal Avenue   kind town, ground LAYOUT_ALOLA_ROYAL_AVENUE
 			you face up
 			"The hall goes dark. Four lights fall on four corners."
 			black
-			you walk to @10,13
+			you walk to @10,10
 			light
 			THE ROYAL "HA! HA! Ladies! Gentlemen! And everybody who has come with a season ticket! The BATTLE! ROYAL!"
 			"HAU runs forward first. THE ROYAL does too. There is a bang."
@@ -152,7 +152,7 @@ place Royal Avenue   kind town, ground LAYOUT_ALOLA_ROYAL_AVENUE
 			HAU "He has shaken my HAND! I am never washing it! GLADION, you too! Give it here!"
 			GLADION ...
 			"GLADION holds out his hand. For about a second."
-			KIAWE walks to @14,13
+			KIAWE walks to @12,12
 			KIAWE "Allow me. I am KIAWE, captain of the fire. I work here because a stage teaches one more than a mountain."
 			KIAWE "I saw you look at all three of them AT ONCE. That is what my trial is about: LOOKING. Come up to me, to WELA VOLCANO, over ROUTE 7."
 			KIAWE "Bring something to drink. And eat no eggs beforehand. The mountain takes it personally."

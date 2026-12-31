@@ -20,14 +20,16 @@ function index() {
 	for (const f of fs.readdirSync(dir).filter(f => /^Alola.*\.json$/.test(f))) {
 		const stem = f.slice(0, -5), file = json('scripts/' + f), S = file.scripts || file, map = json(`maps/${stem}_map.json`), calls = l => (S[l] || []).flatMap(o => [o.label, ...(o.cases || o.options || []).map(c => c.label)].filter(x => x && S[x]));
 		const starts = new Map(), put = (l, how) => { if (S[l]) (starts.get(l) || starts.set(l, []).get(l)).push(how); };
-		for (const o of map.object_events || []) put(o.script, { talk: o.script });
+		// what must have happened before this person stands there (the lines that lay out a map's people)
+		const here = new Map(); for (const l of Object.keys(S).filter(l => /_People/.test(l))) { let who = null; for (const o of S[l]) { if (o.op === 'setflag' && /_TEMP_/.test(o.flag)) here.set(who = o.flag, []); else if (who && o.op === 'branch' && o.cond?.state === false && o.cond.flag) here.get(who).push(o.cond.flag); } }
+		for (const o of map.object_events || []) put(o.script, { talk: o.script, here: here.get(o.flag) || [] });
 		for (const c of map.coord_events || []) put(c.script, { step: [+c.x, +c.y] });
 		for (const b of map.bg_events || []) put(b.script, { read: [+b.x, +b.y] });
 		for (const x of [S.__map__?.onTransition, ...(S.__map__?.onFrame || []).map(o => o.label || o.script)]) if (typeof x === 'string') put(x, { come: true });
 		for (const c of map.coord_events || []) { const k = `${map.id}:${+c.x},${+c.y}`, l = bars.get(k) || bars.set(k, new Set()).get(k); for (const x of [c.script, ...calls(c.script)]) for (const o of S[x] || []) if (o.op === 'branch' && (/_EV_|_BADGE_/.test(o.cond?.flag || '') || o.cond?.trainer)) l.add(o.cond.flag || beaten(o.cond.trainer)); }
 		for (const [l, how] of starts) {
 			// every way through the script from here: what it asks for on the way to each flag it sets
-			const seen = new Set([l]), open = [[l, []]];
+			const seen = new Set([l]), open = [[l, how.flatMap(h => h.here || [])]];
 			for (const [x, needs] of open) {
 				const asks = [...needs], on = (y, more = []) => { if (y && S[y] && !seen.has(y)) { seen.add(y); open.push([y, [...asks, ...more]]); } };
 				for (const o of S[x]) {
@@ -65,6 +67,7 @@ async function doing(w, name, f, opts, depth) {
 				if (!some) break; w.shut.clear(); await w.state(); r = await go();
 			}
 			await w.settle(opts.settle); await w.state(); if (has()) break;
+			if (h.talk && r.why === 'talked') { r = await go(); await w.settle(opts.settle); await w.state(); if (has()) break; }   // (something lay hidden where one stood: picked up first)
 			tried.push(`${map.slice(10)} ${JSON.stringify(h)}: ${r.why}`);
 		}
 		if (has()) break;
@@ -72,12 +75,19 @@ async function doing(w, name, f, opts, depth) {
 	const what = `${name} (${w.at.map.replace('MAP_ALOLA_', '')})`;
 	return depth ? has() : A(has(), what, { tried: tried.slice(0, 8), ways: list.length, at: w.where(), said: w.says.slice(-4), shut: [...w.shut.keys()].slice(0, 8) });
 }
-/** One leg: these events, in this order. */
-export const story = (name, ...events) => leg(name, async w => { for (const e of events) if (typeof e === 'function') await e(w); else await does(w, ...[].concat(e)); });
+/** The hour of the game's day, held there (ALOLA's people keep hours; the clock on the wall must not decide what a walk meets). */
+export const hour = h => w => w.page.evaluate(async h => (await import('/overworld/clock.js')).setHour(h), h);
+/** One leg: these events, in this order. It begins at noon. */
+export const story = (name, ...events) => leg(name, async w => { await hour(12)(w); for (const e of events) if (typeof e === 'function') await e(w); else await does(w, ...[].concat(e)); });
 /** By boat, ferry or anything else somebody offers: spoken to at `from`, `row` chosen (or yes), and there. */
 export const ride = (from, who, to, row = null) => async w => {
 	await w.talk(K(from), who, { settle: { pick: row ? [['.', row]] : [] } }); await w.settle(); await w.state(); w.snaps.clear(); w.shut.clear();
 	A(w.at.map === K(to), `${who} of ${from} takes you to ${to}`, { at: w.where(), said: w.says.slice(-3) });
+};
+/** Signs, flowers, buttons to be pressed one after the other, and what that brings about. */
+export const inOrder = (map, name, ...spots) => async w => {
+	const why = []; for (const [x, y] of spots) why.push((await w.look(K(map), x, y)).why);
+	await w.settle(); await w.state(); w.shut.clear(); A(w.at.flags.has(flag(name)), `${name}: ${spots.length} in their order`, { why, at: w.where(), said: w.says.slice(-3) });
 };
 /** Onto a tile that carries you off. */
 export const through = (from, x, y, to) => async w => {

@@ -18,7 +18,7 @@ import { loadMap } from '../../tools/audit_tile_reach.mjs';
 
 const SAVES = process.env.SAVES || null, LOG = !!process.env.LOG, OVER = process.env.OWDATA_OVER ? path.resolve(process.env.OWDATA_OVER) : null;
 let pass = 0, fail = 0, walking = false;   // (a step that fails ends the walk: nothing after it could be right)
-export const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '\n      ' + String(typeof extra === 'string' ? extra : JSON.stringify(extra)).slice(0, 1400) : '')); if (walking && !process.env.SOFT) throw new Error('STOP'); } return !!c; };
+export const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '\n      ' + String(typeof extra === 'string' ? extra : JSON.stringify(extra)).slice(0, 20000) : '')); if (walking && !process.env.SOFT) throw new Error('STOP'); } return !!c; };
 const LAND = path.basename(process.argv[1]).split('_')[0], REGION = LAND.toUpperCase();
 export const K = n => `MAP_${REGION}_${n}`;                       // a map
 export const EV = n => `FLAG_${REGION}_EV_${n}`;                  // something that has happened
@@ -287,7 +287,8 @@ export async function walk({ n, port, end = false }) {
 		A(!stock.length, 'no trainer met is without a name or a team', stock.slice(0, 5).map(b => [b.map, b.foes]));
 		const far = w.battles.filter(b => b.trainer).flatMap(b => b.foes.filter(([, l]) => !(l >= b.lead - 12 && l <= b.lead + 5)).map(f => [b.name, f, b.lead, b.map]));
 		A(!far.length, `the ${w.battles.filter(b => b.trainer).length} trainers met are at the level of the party's best (12 below to 5 above)`, far.slice(0, 8));
-		const dumb = [...w.heard].filter(([m, [now, own]]) => m.includes(`_${REGION}_`) && (!own || now !== own));
+		const scored = (m, tune) => { const rel = `scripts/${loadMap(m)?.map.name}.json`; try { return JSON.stringify(data(rel)).includes(`"${tune}"`); } catch { return false; } };
+		const dumb = [...w.heard].filter(([m, [now, own]]) => m.includes(`_${REGION}_`) && (!own || (now !== own && !scored(m, now))));   // (a scene may put on a tune of its own: a feast)
 		A(!dumb.length, `each of the ${[...w.heard.keys()].filter(m => m.includes(`_${REGION}_`)).length} places plays its own tune`, dumb.slice(0, 8));
 		A(!g.page.errors.length, 'nothing threw', g.page.errors.slice(0, 5));
 	} catch (e) { walking = false; if (e.message !== 'STOP') A(false, 'the walk went to its end', e.stack); console.log('    stopped on ' + w.at?.map + ' ' + w.at?.x + ',' + w.at?.y); await w.shot('stopped').catch(() => { }); } finally { await g.close(); }

@@ -92,15 +92,15 @@ place Pokémon League   kind building, ground LAYOUT_ALOLA_POKEMON_LEAGUE, secti
 			"You don't have to sit on it. It's uncomfortable. I built it, I ought to know."
 		scene A kitchen chair   once, on enter, if four beaten and not chair brought and not alola champion
 			KUKUI appears at @champion
-			you walk to @11,17
+			you walk to @11,15
 			KUKUI "{player}! WELCOME to the top of ALOLA, yeah!"
 			KUKUI "I was a boy when I went to KANTO. I stood before the four there, and I lost, and I flew home, and the whole way I had one thought: THIS IS WHAT WE NEED, TOO."
 			KUKUI "This hall is twenty years old. It just wasn't STANDING yet."
 			KUKUI "And nobody has ever sat on this chair. It belongs to whoever wins the last fight. So: somebody has to be the last. And who has waited for that longer than the man who..."
 			HAU appears at @11,20
-			HAU "STOOOP! Wait! I'm COMING! It's so HEAVY!"
 			you face down
-			HAU walks to @11,18
+			HAU walks to @11,17
+			HAU "STOOOP! Wait! I'm COMING! It's so HEAVY!"
 			"HAU is carrying a chair. A kitchen chair. One leg is mended with string."
 			HAU "PROFESSOR! Let ME! Please! I've beaten the four! YESTERDAY! ACEROLA let me out by the back door, so that it would be a SURPRISE!"
 			KUKUI "And what is the CHAIR for?"
