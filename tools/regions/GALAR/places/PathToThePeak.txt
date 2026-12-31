@@ -1,0 +1,4 @@
+place Path To the Peak   kind route, ground LAYOUT_GALAR_PATH_TO_THE_PEAK, section PATH TO THE PEAK
+	north -> Crown Shrine, offset -2
+	door @tunnel-mouth -> Tunnel To the Top@north-mouth
+

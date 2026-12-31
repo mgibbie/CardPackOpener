@@ -1,0 +1,9 @@
+place Giant's Bed East   kind route, ground LAYOUT_GALAR_GIANTS_BED_EAST, section GIANT'S BED
+	west -> Giant's Bed, offset 8
+	south -> Giant's Bed South, offset -54
+	south-2 -> Old Cemetery, offset 26
+	north -> Snowslide Slope, offset 14
+	east -> Giant's Foot, offset 0
+	east-2 -> Giant's Foot River, offset 38
+	door @rock-peak-ruins-door -> Rock Peak Ruins@mat
+

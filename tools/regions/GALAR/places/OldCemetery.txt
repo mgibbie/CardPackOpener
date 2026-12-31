@@ -1,0 +1,3 @@
+place Old Cemetery   kind route, ground LAYOUT_GALAR_OLD_CEMETERY, section OLD CEMETERY
+	north -> Giant's Bed East, offset -26
+

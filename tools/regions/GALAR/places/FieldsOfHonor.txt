@@ -1,0 +1,6 @@
+place Fields of Honor   kind route, ground LAYOUT_GALAR_FIELDS_OF_HONOR, section FIELDS OF HONOR
+	south -> Fields of Honor Beach, offset 0
+	north -> Soothing Wetlands, offset 0
+	door @dojo-door -> Master Dojo@mat
+	door @river-mouth -> Courageous Cavern@river-mouth
+

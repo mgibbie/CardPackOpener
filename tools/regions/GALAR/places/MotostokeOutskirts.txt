@@ -1,0 +1,4 @@
+place Motostoke Outskirts   kind route, ground LAYOUT_GALAR_MOTOSTOKE_OUTSKIRTS, section MOTOSTOKE OUTSKIRTS
+	door @mine-mouth -> Mine No. 2@west-mouth
+	door @motostoke-gate -> Motostoke@east-gate, open ground
+

@@ -1,0 +1,5 @@
+place Fields of Honor Beach   kind sea, ground LAYOUT_GALAR_FIELDS_OF_HONOR_BEACH, section FIELDS OF HONOR
+	north -> Fields of Honor, offset 0
+	south -> Workout Sea, offset -36
+	door @station-door -> Armor Station@mat
+

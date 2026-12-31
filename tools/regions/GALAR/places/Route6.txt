@@ -1,0 +1,5 @@
+place Route 6   kind route, ground LAYOUT_GALAR_ROUTE6, section ROUTE 6
+	east -> Hammerlocke West, offset 8
+	north -> Stow-on-Side, offset -10
+	stairs @tunnel-south <-> @tunnel-north
+

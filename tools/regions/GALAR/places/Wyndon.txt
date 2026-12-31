@@ -1,0 +1,19 @@
+place Wyndon   kind city, ground LAYOUT_GALAR_WYNDON, section WYNDON
+	south -> Route 10, offset 8
+	east -> Wyndon Park, offset 0
+	north -> Wyndon North Bank, offset 4
+	door @pokemon-center-door -> room Pokémon Center
+	door @battle-cafe-door -> room Battle Cafe
+	door @hair-salon-door -> room Hair Salon
+	door @boutique-door -> room Boutique
+	door @station-door -> room Station
+	door @isaacs-house-door -> room Isaac's House
+	door @traders-house-door -> room Trader's House
+
+	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Battle Cafe   ground LAYOUT_GALAR_ROOM_BATTLE_CAFE
+	room Hair Salon   ground LAYOUT_GALAR_ROOM_SALON
+	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+	room Station   ground LAYOUT_GALAR_ROOM_STATION
+	room Isaac's House   ground LAYOUT_GALAR_ROOM_FLAT
+	room Trader's House   ground LAYOUT_GALAR_ROOM_FLAT

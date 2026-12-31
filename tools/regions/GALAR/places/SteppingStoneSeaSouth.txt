@@ -1,0 +1,5 @@
+place Stepping-Stone Sea South   kind sea, ground LAYOUT_GALAR_STEPPING_STONE_SEA_SOUTH, section STEPPING-STONE SEA
+	north -> Stepping-Stone Sea, offset 0
+	east -> Loop Lagoon, offset -2
+	south -> Workout Sea West, offset 24
+

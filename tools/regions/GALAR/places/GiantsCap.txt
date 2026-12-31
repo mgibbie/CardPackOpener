@@ -1,0 +1,6 @@
+place Giant's Cap   kind route, ground LAYOUT_GALAR_GIANTS_CAP, section GIANT'S CAP
+	south -> Stony Wilderness, offset 26
+	east -> Dusty Bowl, offset 0
+	north -> Hammerlocke Hills, offset 0
+	west -> Lake of Outrage, offset -30
+

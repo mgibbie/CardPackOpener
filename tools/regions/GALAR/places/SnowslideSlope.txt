@@ -1,0 +1,6 @@
+place Snowslide Slope   kind route, ground LAYOUT_GALAR_SNOWSLIDE_SLOPE, section SNOWSLIDE SLOPE
+	south -> Giant's Bed East, offset -14
+	door @iceberg-ruins-door -> Iceberg Ruins@mat
+	door @tunnel-mouth -> Tunnel To the Top@south-mouth
+	door @alcove-mouth -> Tunnel To the Top@alcove-mouth
+

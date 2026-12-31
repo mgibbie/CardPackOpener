@@ -1,0 +1,5 @@
+place Route 9 Tunnel   kind cave, ground LAYOUT_GALAR_ROUTE9_TUNNEL, section ROUTE 9 TUNNEL
+	door @shutter -> Spikemuth@shutter
+	door @shore-mouth -> Route 9 Shore@tunnel-mouth
+	door @west-mouth -> Route 7 East@tunnel-mouth
+

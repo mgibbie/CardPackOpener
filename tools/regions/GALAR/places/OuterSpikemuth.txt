@@ -1,0 +1,4 @@
+place Outer Spikemuth   kind route, ground LAYOUT_GALAR_OUTER_SPIKEMUTH, section OUTER SPIKEMUTH
+	north -> Circhester Bay, offset -28
+	door @hidden-way -> Spikemuth@hidden-way
+

@@ -1,0 +1,8 @@
+place Giant's Bed   kind route, ground LAYOUT_GALAR_GIANTS_BED, section GIANT'S BED
+	north -> Frostpoint Field, offset 0
+	east -> Giant's Bed East, offset -8
+	south -> Giant's Bed South, offset 20
+	door @great-den -> room Great Den@way-up
+	door @iron-ruins-door -> Iron Ruins@mat
+
+	room Great Den   ground LAYOUT_GALAR_GIANTS_BED_GREAT_DEN

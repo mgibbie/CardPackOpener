@@ -1,0 +1,4 @@
+place Route 1   kind route, ground LAYOUT_GALAR_ROUTE1, section ROUTE 1
+	south -> Postwick, offset -6
+	north -> Wedgehurst, offset -8
+

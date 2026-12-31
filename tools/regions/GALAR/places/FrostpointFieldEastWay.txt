@@ -1,0 +1,4 @@
+place Frostpoint Field East Way   kind route, ground LAYOUT_GALAR_FROSTPOINT_FIELD_EAST_WAY, section FROSTPOINT FIELD
+	west -> Freezington, offset -4
+	south -> Frostpoint Field, offset -58
+

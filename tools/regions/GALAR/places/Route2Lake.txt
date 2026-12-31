@@ -1,0 +1,4 @@
+place Route 2 Lake   kind route, ground LAYOUT_GALAR_ROUTE2_LAKE, section ROUTE 2
+	west -> Route 2, offset 6
+	north -> Route 2 Lakeside, offset 12
+

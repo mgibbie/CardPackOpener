@@ -1,0 +1,8 @@
+place Hammerlocke   kind city, ground LAYOUT_GALAR_HAMMERLOCKE, section HAMMERLOCKE
+	west -> Hammerlocke West, offset 0
+	east -> Hammerlocke East, offset 0
+	door @pokemon-center-door -> room Pokémon Center
+	door @stadium-door -> Hammerlocke Stadium@mat
+	door @south-gate -> Hammerlocke Hills@hammerlocke-gate, open ground
+
+	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER

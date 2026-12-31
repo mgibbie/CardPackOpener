@@ -1,0 +1,5 @@
+place Slippery Slope   kind route, ground LAYOUT_GALAR_SLIPPERY_SLOPE, section SLIPPERY SLOPE
+	east -> Slippery Slope East, offset 0
+	south -> Freezington, offset 14
+	door @station-door -> Crown Tundra Station@mat
+

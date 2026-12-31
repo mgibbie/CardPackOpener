@@ -1,0 +1,6 @@
+place Wyndon Stadium Hill   kind city, ground LAYOUT_GALAR_WYNDON_STADIUM_HILL, section WYNDON
+	south -> Wyndon Park, offset -2
+	door @north-center-door -> room North Center
+	door @stadium-door -> Wyndon Stadium@mat
+
+	room North Center   ground LAYOUT_GALAR_ROOM_CENTER

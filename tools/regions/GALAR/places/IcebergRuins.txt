@@ -1,0 +1,3 @@
+place Iceberg Ruins   kind building, ground LAYOUT_GALAR_ICEBERG_RUINS, section ICEBERG RUINS, music emerald_MUS_SEALED_CHAMBER
+	door @mat -> Snowslide Slope@iceberg-ruins-door
+

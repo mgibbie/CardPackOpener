@@ -1,0 +1,7 @@
+place Max Lair   kind building, ground LAYOUT_GALAR_MAX_LAIR, section MAX LAIR, music emerald_MUS_B_PIKE
+	door @mat -> Slippery Slope East@lair-door
+	door @den-gate -> room Den@gate
+	door @inner-door -> room Wormholes@lair-door
+
+	room Den   ground LAYOUT_GALAR_MAX_LAIR_DEN, music emerald_MUS_CAVE_OF_ORIGIN
+	room Wormholes   ground LAYOUT_GALAR_MAX_LAIR_WORMHOLES, music emerald_MUS_CAVE_OF_ORIGIN

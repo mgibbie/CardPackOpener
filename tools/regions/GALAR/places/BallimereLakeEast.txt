@@ -1,0 +1,8 @@
+place Ballimere Lake East   kind route, ground LAYOUT_GALAR_BALLIMERE_LAKE_EAST, section BALLIMERE LAKE
+	north -> Giant's Bed South, offset -62
+	west -> Ballimere Lake North, offset 0
+	west-3 -> Ballimere Lake South, offset 48
+	west-2 -> Dyna Tree Hill, offset 18
+	door @cave-west-mouth -> Lakeside Cave@west-mouth
+	door @cave-east-mouth -> Lakeside Cave@east-mouth
+

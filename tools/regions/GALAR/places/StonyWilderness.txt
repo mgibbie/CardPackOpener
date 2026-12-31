@@ -1,0 +1,6 @@
+place Stony Wilderness   kind route, ground LAYOUT_GALAR_STONY_WILDERNESS, section STONY WILDERNESS
+	south -> Bridge Field, offset -2
+	north -> Giant's Cap, offset -26
+	north-2 -> Dusty Bowl, offset 20
+	north-3 -> Giant's Mirror, offset 60
+

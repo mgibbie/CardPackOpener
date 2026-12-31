@@ -1,0 +1,8 @@
+place Tunnel To the Top   kind cave, ground LAYOUT_GALAR_TUNNEL_TO_THE_TOP, section TUNNEL TO THE TOP
+	door @south-mouth -> Snowslide Slope@tunnel-mouth
+	door @alcove-mouth -> Snowslide Slope@alcove-mouth
+	door @way-down -> room Hot Springs@way-up
+	door @ledge-down -> room Hot Springs@ledge-up
+	door @north-mouth -> Path To the Peak@tunnel-mouth
+
+	room Hot Springs   ground LAYOUT_GALAR_TUNNEL_TO_THE_TOP_HOT_SPRINGS

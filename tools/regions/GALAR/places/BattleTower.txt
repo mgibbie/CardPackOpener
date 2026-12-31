@@ -1,0 +1,3 @@
+place Battle Tower   kind building, ground LAYOUT_GALAR_BATTLE_TOWER, section BATTLE TOWER, music crystal_MUSIC_BATTLE_TOWER_THEME
+	door @lift -> Rose Tower Lift Hall@battle-lift
+

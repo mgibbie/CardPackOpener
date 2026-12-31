@@ -1,0 +1,7 @@
+place Hammerlocke Hills   kind route, ground LAYOUT_GALAR_HAMMERLOCKE_HILLS, section HAMMERLOCKE HILLS
+	south -> Giant's Cap, offset 0
+	south-2 -> Dusty Bowl, offset 46
+	south-3 -> Giant's Mirror, offset 86
+	west -> Lake of Outrage, offset 6
+	door @hammerlocke-gate -> Hammerlocke@south-gate, open ground
+

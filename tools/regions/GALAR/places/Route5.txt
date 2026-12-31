@@ -1,0 +1,6 @@
+place Route 5   kind route, ground LAYOUT_GALAR_ROUTE5, section ROUTE 5
+	west -> Turffield, offset -4
+	east -> Route 5 Viaduct, offset 1
+	door @nursery-door -> room Nursery
+
+	room Nursery   ground LAYOUT_GALAR_ROUTE5_NURSERY

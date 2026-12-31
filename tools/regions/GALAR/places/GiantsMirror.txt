@@ -1,0 +1,5 @@
+place Giant's Mirror   kind route, ground LAYOUT_GALAR_GIANTS_MIRROR, section GIANT'S MIRROR
+	south -> Stony Wilderness, offset -60
+	west -> Dusty Bowl, offset 0
+	north -> Hammerlocke Hills, offset -86
+

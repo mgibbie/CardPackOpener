@@ -1,0 +1,5 @@
+place Challenge Road   kind route, ground LAYOUT_GALAR_CHALLENGE_ROAD, section CHALLENGE ROAD
+	west -> Training Lowlands, offset 30
+	door @tower-door -> Tower of Darkness@mat
+	door @brawlers-mouth -> Brawlers' Cave@top-mouth
+

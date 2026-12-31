@@ -1,0 +1,4 @@
+place Route 8 Steamdrift Way   kind route, ground LAYOUT_GALAR_ROUTE8_STEAMDRIFT_WAY, section ROUTE 8
+	south -> Route 8, offset -29
+	north -> Circhester, offset 14
+

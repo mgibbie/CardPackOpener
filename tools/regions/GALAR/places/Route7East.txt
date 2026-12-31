@@ -1,0 +1,4 @@
+place Route 7 East   kind route, ground LAYOUT_GALAR_ROUTE7_EAST, section ROUTE 7
+	west -> Route 7, offset -2
+	door @tunnel-mouth -> Route 9 Tunnel@west-mouth
+

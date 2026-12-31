@@ -1,0 +1,3 @@
+place Iron Ruins   kind building, ground LAYOUT_GALAR_IRON_RUINS, section IRON RUINS, music emerald_MUS_SEALED_CHAMBER
+	door @mat -> Giant's Bed@iron-ruins-door
+

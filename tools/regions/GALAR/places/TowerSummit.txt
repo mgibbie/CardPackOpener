@@ -1,0 +1,3 @@
+place Tower Summit   kind building, ground LAYOUT_GALAR_TOWER_SUMMIT, section TOWER SUMMIT, music emerald_MUS_CAVE_OF_ORIGIN
+	door @lift -> Energy Plant@summit-lift
+

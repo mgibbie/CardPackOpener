@@ -1,0 +1,4 @@
+place Route 4   kind route, ground LAYOUT_GALAR_ROUTE4, section ROUTE 4
+	north -> Turffield, offset -8
+	door @mine-mouth -> Mine@north-mouth
+

@@ -1,0 +1,4 @@
+place Giant's Seat   kind route, ground LAYOUT_GALAR_GIANTS_SEAT, section GIANT'S SEAT
+	west -> South Lake Miloch, offset 0
+	north -> North Lake Miloch, offset -46
+

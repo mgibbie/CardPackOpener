@@ -1,0 +1,3 @@
+place Workout Sea East   kind sea, ground LAYOUT_GALAR_WORKOUT_SEA_EAST, section WORKOUT SEA
+	west -> Workout Sea, offset 70
+

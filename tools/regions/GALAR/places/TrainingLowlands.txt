@@ -1,0 +1,7 @@
+place Training Lowlands   kind route, ground LAYOUT_GALAR_TRAINING_LOWLANDS, section TRAINING LOWLANDS
+	south -> Forest of Focus, offset 0
+	east -> Challenge Road, offset -30
+	west -> Honeycalm Sea, offset 0
+	door @tunnel-mouth -> Warm-Up Tunnel@south-mouth
+	door @brawlers-mouth -> Brawlers' Cave@lowlands-mouth
+

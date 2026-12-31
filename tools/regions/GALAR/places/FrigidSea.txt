@@ -1,0 +1,6 @@
+place Frigid Sea   kind sea, ground LAYOUT_GALAR_FRIGID_SEA, section FRIGID SEA
+	east -> Frigid Sea East, offset 0
+	south -> Three-Point Pass, offset 8
+	door @caves-mouth -> Roaring-Sea Caves@east-mouth
+	door @north-caves-mouth -> Roaring-Sea Caves North@sea-mouth
+

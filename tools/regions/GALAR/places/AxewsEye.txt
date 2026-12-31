@@ -1,0 +1,4 @@
+place Axew's Eye   kind route, ground LAYOUT_GALAR_AXEWS_EYE, section AXEW'S EYE
+	north -> East Lake Axewell, offset 0
+	east -> East Lake Axewell South Shore, offset 0
+

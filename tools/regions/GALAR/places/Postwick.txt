@@ -1,0 +1,12 @@
+place Postwick   kind town, ground LAYOUT_GALAR_POSTWICK, section POSTWICK
+	west -> Slumbering Weald, offset -18
+	north -> Route 1, offset 6
+	door @your-home-door -> room Your Home
+	door @hops-home-door -> room Hop's Home
+
+	room Your Home   ground LAYOUT_GALAR_POSTWICK_YOUR_HOME
+		door @stairs -> room Your Home Bedroom@stairs
+	room Your Home Bedroom   ground LAYOUT_GALAR_ROOM_UPSTAIRS
+	room Hop's Home   ground LAYOUT_GALAR_POSTWICK_HOPS_HOME
+		door @stairs -> room Hop's Home Leon's Room@stairs
+	room Hop's Home Leon's Room   ground LAYOUT_GALAR_ROOM_UPSTAIRS_GALAR_FLATS

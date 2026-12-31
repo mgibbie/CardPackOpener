@@ -1,0 +1,4 @@
+place Slippery Slope East   kind route, ground LAYOUT_GALAR_SLIPPERY_SLOPE_EAST, section SLIPPERY SLOPE
+	west -> Slippery Slope, offset 0
+	door @lair-door -> Max Lair@mat
+

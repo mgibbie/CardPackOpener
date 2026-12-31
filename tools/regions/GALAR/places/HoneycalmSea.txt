@@ -1,0 +1,6 @@
+place Honeycalm Sea   kind sea, ground LAYOUT_GALAR_HONEYCALM_SEA, section HONEYCALM SEA
+	south -> Challenge Beach, offset 16
+	east -> Training Lowlands, offset 0
+	north -> Honeycalm Island, offset 16
+	west -> Insular Sea, offset 0
+

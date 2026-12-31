@@ -1,0 +1,6 @@
+place Courageous Cavern Pillar Hall   kind cave, ground LAYOUT_GALAR_COURAGEOUS_CAVERN_PILLAR_HALL, section COURAGEOUS CAVERN
+	east -> Courageous Cavern, offset 0
+	south -> Courageous Cavern Bottom, offset 12
+	door @beach-mouth -> Challenge Beach@cavern-mouth
+	door @lagoon-mouth -> Loop Lagoon@cavern-mouth
+

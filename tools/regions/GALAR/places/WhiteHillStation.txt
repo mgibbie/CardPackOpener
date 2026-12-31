@@ -1,0 +1,3 @@
+place White Hill Station   kind town, ground LAYOUT_GALAR_WHITE_HILL_STATION, section WHITE HILL STATION
+	north -> Route 10, offset -6
+

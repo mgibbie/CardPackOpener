@@ -1,0 +1,8 @@
+place East Lake Axewell   kind route, ground LAYOUT_GALAR_EAST_LAKE_AXEWELL, section EAST LAKE AXEWELL
+	north -> Motostoke, offset 2
+	west-2 -> West Lake Axewell, offset 42
+	west -> Watchtower Ruins, offset -2
+	south-2 -> East Lake Axewell South Shore, offset 26
+	south -> Axew's Eye, offset 0
+	east -> North Lake Miloch, offset 42
+

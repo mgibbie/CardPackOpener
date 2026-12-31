@@ -1,0 +1,29 @@
+place Circhester   kind town, ground LAYOUT_GALAR_CIRCHESTER, section CIRCHESTER
+	south -> Route 8 Steamdrift Way, offset -14
+	south-2 -> Route 9, offset 32
+	door @pokemon-center-door -> room Pokémon Center
+	door @first-house-door -> room First House
+	door @hotel-ionia-west-door -> room Hotel Ionia West
+	door @hotel-ionia-east-door -> room Hotel Ionia East
+	door @bobs-your-uncle-door -> room Bob's Your Uncle
+	door @boutique-door -> room Boutique
+	door @hair-salon-door -> room Hair Salon
+	door @stadium-door -> Circhester Stadium@mat
+
+	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room First House   ground LAYOUT_GALAR_ROOM_COTTAGE
+	room Hotel Ionia West   ground LAYOUT_GALAR_CIRCHESTER_HOTEL_IONIA_WEST
+		door @room-1 -> room Hotel Ionia West Room 1
+		door @room-2 -> room Hotel Ionia West Room 2
+	room Hotel Ionia East   ground LAYOUT_GALAR_CIRCHESTER_HOTEL_IONIA_EAST
+		door @room-2 -> room Hotel Ionia East Room 2
+		door @room-3 -> room Hotel Ionia East Room 3
+		door @room-4 -> room Hotel Ionia East Room 4
+	room Hotel Ionia West Room 1   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+	room Hotel Ionia West Room 2   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+	room Hotel Ionia East Room 2   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+	room Hotel Ionia East Room 3   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+	room Hotel Ionia East Room 4   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+	room Bob's Your Uncle   ground LAYOUT_GALAR_CIRCHESTER_BOBS_YOUR_UNCLE
+	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+	room Hair Salon   ground LAYOUT_GALAR_ROOM_SALON

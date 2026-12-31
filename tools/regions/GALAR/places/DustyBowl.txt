@@ -1,0 +1,6 @@
+place Dusty Bowl   kind route, ground LAYOUT_GALAR_DUSTY_BOWL, section DUSTY BOWL
+	south -> Stony Wilderness, offset -20
+	west -> Giant's Cap, offset 0
+	east -> Giant's Mirror, offset 0
+	north -> Hammerlocke Hills, offset -46
+

@@ -1,0 +1,7 @@
+place Soothing Wetlands   kind route, ground LAYOUT_GALAR_SOOTHING_WETLANDS, section SOOTHING WETLANDS
+	south -> Fields of Honor, offset 0
+	north -> Forest of Focus, offset 0
+	west -> Challenge Beach, offset -40
+	door @cavern-mouth -> Courageous Cavern@north-mouth
+	door @brawlers-mouth -> Brawlers' Cave@west-mouth
+

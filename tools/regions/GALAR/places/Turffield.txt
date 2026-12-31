@@ -1,0 +1,13 @@
+place Turffield   kind town, ground LAYOUT_GALAR_TURFFIELD, section TURFFIELD
+	south -> Route 4, offset 8
+	east -> Route 5, offset 4
+	door @pokemon-center-door -> room Pokémon Center
+	door @flower-shop-door -> room Flower Shop
+	door @north-house-door -> room North House
+	door @river-house-door -> room River House
+	door @stadium-door -> Turffield Stadium@mat
+
+	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Flower Shop   ground LAYOUT_GALAR_TURFFIELD_FLOWER_SHOP
+	room North House   ground LAYOUT_GALAR_ROOM_COTTAGE
+	room River House   ground LAYOUT_GALAR_ROOM_COTTAGE

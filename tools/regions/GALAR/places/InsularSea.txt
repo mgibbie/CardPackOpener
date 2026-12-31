@@ -1,0 +1,4 @@
+place Insular Sea   kind sea, ground LAYOUT_GALAR_INSULAR_SEA, section INSULAR SEA
+	east -> Honeycalm Sea, offset 0
+	south -> Stepping-Stone Sea, offset 12
+

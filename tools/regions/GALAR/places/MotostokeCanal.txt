@@ -1,0 +1,3 @@
+place Motostoke Canal   kind city, ground LAYOUT_GALAR_MOTOSTOKE_CANAL, section MOTOSTOKE
+	north -> Motostoke Terrace, offset -2
+

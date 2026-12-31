@@ -1,0 +1,6 @@
+place Giant's Bed South   kind route, ground LAYOUT_GALAR_GIANTS_BED_SOUTH, section GIANT'S BED
+	north -> Giant's Bed, offset -20
+	north-2 -> Giant's Bed East, offset 54
+	south -> Ballimere Lake, offset -14
+	south-2 -> Ballimere Lake East, offset 62
+

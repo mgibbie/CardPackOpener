@@ -1,0 +1,4 @@
+place Route 8   kind route, ground LAYOUT_GALAR_ROUTE8, section ROUTE 8
+	south -> Route 7, offset -1
+	north -> Route 8 Steamdrift Way, offset 29
+

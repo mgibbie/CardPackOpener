@@ -1,0 +1,3 @@
+place Frigid Sea East   kind sea, ground LAYOUT_GALAR_FRIGID_SEA_EAST, section FRIGID SEA
+	west -> Frigid Sea, offset 0
+

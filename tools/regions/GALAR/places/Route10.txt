@@ -1,0 +1,4 @@
+place Route 10   kind route, ground LAYOUT_GALAR_ROUTE10, section ROUTE 10
+	south -> White Hill Station, offset 6
+	north -> Wyndon, offset -8
+

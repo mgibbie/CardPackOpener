@@ -1,0 +1,9 @@
+place Master Dojo   kind building, ground LAYOUT_GALAR_MASTER_DOJO, section MASTER DOJO, music crystal_MUSIC_DANCING_HALL
+	door @mat -> Fields of Honor@dojo-door
+	door @kitchen-door -> room Kitchen
+	door @bedroom-door -> room Bedroom
+	door @back-doors -> room Back Court@hall-doors
+
+	room Kitchen   ground LAYOUT_GALAR_MASTER_DOJO_KITCHEN, music crystal_MUSIC_DANCING_HALL
+	room Bedroom   ground LAYOUT_GALAR_MASTER_DOJO_BEDROOM, music crystal_MUSIC_DANCING_HALL
+	room Back Court   ground LAYOUT_GALAR_MASTER_DOJO_BACK_COURT, music crystal_MUSIC_DANCING_HALL

@@ -1,0 +1,5 @@
+place Route 3   kind route, ground LAYOUT_GALAR_ROUTE3, section ROUTE 3
+	east -> Motostoke Terrace, offset 4
+	door @mine-mouth -> Mine@south-mouth
+	door @ledge -> Mine@ledge
+

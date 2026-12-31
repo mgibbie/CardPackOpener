@@ -1,0 +1,5 @@
+place Giant's Foot   kind route, ground LAYOUT_GALAR_GIANTS_FOOT, section GIANT'S FOOT
+	west -> Giant's Bed East, offset 0
+	south -> Giant's Foot River, offset 0
+	door @caves-mouth -> Roaring-Sea Caves@south-mouth
+

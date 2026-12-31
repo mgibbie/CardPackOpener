@@ -1,0 +1,16 @@
+place Hammerlocke West   kind city, ground LAYOUT_GALAR_HAMMERLOCKE_WEST, section HAMMERLOCKE
+	east -> Hammerlocke, offset 0
+	west -> Route 6, offset -8
+	door @west-center-door -> room West Center
+	door @battle-cafe-door -> room Battle Cafe
+	door @boutique-door -> room Boutique
+	door @hair-salon-door -> room Hair Salon
+	door @vault-door -> room Vault
+
+	room West Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Battle Cafe   ground LAYOUT_GALAR_ROOM_BATTLE_CAFE
+	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+	room Hair Salon   ground LAYOUT_GALAR_ROOM_SALON
+	room Vault   ground LAYOUT_GALAR_HAMMERLOCKE_WEST_VAULT
+		door @upper-hall-door -> room Vault Upper Hall
+	room Vault Upper Hall   ground LAYOUT_GALAR_HAMMERLOCKE_WEST_VAULT_UPPER_HALL

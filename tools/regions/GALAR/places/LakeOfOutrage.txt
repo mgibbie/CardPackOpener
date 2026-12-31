@@ -1,0 +1,4 @@
+place Lake of Outrage   kind route, ground LAYOUT_GALAR_LAKE_OF_OUTRAGE, section LAKE OF OUTRAGE
+	east -> Hammerlocke Hills, offset -6
+	east-2 -> Giant's Cap, offset 30
+

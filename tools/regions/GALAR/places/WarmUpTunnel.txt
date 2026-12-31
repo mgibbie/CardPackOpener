@@ -1,0 +1,4 @@
+place Warm-Up Tunnel   kind cave, ground LAYOUT_GALAR_WARM_UP_TUNNEL, section WARM-UP TUNNEL
+	door @south-mouth -> Training Lowlands@tunnel-mouth
+	door @north-mouth -> Potbottom Desert@tunnel-mouth
+

@@ -1,0 +1,6 @@
+place Dyna Tree Hill   kind route, ground LAYOUT_GALAR_DYNA_TREE_HILL, section DYNA TREE HILL
+	west -> Ballimere Lake, offset -18
+	north -> Ballimere Lake North, offset 0
+	south -> Ballimere Lake South, offset 0
+	east -> Ballimere Lake East, offset -18
+

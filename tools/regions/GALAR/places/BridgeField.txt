@@ -1,0 +1,6 @@
+place Bridge Field   kind route, ground LAYOUT_GALAR_BRIDGE_FIELD, section BRIDGE FIELD
+	south -> Motostoke Riverbank, offset 8
+	north -> Stony Wilderness, offset 2
+	door @nursery-door -> room Nursery
+
+	room Nursery   ground LAYOUT_GALAR_BRIDGE_FIELD_NURSERY

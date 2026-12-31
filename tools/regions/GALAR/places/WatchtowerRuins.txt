@@ -1,0 +1,5 @@
+place Watchtower Ruins   kind route, ground LAYOUT_GALAR_WATCHTOWER_RUINS, section WATCHTOWER RUINS
+	south -> Dappled Grove, offset -30
+	south-2 -> West Lake Axewell, offset 14
+	east -> East Lake Axewell, offset 2
+

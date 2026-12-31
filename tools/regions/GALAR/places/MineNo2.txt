@@ -1,0 +1,4 @@
+place Mine No. 2   kind cave, ground LAYOUT_GALAR_MINE_NO2, section GALAR MINE NO. 2
+	door @north-mouth -> Hulbury@mine-mouth
+	door @west-mouth -> Motostoke Outskirts@mine-mouth
+

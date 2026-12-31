@@ -1,0 +1,5 @@
+place Crown Shrine   kind route, ground LAYOUT_GALAR_CROWN_SHRINE, section CROWN SHRINE
+	south -> Path To the Peak, offset 2
+	stairs @temple-door <-> Temple@mat
+
+	room Temple   ground LAYOUT_GALAR_CROWN_SHRINE_TEMPLE

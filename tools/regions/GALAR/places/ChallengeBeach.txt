@@ -1,0 +1,8 @@
+place Challenge Beach   kind sea, ground LAYOUT_GALAR_CHALLENGE_BEACH, section CHALLENGE BEACH
+	east-2 -> Soothing Wetlands, offset 40
+	east -> Forest of Focus, offset -8
+	north -> Honeycalm Sea, offset -16
+	west -> Stepping-Stone Sea, offset 0
+	door @tower-door -> Tower of Waters@mat
+	door @cavern-mouth -> Courageous Cavern Pillar Hall@beach-mouth
+

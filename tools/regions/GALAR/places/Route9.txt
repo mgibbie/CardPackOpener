@@ -1,0 +1,5 @@
+place Route 9   kind route, ground LAYOUT_GALAR_ROUTE9, section ROUTE 9
+	north -> Circhester, offset -32
+	south -> Route 9 Shore, offset -6
+	south-2 -> Circhester Bay, offset 20
+

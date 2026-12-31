@@ -1,0 +1,4 @@
+place Lakeside Cave   kind cave, ground LAYOUT_GALAR_LAKESIDE_CAVE, section LAKESIDE CAVE
+	door @west-mouth -> Ballimere Lake East@cave-west-mouth
+	door @east-mouth -> Ballimere Lake East@cave-east-mouth
+

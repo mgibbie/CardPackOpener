@@ -1,0 +1,5 @@
+place Dappled Grove   kind route, ground LAYOUT_GALAR_DAPPLED_GROVE, section DAPPLED GROVE
+	east -> Rolling Fields, offset 54
+	east-2 -> West Lake Axewell, offset 0
+	north -> Watchtower Ruins, offset 30
+

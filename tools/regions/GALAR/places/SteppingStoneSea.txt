@@ -1,0 +1,5 @@
+place Stepping-Stone Sea   kind sea, ground LAYOUT_GALAR_STEPPING_STONE_SEA, section STEPPING-STONE SEA
+	north -> Insular Sea, offset -12
+	east -> Challenge Beach, offset 0
+	south -> Stepping-Stone Sea South, offset 0
+

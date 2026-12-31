@@ -1,0 +1,5 @@
+place Courageous Cavern   kind cave, ground LAYOUT_GALAR_COURAGEOUS_CAVERN, section COURAGEOUS CAVERN
+	west -> Courageous Cavern Pillar Hall, offset 0
+	door @river-mouth -> Fields of Honor@river-mouth
+	door @north-mouth -> Soothing Wetlands@cavern-mouth
+

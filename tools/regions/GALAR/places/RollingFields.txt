@@ -1,0 +1,7 @@
+place Rolling Fields   kind route, ground LAYOUT_GALAR_ROLLING_FIELDS, section ROLLING FIELDS
+	south -> Meetup Spot, offset 20
+	west -> Dappled Grove, offset -54
+	north -> West Lake Axewell, offset 0
+	north-2 -> East Lake Axewell South Shore, offset 70
+	east -> South Lake Miloch, offset 0
+

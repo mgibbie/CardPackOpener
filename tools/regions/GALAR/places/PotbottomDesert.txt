@@ -1,0 +1,3 @@
+place Potbottom Desert   kind route, ground LAYOUT_GALAR_POTBOTTOM_DESERT, section POTBOTTOM DESERT
+	door @tunnel-mouth -> Warm-Up Tunnel@north-mouth
+

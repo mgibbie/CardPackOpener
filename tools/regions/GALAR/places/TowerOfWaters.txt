@@ -1,0 +1,11 @@
+place Tower of Waters   kind building, ground LAYOUT_GALAR_TOWER_OF_WATERS, section TOWER OF WATERS, music crystal_MUSIC_SPROUT_TOWER
+	door @mat -> Challenge Beach@tower-door
+	door @stairs-up -> room 2F@stairs-down
+
+	room 2F   ground LAYOUT_GALAR_ROOM_WATERS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
+		door @stairs-up -> room 3F@stairs-down
+	room 3F   ground LAYOUT_GALAR_ROOM_WATERS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
+		door @stairs-up -> room 4F@stairs-down
+	room 4F   ground LAYOUT_GALAR_ROOM_WATERS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
+		door @stairs-up -> room 5F@stairs-down
+	room 5F   ground LAYOUT_GALAR_TOWER_OF_WATERS_5F, music crystal_MUSIC_SPROUT_TOWER

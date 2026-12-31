@@ -1,0 +1,5 @@
+place Route 7   kind route, ground LAYOUT_GALAR_ROUTE7, section ROUTE 7
+	west -> Hammerlocke East, offset -6
+	east -> Route 7 East, offset 2
+	north -> Route 8, offset 1
+

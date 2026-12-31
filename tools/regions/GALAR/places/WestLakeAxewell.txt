@@ -1,0 +1,6 @@
+place West Lake Axewell   kind route, ground LAYOUT_GALAR_WEST_LAKE_AXEWELL, section WEST LAKE AXEWELL
+	south -> Rolling Fields, offset 0
+	west -> Dappled Grove, offset 0
+	north -> Watchtower Ruins, offset -14
+	east -> East Lake Axewell, offset -42
+

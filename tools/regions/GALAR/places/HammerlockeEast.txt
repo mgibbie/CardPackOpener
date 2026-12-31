@@ -1,0 +1,14 @@
+place Hammerlocke East   kind city, ground LAYOUT_GALAR_HAMMERLOCKE_EAST, section HAMMERLOCKE
+	west -> Hammerlocke, offset 0
+	east -> Route 7, offset 6
+	door @east-center-door -> room East Center
+	door @brians-house-door -> room Brian's House
+	door @friends-house-door -> room Friends' House
+	door @weather-house-door -> room Rain Man's House
+	door @station-door -> room Station
+
+	room East Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Brian's House   ground LAYOUT_GALAR_ROOM_FLAT
+	room Friends' House   ground LAYOUT_GALAR_ROOM_FLAT
+	room Rain Man's House   ground LAYOUT_GALAR_ROOM_FLAT
+	room Station   ground LAYOUT_GALAR_ROOM_STATION

@@ -1,0 +1,7 @@
+place Wyndon Stadium   kind building, ground LAYOUT_GALAR_WYNDON_STADIUM, section WYNDON STADIUM, music sinnoh_MUS_DPP_LEAGUE_OUTSIDE
+	door @mat -> Wyndon Stadium Hill@stadium-door
+	door @changing-door -> room Changing Room
+
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_WYNDON, music emerald_MUS_B_DOME_LOBBY
+		door @field-door -> room Pitch@tunnel
+	room Pitch   ground LAYOUT_GALAR_WYNDON_STADIUM_PITCH, music emerald_MUS_B_DOME

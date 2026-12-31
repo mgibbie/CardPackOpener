@@ -1,0 +1,359 @@
+region GALAR after SINNOH
+	# The frame of Galar. Every place shares what stands here; a place's own things stand in its own file.
+	arrive Hulbury@ship, captain @captain
+	badges GRASS BADGE, WATER BADGE, FIRE BADGE, FIGHTING BADGE, FAIRY BADGE, ROCK BADGE, DARK BADGE, DRAGON BADGE
+
+	music town sinnoh_MUS_DPP_FLOAROMA ; city sinnoh_MUS_DPP_JUBILIFE ; route sinnoh_MUS_DPP_ROUTE205
+	music sea emerald_MUS_ROUTE122 ; cave firered_MUS_MT_MOON ; underwater emerald_MUS_UNDERWATER
+	music building same ; gym emerald_MUS_GYM ; center sinnoh_MUS_DPP_POKECENTER ; mart emerald_MUS_POKE_MART
+
+	# The shop stands inside every CENTER of Galar, right of the nurse (13,2 and 15,2), the red machine left of her: see the moulds below.
+	center ground LAYOUT_GALAR_ROOM_CENTER nurse @9,2
+
+	# ---- the named people. The first word is what a writer writes: person SONIA sonia @x
+	# Stand-ins for now, one line each to change when the sheets of their own are drawn.
+	picture hop = sinnoh_lucas ; leon = lance ; sonia = sinnoh_candice ; magnolia = sinnoh_bertha
+	picture bede = sinnoh_rich_boy ; marnie = sinnoh_marley ; rose = sinnoh_palmer ; oleana = sinnoh_socialite
+	picture milo = sinnoh_roark ; nessa = misty ; kabu = blaine ; bea = sinnoh_maylene ; allister = little_boy
+	picture opal = agatha ; gordie = sinnoh_wake ; melony = sinnoh_middle_aged_woman ; piers = sinnoh_guitarist ; raihan = sinnoh_volkner
+	picture sordward = sinnoh_saturn ; shielbert = sinnoh_charon ; eric = sinnoh_looker
+	picture mustard = old_man_1 ; honey = sinnoh_waitress ; hyde = youngster_frlg ; klara = sinnoh_mira ; avery = sinnoh_lucian
+	picture peony = hiker ; peonia = sinnoh_dawn ; mayor = old_man_2 ; caraliss = sinnoh_scientist_f ; ballguy = sinnoh_clown
+
+	class hop = Pokémon Trainer ; leon = Champion ; sonia = Pokémon Prof. ; magnolia = Pokémon Prof. ; bede = Pokémon Trainer ; marnie = Pokémon Trainer
+	class rose = Macro Cosmos ; oleana = Macro Cosmos ; eric = Macro Cosmos ; opal = Gym Leader ; piers = Gym Leader
+	class milo = Gym Leader ; nessa = Gym Leader ; kabu = Gym Leader ; bea = Gym Leader ; allister = Gym Leader ; gordie = Gym Leader ; melony = Gym Leader ; raihan = Gym Leader
+	class sordward = Celebrity ; shielbert = Celebrity ; mustard = Dojo Master ; honey = Dojo Matron ; hyde = Master Dojo
+	class klara = Pokémon Trainer ; avery = Pokémon Trainer ; peony = Pokémon Trainer ; peonia = Pokémon Trainer
+
+	# ---- the trainers of the road. One word for each class of the source, with the picture that comes nearest
+	picture yell-m = biker ; yell-f = kalos_punk_girl ; macro-m = man ; macro-f = sinnoh_receptionist
+	class yell-m = Team Yell ; yell-f = Team Yell ; macro-m = Macro Cosmos ; macro-f = Macro Cosmos
+	picture gym-m = youngster ; gym-f = sinnoh_battle_girl ; dojo-m = blackbelt ; dojo-f = sinnoh_battle_girl
+	class gym-m = Gym Trainer ; gym-f = Gym Trainer ; dojo-m = Master Dojo ; dojo-f = Master Dojo
+	picture challenger-m = cooltrainer_m ; challenger-f = cooltrainer_f ; staff-m = sinnoh_policeman ; staff-f = sinnoh_receptionist
+	class challenger-m = Gym Challenger ; challenger-f = Gym Challenger ; staff-m = League Staff ; staff-f = League Staff
+	picture schoolboy = youngster_frlg ; schoolgirl = sinnoh_school_kid_f ; child-m = little_boy ; child-f = little_girl ; pokekid = sinnoh_poke_kid
+	class schoolboy = Schoolboy ; schoolgirl = Schoolgirl ; child-m = Preschooler ; child-f = Preschooler ; pokekid = Poké Kid
+	picture backpacker = sinnoh_hiker ; breeder-m = sinnoh_breeder_m ; breeder-f = sinnoh_breeder_f ; worker = sinnoh_worker ; office = man ; office-f = sinnoh_receptionist
+	class backpacker = Backpacker ; breeder-m = Pokémon Breeder ; breeder-f = Pokémon Breeder ; worker = Worker ; office = Office Worker ; office-f = Office Worker
+	picture doctor-m = scientist ; doctor-f = sinnoh_scientist_f ; postman = sinnoh_cyclist_m ; police = sinnoh_policeman ; cabbie = sinnoh_bird_keeper
+	class doctor-m = Doctor ; doctor-f = Doctor ; postman = Postman ; police = Police Officer ; cabbie = Cabbie
+	picture musician = sinnoh_guitarist ; dancer = sinnoh_cyclist_m ; model = sinnoh_beauty ; madame = sinnoh_lady ; cook = chef ; cafe = sinnoh_waiter
+	class musician = Musician ; dancer = Dancer ; model = Model ; madame = Madame ; cook = Cook ; cafe = Café Master
+	picture rail-m = sinnoh_policeman ; rail-f = sinnoh_receptionist ; painter = sinnoh_artist ; belt = blackbelt ; angler = sinnoh_ruin_maniac
+	class rail-m = Rail Staff ; rail-f = Rail Staff ; painter = Artist ; belt = Black Belt ; angler = Fisher
+	picture reporter = reporter_f ; swim-m = SWIMMER_M_WATER ; swim-f = SWIMMER_F_WATER ; swimmer-m = SWIMMER_M_LAND ; swimmer-f = SWIMMER_F_LAND
+	class reporter = Reporter ; cameraman = Cameraman ; swim-m = Swimmer ; swim-f = Swimmer ; swimmer-m = Swimmer ; swimmer-f = Swimmer
+	picture lab-m = scientist ; lab-f = sinnoh_scientist_f ; fan-m = sinnoh_pokefan_m ; fan-f = sinnoh_pokefan_f ; ranger-m = sinnoh_ranger_m ; ranger-f = sinnoh_ranger_f
+	class lab-m = Scientist ; lab-f = Scientist ; fan-m = Poké Fan ; fan-f = Poké Fan ; ranger-m = Pokémon Ranger ; ranger-f = Pokémon Ranger
+	picture farmer = hiker ; watt = sinnoh_worker ; tourist-m = sinnoh_collector ; tourist-f = woman_2
+	class farmer = Farmer ; watt = Watt Trader ; tourist-m = Sightseer ; tourist-f = Sightseer
+
+	# ---- people who may come in a scene without standing on the map
+	cast HOP hop ; LEON leon ; SONIA sonia ; MAGNOLIA magnolia ; BEDE bede ; MARNIE marnie ; ROSE rose ; OLEANA oleana ; ERIC eric
+	cast MILO milo ; NESSA nessa ; KABU kabu ; BEA bea ; ALLISTER allister ; OPAL opal ; GORDIE gordie ; MELONY melony ; PIERS piers ; RAIHAN raihan
+	cast SORDWARD sordward ; SHIELBERT shielbert ; MUSTARD mustard ; HONEY honey ; KLARA klara ; AVERY avery ; PEONY peony ; PEONIA peonia
+	cast LOUD yell-m ; SHRILL yell-f ; STEWARD staff-m ; BALLGUY ballguy
+	cast YAMPER YAMPER ; WOOLOO WOOLOO ; ZACIAN ZACIAN ; ZAMAZENTA ZAMAZENTA ; COPPERAJAH COPPERAJAH ; KUBFU KUBFU ; URSHIFU URSHIFU ; SLOWPOKE SLOWPOKE_GALAR
+	cast CALYREX CALYREX ; GLASTRIER GLASTRIER ; SPECTRIER SPECTRIER ; ICEBIRD ARTICUNO_GALAR ; RUNBIRD ZAPDOS_GALAR ; DARKBIRD MOLTRES_GALAR
+	cast TSAREENA TSAREENA ; GYARADOS GYARADOS ; TORKOAL TORKOAL ; CONKELDURR CONKELDURR ; GIGALITH GIGALITH ; HAXORUS HAXORUS ; VESPIQUEN VESPIQUEN ; PETILIL PETILIL
+
+	# ---- the way through, step by step (ground/chokes.json)
+	event sonia met "0 Hulbury docks: SONIA has met the ship; the train to Wedgehurst"
+	event leon met "0 Wedgehurst station: LEON on the wrong platform, HOP beside him"
+	event starter chosen "1 Wedgehurst laboratory: MAGNOLIA's welcome, one of the three is yours"
+	event grookey chosen "1 yours is GROOKEY; HOP's SOBBLE, LEON's SCORBUNNY"
+	event scorbunny chosen "1 yours is SCORBUNNY; HOP's GROOKEY, LEON's SOBBLE"
+	event sobble chosen "1 yours is SOBBLE; HOP's SCORBUNNY, LEON's GROOKEY"
+	only one of grookey chosen, scorbunny chosen, sobble chosen
+	event garden fought "1 DONE. Postwick: HOP lost in his garden; the gate to the Weald is found broken"
+	event wood seen "2 DONE. Slumbering Weald: the wolf in the fog; LEON brings you out, the gate is nailed up"
+	event letter written "3 DONE. Magnolia's house: HOP lost, LEON wrote two letters; the trains go inland"
+	event signed up "4 Motostoke Stadium: your number is on the list"
+	event inn cleared "4 Budew Drop Inn: TEAM YELL sent off, MARNIE met"
+	event season open "4 DONE. Motostoke Stadium: the opening ceremony; the west gate opens"
+	event stars given "5 DONE. Galar Mine: BEDE stepped out of the north mouth"
+	event yamper followed "6 Turffield: SONIA at the giant in the grass"
+	event bike given "7 Route 5: TEAM YELL sent off, the bicycle is yours"
+	event nessa fetched "7 Hulbury lighthouse: NESSA goes back to her stadium"
+	event rose dinner "7 DONE. The Captain's Table: ROSE paid; the mine and MOTOSTOKE's east gate open"
+	event mine cleared "8 DONE. Galar Mine No. 2: TEAM YELL driven off with KABU; his door is unlocked"
+	event marnie inn "9 Budew Drop Inn: MARNIE's first battle"
+	event bridge open "9 DONE. North Lake Miloch: MILO, NESSA and KABU swung the timber gate open"
+	event hammerlocke reached "9 Hammerlocke: you have walked in; the trains sell it"
+	event tapestry seen "9 Hammerlocke vault: four tapestries, two heroes"
+	event mural down "10 DONE. Stow-on-Side: BEDE lost at the mural and was sent home; two heroes and two wolves"
+	event opal walked "11 DONE. Hammerlocke: OPAL took BEDE along and the crowd parted"
+	event snowdrift gone "12 DONE. Circhester: GORDIE's COALOSSAL melted the drift in the southeast gate"
+	event bath battle "12 Circhester: HOP by the hero's bath, his own team again"
+	event bike floats "12 Route 9: the bicycle man's floats; every water of Galar is open"
+	event marnie path "13 Outer Spikemuth: MARNIE knows a way in"
+	event shutter raised "13 DONE. Spikemuth: PIERS had the great shutter raised"
+	event vault won "14 Hammerlocke vault: RAIHAN's three trainers"
+	event sonia professor "14 Hammerlocke: MAGNOLIA handed her white coat on"
+	event wyndon reached "14 Wyndon: you have walked in; the trains sell it"
+	event semis won "15 Wyndon Stadium: MARNIE and HOP; LEON does not come to dinner"
+	event eric once "15 Wyndon Park: the first hiding place"
+	event eric twice "15 Wyndon, north bank: the second hiding place"
+	event key taken "15 DONE. Wyndon: ERIC gave up the key of the monorail"
+	event oleana lost "16 DONE. Rose Tower: OLEANA lost on the roof, LEON came down with you"
+	event finals called "16 Wyndon Stadium: the finals are called"
+	event sky red "17 DONE. Wyndon Stadium: BEDE, NESSA, BEA, RAIHAN; then ROSE on every screen"
+	event relics found "18 DONE. The altar: a rusted sword and a rusted shield"
+	event rose lost "19 DONE. Energy Plant: ROSE stepped off the second lift"
+	event sky clear "20 DONE. Tower Summit: ETERNATUS; three days later the match is called"
+	event galar champion "21 DONE. Wyndon Stadium: LEON lost his cap"
+	event relics home "22 the altar: HOP's battle after the League"
+	event heirs lost "22 DONE. The altar: SORDWARD and SHIELBERT ran off with the relics"
+	event turffield calm "23 DONE. Turffield: TSAREENA"
+	event hulbury calm "24 DONE. Hulbury: GYARADOS"
+	event motostoke calm "25 DONE. Motostoke: TORKOAL"
+	event lab raided "26 DONE. Wedgehurst laboratory: the brothers and their spy"
+	event stow calm "27 DONE. Stow-on-Side: CONKELDURR"
+	event ballonlea calm "28 DONE. Ballonlea: BEDE, now the leader"
+	event circhester calm "29 DONE. Circhester: GIGALITH"
+	event hammerlocke calm "30 DONE. Hammerlocke: HAXORUS; PIERS and MARNIE opened the plant's lift"
+	event roof calm "31 DONE. Tower Summit: the brothers, then the wolf on the roof"
+	event armor pass "32 DONE. The altar: HOP's best; SONIA handed over the ARMOR PASS"
+	event station rival "33 DONE. Armor Station: KLARA lost in the only door"
+	event dojo uniform "34 DONE. Master Dojo: MUSTARD tried you out"
+	event uniforms back "35 DONE. Soothing Wetlands: the three SLOWPOKE; HONEY has her uniforms"
+	event mushrooms found "36 Warm-Up Tunnel: three MAX MUSHROOMS, AVERY lost"
+	event soup cooked "36 DONE. Master Dojo: HONEY's pot; the back doors open"
+	event kubfu given "37 DONE. The back court: KLARA lost, KUBFU is yours; the ropes are taken in"
+	event urshifu risen "38 DONE. A tower: MUSTARD on the fifth floor; the SHARPEDO give way"
+	event waters climbed "38 the scroll of WATERS"
+	event darkness climbed "38 the scroll of DARKNESS"
+	event petilil home "39 DONE. Forest of Focus: PETILIL is back with its LILLIGANT"
+	event honey found "40 DONE. Honeycalm Island: VESPIQUEN"
+	event crown pass "41 DONE. The back court: MUSTARD in earnest"
+	event peony lost "42 DONE. Crown Tundra Station: PEONY stepped out of the door"
+	event lair tried "43 DONE. Max Lair: the first adventure; the sledge is off the path"
+	event clues given "44 Freezington: PEONY's three clues"
+	event king awake "44 DONE. Freezington: CALYREX tried you; the barriers go up"
+	event king remembered "45 Freezington: the mayor's book, a king and his horse"
+	event ice carrot "45 Snowslide Slope: the carrot grew in snow"
+	event shade carrot "45 Old Cemetery: the carrot grew by the graves"
+	only one of ice carrot, shade carrot
+	event horse fled "45 DONE. Freezington: the horse ran home through the old ice; the REINS"
+	event king rides "46 DONE. Crown Shrine: CALYREX on its horse"
+	event rock still "47 DONE. Rock Peak Ruins: REGIROCK is stone again"
+	event iron still "48 DONE. Iron Ruins: REGISTEEL"
+	event ice still "49 DONE. Iceberg Ruins: REGICE; the marked boulders roll aside"
+	event split chosen "50 DONE. Split-Decision Ruins: the first of the two"
+	event giant asleep "51 DONE. Giant's Bed: REGIGIGAS lifted its slabs"
+	event tree fight "52 Dyna Tree Hill: three birds scattered"
+	event icebird done "52 Snowslide Slope: the true one of three"
+	event runbird done "52 the Wild Area: the one that runs"
+	event darkbird done "52 the Isle of Armor: the one that flies in rings"
+	event doormat note "52 DONE. Freezington: the note under PEONY's doormat; the lair's inner door"
+	event light swallowed "53 DONE. Max Lair: the beasts, then NECROZMA; PEONIA goes with her father"
+
+	# ---- side stories that run through several places
+	event letter taken "Turffield: an old letter for FRANK in BALLONLEA"
+	event footprints asked "after 44 Freezington: SONIA counts footprints"
+	event cobalion met "Frigid Sea" ; event terrakion met "Lakeside Cave" ; event virizion met "Giant's Bed"
+
+	# ---- the shops inside the CENTERS
+	mould counter()
+		person clerk#counter @13,2, faces down
+			sells standard
+	mould second-counter(GOODS)
+		person clerk#second @15,2, faces down
+			sells GOODS
+
+	# ---- the red machine with a face, and the man beside it who knows names and old moves
+	mould rotomi()
+		person little_boy#machine @2,3, faces up
+			daily: "The red machine drew your number! ...It draws everybody's number. That is why people like it." ; give one of Poke Ball, Great Ball, Potion, Super Potion, Paralyze Heal, Moomoo Milk
+			then: "One number a day. I have asked it nicely. I have asked it rudely, too."
+		person gentleman#names @5,3, faces down
+			name rater
+		person old_man_1#moves @11,5, faces down
+			move reminder
+
+	# ---- a grunt of TEAM YELL who fights: use yell(bridge, @4,5, right, 4, "NICKIT", "...", "...", "...")
+	mould yell(TAG, AT, WAY, FAR, TEAM, MEET, BEATEN, TALK)
+		trainer GRUNT yell-m#TAG AT, faces WAY, sees FAR
+			TEAM
+			meet "MEET"
+			beaten "BEATEN"
+			talk "TALK"
+
+	# ---- a row of tiles that is shut, and the one who stands there and says why
+	mould guard(WHO, PIC, AT, WAY, ROW, BACK, COND, LINE)
+		shut ROW, back BACK, until COND by WHO "LINE"
+		person WHO PIC AT, faces WAY, until COND
+			"LINE"
+
+	# ---- the lobby of a stadium: the desk sells, the BALL GUY hands out one ball a day
+	mould lobby(LINE)
+		person staff-f#desk @12,9, faces down
+			"LINE"
+		person BALLGUY ballguy#lobby @21,9, faces down
+			daily: "BALL! BALL BALL! ...He means: have one. It is his only word, and he means it well." ; give one of Great Ball, Ultra Ball, Net Ball, Dive Ball, Nest Ball, Repeat Ball, Timer Ball, Luxury Ball, Premier Ball, Quick Ball, Dusk Ball, Heal Ball
+			then: "BALL? ...Tomorrow, he says. I think."
+
+	# ---- the ticket clerk of a railway station: he sells only what is open by now
+	mould tickets(WHO, AT, WAY, ONE, TOONE, TWO, TOTWO, THREE, TOTHREE)
+		person WHO rail-m#tickets AT, faces WAY
+			if wyndon reached:
+				choose "GALAR RAILWAYS. Challengers ride free, it is the CHAIRMAN's treat. Where to?" ONE, TWO, THREE, Hammerlocke, Wyndon
+					ONE: "Mind the gap." ; black ; warp to TOONE
+					TWO: "Mind the gap." ; black ; warp to TOTWO
+					THREE: "Mind the gap." ; black ; warp to TOTHREE
+					Hammerlocke: "Mind the gap." ; black ; warp to Hammerlocke East Station@platform
+					Wyndon: "Mind the gap." ; black ; warp to Wyndon Station@platform
+					leave: "The next one goes at five past. They all go at five past."
+			if hammerlocke reached:
+				choose "GALAR RAILWAYS. Challengers ride free, it is the CHAIRMAN's treat. Where to?" ONE, TWO, THREE, Hammerlocke
+					ONE: "Mind the gap." ; black ; warp to TOONE
+					TWO: "Mind the gap." ; black ; warp to TOTWO
+					THREE: "Mind the gap." ; black ; warp to TOTHREE
+					Hammerlocke: "Mind the gap." ; black ; warp to Hammerlocke East Station@platform
+					leave: "The next one goes at five past. They all go at five past."
+			if letter written:
+				choose "GALAR RAILWAYS. Challengers ride free, it is the CHAIRMAN's treat. Where to?" ONE, TWO, THREE
+					ONE: "Mind the gap." ; black ; warp to TOONE
+					TWO: "Mind the gap." ; black ; warp to TOTWO
+					THREE: "Mind the gap." ; black ; warp to TOTHREE
+					leave: "The next one goes at five past. They all go at five past."
+			then:
+				ask "Without a letter for the GYM CHALLENGE I sell one line, to ONE. The next train?"
+					yes: "Mind the gap." ; black ; warp to TOONE
+					no: "It will still be a railway tomorrow."
+
+	places
+		Postwick
+		Slumbering Weald
+		Slumbering Weald Altar
+		Route 1
+		Wedgehurst
+		Route 2
+		Route 2 Lake
+		Route 2 Lakeside
+		Meetup Spot
+		Motostoke
+		Motostoke Terrace
+		Motostoke Canal
+		Route 3
+		Mine
+		Route 4
+		Turffield
+		Turffield Stadium
+		Route 5
+		Route 5 Viaduct
+		Hulbury
+		Hulbury Stadium
+		Mine No. 2
+		Motostoke Outskirts
+		Motostoke Stadium
+		Hammerlocke
+		Hammerlocke West
+		Hammerlocke East
+		Route 6
+		Stow-on-Side
+		Stow-on-Side Stadium
+		Glimwood Tangle
+		Ballonlea
+		Ballonlea Stadium
+		Route 7
+		Route 7 East
+		Route 8
+		Route 8 Steamdrift Way
+		Circhester
+		Circhester Stadium
+		Route 9
+		Route 9 Shore
+		Circhester Bay
+		Outer Spikemuth
+		Spikemuth
+		Route 9 Tunnel
+		Hammerlocke Stadium
+		Energy Plant
+		Tower Summit
+		White Hill Station
+		Route 10
+		Wyndon
+		Wyndon Park
+		Wyndon North Bank
+		Wyndon Stadium Hill
+		Wyndon Stadium
+		Rose Tower
+		Battle Tower
+		Rolling Fields
+		Dappled Grove
+		West Lake Axewell
+		Watchtower Ruins
+		East Lake Axewell
+		East Lake Axewell South Shore
+		Axew's Eye
+		South Lake Miloch
+		North Lake Miloch
+		Giant's Seat
+		Motostoke Riverbank
+		Bridge Field
+		Stony Wilderness
+		Giant's Cap
+		Dusty Bowl
+		Giant's Mirror
+		Hammerlocke Hills
+		Lake of Outrage
+		Armor Station
+		Fields of Honor
+		Fields of Honor Beach
+		Master Dojo
+		Soothing Wetlands
+		Forest of Focus
+		Training Lowlands
+		Warm-Up Tunnel
+		Potbottom Desert
+		Challenge Beach
+		Challenge Road
+		Tower of Waters
+		Tower of Darkness
+		Courageous Cavern
+		Courageous Cavern Pillar Hall
+		Courageous Cavern Bottom
+		Loop Lagoon
+		Brawlers' Cave
+		Honeycalm Sea
+		Honeycalm Island
+		Insular Sea
+		Stepping-Stone Sea
+		Stepping-Stone Sea South
+		Workout Sea
+		Workout Sea West
+		Workout Sea East
+		Crown Tundra Station
+		Slippery Slope
+		Slippery Slope East
+		Max Lair
+		Freezington
+		Frostpoint Field
+		Frostpoint Field East Way
+		Giant's Bed
+		Giant's Bed East
+		Giant's Bed South
+		Old Cemetery
+		Rock Peak Ruins
+		Iron Ruins
+		Snowslide Slope
+		Iceberg Ruins
+		Giant's Foot
+		Giant's Foot River
+		Ballimere Lake
+		Ballimere Lake East
+		Ballimere Lake North
+		Ballimere Lake South
+		Dyna Tree Hill
+		Lakeside Cave
+		Tunnel To the Top
+		Path To the Peak
+		Crown Shrine
+		Roaring-Sea Caves
+		Frigid Sea
+		Frigid Sea East
+		Three-Point Pass
+		Split-Decision Ruins

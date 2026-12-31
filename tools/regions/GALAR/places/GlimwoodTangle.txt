@@ -1,0 +1,4 @@
+place Glimwood Tangle   kind route, ground LAYOUT_GALAR_GLIMWOOD_TANGLE, section GLIMWOOD TANGLE
+	south -> Stow-on-Side, offset 2
+	north -> Ballonlea, offset -2
+

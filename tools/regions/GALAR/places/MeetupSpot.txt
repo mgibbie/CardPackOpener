@@ -1,0 +1,5 @@
+place Meetup Spot   kind town, ground LAYOUT_GALAR_MEETUP_SPOT, section MEETUP SPOT
+	north -> Rolling Fields, offset -20
+	door @station-door -> room Station
+
+	room Station   ground LAYOUT_GALAR_ROOM_STATION

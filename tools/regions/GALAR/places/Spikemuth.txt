@@ -1,0 +1,10 @@
+place Spikemuth   kind town, ground LAYOUT_GALAR_SPIKEMUTH, section SPIKEMUTH
+	door @hidden-way -> Outer Spikemuth@hidden-way
+	door @pokemon-center-door -> room Pokémon Center
+	door @store-room-door -> room Store Room
+	door @marnies-home-door -> room Marnie's Home
+	door @shutter -> Route 9 Tunnel@shutter
+
+	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Store Room   ground LAYOUT_GALAR_SPIKEMUTH_STORE_ROOM
+	room Marnie's Home   ground LAYOUT_GALAR_ROOM_FLAT

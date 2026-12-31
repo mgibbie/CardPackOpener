@@ -1,0 +1,5 @@
+place Frostpoint Field   kind route, ground LAYOUT_GALAR_FROSTPOINT_FIELD, section FROSTPOINT FIELD
+	north -> Freezington, offset 4
+	north-2 -> Frostpoint Field East Way, offset 58
+	south -> Giant's Bed, offset 0
+

@@ -1,0 +1,7 @@
+place Wyndon North Bank   kind city, ground LAYOUT_GALAR_WYNDON_NORTH_BANK, section WYNDON
+	south -> Wyndon, offset -4
+	door @rose-of-the-rondelands-door -> room Rose of The Rondelands
+
+	room Rose of The Rondelands   ground LAYOUT_GALAR_WYNDON_NORTH_BANK_ROSE_OF_THE_RONDELANDS
+		door @rooms-door -> room Rose of The Rondelands Rooms
+	room Rose of The Rondelands Rooms   ground LAYOUT_GALAR_WYNDON_NORTH_BANK_ROSE_OF_THE_RONDELANDS_ROOMS

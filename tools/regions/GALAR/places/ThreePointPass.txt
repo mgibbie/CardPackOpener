@@ -1,0 +1,5 @@
+place Three-Point Pass   kind route, ground LAYOUT_GALAR_THREE_POINT_PASS, section THREE-POINT PASS
+	north -> Frigid Sea, offset -8
+	door @ledge-mouth -> Roaring-Sea Caves@ledge-mouth
+	door @split-decision-ruins-door -> Split-Decision Ruins@mat
+

@@ -1,0 +1,3 @@
+place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_ALTAR, section SLUMBERING WEALD
+	south -> Slumbering Weald, offset -14
+

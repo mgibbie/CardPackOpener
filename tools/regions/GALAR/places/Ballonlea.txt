@@ -1,0 +1,12 @@
+place Ballonlea   kind town, ground LAYOUT_GALAR_BALLONLEA, section BALLONLEA
+	south -> Glimwood Tangle, offset 2
+	door @pokemon-center-door -> room Pokémon Center
+	door @franks-house-door -> room Frank's House
+	door @second-house-door -> room Second House
+	door @elenas-house-door -> room Elena's House
+	door @stadium-door -> Ballonlea Stadium@mat
+
+	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Frank's House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+	room Second House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+	room Elena's House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE

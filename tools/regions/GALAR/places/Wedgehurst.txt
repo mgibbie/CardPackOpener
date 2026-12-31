@@ -1,0 +1,16 @@
+place Wedgehurst   kind town, ground LAYOUT_GALAR_WEDGEHURST, section WEDGEHURST
+	south -> Route 1, offset 8
+	north -> Route 2, offset 28
+	door @pokemon-center-door -> room Pokémon Center
+	door @laboratory-door -> room Laboratory
+	door @boutique-door -> room Boutique
+	door @station-door -> room Station
+	door @west-house-door -> room West House
+	door @south-house-door -> room South House
+
+	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Laboratory   ground LAYOUT_GALAR_WEDGEHURST_LABORATORY
+	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+	room Station   ground LAYOUT_GALAR_WEDGEHURST_STATION
+	room West House   ground LAYOUT_GALAR_ROOM_COTTAGE
+	room South House   ground LAYOUT_GALAR_ROOM_COTTAGE

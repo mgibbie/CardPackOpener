@@ -1,0 +1,5 @@
+place Circhester Bay   kind sea, ground LAYOUT_GALAR_CIRCHESTER_BAY, section CIRCHESTER BAY
+	north -> Route 9, offset -20
+	west -> Route 9 Shore, offset 0
+	south -> Outer Spikemuth, offset 28
+

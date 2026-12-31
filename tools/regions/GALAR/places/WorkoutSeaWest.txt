@@ -1,0 +1,4 @@
+place Workout Sea West   kind sea, ground LAYOUT_GALAR_WORKOUT_SEA_WEST, section WORKOUT SEA
+	north -> Stepping-Stone Sea South, offset -24
+	east -> Workout Sea, offset 52
+

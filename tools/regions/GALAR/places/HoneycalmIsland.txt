@@ -1,0 +1,3 @@
+place Honeycalm Island   kind route, ground LAYOUT_GALAR_HONEYCALM_ISLAND, section HONEYCALM ISLAND
+	south -> Honeycalm Sea, offset -16
+

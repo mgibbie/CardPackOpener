@@ -1,0 +1,3 @@
+place Courageous Cavern Bottom   kind cave, ground LAYOUT_GALAR_COURAGEOUS_CAVERN_BOTTOM, section COURAGEOUS CAVERN
+	north -> Courageous Cavern Pillar Hall, offset -12
+

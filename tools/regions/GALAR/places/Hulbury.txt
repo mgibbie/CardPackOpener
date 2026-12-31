@@ -1,0 +1,17 @@
+place Hulbury   kind town, ground LAYOUT_GALAR_HULBURY, section HULBURY
+	west -> Route 5 Viaduct, offset 11
+	door @pokemon-center-door -> room Pokémon Center
+	door @station-door -> room Station
+	door @captains-table-door -> room Captain's Table
+	door @incense-shop-door -> room Incense Shop
+	door @herb-shop-door -> room Herb Shop
+	door @delivery-house-door -> room Delivery House
+	door @stadium-door -> Hulbury Stadium@mat
+	door @mine-mouth -> Mine No. 2@north-mouth
+
+	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Station   ground LAYOUT_GALAR_ROOM_STATION
+	room Captain's Table   ground LAYOUT_GALAR_HULBURY_CAPTAINS_TABLE
+	room Incense Shop   ground LAYOUT_GALAR_HULBURY_INCENSE_SHOP
+	room Herb Shop   ground LAYOUT_GALAR_HULBURY_HERB_SHOP
+	room Delivery House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE

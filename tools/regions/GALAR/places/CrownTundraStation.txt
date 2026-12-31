@@ -1,0 +1,3 @@
+place Crown Tundra Station   kind building, ground LAYOUT_GALAR_CROWN_TUNDRA_STATION, section CROWN TUNDRA STATION, music crystal_MUSIC_SS_AQUA
+	door @mat -> Slippery Slope@station-door
+

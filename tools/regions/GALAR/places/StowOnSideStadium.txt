@@ -1,0 +1,10 @@
+place Stow-on-Side Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_GALAR_STADIUM_STOW, section STOW-ON-SIDE STADIUM, music emerald_MUS_B_DOME_LOBBY
+	door @mat -> Stow-on-Side@stadium-door
+	door @changing-door -> room Changing Room
+	door @pitch-door -> room Pitch@side-tunnel
+
+	room Mission   ground LAYOUT_GALAR_STOW_ON_SIDE_STADIUM_MISSION, music emerald_MUS_GYM
+		door @start -> room Changing Room@field-door
+		door @finish -> room Pitch@tunnel
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_STOW, music emerald_MUS_B_DOME_LOBBY
+	room Pitch   ground LAYOUT_GALAR_ROOM_PITCH_GALAR_PITCH_STOW, music emerald_MUS_B_DOME

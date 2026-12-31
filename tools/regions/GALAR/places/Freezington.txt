@@ -1,0 +1,15 @@
+place Freezington   kind town, ground LAYOUT_GALAR_FREEZINGTON, section FREEZINGTON
+	north -> Slippery Slope, offset -14
+	south -> Frostpoint Field, offset -4
+	east -> Frostpoint Field East Way, offset 4
+	door @peonys-house-door -> room Peony's House
+	door @mayors-house-door -> room Mayor's House
+	door @west-house-door -> room West House
+	door @south-house-door -> room South House
+	door @east-house-door -> room East House
+
+	room Peony's House   ground LAYOUT_GALAR_FREEZINGTON_PEONYS_HOUSE
+	room Mayor's House   ground LAYOUT_GALAR_FREEZINGTON_MAYORS_HOUSE
+	room West House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+	room South House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+	room East House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE

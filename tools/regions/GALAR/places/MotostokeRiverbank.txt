@@ -1,0 +1,4 @@
+place Motostoke Riverbank   kind route, ground LAYOUT_GALAR_MOTOSTOKE_RIVERBANK, section MOTOSTOKE RIVERBANK
+	south -> North Lake Miloch, offset -8
+	north -> Bridge Field, offset -8
+

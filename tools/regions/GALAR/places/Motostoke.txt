@@ -1,0 +1,19 @@
+place Motostoke   kind city, ground LAYOUT_GALAR_MOTOSTOKE, section MOTOSTOKE
+	south -> East Lake Axewell, offset -2
+	door @pokemon-center-door -> room Pokémon Center
+	door @station-door -> room Station
+	door @battle-cafe-door -> room Battle Cafe
+	door @record-shop-door -> room Record Shop
+	door @boutique-door -> room Boutique
+	door @hair-salon-door -> room Hair Salon
+	door @uniform-shop-door -> room Uniform Shop
+	door @gear-lift -> Motostoke Terrace@gear-lift
+	door @east-gate -> Motostoke Outskirts@motostoke-gate, open ground
+
+	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Station   ground LAYOUT_GALAR_ROOM_STATION
+	room Battle Cafe   ground LAYOUT_GALAR_ROOM_BATTLE_CAFE
+	room Record Shop   ground LAYOUT_GALAR_MOTOSTOKE_RECORD_SHOP
+	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+	room Hair Salon   ground LAYOUT_GALAR_ROOM_SALON
+	room Uniform Shop   ground LAYOUT_GALAR_MOTOSTOKE_UNIFORM_SHOP

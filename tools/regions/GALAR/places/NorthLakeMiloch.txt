@@ -1,0 +1,6 @@
+place North Lake Miloch   kind route, ground LAYOUT_GALAR_NORTH_LAKE_MILOCH, section NORTH LAKE MILOCH
+	west -> East Lake Axewell, offset -42
+	south -> South Lake Miloch, offset -10
+	south-2 -> Giant's Seat, offset 46
+	north -> Motostoke Riverbank, offset 8
+

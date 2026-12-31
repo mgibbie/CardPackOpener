@@ -1,0 +1,11 @@
+place Tower of Darkness   kind building, ground LAYOUT_GALAR_TOWER_OF_DARKNESS, section TOWER OF DARKNESS, music crystal_MUSIC_SPROUT_TOWER
+	door @mat -> Challenge Road@tower-door
+	door @stairs-up -> room 2F@stairs-down
+
+	room 2F   ground LAYOUT_GALAR_ROOM_DARKNESS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
+		door @stairs-up -> room 3F@stairs-down
+	room 3F   ground LAYOUT_GALAR_ROOM_DARKNESS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
+		door @stairs-up -> room 4F@stairs-down
+	room 4F   ground LAYOUT_GALAR_ROOM_DARKNESS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
+		door @stairs-up -> room 5F@stairs-down
+	room 5F   ground LAYOUT_GALAR_TOWER_OF_DARKNESS_5F, music crystal_MUSIC_SPROUT_TOWER

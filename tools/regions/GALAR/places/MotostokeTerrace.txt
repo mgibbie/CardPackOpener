@@ -1,0 +1,14 @@
+place Motostoke Terrace   kind city, ground LAYOUT_GALAR_MOTOSTOKE_TERRACE, section MOTOSTOKE
+	south -> Motostoke Canal, offset 2
+	west -> Route 3, offset -4
+	door @west-center-door -> room West Center
+	door @budew-drop-inn-door -> room Budew Drop Inn
+	door @gear-lift -> Motostoke@gear-lift
+	door @stadium-door -> Motostoke Stadium@mat
+
+	room West Center   ground LAYOUT_GALAR_ROOM_CENTER
+	room Budew Drop Inn   ground LAYOUT_GALAR_MOTOSTOKE_TERRACE_BUDEW_DROP_INN
+		door @rooms-door -> room Budew Drop Inn Rooms
+	room Budew Drop Inn Rooms   ground LAYOUT_GALAR_MOTOSTOKE_TERRACE_BUDEW_DROP_INN_ROOMS
+		door @far-left-room -> room Budew Drop Inn Far Left Room
+	room Budew Drop Inn Far Left Room   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM

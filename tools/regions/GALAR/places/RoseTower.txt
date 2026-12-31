@@ -1,0 +1,11 @@
+place Rose Tower   kind city, ground LAYOUT_GALAR_ROSE_TOWER, section ROSE TOWER
+	door @hall-door -> room Hall
+
+	room Hall   ground LAYOUT_GALAR_ROSE_TOWER_HALL
+	room Lift Hall   ground LAYOUT_GALAR_ROSE_TOWER_HALL_LIFT_HALL
+		door @battle-lift -> Battle Tower@lift
+	room Lift   ground LAYOUT_GALAR_ROSE_TOWER_LIFT
+		door @top -> room Roof@lift
+	room Roof   ground LAYOUT_GALAR_ROSE_TOWER_ROOF
+	stairs Hall@lift-hall-door <-> Lift Hall@mat
+	stairs Lift Hall@lift <-> Lift@mat

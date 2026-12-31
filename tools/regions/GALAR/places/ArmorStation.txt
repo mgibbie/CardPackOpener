@@ -1,0 +1,3 @@
+place Armor Station   kind building, ground LAYOUT_GALAR_ARMOR_STATION, section ARMOR STATION, music crystal_MUSIC_SS_AQUA
+	door @mat -> Fields of Honor Beach@station-door
+

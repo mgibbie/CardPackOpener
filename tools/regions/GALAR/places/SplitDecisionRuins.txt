@@ -1,0 +1,3 @@
+place Split-Decision Ruins   kind building, ground LAYOUT_GALAR_SPLIT_DECISION_RUINS, section SPLIT-DECISION RUINS, music emerald_MUS_SEALED_CHAMBER
+	door @mat -> Three-Point Pass@split-decision-ruins-door
+

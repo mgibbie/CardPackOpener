@@ -1,0 +1,6 @@
+place South Lake Miloch   kind route, ground LAYOUT_GALAR_SOUTH_LAKE_MILOCH, section SOUTH LAKE MILOCH
+	west -> Rolling Fields, offset 0
+	north -> East Lake Axewell South Shore, offset -24
+	north-2 -> North Lake Miloch, offset 10
+	east -> Giant's Seat, offset 0
+

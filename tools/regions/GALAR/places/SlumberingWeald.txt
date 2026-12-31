@@ -1,0 +1,4 @@
+place Slumbering Weald   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD, section SLUMBERING WEALD
+	east -> Postwick, offset 18
+	north -> Slumbering Weald Altar, offset 14
+

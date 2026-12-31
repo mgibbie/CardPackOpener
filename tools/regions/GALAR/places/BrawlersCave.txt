@@ -1,0 +1,5 @@
+place Brawlers' Cave   kind cave, ground LAYOUT_GALAR_BRAWLERS_CAVE, section BRAWLERS' CAVE
+	door @west-mouth -> Soothing Wetlands@brawlers-mouth
+	door @lowlands-mouth -> Training Lowlands@brawlers-mouth
+	door @top-mouth -> Challenge Road@brawlers-mouth
+

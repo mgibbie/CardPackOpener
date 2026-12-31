@@ -1,0 +1,5 @@
+place Forest of Focus   kind route, ground LAYOUT_GALAR_FOREST_OF_FOCUS, section FOREST OF FOCUS
+	south -> Soothing Wetlands, offset 0
+	north -> Training Lowlands, offset 0
+	west -> Challenge Beach, offset 8
+

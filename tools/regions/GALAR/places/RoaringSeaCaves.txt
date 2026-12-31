@@ -1,0 +1,7 @@
+place Roaring-Sea Caves   kind cave, ground LAYOUT_GALAR_ROARING_SEA_CAVES, section ROARING-SEA CAVES
+	door @south-mouth -> Giant's Foot@caves-mouth
+	door @east-mouth -> Frigid Sea@caves-mouth
+	door @ledge-mouth -> Three-Point Pass@ledge-mouth
+
+	room North   ground LAYOUT_GALAR_ROARING_SEA_CAVES_NORTH
+		door @sea-mouth -> Frigid Sea@north-caves-mouth

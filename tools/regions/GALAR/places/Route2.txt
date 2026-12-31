@@ -1,0 +1,6 @@
+place Route 2   kind route, ground LAYOUT_GALAR_ROUTE2, section ROUTE 2
+	south -> Wedgehurst, offset -28
+	east -> Route 2 Lake, offset -6
+	door @magnolias-house-door -> room Magnolia's House
+
+	room Magnolia's House   ground LAYOUT_GALAR_ROUTE2_MAGNOLIAS_HOUSE

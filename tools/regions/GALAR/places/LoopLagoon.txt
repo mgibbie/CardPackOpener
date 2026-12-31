@@ -1,0 +1,4 @@
+place Loop Lagoon   kind sea, ground LAYOUT_GALAR_LOOP_LAGOON, section LOOP LAGOON
+	west -> Stepping-Stone Sea South, offset 2
+	door @cavern-mouth -> Courageous Cavern Pillar Hall@lagoon-mouth
+

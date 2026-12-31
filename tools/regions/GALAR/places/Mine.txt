@@ -1,0 +1,5 @@
+place Mine   kind cave, ground LAYOUT_GALAR_MINE, section GALAR MINE
+	door @south-mouth -> Route 3@mine-mouth
+	door @ledge -> Route 3@ledge
+	door @north-mouth -> Route 4@mine-mouth
+

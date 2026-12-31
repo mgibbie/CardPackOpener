@@ -1,0 +1,4 @@
+place Wyndon Park   kind city, ground LAYOUT_GALAR_WYNDON_PARK, section WYNDON
+	west -> Wyndon, offset 0
+	north -> Wyndon Stadium Hill, offset 2
+

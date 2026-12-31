@@ -1,0 +1,5 @@
+place Route 9 Shore   kind route, ground LAYOUT_GALAR_ROUTE9_SHORE, section ROUTE 9
+	north -> Route 9, offset 6
+	east -> Circhester Bay, offset 0
+	door @tunnel-mouth -> Route 9 Tunnel@shore-mouth
+

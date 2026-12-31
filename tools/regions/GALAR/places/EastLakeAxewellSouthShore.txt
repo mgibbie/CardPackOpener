@@ -1,0 +1,6 @@
+place East Lake Axewell South Shore   kind route, ground LAYOUT_GALAR_EAST_LAKE_AXEWELL_SOUTH_SHORE, section EAST LAKE AXEWELL
+	south -> Rolling Fields, offset -70
+	north -> East Lake Axewell, offset -26
+	west -> Axew's Eye, offset 0
+	south-2 -> South Lake Miloch, offset 24
+

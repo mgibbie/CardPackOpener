@@ -1,0 +1,4 @@
+place Route 5 Viaduct   kind route, ground LAYOUT_GALAR_ROUTE5_VIADUCT, section ROUTE 5
+	west -> Route 5, offset -1
+	east -> Hulbury, offset -11
+
