@@ -1,0 +1,87 @@
+{
+ "name": "AlolaPokemonLeague_Hub_FlyingChamber",
+ "about": "The hall of the wind: no hall but a platform open to the sky, so high that clouds go by below its edge; a bridge leads out to it",
+ "kind": "gym",
+ "sheet": [
+  "hoenn",
+  "AlolaFourhalls",
+  "Building"
+ ],
+ "plan": [
+  "QQQQQQQQQQQQQQQ",
+  "QFFFFFFFFFFFFFQ",
+  "QFFFFFFFFFFFFFQ",
+  "QFFFFFFFFFFFFFQ",
+  "Q~~~ffffff~~~~Q",
+  "Q~ffffffffff~~Q",
+  "Q~fffffffffff~Q",
+  "Q~fffffffffff~Q",
+  "Q~fffffffffff~Q",
+  "Q~~ffffffffff~Q",
+  "Q~~~ffffffff~~Q",
+  "Q~~~~~~ff~~~~~Q",
+  "Q~~~~~~ff~~~~~Q",
+  "Q~~~~~~ff~~~~~Q",
+  "Q~~~~~~ff~~~~~Q",
+  "QQQQQQQffQQQQQQ"
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 7,
+   "y": 15,
+   "name": "mat"
+  },
+  {
+   "what": "cloud before the wall",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "cloud before the wall",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "what": "sign one fights on on wind",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "pole with a wind bag",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "pole with a wind bag",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "cloud",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "what": "cloud",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "what": "feathers",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "what": "feathers",
+   "x": 9,
+   "y": 9
+  }
+ ],
+ "marks": {
+  "kahili": [
+   7,
+   5
+  ]
+ }
+}

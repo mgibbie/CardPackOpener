@@ -1,0 +1,52 @@
+{
+ "name": "AlolaMalieCity_CommunityCenter",
+ "about": "a class of old people on cushions in a ring round a drum taller than any of them",
+ "kind": "hall",
+ "sheet": ["hoenn", "AlolaEasternRooms", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  "..rrrrrrr........",
+  "..rrrrrrr........",
+  "..rrrrrrr........",
+  "..rrrrrrr........",
+  "..rrrrrrr........",
+  "..rrrrrrr........",
+  "..rrrrrrr........",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {"what": "drum on mat", "x": 3, "y": 3},
+  {"what": "cushion", "x": 1, "y": 5},
+  {"what": "cushion", "x": 1, "y": 7},
+  {"what": "cushion", "x": 2, "y": 9},
+  {"what": "cushion", "x": 4, "y": 10},
+  {"what": "cushion", "x": 6, "y": 10},
+  {"what": "cushion", "x": 8, "y": 9},
+  {"what": "cushion", "x": 9, "y": 7},
+  {"what": "cushion", "x": 9, "y": 5},
+  {"what": "stairs down", "x": 14, "y": 0, "name": "back-room-door"},
+  {"what": "paper lantern", "x": 2, "y": 0},
+  {"what": "scroll", "x": 4, "y": 0},
+  {"what": "scroll", "x": 6, "y": 0},
+  {"what": "paper lantern", "x": 8, "y": 0},
+  {"what": "scroll", "x": 11, "y": 0},
+  {"what": "paper lantern", "x": 13, "y": 0},
+  {"what": "desk with books", "x": 12, "y": 4},
+  {"what": "table for reading", "x": 12, "y": 7},
+  {"what": "plant", "x": 16, "y": 10},
+  {"what": "plant at the left wall", "x": 0, "y": 10},
+  {"what": "plant by the wall", "x": 0, "y": 1},
+  {"what": "mat", "x": 11, "y": 11, "name": "mat"}
+ ],
+ "people": [
+  {"x": 14, "y": 4, "who": "WOMAN_2", "faces": "down"},
+  {"x": 2, "y": 9, "who": "OLD_MAN", "faces": "up"},
+  {"x": 6, "y": 10, "who": "OLD_WOMAN", "faces": "up"},
+  {"x": 9, "y": 7, "who": "EXPERT_M", "faces": "left"},
+  {"x": 1, "y": 5, "who": "EXPERT_F", "faces": "right"}
+ ],
+ "marks": {"drum-teacher": [8, 3], "weather-quiz": [14, 4], "gentleman-souvenir": [15, 9], "back-room-guard": [14, 2]}
+}

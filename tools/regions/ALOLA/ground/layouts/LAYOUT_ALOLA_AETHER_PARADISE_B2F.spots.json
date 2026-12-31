@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_AETHER_PARADISE_B2F","spots":{"guard-west":[16,7],"guard-middle":[22,7],"guard-east":[35,7]},"doors":{"goods-lift":{"at":[[4,6],[5,6]],"from":"up"},"lab-a-door":{"at":[[13,3]],"from":"up"},"lab-b-door":{"at":[[31,3]],"from":"up"},"front-lift":{"at":[[40,3]],"from":"up"}},"areas":{},"edges":{}}

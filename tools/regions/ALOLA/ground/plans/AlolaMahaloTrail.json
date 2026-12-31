@@ -1,0 +1,98 @@
+{
+ "name": "AlolaMahaloTrail",
+ "about": "Mahalo Trail: a narrow path under close trees, east round a pool, west along the foot of a bluff, up it and north and east again to the gorge; three flights of log steps, and a lamp at every bend",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaIsle"
+ ],
+ "like": "PetalburgWoods",
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT..TTTT..TTTT..TTTT",
+  "TTTTTTTTTTTT..TTTTsssssss.TTTT",
+  "TTTTTTTTTT...ssssssssssss.TTTT",
+  "TTTTTTTTTT...sssss....sss.TTTT",
+  "TTTTTTTTTT...sss,,TTTT.ss.TTTT",
+  "TTTTTTTTTT...sss,,TTTTsss.TTTT",
+  "TTTTTTTTTTnvvkkkvvTTTTsss...TT",
+  "TTTTTTTTTTn..sss..TTTTssssssss",
+  "TTTT.......sssss..TT..ssssssss",
+  "TTTT..ssssssssss..TT...sssssss",
+  "TTTT.sssssssss....TTTTTTTTTTTT",
+  "TTTT.sssss...,,...TTTTTTTTTTTT",
+  "TTTT..sss.,,,,TTTTTTTTTTTTTTTT",
+  "TTTT..sss,,,,,TTTTTTTTTTTTTTTT",
+  "TTTT..sss,,,,,......TTTTTTTTTT",
+  "TTTT..SSS...........TTTTTTTTTT",
+  "TTTT..sss.............TTTTTTTT",
+  "TTTT..sss.............TTTTTTTT",
+  "TTTT.sssssssssssssssssss..TTTT",
+  "TTTT.ssssssssssssssssssss.TTTT",
+  "TTTT..ssss....sssssssssss...TT",
+  "TTTT..................sss...TT",
+  "TTTTTTTT,,pppp...,TTvvkkkvvvTT",
+  "TTTTTTTT,,pppppp.,TT..sss...TT",
+  "TTTTTTTT,..ppppp.,,,,.sss.TTTT",
+  "TTTTTTTT...ppp.....ssssss.TTTT",
+  "TTTTTTTTTT...ssssssssssss.TTTT",
+  "TTTTTTTTTT...sssssssssss..TTTT",
+  "TTTTTTTTTTTT.sssTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT.sssTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTnsssTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTnsssTTTTTTTTTTTTTT"
+ ],
+ "lowest": 7,
+ "stamps": [
+  { "what": "torch", "x": 12, "y": 28 },
+  { "what": "torch", "x": 25, "y": 26 },
+  { "what": "torch", "x": 25, "y": 20 },
+  { "what": "torch", "x": 4, "y": 21 },
+  { "what": "torch", "x": 4, "y": 11 },
+  { "what": "torch", "x": 17, "y": 11 },
+  { "what": "torch", "x": 11, "y": 4 },
+  { "what": "torch", "x": 25, "y": 4 },
+  { "what": "fern", "x": 10, "y": 27 },
+  { "what": "hibiscus", "x": 15, "y": 24 },
+  { "what": "banana plant", "x": 20, "y": 18 },
+  { "what": "hibiscus", "x": 17, "y": 19 },
+  { "what": "fern", "x": 5, "y": 16 },
+  { "what": "banana plant", "x": 12, "y": 6 },
+  { "what": "hibiscus", "x": 12, "y": 2 },
+  { "what": "fern", "x": 17, "y": 9 },
+  { "what": "boulder", "x": 21, "y": 10 },
+  { "what": "hibiscus", "x": 27, "y": 8 }
+ ],
+ "shelves": [
+  [
+   [ 0, 0 ],
+   [ 0, 17 ],
+   [ 10, 17 ],
+   [ 10, 18 ],
+   [ 16, 18 ],
+   [ 16, 17 ],
+   [ 21, 17 ],
+   [ 21, 16 ],
+   [ 29, 16 ],
+   [ 29, 0 ]
+  ]
+ ],
+ "exits": [
+  { "side": "down", "from": 13, "to": 15 },
+  { "side": "right", "from": 9, "to": 11 }
+ ],
+ "signs": [
+  { "x": 17, "y": 27, "board": "wooden board", "name": "trail-sign" },
+  { "x": 25, "y": 8, "board": "wooden board", "name": "bridge-sign" }
+ ],
+ "people": [
+  { "x": 18, "y": 23, "who": "OLD_MAN", "faces": "left" },
+  { "x": 10, "y": 20, "who": "LITTLE_BOY", "faces": "up" },
+  { "x": 14, "y": 10, "who": "WOMAN_2", "faces": "up" }
+ ],
+ "marks": {
+  "lillie": [ 23, 8 ],
+  "pool": [ 13, 23 ]
+ }
+}

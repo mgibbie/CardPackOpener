@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ULAULA_BEACH","spots":{"bottle":[27,19],"mantine":[20,19],"landing":[20,16]},"doors":{"surf-shop-door":{"at":[[18,9]],"from":"up"},"tutors-hut-door":{"at":[[30,12]],"from":"up"}},"areas":{},"edges":{"north":{"from":10,"to":13}}}

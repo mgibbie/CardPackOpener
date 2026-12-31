@@ -1,0 +1,154 @@
+{
+ "name": "AlolaLakeOfTheMoone",
+ "about": "Lake of the Moone: dark still water in a bowl of purple rock; a white temple stands on a platform in its middle, a causeway runs out to it from the south shore between a beast of the sun and a beast of the moon",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaAltar"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCC.................CCCCCCCCCCCC",
+  "CCCCCCC.........LLLL.....LLL........CCCCCC",
+  "CCCCCCC.....LLLLLLLLL...LLLLLLLL....CCCCCC",
+  "CCCCCCC..LLLLLLLLLLLLLLLLLLLLLLLLL..CCCCCC",
+  ".........LLLLLLLLLLLLLLLLLLLLLLLLLL.ff.CCC",
+  "TT.....LLLLLLL###############LLLLLL..ffCCC",
+  "TT.....LLLLLLL##qq#######qq##LLLLLLL.ffCCC",
+  "TTTT..LLLLLLLL##qq#######qq##LLLLLLL..fCCC",
+  "TTTT.....LLLLL##qq#######qq##LLLLLLLL..CCC",
+  "TTTT..TTLLLLLL##qq#######qq##LLLLLLLL..CCC",
+  "TTTT..TT..LLLL##qq#######qq##LLLLLLLL..CCC",
+  "TT....TTTT.LLL###############LLLLLLLL..CCC",
+  "TT....TTTT.LLL###############LLLLLLLL..CCC",
+  "TT........LLLL###############LLLLLLLL..CCC",
+  "TT.......LLLLL###############LLLLLCCCCCCCC",
+  "TT....LLLLLLLL###############LLLCCCCCCCCCC",
+  "TT....LLLLLLLLWWWWW#####WWWWWLLLCCCCCCCCCC",
+  "TT....LLLLLLLLWWWWW#####WWWWWLLLCCCCCCCCCC",
+  "TT....LLLLLLLLLLLLL#####LLLLLLLLCCCCCCCCCC",
+  "ddd....LLLLLLLLLLLL#####LLLLLLLLCCCCCCCCCC",
+  "dddd...LLLLLLLLLLLL#####LLLLLLLLLLLCCCCCCC",
+  "ddddd..LLLLLLLLLLLL#####LLLLLLLLLLLCCCCCCC",
+  "..ddd...LLLLLLLLLLL#####LLLLLLLLLLLCCCCCCC",
+  "TTdddd...LLLLLLLLLL#####LLLLLLLLLLLL..CCCC",
+  "TTddddd..LLLLLLLLLL#####LLLLLLLLLLL...CCCC",
+  "TT.ddddd...LLLLLLLL#####LLLLLLLLLL....CCCC",
+  "TT.dddddd...LLLLLLLkkkkkLLLLLLL.......CCCC",
+  "TT..dddddddd...LLLLkkkkkLLLLL.........CCCC",
+  "TT...dddddddddd....kkkkk...ff.......CCCCCC",
+  "TTTT...dddddddddddddddddd.fffff.....CCCCCC",
+  "TTTT.....ddddddddddddd......ffff....CCCCCC",
+  "TTTTTT......dddddddddd....TTTT......CCCCCC",
+  "TTTTTT..........dddddd....TTTT......CCCCCC",
+  "TTTTTTTTTTTTTT...ddddd..TTTTTTCCCCCCCCCCCC",
+  "TTTTTTTTTTTTTT..........TTTTTTCCCCCCCCCCCC",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTCCCCCCCCCCCC",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [0, 6],
+   [3, 6],
+   [3, 6],
+   [6, 6],
+   [6, 3],
+   [12, 3],
+   [12, 2],
+   [30, 2],
+   [30, 3],
+   [36, 3],
+   [36, 6],
+   [39, 6],
+   [39, 17],
+   [34, 17],
+   [34, 18],
+   [32, 18],
+   [32, 22],
+   [35, 22],
+   [35, 25],
+   [38, 25],
+   [38, 31],
+   [36, 31],
+   [36, 36],
+   [30, 36],
+   [30, 39],
+   [41, 39],
+   [41, 0]
+  ],
+  {
+   "points": [
+    [0, 0],
+    [0, 3],
+    [3, 3],
+    [3, 1],
+    [9, 1],
+    [9, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [33, 0],
+    [33, 1],
+    [39, 1],
+    [39, 3],
+    [41, 3],
+    [41, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [41, 20],
+    [37, 20],
+    [37, 23],
+    [41, 23]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {
+   "what": "lake temple",
+   "door": [21, 14],
+   "name": "temple-door"
+  },
+  {"what": "beast of the sun", "x": 16, "y": 16},
+  {"what": "beast of the moon", "x": 25, "y": 16},
+  {"what": "palm", "x": 6, "y": 33},
+  {"what": "palm", "x": 34, "y": 28},
+  {"what": "fern", "x": 26, "y": 32},
+  {"what": "fern", "x": 13, "y": 30},
+  {"what": "fern", "x": 2, "y": 18},
+  {"what": "fern", "x": 37, "y": 27},
+  {"what": "fern", "x": 4, "y": 12},
+  {"what": "fern", "x": 10, "y": 16},
+  {"what": "fern", "x": 36, "y": 12},
+  {"what": "fern", "x": 15, "y": 35},
+  {"what": "hibiscus", "x": 17, "y": 31},
+  {"what": "hibiscus", "x": 25, "y": 31},
+  {"what": "hibiscus", "x": 33, "y": 34},
+  {"what": "boulder", "x": 31, "y": 31},
+  {"what": "boulder", "x": 4, "y": 18},
+  {"what": "boulder", "x": 23, "y": 34},
+  {"what": "small rock", "x": 34, "y": 32},
+  {"what": "small rock", "x": 37, "y": 14},
+  {"what": "palm", "x": 21, "y": 3}
+ ],
+ "exits": [
+  {"side": "left", "from": 22, "to": 24}
+ ],
+ "people": [
+  {"x": 12, "y": 30, "who": "HIKER", "faces": "up"}
+ ],
+ "signs": [
+  {"x": 6, "y": 26, "board": "wooden board", "name": "lake-sign"}
+ ],
+ "marks": {
+  "charizard-landing": [20, 34]
+ }
+}

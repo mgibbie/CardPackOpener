@@ -1,0 +1,34 @@
+{
+ "name": "AlolaAetherHouse_Hall_Kitchen",
+ "about": "the kitchen: one big pot on the stove and nine small bowls set out on the table",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaAetherHome",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 7, "name": "mat"},
+  {"what": "refrigerator", "x": 0, "y": 0},
+  {"what": "sink", "x": 1, "y": 1},
+  {"what": "stove with a big pot", "x": 4, "y": 0},
+  {"what": "window", "x": 8, "y": 0},
+  {"what": "table with nine small bowls", "x": 3, "y": 4},
+  {"what": "plant", "x": 9, "y": 6},
+  {"what": "cushion", "x": 8, "y": 4},
+  {"what": "cushion", "x": 8, "y": 5}
+ ],
+ "people": [
+  {"x": 6, "y": 3, "who": "WOMAN_2", "faces": "up"}
+ ]
+}

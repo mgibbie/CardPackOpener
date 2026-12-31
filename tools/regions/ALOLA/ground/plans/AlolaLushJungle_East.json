@@ -1,0 +1,152 @@
+{
+ "name": "AlolaLushJungle_East",
+ "about": "Lush Jungle, east: a trodden round of bare earth with a great pot over a fire ringed by stones in the middle and a floor of planks at its edge; a stepped cliff with a cave in its foot, a high glade that ends at a ledge, and a hollow shut by cracked rocks",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaJungle"
+ ],
+ "moves": [
+  "smash"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTCCCCCCCCCCCCCCCC",
+  "TTTTTTTTTTTTTTTTTTCCCCCCCCCCCCCCCC",
+  "TTTTTTTT........TTCCCCCCCCCCCCCCCC",
+  "TTTTTTTT........TTCCCCCCCCCCCCCCCC",
+  "TTTTTT............CCCCCCCCCCCCCCCC",
+  "TTTTTT...............CCCCCCCCCCCCC",
+  "TTTTTT...............CCCCCCCCCCCCC",
+  "TTTTTT.,,,,..............CCCCCCCCC",
+  "TTTT.,,,,,,,TT....................",
+  "TTTT.,,,,,,,TT.............ddd....",
+  "TTTT..,,,,..TT.............ddd..TT",
+  "TTTTvvvvvvvvTT.....pppp....dd...TT",
+  "TTTT...........ddddpppp...ddd.TTTT",
+  "TTTT.........dddddddd....dddd.TTTT",
+  "TT..........ddddddddddd.dddd..TTTT",
+  "TT.........dddddddddddddddd...TTTT",
+  "ddddddd...dddddddddddddd....TTTTTT",
+  "dddddddddddddddddddddddd....TTTTTT",
+  "dddddddddddddddddddddddd....TTTTTT",
+  "....ddddddddddddddddddd.....TTTTTT",
+  "TT....dddd..ddddddddd.......TTTTTT",
+  "TT........aaaaddddd.........TTTTTT",
+  "TTTTTT...aaaaa..........TT..TTTTTT",
+  "TTTTTT....aaaa..........TT..TTTTTT",
+  "TTTTTT.....aaaTTTTTTTTTT,,,,TTTTTT",
+  "TTTTTT........TTTTTTTTTT,,,,TTTTTT",
+  "TTTTTTTT....TTTTTTTTTT..,,,,,...TT",
+  "TTTTTTTT....TTTTTTTTTT...,,,,...TT",
+  "TTTTTTTTTTTTTTTTTTTTTT........TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT........TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [18, 0],
+    [18, 5],
+    [21, 5],
+    [21, 7],
+    [25, 7],
+    [25, 8],
+    [33, 8],
+    [33, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [22, 0],
+    [22, 3],
+    [25, 3],
+    [25, 5],
+    [28, 5],
+    [28, 6],
+    [33, 6],
+    [33, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [29, 0],
+    [29, 3],
+    [33, 3],
+    [33, 0]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "great cooking pot", "x": 16, "y": 14},
+  {"what": "cave mouth", "x": 28, "y": 7, "name": "cave-mouth"},
+  {"what": "boulder", "x": 15, "y": 15},
+  {"what": "boulder", "x": 19, "y": 15},
+  {"what": "boulder", "x": 15, "y": 16},
+  {"what": "boulder", "x": 19, "y": 16},
+  {"what": "boulder", "x": 16, "y": 17},
+  {"what": "boulder", "x": 18, "y": 17},
+  {"what": "giant leaves", "x": 9, "y": 3},
+  {"what": "giant leaves", "x": 14, "y": 9},
+  {"what": "giant leaves", "x": 4, "y": 13},
+  {"what": "giant leaves", "x": 8, "y": 23},
+  {"what": "giant leaves", "x": 29, "y": 26},
+  {"what": "jungle plant", "x": 12, "y": 4},
+  {"what": "jungle plant", "x": 8, "y": 5},
+  {"what": "jungle plant", "x": 16, "y": 6},
+  {"what": "jungle plant", "x": 8, "y": 13},
+  {"what": "jungle plant", "x": 27, "y": 17},
+  {"what": "jungle plant", "x": 30, "y": 9},
+  {"what": "jungle plant", "x": 21, "y": 9},
+  {"what": "jungle plant", "x": 12, "y": 23},
+  {"what": "fern", "x": 13, "y": 6},
+  {"what": "fern", "x": 7, "y": 15},
+  {"what": "fern", "x": 26, "y": 20},
+  {"what": "fern", "x": 13, "y": 12},
+  {"what": "fern", "x": 29, "y": 14},
+  {"what": "fern", "x": 18, "y": 10},
+  {"what": "fern", "x": 7, "y": 13},
+  {"what": "hibiscus", "x": 15, "y": 5},
+  {"what": "hibiscus", "x": 9, "y": 14},
+  {"what": "hibiscus", "x": 21, "y": 21},
+  {"what": "hibiscus", "x": 27, "y": 16},
+  {"what": "hibiscus", "x": 14, "y": 22},
+  {"what": "hibiscus", "x": 33, "y": 9},
+  {"what": "hibiscus", "x": 22, "y": 8},
+  {"what": "hibiscus", "x": 31, "y": 10},
+  {"what": "mossy boulder", "x": 3, "y": 20},
+  {"what": "mossy boulder", "x": 24, "y": 18},
+  {"what": "mossy boulder", "x": 18, "y": 6}
+ ],
+ "exits": [
+  {"side": "left", "from": 16, "to": 18}
+ ],
+ "items": [
+  {"x": 5, "y": 9, "item": "BIG_ROOT"},
+  {"x": 28, "y": 26, "item": "MIRACLE_SEED"},
+  {"x": 9, "y": 26, "item": "HEAL_POWDER"}
+ ],
+ "hidden": [
+  {"x": 24, "y": 11, "item": "X_ATTACK"}
+ ],
+ "blocks": [
+  {"x": 26, "y": 22, "what": "smash"},
+  {"x": 27, "y": 22, "what": "smash"}
+ ],
+ "marks": {
+  "cooking-pot": [17, 15],
+  "cooking-fire": [17, 16],
+  "captain-mallow": [17, 18],
+  "helper-lana": [14, 17],
+  "helper-kiawe": [20, 17],
+  "totem": [20, 14],
+  "trial-stand": [17, 12],
+  "forage-miracle-seed": [28, 26],
+  "xurkitree": [23, 17]
+ }
+}

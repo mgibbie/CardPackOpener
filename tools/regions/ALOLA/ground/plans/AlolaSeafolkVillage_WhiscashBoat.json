@@ -1,0 +1,39 @@
+{
+ "name": "AlolaSeafolkVillage_WhiscashBoat",
+ "about": "MINA's studio: a picture as wide as the wall is not dry yet, hands are printed beside it, a great puddle of colour lies on the boards and painted steps lead from it to the easel and to the door",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaBoats", "Building"],
+ "marks": {"hatch": [12, 5]},
+ "plan": [
+  "PPPPPPPPPPPPPPP",
+  "PPPPPPPPPPPPPPP",
+  "---------------",
+  "---------------",
+  "---------------",
+  "---------------",
+  "---------------",
+  "---------------",
+  "---------------",
+  "---------------",
+  "---------------"
+ ],
+ "stamps": [
+  {"what": "mat on paint", "x": 10, "y": 10, "name": "mat"},
+  {"what": "picture as wide as the wall", "x": 3, "y": 0},
+  {"what": "printed hands", "x": 10, "y": 0},
+  {"what": "paint thrown at the wall", "x": 0, "y": 0},
+  {"what": "round window on paint", "x": 13, "y": 0},
+  {"what": "easel", "x": 8, "y": 3},
+  {"what": "tins of paint", "x": 0, "y": 3},
+  {"what": "tins of paint", "x": 12, "y": 7},
+  {"what": "puddle of paint", "x": 2, "y": 5},
+  {"what": "steps in paint", "x": 6, "y": 6},
+  {"what": "steps in paint", "x": 5, "y": 8},
+  {"what": "steps in paint", "x": 9, "y": 8},
+  {"what": "stool on paint", "x": 10, "y": 5},
+  {"what": "stool on paint", "x": 13, "y": 3}
+ ],
+ "people": [
+  {"x": 9, "y": 6, "who": "LASS", "faces": "up", "name": "mina"}
+ ]
+}

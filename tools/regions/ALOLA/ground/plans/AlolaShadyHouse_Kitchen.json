@@ -1,0 +1,32 @@
+{
+ "name": "AlolaShadyHouse_Kitchen",
+ "about": "a kitchen with forty empty cans of cocoa on the counter and not one clean cup",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaShadyrooms", "Building"],
+ "plan": [
+  "MMMMMMMMMMM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "MMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 7, "y": 7, "name": "mat"},
+  {"what": "counter full of cocoa cans", "x": 1, "y": 1},
+  {"what": "stove", "x": 6, "y": 2},
+  {"what": "empty cans", "x": 2, "y": 5},
+  {"what": "rubbish", "x": 8, "y": 5}
+ ],
+ "items": [
+  {"x": 9, "y": 4, "item": "HEAL_POWDER"}
+ ],
+ "people": [
+  {"x": 5, "y": 6, "who": "TEAM_AQUA_MEMBER_M", "faces": "left"}
+ ],
+ "marks": {
+  "note": [3, 5]
+ }
+}

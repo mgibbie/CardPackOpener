@@ -1,0 +1,38 @@
+{
+ "name": "AlolaHauoliOutskirts_KukuisLab_Loft",
+ "about": "the loft under the roof: a sofa made into a bed between towers of books, where LILLIE lives",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaLaboratory",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "..rrrrr....",
+  "..rrrrr....",
+  "..rrrrr....",
+  "..........."
+ ],
+ "stamps": [
+  { "what": "window", "x": 0, "y": 0 },
+  { "what": "tower of books", "x": 1, "y": 0 },
+  { "what": "sofa made into a bed", "x": 3, "y": 1 },
+  { "what": "tower of books with a cup", "x": 7, "y": 0 },
+  { "what": "ladder down", "x": 8, "y": 5, "name": "mat" },
+  { "what": "shelf", "x": 9, "y": 0 },
+  { "what": "books on the floor", "x": 0, "y": 4 },
+  { "what": "books on the floor", "x": 4, "y": 7 },
+  { "what": "flowers", "x": 0, "y": 6 },
+  { "what": "stool", "x": 8, "y": 3 },
+  { "what": "stool", "x": 1, "y": 6 },
+  { "what": "flowers", "x": 10, "y": 6 }
+ ],
+ "marks": {
+  "lillie": [ 5, 4 ],
+  "bag": [ 6, 4 ]
+ }
+}

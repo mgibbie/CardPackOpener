@@ -1,0 +1,438 @@
+{
+ "name": "AlolaMountLanakila",
+ "about": "The first shelf of Mount Lanakila: a crane lift at the edge of the drop, dry yellow grass, and the snow line lying slantwise across the slope with a trodden path going up into the white, the green lowland of the island under its foot",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaSlope"
+ ],
+ "plan": [
+  "NNNNNNNNNNhhhhNNNNNNNNNNNNNN",
+  "CCCCCCCNNNhhhhNNCCCCCCCCCCCC",
+  "CCCCCCNNNNhhhhNNNNCCCCCCCCCC",
+  "CCCCCNNNNNhhhhNNNNNNNCCCCCCC",
+  "CCCCNNNNNNhhhhNNNNNNNNNCCCCC",
+  "CCCNNNNNNNhhhhNNNNNNNNNNNCCC",
+  "CC.NNNNNhhhhhhNNNN...NNN.CCC",
+  "CC..NNNNhhhhhhNNN........CCC",
+  "CC...NNNhhhhNNN..........CCC",
+  "CC,...NNhhhhNN...........CCC",
+  "CC,,...Nhhdd..............CC",
+  "CC,,,,..dddd..............CC",
+  "CC,,,,,.ddddd.............CC",
+  "CC..,,,,.ddddd........,...CC",
+  "CCC..,,...ddddd......,,,..CC",
+  "CCC........dddddd......,,,CC",
+  "CCCCCC...ddddddddddddd.CCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCC................CCCCCC",
+  "n.nn..nnnn..nnnnn..nnn..nn.n"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     18
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     22,
+     17
+    ],
+    [
+     22,
+     18
+    ],
+    [
+     27,
+     18
+    ],
+    [
+     27,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     3,
+     14
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     16,
+     1
+    ],
+    [
+     18,
+     1
+    ],
+    [
+     18,
+     2
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     20,
+     3
+    ],
+    [
+     22,
+     3
+    ],
+    [
+     22,
+     4
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     24,
+     9
+    ],
+    [
+     25,
+     9
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     27,
+     15
+    ],
+    [
+     27,
+     1
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     22,
+     2
+    ],
+    [
+     26,
+     2
+    ],
+    [
+     26,
+     7
+    ],
+    [
+     27,
+     7
+    ],
+    [
+     27,
+     2
+    ]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {
+   "what": "lift",
+   "x": 17,
+   "y": 8,
+   "name": "lift"
+  },
+  {
+   "what": "pine",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "pine",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "what": "young pine",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "what": "young pine",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "young pine",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "what": "small ice pillar",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "small ice pillar",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "what": "small ice pillar",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "what": "snow heap",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "what": "snow heap",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "what": "melting snow",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "what": "melting snow",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "what": "boulder",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "what": "boulder",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "what": "small rock",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "what": "fern",
+   "x": 24,
+   "y": 10
+  },
+  {
+   "what": "fern",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "what": "last snow",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "what": "last snow",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "what": "boulder",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "what": "fern",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "fern",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "what": "boulder",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "what": "boulder",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "young pine",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "boulder",
+   "x": 15,
+   "y": 0
+  }
+ ],
+ "exits": [
+  {
+   "side": "up",
+   "from": 10,
+   "to": 13
+  }
+ ],
+ "items": [
+  {
+   "x": 22,
+   "y": 5,
+   "item": "MAX_ELIXIR"
+  }
+ ],
+ "people": [
+  {
+   "x": 14,
+   "y": 13,
+   "who": "HIKER",
+   "faces": "right"
+  }
+ ],
+ "signs": [
+  {
+   "x": 16,
+   "y": 14,
+   "board": "wooden board",
+   "name": "lift-sign"
+  },
+  {
+   "x": 13,
+   "y": 11,
+   "board": "wooden board",
+   "name": "snow-sign"
+  }
+ ],
+ "marks": {
+  "gladion": [
+   15,
+   16
+  ],
+  "photo-spot": [
+   12,
+   16
+  ]
+ }
+}

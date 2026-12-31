@@ -1,0 +1,39 @@
+{
+ "name": "AlolaPikachuValley_Camper",
+ "about": "the inside of the eared camper: a stove under the pots, a big window, a low table on a plaited mat, and round it all yellow cushions; behind the heap at the right a tail twitches",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...rrrrr...",
+  "...rrrrr...",
+  "...rrrrr...",
+  "...rrrrr...",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 6, "name": "mat"},
+  {"what": "stove", "x": 0, "y": 0},
+  {"what": "window", "x": 2, "y": 0},
+  {"what": "sea window", "x": 4, "y": 0},
+  {"what": "window", "x": 8, "y": 0},
+  {"what": "shelf", "x": 9, "y": 0},
+  {"what": "low table on mat", "x": 4, "y": 3},
+  {"what": "yellow cushions", "x": 0, "y": 4},
+  {"what": "yellow cushions", "x": 8, "y": 4}
+ ],
+ "people": [
+  {"x": 4, "y": 5, "who": "WOMAN_3", "faces": "down"},
+  {"x": 7, "y": 5, "who": "POKEFAN_F", "faces": "left"}
+ ],
+ "marks": {
+  "tail": [9, 3],
+  "pikachu-1": [2, 3],
+  "pikachu-2": [7, 2]
+ }
+}

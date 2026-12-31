@@ -1,0 +1,36 @@
+{
+ "name": "AlolaRoute8_West_MotelRoom2",
+ "about": "a motel room turned into an office: in the middle a table with a lamp, an open file and a cup gone cold, two stools drawn up to it, and a map with a string on the wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaMotel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  "..rrrrr..",
+  "..rrrrr..",
+  "..rrrrr..",
+  "..rrrrr..",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 2, "y": 7, "name": "mat"},
+  {"what": "map with a string", "x": 2, "y": 0},
+  {"what": "narrow lilac bed next to the wall", "x": 7, "y": 2},
+  {"what": "window", "x": 0, "y": 0},
+  {"what": "table with a lamp and a file", "x": 3, "y": 4},
+  {"what": "stool", "x": 2, "y": 4},
+  {"what": "stool", "x": 6, "y": 4},
+  {"what": "plant", "x": 0, "y": 6},
+  {"what": "boots full of sand", "x": 7, "y": 6},
+  {"what": "lamp on a table next to the wall", "x": 0, "y": 2}
+ ],
+ "marks": {
+  "looker": [4, 3],
+  "anabel": [6, 4]
+ }
+}

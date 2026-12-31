@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_TRAINERS_SCHOOL_2F","spots":{"loudspeaker":[7,2],"gastly":[21,3],"court-window":[12,2]},"doors":{"staff-office-door":{"at":[[1,1],[2,1]],"from":"up"},"west-classroom-door":{"at":[[8,1],[9,1]],"from":"up"},"east-classroom-door":{"at":[[15,1],[16,1]],"from":"up"},"stairs":{"at":[[22,1]],"from":"up"}},"areas":{},"edges":{}}

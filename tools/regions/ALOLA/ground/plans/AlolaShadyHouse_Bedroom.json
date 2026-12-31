@@ -1,0 +1,29 @@
+{
+ "name": "AlolaShadyHouse_Bedroom",
+ "about": "three beds and one pillow",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaShadyrooms", "Building"],
+ "plan": [
+  "MMMMMMMMMMM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "MMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 7, "name": "mat"},
+  {"what": "bed without a pillow", "x": 1, "y": 3},
+  {"what": "bed with the only pillow", "x": 4, "y": 3},
+  {"what": "bed without a pillow", "x": 8, "y": 3},
+  {"what": "rubbish", "x": 2, "y": 6}
+ ],
+ "items": [
+  {"x": 3, "y": 4, "item": "MAX_REVIVE"}
+ ],
+ "people": [
+  {"x": 7, "y": 5, "who": "TEAM_AQUA_MEMBER_M", "faces": "down"}
+ ]
+}

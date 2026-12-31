@@ -1,0 +1,523 @@
+{
+ "name": "AlolaRoute1",
+ "about": "Route 1: from the shore the road climbs a green slope, up log steps to a crossroads; west it goes on to the slope of Route 3, north to Iki Town's steps, and east a trail runs along the cliff's edge with the whole bay below; a second flight of steps closes the loop along the beach",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaHomes"
+ ],
+ "trees": [
+  "TTT..TTTTTTTTTTTTTT..TTTTTTTTTT",
+  "TTT..TTTTTTTTTTTT.....T......TT",
+  "TTT...TTTTTTTTTT......T.......T",
+  "TT......TTTTTTTT......TT......T",
+  "TT.......TTTTTTT......TTT.TT..T",
+  "T..........TTTT...............T",
+  "TTT...........................T",
+  "TT.............................",
+  "TT.....TT......TTTT............",
+  "T......TT........TT............",
+  "T.....TTTT.....................",
+  "TT.............................",
+  "TT.............................",
+  "TTT....TT.......TTT............",
+  "TTT.....TTT....TTTT............",
+  "TT........T.......T............",
+  "T..............................",
+  "...............................",
+  "...............................",
+  "TTT............TTTT............",
+  "TTT............TTTTT...........",
+  "TTT............TTTT............",
+  "TTTTTTTT.......TTTTTT.........."
+ ],
+ "plan": [
+  "......nsss............................ssss....................",
+  "......nsss............................ssss....................",
+  "......nsss............................ssss...........>........",
+  "......nsss...........................ssss............>........",
+  ".......sss.......................ff..ssss............>........",
+  "......sss.........................ff.ssss............>........",
+  "......sss...,,,...................ff..ssss...........>........",
+  "......sss...,,,,......................ssss...........>........",
+  "......sss...,,,,.......................ssss.............vvvv..",
+  "......ssss..,,,,,,.....................ssss...................",
+  ".......ssss...,,,,,,............xxxxx..sss....................",
+  ".......ssssssss.,,,,,.................ssss..=====....sssss....",
+  "........sssssssssssss...............ssssssssss....sssssssss...",
+  "...........ssssssssssssssssssssssssssssssssssssssssssssssss...",
+  "...............ssssssssssssssssssssssssssssssssssssssssss.....",
+  ".....................ssssssss....ssssssssssss..,,,,,,,,...bbbb",
+  "....vvvvvvvvvv.........sssss.............ssss.,,,,,,,,....bbbb",
+  "........................ssss..............sss.,,,,,,.....bbbb~",
+  "........................ssss.,,,,,........sss..,,,,,..bbbbbb~~",
+  ".......................ssss..,,,,,.......sss....,,,,..bbbbb~~~",
+  ".......................ssss..,,,,,,,,,...sss...,,,...bbbbb~~~~",
+  ".....ff.............ff.ssss...,,,,,,,,,..sss.......bbbbbbb~~~~",
+  "....fff.............fff.ssss...,,,,,,,...sss.......bbbbbb~~~~w",
+  "........................ssss....,,,,.....SSS....bbbbbbbb~~~~~w",
+  "........................ssss.............sss...bbbbbbbbb~~~~ww",
+  "........................SSSS.............sss...bbbbbbbb~~~~www",
+  "........................ssss.............sss....bbbbbbb~~~~www",
+  "........................ssss,,,...........sss...bbbbbb~~~~~www",
+  ".......................ssss.,,............sss..bbbbbbb~~~~wwww",
+  "..............ff.......ssss,,,............sss..bbbbbbb~~~~wwww",
+  ".............fff.......ssss.,,,,,,,,.....ssss..bbbbbb~~~~wwwww",
+  ".........ss...=====....ssss.,,,,,,,,.....sss..bbbbbbb~~~~wwwww",
+  ".........ss............ssss..,,,,,,,,,..sss...bbbbbb~~~~wwwwww",
+  "..........ssssssssssssssssss..,,,,,,....sss...bbbbbb~~~~wwwwww",
+  "sssssssssssssssssssssssssssss...........ssss.bbbbbb~~~~wwwwwww",
+  "ssssssssssssssssssssssssssssssssssssssssssss.bbbbbb~~~~wwwwwww",
+  "ssssss.....CCCCCCC....ssssssssssssssssssssss.bbbbbb~~~~wwwwwww",
+  "ssssss...CCCCCCCCCCCC...ssss..........=====..bbbbb~~~~wwwwwwww",
+  ".......CCCCCCCCCCCCCCC..ssss..........fff....bbbbb~~~~wwwwwwww",
+  "......CCCCCCCCCCCCCCCC..ssss...........fff..bbbbb~~~~wwwwwwwww",
+  "......CCCCCCCCCCCCCCCC...ssss...............bbbbb~~~~wwwwwwwww",
+  "..........sssss........ssssss...............bbbb~~~~~wwwwwwwww",
+  "..........ssss.........sssssss..............bbbb~~~~wwwwwwwwww",
+  "..................CCCCC...ssss..............CCCC~~~~wwwwwwwwww",
+  ".................CCCCCCCnssssn..............CCCC~~~~wwwwwwwwww",
+  "................CCCCCCCCnssssn..............CCCC~~~~wwwwwwwwww"
+ ],
+ "shelves": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    23
+   ],
+   [
+    8,
+    23
+   ],
+   [
+    9,
+    24
+   ],
+   [
+    18,
+    24
+   ],
+   [
+    19,
+    25
+   ],
+   [
+    30,
+    25
+   ],
+   [
+    31,
+    24
+   ],
+   [
+    37,
+    24
+   ],
+   [
+    38,
+    23
+   ],
+   [
+    45,
+    23
+   ],
+   [
+    46,
+    22
+   ],
+   [
+    49,
+    22
+   ],
+   [
+    50,
+    20
+   ],
+   [
+    53,
+    20
+   ],
+   [
+    53,
+    17
+   ],
+   [
+    56,
+    17
+   ],
+   [
+    56,
+    14
+   ],
+   [
+    61,
+    14
+   ],
+   [
+    61,
+    0
+   ]
+  ]
+ ],
+ "moves": [
+  "smash"
+ ],
+ "blocks": [
+  {
+   "x": 19,
+   "y": 41,
+   "what": "smash"
+  },
+  {
+   "x": 19,
+   "y": 42,
+   "what": "smash"
+  },
+  {
+   "x": 50,
+   "y": 9,
+   "what": "smash"
+  },
+  {
+   "x": 51,
+   "y": 9,
+   "what": "smash"
+  }
+ ],
+ "stamps": [
+  {
+   "what": "center 4x4",
+   "x": 8,
+   "y": 27,
+   "name": "pokemon-center-door"
+  },
+  {
+   "what": "cave mouth",
+   "x": 11,
+   "y": 39,
+   "name": "ten-carat-hill-door"
+  },
+  {
+   "what": "palm on sand",
+   "x": 57,
+   "y": 15
+  },
+  {
+   "what": "palm on sand",
+   "x": 49,
+   "y": 24
+  },
+  {
+   "what": "palm on sand",
+   "x": 45,
+   "y": 38
+  },
+  {
+   "what": "palm",
+   "x": 38,
+   "y": 30
+  },
+  {
+   "what": "palm",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "what": "palm",
+   "x": 45,
+   "y": 28
+  },
+  {
+   "what": "plumeria",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "what": "fern",
+   "x": 48,
+   "y": 6
+  },
+  {
+   "what": "hibiscus",
+   "x": 57,
+   "y": 3
+  },
+  {
+   "what": "fern",
+   "x": 55,
+   "y": 6
+  },
+  {
+   "what": "plumeria",
+   "x": 34,
+   "y": 8
+  },
+  {
+   "what": "plumeria",
+   "x": 31,
+   "y": 11
+  },
+  {
+   "what": "hibiscus",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "what": "hibiscus",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "what": "hibiscus",
+   "x": 38,
+   "y": 25
+  },
+  {
+   "what": "hibiscus",
+   "x": 17,
+   "y": 32
+  },
+  {
+   "what": "hibiscus",
+   "x": 36,
+   "y": 11
+  },
+  {
+   "what": "hibiscus",
+   "x": 46,
+   "y": 20
+  },
+  {
+   "what": "hibiscus",
+   "x": 43,
+   "y": 38
+  },
+  {
+   "what": "fern",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "what": "fern",
+   "x": 12,
+   "y": 29
+  },
+  {
+   "what": "fern",
+   "x": 39,
+   "y": 29
+  },
+  {
+   "what": "fern",
+   "x": 46,
+   "y": 12
+  },
+  {
+   "what": "fern",
+   "x": 7,
+   "y": 42
+  },
+  {
+   "what": "fern",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "fern",
+   "x": 29,
+   "y": 24
+  },
+  {
+   "what": "boulder",
+   "x": 16,
+   "y": 41
+  },
+  {
+   "what": "boulder",
+   "x": 8,
+   "y": 41
+  },
+  {
+   "what": "boulder",
+   "x": 39,
+   "y": 27
+  },
+  {
+   "what": "fern",
+   "x": 20,
+   "y": 11
+  }
+ ],
+ "exits": [
+  {
+   "side": "left",
+   "from": 34,
+   "to": 37
+  },
+  {
+   "side": "down",
+   "from": 25,
+   "to": 28
+  },
+  {
+   "side": "up",
+   "from": 38,
+   "to": 41
+  },
+  {
+   "side": "up",
+   "from": 7,
+   "to": 9
+  }
+ ],
+ "items": [
+  {
+   "x": 59,
+   "y": 12,
+   "item": "POTION"
+  },
+  {
+   "x": 45,
+   "y": 33,
+   "item": "POKE_BALL"
+  },
+  {
+   "x": 4,
+   "y": 20,
+   "item": "ANTIDOTE"
+  },
+  {
+   "x": 17,
+   "y": 8,
+   "item": "POTION"
+  },
+  {
+   "x": 34,
+   "y": 3,
+   "item": "PARALYZE_HEAL"
+  },
+  {
+   "x": 47,
+   "y": 3,
+   "item": "NEST_BALL"
+  },
+  {
+   "x": 58,
+   "y": 5,
+   "item": "NUGGET"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 35,
+   "y": 34,
+   "who": "YOUNGSTER",
+   "faces": "down",
+   "sees": 3
+  },
+  {
+   "x": 13,
+   "y": 14,
+   "who": "LASS",
+   "faces": "up",
+   "sees": 3
+  },
+  {
+   "x": 29,
+   "y": 21,
+   "who": "LITTLE_BOY",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 49,
+   "y": 14,
+   "who": "YOUNGSTER",
+   "faces": "up",
+   "sees": 3
+  },
+  {
+   "x": 45,
+   "y": 27,
+   "who": "LASS",
+   "faces": "left",
+   "sees": 4
+  }
+ ],
+ "signs": [
+  {
+   "x": 28,
+   "y": 38,
+   "board": "sign",
+   "name": "route-sign"
+  },
+  {
+   "x": 22,
+   "y": 18,
+   "board": "wooden board",
+   "name": "crossroads-sign"
+  },
+  {
+   "x": 12,
+   "y": 32,
+   "board": "wooden board",
+   "name": "center-sign"
+  },
+  {
+   "x": 42,
+   "y": 2,
+   "board": "wooden board",
+   "name": "iki-town-sign"
+  }
+ ],
+ "reasons": [
+  {
+   "what": "runs off",
+   "x": 61,
+   "y": 15,
+   "near": 2,
+   "why": "the beach goes on round the point; no map lies east of here"
+  },
+  {
+   "what": "open share",
+   "why": "the meadows of a slope over a bay; the sea is in view"
+  },
+  {
+   "what": "way, width",
+   "why": "two roads meet at a wide crossroads"
+  },
+  {
+   "what": "runs off",
+   "x": 17,
+   "y": 45,
+   "near": 8,
+   "why": "the bare top of a rock that goes on in the next map; nobody gets up there"
+  }
+ ],
+ "marks": {
+  "crossroads": [
+   25,
+   14
+  ],
+  "bay-view": [
+   46,
+   14
+  ],
+  "beach-palm": [
+   45,
+   33
+  ]
+ },
+ "areas": {
+  "foot-of-the-slope": [
+   7,
+   2,
+   9,
+   3
+  ]
+ }
+}

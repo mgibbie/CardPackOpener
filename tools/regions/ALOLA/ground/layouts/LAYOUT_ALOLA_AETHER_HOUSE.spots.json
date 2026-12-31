@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_AETHER_HOUSE","spots":{"hunter":[11,17],"gladion":[16,17],"nanu":[15,20],"swing":[8,21],"lillie":[20,18],"path-sign":[12,8],"house-sign":[18,15]},"doors":{"hall-door":{"at":[[15,13]],"from":"up"}},"areas":{"choke-plumeria2":[2,3,2,5]},"edges":{"south":{"from":14,"to":17},"west":{"from":3,"to":5}}}

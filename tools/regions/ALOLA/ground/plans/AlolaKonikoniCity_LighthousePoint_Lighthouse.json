@@ -1,0 +1,45 @@
+{
+ "name": "AlolaKonikoniCity_LighthousePoint_Lighthouse",
+ "about": "the lighthouse from within: one round room, and a stair that winds up to the lamp",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaRoomsSea", "Building"],
+ "plan": [
+  "BBBBBBBBBBB",
+  "BBBBBBBBBBB",
+  "-----------",
+  "-----------",
+  "-----------",
+  "-----------",
+  "-----------",
+  "-----------",
+  "-----------",
+  "-----------"
+ ],
+ "stamps": [
+  {"what": "mat on stone", "x": 5, "y": 9, "name": "mat"},
+  {"what": "lamp", "x": 3, "y": 2},
+  {"what": "round upper left", "x": 0, "y": 0},
+  {"what": "round upper right", "x": 9, "y": 0},
+  {"what": "round lower left", "x": 0, "y": 8},
+  {"what": "round lower right", "x": 9, "y": 8},
+  {"what": "round side left", "x": 0, "y": 2},
+  {"what": "round side left", "x": 0, "y": 4},
+  {"what": "round side left", "x": 0, "y": 6},
+  {"what": "round side right", "x": 10, "y": 2},
+  {"what": "round side right", "x": 10, "y": 4},
+  {"what": "round side right", "x": 10, "y": 6},
+  {"what": "sea window on stone", "x": 2, "y": 0},
+  {"what": "window on stone", "x": 5, "y": 0},
+  {"what": "stove on stone", "x": 7, "y": 0},
+  {"what": "stool on stone", "x": 8, "y": 4},
+  {"what": "stool on stone", "x": 8, "y": 8},
+  {"what": "bucket on stone", "x": 1, "y": 6}
+ ],
+ "people": [
+  {"x": 8, "y": 6, "who": "OLD_MAN", "faces": "left"}
+ ],
+ "marks": {
+  "keeper": [8, 6],
+  "ditto": [8, 8]
+ }
+}

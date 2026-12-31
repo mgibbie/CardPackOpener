@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_MALIE_CITY_PIER","spots":{"ferry":[22,20],"gladions-boat":[33,11],"hau":[12,11],"hau-landing":[20,11],"ferry-sign":[22,9]},"doors":{"ferry-terminal-door":{"at":[[19,8],[20,8]],"from":"up"}},"areas":{"choke-nanu":[29,11,29,12]},"edges":{"west":{"from":10,"to":13}}}

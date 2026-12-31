@@ -1,0 +1,32 @@
+{
+ "name": "AlolaIkiTown_NorthHouse",
+ "about": "the house by the trail: garlands drying on a string over the baskets the flowers came in",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 4, "y": 7, "name": "mat" },
+  { "what": "berry baskets", "x": 0, "y": 0 },
+  { "what": "garlands", "x": 3, "y": 0 },
+  { "what": "garlands", "x": 6, "y": 0 },
+  { "what": "low table", "x": 2, "y": 4 },
+  { "what": "stool", "x": 5, "y": 4 },
+  { "what": "stool", "x": 3, "y": 6 },
+  { "what": "flowers", "x": 1, "y": 4 },
+  { "what": "yellow cushions", "x": 0, "y": 6 },
+  { "what": "bed", "x": 7, "y": 4 }
+ ]
+}

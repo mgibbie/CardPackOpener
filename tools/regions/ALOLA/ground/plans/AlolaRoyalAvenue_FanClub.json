@@ -1,0 +1,43 @@
+{
+ "name": "AlolaRoyalAvenue_FanClub",
+ "about": "the POKéMON Fan Club: the chairman on a mountain of cushions, two more heaps of them beside the rug",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...rrrrr...",
+  "...rrrrr...",
+  "...rrrrr...",
+  "...rrrrr...",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "window", "x": 2, "y": 0},
+  {"what": "garlands", "x": 4, "y": 0},
+  {"what": "window", "x": 8, "y": 0},
+  {"what": "shelf", "x": 0, "y": 1},
+  {"what": "globe", "x": 9, "y": 1},
+  {"what": "stool on mat", "x": 3, "y": 4},
+  {"what": "stool on mat", "x": 7, "y": 4},
+  {"what": "the chairman's chair", "x": 4, "y": 2, "name": "chairman-chair"},
+  {"what": "yellow cushions", "x": 0, "y": 5},
+  {"what": "yellow cushions", "x": 8, "y": 4},
+  {"what": "flowers", "x": 10, "y": 6},
+  {"what": "mat", "x": 5, "y": 7, "name": "mat"}
+ ],
+ "people": [
+  {"x": 5, "y": 5, "who": "MAN_3", "faces": "down"},
+  {"x": 3, "y": 5, "who": "WOMAN_3", "faces": "right"},
+  {"x": 7, "y": 6, "who": "LITTLE_BOY", "faces": "left"}
+ ],
+ "marks": {
+  "chairman": [5, 5],
+  "friendship-checker": [3, 5]
+ }
+}

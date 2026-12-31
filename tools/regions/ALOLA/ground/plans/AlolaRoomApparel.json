@@ -1,0 +1,94 @@
+{
+ "name": "AlolaRoomApparel",
+ "about": "flowered shirts on the rails, mirrors behind them",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaParlours",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "mirror with a shelf",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "what": "fans on the wall",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "window",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "counter with a bell",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "rail of flowered shirts",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "rail of flowered shirts",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "plant at the left wall",
+   "x": 0,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "x": 6,
+   "y": 2,
+   "who": "MART_EMPLOYEE",
+   "faces": "down"
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "who": "BEAUTY",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "clerk": [
+   6,
+   2
+  ]
+ }
+}

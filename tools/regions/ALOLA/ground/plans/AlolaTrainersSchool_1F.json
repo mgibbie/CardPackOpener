@@ -1,0 +1,59 @@
+{
+ "name": "AlolaTrainersSchool_1F",
+ "about": "the hall of the school: rows of shoe lockers left and right of the way in, one of them full of BERRIES",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaSchool",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBBBBBB",
+  "________________________",
+  "________________________",
+  "________________________",
+  "________________________",
+  "________________________",
+  "________________________",
+  "XXXX________________XXXX",
+  "XXXX________________XXXX",
+  "XXXX________________XXXX",
+  "XXXX________________XXXX",
+  "XXXX________________XXXX",
+  "XXXX________________XXXX"
+ ],
+ "stamps": [
+  { "what": "mat", "x": 11, "y": 13, "name": "mat" },
+  { "what": "sliding door", "x": 4, "y": 0, "name": "nurses-room-door" },
+  { "what": "clock", "x": 11, "y": 0 },
+  { "what": "notices", "x": 7, "y": 0 },
+  { "what": "sliding door", "x": 17, "y": 0, "name": "classroom-door" },
+  { "what": "stairs up", "x": 21, "y": 0, "name": "stairs" },
+  { "what": "window over the court", "x": 0, "y": 0 },
+  { "what": "window over the court", "x": 13, "y": 0 },
+  { "what": "shoe lockers in the room, all shut", "x": 4, "y": 5 },
+  { "what": "shoe lockers in the room, all shut", "x": 6, "y": 9 },
+  { "what": "shoe lockers in the room, one full of berries", "x": 15, "y": 5 },
+  { "what": "berries on the floor", "x": 16, "y": 8 },
+  { "what": "shoe lockers in the room", "x": 14, "y": 9 },
+  { "what": "plant on hall", "x": 4, "y": 12 },
+  { "what": "plant on hall", "x": 19, "y": 12 },
+  { "what": "desk of a teacher on hall", "x": 0, "y": 5 },
+  { "what": "plant on hall", "x": 23, "y": 6 },
+  { "what": "plant at the left wall on hall", "x": 0, "y": 2 }
+ ],
+ "people": [
+  { "x": 1, "y": 4, "who": "MAN_3", "faces": "down" },
+  { "x": 10, "y": 3, "who": "LASS", "faces": "left" },
+  { "x": 17, "y": 8, "who": "LITTLE_BOY", "faces": "up" },
+  { "x": 21, "y": 4, "who": "YOUNGSTER", "faces": "down" }
+ ],
+ "marks": {
+  "girl-in-white": [ 12, 2 ],
+  "janitor": [ 1, 4 ],
+  "berry-locker": [ 16, 8 ],
+  "grimer": [ 3, 4 ],
+  "hall-middle": [ 11, 6 ]
+ }
+}

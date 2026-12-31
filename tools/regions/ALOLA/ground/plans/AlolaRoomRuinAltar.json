@@ -1,0 +1,35 @@
+{
+ "name": "AlolaRoomRuinAltar",
+ "about": "the altar of a ruin, the same on every island: daylight falls through a crack in the wall onto the carved mask, with two fire bowls and a table of gifts",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaRuin",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M....lllllll..M",
+  "M...lllllllll.M",
+  "M..lllllllllllM",
+  "M..lllllllllllM",
+  "M...lllllllll.M",
+  "M....llllll.ssM",
+  "M.....llll..ssM",
+  "MMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 7, "y": 11, "name": "mat" },
+  {"what": "daylight on the wall", "x": 5, "y": 1 },
+  {"what": "altar, yellow", "x": 4, "y": 4 },
+  {"what": "fire bowl", "x": 2, "y": 4 },
+  {"what": "fire bowl", "x": 12, "y": 4 },
+  {"what": "table of gifts", "x": 1, "y": 7 }
+ ],
+ "marks": {
+  "tapu": [7, 10]
+ }
+}

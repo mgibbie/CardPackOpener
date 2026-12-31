@@ -1,0 +1,79 @@
+{
+ "name": "AlolaHainaDesert_EastHollow",
+ "about": "The east hollow of Haina Desert: high walls keep the wind out; a tongue of dunes ends inside the mouth and behind it the sand lies smooth, with violet stones standing in a half circle round the low one that bears the crystal",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaDesert"
+ ],
+ "things": {
+  "violet stones on still sand": {
+   "about": "General's rock with sand behind it",
+   "ids": [
+    [null, null, null, null, null, null, null, 128, 129, 130, null, null, null, null, null, null],
+    [null, null, null, null, null, null, null, 112, 108, 114, null, null, null, null, null, null],
+    [null, null, null, null, 128, 130, null, 144, 145, 146, null, 128, 130, null, null, null],
+    [null, null, null, null, 144, 146, null, null, null, null, null, 112, 114, null, null, null],
+    [null, null, null, null, null, null, null, null, null, null, null, 144, 146, null, null, null],
+    [null, null, null, null, null, null, null, null, null, null, null, null, null, 128, 130, null],
+    [null, null, null, null, null, null, null, null, null, null, null, null, null, 112, 114, null],
+    [null, null, null, null, null, null, null, null, null, null, null, null, null, 144, 146, null],
+    [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+    [null, null, null, null, null, null, null, null, null, null, 128, 129, 130, null, null, null],
+    [null, null, null, null, null, null, 128, 130, null, null, 144, 145, 146, null, null, null],
+    [null, null, null, null, null, null, 144, 146, null, null, null, null, null, null, null, null]
+   ],
+   "solid": [
+    [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   ]
+  }
+ },
+ "map": {"weather": "WEATHER_NONE"},
+ "warps": [
+  {"x": 0, "y": 7, "name": "west", "from": "left"},
+  {"x": 0, "y": 8, "name": "west", "from": "left"},
+  {"x": 0, "y": 9, "name": "west", "from": "left"},
+  {"x": 0, "y": 10, "name": "west", "from": "left"}
+ ],
+ "plan": [
+  "AAAAAAAAAAAAAAAAAAAAAA",
+  "AAAAAAAAADDDDDDAAAAAAA",
+  "AAAAAADDDDeeeeeeDAAAAA",
+  "AAAADDDDeeeeeeeeeeDAAA",
+  "AAAADDDeeeeeeeeeeeDDAA",
+  "AADDDDeeeeeeeeeeeeDDDA",
+  "AADDDeeeeeeeeeeeeeeDDA",
+  "DDDDeeeeeeeeeeeeeeeeDA",
+  "DDDDDeeeeeeeeeeeeeeeDA",
+  "DDDDeeeeeeeeeeeeeeeeDA",
+  "DDDDDeeeeeeeeeeeeeeDDA",
+  "AADDDDeeeeeeeeeeeeeDAA",
+  "AADDDDDeeeeeeeeeeDDDAA",
+  "AAAAADDDDeeeeeDDDDAAAA",
+  "AAAAAAAADDDDDDAAAAAAAA",
+  "AAAAAAAAAAAAAAAAAAAAAA"
+ ],
+ "stamps": [
+  {"what": "violet stones on still sand", "x": 4, "y": 2},
+  {"what": "dry bush on dunes", "x": 3, "y": 11},
+  {"what": "dry bush on dunes", "x": 5, "y": 4},
+  {"what": "boulder on sand", "x": 2, "y": 6},
+  {"what": "boulder on sand", "x": 18, "y": 4},
+  {"what": "dry bush on dunes", "x": 16, "y": 13},
+  {"what": "low stone with crystals", "x": 12, "y": 6}
+ ],
+ "marks": {
+  "pedestal": [13, 9]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "name": "AlolaAetherParadise_B2F_LabA",
+ "about": "a white laboratory: a great tank, and in its blue light the outline of something that is gone",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaAetherLab",
+  "Building"
+ ],
+ "items": [
+  {
+   "x": 13,
+   "y": 6,
+   "item": "FULL_RESTORE"
+  }
+ ],
+ "people": [
+  {
+   "x": 3,
+   "y": 8,
+   "who": "SCIENTIST_M",
+   "faces": "down"
+  },
+  {
+   "x": 8,
+   "y": 7,
+   "who": "SCIENTIST_1",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "files-of-type-null": [
+   9,
+   7
+  ],
+  "employee-stands": [
+   3,
+   8
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MHHHHHHHHHHHHHM",
+  "MHHHHHHHHHHHHHM",
+  "MHHHHHHHHHHHHHM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwMMMMM",
+  "MwwwwwwwwwMXXXX",
+  "MMMMMMMMMMMXXXX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 11, "name": "mat"},
+  {"what": "great tank, empty", "x": 5, "y": 2},
+  {"what": "screens over a desk", "x": 1, "y": 2},
+  {"what": "tank of blue light", "x": 10, "y": 2},
+  {"what": "tank of blue light", "x": 12, "y": 2},
+  {"what": "work bench", "x": 1, "y": 6},
+  {"what": "work bench", "x": 1, "y": 9},
+  {"what": "panel on a stand", "x": 9, "y": 5},
+  {"what": "pc", "x": 13, "y": 5},
+  {"what": "large crate", "x": 12, "y": 7}
+ ]
+}

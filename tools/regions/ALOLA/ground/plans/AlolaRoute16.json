@@ -1,0 +1,156 @@
+{
+ "name": "AlolaRoute16",
+ "about": "Route 16: a green slope over a grey cove; a stair of planks climbs two terraces from the CENTER to the white trailer of the Foundation in its ring of wires, the road goes up past it to the meadow, an angler sits on a pier in the west",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaHeadland"
+ ],
+ "moves": [
+  "surf"
+ ],
+ "plan": [
+  "....TTTTTTTTTTTTssssTTTTTTTTTTTTTTTT....",
+  "CCCCTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTCCCC",
+  "CCCCC.TTTTTTTT..ssssTTTTTTTTTTTTTTTTCCCC",
+  "CCCCC.TTTTTTTT.sssssTTTTTTTTTTTTTTTTCCCC",
+  "CCCCCCC.TTTT...ssss.................CCCC",
+  "CCCCCCC.TTTT..ssss..................CCCC",
+  "CCCCCCC.TT...ssss.........c......cccCCCC",
+  "CCCCCCCCTT...ssss.........c........cCCCC",
+  "CCCCCCCCC...ssss..TT......c........cCCCC",
+  "CCCCCCCCC...ssss..TT......cccc.....cCCCC",
+  "CCCCCCCCC...ssss..TT.........cccccccCCCC",
+  "CCCCCCCCC...ssss..TT...........SSS..CCCC",
+  "CCCCC,,,,...sssss.TT..,,,,,....SSS..CCCC",
+  "CCCCCb,,,,,..ssss.TT..,,,,,....sss..CCCC",
+  "~~~~~b,,,,,..ssss......,,,,....SSS..CCCC",
+  "ww~~~bb,,,,..sssss.............SSS..CCCC",
+  "www~~~b,,,,...ssss.............sss.CCCCC",
+  "www~~~bb,,....sssss............sss.CCCCC",
+  "wwww~~~bTTTT..sssss...........ssss.CCCCC",
+  "wwww~~~bTTTT...sssss.........sssss.CCCCC",
+  "wwwww~~~TT......ssssssssssssssssss.CCCCC",
+  "wwwww~~~TT.......sssssssssssssssssssssss",
+  "wwww~~~bb.,,,,...sssssssssssssssssssssss",
+  "wwww~~~bb.,,,,,..sssssssssssssssssssssss",
+  "wwww~~~bb..,,,,..ssss..........ssss..CCC",
+  "wwww~~~bb.......ssss.................CCC",
+  "wwwww~~~bb.....sssTTTT......TTTTTTTT.CCC",
+  "wwwppppppb....ssssTTTT..,,,,TTTTTTTT.CCC",
+  "wwwppppppbb..ssss.TT....,,,,..TTTTTTCCCC",
+  "wwwpp~~~bbb..ssss.TT....,,,,,,TTTTTTCCCC",
+  "wwwpp~~bbb..ssss..TT.....,,,,,..TTTTCCCC",
+  "wwww~~~bb...ssss..TT......,,,,,,TTTTCCCC",
+  "wwww~~~bb...ssss..........,,,,,,....CCCC",
+  "wwwww~~bbb..sssss...........,,,,....CCCC",
+  "wwwww~~~bbbbbssss...............CCCCCCCC",
+  "wwwww~~~bbbbbbbbb...............CCCCCCCC",
+  "wwwww~~~bbbbbbbbbbbbbbbbbbb.....CCCCCCCC",
+  "wwwwww~~~~bbbbbbbbbb~bbbbbbCCCCCCCCCCCCC",
+  "wwwwwww~~~~~bbbbbbb~~~bbbbbCCCCCCCCCCCCC",
+  "wwwwwwww~~~~~bbbb~~~~~~~bbbCCCCCCCCCCCCC",
+  "wwwwwwwwww~~~~~~~~~~~~~~~bbCCCCCCCCCCCCC",
+  "wwwwwwwwwwww~~~~~~~wwww~CCCCCCCCCCCCCCCC",
+  "~~~~~~~wwwwww~~~~wwwwww~CCCCCCCCCCCCCCCC",
+  "CCCCCCC~~~~~~~~~~~wwwww~CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC~~ww~~~CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC~~~~CCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC~w~CCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC~w~CCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC~w~CCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC~w~CCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [[0, 1], [0, 13], [4, 13], [4, 11], [8, 11], [8, 7], [6, 7], [6, 4], [4, 4], [4, 1]],
+  {"points": [[0, 3], [0, 9], [3, 9], [3, 6], [2, 6], [2, 3]], "narrow": true},
+  [[0, 43], [0, 49], [17, 49], [17, 46], [12, 46], [12, 44], [6, 44], [6, 43]],
+  {"points": [[0, 45], [0, 49], [13, 49], [13, 48], [8, 48], [8, 46], [4, 46], [4, 45]], "narrow": true},
+  [[21, 49], [21, 45], [24, 45], [24, 41], [27, 41], [27, 37], [32, 37], [32, 34], [36, 34], [36, 28], [37, 28], [37, 24], [39, 24], [39, 49]],
+  {"points": [[25, 49], [25, 47], [29, 47], [29, 43], [34, 43], [34, 39], [37, 39], [37, 33], [39, 33], [39, 49]], "narrow": true},
+  [[36, 1], [36, 16], [35, 16], [35, 20], [39, 20], [39, 1]],
+  [[20, 4], [20, 12], [21, 12], [21, 15], [36, 15], [36, 4]],
+  [[24, 4], [24, 11], [36, 11], [36, 4]]
+ ],
+ "stamps": [
+  {
+   "what": "trailer of the Foundation",
+   "door": [29, 9],
+   "name": "aether-trailer-door"
+  },
+  {
+   "what": "center",
+   "door": [25, 20],
+   "name": "pokemon-center-door"
+  },
+  {"what": "palm", "x": 10, "y": 25},
+  {"what": "palm", "x": 21, "y": 34},
+  {"what": "palm", "x": 8, "y": 31},
+  {"what": "hibiscus", "x": 9, "y": 22},
+  {"what": "hibiscus", "x": 23, "y": 18},
+  {"what": "hibiscus", "x": 29, "y": 18},
+  {"what": "hibiscus", "x": 22, "y": 25},
+  {"what": "hibiscus", "x": 19, "y": 15},
+  {"what": "hibiscus", "x": 28, "y": 13},
+  {"what": "fern", "x": 12, "y": 6},
+  {"what": "fern", "x": 12, "y": 23},
+  {"what": "fern", "x": 22, "y": 28},
+  {"what": "fern", "x": 34, "y": 9},
+  {"what": "fern", "x": 22, "y": 10},
+  {"what": "fern", "x": 35, "y": 13},
+  {"what": "small rock", "x": 12, "y": 35},
+  {"what": "small rock", "x": 19, "y": 33},
+  {"what": "boulder", "x": 24, "y": 35},
+  {"what": "boulder", "x": 11, "y": 21},
+  {"what": "stair of planks", "x": 31, "y": 11},
+  {"what": "stair of planks", "x": 31, "y": 14},
+  {"what": "hibiscus", "x": 20, "y": 32},
+  {"what": "hibiscus", "x": 12, "y": 17},
+  {"what": "hibiscus", "x": 9, "y": 25},
+  {"what": "fern", "x": 14, "y": 24},
+  {"what": "fern", "x": 24, "y": 31}
+ ],
+ "exits": [
+  {"side": "down", "from": 18, "to": 20},
+  {"side": "right", "from": 21, "to": 23},
+  {"side": "up", "from": 16, "to": 19}
+ ],
+ "items": [
+  {"x": 28, "y": 6, "item": "TM81"},
+  {"x": 34, "y": 24, "item": "PP_UP"},
+  {"x": 14, "y": 38, "item": "NORMAL_GEM"}
+ ],
+ "hidden": [
+  {"x": 9, "y": 33, "item": "PEARL"}
+ ],
+ "trainers": [
+  {"x": 31, "y": 22, "who": "SCIENTIST_1", "faces": "left", "sees": 3},
+  {"x": 21, "y": 31, "who": "LITTLE_GIRL", "faces": "left", "sees": 3},
+  {"x": 15, "y": 8, "who": "MANIAC", "faces": "right", "sees": 3}
+ ],
+ "people": [
+  {"x": 32, "y": 10, "who": "ACE_TRAINER_M", "faces": "down"},
+  {"x": 3, "y": 29, "who": "FISHERMAN", "faces": "left"}
+ ],
+ "signs": [
+  {"x": 20, "y": 4, "board": "wooden board", "name": "route-sign"},
+  {"x": 20, "y": 24, "board": "wooden board", "name": "center-sign"}
+ ],
+ "berries": [
+  {"x": 21, "y": 19, "name": "berry-tree"},
+  {"x": 22, "y": 19, "name": "berry-tree-2"}
+ ],
+ "reasons": [
+  {"what": "empty rectangle", "why": "the beach and the broad road from the landing stage: the first open ground after the sea"},
+  {"what": "open share, median screen", "why": "a coast road beside open water"}
+ ],
+ "marks": {
+  "fly-landing": [25, 21],
+  "starmie": [3, 31],
+  "fisherman": [3, 30],
+  "crabrawler": [20, 20]
+ },
+ "areas": {
+  "berries": [19, 19, 22, 19]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "name": "AlolaBlushMountain_PowerStation",
+ "about": "Three great wheels in a row that turn on the steam of the mountain; a long grate where the steam blows out of the floor on the left, and on the right the bank of switches everybody ran away from, both tied to the wheels by black cable",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaTurbines",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "M..........................M",
+  "M..........................M",
+  "M..........................M",
+  "M..........................M",
+  "M~~~~~~~~~~~~~~~~~~~~~~~~~~M",
+  "M~...~...............~....~M",
+  "M~...~...............~....~M",
+  "M~...~....................~M",
+  "M~........................~M",
+  "M~........................~M",
+  "M~.......~...............~~M",
+  "M~~~~~~~~~.................M",
+  "M..........................M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 13, "y": 17, "name": "mat"},
+  {"what": "great wheel over the breath of the mountain", "x": 1, "y": 1},
+  {"what": "great wheel over the breath of the mountain", "x": 11, "y": 1},
+  {"what": "great wheel over the breath of the mountain", "x": 20, "y": 1},
+  {"what": "coil", "x": 8, "y": 4},
+  {"what": "coil", "x": 18, "y": 4},
+  {"what": "coil", "x": 2, "y": 10},
+  {"what": "vent with steam", "x": 4, "y": 12},
+  {"what": "vent with steam", "x": 6, "y": 12},
+  {"what": "vent with steam", "x": 8, "y": 12},
+  {"what": "desk left in a hurry", "x": 17, "y": 11},
+  {"what": "switchboard", "x": 19, "y": 11},
+  {"what": "desk left in a hurry", "x": 23, "y": 11},
+  {"what": "desk left in a hurry", "x": 23, "y": 14},
+  {"what": "pc", "x": 22, "y": 15}
+ ],
+ "marks": {
+  "samson-oak": [14, 10],
+  "zeraora": [14, 9]
+ }
+}

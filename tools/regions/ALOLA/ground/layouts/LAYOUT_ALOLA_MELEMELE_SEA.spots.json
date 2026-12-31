@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_MELEMELE_SEA","spots":{"west-beach":[9,16],"jade":[11,25],"portia":[55,33]},"doors":{"undersea-door":{"at":[[42,13]],"from":"up"}},"areas":{"choke-acerola-undersea":[42,26,43,26]},"edges":{"north":{"from":3,"to":12},"east":{"from":34,"to":39}}}

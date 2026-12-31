@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_HAUOLI_CITY_BEACHFRONT","spots":{"photo-spot":[23,25],"corsola":[8,30],"guzma":[30,31],"greeting-girl":[33,25],"potion-woman":[19,10],"photo-sign":[25,26],"beach-sign":[8,25],"road-sign":[43,20]},"doors":{},"areas":{},"edges":{"west":{"from":18,"to":22},"east":{"from":22,"to":25},"south":{"from":35,"to":44}}}

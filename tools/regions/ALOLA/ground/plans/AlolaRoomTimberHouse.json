@@ -1,0 +1,36 @@
+{
+ "name": "AlolaRoomTimberHouse",
+ "about": "a timber house of the villages: a hammock, a rack of fishing rods, and an empty picture frame on the wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "..rrrrr....",
+  "..rrrrr....",
+  "..rrrrr....",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 4, "y": 8, "name": "mat" },
+  { "what": "stove", "x": 0, "y": 0 },
+  { "what": "sink", "x": 2, "y": 0 },
+  { "what": "empty frame", "x": 4, "y": 0 },
+  { "what": "sea window", "x": 6, "y": 0 },
+  { "what": "fishing rods", "x": 9, "y": 0 },
+  { "what": "hammock", "x": 7, "y": 3 },
+  { "what": "low table", "x": 3, "y": 4 },
+  { "what": "stool", "x": 2, "y": 5 },
+  { "what": "stool", "x": 4, "y": 6 },
+  { "what": "milk cans", "x": 8, "y": 7 },
+  { "what": "bed", "x": 0, "y": 5 },
+  { "what": "flowers", "x": 10, "y": 7 }
+ ]
+}

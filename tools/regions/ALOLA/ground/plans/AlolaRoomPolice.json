@@ -1,0 +1,104 @@
+{
+ "name": "AlolaRoomPolice",
+ "about": "a desk, a wall of notices and two empty cells",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaTownRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "wall of notices",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "empty cell, its gate open",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "what": "empty cell",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "desk of the police",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "stool",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "plant at the left wall",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "x": 3,
+   "y": 4,
+   "who": "SINNOH_POLICEMAN",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "hypno-1": [
+   8,
+   5
+  ],
+  "hypno-2": [
+   10,
+   5
+  ],
+  "hypno-3": [
+   12,
+   5
+  ],
+  "ilima": [
+   10,
+   7
+  ],
+  "police-desk": [
+   3,
+   6
+  ]
+ }
+}

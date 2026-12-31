@@ -1,0 +1,156 @@
+{
+ "name": "AlolaHeaheaCity_East_OfficeBlock_2F",
+ "about": "the office of GAME FREAK: a desk under a heap of drawings, boards full of sketches, a table of screens and a sofa to argue on",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "KalosOffice",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "cccccc.........",
+  "cccccc.........",
+  "cccccc.........",
+  "cccccc.........",
+  "cccccc.........",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "stairs down",
+   "x": 11,
+   "y": 0,
+   "name": "stairs-down"
+  },
+  {
+   "what": "stairs up",
+   "x": 0,
+   "y": 0,
+   "name": "stairs-up"
+  },
+  {
+   "what": "noticeboard",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "noticeboard",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "noticeboard",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "ALEXA's desk",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "desk with a computer",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "office chair",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "desk with a computer",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "what": "office chair",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "what": "table of screens",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "shelf of binders",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "what": "sofa",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "what": "low table",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "what": "water cooler",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "what": "copying machine",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 10
+  }
+ ],
+ "people": [
+  {
+   "x": 5,
+   "y": 5,
+   "who": "MAN_5",
+   "faces": "left"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "who": "MAN_3",
+   "faces": "up"
+  },
+  {
+   "x": 11,
+   "y": 10,
+   "who": "BEAUTY",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "morimoto": [
+   7,
+   10
+  ],
+  "iwao": [
+   8,
+   10
+  ],
+  "director": [
+   5,
+   5
+  ],
+  "drinks": [
+   14,
+   3
+  ]
+ }
+}

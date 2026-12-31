@@ -1,0 +1,52 @@
+{
+ "name": "AlolaLushJungle_Cave",
+ "about": "Lush Jungle, the cave: two small hollows brown under green moss; the roots of the wood hang through the roof, and a round block stops the gap between the two mouths",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCave"
+ ],
+ "moves": [
+  "strength"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCC...jjCCC",
+  "CCj...CCC....jjjCC",
+  "CCjj..CCC.....jjCC",
+  "Cjjj..........ggCC",
+  "Cjjjj.CCC.....ggjC",
+  "Cjjj..CCCj.....jjC",
+  "CCj....CCjjj....jC",
+  "CCC....CCCjj....CC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "x": 4, "y": 10, "name": "west-mouth"},
+  {"what": "way out", "x": 13, "y": 10, "name": "east-mouth"},
+  {"what": "roots", "x": 11, "y": 0},
+  {"what": "vines", "x": 3, "y": 2},
+  {"what": "vines", "x": 6, "y": 3},
+  {"what": "fern on moss", "x": 1, "y": 8},
+  {"what": "fern on moss", "x": 9, "y": 9},
+  {"what": "fern on moss", "x": 15, "y": 4},
+  {"what": "fern", "x": 5, "y": 8},
+  {"what": "stalagmite", "x": 10, "y": 4}
+ ],
+ "items": [
+  {"x": 16, "y": 9, "item": "AWAKENING"}
+ ],
+ "hidden": [
+  {"x": 3, "y": 9, "item": "RARE_CANDY"}
+ ],
+ "blocks": [
+  {"x": 7, "y": 6, "what": "strength"}
+ ],
+ "marks": {
+  "past-block": [9, 6]
+ }
+}

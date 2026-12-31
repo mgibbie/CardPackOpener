@@ -1,0 +1,125 @@
+{
+ "name": "AlolaUltraSpace_CaveWilds",
+ "about": "A dim hall of rock: a black crack runs in from the wall and one goes round its end between stone teeth, to the one pale light, where ASTRONITE sleeps",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraDeep"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCC.......CCCC",
+  "CCCCCCCCCCCC.........CCC",
+  "CCCC....CCCC....ll....CC",
+  "CCC......qqq...llll...CC",
+  "CC.......qqqq.llllll..CC",
+  "CC.......qqqq.llllll..CC",
+  "CC.......qqqq..llll...CC",
+  "CC........qqq.........CC",
+  "CC....................CC",
+  "CC......ddd..........CCC",
+  "CC.....ddddd.........CCC",
+  "CC.....ddddd.......CCCCC",
+  "CCC.....ddd........CCCCC",
+  "CCCC.............CCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {
+   "what": "hole back",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "stalagmites",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "what": "stalagmite",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "what": "stalagmites",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "what": "stalagmite",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "what": "stalagmites",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "stalagmite",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "what": "stalagmite",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "what": "pale growth",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "what": "small growth",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "what": "rubble",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "what": "small growth",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "what": "stalagmite",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "small growth",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "what": "small growth",
+   "x": 9,
+   "y": 14
+  }
+ ],
+ "people": [
+  {
+   "x": 16,
+   "y": 5,
+   "who": "KECLEON",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "landing": [5, 10],
+  "hole-back": [5, 9],
+  "astronite": [16, 5]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  }
+ ]
+}

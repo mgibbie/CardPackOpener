@@ -1,0 +1,103 @@
+{
+ "name": "AlolaHauoliCity_ShoppingDistrict_PhotoClub",
+ "about": "a painted beach on a roller, two lamps before it",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaTownRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "painted beach on a roller",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "lamp that looks right",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "lamp that looks left",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "camera",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "window",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "window",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "stool",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "stool",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "what": "desk of the bureau",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 3
+  }
+ ],
+ "people": [
+  {
+   "x": 7,
+   "y": 6,
+   "who": "CAMERAMAN",
+   "faces": "up"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "who": "BEAUTY",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "photo-stand": [
+   6,
+   3
+  ],
+  "club-man": [
+   7,
+   6
+  ]
+ }
+}

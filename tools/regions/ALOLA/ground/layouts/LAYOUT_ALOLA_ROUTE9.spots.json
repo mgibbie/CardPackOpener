@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ROUTE9","spots":{"fishing-spot":[6,18],"looker":[9,8],"rustle-1":[20,17],"route-sign":[13,8],"police-sign":[11,6]},"doors":{"tunnel-door":{"at":[[20,6]],"from":"up"},"police-station-door":{"at":[[9,6]],"from":"up"}},"areas":{},"edges":{"west":{"from":8,"to":10},"east":{"from":10,"to":12}}}

@@ -1,0 +1,71 @@
+{
+ "name": "AlolaRuinsOfLife",
+ "about": "Ruins of Life: a court of great stones before the pink door of an old hall that stands in the arms of a dark cliff, big trees round it",
+ "kind": "wild place",
+ "sheet": ["hoenn", "AlolaShrine"],
+ "moves": [],
+ "lowest": 5,
+ "fray": true,
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTmmmmmmm.......mmmmmmTTTT",
+  "TTmmmmmmm.......mmmmmmTTTT",
+  "TTmmmmmmm.......mmmmmmTTTT",
+  "TTmmmmmmm.......mmmmmmTTTT",
+  "TTmmmmmmm.......mmmmmm..TT",
+  "TTmmmmm.................TT",
+  "TTmmmmm...kkkkkkkk......TT",
+  "TT......kkkkkkkkkkkk..,.TT",
+  "TTTT....kkkkkkkkkkkkk,,,TT",
+  "TTTT.,,.kkkkkkkkkkkkk,,.TT",
+  "TTTT,,,.kkkkkkkkkkkk..TTTT",
+  "TTTT.,,...kkkkkkkkk...TTTT",
+  "TTTTTT....kkkkk.......TTTT",
+  "TTTTTT.....sss......TTTTTT",
+  "TTTTTTTTTT.sss..TTTTTTTTTT",
+  "TTTTTTTTTT.sss..TTTTTTTTTT"
+ ],
+ "shelves": [
+  [[2, 0], [2, 8], [6, 8], [6, 6], [8, 6], [8, 3], [16, 3], [16, 6], [21, 6], [21, 0]],
+  [[4, 0], [4, 5], [6, 5], [6, 2], [18, 2], [18, 4], [20, 4], [20, 0]]
+ ],
+ "stamps": [
+  {"what": "hall pink", "door": [12, 7], "name": "ruins-door"},
+  {"what": "fire bowl pink", "x": 8, "y": 6},
+  {"what": "fire bowl pink", "x": 16, "y": 6},
+  {"what": "tiki pink", "x": 9, "y": 13},
+  {"what": "tiki pink", "x": 15, "y": 14},
+  {"what": "offering table pink", "x": 19, "y": 7},
+  {"what": "pillar on stones", "x": 11, "y": 9},
+  {"what": "pillar on stones", "x": 16, "y": 9},
+  {"what": "broken pillar on stones", "x": 15, "y": 11},
+  {"what": "roots in blossom", "x": 18, "y": 12},
+  {"what": "roots in blossom", "x": 4, "y": 9},
+  {"what": "boulder", "x": 16, "y": 14},
+  {"what": "boulder", "x": 7, "y": 8},
+  {"what": "boulder", "x": 20, "y": 9},
+  {"what": "small rock", "x": 22, "y": 7},
+  {"what": "hibiscus", "x": 7, "y": 13},
+  {"what": "hibiscus", "x": 8, "y": 14},
+  {"what": "hibiscus", "x": 17, "y": 7},
+  {"what": "fern", "x": 3, "y": 9},
+  {"what": "fern", "x": 7, "y": 10}
+ ],
+ "exits": [
+  {"side": "down", "from": 11, "to": 13}
+ ],
+ "trainers": [
+  {"x": 12, "y": 10, "who": "SINNOH_LADY", "faces": "down", "sees": 3}
+ ],
+ "signs": [
+  {"x": 14, "y": 15, "board": "wooden board", "name": "ruins-sign"}
+ ],
+ "marks": {
+  "olivia": [12, 10],
+  "fly-landing": [12, 13],
+  "hau": [14, 11],
+  "lillie": [10, 12],
+  "aether-chief": [11, 13]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "name": "AlolaRuinsOfConflict",
+ "about": "the outer hall of the ruins: a yellow line in the grey floor runs from the mat through an old face between two carved walls into the inner door; sand has drifted in and a table of gifts stands at the wall",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaRuin",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMXXXMMMMMMM",
+  "MWWWWWM.y.MWWWWWM",
+  "MWWWWWM.y.MWWWWWM",
+  "MWWWWWM.y.MWWWWWM",
+  "M.......y.....ssM",
+  "M.......y.....ssM",
+  "M.............ssM",
+  "MMMss.........MMM",
+  "MMMss.........MMM",
+  "MMMMM...y...MMMMM",
+  "MMMMM...y...MMMMM",
+  "MMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 8, "y": 11, "name": "mat" },
+  {"what": "carved wall", "x": 1, "y": 1 },
+  {"what": "carved wall", "x": 11, "y": 1 },
+  {"what": "fire bowl", "x": 6, "y": 3 },
+  {"what": "fire bowl", "x": 10, "y": 3 },
+  {"what": "tiki", "x": 13, "y": 7 },
+  {"what": "tiki", "x": 5, "y": 9 },
+  {"what": "tiki", "x": 11, "y": 9 },
+  {"what": "carving in the floor", "x": 7, "y": 6 },
+  {"what": "table of gifts", "x": 2, "y": 4 }
+ ],
+ "warps": [
+  {"x": 8, "y": 1, "name": "inner-door", "from": "up" }
+ ]
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_BERRY_FIELDS","spots":{"delibird-1":[13,5],"delibird-2":[8,14],"delibird-3":[28,13],"cart":[24,14],"bucket":[26,9],"pots":[32,8],"recon-squad":[23,11],"crabrawler":[31,17],"fly-landing":[9,11],"field-sign":[4,8]},"doors":{"farmhouse-door":{"at":[[29,7]],"from":"up"}},"areas":{},"edges":{"west":{"from":9,"to":11}}}

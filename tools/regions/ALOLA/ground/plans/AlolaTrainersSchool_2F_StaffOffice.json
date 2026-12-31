@@ -1,0 +1,42 @@
+{
+ "name": "AlolaTrainersSchool_2F_StaffOffice",
+ "about": "the staff office: EMILY's desk behind a wall of exercise books",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 6, "y": 8, "name": "mat" },
+  { "what": "window over the court", "x": 0, "y": 0 },
+  { "what": "clock", "x": 5, "y": 0 },
+  { "what": "window over the court", "x": 8, "y": 0 },
+  { "what": "EMILY's desk behind books", "x": 8, "y": 3 },
+  { "what": "desk of a teacher", "x": 1, "y": 3 },
+  { "what": "desk of a teacher", "x": 4, "y": 3 },
+  { "what": "desk of a teacher", "x": 2, "y": 6 },
+  { "what": "pupil's desk", "x": 10, "y": 7 },
+  { "what": "plant", "x": 12, "y": 7 },
+  { "what": "plant at the left wall", "x": 0, "y": 7 }
+ ],
+ "people": [
+  { "x": 10, "y": 3, "who": "TEACHER", "faces": "down" },
+  { "x": 2, "y": 5, "who": "WOMAN_2", "faces": "up" }
+ ],
+ "marks": {
+  "emily": [ 10, 3 ],
+  "before-emily": [ 10, 6 ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "name": "AlolaRoomRuinInner",
+ "about": "the inner hall of a ruin, the same on every island: three heavy stones stand on lines of light that run out from an old face in the floor, a fourth line leads through a gap in the wall to the altar, and sand has drifted in from one side",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaRuin",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMXXXMMMMMM",
+  "MWWWWM.y.MWWWWM",
+  "MWWWWM.y.MWWWWM",
+  "MWWWWM.y.MWWWWM",
+  "Mss....y......M",
+  "Msss...y......M",
+  "M.ss...y......M",
+  "MMMss..y...MMMM",
+  "MWWss..y...WWWM",
+  "MWW....y...WWWM",
+  "MWW....y...WWWM",
+  "M.............M",
+  "M..yyy...yyy..M",
+  "M.............M",
+  "M..........sssM",
+  "Mss....y...sssM",
+  "Mssss..y....MMM",
+  "MMMss.......MMM",
+  "MMMMM.....MMMMM",
+  "MMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 7, "y": 19, "name": "mat" },
+  {"what": "carving in the floor", "x": 6, "y": 11 },
+  {"what": "block, yellow", "x": 2, "y": 11 },
+  {"what": "block, yellow", "x": 12, "y": 11 },
+  {"what": "block, yellow", "x": 7, "y": 15 },
+  {"what": "fire bowl", "x": 5, "y": 3 },
+  {"what": "fire bowl", "x": 9, "y": 3 },
+  {"what": "fire bowl", "x": 4, "y": 10 },
+  {"what": "fire bowl", "x": 10, "y": 16 },
+  {"what": "tiki", "x": 12, "y": 4 },
+  {"what": "tiki", "x": 10, "y": 7 },
+  {"what": "tiki", "x": 13, "y": 10 }
+ ],
+ "reasons": [
+  {"what": "open share", "why": "the heavy stones are pushed over this floor, so it has to stay free round them" }
+ ],
+ "warps": [
+  {"x": 7, "y": 1, "name": "altar-door", "from": "up" }
+ ]
+}

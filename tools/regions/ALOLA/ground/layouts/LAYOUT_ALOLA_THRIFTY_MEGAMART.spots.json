@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_THRIFTY_MEGAMART","spots":{"moving-trolley":[8,13],"belt":[10,18],"rattling-door":[24,4],"photo-spot":[6,8],"doll-1":[2,9],"doll-2":[27,9],"doll-3":[19,13],"gengar":[14,14],"acerola":[15,16]},"doors":{"mat":{"at":[[14,18],[15,18]],"from":"down"},"back-room-door":{"at":[[24,3]],"from":"up"}},"areas":{},"edges":{}}

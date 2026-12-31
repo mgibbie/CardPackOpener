@@ -22,6 +22,7 @@ import { setSky } from './ow_weather.js';
 import { rotateTiles } from './ow_tiles.js';
 import { inPostgame, startScriptedWildBattle } from './ow_scaling.js';
 import { postgameLevel } from './ow_rings.js';
+import { sceneKeep } from './ow_scenekeep.js';
 import { S } from './ow_state.js';
 import { inMapSetup, mapSetupAgain, runSpecial, setTrainerBeaten, specialWait, startScriptedBattle, trainerBeaten } from './ow_story.js';
 import { flyTo, moveToMap, warpTo } from './ow_transitions.js';
@@ -35,7 +36,7 @@ import {
 // ---------- cutscenes ----------
 // where a script put someone who is not on the map yet (`setobjectxyperm` before `addobject`), for this visit
 let placed = { map: null, at: {} };
-const placedHere = () => { if (placed.map !== world.current) placed = { map: world.current, at: {} }; return placed.at; };
+export const placedHere = () => { if (placed.map !== world.current) placed = { map: world.current, at: {} }; return placed.at; };
 function putObj(n, x, y) { n.tx = x; n.ty = y; n.px = x * META; n.py = y * META; }
 // find an on-map NPC by its object_event local_id (for scripted movement)
 // THE SCRIPTS AND THE MAP DATA NAME THE SAME OBJECT DIFFERENTLY.
@@ -158,8 +159,11 @@ export function cutsceneCtx(talker, scriptLabel) {
 		if (tune.now === undefined) tune.was = S.sceneTune || null;
 		S.sceneTune = tune.now = id ? { id, map: world.current?.map?.id } : null;
 	};
+	const keep = sceneKeep({ talker, scriptLabel, tune: () => (tune.now?.id && S.sceneTune === tune.now ? tune.now.id : null) });
+	const meet = n => { stage?.meet(n); keep?.meet(n); return n; };
 	return {
-		dialog, player, npcById: stage ? who => stage.meet(npcById(who)) : npcById, talker: talker || null,
+		dialog, player, npcById: stage || keep ? who => meet(npcById(who)) : npcById, talker: talker || null,
+		keep,   // what a reload in the middle needs (ow_scenekeep.js)
 		// broken off (the map's own setup is stopped by whoever ran it)
 		broke: () => { if (!inMapSetup()) breakScene('A scene broke off.'); },
 		stopped: () => { if (tune.now !== undefined && (S.sceneTune || null) === tune.now) S.sceneTune = tune.was; },
@@ -229,12 +233,12 @@ export function cutsceneCtx(talker, scriptLabel) {
 		warpCheck: () => { const w = world.warpAt(player.tx, player.ty); if (!w) return false; warpTo(w.dest_map, w.dest_warp_id); return true; },
 		// a ferry arrival lands on a tile, not a door (see sail_fix.js)
 		warpXy: (mapId, x, y) => flyTo(mapId, x, y),
-		setObjXy: (who, x, y) => { const n = npcById(who); stage?.meet(n); if (n) putObj(n, x, y); else placedHere()[who] = [x, y]; },
+		setObjXy: (who, x, y) => { const n = npcById(who); meet(n); if (n) putObj(n, x, y); else placedHere()[who] = [x, y]; },
 		// SINNOH: this person walks with you from here on, and is no longer one of the map's (sinnoh_partners.js)
 		joinPartner: (who, key, script) => {
 			const n = npcById(who), at = n ? [n.tx, n.ty] : [];
 			if (!setPartner(key, script)) return;
-			if (n) { n.hidden = true; const f = n.ev?.flag; if (f && f !== '0') Story.setFlag(f); }
+			if (n) { meet(n); n.hidden = true; const f = n.ev?.flag; if (f && f !== '0') Story.setFlag(f); }
 			followAsPerson(partnerNow() || PARTNERS[key], ...at);
 		},
 		leavePartner: () => { clearPartner(); refreshFollower(); },
@@ -260,7 +264,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 		// are driven by systems this port does not model and are left alone.
 		hideObj: who => {
 			const n = npcById(who); if (!n) return;
-			stage?.meet(n);
+			meet(n);
 			n.hidden = true;
 			const f = n.ev && n.ev.flag;
 			if (f && f !== '0' && !/^FLAG_DECORATION_|^FLAG_HIDE_SECRET_BASE/.test(f)) Story.setFlag(f);
@@ -274,7 +278,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 			const n = npcById(who);
 			const ev = n ? n.ev : ((world.current?.map?.object_events || []).find(o => o.local_id === who) || crystalObjectEvent(world.current?.map, who));
 			// shown by the script whatever its flag says: ow_objsync must not take it back
-			if (n) { n.hidden = false; n.flagHidden = false; n.forceShown = true; stage?.meet(n); }
+			if (n) { n.hidden = false; n.flagHidden = false; n.forceShown = true; meet(n); }
 			const f = ev && ev.flag;
 			if (f && /^EVENT_/.test(f)) Story.clearFlag(f);
 			if (!n && ev && /ITEM_BALL|POKE_BALL/.test(ev.graphics_id || '')) { items.showBall(ev); return; }
@@ -284,7 +288,7 @@ export function cutsceneCtx(talker, scriptLabel) {
 			// (UNOVA's `appear` in the middle of a scene does the same; while a map is being set up the reload brings them)
 			const unova = /^MAP_UNOVA_/.test(world.current?.map?.id || '') && !inMapSetup();
 			if (!n && ev && (unova || (!world.current?.map?._crystal_tileset && f && /^FLAG_/.test(f)))) {
-				npcs.spawn(ev).catch(() => null).then(sp => { if (sp) { sp.forceShown = true; stage?.meet(sp); const at = placedHere()[who]; if (at) putObj(sp, ...at); } cutscene.resume(); });
+				npcs.spawn(ev).catch(() => null).then(sp => { if (sp) { sp.forceShown = true; meet(sp); const at = placedHere()[who]; if (at) putObj(sp, ...at); } cutscene.resume(); });
 				return 'wait';
 			}
 		},

@@ -1,0 +1,142 @@
+{
+ "name": "AlolaSecludedShore",
+ "about": "a pale cove that the cliffs hide from everybody: the road falls out of a cleft onto one crescent of sand, two stacks stand in the mouth of the bay, a berry tree grows in the only green corner behind a spur of the cliff, the last tide has left a pool in the sand, and a man sits with his SLOWPOKE where its tail reaches the water",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaStrand"
+ ],
+ "moves": [
+  "surf"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCbbbbbbCCCCCssssCCCC...CCC",
+  "CCCCCCCCCCCCCCCCCCCbbbbbbCCCCCssssCCCC...CCC",
+  "CCCCCCCCCCCCCCCCCbbbbbbbbCCCCCssssC.b....CCC",
+  "CCCCCCCCCCCCCCCCCbbbbbbbbbbbbbbbbbCb.....CCC",
+  "CCCCCCCCCCCCbbbbbbbbbbbbbbbbbbbbbbbb.....CCC",
+  "CCCCCCCCCCCCbbbbbbbbbbbbbbbbbbbbbbbbb....CCC",
+  "CCCCCCCCCCCCbbbbbbbbbbbbbbbbb~~~bbbbb....CCC",
+  "CCCCCCCCCCbbbbbbbb~~~~bbbbbbb~~~bbbbbCCCCCCC",
+  "CCCCCCCCCCbbbbbbb~~~~~~~~bbbbb~~bbbbbCCCCCCC",
+  "CCCCCCCCCCbbbbbb~~~~~~~~~bbbbbbbbbbbbCCCCCCC",
+  "CCCCCCCCCCbbbbb~~~~~~~~~~~~bbbbbbbbbbbbbbCCC",
+  "CCCCCC~~~~~~~~~~~~~wwww~~~~bbbbbbbbbbbbbbCCC",
+  "CCCCCC~~~~~~~~~~w~~~~wwwww~~~bbbbbbbbbbbCCCC",
+  "CCCCCC~~~~~~~www~CCCC~wwww~~~bbbbbbbbbbbCCCC",
+  "CCCCCC~~~~wwwwww~CCCC~~~~www~~~bbbbbbbbbCCCC",
+  "CCCCCC~wwwwwwwww~CCCC~CCC~ww~~~~~~bbbbCCCCCC",
+  "CCCC~~~wwwwwwwww~CCCC~CCC~ww~~~~~~~~~~CCCCCC",
+  "CCCC~~~wwwwwwwwww~~~~~CCC~wwwww~~~~~~~CCCCCC",
+  "CCCC~wwwwwwwwwwwwwwwww~~~wwwwwwwww~~~~CCCCCC",
+  "CCCC~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~CCCCCC",
+  "CCCC~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~CCCCCC"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [0, 25],
+   [3, 25],
+   [3, 20],
+   [5, 20],
+   [5, 15],
+   [9, 15],
+   [9, 11],
+   [11, 11],
+   [11, 8],
+   [16, 8],
+   [16, 6],
+   [18, 6],
+   [18, 4],
+   [25, 4],
+   [25, 7],
+   [29, 7],
+   [29, 0]
+  ],
+  [[0, 0], [0, 25], [1, 25], [1, 17], [2, 17], [2, 10], [6, 10], [6, 7], [8, 7], [8, 3], [14, 3], [14, 1], [28, 1], [28, 0]], {"points": [[35, 0], [35, 2], [43, 2], [43, 0]], "narrow": true},
+  [
+   [34, 0],
+   [34, 8],
+   [35, 8],
+   [35, 6],
+   [37, 6],
+   [37, 4],
+   [40, 4],
+   [41, 4],
+   [41, 12],
+   [37, 12],
+   [37, 14],
+   [41, 14],
+   [41, 17],
+   [40, 17],
+   [40, 20],
+   [38, 20],
+   [38, 25],
+   [43, 25],
+   [43, 0]
+  ],
+  {
+   "points": [
+    [17, 18],
+    [17, 21],
+    [20, 21],
+    [20, 18]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [22, 20],
+    [22, 22],
+    [24, 22],
+    [24, 20]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "palm", "x": 38, "y": 7},
+  {"what": "palm leaning on sand", "x": 12, "y": 12},
+  {"what": "palm leaning on sand", "x": 23, "y": 8},
+  {"what": "canoe ashore on sand", "x": 35, "y": 17},
+  {"what": "boulder on sand", "x": 13, "y": 10},
+  {"what": "boulder on sand", "x": 27, "y": 10},
+  {"what": "boulder on sand", "x": 37, "y": 16},
+  {"what": "boulder on sand", "x": 11, "y": 14},
+  {"what": "hibiscus", "x": 37, "y": 9},
+  {"what": "hibiscus", "x": 40, "y": 10},
+  {"what": "hibiscus on sand", "x": 34, "y": 9},
+  {"what": "sea rocks", "x": 11, "y": 23},
+  {"what": "palm on sand", "x": 33, "y": 13},
+  {"what": "small boulder on rock", "x": 4, "y": 6},
+  {"what": "small boulder on rock", "x": 42, "y": 21},
+  {"what": "boulder on rock", "x": 3, "y": 3}
+ ],
+ "exits": [
+  {"side": "up", "from": 30, "to": 33}
+ ],
+ "hidden": [
+  {"x": 10, "y": 15, "item": "PEARL"},
+  {"x": 36, "y": 18, "item": "PEARL"},
+  {"x": 17, "y": 10, "item": "BIG_PEARL"},
+  {"x": 26, "y": 12, "item": "BIG_PEARL"}
+ ],
+ "trainers": [
+  {"x": 14, "y": 20, "who": "SWIMMER_F", "faces": "right", "sees": 3},
+  {"x": 29, "y": 23, "who": "SWIMMER_M", "faces": "left", "sees": 3}
+ ],
+ "people": [
+  {"x": 20, "y": 10, "who": "FISHERMAN", "faces": "down"}
+ ],
+ "berries": [
+  {"x": 40, "y": 6}
+ ],
+ "marks": {
+  "slowpoke": [21, 10]
+ }
+}

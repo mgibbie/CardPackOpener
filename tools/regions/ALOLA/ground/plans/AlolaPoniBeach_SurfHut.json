@@ -1,0 +1,29 @@
+{
+ "name": "AlolaPoniBeach_SurfHut",
+ "about": "a hut nobody keeps: an empty counter pushed to the wall, the best times of the year above it, a hammock somebody still sleeps in at noon and one trail of wet feet that goes to the board and out again",
+ "kind": "mart",
+ "sheet": ["hoenn", "AlolaShop", "Building"],
+ "marks": {"best-times": [4, 2], "counter": [7, 2]},
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  ".rrr.....",
+  ".rrr.....",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 7, "name": "mat"},
+  {"what": "best times", "x": 3, "y": 0},
+  {"what": "sea window", "x": 0, "y": 0},
+  {"what": "window", "x": 7, "y": 0},
+  {"what": "surf counter", "x": 6, "y": 3},
+  {"what": "hammock", "x": 0, "y": 3},
+  {"what": "wet feet", "x": 4, "y": 2},
+  {"what": "wet feet", "x": 5, "y": 5},
+  {"what": "stool", "x": 8, "y": 2},
+  {"what": "flowers", "x": 8, "y": 5}
+ ]
+}

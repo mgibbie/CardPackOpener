@@ -1,0 +1,63 @@
+{
+ "name": "AlolaShadyHouse",
+ "about": "the hall of the mansion: the grand stair lies broken in two, its chandelier lies where it fell, one room is nailed shut, and the only way up is a back stair behind the wall in the east",
+ "kind": "hall",
+ "sheet": ["hoenn", "AlolaShadyhouse", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMXMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWMXMWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWMXMWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWMXMWWWWWWM",
+  "M...................MXM......M",
+  "M...................MXM......M",
+  "M...................MXM......M",
+  "M...................MXM......M",
+  "MMMMMMMMM.rrrrrrrr..MMM......M",
+  "MMMMMMMMM.rrrrrrrr..WWW......M",
+  "MWWWWWWWW.rrrrrrrr..WWW......M",
+  "MWWWWWWWW.rrrrrrrr..WWW......M",
+  "MWWWWWWWW.rrrrrrrr...........M",
+  "M.........rrrrrrrr...........M",
+  "M.........rrrrrrrr...........M",
+  "M.........rrrrrrrr...........M",
+  "M.........rrrrrrrr...........M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 13, "y": 17, "name": "mat"},
+  {"what": "stair broken in two", "x": 11, "y": 1},
+  {"what": "chandelier on the floor on carpet", "x": 11, "y": 9},
+  {"what": "door", "x": 3, "y": 1, "name": "north-west-room-door"},
+  {"what": "door", "x": 17, "y": 1, "name": "kitchen-door"},
+  {"what": "door", "x": 1, "y": 10, "name": "bedroom-door"},
+  {"what": "door nailed shut", "x": 5, "y": 10},
+  {"what": "stairs up", "x": 25, "y": 1, "name": "stairs"},
+  {"what": "window with rain", "x": 7, "y": 1},
+  {"what": "torn paper", "x": 1, "y": 1},
+  {"what": "torn paper", "x": 23, "y": 1},
+  {"what": "skull on the wall", "x": 20, "y": 10},
+  {"what": "table on its side", "x": 5, "y": 5},
+  {"what": "burst sofa", "x": 23, "y": 7},
+  {"what": "rubbish bags", "x": 27, "y": 8},
+  {"what": "rubbish bags", "x": 1, "y": 6},
+  {"what": "rolled up carpet", "x": 19, "y": 15},
+  {"what": "table on its side", "x": 25, "y": 13},
+  {"what": "rubbish", "x": 2, "y": 15},
+  {"what": "rubbish", "x": 26, "y": 6},
+  {"what": "rubbish", "x": 18, "y": 7},
+  {"what": "rubbish", "x": 23, "y": 12}
+ ],
+ "people": [
+  {"x": 25, "y": 9, "who": "TEAM_AQUA_MEMBER_F", "faces": "left"},
+  {"x": 18, "y": 9, "who": "TEAM_AQUA_MEMBER_M", "faces": "down"}
+ ],
+ "trainers": [
+  {"x": 7, "y": 15, "who": "TEAM_AQUA_MEMBER_M", "faces": "right", "sees": 3},
+  {"x": 24, "y": 14, "who": "TEAM_AQUA_MEMBER_F", "faces": "left", "sees": 4},
+  {"x": 8, "y": 4, "who": "TEAM_AQUA_MEMBER_M", "faces": "down", "sees": 4}
+ ],
+ "marks": {
+  "foot-of-the-stair": [13, 8],
+  "nailed-door": [6, 13]
+ }
+}

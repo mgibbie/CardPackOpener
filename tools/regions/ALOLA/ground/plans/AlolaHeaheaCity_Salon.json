@@ -1,0 +1,116 @@
+{
+ "name": "AlolaHeaheaCity_Salon",
+ "about": "a salon whose three chairs face one long window on the sea; two customers wait their turn round a plant",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaParlours",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "window on the sea",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "chair that faces the sea",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "chair that faces the sea",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "chair that faces the sea",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "bowl of combs and incense",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "plant by the wall",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "plant at the left wall",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "stool",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "stool",
+   "x": 10,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "x": 6,
+   "y": 4,
+   "who": "BEAUTY",
+   "faces": "left"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "who": "WOMAN_2",
+   "faces": "up"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "who": "MAN_3",
+   "faces": "up"
+  },
+  {
+   "x": 2,
+   "y": 7,
+   "who": "LITTLE_GIRL",
+   "faces": "right"
+  }
+ ],
+ "marks": {
+  "hairdresser": [
+   6,
+   4
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "name": "AlolaLakeOfTheMoone_Temple_UpperRoom",
+ "about": "the upper room: the ring of the sun and the moon in the floor under one stone in which both are cut, daylight comes down the stair to the pedestal",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaRuin",
+  "Building"
+ ],
+ "warps": [
+  {"x": 12, "y": 0, "name": "pedestal-door", "from": "up"}
+ ],
+ "plan": [
+  "MMMMMMMMMMMlllM",
+  "MEEEEEEEEEElllM",
+  "MEEEEEEEEEElllM",
+  "MEEEEEEEEEElllM",
+  "M,,,,,,,,,,lllM",
+  "M,,,,,,,,,,lllM",
+  "M,,,,,,,,,,,,,M",
+  "M,,,,,,,,,,,,,M",
+  "M,,,,,,,,,,,wwM",
+  "Mwww,,,,,,,,wwM",
+  "Mwww,,,,,,,,wwM",
+  "MMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 10, "name": "mat"},
+  {"what": "stone of sun and moon", "x": 5, "y": 1},
+  {"what": "ring of the sun and the moon", "x": 4, "y": 5},
+  {"what": "white pillar", "x": 2, "y": 5},
+  {"what": "white pillar", "x": 10, "y": 4},
+  {"what": "fire bowl", "x": 3, "y": 4},
+  {"what": "fire bowl", "x": 9, "y": 4}
+ ],
+ "reasons": [
+  {"what": "nobody", "why": "nobody comes here; the notes name no one"}
+ ]
+}

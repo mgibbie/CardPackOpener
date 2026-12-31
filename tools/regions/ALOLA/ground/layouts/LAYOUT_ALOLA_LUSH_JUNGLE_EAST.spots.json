@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_LUSH_JUNGLE_EAST","spots":{"cooking-pot":[17,15],"cooking-fire":[17,16],"captain-mallow":[17,18],"helper-lana":[14,17],"helper-kiawe":[20,17],"totem":[20,14],"trial-stand":[17,12],"forage-miracle-seed":[28,26],"xurkitree":[23,17]},"doors":{"cave-mouth":{"at":[[28,8]],"from":"up"}},"areas":{},"edges":{"west":{"from":16,"to":18}}}

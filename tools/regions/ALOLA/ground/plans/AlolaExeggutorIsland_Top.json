@@ -1,0 +1,77 @@
+{
+ "name": "AlolaExeggutorIsland_Top",
+ "about": "the top of Exeggutor Island: a round lawn high over the sea, a low stand of rock at the back of it and the tallest palms of the island along its rim; HAPU tries you in its middle",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaJunglePoni"
+ ],
+ "marks": {"hapu": [12, 8], "stand": [11, 4], "mudsdale": [14, 8], "exeggutor-lift": [11, 20]},
+ "exits": [
+  {"side": "down", "from": 10, "to": 11}
+ ],
+ "lowest": 9,
+ "plan": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwCCCCCCCCCCCwwwwwwww",
+  "wwwwCCCC.........CCCCwwwww",
+  "wwwwCCCC.CCCCCC.aaa.Cwwwww",
+  "wwCCC....CmmmmC.aaaaCCCCww",
+  "wwCCC....CmmmmC......CCCww",
+  "wCC......CCSSCC........CCw",
+  "wC.........ss...........Cw",
+  "wC.........ss......aa...Cw",
+  "wC........ssss....aaaa..Cw",
+  "wCCC......ssss....aaaa..Cw",
+  "wCCC..aaa..sss..........Cw",
+  "wCCCCC.aa..sss.......CCCCw",
+  "CCCCCC....sss........CCCCw",
+  "CCCCCC....ss......CCCCCCCw",
+  "CCCCCC...sss......CCCCCCCw",
+  "CCCCCCCC.sss...CCCCCCCCCCw",
+  "CCCCCCCC.sss...CCCCCCCCCCC",
+  "CCCCCCCC.sss...CCCCCCCCCCC",
+  "CCCCCCCC..ss...CCCCCCCCCCC",
+  "CCCCCCCC..ss...CCCCCCCCCCC",
+  "CCCCCCCC..ss...CCCCCCCCCCC"
+ ],
+ "trees": [
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "shelves": [
+  [[7, 1], [7, 2], [4, 2], [4, 4], [2, 4], [2, 6], [1, 6], [1, 13], [0, 13], [0, 21], [25, 21], [25, 17], [24, 17], [24, 6], [23, 6], [23, 4], [20, 4], [20, 2], [17, 2], [17, 1]],
+  {"points": [[7, 1], [7, 2], [4, 2], [4, 4], [2, 4], [2, 6], [1, 6], [1, 14], [3, 14], [3, 21], [20, 21], [20, 18], [22, 18], [22, 15], [24, 15], [24, 6], [23, 6], [23, 4], [20, 4], [20, 2], [17, 2], [17, 1]], "narrow": true},
+  {"points": [[7, 1], [7, 2], [4, 2], [4, 4], [2, 4], [2, 6], [1, 6], [1, 10], [3, 10], [3, 12], [5, 12], [5, 16], [7, 16], [7, 21], [15, 21], [15, 18], [18, 18], [18, 15], [21, 15], [21, 12], [24, 12], [24, 6], [23, 6], [23, 4], [20, 4], [20, 2], [17, 2], [17, 1]], "narrow": true},
+  [[9, 3], [9, 6], [14, 6], [14, 3]]
+ ],
+ "stamps": [
+  {"what": "palm", "x": 6, "y": 4},
+  {"what": "palm", "x": 3, "y": 8},
+  {"what": "palm", "x": 21, "y": 6},
+  {"what": "palm", "x": 17, "y": 11},
+  {"what": "palm", "x": 6, "y": 13},
+  {"what": "fern", "x": 6, "y": 8},
+  {"what": "fern", "x": 16, "y": 7},
+  {"what": "fern", "x": 14, "y": 14},
+  {"what": "hibiscus", "x": 8, "y": 17},
+  {"what": "jungle plant", "x": 22, "y": 10},
+  {"what": "mossy boulder", "x": 13, "y": 17},
+  {"what": "hibiscus", "x": 8, "y": 21},
+  {"what": "jungle plant", "x": 9, "y": 20},
+  {"what": "jungle plant", "x": 12, "y": 20},
+  {"what": "mossy boulder", "x": 13, "y": 20}
+ ],
+ "trainers": [
+  {"x": 12, "y": 8, "who": "WOMAN_4", "faces": "down", "sees": 0, "name": "hapu"}
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "name": "AlolaHauoliOutskirts_KukuisLab_Basement",
+ "about": "the cellar: fish tanks that light the room, and five household machines in a row for ROTOM",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaLaboratory",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBB",
+  "_______________",
+  "_______________",
+  "_______________",
+  "_______________",
+  "BBBBBBBBBB_____",
+  "BBBBBBBBBB_____",
+  "_______________",
+  "_______________",
+  "XXXXX__________",
+  "XXXXX__________"
+ ],
+ "stamps": [
+  { "what": "stairs up on cellar", "x": 0, "y": 0, "name": "mat" },
+  { "what": "washing machine", "x": 5, "y": 0 },
+  { "what": "refrigerator", "x": 7, "y": 0 },
+  { "what": "oven", "x": 9, "y": 0 },
+  { "what": "fan", "x": 11, "y": 0 },
+  { "what": "mower", "x": 13, "y": 0 },
+  { "what": "fish tank", "x": 0, "y": 6 },
+  { "what": "fish tank", "x": 5, "y": 6 },
+  { "what": "desk with a screen on cellar", "x": 11, "y": 9 },
+  { "what": "rack of balls on cellar", "x": 3, "y": 0 },
+  { "what": "books on the floor", "x": 7, "y": 10 }
+ ],
+ "people": [
+  { "x": 10, "y": 10, "who": "SCIENTIST_1", "faces": "right" }
+ ],
+ "marks": {
+  "rotom": [ 9, 4 ],
+  "machines": [ 9, 3 ]
+ }
+}

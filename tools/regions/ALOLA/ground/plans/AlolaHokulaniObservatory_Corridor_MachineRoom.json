@@ -1,0 +1,43 @@
+{
+ "name": "AlolaHokulaniObservatory_Corridor_MachineRoom",
+ "about": "SOPHOCLES's workshop: a machine put together from five other machines fills the back wall, a dark place with four lamps in the floor before it, books and papers shoved to the sides",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaStargaze",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M...oooooooo..M",
+  "M...oooooooo..M",
+  "M...oooooooo..M",
+  "M...oooooooo..M",
+  "MMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 11, "name": "mat"},
+  {"what": "machine made of five machines", "x": 4, "y": 2},
+  {"what": "column with a light", "x": 3, "y": 1},
+  {"what": "column with a light", "x": 11, "y": 1},
+  {"what": "bookcase", "x": 12, "y": 2},
+  {"what": "desk with papers", "x": 1, "y": 6},
+  {"what": "tv", "x": 1, "y": 9},
+  {"what": "tv", "x": 2, "y": 10},
+  {"what": "small telescope", "x": 12, "y": 8},
+  {"what": "blue lamp in the floor on round place", "x": 5, "y": 8},
+  {"what": "blue lamp in the floor on round place", "x": 6, "y": 9},
+  {"what": "blue lamp in the floor on round place", "x": 9, "y": 9},
+  {"what": "blue lamp in the floor on round place", "x": 10, "y": 8}
+ ],
+ "marks": {
+  "totem": [7, 8],
+  "sophocles": [9, 8]
+ }
+}

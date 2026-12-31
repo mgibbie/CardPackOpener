@@ -1,0 +1,329 @@
+{
+ "name": "AlolaIkiTown",
+ "about": "Iki Town: thatched houses in an uneven ring round a square of beaten earth, in its middle the wooden stage with the guardian's yellow face; from the south a road climbs log steps into the village, in the north a path goes past the largest house into the wood",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "AlolaIsle"
+ ],
+ "like": "DewfordTown",
+ "trees": [
+  "TTTTTTTT..TTTTTTTTTT",
+  "TTTTTTT.......TTTTTT",
+  "TTTTT..........TTTTT",
+  "TTTT............TTTT",
+  "TTTT...........TTTTT",
+  "TTT..............TTT",
+  "TT................TT",
+  "TT................TT",
+  "TTT...............TT",
+  "TT................TT",
+  "TT...............TTT",
+  "TTT..............TTT",
+  "TTTT............TTTT",
+  "TTTTT.........TTTTTT",
+  "TTTTTTT.....TTTTTTTT",
+  "TTTTTTTTT..TTTTTTTTT"
+ ],
+ "plan": [
+  "................nsss....................",
+  "................nsss....................",
+  "..............f..sss....................",
+  "..............f..sss.........f..........",
+  ".................sss.........f..........",
+  ".................sss....................",
+  "................ssss....................",
+  "................ssss....................",
+  "..........ff....sss..........f..........",
+  "............eeeesssee..ee...............",
+  "...........eeeeeeeeeeeeeee..............",
+  "..........eeeeeeeeeeeeeeeee.............",
+  "..........eeeeeeeeeeeeeeeeee............",
+  ".........eeeeeeeeeeeeeeeeeee............",
+  ".........eeeeeeeeeeeeeeeeeeeee..........",
+  "..........eeeeeeeeeeeeeeeeeeeeee........",
+  "..........eeeeeeeeeeeeeeeeeeeee.........",
+  "...........eeeeeeeeeeeeeeeee............",
+  "...........eeeeeeeeeeeeeeee.............",
+  "............eeeeeeeeeeeeee..............",
+  ".............eeeeeeeeeeee...............",
+  ".........ee.eeeesssseee.....xxxx........",
+  "......eeeeeeeeeessssss......x.ff........",
+  "........eeeee....sssss......x.ff.ff.....",
+  ".................sssss..........ff......",
+  "..................SSSS..................",
+  "..................ssss..................",
+  ".................sssss..................",
+  "................sssss...................",
+  "................sssss...................",
+  "..................ssss..................",
+  "..................ssss.................."
+ ],
+ "lowest": 5,
+ "shelves": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    24
+   ],
+   [
+    11,
+    24
+   ],
+   [
+    12,
+    25
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    39,
+    26
+   ],
+   [
+    39,
+    0
+   ]
+  ]
+ ],
+ "stamps": [
+  {
+   "what": "great hut",
+   "x": 21,
+   "y": 3,
+   "name": "halas-house-door"
+  },
+  {
+   "what": "small hut",
+   "x": 11,
+   "y": 4,
+   "name": "north-house-door"
+  },
+  {
+   "what": "hut",
+   "x": 29,
+   "y": 10,
+   "name": "east-house-door"
+  },
+  {
+   "what": "hut",
+   "x": 5,
+   "y": 16,
+   "name": "letter-house-door"
+  },
+  {
+   "what": "stage on earth",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "what": "torch on earth",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "what": "torch on earth",
+   "x": 22,
+   "y": 12
+  },
+  {
+   "what": "torch on earth",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "what": "torch on earth",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "what": "tiki post",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "what": "tiki post",
+   "x": 23,
+   "y": 23
+  },
+  {
+   "what": "tiki post",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "what": "torch",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "what": "palm",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "what": "hibiscus",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "what": "fern",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "what": "plumeria",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "what": "banana plant",
+   "x": 29,
+   "y": 22
+  },
+  {
+   "what": "banana plant",
+   "x": 32,
+   "y": 21
+  },
+  {
+   "what": "plumeria",
+   "x": 27,
+   "y": 18
+  },
+  {
+   "what": "hibiscus",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "what": "palm leaning",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "what": "hibiscus",
+   "x": 26,
+   "y": 20
+  },
+  {
+   "what": "torch on earth",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "what": "torch on earth",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "what": "hibiscus",
+   "x": 24,
+   "y": 21
+  },
+  {
+   "what": "hibiscus",
+   "x": 14,
+   "y": 27
+  },
+  {
+   "what": "fern",
+   "x": 23,
+   "y": 27
+  },
+  {
+   "what": "boulder",
+   "x": 11,
+   "y": 26
+  },
+  {
+   "what": "hibiscus",
+   "x": 14,
+   "y": 22
+  }
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 18,
+   "to": 21
+  },
+  {
+   "side": "up",
+   "from": 17,
+   "to": 19
+  }
+ ],
+ "signs": [
+  {
+   "x": 22,
+   "y": 28,
+   "board": "wooden board",
+   "name": "town-sign"
+  },
+  {
+   "x": 20,
+   "y": 19,
+   "board": "wooden board on earth",
+   "name": "stage-sign"
+  },
+  {
+   "x": 16,
+   "y": 5,
+   "board": "wooden board",
+   "name": "trail-sign"
+  }
+ ],
+ "people": [
+  {
+   "x": 26,
+   "y": 10,
+   "who": "OLD_MAN",
+   "faces": "left"
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "who": "MAN_3",
+   "faces": "right"
+  },
+  {
+   "x": 12,
+   "y": 19,
+   "who": "LITTLE_GIRL",
+   "moves": "wander_around"
+  },
+  {
+   "x": 31,
+   "y": 23,
+   "who": "WOMAN_2",
+   "faces": "up"
+  },
+  {
+   "x": 21,
+   "y": 27,
+   "who": "BOY_1",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "fly-landing": [
+   18,
+   20
+  ],
+  "stage": [
+   18,
+   14
+  ]
+ }
+}

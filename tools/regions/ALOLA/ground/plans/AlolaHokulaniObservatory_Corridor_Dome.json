@@ -1,0 +1,49 @@
+{
+ "name": "AlolaHokulaniObservatory_Corridor_Dome",
+ "about": "The round room under the dome: a telescope as big as a house with its own steps and its own door, the slit above it open to the stars",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaStardome",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "M......................M",
+  "M.......oooooooo.......M",
+  "M.....oooooooooooo.....M",
+  "M....oooooooooooooo....M",
+  "M....oooooooooooooo....M",
+  "M...oooooooooooooooo...M",
+  "M...oooooooooooooooo...M",
+  "M...oooooooooooooooo...M",
+  "M...oooooooooooooooo...M",
+  "M...oooooooooooooooo...M",
+  "M...oooooooooooooooo...M",
+  "M....oooooooooooooo....M",
+  "M....oooooooooooooo....M",
+  "M......oooooooooo......M",
+  "M......................M",
+  "MMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 11, "y": 19, "name": "mat"},
+  {"what": "telescope one could live in", "x": 7, "y": 7},
+  {"what": "open dome with the stars", "x": 9, "y": 1},
+  {"what": "chart of stars", "x": 3, "y": 2},
+  {"what": "chart of other stars", "x": 18, "y": 2},
+  {"what": "desk with papers", "x": 1, "y": 5},
+  {"what": "bookcase", "x": 21, "y": 3},
+  {"what": "small telescope", "x": 20, "y": 16},
+  {"what": "bookcase", "x": 1, "y": 15}
+ ],
+ "people": [
+  {"x": 3, "y": 7, "who": "SCIENTIST_1", "faces": "up"}
+ ],
+ "marks": {
+  "telescope": [10, 17]
+ }
+}

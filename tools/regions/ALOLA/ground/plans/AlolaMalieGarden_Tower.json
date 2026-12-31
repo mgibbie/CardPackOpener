@@ -1,0 +1,39 @@
+{
+ "name": "AlolaMalieGarden_Tower",
+ "about": "a stair winds up round one red pillar and an old man sits on its lowest step",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaTeaRooms", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "stair round the pillar, no way up", "x": 3, "y": 0},
+  {"what": "small old tree on hall", "x": 0, "y": 0},
+  {"what": "small old tree on hall", "x": 9, "y": 0},
+  {"what": "paper lantern on hall", "x": 2, "y": 0},
+  {"what": "paper lantern on hall", "x": 8, "y": 0},
+  {"what": "cushion on hall", "x": 0, "y": 4},
+  {"what": "cushion on hall", "x": 0, "y": 6},
+  {"what": "cushion on hall", "x": 10, "y": 4},
+  {"what": "cushion on hall", "x": 10, "y": 6},
+  {"what": "cushion on hall", "x": 8, "y": 8},
+  {"what": "plant on hall", "x": 10, "y": 8},
+  {"what": "plant at the left wall on hall", "x": 0, "y": 8},
+  {"what": "mat on hall", "x": 5, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 4, "y": 6, "who": "EXPERT_M", "faces": "down"},
+  {"x": 0, "y": 6, "who": "BLACK_BELT", "faces": "right"},
+  {"x": 10, "y": 4, "who": "EXPERT_F", "faces": "left"}
+ ],
+ "marks": {"stair-keeper": [4, 6]}
+}

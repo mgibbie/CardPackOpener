@@ -1,0 +1,114 @@
+{
+ "name": "AlolaLushJungle_West",
+ "about": "Lush Jungle, west: up in a shut hollow a great fallen log lies over a stream, long enough to walk through to the north part; the stream runs on through the wood to a dark pool below, with a deck of planks for photographs",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaJungle"
+ ],
+ "warps": [
+  {"x": 18, "y": 7, "name": "log", "from": "left"},
+  {"x": 18, "y": 8, "name": "log", "from": "left"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT........TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT........TTTTTTTTTTTTTTTT",
+  "TTTTTTTT..............wwwwTTTTTTTT",
+  "TTTTTTTT.............wwwwwTTTTTTTT",
+  "TTTTTT...............wwwwww.TTTTTT",
+  "TTTTTT..............wwwwwww.TTTTTT",
+  "TTTTTT...,,,,.......wwwwwww.TTTTTT",
+  "TTTTTT..,,,,,,......wwwwww..TTTTTT",
+  "TTTTTT..,,,,,,.......wwwwwTTTTTTTT",
+  "TTTTTT..,,,,.........wwww.TTTTTTTT",
+  "TTTTTTTT........TTTTwwwwwTTTTTTTTT",
+  "TTTTTTTTvvvvvvvvTTTTwwwwTTTTTTTTTT",
+  "TTTTTTTT..,,,,,....wwwwwTTTTTTTTTT",
+  "TTTTTTTT.,,,,,,,..wwwww.TTTTTTTTTT",
+  "TTTT.......,,,,,..wwww....TTTTTTTT",
+  "TTTT........wwwwwwwwww....TTTTTTTT",
+  "TTTT......wwwwwwwwwww.......TTTTTT",
+  "TTTT.....wwwwwwwwwwww.......TTTTTT",
+  "TTTT....wwwppppwwwwww.......dddddd",
+  "TTTT....wwwpppppppppppdddddddddddd",
+  "TTTT....wwwpppppppppppdddddddddddd",
+  "TTTT.....wwppppwwwwww.dddd........",
+  "TTTTTT,,,.wwwwwwwwwww.......TTTTTT",
+  "TTTTTT,,,,,,wwwwwww.........TTTTTT",
+  "TTTTTT..,,,,,wwwwaa.....TTTTTTTTTT",
+  "TTTTTT..,,,,,,aaaaa.....TTTTTTTTTT",
+  "TTTTTTTTTT....aaaa..TTTTTTTTTTTTTT",
+  "TTTTTTTTTT..........TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "hollow log, mouth to the west", "x": 18, "y": 7},
+  {"what": "trunk bridge", "x": 19, "y": 7},
+  {"what": "trunk bridge", "x": 20, "y": 7},
+  {"what": "trunk bridge", "x": 21, "y": 7},
+  {"what": "trunk bridge", "x": 22, "y": 7},
+  {"what": "trunk bridge", "x": 23, "y": 7},
+  {"what": "trunk bridge", "x": 24, "y": 7},
+  {"what": "trunk bridge", "x": 25, "y": 7},
+  {"what": "trunk bridge", "x": 26, "y": 7},
+  {"what": "trunk bridge east end", "x": 27, "y": 7},
+  {"what": "giant leaves", "x": 9, "y": 5},
+  {"what": "giant leaves", "x": 15, "y": 9},
+  {"what": "giant leaves", "x": 4, "y": 16},
+  {"what": "giant leaves", "x": 23, "y": 17},
+  {"what": "giant leaves", "x": 20, "y": 25},
+  {"what": "giant leaves", "x": 8, "y": 26},
+  {"what": "jungle plant", "x": 12, "y": 4},
+  {"what": "jungle plant", "x": 14, "y": 6},
+  {"what": "jungle plant", "x": 8, "y": 7},
+  {"what": "jungle plant", "x": 5, "y": 20},
+  {"what": "jungle plant", "x": 26, "y": 18},
+  {"what": "jungle plant", "x": 23, "y": 24},
+  {"what": "jungle plant", "x": 5, "y": 22},
+  {"what": "jungle plant", "x": 16, "y": 15},
+  {"what": "fern", "x": 12, "y": 6},
+  {"what": "fern", "x": 12, "y": 16},
+  {"what": "fern", "x": 8, "y": 17},
+  {"what": "fern", "x": 26, "y": 20},
+  {"what": "fern", "x": 25, "y": 24},
+  {"what": "fern", "x": 6, "y": 26},
+  {"what": "fern", "x": 19, "y": 5},
+  {"what": "hibiscus", "x": 18, "y": 4},
+  {"what": "hibiscus", "x": 13, "y": 8},
+  {"what": "hibiscus", "x": 8, "y": 23},
+  {"what": "hibiscus", "x": 22, "y": 18},
+  {"what": "hibiscus", "x": 16, "y": 28},
+  {"what": "hibiscus", "x": 12, "y": 7},
+  {"what": "mossy boulder", "x": 15, "y": 3},
+  {"what": "mossy boulder", "x": 6, "y": 18}
+ ],
+ "exits": [
+  {"side": "right", "from": 20, "to": 22}
+ ],
+ "items": [
+  {"x": 8, "y": 10, "item": "TM86"},
+  {"x": 10, "y": 28, "item": "SUPER_POTION"}
+ ],
+ "hidden": [
+  {"x": 7, "y": 20, "item": "X_SP_ATK"},
+  {"x": 18, "y": 16, "item": "MAGO_BERRY"}
+ ],
+ "signs": [
+  {"x": 23, "y": 20, "board": "wooden board", "name": "photo-sign"}
+ ],
+ "reasons": [
+  {"what": "door cannot be reached", "x": 18, "y": 7, "near": 1, "why": "the hollow is shut: one comes to it through the log from the north part, and leaves it over the ledge"},
+  {"what": "item cannot be reached", "x": 8, "y": 10, "why": "it lies in the shut hollow, past the log: one comes from the north part"}
+ ],
+ "marks": {
+  "photo-spot": [12, 21],
+  "forage-mago-berry": [18, 16],
+  "forage-wrong": [9, 16],
+  "log-mouth": [17, 8]
+ }
+}

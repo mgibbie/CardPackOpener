@@ -1,0 +1,111 @@
+{
+ "name": "AlolaRoomGuestFloor",
+ "about": "a guest floor: a double room, a room with a grand piano and a room with a window on the sea, on one corridor with a red carpet",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "KalosHotel",
+  "Building"
+ ],
+ "plan": [
+  "GGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGG",
+  "ccccIrrrrrIcccc",
+  "ccccIrrrrrIcccc",
+  "ccccIrrrrrIcccc",
+  "IIIcIIIIIcIcIII",
+  "GGGcGGGGGcGcGGG",
+  "GGGcGGGGGcGcGGG",
+  "ccrrrrrrrrrrccc",
+  "ccrrrrrrrrrrccc"
+ ],
+ "stamps": [
+  {
+   "what": "red double bed",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "red room bedside table",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "what": "window with curtains",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "grand piano on red",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "what": "red bed",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "what": "red room bedside table",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "grand lift",
+   "x": 5,
+   "y": 6,
+   "name": "lift"
+  },
+  {
+   "what": "picture on corridor",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "picture on corridor",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "what": "plant at the left wall on corridor",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "trolley with luggage on corridor",
+   "x": 13,
+   "y": 7
+  }
+ ],
+ "people": [],
+ "marks": {
+  "west-room": [
+   3,
+   4
+  ],
+  "music-room": [
+   8,
+   4
+  ],
+  "east-room": [
+   11,
+   4
+  ],
+  "corridor": [
+   8,
+   8
+  ],
+  "window": [
+   12,
+   2
+  ],
+  "guest-west": [
+   3,
+   3
+  ],
+  "guest-east": [
+   12,
+   4
+  ]
+ }
+}

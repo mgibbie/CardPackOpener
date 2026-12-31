@@ -1,12 +1,17 @@
 ---
 name: pixel-art
-description: Use when DRAWING new pixel art for any game on the site — a person or trainer sprite, a face for Pokespire, an item, a small prop — or when adding sprites sourced from elsewhere. Gives the house style measured from the overworld's own people (16 x 32 frames, 15 colours, where the figure stands, how it is edged and shaded), the tool that builds a sprite from a text grid, checks it and previews it beside the game's own, and the rules on what may be drawn or sourced (original characters only).
+description: Use when DRAWING new pixel art for any game on the site — a person or trainer sprite, a face for Pokespire, an item, a small prop, a ground tile, a battle or sky background, a hit, blast or smoke effect — or when REVIEWING such art, or when adding sprites sourced from elsewhere. Gives the house style measured from the overworld's own people (16 x 32 frames, 15 colours, where the figure stands, how it is edged and shaded), the tool that builds a sprite from a text grid, checks it and previews it beside the game's own, measured rules and a review checklist for tiles, backgrounds and effects, and the rules on what may be drawn or sourced (original characters only).
 ---
 
 # Drawing pixel art for the site
 
 The tool is `tools/pixel_art.py`. A sprite is written as a text grid (a **spec**), built to a PNG, checked, and LOOKED AT
 large beside the game's own people before anything is committed. Never commit a sprite you have not looked at.
+
+**Ground, tiles, backgrounds, skies, hits, blasts and smoke: read `scenery.md` beside this file instead of the steps below.** It also
+holds the review checklist.
+
+The rest of this page is people, faces and items.
 
 ## What may be drawn, and what may be sourced
 - **Draw only original characters.** Never a likeness of an existing character from any game, show or book: not the

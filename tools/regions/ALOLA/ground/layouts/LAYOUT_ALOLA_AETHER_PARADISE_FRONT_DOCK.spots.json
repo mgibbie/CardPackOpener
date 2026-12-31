@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_AETHER_PARADISE_FRONT_DOCK","spots":{"ferry":[9,14],"gladions-boat":[36,15],"fabas-boat":[36,19],"ticket-desk":[19,19],"fly-landing":[22,10]},"doors":{"front-lift":{"at":[[22,8]],"from":"up"},"shutter":{"at":[[39,3]],"from":"up"}},"areas":{"choke-aether1":[9,16,10,16],"choke-lusamine":[36,17,37,17],"choke-faba1-shutter":[39,4,39,4]},"edges":{}}

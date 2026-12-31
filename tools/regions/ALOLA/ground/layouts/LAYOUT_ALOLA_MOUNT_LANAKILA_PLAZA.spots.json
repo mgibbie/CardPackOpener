@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_MOUNT_LANAKILA_PLAZA","spots":{"fly-landing":[26,12],"hau":[20,12],"gladion":[12,12],"league-sign":[19,21]},"doors":{"league-door":{"at":[[16,10]],"from":"up"},"pokemon-center-door":{"at":[[26,11]],"from":"up"}},"areas":{},"edges":{"south":{"from":14,"to":17}}}

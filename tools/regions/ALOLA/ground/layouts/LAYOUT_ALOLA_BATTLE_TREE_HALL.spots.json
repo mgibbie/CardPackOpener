@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_BATTLE_TREE_HALL","spots":{"desk-single":[2,9],"desk-double":[3,9],"desk-multi":[5,9],"shop-left":[16,9],"shop-middle":[17,9],"shop-right":[19,9],"judge":[2,11],"tutor":[20,11]},"doors":{"deck-door":{"at":[[11,3]],"from":"up"},"mat":{"at":[[10,15],[11,15]],"from":"down"}},"areas":{},"edges":{}}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_LUSH_JUNGLE_NORTH","spots":{"mossy-rock":[14,11],"captain-mallow":[15,13],"forage-revival-herb":[8,11],"totem-helper":[26,12],"jungle-north-sign":[11,17]},"doors":{"log":{"at":[[6,12],[6,13]],"from":"right"}},"areas":{},"edges":{"south":{"from":16,"to":18}}}

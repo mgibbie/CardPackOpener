@@ -1,0 +1,116 @@
+{
+ "name": "AlolaHauoliOutskirts",
+ "about": "Hau'oli Outskirts: the road from Route 1 comes down between a rock and a wood to a low bungalow with a removal van still beside it; below a grass bank wooden steps lead to the beach, where the professor's patched laboratory stands on stilts alone on a point of yellow sand, the sea on two sides",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "AlolaHomes"
+ ],
+ "like": "LittlerootTown",
+ "plan": [
+  "TTCCCCCCCCnssssnTTTTTTTTTTTTTTCCCC~~~~wwwwww",
+  "TTmmmmmmmmnssssnTTTTTTTTTTTTTTCCCC~~~~wwwwww",
+  "TTmmmmmmmm.ssss.TTTT....TTTT..bbb~~~~~wwwwww",
+  "TTmmmmmmmm.ssss.TTTT.ff.TTTT..bbb~~~~wwwwwww",
+  "TTmmmmmm..ssss..,,,...........bbbb~~~wwwwwww",
+  "TTmmmmmm..ssss.,,,,...........bbbb~~~~wwwwww",
+  "TTmmmm..ffssss.,,,,,...........bbbb~~~~wwwww",
+  "TT.....fffssss.,,,,.........hhhhbbb~~~~wwwww",
+  "TTTT,,,,f.ssss..,,..............bbbb~~~~wwww",
+  "TTTT,,,,,.ssss........sss.......bbbb~~~~wwww",
+  "TTTT,,,,,,.ssss.......sssssssss.bbbbb~~~~www",
+  "TTTT,,,,,,.ssssssssssssssssssss.bbbbb~~~~www",
+  "TT...,,,,,..sssssssssssssssss..bbbbbb~~~~www",
+  "TT..,,,,.....ssssssssssss......bbbbbb~~~~www",
+  "TT.........fff...ssss.........bbbbbbbb~~~~ww",
+  "TT..........ff...ssss======...bbbbbbbb~~~~ww",
+  "TT..TTTT..vvvvvvvkkkkvvvvvv...bbbbbbbb~~~~ww",
+  "TT..TTTT......bbbbbbbbbbbbbbbbbbbbbbbb~~~~ww",
+  "TTTTTT...ff...bbbbbbbbbbbbbbbbbbbbbbb~~~~www",
+  "TTTTTT..ff....bbbbbbbbbbbbbbbbbbbbbbb~~~~www",
+  "TTTTTTTT...bbbbbbbbbbbbbbbbbbbbbbbbbb~~~~www",
+  "TTTTTTTT...bbbbbbbbbbbbbbbbbbbbbbbbb~~~~wwww",
+  "TTTTTTTT...bbbbbbbbbbbbbbbbbbbbbbbbb~~~~wwww",
+  "TTTTTTTTbbbbbbbbbbbbbbbbbbbbbbbbbbb~~~~wwwww",
+  "TTTT...bbbbbbbbbbbbbbbbbbbbbbbbbbbb~~~~wwwww",
+  "TTTTbbbbbbbbbb~~~~bbbbbbbbbbbbbbbbb~~~~wwwww",
+  "CCCCbbbbb~~~~~~~~~bbbbbbbbbbbbbbbbb~~~~~wwww",
+  "CCCCbbbbb~~~~~~~~~~~~bbbbbbbbbb~~~~~~~~~wwww",
+  "w~~~~~~~~~~~wwwwww~~~~~bbbbb~~~~~~~~~wwwwwww",
+  "ww~~~~~~~wwwwwwwww~~~~~~~~~~~~~~~~~~~wwwwwww",
+  "wwwwwwwwwwwwwwwwwwwww~~~~~~~~~~~wwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwww~~~~~~~wwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "stamps": [
+  {"what": "bungalow", "x": 20, "y": 4, "name": "lodgings-door"},
+  {"what": "van", "x": 27, "y": 9},
+  {"what": "laboratory on sand", "x": 23, "y": 18, "name": "kukuis-lab-door"},
+  {"what": "small boulder on rock", "x": 5, "y": 1},
+  {"what": "palm on sand", "x": 33, "y": 10},
+  {"what": "palm on sand", "x": 17, "y": 18},
+  {"what": "palm on sand", "x": 32, "y": 20},
+  {"what": "palm on sand", "x": 11, "y": 22},
+  {"what": "palm on sand", "x": 30, "y": 3},
+  {"what": "plumeria", "x": 27, "y": 15},
+  {"what": "hibiscus", "x": 19, "y": 8},
+  {"what": "hibiscus", "x": 26, "y": 8},
+  {"what": "hibiscus", "x": 9, "y": 21},
+  {"what": "hibiscus", "x": 14, "y": 17},
+  {"what": "fern", "x": 19, "y": 10},
+  {"what": "fern", "x": 10, "y": 18},
+  {"what": "plumeria", "x": 27, "y": 4},
+  {"what": "fern", "x": 3, "y": 15},
+  {"what": "hibiscus", "x": 9, "y": 16},
+  {"what": "berry bush red", "x": 26, "y": 13},
+  {"what": "berry bush red", "x": 25, "y": 14},
+  {"what": "hibiscus", "x": 18, "y": 9},
+  {"what": "fern", "x": 5, "y": 8},
+  {"what": "boulder on sand", "x": 14, "y": 23},
+  {"what": "boulder on sand", "x": 19, "y": 25},
+  {"what": "boulder on sand", "x": 19, "y": 23},
+  {"what": "boulder on sand", "x": 34, "y": 17},
+  {"what": "boulder on sand", "x": 33, "y": 24}
+ ],
+ "shelves": [
+  [[2, 0], [2, 6], [5, 6], [5, 5], [7, 5], [7, 3], [9, 3], [9, 0]],
+  [[4, 0], [4, 3], [6, 3], [6, 1], [7, 1], [7, 0]]
+ ],
+ "exits": [
+  {"side": "up", "from": 11, "to": 14},
+  {"side": "down", "from": 12, "to": 21}
+ ],
+ "items": [
+  {"x": 16, "y": 6, "item": "AWAKENING"},
+  {"x": 2, "y": 16, "item": "POTION"}
+ ],
+ "hidden": [
+  {"x": 30, "y": 9, "item": "MIND_PLATE"},
+  {"x": 34, "y": 13, "item": "EARTH_PLATE"},
+  {"x": 25, "y": 27, "item": "PEARL"}
+ ],
+ "trainers": [
+  {"x": 15, "y": 8, "who": "YOUNGSTER", "faces": "left", "sees": 3},
+  {"x": 21, "y": 20, "who": "LASS", "faces": "down", "sees": 3},
+  {"x": 31, "y": 25, "who": "SWIMMER_F", "faces": "up", "sees": 3}
+ ],
+ "people": [
+  {"x": 26, "y": 12, "who": "WOMAN_2", "faces": "up"},
+  {"x": 8, "y": 24, "who": "FISHERMAN", "faces": "down"},
+  {"x": 12, "y": 6, "who": "LITTLE_GIRL", "moves": "wander_around"},
+  {"x": 34, "y": 7, "who": "MAN_3", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 15, "y": 2, "board": "wooden board", "name": "outskirts-sign"},
+  {"x": 21, "y": 9, "board": "wooden board", "name": "lodgings-sign"},
+  {"x": 22, "y": 23, "board": "wooden board", "name": "lab-sign"},
+  {"x": 16, "y": 15, "board": "wooden board", "name": "beach-sign"}
+ ],
+ "reasons": [
+  {"what": "the exit down cannot be reached", "why": "the sea opens at step 9 with LAPRAS or SURF"},
+  {"what": "open share", "why": "half of the map is open sand and sea: the laboratory stands alone on its beach"}
+ ],
+ "marks": {"corsola": [16, 24], "behind-the-van": [30, 9], "beach-palm": [34, 13]},
+ "areas": {"beach-steps": [17, 15, 20, 15]}
+}

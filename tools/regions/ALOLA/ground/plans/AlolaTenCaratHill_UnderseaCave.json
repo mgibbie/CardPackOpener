@@ -1,0 +1,40 @@
+{
+ "name": "AlolaTenCaratHill_UnderseaCave",
+ "about": "a small chamber behind the hill that the sea fills from below: its blue light lies on the grey floor and glints in the walls; a disc lies on the dry strip at the back",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCaveRib"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCC",
+  "CCCCC....CCCCCCC",
+  "CC....llluuuuCCC",
+  "C..llluuuuuuuuCC",
+  "C.lluuuuuuuuuuuC",
+  "CClluuuuuuuuuuCC",
+  "CCCllluuuulllCCC",
+  "CCC....lllllCCCC",
+  "CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "x": 4, "y": 9, "name": "mouth" },
+  {"what": "rock in the water", "x": 7, "y": 6 },
+  {"what": "rock in the water", "x": 11, "y": 5 },
+  {"what": "crystal", "x": 4, "y": 2 },
+  {"what": "small crystal", "x": 2, "y": 4 },
+  {"what": "small crystal", "x": 3, "y": 9 },
+  {"what": "glints in the wall", "x": 10, "y": 2 },
+  {"what": "glints in the wall", "x": 7, "y": 1 },
+  {"what": "stalagmite", "x": 1, "y": 5 }
+ ],
+ "items": [
+  {"x": 11, "y": 8, "item": "TM64" }
+ ],
+ "moves": [
+  "surf"
+ ]
+}

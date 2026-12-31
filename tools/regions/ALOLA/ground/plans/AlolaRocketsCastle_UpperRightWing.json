@@ -1,0 +1,192 @@
+{
+ "name": "AlolaRocketsCastle_UpperRightWing",
+ "about": "five rooms kept by great red cats of stone; whoever passes before their eyes is thrown back to the door, unless the button in a cat's back puts it to sleep",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaRocketcastle",
+  "Building"
+ ],
+ "reasons": [
+  {
+   "what": "the same thing more than three times",
+   "why": "the wing is kept by stone cats, that is its whole riddle; fires stand between them"
+  },
+  {
+   "what": "red cat that sees",
+   "why": "the wing is kept by stone cats, that is its whole riddle; fires stand between them"
+  }
+ ],
+ "items": [
+  {
+   "x": 28,
+   "y": 24,
+   "item": "CALCIUM"
+  },
+  {
+   "x": 31,
+   "y": 24,
+   "item": "PP_UP"
+  },
+  {
+   "x": 45,
+   "y": 7,
+   "item": "CELL_BATTERY"
+  },
+  {
+   "x": 1,
+   "y": 11,
+   "item": "MAX_REVIVE"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 12,
+   "y": 22,
+   "who": "ROCKET_M",
+   "faces": "left",
+   "sees": 2
+  },
+  {
+   "x": 23,
+   "y": 23,
+   "who": "ROCKET_F",
+   "faces": "left",
+   "sees": 1
+  },
+  {
+   "x": 38,
+   "y": 23,
+   "who": "ROCKET_M",
+   "faces": "left",
+   "sees": 2
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "who": "ROCKET_F",
+   "faces": "right",
+   "sees": 4
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "who": "ROCKET_M",
+   "faces": "up",
+   "sees": 2
+  }
+ ],
+ "marks": {
+  "cat-1": [
+   10,
+   21
+  ],
+  "cat-2": [
+   18,
+   21
+  ],
+  "cat-3": [
+   26,
+   19
+  ],
+  "cat-4": [
+   34,
+   21
+  ],
+  "cat-5": [
+   38,
+   21
+  ],
+  "cat-6": [
+   41,
+   19
+  ],
+  "cat-7": [
+   38,
+   8
+  ],
+  "cat-8": [
+   33,
+   5
+  ],
+  "cat-9": [
+   10,
+   8
+  ],
+  "cat-10": [
+   22,
+   8
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "M..rrr........................................M",
+  "M..rrr........................................M",
+  "M..rrr.......................MM...............M",
+  "M..rrr.......................MM...............M",
+  "M..rrr.......................MM...............M",
+  "M..rrrrrrrrrrrrrrrrrrrrrrrr..MM...............M",
+  "M..rrrrrrrrrrrrrrrrrrrrrrrr..MM...............M",
+  "M............................MM...............M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM..MMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM..MMMMM",
+  "MWWWWWWWWWWWWWMMWWWWWWWWWWWWWWWWWWWWWWWW..WWWWM",
+  "MWWWWWWWWWWWWWMMWWWWWWWWWWWWWWWWWWWWWWWW..WWWWM",
+  "MWWWWWWWWWWWWWMMWWWWWWWWWWWWWWWWWWWWWWWW..WWWWM",
+  "M.............MM..............................M",
+  "M.............WW..............................M",
+  "M.............WW......=......MM...............M",
+  "M....rrrr.....WW......=......MM...............M",
+  "M....rrrr.............=......MM...............M",
+  "M....rrrr.............=......MM...............M",
+  "M....rrrr.....MM.............MM...............M",
+  "M....rrrr.....MM.............MM...............M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 25, "name": "way-in"},
+  {"what": "red cat that sees", "x": 9, "y": 17},
+  {"what": "window of a red night", "x": 6, "y": 14},
+  {"what": "column with red bands", "x": 2, "y": 18},
+  {"what": "banner with an R", "x": 3, "y": 14},
+  {"what": "banner with an R", "x": 10, "y": 14},
+  {"what": "crate with an R", "x": 1, "y": 22},
+  {"what": "window of a red night", "x": 14, "y": 18},
+  {"what": "red cat that sees", "x": 17, "y": 17},
+  {"what": "red cat, from behind", "x": 25, "y": 20},
+  {"what": "window of a red night", "x": 22, "y": 14},
+  {"what": "crate with an R", "x": 20, "y": 23},
+  {"what": "banner with an R", "x": 18, "y": 14},
+  {"what": "banner with an R", "x": 26, "y": 14},
+  {"what": "banner with an R", "x": 29, "y": 14},
+  {"what": "red cat that sees", "x": 33, "y": 17},
+  {"what": "red cat that sees", "x": 37, "y": 17},
+  {"what": "red cat, from behind", "x": 40, "y": 20},
+  {"what": "window of a red night", "x": 33, "y": 14},
+  {"what": "banner with an R", "x": 37, "y": 14},
+  {"what": "window of a red night", "x": 43, "y": 14},
+  {"what": "torch", "x": 45, "y": 17},
+  {"what": "crate with an R", "x": 44, "y": 23},
+  {"what": "red cat that sees", "x": 37, "y": 4},
+  {"what": "red cat, from behind", "x": 32, "y": 6},
+  {"what": "desk of switches", "x": 42, "y": 4},
+  {"what": "red sofa", "x": 43, "y": 9},
+  {"what": "great red R", "x": 34, "y": 1},
+  {"what": "banner with an R", "x": 42, "y": 1},
+  {"what": "banner with an R", "x": 29, "y": 1},
+  {"what": "black door", "x": 3, "y": 1, "name": "lysandres-room-door"},
+  {"what": "red cat that sees", "x": 9, "y": 4},
+  {"what": "red cat, asleep", "x": 15, "y": 4},
+  {"what": "red cat that sees", "x": 21, "y": 4},
+  {"what": "great red R", "x": 14, "y": 1},
+  {"what": "torch", "x": 7, "y": 5},
+  {"what": "torch", "x": 13, "y": 5},
+  {"what": "torch", "x": 19, "y": 5},
+  {"what": "torch", "x": 25, "y": 5},
+  {"what": "window of a red night", "x": 9, "y": 1},
+  {"what": "window of a red night", "x": 22, "y": 1}
+ ]
+}

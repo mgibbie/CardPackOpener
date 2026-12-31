@@ -1,0 +1,216 @@
+{
+ "name": "AlolaRocketsCastle_RightWing",
+ "about": "six dark floors with great flowers let into them, which light up in an order and ask to be stepped on in the same; red posts shut the way on until it is right",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaRocketcastle",
+  "Building"
+ ],
+ "reasons": [
+  {
+   "what": "the same thing more than three times",
+   "why": "six rooms in one map, and one game of flowers in all of them"
+  },
+  {
+   "what": "post, sunk",
+   "why": "six rooms in one map, and one game of flowers in all of them"
+  },
+  {
+   "what": "red flower",
+   "why": "six rooms in one map, and one game of flowers in all of them"
+  },
+  {
+   "what": "blue flower",
+   "why": "six rooms in one map, and one game of flowers in all of them"
+  }
+ ],
+ "items": [
+  {
+   "x": 45,
+   "y": 21,
+   "item": "FULL_HEAL"
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "item": "X_ATTACK"
+  },
+  {
+   "x": 1,
+   "y": 11,
+   "item": "FULL_RESTORE"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 22,
+   "y": 23,
+   "who": "ROCKET_M",
+   "faces": "right",
+   "sees": 3
+  },
+  {
+   "x": 42,
+   "y": 8,
+   "who": "ROCKET_F",
+   "faces": "right",
+   "sees": 2
+  },
+  {
+   "x": 36,
+   "y": 8,
+   "who": "ROCKET_M",
+   "faces": "left",
+   "sees": 2
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "who": "ROCKET_M",
+   "faces": "right",
+   "sees": 3
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "who": "ROCKET_F",
+   "faces": "right",
+   "sees": 2
+  }
+ ],
+ "people": [
+  {
+   "x": 40,
+   "y": 21,
+   "who": "ROCKET_M",
+   "faces": "left"
+  },
+  {
+   "x": 2,
+   "y": 23,
+   "who": "ROCKET_F",
+   "faces": "right"
+  }
+ ],
+ "marks": {
+  "electrode": [
+   19,
+   5
+  ],
+  "posts-1": [
+   9,
+   23
+  ],
+  "posts-2": [
+   26,
+   23
+  ],
+  "posts-3": [
+   43,
+   23
+  ],
+  "posts-4": [
+   35,
+   10
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWMMWWWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWMMWWWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWMMWWWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWM",
+  "M...rrrrr...MM.................MM.............M",
+  "M...rrrrr...MM.................MM.............M",
+  "M...rrrrr...MM.................MM.............M",
+  "M...........MM..rrrrrrrrrrrrr..MM.............M",
+  "M...........MM..rrrrrrrrrrrrr..MM.............M",
+  "M...........MM.................MM===..........M",
+  "M...........MM.................MM.............M",
+  "M...........MM.................MM.............M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWMMWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWMMWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWMMWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWWWM",
+  "M...........MM...............MM...............M",
+  "M...........MM...............MM...............M",
+  "M...........MM...............MM...............M",
+  "M...........MM...............MM...............M",
+  "M...........MM...............MM...............M",
+  "M........===MM............===MM............===M",
+  "M...........MM...............MM...............M",
+  "M...........MM...............MM...............M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 25, "name": "way-in"},
+  {"what": "panel of light", "x": 11, "y": 24, "name": "pad-1-out"},
+  {"what": "red flower", "x": 1, "y": 18},
+  {"what": "blue flower, lit", "x": 7, "y": 18},
+  {"what": "button in the floor", "x": 5, "y": 19},
+  {"what": "window of a red night", "x": 5, "y": 14},
+  {"what": "banner with an R", "x": 2, "y": 14},
+  {"what": "banner with an R", "x": 8, "y": 14},
+  {"what": "post, sunk", "x": 9, "y": 23},
+  {"what": "post, sunk", "x": 9, "y": 24},
+  {"what": "panel of light", "x": 14, "y": 24, "name": "pad-2-in"},
+  {"what": "panel of light", "x": 28, "y": 24, "name": "pad-2-out"},
+  {"what": "yellow flower, lit", "x": 20, "y": 17},
+  {"what": "red flower", "x": 16, "y": 20},
+  {"what": "blue flower", "x": 24, "y": 19},
+  {"what": "button in the floor", "x": 21, "y": 21},
+  {"what": "great red R", "x": 19, "y": 14},
+  {"what": "banner with an R", "x": 16, "y": 14},
+  {"what": "banner with an R", "x": 25, "y": 14},
+  {"what": "column with red bands", "x": 14, "y": 17},
+  {"what": "column with red bands", "x": 27, "y": 17},
+  {"what": "post, sunk", "x": 26, "y": 23},
+  {"what": "post, sunk", "x": 26, "y": 24},
+  {"what": "panel of light", "x": 31, "y": 24, "name": "pad-3-in"},
+  {"what": "panel of light", "x": 45, "y": 24, "name": "pad-3-out"},
+  {"what": "yellow flower", "x": 37, "y": 17},
+  {"what": "red flower", "x": 33, "y": 19},
+  {"what": "blue flower", "x": 41, "y": 19},
+  {"what": "green flower, lit", "x": 37, "y": 22},
+  {"what": "button in the floor", "x": 38, "y": 20},
+  {"what": "window of a red night", "x": 37, "y": 14},
+  {"what": "torch", "x": 31, "y": 17},
+  {"what": "torch", "x": 45, "y": 17},
+  {"what": "window of a red night", "x": 32, "y": 14},
+  {"what": "window of a red night", "x": 42, "y": 14},
+  {"what": "post, sunk", "x": 43, "y": 23},
+  {"what": "post, sunk", "x": 43, "y": 24},
+  {"what": "panel of light", "x": 45, "y": 11, "name": "pad-4-in"},
+  {"what": "panel of light", "x": 33, "y": 11, "name": "pad-4-out"},
+  {"what": "orange flower", "x": 34, "y": 5},
+  {"what": "violet flower", "x": 38, "y": 4},
+  {"what": "green flower", "x": 42, "y": 5},
+  {"what": "blue flower, lit", "x": 36, "y": 9},
+  {"what": "red flower", "x": 40, "y": 9},
+  {"what": "button in the floor", "x": 39, "y": 8},
+  {"what": "banner with an R", "x": 38, "y": 1},
+  {"what": "window of a red night", "x": 34, "y": 1},
+  {"what": "window of a red night", "x": 42, "y": 1},
+  {"what": "post, sunk", "x": 35, "y": 10},
+  {"what": "post, sunk", "x": 35, "y": 11},
+  {"what": "panel of light", "x": 30, "y": 8, "name": "pad-5-in"},
+  {"what": "panel of light", "x": 14, "y": 8, "name": "pad-5-out"},
+  {"what": "red flower, lit", "x": 16, "y": 4},
+  {"what": "orange flower, lit", "x": 21, "y": 4},
+  {"what": "yellow flower, lit", "x": 26, "y": 4},
+  {"what": "green flower, lit", "x": 16, "y": 9},
+  {"what": "blue flower, lit", "x": 21, "y": 9},
+  {"what": "violet flower, lit", "x": 26, "y": 9},
+  {"what": "great red R", "x": 20, "y": 1},
+  {"what": "window of a red night", "x": 16, "y": 1},
+  {"what": "window of a red night", "x": 27, "y": 1},
+  {"what": "panel of light", "x": 10, "y": 11, "name": "pad-6-in"},
+  {"what": "black door", "x": 5, "y": 1, "name": "maxies-room-door"},
+  {"what": "violet flower", "x": 5, "y": 8},
+  {"what": "column with red bands", "x": 2, "y": 6},
+  {"what": "column with red bands", "x": 9, "y": 6},
+  {"what": "banner with an R", "x": 2, "y": 1},
+  {"what": "banner with an R", "x": 9, "y": 1}
+ ]
+}

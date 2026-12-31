@@ -1,0 +1,118 @@
+{
+ "name": "AlolaHauoliCemetery",
+ "about": "Hau'oli Cemetery: white stones on mossy plots behind low old walls, three terraces shut in by dark trees and plumerias, an old tomb between two stone lanterns at the head of the aisle and one lamp on a green island below it; a sandy path leaves the graves by the east and climbs round behind them",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaMemorial"
+ ],
+ "lowest": 3,
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "........MMMMMMMMMM........MMMMMM..ssss..TT",
+  "........kkkkkkkkkk........kkkkkk..ssss..TT",
+  "........kkkkkkkkkk........kkkkkkk..SS.....",
+  "TTTT....kkkkkkkkkk.rrrrr..kkkkkk..ssss....",
+  "TTTT;;.............rrrrr....,,,,..ssss..TT",
+  "TT;;;;;;.kkkkkkkk...rrrr....,,,,,ssss...TT",
+  "TT.;;;;;;kkkkkkkk....SSS....,,,.sssss.TTTT",
+  "...;;ssssMMMMMkkkkkk.rrr.....sssssss..TTTT",
+  "sssssssssrrrrrrrkkkkrrrrrrrssssssss...TTTT",
+  "sssssssssrrrrrrrrrrrrrrrrrrssssss.....TTTT",
+  "sssssssssrrrrrrrrrrrrrrrr.....,,,,,...TTTT",
+  "TTTT.ffff..rrrkkMMMMMMMMMkkk.,,,,,,,..TTTT",
+  "TTTT..ffff.rrrkkkkkkkkkkkkkk..,,,,,,TTTTTT",
+  ".......ff..rrrkkkkkkk.........,,,,,,TTTTTT",
+  "...........rrrkkkkkkk........,,,,,,.TTTTTT",
+  "...........SSS................,,,...TTTTTT",
+  "TT..kkkkkk.rrr...kkkkkkkkkk...........TTTT",
+  "TT..kkkkkk.rrr...kkkkkkkkkk...........TTTT",
+  "TTTTkkkkkk.rrr...kkkkkkkkkk.TTTT....TTTTTT",
+  "TTTT........................TTTT....TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [[0, 0], [0, 16], [5, 16], [6, 17], [21, 17], [21, 15], [28, 15], [28, 18], [34, 18], [34, 23], [41, 23], [41, 0]],
+  [[0, 0], [0, 2], [4, 2], [5, 3], [7, 3], [7, 6], [18, 6], [18, 8], [27, 8], [27, 6], [33, 6], [33, 4], [41, 4], [41, 0]]
+ ],
+ "stamps": [
+  {"what": "hibiscus", "x": 0, "y": 3},
+  {"what": "hibiscus", "x": 0, "y": 15},
+  {"what": "square gravestone on moss", "x": 9, "y": 3},
+  {"what": "gravestone with flowers on moss", "x": 11, "y": 3},
+  {"what": "gravestone on moss", "x": 13, "y": 3},
+  {"what": "square gravestone on moss", "x": 16, "y": 3},
+  {"what": "gravestone on moss", "x": 27, "y": 3},
+  {"what": "gravestone with flowers on moss", "x": 29, "y": 3},
+  {"what": "square gravestone on moss", "x": 31, "y": 3},
+  {"what": "gravestone on moss", "x": 10, "y": 7},
+  {"what": "square gravestone on moss", "x": 12, "y": 7},
+  {"what": "gravestone with flowers on moss", "x": 15, "y": 7},
+  {"what": "square gravestone on moss", "x": 17, "y": 14},
+  {"what": "gravestone on moss", "x": 19, "y": 14},
+  {"what": "gravestone with flowers on moss", "x": 26, "y": 13},
+  {"what": "gravestone on moss", "x": 4, "y": 18},
+  {"what": "gravestone with flowers on moss", "x": 6, "y": 18},
+  {"what": "square gravestone on moss", "x": 9, "y": 18},
+  {"what": "square gravestone on moss", "x": 17, "y": 18},
+  {"what": "gravestone on moss", "x": 19, "y": 18},
+  {"what": "gravestone with flowers on moss", "x": 22, "y": 18},
+  {"what": "square gravestone on moss", "x": 25, "y": 18},
+  {"what": "old tomb", "x": 21, "y": 2},
+  {"what": "stone lantern", "x": 20, "y": 3},
+  {"what": "stone lantern", "x": 23, "y": 3},
+  {"what": "flowers for the dead", "x": 24, "y": 4},
+  {"what": "flowers for the dead on moss", "x": 14, "y": 4},
+  {"what": "flowers for the dead on moss", "x": 23, "y": 19},
+  {"what": "flowers for the dead on moss", "x": 18, "y": 16},
+  {"what": "lamp on moss", "x": 18, "y": 9},
+  {"what": "hibiscus on moss", "x": 17, "y": 10},
+  {"what": "hibiscus on moss", "x": 19, "y": 10},
+  {"what": "hibiscus on moss", "x": 7, "y": 18},
+  {"what": "fern on moss", "x": 8, "y": 5},
+  {"what": "fern on moss", "x": 14, "y": 16},
+  {"what": "fern on moss", "x": 26, "y": 20},
+  {"what": "plumeria", "x": 24, "y": 5},
+  {"what": "plumeria", "x": 9, "y": 14},
+  {"what": "palm", "x": 28, "y": 11},
+  {"what": "palm", "x": 4, "y": 4},
+  {"what": "hibiscus", "x": 4, "y": 9},
+  {"what": "hibiscus", "x": 36, "y": 9},
+  {"what": "hibiscus", "x": 18, "y": 7},
+  {"what": "hibiscus", "x": 33, "y": 5},
+  {"what": "fern", "x": 31, "y": 12},
+  {"what": "fern", "x": 7, "y": 8},
+  {"what": "fern", "x": 10, "y": 16},
+  {"what": "fern", "x": 35, "y": 17}
+ ],
+ "exits": [
+  {"side": "left", "from": 10, "to": 12}
+ ],
+ "items": [
+  {"x": 3, "y": 18, "item": "PARALYZE_HEAL"},
+  {"x": 17, "y": 4, "item": "SUPER_POTION"},
+  {"x": 32, "y": 3, "item": "BIG_MUSHROOM"},
+  {"x": 34, "y": 2, "item": "TM100"}
+ ],
+ "hidden": [
+  {"x": 17, "y": 9, "item": "SPOOKY_PLATE"},
+  {"x": 20, "y": 10, "item": "ETHER"},
+  {"x": 18, "y": 11, "item": "GREAT_BALL"}
+ ],
+ "trainers": [
+  {"x": 15, "y": 11, "who": "GENTLEMAN", "faces": "left", "sees": 3},
+  {"x": 22, "y": 6, "who": "SINNOH_BREEDER_F", "faces": "down", "sees": 2},
+  {"x": 34, "y": 8, "who": "SINNOH_WORKER", "faces": "down", "sees": 3},
+  {"x": 15, "y": 20, "who": "SCHOOL_KID_M", "faces": "left", "sees": 3},
+  {"x": 30, "y": 10, "who": "LITTLE_GIRL", "faces": "left", "sees": 3}
+ ],
+ "people": [
+  {"x": 25, "y": 14, "who": "OLD_WOMAN", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 8, "y": 9, "board": "wooden board", "name": "cemetery-gate"}
+ ],
+ "marks": {"fly-landing": [8, 11], "ilima": [19, 11], "widow": [25, 14], "machamp": [25, 13], "photo-spot": [32, 10]}
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_PONI_PLAINS","spots":{"leaning-tree":[11,24],"looker":[41,4],"aggron":[71,21],"trainer-tips":[37,31]},"doors":{"grotto-door":{"at":[[4,5]],"from":"up"}},"areas":{"choke-guzzlord":[40,3,42,3],"choke-giovanni":[11,23,12,23]},"edges":{"south":{"from":22,"to":24},"west":{"from":18,"to":19},"north":{"from":40,"to":42}}}

@@ -1,0 +1,52 @@
+{
+ "name": "AlolaHauoliOutskirts_Lodgings",
+ "about": "your lodgings: a living room with its kitchen, the boxes of the move nobody has unpacked and a MEOWTH asleep on one; two steps up to your room, two steps down to the garage",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  "..rrrrrrr....",
+  "..rrrrrrr....",
+  "..rrrrrrr....",
+  "..rrrrrrr....",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 6, "y": 9, "name": "mat" },
+  { "what": "stove", "x": 0, "y": 0 },
+  { "what": "sink", "x": 2, "y": 0 },
+  { "what": "stairs down", "x": 4, "y": 0, "name": "garage-door" },
+  { "what": "sea window", "x": 7, "y": 0 },
+  { "what": "stairs up", "x": 10, "y": 0, "name": "bedroom-door" },
+  { "what": "family table", "x": 3, "y": 5 },
+  { "what": "stool", "x": 2, "y": 5 },
+  { "what": "stool", "x": 8, "y": 6 },
+  { "what": "stool", "x": 4, "y": 7 },
+  { "what": "stool", "x": 6, "y": 7 },
+  { "what": "boxes and MEOWTH", "x": 10, "y": 6 },
+  { "what": "box", "x": 11, "y": 4 },
+  { "what": "box", "x": 0, "y": 8 },
+  { "what": "box", "x": 2, "y": 8 },
+  { "what": "flowers", "x": 0, "y": 4 }
+ ],
+ "people": [
+  { "x": 5, "y": 3, "who": "WOMAN_2", "faces": "down" },
+  { "x": 8, "y": 8, "who": "MAN_3", "faces": "left" }
+ ],
+ "hidden": [
+  { "x": 9, "y": 8, "item": "AWAKENING" }
+ ],
+ "marks": {
+  "meowth": [ 10, 6 ],
+  "host": [ 5, 3 ],
+  "rest": [ 5, 8 ]
+ }
+}
