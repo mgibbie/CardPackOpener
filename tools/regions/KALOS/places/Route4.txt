@@ -1,0 +1,121 @@
+# A garden drawn with a ruler: two mazes, a sunken fountain, square beds, and at the top the first gate house of LUMIOSE.
+place Route 4   kind route, ground LAYOUT_KALOS_ROUTE4
+	south -> Santalune City, offset 8
+	door @lumiose-gate -> Lumiose City South Boulevard East Route 4 Gate@south
+	mark fountain-stone @22,35 ; mark statue @21,17
+
+	sign @route-sign
+		"ROUTE 4, PARTERRE WAY." "The hedges are cut on Mondays. Kindly do not help."
+	sign @gate-sign
+		"LUMIOSE CITY, SOUTH BOULEVARD." "Wipe your feet. All of you."
+	sign @garden-sign
+		"WEST: A MAZE. EAST: THE SAME MAZE, THE OTHER WAY ROUND."
+	read @fountain-stone
+		"Water climbs out of the stone, thinks better of it, and comes down."
+	read @statue
+		"A golden statue of a gardener with his shears." "One pigeon sits on it. It is not gold."
+
+	# ---- the professor's two helpers
+	person SINA sina#gate @sina, faces down, until scene Two helpers at the gate
+		"White trousers and a garden route." "It was DEXIO's idea."
+	person DEXIO dexio#gate @dexio, faces down, until scene Two helpers at the gate
+		"We are looking for a CHAMPION." "SINA said he would be taller."
+	scene Two helpers at the gate   once, step on @before-the-gate
+		SINA !
+		SINA walks to @23,7
+		DEXIO walks to @21,7
+		SINA "It is you. The card said: a cap, and six POKéMON who look as if they had been everywhere."
+		DEXIO "DEXIO, and this is SINA. We work for Professor SYCAMORE."
+		SINA "We were sent to see whether you know what we know. One question, then."
+		SINA "Has anybody told you about FAIRIES?"
+		DEXIO "It is a type. The professor wrote half the book on it, and we carried the other half."
+		SINA "A DRAGON cannot even scratch one. But poison and steel... those they cannot bear."
+		DEXIO "The FLABÉBÉ in these beds are FAIRIES. Every one of them. People walk by and say: how pretty."
+		SINA "They are pretty."
+		DEXIO "They are also dangerous. Here, a present from the laboratory. It is stronger the more your POKéMON likes you."
+		give TM Return
+		SINA "Come through the gate. The laboratory is on SOUTH BOULEVARD, and the professor does not like to wait."
+		DEXIO "He says he does not mind. He minds."
+		you walk to @22,8
+		SINA leaves by @lumiose-gate
+		DEXIO leaves by @lumiose-gate
+
+	# ---- the lower garden
+	trainer ROVER gardener @gardener-rover+0,3, faces right, sees 5
+		CORPHISH
+		meet "Halt! You have a leaf on your shoe. That is one of mine."
+		beaten "Keep the leaf."
+		talk "The three of us each have a CORPHISH." "They trim the low bits."
+	trainer WHEATON gardener @gardener-wheaton, faces down, sees 4
+		CORPHISH
+		meet "The west maze is mine. I know every way out of it but one."
+		beaten "That was the one."
+		talk "Keep your hand on the hedge." "Then you get lost with a hand on the hedge."
+	trainer FABIAN gardener @gardener-fabian, faces right, sees 2
+		CORPHISH
+		meet "You found the east side! WHEATON says nobody ever does."
+		beaten "Do not tell WHEATON."
+		talk "His hedge is two leaves higher than mine." "I have been out at night to count."
+	trainer CALIDA skater-f @roller-skater-calida, faces right, sees 4
+		FLETCHLING
+		meet "Round and round and... oh! You are standing on my line!"
+		beaten "I am dizzy. That must be why."
+		talk "FLETCHLING flies the other way round." "We meet twice a lap and say hello."
+	trainer ROLAND skater-m @roller-skater-roland, faces left, sees 4
+		PIDGEY
+		meet "I have been round this fountain four hundred times. Be my four hundred and first!"
+		beaten "I have lost count now."
+		talk "CALIDA started before me." "One day I shall catch her, and then what?"
+
+	# ---- the upper garden
+	trainer AGNES fan-f @poke-fan-agnes, faces right, sees 4
+		BURMY, BURMY, BURMY
+		meet "Meet my three darlings! One wears leaves, one wears sand, one wears my curtain."
+		beaten "Oh, my darlings! Oh, my curtain!"
+		talk "I sew a little hat for each of them." "They have eaten the hats."
+	trainer GABE fan-m @poke-fan-gabe, faces left, sees 4
+		PICHU, PIKACHU
+		meet "Look at those cheeks! Go on, look! You have to look!"
+		beaten "You looked at the wrong moment."
+		talk "I have nine hundred pictures of PIKACHU." "In most of them it is leaving."
+	trainer ADRIAN child-m @preschooler-adrian, faces right, sees 3
+		MAGIKARP
+		meet "It is going to be HUGE! Any minute now!"
+		beaten "It was going to be."
+		talk "I told it that it may be small if it likes." "It splashed. I think it was glad."
+	trainer MIA child-f @preschooler-mia, faces left, sees 3
+		BUDEW
+		meet "Do not step on the garden! My BUDEW is the garden!"
+		beaten "You did not step on it. You are nice."
+		talk "BUDEW opens when the sun comes." "Then it sneezes, and I sneeze."
+
+	# ---- people who only want to sit
+	person painter#fountain @fountain, faces down
+		before power back: "I am painting the skaters." "They will not hold still, so it is a picture of lines."
+		if broadcast heard and not weapon stopped: "I wanted to paint something beautiful before..." "Well. Before. Sit down, if you like."
+		then: "The lines have sold! To a lady in LUMIOSE." "She asked what they were. I said: skaters. She said: of course."
+	person tourist-f#beds @23,18, faces down
+		before cafe talk: "I set out for LUMIOSE this morning." "Then I sat down here, and now I am not sure that I want to go."
+		before power back: "Half of LUMIOSE is dark, they say." "Here it gets dark too, but nobody complains."
+		then: "I never did reach LUMIOSE." "They tell me it is lit up. So are the lilies, at noon."
+	person boy#maze @6,36, faces up
+		before BUG BADGE: "Are you real?" "The last person I met in here was a hedge."
+		before kalos champion: "I know the way out. I am staying in." "There is homework outside."
+		then: "I found the way out!" "It leads to school. I came back."
+	person policeman#kerb @26,53, faces left
+		before factory free: "Red suits on the lawn, three nights running." "They did not tread on the beds, I will say that for them."
+		then: "No more red suits." "Now I am back to telling people about the grass."
+
+	item Repel @repel
+	item Antidote @antidote
+	item Super Potion @super-potion
+	item Great Ball @great-ball
+	item Poison Barb @poison-barb
+	item Ether @ether
+	item Net Ball @net-ball
+	hidden Honey @hidden-honey-1
+	hidden Honey#bush @hidden-honey-2
+	hidden Honey#heart @hidden-honey-3
+	hidden Super Potion#maze @hidden-super-potion
+
+	wild grass: LEDYBA 40, FLABÉBÉ 70, COMBEE 40, SKITTY 20, BUDEW 20, RALTS 10, CUBBLFLY 20, MINICORN 10, rare VIVILLON

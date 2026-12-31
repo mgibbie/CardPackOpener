@@ -1,0 +1,67 @@
+# The sea of the north coast: islets, two good fishermen, a hole in the rock, and something that sings.
+place Azure Bay   kind route, ground LAYOUT_KALOS_AZURE_BAY
+	south -> Route 12, offset 0
+	door @den-mouth -> Sea Spirit's Den@mouth
+
+	use photo-spot(@photo-spot, "All the blue there is.")
+	sign @west-islet-sign
+		"PLEASE LET THE CHATOT SLEEP." "They repeat whatever you say."
+
+	person ANTONIN old_man_1#ampha @old-man, faces right
+		if ring stronger and not old man's stone:
+			"My AMPHAROS and I sat here every evening. She was the lighthouse." "This was in her basket. I never knew what for. Your ring shines when you hold it."
+			give Ampharosite
+			set old man's stone
+		if old man's stone: "I look at the water, and I am not alone." "Thank you for sitting with me."
+		before kalos champion: "Sit down a while. The bay is best when nobody talks."
+			"My AMPHAROS used to light the boats home from here."
+		then: "Even a CHAMPION may sit down." "There. That is the whole secret."
+
+	trainer KIERAN swimmer_m_land @37,29, faces right, sees 4
+		REMORAID, SKRELP, WAILMER
+		meet "This islet is mine till the tide comes!"
+		beaten "Then share it. There is room for three."
+		talk "SKRELP looks just like seaweed." "I have said good morning to a lot of seaweed."
+	trainer ROMY swimmer_f_land @24,30, faces left, sees 3
+		SLOWPOKE
+		meet "I asked SLOWPOKE this morning if it wanted to fight." "It has just said yes."
+		beaten "Do not tell it yet. It will take it hard next week."
+		talk "Its tail makes a good fishing rod." "We are both surprised each time."
+	trainer EWAN fisher @fisherman-ewan, faces up, sees 1
+		CLAUNCHER, CARVANHA
+		meet "Shh! ...Too late. It is gone." "You owe me a fish or a fight."
+		beaten "And I still have no fish."
+		talk "CLAUNCHER shoots at the clouds." "One day it will rain, and then he will have been right."
+	trainer INDRA sky-m @sky-trainer-indra, faces up, sees 3
+		SIGILYPH
+		meet "I flew here for the silence." "You breathe very loudly."
+		beaten "So. Now breathe, and be proud."
+		talk "SIGILYPH circles this islet the way it once circled a city." "Nobody knows which city."
+	trainer ISLAD swimmer_f_land @59,27, faces right, sees 4
+		CORSOLA, LANTURN
+		meet "LANTURN lights my way at night, CORSOLA by day." "By day it is mostly for company."
+		beaten "Both lights out."
+		talk "From the far side it is a day's swim to COUMARINE." "Or ten minutes over the cliff. I like the day."
+	trainer ELATA sky-f @sky-trainer-elata, faces down, sees 2
+		FLETCHINDER, PELIPPER
+		meet "Nobody goes into that hole without passing me!" "I mean, you may. But first this."
+		beaten "Go on in. Take a coat."
+		talk "At night the wind in the hole sounds like a voice." "It never says anything useful."
+
+	item Big Pearl @big-pearl
+	item Dive Ball @8,18
+	item Deep Sea Tooth @deep-sea-tooth
+	item Deep Sea Scale @deep-sea-scale
+	item TM X-Scissor @tm81
+	hidden Heart Scale @hidden-heart-scale
+	hidden Star Piece @hidden-star-piece
+	hidden Hyper Potion @hidden-hyper-potion
+	rock @cracked-rock-1
+	rock @8,40
+	rock @cracked-rock-3
+	rock @cracked-rock-4
+
+	wild grass: SLOWPOKE 37, CHATOT 32, INKAY 14, EXEGGCUTE 9, WINGULL 3, BUBBALO 5, rare MALAMAR
+	wild rocks: DWEBBLE 60, BINACLE 32, BARBARACLE 8
+	wild water: TENTACOOL 74, MANTYKE 15, CORSOREEF 10, LAPRAS 1
+	wild rods: LUVDISC 50, LUVDISC 50, REMORAID 60, CHINCHOU 25, CORSOREEF 15, ALOMOMOLA 40, ALOMOMOLA 25, OCTILLERY 25, LANTURN 5, CORSOREEF 5

@@ -1,0 +1,30 @@
+# ZUBAT ROOST: two passages, one over the other. The lower one is the way to the coast; the upper one stops at a boulder.
+place Connecting Cave   kind cave, ground LAYOUT_KALOS_CONNECTING_CAVE
+	door @east-mouth-south -> Route 7@cave-mouth-south
+	door @east-mouth-north -> Route 7@cave-mouth-north
+	door @west-mouth -> Route 8@cave-mouth
+	door @north-west-mouth -> Cyllage City@cave-mouth
+
+	# ---- the lower passage
+	person woman_2#nurse @healer, faces down
+		ask "I was a nurse for thirty years, and now I come here for the quiet. Shall I look at your team?"
+			yes: heal "Fit as they can be. Mind the low roof."
+			no: "Then sit a moment. It costs nothing."
+	person super_nerd#roost @roost, faces up
+		before kalos champion: "Speak softly. There are three hundred ZUBAT over our heads." "I counted them. Then I sneezed, and had to start again."
+		then: "Three hundred and one, CHAMPION." "One was born on the night you won."
+
+	# ---- the upper passage
+	trainer MERCY breeder-f @pokemon-breeder-mercy, faces down, sees 2
+		DUCKLETT, PIKACHU, LITLEO, ODDISH
+		meet "I bring them up here to get used to the dark. Say hello, all four of you!"
+		beaten "Now they are used to losing, too."
+		talk "ODDISH likes it best. PIKACHU has to be the lamp."
+	person hiker#block @heavy-block-hiker, faces left
+		once: "I leaned on this block until noon. It did not care." "I am so cross that I could teach it to somebody. Here!" ; give TM Frustration
+		before CLIFF BADGE: "The town behind it is CYLLAGE. One can smell the sea." "It takes STRENGTH, and the word of GRANT, to move it."
+		then: "You carry GRANT's badge? Then you may push it." "Do say something kind to it first. I was rude."
+	boulder @heavy-block
+	item TM Aerial Ace @tm40
+
+	wild floor: ZUBAT 30, WHISMUR 30, MEDITITE 30, MODRILLE 14, AXEW 10

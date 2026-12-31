@@ -6,7 +6,7 @@ import { back } from './back.mjs';
 import { STEP, WILD_LAND, isDoor, isWater, k, unk } from './ground.mjs';
 import { atomsOf, dnf, not, together } from './states.mjs';
 import { World, near, solid } from './walk.mjs';
-import { entrances, gateTiles, land } from './ways.mjs';
+import { drawnShut, entrances, gateTiles, land, partsOf } from './ways.mjs';
 
 const DIR = { UP: 'up', DOWN: 'down', LEFT: 'left', RIGHT: 'right' };
 
@@ -25,7 +25,8 @@ export function check(ctx) {
 		else if (!b.given) rep.err(ctx.region.node, 'P7', `the ${b.name.toUpperCase()} is never given`);
 		else if (b.given.size > 1) rep.err(b.at, 'P7', `the ${b.name.toUpperCase()} is given ${b.given.size} times`);
 	}
-	for (const e of ctx.events.values()) if (!e.asked.length) rep.warn(e.sets[0], 'O4', `"${e.name}" is set, but nobody asks for it`);
+	for (const e of ctx.noted || []) if (!e.sets.length) { w.can.add(e.flag); if (e.asked.length) rep.warn(e.noted, 'O3', `"${e.name}" is asked for and not set yet`); }
+	for (const e of ctx.events.values()) if (!e.asked.length && !e.noted) rep.warn(e.sets[0], 'O4', `"${e.name}" is set, but nobody asks for it`);
 	if (!ctx.units.some(u => w.from(u).length)) return;
 	w.rounds();
 
@@ -55,7 +56,10 @@ export function check(ctx) {
 	if (rep.errors.length) return;
 	for (const u of ctx.units) {
 		const from = w.from(u), at = w.reached.get(u);
-		for (const o of u.opens || []) { const own = new Set(o.tiles.map(t => k(...t))), shut = w.walk(u, from, { shut: own }); if ([...at].every(t => own.has(t) || shut.has(t))) rep.warn(o.node, 'D10', `shutting (${o.tiles[0]}) keeps nobody out: there is a way round`); }
+		// whoever comes in by one way must be kept from something: behind a bar in a thoroughfare the far side has a way in of its own
+		const bar = (node, tiles, o) => { const own = new Set(tiles); if (from.every(f => { const shut = w.walk(u, [f], o); return [...at].every(t => own.has(t) || shut.has(t)); })) rep.warn(node, 'D10', `shutting (${tiles[0]}) keeps nobody out: there is a way round`); };
+		for (const o of u.opens || []) if (!o.solid) { const own = o.tiles.map(t => k(...t)); bar(o.node, own, { shut: own }); }
+		for (const b of w.blockers(u)) if (b.gate?.back) bar(b.node, b.tiles, { force: new Set([b]) });
 		shutIn(ctx, w, u, from, at); if (u === ctx.arriveUnit) captain(ctx, w, u, from); wanderers(ctx, w, u, from, at); wild(ctx, u, at); reaches(ctx, w, u); newGround(ctx, w, u, from);
 		for (const s of u.scenes) if (s.step) round(ctx, w, u, s);
 	}
@@ -145,21 +149,23 @@ function places(ctx, u, v, clean) {
 	for (const r of rows) rep.guard(where(r.node), () => {
 		const { x, y } = r, err = (code, msg) => rep.err(where(r.node), code, msg + on);
 		if (isDoor(g.at(x, y)) || u.doors.some(d => d.tiles.some(t => t[0] === x && t[1] === y))) return err('G7', `${r.name} stands on a door`);
-		if (r.kind !== 'berry' && !g.open(x, y)) return err('G1', `${r.name} stands on a closed tile (${x},${y})${free(x, y)}`);
+		const swims = isWater(g.at(x, y)) && !g.closed(x, y) && /_WATER$/.test(r.gfx);   // a SWIMMER drawn in the water
+		if (r.kind !== 'berry' && !swims && !g.open(x, y)) return err('G1', `${r.name} stands on a closed tile (${x},${y})${free(x, y)}`);
 		if ((r.kind === 'trainer' || r.second) && r.sight && !r.allRound) for (const w of r.move.replace('FACE_', '').split('_AND_')) if (DIR[w]) {
 			const s = g.sight(x, y, DIR[w]);
 			if (s.n < r.sight) err(s.edge ? 'G9' : 'G8', s.edge ? `${r.name} sees ${r.sight} ${DIR[w]}, past the edge of the map (${s.n})` : `${r.name} sees ${r.sight} ${DIR[w]}, but the way is shut after ${s.n}${s.n ? `; write: sees ${s.n}` : free(x, y)}`);
 		}
 	});
 	if (v.cond) {
-		for (const d of u.doors) if (d.tiles.some(([x, y]) => (isDoor(u.ground.at(x, y)) ? !isDoor(g.at(x, y)) : !g.open(x, y)))) rep.err(v.node, 'D5', `${d.spot.text} is not a door tile${on}`);
-		for (const e of u.edges) if (!u.ground.edgeTiles(e.side).some(([x, y]) => u.ground.open(x, y) && g.open(x, y))) rep.err(v.node, 'D4', `the ${e.side} edge has no opening${on}`);
+		for (const d of u.doors) if (d.tiles.some(([x, y]) => (isDoor(u.ground.at(x, y)) ? !isDoor(g.at(x, y)) : !g.open(x, y)) && !drawnShut(u, x, y))) rep.err(v.node, 'D5', `${d.spot.text} is not a door tile${on}`);
+		for (const e of u.edges) if (!u.ground.edgeTiles(partsOf(u, e)).some(([x, y]) => u.ground.open(x, y) && g.open(x, y))) rep.err(v.node, 'D4', `the ${e.side} edge has no opening${on}`);
 		return;
 	}
 	rows.forEach((a, i) => { for (const b of rows.slice(i + 1)) if (a.x === b.x && a.y === b.y && together(a.cond, b.cond)) rep.err(b.node, 'G3', `${a.name} and ${b.name} stand on one tile (${a.x},${a.y})`); });
 	for (const s of signs) { const o = rows.find(r => r.x === s.x && r.y === s.y && r.kind !== 'item' && together(r.cond, s.cond)); if (o) rep.err(s.node, 'G3', `${o.name} and ${s.name} stand on one tile (${s.x},${s.y})`); }
 	signs.forEach((a, i) => { for (const b of signs.slice(i + 1)) if (a.x === b.x && a.y === b.y && together(a.cond, b.cond)) rep.err(b.node, 'G3', `two things to read on one tile (${a.x},${a.y})`); });
 	for (const w of u.gates) {
+		if (!w.by) continue;
 		const who = rows.find(r => r.name && r.name.toLowerCase() === w.by.toLowerCase() && dnf(r.cond).length);
 		if (!who) { if (clean) rep.err(w.node, 'W10', `nobody called ${w.by} here; add a person line`); continue; }
 		for (const [x, y] of gateTiles(u, w).tiles) if (Math.abs(who.x - x) > 9 || Math.abs(who.y - y) > 7) { rep.err(w.node, 'D8', `${who.name}, who shuts the way, is not in sight from (${x},${y})${w.at ? '' : '; or say which tiles: closed at @a..@b until ...'}`); break; }

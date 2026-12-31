@@ -61,8 +61,8 @@
   {"x": 12, "y": 15, "who": "SINNOH_SCIENTIST_M", "faces": "left", "sees": 3},
   {"x": 18, "y": 14, "who": "SINNOH_ACE_TRAINER_F", "faces": "left", "sees": 3},
   {"x": 17, "y": 17, "who": "SINNOH_ACE_TRAINER_F", "faces": "up", "sees": 3},
-  {"x": 11, "y": 9, "who": "SINNOH_SCIENTIST_M", "faces": "right", "sees": 3},
-  {"x": 17, "y": 9, "who": "SINNOH_ACE_TRAINER_F", "faces": "left", "sees": 3}
+  {"x": 11, "y": 11, "who": "SINNOH_SCIENTIST_M", "faces": "right", "sees": 3},
+  {"x": 17, "y": 11, "who": "SINNOH_ACE_TRAINER_F", "faces": "left", "sees": 3}
  ],
  "areas": {"neck": [10, 9, 17, 11]},
  "marks": {
@@ -71,7 +71,7 @@
   "ernst": [12, 15],
   "sedna": [18, 14],
   "eris": [17, 17],
-  "justus": [11, 9],
-  "nix": [17, 9]
+  "justus": [11, 11],
+  "nix": [17, 11]
  }
 }

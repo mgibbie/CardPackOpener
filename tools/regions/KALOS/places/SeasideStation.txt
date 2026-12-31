@@ -1,0 +1,38 @@
+# Below: where the only way up begins, and where a professor introduces a film star.
+place Seaside Station   kind building, ground LAYOUT_KALOS_SEASIDE_STATION, music sinnoh_MUS_DPP_HEARTHOME
+	door @mat -> Coumarine City@seaside-station-door
+	door @monorail -> Hillcrest Station@monorail
+
+	person SYCAMORE sycamore#station @sycamore, faces down, until fly given
+		"There you are! Come, come."
+	person DIANTHA diantha#station @diantha, faces left, until fly given
+		"Good morning. Yes, it is me. No, no picture today, please."
+	person STATION HAND worker_m#hand @station-hand, faces left
+		before power back: "The monorail has its own small dynamo." "The lower town goes dark sometimes. We go up all the same."
+		before weapon stopped: "Up every minute, down every minute." "I have never been up."
+		before kalos champion: "That night I kept her running till morning, for all who were afraid." "Nobody wanted to get off."
+		then: "I have been up now! Because of the CHAMPION's party." "One sees one's own house. It is quite small."
+
+	scene A film star on the platform   once, step on @7,8, @9,8, if not fly given
+		you walk to @7,7
+		SYCAMORE faces down
+		if mega ring: SYCAMORE "{player}! The RUMBLE BADGE, and a ring that shines! GURKINN called me. He was nearly polite."
+		else: SYCAMORE "{player}! The RUMBLE BADGE, but no ring? GURKINN called me. KORRINA still waits on that roof!"
+		SYCAMORE "And look who takes the same car! May I introduce... but you two have met?"
+		DIANTHA walks to @8,6
+		DIANTHA faces you
+		DIANTHA "Over a cup of coffee in LUMIOSE, yes. One does not forget such calm hands."
+		DIANTHA "People like us know one another, I think. We both walk in as if the floor were ours."
+		SYCAMORE "She plays queens in the cinema. One gets that from it."
+		DIANTHA "From that too."
+		SYCAMORE "I have something. You go everywhere on foot, and that is admirable, and slow."
+		if HM Fly: SYCAMORE "You have FLY? But of course, a CHAMPION. Then keep mine for a friend."
+		else: SYCAMORE "With this a bird takes you to any town in KALOS where you have been."
+		give HM Fly
+		DIANTHA "I must go. They are filming a farewell, and I still have to learn to cry."
+		DIANTHA "When you stand on a stage one day, {player}, I would like to stand across from you."
+		DIANTHA leaves by @monorail
+		SYCAMORE "What does she mean by that? Artists!"
+		SYCAMORE "Up on the cliff stands a tree as high as a house, and a gardener in it. RAMOS. Do not take him for old."
+		SYCAMORE leaves by @monorail
+		set fly given

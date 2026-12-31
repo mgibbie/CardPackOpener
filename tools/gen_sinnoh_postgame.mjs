@@ -41,7 +41,9 @@ const SP_BY = Object.fromEntries(Object.keys(species).map(k => [norm(k), k]));
 // ---- 1. the fakemon no wild table holds ----
 const onATable = new Set();
 const note = slots => { for (const s of slots || []) if (s && s.id) onATable.add(s.id); };
-for (const [map, t] of Object.entries(base)) if (!map.startsWith('MAP_SINNOH_') || true) for (const g of Object.values(t)) note(g && g.slots);
+// not the regions past SINNOH: they open later, and what lives there too must not lose its place here
+const LATER = JSON.parse(fs.readFileSync(new URL('../overworld/regions_extra.json', import.meta.url), 'utf8')).map(r => `MAP_${r.region}_`);
+for (const [map, t] of Object.entries(base)) if (!LATER.some(l => map.startsWith(l))) for (const g of Object.values(t)) note(g && g.slots);
 const { DAYNIGHT } = await imp('encounters_daynight.js');
 for (const t of Object.values(DAYNIGHT)) for (const ph of Object.values(t)) for (const slots of Object.values(ph || {})) note(slots);
 const { FREM_NIGHT } = await imp('encounters_frem_night.js');

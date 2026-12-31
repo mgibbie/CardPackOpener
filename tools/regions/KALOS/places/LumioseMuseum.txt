@@ -1,0 +1,115 @@
+place Lumiose Museum   kind building, music emerald_MUS_LILYCOVE_MUSEUM
+
+	floor 1F   ground LAYOUT_KALOS_LUMIOSE_MUSEUM_1F
+	floor 2F   ground LAYOUT_KALOS_LUMIOSE_MUSEUM_2F
+	floor 3F   ground LAYOUT_KALOS_LUMIOSE_MUSEUM_3F
+
+	# ============ 1F: land and sea, and the audio guide
+	on 1F:
+		door @mat -> Lumiose City North Boulevard West@museum-door
+		door @stairs-up -> floor 2F@stairs-down
+		person clerk#audio @clerk, faces up
+			"LUMIOSE MUSEUM. Looking costs nothing. Touching costs a great deal."
+			choose "The audio guide? You hold it to your ear. Which floor shall it talk about?" Land and sea, Faces, The great picture, No thank you
+				Land and sea: "1F: KALOS as painters saw it before there were roads." "They painted the field, the tree and the sea. The weather they made up." ; ask again
+				Faces: "2F: five people who had themselves painted." "Four of them wanted to look younger. The fifth had his face scratched out." ; ask again
+				The great picture: "3F: the oldest picture of the house. Nobody knows who painted it." "A king, a flower, and a light that should not be there." ; ask again
+				No thank you: "Then look with your own eyes. They come free with the head."
+				leave: "Then look with your own eyes."
+		person TOUR GUIDE tourist-m#ticket @looker-ticket, faces down, from looker calls, until case one closed
+			before ticket museum:
+				"This picture shows, ah, a frame. Very fine wood."
+				"The man has a paintbrush behind his ear and a painted beard. It is still wet."
+				sound item_get
+				"He hides a LOOKER TICKET in your hand and bows to a flower pot."
+				set ticket museum
+			then: "Move along, please. Behind you nobody is waiting."
+		person OTTILIE noble-f#guide @guide, faces up
+			before weapon stopped: "I come every week and look at one picture. Only one." "In nine years I shall be through."
+			then: "On that evening I stood before the picture of the field and thought: there it will still be." "And it is out there too. I went to look."
+		person painter#copy @15,10, faces up
+			before kalos champion: "I copy the landscape. My copy is better, the sky is not cracked."
+			then: "I am painting the parade. You are the dot beside the big dot."
+		person little_girl#sea @5,3, faces left
+			"I can hear the sea in this picture." "Grandfather says it is the pipe behind the wall."
+		read @4,1 "THE SEA AT COUMARINE." "A small boat, a large wave. The painter was in the boat, says the plate."
+		read @1,8 "THE FIELD OF ROUTE 7." "All of it is lilac. Somebody lies asleep in the corner, or it is a rock. It snores a little, in oil."
+		read @4,8 "THE TREE." "A white tree without a leaf. Under it people dance, all in old clothes." "The plate says: IT WAS HERE BEFORE THE VILLAGE."
+		read @14,8 "KALOS, SEEN FROM ABOVE." "The land lies there like a star with five points." "The painter had never flown. He asked a FLETCHLING."
+		read @9,2 "A glass case with a tooth in it. TYRANTRUM, says the card." "Below: PLEASE DO NOT ASK WHERE THE REST IS."
+
+	# ============ 2F: five portraits
+	on 2F:
+		door @stairs-up -> floor 3F@stairs-down
+		person PROSPER star-m#dragon @purple-haired-man, faces up
+			once: "Stand here. No, here. Do you see how the DRAGON in the frame moves its tail?" "Nobody else sees it. You do! Then this belongs to you." ; give TM Dragon Tail
+			then: "My hair? It is the purple of the frame there. I had it matched." "DRAGON TAIL sweeps a foe right off the field. It is a very tidy move."
+		read @3,7 "THE DUKE WITH THE FURFROU." "Both have the same haircut. Only one of them looks pleased about it."
+		read @8,9 "THE BAKER'S WIFE OF NORTH BOULEVARD." "She holds a galette like a crown." "The painter was paid with it, says the plate."
+		read @14,11 "THE KNIGHT AND HIS HONEDGE." "On the back of the canvas hangs a list of all owners." "It is long, and each owned it only briefly."
+		read @20,9 "TWO BROTHERS." "Two boys in royal dress. The taller one holds a small FLOETTE in both hands."
+			"His face has been scratched out. It was done long ago, and with care."
+		read @25,7 "LADY IN WHITE." "An actress of a hundred years ago, or so it says." "She looks very much like DIANTHA. The eyes follow you kindly."
+		person schoolboy#portraits @21,11, faces up
+			before az met: "Whose face is that supposed to be? They did not even paint a name." "The taller one is almost as tall as the frame."
+			before weapon risen: "I saw a man on the road who was as tall as that." "He had to bend down under the sky."
+			then: "I know now who he was. I looked it up." "I would not have scratched him out. I would have left him alone."
+		person old_woman#portraits @7,12, faces up
+			before broadcast heard: "The baker's wife is my great-grandmother." "We still have the galette."
+			before weapon stopped: "I told her everything today. She has seen worse, she looks it."
+			then: "She smiles more since that evening. It is the lamp, they have cleaned it."
+
+	# ============ 3F: the great picture, and the word on the wall
+	on 3F:
+		mark painted-wall @24,9
+		read @15,3
+			before az met: "THE LIGHT. Painter unknown, age unknown." "A king stands before a machine in the shape of a flower. A small FLOETTE sits on his arm." "Behind him the sky is white. It is not a sunrise, there are people running."
+			before broadcast heard: "THE LIGHT. Painter unknown, age unknown." "A king before a machine in the shape of a flower. A small FLOETTE sits on his arm." "He is as tall as the man you met on the road."
+			then: "THE LIGHT. Painter unknown, age unknown." "Now you know what the flower is. The painter knew it too." "He must have stood far enough away."
+		person LAZLO policeman#third @guard, faces left, here if not fourth case told or case four closed
+			before case four closed: "Third floor. Nothing ever happens here." "I say it every evening into the book."
+			then: "That was not me who fought you! I was in the broom cupboard, tied up with my own scarf." "She tied it very neatly."
+		person painter#wall @22,12, faces up, from case four closed
+			"The paint will not come off, so they have put a frame round it." "By the end of the year it will be the most famous picture of the house."
+		read @24,9
+			before fourth case told: "A white wall. The card says: SPACE FOR SOMETHING NEW."
+			before case four closed: "Black paint, still wet. The letters are as tall as a man: ESSENTIA." "No brush hair, no drip. Whoever wrote this did not hesitate, and did not look."
+			then: "A framed wall. ESSENTIA, says the plate. PAINTER ASLEEP."
+		scene The wet paint   once, on enter by @stairs-down, if fourth case told and not case four closed
+			LOOKER appears at @5,11
+			LOOKER faces left
+			LOOKER !
+			you walk to @4,11
+			you face LOOKER
+			LOOKER "Partner! It is on the far wall, at the other end. Touch nothing. I have touched it already, look at my sleeve."
+			LOOKER "The letters stand higher than a man can reach. And yet there is no ladder, and no foot mark."
+			LOOKER "The guard over there says he saw nothing at all. Speak with him, partner. People tell you things."
+			LOOKER "I follow the smell of the paint. It goes to the hotel, I think. Or to the kitchen."
+			black
+			sound door
+			LOOKER vanishes
+			light
+		person GUARD policeman#false @essentia, faces down, from fourth case told, until scene The guard without a shadow
+			"I saw nothing. I hear nothing. Good evening." "His cap sits perfectly. His badge is on the wrong side, as in a mirror."
+		scene The guard without a shadow   once, talk to GUARD, if scene The wet paint and not case four closed
+			GUARD "I saw nothing. I heard nothing. This floor is shut."
+			GUARD ...
+			GUARD "You look at my badge. People do not look at badges."
+			"The voice is suddenly quite flat, like somebody talking in her sleep."
+			battle GUARD (JELLICENT)
+				beaten "Result noted. The subject is strong. Leaving."
+			"The uniform runs down like ink."
+			black
+			GUARD vanishes
+			ESSENTIA appears at @essentia
+			ESSENTIA faces you
+			light
+			"For a breath a slim figure stands there, all in black, without a face."
+			ESSENTIA jumps
+			black
+			sound flee
+			ESSENTIA vanishes
+			light
+			"Then there is only an open window. From somewhere a voice says: next, the hotel."
+			set wall guard unmasked
+

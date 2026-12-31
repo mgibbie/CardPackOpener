@@ -50,6 +50,8 @@ export function collect(ctx) {
 		const e = { name, sets: [], asked: [] }; e.flag = N.own(N.event(name), e, b, `"${name}"`);
 		ctx.events.set(norm(name), e); return e;
 	};
+	// what region.txt has a note about may be set in a place that is not written yet
+	if (ctx.unwritten.size && !ctx.opts.release) ctx.noted = [...ctx.region.notes].map(([, v]) => rep.guard(v.node, () => { const e = eventOf(v.name, v.node); e.noted = v.node; return e; })).filter(Boolean);
 	for (const u of ctx.units) for (const n of u.lines) {
 		walkBlocks([n], b => rep.guard(b, () => {
 			b.toks.forEach((t, i) => {

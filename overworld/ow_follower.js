@@ -4,12 +4,15 @@ import * as Bag from './bag.js';
 import * as Clock from './clock.js';
 import { META, getImage } from './engine.js';
 import * as Story from './events.js';
-import { battle, dialog, evolution, hud, npcs, player, world } from './ow_core.js';
+import { battle, dialog, evolution, hud, npcs, player, trainers, world } from './ow_core.js';
 import { partnerNow } from './sinnoh_partners.js';
 import { clearBox, drawSheetFrame, sheetFrames } from './trainers.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { whiteOut } from './ow_places.js';
 import { syncOverworldAchievements } from './ow_saves.js';
+import { runScriptLabel } from './ow_story.js';
+import { spent } from './ow_unova_legends.js';
+import { skyAfter } from './ow_weather.js';
 import { scaleLegendaryLevel } from './ow_scaling.js';
 import { offerNickname } from './ow_screens.js';
 import { S } from './ow_state.js';
@@ -178,9 +181,13 @@ export function updateFollower(dt) {
 		else { follower.px = follower.from[0] + (follower.to[0] - follower.from[0]) * follower.t; follower.py = follower.from[1] + (follower.to[1] - follower.from[1]) * follower.t; }
 	}
 }
+// Your POKeMON blocks nobody, so whoever comes up to you in a scene may stop on its tile. It makes room: drawn there
+// too, it covered the one who speaks (SHAUNA in SANTALUNE FOREST, ALEXA at her gate).
+const roomTaken = () => [...npcs.list, ...trainers.list].some(n => !n.hidden && n.tx === follower.tx && n.ty === follower.ty);
 export function drawFollower(ctx, camX, camY) {
 	if (!follower || player.mounted) return;
 	if (follower.person) { drawPerson(ctx, camX, camY); return; }
+	if (roomTaken()) return;
 	// after a door it is on your own tile until your first step: behind you, not on top of you (as drawPerson)
 	if (!follower.moving && follower.tx === player.tx && follower.ty === player.ty) return;
 	const img = followSheet(follower.id);
@@ -216,7 +223,7 @@ export function drawFollower(ctx, camX, camY) {
 export function legendariesHere() {
 	const v = LEGENDARY_ENCOUNTERS[world.current.map.id];
 	if (!v) return [];
-	return (Array.isArray(v) ? v : [v]).filter(e => !Story.getFlag(e.flag) && (!e.requires || e.requires()));
+	return (Array.isArray(v) ? v : [v]).filter(e => !spent(e) && (!e.requires || e.requires()));
 }
 // the legendary a map's own SCRIPT battles (Crystal's Ilex Forest shrine:
 // `loadwildmon CELEBI` + `startbattle`) when the tile system places the same
@@ -227,6 +234,8 @@ export function scriptLegendFor(species) {
 	if (!v || !species) return null;
 	return (Array.isArray(v) ? v : [v]).find(e => e.species === species) || null;
 }
+/** a legendary of UNOVA's homes stands in the way: you stop before it, and Z meets it (the older ones are walked into) */
+export const homeLegendAt = (x, y) => legendariesHere().some(e => e.home && e.x === x && e.y === y);
 export function legendaryHere() { return legendariesHere()[0] || null; } // the first (single-per-map back-compat)
 // The decomp's own object for the legendary (the Power Plant's ZAPDOS, ...) has a
 // hide flag only its script sets, after `special StartLegendaryBattle` — which this
@@ -269,7 +278,7 @@ export function hideResolvedLegendaryObjects() {
 	const hidden = [];
 	for (const e of (Array.isArray(v) ? v : [v])) {
 		const mine = nativeLegendObjects(e, evs);
-		if (!Story.getFlag(e.flag)) {
+		if (!spent(e)) {
 			// available now: the native encounter is this legendary's one body on the
 			// map. The decomp's own object (Sky Pillar's RAYQUAZA_STILL, shown once
 			// VAR_SKY_PILLAR_STATE >= 2) would stand beside it or on its square, and its
@@ -282,8 +291,9 @@ export function hideResolvedLegendaryObjects() {
 			else hidden.push(...mine.filter(o => +o.x === e.x && +o.y === e.y));
 			continue;
 		}
-		// caught or beaten: also whatever flagged object stands on its square
-		for (const o of evs.filter(o => mine.includes(o) || (+o.x === e.x && +o.y === e.y))) {
+		// caught or beaten: also whatever flagged object stands on its square. (Not at a home of UNOVA's, where the square
+		// is somebody else's before: CHEREN is held on MELOETTA's stage, and one caught in a ring must not free him)
+		for (const o of evs.filter(o => mine.includes(o) || (!e.home && +o.x === e.x && +o.y === e.y))) {
 			if (!o.flag || o.flag === '0' || !/^(FLAG|EVENT)_/.test(o.flag)) continue;
 			for (const f of foughtFlagsFor(o.flag)) if (!Story.getFlag(f)) Story.setFlag(f);
 			if (!Story.getFlag(o.flag)) Story.setFlag(o.flag);
@@ -299,25 +309,34 @@ export function hideResolvedLegendaryObjects() {
 // (bug:1794281768146). Running never removes it; only a KO or a catch does.
 export function legendFaintedNotice(e) {
 	const name = battle.lastFoe?.name || String(e?.species || 'It').toUpperCase();
-	hud.textContent = `${name} fainted... it will not be seen here again.`;
+	hud.textContent = `${name} fainted... it will ${e?.ko ? 'be back after your next HALL OF FAME' : 'not be seen here again'}.`;
 }
-export function startLegendaryBattle(e) {
+// quiet: a scene has just said it all (special UnovaLegend), so no line of its own before the battle.
+// A home of UNOVA's (ow_unova_legends.js) may also refuse you, or have a scene to play the first time you come up to it.
+export function startLegendaryBattle(e, { quiet = false } = {}) {
 	if (!S.party || !leadMon(S.party) || battle.blocking) return;
+	const no = e.refuse?.(S.party);
+	if (no) { dialog.open(no); return; }
+	if (e.scene && !quiet && !Story.getFlag(e.met) && S.mapScripts?.[e.scene]) { runScriptLabel(e.scene); return; }
 	Dex.markSeen(e.species);
-	dialog.open(e.intro, () => {
+	const fight = () => {
+		if (e.met) Story.setFlag(e.met);
 		battle.themeHint = /^regi(rock|ce|steel)/.test(e.species) ? 'regi' : 'legendary';
-		battle.endSpec = { kind: 'legendary', species: e.species, flag: e.flag };
-		battle.start(S.party, e.species, e.ring ? postgameLevel(e.over) : scaleLegendaryLevel(e.level), result => {
+		battle.endSpec = { kind: 'legendary', species: e.species, flag: e.flag, ...(e.ko ? { ko: e.ko } : {}) };
+		battle.start(S.party, e.species, e.over ? postgameLevel(e.over) : scaleLegendaryLevel(e.level), result => {
 			if (result === 'caught' && battle.lastCaught) {
 				Dex.markCaught(battle.lastCaught.speciesId); dexMilestoneCheck();
 				const where = addCaught(S.party, battle.lastCaught);
 				hud.textContent = `${battle.lastCaught.name} ${where === 'party' ? 'joined the party!' : 'was sent to the box'}`;
 				offerNickname(battle.lastCaught);
 				Story.setFlag(e.flag);
+				skyAfter(e);
 				hideResolvedLegendaryObjects();
 				syncOverworldAchievements(); // a legendary was CAUGHT (only catches count toward the sets)
 			} else if (result === 'victory') {
 				Story.setFlag(e.flag); // fainted it — it won't reappear (matches the games)
+				if (e.ko) Story.setFlag(e.ko);
+				skyAfter(e);
 				legendFaintedNotice(e);
 				hideResolvedLegendaryObjects();
 				evolution.check(S.party, battle.data);
@@ -326,8 +345,9 @@ export function startLegendaryBattle(e) {
 			} else {
 				saveParty(S.party); // ran / fled: leave it catchable
 			}
-		});
-	});
+		}, null, e.moves ? { moves: e.moves } : {});
+	};
+	if (quiet) fight(); else dialog.open(e.intro, fight);
 }
 // on-arrive: standing on a legendary's tile starts that encounter
 export function checkLegendaryTrigger() {

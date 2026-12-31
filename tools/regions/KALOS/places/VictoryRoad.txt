@@ -1,0 +1,312 @@
+# Victory Road: the gate house, four caves and three ledges on the mountain before the League
+place Victory Road   kind cave, music sinnoh_MUS_DPP_VICTORY_ROAD
+	floor Gate               ground LAYOUT_KALOS_VICTORY_ROAD_GATE
+	floor Room 1             ground LAYOUT_KALOS_VICTORY_ROAD_ROOM1
+	floor Outside West       ground LAYOUT_KALOS_VICTORY_ROAD_OUTSIDE_WEST
+	floor Room 2             ground LAYOUT_KALOS_VICTORY_ROAD_ROOM2
+	floor Outside East       ground LAYOUT_KALOS_VICTORY_ROAD_OUTSIDE_EAST
+	floor Room 3             ground LAYOUT_KALOS_VICTORY_ROAD_ROOM3
+	floor Outside Far East   ground LAYOUT_KALOS_VICTORY_ROAD_OUTSIDE_FAR_EAST
+	floor Room 4             ground LAYOUT_KALOS_VICTORY_ROAD_ROOM4
+
+	mould ambush(TITLE, AT, WHO, LINE)
+		scene TITLE   once, step on AT
+			"LINE"
+			battle wild WHO
+				gone: "Stillness again."
+				ran: "You get away with a fright."
+	mould road-floor()
+		wild floor: GURDURR 26, GRAVELER 17, DRUDDIGON 17, LICKITUNG 13, HAUNTER 9, ZWEILOUS 4, ARIADOS 2, NOIBAT 2, MOUNTAM 5, GROZARD 5, rare AEGISLASH, rare NOIVERN
+	mould road-rocks()
+		wild rocks: GRAVELER 95, SHUCKLE 5
+	mould road-water()
+		wild water: POLIWHIRL 60, FLOATZEL 32, THRASHARK 8
+		wild rods: POLIWAG 34, POLIWHIRL 30, BASCULIN 34, POLIWRATH 2
+	mould road-sky()
+		wild grass: FEAROW 66, SKARMORY 20, HYDREIGON 5, MOUNTAM 5, GROZARD 4
+
+	# ==== the gate house: a black hall with a light for each badge
+	on Gate:
+		door @west -> Route 22@victory-road-gate
+		door @east -> Route 21@victory-road-gate
+		door @north -> floor Room 1@south-door
+		person BASTIEN policeman @badge-guard, faces down
+			before ICEBERG BADGE: "This is VICTORY ROAD. Beyond me it goes up to the POKéMON LEAGUE." "Eight lights in this hall, one for each badge of KALOS. For you, not all of them burn." "The last one is won in SNOWBELLE CITY, and the way there does not go through here."
+			after kalos champion: "All eight lights came on by themselves the evening you won." "Nobody had touched the switch. I looked."
+			then: "Eight lights for you. I have not seen that often." "Up the stairs. Take plenty to eat."
+		shut @3,3..@3,5, back left, until ICEBERG BADGE by BASTIEN "Halt! The road beyond asks for all eight badges of KALOS."
+		shut @3,7..@3,11, back left, until ICEBERG BADGE by BASTIEN "Halt! The road beyond asks for all eight badges of KALOS."
+		# a lamp burns when its badge is won; the dark flame is a shut tile, and nobody walks behind it before
+		opens @4,11 when BUG BADGE, shut tile 838
+		opens @4,12 when BUG BADGE, shut tile 839
+		opens @2,10 when CLIFF BADGE, shut tile 838
+		opens @2,11 when CLIFF BADGE, shut tile 839
+		opens @2,4 when RUMBLE BADGE, shut tile 838
+		opens @2,5 when RUMBLE BADGE, shut tile 839
+		opens @4,3 when PLANT BADGE, shut tile 838
+		opens @4,4 when PLANT BADGE, shut tile 839
+		opens @12,3 when VOLTAGE BADGE, shut tile 838
+		opens @12,4 when VOLTAGE BADGE, shut tile 839
+		opens @14,4 when FAIRY BADGE, shut tile 838
+		opens @14,5 when FAIRY BADGE, shut tile 839
+		opens @14,10 when PSYCHIC BADGE, shut tile 838
+		opens @14,11 when PSYCHIC BADGE, shut tile 839
+		opens @12,11 when ICEBERG BADGE, shut tile 838
+		opens @12,12 when ICEBERG BADGE, shut tile 839
+		scene The eight lights   once, step on @8,3, if ICEBERG BADGE
+			"A voice from the wall counts along."
+			sound ui_select
+			"BUG BADGE. A light." "CLIFF BADGE. A light."
+			sound ui_select
+			"RUMBLE BADGE. PLANT BADGE. Two more."
+			sound ui_select
+			"VOLTAGE BADGE. FAIRY BADGE. PSYCHIC BADGE."
+			wait 1
+			sound fanfare badge
+			"ICEBERG BADGE. The hall is as bright as day."
+			BASTIEN faces you
+			BASTIEN "I open this door a few times a year. It never gets dull."
+		read @badge-lamp-1 "The first light: a small beetle in the glass."
+		read @badge-lamp-2 "The second light: a step cut into rock."
+		read @badge-lamp-3 "The third light: two fists, one before the other."
+		read @badge-lamp-4 "The fourth light: a leaf, very neat."
+		read @badge-lamp-5 "The fifth light: a spark. It flickers on purpose."
+		read @badge-lamp-6 "The sixth light: a wing, sewn, not painted."
+		read @badge-lamp-7 "The seventh light: an eye that looks past you."
+		read @badge-lamp-8
+			before ICEBERG BADGE: "The eighth light is dark. The glass is cold."
+			then: "The eighth light: a lump of ice. It will not melt."
+		trainer ROBBIE ace-m @ace-trainer-robbie, faces left, sees 1
+			CARBINK, RAICHU, KINGDRA
+			meet "I have polished my badges for a week. Now I am afraid to go in."
+			beaten "Good. Now I need not go in today."
+			talk "One more week of polishing, then."
+
+	# ==== the first cave
+	on Room 1:
+		door @west-door -> floor Outside West@south-cave
+		trainer ALANZA ace-f @ace-trainer-alanza, faces right, sees 4
+			WEAVILE
+			meet "One POKéMON is enough, if it is quick enough."
+			beaten "It was not quick enough."
+			talk "Past the water it gets warmer. Then you know that you are inside the mountain."
+		trainer BENCE ace-m @ace-trainer-bence, faces left, sees 4
+			STEELIX, ELECTRODE, KANGASKHAN
+			meet "First bend, first fight! That is the rule of this road."
+			beaten "Then you may take the second bend."
+			talk "Watch the roof. Things let go of it."
+		trainer MARKUS belt @black-belt-markus, faces left, sees 4
+			MACHAMP
+			meet "I live on rainwater and MACHAMP's cooking!"
+			beaten "I should have eaten."
+			talk "He cooks with four pans at once. It all tastes of stone."
+		trainer VERONIQUE battle_girl @battle-girl-veronique, faces up, sees 3
+			HAWLUCHA, MIENSHAO
+			meet "Rocks in the way? I kick them!"
+			beaten "You are harder than the rocks."
+			talk "KORRINA taught me to fall. I teach everybody else to."
+		item Dusk Ball @dusk-ball
+		hidden X Attack @hidden-x-attack
+		rock @7,16
+		rock @8,16
+		use ambush(RoofA, @ambush-1, GRAVELER, Something lets go of the roof!)
+		use ambush(RoofB, @ambush-2, NOIBAT, Two ears as large as plates come down on you!)
+		use ambush(RoofC, @ambush-3, ARIADOS, A thread. And at the end of the thread...)
+		use road-floor()
+		use road-rocks()
+		use road-water()
+
+	# ==== the bridge in the west
+	on Outside West:
+		door @north-cave -> floor Room 2@west-door
+		door @ledge-cave -> floor Room 2@strip-door
+		trainer FARID backpacker @backpacker-farid, faces down, sees 4
+			HAXORUS
+			meet "The view! I have not eaten for two days, but the view!"
+			beaten "Now I am hungry."
+			talk "From here you can see the tower in LUMIOSE CITY." "It is that small light. Or that one."
+		item Rare Candy @rare-candy
+		boulder @4,13
+		hidden Hyper Potion @hidden-hyper-potion
+		hidden Full Heal @hidden-full-heal
+		use ambush(SkyA, @ambush-1, FEAROW, A shadow falls on you and it has claws!)
+		use ambush(SkyB, @ambush-2, SKARMORY, It whistles down like a thrown knife!)
+		use road-sky()
+
+	# ==== the second cave: water, a strip that goes out and in again, a boulder
+	on Room 2:
+		door @east-door -> floor Outside East@west-cave
+		trainer SIGRID battle_girl @battle-girl-sigrid, faces left, sees 4
+			MEDICHAM
+			meet "I stand on one leg until somebody comes. That was a long time."
+			beaten "Now I may put the other one down."
+			talk "MEDICHAM still stands on one leg. She wants to win at something."
+		trainer ANDER belt @black-belt-ander, faces right, sees 3
+			PANGORO, HERACROSS
+			meet "This cave is mine as far as the next stone!"
+			beaten "Then as far as this one."
+			talk "PANGORO chews a leaf before every fight. Today it was the last leaf."
+		trainer WILLIAM psychic-m @psychic-william, faces left, sees 1
+			ESPEON
+			meet "I knew you would come! I did not know when. I have been standing here since spring."
+			beaten "That, too, I knew."
+			talk "You will meet somebody you know. Outside, in the wind. That is all I see."
+		trainer ARMAN & HUGO psychic-m & belt @brains-and-brawn-arman & @brains-and-brawn-hugo, faces left, sees 2
+			MEDICHAM & GALLADE
+			meet "I do the thinking," & "and I do the lifting!"
+			beaten "I did not think of that." & "Too heavy."
+			talk "The big stone goes to the west." & "I could have told you that."
+		item Carbos @carbos
+		item TM Psyshock @tm03
+		hidden Ultra Ball @hidden-ultra-ball
+		hidden Smooth Rock @hidden-smooth-rock
+		boulder @35,11
+		boulder @12,20
+		rock @8,8
+		rock @8,9
+		rock @8,10
+		use ambush(RoofD, @ambush-1, GRAVELER, The rock you wanted to lean on opens its eyes!)
+		use ambush(RoofE, @ambush-2, ARIADOS, Eight legs and all of them in a hurry!)
+		use ambush(RoofF, @ambush-3, NOIBAT, A shriek so high that you only feel it!)
+		use road-floor()
+		use road-rocks()
+		use road-water()
+
+	# ==== the ledge in the east: your rival, for the last time before the League
+	on Outside East:
+		door @north-cave -> floor Room 3@south-door
+		mould last-ledge(YOURS, FORM, HERS)
+			scene SERENA and HERS   once, step on @15,10..@15,16, if YOURS chosen and not ledge fight won
+				"{player}!"
+				SERENA appears at @rival-comes-from
+				SERENA !
+				SERENA runs beside you
+				SERENA "I knew your steps before I saw you. You never stop to look at the view."
+				SERENA "After GEOSENGE I was angry with myself. Always one step behind you."
+				SERENA "Then I noticed how far that is. One step behind you is very far up."
+				SERENA "So. No more counting. I only want one good fight, up here, with you."
+				battle SERENA#ledge-YOURS (MEOWSTIC, ALTARIA, FORM, ABSOL, HERS)
+					beaten "...Hah. That was the best one of all."
+				heal
+				SERENA "I did not lose anything just now. Funny. It used to feel like that."
+				SERENA "Take this. I had saved it for my own fight with the LEAGUE."
+				give Max Revive
+				SERENA "But today it is your turn. Go up there, and win. Do you hear?"
+				SERENA "I am coming after you. One step behind."
+				set ledge fight won
+				SERENA leaves east
+		use last-ledge(chespin, JOLTEON, DELPHOX)
+		use last-ledge(fennekin, FLAREON, GRENINJA)
+		use last-ledge(froakie, VAPOREON, CHESNAUGHT)
+		shut @17,10..@17,16, back left, until ledge fight won "Somebody calls your name, down on the ledge." "You cannot go on. Not without looking round."
+		person FLORE ranger-f @ranger-healer, faces left
+			before kalos champion: "I sit here with bandages and hot soup. You look as if you need both." ; heal "There. Everybody on their feet again."
+			then: "CHAMPION! The soup is on the house. It was always on the house." ; heal "There. Everybody on their feet again."
+		trainer CORINNE fairy-girl @fairy-tale-girl-corinne, faces left, sees 3
+			AZUMARILL, FLORGES
+			meet "These were the walls of a castle! And I was the princess who was forgotten here!"
+			beaten "The castle falls. Again."
+			talk "A king lived here, they say. He wanted to look down on the clouds."
+		trainer RAZIAH hex @hex-maniac-raziah, faces left, sees 4
+			GOURGEIST
+			meet "Three thousand years of wind in these stones... Listen... It says: fight."
+			beaten "It says: oh."
+			talk "At night GOURGEIST sings with the wind. The RANGER has asked us to stop."
+		item PP Up @pp-up
+		item Garchompite @garchompite, from ring stronger
+		item Zinc @zinc
+		item Max Elixir @max-elixir
+		item Quick Ball @quick-ball
+		hidden Revive @hidden-revive
+		hidden Stardust @hidden-pretty-wing
+		rock @1,8
+		rock @2,8
+		rock @27,4
+		use ambush(SkyC, @ambush-1, FEAROW, The sky goes dark. It is only one bird!)
+		use ambush(SkyD, @ambush-2, HYDREIGON, Three heads look over the wall. All three are hungry!)
+		use road-sky()
+
+	# ==== the third cave: ledges that go one way only
+	on Room 3:
+		door @east-door -> floor Outside Far East@west-cave
+		trainer PETRA ranger-f @ranger-petra, faces down, sees 4
+			SLOWBRO, ALTARIA
+			meet "Every ledge here goes down, none goes up. I have been looking for the way for hours."
+			beaten "And you simply walk past."
+			talk "SLOWBRO knew the way all the time. He told me just now."
+		trainer INGA veteran-f @veteran-inga, faces left, sees 5
+			TALONFLAME
+			meet "No light in here but his feathers. Look, how well you can see him!"
+			beaten "And now it is dark."
+			talk "I came up here forty years ago and lost to MALVA's aunt. Nobody believes me."
+		trainer RALF ranger-m @ranger-ralf, faces up, sees 1
+			CROBAT
+			meet "Quiet! He is listening for you. Too late, he has you."
+			beaten "Now he hears nothing at all."
+			talk "In the dark, trust the one with the ears."
+		trainer GERARD veteran-m @veteran-gerard, faces left, sees 1
+			BANETTE, LEAFEON
+			meet "One who was thrown away and one who was loved from the first day. Guess which hits harder."
+			beaten "I could never tell, either."
+			talk "Both sleep on my feet. That is the answer, I think."
+		item Dragon Fang @dragon-fang
+		item Full Restore @full-restore
+		hidden Escape Rope @hidden-escape-rope
+		hidden Max Repel @hidden-max-repel
+		use ambush(RoofG, @ambush-1, GRAVELER, It rolls. It does not ask who is in the way!)
+		use ambush(RoofH, @ambush-2, NOIBAT, Something flaps round your head and will not stop!)
+		use ambush(RoofI, @ambush-3, ARIADOS, You have walked into a web. Its owner is at home!)
+		use road-floor()
+		use road-water()
+
+	# ==== the ledge in the far east: a bridge, and a waterfall
+	on Outside Far East:
+		door @north-cave -> floor Room 4@south-door
+		trainer VINCENT painter @artist-vincent, faces left, sees 4
+			SMEARGLE
+			meet "Do not move! You are standing exactly in my evening light!"
+			beaten "The light has gone. But what a picture!"
+			talk "SMEARGLE signs all my paintings. He says he painted them."
+		trainer MICHELE ace-f @ace-trainer-michele, faces right, sees 4
+			MAGCARGO, SCIZOR
+			meet "One more cave, and then the castle! I can smell the roses! Out of my way!"
+			beaten "Then you go first. Tell me about the roses."
+			talk "I have turned round here three times. The fourth time I shall not."
+		trainer CORWIN hiker @hiker-corwin, faces up, sees 2
+			TORKOAL, GOLEM
+			meet "Up a waterfall, soaked to the bone, and somebody is standing here already! Me!"
+			beaten "Washed away."
+			talk "TORKOAL dries my socks. That is friendship."
+		item TM Dragon Claw @tm02
+		item Max Ether @max-ether
+		hidden X Defend @hidden-x-defense
+		use ambush(SkyE, @ambush-1, FEAROW, Your hat! No! It wants your lunch!)
+		use ambush(SkyF, @ambush-2, SKARMORY, Steel feathers rain down beside you!)
+		wild grass: FEAROW 66, SKARMORY 20, HYDREIGON 5, MOUNTAM 5, GROZARD 4
+		wild water: LOMBRE 60, FLOATZEL 32, THRASHARK 8
+		wild rods: POLIWAG 34, POLIWHIRL 30, BASCULIN 34, POLIWRATH 2
+
+	# ==== the last cave: still water between torches
+	on Room 4:
+		door @north-door -> Pokémon League@road-cave
+		trainer TIMEO veteran-m @veteran-timeo, faces left, sees 4
+			TREVENANT, GIGALITH
+			meet "The last hall. I lit the torches myself. Do you know how damp it is here?"
+			beaten "Go on. They burn for you."
+			talk "Look at the water. Not a ripple. It is holding its breath, too."
+		trainer CATRINA veteran-f @veteran-catrina, faces left, sees 3
+			GLACEON, SNORLAX
+			meet "I got as far as DRASNA once. She gave me a biscuit, and then she beat me."
+			beaten "You will get a biscuit too, I think."
+			talk "It was a very good biscuit."
+		trainer GILLES veteran-m @veteran-gilles, faces right, sees 4
+			SKARMORY, ALAKAZAM, UMBREON
+			meet "I am the last. Behind me is only daylight. Come and fetch it!"
+			beaten "There it is. Mind your eyes."
+			talk "Go through that door slowly. You only see it for the first time once."
+		hidden Star Piece @hidden-star-piece
+		use ambush(RoofJ, @ambush-1, GRAVELER, The torch flickers. The wall jumps!)
+		use ambush(RoofK, @ambush-2, ARIADOS, It sat above the light and waited!)
+		use ambush(RoofL, @ambush-3, NOIBAT, Leather wings brush your cheek!)
+		use road-floor()
+		use road-water()

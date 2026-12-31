@@ -40,6 +40,10 @@ export function forScript(mapName, label) {
 // he says ever after). Without them he says the stock lines.
 export const ownWords = t => ({ ask: t.ask || null, no: t.no || null, done: t.done || null });
 
+// a trader who takes whatever you hand over has `want: 'any'`
+export const wantsAny = t => t?.want === 'any';
+export const accepts = (t, mon) => !!mon && (wantsAny(t) || mon.speciesId === t.want);
+
 // one trade per save; the flag doubles as "already traded" dialogue
 export const flagFor = key => 'trade_done_' + String(key).toLowerCase();
 

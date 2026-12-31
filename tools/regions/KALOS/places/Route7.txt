@@ -1,0 +1,128 @@
+# Riviere Walk: painters and flower beds along the river, SNORLAX across the bridge, and the chateau where the nobles fight.
+place Route 7   kind route, ground LAYOUT_KALOS_ROUTE7
+	east -> Camphrier Town, offset -16
+	north -> Route 6, offset 28
+	south -> The Berry Field, offset 17
+	door @day-care-door -> The Day Care@mat
+	door @battle-chateau-door -> Battle Chateau@mat
+	door @cave-mouth-south -> Connecting Cave@east-mouth-south
+	door @cave-mouth-north -> Connecting Cave@east-mouth-north
+
+	sign @route-6-sign
+		"NORTH: ROUTE 6, to PARFUM PALACE." "EAST: CAMPHRIER TOWN."
+	sign @bridge-sign
+		"SLEEPERS' BRIDGE." "Please knock."
+	sign @day-care-sign
+		"DAY CARE." "We feed, we brush, we sing."
+	sign @chateau-sign
+		"BATTLE CHATEAU." "Ladies and gentlemen fight here. So may you."
+	sign @berry-field-sign
+		"DOWN THE LANE: THE BERRY FIELD."
+	sign @connecting-cave-sign
+		"CONNECTING CAVE, through to ROUTE 8." "Mind the low roof."
+	use photo-spot(@photo-spot, "The river, the chateau, and you.")
+
+	# ---- the bridge
+	shut @57,12..@59,12, back up, until snorlax gone by SNORLAX "SNORLAX lies right across the bridge. There is no way past it."
+	standing SNORLAX @snorlax
+		before flute won: "It sleeps, and the bridge goes up and down with it."
+		then:
+			ask "Play the POKé FLUTE?"
+				yes: "The notes drift out over the river." ; cry SNORLAX ; "SNORLAX sits up. It is hungry, and you are small."
+				no: "You let it dream a little longer." ; end
+			fight, boss
+				gone: "SNORLAX is off the bridge. Slowly, the planks rise again." ; set snorlax gone
+				ran: "It yawns, turns over, and lies down on the bridge again."
+	person man#bridge @66,10, faces left
+		before flute sought: "The bridge is taken. It weighs more than the bridge does." "They know such things at the castle north of CAMPHRIER. Ask there."
+		before flute won: "Only the POKé FLUTE wakes it, they say." "PARFUM PALACE has it. Go north here, and bring money."
+		before snorlax gone: "You have the flute? Then go up to it and play!" "I shall stand here, if I may."
+		then: "I had got used to it, you know." "Now the bridge looks so narrow."
+	person woman_3#river @painter-at-the-river, faces left
+		before weapon stopped: "I paint the river. It will not hold still." "I have used up all my blue."
+		then: "That evening the sky was a red I do not own." "I painted it from memory. Nobody wants to hang it."
+	person fisher#west @fisherman, faces right
+		"The big ones used to hide under the bridge." "When something bigger lay on top, they moved in with me."
+	person old_woman#wool @37,13, faces up
+		"They look at me through the fence as if I had cake." "I do have cake."
+	person woman_2#chateau @painter-at-the-chateau, faces left
+		before kalos champion: "Blue flags, blue river, a white house in between." "All I have to do is not to spill the tea."
+		then: "The nobles asked me to paint you from memory." "Is your nose always there?"
+	person MARILL MARILL#yard @yard-pokemon-left, faces right
+		cry MARILL ; "MARILL rolls to the fence and back."
+	person LILLIPUP LILLIPUP#yard @yard-pokemon-right+0,3, faces left
+		cry LILLIPUP ; "LILLIPUP has dug a hole. It is very proud of it."
+
+	# ---- SERENA and you against TIERNO and TREVOR, before the chateau
+	person TIERNO tierno @tierno, faces right, until river fight done
+		"Left, right, and... oh! There you are!"
+	person TREVOR trevor @trevor, faces left, until river fight done
+		"He wants us to dance in a square. I do not dance."
+	mould two-and-two(HERS, YOURS)
+		scene Two and two YOURS   once, step on @28,9, @28,12, @28,14..@28,17, @28,19, @28,21, if snorlax gone and YOURS chosen
+			TIERNO !
+			TIERNO "{player}! You moved the mountain off the bridge!"
+			you walk to @trevor+1,0
+			you face TREVOR
+			TREVOR faces you
+			TIERNO walks to @trevor+0,1
+			TIERNO faces right
+			SERENA enters from @battle-chateau-door to @trevor+1,1
+			SERENA faces TIERNO
+			SERENA "I heard the flute from inside. I should have liked to see its face."
+			TREVOR "In there they fight for titles. Two against two, sometimes."
+			TIERNO "Then let us try it! TREVOR and me, against you two. I have practised the steps!"
+			SERENA "You and I, {player}? Good. I would rather have you beside me than in front of me."
+			TREVOR "I... I read how this is done."
+			battle TIERNO#route7-YOURS (CORPHISH) & TREVOR#route7-YOURS (FLABEBE, PIKACHU) with SERENA (FLETCHLING, HERS)
+				beaten "We came out on the wrong foot!" & "The book did not say that."
+			heal
+			SERENA "We did not even have to speak. Did you notice?"
+			TIERNO "Two pairs, one beat. That is what I want for my team, all of them together!"
+			TREVOR "The cave behind the chateau goes to the coast. There is a laboratory there, for fossils."
+			SERENA "Then I will see you by the sea. Do not be slow."
+			set river fight done
+			TIERNO leaves by @battle-chateau-door
+			TREVOR leaves by @battle-chateau-door
+			SERENA leaves by @battle-chateau-door
+	use two-and-two(FENNEKIN, chespin)
+	use two-and-two(FROAKIE, fennekin)
+	use two-and-two(CHESPIN, froakie)
+
+	# ---- the painters who fight
+	trainer GEORGIA painter @artist-georgia, faces left, sees 3
+		SMEARGLE
+		meet "Stand still! No, do not. It is better if you move."
+		beaten "The colours have run."
+		talk "SMEARGLE paints with its tail and signs with its foot." "I only hold the easel."
+	trainer MONA & PAOLO painter & painter#paolo @artist-mona & @artist-paolo, faces up, sees 1
+		SMEARGLE & SMEARGLE
+		meet "He paints the left half." & "And she paints the right."
+		beaten "Yours is bigger than mine!" & "It is only nearer."
+		talk "We never look at each other's half." & "That is why we are still married."
+	trainer PIERRE painter#pierre @artist-pierre, faces down, sees 3
+		SMEARGLE
+		meet "Yellow, yellow, purple, and now you. You are standing in my picture!"
+		beaten "I shall paint you as a bush."
+		talk "The yellow flowers smell of honey, the purple ones of nothing." "I paint them all the same."
+
+	# ---- the bushes that shake
+	read @ambush-bush-east
+		"The bush shakes." "Six red legs, and it is quiet again."
+	read @ambush-bush-middle
+		"Something in there is humming." "It smells of honey."
+	read @ambush-bush-west
+		"One of the twigs is looking at you."
+
+	# ---- things
+	item Heal Ball @heal-ball
+	item X Sp Def @x-sp-def
+	item PP Up @pp-up
+	item Tiny Mushroom @tiny-mushroom
+	cut @3,6
+	item Silver Powder @silver-powder
+	reach @silver-powder from @after-the-bridge needs CUT
+	berry Persim @persim-berry
+
+	wild grass: FLABEBE 65, CROAGUNK 50, SMEARGLE 30, VOLBEAT 30, ILLUMISE 30, ROSELIA 30, DUCKLETT 30, SWIRLIX 13, SPRITZEE 13, WINGALE 15, HOPPIP 8, PSYDUCK 8, SPEWPA 6, LEDYBA 6, BURMY 6, COMBEE 6, rare FLOETTE
+	wild water: DUCKLETT 40, PSYDUCK 35, TUBJAW 25

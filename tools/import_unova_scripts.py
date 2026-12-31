@@ -71,7 +71,7 @@ SPECIAL = {'HealParty': 'HealParty', 'SlotMachine': 'SlotMachine', 'CardFlip': '
 CONTRACT_SPECIALS = set('UnovaPC UnovaRadio UnovaTownMap UnovaNameRater UnovaDayCare UnovaMoveReminder UnovaMoveDeleter UnovaMoveTutor UnovaShowMon UnovaHiddenPower UnovaDVChecker '
                         'UnovaHaircut UnovaStatExp UnovaGrotto UnovaGrottoTaken UnovaTime UnovaBadgeCount UnovaHasSpecies UnovaHappiness UnovaQuake UnovaCall UnovaHallOfFame UnovaCredits '
                         'UnovaWeekday GiveOddEgg SlotMachine CardFlip HealParty PlayersHousePC ToggleDecorationsVisibility ToggleMaptileDecorations PhoneHasContact PhoneAskNumber '
-                        'PhoneRegister DescribeDecoration UnovaEvoAdvice UnovaDexCount UnovaRoomForMon UnovaSailHome'.split())
+                        'PhoneRegister DescribeDecoration UnovaEvoAdvice UnovaDexCount UnovaRoomForMon UnovaSailHome UnovaLegend UnovaLegendMet UnovaLegendGone'.split())
 GREET = {'MARTTYPE_STANDARD': 'Text_Mart_HowMayIHelpYou', 'MARTTYPE_BITTER': 'Text_HerbShop_Intro', 'MARTTYPE_BARGAIN': 'Text_BargainShop_Intro', 'MARTTYPE_PHARMACY': 'Text_Pharmacist_Intro',
          'MARTTYPE_BOUTIQUE': 'Text_Boutique_Intro', 'MARTTYPE_MARKET': 'Text_Market_Intro'}
 STAT = {1: 'atk', 3: 'spe', 4: 'spa'}
@@ -93,7 +93,7 @@ ANSWERS = set('checkevent checkflag checkitem checkcode checkmoney checkcoins ch
               'writebyte copybytetovar addvar giveitem verbosegiveitem takeitem givepoke giveegg elevator verticalmenu startbattle hiddengrotto checkjustbattled rematchgift'.split())
 OPS = set('faceplayer face setflag clearflag flagvar setvar addvar copyvar give takeitem givemon giveegg wildbattle hideobj showobj setobjxy openmart changeblock checkmoney removemoney '
           'getpartysize checkcoins takecoins givecoins setdynamicwarp buffer menupush menu prompt hasitem random special goto call return end branch warpcheck warpxy warp trainerbattle msg '
-          'move wait'.split())
+          'move wait setweather'.split())
 
 
 def script_label(label):
@@ -958,6 +958,13 @@ def write_map(N, flow, name, built, m, info):
     return mp, scripts, W
 
 
+def write_room(N, flow, stem):
+    """one of the eight rooms that are ours alone: tools/unova_rooms.py draws them and writes their map files, the scenes are tools/unova_own_legends.py's"""
+    W, head = Writer(N, flow, stem), OrderedDict()
+    OWN.lay_over(stem, load(f'maps/{stem}_map.json'), head, W, scene_var(stem), say)
+    return OrderedDict([*([('__map__', head)] if head else []), *W.scripts.items()]), W.strings
+
+
 def finish(W):
     for n, ops in W.scripts.items():
         if ops is None:
@@ -1067,6 +1074,9 @@ def build(src):
         trades += [(mp['name'], l, t) for l, t in W.trades.items()]
     calls = write_calls(N, flow)
     out[CALLS] = {'scripts': calls.scripts, 'strings': calls.strings}
+    for stem in OWN.LEGENDS.ROOMS:
+        scripts, strings = write_room(N, flow, stem)
+        out[stem] = {'scripts': scripts, 'strings': strings}
     # Crystal's `end` in a called script hands back to the caller, as its `return` does. `return` always does so here; `end` only
     # where the program carries a mark, which the phone and a battle resumed after a reload both lose.
     for f in out.values():
@@ -1259,7 +1269,8 @@ def check(src, before, additions):
     names = [n for n in U.load_maps(src) if os.path.exists(U.data(f'maps/{U.our_stem(n)}_map.json'))]
     index, byid = load('map_index.json'), {}
     maps = {n: load(f'maps/{U.our_stem(n)}_map.json') for n in names}
-    for mp in maps.values(): byid[mp['id']] = mp
+    rooms = {s: load(f'maps/{s}_map.json') for s in OWN.LEGENDS.ROOMS}
+    for mp in [*maps.values(), *rooms.values()]: byid[mp['id']] = mp
     specials = set(CONTRACT_SPECIALS)
     extra = read_file(additions) if additions and os.path.exists(additions) else ''
     trees, listed = load('berry_trees.json'), set(load('scripts/_index.json'))
@@ -1328,7 +1339,7 @@ def check(src, before, additions):
                 if k == 'special':
                     count['special ' + op['name']] += 1
                     if op['name'] not in specials and not re.search(r'\b' + op['name'] + r'\b', extra): miss('special nobody knows', f'{where}: {op["name"]}')
-                if k == 'setvar' and op['var'].startswith('VAR_SCENE_') and op['var'] not in OWN.SCENES and op['var'][10:] not in {m['name'] for m in maps.values()}: miss('scene of a map that is not there', f'{where}: {op["var"]}')
+                if k == 'setvar' and op['var'].startswith('VAR_SCENE_') and op['var'] not in OWN.SCENES and op['var'][10:] not in {m['name'] for m in [*maps.values(), *rooms.values()]}: miss('scene of a map that is not there', f'{where}: {op["var"]}')
                 if k == 'setvar' and op['var'].startswith('VAR_OBJ_GFX') and not N.drawn(op['value']): miss('no picture', op['value'])
                 if k == 'changeblock' and len(op['cells']) != 4: miss('block change without four cells', where)
                 for f in [op.get('flag'), op.get('cond', {}).get('flag')]:
@@ -1357,6 +1368,7 @@ def check(src, before, additions):
                 x, y, sprite = [s.strip() for s in l[12:].split(',')[:3]]
                 gone += sprite in GONE or not (0 <= int(x) < size['width'] and 0 <= int(y) < size['height'])
         speaks = sum(1 for e in mp['bg_events'] if e.get('script') in {script_label(A.std[s]) for s in TILE_STD.values()} and not e.get('facing')) if A.std else 0
+        raw.update(OWN.LEGENDS.ADDED.get(n, {}))
         for what, have, want in (('object_event', len(mp['object_events']), raw['object_event'] - gone), ('coord_event', len(mp['coord_events']), raw['coord_event'] + OWN.TILES.get(n, 0)),
                                  ('warp_event', len(mp['warp_events']), raw['warp_event'])):
             if have != want: miss('count differs from the source', f'{n}: {what} {have}, source {want}')
@@ -1399,8 +1411,16 @@ def check(src, before, additions):
             count['holes for boulders'] += 1
             o = next((o for o in mp['object_events'] if o['local_id'] == b['who']), None)
             if not o or 'BOULDER' not in o['graphics_id'] or b['label'] not in S or b['flag'] != o['flag'] or b['flag'] == '0': miss('hole that does not work', f"{n}: {b['who']}")
+    for stem, mp in rooms.items():
+        if any(e.get('script') for e in mp['object_events'] + mp['bg_events'] + mp['coord_events']): program(stem, mp)
+        for e in mp['object_events']:
+            if not N.drawn(e['graphics_id']): miss('no picture', f"{stem}: {e['local_id']}")
+        for e in mp['warp_events']:
+            if e['dest_map'] not in byid or int(e['dest_warp_id']) >= len(byid[e['dest_map']]['warp_events']): miss('map that is not there', f"{stem}: {e['dest_map']} {e['dest_warp_id']}")
+    for n in [*OWN.LEGENDS.MAPS, *OWN.LEGENDS.ADDED]:
+        if n not in maps and n not in rooms: miss('scene of a map that is not there', n)
     calls = program(CALLS, None)
-    stems = {mp['name'] for mp in maps.values()} | {CALLS}
+    stems = {mp['name'] for mp in maps.values()} | {CALLS} | {s for s in rooms if s in listed}
     for d in ('scripts', 'strings'):
         for f in U.listing(d):
             if f.startswith('Unova') and f[:-5] not in stems: miss('file of no map', f'{d}/{f}')
@@ -1448,7 +1468,7 @@ def main():
     if a.write or not a.check:
         N, out, trees, trades, start = build(a.src)
         n = Counter(op['op'] for f in out.values() for l, ops in f['scripts'].items() if l != '__map__' for op in ops)
-        print(f"{len(out) - 1} maps, {sum(len(f['scripts']) for f in out.values())} labels, {sum(n.values())} ops, {sum(len(f['strings']) for f in out.values())} texts, {len(trees)} trees, {len(trades[0])} trades")
+        print(f"{sum(1 for f in out.values() if 'map' in f)} maps, {sum(len(f['scripts']) for f in out.values())} labels, {sum(n.values())} ops, {sum(len(f['strings']) for f in out.values())} texts, {len(trees)} trees, {len(trades[0])} trades")
         for k, v in sorted(notes.items()): print(f'  note {k}' + (f' (x{v})' if v > 1 else ''))
         wrong = [(k, w, v) for src_ in (A.problems, U.problems) for (k, w), v in sorted(src_.items())]
         for k, w, v in wrong: print(f'  PROBLEM {k}: {w}' + (f' (x{v})' if v > 1 else ''))

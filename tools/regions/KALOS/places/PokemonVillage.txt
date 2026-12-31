@@ -1,0 +1,98 @@
+# Pokémon Village: a meadow for those who have had enough of people
+place Pokémon Village   kind route, ground LAYOUT_KALOS_POKEMON_VILLAGE, music sinnoh_MUS_DPP_FLOAROMA
+	east -> Route 20, offset -34
+	fly @fly-landing
+
+	# ---- WULFRIC, who looks after the peace here
+	person WULFRIC wulfric @wulfric, faces down, until wulfric met
+		"Shh. Slowly. They have to see your hands."
+	scene The friend of the village   once, talk to WULFRIC
+		WULFRIC faces you
+		WULFRIC !
+		WULFRIC "You found the way? By yourself? Hah! Not many do."
+		WULFRIC "Look about you. No houses, no people. Only POKéMON."
+		WULFRIC "Every one of these ran away. From TRAINERs who hit them, or left them out in the snow."
+		WULFRIC "They built all this out of what we threw away. It is not pretty. It is theirs."
+		WULFRIC "I sit here now and then, so that they see one of us can sit still."
+		wait 1
+		FURFROU jumps
+		FURFROU faces you
+		WULFRIC "Hm. Look at that. She has never come so close to a stranger."
+		WULFRIC "You are here for a badge, I suppose. They all fetch me for a badge."
+		WULFRIC "Then I had better go and open up. Come to SNOWBELLE when you have looked about."
+		WULFRIC "And do not catch anybody who does not want to come. They will show you."
+		set wulfric met
+		WULFRIC walks to @wulfric-leaves
+		WULFRIC leaves east
+
+	# ---- who lives here
+	person FURFROU FURFROU @furfrou, faces left
+		before wulfric met: "FURFROU looks at you from the side. Its coat is full of burrs."
+		daily: "FURFROU pushes something over to you with its nose." ; give Leppa Berry
+		then: "FURFROU lets you pull a burr out of its coat."
+	person FLETCHLING FLETCHLING @fletchling, faces down
+		before wulfric met: "FLETCHLING hops two steps back."
+		daily: "FLETCHLING drops something into your hand. It glitters." ; give Stardust
+		then: "FLETCHLING sings three notes. Always the same three."
+	person ZOROARK ZOROARK @29,14, faces down
+		before wulfric met: "It is WULFRIC. No... WULFRIC has no tail."
+		after kalos champion: "For the blink of an eye you look at yourself." "Then ZOROARK grins."
+		then: "ZOROARK looks like a tree today. The tail gives it away."
+	person JIGGLYPUFF JIGGLYPUFF @22,16, wanders 1
+		"JIGGLYPUFF sings the small ones to sleep. Your eyes grow heavy." "You wake up standing. No time has passed. Or has it?"
+	person LOMBRE LOMBRE @22,20, faces up
+		"LOMBRE is washing a tin plate. It has washed it very thin."
+	person SLAKOTH SLAKOTH @34,14, faces left
+		"SLAKOTH lies across the way in. It is the guard." "It has seen you. It will think about it."
+	person DITTO DITTO @37,11, wanders 1
+		"It looks like the small stone beside it." "Now there are two small stones. One of them smiles."
+	person PANCHAM PANCHAM @33,20, faces right
+		before weapon stopped: "PANCHAM holds up a sign, painted with mud. A person, and a line through it."
+		then: "PANCHAM holds up a sign, painted with mud." "A person. The line through it has been wiped away."
+
+	# ---- the bins that shake
+	read @bin-1 "Tin cans, sorted by colour."
+	standing GARBODOR @bin-1+0,1
+		"It has climbed out of its bin to look at you."
+		fight
+			gone: "The bin is only a bin now."
+			ran: "It sits down before its bin again."
+	read @bin-2 "Rags and buttons. On some days, they say, somebody sits here."
+	standing BANETTE @bin-2+0,1, here if Thursday
+		"Something with a zip for a mouth leans on the bin."
+		fight
+			gone: "A single button is left."
+			ran: "It leans there still, like an old doll."
+	read @bin-3
+		daily: "The bin shakes, and out jumps a leaf. Under it lies something good to eat." ; give Honey
+		then: "Potato peel, neatly sorted."
+	read @bin-4
+		daily: "Somebody has put this on top of the bin. It looks as if it were meant for you." ; give Tiny Mushroom
+		then: "Two bent spoons, tied together with a ribbon." "Somebody will make something of that."
+
+	# ---- things
+	hidden Stardust @hidden-pretty-wing
+	item Full Restore @full-restore
+	item Max Ether @max-ether
+	cut @cut-tree
+	item Mind Plate @pixie-plate
+	item TM Psychic @tm29
+
+	# ---- the empty hut
+	stairs @hut-door <-> Hut@mat
+	room Hut   ground LAYOUT_KALOS_POKEMON_VILLAGE_HUT
+		hidden Honey @hidden-honey
+		read @bed "A bed of leaves, a tablecloth and half an umbrella." "Several small ones sleep here, close together."
+		read @boxes "Boxes from the shops of LUMIOSE CITY, nibbled to the right size."
+		read @window "The window is the door of an old oven. It opens very well."
+
+	# ---- over the river: the cave nobody may see before he is CHAMPION of KALOS
+	person ODILE veteran-f @guard, faces down, until kalos champion
+		"Stop. Not one step more. Do you feel it? It feels you, too." "What lives in this cave looks into your head and laughs." "Beat the LEAGUE of KALOS first. DIANTHA herself asked me to stand here."
+	person ODILE veteran-f#after @5,16, faces left, from kalos champion
+		"CHAMPION. DIANTHA wrote to me that you may pass." "I shall wait here. Somebody has to tell the others, if... never mind."
+	door @cave-mouth -> Unknown Dungeon@mouth
+
+	wild grass: GOTHORITA 17, NOCTOWL 17, AMOONGUSS 18, DITTO 13, JIGGLYPUFF 13, ZOROARK 10, GREMLEAF 6, ALPALAINE 6, rare SYLVEON
+	wild water: LOMBRE 60, POLIWHIRL 32, SYRENTIDE 8
+	wild rods: POLIWAG 34, POLIWHIRL 33, BASCULIN 33

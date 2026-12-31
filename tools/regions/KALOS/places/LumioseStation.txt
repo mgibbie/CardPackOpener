@@ -1,0 +1,122 @@
+# The hall of the trains: four gates without a train behind them, until the great day is over. Then the gang in leather, and peace.
+place Lumiose Station   kind building, ground LAYOUT_KALOS_LUMIOSE_STATION, music sinnoh_MUS_DPP_HEARTHOME
+	door @mat -> Lumiose City North Boulevard West@station-door
+	door @train -> Kiloude City Station@train
+	mark timetable @12,13 ; mark clock-stone @13,16
+
+	# ---- the gates
+	shut @8,10, back down, until tmv pass by GASPARD "Halt! The gates open for the fast train only, and the fast train wants a TMV PASS." "Nobody has one yet. I have not got one either."
+	shut @10,10, back down, until tmv pass by GASPARD "This gate, that gate, they are all the same gate, only further to the right." "Without a TMV PASS, none."
+	shut @17,10, back down, until tmv pass by FIRMIN "Closed on this side as well. I say it a little more kindly than GASPARD, but closed is closed." "It wants a TMV PASS."
+	shut @19,10, back down, until tmv pass by FIRMIN "The fourth gate. Most people try it last. It is just as shut, without a TMV PASS."
+	person GASPARD policeman#gates @gatekeeper, faces right
+		before kalos champion: "The fast line to KILOUDE is finished. The engine is polished every morning." "It is to be opened by the next CHAMPION of KALOS, and there is none yet."
+		before tmv pass: "They say the first pass is already printed, and that there is a name on it." "I am not allowed to say whose. I am looking at you very hard."
+		then: "Pass in order, gate open, have a good journey." "I have been waiting years to say that."
+	person FIRMIN policeman#east-gates @20,11, faces down
+		before tmv pass: "GASPARD has the left gates and I have the right ones." "So far it has been a very even match. Nil to nil."
+		then: "Four have gone through GASPARD's side today, and six through mine." "I am not saying anything. I am only counting."
+	person HONORE sinnoh_worker#platform @conductor, faces down
+		"All aboard for KILOUDE! There is no stop in between, there is only scenery." "The line ends there because the builders liked it so much."
+
+	# ---- SINA, DEXIO and the pass
+	scene The first pass   once, on enter by @mat, after parade over, until tmv pass
+		SYCAMORE appears at @sycamore
+		SINA appears at @sina
+		DEXIO appears at @dexio
+		you walk to @player-stop
+		SYCAMORE faces you
+		SINA faces you
+		DEXIO faces you
+		SYCAMORE "There is our CHAMPION! Have you slept? You have not slept. Nobody has."
+		SYCAMORE "I have a train to show you and two people who carry my things."
+		SINA "Give us your POKéDEX for a moment. It will not hurt it."
+		sound ui_select
+		wait 1
+		sound item_get
+		SINA "There! It has the NATIONAL POKéDEX in it now. Every POKéMON there is has its page, wherever it comes from."
+		DEXIO "And this is a TMV PASS. It opens those four gates."
+		sound item_get
+		"You put the TMV PASS away."
+		DEXIO "The train goes to KILOUDE, in the south. An old town, a warm one, and people who fight for the pleasure of it."
+		SYCAMORE "Your friend SERENA took the first train this morning. She did not say why. She said: tell {player} nothing."
+		SYCAMORE "So I have told you nothing!"
+		set tmv pass
+		SYCAMORE leaves by @mat
+		SINA stays
+		DEXIO stays
+	person SINA sina#station @sina, faces down, from scene The first pass
+		before absolite given: "The PROFESSOR has gone to buy a ticket. He is the only one who still needs one."
+		before case five closed: "DEXIO and I write down who rides, for the laboratory." "So far: one CHAMPION, eleven grandmothers and a SKIDDO."
+		then: "The gang helped me up the steps with my cases. I had not even asked."
+	person DEXIO dexio#station @dexio, faces down, from scene The first pass
+		before absolite given: "KILOUDE has a BATTLE MAISON. Four sisters run it." "I lost to the youngest. SINA took a photograph."
+		then: "Do you still know our game on ROUTE 4? I have practised since." "I have practised losing, says SINA."
+
+	# ---- case three: the LUMIOSE GANG
+	trainer NIX punk-guy#station @nix, faces right, sees 1, here if third case told and not (fifth case told and not case five closed)
+		DRUDDIGON, KROOKODILE
+		meet "This corner is ours! So is the bench! So is the draught!"
+		beaten "All right. The draught is for everybody."
+		talk:
+			if case five closed: "XEROSIC told us that somebody was asleep and must not be woken. That was even true." "Next time I ask who." ; end
+			if case three closed: "I carry bags now. Heavy ones. An old lady said I had honest arms." ; end
+			"SEDNA decides. SEDNA always decides. Go and talk to her."
+	trainer ERIS punk-girl#station @eris, faces left, here if third case told and not (fifth case told and not case five closed)
+		PANGORO, BOUFFALANT
+		meet "What are you looking at? Nobody looks at us. That is the rule. It took us a long time to get it."
+		beaten "You looked at us the whole time."
+		talk:
+			if case five closed: "EMMA wrote us a card. We have hung it over the bench. It has a sock on it." ; end
+			if case three closed: "The bakery gives us yesterday's bread. We did not even growl." ; end
+			"We take nothing. We only shout. Then they put something down themselves."
+	person SEDNA punk-girl#head @sedna, faces down, here if third case told and not (fifth case told and not case five closed)
+		before case three closed: "First my two. Then me. There is an order in everything."
+		before case five closed: "Soup on Fridays, at the bureau. The man with the coat cannot cook." "We go all the same."
+		then: "She was in that suit, a step away from us, and we stood guard before the door." "I shall not forget that. She already has. That is EMMA."
+	scene Bread from yesterday   once, talk to SEDNA, if third case told and NIX#station beaten and ERIS#station beaten and not case three closed
+		SEDNA "You have been through NIX and ERIS. Then you must be from the bureau. Or you want our bench."
+		SEDNA "Listen. We are three, and we have nobody. When we are loud, at least we are there."
+		SEDNA "MANDIBUZZ! Show the guest out!"
+		battle SEDNA#station (MANDIBUZZ)
+			beaten "Then you are the loudest now."
+		EMMA enters from @mat to @emma
+		EMMA "SEDNA! Stop it! That is a friend of mine!"
+		SEDNA !
+		SEDNA faces EMMA
+		SEDNA "EMMA? You have washed your face."
+		EMMA "I have a drawer. And a bed. LOOKER took me in, and MIMI too, just so. He asked nothing."
+		SEDNA "Everybody asks something."
+		EMMA "He does not. He burns the soup and he asks nothing. Come and eat some of it."
+		SEDNA ...
+		SEDNA "Is there bread with it?"
+		EMMA "From yesterday. As in the old days."
+		SEDNA faces you
+		SEDNA "Tell your detective that the station is quiet from today. We will see to it ourselves."
+		SEDNA "And we are still a GANG. Just so you know."
+		set case three closed
+		EMMA leaves by @mat
+
+	# ---- travellers
+	person EUGENIE old_woman#bench @5,18, faces up
+		before weapon stopped: "I come every afternoon and sit before the gates." "My husband built the rails. He says they sing when a train comes. I am waiting to hear it."
+		before tmv pass: "The night the sky was white, the rails sang. It was not a train." "I would like it to be a train next time."
+		then: "They sing! He was right. It is a low note, and then the bell."
+	person tourist-m#hall @10,15, faces down
+		before broadcast heard: "I have a ticket to KILOUDE from the year the line was planned." "The man says it is still good. They only have to let the train go."
+		before weapon stopped: "Everybody wanted a train, the evening he spoke. Any train. There was none." "So we sat here together. Somebody had cards."
+		before tmv pass: "The one with the cards still comes every evening." "We have never learned his name."
+		then: "I went and came back in one day. The seats turn round!"
+	person child-m#hall @16,14, faces left
+		before tmv pass: "Four gates, and I fit under every one of them." "The man in the cap says: do not even think it."
+		before case three closed: "I know a boy who has seen the train twice. I have seen it four times."
+		then: "The big one with the spikes lifted me up, so that I could see the engine." "He made the noise of it too."
+	person worker_f#hall @25,13, faces down
+		before third case told: "I sweep the hall from left to right. When I am done, it is evening on the left."
+		before case three closed: "I do not sweep over there. They have asked me not to, very loudly."
+		then: "They used to shout when I came with the broom." "Last week one of them held the dustpan. I have put a pair of boots by for him."
+	read @timetable
+		before tmv pass: "DEPARTURES." "KILOUDE: soon." "Somebody has written below it: how soon?"
+		then: "DEPARTURES." "KILOUDE: when you are ready."
+	read @clock-stone
+		"The station clock. It has four faces, and they all agree." "The plate says that this took eleven years."

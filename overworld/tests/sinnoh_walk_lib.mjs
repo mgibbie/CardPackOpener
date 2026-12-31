@@ -31,6 +31,7 @@ const JUMP = { 0x38: 'right', 0x39: 'left', 0x3A: 'up', 0x3B: 'down' }, CORNER =
 const hops = (b, d) => JUMP[b] === d || !!CORNER[b] && (d === 'down' || d === CORNER[b]);
 const STAIR = { 0xE8: ['right', 1], 0xE9: ['left', 1], 0xEA: ['right', -1], 0xEB: ['left', -1] };   // (engine.js MB_STAIRS)
 const COUNTER = 0x80;
+const SLIDE = b => ({ 0x44: 'right', 0x45: 'left', 0x46: 'up', 0x47: 'down' })[b];   // (forced_moves.js, the kind that carries you its own way)
 const ICE = m => m.layout.game === 'firered' ? 0x23 : 0x20;   // (forced_moves.js)
 const water = b => b >= 0x10 && b <= 0x1B;
 const CUTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/cut_blocks.json'), 'utf8')).maps || {}; } catch { return {}; } })();   // the trees that are blocks of the map (CRYSTAL's and UNOVA's)
@@ -228,8 +229,8 @@ function feetShim() {
 		} finally { key('keyup', 'shift'); }
 	};
 	/** Where someone stands now: by the script they run, or their number on the map. */
-	F.find = who => { const n = ow().npcs.list.find(n => !n.hidden && (typeof who === 'number' ? +n.ev?.local_id === who || n.localId === who : new RegExp(who).test(n.ev?.script || ''))); return n ? [n.tx, n.ty] : null; };
-	F.talk = async (d, opts) => { await F.turn(d); const g = ow(); await tap('z', 2); if (!busy() && !g.dialog.blocking) return { says: [], menus: [], battles: [], silent: true }; return F.settle(opts || {}); };
+	F.find = who => { const n = [...ow().npcs.list, ...ow().trainers.list, ...ow().items.scriptedBalls()].find(n => !n.hidden && (typeof who === 'number' ? +n.ev?.local_id === who || n.localId === who : new RegExp(who).test(n.ev?.script || ''))); return n ? [n.tx, n.ty] : null; };
+	F.talk = async (d, opts) => { const g = ow(), was = [g.player.tx, g.player.ty].join(); await F.turn(d); for (let i = 0; i < 40 && g.player.moving; i++) await frame(1); if ([g.player.tx, g.player.ty].join() !== was) return { says: [], menus: [], battles: [], silent: true, onto: true }; await tap('z', 2); if (!busy() && !g.dialog.blocking) return { says: [], menus: [], battles: [], silent: true }; return F.settle(opts || {}); };
 	/** On the bike, or off it: the bike key. -> whether it is as asked */
 	F.ride = async on => { const p = ow().player; if (!!p.biking !== on) { await tap('v', 4); } return !!p.biking === on; };
 	F.press = async (k, opts) => { await tap(k, 2); return F.settle(opts || {}); };
@@ -253,9 +254,10 @@ export async function startGame({ port, party, story, bag = {}, at, region = 'jo
 	await page.evaluateOnNewDocument(clockShim);
 	await page.evaluateOnNewDocument((st, party, story, region, at, saved) => {
 		if (localStorage.getItem('magepunk_mp_token_v1')) return;
-		if (saved) { for (const [k, v] of Object.entries(saved)) localStorage.setItem(k, v); return; }
+		if (saved) { for (const [k, v] of Object.entries(saved)) localStorage.setItem(k, v); if (saved.magepunk_mp_token_v1) return; }
 		const set = (k, v) => localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
-		set('magepunk_mp_token_v1', 'walker-token'); set('magepunk_mp_state_v1', st); set('magepunk_party_v1', party); set('magepunk_region', region);
+		set('magepunk_mp_token_v1', 'walker-token'); set('magepunk_mp_state_v1', st); if (saved) return;   // (a save kept without its sign-in)
+		set('magepunk_party_v1', party); set('magepunk_region', region);
 		set('magepunk_settings', { textSpeed: 'instant', battleAnim: 'off' }); set('magepunk_story', story); set('magepunk_pos_v1', at);
 	}, STATE, party, story, region, at, saved);
 	const up = async url => {
@@ -289,7 +291,8 @@ export class Walker {
 	feet(name, ...args) { return this.page.evaluate((n, a) => window.__feet[n](...a), name, args); }
 	async state() {
 		const s = await this.feet('state', this.region);
-		if (s.sign !== this.sign) { if (this.sign) { const [a, b] = [this.sign, s.sign].map(t => { const [v, f, n] = JSON.parse(t); return new Set([...v.map(x => x.join('=')), ...f, 'badges ' + n]); }); this.log('  now: ' + [...b].filter(x => !a.has(x)).concat([...a].filter(x => !b.has(x)).map(x => '-' + x)).join(' ').slice(0, 300)); } this.sign = s.sign; this.snaps.clear(); this.shut.clear(); }
+		if (s.sign !== this.sign) { if (this.sign) { const [a, b] = [this.sign, s.sign].map(t => { const [v, f, n] = JSON.parse(t); return new Set([...v.map(x => x.join('=')), ...f, 'badges ' + n]); }); this.log('  now: ' + [...b].filter(x => !a.has(x)).concat([...a].filter(x => !b.has(x)).map(x => '-' + x)).join(' ').slice(0, 300)); } const kept = t => (t || '').replace(/"FLAG_TEMP_[^"]*",?/g, ''), moved = kept(s.sign) !== kept(this.sign);   // (who stands where on THIS map, forgotten as one leaves it, opens no shut way)
+			this.sign = s.sign; if (moved) { this.snaps.clear(); this.shut.clear(); } else this.snaps.delete(s.map); }
 		this.stats.maps.add(s.map);
 		return this.at = s;
 	}
@@ -405,6 +408,12 @@ export class Walker {
 					}
 					if (!n[0] && n[2] !== 'cut' && !wps.some(w => w.x === nx && w.y === ny && !w.inert)) continue;   // (a tree that is a block of the map is a wall till it is cut)
 					if (d === 'up' && n[1] === 0xD0 && !this.at.bike) continue;   // (a slope only a bike gets up)
+					if (SLIDE(n[1]) && !s && !n[2]) {   // a slide, a rope, a rail: it carries you to where it ends
+						let ex = nx, ey = ny, q = n, k = 0;
+						while (q && SLIDE(q[1]) && k++ < 99) { const [sx, sy] = DIR[SLIDE(q[1])], o = this.cell(m, ex + sx, ey + sy); if (!o || !o[0] || o[2] || o[3]) break; ex += sx; ey += sy; q = o; }
+						if (ex !== x || ey !== y) land(d, ex, ey, { slide: true });
+						continue;
+					}
 					land(d, nx, ny, { s: s && wet, ...(n[2] ? { use: n[2] } : {}) }, n[2] ? 6 : 1);
 				}
 			}
@@ -438,7 +447,7 @@ export class Walker {
 			if (!way) return end(false, 'no way');
 			const cut = way.findIndex(x => x.leaves), leg = cut < 0 ? way : way.slice(0, cut + 1);
 			const r = await this.feet('go', leg); this.stats.steps += r.took; this.note(r.log);
-			if (leg.some(x => x.rolls) || (leg.some(x => x.leaves || x.door) && (await this.feet('settle').then(l => { this.note(l); return this.feet('where'); })).map === s.map)) this.snaps.delete(s.map);   // (a door may lead back into this very map, laid anew)
+			if (leg.some(x => x.rolls) || (leg.some(x => x.leaves || x.door) && (await this.feet('settle', settle).then(l => { this.note(l); return this.feet('where'); })).map === s.map)) this.snaps.delete(s.map);   // (a door may lead back into this very map, laid anew)
 			if (r.stop === 'done' || r.stop === 'map') continue;
 			const meant = leg[Math.min(r.stop === 'refused' ? r.took : Math.max(0, r.took - 1), leg.length - 1)];
 			if (r.stop === 'refused') {
@@ -519,6 +528,11 @@ export class Walker {
 			const d = Object.keys(DIR).find(k => Math.sign(now[0] - p.x) === DIR[k][0] && Math.sign(now[1] - p.y) === DIR[k][1]);
 			const l = await this.feet('talk', d, settle); this.note(l);
 			if (l.stuck) throw new Error('stuck: ' + JSON.stringify(l.stuck));
+			if (l.onto) {   // (a beaten trainer stands in nobody's way: to turn to one is to step onto them. So come up to them in a line, facing them)
+				for (const [i, j] of Object.values(DIR)) if ((await this.to({ map, x: now[0] - 2 * i, y: now[1] - 2 * j }, opts)).ok && (await this.to({ map, x: now[0] - i, y: now[1] - j }, opts)).ok && DIR[this.at.facing]?.join() === [i, j].join()) break;
+			}
+			// (from the water nobody on the shore answers: they stand higher. So speak to them from the land)
+			if (l.silent && p.surf) for (const [i, j] of Object.values(DIR)) { const c = this.cell(loadMap(map), now[0] - i, now[1] - j); if (!c?.[0] || water(c[1]) || !(await this.to({ map, x: now[0] - i, y: now[1] - j }, opts)).ok) continue; const l = await this.feet('talk', Object.keys(DIR).find(k => DIR[k][0] === i && DIR[k][1] === j), settle); this.note(l); if (l.silent) continue; await this.state(); return { ok: true, why: 'talked', said: l.says, log: l }; }
 			if (l.silent) { await this.feet('frame', 10); continue; }
 			await this.state(); return { ok: true, why: 'talked', said: l.says, log: l };
 		}

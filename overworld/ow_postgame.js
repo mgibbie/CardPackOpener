@@ -3,11 +3,12 @@ import * as Badges from './badges.js';
 import { GYM_LINE } from './blockers.js';
 import { SHARED_REGIONS, johKantoOpen } from './johkanto_gate.js';
 import * as Story from './events.js';
-import { battle } from './ow_core.js';
+import { battle, world } from './ow_core.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { SINNOH_ROSTER } from './ow_sinnoh.js';
+import { UNOVA_THIRTEEN, openHints, unovaLegendsCaught } from './ow_unova_legends.js';
 import * as Dex from './pokedex.js';
-import * as Fly from './flydata.js';
+import { EXTRA_REGIONS } from './regions_extra.js';
 
 // ---------- the postgame arc, as guidance ----------
 // The content exists (JohKanto's 8 gyms, the Mt Silver league, SINNOH, then the legendaries); this is the layer that TELLS the player so. Lives here rather
@@ -18,7 +19,7 @@ const JOHKANTO_GYMS = GYM_LINE.JOHKANTO;
 const nextJohkanto = () => JOHKANTO_GYMS.find(([, , badge]) => !Badges.has('JOHKANTO', badge));
 // every legendary the game holds: the placed ones (a map may hold several: an array) and SINNOH's, met by its scripts
 export function legendRoster() {
-	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER])];
+	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER, ...UNOVA_THIRTEEN.map(e => e.species)])];
 }
 export function legendStats() {
 	const species = legendRoster();
@@ -27,8 +28,8 @@ export function legendStats() {
 // one uncaught legend's lair, as a rumor: only one that is standing there now (its gate open, and not already beaten)
 function legendRumor() {
 	const entry = Object.entries(LEGENDARY_ENCOUNTERS).flatMap(([map, v]) => [v].flat().map(e => [map, e]))
-		.find(([, e]) => !Dex.isCaught(e.species) && !Story.getFlag(e.flag) && (!e.requires || e.requires()));
-	if (!entry) return null;
+		.find(([, e]) => !e.home && !Dex.isCaught(e.species) && !Story.getFlag(e.flag) && (!e.requires || e.requires()));
+	if (!entry) return openHints()[0] || null;
 	const pretty = entry[0].replace(/^MAP_(JOHKANTO_)?/, '').replace(/_/g, ' ');
 	return `Rumor places ${(battle.data?.species?.[entry[1].species]?.name || entry[1].species).toUpperCase()} in ${pretty}.`;
 }
@@ -61,19 +62,36 @@ export function postgameObjective() {
 		if (!Story.getFlag('sinnoh_starter_given')) return 'RED has fallen. A new land is open: any FERRY now sails to SANDGEM TOWN in SINNOH, where PROF. ROWAN is expecting you.';
 		return sn >= 8 ? 'All 8 SINNOH badges! The SINNOH POKeMON LEAGUE waits beyond Victory Road.' : `SINNOH awaits: ${8 - sn} of its GYMS remain.`;
 	}
-	// UNOVA opens on SINNOH's, once its row says so (regions_extra.json), and is next
-	if (Badges.isExtraRegion('UNOVA') && Fly.FLY.unova && !Badges.isChampion('UNOVA')) {
-		const un = Badges.count('UNOVA');
-		if (!Story.getFlag('UNOVA_BEGUN')) return `A new land is open: from VERMILION HARBOR the S.S. ANNE now sails to HUMILAU CITY in UNOVA. ${huntLine()}`;   // (the hunt goes on until you sail)
-		if (un >= 8) return 'All 8 UNOVA badges! The UNOVA POKeMON LEAGUE waits beyond Victory Road.';
-		return un || Story.getFlag('EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM') ? `UNOVA awaits: ${8 - un} of its GYMS remain.` : 'You are ashore in UNOVA. MARLON, who runs the GYM in HUMILAU CITY, lives by the water: call at the house.';
+	// the regions past it (regions_extra.json) open on SINNOH's, and are played in any order: the one you are in comes first,
+	// then one you have begun, then the ones the S.S. ANNE would take you to. (The hunt goes on until you sail.)
+	const open = landsAhead(), here = world.current?.name || '';
+	const on = open.filter(begun).sort((a, b) => here.startsWith(b.stem) - here.startsWith(a.stem))[0];
+	if (on) return landLine(on);
+	if (open.length) {
+		const to = open.map(r => `${townOf(r)} in ${r.region}`);
+		return `${to.length > 1 ? 'New lands are' : 'A new land is'} open: from VERMILION HARBOR the S.S. ANNE now sails to ${to.length > 1 ? `${to.slice(0, -1).join(', ')} and ${to.at(-1)}` : to[0]}. ${huntLine()}`;
 	}
 	return huntLine() || 'Every League is won and every legend is caught. The world is yours to wander.';
+}
+// ---------- the regions past SINNOH ----------
+const begun = r => Story.getFlag(r.region + '_BEGUN');
+const landsAhead = () => EXTRA_REGIONS.filter(r => r.open && r.arrive && Badges.isChampion(r.after || 'SINNOH') && !Badges.isChampion(r.region));
+const townOf = r => r.arrive.label.replace(/\s*\(.*\)$/, '').toUpperCase();
+/** Where the one you are in points: its first errands, its GYMS one by one, its League. */
+function landLine(r) {
+	const list = Badges.list(r.region), left = list.filter(b => !b.earned).length;
+	if (!left) return `All ${list.length} ${r.region} badges! The ${r.region} POKeMON LEAGUE waits beyond Victory Road.`;
+	const errand = left === list.length && (r.first || []).find(e => !Story.getFlag(e.until));
+	if (errand) return errand.text;
+	const up = r.badges[list.findIndex(b => !b.earned)];
+	return `${r.region} awaits: ${left} of its GYMS remain.${up.town ? ` Next: ${up.leader.toUpperCase()}, ${up.town.toUpperCase()}.` : ''}`;
 }
 // the legendaries still out there, and where one is ('' once all are caught)
 function huntLine() {
 	const { caught, total } = legendStats();
-	return caught >= total ? '' : `HOOPA's rings are open! ${total - caught} legendary POKeMON still hide in the deep places (${caught}/${total}). ${legendRumor() || ''}`;
+	if (caught >= total) return '';
+	const own = Story.getFlag('UNOVA_BEGUN') && openHints()[0];   // (UNOVA's are met there, each its own way)
+	return `${total - caught} legendary POKeMON are still out there, in HOOPA's rings and in UNOVA (${caught}/${total}). ${own || legendRumor() || ''}`;
 }
 // quest-log rows for the same arc (appended to the region log by drawQuest)
 export function postgameLog() {
@@ -85,7 +103,17 @@ export function postgameLog() {
 		state: Badges.has('JOHKANTO', row[2]) ? 'done' : (row === next ? 'current' : 'locked'),
 	}));
 	rows.push({ label: 'RED — MT SILVER', state: Story.getFlag('beat_red') ? 'done' : (jk >= 8 ? 'current' : 'locked') });
+	// a row for each region past SINNOH that is open, whichever you take first
+	if (Badges.isChampion('SINNOH')) for (const r of EXTRA_REGIONS.filter(e => e.open)) {
+		const won = Badges.isChampion(r.region), n = Badges.count(r.region), of = Badges.list(r.region).length;
+		rows.push({ label: won ? `${r.region}: CHAMPION` : begun(r) ? `${r.region}: ${n}/${of} BADGES` : `${r.region}: S.S. ANNE, VERMILION HARBOR`, state: won ? 'done' : 'current', past: true });
+	}
 	const { caught, total } = legendStats();
-	rows.push({ label: `LEGENDS — ${caught}/${total}`, state: caught >= total ? 'done' : (Badges.isChampion('SINNOH') ? 'current' : 'locked') });
+	rows.push({ label: `LEGENDS — ${caught}/${total}`, state: caught >= total ? 'done' : (Badges.isChampion('SINNOH') ? 'current' : 'locked'), past: Badges.isChampion('SINNOH') });
+	if (Story.getFlag('UNOVA_BEGUN')) {
+		const n = unovaLegendsCaught();
+		rows.push({ label: `LEGENDS OF UNOVA — ${n}/13`, state: n >= 13 ? 'done' : 'current', past: true });
+		for (const label of openHints().slice(0, 4)) rows.push({ label, state: 'current', past: true });
+	}
 	return rows;
 }

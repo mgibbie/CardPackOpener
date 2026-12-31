@@ -2,13 +2,14 @@
 //
 // `st.stage` holds a place for everybody of the map, `st.you` the player's. You may start a scene from different
 // tiles: it is written once without knowing yours, and once for each tile as soon as a walk depends on it.
-import { Cursor, refuse } from './grammar.mjs';
+import { Cursor, refuse, walkBlocks } from './grammar.mjs';
 import { BACK, STEP, k } from './ground.mjs';
 import { classOf, newRow, readTeam, saveTeam } from './forms.mjs';
 import { falls, needs } from './features.mjs';
 import { key, norm, stem } from './names.mjs';
 import { Play, copy, fresh, named, word } from './play.mjs';
 import { TRUE, both, flagIs, not, readCond, startOf, together } from './states.mjs';
+import { readTarget } from './units.mjs';
 import { SIDES, entrances } from './ways.mjs';
 
 const DIRS = ['up', 'down', 'left', 'right'];
@@ -31,6 +32,7 @@ export function openScenes(ctx, u) {
 			if (c.sym(',')) continue;
 			if (c.eat('step on')) {
 				s.step = u.tiles(s.node, c.spot());
+				while (c.sym(',')) { if (!c.kind('spot')) break; s.step.push(...u.tiles(s.node, c.spot())); }
 				for (const [x, y] of s.step) if (!u.ground.open(x, y)) refuse(s.node, 'G1', `nobody can step on (${x},${y}); the tile is closed`);
 			} else if (c.eat('on enter')) {
 				s.enter = true;
@@ -47,6 +49,18 @@ export function openScenes(ctx, u) {
 		s.ready = true;
 	});
 }
+/** Where a `warp to` of the region puts you down in `u`: by a talk or a lift (those are compiled), or by a scene (those come one after the other). */
+function carried(ctx, u) {
+	if (!ctx.carried) {
+		const all = ctx.carried = ctx.units.flatMap(o => (o.warpsTo || []).map(t => [t.unit, t.x, t.y]));
+		for (const o of ctx.units) for (const s of o.scenes) walkBlocks(s.node.kids, n => {
+			const c = new Cursor(n); if (!c.eat('warp to')) return;
+			// what is wrong with the line is said when the scene it stands in is written
+			try { const t = readTarget(ctx, o, c); if (t.unit && t.spot) all.push([t.unit, ...t.unit.at(n, t.spot)]); } catch (e) { if (!e.code) throw e; }
+		});
+	}
+	return ctx.carried.filter(t => t[0] === u && u.ground.open(t[1], t[2])).map(([, x, y]) => ({ x, y }));
+}
 /** The tiles you can be on when it starts. */
 function startsOf(ctx, u, s) {
 	if (s.step) return s.step;
@@ -54,7 +68,7 @@ function startsOf(ctx, u, s) {
 		const { x, y } = s.talk, g = u.ground;
 		return Object.values(STEP).map(([a, b]) => (g.at(x + a, y + b) === 0x80 ? [x + 2 * a, y + 2 * b] : [x + a, y + b])).filter(([a, b]) => g.open(a, b));
 	}
-	const all = entrances(ctx, u).filter(e => !s.by || (typeof s.by === 'string' ? e.side === s.by : e.x === s.by[0] && e.y === s.by[1]));
+	const all = [...entrances(ctx, u), ...(s.by ? [] : carried(ctx, u))].filter(e => !s.by || (typeof s.by === 'string' ? e.side === s.by : e.x === s.by[0] && e.y === s.by[1]));
 	if (!all.length) refuse(s.node, 'O5', 'this can never happen: no way comes in there');
 	return [...new Map(all.map(e => [k(e.x, e.y), [e.x, e.y]])).values()];
 }
@@ -218,7 +232,11 @@ function deeds(stage) {
 		saveTeam(ctx, { id, name: a.name }, classOf(ctx, a.r.who || { said: '', picture: '' }, n), readTeam(ctx, c, n)); c.need(')'); return id;
 	}
 	function battle(play, n, c, answers, st, rest) {
-		if (c.eat('wild')) { const id = c.of(ctx.T.species, 'W2'); let noCatch = false, boss = false; while (c.sym(',')) if (c.eat('no catching')) { needs(ctx, c, 'noCatch'); noCatch = true; } else if (c.eat('boss')) boss = true; else c.unknown(); c.done(); return play.wildFight(n, id, answers, st, rest, { noCatch, boss }); }
+		if (c.eat('wild')) { const id = c.of(ctx.T.species, 'W2'); let noCatch = false, boss = false; while (c.sym(',')) if (c.eat('no catching')) { needs(ctx, c, 'noCatch'); noCatch = true; } else if (c.eat('boss')) boss = true; else c.unknown(); c.done();
+			// a scene that starts again does not repeat this fight either: it goes on where the fight ended
+			const keep = play.oneByOne ? { gone: play.own(n, 'WON', [id]), caught: answers.some(a => word(a) === 'caught') ? play.own(n, 'CAUGHT', [id]) : null } : null;
+			return play.wildFight(n, id, answers, st, rest, { noCatch, boss, keep });
+		}
 		const teams = [], b = play.b;
 		do {
 			const a = person(n, c, st) || refuse(n, 'W10', `nobody called ${c.words()} here; add a person or a cast line`); stage.here(n, a); if (c.kind('tag')) c.i++;
@@ -334,16 +352,19 @@ function curtain(stage, node, st, how) {
 function write(ctx, u, s, base, texts, at) {
 	const stage = new Stage(ctx, u, s), ends = [], done = `${base}_Done`, later = `${base}_Later`, out = `${base}_Out`, people = { op: 'call', label: `${u.stem}_EventScript_People` };
 	const used = new Set(), enter = ctx.N.tempVar('ENTER');
+	const waits = new Set(); let forNow = false; walkBlocks(s.node.kids, n => { if (word(n) === 'end' && n.toks.length > 1) forNow = true; });
 	const marks = () => (s.every ? [] : [{ op: 'setflag', flag: s.flag }, ...(s.step ? [{ op: 'setvar', var: s.var, value: 1 }] : [])]);
 	const play = new Play(ctx, u, base, s.words, {
 		texts, guard: !s.every, oneByOne: !s.every, stageDeed: deeds(stage),
 		close(node, st, how) { if (how === 'now' && !s.every) this.kept(node, st); curtain(stage, node, st, how); ends.push({ how, from: at, you: st.you && !st.you.lost ? [st.you.x, st.you.y] : null, flags: new Map(st.flags) }); const l = how === 'now' ? later : done; used.add(l); this.b.goto(l); },
+		// "until E", and here E is set: it will not be played again, so from here on it counts as seen
+		seal(flag) { if (!forNow && waits.has(flag)) this.b.emit(...marks()); },
 		leaving() { this.b.emit(...marks()); }, leaves: s.every ? [] : [[s.flag, true]],
 	});
 	const b = play.b, st = fresh({ you: at && { x: at[0], y: at[1] } });
 	if (s.enter) b.emit({ op: 'setvar', var: enter, value: 0 });
 	if (!s.talk) { const n = b.ops.length; if (!s.every) b.test(flagIs(s.flag, false), out); b.test(s.cond, out); if (b.ops.length > n || b.label !== base) used.add(out); }
-	play.learn(st, s.cond); for (const [f, on] of st.flags) if (!on) st.unless.add(f);
+	play.learn(st, s.cond); for (const [f, on] of st.flags) if (!on) { st.unless.add(f); waits.add(f); }
 	stage.open(st);
 	if (!s.node.kids.length) refuse(s.node, 'P4', 'nothing happens in this scene');
 	const e = play.list(s.node.kids, st, false); if (e) play.finish(s.node.kids.at(-1), e);

@@ -20,6 +20,8 @@ import * as Quest from './quest.js';
 import { rivalFlag } from './rivals.js';
 import { safeLoad, safeSave } from './safestore.js';
 import { healedFirst } from './sinnoh_partners.js';
+import { oldMeeting } from './ow_unova_legends.js';
+import { skyAfter } from './ow_weather.js';
 import { towerOutcome } from './trainer_tower.js';
 import { isTabPaused } from './tab_lock.js';
 
@@ -124,9 +126,12 @@ function resumeEndHandler(end, savedMap) {
 			hud.textContent = `${battle.lastCaught.name} ${where === 'party' ? 'joined the party!' : 'was sent to the box'}`;
 			offerNickname(battle.lastCaught);
 			Story.setFlag(end.flag);
+			skyAfter(end);
 			syncOverworldAchievements();
 		} else if (result === 'victory') {
 			Story.setFlag(end.flag);
+			if (end.ko) Story.setFlag(end.ko);
+			skyAfter(end);
 			legendFaintedNotice(end);
 			evolution.check(S.party, battle.data);
 		} else if (result === 'defeat') {
@@ -143,6 +148,7 @@ function resumeEndHandler(end, savedMap) {
 		const talker = end.obj != null && end.map === world.current?.name ? npcById(end.obj) : null;
 		if (talker) S.lastTalkedNpc = talker;
 		if (!staticBattleOutcome(result, end.legendFlag || null)) return;
+		const old = oldMeeting(end); if (old) Story.setFlag(old.old);
 		if (cutscene.blocking || !end.frames || end.map !== world.current?.name) { saveParty(S.party); return; }
 		const ok = goOn(S.mapScripts, end, cutsceneCtx(talker, end.frames[0].label));
 		if (!ok) saveParty(S.party);
@@ -269,7 +275,7 @@ export function resumeSavedBattle() {
 		: S.party;
 	if (snap.isTrainer) battle.startTrainer(side, snap.foes, snap.info, onEnd, { restore: snap });
 	else battle.start(side, snap.foe.speciesId, snap.foe.level, onEnd, null,
-		{ restore: snap, partner: snap.partner || null, safari: snap.safari && safari.on ? safari : null, noCatch: snap.noCatch, noRun: snap.noRun });
+		{ restore: snap, partner: snap.partner || null, safari: snap.safari && safari.on ? safari : null, noCatch: snap.noCatch, noRun: snap.noRun, roamer: snap.roamer });
 	hud.textContent = 'Resuming the battle...';
 	return true;
 }

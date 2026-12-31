@@ -1,0 +1,150 @@
+# The old town that shrank inside its walls: a fountain, a hotel, CASSIUS and his boxes, and the lane to the empty castle.
+place Camphrier Town   kind town, ground LAYOUT_KALOS_CAMPHRIER_TOWN
+	fly @fly-landing
+	east -> Route 5, offset -10
+	west -> Route 7, offset 16
+	north -> Shabboneau Castle, offset 8
+	door @cassiuss-house-door -> room Cassius's House
+	door @hotel-camphrier-door -> room Hotel Camphrier
+	door @north-west-house-door -> room North West House
+	mark fountain @19,20
+
+	sign @town-sign
+		"CAMPHRIER TOWN." "Once a city. Still standing."
+	sign @castle-sign
+		"SHABBONEAU CASTLE, over the drawbridge." "The door is open. It always was."
+	sign @route-7-sign
+		"WEST: ROUTE 7, along the river." "EAST: ROUTE 5, up to LUMIOSE."
+	sign @hotel-sign
+		"HOTEL CAMPHRIER." "Four walls, a roof, and breakfast."
+	read @fountain
+		"The rim is worn in two places." "Four hundred years of elbows."
+
+	# ---- the square
+	person woman_2#ball @ultra-ball-giver, faces left
+		once: "You look like somebody who throws straight." "I throw like a baker. Take this, it is wasted on me." ; give Ultra Ball
+		before factory news: "I am a baker. I throw flour, mostly."
+		before factory free: "The shop inside has no good BALLS left." "And I gave mine away! To you, of course."
+		then: "There are BALLS in the shop again." "I bought one. It hit the lamp."
+	person man_2#juice @berry-juice-giver, faces right
+		once: "My SHUCKLE makes this under its shell." "Do not think about it. Just drink it." ; give Berry Juice
+		then: "It needs a dark place, berries and patience." "SHUCKLE has nothing but patience."
+	person old_man_1#fountain @old-man-at-the-fountain, faces right
+		before flute sought: "The lords drank here with everybody else." "By the end they had no cup of their own."
+		before snorlax gone: "So the bridge is taken again." "When I was a boy we just walked round by the hills."
+		before weapon stopped: "The old war ended in KALOS. That is why the walls are so thick, and so useless."
+		then: "The water in the fountain stood still that day." "Now it runs. I have checked every hour."
+	person lass#square @girl-on-the-square, wanders 1
+		before flute sought: "The castle is free to look at." "It takes two minutes. One, if you walk fast."
+		before snorlax gone: "It sleeps on the bridge, and we sleep here." "The whole town is in bed by eight."
+		then: "Somebody played a flute on ROUTE 7." "We heard it all the way here. I danced."
+	person little_boy#lane @boy-on-the-castle-lane, faces up
+		"I am storming the castle." "I do it every day. Nobody defends it."
+	person woman_1#hotel @hotel-guest, faces left
+		before broadcast heard: "I asked for a room with a view." "It has one. Of a wall. It is a very good wall."
+		before weapon stopped: "Did you hear that man too? In every room at once?" "I have packed. I do not know where to go."
+		then: "I unpacked again." "I missed my wall."
+	person man#cassius @man-by-cassiuss-house, faces left
+		"CASSIUS lives here. When a box is lost in KALOS, he finds it." "He cannot find his other shoe."
+	person woman_1#road @woman-from-route-5, faces left
+		before power back: "The steps up to LUMIOSE are hard on the knees." "And half the city is dark when you get there."
+		then: "The steps are still hard on the knees." "But now you can see what you climbed for."
+
+	# ---- the gardens behind the walls
+	person gardener#south @gardener, faces left
+		"These roses were the lords' roses." "They gave them to the town. With a gardener."
+	person woman_3#garden @woman-in-the-garden, faces down
+		"PSYDUCK come up from ROUTE 7 and stare at the pool." "Then I stare at them. It is very restful."
+	person youngster#wall @wall-looker, faces right
+		"From here the wall went round to the river." "I am counting the stones that are missing."
+	person balding_man#outside @stroller-outside-the-wall, faces right
+		"I walk once round the town every day." "It used to take an hour, my grandfather said. Now I am home for the soup."
+	person little_girl#north @girl-in-the-garden, faces left
+		"I bury a coin in spring, and dig it up in autumn." "It never grows."
+	person hiker#stable @stable-man, faces right
+		before abomasnow free: "SKIDDO and GOGOAT stood here by the dozen." "Now they carry people about in LUMIOSE."
+		then: "A MAMOSWINE works the snow in the east, I hear." "I would not have a stall for that."
+	person sitting_boy#ruin @boy-in-the-ruin, wanders 1
+		"This was the kitchen. That was the oven." "I am the cook. Today there is grass."
+	person old_woman#gate @old-woman-at-the-south-gate, faces left
+		"This gate led south, before the grass had it." "Things lie there that nobody picks up. I cannot bend."
+	person boy#west @boy-at-the-west-way, faces left
+		before snorlax gone: "I ran to ROUTE 7 and back. Something huge is in the way." "It snored at me!"
+		before kalos champion: "The bridge is free! I have been over it nine times."
+		then: "You beat DIANTHA! I saw it on the hotel's television, through the window."
+
+	# ---- things
+	item Star Piece @star-piece
+	item Ether @ether
+	item Potion @potion
+	item X Attack @x-attack
+	hidden Antidote @hidden-antidote
+
+	# ============ the CENTER, and a man with a weakness for names
+	use center @pokemon-center-door
+		use counter()
+		person NAME RATER gentleman#names @by-the-table-west, faces right
+			name rater
+		person backpacker#table @by-the-table-east, faces left
+			before snorlax gone: "I wait here until the bridge is free." "The tea is good. There is no hurry."
+			then: "The bridge is free, and I still wait." "It was the tea all along."
+
+	# ============ CASSIUS and his boxes
+	room Cassius's House   ground LAYOUT_KALOS_ROOM_HOUSE
+		mark book-wall @8,1 ; mark box-pile @0,6
+		person CASSIUS cassius @by-the-table, faces right
+			once: "CASSIUS. I look after the PCs of KALOS." "You carry quite a crowd in yours. I know, I dust them."
+			before kalos champion: "People think a box is dark and dull." "I put in a window. Nobody has thanked me yet, but they sleep better."
+			then: "A CHAMPION's box in my machine!" "I have put a little flag on it. Only you and I know."
+		person lass_frlg#helper @by-the-books, faces up
+			once: "I help CASSIUS. He says I have quick fingers." "I learned it from this. Take it, before I do it again." ; give TM Thief
+			then: "I put everything back. Nearly always." "Is that your button?"
+		read @book-wall "BOXES. MORE BOXES." "And a cookbook, upside down."
+		read @box-pile "LOST, says one box. FOUND, says the next." "The second one is much smaller."
+
+	# ============ the hotel
+	room Hotel Camphrier   ground LAYOUT_KALOS_ROOM_HOTEL_LOBBY
+		door @stairs -> room Hotel Camphrier 2F@stairs
+		person sinnoh_receptionist#desk @clerk, faces down
+			ask "HOTEL CAMPHRIER. A room is free. Will you lie down for an hour?"
+				yes: heal "Good morning. It is still today."
+				no: "The bed will wait. It waited for four hundred years."
+		person sky-m#sofa @guest-by-the-sofa, faces left
+			once: "I fight in the sky. I land in hotels." "The last one hit my SWELLOW hard. This put it right. Have my spare one." ; give Full Heal
+			then: "SWELLOW is asleep upstairs." "On my pillow. I got the chair."
+		use bonding(@guest-by-the-window, down, X Special)
+		person woman_3#ribbon @guest-by-the-stairs, faces left
+			on Tuesday:
+				daily: "Ribbons! Today I have SHOCK RIBBONS." "Yellow, and they crackle. This one is for your team." ; sound item_get ; "Your POKéMON wears it for the rest of the day."
+				then: "One each. More, and you cannot move."
+			then: "I am here on TUESDAYS with my ribbons." "The other days I am somewhere else. You only think you see me."
+
+	room Hotel Camphrier 2F   ground LAYOUT_KALOS_ROOM_HOTEL_ROOMS
+		mark east-shelf @14,2
+		item Lava Cookie @west-room
+		person tourist-f#middle @guest-middle, faces down
+			before snorlax gone: "I wanted to go west today." "Then I heard it snore, and went to bed."
+			then: "I will go west tomorrow." "I said that yesterday. The beds here!"
+		person schoolboy#east @east-room, faces left
+			before kalos champion: "My window looks at the castle." "At night there is one light in it. It moves slowly."
+			then: "That light in the castle? It is only the old lord." "He is looking for his glasses."
+		read @east-shelf "A folder: WHAT TO SEE IN CAMPHRIER." "It is one page long. It is a lovely page."
+
+	# ============ the maid and the man of the types
+	room North West House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		mark bookcase @8,1 ; mark hot-hearth @5,2 ; mark long-table @4,5
+		person MAID sinnoh_maid @cook, faces up
+			daily: "I bake too many of these. The master does not eat sweets." "One for the road, please!" ; give Rage Candy Bar
+			then: "Tomorrow I bake again. I cannot help it."
+		person balding_man#types @table-end, faces right
+			daily:
+				if morning: "I collect looks, not POKéMON. Today it must be one that swims."
+				if day: "I collect looks, not POKéMON. Today it must be one that burns."
+				if night: "I collect looks, not POKéMON. Today it must be one that flies."
+				ask "Is there one on your team?"
+					yes: "Ah! Hold still. Yes. Yes! That is a fine one." ; give one of Oran Berry, Pecha Berry, Cheri Berry, Persim Berry
+					no: "Then come back with one. I am always in." ; end for now
+			then: "I shall draw that one from memory tonight." "Badly, but with love."
+		read @bookcase "THE GOOD SERVANT, in nine volumes." "The last one is about sitting down."
+		read @hot-hearth "Something sweet is burning, just a little."
+		read @long-table "Eighteen sketches. You take them all for BIDOOF."

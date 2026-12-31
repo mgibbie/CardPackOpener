@@ -29,12 +29,13 @@ import { shopStockNow } from './ow_pvp.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { restoreBackup, runSaveAction } from './ow_saves.js';
 import { HOME_PORT, captainAt } from './sailings.js';
-import { badgePages } from './regions_extra.js';
+import { badgePages, rowOf } from './regions_extra.js';
 import { BAG_POCKETS, PC_BOXES, PC_BOX_CAP, bagEntries, bagMenu, bpShopMenu, canvasMenuOpen, FERRY_ROWS, ferryDests, ferryMenu, getBox, pcMatches, pcMenu, portalMenu, pressKey, sellList, sellPrice, shinyOwnedCount, shopMenu } from './ow_menukeys.js';
 import { pokeblockCaseClick } from './pokeblock_case.js';
 import { NEW_GAME_INTRO } from './ow_story.js';
 import { decoTap } from './ow_decor.js';
 import { ROAMERS, decoMenu, roamState, socialKey, socialMenu, tidStr } from './ow_features.js';
+import { roadName, spent } from './ow_unova_legends.js';
 import { DEX_GRID_COLS, cardsItems, dexFilterLabel, dexList, friendsChallenge, friendsMenu, mailMenu, runModeItems, startItems, trainerMenu } from './ow_screens.js';
 import { replayMenu } from './ow_battletape.js';
 import { KEY_ACTIONS } from './ow_keybinds.js';
@@ -42,7 +43,7 @@ import { levelCapNow, playerRegion } from './ow_progression.js';
 import { gcMenu, vfMenu } from './ow_gamecorner.js';
 import { daycareMenu, daycareOptions, halfParty, halfPartyNeed, moveShop, nameRater, optionsKey, partyPick, tradeMenu } from './ow_music.js';
 import { OPTION_ACTIONS, OPTION_KEYS, THINGS_TO_DO, cardsMenu, deckSelect, dexMenu, optionsMenu, partyMenu, playerMenu, questMenu, runMenu, startMenu, todoRows, townMap, trade, trainerCard } from './ow_menustate.js';
-import { hasFlyPoint } from './ow_transitions.js';
+import { hasFlyPoint, placeName } from './ow_transitions.js';
 import { legendStats, postgameLog, postgameObjective } from './ow_postgame.js';
 import {
 	STARTERS, starterMenu,
@@ -540,8 +541,8 @@ export function drawTownMap(W, H) {
 	{
 		const st = roamState();
 		const lines = Object.entries(ROAMERS)
-			.filter(([k, cfg]) => st[k] && !st[k].down && st[k].seen)
-			.map(([k, cfg]) => `${(battle.data.species[k]?.name || k).toUpperCase()} roams ${st[k].map.replace(/^(Sinnoh)?Route/, 'ROUTE ')} (${cfg.region})`);
+			.filter(([k, cfg]) => st[k] && !st[k].down && st[k].seen && !(cfg.home && spent(cfg)))
+			.map(([k, cfg]) => `${(battle.data.species[k]?.name || k).toUpperCase()} roams ${roadName(st[k].map)} (${cfg.region})`);
 		if (lines.length) {
 			sctx.fillStyle = '#ffd27a';
 			sctx.font = `${Math.round(13 * u)}px m6x11plus, monospace`;
@@ -642,7 +643,7 @@ export function drawTrainerCard(W, H) {
 	const midX = cardX + cardW * 0.54;
 	sctx.font = `${Math.round(15 * u)}px m6x11plus, monospace`;
 	lines.forEach(([k, v], i) => {
-		const y = cardY + (34 + i * 26) * u;
+		const y = cardY + (28 + i * 20) * u;   // (thirteen of them on a card 290 high)
 		sctx.fillStyle = BUI.C.dim;
 		sctx.fillText(k, cardX + 28 * u, y);
 		sctx.fillStyle = (k === 'GYM TIER' && gTier > 0) || k === 'LEVEL CAP' ? BUI.C.accent : BUI.C.text;
@@ -665,8 +666,12 @@ export function drawTrainerCard(W, H) {
 		rX, cardY + 46 * u);
 	const rowLbl = { KANTO: 'KAN', JOHTO: 'JOH', HOENN: 'HOE' };
 	const pipAreaX = rX + 44 * u, pipAreaW = (cardX + cardW - 24 * u) - pipAreaX, pgap = pipAreaW / 8, pipR = 6 * u;
+	// under the three: the old KANTO, SINNOH, and every region past it you may sail to. The more there are, the closer they stand
+	const snRow = Badges.isChampion('JOHKANTO') || Badges.count('SINNOH') > 0, oldRow = Badges.isChampion('JOHTO') || snRow;
+	const more = oldRow ? ['JOHKANTO', ...(snRow ? ['SINNOH'] : []), ...pages.map(r => r.region)] : [];
+	const step = Math.min(26, 150 / (2 + more.length)), badge = Math.min(18, step - 2) * u, rowY = i => cardY + (72 + i * step) * u;
 	Quest.SHARED.forEach((r, ri) => {
-		const ry = cardY + (72 + ri * 26) * u;
+		const ry = rowY(ri);
 		const owes = laggers.includes(r), champ = Badges.isChampion(r), list = Badges.list(r);
 		sctx.fillStyle = owes ? BUI.C.text : BUI.C.dim;
 		sctx.font = `${Math.round(12 * u)}px m6x11plus, monospace`;
@@ -688,56 +693,35 @@ export function drawTrainerCard(W, H) {
 			if (i === gTier && owes && gTier < 8) { sctx.beginPath(); sctx.arc(px, ry, 11 * u, 0, Math.PI * 2); sctx.strokeStyle = '#ffd27a'; sctx.lineWidth = 2; sctx.stroke(); } // the tier they owe
 		}
 	});
-	// THE POSTGAME ROW — JohKanto's own eight, plus RED and the legend count.
-	// The card tracked the three shared regions and stopped; the sixteen-badge
-	// climb and the hunt had no progress surface at all.
-	const snRow = Badges.isChampion('JOHKANTO') || Badges.count('SINNOH') > 0;
-	if (Badges.isChampion('JOHTO') || snRow) {
-		const ry = cardY + (72 + 3 * 26) * u;
-		const jkList = Badges.list('JOHKANTO');
-		sctx.fillStyle = BUI.C.dim;
-		sctx.font = `${Math.round(12 * u)}px m6x11plus, monospace`;
-		sctx.fillText('OLD' + (Story.getFlag('beat_red') ? '*' : ''), rX, ry + 4 * u);
-		for (let i = 0; i < 8; i++) {
-			const px = pipAreaX + pgap * i + pgap / 2;
-			// same badges as KANTO's row — the art module maps JOHKANTO to kanto_*
-			const art = jkList[i].earned ? badgeSprite('JOHKANTO', jkList[i].id) : badgeGhost('JOHKANTO', jkList[i].id);
-			if (art) {
-				const bs = 18 * u;
-				sctx.drawImage(art, px - bs / 2, ry - bs / 2, bs, bs);
-			} else {
-				sctx.beginPath();
-				sctx.arc(px, ry, pipR, 0, Math.PI * 2);
-				sctx.fillStyle = jkList[i].earned ? '#c9a24a' : 'rgba(255,255,255,0.12)';
-				sctx.fill();
-			}
-		}
-		// SINNOH's eight, once it is open (JohKanto's crown) or a badge of it is held: its own art, under the old Kanto's
-		if (snRow) {
-			const sy = ry + 26 * u, snList = Badges.list('SINNOH');
+	// THE POSTGAME ROWS — JohKanto's own eight (its star is RED's), SINNOH's, and those of the regions past it, each with
+	// its own art, then the legend count. The card tracked the three shared regions and stopped
+	let low = cardY + 146 * u;
+	if (more.length) {
+		more.forEach((r, i) => {
+			const y = rowY(3 + i), list = Badges.list(r), gap = pipAreaW / Math.max(8, list.length), star = r === 'JOHKANTO' ? Story.getFlag('beat_red') : Badges.isChampion(r);
 			sctx.fillStyle = BUI.C.dim;
 			sctx.font = `${Math.round(12 * u)}px m6x11plus, monospace`;
-			sctx.fillText('SIN' + (Badges.isChampion('SINNOH') ? '*' : ''), rX, sy + 4 * u);
-			for (let i = 0; i < 8; i++) {
-				const px = pipAreaX + pgap * i + pgap / 2;
-				const art = snList[i].earned ? badgeSprite('SINNOH', snList[i].id) : badgeGhost('SINNOH', snList[i].id);
-				if (art) { const bs = 18 * u; sctx.drawImage(art, px - bs / 2, sy - bs / 2, bs, bs); }
-				else { sctx.beginPath(); sctx.arc(px, sy, pipR, 0, Math.PI * 2); sctx.fillStyle = snList[i].earned ? '#c9a24a' : 'rgba(255,255,255,0.12)'; sctx.fill(); }
-			}
-		}
+			sctx.fillText((r === 'JOHKANTO' ? 'OLD' : r.slice(0, 3)) + (star ? '*' : ''), rX, y + 4 * u);
+			list.forEach((b, k) => {
+				const px = pipAreaX + gap * k + gap / 2, art = b.earned ? badgeSprite(r, b.id) : badgeGhost(r, b.id);
+				if (art) sctx.drawImage(art, px - badge / 2, y - badge / 2, badge, badge);
+				else { sctx.beginPath(); sctx.arc(px, y, pipR, 0, Math.PI * 2); sctx.fillStyle = b.earned ? '#c9a24a' : 'rgba(255,255,255,0.12)'; sctx.fill(); }
+			});
+		});
 		const { caught, total } = legendStats();
+		low = rowY(2 + more.length) + 20 * u;
 		sctx.fillStyle = BUI.C.dim;
 		sctx.font = `${Math.round(11 * u)}px m6x11plus, monospace`;
-		sctx.fillText(`LEGENDS ${caught}/${total}`, rX, ry + (snRow ? 46 : 20) * u);
+		sctx.fillText(`LEGENDS ${caught}/${total}`, rX, low);
 	}
 	// FRONTIER SYMBOLS — a compact row of diamonds (gold/silver) under the tier tracker
 	const symbols = Frontier.getSymbols();
 	const facOrder = [['tower', 'TO'], ['dome', 'DO'], ['factory', 'FA'], ['palace', 'PA'], ['arena', 'AR'], ['pike', 'PI'], ['pyramid', 'PY']];
 	if (facOrder.some(([id]) => symbols[id])) {
-		const symY = cardY + (snRow ? 222 : 172) * u, r = 8 * u, rW = (cardX + cardW - 24 * u) - rX;
+		const symY = low + 26 * u, r = 8 * u, rW = (cardX + cardW - 24 * u) - rX;
 		sctx.fillStyle = BUI.C.dim;
 		sctx.font = `${Math.round(11 * u)}px m6x11plus, monospace`;
-		sctx.fillText('FRONTIER SYMBOLS', rX, symY - 14 * u);
+		sctx.fillText('FRONTIER SYMBOLS', rX, symY - 12 * u);
 		const sgap = rW / 7;
 		facOrder.forEach(([id, code], i) => {
 			const sx = rX + sgap * i + sgap / 2, tier = symbols[id];
@@ -756,13 +740,14 @@ export function drawTrainerCard(W, H) {
 }
 
 // a simple scrollable option-list menu (label rows + optional flash)
-export function optionList(W, H, u, title, sub, rows, sel, idPrefix, flash) {
+export function optionList(W, H, u, title, sub, rows, sel, idPrefix, flash, top = 84) {
 	menuChrome(W, H, u, title, sub);
-	const start = Math.max(0, Math.min(sel - 3, rows.length - 8));
-	rows.slice(start, start + 8).forEach((label, i) => {
+	const n = top > 84 ? Math.floor((468 - top) / 50) : 8;   // (words between the title and the list take the room of rows)
+	const start = Math.max(0, Math.min(sel - Math.min(3, n - 1), rows.length - n));
+	rows.slice(start, start + n).forEach((label, i) => {
 		const idx = start + i;
 		const bid = idPrefix + idx;
-		const b = { id: bid, x: 24 * u, y: (84 + i * 50) * u, w: W - 48 * u, h: 44 * u, label, center: false };
+		const b = { id: bid, x: 24 * u, y: (top + i * 50) * u, w: W - 48 * u, h: 44 * u, label, center: false };
 		S.menuUi.push(b);
 		BUI.button(sctx, b, S.menuHover === bid || sel === idx, u);
 	});
@@ -965,14 +950,22 @@ export function drawStarterMenu(W, H) {
 	});
 }
 
+/** What stands over the counter: a CENTER's clerk is the POKé MART; one with goods of his own keeps a shop, called what its door is called. */
+export function shopTitle() {
+	const map = shopMenu.only && world.current?.map;
+	if (!map || /(Center|Pokecenter\w*|PokemonCenter\w*|_(Poke)?Mart\w*)$/i.test(map.name || '')) return 'POKE MART';
+	const all = placeName().toUpperCase(), town = String(map.region_map_section || '').replace(/^MAPSEC_[A-Z]+\d*_/, '').replace(/_/g, ' ');
+	return (town && all.startsWith(town + ' ') ? all.slice(town.length + 1) : /_/.test(map.name || '') ? all : '') || 'SHOP';
+}
+
 export function drawShopMenu(W, H) {
 	const u = H / 480;
 	const selling = shopMenu.mode === 'sell';
-	menuChrome(W, H, u, 'POKE MART', `Money: $${Bag.getMoney()} — ${selling ? 'tap to sell (half price)' : 'tap to buy'}`);
+	menuChrome(W, H, u, shopTitle(), `Money: $${Bag.getMoney()} — ${selling ? 'tap to sell (half price)' : 'tap to buy'}`);
 	// BUY / SELL tabs
 	['buy', 'sell'].forEach((m, i) => {
 		const bid = 'shopmode:' + m;
-		const b = { id: bid, x: (24 + i * 130) * u, y: 62 * u, w: 120 * u, h: 30 * u, label: m.toUpperCase(), center: true, tab: true, on: shopMenu.mode === m };
+		const b = { id: bid, x: (24 + i * 130) * u, y: 68 * u, w: 120 * u, h: 30 * u, label: m.toUpperCase(), center: true, tab: true, on: shopMenu.mode === m };
 		S.menuUi.push(b);
 		BUI.button(sctx, b, S.menuHover === bid, u);
 	});
@@ -1160,7 +1153,7 @@ export function drawFerryMenu(W, H) {
 // a restored multichoice: the question, then its options (a grid when the source asks)
 export function drawChoiceMenu(W, H) {
 	const u = H / 480;
-	menuChrome(W, H, u, 'CHOOSE', choiceMenu.ignoreB ? 'Z chooses' : 'Z chooses  -  X cancels');
+	menuChrome(W, H, u, 'CHOOSE', choiceMenu.ignoreB ? 'Z chooses' : 'Z chooses  -  X cancels', !choiceMenu.ignoreB);   // (no way out of a question that must be answered: no CLOSE)
 	let y = 76;
 	if (choiceMenu.prompt) {
 		sctx.fillStyle = BUI.C.text;
@@ -1234,24 +1227,48 @@ export function drawVertical(W, H, u, title, sub, items, idx, idPrefix) {
 export function drawStartMenu(W, H) {
 	drawVertical(W, H, H / 480, 'MENU', 'Press START/Enter to close.', startItems(), startMenu.idx, 'start');
 }
+/** A line of any length in as many rows as it needs, `most` at the most (the last one ends in ...). */
+function wrapped(text, width, u, size, most) {
+	sctx.font = BUI.FONT(size * u);
+	const rows = []; let row = '';
+	for (const w of String(text).split(/\s+/)) {
+		if (row && sctx.measureText(`${row} ${w}`).width > width) { rows.push(row); row = w; } else row = row ? `${row} ${w}` : w;
+	}
+	rows.push(row);
+	return rows.length > most ? [...rows.slice(0, most - 1), rows[most - 1] + '...'] : rows;
+}
+/** The quest log's rows: in a region past SINNOH its own GYMS and League come first, then the log of the region you
+ *  started in, the KANTO of old, and what lies beyond it. */
+export function questRows() {
+	const rk = playerRegion(), here = rowOf(world.current?.name), rows = [];
+	const mark = r => (r.state === 'done' ? '[x] ' : r.state === 'current' ? '[>] ' : '[ ] ') + r.label;
+	if (here && here.open) {
+		const list = Badges.list(here.region), up = list.findIndex(b => !b.earned), won = Badges.isChampion(here.region);
+		here.badges.forEach((b, i) => rows.push(mark({ label: `${(b.leader || b.name).toUpperCase()}${b.town ? ` — ${b.town.toUpperCase()}` : ''}`, state: list[i].earned ? 'done' : i === up ? 'current' : 'locked' })));
+		rows.push(mark({ label: `${here.region} POKeMON LEAGUE`, state: won ? 'done' : up < 0 ? 'current' : 'locked' }), `— ${rk} —`);
+	}
+	rows.push(...Quest.log(rk).map(mark));
+	const pg = postgameLog(), past = pg.filter(r => r.past);
+	if (pg.length) rows.push('— THE OLD KANTO —', ...pg.filter(r => !r.past).map(mark));
+	if (past.length) rows.push('— BEYOND SINNOH —', ...past.map(mark));
+	return rows;
+}
 export function drawQuest(W, H) {
-	const rk = playerRegion();
+	const rk = playerRegion(), u = H / 480;
 	if (questMenu.page === 1) {
 		// THINGS TO DO — the discovery checklist
 		const rows = todoRows();
 		const left = rows.filter(r => r.startsWith('[ ]') || r.startsWith('[>]')).length;
-		optionList(W, H, H / 480, 'THINGS TO DO', `◄ ► quest log   ·   ${THINGS_TO_DO.length - left} explored, ${left} to discover`, rows, questMenu.idx, 'todo:', null);
+		optionList(W, H, u, 'THINGS TO DO', `◄ ► quest log   ·   ${THINGS_TO_DO.length - left} explored, ${left} to discover`, rows, questMenu.idx, 'todo:', null);
 		return;
 	}
-	const mark = r => (r.state === 'done' ? '[x] ' : r.state === 'current' ? '[>] ' : '[ ] ') + r.label;
-	// the postgame arc appends below the region log — the log used to end at the
-	// League row while sixteen more badges, RED and the legendary hunt existed
-	const pg = postgameLog();
-	const rows = Quest.log(rk).map(mark).concat(pg.length ? ['— THE OLD KANTO —', ...pg.map(mark)] : []);
-	const next = (Quest.stage(rk) === Quest.DONE && postgameObjective()) || Quest.objective(rk);
-	// the title carries the SHARED gym tier (all three regions must clear each tier); the
-	// subtitle's objective already spells out the cross-region "who's behind" when relevant
-	optionList(W, H, H / 480, `${rk} — GYM TIER ${Quest.globalTier()}/8`, 'NEXT: ' + next + '   ·   ◄ ► things to do', rows, questMenu.idx, 'quest:', null);
+	const next = (Quest.stage(rk) === Quest.DONE && postgameObjective()) || Quest.objective(rk), here = rowOf(world.current?.name);
+	// the title carries the SHARED gym tier (all three regions must clear each tier), in a region past SINNOH its own badges; the
+	// objective already spells out the cross-region "who's behind" when relevant. It is as long as it is: it gets the rows it needs
+	const title = here && here.open ? `${here.region} — ${Badges.count(here.region)}/${here.badges.length} BADGES` : `${rk} — GYM TIER ${Quest.globalTier()}/8`;
+	const lines = wrapped('NEXT: ' + next, W - 48 * u, u, 14, 5), extra = lines.length * 18;
+	optionList(W, H, u, title, '◄ ► things to do', questRows(), questMenu.idx, 'quest:', null, 68 + extra);
+	lines.forEach((l, i) => BUI.text(sctx, l, 24 * u, (78 + i * 18) * u, u, { size: 14, shadow: false }));
 }
 export function drawCardsMenu(W, H) {
 	drawVertical(W, H, H / 480, 'CARDS', 'Your collection, decks, packs, and battles.', cardsItems(), cardsMenu.idx, 'cards');

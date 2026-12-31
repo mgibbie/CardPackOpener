@@ -1,0 +1,39 @@
+# Two floors of glass: the bay above, the deep below, a golden MAGIKARP between them, and a back door to the beach.
+place Ambrette Aquarium   kind building, music emerald_MUS_OCEANIC_MUSEUM
+	floor 1F   ground LAYOUT_KALOS_AMBRETTE_AQUARIUM_1F
+	floor B1F   ground LAYOUT_KALOS_AMBRETTE_AQUARIUM_B1F
+	on 1F:
+		door @mat -> Ambrette Town@aquarium-door
+		door @stairs-down -> floor B1F@stairs-up
+		person DESK sinnoh_receptionist#desk @desk-lady, faces down
+			before cave free: "Welcome! Entry is free, the fish insist." "The beach door downstairs stays shut today. The keeper will tell you why."
+			before weapon stopped: "The beach door is open again." "Kindly brush off the sand before you come back in."
+			then: "When the lights went out, the lantern fish lit the stairs." "We have given them a week off."
+		person sailor#gold @magikarp-gazer, faces up
+			"I have been round the world twice, and never seen one that size." "It splashed at me. I felt it in my knees."
+		person tuber_f#shoal @shoal-watcher, faces up
+			"They all turn at the same time!" "Who says when? I want to know who says when!"
+		person old_woman#ray @ray-watcher, faces up
+			"The flat one flies, if you ask me." "Nobody asks me. So I tell people."
+		person little_girl#star @star-stroker, faces down
+			"You may stroke the STARYU with one finger." "It is like a wet cat."
+		read @legend
+			"THE GOLDEN MAGIKARP." "Twelve feet of pure splash. Found by a fisher who had wanted a boot."
+	on B1F:
+		door @back-door -> Route 8@aquarium-back-door   closed until cave free by KEEPER "Hold on, not through there!" "People in red suits are walking about on that beach, digging. Until they are gone, this door is locked."
+		person KEEPER worker_m#door @4,12, faces left
+			before cave free: "I counted five red suits yesterday. Then they went east, to ROUTE 9 and GLITTERING CAVE." "Until somebody sends them home, nobody goes out by this door."
+			before CLIFF BADGE: "The red suits ran past here as if the sea were after them!" "The door is open. Follow the beach north, and you are in CYLLAGE."
+			before weapon stopped: "Door open, door shut, sand in, sand out." "My broom and I are getting old."
+			then: "They had dug holes all over my beach." "Now I know what they were looking for. I filled in every one."
+		person fisher#rod @old-rod-man, faces down
+			once:
+				"I look at them through the glass, and they look at me. We are too old to chase each other." "My first rod wants to go out again."
+				if Old Rod: "You carry one like it? Then you are family. Take the bait money." ; give Big Pearl
+				else: give Old Rod "Throw it in, and wait. The waiting is the best part."
+			then: "LUVDISC bites on anything." "It is very sad about it afterwards."
+		person tuber_m_land#tunnel @tunnel-child, faces up
+			"A fish swam over my head! Upstairs is under the sea!"
+		person scientist#deep @deep-visitor, faces down
+			before kalos champion: "These come from so far down that they have never seen a TRAINER." "RELICANTH here has not changed in a hundred million years. Nor has it moved today."
+			then: "RELICANTH moved!" "It was the day you beat DIANTHA. I wrote down the hour."

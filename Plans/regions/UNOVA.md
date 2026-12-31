@@ -7,6 +7,8 @@ years after BLACK 2 & WHITE 2. Converted by `tools/import_unova.py`; the data li
 ## The ground (stage 2)
 - 282 of its 291 maps. Left out: the link rooms (four), the upstairs of its POKéMON CENTERS (no stairs lead there),
   and what its makers left unused.
+- **Eight rooms of our own** make it 290: the legendaries' homes that the source has not (see "Legendaries"). `tools/unova_rooms.py` holds
+  their plans and builds maps, layouts and three sheets out of UNOVA's own.
 - Ids `MAP_UNOVA_*`, files `Unova*`, sheets `un_*`. One sheet for each tileset in each of its palettes: the source
   keeps a colour and a flip for every tile of a block, so nothing is guessed.
 - **Diagonal stairs.** Walking left or right into one's side takes you two squares over and one up or down
@@ -25,11 +27,12 @@ years after BLACK 2 & WHITE 2. Converted by `tools/import_unova.py`; the data li
 
 ## Not in the source (for the audit, stage 14)
 Places of BLACK / WHITE and BLACK 2 / WHITE 2 that BW3G does not have:
-Black City / White Forest, Anville Town, Liberty Garden (VICTINI's), the Abundant Shrine (LANDORUS's), Route 10, the
-Cold Storage, the Clay Tunnel and Underground Ruins, the Challenger's Cave, the Guidance
-Chamber, the Trial Chamber, the Rumination Field, the Pledge Grove, the Nature Preserve, Join Avenue, the Musical
-Theater, the Battle Subway's trains, the Big Stadium and Small Court, the Abyssal Ruins and Undella Bay's sea bed, the
+Black City / White Forest, Anville Town, Route 10, the Cold Storage, the Clay Tunnel and Underground Ruins, the
+Challenger's Cave, the Nature Preserve, Join Avenue, the Musical Theater, the Battle Subway's trains, the Big Stadium and Small Court, the Abyssal Ruins and Undella Bay's sea bed, the
 Royal Unova, the Plasma Frigate, N's Castle.
+
+Absent from the source, but built by us: Liberty Garden with its lighthouse and cellar, the Pledge Grove, the Abundant Shrine, the
+Guidance Chamber, the Trial Chamber, the Rumination Field.
 
 Also absent, found when the list was read against the games' own names on 2026-12-29: Route 15 (with the Poké Transfer Lab),
 Marvelous Bridge, Pokéstar Studios, the White Treehollow and Black Tower, the Entralink (Entree Forest) and the Hidden
@@ -116,7 +119,7 @@ brackets are squares on that map (across, down).
 | 16 | ZINZOLIN (SEASIDE CAVE, the bottom) | ROUTE 12 to VILLAGE BRIDGE: the gate house (5,4 and 5,5) | An officer: nobody crosses | ZINZOLIN beaten | ICIRRUS from the other side: TWIST MOUNTAIN, as above |
 | 17 | The roof of DRAGONSPIRAL TOWER | DRAYDEN's gym door in OPELUCID (17,6) | IRIS: he is not at home. She is there from your first step into the city [ours; the source puts her there only when you cross the line of her welcome, (40,25 to 27), and FLY lands you W of it] | The roof | None: the gym has one door |
 | 18 | **DRAYDEN** (OPELUCID) | ROUTE 23 to VICTORY ROAD, its W part (52,4 and 53,4) | The last of the badge officers | LEGEND BADGE | Water leads round some of the officers before him, but not round him |
-| 19 | **THE LEAGUE**: the four in any order, then JUNIPER | TWIST MOUNTAIN to its inside | Rock in the ICIRRUS mouth; a boulder behind the ROUTE 7 mouth | The HALL OF FAME, then N in the MEMBERS' ROOM | None: it has the two mouths |
+| 19 | **THE LEAGUE**: the four in any order, then JUNIPER | TWIST MOUNTAIN to its inside | Rock in the ICIRRUS mouth; a boulder behind the ROUTE 7 mouth | The HALL OF FAME, then N in N's ROOM | None: it has the two mouths |
 
 ## The story in short
 1. **HUMILAU.** The starter; MARLON is out and must be found: ROUTE 22, then UNDELLA by way of ROUTE 13 and LACUNOSA. Five trainers hold a contest on ROUTE 14. Home through
@@ -141,7 +144,7 @@ Trainers, items and shops place by place are read from the source by its convert
   Then **AUREA JUNIPER**, professor and CHAMPION. The HALL OF FAME is Unova's crown.
 - **After:** the MEMBERS' ROOM at SHOPPING MALL NINE, where people tell you who wants a battle: CAITLIN and CYNTHIA in UNDELLA's villa, ALDER in FLOCCESY,
   IRIS in OPELUCID, HUGH and ROOD at the shelter, ELESA's tip in NIMBASA; the BATTLE HOUSE in OPELUCID (a different leader each day); rematches by phone;
-  N, who says where the made POKéMON flew: **TWIST MOUNTAIN**, where GENESECT can be caught.
+  N, in N's ROOM, who says where the made POKéMON flew: **TWIST MOUNTAIN**, where GENESECT can be caught.
 
 ## People you may know from elsewhere
 KANTO to SINNOH are always played first, so meeting someone from there may be assumed. The other later regions never may.
@@ -154,23 +157,32 @@ KANTO to SINNOH are always played first, so meeting someone from there may be as
 | the subway's masters | HISUI: INGO | Not in the source. If the BATTLE SUBWAY is built, EMMET alone runs it |
 
 ## Legendaries: thirteen homes
-The source has only GENESECT; no text in it speaks of a home for the others. The places are BLACK / WHITE's and BLACK 2 / WHITE 2's own; **which rooms are built is the owner's call.**
-| POKéMON | Home | Is it in the source? |
-|---|---|---|
-| VICTINI | Liberty Garden, by boat from CASTELIA's port | no: to build |
-| COBALION | MISTRALTON CAVE, Guidance Chamber | the cave yes, the chamber no |
-| TERRAKION | VICTORY ROAD, Trial Chamber | the same |
-| VIRIZION | PINWHEEL FOREST, Rumination Field | the same |
-| KELDEO | Pledge Grove, just N of FLOCCESY, once the three are met | the town yes, the grove no |
-| TORNADUS, THUNDURUS | roam the routes in a storm; first seen on ROUTE 7 | the route yes |
-| LANDORUS | the Abundant Shrine, off ROUTE 14, once the other two are met | the route yes, the shrine no |
-| RESHIRAM, ZEKROM | DRAGONSPIRAL TOWER, the roof, after the League; both, one after the other [ours] | yes |
-| KYUREM | GIANT CHASM, the innermost room | yes |
-| MELOETTA | nowhere in the games. A stage in CASTELIA or NIMBASA [ours] | the cities yes |
-| GENESECT | TWIST MOUNTAIN, after the League | yes, with its scene |
+The source has only GENESECT; no text in it speaks of a home for the others. The places are BLACK / WHITE's and BLACK 2 / WHITE 2's own.
+Every room of ours has one way in and out, so none leads round a choke point.
+| POKéMON | Home | When | How it is met [ours] |
+|---|---|---|---|
+| VICTINI | Liberty Garden, the cellar under the lighthouse, by boat from CASTELIA's port [three rooms of ours] | after BURGH | Hide and seek: it is in the third place you look, whichever that is |
+| COBALION | MISTRALTON CAVE, Guidance Chamber, a door at the N end of 3F [the chamber is ours] | the cave's own step, once SKYLA is back | It stands there, but looks at the first of your team: hurt or ill, and it will not fight |
+| TERRAKION | VICTORY ROAD, Trial Chamber, behind a wall of the cave's 3F [the chamber is ours] | COBALION met | Something knocks; press the wall and it breaks from inside |
+| VIRIZION | PINWHEEL FOREST, Rumination Field, an earth path between the trees at the N end [the field is ours] | COBALION met | Seen twice between the trees; it comes only if you stand still |
+| KELDEO | Pledge Grove, just N of FLOCCESY, through a gap in the trees [ours] | the three met; the grove is always open | A duel in the ring, with the three watching |
+| TORNADUS, THUNDURUS | roam ROUTES 6, 7, 12 and 14, and 8, 9 and 11 after DRAGONSPIRAL TOWER | seen in the storm over ROUTE 7, once SKYLA is back | A road with TORNADUS on it has rain, one with THUNDURUS a thunderstorm. Never both on one road; the log names the road, and he is still there when you come |
+| LANDORUS | the Abundant Shrine, W of ROUTE 14, through the gap with a sign beside it [ours] | the two storms met; the shrine is always open | Touch the shrine: thunder stops at a word, the plots go dark, it comes |
+| RESHIRAM, ZEKROM | DRAGONSPIRAL TOWER, the roof; both, one after the other | after the League, with LENORA's two stones | One question on the roof; your answer says which comes first |
+| KYUREM | GIANT CHASM, the innermost room | after the League | Snow falls on the crater, and in its room it does not get up |
+| MELOETTA | The stage under NIMBASA PARK; nowhere in the games | once its song is whole again | Three bars of an old song, hummed in STRIATON, CASTELIA and NIMBASA, for the GUITARIST of NACRENE CAFE |
+| GENESECT | TWIST MOUNTAIN; the one the source has | after the League, once N has opened it | It aims: wait, or step closer. It lowers its gun either way |
 
-None of them may be caught in another region. HISUI, GALAR and RANSEI show some of them in their stories: fought there, kept here. A player who
-caught one from HOOPA's rings before Unova was built keeps it, and it counts.
+- **The code**: the rows are `overworld/ow_unova_legends.js` (square, moves, hint); the scenes are `tools/unova_own_legends.py`; the words `tools/unova_lines.json`.
+  A scene only makes its POKéMON appear, and sets the flag for that before its first word, so a game closed in the middle loses nothing.
+- **Levels**: 1 above your strongest; RESHIRAM and ZEKROM 2 above (base stats 680; KYUREM has 660).
+- **Fled**: it stands there still, or roams on. **Fainted**: back after your next HALL OF FAME. **Caught**: gone for good.
+- **Their weather** (the brothers, ZEKROM's storm, KYUREM's snow) goes when they are caught or faint, and is back with them after a reload.
+- **Finding them**: the quest log has a line for each whose way is open, the first four of them at a time. A catch in a ring opens no line for a place the road has not reached.
+- **From the rings**: whoever caught one there keeps it, its flag counts, and it is not met here. One that only fainted there is met here.
+- None may be caught in another region. HISUI, GALAR and RANSEI show some of them in their stories: fought there, kept here.
+- **Not built, the owner's to decide**: the REVEAL GLASS and the genies' second forms, the DNA SPLICERS, GENESECT's drives, MELOETTA's other form in battle,
+  KELDEO's second look.
 
 ## Fly map
 One page, N at the top. Landing in front of the CENTER of: HUMILAU, UNDELLA, LACUNOSA, LENTIMAS, NIMBASA, CASTELIA, ASPERTIA, FLOCCESY, VIRBANK, NACRENE, STRIATON,
@@ -221,6 +233,6 @@ The source has wild tables on 101 maps with 174 kinds. Still to do in stage 4:
 
 ## The owner's to decide
 - HUMILAU as the arrival town, and a host in place of the mother.
-- Which missing places are built by hand, and when: those the legendaries need first (Liberty Garden, the Abundant Shrine, the three chambers, Pledge Grove), then Routes 10 and 15 and
+- Which missing places are built by hand, and when: those the legendaries need are built. Next Routes 10 and 15 and
   Marvelous Bridge, the two cities and Anville Town, the big side attractions (BATTLE SUBWAY, Join Avenue, Musical Theater, Pokéstar Studios, White Treehollow and Black Tower) last. N's Castle and the Plasma Frigate belong to older stories: suggest a ruin and a wreck to visit, or nothing.
-- MELOETTA's stage; both dragons on one tower; whether TORNADUS and THUNDURUS roam or wait.
+- Built as above, and still yours to change: MELOETTA's stage; both dragons on one tower; TORNADUS and THUNDURUS roaming.

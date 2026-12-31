@@ -288,7 +288,7 @@
   "x-speed": [16, 46],
   "hidden-ether": [72, 46],
   "hidden-protein": [49, 7],
-  "fly-landing": [49, 26],
+  "fly-landing": [48, 25],
   "race-start": [19, 48],
   "race-finish": [44, 9],
   "route-10-bridge": [12, 7],

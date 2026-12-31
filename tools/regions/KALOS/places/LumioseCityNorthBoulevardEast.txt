@@ -1,0 +1,173 @@
+# The upper rim, east half: Hotel Richissime, the CENTER with the balls, the galettes, and the black office nobody talks about.
+place Lumiose City North Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_NORTH_BOULEVARD_EAST, section Lumiose City
+	west -> Lumiose City Rouge Plaza, offset 0
+	south -> Lumiose City Jaune Plaza, offset 29
+	south-2 -> Lumiose City Hibernal Avenue, offset -1
+	door @galette-stand-door -> room Galette Stand
+	door @cafe-action-door -> room Café Action
+	door @black-office-door -> room Black Office 1F
+	door @hotel-richissime-door -> Hotel Richissime Lobby@mat
+
+	# ---- signs
+	sign @hotel-richissime-sign "HOTEL RICHISSIME. Five floors." "Guests and people who look like guests."
+	sign @north-center-sign "POKéMON CENTER, NORTH." "Second counter: POKé BALLS for every weather."
+	sign @rouge-plaza-sign "ROUGE PLAZA, to the left."
+	sign @hibernal-avenue-sign "HIBERNAL AVENUE, down to the tower."
+	sign @jaune-plaza-sign "JAUNE PLAZA, straight down."
+	sign @north-boulevard-sign "NORTH BOULEVARD, east half." "Galettes at 3, at 9, at 15 and at 21 o'clock."
+
+	person APOLLINE cab-woman#cab @46,19, faces down
+		if money 710:
+			choose "Where to? It is 710, wherever it is." VERT PLAZA, BLEU PLAZA, MAGENTA PLAZA, JAUNE PLAZA, The station, Nowhere
+				VERT PLAZA: take money 710 ; "Straight down, then!" ; warp to Lumiose City South Boulevard East@cab-stand
+				BLEU PLAZA: take money 710 ; "Hold on to your hat!" ; warp to Lumiose City South Boulevard West@cab-stand
+				MAGENTA PLAZA: take money 710 ; "I know a short cut!" ; warp to Lumiose City Magenta Plaza@cab-stand
+				JAUNE PLAZA: take money 710 ; "Over the canal we go!" ; warp to Lumiose City Jaune Plaza@cab-stand
+				The station: take money 710 ; "Catching a train? We shall see." ; warp to Lumiose City North Boulevard West@cab-stand
+				Nowhere: "Then I will wait for somebody with luggage."
+				leave: "Then I will wait for somebody with luggage."
+		then: "710 is the fare, and you have not got it." "She looks at your shoes."
+	scene APOLLINE settles the bill   once, talk to APOLLINE, if power back and not money 710
+		APOLLINE "No 710? Hm." "Some drivers call the police. I call my POKéMON."
+		battle APOLLINE#bill (PERSIAN, FURRET)
+			beaten "And that with polished shoes!"
+		heal
+		APOLLINE "Keep what you have won. It will pay for the next ride."
+
+	# ---- before the hotel
+	person SKIDDO SKIDDO#asleep @skiddo-asleep, faces down
+		before weapon stopped: "SKIDDO is asleep on the hotel's carpet. It snores in green." "The porter has laid a towel over it."
+		then: "SKIDDO is asleep. It slept through all of it, the porter says." "Lucky SKIDDO."
+	person ANATOLIN garcon#porter @porter, faces down
+		before broadcast heard: "Your luggage? None? Then I will carry your hat." "Nobody lets me carry their hat."
+		before weapon stopped: "The gentleman in the red coat always gave a good tip. I do not know what to do with it now."
+		then: "I gave the red gentleman's tips to the kitchen boys." "They bought a kite."
+	person tourist-f#beard @hotel-ticket, faces up, from looker calls, until case one closed
+		"A gentleman with a loose beard went in there and asked for a room with a view of himself."
+	person HILDEGARDE noble-f#garden @lady-in-the-garden, faces left
+		before kalos champion: "This garden belongs to the hotel. The birds in it are guests." "They do not pay either."
+		then: "I asked for your room, at the hotel. The one you might have slept in." "I sleep splendidly."
+	person sinnoh_rich_boy#garden @rich-boy, faces left
+		"Papa has bought me the bench." "I did not even want to sit down."
+
+	# ---- the street
+	person BENOIT fat_man#galette @galette-eater, faces up
+		on Friday: "Friday is the day with the burnt edges." "I have waited for it since Friday."
+		then: "I smell the iron from my bed. All the same I have set four alarm clocks." "Sleep is for people without a stand at the door."
+	person woman_3#action @guest-of-cafe-action, faces down
+		before weapon stopped: "In CAFé ACTION they jump up at every noise and shout: Take two!" "I only wanted tea."
+		then: "They are going to film the last days of TEAM FLARE. I am the third lamp post."
+	person ANSELM man#center @man-before-the-center, faces down
+		before factory free: "They have a ball for the dark, for the sea and for the first minute." "I have one for everything. It is empty."
+		then: "The FACTORY sends balls again. The clerk hugged the driver."
+	person boy#street @boy, faces right
+		before kalos champion: "When I am CHAMPION, I shall do it like this. And this." "And then I shall have a galette."
+		then: "You did not do it like that at all! I watched every minute." "I must practise something new."
+	person MAXENCE gentleman#office @man-of-the-office, faces left
+		before weapon stopped: "I work in the black office house. On the first floor." "There is work on the second floor too. Nobody applies for it."
+		then: "The lights went on and off all evening when the weapon came up." "On our second floor they do that on other days too."
+	person gardener#basin @gardener, faces down
+		"I put two DUCKLETT in this basin. Now there are nine." "I put nothing more in it."
+	person lass_frlg#street @girl, faces left
+		before broadcast heard: "I want to be a hotel guest when I grow up."
+		before weapon stopped: "The guests all left in one night. The corridors are empty." "I looked in through the revolving door. Three times."
+		then: "The guests are back. All the shoes stand before the doors again."
+
+	# ---- the back alley behind the CENTER
+	trainer LAZARE punk-guy#back-alley @second-trainer-of-the-back-alley, faces right
+		GRIMER, SNEASEL
+		meet "You are standing on my shadow. That costs extra."
+		beaten "Keep the shadow."
+		talk "It gets longer in the evening. Then I am rich."
+	trainer BABETTE punk-girl#back-alley @trainer-of-the-back-alley, faces down
+		VENOMOTH, WEAVILE
+		meet "LAZARE lost? LAZARE always loses. I am the reason he can afford to."
+		beaten "Now I am LAZARE."
+		talk "Behind me there is only a wall. Go on, look at it. I will wait."
+	hidden Nugget @alley-end
+
+	use center @north-pokemon-center-door
+		use counter()
+		use second-counter("Great Ball, Net Ball, Dive Ball, Nest Ball, Repeat Ball, Timer Ball, Quick Ball, Dusk Ball")
+		person TOUR GUIDE tourist-m#ticket @by-the-table-east, faces left, from looker calls, until case one closed
+			before ticket center:
+				"And here, dear visitors, we see a table! It has four legs. Please count them." "His beard is stuck to his cup."
+				sound item_get
+				"Without turning his head he pushes a LOOKER TICKET along the table to you."
+				set ticket center
+			then: "Move along, please. This group is full." "There is no group."
+		person HONORAT ace-m#north @by-the-table-west, faces right
+			before kalos champion: "Here one hears everything first." "Mostly who is not well."
+			then: "The CHAMPION in our CENTER! And everybody pretends not to look." "Turn round quickly. See?"
+		read @fitting-room "A curtain, a mirror, a forgotten hat." "In the hat is a slip of paper: NOT MINE EITHER."
+
+	# ============ the Galette Stand
+	room Galette Stand   ground LAYOUT_KALOS_LUMIOSE_CITY_GALETTE_STAND
+		person MARGUERITE sinnoh_middle_aged_woman#galette @seller, faces right
+			daily:
+				"LUMIOSE GALETTES! Butter, flour, a hot iron, and nobody may speak while they bake."
+				if money 80: take money 80 ; give Lava Cookie "Straight from the iron. 80, thank you. It cures everything but hunger for a second one."
+				else: give Lava Cookie "No 80? Then this one fell down. It did not, but we say so."
+			then: "One each from every batch, or the people in the back get none." "Come again tomorrow, my dear."
+		person LIONEL boy#queue @customer, faces left
+			before kalos champion: "I am holding a place for my uncle." "My uncle is holding a place at LE WOW."
+			then: "They want to name a galette after you. It is to be round." "They are all round."
+		read @clocks "Four clocks hang on the wall: 3, 9, 15 and 21." "Not one of them is moving."
+
+	# ============ Café Action
+	room Café Action   ground LAYOUT_KALOS_ROOM_CAFE
+		person clerk#action @seller, faces down
+			before kalos champion: "Coffee! And... cut. Very good. Once more, with feeling: Coffee!"
+			then: "We are making a film about you. You are played by a coat rack." "It has your shoulders."
+		person CYPRIEN noble-m#action @guest-1, faces left
+			before broadcast heard: "I have died in forty films. Always in the first ten minutes."
+			before weapon stopped: "That speech! No music, no cut, one single take." "I have never been so frightened of an actor."
+			then: "I am to play LYSANDRE. I said: then he must die in the first ten minutes."
+		person DAHLIA star-f#action @guest-2, faces left
+			"I can weep out of either eye. The left one costs more."
+		person MIME MR. MIME#action @guest-3, faces right
+			"MR. MIME is leaning on a bar that is not there." "Its drink is not there either. It pays all the same."
+		read @slate "TAKE ONE: COFFEE. TAKE TWO: COFFEE." "TAKE AWAY: ALSO COFFEE."
+
+	# ============ the black office
+	room Black Office 1F   ground LAYOUT_KALOS_LUMIOSE_CITY_BLACK_OFFICE_1F
+		door @stairs-up -> room Black Office 2F@stairs-down
+		person SIDOINE clerk#black @5,2, faces down
+			before office girl seen: "First floor: us. Third floor: a lady who punches things." "Second floor: storage. Please do not stop there."
+			then: "You are very pale. Did you stop on the second floor?" "I have been here for nine years. I take the stairs two at a time."
+		person worker_m#lamps @under-the-lamp, faces up
+			"I have changed the lamp on the second floor eleven times this month." "There is nothing wrong with the lamps."
+		read @desk "A list of who has the keys. Third floor, first floor." "Beside the second floor stands only a line."
+	room Black Office 2F   ground LAYOUT_KALOS_LUMIOSE_CITY_BLACK_OFFICE_2F
+		door @stairs-up -> room Black Office 3F@stairs-down
+		person GIRL hex#office @girl-start, faces right, from scene The light on the second floor, until office girl seen
+			"She does not answer."
+		scene The light on the second floor   once, on enter by @stairs-down, until office girl seen
+			"An empty floor, a lamp, a hum."
+			black
+			"The light goes out."
+			wait 1
+			light
+			GIRL appears at @girl-start
+			"There is a girl at the far end. She was not there before."
+			GIRL walks slowly to @girl-end
+			"She does not walk. She glides, as if on a string, and looks straight through you."
+			black
+			wait 1
+			set office girl seen
+			GIRL vanishes
+			light
+			"The light goes on. There is nobody here." "There are no footprints in the dust but yours."
+		read @lamp
+			before office girl seen: "The lamp hums."
+			then: "The lamp has stopped humming. It is as if it were listening."
+		hidden Reaper Cloth @girl-end
+	room Black Office 3F   ground LAYOUT_KALOS_LUMIOSE_CITY_BLACK_OFFICE_3F
+		person CLOTHILDE battle_girl#black @battle-girl, faces right
+			once: "I train here, because it is quiet. The people below never complain. They never even say good day." ; give Protein "I have a whole drawer of it. Up here I am the drawer's only client."
+			then: "One, two, turn. One, two, turn." "There! You saw it too, on the stairs? No? Good."
+		person PELAGIE hex#third @hex-maniac, faces left
+			before office girl seen: "I rented this desk because of the second floor. She never shows herself to ME."
+			then: "She showed herself to you? To YOU? With that cap?" "What did she look at? Did she look at anything?"
+		item Expert Belt @expert-belt-item
+		read @lamp "It is quite an ordinary lamp." "Somebody has written on it: THANK YOU FOR STAYING ON."

@@ -98,6 +98,13 @@ export const TRAINER_MEGAS = [
 	{ name: 'BRUNO', species: ['heracross'] },            // the Silver Cave rematch team
 	{ name: 'BLUE', species: ['pidgeot'] },
 	{ name: 'BROCK', species: ['steelix'] },
+	// Kalos: the four who Mega Evolve in its story, and only in the fights where the ace holds its stone in
+	// trainer_teams.json (`own`). You bring a KEY STONE ashore with you, and most of KALOS has not heard of any of this
+	// yet: SERENA's ABSOL goes with her from the first cave on, and has its stone in KILOUDE.
+	{ name: 'KORRINA', species: ['lucario'], own: true },
+	{ name: 'LYSANDRE', species: ['gyarados'], own: true },
+	{ name: 'SERENA', species: ['absol'], own: true },                // your rival
+	{ name: 'DIANTHA', species: ['gardevoir'], own: true },
 ];
 const lastWord = s => String(s || '').replace(/\(rematch\)/i, '').trim().split(/\s+/).pop().toUpperCase();
 // the ace to arm for a trainer named `displayName`, or null
@@ -107,7 +114,7 @@ export function trainerMegaPick(displayName, party) {
 		if (r.name && r.name !== nm) continue;
 		if (r.cls && !r.cls.test(String(displayName || ''))) continue;
 		for (const sp of r.species) {
-			const mon = [...(party || [])].reverse().find(m => m && m.speciesId === sp);
+			const mon = [...(party || [])].reverse().find(m => m && m.speciesId === sp && (!r.own || MEGA_STONES[m.heldItem]?.forms[sp]));
 			if (!mon) continue;
 			const stone = Object.keys(MEGA_STONES).find(k => stoneEnabled(k) && MEGA_STONES[k].forms[sp]
 				&& megaEnabled(MEGA_STONES[k].forms[sp]) && (sp !== 'charizard' || k === (r.name === 'RED' ? 'charizarditey' : 'charizarditex')));

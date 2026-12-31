@@ -1,0 +1,252 @@
+# Snowbelle City: snow, firs, and a gym whose master is out walking
+place Snowbelle City   kind city, ground LAYOUT_KALOS_SNOWBELLE_CITY, music sinnoh_MUS_DPP_SNOWPOINT, weather snow
+	east -> Route 19, offset -18
+	south -> Route 20, offset -2
+	west -> Route 21, offset 2
+	fly @fly-landing
+	badge ICEBERG BADGE
+
+	# ---- signs
+	sign @city-sign
+		"SNOWBELLE CITY. The snow lies here all year, and so do the CUBCHOO."
+	sign @gym-sign
+		"SNOWBELLE CITY POKéMON GYM. LEADER: WULFRIC. Hard as ice, warm as bread."
+	sign @route-20-sign
+		"South: ROUTE 20, the WINDING WOODS." "Those who are lost should keep to the light."
+	sign @photo-spot-sign
+		"PHOTO SPOT: The frozen firs." "Please smile before your face is too cold for it."
+	read @ring-of-stones
+		"Old stones in a ring. No snow lies between them." "The ground is warm to the hand."
+
+	# ---- the gym is shut: WULFRIC is in Pokémon Village
+	person ARVID hiker#gym @gym-guard, faces down, until wulfric met
+		"The GYM is shut. WULFRIC went for a walk in the WINDING WOODS." "South of the city. He goes to see some friends of his, he says. He never says who." "If you want him, somebody will have to fetch him."
+	# ---- nobody goes to Route 21 without the last badge
+	person HALVAR SINNOH_ACE_TRAINER_SNOW_M#road @west-guard, faces right, until ICEBERG BADGE
+		"The snow has come down on ROUTE 21. Only the LEAGUE lies that way." "WULFRIC lets nobody up there before he has fought them himself. It is a hard road."
+	shut @2,19..@2,21, back right, until ICEBERG BADGE by HALVAR "Hold on! No going west without the badge of SNOWBELLE."
+
+	# ---- people
+	person woman_3#coat @warm-coat-woman, faces left
+		before wulfric met: "Do you want to know where WULFRIC is? So does everybody." "He goes to the woods without a coat. In his sandals!"
+		before ICEBERG BADGE: "He is back! I saw him wave. He had twigs in his beard."
+		after kalos champion: "I knitted a scarf in your colours." "Then I needed it myself. But it is in your colours."
+		then: "They say you broke the ice of an AVALUGG." "Then you must be warm enough without a coat."
+	person little_boy#ice @boy-at-the-ice, faces up
+		before ICEBERG BADGE: "There is a fish in the ice. I have waited two winters for him."
+		then: "I showed the fish my badge. It is made of paper." "He was impressed."
+	person old_man_1#stones @old-man-of-the-stones, faces up
+		before weapon stopped: "These stones stood here before the first house." "Nobody put them up. That is, nobody remembers it."
+		then: "On the day the great light went up in the east, the stones hummed." "Now they are quiet again. I like them better quiet."
+	person old_woman#tutor @move-tutor-outside, faces down
+		"My sister teaches in the house to the west. I taught in the snow." "She has the warm feet, and I have the good stories."
+	person FURCOAT gentleman#east @50,22, faces left
+		before wulfric met: "I came from COURIWAY for the GYM. It is shut." "Now I know every fir by name."
+		then: "WULFRIC let me fight him. It took as long as an egg."
+	person woman_1#south @31,36, faces up
+		before wulfric met: "The WINDING WOODS turn you round. You walk out where you walked in." "My mother always said: go where the light comes through."
+		then: "Nobody knows what WULFRIC does in there." "He comes back smelling of flowers. In this cold!"
+	person CUBCHOO CUBCHOO @24,30, wanders 1
+		"CUBCHOO! It has sneezed on your shoe."
+
+	person SHAYMINGIRL little_girl#gracidea @girl-with-gracidea, faces right
+		before gracidea of snowbelle:
+			if SHAYMIN in the party:
+				"Oh! Oh! The small hedgehog of thanks! It is in my book!" "This flower has waited for it. Please!"
+				give Gracidea
+				set gracidea of snowbelle
+				"Give it to SHAYMIN by day. Then you will see something."
+			else: "I have a flower here that means thank you." "There is one POKéMON it belongs to. It looks like a hedge and is very polite." "If you have it with you, show me!"
+		then: "It flew! I saw it fly! Thank you, flower."
+
+	# ---- things
+	item Full Restore @full-restore
+	hidden Full Heal @hidden-full-heal
+	hidden Icy Rock @hidden-icy-rock
+	hidden X Special @hidden-x-sp-atk
+
+	# ---- the center
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Heal Ball, Net Ball, Nest Ball, Dusk Ball, Quick Ball, Timer Ball, Repeat Ball")
+		use bonding(@by-the-table-west, right, Max Ether)
+		person SINNOH_SKIER_F#center @by-the-table-east, faces left
+			before ICEBERG BADGE: "I have fallen on every slope of this city." "The NURSE keeps a cup ready for me."
+			after kalos champion: "We all watched it on this screen! It was so loud that snow fell off the roof."
+			then: "Up on ROUTE 21 the slopes are even better. For falling, I mean."
+
+	# ---- the boutique with the warm coats
+	door @boutique-door -> room Boutique
+	room Boutique   ground LAYOUT_KALOS_ROOM_BOUTIQUE
+		person SELLER beauty#seller @seller, faces down
+			"Lined coats, lined boots, lined gloves. Even the hangers are lined."
+			ask "A pair of our wool socks for ¥1500? They keep a POKéMON from freezing, too."
+			yes:
+				if money 1500:
+					take money 1500
+					give NeverMeltIce "No, no, that is not a sock. Somebody has left it in the box. Keep it!"
+				else: "Then warm your hands here. That costs nothing."
+			no: "You will be back. Everybody comes back when the wind turns."
+		person SINNOH_SKIER_M#customer @customer, faces left
+			before ICEBERG BADGE: "Does this hat make me look like WULFRIC?" "...Pity."
+			then: "I bought the hat. People wave at me now." "From far away."
+		read @mirror "You, in the mirror." "Your nose is red."
+
+	# ---- the house north of the center
+	door @north-house-door -> room North House
+	room North House   ground LAYOUT_KALOS_ROOM_FAMILY_HOUSE
+		door @stairs -> room North House 2F@stairs
+		person old_man_2#songs @by-the-table, faces left
+			"I collect two moves that hardly anybody can learn." "One belongs to a young swordsman with a horn. The other is a very old song."
+			choose "Which one shall I teach?" The sword, The song
+				The sword:
+					teaches Secret Sword
+				The song:
+					teaches Relic Song
+				leave:
+					"They have waited so long already. They can wait."
+		person woman_2#mother @parent, faces up
+			before ICEBERG BADGE: "My daughter is upstairs, hitting a pillow." "She says it is training."
+			then: "She has seen you fight WULFRIC, through the window." "Now she hits two pillows."
+		read @television "A CHAMPION is seen from behind, in the snow." "It is the wrong hat."
+		read @racing-cups "Cups for sledging. The largest one is for falling off."
+	room North House 2F   ground LAYOUT_KALOS_ROOM_LOFT
+		person battle_girl#bulk @bed, faces right
+			once:
+				"Ha! Hu! Ha! ...Oh. Do not tell my mother I use the good pillow."
+				give TM Bulk Up "It makes you strong, and it makes you hard to push over. Even on ice."
+			then: "Breathe in, stand wide, get bigger. BEARTIC does it like that." "Ha! Hu!"
+		read @television "A film about two PANCHAM and one umbrella."
+
+	# ---- the south-west house: the last moves of the first POKéMON
+	door @south-west-house-door -> room South West House
+	room South West House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		person old_woman#ultimate @person-at-the-table, faces down
+			"The first POKéMON one ever gets grows up last of all." "When it trusts you like its own paws, it can learn a very great move. One, and then it must rest."
+			choose "Which is it? I ask ¥5000, for the stove." Frenzy Plant, Blast Burn, Hydro Cannon
+				Frenzy Plant:
+					teaches Frenzy Plant for money 5000
+				Blast Burn:
+					teaches Blast Burn for money 5000
+				Hydro Cannon:
+					teaches Hydro Cannon for money 5000
+				leave:
+					"Come when you are ready. I shall be by the stove."
+		person BERGMITE BERGMITE @person-by-the-stove
+			"It sits as far from the stove as the stove allows."
+		read @books "How to Dry a Boot. Volume three."
+
+	# ---- the north-west house: the punk and his BISHARP
+	door @north-west-house-door -> room North West House
+	room North West House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		person punk-guy#bisharp @hearth, faces down
+			trade JIGGLYPUFF for BISHARP named CUTLASS, holding BlackGlasses
+				ask "Hey. Nobody hears this. I want a JIGGLYPUFF. A round, pink, soft one. I give a BISHARP for it."
+				no "Yeah. Forget I said it. I am very hard."
+				done "Oh, look at its eyes! I mean... cool. Whatever."
+		person punk-girl#sister @table-end, faces right
+			before weapon stopped: "He polishes his BISHARP all night. Then he looks at pictures of JIGGLYPUFF."
+			then: "I heard TEAM FLARE is finished. Good." "Red suits! In the snow! You saw them a mile off."
+		read @books "Between two loud records stands a small one: Lullabies."
+
+	# ---- the gym: floors of ice that turn a quarter round
+	door @gym-door -> room Gym   closed until wulfric met by ARVID "Nobody in there but the cold. WULFRIC is in the woods to the south."
+	room Gym   ground LAYOUT_KALOS_SNOWBELLE_CITY_GYM, music emerald_MUS_GYM
+		guide @12,27, faces right
+			before badge: "Take care, it is slippery, and it turns! Each switch belongs to one colour." "Press it, and every floor of that colour swings round a quarter." "One bridge breaks, another joins. Press it again, and all is as it was." "WULFRIC uses ICE. FIRE, stones and fists will do it. But you knew that when I was still a boy."
+			after badge: "He laughed so loud that a floor turned by itself!"
+		# the blue floor at (6,21)
+		opens @8,21 when blue floor turned, open tile 656
+		opens @8,22 when blue floor turned, open tile 657
+		opens @6,23 when not blue floor turned, shut tile 658
+		opens @7,23 when not blue floor turned, shut tile 659
+		opens @9,23 when not blue floor turned, shut tile 660
+		opens @10,23 when not blue floor turned, shut tile 661
+		opens @8,24 when blue floor turned, open tile 662
+		opens @8,25 when blue floor turned, open tile 663
+		# the gold floor at (17,21)
+		opens @19,21 when gold floor turned, open tile 691
+		opens @19,22 when gold floor turned, open tile 692
+		opens @17,23 when not gold floor turned, shut tile 693
+		opens @18,23 when not gold floor turned, shut tile 694
+		opens @20,23 when not gold floor turned, shut tile 695
+		opens @21,23 when not gold floor turned, shut tile 696
+		opens @19,24 when gold floor turned, open tile 697
+		opens @19,25 when gold floor turned, open tile 698
+		# the pink floor at (2,14)
+		opens @4,14 when pink floor turned, open tile 621
+		opens @4,15 when pink floor turned, open tile 622
+		opens @2,16 when not pink floor turned, shut tile 623
+		opens @3,16 when not pink floor turned, shut tile 624
+		opens @5,16 when not pink floor turned, shut tile 625
+		opens @6,16 when not pink floor turned, shut tile 626
+		opens @4,17 when pink floor turned, open tile 627
+		opens @4,18 when pink floor turned, open tile 628
+		# the green floor at (11,14)
+		opens @13,14 when not green floor turned, shut tile 703
+		opens @13,15 when not green floor turned, shut tile 708
+		opens @11,16 when green floor turned, open tile 711
+		opens @12,16 when green floor turned, open tile 712
+		opens @14,16 when green floor turned, open tile 714
+		opens @15,16 when green floor turned, open tile 715
+		opens @13,17 when not green floor turned, shut tile 718
+		opens @13,18 when not green floor turned, shut tile 723
+		# the gold floor at (20,14)
+		opens @22,14 when gold floor turned, open tile 691
+		opens @22,15 when gold floor turned, open tile 692
+		opens @20,16 when not gold floor turned, shut tile 693
+		opens @21,16 when not gold floor turned, shut tile 694
+		opens @23,16 when not gold floor turned, shut tile 695
+		opens @24,16 when not gold floor turned, shut tile 696
+		opens @22,17 when gold floor turned, open tile 697
+		opens @22,18 when gold floor turned, open tile 698
+		# the pink floor at (8,7)
+		opens @10,7 when not pink floor turned, shut tile 598
+		opens @10,8 when not pink floor turned, shut tile 603
+		opens @8,9 when pink floor turned, open tile 606
+		opens @9,9 when pink floor turned, open tile 607
+		opens @11,9 when pink floor turned, open tile 609
+		opens @12,9 when pink floor turned, open tile 610
+		opens @10,10 when not pink floor turned, shut tile 613
+		opens @10,11 when not pink floor turned, shut tile 618
+		# the green floor at (15,7)
+		opens @17,7 when green floor turned, open tile 726
+		opens @17,8 when green floor turned, open tile 727
+		opens @15,9 when not green floor turned, shut tile 728
+		opens @16,9 when not green floor turned, shut tile 729
+		opens @18,9 when not green floor turned, shut tile 730
+		opens @19,9 when not green floor turned, shut tile 731
+		opens @17,10 when green floor turned, open tile 732
+		opens @17,11 when green floor turned, open tile 733
+		switch @blue-switch "The blue switch. Press it?" sets blue floor turned
+		switch @gold-switch "The yellow switch. Press it?" sets gold floor turned
+		switch @pink-switch "The pink switch. Press it?" sets pink floor turned
+		switch @green-switch "The green switch. Press it?" sets green floor turned
+
+		trainer IMELDA SINNOH_ACE_TRAINER_SNOW_F @imelda, faces right, sees 1, class Ace Trainer
+			SNEASEL, CLOYSTER
+			meet "One wrong step here, and you slide back to where you began!"
+			beaten "I slid."
+			talk "Yellow is the next one. Look at both yellow floors before you press."
+		trainer VIKTOR SINNOH_ACE_TRAINER_SNOW_M @viktor, faces down, sees 1, class Ace Trainer
+			DELIBIRD, MAMOSWINE
+			meet "A present first, and then the tusks!"
+			beaten "You did not even unwrap it."
+			talk "WULFRIC tells us to be hard on people we like. He likes everybody."
+		trainer SHANNON SINNOH_ACE_TRAINER_SNOW_F#shannon @shannon, faces left, sees 2, class Ace Trainer
+			CRYOGONAL, PILOSWINE, JYNX
+			meet "I guard the pink floors. Nobody has admired them yet."
+			beaten "Admired from below. That counts."
+			talk "Pink turns two floors at once. One of them is far from here."
+		trainer THEO SINNOH_ACE_TRAINER_SNOW_M#theo @theo, faces left, sees 3, class Ace Trainer
+			BEARTIC, VANILLUXE
+			meet "The last switch and the last of us four. Shall we?"
+			beaten "Melted, both of them."
+			talk "Green opens the way up to him. Zip up your coat; he forgets to heat."
+		leader WULFRIC wulfric @wulfric, faces down
+			CRYOGONAL (Levitate; Ice Beam, Confuse Ray, Flash Cannon, Hail), ABOMASNOW (Snow Warning; Ice Beam, Ice Shard, Energy Ball), AVALUGG (Ice Body; Avalanche, Crunch, Curse, Gyro Ball)
+			meet "There you are! Told you I would be back before you." "Know what ice is? Water that made up its mind." "Hit it just so and it cracks. Hit it wrong and you hurt your hand." "I have been waiting for somebody who hits it just so. Come on, then!"
+			beaten "Hah! Right down the middle!"
+			won: "That is it. That is what I walk about in the woods and hope for." ; badge ; "With this one your POKéMON climbs any waterfall in KALOS." ; give TM Ice Beam "A straight cold line. Nothing fancy. Like me." ; "You have all eight now. West of the city runs ROUTE 21, and then VICTORY ROAD." "They will not go easy on you up there. I would be offended if they did."
+			talk after kalos champion: "CHAMPION of KALOS! Come here, let me crush your hand!" "My friends in the woods heard it, too. I told them myself. They like you."
+			talk "Keep standing. When they push, you just keep standing." "Then see who gets tired."

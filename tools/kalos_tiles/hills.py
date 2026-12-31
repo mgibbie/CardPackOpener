@@ -3,7 +3,7 @@ from build import Layer, Set
 from city_houses import station
 from coast import CREST
 from country import DIAL_COLOURS, frost, sundial, windmill
-from grounds import fence, gravel, gravel_colours, letter, paved, steps
+from grounds import fence, gravel, gravel_colours, letter, paved, snow, snow_colours, steps
 from houses import cottage
 from landmarks import BRICK
 from rail import blue_rail, globe_lamp, viaduct
@@ -22,7 +22,7 @@ def diamonds(x, y):
 
 
 def make(general):
-    s = Set('gTileset_KalosHills', {'crest': CREST, 'dial': DIAL_COLOURS, 'brick': BRICK, 'floor': FLOOR_COLOURS, 'flower': FLOWER_COLOURS, 'gravel': gravel_colours(general)}, general)
+    s = Set('gTileset_KalosHills', {'crest': CREST, 'dial': DIAL_COLOURS, 'brick': BRICK, 'floor': FLOOR_COLOURS, 'flower': FLOWER_COLOURS, 'gravel': gravel_colours(general), 'snow': snow_colours(general)}, general)
     a = s.letters
     a['#'] = letter(s, 'grey slabs laid cornerwise', 'floor', GROUND, paved(diamonds, 'ab', 'd'))
     s.grounds['paving'] = s.meta[a['#']['blob'][4] - 512][:4]
@@ -43,6 +43,7 @@ def make(general):
     s.thing('viaduct', [Layer(viaduct(), 'g0')], 0, open_=[(x, y) for x in range(8) for y in (1, 2)], grounds=('water', 'lawn'))
     s.thing('globe lamp', [Layer(globe_lamp(), 'g5')], 1, grounds=streets, on=True)
     props(s, streets, ('bench', 'flower tub', 'town sign'))
+    snow(s)
     return s, ('Dendemille, Anistar and Couriway: windmill, crystal sundial, brick station, viaduct (a walk of two rows from east to west; set side by side), cottages, '
-               'yellow globe lamps, grey slabs laid cornerwise (#), frosted grass (q), a river between stone banks (c), a pale gravel road (s), broad grey steps (k), blue railing (=). '
+               'yellow globe lamps, grey slabs laid cornerwise (#), frosted grass (q), snow on the grass where a snowfield begins (*), a river between stone banks (c), a pale gravel road (s), broad grey steps (k), blue railing (=). '
                '"x on paving", "x on frost". Waterfalls are General\'s own.')

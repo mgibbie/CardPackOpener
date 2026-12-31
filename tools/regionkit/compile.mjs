@@ -24,10 +24,10 @@ import { WAYS, link } from './ways.mjs';
 export const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../overworld');
 const tables = new Map();
 
-/** o: { data, engine, assume[], lack[], release } */
+/** o: { data, engine, assume[], lack[], release, more[]: folders beside the data folder, mine[]: the only places to read } */
 export async function compile(dir, o = {}) {
-	const engineDir = path.resolve(o.engine || ENGINE), dataDir = path.resolve(o.data || path.join(engineDir, 'data')), at = `${dataDir}|${engineDir}`;
-	if (!tables.has(at)) tables.set(at, readTables(dataDir, engineDir));
+	const engineDir = path.resolve(o.engine || ENGINE), dataDir = path.resolve(o.data || path.join(engineDir, 'data')), more = (o.more || []).map(d => path.resolve(d)), at = [dataDir, engineDir, ...more].join('|');
+	if (!tables.has(at)) tables.set(at, readTables(dataDir, engineDir, more));
 	const T = await tables.get(at), rep = new Report(), F = readFeatures(engineDir, o.assume, o.lack);
 	const ctx = {
 		rep, T, F, dir: path.resolve(dir), engineDir, dataDir, places: new Map(), units: [], trainers: [], teams: {}, scenes: [], events: new Map(), moulds: new Map(), falls: [],
@@ -51,7 +51,7 @@ export async function compile(dir, o = {}) {
 		check(ctx); unused(ctx);
 		falls(ctx, ctx.region.node, 'levels', 'every trainer stands at the levels 1 to 6 and every wild list at 1, whoever comes');
 		if (!rep.errors.length) dryRun(ctx);
-		if (!rep.errors.length) ledger(ctx);
+		if (!rep.errors.length && !o.mine) ledger(ctx);
 	} catch (e) { if (!rep.errors.length) throw e; }
 	return done(ctx);
 }
@@ -66,11 +66,14 @@ function arrive(ctx) {
 }
 /** Machines the engine knows on their one old map only (ENGINE_NEEDS E13). */
 const ONE_MAP = ['cans', 'beams', 'sliding doors', 'gates', 'turning floor', 'cracked floor', 'thin ice', 'dark maze'];
+/** The ways that are told more on the lines under them. */
+const DEEP = ['switch', 'quiz', 'order', 'lift'];
 function line(ctx, u, n) {
 	const w = n.toks[0]?.t === 'w' ? n.toks[0].v.toLowerCase() : null, c = new Cursor(n); c.i = 1;
 	if (w === 'scene') return;
 	const f = w && (Object.hasOwn(FORMS, w) ? FORMS[w] : Object.hasOwn(WAYS, w) ? WAYS[w] : null);
 	if (!f) { c.i = 0; const m = c.oneOf(...ONE_MAP); if (m) refuse(n, 'R6', `tied to one map in the engine: ${m}`); if (w === 'double' || w === 'call') refuse(n, 'T4', `"${w}" is not built yet`); refuse(n, 'T2', `I do not know the word "${n.toks[0]?.v}" here`); }
+	if (f === WAYS[w] && n.kids.length && !DEEP.includes(w)) ctx.rep.err(n.kids[0], 'T2', `nothing stands under a line "${w} ..."; write it on the line itself`);   // (it would be read by nobody: a door stayed open for that)
 	f(ctx, u, c, n);
 }
 /** Names that went out to players once may not vanish. */
@@ -98,7 +101,7 @@ function unused(ctx) {
 	for (const [what, list] of [['picture', r.pictures], ['class', r.classes]]) for (const w of list.keys()) if (!r.used.has(`${what} ${w}`)) ctx.rep.warn(r.saidAt.get(`${what} ${w}`), 'O4', `the ${what} "${w}" is given here and nobody uses it`);
 }
 function done(ctx) {
-	const rep = ctx.rep, rel = ctx.opts.release;
+	const { rep, T } = ctx, rel = ctx.opts.release;
 	for (const f of ctx.falls) rep[rel ? 'err' : 'warn'](f.node, 'R5', f.msg);
 	if (rel) for (const t of rep.todos) rep.err(t, 'R7', t.msg);
 	const ok = !rep.errors.length, files = new Map();
@@ -108,7 +111,7 @@ function done(ctx) {
 			files.set(`data/scripts/${u.stem}.json`, JSON.stringify(u.scriptFile));
 			files.set(`data/strings/${u.stem}.json`, JSON.stringify(u.stringFile));
 			if (u.ground.own) files.set(`data/layouts/${u.layoutId}.json`, fs.readFileSync(u.ground.file, 'utf8'));
-			for (const id of u.usesLayouts || []) { const f = path.join(ctx.dir, 'ground', 'layouts', `${id}.json`); if (fs.existsSync(f)) files.set(`data/layouts/${id}.json`, fs.readFileSync(f, 'utf8')); }
+			for (const id of u.usesLayouts || []) { const f = T.layoutDirs(ctx.dir).slice(0, -1).map(d => path.join(d, `${id}.json`)).find(p => fs.existsSync(p)); if (f) files.set(`data/layouts/${id}.json`, fs.readFileSync(f, 'utf8')); }
 		}
 		files.set('region.json', regionFile(ctx, ctx.units));
 	}

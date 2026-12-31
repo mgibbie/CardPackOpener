@@ -79,7 +79,7 @@ if (fs.existsSync(path.join(DATA, 'shared_scripts.json'))) scan('shared scripts'
 
 // --- hand-written lists in the game's code (starters, legendaries, roamers, prizes, rival and villain teams, trades…):
 //     a fakemon named in one of them, as a quoted id
-const CODE = { 'main.js': 'the starters and boot lists', 'rivals.js': 'a rival\'s team', 'quest.js': 'a villain team', 'ow_story.js': 'story gifts and partner teams', 'ow_minigames.js': 'Trainer Hill themes', 'ow_venues.js': 'the Bug-Catching Contest', 'ow_gamecorner.js': 'Game Corner prizes', 'ow_legendaries.js': 'a hand-placed legendary', 'legendaries_postgame.js': 'a postgame legendary', 'ow_features.js': 'the roamers', 'regional_forms.js': 'a regional form or its evolution' };
+const CODE = { 'main.js': 'the starters and boot lists', 'rivals.js': 'a rival\'s team', 'quest.js': 'a villain team', 'ow_story.js': 'story gifts and partner teams', 'ow_minigames.js': 'Trainer Hill themes', 'ow_venues.js': 'the Bug-Catching Contest', 'ow_gamecorner.js': 'Game Corner prizes', 'ow_legendaries.js': 'a hand-placed legendary', 'legendaries_postgame.js': 'a postgame legendary', 'ow_unova_legends.js': 'a legendary of UNOVA', 'ow_features.js': 'the roamers', 'regional_forms.js': 'a regional form or its evolution' };
 for (const [f, what] of Object.entries(CODE)) {
 	const p = path.join(ROOT, 'overworld', f); if (!fs.existsSync(p)) continue;
 	const seen = new Set(); for (const m of fs.readFileSync(p, 'utf8').matchAll(/['"]([a-z][a-z0-9\-]{2,})['"]/g)) if (fake.has(m[1]) && !seen.has(m[1])) { seen.add(m[1]); add(m[1], { k: 'code', where: 'overworld/' + f, how: what }); }

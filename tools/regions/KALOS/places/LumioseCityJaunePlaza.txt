@@ -1,0 +1,129 @@
+# The east of the wheel: the yellow stone, the canal bridge, the gate of Route 16.
+place Lumiose City Jaune Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_JAUNE_PLAZA, section Lumiose City
+	north -> Lumiose City North Boulevard East, offset -29
+	south -> Lumiose City South Boulevard East, offset -56
+	door @terrace-house-door -> room Terrace House
+	door @corner-house-door -> room Corner House
+	door @route-16-gate -> room Route 16 Gate@west
+
+	# ---- signs
+	sign @jaune-plaza-sign "JAUNE PLAZA. The yellow stone is one of five."
+	sign @canal-sign "THE CANAL. No swimming, no boats, no shouting at the MAGIKARP."
+	sign @route-16-sign "ROUTE 16, to DENDEMILLE TOWN." "Bring a scarf, says the wind."
+	sign @north-boulevard-sign "NORTH BOULEVARD, straight up."
+	sign @south-boulevard-sign "SOUTH BOULEVARD, straight down."
+	sign @bridge-sign "THE YELLOW BRIDGE. Ten people at a time, or one SNORLAX."
+	read @yellow-obelisk
+		"A yellow stone. At noon it throws no shadow at all."
+		"Somebody has written the hours round its foot."
+
+	person FERDINAND cab-bald#cab @18,56, faces down
+		if money 710:
+			choose "Where to? It is 710, wherever it is." VERT PLAZA, BLEU PLAZA, MAGENTA PLAZA, The station, The hotel, Nowhere
+				VERT PLAZA: take money 710 ; "Straight down, then!" ; warp to Lumiose City South Boulevard East@cab-stand
+				BLEU PLAZA: take money 710 ; "Hold on to your hat!" ; warp to Lumiose City South Boulevard West@cab-stand
+				MAGENTA PLAZA: take money 710 ; "I know a short cut!" ; warp to Lumiose City Magenta Plaza@cab-stand
+				The station: take money 710 ; "Catching a train? We shall see." ; warp to Lumiose City North Boulevard West@cab-stand
+				The hotel: take money 710 ; "Very grand. Wipe your shoes." ; warp to Lumiose City North Boulevard East@cab-stand
+				Nowhere: "Then I will count my hub caps. Four."
+				leave: "Then I will count my hub caps. Four."
+		then: "710 is the fare, and you have not got it." "He winds the window up again."
+	scene FERDINAND settles the bill   once, talk to FERDINAND, if power back and not money 710
+		FERDINAND "No 710? Hm." "Some drivers call the police. I call my POKéMON."
+		battle FERDINAND#bill (NOCTOWL, STANTLER)
+			beaten "That was a sharp corner!"
+		heal
+		FERDINAND "Keep what you have won. It will pay for the next ride."
+
+	# ---- the gate of ROUTE 16
+	shut @32,51, back down, until factory free by BASTIDE "No further, please. TEAM FLARE is on the roads round LAVERRE." "While they sit in the FACTORY this gate stays shut."
+	person BASTIDE sinnoh_policeman#gate @guard-of-route-16, faces left
+		before factory free: "Men in orange suits were seen on ROUTE 16, counting boxes." "The boxes came from the BALL FACTORY by LAVERRE. Somebody ought to have a look there."
+		before weapon risen: "The FACTORY is free, so the gate is too. That is how it should go." "Mind the wind on ROUTE 16."
+		before weapon stopped: "Whoever has family in DENDEMILLE has gone there." "As if it were further away from the sky."
+		then: "All in, all out, all well." "I had to learn to say that again."
+
+	# ---- LOOKER's call
+	scene The call at the east gate   once, on enter, after ring stronger, until looker calls
+		sound ui_select
+		"Your HOLO CASTER rings. A man in a long coat looks over his shoulder."
+		"LOOKER: Psst. Is this the CHAMPION? Do not say yes. Cough."
+		"LOOKER: I have opened a bureau in this city, and I need you."
+		"LOOKER: ROUGE PLAZA, straight north and then left. The side street." "The brown door. The picture goes out."
+		set looker calls
+
+	# ---- the people
+	person BARNABE old_man_2#north @old-man, faces right
+		before broadcast heard: "I sit on the same bench as my father, and as his father." "It is getting a little narrow."
+		before weapon stopped: "Three wars has this bench seen, my father said." "I dust it every morning now."
+		then: "My grandson sat beside me yesterday, for the first time." "He fidgets. He will learn it."
+	person CELESTINE little_girl#obelisk @girl-at-the-obelisk, faces left
+		"It is a clock! The stone is the hand." "It is exactly pigeon o'clock."
+	person woman_1#railing @woman-at-the-railing, faces down
+		before weapon stopped: "I dropped my ring in there on my wedding day." "He said: then we must stay here. So we stayed."
+		then: "The water stood still for one moment on that day." "I nearly saw the ring."
+	person AUGUSTIN reporter_f#film @cameraman, faces left
+		before broadcast heard: "We film the plaza at dawn. Nobody is ever up." "It is a very quiet film."
+		before weapon stopped: "They have asked me to film the empty streets. I turned the camera to the wall."
+		then: "We film the plaza at dawn again. Now they all are up!" "They say they do not want to miss any more of them."
+	person CESAR fisher#jaune @fisherman-on-the-quay, faces down
+		"The other bank has the MAGIKARP today." "He comes over to us on Thursdays."
+	person EDGAR gentleman#hat @man-with-a-hat, faces left
+		before factory free: "I had a hat made for the parade. There is no parade? Then I am early."
+		before kalos champion: "The hat is still waiting for its parade." "I have moth balls in it."
+		then: "The parade! Did you see the hat?" "Everybody behind me saw nothing else."
+	person LISON skater-f#bridge @runner-on-the-bridge, faces right
+		"Up the bridge, down the bridge. The bridge does not get tired."
+	person PIA little_girl#twin @twin, faces left
+		before kalos champion: "I have a twin. She is on the other side of the canal, being angry." "I am the nice one. She says so too, of herself."
+		then: "We made up, for your parade. We had only one flag."
+	person GONTRAN man#neighbour @neighbour, faces right
+		before weapon risen: "They are painting the terrace house yellow. It is called the yellow plaza, so it must be." "Mine is grey. I am resisting."
+		then: "I have painted my house yellow after all." "I wanted to see something in the morning."
+	person MARLENE schoolgirl#south @school-kid, faces down
+		before broadcast heard: "We had to write what we want to be. I wrote: taller."
+		before weapon stopped: "School is shut. All year I wished for that." "Not like this."
+		then: "We had to write what we did on that day." "I wrote: held hands with everybody."
+	person gardener#flowers @woman-by-the-flowers, faces left
+		"These flowers turn towards the yellow stone, not the sun." "I have stopped arguing with them."
+	person boy#quay @boy-on-the-quay, faces down
+		"I have thrown in a message in a bottle." "It says: please give back the bottle."
+	person old_woman#lamps @woman-under-the-lamps, faces down
+		before weapon stopped: "I can read under this lamp until midnight. At home I should have to pay for it."
+		then: "On that night everybody came to my lamp." "I read aloud. I did not even stop at the kissing."
+
+	# ============ two houses
+	room Terrace House   ground LAYOUT_KALOS_ROOM_HOUSE
+		person AMELIE woman_3#terrace @by-the-table, faces right
+			before broadcast heard: "We have the only terrace on the plaza. It faces the wall."
+			before weapon stopped: "I have laid the table for all my children. They are grown up, and they all came."
+			then: "Now they come every Sunday. I have bought a second pot."
+		person child-m#terrace @by-the-door, faces up
+			"I guard the door. The password is: cake." "You did not say it. But you look like somebody who has cake."
+		read @by-the-books "HOW TO GROW LEMONS IN THE SHADE." "In pencil: You do not."
+		read @long-table
+			before weapon stopped: "Six plates, and a high chair that nobody has needed for years."
+			then: "Eleven plates now, and the high chair is back in use."
+	room Corner House   ground LAYOUT_KALOS_ROOM_PARLOUR
+		person AURELIEN painter#corner @host, faces down
+			once: "I paint the canal every day, and every day it is a different colour." "This one came out too blue. The other thing came out of the canal. Take it." ; give Pearl
+			then: "Today it is green." "I have run out of green."
+		person sinnoh_middle_aged_woman#corner @guest, faces down
+			before kalos champion: "He wants to paint me as a queen." "I said: with a chair, then."
+			then: "He wants to paint the CHAMPION. He asked me to sit still in a cap." "So I sat."
+		read @books "Eleven books about blue." "One about soup."
+
+	# ============ the gate house of Route 16
+	room Route 16 Gate   ground LAYOUT_KALOS_ROOM_GATE_WE
+		door @east -> Route 16@lumiose-gate
+		person sinnoh_policeman#route-16 @guard, faces down
+			before abomasnow free: "DENDEMILLE says it smells of snow, and there is a MAMOSWINE missing." "How does one mislay a MAMOSWINE?"
+			before weapon stopped: "The telephone has not rung since that voice was in the air."
+			then: "Snow, then a thaw, then snow. DENDEMILLE is quite itself again."
+		person punk-girl#route-16 @traveller, faces up
+			"There is a hotel out there that has no guests and no roof." "The service is better than you would think."
+		person old_man_1#scarf @10,3, faces left
+			"I read the weather, and then I go home again." "One need not take part in everything."
+		read @weather-board
+			before abomasnow free: "ROUTE 16 today: wind and wet leaves." "DENDEMILLE: snow, too much of it."
+			then: "ROUTE 16 today: wind and dry leaves." "DENDEMILLE: snow, just right."

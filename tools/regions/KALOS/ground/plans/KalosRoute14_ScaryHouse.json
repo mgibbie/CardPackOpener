@@ -29,10 +29,10 @@
   {"what": "mat", "x": 5, "y": 9, "name": "mat"}
  ],
  "marks": {
-  "storyteller": [7, 8],
+  "storyteller": [6, 7],
   "shauna": [5, 8],
-  "tierno": [8, 8],
-  "trevor": [3, 8],
+  "tierno": [7, 8],
+  "trevor": [4, 8],
   "you": [6, 8]
  }
 }

@@ -12,6 +12,7 @@ import { DEAD_WARPS } from './crystal_dead_warps_data.js';
 import { forcedMove } from './forced_moves.js';
 import { bikeStep } from './bike_ground.js';
 import { packReader } from './datapack.js';
+import { cellRedrawn, motionOf, moveCells, standStill, tileClock } from './tile_motion.js';
 // a script-lockable warp cell's value as its LAYOUT ships it, captured the first
 // time the layout object is seen (before any setmetatile reaches it): the bundle
 // cache and the shared JSON keep a closed door closed across visits, which the GBA
@@ -338,7 +339,16 @@ async function loadTilesetsFor(layout) {
 	ts.primaryTileCount = ts.primary ? ts.primary.tilesPerBand : 640;
 	ts.primaryMetatileCount = ts.primaryTileCount;
 	await applySharedPalettes(ts, layout);
+	if (!base && !ts.incomplete) addMotion(ts, layout);   // not waited for: the map stands still until it lands
 	return ts;
+}
+// what moves in this pair (tile_motion.js): ts.motion, once its files are here
+const tilesetFile = f => getJSON(`${DATA}/tilesets/${f}`);
+async function addMotion(ts, layout) {
+	const names = [layout.primary_tileset, layout.secondary_tileset];
+	const m = await motionOf(`${layout.game}|${names.join('|')}`, ts, names.map(n => n ? palStem(n, layout.game) : null), tilesetFile,
+		{ blockOf: metatileOf, drawBlock: drawMetatileTo, palettes: palettesOf });
+	if (m) ts.motion = m;
 }
 
 // ---------- shared BG palettes ----------
@@ -351,10 +361,10 @@ async function loadTilesetsFor(layout) {
 const NUM_PALS_IN_PRIMARY = { emerald: 6, firered: 7, sinnoh: 6 }, NUM_PALS_TOTAL = 13;   // (Sinnoh: the demake keeps Emerald's split, include/fieldmap.h)
 const palStem = (name, game) => `${tsPrefix(game)}${mangle(gfxName(name, game))}`;   // palettes travel with the graphics
 let palIndex = null;
-function tilePalettes(name, game) {
+const tilePalettes = (name, game) => palettesOf(palStem(name, game));
+function palettesOf(stem) {
 	palIndex ||= getJSON(`${DATA}/tilesets/pal_index.json`).then(a => new Set(a)).catch(() => new Set());
-	return palIndex.then(have => have.has(palStem(name, game))
-		? getJSON(`${DATA}/tilesets/${palStem(name, game)}_pal.json`).catch(() => null) : null);
+	return palIndex.then(have => have.has(stem) ? getJSON(`${DATA}/tilesets/${stem}_pal.json`).catch(() => null) : null);
 }
 function repaintBands(img, own, other, from, to) {
 	const { w, h } = own;
@@ -389,7 +399,10 @@ async function applySharedPalettes(ts, layout) {
 		if (pairCache.size > 8) pairCache.delete(pairCache.keys().next().value);
 	}
 	const sheets = await pairCache.get(key);
-	if (sheets) { ts.primary.img = sheets.primary; ts.secondary.img = sheets.secondary; }
+	if (!sheets) return;
+	if (sheets.primary !== ts.primary.img) ts.primary.lent = [n, NUM_PALS_TOTAL];   // the bands that wear the other's colours
+	if (sheets.secondary !== ts.secondary.img) ts.secondary.lent = [0, n];
+	ts.primary.img = sheets.primary; ts.secondary.img = sheets.secondary;
 }
 
 function metatileOf(ts, metatileId) {
@@ -405,7 +418,8 @@ function metatileOf(ts, metatileId) {
 const layerTypeOf = attr => (attr & 0x60000000) >>> 29;
 
 // ---------- tile drawing ----------
-function drawTileTo(ctx, ts, tileId, dx, dy) {
+// swap(side, tile, palette, quarter) (tile_motion.js): another picture for the tile, { img, sx, sy }, or null for the sheet's
+function drawTileTo(ctx, ts, tileId, dx, dy, swap, quarter) {
 	const index = tileId & TILE_INDEX_MASK;
 	const fx = (tileId & FLIP_X) !== 0, fy = (tileId & FLIP_Y) !== 0;
 	const pal = (tileId & PAL_MASK) >> 12;
@@ -421,31 +435,32 @@ function drawTileTo(ctx, ts, tileId, dx, dy) {
 	}
 	if (!side) return;
 	const perRow = side.img.width / TILE;
-	const sx = (local % perRow) * TILE;
-	const sy = pal * side.bandH + Math.floor(local / perRow) * TILE;
+	const now = swap?.(side === ts.primary ? 0 : 1, side === ts.primary ? index : index - ts.primaryTileCount, pal, quarter), img = now ? now.img : side.img;
+	const sx = now ? now.sx : (local % perRow) * TILE;
+	const sy = now ? now.sy : pal * side.bandH + Math.floor(local / perRow) * TILE;
 
 	if (fx || fy) {
 		ctx.save();
 		ctx.translate(dx + (fx ? TILE : 0), dy + (fy ? TILE : 0));
 		ctx.scale(fx ? -1 : 1, fy ? -1 : 1);
-		ctx.drawImage(side.img, sx, sy, TILE, TILE, 0, 0, TILE, TILE);
+		ctx.drawImage(img, sx, sy, TILE, TILE, 0, 0, TILE, TILE);
 		ctx.restore();
 	} else {
-		ctx.drawImage(side.img, sx, sy, TILE, TILE, dx, dy, TILE, TILE);
+		ctx.drawImage(img, sx, sy, TILE, TILE, dx, dy, TILE, TILE);
 	}
 }
 
 // draw one metatile's bottom or top tiles (COVERED: top tiles go to bottom pass)
-export function drawMetatileTo(ctxBottom, ctxTop, ts, metatileId, dx, dy) {
+export function drawMetatileTo(ctxBottom, ctxTop, ts, metatileId, dx, dy, swap) {
 	const { tiles, attr } = metatileOf(ts, metatileId);
 	if (!tiles) return;
 	const covered = layerTypeOf(attr) === LAYER_COVERED;
 	for (let i = 0; i < 4; i++) {
-		if (tiles[i] || ts.tile0) drawTileTo(ctxBottom, ts, tiles[i], dx + (i % 2) * TILE, dy + ((i / 2) | 0) * TILE);
+		if (tiles[i] || ts.tile0) drawTileTo(ctxBottom, ts, tiles[i], dx + (i % 2) * TILE, dy + ((i / 2) | 0) * TILE, swap, i);
 	}
 	const topCtx = covered ? ctxBottom : ctxTop;
 	for (let i = 4; i < 8; i++) {
-		if (tiles[i]) drawTileTo(topCtx, ts, tiles[i], dx + ((i - 4) % 2) * TILE, dy + (((i - 4) / 2) | 0) * TILE);
+		if (tiles[i]) drawTileTo(topCtx, ts, tiles[i], dx + ((i - 4) % 2) * TILE, dy + (((i - 4) / 2) | 0) * TILE, swap, i - 4);
 	}
 }
 
@@ -833,6 +848,7 @@ export class World {
 			cb.clearRect(dx, dy, META, META);
 			ct.clearRect(dx, dy, META, META);
 			drawMetatileTo(cb, ct, cur.ts, v & METATILE_MASK, dx, dy);
+			cellRedrawn(cur.canvases, ty * lay.width + tx);
 		}
 		return true;
 	}
@@ -855,6 +871,7 @@ export class World {
 			cb.clearRect(dx, dy, META, META);
 			ct.clearRect(dx, dy, META, META);
 			drawMetatileTo(cb, ct, cur.ts, value & METATILE_MASK, dx, dy);
+			cellRedrawn(cur.canvases, ty * lay.width + tx);
 		}
 		return true;
 	}
@@ -960,6 +977,28 @@ export class World {
 		if (b === 0x16 || b === 0x17) return this.elevationAt(tx, ty) === 1;   // a puddle, a beach's shallows: waded through, unless they lie at the sea's own height
 		if (b === 0x1A || b === 0x1B) return owner?.layout?.game === 'firered';   // the water under CYCLING ROAD (HOENN's 0x1B is a stair)
 		return (b >= 0x10 && b <= 0x19) || (b >= 0x50 && b <= 0x53);   // ...and a current is water too (MetatileBehavior_IsSurfableWaterOrUnderwater)
+	}
+
+	/** Bring what moves on the ground (water, flowers, torches: tile_motion.js) up to the clock, in the squares about to be drawn:
+	 *  this map's, its neighbours' and the border's. `still`: as the sheets have it (the map editor). Returns the squares redrawn. */
+	moveTiles(camX, camY, still) {
+		const cur = this.current, lay = cur.layout, t = tileClock.now(); still = !!still || standStill();
+		const x0 = Math.floor(camX / META), y0 = Math.floor(camY / META), x1 = Math.floor((camX + VIEW_W - 1) / META), y1 = Math.floor((camY + VIEW_H - 1) / META);
+		const move = (b, ox, oy) => {
+			const m = b.ts?.motion; if (!m) return 0;
+			m.tick(t, still);
+			return moveCells(m, b.canvases, b.layout.map, b.layout.width, b.layout.height, x0 - ox, y0 - oy, x1 - ox, y1 - oy);
+		};
+		let n = move(cur, 0, 0);
+		for (const c of this.connections) n += move(c, ...DIR_OFFSET(c.dir, lay, c));
+		const b = cur.borderCv, m = cur.ts?.motion;
+		if (b && m && (x0 < 0 || y0 < 0 || x1 >= lay.width || y1 >= lay.height)) { m.tick(t, still); n += moveCells(m, b, lay.border, b.bw, b.bh, 0, 0, b.bw - 1, b.bh - 1); }
+		return n;
+	}
+	/** Has this square of the current map a tile that moves? */
+	tileMoves(tx, ty) {
+		const m = this.current?.ts?.motion, v = m && this.current.layout.map[ty]?.[tx];
+		return v != null && !!m.block(v & METATILE_MASK);
 	}
 
 	// draw one layer ('bottom'|'top') of world around camera

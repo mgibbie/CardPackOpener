@@ -9,7 +9,7 @@
 //               that only appears at night lives here and nowhere else
 //   more        encounters_more.js — the rarer rows beside every one of those tables
 //   starter     the 3x3 region picker (STARTERS in main.js)
-//   legendary   LEGENDARY_ENCOUNTERS (ow_legendaries.js + legendaries_postgame.js)
+//   legendary   LEGENDARY_ENCOUNTERS (ow_legendaries.js + legendaries_postgame.js + ow_unova_legends.js)
 //   trade       trades.json — the mon an NPC hands over
 //   gift        `givemon` in any of the 1548 transpiled map scripts (fossils,
 //               Eevee, Lapras, the Hitmons, Togepi's egg, ...)
@@ -112,6 +112,9 @@ if (!process.argv.includes('--ignore-postgame')) {
 {
 	const pg = fs.readFileSync('overworld/legendaries_postgame.js', 'utf8');
 	for (const m of pg.matchAll(/\bring\('([a-z0-9_]+)'/g)) add(m[1], 'legendary');
+	// UNOVA's thirteen, at home: eleven on their squares, two on the roads
+	const un = fs.readFileSync('overworld/ow_unova_legends.js', 'utf8');
+	for (const m of un.matchAll(/\b(home|roamer)\('([a-z0-9_]+)'/g)) add(m[2], m[1] === 'roamer' ? 'roamer' : 'legendary');
 }
 // ...and the hand-placed table in ow_legendaries.js. Note the name: LEGENDARY_ENCOUNTERS is
 // now the MERGE of the two, so reading from it here would find a spread

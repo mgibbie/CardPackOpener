@@ -1,0 +1,153 @@
+# Walls like mirrors on four floors. Some people here can only be seen in the glass.
+place Reflection Cave   kind cave
+	floor 1F ground LAYOUT_KALOS_REFLECTION_CAVE_1F
+	floor B1F ground LAYOUT_KALOS_REFLECTION_CAVE_B1F
+	floor B2F ground LAYOUT_KALOS_REFLECTION_CAVE_B2F
+	floor B3F ground LAYOUT_KALOS_REFLECTION_CAVE_B3F
+
+	on 1F:
+		door @south-mouth -> Route 11@cave-mouth
+		door @south-stairs -> floor B1F@nook-stairs
+		door @east-stairs -> floor B1F@north-stairs
+		door @far-stairs -> floor B1F@far-stairs-up
+		door @north-mouth -> Shalour City@cave-mouth
+		boulder @short-cut-boulder
+		item Nest Ball @nest-ball
+		item Revive @revive
+		item Moon Stone @moon-stone
+
+		trainer LANE backpacker @backpacker-lane, faces left, sees 4
+			LINOONE
+			meet "Did you see me come round the corner?" "No? I saw you. Twice."
+			beaten "Both of you won."
+			talk "If somebody walks straight at you and does not blink," "it is a wall."
+		trainer HEDVIG battle_girl @battle-girl-hedvig, faces left, sees 3
+			THROH, HAWLUCHA
+			meet "I train against my reflection." "It never lets me win. Now you!"
+			beaten "You are worse than the mirror."
+			talk "The mirror and I have a draw." "Four hundred times now."
+		trainer MONIQUE ace-f @ace-trainer-monique, faces down, sees 3
+			DODUO, GRANBULL, HELIOPTILE
+			meet "Good posture. Good boots." "Now show me what is behind them."
+			beaten "Everything was behind them."
+			talk "Turn round before you leave the cave." "It always looks better from the far end."
+		trainer DUNSTAN hiker @hiker-dunstan, faces down, sees 4
+			SANDILE, DWEBBLE, DIGGERSBY
+			meet "HO!" "...Ho, ho, ho. Did you hear that? Four times! Come on, once more with POKéMON!"
+			beaten "Oh. Oh, oh, oh."
+			talk "This is the best corner for shouting." "I tried them all. My wife waits outside."
+
+		person gentleman#glass @reveal-glass-man, faces down
+			once: "I polish the walls here. It takes me a year. Then I start again." "You have looked into every one of them, have you not?" ; give Bright Powder "Dust from the glass. In the light it makes the other fellow blink."
+			then: "My grandfather had a hand mirror from this rock." "It showed people as they really are. Nobody wanted it."
+		person woman_2#glass @before-the-glass, faces up
+			"Look in there. Same path, same stones," "but the lady in it has better hair."
+		read @before-the-glass+1,-1 "A stranger with your cap looks back at you." "The stranger blinks first."
+
+	on B1F:
+		door @slope-mouth -> Route 11@slope-mouth
+		door @south-west-stairs -> floor B2F@south-stairs
+		door @far-stairs -> floor B2F@north-stairs
+		item Black Belt @black-belt
+		item Hyper Potion @hyper-potion
+		item Escape Rope @escape-rope
+		item Iron @iron
+
+		trainer MONAMI tourist-f @tourist-monami, faces down, sees 3
+			NIDORINA
+			meet "I have taken two hundred pictures in here." "I am in every one of them."
+			beaten "That one I shall delete."
+			talk "I only wanted a picture of a wall." "There I am again, waving."
+		trainer IGOR belt @black-belt-igor, faces left, sees 1
+			SAWK
+			meet "Aha! You saw a man in the glass, and looked for him in the wrong place!"
+			beaten "And yet you found me."
+			talk "Watch the walls, not the way." "Who hides from your eyes forgets the glass."
+		trainer FRANZ psychic-m @psychic-franz, faces down, sees 3
+			CHIMECHO, GOLETT
+			meet "Do not speak. The glass repeats everything." "It told me you were coming."
+			beaten "It did not tell me that."
+			talk "The bell and the glass ring on the same note." "GOLETT covers its ears. It has none."
+		trainer HARUTO tourist-m @tourist-haruto, faces up, sees 2
+			NIDORINO
+			meet "Is this the way out? I asked a man." "The man was me."
+			beaten "Now I am lost and beaten."
+			talk "I have a map. In the mirror it is correct."
+		trainer YUU & AMI man & woman_1 @honeymooner-yuu & @honeymooner-ami, faces down, sees 2, class Honeymooners
+			COMBEE & VESPIQUEN
+			meet "Four of us in this wall." & "Romantic, is it not?"
+			beaten "All four of us lost." & "Still romantic."
+			talk "She wanted the sea." "I read the map." & "We shall come to the sea." "In the end."
+		trainer EMIL ace-m @ace-trainer-emil, faces up, sees 3
+			PINSIR, ABSOL
+			meet "ABSOL has stared at that wall since morning." "I thought it was a warning. It was you."
+			beaten "It was a warning."
+			talk "Now it stares at the wall again." "I am not asking."
+
+		person nurse#deep @healing-girl, faces down
+			"You look tired, and so does the one in the wall." ; heal ; "There. Both of you look better."
+		read @igor-in-the-glass+0,-1 "In the glass a man in a white suit is standing right beside you." "He puts a finger to his lips."
+
+		# ---- TIERNO has found the best wall in KALOS to dance at
+		scene TIERNO at the mirror   once, talk to TIERNO
+			TIERNO "{player}! Look, look! One step, and there are nine of me!"
+			TIERNO jumps
+			TIERNO "All nine in time! I have waited all my life for that."
+			TIERNO "It is dark in the corners, though. A nice man gave me this against it."
+			give TM Flash "I have two left feet and two of these."
+			TIERNO "I go on to SHALOUR when my feet hurt. See you by the sea!"
+			set tierno danced
+			TIERNO leaves by @nook-stairs
+		person TIERNO tierno#mirror @tierno, faces right, until tierno danced
+			"Five, six, seven, eight..."
+
+	on B2F:
+		door @deep-stairs -> floor B3F@stairs
+		item TM Gyro Ball @tm74
+		item Alakazite @alakazite, from ring stronger
+		item Earth Plate @earth-plate
+		mark east-glass @11,10
+		person scientist#pool @13,12, faces up
+			before weapon risen: "The rock below hums. Up here you only see it, as a ring in the water."
+			before weapon stopped: "It is not humming now. It is singing." "I do not like the song."
+			then: "Back to humming." "I sleep in a tent beside it. It is company."
+		read @pool-of-light+0,-1 "Light falls into the glass and does not come out again."
+		read @east-glass "There is a door in the glass." "There is none in the wall behind you."
+
+	on B3F:
+		mark crystal @7,12
+		read @crystal
+			before kalos champion: "Pink crystals, each cut like a jewel." "The CARBINK stand round an empty place, as people stand round a chair that is kept for somebody."
+			then: "Pink crystals, each cut like a jewel." "Nobody has cut them."
+		standing CARBINK#one @carbink-one
+			"CARBINK is on guard. It does not move aside."
+			fight
+				gone: "The others close the gap."
+				ran: "It floats back to its place."
+		standing CARBINK#two @carbink-two
+			"CARBINK hums, very low." "The floor hums back."
+			fight
+				gone: "The humming is one voice thinner."
+				ran: "It begins its note again."
+		standing CARBINK#three @carbink-three
+			"CARBINK looks you over like a jeweller."
+			fight
+				gone: "It leaves a little glitter on the ground."
+				ran: "It has seen enough of you."
+		standing DIANCIE @diancie, here if kalos champion
+			"A small queen of pink stone sits in the light." "She has been expecting somebody. It may be you."
+			cry DIANCIE
+			fight, boss
+				gone: "The light in the hall turns softer." "The guards bow."
+				ran: "She folds her hands and waits, as she has for ages."
+
+	on 1F:
+		wild floor: MR_MIME 18, ROGGENROLA 18, SOLOSIS 18, CHINGLING 13, WOBBUFFET 9, CARBINK 8, SABLEYE 5, DIALITH 6, COSTRAW 5
+	on B1F:
+		wild floor: MR_MIME 18, ROGGENROLA 18, SOLOSIS 18, CHINGLING 9, WOBBUFFET 9, CARBINK 8, SABLEYE 5, WOOBAT 4, DIALITH 6, COSTRAW 5
+		wild water: GOLDEEN 60, BARBOACH 30, POLIWAG 10
+	on B2F:
+		wild floor: MR_MIME 16, ROGGENROLA 16, SOLOSIS 16, CHINGLING 9, WOBBUFFET 9, CARBINK 10, SABLEYE 6, FERROSEED 4, MIME_JR 3, DIALITH 6, COSTRAW 5
+		wild water: GOLDEEN 60, BARBOACH 30, POLIWAG 10
+	on B3F:
+		wild floor: CARBINK 30, ROGGENROLA 20, SOLOSIS 14, SABLEYE 12, WOBBUFFET 8, FERROSEED 5, DIALITH 6, COSTRAW 5

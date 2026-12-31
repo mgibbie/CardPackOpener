@@ -44,12 +44,13 @@ const BADGES = {
 		HOENN: all(['stone', 'knuckle', 'dynamo', 'heat', 'balance', 'feather', 'mind', 'rain']),
 		JOHKANTO: all(['boulder', 'cascade', 'thunder', 'rainbow', 'soul', 'marsh', 'volcano', 'earth']),
 	},
-	champion: { JOHTO: true, KANTO: true, HOENN: true, JOHKANTO: true, SINNOH: true },
+	// (UNOVA's League too: until it is won the line points there, and the hunt has none)
+	champion: { JOHTO: true, KANTO: true, HOENN: true, JOHKANTO: true, SINNOH: true, UNOVA: true },
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
-const parse = t => { const m = /(\d+) legendary POKeMON still hide.*\((\d+)\/(\d+)\)\.\s*Rumor places (.+?) in (.+?)\.?$/.exec(t || ''); return m ? { left: +m[1], caught: +m[2], total: +m[3], who: m[4], where: m[5] } : null; };
+const parse = t => { const m = /(\d+) legendary POKeMON are still out there.*\((\d+)\/(\d+)\)\.\s*Rumor places (.+?) in (.+?)\.?$/.exec(t || ''); return m ? { left: +m[1], caught: +m[2], total: +m[3], who: m[4], where: m[5] } : null; };
 
 const server = http.createServer(async (req, res) => {
 	const u = decodeURIComponent(req.url.split('?')[0]);

@@ -5,6 +5,7 @@
 		"arrive": {"map":"MAP_UNOVA_HUMILAU_CITY","file":"UnovaHumilauCity","x":9,"y":33,"captain":[9,34],"label":"Humilau City (Unova)"},
 		"gates": {"cut":2,"fly":4,"surf":6,"waterfall":7},
 		"image": {"file":"townmap/unova.png","w":240,"h":160},
+		"first": [{"until":"EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM","text":"You are ashore in UNOVA. MARLON, who runs the GYM in HUMILAU CITY, lives by the water: call at the house."}],
 		"badges": [
 			{"name":"Wave Badge","flag":"ENGINE_UNOVA_WAVEBADGE","leader":"Marlon"},
 			{"name":"Spooky Badge","flag":"ENGINE_UNOVA_SPOOKYBADGE","leader":"Shauntal"},
@@ -35,6 +36,48 @@
 			{"name":"Opelucid City","map":"MAP_UNOVA_OPELUCID_CITY","x":33,"y":24,"dot":[13,3],"px":[116,44]},
 			{"name":"Victory Road","map":"MAP_UNOVA_VICTORY_ROAD_ENTRANCE_NORTH","x":15,"y":6,"dot":[18,1],"px":[156,28]},
 			{"name":"Pokemon League","map":"MAP_UNOVA_PKMN_LEAGUE_ENTRANCE","x":7,"y":10,"dot":[16,0],"px":[140,20]}
+		]
+	},
+	{
+		"region": "KALOS", "stem": "Kalos", "after": "SINNOH", "open": true,
+		"needs": {"file": "scripts/KalosVanivilleTown.json", "key": "KalosVanivilleTown_EventScript_SignTownSign"},
+		"gates": {"cut": 1, "strength": 2, "surf": 3, "waterfall": 8},
+		"arrive": {"map": "MAP_KALOS_VANIVILLE_TOWN", "file": "KalosVanivilleTown", "x": 13, "y": 8, "captain": [12, 7], "label": "Vaniville Town (Kalos)"},
+		"image": {"file": "townmap/kalos.png", "w": 240, "h": 160},
+		"first": [
+			{"until": "FLAG_KALOS_EV_FIRST_NIGHT_OVER", "text": "You are ashore in KALOS. GRACE of VANIVILLE TOWN has a bed for you: the blue roof, east of the square."},
+			{"until": "FLAG_KALOS_EV_STARTER_CHOSEN", "text": "Four young trainers are looking for a fifth. You will find them at the café by the water in AQUACORDE TOWN, north of VANIVILLE."},
+			{"until": "FLAG_KALOS_EV_LETTER_READ", "text": "The professor has written to GRACE. You carry the letter: take it back to her house in VANIVILLE TOWN."}
+		],
+		"badges": [
+			{"name": "Bug Badge", "flag": "FLAG_KALOS_BADGE_1", "leader": "Viola", "town": "Santalune City"},
+			{"name": "Cliff Badge", "flag": "FLAG_KALOS_BADGE_2", "leader": "Grant", "town": "Cyllage City"},
+			{"name": "Rumble Badge", "flag": "FLAG_KALOS_BADGE_3", "leader": "Korrina", "town": "Shalour City"},
+			{"name": "Plant Badge", "flag": "FLAG_KALOS_BADGE_4", "leader": "Ramos", "town": "Coumarine City"},
+			{"name": "Voltage Badge", "flag": "FLAG_KALOS_BADGE_5", "leader": "Clemont", "town": "Lumiose City"},
+			{"name": "Fairy Badge", "flag": "FLAG_KALOS_BADGE_6", "leader": "Valerie", "town": "Laverre City"},
+			{"name": "Psychic Badge", "flag": "FLAG_KALOS_BADGE_7", "leader": "Olympia", "town": "Anistar City"},
+			{"name": "Iceberg Badge", "flag": "FLAG_KALOS_BADGE_8", "leader": "Wulfric", "town": "Snowbelle City"}
+		],
+		"fly": [
+			{"name": "Vaniville Town", "map": "MAP_KALOS_VANIVILLE_TOWN", "x": 13, "y": 8, "dot": [17, 13], "px": [148, 124]},
+			{"name": "Aquacorde Town", "map": "MAP_KALOS_AQUACORDE_TOWN", "x": 30, "y": 13, "dot": [17, 11], "px": [148, 108]},
+			{"name": "Santalune City", "map": "MAP_KALOS_SANTALUNE_CITY", "x": 32, "y": 37, "dot": [19, 9], "px": [164, 92]},
+			{"name": "Lumiose City", "map": "MAP_KALOS_LUMIOSE_CITY_SOUTH_BOULEVARD_EAST", "x": 19, "y": 24, "dot": [14, 6], "px": [124, 68]},
+			{"name": "Camphrier Town", "map": "MAP_KALOS_CAMPHRIER_TOWN", "x": 32, "y": 18, "dot": [9, 8], "px": [84, 84]},
+			{"name": "Ambrette Town", "map": "MAP_KALOS_AMBRETTE_TOWN", "x": 14, "y": 8, "dot": [3, 11], "px": [36, 108]},
+			{"name": "Cyllage City", "map": "MAP_KALOS_CYLLAGE_CITY", "x": 48, "y": 25, "dot": [3, 8], "px": [36, 84]},
+			{"name": "Geosenge Town", "map": "MAP_KALOS_GEOSENGE_TOWN", "x": 28, "y": 23, "dot": [5, 5], "px": [52, 60]},
+			{"name": "Shalour City", "map": "MAP_KALOS_SHALOUR_CITY", "x": 34, "y": 37, "dot": [6, 3], "px": [60, 44]},
+			{"name": "Coumarine City", "map": "MAP_KALOS_COUMARINE_CITY_CLIFF", "x": 19, "y": 20, "dot": [11, 2], "px": [100, 36]},
+			{"name": "Laverre City", "map": "MAP_KALOS_LAVERRE_CITY", "x": 18, "y": 36, "dot": [18, 3], "px": [156, 44]},
+			{"name": "Dendemille Town", "map": "MAP_KALOS_DENDEMILLE_TOWN", "x": 4, "y": 15, "dot": [21, 5], "px": [180, 60]},
+			{"name": "Anistar City", "map": "MAP_KALOS_ANISTAR_CITY", "x": 11, "y": 14, "dot": [25, 4], "px": [212, 52]},
+			{"name": "Couriway Town", "map": "MAP_KALOS_COURIWAY_TOWN", "x": 12, "y": 21, "dot": [25, 8], "px": [212, 84]},
+			{"name": "Snowbelle City", "map": "MAP_KALOS_SNOWBELLE_CITY", "x": 47, "y": 21, "dot": [23, 12], "px": [196, 116]},
+			{"name": "Pokemon Village", "map": "MAP_KALOS_POKEMON_VILLAGE", "x": 35, "y": 12, "dot": [20, 13], "px": [172, 124]},
+			{"name": "Pokemon League", "map": "MAP_KALOS_POKEMON_LEAGUE", "x": 34, "y": 33, "dot": [22, 7], "px": [188, 76]},
+			{"name": "Kiloude City", "map": "MAP_KALOS_KILOUDE_CITY", "x": 35, "y": 16, "dot": [8, 12], "px": [76, 116]}
 		]
 	}
 ]

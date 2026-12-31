@@ -11,12 +11,12 @@ import { allRuinsSolved, contestProgress, isBugDay } from './ow_venues.js';
 import { healParty, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 import { sfx } from './sound.js';
+import { standStill } from './tile_motion.js';
 
 // ---------- water animation ----------
-// The map renders ONCE into cached canvases, so water sat frozen in every
-// region. This re-draws each visible surfable tile from that cache with a
-// GB-style 1px horizontal wobble (4 phases) — the sea moves again without any
-// new art. The column a tile gives up is its NEIGHBOUR's, never its own from the
+// The sea's own pictures are tile_motion.js's. This is for the surfable squares
+// whose tileset has none: each visible one is drawn again from the map's canvas
+// with a GB-style 1px horizontal wobble (4 phases). The column a tile gives up is its NEIGHBOUR's, never its own from the
 // other side: wrapped, a pond's bank was cut by a seam down every tile. Drawn after the bottom layer and before
 // the top, so bridges stay above the ripple.
 const WATER_PHASE = [0, 1, 0, -1];
@@ -24,7 +24,7 @@ export function drawWaterAnim(ctx, camX, camY, forceOff) {
 	const cur = world.current;
 	const src = cur?.canvases?.bottom;
 	const lay = cur?.layout;
-	if (!src || !lay) return;
+	if (!src || !lay || standStill()) return;
 	const off = forceOff !== undefined ? forceOff : WATER_PHASE[Math.floor(performance.now() / 280) % 4];
 	if (off === 0) return; // the cached frame IS phase zero
 	const x0 = Math.max(0, Math.floor(camX / META)), y0 = Math.max(0, Math.floor(camY / META));
@@ -32,7 +32,7 @@ export function drawWaterAnim(ctx, camX, camY, forceOff) {
 	const y1 = Math.min(lay.height - 1, y0 + Math.ceil(VIEW_H / META) + 1);
 	for (let ty = y0; ty <= y1; ty++) {
 		for (let tx = x0; tx <= x1; tx++) {
-			if (!world.isSurfable(tx, ty)) continue;
+			if (!world.isSurfable(tx, ty) || world.tileMoves(tx, ty)) continue;
 			const sx = tx * META, sy = ty * META, dx = tx * META - camX, dy = ty * META - camY;
 			ctx.drawImage(src, sx - off, sy, META, META, dx, dy, META, META);
 		}

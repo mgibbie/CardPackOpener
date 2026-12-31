@@ -1,14 +1,15 @@
 {
 "set": "gTileset_KalosHills",
 "game": "emerald",
-"notes": "Dendemille, Anistar and Couriway: windmill, crystal sundial, brick station, viaduct (a walk of two rows from east to west; set side by side), cottages, yellow globe lamps, grey slabs laid cornerwise (#), frosted grass (q), a river between stone banks (c), a pale gravel road (s), broad grey steps (k), blue railing (=). \"x on paving\", \"x on frost\". Waterfalls are General's own.",
+"notes": "Dendemille, Anistar and Couriway: windmill, crystal sundial, brick station, viaduct (a walk of two rows from east to west; set side by side), cottages, yellow globe lamps, grey slabs laid cornerwise (#), frosted grass (q), snow on the grass where a snowfield begins (*), a river between stone banks (c), a pale gravel road (s), broad grey steps (k), blue railing (=). \"x on paving\", \"x on frost\". Waterfalls are General's own.",
 "letters": {
   "#": {"name": "grey slabs laid cornerwise", "blob": [512, 513, 514, 515, 516, 517, 518, 519, 520], "inner": {"tl": 521, "tr": 522, "bl": 523, "br": 524}, "thin": {"h": [525, 526, 527], "v": [528, 529, 530], "one": 531}},
   "q": {"name": "frosted grass", "blob": [532, 533, 534, 535, 536, 537, 538, 539, 540], "inner": {"tl": 541, "tr": 542, "bl": 543, "br": 544}, "thin": {"h": [545, 546, 547], "v": [548, 549, 550], "one": 551}},
   "c": {"name": "river or canal between stone banks", "blob": [552, 553, 554, 555, 556, 557, 558, 559, 560], "inner": {"tl": 561, "tr": 562, "bl": 563, "br": 564}, "level": 1},
   "k": {"name": "broad grey steps", "blob": [565, 566, 567, 568, 566, 569, 570, 566, 571], "inner": {"tl": 566, "tr": 566, "bl": 566, "br": 566}, "thin": {"h": [572, 566, 573], "v": [574, 575, 576], "one": 577}},
   "s": {"name": "pale gravel road", "blob": [578, 579, 580, 581, 582, 583, 584, 585, 586], "joins": "#qbC"},
-  "=": {"name": "blue iron railing", "solid": true, "mask": {"": 587, "N": 588, "E": 589, "NE": 590, "S": 587, "NS": 591, "ES": 589, "NES": 590, "W": 592, "NW": 593, "EW": 594, "NEW": 595, "SW": 592, "NSW": 593, "ESW": 596, "NESW": 595}}
+  "=": {"name": "blue iron railing", "solid": true, "mask": {"": 587, "N": 588, "E": 589, "NE": 590, "S": 587, "NS": 591, "ES": 589, "NES": 590, "W": 592, "NW": 593, "EW": 594, "NEW": 595, "SW": 592, "NSW": 593, "ESW": 596, "NESW": 595}},
+  "*": {"name": "snow on the lawn", "joins": "s", "blob": [918, 919, 920, 921, 922, 923, 924, 925, 926]}
 },
 "things": {
   "windmill": {"ids": [[null, null, null, 597, 598, 599, null], [600, 601, 602, 603, 604, 605, null], [null, 606, 607, 608, 609, 610, null], [null, 611, 612, 613, 614, 615, null], [null, 616, 617, 618, 619, 620, 621], [null, 622, 623, 624, 625, 626, null], [null, 627, 628, 629, 625, 630, null], [null, 631, 628, 632, 625, 633, null], [null, 634, 635, 636, 637, 638, null]], "solid": [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 1, 1, 0, 0], [0, 0, 1, 1, 1, 0, 0], [0, 1, 1, 1, 1, 1, 0], [0, 1, 1, 1, 1, 1, 0], [0, 1, 1, 1, 1, 1, 0]], "over": [[0, 0, 0, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 0], [0, 1, 1, 1, 1, 1, 0], [0, 1, 1, 1, 1, 1, 0], [0, 1, 0, 0, 0, 1, 1], [0, 1, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]], "door": [3, 8]},

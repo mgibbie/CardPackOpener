@@ -1,0 +1,286 @@
+# The town of old stones: KORRINA in the street, the man who is gone at the dead end, and in the end the stone door.
+place Geosenge Town   kind town, ground LAYOUT_KALOS_GEOSENGE_TOWN
+	fly @fly-spot
+	south -> Route 10, offset 6
+	east -> Route 11, offset -6
+	door @hotel-marine-snow-door -> room Hotel Marine Snow
+	door @west-cabin-door -> room West Cabin
+	door @stone-house-door -> room Stone House
+	door @south-house-door -> room South House
+	opens @stone-door when weapon risen and not weapon stopped, open tile 167
+	door @stone-door -> Team Flare Secret HQ Entrance@mat
+	mark tall-stone @5,4 ; mark pond @30,16 ; mark leaning-stone @23,6
+
+	sign @town-sign
+		"GEOSENGE TOWN." "The stones were here first."
+	sign @stones-sign
+		"WEST: THE LANE OF STONES. A DEAD END." "NORTH: THE THREE GREAT STONES."
+	sign @route-11-sign
+		"EAST: ROUTE 11, THE MIROIR WAY." "Over the hill: REFLECTION CAVE."
+	sign @hotel-sign
+		"HOTEL MARINE SNOW." "Quiet rooms. Thick walls."
+	use photo-spot(@photo-sign, "Three stones and one of you.")
+	read @tall-stone
+		before weapon risen: "A stone as tall as a barn door." "Its edge is far too straight."
+		before weapon stopped: "The tall stone has slid into the ground." "Cold white light comes up from inside."
+		then: "A slab as tall as a barn door, sunk to its shoulders." "It has shut for good. No light, and no hum."
+	read @pond
+		"The pond lies quite still." "One stone stands upside down in it."
+	read @leaning-stone
+		before weapon stopped: "Grey stone, warm on the south side." "Somebody has laid a flower by it."
+		then: "The stone leans more than it did." "The flower beside it is fresh."
+
+	# ---- the road east: three walkers, who were asked to hold up anybody strong
+	shut @44,11..@44,14, back left, until korrina met by BRUNO "Not yet, friend. A girl on skates asked us to hold up anybody who looks strong." "That is you, by the look of your belt."
+	person BRUNO backpacker#north @backpacker-north, faces left, until korrina met
+		"Three of us, one road. We are the gate." "She said it would not take long."
+	person ALBIN backpacker#middle @44,13, faces left, until korrina met
+		"She came by so fast that my hat went." "Two LUCARIO ran beside her."
+	person CESAR backpacker#south @backpacker-south, faces left, until korrina met
+		"I only stopped to tie my boot." "Now I am part of a wall."
+
+	person FIRST LUCARIO LUCARIO#one @lucario-one, here if scene The girl on skates and not korrina met
+		"It looks at you, and hums."
+	person SECOND LUCARIO LUCARIO#two @lucario-two, here if scene The girl on skates and not korrina met
+		"It has not looked away once."
+	scene The girl on skates   once, step on @41,11..@41,16, until korrina met
+		BRUNO "There! That one!" "Hey! Over here!"
+		you walk to @41,13
+		FIRST LUCARIO enters from west to @lucario-one
+		SECOND LUCARIO enters from west to @lucario-two
+		KORRINA enters from west to @korrina
+		you face KORRINA
+		KORRINA "Stop, stop, stop! ... There."
+		KORRINA "I am KORRINA. The GYM of SHALOUR is mine, when I am in it."
+		cry LUCARIO
+		KORRINA "These two grew up with me. They have never once pulled towards a stranger."
+		KORRINA "A minute ago they pulled me across the whole town. To you."
+		KORRINA "I want to know why. Fight us, both of them!"
+		battle KORRINA#geosenge (LUCARIO, LUCARIO)
+			beaten "So that is why!"
+		heal
+		KORRINA "They are not even cross. Look at them. They are pleased!"
+		KORRINA "Go and see my grandfather in the TOWER OF MASTERY. He talks about bonds all day."
+		KORRINA "Your friends are to come as well. I will be there before you!"
+		KORRINA leaves west
+		FIRST LUCARIO leaves west
+		SECOND LUCARIO leaves west
+		BRUNO "That was worth a cold foot." "The road is yours. We are off to dinner."
+		BRUNO vanishes
+		ALBIN vanishes
+		CESAR vanishes
+		set korrina met
+
+	# ---- the dead end: a man in red goes in, and does not come out
+	person RED SUIT flare#gone @grunt-goes-in+0,1, here if scene The red suit and not red suit gone
+		"..."
+	scene The red suit   once, step on @12,4..@12,11, until weapon risen
+		RED SUIT appears at @grunt-goes-in+0,1
+		RED SUIT !
+		RED SUIT walks to @before-the-stone-door
+		RED SUIT faces up
+		sound door
+		RED SUIT vanishes
+		"The lane ends at a tall stone." "There is nobody here."
+		set red suit gone
+	person EDGAR tourist-m @lane-girl, faces right
+		before weapon risen: "Forty-one stones, the book says. I count forty." "And that tall one sounds hollow. I knocked on it."
+		before weapon stopped: "It opened! It is a door! There is a LIFT in there!" "I have written down the time. My hand shakes."
+		then: "The lift has fallen down its own hole." "My book needs a new chapter. Several."
+
+	trainer GRUNT flare#lane @grunt-goes-in, faces down, sees 2
+		GOLBAT, MANECTRIC, SCRAFTY
+		meet "Nobody walks up this lane today!"
+		beaten "He will be so cross with me..."
+		talk
+			before weapon stopped: "The door is open. I never said that."
+			then: "The door has shut, and I stand on the wrong side of it." "Or the right one. I shall look for another suit."
+
+	# ---- the day the ground opens: the flower stands in the street until the weapon is stopped, then planks lie over its hole
+	state if weapon risen and not weapon stopped:
+		ground LAYOUT_KALOS_GEOSENGE_TOWN_FLOWER
+	state after weapon stopped:
+		ground LAYOUT_KALOS_GEOSENGE_TOWN_SCAR
+	read @crystal-flower
+		before weapon risen: "The middle of the street, trodden hard." "Something hums, far below."
+		before weapon stopped: "Cold crystal, and a light deep inside." "It hums in your teeth."
+		then: "New planks. They sound hollow underfoot."
+	scene The crystal flower   once, on enter, if weapon risen and not weapon stopped
+		shake
+		"The street heaves. Windows ring all over town."
+		"It comes from the middle of town. You run."
+		black
+		wait 1
+		warp to Geosenge Town@25,11
+	# ... and there you stand, where the whole of it can be seen
+	scene Taller than the roofs   once, on enter, if weapon risen and not weapon stopped, after scene The crystal flower
+		"A flower of crystal has pushed up between the houses, taller than the roofs."
+		shake
+		"Petal by petal it turns its face to the sky."
+		"In the west something heavy slides." "Stone on stone."
+
+	scene Under the open sky   once, step on @22,6, @22,8, @23,7, if weapon stopped
+		"Air. Real air, and wet grass."
+		you face down
+		TIERNO enters from south to @21,9
+		SHAUNA enters from south to @22,10
+		SERENA enters from south to @23,9
+		TIERNO "I have them! I have them both! Everybody breathe!"
+		TIERNO "It went up, it bent over, and it came down on itself! The whole hill sank by a metre!"
+		SHAUNA "My bag is still in the lift door. That is all right. I have another bag."
+		SERENA "I looked back once. He was just standing there."
+		SERENA "Nobody will ever find out, I think. If he got away, or if he wanted to."
+		SERENA "The big one down there woke for {player}. Not for him. I think that is what he could not bear."
+		SHAUNA "Then we are still here! All of us! Can somebody please hug me?"
+		TIERNO jumps
+		SERENA "One badge is missing, {player}. SNOWBELLE CITY, behind the mountains. After all this it will feel like a holiday."
+		everyone leaves south
+
+	# ---- the scar: the other of the two comes here when all is over
+	standing XERNEAS @crystal-flower+1,0, here if weapon stopped and kalos champion and yveltal woken
+		"The planks over the scar have burst into leaf." "XERNEAS stands in the middle of them."
+		cry XERNEAS
+		fight, boss
+			gone: "The leaves stay green." "The street smells of a wood after rain."
+			ran: "XERNEAS lowers its head and stands where it stood."
+	standing YVELTAL @crystal-flower+0,1, here if weapon stopped and kalos champion and xerneas woken
+		"No bird sings over the scar." "YVELTAL sits there with folded wings."
+		cry YVELTAL
+		fight, boss
+			gone: "One red feather lies on the planks." "Then the birds begin again."
+			ran: "YVELTAL shuts its eyes. It has time."
+
+	# ---- the people of the street
+	person mom#middle @18,13, faces right
+		before weapon risen: "The middle of town stays empty." "Nobody remembers who said so first."
+		before weapon stopped: "It came up right here! Under my washing!" "Get everybody out of the houses, please!"
+		before kalos champion: "They have put planks over the hole." "I put my washing over the planks."
+		then: "Something stands on the planks some mornings." "I hang my washing at the back now."
+	person fisher#pond @pond-man, faces right
+		before weapon stopped: "There are no fish in it. I know that." "It is the sitting that I come for."
+		then: "The whole pond jumped out and fell in again." "Still no fish."
+	person old_woman#garden @south-house-gardener, faces down
+		"I plant beans along the small stones." "They climb better than on sticks."
+	person little_boy#stone @stone-boy, faces up
+		before korrina met: "I saw a girl go by without moving her legs!" "She had wheels. WHEELS."
+		before weapon risen: "When I am big I will have wheels." "And a LUCARIO. Two."
+		then: "I was very brave when it shook." "I held mother's hand so SHE was not afraid."
+	person cameraman#round @photo-man, faces left
+		"Stones are good to photograph." "They never blink."
+	person old_man_1#round @three-stones-man, faces up
+		before broadcast heard: "Three stones in the round, and a line of small ones pointing west." "Pointing at what? I am eighty and still ask."
+		before weapon stopped: "Did you hear that man on the HOLO CASTER?" "He said it under OUR town. Our stones!"
+		then: "They were never pointing. They were a warning." "We put benches on it."
+	person woman_2#cabin @cabin-neighbour, faces right
+		"The scholar in the cabin keeps stones in his bed." "He sleeps on the floor."
+	person gentleman#table @table-guest, faces right
+		before power back: "My train from LUMIOSE never came." "No light there, they say. So I take my coffee here."
+		before weapon stopped: "LUMIOSE has light again." "I could go home. One more coffee."
+		then: "The cup danced off the table that night." "I caught it. I am rather proud."
+	person little_girl#center @girl-before-the-center, faces left
+		"The CENTER has the only new roof in town." "The stones look down on it."
+	person man_2#south @south-lane-man, faces left
+		before weapon risen: "People in red suits asked me the way." "To the stones. With shovels."
+		before weapon stopped: "The red suits never came for the view." "I showed them the way myself. I did!"
+		then: "The red suits are gone." "They left their shovels. Good ones."
+	person boy#hedge @hedge-boy, faces up
+		"If you put your ear to a stone, you can hear it hum." "Mother says that is my ear."
+	person man#yard @yard-man, faces left
+		"My yard has a stone in it. It was here before the yard." "I mow round it."
+	person lass#garden @garden-girl, faces right
+		before kalos champion: "In the evening the stones have longer shadows than they should."
+		then: "The new CHAMPION walked through my garden!" "Mind the beans on your way out."
+
+	person TREVOR trevor @trevor, faces down, from kalos champion
+		once: "Oh! It is... it is you!" "I am measuring the hole. For the record."
+			"While you are here, may I ask you something every day? About your POKéDEX?"
+		if MEWTWO in the party and not trevor mewtwo seen: "Is that... No. Yes. It is MEWTWO!" "I only had a blank page for it. May I look? Thank you. Thank you!" ; set trevor mewtwo seen
+		daily:
+			"The question for today, please. How far is your POKéDEX?"
+			if caught 400: "Over four hundred caught? I must sit down. Please take this." ; give Ultra Ball
+			else: "That... that is a fine start. Here, for the next page." ; give Great Ball
+		if trevor mewtwo seen: "I have filled in the page on MEWTWO." "I drew it myself. The tail was hard."
+		then: "Tomorrow I will have a new question." "They say a cave behind a village hides something called MEWTWO..."
+
+	item Timer Ball @timer-ball
+	item Soft Sand @soft-sand
+
+	# ============ the red roof
+	use center @pokemon-center-door
+		use counter()
+		person punk-guy#payback @by-the-table-west, faces down
+			once: "Someone hits you. What do you do?" "I say: let him go first. Then hit back twice as hard." ; give TM Payback "PAYBACK. It is better when you are slow."
+			then: "Second is a good place to start from."
+		person woman_1#table @by-the-table-east, faces left
+			before korrina met: "The road east is full of walkers with crossed arms." "They look very pleased with themselves."
+			if broadcast heard and not weapon stopped: "Nobody goes out tonight." "The nurse has pulled the tables together."
+			before kalos champion: "I am going over the hill tomorrow." "I have said so since spring."
+			then: "I watched you win from this very chair." "Then I ordered another tea."
+
+	# ============ the hotel
+	room Hotel Marine Snow   ground LAYOUT_KALOS_ROOM_HOTEL_LOBBY
+		door @stairs -> room Hotel Marine Snow 2F@stairs
+		mark sofa-table @11,5
+		person woman_3#clerk @clerk, faces down
+			before weapon risen: "HOTEL MARINE SNOW. The walls are as thick as my arm."
+				"No, there is no sea here. The founder missed it."
+			before weapon stopped: "All guests down to the cellar, please!" "Bring a blanket and a cheerful face."
+			then: "Not one crack in the walls. I told you." "As thick as my arm."
+		use bonding(@3,5, up, X Speed)
+		person RIBBON WOMAN SINNOH_SOCIALITE @guest-by-the-window, faces down
+			on Wednesday:
+				ask "It is Wednesday, my day in GEOSENGE. Shall I tie a DOWNCAST RIBBON on your first POKéMON?"
+					yes: sound levelup ; "She ties a small grey-blue bow." "Your POKéMON looks at it, and sighs contentedly."
+					no: "It would have matched its eyes."
+			then: "I am in another town every day, with one ribbon for each." "Here it is Wednesday."
+		person tourist-f#sofa @guest-by-the-sofa, faces up
+			before weapon stopped: "Bed, breakfast, and old stones." "I came for the breakfast."
+			then: "The lamp swung for an hour that night." "I ate my breakfast under the table."
+		read @sofa-table "A guest book lies open. The last page says: VERY QUIET."
+
+	room Hotel Marine Snow 2F   ground LAYOUT_KALOS_ROOM_HOTEL_ROOMS
+		mark west-desk @4,4 ; mark middle-desk @6,4
+		person painter#west @guest-west, faces left
+			"I have painted the three stones ninety times." "They keep moving. No, I do not mean the light."
+		person fat_man#middle @guest-middle, faces down
+			"I count stones to fall asleep." "Three, and I am gone."
+		person backpacker#east @guest-east, faces left
+			"I walked over from CYLLAGE with a stone in my shoe." "It is a very old stone. I will keep it."
+		read @west-desk "Pencil drawings of stones, all the same, all dated."
+		read @middle-desk "A letter: DEAR MOTHER, THE STONES ARE LARGE."
+
+	# ============ the cabin with the stones in the bed
+	room West Cabin   ground LAYOUT_KALOS_ROOM_COTTAGE
+		mark shelf @7,1
+		person sinnoh_scientist_m#cabin @person-by-the-stove, faces right
+			once: "Every stone in this town wants to change something. This one wants things to stay." ; give Everstone "Let a POKéMON hold it, and it will never grow up."
+			before weapon risen: "The great stones come from a hill three days from here." "Who carried them? With what? And why in lines?"
+			before weapon stopped: "They are not graves. They are not a calendar." "They are the lid of something!"
+			then: "Three thousand years under our beds," "and I used to dust the lid."
+		person little_girl#cabin @person-at-the-table, faces left
+			"Father gives every stone a name." "He calls me THREE sometimes."
+		read @shelf "STONES OF KALOS, in nine volumes." "Volume nine is holding up the table."
+
+	# ============ the stone house under the northern hill
+	room Stone House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		mark bookcase @8,1 ; mark fire @5,2
+		person old_man_2#hearth @cook, faces right
+			before weapon risen: "They say a king put up these stones, for somebody he had lost."
+				"Thousands of somebodies, my mother said."
+			before weapon stopped: "So the old tale was no tale." "Sit by the wall, child. Away from the window."
+			then: "I shall not tell that tale to children again." "They tell it to me now."
+		person boy#hearth @child, faces up
+			"Our house is made of the same stone as the big ones." "Do you think it knows?"
+		read @bookcase "THE KING AND THE LONG WAR." "The last pages are torn out."
+		read @fire "Soup, with a flat stone on the lid."
+
+	# ============ the house in the south
+	room South House   ground LAYOUT_KALOS_ROOM_HOUSE
+		mark books @8,1 ; mark table @3,4
+		person woman_1#south @by-the-books, faces down
+			before weapon stopped: "Guests ask what the stones are for." "I say: for guests."
+			then: "Every guest wants to sleep near the hole now." "People are strange. I charge for the view."
+		person man#home @second-seat, faces left
+			"I leaned a ladder against a stone once." "I dreamed about it for a week. I use a chair now."
+		read @books "HOW TO MOVE A STONE." "Every page says: DO NOT."
+		read @table "Bread, cheese, and a small grey stone with a face painted on it."
