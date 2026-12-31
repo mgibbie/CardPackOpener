@@ -437,10 +437,17 @@ export function resolveMods(ids) {
 export function isActive(id) { return activeSet.has(id); }
 export function activeMods() { return ACTIVE.map((id) => MODS[id]); }
 
+/** A player's explicit per-item switch, independent of legacy group options. */
+export function contentDisabled(c) {
+  return !!(c && c.key && ((c.mod && modOptions[c.mod] && modOptions[c.mod]['content:' + c.key] === false)
+    || (!c.mod && c.set === 'Joker' && activeSet.has('jokertoggle') && modOptions.jokertoggle && modOptions.jokertoggle[c.key] === false)));
+}
+
 /** Is this center/tag/blind/... available in the current run? Base content always is. */
 export function centerActive(c) {
   if (!c || !c.mod) return true;
   if (!activeSet.has(c.mod)) return false;
+  if (contentDisabled(c)) return false;
   // A center may need one of its mod's options (`mod_option`, e.g. Nacho's per-line toggles):
   // off = gone, exactly like an inactive mod.
   if (c.mod_option && !(modOptions[c.mod] && modOptions[c.mod][c.mod_option])) return false;
