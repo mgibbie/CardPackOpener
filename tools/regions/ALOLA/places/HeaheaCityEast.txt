@@ -104,10 +104,12 @@ place Heahea City East   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY_EAST, sectio
 			BURNET "Three times this year my needles have jumped. Always in ALOLA. Somebody is TEARING at that skin, {player}. From this side."
 			BURNET "You go everywhere and you see everything. If the sky ever looks torn: tell me. And then run. In that order."
 			BURNET "Take this. It lay beside the ring one morning. It does not come from here, and it does good to whoever holds it."
-			give Reveal Glass
+			give Wide Lens
 			set burnet heard
 			LILLIE "I shall stay here a while and read. {player}? Please do not say anything. About the bag."
-			LILLIE goes home
+			black
+			LILLIE vanishes
+			light
 		person LILLIE lillie#reading @12,4, faces right, here if burnet heard and not plumeria lost
 			"Here it says: THE BEAST THAT CALLS THE SUN CAME AS A LITTLE CLOUD." "...I have read that line eleven times."
 		person scientist#screens @3,4, faces up

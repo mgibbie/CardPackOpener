@@ -42,7 +42,7 @@ place Plank Bridge   kind route, ground LAYOUT_ALOLA_PLANK_BRIDGE, section Mahal
 		black
 		LOUD SPEAROW vanishes
 		THIN SPEAROW vanishes
-		sound fall
+		sound LEDGE
 		wait 1
 		cry TAPU_KOKO
 		"Air. A great deal of air. Then something yellow, faster than falling."

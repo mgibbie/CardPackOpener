@@ -1,3 +1,172 @@
+# Golden sand, pink parasols, and black things that lie about in it and say: BLEH.
 place Hano Beach   kind sea, ground LAYOUT_ALOLA_HANO_BEACH
 	west -> Hano Grand Resort, offset -2
 
+	sign @beach-sign "HANO BEACH." "THE PYUKUMUKU BELONG IN THE WATER. NOBODY HAS TOLD THEM."
+	person LIFEGUARD swimmer-m#job @15,18, faces right
+		if pyuku one thrown and pyuku two thrown and pyuku three thrown and pyuku four thrown and pyuku five thrown and pyuku six thrown and not six thrown: "All six! And you still have both eyebrows! Here is your money, twenty thousand. The hotel pays by the plop." ; give money 20000 ; set six thrown
+		before six thrown: "PYUKUMUKU! Everywhere! They crawl out in the night, lie down where it is dry and warm, and starve there! Six pieces, today!" "They would be thankful if you threw them back. They will not SHOW it. There is money in it, from the hotel!"
+		then: "The sea is full and the beach is empty. As it ought to be! They will be back tomorrow."
+	person PYUKUMUKU PYUKUMUKU#one @15,16, faces down, until pyuku one thrown
+		cry PYUKUMUKU ; "It lies on its back. Or on its front. It is the same."
+	scene Throw number one   once, talk to PYUKUMUKU#one, until pyuku one thrown
+		ask "Throw it back into the sea?"
+			yes: "You take a run-up."
+			no:
+				"It does not mind. It does not mind anything."
+				end
+		cry PYUKUMUKU
+		"It flies in a high arc. A little fist comes out of its mouth and waves."
+		set pyuku one thrown
+		black
+		PYUKUMUKU vanishes
+		light
+		"Plop."
+	person PYUKUMUKU PYUKUMUKU#two @pyukumuku-2, faces down, until pyuku two thrown
+		cry PYUKUMUKU ; "It has found a warm spot. It is YOUR towel."
+	scene Throw number two   once, talk to PYUKUMUKU#two, until pyuku two thrown
+		ask "Throw it back into the sea?"
+			yes: "You take a run-up."
+			no:
+				"It does not mind. It does not mind anything."
+				end
+		cry PYUKUMUKU
+		"It flies in a high arc. A little fist comes out of its mouth and waves."
+		set pyuku two thrown
+		black
+		PYUKUMUKU vanishes
+		light
+		"Plop."
+	person PYUKUMUKU PYUKUMUKU#three @pyukumuku-3, faces down, until pyuku three thrown
+		cry PYUKUMUKU ; "It is wearing somebody's sunglasses."
+	scene Throw number three   once, talk to PYUKUMUKU#three, until pyuku three thrown
+		ask "Throw it back into the sea?"
+			yes: "You take a run-up."
+			no:
+				"It does not mind. It does not mind anything."
+				end
+		cry PYUKUMUKU
+		"It flies in a high arc. A little fist comes out of its mouth and waves."
+		set pyuku three thrown
+		black
+		PYUKUMUKU vanishes
+		light
+		"Plop."
+	person PYUKUMUKU PYUKUMUKU#four @33,33, faces down, until pyuku four thrown
+		cry PYUKUMUKU ; "A child has built a sand castle round it. It is the king."
+	scene Throw number four   once, talk to PYUKUMUKU#four, until pyuku four thrown
+		ask "Throw it back into the sea?"
+			yes: "You take a run-up."
+			no:
+				"It does not mind. It does not mind anything."
+				end
+		cry PYUKUMUKU
+		"It flies in a high arc. A little fist comes out of its mouth and waves."
+		set pyuku four thrown
+		black
+		PYUKUMUKU vanishes
+		light
+		"Plop."
+	person PYUKUMUKU PYUKUMUKU#five @pyukumuku-5, faces down, until pyuku five thrown
+		cry PYUKUMUKU ; "It lies exactly between two parasols, in the only bit of sun."
+	scene Throw number five   once, talk to PYUKUMUKU#five, until pyuku five thrown
+		ask "Throw it back into the sea?"
+			yes: "You take a run-up."
+			no:
+				"It does not mind. It does not mind anything."
+				end
+		cry PYUKUMUKU
+		"It flies in a high arc. A little fist comes out of its mouth and waves."
+		set pyuku five thrown
+		black
+		PYUKUMUKU vanishes
+		light
+		"Plop."
+	person PYUKUMUKU PYUKUMUKU#six @pyukumuku-6, faces down, until pyuku six thrown
+		cry PYUKUMUKU ; "It has nearly got as far as the sweet stall."
+	scene Throw number six   once, talk to PYUKUMUKU#six, until pyuku six thrown
+		ask "Throw it back into the sea?"
+			yes: "You take a run-up."
+			no:
+				"It does not mind. It does not mind anything."
+				end
+		cry PYUKUMUKU
+		"It flies in a high arc. A little fist comes out of its mouth and waves."
+		set pyuku six thrown
+		black
+		PYUKUMUKU vanishes
+		light
+		"Plop."
+	trainer ROSCO swim-m#north @26,16, faces down, sees 3
+		BASCULIN, POLIWHIRL
+		meet "I bet I reach you before you see me!"
+		beaten "You saw me. With my red cap."
+		talk "The hotel guests swim in the pool. I swim round the hotel guests."
+	trainer LAURA swim-f#west @30,25, faces left, sees 3
+		GOLDEEN, STARYU
+		meet "A star and a goldfish! I am the whole aquarium!"
+		beaten "Closing time!"
+		talk "STARYU glows at night. So one always finds the way back. Or somebody else's."
+	trainer LAWRENCE swim-m#middle @39,24, faces right, sees 3
+		PELIPPER
+		meet "He carries my sandwich in his beak! Do not get any ideas!"
+		beaten "He has eaten the sandwich out of fright."
+		talk "I have never yet got the sandwich back."
+	trainer ALICIA swim-f#east @48,20, faces down, sees 3
+		PYUKUMUKU
+		meet "She does not attack! She only waits until YOU are annoyed!"
+		beaten "She waited too long."
+		talk "Never annoy her. Not that anyone could tell."
+	trainer RODDY swim-m#south @52,27, faces left, sees 3
+		GYARADOS
+		meet "Six years he was a MAGIKARP! SIX YEARS! And now LOOK!"
+		beaten "He still flops when he is sad."
+		talk "I believed in him when he was as big as a biscuit. He knows that."
+	trainer CHELSEA swim-f#north @47,13, faces up, sees 3
+		TENTACRUEL, SEAKING
+		meet "I swam out this morning, and the island got smaller and smaller! It got BORING!"
+		beaten "Now it is exciting."
+		talk "There is a tiny island in the west with sunglasses on it. I mean it. Just sunglasses."
+	# ---- one of the eight pupils
+	trainer LINNEA breeder-f#leaf @57,25, faces left, from masters asked
+		LEAFEON (Leaf Guard; Leaf Blade, X-Scissor, Synthesis, Swords Dance; holding Miracle Seed)
+		meet "KAGETORA sends you? That old turnip! He taught me patience. I have been tanning ever since." "Come on, then! LEAFEON has soaked up the sun all day, and somebody has to have it!"
+		beaten "Oh, that was refreshing. Like shade."
+		won: set linnea found ; "I'll be there. Tell him: I am bringing the salad."
+		talk "I'll be there. Tell him: I am bringing the salad."
+	person LEAFEON LEAFEON#beach @58,24, faces left, from masters asked
+		cry LEAFEON ; "It lies there in the sun and is making air."
+	person lass#drink @girl-soda-pop, faces down
+		once: "I bought two, one for him and one for me. HE went surfing. You can have his." ; give Soda Pop
+		then: "He is still surfing. He looks quite small."
+	person PYUKUMUKU PYUKUMUKU#night @50,31, faces right, here if night and not night pair joined
+		cry PYUKUMUKU ; "It looks out over the sand, as well as it can. It is looking for somebody."
+	scene Two in the night   once, talk to PYUKUMUKU#night, if night and not night pair joined
+		ask "Far down the beach another one lies, and looks this way. Carry this one over?"
+			yes: "It holds on to your thumb."
+			no:
+				"It goes on looking. It has all night."
+				end
+		black
+		PYUKUMUKU vanishes
+		light
+		"You have carried it along the water. There they lie now, side by side. Little fists come out of both mouths, and shake hands."
+		give Big Pearl "Between them lies something that shines in the moonlight. They push it over to you."
+		set night pair joined
+	person tourist-m#west @31,38, faces right
+		"I am having myself buried. My wife began at noon. She went to get an ice cream. At noon."
+	person little_boy#castle @16,20, faces up
+		"I built a castle and it MOVED! It had a shovel on its head, and I had not given it a shovel!" "I live here now. In the hotel. I am not going back on that sand."
+	person woman_1#shade @43,34, faces up
+		"This parasol is mine until six, the sun is mine until seven, and after that comes the wind."
+	item Black Glasses @41,15
+	hidden Big Pearl @42,3
+	hidden Antidote @48,9
+	hidden Dive Ball @35,6
+	hidden Heart Scale @14,14
+	hidden Pearl @25,32
+	hidden Pearl#at-40-35 @40,35
+	hidden Heart Scale#at-60-29 @60,29
+	hidden Soda Pop @35,38
+	wild grass: STARYU 18, SANDYGAST 8, STARMIE 2
+	wild water: TENTACOOL 60, PYUKUMUKU 30, FINNEON 30, WINGULL 10, AQUALISK 8

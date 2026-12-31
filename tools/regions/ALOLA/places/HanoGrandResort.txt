@@ -1,6 +1,116 @@
+# White villas on legs, turquoise water, and so much politeness that one gets tired of it. Here things are arranged.
 place Hano Grand Resort   kind town, ground LAYOUT_ALOLA_HANO_GRAND_RESORT
 	west -> Heahea City East, offset -2
 	east -> Hano Beach, offset 2
 	door @lobby-door -> room Lobby
 
+	fly @fly-landing
+	sign @resort-sign "HANO GRAND RESORT." "PLEASE WALK SLOWLY. IT LOOKS BETTER."
+	sign @beach-sign "EAST: HANO BEACH." "THE SAND IS RAKED AT SIX."
+	sign @pool-sign "THE POOL." "NO JUMPING. NO DIVING. NO DROOLING, SNORLAX."
+	sign @villas-sign "THE VILLAS." "DO NOT KNOCK. SOMEBODY FAMOUS IS ASLEEP."
+	person bellhop#gate @porter-stands, faces left
+		before faba asked: "Good day! A gentleman is waiting for you in the lobby. He has been looking at his watch, and at himself in it."
+		then: "Good day! Everything to your satisfaction? If not I am supposed to cry."
+	trainer RONDA dancer @12,13, faces right, sees 1
+		CRABRAWLER
+		meet "Hip, hip, claw, claw! Mirror me!"
+		beaten "And BOW! No, further down!"
+		talk "He dances sideways only. I have rebuilt the whole dance."
+	trainer RITA tourist-f#reporter @22,15, faces left, sees 1
+		MILTANK
+		meet "RITA, from the EVENING WAVE! One question: how does it feel to LOSE?"
+		beaten "Thank you, I can write that part myself now."
+		talk "I have waited a week for a star. He has a tail, and an agent."
+	trainer TARA golfer-f#left @39,10, faces left, sees 1
+		ORICORIO_PAU
+		meet "Oh look, TINA, somebody without a glove! How BRAVE!"
+		beaten "I had the sun in my eyes. And in my shoes."
+		talk "We only told the MACHAMP that he stands badly. He does stand badly. He stands like a MAN."
+	trainer TINA golfer-f#right @39,13, faces up, sees 2
+		ORICORIO_POMPOM
+		meet "Oh look, TARA, somebody on the green! With BOOTS!"
+		beaten "Par. That was par."
+		talk "We don't bully anyone. We only give advice, loudly, and all the time."
+	person MACHAMP MACHAMP#suit @machamp-man, faces right, until machamp man helped
+		if TARA #left beaten and TINA #right beaten: "(Are they quiet now? Really?)" "Thank you. I am not a MACHAMP. I am KEVIN. The real one is on holiday. Two of the arms are full of newspaper." "Please do not tell anyone. This was in the pocket of the suit." ; set machamp man helped ; give TM Attract
+		then: "It carries the golf bags. It has a zip fastener on its back." "(Help.)"
+	person office#kevin @38,11, faces right, from machamp man helped
+		"KEVIN. We know each other. I carried bags with four arms." "Now I do it with two. It is easier. Nobody knows why."
+	person PIKACHU PIKACHU#star @film-star-pikachu, faces right
+		before film star signed: cry PIKACHU ; "It wears sunglasses. It takes your cap, puts a paw print on the peak, and gives it back." "Behind you somebody faints." ; set film star signed ; give Magnet "Its agent hands you something as well. GIFT FOR THE FANS."
+		then: cry PIKACHU ; "It lifts its sunglasses for a moment. You belong to it now."
+	person lass#terrace @33,8, faces down, until alola champion
+		"KAHILI learnt to play up there. The ball flew so far that a BRAVIARY brought it back." "She travels now. Her father wipes her photograph every day."
+	person KAHILI kahili#resort @kahili-stands, faces down, from alola champion
+		before kahili gift given: "You beat me up there, in the wind. Down here I would still have a chance, with a club." "Here. I carry it on every course in the world and have never needed it. Upside down is not my style." ; set kahili gift given ; give TM Trick Room
+		then: "I am home for a week. My father has shown me the photograph. He cleans it every day. I had no idea."
+	person MOVE MASTER old_man_2#tutor @moves-tutor, faces right
+		"I teach moves which only ONE creature in the world can use. One for a singer. One for a young knight with a horn." "I have been sitting here for eleven years. I have had two pupils. BOTH were marvellous."
+	person fan-m#wedding @39,23, faces right, here if day
+		before wedding rice thrown: "Shh! The bride is coming! Today my PIKACHU marries her PIKACHU! It was love at first shock!" "Have some of the flowers! There are too many! There can't be too many!" ; set wedding rice thrown ; give Rose Incense
+		then: "They have been standing there and looking at each other all day. The cake has melted. Nobody minds."
+	person PIKACHU PIKACHU#bride @pikachu-wedding, faces right, here if day
+		cry PIKACHU ; "She wears a veil. It crackles a little."
+	person PIKACHU PIKACHU#groom @41,23, faces left, here if day
+		cry PIKACHU ; "He has had his ears combed. He says yes. He has been saying yes all day."
+	person tuber_m_land#pool @34,21, faces up
+		"Mum said: no water before one hour after eating. I eat something every hour."
+	person old_woman#bench @8,24, faces up
+		"It is so expensive here that I only breathe every second time."
+	person janitor#deck @14,28, faces down
+		"I polish the deck. Then it is so smooth that somebody falls. Then I polish that spot."
+	person beauty#water @24,25, faces down
+		"I have rented a villa over the water. A MANTYKE lives under it. He pays nothing."
+	person collector#east @28,3, faces right
+		"That way was once a street to the golf course. Then they noticed that golfers would rather be carried."
+	person woman_1#path @16,11, faces right
+		"They say the PRESIDENT of AETHER comes by sometimes. All in white, on a white boat. She looks at the POKéMON the way I look at cake."
+	person sailor#quay @31,31, faces left
+		before faba asked: "This is a private jetty. For the boat of the AETHER people. It hums, that boat. I do not trust a boat that hums."
+		before paradise visited: "The gentleman with the glasses is on board already. He asked if I had wiped the sea."
+		then: "The white boat does not come here any more. If you want to go to the PARADISE, take the ferry. It smells of fish, like a boat should."
+	person FABA faba#boat @32,31, faces left, here if faba asked and not paradise visited
+		ask "Ah. There you are. The boat is clean, the sea is calm, and I am FABA. Shall we?"
+			yes: "HAU! Feet OFF the seat!" ; black ; wait 1 ; warp to Aether Paradise Front Dock@36,18
+			no: "I shall stand here. Elegantly. But not for ever."
+
 	room Lobby   ground LAYOUT_ALOLA_HANO_GRAND_RESORT_LOBBY
+		trainer KIARA veteran-f @22,12, faces left, sees 2
+			TRUMBEAK
+			meet "I have fought on four islands and in six lobbies. This one has the best floor."
+			beaten "And the softest carpet to fall on."
+			talk "My TRUMBEAK does a hundred moves. He does not know a single one himself. He only waves his beak about, and something happens."
+		person sinnoh_receptionist#front @14,7, faces down
+			ask "Welcome to HANO. A room is out of the question, at the price. But would your POKéMON like the sofa for a minute?"
+				yes: heal "Somebody brings eleven towels and a slice of melon. All your POKéMON shine."
+				no: "As you wish. The melon would have been free."
+		person bellhop#lift @27,5, faces down
+			"Upstairs are the guests who do not want to be seen. You may look at the lift. It is a very fine lift."
+		person beauty#lobby @7,8, faces left
+			"I pretend to be waiting for somebody. I am only here because it is cool."
+		person office#lobby @6,14, faces left
+			"I am on holiday. I have answered forty letters today."
+		person schoolgirl#lobby @16,4, faces up
+			before paradise visited: "A man with green glasses told me he was important. I had not asked."
+			then: "You were in the white PARADISE? Is it true that not a single ball works there? How do they get the POKéMON to bed?"
+		person FABA faba#lobby @faba, faces left, here if list signed and not faba asked
+			"You are late. I am early. The difference is your fault."
+		person HAU hau#lobby @hau, faces right, here if list signed and not faba asked
+			"{player}! Have you seen the melon? They cut a FACE into the melon!"
+		scene An invitation   once, talk to FABA, if list signed and not faba asked
+			HAU "And then he said I must not lean on the pillar! And the pillar said nothing!"
+			FABA faces you
+			FABA "At last. Somebody with whom one can speak."
+			FABA "In the middle of the sea our FOUNDATION has built an island. It is called AETHER PARADISE. The name was my idea. Everybody says it was not."
+			FABA "Hurt creatures find shelter there. No one may catch them. No ball works on the whole platform. That idea, too, was mine."
+			HAU "And who thought up the food?"
+			FABA "...There is a canteen."
+			HAU "I AM COMING ALONG!"
+			FABA "The PRESIDENT wishes to see the CHAMPION in person. One does not refuse her. One is not even able to."
+			FABA "My boat lies at the end of the deck, in the south, on the right. Wipe your shoes."
+			set faba asked
+			black
+			FABA vanishes
+			HAU vanishes
+			light

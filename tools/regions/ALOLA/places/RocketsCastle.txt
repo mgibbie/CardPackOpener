@@ -1,18 +1,18 @@
 place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
-	floor Court   ground LAYOUT_ALOLA_ROCKETS_CASTLE_COURT
-	floor Main Hall   ground LAYOUT_ALOLA_ROCKETS_CASTLE_MAIN_HALL
-	floor Left Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LEFT_WING
-	floor Left Wing Archie's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LEFT_WING_ARCHIES_ROOM
-	floor Right Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_RIGHT_WING
-	floor Right Wing Maxie's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_RIGHT_WING_MAXIES_ROOM
-	floor Upper Hall   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_HALL
-	floor Upper Right Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_RIGHT_WING
-	floor Upper Right Wing Lysandre's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_RIGHT_WING_LYSANDRES_ROOM
-	floor Upper Left Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_LEFT_WING
-	floor Upper Left Wing Cyrus's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_LEFT_WING_CYRUSS_ROOM
-	floor Lusamine's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LUSAMINES_ROOM
-	floor Lusamine's Room Mirror Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LUSAMINES_ROOM_MIRROR_ROOM
-	floor Preservation Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_PRESERVATION_ROOM
+	floor Court   ground LAYOUT_ALOLA_ROCKETS_CASTLE_COURT, music firered_MUS_ROCKET_HIDEOUT
+	floor Main Hall   ground LAYOUT_ALOLA_ROCKETS_CASTLE_MAIN_HALL, music firered_MUS_ROCKET_HIDEOUT
+	floor Left Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LEFT_WING, music firered_MUS_ROCKET_HIDEOUT
+	floor Left Wing Archie's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LEFT_WING_ARCHIES_ROOM, music firered_MUS_ROCKET_HIDEOUT
+	floor Right Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_RIGHT_WING, music firered_MUS_ROCKET_HIDEOUT
+	floor Right Wing Maxie's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_RIGHT_WING_MAXIES_ROOM, music firered_MUS_ROCKET_HIDEOUT
+	floor Upper Hall   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_HALL, music firered_MUS_ROCKET_HIDEOUT
+	floor Upper Right Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_RIGHT_WING, music firered_MUS_ROCKET_HIDEOUT
+	floor Upper Right Wing Lysandre's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_RIGHT_WING_LYSANDRES_ROOM, music firered_MUS_ROCKET_HIDEOUT
+	floor Upper Left Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_LEFT_WING, music firered_MUS_ROCKET_HIDEOUT
+	floor Upper Left Wing Cyrus's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_LEFT_WING_CYRUSS_ROOM, music firered_MUS_ROCKET_HIDEOUT
+	floor Lusamine's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LUSAMINES_ROOM, music firered_MUS_ROCKET_HIDEOUT
+	floor Lusamine's Room Mirror Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LUSAMINES_ROOM_MIRROR_ROOM, music firered_MUS_ROCKET_HIDEOUT
+	floor Preservation Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_PRESERVATION_ROOM, music firered_MUS_ROCKET_HIDEOUT
 	on Court:
 		door @castle-door -> floor Main Hall
 	on Main Hall:
