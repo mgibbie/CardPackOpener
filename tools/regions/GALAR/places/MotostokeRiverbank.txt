@@ -1,0 +1,43 @@
+# Between the town's wall and the cliff, under the railway. SNORLAX has found the best place.
+place Motostoke Riverbank   kind route, ground LAYOUT_GALAR_MOTOSTOKE_RIVERBANK, section MOTOSTOKE RIVERBANK
+	south -> North Lake Miloch, offset -8
+	north -> Bridge Field, offset -8
+
+	person worker_m#pipes @11,16, faces up
+		"What comes out of those pipes is WARM water. From the canal. Half of the WILD AREA bathes here. We have put up a sign. They cannot read."
+	person youngster#rail @30,30, faces up
+		"Every hour a train goes over up there. I wave EVERY time. Once somebody waved back. It was a MR. MIME."
+	standing SNORLAX#river @snorlax
+		"It fills up the whole hollow, and it is snoring in time with the trains."
+		fight
+	item TM Facade @9,15
+	item Star Piece @item-wishing-piece
+	item Heart Scale @item-pretty-feather
+	item Big Mushroom @item-balm-mushroom
+	standing ELDEGOSS#guardian-eldegoss @guardian-eldegoss
+		"White seeds stand in the air round it and do not fall."
+		fight, boss
+	standing WAILMER#at-42-16 @42,16
+		"It has swum up the river. It will not say how it means to turn round."
+		fight
+	standing LINOONE#strong-linoone @strong-linoone
+		"It can only run straight ahead. You are standing straight ahead."
+		fight
+	standing SIGILYPH#strong-sigilyph @strong-sigilyph
+		"It has been flying the same circle for three thousand years. You are standing on it."
+		fight
+	use den(@den-1, motostokeriverbank-1, CENTISKORCH, CENTISKORCH)
+	use den(@den-2, motostokeriverbank-2, PANCHAM, PANCHAM)
+	use den(@den-3, motostokeriverbank-3, ELECTRODE, ELECTRODE)
+	use den(@den-4, motostokeriverbank-4, MAGNETON, MAGNETON)
+	use den(@den-5, motostokeriverbank-5, FROSMOTH, FROSMOTH)
+	use den(@den-6, motostokeriverbank-6, NOCTOWL, NOCTOWL)
+	use den(@den-7, motostokeriverbank-7, FALINKS, FALINKS)
+	use den(@den-8, motostokeriverbank-8, HATTREM, HATTREM)
+	item Fire Stone @6,18
+	hidden Leftovers @14,38
+	hidden Energy Root @22,25
+	hidden Great Ball @33,40
+	wild grass: CORVISQUIRE 10, SKORUPI 10, PURRLOIN 10, SNEASEL 8, RHYHORN 7, NOCTOWL 6, GERMUCK 5, VOLCHIK 5, CUTIEFLY 4, VANILLITE 4, SIGILYPH 3, WIMPOD 3, KOFFING 2, YAMPER 2, PAWNIARD 2, CLEFAIRY 2, SHELLOS 2, ESPURR 2, ELDEGOSS 2, BINACLE 2
+	wild water: BASCULIN 43, ARROKUDA 38, VANILLITE 14, MANTYKE 5
+	wild rods: ARROKUDA 50, BASCULIN 35, BARRASKEWDA 10, MAREANIE 5

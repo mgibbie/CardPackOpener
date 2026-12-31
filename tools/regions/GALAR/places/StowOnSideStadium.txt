@@ -1,0 +1,100 @@
+# BEA's stadium by day, ALLISTER's by night. The mission: one sits in a cup, and then the floor decides.
+place Stow-on-Side Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_GALAR_STADIUM_STOW, section STOW-ON-SIDE STADIUM, music emerald_MUS_B_DOME_LOBBY
+	door @mat -> Stow-on-Side@stadium-door
+	door @changing-door -> room Changing Room
+	door @pitch-door -> room Pitch@side-tunnel   closed until lab raided "This is the way to the stands. The steward crosses her arms, exactly as BEA does it."
+
+	badge FIGHTING BADGE
+	use lobby(@12,9, @ball-guy, "STOW-ON-SIDE STADIUM. Balls, bandages, sick bags. The sick bags are for the mission.")
+	person old_man_1#lobby @3,5, faces up
+		"BEA's parents sat here in the first row. They were never satisfied. Now they sit in the second. That is progress, she says."
+	person youngster#lobby @11,3, faces up
+		"Tip: steer AGAINST it! Or WITH it! I had my eyes shut."
+	person old_man_2#lobby @22,6, faces up
+		"In the evening the masked boy battles here. The hall is full then, and it is dead quiet. When it is over everybody is a bit colder."
+	person little_boy#lobby @20,11, faces up
+		"BEA can stand on one finger! I can stand on TWO FEET! For HOURS!"
+	person woman_2#lobby @5,12, faces left
+		before FIGHTING BADGE: "I have bet on the cup. The cup wins almost every time."
+		then: "You have beaten the CUP! And BEA as well, yes. But the CUP!"
+	person lass#lobby @23,6, faces left
+		"I have a crush on ALLISTER. I believe he knows. He said HELLO and then he was a wall."
+
+	room Mission   ground LAYOUT_GALAR_STOW_ON_SIDE_STADIUM_MISSION, music emerald_MUS_GYM
+		door @start -> room Changing Room@field-door
+		door @finish -> room Pitch@tunnel   closed until IAN beaten and CLAIRE beaten and SIMON beaten "The gate to the pitch stays shut until all three have lost."
+		person HAMISH staff-m#referee @referee, faces down
+			"The CUP MISSION! Sit down, hold tight, and steer with your weight. The gloves are soft. More or less."
+		sign @rules-board "ONE CUP PER PERSON. DO NOT STAND UP. DO NOT CRY INTO THE CUP."
+		trainer IAN gym-m @24,28, faces left, sees 5
+			STUFFUL, BEWEAR
+			meet "First stop! Get out! Breathe! And NOW a battle, while everything is still turning!"
+			beaten "For me it is turning now as well."
+			talk "BEWEAR wanted to hug the cup. We have been through three cups."
+		trainer CLAIRE gym-f @8,47, faces right, sees 4
+			FARFETCHD_GALAR, HITMONTOP
+			meet "Second stop! My FARFETCH'D has a bigger leek than you have courage!"
+			beaten "The leek is bent. That has not happened before."
+			talk "HITMONTOP loves the mission. It does not notice that anything is turning."
+		trainer SIMON gym-m @22,67, faces left, sees 4
+			HITMONLEE, HITMONCHAN
+			meet "Last stop! Left leg, right fist, and out!"
+			beaten "Both of them down. Then you may go through."
+			talk "BEA is waiting. She is always waiting. She calls that training as well."
+		person lass#cups @24,46, faces down
+			"I am only here to turn the cups. I turn them back. It is a quiet job."
+
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_STOW, music emerald_MUS_B_DOME_LOBBY
+		person youngster#locker @4,4, faces up
+			"I have eaten nothing. That is the most important thing with the cups. Nothing. Since YESTERDAY."
+		person lass#shoes @11,4, faces up
+			"BEA stretches here before every match. She once kicked the lamp out. The lamp is TWO METRES up."
+
+	room Pitch   ground LAYOUT_GALAR_ROOM_PITCH_GALAR_PITCH_STOW, music emerald_MUS_B_DOME
+		leader BEA bea @bea, faces down, here if not (lab raided and not stow calm)
+			HITMONTOP, PANGORO, SIRFETCHD, MACHAMP
+			meet "I am BEA. I do not talk much. My body has been drilled since I was three so that nothing can shake it." "Try."
+			beaten "...I am smiling. Please do not tell anybody."
+			won: "The FIGHTING BADGE. You have found the one place where I was open. I shall close it by tomorrow." ; badge ; give TM Revenge ; "The next one is OPAL, behind the wood. She does not hit. She ASKS. I find that worse."
+			talk "In the evening ALLISTER battles here. He is my friend. He says boo, and I say good evening."
+			rematch daily, team HITMONTOP, GRAPPLOCT, FALINKS, SIRFETCHD, MACHAMP
+				ask "I have closed the gap. Would you like to look for another?"
+				beaten "You have found another. Good. More work."
+		trainer ALLISTER allister @allister, faces down, from galar champion
+			YAMASK_GALAR, MIMIKYU, CURSOLA, GENGAR
+			meet "...h-hello. I am ALLISTER. I am the one for the evening. ...Nobody sees me at first. That is all right."
+			beaten "...oh. You saw me. The whole time. ...That was nice."
+			won: "...this is for you. It is a bit cold. Like me." ; give TM Hex
+			talk "...the mask stays on. Under it is only a face. The mask is better at it."
+			rematch daily, team DUSKNOIR, CHANDELURE, POLTEAGEIST, CURSOLA, GENGAR
+				ask "...it is evening. Somewhere. Shall we?"
+				beaten "...boo. ...I mean: thank you."
+
+		# ---- the fourth giant
+		person HOP hop#giant @14,14, faces up, here if lab raided and not stow calm
+			"SHE is holding it. With her HANDS. Do you SEE that?"
+		person BEA bea#giant @18,14, faces up, here if lab raided and not stow calm
+			"It is strong. I am enjoying this. That is wrong. I shall think about it later."
+		person CONKELDURR CONKELDURR#giant @giant-raid, faces down, here if lab raided and not stow calm
+			"Two pillars of concrete, each as thick as a bus. It is leaning on them and breathing hard."
+		scene The fourth giant   once, talk to HOP#giant, if lab raided and not stow calm
+			HOP "CONKELDURR! It built the new wall round the mural! It was only having its BREAK!"
+			BEA "They gave it something to drink. Two men with odd hair. It thanked them. It is well brought up."
+			HOP "I thought about what you said. In the wood. About not being LEE. I am not him. And I am still HERE!"
+			BEA "Less talk. NOW."
+			black
+			light
+			cry CONKELDURR
+			battle wild CONKELDURR, boss, no catching
+				gone: BEA "Down. Clean. It will be ashamed. I shall bring it tea."
+				ran: BEA "Again. Lower stance." ; end for now
+			black
+			CONKELDURR vanishes
+			light
+			HOP "That was FOUR! They are going in the order of the BADGES! That means next comes..."
+			BEA "BALLONLEA. OPAL has stopped. There is somebody new there. He is rude. I like him."
+			set stow calm
+			black
+			HOP vanishes
+			BEA vanishes
+			light

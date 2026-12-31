@@ -1,0 +1,100 @@
+# The old capital: a castle that is a stadium, and under it a power station that nobody talks about.
+place Hammerlocke   kind city, ground LAYOUT_GALAR_HAMMERLOCKE, section HAMMERLOCKE
+	west -> Hammerlocke West, offset 0
+	east -> Hammerlocke East, offset 0
+	door @stadium-door -> Hammerlocke Stadium@mat
+	door @south-gate -> Hammerlocke Hills@hammerlocke-gate, open ground
+
+	fly @fly-landing
+	sign @town-sign "HAMMERLOCKE." "THREE THOUSAND YEARS OLD. PLEASE DO NOT LEAN ON IT."
+	sign @stadium-sign "HAMMERLOCKE STADIUM. LEADER: RAIHAN." "SEVEN BADGES. YES, SEVEN. NO, NOT SIX AND A HALF."
+	sign @gate-sign "SOUTH: THE WILD AREA." "WE ARE NOT RESPONSIBLE."
+
+	person sinnoh_policeman#castle @22,13, faces right
+		before shutter raised: "RAIHAN takes his challengers last. First seven badges. The last of the seven belongs to PIERS, and PIERS has shut himself in."
+		then: "Seven badges! The door is open. Smile when you go in. He takes photographs."
+	person sinnoh_policeman#castle2 @27,13, faces left
+		before shutter raised: "Behind me there are three thousand years. And a snack stand."
+		if sky red and not sky clear: "Only over RAIHAN's word! ...And yours. Go on, GO!"
+		then: "Behind me there are three thousand years. And a snack stand. The stand is newer."
+	shut @choke-piers-castle, back down, until shutter raised "The great doors are shut to challengers with fewer than seven badges."
+
+	# ---- through the gate for the first time
+	scene Under the dragon gate   once, step on @24,40..@26,40, if not hammerlocke reached
+		RAIHAN enters from north to @25,39
+		RAIHAN "Stop! Do not move! The light is PERFECT!"
+		"Click."
+		RAIHAN "There. A challenger with grass on their trousers, three badges, and a face like: oh, a castle. It will get a thousand hearts."
+		RAIHAN "I am RAIHAN. I live here. In the castle. Yes, it DOES drip."
+		RAIHAN "You are {player}, are you not? LEON wrote to me about you and HOP. He never writes. He also never finds the letterbox."
+		RAIHAN "My stadium is the last of the eight. Until then: head up the stairs in the west, to the vault. SONIA is in there with my tapestries. She has been talking to them for two days."
+		set hammerlocke reached
+		RAIHAN leaves north
+
+	# ---- the chairman's people
+	person ROSE rose#castle @rose, faces down, here if hammerlocke reached and not mural down
+		"Ah! {player}! I was just showing OLEANA the tower. It shines so nicely because of the power station below. MY power station. GALAR's, I mean!" "A thousand years from now somebody will still switch on a lamp here. I think of that when I cannot sleep. I can never sleep."
+	person OLEANA oleana#castle @oleana, faces left, here if hammerlocke reached and not mural down
+		"The CHAIRMAN has four minutes. You are standing in the third."
+	person BEDE bede#castle @bede, faces up, here if hammerlocke reached and not mural down
+		"Do you see who he is talking to? To the CHAIRMAN. He will turn round in a moment. He is only busy." "...He has just been given a tip. In STOW-ON-SIDE there is meant to be a whole WALL full of stars. I mention it so that you know who found them."
+
+	# ---- OPAL looks for an heir
+	person OPAL opal#square @24,24, faces down, here if FAIRY BADGE and not opal walked
+		"Hm. Too tall. Too cheerful. Too many teeth. Good afternoon. No, stay as you are. You are not the one either."
+	person BEDE bede#square @25,25, faces up, here if FAIRY BADGE and not opal walked
+		"What are YOU looking at? I am standing here. One is allowed to stand here."
+	scene OPAL finds somebody   once, step on @20,26..@30,26, if FAIRY BADGE and not opal walked
+		BEDE "Go on. Laugh. They took my number away. They have even taken the BAND."
+		BEDE "I went back to the home. They had given my bed to somebody else. So I came here. Somebody has to look at the castle."
+		OPAL "You there. The pink one. Turn round. Slowly."
+		BEDE "I beg your PARDON?"
+		OPAL "Bitter. Proud. Unbelievably rude. And beneath it all something quite soft that he hates. PINK! Pink right through!"
+		BEDE "I am not PINK! It is MAGENTA!"
+		OPAL "You will come to BALLONLEA with me. There is tea, there is a stage, and there is a great deal to learn. You will hate it. For the first year."
+		BEDE "...Is there a bed?"
+		OPAL "There are eleven beds. They all squeak. Come along, child."
+		BEDE "One moment. You. {player}. If anybody asks: I was not picked up. I was CHOSEN."
+		set opal walked
+		black
+		OPAL vanishes
+		BEDE vanishes
+		light
+		"The crowd that had been standing about in front of the east gate breaks up, chattering. Everybody wants to tell somebody."
+
+	# ---- people
+	person old_man_1#west @10,17, faces down
+		before sky red: "The tower did not use to glow. My father used to say: a tower that glows is a tower that is hungry."
+		if sky red and not sky clear: "I said it! A tower that glows! NOBODY listens to my father!"
+		then: "The tower is dark. At last I can see the stars from my kitchen. They are further away than I remembered."
+	person gentleman#east @39,13, faces down
+		"In that yard my family has walked for six hundred years. Always to the left. We do not know what is on the right."
+	person boy#east @43,19, faces left
+		before DRAGON BADGE: "RAIHAN has lost to LEON ten times. TEN! He counts them himself, and laughs, and does not mean the laugh."
+		then: "You have beaten RAIHAN! He put it up himself. A picture of his own FACE! Losing! Two million hearts!"
+	person lass#south @13,30, faces up
+		"The moat is dry. They let the water out because somebody had dropped a ring. It was a cheap ring."
+	person woman_2#south @16,26, faces right
+		"Everything here is so old that one gets quite young beside it. That is why I moved."
+	person man#south @36,26, faces left
+		before opal walked: "You cannot get out by the east gate at present. An old lady is standing about staring at people, and everybody has come to stare at HER."
+		then: "ROUTE 7 is that way. And behind it ROUTE 8. After that it gets white."
+	person little_boy#south @44,30, faces right
+		"I am a knight! This is my sword! It is a leek! My mum wants it back by six!"
+	person lass#square @24,20, faces up
+		"The castle doors are nine metres high. In olden times people were not bigger. They only had bigger DRAGONS."
+	person man#hats @9,24, faces down
+		"I sell hats for castles. Business is slow."
+		sells Silk Scarf 1000, Bright Powder 4000, Smoke Ball 4000
+	person BALLGUY ballguy#square @ball-guy, faces left
+		once: "BALL! No, I say that to everybody. It is my NAME, my JOB and my FATE. Have this one. It is good on small ones." ; give Level Ball
+		then: "Do you sometimes dream of BALLS as well? No? Only me, then."
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Dive Ball, Dusk Ball, Timer Ball, X Speed, X Accuracy, Dire Hit, Guard Spec, Rare Candy 10000, PP Up 9800")
+		person man#ctr @4,7, faces right
+			"Three CENTERS in one town! In the evening the nurses signal to each other with lamps. They are playing noughts and crosses."
+		person little_girl#ctr @10,7, faces left
+			"My DEINO bites everything! It has bitten the machine! The machine said THANK YOU, PLEASE COME AGAIN."

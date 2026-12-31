@@ -1,0 +1,15 @@
+# A long strip of islands in the east. After that comes only the sea.
+place Workout Sea East   kind sea, ground LAYOUT_GALAR_WORKOUT_SEA_EAST, section WORKOUT SEA
+	west -> Workout Sea, offset 70
+
+	person swimmer-m#east @27,55, faces down
+		"I wanted to see what comes after the last island. Another one. Then ANOTHER one. I am having a rest first."
+	item Honey#twig @item-galarica-twig-1
+	use den(@den-1, workoutseaeast-1, CLOYSTER, CLOYSTER)
+	use den(@den-2, workoutseaeast-2, NOIVERN, NOIVERN)
+	use den(@den-3, workoutseaeast-3, STARMIE, STARMIE)
+	use den(@den-4, workoutseaeast-4, DITTO, DITTO)
+	berry Pecha @28,53
+	wild grass: DITTO 66, EXEGGCUTE 21, BLIPBUG 10, SHARFIN 5, CHOMPAL 5, SKWOVET 4, HAPPINY 3, APPLIN 2, ROTOM 1
+	wild water: WINGULL 30, TENTACOOL 26, MANTYKE 22, PELIPPER 5, SHARPEDO 3, CLAUNCHER 2, SKRELP 2, TENTACRUEL 2, FLETCHINDER 2, DRIFLOON 2, CHINCHOU 2, GYARADOS 1
+	wild rods: MAGIKARP 50, REMORAID 40, OCTILLERY 10

@@ -1,0 +1,23 @@
+# The dark lake behind MAGNOLIA's house: for the day when the bicycle floats.
+place Route 2 Lake   kind route, ground LAYOUT_GALAR_ROUTE2_LAKE, section ROUTE 2
+	west -> Route 2, offset 6
+	north -> Route 2 Lakeside, offset 12
+
+	person old_man_1#shore @25,28, faces right
+		before bike floats: "Beautiful, is it not? You cannot get across. Nobody can. I have stood here for eleven years being annoyed about it."
+		then: "On a BICYCLE? Over the WATER? I have a bicycle! I have had it all along!"
+	item Twisted Spoon @item-psychic-seed
+	item Prism Scale @11,8
+	standing DREDNAW#strong @33,14
+		"A DREDNAW the size of a rowing boat. It HAS eaten a rowing boat."
+		fight
+	standing LAPRAS#strong @19,13
+		"The LAPRAS hums. The whole lake hums a little too."
+		fight
+	item PP Max @23,10
+	hidden Water Stone @26,31
+	hidden Choice Band @31,36
+	hidden Max Ether @5,7
+	hidden Rare Candy @20,16
+	wild water: ARROKUDA 70, BARRASKEWDA 28, FLOATOY 8, GYARADOS 2
+	wild rods: MAGIKARP 59, CHEWTLE 40, FEEBAS 1

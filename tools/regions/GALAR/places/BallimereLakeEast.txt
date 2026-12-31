@@ -1,0 +1,97 @@
+# Cliffs, a cave with two mouths, and quite alone at the end a stone with no name on it.
+place Ballimere Lake East   kind route, ground LAYOUT_GALAR_BALLIMERE_LAKE_EAST, section BALLIMERE LAKE
+	north -> Giant's Bed South, offset -62
+	west -> Ballimere Lake North, offset 0
+	west-3 -> Ballimere Lake South, offset 48
+	west-2 -> Dyna Tree Hill, offset 18
+	door @cave-west-mouth -> Lakeside Cave@west-mouth
+	door @cave-east-mouth -> Lakeside Cave@east-mouth
+
+	read @lone-grave
+		before tree fight: "A single gravestone, far away from all the others. There is nothing on it. The grass round it is flattened."
+		before caught 108 or spiritomb met: "The stone is whispering. Very many voices, all at once. They are COUNTING. They want one hundred and eight. In your book there are not that many yet."
+		before spiritomb met: "The stone is whispering. One hundred and eight voices. They have finished counting. Somebody is standing behind you."
+		then: "It is quiet here now. Somebody has laid a flower down. It was the wind, perhaps."
+	person GRAVE SPIRITOMB#grave @37,59, faces up, here if tree fight and caught 108 and not spiritomb met
+		"A stone, a crack in it, and out of it hangs a face made of violet smoke. It has got one hundred and eight opinions of you."
+	scene One hundred and eight   once, talk to GRAVE#grave, if tree fight and caught 108 and not spiritomb met
+		cry SPIRITOMB
+		battle wild SPIRITOMB, boss
+			gone: "The voices take a vote. It is close. They are coming with you." ; give pokemon SPIRITOMB ; set spiritomb met
+			caught: "The BALL murmurs. If you hold it to your ear, somebody says GOOD NIGHT. One hundred and eight times." ; set spiritomb met
+			ran: "They go on counting. From the beginning." ; end for now
+		black
+		GRAVE vanishes
+		light
+	person hiker#cave @26,11, faces left
+		"The cave has got two mouths. Go in at one, come out of the other. I have been walking round in a ring since breakfast. It is NICE."
+	person little_girl#tree @19,33, faces left
+		before tree fight: "Do you see the RED tree? Out there on the hill? Three birds are sitting in it. They are quarrelling. LOUDLY."
+		then: "The birds are gone. Now a GREEDENT is sitting in it. It is quarrelling with itself."
+	item Nugget#cap @item-bottle-cap
+	item TM Substitute @item-tr20
+	hidden Lum Berry#apple @hidden-fancy-apple
+	use twig(lake, @hidden-galarica-twig)
+	standing TYRUNT#strong-tyrunt @strong-tyrunt
+		"It has bitten your shoelace. It is very proud of its prey."
+		fight
+	standing ELDEGOSS#strong-eldegoss @strong-eldegoss
+		"One puff of wind, and it is bald. It is standing out of the wind."
+		fight
+	standing GALVANTULA#strong-galvantula @strong-galvantula
+		"Between two trees something is glittering that is not dew."
+		fight
+	standing COALOSSAL#strong-coalossal @strong-coalossal
+		"It is sitting by the cliff, and nobody can say where it stops."
+		fight
+	standing ELECTIVIRE#strong-electivire @strong-electivire
+		"It cracks its knuckles. That is lightning."
+		fight
+	standing NOIVERN#strong-noivern @strong-noivern
+		"It is hanging in the shade. One ear is turning towards you."
+		fight
+	standing HATTERENE#strong-hatterene @strong-hatterene
+		"She has moved here on account of the quiet. Then YOU came."
+		fight
+	standing ARMALDO#strong-armaldo @strong-armaldo
+		"It has come ashore. For the second time, after a hundred million years."
+		fight
+	standing OBSTAGOON#strong-obstagoon @strong-obstagoon
+		"It has a tongue as long as a scarf, and it is showing it to you."
+		fight
+	standing MORPEKO#strong-morpeko @strong-morpeko
+		"It is FULL. You have got about a minute."
+		fight
+	standing CRYOGONAL#strong-cryogonal @strong-cryogonal
+		"It should not be down here. It is dripping."
+		fight
+	standing MAGMORTAR#strong-magmortar @strong-magmortar
+		"It is lying in the sun and is warming the sun up."
+		fight
+	standing MAGMAR#strong-magmar @strong-magmar
+		"It has made a camp fire. Itself."
+		fight
+	standing VANILLUXE#strong-vanilluxe @strong-vanilluxe
+		"In five minutes there will be a puddle here. It wants to battle BEFORE that."
+		fight
+	use den(@den-1, ballimerelakeeast-1, LILLIGANT, LILLIGANT)
+	use den(@den-2, ballimerelakeeast-2, SWAMPERT, SWAMPERT)
+	use den(@den-3, ballimerelakeeast-3, VENUSAUR, VENUSAUR)
+	use den(@den-4, ballimerelakeeast-4, HERACROSS, HERACROSS)
+	use den(@den-5, ballimerelakeeast-5, TOGEKISS, TOGEKISS)
+	use den(@den-6, ballimerelakeeast-6, HAXORUS, HAXORUS)
+	use den(@den-7, ballimerelakeeast-7, SALAMENCE, SALAMENCE)
+	use den(@den-8, ballimerelakeeast-8, MAGMORTAR, MAGMORTAR)
+	use den(@den-9, ballimerelakeeast-9, ABSOL, ABSOL)
+	use den(@den-10, ballimerelakeeast-10, URSARING, URSARING)
+	use den(@den-11, ballimerelakeeast-11, DRAPION, DRAPION)
+	use den(@den-12, ballimerelakeeast-12, CHANSEY, CHANSEY)
+	use den(@den-13, ballimerelakeeast-13, STEELIX, STEELIX)
+	use den(@den-14, ballimerelakeeast-14, LEAFEON, LEAFEON)
+	item PP Up @44,41
+	hidden Sun Stone @17,55
+	hidden Mental Herb @27,23
+	hidden Revival Herb @42,23
+	wild grass: SKWOVET 23, BOLTUND 11, YAMPER 11, MIME_JR 11, TYRUNT 6, COCARAN 5, LUXI 5, GOSSIFLEUR 4, COTTONEE 4, DEWPIDER 3, MUNCHLAX 3, ARAQUANID 3, VANILLITE 2, HATENNA 2, SHUCKLE 2, NOIVERN 2, MORPEKO 2, CORVISQUIRE 1, CARKOL 1, HATTREM 1
+	wild water: BARBOACH 24, MAGIKARP 24, BASCULIN 23, ANORITH 20, RELICANTH 12, VANILLISH 10, DRATINI 10, TUBJAW 8, DRAGONAIR 5
+	wild rods: MAGIKARP 20, BASCULIN 20, BARBOACH 20, GYARADOS 15, WHISCASH 15, FEEBAS 5, DRATINI 5

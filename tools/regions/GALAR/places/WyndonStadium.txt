@@ -1,0 +1,267 @@
+# The biggest pitch in GALAR. The CUP is played here one match at a time, and then a man on a screen switches off the sky.
+place Wyndon Stadium   kind building, ground LAYOUT_GALAR_WYNDON_STADIUM, section WYNDON STADIUM, music sinnoh_MUS_DPP_LEAGUE_OUTSIDE
+	door @mat -> Wyndon Stadium Hill@stadium-door
+	door @changing-door -> room Changing Room   closed until wyndon reached and DRAGON BADGE "Eight badges, please, and dry socks."
+
+	use lobby(@17,16, @ball-guy, "WYNDON STADIUM. Balls, bandages, scarves in both colours. The CUP is played behind the changing room.")
+	person sinnoh_receptionist#west @4,10, faces down
+		"Challengers only as far as here, and then straight on. Between the matches you may come out, rest, and be sick. Everybody is."
+	person sinnoh_receptionist#east @28,10, faces down
+		"The boxes are sold out. The pillars are sold out. We are now selling places BEHIND people."
+	person gentleman#lobby @14,9, faces down
+		"I open the door to the changing room. I have opened it for nine CHAMPIONS and for one man who was looking for the car park."
+	person little_boy#lobby @8,17, faces right
+		"I am going to be sick with EXCITEMENT!"
+	person old_man_1#lobby @12,17, faces up
+		"The screens here are as big as my house. I have a small house, but still."
+	person man#lobby @24,16, faces up
+		before galar champion: "The odds: LEON one to one. MARNIE seven. HOP nine. You: we had to look up how one SPELLS you."
+		then: "Four hundred to one! And I put TEN on you! For the NAME!"
+	person woman_1#lobby @23,17, faces up
+		"At the last final I fainted three times. This time I have brought a cushion."
+	person lass#lobby @5,17, faces right
+		"I sell the programme! It lists EVERYTHING! Even the ending! No, that would be good."
+	person boy#lobby @29,17, faces left
+		"There are four doors marked PRIVATE here. Behind all of them stands LEON, looking for the pitch."
+	person blackbelt#lobby @12,14, faces right
+		"I keep order here. I am very strict. Would you like a sweet?"
+	person old_woman#lobby @20,18, faces left
+		"My grandson battles today. No, not yours. MINE is the referee."
+
+	# ---- the finals are called
+	person LEON leon#lobby @15,17, faces down, here if oleana lost and not finals called
+		"There you two are! I have been waiting here since breakfast! I set off LAST NIGHT, to be on the safe side!"
+	scene The finals are called   once, step on @16,18..@17,18, if oleana lost and not finals called
+		"All the screens light up at once. A voice says your name. It says it RIGHT."
+		LEON "Hear that? That is the nicest noise in the world. Three matches, {player}: NESSA, BEA, RAIHAN. Whoever is still standing then gets ME."
+		LEON "The CHAIRMAN promised me: everything about his ENERGY comes AFTER the final. So today there is only grass and lights. ENJOY it!"
+		set finals called
+		black
+		LEON vanishes
+		light
+
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_WYNDON, music emerald_MUS_B_DOME_LOBBY
+		door @field-door -> room Pitch@tunnel   closed until not (semis won and not oleana lost) and not (sky red and not sky clear) "The gate to the pitch is shut. Nobody plays today."
+		person boy#locker @10,6, faces left
+			"I was in the last sixteen! I have kept the towel! I shall never WASH it!"
+		person lass#locker @2,7, faces down
+			before galar champion: "LEON's locker is this one. Inside there is a map of the changing room."
+			then: "Now YOUR name is on the locker. LEON wrote it himself. He wrote it on the wrong locker first."
+		person HOP hop#water @4,6, faces right, here if finals called and not sky red
+			"Water! Towel! I am your TEAM now! ...Sit down, all of you, DUBWOOL will keep you warm!" ; heal
+		person HOP hop#water2 @4,5, faces right, here if sky red and sky clear and not galar champion
+			"Three days, and my knees are still shaking. LEE is out there. He has a plaster on his forehead, and he is GRINNING. Sit down a moment." ; heal ; "I do not know who I want to win. Is that not GREAT?"
+		person SCRUB staff-f#towels @12,5, faces left
+			before finals called: "Towels here, tears over there. Hold still, I shall patch up your team." ; heal
+			then: "Fresh towels! Hold still, I shall patch up your team." ; heal
+
+	room Pitch   ground LAYOUT_GALAR_WYNDON_STADIUM_PITCH, music emerald_MUS_B_DOME
+		person staff-m#pitch @referee, faces left
+			"I have seen forty finals from this line. The grass always smells the same. Of beginning."
+
+		# ---- the semi-finals
+		person MARNIE marnie#cup @leon, faces up, here if not marnie met on the grass and not semis won
+			"...So. Here we are."
+		scene The first semi-final   once, talk to MARNIE#cup, if not marnie met on the grass and not semis won
+			MARNIE "Do you hear that up there? Half of it's TEAM YELL. They've brought the DRUM. And the banner. And the baker."
+			MARNIE "If I win, there'll be lights on in SPIKEMUTH again. If you win, I'll be cross for an evening. Then I'll be glad. In that order."
+			MARNIE "MORPEKO's had a sandwich. We're ready."
+			battle MARNIE#cup (LIEPARD, TOXICROAK, SCRAFTY, MORPEKO, GRIMMSNARL)
+				beaten "...Cross. Definitely cross."
+			MARNIE "Listen. They're still singin'. I LOST, and they're singin' all the same. ...I had that the wrong way round, then."
+			MARNIE "You'd best win the whole thing now. Else I've lost to just ANYBODY."
+			set marnie met on the grass
+			black
+			MARNIE vanishes
+			light
+			"You may go out and rest. HOP is waiting on the grass. He has been standing there since this morning, says the referee."
+		person HOP hop#cup @20,13, faces up, here if marnie met on the grass and not semis won
+			"{player}! Do you remember the garden? The fence? WOOLOO FELL OVER the fence!"
+		scene The second semi-final grookey   once, talk to HOP#cup, if marnie met on the grass and not semis won and grookey chosen
+			HOP "I told everybody back then: we two in the final, and on the box there will be HOP against LEE. I had it all drawn. In CRAYON."
+			HOP "It is not quite the final. And I do not know whether I shall win. But I am not afraid any more, {player}. Not even of LOSING. Well. A bit."
+			battle HOP#cup-grookey (DUBWOOL, CORVIKNIGHT, PINCURCHIN, SNORLAX, INTELEON)
+				beaten "...Oh."
+			"HOP turns away. His shoulders shake. The stadium falls quite silent."
+			HOP "...Give me a moment. ...Only a moment."
+			HOP "RIGHT! Done! That is out of the way! {player}, you BEAT them all! You are going to play against my BROTHER! And I shall shout so loud that he hears it in BOTH ears!"
+			HOP "And now I am HUNGRY. LEE is paying. Seven o'clock at the ROSE OF THE RONDELANDS, over the bridge in the north!"
+			set semis won
+			black
+			HOP vanishes
+			light
+		scene The second semi-final scorbunny   once, talk to HOP#cup, if marnie met on the grass and not semis won and scorbunny chosen
+			HOP "I told everybody back then: we two in the final, and on the box there will be HOP against LEE. I had it all drawn. In CRAYON."
+			HOP "It is not quite the final. And I do not know whether I shall win. But I am not afraid any more, {player}. Not even of LOSING. Well. A bit."
+			battle HOP#cup-scorbunny (DUBWOOL, CORVIKNIGHT, PINCURCHIN, SNORLAX, RILLABOOM)
+				beaten "...Oh."
+			"HOP turns away. His shoulders shake. The stadium falls quite silent."
+			HOP "...Give me a moment. ...Only a moment."
+			HOP "RIGHT! Done! That is out of the way! {player}, you BEAT them all! You are going to play against my BROTHER! And I shall shout so loud that he hears it in BOTH ears!"
+			HOP "And now I am HUNGRY. LEE is paying. Seven o'clock at the ROSE OF THE RONDELANDS, over the bridge in the north!"
+			set semis won
+			black
+			HOP vanishes
+			light
+		scene The second semi-final sobble   once, talk to HOP#cup, if marnie met on the grass and not semis won and sobble chosen
+			HOP "I told everybody back then: we two in the final, and on the box there will be HOP against LEE. I had it all drawn. In CRAYON."
+			HOP "It is not quite the final. And I do not know whether I shall win. But I am not afraid any more, {player}. Not even of LOSING. Well. A bit."
+			battle HOP#cup-sobble (DUBWOOL, CORVIKNIGHT, PINCURCHIN, SNORLAX, CINDERACE)
+				beaten "...Oh."
+			"HOP turns away. His shoulders shake. The stadium falls quite silent."
+			HOP "...Give me a moment. ...Only a moment."
+			HOP "RIGHT! Done! That is out of the way! {player}, you BEAT them all! You are going to play against my BROTHER! And I shall shout so loud that he hears it in BOTH ears!"
+			HOP "And now I am HUNGRY. LEE is paying. Seven o'clock at the ROSE OF THE RONDELANDS, over the bridge in the north!"
+			set semis won
+			black
+			HOP vanishes
+			light
+
+		# ---- the finals
+		person BEDE bede#cup @18,13, faces up, here if finals called and not bede heard and not sky red
+			"STOP! Nobody plays here before I have said something!"
+		scene Somebody without a number   once, talk to BEDE#cup, if finals called and not bede heard and not sky red
+			BEDE "They struck me off the list. I know that. I got in through the KITCHEN. OPAL held the door."
+			BEDE "Ladies and gentlemen! I was thrown out because I broke something old and beautiful. That was RIGHT. I am not saying SORRY. I am saying: it was right."
+			BEDE "But I will not have it said that I never lost to this one PROPERLY. One battle! If I lose I shall never stand here again! I stake my whole career! It is SHORT, but it is all I have!"
+			battle BEDE#cup (MAWILE, GARDEVOIR, RAPIDASH_GALAR, HATTERENE)
+				beaten "So that is that, then. ...Why are they CLAPPING?"
+			BEDE "They are clapping. For ME? I have LOST! Has nobody here been paying ATTENTION?"
+			"From row one an old voice shouts: PINK! PINK THROUGH AND THROUGH! YOU WILL BE BACK HERE ON MONDAY, CHILD!"
+			BEDE "...She will not even let me give up. Unbearable woman. Win this, {player}. I have to go and be embarrassed."
+			set bede heard
+			black
+			BEDE vanishes
+			light
+		trainer NESSA nessa#cup @21,13, faces up, here if bede heard and not sky red
+			GOLISOPOD, PELIPPER, BARRASKEWDA, SEAKING, DREDNAW
+			meet "First me, then BEA. You fetched me from the lighthouse then, remember? You were so SMALL! And now: the first round of the finals! I shall not go easy on you. I have never been more PROUD of anybody I wanted to drown!"
+			beaten "The tide has gone out. HA! What a CATCH you are!"
+			talk "I am sitting beside MILO now. He is crying already. Nothing has HAPPENED yet."
+		trainer BEA bea#cup @17,14, faces up, here if NESSA#cup beaten and not sky red
+			HAWLUCHA, GRAPPLOCT, SIRFETCHD, FALINKS, MACHAMP
+			meet "Second round. My parents are sitting in the first row. Today I shall not look over there. Today I look at YOU."
+			beaten "...They are standing up. They are clapping. I had not thought that one has to LOSE for that."
+			talk "ALLISTER says: that was nice. He is standing behind you. No. The other side."
+		person RAIHAN raihan#cup @22,13, faces up, here if semis won and BEA#cup beaten and not sky red
+			"Last one before LEON! Come here! CLOSER! For the picture!"
+		scene The sky goes red   once, talk to RAIHAN#cup, if semis won and BEA#cup beaten and not sky red
+			RAIHAN "Ten years I have been trying to get to him. Every year I stand on THIS grass. And every year somebody shouts: ONCE MORE, RAIHAN!"
+			RAIHAN "Today it is loud for the TWO of us! ALL the weather I have! AT ONCE!"
+			battle RAIHAN#cup (TORKOAL, GOODRA, TURTONATOR, FLYGON, DURALUDON)
+				beaten "Eleven years. ...Go on. Get him. And afterwards tell me what it is LIKE."
+			black
+			RAIHAN vanishes
+			LEON appears at @19,14
+			light
+			"The noise is so great that one no longer hears it. Then everybody gets to their feet."
+			LEON "GALAR! Here is the one I gave a CHARMANDER's grin and a letter to! {player}! From a village with four houses!"
+			LEON "I have waited for this day since I put this cap on for the first time. Somebody I am a bit AFRAID of. It is WONDERFUL! Are you ready for a CHAMPION TIME?"
+			black
+			shake
+			light
+			"Every screen in the stadium goes black. Then there is a face on every one of them. It is smiling."
+			"Good evening, GALAR. This is your CHAIRMAN. Please do not be alarmed. I am only saving the future."
+			"In a thousand years there will be no more light here. I asked our CHAMPION for his help. He said: AFTER the final. As if a thousand years had time for a football match!"
+			"So I have woken it myself. Under HAMMERLOCKE. It is called ETERNATUS, and it is very hungry. LEON, my boy. It would be good if you came now. It is... rather bigger than I had worked out."
+			shake
+			black
+			light
+			"Over the open roof the sky turns red, from one side to the other, like cloth soaking up wine."
+			LEON "He PROMISED me! ...{player}, the match is POSTPONED. Not cancelled! I am going to HAMMERLOCKE! ...That way! I KNOW that one!"
+			black
+			LEON vanishes
+			HOP appears at @20,12
+			light
+			HOP "The storm! The red one! From SONIA's books! LEE cannot do that on his own, nobody can! In the old days there were TWO of them! With a SWORD and a SHIELD!"
+			HOP "And I know where, {player}. We BOTH know where. We have BEEN there. The fog, the wolf, the WOOD behind our house!"
+			HOP "The last train is going to WEDGEHURST! RUN!"
+			set sky red
+			black
+			HOP vanishes
+			warp to Wedgehurst Station@platform
+
+		# ---- three days later: the match
+		person LEON leon#final @19,15, faces up, here if sky red and sky clear and not galar champion
+			"There you are. Listen. Can you hear it? They have been SINGING since this morning."
+		scene The CHAMPION and GROOKEY grookey   once, talk to LEON#final, if sky red and sky clear and not galar champion and grookey chosen
+			LEON "Three days in bed, {player}. I have never lain in bed for THREE DAYS. Do you know what I did? I drew this battle. Forty times. In no two of them did you do the same thing."
+			LEON "CHAIRMAN ROSE went to the police by himself. He asked whether they had enough LIGHT there. ...He made me what I am. I shall visit him. Somebody will have to show me the way."
+			LEON "And HOP is standing up there, and does not know for whom he is to shout. I was never so proud of anybody. Of either of you."
+			LEON "So! No red sky! No promises! Only you and me and the grass! It is CHAMPION TIME!"
+			battle LEON#final-grookey (AEGISLASH, DRAGAPULT, HAXORUS, SEISMITOAD, CINDERACE, CHARIZARD)
+				beaten "..."
+			"LEON stands quite still. He takes off his cap and looks at it. Then he throws it, as high as he can."
+			LEON "THANK YOU! That was the best battle I ever had! And I LOST it! HA! It does not hurt at all! Well. Yes. But WHAT a pain!"
+			LEON "GALAR! Your new CHAMPION! {player}! From POSTWICK!"
+			set galar champion
+			hall of fame
+			black
+			LEON vanishes
+			warp to Postwick@fly-landing
+		scene The CHAMPION and SCORBUNNY scorbunny   once, talk to LEON#final, if sky red and sky clear and not galar champion and scorbunny chosen
+			LEON "Three days in bed, {player}. I have never lain in bed for THREE DAYS. Do you know what I did? I drew this battle. Forty times. In no two of them did you do the same thing."
+			LEON "CHAIRMAN ROSE went to the police by himself. He asked whether they had enough LIGHT there. ...He made me what I am. I shall visit him. Somebody will have to show me the way."
+			LEON "And HOP is standing up there, and does not know for whom he is to shout. I was never so proud of anybody. Of either of you."
+			LEON "So! No red sky! No promises! Only you and me and the grass! It is CHAMPION TIME!"
+			battle LEON#final-scorbunny (AEGISLASH, DRAGAPULT, HAXORUS, MR_RIME, INTELEON, CHARIZARD)
+				beaten "..."
+			"LEON stands quite still. He takes off his cap and looks at it. Then he throws it, as high as he can."
+			LEON "THANK YOU! That was the best battle I ever had! And I LOST it! HA! It does not hurt at all! Well. Yes. But WHAT a pain!"
+			LEON "GALAR! Your new CHAMPION! {player}! From POSTWICK!"
+			set galar champion
+			hall of fame
+			black
+			LEON vanishes
+			warp to Postwick@fly-landing
+		scene The CHAMPION and SOBBLE sobble   once, talk to LEON#final, if sky red and sky clear and not galar champion and sobble chosen
+			LEON "Three days in bed, {player}. I have never lain in bed for THREE DAYS. Do you know what I did? I drew this battle. Forty times. In no two of them did you do the same thing."
+			LEON "CHAIRMAN ROSE went to the police by himself. He asked whether they had enough LIGHT there. ...He made me what I am. I shall visit him. Somebody will have to show me the way."
+			LEON "And HOP is standing up there, and does not know for whom he is to shout. I was never so proud of anybody. Of either of you."
+			LEON "So! No red sky! No promises! Only you and me and the grass! It is CHAMPION TIME!"
+			battle LEON#final-sobble (AEGISLASH, DRAGAPULT, HAXORUS, RHYPERIOR, RILLABOOM, CHARIZARD)
+				beaten "..."
+			"LEON stands quite still. He takes off his cap and looks at it. Then he throws it, as high as he can."
+			LEON "THANK YOU! That was the best battle I ever had! And I LOST it! HA! It does not hurt at all! Well. Yes. But WHAT a pain!"
+			LEON "GALAR! Your new CHAMPION! {player}! From POSTWICK!"
+			set galar champion
+			hall of fame
+			black
+			LEON vanishes
+			warp to Postwick@fly-landing
+
+		# ---- after that: open CUPS
+		person staff-f#cups @24,18, faces left, from galar champion
+			"Since you won, everybody wants to have a go. We hold a small CUP every day now. Four of them are on the grass. They have packed SANDWICHES."
+		trainer VEGA swimmer_f#vega @12,14, faces right, from galar champion
+			PELIPPER, BARRASKEWDA, SEISMITOAD, ARAQUANID, GYARADOS
+			meet "I swam here! Up the RIVER! Into the STADIUM! The drain is wider than you would think!"
+			beaten "Dried out!"
+			talk "I dream of a CUP under water. The spectators are against it."
+			rematch daily, team PELIPPER, BARRASKEWDA, SEISMITOAD, ARAQUANID, GYARADOS
+				ask "High tide! Again?"
+				beaten "Low tide."
+		trainer DENEB blackbelt#deneb @14,19, faces right, from galar champion
+			FALINKS, GRAPPLOCT, HAWLUCHA, LUCARIO, SIRFETCHD
+			meet "I used to train in front of a poster of LEON. Since Sunday it is a poster of YOU. Please punch HARDER than the poster!"
+			beaten "The poster was easier."
+			talk "I am going to hang the poster a bit lower. Out of respect. No, HIGHER. Higher!"
+			rematch daily, team FALINKS, GRAPPLOCT, HAWLUCHA, LUCARIO, SIRFETCHD
+				ask "One thousand push-ups later: again?"
+				beaten "One thousand and ONE, then."
+		trainer PIA breeder-f#pia @26,14, faces left, from galar champion
+			SHIINOTIC, ELDEGOSS, FERROTHORN, VILEPLUME, TSAREENA
+			meet "I have WATERED this grass! For nine years! And now I am going to use it AGAINST you!"
+			beaten "Mown."
+			talk "Do you see the bald patch over there? That was LEON's CHARIZARD. Every single year."
+			rematch daily, team SHIINOTIC, ELDEGOSS, FERROTHORN, VILEPLUME, TSAREENA
+				ask "It has grown again! Shall we?"
+				beaten "Down to the roots."
+		trainer YUE lass#yue @24,22, faces left, from galar champion
+			GREEDENT, CINCCINO, DIGGERSBY, DUBWOOL, SNORLAX
+			meet "Everybody says: only NORMAL ones? Yes! Only NORMAL ones! There is nothing more SPECIAL than being normal ON PURPOSE!"
+			beaten "Quite normal, to lose now and then."
+			talk "SNORLAX was asleep the whole time. That was its tactic. It is ALWAYS its tactic."
+			rematch daily, team GREEDENT, CINCCINO, DIGGERSBY, DUBWOOL, SNORLAX
+				ask "A perfectly normal rematch?"
+				beaten "Extraordinary."

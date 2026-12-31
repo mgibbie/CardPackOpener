@@ -1,0 +1,86 @@
+# The green upland behind HAMMERLOCKE. HOP is waiting here with half a new team and half a plan.
+place Route 7   kind route, ground LAYOUT_GALAR_ROUTE7, section ROUTE 7
+	west -> Hammerlocke East, offset -6
+	east -> Route 7 East, offset 2
+	north -> Route 8, offset 1
+
+	sign @route-sign "ROUTE 7. NORTH: THE RUINS OF ROUTE 8." "EAST: SHUT. ASK THE ONES WITH THE HAIR."
+	person HOP hop#upland @hop, faces down, here if opal walked and not hop steady
+		"{player}! Did you feel that just now? The GROUND?"
+	scene The ground shakes grookey   once, step on @5,14..@5,16, if opal walked and not hop steady and grookey chosen
+		shake
+		HOP walks to @7,15
+		HOP "THERE! AGAIN! That comes from HAMMERLOCKE! From UNDERNEATH!"
+		LEON enters from west to @3,15
+		LEON "HOP! {player}! Everything all right? Good! There was a red light over the stadium. RAIHAN is in there. I am going in there!"
+		HOP "We shall come TOO!"
+		LEON "You will not. You have a badge to fetch. This is what I am FOR. ...Which way is HAMMERLOCKE?"
+		HOP "Behind you, LEE."
+		LEON "Behind me! Exactly! I was just checking!"
+		LEON leaves west
+		HOP "He goes in there as if it were nothing. And I stand here and count who has beaten me lately."
+		HOP "BATTLE me. I have thrown everybody out and taken new ones. One of these teams HAS to be the right one!"
+		battle HOP#upland-grookey (TREVENANT, HEATMOR, SNORLAX, BOLTUND, INTELEON)
+			beaten "...SNORLAX was good. BOLTUND was good. Only the trainer was somewhere else."
+		HOP "I am always choosing like LEE. Big, loud, strong. I believe I miss WOOLOO."
+		HOP "I am going on ahead to CIRCHESTER. There is a hot bath there. One thinks well in hot water, SONIA says. She once had an idea in there and FAINTED."
+		set hop steady
+		HOP leaves east
+	scene The ground shakes scorbunny   once, step on @5,14..@5,16, if opal walked and not hop steady and scorbunny chosen
+		shake
+		HOP walks to @7,15
+		HOP "THERE! AGAIN! That comes from HAMMERLOCKE! From UNDERNEATH!"
+		LEON enters from west to @3,15
+		LEON "HOP! {player}! Everything all right? Good! There was a red light over the stadium. RAIHAN is in there. I am going in there!"
+		HOP "We shall come TOO!"
+		LEON "You will not. You have a badge to fetch. This is what I am FOR. ...Which way is HAMMERLOCKE?"
+		HOP "Behind you, LEE."
+		LEON "Behind me! Exactly! I was just checking!"
+		LEON leaves west
+		HOP "He goes in there as if it were nothing. And I stand here and count who has beaten me lately."
+		HOP "BATTLE me. I have thrown everybody out and taken new ones. One of these teams HAS to be the right one!"
+		battle HOP#upland-scorbunny (TREVENANT, HEATMOR, SNORLAX, BOLTUND, RILLABOOM)
+			beaten "...SNORLAX was good. BOLTUND was good. Only the trainer was somewhere else."
+		HOP "I am always choosing like LEE. Big, loud, strong. I believe I miss WOOLOO."
+		HOP "I am going on ahead to CIRCHESTER. There is a hot bath there. One thinks well in hot water, SONIA says. She once had an idea in there and FAINTED."
+		set hop steady
+		HOP leaves east
+	scene The ground shakes sobble   once, step on @5,14..@5,16, if opal walked and not hop steady and sobble chosen
+		shake
+		HOP walks to @7,15
+		HOP "THERE! AGAIN! That comes from HAMMERLOCKE! From UNDERNEATH!"
+		LEON enters from west to @3,15
+		LEON "HOP! {player}! Everything all right? Good! There was a red light over the stadium. RAIHAN is in there. I am going in there!"
+		HOP "We shall come TOO!"
+		LEON "You will not. You have a badge to fetch. This is what I am FOR. ...Which way is HAMMERLOCKE?"
+		HOP "Behind you, LEE."
+		LEON "Behind me! Exactly! I was just checking!"
+		LEON leaves west
+		HOP "He goes in there as if it were nothing. And I stand here and count who has beaten me lately."
+		HOP "BATTLE me. I have thrown everybody out and taken new ones. One of these teams HAS to be the right one!"
+		battle HOP#upland-sobble (TREVENANT, HEATMOR, SNORLAX, BOLTUND, CINDERACE)
+			beaten "...SNORLAX was good. BOLTUND was good. Only the trainer was somewhere else."
+		HOP "I am always choosing like LEE. Big, loud, strong. I believe I miss WOOLOO."
+		HOP "I am going on ahead to CIRCHESTER. There is a hot bath there. One thinks well in hot water, SONIA says. She once had an idea in there and FAINTED."
+		set hop steady
+		HOP leaves east
+	person LOUD yell-m#shut @39,14, faces left, until shutter raised
+		"MARNIE! MARNIE! ...Oh. You are not MARNIE. Then it is SHUT!"
+	person SHRILL yell-f#shut @39,16, faces left, until shutter raised
+		"There is a tunnel back there, and at the end of it there is HOME! And you are not comin' in, all right?"
+	shut @choke-piers-yell, back left, until shutter raised "TEAM YELL have tied a scarf across the way. It is a very long scarf."
+	trainer MILA beauty @17,18, faces left, sees 3
+		RIBOMBEE, VESPIQUEN
+		meet "Do not move! There is a RIBOMBEE on your shoulder! It is mine! It is SCOUTING you!"
+		beaten "It says you taste of courage and of sandwich."
+		talk "My dress has real honey in the seams. It was a mistake. I shall carry it through to the end."
+	trainer BRUCE worker_m @29,19, faces up, sees 3
+		CORVISQUIRE, RUFFLET
+		meet "Taxi! ...No, I AM the taxi! And I am on my break! A battle, quickly!"
+		beaten "Break over."
+		talk "RUFFLET is going to be a taxi one day. At present it carries one shoe. The left one."
+	person angler#bridge @24,32, faces up
+		"Under the viaduct they bite best. The trains shake the flies off the trees. GALAR RAILWAYS: at your service."
+	hidden Ether @17,22
+	hidden Big Mushroom @13,15
+	wild grass: PERRSERKER 15, LIEPARD 12, TOXEL 12, THIEVUL 10, GALVANTULA 10, CORVIKNIGHT 10, KARRABLAST 8, SHELMET 8, INKAY 5, MEOWSTIC 5, SKOWL 5, MINICORN 5, GREEDENT 4, MORPEKO 2, SEISMITOAD 2

@@ -1,0 +1,80 @@
+# The castle that is a stadium. Far below it something hums. The leader hums louder.
+place Hammerlocke Stadium   kind building, ground LAYOUT_GALAR_HAMMERLOCKE_STADIUM, section HAMMERLOCKE STADIUM, music emerald_MUS_B_DOME_LOBBY
+	door @mat -> Hammerlocke@stadium-door
+	door @changing-door -> room Changing Room   closed until vault won "First the DRAGON MISSION, please. It is held in the vault, west of the castle."
+	door @pitch-door -> room Pitch@side-tunnel   closed until circhester calm "This is the way to the stands. It is locked. Behind it somebody is polishing the trophies, all seven."
+	door @lift -> Energy Plant@lift
+
+	badge DRAGON BADGE
+	use lobby(@14,9, @ball-guy, "HAMMERLOCKE STADIUM. Balls, bandages, photograph permits. For photographs with RAIHAN please queue in the yard.")
+	person LIONEL staff-m#vaultguide @vault-guide, faces left
+		before vault won: "Your mission is not here. It is over in the VAULT, in the upper hall. Three trainers, three kinds of weather. RAIHAN is waiting there."
+		then: "Straight on, through the changing room. He has had the grass combed."
+	person old_man_1#lobby @6,17, faces left
+		"I have a season ticket for eighty years. When I bought it the lad at the desk laughed. Now HE is dead."
+	person boy#lobby @2,12, faces left
+		"RAIHAN has eleven million followers. One of them is my DAD. He does not even know how it WORKS."
+	person little_boy#lobby @24,17, faces right
+		before relics home: "The floor is warm here! Take off your shoes! Feel it! ...Is that NORMAL?"
+		then: "The floor is cold now! I have to wear socks! Being saved is ANNOYING!"
+
+	# ---- the lift to the plant
+	person LIFTER staff-m#lift @15,3, faces left, until sky red
+		"This lift goes to the ENERGY PLANT. Only for people from MACRO COSMOS. They go down with a smile. Coming up again, less."
+	person RAIHAN raihan#lift @15,4, faces left, here if sky red and not sky clear
+		before relics found: "I am getting the people out! ALL of them! LEON is up there already, on the tower! {player}, this is nothing one does with bare hands! Find SOMETHING!"
+		then: "What have you got THERE? A... that is a rusty... You know what? I have seen stranger things win. The lift is yours. GO! I shall hold the door!"
+	shut @choke-swords, back down, until relics found "The lift is barred. Red light comes through the gap, in time with a heartbeat."
+
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_HAMMERLOCKE, music emerald_MUS_B_DOME_LOBBY
+		door @field-door -> room Pitch@tunnel
+		person youngster#weather @4,4, faces up
+			"First sand, then sun, then whatever he likes. I have packed goggles, an umbrella and sun cream. I have forgotten my POKéMON."
+		person lass#post @11,4, faces up
+			"He is going to photograph himself. Whether he wins or loses. If he loses it gets even more hearts."
+
+	room Pitch   ground LAYOUT_GALAR_ROOM_PITCH_GALAR_PITCH_HAMMERLOCKE, music emerald_MUS_B_DOME
+		leader RAIHAN raihan @raihan, faces down, here if not (sky red and not sky clear) and not (circhester calm and not hammerlocke calm)
+			GIGALITH, FLYGON, SANDACONDA, DURALUDON
+			meet "There you are! Eighth badge, last leader! I am RAIHAN, LEON's rival. Ask him! He will say: WHO? No, he won't. He is far too nice. That is the WORST of it!" "Ten times I have lost to him. If you want to get to him you must go through ME, and I am a SANDSTORM! Smile! CLICK!"
+			beaten "CLICK. ...My face at this moment. That goes on the wall."
+			won: "The DRAGON BADGE! All EIGHT of them! Do you know how many people manage that? This year: three. You, HOP and MARNIE." ; badge ; give TM Breaking Swipe ; "The train to WYNDON goes from the station, over in the east. And {player}: beat LEON. If I may not do it, then it should be somebody I have a PHOTO with!"
+			talk "They call me LEON's rival. One day they will call HIM mine."
+			rematch daily, team TORKOAL, GOODRA, FLYGON, TURTONATOR, DURALUDON
+				ask "New battery, new weather, same handsome face. Shall we?"
+				beaten "CLICK. I need a bigger wall."
+
+		# ---- the last giant
+		person HOP hop#giant @14,14, faces up, here if circhester calm and not hammerlocke calm
+			"This is where it all began. And look what they have put here!"
+		person RAIHAN raihan#giant @18,14, faces up, here if circhester calm and not hammerlocke calm
+			"I have not photographed it. For once. It would not be right."
+		person HAXORUS HAXORUS#giant @giant-duraludon, faces down, here if circhester calm and not hammerlocke calm
+			"The axes on its jaw are as long as boats. It holds its head at an angle, as if something were ringing in its ears."
+		scene The last giant   once, talk to HOP#giant, if circhester calm and not hammerlocke calm
+			RAIHAN "HAXORUS. I got it as an egg from my grandfather. The two peacocks gave it a biscuit. It ALWAYS takes biscuits."
+			HOP "In the biscuit was a star. It is always the same. It is six times the SAME. And we were always too late."
+			HOP "But not THIS time, {player}! This time we know what to do! Together, and QUIETLY!"
+			black
+			light
+			cry HAXORUS
+			battle wild HAXORUS, boss, no catching
+				gone: RAIHAN "Down, old friend. Down. ...It is snoring. That is how it snored in the egg."
+				ran: RAIHAN "It is getting up again! Weather! I need WEATHER!" ; end for now
+			black
+			HAXORUS vanishes
+			PIERS appears at @11,15
+			MARNIE appears at @10,16
+			light
+			PIERS "Sorry we're late. We took the lift. The WRONG lift."
+			MARNIE "The brothers are down in the plant. They've locked it from inside. TEAM YELL has... opened it. With a baker."
+			HOP "In the PLANT? With the shield? And with the WOLF?"
+			PIERS "Up on the roof it howls. Not one of mine. I'd know the voice."
+			HOP "Then up we go. {player}. One last time."
+			set hammerlocke calm
+			black
+			HOP vanishes
+			PIERS vanishes
+			MARNIE vanishes
+			RAIHAN vanishes
+			light

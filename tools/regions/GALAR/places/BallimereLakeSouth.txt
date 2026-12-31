@@ -1,0 +1,18 @@
+# Open water in the south. Something long and beautiful lives here.
+place Ballimere Lake South   kind route, ground LAYOUT_GALAR_BALLIMERE_LAKE_SOUTH, section BALLIMERE LAKE
+	west -> Ballimere Lake, offset -48
+	east -> Ballimere Lake East, offset -48
+	north -> Dyna Tree Hill, offset 0
+
+	person swim-f#south @32,11, faces left
+		"Something pink has swum along under me. I was not afraid. I was only suddenly very GLAD."
+	standing MILOTIC#at-9-14 @9,14
+		"It is said to be the most beautiful thing in the lake. It is the lake that says so."
+		fight
+	standing MIMIKYU#strong-mimikyu @strong-mimikyu
+		"It has got a swimming ring on over its costume."
+		fight
+	use den(@den-1, ballimerelakesouth-1, LUDICOLO, LUDICOLO)
+	use den(@den-2, ballimerelakesouth-2, SWAMPERT, SWAMPERT)
+	wild water: BARBOACH 24, MAGIKARP 24, BASCULIN 23, ANORITH 20, RELICANTH 12, VANILLISH 10, DRATINI 10, TUBJAW 8, DRAGONAIR 5
+	wild rods: MAGIKARP 20, BASCULIN 20, BARBOACH 20, GYARADOS 15, WHISCASH 15, FEEBAS 5, DRATINI 5

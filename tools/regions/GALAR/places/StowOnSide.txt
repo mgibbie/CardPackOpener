@@ -1,0 +1,188 @@
+# A clay town in steps, and at its top a wall that has been hiding something for three thousand years.
+place Stow-on-Side   kind town, ground LAYOUT_GALAR_STOW_ON_SIDE, section STOW-ON-SIDE
+	south -> Route 6, offset 10
+	north -> Glimwood Tangle, offset -2
+	door @taxi-drivers-house-door -> room Taxi Driver's House
+	door @potters-house-door -> room Potter's House
+	door @stadium-door -> Stow-on-Side Stadium@mat
+
+	fly @fly-landing
+	sign @town-sign "STOW-ON-SIDE." "EVERYTHING HERE HAS BEEN SOMETHING ELSE BEFORE."
+	sign @stadium-sign "STOW-ON-SIDE STADIUM. LEADER: BEA." "ON SOME EVENINGS: ALLISTER. ONE DOES NOT ALWAYS NOTICE."
+	sign @mural-sign "THE MURAL. AGE: UNKNOWN. BEAUTY: DISPUTED."
+	sign @bargain-sign "THE BARGAIN SHOP. ONE THING A DAY."
+	sign @treasure-sign "WE BUY TREASURES. WE LAUGH ONLY AFTERWARDS."
+	sign @potter-sign "THE POTTER. YES, THEY ARE ALL CROOKED."
+	sign @taxi-sign "TAXI. RING LOUDLY. HE IS UP THERE."
+	sign @roof-swap-sign "UP THE LADDER: SWAPPING. NO REFUNDS."
+	sign @alcove-sign "MIND THE POTS."
+	sign @center-sign "POKéMON CENTER. COOL INSIDE."
+	read @mural
+		before mural down: "Two people, or two trees. A sun, or an egg. Somebody has painted it over something else, and in a great hurry."
+		then: "Two heroes of stone. One holds a sword, one a shield. Beside them stand two wolves, one with a scar over its eye."
+
+	person STEWARD staff-m#rope @49,8, faces left, until mural down
+		before FIGHTING BADGE: "The path into the wood is shut. Stones are coming down off the old wall. The badge first, and then we shall see."
+		then: "Your badge is all right! But up there at the mural something has been going BANG for an hour. Until that stops I am not letting anybody through."
+	shut @choke-stow, back down, until mural down "A rope hangs across the path to GLIMWOOD TANGLE."
+
+	# ---- HOP has lost his thread
+	person HOP hop#market @hop-battle, faces down, here if not hop doubted and not FIGHTING BADGE
+		"...Oh. {player}. Hey."
+	scene HOP and the new team grookey   once, talk to HOP#market, if not hop doubted and not FIGHTING BADGE and grookey chosen
+		HOP "I ran into BEDE. In the canyon. I lost. That happens! It is only... he said I was dragging LEE's name through the DUST."
+		HOP "And I laughed. And then I did not laugh. I have got a new team now. WOOLOO is resting. WOOLOO UNDERSTOOD."
+		battle HOP#market-grookey (CRAMORANT, TOXEL, SILICOBRA, DRIZZILE)
+			beaten "...No. It is not the team, either."
+		HOP "You always know what you are doing out there. I do too, I only find out afterwards."
+		HOP "Go up to BEA. She is hard and fair. I shall sit here a bit. The pots are crooked too, and somebody buys them."
+		set hop doubted
+		black
+		HOP vanishes
+		light
+	scene HOP and the new team scorbunny   once, talk to HOP#market, if not hop doubted and not FIGHTING BADGE and scorbunny chosen
+		HOP "I ran into BEDE. In the canyon. I lost. That happens! It is only... he said I was dragging LEE's name through the DUST."
+		HOP "And I laughed. And then I did not laugh. I have got a new team now. WOOLOO is resting. WOOLOO UNDERSTOOD."
+		battle HOP#market-scorbunny (CRAMORANT, TOXEL, SILICOBRA, THWACKEY)
+			beaten "...No. It is not the team, either."
+		HOP "You always know what you are doing out there. I do too, I only find out afterwards."
+		HOP "Go up to BEA. She is hard and fair. I shall sit here a bit. The pots are crooked too, and somebody buys them."
+		set hop doubted
+		black
+		HOP vanishes
+		light
+	scene HOP and the new team sobble   once, talk to HOP#market, if not hop doubted and not FIGHTING BADGE and sobble chosen
+		HOP "I ran into BEDE. In the canyon. I lost. That happens! It is only... he said I was dragging LEE's name through the DUST."
+		HOP "And I laughed. And then I did not laugh. I have got a new team now. WOOLOO is resting. WOOLOO UNDERSTOOD."
+		battle HOP#market-sobble (CRAMORANT, TOXEL, SILICOBRA, RABOOT)
+			beaten "...No. It is not the team, either."
+		HOP "You always know what you are doing out there. I do too, I only find out afterwards."
+		HOP "Go up to BEA. She is hard and fair. I shall sit here a bit. The pots are crooked too, and somebody buys them."
+		set hop doubted
+		black
+		HOP vanishes
+		light
+
+	# ---- the wall
+	person SONIA sonia#mural @sonia, faces left, here if FIGHTING BADGE and not mural down
+		"{player}! Quick! He has got a COPPERAJAH!"
+	person BEDE bede#mural @bede-battle, faces up, here if FIGHTING BADGE and not mural down
+		"Once more! Against the left side! There is a glow behind it!"
+	person COPPERAJAH COPPERAJAH#mural @8,10, faces up, here if FIGHTING BADGE and not mural down
+		"The CHAIRMAN's elephant. It does not look as though it had been asked."
+	scene The wall comes down   once, talk to BEDE#mural, if FIGHTING BADGE and not mural down
+		SONIA "Stop! STOP! That is three thousand years old! That is... it is ugly, but it is THREE THOUSAND YEARS OLD!"
+		BEDE "There are WISHING STARS in there. The CHAIRMAN needs them. The CHAIRMAN lent me his own POKéMON. What have YOU lent anybody?"
+		BEDE "You again. Good. This time somebody is watching, and this time it COUNTS."
+		battle BEDE#mural (DUOSION, GOTHORITA, PONYTA_GALAR, HATTREM)
+			beaten "No. NO. The stars. I need only one more. Then he will..."
+		black
+		ROSE appears at @12,12
+		OLEANA appears at @13,12
+		light
+		ROSE "BEDE. What a noise. One can hear it right down at the market."
+		BEDE "Mr CHAIRMAN! I have found them! A whole wall full! For YOU!"
+		ROSE "You have taken a hammer to GALAR's memory, my boy. With my elephant. That is... I am disappointed. I must say it plainly."
+		ROSE "And I believe I chose you too soon. OLEANA, his number."
+		OLEANA "He has been struck off the list. Just now."
+		BEDE "But I did it for... You said... You PICKED me."
+		ROSE "Did I? One picks so many. ...Good luck, young man."
+		black
+		BEDE vanishes
+		ROSE vanishes
+		OLEANA vanishes
+		COPPERAJAH vanishes
+		light
+		cry COPPERAJAH
+		black
+		shake
+		"The wall sighs. Then all of it slides down, slowly and quite politely, like a curtain."
+		light
+		SONIA "...Oh. OH. {player}. There is something BEHIND it."
+		SONIA "Two heroes. TWO! A sword, a shield, and... WOLVES? Two wolves! Those are on NO tapestry!"
+		SONIA "Somebody plastered over them. On purpose! The kings were allowed to stay, and the wolves had to go. WHY?"
+		SONIA "I have to WRITE. I have no paper. Lend me your arm. No, joking. Here, you have earned this, and I shall find paper!"
+		set mural down
+		give Revive
+		black
+		SONIA vanishes
+		light
+
+	# ---- the market
+	person man#bargain @bargain-shop, faces down
+		daily: "TODAY ONLY! Only today! It is... let me look... THIS! And for you it is FREE, because nobody else came!" ; give one of Star Piece, Pearl, Sun Stone, Nugget, Honey, Poke Doll
+		then: "Sold out! Tomorrow I shall have something else! I do not yet know what! NOBODY does!"
+	person gentleman#treasure @treasure-buyer, faces down
+		"Have you nuggets? Pearls? Shards of stars? I pay honestly. The laughing comes afterwards, when the shop is shut."
+		sells Black Sludge 1000, Iron Ball 1000, Lagging Tail 1000
+	person old_man_1#antique @antique-seller, faces right
+		before galar champion: "Old things, very old things, and one thing so old that it has become new again. For the CHAMPION I have something put by. Are you the CHAMPION? No? Then no."
+		before antique bought: "The CHAMPION, in my dust! This has been lying here since my great-grandfather. He always said: somebody will come. Then he said: supper." ; give Dragon Fang ; give Rare Candy 3 ; set antique bought
+		then: "I have nothing left now but dust. It is GOOD dust."
+	person woman_1#market @29,35, faces left
+		"The parasol on the left costs more. It has more shade."
+	person little_girl#roof @58,28, faces left
+		"From my roof you can see HAMMERLOCKE! The tower winks! I always wink back!"
+	person woman_2#washing @18,28, faces up
+		"Whoever has hung out red washing here never knows afterwards whether it is clean."
+	person old_woman#potter @41,25, faces down
+		"My husband makes the pots, I make them straight again. He has never noticed. Forty years."
+	person little_boy#mid @39,31, faces down
+		"I am going to be BEA! I have been standing on one leg since breakfast!"
+	person MARISOL lass#swap @maractus-swap, faces down
+		trade MARACTUS for HATENNA named HUSH
+			ask "My HATENNA wants quiet, and I want a FIESTA! Have you got a MARACTUS?"
+			no "Then we shall go on being quiet. It is HARD."
+			done "Tschika-tschika! Finally! And you: think softly. It hears it."
+	person youngster#stadium @33,14, faces up
+		before FIGHTING BADGE: "In there you sit in a CUP! It turns! Then you fly out! It is the best mission in the whole of GALAR, and I have been sick TWICE!"
+		then: "You did it without being sick? That is worth more than the badge!"
+	person old_man_2#court @8,11, faces up
+		before mural down: "Whoever stands before this wall long enough sees something. I see an egg. My brother sees a sun. We no longer talk."
+		then: "Wolves! It was WOLVES! I must ring my brother!"
+	person boy#stairs @36,24, faces left
+		"BEA trains on these stairs at sunrise. Up, down, up. One time she carried ME. I was only on my way to school."
+	person woman_1#lane @49,11, faces down
+		"At night a boy with a mask sometimes sits here by the wall. He says good evening. Very politely. Then he is not there any more."
+	person man#wood @47,5, faces right
+		"The wood up there is black by day as well. Follow the mushrooms. If one goes out, follow another."
+	person woman_2#ne @57,34, faces left
+		"In that alcove somebody forgets a pot every week. I believe it is always the same pot."
+	person hiker#ne @47,24, faces up
+		"Wood in the north, canyon in the south. Here you sit exactly between shivering and sweating. Lovely."
+	person BALLGUY ballguy#stow @28,33, faces down
+		once: "BALL! A heavy one! For heavy friends! I carried it up here. NOW I know why it is called that." ; give Heavy Ball
+		then: "I am now going to carry NOTHING up a hill. It will be WONDERFUL."
+	item TM Venoshock @item-tm74-venoshock
+	hidden Metal Coat @item-metal-coat
+	item Rocky Helmet @item-rocky-helmet
+	hidden Hard Stone @item-rare-bone-1
+	hidden Hard Stone#2 @item-rare-bone-2
+	hidden Hard Stone#3 @item-rare-bone-3
+	item Reaper Cloth @item-cracked-pot
+	item Dusk Stone @item-dusk-stone
+	hidden Max Revive @10,10
+	hidden X Special @8,37
+	hidden X Special#at-12-36 @12,36
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Heal Ball, Nest Ball, TM Rock Tomb 10000, TM Low Sweep 10000, TM Venom Drench 10000")
+		person man#ctr @4,7, faces right
+			"I was in the round court and a stone fell on my foot. It was a very OLD stone. I feel honoured."
+		person woman_1#ctr @10,7, faces left
+			"BEA never smiles, they say. She smiled at my TIMBURR. It has not washed since."
+
+	room Taxi Driver's House   ground LAYOUT_GALAR_ROOM_CLAY_HOUSE
+		person ROY rail-m#taxi @5,6, faces down
+			once: "I fly the taxi! That is: my CORVIKNIGHT flies, I shout LEFT. Would you like to learn how one asks a bird politely? Here." ; give TM Fly
+			then: "Never pull. Never kick. Say PLEASE and duck."
+		person little_girl#taxi @2,7, faces right
+			"Daddy is afraid of heights. It is a SECRET. I have only told you and the whole market."
+
+	room Potter's House   ground LAYOUT_GALAR_ROOM_CLAY_HOUSE
+		person old_man_2#potter @4,6, faces down
+			"Crooked? That is how the clay WANTS it. My wife says they are straight in the shop. The shop is crooked, then."
+		person SINISTEA SINISTEA#potter @7,6, faces left
+			"There is a cup on the shelf that was not there yesterday. It is steaming."

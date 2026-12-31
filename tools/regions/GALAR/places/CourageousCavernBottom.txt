@@ -1,0 +1,16 @@
+# The lowest room. Three red lights and a rock.
+place Courageous Cavern Bottom   kind cave, ground LAYOUT_GALAR_COURAGEOUS_CAVERN_BOTTOM, section COURAGEOUS CAVERN
+	north -> Courageous Cavern Pillar Hall, offset -12
+
+	person backpacker#low @18,12, faces up
+		"Deeper it does not go. I have asked. I asked the floor."
+	item TM Taunt @item-tr37
+	hidden Iron#ore @item-armorite-ore
+	hidden Big Mushroom#max @item-max-mushrooms
+	standing CRUSTLE#strong-crustle @strong-crustle
+		"It has pushed itself in front of the lights and is making shadow puppets."
+		fight
+	use den(@den-1, courageouscavernbottom-1, PALOSSAND, PALOSSAND)
+	use den(@den-2, courageouscavernbottom-2, BISHARP, BISHARP)
+	use den(@den-3, courageouscavernbottom-3, PERRSERKER, PERRSERKER)
+	wild floor: CHEWTLE 69, WOOBAT 11, WIMPOD 11, SLOTHOHM 8, PINCURCHIN 5, DWEBBLE 5, CHANSEY 1

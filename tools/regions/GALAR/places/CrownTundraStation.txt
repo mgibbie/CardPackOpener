@@ -1,0 +1,42 @@
+# A small wooden station in the snow. One door, one very loud man, one daughter.
+place Crown Tundra Station   kind building, ground LAYOUT_GALAR_CROWN_TUNDRA_STATION, section CROWN TUNDRA STATION, music crystal_MUSIC_SS_AQUA
+	door @mat -> Slippery Slope@station-door
+
+	person PEONY peony#door @peony, faces right, until peony lost
+		"A HOLIDAY! With the FAMILY! In the SNOW! What is there not to LIKE?"
+	person PEONIA peonia#door @peonia, faces left, until peony lost
+		"I am NOT going on a hike, dad. I am going to the LAIR."
+	shut @choke-peony, back up, until peony lost by PEONY "Whoa, whoa, whoa! We are having a CONVERSATION here! In the DOOR! Because that is where we got to!"
+	scene A family holiday   once, talk to PEONY#door, if not peony lost
+		PEONY "Three EXPEDITIONS! I have planned them for MONTHS! With MAPS! With a UNIFORM! Partner look!"
+		PEONIA "Dad. Nobody says partner look. I have a ticket for the MAX LAIR. I PAID for it."
+		PEONY "But my little sugar snow PEA..."
+		PEONIA "And do not call me that in front of PEOPLE!"
+		PEONY "People? Which... OH! YOU there! You look like somebody who can tell a map from a sandwich!"
+		PEONY "I am PEONY! Not CHAIRMAN of anything, not brother of ANYBODY! A plain man with STEEL! Let us see what YOU are made of!"
+		battle PEONY#door (AGGRON, COPPERAJAH)
+			beaten "HA! That RANG! I felt that in my TEETH!"
+		PEONIA "There you go, dad. You have got a new partner. Bye."
+		black
+		PEONIA vanishes
+		light
+		PEONY "She... she gets that from her mother. All RIGHT! CHIEF! From now on I call you CHIEF! Come along, first we go after her! To the LAIR!"
+		set peony lost
+		black
+		PEONY vanishes
+		light
+	person clerk#shop @20,5, faces down
+		"Scarves, soup, POTIONS. In that order."
+		sells standard
+	person scientist#marks @8,6, faces down
+		if caught 400: "FOUR HUNDRED sorts. I have thrown my list into the stove. It was warm for a moment. Thank you."
+		then: "I write down what lives in the snow. The ink freezes. So I REMEMBER it. Up to now: something white."
+	person hiker#wait @16,9, faces up
+		before king rides: "The people in the village are nice. But they do not laugh. The carrots will not grow. That gets to you, after a few years."
+		then: "They LAUGHED in FREEZINGTON! An entire village! I was so startled that I fell off the bench."
+	person old_woman#wait @19,12, faces up
+		"I am taking the train back. I have been taking the train back since yesterday. It is so cosy in here."
+	person rail-m#crown @2,8, faces right
+		ask "Back to WEDGEHURST? The heating is on. In the last carriage. A bit."
+			yes: "Shut the door, please. QUICKLY." ; black ; warp to Wedgehurst Station@platform
+			no: "Then do your collar up."

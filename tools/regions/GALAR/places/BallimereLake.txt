@@ -1,0 +1,86 @@
+# The green south, at last. Warm grass, clear water, and a cooking pot nobody will own up to.
+place Ballimere Lake   kind route, ground LAYOUT_GALAR_BALLIMERE_LAKE, section BALLIMERE LAKE
+	north -> Giant's Bed South, offset 14
+	east -> Ballimere Lake North, offset 0
+	east-2 -> Dyna Tree Hill, offset 18
+	east-3 -> Ballimere Lake South, offset 48
+
+	person KELDEO KELDEO#pot @25,23, faces up, here if cobalion met and terrakion met and virizion met and not keldeo met
+		"A young one with a red mane. It has got its nose in the pot. When it hears you, it pretends that it was only looking at its reflection."
+	scene The fourth at table   once, talk to KELDEO#pot, if cobalion met and terrakion met and virizion met and not keldeo met
+		cry KELDEO
+		"It jumps up on the water. It STANDS on it. It wants to show you something. It wants to show the three of them, really."
+		battle wild KELDEO, boss, no catching
+			gone: "It sits down, out of breath. You light the fire. You put in berries, all you have got, and stir." ; set keldeo met
+			ran: "Its nose is back in the pot at once." ; end for now
+		"It eats two bowls. Between the trees stand three others, and wait until it is full. Then the four of them walk away, side by side."
+		black
+		KELDEO vanishes
+		light
+	read @keldeo-pot
+		before keldeo met: "A large cooking pot, scraped clean. Small hoofprints all round it. Somebody has licked it out."
+		then: "The pot is clean. Beside it lies a red feather. It is a THANK YOU, you suppose."
+	person woman_1#lake @26,5, faces down
+		"Up there it is snowing, down here one needs a sun hat. I have got BOTH on."
+	person fisher#lake @26,28, faces right
+		"There is something down there as long as a street. Do not let it see that you are looking."
+	item TM Energy Ball @item-tr65
+	item Scope Lens#metronome @item-tm-metronome
+	item Prism Scale @item-prism-scale
+	item Dawn Stone @item-dawn-stone
+	item Star Piece#pot @item-chipped-pot
+	hidden Honey @hidden-honey
+	hidden Poison Barb#sticky @hidden-sticky-barb
+	standing CORVIKNIGHT#strong-corviknight @strong-corviknight
+		"It was a TAXI once. It has handed in its notice."
+		fight
+	standing ALTARIA#strong-altaria @strong-altaria
+		"It has come down with the last cloud and is staying for lunch."
+		fight
+	standing BOLTUND#strong-boltund @strong-boltund
+		"It wants you to throw something. ANYTHING."
+		fight
+	standing GREEDENT#strong-greedent @strong-greedent
+		"It has looked into the pot. It is offended."
+		fight
+	standing DRAGONITE#strong-dragonite @strong-dragonite
+		"It once pulled a sailor out of this lake. There are no sailors here. It took him home with it."
+		fight
+	standing TYRANTRUM#strong-tyrantrum @strong-tyrantrum
+		"It has got the smallest arms and the greatest pride."
+		fight
+	standing INDEEDEE_F#at-14-25 @14,25
+		"She has laid a tablecloth out on the grass. For whom? For YOU, of course. Then you will battle."
+		fight
+	standing WHIMSICOTT#strong-whimsicott @strong-whimsicott
+		"It has cotton everywhere, and now so have you."
+		fight
+	standing SHUCKLE#strong-shuckle @strong-shuckle
+		"It is making juice. It will be ready in a year."
+		fight
+	standing ARON#strong-aron @strong-aron
+		"It has eaten a sign. It was a warning about ARON."
+		fight
+	standing AUDINO#strong-audino @strong-audino
+		"Your pulse is a little high, it finds. It is going to get higher."
+		fight
+	standing ELECTABUZZ#strong-electabuzz @strong-electabuzz
+		"It is standing in the shallows. All the fish are standing further off."
+		fight
+	use den(@den-1, ballimerelake-1, GYARADOS, GYARADOS)
+	use den(@den-2, ballimerelake-2, DRAGONITE, DRAGONITE)
+	use den(@den-3, ballimerelake-3, TREVENANT, TREVENANT)
+	use den(@den-4, ballimerelake-4, ALTARIA, ALTARIA)
+	use den(@den-5, ballimerelake-5, GREEDENT, GREEDENT)
+	use den(@den-6, ballimerelake-6, TYRANTRUM, TYRANTRUM)
+	use den(@den-7, ballimerelake-7, AGGRON, AGGRON)
+	use den(@den-8, ballimerelake-8, SCEPTILE, SCEPTILE)
+	use den(@den-9, ballimerelake-9, ROSERADE, ROSERADE)
+	use den(@den-10, ballimerelake-10, CORVIKNIGHT, CORVIKNIGHT)
+	use den(@den-11, ballimerelake-11, AURORUS, AURORUS)
+	item Rare Candy @3,45
+	hidden Hard Stone @12,58
+	hidden Rare Candy#at-12-59 @12,59
+	wild grass: SKWOVET 23, BOLTUND 11, YAMPER 11, MIME_JR 11, TYRUNT 6, COCARAN 5, LUXI 5, GOSSIFLEUR 4, COTTONEE 4, DEWPIDER 3, MUNCHLAX 3, ARAQUANID 3, VANILLITE 2, HATENNA 2, SHUCKLE 2, NOIVERN 2, MORPEKO 2, CORVISQUIRE 1, CARKOL 1, HATTREM 1
+	wild water: BARBOACH 24, MAGIKARP 24, BASCULIN 23, ANORITH 20, RELICANTH 12, VANILLISH 10, DRATINI 10, TUBJAW 8, DRAGONAIR 5
+	wild rods: MAGIKARP 20, BASCULIN 20, BARBOACH 20, GYARADOS 15, WHISCASH 15, FEEBAS 5, DRATINI 5

@@ -1,0 +1,73 @@
+# Below MOTOSTOKE's great stairs. From here the town looks like a ship that has run aground.
+place East Lake Axewell   kind route, ground LAYOUT_GALAR_EAST_LAKE_AXEWELL, section EAST LAKE AXEWELL
+	north -> Motostoke, offset 2
+	west-2 -> West Lake Axewell, offset 42
+	west -> Watchtower Ruins, offset -2
+	south-2 -> East Lake Axewell South Shore, offset 26
+	south -> Axew's Eye, offset 0
+	east -> North Lake Miloch, offset 42
+
+	person hiker#stairs @36,9, faces left
+		before FIRE BADGE: "Two hundred steps down, two hundred steps up. In between a lake. That is what I call a weekend."
+		then: "With three badges they let you over the bridge in the northeast! I have none. I have knees."
+	person angler#east @31,48, faces left
+		"The island in the middle is called AXEW'S EYE. It never blinks. One gets there only by water."
+	person little_girl#shore @33,46, faces down
+		"I skipped a stone SEVEN times! The eighth time something threw it back."
+	standing WEEZING_GALAR#guardian-weezing @guardian-weezing
+		"Two green chimneys breathe in the smoke from the town and breathe out meadow air. It is hard at work."
+		fight, boss
+	standing GARBODOR#strong-garbodor @strong-garbodor
+		"The town threw it away. It has come back to talk about that."
+		fight
+	standing XATU#strong-xatu @strong-xatu
+		"It looks at the sun and does not blink. It already knows how this ends."
+		fight
+	standing PELIPPER#strong-pelipper @strong-pelipper
+		"It stands in the shallows and keeps a tally of something."
+		fight
+	standing PILOSWINE#strong-piloswine @strong-piloswine
+		"Under the fur, somewhere, there is a front."
+		fight
+	standing MUDSDALE#strong-mudsdale @strong-mudsdale
+		"It is pulling something. There is nothing there. It is pulling out of habit."
+		fight
+	standing BRONZONG#at-10-31 @10,31
+		"It rings once when you come near. Deep down, the lake answers."
+		fight
+	trainer SHELLY swimmer_f_water @swimmer-1, faces left, sees 1
+		LANTURN, SEAKING
+		meet "The light under me? That is mine. Do not worry. DO worry a little."
+		beaten "It has gone out! No. There it is again."
+		talk "He lights my way home. There is no other lamp out here."
+	trainer BROOKE swimmer_f_water @swimmer-2, faces right, sees 1
+		SHELLDER, CLOYSTER
+		meet "I have been treading water since breakfast! You are the first person I have SEEN!"
+		beaten "And now I am going under. Only a joke!"
+		talk "The CLOYSTER is laughing at you. It laughs at everybody. It is a shell thing."
+	trainer MARLON swimmer_m_water @swimmer-3, faces up, sees 1
+		GOLDEEN, SEAKING, MANTINE
+		meet "Round the island in ten minutes! That is the record! It is MINE!"
+		beaten "Eleven minutes. That was your fault."
+		talk "There is an AXEW on the island. At least one. It threw a stick."
+	use den(@den-1, eastlakeaxewell-1, TOXTRICITY, TOXTRICITY)
+	use den(@den-2, eastlakeaxewell-2, GARBODOR, GARBODOR)
+	use den(@den-3, eastlakeaxewell-3, HELIOLISK, HELIOLISK)
+	use den(@den-4, eastlakeaxewell-4, BRAVIARY, BRAVIARY)
+	use den(@den-5, eastlakeaxewell-5, CINCCINO, CINCCINO)
+	use den(@den-6, eastlakeaxewell-6, MILOTIC, MILOTIC)
+	hidden Revive @13,26
+	wild grass: STUFFUL 17, ODDISH 11, WINGALE 8, MUDBRAY 7, SNOVER 7, SNORUNT 6, MINCCINO 6, WINGULL 5, ELECTRIKE 5, BALTOY 5, MUNNA 5, PANCHAM 4, PIDOVE 4, GRUBBIN 2, BUDEW 2, JOLTIK 2, VANILLITE 2, PURRLOIN 2, DWEBBLE 2
+	wild water: FRILLISH 26, WINGULL 22, SHELLDER 17, GOLDEEN 15, VANILLITE 13, CHINCHOU 8, SELKID 8, GYARADOS 4, PELIPPER 3, JELLICENT 3, SEAKING 2, LANTURN 2, CLOYSTER 1
+	wild rods: MAGIKARP 50, GOLDEEN 25, SHELLDER 20, WISHIWASHI 5
+
+	# ---- the bird that runs, second meeting
+	person BIRD ZAPDOS_GALAR#lake @zapdos, faces up, here if bird fled and not runbird done
+		"It has run once round the lake and is not even out of breath. It is waiting. For you."
+	scene The race is over   once, talk to BIRD#lake, if bird fled and not runbird done
+		"It lets you come right up to it. This time it stays where it is and lifts one foot."
+		cry ZAPDOS_GALAR
+		battle wild ZAPDOS_GALAR, boss
+			gone: "One long step, another, and the shore is empty. But this time it looked back." "Then it comes back in one long step, stops beside you and looks the other way. It is coming along. It would like that not to be mentioned." ; give pokemon ZAPDOS_GALAR ; set runbird done
+			caught: "The BALL kicks once. Then it lies still, and you have the feeling that it let you win the race." ; set runbird done
+			ran: "It scrapes the ground. Again? it seems to ask. Again?"

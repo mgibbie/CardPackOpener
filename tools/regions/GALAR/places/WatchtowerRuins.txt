@@ -1,0 +1,36 @@
+# The stump of an old tower on a hill, in mist that never quite goes.
+place Watchtower Ruins   kind route, ground LAYOUT_GALAR_WATCHTOWER_RUINS, section WATCHTOWER RUINS
+	south -> Dappled Grove, offset -30
+	south-2 -> West Lake Axewell, offset 14
+	east -> East Lake Axewell, offset 2
+
+	sign @20,16 "THE WATCHTOWER. BUILT TO KEEP A LOOKOUT FOR THE DARKEST DAY." "IT WAS LOOKING THE WRONG WAY."
+	person old_woman#tower @24,17, faces up
+		"My grandmother's grandmother kept the lamp up there. Somebody still lights it. We do not ask who."
+	person lass#tower @33,29, faces left
+		"I am not afraid of ghosts! I am afraid of the BATS! And a bit of the ghosts!"
+	standing CORVIKNIGHT#guardian-corviknight @guardian-corviknight
+		"It sits on the last wall like a knight on a horse, and it has seen you for an hour already."
+		fight, boss
+	standing HAUNTER#strong-haunter @strong-haunter
+		"A grin, a while before the rest."
+		fight
+	standing DUSCLOPS#strong-dusclops @strong-dusclops
+		"It turns its one eye to you. The fog bends round it."
+		fight
+	standing GLALIE#strong-glalie @strong-glalie
+		"A face of ice, as big as a cartwheel. Its breath tinkles."
+		fight
+	standing GOLURK#strong-golurk @strong-golurk
+		"It stands where the gate used to be. It IS the gate."
+		fight
+	standing DRIFBLIM#strong-drifblim @strong-drifblim
+		"It would hold your hand very gladly. Please do not."
+		fight
+	use den(@den-1, watchtowerruins-1, JELLICENT, JELLICENT)
+	use den(@den-2, watchtowerruins-2, DOUBLADE, DOUBLADE)
+	use den(@7,26, watchtowerruins-3, HATTREM, HATTREM)
+	use den(@den-4, watchtowerruins-4, POLTEAGEIST, POLTEAGEIST)
+	item Max Revive @14,6
+	berry Oran @22,18
+	wild grass: DUSKULL 28, GASTLY 15, DRIFLOON 12, GOLETT 10, DELIBIRD 5, LINKITE 5, VOODOLL 5, PURRLOIN 4, SNORUNT 4, SNOVER 3, PIDOVE 3, BOUNSWEET 2, ELECTRIKE 2, WINGULL 2, TYMPOLE 2, GRUBBIN 2, DWEBBLE 2, WOOBAT 2, NOIBAT 2, SHUCKLE 2

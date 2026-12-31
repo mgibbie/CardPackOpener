@@ -1,0 +1,160 @@
+# From WEDGEHURST up to the lake. The letters are written here, and with them the railway opens.
+place Route 2   kind route, ground LAYOUT_GALAR_ROUTE2, section ROUTE 2
+	south -> Wedgehurst, offset -28
+	east -> Route 2 Lake, offset -6
+	door @magnolias-house-door -> room Magnolia's House
+
+	sign @route-board "ROUTE 2." "TRAINERS WHO LOOK AT EACH OTHER MUST BATTLE. LOOK AT THE FLOWERS INSTEAD."
+	sign @town-post "SOUTH: WEDGEHURST. EAST: THE LAKE."
+	sign @professors-sign "MAGNOLIA." "NO HAWKERS. NO JOURNALISTS. LEON, IT IS THIS HOUSE."
+
+	trainer JAKE youngster @18,24, faces left, sees 4
+		SKWOVET, NICKIT
+		meet "I have only had it since Sunday! It is already terribly strong!"
+		beaten "It is Sunday's fault."
+		talk "I shall tell everybody that I lost to a CHAMPION. The CHAMPION bit I shall say first."
+	trainer LAUREN lass @23,9, faces down, sees 3
+		CHEWTLE, YAMPER
+		meet "Mind your fingers! CHEWTLE bites everything that is new."
+		beaten "Now it is chewing on ME."
+		talk "It lost a tooth on you. It is proud of it."
+	trainer BENJAMIN youngster#two @33,18, faces up, sees 3
+		BLIPBUG, NICKIT
+		meet "BLIPBUG knows everything! It has watched you for an hour!"
+		beaten "It did not know THAT."
+		talk "BLIPBUG says that you limp a little on the left. It notices everything."
+	person schoolboy#shore @37,11, faces left
+		before trains open: "There is a light on at MAGNOLIA's. And shouting. That is HOP. He is not angry, he is just like that."
+		then: "Two stars fell from the sky, I saw it! They fell right into the garden. HOP got there first."
+	item TM Payback @item-tm57-payback
+	standing CHEWTLE#strong @strong-chewtle
+		"This CHEWTLE has already eaten half a jetty."
+		fight
+	standing YAMPER#strong @strong-yamper
+		"It is waiting for something to run away. You are standing still. It is disappointed."
+		fight
+	item Potion @18,4
+	item Potion#at-27-3 @27,3
+	item Poke Ball @51,4
+	item Poke Ball#at-52-7 @52,7
+	item Poke Ball#at-48-12 @48,12
+	item Repel @47,7
+	item Great Ball @34,9
+	hidden Fresh Water @37,9
+	wild grass: ROOKIDEE 28, BLIPBUG 20, SKWOVET 19, NICKIT 8, KITLING 8, CHEWTLE 6, SEEDOT 5, PURRLOIN 5, LOTAD 5, YAMPER 3, HOOTHOOT 2, ZIGZAGOON_GALAR 1
+	wild water: FLOATOY 8
+	wild rods: MAGIKARP 80, CHEWTLE 15, ARROKUDA 5
+
+	room Magnolia's House   ground LAYOUT_GALAR_ROUTE2_MAGNOLIAS_HOUSE
+		person MAGNOLIA magnolia#lake @magnolia, faces down, here if wood seen and not trains open
+			"Come in. Shoes off. The carpet is older than the CHAMPION."
+		person SONIA sonia#lake @sonia, faces left, here if wood seen and not trains open
+			"Do not mind gran. That is how she shows she is glad."
+		person LEON leon#lake @leon, faces left, here if wood seen and not trains open
+			"I walked here ALONE. I only asked nine times."
+		person HOP hop#lake @hop, faces up, here if wood seen and not trains open
+			"LEE has PAPER with him! And a PEN!"
+		scene Two letters and two stars grookey   once, talk to MAGNOLIA#lake, if wood seen and not trains open and grookey chosen
+			you walk to @10,6
+			HOP walks to @11,7
+			MAGNOLIA "LEON has told me about the wolf. No blow touched it. Not even one of yours."
+			MAGNOLIA "Write that down for me: the first strange thing. You see, you are already useful."
+			MAGNOLIA "Now the second. DYNAMAX happens only in certain places. There something streams out of the ground. We build our stadiums on top, and sell sausages there."
+			SONIA "What gran means is: go and see it. From the grass. The way to do that is the GYM CHALLENGE."
+			LEON "Eight gyms! A whole season! And at the end, ME! For that one needs a letter from somebody who believes in one."
+			HOP "Me! LEE! ME! Write my name! It has three letters, that is quick!"
+			LEON "First show me that you are ready. Against {player}. Outside the door is too dark. Here! The PROFESSOR has a big carpet."
+			MAGNOLIA "Mind the vase."
+			battle HOP#lake-grookey (ROOKIDEE, WOOLOO, SOBBLE)
+				beaten "The vase is still standing! And I have lost! And I am still HAPPY! Is that bad?"
+			LEON "It is the best thing I have seen all year. You are ready, HOP. Give me the pen."
+			LEON "HOP, brother of LEON. And here the other: {player}, CHAMPION from abroad. A wild card! They must start at the very first gym. Like everybody."
+			black
+			"Outside something hisses across the sky. Twice. The windows light up."
+			light
+			HOP !
+			HOP "Two falling stars! In the GARDEN! They are still warm!"
+			MAGNOLIA "WISHING STARS. They come to people who truly want something, they say. I say: they fall downwards."
+			MAGNOLIA "Give them here. I shall set them into two bands. With those your POKéMON will be let into the big stadiums."
+			give Rare Candy 2 "And something for the journey."
+			set trains open
+			LEON "The season opens in MOTOSTOKE! Take the train from WEDGEHURST. Now they will sell you ANYTHING!"
+			HOP "Race you to the station, {player}! LEE, NOT that way! That is the LAKE!"
+			black
+			HOP vanishes
+			LEON vanishes
+			SONIA vanishes
+			MAGNOLIA vanishes
+			light
+		scene Two letters and two stars scorbunny   once, talk to MAGNOLIA#lake, if wood seen and not trains open and scorbunny chosen
+			you walk to @10,6
+			HOP walks to @11,7
+			MAGNOLIA "LEON has told me about the wolf. No blow touched it. Not even one of yours."
+			MAGNOLIA "Write that down for me: the first strange thing. You see, you are already useful."
+			MAGNOLIA "Now the second. DYNAMAX happens only in certain places. There something streams out of the ground. We build our stadiums on top, and sell sausages there."
+			SONIA "What gran means is: go and see it. From the grass. The way to do that is the GYM CHALLENGE."
+			LEON "Eight gyms! A whole season! And at the end, ME! For that one needs a letter from somebody who believes in one."
+			HOP "Me! LEE! ME! Write my name! It has three letters, that is quick!"
+			LEON "First show me that you are ready. Against {player}. Outside the door is too dark. Here! The PROFESSOR has a big carpet."
+			MAGNOLIA "Mind the vase."
+			battle HOP#lake-scorbunny (ROOKIDEE, WOOLOO, GROOKEY)
+				beaten "The vase is still standing! And I have lost! And I am still HAPPY! Is that bad?"
+			LEON "It is the best thing I have seen all year. You are ready, HOP. Give me the pen."
+			LEON "HOP, brother of LEON. And here the other: {player}, CHAMPION from abroad. A wild card! They must start at the very first gym. Like everybody."
+			black
+			"Outside something hisses across the sky. Twice. The windows light up."
+			light
+			HOP !
+			HOP "Two falling stars! In the GARDEN! They are still warm!"
+			MAGNOLIA "WISHING STARS. They come to people who truly want something, they say. I say: they fall downwards."
+			MAGNOLIA "Give them here. I shall set them into two bands. With those your POKéMON will be let into the big stadiums."
+			give Rare Candy 2 "And something for the journey."
+			set trains open
+			LEON "The season opens in MOTOSTOKE! Take the train from WEDGEHURST. Now they will sell you ANYTHING!"
+			HOP "Race you to the station, {player}! LEE, NOT that way! That is the LAKE!"
+			black
+			HOP vanishes
+			LEON vanishes
+			SONIA vanishes
+			MAGNOLIA vanishes
+			light
+		scene Two letters and two stars sobble   once, talk to MAGNOLIA#lake, if wood seen and not trains open and sobble chosen
+			you walk to @10,6
+			HOP walks to @11,7
+			MAGNOLIA "LEON has told me about the wolf. No blow touched it. Not even one of yours."
+			MAGNOLIA "Write that down for me: the first strange thing. You see, you are already useful."
+			MAGNOLIA "Now the second. DYNAMAX happens only in certain places. There something streams out of the ground. We build our stadiums on top, and sell sausages there."
+			SONIA "What gran means is: go and see it. From the grass. The way to do that is the GYM CHALLENGE."
+			LEON "Eight gyms! A whole season! And at the end, ME! For that one needs a letter from somebody who believes in one."
+			HOP "Me! LEE! ME! Write my name! It has three letters, that is quick!"
+			LEON "First show me that you are ready. Against {player}. Outside the door is too dark. Here! The PROFESSOR has a big carpet."
+			MAGNOLIA "Mind the vase."
+			battle HOP#lake-sobble (ROOKIDEE, WOOLOO, SCORBUNNY)
+				beaten "The vase is still standing! And I have lost! And I am still HAPPY! Is that bad?"
+			LEON "It is the best thing I have seen all year. You are ready, HOP. Give me the pen."
+			LEON "HOP, brother of LEON. And here the other: {player}, CHAMPION from abroad. A wild card! They must start at the very first gym. Like everybody."
+			black
+			"Outside something hisses across the sky. Twice. The windows light up."
+			light
+			HOP !
+			HOP "Two falling stars! In the GARDEN! They are still warm!"
+			MAGNOLIA "WISHING STARS. They come to people who truly want something, they say. I say: they fall downwards."
+			MAGNOLIA "Give them here. I shall set them into two bands. With those your POKéMON will be let into the big stadiums."
+			give Rare Candy 2 "And something for the journey."
+			set trains open
+			LEON "The season opens in MOTOSTOKE! Take the train from WEDGEHURST. Now they will sell you ANYTHING!"
+			HOP "Race you to the station, {player}! LEE, NOT that way! That is the LAKE!"
+			black
+			HOP vanishes
+			LEON vanishes
+			SONIA vanishes
+			MAGNOLIA vanishes
+			light
+		person MAGNOLIA magnolia#home @magnolia, faces down, here if trains open and not relics home
+			before mural down: "Well? What is strange? ...All of it? That is not an answer. But it is a beginning."
+			before sonia professor: "Two heroes and two wolves. For fifty years I taught ONE hero. I shall have to write to a great many people."
+			before galar champion: "I gave SONIA my coat. It fits her better. In mine there were always biscuits in the pocket."
+			then: "LEON came by. By himself, through the front door. He was so surprised that he forgot what he wanted."
+		person woman_1#cleaner @12,4, faces up
+			"I dust the books. All of them. When I am done at the back, it is dusty again at the front. The PROFESSOR calls it a CYCLE."
+		read @2,8 "A tea table for six. Five chairs have books on them."

@@ -1,0 +1,158 @@
+# MILO's stadium. The mission: a flock of WOOLOO, three gates, and two dogs who are far too good at their work.
+place Turffield Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_GALAR_STADIUM, section TURFFIELD STADIUM, music emerald_MUS_B_DOME_LOBBY
+	door @mat -> Turffield@stadium-door
+	door @changing-door -> room Changing Room
+	door @pitch-door -> room Pitch@side-tunnel   closed until heirs lost "This is the way to the stands. A steward shakes her head: challengers go through the changing room."
+
+	badge GRASS BADGE
+	use lobby(@12,9, @ball-guy, "TURFFIELD STADIUM. Balls, seeds, and a scarf. The scarf is real wool. It knows it.")
+	person woman_2#lobby @9,14, faces right
+		"I come for the WOOLOO. The battle afterwards is all right too."
+	person man#lobby @5,9, faces up
+		before GRASS BADGE: "Clap your hands and the flock runs. But it runs only until it gets bored. That is the whole art of it."
+		then: "You had the whole flock at the top! My record is one. And that one carried ME."
+	person little_girl#lobby @23,6, faces up
+		"MILO won against a tractor once. At PULLING. The tractor cried. No, that was me."
+	person boy#lobby @7,5, faces up
+		"Through there you change your shirt! Then you are a CHALLENGER! Before that you are only somebody."
+	person old_man_1#lobby @13,12, faces up
+		"I have been sitting here since the first season. Standing, I mean. The chairs go to the WOOLOO."
+	person lass#lobby @4,14, faces right
+		"MILO always says sorry BEFORE he wins. After he wins he says it again."
+	person MATTIA schoolboy#trade @mattia-trade, faces up
+		trade MEOWTH for MEOWTH_GALAR named PENNY
+			ask "In KANTO the MEOWTH have COINS on their heads! REAL ones! I would swap mine. Mine has only a beard."
+			no "Then I will go on dreaming of coins."
+			done "A COIN! It is ATTACHED! PENNY sharpens its claws on doors, by the way. I ought to have said."
+
+	room Mission   ground LAYOUT_GALAR_TURFFIELD_STADIUM_MISSION, music emerald_MUS_GYM
+		door @start -> room Changing Room@field-door
+		door @finish -> room Pitch@tunnel   closed until LEAH beaten "LEAH still stands before the hay. The flock is waiting politely."
+		person NED staff-m#steward @steward, faces left
+			before GRASS BADGE: "The GRASS MISSION! Bring the flock up to the hay, through three gates." "Talk to the WOOLOO in front. Where it goes, they all go. Mind the YAMPER, they mean well."
+			then: "The flock asks after you. It says BAA, but in your direction."
+		person WOOLOO WOOLOO#lead @wooloo-5, faces up, here if not flock one
+			"Baa?"
+		person WOOLOO#a2 @wooloo-2, faces up, here if not flock one
+			"Baa."
+		person WOOLOO#a3 @wooloo-4, faces up, here if not flock one
+			"It looks at the one in front."
+		person WOOLOO#a4 @wooloo-9, faces up, here if not flock one
+			"Baa. Its neighbour said so first."
+		person WOOLOO#a5 @wooloo-6, faces right, here if not flock one
+			"It is chewing on the edge of the field. The field is winning."
+		person WOOLOO#a6 @wooloo-16, faces right, here if not flock one
+			"It has already lain down. It thinks this is the hay."
+		person WOOLOO#a7 @wooloo-13, faces up, here if not flock one
+			"Baa!"
+		scene The flock sets off   once, talk to WOOLOO#lead, if not flock one
+			"You clap your hands. The one in front pricks up its ears. It looks at you. It looks at the gate."
+			cry WOOLOO
+			black
+			"And off they go! All of them together, like a very soft avalanche."
+			set flock one
+			light
+		shut @7,43..@10,43, back down, until flock one "The gate stays down. It is waiting for the flock."
+		# ---- the second field: one YAMPER, and three who have lost their heads
+		person YAMPER YAMPER#one @yamper-1, faces left
+			before SAMUEL beaten: "Yip! Yip! YIP! It has sorted the flock. By smell."
+			then: "It is lying on its back. Best day of its life."
+		person WOOLOO#b1 @9,34, faces down, here if flock one and not stray one
+			"It has its nose against the wall. If it sees nobody, nobody sees it."
+		scene The stray by the wall   once, talk to WOOLOO#b1, if flock one and not stray one
+			"You turn it round, gently. Oh! A whole field! It gallops off to the others."
+			set stray one
+			black
+			light
+		person WOOLOO#b2 @28,41, faces left, here if flock one and not stray two
+			"It has walked into the corner and is waiting for the corner to move."
+		scene The stray in the corner   once, talk to WOOLOO#b2, if flock one and not stray two
+			"A little push. It rolls. It had been wanting to roll all day."
+			set stray two
+			black
+			light
+		person WOOLOO#b3 @26,34, faces up, here if flock one and not stray three
+			"This one stands bravely before the gate, all alone, and trembles."
+		scene The stray at the gate   once, talk to WOOLOO#b3, if flock one and not stray three
+			"You scratch it between the horns. All right then. It will wait here no longer, it will go first!"
+			set stray three
+			black
+			light
+		shut @23,32..@26,32, back down, until stray one and stray two and stray three "The second gate. Three WOOLOO are still running about the field behind you."
+		# ---- the third field
+		person YAMPER#two @yamper-2, faces right
+			before SAMUEL beaten and MARK beaten: "Yip! It has been told to bark until its people lose."
+			then: "It is asleep. Its legs are still herding."
+		person WOOLOO#c1 @20,28, faces up, here if not GRASS BADGE
+			"Baa! It is hiding behind your knees from the YAMPER."
+		person WOOLOO#c2 @22,29, faces up, here if not GRASS BADGE
+			"It has a leaf on its nose and is very proud."
+		trainer SAMUEL gym-m @samuel, faces right, sees 2
+			GOSSIFLEUR, BUDEW
+			meet "No WOOLOO gets past me! Not one! They are my FRIENDS and they are staying here!"
+			beaten "Go on then. Send me a postcard. Baa."
+			talk "They have gone up to the hay. They never even turned round."
+		trainer MARK gym-m @mark, faces left, sees 3
+			BUDEW, ODDISH
+			meet "You have wool on you! That means you are GOOD! Come on!"
+			beaten "The flock likes you better. I can tell by the baa."
+			talk "MILO knows every one of them by name. All twenty. Nineteen of them are called WOOLIE."
+		shut @12,20..@15,20, back down, until SAMUEL beaten and MARK beaten "The third gate. It opens when SAMUEL and MARK have both lost."
+		# ---- the last field
+		person YAMPER#three @yamper-3, faces left
+			"It runs in a circle."
+		person YAMPER#four @yamper-4, faces right
+			"It runs in a circle too, the other way. Every so often they greet each other."
+		trainer LEAH gym-f @leah, faces down, sees 3
+			BOUNSWEET, ODDISH
+			meet "The hay is RIGHT behind me! You can smell it! So near and yet so FAR!"
+			beaten "So near. So VERY near. Go on up. Mind the step."
+			talk "The first years they still herded COPPERAJAH here. Then they had no gates any more."
+		read @hay "Hay up to the ceiling. In it, twenty WOOLOO, all with full mouths."
+
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM, music emerald_MUS_B_DOME_LOBBY
+		person youngster#locker @4,3, faces up
+			"The shirt fits! The shirt FITS! I had thought I would have to grow first!"
+		person lass#shoes @11,3, faces up
+			"Tip from me: do not run after the WOOLOO. Run BEFORE them. No. Behind them. Oh, I do not know."
+
+	room Pitch   ground LAYOUT_GALAR_ROOM_PITCH_GALAR_PITCH, music emerald_MUS_B_DOME
+		leader MILO milo @milo, faces down, here if not (heirs lost and not turffield calm)
+			GOSSIFLEUR, ELDEGOSS
+			meet "There you are! And the whole flock with you! I saw it, I was clapping up here all alone!" "Grass bends. Then it stands up again. That is all I can do, and I can do it for a very long time. Ready? Sorry in advance!"
+			beaten "Oh! That was a good one! I felt that right down in my boots!"
+			won: "The GRASS BADGE! The first of eight, and I get to pin it on! That is why I do this." ; badge ; give TM Magical Leaf ; "NESSA is next, in HULBURY, along ROUTE 5 and over the big bridge. She stands very still and then you are wet. Best of luck!"
+			talk "If you ever have too many turnips... no? Nobody ever does. I do."
+			rematch daily, team GOSSIFLEUR, FLAPPLE, APPLETUN, CHERRIM, ELDEGOSS
+				ask "The flock has asked for you! And I would not say no to a battle either. Shall we?"
+				beaten "Bent right down to the ground! I shall be up again tomorrow!"
+
+		# ---- the first giant
+		person HOP hop#giant @14,14, faces up, here if heirs lost and not turffield calm
+			"It is dancing. I believe it is dancing on the PITCH."
+		person PIERS piers#giant @18,14, faces left, here if heirs lost and not turffield calm
+			"I was only here to sleep in the stands. It is quiet in the stands. It WAS."
+		person TSAREENA TSAREENA#giant @giant-eldegoss, faces down, here if heirs lost and not turffield calm
+			"As tall as the floodlights. It kicks the air, and the flags on the roof lie flat."
+		scene The first giant   once, talk to HOP#giant, if heirs lost and not turffield calm
+			HOP "{player}! TSAREENA! MILO's own, from the greenhouse! The two hairstyles gave it something, and it went WHOOSH!"
+			PIERS "MILO is holdin' the doors shut. From outside. With his back."
+			HOP "PIERS! You are here! Will you help?"
+			PIERS "I will sing. Do not ask for more. Go on, before it finds the drum kit."
+			black
+			light
+			cry TSAREENA
+			battle wild TSAREENA, boss, no catching
+				gone: PIERS "And... out. It is sitting down. It looks embarrassed. I know that feeling."
+				ran: PIERS "Breathe. Then from the top." ; end for now
+			black
+			TSAREENA vanishes
+			light
+			HOP "The brothers were testing something. With the sword and shield's power, or with WISHING STARS. They want to show that the wolves were only big, stupid beasts!"
+			PIERS "And who tidies up? Them that always tidy up. Us."
+			HOP "NESSA has written! Three letters: SOS! ...With a full stop. HULBURY!"
+			set turffield calm
+			black
+			HOP vanishes
+			PIERS vanishes
+			light

@@ -1,0 +1,36 @@
+# Old stone stairs with sky on both sides.
+place Path To the Peak   kind route, ground LAYOUT_GALAR_PATH_TO_THE_PEAK, section PATH TO THE PEAK
+	north -> Crown Shrine, offset -2
+	door @tunnel-mouth -> Tunnel To the Top@north-mouth
+
+	person hiker#rest @13,41, faces right
+		"Before you there was a horse here, and before the horse nobody. Three hundred years of nobody. Then two in one WEEK."
+	item Ice Stone @item-ice-stone
+	hidden Rare Candy#s @item-exp-candy-s
+	hidden Rare Candy#m @item-exp-candy-m
+	hidden Rare Candy#l @item-exp-candy-l
+	standing DRUDDIGON#strong-druddigon @strong-druddigon
+		"It is sitting on the lowest step. It charges."
+		fight
+	standing FROSMOTH#strong-frosmoth @strong-frosmoth
+		"With every beat of its wings it snows. It is very sorry about that."
+		fight
+	standing ALTARIA#strong-altaria @strong-altaria
+		"One of the clouds is singing."
+		fight
+	standing ABSOL#strong-absol @strong-absol
+		"It has come up to warn you. Then it saw your face and is letting it be."
+		fight
+	standing GARCHOMP#strong-garchomp @strong-garchomp
+		"It has folded its fins back. The wind goes round it."
+		fight
+	standing SALAMENCE#strong-salamence @strong-salamence
+		"It is circling the peak because nothing higher is to be had."
+		fight
+	use den(@den-1, pathtothepeak-1, DRAGONITE, DRAGONITE)
+	use den(@den-2, pathtothepeak-2, FROSMOTH, FROSMOTH)
+	use den(@den-3, pathtothepeak-3, ALTARIA, ALTARIA)
+	use den(@den-4, pathtothepeak-4, GLALIE, GLALIE)
+	use den(@den-5, pathtothepeak-5, HYDREIGON, HYDREIGON)
+	use den(@den-6, pathtothepeak-6, FROSLASS, FROSLASS)
+	wild grass: FROSMOTH 74, SNOM 19, TITANICE 5, TERUNDRA 5, DRUDDIGON 3, ABSOL 3, SWABLU 2, AUDINO 1

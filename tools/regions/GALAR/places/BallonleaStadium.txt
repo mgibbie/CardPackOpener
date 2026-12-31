@@ -1,0 +1,112 @@
+# A theatre for a gym. Three battles on stage, and OPAL asks questions from the stalls.
+place Ballonlea Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_GALAR_STADIUM_BALLONLEA, section BALLONLEA STADIUM, music emerald_MUS_B_DOME_LOBBY
+	door @mat -> Ballonlea@stadium-door
+	door @changing-door -> room Changing Room
+	door @pitch-door -> room Pitch@side-tunnel   closed until stow calm "This is the way to the gallery. A steward puts a finger to her lips and points to the changing room."
+
+	badge FAIRY BADGE
+	use lobby(@12,7, @ball-guy, "BALLONLEA STADIUM. Balls, programmes, throat sweets. The play lasts as long as you do.")
+	person gentleman#lobby @1,5, faces down
+		"I have been coming for fifty years. I sit always in the same seat. It has grown round me."
+	person old_woman#lobby @8,11, faces up
+		"She is SIXTEEN. That is the right answer. Everybody in this town knows it, including her."
+	person lass#lobby @4,3, faces up
+		"What does OPAL have for breakfast? OMELETTES! I made them! I am the BREAKFAST GIRL!"
+	person little_girl#lobby @23,14, faces up
+		"PURPLE! Her favourite colour is PURPLE! Everybody says PINK because everything is pink! HA!"
+	person woman_2#lobby @22,9, faces right
+		"She calls herself the WIZARD. To everybody's face. She has a stick and she knows how to use it."
+	person man#lobby @2,14, faces right
+		before FAIRY BADGE: "I was tree number one for thirty years. Then they hired a real tree. It has more presence. I admit it."
+		then: "You were GOOD up there! Your line was a bit short. BATTLE! But the way you SAID it!"
+	person HASSAN camper#trade @yamask-trade, faces right
+		trade YAMASK for YAMASK_GALAR named TILE
+			ask "I come from far away, where the YAMASK carry a MASK. Mine carries a ROOF TILE. I am homesick. Will you swap?"
+			no "I understand. A tile is not for everybody."
+			done "The little mask! It is looking at me! It looks like my AUNT!"
+
+	room Mission   ground LAYOUT_GALAR_BALLONLEA_STADIUM_MISSION, music emerald_MUS_GYM
+		door @start -> room Changing Room@field-door
+		door @finish -> room Pitch@tunnel   closed until ANNETTE beaten and TERESA beaten and THEODORA beaten "The play is not over yet. All three acts, please."
+		person man#stage @5,33, faces right
+			"Psst. You go on after the thunder. I am the thunder. BOOM. Go."
+		trainer ANNETTE gym-f @annette, faces down, sees 3
+			SPRITZEE, SLURPUFF
+			meet "ACT ONE! A stranger steps out of the wood! That is YOU! Look STRANGE!"
+			beaten "Oh! I am vanquished! ...That IS the line. But I am, too."
+			talk "I die in the first act every evening. My mother has come to every one of them."
+		trainer TERESA gym-f @teresa, faces down, sees 2
+			SWIRLIX, AROMATISSE
+			meet "ACT TWO! The stranger has to pass through the perfumed garden! Breathe IN!"
+			beaten "The garden withers! Curtain! CURTAIN! ...It is stuck again."
+			talk "The curtain has been stuck since spring. We act round it."
+		trainer THEODORA gym-f @theodora, faces down, sees 3
+			MORGREM, GARDEVOIR
+			meet "ACT THREE! The witch! That is me! I have practised the laugh! HA. HA. HA."
+			beaten "Woe! I melt! Slowly! It takes a page and a half!"
+			talk "Go through now. She is waiting. She has not laughed at the play for eleven years. Today she laughed."
+		scene The first question   once, step on @20,30..@21,30, if ANNETTE beaten
+			OPAL enters from north to @21,28
+			OPAL "Stop there, dear. A question. It costs nothing, only your dignity. What are FAIRIES weak to?"
+			choose "What are FAIRIES weak to?" Poison and Steel, Fire and Dragon, Good manners
+				Poison and Steel: OPAL "Quite right. And you did not even need to look at your hand." ; heal
+				Fire and Dragon: OPAL "Wrong. We EAT dragons. With a small fork."
+				Good manners: OPAL "Wrong, but charming. Half a point."
+				leave: OPAL "Silence is an answer as well. The wrong one."
+			OPAL leaves north
+		scene The second question   once, step on @6,17..@7,17, if TERESA beaten
+			OPAL enters from north to @7,15
+			OPAL "And again. The young lady in the first act, whom you flattened so thoroughly. What was she called?"
+			choose "What was the first one called?" Annette, Antoinette, Tree number two
+				Annette: OPAL "He who remembers the names of the defeated is well brought up. Here, a little something for the throat." ; heal
+				Antoinette: OPAL "Wrong. But she would like it. She will use it from tomorrow."
+				Tree number two: OPAL "The tree will be flattered. It is still wrong."
+				leave: OPAL "Hm. Hm! I see."
+			OPAL leaves north
+		scene The third question   once, step on @26,6..@28,6, if THEODORA beaten
+			OPAL enters from north to @27,4
+			OPAL "Last one. This one is important. What do I have for breakfast?"
+			choose "What does OPAL have for breakfast?" Omelettes, Children, Pink porridge
+				Omelettes: OPAL "Every day. For seventy years. One does not change a thing that works." ; heal
+				Children: OPAL "HA! Only on Sundays."
+				Pink porridge: OPAL "Wrong. And horrible. I shall try it."
+				leave: OPAL "Too shy to say it? It is only eggs, dear."
+			OPAL "I shall be on the pitch. Bring your answers. I have more questions."
+			OPAL leaves north
+		person man#prop @27,22, faces up
+			"I hold up the moon. My arms are asleep. The moon is not."
+		person worker_m#set @26,12, faces up
+			"I paint the scenery. The forest is the forest from outside. I could have opened the window. But that is not ART."
+		person schoolboy#prompt @21,34, faces left
+			"I am the prompter! Your line is: AH! ...Now YOU!"
+		person old_woman#wig @24,5, faces left
+			"I sew the wigs. It is all GRIMMSNARL. It grows back."
+
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_BALLONLEA, music emerald_MUS_B_DOME_LOBBY
+		person lass#lines @4,3, faces up
+			"What are the fairies weak to? POISON and STEEL. What was the last one called? ANNETTE. I shall forget all of it. I ALWAYS forget all of it."
+		person youngster#wig @11,4, faces up
+			"I came for the BADGE! Why do I have to put on a WIG?"
+
+	room Pitch   ground LAYOUT_GALAR_ROOM_PITCH_GALAR_PITCH_BALLONLEA, music emerald_MUS_B_DOME
+		leader OPAL opal @opal, faces down, until stow calm
+			WEEZING_GALAR, MAWILE, TOGEKISS, ALCREMIE
+			meet "So. There you stand. Hm. Not pink. A pity. Otherwise quite good." "I am OPAL. Some call me the WIZARD. I have led this gym for seventy years, and in all that time nobody has guessed how old I am. Do not try. BATTLE!"
+			beaten "Oh, that was delicious. You have bite. Not PINK, but bite."
+			won: "The FAIRY BADGE. I give it reluctantly, and to you gladly." ; badge ; give TM Play Rough ; "I need somebody to follow me. Somebody bitter and sweet. You are only sweet, dear. I shall have a look round in HAMMERLOCKE. My stick is already packed."
+			talk "I am sixteen. Write that down."
+
+		# ---- BEDE leads now
+		person HOP hop#bede @hop, faces up, here if stow calm and not ballonlea calm
+			"There is no giant here! I have looked EVERYWHERE! There is only HIM."
+		trainer BEDE bede#leader @opal, faces down, from stow calm
+			MAWILE, GARDEVOIR, RAPIDASH_GALAR, HATTERENE
+			meet "Ah. {player}. Do not look at the uniform. It is MAGENTA." "The two hair-dos were here. They wanted to feed my HATTERENE something. She threw them into the stream. So: no giant. Only me. I have been waiting for this. In front of an AUDIENCE!"
+			beaten "...Hm. That was a proper battle. I notice that I did not think of the CHAIRMAN once."
+			won:
+				"Take this along, it is in the way here. And tell HOP: those two with the hair talk about CIRCHESTER in their sleep. They slept in my changing room." ; set ballonlea calm ; give Shiny Stone
+				"HOP has just run out shouting CIRCHESTER. Is he always like that? ...I had somebody like that in the home. He was the only one who wrote."
+			talk "OPAL says I am becoming nicer. I have asked her to stop."
+			rematch daily, team MAWILE, SYLVEON, GARDEVOIR, RAPIDASH_GALAR, HATTERENE
+				ask "You again. I have had to clear a whole afternoon for you. ...It WAS clear. Shall we?"
+				beaten "Next time I shall concentrate. I say that every time. I know."

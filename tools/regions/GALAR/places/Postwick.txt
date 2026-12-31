@@ -1,0 +1,173 @@
+# Two houses, a lane and a great many WOOLOO. The wooden gate in the west has kept children out of the wood for three hundred years.
+place Postwick   kind town, ground LAYOUT_GALAR_POSTWICK, section POSTWICK
+	west -> Slumbering Weald, offset -18
+	north -> Route 1, offset 6
+	door @your-home-door -> room Your Home
+	door @hops-home-door -> room Hop's Home
+
+	fly @fly-landing
+	sign @town-sign "POSTWICK." "THE GREENEST CORNER OF GALAR. PLEASE CLOSE THE GATE."
+	sign @hops-board "THIS IS THE HOUSE OF THE CHAMPION." "UNDERNEATH, IN CRAYON: AND OF THE NEXT ONE."
+
+	# ---- the gate to the wood
+	person WOOLOO WOOLOO#gate @wooloo-at-the-gate, faces left, until garden fought
+		"The WOOLOO butts at the gate. It steps back. It thinks about it. It butts at the gate."
+	person old_man_1#gate @5,13, faces down
+		before garden fought: "Nobody goes into the SLUMBERING WEALD. That was already the rule when I was little. I am still little, but the rule has grown."
+		before wood seen: "The gate! In splinters! And something white went in there like a snowball."
+		before sky red: "Nailed up. Six boards, forty nails. HOP hit his thumb eleven times."
+		before relics found: "The sky is red, and HOP has torn the boards off with his bare hands. Go in with him, for pity's sake."
+		before galar champion: "Closed again. HOP has the key round his neck. He says it is only lent to him."
+		then: "I leave the gate open now. The WOOLOO does not know what to do with itself."
+	shut @choke-starter, back right, until garden fought by WOOLOO "Baa. ...The WOOLOO was here first."
+	shut @again-finals-gate, back right, until not wood seen or sky red "The gate is nailed up. A note: NO. (HOP)"
+	shut @again-leon-key, back right, until not relics found or galar champion "The gate is locked. A smaller note: NOT WITHOUT ME. (HOP)"
+
+	# ---- the first battle, in the garden
+	person HOP hop#garden @37,9, faces down, here if starter chosen and not garden fought
+		"The court is OURS! LEE learnt everything here. Apart from the way out."
+	person LEON leon#garden @40,8, faces left, here if starter chosen and not garden fought
+		"I grew up in this garden. The pond was further left. No. That is a different garden."
+	scene The court in the garden grookey   once, talk to HOP#garden, if starter chosen and not garden fought and grookey chosen
+		HOP "There you are! I have already explained EVERYTHING to it. Tactics! Types! It fell asleep!"
+		LEON "My brother's first battle. And against a CHAMPION. HOP, are you afraid?"
+		HOP "YES! It feels brilliant!"
+		LEON "Then begin!"
+		battle HOP#garden-grookey (WOOLOO, SOBBLE)
+			beaten "That was... that was... AGAIN! I want it AGAIN!"
+		LEON "You lost, HOP, and you did not look at the ground for a moment. That cannot be taught. Not even by me."
+		HOP "My heart is still galloping! {player}, do you get that EVERY time? With so many badges?"
+		shake
+		HOP !
+		HOP "That came from the gate! The WOOLOO! It has butted at that gate every day of its life..."
+		LEON "And today the gate gave up. Into the SLUMBERING WEALD? Nobody has ever come out of there with a clear head."
+		HOP "It will be frightened. I am going to fetch it. Do not tell mum!"
+		LEON "HOP! Wait! ...{player}, go with him, please. I will follow. I only have to find the gate."
+		set garden fought
+		black
+		HOP vanishes
+		LEON vanishes
+		light
+	scene The court in the garden scorbunny   once, talk to HOP#garden, if starter chosen and not garden fought and scorbunny chosen
+		HOP "There you are! I have already explained EVERYTHING to it. Tactics! Types! It fell asleep!"
+		LEON "My brother's first battle. And against a CHAMPION. HOP, are you afraid?"
+		HOP "YES! It feels brilliant!"
+		LEON "Then begin!"
+		battle HOP#garden-scorbunny (WOOLOO, GROOKEY)
+			beaten "That was... that was... AGAIN! I want it AGAIN!"
+		LEON "You lost, HOP, and you did not look at the ground for a moment. That cannot be taught. Not even by me."
+		HOP "My heart is still galloping! {player}, do you get that EVERY time? With so many badges?"
+		shake
+		HOP !
+		HOP "That came from the gate! The WOOLOO! It has butted at that gate every day of its life..."
+		LEON "And today the gate gave up. Into the SLUMBERING WEALD? Nobody has ever come out of there with a clear head."
+		HOP "It will be frightened. I am going to fetch it. Do not tell mum!"
+		LEON "HOP! Wait! ...{player}, go with him, please. I will follow. I only have to find the gate."
+		set garden fought
+		black
+		HOP vanishes
+		LEON vanishes
+		light
+	scene The court in the garden sobble   once, talk to HOP#garden, if starter chosen and not garden fought and sobble chosen
+		HOP "There you are! I have already explained EVERYTHING to it. Tactics! Types! It fell asleep!"
+		LEON "My brother's first battle. And against a CHAMPION. HOP, are you afraid?"
+		HOP "YES! It feels brilliant!"
+		LEON "Then begin!"
+		battle HOP#garden-sobble (WOOLOO, SCORBUNNY)
+			beaten "That was... that was... AGAIN! I want it AGAIN!"
+		LEON "You lost, HOP, and you did not look at the ground for a moment. That cannot be taught. Not even by me."
+		HOP "My heart is still galloping! {player}, do you get that EVERY time? With so many badges?"
+		shake
+		HOP !
+		HOP "That came from the gate! The WOOLOO! It has butted at that gate every day of its life..."
+		LEON "And today the gate gave up. Into the SLUMBERING WEALD? Nobody has ever come out of there with a clear head."
+		HOP "It will be frightened. I am going to fetch it. Do not tell mum!"
+		LEON "HOP! Wait! ...{player}, go with him, please. I will follow. I only have to find the gate."
+		set garden fought
+		black
+		HOP vanishes
+		LEON vanishes
+		light
+
+	# ---- the village
+	person man#lane @28,23, faces down
+		before garden fought: "The big house up there is LEON's and HOP's. The small one is for guests. That is you."
+		then: "HOP lost, I hear? Good. LEON lost his first one as well. Against a girl with a side tail."
+	person little_boy#field @23,26, faces left
+		"I am counting WOOLOO. I always wake up before the end."
+	person woman_1#wall @39,23, faces left
+		"This wall has no mortar. It stands because every stone leans on another. My husband says it is a picture of our marriage."
+	person man#dog @34,28, faces left
+		"Somebody has shorn that WOOLOO on one side only. It was me. It ran off."
+	person lass#lane @10,13, faces down
+		before sonia professor: "SONIA used to come up here every day when LEON was small. They battled until it got dark. And then by torchlight."
+		then: "PROFESSOR SONIA! I always knew it. I knew it since this morning."
+	person man#garden @33,11, faces up
+		before garden fought: "The garden with the court is over there, behind the hedge. Mind the pond. LEON has fallen in four times."
+		then: "Five times, as of today."
+	person lass#north @16,8, faces right
+		"One can hear the train from here, if the WOOLOO are quiet. The WOOLOO are never quiet."
+	person woman_1#door @19,15, faces left
+		before galar champion: "You battle against giants, and in the evening you come home here to sleep? One ought to put up a plaque."
+		then: "They have put up a plaque. On the wrong house. LEON unveiled it."
+	person old_man_2#sheep @12,25, faces right
+		"These WOOLOO roll away from trouble. It is the wisest thing I have learned in sixty years."
+	person schoolboy#court @38,15, faces left
+		before galar champion: "I am practising the pose. One finger up, two fingers, three. LEON does it without looking!"
+		then: "Everybody is practising YOUR pose now. The one where you just stand there."
+	person woman_2#yard @21,9, faces down
+		"I bring eggs up to HOP's mother. She gives me jam. I have not eaten breakfast alone for eleven years."
+	standing WOOLOO#1 @wooloo-1
+		"The WOOLOO chews. Its face says: later."
+	standing WOOLOO#2 @wooloo-2
+		"It rolls a little to the left. That was all for today."
+	standing WOOLOO#3 @wooloo-3
+		"You can put your whole hand into the wool. There is a pencil in it."
+	standing WOOLOO#4 @wooloo-4
+		"Baa."
+	standing WOOLOO#5 @wooloo-5
+		"This one is looking at the gate too."
+	item Potion @5,21
+	item Repel @16,31
+	item Poke Ball @42,12
+
+	room Your Home   ground LAYOUT_GALAR_POSTWICK_YOUR_HOME
+		door @stairs -> room Your Home Bedroom@stairs
+		person DOT woman_1#keeper @mother, faces right
+			before leon met: "You must be the guest! This is the guest house. I am DOT, I do the beds. SONIA wants you in WEDGEHURST first, though."
+			before galar champion:
+				"You look worn out, dear. Sit down. There is stew."
+				heal "Nobody goes out of this house hungry."
+			then:
+				"The CHAMPION of GALAR, in my kitchen! Mind the step, it is still the same step."
+				heal "Nobody goes out of this house hungry."
+		person MAGNOLIA magnolia#gift @8,4, faces down, from relics home
+			once: "I had the kettle on for you. LEON has lost, the sky is blue, and I know now what lay under HAMMERLOCKE." "I kept this for fifty years, for the day when somebody would tell me WHY. Take it. It is only a BALL. But it never misses." ; give Master Ball
+			then: "Fifty years of asking. I find that I miss it. I have begun with bees."
+		read @3,2 "The stove. A stew that has been going since SPRING."
+
+	room Your Home Bedroom   ground LAYOUT_GALAR_ROOM_UPSTAIRS
+		read @4,2 "The television. LEON against RAIHAN, last year's final." "LEON raises one finger, two, three. The stadium holds its breath. You know how it ends."
+		read @2,3 "The bed is made so tightly that you would need a knife to get in."
+
+	room Hop's Home   ground LAYOUT_GALAR_POSTWICK_HOPS_HOME
+		door @stairs -> room Hop's Home Leon's Room@stairs
+		person woman_2#hops-mother @hops-mother, faces down
+			before garden fought: "HOP has laid out his things for the journey. Eleven pairs of socks and no trousers."
+			before galar champion: "Two boys, and both of them out there on television. I watch it from behind the sofa."
+			then: "LEON has slept in his own bed for once, right through until noon. Thank you for that. Do not tell him I said so."
+		person old_man_1#grandfather @4,9, faces up
+			"LEON's first cup was made of tin. We put it in the cellar when the gold ones came. He goes down there sometimes and looks at it."
+		person old_woman#grandmother @14,9, faces down
+			"HOP asks and asks and asks. A boy who asks like that will not become a CHAMPION, I say. He will become something better."
+		read @the-wall-of-cups "Ten years of cups. In the last one somebody keeps teabags."
+
+	room Hop's Home Leon's Room   ground LAYOUT_GALAR_ROOM_UPSTAIRS_GALAR_FLATS
+		person CHARMANDER CHARMANDER @charmander, faces down, here if galar champion and not charmander left
+			"A letter lies beside it. It wags its flame."
+		scene A letter from Leon   once, talk to CHARMANDER, if galar champion and not charmander left
+			"The letter says: MY FIRST ONE WAS ONE OF THESE. THIS ONE IS LOOKING FOR SOMEBODY WHO KNOWS THE WAY. LEON."
+			give pokemon CHARMANDER
+			set charmander left
+			CHARMANDER vanishes
+		read @2,3 "A map of GALAR hangs over the bed. It is upside down. That explains a good deal."

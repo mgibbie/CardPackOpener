@@ -1,0 +1,57 @@
+# The forecourt of the biggest stadium in GALAR, and everybody who could not get a ticket.
+place Wyndon Stadium Hill   kind city, ground LAYOUT_GALAR_WYNDON_STADIUM_HILL, section WYNDON
+	south -> Wyndon Park, offset -2
+	door @north-center-door -> room North Center
+	door @stadium-door -> Wyndon Stadium@mat
+
+	sign @sign-hill "SOUTH: THE PARK. NORTH: GLORY."
+	sign @sign-stadium "WYNDON STADIUM. POKéMON LEAGUE HEADQUARTERS." "EIGHT BADGES, PLEASE."
+	sign @sign-car-park "CAR PARK. NO CORVIKNIGHT."
+	person boy#fans @33,13, faces up
+		"GO, GO, WHOEVER! I have no ticket, so I have no favourite!"
+	person lass#fans @33,15, faces up
+		"The queue starts HERE! It ends at the River! My brother is standing at the river! We telephone!"
+	person woman_2#fans @34,16, faces up
+		"I once sat next to LEON on the train. He was going the wrong way. He was very NICE about it."
+	person little_boy#fans @37,13, faces up
+		"I want to be a CHARIZARD!"
+	person old_man_1#fans @37,15, faces up
+		"The first CUP was held on a cow field. The cow won."
+	person man#west @5,13, faces up
+		"I sell scarves. On this side LEON, on that side: OTHERS. OTHERS are going well this year."
+	person lass#car @39,22, faces up
+		"Dad has forgotten where he parked the taxi. The taxi is asleep in a TREE."
+	person schoolboy#car @40,23, faces left
+		"TAXI! COME DOWN! We have BREAD!"
+	person old_man_1#car @38,23, faces down
+		"In my day one parked a RAPIDASH. It stayed where you put it, and it was warm."
+	person man#car @42,30, faces left
+		"I am the car park attendant. For birds. It is not a clean job."
+	person lass#north @35,7, faces up
+		"From up here one hears the roar first and then sees the light. Or the other way round. I have forgotten physics."
+	person little_boy#north @3,11, faces right
+		"I have climbed the fence! Now I do not know how one gets DOWN from a fence!"
+	person gentleman#court @16,21, faces up
+		before galar champion: "Whoever goes in through that door comes out as somebody else. I went in as a boy and came out as a steward."
+		then: "CHAMPION! I held that door open for you! THIS hand! I shall have it stuffed!"
+	person woman_1#court @20,20, faces up
+		"MARNIE's TEAM YELL have hung up a banner. It is so long that they are still unrolling it."
+	person man#court @17,27, faces up
+		"I have a ticket. I have a TICKET! I only come out here now and then to say it."
+	person old_woman#ctr @8,32, faces right
+		"I wait at the CENTER. That is where they all come in the end, winners and losers. It is the best seat."
+	person blackbelt#south @33,32, faces left
+		"In my year I got to the semi-final. Then I sneezed."
+	person lass#court @13,16, faces right
+		"I have written to all eight LEADERS. ALLISTER wrote back. The paper was cold."
+	person boy#court @25,16, faces left
+		"The lights of the stadium go pink when a GIANT comes! They go blue when somebody drops his ice cream!"
+	hidden X Speed @37,27
+
+	room North Center   ground LAYOUT_GALAR_ROOM_CENTER
+		use counter()
+		use second-counter("TM Fire Punch 50000, TM Ice Punch 50000, TM Thunder Punch 50000, TM Drain Punch 50000, TM Solar Blade 50000, TM Hyper Beam 50000, TM Giga Impact 50000")
+		person woman_1#nctr @4,7, faces right
+			"Nurse JOY here has nerves of steel. During the CUP she heals to the rhythm of the drums."
+		person man#nctr @10,7, faces left
+			"These TMs cost fifty thousand each. I have read the box. The box was good."

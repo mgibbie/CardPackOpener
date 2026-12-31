@@ -1,0 +1,80 @@
+# The red tower. Four pupils, one old man at the top, and hardly any lamps.
+place Tower of Darkness   kind building, ground LAYOUT_GALAR_TOWER_OF_DARKNESS, section TOWER OF DARKNESS, music crystal_MUSIC_SPROUT_TOWER
+	door @mat -> Challenge Road@tower-door
+	door @stairs-up -> room 2F@stairs-down
+
+	shut @kubfu-gap, back down, until YORU beaten by YORU "First me! Nobody goes up without a battle. And without a BEAR."
+	trainer YORU dojo-f @student-zorua, faces down
+		ZORUA
+		meet "Darkness is not bad. It is only DARK. ...There, I have dropped it. Where is my ZORUA? Ah. It is YOU."
+		beaten "It saw through us. In the DARK!"
+		talk "Up the stairs. I would light a lamp for you, but then the whole tower would be for nothing."
+
+	room 2F   ground LAYOUT_GALAR_ROOM_DARKNESS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
+		door @stairs-up -> room 3F@stairs-down
+		trainer RYO dojo-m @student, faces up
+			SCRAGGY
+			meet "One blow! That is all we learn here! ONE! My SCRAGGY has learnt it a hundred times!"
+			beaten "That was one blow. It was YOURS."
+			talk "SCRAGGY pulls its trousers up before the blow. That gives it away. We are working on it."
+		shut @stairs-up+0,1, back down, until RYO beaten by RYO "From upstairs a slipper comes flying. First the battle, that means. Then the stairs."
+
+	room 3F   ground LAYOUT_GALAR_ROOM_DARKNESS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
+		door @stairs-up -> room 4F@stairs-down
+		trainer AYA dojo-f @student, faces up
+			INKAY
+			meet "Look into the light, little bear. No, not into MINE. Into the one that is not there."
+			beaten "It was not looking at all. Clever."
+			talk "INKAY is the only lamp up here. It decides for itself when."
+		shut @stairs-up+0,1, back down, until AYA beaten by AYA "From upstairs a slipper comes flying. First the battle, that means. Then the stairs."
+
+	room 4F   ground LAYOUT_GALAR_ROOM_DARKNESS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
+		door @stairs-up -> room 5F@stairs-down
+		trainer GORO dojo-m @student, faces up
+			KROKOROK
+			meet "I have been standing here since this morning, and nobody has SEEN me! That is the art! ...Hello?"
+			beaten "You saw me straight away. That hurts."
+			talk "The master walked past me. He said good morning to the PILLAR."
+		shut @stairs-up+0,1, back down, until GORO beaten by GORO "From upstairs a slipper comes flying. First the battle, that means. Then the stairs."
+
+	room 5F   ground LAYOUT_GALAR_TOWER_OF_DARKNESS_5F, music crystal_MUSIC_SPROUT_TOWER
+		person MUSTARD mustard#scroll @mustard, faces down, here if not darkness climbed
+			"Phew. Five floors. Whoever built that had young knees."
+		scene The scroll of DARKNESS   once, talk to MUSTARD#scroll, if not urshifu risen and not darkness climbed
+			MUSTARD "There you are! Did he count the steps? I counted them. There are too many."
+			KUBFU appears at @7,7
+			cry KUBFU
+			"KUBFU steps out in front of you. By himself. He looks back only once."
+			MUSTARD "Hoho! Look at that! He is in front of your leg and not behind it!"
+			MUSTARD "I have got one as well. Mine is just as small and just as stubborn. The rest is up to the two of THEM."
+			battle MUSTARD#scroll (KUBFU (holding Focus Sash))
+				beaten "Ha! He did not look round for you. Not ONCE. That was the trial, dearie."
+			"In the middle of the wall hangs a scroll as tall as you. One single brushstroke, black, straight down. It makes the wall look as if it had been cut."
+			MUSTARD "Darkness strikes once, and one hears it afterwards. Go on, little one. READ it."
+			"KUBFU stands before the scroll for a long, long time. Then he bows. Then he takes the band from his head and ties it on again, TIGHT."
+			cry KUBFU
+			shake
+			set darkness climbed
+			set urshifu risen
+			MUSTARD "It is all in there now. When you are both ready, tell me, and he shall let it OUT."
+			MUSTARD "And the SHARPEDO outside will notice it. They notice everything. The sea is open to you."
+			black
+			KUBFU vanishes
+			MUSTARD vanishes
+			light
+		scene The second scroll of DARKNESS   once, talk to MUSTARD#scroll, if urshifu risen and not darkness climbed
+			MUSTARD "You again! And this time without a little one. So take MINE. No, no, for the battle he stands on my side."
+			battle MUSTARD#scroll-two (KUBFU (holding Focus Sash))
+				beaten "He has been looking over at you the whole time, the rascal."
+			"In the middle of the wall hangs a scroll as tall as you. One single brushstroke, black, straight down. It makes the wall look as if it had been cut."
+			MUSTARD "He wants to go with you. I have seen it coming since the back court. I have got slippers, you have got a WORLD. Take him along."
+			give pokemon KUBFU
+			set darkness climbed
+			black
+			MUSTARD vanishes
+			light
+		person MUSTARD mustard#trade @mustard, faces down, here if darkness climbed
+			trade KUBFU for URSHIFU named URSHIFU
+				ask "He has read the scroll. Shall he show what is in it? Then hold his paw, and count to three."
+				no "No hurry. The scroll has been hanging here for four hundred years."
+				done "One, two... oh. OH. Look at the SHOULDERS on him! And he is still holding your hand."

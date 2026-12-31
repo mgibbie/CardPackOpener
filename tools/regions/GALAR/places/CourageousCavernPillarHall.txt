@@ -1,0 +1,31 @@
+# The hall with the great pillar. Every step says something back.
+place Courageous Cavern Pillar Hall   kind cave, ground LAYOUT_GALAR_COURAGEOUS_CAVERN_PILLAR_HALL, section COURAGEOUS CAVERN
+	east -> Courageous Cavern, offset 0
+	south -> Courageous Cavern Bottom, offset 12
+	door @beach-mouth -> Challenge Beach@cavern-mouth
+	door @lagoon-mouth -> Loop Lagoon@cavern-mouth
+
+	person ranger-m#pillar @25,20, faces left
+		"I once walked round the pillar and came out before I had gone in. I do not talk about it."
+	person youngster#echo @31,21, faces down
+		"HELLO! ...Listen. ...No, wait. ...It is a very LAZY echo."
+	item Quick Ball @item-quick-ball
+	hidden Iron#ore @item-armorite-ore
+	hidden Big Mushroom#max @item-max-mushrooms
+	standing DRUDDIGON#strong-druddigon @strong-druddigon
+		"It is lying curled round the foot of the pillar as if somebody might steal it."
+		fight
+	standing SWOOBAT#strong-swoobat @strong-swoobat
+		"It hangs from the ceiling and finds that YOU are standing on it."
+		fight
+	standing DREDNAW#at-9-38 @9,38
+		"It has bitten a piece out of the bank. A big piece."
+		fight
+	use den(@den-1, courageouscavernpillarhall-1, LUCARIO, LUCARIO)
+	use den(@den-2, courageouscavernpillarhall-2, MAGNEZONE, MAGNEZONE)
+	use den(@den-3, courageouscavernpillarhall-3, GOLURK, GOLURK)
+	use den(@den-4, courageouscavernpillarhall-4, KANGASKHAN, KANGASKHAN)
+	item Great Ball @41,26
+	wild floor: CHEWTLE 69, WOOBAT 11, WIMPOD 11, SLOTHOHM 8, PINCURCHIN 5, DWEBBLE 5, CHANSEY 1
+	wild water: TENTACOOL 60, CLOBBOPUS 40, MOREEL 8, TENTACRUEL 5, WHISCASH 5
+	wild rods: MAGIKARP 50, SHELLDER 40, CLOYSTER 10

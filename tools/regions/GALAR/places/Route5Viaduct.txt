@@ -1,0 +1,69 @@
+# The bridge high over the WILD AREA. HOP waits in the middle, where the wind is.
+place Route 5 Viaduct   kind route, ground LAYOUT_GALAR_ROUTE5_VIADUCT, section ROUTE 5
+	west -> Route 5, offset -1
+	east -> Hulbury, offset -11
+
+	sign @bridge-sign "BELOW YOU: BRIDGE FIELD. ABOVE YOU: WEATHER."
+	sign @signpost "EAST: HULBURY. IT SMELLS OF IT ALREADY."
+	person staff-f#arch @53,13, faces left, until GRASS BADGE
+		"The arch is closed. A GRASS BADGE first, please. No, I cannot be bribed with sandwiches. ...What kind of sandwich?"
+	shut @choke-milo-arch, back left, until GRASS BADGE "A LEAGUE barrier stands under the arch. It opens for a GRASS BADGE."
+	scene HOP on the great bridge grookey   once, step on @18,12..@18,15, if GRASS BADGE and grookey chosen
+		HOP enters from east to @20,13
+		HOP "Stop there! RIVALS meet on BRIDGES! That is a law! I made it just now!"
+		HOP "Look at that VIEW! Down there is where we slept, on the train! And back there is home. You cannot even see it any more."
+		HOP "I have the GRASS BADGE too! MILO said I was VERY loud! Come on, up here everybody in GALAR can see us!"
+		battle HOP#bridge-grookey (WOOLOO, CORVISQUIRE, DRIZZILE)
+			beaten "Not from HERE as well! Now everybody in GALAR has SEEN it!"
+		HOP "Right. I know what I did wrong. I will write it down. My book already has nine pages with WRONG on them."
+		HOP "Here. You battled well, and I packed one too many. See you in HULBURY! Last one there smells of fish! ...First one as well, I think!"
+		give Revive
+		set bridge battle
+		HOP leaves east
+	scene HOP on the great bridge scorbunny   once, step on @18,12..@18,15, if GRASS BADGE and scorbunny chosen
+		HOP enters from east to @20,13
+		HOP "Stop there! RIVALS meet on BRIDGES! That is a law! I made it just now!"
+		HOP "Look at that VIEW! Down there is where we slept, on the train! And back there is home. You cannot even see it any more."
+		HOP "I have the GRASS BADGE too! MILO said I was VERY loud! Come on, up here everybody in GALAR can see us!"
+		battle HOP#bridge-scorbunny (WOOLOO, CORVISQUIRE, THWACKEY)
+			beaten "Not from HERE as well! Now everybody in GALAR has SEEN it!"
+		HOP "Right. I know what I did wrong. I will write it down. My book already has nine pages with WRONG on them."
+		HOP "Here. You battled well, and I packed one too many. See you in HULBURY! Last one there smells of fish! ...First one as well, I think!"
+		give Revive
+		set bridge battle
+		HOP leaves east
+	scene HOP on the great bridge sobble   once, step on @18,12..@18,15, if GRASS BADGE and sobble chosen
+		HOP enters from east to @20,13
+		HOP "Stop there! RIVALS meet on BRIDGES! That is a law! I made it just now!"
+		HOP "Look at that VIEW! Down there is where we slept, on the train! And back there is home. You cannot even see it any more."
+		HOP "I have the GRASS BADGE too! MILO said I was VERY loud! Come on, up here everybody in GALAR can see us!"
+		battle HOP#bridge-sobble (WOOLOO, CORVISQUIRE, RABOOT)
+			beaten "Not from HERE as well! Now everybody in GALAR has SEEN it!"
+		HOP "Right. I know what I did wrong. I will write it down. My book already has nine pages with WRONG on them."
+		HOP "Here. You battled well, and I packed one too many. See you in HULBURY! Last one there smells of fish! ...First one as well, I think!"
+		give Revive
+		set bridge battle
+		HOP leaves east
+	trainer DENISE breeder-f @41,24, faces right, sees 4
+		CHERUBI, WOOBAT
+		meet "Down here nobody disturbs us! Except you. Now."
+		beaten "Quiet again. That is nice too."
+		talk "WOOBAT sleeps under the bridge. The whole bridge is its bedroom."
+	trainer GABRIELLE sinnoh_receptionist @47,24, faces up, sees 3, class Office Worker
+		CROAGUNK, TOXEL
+		meet "It is my lunch break! I have forty minutes, and I am going to spend them on YOU!"
+		beaten "Thirty-eight minutes left. What does one DO with those?"
+		talk "At the office I sit by a window. The window has a picture of this bridge on it."
+	person old_man_1#rail @14,12, faces up
+		"I count the arches. There are fifty. Every day. It calms me that there are fifty."
+	person man#rail @48,13, faces left
+		"HULBURY is through there. If the seagulls want your chips, give them the chips. Do not negotiate."
+	person lass#rail @39,8, faces left
+		"I have thrown a paper plane down. A CORVIKNIGHT brought it back. It had marked the mistakes."
+	item Calcium @item-genius-feather
+	item Zinc @feather-1
+	item Carbos @feather-2
+	item HP Up @feather-3
+	item X Special @item-x-sp-atk
+	item Ether @item-absorb-bulb
+	wild grass: STUFFUL 18, DOTTLER 13, SWIRLIX 11, SPRITZEE 11, ESPURR 10, MINCCINO 9, SKWOVET 8, WOBBUFFET 5, NUZLEAF 5, APPLIN 5, LOMBRE 5, BIRBIE 5, BERRYUM 5, DRIFLOON 2, DEWPIDER 2, NINCADA 2, FARFETCHD_GALAR 1, ELDEGOSS 1

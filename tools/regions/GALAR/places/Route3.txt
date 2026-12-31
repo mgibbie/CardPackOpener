@@ -1,0 +1,65 @@
+# From the mill town up into the hills. The mine at the top is the only way on.
+place Route 3   kind route, ground LAYOUT_GALAR_ROUTE3, section ROUTE 3
+	east -> Motostoke Terrace, offset 4
+	door @mine-mouth -> Mine@south-mouth
+	door @ledge -> Mine@ledge
+
+	sign @route-post "ROUTE 3." "WEST: GALAR MINE. UPHILL. ALL OF IT."
+	sign @bend-post "STILL UPHILL."
+
+	person SONIA sonia#hill @sonia, faces left, here if season open and not stars given
+		once: "There you are! Look, all the way at the back, that needle. That is ROSE TOWER, in WYNDON. That is where it all ends up." "I am on my way to TURFFIELD, for the legend. Take this. It is a rope. For whenever a cave gets too long for you." ; give Escape Rope
+		then: "Up the hill, through the mine, down on the other side. I shall take the bus. ...Do not tell HOP that there is a bus."
+	trainer REI lass @56,19, faces down, sees 3
+		VULPIX, GOSSIFLEUR
+		meet "The first challenger of the season! And I have GOT them!"
+		beaten "I have not got them."
+		talk "I shall sit here and wait for the second one. He will be weaker."
+	trainer KAYLEIGH schoolgirl @43,12, faces left, sees 3
+		PURRLOIN, SKWOVET
+		meet "Nobody ever comes up here! What do you want? The berries are MINE!"
+		beaten "Take the berries. But not all of them."
+		talk "PURRLOIN has just stolen something from you. Oh. No. It has given it back. That is a first."
+	trainer HANNAH schoolgirl#hannah @43,37, faces up, sees 3
+		PANCHAM, MEOWTH_GALAR
+		meet "My PANCHAM has practised the grim look for a week! Watch!"
+		beaten "It smiled! In the middle of the battle! It SMILED!"
+		talk "The leaf in its mouth is a mint leaf. That is not dangerous at all."
+	trainer MARVIN schoolboy @25,25, faces right, sees 2
+		BUDEW, GOSSIFLEUR
+		meet "I have got only flowers. Go on, laugh!"
+		beaten "Nobody ever laughs until AFTER the battle."
+		talk "MILO has only flowers as well. And NOBODY laughs at MILO."
+	trainer TAD postman @21,15, faces right, sees 3
+		DELIBIRD, PELIPPER
+		meet "Post! It is a battle! You must sign for it!"
+		beaten "Return to sender."
+		talk "This letter goes to the top of the mine, this one to the bottom. They are both from the same man."
+	trainer PETER schoolboy#peter @10,15, faces up, sees 3
+		SIZZLIPEDE, DOTTLER
+		meet "In there it is pitch dark! I am waiting for somebody to come with me! ...First a battle!"
+		beaten "Now I shall not go in at ALL."
+		talk "Is it really so dark? ...There are LAMPS? Why does nobody TELL me!"
+	person BECCA backpacker#camp @becca, faces down
+		once: "Come, sit down! There is curry. There is always curry. What is in it? One does not ask while eating." "Take a berry along. It was left over. That worries me a little." ; give Cheri Berry 3
+		then:
+			"Sit down! It is a different curry. It is the same pot."
+			heal "Now you have some colour in your face. Green."
+	person DOROTHY doctor-f#mine @healer, faces down
+		"Going into the mine? Hold still for a moment."
+		heal "Right. Now you may be hurt again."
+	item TM Beat Up @46,7
+	item TM Rock Blast @item-tm54-rock-blast
+	standing CORVISQUIRE#strong @strong-corvisquire
+		"It weighs you up. You are not shiny enough for it. It is staying put all the same."
+		fight
+	item Super Potion @9,28
+	item Heal Ball @58,18
+	item Heal Ball#at-59-19 @59,19
+	item Heal Ball#at-58-20 @58,20
+	hidden Burn Heal @40,36
+	hidden Revive @17,28
+	hidden Big Mushroom @58,28
+	hidden X Defend @7,13
+	hidden X Defend#at-14-13 @14,13
+	wild grass: ROLYCOLY 20, ZIGZAGOON_GALAR 19, ROOKIDEE 18, GOSSIFLEUR 15, MACHOP 10, PANCHAM 10, MUDBRAY 8, SKWOVET 6, STUNKY 5, SMOGECKO 5, SCRATCHET 5, KLINK 4, VULPIX 4, GROWLITHE 4, TRUBBISH 3, CHERUBI 2, TYROGUE 1, CORVISQUIRE 1

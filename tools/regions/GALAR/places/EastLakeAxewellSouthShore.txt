@@ -1,0 +1,26 @@
+# The quiet end of the lake.
+place East Lake Axewell South Shore   kind route, ground LAYOUT_GALAR_EAST_LAKE_AXEWELL_SOUTH_SHORE, section EAST LAKE AXEWELL
+	south -> Rolling Fields, offset -70
+	north -> East Lake Axewell, offset -26
+	west -> Axew's Eye, offset 0
+	south-2 -> South Lake Miloch, offset 24
+
+	person old_man_1#shore @12,14, faces left
+		"In summer you can see the bottom. In winter the bottom can see you."
+	person beauty#shore @19,20, faces down
+		"I am on holiday. I had booked the SEA. They said: it is LIKE the sea."
+	trainer FINLEY swimmer_m_water @swimmer-1, faces right, sees 1
+		WINGULL, SEAKING
+		meet "It is colder than it looks! And it LOOKS cold!"
+		beaten "Now I am warm. With shame."
+		talk "Swim out to the island some time. The tree is worth it. What lives under it, less so."
+	trainer PEARL swimmer_f_water @swimmer-2, faces right, sees 1
+		FRILLISH, JELLICENT
+		meet "I am NOT floating, I am being CARRIED! By him down there!"
+		beaten "He has let go. He is sulking."
+		talk "He asks if you want to come along some time. Say no. Politely."
+	use den(@den-1, eastlakeaxewellsouthshore-1, VILEPLUME, VILEPLUME)
+	use den(@den-2, eastlakeaxewellsouthshore-2, WAILMER, WAILMER)
+	wild grass: STUFFUL 17, ODDISH 11, WINGALE 8, MUDBRAY 7, SNOVER 7, SNORUNT 6, MINCCINO 6, WINGULL 5, ELECTRIKE 5, BALTOY 5, MUNNA 5, PANCHAM 4, PIDOVE 4, GRUBBIN 2, BUDEW 2, JOLTIK 2, VANILLITE 2, PURRLOIN 2, DWEBBLE 2
+	wild water: FRILLISH 26, WINGULL 22, SHELLDER 17, GOLDEEN 15, VANILLITE 13, CHINCHOU 8, SELKID 8, GYARADOS 4, PELIPPER 3, JELLICENT 3, SEAKING 2, LANTURN 2, CLOYSTER 1
+	wild rods: MAGIKARP 50, GOLDEEN 25, SHELLDER 20, WISHIWASHI 5

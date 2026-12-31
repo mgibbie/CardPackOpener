@@ -1,0 +1,60 @@
+# Flowers, flowers, a tree full of honey, and the lady of the house.
+place Honeycalm Island   kind route, ground LAYOUT_GALAR_HONEYCALM_ISLAND, section HONEYCALM ISLAND
+	south -> Honeycalm Sea, offset -16
+
+	person HOP hop#tree @22,28, faces up, here if petilil home and not honey found
+		"There it is! The TREE! Do you hear it? It is HUMMING! Come over here, but QUIETLY!"
+	scene The honey tree   once, talk to HOP#tree, if petilil home and not honey found
+		you walk to @23,28
+		HOP "SONIA would be in tears. That is MAX HONEY. She has only got it in a book. As a DRAWING."
+		HOP "One spoonful is enough. I put the spoon in like so, and... it is stuck. Why is it getting so DARK?"
+		shake
+		VESPIQUEN appears at @23,26
+		cry VESPIQUEN
+		"The sky is full of wings. In front of the tree somebody is growing, and growing, and she is wearing a crown and a very bad mood."
+		HOP "I am SORRY! It was only a TEASPOON! {player}!"
+		battle wild VESPIQUEN, boss, no catching
+			gone: "She shrinks, settles, and looks at the two of you for a long time. Then she nods at the spoon." ; give Honey
+			ran: HOP "She is still THERE! And she is LOOKING at me!" ; black ; VESPIQUEN vanishes ; light ; end for now
+		HOP "She has GIVEN it to us! A whole jar! In BATTLE you do that kind of thing, and I stand there with a TEASPOON."
+		HOP "You know what? I am going to write that down. How she grew. How she stopped. That is what I am GOOD at."
+		set honey found
+		HOP "Off to HONEY with the honey! I am staying here for a bit. The COMBEE are telling me something. It is the same thing eighty times."
+		black
+		VESPIQUEN vanishes
+		HOP vanishes
+		light
+	person HOP hop#notes @25,27, faces down, here if honey found and not crown pass
+		"Eighty-one! I have got the word for FLOWER! Or for GO AWAY. Quick, to the DOJO! MUSTARD is waiting!"
+	read @honey-tree
+		before honey found: "A round old tree, as big as a house. Honey runs down the bark, thick and golden, and glows a little."
+		then: "It hums. You hum along. It is accepted."
+	person COMBEE COMBEE#one @combee-1, faces down
+		"Hmmm? Mmm. Hmmmm."
+	person COMBEE COMBEE#two @combee-2, faces left
+		"Mmmm. Mmm? Hmm."
+	person COMBEE COMBEE#three @combee-3, faces up
+		"Hmm. ...HMM."
+	item TM Pollen Puff @item-tr96-pollen-puff
+	item Honey @item-honey-1
+	item Honey#two @item-honey-2
+	item Honey#three @item-honey-3
+	hidden Rare Candy#xs @item-exp-candy-xs
+	hidden Rare Candy#s @item-exp-candy-s
+	hidden Rare Candy#m @item-exp-candy-m
+	hidden PP Up#l @item-exp-candy-l
+	use hairs(island, @diglett-1, Honey)
+	standing LILLIGANT#strong-lilligant @strong-lilligant
+		"She has slept in one flower here and has decided on another."
+		fight
+	standing COMFEY#strong-comfey @strong-comfey
+		"Here it has got everything it needs, and it is wearing it."
+		fight
+	standing COMBEE#strong-combee @strong-combee
+		"It has got a red mark on its forehead. All the others bow to it."
+		fight
+	use den(@den-1, honeycalmisland-1, BLISSEY, BLISSEY)
+	use den(@den-2, honeycalmisland-2, CHANSEY, CHANSEY)
+	wild grass: COMBEE 65, PETILIL 21, BLIPBUG 10, TRICWE 5, LEPITERROS 5, NIMFLORA 5, HAPPINY 3
+	wild water: WINGULL 30, TENTACOOL 26, WAILMER 19, PELIPPER 5, MANTYKE 2, CLAUNCHER 2, SKRELP 2, TENTACRUEL 2, FLETCHINDER 2, DRIFLOON 2, CHINCHOU 2, GYARADOS 1
+	wild rods: MAGIKARP 60, WISHIWASHI 40

@@ -1,0 +1,124 @@
+# NESSA's stadium. The mission: a hall of pipes, three colours of water, and whoever is dry at the end has cheated.
+place Hulbury Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_GALAR_STADIUM_HULBURY, section HULBURY STADIUM, music emerald_MUS_B_DOME_LOBBY
+	door @mat -> Hulbury@stadium-door
+	door @changing-door -> room Changing Room
+	door @pitch-door -> room Pitch@side-tunnel   closed until turffield calm "This is the way to the stands. A steward points at the changing room, and at the puddles leading there."
+
+	badge WATER BADGE
+	use lobby(@12,9, @ball-guy, "HULBURY STADIUM. Balls, towels, umbrellas. Most people buy a towel. The clever ones buy the umbrella.")
+	person sailor#lobby @4,7, faces left
+		"The water in there comes straight out of the harbour. Now and then so does a MAGIKARP. They get a towel too."
+	person woman_1#lobby @9,14, faces up
+		before WATER BADGE: "RED shuts RED, BLUE shuts BLUE. It is simple. I was in there for four hours."
+		then: "Dry hair? DRY HAIR? How did you do that?"
+	person little_boy#lobby @16,4, faces up
+		"I am going to be a pump when I grow up."
+	person man#lobby @22,6, faces up
+		"The best seats are the first row. You get everything. In the face."
+	person beauty#lobby @20,10, faces right
+		"NESSA wore this on the catwalk! It is a bathing cap. On her it was a HAT."
+	person old_woman#lobby @5,11, faces down
+		"Her DREDNAW was so big when it was small. I sold it the cabbage."
+
+	room Mission   ground LAYOUT_GALAR_HULBURY_STADIUM_MISSION, music emerald_MUS_GYM
+		door @start -> room Changing Room@field-door
+		door @finish -> room Pitch@tunnel
+		person GUS man#pump @pump-keeper, faces up
+			before yellow turned: "I keep the pumps running. You keep turning them off. We are not going to be friends, but I respect you."
+			then: "All off! The QUIET! ...I do not like it. What does one do with quiet?"
+		sign @33,32
+			before blue one: "A blue wheel. You lean on it with your whole weight. Somewhere to the north a curtain of water falls silent." ; set blue one
+			then: "The blue wheel is shut."
+		sign @22,17
+			before blue two: "Another blue wheel. It squeaks, turns, and the last curtain before the way out drips once and stops." ; set blue two
+			then: "This blue wheel is shut too."
+		sign @33,20
+			before red turned: "A red wheel. It is hot from the pumps. In the middle of the hall two red curtains fold up." ; set red turned
+			then: "The red wheel is shut."
+		sign @6,9
+			before yellow turned: "The yellow wheel, right at the back. It turns easily, it is only far away. In the east it goes quiet." ; set yellow turned
+			then: "The yellow wheel is shut."
+		opens @30,22..@31,22 when blue one, shut tile 613
+		opens @30,23..@31,23 when blue one, shut tile 615
+		opens @25,18 when red turned, shut tile 624
+		opens @25,19 when red turned, shut tile 625
+		opens @25,20 when red turned, shut tile 626
+		opens @14,18 when red turned, shut tile 624
+		opens @14,19 when red turned, shut tile 625
+		opens @14,20 when red turned, shut tile 626
+		opens @29,14..@30,14 when yellow turned, shut tile 613
+		opens @29,15..@30,15 when yellow turned, shut tile 615
+		opens @25,9 when blue two, shut tile 652
+		opens @25,10 when blue two, shut tile 653
+		opens @25,11 when blue two, shut tile 626
+		trainer JULIA lass @29,31, faces down, sees 2
+			TYMPOLE, PALPITOAD
+			meet "Do not touch that wheel! I have only just got DRY!"
+			beaten "Wet again. All right. Turn it."
+			talk "My TYMPOLE thinks the curtains are friends of its."
+		trainer HEATHER beauty @26,21, faces up, sees 3
+			KRABBY, CORPHISH
+			meet "Four pincers, and all of them are cross! With YOU!"
+			beaten "They have pinched each other. AGAIN."
+			talk "The one in the middle goes to nobody. No, wait. Everything here goes to somebody."
+		trainer LYNN tuber_f @28,10, faces down, sees 4
+			REMORAID, CHEWTLE
+			meet "NESSA is right behind there! She can HEAR us! So battle PRETTILY!"
+			beaten "That was pretty. On YOUR side it was pretty."
+			talk "NESSA said: LYNN, you will be a leader one day. I have not slept since."
+
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_HULBURY, music emerald_MUS_B_DOME_LOBBY
+		person lass#locker @11,4, faces up
+			"They give you a waterproof shirt. I mean that the WATER does not get OUT again."
+		person youngster#locker @3,3, faces up
+			"First BLUE, then RED, then... I had it on my hand! It has washed off!"
+
+	room Pitch   ground LAYOUT_GALAR_ROOM_PITCH_GALAR_PITCH_HULBURY, music emerald_MUS_B_DOME
+		leader NESSA nessa @nessa, faces down, here if not (turffield calm and not hulbury calm)
+			GOLDEEN, ARROKUDA, DREDNAW
+			meet "You found your way through the pipes. Most people come out of them as a puddle." "MILO bends, {player}. I do not. I come in, and I go out again, and each time a bit of you is missing. Shall we begin?"
+			beaten "Ah. So that is what the cliff feels like."
+			won: "The WATER BADGE. It suits you. I know what I am talking about, I do this professionally." ; badge ; give TM Whirlpool ; "The next one is KABU, in MOTOSTOKE. He was once last in the whole table. Never laugh at that. He has got up before you every single day since."
+			talk "Tomorrow is a photo shoot. On a rock. In the rain. They asked if it would bother me."
+			rematch daily, team GOLDEEN, PELIPPER, BARRASKEWDA, SEAKING, DREDNAW
+				ask "The tide is coming in. Shall we?"
+				beaten "And out again. Same time tomorrow."
+		person SONIA sonia#tm @13,14, faces up, here if WATER BADGE and not retaliate given
+			"That was WET! And magnificent!"
+		scene SONIA in the front row   once, talk to SONIA#tm, if WATER BADGE and not retaliate given
+			SONIA "I sat in the first row. For SCIENCE. My notes are now a kind of soup."
+			SONIA "I used to battle too, you know. LEON and I set out on the very same day. He got further. I got a dog."
+			SONIA "This was my favourite trick. I do not need it any more. Hit back when it hurts, {player}. Not before."
+			give TM Retaliate
+			set retaliate given
+			black
+			SONIA vanishes
+			light
+
+		# ---- the second giant
+		person HOP hop#giant @14,16, faces up, here if turffield calm and not hulbury calm
+			"I am WET, {player}! I am in the STANDS and I am WET!"
+		person NESSA nessa#giant @19,16, faces up, here if turffield calm and not hulbury calm
+			"It is not angry. Look at its eyes. It does not know where it ends any more."
+		person GYARADOS GYARADOS#giant @giant-gyarados, faces down, here if turffield calm and not hulbury calm
+			"A wall of blue scales. The rain in here is only here."
+		scene The second giant   once, talk to HOP#giant, if turffield calm and not hulbury calm
+			HOP "A GYARADOS! It was in the harbour, as small as a boat! And then the two hairstyles came with their bag!"
+			NESSA "It has lived under the lighthouse since I was little. We have an agreement. I do not photograph it, and it does not eat me."
+			NESSA "You go left, HOP. You go straight at it, {player}. I will talk to it."
+			black
+			light
+			cry GYARADOS
+			battle wild GYARADOS, boss, no catching
+				gone: NESSA "There you are. There you are again. Hello, you."
+				ran: NESSA "Back! Let the wave go through, and then again!" ; end for now
+			black
+			GYARADOS vanishes
+			light
+			NESSA "I shall take it home. Through the front door. Would you tell the front row?"
+			HOP "Somebody is ringing... KABU! His stadium is HOT! Hotter than USUAL! Run!"
+			set hulbury calm
+			black
+			HOP vanishes
+			NESSA vanishes
+			light

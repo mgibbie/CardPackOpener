@@ -1,0 +1,141 @@
+# KABU's stadium, and the League's front door: signing up, the opening of the season, the third badge, and the third giant.
+place Motostoke Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_GALAR_STADIUM_MOTOSTOKE, section MOTOSTOKE STADIUM, music emerald_MUS_B_DOME_LOBBY
+	door @mat -> Motostoke Terrace@stadium-door
+	door @changing-door -> room Changing Room   closed until mine cleared "Locked. A card hangs on the door: KABU IS TRAINING IN MINE NO. 2. PLEASE FETCH HIM IF IT IS URGENT."
+	door @pitch-door -> room Pitch@side-tunnel   closed until hulbury calm "Stewards hold the door. Behind it something is breathing."
+
+	badge FIRE BADGE
+	person KIT staff-f#signing @11,10, faces down, until signed up
+		"Sign up for the GYM CHALLENGE here, please. Letter in the left hand, pen in the right."
+	use lobby(@12,7, @ball-guy, "MOTOSTOKE STADIUM. Balls, sausages, scarves. The scarves are for the match. The sausages are for afterwards.")
+	person man#photo @3,8, faces up
+		"On this wall hang all the CHAMPIONS. That one is LEON. So is that one. And that one, and all of these."
+	person schoolboy#door @22,4, faces up
+		"Behind that door are the stands. I have a ticket! It is for next year."
+	person little_girl#lobby @22,10, faces up
+		before FIRE BADGE: "KABU lost for years and years. Everybody laughed. Then he got up earlier. My mum tells me that every morning."
+		then: "You beat KABU! Did he bow? He always bows! I bow too now. Look!"
+	person old_woman#lobby @7,12, faces right
+		"I sell the programme. The programme says: SOMEBODY WINS. It has never been wrong yet."
+	person KABU kabu#lobby @6,5, faces down, here if hulbury calm and not motostoke calm
+		"The door on the right. It is very large, and it does not want to calm down. I have tried with tea."
+
+	scene A number on the back   once, talk to KIT, if trains open and not signed up
+		KIT "The letter, please. From... LEON? The CHAMPION wrote you a WILD CARD? That has not happened since... No. That has never happened."
+		KIT "Which number would you like on your back? Between 0 and 999."
+		BEDE enters from south to @10,12
+		BEDE "Excuse me. Do take your time. Some of us have a letter from the CHAIRMAN himself."
+		KIT "One after the other, young man."
+		BEDE "BEDE. Remember it. CHAIRMAN ROSE chose me PERSONALLY. LEON writes such letters to anybody he happens to run into."
+		BEDE "He runs into a lot of people."
+		black
+		BEDE vanishes
+		light
+		KIT "...Well. You have your number, and your band goes with it. Do not take it off during the matches."
+		KIT "Tonight all challengers sleep in the BUDEW DROP INN, right next door. Tomorrow we open the season. Good luck!"
+		set signed up
+		black
+		KIT vanishes
+		light
+
+	person MARSHALL staff-m#opening @13,11, faces down, here if inn cleared and not season open
+		"All challengers onto the grass! Number to the back, smile to the front!"
+	scene The opening   once, talk to MARSHALL, if inn cleared and not season open
+		MARSHALL "Ready? It will be loud. It will be VERY loud."
+		black
+		warp to Motostoke Stadium Pitch@ceremony
+
+	room Mission   ground LAYOUT_GALAR_MOTOSTOKE_STADIUM_MISSION, music emerald_MUS_GYM
+		door @start -> room Changing Room@field-door
+		door @finish -> room Pitch@tunnel   closed until DARREN beaten and ELLE beaten and CHAKA beaten "The gate stays shut until all three gym trainers have lost."
+		trainer DARREN gym-m @11,19, faces down, sees 3
+			GROWLITHE, ROLYCOLY
+			meet "Out here everybody wants the same VULPIX! First come, first served!"
+			beaten "The VULPIX is yours. I had already given it a name."
+			talk "KABU says: the grass burns only for those who are in a hurry."
+		trainer ELLE gym-f @25,20, faces left, sees 3
+			SALANDIT, SALAZZLE
+			meet "Five points and you are through. You will get none from me!"
+			beaten "...Five. Very well."
+			talk "I have been here for two years. I know every blade of grass. That one there is called NIGEL."
+		trainer CHAKA gym-m @18,13, faces down, sees 2
+			SALANDIT, SIZZLIPEDE, LITWICK
+			meet "Last stop before KABU! It gets hot from here!"
+			beaten "Hot! Hot! That was my FOOT!"
+			talk "Through the gate up there. And do not say to him that you slept in. He can smell it."
+		sign @catching-board "THE FIRE MISSION. BEAT ALL THREE TRAINERS." "WHAT YOU CATCH ON THE WAY YOU MAY KEEP."
+		wild grass: VULPIX 35, LITWICK 30, SIZZLIPEDE 35, FLAGER 8
+
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_MOTOSTOKE, music emerald_MUS_B_DOME_LOBBY
+		person lass#shoes @11,4, faces up
+			"I tie my shoes. Then I untie them. Then I tie them again. I shall go in when it is right."
+		person youngster#locker @2,3, faces up
+			"The grass in there is up to your chin! And it GLOWS!"
+
+	room Pitch   ground LAYOUT_GALAR_ROOM_PITCH_GALAR_PITCH_MOTOSTOKE, music emerald_MUS_B_DOME
+		scene The opening of the season   once, on enter, if inn cleared and not season open
+			ROSE appears at @16,14
+			NESSA appears at @13,14
+			MILO appears at @14,14
+			OPAL appears at @17,14
+			BEA appears at @18,14
+			GORDIE appears at @19,14
+			RAIHAN appears at @20,14
+			HOP appears at @15,16
+			light
+			ROSE "LADIES AND GENTLEMEN! And everybody up there in the cheap seats! I hear you BEST!"
+			ROSE "I am ROSE, and I declare the season OPEN! Eight leaders! Eight badges! And at the very end, one CHAMPION!"
+			HOP "Seven. I count seven."
+			ROSE "One of them sends his regrets. PIERS. He does not do stadiums. It would not be PIERS otherwise. HA HA!"
+			ROSE "Beside me: MILO, who begins! NESSA! KABU, back there, already warming up! BEA! OPAL! GORDIE! And RAIHAN, who has never yet let anybody past quickly!"
+			RAIHAN "Smile, everybody! That is one for the album!"
+			ROSE "TURFFIELD first! The west road is open! GALAR is looking at you! Now RUN!"
+			HOP "My NUMBER is on a BIG SCREEN, {player}! I have never been so SCARED! It is the BEST day of my LIFE!"
+			set season open
+			black
+			ROSE vanishes
+			NESSA vanishes
+			MILO vanishes
+			OPAL vanishes
+			BEA vanishes
+			GORDIE vanishes
+			RAIHAN vanishes
+			HOP vanishes
+			warp to Motostoke Terrace@stadium-door+0,1
+
+		leader KABU kabu @kabu, faces down, here if mine cleared and not (hulbury calm and not motostoke calm)
+			NINETALES, ARCANINE, CENTISKORCH
+			meet "I am KABU. I came to GALAR from HOENN, and I lost. For years. That is my whole secret." "Whoever trains, wins. Whoever does not give up, trains. Show me your fire, {player}!"
+			beaten "The flame went out, and yet I am warm. That is what a good battle is like."
+			won: "The FIRE BADGE. Many turn back before it. You will never again have to ask whether you are good enough." ; badge ; give TM Will-O-Wisp ; "MILO and NESSA are on their way to the bridge north of the WILD AREA. We always see off the ones who get this far. I shall run there."
+			talk "I run every morning at five. Today I ran at four."
+			rematch daily, team TORKOAL, NINETALES, ARCANINE, SALAZZLE, CENTISKORCH
+				ask "I have changed one thing in my training. Would you like to know what?"
+				beaten "Then I shall change one thing more."
+		person HOP hop#giant @14,14, faces up, here if season open and hulbury calm and not motostoke calm
+			"It is HOT in here!"
+		person KABU kabu#giant @18,14, faces up, here if season open and hulbury calm and not motostoke calm
+			"Quietly. It hears with its feet."
+		person TORKOAL TORKOAL#giant @giant-centiskorch, faces left, here if hulbury calm and not motostoke calm
+			"A hill of iron, with a fire in it. It does not see you."
+		scene The third giant   once, talk to HOP#giant, if hulbury calm and not motostoke calm
+			HOP "A TORKOAL! As big as our HOUSE! The two hairstyles were here, and then they were gone again!"
+			KABU "I have known it for twenty years. It carries coal for the baths. It has never hurt anybody. It is afraid."
+			HOP "Then quickly! Together!"
+			black
+			light
+			cry TORKOAL
+			battle wild TORKOAL, boss, no catching
+				gone: KABU "There. It is breathing more slowly. It is itself again."
+				ran: KABU "Not yet! Catch your breath, and then once more!" ; end for now
+			black
+			TORKOAL vanishes
+			light
+			HOP "In its shell! A crumb of a WISHING STAR! They FED it that!"
+			KABU "Whoever does such a thing has never got up early for a POKéMON."
+			HOP "SONIA has rung. Eleven times! ...{player}, the LABORATORY! They are at the laboratory in WEDGEHURST!"
+			set motostoke calm
+			black
+			HOP vanishes
+			KABU vanishes
+			light
