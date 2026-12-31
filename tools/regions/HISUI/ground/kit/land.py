@@ -73,6 +73,16 @@ class Land(Base):
             x, y = {'left': (0, i), 'right': (s.w - 1, i), 'up': (i, 0), 'down': (i, s.h - 1)}[side]
             if s.g[y][x] not in solid and (x, y) not in taken: done.append((x, y)); stamps.append(st(what, x, y))
         return done
+    def pool(s, land='o', c='O'):
+        """pools c: only what is part of a block of 2x2 stays, and every pool keeps its land on all sides"""
+        ok = {(x + i, y + k) for y in range(s.h - 1) for x in range(s.w - 1) if all(s.g[y + b][x + a] == c for a in (0, 1) for b in (0, 1)) for i in (0, 1) for k in (0, 1)}
+        for y in range(s.h):
+            for x in range(s.w):
+                if s.g[y][x] == c and (x, y) not in ok: s.g[y][x] = land
+        for x, y in ok:
+            for i in (-1, 0, 1):
+                for k in (-1, 0, 1):
+                    if s.cells(x + i, y + k) and s.g[y + k][x + i] != c: s.g[y + k][x + i] = land
     def show(s):
         print('    ' + ''.join(str(x // 10) if x % 10 == 0 else ' ' for x in range(s.w)))
         for y, q in enumerate(s.g): print('%3d %s' % (y, ''.join(q)))
@@ -107,7 +117,7 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
             n = M.h if side in ('left', 'right') else M.w; open_ = [(e['from'], e['to']) for e in ex if e['side'] == side] + [(r['from'], r['to']) for r in a.get('rivers', []) if r['side'] == side]
             for i in range(n):
                 x, y = {'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[side]
-                if any(p <= i <= q for p, q in open_) or (x, y) in cover or M.g[y][x] in 'TWnCRKpwVHI': continue
+                if any(p <= i <= q for p, q in open_) or (x, y) in cover or M.g[y][x] in 'TWnCRKpwVHI' + crowns: continue
                 dx, dy = {'left': (1, 1), 'right': (-1, 1), 'up': (1, 1), 'down': (1, -1)}[side]
                 four = [(x, y), (x + dx, y), (x, y + dy), (x + dx, y + dy)]
                 near = {(p[0], p[1]) for g in (people, items, hidden, signs) for p in g} | {tuple(v) for v in (marks or {}).values()}

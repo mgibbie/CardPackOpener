@@ -13,6 +13,7 @@
   "emerald secondary gTileset_HisuiHeights": {"tiles":512,"0x02":"3-4","0x10":"30-49","0x13":"216-231","0x38":"120-121","0x39":"118-119","0x3B":"113-117 210","0x69":"274 280 297 352 420 480"},
   "emerald secondary gTileset_HisuiHighheath": {"tiles":512,"0x02":"3-4 172-199","0x10":"30-49","0x38":"120-121","0x39":"118-119","0x3B":"113-117"},
   "emerald secondary gTileset_HisuiHive": {"tiles":246,"0x65":"105-107","0x69":"112 118"},
+  "emerald secondary gTileset_HisuiMirebog": {"tiles":512,"0x02":"3-4","0x06":"134-175","0x10":"30-49 196-214","0x38":"120-121","0x39":"118-119","0x3B":"113-117"},
   "emerald secondary gTileset_HisuiMirelands": {"tiles":512,"0x02":"3-4 155-158","0x06":"159-178","0x10":"30-49 179-197","0x38":"120-121","0x39":"118-119","0x3B":"113-117","0x69":"338 460"},
   "emerald secondary gTileset_HisuiRooms": {"tiles":263,"0x65":"61-62"},
   "emerald secondary gTileset_HisuiRuinRoom": {"tiles":280,"0x65":"49-51","0x69":"56 210"},
