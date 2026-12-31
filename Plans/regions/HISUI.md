@@ -167,7 +167,7 @@ PC (only the PC writes here):
 - 2026-12-31, after wave 2: `HisuiHorseshoePlains`, `HisuiGruelingGrove` and `HisuiWornBridge` are drawn, with the edges as in the tables above. What each neighbour sees there, tile by tile, stands in `work/borders_next.md` in the hand-off, under W7 and W9.
 
 MAC (only the MAC writes here):
-- nothing yet
+- 2026-12-31: `kit/land.py`, a painter on top of `kit/draw.py`: ragged patches, rivers, roads and slid woods; `finish()` takes size, sheet and exits from the atlas, clears the grass under stamps, shuts the edge outside the ways and names the spots and doors that are missing.
 
 ## How to draw Hisui
 

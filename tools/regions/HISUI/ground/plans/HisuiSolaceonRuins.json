@@ -1,0 +1,94 @@
+{
+ "name": "HisuiSolaceonRuins",
+ "about": "SOLACEON RUINS: a ramp climbs to a small white square with one arch and a broken column that hangs in the air; below it a shaft goes down into the dark",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiRuins"],
+ "shelves": [
+  [[2, 0], [2, 7], [3, 7], [3, 11], [13, 11], [13, 10], [15, 10], [15, 4], [16, 4], [16, 0]],
+  [[2, 0], [2, 6], [3, 6], [3, 10], [13, 10], [13, 9], [15, 9], [15, 4], [16, 4], [16, 0]],
+  [[0, 0], [0, 3], [5, 3], [5, 2], [13, 2], [13, 3], [21, 3], [21, 0]],
+  [[0, 0], [0, 2], [5, 2], [5, 1], [13, 1], [13, 2], [21, 2], [21, 0]]
+ ],
+ "stamps": [
+  {"what": "white arch", "x": 7, "y": 3},
+  {"what": "column that hangs in the air", "x": 12, "y": 4},
+  {"what": "broken column", "x": 5, "y": 5},
+  {"what": "old column", "x": 13, "y": 6},
+  {"what": "broken column", "x": 4, "y": 8},
+  {"what": "fallen piece of an arch", "x": 4, "y": 24},
+  {"what": "steps down into the dark", "x": 15, "y": 14, "name": "shaft-mouth"},
+  {"what": "slanted pillar", "x": 2, "y": 16},
+  {"what": "fallen column", "x": 5, "y": 18},
+  {"what": "water ore", "x": 3, "y": 22},
+  {"what": "thunder ore", "x": 18, "y": 19},
+  {"what": "boulder", "x": 13, "y": 17},
+  {"what": "small boulder", "x": 6, "y": 16},
+  {"what": "small boulder", "x": 14, "y": 21},
+  {"what": "small boulder", "x": 12, "y": 25},
+  {"what": "small boulder", "x": 19, "y": 12},
+  {"what": "small boulder", "x": 0, "y": 20},
+  {"what": "small boulder", "x": 0, "y": 21},
+  {"what": "small boulder", "x": 0, "y": 24},
+  {"what": "small boulder", "x": 0, "y": 25},
+  {"what": "small boulder", "x": 21, "y": 0},
+  {"what": "small boulder", "x": 21, "y": 1},
+  {"what": "small boulder", "x": 21, "y": 16},
+  {"what": "small boulder", "x": 21, "y": 17},
+  {"what": "small boulder", "x": 21, "y": 22},
+  {"what": "small boulder", "x": 21, "y": 23},
+  {"what": "small boulder", "x": 21, "y": 26},
+  {"what": "small boulder", "x": 21, "y": 27},
+  {"what": "small boulder", "x": 16, "y": 0}
+ ],
+ "exits": [
+  {"side": "left", "from": 10, "to": 15},
+  {"side": "right", "from": 4, "to": 11},
+  {"side": "down", "from": 6, "to": 15}
+ ],
+ "people": [
+  {"x": 13, "y": 15, "who": "EXPERT_F", "faces": "left"},
+  {"x": 6, "y": 9, "who": "GENTLEMAN", "faces": "down"}
+ ],
+ "items": [
+  {"x": 5, "y": 20, "item": "REVIVE"}
+ ],
+ "hidden": [
+  {"x": 6, "y": 8, "item": "NUGGET"}
+ ],
+ "marks": {"volo-battle": [9, 8], "calaba": [13, 15], "hanging-column": [12, 8], "wisp-1": [16, 22], "item-water-stone": [4, 24], "item-thunder-stone": [18, 21], "paras": [6, 24], "rhyhorn": [16, 19], "gastly": [7, 20]},
+ "reasons": [
+  {"what": "open share", "why": "a small open square and the meadow under it"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTT.TTTT.",
+  "TTTTTTTTTTTTTTTT.TTTT.",
+  "TT..................TT",
+  "TT......uuu.........TT",
+  "TT...uu#####uu........",
+  "TT...u#######u........",
+  "TT...u#######uuu....dd",
+  "TT...u#######uuu..dddd",
+  "TT...uu#####uuuu..dddd",
+  "TT..uuuu###uuuuu.ddd..",
+  ".....uuuSSSuuuudddd...",
+  "........SSS...dddd....",
+  "dd..........dddd.f..TT",
+  "ddd........dddd.....TT",
+  "dddddddddddddd......TT",
+  ".ddddddddddd........TT",
+  "TT.dddddddd.f......TT.",
+  "TT......dddd....,,,TT.",
+  "TT.......ddd...,,,..TT",
+  "TT.......ddd..,,,,..TT",
+  ".TTff.....ddd..,,,..TT",
+  ".TT..f....ddd...,,,.TT",
+  "TT....,,,.dddd.....TT.",
+  "TT...,,,,..ddd.....TT.",
+  ".TT....,,.ddd.....TTTT",
+  ".TT....,..dd......TTTT",
+  "TTTT.,,..ddd.....TTTT.",
+  "TTTT.....ddd.....TTTT.",
+  "TTTTTT...ddd....TTTTTT",
+  "TTTTTT...ddd....TTTTTT"
+ ]
+}
