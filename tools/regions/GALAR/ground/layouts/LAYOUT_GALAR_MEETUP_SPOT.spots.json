@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_MEETUP_SPOT","spots":{"camp-gear":[6,11],"sonia":[19,14],"hop":[20,14],"league-man":[21,14],"wooloo-1":[6,19],"wooloo-2":[9,19],"wooloo-3":[11,19],"wooloo-4":[14,19],"wooloo-5":[18,19],"square-board":[13,13],"way-post":[16,3]},"doors":{"station-door":{"at":[[21,11]],"from":"up"}},"areas":{},"edges":{"north":{"from":9,"to":24}}}

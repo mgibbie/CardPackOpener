@@ -1,0 +1,106 @@
+{
+ "name": "GalarMotostoke_Canal",
+ "about": "MOTOSTOKE, the docks: containers stacked like a maze along a black canal, a crane, an iron bridge",
+ "kind": "city",
+ "sheet": [
+  "hoenn",
+  "GalarMillCanal"
+ ],
+ "plan": [
+  "bbbbbbbbbbbbbb###bbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbb###bbBBBBBBBBBBB",
+  "bbbbbbbbbbBBBSSSSSBBBBBBBBBBBB",
+  "bbbbbbbbbbBBBSSSSSBrrrrrrrrrBB",
+  "BBBBBBBBBBBBBSSSSSBrrrrrrrrrBB",
+  "BBBBBBBBBBBBBSSSSSBrrrrrrrrrBB",
+  "BBBBBBBBBBBBBSSSSSBrrrrrrrrrBB",
+  "bbrrrrrrrrrrrr###rrrrrrrrrrrbb",
+  "bbrrrrrrrrrrr####rrrrrrr....bb",
+  "bbrrrrrrrrrrr####rrrrrrr....bb",
+  "bbrr#############rrrrrrr..TTbb",
+  "bb#rrrrrrrrrrr###rppppprffTTbb",
+  "bb#rrrrrrrrrrr###rppppprrrrrbb",
+  "bb#rrrrrrrrrrr##rrppppprrrrrbb",
+  "bb#rrrrrrr##rr##rrppppprrrrrbb",
+  "bbrrrrrrrr##rr##rrppppprrrrrbb",
+  "bbrrrrrrrr##rr##rrppppprrrrrbb",
+  "bbrrrrrrrr##rr##rrppppprrrrrbb",
+  "bbr#############rrppppprrrrrbb",
+  "bbrrrrrrrrrrrr##rrppppprrrrrbb",
+  "bbrrrrrrrrrrrr##rrppppp###rrbb",
+  "bbrrrrrrrrrrrr####ppppp###..bb",
+  "bbrrrrrrrrrrrr####ppppp###..bb",
+  "bbrrrrrrrrrrrrrrrrpppppr##TTbb",
+  "bb,,##rrrrrrrrrrrrpppppr##TTbb",
+  "bb,,##pppppprrpppppppppr##..bb",
+  "bb..##pppppppppppppppppr##ffbb",
+  "bb..##pppppppppppppppppr##ffbb",
+  "bbrr##pppppppppppppppppr##..bb",
+  "bbrr##rrrrrrpppppppppppr##TTbb",
+  "bbrr#######rpppppppppppr##TTbb",
+  "bbrr######rrrrrrrrrrrrr###..bb",
+  "bbrr######################bbbb",
+  "bbbbbbbbbbbrrrrrrrrrrrbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "crane", "x": 14, "y": 12},
+  {"what": "mill on brick", "x": 20, "y": 3},
+  {"what": "chimney on brick", "x": 26, "y": 12},
+  {"what": "iron bridge", "x": 18, "y": 20},
+  {"what": "bench on brick", "x": 24, "y": 17},
+  {"what": "letter box on brick", "x": 18, "y": 7},
+  {"what": "street lamp on brick", "x": 17, "y": 7},
+  {"what": "street lamp on brick", "x": 23, "y": 29},
+  {"what": "street lamp on brick", "x": 7, "y": 29},
+  {"what": "red container on brick", "x": 2, "y": 7},
+  {"what": "blue container on brick", "x": 8, "y": 7},
+  {"what": "green container on brick", "x": 3, "y": 11},
+  {"what": "red container on brick", "x": 6, "y": 11},
+  {"what": "blue container, short on brick", "x": 11, "y": 11},
+  {"what": "blue container on brick", "x": 2, "y": 15},
+  {"what": "blue container, short on brick", "x": 7, "y": 15},
+  {"what": "green container on brick", "x": 11, "y": 15},
+  {"what": "red container on brick", "x": 3, "y": 19},
+  {"what": "blue container on brick", "x": 9, "y": 19},
+  {"what": "crates on brick", "x": 11, "y": 22},
+  {"what": "red container on brick", "x": 11, "y": 31},
+  {"what": "green container on brick", "x": 16, "y": 31},
+  {"what": "crates on brick", "x": 20, "y": 32},
+  {"what": "crates on brick", "x": 2, "y": 31},
+  {"what": "crates on brick", "x": 24, "y": 13},
+  {"what": "bollard on brick", "x": 15, "y": 23},
+  {"what": "bollard on brick", "x": 16, "y": 11},
+  {"what": "bollard on brick", "x": 24, "y": 26},
+  {"what": "bollard on brick", "x": 8, "y": 23},
+  {"what": "bollard on brick", "x": 4, "y": 27}
+ ],
+ "signs": [
+  {"x": 13, "y": 7, "board": "sign", "name": "docks-sign"}
+ ],
+ "people": [
+  {"x": 16, "y": 10, "who": "SINNOH_WORKER", "faces": "left"},
+  {"x": 8, "y": 18, "who": "SINNOH_WORKER", "faces": "right"},
+  {"x": 16, "y": 23, "who": "FISHERMAN", "faces": "right"},
+  {"x": 25, "y": 19, "who": "OLD_MAN", "faces": "left"},
+  {"x": 3, "y": 10, "who": "YOUNGSTER", "faces": "left"},
+  {"x": 23, "y": 32, "who": "SAILOR", "faces": "up"},
+  {"x": 25, "y": 27, "who": "WOMAN_3", "faces": "left"}
+ ],
+ "items": [
+  {"x": 8, "y": 14, "item": "SILK_SCARF"},
+  {"x": 2, "y": 27, "item": "BLACK_GLASSES"}
+ ],
+ "hidden": [
+  {"x": 4, "y": 14, "item": "X_ACCURACY"},
+  {"x": 25, "y": 18, "item": "POKE_DOLL"}
+ ],
+ "marks": {"steel-beam-tutor": [5, 31], "fly-landing": [15, 9], "item-tm02-pay-day": [24, 25]},
+ "moves": [
+  "surf"
+ ],
+ "exits": [
+  {"side": "up", "from": 14, "to": 16}
+ ]
+}

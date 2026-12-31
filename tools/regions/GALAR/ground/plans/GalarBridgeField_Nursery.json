@@ -1,0 +1,45 @@
+{
+ "name": "GalarBridgeField_Nursery",
+ "about": "BRIDGE FIELD, the second POKéMON NURSERY: the eggs stand behind the counter by the W wall, the play mat lies in the middle of the floor, and the rocking PONYTA has a blue carpet to itself",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarPlayroom",
+  "Building"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCC",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccuuuuu",
+  "ccccccccccuuuuu",
+  "ccccccccccuuuuu",
+  "ccccccccccuuuuu"
+ ],
+ "stamps": [
+  {"what": "shelf of eggs", "x": 0, "y": 0},
+  {"what": "round window", "x": 5, "y": 0},
+  {"what": "round window", "x": 9, "y": 0},
+  {"what": "rack of toys", "x": 12, "y": 0},
+  {"what": "counter", "x": 0, "y": 4},
+  {"what": "play mat", "x": 6, "y": 4},
+  {"what": "pen of balls", "x": 10, "y": 4},
+  {"what": "slide", "x": 0, "y": 7},
+  {"what": "rocking PONYTA on blue carpet", "x": 12, "y": 8},
+  {"what": "ball", "x": 9, "y": 9},
+  {"what": "blocks", "x": 4, "y": 8},
+  {"what": "mat", "x": 7, "y": 10, "name": "mat"}
+ ],
+ "people": [
+  {"x": 7, "y": 6, "who": "LITTLE_GIRL", "faces": "down"},
+  {"x": 11, "y": 8, "who": "LITTLE_BOY", "faces": "right"}
+ ],
+ "marks": {
+  "counter": [1, 6],
+  "nursery-woman": [1, 4]
+ }
+}

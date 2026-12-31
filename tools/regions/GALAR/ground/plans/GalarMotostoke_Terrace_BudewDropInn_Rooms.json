@@ -1,0 +1,56 @@
+{
+ "name": "GalarMotostoke_Terrace_BudewDropInn_Rooms",
+ "about": "Upstairs in the BUDEW DROP INN: two corridors with a green carpet, and behind each numbered door a challenger",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosHotel",
+  "Building"
+ ],
+ "plan": [
+  "YYYYYYYYYYYYYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYYYYYYYYYYYYY",
+  "cccccccccccccccccccccccccc",
+  "cooooooooooooooooooooooooc",
+  "cooooooooooooooooooooooooc",
+  "cccJJJJJJJJooooJJJJJJJJccc",
+  "cccYYYYYYYYooooYYYYYYYYccc",
+  "cccYYYYYYYYooooYYYYYYYYccc",
+  "cccccccccccooooccccccccccc",
+  "cooooooooooooooooooooooooc",
+  "cooooooooooooooooooooooooc",
+  "cccccccccccccccccccccccccc"
+ ],
+ "stamps": [
+  {"what": "plain room door, open", "x": 1, "y": 0, "name": "far-left-room"},
+  {"what": "window with curtains", "x": 5, "y": 0},
+  {"what": "plain room door", "x": 8, "y": 0, "name": "door-2"},
+  {"what": "plain room door", "x": 12, "y": 0, "name": "door-3"},
+  {"what": "picture", "x": 15, "y": 0},
+  {"what": "plain room door", "x": 18, "y": 0, "name": "door-4"},
+  {"what": "stairs down", "x": 22, "y": 0, "name": "mat"},
+  {"what": "plain room door", "x": 4, "y": 6, "name": "door-5"},
+  {"what": "plain room door", "x": 8, "y": 6, "name": "door-6"},
+  {"what": "plain room door", "x": 16, "y": 6, "name": "door-7"},
+  {"what": "plain room door", "x": 20, "y": 6, "name": "door-8"},
+  {"what": "plant by the wall on plain", "x": 16, "y": 1},
+  {"what": "plant on plain", "x": 0, "y": 10},
+  {"what": "plant on plain", "x": 25, "y": 10},
+  {"what": "luggage", "x": 1, "y": 6},
+  {"what": "cleaning cart on plain", "x": 23, "y": 6},
+  {"what": "plant by the wall on plain", "x": 3, "y": 1},
+  {"what": "picture", "x": 10, "y": 0},
+  {"what": "picture", "x": 6, "y": 6},
+  {"what": "picture", "x": 18, "y": 6},
+  {"what": "plant by the wall on plain", "x": 10, "y": 7},
+  {"what": "plant by the wall on plain", "x": 15, "y": 7}
+ ],
+ "people": [
+  {"x": 9, "y": 3, "who": "CAMPER", "faces": "up"},
+  {"x": 13, "y": 6, "who": "GIRL_1", "faces": "right"},
+  {"x": 17, "y": 9, "who": "YOUNGSTER", "faces": "up"},
+  {"x": 4, "y": 9, "who": "SCHOOL_KID_M", "faces": "right"},
+  {"x": 21, "y": 8, "who": "BEAUTY", "faces": "down"}
+ ],
+ "marks": {"hop": [12, 3], "before-the-far-left-room": [1, 3]}
+}

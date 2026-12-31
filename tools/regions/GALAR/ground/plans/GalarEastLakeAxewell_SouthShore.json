@@ -1,0 +1,101 @@
+{
+ "name": "GalarEastLakeAxewell_SouthShore",
+ "about": "EAST LAKE AXEWELL, the south-east shore: a strip of beach and a steep green bank bent round the water, a great tree on its nose, and the island of the lake right before you",
+ "kind": "wild place",
+ "sheet": ["hoenn", "GalarLakeland"],
+ "shelves": [
+  {"points": [[28, 6], [28, 8], [27, 8], [27, 9], [21, 9], [21, 10], [17, 10], [17, 12], [15, 12], [15, 15], [14, 15], [14, 18], [13, 18], [13, 20], [11, 20], [11, 23], [10, 23], [10, 27], [17, 27], [17, 26], [21, 26], [21, 25], [24, 25], [24, 24], [28, 24], [28, 23], [33, 23], [33, 6]], "narrow": true},
+  {"points": [[26, 11], [26, 12], [23, 12], [23, 14], [20, 14], [20, 16], [19, 16], [19, 19], [20, 19], [20, 20], [23, 20], [23, 19], [24, 19], [24, 18], [33, 18], [33, 11]], "narrow": true}
+ ],
+ "like": "Route119",
+ "moves": [
+  "surf"
+ ],
+ "plan": [
+  "TT............,,,,................",
+  "TT..YYYY.....,,,,,,,..TTTTTTTTTTTT",
+  "TT..YY.YYYY....,,,,,TTTTTTTTTTTTTT",
+  "TT....YYY.........,,TT..TTTTTTTTTT",
+  "ppppp.........TTTT..,,,,TTTTTTTTTT",
+  "ppppppp.......TTTT.,..,,,.........",
+  "pppppppp.....TTTTTT,TT,,,.........",
+  "ppppppppp....TTTTTT.TT,,,,........",
+  "ppppppppp.....TT.......,,,....TTTT",
+  "pppppppppp....TT..............TTTT",
+  "pppppppppp........................",
+  "pppppppppp........................",
+  "pppppppppp........TT..............",
+  "ppppppppppp.......TT.....YYY......",
+  "ppppppppppp......TT.........TTTTTT",
+  "ppppppppppp.....,TT..YY.....TTTTTT",
+  "ppppppppp~~b....,,,..YY.....TTTTTT",
+  "ppppppppp~~b....,,....YY....TTTTTT",
+  "pppppppp~~bb...,,,................",
+  "ppppppp~~bbb.....,,...............",
+  "ppppppp~~bbb....,,,,.SS..TTTT.TTTT",
+  "pppppp~~bbb......,,,,,,..TTTT.TTTT",
+  "ppppp~~bbbb......,,,,,,.TT........",
+  "pppp~~bbbb.......,..,,..TT........",
+  "ppp~~bbb..........TT..............",
+  "ppp...............TT..............",
+  "................................TT",
+  "...TT.......SS...........,,,,,..TT",
+  "TT.TT.TTTT,,,.......TTTT..,,,,,.TT",
+  "TTTT..TTTT.,,,......TTTT..,,,,,,TT",
+  "TTTT..,TTTT,,........TTTT.,,,,..TT",
+  "TTTT..,TTTT,,........TTTT.,,,,..TT",
+  "TTTT..,,,,,,,.....V...TT...,,,,.TT",
+  "TT....,,,,,....VVVV.V.TT....,,..TT",
+  "TT............VVV.VVV.TT..........",
+  "TT..............VVV...TT.........."
+ ],
+ "stamps": [
+  {"what": "lone tree", "x": 13, "y": 21},
+  {"what": "den", "x": 24, "y": 14},
+  {"what": "den", "x": 15, "y": 30},
+  {"what": "round bush", "x": 0, "y": 26},
+  {"what": "round bush", "x": 9, "y": 6},
+  {"what": "round bush", "x": 11, "y": 10},
+  {"what": "round bush", "x": 11, "y": 12},
+  {"what": "round bush", "x": 13, "y": 28},
+  {"what": "round bush", "x": 19, "y": 28},
+  {"what": "round bush", "x": 3, "y": 25},
+  {"what": "round bush", "x": 12, "y": 16},
+  {"what": "reeds", "x": 3, "y": 5},
+  {"what": "reeds", "x": 4, "y": 6},
+  {"what": "reeds", "x": 5, "y": 6},
+  {"what": "reeds", "x": 6, "y": 7},
+  {"what": "reeds", "x": 7, "y": 8},
+  {"what": "reeds", "x": 8, "y": 10},
+  {"what": "reeds", "x": 8, "y": 11},
+  {"what": "reeds", "x": 8, "y": 12},
+  {"what": "reeds", "x": 9, "y": 14},
+  {"what": "reeds", "x": 8, "y": 14},
+  {"what": "reeds", "x": 7, "y": 9},
+  {"what": "lily pads", "x": 2, "y": 8},
+  {"what": "lily pads", "x": 5, "y": 9},
+  {"what": "lily pads", "x": 4, "y": 12},
+  {"what": "lily pads", "x": 6, "y": 14},
+  {"what": "lily pads", "x": 3, "y": 17},
+  {"what": "lily pads", "x": 1, "y": 14}
+ ],
+ "exits": [
+  {"side": "down", "from": 2, "to": 21},
+  {"side": "up", "from": 2, "to": 21},
+  {"side": "left", "from": 4, "to": 25},
+  {"side": "down", "from": 25, "to": 32}
+ ],
+ "people": [
+  {"x": 12, "y": 14, "who": "OLD_MAN_1", "faces": "left"}
+ ],
+ "reasons": [
+  {"what": "walk with nothing new", "why": "the lake with its island stands beside the walk all the way: that view is what the shore is for"},
+  {"what": "screens with nobody, door, sign or item", "why": "a bank with two dens, a way and a view: GALAR names no find here"}
+ ],
+ "marks": {
+  "den-1": [25, 17],
+  "den-2": [16, 33],
+  "swimmer-1": [3, 10],
+  "swimmer-2": [5, 17]
+ }
+}

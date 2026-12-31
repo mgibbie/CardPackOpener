@@ -1,0 +1,153 @@
+{
+ "name": "GalarRoute2",
+ "about": "ROUTE 2: a dirt road that climbs three terraces between grass and conifers of three colours to the house of a professor above a dark lake",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "GalarLakeside"
+ ],
+ "lowest": 9,
+ "moves": [
+  "surf"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [54, 0],
+   [54, 8],
+   [52, 8],
+   [52, 17],
+   [50, 17],
+   [50, 22],
+   [38, 22],
+   [38, 21],
+   [28, 21],
+   [28, 20],
+   [20, 20],
+   [20, 16],
+   [9, 16],
+   [9, 18],
+   [0, 18]
+  ],
+  [
+   [13, 0],
+   [49, 0],
+   [49, 11],
+   [46, 11],
+   [46, 13],
+   [32, 13],
+   [32, 7],
+   [25, 7],
+   [25, 6],
+   [13, 6]
+  ]
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT................TT..........................TTTT",
+  "TTTTTTTTTTTT.......,,,,,,,..TT...............f....f.....TTTT",
+  "TTTTTTTT............,,,,,,,,,................f............TT",
+  "TTTTTTTT.............,,,,,,.....................,.........TT",
+  "TTTTTT.........SS.............................,,,...ff....TT",
+  "TTTTTT............,,,,,,......................,,,....f....TT",
+  "TTTT...ff..........,,,,,,,,,,,................,,,.......ff..",
+  "TTTT......TT.....dddddd.,,,,,,TT.f..hh........,,,........fTT",
+  "TTTTTT..TTTT..ddddddddddd.,,,,TT.......dd.....,,,.......ppTT",
+  "TTTTTT..TT...dddddddddddddd.,,,,..ddddddddddd..........ppp..",
+  "TTTT.,,,,....dddd.......ddddd.,,.ddddddddddd.......f...ppppp",
+  "TTTT,,,,,,...dddd...TT...ddddd....SSS..............f..pppppp",
+  "TTTT.,,,,,TT..dddd..TT.TT.ddddd...ddd..,,,,,,,,,.....ppppppp",
+  "TTTT......TT...ddd.....TT..dddddd.ddd..,,,,,,,,,,,...ppppppp",
+  "TTTTTTTT.......SSS..........ddddddddddd..,,,,,,,,,,...pppppp",
+  "TTTTTTTT.......ddd....,,,,,,..ddddddddddddddd.,,,,....pppppp",
+  "...............ddd...,,,,,,,,.....dddd....dddd.,,,.f.ppppppp",
+  "..............dddd.....,,,,,,,........TTTT.ddd..TT..pppppppp",
+  "TTTT....TTTT..ddddd...................TTTT.ddd..TT..pppppppp",
+  "TTTT....TTTT.dddddd........................ddd......pppppppp",
+  "TTTTTT.....dddddddd...,,,,,................SSS.......ppppppp",
+  "TTTTTT....dddddddd..,,,,,,,,.....,,,,.ff...ddd.......ppppppp",
+  "TTTT,,....ddddddd..,,,,,,,,,,...,,,,..ffTT.dddd......ppppp..",
+  "TTTT,,,,,.ddddd.....,,,,,,,,,,..,,,,....TTdddddd.....ppppp..",
+  "TTTT,,,,..dddd.......,,,,.TT.....,,...TTTTdddddd.....pppppTT",
+  "TTTT......ddd.f...........TT..........TTTT..ddd.....ppppppTT",
+  "TTTTTTTT..%%%.ff....TT..TTTTTTTT..TT..TTTTTT...ppppppppp..TT",
+  "TTTTTTTT..###.......TT..TTTTTTTT..TT..TTTTTT..pppppppppp..TT",
+  "TTTTTTTTTT###...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..........TTTT",
+  "TTTTTTTTTT###...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..........TTTT",
+  "TTTTTTTTTT###TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT###TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "the professor's house", "door": [39, 9], "name": "magnolias-house-door"},
+  {"what": "boathouse", "x": 48, "y": 23},
+  {"what": "notice board", "x": 18, "y": 18},
+  {"what": "signpost", "x": 13, "y": 26},
+  {"what": "green conifer", "x": 36, "y": 2},
+  {"what": "green conifer", "x": 6, "y": 21},
+  {"what": "green conifer", "x": 30, "y": 23},
+  {"what": "rust conifer", "x": 34, "y": 3},
+  {"what": "rust conifer", "x": 55, "y": 4},
+  {"what": "rust conifer", "x": 36, "y": 24},
+  {"what": "blue conifer", "x": 46, "y": 2},
+  {"what": "blue conifer", "x": 9, "y": 4},
+  {"what": "blue conifer", "x": 18, "y": 12},
+  {"what": "birch", "x": 50, "y": 10},
+  {"what": "birch", "x": 47, "y": 19},
+  {"what": "birch", "x": 9, "y": 23},
+  {"what": "birch", "x": 30, "y": 18},
+  {"what": "reeds", "x": 57, "y": 14},
+  {"what": "reeds", "x": 58, "y": 14},
+  {"what": "reeds", "x": 53, "y": 20},
+  {"what": "reeds", "x": 56, "y": 20},
+  {"what": "reeds", "x": 57, "y": 20},
+  {"what": "reeds", "x": 55, "y": 26},
+  {"what": "lily pads", "x": 56, "y": 17},
+  {"what": "lily pads", "x": 58, "y": 18},
+  {"what": "lily pads", "x": 54, "y": 24},
+  {"what": "lily pads", "x": 53, "y": 28},
+  {"what": "round bush", "x": 53, "y": 2},
+  {"what": "round bush", "x": 59, "y": 24},
+  {"what": "round bush", "x": 33, "y": 28},
+  {"what": "round bush", "x": 53, "y": 11},
+  {"what": "round bush", "x": 8, "y": 22},
+  {"what": "rowing boat", "x": 53, "y": 27},
+  {"what": "round bush", "x": 59, "y": 25},
+  {"what": "round bush", "x": 59, "y": 11},
+  {"what": "round bush", "x": 59, "y": 8}
+ ],
+ "exits": [
+  {"side": "down", "from": 10, "to": 12},
+  {"side": "right", "from": 12, "to": 23}
+ ],
+ "signs": [
+  {"x": 19, "y": 19, "name": "route-board"},
+  {"x": 13, "y": 27, "name": "town-post"},
+  {"x": 33, "y": 10, "name": "professors-sign", "board": "sign"}
+ ],
+ "items": [
+  {"x": 18, "y": 4, "item": "POTION"},
+  {"x": 27, "y": 3, "item": "POTION"},
+  {"x": 51, "y": 4, "item": "POKE_BALL"},
+  {"x": 52, "y": 7, "item": "POKE_BALL"},
+  {"x": 48, "y": 12, "item": "POKE_BALL"},
+  {"x": 47, "y": 7, "item": "REPEL"},
+  {"x": 34, "y": 9, "item": "GREAT_BALL"}
+ ],
+ "hidden": [
+  {"x": 37, "y": 9, "item": "FRESH_WATER"}
+ ],
+ "marks": {
+  "item-tm57-payback": [41, 2],
+  "strong-chewtle": [52, 24],
+  "strong-yamper": [34, 24],
+  "leon": [38, 11],
+  "magnolia": [39, 10]
+ },
+ "trainers": [
+  {"x": 18, "y": 24, "who": "YOUNGSTER", "faces": "left", "sees": 4},
+  {"x": 23, "y": 9, "who": "LASS", "faces": "down", "sees": 3},
+  {"x": 33, "y": 18, "who": "YOUNGSTER", "faces": "up", "sees": 3},
+  {"x": 37, "y": 11, "who": "BOY_1", "faces": "left", "sees": 3}
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "name": "GalarTowerSummit",
+ "about": "TOWER SUMMIT in the storm: a small turret on a bastion of its own lets you out by the lift, and past it the great round roof opens under the eye of a red storm; its parapet is broken towards the storm, the stones lie where they fell, and a paler round in the middle is where ETERNATUS comes down",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarSummit",
+  "Building"
+ ],
+ "plan": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSPPPPPPPPSSSSSSSS",
+  "SSSSSSSSSSSSPPP,,,,,,PPPSSSSSS",
+  "SSSSSSSSSSPPP,,,,,,,,,,PPPSSSS",
+  "SSSSSSSSSPP,,,,,,,,,,,,,,PPSSS",
+  "SSSSSSSSSP,,,,,oooooo,,,,,PSSS",
+  "SPPPPPPPPP,,,oooooooooo,,,PPSS",
+  "SP,,,,,,,,,,oooooooooooo,,,PSS",
+  "SP,,,,,,,,,,oooooooooooo,,,PSS",
+  "SP,,,,,,,,,,oooooooooooo,,,PSS",
+  "SP,,,,,,,,,,oooooooooooo,,,PSS",
+  "SP,,,,,,,,,,,oooooooooo,,,PPSS",
+  "SPPPPPPPPP,,,,,oooooo,,,,,PTSS",
+  "STTTTTTTTPP,,,,,,,,,,,,,,PPTSS",
+  "STTTTTTTTTPPP,,,,,,,,,,PPPTTSS",
+  "STTTTTTTTTTTPPP,,,,,,PPPTTTTSS",
+  "STTTTTTTTTTTTTPPPPPPPPTTTTTTSS",
+  "STTTTTTTTTTTTTTTTTTTTTTTTTTTSS",
+  "STTTTTTTTTTTTTTTTTTTTTTTTTTTSS"
+ ],
+ "stamps": [
+  {
+   "what": "eye of the storm",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "lightning",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "what": "lightning",
+   "x": 28,
+   "y": 4
+  },
+  {
+   "what": "lightning",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "lift turret",
+   "x": 2,
+   "y": 14,
+   "name": "lift"
+  },
+  {
+   "what": "broken parapet",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "what": "fallen stones",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "what": "fallen stones",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "what": "fallen stones",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "what": "crack on round",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "what": "crack",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "what": "crack",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "what": "crack",
+   "x": 21,
+   "y": 22
+  },
+  {
+   "what": "lightning rod",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "what": "lightning rod",
+   "x": 8,
+   "y": 18
+  }
+ ],
+ "marks": {
+  "eternatus": [
+   18,
+   16
+  ],
+  "storm-foot": [
+   18,
+   20
+  ],
+  "leon": [
+   14,
+   20
+  ],
+  "hop": [
+   16,
+   21
+  ],
+  "sordward": [
+   17,
+   16
+  ],
+  "shielbert": [
+   19,
+   16
+  ],
+  "wolf": [
+   18,
+   17
+  ],
+  "piers": [
+   11,
+   18
+  ],
+  "marnie": [
+   11,
+   19
+  ]
+ },
+ "areas": {
+  "storm": [
+   13,
+   15,
+   22,
+   20
+  ]
+ },
+ "exits": []
+}

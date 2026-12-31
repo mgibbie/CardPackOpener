@@ -1,0 +1,360 @@
+{
+ "name": "GalarMineNo2",
+ "about": "GALAR MINE NO. 2: a wet, dark blue mine round a black lake that crystals light from below; planks cross it. A pool too deep to wade in the far right, an old face one level up in the W, rails from the way out to the last working face",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "GalarCavewet"
+ ],
+ "like": "GraniteCave_B1F",
+ "moves": [
+  "surf"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCC.......CCCCCCCCCCCCCCCCCCCCCCCCCCC.......CCCCCCCCCCCCC",
+  "CCCCCC............CCCCCCCCCCCCCCCCCCCCCC.llll......CCCCCCCCCCC",
+  "CCCCCC...........llllCCCCCCCCCCCCCCCCCCollllll........CCCCCCCC",
+  "CCCCtttttttt....llllll..CCCCCCCCCCCCC...llllll...yyyo.CCCCCCCC",
+  "CCCC............llllll....CCCCCCCCCCC...llllll..yyyy..CCCCCCCC",
+  "CCCC.........CCCllllll....CCCCCCCCCCC.o..llll...yyy..CCCCCCCCC",
+  "CCCC.o......CCCCCllll.yyy.CCCCCCCCC.................oCCCCCCCCC",
+  "CCCCCCC......CCC.....yyyy.CCCCCCCCC.......CCCCCCC.....CCCCCCCC",
+  "CCCCCCC.o...CCCCCC...yyo..CCCCCCCC.o....CCCCCCCCCC...CCCCCCCCC",
+  "CCCCCCC....CCCCCCCC.....CCCCCCCCCC..o.CCCCCCCCCCCC...CCCCCCCCC",
+  "CCCCCCCCSSCCCCCCCCCCSSSCCCCC...........CCCCCCCCCCC........CCCC",
+  "CCCCCCCCSSCCCCCCCCCCSSSCCC...o..ppp......CCCCCCC.....uuuuu.CCC",
+  "CCCCCCCC..CCCCCCCCC.....uuuuuuuupppuuuuu...CCCCC.o..uUUUUuuCCC",
+  "CCCCC........CCCCCCC...uuUUUUUuupppuUUUUu.o.CCCC....uUUUUuuuCC",
+  "CCCC.o.........CCCC...uuUUUUUUUupppuUUUUu...CCCCo..uuUUUUuuuCC",
+  "CCC...........oCCCC...uuUUUUUUUupppuUUUUuu..CCCC...uuUUUUuuuCC",
+  "CCC.tttttt.....CCCC...uuUUUUUUUupppuUUUUuu..CCCC...uuUUUUuuuCC",
+  "CCC......t.....CCCC...uuUUUUUUUupppuUUUUuu..CCCC...uuuuuuuuuCC",
+  "CCC......t.CC..CCCC.o.uuUUUUUUUupppuuuuuuu.oCCCC.o..uuuuu...CC",
+  "CCC.yyy..tCCC.o.CCCC.ouuUUUUUUUupppuuuuuu...CCCCC.o.uuu....CCC",
+  "CCCyyyy..tCC.....CCC....uuuuuuuupppuuu...o..CCCCC....uu....CCC",
+  "CCCyyy...t.......CCCCC..........ppp.......CCCCCCCCCCCCCCCCCCCC",
+  "CCCC.....t.....CCCCCCCCCCCCCC.........CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCoo...t....CCCCCCCCCCCCCCCC......CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCC.....t....CCCCCCCCCCCCCCCC.....CCCCCCCCo........CCCCCCCCCC",
+  "CCCCC....t.ttttttttttttttttttt.......CCCCC........o..CCCCCCCCC",
+  "CCCCC....t.t....llll.........t.........CCC.......CCCCCCCCCCCCC",
+  "CCCCC....t.t...llllll........t...o.....CCCCCSSCCCCCCCCCCCCCCCC",
+  "CCCCCC...t.t...llllllCC......ttttttttto.CCCCSSCCCCCCCCCCCCCCCC",
+  "CCCCCCC..t.t...llllll.C..............t.o.........o...CCCCCCCCC",
+  "CCCCCCCC....CCCCllllCCCC.o...........ttttttttttttttttCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCC.......CCCC.............CCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "height": [
+  "22222222222222222222222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222222222222222222222",
+  "22224444444444444442222222222222222222222222222222222222222222",
+  "22444444444444444444442222222222222222222222222222222222222222",
+  "22444444444444444444444442222222222222222222222222222222222222",
+  "44444443333333334444444444442222222222222111111111222222222222",
+  "444443332222222333344444444444222222222111.......1112222222222",
+  "4444432222222222223333444444442222222211...........11112222222",
+  "444333222222222222222333344444222222111...............12222222",
+  "4443222222222222222222223334442222221.................12222222",
+  "4443222222222222222222222234442222221.................12222222",
+  "4443222222222333222222222234442222111................112222222",
+  "44432222222233433222222222344422221..................112222222",
+  "44433332222223432222222222344422211.......1111111.....12222222",
+  "4444443222223343332222222233332221......1112222211...112222222",
+  "4444443222233444433222223332221111....111222222221...111111222",
+  "44444433..3344444333...33222...........11122222111........1122",
+  "22233332..2333344322...222...............1112221...........122",
+  "22232222..222233332........................11221...........112",
+  "22222........2223322........................1221............12",
+  "2211...........1221.........................1221............12",
+  "221............1221.........................1221............12",
+  "221............1221.........................1221............12",
+  "221............1221.........................1221............12",
+  "221........11..1121.........................1221............12",
+  "221.......111...1111........................12211..........112",
+  "221.......11.....121........................23332..........122",
+  "221..............11111....................22233322222222211122",
+  "2211...........11111111111111.........222223334333333333322222",
+  "2221..........1122222222222211......11233333333333333444422222",
+  "2221..........1111111111111111.....111333332222222223344422222",
+  "22211................................1223322222222222344422222",
+  "22221..................................23322222223333344422222",
+  "22221..................................22333..3333333334422222",
+  "222211...............11.................2222..2222222234422222",
+  "2222211...............1..............................234422222",
+  "22222211....1111....1111.............................122222222",
+  "222222211111122111111221111.......1111.............11122222222",
+  "22222222222222222222222222111111111221111111111111112222222222",
+  "22222222222222222222222222222222222222222222222222222222222222"
+ ],
+ "stamps": [
+  {
+   "what": "cave mouth",
+   "x": 44,
+   "y": 4,
+   "name": "north-mouth"
+  },
+  {
+   "what": "way out",
+   "x": 8,
+   "y": 36,
+   "name": "west-mouth"
+  },
+  {
+   "what": "great rainbow crystal",
+   "x": 25,
+   "y": 20
+  },
+  {
+   "what": "rainbow crystal",
+   "x": 37,
+   "y": 20
+  },
+  {
+   "what": "mine cart",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "what": "rainbow crystal",
+   "x": 54,
+   "y": 19
+  },
+  {
+   "what": "rainbow crystal",
+   "x": 17,
+   "y": 33
+  },
+  {
+   "what": "mine timber",
+   "x": 50,
+   "y": 13
+  },
+  {
+   "what": "rainbow crystal",
+   "x": 42,
+   "y": 8
+  },
+  {
+   "what": "rainbow crystal",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "what": "lantern on the wall",
+   "x": 41,
+   "y": 5
+  },
+  {
+   "what": "lantern on the wall",
+   "x": 50,
+   "y": 6
+  },
+  {
+   "what": "lantern on the wall",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "what": "mine lantern",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "what": "stalagmites",
+   "x": 48,
+   "y": 20
+  },
+  {
+   "what": "stalagmites",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "what": "stalagmites",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "what": "mine lantern",
+   "x": 25,
+   "y": 33
+  },
+  {
+   "what": "mine cart",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "what": "mine cart",
+   "x": 51,
+   "y": 35
+  },
+  {
+   "what": "mine lantern",
+   "x": 6,
+   "y": 30
+  },
+  {
+   "what": "stalagmites",
+   "x": 33,
+   "y": 29
+  },
+  {
+   "what": "mine cart",
+   "x": 47,
+   "y": 30
+  },
+  {
+   "what": "ore in the wall 1",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "ore in the wall 2",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "what": "ore in the wall 2",
+   "x": 47,
+   "y": 4
+  }
+ ],
+ "marks": {
+  "strong-gastrodon": [
+   52,
+   22
+  ],
+  "item-tm53-mud-shot": [
+   57,
+   25
+  ],
+  "item-dusk-ball-1": [
+   21,
+   18
+  ],
+  "item-dusk-ball-2": [
+   23,
+   18
+  ],
+  "item-dusk-ball-3": [
+   22,
+   19
+  ],
+  "item-grip-claw": [
+   49,
+   30
+  ],
+  "item-tm49-sand-tomb": [
+   24,
+   10
+  ],
+  "carkol-1": [
+   7,
+   28
+  ],
+  "strong-drednaw": [
+   40,
+   18
+  ],
+  "strong-stunfisk": [
+   22,
+   12
+  ],
+  "shellos-1": [
+   50,
+   20
+  ],
+  "wimpod-1": [
+   43,
+   23
+  ],
+  "binacle-1": [
+   36,
+   19
+  ],
+  "chewtle-1": [
+   8,
+   26
+  ],
+  "shuckle-1": [
+   7,
+   13
+  ],
+  "scraggy-1": [
+   40,
+   12
+  ],
+  "noibat-1": [
+   33,
+   32
+  ],
+  "croagunk-1": [
+   50,
+   10
+  ],
+  "hop": [
+   8,
+   33
+  ],
+  "team-yell-1": [
+   6,
+   28
+  ],
+  "team-yell-2": [
+   8,
+   28
+  ],
+  "kabu": [
+   10,
+   34
+  ],
+  "bede": [
+   38,
+   14
+  ]
+ },
+ "hidden": [
+  {
+   "x": 5,
+   "y": 21,
+   "item": "SOFT_SAND"
+  },
+  {
+   "x": 3,
+   "y": 23,
+   "item": "STAR_PIECE"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 27,
+   "y": 17,
+   "who": "SINNOH_WORKER",
+   "faces": "right",
+   "sees": 4
+  },
+  {
+   "x": 45,
+   "y": 32,
+   "who": "SINNOH_WORKER",
+   "faces": "down",
+   "sees": 4
+  },
+  {
+   "x": 19,
+   "y": 14,
+   "who": "SINNOH_POLICEMAN",
+   "faces": "right",
+   "sees": 3
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "name": "GalarCirchester_HotelIoniaEast",
+ "about": "HOTEL IONIA, the east house: a long carpet runs under three stairs to three rooms and down to the door; the stove and the tea table are on the left, the desk on the right. Crumbs of berries lie in three heaps from the tea table along the carpet to the stair of the detective",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarInns",
+  "Building"
+ ],
+ "plan": [
+  "IIIIIIIIIIIIIIIIIIIIIIII",
+  "IIIIIIIIIIIIIIIIIIIIIIII",
+  "IIIIIIIIIIIIIIIIIIIIIIII",
+  "uuuiiiiiiiiiuuuiiiiiiuuu",
+  "uuuuuuuuuuuuuuuuuuuuuuuu",
+  "uuuuuuuuuuuuuuuuuuuuuuuu",
+  "uuuuuuuuuuuuuuuuuuuuuuuu",
+  "iiiiiiiiiiuuuuiiiiiiiiii",
+  "iiiiiiiiiiiuuiiiiiiiiiii",
+  "iiiiiiiiiiiuuiiiiiiiiiii",
+  "iiiiiiiiiiiuuiiiiiiiiiii",
+  "iiiiiiiiiiiuuiiiiiiiiiii",
+  "iiiiiiiiiiiiiiiiiiiiiiii"
+ ],
+ "stamps": [
+  {
+   "what": "stair to one room",
+   "x": 0,
+   "y": 0,
+   "name": "room-2"
+  },
+  {
+   "what": "stair to one room",
+   "x": 12,
+   "y": 0,
+   "name": "room-3"
+  },
+  {
+   "what": "stair to one room",
+   "x": 21,
+   "y": 0,
+   "name": "room-4"
+  },
+  {
+   "what": "great stove",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "window, ionia",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "window, ionia",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "board of keys, ionia",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "what": "picture of a mountain",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "front desk, ionia",
+   "x": 16,
+   "y": 8,
+   "name": "desk"
+  },
+  {
+   "what": "tall clock on ionia",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "what": "sofa, ionia",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "what": "low table on ionia",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "what": "armchair, faces right, ionia",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "what": "armchair, faces left, ionia",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "what": "fern on ionia",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "fern on ionia",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "what": "crumbs of a berry on ionia",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "what": "crumbs of a berry",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "crumbs of a berry",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "sofa, ionia",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "what": "fern on ionia",
+   "x": 23,
+   "y": 11
+  },
+  {
+   "what": "mat",
+   "x": 11,
+   "y": 12,
+   "name": "mat"
+  }
+ ],
+ "things": {
+  "stair to one room": {
+   "about": "a stair of its own to one room, the middle taken out of the wide one",
+   "ids": [
+    [
+     658,
+     659,
+     661
+    ],
+    [
+     662,
+     663,
+     665
+    ],
+    [
+     666,
+     667,
+     669
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ]
+   ],
+   "doors": [
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ },
+ "people": [
+  {
+   "x": 18,
+   "y": 8,
+   "who": "SINNOH_RECEPTIONIST",
+   "faces": "down"
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "who": "WOMAN_5",
+   "faces": "left"
+  },
+  {
+   "x": 1,
+   "y": 9,
+   "who": "GENTLEMAN",
+   "faces": "right"
+  },
+  {
+   "x": 18,
+   "y": 11,
+   "who": "BEAUTY",
+   "faces": "right"
+  }
+ ],
+ "marks": {
+  "howses-looks": [
+   4,
+   5
+  ],
+  "before-the-desk": [
+   18,
+   10
+  ],
+  "crumbs-1": [
+   8,
+   8
+  ],
+  "crumbs-2": [
+   6,
+   5
+  ],
+  "crumbs-3": [
+   2,
+   5
+  ]
+ },
+ "exits": []
+}

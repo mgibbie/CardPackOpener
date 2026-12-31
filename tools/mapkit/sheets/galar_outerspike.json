@@ -1,0 +1,37 @@
+{
+"set": "gTileset_GalarOuterspike",
+"game": "emerald",
+"notes": "OUTER SPIKEMUTH. From N to S: b the roof, then the fence in three rows: A its top, B, Z its foot. `p` is CIRCHESTER BAY's sea, `s` the grey beach.",
+"border": [[568, 569], [570, 571]],
+"fits": [],
+"letters": {
+  ".": {"name": "muddy grass", "fill": [512]},
+  ",": {"name": "tall grass", "fill": [513, 514]},
+  ";": {"name": "long grass", "fill": [515, 516]},
+  "f": {"name": "daisies", "fill": [517, 518, 519]},
+  "d": {"name": "brown dirt lane", "blob": [520, 521, 522, 523, 524, 525, 526, 527, 528], "inner": {"tl": 529, "tr": 530, "bl": 531, "br": 532}, "thin": {"h": [533, 534, 535], "v": [536, 537, 538], "one": 539}, "joins": "#crkS%", "rare": [706, 707]},
+  "p": {"name": "still water: lake, pond, stream", "blob": [540, 541, 542, 543, 544, 545, 546, 547, 548], "inner": {"tl": 549, "tr": 550, "bl": 551, "br": 552}, "thin": {"h": [553, 554, 555], "v": [556, 557, 558], "one": 559}, "level": 1, "coast": true, "joins": "C", "rare": [708, 709]},
+  "T": {"name": "round trees", "solid": true, "level": 0, "trees": {"body": [[568, 569], [570, 571]], "foot": [572, 573], "shift": [574, 575], "crown": {".": [560, 561], "f": [562, 563], ",": [564, 565], ";": [566, 567], "shore": [560, 561]}, "second": {"body": [[710, 711], [712, 713]], "foot": [714, 715], "shift": [716, 717]}}},
+  "C": {"name": "rock", "solid": true, "rock": {"flat": 576, "outer": [577, 578, 579, 580, 576, 581, 582, 583, 584], "inner": [585, 586, 587, 588, 576, 589, 590, 591, 592], "joint": {"tl": 593, "tr": 594, "bl": 595, "br": 596}, "tall": {"top": 591, "middle": 597, "foot": 598}, "loose": [683, 684, 685]}},
+  "m": {"name": "rock to walk on", "like": "C"},
+  "v": {"name": "ledge down", "solid": true, "ledge": "down", "fill": [599], "holds": "TnCmWH=", "ends": [600, 601], "corners": [602, 603]},
+  "<": {"name": "ledge left", "solid": true, "ledge": "left", "fill": [604], "top": 605},
+  ">": {"name": "ledge right", "solid": true, "ledge": "right", "fill": [606], "top": 607},
+  "S": {"name": "stairs", "blob": [608, 609, 610, 608, 609, 610, 608, 609, 610], "inner": {"tl": 609, "tr": 609, "bl": 609, "br": 609}, "thin": {"h": [608, 609, 610], "v": [611, 611, 611], "one": 611}, "level": 0},
+  "s": {"name": "grey beach", "blob": [612, 613, 614, 615, 616, 617, 618, 619, 620], "inner": {"tl": 621, "tr": 622, "bl": 623, "br": 624}, "thin": {"h": [625, 626, 627], "v": [628, 629, 630], "one": 631}},
+  "b": {"name": "the arcade's roof, from the map's edge down to the fence", "blob": [644, 645, 646, 647, 648, 649, 647, 648, 649], "inner": {"tl": 648, "tr": 648, "bl": 648, "br": 648}, "thin": {"h": [644, 645, 646], "v": [650, 651, 651], "one": 650}, "solid": true},
+  "A": {"name": "fence of scrap metal, its ragged top: one row", "solid": true, "fill": [632, 633, 634, 635]},
+  "B": {"name": "fence of scrap metal, middle: one row or two", "solid": true, "fill": [636, 637, 638, 639]},
+  "Z": {"name": "fence of scrap metal, its foot: one row", "solid": true, "fill": [640, 641, 642, 643]},
+  "F": {"name": "wire mesh between iron posts", "solid": true, "mask": {"": 652, "N": 653, "E": 654, "NE": 654, "S": 655, "NS": 656, "ES": 654, "NES": 654, "W": 657, "NW": 657, "EW": 658, "NEW": 659, "SW": 657, "NSW": 657, "ESW": 659, "NESW": 659}},
+  ":": {"name": "turf that ends on the rock", "blob": [686, 687, 688, 689, 690, 691, 692, 693, 694], "inner": {"tl": 695, "tr": 696, "bl": 697, "br": 698}, "thin": {"h": [699, 700, 701], "v": [702, 703, 704], "one": 705}, "joins": ".,;fdTnv<>S#crk"}
+},
+"things": {
+  "loose sheet": {"ids": [[660, 661], [662, 663], [664, 665]], "solid": [[1, 1], [1, 1], [0, 0]], "warp": [0, 2], "on": "B", "note": "on the rows A, B, Z of the fence: the hidden way into SPIKEMUTH"},
+  "crooked signpost": {"ids": [[666, 667], [668, 669]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]]},
+  "crates": {"ids": [[670, 671], [672, 673]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]]},
+  "crate": {"ids": [[674]], "solid": [[1]], "over": [[0]]},
+  "bags": {"ids": [[675, 676]], "solid": [[1, 1]], "over": [[0, 0]]},
+  "berry tree": {"ids": [[677, 678], [679, 680], [681, 682]], "solid": [[0, 0], [0, 0], [1, 1]], "over": [[1, 1], [1, 1], [0, 0]]}
+}
+}

@@ -1,0 +1,201 @@
+{
+ "name": "GalarRoomStadiumLobbyGalarStadiumCirchester",
+ "about": "CIRCHESTER STADIUM, the lobby: a pale blue carpet laid out like a snow crystal round the round desk, its arms running to the street, to both doors and to the benches where people warm up; the BALL GUY has a corner and a rug of his own",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumCirchester",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "..........................",
+  ".....ccc..........ccc.....",
+  ".....ccc..........ccc.....",
+  ".....cccc........cccc.....",
+  "......cccc......cccc......",
+  ".......cccccccccccc.......",
+  "..cccccccccccccccccccccc..",
+  "..cccccccccccccccccccccc..",
+  ".......cccccccccccc.......",
+  "......cccc.cccc.cccc..ccc.",
+  ".....cccc..cccc..cccc.ccc.",
+  "...........cccc.......ccc.",
+  ".........................."
+ ],
+ "stamps": [
+  {
+   "what": "drinks machine",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "banner",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "door to the changing rooms",
+   "x": 5,
+   "y": 0,
+   "name": "changing-door"
+  },
+  {
+   "what": "banner in the second colour",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "screen on the wall",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "banner in the second colour",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "door to the pitch",
+   "x": 18,
+   "y": 0,
+   "name": "pitch-door"
+  },
+  {
+   "what": "banner",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "poster",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "what": "round desk",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "standing banner",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "what": "standing banner",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "what": "bench",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "bench",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "what": "plant",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "what": "bench",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "what": "standing banner",
+   "x": 25,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "what": "mat",
+   "x": 12,
+   "y": 15,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {
+   "x": 4,
+   "y": 9,
+   "who": "OLD_MAN_1",
+   "faces": "up"
+  },
+  {
+   "x": 2,
+   "y": 10,
+   "who": "WOMAN_2",
+   "faces": "down"
+  },
+  {
+   "x": 15,
+   "y": 12,
+   "who": "LITTLE_GIRL",
+   "faces": "up"
+  },
+  {
+   "x": 23,
+   "y": 4,
+   "who": "MAN_4",
+   "faces": "up"
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "who": "SCHOOL_KID_M",
+   "faces": "right"
+  },
+  {
+   "x": 20,
+   "y": 9,
+   "who": "BEAUTY",
+   "faces": "up"
+  },
+  {
+   "x": 12,
+   "y": 7,
+   "who": "SINNOH_RECEPTIONIST",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "ball-guy": [
+   23,
+   13
+  ],
+  "desk": [
+   13,
+   10
+  ]
+ },
+ "areas": {
+  "choke-giant5": [
+   19,
+   3,
+   19,
+   3
+  ]
+ },
+ "exits": []
+}

@@ -1,0 +1,107 @@
+{
+ "name": "GalarRoomChangingRoomGalarStadiumStow",
+ "about": "STOW-ON-SIDE STADIUM, the changing room: four lockers side by side, one left open, shirts 2 and 3 on the other wall beside a mirror, and the low benches stand in two rows with a carpet between them that leads to the door of the field",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumStow",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "......ccc.....",
+  "......ccc.....",
+  ".....ccccc....",
+  ".....ccccc....",
+  ".....ccccc....",
+  ".....ccccc....",
+  ".............."
+ ],
+ "stamps": [
+  {
+   "what": "lockers",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "open locker",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "lockers",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "what": "door to the pitch",
+   "x": 6,
+   "y": 0,
+   "name": "field-door"
+  },
+  {
+   "what": "shirt 2",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "mirror",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "plant",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "what": "low bench",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "low bench",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "low bench",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "low bench",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {
+   "x": 5,
+   "y": 4,
+   "who": "EXPERT_F",
+   "faces": "left"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "who": "BOY_2",
+   "faces": "up"
+  }
+ ],
+ "marks": {},
+ "exits": []
+}

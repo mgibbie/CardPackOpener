@@ -1,0 +1,43 @@
+{
+"set": "gTileset_GalarMissionGrass",
+"game": "emerald",
+"notes": "GalarMissionGrass: the hall of MOTOSTOKE's gym mission. Primary Building: sheet [\"hoenn\",\"GalarMissionGrass\",\"Building\"]. The stands (H A a E e V | _ W i u j) and their stamps are those of GalarPitch.\n. red path, 2 wide or more; g a bed of tall grass with its kerb, walked on, wild POKEMON (behaviour 2); r red railing by its neighbours.\n'board, 0 points' .. 'board, 5 points' 8x4 on the N stand from y 0: two rows of roof, two of crowd; change it as the points come in. 'brazier' 1x2, 'great brazier' 3x4, 'start line' 2x1 and 'arrow' 1x1 are walked on.",
+"primary": "gTileset_Building",
+"letters": {
+  "A": {"name": "crowd, from the front", "solid": true, "fill": [512, 513, 514, 512]},
+  "a": {"name": "crowd with their arms up", "solid": true, "fill": [515, 516, 517, 515]},
+  "E": {"name": "crowd that looks E", "solid": true, "fill": [518, 519, 520, 518]},
+  "j": {"name": "crowd that looks W", "solid": true, "fill": [521, 522, 523, 521]},
+  "V": {"name": "crowd from behind", "solid": true, "fill": [524, 525, 526, 524]},
+  "|": {"name": "steps between the seats", "solid": true, "fill": [527]},
+  "_": {"name": "the same between the blocks of a side stand", "solid": true, "fill": [528]},
+  "H": {"name": "the roof, 2 rows", "solid": true, "fill": [529]},
+  "W": {"name": "the wall under the stand, 2 rows", "solid": true, "edges": true, "joins": "?", "blob": [530, 530, 530, 531, 531, 531, 531, 531, 531], "thin": {"v": [530, 531, 531], "h": [531, 531, 531], "one": 531}},
+  "e": {"name": "edge of the W stand", "solid": true, "fill": [532]},
+  "i": {"name": "edge of the E stand", "solid": true, "fill": [533]},
+  "u": {"name": "edge of the near stand, 1 row", "solid": true, "fill": [534]},
+  ".": {"name": "red path", "fill": [535, 535, 536, 535, 535]},
+  "g": {"name": "tall grass in a bed with a kerb, 2 by 2 or more: wild POKEMON", "blob": [538, 539, 540, 541, 542, 543, 544, 545, 546], "inner": {"tl": 547, "tr": 548, "bl": 549, "br": 550}, "thin": {"h": [551, 552, 553], "v": [554, 555, 556], "one": 557}},
+  "r": {"name": "red railing", "solid": true, "mask": {"": 558, "N": 559, "E": 560, "NE": 561, "S": 562, "NS": 563, "ES": 564, "NES": 565, "W": 566, "NW": 567, "EW": 568, "NEW": 569, "SW": 570, "NSW": 571, "ESW": 572, "NESW": 573}}
+},
+"things": {
+  "brazier": {"ids": [[574], [575]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "great brazier": {"ids": [[576, 577, 578], [579, 580, 581], [582, 583, 584], [585, 586, 587]], "solid": [[0, 0, 0], [0, 0, 0], [1, 1, 1], [1, 1, 1]], "over": [[1, 1, 1], [1, 1, 1], [0, 0, 0], [0, 0, 0]]},
+  "start line": {"ids": [[588, 588]], "solid": [[0, 0]]},
+  "arrow": {"ids": [[589]], "solid": [[0]]},
+  "board, 0 points": {"ids": [[590, 591, 592, 593, 594, 595, 596, 597], [598, 599, 600, 601, 602, 603, 604, 605], [606, 607, 608, 609, 610, 611, 612, 613], [614, 615, 616, 617, 618, 619, 620, 621]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]]},
+  "board, 1 points": {"ids": [[590, 591, 592, 593, 594, 595, 596, 597], [598, 599, 600, 601, 602, 603, 604, 605], [622, 623, 608, 609, 610, 611, 612, 613], [614, 615, 616, 617, 618, 619, 620, 621]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]]},
+  "board, 2 points": {"ids": [[590, 591, 592, 593, 594, 595, 596, 597], [598, 599, 600, 601, 602, 603, 604, 605], [622, 623, 624, 625, 610, 611, 612, 613], [614, 615, 616, 617, 618, 619, 620, 621]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]]},
+  "board, 3 points": {"ids": [[590, 591, 592, 593, 594, 595, 596, 597], [598, 599, 600, 601, 602, 603, 604, 605], [622, 623, 624, 626, 627, 611, 612, 613], [614, 615, 616, 617, 618, 619, 620, 621]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]]},
+  "board, 4 points": {"ids": [[590, 591, 592, 593, 594, 595, 596, 597], [598, 599, 600, 601, 602, 603, 604, 605], [622, 623, 624, 626, 628, 629, 612, 613], [614, 615, 616, 617, 618, 619, 620, 621]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]]},
+  "board, 5 points": {"ids": [[590, 591, 592, 593, 594, 595, 596, 597], [598, 599, 600, 601, 602, 603, 604, 605], [622, 623, 624, 626, 628, 629, 630, 631], [614, 615, 616, 617, 618, 619, 620, 621]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]]},
+  "tunnel": {"ids": [[632, 633, 634], [635, 636, 637], [638, 639, 640]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "south tunnel": {"ids": [[641, 642, 643], [644, 645, 646], [647, 648, 649]], "solid": [[1, 0, 1], [1, 0, 1], [1, 1, 1]], "door": [1, 1]},
+  "side tunnel W": {"ids": [[650, 651, 652], [653, 654, 655], [656, 657, 658], [659, 660, 661]], "solid": [[1, 1, 1], [1, 1, 0], [1, 1, 0], [1, 1, 1]], "doors": [[2, 1], [2, 2]]},
+  "side tunnel E": {"ids": [[662, 663, 664], [665, 666, 667], [668, 669, 670], [671, 660, 672]], "solid": [[1, 1, 1], [0, 1, 1], [0, 1, 1], [1, 1, 1]], "doors": [[0, 1], [0, 2]]},
+  "floodlights": {"ids": [[673, 674, 675, 676], [677, 678, 679, 680]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]]},
+  "waving flag": {"ids": [[681, 682, 683], [684, 685, 686], [687, null, 688]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]]},
+  "hanging banner": {"ids": [[689, 690], [691, 692], [693, 694]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "hanging banner in the second colour": {"ids": [[695, 696], [697, 698], [699, 700]], "solid": [[1, 1], [1, 1], [1, 1]]}
+}
+}

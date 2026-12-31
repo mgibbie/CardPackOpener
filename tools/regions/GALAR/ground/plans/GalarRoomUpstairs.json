@@ -1,0 +1,74 @@
+{
+ "name": "GalarRoomUpstairs",
+ "about": "your bedroom: two chairs before a TV that still shows the match of LEON, and boxes from the journey not yet unpacked",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarHomes",
+  "Building"
+ ],
+ "plan": [
+  "SSSSSSSSSS",
+  "SSSSSSSSSS",
+  "ssssssssss",
+  "ssrrrrrsss",
+  "ssrrrrrsss",
+  "ssrrrrrsss",
+  "ssrrrrrsss",
+  "ssssssssss"
+ ],
+ "stamps": [
+  {
+   "what": "bed",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "clock",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "telly",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "stairs down",
+   "x": 7,
+   "y": 0,
+   "name": "stairs"
+  },
+  {
+   "what": "low table on red rug",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "chair, faces away on red rug",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "what": "chair, faces away on red rug",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "pot plant",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "parcels",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "marks": {
+  "before-the-tv": [
+   4,
+   3
+  ]
+ }
+}

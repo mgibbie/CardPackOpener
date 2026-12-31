@@ -1,0 +1,151 @@
+{
+ "name": "GalarRoomPitchGalarPitchStow",
+ "about": "STOW-ON-SIDE STADIUM, the pitch in clay orange and violet: a field with a waist like an hourglass, a bowl for each of the town's two leaders, and the two sides meet where it is narrowest; flags at the ends of the near blocks, the way in from the mission in the W stand",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarPitchStow",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAaA|AAAAAA|aAAAAAAAAa|AAAAAA|AaAA",
+  "AaaA|AaAAaA|AAAAAAAAAA|AaAAaA|AaaA",
+  "AAAA|AAAaaA|AAAAAAAAAA|AaaAAA|AAAA",
+  "EEEEEEeWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "EEEEEEeWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "EEEEEEe-------------------ijjjjjjj",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe-=================-ijjjjjjj",
+  "______e--===============--i_______",
+  "EEEEEEe--===============--ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe--===============--ijjjjjjj",
+  "______e--===============--i_______",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEeuuuuuuuuuuuuuuuuuuuijjjjjjj",
+  "VVVV|VVVVVV|VVVVVVVVVV|VVVVVV|VVVV",
+  "VVVV|VVVVVV|VVVVVVVVVV|VVVVVV|VVVV",
+  "VVVV|VVVVVV|VVVVVVVVVV|VVVVVV|VVVV",
+  "VVVV|VVVVVV|VVVVVVVVVV|VVVVVV|VVVV"
+ ],
+ "stamps": [
+  {
+   "what": "big screen",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "what": "waving flag",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "waving flag",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "what": "tunnel",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "what": "south tunnel",
+   "x": 15,
+   "y": 21,
+   "name": "tunnel"
+  },
+  {
+   "what": "side tunnel W",
+   "x": 4,
+   "y": 11,
+   "name": "side-tunnel"
+  },
+  {
+   "what": "centre circle",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "what": "line across, its W end",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "what": "line across, its E end",
+   "x": 22,
+   "y": 14
+  },
+  {
+   "what": "trainer box",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "what": "trainer box",
+   "x": 15,
+   "y": 18
+  }
+ ],
+ "people": [],
+ "marks": {
+  "bea": [
+   16,
+   8
+  ],
+  "allister": [
+   17,
+   8
+  ],
+  "challenger": [
+   16,
+   19
+  ],
+  "giant-gym": [
+   16,
+   11
+  ],
+  "giant-raid": [
+   16,
+   12
+  ]
+ },
+ "exits": []
+}

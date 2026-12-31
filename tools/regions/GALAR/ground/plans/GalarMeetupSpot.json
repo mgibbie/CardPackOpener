@@ -1,0 +1,107 @@
+{
+ "name": "GalarMeetupSpot",
+ "about": "MEETUP SPOT: a square of packed earth with flags at its corners and at the way in, before a half-timbered station house on the railway; tents round a fire beside it, and N of it nothing but wide green country",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "GalarMeetup"
+ ],
+ "plan": [
+  "TTTTTT......................TTTTTT",
+  "TTTTTT..............f.......TTTTTT",
+  "TTTT.....ff...........ff......TTTT",
+  "TTTT......f...dd..............TTTT",
+  "TTTT.........ddd......ff....TTTTTT",
+  "TTTT.........ddd......f.....TTTTTT",
+  "TT.......f...dd...............TTTT",
+  "TT...........ddd..............TTTT",
+  "TT...........dddd...........ff..TT",
+  "TT..........ddddd...........f...TT",
+  "TT........ddddddd...............TT",
+  "TT..ff.ddddddddddd..............TT",
+  "TTTT...dddddddddddhhdddhhdddd...TT",
+  "TTTT...dddddddddddddddddddddd...TT",
+  "TT....ddddddddddddddddddddddd.TTTT",
+  "TT....dddddddddddddddddddddd..TTTT",
+  "..ff..dddddddddddddddddddddd......",
+  "TT..PPPPPPPPPPPPPPPPPPPPPPPP....TT",
+  "TT..PPPPPPPPPPPPPPPPPPPPPPPP....TT",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.........",
+  "....................fff...TT..ff..",
+  "TTTT..TT....TTTTTTTTTT....TTTTTTTT",
+  "TTTT..TT....TTTTTTTTTT......TTTTTT"
+ ],
+ "stamps": [
+  {
+   "what": "station house",
+   "door": [21, 11],
+   "name": "station-door"
+  },
+  {"what": "buffer stop", "x": 25, "y": 20},
+  {"what": "signal", "x": 29, "y": 16},
+  {"what": "red flag", "x": 11, "y": 4},
+  {"what": "yellow flag", "x": 17, "y": 4},
+  {"what": "yellow flag on lane", "x": 8, "y": 12},
+  {"what": "red flag on lane", "x": 26, "y": 12},
+  {"what": "notice board on lane", "x": 13, "y": 12},
+  {"what": "bench on lane", "x": 10, "y": 14},
+  {"what": "bench on lane", "x": 15, "y": 14},
+  {"what": "bench on lane", "x": 22, "y": 15},
+  {"what": "tent", "x": 3, "y": 8},
+  {"what": "tent", "x": 6, "y": 4},
+  {"what": "camp fire", "x": 7, "y": 10},
+  {"what": "phone box", "x": 26, "y": 9},
+  {"what": "bench", "x": 28, "y": 11},
+  {"what": "signpost", "x": 16, "y": 2},
+  {"what": "round bush", "x": 6, "y": 2},
+  {"what": "round bush", "x": 7, "y": 2},
+  {"what": "round bush", "x": 6, "y": 3},
+  {"what": "round bush", "x": 26, "y": 2},
+  {"what": "round bush", "x": 27, "y": 2},
+  {"what": "round bush", "x": 27, "y": 3},
+  {"what": "round bush", "x": 10, "y": 8},
+  {"what": "round bush", "x": 10, "y": 9},
+  {"what": "round bush", "x": 2, "y": 10},
+  {"what": "round bush", "x": 30, "y": 8},
+  {"what": "round bush", "x": 30, "y": 9},
+  {"what": "round bush", "x": 29, "y": 10},
+  {"what": "round bush", "x": 31, "y": 17},
+  {"what": "round bush", "x": 30, "y": 17},
+  {"what": "round bush", "x": 23, "y": 21},
+  {"what": "round bush", "x": 9, "y": 21},
+  {"what": "round bush", "x": 10, "y": 22},
+  {"what": "round bush", "x": 25, "y": 22},
+  {"what": "round bush", "x": 8, "y": 22}
+ ],
+ "exits": [
+  {"side": "up", "from": 9, "to": 24}
+ ],
+ "signs": [
+  {"x": 13, "y": 13, "name": "square-board"},
+  {"x": 16, "y": 3, "name": "way-post"}
+ ],
+ "people": [
+  {"x": 24, "y": 13, "who": "HIKER", "faces": "left"},
+  {"x": 8, "y": 11, "who": "CAMPER", "faces": "left"},
+  {"x": 11, "y": 17, "who": "MAN_5", "faces": "down"},
+  {"x": 27, "y": 12, "who": "WOMAN_2", "faces": "up"},
+  {"x": 28, "y": 12, "who": "BOY_2", "faces": "down"},
+  {"x": 22, "y": 3, "who": "GIRL_1", "faces": "up"}
+ ],
+ "reasons": [
+  {"what": "open share", "why": "it is the edge of the Wild Area: the N side has to lie open, with nothing taller than a fence"},
+  {"what": "longest straight edge", "why": "the railway: a platform and a track are straight"}
+ ],
+ "marks": {
+  "camp-gear": [6, 11],
+  "sonia": [19, 14],
+  "hop": [20, 14],
+  "league-man": [21, 14],
+  "wooloo-1": [6, 19],
+  "wooloo-2": [9, 19],
+  "wooloo-3": [11, 19],
+  "wooloo-4": [14, 19],
+  "wooloo-5": [18, 19]
+ }
+}

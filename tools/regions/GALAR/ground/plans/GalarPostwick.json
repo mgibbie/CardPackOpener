@@ -1,0 +1,107 @@
+{
+ "name": "GalarPostwick",
+ "about": "POSTWICK: a farming village of two homes; a dirt lane from yours to HOP's bigger house, walls round fields and flocks, a windmill, and one wooden gate in the long wall before the wood",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "GalarFarmland"
+ ],
+ "plan": [
+  "TTTTTT.WTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT.WTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT.WTTTT......ddd.TTTT..........TTTTTTTTTT",
+  "TTTTTT.WTTTT.....dddd.TTTT....ffW..fTTTTTTTTTT",
+  "TTTTT..WWWWWWWWW.ddddTT.........WWWWWWW....TTT",
+  "TTTTT..W......fW.ddd.TT.........W..........TTT",
+  "TTTTT..W.......W.ddd.TT.........W..........TTT",
+  "TTTTT..W.f.....W.ddd.TT.........W..........TTT",
+  "TTTT..WWqq.....W.ddd............W..........TTT",
+  "TTTT..W.qq.....W.dddd..f........W..........TTT",
+  "TTTT..W.qq.....W..dddd..fhh.d.hh............TT",
+  "TTTT..W.f......Wf.ddddddddddddd.............TT",
+  "TTTT..W.....d.....dddddddddddd.............TTT",
+  "TTTT..W.....d....dddd............TTvvvvvv..TTT",
+  "ddddddddddd......dddd.TTf........TT........TTT",
+  "ddddddddddddddddddddd.TTf.........f........TTT",
+  "......W..ddddddddddd..............f........TTT",
+  "TTTT..W......ddddddd.......................TTT",
+  "TTTT..WTT.........ddd......................TTT",
+  "TTTT..WTTff........ddd.....................TTT",
+  "TTTT..W..WWWWWWWf..ddd............f.........TT",
+  "TT....W..W....fW.f..dddddd..................TT",
+  "TT....W..W.....WWWW.dddddddddddddddddddddd.TTT",
+  "TT....W..W.......fW.dddddddd..ddddddddddd..TTT",
+  "TT..WWW..W.........dddddddd....f...........TTT",
+  "TT..W....W.........dddd.........fWWWWWWWWWWTTT",
+  "TT..W....Wf.......W..............W.qqqqqq..TTT",
+  "TTTTW..WWW........W.TT.qqqqqqq...W.qqqqqqq.TTT",
+  "TTTTWTTW.........fW.TTqqqqqqqqq..W.qqqqq..TTTT",
+  "TT..WTTW.f..TT....Wff.qqqqqqqqqq....qqq...TTTT",
+  "TT..WTTW....TT....WTT...qqqqqqqq.TT.....TTTTTT",
+  "TT..WTT............TT............TT.....TTTTTT",
+  "TT..WTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTWTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "gate side open on lane", "x": 6, "y": 14},
+  {"what": "cottage", "door": [12, 11], "name": "your-home-door"},
+  {"what": "letter box", "x": 14, "y": 12},
+  {"what": "farmhouse", "door": [28, 9], "name": "hops-home-door"},
+  {"what": "battle court", "x": 34, "y": 6},
+  {"what": "signpost", "x": 24, "y": 13},
+  {"what": "gate side open", "x": 18, "y": 24},
+  {"what": "haystack", "x": 11, "y": 22},
+  {"what": "windmill", "x": 26, "y": 13},
+  {"what": "barn", "x": 35, "y": 16},
+  {"what": "silo", "x": 41, "y": 16},
+  {"what": "gate", "x": 37, "y": 24}
+ ],
+ "exits": [
+  {"side": "left", "from": 14, "to": 15},
+  {"side": "up", "from": 18, "to": 20}
+ ],
+ "signs": [
+  {"x": 16, "y": 13, "board": "sign", "name": "town-sign"},
+  {"x": 24, "y": 14, "name": "hops-board"}
+ ],
+ "people": [
+  {"x": 28, "y": 23, "who": "MAN_3", "faces": "down"},
+  {"x": 23, "y": 26, "who": "LITTLE_BOY", "faces": "left"},
+  {"x": 39, "y": 23, "who": "WOMAN_3", "faces": "left"},
+  {"x": 32, "y": 29, "who": "MAN_1", "faces": "left"},
+  {"x": 10, "y": 13, "who": "GIRL_1", "faces": "down"},
+  {"x": 33, "y": 11, "who": "MAN_5", "faces": "up"},
+  {"x": 16, "y": 8, "who": "GIRL_2", "faces": "right"},
+  {"x": 19, "y": 15, "who": "WOMAN_1", "faces": "left"},
+  {"x": 12, "y": 25, "who": "OLD_MAN_1", "faces": "right"},
+  {"x": 38, "y": 15, "who": "BOY_1", "faces": "left"},
+  {"x": 21, "y": 9, "who": "WOMAN_2", "faces": "down"}
+ ],
+ "items": [
+  {"x": 5, "y": 21, "item": "POTION"},
+  {"x": 16, "y": 31, "item": "REPEL"},
+  {"x": 42, "y": 12, "item": "POKE_BALL"}
+ ],
+ "reasons": [
+  {"what": "open share", "why": "farmland: ploughed fields and a pasture, one walks into them"},
+  {"what": "empty rectangle", "why": "it is the lane itself, three wide from the north border to the farm"}
+ ],
+ "marks": {
+  "fly-landing": [28, 11],
+  "hop": [27, 12],
+  "mother": [13, 13],
+  "leon": [38, 11],
+  "wooloo-at-the-gate": [7, 14],
+  "wooloo-1": [10, 25],
+  "wooloo-2": [13, 26],
+  "wooloo-3": [16, 25],
+  "wooloo-4": [14, 22],
+  "wooloo-5": [15, 30]
+ },
+ "areas": {
+  "choke-starter": [6, 14, 6, 15],
+  "again-finals-gate": [6, 14, 6, 15],
+  "again-leon-key": [6, 14, 6, 15],
+  "garden-court": [35, 7, 41, 10]
+ }
+}

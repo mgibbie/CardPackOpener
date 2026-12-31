@@ -1,0 +1,55 @@
+{
+ "name": "GalarCrownTundraStation",
+ "about": "a little log halt with an iron stove, skis and coats, at the end of the line in the snow",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarSnowhalt", "Building"],
+ "plan": [
+  "LLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLL",
+  "xxxxxxxxxxxxxbbbbbbbbb",
+  "xxxxxxxxxxxxxbbbbbbbbb",
+  "eeeeeeeeeeeeebbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbrrrrrrbbbbbbbbb",
+  "bbbbbbbrrrrrrbbbbbbbbb",
+  "bbbbbbbrrrrrrbbbbbbbbb",
+  "bbbbbbbrrrrrrbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "snow window", "x": 1, "y": 0},
+  {"what": "map of the snow lands", "x": 5, "y": 0},
+  {"what": "poster of the mountains", "x": 9, "y": 0},
+  {"what": "skis", "x": 11, "y": 0},
+  {"what": "train", "x": 0, "y": 2},
+  {"what": "end of the line", "x": 11, "y": 3},
+  {"what": "iron stove", "x": 13, "y": 0},
+  {"what": "coats", "x": 16, "y": 1},
+  {"what": "shelf of goods", "x": 19, "y": 1},
+  {"what": "counter", "x": 18, "y": 6, "name": "counter"},
+  {"what": "bench", "x": 14, "y": 6},
+  {"what": "bench", "x": 3, "y": 7},
+  {"what": "bags", "x": 0, "y": 7},
+  {"what": "bags", "x": 8, "y": 12},
+  {"what": "bench", "x": 3, "y": 10},
+  {"what": "bench", "x": 12, "y": 12},
+  {"what": "mat", "x": 10, "y": 13, "name": "mat"}
+ ],
+ "people": [
+  {"x": 20, "y": 5, "who": "MART_EMPLOYEE", "faces": "down"},
+  {"x": 8, "y": 6, "who": "SCIENTIST_1", "faces": "down"},
+  {"x": 16, "y": 9, "who": "HIKER", "faces": "up"},
+  {"x": 19, "y": 12, "who": "OLD_WOMAN", "faces": "up"}
+ ],
+ "marks": {
+  "platform": [4, 6],
+  "peony": [10, 11],
+  "peonia": [11, 11]
+ },
+ "areas": {
+  "choke-peony": [10, 12, 11, 12]
+ }
+}

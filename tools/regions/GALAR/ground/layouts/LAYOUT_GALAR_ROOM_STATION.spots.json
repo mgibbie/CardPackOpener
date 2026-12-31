@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_ROOM_STATION","spots":{"clerk":[18,8],"platform":[10,10],"north-platform":[10,6],"ticket-clerk":[9,9],"clock":[2,12]},"doors":{"mat":{"at":[[10,13],[11,13]],"from":"down"}},"areas":{"choke-raihan":[10,8,11,8]},"edges":{}}

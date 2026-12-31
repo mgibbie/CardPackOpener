@@ -1,0 +1,231 @@
+{
+ "name": "GalarRoomStadiumLobbyGalarStadiumStow",
+ "about": "STOW-ON-SIDE STADIUM, the lobby in clay orange and violet: the carpet comes down from the two doors like two flights of stairs and meets before the street; two benches stand under the screen for those who watch from here, two more wait at each side wall, and the BALL GUY waits by the drinks",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumStow",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  ".....ccc..........ccc.....",
+  ".....ccc..........ccc.....",
+  ".....ccc..........ccc.....",
+  ".....cccc........cccc.....",
+  ".....cccc........cccc.....",
+  ".....ccccc......ccccc.....",
+  ".......ccc.....cccc.......",
+  ".......cccc....cccc.......",
+  "........cccccccccc........",
+  "........cccccccccc........",
+  "..........cccccc..........",
+  "..........cccccc..........",
+  ".........................."
+ ],
+ "stamps": [
+  {
+   "what": "drinks machine",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "poster",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "door to the changing rooms",
+   "x": 5,
+   "y": 0,
+   "name": "changing-door"
+  },
+  {
+   "what": "banner",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "screen on the wall",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "banner in the second colour",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "door to the pitch",
+   "x": 18,
+   "y": 0,
+   "name": "pitch-door"
+  },
+  {
+   "what": "poster with the sign",
+   "x": 22,
+   "y": 1
+  },
+  {
+   "what": "poster",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "what": "standing banner",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "what": "standing banner",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "what": "bench",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "bench",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "what": "round desk",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "what": "bench",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "bench",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "what": "plant",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "what": "bench",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "what": "bench",
+   "x": 23,
+   "y": 11
+  },
+  {
+   "what": "plant",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 22,
+   "y": 11
+  },
+  {
+   "what": "standing banner",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "what": "standing banner",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "what": "mat",
+   "x": 12,
+   "y": 15,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {
+   "x": 12,
+   "y": 9,
+   "who": "SINNOH_RECEPTIONIST",
+   "faces": "down"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "who": "EXPERT_M",
+   "faces": "up"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "who": "YOUNGSTER",
+   "faces": "up"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "who": "OLD_MAN",
+   "faces": "up"
+  },
+  {
+   "x": 20,
+   "y": 11,
+   "who": "NINJA_BOY",
+   "faces": "up"
+  },
+  {
+   "x": 5,
+   "y": 12,
+   "who": "WOMAN_2",
+   "faces": "left"
+  },
+  {
+   "x": 23,
+   "y": 6,
+   "who": "LASS",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "ball-guy": [
+   2,
+   5
+  ],
+  "desk": [
+   13,
+   11
+  ]
+ },
+ "areas": {
+  "choke-lab": [
+   19,
+   3,
+   19,
+   3
+  ]
+ },
+ "exits": []
+}

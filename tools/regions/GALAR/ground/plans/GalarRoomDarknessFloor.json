@@ -1,0 +1,36 @@
+{
+ "name": "GalarRoomDarknessFloor",
+ "about": "TOWER OF DARKNESS, a floor",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarDojotowers", "Building"],
+ "plan": [
+  "RRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRR",
+  "ekkkeeeeeekkkee",
+  "ekkkeeeeeekkkee",
+  "ekkkeeeeeekkkee",
+  "ekkkkkkkkkkkkee",
+  "ekkkkkkkkkkkkee",
+  "ekkkkkkkkkkkkee",
+  "ekkkkkkkkkkkkee",
+  "eeeekkkkkkeeeee",
+  "eeeeeeeeeeeeeee"
+ ],
+ "stamps": [
+  {"what": "court mark, red", "x": 5, "y": 7},
+  {"what": "stairs up, red", "door": [2, 2], "name": "stairs-up"},
+  {"what": "stairs down, red", "door": [11, 2], "name": "stairs-down"},
+  {"what": "tall candle, red floor", "x": 5, "y": 4},
+  {"what": "tall candle, red floor", "x": 8, "y": 4},
+  {"what": "tall candle, red floor", "x": 0, "y": 10},
+  {"what": "tall candle, red floor", "x": 13, "y": 10},
+  {"what": "tall candle, red floor", "x": 14, "y": 5},
+  {"what": "great lantern, red", "x": 4, "y": 0},
+  {"what": "paper window, red", "x": 6, "y": 0},
+  {"what": "great lantern, red", "x": 13, "y": 0}
+ ],
+ "marks": {
+  "student": [7, 7]
+ }
+}

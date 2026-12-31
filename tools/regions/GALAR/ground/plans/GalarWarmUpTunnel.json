@@ -1,0 +1,71 @@
+{
+ "name": "GalarWarmUpTunnel",
+ "about": "WARM-UP TUNNEL",
+ "kind": "cave",
+ "sheet": ["hoenn", "GalarGrotto"],
+ "shelves": [],
+ "like": "GraniteCave_1F",
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCllCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCllCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCC..ll...CCCCCCCCCCCCCCC",
+  "CCCCCCCMMMll....CCCCCCCCCCCCCC",
+  "CCC...MMMM......CCCCCCCCCCCCCC",
+  "CC..MMMMM.......CCCCCCCCCCCCCC",
+  "CC..MMMM......CCCCCCCC.....CCC",
+  "CC...........CCCCCCCCMM.....CC",
+  "CCC..........CCCCCCCMMM.....CC",
+  "CCCC..........CCCCCCMM......CC",
+  "CCCCCC......................CC",
+  "CCCCCC.....................CCC",
+  "CCCCCCC...................CCCC",
+  "CCCCCCCCCCC...............CCCC",
+  "CCCCCCCCCCC............CCCCCCC",
+  "CCCCCCCCCCCCC........CCCCCCCCC",
+  "CCCCCCCCCCCCC.......CCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "door": [16, 21], "name": "south-mouth"},
+  {"what": "mouth into daylight", "door": [10, 4], "name": "north-mouth"},
+  {"what": "roots over the wall", "x": 3, "y": 6},
+  {"what": "roots over the wall", "x": 15, "y": 12},
+  {"what": "roots over the wall", "x": 23, "y": 8},
+  {"what": "great mushrooms", "x": 24, "y": 12},
+  {"what": "small mushrooms", "x": 22, "y": 14},
+  {"what": "small mushrooms", "x": 27, "y": 14},
+  {"what": "small mushrooms", "x": 23, "y": 16},
+  {"what": "small mushrooms", "x": 12, "y": 8},
+  {"what": "boulder", "x": 9, "y": 14},
+  {"what": "stalagmites", "x": 2, "y": 10},
+  {"what": "rubble", "x": 6, "y": 14},
+  {"what": "rubble", "x": 21, "y": 17},
+  {"what": "fern", "x": 10, "y": 11},
+  {"what": "fern", "x": 14, "y": 17},
+  {"what": "fern", "x": 18, "y": 16},
+  {"what": "fern", "x": 26, "y": 16},
+  {"what": "fern", "x": 12, "y": 19},
+  {"what": "fern", "x": 4, "y": 14}
+ ],
+ "hidden": [
+  {"x": 12, "y": 16, "item": "THICK_CLUB"}
+ ],
+ "marks": {
+  "item-tr76": [3, 13],
+  "max-mushrooms": [25, 15],
+  "rival-klara-avery": [12, 11],
+  "item-heal-ball": [14, 9],
+  "diglett-1": [8, 12],
+  "diglett-2": [17, 17],
+  "diglett-3": [24, 16]
+ },
+ "areas": {
+  "choke-trial2-desert": [10, 6, 11, 6]
+ }
+}

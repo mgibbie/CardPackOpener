@@ -1,0 +1,139 @@
+{
+ "name": "GalarRoute5",
+ "about": "ROUTE 5: a green hollow between two hills; the dirt road goes down into it past the stone NURSERY in its walled garden, bends up between a ploughed field and a pond, drops again behind the pond and climbs to the foot of the great viaduct; a camp in a glade above the field",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "GalarNursery"
+ ],
+ "plan": [
+  "IIIIIIIIIIIIII..IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII..IIIIIIIIIIII",
+  "IIIIIIIIIIIIII..IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII..IIIIIIIIIIII",
+  "II.IIIIIIII......IIIIIIIIIIIIIIIIIIII........IIIIII....IIIIIIII.II",
+  "II.IIIIIIII......IIIIIIIIIIIIIIIIIIII..f...f.IIIIII....IIIIIIII.II",
+  "IIIIIIIIII........IIIIIIIIII..IIIIII....f...............IIIIIIIIII",
+  "IIIIIIIIII........IIIIIIIIII..IIIIII....................IIIIIIIIII",
+  ".IIIIII..........II..IIIIII..IIII...TT...........fTT.....IIIIIIII.",
+  ".IIIIII..........II..IIIIII..IIII...TT.f..........TT.....IIIIIIII.",
+  "IIII....II......f.................TTvvvvvvvvv...vvvv........IIIIII",
+  "IIII....II.....f...WWWWWWWWWWWWWWWTT..........,,,,,.........IIIIII",
+  ".II................W............fW....qqqqqq.f,,,,TT......f..II.II",
+  ".II.............,,,Wf.........FFFW...qqqqqqqqq....TT.....f...II.II",
+  ".......ff.....f.,,,Wf............W.f.qqqqqqqqqq...................",
+  "..............f.,,,W.f...........W..qqqqqqqqqq.f...f....dddd######",
+  "#####ddddddd....,,.W............fW...qqqqqqqf...TT....dddddd######",
+  "######ddddddd......W....ddd....f.W..f...f.......TT,,.dddddddd#####",
+  "####ddddddddd......Wf...ddd..ff..W..FFFFF..FFFFF,,,,.ddddddd######",
+  "FFFFFFF.ddddd......WWWWWdddWWWWWWW..ddddddd..,,,,,,,.dddd...FFFFFF",
+  "...ff....dddd.f........dddddd....ddddddddddddd.,,,,,.SSS..........",
+  ".........dddd....f...dddddddddddddddddddddddddd.,,,..dddd..,,,,...",
+  "..........ddd......ddddddddddddddd........dddddd....fddddd.,,,,.TT",
+  "..........SSS.dddddddddddddddd....pppppp....dddddd..ddddddd.,,,.TT",
+  "TTTT....dddddddddddddddddd..ff..pppppppppp.f.dddddddddddddd.TT..TT",
+  "TTTT.....dddddddddddd.........ppppppppppppp.f..ddddddddddd..TT..TT",
+  "TTTTTT....ddddd.,,,,,,,..TT...pppppppppppppp.....dddddd.....TTTTTT",
+  "TTTTTT.........,,,,,,,,,.TT....ppppppppppppp..,,,,,,,.......TTTTTT",
+  ".TTTTTTTTTTTT..TT,,,,,,,TT.TT....ppppppppp..TT,,,,,,,TTTTTTTTTT.TT",
+  ".TTTTTTTTTTTT..TT.......TT.TT......f...f....TT.......TTTTTTTTTT.TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {
+   "what": "NURSERY",
+   "door": [25, 14],
+   "name": "nursery-door"
+  },
+  {"what": "berry tree", "x": 46, "y": 13},
+  {"what": "tent", "x": 41, "y": 4},
+  {"what": "camp fire", "x": 46, "y": 6},
+  {"what": "signpost", "x": 14, "y": 15},
+  {"what": "letter box", "x": 22, "y": 18},
+  {"what": "round bush", "x": 22, "y": 16},
+  {"what": "round bush", "x": 28, "y": 16},
+  {"what": "round bush", "x": 5, "y": 13},
+  {"what": "round bush", "x": 30, "y": 12},
+  {"what": "round bush", "x": 29, "y": 23},
+  {"what": "round bush", "x": 62, "y": 22},
+  {"what": "round bush", "x": 35, "y": 17},
+  {"what": "round bush", "x": 0, "y": 20},
+  {"what": "round bush", "x": 65, "y": 12},
+  {"what": "round bush", "x": 20, "y": 14}
+ ],
+ "exits": [
+  {"side": "left", "from": 14, "to": 16},
+  {"side": "right", "from": 13, "to": 16}
+ ],
+ "signs": [
+  {"x": 14, "y": 16, "name": "signpost"},
+  {"x": 57, "y": 19, "board": "sign", "name": "bridge-sign"}
+ ],
+ "people": [
+  {"x": 27, "y": 16, "who": "WOMAN_5", "faces": "left"},
+  {"x": 45, "y": 15, "who": "FAT_MAN", "faces": "up"},
+  {"x": 44, "y": 24, "who": "FISHERMAN", "faces": "left"},
+  {"x": 5, "y": 10, "who": "HIKER", "faces": "right"},
+  {"x": 36, "y": 10, "who": "LITTLE_BOY", "faces": "right"},
+  {"x": 29, "y": 25, "who": "GIRL_2", "faces": "right"},
+  {"x": 58, "y": 11, "who": "OLD_MAN_1", "faces": "down"},
+  {"x": 18, "y": 19, "who": "GIRL_1", "faces": "right"}
+ ],
+ "trainers": [
+  {"x": 7, "y": 13, "who": "REPORTER_F", "faces": "down", "sees": 3},
+  {"x": 9, "y": 18, "who": "CAMERAMAN", "faces": "up", "sees": 2},
+  {"x": 47, "y": 7, "who": "MAN_4", "faces": "left", "sees": 2},
+  {"x": 33, "y": 20, "who": "BREEDER_F", "faces": "left", "sees": 4},
+  {"x": 46, "y": 21, "who": "BREEDER_M", "faces": "up", "sees": 3},
+  {"x": 54, "y": 22, "who": "BIKER", "faces": "right", "sees": 1},
+  {"x": 58, "y": 21, "who": "BIKER", "faces": "left", "sees": 1}
+ ],
+ "hidden": [
+  {"x": 40, "y": 5, "item": "BIG_MUSHROOM"},
+  {"x": 40, "y": 6, "item": "BIG_MUSHROOM"}
+ ],
+ "marks": {
+  "item-heal-ball": [8, 19],
+  "item-shed-shell": [31, 10],
+  "item-tm31-attract": [63, 23],
+  "nursery-pokemon-1": [21, 15],
+  "nursery-pokemon-2": [31, 14],
+  "bike-man": [56, 21],
+  "strong-eldegoss": [50, 26],
+  "item-heal-ball-2": [7, 19],
+  "item-heal-ball-3": [7, 18],
+  "hop-at-the-foot": [52, 21],
+  "pond": [37, 24],
+  "berry-tree": [47, 16],
+  "field": [41, 15],
+  "camp": [45, 7]
+ },
+ "shelves": [
+  [
+   [0, 0],
+   [14, 0],
+   [14, 6],
+   [12, 6],
+   [12, 11],
+   [15, 11],
+   [15, 21],
+   [5, 21],
+   [5, 19],
+   [0, 19]
+  ],
+  [
+   [52, 0],
+   [65, 0],
+   [65, 18],
+   [50, 18],
+   [50, 12],
+   [54, 12],
+   [54, 8],
+   [52, 8]
+  ]
+ ],
+ "like": "Route117",
+ "lowest": 7,
+ "moves": [
+  "surf"
+ ]
+}

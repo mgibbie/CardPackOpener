@@ -1,0 +1,425 @@
+{
+ "name": "GalarWyndon_NorthBank",
+ "about": "The N bank of WYNDON: two stone bridges cross the canal to a grand hotel under green domes. A long pool lies on the line of its red door between two rows of lamps, a rose garden hides in the wood W of it, and E of it a basin of the canal comes up to a quay",
+ "kind": "city",
+ "sheet": [
+  "hoenn",
+  "GalarWyndonpark"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTT.ccHHHHHHcc.TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT.cccccccccc.TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT.......cccccccccc.....TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..TT...cccccccccc.....TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT......TT...cccccccccc..TT.TT......TTTTTTTT",
+  "TTTTTTTTTT...........cccccccccc..TT.TT..TT..TTTTTTTT",
+  "TTTT......TT....TT...cccccccccc.........TT....TTTTTT",
+  "TTTT.HHHHHTT....TT...ccccccccccccccccc........TTTTTT",
+  "TT..H#####H........ccccccccccccccccccc....TT....TTTT",
+  "TT..H#####H........ccccccccccccccccccc....TT.TT.TTTT",
+  "TT..H#####H..ccccccccccc####ccccccccccc......TT.TTTT",
+  "TT..H.###.H..ccccccccccc####ccccccccccc.........TTTT",
+  "TT....###.H..ccccccccccc####ccccccccccc.........TTTT",
+  "TT...#####...ccccHHH.##########.HHHcccc..HHHHHH.TTTT",
+  "TT.###..###..ccccH...###pppp###...Hcccc...#####...TT",
+  "TT.###TT#####cccc...####pppp####...cccc#########..TT",
+  "TT.###TT#####ccccTT.####pppp####.TTcccc#########TTTT",
+  "TT..##..###..ccccTT.####pppp####.TTcccc..######.TTTT",
+  "TT...####H...cccc...####pppp####...ccc.HHH#####...TT",
+  "TT....###H...ccccTT.####pppp####.TTccc.....####...TT",
+  "TTTTHHHHHH...ccc.TT.####pppp####.TTccc.....####.....",
+  "TTTT.........ccc.H...##########...Hcccc.TT.####ppppp",
+  "TTTT.........ccccHHH.##########.HHHcccc.TT.####ppppp",
+  "TTTT........cccccc.ccccc####ccccc.cccccc...####ppppp",
+  "....TTccccccccccccccccccccccccccccccccccccccccpppppp",
+  "....TT..ccccccccccccccccccccccccccccccccccccccpppppp",
+  "ppppp.........................................pppppp",
+  "pppppppppppppppppppppppppppppppppppppppppppppppppppp",
+  "pppppppppppppppppppppppppppppppppppppppppppppppppppp",
+  "pppppppppppppppppppppppppppppppppppppppppppppppppppp",
+  ".....ccccccccccccccccccccccccccccccccccccccccc......",
+  ".....ccccccccccccccccccccccccccccccccccccccccc......",
+  "TTTT..ccccccccccccccccccccccccccc...cccccccc..TTTTTT",
+  "TTTT................ccccc.....................TTTTTT",
+  "TTTTTTTTTTTTTTTTTTH.cccccHTTTTTTTTHTTTTTTTTTTHTTTTTT",
+  "TTTTTTTTTTTTTTTTTTH.cccccHTTTTTTTTHTTTTTTTTTTHTTTTTT"
+ ],
+ "stamps": [
+  {
+   "what": "canal bridge",
+   "x": 12,
+   "y": 26
+  },
+  {
+   "what": "canal bridge",
+   "x": 34,
+   "y": 26
+  },
+  {
+   "what": "hotel on cobbles",
+   "x": 21,
+   "y": 0,
+   "name": "rose-of-the-rondelands-door"
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 22,
+   "y": 11
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 22,
+   "y": 15
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 29,
+   "y": 11
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 29,
+   "y": 15
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "what": "street lamp",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "what": "street lamp",
+   "x": 39,
+   "y": 10
+  },
+  {
+   "what": "street lamp on cobbles",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "what": "street lamp on cobbles",
+   "x": 35,
+   "y": 21
+  },
+  {
+   "what": "street lamp on cobbles",
+   "x": 26,
+   "y": 29
+  },
+  {
+   "what": "street lamp on cobbles",
+   "x": 9,
+   "y": 29
+  },
+  {
+   "what": "street lamp on cobbles",
+   "x": 32,
+   "y": 29
+  },
+  {
+   "what": "street lamp on cobbles",
+   "x": 42,
+   "y": 29
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "what": "roses",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "what": "roses",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "what": "roses",
+   "x": 32,
+   "y": 14
+  },
+  {
+   "what": "roses",
+   "x": 32,
+   "y": 21
+  },
+  {
+   "what": "roses",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "what": "roses",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "what": "roses",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "what": "roses",
+   "x": 39,
+   "y": 14
+  },
+  {
+   "what": "roses",
+   "x": 39,
+   "y": 19
+  },
+  {
+   "what": "roses",
+   "x": 39,
+   "y": 17
+  },
+  {
+   "what": "roses",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "what": "roses",
+   "x": 42,
+   "y": 12
+  },
+  {
+   "what": "roses",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "what": "roses",
+   "x": 31,
+   "y": 3
+  },
+  {
+   "what": "bench on slabs",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "what": "bench on slabs",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "what": "bench on slabs",
+   "x": 29,
+   "y": 18
+  },
+  {
+   "what": "bench on slabs",
+   "x": 44,
+   "y": 15
+  },
+  {
+   "what": "bench on slabs",
+   "x": 44,
+   "y": 18
+  },
+  {
+   "what": "red car on cobbles",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "what": "black cab on cobbles",
+   "x": 34,
+   "y": 11
+  },
+  {
+   "what": "bench on cobbles",
+   "x": 28,
+   "y": 31
+  },
+  {
+   "what": "bench on cobbles",
+   "x": 7,
+   "y": 31
+  },
+  {
+   "what": "bench on cobbles",
+   "x": 39,
+   "y": 31
+  },
+  {
+   "what": "manhole on cobbles",
+   "x": 29,
+   "y": 24
+  },
+  {
+   "what": "manhole on cobbles",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "what": "manhole on cobbles",
+   "x": 36,
+   "y": 20
+  },
+  {
+   "what": "manhole on cobbles",
+   "x": 12,
+   "y": 31
+  },
+  {
+   "what": "phone box on cobbles",
+   "x": 34,
+   "y": 7
+  },
+  {
+   "what": "bin on cobbles",
+   "x": 33,
+   "y": 9
+  }
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 20,
+   "to": 24
+  }
+ ],
+ "areas": {
+  "square": [
+   17,
+   13,
+   34,
+   23
+  ]
+ },
+ "marks": {
+  "eric-three": [
+   45,
+   20
+  ],
+  "item-air-balloon": [
+   35,
+   9
+  ],
+  "hidden-black-sludge": [
+   29,
+   24
+  ],
+  "hidden-big-nugget": [
+   12,
+   17
+  ]
+ },
+ "signs": [
+  {
+   "x": 19,
+   "y": 33,
+   "board": "sign",
+   "name": "sign-north-bank"
+  },
+  {
+   "x": 20,
+   "y": 10,
+   "board": "sign",
+   "name": "sign-hotel"
+  },
+  {
+   "x": 11,
+   "y": 14,
+   "board": "sign",
+   "name": "sign-garden"
+  },
+  {
+   "x": 41,
+   "y": 14,
+   "board": "sign",
+   "name": "sign-lawn"
+  }
+ ],
+ "people": [
+  {
+   "x": 25,
+   "y": 12,
+   "who": "GENTLEMAN",
+   "faces": "down"
+  },
+  {
+   "x": 29,
+   "y": 14,
+   "who": "WOMAN_2",
+   "faces": "left"
+  },
+  {
+   "x": 14,
+   "y": 19,
+   "who": "MAN_1",
+   "faces": "down"
+  },
+  {
+   "x": 37,
+   "y": 16,
+   "who": "LASS",
+   "faces": "up"
+  },
+  {
+   "x": 5,
+   "y": 17,
+   "who": "OLD_WOMAN",
+   "faces": "up"
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "who": "OLD_MAN",
+   "faces": "left"
+  },
+  {
+   "x": 24,
+   "y": 25,
+   "who": "BOY_2",
+   "faces": "down"
+  },
+  {
+   "x": 40,
+   "y": 30,
+   "who": "MAN_3",
+   "faces": "left"
+  },
+  {
+   "x": 15,
+   "y": 32,
+   "who": "GIRL_1",
+   "faces": "up"
+  },
+  {
+   "x": 43,
+   "y": 11,
+   "who": "LITTLE_BOY",
+   "faces": "down"
+  },
+  {
+   "x": 35,
+   "y": 25,
+   "who": "SCHOOL_KID_M",
+   "faces": "right"
+  }
+ ],
+ "items": [],
+ "hidden": [
+  {
+   "x": 33,
+   "y": 9,
+   "item": "MAX REVIVE"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "name": "GalarRoomUpstairsGalarFlats",
+ "about": "LEON's old room: his caps on their hooks above a red rug, with a basket where one day a CHARMANDER sleeps",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarFlats",
+  "Building"
+ ],
+ "plan": [
+  "PPPPPPPPPP",
+  "PPPPPPPPPP",
+  "pppppppppp",
+  "pprrrrrppp",
+  "pprrrrrppp",
+  "pprrrrrppp",
+  "pprrrrrppp",
+  "pppppppppp"
+ ],
+ "stamps": [
+  {
+   "what": "bed",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "caps on hooks",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "clock",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "stairs down",
+   "x": 7,
+   "y": 0,
+   "name": "stairs"
+  },
+  {
+   "what": "dog's basket on red rug",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "pot plant",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "table",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "chair, faces right",
+   "x": 7,
+   "y": 6
+  }
+ ],
+ "marks": {
+  "charmander": [
+   5,
+   5
+  ]
+ }
+}

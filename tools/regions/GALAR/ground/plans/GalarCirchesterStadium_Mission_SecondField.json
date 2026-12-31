@@ -1,0 +1,167 @@
+{
+ "name": "GalarCirchesterStadium_Mission_SecondField",
+ "about": "CIRCHESTER STADIUM, the second field: narrower, a crooked lane between banks of snow blocks, and ice lies on it, so that one who has set out cannot stop. Rocks stand where the right line ends, pits where the others do. The way out is in the other corner",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarMissionPits",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAAA|AAAAAAAAAAAAAaaaAAAA|AAAA",
+  "AAAA|AAAAAaaaAAAAaaaaaAAA|AAAA",
+  "AAAA|AAAAAAAAAAAAAAAAAAAA|AAAA",
+  "EEEEEEeWWWWWWWWWWWWWWWWijjjjjj",
+  "EEEEEEeWWWWWWWWWWWWWWWWijjjjjj",
+  "EEEEEEe,,,pzzzzzz.p....ijjjjjj",
+  "EEEEEEe,,,.zzzzzz..p...ijjjjjj",
+  "EEEEEEe...pzzzz.......pijjjjjj",
+  "EEEEEEeBBBBBBBB..pppp.Bi______",
+  "EEEEEEeBBBBBBBB....zzzBijjjjjj",
+  "EEEEEEeBB..pp......zzzBijjjjjj",
+  "EEEEEEeBB.....pppBBBBBBijjjjjj",
+  "______eBBp..p..BBBBBBBBijjjjjj",
+  "EEEEEEeBBp.pp..BBBBBBBBijjjjjj",
+  "EEEEEEeBBp..pp.BBBBBBBBijjjjjj",
+  "EEEEEEeBB...pppBBBBBBBBijjjjjj",
+  "EEEEEEeB...zzz.......BBi______",
+  "EEEEEEeB..pzzz.p..p..BBijjjjjj",
+  "EEEEEEe.pppppp..pp.pp..ijjjjjj",
+  "EEEEEEe....,,,,,,,.....ijjjjjj",
+  "EEEEEEe....,,,,,,,.....ijjjjjj",
+  "EEEEEEe.....,,,,,......ijjjjjj",
+  "EEEEEEeuuuuuuuuuuuuuuuuijjjjjj",
+  "VVVV|VVVVVVVVVVVVVVVVVVVV|VVVV",
+  "VVVV|VVVVVVVVVVVVVVVVVVVV|VVVV",
+  "VVVV|VVVVVVVVVVVVVVVVVVVV|VVVV"
+ ],
+ "stamps": [
+  {
+   "what": "floodlights",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "what": "waving flag",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "what": "hanging banner in the second colour",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "what": "tunnel",
+   "x": 8,
+   "y": 4,
+   "name": "finish"
+  },
+  {
+   "what": "south tunnel",
+   "x": 13,
+   "y": 24,
+   "name": "start"
+  },
+  {
+   "what": "rock",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "what": "rock",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "what": "rock",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "what": "rock",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "what": "open pit",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "what": "open pit",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "what": "open pit",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "what": "open pit",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "what": "spikes of ice",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "what": "great open pit",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "what": "lamp, dark",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "what": "lamp, dark",
+   "x": 7,
+   "y": 20
+  },
+  {
+   "what": "small flag",
+   "x": 17,
+   "y": 18
+  }
+ ],
+ "trainers": [
+  {
+   "x": 13,
+   "y": 14,
+   "who": "BEAUTY",
+   "faces": "left",
+   "sees": 2
+  },
+  {
+   "x": 18,
+   "y": 12,
+   "who": "BUG_CATCHER",
+   "faces": "left",
+   "sees": 2
+  }
+ ],
+ "marks": {
+  "fall-back": [
+   14,
+   23
+  ]
+ },
+ "exits": []
+}

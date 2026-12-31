@@ -1,0 +1,71 @@
+{
+ "name": "GalarRoomStadiumLobbyGalarStadium",
+ "about": "TURFFIELD STADIUM, the lobby: a round desk in the middle of a green carpet that leads from the street to both doors, sponsors' banners and the BALL GUY in a corner of his own",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadium",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "..........................",
+  "..........................",
+  ".....cccccccccccccccc.....",
+  ".....cccccccccccccccc.....",
+  "........cc......cc........",
+  "........cc......cc........",
+  "........cc......cc..cccc..",
+  "........cc......cc..cccc..",
+  "........cccccccccc..cccc..",
+  "........cccccccccc........",
+  "..........cccccc..........",
+  "..........cccccc..........",
+  ".........................."
+ ],
+ "stamps": [
+  {"what": "drinks machine", "x": 0, "y": 1},
+  {"what": "banner", "x": 3, "y": 0},
+  {"what": "door to the changing rooms", "x": 5, "y": 0, "name": "changing-door"},
+  {"what": "banner in the second colour", "x": 8, "y": 0},
+  {"what": "screen on the wall", "x": 11, "y": 1},
+  {"what": "banner in the second colour", "x": 16, "y": 0},
+  {"what": "door to the pitch", "x": 18, "y": 0, "name": "pitch-door"},
+  {"what": "banner", "x": 21, "y": 0},
+  {"what": "poster with the sign", "x": 23, "y": 1},
+  {"what": "round desk", "x": 10, "y": 7},
+  {"what": "plant", "x": 18, "y": 3},
+  {"what": "plant", "x": 20, "y": 3},
+  {"what": "bench", "x": 1, "y": 7},
+  {"what": "bench", "x": 4, "y": 7},
+  {"what": "bench", "x": 1, "y": 11},
+  {"what": "plant", "x": 4, "y": 11},
+  {"what": "plant", "x": 0, "y": 13},
+  {"what": "plant", "x": 7, "y": 14},
+  {"what": "standing banner", "x": 19, "y": 8},
+  {"what": "standing banner", "x": 24, "y": 8},
+  {"what": "bench", "x": 20, "y": 13},
+  {"what": "plant", "x": 25, "y": 13},
+  {"what": "plant", "x": 18, "y": 14},
+  {"what": "mat", "x": 12, "y": 15, "name": "mat"}
+ ],
+ "people": [
+  {"x": 8, "y": 13, "who": "WOMAN_2", "faces": "right"},
+  {"x": 5, "y": 9, "who": "MAN_3", "faces": "up"},
+  {"x": 23, "y": 6, "who": "LITTLE_GIRL", "faces": "up"},
+  {"x": 7, "y": 5, "who": "BOY_1", "faces": "up"},
+  {"x": 12, "y": 12, "who": "OLD_MAN_1", "faces": "up"},
+  {"x": 4, "y": 14, "who": "LASS", "faces": "right"},
+  {"x": 12, "y": 9, "who": "SINNOH_RECEPTIONIST", "faces": "down"}
+ ],
+ "marks": {
+  "ball-guy": [21, 9],
+  "mattia-trade": [8, 13],
+  "desk": [13, 10]
+ },
+ "areas": {
+  "choke-heirs": [19, 3, 19, 3]
+ }
+}

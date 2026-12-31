@@ -1,0 +1,96 @@
+{
+ "name": "GalarRoomChangingRoomGalarStadiumBallonlea",
+ "about": "BALLONLEA STADIUM, the changing room: an actors' room. Mirrors for the paint on one side, lockers with one left open on the other, a shirt with a number by the door, a plum runner that widens like a skirt towards the lobby",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumBallonlea",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "......ccc.....",
+  "......ccc.....",
+  "......ccc.....",
+  ".....ccccc....",
+  "....ccccccc...",
+  "....ccccccc...",
+  ".............."
+ ],
+ "stamps": [
+  {
+   "what": "mirror",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "mirror",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "shirt 1",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "what": "door to the pitch",
+   "x": 6,
+   "y": 0,
+   "name": "field-door"
+  },
+  {
+   "what": "open locker",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "what": "low bench",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "low bench",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "lockers",
+   "x": 10,
+   "y": 1
+  }
+ ],
+ "people": [
+  {
+   "x": 3,
+   "y": 3,
+   "who": "BEAUTY",
+   "faces": "up"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "who": "OLD_WOMAN",
+   "faces": "up"
+  }
+ ],
+ "exits": []
+}

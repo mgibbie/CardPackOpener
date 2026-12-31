@@ -1,0 +1,40 @@
+{
+ "name": "GalarTowerOfWaters_5F",
+ "about": "TOWER OF WATERS, the top floor",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarDojotowers", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "bbbbbcccccbbbbb",
+  "bbbbbcccccbbbbb",
+  "bbbcccccccccbbb",
+  "bbbcccccccccbbb",
+  "bcccccccccccccb",
+  "bcccccccccccccb",
+  "bbbcccccccccbbb",
+  "bbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "court mark, blue", "x": 5, "y": 6},
+  {"what": "scroll of waters", "x": 6, "y": 0},
+  {"what": "stairs down, blue", "door": [13, 2], "name": "stairs-down"},
+  {"what": "great lantern, blue", "x": 4, "y": 0},
+  {"what": "great lantern, blue", "x": 9, "y": 0},
+  {"what": "great lantern, blue", "x": 0, "y": 0},
+  {"what": "tall candle", "x": 4, "y": 3},
+  {"what": "tall candle", "x": 10, "y": 3},
+  {"what": "tall candle", "x": 1, "y": 5},
+  {"what": "tall candle", "x": 13, "y": 5},
+  {"what": "tall candle", "x": 1, "y": 10},
+  {"what": "tall candle", "x": 13, "y": 10}
+ ],
+ "reasons": [
+  {"what": "stands here 6 times", "why": "the candles are what this tower is known by"}
+ ],
+ "marks": {
+  "mustard": [7, 5]
+ }
+}

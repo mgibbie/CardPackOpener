@@ -1,0 +1,37 @@
+{
+ "name": "GalarRoomCottage",
+ "about": "a stone cottage: a kettle on the hearth, and the dog's basket in the warm place before it",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarHomes",
+  "Building"
+ ],
+ "plan": [
+  "SSSSSSSSSSS",
+  "SSSSSSSSSSS",
+  "sssssssssss",
+  "ssssrrrrsss",
+  "ssssrrrrsss",
+  "ssssrrrrsss",
+  "ssssrrrrsss",
+  "sssssssssss",
+  "sssssssssss"
+ ],
+ "stamps": [
+  {"what": "dresser", "x": 0, "y": 0},
+  {"what": "clock", "x": 2, "y": 0},
+  {"what": "hearth with a kettle", "x": 4, "y": 0},
+  {"what": "window", "x": 7, "y": 0},
+  {"what": "bookcase", "x": 9, "y": 0},
+  {"what": "dog's basket on red rug", "x": 5, "y": 4},
+  {"what": "table", "x": 1, "y": 4},
+  {"what": "chair, faces right", "x": 0, "y": 5},
+  {"what": "chair, faces left", "x": 3, "y": 5},
+  {"what": "sofa", "x": 8, "y": 4},
+  {"what": "low table", "x": 8, "y": 6},
+  {"what": "pot plant", "x": 10, "y": 7},
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"},
+  {"what": "parcels", "x": 0, "y": 7}
+ ]
+}

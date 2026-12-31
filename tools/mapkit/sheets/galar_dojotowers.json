@@ -1,0 +1,37 @@
+{
+"set": "gTileset_GalarDojotowers",
+"game": "emerald",
+"notes": "GalarDojotowers: every floor of the TOWER OF WATERS (blue) and of the TOWER OF DARKNESS (red). Sheet [\"hoenn\",\"GalarDojotowers\",\"Building\"]. The wall is THREE rows high (y 0 to 2). Take one colour for a map.\nBlue: W wall, b boards, c court. Red: R wall, e boards, k court. The court is a rug of any size, 8 x 5 or more, with 'court mark' 4x3 in its middle.\n'stairs up' and 'stairs down' 3x3 (y 0, door 1,2), 'paper window' 3x3 (y 0), each with ', blue' or ', red'. Candles in rows on both sides of the court: 'tall candle' 1x2 every second row, 'bench of candles' and 'bench of candles, burnt down' 3x2, these against the wall (y 2).\nGround floor: 'mat' (blue) or 'red mat' on the last row. Top floor: 'scroll of waters' or 'scroll of darkness' 3x4 (y 0, its foot stands on the first row of boards) between two of 'great lantern, blue' or 'red' 2x3 (y 0).",
+"primary": "gTileset_Building",
+"letters": {
+  "W": {"name": "plaster between blue posts, panels below, 3 rows", "solid": true, "edges": true, "joins": "", "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  "b": {"name": "bare boards, blue tower", "edges": true, "joins": "c", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}},
+  "c": {"name": "the blue court with its white line, walked on", "blob": [517, 518, 519, 520, 521, 522, 523, 524, 525], "thin": {"h": [526, 527, 528], "v": [529, 530, 531], "one": 532}, "joins": ""},
+  "R": {"name": "plaster between red posts, panels below, 3 rows", "solid": true, "edges": true, "joins": "", "blob": [604, 604, 604, 605, 605, 605, 606, 606, 606], "thin": {"v": [604, 605, 606], "h": [606, 606, 606], "one": 606}},
+  "e": {"name": "bare boards, red tower", "edges": true, "joins": "k", "blob": [607, 607, 607, 608, 608, 608, 608, 608, 608], "thin": {"v": [607, 608, 608], "h": [607, 607, 607], "one": 607}},
+  "k": {"name": "the red court with its white line, walked on", "blob": [609, 610, 611, 612, 613, 614, 615, 616, 617], "thin": {"h": [618, 619, 620], "v": [621, 622, 623], "one": 624}, "joins": ""}
+},
+"things": {
+  "court mark, blue": {"ids": [[533, 534, 535, 536], [537, 538, 539, 540], [541, 542, 543, 544]], "solid": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]},
+  "stairs up, blue": {"ids": [[545, 546, 547], [548, 549, 550], [551, 552, 553]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "stairs down, blue": {"ids": [[554, 555, 556], [557, 558, 559], [560, 561, 562]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "paper window, blue": {"ids": [[563, 564, 565], [566, 567, 568], [569, 570, 571]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "great lantern, blue": {"ids": [[572, 573], [574, 575], [576, 577]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "tall candle": {"ids": [[578], [579]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "bench of candles": {"ids": [[580, 581, 582], [583, 584, 585]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "bench of candles, burnt down": {"ids": [[586, 587, 588], [589, 590, 591]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "scroll of waters": {"ids": [[592, 593, 594], [595, 596, 597], [598, 599, 600], [601, 602, 603]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "court mark, red": {"ids": [[625, 626, 627, 628], [629, 630, 631, 632], [633, 634, 635, 636]], "solid": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]},
+  "stairs up, red": {"ids": [[637, 638, 639], [640, 641, 642], [643, 644, 645]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "stairs down, red": {"ids": [[646, 647, 648], [649, 650, 651], [652, 653, 654]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "paper window, red": {"ids": [[655, 656, 657], [658, 659, 660], [661, 662, 663]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "great lantern, red": {"ids": [[664, 665], [666, 667], [668, 669]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "tall candle, red floor": {"ids": [[670], [671]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "bench of candles, red floor": {"ids": [[672, 673, 674], [675, 676, 677]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "bench of candles, burnt down, red floor": {"ids": [[678, 679, 680], [681, 682, 683]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "scroll of darkness": {"ids": [[684, 685, 686], [687, 688, 689], [690, 691, 692], [693, 694, 695]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "mat": {"ids": [[696, 697]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "wide mat": {"ids": [[696, 698, 697]], "solid": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]], "elevation": [[0, 0, 0]]},
+  "red mat": {"ids": [[699, 700]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]}
+}
+}

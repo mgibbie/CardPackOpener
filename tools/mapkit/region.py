@@ -341,6 +341,8 @@ class World:
         if road:
             whole = not any(a.kind[c[1], c[0]] in ROAD and b.kind[d[1], d[0]] in ROAD for c, d in ((edge(a, j['side'], i), edge(b, BACK[j['side']], i - j['offset'])) for i in opening if i in span))
             (self.fail if whole or len(road) > 1 else self.look)(p, 'the join %s: %s at %s' % (name, 'the road stops at the border' if whole else 'the road is shifted or of another width', _runs(road)))
+        wide = {i for w in p.get('widens') or [] if w['side'] == j['side'] and w['map'] == j['map'] for i in range(w['from'], w['to'] + 1)}
+        found['beyond'] = [i for i in found['beyond'] if i not in wide]         # the atlas widens this opening later: a rope lies there till then
         say('beyond', self.look if len(found['beyond']) < 3 else self.fail, 'both sides are open beyond the opening of the atlas')
         say('swim', self.look, 'a second way over the border, by water,')
         say('half', self.look, 'one side is open, the other shut')

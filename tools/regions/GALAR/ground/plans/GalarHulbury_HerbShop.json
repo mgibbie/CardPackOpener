@@ -1,0 +1,37 @@
+{
+ "name": "GalarHulbury_HerbShop",
+ "about": "The herb shop: bitter bundles hang from the wall and from the beam across the room, one walks under them to the counter",
+ "kind": "house",
+ "sheet": ["hoenn", "GalarGoods", "Building"],
+ "plan": [
+  "BBBBBBBBBBB",
+  "BBBBBBBBBBB",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "chest of small drawers", "x": 0, "y": 0, "name": "small-drawers"},
+  {"what": "herbs on the wall", "x": 3, "y": 0},
+  {"what": "herbs on the wall", "x": 7, "y": 0},
+  {"what": "beam with herbs", "x": 0, "y": 3},
+  {"what": "beam with herbs", "x": 5, "y": 3},
+  {"what": "beam with herbs, 1 wide", "x": 10, "y": 3},
+  {"what": "beam with herbs", "x": 0, "y": 5},
+  {"what": "counter on beams", "x": 7, "y": 5, "name": "counter"},
+  {"what": "table with a mortar", "x": 0, "y": 7},
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"},
+  {"what": "sacks", "x": 9, "y": 8},
+  {"what": "stool", "x": 4, "y": 8}
+ ],
+ "people": [
+  {"x": 8, "y": 5, "who": "EXPERT_F", "faces": "down"},
+  {"x": 3, "y": 7, "who": "SCHOOL_KID_M", "faces": "left"}
+ ],
+ "marks": {"seller": [8, 5], "before-the-counter": [8, 7]},
+ "exits": []
+}

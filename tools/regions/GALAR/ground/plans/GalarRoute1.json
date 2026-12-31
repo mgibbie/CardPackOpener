@@ -1,0 +1,92 @@
+{
+ "name": "GalarRoute1",
+ "about": "ROUTE 1: a lane between low walls and daisies; it bends round a pasture with a lilac gate, past a ploughed field, and crosses a stream on a bridge of slabs into WEDGEHURST",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "GalarLanes"
+ ],
+ "plan": [
+  "TTTTTTTTTTTT.W###WTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT.W###WTTTTTTTTTTTTTTTT",
+  ".............W###W................",
+  "pppppppppppppp###ppppppppppppppppp",
+  "pppppppppppppp###ppppppppppppppppp",
+  "pppppppppppppp###ppppppppppppppppp",
+  "..............###.................",
+  "TT............%%%.................",
+  "TTHHHHHHHHHH..ddd......,,,,,.TTTTT",
+  "TTHf......fH..ddd....,,,,,,,,TTTTT",
+  "TTH..qqqq..H..dddd..,,,,,,,,,.TTTT",
+  "TTH.qqqqqq.H...ddd...,,,,,,,,.TTTT",
+  "TTH.qqqqqq.H...ddd....,,,,,,,,TTTT",
+  "TTH..qqqqq.H..dddd.....,,,,,,,TTTT",
+  "TTH.qqqq...H.dddd........,,,,TTTTT",
+  "TTHff....f.Hdddd.............TTTTT",
+  "TTHHHHHHHHHHddd...vvvvvvvvvvTTTTTT",
+  "TT........W.ddd.............TTTTTT",
+  "TT..TT..f.Wfddd....WWWWWWW...TTTTT",
+  "TTTTTT...fW.ddd....W.....W...TTTTT",
+  "TTTT.....fW.dddd.f.W.....WWWW..TTT",
+  ".TTTT.....Wf.ddd..fW........W..TTT",
+  ".TTTT........ddd...W........W.TTTT",
+  "TTTTTTTT.....ddd.TTW.f......W.TTTT",
+  "TTTTTTTT.....ddd.TTW........WTTTTT",
+  "TTTTTT.TT.W..dddf..Wf......fWTTTTT",
+  "TTTTTT.TT.W..dddd..WWWWWWWWWW..TTT",
+  "TTTTTT....W...ddd..............TTT",
+  "TTTTTT....W...dddddd..........TTTT",
+  "TTTTvvvvvvvvvvvdddddd.........TTTT",
+  "TTTT...........dddddd........TTTTT",
+  "TTTT.,,,,,...TT..ddd.........TTTTT",
+  "TTTT,,,,,,,..TT...dd........f..TTT",
+  "TT..,,,,,,,,TT...ddd....f......TTT",
+  "TT.,,,,,,,,,TT..dddd...TT.....TTTT",
+  "TTTT,,,,,,,,,,..ddd....TT.....TTTT",
+  "TTTT.,,,,,,,,,.dddd...TT......TTTT",
+  "TTTTTT,,,,,,,.ddddd...TT......TTTT",
+  "TTTTTT.,,,,...ddd....TTTT...TTTTTT",
+  "TTTTTT....W..dddd....TTTT.f.TTTTTT",
+  "TTTTTT....Wf.ddd.f..TTTTTTTTTTTTTT",
+  "TW.......fW.ddddf...TTTTTTTTTTTTTT",
+  "TWTTTTTTTT..ddd...TTTTTTTTTTTTTTTT",
+  "TWTTTTTTTT..ddd...TTTTTTTTTTTTTTTT",
+  "TWTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTT",
+  "TWTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "slab bridge", "x": 13, "y": 3},
+  {"what": "lilac gate", "x": 22, "y": 25},
+  {"what": "trough", "x": 20, "y": 20},
+  {"what": "hay cart", "x": 25, "y": 22},
+  {"what": "gate open", "x": 7, "y": 15},
+  {"what": "scarecrow on field", "x": 6, "y": 11},
+  {"what": "round bale", "x": 25, "y": 29},
+  {"what": "bales", "x": 27, "y": 34},
+  {"what": "birch", "x": 22, "y": 29},
+  {"what": "round bush", "x": 21, "y": 33},
+  {"what": "round bale", "x": 25, "y": 36},
+  {"what": "birch", "x": 18, "y": 8},
+  {"what": "signpost", "x": 18, "y": 12}
+ ],
+ "exits": [
+  {"side": "down", "from": 12, "to": 14},
+  {"side": "up", "from": 14, "to": 16}
+ ],
+ "items": [
+  {"x": 28, "y": 37, "item": "POTION"},
+  {"x": 27, "y": 13, "item": "PARALYZE_HEAL"}, {"x": 23, "y": 10, "item": "PARALYZE_HEAL"}
+ ],
+ "signs": [
+  {"x": 17, "y": 42, "board": "sign", "name": "route-sign"}
+ ],
+ "people": [
+  {"x": 12, "y": 28, "who": "GIRL_1", "faces": "right"},
+  {"x": 18, "y": 14, "who": "MAN_3", "faces": "left"}
+ ],
+ "marks": {
+  "hop": [14, 24],
+  "wooloo-behind-the-gate": [22, 26],
+  "wooloo-on-the-road": [17, 28]
+ }
+}

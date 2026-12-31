@@ -1,0 +1,39 @@
+{
+ "name": "GalarRoomChangingRoomGalarStadiumHulbury",
+ "about": "HULBURY STADIUM, the changing room: a long mirror and the numbered shirts on one side, lockers with one left open on the other, benches like rowing banks, and a blue carpet between two wave banners before the door to the field",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarStadiumHulbury", "Building"],
+ "plan": [
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "..............",
+  ".....ccccc....",
+  ".....ccccc....",
+  "......ccc.....",
+  "......ccc.....",
+  "......ccc.....",
+  ".............."
+ ],
+ "stamps": [
+  {"what": "mirror", "x": 0, "y": 1},
+  {"what": "shirt 3", "x": 2, "y": 1},
+  {"what": "shirt 1", "x": 4, "y": 1},
+  {"what": "door to the pitch", "x": 6, "y": 0, "name": "field-door"},
+  {"what": "lockers", "x": 10, "y": 1},
+  {"what": "open locker", "x": 12, "y": 1},
+  {"what": "plant", "x": 13, "y": 8},
+  {"what": "low bench", "x": 0, "y": 5},
+  {"what": "low bench", "x": 2, "y": 7},
+  {"what": "low bench", "x": 11, "y": 6},
+  {"what": "standing banner", "x": 5, "y": 3},
+  {"what": "standing banner", "x": 9, "y": 3},
+  {"what": "plant", "x": 0, "y": 8},
+  {"what": "wide mat", "x": 6, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "BEAUTY", "faces": "up"},
+  {"x": 12, "y": 4, "who": "SWIMMER_M", "faces": "up"}
+ ],
+ "exits": []
+}

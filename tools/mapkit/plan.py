@@ -165,6 +165,10 @@ class Plan:
                                 g[2 * y][2 * x + a + on] = g[2 * y + 1][2 * x + a + on] = 'T'
                     elif c not in '. ':
                         raise PlanError('trees: only T and . , not "%s" (row %d)' % (c, y))
+        mist = self.sheet.letters.get('T', {}).get('mist', {})      # a wood's trees in other pictures, each with a letter of its own
+        self.mist = {(x, y): c for y, r in enumerate(g) for x, c in enumerate(r) if c in mist}
+        for x, y in self.mist:
+            g[y][x] = 'T'
         for y, r in enumerate(g):
             for x, c in enumerate(r):
                 if c == ' ':
@@ -407,6 +411,7 @@ class Built:
     def __init__(self, plan, learned=True):
         self.plan = plan
         board = Board(plan.sheet, plan.letters, plan.high, plan.fixed, plan.under)
+        board.mist, board.placed = plan.mist, plan.placed
         near = learn.load(plan.game, plan.primary)[0] if learned else None
         self.ids = lay(board, near)
         for x0, y0, x1, y1 in plan.d.get('lit', []):       # the edge of a dark wood towards a sunny map
@@ -414,6 +419,10 @@ class Built:
                 for x in range(x0, x1 + 1):
                     self.ids[y][x] = plan.sheet.lit.get(self.ids[y][x], self.ids[y][x])
         self.notes = list(board.notes)
+        for s in plan.placed:
+            at = [(x, y) for x, y in board.square if s['x'] <= x < s['x'] + s['w'] and s['y'] <= y < s['y'] + s['h']]
+            if at:
+                plan.remarks.append((*at[0], 'the "%s" brings another ground than the one here, on %d of its tiles' % (s['what'], len(at))))
         self.wanted = mix.settle(plan, board, self.ids, near)         # stamps on a ground this sheet cannot show under them
         if self.wanted:
             plan.remarks.append((*self.wanted[0][:2], 'stamps on a ground this sheet cannot show under them yet: %d tiles, at %s; mixes.py of the drawings gathers them'

@@ -1,0 +1,41 @@
+{
+ "name": "GalarRoomChangingRoomGalarStadium",
+ "about": "TURFFIELD STADIUM, the changing room: lockers and shirts with numbers, two rows of low benches, and the way out to the field between them; the crowd is heard through the wall",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadium",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "..............",
+  "......ccc.....",
+  "......ccc.....",
+  "......ccc.....",
+  "......ccc.....",
+  "......ccc.....",
+  ".............."
+ ],
+ "stamps": [
+  {"what": "lockers", "x": 0, "y": 1},
+  {"what": "open locker", "x": 2, "y": 1},
+  {"what": "shirt 1", "x": 4, "y": 1},
+  {"what": "door to the pitch", "x": 6, "y": 0, "name": "field-door"},
+  {"what": "shirt 2", "x": 10, "y": 1},
+  {"what": "lockers", "x": 12, "y": 1},
+  {"what": "low bench", "x": 2, "y": 5},
+  {"what": "low bench", "x": 2, "y": 7},
+  {"what": "low bench", "x": 10, "y": 5},
+  {"what": "low bench", "x": 9, "y": 7},
+  {"what": "plant", "x": 0, "y": 8},
+  {"what": "plant", "x": 13, "y": 7},
+  {"what": "wide mat", "x": 6, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 3, "y": 4, "who": "YOUNGSTER", "faces": "up"},
+  {"x": 12, "y": 4, "who": "GIRL_1", "faces": "up"}
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "name": "GalarIcebergRuins",
+ "about": "ICEBERG RUINS: a cold hall of green stone under SNOWSLIDE SLOPE, a green giant of ice on its N wall and the round plates of its riddle on the floor",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarTitans"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMM",
+  "MMWWWWWWWWWWWWWWMM",
+  "MMWWWWWWWWWWWWWWMM",
+  "MMWWWWWWWWWWWWWWMM",
+  "MMWWWWWWWWWWWWWWMM",
+  "MMiii........iiiMM",
+  "MMiii.........iiMM",
+  "MMii............MM",
+  "MMi.............MM",
+  "MM............iiMM",
+  "MM..........iiiiMM",
+  "MM..........iiMMMM",
+  "MMMMM......iiMMMMM",
+  "MMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {
+   "what": "idol, green",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "great plate",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "great plate",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "what": "great plate",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "what": "great plate",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "great plate",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "what": "pillar",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "pillar",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "what": "cracked wall",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "what": "fallen bricks",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "fallen bricks",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "what": "breath",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "breath",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "what": "mossy slab",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "what": "mossy slab",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "what": "mossy slab",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "what": "cracked slab",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "what": "cracked slab",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "what": "cracked slab",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "what": "mat",
+   "x": 8,
+   "y": 13
+  }
+ ],
+ "marks": {
+  "titan-statue": [
+   8,
+   6
+  ],
+  "titan": [
+   8,
+   7
+  ]
+ },
+ "warps": [
+  {
+   "x": 8,
+   "y": 13,
+   "name": "mat",
+   "from": "down"
+  },
+  {
+   "x": 9,
+   "y": 13,
+   "name": "mat",
+   "from": "down"
+  }
+ ],
+ "exits": []
+}

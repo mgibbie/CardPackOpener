@@ -1,0 +1,40 @@
+{
+"set": "gTileset_GalarSpikemuth",
+"game": "emerald",
+"notes": "SPIKEMUTH. From N to S: M the roof, W the wall (exactly four rows), . the street, M. Shops, doors and posters go on the wall, a pool of light right below every sign that is lit.",
+"border": [[522, 522], [522, 522]],
+"letters": {
+  ".": {"name": "damp concrete", "fill": [512, 512, 512, 512, 512, 512, 513, 512, 512, 512, 512, 512, 514, 512, 512, 512]},
+  "W": {"name": "the shops' wall, four rows high", "blob": [515, 515, 515, 516, 516, 516, 517, 517, 517], "inner": {"tl": 516, "tr": 516, "bl": 516, "br": 516}, "thin": {"h": [515, 515, 515], "v": [515, 516, 517], "one": 515}, "solid": true},
+  "M": {"name": "the roof from above, north and south of the street", "blob": [518, 519, 520, 521, 522, 523, 524, 525, 526], "inner": {"tl": 522, "tr": 522, "bl": 522, "br": 522}, "thin": {"h": [527, 528, 529], "v": [530, 531, 532], "one": 533}, "solid": true},
+  "F": {"name": "wire mesh between iron posts", "solid": true, "mask": {"": 534, "N": 535, "E": 536, "NE": 536, "S": 537, "NS": 538, "ES": 536, "NES": 536, "W": 539, "NW": 539, "EW": 540, "NEW": 541, "SW": 539, "NSW": 539, "ESW": 541, "NESW": 541}}
+},
+"things": {
+  "shop, guitar": {"ids": [[542, 543, 544, 545, 546], [547, 548, 549, 550, 551], [552, 553, 554, 555, 556], [557, 558, 559, 560, 561]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "on": "W", "note": "its four rows on the four of the wall `W`"},
+  "shop, star": {"ids": [[542, 562, 563, 564, 546], [547, 565, 566, 567, 551], [552, 568, 569, 568, 556], [557, 570, 571, 570, 561]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "on": "W", "note": "its four rows on the four of the wall `W`"},
+  "shop, dead": {"ids": [[542, 572, 573, 574, 546], [547, 575, 576, 550, 551], [552, 568, 568, 568, 556], [557, 570, 577, 570, 561]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "on": "W", "note": "its four rows on the four of the wall `W`"},
+  "shop, half open": {"ids": [[542, 578, 579, 580, 546], [547, 581, 582, 583, 551], [584, 585, 585, 585, 586], [587, 588, 589, 590, 591]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "on": "W", "note": "its four rows on the four of the wall `W`"},
+  "great shutter, shut": {"ids": [[592, 593, 594, 595, 596], [597, 598, 598, 598, 599], [600, 601, 601, 601, 602], [603, 604, 605, 606, 607]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "on": "W", "note": "its four rows on the four of the wall `W`"},
+  "great shutter, open": {"ids": [[592, 608, 609, 610, 596], [611, 612, 613, 612, 614], [615, 616, 617, 616, 618], [619, 620, 621, 622, 623]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 0, 0, 0, 1]], "warp": [2, 3], "on": "W", "note": "its four rows on the four of the wall `W`"},
+  "home": {"ids": [[null, 624, null], [625, 626, 627], [628, 629, 630], [631, 632, 633]], "solid": [[0, 1, 0], [1, 1, 1], [1, 1, 1], [1, 1, 1]], "on": "W", "note": "its four rows on the four of the wall `W`", "door": [1, 3]},
+  "store room door": {"ids": [[null, 634, null], [625, 635, 627], [628, 636, 630], [631, 632, 633]], "solid": [[0, 1, 0], [1, 1, 1], [1, 1, 1], [1, 1, 1]], "on": "W", "note": "its four rows on the four of the wall `W`", "door": [1, 3]},
+  "loose sheet": {"ids": [[637, 638], [639, 640], [641, 642], [643, 644]], "solid": [[1, 1], [1, 1], [1, 1], [0, 0]], "warp": [0, 3], "on": "W", "note": "its four rows on the four of the wall `W`; the hidden way, both columns of its foot"},
+  "poster, girl": {"ids": [[645]], "solid": [[1]], "on": "W", "note": "on the second or third row of the wall"},
+  "poster, bolt": {"ids": [[646]], "solid": [[1]], "on": "W", "note": "on the second or third row of the wall"},
+  "poster, mask": {"ids": [[647]], "solid": [[1]], "on": "W", "note": "on the second or third row of the wall"},
+  "pipe": {"ids": [[648], [649], [650], [651]], "solid": [[1], [1], [1], [1]], "on": "W", "note": "its four rows on the four of the wall `W`"},
+  "CENTER": {"ids": [[652, 653, 654, 655, 656], [657, 658, 659, 660, 661], [662, 663, 664, 665, 666], [667, 668, 669, 670, 671], [672, 673, 674, 675, 676]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "on": "W", "note": "its first row on the roof, the other four on the wall", "door": [2, 4]},
+  "stage": {"ids": [[677, 677, 678, 679, 677, 680, 681, 682, 683, 681, 681], [684, 685, 686, 687, 688, 689, 690, 691, 692, 693, 694], [695, 696, 686, 697, 698, 699, 700, 701, 692, 702, 703], [704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714], [715, 716, 717, 718, 719, 720, 721, 722, 723, 724, 725], [726, 727, 726, 728, 729, 730, 731, 732, 726, 733, 726], [734, 734, 734, 735, 736, 736, 736, 737, 738, 738, 738]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1]], "on": "W", "note": "its first four rows on the wall; walked on: its boards and the three steps in the middle"},
+  "pink light": {"ids": [[739, 740, 741, 742, 743], [744, 745, 746, 747, 748], [749, 750, 751, 752, 753]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "over": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "on": 1, "note": "neon on the wet floor, right below its sign"},
+  "green light": {"ids": [[754, 755, 756, 757, 758], [759, 760, 761, 762, 763], [764, 765, 766, 767, 768]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "over": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "on": 1, "note": "neon on the wet floor, right below its sign"},
+  "stall": {"ids": [[769, 770, 771], [772, 773, 774], [775, 776, 777]], "solid": [[0, 0, 0], [1, 1, 1], [1, 1, 1]], "over": [[1, 1, 1], [0, 0, 0], [0, 0, 0]], "on": 1},
+  "crates": {"ids": [[778, 779], [780, 781]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]], "on": 1},
+  "crate": {"ids": [[782]], "solid": [[1]], "over": [[0]], "on": 1},
+  "bags": {"ids": [[783, 784]], "solid": [[1, 1]], "over": [[0, 0]], "on": 1},
+  "drinks machine": {"ids": [[785], [786]], "solid": [[0], [1]], "over": [[1], [0]], "on": 1},
+  "microphone": {"ids": [[787], [788]], "solid": [[0], [1]], "over": [[1], [0]], "on": 1},
+  "drain": {"ids": [[789]], "solid": [[0]], "over": [[0]], "on": 1},
+  "mat": {"ids": [[790, 791]], "solid": [[0, 0]], "over": [[0, 0]], "on": 1, "note": "the way out of a room, in its last row", "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "lamps on a wire": {"ids": [[792, 793, null, null, null, 794, 795], [796, 797, 798, 799, 800, 801, 802]], "solid": [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]], "over": [[1, 1, 0, 0, 0, 1, 1], [1, 1, 1, 1, 1, 1, 1]]}
+}
+}
