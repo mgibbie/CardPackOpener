@@ -1,4 +1,63 @@
+# A stone shaped like a chair, and nobody who would fit.
 place Giant's Seat   kind route, ground LAYOUT_GALAR_GIANTS_SEAT, section GIANT'S SEAT
 	west -> South Lake Miloch, offset 0
 	north -> North Lake Miloch, offset -46
 
+	sign @23,22 "THE GIANT'S SEAT. PLEASE DO NOT SIT ON IT." "SOMEBODY MIGHT WANT IT BACK."
+	person hiker#seat @12,31, faces right
+		once: "I have climbed up there! From the top you see everything! And then you have to get down AGAIN, nobody mentions that." ; give Hard Stone
+		then: "I am still practising the getting down."
+	person man#seat @20,28, faces up
+		"My daughter asked where the giant's TABLE is. I have been looking for it for three years."
+	item TM Bulldoze @item-tm81
+	standing DURALUDON#at-23-17 @23,17
+		"It shines like something that ought to be in a bank."
+		fight, boss
+	standing STEELIX#strong-steelix @strong-steelix
+		"What you took for a wall has just turned its head."
+		fight
+	standing RHYDON#strong-rhydon @strong-rhydon
+		"It is sharpening its horn on the Seat. The Seat is getting smaller."
+		fight
+	standing BISHARP#strong-bisharp @strong-bisharp
+		"It stands to attention. For whom, it does not say."
+		fight
+	standing VIKAVOLT#strong-vikavolt @strong-vikavolt
+		"Two pincers, and between them the smell of a storm."
+		fight
+	standing BRONZONG#strong-bronzong @strong-bronzong
+		"Whoever stands near it dreams of rain. In broad daylight."
+		fight
+	standing GALVANTULA#strong-galvantula @strong-galvantula
+		"It has spun the whole crevice shut and is quite pleased with it."
+		fight
+	standing ABOMASNOW#strong-abomasnow @strong-abomasnow
+		"Round its feet the grass is white."
+		fight
+	standing GLALIE#strong-glalie @strong-glalie
+		"It breathes in, and you are cold."
+		fight
+	standing MUDSDALE#strong-mudsdale @strong-mudsdale
+		"It carries the hill's dust on its back like a blanket."
+		fight
+	standing GOLURK#strong-golurk @strong-golurk
+		"On its chest there is a seal. Leave it alone."
+		fight
+	standing DUSCLOPS#strong-dusclops @strong-dusclops
+		"You hear nothing. That is what one hears of it."
+		fight
+	standing MUSHARNA#strong-musharna @strong-musharna
+		"Pink smoke, and in it a picture of yourself, running."
+		fight
+	use den(@den-1, giantsseat-1, KLINKLANG, KLINKLANG)
+	use den(@den-2, giantsseat-2, FERROTHORN, FERROTHORN)
+	use den(@den-3, giantsseat-3, COPPERAJAH, COPPERAJAH)
+	use den(@den-4, giantsseat-4, TOGEDEMARU, TOGEDEMARU)
+	use den(@den-5, giantsseat-5, GIGALITH, GIGALITH)
+	use den(@den-6, giantsseat-6, LARVITAR, LARVITAR)
+	use den(@den-7, giantsseat-7, STONJOURNER, STONJOURNER)
+	use den(@den-8, giantsseat-8, COALOSSAL, COALOSSAL)
+	item Leftovers @43,5
+	berry Persim @23,36
+	wild grass: BRONZOR 14, BEWEAR 12, SNOVER 7, DELIBIRD 6, MACHOP 5, BAREWL 5, MOUNTAM 5, ONIX 4, GASTLY 4, ELECTRIKE 3, MUDBRAY 3, GOLETT 3, DUSKULL 3, MUDSDALE 3, DWEBBLE 3, NUZLEAF 3, LOMBRE 3, SNORUNT 3, QUAGSIRE 3, MANECTRIC 3
+	wild rods: SHELLDER 60, PYUKUMUKU 25, GYARADOS 10, CLOYSTER 5

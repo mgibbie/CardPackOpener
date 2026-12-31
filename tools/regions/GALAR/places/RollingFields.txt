@@ -1,3 +1,4 @@
+# The first of the WILD AREA: soft hills, chimneys on the north sky, and an ONIX that does not move aside for anybody.
 place Rolling Fields   kind route, ground LAYOUT_GALAR_ROLLING_FIELDS, section ROLLING FIELDS
 	south -> Meetup Spot, offset 20
 	west -> Dappled Grove, offset -54
@@ -5,3 +6,75 @@ place Rolling Fields   kind route, ground LAYOUT_GALAR_ROLLING_FIELDS, section R
 	north-2 -> East Lake Axewell South Shore, offset 70
 	east -> South Lake Miloch, offset 0
 
+	person GLEN staff-m#watt @35,41, faces right
+		once: "New here? A few words, then. Whatever stands about and does not run is STRONG. Whatever glows red is a DEN." "One look into each den a day. More is not good for anybody. These are for the fright." ; give Great Ball 5
+		then:
+			"Provisions! Out here nobody comes by with a cart. I AM the cart."
+			sells Poke Ball, Great Ball, Potion, Super Potion, Repel, Escape Rope 1000, Fresh Water, Soda Pop
+	person woman_2#cook @25,40, faces right
+		"I sell herbs for curry. My mother did, and hers. None of us has ever tasted it. We know what is in it."
+		sells Energy Root, Energy Powder, Heal Powder, Honey, Moomoo Milk
+	standing ONIX#path @onix
+		"Eight metres of rock. It is asleep. It is ALSO the reason why everyone here talks so quietly."
+		fight
+	standing DUBWOOL#guardian-dubwool @guardian-dubwool
+		"Its wool stands in the wind like a hill of its own. Fights have broken on it."
+		fight, boss
+	standing GARDEVOIR#strong-gardevoir @strong-gardevoir
+		"She stands there in the mist and seems to be waiting for someone. Not for you."
+		fight
+	standing PANGORO#at-74-27 @74,27
+		"The leaf in its mouth trembles. Nothing else about it does."
+		fight
+	standing CRUSTLE#strong-crustle @strong-crustle
+		"A block of stone with eyes under it. It has carried its house further than you have yours."
+		fight
+	standing PELIPPER#at-32-10 @32,10
+		"Its beak is full. Of what, you do not want to know."
+		fight
+	standing VESPIQUEN#strong-vespiquen @strong-vespiquen
+		"It hums so deeply that you hear it with your stomach."
+		fight
+	standing MUDSDALE#strong-mudsdale @strong-mudsdale
+		"One step, and the puddles jump."
+		fight
+	use den(@den-1, rollingfields-1, ONIX, ONIX)
+	use den(@den-2, rollingfields-2, MACHOKE, MACHOKE)
+	use den(@den-3, rollingfields-3, BUTTERFREE, BUTTERFREE)
+	use den(@den-4, rollingfields-4, RALTS, RALTS)
+	use den(@den-5, rollingfields-5, DIGGERSBY, DIGGERSBY)
+	use den(@den-6, rollingfields-6, EEVEE, EEVEE)
+	use den(@den-7, rollingfields-7, SWOOBAT, SWOOBAT)
+	use den(@den-8, rollingfields-8, CONKELDURR, CONKELDURR)
+	use den(@80,17, rollingfields-9, HAXORUS, HAXORUS)
+	use den(@den-10, rollingfields-10, TOGETIC, TOGETIC)
+	use den(@den-11, rollingfields-11, STUNFISK, STUNFISK_GALAR)
+	use den(@den-12, rollingfields-12, LUCARIO, LUCARIO)
+	use den(@den-13, rollingfields-13, SNORLAX, SNORLAX)
+	use den(@den-14, rollingfields-14, GOLETT, GOLETT)
+	use den(@den-15, rollingfields-15, EXCADRILL, EXCADRILL)
+	use den(@den-16, rollingfields-16, YAMASK, YAMASK_GALAR)
+	item TM Tail Slap @item-tm84
+	item Honey @item-honey
+	item Tiny Mushroom @76,34
+	hidden Energy Root @83,12
+	hidden Tiny Mushroom#at-22-8 @22,8
+	berry Rawst @31,33
+	berry Rawst @29,34
+	berry Sitrus @30,31
+	berry Lum @8,17
+	berry Sitrus @6,13
+	berry Chesto @17,13
+	berry Persim @16,17
+	wild grass: PANCHAM 18, BUNNELBY 14, METAPOD 7, BALTOY 6, VANILLITE 6, WINGULL 6, TYROGUE 5, ELECTRIKE 5, FAWNIFER 5, KANGALOOP 5, DELIBIRD 4, RALTS 3, COMBEE 3, SWINUB 3, VULPIX 2, GROWLITHE 2, SCORBUNNY 2, MINCCINO 2, ODDISH 2, JOLTIK 2, DWEBBLE 2
+	# ---- the bird that runs (after the tree on the hill in the TUNDRA)
+	person BIRD ZAPDOS_GALAR#run @zapdos, faces left, here if tree fight and not bird fled and not runbird done
+		"Orange, on two long legs. It is scraping the ground like somebody waiting for a starting gun."
+	scene The bird that runs   once, talk to BIRD#run, if tree fight and not bird fled and not runbird done
+		cry ZAPDOS_GALAR
+		"It looks you over from top to bottom. Then it runs. It does not fly. It RUNS, and the grass lies flat behind it."
+		set bird fled
+		black
+		BIRD vanishes
+		light
+		"The trail goes north, along the shore of the lake."

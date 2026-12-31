@@ -1,6 +1,52 @@
+# The long west shore. Whoever fishes here gets looked at from below.
 place West Lake Axewell   kind route, ground LAYOUT_GALAR_WEST_LAKE_AXEWELL, section WEST LAKE AXEWELL
 	south -> Rolling Fields, offset 0
 	west -> Dappled Grove, offset 0
 	north -> Watchtower Ruins, offset -14
 	east -> East Lake Axewell, offset -42
 
+	person woman_1#cook @34,9, faces left
+		"Everything for the pot, except for the pot."
+		sells Honey, Moomoo Milk, Energy Root, Fresh Water, Lemonade
+	person angler#west @22,44, faces left
+		"There are things in there with necks. I do not fish for them. They fish for my sandwiches."
+	person boy#bridge @36,14, faces down
+		"The bridge creaks under everybody except my little brother. He finds that unfair."
+	standing DREDNAW#guardian-drednaw @guardian-drednaw
+		"It has a boulder in its jaws. It HAD a boulder in its jaws."
+		fight, boss
+	standing QUAGSIRE#strong-quagsire @strong-quagsire
+		"It looks at the lake. Perhaps it is thinking. Perhaps not."
+		fight
+	standing KINGLER#strong-kingler @strong-kingler
+		"The one claw is bigger than your tent."
+		fight
+	standing PELIPPER#at-25-30 @25,30
+		"It holds its beak open and waits for the lake to come in by itself."
+		fight
+	trainer ISLA swimmer_f_water @swimmer-1, faces left, sees 1
+		GOLDEEN, SEAKING
+		meet "One, two, breathe! One, two... oh! Company!"
+		beaten "One, two, sink."
+		talk "From out here the bridge looks small. From on it, I do."
+	trainer FRASER swimmer_m_water @swimmer-2, faces left, sees 1
+		BASCULIN, QWILFISH
+		meet "The BASCULIN bites, the QWILFISH stings, and I do the talking!"
+		beaten "Now none of us is saying anything."
+		talk "The one with the red stripe and the one with the blue stripe do not get on. I have only the one."
+	trainer MORAG swimmer_f_water @swimmer-3, faces down, sees 1
+		LAPRAS
+		meet "She has sung all morning. That was the slow part!"
+		beaten "Shh, my big one. It was a lovely song."
+		talk "She only sings when somebody is listening. So come by more often."
+	use den(@den-1, westlakeaxewell-1, GRAPPLOCT, GRAPPLOCT)
+	use den(@den-2, westlakeaxewell-2, BARBARACLE, BARBARACLE)
+	use den(@den-3, westlakeaxewell-3, WHISCASH, WHISCASH)
+	use den(@den-4, westlakeaxewell-4, SKUNTANK, SKUNTANK)
+	use den(@den-5, westlakeaxewell-5, SCRAFTY, SCRAFTY)
+	use den(@den-6, westlakeaxewell-6, WEAVILE, WEAVILE)
+	use den(@den-7, westlakeaxewell-7, CRAWDAUNT, CRAWDAUNT)
+	use den(@den-8, westlakeaxewell-8, GYARADOS, GYARADOS)
+	wild grass: WOOPER 16, TYMPOLE 12, KRABBY 9, WINGULL 8, SCURLEY 8, VANILLITE 7, PURRLOIN 6, DWEBBLE 6, SNORUNT 5, BUNNELBY 4, KLINK 4, ELECTRIKE 3, NATU 3, BALTOY 3, DELIBIRD 2, VULPIX 2, GROWLITHE 2, PANCHAM 2, SEEDOT 2
+	wild water: MAGIKARP 31, GOLDEEN 20, VANILLITE 16, FRILLISH 15, REMORAID 8, CHINCHOU 8, BUBBALO 8, GYARADOS 5, GRAPPLOCT 4, SHELLDER 3, LAPRAS 3, SEAKING 2, JELLICENT 2, CLOYSTER 1
+	wild rods: MAGIKARP 50, GOLDEEN 35, REMORAID 10, WISHIWASHI 5

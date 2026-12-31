@@ -1,6 +1,71 @@
+# Sandy shores, a small bridge, and anglers who all lie in the same way.
 place South Lake Miloch   kind route, ground LAYOUT_GALAR_SOUTH_LAKE_MILOCH, section SOUTH LAKE MILOCH
 	west -> Rolling Fields, offset 0
 	north -> East Lake Axewell South Shore, offset -24
 	north-2 -> North Lake Miloch, offset 10
 	east -> Giant's Seat, offset 0
 
+	person angler#south @35,35, faces left
+		once: "It was THIS big. No, THIS big. ...All right. It was a boot. But a BIG one! Here, I caught this as well." ; give Pearl
+		then: "The other boot is still in there. I am not leaving without it."
+	person woman_1#south @25,11, faces right
+		"The MACHOKE carried my tent across the bridge. I did not ask it to. I had wanted to stay on THIS side."
+	person youngster#south @40,39, faces down
+		before FIRE BADGE: "North of here there is a gate, and it takes three badges. I have three SWEETS. They did not count."
+		then: "THREE badges! Then you can go right up to HAMMERLOCKE! Send me a stone from there!"
+	standing THIEVUL#guardian-thievul @guardian-thievul
+		"It has a moustache like a gentleman and your sandwich in its mouth."
+		fight, boss
+	standing GALVANTULA#strong-galvantula @strong-galvantula
+		"A thread between two trees. It is humming with current."
+		fight
+	standing MACHOKE#strong-machoke @strong-machoke
+		"It lifts up a rock, puts it down again, and looks round to see if anybody saw."
+		fight
+	standing SKUNTANK#strong-skuntank @strong-skuntank
+		"It stands with its back to you. That is the DANGEROUS side."
+		fight
+	standing KINGLER#strong-kingler @strong-kingler
+		"Click. Click. Click. It is not a clock."
+		fight
+	standing CRAWDAUNT#at-33-48 @33,48
+		"Whatever gets in its way it throws out of the pond. Even other CRAWDAUNT."
+		fight
+	standing PALPITOAD#strong-palpitoad @strong-palpitoad
+		"Each of its bumps sings a different note. None of them is the right one."
+		fight
+	standing CRUSTLE#strong-crustle @strong-crustle
+		"It has stood here so long that people have carved their names in it."
+		fight
+	standing DRIFBLIM#strong-drifblim @strong-drifblim
+		"It has a small boat on its string. The boat is empty."
+		fight
+	standing LAPRAS#at-47-10 @47,10
+		"It has come right up to the shore, and it does not go away when you do."
+		fight
+	trainer NERYS swimmer_f_water @swimmer-1, faces down, sees 1
+		FEEBAS, MILOTIC
+		meet "Everybody laughed at my FEEBAS! Would you like to see WHO is laughing now?"
+		beaten "Beautiful, even when it loses. Is it not?"
+		talk "It was the ugliest fish in the lake. I never noticed."
+	trainer ROWAN swimmer_m_water @swimmer-2, faces right, sees 1
+		CHINCHOU, LANTURN
+		meet "I swim at night, too! With HIM one can read out here!"
+		beaten "He has blown a fuse."
+		talk "I am on page two hundred. It is a book about deserts."
+	trainer KEIRA swimmer_f_water @swimmer-3, faces up, sees 1
+		MAGIKARP, MAGIKARP, GYARADOS
+		meet "One of these three will be a surprise!"
+		beaten "The other two are practising."
+		talk "I have promised them all a cake when they evolve. It is becoming expensive."
+	use den(@den-1, southlakemiloch-1, HITMONLEE, HITMONLEE)
+	use den(@den-2, southlakemiloch-2, FALINKS, FALINKS)
+	use den(@den-3, southlakemiloch-3, GENGAR, GENGAR)
+	use den(@den-4, southlakemiloch-4, GALLADE, GALLADE)
+	use den(@den-5, southlakemiloch-5, RIBOMBEE, RIBOMBEE)
+	use den(@den-6, southlakemiloch-6, TOXAPEX, TOXAPEX)
+	use den(@den-7, southlakemiloch-7, GOLISOPOD, GOLISOPOD)
+	use den(@den-8, southlakemiloch-8, POLTEAGEIST, POLTEAGEIST)
+	wild grass: MACHOP 32, CORPHISH 10, TALKOO 8, TYMPOLE 6, VANILLITE 5, SNOVER 5, STUNKY 5, KLINK 3, MUDBRAY 3, KRABBY 3, DRIFLOON 2, BALTOY 2, DWEBBLE 2, BRONZOR 2, WINGULL 2, ROSELIA 2, TYROGUE 2, NINCADA 2, SOBBLE 2, ELECTRIKE 2
+	wild water: BARBOACH 29, GOLDEEN 26, DRIFLOON 21, VANILLITE 15, WINGULL 9, CAIMANOE 8, GYARADOS 5, SEAKING 3, DRIFBLIM 2, OCTILLERY 2, WHISCASH 2, PELIPPER 2, JELLICENT 1, VANILLUXE 1
+	wild rods: MAGIKARP 50, REMORAID 40, BARBOACH 9, PYUKUMUKU 1

@@ -237,7 +237,7 @@ place Wedgehurst   kind town, ground LAYOUT_GALAR_WEDGEHURST, section WEDGEHURST
 		person old_woman#bench @19,13, faces up
 			before trains open: "Inland one needs a letter. For HULBURY one needs only a hat." "It is not a rule. But look at the wind there."
 			then: "You have LEON's letter? He writes like a CORVIKNIGHT walks. But they accept it."
-		person hiker#bench @23,14, faces right
+		person hiker#bench @25,14, faces right
 			before crown pass: "That little gate over there leads to the CROWN TUNDRA. It has never opened as long as I have been sitting here. It is cold on that side."
 			then: "It opened! I saw it! I am going to go through as soon as I have warmed up a little."
 		person little_boy#bench @9,14, faces left

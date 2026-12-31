@@ -1,4 +1,22 @@
+# The pupil in the eye of the lake. Nobody comes here by accident.
 place Axew's Eye   kind route, ground LAYOUT_GALAR_AXEWS_EYE, section AXEW'S EYE
 	north -> East Lake Axewell, offset 0
 	east -> East Lake Axewell South Shore, offset 0
 
+	standing CRAMORANT#guardian-cramorant @guardian-cramorant
+		"It has something in its throat. It looks at you as if you might be next."
+		fight, boss
+	standing HAXORUS#strong-haxorus @strong-haxorus
+		"Two axes, and between them a face that has never yet had to use them twice."
+		fight
+	standing SEISMITOAD#strong-seismitoad @strong-seismitoad
+		"The whole island trembles in time with it."
+		fight
+	standing ABOMASNOW#strong-abomasnow @strong-abomasnow
+		"A fir tree. Fir trees do not have hands."
+		fight
+	use den(@den-1, axewseye-1, HAKAMO, HAKAMO_O)
+	use den(@den-2, axewseye-2, DRAKLOAK, DRAKLOAK)
+	item TM Air Slash @item-tm95
+	wild grass: BEWEAR 14, SNOVER 11, DIGGERSBY 9, CRAWDAUNT 7, UNFEZANT 7, CRUSTLE 6, MUDSDALE 6, LUMINAY 5, BARAND 5, SEISMITOAD 4, VANILLISH 3, DRIFBLIM 3, KINGLER 2, AXEW 2, ROSELIA 2, PELIPPER 2, KLINK 2, BALTOY 2, MUNNA 2, RILLABOOM 2, MACHOKE 2
+	wild rods: MAGIKARP 50, OCTILLERY 25, WISHIWASHI 20, GYARADOS 5

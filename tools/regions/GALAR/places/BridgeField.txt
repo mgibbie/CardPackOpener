@@ -1,6 +1,76 @@
+# Long grass under the great bridge. Two brothers dig, and a nursery stands where nobody expects one.
 place Bridge Field   kind route, ground LAYOUT_GALAR_BRIDGE_FIELD, section BRIDGE FIELD
 	south -> Motostoke Riverbank, offset 8
 	north -> Stony Wilderness, offset 2
 	door @nursery-door -> room Nursery
 
+	person DUG hiker#dig @40,43, faces left
+		daily: "We dig! For a small gift we dig without! Stand back!" "...Clonk. That was not a stone. Take it, my brother has the shovel, I have the luck." ; give one of Hard Stone, Star Piece, Sun Stone, Moon Stone, Fire Stone, Water Stone, Leaf Stone, Thunder Stone
+		then: "Come back tomorrow. The arms are finished, and so is the hole."
+	person DOUG hiker#dig2 @38,43, faces right
+		"He digs for a long time, and finds stones. I dig for a short time, and find HIM. We are twins. He is older. By a shovel."
+	person IVY staff-f#watt @32,42, faces down
+		"Everything for the long grass. The grass itself is free."
+		sells Great Ball, Ultra Ball, Dusk Ball, Super Potion, Hyper Potion, Revive, Super Repel, Full Heal
+	person woman_1#nursery @30,37, faces down
+		"My sister has the nursery up there by ROUTE 5. She has the view. I have the MUDSDALE."
+	person lass#bridge @36,46, faces up
+		"Up there on the bridge people are battling. Now and then a hat comes down."
+	item Big Mushroom#balm @item-balm-mushroom
+	item Big Mushroom#balm2 @item-balm-mushroom-2
+	item Energy Root @item-pungent-root
+	standing OBSTAGOON#guardian-obstagoon @guardian-obstagoon
+		"It crosses its arms. It is blocking the way, and there IS no way here. It is a matter of principle."
+		fight, boss
+	standing GYARADOS#at-50-42 @50,42
+		"The pond is too small for it, and it blames you."
+		fight
+	standing GREEDENT#strong-greedent @strong-greedent
+		"Its cheeks, its tail, its fur: everything is full of berries. And it is looking at your bag."
+		fight
+	standing FERROTHORN#strong-ferrothorn @strong-ferrothorn
+		"A bush of iron. The path round it has been worn deep."
+		fight
+	standing GARBODOR#strong-garbodor @strong-garbodor
+		"It is made up of what people have dropped from the bridge."
+		fight
+	standing LINOONE#strong-linoone @strong-linoone
+		"It has run the same straight line so often that it is a road now."
+		fight
+	standing BEWEAR#strong-bewear @strong-bewear
+		"It is giving a tree a hug. The tree was thicker once."
+		fight
+	use den(@den-1, bridgefield-1, CORVIKNIGHT, CORVIKNIGHT)
+	use den(@den-2, bridgefield-2, BUTTERFREE, BUTTERFREE)
+	use den(@den-3, bridgefield-3, SANDACONDA, SANDACONDA)
+	use den(@den-4, bridgefield-4, FLAPPLE, FLAPPLE)
+	use den(@den-5, bridgefield-5, DUBWOOL, DUBWOOL)
+	use den(@den-6, bridgefield-6, MACHAMP, MACHAMP)
+	use den(@den-7, bridgefield-7, TSAREENA, TSAREENA)
+	use den(@den-8, bridgefield-8, DHELMISE, DHELMISE)
+	use den(@den-9, bridgefield-9, KLANG, KLANG)
+	use den(@den-10, bridgefield-10, EMOLGA, EMOLGA)
+	use den(@den-11, bridgefield-11, ORBEETLE, ORBEETLE)
+	use den(@den-12, bridgefield-12, HIPPOWDON, HIPPOWDON)
+	use den(@den-13, bridgefield-13, GOURGEIST, GOURGEIST)
+	use den(@den-14, bridgefield-14, INDEEDEE, INDEEDEE)
+	use den(@den-15, bridgefield-15, NOIVERN, NOIVERN)
+	use den(@den-16, bridgefield-16, MIENSHAO, MIENSHAO)
+	use den(@den-17, bridgefield-17, GOTHITELLE, GOTHITELLE)
+	use den(@den-18, bridgefield-18, SAWK, SAWK)
+	item Water Stone @3,43
+	hidden Ultra Ball @17,9
+	hidden Tiny Mushroom @42,26
+	hidden Great Ball @18,47
+	hidden Big Mushroom#at-38-56 @38,56
+	wild grass: ZIGZAGOON_GALAR 12, NOIBAT 11, CUBCHOO 6, SNEASEL 6, INKAY 6, PALPITOAD 6, CUTIEFLY 6, THIEVUL 6, STUFFUL 5, MONOHM 5, AVEDEN 5, WOOBAT 4, TRANQUILL 4, ELGYEM 3, BINACLE 3, WOBBUFFET 3, LITWICK 3, FERROSEED 2, SHELLOS 2, VANILLITE 2
+	wild water: QWILFISH 39, GOLDEEN 32, INKAY 15, VANILLITE 13, GYARADOS 3
+	wild rods: DREDNAW 30, MAGIKARP 30, LANTURN 25, QWILFISH 10, GYARADOS 5
+
 	room Nursery   ground LAYOUT_GALAR_BRIDGE_FIELD_NURSERY
+		person DELL sinnoh_breeder_f#keeper @nursery-woman, faces down
+			day care
+		person little_girl#nursery @7,6, faces down
+			"If you leave two here and ride round the lake, sometimes there are THREE. I have asked mum. Mum said: ask dad."
+		person little_boy#nursery @11,8, faces right
+			"I asked dad. Dad said: ask mum."

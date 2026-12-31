@@ -1,6 +1,80 @@
+# The upper arm of the lake, and the only bridge to the north.
 place North Lake Miloch   kind route, ground LAYOUT_GALAR_NORTH_LAKE_MILOCH, section NORTH LAKE MILOCH
 	west -> East Lake Axewell, offset -42
 	south -> South Lake Miloch, offset -10
 	south-2 -> Giant's Seat, offset 46
 	north -> Motostoke Riverbank, offset 8
 
+	person MARTHA staff-m#gate @20,10, faces right
+		before bridge open: "Three badges, then the gate goes up. The LEAGUE does not do it to be mean. It does it because of what is behind it."
+		then: "Go on, go on. Over there the grass is higher and the manners are worse."
+	person ARTHUR staff-m#gate2 @25,10, faces left
+		before bridge open: "She talks, I hold the lever. We have been married for thirty years."
+		then: "The lever sticks in the open position now. She says that is because of my face."
+	shut @choke-kabu-bridge, back down, until bridge open "A barred timber gate stands across the bridge. THREE BADGES, says a board."
+	scene Seeing you off   once, step on @23,9, if FIRE BADGE and not bridge open
+		black
+		MILO appears at @22,7
+		NESSA appears at @24,7
+		KABU appears at @25,7
+		light
+		MILO "There you are! I said you would come today! NESSA said tomorrow. I have won a turnip!"
+		NESSA "I said tomorrow so that he could win. He was so happy about the turnip."
+		KABU "Most people who begin never see this gate from the other side. That is no disgrace. But you are standing here."
+		KABU "Behind it the WILD AREA goes on, and at its end stands HAMMERLOCKE. The five after us are harder than we are. That is their job."
+		MILO "And if it does not go well: have something to eat, and then try AGAIN!"
+		NESSA "Pull the lever, ARTHUR."
+		black
+		set bridge open
+		MILO vanishes
+		NESSA vanishes
+		KABU vanishes
+		light
+	person angler#north @16,30, faces right
+		"I say: he who fishes needs no clock. My wife says: he who fishes needs no WIFE."
+	person hiker#north @47,41, faces down
+		"Up there on the cliff something crackles. Yellow. I did not touch it, I have a metal rucksack."
+	standing BOLTUND#guardian-boltund @guardian-boltund
+		"It stands on the shore and runs. Without moving. It is only getting ready."
+		fight, boss
+	standing CORVIKNIGHT#strong-corviknight @strong-corviknight
+		"Its shadow is already on you. IT is still up there."
+		fight
+	standing LIEPARD#strong-liepard @strong-liepard
+		"It pretends you are not there. It does it so well that you wonder."
+		fight
+	standing XATU#strong-xatu @strong-xatu
+		"It turns its back on you. Politely. It knows you are coming anyway."
+		fight
+	standing LUCARIO#at-47-29 @47,29
+		"It has its eyes shut, and yet it moves its head along with you."
+		fight
+	standing SEISMITOAD#strong-seismitoad @strong-seismitoad
+		"The ripples on the pond run TOWARDS it."
+		fight
+	trainer DUNCAN swimmer_m_water @swimmer-1, faces left, sees 1
+		ARROKUDA, BARRASKEWDA
+		meet "Race you! I start when I say GO! GO!"
+		beaten "I started too early, and STILL."
+		talk "It swims faster than I can think. Which is not hard, I am told."
+	trainer MARINA swimmer_f_water @swimmer-2, faces down, sees 1
+		TENTACOOL, QWILFISH
+		meet "Nobody steps on MY river!"
+		beaten "All right. It is everybody's river."
+		talk "The river comes out under the town. In the evening it is warm and smells of toast."
+	trainer CALLUM swimmer_m_water @swimmer-3, faces right, sees 1
+		PELIPPER, OCTILLERY
+		meet "My PELIPPER brought me here. In its BEAK. I have never been so wet or so proud!"
+		beaten "Back into the beak."
+		talk "It will not take me back until I have learnt to steer."
+	use den(@den-1, northlakemiloch-1, SIRFETCHD, SIRFETCHD)
+	use den(@den-2, northlakemiloch-2, TOXICROAK, TOXICROAK)
+	use den(@den-3, northlakemiloch-3, HAWLUCHA, HAWLUCHA)
+	use den(@den-4, northlakemiloch-4, PASSIMIAN, PASSIMIAN)
+	use den(@den-5, northlakemiloch-5, SALAZZLE, SALAZZLE)
+	use den(@den-6, northlakemiloch-6, DRAPION, DRAPION)
+	item Thunder Stone @60,36
+	berry Lum @25,13
+	wild grass: STUNKY 25, TRICWE 8, VANILLITE 7, STUFFUL 7, PURRLOIN 6, PALPITOAD 6, GLOOM 4, SNORUNT 4, GRUBBIN 4, BUNNELBY 4, GOLETT 3, DRIFLOON 3, SNOVER 3, DWEBBLE 3, MUDBRAY 3, BALTOY 3, DELIBIRD 2, NATU 2, TYMPOLE 2, DRIZZILE 2
+	wild water: BARBOACH 26, FRILLISH 24, VANILLITE 13, WINGULL 13, GOLDEEN 13, DRIFLOON 12, FELOAM 8, LAPRAS 3, WHISCASH 3, JELLICENT 3, PELIPPER 2, SEAKING 2, GYARADOS 1
+	wild rods: MAGIKARP 58, BARBOACH 40, BASCULIN 2

@@ -158,6 +158,7 @@ region GALAR after SINNOH
 	event blue one "Hulbury Stadium: a wheel" ; event blue two "Hulbury Stadium: a wheel" ; event red turned "Hulbury Stadium: a wheel" ; event yellow turned "Hulbury Stadium: a wheel"
 	event retaliate given "Hulbury Stadium: SONIA in the front row"
 	event bede drops "8 Mine No. 2: BEDE among the crystals"
+	event bird fled "52 Rolling Fields: the bird that runs went north"
 	event brothers chased "26 Wedgehurst: the brothers have run into the laboratory"
 	event letter taken "Turffield: an old letter for FRANK in BALLONLEA"
 	event footprints asked "after 44 Freezington: SONIA counts footprints"
@@ -196,6 +197,21 @@ region GALAR after SINNOH
 			"LINE"
 
 	# ---- the lobby of a stadium: the desk sells, the BALL GUY hands out one ball a day
+	# a den: a pit with a red light, and in it something that has grown. A single battle, as often as one likes; it can be caught
+	mould den(AT, TAG, NM, WHO)
+		person NM WHO#TAG AT, faces down
+			"A pit, and at the bottom a weak red light. Something is asleep down there."
+		scene Den TAG   every time, talk to NM#TAG, if season open
+			"Red light climbs out of the pit. What sits in it is far too big, and it has seen you."
+			ask "Climb down?"
+				yes: 
+					black
+					light
+					battle wild WHO, boss
+						gone: "The light goes out. A little later, somewhere below, it begins to glow again."
+						ran: "You climb back up. The light goes on pulsing, slow and patient."
+				no: "The light goes on pulsing, slow and patient."
+
 	mould lobby(AT, BALLAT, LINE)
 		person staff-f#desk AT, faces down
 			"LINE"

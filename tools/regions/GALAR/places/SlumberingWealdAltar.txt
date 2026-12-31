@@ -8,7 +8,7 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 		then: "The moss has already begun on the altar again. It is in no hurry."
 
 	# ---- the red night
-	scene The sword and the shield   once, step on @13,10..@16,10, if sky red and not relics found and not relics home and not galar champion
+	scene The sword and the shield   once, step on @13,10..@16,10, if sky red and not relics found and not relics home
 		HOP enters from south to @13,12
 		HOP "Here it is. It is so QUIET. Out there the whole sky is burning, and here there is a duck on the pond."
 		HOP "Look. On the altar. A sword... and a shield. All rust. Are THOSE what beat the DARKEST DAY?"
