@@ -88,6 +88,16 @@ turns come from the set's meta), polishes it, and writes `<id>-polished` ("— i
 296 creatures: height / battle 0.365 (PMD 0.364), 11 colours (was 9; PMD 12). Still off: a little brighter than PMD
 (value / battle 0.83 vs 0.72), stiff walks, few inner lines.
 
+## What the numbers miss: judging by eye
+From looking at all 296 made creatures beside real sheets (2026-12-31). A sheet can pass every measure above and still be wrong, so look as well.
+Real sheets keep an eye with a bright highlight in every front and side view, part the limbs with black inner lines and strong light and dark, and
+hold colours and size through every animation. The commonest faults in ours, with how many creatures had them:
+face or eyes unreadable 27, design changes between animations or directions 22, faces the wrong way in some frames 14, wrong back view 13,
+thin parts broken off 12, green parts erased 11, colours change 10, size jumps 10, a "front" that is really three-quarter 9. Stiff walks: nearly all.
+- Look at Walk and Attack going **Up**, not only Idle: Feliger (-127) has a good back in Idle and a face in its walk.
+- A four-legged creature from behind shows its rump and the back of its head, no face. In a side walk the legs change shape in every frame.
+- Put the battle sprite beside the sheet and name its parts: eyes, crest, tail, limbs. Is each one there in every direction?
+
 ## How to work
 1. Measure before changing anything: `compare` for a set, `check` for one creature.
 2. Code fixes first (polish.mjs), each one that can't spoil a sprite: run it on a REAL sheet, it must change ~nothing
