@@ -59,7 +59,7 @@
 			"choke": { "road": ["Mirelands north-west gate","Highlands south-east gate"],
 				"shut": "a gate of lashed poles from rock face to rock face, over the path and the river (21, 1), kept by one watcher from each clan: nobody goes up the mountain without both clans' word",
 				"opens": "ARCANINE is calm: IRIDA's word joins the one ADAMAN gave for LILLIGANT, and the watchers swing the gate open",
-				"round": "the poles stand in the river too, so BASCULEGION cannot swim under; the river head of the Fieldlands is full of lightning until ELECTRODE; the sea joins the Highlands nowhere, for the east river goes under fallen rock before it meets the coast" }},
+				"round": "the river beside the path comes from under fallen rock on the border, so BASCULEGION cannot swim past; the river head of the Fieldlands is full of lightning until ELECTRODE; the sea joins the Highlands nowhere, for the east river goes under fallen rock before it meets the coast" }},
 		{"id":"adaman","kind":"story","name":"ADAMAN","at":"Jubilife Village","gives":"INGO as a guide","waits":"ADAMAN comes to the square before GALAXY HALL only after ARCANINE is calm",
 			"choke": { "road": ["Heavenward Lookout","Wayward Cave"],
 				"shut": "INGO stands in the lower mouth of the cave, over the little bridge (77, 79), and waits for word from ADAMAN",
@@ -328,7 +328,7 @@
 		["Avalugg's Legacy","Avalugg's Legacy, the top","braviary"],
 		["Avalugg's Legacy","Glacier Terrace"],
 		["Avalugg's Legacy","Pearl Settlement"],
-		["Avalugg's Legacy","Lake Acuity"],
+		["Avalugg's Legacy","Lake Acuity","basculegion"],
 		["Hibernal Cave","Icebound Falls"],
 		["Icebound Falls","Arena's Approach"],
 		["Avalanche Slopes","Arena's Approach"],
@@ -348,7 +348,7 @@
 		["Pearl Settlement","Heart's Crag"],
 		["Snowpoint Temple","Snowpoint Temple, the cellar","cresselia"]
 	],
-	"oneway": [["Sacred Plaza","Celestica Trail"],["Celestica Ruins","Celestica Trail"],["Primeval Grotto","Bolderoll Ravine"]],
+	"oneway": [["Sacred Plaza","Celestica Trail"],["Celestica Ruins","Celestica Trail"],["Primeval Grotto","Bolderoll Ravine"],["Clamberclaw Cliffs","Celestica Trail"]],
 	"extra": {
 		"Turnback Cave": "side place (request 91), opens after VOLO",
 		"Seaside Hollow": "side place (request 66), opens with the fifth star",
