@@ -163,7 +163,7 @@ try {
 		const g2 = await t.E(() => document.querySelectorAll('#hub .ph-card').length);
 		A(h.tab === 1 && g2 === 100, 'E: Gen 2 (100 entries)', [h, g2]);
 		await t.key('KeyQ', 300); await t.key('KeyQ', 300);
-		A((await t.H()).tab === 8, 'Q from Gen 1 wraps to Gen 9', await t.H());
+		A((await t.H()).tab === 9, 'Q from Gen 1 wraps to the last page, Fakemon', await t.H());
 		await t.pad(5);
 		A((await t.H()).tab === 0, 'the controller\'s R: the next tab (Gen 1)', await t.H());
 		// Z on an owned one: to the squad, on that figurine
