@@ -133,7 +133,7 @@
   {"side": "down", "from": 24, "to": 29}
  ],
  "warps": [
-  {"x": 48, "y": 9, "name": "east-gate", "from": "down"},
-  {"x": 49, "y": 9, "name": "east-gate", "from": "down"}
+  {"x": 48, "y": 9, "name": "east-gate", "from": "up"},
+  {"x": 49, "y": 9, "name": "east-gate", "from": "up"}
  ]
 }

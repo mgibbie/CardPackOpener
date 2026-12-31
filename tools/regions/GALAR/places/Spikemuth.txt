@@ -5,6 +5,7 @@ place Spikemuth   kind town, ground LAYOUT_GALAR_SPIKEMUTH, section SPIKEMUTH
 	door @marnies-home-door -> room Marnie's Home
 	door @shutter -> Route 9 Tunnel@shutter   closed until shutter raised "The great shutter is down. Outside somebody rattles, shouts MARNIE, and goes away again."
 
+	fly @fly-landing
 	badge DARK BADGE
 	person LOUD yell-m#gate @12,9, faces right
 		before shutter raised: "How did YOU get in 'ere? ...MARNIE let you? Through the BOARDS? Well, then you're practically FAMILY!"

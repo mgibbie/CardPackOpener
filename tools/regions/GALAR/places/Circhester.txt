@@ -10,6 +10,7 @@ place Circhester   kind town, ground LAYOUT_GALAR_CIRCHESTER, section CIRCHESTER
 	door @hair-salon-door -> room Hair Salon
 	door @stadium-door -> Circhester Stadium@mat
 
+	fly @fly-landing
 	sign @town-sign "CIRCHESTER." "HOT WATER SINCE THREE THOUSAND YEARS. TOWELS SINCE TUESDAY."
 	sign @stadium-sign "CIRCHESTER STADIUM. LEADER: GORDIE." "HIS MOTHER: MELONY. SHE SITS IN THE FRONT ROW."
 	sign @bath-sign "THE HERO'S BATH. DO NOT DRINK. DO NOT DIVE. DO NOT PROPOSE."

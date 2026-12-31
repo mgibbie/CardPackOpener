@@ -10,6 +10,7 @@ place Wyndon   kind city, ground LAYOUT_GALAR_WYNDON, section WYNDON
 	door @isaacs-house-door -> room Isaac's House
 	door @traders-house-door -> room Trader's House
 
+	fly @fly-landing
 	sign @sign-city "WYNDON." "THE CITY THAT NEVER SLEEPS, BECAUSE OF THE TOWER."
 	sign @sign-monorail "MONORAIL TO ROSE TOWER."
 	sign @sign-fares "FARES: ONE KEY."

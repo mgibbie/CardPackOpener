@@ -7,6 +7,7 @@ place Turffield   kind town, ground LAYOUT_GALAR_TURFFIELD, section TURFFIELD
 	door @river-house-door -> room River House
 	door @stadium-door -> Turffield Stadium@mat
 
+	fly @fly-landing
 	sign @town-sign "TURFFIELD." "THE GROUND REMEMBERS EVERYTHING."
 	sign @stadium-sign "TURFFIELD STADIUM. LEADER: MILO." "PLEASE WIPE YOUR FEET. ESPECIALLY THE WOOLOO."
 	sign @signpost-to-the-giant "WEST: THE GIANT. IT IS ON THE LEFT. IT IS HARD TO MISS."

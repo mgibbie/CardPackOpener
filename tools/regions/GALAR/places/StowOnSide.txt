@@ -6,6 +6,7 @@ place Stow-on-Side   kind town, ground LAYOUT_GALAR_STOW_ON_SIDE, section STOW-O
 	door @potters-house-door -> room Potter's House
 	door @stadium-door -> Stow-on-Side Stadium@mat
 
+	fly @fly-landing
 	sign @town-sign "STOW-ON-SIDE." "EVERYTHING HERE HAS BEEN SOMETHING ELSE BEFORE."
 	sign @stadium-sign "STOW-ON-SIDE STADIUM. LEADER: BEA." "ON SOME EVENINGS: ALLISTER. ONE DOES NOT ALWAYS NOTICE."
 	sign @mural-sign "THE MURAL. AGE: UNKNOWN. BEAUTY: DISPUTED."

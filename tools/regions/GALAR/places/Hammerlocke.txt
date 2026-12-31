@@ -5,6 +5,7 @@ place Hammerlocke   kind city, ground LAYOUT_GALAR_HAMMERLOCKE, section HAMMERLO
 	door @stadium-door -> Hammerlocke Stadium@mat
 	door @south-gate -> Hammerlocke Hills@hammerlocke-gate, open ground
 
+	fly @fly-landing
 	sign @town-sign "HAMMERLOCKE." "THREE THOUSAND YEARS OLD. PLEASE DO NOT LEAN ON IT."
 	sign @stadium-sign "HAMMERLOCKE STADIUM. LEADER: RAIHAN." "SEVEN BADGES. YES, SEVEN. NO, NOT SIX AND A HALF."
 	sign @gate-sign "SOUTH: THE WILD AREA." "WE ARE NOT RESPONSIBLE."

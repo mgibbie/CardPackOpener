@@ -16,7 +16,7 @@ place Wedgehurst   kind town, ground LAYOUT_GALAR_WEDGEHURST, section WEDGEHURST
 	# ---- the stair to ROUTE 2
 	person YAMPER YAMPER#stair @yamper-on-the-stair, faces down, until wood seen
 		"YAMPER lies across the stair and looks past you. It has been told to."
-	person old_man_2#stair @37,6, faces right
+	person old_man_2#stair @42,5, faces left
 		before wood seen: "SONIA's YAMPER does not let anybody up. Her gran is not back at the lake house yet." "I have tried it with a sausage. He took the sausage."
 		before galar champion: "ROUTE 2 is free again. The dog went home by himself. At six. He has a sense of time."
 		then: "They have put a photograph of you in the station, next to LEON's. In yours the eyes are open."

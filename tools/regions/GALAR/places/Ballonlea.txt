@@ -6,6 +6,7 @@ place Ballonlea   kind town, ground LAYOUT_GALAR_BALLONLEA, section BALLONLEA
 	door @elenas-house-door -> room Elena's House
 	door @stadium-door -> Ballonlea Stadium@mat
 
+	fly @fly-landing
 	sign @town-sign "BALLONLEA." "IT IS ALWAYS THIS LATE HERE."
 	sign @stadium-sign "BALLONLEA STADIUM. TONIGHT: THE SAME PLAY AS EVERY NIGHT."
 	person man#fire @12,11, faces left

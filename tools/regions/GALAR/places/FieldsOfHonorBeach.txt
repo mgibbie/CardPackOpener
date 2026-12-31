@@ -4,17 +4,20 @@ place Fields of Honor Beach   kind sea, ground LAYOUT_GALAR_FIELDS_OF_HONOR_BEAC
 	south -> Workout Sea, offset -36
 	door @station-door -> Armor Station@mat
 
+	fly @fly-landing
 	opens @choke-tower-south when urshifu risen, shut like @39,38
 	person DAN hiker#diglett @31,17, faces down
 		if diglett honor and not thanks honor: "One from the lawn! It came back all by itself! It says somebody TAPPED! That was you! Here, a friend of mine from a warm island." ; give pokemon MEOWTH_ALOLA ; set thanks honor
 		if diglett wetlands and not thanks wetlands: "The one from the WETLANDS is back! With wet hair! Here, this one was following it. Slowly." ; give pokemon SLOWPOKE_GALAR ; set thanks wetlands
 		if diglett forest and not thanks forest: "The one from the FOREST! It has got moss on! Take this little one. It likes it cold, it is melting here." ; give pokemon VULPIX_ALOLA ; set thanks forest
 		if diglett lowlands and not thanks lowlands: "From the LOWLANDS! It went under a whole herd of TAUROS! Here. This one digs as well, only in ice." ; give pokemon SANDSHREW_ALOLA ; set thanks lowlands
+		then: "I came over with a hundred and fifty-one DIGLETT. The train doors opened, and FSSSHT!" "If you see three golden hairs in the ground: tap beside them, very gently. They will come home then. They only forget."
+	person DORA lass#diglett @33,17, faces down
 		if diglett desert and not thanks desert: "The DESERT one! It wanted to STAY! Take him with you, he dances round the fire all night and I need my sleep." ; give pokemon MAROWAK_ALOLA ; set thanks desert
 		if diglett road and not thanks road: "All the way from CHALLENGE ROAD! Uphill! Here is somebody who surfs on his own tail. I cannot keep up with him." ; give pokemon RAICHU_ALOLA ; set thanks road
 		if diglett lagoon and not thanks lagoon: "From the LAGOON! It can SWIM now! Take this one. It does not fit in at my door. Or in at any door." ; give pokemon EXEGGUTOR_ALOLA ; set thanks lagoon
 		if diglett island and not thanks island: "The one from HONEYCALM ISLAND! It is all STICKY! That was the furthest. It wants to go with you. Look, it is waving! With the HAIR!" ; give pokemon DIGLETT_ALOLA ; set thanks island
-		then: "I came over with a hundred and fifty-one DIGLETT. The train doors opened, and FSSSHT!" "If you see three golden hairs in the ground: tap beside them, very gently. They will come home then. They only forget."
+		then: "Dad looks after the near ones. I look after the FAR ones. DESERT, ROAD, LAGOON, ISLAND." "I know them all by name. They are all called DIG."
 	sign @27,18 "ISLE OF ARMOR. NORTH: MASTER DOJO. SOUTH: SEA. SEA: SHARPEDO."
 	person swimmer-f#towel @20,20, faces down
 		before urshifu risen: "I had my towel out on the sandbank. The SHARPEDO took it. They are keeping it NICE, though."
