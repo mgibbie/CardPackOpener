@@ -52,7 +52,7 @@ place Forest of Focus   kind route, ground LAYOUT_GALAR_FOREST_OF_FOCUS, section
 		cry ZARUDE
 		"It drops down in front of you, and the whole forest goes quiet. It sniffs at you. It sniffs at your hands."
 		battle wild ZARUDE, boss
-			gone: "It gives a snort that may be a laugh, and pulls itself up into the green. A vine is still swinging." ; set zarude met
+			gone: "It gives a snort that may be a laugh, and pulls itself up into the green. A vine is still swinging." "Then it comes down again, and in its hand lies your open BALL. It has looked it over. It gets IN." ; give pokemon ZARUDE ; set zarude met
 			caught: "The BALL closes. Somewhere in the trees something begins to call, and something answers. They are wishing it a good journey." ; set zarude met
 			ran: "It beats its chest twice. It is not going anywhere. It LIVES here." ; end for now
 		black

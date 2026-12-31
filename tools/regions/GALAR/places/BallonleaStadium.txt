@@ -104,9 +104,8 @@ place Ballonlea Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 			meet "Ah. {player}. Do not look at the uniform. It is MAGENTA." "The two hair-dos were here. They wanted to feed my HATTERENE something. She threw them into the stream. So: no giant. Only me. I have been waiting for this. In front of an AUDIENCE!"
 			beaten "...Hm. That was a proper battle. I notice that I did not think of the CHAIRMAN once."
 			won:
-				"Take this along, it is in the way here. And tell HOP: those two with the hair talk about CIRCHESTER in their sleep. They slept in my changing room." ; give Shiny Stone
+				"Take this along, it is in the way here. And tell HOP: those two with the hair talk about CIRCHESTER in their sleep. They slept in my changing room." ; set ballonlea calm ; give Shiny Stone
 				"HOP has just run out shouting CIRCHESTER. Is he always like that? ...I had somebody like that in the home. He was the only one who wrote."
-				set ballonlea calm
 			talk "OPAL says I am becoming nicer. I have asked her to stop."
 			rematch daily, team MAWILE, SYLVEON, GARDEVOIR, RAPIDASH_GALAR, HATTERENE
 				ask "You again. I have had to clear a whole afternoon for you. ...It WAS clear. Shall we?"

@@ -68,6 +68,6 @@ place East Lake Axewell   kind route, ground LAYOUT_GALAR_EAST_LAKE_AXEWELL, sec
 		"It lets you come right up to it. This time it stays where it is and lifts one foot."
 		cry ZAPDOS_GALAR
 		battle wild ZAPDOS_GALAR, boss
-			gone: "One long step, another, and the shore is empty. But this time it looked back." ; set runbird done
+			gone: "One long step, another, and the shore is empty. But this time it looked back." "Then it comes back in one long step, stops beside you and looks the other way. It is coming along. It would like that not to be mentioned." ; give pokemon ZAPDOS_GALAR ; set runbird done
 			caught: "The BALL kicks once. Then it lies still, and you have the feeling that it let you win the race." ; set runbird done
 			ran: "It scrapes the ground. Again? it seems to ask. Again?"

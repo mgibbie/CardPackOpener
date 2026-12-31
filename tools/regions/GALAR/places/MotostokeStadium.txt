@@ -64,7 +64,7 @@ place Motostoke Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 			beaten "Hot! Hot! That was my FOOT!"
 			talk "Through the gate up there. And do not say to him that you slept in. He can smell it."
 		sign @catching-board "THE FIRE MISSION. BEAT ALL THREE TRAINERS." "WHAT YOU CATCH ON THE WAY YOU MAY KEEP."
-		wild grass: VULPIX 35, LITWICK 30, SIZZLIPEDE 35
+		wild grass: VULPIX 35, LITWICK 30, SIZZLIPEDE 35, FLAGER 8
 
 	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_MOTOSTOKE, music emerald_MUS_B_DOME_LOBBY
 		person lass#shoes @11,4, faces up
@@ -103,7 +103,7 @@ place Motostoke Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 			HOP vanishes
 			warp to Motostoke Terrace@stadium-door+0,1
 
-		leader KABU kabu @kabu, faces down, here if not (hulbury calm and not motostoke calm)
+		leader KABU kabu @kabu, faces down, here if mine cleared and not (hulbury calm and not motostoke calm)
 			NINETALES, ARCANINE, CENTISKORCH
 			meet "I am KABU. I came to GALAR from HOENN, and I lost. For years. That is my whole secret." "Whoever trains, wins. Whoever does not give up, trains. Show me your fire, {player}!"
 			beaten "The flame went out, and yet I am warm. That is what a good battle is like."

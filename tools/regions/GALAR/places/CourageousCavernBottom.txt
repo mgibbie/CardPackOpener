@@ -13,4 +13,4 @@ place Courageous Cavern Bottom   kind cave, ground LAYOUT_GALAR_COURAGEOUS_CAVER
 	use den(@den-1, courageouscavernbottom-1, PALOSSAND, PALOSSAND)
 	use den(@den-2, courageouscavernbottom-2, BISHARP, BISHARP)
 	use den(@den-3, courageouscavernbottom-3, PERRSERKER, PERRSERKER)
-	wild floor: CHEWTLE 69, WOOBAT 11, WIMPOD 11, PINCURCHIN 5, DWEBBLE 5, CHANSEY 1
+	wild floor: CHEWTLE 69, WOOBAT 11, WIMPOD 11, SLOTHOHM 8, PINCURCHIN 5, DWEBBLE 5, CHANSEY 1

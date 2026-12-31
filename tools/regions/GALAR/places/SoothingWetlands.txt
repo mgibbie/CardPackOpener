@@ -146,7 +146,7 @@ place Soothing Wetlands   kind route, ground LAYOUT_GALAR_SOOTHING_WETLANDS, sec
 		"It looks you in the eyes. You are tired. You stay standing. It puts its head on one side."
 		cry MOLTRES_GALAR
 		battle wild MOLTRES_GALAR, boss
-			gone: "The dark fire goes out and comes on again. It flies one last ring, quite low, round YOU." ; set darkbird done
+			gone: "The dark fire goes out and comes on again. It flies one last ring, quite low, round YOU." "Then it lands on your shadow and folds its wings. The shadow is good enough for it." ; give pokemon MOLTRES_GALAR ; set darkbird done
 			caught: "The BALL goes cold, then warm. Up over the ISLE the sky is empty, and a good deal lighter." ; set darkbird done
 			ran: "It looks after you, bored. It has got all day. It has got all days." ; end for now
 		black

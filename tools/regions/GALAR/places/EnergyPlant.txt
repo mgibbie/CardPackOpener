@@ -1,7 +1,7 @@
 # A round hall far under the castle, with red light in glass pipes, and in the middle a man who meant well.
 place Energy Plant   kind building, ground LAYOUT_GALAR_ENERGY_PLANT, section ENERGY PLANT, music sinnoh_MUS_DPP_GALACTIC_HQ
 	door @lift -> Hammerlocke Stadium@lift
-	door @summit-lift -> Tower Summit@lift   closed until rose lost and (not sky clear or hammerlocke calm) "The second lift is locked. Something rumbles in the shaft, a very long way up."
+	door @summit-lift -> Tower Summit@lift   closed at @choke-rose until rose lost and (not sky clear or hammerlocke calm) "The second lift is locked. Something rumbles in the shaft, a very long way up."
 
 	person HOP hop#plant @hop, faces up, here if relics found and not rose lost
 		"That is him. Up there, by the lift. He is... HUMMING. {player}, hold on, first your team." ; heal ; "I shall talk to him. If that does not help, then you."

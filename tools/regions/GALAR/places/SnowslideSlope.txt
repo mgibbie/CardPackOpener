@@ -51,7 +51,7 @@ place Snowslide Slope   kind route, ground LAYOUT_GALAR_SNOWSLIDE_SLOPE, section
 			Smiling: "Your hand goes through it. None of them was smiling. You only WISHED it." ; end for now
 			leave: "They hang there and wait. They have got time and are looking down on you." ; end for now
 		battle wild ARTICUNO_GALAR, boss
-			gone: "It adjusts its mask. Then it nods, by about the width of a feather." ; set icebird done
+			gone: "It adjusts its mask. Then it nods, by about the width of a feather." "Then it glides down beside you, as if that had been its own idea from the start." ; give pokemon ARTICUNO_GALAR ; set icebird done
 			caught: "The BALL lies in the snow. For a moment there are three of it. Then only one." ; set icebird done
 			ran: "Three again. All of them turn away." ; end for now
 		black

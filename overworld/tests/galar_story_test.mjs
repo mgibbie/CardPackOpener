@@ -124,14 +124,18 @@ const w = new Walker(ctx); w.come(ctx.arriveUnit, ...ctx.region.arrive.at);
 const OPEN = Object.entries(STORY.opens), first = new Map();
 /** A closed way has its line; a person stands there; a wall of snow or a shutter is there to be seen. */
 const speaks = b => !b.gate || b.gate.line?.length > 0;
+// (the season is opened on the pitch of MOTOSTOKE: a scene that takes you there and out again. KABU is not there yet)
+const FEAST = new Set(['MotostokeStadium_Pitch', 'MotostokeStadium_Mission', 'MotostokeStadium_ChangingRoom']);
 /** What is wrong while step `i` is still to be done, for a walker at the end of his rounds. */
 function leaks(at, i) {
 	const s = steps[i], out = [];
 	for (const later of steps.slice(i + 1)) if (at.can.has(later.flag)) out.push(`${later.id} is done already: ${at.road(at.via.get(later.flag))}`);
-	for (const b of s.beyond) if (at.at(spot(b))) out.push(`${b} is reached: ${at.road(spot(b).u)}`);
+	for (const b of s.beyond) if (!FEAST.has(b) && at.at(spot(b))) out.push(`${b} is reached: ${at.road(spot(b).u)}`);
 	return out;
 }
-const LIFTS = new Set(), caught = [], shutAt = [], twice = [];
+// (the ticket clerk of WEDGEHURST and the guard of the north platform in HAMMERLOCKE ask for the event themselves; KABU is not in his
+// stadium before he has been fetched)
+const LIFTS = new Set(['letters', 'raihan', 'mine2']), caught = [], shutAt = [], twice = [];
 if (PART !== 'rest') {
 if (!ALL) console.log(`only steps ${FROM} to ${TO} are looked at closely`);
 for (let i = 0; i < steps.length; i++) {
@@ -187,7 +191,7 @@ if (ALL) {
 	say(!still.length, 'and the road beyond is reached', still);
 	const never = ctx.units.filter(u => !v.reached.get(u)?.size); say(!never.length, `in the end every one of the ${ctx.units.length} maps is reached (${clock()})`, never.map(u => u.path));
 }
-const early = OPEN.filter(([m, n]) => first.has(m) && first.get(m) < n).map(([m, n]) => `${m} open during step ${first.get(m) + 1}, meant from ${n}`);
+const early = OPEN.filter(([m, n]) => first.has(m) && first.get(m) < n && !(FEAST.has(m) && first.get(m) === at('ceremony'))).map(([m, n]) => `${m} open during step ${first.get(m) + 1}, meant from ${n}`);
 say(!early.length, `the ${OPEN.length} side places open no earlier than they should`, early);
 
 }
@@ -230,8 +234,9 @@ say(ctx.trainers.length > 200 && ctx.trainers.every(t => t.level == null), `no l
 	say(wild.length >= 40 && !dull.length, `each of the ${wild.length} maps with wild POKéMON has a fakemon`, dull);
 	const unknown = rows.filter(s => !bat[s.id]); say(!unknown.length, 'every one of them is a species the game knows', unknown.map(s => `${s.m} ${s.id}`));
 	const grand = rows.filter(s => bat[s.id] && isSpecial(s.id)); say(!grand.length, 'no legendary, mythical, Ultra Beast or Paradox POKéMON is among them', grand.map(s => `${s.m} ${s.id}`));
-	const own = Object.keys(bat).filter(id => bat[id].num >= 810 && bat[id].num <= 898 && !id.includes('_') && !isSpecial(id)), here = new Set(rows.map(s => bat[s.id]?.num)), away = own.filter(id => !here.has(bat[id].num));
-	say(own.length >= 61 && !away.length, `all ${own.length} of GALAR's own that are no legends are caught there`, away);
+	const own = Object.keys(bat).filter(id => bat[id].num >= 810 && bat[id].num <= 898 && !id.includes('_') && !isSpecial(id)), here = new Set(rows.map(s => bat[s.id]?.num)), 
+		stands = new Set(ctx.units.flatMap(u => Object.values(u.scripts).flat()).filter(o => /wild/.test(o.op) && o.species).map(o => bat[o.species.replace(/^SPECIES_/, '').toLowerCase().replace(/_/g, '')]?.num)), away = own.filter(id => !here.has(bat[id].num) && !stands.has(bat[id].num));
+	say(own.length >= 61 && !away.length, `all ${own.length} of GALAR's own that are no legends are caught there, in the wild or where one stands or waits in a den`, away);
 	console.log(`# ${new Set(rows.map(s => s.id)).size} species wild in GALAR, ${new Set(rows.filter(s => isFake(s.id)).map(s => s.id)).size} of them fakemon`);
 }
 }
