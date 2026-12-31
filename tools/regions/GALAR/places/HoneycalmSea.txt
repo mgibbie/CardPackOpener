@@ -1,6 +1,42 @@
+# Quiet green water, and a noise like a very small choir.
 place Honeycalm Sea   kind sea, ground LAYOUT_GALAR_HONEYCALM_SEA, section HONEYCALM SEA
 	south -> Challenge Beach, offset 16
 	east -> Training Lowlands, offset 0
 	north -> Honeycalm Island, offset 16
 	west -> Insular Sea, offset 0
 
+	opens @choke-petilil when petilil home, shut like @37,3
+	person COMBEE COMBEE#guard @20,11, faces right, until petilil home
+		"Three faces, one opinion: NO. Behind it hums the whole swarm. To the island in the north goes only who smells of apples."
+	person COMBEE COMBEE#later @20,11, faces right, from petilil home
+		"Three noses. APPLIN tree! The swarm makes room, straight up into the sky."
+	person sailor#drift @44,19, faces down
+		"My engine has gone out. That was on Tuesday. It is so NICE here that I have not looked what day it is."
+	person swim-f#calm @34,24, faces down
+		"The water is as warm as a bath. Somebody has to be heating it. I should like to thank them."
+	use hairs(calm, @diglett-1, Dive Ball)
+	standing SEADRA#at-22-42 @22,42
+		"It is standing upright in the water and waiting for somebody to say en garde."
+		fight
+	standing KINGDRA#at-39-31 @39,31
+		"Where it sleeps, a whirlpool turns. It is snoring."
+		fight
+	use den(@den-1, honeycalmsea-1, CLAWITZER, CLAWITZER)
+	use den(@den-2, honeycalmsea-2, GYARADOS, GYARADOS)
+	use den(@den-3, honeycalmsea-3, KOMMO, KOMMO_O)
+	use den(@den-4, honeycalmsea-4, MALAMAR, MALAMAR)
+	use den(@den-5, honeycalmsea-5, TURTONATOR, TURTONATOR)
+	use den(@den-6, honeycalmsea-6, PASSIMIAN, PASSIMIAN)
+	use den(@den-7, honeycalmsea-7, LUXRAY, LUXRAY)
+	use den(@den-8, honeycalmsea-8, THIEVUL, THIEVUL)
+	use den(@den-9, honeycalmsea-9, MORPEKO, MORPEKO)
+	use den(@den-10, honeycalmsea-10, RAICHU, RAICHU)
+	hidden Dragon Scale @36,49
+	hidden Pearl @26,46
+	hidden Pearl#at-17-18 @17,18
+	hidden Star Piece @47,28
+	hidden Big Pearl @70,45
+	hidden Pearl#at-63-30 @63,30
+	wild grass: TENTACOOL 100, BLUBBARK 5, BRAILIP 5
+	wild water: WINGULL 30, TENTACOOL 26, WAILMER 19, PELIPPER 5, SHARPEDO 3, MANTYKE 2, CLAUNCHER 2, SKRELP 2, TENTACRUEL 2, FLETCHINDER 2, DRIFLOON 2, CHINCHOU 2, GYARADOS 1, SEADRA 1, KINGDRA 1
+	wild rods: MAGIKARP 60, WISHIWASHI 40

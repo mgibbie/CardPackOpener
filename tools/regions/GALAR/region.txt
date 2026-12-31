@@ -172,6 +172,15 @@ region GALAR after SINNOH
 	event marnie met on the grass "15 Wyndon Stadium: the first semi-final is over"
 	event bede heard "17 Wyndon Stadium: BEDE has said his piece"
 	event plant cleared "31 Energy Plant: the brothers ran up to the roof"
+	event slow one "35 Soothing Wetlands: a quick SLOWPOKE" ; event slow two "35 Soothing Wetlands: a quick SLOWPOKE" ; event slow three "35 Soothing Wetlands: a quick SLOWPOKE"
+	event cap one "36 Warm-Up Tunnel: a MAX MUSHROOM" ; event cap two "36 Warm-Up Tunnel: a MAX MUSHROOM"
+	event darkbird fled "52 Fields of Honor: the bird that flies in rings went north"
+	event porygon given "Master Dojo: HYDE and the PORYGON" ; event cuff given "Workout Sea: the cuff of twigs" ; event wreath given "Freezington: the wreath of twigs"
+	event diglett honor "Isle of Armor: a lost DIGLETT" ; event diglett wetlands "Isle of Armor: a lost DIGLETT" ; event diglett forest "Isle of Armor: a lost DIGLETT" ; event diglett lowlands "Isle of Armor: a lost DIGLETT" ; event diglett tunnel "Isle of Armor: a lost DIGLETT" ; event diglett desert "Isle of Armor: a lost DIGLETT" ; event diglett beach "Isle of Armor: a lost DIGLETT" ; event diglett road "Isle of Armor: a lost DIGLETT" ; event diglett brawlers "Isle of Armor: a lost DIGLETT" ; event diglett cavern "Isle of Armor: a lost DIGLETT" ; event diglett lagoon "Isle of Armor: a lost DIGLETT" ; event diglett workout "Isle of Armor: a lost DIGLETT" ; event diglett stones "Isle of Armor: a lost DIGLETT" ; event diglett insular "Isle of Armor: a lost DIGLETT" ; event diglett calm "Isle of Armor: a lost DIGLETT" ; event diglett island "Isle of Armor: a lost DIGLETT"
+	event thanks honor "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks wetlands "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks forest "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks lowlands "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks desert "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks road "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks lagoon "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks island "Fields of Honor: the DIGLETT TRAINER paid"
+	event twig honor "Isle of Armor: a twig" ; event twig wetlands "Isle of Armor: a twig" ; event twig forest "Isle of Armor: a twig" ; event twig lagoon "Isle of Armor: a twig" ; event twig workout "Isle of Armor: a twig"
+	event zarude met "Forest of Focus: the one in the vines"
+	event isle counted "Armor Station: three hundred sorts"
 	event brothers chased "26 Wedgehurst: the brothers have run into the laboratory"
 	event letter taken "Turffield: an old letter for FRANK in BALLONLEA"
 	event footprints asked "after 44 Freezington: SONIA counts footprints"
@@ -208,6 +217,16 @@ region GALAR after SINNOH
 		shut ROW, back BACK, until COND by WHO "LINE"
 		person WHO PIC AT, faces WAY, until COND
 			"LINE"
+
+	# ---- three hairs in the ground: one of the DIGLETT that ran from the trainer at the station
+	mould hairs(WHERE, AT, GIFT)
+		person DIGLETT DIGLETT_ALOLA#WHERE AT, faces down, here if not diglett WHERE
+			before diglett WHERE: "Three golden hairs stick out of the ground. You tap beside them." "The DIGLETT looks up, remembers that somebody is looking for it, and digs off south. It has left something in the hole." ; give GIFT ; set diglett WHERE
+			then: "Three golden hairs."
+	mould twig(WHERE, AT)
+		read AT
+			before twig WHERE: "A thin yellow twig, bent, and still springy. It smells of pepper. You put it away." ; set twig WHERE
+			then: "More twigs. These are all broken."
 
 	# ---- the lobby of a stadium: the desk sells, the BALL GUY hands out one ball a day
 	# a den: a pit with a red light, and in it something that has grown. A single battle, as often as one likes; it can be caught

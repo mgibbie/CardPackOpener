@@ -1,11 +1,80 @@
+# The blue tower. Four pupils, one old man at the top, and stairs that are always wet.
 place Tower of Waters   kind building, ground LAYOUT_GALAR_TOWER_OF_WATERS, section TOWER OF WATERS, music crystal_MUSIC_SPROUT_TOWER
 	door @mat -> Challenge Beach@tower-door
 	door @stairs-up -> room 2F@stairs-down
 
+	shut @kubfu-gap, back down, until CHO beaten by CHO "First me! Nobody goes up without a battle. And without a BEAR."
+	trainer CHO dojo-m @student-psyduck, faces up
+		PSYDUCK
+		meet "Water does not ask where it may go. It goes. Neither does my PSYDUCK, mind you. It has got a headache."
+		beaten "It went right past me. Like water."
+		talk "The next one is upstairs. Mind the steps. They are WET. That is on purpose."
+
 	room 2F   ground LAYOUT_GALAR_ROOM_WATERS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
 		door @stairs-up -> room 3F@stairs-down
+		trainer UMI dojo-f @student, faces up
+			KRABBY
+			meet "Little bear! Come here! Water is PATIENT! My KRABBY has got all day!"
+			beaten "It ran out of patience before me."
+			talk "KRABBY holds the banister for people. One does not always get it back."
+		shut @stairs-up+0,1, back down, until UMI beaten by UMI "From upstairs a slipper comes flying. First the battle, that means. Then the stairs."
+
 	room 3F   ground LAYOUT_GALAR_ROOM_WATERS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
 		door @stairs-up -> room 4F@stairs-down
+		trainer KAI dojo-m @student, faces up
+			MARILL
+			meet "Water carries everything! Even this ball here! Now carry YOURSELF up the stairs!"
+			beaten "Hm. It carries well, your bear."
+			talk "I have been on this floor for two years. The view is of the stairs."
+		shut @stairs-up+0,1, back down, until KAI beaten by KAI "From upstairs a slipper comes flying. First the battle, that means. Then the stairs."
+
 	room 4F   ground LAYOUT_GALAR_ROOM_WATERS_FLOOR, music crystal_MUSIC_SPROUT_TOWER
 		door @stairs-up -> room 5F@stairs-down
+		trainer NAMI dojo-f @student, faces up
+			POLIWHIRL
+			meet "Round and round! Look at the belly! LOOK at it! ...Are you not dizzy?"
+			beaten "Now I am dizzy."
+			talk "The master went up an hour ago. Two steps, then a rest, then two steps."
+		shut @stairs-up+0,1, back down, until NAMI beaten by NAMI "From upstairs a slipper comes flying. First the battle, that means. Then the stairs."
+
 	room 5F   ground LAYOUT_GALAR_TOWER_OF_WATERS_5F, music crystal_MUSIC_SPROUT_TOWER
+		person MUSTARD mustard#scroll @mustard, faces down, here if not waters climbed
+			"Phew. Five floors. Whoever built that had young knees."
+		scene The scroll of WATERS   once, talk to MUSTARD#scroll, if not urshifu risen and not waters climbed
+			MUSTARD "There you are! Did he count the steps? I counted them. There are too many."
+			KUBFU appears at @7,7
+			cry KUBFU
+			"KUBFU steps out in front of you. By himself. He looks back only once."
+			MUSTARD "Hoho! Look at that! He is in front of your leg and not behind it!"
+			MUSTARD "I have got one as well. Mine is just as small and just as stubborn. The rest is up to the two of THEM."
+			battle MUSTARD#scroll (KUBFU (holding Focus Sash))
+				beaten "Ha! He did not look round for you. Not ONCE. That was the trial, dearie."
+			"In the middle of the wall hangs a scroll as tall as you. One single brushstroke, blue, without beginning or end. It seems to be moving."
+			MUSTARD "Water strikes three times and calls it once. Go on, little one. READ it."
+			"KUBFU stands before the scroll for a long, long time. Then he bows. Then he takes the band from his head and ties it on again, TIGHT."
+			cry KUBFU
+			shake
+			set waters climbed
+			set urshifu risen
+			MUSTARD "It is all in there now. When you are both ready, tell me, and he shall let it OUT."
+			MUSTARD "And the SHARPEDO outside will notice it. They notice everything. The sea is open to you."
+			black
+			KUBFU vanishes
+			MUSTARD vanishes
+			light
+		scene The second scroll of WATERS   once, talk to MUSTARD#scroll, if urshifu risen and not waters climbed
+			MUSTARD "You again! And this time without a little one. So take MINE. No, no, for the battle he stands on my side."
+			battle MUSTARD#scroll-two (KUBFU (holding Focus Sash))
+				beaten "He has been looking over at you the whole time, the rascal."
+			"In the middle of the wall hangs a scroll as tall as you. One single brushstroke, blue, without beginning or end. It seems to be moving."
+			MUSTARD "He wants to go with you. I have seen it coming since the back court. I have got slippers, you have got a WORLD. Take him along."
+			give pokemon KUBFU
+			set waters climbed
+			black
+			MUSTARD vanishes
+			light
+		person MUSTARD mustard#trade @mustard, faces down, here if waters climbed
+			trade KUBFU for URSHIFU_RAPID_STRIKE named URSHIFU
+				ask "He has read the scroll. Shall he show what is in it? Then hold his paw, and count to three."
+				no "No hurry. The scroll has been hanging here for four hundred years."
+				done "One, two... oh. OH. Look at the SHOULDERS on him! And he is still holding your hand."

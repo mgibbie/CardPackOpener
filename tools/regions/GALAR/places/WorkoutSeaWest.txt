@@ -1,4 +1,31 @@
+# The great green island, and a lady who can plait.
 place Workout Sea West   kind sea, ground LAYOUT_GALAR_WORKOUT_SEA_WEST, section WORKOUT SEA
 	north -> Stepping-Stone Sea South, offset -24
 	east -> Workout Sea, offset 52
 
+	person ROSALIND old_woman#twigs @35,34, faces down
+		before twig honor and twig wetlands and twig forest and twig lagoon and twig workout: "I plait. Out of yellow twigs from the ISLE. From the lawn by the dojo, the WETLANDS, the FOREST, the LAGOON, and the one here on my island. Bring me one of each. It gets a CUFF." "What for? Well: put it on a SLOWPOKE and see."
+		before cuff given: "All five! And still springy! Hold still... over, under, over. THERE. A CUFF. The SLOWPOKE of GALAR go quite wild about it. For a SLOWPOKE." ; give Galarica Cuff ; set cuff given
+		then: "Did it look at its paw? Did it THINK? Yes, that is the pepper. In the TUNDRA there is somebody who makes WREATHS."
+	person little_girl#twigs @32,33, faces right
+		"Grandma has plaited a cuff for ME as well. I am not a SLOWPOKE. I am thinking though. Since then."
+	item Silk Scarf#knot @item-destiny-knot
+	item TM Overheat @item-tr43
+	use twig(workout, @item-galarica-twig-1)
+	standing EXEGGUTOR#strong-exeggutor @strong-exeggutor
+		"It is standing among the palms and thinks one cannot tell."
+		fight
+	standing DITTO#strong-ditto @strong-ditto
+		"You are standing opposite yourself. You have got a funny mouth."
+		fight
+	use den(@den-1, workoutseawest-1, TENTACRUEL, TENTACRUEL)
+	use den(@den-2, workoutseawest-2, CRUSTLE, CRUSTLE)
+	use den(@den-3, workoutseawest-3, WAILORD, WAILORD)
+	use den(@den-4, workoutseawest-4, BRAVIARY, BRAVIARY)
+	use den(@den-5, workoutseawest-5, KINGDRA, KINGDRA)
+	hidden Repeat Ball @29,39
+	hidden Sitrus Berry @49,22
+	berry Pecha @38,23
+	wild grass: DITTO 66, EXEGGCUTE 21, BLIPBUG 10, SKWOVET 4, HAPPINY 3, APPLIN 2, ROTOM 1
+	wild water: WINGULL 30, TENTACOOL 26, MANTYKE 22, PELIPPER 5, SHARPEDO 3, CLAUNCHER 2, SKRELP 2, TENTACRUEL 2, FLETCHINDER 2, DRIFLOON 2, CHINCHOU 2, GYARADOS 1
+	wild rods: MAGIKARP 50, REMORAID 40, OCTILLERY 10

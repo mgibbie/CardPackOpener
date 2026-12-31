@@ -1,5 +1,37 @@
+# A river runs through the middle of the mountain, and high up sits a girl who would like to swap.
 place Courageous Cavern   kind cave, ground LAYOUT_GALAR_COURAGEOUS_CAVERN, section COURAGEOUS CAVERN
 	west -> Courageous Cavern Pillar Hall, offset 0
 	door @river-mouth -> Fields of Honor@river-mouth
 	door @north-mouth -> Soothing Wetlands@cavern-mouth
 
+	person REGINA lass#girl @girl, faces down
+		trade STUNFISK_GALAR for STUNFISK named FLAT
+			ask "Everybody goes for a FARFETCH'D. I collect FLAT things. Have you got a STUNFISK from here? The one with the TEETH?"
+			no "I shall wait. I am sitting well."
+			done "SNAP! It has got my SHOE! Oh, it is WONDERFUL!"
+	person hiker#river @19,10, faces down
+		"The river goes in at the lawn and out at the lagoon. In between it is DARK. One has to trust it."
+	item Never Melt Ice @item-icy-rock
+	item Dusk Ball @item-dusk-ball
+	hidden Hard Stone#oval @20,20
+	hidden Big Mushroom#max @item-max-mushrooms
+	use hairs(cavern, @diglett-1, Everstone)
+	standing CRUSTLE#strong-crustle @strong-crustle
+		"It is carrying a piece of the wall. There is a draught now."
+		fight
+	standing GOLISOPOD#strong-golisopod @strong-golisopod
+		"It hid from you. Then it noticed that it is bigger."
+		fight
+	standing BARRASKEWDA#at-16-18 @16,18
+		"Something in the river is faster than the river."
+		fight
+	use den(@den-1, courageouscavern-1, MAROWAK, MAROWAK)
+	use den(@den-2, courageouscavern-2, DREDNAW, DREDNAW)
+	use den(@den-3, courageouscavern-3, EXPLOUD, EXPLOUD)
+	use den(@den-4, courageouscavern-4, POLIWRATH, POLIWRATH)
+	use den(@den-5, courageouscavern-5, ARAQUANID, ARAQUANID)
+	item Stardust @29,13
+	hidden Max Revive @23,29
+	wild floor: CHEWTLE 69, WOOBAT 11, WIMPOD 11, SLOTHOHM 8, PINCURCHIN 5, DWEBBLE 5, CHANSEY 1
+	wild water: TENTACOOL 60, CLOBBOPUS 40, MOREEL 8, TENTACRUEL 5, WHISCASH 5
+	wild rods: MAGIKARP 50, SHELLDER 40, CLOYSTER 10

@@ -1,4 +1,56 @@
+# A round island full of flowers, and nobody to pick them.
 place Insular Sea   kind sea, ground LAYOUT_GALAR_INSULAR_SEA, section INSULAR SEA
 	east -> Honeycalm Sea, offset 0
 	south -> Stepping-Stone Sea, offset 12
 
+	person old_woman#garden @25,20, faces down
+		"I have been sowing here for forty years. People say: it is so WILD here. That was a great deal of WORK."
+		sells Jolly Mint 3000, Modest Mint 3000, Timid Mint 3000, Careful Mint 3000
+	person little_boy#garden @29,24, faces left
+		"Grandma says I am allowed to pick ONE. I have been thinking about which since breakfast."
+	item TM Dragon Pulse @item-tr62-dragon-pulse
+	item TM Tri Attack @item-tr19-tri-attack
+	hidden Modest Mint @item-mints-1
+	hidden Timid Mint @item-mints-2
+	hidden Honey @item-honey
+	hidden Star Piece#wish @item-wishing-piece
+	use hairs(insular, @diglett-1, Stardust)
+	standing EXEGGUTOR#strong-exeggutor @strong-exeggutor
+		"Three heads. They are voting on you."
+		fight
+	standing ZOROARK#strong-zoroark @strong-zoroark
+		"The old woman is sitting there twice. One of them has red hair."
+		fight
+	standing PELIPPER#at-44-17 @44,17
+		"It has eaten the only signpost."
+		fight
+	standing MAGNEZONE#strong-magnezone @strong-magnezone
+		"The needle of the compass has been pointing at it since yesterday."
+		fight
+	standing VOLCARONA#strong-volcarona @strong-volcarona
+		"The flowers think it is the sun. It does not put them right."
+		fight
+	standing ALAKAZAM#strong-alakazam @strong-alakazam
+		"It has worked out how this ends. It does not look pleased."
+		fight
+	standing COMFEY#strong-comfey @strong-comfey
+		"It cannot decide either."
+		fight
+	use den(@den-1, insularsea-1, CLEFABLE, CLEFABLE)
+	use den(@den-2, insularsea-2, LILLIGANT, LILLIGANT)
+	use den(@den-3, insularsea-3, KINGLER, KINGLER)
+	use den(@den-4, insularsea-4, MANTINE, MANTINE)
+	use den(@den-5, insularsea-5, BEWEAR, BEWEAR)
+	use den(@den-6, insularsea-6, LANTURN, LANTURN)
+	use den(@den-7, insularsea-7, BEARTIC, BEARTIC)
+	use den(@den-8, insularsea-8, WAILORD, WAILORD)
+	use den(@den-9, insularsea-9, DRAGALGE, DRAGALGE)
+	use den(@den-10, insularsea-10, LURANTIS, LURANTIS)
+	hidden Dragon Scale @20,33
+	hidden Pearl @12,8
+	hidden Stardust @31,8
+	hidden Pearl#at-33-46 @33,46
+	berry Oran @31,29
+	wild grass: BLIPBUG 30, WINGULL 30, EXEGGCUTE 30, SKWOVET 10, HAPPINY 10, ELETUX 5, COTYLIT 5, APPLIN 4, EXEGGUTOR 4, PELIPPER 4, ZOROARK 1, MAGNEZONE 1, VOLCARONA 1, ALAKAZAM 1, COMFEY 1
+	wild water: WINGULL 30, TENTACOOL 26, HORSEA 19, PELIPPER 5, SHARPEDO 3, MANTYKE 2, CLAUNCHER 2, SKRELP 2, TENTACRUEL 2, FLETCHINDER 2, DRIFLOON 2, CHINCHOU 2, GYARADOS 1
+	wild rods: MAGIKARP 60, WISHIWASHI 40

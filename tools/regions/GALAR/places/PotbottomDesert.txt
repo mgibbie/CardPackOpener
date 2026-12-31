@@ -1,3 +1,69 @@
+# An orange bowl of sand on the roof of the Isle.
 place Potbottom Desert   kind route, ground LAYOUT_GALAR_POTBOTTOM_DESERT, section POTBOTTOM DESERT
 	door @tunnel-mouth -> Warm-Up Tunnel@north-mouth
 
+	person backpacker#dune @40,16, faces down
+		"I climbed up here to see the sea. You CANNOT see the sea. You see sand. I am staying out of spite."
+	person hiker#water @48,28, faces right
+		daily: "You look dry. Here. I carried two and drank one." ; give Fresh Water
+		then: "Drink before you are thirsty. That is the whole art."
+	person old_man_1#desert @21,16, faces right
+		"All this used to be sea bed. MUSTARD bought it together with the rest. The man at the bank asked: the DESERT as well? He said: especially the desert."
+	item Smooth Rock @item-smooth-rock
+	item Rocky Helmet @item-rocky-helmet
+	item TM Reversal @item-tr21
+	item TM Foul Play @item-tr81
+	item Protector @item-protector
+	item Fire Stone#orb @item-flame-orb
+	hidden Nugget#bone @item-rare-bone
+	hidden Nugget#cap @item-bottle-cap
+	hidden Iron#ore @item-armorite-ore
+	hidden Shiny Stone @item-shiny-stone
+	hidden Star Piece#wish @item-wishing-piece
+	hidden Quick Ball @item-quick-ball
+	use hairs(desert, @diglett-1, Sun Stone)
+	standing SANDSLASH#strong-sandslash @strong-sandslash
+		"It has rolled itself up. From outside it is a cactus."
+		fight
+	standing VOLCARONA#strong-volcarona @strong-volcarona
+		"Six wings, and with every beat it gets a little more noon."
+		fight
+	standing KROOKODILE#strong-krookodile @strong-krookodile
+		"It has been following you since the tunnel. Only the eyes, on top of the sand."
+		fight
+	standing KROKOROK#strong-krokorok @strong-krokorok
+		"It wears its own sunglasses."
+		fight
+	standing TORKOAL#strong-torkoal @strong-torkoal
+		"It is smoking. It says it could stop at any time."
+		fight
+	standing MAROWAK#strong-marowak @strong-marowak
+		"It has thrown the bone. The bone is on its way. Duck."
+		fight
+	standing SANDACONDA#strong-sandaconda @strong-sandaconda
+		"The dune sneezes."
+		fight
+	standing RHYDON#strong-rhydon @strong-rhydon
+		"It walks through a rock without noticing."
+		fight
+	standing RHYPERIOR#strong-rhyperior @strong-rhyperior
+		"It has got a stone in each palm. It is aiming."
+		fight
+	standing BRAVIARY#strong-braviary @strong-braviary
+		"It is standing on the highest point in the desert and considers it its own."
+		fight
+	standing MANDIBUZZ#strong-mandibuzz @strong-mandibuzz
+		"She has looked at your bones. They would suit her."
+		fight
+	use den(@den-1, potbottomdesert-1, CONKELDURR, CONKELDURR)
+	use den(@den-2, potbottomdesert-2, SANDACONDA, SANDACONDA)
+	use den(@den-3, potbottomdesert-3, EXCADRILL, EXCADRILL)
+	use den(@den-4, potbottomdesert-4, LYCANROC, LYCANROC)
+	use den(@den-5, potbottomdesert-5, CHANDELURE, CHANDELURE)
+	use den(@den-6, potbottomdesert-6, ARCANINE, ARCANINE)
+	item Fire Stone#at-35-7 @35,7
+	hidden Sun Stone @41,17
+	hidden Stardust @14,11
+	hidden Max Repel @70,22
+	hidden Ultra Ball @12,26
+	wild grass: SANDILE 43, RHYHORN 32, TORKOAL 5, TERRABBIT 5, SAHARAJA 5, SHINX 3, FLETCHLING 3, RUFFLET 2, VULLABY 2, PAWNIARD 2, SILICOBRA 2, CHANSEY 2, RHYPERIOR 1, JANGMO_O 1, SCRAGGY 1, MAROWAK 1, RHYDON 1, SANDACONDA 1

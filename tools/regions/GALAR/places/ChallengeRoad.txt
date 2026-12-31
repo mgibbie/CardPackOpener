@@ -1,5 +1,93 @@
+# A climb between yellow cliffs, a hundred steps, and a red tower on top.
 place Challenge Road   kind route, ground LAYOUT_GALAR_CHALLENGE_ROAD, section CHALLENGE ROAD
 	west -> Training Lowlands, offset 30
 	door @tower-door -> Tower of Darkness@mat
 	door @brawlers-mouth -> Brawlers' Cave@top-mouth
 
+	sign @25,18 "TOWER OF DARKNESS. FIVE FLOORS. PLEASE LET YOUR EYES GET USED TO IT."
+	person DOJI dojo-m#steps @27,18, faces left
+		before darkness climbed: "Darkness goes straight ahead and does not apologise. You need a bear for that. A small one. They grow."
+		then: "Your bear came out and the lamps went on again by themselves. Out of RELIEF."
+	person hiker#stairs @20,40, faces down
+		"A hundred and eight steps. I counted a hundred and nine. I am going back down and starting again."
+	person blackbelt#fist @28,58, faces right
+		"I punch the cliff. Every day. The cliff is winning. But only on POINTS!"
+	person old_woman#road @19,75, faces up
+		"My grandson is up there and wants to be strong. I have brought him some socks."
+	item Metal Coat @item-metal-coat
+	item Muscle Band @item-muscle-band
+	item TM Throat Chop @item-tr95
+	hidden Iron#ore @item-armorite-ore
+	use hairs(road, @diglett-1, Hard Stone)
+	standing MIENSHAO#strong-mienshao @strong-mienshao
+		"The long sleeves whistle. You see the blow only afterwards, on the rock."
+		fight
+	standing LYCANROC#strong-lycanroc @strong-lycanroc
+		"It is standing on the ledge, and the sun is standing exactly behind it. It planned that."
+		fight
+	standing ROCKRUFF#strong-rockruff @strong-rockruff
+		"It rubs its stony collar on your leg. That HURTS. It is meant kindly."
+		fight
+	standing SKARMORY#strong-skarmory @strong-skarmory
+		"It is dropping stones from high up to see what comes out."
+		fight
+	standing BISHARP#strong-bisharp @strong-bisharp
+		"It has lined up nine pebbles. They are afraid."
+		fight
+	standing BRAVIARY#strong-braviary @strong-braviary
+		"The scar on its forehead it got from this very road."
+		fight
+	standing MANDIBUZZ#strong-mandibuzz @strong-mandibuzz
+		"It is circling. It is an optimist."
+		fight
+	standing SCRAFTY#strong-scrafty @strong-scrafty
+		"It demands a toll. In BERRIES."
+		fight
+	standing TOXICROAK#strong-toxicroak @strong-toxicroak
+		"It drums with its fingers on the rock. The rock is dissolving a bit."
+		fight
+	standing MAGNETON#strong-magneton @strong-magneton
+		"It has collected all the nails out of the stairs."
+		fight
+	standing SALAZZLE#strong-salazzle @strong-salazzle
+		"She smells sweet. You take a step nearer. That is how it starts."
+		fight
+	standing PINSIR#strong-pinsir @strong-pinsir
+		"It has got a boulder between its horns and is wrestling it. It stands two to one."
+		fight
+	standing HERACROSS#strong-heracross @strong-heracross
+		"It bows before the battle. It bows with the horn. Stand further back."
+		fight
+	standing JANGMO_O#at-20-24 @20,24
+		"It is training for the valley its grandparents talk about."
+		fight
+	standing CRUSTLE#strong-crustle @strong-crustle
+		"One cliff here has got legs."
+		fight
+	standing SCIZOR#strong-scizor @strong-scizor
+		"Red as the tower and just as hard to get past."
+		fight
+	standing GALLADE#strong-gallade @strong-gallade
+		"He stands on the first step and is polite. Until you want to go up."
+		fight
+	standing DRIFBLIM#strong-drifblim @strong-drifblim
+		"It has lost its way. It would like to go down, but it cannot."
+		fight
+	standing HERDIER#strong-herdier @strong-herdier
+		"It has been told: wait here. That was some time ago."
+		fight
+	use den(@den-1, challengeroad-1, MIENSHAO, MIENSHAO)
+	use den(@den-2, challengeroad-2, KROOKODILE, KROOKODILE)
+	use den(@den-3, challengeroad-3, SIRFETCHD, SIRFETCHD)
+	use den(@den-4, challengeroad-4, TALONFLAME, TALONFLAME)
+	use den(@den-5, challengeroad-5, SCRAFTY, SCRAFTY)
+	use den(@den-6, challengeroad-6, NOCTOWL, NOCTOWL)
+	use den(@den-7, challengeroad-7, GRAPPLOCT, GRAPPLOCT)
+	use den(@den-8, challengeroad-8, FALINKS, FALINKS)
+	item Black Glasses @24,3
+	hidden Everstone @44,57
+	hidden Hard Stone @26,41
+	hidden Nugget @6,17
+	hidden Nugget#at-3-34 @3,34
+	hidden Nugget#at-14-3 @14,3
+	wild grass: ROGGENROLA 37, MIENFOO 17, BLIPBUG 14, SALANDIT 9, HAPPINY 5, EMPIRILLA 5, RATSY 5, SKARMORY 3, SHINX 3, FLETCHLING 3, ROCKRUFF 3, PAWNIARD 3, SILICOBRA 3, CHANSEY 1

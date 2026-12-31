@@ -1,4 +1,56 @@
+# Blue water with a ring of cliffs round it. Nobody has ever been in a hurry here.
 place Loop Lagoon   kind sea, ground LAYOUT_GALAR_LOOP_LAGOON, section LOOP LAGOON
 	west -> Stepping-Stone Sea South, offset 2
 	door @cavern-mouth -> Courageous Cavern Pillar Hall@lagoon-mouth
 
+	opens @choke-tower-lagoon when urshifu risen, shut like @1,19
+	person beauty#shell @35,23, faces down
+		"One hears the sea in this shell. Behind me one hears it as well. I just like the shell better."
+	person old_man_2#hammock @13,30, faces right
+		"I was once going to go home from here. That was in the spring before last."
+	person swimmer-m#dive @23,28, faces up
+		daily: "I dive for pearls. The PEARLS have got the hang of it. But this one was not paying attention." ; give Pearl
+		then: "I have to let my fingers get smooth again."
+	item Fire Stone#heat @item-heat-rock
+	item TM Psyshock @item-tr25
+	item Honey @item-honey
+	item Star Piece#wish @item-wishing-piece
+	use twig(lagoon, @item-galarica-twig)
+	use hairs(lagoon, @diglett-1, Big Pearl)
+	standing DREDNAW#at-24-17 @24,17
+		"It is guarding the little island. Nobody was going to take it away."
+		fight
+	standing GRAPPLOCT#strong-grapploct @strong-grapploct
+		"It has laid out eight stones. It lifts them all at once."
+		fight
+	standing LUXRAY#strong-luxray @strong-luxray
+		"It can see through the cliffs. It says there is more cliff."
+		fight
+	standing PELIPPER#at-29-11 @29,11
+		"It has filled its beak with sand by mistake and is too proud to spit it out."
+		fight
+	standing TOXAPEX#at-27-30 @27,30
+		"Where it sits, the reef is bare."
+		fight
+	standing PALOSSAND#at-16-38 @16,38
+		"Somebody has built a splendid sandcastle here. It turns round."
+		fight
+	standing JELLICENT#at-36-27 @36,27
+		"The lagoon has got a face. It is a gentleman's."
+		fight
+	use den(@den-1, looplagoon-1, KINGDRA, KINGDRA)
+	use den(@den-2, looplagoon-2, HAKAMO, HAKAMO_O)
+	use den(@den-3, looplagoon-3, VOLCARONA, VOLCARONA)
+	use den(@den-4, looplagoon-4, ARCANINE, ARCANINE)
+	use den(@den-5, looplagoon-5, TSAREENA, TSAREENA)
+	use den(@den-6, looplagoon-6, FLAPPLE, FLAPPLE)
+	use den(@den-7, looplagoon-7, SALAZZLE, SALAZZLE)
+	use den(@den-8, looplagoon-8, DRUDDIGON, DRUDDIGON)
+	item Sea Incense @26,29
+	hidden Pearl @37,26
+	hidden Big Pearl @11,37
+	hidden Stardust @12,27
+	hidden Soft Sand @35,24
+	wild grass: CLOBBOPUS 35, WINGULL 17, BLIPBUG 15, MAREANIE 8, HAPPINY 5, SANDYGAST 4, INKAY 4, KRABBY 4, FLETCHLING 4, DRIFLOON 4, PINCURCHIN 3, DWEBBLE 2, SKWOVET 1, CHANSEY 1, GRAPPLOCT 1
+	wild water: GYARADOS 19, TENTACRUEL 19, OCTILLERY 10, JELLICENT 10, CLOYSTER 5, LANTURN 5, SWIRLPOOL 5, CORSOREEF 5
+	wild rods: MAGIKARP 50, SHELLDER 40, CLOYSTER 10

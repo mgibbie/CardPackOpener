@@ -1,9 +1,200 @@
+# MUSTARD's house. Three trials, one pot, and an old man who slides.
 place Master Dojo   kind building, ground LAYOUT_GALAR_MASTER_DOJO, section MASTER DOJO, music crystal_MUSIC_DANCING_HALL
 	door @mat -> Fields of Honor@dojo-door
 	door @kitchen-door -> room Kitchen
 	door @bedroom-door -> room Bedroom
 	door @back-doors -> room Back Court@hall-doors
 
+	person MUSTARD mustard#floor @mustard, faces down, here if not dojo uniform
+		"Wheee! ...Oh. A visitor. I was just polishing. With my socks."
+	scene The man who slides   once, talk to MUSTARD#floor, if station rival and not dojo uniform
+		MUSTARD "Socks! That is the whole secret of a good floor! I am MUSTARD, dearie. And you smell of train."
+		MUSTARD "LEON rang. He said: there is somebody coming who beat me. He sounded so CHEERFUL. I had to laugh."
+		MUSTARD "Well, let me have a look at you. Only a little battle. I have still got my slippers on."
+		battle MUSTARD#floor (MIENFOO, SHINX)
+			beaten "Hoho! And I was not even letting you win! ...Only a bit."
+		HONEY walks to @13,7
+		HONEY "MUSTARD! You are not to battle in the HALL! Oh! A new one! And so THIN! I am HONEY. I run the place. He runs about in it."
+		MUSTARD "This one stays, my dear. Yellow, if you please!"
+		HONEY "Here is your uniform. It is a bit big. You will eat here, then it will fit."
+		set dojo uniform
+		MUSTARD "Three trials, dearie! The first one is about being FAST. Somebody has eaten the other uniforms. Three SLOWPOKE. They ran off."
+		HONEY "They RAN. I saw it. I should not have believed it either."
+		MUSTARD "Over the N bridge, in the WETLANDS. Fetch my wife her washing!"
+		HONEY walks to @4,5
+		black
+		MUSTARD vanishes
+		light
+	person MUSTARD mustard#hall @mustard, faces down, here if dojo uniform and not mushrooms found
+		before uniforms back: "Three SLOWPOKE, in the WETLANDS! Do not run AFTER them, dearie. Run to where they WANT to go. That goes for most things."
+		then: "The second trial: three MAX MUSHROOMS. In the WARM-UP TUNNEL, past the forest and up the meadow. They glow. Follow your nose, not the smell."
+	person MUSTARD mustard#wait @mustard, faces down, here if dojo uniform and mushrooms found and not soup cooked
+		"Mushrooms! Off into the kitchen with you, my HONEY is already stirring. I must not go in. I TASTE."
+	person MUSTARD mustard#later @mustard, faces down, here if crown pass and dojo uniform and mushrooms found and soup cooked
+		before king rides: "The TUNDRA is cold and full of old things, dearie. I am old and warm. That is why I live here."
+		then: "You brought a KING back? Hoho! And I am glad when I find my glasses."
+	person HONEY honey#hall @honey, faces down
+		before dojo uniform: "If you want to see my husband: he is the one who is just going past. ...And there he goes back."
+		if slow one and slow two and slow three and not uniforms back: "You have got them! ...They are a bit chewed. We shall say that it is the fashion."
+		before uniforms back: "Three uniforms, three SLOWPOKE. The washing was still WARM."
+		before mushrooms found: "I cook the best soup on the ISLE. It is also the only one. But I need three MAX MUSHROOMS for it."
+		before soup cooked: "Quick, into the kitchen! The pot is on!"
+		before kubfu given: "The back doors are open. He is sitting out there on the court pretending to be asleep."
+		before urshifu risen: "The little bear likes you. It hides behind you and not behind the cupboard. With ME it was the cupboard."
+		before honey found: "Your bear pushes the bowl away. My soup! It is missing something sweet. HOP was here too, he was sniffing at the pot."
+		before crown pass: "It has eaten up! The whole POT! And my husband is out at the back, standing quite still. He NEVER stands still. Go and see."
+		then: "Sit down. Eat. You are still too thin, CHAMPION or not."
+	scene The washing   once, talk to HONEY#hall, if slow one and slow two and slow three and not uniforms back
+		HONEY "My uniforms! All three! A sleeve is missing, and that one has bite marks. But CLEAN!"
+		MUSTARD "First trial, done! You were faster than three SLOWPOKE. Do not laugh, dearie. Most are not."
+		HONEY "And because of that somebody gets to pick. They were both left at our door in one basket."
+		choose "Two small ones look out of the basket. One has a bulb, one has a shell." BULBASAUR, SQUIRTLE
+			BULBASAUR: "It climbs out, turns round once and sits down on your foot." ; give pokemon BULBASAUR
+			SQUIRTLE: "It slides out on its back, spinning, and is proud of it." ; give pokemon SQUIRTLE
+			leave: "They look at each other. Then the one with the bulb gives a push, and falls out on to your foot." ; give pokemon BULBASAUR
+		set uniforms back
+		MUSTARD "The rope at the forest is coming down. Second trial: three MAX MUSHROOMS, in the WARM-UP TUNNEL! My knee is telling me it will be a good soup."
+	shut @choke-trial2, back down, until soup cooked "A thick beam lies across both doors. Behind it somebody is laughing and running to and fro."
+	person HYDE hyde#corner @hyde, faces left
+		before dojo uniform: "Do not touch ANYTHING. That goes for dad as well."
+		before soup cooked: once: "You are the new one. I am HYDE. I invent. This is for you, it makes everybody learn, not only the one who fights. It has blown up only ONCE." ; give Exp Share
+		if soup cooked and not porygon given: "I have BUILT somebody! Out of a pocket calculator and mum's radio! He is called PORYGON! He is finished, and now he wants to see the world. I do not. Will you take him?" ; give pokemon PORYGON ; set porygon given
+		if urshifu risen: "The machine there eats four things and gives you ONE. It is called CRAM-O-MATIC. Mum's slippers went in. A BALL came out. She is still cross."
+		then: "I am inventing. That looks like sitting. It is not sitting."
+	person CRAM scientist#cram @4,18, faces left
+		before soup cooked: "I look after the CRAM-O-MATIC. It is not plugged in yet. HYDE says: after lunch. He did not say which day."
+		if soup cooked and money 3000:
+			ask "The CRAM-O-MATIC! 3000 in the slot, shake, and something comes out! Give it a go?"
+				yes: take money 3000 ; sound notice ; give one of Great Ball, Ultra Ball, Rare Candy, PP Up, Star Piece, Nugget, Big Pearl, Calcium, Iron, Protein, Love Ball, Moon Ball, Heavy Ball
+				no: "It is gurgling. It is disappointed."
+		then: "The CRAM-O-MATIC wants 3000 before it does anything. It takes after HYDE."
+	person LEE black_belt#one @10,10, faces right
+		before kubfu given: "A thousand punches a day! I am at four! I count SLOWLY!"
+		then: "You have finished all three trials? I am still on the socks."
+	person TAO black_belt#two @21,10, faces left
+		before crown pass: "The master won against me yesterday. He was ASLEEP."
+		then: "You beat him WITHOUT the jacket? May I touch your sleeve?"
+	person IRIS sinnoh_battle_girl#three @29,17, faces up
+		teaches Focus Blast for money 5000
+	person woman_1#guest @28,11, faces left
+		"I only came to deliver milk. That was three years ago. Now I can break bricks."
+	person HOP hop#dojo @12,8, faces up, here if urshifu risen and not petilil home
+		"{player}! The POKéDEX from SONIA brought me here! It beeps at HONEY! Not the lady, the stuff!" "MAX HONEY! There is supposed to be a tree. And somebody in the FOREST OF FOCUS who knows where. I am running ahead! You know how it is!"
+	person KLARA klara#hall @20,13, faces left, here if dojo uniform and not soup cooked
+		before uniforms back: "Oh, look, sweetie, the same suit. On me it looks like FASHION."
+		then: "You did the washing? How SWEET. I am training my VOICE. That is much harder."
+	person AVERY avery#hall @18,14, faces up, here if dojo uniform and not uniforms back
+		"Please do not stand in my aura. I am AVERY. My family bends spoons. I shall bend MUSTARD's opinion."
+	person AVERY avery#later @18,14, faces up, here if kubfu given and uniforms back and not crown pass
+		"Your bear looked at me, and I had to CRY. That is a psychic phenomenon." "My father has rung. He asked how one LOSES well. I was able to EXPLAIN it to him."
+
 	room Kitchen   ground LAYOUT_GALAR_MASTER_DOJO_KITCHEN, music crystal_MUSIC_DANCING_HALL
+		person HONEY honey#pot @honey, faces right, here if mushrooms found and not soup cooked
+			"The water is boiling! Give them here, give them here!"
+		scene MAX SOUP   once, talk to HONEY#pot, if mushrooms found and not soup cooked
+			HONEY "One, two, three! Do not breathe in, the first steam makes one GROW. Only for a moment. Mind your head."
+			shake
+			"The pot glows red. It rumbles, it swells, it nearly takes the ladle along. Then it smells of the best supper of your life."
+			HONEY "Second trial: DONE! Drink. ...And now you have got a MOUSTACHE. All good."
+			set soup cooked
+			HONEY "The doors at the back are open. My husband says the third trial is a battle. Your rival has been out there since breakfast. DIGGING."
+			black
+			HONEY vanishes
+			light
+		person HONEY honey#cook @honey, faces right, from soup cooked
+			daily: "I made too much. I always make too much. Here, for the road." ; give one of Moomoo Milk, Lemonade, Fresh Water, Soda Pop, Lava Cookie, Casteliacone, Old Gateau ; heal
+			then: "There is soup in the pot. There is ALWAYS soup in the pot." ; heal
+		read @max-soup
+			before soup cooked: "An empty pot, large enough to sleep in. Somebody HAS slept in it. There is a pillow."
+			then: "Red soup. It bubbles, and with every bubble the ladle gets a little bigger and then smaller again."
+
 	room Bedroom   ground LAYOUT_GALAR_MASTER_DOJO_BEDROOM, music crystal_MUSIC_DANCING_HALL
+		person black_belt#nap @2,6, faces right
+			"The beds are for everybody. That mat by the wall is yours. HONEY has aired it."
+		person sinnoh_battle_girl#rest @12,6, faces left
+			ask "You look worn out. Lie down for a bit?"
+				yes: black ; heal ; light ; "You slept like a SNORLAX. You SNORED like one, too."
+				no: "Tiredness is only laziness in the legs, the master says. Then he lies down."
+
 	room Back Court   ground LAYOUT_GALAR_MASTER_DOJO_BACK_COURT, music crystal_MUSIC_DANCING_HALL
+		person MUSTARD mustard#court @mustard, faces down, here if soup cooked and not kubfu given
+			"Zzz... Hm? I was not asleep. I was WATCHING. From the inside."
+		person KLARA klara#court @rival, faces down, here if soup cooked and not kubfu given
+			"Hiii! The floor? What ABOUT the floor? The floor is totally NORMAL!"
+		scene The third trial   once, talk to KLARA#court, if soup cooked and not kubfu given
+			MUSTARD "Third trial! You two, against each other! It is about what one does when one wants something VERY much."
+			KLARA "Oh, I want it MORE, sweetie! And I have been up since FOUR! With a SHOVEL!"
+			"Between your feet something purple glints in the sand. The whole court is full of little spikes."
+			battle KLARA#court (SKORUPI, WEEZING_GALAR, WHIRLIPEDE, SLOWBRO_GALAR)
+				beaten "But... I CHEATED! How can one LOSE when one has CHEATED?"
+			KLARA "Eight records. Then this. I am NEVER any good at anything unless I... Oh, forget it!"
+			MUSTARD "You dug up my whole court in one night, dearie. With a hand shovel. I have never had a pupil who WORKED so hard."
+			MUSTARD "Now imagine doing that with something that is not CHEATING."
+			KLARA "...Can I stay?"
+			MUSTARD "You are filling in the holes first. Then: naturally."
+			MUSTARD "And you! Dearie! I have somebody for you. He is shy. Come out, little one."
+			KUBFU appears at @15,10
+			cry KUBFU
+			"A small grey bear with a white headband looks out from behind MUSTARD's leg. It looks at you. Then it goes back behind the leg."
+			MUSTARD "He was left behind by his own. He watched all your battles through the fence. Every one."
+			black
+			KUBFU vanishes
+			light
+			give pokemon KUBFU
+			set kubfu given
+			MUSTARD "Every rope on the ISLE comes down. Show him everything, the sea, the caves. Let him walk beside you."
+			MUSTARD "And when he trusts you: there are two towers. One of WATER, on the beach. One of DARKNESS, at the top of the road. Choose TOGETHER. I shall be upstairs. My knee hates it."
+			black
+			MUSTARD vanishes
+			KLARA vanishes
+			light
+		person MUSTARD mustard#asleep @mustard, faces down, here if kubfu given and soup cooked and not honey found
+			before urshifu risen: "The TOWER OF WATERS stands on the sand at CHALLENGE BEACH. The TOWER OF DARKNESS is at the end of CHALLENGE ROAD. Which one? Ask HIM."
+			then: "What a bear! ...He is not eating, you say? Then there is honey missing. There is ALWAYS honey missing. HOP has got a nose for it."
+		person MUSTARD mustard#earnest @mustard, faces down, here if honey found and kubfu given and not crown pass
+			"The old man is standing in the middle of the court. He is not sliding. He is not smiling."
+		scene MUSTARD in earnest   once, talk to MUSTARD#earnest, if honey found and not crown pass
+			HONEY enters from south to @18,12
+			HONEY "It has eaten the whole pot. With HONEYCALM honey. Your bear is standing there GLOWING."
+			MUSTARD "Eighteen years I was CHAMPION, dearie. Then I lost a battle that was not a fair one, and a partner too. I came here and bought slippers."
+			MUSTARD "I have been waiting for somebody for whom I would take them off."
+			"MUSTARD lets the jacket slip from his shoulders. It hits the ground with a thud. All the pupils take one step back."
+			MUSTARD "No slippers. No socks. COME."
+			battle MUSTARD#earnest (MIENSHAO, LUXRAY, LYCANROC, CORVIKNIGHT, KOMMO_O, URSHIFU)
+				beaten "Hoho... HOHOHO! THAT is how it felt! I had forgotten it!"
+			HONEY "You are CRYING, you old fool."
+			MUSTARD "That is the onions. ...There are no onions here. Well then."
+			MUSTARD "I have nothing left to teach you. But I have got something in my jacket. There: a CROWN PASS. PEONY sent it. Loud man. Big heart."
+			MUSTARD "It is for the other small gate in WEDGEHURST. It is COLD there. Take a jumper along. HONEY has already knitted one."
+			set crown pass
+			HONEY leaves south
+		trainer MUSTARD mustard#daily @mustard, faces down, here if crown pass and honey found and kubfu given
+			MIENSHAO, LUXRAY, LYCANROC, CORVIKNIGHT, KOMMO_O, URSHIFU
+			meet "Again, dearie? WITHOUT slippers! My wife says once a day is good for the heart!"
+			beaten "Hoho! I am getting younger and you are getting BETTER!"
+			won: "From my cupboard. I do not know what it is. It looks important." ; give Rare Candy 3
+			talk "Tomorrow again. Today I have to look for my slippers."
+			rematch daily, team MIENSHAO, LUXRAY, LYCANROC, CORVIKNIGHT, KOMMO_O, URSHIFU
+				ask "One more, dearie, before supper?"
+				beaten "Hoho! Supper tastes better when one has lost!"
+		trainer KLARA klara#leader @rival, faces up, here if crown pass and kubfu given
+			SLOWKING_GALAR, WEEZING_GALAR, DRAPION, SCOLIPEDE, SLOWBRO_GALAR
+			meet "I am a GYM LEADER now! They ASKED me! And I have not dug up ANYTHING! Look! Flat floor!"
+			beaten "And it does not even hurt! ...It hurts a BIT."
+			talk "I have made a ninth record. It is called FLAT FLOOR. ELEVEN people have bought it! ELEVEN DIFFERENT ones!"
+			rematch daily, team SLOWKING_GALAR, WEEZING_GALAR, DRAPION, SCOLIPEDE, SLOWBRO_GALAR
+				ask "One battle a day, sweetie! It is good for the skin!"
+				beaten "Honestly lost! That sounds so GROWN-UP!"
+		trainer AVERY avery#leader @11,8, faces right, here if crown pass
+			SLOWBRO_GALAR, SWOOBAT, RAPIDASH_GALAR, ALAKAZAM, SLOWKING_GALAR
+			meet "I foresaw that you would come. I foresee it every day. Today it was RIGHT."
+			beaten "I foresaw that as WELL. I did not want to say so."
+			talk "They have given me a stadium. It is small. I asked for one without an aura. It has got one now."
+			rematch daily, team SLOWBRO_GALAR, SWOOBAT, RAPIDASH_GALAR, ALAKAZAM, SLOWKING_GALAR
+				ask "The spoons are bending. That means: a battle. Yes?"
+				beaten "They have bent back. How rude of them."
+		person black_belt#court @23,10, faces left
+			before kubfu given: "Please walk round the edge. I am not allowed to say why."
+			then: "I have filled in two hundred and eleven holes. KLARA did the rest. She SANG."
+		person sinnoh_battle_girl#court2 @8,11, faces right
+			"The cliff keeps off the wind. And keeps in the noise. The master likes to sing in the evenings, too."

@@ -1,5 +1,70 @@
+# White sand, a round station, and three golden hairs that nobody notices.
 place Fields of Honor Beach   kind sea, ground LAYOUT_GALAR_FIELDS_OF_HONOR_BEACH, section FIELDS OF HONOR
 	north -> Fields of Honor, offset 0
 	south -> Workout Sea, offset -36
 	door @station-door -> Armor Station@mat
 
+	opens @choke-tower-south when urshifu risen, shut like @39,38
+	person DAN hiker#diglett @31,17, faces down
+		if diglett honor and not thanks honor: "One from the lawn! It came back all by itself! It says somebody TAPPED! That was you! Here, a friend of mine from a warm island." ; give pokemon MEOWTH_ALOLA ; set thanks honor
+		if diglett wetlands and not thanks wetlands: "The one from the WETLANDS is back! With wet hair! Here, this one was following it. Slowly." ; give pokemon SLOWPOKE_GALAR ; set thanks wetlands
+		if diglett forest and not thanks forest: "The one from the FOREST! It has got moss on! Take this little one. It likes it cold, it is melting here." ; give pokemon VULPIX_ALOLA ; set thanks forest
+		if diglett lowlands and not thanks lowlands: "From the LOWLANDS! It went under a whole herd of TAUROS! Here. This one digs as well, only in ice." ; give pokemon SANDSHREW_ALOLA ; set thanks lowlands
+		if diglett desert and not thanks desert: "The DESERT one! It wanted to STAY! Take him with you, he dances round the fire all night and I need my sleep." ; give pokemon MAROWAK_ALOLA ; set thanks desert
+		if diglett road and not thanks road: "All the way from CHALLENGE ROAD! Uphill! Here is somebody who surfs on his own tail. I cannot keep up with him." ; give pokemon RAICHU_ALOLA ; set thanks road
+		if diglett lagoon and not thanks lagoon: "From the LAGOON! It can SWIM now! Take this one. It does not fit in at my door. Or in at any door." ; give pokemon EXEGGUTOR_ALOLA ; set thanks lagoon
+		if diglett island and not thanks island: "The one from HONEYCALM ISLAND! It is all STICKY! That was the furthest. It wants to go with you. Look, it is waving! With the HAIR!" ; give pokemon DIGLETT_ALOLA ; set thanks island
+		then: "I came over with a hundred and fifty-one DIGLETT. The train doors opened, and FSSSHT!" "If you see three golden hairs in the ground: tap beside them, very gently. They will come home then. They only forget."
+	sign @27,18 "ISLE OF ARMOR. NORTH: MASTER DOJO. SOUTH: SEA. SEA: SHARPEDO."
+	person swimmer-f#towel @20,20, faces down
+		before urshifu risen: "I had my towel out on the sandbank. The SHARPEDO took it. They are keeping it NICE, though."
+		then: "They brought my towel back! FOLDED!"
+	person little_boy#sand @37,20, faces down
+		"I am building a dojo. The SLOWPOKE sits down on it every time. Now it is a dojo with a SLOWPOKE."
+	standing SLOWPOKE_GALAR#one @slowpoke-1, faces right
+		"It is looking at the sea. Or the sea is looking at it. Nobody is in a hurry."
+		fight
+			gone: "It is lying down. It was lying down before, too."
+			ran: "It has not noticed."
+	person SLOWPOKE SLOWPOKE_GALAR#two @slowpoke-3, faces down
+		"...Slow?"
+	hidden Big Pearl#string @item-pearl-string
+	standing KINGLER#strong-kingler @strong-kingler
+		"It drums on the wet sand with the big claw. The small one is embarrassed."
+		fight
+	standing STARMIE#at-62-24 @62,24
+		"The red stone in the middle is blinking. Somewhere, something answers."
+		fight
+	standing TOXAPEX#at-20-24 @20,24
+		"Twelve legs, one roof, nobody at home for you."
+		fight
+	standing WIGGLYTUFF#strong-wigglytuff @strong-wigglytuff
+		"It is humming. You had better not listen to the end."
+		fight
+	standing PIKACHU#strong-pikachu @strong-pikachu
+		"Its cheeks crackle. It has already picked out who is to be first."
+		fight
+	standing KADABRA#strong-kadabra @strong-kadabra
+		"The spoon bends, and so does the path you were just going to take."
+		fight
+	use den(@den-1, fieldsofhonorbeach-1, OCTILLERY, OCTILLERY)
+	use den(@59,23, fieldsofhonorbeach-2, CLOYSTER, CLOYSTER)
+	use den(@den-3, fieldsofhonorbeach-3, KINGLER, KINGLER)
+	use den(@den-4, fieldsofhonorbeach-4, MAGNETON, MAGNETON)
+	use den(@den-5, fieldsofhonorbeach-5, WIGGLYTUFF, WIGGLYTUFF)
+	use den(@den-6, fieldsofhonorbeach-6, STOUTLAND, STOUTLAND)
+	use den(@den-7, fieldsofhonorbeach-7, GARDEVOIR, GARDEVOIR)
+	use den(@12,32, fieldsofhonorbeach-8, TENTACRUEL, TENTACRUEL)
+	use den(@den-9, fieldsofhonorbeach-9, GIGALITH, GIGALITH)
+	use den(@den-10, fieldsofhonorbeach-10, QUAGSIRE, QUAGSIRE)
+	item Max Revive @8,30
+	hidden Pearl @14,25
+	hidden Big Pearl#at-56-30 @56,30
+	hidden Stardust @41,23
+	hidden Soft Sand @70,25
+	berry Persim @18,11
+	berry Oran @11,18
+	berry Leppa @64,21
+	wild grass: BUNEARY 35, JIGGLYPUFF 25, BLIPBUG 15, HAPPINY 5, SLOWPOKE_GALAR 4, INKAY 4, KRABBY 4, FOMANTIS 4, RALTS 4, ABRA 2, KLEFKI 2, SKWOVET 1, STARMIE 1, KINGLER 1, CHANSEY 1
+	wild water: TENTACOOL 38, WINGULL 35, MANTYKE 18, TENTACRUEL 3, PELIPPER 3, DRIFLOON 3
+	wild rods: MAGIKARP 50, REMORAID 40, OCTILLERY 10

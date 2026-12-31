@@ -1,5 +1,29 @@
+# The large stone in the south has a tree on it, and the tree has a guest.
 place Stepping-Stone Sea South   kind sea, ground LAYOUT_GALAR_STEPPING_STONE_SEA_SOUTH, section STEPPING-STONE SEA
 	north -> Stepping-Stone Sea, offset 0
 	east -> Loop Lagoon, offset -2
 	south -> Workout Sea West, offset 24
 
+	person old_man_2#tree @27,33, faces down
+		"I was the lighthouse keeper of the ISLE. There is no lighthouse. Nobody told me until I arrived. I hold up a lamp in the evenings."
+	item Poison Barb#orb @item-toxic-orb
+	hidden Magnet#seed @item-electric-seed
+	hidden Pecha Berry#seed @item-misty-seed
+	hidden Leaf Stone#seed @item-grassy-seed
+	use den(@den-1, steppingstoneseasouth-1, TOXAPEX, TOXAPEX)
+	use den(@den-2, steppingstoneseasouth-2, SKARMORY, SKARMORY)
+	use den(@den-3, steppingstoneseasouth-3, SANDSLASH, SANDSLASH)
+	use den(@den-4, steppingstoneseasouth-4, BEWEAR, BEWEAR)
+	use den(@den-5, steppingstoneseasouth-5, GYARADOS, GYARADOS)
+	use den(@den-6, steppingstoneseasouth-6, JELLICENT, JELLICENT)
+	use den(@den-7, steppingstoneseasouth-7, UNFEZANT, UNFEZANT)
+	use den(@den-8, steppingstoneseasouth-8, WEEZING, WEEZING_GALAR)
+	use den(@den-9, steppingstoneseasouth-9, EXEGGUTOR, EXEGGUTOR)
+	hidden Pearl @32,10
+	hidden Big Pearl @19,50
+	hidden Stardust @41,54
+	hidden Pearl#at-47-43 @47,43
+	berry Cheri @21,31
+	wild grass: SKWOVET 41, WINGULL 33, EXEGGCUTE 19, BLIPBUG 6, HAPPINY 2, FLAPPLE 2, APPLETUN 2, APPLIN 1, CHANSEY 1, BLISSEY 1
+	wild water: WINGULL 30, TENTACOOL 26, FRILLISH 19, PELIPPER 5, SHARPEDO 3, MANTYKE 2, CLAUNCHER 2, SKRELP 2, TENTACRUEL 2, FLETCHINDER 2, DRIFLOON 2, CHINCHOU 2, GYARADOS 1
+	wild rods: MAGIKARP 60, WISHIWASHI 40

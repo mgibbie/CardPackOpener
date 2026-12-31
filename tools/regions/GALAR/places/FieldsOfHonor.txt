@@ -1,6 +1,85 @@
+# Green lawns above the beach, a house with a yellow roof, and an old man's rope across the bridge.
 place Fields of Honor   kind route, ground LAYOUT_GALAR_FIELDS_OF_HONOR, section FIELDS OF HONOR
 	south -> Fields of Honor Beach, offset 0
 	north -> Soothing Wetlands, offset 0
 	door @dojo-door -> Master Dojo@mat
 	door @river-mouth -> Courageous Cavern@river-mouth
 
+	person KEN dojo-m#rope @31,2, faces down, until dojo uniform
+		"North of here is for pupils. Pupils wear yellow. You are not yellow." "And not by water either. The stones in the river: that was the old man. He carried them."
+	shut @choke-mustard, back down, until dojo uniform by KEN "Stop! The white rope! Behind it only yellow goes!"
+	opens @choke-mustard-river when dojo uniform, shut like @13,1
+	opens @choke-trial3-river when kubfu given, shut like @1,11
+	fly @fly-landing
+	sign @46,16 "MASTER DOJO. PLEASE TAKE OFF YOUR SHOES. PLEASE TAKE THE RIGHT ONES AGAIN AFTERWARDS."
+	person woman_2#lawn @37,25, faces right
+		"My husband comes here for the peace. My son comes for the dojo. I come because the two of them forget their sandwiches."
+	person sinnoh_worker#watt @46,21, faces left
+		"Crates come by sea, I carry them up. The old man helps. He takes two at a time and WHISTLES."
+		sells Ultra Ball, Hyper Potion, Full Heal, Revive, X SpDef, Max Repel
+	person old_woman#bench @40,17, faces down
+		before crown pass: "MUSTARD was CHAMPION for eighteen years. He never talks about it. He talks about video games."
+		then: "He took his jacket off for you? He has not done that since LEON was as tall as this bench."
+	person man#berries @31,34, faces right
+		daily: "Berries from the W coast! Take a handful, they do not keep in this sun." ; give one of Oran Berry, Cheri Berry, Chesto Berry, Pecha Berry, Sitrus Berry
+		then: "Tomorrow there will be more. They grow faster than I can pick."
+	item Lum Berry#apple @item-fancy-apple
+	item Energy Root @item-energy-root
+	item Leppa Berry#leek @item-large-leek
+	item Star Piece#wish @item-wishing-piece
+	item Expert Belt @item-expert-belt
+	item TM Focus Blast @item-tr64
+	use twig(honor, @item-galarica-twig)
+	use hairs(honor, @diglett-1, Soft Sand)
+	standing LOPUNNY#strong-lopunny @strong-lopunny
+		"It listens to your footsteps with one ear and to somebody else's with the other."
+		fight
+	standing COMFEY#strong-comfey @strong-comfey
+		"It has made itself a necklace. It is ITSELF the necklace. That does not seem to trouble it."
+		fight
+	standing DREDNAW#at-9-27 @9,27
+		"A rock by the river has opened one eye."
+		fight
+	standing FLETCHINDER#strong-fletchinder @strong-fletchinder
+		"The grass underneath it is singed in a neat circle."
+		fight
+	standing LUXIO#strong-luxio @strong-luxio
+		"Its fur crackles. The flowers round about are all leaning towards it."
+		fight
+	standing MALAMAR#strong-malamar @strong-malamar
+		"It turns upside down, and for a moment you believe that YOU are upside down."
+		fight
+	use den(@den-1, fieldsofhonor-1, CLEFABLE, CLEFABLE)
+	use den(@den-2, fieldsofhonor-2, SCIZOR, SCIZOR)
+	use den(@den-3, fieldsofhonor-3, POLIWRATH, POLIWRATH)
+	use den(@den-4, fieldsofhonor-4, LILLIGANT, LILLIGANT)
+	use den(@den-5, fieldsofhonor-5, LUXRAY, LUXRAY)
+	use den(@den-6, fieldsofhonor-6, TANGROWTH, TANGROWTH)
+	use den(@den-7, fieldsofhonor-7, CRAWDAUNT, CRAWDAUNT)
+	use den(@den-8, fieldsofhonor-8, AZUMARILL, AZUMARILL)
+	use den(@den-9, fieldsofhonor-9, RHYPERIOR, RHYPERIOR)
+	use den(@den-10, fieldsofhonor-10, NINETALES, NINETALES)
+	item Sun Stone @20,11
+	item HP Up @70,14
+	hidden Nugget @41,16
+	hidden Tiny Mushroom @26,41
+	hidden Big Mushroom @53,42
+	hidden Great Ball @47,36
+	hidden Revive @1,19
+	hidden Revive#at-66-36 @66,36
+	berry Sitrus @59,14
+	berry Rawst @33,20
+	wild grass: BUNEARY 35, JIGGLYPUFF 25, BLIPBUG 15, HAPPINY 5, SLOWPOKE_GALAR 4, INKAY 4, KRABBY 4, FOMANTIS 4, RALTS 4, ABRA 2, KLEFKI 2, SKWOVET 1, STARMIE 1, KINGLER 1, CHANSEY 1
+	wild water: TENTACOOL 38, WINGULL 35, MANTYKE 18, TENTACRUEL 3, PELIPPER 3, DRIFLOON 3
+	wild rods: MAGIKARP 50, REMORAID 40, OCTILLERY 10
+	# ---- the bird that flies in rings (after the tree on the hill in the TUNDRA)
+	person BIRD MOLTRES_GALAR#ring @moltres, faces down, here if tree fight and not darkbird fled and not darkbird done
+		"Black, with a red fire that throws no light. It is standing on the lawn as if the lawn were beneath it."
+	scene The bird that circles   once, talk to BIRD#ring, if tree fight and not darkbird fled and not darkbird done
+		cry MOLTRES_GALAR
+		"It looks at you, and all at once you are very tired. By the time you have blinked it is a speck in the sky."
+		set darkbird fled
+		black
+		BIRD vanishes
+		light
+		"It is flying one great ring round the ISLE. The ring gets narrower over the WETLANDS."

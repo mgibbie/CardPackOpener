@@ -145,9 +145,9 @@ place Wyndon Stadium   kind building, ground LAYOUT_GALAR_WYNDON_STADIUM, sectio
 			meet "Second round. My parents are sitting in the first row. Today I shall not look over there. Today I look at YOU."
 			beaten "...They are standing up. They are clapping. I had not thought that one has to LOSE for that."
 			talk "ALLISTER says: that was nice. He is standing behind you. No. The other side."
-		person RAIHAN raihan#cup @22,13, faces up, here if BEA#cup beaten and not sky red
+		person RAIHAN raihan#cup @22,13, faces up, here if semis won and BEA#cup beaten and not sky red
 			"Last one before LEON! Come here! CLOSER! For the picture!"
-		scene The sky goes red   once, talk to RAIHAN#cup, if BEA#cup beaten and not sky red
+		scene The sky goes red   once, talk to RAIHAN#cup, if semis won and BEA#cup beaten and not sky red
 			RAIHAN "Ten years I have been trying to get to him. Every year I stand on THIS grass. And every year somebody shouts: ONCE MORE, RAIHAN!"
 			RAIHAN "Today it is loud for the TWO of us! ALL the weather I have! AT ONCE!"
 			battle RAIHAN#cup (TORKOAL, GOODRA, TURTONATOR, FLYGON, DURALUDON)

@@ -1,3 +1,4 @@
+# A great sunny meadow, and the herds that own it.
 place Training Lowlands   kind route, ground LAYOUT_GALAR_TRAINING_LOWLANDS, section TRAINING LOWLANDS
 	south -> Forest of Focus, offset 0
 	east -> Challenge Road, offset -30
@@ -5,3 +6,172 @@ place Training Lowlands   kind route, ground LAYOUT_GALAR_TRAINING_LOWLANDS, sec
 	door @tunnel-mouth -> Warm-Up Tunnel@south-mouth
 	door @brawlers-mouth -> Brawlers' Cave@lowlands-mouth
 
+	person RIN dojo-f#rope @73,27, faces left, until kubfu given
+		"Up there is CHALLENGE ROAD. Third trial first. I would not go up there without lunch, either."
+	shut @choke-trial3-road, back left, until kubfu given by RIN "White rope! Third trial!"
+	shut @choke-trial3-brawlers, back down, until kubfu given "A white rope hangs before the cave. A label: THIRD TRIAL. BRING A LAMP. BRING A FRIEND."
+	opens @choke-tower-lowlands when urshifu risen, shut like @11,9
+	person old_man_1#pa @48,9, faces down
+		daily: "DIGGING PA, that is me! My boys dig over on the other side, with SHOVELS! I dig with my HEAD! Stand back!" "...Clonk. There. For you. I have got to sit down for a moment." ; give one of Iron, Hard Stone, Star Piece, Nugget, Moon Stone, Sun Stone, Metal Coat, Everstone
+		then: "Tomorrow. It is still ringing in there."
+	person woman_1#milk @18,26, faces up
+		"The MILTANK here belong to nobody. I only milk them. They only let me. It is a sort of friendship."
+		sells Moomoo Milk 500
+	person REGINA little_girl#swap @44,8, faces down
+		trade ZIGZAGOON_GALAR for ZIGZAGOON named STREAKY
+			ask "I come from far away. Where I am from ZIGZAGOON are BROWN. Would you swap a black and white one for it?"
+			no "Then I shall go on being homesick."
+			done "It has got LIGHTNING on it! Mum will SCREAM!"
+	item TM Calm Mind @item-tr49
+	item Honey#bulb @item-absorb-bulb
+	item Revival Herb @item-revival-herb
+	item Lum Berry#leek @item-large-leek
+	use hairs(lowlands, @diglett-1, Soft Sand)
+	standing TAUROS#strong-tauros @strong-tauros
+		"Three tails, one opinion."
+		fight
+	standing MILTANK#strong-miltank @strong-miltank
+		"It rolls. It is best not to stand in the way."
+		fight
+	standing KANGASKHAN#strong-kangaskhan @strong-kangaskhan
+		"The little one in the pouch is waving. The big one is not waving."
+		fight
+	standing TAUROS#at-44-30 @44,30
+		"The herd stands still. This one does not."
+		fight
+	standing MILTANK#at-33-34 @33,34
+		"It has given milk already today. Now it is giving something else."
+		fight
+	standing STOUTLAND#strong-stoutland @strong-stoutland
+		"It has laid its coat over a lost LILLIPUP. It gets up without waking it."
+		fight
+	standing HERDIER#strong-herdier @strong-herdier
+		"It has been driving nine TAUROS all day. The TAUROS do not know."
+		fight
+	standing SCYTHER#strong-scyther @strong-scyther
+		"The grass falls over. Only then do you hear it."
+		fight
+	standing PINSIR#strong-pinsir @strong-pinsir
+		"It is carrying a log. It has no plans for the log."
+		fight
+	standing HERACROSS#at-46-40 @46,40
+		"It has thrown a TAUROS today. The TAUROS wants to go again."
+		fight
+	standing GOLDUCK#at-20-36 @20,36
+		"It steps out of the lake, shakes itself, and holds up one finger: a moment."
+		fight
+	standing BISHARP#strong-bisharp @strong-bisharp
+		"It is sharpening itself on a rock. The rock is losing."
+		fight
+	standing DRAPION#strong-drapion @strong-drapion
+		"Two claws, one sting, no patience."
+		fight
+	standing SWOOBAT#strong-swoobat @strong-swoobat
+		"It has a heart on its nose. That says nothing about its character."
+		fight
+	standing KARRABLAST#strong-karrablast @strong-karrablast
+		"It is looking for a shell. Yours has zips. Interesting."
+		fight
+	standing SHELMET#strong-shelmet @strong-shelmet
+		"It is hiding from somebody. From KARRABLAST, probably."
+		fight
+	standing ESCAVALIER#strong-escavalier @strong-escavalier
+		"It has got two lances and somebody else's coat."
+		fight
+	standing ACCELGOR#strong-accelgor @strong-accelgor
+		"It has given its shell away and never regretted it."
+		fight
+	standing KINGLER#strong-kingler @strong-kingler
+		"It snaps the stalks off by the shore, one after another. It is gardening."
+		fight
+	standing PELIPPER#strong-pelipper @strong-pelipper
+		"In its beak sits a WINGULL and is reading the map."
+		fight
+	standing MALAMAR#strong-malamar @strong-malamar
+		"It hangs in the air the wrong way up, and the grass combs itself upwards."
+		fight
+	standing SCRAFTY#strong-scrafty @strong-scrafty
+		"It is standing about outside the cave. It lives in the cave. It just LIKES standing about."
+		fight
+	standing TOXICROAK#strong-toxicroak @strong-toxicroak
+		"It puffs up its throat. It is blue. That is a bad sign."
+		fight
+	standing LUXRAY#strong-luxray @strong-luxray
+		"It is lying on the rise, and the whole meadow behaves itself."
+		fight
+	standing LUXIO#strong-luxio @strong-luxio
+		"It is copying LUXRAY. It has already got the look."
+		fight
+	standing MAGNETON#strong-magneton @strong-magneton
+		"Your belt buckle is pulling you towards it."
+		fight
+	standing LILLIGANT#strong-lilligant @strong-lilligant
+		"It has a favourite spot in the sun. You are standing in it."
+		fight
+	standing FLETCHINDER#strong-fletchinder @strong-fletchinder
+		"It is lighting the dry grass and catching what jumps out."
+		fight
+	standing TALONFLAME#strong-talonflame @strong-talonflame
+		"It is turning circles over the cliff, and the clouds make room."
+		fight
+	standing SCIZOR#strong-scizor @strong-scizor
+		"Its claws have eyes painted on them. All four are looking at you."
+		fight
+	standing CRUSTLE#strong-crustle @strong-crustle
+		"It is carrying half the cliff. It would like the other half."
+		fight
+	standing SKARMORY#strong-skarmory @strong-skarmory
+		"It has built its nest of thorns. It lies in it quite comfortably."
+		fight
+	standing JANGMO_O#at-70-43 @70,43
+		"It rattles its scales. It has practised that. One can hear that it has practised."
+		fight
+	standing WIGGLYTUFF#strong-wigglytuff @strong-wigglytuff
+		"It is bouncing. The ground bounces along."
+		fight
+	standing COMFEY#strong-comfey @strong-comfey
+		"It has put a wreath on every MILTANK. They are eating them."
+		fight
+	standing DRIFBLIM#strong-drifblim @strong-drifblim
+		"It is waiting for wind and has got time."
+		fight
+	standing AZUMARILL#strong-azumarill @strong-azumarill
+		"It rolls down the bank into the lake and climbs up again. And again."
+		fight
+	standing GARDEVOIR#strong-gardevoir @strong-gardevoir
+		"The flowers turn to her, not to the sun."
+		fight
+	standing BARRASKEWDA#at-9-16 @9,16
+		"A silver line in the water. Then a silver line in the air."
+		fight
+	standing CRAWDAUNT#at-29-21 @29,21
+		"It has thrown everybody out of the lake. It is a bit lonely."
+		fight
+	use den(@den-1, traininglowlands-1, DUNSPARCE, DUNSPARCE)
+	use den(@den-2, traininglowlands-2, MUSHARNA, MUSHARNA)
+	use den(@den-3, traininglowlands-3, TANGROWTH, TANGROWTH)
+	use den(@den-4, traininglowlands-4, HERACROSS, HERACROSS)
+	use den(@den-5, traininglowlands-5, EXPLOUD, EXPLOUD)
+	use den(@den-6, traininglowlands-6, RHYPERIOR, RHYPERIOR)
+	use den(@den-7, traininglowlands-7, GALVANTULA, GALVANTULA)
+	use den(@den-8, traininglowlands-8, RIBOMBEE, RIBOMBEE)
+	use den(@den-9, traininglowlands-9, LICKILICKY, LICKILICKY)
+	use den(@den-10, traininglowlands-10, SCOLIPEDE, SCOLIPEDE)
+	use den(@den-11, traininglowlands-11, SLOWBRO, SLOWBRO_GALAR)
+	use den(@den-12, traininglowlands-12, NINJASK, NINJASK)
+	use den(@den-13, traininglowlands-13, BEHEEYEM, BEHEEYEM)
+	use den(@den-14, traininglowlands-14, SUDOWOODO, SUDOWOODO)
+	item Up Grade @61,15
+	item Moomoo Milk @43,4
+	item Carbos @69,17
+	item Ether @39,42
+	hidden Rare Candy @35,20
+	hidden Rare Candy#at-7-32 @7,32
+	hidden Pearl @12,23
+	hidden Pearl#at-9-11 @9,11
+	berry Lum @71,17
+	berry Rawst @34,19
+	berry Chesto @65,18
+	wild grass: LILLIPUP 45, BLIPBUG 14, TAUROS 10, MILTANK 9, HAPPINY 5, TRACTON 5, FELENG 5, STARYU 4, SHINX 3, FOMANTIS 3, SILICOBRA 3, SCYTHER 3, INKAY 2, PINSIR 1, HERACROSS 1, SKWOVET 1, CHANSEY 1
+	wild water: CORPHISH 45, ARROKUDA 45, CRAMORANT 10, BARRASKEWDA 5, CRAWDAUNT 5
+	wild rods: MAGIKARP 50, CARVANHA 40, SHARPEDO 10
