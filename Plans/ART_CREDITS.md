@@ -25,8 +25,10 @@ Its ground is our own: laid with `tools/mapkit`, on tiles drawn for it by `tools
 **POKéMON FIRE ASH** by **Reinhartmax**, at half size. Nothing else of it is used there. The four stamps
 (`tools/gen_badge_art.py`) and the town map (`tools/build_alola_townmap.py`) are drawn for it.
 
-## Galar (to come)
-From **POKéMON FIRE ASH** by **Reinhartmax**, with maps by **Grip** and **JasonParadox64**.
+## Galar
+Its ground is our own: laid with `tools/mapkit`, on tiles drawn for it by `tools/galar_tiles`. 24 of its people's pictures come from
+**POKéMON FIRE ASH** by **Reinhartmax** ("Galar's people", below). The badges (`tools/gen_badge_art.py`) and the town map
+(`tools/build_galar_townmap.py`) are drawn for it.
 
 ## Johto's people
 JOHTO's gym leaders, its Elite Four, SILVER, CHRIS, EUSINE, the sages, the elders and the kimono girls walk in **POKéMON

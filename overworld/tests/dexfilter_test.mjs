@@ -75,7 +75,7 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 			// COMBINED + empty state: Fairy (13? find index) that no Kanto-owned exists
 			// each region's page is its own numbers and nothing else, OTHER the rest: every POKeMON is on one page
 			o.pages = [];
-			for (let i = 1; i <= 8; i++) { reset(); d.regionI = i; const n = ow.dexList().map(s => s.num); o.pages.push([ow.dexFilterLabel().split(' · ')[1], n.length, i < 8 ? [Math.min(...n), Math.max(...n)].join('-') : n.some(x => x >= 1 && x <= 809)]); }
+			for (let i = 1; i <= 9; i++) { reset(); d.regionI = i; const n = ow.dexList().map(s => s.num); o.pages.push([ow.dexFilterLabel().split(' · ')[1], n.length, i < 9 ? [Math.min(...n), Math.max(...n)].join('-') : n.some(x => x >= 1 && x <= 898)]); }
 			reset(); o.whole = ow.dexList().length;
 			reset(); d.typeI = 2; d.regionI = 2; // Fire + JOHTO
 			const fireJohto = ow.dexList();
@@ -104,7 +104,7 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 		A(out.combinedOk, 'filters combine (Fire + Johto)');
 		A(out.emptyLen === 0, 'an impossible combo yields an empty list', out.emptyLen);
 		A(out.tCycled, 'T cycles the type filter and resets the cursor');
-		A(JSON.stringify(out.pages.map(p => p[0] + ' ' + p[2])) === JSON.stringify(['KANTO 1-151', 'JOHTO 152-251', 'HOENN 252-386', 'SINNOH 387-493', 'UNOVA 494-649', 'KALOS 650-721', 'ALOLA 722-809', 'OTHER false']) && out.pages.reduce((n, p) => n + p[1], 0) === out.whole, 'SINNOH, UNOVA, KALOS and ALOLA have their own pages, and every POKeMON is on just one', out.pages);
+		A(JSON.stringify(out.pages.map(p => p[0] + ' ' + p[2])) === JSON.stringify(['KANTO 1-151', 'JOHTO 152-251', 'HOENN 252-386', 'SINNOH 387-493', 'UNOVA 494-649', 'KALOS 650-721', 'ALOLA 722-809', 'GALAR 810-898', 'OTHER false']) && out.pages.reduce((n, p) => n + p[1], 0) === out.whole, 'SINNOH, UNOVA, KALOS, ALOLA and GALAR have their own pages, and every POKeMON is on just one', out.pages);
 		A(out.rCycled && out.fCycled, 'R and F cycle the region and caught filters');
 		A(errors.length === 0, 'no page errors while drawing the empty-filter state', errors[0]);
 		await page.close();

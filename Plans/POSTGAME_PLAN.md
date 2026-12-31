@@ -88,7 +88,8 @@ checked against the real region's map, corrected and dressed. Its story is the c
 | Unova's (VICTINI, the swords, the genies, RESHIRAM, ZEKROM, KYUREM, KELDEO, MELOETTA, GENESECT) | 13 | Home in Unova (stage 6); no ring holds them any more. `Plans/regions/UNOVA.md`, "Legendaries" |
 | Kalos's (XERNEAS, YVELTAL, ZYGARDE, DIANCIE, VOLCANION) | 5 | Home in Kalos (stage 8); no ring holds them any more. `Plans/regions/KALOS.md`, "Legendary POKéMON" |
 | Alola's (the four TAPU, the nine ULTRA BEASTS, NECROZMA, MAGEARNA, MARSHADOW, ZERAORA, MELMETAL) | 18 | Home in Alola (stage 9); no ring holds them any more. `Plans/regions/ALOLA.md`, "What stands" |
-| HOOPA and generations 8 and 9 | 37 | Hoopa's rings now, home as each region is built (HOOPA keeps its ring) |
+| Galar's (ZACIAN, ETERNATUS, ZARUDE, REGIELEKI, REGIDRAGO, GLASTRIER, SPECTRIER) | 7 | Home in Galar (stage 10); no ring holds them any more. ZAMAZENTA keeps its ring. `Plans/regions/GALAR.md`, "What stands" |
+| HOOPA, ZAMAZENTA, ENAMORUS and generation 9 | 30 | Hoopa's rings now, home as each region is built (HOOPA and ZAMAZENTA keep theirs) |
 | JIRACHI and MANAPHY, which no game here places | 2 | Hoopa's rings, for good |
 
 The legendaries already in their own places (the birds, MEWTWO, the beasts, HO-OH, LUGIA, CELEBI, the weather three, the
@@ -97,7 +98,7 @@ REGI, the EON pair, DEOXYS, MEW, and Sinnoh's) do not change.
 ## Stages
 | # | Stage | What | How we know it is done |
 |---|---|---|---|
-| 1 | The rings | The 12 stand-ins go; the other 75 (62 since stage 6, 57 since stage 8, 39 since stage 9) wait for Sinnoh's crown and stand in a golden ring; HOOPA tells you so when the League is won; the quest log and its rumours name only legends you can reach. Their levels: 1 above your strongest, 2 for the mightiest | Before Sinnoh's crown none of the 75 is there; after it, all are; a save that caught a stand-in keeps it and its count; old saves load |
+| 1 | The rings | The 12 stand-ins go; the other 75 (62 since stage 6, 57 since stage 8, 39 since stage 9, 32 since stage 10) wait for Sinnoh's crown and stand in a golden ring; HOOPA tells you so when the League is won; the quest log and its rumours name only legends you can reach. Their levels: 1 above your strongest, 2 for the mightiest | Before Sinnoh's crown none of the 75 is there; after it, all are; a save that caught a stand-in keeps it and its count; old saves load |
 | 2 | Unova: the ground | A converter from BW3G's tiles to ours, every map, door and edge. The importer lists every command it does not know, so nothing is dropped in silence (Sinnoh's lesson) | Every map can be walked to, or is on a short list with the reason |
 | 3 | Unova: the people | Signs, people, items, hidden items, shops, trades, berry trees; its text, kept with the other regions' text outside the public repo | Every person and sign speaks; no unknown command is left unexplained |
 | 4 | Unova: the battles | Trainers, gyms, the League, wild POKéMON; the post-game's levels | Every trainer is level with your strongest, or 1 or 2 above |

@@ -69,7 +69,7 @@ async function sail(re, map) {
 	}
 	A(AL.fly.length === 39 && new Set(AL.fly.map(f => f.px.join())).size === 39 && !bad.length, 'thirty-nine places, each a dot of its own and free ground to land on', [AL.fly.length, bad]);
 	A(Fly.regionPage('MAP_ALOLA_ROUTE_4', 'kanto') === 'alola', 'the map opens on it in ALOLA');
-	const dex = Screens.DEX_REGIONS.find(r => r[0] === 'ALOLA'), rest = Screens.DEX_REGIONS.find(r => r[0] === 'OTHER'); A(dex?.[1](722) && dex[1](809) && !dex[1](810) && !dex[1](721) && !rest[1](809) && rest[1](810), 'the dex has a page for ALOLA, 722 to 809');
+	const dex = Screens.DEX_REGIONS.find(r => r[0] === 'ALOLA'), rest = Screens.DEX_REGIONS.find(r => r[0] === 'OTHER'); A(dex?.[1](722) && dex[1](809) && !dex[1](810) && !dex[1](721) && !rest[1](809) && !rest[1](810) && Screens.DEX_REGIONS.find(r => r[0] === 'GALAR')[1](810), 'the dex has a page for ALOLA, 722 to 809');
 }
 
 // ===== 3 =====
