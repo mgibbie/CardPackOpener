@@ -131,7 +131,7 @@ async function main() {
 	const est = jobs.length * 0.045, spent = ledger().total;
 	console.log(`${jobs.length} calls, about $${est.toFixed(2)}; spent so far $${spent.toFixed(2)} of $${BUDGET}`);
 	if (spent + est > BUDGET) { console.log('that would pass the budget: nothing made'); process.exit(1); }
-	if (flag('dry')) { if (jobs[0]) console.log(promptFor(jobs[0].anim, jobs[0].height, DESCRIBE && DESCRIBE[jobs[0].num])); return; }
+	if (flag('dry')) { if (jobs[0]) console.log(promptFor(jobs[0].anim, jobs[0].height, DESCRIBE && DESCRIBE[jobs[0].num], jobs[0].num)); return; }
 	const k = key(); if (!k) { console.log('no GEMINI_API_KEY'); process.exit(1); }
 	let i = 0, failed = 0;
 	const worker = async () => {
