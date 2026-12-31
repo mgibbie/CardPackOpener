@@ -331,15 +331,20 @@ export function runPostBattleScript(script, t, keyOverride) {
 	if (!Array.isArray(ops) || scriptIsDisplayOnly(ops)) return false;
 	const key = keyOverride || (t ? trainers.keyOf(t) : script);
 	markPostBattleTry(key);                 // the loop guard, not the completion mark
-	const ran = runScriptLabel(label, t || null);
+	postBattlePending = key;                // (before it runs: a reload in the middle goes on with it, ow_scenekeep.js)
+	let ran = false;
+	// (one that breaks off at once is not pending either: the next scene to end would have been taken for it)
+	try { ran = runScriptLabel(label, t || null); } catch (e) { postBattlePending = null; throw e; }
 	// Completion is what counts. cutscene.run's onDone fires only when the scene
 	// reaches its end — a scene that is stopped partway never calls it, so the beat
 	// stays un-done and the next map entry picks it up again.
-	if (ran) postBattlePending = key;
+	if (!ran) postBattlePending = null;
 	return ran;
 }
 // set while a post-battle beat is on screen; cleared by the cutscene finishing
 let postBattlePending = null;
+export const postBattleDue = () => postBattlePending;
+export function setPostBattleDue(key) { postBattlePending = key; }
 // ARMED ON MAP ENTRY, FIRED WHEN IDLE. The catch-up used to run once, at the
 // instant of map entry, and give up if anything else was on screen — an
 // onTransition/onFrame scene, a slow load. It also was not on the boot path at
