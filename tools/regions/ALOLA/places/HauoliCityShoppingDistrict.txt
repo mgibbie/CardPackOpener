@@ -1,8 +1,8 @@
+# The holiday city: one street of shops, a park behind red gates, and a TAUROS that will not get out of the road.
 place Hau'oli City Shopping District   kind city, ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT, section Hau'oli City
 	east -> Hau'oli City Beachfront, offset 4
 	south -> Hau'oli Marina, offset 10
 	north -> Route 2, offset 14
-	door @pokemon-center-door -> room Pokémon Center
 	door @tourist-bureau-door -> room Tourist Bureau
 	door @apparel-shop-door -> room Apparel Shop
 	door @salon-door -> room Salon
@@ -13,15 +13,370 @@ place Hau'oli City Shopping District   kind city, ground LAYOUT_ALOLA_HAUOLI_CIT
 	door @police-station-door -> room Police Station
 	door @photo-club-door -> room Photo Club
 
-	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	fly @fly-landing
+	sign @route-2-sign "ROUTE 2, STRAIGHT ON." "IF THERE IS A TAUROS, WAIT FOR HALA."
+	sign @park-sign "CITY PARK." "KEEP ON THE GRASS. THAT IS WHAT IT IS FOR."
+	sign @ilimas-house-sign "A white house with a pool." "The name on the gate is ILIMA, in very neat letters."
+	sign @lot-sign "BUILDING SITE. OPENING SOON." "The word SOON has been painted over eleven times."
+	sign @marina-sign "SOUTH: MARINA AND FERRIES."
+	sign @photo-sign "ALOLA PHOTO CLUB: TRY THE CORNER BY THE SEA." "THE LIGHT IS BEST THERE."
+	sign @beachfront-sign "EAST: THE BEACH." "FURTHER EAST: SCHOOL. WHO WOULD GO FURTHER?"
+	read @driver-board "A driver has written the day's trips on a board." "NONE, IT SAYS. LOVELY DAY."
+	use photo-spot(@photo-spot, "The open sea, and you in front of it.")
+
+	# ---- the top of the street
+	shut @choke-ilimatest, back down, until tauros gone by ILIKO "Not past his horns, please. He is having a think." "He only moves for HALA. We have tried asking."
+	person TAUROS TAUROS @tauros, faces down, until tauros gone
+		cry TAUROS ; "It chews, and looks through you." "It has three tails, and all three say no."
+	person ILIKO sinnoh_policeman#street @33,7, faces right
+		before festival fought: "The road to ROUTE 2 is full. Full of TAUROS." "Wait for HALA. He is busy with the festival, they say."
+		before tauros gone: "ILIMA is standing there with a pencil. That always means something." "You could be what it means."
+		then: "Traffic is moving again! One cyclist, one WINGULL." "I waved them both through."
+	person ILIMA ilima @ilima, faces down, here if marina cleared and not tauros gone
+		"The light is good here. Shall we?"
+	scene ILIMA takes notes   once, step on @33,13..@37,13, if marina cleared and not tauros gone
+		you walk to @35,13
+		you face up
+		ILIMA "Good, you came. This will be short. I have an honest question, and only a fight can answer it."
+		ILIMA "I know you are strong. The whole ship talked about it. But are you KIND to them while you are strong?"
+		battle ILIMA (YUNGOOS, SMEARGLE)
+			beaten "There. That is what I wanted to see."
+		heal
+		ILIMA "You looked at them first, and at me second. Every time. I have written it down."
+		ILIMA "My trial is in VERDANT CAVERN, at the end of ROUTE 2. I should be glad to have you."
+		HALA enters from south to @35,15
+		HALA "HO HO! Did somebody lose a TAUROS?"
+		you face down
+		HALA "He goes where he likes, and he likes to be missed. That is all it is."
+		HALA walks to @37,12
+		HALA walks to @36,7
+		HALA faces left
+		HALA "Come on, old boy. The road was here first."
+		cry TAUROS
+		black
+		wait 1
+		set tauros gone
+		light
+		ILIMA "And that is why he is the kahuna, and I carry the pencil."
+		ILIMA "Until the cavern, {player}. Bring something to eat. It takes them longer than one thinks."
+		HALA leaves south
+		ILIMA leaves north
+
+	# ---- the street
+	person man_2#ball @28,9, faces down
+		once: "They mend them in there while you wait. The good thing is, you are allowed to sit down." "I have one of these too many. Pink suits me, but not twice." ; give Heal Ball
+		then: "I sat down. That was two hours ago."
+	person woman_3#scarf @39,21, faces down
+		once: "I bought two scarves because I could not choose." "And now I cannot choose which one to give away. You choose! No, too slow. This one." ; give Silk Scarf
+		then: "It suits you. I should have kept it."
+	person LILLIE lillie#shop @lillie, faces down, here if tauros gone and not MELEMELE STAMP
+		once: "I was going to buy a hat that hides less of my face. And then I did not." "I have this, though. A box for things that let you see better. Please, take it. You found NEBBY without one." ; give Zoom Lens
+		then: "The shop lady said the white dress was very me." "I am not sure who that is yet."
+	person MACHAMP MACHAMP @machamp, faces right
+		cry MACHAMP ; "It is laying bricks with all four hands." "Two of the hands are taking the bricks away again."
+	person man#builder @12,28, faces up
+		before alola champion: "Four arms, one plan. Nobody has read it to him." "So we build this wall every morning, and every evening it is gone."
+		then: "It is finished! We have built the CHAMPION's statue." "Then we sat on it, and now it is a bench."
+	person woman_1#marina @26,34, faces left
+		before akala reached: "I meet the ferry every day. I do not know anybody on it." "It is nice to be met, I think."
+		then: "You were on it yesterday! I waved!"
+	person old_man_2#corner @48,36, faces down
+		before paradise visited: "This street was a path with one goat on it." "The goat had the right of way as well."
+		before lusamine beaten: "Something tore the sky open over the sea. I saw it from here." "I finished my malasada first. At my age one does."
+		then: "First the sky was torn, and then it was black." "And the malasadas tasted the same through it all. That is a comfort."
+	person boy#corner @53,37, faces down
+		"I can say ALOLA with my arms, like this." "I hit a lady with a cake."
+	person fan-m#sea @8,25, faces left
+		"I am taking a picture of the horizon." "It will not hold still. No, that is me."
+	person schoolgirl#wall @55,17, faces left
+		before school done: "TEACHER EMILY says a CHAMPION is coming to our school." "I have brushed my MEOWTH twice."
+		then: "You came to our school! You signed my MEOWTH!"
+	person old_woman#pool @17,16, faces left
+		"The boy in there says good morning to me. Every morning, with a little bow." "I have started getting up earlier."
+
+	# ---- sixteen who would like a word, and a fight with it. They ask, they do not jump out
+	trainer AMY tourist-f @28,13, faces right
+		DIGLETT
+		meet "I collect towns. And in each one I lose once. It keeps me humble."
+		beaten "HAU'OLI: done!"
+		talk "Next is HEAHEA. I hear one loses very well there."
+	trainer GEORGE tourist-m @20,21, faces right
+		GRIMER
+		meet "The brochure says it is a clean city. My GRIMER is offended."
+		beaten "He feels a bit more at home now."
+		talk "He has found a gutter. This is the best day of his holiday."
+	trainer RONALD gentleman @42,13, faces left
+		SPEAROW
+		meet "A gentleman's bird sits on the hand." "Mine sits on other people's heads. Shall we?"
+		beaten "He sits on your head now. That is respect."
+		talk "He was a present. I was never told from whom."
+	trainer REGINALD golfer-m @56,27, faces left
+		DUNSPARCE
+		meet "I have hit this ball for eight islands. There are only four. Fight me."
+		beaten "Fore! Oh, never mind."
+		talk "DUNSPARCE digs the holes. Then I miss them."
+	trainer CARVER cook @40,37, faces left
+		MAGIKARP (holding Leftovers)
+		meet "Do not look at him like that. He is a colleague."
+		beaten "He tastes all my soups. From the inside."
+		talk "One day he will be big, and then I shall need a bigger pot. For BOTH of us, I mean!"
+	trainer KATHLEEN madam @44,21, faces down
+		SEEL
+		meet "He is hot. I am hot. Let us get this over with, darling."
+		beaten "Now he is wet. How does he do it?"
+		talk "Every shop here is cool inside. That is why I own so many shoes."
+	trainer WALTER belt @16,28, faces left
+		MACHOP
+		meet "I practise next to the building site. When a wall falls down, that was us."
+		beaten "And when I fall down, that was you."
+		talk "The MACHAMP over there is my master. He has not noticed yet."
+	trainer SAVANNAH breeder-f @30,19, faces left
+		PICHU
+		meet "He is only little, so please be... oh. Yours is not little."
+		beaten "He says again! Not today, sweetheart."
+		talk "They grow when they like somebody. So I am very nice to him, and wait."
+	trainer CODY office-m @51,9, faces left
+		MAGNEMITE
+		meet "Ten minutes of lunch. Eight for the sandwich, two for you."
+		beaten "One minute left! What shall I do with it?"
+		talk "MAGNEMITE keeps the paper clips together. It is a full position."
+	trainer KRISTEN office-f @44,9, faces right
+		ROGGENROLA
+		meet "I have a rock in my handbag. Do not worry, he is friendly."
+		beaten "He was a paperweight before. He was good at that too."
+		talk "Nobody steals my handbag twice."
+	trainer HANNAH child-f @36,36, faces left
+		DRIFLOON
+		meet "I hold on to him. He holds on to me. We go up a little bit."
+		beaten "Down again!"
+		talk "Mum has tied a brick to my shoe."
+	trainer KAINOA star-m @8,21, faces down
+		NOIBAT
+		meet "Do you hear that? No? Then he is louder than you can hear."
+		beaten "He says sorry about your ears."
+		talk "Dogs do not like him. Nobody knows why but dogs."
+	trainer CAROLYN beauty @32,37, faces right
+		MEOWTH_ALOLA
+		meet "He picked the ring, the shoes and the car. Let us see what he thinks of you."
+		beaten "He wants a CHAMPION now. Come along, darling, we cannot afford it."
+		talk "He has better taste than I do, and he says so."
+	trainer SALLA lass @25,20, faces right
+		PETILIL
+		meet "The leaves on her head are bitter. I tried ONE."
+		beaten "Bitter!"
+		talk "She has forgiven me. The leaf has grown back."
+	trainer KAI youngster @33,16, faces left
+		LEDYBA
+		meet "She has six arms, and she boxes with all of them!"
+		beaten "Six arms, and one jaw."
+		talk "I am teaching her to clap. It takes a while to get round."
+	trainer TORI ace-f @22,37, faces up
+		GROWLITHE
+		meet "I have watched everybody on this street lose. I should like to know how it feels."
+		beaten "It feels warm. Interesting."
+		talk "When all the others talk at once, talk to the one who waits."
+	item Revive @23,15
+	item Tiny Mushroom @36,15
+	item TM Echoed Voice @36,21
+	item Ether @4,16
+	hidden Draco Plate @47,12
+	hidden Insect Plate @49,15
+	hidden Stardust @39,22
+	hidden Meadow Plate @39,9
+	hidden Toxic Plate @33,3
+	wild grass: WINGULL 22, FURFROU 20, MIME_JR 15, ABRA 15, MEOWTH_ALOLA 10, MAGNEMITE 10, GRIMER_ALOLA 8, SNUGGLOW 8, YUNGOOS 4, RATTATA_ALOLA 4, PICHU 2, MR_MIME 2, HAPPINY 2, PIKACHU 1
+	wild water: FLOATOY 8
+	wild rods: FLOATOY 8
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("X Attack, X Defend, X Speed, X Special, X Accuracy, Guard Spec, Dire Hit")
+		use cafe(KOMALA COFFEE)
+		person man_2#deleter @3,7, faces left
+			move deleter
+		person woman_2#asks @13,5, faces down
+			if DRIFLOON in the party or ABRA in the party: "Oh! That is the one! The one my son keeps drawing!" "Hold still, I want to remember it for him."
+			then: "My son draws a purple balloon with a cross on it, and a fox that sleeps sitting up." "Do such things exist?"
+
 	room Tourist Bureau   ground LAYOUT_ALOLA_ROOM_BUREAU
+		person office-f#desk @3,3, faces down
+			before MELEMELE STAMP: "Welcome! ALOLA has four islands. You are on the first." "On each lives a kahuna. When one of them says yes, the next island opens. When one says no, we have nice beaches."
+			then: "Have you a stamp? Then I need tell you nothing more." "We have a leaflet all the same. It has a WAILORD on it."
+		person woman_2#numbers @10,6, faces down
+			daily: "Good day, and here is your number! Is it the lucky number? Let me see... it is NEARLY the lucky number." ; give one of Moomoo Milk, Fresh Water, Lemonade, PP Up
+			then: "One number a day. Tomorrow there is a new one. It is never seven."
+		person lab-m#kinds @6,5, faces down
+			if 10 caught and not ten kinds shown: "Ten kinds! I count along, you see. Somebody has to." "The office pays in balls." ; set ten kinds shown ; give Ultra Ball 10
+			before ten kinds shown: "I count how many kinds visitors catch." "At ten I am allowed to open the cupboard."
+			then: "The cupboard is empty now. I look into it all the same."
+		read @3,2 "Leaflets. SUN. SAND. MORE SUN." "One is about rain. It is very thin."
+
 	room Apparel Shop   ground LAYOUT_ALOLA_ROOM_APPAREL
+		person clerk#clothes @clerk, faces down
+			sells Silk Scarf, Red Scarf, Blue Scarf, Yellow Scarf, Green Scarf, Pink Scarf
+			"Your red cap? No, please keep it on. It has a history. One can smell it."
+		person beauty#shelf @3,4, faces up
+			"I have been trying on this hat for an hour." "It is a lampshade. But what a lampshade!"
+		read @4,3 "Shirts with flowers on them." "And flowers with a shirt. Somebody was in a good mood."
+
 	room Salon   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_SALON
+		person HAIRDRESSER beauty#hair @hairdresser, faces left
+			"You wear a cap over all that? What a waste." "For you I would close the shop, dear. And call for help."
+		person woman_3#waits @1,4, faces up
+			"She has done my hair like a PIKIPEK's." "I asked for something with a bit of beak."
+		person PIKIPEK PIKIPEK @pikipek, faces right
+			cry PIKIPEK ; "It taps on the comb. The hairdresser taps back." "They have been working together for years."
+
 	room Malasada Shop   ground LAYOUT_ALOLA_ROOM_MALASADA
+		person clerk#malasada @7,4, faces down
+			if money 200:
+				ask "One big malasada, fresh from the pan? Two hundred, and there is a second one for your team."
+					yes: take money 200 ; sound item_get ; heal "They have licked the plate. That is how it should look."
+					no: "Then breathe in deeply. That is free."
+			then: "Two hundred for a big one. Two hundred is not much. But it is more than you have."
+		person cook#pan @4,4, faces down
+			before hau fought: "Dough, sugar, hot fat. The rest is love, and a large napkin."
+			then: "HALA's boy was here. HAU. He eats three and takes four." "He says the fourth is for his grandfather. His grandfather has never seen one."
+		read @2,2 "A picture of a very thin man with a frying pan." "And beside it one of the same man, today."
+
 	room Mall   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_MALL
 		door @battle-buffet-door -> room Mall Battle Buffet
+		person clerk#clothes @3,3, faces down
+			sells Silk Scarf, Bright Powder
+			"Everything here is made on the islands. The label says so, and the label is made on the islands too."
+		person madam#boutique @7,3, faces down
+			once: "Flowers, only flowers. This one came on a ship and nobody ordered it." "It thanks you when you hold it. Try. There, you see?" ; give Gracidea
+			then: "One should thank somebody every day. The flower does it for you."
+		person ANTIQUES old_man_1#antiques @4,12, faces down
+			sells Sky Plate 10000, Zap Plate 10000, Stone Plate 10000, Iron Plate 10000, Fist Plate 10000, Dread Plate 10000, Splash Plate 10000, Adamant Orb 10000, Lustrous Orb 10000, Red Orb 10000, Blue Orb 10000
+			"Old, all of it old. The dust alone is worth a fortune."
+		person gentleman#tutor @26,12, faces down
+			move reminder
+		person MR. HYPE old_man_2 @mr-hype, faces left
+			"You CAN! You WILL! You ALREADY HAVE, you just have not noticed!" "That was the free lesson. The other lesson is the same, but louder."
+		person little_boy#ride @11,15, faces right
+			before MELEMELE STAMP: "The ride show has not started. The TAUROS is not here." "I know where he is. Everybody knows where he is."
+			then: "A TAUROS jumped over a car! I was the car!"
+		person woman_3#mall @18,12, faces left
+			"I came in for soap, last week." "One loses one's sense of time between two escalators, and here there is not even one."
+		person janitor#smears @janitor, faces up
+			if smear one and smear two and smear three and smear four and smear five and smear six and not mall clean: "Six out of six! You could eat off this floor. My GRIMER does." "This was in the bucket. It is of no use to the bucket." ; set mall clean ; give TM Round
+			before mall clean: "My GRIMER has got loose, and now there are six smears on my floor." "Wherever it shines green, please rub. I have only two hands and one of them is a mop."
+			then: "Shining! He is sitting in the bucket and sulks."
+		read @smear-1
+			before smear one: "A green smear on the floor. You rub it away." ; set smear one
+			then: "Clean."
+		read @smear-2
+			before smear two: "A green smear by the pillar. You rub it away." ; set smear two
+			then: "Clean."
+		read @smear-3
+			before smear three: "A green smear. It tries to move. You are faster." ; set smear three
+			then: "Clean."
+		read @smear-4
+			before smear four: "A green smear in the shape of a hand. You rub it away." ; set smear four
+			then: "Clean."
+		read @smear-5
+			before smear five: "A green smear beside a dropped lolly. Both go." ; set smear five
+			then: "Clean."
+		read @smear-6
+			before smear six: "A green smear by the wall. You rub it away." ; set smear six
+			then: "Clean."
+		read @14,3 "RIDE SHOW TODAY." "BRING A COAT. THE FRONT ROW GETS WET."
+
 	room Mall Battle Buffet   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_MALL_BATTLE_BUFFET
+		person sinnoh_waitress#buffet @hostess, faces left
+			"Welcome to the BATTLE BUFFET. Take a plate. If somebody wants the same dish, you fight for it." "That is not a rule. That is only what happens."
+		person cook#buffet @11,2, faces down
+			"I cook forty dishes. All forty people want the crab."
+		person fat_man#buffet @3,4, faces down
+			"I have a system. First the crab."
+		person woman_1#buffet @7,4, faces down
+			"He has a system. I have elbows."
+		trainer HALLIE lass#buffet @5,7, faces up
+			SNUBBULL
+			meet "That is MY crab claw you are looking at!"
+			beaten "Fine! Take the claw! I shall have the noodles!"
+			talk "The noodles are actually better. Do not tell anyone."
+		trainer KEKOA youngster#buffet @10,7, faces up
+			MUNCHLAX
+			meet "He has eaten eleven plates. He is ready for you as the twelfth."
+			beaten "Now he is hungry again."
+			talk "We are allowed in once a year. They ring a bell."
+		trainer AULANI old_woman#buffet @15,7, faces up
+			GRANBULL
+			meet "Seventy years I have queued politely. Not today!"
+			beaten "Then after you, dear. But leave me the lemon."
+			talk "The lemon goes home in my handbag. It has never once been fresher."
+		read @dishes "CRAB, says the sign. The dish is empty." "It has always been empty. It is more of a legend."
+
 	room City Hall   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_CITY_HALL
+		person office-f#desk @8,3, faces down
+			"HAU'OLI CITY HALL. Weddings on the left, complaints on the right." "Many people come back for the second one."
+		person DELIBIRD DELIBIRD#desk @5,5, faces right
+			once: cry DELIBIRD ; "It bows, rummages in its bag and holds something out to you with both wings." ; give Shell Bell
+			then: cry DELIBIRD ; "It shows you the bag. The bag is empty. It is a little embarrassed."
+		person beauty#bride @9,5, faces up, until wedding held
+			"He says yes. I say yes. Papa says: only over his dead POKéMON."
+		trainer MAKOA fat_man#father @11,6, faces left
+			RATTATA_ALOLA, HARIYAMA
+			meet "My girl marries nobody who cannot find somebody who can beat me!" "...Who are you?"
+			beaten "Hm. Then I must cry now. Hold my hat."
+			talk "She wears my mother's shell. And he carries the umbrella. All right. ALL RIGHT."
+			won: set wedding held ; give Nugget "Here. It was for the ring. They have a ring. They have had it for weeks."
+		person beauty#wed @8,6, faces up, from wedding held
+			"He carried my father's hat all through the wedding!" "Thank you. We have named the first PIKIPEK in the garden after you."
+		person woman_2#forms @14,6, faces up
+			"I am filling in form nine. It asks why I did not fill in form eight." "I shall write: poetry."
+		person old_man_1#sofa @4,8, faces up
+			once: "I sit here because of the cool air. I am not waiting for anything." "You look as if you were. Take this, it once brought my knee back to life." ; give Revive
+			then: "Form nine! She has got as far as form nine!"
+
 	room Ilima's House   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_ILIMAS_HOUSE
+		person MOTHER madam#ilima @14,8, faces left
+			once: "Friends of ILIMA must eat something. That is a law in this house." "He was like this as a baby too. He said thank you to the spoon." ; give Old Gateau
+			then: "He irons his own pullovers. I ought to be proud. I am a little worried."
+		person MAID sinnoh_maid @14,4, faces up
+			"The young master feeds the pool POKéMON first and himself second." "The pool POKéMON are very fat."
+		person ILIMA ilima#home @ilima, faces down, from alola champion
+			if captain joke done:
+				"You make a better captain than I do. You did not laugh once."
+			before joke asked: "I have a joke for you, CHAMPION. Would you play CAPTAIN for one day, in my cavern?" "Put a scarf on the stand, as I did, and see who comes. I told them all to hide. I think they are bigger than I remember." ; set joke asked
+			then: "The stand is in the last den of VERDANT CAVERN." "I shall stay here and giggle quietly."
+		read @3,3 "Two doors, both with a neat sign." "PLEASE KNOCK, says one. THANK YOU FOR KNOCKING, says the other."
+
 	room Police Station   ground LAYOUT_ALOLA_ROOM_POLICE
+		person officer#desk @3,4, faces down
+			before AKALA STAMP: "All quiet in HAU'OLI. Lost: one bench. Found: one bench." "I am very pleased with today."
+			before hypno found: "Somebody has been putting tourists to sleep and taking their sandwiches." "ILIMA has brought in three HYPNO. One of them did it. All three look tired."
+			then: "The sandwiches have been returned. Two of them, anyway." "He apologised. I nearly fell asleep."
+		person ILIMA ilima#police @ilima, faces up, here if AKALA STAMP and not hypno found
+			"One of these three has crumbs in his collar. The other two have only been unlucky." "Look at them for a while. Not into the eyes."
+		person HYPNO HYPNO#one @8,6, faces down, here if AKALA STAMP and not hypno found
+			cry HYPNO ; "It swings its coin and hums. Its collar is spotless."
+		person HYPNO HYPNO#two @12,6, faces down, here if AKALA STAMP and not hypno found
+			cry HYPNO ; "It is really asleep. It has been asleep all along."
+		person HYPNO HYPNO#three @10,6, faces down, here if AKALA STAMP and not hypno found
+			"There are crumbs in its collar. And half a tomato."
+		scene Crumbs in the collar   once, talk to HYPNO#three, if AKALA STAMP and not hypno found
+			ILIMA !
+			ILIMA "That is tomato. Good people, that is TOMATO!"
+			cry HYPNO
+			battle wild HYPNO, no catching
+				gone: "It holds up both hands, and gives back a sandwich."
+				ran: "It has fallen over its own coin. It gives back a sandwich."
+			ILIMA "I should never have thought of looking at the collar. I looked at the shoes. They do not wear any."
+			ILIMA "The city has put a prize on this. It is large, and I believe it is real."
+			set hypno found
+			give Nugget 5
+			ILIMA leaves by @mat
+		read @2,3 "WANTED: A GOOD NAME FOR A GOOD DOG." "Forty people have written ROCKY."
+
 	room Photo Club   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_PHOTO_CLUB
+		person cameraman#club @7,7, faces up
+			before MELEMELE STAMP: "The club opens properly when HALA has stamped you." "Till then we only photograph the furniture. It is very patient."
+			then:
+				ask "One picture, with your whole team? It costs a smile."
+					yes: sound ui_select ; black ; wait 1 ; light ; "Click! One of yours has shut its eyes. One always does." "That is what makes it a real one."
+					no: "Then I shall photograph the chair again."
+		person beauty#club @8,5, faces left
+			"I have been photographed with every fish on this island." "The fish come out better."

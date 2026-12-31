@@ -1,4 +1,17 @@
+# The path up to the bridge: steps under old trees, a pool, and somebody who has lost sight of something.
 place Mahalo Trail   kind route, ground LAYOUT_ALOLA_MAHALO_TRAIL, section Mahalo Trail and Plank Bridge
 	south -> Iki Town, offset -4
 	east -> Plank Bridge, offset 2
 
+	sign @trail-sign "MAHALO TRAIL." "WALK SOFTLY. THE ROOTS WERE HERE FIRST."
+	sign @bridge-sign "PLANK BRIDGE." "ONE AT A TIME. AND NOT TODAY, IF IT IS WINDY."
+	person old_man_1#path @18,23, faces left
+		before bridge saved: "A girl in white ran by, up there. She was holding a bag with both arms." "And the bag was GIGGLING."
+		then: "You came down again! With dry feet! That is more than the bridge did."
+	person little_boy#pool @10,20, faces up
+		"I throw in a stone and wish for something. The stone comes back out." "There is a PSYDUCK in there."
+	person woman_2#shrine @14,10, faces up
+		before alola champion: "I bring TAPU KOKO a berry every week. The door is shut, so I lay it before it." "Every week it is gone. It may be the wind. It is a hungry wind."
+		then: "They have opened the RUINS for you. Go in with a berry, not with a speech."
+	read @pool "The water is so clear that you can see a coin at the bottom." "It is from KANTO. So you are not the first."
+	wild grass: CATERPIE 15, PIKIPEK 13, BUNEARY 13, YUNGOOS 12, RATTATA_ALOLA 12, BONSLY 10, SPARRUFF 8, ROCKRUFF 7, GRUBBIN 5, LEDYBA 3, SPINARAK 3, MUNCHLAX 3, METAPOD 2, PICHU 2, HAPPINY 1, PIKACHU 1, SUDOWOODO 1, SNORLAX 1

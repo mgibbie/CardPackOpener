@@ -1,9 +1,76 @@
+# The green slope between the sea and Iki Town: two halves of a loop, and a barrier at the north-east foot of Route 3.
 place Route 1   kind route, ground LAYOUT_ALOLA_ROUTE1
 	west -> Trainers' School, offset 6
 	south -> Hau'oli Outskirts, offset 14
 	north -> Iki Town, offset 20
 	north-2 -> Route 3 Slope, offset -4
-	door @pokemon-center-door -> room Pokémon Center
 	door @ten-carat-hill-door -> Ten Carat Hill@mouth
 
-	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	sign @route-sign "ROUTE 1." "UPHILL: IKI TOWN. LEVEL: HAU'OLI CITY."
+	sign @crossroads-sign "LEFT: THE OLD ROAD, WITH A VIEW." "RIGHT: THE OTHER OLD ROAD, WITH A VIEW."
+	sign @center-sign "POKéMON CENTER." "SCHOOL CHILDREN GO FIRST. SO WE TELL THEM."
+	sign @iki-town-sign "IKI TOWN, UP THE STEPS." "THE GUARDIAN'S TOWN. TAKE OFF YOUR HAT, OR DO NOT."
+
+	person woman_1#wall @26,30, faces right
+		before bridge saved: "A girl in white ran up there, with a bag in her arms." "The bag was talking. I am not a gossip, so I tell only you."
+		before MELEMELE STAMP: "Uphill they are hammering. That is the stage." "Every year they build it, every year it holds. We are always surprised."
+		before alola champion: "You have HALA's stamp! Show me. Ah, the good ink."
+		then: "The CHAMPION, on foot, on our road!" "I shall sweep it from now on."
+	person ROCKRUFF ROCKRUFF @bay-view, wanders 2
+		cry ROCKRUFF ; "It rubs its stony collar against your leg." "Then it brings you a stick. It is a very small stick."
+	person old_man_1#rocks @14,42, faces left
+		before MELEMELE STAMP: "TEN CARAT HILL is behind these rocks. I was in there as a boy." "HALA's TAUROS makes short work of rocks. Mine is a cane."
+		then: "Boom! And the rocks were gone. I liked that." "Do it again when they grow back."
+	person little_boy#path @32,14, paces 2
+		"I am walking to school." "I have been walking to school since breakfast. The other way."
+	trainer AUDREY lass @13,14, faces up, sees 3
+		BUNEARY
+		meet "Shh! She has one ear down. That means something."
+		beaten "Now both are down. That means we lost."
+		talk "When she likes you she rolls an ear up. She has never done it for me."
+	trainer JIMMY youngster @35,34, faces down, sees 3
+		CATERPIE
+		meet "My CATERPIE has climbed that palm. Twice!"
+		beaten "He is up the palm again."
+		talk "There is something lying behind the palm. He told me. He has six legs and no pockets."
+	trainer OLIVER child-m @29,21, faces left, sees 4
+		RATTATA_ALOLA
+		meet "It has a beard! Look! A BEARD!"
+		beaten "It lost, but it still has a beard."
+		talk "When I am big I will have one too. Mum says no."
+	trainer JUDE youngster#bay @49,14, faces up, sees 3
+		GRUBBIN, METAPOD
+		meet "From here you can count the ships! I am at one."
+		beaten "I have lost count."
+		talk "It is a big ship. It should count as two."
+	trainer NANI lass#shore @45,27, faces left, sees 4
+		PIKIPEK, PICHU
+		meet "Is it far to the beach?" "Never mind. Fight first, beach after!"
+		beaten "Beach, then."
+		talk "I can hear the sea from here. That is nearly the same, and there is less sand."
+
+	# ---- the foot of the slope: the same barrier as on Route 2 stands a little further up
+	person ELUA guide-m#slope @10,5, faces left
+		before ilima trial: "The barrier on the slope stays down until ILIMA's trial is done." "I may not tell you what the trial is. It is teeth."
+		then: "Open, both ends! Off you go to ROUTE 3." "I shall sit in the shade of a barrier that is not there."
+	item Potion @59,12
+	item Poke Ball @45,33
+	item Antidote @4,20
+	item Potion#at-17-8 @17,8
+	item Paralyze Heal @34,3
+	item Nest Ball @47,3
+	item Nugget @58,5
+	rock @19,41
+	rock @19,42
+	rock @50,9
+	rock @51,9
+	wild grass: CATERPIE 15, PIKIPEK 13, BUNEARY 13, YUNGOOS 12, RATTATA_ALOLA 12, BONSLY 10, ROCKRUFF 7, CUBBUG 6, KITLING 6, GRUBBIN 5, LEDYBA 3, SPINARAK 3, MUNCHLAX 3, ROWLET 2, METAPOD 2, PICHU 2, HAPPINY 1, PIKACHU 1, SUDOWOODO 1, SNORLAX 1
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Potion, Antidote, Awakening, Burn Heal, Repel")
+		use cafe(TAPU COCOA)
+		person schoolboy#cafe @4,6, faces left
+			"I have a stomach ache until ten o'clock. At ten the test is over."
+		person old_woman#cafe @11,5, faces down
+			"The cocoa here has a little face of milk on it." "I always drink round the face."

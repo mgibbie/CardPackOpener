@@ -1,6 +1,101 @@
+# Where the S.S. ANNE ties up. KUKUI on the pier, TEAM SKULL on the square, and later his patched boat for Akala.
 place Hau'oli Marina   kind city, ground LAYOUT_ALOLA_HAUOLI_MARINA, section Hau'oli City
 	north -> Hau'oli City Shopping District, offset -10
 	south -> Big Wave Beach, offset -4
 	door @ferry-terminal-door -> room Ferry Terminal
 
+	fly @fly-landing
+	sign @marina-sign "HAU'OLI MARINA." "FERRIES, FISH, AND ONE BENCH IN THE SHADE."
+	sign @beach-sign "BIG WAVE BEACH, DOWN THE STEPS." "MIND THE THIRD WAVE."
+
+	# ---- the pier, on the first day
+	person KUKUI kukui @kukui, faces up, until kukui met
+		"There you are! Straight off the ship and still upright, yeah!"
+	scene Down the gangway   once, step on @26,13, until kukui met
+		KUKUI !
+		KUKUI walks to @26,15
+		you face down
+		KUKUI "{player}! The CHAMPION in the red cap, right off the S.S. ANNE! Alola, yeah!"
+		KUKUI "That is hello here. It is also goodbye, so listen to how people wave."
+		KUKUI "I am KUKUI. I study moves. A POKéMON hits me, I write down how it felt, and then I sit for a while."
+		KUKUI "ALOLA has four islands and no gyms at all. We have something older. I would love to see you try it."
+		KUKUI "The captain says he will wait as long as you like. He has a deck chair."
+		KUKUI "I have found you a room. Through the city, then right, along the beach, past the school. A white house with a flat roof."
+		KUKUI "I will run ahead and see that the bed is made. See you in the OUTSKIRTS, cousin!"
+		set kukui met
+		KUKUI leaves north
+
+	# ---- the morning after the festival: two men with bandanas, and one boy who does not mind them
+	person ILIMA ilima @ilima, faces left, here if festival fought and not marina cleared
+		"One moment, please. These two are explaining something to me."
+	person GRUNT skull-m#left @grunt-left, faces right, here if festival fought and not marina cleared
+		"Yo! This square is ours! We stood on it first!"
+	person GRUNT skull-m#right @grunt-right, faces right, here if festival fought and not marina cleared
+		"He asked us to put the bench back. The nerve."
+	scene Two against a pullover   once, step on @12,14..@12,17, @20,11, if festival fought and not marina cleared
+		you walk to @16,15
+		you face right
+		GRUNT#left "Hand over the balls, pink hair! All of them! And the pullover!"
+		ILIMA "The pullover was a present. The balls have friends in them. So: no, and no."
+		GRUNT#right "Boss says captains are soft. Boss says..."
+		ILIMA ...
+		ILIMA "There is somebody behind you."
+		GRUNT#left !
+		GRUNT#left faces you
+		GRUNT#left "A tourist! With a cap! You want some too, yo?"
+		battle GRUNT skull-m#marina (ZUBAT)
+			beaten "My ZUBAT! He was having such a good week!"
+		GRUNT#right "We, uh... we left the stove on. At home. Yo!"
+		GRUNT#left and GRUNT#right walk to @13,14, @13,16
+		GRUNT#left vanishes
+		GRUNT#right vanishes
+		ILIMA walks to @17,15
+		ILIMA "Thank you. I could have done it, of course. But it is nicer to watch."
+		ILIMA "I am ILIMA, captain of this island's trial. HALA told me about last night."
+		ILIMA "Before my trial I like to see with my own eyes. Come to the top of the shopping street, where the TAUROS is."
+		ILIMA "He has stood in the road to ROUTE 2 since dawn. He will not mind an audience."
+		set marina cleared
+		ILIMA leaves north
+
+	# ---- the ferry's gangway, and the boat with the patch
+	shut @choke-hala, back up, until MELEMELE STAMP by LEKO "Not without HALA's stamp in your pass. First this island, then the next." "That is how it was when the boats still had oars."
+	person LEKO sailor#gangway @24,17, faces left
+		before MELEMELE STAMP: "The ferry goes to AKALA. You do not, not yet." "HALA's stamp first. He is up in IKI TOWN."
+		before akala reached: "A stamp, and still wet! Then I may let you by." "But I think KUKUI means to sail you himself. Say yes only if you can swim."
+		then: "Tickets are in the hall behind you, with the blue roof." "This plank is for boxes. And for me, at sunset."
+	person KUKUI kukui#boat @21,17, faces up, from MELEMELE STAMP, until akala reached
+		"There is our CHAMPION! And that is my boat. No, the one behind it. The one with the patches."
+		ask "HAU and LILLIE are aboard already. Shall we cast off for AKALA?"
+			yes: "Then hold on to something that is not the mast!" ; black ; wait 1 ; set akala reached ; warp to Heahea City@ferry
+			no: "Go and buy your malasadas. A sailor never leaves on an empty stomach, yeah!"
+
+	# ---- the people of the quay
+	person sailor#anne @28,13, faces left
+		before kukui met: "The S.S. ANNE stays as long as you do. The captain never hurries." "The man without a shirt is asking for you."
+		then: "We scrub her every day, and every day the salt comes back." "It is a kind of friendship."
+	person man#attack @16,4, faces down
+		once: "I came for the quiet. Then I tried the coffee here." "Take this. If I drink one more I will arm-wrestle a MACHAMP." ; give X Attack
+		then: "I can hear my own hair."
+	person woman_3#defend @24,14, faces up
+		once: "I stand here so that nobody sits in my husband's place." "He is fetching ice cream. He has been fetching it since noon. You look patient too, have this." ; give X Defend
+		before MELEMELE STAMP: "He is coming back with two scoops. I can feel it."
+		then: "He came back! With one scoop, and a story."
+	person fisher @31,16, faces down
+		before light back: "I have sat here for nine years and caught nine fish." "I know them all by name."
+		then: "When the sky went black, all the fish came up to look." "I did not cast. That would not have been fair."
+	person tuber_m_land @10,20, faces right
+		"The third wave is always the big one. Then you count from one again."
+	person old_man_1 @6,13, faces right
+		before alola champion: "This is the only bench in the shade. I keep it warm." "Ask the lads in the bandanas. They wanted it, and I stayed sitting."
+		then: "CHAMPION or not, the bench is taken."
+	item Super Potion @33,25
+
 	room Ferry Terminal   ground LAYOUT_ALOLA_ROOM_FERRY_HALL
+		use ferry-desk(NOELANI, @8,3, down, Heahea City, Heahea City@ferry, Malie City, Malie City Pier@ferry, Aether Paradise, Aether Paradise Front Dock@ferry)
+		person sailor#hall @10,6, faces up
+			before akala reached: "One line, one boat, one stamp short." "HALA gives stamps. He does not give them away."
+			before light back: "Four halls, one timetable. It hangs in the captain's cabin, so nobody has seen it."
+			then: "On the black day we rang the bell at every pier, all night." "Every boat came home."
+		person old_man_2 @3,4, faces up
+			"This chart shows the whole region. Four islands and a white one." "The white one was not on my father's."
+		read @3,2 "The chart of ALOLA." "Somebody has drawn a WAILORD to fill the empty part."

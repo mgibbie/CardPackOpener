@@ -1,3 +1,4 @@
+# The guardian's town: a stage in the middle, HALA's house behind it, and every beginning and every feast of this island.
 place Iki Town   kind town, ground LAYOUT_ALOLA_IKI_TOWN
 	south -> Route 1, offset -20
 	north -> Mahalo Trail, offset 4
@@ -6,7 +7,244 @@ place Iki Town   kind town, ground LAYOUT_ALOLA_IKI_TOWN
 	door @east-house-door -> room East House
 	door @north-house-door -> room North House
 
+	fly @fly-landing
+	badge MELEMELE STAMP
+	sign @town-sign "IKI TOWN." "HERE THE ISLAND LISTENS."
+	sign @stage-sign "THE STAGE IS FOR THE GUARDIAN." "CHILDREN MAY PLAY ON IT. THE GUARDIAN DOES NOT MIND."
+	sign @trail-sign "MAHALO TRAIL. PLANK BRIDGE. THE RUINS." "THE BRIDGE HOLDS ONE. PERHAPS TWO."
+
+	person old_man_1#hall @26,10, faces left
+		before bridge saved: "HALA? He heard a cry in the wood and was off. At his age! Like a TAUROS." "He leaves his door open. There is nothing in it but gloves."
+		before festival fought: "We hang the lamps in the same trees every year. The trees hold still by now."
+		before MELEMELE STAMP: "So TAPU KOKO called for you. For me he called once as well." "I was up a tree with his berries. It was another sort of call."
+		before alola champion: "He used his whole weight against you! He never does that. The boards needed mending." "I mended them singing."
+		then: "The first CHAMPION of ALOLA learnt it on our stage. I shall write that on the stage."
+	person man#west @9,12, faces right
+		before room lent: "Are you looking for KUKUI? He is down in the OUTSKIRTS, with his arms full of blankets."
+		before starter chosen: "Everybody is up at the bridge or on the way there. It is very quiet. I like it."
+		then: "My boy wants to be captain one day. He practises looking serious." "He holds it for four seconds."
+	person little_girl#town @12,19, wanders 1
+		before festival fought: "Tonight we may stay up until the last lamp!" "I have slept all day. I am SO awake."
+		before feast over: "I saw TAPU KOKO! He was all yellow and he was GONE."
+		then: "At the feast I ate eleven skewers. The CHAMPION ate twelve. I counted."
+	person woman_2#east @31,23, faces up
+		"HAU has been in my kitchen again. He says he smelled something burning." "Nothing was burning. He puts it like that so that I turn round."
+	person boy#steps @21,27, faces left
+		before starter chosen: "HAU can carry four malasadas in one hand." "He can carry five, but only for a short time."
+		then: "HAU has a POKéMON now! He cried, and it cried, and then they shared a malasada."
+	trainer REA fan-f#glaceon @13,22, faces up, from masters asked
+		GLACEON
+		meet "From KAGETORA? Is he still alive? How lovely!" "Does he still cheat? Let us see what he has taught you."
+		beaten "No, you do not cheat. You did not learn it from him."
+		talk "I shall pack a coat. The coat is for GLACEON. She feels the heat."
+		won: set rea found
+
+	# ---- first visit: nobody is at home
+	person KUKUI kukui#first @19,20, faces up, here if room lent and not bridge saved
+		"Not a soul on the stage. HALA has run up the trail, they say. Something cried."
+		"I will wait here in case he comes back another way. You have the faster legs, yeah. North, past the wooden gate!"
+
+	# ---- back from the bridge: three balls on the stage
+	person HALA hala#stage @18,15, faces down, here if bridge saved and not starter chosen
+		"Come up here, come up! Do not be shy. The boards have carried heavier than you. They have carried ME."
+	person HAU hau#stage @20,18, faces up, here if bridge saved and not starter chosen
+		"They are all three so GOOD. How can anybody choose? You go first. Then it is your fault!"
+	person LILLIE lillie#stage @16,18, faces up, here if bridge saved and not starter chosen
+		"NEBBY is asleep in the bag. Please do not talk too loudly. Or do. It sleeps through anything, except when it should."
+	person KUKUI kukui#stage @21,18, faces left, here if bridge saved and not starter chosen
+		"There is nothing I like more than this. Three balls, and nobody knows yet what will come of it."
+	scene Three on the stage   once, talk to HALA#stage, if bridge saved and not starter chosen
+		HALA "HO HO! So that is the one who walked out on a bridge that did not hold."
+		HALA "I am HALA. I am the kahuna of this island. That means I must be strong, and I must listen. The second one is harder."
+		KUKUI "He caught NEBBY! And the guardian caught HIM! I have goosebumps right down to my flip-flops, yeah!"
+		HALA "TAPU KOKO does not catch everybody. Some he lets fall, to see how they land."
+		HALA "You have come as a CHAMPION, with a full team. That is good. But on these islands we begin with a hand held out."
+		HALA "Three young ones were born in my garden this spring. One goes with you, one goes with my grandson, and one stays with the professor."
+		HAU jumps
+		HAU "That is me! The grandson! I am HAU! You first, you first, I cannot look!"
+		choose "HALA opens his big hands. Three balls lie in them." ROWLET, LITTEN, POPPLIO
+			ROWLET:
+				ask "ROWLET, the owl with the leaf for a tie. It turns its head right round to look at you. This one?"
+					yes: set rowlet chosen ; give pokemon ROWLET
+					no: ask again
+			LITTEN:
+				ask "LITTEN, the cat with the fire in its throat. It pretends not to see you. This one?"
+					yes: set litten chosen ; give pokemon LITTEN
+					no: ask again
+			POPPLIO:
+				ask "POPPLIO, the seal with a bubble on its nose. It bows. This one?"
+					yes: set popplio chosen ; give pokemon POPPLIO
+					no: ask again
+			leave: HALA "Take your time. I have been the kahuna for thirty years, I can stand here a bit longer." ; ask again
+		set starter chosen
+		if rowlet chosen: HAU "Then this one! POPPLIO! It has blown a bubble at me! We are friends for life!"
+		if litten chosen: HAU "Then this one! ROWLET! It has fallen asleep on my arm! We are friends for life!"
+		if popplio chosen: HAU "Then this one! LITTEN! It has bitten me a tiny bit! We are friends for life!"
+		KUKUI "And the third comes home with me. BURNET will say we have no room. Then she will knit it something."
+		HALA "And now, {player}: what is that in your hand? You have not opened it since the bridge."
+		"You open your hand. The stone the guardian left lies in it, and it is warm."
+		HALA ...
+		HALA "I will tell you about that when I have thought about it. Go down to the south steps, and get some air."
+		HAU "I will catch you up there! I just have to tell mine EVERYTHING first!"
+		black
+		HALA vanishes
+		HAU vanishes
+		KUKUI vanishes
+		LILLIE vanishes
+		light
+		"They have all gone into HALA's house, and HAU is still talking."
+
+	mould hau-first(HIS, YOURS)
+		scene HAU on the steps with HIS   once, step on @18,29..@21,29, if YOURS chosen and starter chosen and not hau fought and not alola champion
+			HAU enters from north to @19,27
+			HAU "Wait! Waaait! {player}!"
+			you walk to @19,29
+			you face up
+			HAU walks to @19,28
+			HAU "Mine has never fought before. I have never fought before either! Not a real one. Gramps always lets me win a bit."
+			HAU "You will not let me win, will you? Promise!"
+			battle HAU#iki-YOURS (HIS)
+				beaten "Whoa! That was... whoa! Can we do that every day?"
+			heal
+			HALA enters from north to @20,28
+			HALA "I saw it from the stage. You did not let him win. Thank you. I never manage that."
+			HALA "Let me borrow the stone, for one night. There is an old use for such stones, and an old man who knows it. Me."
+			sound item_get
+			"You put the SPARKLING STONE into HALA's hand."
+			KUKUI enters from north to @18,28
+			KUKUI "Tomorrow night is the festival! Until then I have a favour to ask, yeah. The school down the road wants a guest."
+			KUKUI "They have never seen a CHAMPION. Show TEACHER EMILY's class one real fight. Or five."
+			HAU "The school is down ROUTE 1, then left! I sat in the last row. The table with the crumbs is mine!"
+			set hau fought
+			everyone leaves north
+	use hau-first(POPPLIO, rowlet)
+	use hau-first(ROWLET, litten)
+	use hau-first(LITTEN, popplio)
+
+	# ---- the night of the festival
+	person HALA hala#lamps @17,19, faces down, here if hau fought and not school done
+		"The boards are oiled, the lamps are filled. Only the guest is missing." "TEACHER EMILY is waiting for you. One does not let her wait. I know what I am talking about."
+	mould festival-night(HIS, YOURS)
+		scene The festival and HIS   once, step on @18,29..@21,29, if YOURS chosen and school done and not festival fought and not nebby found and not alola champion
+			"The sun goes down while you climb the last steps. In every tree hangs a lamp."
+			black
+			wait 1
+			music sinnoh_MUS_DPP_FLOAROMA
+			HALA appears at @18,18
+			HAU appears at @19,17
+			KUKUI appears at @22,18
+			LILLIE appears at @16,18
+			light
+			you walk to @19,20
+			you face up
+			HALA "Tonight we thank TAPU KOKO for the year. He does not care for speeches. Neither do I. So: a fight!"
+			HALA "HAU, my boy. And our guest. Not to win. To be SEEN."
+			HAU "I have practised since yesterday! I have caught somebody! And I have eaten properly!"
+			battle HAU#festival-YOURS (PICHU, HIS)
+				beaten "He saw us! I am sure he saw us! Did you hear that?"
+			heal
+			cry TAPU_KOKO
+			"A cry goes over the roofs, bright as a struck bell. All the lamps bend one way."
+			HALA "...HO. That was for you two. In thirty years I have heard that four times."
+			HALA walks to @19,18
+			HALA "Here is your stone back. I have cut it, and set it. It is a Z-RING now. It holds what you and your POKéMON give each other."
+			sound item_get
+			"You put the Z-RING on your wrist. It is still warm."
+			LILLIE "It is beautiful. NEBBY has looked out, just for a moment. It never looks out."
+			KUKUI "And now you must walk the ISLAND CHALLENGE, yeah! Four islands. Captains with trials, and a kahuna on each. No gyms! It starts with ILIMA."
+			"Behind the last lamp stand two strangers in silver suits with glass before their faces."
+			ZOSSIE appears at @25,18
+			DULSE appears at @26,18
+			DULSE "So much light. And they burn it for fun."
+			ZOSSIE "It is pretty, DULSE. You are allowed to say it is pretty."
+			DULSE "We have come to measure it."
+			ZOSSIE vanishes
+			DULSE vanishes
+			HAU "Who was THAT? Never mind! There are skewers!"
+			black
+			set festival fought
+			warp to Hau'oli Outskirts Lodgings Bedroom@3,3
+	use festival-night(POPPLIO, rowlet)
+	use festival-night(ROWLET, litten)
+	use festival-night(LITTEN, popplio)
+
+	# ---- the grand trial. HALA lights the torches only when LILLIE is back with NEBBY
+	person HALA hala#wait @18,18, faces down, here if festival fought and not nebby found
+		before ilima trial: "ILIMA first. He is young, and he has a sharp eye. I send nobody on this stage whom he has not seen."
+		then: "ILIMA was here. He read to me from his little book for an hour." "Go up to ROUTE 3 and look for HAU and LILLIE. When you are all together again, I will light the torches."
+	leader HALA hala @18,13, faces down, from nebby found
+		MACHOP (No Guard; Karate Chop, Revenge, Focus Energy, Low Sweep), MAKUHITA (Thick Fat; Arm Thrust, Sand Attack, Fake Out, Knock Off), CRABRAWLER (Iron Fist; Crabhammer, Power-Up Punch, Leer, Pursuit; holding Black Belt)
+		meet "HO HO! NEBBY is found, the torches are burning, and my knees are warm." "This is the grand trial of MELEMELE. I shall not hold back. The boards know it, and they are afraid." "Look at me, {player}. Not at the fists. At ME!"
+		beaten "HO! That went right down to my feet!"
+		won: "Give me your pass. This is the stamp of MELEMELE. My father carved it, and he could not carve. That is why the sun has ears." ; badge ; "And this is the FIGHTINIUM Z. Its strength goes with the ring. Wrap it in this, it was mine when I still had a waist." ; give Black Belt ; "TAUROS wants to go with you too. He has been standing at the edge the whole time. Whistle, and he comes and breaks any rock." ; give TM Rock Smash ; give TM Focus Blast ; "KUKUI is at the MARINA already. He is putting new patches on the old patches. Good wind, my friend."
+		talk "The islands are all different, and so are their kahunas." "But every one of us listens first, and hits second. Mostly."
+		rematch daily, team HARIYAMA, MACHAMP, BEWEAR, POLIWRATH, CRABOMINABLE or MACHOP, MAKUHITA, CRABRAWLER
+			ask "Again? The torches are still in the ground. Come up!"
+			beaten "HO HO! I shall sleep like a stone tonight!"
+
+	# ---- the feast for the first CHAMPION, and what LILLIE has heard
+	person KUKUI kukui#feast @21,19, faces left, here if alola champion and not feast over
+		"I lost my own idea to somebody better, and I have never been so happy, yeah! Eat! There are four sorts of skewer!"
+	person HAU hau#feast @19,19, faces down, here if alola champion and not feast over
+		"I really wanted it, you know. I have never really wanted a thing before. It hurts! But a bit like running."
+	person HALA hala#feast @16,20, faces right, here if alola champion and not feast over
+		"My grandson cried yesterday, and today he got up early and practised. I could burst with pride. Look, a button has gone already."
+	person ILIMA ilima#feast @24,20, faces left, here if alola champion and not feast over
+		"I have filled my little book. The last page only says: OH."
+	person KIAWE kiawe#feast @25,17, faces left, here if alola champion and not feast over
+		"The dance for the CHAMPION has forty steps. I have asked my MAROWAK to leave out the one with the fire."
+	person MALLOW mallow#feast @13,17, faces right, here if alola champion and not feast over
+		"I made the big pot! Do not ask what is in it. LANA put something in when I was not looking."
+	person LANA lana#feast @12,17, faces right, here if alola champion and not feast over
+		"It was a very small something. It had only two eyes."
+	person GLADION gladion#feast @27,23, faces right, here if alola champion and not feast over
+		"I do not do feasts. I am standing here by accident. ...The skewers are all right."
+	person LILLIE lillie#feast @18,8, faces up, here if alola champion and not feast night
+		"You hear it too?"
+	scene The feast   once, on enter, if alola champion and not feast night
+		music sinnoh_MUS_DPP_FLOAROMA
+		you walk to @18,19
+		KUKUI "THERE they are! Everybody! The first CHAMPION of ALOLA!"
+		everyone cheers
+	scene LILLIE hears a bell   once, step on @17,10..@19,10, if alola champion and not feast night
+		LILLIE faces you
+		LILLIE "He is calling. TAPU KOKO. He has been calling since the lamps were lit, and nobody turned round."
+		LILLIE "He saved NEBBY and me, back then on the bridge. I never said thank you. I was too frightened to go in."
+		LILLIE "I am still frightened. But I am going now. Will you come with me?"
+		set feast night
+		LILLIE leaves north
+	person woman_1#lamps @14,20, faces up, here if feast night and not feast over
+		"LILLIE went up the trail with a lamp. To the RUINS! Alone! Do go after her."
+
+	# ==== in the houses
+
 	room Hala's House   ground LAYOUT_ALOLA_IKI_TOWN_HALAS_HOUSE
+		person old_woman#house @7,4, faces down
+			before festival fought: "HALA is my brother. He eats for three and says it is for the island."
+			before alola champion: "He came home from the grand trial and danced round the table. The table is broken now."
+			then: "HAU eats at my table now and says he is in training." "He eats just the same. But he says it more seriously."
+		read @4,2 "Gloves on a string, from very small to very big." "The smallest pair says HAU."
+		read @1,3 "A shelf of cups for wrestling." "The newest is used for pencils."
+		read @13,5 "An old picture. A boy with a big belly laughs beside a TAUROS with small horns."
+
 	room Letter House   ground LAYOUT_ALOLA_ROOM_TIMBER_HOUSE
+		person woman_1#letter @3,6, faces up
+			if sea letter found and not letter handed: "A letter? For me? It is all wavy. It has been in the sea." "It is from my sister. She has moved to PONI and has thrown me her new address. Into the SEA! That is so like her." ; set letter handed ; give Stardust
+			before letter handed: "My sister never writes. She says she did. She says I should look in the bay."
+			then: "I have written back. By ferry."
+		read @8,3 "A pot of soup, and a list on the wall: HAU, 14 BOWLS." "The month has only just begun."
+
 	room East House   ground LAYOUT_ALOLA_ROOM_TIMBER_HOUSE
+		person man_2#east @8,6, faces left
+			before festival fought: "I carve the masks for the festival. This one is me. My wife says I should smile more."
+			then: "TAPU KOKO looked at my mask. He has a better one."
+		person little_boy#east @3,6, faces up
+			"When I grow up I am going to be a guardian." "Gramps says one has to be born with a shell. I have a pot."
+		read @8,3 "Half a mask, and a heap of yellow paint." "The cat has yellow feet."
+
 	room North House   ground LAYOUT_ALOLA_IKI_TOWN_NORTH_HOUSE
+		person old_man_2#north @2,3, faces down
+			before bridge saved: "I make the ropes for the PLANK BRIDGE. They hold for thirty years." "This is year thirty-one. I shall see to it."
+			before alola champion: "The bridge has fallen in, they say. I had ALMOST begun." "It hangs again. Nobody saw who did it. The knots are not mine. They are better."
+			then: "Year one! Now I can put my feet up till you are old."
+		read @8,2 "Coils of rope, sorted by age."
