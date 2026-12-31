@@ -26,10 +26,14 @@ place Ruins of Conflict   kind cave, ground LAYOUT_ALOLA_RUINS_OF_CONFLICT
 			shake
 			"The altar crackles. Then somebody is there who was not there before."
 			black
-			TAPU KOKO appears at @7,9
+			TAPUKOKO appears at @7,9
 			light
 			LILLIE "It is not looking at me. {player}, it is looking at YOU. It has that face. HALA has that face, too, before he takes off his jacket."
+			black
+			TAPUKOKO vanishes
+			LILLIE vanishes
 			set koko met
+			light
 		standing TAPU KOKO @7,9, here if koko met and alola champion
 			"TAPU KOKO claps its shell shut and open again. It has waited long enough."
 			cry TAPU_KOKO

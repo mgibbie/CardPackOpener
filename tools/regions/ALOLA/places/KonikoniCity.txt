@@ -182,7 +182,7 @@ place Konikoni City   kind city, ground LAYOUT_ALOLA_KONIKONI_CITY
 		person MALLOW'S DAD man#dad @father, faces left
 			once: "You are the one who ate the whole bowl! In the jungle! And you are STANDING here!" "Whoever survives my daughter's cooking has teeth of iron. This one here fits you, then." ; give Dragon Fang
 			before alola champion: "Her mother could cook. She cooked with her eyes shut. MALLOW does it like her. Only the eyes, though."
-			before dessert given: "CHAMPION! Now it's time for DESSERT! From the good cupboard!" ; set dessert given ; give Whipped Dream ; give Sachet
+			before dessert given: "CHAMPION! Now it's time for DESSERT! From the good cupboard!" ; give Whipped Dream ; give Sachet ; set dessert given
 			then: "She has got better. The spoon no longer dissolves."
 
 	room Lana's House   ground LAYOUT_ALOLA_KONIKONI_CITY_LANAS_HOUSE

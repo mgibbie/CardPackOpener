@@ -221,7 +221,7 @@ place Aether Paradise   kind building
 			before paradise visited: "Welcome to AETHER PARADISE! Please do not feed the visitors."
 			before lusamine lost: "All is well! Everything is perfectly well! That banging is the... air conditioning."
 			before alola champion: "All is well. I am saying it to see if it is true yet. It is getting better."
-			then: sells Ultra Ball, Timer Ball, Dusk Ball, Luxury Ball, Hyper Potion, Full Restore, Full Heal, Max Repel
+			then: sells Ultra Ball, Timer Ball, Dusk Ball, Luxury Ball, Hyper Potion, Full Restore 3000, Full Heal, Max Repel
 		person nurse#hall @healer, faces down
 			heal "One hand here, one hand there. That was your team. And you? You look as if you had not eaten."
 		person scientist#north @18,7, faces down

@@ -53,7 +53,7 @@ place Route 14   kind route, ground LAYOUT_ALOLA_ROUTE14
 	# ---- after the League
 	person REPORTER REPORTER_F#news @reporter, faces left
 		before alola champion: "Good evening, ALOLA! I am standing here before the shop that the guardian himself knocked down! He is not saying anything about it! ...Cut. He REALLY isn't saying anything about it."
-		before guardian shown and TAPU_BULU in the party: "Is that... is that HIM? Please, a word for our viewers! WHY the shop?" "TAPU BULU looks at the camera. TAPU BULU rings his bell. TAPU BULU falls asleep." ; give Miracle Seed "THE best interview of my life! This was growing out of my microphone afterwards. Take it!" ; set guardian shown
+		if TAPU_BULU in the party and not guardian shown: "Is that... is that HIM? Please, a word for our viewers! WHY the shop?" "TAPU BULU looks at the camera. TAPU BULU rings his bell. TAPU BULU falls asleep." ; give Miracle Seed "THE best interview of my life! This was growing out of my microphone afterwards. Take it!" ; set guardian shown
 		before guardian shown: "CHAMPION! They say you go in and out of the guardian's house! If ever you have TAPU BULU with you, bring him past! ONE question! I have only one!"
 		then: "The film ran on every channel. Eleven minutes of him sleeping. The whole island watched. It was very restful."
 	person man#fence @33,14, faces right

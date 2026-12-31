@@ -77,7 +77,7 @@ region ALOLA after SINNOH
 	cast BIGGUMSHOOS GUMSHOOS ; BIGARAQUANID ARAQUANID ; BIGMAROWAK MAROWAK_ALOLA ; BIGLURANTIS LURANTIS ; BIGTOGEDEMARU TOGEDEMARU ; BIGMIMIKYU MIMIKYU ; BIGKOMMO KOMMO_O ; BIGRIBOMBEE RIBOMBEE
 	cast GUZMA guzma ; PLUMERIA plumeria ; LUSAMINE lusamine ; FABA faba ; WICKE wicke ; LOOKER looker ; ANABEL anabel
 	cast DULSE dulse ; ZOSSIE zossie ; PHYCO phyco ; SOLIERA soliera ; SINA sina ; DEXIO dexio ; COLRESS colress ; GRIMSLEY grimsley
-	cast HIKER hiker ; JELLYFISH NIHILEGO ; NEBBY COSMOG ; COSMOEM COSMOEM ; NECROZMA NECROZMA ; SOLGALEO SOLGALEO ; LUNALA LUNALA ; POIPOLE POIPOLE ; GIOVANNI giovanni
+	cast HIKER hiker ; TAPUKOKO TAPU_KOKO ; JELLYFISH NIHILEGO ; NEBBY COSMOG ; COSMOEM COSMOEM ; NECROZMA NECROZMA ; SOLGALEO SOLGALEO ; LUNALA LUNALA ; POIPOLE POIPOLE ; GIOVANNI giovanni
 
 	# ---- the way through, step by step (chokes.json). The table with places, tiles and people is the writers' EVENTS.md
 	event kukui met "0 Hau'oli Marina: KUKUI has met the ship and walks ahead to the bungalow in the Outskirts"

@@ -48,7 +48,7 @@ place Route 8   kind route, ground LAYOUT_ALOLA_ROUTE8
 		before flame notes given: "Ah. Please stand still. Thank you. You may move again. No. Yes. Fascinating." "I am COLRESS. I study what makes a POKéMON strong. For years I thought it was a machine." "Then somebody convinced me it was TRUST. I have been trying to measure that ever since. The needle always jumps when I am not looking." "Here. My notes on warmth." ; set flame notes given ; give TM Flame Charge
 		before mallow trial: "MALLOW cooks in the jungle behind that door in the rock. The smell alone has raised my readings by a third." "The way in is from ROUTE 5, though. This side has a cliff in the way."
 		before alola champion: "There are two people with visors about. They asked me what a TUNNEL is for." "I explained it for an hour. They thanked me and went round the mountain."
-		before colress thanked: "The CHAMPION! Then I have three things to say, and two are figures." "You beat the League, and your team was not the strongest there. By my numbers you ought to have lost." "So my numbers are wrong. That is the nicest result I have had for years. Please take this." ; set colress thanked ; give Upgrade ; give Dubious Disc
+		before colress thanked: "The CHAMPION! Then I have three things to say, and two are figures." "You beat the League, and your team was not the strongest there. By my numbers you ought to have lost." "So my numbers are wrong. That is the nicest result I have had for years. Please take this." ; give Upgrade ; give Dubious Disc ; set colress thanked
 		then: "I have thrown away the machine and bought a chair. One sees more."
 	person child-m#passimian @61,12, faces left
 		before passimian shown:
