@@ -1,4 +1,36 @@
+# A small brown cave with a pool. Deep prints, and the stone round them has split.
 place Lakeside Cave   kind cave, ground LAYOUT_GALAR_LAKESIDE_CAVE, section LAKESIDE CAVE
 	door @west-mouth -> Ballimere Lake East@cave-west-mouth
 	door @east-mouth -> Ballimere Lake East@cave-east-mouth
 
+	person TERRAKION TERRAKION#cave @terrakion, faces down, here if footprints asked and not terrakion met
+		"Grey and broad like the cave itself. It has pushed the wall back a bit so as to have some room."
+	scene The deep prints   once, talk to TERRAKION#cave, if footprints asked and not terrakion met
+		cry TERRAKION
+		"It scrapes the ground once with its hoof. The cave gets a new crack."
+		battle wild TERRAKION, boss, no catching
+			gone: "It snorts, content, and goes out S. It does not use the way out. It MAKES one." ; set terrakion met
+			ran: "It turns to the wall again. The wall is a better opponent." ; end for now
+		black
+		TERRAKION vanishes
+		light
+	item Shiny Stone @item-shiny-stone
+	hidden Dusk Ball @hidden-dusk-ball
+	standing AGGRON#strong-aggron @strong-aggron
+		"This is ITS cave. It has planted a tree out in front. That is the proof."
+		fight
+	standing FERROTHORN#strong-ferrothorn @strong-ferrothorn
+		"It is hanging from the ceiling. It is thinking about letting go."
+		fight
+	standing COALOSSAL#strong-coalossal @strong-coalossal
+		"The cave is warm. You had wondered already."
+		fight
+	standing LAIRON#strong-lairon @strong-lairon
+		"It is eating the wall. It has just got to the good bit."
+		fight
+	standing NOIVERN#strong-noivern @strong-noivern
+		"You hear nothing. That is because it is so high."
+		fight
+	hidden Stardust @3,13
+	hidden Star Piece @16,5
+	wild floor: ZUBAT 20, ARON 20, CARBINK 15, CARKOL 15, NOIVERN 10, FERROSEED 10, MAWILE 5, SABLEYE 5, DIALITH 5, KITSUNOH 5, AGGRON 1, FERROTHORN 1, COALOSSAL 1, LAIRON 1, AUDINO 1

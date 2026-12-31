@@ -1,3 +1,22 @@
+# Brick walls, a tall statue of stone, and dots in the floor.
 place Rock Peak Ruins   kind building, ground LAYOUT_GALAR_ROCK_PEAK_RUINS, section ROCK PEAK RUINS, music emerald_MUS_SEALED_CHAMBER
 	door @mat -> Giant's Bed East@rock-peak-ruins-door
 
+	read @titan-statue
+		before rock still: "The statue is one with the wall. Nobody carved it. It has always stood there."
+		then: "The statue is dark. The one who sits before it is not."
+	person TITAN REGIROCK#stone @titan, faces down, here if king rides
+		"It sits there with light in its face, and it knows you."
+	scene The stone that wakes   once, talk to TITAN#stone, if king rides and not rock still
+		"A figure made of rock. In its face are dots, all dark. The same dots lie in the floor, as round plates."
+		"You step on the plates, one after another, in the pattern of the face. Under every foot a light goes on. ORANGE."
+		shake
+		cry REGIROCK
+		battle wild REGIROCK, boss, no catching
+			gone: "It sits down where it stood. The light in its face stays on, quite small. It is not asleep any more. It is only resting."
+			ran: "Behind you the plates go out, one after another. It is stone again." ; end for now
+		"Something is lying on the floor that was not there before."
+		give Hard Stone
+		give TM Rock Tomb
+		"Somewhere to the west, in the wall of the same meadow, something made of iron clicks. ONE WAKES THE NEXT."
+		set rock still

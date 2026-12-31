@@ -1,3 +1,33 @@
+# A court without a roof. Two statues, one yellow, one red, and a floor that has to be answered.
 place Split-Decision Ruins   kind building, ground LAYOUT_GALAR_SPLIT_DECISION_RUINS, section SPLIT-DECISION RUINS, music emerald_MUS_SEALED_CHAMBER
 	door @mat -> Three-Point Pass@split-decision-ruins-door
 
+	person LEFT REGIELEKI#stone @regieleki, faces down, here if ice still and not eleki met
+		"Yellow stone, held in a ring like something that would otherwise run away. In front of it lie seven plates."
+	person RIGHT REGIDRAGO#stone @regidrago, faces down, here if ice still and not drago met
+		"Red stone, the shape of a dragon's head without the dragon. In front of it lie seven plates."
+	scene The yellow pattern   once, talk to LEFT#stone, if ice still and not eleki met
+		"You step on the yellow plates. After the third your hair is standing on end. After the seventh so is the statue."
+		cry REGIELEKI
+		battle wild REGIELEKI, boss
+			gone: "It races round the court, eleven times in one breath, and stops with its nose in your bag." ; give pokemon REGIELEKI ; set split chosen ; set eleki met
+			caught: "The BALL crackles. It is not going to keep still in there, either." ; set split chosen ; set eleki met
+			ran: "A flash, and it is stone again. The plates are dark." ; end for now
+		black
+		LEFT vanishes
+		light
+		"Far away, in the middle of the great meadow, something heaves a sigh. The ring of rocks is open."
+	scene The red pattern   once, talk to RIGHT#stone, if ice still and not drago met
+		"You step on the red plates. Each one is hotter than the last. At the seventh the stone opens its mouth."
+		cry REGIDRAGO
+		battle wild REGIDRAGO, boss
+			gone: "It closes its mouth, and that is a great courtesy. Then it lies down before your feet, like a dog made of crystal." ; give pokemon REGIDRAGO ; set split chosen ; set drago met
+			caught: "The BALL is warm. Something inside it is purring. It sounds like a landslide." ; set split chosen ; set drago met
+			ran: "It breathes in, breathes out, and is stone. The plates are dark." ; end for now
+		black
+		RIGHT vanishes
+		light
+		"Far away, in the middle of the great meadow, something heaves a sigh. The ring of rocks is open."
+	read @13,6
+		before ice still: "Two sides, two patterns. Both are dark."
+		then: "BOTH WERE MADE LATE, OUT OF WHAT WAS LEFT OVER. WAKE THE ONE. WAKE THE OTHER. THEY ARE SIBLINGS AND QUARREL."

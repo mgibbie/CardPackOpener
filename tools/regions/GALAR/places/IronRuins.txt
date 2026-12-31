@@ -1,3 +1,22 @@
+# Smooth grey walls. Every step rings.
 place Iron Ruins   kind building, ground LAYOUT_GALAR_IRON_RUINS, section IRON RUINS, music emerald_MUS_SEALED_CHAMBER
 	door @mat -> Giant's Bed@iron-ruins-door
 
+	read @titan-statue
+		before iron still: "The statue is one with the wall. Nobody carved it. It has always stood there."
+		then: "The statue is dark. The one who sits before it is not."
+	person TITAN REGISTEEL#stone @titan, faces down, here if rock still
+		"It sits there with light in its face, and it knows you."
+	scene The iron that wakes   once, talk to TITAN#stone, if rock still and not iron still
+		"A figure made of metal, without a seam and without a scratch. Dots in its face, all dark."
+		"You step from plate to plate. It rings, a different note each time, and at the end it is almost a tune."
+		shake
+		cry REGISTEEL
+		battle wild REGISTEEL, boss, no catching
+			gone: "It rings, very deep, sits down, and is still. In its face the light stays on."
+			ran: "Behind you the plates go out, one after another. It is stone again." ; end for now
+		"Something is lying on the floor that was not there before."
+		give Metal Coat
+		give TM Iron Head
+		"Far up N, in the snow, something cracks like a lake in winter. ONE WAKES THE NEXT."
+		set iron still

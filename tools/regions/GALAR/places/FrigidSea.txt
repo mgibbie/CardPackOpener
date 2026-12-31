@@ -1,6 +1,52 @@
+# Grey water and drifting ice. LAPRAS go by like ships that nobody steers.
 place Frigid Sea   kind sea, ground LAYOUT_GALAR_FRIGID_SEA, section FRIGID SEA
 	east -> Frigid Sea East, offset 0
 	south -> Three-Point Pass, offset 8
 	door @caves-mouth -> Roaring-Sea Caves@east-mouth
 	door @north-caves-mouth -> Roaring-Sea Caves North@sea-mouth
 
+	person sailor#ice @9,24, faces right
+		"My ship is in the ice. The ice is moving. So I AM making progress."
+	person old_man_2#floe @43,30, faces left
+		"I live on this floe. Last year it was bigger. We are both getting on."
+	standing TIRTOUGA#strong-tirtouga @strong-tirtouga
+		"It has slept through the ice age. It wants to know who won."
+		fight
+	standing AVALUGG#at-28-31 @28,31
+		"The floe has got feet."
+		fight
+	standing GOLURK#strong-golurk @strong-golurk
+		"It is standing on the sea bed and only its head is looking out. It is waiting for orders."
+		fight
+	standing ALTARIA#strong-altaria @strong-altaria
+		"Its feathers are frozen. It chimes when it flies."
+		fight
+	standing BEARTIC#strong-beartic @strong-beartic
+		"It is fishing. It looks at you as one looks at a fish."
+		fight
+	standing HATTERENE#strong-hatterene @strong-hatterene
+		"She is on the furthest rock, and even there it is too loud for her."
+		fight
+	standing ELECTIVIRE#strong-electivire @strong-electivire
+		"It has stuck its tails into the snow. The snow is glowing."
+		fight
+	use den(@den-1, frigidsea-1, LAPRAS, LAPRAS)
+	use den(@den-2, frigidsea-2, CLOYSTER, CLOYSTER)
+	use den(@den-3, frigidsea-3, WALREIN, WALREIN)
+	use den(@den-4, frigidsea-4, DHELMISE, DHELMISE)
+	use den(@den-5, frigidsea-5, GYARADOS, GYARADOS)
+	use den(@den-6, frigidsea-6, BEARTIC, BEARTIC)
+	use den(@den-7, frigidsea-7, WAILORD, WAILORD)
+	use den(@den-8, frigidsea-8, DRACOVISH, DRACOVISH)
+	use den(@den-9, frigidsea-9, MILOTIC, MILOTIC)
+	use den(@den-10, frigidsea-10, PELIPPER, PELIPPER)
+	use den(@den-11, frigidsea-11, MR, MR_RIME)
+	use den(@den-12, frigidsea-12, KINGDRA, KINGDRA)
+	item Shell Bell @49,51
+	hidden Pearl @18,34
+	hidden Big Pearl @39,37
+	hidden Pearl#at-23-10 @23,10
+	hidden Star Piece @32,48
+	wild grass: SPHEAL 28, AVALUGG 16, BERGMITE 11, MIME_JR 11, TIRTOUGA 6, NARPOON 5, SNAELSTROM 5, EISCUE 4, ARAQUANID 4, DEWPIDER 4, BEARTIC 3, VANILLISH 2, VANILLITE 2, HATENNA 2, ARCTOVISH 2, HATTREM 2, ELEKID 2, SWABLU 1, SNEASEL 1, PINCURCHIN 1, SEALEO 1
+	wild water: AVALUGG 34, WAILMER 32, TIRTOUGA 10, EISCUE 8, PINCURCHIN 7, CRYOGONAL 5, VANILLISH 5
+	wild rods: MAGIKARP 30, BASCULIN 30, WAILMER 20, GYARADOS 15, DHELMISE 5

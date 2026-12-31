@@ -1,4 +1,33 @@
+# Where the river spreads out. Old shells lie here, and some of them get up.
 place Giant's Foot River   kind route, ground LAYOUT_GALAR_GIANTS_FOOT_RIVER, section GIANT'S FOOT
 	west -> Giant's Bed East, offset -38
 	north -> Giant's Foot, offset 0
 
+	person ranger-m#river @28,10, faces down
+		"The KABUTO have come up the river. From the CAVES. They walk one behind the other and look at nobody."
+	item Hard Stone#ball @item-iron-ball
+	standing KABUTO#at-32-9 @32,9
+		"It has been alive for three hundred million years and sees no reason to hurry."
+		fight
+	standing OMANYTE#at-8-6 @8,6
+		"It rolls down the bank. That was not planned. It is acting as if."
+		fight
+	standing ARAQUANID#strong-araquanid @strong-araquanid
+		"It has let a DEWPIDER into its bubble. The two of them are looking out."
+		fight
+	standing MIMIKYU#strong-mimikyu @strong-mimikyu
+		"Its costume has got wet. Look away for a moment, it asks."
+		fight
+	standing BRONZONG#strong-bronzong @strong-bronzong
+		"It hovers over the river and is looking at itself."
+		fight
+	standing CLAYDOL#strong-claydol @strong-claydol
+		"It was a toy once. A king's. It has not been played with for a long time."
+		fight
+	use den(@den-1, giantsfootriver-1, OMASTAR, OMASTAR)
+	use den(@den-2, giantsfootriver-2, KABUTOPS, KABUTOPS)
+	use den(@den-3, giantsfootriver-3, ARAQUANID, ARAQUANID)
+	hidden Everstone @30,9
+	wild grass: COPPERAJAH 14, MIME_JR 11, CUFANT 11, BRONZOR 11, BRONZONG 9, ARCHEN 6, CLAYDOL 6, STONJOURNER 4, SIZZLIPEDE 3, DEWPIDER 3, ARAQUANID 3, PHANTUMP 2, CENTISKORCH 2, VANILLITE 2, HATENNA 2, CRYOGONAL 2, VANILLISH 1, SNORUNT 1
+	wild water: BARBOACH 22, BASCULIN 22, MAGIKARP 22, OMANYTE 12, KABUTO 12, VANILLISH 10, FEEBAS 1
+	wild rods: MAGIKARP 20, BARBOACH 20, BASCULIN 20, WHISCASH 15, GYARADOS 15, LILEEP 10

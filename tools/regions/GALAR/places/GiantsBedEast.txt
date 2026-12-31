@@ -1,3 +1,4 @@
+# The eastern half of the meadow. Marked boulders, a farmhouse without a roof, and the first of the doors.
 place Giant's Bed East   kind route, ground LAYOUT_GALAR_GIANTS_BED_EAST, section GIANT'S BED
 	west -> Giant's Bed, offset 8
 	south -> Giant's Bed South, offset -54
@@ -7,3 +8,75 @@ place Giant's Bed East   kind route, ground LAYOUT_GALAR_GIANTS_BED_EAST, sectio
 	east-2 -> Giant's Foot River, offset 38
 	door @rock-peak-ruins-door -> Rock Peak Ruins@mat
 
+	shut @choke-iceberg, back left, until ice still "Boulders in the gap, as high as a man. On every one of them are dots, in a pattern. They are warm."
+	opens @choke-iceberg-river when ice still, shut like @53,44
+	shut @choke-king, back down, until king rides "A stone door without a handle. The slab beside it is blank. Whatever was written here has been forgotten."
+	sign @riddle-rock-peak
+		before king rides: "A slab of stone, quite blank."
+		then: "The writing shines, orange like embers, and it can be read: LET THE FIRST CARRY WHAT STAYS AS IT IS." "You lay a pebble on the threshold. The door seems to be satisfied with that."
+	person hiker#gap @49,18, faces left
+		before ice still: "I wanted to go east. The boulders are looking at me. Do not laugh. The DOTS."
+		then: "They ROLLED. By themselves. To the side. As one does for somebody one knows."
+	person little_boy#wall @19,11, faces down
+		"I am the king of this wall. Everybody has to say GOOD DAY. ...You may go on."
+	item TM Encore @item-tr30
+	item TM Stone Edge @item-tr75
+	item Assault Vest @item-assault-vest
+	hidden Big Pearl#string @item-pearl-string
+	hidden Modest Mint @hidden-mint
+	hidden Hard Stone#float @hidden-float-stone
+	hidden Energy Root @hidden-root
+	use twig(bed, @hidden-galarica-twig)
+	standing STONJOURNER#strong-stonjourner @strong-stonjourner
+		"It has been standing here since yesterday. That is not long. For a stone."
+		fight
+	standing CLAYDOL#strong-claydol @strong-claydol
+		"It turns on the spot and is keeping an eye on everything. It has got enough of them."
+		fight
+	standing AERODACTYL#strong-aerodactyl @strong-aerodactyl
+		"It is sunning itself on the wall. It knew the wall when it was a mountain."
+		fight
+	standing GLALIE#strong-glalie @strong-glalie
+		"It is grinning. It cannot help it."
+		fight
+	standing SNORLAX#strong-snorlax @strong-snorlax
+		"It has lain down across the last of the grass."
+		fight
+	standing CONKELDURR#strong-conkeldurr @strong-conkeldurr
+		"It is building the wall again. With YOU watching it goes more slowly."
+		fight
+	standing DRAGAPULT#strong-dragapult @strong-dragapult
+		"Between the graves something shoots past. Twice."
+		fight
+	standing OBSTAGOON#strong-obstagoon @strong-obstagoon
+		"It wants to know what you are looking at."
+		fight
+	standing ELECTIVIRE#strong-electivire @strong-electivire
+		"It is holding two ends of a cable. It is wondering."
+		fight
+	standing FROSLASS#strong-froslass @strong-froslass
+		"She has hung the washing on the ruin. It is all white."
+		fight
+	standing UMBREON#strong-umbreon @strong-umbreon
+		"Nine rings, in broad daylight, under a bush."
+		fight
+	standing TREVENANT#strong-trevenant @strong-trevenant
+		"It has laid an arm round one of the gravestones."
+		fight
+	use den(@den-1, giantsbedeast-1, GOLURK, GOLURK)
+	use den(@den-2, giantsbedeast-2, SNORLAX, SNORLAX)
+	use den(@den-3, giantsbedeast-3, AUDINO, AUDINO)
+	use den(@den-4, giantsbedeast-4, CLAYDOL, CLAYDOL)
+	use den(@den-5, giantsbedeast-5, DUSCLOPS, DUSCLOPS)
+	use den(@den-6, giantsbedeast-6, RHYPERIOR, RHYPERIOR)
+	use den(@den-7, giantsbedeast-7, NIDOKING, NIDOKING)
+	use den(@den-8, giantsbedeast-8, COFAGRIGUS, COFAGRIGUS)
+	use den(@den-9, giantsbedeast-9, KROOKODILE, KROOKODILE)
+	use den(@den-10, giantsbedeast-10, LUCARIO, LUCARIO)
+	use den(@den-11, giantsbedeast-11, URSARING, URSARING)
+	use den(@den-12, giantsbedeast-12, TOGEKISS, TOGEKISS)
+	hidden Hard Stone#at-43-33 @43,33
+	hidden Revival Herb @1,50
+	wild grass: NIDORAN_F 21, NIDORAN_M 21, MIME_JR 9, SHELMET 9, BRONZONG 8, STONJOURNER 4, ARAQUANID 3, WOOLOO 3, DEWPIDER 3, SWABLU 2, DUBWOOL 2, CRYOGONAL 2, VANILLISH 1, SNORUNT 1, VANILLITE 1, HATENNA 1, ELEKID 1, MAGBY 1
+	wild water: BARBOACH 22, BASCULIN 22, MAGIKARP 22, VANILLISH 9, WHISCASH 4, GYARADOS 3, MILOTIC 2, FEEBAS 1
+	wild rods: MAGIKARP 20, BARBOACH 20, BASCULIN 20, GYARADOS 15, WHISCASH 15, LILEEP 10

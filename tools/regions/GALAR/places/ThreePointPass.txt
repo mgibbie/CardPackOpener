@@ -1,5 +1,32 @@
+# A snowy cape, three stone arches, and the last of the old doors.
 place Three-Point Pass   kind route, ground LAYOUT_GALAR_THREE_POINT_PASS, section THREE-POINT PASS
 	north -> Frigid Sea, offset -8
 	door @ledge-mouth -> Roaring-Sea Caves@ledge-mouth
 	door @split-decision-ruins-door -> Split-Decision Ruins@mat
 
+	sign @riddle "THREE HAVE GOT UP. NOW LET THE FOURTH BE CHOSEN." "YELLOW IS HASTE. RED IS HUNGER. NEITHER OF THEM IS PATIENT."
+	person hiker#arch @28,23, faces up
+		"I walk through all three arches. In the first I wish for something, in the second I regret it, in the third I have forgotten what it was."
+	item TM Thunder @item-tr09-thunder
+	item TM Outrage @item-tr24-outrage
+	hidden Nugget#bone @item-rare-bone
+	standing GOLURK#strong-golurk @strong-golurk
+		"It is as big as the arch. It IS possibly an arch."
+		fight
+	standing DRAGAPULT#strong-dragapult @strong-dragapult
+		"It comes over the sea so fast that its cry comes in later."
+		fight
+	standing ELECTIVIRE#strong-electivire @strong-electivire
+		"It is waiting for the thunderstorm like others for the train."
+		fight
+	standing BEARTIC#strong-beartic @strong-beartic
+		"It has come over on a floe. It will take you back with it."
+		fight
+	use den(@den-1, threepointpass-1, AVALUGG, AVALUGG)
+	use den(@den-2, threepointpass-2, DHELMISE, DHELMISE)
+	use den(@den-3, threepointpass-3, GOLURK, GOLURK)
+	use den(@34,9, threepointpass-4, DRAGAPULT, DRAGAPULT)
+	item Ultra Ball @36,4
+	hidden Star Piece @37,20
+	hidden Revival Herb @24,21
+	wild grass: BRONZONG 14, AVALUGG 14, MIME_JR 11, BRONZOR 11, BERGMITE 11, CLAYDOL 8, FROSULO 5, KOBBLEGON 5, WOOLOO 3, DEWPIDER 3, PHANTUMP 3, ARAQUANID 3, DUBWOOL 2, AUDINO 2, CRYOGONAL 2, VANILLITE 2, HATENNA 2, GOLURK 2, ELEKID 1, MAGBY 1

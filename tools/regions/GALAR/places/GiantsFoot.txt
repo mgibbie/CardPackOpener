@@ -1,5 +1,55 @@
+# A green pocket behind the boulders, with a river and an old kitchen garden.
 place Giant's Foot   kind route, ground LAYOUT_GALAR_GIANTS_FOOT, section GIANT'S FOOT
 	west -> Giant's Bed East, offset 0
 	south -> Giant's Foot River, offset 0
 	door @caves-mouth -> Roaring-Sea Caves@south-mouth
 
+	person old_man_1#foot @20,24, faces right
+		"The GIANT has got his bed over there, and here his FOOT. If you ask me, he sleeps with his feet out of the blanket."
+	person hiker#cave @23,12, faces down
+		"In the cave up there it roars. That is the sea. Or somebody who can do a very good sea."
+	item Quick Claw#band @item-binding-band
+	item TM Dark Pulse @item-tr58
+	standing ARCHEN#strong-archen @strong-archen
+		"It runs up, jumps, falls. It runs up again. One admires it."
+		fight
+	standing AUDINO#strong-audino @strong-audino
+		"It has got a bandage in its hand. It is only waiting for you to fall over."
+		fight
+	standing ABSOL#strong-absol @strong-absol
+		"It is lying on the wall and is watching the river as if it had lent it something."
+		fight
+	standing CONKELDURR#strong-conkeldurr @strong-conkeldurr
+		"It is leaning on its pillars and is telling the young ones about the kingdom."
+		fight
+	standing ALTARIA#strong-altaria @strong-altaria
+		"It has got a nest made of cloud."
+		fight
+	standing MAGMAR#strong-magmar @strong-magmar
+		"It is roasting a carrot. It has got style."
+		fight
+	standing ELECTABUZZ#strong-electabuzz @strong-electabuzz
+		"It is standing on the ruin because it is the highest point. In a storm."
+		fight
+	standing CENTISKORCH#strong-centiskorch @strong-centiskorch
+		"It coils once round the house. The house gets warm."
+		fight
+	standing CRYOGONAL#strong-cryogonal @strong-cryogonal
+		"It has drifted here from the north and is getting smaller."
+		fight
+	standing COPPERAJAH#strong-copperajah @strong-copperajah
+		"It has trodden the fence flat. It was looking for a way IN to the vegetables."
+		fight
+	use den(@den-1, giantsfoot-1, MACHAMP, MACHAMP)
+	use den(@den-2, giantsfoot-2, GOLURK, GOLURK)
+	use den(@den-3, giantsfoot-3, CRUSTLE, CRUSTLE)
+	use den(@den-4, giantsfoot-4, EXCADRILL, EXCADRILL)
+	use den(@den-5, giantsfoot-5, ELECTIVIRE, ELECTIVIRE)
+	use den(@den-6, giantsfoot-6, HAXORUS, HAXORUS)
+	use den(@den-7, giantsfoot-7, KANGASKHAN, KANGASKHAN)
+	item Poison Barb @48,28
+	hidden Max Potion @23,26
+	hidden Ultra Ball @12,9
+	wild grass: COPPERAJAH 14, MIME_JR 11, CUFANT 11, BRONZOR 11, BRONZONG 9, ARCHEN 6, CLAYDOL 6, RUFFSKI 5, SLOTHOHM 5, STONJOURNER 4, SIZZLIPEDE 3, DEWPIDER 3, ARAQUANID 3, PHANTUMP 2, CENTISKORCH 2, VANILLITE 2, HATENNA 2, CRYOGONAL 2, VANILLISH 1, SNORUNT 1
+	wild water: BARBOACH 22, BASCULIN 22, MAGIKARP 22, OMANYTE 12, KABUTO 12, VANILLISH 10, FEEBAS 1
+	wild rods: MAGIKARP 20, BARBOACH 20, BASCULIN 20, WHISCASH 15, GYARADOS 15, LILEEP 10

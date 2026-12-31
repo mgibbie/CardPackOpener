@@ -1,3 +1,55 @@
+# The islands in the ice. Heavy round prints lead over the snow and stop at the water.
 place Frigid Sea East   kind sea, ground LAYOUT_GALAR_FRIGID_SEA_EAST, section FRIGID SEA
 	west -> Frigid Sea, offset 0
 
+	person COBALION COBALION#isle @cobalion, faces down, here if footprints asked and not cobalion met
+		"Blue, with horns like two swords. It is standing on the last island, as if somebody had to be the one to stand there."
+	scene The heavy prints   once, talk to COBALION#isle, if footprints asked and not cobalion met
+		cry COBALION
+		"It looks at you until you stand up straight. Then it lowers the horns."
+		battle wild COBALION, boss, no catching
+			gone: "It lifts its head. One nod, the kind one gives to somebody one would let stand behind one. Then it is off, over the floes, S." ; set cobalion met
+			ran: "It does not follow you. It thinks something of you. That is worse." ; end for now
+		black
+		COBALION vanishes
+		light
+	person hiker#east @34,27, faces down
+		"There is an island in the middle, and in the middle of the island there is a tree, and under the tree there is ME."
+	item TM Hydro Pump @item-tr03-hydro-pump
+	standing WALREIN#strong-walrein @strong-walrein
+		"Its tusks have broken ten tons of ice. It would like to know what YOU have broken."
+		fight
+	standing SEALEO#at-27-31 @27,31
+		"It is balancing something on its nose. It is a shoe. It is YOUR size."
+		fight
+	standing CARRACOSTA#at-12-25 @12,25
+		"One blow of its flipper once sank ships. There were no ships yet. It practised."
+		fight
+	standing MAGMORTAR#strong-magmortar @strong-magmortar
+		"It is keeping its island free of ice. Politely, with fire."
+		fight
+	standing PINCURCHIN#strong-pincurchin @strong-pincurchin
+		"It is sticking to the rock and hums. It has got the sea on the line."
+		fight
+	standing SPHEAL#strong-spheal @strong-spheal
+		"It is clapping. It rolls. It is clapping again. It is very pleased with everything."
+		fight
+	use den(@den-1, frigidseaeast-1, BLASTOISE, BLASTOISE)
+	use den(@den-2, frigidseaeast-2, LANTURN, LANTURN)
+	use den(@den-3, frigidseaeast-3, SHARPEDO, SHARPEDO)
+	use den(@den-4, frigidseaeast-4, CRAWDAUNT, CRAWDAUNT)
+	use den(@den-5, frigidseaeast-5, OCTILLERY, OCTILLERY)
+	use den(@den-6, frigidseaeast-6, KINGLER, KINGLER)
+	use den(@den-7, frigidseaeast-7, AVALUGG, AVALUGG)
+	use den(@den-8, frigidseaeast-8, LAPRAS, LAPRAS)
+	use den(@den-9, frigidseaeast-9, GOLISOPOD, GOLISOPOD)
+	use den(@den-10, frigidseaeast-10, STARMIE, STARMIE)
+	use den(@den-11, frigidseaeast-11, TENTACRUEL, TENTACRUEL)
+	use den(@den-12, frigidseaeast-12, WALREIN, WALREIN)
+	item Dive Ball @38,31
+	hidden Pearl @8,43
+	hidden Big Pearl @16,7
+	hidden Pearl#at-51-41 @51,41
+	wild grass: SPHEAL 28, AVALUGG 16, BERGMITE 11, MIME_JR 11, TIRTOUGA 6, EISCUE 4, ARAQUANID 4, DEWPIDER 4, BEARTIC 3, VANILLISH 2, VANILLITE 2, HATENNA 2, ARCTOVISH 2, HATTREM 2, ELEKID 2, SWABLU 1, SNEASEL 1, PINCURCHIN 1, SEALEO 1
+	wild water: AVALUGG 34, WAILMER 32, TIRTOUGA 10, EISCUE 8, PINCURCHIN 7, CRYOGONAL 5, VANILLISH 5
+	wild rods: MAGIKARP 30, BASCULIN 30, WAILMER 20, GYARADOS 15, DHELMISE 5

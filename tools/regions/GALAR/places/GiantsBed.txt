@@ -1,3 +1,4 @@
+# The great meadow. Broken walls, an old plot, and a ring of rocks with something underneath.
 place Giant's Bed   kind route, ground LAYOUT_GALAR_GIANTS_BED, section GIANT'S BED
 	north -> Frostpoint Field, offset 0
 	east -> Giant's Bed East, offset -8
@@ -5,4 +6,139 @@ place Giant's Bed   kind route, ground LAYOUT_GALAR_GIANTS_BED, section GIANT'S 
 	door @great-den -> room Great Den@way-up
 	door @iron-ruins-door -> Iron Ruins@mat
 
+	person hiker#bed @28,10, faces down
+		before giant asleep: "At night the meadow lifts and sinks a bit. I sleep EXCELLENTLY here. I would rather not know why."
+		then: "It is quiet since then. I miss the rocking."
+	person old_woman#ruin @10,11, faces right
+		"My grandmother's grandmother lived in this house. There were three hundred people here. And a king who did the rounds in the evening."
+	person CALYREX CALYREX#plot @36,31, faces down, here if king awake and not horse fled
+		before king remembered: "A voice in your head, quite small: 'This was a field. Here they danced. Ask them about our STEED. In the MAYOR's house lie books.'"
+		before seeds given: "'A carrot. NATURALLY. Oh, we are an old fool. Somebody in the village must still have the seeds.'"
+		then: "'In the snow or by the graves. We do not advise thee. We should be happy about EITHER.'"
+	person lass#plot @33,30, faces right, from horse fled
+		before king rides: "Somebody small with a huge head was sitting here. He asked me whether I know a SONG. I sang him one. He CRIED."
+		then: "We are planting it again. The WHOLE field. The king said he will pass by in the evening."
+	shut @choke-rock, back down, until rock still "A stone door without a handle. The slab beside it is blank. It waits its turn."
+	sign @12,27
+		before rock still: "A slab of iron, quite blank."
+		then: "Dots run over the slab, and the dots can be read: MAKE A SOUND THAT IS NOT A WORD." "You whistle. Somewhere inside something whistles back."
+	shut @choke-split, back down, until split chosen "Four rocks stand round a dark pit. At the bottom something is breathing. Once a MINUTE. The dark gives way under no foot."
+	# ---- the light prints
+	person VIRIZION VIRIZION#meadow @virizion, faces left, here if footprints asked and not virizion met
+		"Green, slender, on hooves that make the grass grow. It looks at you over its shoulder."
+	scene The light prints   once, talk to VIRIZION#meadow, if footprints asked and not virizion met
+		cry VIRIZION
+		"It bows. That is no greeting. It is how one BEGINS."
+		battle wild VIRIZION, boss, no catching
+			gone: "It bows once more, deeper. Then it leaps off south, and where it has jumped off a flower stands." ; set virizion met
+			ran: "It waits. It is very polite." ; end for now
+		black
+		VIRIZION vanishes
+		light
+	item TM Flash Cannon @item-tr70
+	item Star Piece#pot @item-cracked-pot
+	item Electirizer @item-electirizer
+	hidden Adamant Mint @hidden-mint
+	hidden Jolly Mint @hidden-mint-2
+	hidden Hard Stone#float @hidden-float-stone
+	hidden Energy Root#one @hidden-root
+	hidden Energy Root#two @hidden-root-2
+	standing ARAQUANID#strong-araquanid @strong-araquanid
+		"It carries its own pond about with it."
+		fight
+	standing ESPEON#strong-espeon @strong-espeon
+		"It has read the weather in its fur. It is going to be YOUR weather."
+		fight
+	standing GLACEON#strong-glaceon @strong-glaceon
+		"It is lying on the coldest stone and is happy."
+		fight
+	standing VANILLUXE#strong-vanilluxe @strong-vanilluxe
+		"It has found a sunny spot and is sorry already."
+		fight
+	standing MIMIKYU#strong-mimikyu @strong-mimikyu
+		"It is sitting in the ruin and is playing house."
+		fight
+	standing HATTERENE#strong-hatterene @strong-hatterene
+		"She has cleared away everything loud in a ring of thirty paces."
+		fight
+	standing MAGMORTAR#strong-magmortar @strong-magmortar
+		"It has lit the only lamp in the meadow. Its arm."
+		fight
+	standing POLTEAGEIST#strong-polteageist @strong-polteageist
+		"Tea for one. For three hundred years."
+		fight
+	standing GRIMMSNARL#strong-grimmsnarl @strong-grimmsnarl
+		"It has got its hair caught in a hedge. The hedge is losing."
+		fight
+	standing FLAREON#strong-flareon @strong-flareon
+		"Round about it there is spring."
+		fight
+	standing JOLTEON#strong-jolteon @strong-jolteon
+		"It is racing a thunderstorm. It is ahead."
+		fight
+	standing LEAFEON#strong-leafeon @strong-leafeon
+		"It is asleep, and out of the wall behind it ivy is growing."
+		fight
+	standing SYLVEON#strong-sylveon @strong-sylveon
+		"It ties two spruces together with a ribbon. They had quarrelled."
+		fight
+	standing VAPOREON#at-58-14 @58,14
+		"The pond has got a tail."
+		fight
+	standing GALVANTULA#strong-galvantula @strong-galvantula
+		"It has strung its web between two walls. It hums at a hundred volts."
+		fight
+	standing DURANT#strong-durant @strong-durant
+		"It is carrying a brick home. Home is made of bricks."
+		fight
+	standing HEATMOR#strong-heatmor @strong-heatmor
+		"It has smelt DURANT. It is having a very good day."
+		fight
+	standing CRYOGONAL#strong-cryogonal @strong-cryogonal
+		"A piece of winter that will not leave."
+		fight
+	standing DUBWOOL#strong-dubwool @strong-dubwool
+		"It is chewing on the flag of an old kingdom."
+		fight
+	standing GREEDENT#strong-greedent @strong-greedent
+		"It has buried something in the king's plot. CARROTS. So THAT is who it was, too."
+		fight
+	use den(@den-1, giantsbed-1, MAMOSWINE, MAMOSWINE)
+	use den(@den-2, giantsbed-2, MACHAMP, MACHAMP)
+	use den(@den-3, giantsbed-3, CONKELDURR, CONKELDURR)
+	use den(@den-4, giantsbed-4, AGGRON, AGGRON)
+	use den(@den-5, giantsbed-5, GALVANTULA, GALVANTULA)
+	use den(@den-6, giantsbed-6, NIDOQUEEN, NIDOQUEEN)
+	use den(@den-7, giantsbed-7, TYRANTRUM, TYRANTRUM)
+	use den(@den-8, giantsbed-8, STEELIX, STEELIX)
+	use den(@den-9, giantsbed-9, GOLURK, GOLURK)
+	use den(@den-10, giantsbed-10, DUSKNOIR, DUSKNOIR)
+	use den(@den-11, giantsbed-11, LICKILICKY, LICKILICKY)
+	use den(@den-12, giantsbed-12, EXCADRILL, EXCADRILL)
+	use den(@den-13, giantsbed-13, GRIMMSNARL, GRIMMSNARL)
+	use den(@den-14, giantsbed-14, HAWLUCHA, HAWLUCHA)
+	item Max Potion @18,36
+	hidden Rare Candy @29,13
+	wild grass: NIDORAN_F 21, NIDORAN_M 21, MIME_JR 9, SHELMET 9, BRONZONG 8, MAWRIBOU 5, FAWNLORA 5, STONJOURNER 4, ARAQUANID 3, WOOLOO 3, DEWPIDER 3, SWABLU 2, DUBWOOL 2, CRYOGONAL 2, VANILLISH 1, SNORUNT 1, VANILLITE 1, HATENNA 1, ELEKID 1, MAGBY 1
+	wild water: BARBOACH 22, BASCULIN 22, MAGIKARP 22, VANILLISH 9, WHISCASH 4, GYARADOS 3, MILOTIC 2, FEEBAS 1
+	wild rods: MAGIKARP 20, BARBOACH 20, BASCULIN 20, GYARADOS 15, WHISCASH 15, LILEEP 10
+
 	room Great Den   ground LAYOUT_GALAR_GIANTS_BED_GREAT_DEN
+		person GIANT REGIGIGAS#sleep @sleeper, faces down, here if split chosen and not giant asleep
+			"It is sitting there with its head on its knees, as large as a house, and moss is growing on its shoulders."
+		scene The one who pulled the land   once, talk to GIANT#sleep, if split chosen and not giant asleep
+			shake
+			"Dots light up. First the brown ones, then the grey ones, then the white ones. Then a yellow one and a red one, a little sleepily."
+			cry REGIGIGAS
+			"It lifts its head. Earth trickles down. It is said that it once pulled whole countries along on a rope. It is looking at its hands."
+			battle wild REGIGIGAS, boss, no catching
+				gone: "It gets up. Quite carefully. It climbs out of the pit, goes three steps south, and picks up the slabs it kicked over in its sleep."
+				ran: "It has not even noticed that you were there. It goes on dreaming." ; end for now
+			shake
+			"The path is clear, and the river. Then it comes back, puts its head on its knees, and the moss grows over it."
+			black
+			GIANT vanishes
+			light
+			give Rare Candy 5
+			give PP Max
+			set giant asleep

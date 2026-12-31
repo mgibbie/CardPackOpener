@@ -1,5 +1,19 @@
+# Open water in the north of the lake.
 place Ballimere Lake North   kind route, ground LAYOUT_GALAR_BALLIMERE_LAKE_NORTH, section BALLIMERE LAKE
 	west -> Ballimere Lake, offset 0
 	east -> Ballimere Lake East, offset 0
 	south -> Dyna Tree Hill, offset 0
 
+	person swim-m#north @3,14, faces down
+		"I am swimming to the red tree. Then I am swimming BACK. It is dreadful how red that tree is."
+	standing GYARADOS#at-8-5 @8,5
+		"It has come up. It does not like it up here either."
+		fight
+	standing ARAQUANID#strong-araquanid @strong-araquanid
+		"It is walking on the lake and is watching the fish as one watches television."
+		fight
+	use den(@den-1, ballimerelakenorth-1, MILOTIC, MILOTIC)
+	use den(@den-2, ballimerelakenorth-2, SEISMITOAD, SEISMITOAD)
+	wild grass: SKWOVET 23, BOLTUND 11, YAMPER 11, MIME_JR 11, TYRUNT 6, GOSSIFLEUR 4, COTTONEE 4, DEWPIDER 3, MUNCHLAX 3, ARAQUANID 3, VANILLITE 2, HATENNA 2, SHUCKLE 2, NOIVERN 2, MORPEKO 2, CORVISQUIRE 1, CARKOL 1, HATTREM 1
+	wild water: BARBOACH 24, MAGIKARP 24, BASCULIN 23, ANORITH 20, RELICANTH 12, VANILLISH 10, DRATINI 10, DRAGONAIR 5
+	wild rods: MAGIKARP 20, BASCULIN 20, BARBOACH 20, GYARADOS 15, WHISCASH 15, FEEBAS 5, DRATINI 5

@@ -1,6 +1,49 @@
+# The southern edge of the meadow. Something large has kicked in its sleep here.
 place Giant's Bed South   kind route, ground LAYOUT_GALAR_GIANTS_BED_SOUTH, section GIANT'S BED
 	north -> Giant's Bed, offset -20
 	north-2 -> Giant's Bed East, offset 54
 	south -> Ballimere Lake, offset -14
 	south-2 -> Ballimere Lake East, offset 62
 
+	shut @choke-gigas, back up, until giant asleep "Slabs of rock lie across the path, as if a very large foot had kicked against them. In its SLEEP."
+	opens @choke-gigas-river when giant asleep, shut like @17,34
+	person fisher#river @23,30, faces left
+		before giant asleep: "The river has got shorter. Yesterday it still went as far as the lake. Then it went BOOM."
+		then: "The river is long again! I have seen who did that. I am NOT talking about it. He nodded to me."
+	person picnicker#camp @52,24, faces down
+		"My tent stands on a hill. In the morning it stood in a hollow. The hill had turned OVER."
+	item Muscle Band#orb @item-life-orb
+	item Scope Lens#claw @item-razor-claw
+	hidden Careful Mint @hidden-mint
+	hidden Energy Root @hidden-root
+	standing NIDOKING#strong-nidoking @strong-nidoking
+		"It has stamped a throne for itself. It fits only it."
+		fight
+	standing NIDOQUEEN#strong-nidoqueen @strong-nidoqueen
+		"Behind her sit four little ones. In front of her nobody sits."
+		fight
+	standing BRONZONG#strong-bronzong @strong-bronzong
+		"Seven bells once hung in the kingdom. This one has come back by itself."
+		fight
+	standing ALTARIA#strong-altaria @strong-altaria
+		"It is brushing the sky with its wings."
+		fight
+	standing ABSOL#strong-absol @strong-absol
+		"It says nothing. It only looks S, for a long time."
+		fight
+	standing CLEFABLE#strong-clefable @strong-clefable
+		"It has looked for somewhere without people. Now you are here."
+		fight
+	standing CHANDELURE#strong-chandelure @strong-chandelure
+		"It is hanging from nothing over an old hall, as it used to."
+		fight
+	use den(@den-1, giantsbedsouth-1, MIENSHAO, MIENSHAO)
+	use den(@den-2, giantsbedsouth-2, STOUTLAND, STOUTLAND)
+	use den(@den-3, giantsbedsouth-3, TANGROWTH, TANGROWTH)
+	use den(@den-4, giantsbedsouth-4, SCOLIPEDE, SCOLIPEDE)
+	use den(@den-5, giantsbedsouth-5, KANGASKHAN, KANGASKHAN)
+	use den(@den-6, giantsbedsouth-6, BLISSEY, BLISSEY)
+	hidden Miracle Seed @15,20
+	wild grass: NIDORAN_F 21, NIDORAN_M 21, MIME_JR 9, SHELMET 9, BRONZONG 8, STONJOURNER 4, ARAQUANID 3, WOOLOO 3, DEWPIDER 3, SWABLU 2, DUBWOOL 2, CRYOGONAL 2, VANILLISH 1, SNORUNT 1, VANILLITE 1, HATENNA 1, ELEKID 1, MAGBY 1
+	wild water: BARBOACH 22, BASCULIN 22, MAGIKARP 22, VANILLISH 9, WHISCASH 4, GYARADOS 3, MILOTIC 2, FEEBAS 1
+	wild rods: MAGIKARP 20, BARBOACH 20, BASCULIN 20, GYARADOS 15, WHISCASH 15, LILEEP 10

@@ -1,5 +1,63 @@
+# Deep snow under red cliffs. Whoever stands still here freezes to it.
 place Frostpoint Field   kind route, ground LAYOUT_GALAR_FROSTPOINT_FIELD, section FROSTPOINT FIELD
 	north -> Freezington, offset 4
 	north-2 -> Frostpoint Field East Way, offset 58
 	south -> Giant's Bed, offset 0
 
+	person hiker#frost @44,23, faces down
+		daily: "I am planting hot-water bottles. It is an experiment. Up to now I have got cold-water bottles. Do take one." ; give Fresh Water
+		then: "I believe one of them is coming up."
+	person woman_1#frost @28,14, faces left
+		"South from here is the GIANT'S BED. It is called that because it is so big. ...That is what I THOUGHT."
+	item Focus Sash @item-focus-sash
+	hidden Energy Root#big @hidden-big-root
+	hidden Rare Candy#m @hidden-exp-candy-m
+	hidden Rare Candy#s @hidden-exp-candy-s
+	standing ABOMASNOW#strong-abomasnow @strong-abomasnow
+		"It is carrying a whole winter on its shoulders."
+		fight
+	standing AUDINO#strong-audino @strong-audino
+		"It hears your heart. It finds that you should sit down."
+		fight
+	standing ABSOL#strong-absol @strong-absol
+		"It is looking at the cliff. You had better look at the cliff, too."
+		fight
+	standing WEAVILE#strong-weavile @strong-weavile
+		"It has marked out its field with scratches. You are standing on the inside."
+		fight
+	standing EEVEE#strong-eevee @strong-eevee
+		"It is rolling in the snow. It has not decided on anything in life yet."
+		fight
+	standing SWABLU#strong-swablu @strong-swablu
+		"It has sat down on the head of a snowman. It is guarding him."
+		fight
+	standing CRYOGONAL#strong-cryogonal @strong-cryogonal
+		"Something is glittering in the air, and it is not snow."
+		fight
+	standing VANILLUXE#strong-vanilluxe @strong-vanilluxe
+		"In winter it feels misunderstood by nobody."
+		fight
+	standing JYNX#strong-jynx @strong-jynx
+		"She is dancing. The puddles freeze in time to it."
+		fight
+	standing BRONZONG#strong-bronzong @strong-bronzong
+		"It rings when it is colder than cold. It is ringing."
+		fight
+	standing NIDORINO#at-40-33 @40,33
+		"Violet, and all ears. It hears you THINKING."
+		fight
+	standing DUBWOOL#strong-dubwool @strong-dubwool
+		"It has got so much wool on that it does not notice the winter."
+		fight
+	use den(@den-1, frostpointfield-1, VANILLUXE, VANILLUXE)
+	use den(@den-2, frostpointfield-2, NIDOQUEEN, NIDOQUEEN)
+	use den(@den-3, frostpointfield-3, NIDOKING, NIDOKING)
+	use den(@den-4, frostpointfield-4, BEARTIC, BEARTIC)
+	use den(@den-5, frostpointfield-5, ABSOL, ABSOL)
+	use den(@den-6, frostpointfield-6, SNORLAX, SNORLAX)
+	use den(@den-7, frostpointfield-7, AUDINO, AUDINO)
+	use den(@den-8, frostpointfield-8, WEAVILE, WEAVILE)
+	item Max Revive @36,35
+	hidden Antidote @20,10
+	hidden Energy Root#at-48-31 @48,31
+	wild grass: ABOMASNOW 24, MIME_JR 12, SNOVER 12, SMOOCHUM 12, AMAURA 5, DUBWOOL 5, JYNX 5, SWABLU 5, PUFLUFF 5, ALPICO 5, WOOLOO 4, VANILLITE 2, CRYOGONAL 2, VANILLISH 2, MAGBY 2, HATENNA 2, HATTREM 2, AUDINO 1, MAGMAR 1, SKWOVET 1

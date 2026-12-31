@@ -1,7 +1,51 @@
+# A red cave with a river in the middle and the sea at the end of it.
 place Roaring-Sea Caves   kind cave, ground LAYOUT_GALAR_ROARING_SEA_CAVES, section ROARING-SEA CAVES
 	door @south-mouth -> Giant's Foot@caves-mouth
 	door @east-mouth -> Frigid Sea@caves-mouth
 	door @ledge-mouth -> Three-Point Pass@ledge-mouth
 
+	person hiker#roar @20,35, faces left
+		"WHAT? ...WHAT? ...Come out to the MEADOW, there I can HEAR you! ...WHAT?"
+	person swimmer-m#mouth @30,15, faces right
+		"Out there it is cold as ICE. I am a swimmer. I am looking at it from HERE."
+	item TM Earthquake @item-tr10
+	item TM Leech Life @item-tr18
+	item Nugget#big @item-big-nugget
+	hidden Nugget#bone @item-rare-bone
+	standing HYDREIGON#strong-hydreigon @strong-hydreigon
+		"Three mouths. The cave is not as loud as they are."
+		fight
+	standing TYRANITAR#strong-tyranitar @strong-tyranitar
+		"It has bitten off a piece of the mountain. It is chewing."
+		fight
+	standing KABUTOPS#at-25-29 @25,29
+		"It hones its blades on the river bed. It is an old sound."
+		fight
+	standing OMASTAR#at-25-48 @25,48
+		"It cannot open its shell any further. It is so heavy that it has got time."
+		fight
+	standing LUCARIO#strong-lucario @strong-lucario
+		"It has its eyes shut and knows how many you are."
+		fight
+	standing GOLBAT#strong-golbat @strong-golbat
+		"It is flying against the noise, for training."
+		fight
+	standing ZUBAT#strong-zubat @strong-zubat
+		"It shrieks. In here nobody notices."
+		fight
+	item Rare Candy @4,43
+	hidden Soft Sand @4,18
+	hidden Stardust @34,49
+	wild floor: ZUBAT 41, CARBINK 24, PILOSWINE 20, GLASLUG 8, DEINO 5, RIOLU 5, LARVITAR 5, LUCARIO 1, GOLBAT 1, AUDINO 1, HYDREIGON 1, OMASTAR 1, TYRANITAR 1, KABUTOPS 1
+	wild water: BARBOACH 22, BASCULIN 22, MAGIKARP 22, OMANYTE 11, KABUTO 11, VANILLISH 10, CORIBALIS 8, FEEBAS 1
+
 	room North   ground LAYOUT_GALAR_ROARING_SEA_CAVES_NORTH
 		door @sea-mouth -> Frigid Sea@north-caves-mouth
+		person LADY old_woman#wreath @wreath-lady, faces down
+			before cuff given: "I make WREATHS. Out of yellow twigs. But first somebody has to have a CUFF, that is how it is done. ROSALIND, on her island in the WORKOUT SEA. Greetings from her sister."
+			before twig slope and twig lair and twig bed and twig lake: "You have got a CUFF from my sister! Good. For a WREATH I need four thick twigs from HERE. Two from SLIPPERY SLOPE, one from the GIANT'S BED, one from the big lake."
+			before wreath given: "Four! And with the frost still on them! Hold your head... no, not YOURS. Over, under, round. There. A WREATH. Put it on a SLOWPOKE. Then ask it something DIFFICULT." ; give Galarica Wreath ; set wreath given
+			then: "Did it ANSWER? They do not all answer. Some are only waiting for a better question."
+		item TM Dazzling Gleam @item-tr92
+		wild floor: ZUBAT 41, CARBINK 24, PILOSWINE 20, GLASLUG 8, DEINO 5, RIOLU 5, LARVITAR 5, LUCARIO 1, GOLBAT 1, AUDINO 1, HYDREIGON 1, OMASTAR 1, TYRANITAR 1, KABUTOPS 1
+		wild water: BARBOACH 22, BASCULIN 22, MAGIKARP 22, OMANYTE 11, KABUTO 11, VANILLISH 10, CORIBALIS 8, FEEBAS 1

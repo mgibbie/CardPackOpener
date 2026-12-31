@@ -1,4 +1,39 @@
+# A big tree, a small dog, and a great many footprints.
 place Frostpoint Field East Way   kind route, ground LAYOUT_GALAR_FROSTPOINT_FIELD_EAST_WAY, section FROSTPOINT FIELD
 	west -> Freezington, offset -4
 	south -> Frostpoint Field, offset -58
 
+	person SONIA sonia#prints @20,24, faces right, here if king awake and not footprints asked
+		"One hundred and four, one hundred and... YAMPER! NOT through the MIDDLE!"
+	person YAMPER YAMPER#prints @19,25, faces right, here if king awake
+		cry YAMPER ; "He is standing in the evidence."
+	scene Three sorts of prints   once, talk to SONIA#prints, if king awake and not footprints asked
+		SONIA "{player}! Good that you are here! HOP is looking after the lab. That is why I ring there every ten minutes."
+		SONIA "Look. Three sorts. Round ones as heavy as iron. Deep ones that split the stone. And quite light ones with grass growing in them. In the SNOW!"
+		SONIA "Three big beasts, and they are never together. Like people who have fallen out. Or who are looking for somebody."
+		SONIA "The light ones go to the great meadow. The heavy ones out to the sea in the east. The deep ones to a cave by the lake. If you come by there: look and see WHO it is!"
+		SONIA "They will test you, I should think. Beasts like that do. I shall stay here and count on."
+		set footprints asked
+		black
+		SONIA vanishes
+		light
+	person SONIA sonia#count @21,25, faces up, from footprints asked
+		if cobalion met and terrakion met and virizion met and keldeo met and not prints paid: "FOUR! There were FOUR! They had lost the LITTLE one! And you cooked for him! Oh, that is the best chapter of all!" "Here. It was meant for my research. But what am I to RESEARCH with it? You are the one who meets them." ; give Master Ball ; set prints paid
+		if prints paid: "I am calling the chapter: THE FOURTH AT TABLE. MAGNOLIA cried. She said it was the ONIONS."
+		if cobalion met and terrakion met and virizion met: "All THREE! And they all ran off south, to the big lake? Then they are looking for somebody THERE. Somebody hungry? HOP says there is a cooking pot on the islet."
+		then: "Two hundred and eleven. One in the great meadow, one at the sea, one in the cave by the lake. Whoever comes there first, ring me!"
+	person hiker#fence @12,17, faces right
+		"I am the one who found the tracks. I would like that to be in the BOOK. With my NAME. It is ROGER."
+	hidden X Special#glasses @hidden-wise-glasses
+	standing ABSOL#strong-absol @strong-absol
+		"It is sitting under the tree and is waiting for something to happen to YOU."
+		fight
+	standing NIDOKING#strong-nidoking @strong-nidoking
+		"It has laid its tail across the way. It is a toll."
+		fight
+	standing HATTERENE#strong-hatterene @strong-hatterene
+		"Quiet. QUIET. She has laid a hand on your thoughts."
+		fight
+	use den(@den-1, frostpointfieldeastway-1, MIMIKYU, MIMIKYU)
+	use den(@den-2, frostpointfieldeastway-2, FROSLASS, FROSLASS)
+	wild grass: ABOMASNOW 24, MIME_JR 12, SNOVER 12, SMOOCHUM 12, AMAURA 5, DUBWOOL 5, JYNX 5, SWABLU 5, WOOLOO 4, VANILLITE 2, CRYOGONAL 2, VANILLISH 2, MAGBY 2, HATENNA 2, HATTREM 2, AUDINO 1, MAGMAR 1, SKWOVET 1
