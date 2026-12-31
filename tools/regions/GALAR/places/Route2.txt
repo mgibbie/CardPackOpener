@@ -55,6 +55,8 @@ place Route 2   kind route, ground LAYOUT_GALAR_ROUTE2, section ROUTE 2
 		person HOP hop#lake @hop, faces up, here if wood seen and not trains open
 			"LEE has PAPER with him! And a PEN!"
 		scene Two letters and two stars grookey   once, talk to MAGNOLIA#lake, if wood seen and not trains open and grookey chosen
+			you walk to @10,6
+			HOP walks to @11,7
 			MAGNOLIA "LEON has told me about the wolf. No blow touched it. Not even one of yours."
 			MAGNOLIA "Write that down for me: the first strange thing. You see, you are already useful."
 			MAGNOLIA "Now the second. DYNAMAX happens only in certain places. There something streams out of the ground. We build our stadiums on top, and sell sausages there."
@@ -85,6 +87,8 @@ place Route 2   kind route, ground LAYOUT_GALAR_ROUTE2, section ROUTE 2
 			MAGNOLIA vanishes
 			light
 		scene Two letters and two stars scorbunny   once, talk to MAGNOLIA#lake, if wood seen and not trains open and scorbunny chosen
+			you walk to @10,6
+			HOP walks to @11,7
 			MAGNOLIA "LEON has told me about the wolf. No blow touched it. Not even one of yours."
 			MAGNOLIA "Write that down for me: the first strange thing. You see, you are already useful."
 			MAGNOLIA "Now the second. DYNAMAX happens only in certain places. There something streams out of the ground. We build our stadiums on top, and sell sausages there."
@@ -115,6 +119,8 @@ place Route 2   kind route, ground LAYOUT_GALAR_ROUTE2, section ROUTE 2
 			MAGNOLIA vanishes
 			light
 		scene Two letters and two stars sobble   once, talk to MAGNOLIA#lake, if wood seen and not trains open and sobble chosen
+			you walk to @10,6
+			HOP walks to @11,7
 			MAGNOLIA "LEON has told me about the wolf. No blow touched it. Not even one of yours."
 			MAGNOLIA "Write that down for me: the first strange thing. You see, you are already useful."
 			MAGNOLIA "Now the second. DYNAMAX happens only in certain places. There something streams out of the ground. We build our stadiums on top, and sell sausages there."

@@ -18,5 +18,5 @@ place Iron Ruins   kind building, ground LAYOUT_GALAR_IRON_RUINS, section IRON R
 		"Something is lying on the floor that was not there before."
 		give Metal Coat
 		give TM Iron Head
-		"Far up N, in the snow, something cracks like a lake in winter. ONE WAKES THE NEXT."
+		"Far up north, in the snow, something cracks like a lake in winter. ONE WAKES THE NEXT."
 		set iron still

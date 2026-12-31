@@ -135,11 +135,9 @@ place Wyndon Stadium   kind building, ground LAYOUT_GALAR_WYNDON_STADIUM, sectio
 			light
 		trainer NESSA nessa#cup @21,13, faces up, here if bede heard and not sky red
 			GOLISOPOD, PELIPPER, BARRASKEWDA, SEAKING, DREDNAW
-			meet "You fetched me from the lighthouse then, remember? You were so SMALL! And now: the first round of the finals! I shall not go easy on you. I have never been more PROUD of anybody I wanted to drown!"
+			meet "First me, then BEA. You fetched me from the lighthouse then, remember? You were so SMALL! And now: the first round of the finals! I shall not go easy on you. I have never been more PROUD of anybody I wanted to drown!"
 			beaten "The tide has gone out. HA! What a CATCH you are!"
 			talk "I am sitting beside MILO now. He is crying already. Nothing has HAPPENED yet."
-		person BEA bea#wait @17,13, faces up, here if bede heard and not NESSA#cup beaten and not sky red
-			"First NESSA. Then me. Order is training."
 		trainer BEA bea#cup @17,14, faces up, here if NESSA#cup beaten and not sky red
 			HAWLUCHA, GRAPPLOCT, SIRFETCHD, FALINKS, MACHAMP
 			meet "Second round. My parents are sitting in the first row. Today I shall not look over there. Today I look at YOU."

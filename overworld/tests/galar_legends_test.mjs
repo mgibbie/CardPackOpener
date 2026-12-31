@@ -96,6 +96,15 @@ for (const [s, at] of Object.entries(AT)) {
 	galar([EV('ICE_STILL')]); A(label().some(l => l === 'LEGENDS OF GALAR — 0/7') && label().some(l => /Yellow plates/.test(l)) && !label().some(l => /horse/.test(l)), 'the log counts them, and names only those whose way is open', label());
 	galar([EV('ICE_STILL'), ...fromRing('regieleki')], { caught: ['regieleki'] }); A(label().some(l => l === 'LEGENDS OF GALAR — 1/7') && !label().some(l => /Yellow plates/.test(l)), '...and one that you have is counted, not looked for', label());
 }
+// ===== 6: the NEXT line after the League =====
+{
+	const { EXTRA_REGIONS } = await import('../regions_extra.js'), row = EXTRA_REGIONS.find(r => r.region === 'GALAR'), next = () => Postgame.postgameObjective();
+	A(row.last.every(e => SET.has(e.until) && e.text.length < 170), 'every errand after the League waits for a flag that a script sets', row.last.filter(e => !SET.has(e.until) || e.text.length >= 170).map(e => e.until));
+	Story.setFlag('beat_red'); galar([EV('GALAR_CHAMPION')]); await visit(AT.zarude); const before = next(); Badges.crown('GALAR');
+	A(!row.last.some(e => e.text === before) && next() === row.last[0].text, "GALAR's Champion is told, while in GALAR, what its story still holds", [before, next()]);
+	Story.setFlag(row.last[0].until); A(next() === row.last[1].text, '...one thing after the other', next());
+	for (const e of row.last) Story.setFlag(e.until); A(!row.last.some(e => e.text === next()), '...until all of it is done', next());
+}
 A(!odd.length, 'nothing went wrong on the way', odd.slice(0, 4));
 console.log(`galar_legends: ${count.pass} passed, ${count.fail} failed`);
 process.exit(count.fail ? 1 : 0);

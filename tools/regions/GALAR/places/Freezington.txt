@@ -43,7 +43,7 @@ place Freezington   kind town, ground LAYOUT_GALAR_FREEZINGTON, section FREEZING
 			gone: "He sinks down in the snow and laughs. It is a very small, very old laugh."
 			ran: PEONY "Fie! Thou fleest from one who weighs less than a cabbage? Come again when thou hast slept." ; black ; PEONY vanishes ; CALYREX vanishes ; light ; end for now
 		PEONY "Good. Very good. Then listen. We had a STEED. We know not which. That, too, is forgotten. Ask the people. Look in their books."
-		PEONY "And bring us to the old plots in the great meadow, S of here. There we wish to wait."
+		PEONY "And bring us to the old plots in the great meadow, south of here. There we wish to wait."
 		black
 		CALYREX vanishes
 		light
@@ -74,7 +74,7 @@ place Freezington   kind town, ground LAYOUT_GALAR_FREEZINGTON, section FREEZING
 		HORSE vanishes
 		light
 		MAYOR enters from north to @29,27
-		MAYOR "It ran N! Through the old ICE in the TUNNEL! I heard it break as far as HERE!"
+		MAYOR "It ran NORTH! Through the old ICE in the TUNNEL! I heard it break as far as HERE!"
 		MAYOR "And there, a tuft of its mane. In my book there is a drawing. REINS, woven out of horsehair and a shining petal. Such a flower stands on my window sill. My wife waters it. NOBODY knows why."
 		black
 		"He weaves. His fingers do it by themselves, he says. He has never learnt it."
@@ -93,7 +93,7 @@ place Freezington   kind town, ground LAYOUT_GALAR_FREEZINGTON, section FREEZING
 		HORSE vanishes
 		light
 		MAYOR enters from north to @29,27
-		MAYOR "It ran N! Through the old ICE in the TUNNEL! I heard it break as far as HERE!"
+		MAYOR "It ran NORTH! Through the old ICE in the TUNNEL! I heard it break as far as HERE!"
 		MAYOR "And there, a tuft of its mane. In my book there is a drawing. REINS, woven out of horsehair and a shining petal. Such a flower stands on my window sill. My wife waters it. NOBODY knows why."
 		black
 		"He weaves. His fingers do it by themselves, he says. He has never learnt it."
@@ -159,7 +159,7 @@ place Freezington   kind town, ground LAYOUT_GALAR_FREEZINGTON, section FREEZING
 		person PEONY peony#home2 @peony, faces left, here if lair tried and clues given and not light swallowed
 			before crown carried: "FIRST the king, CHIEF! And if you see a decent PILLOW anywhere: buy it! This one there is no good!"
 			before king rides: "I have such a funny DREAM lately! I am very SMALL in it and very POLITE!"
-			before giant asleep: "SECOND: the GIANTS! Four temples! The first is in the GIANT'S BED, in the SE! It says on the note: ONE WAKES THE NEXT!"
+			before giant asleep: "SECOND: the GIANTS! Four temples! The first is in the GIANT'S BED, in the south-east! It says on the note: ONE WAKES THE NEXT!"
 			before icebird done and runbird done and darkbird done: "THIRD: the TREE! South, by the big LAKE! Three birds! And if they fly off: AFTER them! One loves the snow, one runs round the WILD AREA, one circles over that ISLE!"
 			before doormat note: "ALL THREE! CHIEF! I have no more clues! I have looked EVERYWHERE! Even under the... no, not under the DOORMAT. Who looks under a DOORMAT?"
 			then: "She wrote me a NOTE! With an EXPEDITION in it! CHIEF! To the LAIR! I am only putting my BOOTS on!"

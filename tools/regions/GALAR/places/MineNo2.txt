@@ -6,6 +6,7 @@ place Mine No. 2   kind cave, ground LAYOUT_GALAR_MINE_NO2, section GALAR MINE N
 	person BEDE bede#mine2 @bede, faces up, here if not mine cleared and not bede drops
 		"Nothing. Not one. All this glitter, and it is only STONES."
 	scene BEDE among the crystals   once, step on @35,17..@40,17, if not mine cleared and not bede drops
+		you walk to @38,16
 		BEDE "You. Of course. Wherever I look for WISHING STARS there is already somebody standing in the light."
 		BEDE "Do you know how many I have found? Fifty-one. For the CHAIRMAN. He said WELL DONE, BEDE. He said it to his telephone, but he meant me."
 		battle BEDE#mine2 (SOLOSIS, GOTHITA, PONYTA_GALAR, HATENNA)

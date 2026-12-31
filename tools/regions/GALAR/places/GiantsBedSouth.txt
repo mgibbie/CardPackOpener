@@ -29,7 +29,7 @@ place Giant's Bed South   kind route, ground LAYOUT_GALAR_GIANTS_BED_SOUTH, sect
 		"It is brushing the sky with its wings."
 		fight
 	standing ABSOL#strong-absol @strong-absol
-		"It says nothing. It only looks S, for a long time."
+		"It says nothing. It only looks south, for a long time."
 		fight
 	standing CLEFABLE#strong-clefable @strong-clefable
 		"It has looked for somewhere without people. Now you are here."

@@ -71,9 +71,9 @@ place Stow-on-Side Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOB
 				beaten "...boo. ...I mean: thank you."
 
 		# ---- the fourth giant
-		person HOP hop#giant @13,17, faces up, here if lab raided and not stow calm
+		person HOP hop#giant @14,14, faces up, here if lab raided and not stow calm
 			"SHE is holding it. With her HANDS. Do you SEE that?"
-		person BEA bea#giant @19,17, faces up, here if lab raided and not stow calm
+		person BEA bea#giant @18,14, faces up, here if lab raided and not stow calm
 			"It is strong. I am enjoying this. That is wrong. I shall think about it later."
 		person CONKELDURR CONKELDURR#giant @giant-raid, faces down, here if lab raided and not stow calm
 			"Two pillars of concrete, each as thick as a bus. It is leaning on them and breathing hard."

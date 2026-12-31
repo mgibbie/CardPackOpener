@@ -16,7 +16,7 @@ place Slumbering Weald   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD, secti
 		light
 	scene The wolf in the fog   once, step on @25,12..@30,12, if fog entered and not wood seen
 		black
-		HOP appears at @28,13
+		HOP appears at @29,13
 		light
 		HOP "{player}! There! There is something white! ...No. That is too big for a WOOLOO."
 		ZACIAN appears at @wolf-in-the-fog

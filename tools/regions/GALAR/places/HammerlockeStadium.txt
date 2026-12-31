@@ -45,9 +45,9 @@ place Hammerlocke Stadium   kind building, ground LAYOUT_GALAR_HAMMERLOCKE_STADI
 				beaten "CLICK. I need a bigger wall."
 
 		# ---- the last giant
-		person HOP hop#giant @13,17, faces up, here if circhester calm and not hammerlocke calm
+		person HOP hop#giant @14,14, faces up, here if circhester calm and not hammerlocke calm
 			"This is where it all began. And look what they have put here!"
-		person RAIHAN raihan#giant @19,17, faces up, here if circhester calm and not hammerlocke calm
+		person RAIHAN raihan#giant @18,14, faces up, here if circhester calm and not hammerlocke calm
 			"I have not photographed it. For once. It would not be right."
 		person HAXORUS HAXORUS#giant @giant-duraludon, faces down, here if circhester calm and not hammerlocke calm
 			"The axes on its jaw are as long as boats. It holds its head at an angle, as if something were ringing in its ears."

@@ -112,9 +112,9 @@ place Motostoke Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 			rematch daily, team TORKOAL, NINETALES, ARCANINE, SALAZZLE, CENTISKORCH
 				ask "I have changed one thing in my training. Would you like to know what?"
 				beaten "Then I shall change one thing more."
-		person HOP hop#giant @8,11, faces right, here if season open and hulbury calm and not motostoke calm
+		person HOP hop#giant @14,14, faces up, here if season open and hulbury calm and not motostoke calm
 			"It is HOT in here!"
-		person KABU kabu#giant @9,14, faces up, here if hulbury calm and not motostoke calm
+		person KABU kabu#giant @18,14, faces up, here if season open and hulbury calm and not motostoke calm
 			"Quietly. It hears with its feet."
 		person TORKOAL TORKOAL#giant @giant-centiskorch, faces left, here if hulbury calm and not motostoke calm
 			"A hill of iron, with a fire in it. It does not see you."

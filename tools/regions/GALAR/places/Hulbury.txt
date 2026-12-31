@@ -193,9 +193,9 @@ place Hulbury   kind town, ground LAYOUT_GALAR_HULBURY, section HULBURY
 	room Captain's Table   ground LAYOUT_GALAR_HULBURY_CAPTAINS_TABLE
 		person ROSE rose#table @rose, faces right, here if WATER BADGE and not rose dinner
 			"Sit, sit! The chairs are free. The fish is not, but I am paying."
-		person OLEANA oleana#table @2,6, faces up, here if WATER BADGE and not rose dinner
+		person OLEANA oleana#table @2,5, faces up, here if WATER BADGE and not rose dinner
 			"The CHAIRMAN eats at half past. It is twenty-nine minutes past."
-		person SONIA sonia#table @6,6, faces up, here if WATER BADGE and not rose dinner
+		person SONIA sonia#table @6,5, faces up, here if WATER BADGE and not rose dinner
 			"I have never been anywhere with THREE forks. Which one is for the bread?"
 		scene Dinner with the chairman   once, talk to ROSE#table, if WATER BADGE and not rose dinner
 			ROSE "The WATER BADGE! I had the radio on! NESSA was furious and polite at the same time. That is class!"

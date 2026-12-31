@@ -227,6 +227,25 @@ say(ctx.trainers.length > 200 && ctx.trainers.every(t => t.level == null), `no l
 	say(r.entries > 2500 && !r.faults.length, `whoever closes the page at a box loses nothing and gets nothing twice (${r.ways} ways through ${r.entries} scripts)`, r.faults);
 }
 
+// ---------- nobody who stays stands in the only lane: no strong one you may run from, no den, no ordinary person ----------
+// (a strong MIMIKYU stood in the one square between FREEZINGTON and the south of the TUNDRA, 2026-12-31: whoever ran from it was shut in)
+{
+	const inLane = [], AWAY = [[1, 0], [-1, 0], [0, 1], [0, -1]]; let n = 0;
+	for (const u of ctx.units) {
+		for (const o of u.map.object_events || []) {
+			if (!/_STRONG_/.test(o.local_id || '') && !(o.flag === '0' && !/WANDER|WALK/.test(o.movement_type))) continue; n++;
+			const g = u.ground, level = (a, b) => { const [p, q] = [g.height(...a), g.height(...b)]; return p === q || !p || !q || p === 15 || q === 15; };
+			const round = ([x, y]) => AWAY.map(([a, b]) => [x + a, y + b]).filter(t => (t[0] !== o.x || t[1] !== o.y) && g.open(...t) && level([x, y], t));
+			const field = from => { const seen = new Set([k(...from)]), list = [from]; for (const t of list) for (const q of round(t)) if (!seen.has(k(...q))) { seen.add(k(...q)); list.push(q); } return seen; };
+			const sides = []; for (const t of round([o.x, o.y])) if (!sides.some(f => f.has(k(...t)))) sides.push(field(t));
+			if (sides.filter(f => f.size > 40).length > 1) inLane.push(`${u.path}: ${o.local_id} (${o.x},${o.y}) between ${sides.map(f => f.size).join(' and ')} squares`);
+		}
+	}
+	say(n > 1000 && !inLane.length, `none of the ${n} who stay where they are stands in the only lane of a map`, inLane);
+	const told = (ROW.last || []).map(e => steps.findIndex(s => s.flag === e.until));
+	say(told.length === 30 && told.every((i, j) => i < 0 || !told.slice(0, j).some(q => q > i)) && told.filter(i => i >= 0).length >= 28, 'after the League the NEXT line follows the steps of the story in their order', ROW.last?.filter((e, j) => told[j] < 0).map(e => e.until));
+}
+
 // ---------- the wild lists ----------
 {
 	const wild = Object.entries(built.rows['data/encounters.json']).filter(([m]) => m.startsWith('MAP_GALAR_')), rows = wild.flatMap(([m, t]) => Object.entries(t).flatMap(([kind, g]) => (g.slots || []).map(s => ({ m, kind, ...s }))));

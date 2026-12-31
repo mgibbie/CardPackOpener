@@ -97,9 +97,9 @@ place Circhester Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY
 				beaten "You have grown again. I shall knit it a size bigger."
 
 		# ---- the fifth giant
-		person HOP hop#giant @hop, faces up, here if ballonlea calm and not circhester calm
+		person HOP hop#giant @14,14, faces up, here if ballonlea calm and not circhester calm
 			"TWO of them had to hold on! The whole FAMILY! And it is still not ENOUGH!"
-		person GORDIE gordie#giant @19,17, faces up, here if ballonlea calm and not circhester calm
+		person GORDIE gordie#giant @18,14, faces up, here if ballonlea calm and not circhester calm
 			"MUM is outside with the audience. She is handing out BLANKETS. In the middle of a DISASTER."
 		person GIGALITH GIGALITH#giant @giant-gigalith, faces down, here if ballonlea calm and not circhester calm
 			"The red crystals glow like oven doors. The snow never even gets as far as it."

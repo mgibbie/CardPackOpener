@@ -129,8 +129,8 @@ place Max Lair   kind building, ground LAYOUT_GALAR_MAX_LAIR, section MAX LAIR, 
 		person NECROZMA NECROZMA#light @11,9, faces down, here if tear one and tear two and tear three and tear four and tear five and not light swallowed
 			"Something black, made of splinters. All the light in the hall runs towards it and does not come back."
 		scene The light is swallowed   once, talk to NECROZMA#light, if tear one and tear two and tear three and tear four and tear five and not light swallowed
-			PEONY enters from south to @10,12
-			PEONIA enters from south to @12,12
+			PEONY enters from south to @10,11
+			PEONIA enters from south to @12,11
 			PEONIA "THAT was knocking! The whole TIME! It is HUNGRY, dad. It is eating the LIGHT!"
 			PEONY "Then it can have MINE! I SHINE! CHIEF! We are holding the lamps! YOU do the rest!"
 			cry NECROZMA

@@ -97,7 +97,7 @@ place Postwick   kind town, ground LAYOUT_GALAR_POSTWICK, section POSTWICK
 		"I am counting WOOLOO. I always wake up before the end."
 	person woman_1#wall @39,23, faces left
 		"This wall has no mortar. It stands because every stone leans on another. My husband says it is a picture of our marriage."
-	person man#dog @32,29, faces left
+	person man#dog @34,28, faces left
 		"Somebody has shorn that WOOLOO on one side only. It was me. It ran off."
 	person lass#lane @10,13, faces down
 		before sonia professor: "SONIA used to come up here every day when LEON was small. They battled until it got dark. And then by torchlight."

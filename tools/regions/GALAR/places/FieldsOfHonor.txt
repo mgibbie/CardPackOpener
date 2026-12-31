@@ -21,7 +21,7 @@ place Fields of Honor   kind route, ground LAYOUT_GALAR_FIELDS_OF_HONOR, section
 		before crown pass: "MUSTARD was CHAMPION for eighteen years. He never talks about it. He talks about video games."
 		then: "He took his jacket off for you? He has not done that since LEON was as tall as this bench."
 	person man#berries @31,34, faces right
-		daily: "Berries from the W coast! Take a handful, they do not keep in this sun." ; give one of Oran Berry, Cheri Berry, Chesto Berry, Pecha Berry, Sitrus Berry
+		daily: "Berries from the west coast! Take a handful, they do not keep in this sun." ; give one of Oran Berry, Cheri Berry, Chesto Berry, Pecha Berry, Sitrus Berry
 		then: "Tomorrow there will be more. They grow faster than I can pick."
 	item Lum Berry#apple @item-fancy-apple
 	item Energy Root @item-energy-root

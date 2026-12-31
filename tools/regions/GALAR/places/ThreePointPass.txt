@@ -5,7 +5,7 @@ place Three-Point Pass   kind route, ground LAYOUT_GALAR_THREE_POINT_PASS, secti
 	door @split-decision-ruins-door -> Split-Decision Ruins@mat
 
 	sign @riddle "THREE HAVE GOT UP. NOW LET THE FOURTH BE CHOSEN." "YELLOW IS HASTE. RED IS HUNGER. NEITHER OF THEM IS PATIENT."
-	person hiker#arch @28,23, faces up
+	person hiker#arch @29,22, faces down
 		"I walk through all three arches. In the first I wish for something, in the second I regret it, in the third I have forgotten what it was."
 	item TM Thunder @item-tr09-thunder
 	item TM Outrage @item-tr24-outrage
