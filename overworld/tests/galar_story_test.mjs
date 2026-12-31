@@ -133,9 +133,9 @@ function leaks(at, i) {
 	for (const b of s.beyond) if (!FEAST.has(b) && at.at(spot(b))) out.push(`${b} is reached: ${at.road(spot(b).u)}`);
 	return out;
 }
-// (the ticket clerk of WEDGEHURST and the guard of the north platform in HAMMERLOCKE ask for the event themselves; KABU is not in his
-// stadium before he has been fetched)
-const LIFTS = new Set(['letters', 'raihan', 'mine2']), caught = [], shutAt = [], twice = [];
+// locked twice: who sells the ticket or runs the monorail asks for the event himself, KABU is not in his stadium before he has been fetched,
+// and somebody stands in the door besides the one who turns you back (PEONIA, the lair's scientist)
+const LIFTS = new Set(['letters', 'raihan', 'mine2', 'semis', 'hop', 'mustard2', 'peony', 'birds']), caught = [], shutAt = [], twice = [];
 if (PART !== 'rest') {
 if (!ALL) console.log(`only steps ${FROM} to ${TO} are looked at closely`);
 for (let i = 0; i < steps.length; i++) {
@@ -174,7 +174,7 @@ for (let i = 0; i < steps.length; i++) {
 }
 w.moves = moves(steps.length); w.rounds();
 if (PART !== 'after') say(!shutAt.length && (!ALL || caught.length >= 28), `each of the ${caught.length} chokes, opened by hand, is caught`, shutAt);
-if (PART !== 'after') say(twice.length <= 8, `${twice.length} more are locked twice, at the tile and at the boat or lift itself: ${twice.join(', ')}`);
+if (PART !== 'after') say(twice.length <= 15, `${twice.length} more are locked twice, at the tile and at the boat or lift itself: ${twice.join(', ')}`);
 // and after each step its road is open: judged at the end of the next step's walk would be too kind, so step by step again below
 if (ALL) {
 	const v = new Walker(ctx); v.come(ctx.arriveUnit, ...ctx.region.arrive.at);
