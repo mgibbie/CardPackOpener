@@ -29,10 +29,10 @@
   {"what": "stove", "x": 11, "y": 1},
   {"what": "mirror", "x": 13, "y": 2},
   {"what": "small old tree", "x": 0, "y": 8},
-  {"what": "low table with papers", "x": 2, "y": 8},
+  {"what": "low table with papers", "x": 1, "y": 8},
   {"what": "barrel", "x": 14, "y": 4}
  ],
  "exits": [],
  "people": [],
- "marks": {"chest-rare-candy": [2, 7], "house-rules": [14, 2], "mirror": [13, 4], "photo-wall": [10, 2], "bed": [2, 4], "hearth": [8, 7], "table": [5, 8], "rotom-1": [10, 8], "rotom-2": [11, 8], "rotom-3": [12, 8], "rotom-4": [13, 8], "rotom-5": [14, 8]}
+ "marks": {"chest-rare-candy": [2, 7], "house-rules": [14, 2], "mirror": [13, 4], "photo-wall": [10, 2], "bed": [2, 4], "hearth": [8, 7], "table": [4, 8], "rotom-1": [10, 8], "rotom-2": [11, 8], "rotom-3": [12, 8], "rotom-4": [13, 8], "rotom-5": [14, 8]}
 }

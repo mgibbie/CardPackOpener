@@ -17,21 +17,24 @@
  "stamps": [
   {"what": "scratches low on the wall", "x": 0, "y": 1},
   {"what": "scratches low on the wall", "x": 1, "y": 1},
-  {"what": "scratches low on the wall", "x": 2, "y": 1},
-  {"what": "timber in the wall", "x": 3, "y": 0},
   {"what": "open window to the river", "x": 4, "y": 0},
   {"what": "window with folded paper", "x": 8, "y": 0},
   {"what": "sunken hearth", "x": 3, "y": 3},
   {"what": "cushion", "x": 2, "y": 4},
-  {"what": "cushion", "x": 4, "y": 6},
-  {"what": "sacks", "x": 0, "y": 3},
   {"what": "futon of the MEDICAL CORPS", "x": 10, "y": 3},
   {"what": "paper lamp", "x": 8, "y": 3},
-  {"what": "three jars", "x": 0, "y": 7},
   {"what": "low table with tea", "x": 8, "y": 6},
-  {"what": "mat", "x": 4, "y": 8, "name": "mat"}
+  {"what": "mat", "x": 4, "y": 8, "name": "mat"},
+  {"what": "scratches low on the wall", "x": 3, "y": 1},
+  {"what": "sacks", "x": 0, "y": 4},
+  {"what": "three jars", "x": 0, "y": 7},
+  {"what": "barrel", "x": 2, "y": 7},
+  {"what": "cushion", "x": 5, "y": 6},
+  {"what": "cushion", "x": 7, "y": 7},
+  {"what": "stool", "x": 10, "y": 8},
+  {"what": "timber in the wall", "x": 2, "y": 0}
  ],
  "exits": [],
  "people": [],
- "marks": {"scratches": [1, 2], "pichu-midnight": [2, 2], "sanqua": [6, 4], "beauregard": [6, 4], "ida": [6, 4], "river-window": [5, 2], "folded-paper": [9, 2]}
+ "marks": {"scratches": [1, 2], "pichu-midnight": [3, 2], "sanqua": [6, 4], "beauregard": [6, 4], "ida": [6, 4], "river-window": [5, 2], "folded-paper": [9, 2]}
 }

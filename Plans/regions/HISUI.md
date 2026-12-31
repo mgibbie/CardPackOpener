@@ -161,6 +161,8 @@ The PC draws `HisuiHorseshoePlains` and `HisuiGruelingGrove` first in its next w
 
 PC (only the PC writes here):
 - 2026-12-31: `tools/regions/HISUI/ground/kit/`: `batch.py`, `flood_part.mjs`, `crop.py`, `draw.py`, copied out of the PC's scratch folder.
+- 2026-12-31, after wave 1: `kit/neck.mjs`, which runs `ground/neck.mjs` and drops its one false alarm (a river beside a choke road, wanted open before BASCULEGION swims). **Use it instead of `ground/neck.mjs`**; that file is unchanged.
+- 2026-12-31, after wave 1: `kit/pockets.py` (floor nobody can reach, marks on solid tiles) and `kit/sheet.py` (one picture of a wave's maps from a list). What wave 1 taught stands in `LEARNED.md` in the hand-off.
 
 MAC (only the MAC writes here):
 - nothing yet
@@ -247,8 +249,9 @@ One heavy process at a time on a small machine. No browser is needed.
     python3 -B tools/mapkit region HISUI --so-far --dry --out $O/region --maps $O/maps --only <Names>   # borders and doors: FAIL 0; look at $O/region/seams
     python3 -B tools/mapkit region HISUI --so-far --out $O/region --maps $O/maps --only <Names>         # the same without --dry writes ground/layouts
     node $FLOOD HISUI --behaviours --overlay "$MAPKIT_OVERLAY"                                     # once, and whenever a set comes in for the first time
-    node tools/regions/HISUI/ground/neck.mjs <Names>                                              # "ok .. on foot" for each map and 0 faults
+    node tools/regions/HISUI/ground/kit/neck.mjs <Names>                                          # "ok .. on foot" for each map and 0 faults
     node $K/flood_part.mjs ; node $K/flood_part.mjs --finds                                       # all maps so far together: 0 faults, no NEVER
+    python3 -B $K/pockets.py <HisuiNames>                                                         # closed pockets and marks out of reach, above all in rooms
     python3 -B tools/regions/HISUI/ground/atlas_make.py --check                                   # the atlas is untouched
 
 Then a fresh agent that did not draw them judges and mends the maps of the wave; then all checks again. `$K/draw.py` is a small painter for plans (spans, pairs of trees); `beach.py` and `camp.py` in `$G/work/join/maps` made the two examples with it. Plain `flood.mjs HISUI` stops with ENOENT until every layout exists: no fault, the last wave runs it.

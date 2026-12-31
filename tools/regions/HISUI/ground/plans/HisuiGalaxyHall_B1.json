@@ -41,7 +41,12 @@
   {"what": "crates", "x": 14, "y": 7},
   {"what": "crates", "x": 20, "y": 12},
   {"what": "sacks", "x": 2, "y": 12},
-  {"what": "satchels on cellar", "x": 12, "y": 11}
+  {"what": "satchels on cellar", "x": 12, "y": 11},
+  {"what": "crates", "x": 8, "y": 4},
+  {"what": "crates", "x": 12, "y": 5},
+  {"what": "sacks", "x": 14, "y": 5},
+  {"what": "sacks", "x": 8, "y": 12},
+  {"what": "crates", "x": 6, "y": 12}
  ],
  "exits": [],
  "people": [

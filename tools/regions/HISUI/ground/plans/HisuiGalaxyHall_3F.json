@@ -14,7 +14,7 @@
   "...i..rrrrrrrrr..i....",
   "...j..rrrrrrrrr..j....",
   "...j..rrrrrrrrr..j....",
-  "........rrrrr.........",
+  "......rrrrrrrrr.......",
   "........rrrrr.........",
   "........rrrrr.........",
   "........rrrrr........."
@@ -30,8 +30,8 @@
   {"what": "the commander's desk on red carpet with a golden hem", "x": 8, "y": 7},
   {"what": "suit of armour", "x": 5, "y": 1},
   {"what": "shelf with scrolls", "x": 14, "y": 1},
-  {"what": "paper lamp", "x": 7, "y": 10},
-  {"what": "paper lamp", "x": 13, "y": 10},
+  {"what": "paper lamp", "x": 5, "y": 8},
+  {"what": "paper lamp", "x": 15, "y": 8},
   {"what": "table with cups", "x": 4, "y": 11},
   {"what": "cushion", "x": 4, "y": 13},
   {"what": "cushion", "x": 6, "y": 13},
@@ -39,12 +39,18 @@
   {"what": "small old tree", "x": 16, "y": 10},
   {"what": "small old tree", "x": 21, "y": 12},
   {"what": "small old tree", "x": 0, "y": 12},
-  {"what": "stool", "x": 17, "y": 12}
+  {"what": "stool", "x": 17, "y": 12},
+  {"what": "red curtain", "x": 18, "y": 0},
+  {"what": "red curtain", "x": 21, "y": 0},
+  {"what": "stool", "x": 0, "y": 6},
+  {"what": "small old tree", "x": 21, "y": 5},
+  {"what": "satchels", "x": 18, "y": 9},
+  {"what": "stool", "x": 2, "y": 8}
  ],
  "exits": [],
  "people": [
   {"x": 11, "y": 6, "who": "EXPERT_M", "faces": "down"},
   {"x": 7, "y": 12, "who": "MAN_3", "faces": "right"}
  ],
- "marks": {"kamado": [11, 6], "clerk": [7, 12], "armour": [6, 4], "before-the-desk": [10, 9], "window-to-the-mountain": [9, 3], "balcony": [19, 4], "scrolls": [15, 4]}
+ "marks": {"kamado": [11, 6], "clerk": [7, 12], "armour": [6, 4], "before-the-desk": [10, 10], "window-to-the-mountain": [9, 3], "balcony": [19, 4], "scrolls": [15, 4]}
 }

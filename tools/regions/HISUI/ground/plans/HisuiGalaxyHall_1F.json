@@ -48,8 +48,6 @@
   {"what": "small old tree", "x": 9, "y": 6},
   {"what": "table with cups", "x": 4, "y": 16},
   {"what": "stool", "x": 3, "y": 16},
-  {"what": "crates on brick", "x": 0, "y": 17},
-  {"what": "desk with a map on brick", "x": 0, "y": 13},
   {"what": "small old tree", "x": 9, "y": 17},
   {"what": "ward bed at the wall", "x": 24, "y": 2},
   {"what": "ward bed at the wall", "x": 27, "y": 2},
@@ -65,7 +63,15 @@
   {"what": "screen", "x": 29, "y": 14},
   {"what": "desk with papers", "x": 25, "y": 16},
   {"what": "small old tree", "x": 23, "y": 6},
-  {"what": "stool", "x": 30, "y": 16}
+  {"what": "stool", "x": 30, "y": 16},
+  {"what": "desk with a map on brick", "x": 2, "y": 11},
+  {"what": "stool", "x": 5, "y": 12},
+  {"what": "sacks on brick", "x": 0, "y": 15},
+  {"what": "crates on brick", "x": 0, "y": 17},
+  {"what": "table with cups", "x": 28, "y": 11},
+  {"what": "stool", "x": 27, "y": 12},
+  {"what": "stool", "x": 31, "y": 11},
+  {"what": "small old tree", "x": 33, "y": 17}
  ],
  "exits": [],
  "people": [
@@ -82,6 +88,6 @@
   {"x": 24, "y": 8, "who": "OLD_MAN_1", "faces": "right"},
   {"x": 3, "y": 17, "who": "MAN_1", "faces": "right"}
  ],
- "marks": {"cyllene": [18, 7], "kochika": [19, 9], "rei-or-akari": [13, 10], "bagin": [13, 3], "laventon": [6, 4], "pesselle": [26, 15], "anise": [29, 5], "cea": [28, 8], "fujie": [30, 9], "pana": [26, 5], "tomma": [24, 8], "survey-man": [3, 17], "abra": [16, 7], "request-board": [2, 4], "blackboard": [5, 4], "mai": [13, 18], "satchel-store": [12, 7], "ward-shelf": [33, 4], "hall-door": [16, 17]},
+ "marks": {"cyllene": [18, 7], "kochika": [19, 9], "rei-or-akari": [13, 10], "bagin": [13, 3], "laventon": [6, 4], "pesselle": [26, 15], "anise": [29, 5], "cea": [28, 8], "fujie": [30, 9], "pana": [26, 5], "tomma": [24, 8], "survey-man": [3, 17], "abra": [16, 7], "request-board": [2, 4], "blackboard": [5, 4], "satchel-store": [12, 7], "ward-shelf": [33, 4], "hall-door": [16, 17]},
  "like": "RustboroCity_DevonCorp_1F"
 }

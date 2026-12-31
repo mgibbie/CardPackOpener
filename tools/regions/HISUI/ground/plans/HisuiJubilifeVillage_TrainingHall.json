@@ -1,6 +1,6 @@
 {
  "name": "HisuiJubilifeVillage_TrainingHall",
- "about": "the hall of the training grounds: a white ring on polished boards, and wooden POK\u00e9MON along the wall that watch who steps into it",
+ "about": "the hall of the training grounds: a white ring on polished boards, and wooden POKéMON along the wall that watch who steps into it",
  "kind": "hall",
  "sheet": ["hoenn", "HisuiRooms", "Building"],
  "plan": [
@@ -22,17 +22,14 @@
  "stamps": [
   {"what": "white ring", "x": 6, "y": 5},
   {"what": "staffs on the wall", "x": 2, "y": 0},
-  {"what": "staffs on the wall", "x": 14, "y": 0},
   {"what": "paper window on planks", "x": 6, "y": 0},
-  {"what": "paper window on planks", "x": 12, "y": 0},
   {"what": "sashes of the SECURITY CORPS", "x": 9, "y": 0},
-  {"what": "poles in the corner", "x": 0, "y": 0},
   {"what": "poles in the corner", "x": 19, "y": 0},
-  {"what": "wooden POK\u00e9MON with ears", "x": 2, "y": 2},
-  {"what": "wooden POK\u00e9MON with ears", "x": 13, "y": 2},
-  {"what": "wooden POK\u00e9MON with a horn", "x": 5, "y": 2},
-  {"what": "wooden POK\u00e9MON with a horn", "x": 16, "y": 2},
-  {"what": "big wooden POK\u00e9MON", "x": 9, "y": 2},
+  {"what": "wooden POKéMON with ears", "x": 2, "y": 2},
+  {"what": "wooden POKéMON with ears", "x": 13, "y": 2},
+  {"what": "wooden POKéMON with a horn", "x": 5, "y": 2},
+  {"what": "wooden POKéMON with a horn", "x": 16, "y": 2},
+  {"what": "big wooden POKéMON", "x": 9, "y": 2},
   {"what": "low table with tea on straw mats with a green hem", "x": 1, "y": 7},
   {"what": "cushion on straw mats with a green hem", "x": 2, "y": 6},
   {"what": "cushion on straw mats with a green hem", "x": 1, "y": 9},
@@ -44,8 +41,14 @@
   {"what": "three jars", "x": 0, "y": 12},
   {"what": "small old tree", "x": 19, "y": 12},
   {"what": "paper lamp", "x": 7, "y": 12},
-  {"what": "paper lamp", "x": 12, "y": 12},
-  {"what": "mat", "x": 9, "y": 13, "name": "mat"}
+  {"what": "mat", "x": 9, "y": 13, "name": "mat"},
+  {"what": "staffs on the wall", "x": 12, "y": 0},
+  {"what": "paper window on planks", "x": 16, "y": 0},
+  {"what": "poles in the corner", "x": 18, "y": 0},
+  {"what": "shelf with bowls on planks", "x": 0, "y": 0},
+  {"what": "stool", "x": 13, "y": 12},
+  {"what": "stool", "x": 14, "y": 12},
+  {"what": "stool", "x": 15, "y": 12}
  ],
  "exits": [],
  "people": [

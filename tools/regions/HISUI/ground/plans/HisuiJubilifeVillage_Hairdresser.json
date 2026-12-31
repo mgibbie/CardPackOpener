@@ -17,15 +17,15 @@
  "stamps": [
   {"what": "tall mirror", "x": 5, "y": 0},
   {"what": "chair of the hairdresser", "x": 5, "y": 3},
-  {"what": "paper window", "x": 0, "y": 0},
-  {"what": "photographs", "x": 9, "y": 0},
-  {"what": "blue robe on a pole", "x": 9, "y": 3},
   {"what": "cushion on straw mats with a green hem", "x": 0, "y": 6},
   {"what": "cushion on straw mats with a green hem", "x": 1, "y": 7},
   {"what": "small old tree", "x": 0, "y": 3},
-  {"what": "paper lamp", "x": 10, "y": 6},
-  {"what": "stool", "x": 9, "y": 6},
-  {"what": "mat", "x": 5, "y": 8, "name": "mat"}
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"},
+  {"what": "photographs", "x": 0, "y": 0},
+  {"what": "shelf of cloth", "x": 9, "y": 0},
+  {"what": "barrel", "x": 10, "y": 4},
+  {"what": "robes in a row", "x": 8, "y": 7},
+  {"what": "paper lamp", "x": 3, "y": 5}
  ],
  "exits": [],
  "people": [

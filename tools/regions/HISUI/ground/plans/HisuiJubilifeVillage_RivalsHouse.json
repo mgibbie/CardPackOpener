@@ -17,16 +17,18 @@
  "stamps": [
   {"what": "map full of pins", "x": 4, "y": 0},
   {"what": "paper window", "x": 2, "y": 0},
-  {"what": "paper window", "x": 8, "y": 0},
   {"what": "chest of drawers", "x": 0, "y": 1},
   {"what": "low table with papers on straw mats with a green hem", "x": 4, "y": 4},
   {"what": "cushion on straw mats with a green hem", "x": 5, "y": 6},
-  {"what": "bedding put away", "x": 10, "y": 2},
-  {"what": "two boxes", "x": 10, "y": 3},
   {"what": "paper lamp", "x": 0, "y": 3},
   {"what": "chest", "x": 0, "y": 7},
   {"what": "small old tree", "x": 10, "y": 7},
-  {"what": "mat", "x": 5, "y": 8, "name": "mat"}
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"},
+  {"what": "shelf with bowls", "x": 8, "y": 0},
+  {"what": "bedding put away", "x": 10, "y": 2},
+  {"what": "two boxes", "x": 10, "y": 3},
+  {"what": "two boxes", "x": 9, "y": 3},
+  {"what": "low table with tea", "x": 8, "y": 5}
  ],
  "exits": [],
  "people": [

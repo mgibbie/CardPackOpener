@@ -22,7 +22,6 @@
   {"what": "paper window on planks", "x": 1, "y": 0},
   {"what": "paper window on planks", "x": 12, "y": 0},
   {"what": "logs", "x": 0, "y": 3},
-  {"what": "logs", "x": 2, "y": 3},
   {"what": "logs", "x": 0, "y": 5},
   {"what": "sacks", "x": 5, "y": 3},
   {"what": "anvil", "x": 9, "y": 3},
@@ -31,12 +30,14 @@
   {"what": "crates", "x": 13, "y": 3},
   {"what": "baskets of red and yellow fruit", "x": 13, "y": 5},
   {"what": "baskets of roots and nuts", "x": 13, "y": 6},
-  {"what": "sacks", "x": 0, "y": 9},
-  {"what": "crates", "x": 2, "y": 9},
   {"what": "cushion on straw mats with a green hem", "x": 12, "y": 9},
   {"what": "cushion on straw mats with a green hem", "x": 14, "y": 8},
   {"what": "barrel", "x": 10, "y": 8},
-  {"what": "mat", "x": 7, "y": 10, "name": "mat"}
+  {"what": "mat", "x": 7, "y": 10, "name": "mat"},
+  {"what": "sacks", "x": 0, "y": 9},
+  {"what": "barrel", "x": 3, "y": 6},
+  {"what": "logs", "x": 2, "y": 9},
+  {"what": "stool", "x": 2, "y": 4}
  ],
  "exits": [],
  "people": [

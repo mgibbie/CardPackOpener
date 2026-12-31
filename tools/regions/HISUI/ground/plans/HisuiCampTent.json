@@ -1,0 +1,30 @@
+{
+ "name": "HisuiCampTent",
+ "about": "inside a camp's white tent, the same at every camp of HISUI: two cots, the stores, and in the middle the supply clerk's chest with the ledger open on it",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiTents", "Building"],
+ "stamps": [
+  {"what": "tent corner W", "x": 0, "y": 0},
+  {"what": "tent corner E", "x": 7, "y": 0},
+  {"what": "wide mat", "x": 3, "y": 7, "name": "mat"},
+  {"what": "cot", "x": 1, "y": 3},
+  {"what": "cot, red", "x": 7, "y": 3},
+  {"what": "camp chest with ledger", "x": 4, "y": 2},
+  {"what": "small lantern", "x": 3, "y": 3},
+  {"what": "tent pole with ropes and hooks", "x": 2, "y": 1},
+  {"what": "sacks", "x": 1, "y": 5},
+  {"what": "crates", "x": 6, "y": 5},
+  {"what": "stool", "x": 5, "y": 4}
+ ],
+ "marks": {"rest": [2, 4], "boxes": [4, 4], "supply-clerk": [3, 4]},
+ "plan": [
+  "NCCCCCCCN",
+  "NCCCCCCCN",
+  "NeeeeeeeN",
+  "NeeeeeeeN",
+  "NeeeeeeeN",
+  "NeeeeeeeN",
+  "NeeeeeeeN",
+  "NNNNNNNNN"
+ ]
+}
