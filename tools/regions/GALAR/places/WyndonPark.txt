@@ -19,7 +19,7 @@ place Wyndon Park   kind city, ground LAYOUT_GALAR_WYNDON_PARK, section WYNDON
 		battle ERIC#two (MAWILE, EXCADRILL)
 			beaten "Three hiding places I had written down! THREE! This was the SECOND!"
 		set eric twice
-		PIERS "He's off! Over the bridge by the shops, to the hotel. He's just told us he's got one more. What a professional."
+		"Beyond the hedges the singing stops. PIERS calls across: He's off! Over the bridge by the shops, to the hotel! He's just told us he's got one more. What a professional."
 		black
 		ERIC vanishes
 		PIERS vanishes

@@ -9,7 +9,7 @@ place Forest of Focus   kind route, ground LAYOUT_GALAR_FOREST_OF_FOCUS, section
 	shut @choke-trial3-forest, back right, until kubfu given by SEN "White rope! Third trial!"
 	person ranger-f#stump @29,34, faces down
 		before petilil home: "Everybody gets lost here once. I have been getting lost here for six years. I am a RANGER."
-		then: "A LILLIGANT was dancing on the N side, with a little one. I stood there and forgot what I had been lost for."
+		then: "A LILLIGANT was dancing on the north side, with a little one. I stood there and forgot what I had been lost for."
 	person old_woman#mushroom @42,36, faces right
 		"I am looking for mushrooms. The AMOONGUSS are looking for me. We always miss one another by about a yard."
 	# ---- HOP and the lost PETILIL
@@ -25,7 +25,7 @@ place Forest of Focus   kind route, ground LAYOUT_GALAR_FOREST_OF_FOCUS, section
 		black
 		"Over the little bridges. Past the great roots. HOP does not say a word for eleven minutes. It nearly kills him."
 		light
-		"On the N side of the water somebody is standing between the ferns, turning round and round and calling."
+		"On the north side of the water somebody is standing between the ferns, turning round and round and calling."
 		cry LILLIGANT
 		"PETILIL runs. The last bit it does not walk, it RUNS."
 		HOP "...I have got something in my eye. It is moss."

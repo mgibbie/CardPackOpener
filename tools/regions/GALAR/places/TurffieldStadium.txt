@@ -128,9 +128,9 @@ place Turffield Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 				beaten "Bent right down to the ground! I shall be up again tomorrow!"
 
 		# ---- the first giant
-		person HOP hop#giant @14,16, faces up, here if heirs lost and not turffield calm
+		person HOP hop#giant @14,14, faces up, here if heirs lost and not turffield calm
 			"It is dancing. I believe it is dancing on the PITCH."
-		person PIERS piers#giant @piers, faces left, here if heirs lost and not turffield calm
+		person PIERS piers#giant @18,14, faces left, here if heirs lost and not turffield calm
 			"I was only here to sleep in the stands. It is quiet in the stands. It WAS."
 		person TSAREENA TSAREENA#giant @giant-eldegoss, faces down, here if heirs lost and not turffield calm
 			"As tall as the floodlights. It kicks the air, and the flags on the roof lie flat."

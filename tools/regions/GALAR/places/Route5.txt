@@ -41,6 +41,7 @@ place Route 5   kind route, ground LAYOUT_GALAR_ROUTE5, section ROUTE 5
 	person PEDAR old_man_2#bike @bike-man, faces down, here if not bike given
 		"Help! They are SINGING at me!"
 	scene TEAM YELL and the bicycle   once, step on @51,19..@51,23, if not bike given
+		you walk to @51,21
 		PEDAR "You there! These two want my bicycle! The only one of its kind! It has a ROTOM in it!"
 		LOUD "It is for MARNIE! So she can win FASTER!"
 		SHRILL "She does not even know she WANTS one! It is a SURPRISE!"

@@ -2,9 +2,9 @@
 place Tower Summit   kind building, ground LAYOUT_GALAR_TOWER_SUMMIT, section TOWER SUMMIT, music emerald_MUS_CAVE_OF_ORIGIN
 	door @lift -> Energy Plant@summit-lift
 
-	person LEON leon#summit @leon, faces right, here if rose lost and not plant cleared and not sky clear
+	person LEON leon#summit @15,18, faces right, here if rose lost and not plant cleared and not sky clear
 		"Stay BACK! It is not finished yet! It only looks... it only looks SMALL!"
-	person HOP hop#summit @hop, faces up, here if rose lost and not plant cleared and not sky clear
+	person HOP hop#summit @19,18, faces up, here if rose lost and not plant cleared and not sky clear
 		"LEE! ...{player}, I have the shield. My hands are shaking. It is WARM, {player}. The shield is getting warm."
 	person ETERNATUS ETERNATUS#core @eternatus, faces down, here if rose lost and not plant cleared and not sky clear
 		"Bones like burnt ropes, and in the ribs a red star that beats."
@@ -30,7 +30,7 @@ place Tower Summit   kind building, ground LAYOUT_GALAR_TOWER_SUMMIT, section TO
 		"You hold up a rusty piece of iron against the end of the world. For one breath nothing happens."
 		black
 		ZACIAN appears at @16,18
-		ZAMAZENTA appears at @16,20
+		ZAMAZENTA appears at @17,19
 		light
 		cry ZACIAN
 		cry ZAMAZENTA
@@ -65,9 +65,10 @@ place Tower Summit   kind building, ground LAYOUT_GALAR_TOWER_SUMMIT, section TO
 		"It has bitten off my HAIR, brother! MY HAIR!"
 	person ZACIAN ZACIAN#roof @18,15, faces down, here if sky clear and plant cleared and not roof calm
 		"It is standing there with bared teeth and does not know any more whom it is angry with. The scar over its eye glows."
-	person HOP hop#roof @16,20, faces up, here if sky clear and plant cleared and not roof calm
+	person HOP hop#roof @16,19, faces up, here if sky clear and plant cleared and not roof calm
 		"Slowly, {player}. No quick movements. It KNOWS us. It only has to remember."
 	scene The wolf on the roof   once, talk to HOP#roof, if sky clear and plant cleared and not roof calm
+		you walk to @17,18
 		HOP "HEY! You two with the hair! Get DOWN from there! That is not a CROWN you can put ON! That is somebody who is in PAIN!"
 		SORDWARD "We only wanted to be IMPORTANT!"
 		HOP "So did I! For YEARS! Then I stopped! It is GREAT!"

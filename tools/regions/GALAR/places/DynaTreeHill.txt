@@ -24,7 +24,7 @@ place Dyna Tree Hill   kind route, ground LAYOUT_GALAR_DYNA_TREE_HILL, section D
 		RUNBIRD vanishes
 		DARKBIRD vanishes
 		light
-		"One glides off N into the snow. One runs over the water, over the sea, away to the WILD AREA. One rises and flies off to the ISLE OF ARMOR."
+		"One glides off north into the snow. One runs over the water, over the sea, away to the WILD AREA. One rises and flies off to the ISLE OF ARMOR."
 		give Sitrus Berry
 		set tree fight
 	person hiker#tree @8,17, faces right

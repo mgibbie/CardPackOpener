@@ -20,7 +20,7 @@ place Master Dojo   kind building, ground LAYOUT_GALAR_MASTER_DOJO, section MAST
 		set dojo uniform
 		MUSTARD "Three trials, dearie! The first one is about being FAST. Somebody has eaten the other uniforms. Three SLOWPOKE. They ran off."
 		HONEY "They RAN. I saw it. I should not have believed it either."
-		MUSTARD "Over the N bridge, in the WETLANDS. Fetch my wife her washing!"
+		MUSTARD "Over the north bridge, in the WETLANDS. Fetch my wife her washing!"
 		HONEY walks to @4,5
 		black
 		MUSTARD vanishes
@@ -45,6 +45,7 @@ place Master Dojo   kind building, ground LAYOUT_GALAR_MASTER_DOJO, section MAST
 		before crown pass: "It has eaten up! The whole POT! And my husband is out at the back, standing quite still. He NEVER stands still. Go and see."
 		then: "Sit down. Eat. You are still too thin, CHAMPION or not."
 	scene The washing   once, talk to HONEY#hall, if slow one and slow two and slow three and not uniforms back
+		you walk to @9,6
 		HONEY "My uniforms! All three! A sleeve is missing, and that one has bite marks. But CLEAN!"
 		MUSTARD "First trial, done! You were faster than three SLOWPOKE. Do not laugh, dearie. Most are not."
 		HONEY "And because of that somebody gets to pick. They were both left at our door in one basket."
@@ -122,6 +123,7 @@ place Master Dojo   kind building, ground LAYOUT_GALAR_MASTER_DOJO, section MAST
 		person KLARA klara#court @rival, faces down, here if soup cooked and not kubfu given
 			"Hiii! The floor? What ABOUT the floor? The floor is totally NORMAL!"
 		scene The third trial   once, talk to KLARA#court, if soup cooked and not kubfu given
+			you walk to @15,11
 			MUSTARD "Third trial! You two, against each other! It is about what one does when one wants something VERY much."
 			KLARA "Oh, I want it MORE, sweetie! And I have been up since FOUR! With a SHOVEL!"
 			"Between your feet something purple glints in the sand. The whole court is full of little spikes."

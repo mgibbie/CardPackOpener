@@ -2,9 +2,10 @@
 place Honeycalm Island   kind route, ground LAYOUT_GALAR_HONEYCALM_ISLAND, section HONEYCALM ISLAND
 	south -> Honeycalm Sea, offset -16
 
-	person HOP hop#tree @22,27, faces up, here if petilil home and not honey found
+	person HOP hop#tree @22,28, faces up, here if petilil home and not honey found
 		"There it is! The TREE! Do you hear it? It is HUMMING! Come over here, but QUIETLY!"
 	scene The honey tree   once, talk to HOP#tree, if petilil home and not honey found
+		you walk to @23,28
 		HOP "SONIA would be in tears. That is MAX HONEY. She has only got it in a book. As a DRAWING."
 		HOP "One spoonful is enough. I put the spoon in like so, and... it is stuck. Why is it getting so DARK?"
 		shake

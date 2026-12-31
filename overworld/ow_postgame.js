@@ -69,6 +69,10 @@ export function postgameObjective() {
 	// then one you have begun, then the ones the S.S. ANNE would take you to. (The hunt goes on until you sail.)
 	const open = landsAhead(), here = world.current?.name || '';
 	const on = open.filter(begun).sort((a, b) => here.startsWith(b.stem) - here.startsWith(a.stem))[0];
+	if (on && here.startsWith(on.stem)) return landLine(on);
+	// (a region whose story goes on after its League tells you what is next while you are there)
+	const errand = EXTRA_REGIONS.find(r => r.last && here.startsWith(r.stem) && Badges.isChampion(r.region))?.last.find(e => !Story.getFlag(e.until));
+	if (errand) return errand.text;
 	if (on) return landLine(on);
 	if (open.length) {
 		const to = open.map(r => `${townOf(r)} in ${r.region}`);

@@ -5,8 +5,8 @@ place Route 10   kind route, ground LAYOUT_GALAR_ROUTE10, section ROUTE 10
 
 	sign @route-sign "ROUTE 10. WYNDON: OVER THE TOP."
 	sign @climb-sign "HALF WAY." "SOMEBODY HAS CROSSED IT OUT AND WRITTEN: NOT HALF."
-	scene The lights of Wyndon   once, step on @21,2..@23,2, if not wyndon reached
-		HOP enters from south to @22,3
+	scene The lights of Wyndon   once, step on @20,6..@23,6, if not wyndon reached
+		HOP enters from south to @22,7
 		HOP "WAIT! {player}! Wait for ME! ...Phew. DUBWOOL refused to go downhill. It wanted to ROLL."
 		HOP "LOOK. All those lights. That is it. That is where he stands on the grass with his silly cape and one finger in the air."
 		HOP "I used to fall asleep in front of the television with that picture on. And now I have wet socks and I am HERE."

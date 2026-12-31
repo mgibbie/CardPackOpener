@@ -18,5 +18,5 @@ place Iceberg Ruins   kind building, ground LAYOUT_GALAR_ICEBERG_RUINS, section 
 		"Something is lying on the floor that was not there before."
 		give Never Melt Ice
 		give TM Ice Beam
-		"Down in the meadow you hear a rumbling. That is the boulders in the gap, rolling to one side. The way E is free."
+		"Down in the meadow you hear a rumbling. That is the boulders in the gap, rolling to one side. The way east is free."
 		set ice still

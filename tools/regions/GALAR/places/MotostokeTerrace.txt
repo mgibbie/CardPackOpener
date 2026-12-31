@@ -133,6 +133,7 @@ place Motostoke Terrace   kind city, ground LAYOUT_GALAR_MOTOSTOKE_TERRACE, sect
 		person HOP hop#inn @hop, faces right, here if signed up and not inn cleared
 			"They will not let anybody at the desk!"
 		scene A song at the counter   once, step on @17,10, @16,11, @16,12, if signed up and not inn cleared
+			you walk to @18,9
 			LOUD "OI! Stop there! Nobody checks in before MARNIE!"
 			SHRILL "We are TEAM YELL! We are her FANS! And who are YOU a fan of?"
 			HOP walks to @16,8

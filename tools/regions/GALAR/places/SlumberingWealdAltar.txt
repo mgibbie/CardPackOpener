@@ -28,6 +28,7 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 	person HOP hop#home @hop, faces up, here if relics found and galar champion and not relics home
 		"I have polished them. A bit. Then I thought: who am I to polish THAT?"
 	scene The relics come home grookey   once, talk to HOP#home, if galar champion and not relics home and grookey chosen
+		you walk to @14,11
 		HOP "{player}. CHAMPION {player}! I have practised it in front of the mirror, and it still sounds odd. Good odd."
 		HOP "We said we would bring them back. I have kept my word, and I have kept them dry."
 		black
@@ -42,8 +43,8 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 		light
 		SONIA "There you two are! I have finished it! My BOOK! TWO HEROES, TWO WOLVES! Hot off the press, smell it!"
 		black
-		SORDWARD appears at @13,14
-		SHIELBERT appears at @15,14
+		SORDWARD appears at @13,13
+		SHIELBERT appears at @15,13
 		light
 		SORDWARD "We HAVE smelt it, young lady. It smells of LIES."
 		SHIELBERT "We are SORDWARD and SHIELBERT. Of the ROYAL line. Look at our hair and then say again that there were no kings in it."
@@ -70,6 +71,7 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 		SONIA vanishes
 		light
 	scene The relics come home scorbunny   once, talk to HOP#home, if galar champion and not relics home and scorbunny chosen
+		you walk to @14,11
 		HOP "{player}. CHAMPION {player}! I have practised it in front of the mirror, and it still sounds odd. Good odd."
 		HOP "We said we would bring them back. I have kept my word, and I have kept them dry."
 		black
@@ -84,8 +86,8 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 		light
 		SONIA "There you two are! I have finished it! My BOOK! TWO HEROES, TWO WOLVES! Hot off the press, smell it!"
 		black
-		SORDWARD appears at @13,14
-		SHIELBERT appears at @15,14
+		SORDWARD appears at @13,13
+		SHIELBERT appears at @15,13
 		light
 		SORDWARD "We HAVE smelt it, young lady. It smells of LIES."
 		SHIELBERT "We are SORDWARD and SHIELBERT. Of the ROYAL line. Look at our hair and then say again that there were no kings in it."
@@ -112,6 +114,7 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 		SONIA vanishes
 		light
 	scene The relics come home sobble   once, talk to HOP#home, if galar champion and not relics home and sobble chosen
+		you walk to @14,11
 		HOP "{player}. CHAMPION {player}! I have practised it in front of the mirror, and it still sounds odd. Good odd."
 		HOP "We said we would bring them back. I have kept my word, and I have kept them dry."
 		black
@@ -126,8 +129,8 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 		light
 		SONIA "There you two are! I have finished it! My BOOK! TWO HEROES, TWO WOLVES! Hot off the press, smell it!"
 		black
-		SORDWARD appears at @13,14
-		SHIELBERT appears at @15,14
+		SORDWARD appears at @13,13
+		SHIELBERT appears at @15,13
 		light
 		SORDWARD "We HAVE smelt it, young lady. It smells of LIES."
 		SHIELBERT "We are SORDWARD and SHIELBERT. Of the ROYAL line. Look at our hair and then say again that there were no kings in it."
@@ -155,14 +158,14 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 		light
 
 	# ---- the other wolf
-	person HOP hop#wolf @14,9, faces up, here if relics home and roof calm and not armor pass
+	person HOP hop#wolf @14,10, faces up, here if relics home and roof calm and not armor pass
 		"Shh. It is right here."
 	person ZAMAZENTA ZAMAZENTA#calm @wolf-1, faces right, here if relics home and roof calm and not armor pass
 		"The wolf looks at HOP. Not at you. For once, not at you."
 	scene The other wolf grookey   once, talk to HOP#wolf, if relics home and roof calm and not armor pass and grookey chosen
 		HOP "It was raging when it came in here. I did not do anything. I just sat down. I had nothing in my hands."
 		HOP "And after an hour it sat down as well. An HOUR, {player}! I have never kept still for so long!"
-		ZAMAZENTA walks to @13,8
+		ZAMAZENTA walks to @12,9
 		cry ZAMAZENTA
 		HOP "It wants to come with me. With ME. I asked it twice, in case it meant you."
 		HOP "One battle. Our best one. After that I have something to tell you."
@@ -190,7 +193,7 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 	scene The other wolf scorbunny   once, talk to HOP#wolf, if relics home and roof calm and not armor pass and scorbunny chosen
 		HOP "It was raging when it came in here. I did not do anything. I just sat down. I had nothing in my hands."
 		HOP "And after an hour it sat down as well. An HOUR, {player}! I have never kept still for so long!"
-		ZAMAZENTA walks to @13,8
+		ZAMAZENTA walks to @12,9
 		cry ZAMAZENTA
 		HOP "It wants to come with me. With ME. I asked it twice, in case it meant you."
 		HOP "One battle. Our best one. After that I have something to tell you."
@@ -218,7 +221,7 @@ place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_
 	scene The other wolf sobble   once, talk to HOP#wolf, if relics home and roof calm and not armor pass and sobble chosen
 		HOP "It was raging when it came in here. I did not do anything. I just sat down. I had nothing in my hands."
 		HOP "And after an hour it sat down as well. An HOUR, {player}! I have never kept still for so long!"
-		ZAMAZENTA walks to @13,8
+		ZAMAZENTA walks to @12,9
 		cry ZAMAZENTA
 		HOP "It wants to come with me. With ME. I asked it twice, in case it meant you."
 		HOP "One battle. Our best one. After that I have something to tell you."

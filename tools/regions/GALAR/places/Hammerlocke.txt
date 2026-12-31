@@ -21,7 +21,7 @@ place Hammerlocke   kind city, ground LAYOUT_GALAR_HAMMERLOCKE, section HAMMERLO
 
 	# ---- through the gate for the first time
 	scene Under the dragon gate   once, step on @24,40..@26,40, if not hammerlocke reached
-		RAIHAN enters from north to @25,38
+		RAIHAN enters from north to @25,39
 		RAIHAN "Stop! Do not move! The light is PERFECT!"
 		"Click."
 		RAIHAN "There. A challenger with grass on their trousers, three badges, and a face like: oh, a castle. It will get a thousand hearts."
@@ -40,9 +40,9 @@ place Hammerlocke   kind city, ground LAYOUT_GALAR_HAMMERLOCKE, section HAMMERLO
 		"Do you see who he is talking to? To the CHAIRMAN. He will turn round in a moment. He is only busy." "...He has just been given a tip. In STOW-ON-SIDE there is meant to be a whole WALL full of stars. I mention it so that you know who found them."
 
 	# ---- OPAL looks for an heir
-	person OPAL opal#square @23,23, faces down, here if FAIRY BADGE and not opal walked
+	person OPAL opal#square @24,24, faces down, here if FAIRY BADGE and not opal walked
 		"Hm. Too tall. Too cheerful. Too many teeth. Good afternoon. No, stay as you are. You are not the one either."
-	person BEDE bede#square @21,25, faces up, here if FAIRY BADGE and not opal walked
+	person BEDE bede#square @25,25, faces up, here if FAIRY BADGE and not opal walked
 		"What are YOU looking at? I am standing here. One is allowed to stand here."
 	scene OPAL finds somebody   once, step on @20,26..@30,26, if FAIRY BADGE and not opal walked
 		BEDE "Go on. Laugh. They took my number away. They have even taken the BAND."
