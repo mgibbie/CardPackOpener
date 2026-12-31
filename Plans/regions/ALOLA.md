@@ -2,6 +2,22 @@
 
 Four natural islands and one made island, from Pokemon Sun, Moon, Ultra Sun and Ultra Moon. Everything is in our own words; numbers, names and lists are facts gathered from the pages named at the end. What could not be confirmed says "unsure".
 
+## What stands (31 December 2026)
+Built, and played from VERMILION's pier to the HALL OF FAME, ROCKET'S CASTLE and the last beast by four walks (`overworld/tests/alola_walk_1..4_test.mjs`).
+Whoever asks what the game has looks here first; the sections below are the source games', not ours.
+- **Ground and people:** 345 maps from `tools/regions/ALOLA` (127 places, written in the words of `tools/regionkit/GUIDE.md`), 491 trainers' teams, 4 kahuna
+  stamps, 39 places to FLY to, 111 maps with wild POKéMON, every one with a fakemon.
+- **The story** is ULTRA SUN and ULTRA MOON's, with SUN and MOON's opening, the beast hunt with LOOKER and ANABEL, and MINA's petals. LAPRAS and MACHAMP
+  are lent by the story, so SURF and STRENGTH wait for them (`gates` in `overworld/regions_extra.json`).
+- **Its eighteen legendaries are at home** (`overworld/ow_alola_legends.js`): the TAPU in their ruins, NECROZMA in the crater (a CHAMPION finds it there again if it
+  fainted), MAGEARNA, MARSHADOW (at night), ZERAORA, and MELMETAL after the MELTAN on OUTER CAPE's scrap heap. Each is met once a save, wherever it was caught;
+  whoever has TAPU KOKO or NECROZMA from a ring hears a word instead of a battle, and the story goes on. The ULTRA BEASTS are many: one from a ring takes
+  nothing from the hunt, and another of each lives in its own world.
+- **Left out or told another way:** some fakemon of ULTRA SPACE's Wilds have no walking picture; prizes the game lacks (Light Ball, Beast Ball, Big Nugget and
+  the like) are others; the older legends of the Wilds' holes are not there, since their homes are elsewhere; no Festival Plaza, Pelago, Photo Club or Mantine Surf.
+- **ZYGARDE** stays in KALOS, as the default below says.
+- **To the live site** go the files made from `tools/regions/ALOLA`; until the site serves them nothing of ALOLA shows (`needs` in `overworld/regions_extra.json`).
+
 ## Decisions we made
 Ours, not the games'. What is still the owner's to decide is gathered at the end of this section.
 1. **Getting in and out.** Alola opens with all the other later regions when SINNOH's League is won, and it may be the first of them you see or the last. The S.S. ANNE ties up at **Hau'oli's Marina**; her captain stands on the pier and sails you back to KANTO at any time. The ferries between the islands are Alola's own and open as the story does.
