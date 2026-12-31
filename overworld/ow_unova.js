@@ -16,6 +16,8 @@ import { getJSON } from './engine.js';
 import { unovaMoveTutor } from './move_tutor.js';
 import { openCredits } from './ow_credits.js';
 import { openRadio, radioMenu } from './ow_features.js';
+import { startLegendaryBattle } from './ow_follower.js';
+import { metLegend, spent, unovaLegend } from './ow_unova_legends.js';
 import { PC_BOXES, PC_BOX_CAP, canvasMenuOpen, ferryDests, getBox, pcMenu, setSail } from './ow_menukeys.js';
 import { HOME_PORT } from './sailings.js';
 import { optionsMenu, townMap } from './ow_menustate.js';
@@ -349,6 +351,14 @@ export function runUnovaSpecial(name, set, op = {}) {
 		case 'UnovaQuake': { const ms = Math.max(1, op.frames | 0) * 1000 / 60; startScreenShake(ms, 0, 2, 50); return specialWait(ms); }
 		case 'UnovaCall': setCalls(!op.call || op.call === 'NONE' ? [] : [...new Set([...callsDue(), op.call])]); return null;
 		case 'UnovaHallOfFame': return hallOfFame(op.region || 'UNOVA');
+		// --- the legendaries (ow_unova_legends.js) ---
+		case 'UnovaLegend': {   // it stands before you: the battle, once the script is over
+			const e = unovaLegend(op.species);
+			if (e && !spent(e)) afterScript(() => startLegendaryBattle(e, { quiet: true }));
+			return null;
+		}
+		case 'UnovaLegendMet': set(metLegend(squash(op.species)) ? 1 : 0); return null;
+		case 'UnovaLegendGone': { const e = unovaLegend(op.species); set(e && spent(e) ? 1 : 0); return null; }
 	}
 	return undefined;
 }

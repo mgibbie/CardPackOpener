@@ -5,6 +5,7 @@ import * as Bag from './bag.js';
 import { META, drawOwMon, getImage } from './engine.js';
 import * as Story from './events.js';
 import { POSTGAME_LEGENDS } from './legendaries_postgame.js';
+import { UNOVA_LEGENDS } from './ow_unova_legends.js';
 import { battle, cutscene, npcs, world } from './ow_core.js';
 import { S } from './ow_state.js';
 import { leadMon } from './party.js';
@@ -122,7 +123,8 @@ const HAND_PLACED_LEGENDS = {
 };
 // ...plus the ones that belong to no region here, each in one of HOOPA's rings at the bottom of a dungeon once SINNOH
 // is won (legendaries_postgame.js). The hand-placed table wins on a collision; legendary_placement_test allows none.
-export const LEGENDARY_ENCOUNTERS = { ...POSTGAME_LEGENDS, ...HAND_PLACED_LEGENDS };
+// UNOVA's stand in UNOVA (ow_unova_legends.js; two more of them roam).
+export const LEGENDARY_ENCOUNTERS = { ...POSTGAME_LEGENDS, ...UNOVA_LEGENDS, ...HAND_PLACED_LEGENDS };
 // a Pokemon's overworld sprite, loaded on demand from data/pokemon_ow/<id>.png
 const owMonCache = new Map();
 function owMonSprite(id) {

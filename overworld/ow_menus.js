@@ -35,6 +35,7 @@ import { pokeblockCaseClick } from './pokeblock_case.js';
 import { NEW_GAME_INTRO } from './ow_story.js';
 import { decoTap } from './ow_decor.js';
 import { ROAMERS, decoMenu, roamState, socialKey, socialMenu, tidStr } from './ow_features.js';
+import { roadName, spent } from './ow_unova_legends.js';
 import { DEX_GRID_COLS, cardsItems, dexFilterLabel, dexList, friendsChallenge, friendsMenu, mailMenu, runModeItems, startItems, trainerMenu } from './ow_screens.js';
 import { replayMenu } from './ow_battletape.js';
 import { KEY_ACTIONS } from './ow_keybinds.js';
@@ -540,8 +541,8 @@ export function drawTownMap(W, H) {
 	{
 		const st = roamState();
 		const lines = Object.entries(ROAMERS)
-			.filter(([k, cfg]) => st[k] && !st[k].down && st[k].seen)
-			.map(([k, cfg]) => `${(battle.data.species[k]?.name || k).toUpperCase()} roams ${st[k].map.replace(/^(Sinnoh)?Route/, 'ROUTE ')} (${cfg.region})`);
+			.filter(([k, cfg]) => st[k] && !st[k].down && st[k].seen && !(cfg.home && spent(cfg)))
+			.map(([k, cfg]) => `${(battle.data.species[k]?.name || k).toUpperCase()} roams ${roadName(st[k].map)} (${cfg.region})`);
 		if (lines.length) {
 			sctx.fillStyle = '#ffd27a';
 			sctx.font = `${Math.round(13 * u)}px m6x11plus, monospace`;

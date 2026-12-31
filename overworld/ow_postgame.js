@@ -6,6 +6,7 @@ import * as Story from './events.js';
 import { battle, world } from './ow_core.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { SINNOH_ROSTER } from './ow_sinnoh.js';
+import { UNOVA_THIRTEEN, openHints, unovaLegendsCaught } from './ow_unova_legends.js';
 import * as Dex from './pokedex.js';
 import { EXTRA_REGIONS } from './regions_extra.js';
 
@@ -18,7 +19,7 @@ const JOHKANTO_GYMS = GYM_LINE.JOHKANTO;
 const nextJohkanto = () => JOHKANTO_GYMS.find(([, , badge]) => !Badges.has('JOHKANTO', badge));
 // every legendary the game holds: the placed ones (a map may hold several: an array) and SINNOH's, met by its scripts
 export function legendRoster() {
-	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER])];
+	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER, ...UNOVA_THIRTEEN.map(e => e.species)])];
 }
 export function legendStats() {
 	const species = legendRoster();
@@ -27,8 +28,8 @@ export function legendStats() {
 // one uncaught legend's lair, as a rumor: only one that is standing there now (its gate open, and not already beaten)
 function legendRumor() {
 	const entry = Object.entries(LEGENDARY_ENCOUNTERS).flatMap(([map, v]) => [v].flat().map(e => [map, e]))
-		.find(([, e]) => !Dex.isCaught(e.species) && !Story.getFlag(e.flag) && (!e.requires || e.requires()));
-	if (!entry) return null;
+		.find(([, e]) => !e.home && !Dex.isCaught(e.species) && !Story.getFlag(e.flag) && (!e.requires || e.requires()));
+	if (!entry) return openHints()[0] || null;
 	const pretty = entry[0].replace(/^MAP_(JOHKANTO_)?/, '').replace(/_/g, ' ');
 	return `Rumor places ${(battle.data?.species?.[entry[1].species]?.name || entry[1].species).toUpperCase()} in ${pretty}.`;
 }
@@ -88,7 +89,9 @@ function landLine(r) {
 // the legendaries still out there, and where one is ('' once all are caught)
 function huntLine() {
 	const { caught, total } = legendStats();
-	return caught >= total ? '' : `HOOPA's rings are open! ${total - caught} legendary POKeMON still hide in the deep places (${caught}/${total}). ${legendRumor() || ''}`;
+	if (caught >= total) return '';
+	const own = Story.getFlag('UNOVA_BEGUN') && openHints()[0];   // (UNOVA's are met there, each its own way)
+	return `${total - caught} legendary POKeMON are still out there, in HOOPA's rings and in UNOVA (${caught}/${total}). ${own || legendRumor() || ''}`;
 }
 // quest-log rows for the same arc (appended to the region log by drawQuest)
 export function postgameLog() {
@@ -107,5 +110,10 @@ export function postgameLog() {
 	}
 	const { caught, total } = legendStats();
 	rows.push({ label: `LEGENDS — ${caught}/${total}`, state: caught >= total ? 'done' : (Badges.isChampion('SINNOH') ? 'current' : 'locked'), past: Badges.isChampion('SINNOH') });
+	if (Story.getFlag('UNOVA_BEGUN')) {
+		const n = unovaLegendsCaught();
+		rows.push({ label: `LEGENDS OF UNOVA — ${n}/13`, state: n >= 13 ? 'done' : 'current', past: true });
+		for (const label of openHints().slice(0, 4)) rows.push({ label, state: 'current', past: true });
+	}
 	return rows;
 }
