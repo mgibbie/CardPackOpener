@@ -26,6 +26,7 @@ import { LOCKED_WARPS } from './locked_warps_data.js';
 import { dueEntryScene } from './crystal_entry_scenes.js';
 import { reconcileAwakeningResolution } from './awakening_sync.js';
 import { Journal } from './journal.js';
+import { joinKalosLegends } from './ow_kalos_legends.js';
 import { battle, cutscene, dialog, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { S } from './ow_state.js';
@@ -608,6 +609,7 @@ export async function runMapSetupScripts(isBoot, opts) {
 	// loaded with the map, so the reload below must see the change
 	reconcileAwakeningResolution();   // the decomp vars the Hoenn awakening's resolution leaves (awakening_sync.js)
 	applyRestedSceneOutcomes(world.current?.name);   // after the snapshot, so the objects it hides reload
+	joinKalosLegends();              // ...and KALOS's: who is caught does not stand there again (ow_kalos_legends.js)
 	const run = () => {
 		_setupMode = travel ? 'travel' : 'load';
 		try { runSetupPass(); } finally { _setupMode = null; }
