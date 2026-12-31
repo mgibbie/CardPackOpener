@@ -1,3 +1,22 @@
+# The far shore, which one sees from the professor's window. Few have been over; the grass has kept to itself.
 place Route 2 Lakeside   kind route, ground LAYOUT_GALAR_ROUTE2_LAKESIDE, section ROUTE 2
 	south -> Route 2 Lake, offset -12
 
+	sign @far-shore-sign "THE FAR SHORE." "FROM HERE ONE SEES HOW SMALL THE HOUSE IS."
+	item TM Psycho Cut @item-tm69-psycho-cut
+	trainer ROSALIND backpacker @trainer-room-1, faces down
+		GOLETT, CORVISQUIRE, DREDNAW
+		meet "Somebody else! On MY shore! I have been here since the spring!"
+		beaten "Then I shall share it with you. This half is mine."
+		talk "I swam across. With the rucksack. I am still drying the tent."
+	trainer PERCY angler @trainer-room-2, faces left, sees 4
+		BARRASKEWDA, GYARADOS
+		meet "Quiet! You are frightening them! ...Now you have to take their place."
+		beaten "They have gone. And so have I, nearly."
+		talk "From here one can see MAGNOLIA drinking tea. She raises her cup to me. We have never spoken."
+	standing OBSTAGOON#strong @strong-obstagoon
+		"It folds its arms. It has been waiting for somebody to come and annoy it."
+		fight
+	wild grass: ZIGZAGOON_GALAR 25, BLIPBUG 20, GOSSIFLEUR 18, PURRLOIN 15, NICKIT 8, KITLING 8, SEEDOT 5, LOTAD 5, YAMPER 2, CHEWTLE 2, OBSTAGOON 1
+	wild water: FLOATOY 8
+	wild rods: MAGIKARP 59, CHEWTLE 40, FEEBAS 1

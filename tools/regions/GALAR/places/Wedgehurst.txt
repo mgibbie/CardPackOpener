@@ -1,16 +1,282 @@
+# The professors' town: cobbles, flower boxes and a station bigger than the town. Two more platforms open here at the very end.
 place Wedgehurst   kind town, ground LAYOUT_GALAR_WEDGEHURST, section WEDGEHURST
 	south -> Route 1, offset 8
 	north -> Route 2, offset 28
-	door @pokemon-center-door -> room Pokémon Center
-	door @laboratory-door -> room Laboratory
+	door @laboratory-door -> room Laboratory   closed until not hulbury calm or motostoke calm "Locked. Behind the door SONIA calls out that she is counting something and must not lose the number."
 	door @boutique-door -> room Boutique
 	door @station-door -> room Station
 	door @west-house-door -> room West House
 	door @south-house-door -> room South House
 
-	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	fly @fly-landing
+	sign @town-sign "WEDGEHURST." "SOUTH: POSTWICK. NORTH: ROUTE 2, IF THE DOG ALLOWS IT."
+	sign @laboratory-sign "POKéMON RESEARCH LABORATORY." "PLEASE KNOCK. PLEASE THEN WAIT. SOMEBODY IS READING."
+	sign @station-sign "WEDGEHURST STATION." "HOME TOWN LINE OF CHAMPION LEON. HE MISSED THE OPENING."
+
+	# ---- the stair to ROUTE 2
+	person YAMPER YAMPER#stair @yamper-on-the-stair, faces down, until wood seen
+		"YAMPER lies across the stair and looks past you. It has been told to."
+	person old_man_2#stair @37,6, faces right
+		before wood seen: "SONIA's YAMPER does not let anybody up. Her gran is not back at the lake house yet." "I have tried it with a sausage. He took the sausage."
+		before galar champion: "ROUTE 2 is free again. The dog went home by himself. At six. He has a sense of time."
+		then: "They have put a photograph of you in the station, next to LEON's. In yours the eyes are open."
+	shut @choke-wood, back down, until wood seen by YAMPER "YAMP! ...That was a no."
+
+	# ---- after the season
+	person SORDWARD sordward#lab @sordward, faces down, here if motostoke calm and not lab raided
+		"A laboratory! How charming! And how very easy to get into."
+	person SHIELBERT shielbert#lab @shielbert, faces down, here if motostoke calm and not lab raided
+		"We are of ROYAL blood. We do not break in. We are let in, by staff."
+	person HOP hop#lab @39,17, faces right, here if motostoke calm and not lab raided
+		"SONIA is in there! And these two will not let me through!"
+	scene The brothers at the laboratory   once, step on @37,16..@37,17, if motostoke calm and not lab raided
+		HOP "{player}! You came! They are carrying things OUT! SONIA's things!"
+		SORDWARD "Not things. EVIDENCE. The young lady writes that GALAR was saved by two nobodies and two dogs."
+		SHIELBERT "While everybody can see on our heads who saved GALAR. A sword. And a shield. It GROWS like that."
+		HOP "It does NOT grow like that! That is hairspray! I can smell it from here!"
+		SORDWARD "Hairspray! Brother! He said HAIRSPRAY!"
+		battle SORDWARD (DOUBLADE, BISHARP, GOLISOPOD)
+			beaten "My parting! Look what you have done to my parting!"
+		SHIELBERT "Two against one is not noble. One after the other is. En garde!"
+		battle SHIELBERT (BRONZONG, KLINKLANG, FALINKS)
+			beaten "The shield has a dent. The FAMILY has a dent."
+		SORDWARD "Keep your laboratory! We have what we want. The last three stadiums will show the people what a giant is!"
+		SHIELBERT "STOW-ON-SIDE first! ...Was I allowed to say that?"
+		SORDWARD "No, brother."
+		black
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		light
+		HOP "SONIA! Quick, inside!"
+		black
+		HOP vanishes
+		light
+
+	# ---- the town
+	person little_girl#north @8,6, faces up
+		"This wall is exactly as high as I am. Last year it was higher."
+	person woman_1#lane @45,21, faces up
+		before starter chosen: "You are the guest from KANTO! The whole street knows. I am the whole street."
+		then: "SONIA was a fine battler once, you know. As good as LEON. Then one summer she started reading."
+	person man#south @33,26, faces down
+		"The stream has three bridges and one trout. I have never seen the two together. The trout and me."
+	person scientist#lab @46,17, faces left
+		before starter chosen: "I water the plants for the laboratory. Nobody asked me to. Somebody has to."
+		once: "So now you have one of the three! Then you belong with us. This is what we give everybody who belongs with us." ; give Hyper Potion
+		then: "The fern in there is older than PROFESSOR MAGNOLIA. One does not mention it to either of them."
+	person woman_2#centre @21,18, faces left
+		"The berries here on the corner are from ROUTE 2. The prices are from HAMMERLOCKE."
+	person man#lab @37,19, faces up
+		before starter chosen: "They always argue in there about tea. MAGNOLIA: milk first. SONIA: tea first. It is SCIENCE."
+		then: "I have asked for a job in there. They asked me what I know. I said I know where the kettle is."
+	person lass#boutique @31,21, faces up
+		"The shop has got one dress like the one MARNIE wears! It cost me three weeks. I look furious in it. It is perfect."
+	person woman_1#west @12,10, faces right
+		"My house is the one with the red door. All the doors are red. I go by the smell."
+	person schoolboy#station @23,11, faces up
+		before leon met: "LEON is coming! LEON is COMING! I can smell the cape!"
+		before galar champion: "I stood THIS near to LEON! He asked me the way to the exit!"
+		then: "You beat LEON. I have decided to be angry with you until Tuesday."
+	person man#berries @16,20, faces down
+		sells Oran Berry, Cheri Berry, Pecha Berry, Rawst Berry, Chesto Berry
+	person little_boy#stream @27,25, faces down
+		"I am throwing in sticks. They come out at ROUTE 1. I have never been, but my sticks have."
+	person old_man_1#stream @47,24, faces down
+		"Before the railway came, one walked to MOTOSTOKE. It took nine days. One arrived a different man, and hungry."
+	person schoolboy#field @5,24, faces down
+		"I shall start on my GYM CHALLENGE next year. I say it every year. This year I said it louder."
+	person lass#west @8,20, faces up
+		"My CORVISQUIRE brings me the post. It is not my post. I take it back again in the evening."
+	item Rare Candy @47,13
+	item Poke Doll @34,16
+	hidden Revive @43,5
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Poke Doll, Oran Berry, TM Work Up 10000, TM Charm 10000, TM Protect 10000")
+		person fan-f#seat @4,6, faces left
+			before galar champion: "I met LEON here. He was looking for the station. It is next door. We waved to him for a long time."
+			then: "LEON comes here more often now, he says. By mistake, he says."
+		person office#seat @11,6, faces down
+			"I have come down from WYNDON for the quiet. It is so quiet that I can hear myself. I have nothing to say."
+
 	room Laboratory   ground LAYOUT_GALAR_WEDGEHURST_LABORATORY
+		person MAGNOLIA magnolia#welcome @magnolia, faces down, here if leon met and not starter chosen
+			"So you came. By sea. Good. At sea one learns to wait."
+		person SONIA sonia#welcome @sonia, faces down, here if leon met and not starter chosen
+			"Milk? Sugar? One, two? YAMPER, not the biscuits!"
+		person HOP hop#welcome @hop, faces up, here if leon met and not starter chosen
+			"Which one? Which one? Which ONE?"
+		person LEON leon#welcome @leon, faces up, here if leon met and not starter chosen
+			"I found it! Third door! ...They are all cupboards, the others."
+		person YAMPER YAMPER#welcome @yamper, faces down, here if leon met and not starter chosen
+			"YAMPER is guarding the biscuits. From the front."
+		scene Three on the desk   once, talk to MAGNOLIA#welcome, if leon met and not starter chosen
+			MAGNOLIA "I am MAGNOLIA. I have asked you here, {player}, and now you shall hear why."
+			MAGNOLIA "All over GALAR POKéMON are growing as tall as towers, for a few moments. We call it DYNAMAX, and fill stadiums with it."
+			MAGNOLIA "I have studied it for fifty years. I know HOW. I do not know WHY. And whoever grew up with it no longer asks."
+			LEON "But you did not grow up with it! You are a CHAMPION, and you see all this for the first time!"
+			MAGNOLIA "LEON. I was coming to that."
+			LEON "Sorry, PROFESSOR."
+			MAGNOLIA "See GALAR with your own eyes and tell me what is strange. Whoever does that for me is a guest. And a guest is given something in this house."
+			SONIA "That is where I come in! Three little ones, all from here! You first, then HOP."
+			HOP jumps
+			HOP "I have been waiting for this for TEN YEARS! I am ELEVEN!"
+			choose "SONIA pushes the biscuits aside. Three balls lie on the desk." GROOKEY, SCORBUNNY, SOBBLE
+				GROOKEY:
+					ask "GROOKEY, with a stick behind its ear. It drums on the desk, on the cups, on YAMPER. This one?"
+						yes: set grookey chosen ; give pokemon GROOKEY
+						no: ask again
+				SCORBUNNY:
+					ask "SCORBUNNY, with a plaster on its nose. It has already run round the room twice. This one?"
+						yes: set scorbunny chosen ; give pokemon SCORBUNNY
+						no: ask again
+				SOBBLE:
+					ask "SOBBLE, with very large eyes. You can only just see it. It is hoping you will not look. This one?"
+						yes: set sobble chosen ; give pokemon SOBBLE
+						no: ask again
+				leave: MAGNOLIA "Take your time. I have taken fifty years." ; ask again
+			set starter chosen
+			if grookey chosen: HOP "Then SOBBLE comes to me! Do not cry! ...Now I am crying as well! This is GREAT!"
+			if scorbunny chosen: HOP "Then GROOKEY comes to me! Ow! That was my knee! It has RHYTHM!"
+			if sobble chosen: HOP "Then SCORBUNNY comes to me! Come here! Come HERE! It is FAST!"
+			if grookey chosen: LEON "And SCORBUNNY goes with me. We two will have a CHAMPION time! Which way is out?"
+			if scorbunny chosen: LEON "And SOBBLE goes with me. Chin up, little one! Nobody cries under a cape. Which way is out?"
+			if sobble chosen: LEON "And GROOKEY goes with me. We two will drum up a CHAMPION time! Which way is out?"
+			HOP "{player}! You and me! First battle! In our garden in POSTWICK, down ROUTE 1! There is a COURT!"
+			LEON "I shall be the referee. I know the way there. I grew up there. It is... left?"
+			HOP "I will take him along. See you there!"
+			black
+			HOP vanishes
+			LEON vanishes
+			light
+			MAGNOLIA "He has beaten everybody in GALAR, and he cannot find a door. Remember that, when people cheer."
+			black
+			MAGNOLIA vanishes
+			SONIA vanishes
+			YAMPER vanishes
+			light
+
+		person scientist#paddock @2,8, faces right, here if starter chosen and not lab raided
+			before trains open: "PADDOCK. I am the new assistant. The PROFESSOR is in the back, she is packing for the lake house."
+			before sonia professor: "SONIA is out in the field. She writes postcards. I put them in order. And what is in them, I copy out. For... for safety."
+			before galar champion: "PROFESSOR SONIA! I was the first to say it to her! She asked me why I write everything down twice."
+			then: "The book? No, I did not send anybody any pages of the book. Why does everybody ask?"
+
+		person SONIA sonia#raid @8,10, faces down, here if motostoke calm and not lab raided
+			"My notes! Two years! And PADDOCK held the DOOR open for them!"
+		person HOP hop#raid @12,12, faces up, here if motostoke calm and not lab raided
+			"I should have been faster."
+		scene The spy with the kettle   once, talk to SONIA#raid, if scene The brothers at the laboratory and not lab raided
+			SONIA "I am all right. My notes are not. They have taken the whole box of WISHING STARS, and every page about the relics."
+			SONIA "PADDOCK let them in. My own assistant! He made me tea every morning. BAD tea. I should have known."
+			HOP "They are feeding the stars to POKéMON. That is why TURFFIELD, that is why the GYARADOS!"
+			SONIA "And there are three stadiums... no. Four. STOW-ON-SIDE is next, then BALLONLEA, CIRCHESTER, and then HAMMERLOCKE."
+			HOP "Always the next one north! I will ring you before each. And I am coming with you. Nobody makes SONIA cry and gets away with it."
+			SONIA "I am not crying. That is the hairspray."
+			set lab raided
+			black
+			HOP vanishes
+			light
+
+		person SONIA sonia#desk @11,8, faces down, here if galar champion and (not hulbury calm or lab raided)
+			before heirs lost: "PROFESSOR SONIA. It is on the door! I go out sometimes just to come in again." "The relics? They belong in the WEALD. HOP says so too. He is waiting for you there, at the altar."
+			before lab raided: "Two men with hair like a sword and a shield. I could laugh, if they had not taken the relics along." "Go to the stadiums. I will go through the old books."
+			before roof calm: "My book says TWO heroes and TWO wolves. If they want a brawl with the truth, they shall have one."
+			before armor pass: "The other wolf ran south, and HOP ran after it. Into the WEALD. Go after him, please. He has no jumper on."
+			before giant asleep: "HOP works here now. He asks forty questions before breakfast. I had forgotten what that is like." "I used to be like that. I am like that again."
+			then: "Footprints in the TUNDRA, old kings, birds that split in three! You send me postcards, and I must buy new shelves!"
+		person HOP hop#desk @8,12, faces up, here if armor pass
+			before petilil home: "Assistant HOP! Look, a coat! The sleeves are too long. I shall grow into them. SONIA says that is SCIENCE."
+			before crown pass: "MAX HONEY! It worked? It WORKED? I am writing it down! With a ruler!"
+			daily: "I have found something that we have two of. SONIA says I may. I asked first! That is how one does it." ; give one of Rare Candy, Max Revive, PP Up, Full Restore, Wide Lens
+			then: "LEE rang from the tower. He wanted to know the way to his office. He was IN his office."
+		person YAMPER YAMPER#desk @7,10, faces down, here if galar champion
+			"YAMPER runs a lap round the desk for you. A lap of honour."
+		read @3,4 "FAIRY TALES OF GALAR. THE HERO OF THE DARKEST DAY." "HERO is crossed out, in pencil. Above it stands: HEROES?"
+
 	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+		person woman_2#clerk @seller, faces down
+			"Tweed, tartan, wellingtons. And one rack for the young people who want to look as if it always rains on them."
+		person beauty#mirror @7,3, faces up
+			"I am trying to look as if I had just come from the country. I have just come from the country. It is harder than one thinks."
+		read @before-the-cabin "A curtain. Behind it somebody is stuck in a jumper and would rather not talk about it."
+
 	room Station   ground LAYOUT_GALAR_WEDGEHURST_STATION
+		person LEON leon#crowd @leon, faces down, here if sonia met and not leon met
+			"Hold on! One photograph for everybody!"
+		person fan-f#crowd @crowd-1, faces right, here if sonia met and not leon met
+			"LEON! LEON! Do the POSE!"
+		person fan-m#crowd @crowd-2, faces left, here if sonia met and not leon met
+			"He is taller than on the crisps packet!"
+		person HOP hop#crowd @hop, faces right, here if sonia met and not leon met
+			"That is my BROTHER! May I get to my BROTHER?"
+		person woman_1#hops-mother @mother, faces up, here if sonia met and not leon met
+			"Ten years CHAMPION, and I still have to send somebody to fetch him from the platform."
+		scene The wrong platform   once, step on @13,11..@16,11, if sonia met and not leon met
+			LEON "Thank you! Thank you! GALAR has the best fans in the world, and WEDGEHURST has the loudest!"
+			LEON !
+			LEON "And there you are! From the ship! I came to meet you! I have been standing here for an hour. On the... on the..."
+			HOP "On the platform for the trains going OUT, LEE."
+			LEON "On the platform for the trains going OUT. It is a very good platform."
+			LEON "I am LEON. The CHAMPION of GALAR! And you are the CHAMPION of KANTO, and of a few other places. You have a look about you that I LIKE."
+			HOP "I am HOP! His brother! Is that your team? How many have you got? Do they all listen to you? What do they EAT?"
+			LEON "HOP has not started out yet. He wants to be CHAMPION. I tell him: then be it! Out-battle ME!"
+			HOP "I WILL!"
+			LEON "PROFESSOR MAGNOLIA is waiting for us in the laboratory. The house with the purple roof. Follow me!"
+			HOP "That is the cupboard, LEE."
+			set leon met
+			black
+			LEON vanishes
+			HOP vanishes
+			light
+
+		use tickets(BERT, @clerk, down, Hulbury, Hulbury Station@platform, Meetup Spot, Meetup Spot Station@platform, Motostoke, Motostoke Station@platform)
+		person old_woman#bench @19,13, faces up
+			before trains open: "Inland one needs a letter. For HULBURY one needs only a hat." "It is not a rule. But look at the wind there."
+			then: "You have LEON's letter? He writes like a CORVIKNIGHT walks. But they accept it."
+		person hiker#bench @23,14, faces right
+			before crown pass: "That little gate over there leads to the CROWN TUNDRA. It has never opened as long as I have been sitting here. It is cold on that side."
+			then: "It opened! I saw it! I am going to go through as soon as I have warmed up a little."
+		person little_boy#bench @9,14, faces left
+			before armor pass: "A SLOWPOKE sits in the gate. The next train to the ISLE goes when it gets up. That may be a while. It is a SLOWPOKE."
+			then: "It got up! Did you see it? It got UP! It took all afternoon!"
+
+		# ---- the two small platforms
+		person SLOWPOKE SLOWPOKE_GALAR#gate @choke-hop-armor, faces down, until armor pass
+			"The SLOWPOKE sits in the ticket gate. Its curry-coloured head is full of nothing. It is very comfortable."
+		shut @choke-hop-armor, back down, until armor pass by SLOWPOKE "...Slow?"
+		standing SLOWPOKE_GALAR#lazy @1,14, from armor pass
+			"The gate clicked, and the SLOWPOKE has moved. By one tile. It looks at you as if it wanted a medal for that."
+			fight
+				gone: "It has understood that there was a battle. It is going to have a lie-down."
+				ran: "It has sat down again."
+		person LUCY rail-f#armor @4,10, faces left
+			before armor pass: "The ISLE OF ARMOR line. By pass only."
+			then:
+				ask "The ARMOR PASS! Quite right. The ISLE OF ARMOR, then? Over the sea, one hour, and there is no buffet."
+					yes: "Mind the gap." ; black ; warp to Armor Station@platform
+					no: "The sea is patient."
+		person GAVIN rail-m#tundra @25,10, faces right
+			before crown pass: "The CROWN TUNDRA line. By pass only. I have a scarf ready since the spring."
+			then:
+				ask "The CROWN PASS! At last! To the CROWN TUNDRA? Do up your jacket."
+					yes: "Mind the gap. It is icy." ; black ; warp to Crown Tundra Station@platform
+					no: "It will not get any warmer."
+		shut @choke-mustard2-tundra, back down, until crown pass by GAVIN "No pass, no train. I would love to let you. I have not driven it for years."
+		item TM Swift @item-tm40-swift, from leon met
+
 	room West House   ground LAYOUT_GALAR_ROOM_COTTAGE
+		person old_man_1#house @3,6, faces right
+			"LEON once came in here because he took my house for his own. He had already put the kettle on."
+		person old_woman#house @8,3, faces down
+			"He was such a polite boy. He stayed for supper, and then he found out."
+
 	room South House   ground LAYOUT_GALAR_ROOM_COTTAGE
+		person woman_1#house @2,3, faces down
+			before galar champion: "My daughter collects the LEAGUE CARDS. She has eleven LEONs. Nobody will swap for a LEON."
+			then: "Your LEAGUE CARD! She paid nine LEONs for it!"
+		person little_girl#house @8,7, faces left
+			once: "Swap? I give you this and you give me nothing. Mum says that is a bad swap. I like it, though." ; give Heart Scale
+			then: "I have still got nothing. It is mine now."

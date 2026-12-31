@@ -11,14 +11,14 @@ region GALAR after SINNOH
 	center ground LAYOUT_GALAR_ROOM_CENTER nurse @9,2
 
 	# ---- the named people. The first word is what a writer writes: person SONIA sonia @x
-	# Stand-ins for now, one line each to change when the sheets of their own are drawn.
-	picture hop = sinnoh_lucas ; leon = lance ; sonia = sinnoh_candice ; magnolia = sinnoh_bertha
-	picture bede = sinnoh_rich_boy ; marnie = sinnoh_marley ; rose = sinnoh_palmer ; oleana = sinnoh_socialite
-	picture milo = sinnoh_roark ; nessa = misty ; kabu = blaine ; bea = sinnoh_maylene ; allister = little_boy
-	picture opal = agatha ; gordie = sinnoh_wake ; melony = sinnoh_middle_aged_woman ; piers = sinnoh_guitarist ; raihan = sinnoh_volkner
+	# Fire Ash's walking sheets (galar_...); the rest are people the game already has.
+	picture hop = galar_hop ; leon = galar_leon ; sonia = galar_sonia ; magnolia = galar_magnolia
+	picture bede = galar_bede ; marnie = galar_marnie ; rose = galar_rose ; oleana = galar_oleana
+	picture milo = galar_milo ; nessa = galar_nessa ; kabu = galar_kabu ; bea = galar_bea ; allister = galar_allister
+	picture opal = galar_opal ; gordie = galar_gordie ; melony = galar_melony ; piers = galar_piers ; raihan = galar_raihan
 	picture sordward = sinnoh_saturn ; shielbert = sinnoh_charon ; eric = sinnoh_looker
-	picture mustard = old_man_1 ; honey = sinnoh_waitress ; hyde = youngster_frlg ; klara = sinnoh_mira ; avery = sinnoh_lucian
-	picture peony = hiker ; peonia = sinnoh_dawn ; mayor = old_man_2 ; caraliss = sinnoh_scientist_f ; ballguy = sinnoh_clown
+	picture mustard = galar_mustard ; honey = sinnoh_waitress ; hyde = youngster_frlg ; klara = galar_klara ; avery = galar_avery
+	picture peony = galar_peony ; peonia = sinnoh_dawn ; mayor = old_man_2 ; caraliss = sinnoh_scientist_f ; ballguy = sinnoh_clown
 
 	class hop = Pokémon Trainer ; leon = Champion ; sonia = Pokémon Prof. ; magnolia = Pokémon Prof. ; bede = Pokémon Trainer ; marnie = Pokémon Trainer
 	class rose = Macro Cosmos ; oleana = Macro Cosmos ; eric = Macro Cosmos ; opal = Gym Leader ; piers = Gym Leader
@@ -27,7 +27,7 @@ region GALAR after SINNOH
 	class klara = Pokémon Trainer ; avery = Pokémon Trainer ; peony = Pokémon Trainer ; peonia = Pokémon Trainer
 
 	# ---- the trainers of the road. One word for each class of the source, with the picture that comes nearest
-	picture yell-m = biker ; yell-f = kalos_punk_girl ; macro-m = man ; macro-f = sinnoh_receptionist
+	picture yell-m = galar_yell_m ; yell-f = galar_yell_f ; macro-m = man ; macro-f = sinnoh_receptionist
 	class yell-m = Team Yell ; yell-f = Team Yell ; macro-m = Macro Cosmos ; macro-f = Macro Cosmos
 	picture gym-m = youngster ; gym-f = sinnoh_battle_girl ; dojo-m = blackbelt ; dojo-f = sinnoh_battle_girl
 	class gym-m = Gym Trainer ; gym-f = Gym Trainer ; dojo-m = Master Dojo ; dojo-f = Master Dojo
@@ -69,7 +69,7 @@ region GALAR after SINNOH
 	only one of grookey chosen, scorbunny chosen, sobble chosen
 	event garden fought "1 DONE. Postwick: HOP lost in his garden; the gate to the Weald is found broken"
 	event wood seen "2 DONE. Slumbering Weald: the wolf in the fog; LEON brings you out, the gate is nailed up"
-	event letter written "3 DONE. Magnolia's house: HOP lost, LEON wrote two letters; the trains go inland"
+	event trains open "3 DONE. Magnolia's house: HOP lost, LEON wrote two letters; the trains go inland"
 	event signed up "4 Motostoke Stadium: your number is on the list"
 	event inn cleared "4 Budew Drop Inn: TEAM YELL sent off, MARNIE met"
 	event season open "4 DONE. Motostoke Stadium: the opening ceremony; the west gate opens"
@@ -188,10 +188,10 @@ region GALAR after SINNOH
 			"LINE"
 
 	# ---- the lobby of a stadium: the desk sells, the BALL GUY hands out one ball a day
-	mould lobby(LINE)
-		person staff-f#desk @12,9, faces down
+	mould lobby(AT, BALLAT, LINE)
+		person staff-f#desk AT, faces down
 			"LINE"
-		person BALLGUY ballguy#lobby @21,9, faces down
+		person BALLGUY ballguy#lobby BALLAT, looks around
 			daily: "BALL! BALL BALL! ...He means: have one. It is his only word, and he means it well." ; give one of Great Ball, Ultra Ball, Net Ball, Dive Ball, Nest Ball, Repeat Ball, Timer Ball, Luxury Ball, Premier Ball, Quick Ball, Dusk Ball, Heal Ball
 			then: "BALL? ...Tomorrow, he says. I think."
 
@@ -213,7 +213,12 @@ region GALAR after SINNOH
 					THREE: "Mind the gap." ; black ; warp to TOTHREE
 					Hammerlocke: "Mind the gap." ; black ; warp to Hammerlocke East Station@platform
 					leave: "The next one goes at five past. They all go at five past."
-			if letter written:
+			if trains open and not signed up:
+				choose "GALAR RAILWAYS. There are WOOLOO on the line north of the MEETUP SPOT. It is the end of the line for today. Where to?" ONE, TWO
+					ONE: "Mind the gap." ; black ; warp to TOONE
+					TWO: "Mind the gap." ; black ; warp to TOTWO
+					leave: "The next one goes at five past. They all go at five past."
+			if signed up:
 				choose "GALAR RAILWAYS. Challengers ride free, it is the CHAIRMAN's treat. Where to?" ONE, TWO, THREE
 					ONE: "Mind the gap." ; black ; warp to TOONE
 					TWO: "Mind the gap." ; black ; warp to TOTWO

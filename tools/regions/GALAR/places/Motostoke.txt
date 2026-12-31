@@ -1,6 +1,6 @@
+# The mill town, lower level: brick, steam and iron wheels in the walls. The gear lift goes up to the terrace with the stadium.
 place Motostoke   kind city, ground LAYOUT_GALAR_MOTOSTOKE, section MOTOSTOKE
 	south -> East Lake Axewell, offset -2
-	door @pokemon-center-door -> room Pokémon Center
 	door @station-door -> room Station
 	door @battle-cafe-door -> room Battle Cafe
 	door @record-shop-door -> room Record Shop
@@ -8,12 +8,138 @@ place Motostoke   kind city, ground LAYOUT_GALAR_MOTOSTOKE, section MOTOSTOKE
 	door @hair-salon-door -> room Hair Salon
 	door @uniform-shop-door -> room Uniform Shop
 	door @gear-lift -> Motostoke Terrace@gear-lift
-	door @east-gate -> Motostoke Outskirts@motostoke-gate, open ground
+	door @east-gate -> Motostoke Outskirts@motostoke-gate, open ground   closed until rose dinner by FERGUS "Closed! First MILO, then NESSA. I have it here in writing. In very small writing."
 
-	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	fly @fly-landing
+	sign @town-sign "MOTOSTOKE." "MIND THE WHEELS. THEY WERE HERE FIRST."
+	sign @lift-sign "THE GEAR LIFT. TO THE TERRACE." "UP TO FORTY PEOPLE, OR ONE COPPERAJAH."
+	sign @station-sign "MOTOSTOKE STATION."
+	sign @east-gate-sign "EAST GATE. TO THE OUTSKIRTS AND MINE NO. 2."
+
+	person LEON leon#lift @leon, faces down, here if trains open and not signed up, until scene At the gear lift
+		"I am looking for the lift. I have been round it three times."
+	person HOP hop#lift @hop, faces right, here if trains open and not signed up, until scene At the gear lift
+		"It is BEHIND you, LEE."
+	scene At the gear lift   once, step on @31,10..@32,10, if trains open and not signed up
+		LEON walks to @30,10
+		HOP "{player}! You did it! Did you see the ONIX? It was asleep! I tiptoed past for a QUARTER OF AN HOUR!"
+		LEON "Across the WILD AREA on foot! I did that once as well. I only meant to go to the shop."
+		LEON "Here. Each for its own kind. My first trainer gave me something like this, and I still have it. Somewhere."
+		if grookey chosen: give Miracle Seed
+		if scorbunny chosen: give Charcoal
+		if sobble chosen: give Mystic Water
+		HOP "The stadium is up there! Sign up! Get a NUMBER! I have been thinking about my number for six YEARS!"
+		LEON "Up is easy. There is only one up. See you at the opening, both of you!"
+		black
+		LEON vanishes
+		HOP vanishes
+		light
+
+	person FERGUS staff-m#east @47,11, faces down, until rose dinner
+		"The OUTSKIRTS are closed. Something down there is singing. TEAM YELL, we think. We hope." "First MILO, then NESSA. After that somebody will have dealt with it. Probably you."
+
+	person man#records-focus @12,24, faces left
+		once: "I used to play the drums in a band. The secret is not to listen to the guitarist. Here, FOCUS. I no longer need it." ; give TM Focus Energy
+		then: "Boom, tschak. No. Boom... No, it has gone."
+	person fan-m#records-ears @9,24, faces right
+		once: "WHAT? Sorry! I had these in! Take them, everybody has been so QUIET lately!" ; give Choice Specs
+		then: "Oh! So THAT is what the town sounds like. Give them back? No, no. Keep them."
+	person little_boy#wheels @10,17, faces down
+		"The big wheel goes round once in an hour. I ride on it with my eyes."
+	person woman_2#steps @27,17, faces left
+		"One hundred and forty-one steps from the gate up to here. Then people say: is there no lift? There is. Up HERE."
+	person worker#wheels @40,14, faces up
+		"We oil the wheels every morning. Nobody knows any more what they drive. We are afraid to stop one."
+	person police#east @46,15, faces right
+		before rose dinner: "Everybody wants to go out by the EAST GATE. Nobody can tell me why. It is a bog out there."
+		then: "The gate is open. Off into the bog, then. Boots are recommended."
+	person gentleman#station @7,13, faces up
+		before season open: "Half of GALAR is getting off here today. For the opening. I live here. I would like to get off somewhere else."
+		then: "The train to HULBURY: sea, salt, silence. I look at the board every day and read it out to myself."
+	person lass#station @15,11, faces left
+		"I am waiting for my cousin. She is on the train with the WOOLOO. She writes that she has made friends."
+	person woman_1#uniform @43,24, faces up
+		"My son wants the uniform with number 1. They told him that is LEON's. Now he wants 1 and a half."
+	person youngster#uniform @50,24, faces up
+		before FIRE BADGE: "KABU ran past me at five in the morning. I was on my way to bed. We both nodded."
+		then: "KABU still runs at five. Since you beat him he runs a bit further, they say."
+	person beauty#alley @10,33, faces right
+		"In the hair salon they asked me: the usual? I had never been before. I said yes. It IS nice."
+	person old_man_2#bench @29,25, faces left
+		before motostoke calm: "When I was young the whole town was black with soot. Now it is brown. I call that spring."
+		then: "The big TORKOAL up in the stadium has warmed the whole town. My washing was dry in four minutes."
+	person lass#bench @24,28, faces right
+		"I am meeting somebody at the red letter box. There are nine red letter boxes. I have been to seven."
+	person man#south @38,25, faces left
+		"The boutique has a dress in the window that steams. That is not the dress. That is a pipe."
+	person schoolboy#south @17,31, faces down
+		"One can hear the crowd in the stadium from here. When they all breathe in, my curtains move."
+	hidden Paralyze Heal @36,10
+	hidden Paralyze Heal#at-36-12 @36,12
+	hidden Nugget @2,17
+	hidden Revival Herb @51,29
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Heal Ball, Net Ball, Nest Ball, X Attack, X Special, X Defend, X SpDef")
+		person lass#trade @4,6, faces left
+			trade BUNNELBY for SKWOVET named PANTRY, holding Oran Berry
+				ask "My SKWOVET eats everything. Curtains! Have you got a BUNNELBY? They only dig."
+				no "Then I shall hide the curtains again."
+				done "It is digging up the floor already! That is so much BETTER!"
+		person worker#seat @11,6, faces down
+			"The nurse asked: what is wrong? I said: I work in the wheels. She said: say no more."
+
 	room Station   ground LAYOUT_GALAR_ROOM_STATION
+		use tickets(ESME, @ticket-clerk, down, Wedgehurst, Wedgehurst Station@platform, Hulbury, Hulbury Station@platform, Meetup Spot, Meetup Spot Station@platform)
+		person clerk#shop @clerk, faces down
+			sells Poke Ball, Great Ball, Potion, Super Potion, Repel, Fresh Water, Soda Pop, Lemonade
+		person office#bench @7,10, faces left
+			"I drive to HAMMERLOCKE every day and back again in the evening. Nobody there knows me. It is wonderful."
+		person child-m#bench @14,10, faces up
+			"The engine is called SIR NEVILLE. I asked it. It said HOOO."
+		read @clock "Five past. Of course."
+
 	room Battle Cafe   ground LAYOUT_GALAR_ROOM_BATTLE_CAFE
+		person DWIGHT cafe#counter @dwight, faces down
+			"A battle first, then the cake. That is how it was with my father, and how it was with his father. Nobody here has ever eaten in peace."
+		trainer DWIGHT cafe#battle @6,5, faces down
+			SWIRLIX, COMBEE, MILCERY
+			meet "One battle, one cake. That is the whole menu."
+			beaten "Splendid! It is chocolate today. It is always chocolate."
+			talk "Come again tomorrow. There will be cake. There will have been a battle."
+			won: give Moomoo Milk 2 "To go with it."
+			rematch daily, team COMBEE, SWIRLIX, SLURPUFF or MILCERY, VESPIQUEN, SLURPUFF
+				ask "Hungry again? You know how it goes here."
+				beaten "The cake is yours. I would only have eaten it myself."
+		person woman_1#cafe @15,6, faces left
+			"I came in for a coffee. I have been hit by a SWIRLIX. The coffee was good."
+		person gentleman#cafe @12,9, faces right
+			"I read my paper here. At every battle I lift my cup. I have not spilt a drop since the spring."
+		read @slate "TODAY: CAKE." "TOMORROW: CAKE. THE DAY AFTER: SOUP. (CAKE)"
+
 	room Record Shop   ground LAYOUT_GALAR_MOTOSTOKE_RECORD_SHOP
+		person sinnoh_guitarist#seller @seller, faces right
+			sells TM Rock Tomb 10000, TM Swift 10000, TM Snarl 10000, TM Echoed Voice 10000, TM Round 10000
+		person schoolboy#listens @boy-who-listens, faces up
+			"Shh! This is the bit where PIERS breathes in."
+		read @wall-of-records "A whole wall of records. PIERS AND THE SPIKES: LIVE AT NOWHERE IN PARTICULAR."
+
 	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+		person woman_2#clerk @seller, faces down
+			"Red cap, red jacket. That is not a style, that is a DECISION. I bow to it."
+		person beauty#mirror @7,3, faces up
+			"Do I look like somebody from HAMMERLOCKE? ...Like somebody who has BEEN to HAMMERLOCKE?"
+
 	room Hair Salon   ground LAYOUT_GALAR_ROOM_SALON
+		person sinnoh_beauty#hair @7,2, faces left
+			"The MARNIE, the SONIA, the RAIHAN. I can do all of them. The SORDWARD I refuse. I have a conscience."
+		person woman_2#chair @7,6, faces up
+			"I said: only the tips. She said: whose?"
+
 	room Uniform Shop   ground LAYOUT_GALAR_MOTOSTOKE_UNIFORM_SHOP
+		person sinnoh_receptionist#uniforms @3,3, faces down
+			before signed up: "Uniforms for challengers. First sign up at the stadium, then come and be measured. Then grow. They are all too big."
+			before galar champion: "Your number is on the back, so that the people behind you know whom to blame."
+			then: "Your number has been sold out for days. Children, grandmothers, a STONJOURNER. Everybody wants to be you."

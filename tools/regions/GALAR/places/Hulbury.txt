@@ -1,17 +1,259 @@
+# Where the ship lands: a steep white fishing town. Galar begins here, and for half a day the only way out is the train.
 place Hulbury   kind town, ground LAYOUT_GALAR_HULBURY, section HULBURY
-	west -> Route 5 Viaduct, offset 11
-	door @pokemon-center-door -> room Pokémon Center
+	west -> Route 5 Viaduct   closed until GRASS BADGE by ARTHUR "Halt! No GRASS BADGE, no ROUTE 5. MILO in TURFFIELD, by train and on foot."
 	door @station-door -> room Station
 	door @captains-table-door -> room Captain's Table
 	door @incense-shop-door -> room Incense Shop
 	door @herb-shop-door -> room Herb Shop
 	door @delivery-house-door -> room Delivery House
-	door @stadium-door -> Hulbury Stadium@mat
-	door @mine-mouth -> Mine No. 2@north-mouth
+	door @stadium-door -> Hulbury Stadium@mat   closed until GRASS BADGE by GRETA "Not yet, dear. MILO first."
+	door @mine-mouth -> Mine No. 2@north-mouth   closed until rose dinner by BAZ "OI! Nobody goes in! This is MARNIE's mine! She does not know it yet!"
 
-	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	fly @fly-landing
+	sign @town-sign "HULBURY." "MIND YOUR HAT. MIND THE GULLS."
+	sign @station-sign "HULBURY STATION." "TRAINS TO ALL OF GALAR. NEARLY."
+	sign @leon-poster "A POSTER. LEON, TEN YEARS CHAMPION." "SOMEBODY HAS KISSED IT. OFTEN."
+	sign @stadium-sign "HULBURY STADIUM. WATER." "SPLASHES IN THE FIRST NINE ROWS."
+	sign @restaurant-sign "THE CAPTAIN'S TABLE." "THE FISH IS FROM TODAY. SO IS THE COOK'S MOOD."
+	sign @mine-sign "GALAR MINE NO. 2." "TO THE MOTOSTOKE OUTSKIRTS. HELMETS ON."
+	sign @lighthouse-sign "THE LIGHTHOUSE." "PLEASE DO NOT TURN IT OFF."
+	sign @berth-sign "BERTH ONE. S.S. ANNE, FROM KANTO." "SHE WAITS FOR YOU."
+
+	# ---- the landing: SONIA has come for you
+	person SONIA sonia#docks @sonia, faces right, until sonia met
+		"Is that the KANTO ship? Is that YOU?"
+	person YAMPER YAMPER#docks @yamper, faces right, until sonia met
+		"YAMPER is looking at the sea. It suspects the sea of something."
+	scene Sonia on the docks   once, step on @52,24, @52,26
+		SONIA !
+		SONIA faces you
+		you face SONIA
+		SONIA "You are {player}! You look just like the photograph! Well, wetter."
+		SONIA "I am SONIA. Welcome to GALAR! My gran sent me. PROFESSOR MAGNOLIA. She asked for you by name."
+		SONIA "She never asks for ANYBODY by name. She calls the postman POSTMAN."
+		YAMPER jumps
+		SONIA "That is YAMPER. He runs after everything that moves. Do not move too much."
+		SONIA "We live down south in WEDGEHURST. One goes by train. Without a letter for the GYM CHALLENGE they sell you that line and no other."
+		SONIA "The station is up the street, at the top on the left. I will go ahead and put the kettle on!"
+		set sonia met
+		black
+		SONIA vanishes
+		YAMPER vanishes
+		light
+
+	# ---- the closed ways
+	person ARTHUR staff-m#arch @1,23, faces down, until GRASS BADGE
+		"ROUTE 5 is for people with the GRASS BADGE. MILO gives it out, in TURFFIELD." "I do not make the rules. I stand next to them."
+	person GRETA staff-f#gym @19,42, faces left, until GRASS BADGE
+		"The stadium is shut. First MILO in TURFFIELD, then NESSA. That is the order." "It has been the order since my grandmother stood here."
+	person BAZ yell-m#mine @43,10, faces left, until rose dinner
+		"This mine is TEAM YELL's! We are resting our voices in it!" "...That was us resting."
+	person SHAZ yell-f#mine @40,10, faces right, until rose dinner
+		"MARNIE needs quiet. So nobody goes through. So we shout until nobody comes. It is a SYSTEM."
+
+	# ---- ROSE holds court, and the search for NESSA
+	person ROSE rose#front @rose, faces down, here if GRASS BADGE and not nessa fetched
+		"You will find NESSA by the water. In HULBURY everybody is by the water."
+	person OLEANA oleana#front @oleana, faces down, here if GRASS BADGE and not nessa fetched
+		"The CHAIRMAN has eleven minutes for this town. You have had one of them."
+	scene The chairman in a cap   once, talk to ROSE#front, if GRASS BADGE and not nessa fetched
+		ROSE "Shh! I am in disguise. The cap, you see. The sunglasses. Nobody has..."
+		OLEANA "Everybody has recognised you, Mr CHAIRMAN."
+		ROSE "HA HA! Then I can take it off. ROSE! Of MACRO COSMOS, of the League, of the electricity in your kettle."
+		ROSE "And you are LEON's guest from KANTO, with MILO's GRASS BADGE already. Wonderful! That is what our season needs. A bit of overseas."
+		OLEANA "The stadium is open. Its leader is not in it. NESSA is standing by the lighthouse again, looking at the water."
+		ROSE "Would you fetch her? And if you win, come and eat with me! In there! I am paying. I always am."
+	person NESSA nessa#lighthouse @nessa, faces right, here if GRASS BADGE and not nessa fetched
+		"The tide has not made up its mind yet."
+	scene Nessa by the lighthouse   once, talk to NESSA#lighthouse, if GRASS BADGE and not nessa fetched
+		NESSA ...
+		NESSA "Oh. A challenger. Am I late? The sea was telling me something, and she never gets to the point."
+		NESSA "MILO rang. He said you are strong and polite. He says that of everybody, but this time he said STRONG first."
+		NESSA "Look at that water. It gives way everywhere, and in the end the cliff is gone. That is how I battle."
+		NESSA "Come to the stadium. I will be the one with the wet shoes."
+		set nessa fetched
+		black
+		NESSA vanishes
+		light
+
+	# ---- the town
+	person sailor#pier @48,26, faces up
+		before sonia met: "There is a lass with a side tail asking every ship for you. She even asked the coal barge."
+		before galar champion: "Your captain is a good sort. He has told me the same story four times, and it gets better."
+		then: "The CHAMPION, and still coming by sea! LEON came to us once by train. He wanted to go to WYNDON."
+	person woman_2#centre @9,24, faces left
+		before GRASS BADGE: "Red roof, nurse, shop. Everything a person needs, and then there is the fish on top."
+		then: "I walked down to the market for a lemon. That was this morning. I keep meeting people."
+	person schoolboy#street @14,23, faces down
+		before WATER BADGE: "NESSA is a leader AND a model! She can stand still like nobody else." "In a battle she does not stand still at all."
+		then: "You beat NESSA! Is it true that you get water in your ears?"
+	person old_woman#steps @25,23, faces right
+		"One hundred and eight steps from the market to my door. I count them in case one goes missing."
+	person worker#tram @33,23, faces left
+		"The tram? It goes up the hill in the morning and comes down in the evening." "In between I sit in it and wonder where everybody wants to go."
+	person gentleman#station @21,10, faces down
+		before trains open: "They sell only WEDGEHURST without a letter? Quite right. I have a letter. It is from my sister, but they did not read it."
+		then: "The five past was four minutes late. I have written it down. I write it all down."
+	person lass#north @10,10, faces down
+		"The gulls here take the chips right out of your hand." "I buy two bags now. One is theirs."
+	person old_man_1#north @5,11, faces right
+		before rose dinner: "TEAM YELL has been sitting in front of the mine since breakfast. They sing. It has only the one line."
+		then: "The mine is open again. I nearly miss the singing. Nearly."
+	person lass#market @27,12, faces left
+		before GRASS BADGE: "Are you waiting for the gym as well? We all start with MILO. Then we all come here, and then half of us go home."
+		then: "I am going home. NESSA washed me right off the pitch. It was LOVELY."
+	person little_boy#north @17,5, faces up
+		"This is the highest point in town! I can see KANTO! ...No, that was a boat."
+	person hiker#wall @5,5, faces up
+		once: "I walked here from TURFFIELD, all along ROUTE 5. Down there it rains sideways." "Here. For the way. I always pack one too many, and I always carry it back." ; give Hyper Potion
+		then: "Sideways, I am telling you."
+	person woman_1#stall @26,28, faces up
+		"Scallops, crabs, eels. The eel is looking at me. I cannot buy something that looks at me."
+	person man#stall @30,31, faces up
+		"The man with the bargains sells a different thing every day. Yesterday he sold me a bag. With nothing in it. A very good bag."
+	person little_girl#stall @33,28, faces up
+		"My mum said I may look at everything and touch nothing." "I am touching it with my eyes."
+	person old_woman#incense @16,29, faces right
+		"The incense shop is up the stairs. You need not ask the way. Just breathe in."
+	person woman_1#west @9,29, faces left
+		"Everybody says how pretty our steep streets are. Nobody says it who lives at the top."
+	person angler#quay @46,21, faces right
+		"Shh. ... No, nothing. I like saying it."
+	person police#mine @45,12, faces left
+		before rose dinner: "TEAM YELL is blocking the mine. I have asked them to go. They asked me for a song. We are at a standstill."
+		then: "All quiet at the mine. I am a little proud, though I did nothing."
+	person little_boy#harbour @37,24, faces right
+		"Seven masts! And one is a lamp post. I counted it all the same."
+	person cook#back @44,33, faces left
+		before rose dinner: "The CHAIRMAN eats here today. I have made the soup three times. The first two were better."
+		then: "He left the dish empty and the plate clean. He has manners, the CHAIRMAN. Whatever they say later."
+	person angler#east @54,38, faces right
+		"SHELLDER on Monday, SHELLDER on Tuesday. On Wednesday a boot, and inside the boot, a SHELLDER."
+	person angler#west @2,40, faces left
+		once: "The good rod is for the good fish. The good fish are all down at ROUTE 9, where it freezes." "Take this one. It has caught nothing for me but colds." ; give Dive Ball 3
+		then: "I fish without a hook now. It is more restful for both sides."
+	person sailor#west @25,39, faces right
+		before hulbury calm: "Ships are like people. Keep them dry on the inside and they last."
+		then: "A GYARADOS as big as the stadium! My ship hid behind the other ships."
+	person lass#stadium @13,38, faces right
+		before GRASS BADGE: "The stadium stands on piles. When everybody claps, the whole of it hums."
+		then: "I was in row three. You can still see it on my coat."
+	person old_man_2#dock @34,33, faces left
+		"The CHAIRMAN in a cap and sunglasses. I said Good day, Mr ROSE. He said, how did you know."
+	person little_boy#steps @5,34, faces down
+		"I may go in up to my knees. I am measuring how high my knees go."
+	person model#lighthouse @57,5, faces left
+		before nessa fetched: "NESSA stands down there and looks at the water. It is called PRESENCE. I am taking notes."
+		then: "I looked at the water for an hour. I had a sandwich in my mind the whole time. It is not PRESENCE."
+
+	# ---- the market
+	person KENJI old_man_2#trader @trader, faces down
+		trade MINCCINO for COTTONEE named DRIFTER, holding Miracle Seed
+			ask "My COTTONEE blows out to sea every time the door opens. Have you a MINCCINO? Something that stays put?"
+			no "Then I shall go on holding on to it."
+			done "It is dusting my stall! Hold the COTTONEE by the string. There is no string. Good luck."
+	person VERA woman_2#bargain @bargain, faces down
+		daily: "Every day something else, and every day a present for the first who asks. You are asking. It is written all over you." ; give one of Pearl, Fresh Water, Net Ball, Big Pearl, Stardust, Honey, Heart Scale
+		then: "One a day. Tomorrow I shall have something you cannot even imagine. Nor can I."
+
+	item Shell Bell @50,40
+	item Magnet @31,33
+	item Net Ball @2,41
+	item Net Ball#at-4-43 @4,43
+	item Net Ball#at-6-42 @6,42
+	item Net Ball#at-9-43 @9,43
+	item Net Ball#at-11-42 @11,42
+	item Super Potion @38,28
+	item Super Potion#at-38-31 @38,31
+	hidden Full Heal @10,17
+	item TM Electroweb @item-tm82-electroweb
+	hidden X SpDef @item-x-sp-def
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Net Ball, Dive Ball, Shell Bell, TM Hail 10000, TM Rain Dance 10000, TM Sunny Day 10000, TM Sandstorm 10000")
+		person sailor#seat @4,6, faces left
+			"A ship, a bed, a nurse. In that order. Always in that order."
+		person woman_2#seat @11,6, faces down
+			before GRASS BADGE: "So you are from abroad! The badges here come one after another. MILO, NESSA, KABU. After KABU most people get a hobby."
+			then: "You are getting on! Remember to eat. LEON once forgot for two days. He was looking for the kitchen."
+
 	room Station   ground LAYOUT_GALAR_ROOM_STATION
+		use tickets(DORA, @ticket-clerk, down, Wedgehurst, Wedgehurst Station@platform, Meetup Spot, Meetup Spot Station@platform, Motostoke, Motostoke Station@platform)
+		person clerk#shop @clerk, faces down
+			sells Poke Ball, Great Ball, Potion, Super Potion, Repel, Fresh Water, Soda Pop, Lemonade
+		person old_woman#bench @7,10, faces left
+			"I am not going anywhere. I like to hear the names called out. WHITE HILL. It sounds like a biscuit."
+		person schoolboy#clock @14,10, faces up
+			before trains open: "One ticket to WEDGEHURST? That is where LEON comes from! His brother lives there and tells everybody!"
+			then: "WYNDON! HAMMERLOCKE! You have a letter, you can go EVERYWHERE!" "I may go as far as the end of the platform."
+		read @clock "The clock is right. The trains are not. They have agreed not to talk about it."
+
 	room Captain's Table   ground LAYOUT_GALAR_HULBURY_CAPTAINS_TABLE
+		person ROSE rose#table @rose, faces right, here if WATER BADGE and not rose dinner
+			"Sit, sit! The chairs are free. The fish is not, but I am paying."
+		person OLEANA oleana#table @2,6, faces up, here if WATER BADGE and not rose dinner
+			"The CHAIRMAN eats at half past. It is twenty-nine minutes past."
+		person SONIA sonia#table @6,6, faces up, here if WATER BADGE and not rose dinner
+			"I have never been anywhere with THREE forks. Which one is for the bread?"
+		scene Dinner with the chairman   once, talk to ROSE#table, if WATER BADGE and not rose dinner
+			ROSE "The WATER BADGE! I had the radio on! NESSA was furious and polite at the same time. That is class!"
+			ROSE "SONIA has told me about the giant in the grass at TURFFIELD. The DARKEST DAY. Do you know what interests me about it?"
+			SONIA "Who the hero was?"
+			ROSE "The POWER! One night, and so much of it that every POKéMON in GALAR grew to the sky. Where did it come from? Where did it GO?"
+			ROSE "One day this land will run out of light, my friends. Not tomorrow. In a thousand years. But somebody has to begin worrying!"
+			OLEANA "The CHAIRMAN begins at five in the morning."
+			ROSE "SONIA, look into that legend for me. There is a vault in HAMMERLOCKE with old tapestries in it. Tell the guard that I sent you."
+			SONIA "Me? Officially? With a STAMP?"
+			OLEANA "Eleven minutes, Mr CHAIRMAN."
+			ROSE "And our champion here goes on to KABU. By way of the mine. Those loud people in front of it? OLEANA has asked them to go."
+			OLEANA "Once."
+			give Rare Candy "He has left something under the napkin."
+			set rose dinner
+			black
+			ROSE vanishes
+			OLEANA vanishes
+			SONIA vanishes
+			light
+		person cook#counter @cook, faces down
+			before WATER BADGE: "We are open. We are always open. I have not seen my bed since the herring came in."
+			once: "You there, with the steady hands! This has to go hot to the timber house beside the station. HOT. Not warm." ; set dish carried
+			if dish carried and not dish brought: "You are still standing here! It is getting WARM!"
+			daily: "They still talk about you in the timber house. Here, today's leftovers from the pocket of a guest. He never comes back for them." ; give one of Nugget, Big Pearl, Pearl, Lucky Egg, Moomoo Milk, Shell Bell
+			then: "Tomorrow there is another dish. Fish. You will never guess."
+		person gentleman#guest @1,7, faces down
+			"I order the same thing every day, and every day the waiter asks me what I would like. It gives me hope."
+		person woman_1#guest @14,7, faces down
+			before rose dinner: "The table in the corner is reserved. For whom, they will not say. There is a cap lying on it."
+			then: "I sat next to the CHAIRMAN! He passed me the salt! I have not used it. I have it here."
+		person old_man_1#guest @18,9, faces down
+			"I was a captain myself. This table is named after me. No, not me. But I sit at it."
+		person little_boy#tank @9,4, faces up
+			"This one here in the tank is called GERALD. I come every day to see that he is still there."
+
 	room Incense Shop   ground LAYOUT_GALAR_HULBURY_INCENSE_SHOP
+		person woman_1#seller @seller, faces down
+			sells Rose Incense, Sea Incense, Wave Incense, Rock Incense, Odd Incense, Lax Incense, Full Incense, Pure Incense, Luck Incense
+		person beauty#nose @8,3, faces up
+			"I smell of ROSE, SEA and ROCK. My husband says I smell of a shipwreck."
+		person old_woman#nose @3,3, faces up
+			"I cannot smell anything any more. I come because it is so quiet in here. Everybody is holding their breath."
+		read @nine-jars "Nine jars. Somebody has left a lid off, and now it is ten smells."
+
 	room Herb Shop   ground LAYOUT_GALAR_HULBURY_HERB_SHOP
+		person old_woman#seller @seller, faces down
+			sells Energy Powder, Energy Root, Heal Powder, Revival Herb
+		person schoolboy#taste @3,7, faces left
+			"I had a cough. I took one spoonful. Now I do not dare to cough."
+		read @small-drawers "A hundred little drawers. BITTER. VERY BITTER. AUNT." "One does not ask."
+
 	room Delivery House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+		person woman_1#hungry @hungry-one, faces down
+			if dish carried and not dish brought: "From the CAPTAIN'S TABLE? And still HOT? In all these years, nobody has..." "Boys! Sit down! It STEAMS! Take these, dear, I insist. They were my late husband's. He was saving them for a hot meal." ; give Nugget 5 ; set dish brought
+			before dish brought: "I order from the CAPTAIN'S TABLE every day. It always comes. It has always given up on the stairs."
+			then: "Hot soup. I had to blow on it! I had forgotten how one blows."
+		person man#house @9,4, faces left
+			"The trains go by right behind the wall. The cups wander about on the shelf. We let them."
+		person little_boy#house @3,6, faces right
+			"When the train comes I shout louder than the train. Mum says it is a draw."

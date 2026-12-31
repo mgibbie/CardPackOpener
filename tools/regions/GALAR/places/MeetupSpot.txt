@@ -1,5 +1,59 @@
+# The end of the line for today: a station house, a green square, and behind it the biggest piece of open country in GALAR.
 place Meetup Spot   kind town, ground LAYOUT_GALAR_MEETUP_SPOT, section MEETUP SPOT
 	north -> Rolling Fields, offset -20
 	door @station-door -> room Station
 
+	fly @station-door+0,1
+	sign @square-board "MEETUP SPOT." "MEET HERE. THEN GO SOMEWHERE ELSE."
+	sign @way-post "NORTH: THE WILD AREA." "DO NOT FEED ANYTHING THAT IS BIGGER THAN YOU."
+
+	person SONIA sonia#train @sonia, faces left, here if trains open and not signed up
+		"I am off into the grass with my notebook. My first field trip! Gran used to do this in the RAIN!"
+	person HOP hop#train @hop, faces left, here if trains open and not signed up and not wool seen
+		"The driver says it may take hours! They are LYING DOWN!"
+	person rail-m#train @league-man, faces up, here if trains open and not signed up
+		"I have asked them nicely, and I have rung the bell. They like the bell."
+	scene Wool on the line   once, talk to HOP#train, if trains open and not signed up and not wool seen
+		HOP "WOOLOO on the line! A whole flock! The train is not going any further!"
+		SONIA "It is not the end of the world. It is the WILD AREA. MOTOSTOKE is right behind it. You can see the chimneys."
+		HOP "On FOOT? Through THAT? There are things in there as big as our HOUSE!"
+		SONIA "The rule is simple. If it is bigger than you and it looks at you: go round it."
+		HOP "And if it is SMALLER than me and looks at me?"
+		SONIA "Then it is a SKWOVET, and your sandwich is gone."
+		HOP "North, across the fields, past the lake and up the big steps! Last one there is a STUNFISK!"
+		set wool seen
+		black
+		HOP vanishes
+		light
+
+	standing WOOLOO#1 @6,18, here if not signed up
+		"It is lying on the rails. The rails are warm."
+	standing WOOLOO#2 @9,18, here if not signed up
+		"Baa. It is not going anywhere. Nor is the train."
+	standing WOOLOO#3 @11,18, here if not signed up
+		"This one is wearing the driver's cap."
+	person hiker#gear @24,13, faces left
+		once: "Going in there? Then take these. When something big comes: throw one the other way." "I started out with ten." ; give Poke Doll 5
+		then: "The dolls work. Only now I have a BEWEAR who thinks I am a toy shop."
+	person backpacker#gear @8,11, faces left
+		"A tent, a pot, a spoon. With that one can live in GALAR. Two spoons, and one can have guests."
+	person man#square @11,17, faces down
+		"I said: at the MEETUP SPOT, at noon. She said: which noon? That was a good question."
+	person woman_2#corner @27,12, faces up
+		before galar champion: "A long-legged bird ran past here, faster than the train! Then it stopped and looked round for the train."
+		then: "The running bird is back! The driver tried to race it. He has asked for a day off."
+	person schoolboy#corner @28,12, faces down
+		"Every part of the WILD AREA has its own weather. I am standing with one foot in the rain."
+	person lass#north @22,3, faces up
+		"I only want to look. I have been only looking for a week."
+
 	room Station   ground LAYOUT_GALAR_ROOM_STATION
+		use tickets(OTIS, @ticket-clerk, down, Wedgehurst, Wedgehurst Station@platform, Hulbury, Hulbury Station@platform, Motostoke, Motostoke Station@platform)
+		person clerk#shop @clerk, faces down
+			sells Poke Ball, Great Ball, Potion, Super Potion, Repel, Poke Doll, Fresh Water, Soda Pop, Lemonade
+		person old_woman#lost @7,10, faces left
+			once: "I look after what people leave on the train. Umbrellas, hats, and this one here. It got out at the wrong station, all alone." "It needs somebody who does not forget it." ; give pokemon EEVEE
+			then: "How is it? Does it still look out of windows? It always wanted the seat by the window."
+		person schoolboy#lost @14,10, faces up
+			"I have missed my train on purpose. The next one has got a BRASS BAND on it."
+		read @clock "The clock says five past. It always says five past. It is very content."

@@ -1,4 +1,84 @@
+# Wheat on both sides and a road through it. MILO walks here before he goes to his stadium.
 place Route 4   kind route, ground LAYOUT_GALAR_ROUTE4, section ROUTE 4
 	north -> Turffield, offset -8
 	door @mine-mouth -> Mine@north-mouth
 
+	sign @route-post "ROUTE 4. NORTH: TURFFIELD." "PLEASE DO NOT WALK THROUGH THE WHEAT. PLEASE."
+	sign @mine-post "GALAR MINE. KNOCK THREE TIMES."
+	sign @field-post "MILO'S FIELD." "IF YOU ARE HUNGRY, TAKE SOME. IF YOU ARE GREEDY, TAKE A SPADE."
+
+	person MILO milo#field @milo, faces down, here if not GRASS BADGE
+		before scene Milo on the road: "Come on, girls! Home we go! It is a match day!"
+		then: "Off to TURFFIELD, just up the road! I will only bring these three in, and then I will be with you!"
+	scene Milo on the road   once, step on @25,14..@27,14, if not GRASS BADGE
+		MILO "Ho there! Hold on a moment, please! They are crossing!"
+		MILO "One... two... where is the third? Ah, she is standing behind you. She likes you."
+		MILO "You are a challenger, are you not? I am MILO. I am the first gym. My mum says I should not be too kind to you all."
+		MILO "I am kind to you before, and I am kind to you afterwards. In between I shall do my very best to flatten you. Will that do?"
+	standing WOOLOO#1 @wooloo-1
+		"It has a straw in its mouth. It has seen that on MILO."
+	standing WOOLOO#2 @wooloo-2
+		"It is standing in the wheat and believes that nobody can see it."
+	standing WOOLOO#3 @wooloo-3
+		"Baa. It sounds satisfied."
+	standing WOOLOO#4 @wooloo-4
+		"It chews in time with a song that only it can hear."
+	trainer JAIME breeder-f @14,37, faces right, sees 3
+		SEEDOT, MEOWTH_GALAR, BUTTERFREE
+		meet "All three of them raised from tiny! With a bottle! Even the SEEDOT!"
+		beaten "Now they all want the bottle again."
+		talk "SEEDOT never drank. It just wanted to be held."
+	trainer BRADLEY breeder-m @13,27, faces right, sees 3
+		LOTAD, ELECTRIKE
+		meet "Rain and lightning! Out here you need both of them!"
+		beaten "And now the sun is out. Typical."
+		talk "LOTAD carries my lunch on its head. That is the whole reason I have it."
+	trainer MIA pokekid @14,18, faces left, sees 4
+		EEVEE, MILCERY
+		meet "I am an EEVEE! Vee! And that is ALSO an EEVEE!"
+		beaten "Veeee..."
+		talk "Under the costume I am wearing another costume. You will never guess of what."
+	trainer SUNNY pokekid#sunny @21,18, faces down, sees 1
+		MILCERY, SWIRLIX
+		meet "Sweet! Sweet! SWEET! And now SOUR!"
+		beaten "Bitter."
+		talk "MIA says I am not in a costume. I AM in a costume. I am a girl called SUNNY."
+	trainer SHANE pokekid#shane @41,18, faces down, sees 4
+		PIKACHU, YAMPER
+		meet "Pika! PIKA! ...That means: battle!"
+		beaten "Pi... ka..."
+		talk "The ears slip down over my eyes. In a battle I see nothing. It makes it more exciting."
+	trainer RHYS pokekid#rhys @41,7, faces left, sees 3
+		JOLTIK, GRUBBIN
+		meet "Mine are the SMALLEST! You will not even FIND them!"
+		beaten "You found them."
+		talk "I had one more. It is somewhere in your hood, I think."
+	person MOLLY backpacker#camp @molly, faces down
+		once: "I have been cycling through GALAR for a year. Without a bicycle, it has been stolen. So: walking." "These wear out so quickly. Take a pair. I have learnt to buy in bulk." ; give Quick Claw
+		then:
+			"Have a seat. The bench is a log. The log is also dinner. No, that was a joke. I hope."
+			heal "Off you go. My regards to your feet."
+	item TM Pin Missile @item-tm07-pin-missile
+	standing DIGLETT#strong @strong-diglett
+		"Only the head shows. The rest of it is a matter of opinion."
+		fight
+	item Sharp Beak @40,35
+	item Nest Ball @46,19
+	item Nest Ball#at-45-20 @45,20
+	item Nest Ball#at-43-18 @43,18
+	item Cleanse Tag @21,23
+	item Silver Powder @3,5
+	hidden Rare Candy @37,43
+	hidden Energy Powder @24,36
+	hidden Energy Powder#at-23-39 @23,39
+	hidden Ether @2,34
+	hidden Paralyze Heal @44,22
+	hidden Paralyze Heal#at-23-18 @23,18
+	hidden Revival Herb @5,10
+	hidden Energy Powder#at-8-15 @8,15
+	hidden Repel @18,14
+	hidden X Accuracy @17,16
+	hidden X Accuracy#at-18-15 @18,15
+	hidden Energy Root @2,8
+	wild grass: MEOWTH_GALAR 29, ELECTRIKE 15, WOOLOO 12, PUMPKABOO 10, YAMPER 10, MILCERY 10, SKWOVET 8, JOLTIK 5, WOOLAM 5, ORCHYNX 5, CUTIEFLY 2, BUDEW 2, PIKACHU 2, EEVEE 2, DIGLETT 1
+	wild rods: MAGIKARP 70, CHEWTLE 20, GOLDEEN 10
