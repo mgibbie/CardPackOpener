@@ -215,6 +215,8 @@ borders between two towns. What a border is made of stands at each join, and bot
 - **AlolaDimensionLab**: HeaheaCity_East_DimensionalResearchLab, HeaheaCity_East_DimensionalResearchLab_3F
 - **AlolaEasternRooms**: MalieCity_CommunityCenter, MalieCity_CommunityCenter_BackRoom, MalieCity_Library, MalieCity_Library_2F
 - **AlolaFalls**: BrookletHill, BrookletHill_LowPond, BrookletHill_MiddlePond, BrookletHill_TotemsDen
+- **AlolaFarMeadow**: UlaulaMeadow
+- **AlolaFarMeadowPoni**: PoniMeadow
 - **AlolaFourhalls**: PokemonLeague_Hub_FlyingChamber, PokemonLeague_Hub_GhostChamber, PokemonLeague_Hub_RockChamber, PokemonLeague_Hub_SteelChamber
 - **AlolaGarden**: MalieGarden, Route11
 - **AlolaGlassPark**: AetherParadise_ConservationArea
@@ -241,8 +243,6 @@ borders between two towns. What a border is made of stands at each join, and bot
 - **AlolaMarinaUlaula**: MalieCity_Pier
 - **AlolaMeadow**: MelemeleMeadow
 - **AlolaMeadowAkala**: AkalaOutskirts, PikachuValley, Route4, Route5, Route5_North
-- **AlolaMeadowPoni**: PoniMeadow
-- **AlolaMeadowUlaula**: UlaulaMeadow
 - **AlolaMegalo**: UltraMegalopolis
 - **AlolaMegaloHall**: MegaloTower
 - **AlolaMegamart**: RoyalAvenue_ThriftyMegamart
@@ -314,7 +314,6 @@ borders between two towns. What a border is made of stands at each join, and bot
 - **AlolaHauoli**: red gates before the tall grass (AlolaYard has one), the pool beside ILIMA's villa (AlolaHeahea has one). Maps: HauoliCity_ShoppingDistrict
 - **AlolaYard**: the clay-yellow court (the battle court serves). Maps: TrainersSchool
 - **AlolaMemorial**: old stone stairs up the hill. Maps: HauoliCemetery
-- **AlolaMeadow**: boardwalks on two heights (they are in AlolaMeadowUlaula). Maps: MelemeleMeadow
 - **AlolaRanch**: a gate of the yard one cannot climb. Maps: PaniolaTown, PaniolaTown_EastYard, PaniolaRanch, Route6
 - **AlolaHeahea**: the hotel, the office block and the second kind of tower: they are in AlolaHeaheaEast. Maps: HeaheaCity
 - **AlolaHeaheaEast**: the porter's gate (a pair of posts and a man serve), the ferry (it is in AlolaHeahea). Maps: HeaheaCity_East, HeaheaCity_HotelGrounds
@@ -1324,7 +1323,7 @@ The notes count: 13 items, 4 trainers.
 
 ### Ula'ula Meadow
 The notes count: 5 items, 5 trainers.
-- **AlolaUlaulaMeadow** wild place 46x34, AlolaMeadowUlaula: boardwalks on two heights over red flowers
+- **AlolaUlaulaMeadow** wild place 46x34, AlolaFarMeadow: boardwalks on two heights over red flowers
   - holds: boardwalks on two heights; red flowers; a find off the upper boards; a photo spot
   - down: AlolaRoute16, 22-25 on sand path, offset 6
   - right: AlolaLakeOfTheMoone, 12-14 on sand path, offset -10
@@ -1639,7 +1638,7 @@ The notes count: 16 items, 6 trainers.
 
 ### Poni Meadow
 The notes count: 7 items, 1 trainers.
-- **AlolaPoniMeadow** wild place 50x34, AlolaMeadowPoni: violet flowers under a purple cliff, wind in all of them
+- **AlolaPoniMeadow** wild place 50x34, AlolaFarMeadowPoni: violet flowers under a purple cliff, wind in all of them
   - holds: brooks with trunks for bridges; violet flowers; a fishing hole; a photo spot; the cave and its rope
   - right: AlolaPoniPlains, 18-19 on sand path, offset 0
   - doors: `resolution-cave-door` to AlolaResolutionCave `east-mouth`

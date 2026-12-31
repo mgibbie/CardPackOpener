@@ -674,7 +674,7 @@ center(R16, P)
 shared(R16, P, 'AetherTrailer', 'TRAILER', 'jars and lamps, and a chair for visitors')
 P = 'Ula\'ula Meadow'
 UM = 'AlolaUlaulaMeadow'
-out(UM, P, 'wild place', 46, 34, drawn('MeadowUlaula'), 'boardwalks on two heights over red flowers', (48, 56))
+out(UM, P, 'wild place', 46, 34, drawn('FarMeadow'), 'boardwalks on two heights over red flowers', (48, 56))
 P = 'The lake of the Sunne or Moone'
 LK = 'AlolaLakeOfTheMoone'
 out(LK, P, 'coast', 42, 40, drawn('Altar'), 'a stone temple in the middle of dark still water', (94, 46))
@@ -852,7 +852,7 @@ PP = 'AlolaPoniPlains'
 out(PP, P, 'wild place', 76, 58, drawn('Poni'), 'golden grass over your head in the wind, one tree leaning on a cliff', (134, -34))
 out('AlolaPlainsGrotto', 'Resolution Cave', 'cave', 16, 12, drawn('CaveRib'), 'a stone stand in the lamp-dark, waiting for a KOMMO-O')
 door(PP, 'grotto-door', 'AlolaPlainsGrotto', 'mouth')
-out('AlolaPoniMeadow', 'Poni Meadow', 'wild place', 50, 34, drawn('MeadowPoni'), 'violet flowers under a purple cliff, wind in all of them', (84, -34))
+out('AlolaPoniMeadow', 'Poni Meadow', 'wild place', 50, 34, drawn('FarMeadowPoni'), 'violet flowers under a purple cliff, wind in all of them', (84, -34))
 P = 'Resolution Cave'
 RS = 'AlolaResolutionCave'
 out(RS, P, 'cave', 46, 32, drawn('CaveDeep'), 'green-black rock with great bites out of it')
@@ -1016,7 +1016,6 @@ GAPS = {
     'AlolaHauoli': 'red gates before the tall grass (AlolaYard has one), the pool beside ILIMA\'s villa (AlolaHeahea has one)',
     'AlolaYard': 'the clay-yellow court (the battle court serves)',
     'AlolaMemorial': 'old stone stairs up the hill',
-    'AlolaMeadow': 'boardwalks on two heights (they are in AlolaMeadowUlaula)',
     'AlolaRanch': 'a gate of the yard one cannot climb',
     'AlolaHeahea': 'the hotel, the office block and the second kind of tower: they are in AlolaHeaheaEast',
     'AlolaHeaheaEast': 'the porter\'s gate (a pair of posts and a man serve), the ferry (it is in AlolaHeahea)',

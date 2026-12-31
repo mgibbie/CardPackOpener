@@ -27,16 +27,16 @@ ROCK = ('eed5cd', 'deb4a4', 'bd948b', '9c7373', '835a5a', '624152', '413141')
 STONE = {'Akala': ('f8e8c0', 'e8c694', 'cc9c68', 'a87850', '80563e', '5c3e38', '3c2c36'),
          'Ulaula': ('fcdcc0', 'eaae88', 'cc805e', 'a65e4a', '7e4640', '5a3438', '3a2636'), 'Poni': ('ece0f0', 'cab8d8', 'a694bc', '8478a2', '665a88', '4c4270', '322c54')}
 #        and what our own sets paint with Akala's yellow rock (the bank 'rock' of the meadows and the jungle) is violet there too
-VIOLET = {'Poni': ['AlolaMeadow', 'AlolaJungle']}
+VIOLET = {'Poni': ['AlolaFarMeadow', 'AlolaJungle']}
 #        and rosy on Melemele, whose meadow lies between cliffs of General's own stone
 ROSY = {'Melemele': ['AlolaMeadow']}
 #        and grey on Ula'ula, where its meadow lies between Routes 16 and 17
-GREYED = {'Ulaula': ['AlolaMeadow']}
+GREYED = {'Ulaula': ['AlolaFarMeadow']}
 #        the jungle of Poni stands wall to wall with the woods of the Plains and the Ancient Path: General's own leaves there, and the blue sea
 OPEN = {'Poni': ['AlolaJungle']}
 SETS = {
     'AlolaIsle': 'Melemele', 'AlolaHomes': 'Melemele', 'AlolaHauoli': 'Melemele', 'AlolaBeachfront': 'Melemele', 'AlolaYard': 'Melemele', 'AlolaMemorial': 'Melemele Akala',
-    'AlolaMarina': 'Melemele Akala Ulaula', 'AlolaShore': 'Melemele Akala', 'AlolaStrand': 'Ulaula Poni Melemele', 'AlolaMeadow': 'Melemele Akala Ulaula Poni', 'AlolaRanch': 'Akala',
+    'AlolaMarina': 'Melemele Akala Ulaula', 'AlolaShore': 'Melemele Akala', 'AlolaStrand': 'Ulaula Poni Melemele', 'AlolaMeadow': 'Melemele Akala', 'AlolaFarMeadow': 'Ulaula Poni', 'AlolaRanch': 'Akala',
     'AlolaHeahea': 'Akala', 'AlolaHeaheaEast': 'Akala', 'AlolaCoastRoad': 'Akala', 'AlolaRoyal': 'Akala', 'AlolaResort': 'Akala', 'AlolaKonikoni': 'Akala', 'AlolaJungle': 'Akala Poni', 'AlolaFalls': 'Akala',
     'AlolaLava': 'Akala AkalaAsh', 'AlolaRust': 'Ulaula', 'AlolaMalie': 'Ulaula', 'AlolaGarden': 'Ulaula', 'AlolaDesert': 'Ulaula', 'AlolaWaste': 'Ulaula',
     # the wall of Po Town parts its wet green from the olive of the island; Route 17 lies outside it
