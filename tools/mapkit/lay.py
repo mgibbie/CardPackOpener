@@ -228,7 +228,6 @@ def coast(board, x, y, side):
         if not (0 <= x < board.w and 0 <= y < board.h):
             return True
         c = board.g[y][x]
-        c = board.under.get((x, y), c) if c == '?' else c      # a ship or a pier stands on what is under it
         if c not in board.sheet.rocks:
             letter = board.sheet.letters.get(c, {})
             return not letter.get('coast') and letter.get('level') != 1      # the shallows and the sea are both water
