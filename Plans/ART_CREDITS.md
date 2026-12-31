@@ -28,3 +28,8 @@ JOHTO's gym leaders, its Elite Four, SILVER, CHRIS, EUSINE, the sages, the elder
 FIRE ASH**'s sheets (**Reinhartmax**), at half size; where it has no back view, one was drawn from the same colours
 (`tools/import_people_faces.py`). HOENN's and KANTO's come from the pret community's pokeemerald and pokefirered, like the
 rest of those regions.
+
+## Galar's people
+24 of GALAR's people (its Gym Leaders, LEON, HOP, SONIA, MAGNOLIA, BEDE, MARNIE, ROSE, OLEANA, Team Yell, MUSTARD, KLARA, AVERY and PEONY)
+walk in **POKéMON FIRE ASH**'s sheets (**Reinhartmax**), at half size; where it has no back view or no step, one was made from the same
+colours.
