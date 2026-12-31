@@ -38,7 +38,7 @@ place Tower Summit   kind building, ground LAYOUT_GALAR_TOWER_SUMMIT, section TO
 		HOP "THEY HAVE COME! They have come BACK! For US! After three thousand YEARS! TOGETHER now!"
 		heal
 		battle wild ETERNATUS, boss
-			gone: "The hand closes, grows small, and falls into your open BALL as if it had been tired for a very long time." ; give pokemon ETERNATUS
+			gone: "The hand closes and grows small, and then it is quite quiet, as if it had been tired for a very long time." ; give pokemon ETERNATUS
 			caught: "The BALL closes. It does not rock. It is as if it had been tired for a very long time."
 			ran: HOP "The wolves are holding it! ONCE MORE!" ; black ; ZACIAN vanishes ; ZAMAZENTA vanishes ; light ; end for now
 		black
@@ -74,7 +74,7 @@ place Tower Summit   kind building, ground LAYOUT_GALAR_TOWER_SUMMIT, section TO
 		cry ZACIAN
 		"The wolf leaps. Not at the brothers. Not at HOP. It has chosen you. It wants to know who you are."
 		battle wild ZACIAN, boss
-			gone: "It lies down before you, breathes, and lays its head on your BALL. It has decided." ; give pokemon ZACIAN
+			gone: "It lies down before you, breathes, and lays its head on your foot. It has decided." ; give pokemon ZACIAN
 			caught: "The BALL closes round it. For a moment you smell moss and fog."
 			ran: HOP "It is still up there! It is WAITING for you!" ; end for now
 		black

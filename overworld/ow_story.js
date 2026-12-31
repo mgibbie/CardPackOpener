@@ -28,6 +28,7 @@ import { reconcileAwakeningResolution } from './awakening_sync.js';
 import { Journal } from './journal.js';
 import { joinKalosLegends } from './ow_kalos_legends.js';
 import { joinAlolaLegends } from './ow_alola_legends.js';
+import { joinGalarLegends } from './ow_galar_legends.js';
 import { battle, cutscene, dialog, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { S } from './ow_state.js';
@@ -614,6 +615,7 @@ export async function runMapSetupScripts(isBoot, opts) {
 	reconcileAwakeningResolution();   // the decomp vars the Hoenn awakening's resolution leaves (awakening_sync.js)
 	applyRestedSceneOutcomes(world.current?.name);   // after the snapshot, so the objects it hides reload
 	joinAlolaLegends();
+	joinGalarLegends();
 	joinKalosLegends();              // ...and KALOS's: who is caught does not stand there again (ow_kalos_legends.js)
 	const run = () => {
 		_setupMode = travel ? 'travel' : 'load';
