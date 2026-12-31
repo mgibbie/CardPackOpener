@@ -263,6 +263,185 @@ export const MORE = {
 		water: [{id:'brailip',min:21,max:29,w:5}],
 		fishing: [{id:'brailip',min:21,max:29,w:5,rod:3}],
 	},
+	'MAP_GALAR_AXEWS_EYE': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_BALLIMERE_LAKE': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_BALLIMERE_LAKE_EAST': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_BALLIMERE_LAKE_NORTH': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_BALLIMERE_LAKE_SOUTH': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_BRAWLERS_CAVE': {
+		water: [{id:'feloam',min:1,max:1,w:5}],
+	},
+	'MAP_GALAR_BRIDGE_FIELD': {
+		water: [{id:'finjoy',min:1,max:1,w:5}],
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_CHALLENGE_BEACH': {
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_CIRCHESTER_BAY': {
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_COURAGEOUS_CAVERN': {
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_COURAGEOUS_CAVERN_PILLAR_HALL': {
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_DUSTY_BOWL': {
+		water: [{id:'bubbalo',min:1,max:1,w:5}],
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_EAST_LAKE_AXEWELL': {
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_EAST_LAKE_AXEWELL_SOUTH_SHORE': {
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_FIELDS_OF_HONOR': {
+		water: [{id:'shrimputy',min:1,max:1,w:5}],
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_FIELDS_OF_HONOR_BEACH': {
+		water: [{id:'privatyke',min:1,max:1,w:5}],
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_FOREST_OF_FOCUS': {
+		water: [{id:'fortog',min:1,max:1,w:5}],
+		fishing: [{id:'fortog',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_FRIGID_SEA': {
+		water: [{id:'floatoy',min:1,max:1,w:5}],
+		fishing: [{id:'floatoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_FRIGID_SEA_EAST': {
+		water: [{id:'floatoy',min:1,max:1,w:5}],
+		fishing: [{id:'floatoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_GIANTS_BED': {
+		water: [{id:'aqualisk',min:1,max:1,w:5}],
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_GIANTS_BED_EAST': {
+		water: [{id:'aqualisk',min:1,max:1,w:5}],
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_GIANTS_BED_SOUTH': {
+		water: [{id:'volkritter',min:1,max:1,w:5}],
+		fishing: [{id:'volkritter',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_GALAR_GIANTS_CAP': {
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_GIANTS_FOOT': {
+		water: [{id:'eletux',min:1,max:1,w:5}],
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_GALAR_GIANTS_FOOT_RIVER': {
+		water: [{id:'swirlpool',min:1,max:1,w:5}],
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_GIANTS_MIRROR': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_HONEYCALM_ISLAND': {
+		water: [{id:'finjoy',min:1,max:1,w:5}],
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_GALAR_HONEYCALM_SEA': {
+		water: [{id:'bubbalo',min:1,max:1,w:5}],
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_GALAR_INSULAR_SEA': {
+		water: [{id:'shrimputy',min:1,max:1,w:5}],
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_GALAR_LAKE_OF_OUTRAGE': {
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_LOOP_LAGOON': {
+		land: [{id:'squick',min:1,max:1,w:5}],
+		fishing: [{id:'fortog',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_MINE_NO_2': {
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_MOTOSTOKE_RIVERBANK': {
+		water: [{id:'blubbark',min:1,max:1,w:5}],
+		fishing: [{id:'blubbark',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_NORTH_LAKE_MILOCH': {
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_ROUTE_2': {
+		fishing: [{id:'brailip',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_ROUTE_2_LAKE': {
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_ROUTE_2_LAKESIDE': {
+		fishing: [{id:'bullfount',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_ROUTE_4': {
+		fishing: [{id:'volkritter',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_ROUTE_5': {
+		fishing: [{id:'finlock',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_ROUTE_6': {
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_ROUTE_9': {
+		fishing: [{id:'brailip',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_ROUTE_9_SHORE': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_SLUMBERING_WEALD': {
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_SOOTHING_WETLANDS': {
+		fishing: [{id:'fortog',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_SOUTH_LAKE_MILOCH': {
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_STEPPING_STONE_SEA': {
+		water: [{id:'mistiger',min:1,max:1,w:5}],
+		fishing: [{id:'mistiger',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_GALAR_STEPPING_STONE_SEA_SOUTH': {
+		water: [{id:'mistiger',min:1,max:1,w:5}],
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:1}],
+	},
+	'MAP_GALAR_TRAINING_LOWLANDS': {
+		water: [{id:'volkritter',min:1,max:1,w:5}],
+		fishing: [{id:'volkritter',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_WEST_LAKE_AXEWELL': {
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_WORKOUT_SEA': {
+		water: [{id:'privatyke',min:1,max:1,w:5}],
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_WORKOUT_SEA_EAST': {
+		water: [{id:'privatyke',min:1,max:1,w:5}],
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_GALAR_WORKOUT_SEA_WEST': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
 	'MAP_GRANITE_CAVE_1F': {
 		land: [{id:'lunapup',min:6,max:10,w:5,time:'day'}],
 	},

@@ -144,7 +144,7 @@
 		]
 	},
 	{
-		"region": "GALAR", "stem": "Galar", "after": "SINNOH", "open": false,
+		"region": "GALAR", "stem": "Galar", "after": "SINNOH", "open": true,
 		"league": "in WYNDON, at the top of the map",
 		"needs": {"file": "scripts/GalarHulbury.json", "key": "GalarHulbury_OnTransition"},
 		"gates": {"surf": {"flag": "FLAG_GALAR_EV_BIKE_FLOATS", "name": "ROTOM BIKE that floats"}},

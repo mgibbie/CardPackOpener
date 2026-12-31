@@ -1,17 +1,18 @@
-// legendaries_postgame.js — HOOPA's rings: the 39 legendaries that belong to no region in the game yet.
+// legendaries_postgame.js — HOOPA's rings: the 32 legendaries that belong to no region in the game yet.
 //
 // The full game ends with SINNOH's League (owner, 2026-12-28). A legendary with a home in one of our regions is met
-// there; every other one waits until you are SINNOH's CHAMPION, when HOOPA's rings open at the bottom of 39
+// there; every other one waits until you are SINNOH's CHAMPION, when HOOPA's rings open at the bottom of 32
 // dungeons and let them through. When a region is built its own legendaries move home: their rows leave this table.
 // (The 12 of Sinnoh that stood in other regions' caves before Sinnoh was playable have gone, and so have UNOVA's 13,
-// KALOS's 5 and ALOLA's 18, who live there now, ow_unova_legends.js, ow_kalos_legends.js, ow_alola_legends.js: RETIRED below.)
+// KALOS's 5, ALOLA's 18 and 7 of GALAR's, who live there now, ow_unova_legends.js, ow_kalos_legends.js, ow_alola_legends.js,
+// ow_galar_legends.js: RETIRED below.)
 //
 // Every square is the DEEPEST REACHABLE one of its dungeon, one legendary to a dungeon, found once by flood-filling from
 // that map's own warps with the engine's `isPassable` (tools/survey_dungeons.mjs); legendary_placement_test walks to
 // each one. ow_legendaries.js merges this into LEGENDARY_ENCOUNTERS and draws the ring.
 //
 // No level is written here. You meet them 1 level above the strongest of your team, the mightiest (base stats of 680 and
-// up) 2 above, and those also wait until 8 of the others are caught.
+// up) 2 above, and those also wait until 8 of the others are caught. (None is left in a ring since ETERNATUS went home to GALAR.)
 import * as Badges from './badges.js';
 import * as Story from './events.js';
 
@@ -23,7 +24,8 @@ export const ringsOpen = () => Badges.isChampion('SINNOH');
 const RETIRED = ['uxie', 'mesprit', 'azelf', 'dialga', 'palkia', 'heatran', 'regigigas', 'giratina', 'cresselia', 'darkrai', 'shaymin', 'arceus',
 	'victini', 'cobalion', 'terrakion', 'virizion', 'tornadus', 'thundurus', 'reshiram', 'zekrom', 'landorus', 'kyurem', 'keldeo', 'meloetta', 'genesect',
 	'xerneas', 'yveltal', 'zygarde', 'diancie', 'volcanion',
-	'tapukoko', 'tapulele', 'tapubulu', 'tapufini', 'nihilego', 'buzzwole', 'pheromosa', 'xurkitree', 'celesteela', 'kartana', 'guzzlord', 'necrozma', 'magearna', 'marshadow', 'stakataka', 'blacephalon', 'zeraora', 'melmetal'];
+	'tapukoko', 'tapulele', 'tapubulu', 'tapufini', 'nihilego', 'buzzwole', 'pheromosa', 'xurkitree', 'celesteela', 'kartana', 'guzzlord', 'necrozma', 'magearna', 'marshadow', 'stakataka', 'blacephalon', 'zeraora', 'melmetal',
+	'zacian', 'eternatus', 'zarude', 'regieleki', 'regidrago', 'glastrier', 'spectrier'];
 
 // how many of the placed legendaries a save has already caught
 export function legendsCaught() {
@@ -45,15 +47,8 @@ export const POSTGAME_LEGENDS = {
 	MAP_MOUNT_MORTAR_1F_INSIDE: ring('manaphy', 490, 35, 38),
 	// Kalos (1): no place in KALOS is HOOPA's; its other five are at home there
 	MAP_SEVEN_ISLAND_SEVAULT_CANYON: ring('hoopa', 720, 0, 8),
-	// Galar (8)
-	MAP_SILVER_CAVE_ROOM_1: ring('zacian', 888, 0, 14),
+	// Galar (1): there ZAMAZENTA goes with HOP, and nobody can get one; its other seven are at home there
 	MAP_SILVER_CAVE_ROOM_2: ring('zamazenta', 889, 0, 26),
-	MAP_METEOR_FALLS_STEVENS_CAVE: ring('eternatus', 890, 25, 8, true),
-	MAP_MAGMA_HIDEOUT_1F: ring('zarude', 893, 3, 20),
-	MAP_SAFARI_ZONE_EAST: ring('regieleki', 894, 12, 19),
-	MAP_MAGMA_HIDEOUT_2F_1R: ring('regidrago', 895, 5, 11),
-	MAP_POKEMON_TOWER_5F: ring('glastrier', 896, 19, 14),
-	MAP_BURNED_TOWER_B1F: ring('spectrier', 897, 9, 0),
 	// Hisui (1)
 	MAP_MAGMA_HIDEOUT_2F_2R: ring('enamorus', 905, 21, 7),
 	// Paldea (27)
