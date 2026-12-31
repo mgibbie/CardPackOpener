@@ -11,6 +11,7 @@ import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { whiteOut } from './ow_places.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { runScriptLabel } from './ow_story.js';
+import { kalosLegendAt } from './ow_kalos_legends.js';
 import { spent } from './ow_unova_legends.js';
 import { skyAfter } from './ow_weather.js';
 import { scaleLegendaryLevel } from './ow_scaling.js';
@@ -228,10 +229,12 @@ export function legendariesHere() {
 // the legendary a map's own SCRIPT battles (Crystal's Ilex Forest shrine:
 // `loadwildmon CELEBI` + `startbattle`) when the tile system places the same
 // species here: the script's battle takes that entry's flag, so a save still
-// gets one of it whichever way it comes (ow_scaling.js startScriptedWildBattle)
+// gets one of it whichever way it comes (ow_scaling.js startScriptedWildBattle).
+// KALOS's five are met by their maps' scripts and by nothing else: they have rows of their own (ow_kalos_legends.js)
 export function scriptLegendFor(species) {
-	const v = LEGENDARY_ENCOUNTERS[world.current?.map?.id];
-	if (!v || !species) return null;
+	const here = world.current?.map?.id, v = LEGENDARY_ENCOUNTERS[here];
+	if (!species) return null;
+	if (!v) return kalosLegendAt(here, species);
 	return (Array.isArray(v) ? v : [v]).find(e => e.species === species) || null;
 }
 /** a legendary of UNOVA's homes stands in the way: you stop before it, and Z meets it (the older ones are walked into) */
@@ -307,9 +310,10 @@ export function hideResolvedLegendaryObjects() {
 // mean, LEECH SEED or poison taking the last HP in the turn that a ball which broke
 // free (or a failed RUN) spent, read as "I fled and it never came back"
 // (bug:1794281768146). Running never removes it; only a KO or a catch does.
+// A HALL OF FAME brings back only what the POKeDEX does not have: one that came by a trade is not coming.
 export function legendFaintedNotice(e) {
 	const name = battle.lastFoe?.name || String(e?.species || 'It').toUpperCase();
-	hud.textContent = `${name} fainted... it will ${e?.ko ? 'be back after your next HALL OF FAME' : 'not be seen here again'}.`;
+	hud.textContent = `${name} fainted... it will ${e?.ko && !Dex.isCaught(e.species) ? 'be back after your next HALL OF FAME' : 'not be seen here again'}.`;
 }
 // quiet: a scene has just said it all (special UnovaLegend), so no line of its own before the battle.
 // A home of UNOVA's (ow_unova_legends.js) may also refuse you, or have a scene to play the first time you come up to it.
