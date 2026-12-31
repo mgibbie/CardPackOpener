@@ -14,11 +14,11 @@ export const CREDITS = [
 		['Tools and help', ['Rangi (Polished Map, Tilemap Studio)', 'FIQ', 'Luna', 'Bloodless']],
 		['Built on', ['pokecrystal, by the pret community']],
 	] },
-	{ title: 'PEOPLE OF JOHTO, UNOVA AND KALOS', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [
+	{ title: 'PEOPLE OF JOHTO, UNOVA, KALOS AND ALOLA', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [
 		['Pictures of people', ['Reinhartmax and the FIRE ASH team']],
 	] },
-	{ title: 'ALOLA, GALAR', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [
-		['Maps (these regions are still to come)', ['Grip', 'JasonParadox64']],
+	{ title: 'GALAR', from: 'POKeMON FIRE ASH by Reinhartmax', lines: [
+		['Maps (this region is still to come)', ['Grip', 'JasonParadox64']],
 	] },
 ];
 

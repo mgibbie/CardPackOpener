@@ -1,0 +1,19 @@
+# Grey ground, black sky, stars. It is so quiet here that one hears one's own shoes. Somebody has planted towers.
+place Ultra Crater   kind route, ground LAYOUT_ALOLA_ULTRA_CRATER
+
+	scene Back out of the silence   every time, step on @hole-back
+		ask "The hole is the only coloured thing far and wide. Back to the ALTAR?"
+			yes: black ; shake ; warp to Altar of The Sunne@12,12
+			no: you walk down 1
+	read @12,14 "A small round crater. In the middle lies a single pebble. It looks as if somebody had been waiting for that all along."
+	read @18,14 "A tower like bamboo, as high as a house. You knock. From inside somebody knocks back. ONCE. Politely."
+	read @25,14 "Over the edge of the world hangs a pale planet. There is a light on it. While you are looking it goes out, as if somebody were going to bed."
+	read @28,17 "Here a tower has stood until lately. The hole is round and black at the rim. The tower is probably on its way."
+	standing CELESTEELA @celesteela, faces down
+		"The last tower in the crater turns round. It has got a face up there, a small kind one. The ground trembles, and it rises up out of the earth as one gets up out of an armchair." ; shake
+		cry CELESTEELA
+		fight, boss
+			gone: "It lifts off, quite slowly, on two long flames. After a while it is one of the stars."
+			caught: "In the ball it is very heavy. And then, all at once, as light as a wish."
+			ran: "It has sat down again. From the outside it is a tower."
+	item Star Piece @16,14

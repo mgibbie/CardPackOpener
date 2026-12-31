@@ -1,0 +1,40 @@
+# The oldest part. A rock in a moss coat, a pond, a hollow log, and somebody who wants it to stay quiet.
+place Lush Jungle North   kind route, ground LAYOUT_ALOLA_LUSH_JUNGLE_NORTH, section Lush Jungle
+	south -> Lush Jungle South, offset 0
+	door @log -> Lush Jungle West@log, open ground
+
+	sign @jungle-north-sign "THE MOSSY ROCK." "EEVEE GOES GREEN HERE, SOME SAY. PLEASE DO NOT PULL OFF THE MOSS."
+	read @mossy-rock
+		if EEVEE in the party and not moss leaf given: "The moss is as soft as a bed. EEVEE has laid one paw on it and shut its eyes." "When it opens them there is a green stone under the paw." ; give Leaf Stone ; set moss leaf given
+		then: "The moss is as soft as a bed, and as deep as an arm. Somewhere inside is a rock."
+	person GLOW ITEM_BALL#herb @9,11, here if trial of grass begun and not herb found
+		"Something glows in the short grass. It smells of medicine, and of old socks."
+	scene In the short grass   once, talk to GLOW#herb, if trial of grass begun and not herb found
+		"Something glows in the short grass. It smells of medicine, and of old socks."
+		battle wild FOMANTIS, no catching
+			gone: set herb found ; "That was its bed. Under it grows the HERB. You are a little ashamed, and pick it."
+			ran: set herb found ; "It has moved house. Under its bed grows the HERB."
+		GLOW vanishes
+	trainer AWENDELA woman_3#moss @17,12, faces left, sees 3
+		COMFEY, MORELULL
+		meet "Quiet! I am making a wreath! COMFEY picks the flowers and I hold the string!"
+		beaten "And now it has come undone. Never mind. It is prettier so."
+		talk "I hung a wreath on that rock. The next day it was grown in."
+	person ORANGURU ORANGURU#sage @26,9, faces left
+		cry ORANGURU ; "It fans itself with a leaf and looks at you as if you had asked something foolish."
+	person PASSIMIAN PASSIMIAN#left @11,20, faces right
+		cry PASSIMIAN ; "It throws a berry. You are in the way. It waits, politely, with its arm up."
+	person PASSIMIAN PASSIMIAN#right @16,20, faces left
+		cry PASSIMIAN ; "It catches the berry with one hand and looks at the other one: your turn."
+
+	trainer MALLOW mallow#petal @captain-mallow, faces down, from ilima petal
+		TREVENANT (Natural Cure; Horn Leech, Shadow Claw, Leech Seed, Will-O-Wisp), SHIINOTIC (Effect Spore; Moonblast, Giga Drain, Spore, Ingrain), TSAREENA (Queenly Majesty; Power Whip, High Jump Kick, Zen Headbutt, U-turn; holding Miracle Seed)
+		meet "ILIMA has told you, has he? The green petal! I have pressed it in my cookery book, at the page with the cake." "You get it. Of course you get it. But MINA said: only for a real fight. So let's cook!"
+		beaten "Boiled over! It's EVERYWHERE!"
+		won: set mallow petal ; "The GREEN PETAL. And look, LANA has left me hers for you as well. The BLUE one. She did not want to say goodbye to it. She cried. It was sea water, she says." ; "KIAWE has the red one, up on WELA VOLCANO."
+		talk "KIAWE has the red one, up on WELA VOLCANO. Tell him there is soup on Thursday. He will know what that means. He will be frightened."
+	item Revival Herb @8,11
+	item Heal Powder @31,6
+	item Max Revive @6,24
+	hidden Hyper Potion @12,18
+	wild grass: FOMANTIS 17, STEENEE 11, TRUMBEAK 10, COMFEY 9, METAPOD 9, BONSLY 9, HOOTHOOT 9, GOLBAT 6, TIKIKI 6, SCURLEY 6, PASSIMIAN 5, PARAS 4, MORELULL 4, SALANDIT 4, DUGTRIO_ALOLA 4, PINSIR 3, BOUNSWEET 3, ZUBAT 1, BUTTERFREE 1, SUDOWOODO 1, CATERPIE 1, HAPPINY 1, ORANGURU 1, NOCTOWL 1, DIGLETT_ALOLA 1, CROBAT 1, SALAZZLE 1, VOLCARONA 1, LARVESTA 1

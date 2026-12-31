@@ -1,0 +1,163 @@
+# A road up the west coast in steps: graves, a motel with four doors, a farm, and at the top a striped barrier.
+place Route 2   kind route, ground LAYOUT_ALOLA_ROUTE2
+	south -> Hau'oli City Shopping District, offset -14
+	east -> Hau'oli Cemetery, offset 46
+	east-2 -> Berry Fields, offset 24
+	east-3 -> Route 3, offset -8
+	door @motel-room1-door -> room Motel Room 1
+	door @motel-room2-door -> room Motel Room 2
+	door @motel-room3-door -> room Motel Room 3
+	door @motel-room4-door -> room Motel Room 4
+	door @golf-house-door -> room Golf House
+	door @verdant-cavern-door -> Verdant Cavern@east-mouth
+
+	fly @fly-landing
+	sign @route-sign "ROUTE 2." "UPHILL ALL THE WAY. DOWNHILL ALL THE WAY BACK."
+	sign @cemetery-sign "HAU'OLI CEMETERY." "THEY HAVE THE BEST VIEW."
+	sign @berry-fields-sign "BERRY FIELDS." "ONE TASTE IS FREE. TWO IS THEFT."
+	sign @motel-sign "MOTEL." "FOUR DOORS. ONE TOWEL EACH."
+	sign @gate-sign "TRIAL OF ILIMA." "NOBODY PASSES THIS BARRIER BEFORE THE TRIAL. NOT EVEN ILIMA'S MOTHER."
+	person MAHI guide-m#gate @41,9, faces down
+		before ilima trial: "Beyond the barrier lies ROUTE 3. First the trial, then the road." "The cave is over there, beside the CENTER. Do not feed anything in it."
+		before captain joke done: "Would you like to open the barrier once? You pull on this rope." "It is the best part of my work, and today I give it to you."
+		then: "Up. Down. Up. Down." "I have asked for a second barrier. For company."
+	person boy#top @19,13, faces right
+		before ilima trial: "My brother went into that cave as a trial-goer." "He came out as somebody who no longer likes holes."
+		then: "You looked into all the holes! And there was something in ALL of them?"
+	person fisher#truck @16,30, faces left
+		"There is an old truck behind the motel. No wheels, no driver." "And no POKéMON under it. I have looked. Everybody looks."
+	person MEOWTH MEOWTH_ALOLA @19,44, faces down, until lost cat home
+		before cat seen once: cry MEOWTH_ALOLA ; "It looks at you. You look at it. It looks away first, and then it is offended." ; set cat seen once ; give X Speed
+		before cat seen twice: cry MEOWTH_ALOLA ; "It looks at you for longer this time." "It pushes something across to you with one paw, as if it were a bill." ; set cat seen twice ; give X Attack
+		then: cry MEOWTH_ALOLA ; "This time it blinks slowly. That is a yes." "It trots down to the motel with its tail in the air." ; set lost cat home ; give X Special
+	person woman_2#cat @20,43, faces left
+		before lost cat home: "She will not come when I call. You must not grab her. You must LOOK at her, until she gives in."
+		then: "She is indoors and has the bed. I have the chair. All is well."
+	shut @choke-ilima, back left, until ilima trial by MAHI "The barrier stays down until ILIMA is content." "The cave beside the CENTER, please."
+	trainer KRYSTAL beauty @23,66, faces left, sees 3
+		GASTLY, CUTIEFLY
+		meet "One of mine is all wings, and one of mine is all breath."
+		beaten "And now one is all sulks."
+		talk "GASTLY fogs up my mirror. I have stopped minding. I look better in fog."
+	trainer DYLAN child-m @31,56, faces left, sees 3
+		DRIFLOON
+		meet "I am holding HER. She is not holding ME."
+		beaten "She let go! No wait. I let go."
+		talk "Mum ties my shoes twice on windy days."
+	trainer ASHLEY backpacker @18,58, faces right, sees 4
+		COTTONEE, EKANS
+		meet "I carry everything I own, and I own very little. This, for example!"
+		beaten "Now I own one defeat more."
+		talk "There is a STAR PIECE behind the rocks. I am waiting for somebody with a TAUROS."
+	trainer MALIA child-f @24,30, faces left, sees 2
+		CUTIEFLY, SMEARGLE
+		meet "He has painted my hat! Now he paints YOU!"
+		beaten "Green suits you."
+		talk "It comes off in the rain. Mostly."
+	trainer JAY breeder @27,41, faces down, sees 3
+		BUTTERFREE, ROCKRUFF
+		meet "I raised them both by hand. That is why both of them bite my hand."
+		beaten "Down, both of you! No, not you, {player}."
+		talk "Love is mostly plasters."
+	trainer ISABELLA lass @31,14, faces up, sees 3
+		MISDREAVUS, FLABEBE
+		meet "I am guarding a treasure in the grass. That is, I have dropped it."
+		beaten "You found it? No? Then I go on guarding."
+		talk "I shall sit here until it finds me."
+	item Star Piece @13,47
+	item Super Potion @12,32
+	item Heal Ball @35,48
+	item Revive @33,2
+	item Super Potion#at-35-22 @35,22
+	hidden Repel @16,32
+	hidden Ether @14,33
+	hidden Stardust @35,8
+	berry Lum @31,7
+	berry Oran @32,7
+	rock @12,43
+	rock @13,43
+	wild grass: EKANS 18, SPEAROW 13, CUTIEFLY 13, MAKUHITA 11, DROWZEE 11, SMEARGLE 10, YUNGOOS 7, RATTATA_ALOLA 7, GROWLITHE 7, POGOROO 6, SCORCHET 6, ABRA 3, MEOWTH_ALOLA 3, FURFROU 3, CRABRAWLER 2, DUNSPARCE 1
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Super Potion, Heal Ball, Nest Ball, Luxury Ball, X Speed, X Attack, X Defend, Guard Spec, Dire Hit, X Accuracy, X Special")
+		use cafe(TAPU COCOA)
+		person HAU hau#center @8,6, faces down, here if tauros gone and not ilima trial
+			once: "{player}! I have been waiting for you! And eating. Mostly eating." "Here, I bought too many. No, I did not eat THESE. They are for the cave." ; give Revive 3
+			then: "I have done the trial already! I was afraid three times, and once it was only my own foot."
+		person hiker#trade @4,6, faces left
+			trade SPEAROW for MACHOP named MAKANI, holding Oran Berry
+				ask "I need somebody who flies ahead and looks. Your SPEAROW for my MACHOP?"
+				no "Then I shall go on getting lost."
+				done "He carries your bag. Do not let him carry you."
+		person lass#hall @11,5, faces down
+			before ilima trial: "ILIMA drank tea here before the trial. He held the cup with one finger out." "I have practised it since. I have broken two cups."
+			then: "You did the trial? Then you know what it sounds like, in there." "Skitter. Skitter. Then nothing. The nothing is the worst."
+
+	room Motel Room 1   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+		person tourist#room @2,4, faces right
+			before looker called: "The bed is hard, the towel is thin, and through the window one sees the whole sea." "Five stars."
+			then: "Somebody next door talks all night about HOLES IN THE SKY." "I have asked for a room further away."
+		read @6,4 "A picture of a WAILORD. The frame is too small." "It goes on behind the wall, one supposes."
+
+	room Motel Room 2   ground LAYOUT_ALOLA_ROUTE2_MOTEL_ROOM2
+		person gentleman#balls @ball-seller, faces down
+			once: "I am a traveller in balls. NEST BALLS! For the small, the shy, the new." "Try ten. If they work, tell people. If not, I was never here." ; give Nest Ball 10
+			then: "I leave tomorrow. I have been leaving tomorrow for six years."
+		read @4,2 "A case full of balls, sorted by smell."
+
+	room Motel Room 3   ground LAYOUT_ALOLA_ROUTE2_MOTEL_ROOM3
+		person sinnoh_maid#room @4,6, faces up, until nihilego caught up
+			"This room is booked. By the police, I think. They have paid in stamps." "Do not tell anybody. I have told only six people."
+		person LOOKER looker @looker, faces right, here if nihilego caught up and not third call
+			before second call: "Come in, come in, shut the door. There are three of us and one chair."
+			before buzzwole caught up: "BUZZWOLE stands in MELEMELE MEADOW, among the flowers, and shows them its arms." "Go there first."
+			before pheromosa caught up: "And PHEROMOSA in VERDANT CAVERN. It is quick, and it finds us ugly. Do not take it to heart."
+			then: "Two in one island! I must telephone. Go ahead to ROUTE 8, to the first room. We will come after."
+		person ANABEL anabel @anabel, faces left, here if nihilego caught up and not third call
+			before second call: "Good that you are here. I slept badly. I dreamt of a tower with a great many stairs."
+			then: "They come through the holes and are afraid. So they strike. I would, too." "Please be quick with them, and kind."
+		person NANU nanu#corner @7,5, faces left, here if nihilego caught up and not third call
+			before second call: "Hm. Him you know, her you know. Me you also know. Bad luck."
+			then: "Ten years ago there were three of us as well." "Do not look at me like that. Go and catch something."
+		scene The second meeting   once, step on @6,6..@7,6, if nihilego caught up and not second call
+			LOOKER walks to @5,5
+			ANABEL walks to @5,4
+			LOOKER "Ah! {player}! Codename: PUNCTUAL. Sit down. No, there is no chair. Stand comfortably."
+			LOOKER "Two more holes have opened, both on this island. Two beasts have come out, and neither has gone home."
+			ANABEL "One is all muscle. One is all speed. They have not hurt anyone so far. It is only a matter of time."
+			NANU "MELEMELE MEADOW. VERDANT CAVERN. I walked past both this morning. I did not stop."
+			LOOKER "NANU is here only by chance!"
+			NANU "I am here because you rang eleven times."
+			LOOKER "...That too. {player}, take these. They catch what other balls do not."
+			give Ultra Ball 10
+			NANU "One thing, kid. She does not go along. Whatever he tells you. She stays in this room."
+			ANABEL ...
+			LOOKER "Of course. Of course she stays."
+			set second call
+			ANABEL goes home
+			LOOKER goes home
+
+	room Motel Room 4   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+		person woman_1#room @6,5, faces left
+			before lost cat home: "A cat walked in, looked at me, and walked out again." "I have never felt so small."
+			then: "The cat lives in room five now." "There is no room five."
+		read @3,2 "The guest book. ALL WAS VERY CLEAN. EVEN THE GOLF CLUBS OPPOSITE."
+
+	room Golf House   ground LAYOUT_ALOLA_ROUTE2_GOLF_HOUSE
+		person old_man_1#golf @1,5, faces right
+			before sharpedo lent: "The boy? He left. He took nothing but his bugs." "I still polish the cups. One is bent. We do not speak of that."
+			before giovanni lost: "He was on the ferry list, somebody said. With no luggage." "I have polished his cup today. The bent one."
+			then: "He sits up at that table and EATS. His mother cannot stop cooking." "I asked him if he wants to play a round. He said: tomorrow. He SAID it."
+		person woman_3#golf @8,4, faces left
+			before sharpedo lent: "There is his room, and there is his bed. I change the sheets every Sunday." "One never knows."
+			if not drawer emptied and not giovanni lost: "You have met him? Was he eating? Did he have a jacket on?" "Take this. It lay in his drawer. He would have given it to somebody, one day." ; give Silver Powder ; set drawer emptied
+			before giovanni lost: "Is he warm enough?"
+			then: "He carries the shopping in for me now. All the bags at once. Everybody shall see it."
+		trainer GUZMA guzma#home @guzma, faces down, from giovanni lost
+			GOLISOPOD, ARIADOS, PINSIR, MASQUERAIN, SCIZOR
+			meet "Well, look who is standing in my mum's kitchen." "I never got to be captain. I got to be the boss, and that was worse." "But I am still good at THIS. Come on. Not to smash anything. Just so!"
+			beaten "GUZMA! What is WRONG with you! ...Nothing. Nothing at all, this time."
+			talk "The old man wants me to teach the little ones. Bugs. Me!" "I start on Tuesday. If you laugh, I shall know."
+			won: give TM Leech Life "It was in my old room, under the bed. I used to be scared of losing it. Take it."
+		read @photograph "A photograph: a boy with white hair, holding a cup up high." "Beside him a small WIMPOD hides behind his shoe."

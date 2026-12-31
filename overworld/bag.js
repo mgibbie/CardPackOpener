@@ -574,7 +574,7 @@ export const ITEMS = {
 	tmfirespin: { name: 'TM FIRE SPIN', price: 2000, kind: 'tm' }, tmfly: { name: 'TM FLY', price: 3000, kind: 'tm' }, tmfocusenergy: { name: 'TM FOCUS ENERGY', price: 2500, kind: 'tm' },
 	tmgrassknot: { name: 'TM GRASS KNOT', price: 2500, kind: 'tm' }, tmhelpinghand: { name: 'TM HELPING HAND', price: 2500, kind: 'tm' }, tmhex: { name: 'TM HEX', price: 3000, kind: 'tm' },
 	tmicefang: { name: 'TM ICE FANG', price: 3000, kind: 'tm' }, tmicepunch: { name: 'TM ICE PUNCH', price: 3000, kind: 'tm' }, tmicywind: { name: 'TM ICY WIND', price: 2000, kind: 'tm' },
-	tmironhead: { name: 'TM IRON HEAD', price: 3000, kind: 'tm' }, tmlowsweep: { name: 'TM LOW SWEEP', price: 3000, kind: 'tm' }, tmmagicalleaf: { name: 'TM MAGICAL LEAF', price: 3000, kind: 'tm' },
+	tmironhead: { name: 'TM IRON HEAD', price: 3000, kind: 'tm' }, tmmagicalleaf: { name: 'TM MAGICAL LEAF', price: 3000, kind: 'tm' },
 	tmmegakick: { name: 'TM MEGA KICK', price: 5000, kind: 'tm' }, tmmegapunch: { name: 'TM MEGA PUNCH', price: 3000, kind: 'tm' }, tmmistyexplosion: { name: 'TM MISTY EXPLOSION', price: 5000, kind: 'tm' },
 	tmplayrough: { name: 'TM PLAY ROUGH', price: 3000, kind: 'tm' }, tmrevenge: { name: 'TM REVENGE', price: 3000, kind: 'tm' }, tmrockblast: { name: 'TM ROCK BLAST', price: 2000, kind: 'tm' },
 	tmrocktomb: { name: 'TM ROCK TOMB', price: 3000, kind: 'tm' }, tmscreech: { name: 'TM SCREECH', price: 2500, kind: 'tm' }, tmsnarl: { name: 'TM SNARL', price: 2000, kind: 'tm' },
@@ -586,6 +586,9 @@ export const ITEMS = {
 	tmretaliate:     { name: 'TM RETALIATE',         price: 2500, kind: 'tm' },
 	tmvoltswitch:    { name: 'TM VOLT SWITCH',       price: 2500, kind: 'tm' },
 	tmdreameater:    { name: 'TM DREAM EATER',       price: 3000, kind: 'tm' },
+	// ALOLA's machine shop in KONIKONI
+	tmvenoshock: { name: 'TM VENOSHOCK', price: 3000, kind: 'tm' }, tmdoubleteam: { name: 'TM DOUBLE TEAM', price: 3000, kind: 'tm' }, tmlowsweep: { name: 'TM LOW SWEEP', price: 3000, kind: 'tm' },
+	tmshadowclaw: { name: 'TM SHADOW CLAW', price: 3000, kind: 'tm' }, tmdragontail: { name: 'TM DRAGON TAIL', price: 3000, kind: 'tm' },
 };
 
 // Evolutions an item brings with it (`evolves: { species: target }`), laid over the species data when a battle

@@ -1,0 +1,29 @@
+# An autumn that never ends, and flowers that somebody seems to have folded. People live here. They have one blade among them all, and it chose them.
+place Ultra Forest   kind route, ground LAYOUT_ALOLA_ULTRA_FOREST
+
+	scene Back out of the paper   every time, step on @hole-back
+		ask "The hole rustles as if there were paper behind it. Back to the ALTAR?"
+			yes: black ; shake ; warp to Altar of The Sunne@12,12
+			no: you walk down 1
+	trainer KARTENVOY blackbelt#first @13,25, faces left, sees 4, class Kartenvoy
+		KARTANA (Beast Boost; Leaf Blade, X-Scissor, Night Slash, Detect)
+		meet "Halt, traveller from under the hole! Whoever wishes to walk this path must be able to stand STILL." "You are not standing still. You are BREATHING."
+		beaten "You breathe well."
+		talk "My grandfather folded a flower every day. The wood took it as a compliment, and grew."
+	trainer KARTENVOY blackbelt#second @17,15, faces right, sees 5, class Kartenvoy
+		KARTANA (Beast Boost; Sacred Sword, Leaf Blade, Air Slash, Swords Dance)
+		meet "It weighs as much as a sheet of paper. It cuts a mountain. It is offended if one says SCISSORS."
+		beaten "Folded up. Very neatly."
+		talk "I said SCISSORS once. I used to have a longer coat."
+	person KARTENVOY old_man_1#elder @17,11, faces left
+		"Up there it stands, and it is looking at a stone. For three days now. It is considering WHERE." "You may challenge it. You may even take it with you, if it allows it. We do not own it. One does not own an edge. One is on the right side of it, or on the wrong one."
+	read @9,7 "A boulder, as high as a man. A line runs through it from top to bottom, thinner than a hair. You blow. The two halves lean apart."
+	read @20,17 "Flowers, folded out of something golden. One of them has been folded a bit wrong. You leave it as it is."
+	standing KARTANA @kartana, faces down
+		"It is not looking at you. It is looking at the stone. Then there is a quiet sound: SST. Then it is looking at you."
+		cry KARTANA
+		fight, boss
+			gone: "It lies down on the wind, quite flat, and lets itself be carried into the wood."
+			caught: "You take hold of the ball very carefully. All your fingers are still there."
+			ran: "It has turned back to the stone. It is thinking about the second cut."
+	item X Attack @16,5

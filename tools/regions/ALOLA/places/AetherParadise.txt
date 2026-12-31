@@ -1,0 +1,657 @@
+# The white island. Seen three times: once as a guest, once as a burglar, and once to clear up.
+place Aether Paradise   kind building
+
+	floor Front Dock   ground LAYOUT_ALOLA_AETHER_PARADISE_FRONT_DOCK, music emerald_MUS_LILYCOVE_MUSEUM
+
+	floor Works Quay   ground LAYOUT_ALOLA_AETHER_PARADISE_WORKS_QUAY, music sinnoh_MUS_DPP_GALACTIC_HQ
+
+	floor 1F   ground LAYOUT_ALOLA_AETHER_PARADISE_1F, music emerald_MUS_LILYCOVE_MUSEUM
+
+	floor Conservation Area   ground LAYOUT_ALOLA_AETHER_PARADISE_CONSERVATION_AREA, music emerald_MUS_LILYCOVE_MUSEUM
+
+	floor B2F   ground LAYOUT_ALOLA_AETHER_PARADISE_B2F, music sinnoh_MUS_DPP_GALACTIC_HQ
+
+	floor B2F Lab A   ground LAYOUT_ALOLA_AETHER_PARADISE_B2F_LAB_A, music sinnoh_MUS_DPP_GALACTIC_HQ
+
+	floor B2F Lab B   ground LAYOUT_ALOLA_AETHER_PARADISE_B2F_LAB_B, music sinnoh_MUS_DPP_GALACTIC_HQ
+
+	floor Court   ground LAYOUT_ALOLA_AETHER_PARADISE_COURT, music emerald_MUS_LILYCOVE_MUSEUM
+
+	floor Rear Lawns   ground LAYOUT_ALOLA_AETHER_PARADISE_REAR_LAWNS, music emerald_MUS_LILYCOVE_MUSEUM
+
+	floor Mansion   ground LAYOUT_ALOLA_AETHER_PARADISE_MANSION, music emerald_MUS_LILYCOVE_MUSEUM
+
+	floor Mansion Lusamine's Room   ground LAYOUT_ALOLA_AETHER_PARADISE_MANSION_LUSAMINES_ROOM, music emerald_MUS_LILYCOVE_MUSEUM
+
+	floor Mansion Preservation Room   ground LAYOUT_ALOLA_AETHER_PARADISE_MANSION_PRESERVATION_ROOM, music emerald_MUS_LILYCOVE_MUSEUM
+	on Front Dock:
+		door @front-lift -> floor 1F@front-lift
+		door @shutter -> floor Works Quay@shutter
+	on Works Quay:
+		door @goods-lift -> floor B2F@goods-lift
+	on 1F:
+		door @upper-lift -> floor Conservation Area@lift
+		door @lower-lift -> floor B2F@front-lift
+		door @north-door -> floor Court@south-gate
+		door @south-west-door -> floor Rear Lawns@west-door
+		door @south-east-door -> floor Rear Lawns@east-door
+	on B2F:
+		door @lab-a-door -> floor B2F Lab A
+		door @lab-b-door -> floor B2F Lab B
+	on Court:
+		door @mansion-door -> floor Mansion
+	on Mansion:
+		door @lusamines-room-door -> floor Mansion Lusamine's Room
+	on Mansion Lusamine's Room:
+		door @warp -> floor Mansion Preservation Room@warp
+
+	on Front Dock:
+		fly @fly-landing
+		person LANI sinnoh_receptionist#desk @ticket-desk, faces up
+			before paradise visited: "The boat for ULA'ULA lies ready. The PRESIDENT would like to see you first. Nobody leaves here without a visit."
+			if poni reached:
+				choose "AETHER's front dock. Where would you like to go? Please wipe your feet as you get OFF, too." Hau'oli City, Heahea City, Malie City, Seafolk Village
+					Hau'oli City: "Mind the gap." ; black ; warp to Hau'oli Marina@ferry
+					Heahea City: "Mind the gap." ; black ; warp to Heahea City@ferry
+					Malie City: "Mind the gap." ; black ; warp to Malie City Pier@ferry
+					Seafolk Village: "The long way, then." ; black ; warp to Seafolk Village@ferry
+					leave: "Just look at the water, then. We filter it."
+			then:
+				choose "AETHER's front dock. Where would you like to go? Please wipe your feet as you get OFF, too." Hau'oli City, Heahea City, Malie City
+					Hau'oli City: "Mind the gap." ; black ; warp to Hau'oli Marina@ferry
+					Heahea City: "Mind the gap." ; black ; warp to Heahea City@ferry
+					Malie City: "Mind the gap." ; black ; warp to Malie City Pier@ferry
+					leave: "Just look at the water, then. We filter it."
+		person SAILOR sailor#boat @12,17, faces up
+			before paradise visited: "This one here goes to MALIE. As soon as I am told to. I am always told to LATER."
+			before lusamine lost: "MALIE, HEAHEA, HAU'OLI, and back. Everything in between is water."
+			then: "The night the sky opened I was out there. I saw a thing like a tree walk over the water. I said good evening."
+		shut @choke-aether1, back down, until paradise visited by SAILOR "Not yet, please. The PRESIDENT has not received you."
+		scene Arrival   once, step on @35,18, @37,18, @36,19, if faba asked and not hall greeted
+			FABA appears at @33,18
+			HAU appears at @35,20
+			HAU "It is so WHITE! {player}, look! Even the RUST is white!"
+			FABA "There is no rust. Do not touch anything. Do not LEAN."
+			FABA "This is the dock. All POKéMON in need come in through here. Above us is the hall. Above that the garden. Below us is nothing."
+			HAU "But the lift has got a button with an arrow DOWN."
+			FABA "Below. Us. Is. Nothing."
+			FABA "Follow me up. The lift stands in the middle. WICKE will look after you. I have more important things to do. I always have."
+			set hall greeted
+			black
+			FABA vanishes
+			HAU vanishes
+			light
+		person BOATMAN sailor#hano @38,19, faces left, here if faba asked and not paradise visited
+			ask "The motor is still running. It always is. Shall I take you back to HANO? You may come again. FABA only counts the ARRIVALS."
+				yes: "Then mind the gap. It hums, too." ; black ; wait 1 ; warp to Hano Grand Resort@30,31
+				no: "They will tell you not to touch anything. I once touched something. It was only a door."
+		person aether-m#crates @18,11, faces left
+			before goods lift: "These crates contain blankets, beans and bandages." "And these there I am not allowed to say. I do not know it either."
+			before lusamine lost: "Something is up at the back. There is a banging behind the shutter. I count crates. I am counting the same ones over and over."
+			then: "Blankets, beans, bandages. That is all now. I have opened every one."
+		person aether-f#dock @25,17, faces left
+			before paradise visited: "Welcome to AETHER PARADISE. If you would like to be sick, please do so over the left-hand rail."
+			then: "We have a sign now: NO HOLES IN THE SKY. It has not helped anyone. But it looks good."
+		person scientist#dock @28,6, faces right
+			"No ball works here. We send out a hum that no ball likes. The dogs in HAU'OLI don't like it either."
+		person janitor#dock @43,14, faces left
+			before goods lift: "The shutter back there stays shut. Works entrance. I sweep in front of it, and wonder."
+			then: "The shutter is up. Behind it there is JUST another dock. I had imagined something nicer."
+		shut @choke-faba1-shutter, back down, until goods lift "A steel shutter. WORKS QUAY, it says. NO ENTRY. NOTHING TO SEE."
+		# ---- the morning after LUSAMINE: the boat for Poni
+		person LILLIE lillie#morning @35,19, faces right, here if lusamine lost and not poni reached
+			"I am ready. I have never said that sentence before."
+		person GLADION gladion#morning @36,17, faces down, here if lusamine lost and not poni reached
+			"The boat is fuelled up. I have checked it twice. Three times."
+		scene A new ribbon   once, step on @34,18..@34,20, if lusamine lost and not morning talk held
+			LILLIE faces you
+			LILLIE "Good morning, {player}. You are staring. It is the hair, isn't it? I did it myself."
+			LILLIE "All my clothes were clothes MOTHER had picked for me. I went through my wardrobe last night. In the end one bag was full, and the wardrobe empty."
+			GLADION "She has been up since four. She climbed onto the roof."
+			LILLIE "I am going to bring MOTHER back. And NEBBY..." 
+			"LILLIE opens the bag a little. In it lies a small, hard, dark thing like a stone. A star glows deep inside."
+			LILLIE "It does not move any more. It does not say PEW. But it is warm, {player}. It is WARM."
+			LILLIE "In the book ACEROLA lent me it says: on PONI is an altar, and to it belong two flutes. If one plays them the beast of the sun comes, or that of the moon. It can open the sky as NEBBY did."
+			GLADION "I have one of the flutes. It lay in father's desk. The other is somewhere on PONI. No one knows where."
+			give Ultra Ball 5
+			GLADION "Those are from me. And that one there as well. It never misses. There was only one. Do not waste it on a PYUKUMUKU."
+			give Master Ball
+			GLADION "I stay here. Someone has to run this place, and nobody else knows where father kept the coffee."
+			LILLIE "I am walking with you today, {player}. As a TRAINER does. Without one POKéMON, but with good shoes."
+			set morning talk held
+		scene The boat for PONI   every time, talk to GLADION#morning, if morning talk held and not poni reached
+			ask "Aboard? SEAFOLK VILLAGE. Two hours, if the engine wants to."
+				yes: "Look after her. ...And she after you, probably."
+				no:
+					"The sea is calm. I am not. Hurry."
+					end
+			black
+			wait 1
+			set poni reached
+			warp to Seafolk Village@ferry
+		# ---- the call for help
+		person LILLIE lillie#call @23,10, faces down, from squad home, until coat taken off
+			"There you are! Thank goodness! They came out of the SKY! In a ZEPPELIN! With an R on it!"
+		scene The letter R   once, step on @35,18, @37,18, @20,14..@24,14, if hall greeted and north door and squad home and not rocket news heard
+			you walk to @23,12
+			LILLIE "{player}! You heard my call! Men in black have taken our house! They have turned it into a CASTLE, overnight, with TOWERS!"
+			LILLIE "MOTHER was in there! And WICKE! GLADION ran straight in and has not come out!"
+			LILLIE "They call themselves RAINBOW ROCKET. The one at the top never shouts. That is the worst thing about him."
+			LILLIE "And FABA is with them. He has already got a new badge. I am so ANGRY that my hands are quite calm. Come. Up to the hall."
+			set rocket news heard
+
+	on Works Quay:
+		person GLADION gladion#quay @17,16, faces up, here if ULA'ULA STAMP and not north door
+			before goods lift: "HAU is behind me. He is eating. Up ahead stand the dock workers, and at the lift stands FABA. He has the key in his coat."
+			then: "I'll follow you. I only want to tie up the boat. Properly. I may need it for four."
+		scene The back door   once, step on @17,15..@18,15, if ULA'ULA STAMP and not goods lift
+			GLADION "This is the works quay. The part they never show. We used to live here, LILLIE and I. We counted crates when we were bored."
+			HAU appears at @18,13
+			HAU "I only want to say: I am scared. And I am coming along anyway. GRANDPA says that is the right order."
+			GLADION "...It is."
+			GLADION "If you need to go back to MALIE: I'll take you across, any time. Just say so."
+			black
+			HAU vanishes
+			light
+		scene Back to MALIE   every time, talk to GLADION#quay, if goods lift and not north door
+			ask "Back to MALIE for a moment? I'll wait there with the engine running."
+				yes: "Get in."
+				no:
+					"Good. Then forwards."
+					end
+			black
+			warp to Malie City Pier@ferry
+		trainer NAKOA aether-m#one @7,7, faces down, sees 3, until lusamine lost
+			DUGTRIO_ALOLA, TOUCANNON
+			meet "Hey! That door is SHUT! How did you get in through a SHUT DOOR?"
+			beaten "By BOAT. Of course. By boat."
+			talk "I only carry crates. Something kicked in the last one. I put it down very gently."
+		trainer LEINA aether-f#two @12,10, faces right, sees 3, until lusamine lost
+			KECLEON, STOUTLAND
+			meet "Without a pass nobody goes on! It's the RULES!"
+			beaten "The rules say nothing about this."
+			talk "At night one hears singing from below. It is not a nice song."
+		trainer KIMO aether-m#three @16,10, faces down, sees 2, until lusamine lost
+			ARBOK, LURANTIS
+			meet "Stay where you are! I have a whistle!"
+			beaten "The whistle is broken."
+			talk "The girl? With the bag? They took her upstairs. She did not cry. That made it worse."
+		trainer PUALANI aether-f#four @26,11, faces left, sees 3, until lusamine lost
+			PARASECT, DRIFBLIM
+			meet "The BRANCH CHIEF said: nobody! And he said it THREE times!"
+			beaten "Then he can say it himself."
+			talk "I signed up here to nurse little birds."
+		trainer KOA aether-m#five @30,9, faces down, sees 2, until lusamine lost
+			PRIMEAPE
+			meet "I have been wanting to hit something all day!"
+			beaten "I did not mean me."
+			talk "Do you think they'll throw me out? I hope they throw me out."
+		trainer MALIA aether-f#six @5,12, faces right, sees 3, until lusamine lost
+			ARCANINE
+			meet "I train the guard dogs! He is the GOOD one!"
+			beaten "He likes you. That was the mistake."
+			talk "He never barked at the girl. Not once. He only wagged."
+		person FABA faba#lift @22,8, faces down, here if ULA'ULA STAMP and not goods lift
+			"This is a GOODS lift. You are not goods."
+		shut @choke-faba1, back down, until goods lift by FABA "Not one step further!"
+		scene The key in the coat   once, step on @22,11..@23,11, if ULA'ULA STAMP and not goods lift
+			FABA walks to @22,9
+			FABA "You again. With the cap. Through the BACK DOOR, like the milk."
+			FABA "I invite you, I show you the garden, and you come back as a BURGLAR. And you, GLADION. Your father's jacket does not suit you."
+			black
+			GLADION vanishes
+			GLADION appears at @21,12
+			light
+			GLADION "Where is my sister?"
+			FABA "With her mother. Where a daughter belongs. And where the POKéMON in her bag belongs I shall not tell you, although it is very clever."
+			FABA "I am the last line of defence of AETHER! I have a KEY! And I have studied HYPNOSIS!"
+			battle FABA (HYPNO (Insomnia; Psychic, Hypnosis, Disable, Nightmare))
+				beaten "That was a draw. In a higher sense."
+			GLADION "The key."
+			FABA "It is in the coat. The coat is new. Please don't pull at the... Thank you."
+			FABA "The lift goes to B2F. There is nothing there. NOTHING. If you see something it is nothing."
+			set goods lift
+			black
+			FABA vanishes
+			light
+			GLADION "Two laboratories are down there. Read everything. I grew up here, and nobody ever told me the whole of it."
+			GLADION "I'll tie up the boat properly, and then I come up after you. We meet in the hall."
+			black
+			GLADION vanishes
+			GLADION appears at @17,16
+			light
+
+	on 1F:
+		person sinnoh_receptionist#hall @reception-desk, faces up
+			before paradise visited: "Welcome to AETHER PARADISE! Please do not feed the visitors."
+			before lusamine lost: "All is well! Everything is perfectly well! That banging is the... air conditioning."
+			before alola champion: "All is well. I am saying it to see if it is true yet. It is getting better."
+			then: sells Ultra Ball, Timer Ball, Dusk Ball, Luxury Ball, Hyper Potion, Full Restore 3000, Full Heal, Max Repel
+		person nurse#hall @healer, faces down
+			heal "One hand here, one hand there. That was your team. And you? You look as if you had not eaten."
+		person scientist#north @18,7, faces down
+			before north door: "Behind this door is the court, and behind the court is the PRESIDENT's house. The door is shut. One does not knock."
+			before garden berry given: "The door is open. For good. I am standing here out of habit." "Take this. It is from the kitchen garden. We grow berries there, in very straight rows." ; set garden berry given ; give Lum Berry
+			then: "I am thinking of standing somewhere else tomorrow."
+		person office#hall @7,12, faces left
+			"I came to make a donation. They gave me a tour, a badge, and a KOMALA to hold. I have been holding it since ten."
+		person beauty#hall @39,13, faces up
+			before lusamine lost: "Everyone here smiles. All the time. My cheeks hurt just from looking."
+			then: "They don't smile all the time any more. Now one can believe it when they do."
+		person WICKE wicke#hall @wicke-stands, faces down
+			before hall greeted: "Oh! Visitors!"
+			before paradise visited: "There you are! I am WICKE. FABA has said you would have questions. He said it like an illness." "The PRESIDENT is up in the garden. The lift on the LEFT, at the back. I'll walk ahead with HAU. He has found the canteen."
+			before ULA'ULA STAMP: "How nice that you visit us! The garden is open to you at any time." "Between us: if you should ever hear that somebody small has come here, with a bag... Then please come QUICKLY."
+			before goods lift: "...I cannot talk now. They are listening. The works quay. The BACK."
+			before north door: "You are inside! Good! Read the files! BOTH! And then to the north door. FABA is standing in front of it. He has a SECOND key."
+			before lusamine lost: "The way is clear. LILLIE is with her mother. Go. I'll make sure that the nice ones here go home."
+			before alola champion: "GLADION signs all the letters now. He writes his name as if he were stabbing it. But he reads every one."
+			before wicke dinner given: "CHAMPION! Everybody saw it! LILLIE stood on a CHAIR! Here, that is from the canteen, for the whole team. Eat it warm." ; set wicke dinner given ; give Moomoo Milk 5
+			before squad home: "The PRESIDENT is getting better every day. Yesterday she watered a flower. She asked it first."
+			before giovanni lost: "I got out through the laundry! The others are still in there! LILLIE is standing at the north door. She has a face like her mother. Like her mother EARLIER."
+			before nuggets given: "They are gone! All of them! And they left their TREASURE CHAMBER behind! We counted all night. The house says: half of it is yours." ; set nuggets given ; give Nugget 10
+			then: "This house is what it says on the sign again. I had almost stopped believing it."
+		person HAU hau#pudding @hau-stands, faces up, here if hall greeted and not paradise visited and not goods lift
+			"There is a canteen. It has PUDDING. I am never leaving."
+		shut @33,4, back down, until goods lift "The lift on the right. The panel says: B2F. Beneath it a note is stuck. OUT OF ORDER. ALWAYS. FABA."
+		# ---- the hall in the night of the raid
+		trainer KEAO aether-m#hall-one @29,7, faces right, sees 3, here if goods lift and not lusamine lost
+			MAGMAR, HOUNDOOM
+			meet "You came out of the RIGHT-hand lift! Nobody comes out of the RIGHT-hand lift!"
+			beaten "Then it does work."
+			talk "I pressed the button for years. Nothing. And you just walk out."
+		trainer LOKELANI aether-f#hall-two @35,9, faces left, sees 3, here if goods lift and not lusamine lost
+			LEDIAN, PUPITAR
+			meet "I am sorry! I have been told to! I don't want to! Have at you!"
+			beaten "Good. That's that. I can go home."
+			talk "I feed the PUPITAR here. He does not know what we do on B2F. I did not, either."
+		trainer MAHOE scientist#hall-three @17,17, faces right, sees 3, here if goods lift and not lusamine lost
+			ELECTABUZZ, MANECTRIC
+			meet "Do not touch the files! They are in ALPHABETICAL ORDER!"
+			beaten "Now I must start again at A."
+			talk "A for AETHER. B for BEAST. I stopped reading at C."
+		person FABA faba#north @22,6, faces down, here if goods lift and not north door
+			"This door is shut. Behind it is a house. In the house is a woman whom one does not disturb."
+		shut @choke-faba2, back down, until north door by FABA "Nobody! Not even I!"
+		scene Two files   once, step on @20,7..@24,7, if works log read and beast file read and goods lift and not north door
+			FABA "Not so FAST! You have READ things!"
+			HAU enters from south to @25,8
+			HAU "We have read EVERYTHING! You put a HELMET on him! For YEARS! That is the meanest thing I have ever heard!"
+			GLADION enters from south to @19,8
+			GLADION "Out of the way."
+			FABA "I did it for SCIENCE! And for a corner office! You would have done it as well, for a corner office!"
+			HAU "I don't even know what that IS!"
+			FABA "Enough! This time I have brought ALL of them!"
+			battle FABA (CLAYDOL (Levitate; Earth Power, Extrasensory, Ancient Power, Grass Knot), BRUXISH (Strong Jaw; Aqua Jet, Crunch, Psychic Fangs, Waterfall), HYPNO (Insomnia; Psychic, Hypnosis, Focus Blast, Nightmare; holding Sitrus Berry))
+				beaten "I am the BRANCH CHIEF! There is only ONE!"
+			heal
+			GLADION "There is none any more. The key."
+			FABA "...It is on a string round my neck. Mother always said I would lose it otherwise."
+			black
+			FABA vanishes
+			light
+			GLADION "Behind that is the court. TEAM SKULL is standing in it. MOTHER has bought them. I took the same money, so I shall say nothing."
+			HAU "I'll hold the hall! With GLADION! If anyone comes I'll shout! I am good at shouting!"
+			give Max Revive
+			set north door
+			black
+			HAU vanishes
+			GLADION vanishes
+			light
+		shut @choke-faba2-lawn-west, back up, until north door "This door leads to the rear lawns. It has the same lock as the one in the north."
+		shut @choke-faba2-lawn-east, back up, until north door "This door leads to the rear lawns. It has the same lock as the one in the north."
+		# ---- after everything
+		person FABA faba#demoted @18,21, faces up, here if alola champion and not squad home
+			"I am FABA. Junior assistant. On probation. There are SEVERAL junior assistants." "I sort paper clips. By size. One day somebody will come who recognises what I am worth."
+		person ROCKET GRUNT rainbow-m#hall-left @18,10, faces down, here if squad home and not giovanni lost
+			before coat taken off: "Hands off the lift! This place belongs to TEAM RAINBOW ROCKET! Read the letter! It is a big R!"
+			then: "I have seen nothing. I am new here. I only came for the boots."
+		person LILLIE lillie#hall @25,7, faces left, from squad home, until coat taken off
+			"FABA stands in front of the north door. In a new coat."
+		person FABA faba#rocket @21,6, faces down, from squad home, until coat taken off
+			"Admire the coat. Black. It makes one taller."
+		scene The new coat   once, step on @20,7..@24,7, if goods lift and north door and squad home and rocket news heard and not coat taken off
+			FABA "HA! There they are, the good ones! Look at me! VICE EXECUTIVE of TEAM RAINBOW ROCKET! They RECOGNISED me!"
+			LILLIE "FABA. MOTHER gave you a second chance."
+			FABA "She gave me PAPER CLIPS!"
+			LILLIE faces you
+			LILLIE "{player}? May I stand beside you while you do this? I'd like to see his face from close up."
+			battle FABA (SLOWBRO (Own Tempo; Yawn, Psychic, Amnesia, Ice Beam), BRUXISH (Strong Jaw; Aqua Jet, Crunch, Psychic Fangs, Screech), RAICHU_ALOLA (Surge Surfer; Psychic, Thunderbolt, Quick Attack, Nuzzle), ALAKAZAM (Synchronize; Psychic, Psyshock, Disable, Dazzling Gleam), HYPNO (Insomnia; Psychic, Hypnosis, Focus Blast, Dream Eater; holding Sitrus Berry))
+				beaten "The coat... was only RENTED..."
+			heal
+			LILLIE "Take it off, FABA."
+			FABA "...It is cold without it."
+			LILLIE "I know. Sit down there. WICKE will bring you a blanket. That is what we do here: blankets."
+			FABA "...I opened the gate for them, yes. But the one with the quiet voice frightens me. He looks at people as one looks at a bill."
+			LILLIE "We are going in, {player}. GUZMA is already standing out there. He has shouted at the castle for an hour. It has not answered."
+			set coat taken off
+			black
+			FABA vanishes
+			LILLIE vanishes
+			light
+		scene To the castle   every time, step on @21,4..@22,4, if coat taken off and not giovanni lost
+			"Through the glass you see towers where yesterday there was a garden."
+			black
+			warp to Rocket's Castle Court@29,39
+
+		scene The house is back   once, on enter, if giovanni lost and coat taken off and lusamine lost and paradise visited and goods lift and north door and squad home
+			black
+			LILLIE appears at @24,7
+			LUSAMINE appears at @25,7
+			COLRESS appears at @19,7
+			FABA appears at @27,7
+			light
+			"You are standing in the hall. Through the glass you see the garden, the house, and a towel with a PIKIPEK on it."
+			COLRESS "Everything is back where it belongs. One tower is missing. I shall find it. It cannot be large."
+			FABA "HA! We've WON! I was on your side the WHOLE time! The coat was a RUSE! I was working from the INSIDE!"
+			LILLIE "FABA. You're holding a biscuit tin with a big R on it."
+			FABA "...EVIDENCE."
+			LUSAMINE "You will carry the paper clips back to their drawer, FABA. And tomorrow you will start again. As a trainee. I know what that is like. I have started again as well."
+			LUSAMINE "{player}. I once told you that I like to look at people. I did not look very well, back then."
+			LILLIE "MOTHER threw a VASE. Did I say that already?"
+			LUSAMINE "Three times, dear."
+			black
+			LILLIE vanishes
+			LUSAMINE vanishes
+			COLRESS vanishes
+			FABA vanishes
+			light
+		person old_woman#broom @36,16, faces left, from giovanni lost
+			once: "A castle, dear! In my HALL! Do you know what a castle leaves behind when it goes? CRUMBS." "And this here lay under it. You will have walked past it, in all the excitement. I have wiped it down." ; give Max Revive ; give PP Up ; give Rare Candy
+			then: "The daisies have grown back. They were not in the least impressed."
+
+	on Conservation Area:
+		person LUSAMINE lusamine#garden @lusamine-stands, faces down, here if hall greeted and not paradise visited
+			"How quiet it is here. Do you hear? None of them is afraid."
+		person WICKE wicke#garden @22,16, faces down, here if hall greeted and not paradise visited
+			"Go on. She does not bite. ...She does not blink much."
+		person HAU hau#garden @27,17, faces left, here if hall greeted and not paradise visited
+			"That KOMALA has been asleep on my foot since I came. I can't feel it any more. I am so HAPPY."
+		scene The white lady   once, step on @22,20..@26,20, if hall greeted and not paradise visited
+			you walk to @24,20
+			WICKE walks to @22,18
+			HAU walks to @26,19
+			LUSAMINE "You must be {player}. The CHAMPION. Come closer. I like to look at people."
+			LUSAMINE "I am LUSAMINE. All this here is mine. No. All this here is SAFE. That is a finer word."
+			WICKE "Two hundred and eleven at present, Madam PRESIDENT."
+			LUSAMINE "Two hundred and eleven! Hurt, hunted, abandoned. Here nobody can do anything to them any more. Not even a ball works. They will have my love, always."
+			HAU "And what if one of them wants to go home?"
+			LUSAMINE "...What a sweet question."
+			LUSAMINE "Out there somewhere, {player}, behind the sky, there are others. Quite alone. I dream of them. I would love ALL of them, if they would only let me."
+			shake
+			HAU "The KOMALA woke up. It is AWAKE. Why is it AWAKE?"
+			shake
+			"Above the lawn the air gets a crack. It goes on tearing, without a sound. Behind it, it is blue, and very deep."
+			black
+			JELLYFISH appears at @24,21
+			light
+			cry NIHILEGO
+			LUSAMINE "Oh. OH. How BEAUTIFUL you are."
+			WICKE "Madam PRESIDENT! Step BACK!"
+			HAU "{player}! It wants to go for that little SLOWPOKE!"
+			battle wild NIHILEGO, boss, no catching
+				gone: "It lets go. It pulls its long arms in and floats up, back into the crack."
+				ran: "It has lost interest. It floats up, back into the crack."
+			black
+			JELLYFISH vanishes
+			light
+			"The crack closes, like a mouth that has said enough. On the lawn a wet spot is left."
+			LUSAMINE "It is gone. You have... you have driven it away."
+			LUSAMINE "...Of course. You had to. It was alone. It was frightened. It needs somebody."
+			WICKE "She needs a chair. FABA! A chair!"
+			black
+			DULSE appears at @23,22
+			ZOSSIE appears at @25,22
+			light
+			ZOSSIE "We felt it! A HOLE! Here, in the middle of the garden!"
+			DULSE "You call it NIHILEGO. We call it Tuesday. In our world they come through all the time."
+			DULSE "They are called ULTRA BEASTS. They do not want to do anything to you. They are only LOST. That is what makes them so dangerous."
+			LUSAMINE "You KNOW them? Then you know the way. You must tell me EVERYTHING."
+			ZOSSIE "...She has very big eyes, DULSE."
+			black
+			DULSE vanishes
+			ZOSSIE vanishes
+			light
+			heal
+			LUSAMINE "{player}. You shall go on. To ULA'ULA. Whatever comes through the sky there: tell me. Promptly."
+			WICKE "The boat for MALIE is waiting at the dock. From now on you may travel on every line. And take this along. For the fright."
+			give TM Psychic
+			HAU "I'll go ahead! I'll be on the pier! And the pudding is in my pocket!"
+			set paradise visited
+			black
+			HAU vanishes
+			LUSAMINE vanishes
+			WICKE vanishes
+			light
+		person aether-f#komala @35,28, faces right
+			"This one here was found with a net round its fin. That one with a boot. That one there only pretends to be hurt. It likes the food."
+		person scientist#water @6,23, faces left
+			before paradise visited: "The air here is measured every hour. For cracks. Why cracks? I only do the measuring."
+			then: "The air is measured every MINUTE now."
+		person aether-m#path @28,9, faces down
+			before alola champion: "We take them all in. We have never let one go again. I noticed that only recently."
+			then: "GLADION has opened the big flaps. Whoever wants to can go. Eighty have gone. Thirty have come BACK."
+		person woman_1#guest @29,31, faces left
+			"It is so peaceful. I would like to stay here for ever." "Then a voice inside me says: FOR EVER is a long time to look at a pond."
+		person KOMALA KOMALA#garden @pokemon-3, faces right
+			cry KOMALA ; "It is asleep. It is hugging a log. The log has a name plate: LOG."
+		person SLOWPOKE SLOWPOKE#garden @pokemon-2, faces down
+			cry SLOWPOKE ; "Something nearly happened to it. It will notice next week."
+		person PSYDUCK PSYDUCK#garden @pokemon-6, faces left
+			cry PSYDUCK ; "It holds its head. It was found like that. It was born like that."
+		person WINGULL WINGULL#garden @pokemon-5, faces left
+			cry WINGULL ; "One wing is bandaged. It practises with the other. It flies in a circle."
+		person PIKIPEK PIKIPEK#garden @pokemon-1, faces right
+			cry PIKIPEK ; "It pecks at a glass pane, exactly where outside there is a tree."
+		person GLADION gladion#garden @gladion-stands, faces up, here if alola champion and not feast over
+			"I used to hide here when I was little. Behind the palm. LILLIE always found me at once. I let her."
+		person LUSAMINE lusamine#well @23,17, faces down, here if giovanni lost
+			before letter kept: "{player}. Do sit down. I was talking to the fern." "I wanted to love all of them, and to ask none of them. LILLIE told me that. In a quite small voice. I heard it all the same." "I found this in my desk. I had kept it for the most beautiful thing in the world. You have it. You will ASK whether it wants it." ; give Luxury Ball 10 ; give Sun Stone ; set letter kept
+			then: "LILLIE has a POKéMON of her own now. She did not tell me first. I was so proud that I had to go outside."
+		person MOHN man#mohn @26,18, faces left, here if giovanni lost and letter kept
+			"Good day. I only came to deliver beans. I live on some islands, over there. With a lot of POKéMON." "The lady is very kind. She always cries a bit when I come. I must have brought the wrong beans." "It is odd. I know where the light switches are in this house."
+
+	on B2F:
+		trainer HOKU aether-m#west @16,5, faces left, sees 3, until lusamine lost
+			LILEEP, ANORITH
+			meet "Guests are not planned for down here! There is no COFFEE here!"
+			beaten "There isn't any now, either."
+			talk "The left door is LAB A. The right one LAB B. I am not telling you anything."
+		trainer MALU aether-f#middle @22,8, faces up, sees 3, until lusamine lost
+			KLINKLANG, MAGNETON
+			meet "Stop! This corridor is secret! Did you see a corridor? THERE IS NO CORRIDOR!"
+			beaten "Then I am not standing here either."
+			talk "I have not seen the sun for two years. How is it?"
+		trainer IWA scientist#east @35,7, faces up, sees 2, until lusamine lost
+			METANG, PORYGON
+			meet "Everything we did down here was for a good purpose! We just never wrote down WHICH!"
+			beaten "I think there was no purpose at all."
+			talk "The boy ran away with NUMBER FOUR. We cheered, quietly. Do not write that down."
+
+	on B2F Lab A:
+		read @files-of-type-null
+			before works log read: "FILE A. A POKéMON put together from many, to fight beasts from the other side. The first three did not wake. The fourth raged, so it got a helmet." "Beneath, in another hand: IT RAGES BECAUSE IT IS AFRAID. NEATLY WRITTEN, IN CRAYON. SIGNED: GLADION." ; set works log read
+			then: "FILE A. The first three did not wake. The fourth raged." "IT RAGES BECAUSE IT IS AFRAID. In crayon."
+		person scientist#files @8,8, faces up
+			before lusamine lost: "I kept the note. The one from the boy. I was supposed to burn it. I am a scientist, I do not burn DATA."
+			then: "The note hangs in the hall now. In a frame. FABA has to dust it."
+		person scientist#helmet @3,8, faces right
+			before alola champion: "Type: NULL. That was my name for it. It is not a name. It is an empty box on a form."
+			before memory talk held: "GLADION took off the helmet, you know. In spring. He said: YOU decide. And it looked at him and gave a purr that broke a window." "He told me to give you this." ; set memory talk held ; give Eviolite
+			then: "SILVALLY. He gave it a real name. It took us seven years, and him a second."
+
+	on B2F Lab B:
+		read @files-of-the-ultra-beasts
+			before beast file read: "FILE B. A hole can be opened from this side if one has the little star child, COSMOG, and frightens it enough." "Beneath it, in beautiful writing: IT WILL HURT IT. IT WILL BE WORTH IT. SIGNED: L." ; set beast file read
+			then: "FILE B. A hole, a star child, a fright." "IT WILL BE WORTH IT. SIGNED: L."
+		trainer PELEKE scientist#lab-one @5,6, faces down, sees 2, until lusamine lost
+			STARMIE, ELGYEM
+			meet "This is a sterile room! You have SAND on your shoes!"
+			beaten "And now it is on the floor as well."
+			talk "She used to come down here at night and look at the pictures of the beasts. She did not look at anything else that way. Not even at the children."
+		trainer AILANI scientist#lab-two @5,9, faces left, sees 2, until lusamine lost
+			CLEFAIRY, METANG
+			meet "HELP! I mean: HALT!"
+			beaten "HELP!"
+			talk "WICKE brings us biscuits. It is the only thing that still works."
+		person WICKE wicke#lab @wicke-stands, faces down, here if goods lift and not north door
+			before lab gift given: "Psst. Did you read it? Now you know what she wants the little one for." "I have put that aside for you. The BRANCH CHIEF thinks they are lost. He has written them down as eaten." ; set lab gift given ; give Ultra Ball 10
+			then: "To the lift, on the right at the end. Up to the hall. And then north."
+
+	on Court:
+		person aether-f#sweeper @sweeper, faces down
+			before mansion free: "They told me: go on sweeping. Whatever happens. So I sweep."
+			before squad home: "She used to stand at that window. I waved. She never waved back. Yesterday she WAVED."
+			then: "The things they leave lying about, those Rockets. Capes. So many capes."
+		person aether-m#west-lawn @5,21, faces left
+			before lusamine lost: "I count the lamps. That calms me. There are black figures between them today."
+			then: "Eighty lamps. All of them on. That's how it should be."
+		person aether-f#east-lawn @53,25, faces right
+			"One hears the sea on every side here. That is because it IS on every side."
+		person scientist#lawn @16,37, faces down
+			before mansion free: "I should have gone home at five. Then the holes came. I am paid by the hour. I shall be RICH."
+			then: "The grass is cut with scissors. By hand. That was her wish. Now we let it grow at the back. BUTTERFREE have come."
+		person office#court @42,36, faces down
+			before mansion free: "Those boys in black paid nothing to come in."
+			then: "Somebody has scratched GUZMA WAS HERE into the bench. He came back and polished it off. Badly."
+		person beauty#court @44,9, faces down
+			"From up here one sees ULA'ULA. The one with the snow on it. As if somebody had left the fridge open."
+		trainer SKULL GRUNT skull-m#court-west @24,19, faces right, sees 4, here if north door and not mansion free
+			HOUNDOOM, EKANS
+			meet "Yo! We are GUARDS now! With a CONTRACT! It has got a SEAL on it!"
+			beaten "It says nothing about losing in the contract!"
+			talk "They gave us clean shirts. We gave them back. It didn't feel right."
+		trainer SKULL SISTER skull-f#court-east @34,30, faces left, sees 4, here if north door and not mansion free
+			SALANDIT, ZUBAT
+			meet "The boss is up there, and he is in a BAD mood! So we have to be, too!"
+			beaten "Now I really am."
+			talk "The lady in white never looks at us. She looks at the wall behind us. The boss doesn't notice. Or he does."
+		person GUZMA guzma#court @29,13, faces down, here if north door and not mansion free
+			"You again. Of course it is you again."
+		shut @choke-guzma3, back down, until mansion free by GUZMA "Nobody gets in here."
+		scene Before her door   once, step on @28,15..@30,15, if north door and not mansion free
+			GUZMA "Know what she said to me? GUZMA, she said, you are STRONG. Nobody has ever said that to me. Not my old man. Not HALA. Not one of them."
+			GUZMA "She wants to go to the beasts. And I am going with her. We shall smash a hole in the sky! How about THAT, eh?"
+			GUZMA "And then YOU come along, with your cap, and look at me as if I should be ashamed of myself."
+			GUZMA "Come here! Your boy GUZMA is showing you what's what! And if it is the last thing I smash on this side!"
+			battle GUZMA (GOLISOPOD (Emergency Exit; Sucker Punch, Razor Shell, First Impression, Swords Dance), MASQUERAIN (Intimidate; Air Slash, Bug Buzz, Icy Wind, Quiver Dance), PINSIR (Hyper Cutter; Throat Chop, Storm Throw, X-Scissor, Stone Edge), VIKAVOLT (Levitate; Flash Cannon, Thunderbolt, Bug Buzz, Energy Ball; holding Sitrus Berry))
+				beaten "GUZMA! WHAT IS WRONG WITH YOU!"
+			heal
+			GUZMA "...Four times. You have beaten me four times, and you have never laughed."
+			GUZMA "Go in, then. The house is open. She is not waiting for you. She isn't waiting for me either, to be honest."
+			GUZMA "But I said I would go along. And I don't break THAT."
+			set mansion free
+			black
+			GUZMA vanishes
+			light
+
+	on Rear Lawns:
+		person woman_1#lawn @24,7, faces down
+			"The back of PARADISE. Nobody looks here, so it is nicer."
+		person aether-m#weeds @22,12, faces down
+			"Weeds are forbidden. This one here I have hidden under a bucket. It is called BERTA."
+		person aether-f#weeds @30,14, faces down
+			"He thinks nobody knows about BERTA. I water her on Thursdays."
+		person scientist#lawn-east @41,5, faces left
+			"The two flowers there lean away from the house. The others lean towards it. I have written a paper about it. It is called: HM."
+		person beauty#lawn @50,14, faces down
+			"I heard music last night. Somebody was playing the piano in the big house. Very slowly, with one finger."
+
+	on Mansion:
+		person sinnoh_maid#hall @16,10, faces left
+			before squad aside: "Visitors? At THIS hour? The PRESIDENT is packing. She is taking nothing along but a mirror."
+			before lusamine lost: "Two gentlefolk with glass heads were standing here. They hung up their coats on each other."
+			before alola champion: "It is so quiet. I still lay the table for four. There used to be four."
+			then: "Three plates again. And on Sundays an extra one for the bean man. She won't tell me why."
+		person DULSE dulse#mansion @recon-squad, faces down, here if mansion free and not squad aside
+			"We are standing here because we have promised to. It is a very uncomfortable promise."
+		person ZOSSIE zossie#mansion @recon-squad-2, faces down, here if mansion free and not squad aside
+			"Hello, {player}. I wish you weren't here."
+		shut @choke-squad2, back down, until squad aside by DULSE "That door is hers."
+		scene A bad promise   once, step on @5,7..@7,7, @5,10..@8,10, if mansion free and not squad aside
+			DULSE "Stop. We know you. That makes it more difficult."
+			ZOSSIE "In our world there is something that has eaten the light. NECROZMA. It is coming this way. She has promised to help us against it. If we help her."
+			DULSE "It was the only offer. We have asked in fourteen worlds."
+			ZOSSIE "She won't help us, will she? You've got that face."
+			DULSE "We have given our word. Our word is all we have been able to bring along. POIPOLE. If you please."
+			battle DULSE (POIPOLE (Beast Boost; Nasty Plot, Poison Jab, Toxic, Fell Stinger; holding Black Sludge))
+				beaten "I understand. That is what you do with the light. You do not rule it. You ASK it."
+			ZOSSIE "I LIKE this answer much better than hers!"
+			DULSE "Then we withdraw our word. That has never happened before. How does one do that? One simply steps... aside?"
+			ZOSSIE "Aside! Like this!"
+			DULSE "Hurry. She has the little star child with her. And a mirror that is no mirror."
+			set squad aside
+			black
+			DULSE vanishes
+			ZOSSIE vanishes
+			light
+
+	on Mansion Lusamine's Room:
+		read @10,6
+			before lusamine lost: "A photograph lies on the bed, face down. A man, a woman, a boy, a girl with two plaits. All four of them are laughing."
+			then: "The photograph stands on the bedside table again. There is a new frame round it."
+		person LUSAMINE lusamine#bed @11,6, faces down, here if light back and not feast over
+			before alola champion: "...{player}? I had such a long dream. I was glass, and quite alone. And someone called, and called, and called." "It was LILLIE. She has got so LOUD. Where did she learn that?"
+			then: "I saw it from the window. They carried you on their shoulders. LILLIE screamed. LILLIE. SCREAMED."
+		person WICKE wicke#bed @13,7, faces left, here if light back and not alola champion
+			"She sleeps, and eats soup, and sleeps. The doctor says: the poison is going. It takes as long as it takes." "GLADION reads to her. He says he is only checking the letters."
+		scene Only a mirror   every time, step on @11,4, if lusamine lost
+			"The mirror on the wall is only a mirror now. You look tired in it, and quite tall."
+			you walk to @11,5
+
+	on Mansion Preservation Room:
+		read @5,10 "A block of clear ice, as high as a door. A PIKACHU is in it, in mid jump. A small brass plate: FOR EVER."
+		read @18,10 "In this one there is a CLEFAIRY. She is looking at the ceiling. The plate says: FOR EVER."
+		person LUSAMINE lusamine#end @lusamine-stands, faces up, here if squad aside and not lusamine lost
+			"Do you see how still they are? So nothing can happen to them."
+		person GUZMA guzma#end @13,10, faces left, here if squad aside and not lusamine lost
+			"Don't look at the blocks. I've stopped looking at them."
+		person LILLIE lillie#end @9,9, faces right, here if squad aside and not lusamine lost
+			"{player}! NEBBY is in there! In that CAGE!"
+		scene For ever   once, step on @11,14..@12,14, if squad aside and not lusamine lost
+			you walk to @11,12
+			LILLIE walks to @10,11
+			LUSAMINE faces you
+			LUSAMINE "How rude. Nobody comes in here. This room is only for those I love."
+			LILLIE "They are FROZEN, MOTHER!"
+			LUSAMINE "They are BEAUTIFUL. They will never be tired. They will never run away. YOU ran away, LILLIE. With something that belonged to me."
+			LILLIE "NEBBY does not BELONG to you! NEBBY nearly DIED the last time! I was THERE! I heard it!"
+			LUSAMINE "A little pain, and behind it a whole world. She is so alone there. My lovely one, with no face. She NEEDS me."
+			LILLIE "WE needed you!"
+			LUSAMINE ...
+			LUSAMINE "What an ugly voice you have when you are angry. I did not raise you like that."
+			LUSAMINE "And you, with the red cap. You drove her away from my garden. I have not forgotten. I forget nothing that I love."
+			battle LUSAMINE (CLEFABLE (Magic Guard; Moonblast, Charm, Psychic, Hyper Voice), LILLIGANT (Own Tempo; Petal Dance, Teeter Dance, Stun Spore, Quiver Dance), LOPUNNY (Cute Charm; Dizzy Punch, Thunder Punch, Ice Punch, Fire Punch), MILOTIC (Marvel Scale; Hydro Pump, Icy Wind, Flail, Dragon Pulse), BEWEAR (Fluffy; Zen Headbutt, Drain Punch, Take Down, Dual Chop; holding Leftovers))
+				beaten "You have scratched them. You have SCRATCHED them."
+			heal
+			LUSAMINE "Enough. GUZMA. The cage."
+			LILLIE "NO!"
+			cry COSMOG
+			shake
+			"The little cage lights up. NEBBY makes a noise that you will not forget. The air behind LUSAMINE tears, from the floor to the ceiling."
+			shake
+			"Through the crack you see blue, and floating lamps. And from everywhere, from all four islands, you hear a hissing. The sky has got holes."
+			LUSAMINE "There you are."
+			GUZMA "...You coming, or what? You said WE."
+			LUSAMINE "Come along or stay. It is all the same to me."
+			GUZMA ...
+			GUZMA "Tell PLUMERIA there's money in the teapot."
+			black
+			LUSAMINE vanishes
+			GUZMA vanishes
+			light
+			"The crack closes. The cage lies open. In it is something small and hard, like a stone with a star inside."
+			LILLIE "NEBBY? NEBBY!"
+			black
+			GLADION appears at @13,14
+			light
+			GLADION "Out there TAPU KOKO is chasing something with ten arms over the sea. HALA is standing on the beach with his jacket off. They are holding them. For today."
+			GLADION "...She is through, isn't she."
+			LILLIE "She did not even turn round."
+			GLADION "I know."
+			LILLIE "I am going to fetch her back. Not because she deserves it. Because I still want to tell her a few things."
+			GLADION "Sleep first. That goes for you too, {player}. In the morning my boat lies at the front dock."
+			set lusamine lost
+			black
+			"You sleep in a white bed, under a white blanket, and dream of nothing. In the morning somebody has cleaned your shoes."
+			warp to Aether Paradise Front Dock@22,11

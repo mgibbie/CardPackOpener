@@ -1,0 +1,42 @@
+# Still, dark water in a bowl of rock. Two beasts of stone look at one another across the way, and nobody has ever dared to walk between them quickly.
+place Lake of The Moone   kind sea, ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE, section The lake of the Sunne or Moone
+	west -> Ula'ula Meadow, offset 10
+	door @temple-door -> room Temple
+
+	fly @charizard-landing
+	sign @lake-sign
+		if night: "THE LAKE OF THE MOONE." "The letters are so old that one reads them with one's finger."
+		else: "THE LAKE OF THE SUNNE." "The letters are so old that one reads them with one's finger."
+	person hiker#lake @12,30, faces up
+		before alola champion: "By day it is the lake of the SUN, by night it is the lake of the MOON. I have asked which is right. The lake said nothing. A very good answer."
+		then: "Last night the water was bright, right up from below. I thought the lamp had fallen in. But I have not got a lamp."
+	person old_man_2#lake @6,24, faces right
+		"The fishes here have no names. Not because they are rare. Because nobody has ever caught the same one twice."
+	person psychic-f#lake @26,33, faces up
+		before nebby caught: "Somebody small will come into the world here. Not today. I come every day, all the same, and bring a blanket."
+		then: "It came. In the NIGHT, of course. They always come in the night. I left the blanket at the top."
+
+	room Temple   ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE_TEMPLE
+		read @tablet "THE BEAST THAT WAS WITHOUT LIGHT CAME OUT OF THE CRACK AND DRANK THE SUN." "THE PEOPLE HELD UP THEIR LAMPS, SMALL AS THEY WERE. FOUR LENT THEM THEIR STRENGTH." "AND SO THE BEAST HAD LIGHT AND WAS ASHAMED, AND WENT AWAY." "Underneath, in newer letters: IT DID NOT WANT TO BE BAD. IT WAS HUNGRY."
+		read @4,5 "The pillar is cold and quite smooth at shoulder height. People have leaned here and waited, for six hundred years."
+		person gentleman#temple @4,7, faces right
+			"I have been copying the tablet for eleven days. Today I noticed that it is not finished. The last line stops in the middle. Whoever it was had to go."
+
+	room Temple Upper Room   ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE_TEMPLE_UPPER_ROOM
+		read @6,4 "One stone, in which both are cut: the sun, and the moon inside it. They are not fighting. They are taking turns."
+		read @7,6 "A ring in the floor, half gold, half silver. You stand in the middle, and for a moment you do not know what time it is."
+
+	room Pedestal   ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE_PEDESTAL
+		read @10,3
+			before nebby caught: "A white stand with a hollow in it, no bigger than a cushion. It is EMPTY. It looks as if it had been empty for a long time and did not mind."
+			before little nebby taken: "On the white stand lies something like a little cloud. Next to it somebody has laid a blanket."
+			then: "The hollow is still a little warm."
+		person LITTLE CLOUD COSMOG#newborn @cosmog, faces down, here if nebby caught and not little nebby taken
+			before little nebby taken:
+				cry COSMOG ; "PEW, it says. It is the first thing it has ever said. It looks round to see whether anybody has heard it."
+				ask "It floats up, wobbles, and tries to get into your bag, all by itself. Let it?"
+					yes: give pokemon COSMOG ; "It is warm and weighs nothing. Somewhere over the lake something very large turns round once, and flies on, content." ; set little nebby taken
+					no: "It sits down on the blanket and waits. It has all the time in the world. It is one day old."
+			then: cry COSMOG
+	stairs Temple@upper-room-door <-> Temple Upper Room@mat
+	stairs Temple Upper Room@pedestal-door <-> Pedestal@way-in

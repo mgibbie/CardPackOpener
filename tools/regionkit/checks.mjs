@@ -149,7 +149,7 @@ function places(ctx, u, v, clean) {
 	for (const r of rows) rep.guard(where(r.node), () => {
 		const { x, y } = r, err = (code, msg) => rep.err(where(r.node), code, msg + on);
 		if (isDoor(g.at(x, y)) || u.doors.some(d => d.tiles.some(t => t[0] === x && t[1] === y))) return err('G7', `${r.name} stands on a door`);
-		const swims = isWater(g.at(x, y)) && !g.closed(x, y) && /_WATER$/.test(r.gfx);   // a SWIMMER drawn in the water
+		const swims = g.wet(x, y) && !g.closed(x, y) && /_WATER$/.test(r.gfx);   // a SWIMMER drawn in the water
 		if (r.kind !== 'berry' && !swims && !g.open(x, y)) return err('G1', `${r.name} stands on a closed tile (${x},${y})${free(x, y)}`);
 		if ((r.kind === 'trainer' || r.second) && r.sight && !r.allRound) for (const w of r.move.replace('FACE_', '').split('_AND_')) if (DIR[w]) {
 			const s = g.sight(x, y, DIR[w]);

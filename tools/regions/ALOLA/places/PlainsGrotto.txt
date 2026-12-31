@@ -1,0 +1,9 @@
+# A hole in the rock with a stand in it. No sign, no guide. It is waiting for one particular guest.
+place Plains Grotto   kind cave, ground LAYOUT_ALOLA_PLAINS_GROTTO, section Resolution Cave
+	door @mouth -> Poni Plains@grotto-door
+
+	read @stand
+		before kommo crystal taken:
+			if KOMMO_O in the party: "Your KOMMO-O goes up to the stand before you do. It lowers its head until its forehead touches the stone. It rings, quite softly." ; give Dragon Scale "A crystal lay in the hollow. KOMMONIUM Z. And beside it a scale. A very old one, and a very big one." ; set kommo crystal taken
+			if not KOMMO_O in the party: "A stone stand, scratched by claws. The hollow is empty, or it looks empty. You have the feeling that you came with the wrong company."
+		then: "The stand is empty. On the edge there is a fresh scratch, beside all the old ones."

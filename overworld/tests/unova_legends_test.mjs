@@ -100,7 +100,7 @@ const fought = species => fights.some(f => f.species === species);
 	const all = Object.entries(LEGENDARY_ENCOUNTERS).flatMap(([map, v]) => [v].flat().map(e => [e.species, map]));
 	const places = s => [...all.filter(([sp]) => sp === s).map(([, m]) => m), ...Object.keys(Features.ROAMERS).filter(k => k === s).map(() => 'roams')];
 	A(THIRTEEN.every(s => places(s).length === 1 && (/^MAP_UNOVA_/.test(places(s)[0]) || places(s)[0] === 'roams')), 'each has one place, in UNOVA', THIRTEEN.map(s => [s, places(s)]));
-	A(Object.values(POSTGAME_LEGENDS).flat().every(e => !THIRTEEN.includes(e.species)) && Object.keys(POSTGAME_LEGENDS).length === 57, 'and none a ring; the other 57 rings stay', Object.keys(POSTGAME_LEGENDS).length);
+	A(Object.values(POSTGAME_LEGENDS).flat().every(e => !THIRTEEN.includes(e.species)) && Object.keys(POSTGAME_LEGENDS).length === 39, 'and none a ring; the other 39 rings stay', Object.keys(POSTGAME_LEGENDS).length);
 	const scripted = Object.entries(SCRIPTS).flatMap(([f, s]) => Object.values(s).flat().filter(o => o?.op === 'wildbattle' && THIRTEEN.some(t => 'SPECIES_' + X(t) === o.species)).map(() => f));
 	const story_ = ['UnovaChampionsRoom', 'UnovaDragonspiralTower', 'UnovaTwistMountainGenesectRoom'];
 	A(scripted.every(f => story_.some(s => f.startsWith(s))), "no map script has a wild battle with one of them, but the story's GENESECTs", scripted);

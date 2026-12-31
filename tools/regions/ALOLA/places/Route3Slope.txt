@@ -1,0 +1,24 @@
+# The long way down from the cliffs: a bridge, a wood of single trees, tall grass, and the second barrier.
+place Route 3 Slope   kind route, ground LAYOUT_ALOLA_ROUTE3_SLOPE, section Route 3
+	west -> Route 3, offset -6
+	south -> Route 1, offset 4
+
+	sign @bridge-sign "KEEP TO THE MIDDLE." "THE EDGES ARE FOR BIRDS."
+	sign @route-sign "ROUTE 3, SOUTH END." "TO ROUTE 1 AND IKI TOWN."
+	person backpacker#bridge @17,6, faces left
+		once: "I stood here for three hours, trying to dare the bridge. This bell calmed me down." "I am over it now. You take the bell. It gets on well with everybody." ; give Soothe Bell
+		then: "I am over the bridge! I am over the BRIDGE!" "...How do I get back?"
+	person lass#grass @7,36, faces right
+		"One hears the sea and IKI TOWN from here at the same time." "The sea is calmer."
+	person boy#sign @7,52, faces right
+		before nebby found: "A girl in white asked me if I had seen a small cloud with a face." "I said: on which day?"
+		before MELEMELE STAMP: "They have lit the torches down there! You can smell it as far as here."
+		then: "I climbed up here with one shoe. The other one is with a ROCKRUFF."
+	use guard(LEHUA, guide-f#south, @11,59, down, @11,60..@13,60, down, ilima trial, This barrier goes up after ILIMA's trial. The other end of it is on ROUTE 2.)
+	person LEHUA guide-f#open @10,58, faces right, from ilima trial
+		"Up it went, all by itself! Well. Somebody pulled a rope, a long way off."
+	item Super Potion @13,17
+	item Nest Ball @16,45
+	berry Cheri @18,44
+	berry Cheri @17,44
+	wild grass: SPEAROW 38, MANKEY 30, CUTIEFLY 30, HAWLUCHA 10, CRABRAWLER 8, WINGALE 6, WARBLU 6, RUFFLET 4, DELIBIRD 2, YUNGOOS 2, RATTATA_ALOLA 2, VULLABY 1, SALAMENCE 1, BAGON 1

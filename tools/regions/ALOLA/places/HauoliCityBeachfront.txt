@@ -1,0 +1,54 @@
+# The long road above the beach, with its steps, palms and holiday people.
+place Hau'oli City Beachfront   kind city, ground LAYOUT_ALOLA_HAUOLI_CITY_BEACHFRONT, section Hau'oli City
+	west -> Hau'oli City Shopping District, offset -4
+	east -> Trainers' School, offset -6
+	south -> Melemele Sea, offset 32
+
+	sign @beach-sign "HAU'OLI BEACH." "THE SEA IS FREE. THE CHAIRS ARE NOT."
+	sign @road-sign "WEST: SHOPS. EAST: SCHOOL, ROUTE 1."
+	sign @photo-sign "HERE YOU GET THE WHOLE SEA IN."
+	use photo-spot(@photo-spot, "The beach, the palms, and you with sand in your shoes.")
+	person woman_1#potion @19,9, faces left
+		once: "I packed for every accident. Then nothing happened, for two weeks!" "Please, take one. My case will not shut." ; give Potion
+		then: "Still nothing has happened. It is a very relaxing kind of worry."
+	person little_girl#alola @33,24, faces left
+		"Stretch your arms out. Now make a rainbow. And now say it: ALOLA!" "Very good. Now you are from here."
+	person fan-f#road @5,23, faces right
+		before tauros gone: "I wanted to walk to ROUTE 2. There is a TAUROS on it." "I asked him nicely. He sneezed."
+		then: "HALA took the TAUROS by one horn, like a boy by the ear." "Neither of them was cross."
+	person tuber_m_land#shells @22,30, faces down
+		"I listen to every shell. This one has the sea in it." "This one has a KRABBY in it! Ow!"
+	person man#swimmer @37,30, faces up
+		before light back: "I swam out and saw the ferry from below." "It is painted there too. Nobody would ever know. I find that beautiful."
+		then: "On the black day I was in the water." "You do not know how dark the sea is until it is dark above as well."
+	person beauty#towel @10,29, faces down
+		"Move a little to the left, would you?" "You are standing in my sun. It is the only one they gave me."
+	person gentleman#bench @27,20, faces right
+		before paradise visited: "Out there, on the line, there is a white island." "They look after hurt POKéMON on it. It was not there when I was young."
+		then: "The white island has lights on at night now. All night." "Healing is hard work, I suppose."
+	person schoolboy#late @41,23, faces right
+		"I am not late. School is early."
+	person woman_2#lamp @13,17, faces right
+		"I count the lamps along the front. Twenty-six." "At night, when they are all on, there are fifty-two. Because of the water."
+	person CORSOLA CORSOLA#shore @corsola, faces down
+		if Potion and not shore corsola mended:
+			ask "A CORSOLA lies on the wet sand, very pale. Give it a POTION?"
+				yes: take Potion ; cry CORSOLA ; "Its colour comes back, from the bottom up. It leaves you something green." ; set shore corsola mended ; give Leaf Stone
+				no: "It watches the waves."
+		before shore corsola mended: "A CORSOLA lies on the wet sand, very pale." "A POTION might help."
+		then: cry CORSOLA ; "It is as pink as a sweet. It waves with one branch."
+	trainer GUZMA guzma#beach @guzma, faces down, from giovanni lost
+		GOLISOPOD, VIKAVOLT, PINSIR, MASQUERAIN, SCIZOR
+		meet "Yo. Mum says I have to go outside. So I am outside." "You. Me. No boss, no team, no reason. Just because. When did I last do THAT?"
+		beaten "Guzma, what is wrong with you... Nothing. Huh. Nothing at all."
+		talk "The kids in the bandanas come by on Sundays. PLUMERIA brings cake." "Do not tell anybody that I said cake."
+		won: give Dawn Stone "I kept this for whoever beat me fair, when it did not hurt. Took a while."
+		rematch daily, team GOLISOPOD, VIKAVOLT, PINSIR, MASQUERAIN, SCIZOR
+			ask "Here again? Good. Destruction, but with a towel?"
+			beaten "I am going in for a swim. Do NOT look at my trunks."
+	item Poke Ball @12,27
+	hidden Pearl @16,30
+	hidden Fresh Water @39,28
+	hidden Icicle Plate @21,32
+	wild water: TENTACOOL 40, MANTYKE 20, FINNEON 20, WINGULL 20, FLOATOY 8
+	wild rods: MAGIKARP 70, FINNEON 20, FLOATOY 8

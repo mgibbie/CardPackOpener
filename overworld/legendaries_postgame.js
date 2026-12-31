@@ -1,10 +1,10 @@
-// legendaries_postgame.js — HOOPA's rings: the 57 legendaries that belong to no region in the game yet.
+// legendaries_postgame.js — HOOPA's rings: the 39 legendaries that belong to no region in the game yet.
 //
 // The full game ends with SINNOH's League (owner, 2026-12-28). A legendary with a home in one of our regions is met
-// there; every other one waits until you are SINNOH's CHAMPION, when HOOPA's rings open at the bottom of 57
+// there; every other one waits until you are SINNOH's CHAMPION, when HOOPA's rings open at the bottom of 39
 // dungeons and let them through. When a region is built its own legendaries move home: their rows leave this table.
-// (The 12 of Sinnoh that stood in other regions' caves before Sinnoh was playable have gone, and so have UNOVA's 13 and
-// KALOS's 5, who live there now, ow_unova_legends.js and ow_kalos_legends.js: RETIRED below.)
+// (The 12 of Sinnoh that stood in other regions' caves before Sinnoh was playable have gone, and so have UNOVA's 13,
+// KALOS's 5 and ALOLA's 18, who live there now, ow_unova_legends.js, ow_kalos_legends.js, ow_alola_legends.js: RETIRED below.)
 //
 // Every square is the DEEPEST REACHABLE one of its dungeon, one legendary to a dungeon, found once by flood-filling from
 // that map's own warps with the engine's `isPassable` (tools/survey_dungeons.mjs); legendary_placement_test walks to
@@ -22,7 +22,8 @@ export const ringsOpen = () => Badges.isChampion('SINNOH');
 // ones caught at home since (same flag)
 const RETIRED = ['uxie', 'mesprit', 'azelf', 'dialga', 'palkia', 'heatran', 'regigigas', 'giratina', 'cresselia', 'darkrai', 'shaymin', 'arceus',
 	'victini', 'cobalion', 'terrakion', 'virizion', 'tornadus', 'thundurus', 'reshiram', 'zekrom', 'landorus', 'kyurem', 'keldeo', 'meloetta', 'genesect',
-	'xerneas', 'yveltal', 'zygarde', 'diancie', 'volcanion'];
+	'xerneas', 'yveltal', 'zygarde', 'diancie', 'volcanion',
+	'tapukoko', 'tapulele', 'tapubulu', 'tapufini', 'nihilego', 'buzzwole', 'pheromosa', 'xurkitree', 'celesteela', 'kartana', 'guzzlord', 'necrozma', 'magearna', 'marshadow', 'stakataka', 'blacephalon', 'zeraora', 'melmetal'];
 
 // how many of the placed legendaries a save has already caught
 export function legendsCaught() {
@@ -44,25 +45,6 @@ export const POSTGAME_LEGENDS = {
 	MAP_MOUNT_MORTAR_1F_INSIDE: ring('manaphy', 490, 35, 38),
 	// Kalos (1): no place in KALOS is HOOPA's; its other five are at home there
 	MAP_SEVEN_ISLAND_SEVAULT_CANYON: ring('hoopa', 720, 0, 8),
-	// Alola (18)
-	MAP_THREE_ISLAND_BERRY_FOREST: ring('tapukoko', 785, 8, 5),
-	MAP_THREE_ISLAND_BOND_BRIDGE: ring('tapulele', 786, 95, 13),
-	MAP_ONE_ISLAND_KINDLE_ROAD: ring('tapubulu', 787, 15, 120),
-	MAP_WHIRL_ISLAND_B1F: ring('tapufini', 788, 19, 2),
-	MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL: ring('nihilego', 793, 39, 2),
-	MAP_TWO_ISLAND_CAPE_BRINK: ring('buzzwole', 794, 16, 39),
-	MAP_VICTORY_ROAD_1F: ring('pheromosa', 795, 41, 26),
-	MAP_VICTORY_ROAD_B1F: ring('xurkitree', 796, 27, 5),
-	MAP_ROCKET_HIDEOUT_B2F: ring('celesteela', 797, 0, 21),
-	MAP_KANTO_VICTORY_ROAD_1F: ring('kartana', 798, 22, 6),
-	MAP_MT_MOON_1F: ring('guzzlord', 799, 45, 37),
-	MAP_MIRAGE_TOWER_4F: ring('necrozma', 800, 11, 2),
-	MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER: ring('magearna', 801, 16, 8),
-	MAP_JOHKANTO_LAV_RADIO_TOWER_1F: ring('marshadow', 802, 19, 5),
-	MAP_VICTORY_ROAD: ring('stakataka', 805, 8, 21),
-	MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM: ring('blacephalon', 806, 2, 2),
-	MAP_JOHKANTO_ROCK_TUNNEL_B1F: ring('zeraora', 807, 4, 0),
-	MAP_JOHKANTO_ROCK_TUNNEL_1F: ring('melmetal', 809, 10, 8),
 	// Galar (8)
 	MAP_SILVER_CAVE_ROOM_1: ring('zacian', 888, 0, 14),
 	MAP_SILVER_CAVE_ROOM_2: ring('zamazenta', 889, 0, 26),

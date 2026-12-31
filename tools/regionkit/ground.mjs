@@ -51,8 +51,10 @@ export class Ground {
 	level(x, y, e) { const h = this.height(x, y); return h === 15 ? e : h; }
 	at(x, y) { return this.in(x, y) ? this.beh[y][x] : 0; }
 	closed(x, y) { return !this.in(x, y) || !!(this.raw(x, y) & 0x0C00); }
+	/** Water you swim in. A puddle and a beach's shallows are waded through, unless they lie at the sea's own height (engine.js isSurfable). */
+	wet(x, y) { const b = this.at(x, y); return isWater(b) && !((b === 0x16 || b === 0x17) && this.height(x, y) !== 1); }
 	/** A tile somebody can stand on. */
-	open(x, y) { return !this.closed(x, y) && !isWater(this.at(x, y)); }
+	open(x, y) { return !this.closed(x, y) && !this.wet(x, y); }
 
 	// what can be read off the layout itself when nobody named it (DESIGN 4)
 	findOut() {
@@ -97,7 +99,7 @@ export class Ground {
 		const door = o.doors?.has(k(nx, ny));
 		if (door) return { x: nx, y: ny, e: this.level(nx, ny, e) };
 		if (this.closed(nx, ny)) return null;
-		const wet = isWater(b), wasWet = isWater(here);
+		const wet = this.wet(nx, ny), wasWet = this.in(x, y) && this.wet(x, y);
 		if (wet && !o.moves?.has('SURF')) return null;
 		if (b === 0x13 && dir !== 'down' && !o.moves?.has('WATERFALL')) return null;
 		if (b === 0xD0 && !o.moves?.has('BIKE')) return null;
@@ -150,7 +152,7 @@ export class Ground {
 	}
 	/** Letters for the `spots` command, with the numbers of rows and columns round them. */
 	picture() {
-		const rows = this.beh.map((r, y) => r.map((b, x) => isDoor(b) ? 'D' : b === 0x80 ? 'c' : b === 0x83 ? 'P' : isWater(b) ? '~' : LEDGE[b] ? { right: '>', left: '<', up: '^', down: 'v' }[LEDGE[b]]
+		const rows = this.beh.map((r, y) => r.map((b, x) => isDoor(b) ? 'D' : b === 0x80 ? 'c' : b === 0x83 ? 'P' : this.wet(x, y) ? '~' : LEDGE[b] ? { right: '>', left: '<', up: '^', down: 'v' }[LEDGE[b]]
 			: this.closed(x, y) ? '#' : WILD_LAND.has(b) ? '"' : isIce(b) ? '*' : FORCED[b] ? '+' : '.').join(''));
 		const tens = Array.from({ length: Math.ceil(this.w / 10) }, (_, i) => String(i * 10).padEnd(10)).join('').trimEnd(), ones = Array.from({ length: this.w }, (_, x) => x % 10).join('');
 		return [`    ${tens}`, `    ${ones}`, ...rows.map((r, y) => `${String(y).padStart(3)} ${r}`),

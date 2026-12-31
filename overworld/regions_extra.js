@@ -8,6 +8,7 @@
 //            than this code. Without it the region stays shut, whatever `open` says
 //   badges   [{ name, flag, leader }] in order, more than eight or fewer as well: the badge is yours once the story sets `flag`
 //   gates    { surf: 6 } a field move that asks for that many of its badges; without it, none: you come as a champion
+//            or { surf: { flag, name } }: it waits for that flag of the story, and `name` is what the player still lacks
 //   fly      [{ name, map, x, y, dot: [col, row], px: [x, y] }]  its page of the fly map (dot and px can be left out)
 //   image    { file, w, h }  the page's picture, under data/
 //   first    [{ until, text }]  its first errands, before any badge: the NEXT line says each until the story holds its flag `until` (ow_postgame.js)

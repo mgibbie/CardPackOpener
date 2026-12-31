@@ -1,0 +1,138 @@
+# The end of the road. One tree, as old as the island, and under it people who have nothing left to prove, and do it all the same.
+place Battle Tree   kind town, ground LAYOUT_ALOLA_BATTLE_TREE
+	south -> Poni Gauntlet, offset 2
+	door @hall-door -> room Hall
+
+	fly @7,25
+	sign @rules "THE BATTLE TREE." "THREE GUESTS, ONE LEAF. WHOEVER FALLS OFF HAS LOST. THERE IS A NET. MOSTLY."
+	person BLUE blue#tree @blue, faces right, until red blue met
+		"Well, well. Somebody's coming up the road. RED, stop looking like that. He always looks like that."
+	person RED red_normal#tree @red, faces left, until red blue met
+		"..."
+	scene RED and BLUE   once, step on @19,24..@20,24, until red blue met
+		BLUE "Hey! You! You're the one who built them a League here! No, KUKUI built it. You only WON it. That's the better part, believe me."
+		BLUE "I'm BLUE. That is RED. We're from KANTO. When we were eleven he took my title off me. I'd had it for TEN MINUTES. We don't talk about it. Well, HE doesn't."
+		RED "..."
+		BLUE "He says hello. The tree has invited us as guests. But you don't get invited here, you get TESTED. So: one of us two. Pick."
+		choose "Who stands in front of you?" RED, BLUE
+			RED:
+				RED "..."
+				"He pulls his cap down. The wind stops. Up in the tree somebody shuts a window."
+				battle RED#tree (PIKACHU (Static; Volt Tackle, Quick Attack, Light Screen, Nuzzle; holding Magnet), LAPRAS (Shell Armor; Surf, Blizzard, Ice Shard, Psychic), SNORLAX (Thick Fat; Body Slam, Heavy Slam, Crunch, High Horsepower), VENUSAUR (Chlorophyll; Leaf Storm, Leech Seed, Sludge Bomb, Earthquake), CHARIZARD (Solar Power; Fire Blast, Air Slash, Focus Blast, Will-O-Wisp), BLASTOISE (Torrent; Hydro Pump, Flash Cannon, Dark Pulse, Ice Beam))
+					beaten "...!"
+				BLUE "He SMILED! Did you see that? No? The left corner! I've been waiting for that for YEARS!"
+			BLUE:
+				BLUE "Good choice! RED only looks at you. I'll TELL you why you're losing!"
+				battle BLUE#tree (ALAKAZAM (Magic Guard; Psychic, Future Sight, Shadow Ball, Reflect), MACHAMP (No Guard; Cross Chop, Bulk Up, Knock Off, Poison Jab), AERODACTYL (Rock Head; Rock Slide, Crunch, Iron Head, Sky Drop), EXEGGUTOR (Harvest; Leaf Storm, Psychic, Sludge Bomb, Hypnosis), ARCANINE (Intimidate; Extreme Speed, Flare Blitz, Thunder Fang, Bulldoze), GYARADOS (Moxie; Aqua Tail, Crunch, Ice Fang, Dragon Dance))
+					beaten "WHAT? ...Smell you later. No. Smell you HERE. Every day, if you like."
+				RED "..."
+				BLUE "He says I was too loud. He's right. DON'T TELL HIM."
+			leave:
+				BLUE "Take your time. We've got a view."
+				you walk to @20,26
+				end
+		heal
+		BLUE "Here. From both of us. When we started we each had to choose ONE of three. It was the worst day of my life. You get all three."
+		give Venusaurite
+		give Blastoisinite
+		give Charizardite X
+		"RED holds out his hand to you. It is quite warm. He nods. Coming from him that's probably a speech."
+		set red blue met
+		black
+		RED vanishes
+		BLUE vanishes
+		light
+	trainer BLUE blue#daily @17,24, faces right, from red blue met, class Pokémon Trainer
+		ALAKAZAM, MACHAMP, AERODACTYL, EXEGGUTOR, ARCANINE, GYARADOS
+		meet "There you are again! RED bet that you'd come. He bet his CAP. He never bets his cap!"
+		beaten "He's keeping the cap, then."
+		talk "I used to be a GYM LEADER, you know. The rent was cheaper. The view wasn't."
+		rematch daily, team ALAKAZAM, MACHAMP, AERODACTYL, EXEGGUTOR, ARCANINE, GYARADOS or MACHAMP, ALAKAZAM, RHYPERIOR, ARCANINE, EXEGGUTOR, GYARADOS
+			ask "Again? You're STUBBORN. I like that. RED, move over!"
+			beaten "Smell you TOMORROW."
+	trainer RED red_normal#daily @22,24, faces left, from red blue met, class Pokémon Trainer
+		PIKACHU, LAPRAS, SNORLAX, VENUSAUR, CHARIZARD, BLASTOISE
+		meet "..."
+		beaten "...!"
+		talk "..."
+		rematch daily, team PIKACHU, LAPRAS, SNORLAX, VENUSAUR, CHARIZARD, BLASTOISE or PIKACHU, ESPEON, SNORLAX, VENUSAUR, CHARIZARD, BLASTOISE
+			ask "RED looks at you. Then at the ball. Then at you. Shall we?"
+			beaten "...!"
+	person tourist-m#court @12,25, faces left
+		"I've seen RED! He nodded to me! Or he was looking at a leaf. NO. He NODDED."
+	person fisher#pond @27,24, faces left
+		"The only one up here who doesn't fight. I SIT. There's a list for sitting, too. I'm in second place."
+	person old_man_1#north @6,9, faces down
+		"They say the tree is dead. Then it puts out one leaf a year. The leaf has a fight on it. That's what the desk upstairs is standing on."
+	person beauty#south @30,29, faces up
+		"Eleven bridges of courage, seven of wood. I counted them all. My heels have stayed in two of them."
+	person little_boy#north @11,4, faces left
+		"When I'm big I'm going to be the TREE."
+	person gentleman#north @26,5, faces left
+		"I lost in the first round, very handsomely. I've had it framed."
+	person CHARIZARD CHARIZARD#taxi @charizard, faces down
+		cry CHARIZARD ; "It waits for whoever comes out. It can tell from the way they walk whether to fly slowly."
+
+	room Hall   ground LAYOUT_ALOLA_BATTLE_TREE_HALL
+		door @deck-door -> room Hall Deck
+		person sinnoh_receptionist#single @2,5, faces down
+			if tree round: "The leaf is ready for you. Up the stairs. Mind the fourth step."
+			then:
+				"Welcome to the BATTLE TREE. A round is three guests, one after another, up on the leaf. You're healed in between."
+				ask "Would you like a round?"
+					yes: set tree round ; "Up the stairs, please. The fourth step creaks. It is meant to."
+					no: "The tree has time. It has had it for two thousand years."
+		person sinnoh_receptionist#double @3,5, faces down
+			"For fights in twos. The second leaf fell off on Monday. It's lying behind the house. Somebody already lives in it."
+		person sinnoh_receptionist#multi @5,5, faces down
+			"For fights with a partner. Bring somebody along whom you'd still like to know AFTERWARDS."
+		person sinnoh_waiter#shop-one @16,5, faces down
+			sells King's Rock, Dragon Scale, Upgrade, Dubious Disc, Protector, Electirizer, Magmarizer, Reaper Cloth
+		person sinnoh_waitress#shop-two @17,5, faces down
+			sells White Herb, Mental Herb, Focus Sash, Weakness Policy, Choice Band, Choice Specs, Choice Scarf, Life Orb, Rocky Helmet, Assault Vest
+		person veteran-m#judge @2,11, faces right
+			before tree won: "I am the JUDGE. I see at first glance what's hidden in a POKéMON. In yours there's a round of three fights. Go and get it OUT."
+			daily: "A round won, up on the leaf! The tree lets something fall for people like you. Today it was this. It fell on my HEAD." ; give PP Up
+			then: "Tomorrow something else will fall. I've brought a hat."
+		person belt#tutor @20,11, faces left
+			teaches Knock Off for money 6000
+		person ace-f#hall @13,7, faces left
+			"I've won nineteen times running. After the twentieth somebody special comes, they say. I've been sitting here since Tuesday, and I don't DARE."
+
+	room Hall Deck   ground LAYOUT_ALOLA_BATTLE_TREE_HALL_DECK
+		person UMPIRE veteran-f#umpire @11,3, faces down
+			"I'm the umpire. If somebody falls off the leaf I count. Slowly. They like to hear somebody counting."
+		scene A round on the leaf   every time, step on @8,9, if tree round
+			you walk to @7,7
+			"The umpire raises her flag. The leaf is clean! The net is hung! Three guests! The FIRST comes from MELEMELE, and he has eaten already!"
+			black
+			HALA appears at @11,7
+			light
+			HALA "Ha! So it's YOU! I told the others that I was going fishing!"
+			battle HALA#leaf (HARIYAMA, PRIMEAPE, BEWEAR, CRABOMINABLE)
+				beaten "Magnificent! And I haven't even got a fish to show for it!"
+			heal
+			black
+			HALA vanishes
+			KAHILI appears at @11,7
+			light
+			"The umpire: The SECOND! Straight from a tournament, with the golf bag still on her shoulder!"
+			KAHILI "Quiet on the course, please. ...Thank you."
+			battle KAHILI#leaf (SKARMORY, CROBAT, ORICORIO, MANDIBUZZ, TOUCANNON)
+				beaten "One over par. One can live with that."
+			heal
+			black
+			KAHILI vanishes
+			COLRESS appears at @11,7
+			light
+			"The umpire: And the THIRD! He asked whether he might measure the leaf first! He MIGHT!"
+			COLRESS "Fourteen metres and three centimetres. It bends. How exciting. Shall we find out by how much?"
+			battle COLRESS#leaf (METAGROSS, MAGNEZONE, KLINKLANG, BEHEEYEM, PORYGON_Z)
+				beaten "By exactly THAT much! Thank you! I must go and write that down!"
+			heal
+			black
+			COLRESS vanishes
+			light
+			"The umpire: The round goes to {player}! The tree is shaking itself! That's APPLAUSE!"
+			set tree won
+			unset tree round

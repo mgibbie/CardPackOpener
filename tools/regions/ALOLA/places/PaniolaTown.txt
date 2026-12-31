@@ -1,0 +1,118 @@
+# One brown street, wooden fronts, hats. HAU has grown, and wants you to see it.
+place Paniola Town   kind town, ground LAYOUT_ALOLA_PANIOLA_TOWN
+	south -> Route 4, offset -8
+	north -> Paniola Ranch, offset 0
+	door @tavern-door -> room Tavern
+	door @kiawes-farmhouse-door -> room Kiawe's Farmhouse
+
+	fly @fly-landing
+	sign @town-sign "PANIOLA TOWN." "THIS TOWN IS BIG ENOUGH FOR ALL OF US."
+	sign @ranch-sign "PANIOLA RANCH, STRAIGHT UP." "FOLLOW YOUR NOSE."
+	sign @pond-sign "THE POND." "NOT A WATERING PLACE. HORSES CANNOT READ, SO IT IS ONE."
+	sign @barn-sign "HAY." "THAT IS ALL IT SAYS."
+	mould main-street(HIS, YOURS)
+		scene HAU in the main street with HIS   once, step on @22,3..@25,3, if YOURS chosen and akala reached
+			HAU enters from south to @23,6
+			HAU "Waaait! {player}! I was behind you the WHOLE time! You walk so FAST!"
+			you walk to @23,4
+			you face down
+			HAU walks to @23,5
+			HAU "Look! LOOK! Mine has grown! It happened while I was eating! I looked down, and it was TALL!"
+			HAU "And this one ran after me on ROUTE 4. It has not decided yet what it wants to be. Same as me!"
+			HAU "Here, in the middle of the street! Like in the films! Ten paces! One, two, I cannot wait that long, NOW!"
+			battle HAU#paniola-YOURS (NOIBAT, EEVEE, PIKACHU, HIS)
+				beaten "Bang! You got me! I am falling! I am still falling!"
+			heal
+			HAU "You know what I like? When I lose to you, I see at once what I did wrong. With Gramps I only see the sky."
+			HAU "Here, for you. The lady in the shop said it makes one hit harder. I hit hard enough already. Myself, mostly."
+			give Dire Hit
+			HAU "I am going to the ranch! They have MILTANK! And MILK! And then things made OF milk!"
+			HAU leaves north
+	use main-street(BRIONNE, rowlet)
+	use main-street(DARTRIX, litten)
+	use main-street(TORRACAT, popplio)
+
+	person SKULL GRUNT skull-m#vulpix @skull-grunt, faces left, until paniola grunt gone
+		"Yo! Give me what you have on your collar! It GLITTERS!"
+	person VULPIX VULPIX_ALOLA @vulpix, faces right, until paniola grunt gone
+		cry VULPIX_ALOLA ; "It is small and white, and shivers. Not from the cold."
+	scene The white VULPIX   once, talk to SKULL GRUNT, until paniola grunt gone
+		SKULL GRUNT "Yo, that is between me and the snowball!"
+		SKULL GRUNT "...It bit me. It is so COLD. I only wanted the shiny thing for my mum. So. Now you know. Now we must fight."
+		battle SKULL GRUNT#vulpix (RATTATA_ALOLA, HOUNDOUR)
+			beaten "My mum would have liked you, yo. That is the bad part."
+		give Never Melt Ice "He drops something out of his pocket. It is no longer his, and it was never the VULPIX's."
+		set paniola grunt gone
+		black
+		SKULL GRUNT vanishes
+		VULPIX vanishes
+		light
+		"The VULPIX is gone as well. Little frosted prints lead away to the north."
+
+	person MILTANK MILTANK @miltank, faces down
+		daily: cry MILTANK ; "It gives you a very long look. Then you may milk." ; give Moomoo Milk
+		then: cry MILTANK ; "Not a drop more. It says so with one hoof."
+	person woman_2#milk @24,14, faces up
+		"Milk her with warm hands. She remembers cold ones." "My brother-in-law still limps."
+	person gentleman#balls @32,14, faces left
+		"I buy old things. Balls, buckles, opinions." "You have a very old opinion there on your face. How much?"
+	person old_man_1#west @9,13, faces down
+		before kiawe trial: "That is KIAWE's house. He gets up at four and milks, and then he dances on a volcano." "At his age I got up at noon."
+		then: "You danced with KIAWE? You are walking a little singed."
+	person man#yard @37,24, faces right
+		"Behind that wall there is a yard. One gets in from ROUTE 6." "I have lost a hat in there. I can SEE it."
+	person boy#pond @8,23, faces up
+		"There is a BARBOACH in there as long as my arm." "I had it on the hook. Now it has the hook."
+	person woman_3#fence @15,25, faces right
+		"I came here for the riding. They sat me on a MUDBRAY. We stood there for two hours." "Best holiday I ever had."
+	person office#wall @38,14, faces left
+		"I am from HEAHEA. I am here on business." "Everybody here calls me STRANGER. I have introduced myself four times."
+	person boy#lasso @28,24, faces up
+		"I can throw a lasso! I have caught a post, a bush and my sister."
+	person little_girl#north @20,5, faces right
+		before nursery egg given: "At the ranch they look after EGGS! They talk to them!" "What does one say to an egg?"
+		then: "You have an egg in there? Hello, egg!"
+	person old_woman#bench @5,11, faces right
+		"In the old days they drove the TAUROS right down this street. Whoever was slow got a hole in the trousers." "I have a quilt of them."
+	hidden Revive @4,8
+	hidden Fresh Water @11,22
+	wild water: BULLFOUNT 8
+	wild rods: MAGIKARP 106, BARBOACH 34, BULLFOUNT 8, GYARADOS 3, WHISCASH 3
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Repeat Ball, Timer Ball, Net Ball")
+		use cafe(Moomoo Milk)
+		person belt#hat @4,6, faces left
+			"I bought a hat, so that people do not notice I am from the city." "Has it worked? You noticed at once, didn't you."
+		person farmer#table @11,5, faces down
+			before lana trial: "Three trees stand in the road to ROUTE 6. Yesterday there were none." "Trees do not do that. Not even here."
+			then: "The trees have left. I told you they were not trees. Well. I told somebody."
+
+	room Tavern   ground LAYOUT_ALOLA_PANIOLA_TOWN_TAVERN
+		person man_2#bar @8,2, faces down
+			"What will it be? We have milk." "Cold milk, warm milk, and for the hard ones: milk."
+		person gentleman#card @4,5, faces up
+			"I once played cards here for a whole ranch. I lost it. I still work there. Nothing has changed."
+		person old_man_2#story @13,5, faces down
+			before giovanni lost: "Forty years ago a stranger came in through that door. Black coat, silver eyes. He ordered a milk." "That is the story. It was very good milk."
+			then: "A stranger came in yesterday. A long coat. He ordered a water and wrote it down." "Things are getting worse."
+		person punk-girl#wall @11,8, faces left
+			"I am the only bad guy in this town. It is a lot of work."
+
+	room Kiawe's Farmhouse   ground LAYOUT_ALOLA_ROOM_FARMHOUSE
+		door @stairs -> room Kiawe's Farmhouse 2F@stairs
+		person KIAWE'S FATHER farmer#home @4,6, faces up
+			before kiawe trial: "My boy? On his volcano. Or at the ring in ROYAL AVENUE. Or in the shed. He has three jobs, and I have him." "The youngest wants to be captain as well. He is two."
+			before protector given: "You have passed his trial! Then you belong to the family. Sit down. No? Then take something with you." "It stood in the shed. Nobody knows what it is for. It is heavy, so it must be good." ; set protector given ; give Protector
+			then: "Whenever you hear drums from up there: that is him. Whenever it goes quiet, he has hit his thumb."
+		person little_boy#kiawe @7,6, faces left
+			"My brother has a fire on a STICK. I have only got a stick."
+		person woman_2#kitchen @8,3, faces down
+			"Fourteen cups, one table, no peace." "I would not swap."
+		read @1,2 "A family picture. KIAWE is dancing. Everyone else has their eyebrows singed."
+
+	room Kiawe's Farmhouse 2F   ground LAYOUT_ALOLA_ROOM_UPSTAIRS
+		person MAGMAR MAGMAR @magmar, faces down
+			cry MAGMAR ; "It keeps the attic warm. It takes that very seriously."
+		item Quick Ball @8,7

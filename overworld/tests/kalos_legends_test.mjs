@@ -72,7 +72,7 @@ const wake = async (s, result) => { next.result = result; await enter(HALL, WAKE
 {
 	const all = Object.entries(LEGENDARY_ENCOUNTERS).flatMap(([map, v]) => [v].flat().map(e => [e.species, map])), rows = Object.values(POSTGAME_LEGENDS).flat();
 	A(!all.some(([s]) => FIVE.includes(s)), 'none of the five stands in a ring any more', all.filter(([s]) => FIVE.includes(s)));
-	A(rows.length === 57 && rows.every(e => e.ring), 'the other 57 rings stay', rows.length);
+	A(rows.length === 39 && rows.every(e => e.ring), 'the other 39 rings stay', rows.length);
 	A(POSTGAME_LEGENDS.MAP_SEVEN_ISLAND_SEVAULT_CANYON?.species === 'hoopa' && all.filter(([s]) => s === 'hoopa').length === 1, 'HOOPA keeps its ring in SEVAULT CANYON');
 	A(Home.KALOS_FIVE?.map(e => e.species).join() === FIVE.join() && Home.KALOS_FIVE.every(e => e.flag === CAUGHT(e.species) && battle.data.species[e.species]?.num === e.dex), "each keeps its ring's own flag, in a table of KALOS's", Home.KALOS_FIVE);
 	const roster = Postgame.legendRoster();
@@ -211,7 +211,7 @@ for (const s of ['xerneas', 'yveltal']) {
 {
 	const line = () => Postgame.postgameObjective(), log = () => Postgame.postgameLog().map(r => r.label);
 	kalos([], { sailed: false }); await enter('NewBarkTown', 5, 5); await go();
-	A(/^.*legendary POKeMON are still out there, in HOOPA's rings, in UNOVA and in KALOS \(\d+\/\d+\)\. Rumor places/.test(line()), 'not yet in KALOS: the NEXT line says that some hide there', line());
+	A(/^.*legendary POKeMON are still out there, in HOOPA's rings, in UNOVA, in KALOS and in ALOLA \(\d+\/\d+\)\. Rumor places/.test(line()), 'not yet in KALOS: the NEXT line says that some hide there', line());
 	A(!FIVE.some(s => line().includes(X(s))) && !log().some(l => /LEGENDS OF KALOS/.test(l)), '...no rumor of a ring holds one of the five, and the log has no row of theirs yet', log());
 	kalos(DONE('xerneas')); Badges.crown('KALOS'); Badges.crown('UNOVA'); await enter('KalosRoute2', 5, 5); await go();
 	const hints = Home.kalosHints?.() || [];
@@ -223,7 +223,7 @@ for (const s of ['xerneas', 'yveltal']) {
 	for (const [s, word] of Object.entries(about)) { await visit(s); await meet(s, 'caught'); A(!Home.kalosHints?.().some(h => h.includes(word)), `${X(s)} caught: its hint is gone`, Home.kalosHints?.()); }
 	Dex.markCaught('xerneas'); Story.setFlag(CAUGHT('xerneas'));
 	const row = Postgame.postgameLog().find(r => /LEGENDS OF KALOS/.test(r.label));
-	A(row?.label === 'LEGENDS OF KALOS — 5/5' && row.state === 'done' && !/KALOS/.test(line()) && /HOOPA's rings and in UNOVA/.test(line()), 'all five: the row is done, and the NEXT line does not name KALOS any more', [row, line()]);
+	A(row?.label === 'LEGENDS OF KALOS — 5/5' && row.state === 'done' && !/KALOS/.test(line()) && /HOOPA's rings, in UNOVA and in ALOLA/.test(line()), 'all five: the row is done, and the NEXT line does not name KALOS any more', [row, line()]);
 	kalos(); A(!(Home.kalosHints?.() || ['?']).length, 'KALOS just begun: no hint yet', Home.kalosHints?.());
 	kalos(RISEN); A(Home.kalosHints?.().length === 1 && /sleep in the base under GEOSENGE/.test(Home.kalosHints()[0]), 'the weapon has risen: one hint, for the two under the town', Home.kalosHints?.());
 	kalos([...DONE('xerneas'), ...fromRing('zygarde', 'diancie')], { caught: ['diancie'] });

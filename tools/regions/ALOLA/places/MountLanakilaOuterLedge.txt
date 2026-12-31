@@ -1,0 +1,27 @@
+# On the far side of the crater the sun comes back. Grass grows here through the snow, and four belts hit whatever comes along.
+place Mount Lanakila Outer Ledge   kind route, ground LAYOUT_ALOLA_MOUNT_LANAKILA_OUTER_LEDGE, section Mount Lanakila
+	west -> Mount Lanakila High Mountainside, offset -10
+	door @crater-path -> Mount Lanakila Crater@summit-path
+
+	trainer ALLON belt#ledge @5,9, faces right, sees 2
+		MIENFOO, MACHAMP
+		meet "A thousand blows a day! In the SNOW! I am at nine hundred and ninety-eight! Two are left! For YOU!"
+		beaten "One thousand and... I've lost count. From the beginning."
+		talk "MACHAMP does his thousand with four arms. He has finished by breakfast. It is not FAIR."
+	trainer EIMAR belt#bear @9,6, faces down, sees 3
+		BEWEAR
+		meet "Do NOT let it hug you! That is what I tell everybody! NOBODY listens! It has such soft ears!"
+		beaten "It has hugged ME. I can hear my ribs. It means well."
+		talk "We are training to shake HANDS. Up to now it goes wrong at the elbow."
+	trainer CRAIG belt#crab @13,12, faces right, sees 3
+		CRABOMINABLE
+		meet "He was a little blue crab! I carried him up here in my HAT! Then he saw the snow and said: MINE!"
+		beaten "He is sulking. He'll throw a fist after you. Really. It comes off."
+		talk "It grows again. He throws it away when he's angry. I have got eleven fists at home."
+	trainer JASON belt#eagle @15,7, faces up, sees 2
+		HAWLUCHA, PANGORO
+		meet "One flies, one stands! I'm in the middle and I give the ORDERS! They haven't noticed yet!"
+		beaten "They have noticed."
+		talk "PANGORO chews on a bamboo leaf. He does that until he has made up his mind. THEN one should step aside."
+	item Full Restore @18,12
+	wild grass: VULPIX_ALOLA 20, ABSOL 20, GLALIE 20, SNEASEL 13, SNORUNT 10, GOLBAT 10, SNOPACH 6, PUFLUFF 6, FAFURR 6, SANDSHREW_ALOLA 5, GUMSHOOS 3, RATICATE_ALOLA 3, DRAMPA 1

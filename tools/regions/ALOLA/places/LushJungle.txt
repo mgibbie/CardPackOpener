@@ -1,0 +1,12 @@
+# The cave between the jungle and the cliff road.
+place Lush Jungle   kind cave
+
+	floor Cave   ground LAYOUT_ALOLA_LUSH_JUNGLE_CAVE
+	on Cave:
+		door @west-mouth -> Lush Jungle East@cave-mouth
+		door @east-mouth -> Route 8@jungle-ledge
+
+	on Cave:
+		person hiker#cave @9,8, faces right
+			"I smell soup from the left and salt from the right. I have decided to live here."
+		wild floor: ZUBAT 25, GOLBAT 20, DUGTRIO_ALOLA 20, PARAS 15, SALANDIT 12, TIKIKI 8

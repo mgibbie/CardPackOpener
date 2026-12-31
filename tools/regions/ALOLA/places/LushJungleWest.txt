@@ -1,0 +1,33 @@
+# The pond in the jungle. One sees it from the ledge, and it sees one back.
+place Lush Jungle West   kind route, ground LAYOUT_ALOLA_LUSH_JUNGLE_WEST, section Lush Jungle
+	east -> Lush Jungle South, offset 10
+	door @log -> Lush Jungle North@log, open ground
+
+	use photo-spot(@photo-spot, THE POND BELOW THE BIG LEAVES.)
+	sign @photo-sign "THE POND." "WEST: GRASS. NORTH: A LOG. YOU FIT THROUGH IT IF YOU REALLY WANT TO."
+	person GLOW ITEM_BALL#mago @17,16, here if trial of grass begun and not mago found
+		"It glows, it is pink, and it is bent like a nose. A MAGO BERRY." "Someone else had seen it first."
+	scene A nose by the pond   once, talk to GLOW#mago, if trial of grass begun and not mago found
+		"It glows, it is pink, and it is bent like a nose. A MAGO BERRY." "Someone else had seen it first."
+		battle wild BOUNSWEET, no catching
+			gone: set mago found ; "It hops off, offended, and smells wonderful as it does so. The MAGO BERRY is yours."
+			ran: set mago found ; "It hops off, and leaves the MAGO BERRY to you."
+		GLOW vanishes
+	person GLOW ITEM_BALL#wrong @forage-wrong, here if trial of grass begun and not wrong glow met
+		"It glows. It is round. It stands on one leg." "It is a tree. It is NOT a tree."
+	scene The tree with the lamp   once, talk to GLOW#wrong, if trial of grass begun and not wrong glow met
+		"It glows. It is round. It stands on one leg." "It is a tree. It is NOT a tree."
+		battle wild SUDOWOODO, no catching
+			gone: set wrong glow met ; "It runs off. In its branches it had a lamp. Where does it get a LAMP?"
+			ran: set wrong glow met ; "It runs off with its lamp."
+		GLOW vanishes
+	person painter#pond @20,22, faces left
+		before xurkitree caught up: "I am painting the pond. I have painted it four times, and each time there was one more LOTAD in it."
+		then: "There was a light behind the trees at night, blue. I painted that as well. The paper is still warm."
+	person bug-catcher#ledge @13,10, faces up
+		"There are two ways to TM GRASS KNOT up there. One goes through the log, and one through a lot of grass." "I'll wait here until there is a third."
+	item TM Grass Knot @8,10
+	item Super Potion @10,28
+	hidden X Special @7,20
+	hidden Sitrus Berry @18,16
+	wild grass: FOMANTIS 17, STEENEE 11, TRUMBEAK 10, COMFEY 9, METAPOD 9, BONSLY 9, HOOTHOOT 9, GOLBAT 6, TIKIKI 6, SCURLEY 6, PASSIMIAN 5, PARAS 4, MORELULL 4, SALANDIT 4, DUGTRIO_ALOLA 4, PINSIR 3, BOUNSWEET 3, ZUBAT 1, BUTTERFREE 1, SUDOWOODO 1, CATERPIE 1, HAPPINY 1, ORANGURU 1, NOCTOWL 1, DIGLETT_ALOLA 1, CROBAT 1, SALAZZLE 1, VOLCARONA 1, LARVESTA 1

@@ -1,0 +1,75 @@
+# Everything in here has been bitten. The stones, the walls, even the sign that says PLEASE DO NOT TOUCH.
+place Resolution Cave   kind cave, ground LAYOUT_ALOLA_RESOLUTION_CAVE
+	door @east-mouth -> Poni Meadow@resolution-cave-door
+	door @stairs -> room B1F@stairs
+
+	trainer LETICIA veteran-f#mouth @37,21, faces down, sees 3
+		RIBOMBEE, BEWEAR
+		meet "ANABEL sent for me. An old friend with strong nerves, she said. I let nobody by who couldn't manage it down there. SHOW me."
+		beaten "You'll manage it. Eat something first."
+		talk "Down there it's quiet and then it crunches. When it's quiet for LONG, turn round and look behind you."
+	trainer MARIA hiker#hall @27,14, faces right, sees 3, class Backpacker
+		MANECTRIC
+		meet "I came in here yesterday to have a look at the bats. There AREN'T any bats left! Do you understand? Do you UNDERSTAND?"
+		beaten "I'm so glad you're a PERSON."
+		talk "My rucksack's gone. It was in the corner. The corner's gone, too."
+	trainer TRAVIS hiker#west @8,11, faces right, sees 3
+		DUGTRIO_ALOLA, MUDSDALE
+		meet "This cave had a floor below it. Now it has a floor below THAT. I'm surveying it! You're standing on my line!"
+		beaten "I shall write: ONE CHAMPION, 1.6 METRES, HEAVY."
+		talk "By my reckoning it eats four cubic metres a day. In three hundred years PONI will be gone. I've told HAPU. She's thinking."
+	item Smooth Rock @11,25
+	item TM Earthquake @20,26
+	item HP Up @41,25
+	item Elixer @40,10
+	item Star Piece @3,12
+	hidden HP Up#at-25-7 @25,7
+	rock @27,18
+	rock @28,18
+	wild floor: DRUDDIGON 25, GOLBAT 30, CARBINK 25, NOIBAT 12, GABITE 8, BAREWL 7, DRAMSAMA 7
+
+	room B1F   ground LAYOUT_ALOLA_RESOLUTION_CAVE_B1F
+		door @ramp -> room Den@ramp
+		read @23,7 "The rock beside the ramp is polished to a mirror. Something wide goes past here often, and it doesn't pull its stomach in."
+		item Thunder Stone @5,19
+		item Dire Hit @9,6
+		item Life Orb @42,18
+		item Black Sludge @36,15
+		hidden Nugget @42,6
+		wild floor: DRUDDIGON 28, GOLBAT 30, CARBINK 22, NOIBAT 12, GABITE 8, BAREWL 7, DRAMSAMA 7
+
+	room Den   ground LAYOUT_ALOLA_RESOLUTION_CAVE_DEN
+		person LOOKER looker#den @looker, faces up, here if celesteela caught up and not hunt closed
+			before guzzlord caught up: "I stood in front of one of these before. There were three of us. I was the one who stayed at the BACK, {player}. I've been thinking about that for ten years." "This time I'm standing at the back again. But this time I'm not running."
+			then: "It's over. My knees know it. They have both sat down."
+		person ANABEL anabel#den @anabel, faces up, here if celesteela caught up and not hunt closed
+			before guzzlord caught up: "It is not evil. It is only hungry, and at home there was nothing left. I know what it is like to come out of a hole and to have nothing with you." "Go on. We are behind you."
+			then: "Give me a moment, please."
+		standing GUZZLORD @guzzlord, here if celesteela caught up and not guzzlord caught up
+			"You see the mouth first. The rest comes later. It is eating a stalagmite. It has got quite good table manners, considering."
+			"It has seen you. It puts the stalagmite down."
+			cry GUZZLORD
+			fight, boss
+				gone: set guzzlord caught up ; "It has pulled something out of the air, a sort of curtain, and gone behind it. The curtain is gone as well. It has eaten the curtain."
+				caught: set guzzlord caught up ; "The ball rumbles. You had better feed it soon."
+				ran: "It has taken up the stalagmite again. It will still be there afterwards. YOU would be the pudding."
+		scene The end of the hunt   once, talk to ANABEL#den, if guzzlord caught up and not hunt closed
+			ANABEL "It was a hole, over the sea. I came out of it, and I lay on a beach in ALOLA. That was ten years ago. I knew my name. And that I once had a TOWER, and that people came to it in order to lose."
+			ANABEL "LOOKER found me. He gave me his coat. He did not ask anything. He has been carrying his guilt about ever since, over somebody else who did not come back. I was not allowed to know."
+			LOOKER "You talk in YOUR sleep, too, boss."
+			ANABEL "I know. We ought to get separate offices."
+			LOOKER faces right
+			LOOKER "...She said: run, you old fool, and she laughed. She stayed so that we could. I never told anybody that she LAUGHED."
+			ANABEL "Thank you for telling me."
+			ANABEL "{player}. The world police cannot give you a medal, because officially none of this ever happened. So I am giving you something unofficial."
+			give Rare Candy 5
+			give Rocky Helmet "LOOKER wore it on every mission. It has a dent on the outside. None on the inside."
+			LOOKER "The road to the coast is open. I've rolled up the rope. It's a good rope."
+			ANABEL "There is a tree up there, in the north, at the end. People go there in order to fight. I have never dared to look. I think that I would recognise something."
+			ANABEL "Perhaps I'll go. One of these days."
+			set hunt closed
+			black
+			LOOKER vanishes
+			ANABEL vanishes
+			light
+		wild floor: DRUDDIGON 30, GOLBAT 30, CARBINK 20, NOIBAT 10, GABITE 10, BAREWL 7, DRAMSAMA 7

@@ -1,0 +1,39 @@
+# The second lake, with a long pier for people who wait.
+place Brooklet Hill Middle Pond   kind route, ground LAYOUT_ALOLA_BROOKLET_HILL_MIDDLE_POND, section Brooklet Hill
+	north -> Brooklet Hill, offset 14
+	south -> Brooklet Hill Low Pond, offset -14
+
+	sign @middle-pond-sign "MIDDLE POND." "NOT THE FIRST. NOT THE LAST. IT IS USED TO IT."
+	sign @low-pond-sign "TO THE LOW POND." "SLIPPERY. MIND THE FISHERMAN."
+	person LAPRAS LAPRAS#two @lapras-shore, faces up, here if shoal seen and not shoal chased
+		cry LAPRAS
+	scene Out on the second lake   once, talk to LAPRAS, if shoal seen and not shoal chased
+		cry LAPRAS
+		black
+		wait 1
+		light
+		"In the middle of the lake the water boils with fish. They are quite small, and there are quite a lot of them."
+		"One of them swims forward. It is the smallest. It is shaking all over."
+		battle wild WISHIWASHI, no catching
+			gone: "It weeps. All the others hold their breath. Then the whole shoal rushes down the waterfall, very offended."
+			ran: "All the others have been watching. Now the whole shoal rushes down the waterfall, very offended."
+		set shoal chased
+		black
+		LAPRAS vanishes
+		light
+	trainer HERBERT fisher @15,19, faces left, sees 3
+		POLIWAG
+		meet "I have been looking at that spiral for an hour. Now you look at it!"
+		beaten "Woah. Now I need to sit down."
+		talk "It goes round to the left. The spiral. South of here it goes to the right, they say."
+	trainer CARL fisher#three @23,27, faces left, sees 4
+		MAGIKARP, MAGIKARP, MAGIKARP
+		meet "One of them is a GYARADOS! I do not know which!"
+		beaten "None of them. Not yet!"
+		talk "My brother has caught six. We are holding out for sundown."
+	person fisher#pier @31,17, faces right
+		"I sit at the end of the pier so that nobody can come along behind me." "And now here you are. Good day."
+	item TM Scald @38,28
+	wild grass: WINGULL 20, PSYDUCK 20, POLIWAG 20, PARAS 10, DEWPIDER 10, MORELULL 10, SURSKIT 10, SPONEE 8, LILLIPUP 4
+	wild water: POLIWAG 27, DEWPIDER 13, PSYDUCK 13, SURSKIT 13, FINNEON 13, TENTACOOL 13, BUBBALO 8, WINGULL 7
+	wild rods: MAGIKARP 66, WISHIWASHI 25, GOLDEEN 20, BASCULIN 18, ALOMOMOLA 10, GYARADOS 3, FEEBAS 2, SEAKING 2
