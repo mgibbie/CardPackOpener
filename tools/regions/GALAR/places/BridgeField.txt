@@ -46,7 +46,7 @@ place Bridge Field   kind route, ground LAYOUT_GALAR_BRIDGE_FIELD, section BRIDG
 	use den(@den-4, bridgefield-4, FLAPPLE, FLAPPLE)
 	use den(@den-5, bridgefield-5, DUBWOOL, DUBWOOL)
 	use den(@den-6, bridgefield-6, MACHAMP, MACHAMP)
-	use den(@den-7, bridgefield-7, TSAREENA, TSAREENA)
+	use den(@4,47, bridgefield-7, TSAREENA, TSAREENA)
 	use den(@den-8, bridgefield-8, DHELMISE, DHELMISE)
 	use den(@den-9, bridgefield-9, KLANG, KLANG)
 	use den(@den-10, bridgefield-10, EMOLGA, EMOLGA)

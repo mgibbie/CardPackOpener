@@ -1,14 +1,148 @@
+# The east side: houses, the station, and the gate to the fifth badge's far side.
 place Hammerlocke East   kind city, ground LAYOUT_GALAR_HAMMERLOCKE_EAST, section HAMMERLOCKE
 	west -> Hammerlocke, offset 0
 	east -> Route 7, offset 6
-	door @east-center-door -> room East Center
 	door @brians-house-door -> room Brian's House
 	door @friends-house-door -> room Friends' House
 	door @weather-house-door -> room Rain Man's House
 	door @station-door -> room Station
 
-	room East Center   ground LAYOUT_GALAR_ROOM_CENTER
+	sign @town-sign "HAMMERLOCKE, EAST SIDE. STATION: UP THE STEPS." "ROUTE 7: STRAIGHT ON."
+	person woman_2#crowd @46,20, faces left, until opal walked
+		"There is an old lady going about who stares at everybody! We are all standing here so that she stares at US!"
+	person man#crowd @46,21, faces left, until opal walked
+		"Nobody gets through here! She said she is looking for something PINK! I have put on my pink socks!"
+	person lass#crowd @46,22, faces left, until opal walked
+		"OPAL, the leader from BALLONLEA! She has not left the wood in years! ...Do I look pink to you?"
+	person sinnoh_policeman#crowd @45,23, faces right, until opal walked
+		"ROUTE 7 is closed because of a crowd. The crowd is there because of an old lady. If you have a FAIRY BADGE, go and ask her in the square to finish."
+	shut @choke-opal, back left, until opal walked "The crowd stands shoulder to shoulder before the east gate."
+
+	person PAULA lass#letter @paula, faces down
+		if not letter taken and FIGHTING BADGE: "I have a letter for FRANK in BALLONLEA. I wrote it when I was... It is an old letter. Would you take it to him? I no longer dare." ; set letter taken
+		before letter taken: "BALLONLEA... Have you been there? Not yet? Then it does not matter. It has waited so long already."
+		then: "You have taken it along? Did he... no. Do not tell me. Tell me tomorrow."
+	person blackbelt#east @9,16, faces down
+		"In that house BRIAN lives. He says he can beat anybody with a COTTONEE. A SMALL one."
+	person woman_1#east @3,25, faces right
+		"The POKé BALL there is a memorial. To the first one ever thrown in GALAR. It missed."
+	person little_girl#east @24,18, faces left
+		"I live next to the CENTER! When I am ill I go to the wrong house first, for fun!"
+	person little_boy#east @37,20, faces up
+		"One, two, three... seven! The steps to the station have seven steps! And coming down nine! I JUMP!"
+	person gentleman#east @42,21, faces right
+		before opal walked: "I have been waiting to go for a walk for three hours. Out there. In the direction in which I have paid my taxes."
+		then: "At last! Fresh air! ...It is a bit TOO fresh, is it not?"
+	person man#station @38,10, faces down
+		before DRAGON BADGE: "The north train takes only people with eight badges. I have none. I buy a platform ticket and wave."
+		then: "EIGHT badges! You are going to WYNDON! Take me along! ...No, joking. I have a cat."
+	person old_man_1#pond @22,30, faces down
+		"The water comes from the moat. I have it on good authority that the moat is dry. So what am I looking at?"
+	person lass#pond @28,30, faces down
+		"A FEEBAS lives in that pond. I bring it bread. I tell it: just you wait."
+	person angler#pond @18,38, faces right
+		"Fishing under a castle wall! In the old days people emptied quite different things out of those windows."
+	person old_woman#pond @35,37, faces left
+		"I sit here and count the trains. The one at five past is always on time. Nobody has ever told me which hour."
+	person boy#yard @13,37, faces down
+		"Mr BRIAN says I could be his pupil if I beat him. But if I beat him, what do I need HIM for?"
+	person man#house @24,24, faces left
+		"The man next door gives away stones, by the weather. In a hailstorm I once got an icy one. And a bump."
+	person woman_2#yard @40,38, faces left
+		before sky red: "The lamps have been flickering for days. MACRO COSMOS says: that is normal. If it is normal, why do they send a letter about it?"
+		then: "Now the lamps are quite steady. And a bit darker. I like it. It makes everybody prettier."
+
+	scene The white coat   once, step on @34,11..@36,11, if DRAGON BADGE and not sonia professor
+		black
+		MAGNOLIA appears at @34,9
+		SONIA appears at @36,9
+		light
+		MAGNOLIA "Ah, {player}. Good. I need a witness, and the station clock does not count."
+		SONIA "GRANNY, what are we doing here? You said there was a CLEARANCE SALE."
+		MAGNOLIA "I have read your notes, child. All of them. Even the soup. Two heroes, a sword, a shield, and somebody who hid them. That is not homework. That is RESEARCH."
+		MAGNOLIA "I have worn this coat for forty years. There is a hole in the left pocket. Never keep anything small in there."
+		SONIA "GRANNY... that is your COAT."
+		MAGNOLIA "No. It is the PROFESSOR's coat. I am retired. I am going to sit down and drink a cup of tea while it is HOT. For the first time since you were born."
+		SONIA "I... It is too big."
+		MAGNOLIA "It was too big for me as well. One grows. Not outwards. Well. Outwards as well."
+		SONIA "PROFESSOR SONIA. {player}, say it once. ...No, do not. I shall only howl. GO! Your train!"
+		set sonia professor
+		black
+		MAGNOLIA vanishes
+		SONIA vanishes
+		light
+	item Wise Glasses @item-wise-glasses
+	item Moomoo Milk @item-strawberry-sweet
+	hidden Nugget @2,12
+	hidden Rare Candy @39,15
+	hidden Dire Hit @30,9
+
+	use center @east-center-door
+		use counter()
+		use rotomi()
+		use second-counter("TM Mega Punch 10000, TM Mega Kick 10000, TM Thunder Fang 10000, TM Ice Fang 10000, TM Fire Fang 10000")
+		person boy#ctr @4,7, faces right
+			"RAIHAN always comes to THIS center! Because of the light! He says the red goes well with his headband."
+		person old_woman#ctr @10,7, faces left
+			"My DROOPY-EARED one is getting new teeth. At ninety. I am quite envious."
+
 	room Brian's House   ground LAYOUT_GALAR_ROOM_FLAT
+		trainer BRIAN blackbelt#brian @brian, faces down
+			COTTONEE (holding Focus Sash)
+			meet "One COTTONEE. A very small one. That is all. Laugh if you like. Everybody laughs BEFORE."
+			beaten "You did not laugh. That was your trick, was it?"
+			won: "The sash held it up for a whole breath. Take one with you. A breath is a long time." ; give Focus Sash
+			talk "I have beaten bigger ones. I have lost to smaller ones. Size is something for trousers."
+
 	room Friends' House   ground LAYOUT_GALAR_ROOM_FLAT
+		person little_boy#feelings @child, faces left
+			if friendship 200: "I can see how much a POKéMON likes you! It is in the ears. The first one there would carry you home if you fell asleep!"
+			if friendship 100: "The first one in your row likes you. It would not SAY so. But it is standing very close."
+			then: "It does not quite know you yet, that first one. Go for a walk! Walking always helps!"
+
+		person MAIRI woman_1#bell @mother, faces right
+			once: "My son looks at every POKéMON's ears. Yours have good ears. Put this on one of them. It rings like home." ; give Soothe Bell
+			then: "Is it ringing? Then all is well."
+		person woman_2#ribbon @woman, faces left
+			"Whoever has trained and trained deserves a ribbon. I had one. It is in the wash."
+
 	room Rain Man's House   ground LAYOUT_GALAR_ROOM_FLAT
+		person FERGUS old_man_2#rain @weather-stone-man, faces left
+			daily: "Rain, sun, hail, sand. For each of them there is a stone. Hold out your hand. Do not look. The weather decides." ; give one of Heat Rock, Damp Rock, Icy Rock, Smooth Rock
+			then: "One a day. Otherwise the weather gets confused."
+
 	room Station   ground LAYOUT_GALAR_ROOM_STATION
+		person FYFE rail-m#tickets @ticket-clerk, faces down
+			if wyndon reached:
+				choose "GALAR RAILWAYS, HAMMERLOCKE. Where to?" Hulbury, Wedgehurst, Meetup Spot, Motostoke, Wyndon
+					Hulbury: "Mind the gap." ; black ; warp to Hulbury Station@platform
+					Wedgehurst: "Mind the gap." ; black ; warp to Wedgehurst Station@platform
+					Meetup Spot: "Mind the gap." ; black ; warp to Meetup Spot Station@platform
+					Motostoke: "Mind the gap." ; black ; warp to Motostoke Station@platform
+					Wyndon: "Mind the gap." ; black ; warp to Wyndon Station@platform
+					leave: "There will always be a next one."
+			then:
+				choose "GALAR RAILWAYS, HAMMERLOCKE. Where to?" Hulbury, Wedgehurst, Meetup Spot, Motostoke
+					Hulbury: "Mind the gap." ; black ; warp to Hulbury Station@platform
+					Wedgehurst: "Mind the gap." ; black ; warp to Wedgehurst Station@platform
+					Meetup Spot: "Mind the gap." ; black ; warp to Meetup Spot Station@platform
+					Motostoke: "Mind the gap." ; black ; warp to Motostoke Station@platform
+					leave: "There will always be a next one."
+		person rail-m#north @12,9, faces left
+			before DRAGON BADGE: "The north platform is for WYNDON. Eight badges, please. ...That was a no, was it not?"
+			then: "The north train is in! It is snowing up there. If it stops, that is not a breakdown. That is a VIEW."
+		shut @choke-raihan, back down, until DRAGON BADGE "The gate of the north platform opens for eight badges."
+		scene The north train   every time, step on @10,6..@11,6, if DRAGON BADGE
+			ask "The north train is standing on the platform, steaming. Get in?"
+				yes: black ; warp to White Hill Station@platform
+				no: 
+					"The train waits. It is good at that."
+					you walk down
+					you walk down
+		person clerk#shop @clerk, faces down
+			sells Great Ball, Ultra Ball, Super Potion, Hyper Potion, Revive, Full Heal, Super Repel, Fresh Water
+		person old_woman#bench @7,10, faces left
+			"I am going to my sister's in WYNDON. She says it is modern there. She says it as if it were an illness."
+		person boy#bench @14,10, faces up
+			"The engine up there has a snow plough on its nose! It looks as if it were pulling a FACE!"
+		read @clock "Five past. It is always five past in stations."

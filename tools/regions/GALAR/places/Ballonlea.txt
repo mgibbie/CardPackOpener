@@ -1,12 +1,93 @@
+# Violet dusk at every hour of the day, mushrooms as big as houses, and an old lady who is looking for somebody.
 place Ballonlea   kind town, ground LAYOUT_GALAR_BALLONLEA, section BALLONLEA
 	south -> Glimwood Tangle, offset 2
-	door @pokemon-center-door -> room Pokémon Center
 	door @franks-house-door -> room Frank's House
 	door @second-house-door -> room Second House
 	door @elenas-house-door -> room Elena's House
 	door @stadium-door -> Ballonlea Stadium@mat
 
-	room Pokémon Center   ground LAYOUT_GALAR_ROOM_CENTER
+	sign @town-sign "BALLONLEA." "IT IS ALWAYS THIS LATE HERE."
+	sign @stadium-sign "BALLONLEA STADIUM. TONIGHT: THE SAME PLAY AS EVERY NIGHT."
+	person man#fire @12,11, faces left
+		once: "I dream of FIRE! Of dancing flames! Here everything only GLOWS! You have come through the canyon. You smell of SUN. Take this, I shall never dare do it." ; give TM Acrobatics
+		then: "I have worn an orange scarf today. I felt almost dangerous."
+	person sinnoh_ruin_maniac#stadium @31,11, faces up
+		"The gym is a THEATRE! I have seen the play forty times! I still do not know who the wizard is!"
+	person old_woman#stream @17,33, faces left
+		before opal walked: "OPAL and I went to school together. She was eighty-eight even then."
+		then: "OPAL has brought home a boy! He is rude to the mushrooms! He will fit in PERFECTLY!"
+	person woman_2#stadium @19,11, faces up
+		"She always asks how old she is. NEVER say the number. Say a number. A pretty one."
+	person schoolboy#frank @8,30, faces up
+		before letter read: "Old FRANK lives in there. He waits for the post. He has been waiting for the post since before there WAS a post."
+		then: "FRANK is singing! I did not know that he COULD!"
+	person little_girl#ctr-door @19,29, faces up
+		"The mushroom there is my house. The one there is my SUMMER house. The small one is for my BLIPBUG."
+	person little_boy#glow @37,21, faces left
+		"If you jump on it, it lights up! If you jump on it a LOT my mum lights up!"
+	person woman_2#east @37,8, faces right
+		"I have never seen the sun. I have read about it. It seems to me a bit exaggerated."
+	person old_man_1#bank @22,8, faces left
+		"The stream glows because the mushrooms glow, and the mushrooms glow because... Drink your tea."
+	person lass#square @23,20, faces up
+		"Somebody is always giggling in the wood. We just giggle along. It is more polite."
+	person boy#west @11,21, faces left
+		"There are frogs in here. Pink ones. They were green when they came."
+	person lass#northeast @44,11, faces up
+		"Quiet. I am counting the stars. There are none. ZERO. Finished."
+	person boy#north @8,15, faces down
+		"I want to be an actor! In the play I am TREE NUMBER TWO! Tree number one is a real tree!"
+	person camper#south @21,39, faces right
+		"I put up my tent in the evening and wanted to leave in the morning. It is still evening."
+	person gentleman#ctr @25,31, faces up
+		"My watch says noon. I have stopped discussing it."
+	person old_man_1#east @33,15, faces down
+		"Between those two houses there are big mushrooms. We do not eat them. We are RELATED to them, says my wife."
+	person BALLGUY ballguy#ballonlea @32,27, faces down
+		once: "BALL. A pink one, with a heart on it. I was going to give it to somebody. She said: is that your FACE? Take it." ; give Love Ball
+		then: "She has written to me! It says: DEAR MR BALL."
+	trainer ELENA breeder-f#elena @elena, faces left, sees 4
+		DOTTLER (holding Eviolite)
+		meet "It will not evolve! It WILL not! And do you know what? It is RIGHT!"
+		beaten "It has only pulled in its head. It will be back."
+		won: "Have one of these stones. For everything that is not finished yet and is quite all right like that." ; give Eviolite
+		talk "Not finished is not the same as not good. I have that embroidered on a cushion. The cushion is not finished."
+	item TM Rest @item-tm21-rest
+	item Big Mushroom @item-balm-mushroom
+	hidden Big Mushroom#at-36-32 @36,32
+
+	# ---- BEDE, much later
+	person OPAL opal#retired @29,12, faces down, from stow calm
+		before ballonlea calm: "He has thrown out my curtains. All of them. He has WONDERFUL taste, it is only bad. Go in. Say something rude, he will be glad."
+		then: "I am retired now. I sit in the front row and ask questions out loud. He hates it. It is delightful."
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Luxury Ball, TM Dazzling Gleam 10000, TM Draining Kiss 10000, TM Misty Explosion 10000")
+		person woman_1#ctr @4,7, faces right
+			"It is said that whoever sleeps here dreams of a wizard. I dreamt of an invoice."
+		person boy#ctr @10,7, faces left
+			"POISON and STEEL. Poison and steel. Poison and... I am learning my lines."
+
 	room Frank's House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+		person FRANK old_man_2#frank @6,3, faces down
+			before letter taken: "Post? For me? ...No. No, no. You only had that sort of face."
+			before letter read: "For me? This handwriting. The little loop on the A... PAULA. She was going to write to me when she got to HAMMERLOCKE. That was sixty years ago." "She writes: IT IS LOVELY HERE. COME AFTER ME. ...I had thought she had forgotten me." "And you had it from a girl? With a ribbon? No, no. She did not grow old, then. Take my scarf, child. It is a cold wind." ; give Choice Scarf ; set letter read
+			then: "Now I know that she waited. That is a lot. At my age that is almost everything."
+		read @clock "It has stopped. At five to six, sixty years ago."
+
 	room Second House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+		person woman_1#tm @6,3, faces down
+			once: "My husband has two hobbies: ghosts and sighing. From the first of them this was left over. Take it. I shall keep the sighing." ; give TM Hex
+			then: "He is sighing again. Listen. That was a GOOD one."
+		person man#sighs @9,4, faces left
+			"...Haaaah."
+		person little_boy#second @3,6, faces right
+			"Daddy is not sad. He is PRACTISING."
+
 	room Elena's House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+		person old_man_1#elena @6,3, faces down
+			"My daughter stands outside and explains to everybody that not everything has to be finished. She has been explaining it since the washing-up."
+		person little_girl#elena @3,6, faces right
+			"I am not finished yet either! Mum says I am going to be TALL!"

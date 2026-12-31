@@ -1,4 +1,100 @@
+# The wild corner. A ring of stones, a lake, and everything here is strong.
 place Lake of Outrage   kind route, ground LAYOUT_GALAR_LAKE_OF_OUTRAGE, section LAKE OF OUTRAGE
 	east -> Hammerlocke Hills, offset -6
 	east-2 -> Giant's Cap, offset 30
 
+	sign @17,47 "THE LAKE OF OUTRAGE." "WE HAVE TAKEN DOWN THE LIST OF WHAT LIVES HERE. IT WAS NOT HELPING."
+	person blackbelt#lake @19,54, faces down
+		before galar champion: "I came here to train. On the first day I trained my running."
+		then: "The CHAMPION! Stand by me for a moment, will you? They are looking over here quite differently now."
+	item Assault Vest @item-assault-vest
+	item TM Shadow Claw @item-tm65
+	item Focus Sash @item-focus-sash
+	hidden Big Pearl @hidden-pearl-string
+	hidden Dawn Stone @hidden-dawn-stone
+	hidden Shiny Stone @hidden-shiny-stone
+	hidden Dusk Stone @hidden-dusk-stone
+	hidden Never Melt Ice @hidden-ice-stone
+	standing HATTERENE#guardian-hatterene @guardian-hatterene
+		"It is quiet here. She sees to that. Please think softly."
+		fight, boss
+	standing GRAPPLOCT#strong-grapploct @strong-grapploct
+		"Eight arms, crossed, uncrossed, crossed. It is bored."
+		fight
+	standing GYARADOS#at-40-13 @40,13
+		"This is what the lake is named after."
+		fight
+	standing GARDEVOIR#strong-gardevoir @strong-gardevoir
+		"Between two stones stands somebody who does not wish to be disturbed in her dance."
+		fight
+	standing LEAFEON#strong-leafeon @strong-leafeon
+		"It lies in the sun and is making air for everybody else."
+		fight
+	standing ESPEON#strong-espeon @strong-espeon
+		"The fur on its neck already knows which way you will step."
+		fight
+	standing MILOTIC#at-41-33 @41,33
+		"It is said that quarrels end where it swims. It is said by people who have never quarrelled with it."
+		fight
+	standing SYLVEON#strong-sylveon @strong-sylveon
+		"A ribbon feels for your hand. It is stronger than it looks."
+		fight
+	standing VAPOREON#at-32-57 @32,57
+		"A puddle opens its eyes."
+		fight
+	standing RHYDON#strong-rhydon @strong-rhydon
+		"It has worn a path round the ring of stones. It is not clear why. It is not clear to it, either."
+		fight
+	standing UMBREON#strong-umbreon @strong-umbreon
+		"Yellow rings between the trees, even at noon."
+		fight
+	standing CHANDELURE#strong-chandelure @strong-chandelure
+		"Eight blue flames without a ceiling."
+		fight
+	standing FLAREON#strong-flareon @strong-flareon
+		"It is steaming. It has just had a bath, against its will."
+		fight
+	standing JOLTEON#strong-jolteon @strong-jolteon
+		"Every hair stands on end. Now yours do, too."
+		fight
+	standing AVALUGG#at-47-67 @47,67
+		"A piece of the north that has been left behind."
+		fight
+	standing GLACEON#strong-glaceon @strong-glaceon
+		"Where it has walked, the grass snaps."
+		fight
+	standing LANTURN#at-44-9 @44,9
+		"It has crawled ashore to see what the light looks like up here."
+		fight
+	standing SEAKING#at-30-57 @30,57
+		"It is lying in the shallows and minding its horn."
+		fight
+	standing JELLICENT#at-34-26 @34,26
+		"It is waiting for the tide. A lake has no tide. It has time."
+		fight
+	standing LAPRAS#at-40-68 @40,68
+		"It has carried people across, once. It is still looking for the last one."
+		fight
+	standing SHIINOTIC#strong-shiinotic @strong-shiinotic
+		"A mushroom blinks. In time with your heart."
+		fight
+	use den(@den-1, lakeofoutrage-1, DRAGAPULT, DRAGAPULT)
+	use den(@den-2, lakeofoutrage-2, HYDREIGON, HYDREIGON)
+	use den(@den-3, lakeofoutrage-3, URSARING, URSARING)
+	use den(@den-4, lakeofoutrage-4, TYRANITAR, TYRANITAR)
+	use den(@den-5, lakeofoutrage-5, HAXORUS, HAXORUS)
+	use den(@den-6, lakeofoutrage-6, GOODRA, GOODRA)
+	use den(@den-7, lakeofoutrage-7, DHELMISE, DHELMISE)
+	use den(@den-8, lakeofoutrage-8, DURALUDON, DURALUDON)
+	hidden Pearl @33,30
+	hidden Pearl#at-45-42 @45,42
+	hidden Big Pearl#at-37-60 @37,60
+	hidden Revive @31,17
+	hidden Big Mushroom @9,71
+	hidden Fire Stone @20,24
+	hidden Thunder Stone @18,39
+	hidden Water Stone @10,52
+	hidden Leaf Stone @3,8
+	wild grass: CORVIKNIGHT 11, GOLURK 10, SOLOTL 8, DITTO 5, VANILLUXE 2, SNOM 2, PERRSERKER 2, DUGTRIO 2, PELIPPER 2, HATTERENE 2, BOLTUND 2, INTELEON 2, DRACOVISH 2, RHYDON 2, EXCADRILL 2, CLAYDOL 2, BEHEEYEM 2, SKUNTANK 2, GALVANTULA 2, GARBODOR 2, SEISMITOAD 2
+	wild water: MANTYKE 50, MANTINE 29, VANILLITE 16, AQUALISK 8, BARRASKEWDA 5, GYARADOS 4, SEAKING 3, LAPRAS 3, JELLICENT 3
+	wild rods: BARRASKEWDA 50, LANTURN 35, QWILFISH 10, GYARADOS 5

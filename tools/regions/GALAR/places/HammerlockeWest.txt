@@ -1,16 +1,155 @@
+# The west side: shops, a small battle court, and the stairs up to the vault, where the old story hangs on the wall.
 place Hammerlocke West   kind city, ground LAYOUT_GALAR_HAMMERLOCKE_WEST, section HAMMERLOCKE
 	east -> Hammerlocke, offset 0
 	west -> Route 6, offset -8
-	door @west-center-door -> room West Center
 	door @battle-cafe-door -> room Battle Cafe
 	door @boutique-door -> room Boutique
 	door @hair-salon-door -> room Hair Salon
 	door @vault-door -> room Vault
 
-	room West Center   ground LAYOUT_GALAR_ROOM_CENTER
+	sign @town-sign "HAMMERLOCKE, WEST SIDE. SHOPS, CAFE, VAULT."
+	sign @vault-sign "THE VAULT. PLEASE TOUCH NOTHING. PLEASE BREATHE SPARINGLY."
+	sign @bridge-sign "WEST: ROUTE 6 AND STOW-ON-SIDE. IT IS HOT THERE."
+	person little_boy#hop @36,18, faces right
+		"One, two, three, skip, five! Whoever steps on the four is a VEEVILLE!"
+	person lass#hop @41,19, faces left
+		"He always leaves out the four. I have told him it is the best one."
+	person blackbelt#court @20,34, faces right
+		"This court is older than the League. Here two people battled over a bridge. The bridge has fallen in. They are still battling."
+	person youngster#court @27,34, faces left
+		"That man over there has been talking about the bridge for an hour!"
+	person old_man_1#court @18,32, faces right
+		"I am one of the two with the bridge."
+	person gentleman#stairs @19,8, faces down
+		before tapestry seen: "The vault is open to challengers today. The PROFESSOR's granddaughter is in there. She is asking the cloth questions."
+		then: "Four cloths, and I have dusted all of them. The one with the storm on it always gets dusty first."
+	person woman_2#shops @33,10, faces left
+		"I am waiting for my hair to be finished. No, not here. The hair. It is in there without me."
+	person lass#shops @29,10, faces right
+		"RAIHAN's band costs four thousand. My band costs nothing. It is a sock."
+	person man#bank @14,21, faces left
+		"From this bridge you can see all the way into the canyon. Red as an oven. Take something to drink."
+	person old_woman#bank @8,37, faces up
+		"They used to tie the DRAGONITE up down here. You can still see the ring. You can also see what is left of the wall."
+	person man#alley @39,32, faces down
+		"I am lost. No no, do not help. This way I get to know the town."
+	person woman_1#corner @31,23, faces left
+		"Three stadiums ago you were nobody, dear. I recognised you by the grass."
+	person WENDELL old_man_1#pledge @pledge-tutor, faces down
+		"Water, fire and grass, and all three at once: that is a rainbow, or a swamp, or a sea of flames. I teach it. I do not clean up after it."
+		teaches Grass Pledge for money 2000
+	person WENDELLA old_woman#pledge @17,33, faces down
+		"My husband does the grass. I do the fire. Our kitchen is a matter for the insurance."
+		teaches Fire Pledge for money 2000
+	person schoolboy#pledge @19,35, faces up
+		"Grandpa does grass, grandma does fire, and I do water. Somebody HAS to."
+		teaches Water Pledge for money 2000
+	person NIALL boy#apple @apple-boy, faces right
+		if APPLIN in the party and not apple shown: "An APPLIN! A real one! It looked at me! It has a tiny TAIL in its apple! Here! Take both of these! I do not need them, I have SEEN one!" ; give Sweet Apple ; give Tart Apple ; set apple shown
+		before apple shown: "They say that in some apples somebody lives. I have bitten into forty apples now. Very carefully. If you ever have an APPLIN with you, SHOW me!"
+		then: "It lives in there! And looks OUT! I shall never eat an apple again. Only pears."
+	person SOFIA schoolgirl#swap @swapper, faces down
+		trade TOXEL for TOGEPI named SHELLY
+			ask "My TOGEPI is too good for me. I want something that makes NOISE! Have you got a TOXEL?"
+			no "Not even a little one?"
+			done "It has given me a shock! I LOVE it!"
+	item Muscle Band @item-muscle-band
+	item TM Charm @item-tm29-charm
+	item Hyper Potion @41,16
+	item Hyper Potion#at-37-21 @37,21
+	hidden Super Repel @43,11
+	hidden X Attack @2,13
+	hidden X Attack#at-15-37 @15,37
+
+	use center @west-center-door
+		use counter()
+		use rotomi()
+		use second-counter("TM Bullet Seed 10000, TM Fire Spin 10000, TM Brine 10000, TM Thief 10000")
+		person woman_1#ctr @4,7, faces right
+			"I come from STOW-ON-SIDE. Here I put on a coat for the first time. It is nice. It HOLDS one."
+		person hiker#ctr @10,7, faces left
+			"Take water with you into the canyon. And if you meet a sleeping SILICOBRA: let it sleep. TEAM YELL did not."
+
 	room Battle Cafe   ground LAYOUT_GALAR_ROOM_BATTLE_CAFE
+		person BERNARD cafe#counter @dwight, faces down
+			"My cousin DWIGHT in MOTOSTOKE does chocolate. I do cream. We have not spoken since."
+		trainer BERNARD cafe#battle @6,5, faces down
+			MILCERY, SLURPUFF, ALCREMIE
+			meet "Cream only stands up if one beats it properly. En garde!"
+			beaten "Stiff peaks! Splendid!"
+			talk "Tomorrow there is cream again. Yesterday there was, too. One sees the pattern."
+			won: give Moomoo Milk 2 "To go with the cream."
+			rematch daily, team SWIRLIX, MILCERY, ALCREMIE or SLURPUFF, APPLIN, ALCREMIE
+				ask "One more spoonful?"
+				beaten "Licked clean."
+		person woman_1#cafe @15,6, faces left
+			"DWIGHT's cake is better. But if I say so here I get no spoon."
+		person gentleman#cafe @12,9, faces right
+			"I am here undercover. I am DWIGHT's father. And BERNARD's uncle. It is a delicate situation."
+		read @slate "TODAY: CREAM. WITH IT: CAKE, IF YOU MUST."
+
 	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+		person woman_2#clerk @seller, faces down
+			"Capes are coming back. They were never gone, says the CHAMPION. He is wearing six kilos of advertising."
+		person beauty#mirror @7,3, faces up
+			"I look like a castle. Is that good? I believe it is good."
+
 	room Hair Salon   ground LAYOUT_GALAR_ROOM_SALON
+		person beauty#hair @6,4, faces right
+			"Two shaved sides and a tail on top, that is the RAIHAN. Four people have asked for it today. One of them was a GRANNY. It suited her."
+		person woman_1#chair @10,5, faces down
+			"I am sitting here only for the magazine. It is from three years ago. PIERS is still smiling in it."
+
 	room Vault   ground LAYOUT_GALAR_HAMMERLOCKE_WEST_VAULT
 		door @upper-hall-door -> room Vault Upper Hall
+		person SONIA sonia#vault @sonia, faces up, here if hammerlocke reached and not tapestry seen
+			"Shh. ...No, you may talk. I only said shh to myself."
+		person SONIA sonia#vault2 @11,6, faces up, here if tapestry seen and not mural down
+			"TWO heroes. All the books say ONE. Who has left the second one out, and WHY? I am off to STOW-ON-SIDE soon. There is a mural there that nobody likes."
+		person old_man_1#vault @6,16, faces left
+			"I guard the treasure. The treasure is: a cup, a crown, and the thing with the handle. We do not know what the thing with the handle is."
+		person lass#vault @14,12, faces right
+			"The crown is quite small. Was the king a child? Or did he only have a small head?"
+
 	room Vault Upper Hall   ground LAYOUT_GALAR_HAMMERLOCKE_WEST_VAULT_UPPER_HALL
+		scene The four tapestries   once, step on @13,14..@16,14, if hammerlocke reached and not tapestry seen
+			SONIA appears at @12,13
+			SONIA "There you are! Come and look! Quickly, before they fade any more!"
+			"The first cloth: two young people look up at a star that is falling. The second: a black storm, and the two of them full of fear."
+			"The third: a sword and a shield, and light. The fourth: two crowns, two thrones, two kings."
+			SONIA "Do you see it? TWO. There are TWO of them! On every cloth! In TURFFIELD there was only one giant, and all the books say A hero!"
+			SONIA "And look at the third. There they are holding a sword and a shield. But the statue in the hotel at MOTOSTOKE has BOTH in one pair of hands. Somebody has tidied up."
+			SONIA "What I do not understand: where are the sword and the shield now? One does not just lose something like that. One puts it down somewhere. Very carefully."
+			SONIA "This is for you. For next time you are lying on your back and thinking. I do that a lot."
+			give Revive 2
+			set tapestry seen
+			black
+			SONIA vanishes
+			light
+		read @tapestries
+			before tapestry seen: "Four great cloths, darkened with age."
+			then: "The star. The storm. The sword and the shield. The two crowns. In the corner of the fourth, very small, two dogs. Or they are not dogs."
+		# ---- RAIHAN's mission
+		person LIONEL staff-m#vault @mission-start, faces down, here if shutter raised and not vault won
+			"The DRAGON MISSION is held here, among the cloths. Three trainers, one after another. The weather comes with them. Please do not rain on the exhibits."
+		trainer SEBASTIAN gym-m @trainer-sebastian, faces right, sees 1, here if shutter raised
+			PELIPPER, SLIGGOO, DRAKLOAK
+			meet "RAIN! In a VAULT! RAIHAN pays for the damage out of his own pocket!"
+			beaten "The sun is coming out. In here. How odd."
+			talk "I have to mop before six."
+		trainer CAMILLA gym-f @trainer-camilla, faces left, sees 1, here if shutter raised
+			NINETALES, TURTONATOR, CHARIZARD
+			meet "Now it gets HOT! Stand away from the cloths, they are older than fire insurance!"
+			beaten "A cool breeze. It is pleasant, I admit."
+			talk "RAIHAN says: first the weather, then the battle. Whoever makes the weather has already half won."
+		trainer ARIA gym-f @trainer-aria, faces down, sees 1, here if shutter raised
+			ABOMASNOW, VANILLUXE, HAKAMO_O
+			meet "Hail! It bounces off the crowns so prettily! Pling! PLING!"
+			beaten "Pling."
+			talk "I count the hailstones. RAIHAN counts his hearts. Everybody needs something."
+		scene Three kinds of weather   once, step on @13,14..@16,14, if tapestry seen and SEBASTIAN beaten and CAMILLA beaten and ARIA beaten and not vault won
+			RAIHAN enters from south to @15,16
+			RAIHAN "Rain, sun, hail, and not one of them stopped you! And the cloths are DRY! Do you know how seldom that happens?"
+			RAIHAN "Come over to the stadium. Through the changing room, out onto the grass. I will be waiting. I have charged my telephone."
+			set vault won
+			RAIHAN leaves south

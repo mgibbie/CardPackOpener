@@ -1,5 +1,104 @@
+# The red canyon. TEAM YELL will not let a snake sleep, and a doctor glues together what does not belong together.
 place Route 6   kind route, ground LAYOUT_GALAR_ROUTE6, section ROUTE 6
 	east -> Hammerlocke West, offset 8
 	north -> Stow-on-Side, offset -10
 	stairs @tunnel-south <-> @tunnel-north
 
+	sign @route-board "ROUTE 6. NORTH, BY WAY OF ALL THE LADDERS: STOW-ON-SIDE."
+	sign @sculpture-board "THE BIG DIGLETT. MADE BY UNKNOWN HANDS." "WHY? UNKNOWN."
+	sign @pool-board "SWIMMING FORBIDDEN. IT IS NOT WATER ALL THE WAY DOWN."
+	person SILICOBRA SILICOBRA#road @silicobra, faces left, until canyon quiet
+		"It is asleep across the whole road, and it snores sand."
+	person LOUD yell-m#canyon @54,28, faces right, until canyon quiet
+		"Shhh! No, LOUDER! ...What was the plan?"
+	person SHRILL yell-f#canyon @56,28, faces left, until canyon quiet
+		"We are singin' it awake! For MARNIE! So that she can get by!"
+	scene The snake that sleeps   once, step on @58,28..@58,31, if not canyon quiet
+		LOUD "Halt! Road closed! There is a SNAKE sleepin' on it!"
+		SHRILL "We could wake it. But then it is AWAKE. So nobody gets through! Least of all YOU!"
+		battle LOUD#canyon (STUNKY, LINOONE_GALAR)
+			beaten "That was loud! Shh!"
+		battle SHRILL#canyon (LIEPARD, THIEVUL)
+			beaten "AAAAH! ...Oops."
+		cry SILICOBRA
+		"The SILICOBRA opens one eye. It looks at all of you, one after another. Then it digs itself in, offended."
+		set canyon quiet
+		black
+		SILICOBRA vanishes
+		LOUD vanishes
+		SHRILL vanishes
+		light
+	trainer ANITA beauty @48,22, faces right, sees 1
+		CLEFAIRY, CLEFABLE
+		meet "Red rocks, red sun, red cheeks! And now a pink battle!"
+		beaten "Now I am as red as the rocks."
+		talk "The sun here makes lovely shadows. I come for the shadows."
+	trainer IWAN doctor-m @35,22, faces down, sees 3
+		PAWNIARD, CHANSEY
+		meet "You are quite flushed! That could be the sun! We shall check, with a BATTLE!"
+		beaten "Pulse: excellent. Mine: not."
+		talk "EVELYN and I run the practice in the canyon. We have two patients. EVELYN and me."
+	trainer EVELYN doctor-f @37,22, faces down, sees 3
+		TOGETIC, INDEEDEE
+		meet "Say AAH! And then say: I give up!"
+		beaten "AAH."
+		talk "Drink plenty, wear a hat, and do not touch any snakes. That is five years of medical school."
+	trainer DIANE backpacker @9,16, faces down, sees 3
+		SAWK, MACHOKE
+		meet "Three ladders! I climbed THREE LADDERS for this view! And now you are standing in it!"
+		beaten "You are part of the view now. It is all right."
+		talk "Up there is a camp. From there you can see another ladder. I am not going."
+	trainer NICOLA beauty#nicola @47,5, faces down, sees 2
+		SKORUPI, PAWNIARD, LIEPARD
+		meet "No photographs! ...Did you not want to take one at all? Why NOT?"
+		beaten "All right. ONE photograph."
+		talk "I walk up and down here. It is called working on one's presence."
+	trainer RUTH backpacker#ruth @57,9, faces left, sees 3
+		THROH, HERACROSS
+		meet "One berry for me, one for THROH, and one battle for you!"
+		beaten "The berries are all gone. So is my courage."
+		talk "Shake the tree. But not too long. There is somebody living in it."
+	trainer DUNCAN artist @35,5, faces right, sees 4
+		KOFFING, SUDOWOODO, SMEARGLE
+		meet "I am painting the town. The town does not hold still. YOU hold still!"
+		beaten "The picture is called: DEFEAT, WITH KOFFING."
+		talk "In the round court up there hangs a mural. Everybody says it is ugly. I find it FAR too well hidden."
+	person angler#pool @23,47, faces right
+		"There is something down there with a very long neck. I have been waiting for the rest since Tuesday."
+	person old_man_1#diglett @10,34, faces up
+		"I have asked them. The DIGLETT. The real ones. They say: we did not do that. They sounded a little offended."
+
+	# ---- CARA LISS and her halves
+	person CARA caraliss @cara-liss, faces down
+		before bird piece or fish piece: "I am CARA LISS! I join fossils together! Bring me a FRONT and a BACK! Which? All the same! It has always held so far!" "They lie about in the DUSTY BOWL. Everything lies about there."
+		if fossils joined and fossils both: "Both of them live! They breathe! In the wrong places, but they BREATHE! ...The other professors no longer speak to me. That is a good sign."
+		then: "Glue is ready! Have you got a front half AND a back half?"
+	scene A front and a back   once, talk to CARA, if bird piece and drake piece and not fossils joined
+		CARA "A BEAK! And a dragon's TAIL! They fit perfectly! If one pushes. HOLD THIS."
+		black
+		"Something goes GLOP. Something goes KRAZZZ."
+		light
+		CARA "It is alive! The front freezes and the back does not! Or the other way round! Take it, quickly, before I think about it!"
+		set fossils joined
+		give pokemon DRACOZOLT
+	scene Another front and another back   once, talk to CARA, if fossils joined and fish piece and dino piece and not fossils both
+		CARA "A FISH's head! And a tummy with flippers! That is nearly an animal already!"
+		black
+		"GLOP. Then a very long silence. Then a sneeze."
+		light
+		CARA "Its head is on upside down. I have checked in three books. In none of them is it on at all. So nobody can prove it."
+		set fossils both
+		give pokemon ARCTOVISH
+	item TM Dig @item-tm15-dig
+	item TM Steel Wing @item-tm30-steel-wing
+	item Light Clay @item-light-clay
+	hidden Dome Fossil @item-fossilized-dino-or-fish-1
+	hidden Helix Fossil @item-fossilized-dino-or-fish-2
+	hidden Hard Stone @item-rare-bone-1
+	hidden Hard Stone#2 @item-rare-bone-2
+	item Ultra Ball @56,34
+	item Ultra Ball#at-58-32 @58,32
+	item Ultra Ball#at-61-31 @61,31
+	hidden Rare Candy @49,42
+	wild grass: YAMASK_GALAR 18, SILICOBRA 15, HELIOPTILE 14, DUGTRIO 10, DUSKULL 9, GREEDENT 8, DURANT 6, HEATMOR 6, MARACTUS 5, SKORUPI 5, HIPPOPOTAS 5, SHEEBIT 5, SAHARASCAL 5, TORKOAL 2, AXEW 2, TRAPINCH 2, HAWLUCHA 1
+	wild rods: MAGIKARP 70, DREDNAW 20, GOLDEEN 10

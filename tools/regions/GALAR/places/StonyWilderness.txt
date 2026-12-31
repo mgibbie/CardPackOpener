@@ -1,6 +1,63 @@
+# Dry grass and standing rocks. Nobody put them there, says the sign. The sign is not quite sure.
 place Stony Wilderness   kind route, ground LAYOUT_GALAR_STONY_WILDERNESS, section STONY WILDERNESS
 	south -> Bridge Field, offset -2
 	north -> Giant's Cap, offset -26
 	north-2 -> Dusty Bowl, offset 20
 	north-3 -> Giant's Mirror, offset 60
 
+	sign @20,47 "THE STONY WILDERNESS. THE STONES HAVE ALWAYS STOOD HERE." "EXCEPT FOR THE ONE THAT WAS OVER THERE YESTERDAY."
+	person hiker#stones @34,42, faces down
+		"I have lined up small stones so that I can find my way back. A ROGGENROLA has walked off with the line."
+	person sinnoh_ruin_maniac#stones @60,26, faces left
+		once: "Twenty-three dens I have counted here! TWENTY-THREE! In the last one I lost my hat. Take this, I found it while looking." ; give Everstone
+		then: "Twenty-two dens. One of them was my tent."
+	item Big Mushroom @item-balm-mushroom
+	standing GRIMMSNARL#guardian-grimmsnarl @guardian-grimmsnarl
+		"Its hair reaches down to the ground and holds on to whatever it finds there."
+		fight, boss
+	standing DUSKNOIR#strong-dusknoir @strong-dusknoir
+		"It has a mouth on its stomach. The mouth is saying your name, but wrongly."
+		fight
+	standing GOLURK#strong-golurk @strong-golurk
+		"A stone among stones. Only this one has fists."
+		fight
+	standing RHYDON#strong-rhydon @strong-rhydon
+		"It charges at a rock. The rock thinks better of it."
+		fight
+	standing FERROTHORN#at-66-45 @66,45
+		"It hangs from the overhang and waits for someone to stand under it."
+		fight
+	use den(@den-1, stonywilderness-1, GIGALITH, GIGALITH)
+	use den(@den-2, stonywilderness-2, LYCANROC, LYCANROC)
+	use den(@den-3, stonywilderness-3, DUGTRIO, DUGTRIO)
+	use den(@34,9, stonywilderness-4, KROOKODILE, KROOKODILE)
+	use den(@46,9, stonywilderness-5, BARBARACLE, BARBARACLE)
+	use den(@den-6, stonywilderness-6, STEELIX, STEELIX)
+	use den(@den-7, stonywilderness-7, MAWILE, MAWILE)
+	use den(@den-8, stonywilderness-8, HITMONTOP, HITMONTOP)
+	use den(@den-9, stonywilderness-9, EXCADRILL, EXCADRILL)
+	use den(@den-10, stonywilderness-10, GOTHORITA, GOTHORITA)
+	use den(@den-11, stonywilderness-11, DURANT, DURANT)
+	use den(@den-12, stonywilderness-12, HEATMOR, HEATMOR)
+	use den(@den-13, stonywilderness-13, CRUSTLE, CRUSTLE)
+	use den(@den-14, stonywilderness-14, MARACTUS, MARACTUS)
+	use den(@den-15, stonywilderness-15, RHYPERIOR, RHYPERIOR)
+	use den(@den-16, stonywilderness-16, SIGILYPH, SIGILYPH)
+	use den(@den-17, stonywilderness-17, BOLDORE, BOLDORE)
+	use den(@den-18, stonywilderness-18, OBSTAGOON, OBSTAGOON)
+	use den(@den-19, stonywilderness-19, CARKOL, CARKOL)
+	use den(@den-20, stonywilderness-20, PERRSERKER, PERRSERKER)
+	use den(@den-21, stonywilderness-21, STONJOURNER, STONJOURNER)
+	use den(@den-22, stonywilderness-22, BEHEEYEM, BEHEEYEM)
+	use den(@den-23, stonywilderness-23, COFAGRIGUS, COFAGRIGUS)
+	hidden Stardust @15,11
+	hidden Stardust#at-40-18 @40,18
+	hidden Stardust#at-74-13 @74,13
+	hidden Star Piece @35,34
+	hidden Star Piece#at-10-29 @10,29
+	hidden Star Piece#at-75-30 @75,30
+	hidden Poke Ball @24,48
+	hidden Poke Ball#at-49-10 @49,10
+	hidden Revive @54,31
+	hidden Max Revive @69,46
+	wild grass: BOUNSWEET 10, CUBCHOO 7, DWEBBLE 7, SNEASEL 7, DEWPIDER 6, ZIGZAGOON_GALAR 5, DIALITH 5, CRAGOAT 5, IMPIDIMP 4, MARACTUS 4, BONSLY 4, HATENNA 4, NINJASK 3, GOLETT 2, BOLDORE 2, MACHOKE 2, YAMPER 2, MUNNA 2, TOXEL 2, MACHOP 2

@@ -1,3 +1,4 @@
+# The last slope before the great wall. The castle looks down, and does not look impressed.
 place Hammerlocke Hills   kind route, ground LAYOUT_GALAR_HAMMERLOCKE_HILLS, section HAMMERLOCKE HILLS
 	south -> Giant's Cap, offset 0
 	south-2 -> Dusty Bowl, offset 46
@@ -5,3 +6,61 @@ place Hammerlocke Hills   kind route, ground LAYOUT_GALAR_HAMMERLOCKE_HILLS, sec
 	west -> Lake of Outrage, offset 6
 	door @hammerlocke-gate -> Hammerlocke@south-gate, open ground
 
+	person sinnoh_policeman#gate @58,6, faces right
+		before hammerlocke reached: "HAMMERLOCKE is through here. Wipe your feet, look UP, and mind the DURALUDON."
+		then: "Back out into the grass? Quite right. The best people come to town with grass on their trousers."
+	person woman_1#food @69,21, faces left
+		"Good food for hard hills! Cheese, eggs, and a tail. Do not ask whose."
+		sells Moomoo Milk, Honey, Lemonade, Hyper Potion, Full Heal, Revive
+	person old_woman#hill @82,12, faces down
+		"From up here you can see all the way back to the chimneys. All that way you came ON FOOT? With THOSE shoes?"
+	person man#camp @36,24, faces right
+		"I have been about to go into town for four days. But then the stars come out, and I think: tomorrow."
+	standing COPPERAJAH#guardian-copperajah @guardian-copperajah
+		"It stands across the road. The road has given up."
+		fight, boss
+	standing CORVIKNIGHT#strong-corviknight @strong-corviknight
+		"It looks at the castle as if it were thinking of buying it."
+		fight
+	standing HAWLUCHA#strong-hawlucha @strong-hawlucha
+		"It poses. Nobody applauds. It poses again."
+		fight
+	standing GOURGEIST#strong-gourgeist @strong-gourgeist
+		"It is singing something slow, and the grass is lying down for it."
+		fight
+	standing ROSERADE#strong-roserade @strong-roserade
+		"Two bouquets. One of them is meant kindly."
+		fight
+	standing ABOMASNOW#strong-abomasnow @strong-abomasnow
+		"Snow lies under it. Only under it."
+		fight
+	standing KLANG#strong-klang @strong-klang
+		"Somewhere a clock is missing something."
+		fight
+	standing KLINKLANG#strong-klinklang @strong-klinklang
+		"It turns, and turns, and does not tell the time."
+		fight
+	standing VILEPLUME#strong-vileplume @strong-vileplume
+		"The hill smells of it on three sides."
+		fight
+	use den(@den-1, hammerlockehills-1, HAXORUS, HAXORUS)
+	use den(@den-2, hammerlockehills-2, DURALUDON, DURALUDON)
+	use den(@den-3, hammerlockehills-3, TOGEKISS, TOGEKISS)
+	use den(@den-4, hammerlockehills-4, GARDEVOIR, GARDEVOIR)
+	use den(@den-5, hammerlockehills-5, SNORLAX, SNORLAX)
+	use den(@den-6, hammerlockehills-6, COPPERAJAH, COPPERAJAH)
+	use den(@den-7, hammerlockehills-7, HATTERENE, HATTERENE)
+	use den(@den-8, hammerlockehills-8, GRIMMSNARL, GRIMMSNARL)
+	use den(@den-9, hammerlockehills-9, ALCREMIE, ALCREMIE)
+	use den(@den-10, hammerlockehills-10, KOMMO, KOMMO_O)
+	use den(@den-11, hammerlockehills-11, FROSMOTH, FROSMOTH)
+	use den(@den-12, hammerlockehills-12, VANILLUXE, VANILLUXE)
+	use den(@den-13, hammerlockehills-13, DRAKLOAK, DRAKLOAK)
+	use den(@den-14, hammerlockehills-14, GOODRA, GOODRA)
+	hidden Revival Herb @12,8
+	hidden Revive @24,6
+	hidden Great Ball @44,30
+	hidden Big Mushroom @23,32
+	hidden Star Piece @104,3
+	hidden Energy Root @111,32
+	wild grass: WOBBUFFET 9, INKAY 8, ESPURR 7, PUMPKABOO 7, MACHOKE 6, SNORUNT 6, SUDOWOODO 5, KLINK 5, SHARMOR 5, PAHAR 5, STUFFUL 4, HONEDGE 3, SNEASEL 3, PALPITOAD 2, CUBCHOO 2, PELIPPER 2, TOXEL 2, SWINUB 2, DUGTRIO 2, CINDERACE 2, WIMPOD 2
