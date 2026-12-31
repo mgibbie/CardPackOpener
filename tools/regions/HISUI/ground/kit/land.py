@@ -85,16 +85,16 @@ def sizes(sheet):
     import glob, json
     for f in glob.glob('tools/mapkit/sheets/hisui_*.json'):
         if os.path.basename(f)[6:-5] == sheet[5:].lower():
-            return {k: (len(v['ids'][0]), len(v['ids'])) for k, v in json.load(open(f, encoding='utf8'))['things'].items() if 'ids' in v}
+            return {k: (len(v['ids'][0]), len(v['ids']), v.get('door') or (1, len(v['ids']) - 1)) for k, v in json.load(open(f, encoding='utf8'))['things'].items() if 'ids' in v}
     return {}
 FLAT = ('damp hollow', 'fog', 'lotus', 'lily', 'reeds', 'pebbles', 'shadow', 'light', 'puddle', 'waterfall', 'floe', 'steam')
-def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), marks=None, areas=None, signs=(), kind='wild place', reasons=(), clear='qg,fc;', plug='small boulder', moves=(), walls=None, extra=None, base='.', keep=(), grow='T'):
+def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), marks=None, areas=None, signs=(), kind='wild place', reasons=(), clear='qg,fcr;', plug='small boulder', moves=(), walls=None, extra=None, base='.', keep=(), grow='T', crowns='T'):
     """sizes, sheet and exits from the atlas; stamps take the grass away under them; the edge is shut outside the ways; says what the atlas asks for and is not here"""
     a = atlas(name); assert [M.w, M.h] == list(a['size']), (name, M.w, M.h, a['size'])
     big = sizes(a['sheet'][1]); ex = [{'side': j['side'], 'from': j['from'], 'to': j['to']} for j in a['joins']]
     cover, flat = set(), set()
     for q in s:
-        w, h = big.get(q['what'], (1, 1)); x, y = (q['x'], q['y']) if 'x' in q else (q['door'][0] - 1, q['door'][1] - h + 1)
+        w, h, at = big.get(q['what'], (1, 1, (0, 0))); x, y = (q['x'], q['y']) if 'x' in q else (q['door'][0] - at[0], q['door'][1] - at[1])
         for v in range(y, y + h):
             for u in range(x, x + w):
                 if not M.cells(u, v): print('  !', q['what'], 'hangs over the edge at', u, v); continue
@@ -116,6 +116,9 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
                     continue
                 if M.g[y][x] in clear: M.g[y][x] = base
                 s.append(st(plug, x, y)); cover.add((x, y))
+    for y in range(1, M.h):                                               # a crown has its picture over plain ground only
+        for x in range(M.w):
+            if M.g[y][x] in crowns and M.g[y - 1][x] in clear.replace(',', '').replace('f', ''): M.g[y - 1][x] = base
     marks = marks or {}; areas = areas or {}
     miss = [z for z in a.get('spots', []) if z not in marks and z not in areas]
     doors = [d['door'] for d in a['doors'] if d['door'] not in [q.get('name') for q in s]]
