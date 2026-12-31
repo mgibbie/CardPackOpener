@@ -81,8 +81,8 @@
   "TT....,,,,.....TTTT.....,,ppppppppppp.TT",
   "TTTTTT,,,,.....TTTT....,,,,,,pppppp.TTTT",
   "TTTTTT..,,.............,,,,,,,,.....TTTT",
-  "..TTTTTT............................TTTT",
-  "..TTTTTT............................TTTT"
+  "TTTTTTTT............................TTTT",
+  "TTTTTTTT............................TTTT"
  ],
  "stamps": [
   {"what": "arch of red rock", "x": 15, "y": 20},
@@ -95,7 +95,6 @@
   {"what": "boulder", "x": 17, "y": 12},
   {"what": "boulder", "x": 29, "y": 31},
   {"what": "boulder", "x": 12, "y": 33},
-  {"what": "boulder", "x": 0, "y": 54},
   {"what": "boulder", "x": 5, "y": 23},
   {"what": "dead tree", "x": 13, "y": 26},
   {"what": "dead tree", "x": 21, "y": 15},

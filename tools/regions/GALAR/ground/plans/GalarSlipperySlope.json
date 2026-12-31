@@ -74,8 +74,8 @@
   ".TTTT.....................TTTT....dd........TT",
   ".TTTT....iiii.......TTTT.TTTT.....ddd....TT.TT",
   "TTTT....iiiiii......TTTT.TTTT......dd....TT...",
-  "TTTT....iiiiiiTTTTTTTTTT..TTTTTTTT.dd.TTTTTTTT",
-  ".TTTTTT..iiiiiTTTTTTTTTT..TTTTTTTTddd.TTTTTTTT"
+  "TTTT....iiiii.TTTTTTTTTT..TTTTTTTT.dd.TTTTTTTT",
+  ".TTTTTT.......TTTTTTTTTT..TTTTTTTTddd.TTTTTTTT"
  ],
  "stamps": [
   {"what": "halt", "x": 3, "y": 8, "name": "station-door"},
