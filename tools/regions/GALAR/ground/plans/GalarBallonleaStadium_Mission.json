@@ -1,0 +1,379 @@
+{
+ "name": "GalarBallonleaStadium_Mission",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarTheatre",
+  "Building"
+ ],
+ "about": "BALLONLEA STADIUM, the mission: a play in three acts, one stage behind the other. From the dressing corner one steps on to the rehearsal stage, its ropes and costumes still in sight, goes off through the slit in the curtain and stands before the next stage with a painted town, and behind that before the great one with the wood of mushrooms and a full house. On each stage waits one player and hangs one panel for OPAL's question; the way out is the door to the wings behind the last scene",
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "...bbbbbbbbbbbbbbbbbbbbb......",
+  "...bbbbbbbbbbbbbbbbbbbbb......",
+  "...bbbbbbbbbbbbbbbbbbbbb......",
+  "...bbbbbbbbbbbbbbbbbbbbb......",
+  "...bbbbbbbbbbbbbbbbbbbbb......",
+  "...lllllllllllllllllllll......",
+  "...fffffffffffffffffffff......",
+  "......cc......................",
+  ".AAA..cc.aAAAAAaAAAAAAa.......",
+  "......cc......................",
+  ".aAA..cc.AAAAaAAAAAaAAA.......",
+  "......cc......................",
+  "WWWWWWccWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWccWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWccWWWWWWWWWWWWWWWWWWWWWW",
+  "bbbbbbbbbbbbbbbbbbbbbbbb......",
+  "bbbbbbbbbbbbbbbbbbbbbbbb......",
+  "bbbbbbbbbbbbbbbbbbbbbbbb......",
+  "bbbbbbbbbbbbbbbbbbbbbbbb......",
+  "llllllllllllllllllllllll......",
+  "ffffffffffffffffffffffff......",
+  "....................cc........",
+  "...aAAaAAAAaAAAaa...cc........",
+  "....................cc..AaAA..",
+  "....................cc........",
+  "WWWWWWWWWWWWWWWWWWWWccWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWccWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWccWWWWWWWW",
+  ".......bbbbbbbbbbbbbbbbbbbbbbb",
+  ".......bbbbbbbbbbbbbbbbbbbbbbb",
+  ".......bbbbbbbbbbbbbbbbbbbbbbb",
+  ".......bbbbbbbbbbbbbbbbbbbbbbb",
+  ".......lllllllllllllllllllllll",
+  ".......fffffffffffffffffffffff",
+  "..............................",
+  "..........aaAAaaaAaaaaAAaa....",
+  ".............................."
+ ],
+ "stamps": [
+  {
+   "what": "box with two guests",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "great curtain W",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "question panel, ask",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "painted wood",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "curtain that is down",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "curtain that is down",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "what": "great curtain E",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "what": "bill of the play",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "what": "door to the wings",
+   "x": 26,
+   "y": 0,
+   "name": "finish"
+  },
+  {
+   "what": "steps to the stage",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "what": "tree of board",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "what": "tree of board",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "spotlight",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "what": "spotlight",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "what": "tree of board on house",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "what": "moon of board on house",
+   "x": 26,
+   "y": 6
+  },
+  {
+   "what": "tree of board on house",
+   "x": 28,
+   "y": 6
+  },
+  {
+   "what": "great curtain W",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "what": "curtain that is down",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "what": "curtain that is down",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "what": "curtain that is down",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "what": "painted town",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "what": "curtain that is down",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "what": "curtain that is down",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "what": "curtain that is down",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "what": "great curtain E",
+   "x": 22,
+   "y": 15
+  },
+  {
+   "what": "question panel, ask",
+   "x": 25,
+   "y": 15
+  },
+  {
+   "what": "steps to the stage",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "what": "spotlight",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "what": "costumes",
+   "x": 0,
+   "y": 29
+  },
+  {
+   "what": "make-up table",
+   "x": 3,
+   "y": 29
+  },
+  {
+   "what": "bill of the play",
+   "x": 5,
+   "y": 29
+  },
+  {
+   "what": "great curtain W",
+   "x": 7,
+   "y": 28
+  },
+  {
+   "what": "curtain that is down",
+   "x": 9,
+   "y": 28
+  },
+  {
+   "what": "question panel, ask",
+   "x": 11,
+   "y": 28
+  },
+  {
+   "what": "ropes",
+   "x": 16,
+   "y": 28
+  },
+  {
+   "what": "ropes",
+   "x": 22,
+   "y": 28
+  },
+  {
+   "what": "costumes",
+   "x": 25,
+   "y": 28
+  },
+  {
+   "what": "great curtain E",
+   "x": 28,
+   "y": 28
+  },
+  {
+   "what": "steps to the stage",
+   "x": 9,
+   "y": 36
+  },
+  {
+   "what": "moon of board",
+   "x": 12,
+   "y": 32
+  },
+  {
+   "what": "spotlight",
+   "x": 27,
+   "y": 33
+  },
+  {
+   "what": "wide mat",
+   "x": 2,
+   "y": 39,
+   "name": "start"
+  },
+  {
+   "what": "spotlight",
+   "x": 24,
+   "y": 33
+  },
+  {
+   "what": "ticket booth",
+   "x": 26,
+   "y": 19
+  }
+ ],
+ "trainers": [
+  {
+   "x": 17,
+   "y": 32,
+   "who": "LASS",
+   "faces": "down",
+   "sees": 3
+  },
+  {
+   "x": 13,
+   "y": 20,
+   "who": "WOMAN_2",
+   "faces": "down",
+   "sees": 2
+  },
+  {
+   "x": 14,
+   "y": 5,
+   "who": "BEAUTY",
+   "faces": "down",
+   "sees": 3
+  }
+ ],
+ "people": [
+  {
+   "x": 5,
+   "y": 33,
+   "who": "MAN_1",
+   "faces": "right"
+  },
+  {
+   "x": 27,
+   "y": 22,
+   "who": "MAN_3",
+   "faces": "up"
+  },
+  {
+   "x": 26,
+   "y": 12,
+   "who": "SINNOH_WORKER",
+   "faces": "up"
+  },
+  {
+   "x": 21,
+   "y": 34,
+   "who": "SCHOOL_KID_M",
+   "faces": "left"
+  },
+  {
+   "x": 2,
+   "y": 26,
+   "who": "LITTLE_GIRL",
+   "faces": "up"
+  },
+  {
+   "x": 24,
+   "y": 5,
+   "who": "OLD_WOMAN",
+   "faces": "left"
+  },
+  {
+   "x": 28,
+   "y": 24,
+   "who": "LITTLE_BOY",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "annette": [
+   17,
+   32
+  ],
+  "teresa": [
+   13,
+   20
+  ],
+  "theodora": [
+   14,
+   5
+  ],
+  "question-one": [
+   16,
+   33
+  ],
+  "question-two": [
+   14,
+   21
+  ],
+  "question-three": [
+   14,
+   7
+  ],
+  "opal-looks-on": [
+   1,
+   3
+  ]
+ },
+ "exits": []
+}

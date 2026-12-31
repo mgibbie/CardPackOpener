@@ -1,0 +1,389 @@
+{
+ "name": "GalarSlumberingWeald",
+ "about": "SLUMBERING WEALD: a cold wood of bare trunks. A lane from POSTWICK dies in a clearing by a dark lake; from there one way goes N, one W past a grove of dead trees, and both end in a great white fog between pale trunks, with three slabs of an old road behind it",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "GalarWeald"
+ ],
+ "plan": [
+  "TTTTTTTTTT.TTTTTTTTTTTTTTTT###TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT.TTTTTTTTTTTTTTTT###TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT.TTTTTTTT###.TTTTTTTTTT....tTTTT............TT",
+  "TTTTTTTTTTTTTTTTTT.TTTTTTTT%%%.TTTTTTTTTT.....TTTT............TT",
+  "TTTTTT.TTTTTTTTTTTTTTTTTTTT%%.TTTTTTTT.TT......TT.............TT",
+  "TTTTTT.TTTTTTTTTTTTTTTTTTTTiiiTTTTTTTT.TT......TT...........t.TT",
+  "TTTTTTTTTTTTTT.....iiiiiiijjjjjiii..TTTT...t..TTTT.........t..TT",
+  "TTTTTTTTTTTTTTiiiiiiiiijjjjjjjjjjii.TTTT....t.TTTT......ppppp.TT",
+  "TT....TTTTTTTTiiIIiijjjjjjjjjjjjjjiii.TTTT......TTppppppppppp.TT",
+  "TT....TTTTTTTTiiIIijjjJJJJjjjjjjjjjiiiTTTT......TTppppppppppppTT",
+  "TT....TTTTTT.iiiiiijjjJJJJjjjjJJJJjjiii..TT.......ppppppppppppTT",
+  "TT....TTTTTTiiiiijjjjjjJJjjjjjJJJJjjjiii.TT.......ppppppppppppTT",
+  "TTTTTTTTTT.iiIIijjjJJjjJJjjjjjjJJjjjjiiiiii.....TT.....pppppppTT",
+  "TTTTTTTTTTiiiIIijjjJJjjjjjjjjjjJJjiiiiiiiiii....TT.....pppppppTT",
+  "TT.TTTTTT.iiiiiijjjJJjjjjJJJJjjjjjiIIiiiiii............pppppppTT",
+  "TT.TTTTTTiiiiiiiijjJJjjjjJJJJjjiiiiIIiiiii..............ppppppTT",
+  "TTTTTTTTTTiiIIiiiijjjjjjjjjjjjiiIIiiii..........,,,,.....pppp.TT",
+  "TTTTTTTTTTiiIIiiiiiijjjjjjjjjiiiIIiiii.t......,,,,,,,,........TT",
+  "TTTTTTTTTT.iiiIIiiIIiiiiiiiiiiiiiiiTT..KKTT..,,TT,TT,,,TTTT..gOO",
+  "TTTTTTTTTT..iiIIiiIIiiiiiiiiiiiiii.TT..KKTT.,,,TT,TT...TTTT..gOO",
+  "TT.TTTTTTTT.iiiiiiiiiTT.TTTTTTTTTTt......TTt.,,,,,,..TTTTTT.ggOO",
+  "TT.TTTTTTTT..iiiiii..TT.TTTTTTTTTT.......TTtt.,,,,...TTTTTTgggOO",
+  "TT.TTTTTTTT........TTTTTTTT.........................TTTT...gOOOO",
+  "TT.TTTTTTTT........TTTTTTTT.........................TTTT...gOOOO",
+  "TTTTTTTT..t......tTTTTTT.TT....TT.....t...TT...TT..t.TTTT..gggOO",
+  "TTTTTTTT.t........TTTTTT.TT....TT......t..TT...TT.tt.TTTT..gggOO",
+  "TT...................TTTTTTTTTTTTTTTTTTTTTT....ddd....TTTTggOOOO",
+  "TT.......,,,,,.......TTTTTTTTTTTTTTTTTTTTTT....ddddd..TTTTggOOOO",
+  "TT....KK,,,,,,,,TT....TTTTTTTTTTTTTTTT.TT..TT...dddddd.TT..gOOOO",
+  "TT....KK,,,,,,,,TT..t.TTTTTTTTTTTTTTTT.TT..TT....ddddddTT..gOOOO",
+  "TT.....,,TT,,,,,,,..t..TTTT.TTTTTTTT,,,,,,........ddddddd.ggOOOO",
+  "TT......,TT,,,,,,,,t...TTTT.TTTTTTTT,,,,,,,.........ddddddggOOOO",
+  "TT....t..,,,,,,,,,....TTTTTT.TTTT.,,,,,,,KK...........dddddddddd",
+  "TT...t....,,,,,,,.....TTTTTT.TTTT..,,,,,,KK............ddddddddd",
+  "TT......TT.,,,,,..TT..TTTTTTTT...t..,TT,,,.TT..............ggggg",
+  "TT......TT........TT..TTTTTTTT...t...TT,,..TT.............ggggOO",
+  "......TT..............TTTT....TT..t.......TT........TT..KK.gOOOO",
+  "......TT..............TTTTt...TT..........TT........TT..KK.gOOOO",
+  "TTTTTTTTTT.KK..tt..TTTTTT.......t.TTTTTT.....t...........t.gggOO",
+  "TTTTTTTTTT.KK......TTTTTT.........TTTTTT....t......pppppp..t.gOO",
+  "TTTTTTTT......KK..TTTT.TT.......TTTTTTTT.......t..ppppppppp..gOO",
+  "TTTTTTTT......KK..TTTT.TT.......TTTTTTTT...pppp.t.pppppppppp.gOO",
+  "TT....TTTTt.........pppppp....KK...TTTT...pppppp..pppppppppp.gOO",
+  "TT..t.TTTT.tKK.....pppppppp...KK...TTTT..ppppppp..pppppppppppgOO",
+  "TTKK...TT...KK...pppppppppppp...,KK.TT...ppppppppppppp...ppppgOO",
+  "TTKK...TT.......ppppp....ppppp.,,KK,TT...pppppppppppp.....pppgOO",
+  "TT.....TTTT.....ppppp.KK.ppppp,KK,,,.TT..pppppppppppp.....pppgOO",
+  "TT.t...TTTT.......ppp.KK.ppppp,KK,,..TT...pppppppppppp....pp.gOO",
+  "TTTTTTTTTTTT...KK.pppp...pppp.,,,,TT.TT....pppppppppppppppp..gOO",
+  "TTTTTTTTTTTT...KK..pppppppp....,,,TT.TT....t.ppppppppppppp...gOO",
+  "TTTTTTTTTT.TTTT..t..........KK.....TTTTTT.TT..ppppppppp......gOO",
+  "TTTTTTTTTT.TTTT...t.........KKt....TTTTTT.TT...pppppp........ggg",
+  "TTTTTTTTTTTTTTTTTTTTTTTT....t...TTTTTTTT....TT..............TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT........TTTTTTTT....TT.tt........t..TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [
+   [
+    50,
+    0
+   ],
+   [
+    50,
+    3
+   ],
+   [
+    52,
+    3
+   ],
+   [
+    52,
+    4
+   ],
+   [
+    56,
+    4
+   ],
+   [
+    56,
+    5
+   ],
+   [
+    61,
+    5
+   ],
+   [
+    61,
+    0
+   ]
+  ],
+  [
+   [
+    53,
+    0
+   ],
+   [
+    53,
+    2
+   ],
+   [
+    57,
+    2
+   ],
+   [
+    57,
+    3
+   ],
+   [
+    61,
+    3
+   ],
+   [
+    61,
+    0
+   ]
+  ],
+  [
+   [
+    0,
+    27
+   ],
+   [
+    0,
+    36
+   ],
+   [
+    3,
+    36
+   ],
+   [
+    3,
+    35
+   ],
+   [
+    5,
+    35
+   ],
+   [
+    5,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    29
+   ],
+   [
+    3,
+    29
+   ],
+   [
+    3,
+    27
+   ]
+  ]
+ ],
+ "stamps": [
+  {"what": "trunk to walk on", "x": 52, "y": 8},
+  {"what": "trunk to walk under", "x": 25, "y": 39},
+  {"what": "fallen trunk", "x": 44, "y": 30},
+  {"what": "fallen trunk", "x": 13, "y": 36},
+  {"what": "mossy stone", "x": 51, "y": 33},
+  {"what": "mossy stone", "x": 12, "y": 45},
+  {"what": "mossy stone", "x": 38, "y": 22},
+  {"what": "roots", "x": 58, "y": 6},
+  {"what": "roots", "x": 18, "y": 30},
+  {"what": "roots", "x": 47, "y": 22},
+  {"what": "roots", "x": 26, "y": 52},
+  {"what": "roots", "x": 48, "y": 37},
+  {"what": "roots", "x": 11, "y": 26},
+  {"what": "roots in thick fog on white", "x": 26, "y": 11},
+  {"what": "mossy stone in fog on mist", "x": 14, "y": 14},
+  {"what": "roots in fog on mist", "x": 39, "y": 12},
+  {"what": "roots in fog on mist", "x": 38, "y": 14},
+  {"what": "pale mushrooms", "x": 36, "y": 20},
+  {"what": "pale mushrooms", "x": 6, "y": 34},
+  {"what": "pale mushrooms", "x": 42, "y": 4},
+  {"what": "pale mushrooms", "x": 31, "y": 38},
+  {"what": "pale mushrooms", "x": 24, "y": 51},
+  {"what": "pale mushrooms", "x": 55, "y": 45},
+  {"what": "reeds", "x": 56, "y": 13},
+  {"what": "reeds", "x": 58, "y": 15},
+  {"what": "lily pads", "x": 59, "y": 12},
+  {"what": "reeds", "x": 45, "y": 42},
+  {"what": "reeds", "x": 42, "y": 45},
+  {"what": "lily pads", "x": 46, "y": 45},
+  {"what": "lily pads", "x": 50, "y": 49},
+  {"what": "reeds", "x": 58, "y": 42},
+  {"what": "lily pads", "x": 52, "y": 42},
+  {"what": "lily pads", "x": 27, "y": 46},
+  {"what": "reeds", "x": 18, "y": 45},
+  {"what": "reeds", "x": 26, "y": 45},
+  {"what": "lily pads", "x": 19, "y": 47},
+  {"what": "lily pads", "x": 22, "y": 43}
+ ],
+ "exits": [
+  {
+   "side": "right",
+   "from": 32,
+   "to": 33
+  },
+  {
+   "side": "up",
+   "from": 27,
+   "to": 29
+  }
+ ],
+ "items": [
+  {
+   "x": 6,
+   "y": 31,
+   "item": "MENTAL_HERB"
+  },
+  {
+   "x": 44,
+   "y": 3,
+   "item": "SMOKE_BALL"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 36,
+   "y": 32,
+   "item": "FULL_RESTORE"
+  },
+  {
+   "x": 60,
+   "y": 6,
+   "item": "ELIXIR"
+  }
+ ],
+ "moves": [
+  "surf"
+ ],
+ "marks": {
+  "item-misty-seed": [
+   35,
+   22
+  ],
+  "item-tm86": [
+   55,
+   6
+  ],
+  "item-life-orb": [
+   55,
+   46
+  ],
+  "fishing-spot": [
+   54,
+   13
+  ],
+  "wolf-in-the-fog": [
+   28,
+   10
+  ],
+  "leon-finds-you": [
+   36,
+   13
+  ],
+  "hop": [
+   47,
+   29
+  ],
+  "wooloo-lost": [
+   21,
+   13
+  ],
+  "strong-skwovet": [
+   42,
+   31
+  ],
+  "strong-stunfisk": [
+   14,
+   46
+  ],
+  "strong-rookidee": [
+   49,
+   37
+  ],
+  "weezing-1": [
+   11,
+   30
+  ],
+  "weezing-2": [
+   14,
+   32
+  ],
+  "munna": [
+   14,
+   20
+  ],
+  "corviknight": [
+   17,
+   40
+  ]
+ },
+ "areas": {
+  "choke-finals": [
+   27,
+   4,
+   29,
+   4
+  ],
+  "again-wolf-fog": [
+   27,
+   4,
+   29,
+   4
+  ]
+ },
+ "rooms": [
+  {
+   "name": "the clearing",
+   "box": [
+    41,
+    26,
+    58,
+    39
+   ],
+   "thing": "where the lane dies, open to the dark lake"
+  },
+  {
+   "name": "the white wood",
+   "box": [
+    9,
+    5,
+    43,
+    21
+   ],
+   "thing": "thick fog between pale trunks, the old slabs behind it"
+  },
+  {
+   "name": "the log over the mere",
+   "box": [
+    49,
+    2,
+    61,
+    17
+   ],
+   "thing": "a cliff with a TM, over a fallen trunk"
+  },
+  {
+   "name": "the drowned grove",
+   "box": [
+    9,
+    40,
+    36,
+    53
+   ],
+   "thing": "dead trees round a black pool, behind the trunk one walks under"
+  },
+  {
+   "name": "the far west",
+   "box": [
+    4,
+    24,
+    22,
+    38
+   ],
+   "thing": "grass where WEEZING live, a herb at the rock"
+  }
+ ],
+ "reasons": [
+  {
+   "what": "screens with nobody, door, sign or item",
+   "why": "the notes name no trainer, house or sign in this wood and only seven finds; the POKéMON that stand here are marks for the story"
+  },
+  {
+   "what": "walk with nothing new",
+   "why": "one loses the way here on purpose: the west road goes round by the black pool and comes back into the fog"
+  }
+ ],
+ "like": "PetalburgWoods",
+ "fray": true
+}

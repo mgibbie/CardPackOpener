@@ -1,0 +1,31 @@
+{
+"set": "gTileset_GalarStoreroom",
+"game": "emerald",
+"notes": "The store room of SPIKEMUTH. M the dark round the room, W the wall (exactly four rows), . concrete. The roller shutter, tubes and posters go on the wall, a pool of light below each tube, crates and loudspeakers at the sides.",
+"border": [[522, 522], [522, 522]],
+"letters": {
+  ".": {"name": "concrete", "fill": [512, 512, 512, 512, 512, 512, 513, 512, 512, 512, 512, 512, 514, 512, 512, 512]},
+  "W": {"name": "the wall, four rows high", "blob": [515, 515, 515, 516, 516, 516, 517, 517, 517], "inner": {"tl": 516, "tr": 516, "bl": 516, "br": 516}, "thin": {"h": [515, 515, 515], "v": [515, 516, 517], "one": 515}, "solid": true},
+  "M": {"name": "the dark round the room", "blob": [518, 519, 520, 521, 522, 523, 524, 525, 526], "inner": {"tl": 522, "tr": 522, "bl": 522, "br": 522}, "thin": {"h": [527, 528, 529], "v": [530, 531, 532], "one": 533}, "solid": true}
+},
+"things": {
+  "roller shutter": {"ids": [[534, 535, 535, 536], [537, 538, 538, 539], [540, 541, 541, 542], [543, 544, 545, 546]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], "on": "W", "note": "on the four rows of the wall"},
+  "pipe": {"ids": [[547], [548], [549], [550]], "solid": [[1], [1], [1], [1]], "on": "W", "note": "on the four rows of the wall"},
+  "pink tube": {"ids": [[551, 552, 553]], "solid": [[1, 1, 1]], "on": "W", "note": "on the second or third row of the wall"},
+  "green tube": {"ids": [[554, 555, 556]], "solid": [[1, 1, 1]], "on": "W", "note": "on the second or third row of the wall"},
+  "poster, girl": {"ids": [[557]], "solid": [[1]], "on": "W", "note": "on the second or third row of the wall"},
+  "poster, bolt": {"ids": [[558]], "solid": [[1]], "on": "W", "note": "on the second or third row of the wall"},
+  "poster, mask": {"ids": [[559]], "solid": [[1]], "on": "W", "note": "on the second or third row of the wall"},
+  "pink light": {"ids": [[560, 561, 562, 563, 564], [565, 566, 567, 568, 569], [570, 571, 572, 573, 574]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "over": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "on": 1, "note": "on the floor, right below its tube"},
+  "green light": {"ids": [[575, 576, 577, 578, 579], [580, 581, 582, 583, 584], [585, 586, 587, 588, 589]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "over": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "on": 1, "note": "on the floor, right below its tube"},
+  "crates": {"ids": [[590, 591], [592, 593]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]], "on": 1},
+  "crate": {"ids": [[594]], "solid": [[1]], "over": [[0]], "on": 1},
+  "bags": {"ids": [[595, 596]], "solid": [[1, 1]], "over": [[0, 0]], "on": 1},
+  "loudspeakers": {"ids": [[597, 598], [599, 600], [601, 602]], "solid": [[0, 0], [1, 1], [1, 1]], "over": [[1, 1], [0, 0], [0, 0]], "on": 1},
+  "low loudspeaker": {"ids": [[603, 604], [605, 606]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]], "on": 1},
+  "drinks machine": {"ids": [[607], [608]], "solid": [[0], [1]], "over": [[1], [0]], "on": 1},
+  "microphone": {"ids": [[609], [610]], "solid": [[0], [1]], "over": [[1], [0]], "on": 1},
+  "fallen posters": {"ids": [[611, 612]], "solid": [[0, 0]], "over": [[0, 0]], "on": 1},
+  "mat": {"ids": [[613, 614]], "solid": [[0, 0]], "over": [[0, 0]], "on": 1, "note": "the way out, in the last row", "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]}
+}
+}

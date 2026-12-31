@@ -13,11 +13,14 @@ NONE = -1         # a tile whose letter is ?, when nothing says what stands ther
 
 class Board:
     """The letters, the heights and what is already fixed (stamps) of one map while it is laid."""
+    mist = {}       # {(x, y): letter} the big trees a plan wrote with another letter of the T rule's `mist`: other pictures, the same tree
 
     def __init__(self, sheet, letters, high, fixed=None, under=None):
         self.sheet, self.g, self.high, self.fixed, self.under = sheet, letters, high, fixed or {}, under or {}
         self.h, self.w = len(letters), len(letters[0])
         self.notes = []       # (x, y, what is wrong)
+        self.placed = []      # the plan's stamps: x, y, w, h, what
+        self.square = []      # (x, y) where a stamp's tile brings another ground with it than the one laid there
         self.settled = set()  # tiles that something further off decides, so their neighbours have no say
         self.trees = tree_units(letters)
 
@@ -97,15 +100,56 @@ def lay(board, learned=None):
             if (x, y) not in board.fixed:
                 out[y][x] = _crown(board, x, y, out[y][x])
     for (x, y), tile in board.fixed.items():
-        out[y][x] = tile
-    if not learned:
-        return out
+        out[y][x] = _fit(board, x, y, tile, out[y][x]) if board.sheet.fits else tile
+    out = _learned(out, board, learned) if learned else out
+    return _shade(board, out) if board.sheet.shade else out
+
+
+def _learned(out, board, learned):
     # General's rock with a few scales left out ("loose") is General's rock to what was learned from the real maps
     loose = {i: r['rock']['flat'] for r in board.sheet.letters.values() if 'rock' in r and r['rock']['flat'] < board.sheet.split for i in r.get('loose', ())}
     if not loose:
         return learned.apply(out, board)
     done = learned.apply([[loose.get(i, i) for i in row] for row in out], board)
     return [[was if loose.get(was) == now else now for was, now in zip(*rows)] for rows in zip(out, done)]
+
+
+def _shade(board, out):
+    """a house's shade on the plain ground at its right side and before its foot, where the sheet's `shade` has a tile for that ground"""
+    rule, walls, doors = board.sheet.shade, set(), set()
+    for s in board.placed:
+        if s['what'] in rule['of']:
+            t = board.sheet.things[s['what']]
+            walls |= {(s['x'] + a, s['y'] + b) for b, row in enumerate(t['solid']) for a, v in enumerate(row) if v}
+            if t.get('door'):
+                doors.add((s['x'] + t['door'][0], s['y'] + t['door'][1]))
+    for y, row in enumerate(out):
+        for x, tile in enumerate(row):
+            if (x, y) in board.fixed or str(tile) not in rule['on']:
+                continue
+            side, above, corner = (x - 1, y) in walls, (x, y - 1) in walls, (x - 1, y - 1) in walls
+            which = 'inner' if side and above else 'side' if side and corner else 'top' if side else 'foot' if above else 'corner' if corner else None
+            if which and (x, y - 1) not in doors:
+                row[x] = rule['on'][str(tile)].get(which, tile)
+    return out
+
+
+def _fit(board, x, y, tile, laid):
+    """a stamp's tile, or the same picture on the ground that was laid there, when the sheet's `fits` has one"""
+    if tile == laid or tile < board.sheet.split or laid == NONE:
+        return tile
+    group = board.sheet.fits.get(tile, {'tiles': (), 'on': {}})
+    if str(laid) in group['on']:
+        return group['on'][str(laid)]
+    lower = lambda i: gamedata.metatiles(*((board.sheet.secondary, False) if i >= board.sheet.split else (board.sheet.primary, True)), board.sheet.game)['metatiles'][i % board.sheet.split][:4]
+    want = lower(laid)
+    same = lambda i: sum(a == b for a, b in zip(lower(i), want))
+    best = max(group['tiles'], key=same, default=tile)
+    if same(best) > same(tile):
+        tile = best
+    elif tile in board.sheet.fits and not same(tile):
+        board.square.append((x, y))
+    return tile
 
 
 def _one(board, x, y):
@@ -145,7 +189,7 @@ def _carpet(board, x, y, c, rule):
 
 def _fill(board, x, y, c, rule):
     """one tile everywhere; "below" gives another under some letters, "against" gives edges beside some"""
-    tile = _vary(rule['fill'], x, y)
+    tile = _vary(rule['loose' if 'loose' in rule and (x * 7 + y * 13 + x * y) % 11 == 0 else 'fill'], x, y)
     if 'below' in rule and y:
         tile = rule['below'].get(board.at(x, y - 1), tile)
     if 'against' in rule:
@@ -174,7 +218,8 @@ def rocks_in_sea(sheet):
 def coast(board, x, y, side):
     """Whether the rock at x, y is the land's own edge towards the water on that side, and not a rock standing in the water:
     going through it away from the water one comes to land. A coast keeps its plain face and the water carries the edge;
-    a rock in the water has edges of its own."""
+    a rock in the water has edges of its own.
+    A set whose rock is drawn with the water at its foot says "coast": "plain": there no rock is land."""
     if rocks_in_sea(board.sheet):
         return False
     a, b = side
@@ -195,7 +240,7 @@ def _against(board, x, y, c, rule, tile, joined):
         around = [board.at(x + a, y + b) for a, b in sides]
         edge = next((v for k, v in rule['against'].items() if any(d in k for d in around)), list(rule['against'].values())[-1])
         land = ''.join(rule['against'])
-        rock = lambda s: board.at(x + s[0], y + s[1]) in board.sheet.rocks and s != SOUTH and coast(board, x + s[0], y + s[1], (-s[0], -s[1]))
+        rock = lambda s: board.at(x + s[0], y + s[1]) in board.sheet.rocks and s != SOUTH and rule['coast'] is True and coast(board, x + s[0], y + s[1], (-s[0], -s[1]))
         open_ = [board.at(x + s[0], y + s[1]) in land or rock(s) for s in sides]
         if any(open_):
             return edge['blob'][nine(*open_)]
@@ -214,7 +259,7 @@ def _blob(board, x, y, c, rule):
     joined = _joined(board, c, rule)
     if rule.get('coast'):
         plain = joined
-        joined = lambda a, b: plain(a, b) and not (board.at(a, b) in board.sheet.rocks and b <= y and coast(board, a, b, (x - a, y - b)))
+        joined = lambda a, b: plain(a, b) and not (board.at(a, b) in board.sheet.rocks and b <= y and rule['coast'] is True and coast(board, a, b, (x - a, y - b)))
     if 'against' in rule:
         tile = _against(board, x, y, c, rule, None, joined)
         if tile is not None:
@@ -240,6 +285,8 @@ def _blob(board, x, y, c, rule):
                 if rule.get('coast') and rocks_in_sea(board.sheet) and {board.at(x + CORNERS[k][0], y), board.at(x, y + CORNERS[k][1])} & set(board.sheet.rocks):
                     continue                           # the rock beside it is the land's edge here
                 return i
+        if 'rare' in rule and (x * 7 + y * 13 + x * y) % 11 == 0:         # a drain, a print, a worn stone: here and there in a wide ground
+            return _vary(rule['rare'], x, y)
     if 'loose' in rule and not any(open_):
         return _strewn([rule['blob'][4]] + rule['loose'], x, y)
     return _known(rule['blob'], nine(*open_))
@@ -254,6 +301,8 @@ def _rock(board, x, y, c, rule):
             a, b = CORNERS[k]
             if board.level(x + a, y + b) < mine and k in spec.get('joint', {}):
                 return spec['joint'][k]
+        if 'loose' in spec and (x * 7 + y * 13 + x * y) % 11 == 0:         # a crack, some rubble, a tuft: here and there on a wide top
+            return _vary(spec['loose'], x, y)
         return _strewn([spec['flat']] + rule['loose'], x, y) if 'loose' in rule else spec['flat']
     water = lambda k: board.sheet.letters.get(board.at(x + heights.N4[k][0], y + heights.N4[k][1]), {}).get('coast')
     shore = {k for k in lower if k != 'n' and lower[k] and water(k) and coast(board, x, y, heights.N4[k])}
@@ -339,7 +388,10 @@ def _ledge(board, x, y, c, rule):
 
 
 def _trees(board, x, y, c, rule):
-    spec, right, lower = _row(board, x, y, rule['trees']), *board.trees[x, y]
+    spec, right, lower = _row(board, x, y, rule.get('mist', {}).get(board.mist.get((x, y)), rule['trees'])), *board.trees[x, y]
+    a, b = x - right, y - lower
+    if 'second' in spec and (a * 5 + b * 3 + a * b // 4) % 7 in (0, 2, 5):     # a second picture for some of the trees
+        spec = {**spec, **spec['second']}
     if x < board.w - 1 and not right and board.at(x + 1, y) != 'T':
         board.note(x, y, 'half a tree')
     last = y == board.h - 1
@@ -388,7 +440,7 @@ def _crown(board, x, y, tile):
     if below not in 'Tn' or c == below:
         return tile
     rule = board.sheet.letters.get(below)
-    spec = rule and (rule.get('trees') or rule.get('narrow'))
+    spec = rule and (rule.get('mist', {}).get(board.mist.get((x, y + 1))) or rule.get('trees') or rule.get('narrow'))
     if not spec:
         return tile
     if below == 'T':

@@ -1,0 +1,82 @@
+{
+ "name": "GalarGiantsFoot_River",
+ "about": "GIANT'S FOOT, the river: it comes broad and slow from the caves between old fences, bends round an islet and leaves by the gap in the W",
+ "kind": "wild place",
+ "sheet": ["hoenn", "GalarGiantsfoot"],
+ "shelves": [
+  {"points": [[0, 11], [0, 25], [10, 25], [10, 18], [8, 18], [8, 13], [3, 13], [3, 11]], "narrow": true},
+  {"points": [[50, 2], [50, 5], [51, 5], [51, 12], [49, 12], [49, 14], [48, 14], [48, 17], [46, 17], [46, 20], [44, 20], [44, 23], [40, 23], [40, 25], [51, 25], [51, 2]], "narrow": true},
+  {"points": [[50, 17], [50, 20], [48, 20], [48, 23], [45, 23], [45, 25], [51, 25], [51, 17]], "narrow": true}
+ ],
+ "like": "Route119",
+ "moves": [
+  "surf"
+ ],
+ "things": {"hall wall": {"about": "the back wall of a hall with a gap knocked into its top, from the two broken walls of the sheet", "ids": [[762, 763, 764, 765, 776, 777, 778, 779], [766, 767, 768, 769, 781, 782, 783, 784], [771, 772, 773, 774, 786, 787, 788, 789]], "solid": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]]}, "wall stump": {"about": "a stump of a side wall, from the ends of the broken walls", "ids": [[762, 763, 764], [766, 767, 784], [771, 772, 789]], "solid": [[0, 0, 0], [1, 1, 1], [1, 1, 1]]}},
+ "plan": [
+  "TTTTTT...........dddd.....pppppp.......ddd....TTTTTT",
+  "TTTTTT.,,TT......dddd..=..pppppp....=..ddd....TTTTTT",
+  "TTTT.TT,,TTTT...dddd...=..ppppppp...=.ddd.........mm",
+  "TTTT.TT,,,,TT...dddd...=..ppppppp...=.ddd.........mm",
+  "TT......,,,....dddd....=.pppppppppp...ddd.........mm",
+  "TT.............dddd,,,...pppppppppp..ddd..........mm",
+  "TT............dddd.,,,,.ppppp...pppppddd...........m",
+  "TT...pppp.....ddd...pppppppp..TT.ppppddd...........m",
+  "pppppppppppppppppppppppppppp..TT.ppppddd...........m",
+  "ppppppppppppppppppppppppppp......ppppddd...........m",
+  "pppppppppppppppppppppppppppp....pppppddd...........m",
+  "....pppppppp..ddd....ppppppppppppppp.ddd...........m",
+  "TT....ppppp...dddd...ppppppppppppppp..ddd........mmm",
+  "TT............dddd.....pppppppppppp...ddd........mmm",
+  "TT.............dddd......pppppppp.....ddd.......mmmm",
+  "TT.............dddd.=====..ppppp......ddd.......mmmm",
+  "TT..............ddddd................dddd,,,....mmmm",
+  "TT...............ddddddddd.......===.dddd,,,,.mmmmmm",
+  "TT................dddddddddddddd....dddd..,,,.mmmmmm",
+  "TT..............;;;...ddddddddddddddddd...,,..mmmmmm",
+  "TT.............;;;;;;........dddddddd.....,.mmmmmmmm",
+  "TT.............;;;;;;;.......,,....,.....,,.mmmmmmmm",
+  "TT.........TT.;;;;TT...........TTTT.TT......mmmmmmmm",
+  "TT.........TT...;;TT...........TTTT.TT..mmmmmmmmmmmm",
+  "TTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTmmmmmmmmmmmm",
+  "TTTTTTTTTTTTTTTTTTTTTT======TTTTTTTTTTTTmmmmmmmmmmmm"
+ ],
+ "stamps": [
+  {"what": "ford", "x": 14, "y": 8},
+  {"what": "broken wall 2", "x": 2, "y": 14},
+  {"what": "grave", "x": 3, "y": 18},
+  {"what": "leaning grave", "x": 5, "y": 18},
+  {"what": "grave", "x": 7, "y": 18},
+  {"what": "grave", "x": 3, "y": 21},
+  {"what": "leaning grave", "x": 5, "y": 21},
+  {"what": "grave", "x": 8, "y": 20},
+  {"what": "broken wall low", "x": 41, "y": 12},
+  {"what": "broken wall low", "x": 46, "y": 11},
+  {"what": "berry tree", "x": 45, "y": 14},
+  {"what": "den", "x": 24, "y": 21},
+  {"what": "den purple", "x": 45, "y": 5},
+  {"what": "den", "x": 12, "y": 17},
+  {"what": "broken wall 2", "x": 42, "y": 2},
+  {"what": "wall stump", "x": 41, "y": 8}
+ ],
+ "exits": [
+  {"side": "left", "from": 8, "to": 10},
+  {"side": "up", "from": 6, "to": 45}
+ ],
+ "hidden": [
+  {"x": 30, "y": 9, "item": "ITEM_EVERSTONE"}
+ ],
+ "marks": {
+  "berry-tree-4": [45, 17],
+  "item-iron-ball": [44, 9],
+  "den-1": [25, 24],
+  "den-2": [46, 10],
+  "den-3": [13, 20],
+  "strong-kabuto": [33, 9],
+  "strong-omanyte": [8, 10],
+  "strong-araquanid": [21, 13],
+  "strong-mimikyu": [18, 12],
+  "strong-bronzong": [43, 14],
+  "strong-claydol": [43, 21]
+ }
+}

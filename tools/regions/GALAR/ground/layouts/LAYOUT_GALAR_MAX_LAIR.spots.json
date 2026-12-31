@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_MAX_LAIR","spots":{"peony":[13,12],"peonia":[10,8],"door-scientist":[24,6],"lamp-1":[10,7],"lamp-2":[19,7]},"doors":{"den-gate":{"at":[[7,4]],"from":"up"},"inner-door":{"at":[[24,5]],"from":"up"},"mat":{"at":[[14,13]],"from":"down"}},"areas":{"choke-birds":[24,7,25,7]},"edges":{}}

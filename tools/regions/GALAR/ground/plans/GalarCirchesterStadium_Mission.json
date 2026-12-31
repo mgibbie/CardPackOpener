@@ -1,0 +1,183 @@
+{
+ "name": "GalarCirchesterStadium_Mission",
+ "about": "CIRCHESTER STADIUM, the first field of the mission: white snow under full stands with pits below it, banks of snow blocks that push in from both sides, and four lines of pits between them, each with one gap; a rock, a stone or a trainer stands where one has to turn, and only the hard snow holds for sure",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarMissionPits",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAAAAAA|AAAAAAAAAA|AAAAAAA",
+  "AAAaaaA|AAAAAAAAAA|AaaaAAA",
+  "AAAAaaa|AAAAAAAAAA|AaaAAAA",
+  "EEEeWWWWWWWWWWWWWWWWWWijjj",
+  "EEEeWWWWWWWWWWWWWWWWWWijjj",
+  "EEEeBBBBB.,,,,,,,.....ijjj",
+  "EEEeBBBp..,,,,,,.pp...ijjj",
+  "EEEe....ppppp...p..p..ijjj",
+  "EEEe..................ijjj",
+  "EEEep..pp...pp..p.BBBBijjj",
+  "___e.pp..p.p..pp.pBBBBijjj",
+  "EEEeB.................ijjj",
+  "EEEeBBB.pp.pp..pp.....ijjj",
+  "EEEeBBBp..p...p..pppp.ijjj",
+  "EEEe.................Bi___",
+  "EEEe.ppp..pp..pp.ppBBBijjj",
+  "EEEep...pp..pp.....BBBijjj",
+  "EEEe......,,,,,,,.....ijjj",
+  "EEEe.....,,,,,,,,.....ijjj",
+  "EEEe.....,,,,,,,......ijjj",
+  "EEEeuuuuuuuuuuuuuuuuuuijjj",
+  "VVVVVVV|VVVVVVVVVV|VVVVVVV",
+  "VVVVVVV|VVVVVVVVVV|VVVVVVV",
+  "VVVVVVV|VVVVVVVVVV|VVVVVVV"
+ ],
+ "stamps": [
+  {
+   "what": "floodlights",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "what": "hanging banner",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "hanging banner in the second colour",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "what": "tunnel",
+   "x": 12,
+   "y": 4,
+   "name": "finish"
+  },
+  {
+   "what": "south tunnel",
+   "x": 12,
+   "y": 22,
+   "name": "start"
+  },
+  {
+   "what": "rock",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "what": "stone",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "what": "stone",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "what": "rock",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "great open pit",
+   "x": 5,
+   "y": 20
+  },
+  {
+   "what": "snow cannon",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "what": "spikes of ice",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "what": "spikes of ice",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "what": "spikes of ice",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "what": "drift",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "what": "drift",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "what": "lamp, dark",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "what": "lamp, dark",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "what": "open pit",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "what": "open pit",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "what": "open pit",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "what": "open pit",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "what": "open pit",
+   "x": 17,
+   "y": 8
+  }
+ ],
+ "trainers": [
+  {
+   "x": 13,
+   "y": 12,
+   "who": "YOUNGSTER",
+   "faces": "down",
+   "sees": 2
+  }
+ ],
+ "people": [],
+ "marks": {
+  "rod-hums-first": [
+   13,
+   19
+  ],
+  "fall-back": [
+   13,
+   21
+  ]
+ },
+ "exits": []
+}

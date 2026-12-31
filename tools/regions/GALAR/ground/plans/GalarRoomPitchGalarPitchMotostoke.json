@@ -1,0 +1,183 @@
+{
+ "name": "GalarRoomPitchGalarPitchMotostoke",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarPitchMotostoke",
+  "Building"
+ ],
+ "about": "MOTOSTOKE STADIUM, the pitch in fire red: a field with its corners cut off and a broad dark track round it for the torches, KABU's end under the big screen, a flag on either side of the screen and raised arms in the stand below. Long before him the leaders stand here in a row for the opening ceremony",
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAAAAA|AAaAAAAAAAAAAAAAaAA|AAAAAAA",
+  "AaAAAA|AaaAAAAAAAAAAAAAaaA|AAAAaAA",
+  "AaaAAA|aaaaAAAAAAAAAAAaaaa|AAAaaAA",
+  "EEEEEEeWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "EEEEEEeWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "______e-------------------i_______",
+  "EEEEEEe------=======------ijjjjjjj",
+  "EEEEEEe-----=========-----ijjjjjjj",
+  "EEEEEEe----===========----ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe----===========----ijjjjjjj",
+  "EEEEEEe-----=========-----ijjjjjjj",
+  "______e------=======------i_______",
+  "EEEEEEe-------------------ijjjjjjj",
+  "EEEEEEeuuuuuuuuuuuuuuuuuuuijjjjjjj",
+  "VVVVVV|VVVVVVVVVVVVVVVVVVV|VVVVVVV",
+  "VVVVVV|VVVVVVVVVVVVVVVVVVV|VVVVVVV",
+  "VVVVVV|VVVVVVVVVVVVVVVVVVV|VVVVVVV",
+  "VVVVVV|VVVVVVVVVVVVVVVVVVV|VVVVVVV"
+ ],
+ "stamps": [
+  {
+   "what": "big screen",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "what": "waving flag",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "what": "waving flag",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "what": "tunnel",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "what": "south tunnel",
+   "x": 15,
+   "y": 21,
+   "name": "tunnel"
+  },
+  {
+   "what": "side tunnel W",
+   "x": 4,
+   "y": 11,
+   "name": "side-tunnel"
+  },
+  {
+   "what": "centre circle",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "what": "line across, its W end",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "what": "line across, its E end",
+   "x": 22,
+   "y": 14
+  },
+  {
+   "what": "trainer box",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "what": "trainer box",
+   "x": 15,
+   "y": 17
+  },
+  {"what": "brazier", "x": 9, "y": 7},
+  {"what": "brazier", "x": 23, "y": 7},
+  {"what": "brazier", "x": 9, "y": 18},
+  {"what": "brazier", "x": 23, "y": 18}
+ ],
+ "marks": {
+  "ceremony": [
+   16,
+   16
+  ],
+  "kabu": [
+   16,
+   9
+  ],
+  "chairman-rose": [
+   16,
+   12
+  ],
+  "giant-centiskorch": [
+   16,
+   11
+  ],
+  "torch-nw": [
+   9,
+   8
+  ],
+  "torch-ne": [
+   23,
+   8
+  ],
+  "torch-sw": [
+   9,
+   19
+  ],
+  "torch-se": [
+   23,
+   19
+  ],
+  "ceremony-leader-1": [
+   13,
+   10
+  ],
+  "ceremony-leader-2": [
+   14,
+   10
+  ],
+  "ceremony-leader-3": [
+   15,
+   10
+  ],
+  "ceremony-leader-4": [
+   16,
+   10
+  ],
+  "ceremony-leader-5": [
+   17,
+   10
+  ],
+  "ceremony-leader-6": [
+   18,
+   10
+  ],
+  "ceremony-leader-7": [
+   19,
+   10
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+"set": "gTileset_GalarStadiumHammerlocke",
+"game": "emerald",
+"notes": "GalarStadiumHammerlocke: lobby and changing room of a gym town's stadium (HAMMERLOCKE: dragon blue and gold). Primary Building: sheet [\"hoenn\",\"GalarStadiumHammerlocke\",\"Building\"]. All sets of this name have the same letters, stamps and numbers; only colours and the sign differ.\nL wall, three rows; . floor slabs; c carpet in the leader's colour, 2 wide or more. 'round desk' 6x4: whoever works there stands at (2,2) or (3,2), free squares inside it, and is seen from the waist up; the player speaks to them over the near side from (2,4) or (3,4). Doors 3x3 at y 0, the way through is (1,2).",
+"primary": "gTileset_Building",
+"letters": {
+  "L": {"name": "the lobby's wall, 3 rows", "solid": true, "edges": true, "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  ".": {"name": "floor slabs", "edges": true, "joins": "c", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}},
+  "c": {"name": "carpet", "blob": [517, 518, 519, 520, 521, 522, 523, 524, 525], "thin": {"h": [526, 527, 528], "v": [529, 530, 531], "one": 532}, "joins": ""}
+},
+"things": {
+  "mat": {"ids": [[533, 534]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "wide mat": {"ids": [[533, 535, 534]], "solid": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]], "elevation": [[0, 0, 0]]},
+  "round desk": {"ids": [[536, 537, 538, 539, 540, 541], [542, 543, 544, 545, 546, 547], [548, 549, 560, 561, 552, 553], [554, 555, 556, 557, 558, 559]], "solid": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 0, 0, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "door to the changing rooms": {"ids": [[562, 563, 564], [565, 566, 567], [568, 569, 570]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "door to the pitch": {"ids": [[571, 572, 573], [574, 575, 576], [577, 578, 579]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "banner": {"ids": [[580, 581], [582, 583], [584, 585]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "banner in the second colour": {"ids": [[586, 587], [588, 589], [590, 591]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "standing banner": {"ids": [[592], [593], [594]], "solid": [[0], [1], [1]], "over": [[1], [0], [0]]},
+  "poster": {"ids": [[595, 596], [597, 598]], "solid": [[1, 1], [1, 1]]},
+  "poster with the sign": {"ids": [[599, 600], [601, 602]], "solid": [[1, 1], [1, 1]]},
+  "screen on the wall": {"ids": [[603, 604, 605, 606], [607, 608, 609, 610]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]]},
+  "bench": {"ids": [[611, 612, 613], [614, 615, 616]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "plant": {"ids": [[617], [618]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "drinks machine": {"ids": [[619, 620], [621, 622], [623, 624]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "lockers": {"ids": [[625, 625], [626, 626], [627, 627]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "open locker": {"ids": [[625, 628], [626, 629], [627, 630]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "shirt 1": {"ids": [[631, 632], [633, 634]], "solid": [[1, 1], [1, 1]]},
+  "shirt 2": {"ids": [[635, 636], [637, 638]], "solid": [[1, 1], [1, 1]]},
+  "shirt 3": {"ids": [[639, 640], [641, 642]], "solid": [[1, 1], [1, 1]]},
+  "low bench": {"ids": [[643, 644, 645], [646, 647, 648]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "mirror": {"ids": [[649, 650], [651, 652]], "solid": [[1, 1], [1, 1]]}
+}
+}

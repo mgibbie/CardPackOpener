@@ -1,0 +1,199 @@
+{
+ "name": "GalarRoomStadiumLobbyGalarStadiumMotostoke",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumMotostoke",
+  "Building"
+ ],
+ "about": "MOTOSTOKE STADIUM, the lobby: a fire-red carpet forks at the round desk and runs to both doors, each between two sponsors' banners; the BALL GUY has a rug of his own on the right",
+ "plan": [
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "..........................",
+  ".....ccc..........ccc.....",
+  ".....ccc..........ccc.....",
+  ".....ccc..........ccc.....",
+  ".....ccc..........ccc.ccc.",
+  ".....ccc..........ccc.ccc.",
+  ".....cccc........cccc.ccc.",
+  ".....cccccccccccccccc.....",
+  "......cccccccccccccc......",
+  ".......cccccccccccc.......",
+  "..........cccccc..........",
+  "..........cccccc..........",
+  ".........................."
+ ],
+ "stamps": [
+  {
+   "what": "drinks machine",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "banner",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "door to the changing rooms",
+   "x": 5,
+   "y": 0,
+   "name": "changing-door"
+  },
+  {
+   "what": "banner in the second colour",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "screen on the wall",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "banner in the second colour",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "door to the pitch",
+   "x": 18,
+   "y": 0,
+   "name": "pitch-door"
+  },
+  {
+   "what": "banner",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "poster with the sign",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "what": "round desk",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "standing banner",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "standing banner",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "standing banner",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "what": "standing banner",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "what": "bench",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "bench",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "what": "bench",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "what": "bench",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "what": "plant",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "what": "plant",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "what": "plant",
+   "x": 25,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 22,
+   "y": 5
+  },
+  {
+   "what": "mat",
+   "x": 12,
+   "y": 15,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {"x": 12, "y": 7, "who": "SINNOH_RECEPTIONIST", "faces": "down"},
+  {
+   "x": 3,
+   "y": 8,
+   "who": "MAN_3",
+   "faces": "up"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "who": "BOY_1",
+   "faces": "up"
+  },
+  {
+   "x": 22,
+   "y": 10,
+   "who": "LITTLE_GIRL",
+   "faces": "up"
+  },
+  {
+   "x": 7,
+   "y": 12,
+   "who": "OLD_WOMAN",
+   "faces": "right"
+  }
+ ],
+ "marks": {
+  "choke-mine2": [
+   6,
+   3
+  ],
+  "choke-giant2": [
+   19,
+   3
+  ],
+  "ball-guy": [
+   23,
+   8
+  ]
+ }
+}

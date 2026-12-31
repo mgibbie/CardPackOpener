@@ -1,0 +1,183 @@
+{
+ "name": "GalarRoute5_Viaduct",
+ "about": "ROUTE 5, the viaduct: a stone bridge on tall arches over half the Wild Area, its woods like moss and its lake like a puddle far below; behind it three flights of steps go down to long grass and to the great arch before HULBURY",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "GalarViaduct"
+ ],
+ "plan": [
+  "TTTTuuuuuuuuuuuuuuuuuuuuuuuuuUUUUuu..TT.....TTTTTTTTTT",
+  "TTTTuuUUUUUUuuuuuuuuYYYYuuuuuUUUUuu..TT.....TTTTTTTTTT",
+  "TT..uuUUUUUUUUUuuuuYYYYYYYuuuuuuuuu...f......TTTT...TT",
+  "TT..uuuuUUUUUUUuuuYYYYYYYYuuuuuuuu..,,.......TTTTff.TT",
+  "TT..uuuuUUUUUUuuuYYYYYYYYYuuuuuuuu..,,,.......TT..TTTT",
+  "TT..uuuuuuuuuuuuYYYYYuuuuuuuuuuuuu..,,,,......TT..TTTT",
+  "TT..uuuuuuuuuuYYYYYYuuuuuuuuuuuuuu..,,,,....TT..,,,,TT",
+  "TT..uuuuuuuuYYYYYYuuuuuuUUUUUUuuuuu.,,,.....TT.,,,,,TT",
+  "TT..uuuuuuuYYYYYuuuuuuUUUUUUUUUUuuu.,,.......,,,,,,,TT",
+  "TT..uuuuuuuYYYYuuuuuuuUUUUUUUUUUuuu.ff......f,,,,,,.TT",
+  "....uuuuuuuuuuuuuuuuuuuuUUUUUUUuuuu.........f.,,,,ffTT",
+  "....uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu................fTT",
+  "#########################################...TT.ccccccc",
+  "#########################################...TTcccccccc",
+  "#########################################.....cccccccc",
+  "#########################################.....cc..====",
+  "....uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.####.....cc...ff.",
+  "....uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..SSS.....cc..TTTT",
+  "....uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..###.....cc..TTTT",
+  "....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..SSS.....cc....TT",
+  "TT..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..###.....cc...fTT",
+  "TT..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..SSS....cccc..fTT",
+  "TT..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..dddddd.cccc.,,TT",
+  "TT..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCffdddddddddddd,,TT",
+  "TTTTuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuTT..ddddddd,,,,,TT",
+  "TTTTuuUUUUUuuuuuuYYYYYuuuuUUUUUuuuuuTT.ff..ff.......TT",
+  "TTTTuuUUUUUUUUuuuYYYYYYuuUUUUUUUUuuuTTTTTTTTTTTTTTTTTT",
+  "TTTTuuUUUUUUUUuuuuYYYYYYYUUUUUUUUuuuTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "far fields", "x": 29, "y": 3},
+  {"what": "battlements", "x": 4, "y": 11},
+  {"what": "battlements", "x": 6, "y": 11},
+  {"what": "battlements", "x": 8, "y": 11},
+  {"what": "battlements", "x": 10, "y": 11},
+  {"what": "battlements", "x": 12, "y": 11},
+  {"what": "battlements", "x": 14, "y": 11},
+  {"what": "battlements", "x": 16, "y": 11},
+  {"what": "battlements", "x": 18, "y": 11},
+  {"what": "battlements", "x": 20, "y": 11},
+  {"what": "battlements", "x": 22, "y": 11},
+  {"what": "battlements", "x": 24, "y": 11},
+  {"what": "battlements", "x": 26, "y": 11},
+  {"what": "battlements", "x": 28, "y": 11},
+  {"what": "battlements", "x": 30, "y": 11},
+  {"what": "battlements", "x": 32, "y": 11},
+  {"what": "battlements", "x": 34, "y": 11},
+  {"what": "viaduct bay over the drop", "x": 4, "y": 16},
+  {"what": "viaduct bay over the drop", "x": 12, "y": 16},
+  {"what": "viaduct bay over the drop", "x": 20, "y": 16},
+  {"what": "viaduct bay over the drop", "x": 28, "y": 16},
+  {"what": "gatehouse", "x": 44, "y": 14},
+  {"what": "round bush", "x": 50, "y": 19},
+  {"what": "signpost", "x": 50, "y": 20},
+  {"what": "round bush", "x": 44, "y": 21},
+  {"what": "round bush", "x": 38, "y": 24},
+  {"what": "round bush", "x": 40, "y": 10},
+  {"what": "round bush", "x": 53, "y": 16},
+  {"what": "feet of the first bay", "x": 4, "y": 19},
+  {"what": "feet of the bay", "x": 12, "y": 19},
+  {"what": "feet of the bay", "x": 20, "y": 19},
+  {"what": "feet of the last bay", "x": 28, "y": 19}
+ ],
+ "exits": [
+  {"side": "left", "from": 12, "to": 15},
+  {"side": "right", "from": 12, "to": 14}
+ ],
+ "signs": [
+  {"x": 50, "y": 21, "name": "signpost"},
+  {"x": 38, "y": 11, "board": "sign", "name": "bridge-sign"}
+ ],
+ "people": [
+  {"x": 14, "y": 12, "who": "OLD_MAN_1", "faces": "up"},
+  {"x": 49, "y": 13, "who": "MAN_3", "faces": "left"},
+  {"x": 37, "y": 8, "who": "GIRL_1", "faces": "left"}
+ ],
+ "trainers": [
+  {"x": 21, "y": 13, "who": "BOY_1", "faces": "left", "sees": 4},
+  {"x": 41, "y": 24, "who": "BREEDER_F", "faces": "right", "sees": 4},
+  {"x": 47, "y": 24, "who": "WOMAN_5", "faces": "up", "sees": 3}
+ ],
+ "marks": {
+  "hop": [20, 13],
+  "feather-1": [9, 14],
+  "feather-2": [25, 15],
+  "feather-3": [31, 12],
+  "item-genius-feather": [17, 14],
+  "item-absorb-bulb": [51, 24],
+  "item-x-sp-atk": [42, 24]
+ },
+ "areas": {
+  "choke-milo-arch": [53, 12, 53, 14]
+ },
+ "shelves": [
+  {
+   "points": [
+    [0, 0],
+    [41, 0],
+    [41, 3],
+    [43, 3],
+    [43, 21],
+    [35, 21],
+    [35, 18],
+    [0, 18]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [40, 0],
+    [40, 5],
+    [42, 5],
+    [42, 19],
+    [36, 19],
+    [36, 17],
+    [0, 17]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [39, 0],
+    [39, 7],
+    [41, 7],
+    [41, 17],
+    [37, 17],
+    [37, 16],
+    [0, 16]
+   ],
+   "narrow": true
+  }
+ ],
+ "things": {
+  "feet of the bay": {
+   "ids": [[722, 729, 783, 784, 672, 672, 785, 786], [734, 734, 787, 672, 672, 672, 672, 788], [737, 738, 789, 672, 672, 672, 672, 790], [791, 792, 793, 672, 672, 672, 672, 794], [795, 796, 797, 672, 672, 672, 672, 798], [672, 672, 672, 672, 672, 672, 672, 672]],
+   "solid": [
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1]
+   ],
+   "on": "u"
+  },
+  "feet of the first bay": {
+   "ids": [[722, 729, 783, 784, 672, 672, 785, 786], [734, 734, 787, 672, 672, 672, 672, 788], [737, 738, 789, 672, 672, 672, 672, 790], [671, 792, 793, 672, 672, 672, 672, 794], [671, 796, 797, 672, 672, 672, 672, 798], [671, 672, 672, 672, 672, 672, 672, 672]],
+   "solid": [
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1]
+   ],
+   "on": "u"
+  },
+  "feet of the last bay": {
+   "ids": [[722, 729, 783, 784, 672, 672, 785, 786], [734, 734, 787, 672, 672, 672, 672, 788], [737, 738, 789, 672, 672, 672, 672, 790], [791, 792, 793, 672, 672, 672, 672, 673], [795, 796, 797, 672, 672, 672, 672, 673], [672, 672, 672, 672, 672, 672, 672, 673]],
+   "solid": [
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1]
+   ],
+   "on": "u"
+  }
+ },
+ "like": "Route119"
+}

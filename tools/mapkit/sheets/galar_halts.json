@@ -1,0 +1,29 @@
+{
+"set": "gTileset_GalarHalts",
+"game": "emerald",
+"notes": "A room with one platform. The first three rows are wall W; a part of the room has the railway x under it, two rows from the left edge, then one row of platform edge e, then the floor w. train 11x3 from the last wall row; \"end of the line\" at the end of x. The corners make the hall round.",
+"primary": "gTileset_Building",
+"letters": {
+  "W": {"name": "white plaster over coral tiles, 3 rows", "solid": true, "edges": true, "joins": "", "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  "w": {"name": "light flags", "edges": true, "joins": "e", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}},
+  "x": {"name": "the railway, exactly 2 rows", "solid": true, "edges": true, "blob": [518, 518, 518, 519, 519, 519, 519, 519, 519], "thin": {"h": [519, 519, 519], "v": [518, 519, 519], "one": 519}},
+  "e": {"name": "the platform's edge, 1 row, right under the railway", "fill": [517], "joins": "w"}
+},
+"things": {
+  "train": {"ids": [[520, 521, 521, 522, 523, 524, 525, 521, 526, 527, 528], [529, 530, 530, 531, 532, 533, 534, 530, 535, 536, 537], [538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1]], "doors": [[4, 2], [5, 2]], "note": "its first row on the last of the wall, its last on the second row of the railway; the two doors are walked into from the platform"},
+  "end of the line": {"ids": [[549, 550], [551, 552]], "solid": [[1, 1], [1, 1]]},
+  "bench": {"ids": [[553, 554, 555], [556, 557, 558]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "bags": {"ids": [[559, 560], [561, 562]], "solid": [[1, 1], [1, 1]]},
+  "mat": {"ids": [[563, 564]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "round end of the wall, left": {"ids": [[565, 566, 567, 568], [569, 570, 571, 571], [572, 573, 573, 573]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]},
+  "round corner, left": {"ids": [[574, 575, 575, 575], [576, 577, 575, 575], [578, 579, 580, 575], [581, 582, 583, 584]], "solid": [[1, 0, 0, 0], [1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 1]]},
+  "round end of the wall, right": {"ids": [[585, 586, 587, 588], [571, 571, 589, 590], [591, 591, 591, 592]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]},
+  "round corner, right": {"ids": [[593, 593, 593, 594], [593, 593, 595, 596], [593, 597, 598, 599], [600, 601, 602, 581]], "solid": [[0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 1, 1], [1, 1, 1, 1]]},
+  "poster of an island": {"ids": [[603, 604], [605, 606]], "solid": [[1, 1], [1, 1]]},
+  "wide window": {"ids": [[607, 608, 609, 610, 611, 612, 613, 614, 615], [616, 617, 618, 619, 620, 621, 622, 623, 624], [625, 626, 627, 628, 627, 629, 630, 631, 632]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1]]},
+  "ring with a palm": {"ids": [[null, 633, 634, 635, 636, 637, 638, null], [639, 640, 641, 642, 643, 644, 645, 646], [647, 648, 649, 650, 651, 652, 653, 654], [655, 656, 657, 658, 659, 660, 661, 662], [663, 664, 665, 666, 667, 668, 669, 670], [null, 671, 672, 673, 674, 675, 676, null]], "solid": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 1, 1, 1, 0, 0], [0, 0, 1, 1, 1, 1, 0, 0], [0, 0, 1, 1, 1, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "note": "the ring is walked on; the tub stands in its middle"},
+  "rack of island clothes": {"ids": [[677, 678, 679, 680, 681, 682], [683, 684, 685, 686, 687, 688], [689, 690, 691, 692, 693, 694]], "solid": [[0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]], "over": [[1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]},
+  "mirror": {"ids": [[695, 696], [697, 698], [699, 700]], "solid": [[0, 0], [1, 1], [1, 1]], "over": [[1, 1], [0, 0], [0, 0]]},
+  "surfboards": {"ids": [[701, 702, 703], [704, 705, 706], [707, 708, 709]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]}
+}
+}

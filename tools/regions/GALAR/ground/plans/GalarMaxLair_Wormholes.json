@@ -1,0 +1,47 @@
+{
+ "name": "GalarMaxLair_Wormholes",
+ "about": "a dark hall behind the last door, where the air is torn open along both walls",
+ "kind": "cave",
+ "sheet": ["hoenn", "GalarLairden"],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCC.....CCCCCCCCCCCC",
+  "CCCCC.........CCCCCCCCCCCC",
+  "CCCCC..............CCCCCCC",
+  "CCCCC..............CCCCCCC",
+  "CC....................CCCC",
+  "CC....................CCCC",
+  "CC....................CCCC",
+  "CC......................CC",
+  "CCCCCC..................CC",
+  "CCCCCC..................CC",
+  "CCCCCC..................CC",
+  "CCC.....................CC",
+  "CCC...................CCCC",
+  "CCC..................CCCCC",
+  "CCC..................CCCCC",
+  "CCCCCCCCC.....CCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "great tear", "x": 9, "y": 2, "name": "tear-of-light"},
+  {"what": "tear, blue", "x": 5, "y": 4, "name": "tear-1"},
+  {"what": "tear, gold", "x": 2, "y": 6, "name": "tear-2"},
+  {"what": "tear, pink", "x": 6, "y": 9, "name": "tear-3"},
+  {"what": "tear, blue", "x": 4, "y": 13, "name": "tear-4"},
+  {"what": "tear, gold", "x": 16, "y": 4, "name": "tear-5"},
+  {"what": "tear, pink", "x": 19, "y": 6, "name": "tear-6"},
+  {"what": "tear, gold", "x": 21, "y": 10, "name": "tear-7"},
+  {"what": "tear, pink", "x": 18, "y": 13, "name": "tear-8"},
+  {"what": "tall rock", "x": 8, "y": 15},
+  {"what": "tall rock", "x": 16, "y": 14},
+  {"what": "tall rock", "x": 18, "y": 10},
+  {"what": "tall rock", "x": 15, "y": 8},
+  {"what": "way out", "door": [11, 17], "name": "lair-door"}
+ ],
+ "reasons": [
+  {"what": "screens with nobody, door, sign or item", "why": "the tears are the marks where the visitors come through"}
+ ]
+}

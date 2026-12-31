@@ -1,0 +1,44 @@
+{
+ "name": "GalarMaxLair_Den",
+ "about": "the great pink den in a round dark hall, its light on the whole floor: four stand round it and jump",
+ "kind": "cave",
+ "sheet": ["hoenn", "GalarLairden"],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCC........CCCCCCCCCCC",
+  "CCCCC............CCCCCCCCC",
+  "CCCCC....llllll.....CCCCCC",
+  "CCC....lllllllll......CCCC",
+  "CCC...llllllllllll....CCCC",
+  "CC...lllllllllllll....CCCC",
+  "CC...llllllllllllll....CCC",
+  "CC...llllllllllllll....CCC",
+  "CC...llllllllllllll.....CC",
+  "CCC..llllllllllllll.....CC",
+  "CCC...lllllllllllll.....CC",
+  "CCC....lllllllllll.....CCC",
+  "CCCCC....llllllll......CCC",
+  "CCCCC.......lll......CCCCC",
+  "CCCCCCCC.............CCCCC",
+  "CCCCCCCCCCCCC......CCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "great den", "x": 7, "y": 4, "name": "great-den"},
+  {"what": "boulder on floor", "x": 18, "y": 5},
+  {"what": "boulder on floor", "x": 3, "y": 12},
+  {"what": "tall rock", "x": 21, "y": 8},
+  {"what": "tall rock", "x": 6, "y": 3},
+  {"what": "tall rock", "x": 2, "y": 8},
+  {"what": "tall rock", "x": 19, "y": 14},
+  {"what": "way out", "door": [16, 17], "name": "gate"}
+ ],
+ "marks": {
+  "four-w": [6, 10],
+  "four-e": [16, 10],
+  "four-sw": [9, 13],
+  "four-se": [14, 13]
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "name": "GalarPostwick_YourHome",
+ "about": "your home: your mother at the stove, two chairs drawn up to the hearth, and a suitcase from another land still standing by the door",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarHomes",
+  "Building"
+ ],
+ "plan": [
+  "SSSSSSSSSSSSS",
+  "SSSSSSSSSSSSS",
+  "sssssssssssss",
+  "sssssrrrrrsss",
+  "sssssrrrrrsss",
+  "sssssrrrrrsss",
+  "sssssrrrrrsss",
+  "sssssssssssss",
+  "sssssssssssss",
+  "sssssssssssss"
+ ],
+ "stamps": [
+  {
+   "what": "kitchen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "window",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "hearth with a kettle",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "clock",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "stairs up",
+   "x": 10,
+   "y": 0,
+   "name": "stairs"
+  },
+  {
+   "what": "low table on red rug",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "chair, faces away on red rug",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "chair, faces away on red rug",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "table",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "chair, faces right",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "chair, faces left",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "pot plant",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "suitcase from far away",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "parcels",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 7,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "marks": {
+  "mother": [
+   2,
+   3
+  ],
+  "hop": [
+   8,
+   8
+  ]
+ },
+ "people": [
+  {
+   "x": 2,
+   "y": 3,
+   "who": "WOMAN_3",
+   "faces": "up"
+  }
+ ]
+}

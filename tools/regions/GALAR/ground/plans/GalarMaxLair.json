@@ -1,0 +1,52 @@
+{
+ "name": "GalarMaxLair",
+ "about": "a research post in a dark cave: steel plates, screens and crates, and pink light behind a barred gate",
+ "kind": "cave",
+ "sheet": ["hoenn", "GalarLair"],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCC..llll...........CCCCCCCCC",
+  "CCCCkkllll.PPPPPPP...CCC..CCCC",
+  "CC..k..llPPPPPPPPPP..CCC..CCCC",
+  "CCkkk..PPPPPPPPPPPP.........CC",
+  "CCk....PPPPPPPPPPPPk........CC",
+  "CC.....PPPPPPPPPPPPk........CC",
+  "CC..........PPPPP..kkkk.....CC",
+  "CC..........PPPPP........CCCCC",
+  "CCCCCCCCCC........CCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "gate to the den", "x": 5, "y": 1, "name": "den-gate"},
+  {"what": "steel inner door", "x": 23, "y": 3, "name": "inner-door"},
+  {"what": "screen wall", "x": 12, "y": 5},
+  {"what": "work light", "x": 10, "y": 5, "name": "lamp-1"},
+  {"what": "counter on plates", "x": 7, "y": 9},
+  {"what": "desk", "x": 17, "y": 8},
+  {"what": "generator", "x": 2, "y": 10},
+  {"what": "steel crate", "x": 26, "y": 8},
+  {"what": "steel crates", "x": 23, "y": 9},
+  {"what": "steel crate", "x": 8, "y": 11},
+  {"what": "stalagmites on floor", "x": 4, "y": 10},
+  {"what": "work light", "x": 19, "y": 5, "name": "lamp-2"},
+  {"what": "way out", "door": [14, 13], "name": "mat"}
+ ],
+ "people": [
+  {"x": 8, "y": 8, "who": "SCIENTIST_1", "faces": "down"},
+  {"x": 16, "y": 9, "who": "SCIENTIST_1", "faces": "right"},
+  {"x": 13, "y": 8, "who": "SINNOH_SCIENTIST_F", "faces": "up"}
+ ],
+ "marks": {
+  "peony": [13, 12],
+  "peonia": [10, 8],
+  "door-scientist": [24, 6]
+ },
+ "areas": {
+  "choke-birds": [24, 7, 25, 7]
+ }
+}

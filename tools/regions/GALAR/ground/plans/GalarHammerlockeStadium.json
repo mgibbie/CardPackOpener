@@ -1,0 +1,238 @@
+{
+ "name": "GalarHammerlockeStadium",
+ "about": "HAMMERLOCKE STADIUM, the lobby: the great hall of the castle itself. A high nave with four dragon pillars, the lift behind an iron gate in the middle of its end wall and red ropes before it; a red carpet comes from the street and parts at the round desk like two wings towards both archways",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarVault",
+  "Building"
+ ],
+ "plan": [
+  "XXXXXXXXWWWWWWWWWWWWWWXXXXXXXX",
+  "XXXXXXXXWWWWWWWWWWWWWWXXXXXXXX",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWW.....=..=.....WWWWWWWW",
+  "WWWWWWWW.....=..=.....WWWWWWWW",
+  "..............................",
+  "..............................",
+  "....ccc................ccc....",
+  "....ccc................ccc....",
+  "....ccccccc........ccccccc....",
+  "....cccccccc......cccccccc....",
+  "...........cc....cc...........",
+  "...........cccccccc...........",
+  "............cccccc............",
+  ".............cccc.............",
+  "XXX..........cccc..........XXX",
+  "XXX..........cccc..........XXX",
+  "XXX..........cccc..........XXX",
+  "XXX..........cccc..........XXX",
+  "XXX........................XXX"
+ ],
+ "stamps": [
+  {
+   "what": "banner",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "torch",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "lift with an iron gate",
+   "x": 13,
+   "y": 0,
+   "name": "lift"
+  },
+  {
+   "what": "torch",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "what": "banner",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "what": "shield and swords",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "archway",
+   "x": 4,
+   "y": 2,
+   "name": "changing-door"
+  },
+  {
+   "what": "archway",
+   "x": 23,
+   "y": 2,
+   "name": "pitch-door"
+  },
+  {
+   "what": "shield and swords",
+   "x": 27,
+   "y": 3
+  },
+  {
+   "what": "round desk",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "dragon pillar",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "dragon pillar",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "what": "dragon pillar",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "what": "dragon pillar",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "what": "armour",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "armour",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "armour",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "what": "armour",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "what": "cup in glass",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plate in glass",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "what": "sword in glass",
+   "x": 28,
+   "y": 8
+  },
+  {
+   "what": "chest of gold",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "what": "armour",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "what": "tall vase",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "what": "sword in glass",
+   "x": 25,
+   "y": 16
+  },
+  {
+   "what": "armour",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "what": "tall vase",
+   "x": 26,
+   "y": 18
+  },
+  {
+   "what": "crown in glass",
+   "x": 28,
+   "y": 12
+  },
+  {
+   "what": "mat",
+   "x": 14,
+   "y": 19,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {
+   "x": 14,
+   "y": 9,
+   "who": "SINNOH_RECEPTIONIST",
+   "faces": "down"
+  },
+  {
+   "x": 6,
+   "y": 17,
+   "who": "EXPERT_M",
+   "faces": "left"
+  },
+  {
+   "x": 2,
+   "y": 12,
+   "who": "BOY_1",
+   "faces": "left"
+  },
+  {
+   "x": 24,
+   "y": 17,
+   "who": "LITTLE_BOY",
+   "faces": "right"
+  }
+ ],
+ "marks": {
+  "desk": [
+   14,
+   11
+  ],
+  "vault-guide": [
+   19,
+   11
+  ],
+  "ball-guy": [
+   26,
+   14
+  ]
+ },
+ "areas": {
+  "choke-giant6": [
+   24,
+   5,
+   24,
+   5
+  ],
+  "choke-swords": [
+   14,
+   4,
+   15,
+   4
+  ]
+ },
+ "exits": []
+}

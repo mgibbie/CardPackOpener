@@ -1,0 +1,454 @@
+{
+ "name": "GalarMotostokeOutskirts",
+ "about": "MOTOSTOKE OUTSKIRTS: a strip of turf on the brink between the mine's rock and the city's brick wall. A beck falls from the rock into a pool, runs along under the cliff and fills a tarn at the edge; one goes round it by a small footbridge. A rope between posts keeps one from the brink, and the Wild Area lies far below the whole way",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "GalarOutskirts"
+ ],
+ "like": "Route113",
+ "fray": true,
+ "shelves": [
+  {
+   "points": [
+    [
+     17,
+     0
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     24,
+     3
+    ],
+    [
+     23,
+     3
+    ],
+    [
+     23,
+     5
+    ],
+    [
+     17,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     17,
+     0
+    ],
+    [
+     23,
+     0
+    ],
+    [
+     23,
+     2
+    ],
+    [
+     22,
+     2
+    ],
+    [
+     22,
+     4
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     17,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     1
+    ],
+    [
+     21,
+     1
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     17,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     27,
+     0
+    ],
+    [
+     47,
+     0
+    ],
+    [
+     47,
+     13
+    ],
+    [
+     46,
+     13
+    ],
+    [
+     46,
+     7
+    ],
+    [
+     36,
+     7
+    ],
+    [
+     36,
+     5
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     33,
+     3
+    ],
+    [
+     27,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     28,
+     0
+    ],
+    [
+     47,
+     0
+    ],
+    [
+     47,
+     11
+    ],
+    [
+     47,
+     11
+    ],
+    [
+     47,
+     6
+    ],
+    [
+     37,
+     6
+    ],
+    [
+     37,
+     4
+    ],
+    [
+     34,
+     4
+    ],
+    [
+     34,
+     2
+    ],
+    [
+     28,
+     2
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     35,
+     0
+    ],
+    [
+     47,
+     0
+    ],
+    [
+     47,
+     5
+    ],
+    [
+     39,
+     5
+    ],
+    [
+     39,
+     3
+    ],
+    [
+     35,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     38,
+     0
+    ],
+    [
+     47,
+     0
+    ],
+    [
+     47,
+     3
+    ],
+    [
+     41,
+     3
+    ],
+    [
+     41,
+     1
+    ],
+    [
+     38,
+     1
+    ]
+   ],
+   "narrow": true
+  }
+ ],
+ "plan": [
+  "TTTTTTTTTTTT..bbb..pp....TT.....................",
+  "TTTTTTTTTTTT..bbb..pp....TT.....................",
+  "..............bbb..pp....TT.....................",
+  "bbbbbbbbbbbbbbbbb........TT.....................",
+  "bbbbbbbbbbbbbbbbb..........ddddd................",
+  "BBBBBBBBBBBBBBBBB.........ddddddddd.............",
+  "BBBBBBBBBBBBBBBBB.ppppp..ddddddddddd............",
+  "BBBBBBBBBBBBBBBBB.pppppppdSSSd..dddddddddddddd..",
+  "BBBBBBBBBBBBBBBBB.ppppppppSSSppppp.ddddddddddd..",
+  "frrrrrrrrrrrrrrrrr,,ppppppSSSppppppp...dddddd...",
+  "rrrrrrrrrrrrrrrrrddd,,,dddSSSddpppppp..ddddd,,..",
+  "rrrrrrrrrrrrrrrrrdddddddddddddd.pppppp..dddd,,..",
+  "ffrrrrrrrrrrrrrrddddddd,,,dddd..pppppp...dd,,,..",
+  ".ffrrrrrrrrrrr....,,,,,,,,,,....ppppp.....,,,,..",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "................................................",
+  "................................................",
+  "................................................",
+  "................................................",
+  "................................................"
+ ],
+ "stamps": [
+  {
+   "what": "town gate, a way in",
+   "x": 3,
+   "y": 2,
+   "name": "motostoke-gate"
+  },
+  {
+   "what": "mine mouth",
+   "x": 40,
+   "y": 4,
+   "name": "mine-mouth"
+  },
+  {
+   "what": "beck falls",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "what": "street lamp on brick",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "what": "street lamp on brick",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "notice board on brick",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "what": "signpost",
+   "x": 38,
+   "y": 8
+  },
+  {
+   "what": "boulder",
+   "x": 38,
+   "y": 11
+  },
+  {
+   "what": "boulder",
+   "x": 24,
+   "y": 5
+  },
+  {
+   "what": "boulder",
+   "x": 30,
+   "y": 13
+  },
+  {
+   "what": "round bush",
+   "x": 31,
+   "y": 13
+  },
+  {
+   "what": "round bush",
+   "x": 38,
+   "y": 13
+  },
+  {
+   "what": "round bush",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "what": "round bush",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "what": "boulder",
+   "x": 46,
+   "y": 13
+  },
+  {"what": "the long view", "x": 0, "y": 15},
+  {"what": "the long view, woods", "x": 8, "y": 15},
+  {"what": "the long view", "x": 16, "y": 15},
+  {"what": "the long view, woods", "x": 24, "y": 15},
+  {"what": "the long view", "x": 32, "y": 15},
+  {"what": "the long view, woods", "x": 40, "y": 15}
+ ],
+ "items": [
+  {
+   "x": 39,
+   "y": 8,
+   "item": "AMULET_COIN"
+  },
+  {
+   "x": 40,
+   "y": 12,
+   "item": "GREAT_BALL"
+  },
+  {
+   "x": 41,
+   "y": 13,
+   "item": "GREAT_BALL"
+  },
+  {
+   "x": 42,
+   "y": 12,
+   "item": "GREAT_BALL"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 38,
+   "y": 12,
+   "item": "PP_UP"
+  }
+ ],
+ "signs": [
+  {
+   "x": 38,
+   "y": 9,
+   "name": "mine-sign"
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "name": "brink-board"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 32,
+   "y": 5,
+   "who": "SINNOH_LADY",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 18,
+   "y": 11,
+   "who": "SINNOH_POLICEMAN",
+   "faces": "left",
+   "sees": 3
+  }
+ ],
+ "marks": {
+  "noctowl-1": [
+   25,
+   4
+  ],
+  "sudowoodo-1": [
+   30,
+   7
+  ],
+  "koffing-1": [
+   23,
+   13
+  ],
+  "hatenna-1": [
+   21,
+   10
+  ],
+  "sawk-1": [
+   36,
+   8
+  ],
+  "throh-1": [
+   43,
+   9
+  ],
+  "salandit-1": [
+   45,
+   8
+  ],
+  "item-health-feather": [
+   28,
+   7
+  ],
+  "item-genius-feather": [
+   28,
+   8
+  ],
+  "item-clever-feather": [
+   28,
+   9
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_HAMMERLOCKE_STADIUM","spots":{"desk":[14,11],"vault-guide":[19,11],"ball-guy":[26,14]},"doors":{"lift":{"at":[[14,2]],"from":"up"},"changing-door":{"at":[[5,4]],"from":"up"},"pitch-door":{"at":[[24,4]],"from":"up"},"mat":{"at":[[14,19],[15,19]],"from":"down"}},"areas":{"choke-giant6":[24,5,24,5],"choke-swords":[14,4,15,4]},"edges":{}}

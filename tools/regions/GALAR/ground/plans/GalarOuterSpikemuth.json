@@ -1,0 +1,858 @@
+{
+ "name": "GalarOuterSpikemuth",
+ "items": [
+  {
+   "x": 2,
+   "y": 9,
+   "item": "SCOPE_LENS"
+  }
+ ],
+ "signs": [
+  {
+   "x": 12,
+   "y": 21,
+   "name": "signpost"
+  }
+ ],
+ "people": [
+  {
+   "x": 8,
+   "y": 19,
+   "who": "LASS",
+   "faces": "down"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 26,
+   "y": 14,
+   "who": "ROCKER",
+   "faces": "up",
+   "sees": 4
+  },
+  {
+   "x": 17,
+   "y": 22,
+   "who": "BEAUTY",
+   "faces": "right",
+   "sees": 4
+  }
+ ],
+ "hidden": [
+  {
+   "x": 3,
+   "y": 20,
+   "item": "GUARD_SPEC"
+  },
+  {
+   "x": 3,
+   "y": 21,
+   "item": "GUARD_SPEC"
+  },
+  {
+   "x": 2,
+   "y": 22,
+   "item": "GUARD_SPEC"
+  },
+  {
+   "x": 28,
+   "y": 21,
+   "item": "DIRE_HIT"
+  },
+  {
+   "x": 28,
+   "y": 23,
+   "item": "DIRE_HIT"
+  },
+  {
+   "x": 29,
+   "y": 23,
+   "item": "DIRE_HIT"
+  }
+ ],
+ "marks": {
+  "marnie": [
+   8,
+   19
+  ],
+  "berry-tree": [
+   30,
+   13
+  ],
+  "clobbopus-1": [
+   20,
+   8
+  ],
+  "jellicent-1": [
+   12,
+   3
+  ]
+ },
+ "about": "OUTER SPIKEMUTH: muddy green ground behind the shut-up town; the lane from the beach winds round the end of the arcade to its back, a fence of scrap metal with one loose sheet, a crooked signpost before it",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "GalarOuterspike"
+ ],
+ "moves": [
+  "surf"
+ ],
+ "stamps": [
+  {
+   "what": "loose sheet",
+   "door": [
+    5,
+    18
+   ],
+   "name": "hidden-way"
+  },
+  {
+   "what": "crooked signpost",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "what": "crates",
+   "x": 1,
+   "y": 20
+  },
+  {
+   "what": "crate",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "what": "bags",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "what": "crates",
+   "x": 29,
+   "y": 21
+  },
+  {
+   "what": "crate",
+   "x": 28,
+   "y": 22
+  },
+  {
+   "what": "berry tree",
+   "x": 29,
+   "y": 10
+  }
+ ],
+ "exits": [
+  {
+   "side": "up",
+   "from": 8,
+   "to": 17
+  }
+ ],
+ "like": "Route113",
+ "fray": true,
+ "plan": [
+  "CCCCCCCCppppppppppCCCCCCCCCCCCCCCC",
+  "mmmmmmmmppppppppppmmmmmmmmmmmmmmmm",
+  "mmmmmmmmpppppppppppmmmmmmmmmmmmmmm",
+  "mmmmmmmmppppppppppppsmmmmmmmmmmmmm",
+  "mmmmmmmssppppppppppppssmmmmmmmmmmm",
+  "mmmmmm.sspppppppppppppssmmmmmmmmmm",
+  "mmmmm...sspppppppppppss....mmmmmmm",
+  "mmmmFFF..sssppppppppss...TT.mmmmmm",
+  "......F...ssssppppsss....TT..mmmmm",
+  ".,,,..F..fffssssssddddd....TT..mmm",
+  ".,,,,...fffff.ssss.dddddd..TT..mmm",
+  "..,,..F.fff.........mmmdddd....mmm",
+  "bbbbbbb........bbbbbmmmm.ddd...mmm",
+  "bbbbbbbbbbbbbbbbbbbbmmmm.dddd,,mmm",
+  "bbbbbbbbbbbbbbbbbbbbmmmm..ddd,,mmm",
+  "bbbbbbbbbbbbbbbbbbbbmmmm..ddd,,mmm",
+  "AAAAAAAAAAAAAAAAAAAAmmmm.dddd..mmm",
+  "BBBBBBBBBBBBBBBBBBBBmmmm.ddd.TT.mm",
+  "ZZZZZZZZZZZZZZZZZZZZmmm.dddd.TT.mm",
+  "....dddd...............ddddd....mm",
+  "....ddddd...........ddddddd.....mm",
+  ".....dddddd....ddddddddddd,.......",
+  ".....dddddddddddddddddd,,,,,......",
+  "......dddddddddddd.,,,,,,,,,......",
+  "TTTT,dddddd.ffff..TT,,,,,,,TT..TT.",
+  "TTTT.........ffff.TT.,,,...TT..TT.",
+  "TTTTTT..TTTTTT..TTTT.....TTTTTTTT.",
+  "TTTTTT..TTTTTT..TTTT.....TTTTTTTT.",
+  ".TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTT",
+  ".TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     20,
+     11
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     22,
+     18
+    ],
+    [
+     22,
+     17
+    ],
+    [
+     23,
+     17
+    ],
+    [
+     23,
+     12
+    ],
+    [
+     22,
+     12
+    ],
+    [
+     22,
+     11
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     18,
+     0
+    ],
+    [
+     18,
+     1
+    ],
+    [
+     19,
+     1
+    ],
+    [
+     19,
+     2
+    ],
+    [
+     21,
+     2
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     23,
+     3
+    ],
+    [
+     23,
+     4
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     24,
+     5
+    ],
+    [
+     27,
+     5
+    ],
+    [
+     27,
+     6
+    ],
+    [
+     28,
+     6
+    ],
+    [
+     28,
+     7
+    ],
+    [
+     29,
+     7
+    ],
+    [
+     29,
+     8
+    ],
+    [
+     31,
+     8
+    ],
+    [
+     31,
+     16
+    ],
+    [
+     32,
+     16
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     33,
+     20
+    ],
+    [
+     33,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     20,
+     11
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     22,
+     17
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     23,
+     16
+    ],
+    [
+     23,
+     12
+    ],
+    [
+     22,
+     12
+    ],
+    [
+     22,
+     11
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     18,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     18,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     19,
+     1
+    ],
+    [
+     33,
+     1
+    ],
+    [
+     33,
+     1
+    ],
+    [
+     19,
+     1
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     21,
+     2
+    ],
+    [
+     33,
+     2
+    ],
+    [
+     33,
+     2
+    ],
+    [
+     21,
+     2
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     23,
+     3
+    ],
+    [
+     33,
+     3
+    ],
+    [
+     33,
+     3
+    ],
+    [
+     23,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     24,
+     4
+    ],
+    [
+     33,
+     4
+    ],
+    [
+     33,
+     4
+    ],
+    [
+     24,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     27,
+     5
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     27,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     28,
+     6
+    ],
+    [
+     33,
+     6
+    ],
+    [
+     33,
+     6
+    ],
+    [
+     28,
+     6
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     29,
+     7
+    ],
+    [
+     33,
+     7
+    ],
+    [
+     33,
+     7
+    ],
+    [
+     29,
+     7
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     31,
+     8
+    ],
+    [
+     31,
+     15
+    ],
+    [
+     32,
+     15
+    ],
+    [
+     32,
+     19
+    ],
+    [
+     33,
+     19
+    ],
+    [
+     33,
+     8
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     1
+    ],
+    [
+     25,
+     1
+    ],
+    [
+     25,
+     3
+    ],
+    [
+     28,
+     3
+    ],
+    [
+     28,
+     5
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     33,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     20,
+     11
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     22,
+     14
+    ],
+    [
+     22,
+     11
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     22,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     22,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     25,
+     1
+    ],
+    [
+     25,
+     2
+    ],
+    [
+     33,
+     2
+    ],
+    [
+     33,
+     1
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     28,
+     3
+    ],
+    [
+     28,
+     4
+    ],
+    [
+     33,
+     4
+    ],
+    [
+     33,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     20,
+     11
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     22,
+     13
+    ],
+    [
+     22,
+     11
+    ]
+   ],
+   "narrow": true
+  }
+ ]
+}

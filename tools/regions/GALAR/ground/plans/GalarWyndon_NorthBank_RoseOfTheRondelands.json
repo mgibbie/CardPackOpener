@@ -1,0 +1,212 @@
+{
+ "name": "GalarWyndon_NorthBank_RoseOfTheRondelands",
+ "about": "The hall of the ROSE OF THE RONDELANDS: a cross of rose carpet that turns up to the stairs, a mountain of roses where the ways meet, the long front desk under its board of keys and tea tables in both corners",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarRondelands",
+  "Building"
+ ],
+ "plan": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmppppppppmmmppppppm",
+  "mmmmmmmmmmppppppppmmmppppppm",
+  "mmmmmmmmmmppppppppmmmppppppm",
+  "mppppppppppppppppppppppppppm",
+  "mppppppppppppppppppppppppppm",
+  "mppppppppppppppppppppppppppm",
+  "mppppppppppppppppppppppppppm",
+  "mmmmmmmmmmppppppppmmmmmmmmmm",
+  "mpppppppmmppppppppmmmmmmmmmm",
+  "mpppppppmmppppppppmmmmmmmmmm",
+  "mpppppppmmppppppppmmmmmmmmmm",
+  "mpppppppmmppppppppmmmmmmmmmm",
+  "mpppppppmmppppppppmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+ ],
+ "stamps": [
+  {
+   "what": "painted rose",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "board of keys, rose",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "window, rose",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "window, rose",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "what": "stairs to the rooms, rose",
+   "x": 22,
+   "y": 0,
+   "name": "rooms-door"
+  },
+  {
+   "what": "white pillar",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "white pillar",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "white pillar",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "what": "white pillar",
+   "x": 27,
+   "y": 1
+  },
+  {
+   "what": "front desk, rose",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "mountain of roses",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "what": "rose in the carpet",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "what": "vase of roses",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "what": "vase of roses",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "what": "sofa, rose on rose carpet",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "what": "low table on rose carpet",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "what": "armchair, faces left, rose on rose carpet",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "what": "fern",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "what": "fern",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "armchair, faces right, rose",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "what": "low table",
+   "x": 22,
+   "y": 13
+  },
+  {
+   "what": "armchair, faces left, rose",
+   "x": 24,
+   "y": 13
+  },
+  {
+   "what": "fern",
+   "x": 27,
+   "y": 15
+  },
+  {
+   "what": "mat",
+   "x": 13,
+   "y": 17,
+   "name": "mat"
+  }
+ ],
+ "marks": {},
+ "people": [
+  {
+   "x": 4,
+   "y": 4,
+   "who": "WOMAN_2",
+   "faces": "down"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "who": "GENTLEMAN",
+   "faces": "down"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "who": "MAN_3",
+   "faces": "up"
+  },
+  {
+   "x": 16,
+   "y": 13,
+   "who": "LASS",
+   "faces": "left"
+  },
+  {
+   "x": 23,
+   "y": 12,
+   "who": "OLD_WOMAN",
+   "faces": "down"
+  },
+  {
+   "x": 4,
+   "y": 15,
+   "who": "OLD_MAN",
+   "faces": "left"
+  },
+  {
+   "x": 2,
+   "y": 7,
+   "who": "GIRL_1",
+   "faces": "up"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "who": "BOY_2",
+   "faces": "right"
+  },
+  {
+   "x": 11,
+   "y": 8,
+   "who": "LITTLE_BOY",
+   "faces": "up"
+  }
+ ],
+ "exits": []
+}

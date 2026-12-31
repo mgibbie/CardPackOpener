@@ -1,0 +1,3966 @@
+{
+ "name": "GalarCirchesterBay",
+ "about": "CIRCHESTER BAY: dark cold water, chains of black rock and ice floes that part it in lanes, an island in the middle; on one beach in the W people lie in the sun all the same",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "GalarIcebay"
+ ],
+ "moves": [
+  "surf"
+ ],
+ "stamps": [
+  {
+   "what": "black rock",
+   "x": 24,
+   "y": 9
+  },
+  {
+   "what": "black rock",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "what": "black rock",
+   "x": 27,
+   "y": 22
+  },
+  {
+   "what": "black rock",
+   "x": 21,
+   "y": 25
+  },
+  {
+   "what": "black rock",
+   "x": 46,
+   "y": 19
+  },
+  {
+   "what": "black rock",
+   "x": 56,
+   "y": 16
+  },
+  {
+   "what": "black rock",
+   "x": 63,
+   "y": 12
+  },
+  {
+   "what": "black rock",
+   "x": 34,
+   "y": 31
+  },
+  {
+   "what": "black rock",
+   "x": 33,
+   "y": 38
+  },
+  {
+   "what": "black rock",
+   "x": 22,
+   "y": 42
+  },
+  {
+   "what": "black rock",
+   "x": 41,
+   "y": 40
+  },
+  {
+   "what": "black rock",
+   "x": 48,
+   "y": 36
+  },
+  {
+   "what": "black rock",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "what": "black rock",
+   "x": 63,
+   "y": 31
+  },
+  {
+   "what": "black rock",
+   "x": 41,
+   "y": 51
+  },
+  {
+   "what": "black rock, big",
+   "x": 25,
+   "y": 12
+  },
+  {
+   "what": "black rock, big",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "what": "black rock, big",
+   "x": 52,
+   "y": 15
+  },
+  {
+   "what": "black rock, big",
+   "x": 35,
+   "y": 33
+  },
+  {
+   "what": "black rock, big",
+   "x": 43,
+   "y": 20
+  },
+  {
+   "what": "spire",
+   "x": 49,
+   "y": 16
+  },
+  {
+   "what": "spire",
+   "x": 31,
+   "y": 35
+  },
+  {
+   "what": "spire",
+   "x": 24,
+   "y": 43
+  },
+  {
+   "what": "spire",
+   "x": 28,
+   "y": 18
+  },
+  {
+   "what": "spire, tall",
+   "x": 58,
+   "y": 12
+  },
+  {
+   "what": "spire, tall",
+   "x": 16,
+   "y": 24
+  },
+  {
+   "what": "spire, tall",
+   "x": 37,
+   "y": 37
+  },
+  {
+   "what": "floe",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "what": "floe",
+   "x": 5,
+   "y": 26
+  },
+  {
+   "what": "floe",
+   "x": 13,
+   "y": 25
+  },
+  {
+   "what": "floe",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "what": "floe",
+   "x": 40,
+   "y": 12
+  },
+  {
+   "what": "floe",
+   "x": 52,
+   "y": 26
+  },
+  {
+   "what": "floe",
+   "x": 46,
+   "y": 25
+  },
+  {
+   "what": "floe",
+   "x": 60,
+   "y": 24
+  },
+  {
+   "what": "floe",
+   "x": 58,
+   "y": 30
+  },
+  {
+   "what": "floe",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "what": "floe",
+   "x": 26,
+   "y": 38
+  },
+  {
+   "what": "floe",
+   "x": 21,
+   "y": 33
+  },
+  {
+   "what": "floe",
+   "x": 41,
+   "y": 45
+  },
+  {
+   "what": "floe, long",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "what": "floe, long",
+   "x": 9,
+   "y": 28
+  },
+  {
+   "what": "floe, long",
+   "x": 30,
+   "y": 10
+  },
+  {
+   "what": "floe, long",
+   "x": 37,
+   "y": 15
+  },
+  {
+   "what": "floe, long",
+   "x": 54,
+   "y": 22
+  },
+  {
+   "what": "floe, long",
+   "x": 50,
+   "y": 29
+  },
+  {
+   "what": "floe, long",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "what": "floe, great",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "what": "floe, great",
+   "x": 35,
+   "y": 11
+  },
+  {
+   "what": "floe, great",
+   "x": 48,
+   "y": 21
+  },
+  {
+   "what": "floe, great",
+   "x": 55,
+   "y": 26
+  },
+  {
+   "what": "parasol and towels on beach",
+   "x": 14,
+   "y": 42
+  },
+  {
+   "what": "parasol and towels on beach",
+   "x": 9,
+   "y": 43
+  },
+  {
+   "what": "notice board",
+   "x": 56,
+   "y": 36
+  },
+  {
+   "what": "berry tree",
+   "x": 64,
+   "y": 20
+  }
+ ],
+ "exits": [
+  {
+   "side": "up",
+   "from": 8,
+   "to": 21
+  },
+  {
+   "side": "left",
+   "from": 12,
+   "to": 31
+  },
+  {
+   "side": "down",
+   "from": 36,
+   "to": 45
+  }
+ ],
+ "trainers": [
+  {
+   "x": 9,
+   "y": 36,
+   "who": "BLACK_BELT",
+   "faces": "right",
+   "sees": 3
+  },
+  {
+   "x": 39,
+   "y": 47,
+   "who": "BLACK_BELT",
+   "faces": "right",
+   "sees": 4
+  },
+  {
+   "x": 32,
+   "y": 25,
+   "who": "FISHERMAN",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 46,
+   "y": 46,
+   "who": "BIKER",
+   "faces": "up",
+   "sees": 4
+  },
+  {
+   "x": 20,
+   "y": 17,
+   "who": "SWIMMER_M",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 31,
+   "y": 31,
+   "who": "SWIMMER_M",
+   "faces": "down",
+   "sees": 4
+  },
+  {
+   "x": 48,
+   "y": 33,
+   "who": "SWIMMER_F",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 57,
+   "y": 20,
+   "who": "SWIMMER_F",
+   "faces": "down",
+   "sees": 4
+  }
+ ],
+ "signs": [
+  {
+   "x": 56,
+   "y": 37,
+   "name": "island-sign"
+  }
+ ],
+ "people": [
+  {
+   "x": 13,
+   "y": 44,
+   "who": "WOMAN_2",
+   "faces": "left"
+  },
+  {
+   "x": 18,
+   "y": 45,
+   "who": "TUBER_F",
+   "faces": "left"
+  }
+ ],
+ "items": [
+  {
+   "x": 5,
+   "y": 36,
+   "item": "BLACK_BELT"
+  },
+  {
+   "x": 38,
+   "y": 22,
+   "item": "MAX_REVIVE"
+  },
+  {
+   "x": 53,
+   "y": 47,
+   "item": "MAX_ELIXIR"
+  }
+ ],
+ "marks": {
+  "item-zoom-lens": [
+   4,
+   9
+  ],
+  "berry-tree": [
+   65,
+   23
+  ],
+  "item-tm22-rock-slide": [
+   14,
+   51
+  ],
+  "gift-tm45-dive": [
+   13,
+   44
+  ],
+  "item-protector": [
+   58,
+   36
+  ],
+  "item-pearl-string": [
+   40,
+   51
+  ],
+  "item-ice-stone": [
+   28,
+   28
+  ],
+  "strong-grapploct": [
+   21,
+   51
+  ],
+  "octillery-1": [
+   63,
+   24
+  ],
+  "toxapex-1": [
+   36,
+   42
+  ],
+  "dhelmise-1": [
+   53,
+   19
+  ]
+ },
+ "hidden": [
+  {
+   "x": 8,
+   "y": 42,
+   "item": "DIVE_BALL"
+  },
+  {
+   "x": 9,
+   "y": 42,
+   "item": "DIVE_BALL"
+  },
+  {
+   "x": 10,
+   "y": 42,
+   "item": "DIVE_BALL"
+  },
+  {
+   "x": 63,
+   "y": 9,
+   "item": "BIG_PEARL"
+  },
+  {
+   "x": 50,
+   "y": 48,
+   "item": "BIG_PEARL"
+  }
+ ],
+ "like": "Route125",
+ "fray": true,
+ "plan": [
+  "CCCCCCCCppppppppppppppCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "Cmmmmmmmppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "Cmmmmmmmppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "Cmmmmmmmppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "Cmmmmmmmppppppppppppppmmmmmmpppppmmmmmmmmmmmmmmppppppmmmmmmmmmmmmmmmmmmm",
+  "Cmmmmmmmpppppppppppppppmmmppppppppmmmmmmmmmppppppppppppmmmmmmmmmmmmmmmmm",
+  "Cmmmmmmmpppppppppppppppppppppppppppmmmmmmmmppppppppppppmmmmmmmmppmmmmmmm",
+  "Cmmmmmmmpppppppppppppppppppppppppppmmmmmmppppppppppppppppmmmmmpppmmmmmmm",
+  "Cm...sspppppppppppppppppppppppppppppmmmmpppppppppppppppppmmmmmppppmmmmmm",
+  "Cm..ssppppppppppppppppppppppppppppppppppppppppppppppppppppmmppppppmmmmmm",
+  "Cmssssppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmmmmm",
+  "Cmssspppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmmmmm",
+  "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmmmmm",
+  "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmmmmm",
+  "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmmmmm",
+  "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmmmmm",
+  "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmmmm",
+  "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmmmm",
+  "ppppppppppppppppppppppppppppppppppsssssppppppppppppppppppppppppppmmmmmmm",
+  "ppppppppppppppppppppppppppppppppssmmmmmssppppppppppppppppppppppppmmmmmmm",
+  "pppppppppppppppppppppppppppppppssmmmmmmssspppppppppppppppppppppsss..mmmm",
+  "ppppppppppppppppppppppppppppppss.mmmmmmnssppppppppppppppppppppsss...mmmm",
+  "ppppppppppppppppppppppppppppppss.......n.sspppppppppppppppppppss..TTmmmm",
+  "ppppppppppppppppppppppppppppppss.uuuu....ssppppppppppppppppppss...TTmmmm",
+  "pppppppppppppppppppppppppppppppss.uu..,,,.sspppppppppppppppppss..n..mmmm",
+  "pppppppppppppppppppppppppppppppsss...,,,ssspppppppppppppppppppmmsn..mmmm",
+  "pppppppppppppppppppppppppppppppppssssssssssppppppppppppppppppppmss..mmmm",
+  "ppppppppppppppppppppppppppppppppppsssssspppppppppppppppppppppppppmmmmmmm",
+  "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmmm...",
+  "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmm...",
+  "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmm.TT",
+  "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppmmm.TT",
+  "Cmmmmmmppppppppppppppppppppppppppppppppppppppppppppppp......ppppmmmmmTT.",
+  "Cmmsssssssppppppppppppppppppppppppppppppppppppppppppp..mmmm..pppmmmmmTT.",
+  "Cmm..,,sssmmppppppppppppppppppppppppppppppppppppppppp..mmmm..pppppmmm.TT",
+  "CmmTT,,,,.mmmpppppppppppppppppppppppppppppppppppppppp...mmm...ppppmmm.TT",
+  "CmmTT.....ssspppppppppppppppppppppppppppppppppppppppss........ppppmmmTT.",
+  "Cmm......ssspppppppppppppppppppppppppppppppppppppppppss...s..ppppmmmmTT.",
+  "Cmmmmmmmmmppppppppppppppppppppppppppppppppppppppppppppsssss.pppppmmmm...",
+  "Cmmmmmmmmmmmpppppppppppppppppppppppppppppppppppppppppppsssppppppppmmmmmm",
+  "Cmmmmmmmmmmmmmmpppppppppppppppppppppppppppppppppppppppppppppppppppmmmmmm",
+  "Cmmmuuuuuuu.ssssspppppppppppppppppppppppppppppppppppppppppppppppppmmmmmm",
+  "Cmmmuuuusssssssssspppppppppppppppppppppppppppppppmmmmmppppppppppmmmmmmmm",
+  "Cmmm...sssssssssssssppppppppmmmmmmpppppppppppppmssssssmmmppppmmmmmmmmmmm",
+  "CmmmTT.ssssssssssssspppppppmmmmmmmmmmpppppppppsss,,,,.ssssmppmmmmmmmmmmm",
+  "CmmmTT.sssssssssssspppppppmmmmmmmmm....ppppppms.,,,,,,,..smmmmmmmmmmmmmm",
+  "Cmmm.....ssssmmmmpppppppppmmmmmmmm...ssspppppms..,,.......mmmmmmmmmmmmmm",
+  "Cmmmmmmmmmmmmmmmmpppppppppmmmmmmmm....ssppppss..........mmmmmmmmmmmmmmmm",
+  "Cmmmmmmmmmmmmmmmmmmmmpppppmmmmmmmm....ssppmss...........mmmmmmmmmmmmmmmm",
+  "Cmm....mmmmm.n...sssssspppmmmmmmmmmmmmmmppmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "n..TT..mm....n.......sssppmmmmmmmmmmmmmppppmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "n..TT..mmTTTT......ssssspppmmmmmmmmmmpppppppppmmmmmmmm..................",
+  "nTTTTTTmmTTTT.....ssmmpppppmmmmmmmmmpppppppppppmmmmmmm.TTTTTT....TTTTTT.",
+  "nTTTTTTmm......mmmmpppppppmmmmmmmmmmppppppppppmmmmmmmm.TTTTTT....TTTTTT.",
+  "nTTTTTTmmmmmmmmmmmmmppppppmmmmmmmmmmppppppppppmmmmmmmmTTTTTTTTTTTTTTTTTT",
+  "nTTTTTTCCCCCCCCCCCCCCCCCCCCCCCCCCCCCppppppppppCCCCCCCCTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     3
+    ],
+    [
+     71,
+     3
+    ],
+    [
+     71,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     22,
+     4
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     22,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     23,
+     5
+    ],
+    [
+     25,
+     5
+    ],
+    [
+     25,
+     5
+    ],
+    [
+     23,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     53,
+     4
+    ],
+    [
+     71,
+     4
+    ],
+    [
+     71,
+     4
+    ],
+    [
+     53,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     55,
+     5
+    ],
+    [
+     71,
+     5
+    ],
+    [
+     71,
+     5
+    ],
+    [
+     55,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     33,
+     4
+    ],
+    [
+     46,
+     4
+    ],
+    [
+     46,
+     4
+    ],
+    [
+     33,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     34,
+     5
+    ],
+    [
+     42,
+     5
+    ],
+    [
+     42,
+     5
+    ],
+    [
+     34,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     35,
+     6
+    ],
+    [
+     42,
+     6
+    ],
+    [
+     42,
+     6
+    ],
+    [
+     35,
+     6
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     35,
+     7
+    ],
+    [
+     40,
+     7
+    ],
+    [
+     40,
+     7
+    ],
+    [
+     35,
+     7
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     36,
+     8
+    ],
+    [
+     39,
+     8
+    ],
+    [
+     39,
+     8
+    ],
+    [
+     36,
+     8
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     55,
+     6
+    ],
+    [
+     62,
+     6
+    ],
+    [
+     62,
+     6
+    ],
+    [
+     55,
+     6
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     57,
+     7
+    ],
+    [
+     57,
+     8
+    ],
+    [
+     61,
+     8
+    ],
+    [
+     61,
+     7
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     58,
+     9
+    ],
+    [
+     59,
+     9
+    ],
+    [
+     59,
+     9
+    ],
+    [
+     58,
+     9
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     34,
+     19
+    ],
+    [
+     34,
+     20
+    ],
+    [
+     33,
+     20
+    ],
+    [
+     33,
+     21
+    ],
+    [
+     38,
+     21
+    ],
+    [
+     38,
+     19
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     62,
+     25
+    ],
+    [
+     63,
+     25
+    ],
+    [
+     63,
+     26
+    ],
+    [
+     63,
+     25
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     10,
+     34
+    ],
+    [
+     11,
+     34
+    ],
+    [
+     11,
+     34
+    ],
+    [
+     10,
+     34
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     10,
+     35
+    ],
+    [
+     12,
+     35
+    ],
+    [
+     12,
+     35
+    ],
+    [
+     10,
+     35
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     55,
+     33
+    ],
+    [
+     55,
+     34
+    ],
+    [
+     56,
+     34
+    ],
+    [
+     56,
+     35
+    ],
+    [
+     58,
+     35
+    ],
+    [
+     58,
+     33
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     49,
+     42
+    ],
+    [
+     53,
+     42
+    ],
+    [
+     53,
+     42
+    ],
+    [
+     49,
+     42
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     47,
+     43
+    ],
+    [
+     47,
+     43
+    ],
+    [
+     47,
+     43
+    ],
+    [
+     47,
+     43
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     54,
+     43
+    ],
+    [
+     56,
+     43
+    ],
+    [
+     56,
+     43
+    ],
+    [
+     54,
+     43
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     58,
+     44
+    ],
+    [
+     58,
+     44
+    ],
+    [
+     58,
+     44
+    ],
+    [
+     58,
+     44
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     65,
+     6
+    ],
+    [
+     65,
+     7
+    ],
+    [
+     66,
+     7
+    ],
+    [
+     66,
+     15
+    ],
+    [
+     67,
+     15
+    ],
+    [
+     67,
+     18
+    ],
+    [
+     65,
+     18
+    ],
+    [
+     65,
+     19
+    ],
+    [
+     68,
+     19
+    ],
+    [
+     68,
+     27
+    ],
+    [
+     65,
+     27
+    ],
+    [
+     65,
+     28
+    ],
+    [
+     66,
+     28
+    ],
+    [
+     66,
+     32
+    ],
+    [
+     64,
+     32
+    ],
+    [
+     64,
+     33
+    ],
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     37
+    ],
+    [
+     65,
+     37
+    ],
+    [
+     65,
+     38
+    ],
+    [
+     66,
+     38
+    ],
+    [
+     66,
+     42
+    ],
+    [
+     64,
+     42
+    ],
+    [
+     64,
+     43
+    ],
+    [
+     61,
+     43
+    ],
+    [
+     61,
+     44
+    ],
+    [
+     71,
+     44
+    ],
+    [
+     71,
+     39
+    ],
+    [
+     68,
+     39
+    ],
+    [
+     68,
+     27
+    ],
+    [
+     71,
+     27
+    ],
+    [
+     71,
+     6
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     32
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     0,
+     32
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     33
+    ],
+    [
+     0,
+     37
+    ],
+    [
+     2,
+     37
+    ],
+    [
+     2,
+     33
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     38
+    ],
+    [
+     9,
+     38
+    ],
+    [
+     9,
+     38
+    ],
+    [
+     0,
+     38
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     39
+    ],
+    [
+     11,
+     39
+    ],
+    [
+     11,
+     39
+    ],
+    [
+     0,
+     39
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     40
+    ],
+    [
+     14,
+     40
+    ],
+    [
+     14,
+     40
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     41
+    ],
+    [
+     0,
+     46
+    ],
+    [
+     3,
+     46
+    ],
+    [
+     3,
+     41
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     13,
+     46
+    ],
+    [
+     16,
+     46
+    ],
+    [
+     16,
+     46
+    ],
+    [
+     13,
+     46
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     45,
+     45
+    ],
+    [
+     45,
+     46
+    ],
+    [
+     45,
+     45
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     47
+    ],
+    [
+     16,
+     47
+    ],
+    [
+     16,
+     47
+    ],
+    [
+     0,
+     47
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     48
+    ],
+    [
+     20,
+     48
+    ],
+    [
+     20,
+     48
+    ],
+    [
+     0,
+     48
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     42,
+     48
+    ],
+    [
+     42,
+     48
+    ],
+    [
+     42,
+     48
+    ],
+    [
+     42,
+     48
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     58,
+     45
+    ],
+    [
+     58,
+     47
+    ],
+    [
+     56,
+     47
+    ],
+    [
+     56,
+     48
+    ],
+    [
+     71,
+     48
+    ],
+    [
+     71,
+     45
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     49
+    ],
+    [
+     2,
+     49
+    ],
+    [
+     2,
+     49
+    ],
+    [
+     0,
+     49
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     20,
+     52
+    ],
+    [
+     21,
+     52
+    ],
+    [
+     21,
+     52
+    ],
+    [
+     20,
+     52
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     49
+    ],
+    [
+     11,
+     49
+    ],
+    [
+     11,
+     49
+    ],
+    [
+     7,
+     49
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     50
+    ],
+    [
+     7,
+     53
+    ],
+    [
+     8,
+     53
+    ],
+    [
+     8,
+     50
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     15,
+     53
+    ],
+    [
+     18,
+     53
+    ],
+    [
+     18,
+     53
+    ],
+    [
+     15,
+     53
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     54
+    ],
+    [
+     19,
+     54
+    ],
+    [
+     19,
+     54
+    ],
+    [
+     7,
+     54
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     28,
+     43
+    ],
+    [
+     33,
+     43
+    ],
+    [
+     33,
+     43
+    ],
+    [
+     28,
+     43
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     27,
+     44
+    ],
+    [
+     36,
+     44
+    ],
+    [
+     36,
+     44
+    ],
+    [
+     27,
+     44
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     26,
+     45
+    ],
+    [
+     34,
+     45
+    ],
+    [
+     34,
+     45
+    ],
+    [
+     26,
+     45
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     26,
+     46
+    ],
+    [
+     26,
+     48
+    ],
+    [
+     33,
+     48
+    ],
+    [
+     33,
+     46
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     26,
+     49
+    ],
+    [
+     39,
+     49
+    ],
+    [
+     39,
+     49
+    ],
+    [
+     26,
+     49
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     26,
+     50
+    ],
+    [
+     38,
+     50
+    ],
+    [
+     38,
+     50
+    ],
+    [
+     26,
+     50
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     27,
+     51
+    ],
+    [
+     36,
+     51
+    ],
+    [
+     36,
+     51
+    ],
+    [
+     27,
+     51
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     27,
+     52
+    ],
+    [
+     27,
+     53
+    ],
+    [
+     26,
+     53
+    ],
+    [
+     26,
+     54
+    ],
+    [
+     35,
+     54
+    ],
+    [
+     35,
+     52
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     55
+    ],
+    [
+     35,
+     55
+    ],
+    [
+     35,
+     55
+    ],
+    [
+     7,
+     55
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     42,
+     49
+    ],
+    [
+     71,
+     49
+    ],
+    [
+     71,
+     49
+    ],
+    [
+     42,
+     49
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     43,
+     50
+    ],
+    [
+     71,
+     50
+    ],
+    [
+     71,
+     50
+    ],
+    [
+     43,
+     50
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     46,
+     51
+    ],
+    [
+     53,
+     51
+    ],
+    [
+     53,
+     51
+    ],
+    [
+     46,
+     51
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     47,
+     52
+    ],
+    [
+     47,
+     53
+    ],
+    [
+     46,
+     53
+    ],
+    [
+     46,
+     55
+    ],
+    [
+     53,
+     55
+    ],
+    [
+     53,
+     52
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     2
+    ],
+    [
+     71,
+     2
+    ],
+    [
+     71,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     22,
+     3
+    ],
+    [
+     27,
+     3
+    ],
+    [
+     27,
+     3
+    ],
+    [
+     22,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     23,
+     4
+    ],
+    [
+     25,
+     4
+    ],
+    [
+     25,
+     4
+    ],
+    [
+     23,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     53,
+     3
+    ],
+    [
+     71,
+     3
+    ],
+    [
+     71,
+     3
+    ],
+    [
+     53,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     55,
+     4
+    ],
+    [
+     71,
+     4
+    ],
+    [
+     71,
+     4
+    ],
+    [
+     55,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     33,
+     3
+    ],
+    [
+     46,
+     3
+    ],
+    [
+     46,
+     3
+    ],
+    [
+     33,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     34,
+     4
+    ],
+    [
+     42,
+     4
+    ],
+    [
+     42,
+     4
+    ],
+    [
+     34,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     35,
+     5
+    ],
+    [
+     42,
+     5
+    ],
+    [
+     42,
+     5
+    ],
+    [
+     35,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     35,
+     6
+    ],
+    [
+     40,
+     6
+    ],
+    [
+     40,
+     6
+    ],
+    [
+     35,
+     6
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     36,
+     7
+    ],
+    [
+     39,
+     7
+    ],
+    [
+     39,
+     7
+    ],
+    [
+     36,
+     7
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     55,
+     5
+    ],
+    [
+     62,
+     5
+    ],
+    [
+     62,
+     5
+    ],
+    [
+     55,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     57,
+     6
+    ],
+    [
+     57,
+     7
+    ],
+    [
+     61,
+     7
+    ],
+    [
+     61,
+     6
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     58,
+     8
+    ],
+    [
+     59,
+     8
+    ],
+    [
+     59,
+     8
+    ],
+    [
+     58,
+     8
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     34,
+     19
+    ],
+    [
+     38,
+     19
+    ],
+    [
+     38,
+     19
+    ],
+    [
+     34,
+     19
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     33,
+     20
+    ],
+    [
+     38,
+     20
+    ],
+    [
+     38,
+     20
+    ],
+    [
+     33,
+     20
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     63,
+     25
+    ],
+    [
+     63,
+     25
+    ],
+    [
+     63,
+     25
+    ],
+    [
+     63,
+     25
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     10,
+     34
+    ],
+    [
+     11,
+     34
+    ],
+    [
+     11,
+     34
+    ],
+    [
+     10,
+     34
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     55,
+     33
+    ],
+    [
+     58,
+     33
+    ],
+    [
+     58,
+     33
+    ],
+    [
+     55,
+     33
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     56,
+     34
+    ],
+    [
+     58,
+     34
+    ],
+    [
+     58,
+     34
+    ],
+    [
+     56,
+     34
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     58,
+     44
+    ],
+    [
+     58,
+     44
+    ],
+    [
+     58,
+     44
+    ],
+    [
+     58,
+     44
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     65,
+     5
+    ],
+    [
+     65,
+     6
+    ],
+    [
+     66,
+     6
+    ],
+    [
+     66,
+     14
+    ],
+    [
+     71,
+     14
+    ],
+    [
+     71,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     67,
+     15
+    ],
+    [
+     67,
+     17
+    ],
+    [
+     71,
+     17
+    ],
+    [
+     71,
+     15
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     65,
+     18
+    ],
+    [
+     71,
+     18
+    ],
+    [
+     71,
+     18
+    ],
+    [
+     65,
+     18
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     68,
+     19
+    ],
+    [
+     68,
+     26
+    ],
+    [
+     71,
+     26
+    ],
+    [
+     71,
+     19
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     65,
+     27
+    ],
+    [
+     68,
+     27
+    ],
+    [
+     68,
+     27
+    ],
+    [
+     65,
+     27
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     66,
+     28
+    ],
+    [
+     66,
+     31
+    ],
+    [
+     68,
+     31
+    ],
+    [
+     68,
+     28
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     64,
+     32
+    ],
+    [
+     68,
+     32
+    ],
+    [
+     68,
+     32
+    ],
+    [
+     64,
+     32
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     36
+    ],
+    [
+     68,
+     36
+    ],
+    [
+     68,
+     33
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     65,
+     37
+    ],
+    [
+     68,
+     37
+    ],
+    [
+     68,
+     37
+    ],
+    [
+     65,
+     37
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     66,
+     38
+    ],
+    [
+     68,
+     38
+    ],
+    [
+     68,
+     38
+    ],
+    [
+     66,
+     38
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     66,
+     39
+    ],
+    [
+     66,
+     42
+    ],
+    [
+     64,
+     42
+    ],
+    [
+     64,
+     43
+    ],
+    [
+     61,
+     43
+    ],
+    [
+     61,
+     44
+    ],
+    [
+     71,
+     44
+    ],
+    [
+     71,
+     39
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     45,
+     45
+    ],
+    [
+     45,
+     45
+    ],
+    [
+     45,
+     45
+    ],
+    [
+     45,
+     45
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     32
+    ],
+    [
+     0,
+     37
+    ],
+    [
+     2,
+     37
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     38
+    ],
+    [
+     9,
+     38
+    ],
+    [
+     9,
+     38
+    ],
+    [
+     0,
+     38
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     39
+    ],
+    [
+     11,
+     39
+    ],
+    [
+     11,
+     39
+    ],
+    [
+     0,
+     39
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     40
+    ],
+    [
+     0,
+     46
+    ],
+    [
+     3,
+     46
+    ],
+    [
+     3,
+     40
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     13,
+     46
+    ],
+    [
+     16,
+     46
+    ],
+    [
+     16,
+     46
+    ],
+    [
+     13,
+     46
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     47
+    ],
+    [
+     16,
+     47
+    ],
+    [
+     16,
+     47
+    ],
+    [
+     0,
+     47
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     48
+    ],
+    [
+     2,
+     48
+    ],
+    [
+     2,
+     48
+    ],
+    [
+     0,
+     48
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     42,
+     48
+    ],
+    [
+     42,
+     48
+    ],
+    [
+     42,
+     48
+    ],
+    [
+     42,
+     48
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     48
+    ],
+    [
+     11,
+     48
+    ],
+    [
+     11,
+     48
+    ],
+    [
+     7,
+     48
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     49
+    ],
+    [
+     7,
+     53
+    ],
+    [
+     8,
+     53
+    ],
+    [
+     8,
+     49
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     15,
+     53
+    ],
+    [
+     18,
+     53
+    ],
+    [
+     18,
+     53
+    ],
+    [
+     15,
+     53
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     54
+    ],
+    [
+     19,
+     54
+    ],
+    [
+     19,
+     54
+    ],
+    [
+     7,
+     54
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     28,
+     43
+    ],
+    [
+     33,
+     43
+    ],
+    [
+     33,
+     43
+    ],
+    [
+     28,
+     43
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     27,
+     44
+    ],
+    [
+     34,
+     44
+    ],
+    [
+     34,
+     44
+    ],
+    [
+     27,
+     44
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     26,
+     45
+    ],
+    [
+     26,
+     48
+    ],
+    [
+     33,
+     48
+    ],
+    [
+     33,
+     45
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     26,
+     49
+    ],
+    [
+     38,
+     49
+    ],
+    [
+     38,
+     49
+    ],
+    [
+     26,
+     49
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     27,
+     50
+    ],
+    [
+     36,
+     50
+    ],
+    [
+     36,
+     50
+    ],
+    [
+     27,
+     50
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     27,
+     51
+    ],
+    [
+     27,
+     52
+    ],
+    [
+     35,
+     52
+    ],
+    [
+     35,
+     51
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     26,
+     53
+    ],
+    [
+     26,
+     54
+    ],
+    [
+     35,
+     54
+    ],
+    [
+     35,
+     53
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     55
+    ],
+    [
+     35,
+     55
+    ],
+    [
+     35,
+     55
+    ],
+    [
+     7,
+     55
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     58,
+     45
+    ],
+    [
+     58,
+     47
+    ],
+    [
+     56,
+     47
+    ],
+    [
+     56,
+     48
+    ],
+    [
+     71,
+     48
+    ],
+    [
+     71,
+     45
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     43,
+     49
+    ],
+    [
+     71,
+     49
+    ],
+    [
+     71,
+     49
+    ],
+    [
+     43,
+     49
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     46,
+     50
+    ],
+    [
+     53,
+     50
+    ],
+    [
+     53,
+     50
+    ],
+    [
+     46,
+     50
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     47,
+     51
+    ],
+    [
+     47,
+     52
+    ],
+    [
+     53,
+     52
+    ],
+    [
+     53,
+     51
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     46,
+     53
+    ],
+    [
+     46,
+     55
+    ],
+    [
+     53,
+     55
+    ],
+    [
+     53,
+     53
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     57,
+     0
+    ],
+    [
+     57,
+     1
+    ],
+    [
+     61,
+     1
+    ],
+    [
+     61,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     64,
+     0
+    ],
+    [
+     64,
+     1
+    ],
+    [
+     71,
+     1
+    ],
+    [
+     71,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     57,
+     2
+    ],
+    [
+     71,
+     2
+    ],
+    [
+     71,
+     2
+    ],
+    [
+     57,
+     2
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     2
+    ],
+    [
+     34,
+     2
+    ],
+    [
+     34,
+     3
+    ],
+    [
+     35,
+     3
+    ],
+    [
+     35,
+     4
+    ],
+    [
+     40,
+     4
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     64,
+     3
+    ],
+    [
+     71,
+     3
+    ],
+    [
+     71,
+     3
+    ],
+    [
+     64,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     65,
+     4
+    ],
+    [
+     71,
+     4
+    ],
+    [
+     71,
+     4
+    ],
+    [
+     65,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     57,
+     3
+    ],
+    [
+     57,
+     5
+    ],
+    [
+     61,
+     5
+    ],
+    [
+     61,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     70,
+     15
+    ],
+    [
+     70,
+     21
+    ],
+    [
+     68,
+     21
+    ],
+    [
+     68,
+     25
+    ],
+    [
+     71,
+     25
+    ],
+    [
+     71,
+     15
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     35
+    ],
+    [
+     0,
+     37
+    ],
+    [
+     2,
+     37
+    ],
+    [
+     2,
+     35
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     38
+    ],
+    [
+     6,
+     38
+    ],
+    [
+     6,
+     38
+    ],
+    [
+     0,
+     38
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     39
+    ],
+    [
+     0,
+     46
+    ],
+    [
+     3,
+     46
+    ],
+    [
+     3,
+     39
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     13,
+     46
+    ],
+    [
+     13,
+     46
+    ],
+    [
+     13,
+     46
+    ],
+    [
+     13,
+     46
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     69,
+     39
+    ],
+    [
+     69,
+     44
+    ],
+    [
+     71,
+     44
+    ],
+    [
+     71,
+     39
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     67,
+     45
+    ],
+    [
+     71,
+     45
+    ],
+    [
+     71,
+     45
+    ],
+    [
+     67,
+     45
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     64,
+     46
+    ],
+    [
+     64,
+     47
+    ],
+    [
+     71,
+     47
+    ],
+    [
+     71,
+     46
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     56,
+     48
+    ],
+    [
+     71,
+     48
+    ],
+    [
+     71,
+     48
+    ],
+    [
+     56,
+     48
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     47
+    ],
+    [
+     11,
+     47
+    ],
+    [
+     11,
+     47
+    ],
+    [
+     7,
+     47
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     48
+    ],
+    [
+     7,
+     53
+    ],
+    [
+     8,
+     53
+    ],
+    [
+     8,
+     48
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     15,
+     53
+    ],
+    [
+     15,
+     53
+    ],
+    [
+     15,
+     53
+    ],
+    [
+     15,
+     53
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     54
+    ],
+    [
+     7,
+     55
+    ],
+    [
+     15,
+     55
+    ],
+    [
+     15,
+     54
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     30,
+     47
+    ],
+    [
+     30,
+     55
+    ],
+    [
+     32,
+     55
+    ],
+    [
+     32,
+     48
+    ],
+    [
+     33,
+     48
+    ],
+    [
+     33,
+     47
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     50,
+     49
+    ],
+    [
+     50,
+     55
+    ],
+    [
+     53,
+     55
+    ],
+    [
+     53,
+     49
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     1
+    ],
+    [
+     34,
+     1
+    ],
+    [
+     34,
+     2
+    ],
+    [
+     35,
+     2
+    ],
+    [
+     35,
+     3
+    ],
+    [
+     40,
+     3
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     64,
+     0
+    ],
+    [
+     64,
+     2
+    ],
+    [
+     65,
+     2
+    ],
+    [
+     65,
+     3
+    ],
+    [
+     71,
+     3
+    ],
+    [
+     71,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     57,
+     0
+    ],
+    [
+     57,
+     4
+    ],
+    [
+     61,
+     4
+    ],
+    [
+     61,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     70,
+     15
+    ],
+    [
+     70,
+     21
+    ],
+    [
+     68,
+     21
+    ],
+    [
+     68,
+     24
+    ],
+    [
+     71,
+     24
+    ],
+    [
+     71,
+     15
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     35
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     3,
+     45
+    ],
+    [
+     3,
+     38
+    ],
+    [
+     2,
+     38
+    ],
+    [
+     2,
+     35
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     69,
+     39
+    ],
+    [
+     69,
+     45
+    ],
+    [
+     67,
+     45
+    ],
+    [
+     67,
+     46
+    ],
+    [
+     64,
+     46
+    ],
+    [
+     64,
+     47
+    ],
+    [
+     71,
+     47
+    ],
+    [
+     71,
+     39
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     47
+    ],
+    [
+     7,
+     53
+    ],
+    [
+     8,
+     53
+    ],
+    [
+     8,
+     47
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     15,
+     53
+    ],
+    [
+     15,
+     53
+    ],
+    [
+     15,
+     53
+    ],
+    [
+     15,
+     53
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     54
+    ],
+    [
+     7,
+     55
+    ],
+    [
+     15,
+     55
+    ],
+    [
+     15,
+     54
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     30,
+     47
+    ],
+    [
+     33,
+     47
+    ],
+    [
+     33,
+     47
+    ],
+    [
+     30,
+     47
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     30,
+     48
+    ],
+    [
+     30,
+     55
+    ],
+    [
+     32,
+     55
+    ],
+    [
+     32,
+     48
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     50,
+     49
+    ],
+    [
+     50,
+     55
+    ],
+    [
+     53,
+     55
+    ],
+    [
+     53,
+     49
+    ]
+   ],
+   "narrow": true
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+"set": "gTileset_GalarLeague",
+"game": "emerald",
+"notes": "GalarLeague: the lobby of the stadium in WYNDON. Primary Building: sheet [\"hoenn\",\"GalarLeague\",\"Building\"].\nFrom N to S: H three rows, 'great screen, ..' 5x3 on it from its first row; A (a: arms up) two rows of people; B one row; L the wall, three rows; . marble. r red carpet, b blue carpet, 2x2 or more.\nOn the wall's first row: pillar 1x4, the doors 3x3 (way through (1,2)), banners 2x3, 'healing wall' and 'shop wall' 6x3. Lay 'healing counter' / 'shop counter' 6x2 with ONE row of floor between it and the wall: the keeper stands in the counter's first row, one talks across.\n'great round desk' 8x5: free inside at (2..5, 1). 'the cup in its case' 2x3.",
+"primary": "gTileset_Building",
+"letters": {
+  "L": {"name": "the wall, 3 rows", "solid": true, "edges": true, "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  "A": {"name": "people on the balcony", "solid": true, "fill": [515, 516, 517, 515]},
+  "a": {"name": "people with their arms up", "solid": true, "fill": [518, 519, 520, 518]},
+  "H": {"name": "the dark under the roof, 3 rows: the screens hang there", "solid": true, "edges": true, "blob": [521, 521, 521, 522, 522, 522, 523, 523, 523]},
+  "B": {"name": "the front of a balcony, 1 row, right on the wall", "solid": true, "fill": [524]},
+  ".": {"name": "the marble floor", "carpet": [[525, 526], [526, 525]]},
+  "r": {"name": "red carpet", "blob": [527, 528, 529, 530, 531, 532, 533, 534, 535], "thin": {"h": [536, 537, 538], "v": [539, 540, 541], "one": 542}, "joins": ""},
+  "b": {"name": "blue carpet", "blob": [543, 544, 545, 546, 547, 548, 549, 550, 551], "thin": {"h": [552, 553, 554], "v": [555, 556, 557], "one": 558}, "joins": ""}
+},
+"things": {
+  "mat": {"ids": [[559, 560]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "wide mat": {"ids": [[559, 561, 560]], "solid": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]], "elevation": [[0, 0, 0]]},
+  "great screen, a match": {"ids": [[562, 563, 564, 565, 566], [567, 568, 569, 570, 571], [572, 573, 574, 575, 576]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]},
+  "great screen, the cup": {"ids": [[577, 578, 579, 580, 581], [582, 583, 584, 585, 586], [587, 588, 589, 590, 591]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]},
+  "great screen, the pitch": {"ids": [[592, 593, 594, 595, 596], [597, 598, 599, 600, 601], [602, 603, 604, 605, 606]], "solid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]},
+  "pillar": {"ids": [[607], [608], [609], [610]], "solid": [[1], [1], [1], [1]]},
+  "door to the changing rooms": {"ids": [[611, 612, 613], [614, 615, 616], [617, 618, 619]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "door to the pitch": {"ids": [[620, 621, 622], [623, 624, 625], [626, 627, 628]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "healing wall": {"ids": [[null, 629, 630, 631, 632, null], [633, 634, 635, 636, 637, 638], [639, 640, 641, 642, 643, 644]], "solid": [[0, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "shop wall": {"ids": [[null, 645, 646, 647, 648, null], [649, 650, 651, 652, 653, 654], [655, 656, 657, 658, 659, 660]], "solid": [[0, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]},
+  "healing counter": {"ids": [[661, 662, 663, 663, 664, 665], [666, 667, 668, 669, 670, 671]], "solid": [[1, 0, 0, 0, 0, 1], [1, 1, 1, 1, 1, 1]]},
+  "shop counter": {"ids": [[672, 673, 663, 663, 674, 675], [676, 677, 678, 679, 680, 681]], "solid": [[1, 0, 0, 0, 0, 1], [1, 1, 1, 1, 1, 1]]},
+  "great round desk": {"ids": [[682, 683, 684, 685, 686, 687, 688, 689], [690, 691, 692, 693, 694, 695, 696, 697], [698, 699, 700, 701, 702, 703, 704, 705], [706, 707, 708, 709, 710, 711, 712, 713], [null, 714, 715, 716, 717, 718, 719, null]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 0, 0, 0, 0, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1]]},
+  "banner": {"ids": [[720, 721], [722, 723], [724, 725]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "golden banner": {"ids": [[726, 727], [728, 729], [730, 731]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "sofa": {"ids": [[732, 733, 734], [735, 736, 737]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "sofa on red carpet": {"ids": [[738, 739, 740], [741, 742, 743]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "sofa on blue carpet": {"ids": [[744, 745, 746], [747, 748, 749]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "plant": {"ids": [[750], [751]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "the cup in its case": {"ids": [[752, 753], [754, 755], [756, 757]], "solid": [[0, 0], [0, 0], [1, 1]], "over": [[1, 1], [1, 1], [0, 0]]}
+}
+}

@@ -1,0 +1,200 @@
+{
+ "name": "GalarCrownShrine",
+ "about": "CROWN SHRINE: the top of the world, pale walls without a roof, and a white crown of leaves above them",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "GalarCrownpeak"
+ ],
+ "lowest": 11,
+ "like": "MtPyre_Summit",
+ "plan": [
+  "ooooooobbbbbbbbbbbbbbbbbbbbbbooooooo",
+  "ooooooobbbbbbbbbbbbbbbbbbbbbbbbboooo",
+  "oooobbbbbbbbbbbbbbbbbbbbbbbbbbbboooo",
+  "oooobbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "BBBBBBBBBBBBBBBBBBBBBBBBBBbbbBbbbbbb",
+  "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBbbbbb",
+  "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+  "ouu..####################.#####....o",
+  "ouuu#######################.###..uuo",
+  "ouu.############################uuuo",
+  "o....##########################.uuuo",
+  "o.....######.##########.######.....o",
+  "o.......##############.####uuu....oo",
+  "o..........###.#########...u......oo",
+  "ooo...........#######.............oo",
+  "ooo......CCCCCSSSSSSCCCCCCC......ooo",
+  "ooo......CCCCCSSSSSSCCCCCCC......ooo",
+  "oooo.....C....SSSSSS......C.....oooo",
+  "oooo.....Co...SSSSSS.....oC....ooooo",
+  "ooooo.....oo..#######..ooooooooooooo",
+  "ooooooooooooo.######.ooooooooooooooo",
+  "oooooooooooooo######oooooooooooooooo",
+  "oooooooooooooo######oooooooooooooooo"
+ ],
+ "height": [
+  ".......2222222222222222222222.......",
+  ".......2222222222222222222222222....",
+  "....2222222222222222222222222222....",
+  "....22222222222222222222222222222222",
+  "222222222222222222222222222222222222",
+  "222222222222222222222222222222222222",
+  "222222222222222222222222222222222222",
+  "222222222222222222222222222222222222",
+  "222222222222222222222222222222222222",
+  "222222222222222222222222222222222222",
+  ".2222222222222222222222222222222222.",
+  ".2222222222222222222222222222222222.",
+  ".2222222222222222222222222222222222.",
+  ".2222222222222222222222222222222222.",
+  ".2222222222222222222222222222222222.",
+  ".222222222222222222222222222222222..",
+  ".222222222222222222222222222222222..",
+  "...2222222222222222222222222222222..",
+  "...222222222222222222222222222222...",
+  "...222222211111111111111112222222...",
+  "....2222220000000000000000222222....",
+  "....222222.00000000000000.22222.....",
+  ".....22222..00000000000.............",
+  ".............00000000...............",
+  "..............000000................",
+  "..............000000................"
+ ],
+ "stamps": [
+  {
+   "what": "crown of leaves",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "what": "temple front on floor",
+   "x": 14,
+   "y": 6,
+   "name": "temple-door"
+  },
+  {
+   "what": "column on floor",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "what": "column on floor",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "what": "column on floor",
+   "x": 28,
+   "y": 11
+  },
+  {
+   "what": "broken column on floor",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "what": "broken column on floor",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "what": "fallen column",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "what": "column",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "what": "broken column",
+   "x": 30,
+   "y": 15
+  },
+  {
+   "what": "broken column",
+   "x": 21,
+   "y": 20
+  },
+  {
+   "what": "den",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "what": "den red",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "what": "cloud",
+   "x": 6,
+   "y": 24
+  },
+  {
+   "what": "cloud",
+   "x": 24,
+   "y": 24
+  },
+  {
+   "what": "small cloud",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "what": "small cloud",
+   "x": 33,
+   "y": 20
+  },
+  {
+   "what": "small cloud",
+   "x": 31,
+   "y": 24
+  },
+  {
+   "what": "small cloud",
+   "x": 1,
+   "y": 24
+  }
+ ],
+ "marks": {
+  "item-tr11": [
+   33,
+   10
+  ],
+  "den-1": [
+   8,
+   20
+  ],
+  "den-2": [
+   27,
+   21
+  ],
+  "view-over-the-tundra": [
+   29,
+   21
+  ]
+ },
+ "items": [
+  {
+   "x": 2,
+   "y": 10,
+   "item": "MAX_REVIVE"
+  }
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 14,
+   "to": 19
+  }
+ ],
+ "hidden": [
+  {"x": 23, "y": 13, "item": "BOTTLE_CAP"}
+ ]
+}

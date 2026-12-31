@@ -1,0 +1,49 @@
+{
+ "name": "GalarRoute5_Nursery",
+ "about": "ROUTE 5, the POKéMON NURSERY: a playroom with eggs on the shelf and a carpet to roll about on; the woman by the window holds a baby TOXEL she cannot keep",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarPlayroom",
+  "Building"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCC",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "cuuuccccccccccc",
+  "uuuuucccccccccc",
+  "uuuuucccccccccc",
+  "uuuuucccccccccc",
+  "uuuuucccccccccc",
+  "uuuuucccccccccc",
+  "ccccccccccccccc"
+ ],
+ "stamps": [
+  {"what": "rack of toys", "x": 0, "y": 0},
+  {"what": "round window", "x": 4, "y": 0},
+  {"what": "shelf of eggs", "x": 6, "y": 0},
+  {"what": "round window", "x": 12, "y": 0},
+  {"what": "counter", "x": 6, "y": 4},
+  {"what": "rocking PONYTA on blue carpet", "x": 0, "y": 5},
+  {"what": "blocks on blue carpet", "x": 2, "y": 7},
+  {"what": "ball on blue carpet", "x": 1, "y": 8},
+  {"what": "slide", "x": 11, "y": 3},
+  {"what": "pen of balls", "x": 10, "y": 8},
+  {"what": "mat", "x": 7, "y": 10, "name": "mat"},
+  {"what": "blocks", "x": 12, "y": 6},
+  {"what": "ball", "x": 9, "y": 8}
+ ],
+ "people": [
+  {"x": 4, "y": 4, "who": "WOMAN_5", "faces": "down"},
+  {"x": 2, "y": 6, "who": "LITTLE_BOY", "faces": "down"},
+  {"x": 10, "y": 6, "who": "LITTLE_GIRL", "faces": "up"}
+ ],
+ "marks": {
+  "counter": [7, 6],
+  "nursery-woman": [7, 4],
+  "toxel-woman": [4, 4],
+  "baby-toxel": [3, 5]
+ }
+}

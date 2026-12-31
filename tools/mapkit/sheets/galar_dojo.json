@@ -1,0 +1,36 @@
+{
+"set": "gTileset_GalarDojo",
+"game": "emerald",
+"notes": "GalarDojo: the MASTER DOJO's hall. Sheet [\"hoenn\",\"GalarDojo\",\"Building\"]. The wall is THREE rows high (y 0 to 2). Its kitchen and sleeping room: GalarDojorooms.\nW plaster and posts over panels, b boards; c the blue court with its white line, a rug of any size (16 x 12 in the middle), 'court ring' 6x4 in its middle and 'court line' 2x1 on every row of it above and below the ring, 'court line, far end' and 'near end' on its first and last row.\n'yellow pillar' 1x4 along both sides of the court, every five tiles. 'back door' 3x3 (y 0) and the same 'back door, barred' without a way: lay the one or the other. 'door with a cloth' 3x3 to the kitchen and to the mats.",
+"primary": "gTileset_Building",
+"letters": {
+  "W": {"name": "plaster between posts, panels below, 3 rows", "solid": true, "edges": true, "joins": "", "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  "b": {"name": "boards of the hall", "edges": true, "joins": "ct", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}},
+  "c": {"name": "the blue court with its white line, walked on", "blob": [517, 518, 519, 520, 521, 522, 523, 524, 525], "thin": {"h": [526, 527, 528], "v": [529, 530, 531], "one": 532}, "joins": ""}
+},
+"things": {
+  "mat": {"ids": [[533, 534]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "wide mat": {"ids": [[533, 535, 534]], "solid": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]], "elevation": [[0, 0, 0]]},
+  "court ring": {"ids": [[536, 537, 538, 539, 540, 541], [542, 543, 544, 545, 543, 546], [547, 543, 548, 549, 543, 550], [551, 552, 553, 554, 555, 556]], "solid": [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]},
+  "court line": {"ids": [[557, 558]], "solid": [[0, 0]]},
+  "court line, far end": {"ids": [[559, 560]], "solid": [[0, 0]]},
+  "court line, near end": {"ids": [[561, 562]], "solid": [[0, 0]]},
+  "yellow pillar": {"ids": [[563], [564], [565], [566]], "solid": [[0], [0], [0], [1]], "over": [[1], [1], [1], [0]]},
+  "scroll of strokes": {"ids": [[567], [568], [569]], "solid": [[1], [1], [1]]},
+  "scroll of a mountain": {"ids": [[570], [571], [572]], "solid": [[1], [1], [1]]},
+  "blue scroll of strokes": {"ids": [[573], [574], [575]], "solid": [[1], [1], [1]]},
+  "paper doors": {"ids": [[576, 577, 578, 579], [580, 581, 582, 583], [584, 585, 586, 587]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]},
+  "back door": {"ids": [[588, 589, 590], [591, 592, 593], [594, 595, 596]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "back door, barred": {"ids": [[597, 598, 599], [600, 601, 602], [603, 604, 605]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "machine with a funnel": {"ids": [[606, 607, 608], [609, 610, 611], [612, 613, 614], [615, 616, 617]], "solid": [[0, 0, 0], [1, 1, 1], [1, 1, 1], [1, 1, 1]], "over": [[1, 1, 1], [0, 0, 0], [0, 0, 0], [0, 0, 0]]},
+  "drinks machine": {"ids": [[618, 619], [620, 621], [622, 623]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "board of upgrades": {"ids": [[624, 625, 626, 627], [628, 629, 630, 631]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]]},
+  "big drum": {"ids": [[632, 633, 634], [635, 636, 637], [638, 639, 640]], "solid": [[0, 0, 0], [1, 1, 1], [1, 1, 1]], "over": [[1, 1, 1], [0, 0, 0], [0, 0, 0]]},
+  "striking post": {"ids": [[641], [642], [643]], "solid": [[0], [1], [1]], "over": [[1], [0], [0]]},
+  "rack of weights": {"ids": [[644, 645], [646, 647]], "solid": [[1, 1], [1, 1]]},
+  "cupboard under a round window": {"ids": [[648, 649, 650], [651, 652, 653], [654, 655, 656]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "low table": {"ids": [[657, 658], [659, 660]], "solid": [[1, 1], [1, 1]]},
+  "cushion": {"ids": [[661]], "solid": [[0]]},
+  "door with a cloth": {"ids": [[662, 663, 664], [665, 666, 667], [668, 669, 670]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]}
+}
+}

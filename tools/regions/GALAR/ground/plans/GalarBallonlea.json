@@ -1,0 +1,546 @@
+{
+ "name": "GalarBallonlea",
+ "about": "A village in violet dusk inside the wood, its crooked houses tucked under mushrooms bigger than they are: a yellow one leans over FRANK's roof, another stands between the two houses in the E, a green one lights the shut house beside the theatre. Log steps lead up from the wood straight to the CENTER; a plank bridge crosses the brook and a second flight of logs climbs to the terrace where the stadium stands, a little theatre with a clock over its door. The brook fills a mere, and beyond it two great green ones glow",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "GalarBallonlea"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTKKTTKKTTTTKKTTTTTTTTKKKKTTKKTT",
+  "TTTTTTTTTTTTTTTTTTTTKKTTKKTTTTKKTTTTTTTTKKKKTTKKTT",
+  "TTKKTTTTTT...........TT.........TTTT..........TTTT",
+  "TTKKTTTTTT...........TTt........TTTT..........TTTT",
+  "TTTTTTTT..............t...........TT............TT",
+  "TTTTTTTT..........................TT............TT",
+  "TTKKTT...........................t..............TT",
+  "TTKKTT...........................t..............TT",
+  "TTTT............................................TT",
+  "TTTT.tt.........................................TT",
+  "TTKK.t..........................................TT",
+  "TTKK.....dddddddddddddddddddddddd...............TT",
+  "TT........ddddddd.......dddddddd...t..........TTTT",
+  "TT.................................t..........TTTT",
+  "TT.........tt..............SSS...............tt.KK",
+  "TT.............ddddddddddddddddd..t.............KK",
+  "TTTT..pppp.....ddddddd....ddddd.................TT",
+  "TTTT.pppppppppppppppppppppppppp.................TT",
+  "KK..pppppppppppppppppppppppppppppp..............TT",
+  "KK..ppppppppppppppppppppppppppppppp.............TT",
+  "TTTT.ppppp......ddd.........pppppppp..........KKTT",
+  "TTTT..ppp.......dddd....ttt..pppppp......tt...KKTT",
+  "KKKK.............dddt....t....ppp.........t.TTTTTT",
+  "KKKK.tt..........ddd........................TTTTTT",
+  "TT...t...........ddd......t......t........TTTTKKTT",
+  "TT...............ddd..................t...TTTTKKTT",
+  "KK...............ddd..........................TTTT",
+  "KK...............ddd..........................TTTT",
+  "TT...............dddddddd.....................TTTT",
+  "TT...............dddddddd.....................TTTT",
+  "TT............t..dddddddd...................t.TTTT",
+  "TT..dddddddddd...dddddddd.....................TTTT",
+  "TTTTddddddddddddddddddddddddddd...............TTKK",
+  "TTTT.....dddddddddd..ddddd..dddd..............TTKK",
+  "TTTT..TT.ddddd..tt....ddd...ddddddddddddddd...TTTT",
+  "TTTT..TT..............ddd..........dddddddd...TTTT",
+  "TTTTTT....TT..........ddd.............tttt..TTTTTT",
+  "TTTTTT....TTtttt......SSS...............ttt.TTTTTT",
+  "TTTT.TTTTTTTTTTTT....dddd..........TTTTTTTT.TTTTTT",
+  "TTTT.TTTTTTTTTTTT....dddd..........TTTTTTTT.TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT.dddd.......TTTTTTKKTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT..ddd.......TTTTTTKKTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTdddTTTTTTTT.KKTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTdddTTTTTTTT.KKTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    36
+   ],
+   [
+    17,
+    36
+   ],
+   [
+    17,
+    37
+   ],
+   [
+    27,
+    37
+   ],
+   [
+    27,
+    36
+   ],
+   [
+    31,
+    36
+   ],
+   [
+    31,
+    37
+   ],
+   [
+    34,
+    37
+   ],
+   [
+    34,
+    36
+   ],
+   [
+    49,
+    36
+   ],
+   [
+    49,
+    0
+   ]
+  ],
+  [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    8,
+    13
+   ],
+   [
+    21,
+    13
+   ],
+   [
+    21,
+    14
+   ],
+   [
+    33,
+    14
+   ],
+   [
+    33,
+    12
+   ],
+   [
+    35,
+    12
+   ],
+   [
+    35,
+    0
+   ]
+  ]
+ ],
+ "stamps": [
+  {
+   "what": "high bridge",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "what": "lit green mushroom, house-high",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "what": "lit yellow mushroom, house-high",
+   "x": 7,
+   "y": 22
+  },
+  {
+   "what": "lit yellow mushroom, house-high",
+   "x": 31,
+   "y": 23
+  },
+  {
+   "what": "lit green mushroom, house-high",
+   "x": 38,
+   "y": 2
+  },
+  {
+   "what": "lit green mushroom, house-high",
+   "x": 36,
+   "y": 11
+  },
+  {
+   "what": "stadium",
+   "x": 24,
+   "y": 3,
+   "name": "stadium-door"
+  },
+  {
+   "what": "CENTER",
+   "x": 21,
+   "y": 23,
+   "name": "pokemon-center-door"
+  },
+  {
+   "what": "crooked house, blue",
+   "x": 3,
+   "y": 25,
+   "name": "franks-house-door"
+  },
+  {
+   "what": "crooked house, purple",
+   "x": 27,
+   "y": 26,
+   "name": "second-house-door"
+  },
+  {
+   "what": "crooked house, blue",
+   "x": 40,
+   "y": 27,
+   "name": "elenas-house-door"
+  },
+  {
+   "what": "crooked house, purple",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "lit green mushrooms",
+   "x": 28,
+   "y": 38
+  },
+  {
+   "what": "lantern",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "what": "lantern",
+   "x": 33,
+   "y": 9
+  },
+  {
+   "what": "lantern",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "what": "lantern",
+   "x": 20,
+   "y": 25
+  },
+  {
+   "what": "lantern",
+   "x": 26,
+   "y": 34
+  },
+  {
+   "what": "lantern",
+   "x": 20,
+   "y": 34
+  },
+  {
+   "what": "lantern",
+   "x": 26,
+   "y": 38
+  },
+  {
+   "what": "lantern",
+   "x": 39,
+   "y": 31
+  }
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 22,
+   "to": 24
+  }
+ ],
+ "lowest": 9,
+ "things": {
+  "high bridge": {
+   "about": "the plank bridge of the sheet at the height of the town (11)",
+   "ids": [
+    [
+     751,
+     752,
+     752,
+     752,
+     753
+    ],
+    [
+     754,
+     755,
+     755,
+     755,
+     756
+    ],
+    [
+     757,
+     755,
+     755,
+     755,
+     758
+    ],
+    [
+     754,
+     755,
+     755,
+     755,
+     756
+    ],
+    [
+     759,
+     760,
+     760,
+     760,
+     761
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "elevation": [
+    [
+     null,
+     11,
+     11,
+     11,
+     null
+    ],
+    [
+     null,
+     11,
+     11,
+     11,
+     null
+    ],
+    [
+     null,
+     11,
+     11,
+     11,
+     null
+    ],
+    [
+     null,
+     11,
+     11,
+     11,
+     null
+    ],
+    [
+     null,
+     11,
+     11,
+     11,
+     null
+    ]
+   ]
+  }
+ },
+ "people": [
+  {
+   "x": 12,
+   "y": 11,
+   "who": "MAN_1",
+   "faces": "left"
+  },
+  {
+   "x": 31,
+   "y": 11,
+   "who": "MANIAC",
+   "faces": "up"
+  },
+  {
+   "x": 17,
+   "y": 33,
+   "who": "OLD_WOMAN",
+   "faces": "left"
+  },
+  {
+   "x": 19,
+   "y": 11,
+   "who": "WOMAN_2",
+   "faces": "up"
+  },
+  {
+   "x": 8,
+   "y": 30,
+   "who": "SCHOOL_KID_M",
+   "faces": "up"
+  },
+  {
+   "x": 19,
+   "y": 27,
+   "who": "LITTLE_GIRL",
+   "faces": "up"
+  },
+  {
+   "x": 37,
+   "y": 21,
+   "who": "LITTLE_BOY",
+   "faces": "left"
+  },
+  {
+   "x": 37,
+   "y": 8,
+   "who": "WOMAN_2",
+   "faces": "right"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "who": "OLD_MAN_1",
+   "faces": "left"
+  },
+  {
+   "x": 23,
+   "y": 20,
+   "who": "GIRL_1",
+   "faces": "up"
+  },
+  {
+   "x": 11,
+   "y": 21,
+   "who": "BOY_1",
+   "faces": "left"
+  },
+  {
+   "x": 44,
+   "y": 11,
+   "who": "LASS",
+   "faces": "up"
+  },
+  {
+   "x": 8,
+   "y": 15,
+   "who": "BOY_1",
+   "faces": "down"
+  },
+  {
+   "x": 21,
+   "y": 39,
+   "who": "CAMPER",
+   "faces": "right"
+  },
+  {
+   "x": 25,
+   "y": 31,
+   "who": "GENTLEMAN",
+   "faces": "up"
+  },
+  {
+   "x": 33,
+   "y": 15,
+   "who": "OLD_MAN_1",
+   "faces": "down"
+  }
+ ],
+ "signs": [
+  {
+   "x": 25,
+   "y": 40,
+   "board": "sign",
+   "name": "town-sign"
+  },
+  {
+   "x": 25,
+   "y": 13,
+   "board": "sign",
+   "name": "stadium-sign"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 36,
+   "y": 32,
+   "item": "BIG_MUSHROOM"
+  }
+ ],
+ "marks": {
+  "fly-landing": [
+   23,
+   30
+  ],
+  "elena": [
+   42,
+   34
+  ],
+  "item-tm21-rest": [
+   45,
+   17
+  ],
+  "item-balm-mushroom": [
+   26,
+   25
+  ],
+  "bede-later": [
+   28,
+   12
+  ],
+  "tm78-man": [
+   12,
+   11
+  ]
+ },
+ "fray": true,
+ "trainers": [
+  {
+   "x": 42,
+   "y": 34,
+   "who": "WOMAN_2",
+   "faces": "left",
+   "sees": 4
+  }
+ ],
+ "reasons": [
+  {
+   "what": "kinds of thing, median screen",
+   "why": "the violet sheet has one lawn, one fern and one tree; what makes each screen is its lamp or its lit mushroom"
+  }
+ ]
+}

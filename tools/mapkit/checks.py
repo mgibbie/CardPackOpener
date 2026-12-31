@@ -505,7 +505,7 @@ def _mountain(r, m, g):
     sheet = Sheet(m.game, m.secondary)
     if sheet.walls or r.numbers.get('water, share', 0) > 0.5:
         return
-    flats = {i for c in sheet.rocks if 'rock' in sheet.letters[c] for i in [sheet.letters[c]['rock']['flat'], *sheet.letters[c].get('loose', [])]}
+    flats = {i for c in sheet.rocks if 'rock' in sheet.letters[c] for i in [sheet.letters[c]['rock']['flat'], *sheet.letters[c]['rock'].get('loose', ()), *sheet.letters[c].get('loose', ())]}
     top = np.isin(g.ids, list(flats))
     if top.sum() < ROCK_TOP:
         return

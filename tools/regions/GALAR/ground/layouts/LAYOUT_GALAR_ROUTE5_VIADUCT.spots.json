@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_ROUTE5_VIADUCT","spots":{"hop":[20,13],"feather-1":[9,14],"feather-2":[25,15],"feather-3":[31,12],"item-genius-feather":[17,14],"item-absorb-bulb":[51,24],"item-x-sp-atk":[42,24],"signpost":[50,21],"bridge-sign":[38,11]},"doors":{},"areas":{"choke-milo-arch":[53,12,53,14]},"edges":{"west":{"from":12,"to":15},"east":{"from":12,"to":14}}}

@@ -1,0 +1,358 @@
+{
+ "name": "GalarPathToThePeak",
+ "about": "PATH TO THE PEAK: old stone stairs that change sides from landing to landing, with nothing but sky on both sides",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "GalarCrownpeak"
+ ],
+ "like": "MtPyre_Exterior",
+ "plan": [
+  "oooooooooooo######oooooooooooooo",
+  "oooooooooooo######oooooooooooooo",
+  "oooooooooooo######oooooooooooooo",
+  "oooooooooooo######oooooooooooooo",
+  "oooooooooo..######......oooooooo",
+  "oooooooooouu######......oooooooo",
+  "ooooooo...u.######......oooooooo",
+  "ooooooo.....######..CCCCoooooooo",
+  "ooooooo.....#####CCCCCCCoooooooo",
+  "ooooooo....CSSSSSSCCCCoooooooooo",
+  "oooooooCCCCCSSSSSSCCC.oooooooooo",
+  "oooooooCCCCCSSSSSS....oooooooooo",
+  "oooooCCCCCCCSSSSSS....oooooooooo",
+  "oooooCCC....SSSSSS........oooooo",
+  "ooooo.......######........oooooo",
+  "oooo........#######.......oooooo",
+  "oooo.u.......##########.....oooo",
+  "oooouu......###########..uuuoooo",
+  "oooouu.......###.######..uuuoooo",
+  "oooo.uu......#########...uuuoooo",
+  "ooooooo.........######CCCCCCoooo",
+  "oooooooCCCCC....CSSSSSSCCCCCoooo",
+  "oooooooCCCCCCCCCCSSSSSS.....oooo",
+  "ooooooo....CCCCCCSSSSSS...oooooo",
+  "oooCCCCC.........SSSSSS...oooooo",
+  "oooCCCCC.....####SSSSSS...oooooo",
+  "oooCCCCC..###########...oooooooo",
+  "oooCCCCC..#######.####..oooooooo",
+  "oooCC..###########......oooooooo",
+  "ooo....#######..........oooooooo",
+  "ooCC...######...........oooooooo",
+  "ooCCCCCSSSSSS#.......ooooooooooo",
+  "oo.CCCCSSSSSSC..CCCCCooooooooooo",
+  "oo.....SSSSSSCCCCCCCCooooooooooo",
+  "ooooo..SSSSSSCCCC....ooooooooooo",
+  "ooooo..SSSSSS##...........oooooo",
+  "ooooo..########.........uuoooooo",
+  "ooooooo..#########........oooooo",
+  "ooooooo.###########.......oooooo",
+  "ooooooo.uuu..#######......oooooo",
+  "ooooooouuuuu..#######...CCCCoooo",
+  "ooooooo........#####CCCCCCCCoooo",
+  "ooooooo.......CSSSSSSCCCC...oooo",
+  "ooooo.........CSSSSSS.......oooo",
+  "oooooCCCCCCCCCCSSSSSS..uuuu.oooo",
+  "oooooCCCCCCCCCCSSSSSS..uuuu.oooo",
+  "ooo.CCCCCCCCCC.SSSSSS..uuu.ooooo",
+  "ooo.CCCCCCCCCC.#####.......ooooo",
+  "oooCCCCCCCCCCC####.........ooooo",
+  "oooCCCCCCCCCCC####......oooooooo",
+  "ooooo..##########.......oooooooo",
+  "oooooo.###########....oooooooooo",
+  "ooooooooo######..ooooooooooooooo",
+  "oooooooooooooooooooooooooooooooo",
+  "oooooooooooooooooooooooooooooooo",
+  "oooooooooooooooooooooooooooooooo"
+ ],
+ "height": [
+  "............999999..............",
+  "............999999..............",
+  "............999999..............",
+  "............999999..............",
+  "..........99999999999999........",
+  "..........99999999999999........",
+  ".......99999999999999999........",
+  ".......99999999999999999........",
+  ".......99999999999999888........",
+  ".......999999999998887..........",
+  ".......999998888887776..........",
+  ".......988887777776666..........",
+  ".....88877776666666666..........",
+  ".....777666666666666666666......",
+  ".....666666666666666666666......",
+  "....6666666666666666666666......",
+  "....666666666666666666666666....",
+  "....666666666666666666666666....",
+  "....666666666666666666666666....",
+  "....666666666666666666666666....",
+  ".......666666666666666666666....",
+  ".......666666666666666655555....",
+  ".......555566666655555544444....",
+  ".......4444555555444444444......",
+  "...66655444444444444444444......",
+  "...66655444444444444444444......",
+  "...666554444444444444444........",
+  "...555554444444444444444........",
+  "...554444444444444444444........",
+  "...444444444444444444444........",
+  "..4444444444444444444444........",
+  "..3444444444444444444...........",
+  "..2333344444444444444...........",
+  "..2222233333344443333...........",
+  ".....2222222233332222...........",
+  ".....222222222222222222222......",
+  ".....222222222222222222222......",
+  ".......2222222222222222222......",
+  ".......2222222222222222222......",
+  ".......2222222222222222222......",
+  ".......222222222222222222222....",
+  ".......222222222222222222111....",
+  ".......222222222222221111000....",
+  ".....22222222221111110000000....",
+  ".....55555555420000000000000....",
+  ".....55555555410000000000000....",
+  "...244444444440000000000000.....",
+  "...233333333330000000000000.....",
+  "...222222222220000000000000.....",
+  "...111111111110000000000........",
+  ".....0000000000000000000........",
+  "......0000000000000000..........",
+  ".........00000000...............",
+  "................................",
+  "................................",
+  "................................"
+ ],
+ "things": {
+  "old stone doorway": {
+   "ids": [
+    [
+     724,
+     725,
+     726
+    ],
+    [
+     730,
+     731,
+     732
+    ],
+    [
+     736,
+     737,
+     738
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "door": [
+    1,
+    2
+   ],
+   "about": "the door of the temple in another wall"
+  }
+ },
+ "stamps": [
+  {
+   "what": "old stone doorway",
+   "x": 7,
+   "y": 47,
+   "name": "tunnel-mouth"
+  },
+  {
+   "what": "den",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "what": "den",
+   "x": 19,
+   "y": 28
+  },
+  {
+   "what": "den",
+   "x": 19,
+   "y": 48
+  },
+  {
+   "what": "den red",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "what": "den purple",
+   "x": 22,
+   "y": 35
+  },
+  {
+   "what": "den",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "what": "column",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "what": "column",
+   "x": 5,
+   "y": 33
+  },
+  {
+   "what": "column",
+   "x": 12,
+   "y": 40
+  },
+  {
+   "what": "column",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "broken column",
+   "x": 23,
+   "y": 23
+  },
+  {
+   "what": "broken column",
+   "x": 15,
+   "y": 29
+  },
+  {
+   "what": "broken column",
+   "x": 21,
+   "y": 43
+  },
+  {
+   "what": "broken column",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "what": "broken column",
+   "x": 9,
+   "y": 24
+  },
+  {
+   "what": "fallen column",
+   "x": 7,
+   "y": 41
+  },
+  {
+   "what": "broken column on floor",
+   "x": 13,
+   "y": 35
+  },
+  {
+   "what": "fallen column on floor",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "what": "cloud",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "what": "cloud",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "what": "cloud",
+   "x": 27,
+   "y": 25
+  },
+  {
+   "what": "cloud",
+   "x": 0,
+   "y": 38
+  },
+  {
+   "what": "cloud",
+   "x": 26,
+   "y": 51
+  },
+  {
+   "what": "small cloud",
+   "x": 27,
+   "y": 8
+  },
+  {
+   "what": "small cloud",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "what": "small cloud",
+   "x": 26,
+   "y": 30
+  },
+  {
+   "what": "small cloud",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "what": "small cloud",
+   "x": 28,
+   "y": 34
+  },
+  {
+   "what": "small cloud",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "what": "small cloud",
+   "x": 1,
+   "y": 53
+  }
+ ],
+ "marks": {
+  "item-ice-stone": [4, 29],
+  "item-exp-candy-s": [27, 43],
+  "item-exp-candy-m": [8, 24],
+  "item-exp-candy-l": [10, 8],
+  "den-1": [20, 51],
+  "den-2": [23, 40],
+  "den-3": [18, 29],
+  "den-4": [24, 16],
+  "den-5": [7, 19],
+  "den-6": [18, 6],
+  "strong-druddigon": [16, 48],
+  "strong-frosmoth": [11, 36],
+  "strong-altaria": [22, 40],
+  "strong-absol": [12, 26],
+  "strong-garchomp": [20, 17],
+  "strong-salamence": [14, 5]
+ },
+ "exits": [
+  {
+   "side": "up",
+   "from": 12,
+   "to": 17
+  }
+ ],
+ "reasons": [
+  {
+   "what": "screens with nobody",
+   "why": "the owner of the ridge is the wild: no trainer, no sign and no berry tree stands on PATH TO THE PEAK in GALAR.md; six dens and six strong ones come with the people"
+  }
+ ]
+}

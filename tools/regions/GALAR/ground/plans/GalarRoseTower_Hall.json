@@ -1,0 +1,56 @@
+{
+ "name": "GalarRoseTower_Hall",
+ "about": "the hall of ROSE TOWER by night: every lamp is off, a round bed of roses glows in the middle, a line of light runs round it and on through the way in the back wall to the lifts; a red desk and a blue one with nobody at them, sofas behind the stub walls in the dark corners",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarRosehall", "Building"],
+ "plan": [
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL_.LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL_.LLLLLLLLLLLLLL",
+  ".............._...............",
+  ".............._...............",
+  ".........____________.........",
+  "........__..........__........",
+  "........_............_........",
+  "LLLLL..._............_...LLLLL",
+  "LLLLL..._............_...LLLLL",
+  "LLLLL..._............_...LLLLL",
+  "........_............_........",
+  "........_............_........",
+  "........__..........__........",
+  ".........____________.........",
+  ".............._...............",
+  ".............._...............",
+  ".............................."
+ ],
+ "stamps": [
+  {"what": "bed of flowers", "x": 10, "y": 6},
+  {"what": "pillar", "x": 13, "y": 0},
+  {"what": "pillar", "x": 16, "y": 0},
+  {"what": "rose on the wall", "x": 7, "y": 0},
+  {"what": "rose on the wall", "x": 18, "y": 0},
+  {"what": "red counter", "x": 0, "y": 4},
+  {"what": "blue counter", "x": 24, "y": 4},
+  {"what": "clipped tree", "x": 6, "y": 3},
+  {"what": "clipped tree", "x": 23, "y": 3},
+  {"what": "pillar", "x": 4, "y": 8},
+  {"what": "pillar", "x": 25, "y": 8},
+  {"what": "red sofa", "x": 0, "y": 11},
+  {"what": "clipped tree", "x": 3, "y": 11},
+  {"what": "red sofa", "x": 2, "y": 15},
+  {"what": "clipped tree", "x": 5, "y": 15},
+  {"what": "blue sofa", "x": 27, "y": 11},
+  {"what": "clipped tree", "x": 26, "y": 11},
+  {"what": "blue sofa", "x": 25, "y": 15},
+  {"what": "clipped tree", "x": 24, "y": 15},
+  {"what": "mat", "x": 14, "y": 17, "name": "mat"}
+ ],
+ "warps": [
+  {"x": 14, "y": 1, "name": "lift-hall-door", "from": "up"},
+  {"x": 15, "y": 1, "name": "lift-hall-door", "from": "up"}
+ ],
+ "marks": {"elijah": [17, 4]},
+ "trainers": [
+  {"x": 17, "y": 4, "who": "GENTLEMAN", "faces": "left", "sees": 4}
+ ]
+}

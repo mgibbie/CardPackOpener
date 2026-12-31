@@ -1,0 +1,402 @@
+{
+ "name": "GalarSpikemuth",
+ "about": "SPIKEMUTH: one dead arcade under a roof, walked from W to E; its fronts stand forward and back, most of them shut, neon lies in the wet, and at the end PIERS sings on a stage in a cage",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "GalarSpikemuth"
+ ],
+ "stamps": [
+  {
+   "what": "loose sheet",
+   "door": [
+    2,
+    7
+   ],
+   "name": "hidden-way"
+  },
+  {
+   "what": "CENTER",
+   "door": [
+    7,
+    7
+   ],
+   "name": "pokemon-center-door"
+  },
+  {
+   "what": "great shutter, open",
+   "door": [
+    15,
+    7
+   ],
+   "name": "shutter"
+  },
+  {
+   "what": "store room door",
+   "door": [
+    37,
+    5
+   ],
+   "name": "store-room-door"
+  },
+  {
+   "what": "home",
+   "door": [
+    48,
+    8
+   ],
+   "name": "marnies-home-door"
+  },
+  {
+   "what": "stage",
+   "x": 64,
+   "y": 3
+  },
+  {
+   "what": "shop, guitar",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "what": "shop, dead",
+   "x": 29,
+   "y": 2
+  },
+  {
+   "what": "shop, star",
+   "x": 41,
+   "y": 5
+  },
+  {
+   "what": "shop, half open",
+   "x": 52,
+   "y": 5
+  },
+  {
+   "what": "pink light",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "what": "pink light",
+   "x": 53,
+   "y": 9
+  },
+  {
+   "what": "green light",
+   "x": 41,
+   "y": 9
+  },
+  {
+   "what": "pipe",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "what": "pipe",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "what": "pipe",
+   "x": 35,
+   "y": 2
+  },
+  {
+   "what": "pipe",
+   "x": 58,
+   "y": 5
+  },
+  {
+   "what": "pipe",
+   "x": 62,
+   "y": 3
+  },
+  {
+   "what": "drinks machine",
+   "x": 29,
+   "y": 6
+  },
+  {
+   "what": "drinks machine",
+   "x": 59,
+   "y": 9
+  },
+  {
+   "what": "lamps on a wire",
+   "x": 27,
+   "y": 9
+  },
+  {
+   "what": "lamps on a wire",
+   "x": 44,
+   "y": 13
+  },
+  {
+   "what": "crates",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "what": "crates",
+   "x": 40,
+   "y": 14
+  },
+  {
+   "what": "crates",
+   "x": 57,
+   "y": 15
+  },
+  {
+   "what": "crates",
+   "x": 74,
+   "y": 14
+  },
+  {
+   "what": "crate",
+   "x": 20,
+   "y": 14
+  },
+  {
+   "what": "crate",
+   "x": 56,
+   "y": 16
+  },
+  {
+   "what": "crate",
+   "x": 73,
+   "y": 15
+  },
+  {
+   "what": "crate",
+   "x": 39,
+   "y": 15
+  },
+  {
+   "what": "bags",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "what": "bags",
+   "x": 34,
+   "y": 15
+  },
+  {
+   "what": "bags",
+   "x": 51,
+   "y": 9
+  },
+  {
+   "what": "stall",
+   "x": 56,
+   "y": 12
+  },
+  {
+   "what": "poster, girl",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "poster, girl",
+   "x": 34,
+   "y": 4
+  },
+  {
+   "what": "poster, girl",
+   "x": 46,
+   "y": 7
+  },
+  {
+   "what": "poster, girl",
+   "x": 75,
+   "y": 5
+  },
+  {
+   "what": "poster, bolt",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "what": "poster, bolt",
+   "x": 50,
+   "y": 7
+  },
+  {
+   "what": "poster, mask",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "what": "poster, mask",
+   "x": 28,
+   "y": 5
+  },
+  {
+   "what": "poster, mask",
+   "x": 57,
+   "y": 7
+  },
+  {
+   "what": "drain",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "what": "drain",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "what": "drain",
+   "x": 49,
+   "y": 11
+  }
+ ],
+ "people": [
+  {
+   "x": 12,
+   "y": 9,
+   "who": "BIKER",
+   "faces": "right"
+  },
+  {
+   "x": 27,
+   "y": 7,
+   "who": "BIKER",
+   "faces": "down"
+  },
+  {
+   "x": 50,
+   "y": 12,
+   "who": "BIKER",
+   "faces": "left"
+  },
+  {
+   "x": 58,
+   "y": 10,
+   "who": "BIKER",
+   "faces": "down"
+  },
+  {
+   "x": 57,
+   "y": 11,
+   "who": "MAN_3",
+   "faces": "down"
+  },
+  {
+   "x": 6,
+   "y": 11,
+   "who": "GIRL_1",
+   "faces": "up"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 23,
+   "y": 10,
+   "who": "BIKER",
+   "faces": "left"
+  },
+  {
+   "x": 39,
+   "y": 12,
+   "who": "BIKER",
+   "faces": "left"
+  },
+  {
+   "x": 47,
+   "y": 11,
+   "who": "BIKER",
+   "faces": "left"
+  },
+  {
+   "x": 63,
+   "y": 11,
+   "who": "ROCKER",
+   "faces": "left"
+  }
+ ],
+ "items": [
+  {
+   "x": 37,
+   "y": 13,
+   "item": "MAX_REVIVE"
+  }
+ ],
+ "marks": {
+  "fly-landing": [
+   7,
+   9
+  ],
+  "piers": [
+   69,
+   8
+  ],
+  "marnie": [
+   66,
+   11
+  ],
+  "item-choice-specs": [
+   72,
+   14
+  ],
+  "swap-man": [
+   57,
+   11
+  ]
+ },
+ "areas": {
+  "choke-piers-shutter": [
+   14,
+   8,
+   16,
+   8
+  ],
+  "stage": [
+   68,
+   8,
+   70,
+   8
+  ]
+ },
+ "reasons": [
+  {
+   "what": "kinds of thing",
+   "why": "the whole town is one roofed street of shut fronts: no grass, tree or water can stand in it"
+  },
+  {
+   "what": "dull screens",
+   "why": "the same: what makes each screen is its lit sign and the wet light below it"
+  },
+  {
+   "what": "as wide as",
+   "why": "the light on the wet floor belongs right below its neon sign"
+  }
+ ],
+ "exits": [],
+ "like": "SlateportCity",
+ "fray": false,
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMWWWWWWWWWWWWWWWWWMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMWWWWWWWWWWWWWWWWWMMMMMMMMMMMMMMMMMMMMMMWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWMWWWWWWWWWWWWWWWWWMMMMMMMMMMMMMMMMMMMMMMWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWMWWWWWWWWWWWWWWWWWMWWWWWWWWWWWWWWWWWWWWMWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM.................MWWWWWWWWWWWWWWWWWWWWMWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM.................MWWWWWWWWWWWWWWWWWWWWMF...............M",
+  "M......................................MWWWWWWWWWWWWWWWWWWWWMF...............M",
+  "M............................................................F...............M",
+  "M.................................MM.........................................M",
+  "M.................................MM.........................................M",
+  "MMMM........................MMMMM............................FFFFFFFFFFFFFFFFM",
+  "MMMM.....MMMMMMMMM....MMMMMMMMMMM............................................M",
+  "MMMMMMMMMMMMMMMMMM....MMMMMMMMMMM............................................M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM..........MMMMMMMM..........MMMMMMM........MM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM.......MMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "name": "GalarRoomStation",
+ "about": "the station of many towns: a golden clock taller than the gates, and the train standing behind them",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosStation",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWW",
+  "qqqqqqqqqqqqqqqqqqqqqq",
+  "rrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrr",
+  "eeeeeeeeeeeeeeeeeeeeee",
+  "hhhhhhhhhhffhhhhhWWWWW",
+  ".....hhhhh..hhhhhWWWWW",
+  "......................",
+  "......................",
+  "......................",
+  "......................",
+  "......................",
+  "......................"
+ ],
+ "stamps": [
+  {"what": "arched window", "x": 1, "y": 0},
+  {"what": "poster of the train", "x": 5, "y": 0},
+  {"what": "board of departures", "x": 9, "y": 0},
+  {"what": "arched window", "x": 15, "y": 0},
+  {"what": "arched window", "x": 18, "y": 0},
+  {"what": "coach", "x": 0, "y": 2},
+  {"what": "coach", "x": 4, "y": 2},
+  {"what": "coach with an open door", "x": 8, "y": 2},
+  {"what": "back of the train", "x": 12, "y": 2},
+  {"what": "ticket gates", "x": 5, "y": 7},
+  {"what": "ticket gates", "x": 12, "y": 7},
+  {"what": "ticket window", "x": 17, "y": 6},
+  {"what": "drinks machine", "x": 20, "y": 6},
+  {"what": "mat", "x": 10, "y": 13, "name": "mat"},
+  {"what": "the great clock", "x": 1, "y": 7, "name": "clock"},
+  {"what": "bench", "x": 6, "y": 11},
+  {"what": "bench", "x": 13, "y": 11},
+  {"what": "bench", "x": 18, "y": 12},
+  {"what": "plant", "x": 9, "y": 11},
+  {"what": "plant", "x": 12, "y": 11},
+  {"what": "plant", "x": 21, "y": 11},
+  {"what": "plant", "x": 0, "y": 12},
+  {"what": "suitcases", "x": 16, "y": 10}
+ ],
+ "people": [
+  {"x": 18, "y": 8, "who": "MART_EMPLOYEE", "faces": "down"},
+  {"x": 7, "y": 10, "who": "OLD_WOMAN", "faces": "left"},
+  {"x": 14, "y": 10, "who": "BOY_2", "faces": "up"}
+ ],
+ "marks": {
+  "clerk": [18, 8],
+  "platform": [10, 10],
+  "north-platform": [10, 6],
+  "ticket-clerk": [9, 9]
+ },
+ "areas": {
+  "choke-raihan": [10, 8, 11, 8]
+ }
+}

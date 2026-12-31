@@ -1,0 +1,2491 @@
+{
+ "name": "GalarWyndon",
+ "about": "WYNDON, the capital: terraces of red brick and blue slate, a department store with battlements, pointed towers and a clock tower round a great fountain whose statue spreads white wings, the station with its glass vault, and the monorail on its pillars over the street behind the city wall",
+ "kind": "city",
+ "sheet": [
+  "hoenn",
+  "GalarWyndon"
+ ],
+ "plan": [
+  "bccccccccccccccccccccccccccccccccccccccccccccccc9ccccccccccccc",
+  "bccccccccccccccccccccccccccccccccccccccccccccccc9ccccccccccccc",
+  "bccccccccccccccccccccccccccccccccccccccccccccccc9ccccccccccccc",
+  "bccccccccccccccccccccccccccccccccccccccccccccccc9ccccccccccccc",
+  "bccccccccccccccccccccccccccccccccccccccccccccccc9ccccccccccccc",
+  "bccccccccc#####ccccccccccccccccccccccccccccccccc9ccccccccccccc",
+  "bccccccccc#####ccccccccccccccccccccccccccccccccc9ccccccccccccc",
+  "bc###hh################ccccccccccccccccccccccccc9999#9cccccccc",
+  "bc#####################ccccccccccccccccccccccccc9f9f#fcccccccc",
+  "bb#####################cccccc#######hh######################9h",
+  "bb###=======##=======###ccccc###############################fh",
+  "bb###=999f99##99f99f=###ccccc##99ccccccccccc###cccccccccc#cccc",
+  "bb###=TT99######9TT9=###ccccc##TTccccccccccc###cccccccccc#cccc",
+  "bb###=TTTT######9TT9=###ccccc##TTccccccccccc###cccccccccc#cccc",
+  "bb###=99TTf####9f9f9=###ccccc##99ccccccccccc###cccccccccc#cccc",
+  "bb###=======##=======###ccccc##TTccccccccccc###cccccccccc#cccc",
+  "bb###############cccc###ccccc##TTccccccccccc###cccccccccc#cccc",
+  "bbccccccccccccccccccc###ccccc##f9ccccccccccc###cccccccccc#cccc",
+  "bbccccccccccccccccccc###ccccc##############################9fh",
+  "bbccccccccccccccccccc###ccccc##############################f9h",
+  "bbccccccccccccccccccc###ccccc##ccccccccccccccccccccccccccccccc",
+  "bbccccccccccccccccccccc#############ccccccc9999999999ccccccccc",
+  "bbcccccccccccccccccccc###############cccccc9TT9hhfTT9ccccccccc",
+  "bbcccccccccccccccccc###################ccccfTTf999TTfccccccccc",
+  "bbcc###################################ccccccccccccccccccccccc",
+  "bbcc#################h###############h#99ccccccccccccccccccccc",
+  "bbcccccccccccccccccc#h###############h#TTccccccccccccccccccccc",
+  "bbcccccccccccccccccc#h###############h#TTccccccccccccccccccccc",
+  "bbcccccccccccccccccc###################9fccccccccccccccccccccc",
+  "bb999f9hhccccccccccc###################99ccccccccccccccccccccc",
+  "bbTT99f9fccccccccccc###################TTccccccccccccccccccccc",
+  "bbTTf9cccccccccccccccc###############ccTTccccccccccccccccccccc",
+  "bcccccccccccccccccccccc#############cccf9ccccccccccccccccccccc",
+  "bccccccccccccccccccc999999fc###cf99f9999c#############ccc9f9hh",
+  "bcccccccccccccccccccTT9fTT9c###c9TT99TT9c#############cccff9hh",
+  "bcccccccccccccccccccTTf9TT9c###c9TT9fTT9cccccccccccccccccccccc",
+  "bccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "bccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "bccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "bccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "bccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "bbbb#999999f#####f9999f9###########f9999###f999##########ccccc",
+  "bbbb#9TT9TT9#####9TThh99###########9TTTT###9TT9##########ccccc",
+  "bbbb#fTTfTT9#####9TTf99f###########fTTTT###9TTf##########ccccc",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbb###bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbb###bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {
+   "what": "arcade at the edge",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "CENTER",
+   "x": 10,
+   "y": 0,
+   "name": "pokemon-center-door"
+  },
+  {
+   "what": "two gables at the edge",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "tower",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "tower",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "what": "high gables at the edge",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "what": "tall house at the edge",
+   "x": 39,
+   "y": 0
+  },
+  {
+   "what": "clock tower",
+   "x": 44,
+   "y": 0
+  },
+  {
+   "what": "house",
+   "x": 49,
+   "y": 0,
+   "name": "traders-house-door"
+  },
+  {
+   "what": "two high gables at the edge",
+   "x": 54,
+   "y": 0
+  },
+  {
+   "what": "tower",
+   "x": 59,
+   "y": 0
+  },
+  {
+   "what": "two high gables",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "what": "cafe",
+   "x": 7,
+   "y": 17,
+   "name": "battle-cafe-door"
+  },
+  {
+   "what": "hair salon",
+   "x": 12,
+   "y": 17,
+   "name": "hair-salon-door"
+  },
+  {
+   "what": "boutique",
+   "x": 17,
+   "y": 17,
+   "name": "boutique-door"
+  },
+  {
+   "what": "shut shop",
+   "x": 33,
+   "y": 11
+  },
+  {
+   "what": "house",
+   "x": 38,
+   "y": 11,
+   "name": "isaacs-house-door"
+  },
+  {
+   "what": "store",
+   "x": 47,
+   "y": 11
+  },
+  {
+   "what": "house to the edge",
+   "x": 59,
+   "y": 11
+  },
+  {
+   "what": "fountain on slabs",
+   "x": 26,
+   "y": 23
+  },
+  {
+   "what": "station",
+   "x": 42,
+   "y": 24,
+   "name": "station-door"
+  },
+  {
+   "what": "terrace to the edge",
+   "x": 55,
+   "y": 24
+  },
+  {
+   "what": "tall house",
+   "x": 1,
+   "y": 32
+  },
+  {
+   "what": "two high gables",
+   "x": 9,
+   "y": 27
+  },
+  {
+   "what": "shut shop",
+   "x": 14,
+   "y": 29
+  },
+  {
+   "what": "tower",
+   "x": 54,
+   "y": 33
+  },
+  {
+   "what": "tall house at the edge",
+   "x": 57,
+   "y": 35
+  },
+  {
+   "what": "monorail",
+   "x": 6,
+   "y": 36
+  },
+  {
+   "what": "monorail",
+   "x": 12,
+   "y": 36
+  },
+  {
+   "what": "monorail",
+   "x": 18,
+   "y": 36
+  },
+  {
+   "what": "monorail",
+   "x": 24,
+   "y": 36
+  },
+  {
+   "what": "monorail",
+   "x": 30,
+   "y": 36
+  },
+  {
+   "what": "monorail car",
+   "x": 36,
+   "y": 36
+  },
+  {
+   "what": "monorail",
+   "x": 42,
+   "y": 36
+  },
+  {
+   "what": "open stop",
+   "x": 48,
+   "y": 36
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 22,
+   "y": 22
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 36,
+   "y": 22
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 22,
+   "y": 28
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 36,
+   "y": 28
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 29,
+   "y": 10
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 29,
+   "y": 15
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 46,
+   "y": 12
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 13,
+   "y": 41
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 27,
+   "y": 41
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 33,
+   "y": 41
+  },
+  {
+   "what": "street lamp",
+   "x": 53,
+   "y": 33
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 41,
+   "y": 41
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 57,
+   "y": 12
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "what": "street lamp",
+   "x": 8,
+   "y": 24
+  },
+  {
+   "what": "bench on slabs",
+   "x": 24,
+   "y": 22
+  },
+  {
+   "what": "bench on slabs",
+   "x": 33,
+   "y": 22
+  },
+  {
+   "what": "bench on slabs",
+   "x": 24,
+   "y": 31
+  },
+  {
+   "what": "bench on slabs",
+   "x": 33,
+   "y": 31
+  },
+  {
+   "what": "bench on slabs",
+   "x": 14,
+   "y": 42
+  },
+  {
+   "what": "bench on slabs",
+   "x": 25,
+   "y": 42
+  },
+  {
+   "what": "bench on slabs",
+   "x": 43,
+   "y": 34
+  },
+  {
+   "what": "bench on slabs",
+   "x": 50,
+   "y": 34
+  },
+  {
+   "what": "bench on slabs",
+   "x": 16,
+   "y": 24
+  },
+  {
+   "what": "bench on slabs",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "what": "bench on slabs",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "what": "bench on slabs",
+   "x": 22,
+   "y": 13
+  },
+  {
+   "what": "bench on slabs",
+   "x": 29,
+   "y": 13
+  },
+  {
+   "what": "bench on slabs",
+   "x": 39,
+   "y": 18
+  },
+  {
+   "what": "bench on slabs",
+   "x": 53,
+   "y": 18
+  },
+  {
+   "what": "bench on slabs",
+   "x": 49,
+   "y": 18
+  },
+  {
+   "what": "bench on slabs",
+   "x": 12,
+   "y": 24
+  },
+  {
+   "what": "phone box",
+   "x": 19,
+   "y": 29
+  },
+  {
+   "what": "phone box on slabs",
+   "x": 48,
+   "y": 41
+  },
+  {
+   "what": "phone box",
+   "x": 40,
+   "y": 22
+  },
+  {
+   "what": "manhole",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "what": "manhole",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "what": "manhole",
+   "x": 27,
+   "y": 18
+  },
+  {
+   "what": "manhole",
+   "x": 4,
+   "y": 27
+  },
+  {
+   "what": "manhole",
+   "x": 41,
+   "y": 21
+  },
+  {
+   "what": "manhole",
+   "x": 20,
+   "y": 36
+  },
+  {
+   "what": "manhole",
+   "x": 8,
+   "y": 34
+  },
+  {
+   "what": "manhole",
+   "x": 57,
+   "y": 21
+  },
+  {
+   "what": "treetop",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "what": "treetop",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "what": "treetop",
+   "x": 31,
+   "y": 11
+  },
+  {
+   "what": "treetop",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "what": "treetop",
+   "x": 31,
+   "y": 14
+  },
+  {
+   "what": "treetop",
+   "x": 44,
+   "y": 21
+  },
+  {
+   "what": "treetop",
+   "x": 50,
+   "y": 21
+  },
+  {
+   "what": "treetop",
+   "x": 39,
+   "y": 25
+  },
+  {
+   "what": "treetop",
+   "x": 2,
+   "y": 29
+  },
+  {
+   "what": "treetop",
+   "x": 39,
+   "y": 29
+  },
+  {
+   "what": "treetop",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "what": "treetop",
+   "x": 24,
+   "y": 33
+  },
+  {
+   "what": "treetop",
+   "x": 33,
+   "y": 33
+  },
+  {
+   "what": "treetop",
+   "x": 37,
+   "y": 33
+  },
+  {
+   "what": "treetop",
+   "x": 6,
+   "y": 41
+  },
+  {
+   "what": "treetop",
+   "x": 9,
+   "y": 41
+  },
+  {
+   "what": "treetop",
+   "x": 18,
+   "y": 41
+  },
+  {
+   "what": "treetop",
+   "x": 36,
+   "y": 41
+  },
+  {
+   "what": "treetop",
+   "x": 38,
+   "y": 41
+  },
+  {
+   "what": "treetop",
+   "x": 44,
+   "y": 41
+  }
+ ],
+ "things": {
+  "tall house": {
+   "ids": [
+    [
+     655,
+     656,
+     657,
+     658,
+     659
+    ],
+    [
+     660,
+     661,
+     662,
+     663,
+     664
+    ],
+    [
+     665,
+     666,
+     667,
+     668,
+     669
+    ],
+    [
+     670,
+     671,
+     672,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     681,
+     682,
+     672
+    ],
+    [
+     685,
+     686,
+     686,
+     687,
+     672
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "a terrace house one storey higher, no door on this side"
+  },
+  "shut shop": {
+   "ids": [
+    [
+     655,
+     656,
+     657,
+     658,
+     659
+    ],
+    [
+     660,
+     661,
+     662,
+     663,
+     664
+    ],
+    [
+     665,
+     666,
+     667,
+     668,
+     669
+    ],
+    [
+     670,
+     671,
+     672,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     670,
+     696,
+     697,
+     698,
+     672
+    ],
+    [
+     670,
+     699,
+     700,
+     701,
+     672
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "a shop under a striped awning, its door round the corner"
+  },
+  "open stop": {
+   "ids": [
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     802,
+     803,
+     826,
+     827,
+     802,
+     803
+    ],
+    [
+     804,
+     828,
+     829,
+     830,
+     831,
+     805
+    ],
+    [
+     null,
+     832,
+     833,
+     834,
+     835,
+     null
+    ],
+    [
+     null,
+     836,
+     837,
+     838,
+     839,
+     null
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   ],
+   "about": "the monorail stop with its glass doors to walk in at"
+  },
+  "store": {
+   "ids": [
+    [
+     554,
+     555,
+     555,
+     555,
+     555,
+     555,
+     555,
+     555,
+     555,
+     556
+    ],
+    [
+     680,
+     681,
+     681,
+     681,
+     681,
+     681,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     676,
+     676,
+     676,
+     676,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     681,
+     681,
+     681,
+     681,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     676,
+     676,
+     676,
+     676,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     670,
+     696,
+     697,
+     697,
+     698,
+     704,
+     705,
+     705,
+     706,
+     672
+    ],
+    [
+     670,
+     699,
+     700,
+     700,
+     701,
+     707,
+     708,
+     708,
+     709,
+     672
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "a department store with battlements and long shop windows under striped awnings"
+  },
+  "terrace to the edge": {
+   "ids": [
+    [
+     655,
+     656,
+     657,
+     656,
+     657,
+     656,
+     657
+    ],
+    [
+     660,
+     661,
+     662,
+     661,
+     662,
+     661,
+     662
+    ],
+    [
+     665,
+     666,
+     667,
+     666,
+     667,
+     666,
+     667
+    ],
+    [
+     680,
+     681,
+     681,
+     681,
+     681,
+     681,
+     681
+    ],
+    [
+     675,
+     676,
+     676,
+     676,
+     676,
+     676,
+     676
+    ],
+    [
+     680,
+     681,
+     681,
+     681,
+     681,
+     681,
+     681
+    ],
+    [
+     675,
+     676,
+     676,
+     676,
+     676,
+     676,
+     676
+    ],
+    [
+     680,
+     681,
+     681,
+     681,
+     681,
+     681,
+     681
+    ],
+    [
+     685,
+     686,
+     686,
+     686,
+     686,
+     686,
+     686
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "a tall terrace that goes on beyond the map"
+  },
+  "house to the edge": {
+   "ids": [
+    [
+     655,
+     656,
+     657
+    ],
+    [
+     660,
+     661,
+     662
+    ],
+    [
+     665,
+     666,
+     667
+    ],
+    [
+     680,
+     681,
+     681
+    ],
+    [
+     675,
+     676,
+     676
+    ],
+    [
+     680,
+     681,
+     681
+    ],
+    [
+     685,
+     686,
+     686
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "a house that goes on beyond the map"
+  },
+  "two high gables": {
+   "ids": [
+    [
+     655,
+     656,
+     657,
+     656,
+     657
+    ],
+    [
+     660,
+     661,
+     662,
+     661,
+     662
+    ],
+    [
+     665,
+     666,
+     667,
+     666,
+     667
+    ],
+    [
+     680,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     681,
+     682,
+     672
+    ],
+    [
+     685,
+     686,
+     686,
+     687,
+     672
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "a tall house with two gables"
+  },
+  "arcade at the edge": {
+   "ids": [
+    [
+     655,
+     656,
+     657,
+     656,
+     657,
+     656,
+     657,
+     658,
+     659
+    ],
+    [
+     660,
+     661,
+     662,
+     661,
+     662,
+     661,
+     662,
+     663,
+     664
+    ],
+    [
+     665,
+     666,
+     667,
+     666,
+     667,
+     666,
+     667,
+     668,
+     669
+    ],
+    [
+     680,
+     681,
+     681,
+     681,
+     681,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     676,
+     676,
+     676,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     670,
+     696,
+     697,
+     698,
+     671,
+     696,
+     697,
+     698,
+     672
+    ],
+    [
+     670,
+     699,
+     700,
+     701,
+     671,
+     699,
+     700,
+     701,
+     672
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "the front with three gables over two shops, nothing behind it"
+  },
+  "two gables at the edge": {
+   "ids": [
+    [
+     655,
+     656,
+     657,
+     656,
+     657
+    ],
+    [
+     660,
+     661,
+     662,
+     661,
+     662
+    ],
+    [
+     665,
+     666,
+     667,
+     666,
+     667
+    ],
+    [
+     680,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     681,
+     682,
+     672
+    ],
+    [
+     685,
+     686,
+     686,
+     687,
+     672
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "the house with two gables, nothing behind it"
+  },
+  "high gables at the edge": {
+   "ids": [
+    [
+     655,
+     656,
+     657,
+     656,
+     657,
+     658,
+     659
+    ],
+    [
+     660,
+     661,
+     662,
+     661,
+     662,
+     663,
+     664
+    ],
+    [
+     665,
+     666,
+     667,
+     666,
+     667,
+     668,
+     669
+    ],
+    [
+     680,
+     681,
+     681,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     676,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     681,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     676,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     681,
+     681,
+     681,
+     682,
+     672
+    ],
+    [
+     685,
+     686,
+     686,
+     686,
+     686,
+     687,
+     672
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "the tall front with two gables, nothing behind it"
+  },
+  "tall house at the edge": {
+   "ids": [
+    [
+     655,
+     656,
+     657,
+     658,
+     659
+    ],
+    [
+     660,
+     661,
+     662,
+     663,
+     664
+    ],
+    [
+     665,
+     666,
+     667,
+     668,
+     669
+    ],
+    [
+     670,
+     671,
+     672,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     681,
+     682,
+     672
+    ],
+    [
+     685,
+     686,
+     686,
+     687,
+     672
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "the terrace house one storey higher, nothing behind it"
+  },
+  "two high gables at the edge": {
+   "ids": [
+    [
+     655,
+     656,
+     657,
+     656,
+     657
+    ],
+    [
+     660,
+     661,
+     662,
+     661,
+     662
+    ],
+    [
+     665,
+     666,
+     667,
+     666,
+     667
+    ],
+    [
+     680,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     682,
+     673,
+     674
+    ],
+    [
+     675,
+     676,
+     677,
+     678,
+     679
+    ],
+    [
+     680,
+     681,
+     681,
+     682,
+     672
+    ],
+    [
+     685,
+     686,
+     686,
+     687,
+     672
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "the tall house with two gables, nothing behind it"
+  },
+  "clock tower": {
+   "ids": [
+    [
+     null,
+     749,
+     752,
+     null
+    ],
+    [
+     724,
+     725,
+     725,
+     726
+    ],
+    [
+     720,
+     765,
+     766,
+     722
+    ],
+    [
+     720,
+     773,
+     774,
+     722
+    ],
+    [
+     724,
+     725,
+     725,
+     726
+    ],
+    [
+     720,
+     723,
+     723,
+     722
+    ],
+    [
+     724,
+     725,
+     725,
+     726
+    ],
+    [
+     720,
+     727,
+     727,
+     722
+    ],
+    [
+     728,
+     729,
+     729,
+     730
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "the clock tower of the station street"
+  },
+  "treetop": {
+   "ids": [
+    [
+     462,
+     463
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0
+    ]
+   ],
+   "about": "the top of a round tree over the lawn"
+  }
+ },
+ "exits": [
+  {
+   "side": "down",
+   "from": 28,
+   "to": 30
+  },
+  {
+   "side": "right",
+   "from": 20,
+   "to": 23
+  },
+  {
+   "side": "up",
+   "from": 24,
+   "to": 28
+  }
+ ],
+ "areas": {
+  "monorail-stop": [
+   50,
+   40,
+   51,
+   40
+  ],
+  "choke-semis": [
+   50,
+   41,
+   51,
+   41
+  ]
+ },
+ "marks": {
+  "monorail": [
+   50,
+   40
+  ],
+  "fly-landing": [
+   12,
+   6
+  ],
+  "eric-one": [
+   7,
+   32
+  ]
+ },
+ "signs": [
+  {
+   "x": 32,
+   "y": 43,
+   "board": "sign",
+   "name": "sign-city"
+  },
+  {
+   "x": 49,
+   "y": 41,
+   "board": "sign",
+   "name": "sign-monorail"
+  },
+  {
+   "x": 52,
+   "y": 41,
+   "board": "sign",
+   "name": "sign-fares"
+  },
+  {
+   "x": 45,
+   "y": 33,
+   "board": "sign",
+   "name": "sign-station"
+  },
+  {
+   "x": 31,
+   "y": 20,
+   "board": "sign",
+   "name": "sign-square"
+  },
+  {
+   "x": 23,
+   "y": 19,
+   "board": "sign",
+   "name": "sign-north"
+  },
+  {
+   "x": 55,
+   "y": 20,
+   "board": "sign",
+   "name": "sign-park"
+  }
+ ],
+ "people": [
+  {
+   "x": 25,
+   "y": 27,
+   "who": "LITTLE_BOY",
+   "faces": "right"
+  },
+  {
+   "x": 34,
+   "y": 26,
+   "who": "GENTLEMAN",
+   "faces": "left"
+  },
+  {
+   "x": 17,
+   "y": 27,
+   "who": "WOMAN_2",
+   "faces": "left"
+  },
+  {
+   "x": 10,
+   "y": 26,
+   "who": "LASS",
+   "faces": "up"
+  },
+  {
+   "x": 43,
+   "y": 36,
+   "who": "MAN_3",
+   "faces": "right"
+  },
+  {
+   "x": 27,
+   "y": 38,
+   "who": "BOY_2",
+   "faces": "up"
+  },
+  {
+   "x": 40,
+   "y": 20,
+   "who": "GIRL_1",
+   "faces": "left"
+  },
+  {
+   "x": 45,
+   "y": 14,
+   "who": "OLD_MAN",
+   "faces": "down"
+  },
+  {
+   "x": 54,
+   "y": 21,
+   "who": "MAN_1",
+   "faces": "right"
+  },
+  {
+   "x": 11,
+   "y": 8,
+   "who": "WOMAN_1",
+   "faces": "up"
+  },
+  {
+   "x": 25,
+   "y": 6,
+   "who": "SCHOOL_KID_M",
+   "faces": "down"
+  },
+  {
+   "x": 12,
+   "y": 13,
+   "who": "OLD_WOMAN",
+   "faces": "down"
+  },
+  {
+   "x": 13,
+   "y": 39,
+   "who": "BLACK_BELT",
+   "faces": "right"
+  },
+  {
+   "x": 35,
+   "y": 10,
+   "who": "GIRL_1",
+   "faces": "right"
+  },
+  {
+   "x": 31,
+   "y": 38,
+   "who": "OLD_MAN",
+   "faces": "down"
+  },
+  {
+   "x": 56,
+   "y": 9,
+   "who": "WOMAN_2",
+   "faces": "left"
+  },
+  {
+   "x": 22,
+   "y": 39,
+   "who": "LASS",
+   "faces": "right"
+  },
+  {
+   "x": 38,
+   "y": 22,
+   "who": "MAN_3",
+   "faces": "right"
+  },
+  {
+   "x": 51,
+   "y": 18,
+   "who": "WOMAN_1",
+   "faces": "up"
+  },
+  {
+   "x": 28,
+   "y": 14,
+   "who": "BOY_2",
+   "faces": "up"
+  }
+ ],
+ "items": [],
+ "hidden": []
+}
