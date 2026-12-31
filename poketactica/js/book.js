@@ -21,7 +21,10 @@ export const DEX_MAX = 1025;
 export const GENS = Object.freeze([[1, 151], [152, 251], [252, 386], [387, 493], [494, 649], [650, 721], [722, 809], [810, 905], [906, 1025]]);
 export const genOf = (num) => GENS.findIndex(([a, b]) => num >= a && num <= b) + 1;
 const HIDDEN_REGIONS = new Set(['HOENN2']);   // (gleep's region: nobody can go there yet)
-const REGION_NAME = { KANTO: 'Kanto', JOHTO: 'Johto', HOENN: 'Hoenn', SINNOH: 'Sinnoh', JOHKANTO: 'JohKanto', UNOVA: 'Unova', OTHER: '' };
+const REGION_NAME = { KANTO: 'Kanto', JOHTO: 'Johto', HOENN: 'Hoenn', SINNOH: 'Sinnoh', JOHKANTO: 'JohKanto', OTHER: '' };
+const regionName = (r) => !r ? '' : r in REGION_NAME ? REGION_NAME[r] : r[0] + r.slice(1).toLowerCase();
+/** A region past SINNOH: it opens last and its wild Pokemon are as strong as your team, so its tables' levels mean nothing. */
+const isLater = (r) => !!r && !(r in REGION_NAME);
 const HOW = { land: 'grass', water: 'surfing', fishing: 'fishing', rock_smash: 'Rock Smash', headbutt: 'Headbutt', bug_contest: 'Bug-Catching Contest' };
 export const WHERE_SHOWN = 4;   // (overworld places listed per Pokémon; the rest are counted)
 
@@ -82,12 +85,12 @@ export function wildIndex(enc, regions, more = null) {
 			for (const [k, v] of seen) { if (!out.has(k)) out.set(k, []); out.get(k).push(v); }
 		}
 	}
-	for (const list of out.values()) list.sort((a, b) => a.min - b.min || a.max - b.max);   // (the earliest places first)
+	for (const list of out.values()) list.sort((a, b) => isLater(a.region) - isLater(b.region) || a.min - b.min || a.max - b.max);   // (the earliest places first)
 	return out;
 }
 /** "CeladonCity_Condominiums_1F" / "MAP_ROUTE_26" -> "Celadon City Condominiums 1F" / "Route 26" */
 export function prettyMap(s) {
-	return String(s).replace(/^MAP_/, '').replace(/^(SINNOH|JOHKANTO|UNOVA)_/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/([A-Za-z])(\d)/g, '$1 $2')
+	return String(s).replace(/^MAP_/, '').replace(/^(SINNOH|JOHKANTO|UNOVA|KALOS|ALOLA|GALAR|HISUI|PALDEA|RANSEI)_/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/([A-Za-z])(\d)/g, '$1 $2')
 		.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\b(B ?)?(\d+) ?F\b/gi, (_, b, n) => (b ? 'B' : '') + n + 'F').replace(/\s+/g, ' ').trim();
 }
 
@@ -147,7 +150,7 @@ export function whereToFind(id, data, wild, col = null) {
 	for (const [mapId, balls] of Object.entries(FIGURINE_BALLS)) for (const b of balls) if (b.fig === id) add('ball', `A figurine ball on ${prettyMap(mapId)} (overworld, Lv ${b.lv})`);
 	const places = wild ? wild.get(id) || [] : [];
 	if (places.length) {
-		const shown = places.slice(0, WHERE_SHOWN).map((p) => `${p.region && REGION_NAME[p.region] ? REGION_NAME[p.region] + ' · ' : ''}${p.map} (${p.how}, Lv ${p.min === p.max ? p.min : p.min + '-' + p.max})`).join('; ');
+		const shown = places.slice(0, WHERE_SHOWN).map((p) => `${regionName(p.region) ? regionName(p.region) + ' · ' : ''}${p.map} (${p.how}, ${isLater(p.region) ? 'as strong as your team' : 'Lv ' + (p.min === p.max ? p.min : p.min + '-' + p.max)})`).join('; ');
 		add('wild', `Wild in the overworld: ${shown}${places.length > WHERE_SHOWN ? ` and ${places.length - WHERE_SHOWN} more places` : ''}. 1 catch in 10 also gives its figurine`);
 	}
 	const from = evolvesFrom(id, data);
