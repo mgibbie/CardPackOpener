@@ -16,6 +16,10 @@ Tools (all Node, no packages, no AI spend):
 - `node tools/sprites/pmdstyle.mjs compare` scores every made set: medians against the real ones, and counts outside range.
 - `node tools/sprites/polish.mjs --set <id> --register` makes `<id>-polished` beside it (listed in `spritelab/sets.json`,
   so the owner sees both). The test is `overworld/tests/spritelab_polish_test.mjs`.
+- `node tools/sprites/liven.mjs --set <set> --nums <a,b> --out <new set>` turns stiff walks into stand / step / stand / step
+  (below) and swaps in the back views drawn in `tools/sprites/backs.mjs`. Works on the packed sheets: no raw drawings needed.
+- `node tools/sprites/backface.mjs --set <set>` flags back-facing rows that show a FACE. Run it on every new set. The test
+  of both is `overworld/tests/spritelab_lively_test.mjs`.
 
 ## The format (never changes)
 7 animations (Idle, Walk, Attack, Shoot, Charge, Hurt, Faint), each a PNG of 8 rows = directions (0 Down, 1 DownRight,
@@ -63,10 +67,27 @@ Studied with `/watch` (2026-12-21): an RPG walk cycle (youtube w1EsWjlQL48), "Pi
 | tinted outlines (183) | polish.mjs: dark edge pixels → 0,0,0 (now 0) |
 | flat shadows (95) | polish.mjs: darker shades of a flat family gain saturation (now 27) |
 | stray pixels (68) | polish.mjs: removed, repeated until none (now 1) |
-| stiff walks: change 57% vs 75% (173), bob 1 px vs 2 (112) | NOT YET: needs a walk re-timing / re-draw (a flag, for now) |
+| stiff walks: change 57% vs 75% (173), bob 1 px vs 2 (112) | liven.mjs (2026-12-31; 5 creatures so far: 37% to 65% on average over all 5 directions, bob 2 px or more) |
+| a wrong back view (a face on it, or turned to one side) | backface.mjs flags faces; draw the back in backs.mjs |
 | few inner lines (124) | NOT YET: flag |
 | too few colours (115), short ramps (87) | partly: richer shadows; adding shades needs a redraw |
 | too big: 30 px vs 24 (39) | flag: rescaling pixel art spoils it; regenerate at the right size |
+
+## The walk: stand, step, stand, step (read off the real sheets, 2026-12-31)
+Most real walks are 4 frames, 8,10,8,10. Frames 1 and 3 are the SAME standing picture; 2 and 4 are a step on each foot. On a
+step the head drops 2 px, the body leans over the foot that lands, and that foot reaches 2-3 px further. From the side the
+legs swing apart and the body rocks. Gemini draws 4 near-equal poses instead, which is why its walks look stiff. `liven.mjs`
+sorts a row's own frames into that order and moves them by whole pixels; rows are only added or taken out of the legs, so a
+face is never cut. A creature with no legs needs `slither` (its `GAITS` table, or `--gait -165=slither`): it rises, sways, sinks.
+Look at every creature it makes: a foot in the middle of the body, or a cape over the legs, is where it can go wrong.
+
+## Back views
+- `backface.mjs` is a small net trained on real fronts and backs. On creatures it never saw it flags about 2 in 100 good backs
+  and about half of real fronts. A flag means look; no flag does not prove a back is right. It does not see a back that is
+  merely turned to one side (Baashaun -146): only the eye does.
+- Drawing one (`backs.mjs`): a text grid of the left half, mirrored, with tails as strokes over it. Look at the battle sprite's
+  back (`overworld/data/pokemon/<sprite>-b.png`) and the sheet's own UpRight row first. Two tails drawn evenly read as raised
+  arms or rabbit ears: make them uneven. Stripes across the middle of a back read as a mouth: keep them at its sides.
 
 ## Where the detail went (the owner, 2026-12-22: "a massive degradation of quality between the input and the output")
 Look at the RAW Gemini drawing first (`tools/sprites/raw/<set>/<num>/*.png`, kept locally, gitignored): Felunge's raw
