@@ -1,0 +1,61 @@
+{
+ "name": "HisuiValorCavern",
+ "about": "VALOR CAVERN: a round blue chamber; four pillars carry the marks of high water, and a flat stone waits in a still pool",
+ "kind": "cave",
+ "sheet": ["hoenn", "HisuiCavernValor"],
+ "stamps": [
+  {"what": "flat stone in the water", "x": 10, "y": 5},
+  {"what": "pillar with the marks of the flood", "x": 4, "y": 7},
+  {"what": "pillar with the marks of the flood", "x": 18, "y": 7},
+  {"what": "pillar with the marks of the flood", "x": 6, "y": 12},
+  {"what": "pillar with the marks of the flood", "x": 16, "y": 12},
+  {"what": "round light on the floor", "x": 9, "y": 12},
+  {"what": "way out", "x": 10, "y": 20, "name": "mat"},
+  {"what": "marks of the flood on the wall", "x": 8, "y": 1},
+  {"what": "marks of the flood on the wall", "x": 13, "y": 1},
+  {"what": "drip stones", "x": 5, "y": 15},
+  {"what": "drip stones", "x": 17, "y": 16},
+  {"what": "pebbles", "x": 8, "y": 16},
+  {"what": "pebbles", "x": 19, "y": 14},
+  {"what": "small boulder", "x": 19, "y": 6},
+  {"what": "drip stone", "x": 3, "y": 13},
+  {"what": "drip stone", "x": 20, "y": 10}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 3, "y": 9, "item": "BLUE_SHARD"}
+ ],
+ "hidden": [
+  {"x": 20, "y": 13, "item": "STAR_PIECE"}
+ ],
+ "marks": {"azelf": [11, 10]},
+ "reasons": [
+  {"what": "open share", "why": "one round chamber for a trial"},
+  {"what": "empty rectangle", "why": "one round chamber for a trial"},
+  {"what": "screens with nobody", "why": "AZELF waits here alone"}
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCWWWWWWWWCCCCCCCC",
+  "CCCCCCWWWWWWWWWWWWCCCCCC",
+  "CCCCWWWW........WWWWCCCC",
+  "CCCWWW............WWWCCC",
+  "CCCW...pppppppppp...WCCC",
+  "CCC....ppppppppppp...CCC",
+  "CCW....pppppppppp....WCC",
+  "CCW.....pppppppp.....WCC",
+  "CC.......pppppp.......CC",
+  "CC....................CC",
+  "CC....................CC",
+  "CC....................CC",
+  "CC....................CC",
+  "CC....................CC",
+  "CCC..................CCC",
+  "CCCC................CCCC",
+  "CCCCC..............CCCCC",
+  "CCCCCCC..........CCCCCCC",
+  "CCCCCCCCCC....CCCCCCCCCC",
+  "CCCCCCCCCC...CCCCCCCCCCC",
+  "CCCCCCCCCC...CCCCCCCCCCC"
+ ]
+}

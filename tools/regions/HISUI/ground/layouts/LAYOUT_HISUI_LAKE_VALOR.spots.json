@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_LAKE_VALOR","spots":{"choke-verity":[25,20],"three-trees":[9,35],"alpha-whiscash":[32,26],"wisp-1":[40,10],"onix":[42,30],"combee":[6,13],"barboach":[15,15],"lake-post":[7,22]},"doors":{"cavern-mouth":{"at":[[25,19]],"from":"up"}},"areas":{},"edges":{"west":{"from":22,"to":26},"south":{"from":2,"to":7}}}
