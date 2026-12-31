@@ -117,6 +117,7 @@ try {
 	A(await waitFor(() => E(() => !!(window.G && G.DB && G.DB.save && G.UI.isOpen('scr-menu'))), 60000), 'the game opens on a save whose partner is a fakemon');
 	const col = await E(() => { G.MenuUI.openDex(); const t = [...document.querySelectorAll('#dex-gens .gen-tab')].pop(); return { partner: G.DB.save.partner, tab: t.textContent, on: t.classList.contains('on'), cells: [...document.querySelectorAll('#dex-grid .cell')].length, name: document.querySelector('#dex-detail h3').textContent }; });
 	A(col.partner === 20146 && /^Fakemon/.test(col.tab) && col.on && col.cells === FK.length && col.name === 'Baashaun', 'the save keeps it; the collection has a Fakemon tab with all of them', col);
+	if (SHOTS) await sleep(6000);   // (a guest's first toasts go)
 	await shot('2d-collection.png');
 	const gc = await E(() => {
 		G.UI.show('scr-gacha', true); G.GachaUI.open();
@@ -125,6 +126,7 @@ try {
 		return { tab: t.textContent, got: got && got.map(r => r.dex), desc: document.getElementById('banner-desc').textContent };
 	});
 	A(/^Fakemon/.test(gc.tab) && gc.got && gc.got.length === 10 && gc.got.every(d => d > 20000), 'the gacha has a Fakemon banner that pulls only fakemon', gc);
+	if (SHOTS) await sleep(4000);
 	await shot('2d-gacha.png');
 
 	const run = await E(async () => {
