@@ -1,0 +1,13 @@
+{
+  "of": "KalosGeosengeTown",
+  "map": {"layout": "LAYOUT_KALOS_GEOSENGE_TOWN_FLOWER"},
+  "about": "Geosenge while the crystal flower stands open in the middle of it: cracks in the street, a hole in two roofs",
+  "sheet": ["hoenn", "KalosScar"],
+  "swap": [{"what": "log house", "door": [12, 17], "by": "broken log house"}, {"what": "house 5x4", "door": [11, 28], "by": "broken house 5x4"}],
+  "stamps": [
+    {"what": "crystal flower", "x": 19, "y": 8},
+    {"what": "crack 18-12", "x": 18, "y": 12}, {"what": "crack 25-12", "x": 25, "y": 12}, {"what": "crack 26-12", "x": 26, "y": 12},
+    {"what": "crack 21-14", "x": 21, "y": 14}, {"what": "crack 21-15", "x": 21, "y": 15}, {"what": "crack 21-16", "x": 21, "y": 16},
+    {"what": "splinters 15-17", "x": 15, "y": 17}, {"what": "splinters 13-18", "x": 13, "y": 18}, {"what": "splinters 8-24", "x": 8, "y": 24}, {"what": "splinters 14-28", "x": 14, "y": 28}
+  ]
+}

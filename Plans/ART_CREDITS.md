@@ -13,7 +13,14 @@ pokecrystal disassembly. The project credits:
 
 The pictures of its people that this game had none for come from **POKéMON FIRE ASH** by **Reinhartmax**.
 
-## Kalos, Alola, Galar (to come)
+## Kalos
+Its ground is our own: laid with `tools/mapkit`, on tiles drawn for it by `tools/kalos_tiles` over HOENN's. 30 of its people's pictures come from
+**POKéMON FIRE ASH** by **Reinhartmax**, at half size; one more (ESSENTIA) is one of UNOVA's sheets from there in other colours.
+Nothing else of it is used there. SNOWBELLE CITY
+stands on SINNOH's Snowpoint tiles. The goods and counters of its shops (bicycles, stones, bottles, cakes, mirrors) are drawn for it; its snow, and the sunny
+strip where a wood ends, are HOENN's own pieces in other colours.
+
+## Alola, Galar (to come)
 From **POKéMON FIRE ASH** by **Reinhartmax**, with maps by **Grip** and **JasonParadox64**.
 
 ## Johto's people

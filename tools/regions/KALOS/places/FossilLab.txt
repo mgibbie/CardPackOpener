@@ -1,0 +1,78 @@
+# One long hall: stones on the left, a machine that wakes them in the middle, and pieces of the sky on the right.
+place Fossil Lab   kind building, ground LAYOUT_KALOS_FOSSIL_LAB, music sinnoh_MUS_DPP_LAB
+	door @mat -> Ambrette Town@fossil-lab-door
+	mark bones @2,9 ; mark meteorites @24,5
+
+	person REVIVER scientist#reviver @fossil-reviver, faces down
+		if jaw fossil taken and not tyrunt woken: "You are the one from the cave! And you carry the JAW FOSSIL!" "One switch, one hum, one hundred million years..." ; sound item_get ; set tyrunt woken ; give pokemon TYRUNT ; "It has bitten my sleeve already. Perfectly healthy!"
+		if sail fossil taken and not amaura woken: "You are the one from the cave! And you carry the SAIL FOSSIL!" "One switch, one hum, one hundred million years..." ; sound item_get ; set amaura woken ; give pokemon AMAURA ; "It is cold to the touch, and it is singing. Perfectly healthy!"
+		if Old Amber or Helix Fossil or Dome Fossil or Root Fossil or Claw Fossil or Skull Fossil or Armor Fossil or Cover Fossil or Plume Fossil:
+			ask "I smell old stone. You have something for my machine, have you not?"
+				yes: "One switch, one hum. The lights go down in half the town."
+				no:
+					"It has slept this long. It can wait."
+					end
+			if Old Amber:
+				take Old Amber
+				give pokemon AERODACTYL
+				"AERODACTYL, wide awake! It yawns, and every window rattles."
+				end
+			if Helix Fossil:
+				take Helix Fossil
+				give pokemon OMANYTE
+				"OMANYTE, wide awake! It waves. All of it waves."
+				end
+			if Dome Fossil:
+				take Dome Fossil
+				give pokemon KABUTO
+				"KABUTO, wide awake! It has gone under the table already."
+				end
+			if Root Fossil:
+				take Root Fossil
+				give pokemon LILEEP
+				"LILEEP, wide awake! It thinks that my leg is a rock."
+				end
+			if Claw Fossil:
+				take Claw Fossil
+				give pokemon ANORITH
+				"ANORITH, wide awake! Mind the claws. I did not."
+				end
+			if Skull Fossil:
+				take Skull Fossil
+				give pokemon CRANIDOS
+				"CRANIDOS, wide awake! It has met the wall, and the wall lost."
+				end
+			if Armor Fossil:
+				take Armor Fossil
+				give pokemon SHIELDON
+				"SHIELDON, wide awake! It hides behind its own face. How sweet!"
+				end
+			if Cover Fossil:
+				take Cover Fossil
+				give pokemon TIRTOUGA
+				"TIRTOUGA, wide awake! Wet, slow and in good spirits."
+				end
+			if Plume Fossil:
+				take Plume Fossil
+				give pokemon ARCHEN
+				"ARCHEN, wide awake! It wants to fly and cannot. It does not mind."
+				end
+		then: "This machine wakes what sleeps in stone." "Bring me a fossil, and stand back a little."
+	person STONES scientist#stones @stone-scientist, faces up
+		before power back: "These three fell from the sky in one night." "We knock on them each morning. Out of politeness."
+		before weapon stopped: "When LUMIOSE lay dark, these stones glowed." "It was only a little. I wrote it down in large letters."
+		then: "They hummed when the weapon woke, all three on one note." "I did not like that note."
+	person hiker#four-parts @drive-hiker, faces down
+		once: "I dug up four little plates: red, blue, yellow, white." "They belong into the back of some old hunter made of steel. Nobody has one, so the lab keeps them." "But I also dug up this, and this I may give away." ; give Hard Stone
+		then: "Three hundred million years old, and they mended it with a gun on its back." "People should leave a good bug alone."
+	person sinnoh_scientist_f#wing @26,8, faces up, until ring stronger
+		"We found the claw of something with wings. We are still looking for the rest." "It is a very large rest."
+	person sinnoh_scientist_f#wing-stone @26,8, faces up, from ring stronger
+		"Does your ring tremble, too? It does that near the stone over there." "Take it. We only used it to hold down paper."
+	item Aerodactylite @aerodactylite, from ring stronger
+	person schoolboy#bones @5,8, faces up
+		before cave free: "My teacher said: touch nothing. So I am only pointing."
+		before kalos champion: "They say somebody of my age sent TEAM FLARE home." "Was that you? You are older than I thought."
+		then: "I want to be a CHAMPION and dig up bones." "My teacher says, first the homework."
+	read @meteorites "STONES FROM THE SKY." "DEOXYS is said to change its shape near them. They have waited eleven years for one."
+	read @bones "A TYRANTRUM, half finished." "The left half is a guess."

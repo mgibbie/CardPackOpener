@@ -1,0 +1,165 @@
+# The hub of the wheel: PRISM TOWER on its island, the evening the lights came back, and the parade.
+place Lumiose City Centrico Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_CENTRICO_PLAZA, section Lumiose City
+	west -> Lumiose City Autumnal Avenue, offset 0
+	east -> Lumiose City Hibernal Avenue, offset 0
+	west-2 -> Lumiose City Estival Avenue, offset 30
+	south -> Lumiose City Vernal Avenue, offset 0
+	door @prism-tower-door -> Prism Tower 1F@mat
+
+	# ---- signs
+	sign @prism-tower-sign
+		before tower lit: "PRISM TOWER. Closed: NO LIGHT."
+		then: "PRISM TOWER." "The Gym is upstairs. So is everything else."
+	sign @autumnal-avenue-sign "AUTUMNAL AVENUE. Balls, juice, and the way to MAGENTA PLAZA."
+	sign @hibernal-avenue-sign "HIBERNAL AVENUE. Coffee, and dearer coffee."
+	sign @estival-avenue-sign "ESTIVAL AVENUE. The PRESS and the lottery."
+	sign @vernal-avenue-sign "VERNAL AVENUE. Stones, herbs, coats and poodles."
+
+	# ---- the lights come on
+	person CLEMONT clemont#plaza @before-the-tower, faces up, until tower lit
+		"One more fuse."
+	person BONNIE bonnie#before @15,17, faces right, until tower lit
+		"My brother has the whole tower in his head. He only cannot find the switch." "Talk to him! He forgets that people are waiting."
+	scene The lights of PRISM TOWER   once, talk to CLEMONT, until tower lit
+		CLEMONT "One moment, please. The city has light, but the tower will not have it."
+		CLEMONT faces you
+		CLEMONT "Oh! It is you. We met under the shutter, in VERNAL AVENUE."
+		BONNIE "You were at the POWER PLANT, everybody says so! You brought the light back!"
+		CLEMONT "Then you shall see what it is good for. Hold this. No, that. Thank you."
+		black
+		sound ui_select
+		wait 1
+		"Click."
+		light
+		"High up a lamp goes on. Then the one below it, and the next." "The light runs down the tower and out over the plaza."
+		"Everybody on the plaza says: Ah."
+		BONNIE jumps
+		BONNIE "It works! CLEMONT, it works, and nothing burned!"
+		CLEMONT "Nothing burned. I must write that down."
+		CLEMONT "The Gym is open again. I am its LEADER, by the way. One forgets to say so."
+		CLEMONT "I have built something new for my guests. BONNIE will explain it. It asks questions."
+		BONNIE "I ask the questions! Come inside. And think of a good answer."
+		set tower lit
+		CLEMONT leaves by @prism-tower-door
+		BONNIE leaves by @prism-tower-door
+
+	# ---- BONNIE after the badge: the ribbon of best friends
+	person BONNIE bonnie#plaza @girl-at-the-tower, faces down, from VOLTAGE BADGE
+		if friendship 200 and not bonnie ribbon:
+			"Wait! Your first POKéMON looks at you all the time. It adores you!"
+			"BONNIE takes a ribbon from her own hair and ties it on."
+			sound item_get
+			give Rare Candy "And a sweet for it. That is what best friends get."
+			set bonnie ribbon
+		before bonnie ribbon: "I have a ribbon for a POKéMON that loves its trainer. Really loves." "Walk about a little longer, you two."
+		before weapon stopped: "CLEMONT is mending the floor with the buzzers." "You answered so hard."
+		before kalos champion: "My brother needs a nice wife. You meet so many people. Keep your eyes open!"
+		then: "You are the CHAMPION, and you have been in OUR tower." "I tell every guest which stair you tripped on."
+
+	# ---- the people of the plaza
+	person SERAPHIN worker_m#tower @engineer-behind-the-tower, faces up
+		before tower lit: "Current goes in here. It does not come out up there." "Somewhere in between it is having a rest."
+		before weapon risen: "Eleven thousand lamps. One is broken." "I know which. I will not tell anybody."
+		before weapon stopped: "All the needles went to the left when that thing came up at GEOSENGE." "My stomach too."
+		then: "The broken lamp has mended itself." "I miss it."
+	person DELPHINE reporter_f#tower @photographer, faces left
+		before tower lit: "I have come for a picture of the tower with its lights on." "I am early, I think."
+		before kalos champion: "A hundred pictures of the tower, and a pigeon in each." "Always the same pigeon."
+		then: "I stood in the front row at your parade." "I have a fine picture of a hat."
+	person tourist-f#west @tourist, faces right
+		before tower lit: "The guide book says: a sea of light." "The guide book is from last year."
+		then: "You can see it from every street. We were lost three times, and always came out here."
+	person KLEBER man_2#west @man-on-the-west-side, faces right
+		before broadcast heard: "The water goes round the stage, the plaza round the water, the city round the plaza." "And I stand here and get dizzy."
+		before weapon stopped: "All the HOLO CASTERS spoke at once. The whole plaza, one voice." "Then nobody said anything at all."
+		then: "Do you hear that? Feet, wheels, somebody singing badly." "That is how it ought to sound."
+	person ROSALIE woman_2#east @woman-on-the-east-side, faces left
+		before red cafe talk: "Young people run up that tower to be asked questions." "I am asked enough at home."
+		before weapon stopped: "He gave money for these benches, that LYSANDRE. There is a little plate on each." "I no longer sit."
+		then: "They have unscrewed the little plates." "Now they are only benches. Very good ones."
+	person lass_frlg#stage @girl-on-the-stage, faces right, here if not kalos champion or parade over
+		"This stage belongs to everybody. I am going to sing." "I am only waiting until nobody is here."
+	person boy#stage @boy-on-the-stage, faces left, here if not kalos champion or parade over
+		before kalos champion: "She has been going to sing since Tuesday." "I am her audience."
+		then: "You stood just there, with the medal!" "I have stood on that spot too. It is warm."
+	person gentleman#estival @gentleman-of-estival, faces right
+		before kalos champion: "I read the paper at the PRESS, walk once round the tower, and read it again." "By then it is old."
+		then: "You are on page one, page three, and in the crossword." "Seven letters. I put in BISCUIT."
+	person ZELIE sinnoh_socialite#vernal @beauty-of-vernal, faces left
+		before weapon risen: "I bought a coat in VERNAL AVENUE, to look at the tower in." "The tower looked first."
+		before weapon stopped: "I have packed. Then I unpacked. Where would one go?"
+		then: "I wore the good coat every day after that." "One should not save things up."
+
+	# ---- the parade, straight from the hall of the League
+	person PAMPHILE fat_man#crowd @crowd-1, faces down, here if kalos champion and not parade over
+		"Hooray! Hooray! Which one is it?"
+	person LEONIE little_girl#crowd @crowd-2, faces down, here if kalos champion and not parade over
+		"I can see a shoe! I can see the CHAMPION's shoe!"
+	person BASILE old_man_2#crowd @crowd-3, faces down, here if kalos champion and not parade over
+		"The last parade was for a king." "This one is louder."
+	person IRENE woman_3#crowd @crowd-4, faces down, here if kalos champion and not parade over
+		"I shut the shop. The whole street has shut its shops!"
+	person FLOETTE FLOETTE#home @floette-comes-down, faces down, from scene What a trainer is, until parade over
+		"She turns once round him, and does not leave again."
+	person SYCAMORE sycamore#parade @16,26, faces right, here if kalos champion and not parade over
+		"He stands very still. For once he has no pun ready, and no leaf to show."
+	person SERENA serena#parade @parade-friends, faces up, here if kalos champion and not parade over
+		"He is waiting for you. Not for me, not for the professor." "Go up to him."
+	person SHAUNA shauna#parade @15,26, faces up, here if kalos champion and not parade over
+		"That is the tall man from GEOSENGE!" "He is not scary at all. He is only sad all the way up."
+	person TIERNO tierno#parade @16,28, faces up, here if kalos champion and not parade over
+		"Even the drummers have stopped. I have never heard a crowd be this quiet."
+	person TREVOR trevor#parade @18,28, faces up, here if kalos champion and not parade over
+		"I measured him with my thumb. Nearly three metres."
+	person AZ az#parade @az-fights, faces down, from scene The parade, until parade over
+		"He waits."
+	scene The parade   once, on enter, if kalos champion
+		light
+		sound fanfare victory
+		"LUMIOSE is on its feet. Flags from every window, paper from every roof."
+		SYCAMORE "People of KALOS! I had a speech. The wind has it now."
+		SYCAMORE "So, briefly. There was a morning that nearly did not come. You all remember it."
+		SYCAMORE "These five went down under GEOSENGE, so that it came after all."
+		SYCAMORE "For SERENA, for SHAUNA, for TIERNO, for TREVOR. And for {player}, CHAMPION of KALOS."
+		sound item_get
+		"The professor hangs a medal round your neck." "The HONOR OF KALOS. It is heavier than it looks."
+		SHAUNA jumps
+		SHAUNA "We match! All five of us match!"
+		TIERNO "I have a dance for this. I made it up last night, for six."
+		TREVOR "It is real silver. I bit it. Sorry."
+		SERENA "I wanted to stand where you stand. I still do." "But it suits you. Do not tell anybody I said that."
+		music off
+		"The cheering stops at one end, and then everywhere." "The crowd parts."
+		SERENA !
+		"Somebody comes up on the stage. He is so tall that the flags brush his hair. He looks at you, and waits."
+	scene What a trainer is   once, talk to AZ, until parade over
+		AZ "I am AZ. Long ago I was a king. That is no title. It is a debt."
+		AZ "I have walked through this land for three thousand years, and I never asked what a trainer is."
+		AZ "You are one. Show me. Fight with me."
+		battle AZ#parade (TORKOAL (Return), SIGILYPH (Return), GOLURK (Return)), may lose
+			beaten "So that is it."
+			won: AZ "You fell and got up together. They did not do it for you. They did it with you."
+			lost: AZ "They were beaten, and they looked round for you, not for me. So that is it."
+		heal
+		AZ "I built a machine because I could not bear to lose. You lose, and hold out your hand."
+		AZ "Thank you. It is as if a door had opened, and I had been leaning on it all that time."
+		wait 1
+		"Something falls out of the sky, slowly, like a petal." "It is not a petal."
+		FLOETTE appears at @floette-comes-down
+		cry FLOETTE
+		AZ !
+		AZ faces up
+		AZ "..." "It is you."
+		FLOETTE walks to @18,22
+		FLOETTE faces down
+		AZ "Three thousand years. I looked behind every hill." "You were waiting until I had stopped being that king."
+		FLOETTE heart
+		cry FLOETTE
+		SHAUNA "I am not crying. It is the paper. It gets in your eyes."
+		SYCAMORE "Look well, all of you. Nobody will ever believe us."
+		sound fanfare victory
+		"The cheering goes on until the lamps come on, and a good while after."
+		set parade over
+		black
+		wait 1
+		warp to Vaniville Town Grace's House 2F@2,4

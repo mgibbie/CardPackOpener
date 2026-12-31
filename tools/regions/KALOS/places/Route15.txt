@@ -1,0 +1,145 @@
+# A village that the leaves have taken back. RANGERS wait in the heaps, LYSANDRE speaks to the whole land as you cross the bridge.
+place Route 15   kind route, ground LAYOUT_KALOS_ROUTE15
+	east -> Dendemille Town, offset 2
+	south -> Route 16, offset 10
+	door @laverre-gate -> Laverre City Route 15 Gate@east
+	door @ruin-stairs -> Lost Hotel North@stairs
+	mark river-below @22,46 ; mark west-wall @14,14 ; mark middle-house @52,14 ; mark standing-stone @47,15 ; mark sisters-window @43,28
+
+	sign @route-15-sign
+		"ROUTE 15, the BRUN WAY." "Please leave the leaves where they lie."
+	sign @crossing-sign
+		"EAST: DENDEMILLE TOWN." "SOUTH: ROUTE 16. Bring somebody strong."
+	sign @south-sign
+		"BOULDERS ON THE ROAD." "ROUTE 16 lies behind them. It is not in a hurry."
+	read @west-wall
+		"A wall with a window in it, and no house behind." "Someone still washes the pane."
+	read @middle-house
+		"Half a house. The bed was in the other half."
+	read @standing-stone
+		"A grey stone, taller than you." "The leaves fall all round it, and never on it."
+
+	# ---- one voice over the whole land, on the middle of the bridge
+	scene A voice on the bridge   once, step on @36,20..@36,21
+		"Your HOLO CASTER rings, and so does every other one between here and the sea."
+		"A man with hair like a flame looks at all of KALOS at once."
+		you walk to @holo-caster
+		you face right
+		LYSANDRE appears at @holo-caster+1,0
+		LYSANDRE faces left
+		LYSANDRE "People of KALOS. I am LYSANDRE, and I made the box that you hold in your hand."
+		LYSANDRE "I will be brief. Our professors have looked into what they call MEGA EVOLUTION."
+		LYSANDRE "For a moment a POKéMON becomes more than it was. More strength. More beauty."
+		LYSANDRE "But there is not enough of that light for everybody. There never is enough, of anything."
+		LYSANDRE "So I ask you what I ask myself at night. If a thing is beautiful, who should be allowed to keep it?"
+		LYSANDRE "Think about it. You will hear from me again."
+		LYSANDRE vanishes
+		"The picture folds up." "Under the bridge the river goes on as if nobody had spoken."
+	person woman_3#bridge @39,20, faces down
+		if not scene A voice on the bridge: "The river is the only thing here that hurries."
+		before broadcast heard: "My HOLO CASTER rang, and a man asked me who should keep what is beautiful." "I was hanging out the washing."
+		before weapon stopped: "I threw the little box off the bridge after that second voice." "It still talks down there."
+		before kalos champion: "The river is quiet again." "I would have been sorry about the river."
+		then: "The new CHAMPION! On my bridge! Do you want to see where I threw that box?"
+	person old_man_1#village @12,20, faces right
+		before broadcast heard: "I was the postman of this village." "Now I bring the leaves from one door to the other."
+		before weapon stopped: "They say everything will be over by night." "I have heard that before, from a tree."
+		then: "Still here, the leaves and I." "One of us has work to do."
+
+	# ---- heaps of leaves
+	scene A heap that breathes   once, step on @leaf-heap-1
+		"The leaves under your feet are warm." "They were not leaves."
+		cry FOONGUS
+		battle wild FOONGUS
+			gone: "The heap has got a good deal smaller."
+			ran: "Leaves settle where it stood."
+	scene A heap with a tail   once, step on @leaf-heap-2
+		"Something in this heap pulls its tail in."
+		cry TRICWE
+		battle wild TRICWE
+			gone: "Now it is a heap like all the others."
+			ran: "It has dived into the next heap."
+	scene A heap with teeth   once, step on @leaf-heap-3
+		"The heap says: GRRR." "Heaps do not say that."
+		cry LIEPARD
+		battle wild LIEPARD
+			gone: "Quiet. Only leaves."
+			ran: "The heap is empty, and still a little warm."
+	scene A heap of leaves   once, step on @leaf-heap-4
+		"A heap of leaves." "You wait. It really is a heap of leaves."
+
+	trainer SILAS ranger-m @ranger-silas, faces right, sees 4
+		QUAGSIRE, BEARTIC
+		meet "HA! You took me for a heap of leaves! Everybody does!"
+		beaten "I should have stayed in the heap."
+		talk "We RANGERS hide so that nobody is afraid of us." "...Yes, I see now where that goes wrong."
+	trainer DEAN ranger-m @ranger-dean, faces down, sees 4
+		WATCHOG, SWOOBAT, SEADRA
+		meet "I count every leaf that comes down in this village. You kicked up thirty!"
+		beaten "And now I have lost count."
+		talk "One. Two. Three..." "Kindly walk round."
+	trainer KEITH ranger-m @ranger-keith, faces left, sees 4
+		GABITE
+		meet "Nobody goes south without looking at my GABITE. He made that hole there!"
+		beaten "He will dig a new one and sit in it."
+		talk "Two boulders lie on the road to ROUTE 16." "He says he had nothing to do with it."
+	trainer PEDRO ranger-m @ranger-pedro, faces up, sees 4
+		VILEPLUME
+		meet "Do you smell that? That is not the leaves!"
+		beaten "The wind has turned. Now I smell it myself."
+		talk "On a warm day they know in DENDEMILLE that we are here."
+	trainer LUNA hex @hex-maniac-luna, faces down, sees 3
+		CHIMECHO
+		meet "Ring, ring. Who is there? It is you. It was going to be you."
+		beaten "Ring, ring. Nobody is there any more."
+		talk "The people who left this village forgot one thing." "The echo."
+	trainer CARRIE hex @hex-maniac-carrie, faces up, sees 2
+		LITWICK, DUOSION
+		meet "Do not step on the shadows. Two of them are mine."
+		beaten "One shadow is limping."
+		talk "At night there is light behind the windows here." "And there is nothing behind the windows."
+	trainer RUNE & RIME hex & hex @mysterious-sister-rune & @mysterious-sister-rime, faces down, sees 2, class Mysterious Sisters
+		DRIFBLIM & FLOETTE
+		meet "One of us is lying." & "She is not."
+		beaten "I said we would win." & "She was lying."
+		talk "Behind this wall lies something good. I am the one who lies." & "Do not believe a word."
+	trainer MAHALYN fairy-girl @fairy-tale-girl-mahalyn, faces down, sees 4
+		DEDENNE, AROMATISSE
+		meet "Good day, traveller! Are you the prince, or the wolf?"
+		beaten "The wolf, then. I should have seen the feet."
+		talk "In my story the village falls asleep for a hundred years." "Nobody has come yet to wake it. Too many leaves."
+
+	# ---- things
+	item Macho Brace @macho-brace
+	item Protein @protein
+	item Stone Plate @stone-plate
+	item TM Dark Pulse @tm97
+	item Stardust @pretty-wing
+	item Full Heal @full-heal
+	item PP Up @pp-up
+	item Revive @revive
+	item Net Ball @net-ball
+	item Dire Hit @dire-hit
+	hidden HP Up @hidden-hp-up
+	hidden X Defend @hidden-x-defense
+	hidden Tiny Mushroom @hidden-tiny-mushroom
+	hidden Antidote @hidden-antidote
+	berry Leppa @leppa-berry
+	rock @cracked-rock-west-ruin
+	rock @cracked-rock-sisters
+	rock @cracked-rock-cliff
+	boulder @boulder-west
+	boulder @boulder-east
+	reach @macho-brace from @route-15-sign needs ROCK SMASH
+	reach @protein from @route-15-sign needs ROCK SMASH
+	reach @full-heal from @route-15-sign needs SURF
+	reach @pp-up from @route-15-sign needs SURF
+	reach @hidden-tiny-mushroom from @route-15-sign needs SURF
+	reach @tm97 from @river-below needs SURF, WATERFALL
+	reach @stone-plate from @river-below needs SURF, WATERFALL, ROCK SMASH
+
+	# ---- wild
+	wild grass: MIGHTYENA 15, LIEPARD 15, SKORUPI 20, FOONGUS 22, WATCHOG 10, PAWNIARD 10, KLEFKI 12, MURKROW 8, TRICWE 12, RATSY 10, rare MEOWSTIC
+	wild water: LOMBRE 66, FLOATZEL 34
+	# the engine reads the ten places in order: 1-2 Old Rod, 3-5 Good Rod, 6-10 Super Rod
+	wild rods: POLIWAG 50, POLIWAG 50, BASCULIN 35, BASCULIN 35, POLIWHIRL 30, POLIWHIRL 30, POLIWHIRL 20, POLIWHIRL 15, BASCULIN 20, BASCULIN 15

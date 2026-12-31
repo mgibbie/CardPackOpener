@@ -83,13 +83,15 @@ async function waitFor(fn, ms) {
 	// move really exists — those need no ITEMS entry, the engine resolves them.
 	const moves = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(DATA, 'moves_battle.json'), 'utf8'))));
 	const resolvesAsTM = id => /^(tm|hm)\d+$/.test(id) || (/^tm(.+)$/.test(id) && moves.has(id.slice(2)));
+	const own = f => { try { return JSON.parse(fs.readFileSync(path.join(DATA, 'scripts', f.replace('_map', '')), 'utf8')); } catch { return {}; } };
+	const plain = (f, s) => { const ops = own(f)[s]; return !Array.isArray(ops) || ops.some(o => o.op === 'finditem'); };
 	const unknown = new Set();
 	for (const f of fs.readdirSync(path.join(DATA, 'maps'))) {
 		let d; try { d = JSON.parse(fs.readFileSync(path.join(DATA, 'maps', f), 'utf8')); } catch { continue; }
 		for (const o of (d.object_events || [])) {
 			const s = o.script || '';
 			if (!s.includes('_EventScript_Item')) continue;
-			const id = ballId(s);
+			const id = plain(f, s) ? ballId(s) : null;   // (a ball with a script of its own runs it: its name holds no item)
 			if (id && !ITEMS.has(id) && !resolvesAsTM(id)) unknown.add(id);
 		}
 	}

@@ -1,0 +1,127 @@
+# The north-west spoke: balls, juice, Le Yeah, and a red café in the alley.
+place Lumiose City Autumnal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_AUTUMNAL_AVENUE, section Lumiose City
+	north -> Lumiose City North Boulevard West, offset -36
+	east -> Lumiose City Centrico Plaza, offset 0
+	west -> Lumiose City Magenta Plaza, offset 0
+	door @poke-ball-boutique-door -> room Poké Ball Boutique
+	door @juice-shoppe-door -> room Juice Shoppe
+	door @restaurant-le-yeah-door -> room Restaurant Le Yeah
+	door @cafe-lysandre-door -> Lysandre Labs Café@mat
+
+	sign @autumnal-avenue-sign "AUTUMNAL AVENUE, the avenue of autumn." "Please do not rake. It is meant to look like this."
+	sign @magenta-plaza-sign "MAGENTA PLAZA, through the alley."
+	sign @centrico-plaza-sign "CENTRICO PLAZA, to the right."
+
+	person HELOISE sinnoh_socialite#red @lady-in-red, faces right
+		before red cafe talk: "CAFé LYSANDRE. Red walls, red cups, red sugar." "Everybody who is anybody. Are you anybody?"
+		before broadcast heard: "He never raises his voice." "That is how one knows that he is rich."
+		before weapon stopped: "I drank coffee there every day. Every day!" "And now he says that. In the same voice."
+		then: "I have given all my red things away." "The poor now look very elegant."
+	person GUSTAVE worker_m#alley @man-in-the-alley, faces up
+		before broadcast heard: "I bring coffee to that café. Forty sacks a week." "For six tables. Somebody is very awake down there."
+		before weapon stopped: "Down there. Did you hear me? I always said it." "DOWN there."
+		then: "No more sacks for the red café." "My back is grateful to you."
+	person boy#balls @boy-at-the-boutique, faces up
+		before factory free: "The good balls are nearly sold out." "The FACTORY sends no more, and nobody says why."
+		then: "All the colours are back." "I can only pay for looking."
+	person ANSELME garcon#yeah @waiter, faces down
+		before kalos champion: "Le YEAH, good day. Our cooks wish to see you fight before they feed you."
+		then: "Le YEAH has a dish named after you." "It is very hot, and it wins."
+	person little_girl#garden @girl-in-the-garden, faces down
+		"I collect leaves by colour. Red, yellow, gold." "One was green. I sent it back."
+	person old_man_1#garden @man-in-the-garden, faces up
+		before weapon stopped: "A gust took my hat in spring." "It is up in that tree, and a FLETCHLING lives in it."
+		then: "The hat came down when the earth shook." "Three eggs in it. I went and bought another hat."
+	person LEANDRE skater-m#runner @runner, faces down
+		"I run up the avenue in the morning and roll down in the evening." "The rest I do in between."
+	person tourist-m#autumnal @tourist, faces right
+		before broadcast heard: "Which way is the red café? Everybody told me to follow the smell of money."
+		then: "I sat in the red café on my first day. I even took a spoon." "Do I have to hand it in?"
+
+	# ============ balls
+	room Poké Ball Boutique   ground LAYOUT_KALOS_ROOM_STORE
+		person clerk#boutique @seller, faces right
+			"A ball for every water, and one for every hour of the night."
+			sells Great Ball 600, Ultra Ball 1200, Net Ball 1000, Dive Ball 1000, Nest Ball 1000, Repeat Ball 1000, Timer Ball 1000, Quick Ball 1000, Dusk Ball 1000, Heal Ball 300, Luxury Ball 1000, Premier Ball 200
+		person EGLANTINE schoolgirl#boutique @ball-stand, faces up
+			daily:
+				"I get three balls a day for dusting the shelf, and I have no POKéMON."
+				choose "Which would you like?" The pink ones, The black ones
+					The pink ones: give Heal Ball 3 "They make well again."
+					The black ones: give Luxury Ball 3 "They make happy."
+					leave: "Then they go back on the shelf. And I dust them tomorrow."
+			then: "Tomorrow I dust again."
+		person rich_boy#boutique @customer, faces left
+			"I buy the ball first, and then the POKéMON to go with it." "It is a matter of colour."
+
+	# ============ juice
+	room Juice Shoppe   ground LAYOUT_KALOS_LUMIOSE_CITY_JUICE_SHOPPE
+		person PRUNE woman_2#juice @seller, faces right
+			if Lansat Berry and Starf Berry:
+				ask "Is that a LANSAT and a STARF BERRY? I could make you the RARE SODA. Shall I?"
+					yes: take Lansat Berry ; take Starf Berry ; "She turns the handle, and the machine begins to glow." ; give Rare Candy 4 "What sinks to the bottom goes hard. Those are the best bits."
+					no: "I shall dream of it all the same."
+			if money 5000:
+				choose "A glass that makes a POKéMON grow in one thing? It is 5000." Purple for HP, Red for Attack, Yellow for Defense, Blue for Sp. Atk, Green for Sp. Def, Pink for Speed
+					Purple for HP: take money 5000 ; give HP Up "Sweet, and a little heavy."
+					Red for Attack: take money 5000 ; give Protein "It bites back."
+					Yellow for Defense: take money 5000 ; give Iron "More a wall than a drink."
+					Blue for Sp. Atk: take money 5000 ; give Calcium "It prickles behind the eyes."
+					Green for Sp. Def: take money 5000 ; give Zinc "It tastes of rain."
+					Pink for Speed: take money 5000 ; give Carbos "Drink it before it runs off."
+					leave: "Then just breathe in. That costs nothing."
+			then: "A glass is 5000, dear. The berries come a long way."
+		person ARISTIDE fat_man#juice @customer, faces down
+			daily: "I ordered the COLOURFUL SHAKE for my POKéMON, and it is much too big. Do share it!" ; heal "Everybody drinks from one glass. They look at you, and are glad." ; "That was the last of it."
+			then: "One big shake a day." "The doctor said none, so I took the middle."
+		read @glasses "Glasses in every colour." "One is black, and bubbles by itself: DO NOT SERVE."
+
+	# ============ Le Yeah
+	room Restaurant Le Yeah   ground LAYOUT_KALOS_ROOM_RESTAURANT
+		person VALERE garcon#maitre @waiter, faces down
+			if money 15000 and not yeah seated:
+				ask "Four cooks, four rounds, and a basket of BIG MUSHROOMS after. The table is 15000."
+					yes: take money 15000 ; set yeah seated ; "The table is yours, today and always. Speak to any of the cooks."
+					no: "The door is open. The purse need not be."
+			before yeah seated: "A table is 15000." "For less I can show you where you would have sat."
+			if TALIA#yeah-1 beaten and GEORGES#yeah-2 beaten and YANNICK#yeah-3 beaten and ALBERN#yeah-4 beaten and not yeah eaten:
+				"All four! The kitchen is in tears." "That is partly the onions." ; give Big Mushroom 6 "The basket, as promised." ; set yeah eaten
+			before yeah eaten: "The cooks cook for you as soon as they have lost to you." "All four of them, please."
+			if money 15000:
+				ask "The basket once more? It is 15000, with bread."
+					yes: take money 15000 ; give Big Mushroom 4 "With bread, and with a bow."
+					no: "Then only sit and be admired."
+			then: "Your table is always free." "The basket is not. It is 15000."
+		trainer TALIA chef#yeah-1 @cook-1, faces right, from yeah seated
+			SIGILYPH, EMOLGA, MANTINE
+			meet "Three light things, whipped up like egg white!"
+			beaten "It has fallen in!"
+			talk "Never open the oven too early. That is the whole secret."
+			rematch daily, team SIGILYPH, EMOLGA, MANTINE
+				ask "The oven is hot again. A second helping?"
+				beaten "Fallen in again! I blame the draught."
+		trainer GEORGES chef#yeah-2 @cook-2, faces down, from yeah seated
+			PIDGEOTTO, DUGTRIO, SHUCKLE
+			meet "The main course takes time. SHUCKLE has been in the pot since Monday."
+			beaten "Overcooked."
+			talk "Slowly, slowly. Good things stand on a small flame."
+			rematch daily, team PIDGEOTTO, DUGTRIO, SHUCKLE
+				ask "SHUCKLE is nearly done. Will you try?"
+				beaten "One more week, I think."
+		trainer YANNICK chef#yeah-3 @cook-3, faces down, from yeah seated
+			ZANGOOSE, ZANGOOSE, ZANGOOSE
+			meet "I do the cutting here. Three of them, and thirty claws!"
+			beaten "Cut to size, I am."
+			talk "I do not own one knife. Why should I?"
+			rematch daily, team ZANGOOSE, ZANGOOSE, ZANGOOSE
+				ask "The carrots are done. Shall we cut something else?"
+				beaten "Into cubes!"
+		trainer ALBERN chef#yeah-4 @cook-4, faces up, from yeah seated
+			SIMISAGE, SIMISEAR, SIMIPOUR
+			meet "ROGER of Le NAH was my teacher. My three are grown up."
+			beaten "Do not tell ROGER!"
+			talk "He wrote me a card. It says: more salt."
+			rematch daily, team SIMISAGE, SIMISEAR, SIMIPOUR
+				ask "More salt this time! Shall we?"
+				beaten "Too much salt."
+		read @grand-table "Four chairs, four forks, one spoon." "The spoon is for the winner."

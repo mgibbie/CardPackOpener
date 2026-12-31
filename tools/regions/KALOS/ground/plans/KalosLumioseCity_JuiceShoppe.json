@@ -1,0 +1,37 @@
+{
+ "name": "KalosLumioseCity_JuiceShoppe",
+ "about": "A juice bar: a machine with three tanks along the wall, glasses in every colour, crates of fruit",
+ "kind": "mart",
+ "sheet": ["hoenn", "KalosStall", "Building"],
+ "things": {
+  "shade beside the counter": {"ids": [[518], [518], [514]], "solid": [[0], [0], [0]]},
+  "shade below the counter": {"ids": [[522, 520, 520]], "solid": [[0, 0, 0]]}
+ },
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "counter", "x": 0, "y": 1},
+  {"what": "shade beside the counter", "x": 3, "y": 3},
+  {"what": "shade below the counter", "x": 0, "y": 5},
+  {"what": "clock", "x": 4, "y": 0},
+  {"what": "juice machine", "x": 5, "y": 0, "name": "machine"},
+  {"what": "bottle rack", "x": 7, "y": 0, "name": "glasses"},
+  {"what": "bottle rack", "x": 9, "y": 0},
+  {"what": "crates of fruit", "x": 7, "y": 4, "name": "fruit"},
+  {"what": "crates of fruit", "x": 9, "y": 6},
+  {"what": "mat", "x": 4, "y": 7, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "MART_EMPLOYEE", "faces": "right"},
+  {"x": 6, "y": 4, "who": "FAT_MAN", "faces": "down"}
+ ],
+ "marks": {"seller": [1, 3], "customer": [6, 4], "before-the-counter": [3, 3]}
+}

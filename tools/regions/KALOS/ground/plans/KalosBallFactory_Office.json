@@ -39,11 +39,11 @@
   {"what": "mat", "x": 7, "y": 9, "name": "mat"}
  ],
  "marks": {
-  "president": [5, 4],
+  "president": [5, 5],
   "celosia": [6, 6],
   "bryony": [9, 6],
-  "rival": [8, 8],
-  "you": [7, 8],
+  "rival": [8, 7],
+  "you": [7, 7],
   "worker-1": [10, 7],
   "worker-2": [4, 7]
  }

@@ -149,6 +149,21 @@ def gravel(set_, joins='', c='s'):
     set_.know('road', blob)
 
 
+SNOW = {11: 'ffffff', 12: 'e8e8f0', 13: 'c8d8f0', 14: 'b4c8e4'}          # the snow Route 17 lies in (Sinnoh's), as colours of Hoenn's sandy path
+
+
+def snow(set_, c='*'):
+    """snow on the lawn where a snowfield begins: again the sandy path's own pieces, in the palette `snow`"""
+    bank = set_.banks['snow'] << 12
+    old = gamedata.read('tilesets/emerald_primary_general_metatiles.json')
+    ids = [280, 281, 282, 288, 289, 290, 296, 297, 298]
+    set_.letters[c] = {'name': 'snow on the lawn', 'joins': 's', 'blob': [set_.metatile([w & 0xFFF | bank for w in old['metatiles'][i][:4]], [0] * 4, 0) for i in ids]}
+
+
+def snow_colours(general):
+    return [SNOW.get(i, c[1:]) for i, c in enumerate(general[5])][1:]
+
+
 def gravel_colours(general):
     return [PALE_GRAVEL.get(i, c[1:]) for i, c in enumerate(general[5])][1:]
 

@@ -1,0 +1,193 @@
+# One hut with eighteen doors. Behind each lies a round meadow that somebody you know has taken to heart.
+place Friend Safari   kind building, music emerald_MUS_SAFARI_ZONE
+
+	floor Hut   ground LAYOUT_KALOS_FRIEND_SAFARI_HUT
+	floor Normal Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Fire Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Water Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Grass Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Electric Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Ice Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Fighting Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Poison Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Earth Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Flying Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Psychic Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Bug Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Rock Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Ghost Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Dragon Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Shade Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Steel Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	floor Fairy Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
+	on Hut:
+		door @mat -> Kiloude City@friend-safari-door
+		door @normal-door -> floor Normal Meadow@way-out
+		door @fire-door -> floor Fire Meadow@way-out
+		door @water-door -> floor Water Meadow@way-out
+		door @grass-door -> floor Grass Meadow@way-out
+		door @electric-door -> floor Electric Meadow@way-out
+		door @ice-door -> floor Ice Meadow@way-out
+		door @fighting-door -> floor Fighting Meadow@way-out
+		door @poison-door -> floor Poison Meadow@way-out
+		door @ground-door -> floor Earth Meadow@way-out
+		door @flying-door -> floor Flying Meadow@way-out
+		door @psychic-door -> floor Psychic Meadow@way-out
+		door @bug-door -> floor Bug Meadow@way-out
+		door @rock-door -> floor Rock Meadow@way-out
+		door @ghost-door -> floor Ghost Meadow@way-out
+		door @dragon-door -> floor Dragon Meadow@way-out
+		door @dark-door -> floor Shade Meadow@way-out
+		door @steel-door -> floor Steel Meadow@way-out
+		door @fairy-door -> floor Fairy Meadow@way-out
+		read @normal-sign
+			"NORMAL. TREVOR'S MEADOW." "Nothing special behind this door. It says so proudly."
+		read @fire-sign
+			"FIRE. TIERNO'S MEADOW." "Handle: hot."
+		read @water-sign
+			"WATER. SIEBOLD'S MEADOW." "Wipe your feet on the way out."
+		read @grass-sign
+			"GRASS. RAMOS'S MEADOW." "Please keep on the grass."
+		read @electric-sign
+			"ELECTRIC. CLEMONT'S MEADOW." "Do not ring the bell. Really."
+		read @ice-sign
+			"ICE. WULFRIC'S MEADOW." "SHUT THE DOOR."
+		read @fighting-sign
+			"FIGHTING. KORRINA'S MEADOW." "Knock. Harder."
+		read @poison-sign
+			"POISON. DEXIO'S MEADOW." "Breathe in here, not in there."
+		read @ground-sign
+			"GROUND. GRACE'S MEADOW." "This door is brown on purpose."
+		read @flying-sign
+			"FLYING. SINA'S MEADOW." "Hold on to your hat."
+		read @psychic-sign
+			"PSYCHIC. OLYMPIA'S MEADOW." "You were about to read this sign."
+		read @bug-sign
+			"BUG. VIOLA'S MEADOW." "Watch your step. They are watching theirs."
+		read @rock-sign
+			"ROCK. GRANT'S MEADOW." "Heavy door. Lean on it."
+		read @ghost-sign
+			"GHOST. AZ'S MEADOW." "Nobody at home. Come in."
+		read @dragon-sign
+			"DRAGON. DRASNA'S MEADOW." "Visitors with sweets are followed."
+		read @dark-sign
+			"DARK. SHAUNA'S MEADOW." "The lamp is not broken."
+		read @steel-sign
+			"STEEL. WIKSTROM'S MEADOW." "Magnets stay outside."
+		read @fairy-sign
+			"FAIRY. VALERIE'S MEADOW." "Bow a little. It is only polite."
+		person ranger-m#warden @safari-warden, faces down
+			"Welcome to the FRIEND SAFARI." "Eighteen doors, eighteen meadows. Each has somebody you know in it."
+			"Catch what you like. The BALLS are your own." "And shut the doors. The ice room, above all."
+		person lass_frlg#guest @safari-guest, faces right
+			if caught 300: "You have caught so many! Do you know them all by name?" "I have one. Her name is BUTTON."
+			then: "I came for a KLEFKI and stayed for the grass." "Is it not odd? Each door smells different."
+
+	on Normal Meadow:
+		person TREVOR trevor @friend, looks around
+			"I am counting them. I am at... at two hundred." "There is a KECLEON in here. I am sure. I have not seen it."
+		read @tree
+			"A tree with nothing special about it. It seems to be pleased."
+		wild grass: AIPOM 30, DUNSPARCE 30, TEDDIURSA 30, LILLIPUP 30, LOUDRED 20, KECLEON 20, AUDINO 20, MINCCINO 20, KANGALOOP 15, CHANSEY 10, DITTO 10, EEVEE 10, SMEARGLE 10
+	on Fire Meadow:
+		person TIERNO tierno @friend, looks around
+			"Hot feet, {player}! That is how you learn to dance!" "The PONYTA do it all the time. I only have to copy them."
+		read @tree
+			"The bark is warm, like a loaf."
+		wild grass: GROWLITHE 30, PONYTA 30, MAGMAR 30, PANSEAR 30, CHARMELEON 20, SLUGMA 20, LARVESTA 20, PYROAR 20, FLARELM 15, NINETALES 10, BRAIXEN 10, FLETCHINDER 10
+	on Water Meadow:
+		person SIEBOLD siebold @friend, looks around
+			"I look at these and I do not think of supper." "That is how I know that I am resting."
+		read @tree
+			"The tree is dripping. It has not rained."
+		wild grass: KRABBY 30, OCTILLERY 30, BIBAREL 30, PANPOUR 30, WARTORTLE 20, GYARADOS 20, QUAGSIRE 20, FLOATZEL 20, HYDROTAUR 15, POLIWHIRL 10, AZUMARILL 10, FROGADIER 10
+	on Grass Meadow:
+		person RAMOS ramos @friend, looks around
+			"Nothing here needs me to prune it, sprout." "I have brought the shears all the same. They like an outing."
+		read @tree
+			"More leaves than a tree of this size has any right to."
+		wild grass: ODDISH 30, TANGELA 30, SUNKERN 30, PANSAGE 30, IVYSAUR 20, SWADLOON 20, PETILIL 20, SAWSBUCK 20, BOTANEER 15, MARACTUS 10, QUILLADIN 10, GOGOAT 10
+	on Electric Meadow:
+		person CLEMONT clemont @friend, looks around
+			"No wires! No switches! And yet everything here is charged." "BONNIE made me leave my tool bag in the hut. I miss it."
+		read @tree
+			"Your hair stands up when you come near it."
+		wild grass: ELECTRODE 30, PACHIRISU 30, EMOLGA 30, DEDENNE 30, PIKACHU 20, ELECTABUZZ 20, STUNFISK 20, HELIOPTILE 20, SHOCKATOO 15, MANECTRIC 10, LUXIO 10, ZEBSTRIKA 10, GALVANTULA 10
+	on Ice Meadow:
+		person WULFRIC wulfric @friend, looks around
+			"Ha! Ice in KILOUDE, and it does not melt!" "They keep this meadow cold for them. That is a good host."
+		read @tree
+			"The bark is so cold that your hand sticks to it for a moment."
+		wild grass: DELIBIRD 30, SNORUNT 30, SPHEAL 30, SNOVER 30, SNEASEL 20, BEARTIC 20, BERGMITE 20, SIBERIZEN 15, DEWGONG 10, CLOYSTER 10, LAPRAS 10, PILOSWINE 10
+	on Fighting Meadow:
+		person KORRINA korrina @friend, looks around
+			"No skates on the grass, says the warden. So I run!" "Grandfather thinks that I am training. I am! A bit!"
+		read @tree
+			"A tree with a great many dents. It stands very straight."
+		wild grass: MANKEY 30, MACHOKE 30, MEDITITE 30, MIENFOO 30, THROH 20, SAWK 20, PANCHAM 20, JACKDEARY 15, TYROGUE 10, BRELOOM 10, HARIYAMA 10, RIOLU 10
+	on Poison Meadow:
+		person DEXIO dexio @friend, looks around
+			"SINA and I drew lots for our day off. She got the birds." "I got this. It grows on you. Do not let it grow on you."
+		read @tree
+			"It smells of old medicine. You decide not to lean on it."
+		wild grass: KAKUNA 30, GLOOM 30, CASCOON 30, SEVIPER 30, VENOMOTH 20, ARIADOS 20, SWALOT 20, GARBODOR 20, NEEDLION 15, MUK 10, DRAPION 10, TOXICROAK 10, WHIRLIPEDE 10
+	on Earth Meadow:
+		person GRACE grace @friend, looks around
+			"There you are! I took the train, with a flask and a sandwich." "Good firm ground. RHYHORN would love it. And the sandwich."
+		read @tree
+			"The roots go down a long way. You can feel them hum."
+		wild grass: SANDSHREW 30, WOOPER 30, PHANPY 30, TRAPINCH 30, DUGTRIO 20, MAROWAK 20, NINCADA 20, CAMERUPT 20, TERLARD 15, GASTRODON 10, PALPITOAD 10, DIGGERSBY 10
+	on Flying Meadow:
+		person SINA sina @friend, looks around
+			"A meadow full of wings, and a whole day to look up." "DEXIO has the meadow with the smell. I drew the lots."
+		read @tree
+			"Every branch bobs, as if somebody had just taken off."
+		wild grass: PIDGEY 30, SPEAROW 30, FARFETCH'D 30, DODUO 30, HOOTHOOT 20, TRANQUILL 20, WOOBAT 20, SWANNA 20, ESHOUTEN 15, TROPIUS 10, RUFFLET 10, FLETCHINDER 10, HAWLUCHA 10
+	on Psychic Meadow:
+		person OLYMPIA olympia @friend, looks around
+			"You are here now. You were going to be here now." "The XATU told me, or I told the XATU. We no longer argue."
+		read @tree
+			"The tree is thinking. You step back, not to disturb it."
+		wild grass: ABRA 30, DROWZEE 30, GRUMPIG 30, MUNNA 30, WOBBUFFET 20, SIGILYPH 20, ESPURR 20, PROTAURI 15, XATU 10, GIRAFARIG 10, GOTHORITA 10, DUOSION 10
+	on Bug Meadow:
+		person VIOLA viola @friend, looks around
+			"Not a step! There is one on the grass in front of you." "I came without a camera. My hands do not know where to go."
+		read @tree
+			"Every leaf has been bitten, and very neatly."
+		wild grass: BUTTERFREE 30, PARAS 30, LEDYBA 30, COMBEE 30, BEAUTIFLY 20, MASQUERAIN 20, VOLBEAT 20, ILLUMISE 20, SPONAREE 15, VENOMOTH 10, PINSIR 10, HERACROSS 10, VIVILLON 10
+	on Rock Meadow:
+		person GRANT grant @friend, looks around
+			"There is nothing to climb in here but that tree." "I have climbed it. The SHUCKLE clapped. It is hard to tell."
+		read @tree
+			"You knock on the trunk. It is stone, right through."
+		wild grass: NOSEPASS 30, BOLDORE 30, DWEBBLE 30, ONIX 20, MAGCARGO 20, CORSOLA 20, PUPITAR 20, TACTITE 15, RHYDON 10, SHUCKLE 10, BARBARACLE 10
+	on Ghost Meadow:
+		person AZ az @friend, looks around
+			"They are not sad, these ones. I asked them." "My friend sits in the tree. We have time now, she and I."
+		read @tree
+			"The tree throws a shadow, and then another."
+		wild grass: SHUPPET 30, LAMPENT 30, PHANTUMP 20, PUMPKABOO 20, CHAINITE 15, DUSCLOPS 10, DRIFBLIM 10, SPIRITOMB 10, GOLURK 10
+	on Dragon Meadow:
+		person DRASNA drasna @friend, looks around
+			"Oh, dear, mind your ankles. They only nibble." "My grandparents came from far away, and so did these."
+		read @tree
+			"Claw marks, higher than you can reach."
+		wild grass: GABITE 30, FRAXURE 30, DRAGONAIR 20, SHELGON 20, NOIBAT 20, LUXI 15, DRUDDIGON 10, SLIGGOO 10
+	on Shade Meadow:
+		person SHAUNA shauna @friend, looks around
+			"I was never afraid in here! Only at the start." "The LIEPARD took my ribbon. It looks better on her."
+		read @tree
+			"It is darker under this tree than it ought to be."
+		wild grass: MIGHTYENA 30, NUZLEAF 30, PAWNIARD 30, VULLABY 30, SNEASEL 20, CACTURNE 20, CRAWDAUNT 20, SANDILE 20, RAFFITI 15, SABLEYE 10, ABSOL 10, LIEPARD 10, INKAY 10
+	on Steel Meadow:
+		person WIKSTROM wikstrom @friend, looks around
+			"Well met, CHAMPION! I took off my gauntlets for the day." "A KLEFKI has my key. It is a matter of honour that I ask nicely."
+		read @tree
+			"The leaves ring softly against each other."
+		wild grass: MAGNETON 30, MAWILE 30, FERROSEED 30, FORRETRESS 20, SKARMORY 20, METANG 20, KLANG 20, CAWDET 15, BRONZONG 10, EXCADRILL 10, KLEFKI 10
+	on Fairy Meadow:
+		person VALERIE valerie @friend, looks around
+			"Do sit. The grass has been told not to stain." "My sleeves are too wide for the door. I wait for a wind."
+		read @tree
+			"It smells of sugar. Somebody is giggling among the leaves."
+		wild grass: TOGEPI 30, SNUBBULL 30, KIRLIA 30, DEDENNE 30, JIGGLYPUFF 20, MAWILE 20, SPRITZEE 20, SWIRLIX 20, MINICORN 15, CLEFAIRY 10, FLOETTE 10

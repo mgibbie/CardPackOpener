@@ -1,0 +1,268 @@
+# The lower rim of the wheel, west half: BLEU PLAZA, the gate of Route 5, the film studio, Le Nah and the alley of the street kids.
+place Lumiose City South Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_SOUTH_BOULEVARD_WEST, section Lumiose City
+	north -> Lumiose City Magenta Plaza, offset 0
+	east -> Lumiose City South Boulevard East, offset 0
+	north-2 -> Lumiose City Estival Avenue, offset 36
+	door @pr-video-studio-door -> room PR Video Studio
+	door @restaurant-le-nah-door -> room Restaurant Le Nah
+	door @cafe-introversion-door -> room Café Introversion
+	door @cafe-shutterbug-door -> room Café Shutterbug
+	door @route-5-gate -> room Route 5 Gate@north
+
+	# ---- signs
+	sign @bleu-plaza-sign "BLEU PLAZA. The blue stone is one of five."
+	sign @route-5-sign "ROUTE 5, to CAMPHRIER TOWN." "Skaters, slow down at the door."
+	sign @south-boulevard-sign "SOUTH BOULEVARD." "Studio and films left, cafés right."
+	sign @lumi-cab-sign "LUMI CAB. 710 a ride." "The driver knows the way. Do not tell him."
+	sign @estival-avenue-sign "ESTIVAL AVENUE, straight up." "News, numbers and skaters."
+	read @bleu-obelisk
+		"A tall blue stone. Someone has tied a ribbon round it."
+		"The knot is very old."
+	sign @35,21
+		"PHOTO SPOT." "The long water, and you beside it."
+		ask "PHIL the cameraman comes running up. Have your picture taken?"
+			yes: sound ui_select ; black ; wait 1 ; light ; "Click! PHIL looks at it, and is delighted."
+			no: "PHIL puts the cap back on his camera."
+
+	# ---- two streets without light
+	shut @14,2..@17,2, back down, until power back "The shutter is down. Behind it the street is black." "Somebody has chalked on it: NO LIGHT."
+	opens @14,0..@17,0 when power back, shut tile 851
+	opens @14,1..@17,1 when power back, shut tile 852
+	shut @48,2..@51,2, back down, until power back "A shutter. There is no light behind it." "A cold wind comes through the slats."
+	opens @48,0..@51,0 when power back, shut tile 851
+	opens @48,1..@51,1 when power back, shut tile 852
+
+	# ---- the west gate
+	shut @6,24, back down, until cafe talk by OCTAVE "The west gate is for people with an errand." "SYCAMORE's guests see him first, and their friends after that."
+	person OCTAVE sinnoh_policeman#gate @guard-of-route-5, faces down, until cafe talk
+		before professor beaten: "The professor is waiting for a guest." "If that is you, his lab is on the east half of this street."
+		then: "A girl with a pony tail was here." "She waits for you at CAFé SOLEIL and drums on the table."
+	person OCTAVE sinnoh_policeman#aside @guard-of-route-5-aside, faces right, from cafe talk
+		before power back: "The gate is open. ROUTE 5 goes down to CAMPHRIER TOWN." "Come back when there is light. It is a different city."
+		before weapon stopped: "Some go out in the morning and look at the sky first." "I look too."
+		then: "All gates open, all lamps lit." "I have asked for a chair."
+
+	# ---- LOOKER's call
+	scene The call on the boulevard   once, on enter, after ring stronger, until looker calls
+		sound ui_select
+		"Your HOLO CASTER rings. A man in a long coat looks over his shoulder."
+		"LOOKER: Psst. Is this the CHAMPION? Do not say yes. Cough."
+		"LOOKER: I have opened a bureau in this city, and I need you."
+		"LOOKER: ROUGE PLAZA, at the other end of the wheel. The side street." "The brown door. The picture goes out."
+		set looker calls
+
+	person GASTON cab-man#cab @cab-driver, faces right
+		if money 710 and not power back:
+			"Half my city is dark, so I have half a map."
+			ask "I can take you to VERT PLAZA. That is 710. Get in?"
+				yes: take money 710 ; "Straight down, then!" ; warp to Lumiose City South Boulevard East@cab-stand
+				no: "It is not far on foot. I should not say so."
+		if power back and money 710:
+			choose "Where to? It is 710, wherever it is." VERT PLAZA, MAGENTA PLAZA, JAUNE PLAZA, The station, The hotel, Nowhere
+				VERT PLAZA: take money 710 ; "Straight down, then!" ; warp to Lumiose City South Boulevard East@cab-stand
+				MAGENTA PLAZA: take money 710 ; "I know a short cut!" ; warp to Lumiose City Magenta Plaza@cab-stand
+				JAUNE PLAZA: take money 710 ; "Over the canal we go!" ; warp to Lumiose City Jaune Plaza@cab-stand
+				The station: take money 710 ; "Catching a train? We shall see." ; warp to Lumiose City North Boulevard West@cab-stand
+				The hotel: take money 710 ; "Very grand. Wipe your shoes." ; warp to Lumiose City North Boulevard East@cab-stand
+				Nowhere: "Then I will polish the horn."
+				leave: "Then I will polish the horn."
+		then: "710 is the fare, and you have not got it." "My meter says so. My meter has no heart."
+	scene GASTON settles the bill   once, talk to GASTON, if power back and not money 710
+		GASTON "No 710? Hm." "Some drivers call the police. I call my POKéMON."
+		battle GASTON#bill (LINOONE, SWELLOW)
+			beaten "That was worth more than 710."
+		heal
+		GASTON "Keep what you have won. It will pay for the next ride."
+
+	# ---- the people
+	person ELOI painter#introversion @woman-at-introversion, faces left
+		"CAFé INTROVERSION. Nobody speaks to you in there." "I came out here to tell somebody how nice that is."
+	person sinnoh_socialite#shutterbug @photographer-at-shutterbug, faces down
+		before power back: "A dark city takes very good pictures." "They are all black, but very good."
+		then: "The tower by night! I used up the whole film." "Then I saw that the cap was on."
+	person ROCH man#studio @man-of-the-studio, faces right
+		before cafe talk: "We needed DIANTHA for a day. She sent her glove." "We filmed the glove."
+		before kalos champion: "Films of anybody, by anybody! Come in, sit down, smile."
+		then: "There is a film about you now. I play you." "I had to buy the cap one size larger."
+	person JOSSE skater-m#swizzle @skater-parallel-swizzle, looks around
+		once: "The PARALLEL SWIZZLE! Both feet out, both feet in, and you never lift a wheel." "On these setts it tickles."
+		then: "Out, in, out, in." "My mother says I draw worms on the pavement."
+	person old_woman#basin @woman-at-the-basin, faces up
+		before power back: "I come here to look at the water." "At home I would only look at the lamp, and it is off."
+		then: "The lamp works again, so I must see the dust." "I come here all the same."
+	person woman_1#setts @woman-on-the-setts, faces down
+		before broadcast heard: "Heels and old stones are no friends." "I have lost to this pavement four times."
+		before weapon stopped: "He says that he will leave only the chosen ones." "Nobody has written to me."
+		then: "I bought flat shoes. If the world ends, I want to be able to run."
+	person boy#magenta @boy-of-magenta-plaza, faces down
+		before power back: "I live on MAGENTA PLAZA. The shutter came down behind me when I fetched the bread." "I still have the bread."
+		then: "I am home again!" "They had supper without me. It was in the dark, they said, so they did not notice."
+	person lass#water @lass, faces right
+		before kalos champion: "If you stand still, the pigeons think you are a statue." "I am very good at it."
+		then: "There is to be a statue of you, I heard." "The pigeons are looking forward to it."
+
+	# ---- the alley beside Le Nah
+	trainer YVES punk-guy#alley @trainer-of-the-alley, faces down
+		PANCHAM, SCRAGGY
+		meet "This alley has a toll. You pay in bruises."
+		beaten "All right! Toll paid. Both ways."
+		talk "Nobody comes in here by mistake. Except you."
+	trainer MAEL punk-girl#alley @second-trainer-of-the-alley, faces left
+		LIEPARD, TOXICROAK
+		meet "Le NAH throws out its soup here. We fight for the bowl."
+		beaten "Take the soup, then!"
+		talk "It was onion. It is always onion."
+
+	# ---- LOOKER's second case: the girl in the alley
+	person NATALIE alley-girl#alley @natalie, faces right, from case one closed
+		before case two closed: "We saw nothing. Nobody saw anything. Go away."
+		then: "EMMA has a bed now. A real one, with a drawer under it." "She says I can keep things in the drawer."
+	person LILY alley-little#alley @lily, faces left, from case one closed
+		before case two closed: "I am not hiding anything. I am only standing in front of it."
+		then: "MIMI hugged me with its ears shut." "That is how you know that it likes you."
+	person CALLIE alley-small#alley @callie, faces down, from case one closed
+		before case two closed: "NATALIE does the talking."
+		then: "We are the bureau's eyes now. LOOKER said so." "We get a sandwich for every secret."
+	person MACON alley-boy#alley @macon, faces right, from case one closed
+		before case two closed: "You are tall for a thief."
+		then: "Le NAH gives us soup at the back door since LOOKER had a word with ROGER." "He says it was a very long word."
+	person MIMI ESPURR#alley @31,4, faces down, from case one closed, until case two closed
+		"It looks at you from between two buckets."
+	scene The girl in the alley   once, step on @29,7..@32,7, if case one closed and not case two closed
+		MACON !
+		you walk to @30,6
+		you face up
+		MACON "Stop! That is our alley. We know why you are here."
+		NATALIE "You want to take it away. You and your cap. Well, you will not get it!"
+		battle MACON#mimi (PANCHAM)
+			beaten "Ow! NATALIE, he is good!"
+		battle CALLIE#mimi (LITLEO)
+			beaten "I did not cry. That was rain."
+		battle LILY#mimi (FLABéBé)
+			beaten "Now I have to sit down."
+		battle NATALIE#mimi (SKITTY, FLETCHINDER)
+			beaten "Then take what you want! Everybody does!"
+		heal
+		EMMA appears at @30,3
+		EMMA walks to @30,5
+		EMMA faces down
+		EMMA "NATALIE, stop it. All of you, stop."
+		MIMI jumps
+		cry ESPURR
+		EMMA "This is what they are hiding. Nobody stole it. It came to us in the rain and stayed."
+		EMMA "I am EMMA. I am sixteen. We live here. MIMI bites strangers, so do not hold out your hand."
+		"MIMI stares at you. It does not blink."
+		EMMA "It wants to see what you are like. You must do something silly. Dance, for example."
+		choose "How do you dance?" Like TIERNO, Like a tree, Not at all
+			Like TIERNO: "You do one step, two steps, and a snap of the claws." "LILY laughs so hard that she falls over."
+			Like a tree: "You stand quite still and wave your arms a little." "A pigeon sits down on you."
+			Not at all: "You stand there and turn red, from the neck up." "MACON says that it is the best dance he ever saw."
+			leave: "You turn to go, trip over a bucket, and bow." "They clap. They think it was the dance."
+		MIMI heart
+		cry ESPURR
+		EMMA "It likes you! It never likes anybody. It did not even like me until Tuesday."
+		LOOKER enters from south to @31,6
+		LOOKER faces left
+		you face LOOKER
+		LOOKER "I have seen everything, from behind that bin." "I am a policeman. Was. I am LOOKER."
+		LOOKER "There was no theft here. There is only a girl without a door to shut behind her."
+		LOOKER "EMMA, my bureau has a sofa. It has soup on Thursdays. MIMI may have the best cushion."
+		EMMA ...
+		EMMA "And the others?"
+		LOOKER "The others have homes, and mothers who are calling. I can hear them from here." "But the bureau's door has no lock."
+		EMMA "Only for tonight, then."
+		LOOKER "Of course. Only for tonight." "{player}, come by the bureau. We have a second pair of hands now."
+		set case two closed
+		sound item_get
+		"CASE TWO, the girl in the alley, is closed."
+		black
+		LOOKER vanishes ; EMMA vanishes ; MIMI vanishes
+		light
+
+	# ============ the film studio
+	room PR Video Studio   ground LAYOUT_KALOS_LUMIOSE_CITY_PRVIDEO_STUDIO
+		person SOLENE lass_frlg#lens @lens-girl, faces left
+			before lens case: "I play a girl with green eyes today, and yesterday I had blue ones. It is only glass." "I have a whole case of them. Here, take this one!" ; sound item_get ; "She gives you a flat case with coloured lenses. You put it with your caps." ; set lens case
+			then: "Do they suit you? Under that cap I cannot see a thing."
+		person GILLES worker_m#operator @operator, faces up
+			before kalos champion: "Two minutes, one trainer, one POKéMON. That is a film. The rest is hats."
+			then: "Yours is the film they ask for most." "We only have the first half. The camera fell over when you won."
+		read @stage
+			ask "A small stage before a painted sky. Shall the camera run?"
+				yes: black ; wait 1 ; light ; "You wave. You turn round once. You bow." ; "Voice from the back: CUT! That one we keep."
+				no: "The painted sky has a painted bird on it, and a real cobweb."
+		read @camera "A camera on three legs. A red lamp blinks on it." "You stand up straight without meaning to."
+		read @screens "Films of trainers, one beside the other." "In most of them the POKéMON is the better actor."
+
+	# ============ Le Nah: two against two in the source, one after the other here
+	room Restaurant Le Nah   ground LAYOUT_KALOS_ROOM_RESTAURANT
+		person HUBERT garcon#nah @waiter, faces down
+			before nah eaten: "Good day! At Le NAH the cook comes to your table, and so do his POKéMON."
+			if money 3000:
+				ask "A plate of mushrooms, as on your first day? That is 3000."
+					yes: take money 3000 ; give Tiny Mushroom 6 "Small ones, but many."
+					no: "Then just take a seat and smell."
+			then: "For 3000 there is mushrooms. For nothing there is bread."
+		person ROGER chef#nah @cook-2, faces down
+			before nah eaten: "Sit, sit! I do not cook for people who stand."
+			then: "I have thought of a new sauce since you were here." "It does not help in battle. It helps after."
+		person fat_man#nah @cook-4, faces down
+			before nah eaten: "The three monkeys do the cutting, the frying and the washing up." "ROGER does the shouting."
+			then: "You won, and you had soup." "I lost, and I had soup twice."
+		person woman_2#nah @by-the-door, faces up
+			"With pudding it is dearer. Without pudding it is sad."
+		read @grand-table "A white cloth, two forks, a POKé BALL stand." "The napkin is folded into a swan. Or a boot."
+		scene A meal at Le NAH   once, talk to HUBERT, if money 3000 and not nah eaten
+			ask "HUBERT bows. A table for a fighter? Three rounds and a plate of mushrooms. It is 3000, and the bill comes at the end."
+				yes: HUBERT "This way, please."
+				no: HUBERT "Another day. The soup will wait. It is good at that." ; end for now
+			ROGER "First the leaf and the flame! Cut fine, and served hot."
+			battle ROGER#first (PANSAGE, PANSEAR)
+				beaten "Too much pepper!"
+			ROGER "Second course! The flame and the water."
+			battle ROGER#second (PANSEAR, PANPOUR)
+				beaten "It boiled over!"
+			ROGER "And the last! The water and the leaf. A light soup."
+			battle ROGER#third (PANPOUR, PANSAGE)
+				beaten "Not a drop left. I bow to you."
+			heal
+			HUBERT "The bill, if you please."
+			if money 3000: take money 3000 ; HUBERT "Thank you. And here is what you came for."
+			else: HUBERT "Not enough? ROGER says that you have paid already, with the third round."
+			give Tiny Mushroom 10
+			set nah eaten
+
+	# ============ two cafés
+	room Café Introversion   ground LAYOUT_KALOS_ROOM_CAFE
+		person clerk#introversion @seller, faces down
+			"Psst." "Coffee?"
+		use bonding(@guest-4, up, HP Up)
+		person NOLWEN hex#introversion @guest-1, faces left
+			"I come here to be alone with twelve other people."
+		person sinnoh_gentleman#introversion @guest-3, faces right
+			before broadcast heard: "..." "..." "Your shoes are loud."
+			then: "I spoke to the lady over there. After six years!" "I said: did you hear that too?"
+		read @slate "PLEASE POINT." "Coffee. Tea. The wall."
+	room Café Shutterbug   ground LAYOUT_KALOS_ROOM_CAFE
+		person AMBROISE man_2#shutterbug @seller, faces down
+			once: "Every table here is by a window, and every guest has a camera." "Look, I made this of you when you came in. Click!" ; sound ui_select ; "He gives you a picture. It is mostly your cap."
+			then: "Stand at a PHOTO SPOT, and PHIL will come running." "Nobody knows where he runs from."
+		person PHIL phil#shutterbug @guest-2, faces down
+			"I am having my break. I have eleven spots in KALOS, and I run to all of them." "My feet are in every picture. Look closely."
+		person tourist-f#shutterbug @guest-1, faces left
+			before kalos champion: "Zoom, wide, zoom, wide." "I have a stiff neck and forty pictures of a door."
+			then: "I have one of you, from behind, going into a CENTER!" "It hangs in my kitchen."
+		read @slate "FLAT WHITE. BLACK. OVEREXPOSED."
+
+	# ============ the gate house of Route 5
+	room Route 5 Gate   ground LAYOUT_KALOS_ROOM_GATE_SN
+		door @south -> Route 5@lumiose-gate
+		person sinnoh_policeman#route-5 @guard, faces left
+			before power back: "Down the slope is CAMPHRIER TOWN. The hotel there has light."
+			before weapon risen: "The skaters come through here at full speed." "I have stopped saying good day. They are gone before the day."
+			before weapon stopped: "CAMPHRIER telephones every hour and asks if we can see anything." "We cannot. That is the worst of it."
+			then: "Quiet again. Only skaters."
+		use bonding(@bonding, right, Protein)
+		person skater-f#route-5 @traveller, faces up
+			"The floor in here is the smoothest in KALOS." "He will not let me go round a third time."
+		read @weather-board "ROUTE 5 today: sun, a light wind, lilac." "Skaters: some."

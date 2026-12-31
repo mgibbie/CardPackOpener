@@ -1,0 +1,503 @@
+# A white house by the river where nobles fight for titles. Six pages in a book; beat a page and the next guests come down.
+# The titles take the place of the counted wins: BARON, VISCOUNT, EARL, MARQUIS (with DIANTHA beaten), DUKE, GRAND DUKE.
+place Battle Chateau   kind building, ground LAYOUT_KALOS_BATTLE_CHATEAU, music emerald_MUS_B_FRONTIER
+	door @mat -> Route 7@battle-chateau-door
+	door @west-room -> room West Room
+	door @east-room -> room East Room
+
+	# ---- VIOLA meets you at the door
+	person VIOLA viola#guest @viola, faces down, until chateau marquis, until chateau grand duke
+		before chateau baron: "{player}! Come in, come in!"
+		before chateau viscount: "Go up to a noble and speak. That is all the manners you need." "There are more of them in the two back rooms."
+		before kalos champion: "I took a picture of you just now. You did not notice." "That is why it is good."
+		then: "CHAMPION! Now even the MARQUISES will come." "Finish the page of the EARLS, and ask the STEWARD."
+	scene VIOLA opens the book   once, on enter by @mat, if not chateau baron
+		you walk to @22,13
+		VIOLA walks to @22,12
+		VIOLA "{player}! I never thought I would meet you in a house with a carpet!"
+		VIOLA "This is the BATTLE CHATEAU. People come here to fight, and the good ones get a title for it."
+		VIOLA "Everybody starts on the first page of the book, with the BARONS and BARONESSES. So do you."
+		VIOLA "Beat all who stand on your page, here and in the back rooms, and the STEWARD turns it."
+		VIOLA "Your POKéMON have their coats brushed after every battle. Do not ask me how they do it so fast."
+		STEWARD "The name is written in. Welcome to the first page. The house gives every new guest a pearl."
+		give Pearl
+		set chateau baron
+		VIOLA goes home
+
+	# ---- the book of titles, the writs, the tray
+	person STEWARD sinnoh_gentleman#book @24,17, faces up
+		before chateau viscount:
+			if FRANCINE#francine beaten and ESTELLE#estelle beaten and RENEE#renee beaten and CADETTE#cadette beaten and MAELYS#maelys beaten and CAMILLES#camilles beaten and MARYLINE#maryline beaten and MORAY#moray beaten and HERISSON#herisson beaten and DENIS#denis beaten and MARSEILLE#marseille beaten and EVRAN#evran beaten and ORVAULT#orvault beaten and LYON#lyon beaten: "That was every BARON and BARONESS in the house." "I turn the page: your name now stands among the VISCOUNTS." ; give Stardust ; set chateau viscount ; black ; wait 1 ; light ; "The next guests are taking their places." ; end
+			"You stand on the page of the BARONS." "Beat all fourteen, and I turn it."
+		before chateau earl:
+			if BRAINE#braine beaten and HERAULT#herault beaten and ARDMORE#ardmore beaten and CULLINAN#cullinan beaten and TOLKOWSKY#tolkowsky beaten and ORLOFF#orloff beaten and GOURDON#gourdon beaten and BEATRICE#beatrice beaten and AYLA#ayla beaten and ANNE-LAURIE#anne-laurie beaten and REGINE#regine beaten and DANIELLE#danielle beaten and MATHILDE#mathilde beaten and JULIA#julia beaten: "No VISCOUNT is left standing." "I turn the page: your name now stands among the EARLS." ; give Big Pearl ; set chateau earl ; black ; wait 1 ; light ; "The next guests are taking their places." ; end
+			"You stand on the page of the VISCOUNTS." "Fourteen again, and they are prouder."
+		before chateau marquis:
+			if PATRICIA#patricia beaten and ANITA#anita beaten and EDITH#edith beaten and ELIANE#eliane beaten and ADELE#adele beaten and IDA#ida beaten and MIRA#mira beaten and GLEN#glen beaten and LESOTHO#lesotho beaten and GRUOSI#gruosi beaten and ROYAN#royan beaten and NASSAK#nassak beaten and NIZAM#nizam beaten and kalos champion: "You beat every EARL, and you beat DIANTHA." "I turn the page: your name now stands among the MARQUISES." ; give Star Piece ; set chateau marquis ; black ; wait 1 ; light ; "The next guests are taking their places." ; end
+			if not kalos champion: "You stand on the page of the EARLS." "The MARQUISES only come down for the CHAMPION of KALOS. It is an old rule." ; end
+			"You stand on the page of the EARLS." "Beat them all, and the MARQUISES will come for you."
+		before chateau duke:
+			if ARMANDINE#armandine beaten and ALYSSA#alyssa beaten and AMELIE#amelie beaten and VIOLA#viola beaten and KORRINA#korrina beaten and OLYMPIA#olympia beaten and VALERIE#valerie beaten and GRANT#grant beaten and ARRAN#arran beaten and CAEN#caen beaten and GRISOGNONO#grisognono beaten and CLEMONT#clemont beaten and WULFRIC#wulfric beaten and RAMOS#ramos beaten: "The MARQUISES have asked for chairs." "I turn the page: your name now stands among the DUKES." ; give Nugget ; set chateau duke ; black ; wait 1 ; light ; "The next guests are taking their places." ; end
+			"You stand on the page of the MARQUISES." "Some of them you know. They dress up for this."
+		before chateau grand duke:
+			if WIKSTROM#wikstrom beaten and LORMONT#lormont beaten and TURNER#turner beaten and HENNESSY#hennessy beaten and SIEBOLD#siebold beaten and MALVA#malva beaten and ELISE#elise beaten and ODELLE#odelle beaten and ROBIN#robin beaten and DRASNA#drasna beaten: "There is one page left. It has one name on it, and now yours." "The GRAND DUCHESS is coming down the stairs." ; give Nugget ; set chateau grand duke ; black ; wait 1 ; light ; "The next guests are taking their places." ; end
+			"You stand on the page of the DUKES." "There are ten. Four of them live at the LEAGUE."
+		if not DIANTHA#chateau beaten: "The GRAND DUCHESS is by the round carpet." "One does not let her wait."
+		then: "The book is full. I have ordered a new one." "The DUKES come back every day, for the pleasure of it."
+	person BUTLER sinnoh_waiter#writs @butler-writs, faces up
+		before chateau viscount: "I write the invitations of the house." "Come back when the STEWARD has turned your page."
+		before audino ladies invited:
+			ask "A writ of invitation is 50000. It brings the AUDINO ladies, who come back every day. Shall I write it?"
+				yes:
+					if money 50000: take money 50000 ; "The ink is dry already. They were waiting in the coach." ; black ; wait 1 ; light ; set audino ladies invited ; "You will find them in the two back rooms."
+					else: "The ink alone costs more than that, I am afraid."
+				no: "As you wish. The coach will wait."
+		before weapon stopped: "The AUDINO ladies are in the back rooms." "They lose with such grace."
+		then: "We had thirty nobles in the cellar that day." "Nobody asked for a title. They passed the bread round."
+	person sinnoh_maid#tray @13,12, faces right
+		before river fight done: "Tea? It is the green one." "The BARONS spill, so I fill the cups by half."
+		before kalos champion: "Three young people came through here, ate all the cake, and went out by the river door." "One of them danced with the coat stand."
+		then: "They want to call a cake after you." "It has a hole in it. For the medal, they say."
+	person gentleman#wall @22,3, faces down
+		"Those are the crests of all the families." "The one with the spoon is mine."
+	person noble-f#gossip @18,4, faces down
+		before broadcast heard: "Do you see the DUKE's coat? It is his father's." "The father wants it back."
+		before weapon stopped: "A gentleman in a red suit was here last week, for money." "He bowed beautifully. I gave him none."
+		then: "To think that I once danced with LYSANDRE." "He counted the steps under his breath."
+	person man#lost @16,18, faces right
+		"I only came in to ask the way to CAMPHRIER." "Now I am a BARON."
+	person woman_3#carpet @43,12, faces left
+		"Never stand on the round carpet with muddy shoes." "They charge for it. Kindly, but they charge."
+
+	# ============ the nobles in the lounge
+	trainer FRANCINE noble-f#francine @noble-1, faces down, class Baroness, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		FLABEBE
+		meet "My first ball, my first battle. Is my hat straight?"
+		beaten "My hat fell off."
+		talk "I asked for a red flower." "It came with a yellow one, and I kept it."
+	trainer ESTELLE noble-f#estelle @noble-2, faces down, class Baroness, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		HOPPIP
+		meet "Do open a window. HOPPIP fights better in a draught."
+		beaten "And there it goes, over the curtains."
+		talk "It will come down when the fire goes out."
+	trainer RENEE noble-f#renee @noble-3, faces down, class Baroness, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		SCATTERBUG
+		meet "It is small, I know. My title is small too."
+		beaten "We shall both grow."
+		talk "One day it has wings, and I have a castle. Or a house. Or a shed."
+	trainer CADETTE noble-f#cadette @noble-4, faces down, class Baroness, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		BURMY
+		meet "It wears a cloak from our own garden!"
+		beaten "Oh, now it is only leaves."
+		talk "I have to dress it before breakfast. It is fussier than my mother."
+	trainer MAELYS noble-f#maelys @noble-5, faces down, class Baroness, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		SPOINK
+		meet "SPOINK never stops hopping. Neither may I, then!"
+		beaten "We must sit down. No, we may not!"
+		talk "The carpet is very good for hopping."
+	trainer CAMILLES noble-f#camilles @noble-6, faces down, class Baroness, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		BIDOOF
+		meet "You smile! Everybody smiles, and then it bites."
+		beaten "It only wanted the table leg."
+		talk "I pay for one table a month here."
+	trainer MARYLINE noble-f#maryline @noble-7, faces down, class Baroness, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		LEDYBA
+		meet "LEDYBA is shy alone. So am I. Shall we get it over with?"
+		beaten "It was not so bad, was it?"
+		talk "There are five more under the sofa. They are watching."
+	trainer MORAY noble-m#moray @noble-8, faces down, class Baron, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		FLETCHLING
+		meet "A BARON begins with a bow. So. Now the battle!"
+		beaten "I bowed too early."
+		talk "It sings when I win. I have forgotten the tune."
+	trainer HERISSON noble-m#herisson @noble-9, faces down, class Baron, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		HORSEA
+		meet "I carried it here in a bowl of silver!"
+		beaten "The bowl was the best of it."
+		talk "Would you hold the bowl? My arms hurt."
+	trainer DENIS noble-m#denis @noble-10, faces down, class Baron, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		RIOLU
+		meet "It knows what you feel. I only guess."
+		beaten "It knew. It did not tell me."
+		talk "RIOLU says you are kind. It says nothing about me."
+	trainer LYON noble-m#lyon @19,13, faces down, class Baron, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		RALTS
+		meet "It hides when people are cross. So we fight politely."
+		beaten "How politely you did that!"
+		talk "It looks round my coat at you. That is a great honour."
+	trainer BRAINE noble-m#braine @noble-1, faces down, class Viscount, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		SKRELP
+		meet "Did you take that for a piece of weed? Good!"
+		beaten "Now it is a wet piece of weed."
+		talk "It lay on the fish plate last week." "There was a cry in the kitchen."
+	trainer HERAULT noble-m#herault @noble-2, faces down, class Viscount, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		LITLEO
+		meet "Mind the curtains, LITLEO. The last ones were old."
+		beaten "The curtains are safe, at least."
+		talk "It roars at the lion on my coat of arms."
+	trainer ARDMORE noble-m#ardmore @noble-3, faces down, class Viscount, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		ESPURR
+		meet "It has looked at you since you came in. I am sorry."
+		beaten "It is still looking."
+		talk "I sleep with a cloth over its basket."
+	trainer CULLINAN noble-m#cullinan @noble-4, faces down, class Viscount, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		PANCHAM
+		meet "It has a leaf in its mouth. It learned that from my uncle."
+		beaten "It has swallowed the leaf."
+		talk "My uncle was the black sheep. He would like you."
+	trainer TOLKOWSKY noble-m#tolkowsky @noble-5, faces down, class Viscount, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		AXEW
+		meet "These tusks open every letter in the house!"
+		beaten "One cannot open every door."
+		talk "It opened the king's letter once. We do not speak of it."
+	trainer ORLOFF noble-m#orloff @noble-6, faces down, class Viscount, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		MIENFOO
+		meet "Watch its hands, not its feet!"
+		beaten "It was the feet. I always say it wrong."
+		talk "It pours the tea without spilling a drop. I spill."
+	trainer GOURDON noble-m#gourdon @noble-7, faces down, class Viscount, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		ODDISH
+		meet "By day it sleeps in a pot of fine porcelain. Now it is awake!"
+		beaten "Back into the pot."
+		talk "It walks at night. The butler has found it in the soup."
+	trainer BEATRICE noble-f#beatrice @noble-8, faces down, class Viscountess, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		TENTACOOL
+		meet "Eighty arms' lengths of good manners. Take care!"
+		beaten "It let go. It never lets go."
+		talk "It holds my fan, my glass and my book."
+	trainer AYLA noble-f#ayla @noble-9, faces down, class Viscountess, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		SWIRLIX
+		meet "It smells of sugar. You will want to be nice to it."
+		beaten "Now I want something sweet."
+		talk "It has eaten the dessert. All forty plates."
+	trainer ANNE-LAURIE noble-f#anne-laurie @noble-10, faces down, class Viscountess, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		FLABEBE
+		meet "My cousin has one with a yellow flower. Mine is blue!"
+		beaten "Blue is not stronger, then."
+		talk "FRANCINE and I have not agreed on a colour since we were six."
+	trainer JULIA noble-f#julia @19,13, faces down, class Viscountess, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+		SKIDDO
+		meet "I rode here on it, through the front door!"
+		beaten "It bowed to you. It never bows to me."
+		talk "The butler brushes the hoof marks out at night."
+	trainer PATRICIA noble-f#patricia @noble-1, faces down, class Countess, from chateau earl, until chateau marquis, until chateau duke
+		TORKOAL, HONEDGE
+		meet "One heats the room, the other cuts the cake."
+		beaten "Cold room, no cake."
+		talk "Never take hold of the ribbon. That is all I say."
+	trainer ANITA noble-f#anita @noble-2, faces down, class Countess, from chateau earl, until chateau marquis, until chateau duke
+		LEDIAN, MR. MIME
+		meet "Mind the wall! Oh, you cannot see it. It is there."
+		beaten "You walked round my wall!"
+		talk "He builds one round my bed. I sleep well."
+	trainer EDITH noble-f#edith @noble-3, faces down, class Countess, from chateau earl, until chateau marquis, until chateau duke
+		WHIRLIPEDE, GRAVELER
+		meet "Mine roll. Do stand in a straight line, please."
+		beaten "They rolled the wrong way."
+		talk "The long hall upstairs has a dent at the end."
+	trainer ELIANE noble-f#eliane @noble-4, faces down, class Countess, from chateau earl, until chateau marquis, until chateau duke
+		LAIRON, SUDOWOODO
+		meet "I brought my own iron and my own tree."
+		beaten "The tree fell. It is not a tree, you know."
+		talk "It gets nervous when I water the others."
+	trainer ADELE noble-f#adele @noble-5, faces down, class Countess, from chateau earl, until chateau marquis, until chateau duke
+		SHELGON, MAGCARGO
+		meet "Hot and hard. My family has it on the crest."
+		beaten "Too warm for me now."
+		talk "One day SHELGON will fly. I have had the roof measured."
+	trainer IDA noble-f#ida @noble-6, faces down, class Countess, from chateau earl, until chateau marquis, until chateau duke
+		MARILL, LOUDRED
+		meet "One bounces, one shouts. Dinner with us is lively."
+		beaten "Quiet! For the first time in years!"
+		talk "I lost my hearing in the left ear. I seat dull people there."
+	trainer MIRA noble-f#mira @noble-7, faces down, class Countess, from chateau earl, until chateau marquis, until chateau duke
+		SANDSLASH, SKARMORY
+		meet "Nobody hugs mine. Come, try them!"
+		beaten "You were not hurt at all?"
+		talk "My sewing basket is under SANDSLASH."
+	trainer GLEN noble-m#glen @noble-8, faces down, class Earl, from chateau earl, until chateau marquis, until chateau duke
+		DEDENNE, STARAVIA
+		meet "DEDENNE lives on the socket behind that sofa."
+		beaten "Now the lamp is out as well."
+		talk "The house pays the bill. The house does not know."
+	trainer LESOTHO noble-m#lesotho @noble-9, faces down, class Earl, from chateau earl, until chateau marquis, until chateau duke
+		MACHOKE, FRAXURE
+		meet "We carry each other's furniture in my family. For sport!"
+		beaten "You would carry a wardrobe well."
+		talk "That wardrobe on the wall? I brought it on foot."
+	trainer GRUOSI noble-m#gruosi @noble-10, faces down, class Earl, from chateau earl, until chateau marquis, until chateau duke
+		WEEPINBELL, GURDURR
+		meet "A flower for the lady, a beam for the lord!"
+		beaten "Neither was wanted, then."
+		talk "GURDURR has mended the west stair. Nobody asked it to."
+	trainer ARMANDINE noble-f#armandine @noble-1, faces down, class Marchioness, from chateau marquis, until chateau duke
+		LEAFEON, AVALUGG
+		meet "One is my garden, the other is my winter."
+		beaten "It is autumn now, I think."
+		talk "I have the only rose bed in KALOS with a glacier in it."
+	trainer ALYSSA noble-f#alyssa @noble-2, faces down, class Marchioness, from chateau marquis, until chateau duke
+		ALTARIA, SYLVEON
+		meet "Cotton and ribbon. Do not think they are soft!"
+		beaten "You did not think so."
+		talk "They sleep on my feet, both of them. I am never cold."
+	trainer AMELIE noble-f#amelie @noble-3, faces down, class Marchioness, from chateau marquis, until chateau duke
+		WAILORD, KANGASKHAN
+		meet "They had to take out a window for WAILORD. Two windows."
+		beaten "Now we shall have to roll it out."
+		talk "KANGASKHAN has a baby, and the house has a nursery now."
+	trainer VIOLA viola#viola @19,13, faces down, class Marchioness, from chateau marquis, until chateau duke
+		MASQUERAIN, VIVILLON
+		meet "I told you I would be back with a camera. Now, for my title!"
+		beaten "One more picture, please. I blinked!"
+		talk "I hang the pictures of the CHAMPIONS in the west room." "You are above the fire."
+	trainer KORRINA korrina#korrina @noble-4, faces down, class Marchioness, from chateau marquis, until chateau duke
+		HAWLUCHA, LUCARIO (holding Lucarionite)
+		meet "In boots, on this carpet! Do not tell GURKINN!"
+		beaten "We gave you everything, and we are still smiling!"
+		talk "LUCARIO says you have grown. I said it first."
+	trainer OLYMPIA olympia#olympia @noble-5, faces down, class Marchioness, from chateau marquis, until chateau duke
+		SLOWKING, MEOWSTIC
+		meet "I saw you come in, three days ago."
+		beaten "I saw this too. I hoped I was wrong."
+		talk "You will ask me what comes next. Supper comes next."
+	trainer VALERIE valerie#valerie @noble-6, faces down, class Marchioness, from chateau marquis, until chateau duke
+		MAWILE, SYLVEON
+		meet "Every seam of this dress was sewn for tonight."
+		beaten "A thread has come loose. How lovely."
+		talk "MAWILE holds my pins in its big mouth. All of them."
+	trainer GRANT grant#grant @noble-7, faces down, class Marquis, from chateau marquis, until chateau duke
+		AURORUS, TYRANTRUM
+		meet "There is no wall to climb in here. I have looked. Shall we?"
+		beaten "You always find the next hold."
+		talk "The front of this house has eighteen good holds." "The butler asked me to come down."
+	trainer ARRAN noble-m#arran @noble-8, faces down, class Marquis, from chateau marquis, until chateau duke
+		ACCELGOR, AERODACTYL
+		meet "The first is quick. The second is older, and quicker!"
+		beaten "I had not even sat down."
+		talk "I sent for tea before our battle. It is still hot."
+	trainer CAEN noble-m#caen @noble-9, faces down, class Marquis, from chateau marquis, until chateau duke
+		SIGILYPH, GLACEON
+		meet "One guards a city that is gone. The other cools my wine."
+		beaten "The wine has gone warm."
+		talk "SIGILYPH flies the same round every night." "There is no city under it."
+	trainer GRISOGNONO noble-m#grisognono @noble-10, faces down, class Marquis, from chateau marquis, until chateau duke
+		YANMEGA, PANGORO
+		meet "My tailor weeps when he sees these two."
+		beaten "Now I weep, too."
+		talk "PANGORO tore eleven coats. It means well."
+	trainer WIKSTROM wikstrom#wikstrom @noble-1, faces down, class Duke, from chateau duke
+		SCIZOR, PROBOPASS, AEGISLASH
+		meet "By my shield! A battle in a hall, as it was in the old days!"
+		beaten "Well struck! My helmet still rings."
+		talk "I came on foot, in armour. The carpet and I both suffered."
+		rematch daily, team SCIZOR, PROBOPASS, AEGISLASH
+			ask "Shall we cross blades again today?"
+			beaten "Struck again, and gladly!"
+	trainer LORMONT noble-m#lormont @noble-2, faces down, class Duke, from chateau duke
+		ROSERADE, ALAKAZAM, MAGNEZONE
+		meet "A rose, a thought and a storm. You may choose none of them."
+		beaten "The rose has lost a petal."
+		talk "I have fought here for thirty years. The chairs were better."
+		rematch daily, team ROSERADE, ALAKAZAM, MAGNEZONE
+			ask "Another turn? The rose is fresh."
+			beaten "The second rose, too."
+	trainer TURNER noble-m#turner @noble-3, faces down, class Duke, from chateau duke
+		SCOLIPEDE, JUMPLUFF, RAICHU
+		meet "I paint storms. Now I should like to be in one!"
+		beaten "What light! What a mess!"
+		talk "I went out in the thunder to draw it. RAICHU held the umbrella."
+		rematch daily, team SCOLIPEDE, JUMPLUFF, RAICHU
+			ask "There is wind today. Shall we?"
+			beaten "A fine storm, that."
+	trainer HENNESSY noble-m#hennessy @noble-4, faces down, class Duke, from chateau duke
+		STARAPTOR, NIDOKING, HAXORUS
+		meet "The best comes last with me. You will not see it!"
+		beaten "You have seen it."
+		talk "All three were small once, and sat in one hat."
+		rematch daily, team STARAPTOR, NIDOKING, HAXORUS
+			ask "Will you try my three again?"
+			beaten "All three, again!"
+	trainer SIEBOLD siebold#siebold @noble-5, faces down, class Duke, from chateau duke
+		CLAWITZER, BARBARACLE, STARMIE
+		meet "They let me into the kitchen first. Now I am in the right mood."
+		beaten "A clean cut. I bow."
+		talk "The soup here wants salt. I have left a letter for the cook."
+		rematch daily, team CLAWITZER, BARBARACLE, STARMIE
+			ask "A second course?"
+			beaten "You have eaten the menu."
+	trainer MALVA malva#malva @noble-6, faces down, class Duchess, from chateau duke
+		PYROAR, TALONFLAME, CHANDELURE
+		meet "No cameras here." "So let us see what you do when nobody is watching."
+		beaten "The same as always, then. How dull. How good."
+		talk "I do not say thank you. You may write down that I nearly did."
+		rematch daily, team PYROAR, TALONFLAME, CHANDELURE
+			ask "Back for more? I have the evening free."
+			beaten "Write nothing about this."
+	trainer ELISE noble-f#elise @noble-7, faces down, class Duchess, from chateau duke
+		AZUMARILL, NIDOQUEEN, EXPLOUD
+		meet "My EXPLOUD will announce us. Cover your ears!"
+		beaten "What? What did you say? You won?"
+		talk "The windows were new last week, too."
+		rematch daily, team AZUMARILL, NIDOQUEEN, EXPLOUD
+			ask "Cover your ears again?"
+			beaten "What? Again?"
+	trainer ODELLE noble-f#odelle @noble-8, faces down, class Duchess, from chateau duke
+		GOLEM, POLIWRATH, AGGRON
+		meet "I am the smallest DUCHESS here, and I bring the heaviest team."
+		beaten "The floor held. That is something."
+		talk "They measured the floor for my sake. I am not to jump."
+		rematch daily, team GOLEM, POLIWRATH, AGGRON
+			ask "The floor is mended. Once more?"
+			beaten "And there goes the floor."
+	trainer ROBIN noble-f#robin @noble-9, faces down, class Duchess, from chateau duke
+		BELLOSSOM, FLORGES, GOODRA
+		meet "Two of them bloom, and one drips. Watch your step!"
+		beaten "We bloomed. It was not enough."
+		talk "GOODRA hugged the DUKE. He had to go home and change."
+		rematch daily, team BELLOSSOM, FLORGES, GOODRA
+			ask "The garden is open. Shall we?"
+			beaten "One more flower for you."
+	trainer DRASNA drasna#drasna @noble-10, faces down, class Duchess, from chateau duke
+		DRAGALGE, NOIVERN, ALTARIA
+		meet "Oh, it is you, dear! How nice. Do sit... no, do stand." "We are going to fight!"
+		beaten "My, my. You do hit hard, dear."
+		talk "I bring them here to learn manners. ALTARIA has some already."
+		rematch daily, team DRAGALGE, NOIVERN, ALTARIA
+			ask "Have you a little time for me, dear?"
+			beaten "Wonderful. Go and drink some tea."
+
+	# ---- the last page
+	trainer DIANTHA diantha#chateau @22,7, faces down, class Grand Duchess, from chateau grand duke
+		HAWLUCHA, GOODRA, GOURGEIST, GARDEVOIR (holding Gardevoirite)
+		meet "Good evening, CHAMPION. I play a DUCHESS here, and I have not told them that I play." "Shall we show them how it is done?"
+		beaten "And that is where the curtain falls. How I love this house!"
+		talk "Here nobody asks me for my name. They ask for my crest." "I drew one. It is a teacup."
+		rematch daily, team HAWLUCHA, GOODRA, GOURGEIST, GARDEVOIR (holding Gardevoirite)
+			ask "I have an evening without a stage. Shall we?"
+			beaten "What an evening! Come again."
+
+	# ============ the two back rooms
+	room West Room   ground LAYOUT_KALOS_BATTLE_CHATEAU_WEST_ROOM
+		mark fire @7,2
+		read @fire "Above the fire hang portraits of the guests." "One frame is empty. It has been dusted."
+		trainer MARSEILLE noble-m#marseille @noble, faces down, class Baron, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+			CLAUNCHER
+			meet "One big claw is all a gentleman needs!"
+			beaten "Two would be better."
+			talk "It shakes hands with everyone. We have a doctor now."
+		trainer REGINE noble-f#regine @noble, faces down, class Viscountess, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+			DWEBBLE
+			meet "It took a paving stone from the yard, and it is a good stone."
+			beaten "The stone has a crack!"
+			talk "Now the yard has a hole, and guests have wet feet."
+		trainer ROYAN noble-m#royan @noble, faces down, class Earl, from chateau earl, until chateau marquis, until chateau duke
+			HAUNTER, VANILLISH
+			meet "You feel a chill? That may be either of the two."
+			beaten "It is warm again. What a pity."
+			talk "HAUNTER licks VANILLISH. Then neither of them feels well."
+		trainer CLEMONT clemont#clemont @noble, faces down, class Marquis, from chateau marquis, until chateau duke
+			MAGNEZONE, HELIOLISK
+			meet "BONNIE said I should wear the good coat. It has pockets for tools!"
+			beaten "Everything worked, but for the winning."
+			talk "The chandelier hums in the wrong key." "I shall fix it when nobody looks."
+		trainer KEIRA noble-f#keira @3,6, faces down, class Marchioness, from audino ladies invited
+			AUDINO, AUDINO
+			meet "My AUDINO are so kind. They will heal you with one look!"
+			beaten "How well you did that!"
+			talk "They pat everyone who loses here. Today they pat me."
+			rematch daily, team AUDINO, AUDINO
+				ask "Shall we lose to you again today?"
+				beaten "That was a pleasure."
+		trainer FIONA noble-f#fiona @11,6, faces down, class Marchioness, from audino ladies invited
+			AUDINO, AUDINO
+			meet "Would you be gentle? No? Very well!"
+			beaten "You were quite gentle."
+			talk "KEIRA copied my hat. And my POKéMON."
+			rematch daily, team AUDINO, AUDINO
+				ask "Shall we lose to you again today?"
+				beaten "That was a pleasure."
+		trainer MERIEL noble-f#meriel @4,3, faces down, class Marchioness, from audino ladies invited
+			AUDINO, AUDINO
+			meet "I was told we lose for a good cause."
+			beaten "For a good cause!"
+			talk "One learns so much from losing. I must know everything by now."
+			rematch daily, team AUDINO, AUDINO
+				ask "Shall we lose to you again today?"
+				beaten "That was a pleasure."
+		trainer YOLANDE noble-f#yolande @10,3, faces down, class Marchioness, from audino ladies invited
+			AUDINO, AUDINO
+			meet "Are we late? We had to brush four ears."
+			beaten "Brushed for nothing."
+			talk "Four ears, a hundred strokes each."
+			rematch daily, team AUDINO, AUDINO
+				ask "Shall we lose to you again today?"
+				beaten "That was a pleasure."
+
+	room East Room   ground LAYOUT_KALOS_BATTLE_CHATEAU_EAST_ROOM
+		mark shelf @4,2
+		read @shelf "THE RULES OF THE HOUSE." "Bow. Fight. Bow. Eat something."
+		trainer EVRAN noble-m#evran @noble-left, faces down, class Baron, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+			BUDEW
+			meet "Please do not sneeze. Every BARON sneezes."
+			beaten "Achoo!"
+			talk "It opens in spring. I have booked the whole spring."
+		trainer ORVAULT noble-m#orvault @noble-right, faces down, class Baron, until chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+			PSYDUCK
+			meet "PSYDUCK has a headache. It is the best thing that can happen!"
+			beaten "It got better too soon."
+			talk "My family has had headaches for nine generations."
+		trainer DANIELLE noble-f#danielle @noble-left, faces down, class Viscountess, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+			KECLEON
+			meet "There is a KECLEON in this room. Do you see the red stripe?"
+			beaten "I see it now. It is lying down."
+			talk "It once stood by the wall for a whole ball. It was asked to dance."
+		trainer MATHILDE noble-f#mathilde @noble-right, faces down, class Viscountess, from chateau viscount, until chateau earl, until chateau marquis, until chateau duke
+			CROAGUNK
+			meet "It croaks when somebody lies. How do you like my dress?"
+			beaten "It did not croak. You are honest!"
+			talk "It croaks all through dinner here."
+		trainer NASSAK noble-m#nassak @noble-left, faces down, class Earl, from chateau earl, until chateau marquis, until chateau duke
+			ZANGOOSE, PUPITAR
+			meet "One is quick, one is a stone. Guess which I send first!"
+			beaten "You guessed."
+			talk "PUPITAR shook on the day the ground did. I held on to it."
+		trainer NIZAM noble-m#nizam @noble-right, faces down, class Earl, from chateau earl, until chateau marquis, until chateau duke
+			CARNIVINE, RHYDON
+			meet "I hunted for years. Now I only collect manners."
+			beaten "Well mannered, and well beaten."
+			talk "CARNIVINE eats what falls from the table. And the spoon."
+		trainer WULFRIC wulfric#wulfric @noble-left, faces down, class Marquis, from chateau marquis, until chateau duke
+			ABOMASNOW, AVALUGG
+			meet "Ho! They let the snow in tonight! Come on, then!"
+			beaten "Ho! That cracked the ice!"
+			talk "Too warm in here. I stand by the door and think of home."
+		trainer RAMOS ramos#ramos @noble-right, faces down, class Marquis, from chateau marquis, until chateau duke
+			VICTREEBEL, GOGOAT
+			meet "These old knees do not bow. They do climb, though."
+			beaten "You prune with a strong hand."
+			talk "Somebody clipped the hedges here with a ruler." "A hedge is no table."
+		trainer IONE noble-f#ione @3,7, faces down, class Duchess, from audino ladies invited
+			AUDINO, AUDINO, AUDINO
+			meet "I have one AUDINO more than the ladies next door."
+			beaten "One more to pick up."
+			talk "I say three is company."
+			rematch daily, team AUDINO, AUDINO, AUDINO
+				ask "Shall we lose to you again today?"
+				beaten "That was a pleasure."
+		trainer NICOLETTE noble-f#nicolette @11,7, faces down, class Duchess, from audino ladies invited
+			AUDINO, AUDINO, AUDINO
+			meet "They will hear your heart beat. It is quick!"
+			beaten "Mine is quicker now."
+			talk "AUDINO heard the soup boil over, two floors down."
+			rematch daily, team AUDINO, AUDINO, AUDINO
+				ask "Shall we lose to you again today?"
+				beaten "That was a pleasure."
+		trainer SABINE noble-f#sabine @7,4, faces down, class Duchess, from audino ladies invited
+			AUDINO, AUDINO, AUDINO
+			meet "I came for the cake. But if you wish!"
+			beaten "Now, the cake."
+			talk "It is a very good cake."
+			rematch daily, team AUDINO, AUDINO, AUDINO
+				ask "Shall we lose to you again today?"
+				beaten "That was a pleasure."
+

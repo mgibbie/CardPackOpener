@@ -1,0 +1,36 @@
+{
+ "name": "KalosLumioseCity_LotoIdCenter",
+ "about": "The daily draw: a wheel of coloured fields, a board of the numbers drawn, and the great prize under its glass",
+ "kind": "mart",
+ "sheet": ["hoenn", "KalosStall", "Building"],
+ "things": {
+  "shade beside the counter": {"ids": [[518], [518], [514]], "solid": [[0], [0], [0]]},
+  "shade below the counter": {"ids": [[522, 520, 520]], "solid": [[0, 0, 0]]}
+ },
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "counter", "x": 0, "y": 1},
+  {"what": "shade beside the counter", "x": 3, "y": 3},
+  {"what": "shade below the counter", "x": 0, "y": 5},
+  {"what": "clock", "x": 4, "y": 0},
+  {"what": "board of numbers", "x": 5, "y": 0, "name": "board"},
+  {"what": "board of numbers", "x": 9, "y": 0},
+  {"what": "lottery wheel", "x": 7, "y": 3, "name": "wheel"},
+  {"what": "prize under glass", "x": 10, "y": 5, "name": "prize"},
+  {"what": "mat", "x": 4, "y": 7, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "MART_EMPLOYEE", "faces": "right"},
+  {"x": 6, "y": 4, "who": "MAN_3", "faces": "up"}
+ ],
+ "marks": {"seller": [1, 3], "customer": [6, 4], "before-the-counter": [3, 3]}
+}

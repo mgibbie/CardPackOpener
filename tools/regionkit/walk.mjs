@@ -2,7 +2,7 @@
 import { STEP, isDoor, k } from './ground.mjs';
 import { both, dnf, either, flagIs, not, startOf } from './states.mjs';
 import { groundOf } from './units.mjs';
-import { gateTiles } from './ways.mjs';
+import { gateTiles, partsOf } from './ways.mjs';
 
 export const MOVES = ['CUT', 'ROCK SMASH', 'STRENGTH', 'SURF', 'WATERFALL', 'BIKE', 'ROCK CLIMB'];
 export const solid = r => ['person', 'trainer', 'standing', 'berry'].includes(r.kind);
@@ -34,6 +34,7 @@ export class World {
 		const shut = new Set(o.shut), stop = new Set(), moves = new Set(o.moves || MOVES), doors = new Set(u.doors.flatMap(d => d.tiles.map(t => k(...t))));
 		for (const e of u.openEnds || []) if (e.door) for (const t of e.tiles) doors.add(k(...t));
 		for (const r of u.rows) if (r.kind === 'field' && r.x != null && !moves.has(r.needs)) shut.add(k(r.x, r.y));
+		for (const p of u.opens || []) if (p.look !== undefined) for (const t of p.tiles) doors.add(k(...t));
 		for (const s of u.switches || []) for (const [A, B] of s.looks) A.forEach((t, i) => { if (!u.ground.closed(...B[i])) doors.add(k(...t)); });
 		const active = [];
 		for (const b of this.blockers(u)) {
@@ -68,8 +69,8 @@ export class World {
 		return this.keep(u, 'exits', () => [
 			...u.doors.map(d => ({ node: d.node, name: d.spot.text, on: at => d.tiles.filter(t => at.has(k(...t))), go: () => [d.target.unit, ...(d.mate ? d.mate.tiles[0] : d.target.unit.at(d.node, d.target.spot))] })),
 			...u.edges.map(e => ({
-				node: e.node, name: `the ${e.side} edge`, on: at => u.ground.edgeTiles(e.side).filter(t => at.has(k(...t))),
-				go([x, y]) { const g = e.target.ground, t = e.side === 'north' ? [x - e.offset, g.h - 1] : e.side === 'south' ? [x - e.offset, 0] : e.side === 'west' ? [g.w - 1, y - e.offset] : [0, y - e.offset]; return g.open(...t) ? [e.target, ...t] : null; },
+				node: e.node, name: `the ${e.part || e.side} edge`, on: at => u.ground.edgeTiles(partsOf(u, e)).filter(t => at.has(k(...t))),
+				go([x, y]) { const g = e.target.ground, t = e.side === 'north' ? [x - e.offset, g.h - 1] : e.side === 'south' ? [x - e.offset, 0] : e.side === 'west' ? [g.w - 1, y - e.offset] : [0, y - e.offset]; return g.closed(...t) ? null : [e.target, ...t]; },
 			})),
 		]);
 	}
@@ -121,13 +122,14 @@ function blockers(ctx, u) {
 	const out = [], at = new Map();
 	for (const r of u.rows) if (solid(r) && r.x != null && !r.wander) out.push({ row: r, node: r.node, name: r.name, when: r.cond, tiles: [k(r.x, r.y)] });
 	for (const p of u.opens || []) out.push({ node: p.node, name: p.name, when: not(p.cond), tiles: p.tiles.map(t => k(...t)) });
+	for (const s of u.snows || []) out.push({ node: s.node, name: 'the deep snow', when: not(s.cond), tiles: s.tiles.map(t => k(...t)) });
 	for (const s of u.switches || []) {
 		const pick = shut => s.looks.flatMap(([A, B]) => A.filter((t, i) => u.ground.closed(...B[i]) === shut && u.ground.closed(...t) !== shut)).map(t => k(...t));
 		for (const [on, tiles] of [[true, pick(true)], [false, pick(false)]]) if (tiles.length) out.push({ node: s.node, name: 'the switch', when: flagIs(s.flag, on), tiles });
 	}
 	for (const g of u.gates) {
 		const { tiles, back } = gateTiles(u, g);
-		out.push({ gate: g, node: g.node, name: g.by, when: not(g.cond), tiles: tiles.map(t => k(...t)), ends: new Map(tiles.map(t => [k(...t), [{ at: beside(...t, back) }]])) });
+		out.push({ gate: g, node: g.node, name: g.by || 'the lock', when: not(g.cond), tiles: tiles.map(t => k(...t)), ends: new Map(tiles.map(t => [k(...t), [{ at: beside(...t, back) }]])) });
 	}
 	// a scene that always walks you off its tiles again
 	for (const s of u.scenes) if (s.step && s.at) for (const { p } of s.at) {

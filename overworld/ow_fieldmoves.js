@@ -449,9 +449,9 @@ async function crossConnection(hit) {
 		if (world.elevationAt(lx, ly) === 15) player.elev = elev;   // over a bridge, or under it, from one map to the next
 		player.swept = swept; player.spin = spin;   // a current runs on over the edge of the map
 		await refreshMapContent(conn.name);
-		// some of UNOVA's scenes lie on the very row you come in by (FLOCCESY TOWN, NACRENE CITY, the floors of ICIRRUS CITY),
+		// past SINNOH some scenes lie on the very row you come in by (FLOCCESY TOWN, NACRENE CITY, the floors of ICIRRUS CITY),
 		// and no step ends there: the one that brought you ended on the map before
-		if (world.current.map?.id?.startsWith('MAP_UNOVA_') && !cutscene.blocking && !battle.blocking) checkCoordTrigger();
+		if (Badges.isExtraRegion(Badges.regionOfMap(world.current.map?.id)) && !cutscene.blocking && !battle.blocking) checkCoordTrigger();
 	} catch (e) { afterLoadError('crossConnection ' + conn.name, e); }
 }
 
@@ -549,9 +549,9 @@ player.onArrive = () => {
 	// wants the arrow's direction held). Regice's lap runs along Island Cave's
 	// bottom row, straight across the exit at (8,29) (bug:1792491795239).
 	if (w && arrowWarpDir(player.tx, player.ty) && arrowWarpDir(player.tx, player.ty) !== player.facing) w = null;
-	// UNOVA lays some of its scenes on the doorstep itself (MARLON's house, the last badge check, the UNDELLA mouth of
+	// The regions past SINNOH lay some of their scenes on the doorstep itself (UNOVA: MARLON's house, the last badge check, the UNDELLA mouth of
 	// SEASIDE CAVE). The scene comes first; whoever still stands in the door when it is over goes through it.
-	if (w && world.current.map?.id?.startsWith('MAP_UNOVA_') && !cutscene.blocking) {
+	if (w && Badges.isExtraRegion(Badges.regionOfMap(world.current.map?.id)) && !cutscene.blocking) {
 		const x = player.tx, y = player.ty, map = world.current;
 		if (checkCoordTrigger(() => { if (world.current === map && player.tx === x && player.ty === y) enterWarp(w); })) return;
 	}

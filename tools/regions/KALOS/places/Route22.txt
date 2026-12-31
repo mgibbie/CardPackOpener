@@ -1,0 +1,94 @@
+# The long way round: lawns and a dirt track in front, the falls behind, and at the far end a gate that asks for eight badges.
+place Route 22   kind route, ground LAYOUT_KALOS_ROUTE22
+	west -> Santalune City, offset -4
+	door @waterfall-cave -> Chamber of Emptiness@mouth
+	door @victory-road-gate -> Victory Road Gate@west
+	mark lawn @20,20 ; mark cold-rock @58,7
+
+	sign @route-sign
+		"ROUTE 22, DETOURNER WAY." "Straight on is also a way round."
+	sign @track-sign
+		"RHYHORN TRACK." "Riders to the inside. Everybody else to the trees."
+	sign @gate-sign
+		"VICTORY ROAD. EIGHT BADGES OF KALOS." "Seven and a good reason will not do."
+	read @cold-rock
+		"The falls roar on one side of the rock." "On the other side is a hole, and it makes no sound at all."
+
+	# ---- the school end
+	trainer RABBIE schoolboy @schoolboy-rabbie, faces left, sees 4
+		METAPOD, PIDGEY
+		meet "Hold on! METAPOD is about to do something."
+		beaten "It did something. It got harder."
+		talk "I have written down everything METAPOD did today." "The page is rather empty."
+	trainer ELIN lass @lass-elin, faces left, sees 4
+		GOLDEEN, MARILL
+		meet "I brought two that like water to the only dry end of the route."
+		beaten "Splash. That is what I say when I lose."
+		talk "There is water further on." "I shall carry them. They are heavier than they look."
+	trainer MACKENZIE schoolgirl @schoolgirl-mackenzie, faces left, sees 3
+		BUNNELBY
+		meet "My BUNNELBY can hear your shoes. It says: new laces."
+		beaten "It heard that coming, and still!"
+		talk "It hears the school bell from here." "Then it hides. So do I."
+	trainer LOUISE star-f @rising-star-louise, faces left, sees 3
+		PSYDUCK, LITLEO
+		meet "One lap round the track, and then you!"
+		beaten "I should have done the lap after."
+		talk "PSYDUCK runs with its hands on its head." "It wins on the bends."
+	trainer LOIC star-m @rising-star-loic, faces left, sees 3
+		RIOLU
+		meet "You jumped the ledge! Nobody jumps the ledge by mistake."
+		beaten "RIOLU felt that a moment before I did."
+		talk "RIOLU knows what I am going to say." "It rolls its eyes before I say it."
+	trainer ELSA lass @lass-elsa, faces left, sees 4
+		FLABÉBÉ
+		meet "Mind the flower! There is somebody holding on to it."
+		beaten "She has not let go. That is what counts."
+		talk "I asked where she found that flower." "She floated off. I think it is a secret."
+
+	# ---- the deep end
+	trainer HILDE ace-f @ace-trainer-hilde, faces left, sees 4
+		SHARPEDO, GARDEVOIR
+		meet "Few come as far as this without a map or a grudge. Which have you got?"
+		beaten "Neither, then. Only skill."
+		talk "I train here because the gate is near." "Losing beside it keeps me honest."
+	trainer ADELBERT ace-m @ace-trainer-adelbert, faces up, sees 2
+		LUCARIO
+		meet "LUCARIO has had its eyes shut since you left the city. It knows you already."
+		beaten "It opened its eyes. It never does that for me."
+		talk "Close your eyes and listen to the falls." "Now you know as much as I do."
+
+	# ---- people on the way
+	person lass_frlg#track @track, faces right
+		before cafe talk: "GRACE of VANIVILLE rode here when I was small." "She fell off at the third bend, and waved."
+		before kalos champion: "You are GRACE's guest!" "Does she still wave when she falls?"
+		then: "A CHAMPION out of GRACE's own house." "So something good did come of the third bend."
+	person old_man_2#falls @below-the-falls, faces up
+		before ICEBERG BADGE: "There is a door behind the top of the falls." "I went up in my youth. I found an empty room, and came down old."
+		if Spooky Plate: "You were in there. You have the look." "Nothing in it, is there? A great deal of nothing."
+		then: "You could go up the falls now, I dare say." "Take a lamp. There is nothing to see, and you will want to be sure."
+	person backpacker#gate @before-the-gate, faces down
+		before ICEBERG BADGE: "I walked from SANTALUNE to that gate in one morning." "Eight badges, says the guard. Now I walk back. It is not a short cut."
+		before kalos champion: "Eight badges! Will you go in for me?" "Tell me if it is worth the blisters."
+		then: "The CHAMPION! So it goes on, behind that gate." "I had begun to think it was only a guard."
+
+	# ---- things
+	cut @6,9
+	boulder @67,8
+	boulder @67,9
+	boulder @67,10
+	item Super Potion @super-potion
+	item Elixir @elixir
+	item Draco Plate @draco-plate
+	item TM Earthquake @tm26
+	hidden Full Restore @hidden-full-restore
+	hidden Max Elixir @hidden-max-elixir
+	berry Leppa @tanga-berry
+	reach @elixir from @lawn needs CUT
+	reach @before-the-cave from @lawn needs SURF, WATERFALL
+	reach @draco-plate from @lawn needs SURF, WATERFALL
+	reach @tm26 from @before-the-cave needs STRENGTH
+
+	wild grass: AZURILL 20, BUNNELBY 20, LITLEO 30, PSYDUCK 30, FARFETCH'D 20, BIDOOF 10, DUNSPARCE 10, RIOLU 10, AZUMARILL 20, BIBAREL 20, DIGGERSBY 10, ORCHYNX 20, rare FENNEKIN
+	wild water: PSYDUCK 95, AZUMARILL 5, PUPSEA 15
+	wild rods: MAGIKARP 50, MAGIKARP 50, GOLDEEN 35, GOLDEEN 35, CARVANHA 30, GYARADOS 17, GYARADOS 16, GYARADOS 32, SEAKING 30, SHARPEDO 5

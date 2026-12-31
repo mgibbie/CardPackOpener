@@ -23,6 +23,8 @@ import { factoryScreen } from './ow_factory.js';
 import { bgmKick } from './sound.js';
 import { actionForKey, KEY_LABELS } from '../site/input.js';
 import { translateKey } from './ow_keybinds.js';
+import { choiceMenu } from './choice.js';
+import { buttonWords } from './dialog.js';
 
 const ARROW = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
 const BASE = { confirm: 'z', cancel: 'x', menu: 'Enter' };
@@ -193,6 +195,7 @@ function hintsFor(L, stick) {
 	if (partyMenu.open) return partyMenu.summary
 		? `◄► moves · ${L('confirm')} swap · ${L('context')} make lead · ${L('cancel')} back`
 		: `${L('confirm')} choose · ${L('context')} take item · ${L('cancel')} back`;
+	if (choiceMenu.open && choiceMenu.ignoreB) return `${stick} choose · ${L('confirm')} OK`;   // (it must be answered: nothing goes back)
 	if (shopMenu.open) return `${L('confirm')} buy/sell · ${L('secondary')} buy ↔ sell · ${L('cancel')} leave`;
 	if (factoryScreen.open || (S.factoryStandalone && !menuBlocking())) return `${stick} choose · ${L('confirm')} OK · ${L('cancel')} back`;
 	if (menuBlocking()) return `${stick} choose · ${L('confirm')} OK · ${L('cancel')} back · ${L('prev')}${L('next')} page`;
@@ -213,6 +216,13 @@ function syncHints(connected) {
 }
 
 let pad = null;
+// "Z = Yes    X = No" is said by the buttons in your hands: a controller's own, or the A and B on the glass
+buttonWords.of = text => {
+	const touch = document.body.classList.contains('touch') === true, held = pad && pad.connected();
+	if (!held && !touch) return text;
+	const [yes, no] = held ? [padLabel('confirm'), padLabel('cancel')] : ['A', 'B'];
+	return text.replace(/\bZ = /g, `${yes} = `).replace(/\bX = /g, `${no} = `);
+};
 // Called once at boot. `hooks.onConnect/onDisconnect` let
 // main.js swap the touch HUD out while a controller is in use.
 export function initGamepad(hooks = {}) {

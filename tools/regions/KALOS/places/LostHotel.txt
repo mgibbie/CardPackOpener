@@ -1,0 +1,138 @@
+# A grand hotel that fell in, in two halves that do not meet. Punks and skaters live in it now, and something in the bins does too.
+place Lost Hotel   kind building, music emerald_MUS_ABANDONED_SHIP
+
+	floor North   ground LAYOUT_KALOS_LOST_HOTEL_NORTH
+	floor South   ground LAYOUT_KALOS_LOST_HOTEL_SOUTH
+
+	# ============ the half under ROUTE 15
+	on North:
+		wild floor: MAGNETON 20, ELECTRODE 20, LITWICK 20, PAWNIARD 20, KLEFKI 20, TRUBBISH 8, GARBODOR 4, RABBISH 12, HAGOOP 10, rare DOUBLADE
+		door @stairs -> Route 15@ruin-stairs
+		mark bookcase @11,13 ; mark wall-paint @13,16 ; mark desk @28,5
+		read @bookcase
+			"Fallen bookcases, one on top of the other." "The guest book lies open: WE LOVED THE QUIET."
+		read @wall-paint
+			"On the wall in red paint: NO KINGS NO BEDTIME."
+		read @desk
+			"A bell on a counter." "You ring it. Far away somebody shouts: WE ARE FULL!"
+		person old_woman#guest @27,8, faces left
+			before broadcast heard: "I took room twelve for two nights." "Then the ceiling came down, and nobody has brought me the bill."
+			before weapon stopped: "Down here you hear nothing of the world." "Is there anything I ought to know? You look so pale."
+			then: "One evening the whole hotel shook." "I rang for the porter. The porter was a boy with green hair."
+		person skater-f#hall @20,12, faces left
+			"The tiles in this hall are the smoothest in KALOS." "The guests used to slip on them. We do it on purpose."
+
+		trainer SID punk-guy @punk-guy-sid, faces right, sees 3
+			SCRAFTY, PAWNIARD, SHARPEDO
+			meet "Reception is closed! Room service is closed! My fist is OPEN!"
+			beaten "Now everything is closed."
+			talk "I used to carry the bags here." "Then the roof fell on the bags."
+		trainer JEANNE punk-girl @punk-girl-jeanne, faces right, sees 4
+			SEVIPER, ARBOK
+			meet "This is the ladies' lounge. Can you hiss?"
+			beaten "You cannot hiss, but you can fight."
+			talk "Two snakes, one bath tub." "It is not a quiet life."
+		trainer ZOYA & ASA punk-girl & punk-guy @punk-couple-zoya & @punk-couple-asa, faces down, sees 2, class Punk Couple
+			PANGORO & GARBODOR
+			meet "We got married in this corridor!" & "So wipe your feet!"
+			beaten "He proposed to me on that heap of rubble." & "She said: only if we keep it."
+			talk "The boss of the skaters is in the great hall." & "Do not call it falling. Call it landing early."
+
+		person skater-m#boss @skater-boss, faces left
+			if cosmic flip learned: "You land it like a cat." "Like a cat that has had lunch, but still."
+			if roller skates:
+				"In LUMIOSE they show you four tricks. Back flip, running start, swizzle, the full turn." "The fifth one nobody shows you. It is called the COSMIC FLIP."
+				ask "It hurts exactly once. Shall I show you?"
+					yes: "Look at the ceiling, then BE the ceiling." ; black ; wait 1 ; shake ; wait 1 ; light ; sound item_get ; set cosmic flip learned ; "You have learned the COSMIC FLIP!" "In the south-east wing there is a hole in the floor. Now it is only a floor with a rest in it."
+					no: "Wise. My knees were wise once, too."
+			then: "Without skates under your shoes you see only half of this hotel." "Ask at the gym in SANTALUNE for the girl on wheels."
+
+		rock @cracked-rock-1
+		rock @cracked-rock-2
+		shut @41,21..@42,21, back up, until cosmic flip learned "The floor is gone here." "On skates, and head over heels, one could get over."
+		item TM Snarl @tm95
+		item Twisted Spoon @twisted-spoon
+		item Smoke Ball @smoke-ball
+		hidden Iron @hidden-iron
+		reach @tm95 from @skater-boss+0,1 needs ROCK SMASH and cosmic flip learned
+		reach @twisted-spoon from @skater-boss+0,1 needs ROCK SMASH and cosmic flip learned
+
+		# ---- the bins that shake
+		standing TRUBBISH#north @shaking-bin-1
+			"The bin shakes. Two eyes look over the edge." "It thinks that the lid still hides it."
+			fight
+				gone: "The bin is only a bin now."
+				ran: "It has taken the bin along."
+		standing GARBODOR#north @shaking-bin-2
+			"This bin does not shake. It breathes." "It is not a bin."
+			fight
+				gone: "The air is better already."
+				ran: "It rolls away. Something falls off it at every step."
+		standing ROTOM @shaking-bin-3, here if Tuesday
+			"The lamp over the bin goes on and off." "There is no lamp over the bin."
+			fight
+				gone: "The crackling stops."
+				ran: "It goes off like a light, laughing."
+		person skater-m#bins @19,14, faces right
+			on Tuesday: "Hear it crackle? It is TUESDAY." "On TUESDAYS that bin looks back."
+			then: "That bin only shakes on TUESDAYS." "We have all put our hand in it once. Once."
+
+	# ============ the half under ROUTE 16
+	on South:
+		wild floor: MAGNETON 20, ELECTRODE 20, LITWICK 20, PAWNIARD 20, KLEFKI 20, TRUBBISH 8, GARBODOR 4, RABBISH 12, HAGOOP 10, rare DOUBLADE
+		door @stairs -> Route 16@ruin-stairs
+		mark carpet @19,7 ; mark sofa @30,6 ; mark door-sign @4,18
+		read @carpet
+			"The carpet was red, with gold crowns." "Someone has cut the crowns out."
+		read @sofa
+			"A sofa for six. Five springs look out of it."
+		read @door-sign
+			"BREAKFAST FROM SEVEN." "Under it, in paint: FROM NOON."
+		trainer SLATER punk-guy @punk-guy-slater, faces left, sees 4
+			DUNSPARCE
+			meet "My DUNSPARCE is the wildest thing in this whole hotel! LOOK at it!"
+			beaten "It yawned. That is wild, for DUNSPARCE."
+			talk "It has wings, and it does not need them." "THAT is punk."
+		trainer JACQUES punk-guy @punk-guy-jacques, faces left, sees 4
+			SKUNTANK, CRAWDAUNT
+			meet "Dress code! Leather, or out!"
+			beaten "All right. You may stay as you are."
+			talk "SKUNTANK opens every door for us." "People simply go."
+		trainer CECILE punk-girl @punk-girl-cecile, faces up, sees 2
+			LIEPARD, LIEPARD
+			meet "One of them scratches. I never remember which."
+			beaten "Both, then."
+			talk "There is iron stuff in the corner behind the rubble." "Too heavy to steal. I have tried."
+		person skater-m#fling @skater-tm56, faces right
+			once: "I threw a boot at that rubble for a week, and it never moved." "But I got REALLY good at it. Here, that is how it is done." ; give TM Fling "Whatever it holds, it throws. So count your things."
+			then: "The rubble by the wall sounds hollow." "Boots do nothing. Try something harder."
+		person skater-f#lounge @26,16, faces down
+			before weapon stopped: "Nobody finds us down here." "Even our mothers have stopped shouting down the stairs."
+			before kalos champion: "My mother came down after that night. She cried, and then she cleaned." "It was awful. It was nice."
+			then: "The CHAMPION, in OUR hotel!" "We have no bed for you, but you may have half a sofa."
+		rock @cracked-rock-corner
+		rock @cracked-rock-1
+		rock @cracked-rock-2
+		item Dread Plate @dread-plate
+		item Protector @protector
+		reach @dread-plate from @stairs+0,1 needs ROCK SMASH
+		reach @protector from @stairs+0,1 needs ROCK SMASH
+
+		standing TRUBBISH#south @shaking-bin-1
+			"This bin has ears."
+			fight
+				gone: "No more ears."
+				ran: "It has hopped off, with the lid on."
+		standing GARBODOR#south @shaking-bin-3
+			"The heap beside the bin opens one eye."
+			fight
+				gone: "Now one can see the floor again."
+				ran: "It has gone to lie down somewhere darker."
+		read @shaking-bin-2
+			once: "The bin rattles. You lift the lid." "A cold draught, and something round." ; give Dusk Ball
+			daily: "Somebody has been at the bin since yesterday." ; give Escape Rope
+			then: "Empty, for today."
+		read @shaking-bin-4
+			once: "The bin is heavy for its size." ; give Protein
+			daily: "A new layer. You put your arm in up to the shoulder." ; give Super Repel
+			then: "Only peel. Yesterday's peel."

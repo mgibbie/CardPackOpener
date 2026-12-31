@@ -1,0 +1,264 @@
+{
+	"region": "KALOS",
+	"stem": "Kalos",
+	"after": "SINNOH",
+	"open": false,
+	"arrive": {
+		"map": "MAP_KALOS_VANIVILLE_TOWN",
+		"file": "KalosVanivilleTown",
+		"x": 13,
+		"y": 8,
+		"captain": [
+			12,
+			7
+		],
+		"label": "Vaniville Town (Kalos)"
+	},
+	"badges": [
+		{
+			"name": "BUG BADGE",
+			"flag": "FLAG_KALOS_BADGE_1",
+			"map": "MAP_KALOS_SANTALUNE_CITY_GYM_WEB_HALL",
+			"leader": "VIOLA"
+		},
+		{
+			"name": "CLIFF BADGE",
+			"flag": "FLAG_KALOS_BADGE_2",
+			"map": "MAP_KALOS_CYLLAGE_CITY_GYM",
+			"leader": "GRANT"
+		},
+		{
+			"name": "RUMBLE BADGE",
+			"flag": "FLAG_KALOS_BADGE_3",
+			"map": "MAP_KALOS_SHALOUR_CITY_GYM",
+			"leader": "KORRINA"
+		},
+		{
+			"name": "PLANT BADGE",
+			"flag": "FLAG_KALOS_BADGE_4",
+			"map": "MAP_KALOS_COUMARINE_CITY_CLIFF_GYM",
+			"leader": "RAMOS"
+		},
+		{
+			"name": "VOLTAGE BADGE",
+			"flag": "FLAG_KALOS_BADGE_5",
+			"map": "MAP_KALOS_PRISM_TOWER_TOP",
+			"leader": "CLEMONT"
+		},
+		{
+			"name": "FAIRY BADGE",
+			"flag": "FLAG_KALOS_BADGE_6",
+			"map": "MAP_KALOS_LAVERRE_CITY_GYM",
+			"leader": "VALERIE"
+		},
+		{
+			"name": "PSYCHIC BADGE",
+			"flag": "FLAG_KALOS_BADGE_7",
+			"map": "MAP_KALOS_ANISTAR_CITY_GYM_STARS",
+			"leader": "OLYMPIA"
+		},
+		{
+			"name": "ICEBERG BADGE",
+			"flag": "FLAG_KALOS_BADGE_8",
+			"map": "MAP_KALOS_SNOWBELLE_CITY_GYM",
+			"leader": "WULFRIC"
+		}
+	],
+	"fly": [
+		{
+			"name": "Vaniville Town",
+			"map": "MAP_KALOS_VANIVILLE_TOWN",
+			"x": 13,
+			"y": 8
+		},
+		{
+			"name": "Aquacorde Town",
+			"map": "MAP_KALOS_AQUACORDE_TOWN",
+			"x": 30,
+			"y": 13
+		},
+		{
+			"name": "Santalune City",
+			"map": "MAP_KALOS_SANTALUNE_CITY",
+			"x": 32,
+			"y": 37
+		},
+		{
+			"name": "Lumiose City South Boulevard East",
+			"map": "MAP_KALOS_LUMIOSE_CITY_SOUTH_BOULEVARD_EAST",
+			"x": 19,
+			"y": 24
+		},
+		{
+			"name": "Camphrier Town",
+			"map": "MAP_KALOS_CAMPHRIER_TOWN",
+			"x": 32,
+			"y": 18
+		},
+		{
+			"name": "Ambrette Town",
+			"map": "MAP_KALOS_AMBRETTE_TOWN",
+			"x": 14,
+			"y": 8
+		},
+		{
+			"name": "Cyllage City",
+			"map": "MAP_KALOS_CYLLAGE_CITY",
+			"x": 48,
+			"y": 25
+		},
+		{
+			"name": "Geosenge Town",
+			"map": "MAP_KALOS_GEOSENGE_TOWN",
+			"x": 28,
+			"y": 23
+		},
+		{
+			"name": "Shalour City",
+			"map": "MAP_KALOS_SHALOUR_CITY",
+			"x": 34,
+			"y": 37
+		},
+		{
+			"name": "Coumarine City Cliff",
+			"map": "MAP_KALOS_COUMARINE_CITY_CLIFF",
+			"x": 19,
+			"y": 20
+		},
+		{
+			"name": "Laverre City",
+			"map": "MAP_KALOS_LAVERRE_CITY",
+			"x": 18,
+			"y": 36
+		},
+		{
+			"name": "Dendemille Town",
+			"map": "MAP_KALOS_DENDEMILLE_TOWN",
+			"x": 4,
+			"y": 15
+		},
+		{
+			"name": "Anistar City",
+			"map": "MAP_KALOS_ANISTAR_CITY",
+			"x": 11,
+			"y": 14
+		},
+		{
+			"name": "Couriway Town",
+			"map": "MAP_KALOS_COURIWAY_TOWN",
+			"x": 12,
+			"y": 21
+		},
+		{
+			"name": "Snowbelle City",
+			"map": "MAP_KALOS_SNOWBELLE_CITY",
+			"x": 47,
+			"y": 21
+		},
+		{
+			"name": "Pokémon Village",
+			"map": "MAP_KALOS_POKEMON_VILLAGE",
+			"x": 35,
+			"y": 12
+		},
+		{
+			"name": "Pokémon League",
+			"map": "MAP_KALOS_POKEMON_LEAGUE",
+			"x": 34,
+			"y": 33
+		},
+		{
+			"name": "Kiloude City",
+			"map": "MAP_KALOS_KILOUDE_CITY",
+			"x": 35,
+			"y": 16
+		}
+	],
+	"centers": [
+		{
+			"map": "MAP_KALOS_SANTALUNE_CITY_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_LUMIOSE_CITY_SOUTH_BOULEVARD_EAST_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_LUMIOSE_CITY_MAGENTA_PLAZA_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_LUMIOSE_CITY_NORTH_BOULEVARD_EAST_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_CAMPHRIER_TOWN_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_AMBRETTE_TOWN_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_CYLLAGE_CITY_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_GEOSENGE_TOWN_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_SHALOUR_CITY_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_COUMARINE_CITY_CLIFF_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_LAVERRE_CITY_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_DENDEMILLE_TOWN_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_ANISTAR_CITY_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_COURIWAY_TOWN_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_SNOWBELLE_CITY_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_POKEMON_LEAGUE_CENTER",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"map": "MAP_KALOS_KILOUDE_CITY_CENTER",
+			"x": 7,
+			"y": 4
+		}
+	]
+}

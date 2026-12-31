@@ -1,0 +1,201 @@
+# The town on the slope above the sand: KORRINA's gym, and the road over the sea bed to the tower.
+place Shalour City   kind city, ground LAYOUT_KALOS_SHALOUR_CITY
+	fly @fly-spot
+	badge RUMBLE BADGE
+	north -> Tower of Mastery, offset 10
+	door @east-house-door -> room East House
+	door @west-house-door -> room West House
+	door @next-west-house-door -> room Next West House
+	door @berry-traders-house-door -> room Berry Trader's House
+	door @gym-door -> room Gym
+	door @cave-mouth -> Reflection Cave 1F@north-mouth
+	door @route-12-gate -> Route 12 Shalour Gate@west
+
+	sign @town-sign
+		"SHALOUR CITY." "THE SEA COMES TWICE A DAY. BE KIND TO IT."
+	sign @gym-sign
+		"SHALOUR CITY POKéMON GYM. LEADER: KORRINA." "THE GRAPPLER ON WHEELS."
+	sign @causeway-sign
+		"NORTH: TOWER OF MASTERY." "WALK AT LOW WATER. SWIM AT HIGH."
+	use photo-spot(@photo-spot, "The tower, the sea, and you in front.")
+	read @tower-view+1,0
+		"Over the roofs you see the tower, all alone in the sea."
+
+	# ---- the gym waits for the tower
+	shut @choke-tower+0,1, back down, until tower fight won by ODETTE "Nobody home! KORRINA is with her grandfather, in the TOWER OF MASTERY." "North, down the slope and over the sand."
+	person ODETTE skater-f#door @choke-tower+1,1, faces left
+		before tower fight won: "I hold the door. It is shut, so it is easy." "KORRINA is at the tower in the north."
+		before RUMBLE BADGE: "She came home at full speed, went in, and did not brake." "Go in. Mind the floor."
+		before mega ring: "She has gone up the tower again!" "To the very top, she said, and you are to come."
+		then: "You wear the ring! She talked about it all through breakfast."
+
+	# ---- the gate in the east waits for the badge
+	shut @choke-korrina, back down, until RUMBLE BADGE by LEOPOLD "Halt. ROUTE 12 is for those KORRINA has had a go at." "Her GYM is just west of here. Show me the RUMBLE BADGE."
+	person LEOPOLD sinnoh_policeman#gate @choke-korrina+1,1, faces left
+		before RUMBLE BADGE: "The MILTANK over there kick." "KORRINA says: badge first, then cows."
+		then: "Through you go. Shut the gate behind you." "It is because of the cows."
+
+	person SERENA serena#gate @rival-at-the-gate, faces up, here if RUMBLE BADGE and not surf given
+		before mega ring: "KORRINA asked for you. The top of the TOWER, she said." "Go. I will be here. I have a book."
+		then: "So that is the ring." "After you. I have something for you, but not out here in the wind."
+
+	# ---- TIERNO and the stone that is not his
+	person TIERNO tierno#city @tierno, faces down, from tower fight won, until sun stone found
+		once: "{player}! I kicked this by accident. In time with the music!" "It is a stone, and it is warm. Somebody has lost it."
+			"It smells of HIKER. They always stand near signs, do they not? Will you ask them?" ; sound item_get ; "{player} takes the warm stone." ; set warm stone
+		then: "A HIKER beside a sign." "There are three signs here. I counted while dancing."
+	person ANSELM hiker#town @hiker-by-the-town-sign, faces left
+		if warm stone and not sun stone found: "A warm stone? Not mine. Mine is cold, look." "Ask the one who always watches the GYM."
+		then: "I come for the slope." "Down in the morning, up in the evening, and I sleep well."
+	person BARNABY hiker#causeway @hiker-by-the-causeway-sign, faces down
+		if warm stone and not sun stone found: "No, mine is in my boot. That is why I limp." "Have you asked by the GYM?"
+		then: "Low water at ten, high water at four." "I have been wet at five past four."
+	person CLEMENT hiker#gym @hiker-by-the-gym-sign, faces up
+		if warm stone and not sun stone found: "My stone! I warmed it on my chest from here to the badlands and back!"
+			"You keep it. A thing that comes home twice wants to travel." ; give Sun Stone ; set sun stone found
+		if sun stone found: "Put it on a windowsill now and then." "It likes that."
+		then: "I had a stone when I came to this sign." "I have the sign now, and no stone."
+
+	person cameraman#spot @photo-spot-man, faces right
+		"Stand by the sign, look at the sea." "Everybody shuts their eyes. It is the wind."
+	person woman_2#rail @woman-at-the-rail, faces up
+		before mega ring: "At night there is a light on top of the tower, and nobody has a lamp up there."
+		before kalos champion: "There was a light on the tower like a second sun." "That was you? You owe me a night's sleep."
+		then: "My window looks at the tower. Every guest wants that chair." "Even the CHAMPION may sit on it."
+	person swimmer_f_land#beach @13,15, faces right
+		"I write my name in the sand each day." "The sea reads it and rubs it out."
+	person fisher#rod @man-with-the-rod+0,1, faces up
+		"Something round and yellow swims about here, and nobody finds it in his book." "TUBAREEL, we call it."
+	person woman_1#beach @16,16, faces up
+		before weapon stopped: "Look how far the water goes out." "It always comes back. That is a comfort these days."
+		then: "The sea stood still that night. One whole minute." "Then it came back, as always."
+	person little_boy#pool @boy-at-the-pool, faces right
+		"This pool is left over from the sea." "I am looking after it until it is wanted."
+	person skater-m#slope @skater, looks around
+		"The slope, the corner, the square, the wall." "The wall comes sooner than you think."
+	person old_woman#steps @old-woman, faces down
+		before weapon stopped: "KORRINA learned to walk on that square." "The next day she had wheels, and we had peace no more."
+		then: "She stood at the edge of town all that night, to look after us." "On both feet. I had never seen that."
+	person old_man_2#tide @man-watching-the-tide, faces up
+		"My father drove a cart over to the tower once and forgot the hour." "At low water you can see the wheels."
+	person swimmer_m_land#wall @swimmer-drying, faces down
+		"I swam round the tower. TENTACOOL swam round me."
+	person boy#shells @boy-with-the-shells, faces up
+		"One for mother, one for me, one for the tower." "The tower has very many by now."
+	person old_man_1#view @old-man-at-the-view, faces up
+		before mega ring: "GURKINN and I went to school together." "He was the Mega Evolution Guru at eight years old. He made us call him that."
+		then: "GURKINN waved at me from the tower today." "He only does that when he is proud."
+	person worker_m#post @postman, faces right
+		before kalos champion: "A letter for the tower. Every day one letter, and every day the tide is wrong."
+		then: "A whole sack for the CHAMPION of KALOS." "The address says: SOMEWHERE."
+
+	hidden X Special @hidden-x-sp-atk
+
+	wild water: TENTACOOL 76, MANTYKE 14, TUBAREEL 10
+	wild rods: LUVDISC 50, LUVDISC 50, REMORAID 60, CHINCHOU 25, TUBAREEL 15, ALOMOMOLA 40, ALOMOMOLA 25, OCTILLERY 25, LANTURN 5, TUBAREEL 5
+
+	# ============ the red roof
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("TM Dig 10000, TM Poison Jab 10000, TM Safeguard 30000, TM Hail 50000, TM Sandstorm 50000")
+		use bonding(@fitting-room-front, down, Dire Hit)
+		person swimmer_f_land#table @by-the-table-west, faces down
+			"I left my towel on the sand bank." "It is in the sea now. I wave to it."
+		person veteran-m#table @by-the-table-east, faces left
+			before RUMBLE BADGE: "Her LUCARIO hits you before you have said HELLO." "Say it earlier."
+			then: "Beaten by KORRINA in my day, and by her grandfather before that." "We are a family tradition."
+
+	# ============ the house in the east: the man who counts
+	room East House   ground LAYOUT_KALOS_ROOM_HOUSE
+		mark books @8,1
+		person scientist#stone @by-the-books, faces down
+			before eviolite given:
+				ask "I study those that never finish growing. May I look at your POKéDEX?"
+					yes:
+						if caught 40:
+							"Forty and more, and half of them not grown up! Wonderful." "This is for those who like it that way."
+							give Eviolite
+							set eviolite given
+						else: "Hm. A thin book still. Come back when you have caught forty kinds."
+					no: "Nobody ever lets me."
+			then: "A small POKéMON with that stone stands like a big one."
+		person woman_3#home @second-seat, faces left
+			"He talks to the PIKACHU next door." "He calls it colleague."
+		read @books "WHY GROW UP? A study in four hundred pages. No pictures."
+
+	# ============ the house in the west: a bell for a friend
+	room West House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		mark shelf @7,1
+		person mom#bell @person-by-the-stove, faces right
+			before bell given:
+				if friendship 200: "Look how it leans against you! That one is happy." "Then it shall have the bell. Mine wore it for twenty years." ; give Soothe Bell ; set bell given
+				else: "Let me see the one in front. It looks at the door, not at you." "Walk a little further together, and come again."
+			then: "I still hear that bell in the evening." "Now I know it is somewhere nice."
+		person child-f#bell @person-at-the-table, faces left
+			"Mother cries at happy things." "So we have many handkerchiefs."
+		read @shelf "A photo of a very old GRANBULL with a very small bell."
+
+	# ============ the house next to it: marks in the wet sand
+	room Next West House   ground LAYOUT_KALOS_ROOM_PARLOUR
+		mark fire @5,2
+		person old_man_2#prints @host, faces down
+			once: "Put its foot in this tray of sand. So. Now press. So! There." ; sound levelup ; "The old man ties a ribbon with a small footprint on it." ; "A good foot. That one has walked far with you."
+			then: "I have the footprints of the whole town." "KORRINA's are two long lines."
+		person little_girl#prints @guest, faces down
+			once: "Birds leave no footprints when they fly. I waited under one all day." "This fell down." ; give Stardust
+			then: "Today I wait under a POKéMON that floats." "It is sleeping."
+		read @fire "The mantelpiece is full of small clay feet."
+
+	# ============ the house by the trees: berries for berries
+	room Berry Trader's House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		mark jars @8,1
+		person gardener#trader @cook, faces right
+			if Sitrus Berry:
+				ask "You carry a SITRUS BERRY! I give a LEPPA BERRY for one. Is it a deal?"
+					yes: "Good! Yellow for red. Now both of us smile." ; take Sitrus Berry ; give Leppa Berry
+					no: "It would have made jam for a week."
+			then: "Bring me a SITRUS BERRY, and I give you a LEPPA BERRY." "There is a tree of them on ROUTE 11."
+		person boy#trader @child, faces left
+			"Father swaps everything. This chair was a boat."
+		read @jars "Jam. Yellow jam, yellow jam, yellow jam."
+
+	# ============ the gym: a floor for wheels
+	room Gym   ground LAYOUT_KALOS_SHALOUR_CITY_GYM, music emerald_MUS_GYM
+		guide @gym-guide, faces down
+			before badge: "Hello, CHAMPION! You stand on the fastest floor in KALOS."
+				"Beat the four on wheels, and the rail to the middle opens." "FIGHTING types fear what flies, and what thinks."
+			after badge: "I tried the rail myself once." "They had to fetch me from the counter."
+		person skater-f#lender @skate-lender, faces up
+			"The rails carry you, shoes or no shoes." "Just do not lock your knees."
+		person lass#laces @girl-tying-her-laces, faces left
+			before RUMBLE BADGE: "Left lace, right lace. Then I go. Any minute now."
+			then: "You are done already? I am still at the left one."
+		opens @rail-to-the-middle+0,-1 when all beaten, shut like @12,15
+		trainer SHUN skater-m#shun @shun, faces up, sees 3
+			PANCHAM, THROH, MACHOKE
+			meet "Three laps, three POKéMON!" "Keep up!"
+			beaten "Out of breath."
+			talk "You did not even run." "How is that fair?"
+		trainer DASH skater-m#dash @dash, faces down, sees 3
+			HERACROSS
+			meet "I do not brake for CHAMPIONS." "I do not brake at all. I have to be stopped."
+			beaten "Thank you. That stopped me."
+			talk "HERACROSS pushes me at the start." "It is nearly cheating."
+		trainer KATE skater-f#kate @kate, faces left, sees 3
+			MEDITITE, MIENFOO
+			meet "MEDITITE sits still for all of us." "I envy it a little. Go!"
+			beaten "Now I sit too."
+			talk "Balance is a fight against yourself." "I lose that one as well."
+		trainer ROLANDA skater-f#rolanda @rolanda, faces down, sees 3
+			SAWK, HARIYAMA
+			meet "I am the last corner before KORRINA." "People fly off here."
+			beaten "Well taken. Nobody takes this corner well."
+			talk "The rail is open when all four of us are flat." "Count us."
+		leader KORRINA korrina @korrina
+			MIENFOO (Regenerator; Fake Out, Double Slap, Power-Up Punch), MACHOKE (Guts; Rock Tomb, Power-Up Punch, Leer), HAWLUCHA (Unburden; Hone Claws, Flying Press, Power-Up Punch)
+			meet "There you are! I went round forty times, waiting." "Here I am no granddaughter and nobody's heir. Here I am the LEADER."
+				"Let me see what my LUCARIO saw in you!"
+			beaten "Ha! They knew it from the start!"
+			won: "The RUMBLE BADGE! It is yours, and I am not even sad." ; badge ; give TM Power-Up Punch "It hits, and then it hits harder. Like me."
+				"And now, the top of the TOWER OF MASTERY! Up all the ramps, to the open sky." "I will be there first. I have wheels."
+			talk "The top of the tower. When you see the ring you will know why."

@@ -136,7 +136,7 @@
  "items": [{"x": 38, "y": 18, "item": "REVIVE"}, {"x": 42, "y": 15, "item": "HYPER_POTION"}, {"x": 43, "y": 34, "item": "BLACK_GLASSES"}, {"x": 43, "y": 9, "item": "RARE_CANDY"}],
  "areas": {"way-in": [1, 25, 14, 33], "lower-hall": [16, 25, 30, 34], "arrow-floor": [14, 13, 30, 21], "office": [1, 13, 12, 21], "beds": [32, 13, 43, 21], "stores": [32, 25, 43, 34], "library": [1, 3, 13, 9], "hall-of-the-lifts": [15, 3, 28, 9], "drawing-office": [30, 3, 43, 9]},
  "marks": {
-  "choke-league": [25, 2], "lysandre": [7, 28], "lysandre-player": [5, 28], "arrival": [2, 25], "tm12-grunt": [9, 16], "aliana": [20, 30], "aliana-player": [19, 30], "sina": [23, 19], "dexio": [24, 19], "heal": [38, 16], "before-the-beds": [36, 17], "celosia": [37, 28], "bryony": [38, 28], "admins-player": [36, 27], "library-king": [9, 4], "library-az": [4, 4], "library-war": [8, 8], "mable": [24, 5], "mable-player": [26, 6], "before-the-far-lift": [18, 4], "before-the-locked-lift": [25, 3],
+  "choke-league": [25, 2], "lysandre": [7, 28], "lysandre-player": [6, 28], "arrival": [2, 25], "tm12-grunt": [9, 16], "aliana": [20, 30], "aliana-player": [19, 30], "sina": [23, 19], "dexio": [24, 19], "heal": [38, 16], "before-the-beds": [36, 17], "celosia": [37, 28], "bryony": [38, 28], "admins-player": [37, 27], "library-king": [9, 4], "library-az": [4, 4], "library-war": [8, 8], "mable": [24, 5], "mable-player": [26, 6], "before-the-far-lift": [18, 4], "before-the-locked-lift": [25, 3],
   "grunt-1": [18, 28],
   "grunt-2": [24, 33],
   "grunt-3": [17, 20],

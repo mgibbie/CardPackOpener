@@ -1,0 +1,71 @@
+# SPIKES PASSAGE: three belts of sharp stone, a cracked boulder in the only gap of each, and a RHYHORN who loves nothing better.
+place Route 9   kind route, ground LAYOUT_KALOS_ROUTE9
+	door @ambrette-gate -> Ambrette Town Route 9 Gate@east
+	door @cave-mouth -> Glittering Cave Passages@mouth
+	mark one @17,8 ; mark two @32,10 ; mark three @45,12
+
+	sign @route-9-sign
+		"ROUTE 9, SPIKES PASSAGE." "On foot: no. On a RHYHORN: please."
+	sign @cave-sign
+		"GLITTERING CAVE." "Bring a lamp, and leave the crystals."
+
+	# ---- the three boulders
+	person breakable_rock#one @one, until spikes broken
+		"A cracked boulder, and sharp stones on both sides." "It would take something heavy, with a horn."
+	person breakable_rock#two @two, until spikes broken
+		"A cracked boulder. Nobody gets round it."
+	person breakable_rock#three @three, until spikes broken
+		"A cracked boulder. It is waiting to be hit."
+
+	# ---- the ride
+	person hiker#keeper @12,9, faces down
+		before spikes broken: "The stones here cut through any boot. RHYHORN does not even notice them." "Go up to it, and climb on. It knows only one way, and it is straight ahead."
+		before kalos champion: "Three boulders in one run! It has been wanting to do that for years." "Now you can walk through the gaps, or ride. It would rather that you ride."
+		then: "Children ask for a ride on the CHAMPION's RHYHORN." "It pretends to be tired. It is not."
+	person RHYHORN RHYHORN#west @rhyhorn, faces right
+		cry RHYHORN
+		ask "RHYHORN lowers its head. Climb on?"
+			yes:
+				if spikes broken: "It trots off through the gaps, humming."
+				else:
+					"It walks over the sharp stones as if they were grass. Then it sees the first boulder."
+					black
+					sound hit_normal
+					wait 1
+					sound hit_super
+					wait 1
+					sound hit_super
+					"Crack! Crack! Crack!"
+					set spikes broken
+					light
+				warp to Route 9@rhyhorn-get-down
+			no: "It breathes out through its nose. It is disappointed."
+	person RHYHORN RHYHORN#east @rhyhorn-far, faces left
+		cry RHYHORN
+		ask "Another RHYHORN, or the same one? It lowers its head. Back to the gate?"
+			yes: "It turns round, slowly, like a ship." ; warp to Route 9@rhyhorn-ride
+			no: "It scratches its horn on the cliff."
+
+	# ---- before the cave
+	person woman_2#healer @cave-healer, faces down
+		ask "That ride shakes everybody. Sit down, and let your POKéMON breathe. Shall I look at them?"
+			yes: heal "All in one piece! Now, mind the dark."
+			no: "Then at least drink some water."
+	person old_man_2#cave @56,9, faces left
+		before cave free: "Men in red went in there with a cart." "One asked me what a fossil is worth. I said: ask the fossil."
+		before kalos champion: "They came out faster than they went in!" "One of them sat on my RHYHORN the wrong way round."
+		then: "Quiet again. Only the crystals, and me." "And you. You are quiet, too."
+	trainer ORION sky-m @sky-trainer-orion, faces right, sees 3
+		LEDIAN
+		meet "I flew over all three belts and never touched one stone! Now you!"
+		beaten "This time I touched one."
+		talk "LEDIAN steers by the stars." "In the daytime we guess."
+
+	# ---- things
+	item X Defend @x-defense
+	item Paralyze Heal @paralyze-heal
+	item Fire Stone @fire-stone
+	item Dusk Ball @dusk-ball
+	hidden Super Repel @hidden-super-repel
+
+	wild grass: HIPPOPOTAS 40, SANDILE 40, HELIOPTILE 20, HELIOLISK 5, HOPPOLAT 15, ARIDART 10

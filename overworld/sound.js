@@ -33,6 +33,9 @@ export function play(url, vol = 0.6) {
 export const cry = speciesId => play(`data/sounds/cries/${speciesId}.ogg`, 0.5);
 export const sfx = name => { const n = pick('ow.sfx', name, name); if (n) play(`data/sounds/sfx/${n}.ogg`, 0.55); };
 
+// what a scene asks for: the name of a sound, or `cry:<species>`
+export const byName = id => (String(id).startsWith('cry:') ? cry(id.slice(4)) : sfx(id));
+
 // ---------- background music ----------
 // One looping track at a time, keyed by music_map.json's file keys
 // (data/sounds/bgm/<game>_<CONST>.ogg — the accurate per-map songs from

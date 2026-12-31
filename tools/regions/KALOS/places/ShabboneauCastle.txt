@@ -1,0 +1,79 @@
+# A proud little castle with nothing in it. Here the word comes that SNORLAX lies on the bridge, and where the flute has gone.
+place Shabboneau Castle   kind route, ground LAYOUT_KALOS_SHABBONEAU_CASTLE
+	south -> Camphrier Town, offset -8
+	door @castle-door -> room 1F
+	mark well-rim @26,15
+
+	sign @castle-sign
+		"SHABBONEAU CASTLE." "Come in. There is nothing to break."
+
+	person old_man_2#moat @old-man-at-the-moat, faces left
+		before snorlax gone: "The moat was never crossed by an enemy." "There was nothing inside worth the wet feet."
+		before weapon stopped: "They dug this moat after the great war." "They wanted water round them, and quiet."
+		then: "Three thousand years, and it came again." "The moat would not have helped."
+	person woman_1#visitor @visitor, faces right
+		before kalos champion: "I paid nothing to get in." "I got what I paid for, and I liked it."
+		then: "I tell everybody at the gate that you were here." "It is the only thing we can show."
+	person man#court @man-in-the-court, faces right
+		"The hedge has gaps, you see." "The last lord sold every second bush."
+
+	# ============ the hall
+	room 1F   ground LAYOUT_KALOS_SHABBONEAU_CASTLE_1F
+		door @stairs-up -> room 2F@stairs-down
+		mark pale-wall @5,1 ; mark case @14,6
+		person SHAUNA shauna @shauna, faces left, until flute sought
+			"This man must know. He has muscles AND a castle!"
+		person BLACK BELT belt#hall @black-belt, faces right
+			before flute sought: "Your friend asks me about MEGA EVOLUTION." "I know push-ups."
+			before mega ring: "I asked my master about that MEGA thing." "He said: push-ups."
+			then: "Is that the ring? May I see it?" "Hm. And no push-ups at all?"
+		person LORD old_man_2 @lord, faces down
+			before flute sought: "This hall was full once. Chairs, clocks, cousins." "Somebody needed each of them more than we did."
+			before snorlax gone: "I would have lent you the flute with pleasure." "It was the last thing we gave away."
+			before kalos champion: "So the flute has been played again." "Then it was right to part with it."
+			then: "I would offer the CHAMPION a chair." "Would you accept a step of the stairs?"
+		person RUNNER man @runner-comes-in+0,-1, faces up, from scene What the lords gave away, until snorlax gone
+			"I am still out of breath." "I came all the way from the bridge. It did not run after me. It never runs."
+		read @pale-wall "Pale squares on the wall." "One is the shape of a very fat man."
+		read @case "The glass case is empty, and very clean." "OPEN ME, says a card. It is not locked."
+		scene What the lords gave away   once, on enter by @mat, until flute sought
+			SHAUNA !
+			SHAUNA "{player}! Come and listen, he is just getting to the good part!"
+			you walk to @black-belt+1,0
+			you face BLACK BELT
+			SHAUNA walks to @black-belt+2,0
+			SHAUNA "Please, sir. MEGA EVOLUTION. You must have heard of it."
+			BLACK BELT ...
+			BLACK BELT "No. I came to lift the furniture. There is none."
+			BLACK BELT "But I can tell you about the house. Its lords could never say no."
+			BLACK BELT "A farmer needed a plough, a widow a roof, a neighbour a clock." "Off it went, piece by piece, until they owned a table and a roof of their own."
+			SHAUNA "That is sad." "No, wait. That is lovely!"
+			RUNNER enters from south to @runner-comes-in+0,-1
+			RUNNER !
+			RUNNER "My lord! It is that time of the year again!" "SNORLAX has lain down on the bridge of ROUTE 7!"
+			RUNNER "Nobody can get over. He only wakes for the POKé FLUTE, and we..."
+			BLACK BELT "And we gave it away."
+			RUNNER "To PARFUM PALACE, up ROUTE 6. The owner there never gave ANYTHING back."
+			SHAUNA "Then we will ask him nicely. You and I!"
+			SHAUNA "Out of the west gate, along the river, and north before the bridge. Come on!"
+			set flute sought
+			RUNNER stays
+			SHAUNA leaves south
+
+	# ============ upstairs
+	room 2F   ground LAYOUT_KALOS_SHABBONEAU_CASTLE_2F
+		door @bedroom -> room Bedroom
+		mark table @8,6 ; mark armour @4,2
+		person gentleman#table @8,9, faces up
+			before kalos champion: "I am the last guest of the house." "I came to dinner twenty years ago. They could not say no."
+			then: "We drank to you last night." "Water. But out of a glass."
+		item Escape Rope @2,11
+		item Mawilite @16,10, from ring stronger
+		read @table "One plate, one spoon, one candle." "The table was made for forty."
+		read @armour "A suit of armour. It is polished every day." "There is a mouse hole in the left boot."
+
+	room Bedroom   ground LAYOUT_KALOS_SHABBONEAU_CASTLE_BEDROOM
+		mark bed @3,6
+		person MAID sinnoh_maid#bed @by-the-bed, faces left
+			"Nobody would take the bed." "It does not go through the door. It never did."
+		read @bed "Six people could sleep in it." "By the look of the blanket, a FURFROU does."

@@ -1,0 +1,96 @@
+# Palais Lane: one straight avenue of pale trees up to the golden gate, with a strip of tall grass on either side.
+place Route 6   kind route, ground LAYOUT_KALOS_ROUTE6
+	south -> Route 7, offset -28
+	north -> Parfum Palace, offset -8
+
+	sign @route-6-sign
+		"ROUTE 6, PALAIS LANE." "Straight on, and mind the hedges."
+	sign @palace-sign
+		"PARFUM PALACE." "Visitors pay at the gate."
+
+	# ---- the avenue
+	person woman_1#avenue @31,20, faces left
+		before flute won: "Two hundred trees, and all the same height." "One gardener measures them. He is not well."
+		before kalos champion: "We heard fireworks from the palace!" "In broad daylight, for a dog. I like that."
+		then: "The owner says the CHAMPION is his friend." "He says it to every tree on this lane."
+	person man_2#avenue @28,22, faces right
+		"Something shakes in the hedge, you step up, it jumps out." "I have learned to walk in the middle."
+	person old_man_1#north @17,5, faces down
+		before weapon stopped: "The king's carts came down this lane, long ago." "Stone for the palace, and never a coin for the carters."
+		then: "A king built this lane, and a king nearly ended it." "Give me gardeners."
+
+	trainer HIROKO tourist-f @tourist-hiroko, faces left, sees 3
+		PIDGEY, PSYDUCK, PIKACHU
+		meet "Wait! You are not in my travel book. I must see you closely."
+		beaten "Page torn. Oh well."
+		talk "PSYDUCK looks at the palace and holds its head." "So did I, when I heard the price."
+	trainer ERIKO tourist-f#eriko @tourist-eriko, faces right, sees 3
+		ZIGZAGOON, RALTS, GULPIN
+		meet "I am waiting for my friend. She takes pictures of every tree."
+		beaten "Now I am waiting AND beaten."
+		talk "She is at tree sixty." "We eat supper at tree two hundred."
+
+	# ---- the east strip
+	trainer JEROME backpacker @backpacker-jerome, faces right, sees 4
+		FLETCHLING
+		meet "Shh. I am lost, and I do not want the birds to know."
+		beaten "Well, now they know."
+		talk "In at the palace end, out at the palace end." "Nobody told me before I walked down."
+	trainer TAKEMI tourist-m @tourist-takemi, faces right, sees 3
+		VOLBEAT
+		meet "Its light is my reading lamp. Fight me before the page ends!"
+		beaten "Lights out."
+		talk "I am at the chapter about the hedge." "It does not get better."
+	trainer MARI tourist-f#mari @tourist-mari, faces left, sees 3
+		ILLUMISE
+		meet "Follow the sweet smell, they said. And here you are!"
+		beaten "I smelled that coming."
+		talk "ILLUMISE writes in the air at night." "I think it is a shopping list."
+	trainer JACOB youngster @youngster-jacob, faces left, sees 3
+		CROAGUNK, BEEDRILL
+		meet "It is dead quiet down here. Let us make a noise!"
+		beaten "That was a good noise."
+		talk "CROAGUNK laughs without a sound." "It is worse than laughing."
+
+	# ---- the west strip
+	trainer JAN & ERIN fan-m & fan-f @poke-fan-jan & @poke-fan-erin, faces left, sees 4
+		FURFROU & FURFROU
+		meet "Ours was brushed for an hour." & "And mine for two. Look at it shine!"
+		beaten "There is a leaf in its fur!" & "In yours, dear. Not in mine."
+		talk "The one from the palace is always running away." & "Too much brushing. We said so."
+	trainer BRIGITTE beauty @beauty-brigitte, faces right, sees 3
+		ESPURR, BUTTERFREE
+		meet "Do not stare back at ESPURR. Fight, quickly!"
+		beaten "You did stare."
+		talk "Tall grass is very good for the skin." "I read that. I think I read that."
+	trainer TYLER youngster#tyler @youngster-tyler, faces right, sees 3
+		VENIPEDE, SCRAGGY
+		meet "This is our den! Say the word, or fight!"
+		beaten "Nobody ever knows the word."
+		talk "The word is FERN." "Now I need a new one."
+	trainer RODERICK backpacker#roderick @backpacker-roderick, faces left, sees 3
+		BUNNELBY
+		meet "BUNNELBY dug us a way out. It came up here again."
+		beaten "Back to digging."
+		talk "The last hole ended under the palace kitchen." "They gave us soup and showed us the gate."
+
+	read @ambush-hedge-north
+		"The hedge shakes. Two round ears go down behind it."
+	read @ambush-hedge-middle
+		"A gap in the hedge, just as wide as an AUDINO."
+	read @ambush-hedge-south
+		"Something with very many legs has gone in here."
+
+	# ---- things
+	item Antidote @antidote-1
+	item Antidote#gate @antidote-2
+	item X Speed @x-speed
+	item Paralyze Heal @paralyze-heal
+	item TM Venoshock @tm09
+	item Awakening @awakening
+	item Ultra Ball @ultra-ball
+	item X Special @x-sp-atk
+	hidden Tiny Mushroom @hidden-tiny-mushroom
+	berry Figy @aguav-berry
+
+	wild grass: ODDISH 30, SENTRET 20, ESPURR 20, HONEDGE 15, SPLENDIFOWL 12, VOLCHIK 12, NINCADA 10, VENIPEDE 6, KECLEON 5, AUDINO 5

@@ -10,6 +10,8 @@
 //   gates    { surf: 6 } a field move that asks for that many of its badges; without it, none: you come as a champion
 //   fly      [{ name, map, x, y, dot: [col, row], px: [x, y] }]  its page of the fly map (dot and px can be left out)
 //   image    { file, w, h }  the page's picture, under data/
+//   first    [{ until, text }]  its first errands, before any badge: the NEXT line says each until the story holds its flag `until` (ow_postgame.js)
+// (a badge's `town` can be left out: with it the NEXT line names the leader who is up and where)
 import * as Badges from './badges.js';
 import { getJSON } from './engine.js';
 import * as Fly from './flydata.js';
@@ -20,10 +22,12 @@ let flagOf = () => false;   // the story's flags
 /** The open ones that have badges: a page each in the badge case, from when you may sail there, or have been. */
 export const badgePages = () => EXTRA_REGIONS.filter(r => r.open && (r.badges || []).length
 	&& (Badges.isChampion(r.after || 'SINNOH') || Badges.isChampion(r.region) || Badges.count(r.region) > 0 || flagOf(r.region + '_BEGUN')));
+/** The row of the region a map's file lies in, or null. */
+export const rowOf = file => EXTRA_REGIONS.find(e => String(file || '').startsWith(e.stem)) || null;
 /** Whether a friend's visit is no way in to this map: past SINNOH every way on hangs on a badge, and a visit sets you down
  *  beyond them all. Only that region's Champion, who has been everywhere, may be taken there. -> the region, or null */
 export function shutToVisits(file) {
-	const r = EXTRA_REGIONS.find(e => String(file || '').startsWith(e.stem));
+	const r = rowOf(file);
 	return r && !Badges.isChampion(r.region) ? r.region : null;
 }
 

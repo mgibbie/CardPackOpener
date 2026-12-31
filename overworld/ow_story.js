@@ -85,12 +85,11 @@ import {
 
 // Where you stand is saved when YOU step (player.onArrive), and a scene's steps are not yours: a reload after one that had
 // walked you into a room put you back in its door, with the scene spent and the door shut behind you. In the regions past
-// SINNOH, a scene that ends with you somewhere else than it began saves that place. Call it as the scene begins, and what
-// it gives back when the scene is over. (Not from a warp's own tile: the map behind it saves you, and there is no way off.)
+// SINNOH, the place a scene ends in is saved, also when it is the very square the scene began on (the step onto it was not
+// saved: the scene came first). Call it as the scene begins, and what it gives back when the scene is over. (Not from a warp's own tile: the map behind it saves you, and there is no way off.)
 export function placeAfterScene() {
-	const map = world.current, x = player.tx, y = player.ty;
 	return () => {
-		if (S.loading || (world.current === map && player.tx === x && player.ty === y)) return;
+		if (S.loading) return;
 		if (Badges.isExtraRegion(Badges.regionOfMap(world.current?.map?.id)) && !world.warpAt(player.tx, player.ty)) savePos();
 	};
 }

@@ -71,7 +71,7 @@
   "rival-you": [16, 16],
   "factory-guard": [16, 11],
   "guard-moved": [14, 11],
-  "talk-spot": [16, 18]
+  "talk-spot": [16, 14]
  },
  "areas": {
   "west-maze": [2, 12, 12, 20],

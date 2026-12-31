@@ -108,18 +108,21 @@ class World:
         import checks
         import plan
         folder = os.path.join(self.atlas.folder, 'plans')
-        plans, shared = {}, collections.defaultdict(list)
+        plans, shared, states = {}, collections.defaultdict(list), []
         for p in self.places.values():
             shared[p['layout']].append(p)
         for f in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
             if not f.endswith('.json'):
                 continue
             with open(os.path.join(folder, f), encoding='utf8') as g:
-                name = json.load(g).get('name') or f[:-5]
+                d = json.load(g)
+            name = d.get('of') or d.get('name') or f[:-5]
             p = self.atlas.place_of(name)
             if not p:
                 if not only:
                     self.fail(name, 'the plan %s stands for no map of the atlas' % f)
+            elif 'of' in d:
+                states.append((p, os.path.join(folder, f)))
             elif p['layout'] in plans:
                 self.fail(p, 'two plans for one layout: %s and %s' % (os.path.basename(plans[p['layout']]), f))
             else:
@@ -164,6 +167,9 @@ class World:
                     self.fail(here[0], 'its own checks: %s%s' % (own[0][2], ' (and %d more; lay it alone to see them)' % (len(own) - 1) if len(own) > 1 else ''))
                 if write:
                     self._write(layout, one, spots)
+        for p, path in states:
+            if p['id'] in self.wanted and p['layout'] in built:
+                self._state(p, path, built[p['layout']], write)
         for i, p in self.places.items():
             if i in self.wanted and p['layout'] not in plans:
                 self.missing.append(p)
@@ -171,6 +177,31 @@ class World:
                     self.fail(p, 'has no plan')
         self._warps()
         return self
+
+    def _state(self, p, path, base, write):
+        """another state of a map, which a script puts in its place while someone is there: the same doors, exits, names and people"""
+        import checks
+        import plan
+        what = 'its state %s' % os.path.basename(path)[:-5]
+        try:
+            one = plan.Built(plan.read(path, self.atlas))
+        except (ValueError, KeyError, IndexError, TypeError, OSError) as e:
+            return self.fail(p, '%s cannot be laid: %s%s' % (what, '' if isinstance(e, ValueError) else type(e).__name__ + ' ', e))
+        if one.plan.layout_id == base.plan.layout_id:
+            return self.fail(p, '%s has the layout of the map itself' % what)
+        r = checks.check(one.game_map, one.plan.kind, one.plan, one.notes)
+        self.verdicts[one.plan.layout_id] = r
+        own = [e for e in r.fails if not e[2].startswith('the exit')]
+        if own:
+            self.fail(p, '%s, its own checks: %s at %s' % (what, own[0][2], own[0][:2]))
+        spots, old = one.spots(), base.spots()
+        for k in (set(spots) | set(old)) - {'layout'}:
+            if spots.get(k) != old.get(k):
+                self.fail(p, '%s has other %s than the map' % (what, k))
+        if [w for w in one.map['warp_events']] != [{**w} for w in base.map['warp_events']]:
+            self.fail(p, '%s has other doors than the map' % what)
+        if write:
+            self._write(one.plan.layout_id, one, None)
 
     def _write(self, layout, one, spots):
         where = os.path.join(self.atlas.folder, 'layouts')

@@ -11,13 +11,17 @@ import { readTarget } from './units.mjs';
 import { DAYS, WEATHER } from './tables.mjs';
 
 const STATE = new Set(['once', 'daily', 'before', 'after', 'on', 'by', 'with', 'without', 'then']);
-const ANSWER = new Set(['yes', 'no', 'else', 'leave', 'won', 'lost', 'gone', 'ran', 'right', 'wrong', 'done']);
+const ANSWER = new Set(['yes', 'no', 'else', 'leave', 'won', 'lost', 'gone', 'caught', 'ran', 'right', 'wrong', 'done']);
 const LATER = new Set(['quest', 'collect', 'counter', 'photo', 'haircut', 'dress', 'restaurant', 'double', 'horde', 'inverse', 'call']);
-const HANDS = /^(give|take|badge)$/;
+const HANDS = /^(give|take|badge)$/, GOOD = /^(give|take|badge|battle|fight)$/;
+/** Deeds that open no box and let no time pass. */
+const QUICK = /^(set|unset|music|sound|weather|sells|todo)$/;
 export const TOKEN = { player: '{PLAYER}', item: '{STR_VAR_1}', pokemon: '{STR_VAR_2}', number: '{STR_VAR_3}' };
 export const word = n => (n.toks[0]?.t === 'w' ? n.toks[0].v.toLowerCase() : '');
 const isState = n => STATE.has(word(n)) && (n.head || word(n) === 'daily');
 const some = (nodes, f) => nodes.some(n => f(n) || some(n.kids, f));
+/** May the way end inside this deed? What stands after it is then not sure to come. */
+const leaves = n => some([n], x => /^(end|warp)$/.test(word(x)) || (word(x) === 'ask' && norm(x.toks[1]?.v || '') === 'again'));
 export const speciesSym = id => 'SPECIES_' + id.toUpperCase();
 
 /** What surely holds when `c` does: the tests that every way of making it true shares. */
@@ -59,7 +63,7 @@ export function choice(node, s) {
 export class Play {
 	/** `o`: { row, texts, mark, guard, close, stageDeed, leaving } */
 	constructor(ctx, unit, label, words, o = {}) {
-		Object.assign(this, { ctx, unit, words, row: null, mode: 'end', mark: null, guard: false, asks: [], after: '', ...o });
+		Object.assign(this, { ctx, unit, words, row: null, mode: 'end', mark: null, guard: false, asks: [], after: '', tail: [], ...o });
 		this.b = new Builder(ctx, unit, label, words, o.texts);
 	}
 	get T() { return this.ctx.T; }
@@ -83,9 +87,42 @@ export class Play {
 	/** A line the kit itself writes. */
 	tell(text, ...pre) { this.b.emit(...pre, { op: 'msg', text: this.b.text(text) }); }
 
-	// ---- once and daily: the memory is written straight after the last thing given ----
+	// ---- once and daily: the memory is written straight before the last thing given, for a gift opens a box and the
+	// game may be closed at every box (what is written is saved at once) ----
 	note(st) { if (this.mark && !st.marked) { this.b.emit(...this.mark); st.marked = true; st.touched = true; } }
 	counts(n) { return this.mode === 'give' ? HANDS.test(word(n)) : this.mode === 'set' ? word(n) === 'set' : false; }
+	/** Straight before something is given. What says that it was given is written first: the memory of `once` and `daily`,
+	 * and the event this way waits for ("before E: ... give X ; "..." ; set E"), though its `set` stands further down. */
+	arm(st, rest) {
+		if (!rest) this.note(st);
+		const early = this.oneByOne ? [] : this.ahead(st).now;   // (a scene that is seen once has a memory for each gift)
+		// "give X ; set E": one thing, whatever E is
+		for (const n of this.tail) { if (word(n) !== 'set') break; const f = this.eventOf(n)?.flag; if (f && !early.includes(f) && st.flags.get(f) !== true && !(this.oneByOne && st.unless.has(f))) early.push(f); }
+		for (const f of early) { this.b.emit({ op: 'setflag', flag: f }); st.flags.set(f, true); st.touched = true; if (st.unless.has(f)) st.loose = []; }
+	}
+	/** The event of a line `set E`. */
+	eventOf(n) { const c = new Cursor(n); c.i = 1; return this.ctx.events.get(norm(c.words())); }
+	/** The events this way waits for that are sure to be set further down: `now` before anything else is given, `late` after it. */
+	ahead(st) {
+		const r = { now: [], late: [] }; let to = r.now;
+		for (const n of this.tail) {
+			if (word(n) === 'set') { const f = this.eventOf(n)?.flag; if (f && st.unless.has(f) && st.flags.get(f) !== true) to.push(f); }
+			if (some([n], x => GOOD.test(word(x)))) to = r.late;
+			if (leaves(n)) break;
+		}
+		return r;
+	}
+	/** What can no longer be had when the game is closed after `set E`, in a way that is only open before E. */
+	lostAfter() {
+		let box = false;
+		for (const n of this.tail) {
+			const w = word(n); if (QUICK.test(w)) continue;
+			if (some([n], x => GOOD.test(word(x)))) { if (box || !/^(give|take|badge)$/.test(w)) return n; }
+			if (w !== 'take') box = true;
+			if (leaves(n)) break;
+		}
+		return null;
+	}
 	modeOf(nodes) { return some(nodes, n => HANDS.test(word(n))) ? 'give' : some(nodes, n => word(n) === 'set') ? 'set' : 'end'; }
 	gave(st, rest) { st.gave = true; if (!rest) this.note(st); }
 	learn(st, cond) {
@@ -175,13 +212,16 @@ export class Play {
 	/** `rest`: something that counts for once or daily is still to come after this list. */
 	list(nodes, st, rest) {
 		if (nodes.length && isState(nodes[0])) return this.states(nodes, st, nodes[0], 'this', false);
+		const beyond = this.tail, out = this.run(nodes, st, rest, beyond); this.tail = beyond; return out;
+	}
+	run(nodes, st, rest, beyond) {
 		for (let i = 0; i < nodes.length;) {
 			const n = nodes[i]; let j = i + 1;
 			if (ANSWER.has(word(n)) && n.head) refuse(n, 'T2', `"${word(n)}:" answers nothing here`);
 			while (j < nodes.length && nodes[j].head && ANSWER.has(word(nodes[j]))) j++;
 			const more = rest || some(nodes.slice(j), x => this.counts(x));
 			if (st.gave && !more && !this.counts(n) && !some([n], x => this.counts(x))) this.note(st);
-			this.after = '';
+			this.after = ''; const next = nodes.slice(j), stop = next.findIndex(leaves); this.tail = stop < 0 ? next.concat(beyond) : next.slice(0, stop + 1);
 			st = this.deed(n, n.kids.concat(nodes.slice(i + 1, j)), st, more);
 			if (!st) { if (j < nodes.length) { if (this.after === 'warp') refuse(nodes[j], 'S9', 'nothing can follow a warp'); refuse(nodes[j], 'T2', 'this is never come to; the way ended above'); } return null; }
 			i = j;
@@ -214,16 +254,22 @@ export class Play {
 		if (this.stageDeed) { const r = this.stageDeed(n, c, answers, st, rest); if (r !== undefined) return r; }
 		if (!shout && Object.hasOwn(DEEDS, w)) {
 			const run = () => { c.i = 1; return DEEDS[w].call(this, c, answers, st, rest, n); };
-			return (w === 'give' || w === 'take') && (this.oneByOne || (rest && this.mark?.[0].op === 'setflag')) ? this.onlyOnce(n, run) : run();
+			return (w === 'give' || w === 'take') && (this.oneByOne || (rest && this.mark) || (w === 'give' && !this.mark && this.ahead(st).late.length)) ? this.onlyOnce(n, run) : run();
 		}
 		return this.small(n, c, st, answers);
 	}
 	/** What is seen again, as the game was closed in the middle, must not change hands again: each thing has its own memory, set with it. */
 	onlyOnce(n, run) {
-		const b = this.b, N = this.ctx.N, end = n.toks.findIndex(t => t.t === 'str'), what = (end < 0 ? n.toks : n.toks.slice(0, end)).map(t => t.v).filter(v => /^[A-Za-z]/.test(v)); let name;
-		for (let i = 1; !name || name.clash; i++) name = N.keep(N.flag('GOT', this.unit.path, this.words, ...what, i > 1 && String(i)), n.toks, n, 'a gift');
-		const had = b.fresh('Had'); b.branch({ flag: name.name, state: true }, had); b.emit({ op: 'setflag', flag: name.name });
+		const b = this.b, end = n.toks.findIndex(t => t.t === 'str'), what = (end < 0 ? n.toks : n.toks.slice(0, end)).map(t => t.v).filter(v => /^[A-Za-z]/.test(v));
+		const daily = this.mark?.[0].op === 'copyvar', own = this.own(n, 'GOT', what, daily), had = b.fresh('Had');
+		b.branch(daily ? { var: own, cmp: 'eq', value: 'VAR_DAYS' } : { flag: own, state: true }, had); b.emit(daily ? { op: 'copyvar', dst: own, src: 'VAR_DAYS' } : { op: 'setflag', flag: own });
 		const r = run(); b.goto(had); b.start(had); return r;
+	}
+	/** A memory of one deed's own: a flag, or for something daily the day. */
+	own(n, kind, what, daily) {
+		const N = this.ctx.N; let r;
+		for (let i = 1; !r || r.clash; i++) { const words = [this.unit.path, this.words, ...what, i > 1 && String(i)]; r = N.keep(daily ? N.vari('DAY', kind, ...words) : N.flag(kind, ...words), n.toks, n, 'a gift'); }
+		return r.name;
 	}
 	/** Outside a scene people may speak by name. */
 	small(n, c, st, answers) {
@@ -241,7 +287,7 @@ export class Play {
 	}
 	loose(n, st, name) { if (!this.guard && !st.took && ![...st.unless].some(f => st.flags.get(f) === true)) st.loose.push({ node: n, name }); }
 	hand(n, st, rest, id, count) {
-		this.loose(n, st, this.T.itemName(id)); const item = this.T.itemSym(id);
+		this.arm(st, rest); this.loose(n, st, this.T.itemName(id)); const item = this.T.itemSym(id);
 		// what a sign hides is found; what a person gives is received
 		if (!this.row && !this.stageDeed) this.b.emit({ op: 'finditem', item, count });
 		else this.b.emit({ op: 'give', item, count });
@@ -251,17 +297,30 @@ export class Play {
 	event(c, st, rest, n, on) {
 		const w = c.words(); c.done(); const e = this.ctx.events.get(norm(w));
 		if (!e) refuse(n, 'O3', `"${w}" is never set`);
+		if (on && st.unless.has(e.flag) && st.flags.get(e.flag) !== true) {
+			const lost = this.lostAfter(); if (lost) refuse(n, 'O8', `who closes the game after this never sees line ${lost.line} (${lost.toks[0].v} ...), for all this is only there before "${e.name}"; write this line after it`);
+			this.seal?.(e.flag);
+		}
 		this.b.emit({ op: on ? 'setflag' : 'clearflag', flag: e.flag }); st.flags.set(e.flag, on); st.touched = true; st.changed ||= n;
 		if (on) { if (st.unless.has(e.flag)) st.loose = []; if (this.mode === 'set') this.gave(st, rest); }
 		return st;
 	}
 	wildFight(n, id, ans, st, rest, o = {}) {
-		const b = this.b; this.only(ans, 'gone', 'ran');
+		const b = this.b, held = ans.find(a => word(a) === 'caught'); this.only(ans, 'gone', 'caught', 'ran');
+		if (held && o.noCatch) refuse(held, 'T2', 'this one cannot be caught ("no catching"); take "caught:" away');
 		if (st.changed) refuse(n, 'S1', `a fight that can be lost comes after something has changed (line ${st.changed.line})`);
+		const ran = b.fresh('Ran'), gone = b.fresh('Gone'), mine = held && b.fresh('Caught');
+		if (o.keep) { b.branch({ flag: o.keep.gone, state: true }, gone); if (held) b.branch({ flag: o.keep.caught, state: true }, mine); }
 		b.emit({ op: 'wildbattle', species: id, level: 1, ...(o.noCatch ? { noCatch: true } : {}), ...(o.boss ? { boss: true } : {}) });
-		const ran = b.fresh('Ran'), gone = b.fresh('Gone'); b.branch({ var: 'VAR_RESULT', cmp: 'eq', value: 4 }, ran); b.goto(gone);
+		const first = kind => s => {
+			if (o.keep) b.emit({ op: 'setflag', flag: o.keep[kind] });
+			// it is gone for good from here on, so what the way out says and does must not wait for a box
+			if (o.won) { b.emit(...o.won); s.took = true; this.did(n, s); s.changed = n; for (const d of this.pick(ans, kind)) { if (leaves(d)) break; if (word(d) !== 'set') continue; const f = this.eventOf(d)?.flag; if (f) { b.emit({ op: 'setflag', flag: f }); s.flags.set(f, true); } } }
+		};
+		b.branch({ var: 'VAR_RESULT', cmp: 'eq', value: 4 }, ran); if (held) b.branch({ var: 'VAR_RESULT', cmp: 'eq', value: 7 }, mine); b.goto(gone);
 		return this.fork(st, [
-			{ label: gone, nodes: this.pick(ans, 'gone'), first: s => { if (o.won) { b.emit(...o.won); s.took = true; this.did(n, s); s.changed = n; } } },
+			{ label: gone, nodes: this.pick(ans, 'gone'), first: first('gone') },
+			...(held ? [{ label: mine, nodes: this.pick(ans, 'caught'), first: first('caught') }] : []),
 			{ label: ran, nodes: this.pick(ans, 'ran') }], rest);
 	}
 	/** A question asked over a menu; `arms` get VAR_RESULT = their place in the list. */
@@ -314,14 +373,14 @@ const DEEDS = {
 		}
 		if (c.is('money')) {
 			needs(this.ctx, c, 'giveMoney'); c.i++; const amount = c.num(); if (!amount) c.unknown(); c.done();
-			this.loose(n, st, 'money'); b.emit({ op: 'givemoney', amount }); this.did(n, st, true); this.gave(st, rest); return st;
+			this.arm(st, rest); this.loose(n, st, 'money'); b.emit({ op: 'givemoney', amount }); this.did(n, st, true); this.gave(st, rest); return st;
 		}
 		const egg = c.eat('egg');
 		if (egg || c.eat('pokemon') || c.eat('pokémon')) {
 			const s = c.of(this.T.species, 'W2'); needs(this.ctx, c, 'giftLevel');
 			const o = { op: egg ? 'giveegg' : 'givemon', species: speciesSym(s), level: 0 };
 			while (!egg && !c.end) { if (c.eat('named')) o.nickname = c.words('holding').toUpperCase(); else if (c.eat('holding')) o.item = this.T.itemSym(c.of(this.T.items, 'W1')); else if (!c.sym(',')) c.unknown(); }
-			c.done(); st.last.pokemon = s; this.loose(n, st, s.toUpperCase()); b.emit(o); this.did(n, st, true); this.gave(st, rest);
+			c.done(); st.last.pokemon = s; this.arm(st, rest); this.loose(n, st, s.toUpperCase()); b.emit(o); this.did(n, st, true); this.gave(st, rest);
 			this.tell(`{PLAYER} received ${egg ? 'an EGG' : '{STR_VAR_2}'}!`, { op: 'buffer', dst: 'STR_VAR_2', kind: 'species', src: o.species }); return st;
 		}
 		const [id, count] = this.itemAnd(c, st), line = c.strs(); c.done();
@@ -353,6 +412,10 @@ const DEEDS = {
 	set(c, ans, st, rest, n) { this.only(ans); return this.event(c, st, rest, n, true); },
 	unset(c, ans, st, rest, n) { this.only(ans); return this.event(c, st, rest, n, false); },
 	heal(c, ans, st, rest, n) { this.only(ans); const line = c.strs(); c.done(); this.b.emit({ op: 'special', name: 'HealPlayerParty' }, { op: 'wait', frames: 30 }); if (line.length) this.say(n, st, line); return st; },
+	hall(c, ans, st, rest, n) {
+		this.only(ans); if (!c.eat('of fame')) c.unknown(); needs(this.ctx, c, 'hall'); c.done();
+		this.b.emit({ op: 'special', name: 'UnovaHallOfFame', region: this.ctx.region.name }); return st;
+	},
 	sells(c, ans, st) {
 		this.only(ans);
 		if (c.eat('standard')) { c.done(); this.b.emit({ op: 'openmart' }); return st; }
@@ -406,6 +469,7 @@ const DEEDS = {
 	},
 	music(c, ans, st) { needs(this.ctx, c, 'music'); this.b.emit({ op: 'music', id: c.eat('off') ? null : c.of(this.T.music, 'W5') }); c.done(); return st; },
 	sound(c, ans, st) { needs(this.ctx, c, 'music'); this.b.emit({ op: 'sound', id: c.of(this.T.sounds, 'W5') }); c.done(); return st; },
+	cry(c, ans, st) { needs(this.ctx, c, 'cry'); this.b.emit({ op: 'sound', id: `cry:${c.of(this.T.species, 'W2')}` }); c.done(); return st; },
 	black(c, ans, st) { needs(this.ctx, c, 'black'); c.done(); this.b.emit({ op: 'black', on: true }); return st; },
 	light(c, ans, st) { needs(this.ctx, c, 'black'); c.done(); this.b.emit({ op: 'black', on: false }); return st; },
 	fight(c, ans, st, rest, n) {

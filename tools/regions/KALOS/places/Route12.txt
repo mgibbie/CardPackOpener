@@ -1,0 +1,117 @@
+# Meadows on both sides of an arm of the sea; the ranch in the east; the bay begins in the north.
+place Route 12   kind route, ground LAYOUT_KALOS_ROUTE12
+	north -> Azure Bay, offset 0
+	east -> Coumarine City, offset 4
+	door @shalour-gate -> room Shalour Gate@east
+	door @farmhouse-door -> Baa de Mer Ranch@mat
+
+	sign @route-12-sign
+		"ROUTE 12, FOURRAGE ROAD." "SWIM, OR ASK SOMEBODY BIG TO SWIM FOR YOU."
+	sign @ranch-sign
+		"BAA DE MER RANCH." "PLEASE DO NOT FEED THE SIGN."
+	read @broken-fence
+		"The fence is broken here, from the inside." "There is a tuft of green wool on it."
+
+	person gardener#lapras @man-in-green, faces down
+		once:
+			"I ferried folk over this water for thirty years, on the back of a LAPRAS." "My knees have had enough. Hers have not."
+			ask "Will you take her young one along? It wants to see more than two shores."
+				yes: give pokemon LAPRAS ; "It sings when it is happy. And when it rains. And at night."
+				no: "It will wait, then. It is patient. It carries people." ; end for now
+		before kalos champion: "Do you hear it sing sometimes?" "Then all is well."
+		then: "The child of my old LAPRAS, in the HALL OF FAME!" "I told her. She splashed me."
+	person fisher#shore @23,21, faces right
+		before surf given: "One needs SURF from here on." "Or very long trousers."
+		then: "The seaweed is thick today." "It pulls at the line like a fish, and it is not a fish."
+	person SHEPHERD worker_m#herd @skiddo-ride+1,0, faces left
+		ask "SKIDDO here likes to carry people. It thinks it is a horse. Want to sit on it for one round?"
+			yes: sound ui_select ; cry SKIDDO ; black ; wait 1 ; light ; "Hop over the rail, along the hedge, back again." ; "Your hat sits the wrong way round."
+			no: "It heard you. Now it is hurt."
+	person SKIDDO SKIDDO#ride @skiddo-ride, faces right
+		"It holds perfectly still, as a horse would."
+	person SKIDDO SKIDDO#one @skiddo-1, faces down
+		"It chews, looks at you, and goes on chewing."
+	person SKIDDO SKIDDO#two @skiddo-2, faces left
+		"The leaves on its neck smell of mint."
+	person SKIDDO SKIDDO#three @skiddo-3, faces down
+		"It leans its whole weight against you."
+	person GOGOAT GOGOAT#old @gogoat-later, faces right
+		"The oldest of the herd. It lowers its horns, and then, politely, lifts them again."
+	person woman_1#fence @66,12, faces left
+		before power back: "The lamps in the barn have been out for days." "The MILTANK give less. They do not like the dark."
+		before weapon stopped: "The barn has light again." "That man on the HOLO CASTER, though... I sent the children in."
+		then: "The herd stood all night with their backs to the west." "In the morning they simply ate."
+
+	trainer ALESSANDRO swimmer_m_land @28,21, faces left, sees 3
+		QWILFISH, BINACLE
+		meet "I have swum over and back since breakfast." "Fight me while I dry."
+		beaten "Now I am wet again. That was cold sweat."
+		talk "Over and back is one thousand strokes." "I count in my head and always lose at six hundred."
+	trainer JOREN backpacker @backpacker-joren, faces down, sees 2
+		LINOONE
+		meet "I am in the tall grass so that nobody finds me." "Well, here you are."
+		beaten "Back into the grass."
+		talk "LINOONE only runs straight." "We often have to come back for the turning."
+	trainer AMALA breeder-f @breeder-amala, faces left, sees 4
+		SEVIPER, MILTANK
+		meet "SEVIPER and MILTANK, raised in one basket!" "Everybody said it would not work."
+		beaten "It works. It only does not win."
+		talk "At night the one lies round the other." "I sleep badly. They sleep well."
+	trainer AIDAN youngster @youngster-aidan, faces left, sees 3
+		YANMA, WHIRLIPEDE, MOTHIM
+		meet "Everything with more than four legs is mine!"
+		beaten "Forty-two legs, and not one stood firm."
+		talk "I count legs in my head when I cannot sleep." "WHIRLIPEDE makes it hard."
+	trainer FOSTER breeder-m @breeder-foster, faces left, sees 4
+		ZANGOOSE, TAUROS
+		meet "TAUROS wants out of the gate, and you stand in front of it!"
+		beaten "He says it was a good gate."
+		talk "The woman over there has a SEVIPER." "My ZANGOOSE sits with its back to it. That is progress."
+	trainer MURRAY fisher @44,27, faces right, sees 3
+		MAGIKARP, MAGIKARP, MAGIKARP, MAGIKARP, MAGIKARP, MAGIKARP
+		meet "Six fish this morning! Six!" "I do not mind which one you take on first."
+		beaten "They all jumped very well."
+		talk "The seventh got away." "It was a MAGIKARP. I am almost sure."
+
+	cut @thorn-tree
+	item Leftovers @leftovers
+	cut @thorn-tree-ranch
+	item Sachet @sachet
+	item Water Stone @water-stone
+	item Shiny Stone @shiny-stone
+	item Whipped Dream @whipped-dream
+	item Ice Heal @ice-heal
+	hidden Honey @hidden-honey
+	hidden Net Ball @hidden-net-ball
+	berry Aspear @aspear-tree
+	rock @cracked-rock-1
+	rock @cracked-rock-2
+	rock @cracked-rock-3
+	rock @cracked-rock-4
+
+	wild grass: TAUROS 15, MILTANK 15, SLOWPOKE 14, CHATOT 14, SKIDDO 10, EXEGGCUTE 9, MAREEP 5, WINGULL 4, PACHIRISU 5, PINSIR 2, HERACROSS 2, FAWNLORA 5, rare GOGOAT
+	wild rocks: DWEBBLE 66, BINACLE 34
+	wild water: TENTACOOL 74, MANTYKE 15, FRYNAI 10, LAPRAS 1
+	wild rods: LUVDISC 50, LUVDISC 50, REMORAID 60, CLAMPERL 25, FRYNAI 15, CORSOLA 40, CORSOLA 25, OCTILLERY 30, HUNTAIL 3, GOREBYSS 2
+
+	# ============ the gate house: something from SERENA
+	room Shalour Gate   ground LAYOUT_KALOS_ROOM_GATE_WE
+		door @west -> Shalour City@route-12-gate
+		person policeman#gate @guard, faces down
+			before weapon stopped: "SHALOUR to the west. Meadow, water, cows to the east." "In that order."
+			then: "Welcome. If a MILTANK follows you in, please take it out again."
+		person hiker#gate @traveller, faces up
+			"Is there a bridge on ROUTE 12?" "There is not. I walked all the way to ask."
+		read @weather-board
+			"ROUTE 12: SEA BREEZE. AZURE BAY: SEA BREEZE WITH SEA."
+		scene A way over the water   once, on enter by @west, if RUMBLE BADGE
+			SERENA appears at @2,5
+			SERENA "Walk a little slower. I have carried this since SHALOUR."
+			SERENA "There is no bridge on ROUTE 12, and no boat. So I got two of these."
+			if HM Surf: SERENA "You have one already? Of course you do. Then this is a spare."
+			else: SERENA "I know that you could swim it. Do not."
+			give HM Surf "It works on any quiet water in KALOS."
+			SERENA "I go north, into the bay. They say something sings there."
+			SERENA "COUMARINE CITY is on the far shore. I will see you up on the cliff."
+			set surf given
+			SERENA leaves by @east

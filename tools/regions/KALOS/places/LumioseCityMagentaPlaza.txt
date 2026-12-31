@@ -1,0 +1,125 @@
+# The west of the wheel: the small pink stone, the third CENTER, the canal, the gate of Route 13.
+place Lumiose City Magenta Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_MAGENTA_PLAZA, section Lumiose City
+	north -> Lumiose City North Boulevard West, offset 0
+	south -> Lumiose City South Boulevard West, offset 0
+	east -> Lumiose City Autumnal Avenue, offset 0
+	door @canal-house-door -> room Canal House
+	door @route-13-gate -> room Route 13 Gate@east
+
+	# ---- signs
+	sign @magenta-plaza-sign "MAGENTA PLAZA. The pink stone is one of five."
+	sign @autumnal-avenue-sign "AUTUMNAL AVENUE, through the alley."
+	sign @magenta-center-sign "POKéMON CENTER, by MAGENTA PLAZA."
+	sign @canal-sign "THE CANAL. Boats: none." "Nobody remembers why."
+	sign @route-13-sign "ROUTE 13, the LUMIOSE BADLANDS." "Close your mouth. Sand."
+	sign @south-boulevard-sign "SOUTH BOULEVARD, straight down."
+	sign @north-boulevard-sign "NORTH BOULEVARD, straight up."
+	read @magenta-obelisk
+		"A pink stone, half as tall as the others."
+		"On the foot stands: IT IS STILL GROWING."
+
+	person EVARISTE cab-man-2#cab @22,22, faces down
+		if money 710:
+			choose "Where to? It is 710, wherever it is." VERT PLAZA, BLEU PLAZA, JAUNE PLAZA, The station, The hotel, Nowhere
+				VERT PLAZA: take money 710 ; "Straight down, then!" ; warp to Lumiose City South Boulevard East@cab-stand
+				BLEU PLAZA: take money 710 ; "Hold on to your hat!" ; warp to Lumiose City South Boulevard West@cab-stand
+				JAUNE PLAZA: take money 710 ; "Over the canal we go!" ; warp to Lumiose City Jaune Plaza@cab-stand
+				The station: take money 710 ; "Catching a train? We shall see." ; warp to Lumiose City North Boulevard West@cab-stand
+				The hotel: take money 710 ; "Very grand. Wipe your shoes." ; warp to Lumiose City North Boulevard East@cab-stand
+				Nowhere: "Then I will listen to the engine."
+				leave: "Then I will listen to the engine."
+		then: "710 is the fare, and you have not got it." "He taps on the glass, sadly."
+	scene EVARISTE settles the bill   once, talk to EVARISTE, if power back and not money 710
+		EVARISTE "No 710? Hm." "Some drivers call the police. I call my POKéMON."
+		battle EVARISTE#bill (GOLBAT, ARIADOS)
+			beaten "You drive a hard bargain!"
+		heal
+		EVARISTE "Keep what you have won. It will pay for the next ride."
+
+	# ---- LOOKER's call
+	scene The call at the west gate   once, on enter, after ring stronger, until looker calls
+		sound ui_select
+		"Your HOLO CASTER rings. A man in a long coat looks over his shoulder."
+		"LOOKER: Psst. Is this the CHAMPION? Do not say yes. Cough."
+		"LOOKER: I have opened a bureau in this city, and I need you."
+		"LOOKER: ROUGE PLAZA, straight north and then right. The side street." "The brown door. The picture goes out."
+		set looker calls
+
+	# ---- the way from ROUTE 13
+	person LUDOVIC sinnoh_policeman#west-gate @guard-of-route-13, faces right
+		before tower lit: "You come from the BADLANDS? Then you are the one who gave us back the light!" "Follow the street up and to the right. They are all standing before the tower."
+		before weapon risen: "I sweep the sand out, and the door lets it in again." "We have an understanding."
+		before weapon stopped: "The sand lies quite still today. I do not like it."
+		then: "Good old wind. Good old sand." "I never thought that I should say that."
+
+	# ---- the people
+	person HUGO boy#north @boy, faces down
+		before weapon stopped: "From here it is eighty-one steps to the pink stone." "My brother says eighty. He has longer legs."
+		then: "Eighty-one steps. I counted again afterwards." "Everything is still where it was."
+	person YOLANDE woman_1#center @woman-before-the-center, faces down
+		before factory free: "The shelf with the balls is half empty, and the clerk says next week." "He says that every week."
+		then: "The shelf is full again. I bought ten and have no idea what for."
+	person woman_3#row @woman-in-the-row, faces right
+		before broadcast heard: "Behind that wall lives a man who practises the trumpet." "He is no better than he was in spring."
+		before weapon stopped: "The man with the trumpet has stopped." "I never thought I should miss it."
+		then: "He plays again. The same three notes." "I opened the window."
+	person TANCREDE balding_man#alley @man-from-the-alley, faces left
+		before red cafe talk: "There is a café in that alley as red as a sunburn." "Who goes in comes out in a suit."
+		before broadcast heard: "You have been in there. I can see it by your eyes. All that red."
+		before weapon stopped: "I sold them the red paint. Two hundred tins. Nobody asks who sold it, please."
+		then: "I now only sell white."
+	person OCTAVIE fisher#canal @fisherman-on-the-quay, faces down
+		"In this canal swims one MAGIKARP. We all know him." "We throw him back in turns."
+	person lass_frlg#railing @lass-at-the-railing, faces up
+		before kalos champion: "If you spit from the bridge you are not a lady." "I am still thinking it over."
+		then: "Your parade went over this bridge! It shook." "I waved at the drum."
+	person child-m#obelisk @boy-at-the-obelisk, faces up
+		"The stone grows a finger a year. I grow four." "Next year I shall look down on it."
+	person LADY sinnoh_socialite#magenta @lady, faces right
+		before weapon risen: "I do not live here. I am only seen here."
+		then: "I was under a table for an hour, with the baker and a TAILLOW." "The nicest evening of the year."
+	person old_man_1#south @old-man, faces up
+		before power back: "Dark."
+		before kalos champion: "During the dark week we ate with candles, and I saw my wife's face." "Now we have the lamp again."
+		then: "I carried the lamp down to the cellar." "We eat with candles now. By choice."
+	person skater-m#cyclist @cyclist, faces right
+		"I used to have a bicycle. Then came the skates." "The bicycle does not speak to me any more."
+	person tourist-m#pleats @center-ticket, faces left, from looker calls, until case one closed
+		"I am a real visitor. A man with a beard asked me to say so." "Now you do not believe me, of course."
+
+	use center @magenta-pokemon-center-door
+		use counter()
+		person clerk#empty @clerk-2, faces down
+			before factory free: "This counter had the special balls. The FACTORY sends nothing, so I sell nothing, very politely."
+			then: "The special balls all go to the CENTER on NORTH BOULEVARD." "I stand here for the symmetry."
+		person PASCAL ranger-m#magenta @by-the-table-east, faces left
+			before weapon stopped: "Out in the BADLANDS a DUGTRIO took my sandwich. Three bites, one after the other."
+			then: "I went back with three sandwiches." "It took my hat."
+		person mom#magenta @by-the-table-west, faces right
+			"My TOGEPI has a cold. When it sneezes, a lamp bursts." "So we go out more."
+
+	# ============ the house on the canal
+	room Canal House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		person ELOISE old_woman#canal @cook, faces down
+			before weapon stopped: "Soup from morning to night. The street brings its own spoons."
+			then: "On that evening they all came, and nobody was hungry." "They ate everything."
+		person THIBAUT child-m#canal @child, faces left
+			once: "Grandmother has a drawer with all that fell into the canal. I may give one thing away." ; give Dive Ball 3 "They floated! That is why they were in the canal."
+			then: "There is also a shoe. And the other shoe, but from somebody else."
+		read @hearth "Soup. Under the lid something says plop."
+		read @books "THE CANAL AND ITS BOATS, volume one." "It has four pages. There is no volume two."
+		person man#lodger @table-end, faces right
+			"I came to mend the roof, eleven years ago." "The soup was ready."
+
+	# ============ the gate house of Route 13
+	room Route 13 Gate   ground LAYOUT_KALOS_ROOM_GATE_WE
+		door @west -> Route 13@lumiose-gate
+		person sinnoh_policeman#route-13 @guard, faces down
+			before tower lit: "The light went on, and my kettle with it. It had been on since the dark came." "Good day, by the way!"
+			before kalos champion: "Knock out your shoes there, please. Not there. There."
+			then: "This is the mat on which the CHAMPION knocked out his shoes." "I do not let anybody sweep it."
+		person worker_m#route-13 @traveller, faces up
+			"I mind the pipes out there. They hum in the key of G." "When they hum in A, I run."
+		person nurse#sand @10,3, faces left
+			"I hand out eye drops here. The sand does the rest of the work."
+		read @weather-board "ROUTE 13 today: wind. ROUTE 13 tomorrow: wind."

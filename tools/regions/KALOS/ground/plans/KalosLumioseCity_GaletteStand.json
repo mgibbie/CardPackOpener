@@ -1,0 +1,37 @@
+{
+ "name": "KalosLumioseCity_GaletteStand",
+ "about": "A galette stand: a stove with round irons, a stack ready to eat, and four clocks on the wall that have all stopped",
+ "kind": "mart",
+ "sheet": ["hoenn", "KalosStall", "Building"],
+ "things": {
+  "shade beside the counter": {"ids": [[518], [518], [514]], "solid": [[0], [0], [0]]},
+  "shade below the counter": {"ids": [[522, 520, 520]], "solid": [[0, 0, 0]]},
+  "shelves in a row": {"ids": [[547, 548], [552, 553], [545, 561]], "solid": [[1, 1], [1, 1], [0, 0]]}
+ },
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "counter", "x": 0, "y": 1},
+  {"what": "shade beside the counter", "x": 3, "y": 3},
+  {"what": "shade below the counter", "x": 0, "y": 5},
+  {"what": "clock", "x": 4, "y": 0},
+  {"what": "four clocks", "x": 5, "y": 0, "name": "clocks"},
+  {"what": "shelves in a row", "x": 9, "y": 0},
+  {"what": "galette irons", "x": 7, "y": 3, "name": "irons"},
+  {"what": "moving boxes", "x": 9, "y": 6},
+  {"what": "mat", "x": 4, "y": 7, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "MART_EMPLOYEE", "faces": "right"},
+  {"x": 6, "y": 4, "who": "BOY_2", "faces": "left"}
+ ],
+ "marks": {"seller": [1, 3], "customer": [6, 4], "before-the-counter": [3, 3]}
+}

@@ -2,7 +2,7 @@
 import math
 
 from build import Layer, Set
-from canvas import Canvas
+from canvas import Canvas, HOUSE
 from city_houses import (corner_house, gate_house, hotel, obelisk, OBELISK_COLOURS, red_cafe, terrace)
 from grounds import fence, GOLD, LEAF
 from houses import CUP, HAT
@@ -63,6 +63,16 @@ def railing(near):
     return c
 
 
+def shutter():
+    """one breadth of a roller shutter let down over a street: the box it rolls into, slats of blue steel, a bar on the ground; repeats sideways"""
+    c = Canvas(16, 32, HOUSE)
+    c.rect(0, 0, 15, 8, 'v').h_line(0, 15, 0, 'K').rect(0, 1, 15, 2, 'w').h_line(0, 15, 7, 'V').h_line(0, 15, 8, 'K')
+    for y in range(9, 28):
+        c.h_line(0, 15, y, 'rRqQ'[(y - 9) % 4])
+    c.h_line(0, 15, 9, 'Q').rect(0, 28, 15, 30, 'R').h_line(0, 15, 28, 'K').h_line(0, 15, 29, 'r').h_line(0, 15, 31, 'K')
+    return c.v_line(0, 1, 7, 'V')
+
+
 def streets(s, *which):
     """what both of the city's sets have: pavings, water, rails, terraces, trees; returns the function that sets a building"""
     pavings(s, *which)
@@ -93,7 +103,8 @@ def make(general):
     s.grounds['water'] = s.meta[s.letters['c']['blob'][4] - 512][:4]
     for end, east in (('west', False), ('east', True)):
         s.thing('canal mouth ' + end, [Layer(canal_mouth(east), 'g0')], 0, grounds=('water',))
+    s.thing('shutter', [Layer(shutter(), 'cream')], 0, grounds=('paving',))      # last, so that no other number moves
     return s, ('Lumiose, its streets: terraces of cream stone (they stand side by side, wall to wall), corner house, red cafe, hotel, gate house, five obelisks, '
                'plane trees; cream slabs (#), grey setts (r), brick (q), canal (c), iron railing (=). Houses stand on the slabs, the obelisks on brick; '
                'a cab ("cab" on the slabs, "cab on cobbles"); a canal ends under a street with "canal mouth east" or "canal mouth west" on its two middle rows; '
-               'the small things on the slabs by their plain name, or "x on cobbles", "x on brick". The tower, station and museum are in KalosLandmarks.')
+               'a street without light is shut by a row of "shutter"; the small things on the slabs by their plain name, or "x on cobbles", "x on brick". The tower, station and museum are in KalosLandmarks.')

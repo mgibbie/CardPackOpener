@@ -1,0 +1,22 @@
+# One warm room by the river. Two POKéMON may stay; now and then there is an egg in the straw.
+place The Day Care   kind building, ground LAYOUT_KALOS_DAY_CARE, music sinnoh_MUS_DPP_ROUTE201
+	door @mat -> Route 7@day-care-door
+	mark hearth @5,2 ; mark name-desk @9,7 ; mark little-table @1,6
+
+	person old_woman#care @day-care-woman, faces left
+		once: "Come in, come in. Wipe your feet, all of them." "My husband takes the POKéMON. I take the names."
+		before weapon stopped: "When two of them like each other, the straw is not empty in the morning." "I do not ask questions."
+		before kalos champion: "On that bad day they all crept under the red rug." "We lay down with them."
+		then: "The CHAMPION's POKéMON eats with the others here." "It has asked for nothing special. You brought it up well."
+	person old_man_2#care @day-care-man, faces up
+		day care
+	person AZURILL AZURILL#guest @pokemon-left, wanders 1
+		cry AZURILL ; "AZURILL bounces on its tail, waiting for the evening."
+	person SKIDDO SKIDDO#guest @pokemon-right, faces left
+		cry SKIDDO ; "SKIDDO has eaten one corner of the green rug."
+	read @hearth
+		"The fire is low and even." "The straw basket before it is still warm."
+	read @name-desk
+		"A book of names: who came, who stayed, who cried." "Mostly it was the TRAINERS."
+	read @little-table
+		"Two bowls, licked clean." "A third, with a note: NOT YOURS, DEAR."

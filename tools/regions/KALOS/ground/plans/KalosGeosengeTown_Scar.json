@@ -1,0 +1,12 @@
+{
+  "of": "KalosGeosengeTown",
+  "map": {"layout": "LAYOUT_KALOS_GEOSENGE_TOWN_SCAR"},
+  "about": "Geosenge after the weapon was stopped: planks over the hole in the middle of town, boards on two roofs",
+  "sheet": ["hoenn", "KalosScar"],
+  "swap": [{"what": "log house", "door": [12, 17], "by": "patched log house"}, {"what": "house 5x4", "door": [11, 28], "by": "patched house 5x4"}],
+  "stamps": [
+    {"what": "planks over the scar", "x": 20, "y": 12},
+    {"what": "crack 19-12", "x": 19, "y": 12}, {"what": "crack 18-12", "x": 18, "y": 12}, {"what": "crack 24-12", "x": 24, "y": 12}, {"what": "crack 25-12", "x": 25, "y": 12}, {"what": "crack 26-12", "x": 26, "y": 12},
+    {"what": "crack 21-11", "x": 21, "y": 11}, {"what": "crack 21-10", "x": 21, "y": 10}, {"what": "crack 21-15", "x": 21, "y": 15}, {"what": "crack 21-16", "x": 21, "y": 16}
+  ]
+}

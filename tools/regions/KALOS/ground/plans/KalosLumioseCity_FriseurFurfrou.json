@@ -1,0 +1,33 @@
+{
+ "name": "KalosLumioseCity_FriseurFurfrou",
+ "about": "The barber of FURFROU: one of them on the table, half cut, a mirror, a tall glass, the washbasin",
+ "kind": "mart",
+ "sheet": ["hoenn", "KalosBoutique", "Building"],
+ "plan": [
+  "BBBBBBBBBBB",
+  "BBBBBBBBBBB",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "shop counter on salon", "x": 0, "y": 2, "name": "counter"},
+  {"what": "barber's pole", "x": 2, "y": 0, "name": "pole"},
+  {"what": "barber's mirror", "x": 4, "y": 0, "name": "mirror"},
+  {"what": "tall mirror on salon", "x": 9, "y": 0},
+  {"what": "FURFROU on the table", "x": 6, "y": 2, "name": "table"},
+  {"what": "washbasin", "x": 9, "y": 6, "name": "basin"},
+  {"what": "pouf on salon", "x": 4, "y": 7},
+  {"what": "plant at the left wall on salon", "x": 0, "y": 7},
+  {"what": "mat for the hairdresser", "x": 2, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 2, "who": "WOMAN_2", "faces": "down"},
+  {"x": 5, "y": 4, "who": "WOMAN_5", "faces": "right"}
+ ],
+ "marks": {"seller": [1, 2], "before-the-counter": [2, 4], "customer": [5, 4], "before-the-mirror": [4, 2]}
+}

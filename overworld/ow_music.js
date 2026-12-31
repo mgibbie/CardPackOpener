@@ -41,9 +41,10 @@ export let musicMap = null;
 // which game's soundtrack governs here: the map's own track says; a map with
 // no music falls back to the region
 export function bgmGame() {
-	// (a Sinnoh map is Sinnoh's whatever its track: its marts, caves and gyms play FireRed's and Emerald's. UNOVA borrows
-	// every track it has from the others, so its fights are Sinnoh's too: tools/gen_unova_bgm.mjs)
-	if (/^MAP_(SINNOH|UNOVA)_/.test(world.current?.map?.id || '')) return 'sinnoh';
+	// (a Sinnoh map is Sinnoh's whatever its track: its marts, caves and gyms play FireRed's and Emerald's. The regions past
+	// it borrow every track they have from the others, so their fights are Sinnoh's too: tools/gen_unova_bgm.mjs)
+	const id = world.current?.map?.id || '';
+	if (/^MAP_SINNOH_/.test(id) || Badges.isExtraRegion(Badges.regionOfMap(id))) return 'sinnoh';
 	const k = musicMap?.[world.current?.map?.id];
 	if (k) return k.split('_')[0];
 	const r = playerRegion();
@@ -241,7 +242,7 @@ export function townKey(k) {
 		if (!hasFlyPoint(t.map)) { townMap.flash = "You haven't visited there yet."; return; }
 		if (world.current?.map?.id === t.map) { townMap.flash = "You're already here!"; return; }
 		townMap.open = false;
-		dialog.open(`Fly to ${t.name}?`, (declined) => {
+		dialog.open(`Fly to ${t.name}?\nZ = Yes    X = No`, (declined) => {
 			if (declined !== 'x') flyTo(t.map, t.x, t.y);
 		});
 	}

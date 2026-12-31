@@ -1,0 +1,166 @@
+# An empty playground, a swamp on planks, and a house where a man tells a story in the dark. SERENA waits by the fence.
+place Route 14   kind route, ground LAYOUT_KALOS_ROUTE14, weather fog
+	north -> Laverre City, offset 2
+	door @scary-house-door -> room Scary House
+	door @lumiose-gate -> Lumiose City Rouge Plaza Route 14 Gate@north
+	mark slide-top @20,51
+
+	sign @route-14-sign
+		"ROUTE 14, the LAVERRE NATURE TRAIL." "Please keep to the planks."
+	sign @playground-sign
+		"PLAYGROUND. Children only until dusk." "Under it, in chalk: AND NEVER AFTER."
+	sign @swamp-sign
+		"THE PLANKS ARE WET." "So is everything else."
+	read @swing
+		"The swing has a new rope." "Nobody has sat on it. The seat is green with moss."
+	read @slide-top
+		"The slide is red, and ends in wet grass." "Something small went down it not long ago."
+
+	# ---- SERENA at the south end: the third fight since the tower
+	mould fence-fight(YOURS, HERS)
+		scene SERENA and HERS by the fence   once, step on @36,60..@36,61, if YOURS chosen
+			you walk to @rival-you
+			you face up
+			SERENA enters from north to @rival
+			SERENA !
+			SERENA runs beside you
+			SERENA "There you are. I came through the gate an hour ago, and then I stood here."
+			SERENA "Look at that swing. It moves, and there is no wind."
+			SERENA "I would feel better after a fight. So would you."
+			battle SERENA#route14-YOURS (MEOWSTIC, ABSOL, HERS)
+				beaten "Every time I think I have seen all of it, you show me more."
+			heal
+			SERENA "I used to count how often I lost to you." "Now I count what I learned. It is the longer list."
+			SERENA "LAVERRE lies past the swamp." "The others went ahead. They found a house, and SHAUNA has ideas."
+			SERENA leaves north
+	use fence-fight(chespin, BRAIXEN)
+	use fence-fight(fennekin, FROGADIER)
+	use fence-fight(froakie, QUILLADIN)
+
+	# ---- outside the house: SHAUNA has ideas
+	person SHAUNA shauna#house @shauna, faces left, until scary tale told
+		"That man says he knows a story, and that it is a TRUE one!"
+		ask "All of us together, in the dark. Are you coming in?"
+			yes: "Then hold my sleeve. No, I hold yours." ; black ; wait 1 ; warp to Route 14 Scary House@you
+			no: "We are not going without you!" "TREVOR has already tried to."
+	person TIERNO tierno#house @tierno, faces left, until scary tale told
+		"I am not afraid." "I dance when I am not afraid. This is me not being afraid."
+	person TREVOR trevor#house @trevor, faces right, until scary tale told
+		"Th-the POKéDEX says that ghosts are quite ordinary." "It does not say that at dusk."
+	person old_man_2#porch @storyteller, faces down, until scary tale told
+		"A story. A dark room. A small audience." "What more does a man need? A tip, perhaps."
+
+	scene SHAUNA calls you back   once, step on @25,1..@30,1, until scary tale told
+		SHAUNA runs beside you
+		SHAUNA "You walked right past us! We are at the old house, all three of us."
+		SHAUNA "A man there tells a story in the dark. I will not go in unless you do!"
+		ask "Go back with SHAUNA?"
+			yes: SHAUNA "Quick, before TREVOR runs away!" ; black ; wait 1 ; warp to Route 14 Scary House@you
+			no: SHAUNA "All right. Then we stand there and tremble until you come." ; SHAUNA goes home
+
+	# ---- the swamp and those who walk in it
+	trainer IMOGEN fairy-girl @fairy-tale-girl-imogen, faces left, sees 4
+		FLOETTE, SLURPUFF
+		meet "Once upon a time there was a stranger in the mist!"
+		beaten "And the stranger won. What a rude tale."
+		talk "I write everything down that happens to me." "You are on page nine."
+	trainer MELINA ranger-f @ranger-melina, faces left, sees 3
+		ARBOK, PYROAR
+		meet "Halt! There is a hole in the third plank. And there is me."
+		beaten "You stepped over both of us."
+		talk "I nail down a plank, and in the night somebody lifts it." "I think it is the QUAGSIRE."
+	trainer NASH ranger-m @ranger-nash, faces down, sees 3
+		GOOMY
+		meet "Careful, he is slippery! Get him, or he gets you wet!"
+		beaten "He slid off again. That is how we met."
+		talk "He came home in my boot." "I only have the one boot now."
+	trainer REED ranger-m @ranger-reed, faces right, sees 3
+		LOUDRED, POLIWHIRL, FRAXURE
+		meet "In this mist you shout first and look second!"
+		beaten "I should have looked."
+		talk "LOUDRED is my foghorn." "The frogs have complained."
+	trainer ANINA hex @hex-maniac-anina, faces right, sees 3
+		LITWICK, HAUNTER
+		meet "The children went home long ago. Shall we play instead?"
+		beaten "You win. You may have the swing."
+		talk "Two go up on the seesaw, I always say." "I come alone, and it still goes up."
+	person hex#swamp @hex-maniac-tm06, faces up
+		once: "I stirred this for nine days." "It is not soup. Do not let anybody say it is soup." ; give TM Toxic "It gets worse the longer it lasts. Like my cooking."
+		then: "Now I am stirring something else." "It wants to be soup, the poor thing."
+
+	# ---- things
+	item Spell Tag @spell-tag
+	item Hyper Potion @hyper-potion
+	item Damp Rock @damp-rock
+	item Cleanse Tag @cleanse-tag
+	item Big Mushroom @big-mushroom
+	item TM Will-O-Wisp @tm61
+	item Rare Candy @rare-candy
+	item Tiny Mushroom @tiny-mushroom
+	hidden Revive @grave
+	hidden Super Potion @sand-pit
+	hidden Antidote @swing
+	berry Persim @roseli-berry
+	cut @cut-tree
+	rock @cracked-rock
+	reach @tm61 from @rival-you needs CUT
+	reach @tiny-mushroom from @rival-you needs ROCK SMASH
+	reach @damp-rock from @rival-you needs SURF
+
+	# ---- wild
+	wild grass: WEEPINBELL 20, SKORUPI 28, CARNIVINE 15, QUAGSIRE 12, KARRABLAST 12, SHELMET 12, GOOMY 10, HAUNTER 6, EKANS 8, BELLSPROUT 8, FORTOG 10
+	wild water: QUAGSIRE 45, STUNFISK 30, GOOMY 15, KARRABLAST 6, SHELMET 6, MOREEL 12, rare FROGADIER, rare GRENINJA
+	# the engine reads the ten places in order: 1-2 Old Rod, 3-5 Good Rod, 6-10 Super Rod
+	wild rods: POLIWAG 50, POLIWAG 50, BARBOACH 35, BARBOACH 35, POLIWHIRL 30, POLIWHIRL 35, POLIWHIRL 30, WHISCASH 15, WHISCASH 10, WHISCASH 10
+
+	# ============ one bare room, and no lamp
+	room Scary House   ground LAYOUT_KALOS_ROUTE14_SCARY_HOUSE, music sinnoh_MUS_DPP_OLD_CHATEAU
+		mark wall @5,2 ; mark crates @7,4 ; mark window @10,2
+		scene The tale in the dark   once, on enter
+			you walk to @you
+			you face up
+			TREVOR enters from south to @trevor
+			TREVOR faces up
+			TIERNO enters from south to @tierno
+			TIERNO faces up
+			SHAUNA enters from south to @shauna
+			SHAUNA faces up
+			STORYTELLER "Close the door. Sit where you like. There are no chairs."
+			STORYTELLER "Now I blow out the candle."
+			black
+			wait 1
+			STORYTELLER "It was a night like this one. I had lost the road, and I saw a light in this window."
+			STORYTELLER "I knocked. A voice said: come in, we are all here. So I came in."
+			STORYTELLER "The room was full of people. They stood with their backs to me, all along the wall."
+			SHAUNA "W-who were they?"
+			STORYTELLER "I asked them. One after the other they turned round."
+			STORYTELLER "And there was nothing in front, either! Only backs, all the way round!"
+			sound hit_super
+			shake
+			TREVOR "I w-would like to go home now."
+			STORYTELLER "I ran until it was light. And then I counted my own fingers. There were ELEVEN."
+			wait 1
+			light
+			TIERNO "I was not scared. That was my knee."
+			SHAUNA "That was my hand you were holding, TIERNO!"
+			STORYTELLER "Thank you, thank you. The story is free. The candle was a hundred."
+			if money 100:
+				ask "Give the man 100 for his candle?"
+					yes: take money 100 ; STORYTELLER "A person of taste. May you always see faces."
+					no: STORYTELLER "Then I will tell the ones by the wall who it was."
+			else: STORYTELLER "Empty pockets? Now THAT is a scary story."
+			set scary tale told
+			SHAUNA "Let us go to LAVERRE. Into the light. All of us. Now!"
+			SHAUNA and TREVOR and TIERNO leave south
+		person STORYTELLER old_man_2#indoors @storyteller, faces down
+			before scary tale told: "Shh. It has not begun yet."
+			before factory free: "I have another one. It is about a tax." "No, you are too young for that."
+			before weapon stopped: "Business is good. People come to be frightened." "Then they go out, and there is still the world."
+			before kalos champion: "I told the one about the red suits. It was too much." "I went back to the backs."
+			then: "A CHAMPION in my house, and not one shiver." "That is the most frightening thing I ever saw."
+		read @wall
+			"Marks on the plaster, a head above the floor." "They are all the same height."
+		read @crates
+			"Candles, a hundred and four of them." "Every one has been lit only once."
+		read @window
+			"The mist looks in."
