@@ -9,18 +9,18 @@ place Heahea Beach   kind sea, ground LAYOUT_ALOLA_HEAHEA_BEACH
 		before mantine open: "That there is a MANTINE. He belongs to nobody. My mate NALU at BIG WAVE BEACH can put you on him."
 		if ulaula beach and poni beach:
 			choose "Which beach shall it be?" Big Wave Beach, Ula'ula Beach, Poni Beach
-				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@landing
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@10,11
 				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
 				Poni Beach: cry MANTINE ; black ; warp to Poni Beach@landing
 				leave: "Then dry off for a bit."
 		if ulaula beach:
 			choose "Which beach shall it be?" Big Wave Beach, Ula'ula Beach
-				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@landing
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@10,11
 				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
 				leave: "Then dry off for a bit."
 		then:
 			ask "Back to BIG WAVE BEACH, on the big one?"
-				yes: cry MANTINE ; black ; warp to Big Wave Beach@landing
+				yes: cry MANTINE ; black ; warp to Big Wave Beach@10,11
 				no: "Then dry off for a bit."
 	person MANTINE MANTINE @20,20, faces down
 		cry MANTINE ; "It smells of salt and faraway."
@@ -51,7 +51,7 @@ place Heahea Beach   kind sea, ground LAYOUT_ALOLA_HEAHEA_BEACH
 	room Surf Shop   ground LAYOUT_ALOLA_ROOM_SURF_HUT
 		person surfer#shop @1,3, faces down
 			sells Berry Juice, Full Heal, Max Potion, HP Up, Protein, Iron, Calcium, Zinc, Carbos, Ether, Max Revive, PP Up 10000
-		read @7,2 "A wave, painted on the wall. The paint is still wet." "No. The WALL is wet."
+		read @7,3 "A wave, painted on the wall. The paint is still wet." "No. The WALL is wet."
 
 	room Tutor's Hut   ground LAYOUT_ALOLA_HEAHEA_BEACH_TUTORS_HUT
 		person LUANA old_woman#tutor @6,2, faces down

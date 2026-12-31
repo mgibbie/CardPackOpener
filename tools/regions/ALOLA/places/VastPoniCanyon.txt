@@ -195,10 +195,8 @@ place Vast Poni Canyon   kind route, ground LAYOUT_ALOLA_VAST_PONI_CANYON
 		item TM Flamethrower @8,22
 		item Star Piece @30,4
 		item Big Pearl @20,26
-		opens @15,10 when sharpedo lent, shut like @15,9
-		opens @15,11 when sharpedo lent, shut like @15,12
-		opens @15,18 when sharpedo lent, shut like @15,17
-		opens @15,19 when sharpedo lent, shut like @15,20
+		opens @15,10..@15,11 when sharpedo lent, shut like @15,9
+		opens @15,18..@15,19 when sharpedo lent, shut like @15,17
 		wild floor: BOLDORE 30, GOLBAT 28, CARBINK 18, DUGTRIO_ALOLA 16, GROZARD 8
 		wild water: GOLBAT 60, GOLDUCK 32, DARSCALE 8
 		wild rods: MAGIKARP 40, BARBOACH 25, CORPHISH 15, DRATINI 12, DARSCALE 8

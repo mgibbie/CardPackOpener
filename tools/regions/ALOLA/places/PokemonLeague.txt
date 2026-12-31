@@ -22,7 +22,7 @@ place Pokémon League   kind building, ground LAYOUT_ALOLA_POKEMON_LEAGUE, secti
 			before four beaten:
 				"Steel, rock, ghosts and the wind. When all four doors are lit, the disc in the middle lights up." "I polish it. It doesn't get any shinier. I polish it."
 			then: "The disc is bright. I had not known that it HUMS."
-		shut @throne-disc, back down, until four beaten "A disc of glass in the floor. It is dark. Four thin lines run from it to four doors."
+		opens @throne-disc when four beaten, shut tile 588
 		scene The disc lights up   once, on enter, if MOLAYNE#league beaten and OLIVIA#league beaten and ACEROLA#league beaten and KAHILI#league beaten and not four beaten
 			"Behind you the last of the four doors lights up."
 			shake

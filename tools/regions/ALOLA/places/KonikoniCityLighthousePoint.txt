@@ -4,7 +4,7 @@ place Konikoni City Lighthouse Point   kind town, ground LAYOUT_ALOLA_KONIKONI_C
 	door @lighthouse-door -> room Lighthouse
 	door @tunnel-hole -> Diglett's Tunnel Lower Loop@west-hole
 
-	person lass#pikachu @8,12, faces up
+	person lass#pikachu @7,12, faces right
 		teaches Volt Tackle for money 5000
 	person PIKACHU PIKACHU#point @9,13, faces left
 		cry PIKACHU ; "It runs against the lighthouse wall at full speed, in a ball of light. The wall is used to it."

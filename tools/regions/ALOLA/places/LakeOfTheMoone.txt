@@ -23,7 +23,7 @@ place Lake of The Moone   kind sea, ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE, secti
 			"I have been copying the tablet for eleven days. Today I noticed that it is not finished. The last line stops in the middle. Whoever it was had to go."
 
 	room Temple Upper Room   ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE_TEMPLE_UPPER_ROOM
-		read @5,3 "One stone, in which both are cut: the sun, and the moon inside it. They are not fighting. They are taking turns."
+		read @6,4 "One stone, in which both are cut: the sun, and the moon inside it. They are not fighting. They are taking turns."
 		read @7,6 "A ring in the floor, half gold, half silver. You stand in the middle, and for a moment you do not know what time it is."
 
 	room Pedestal   ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE_PEDESTAL

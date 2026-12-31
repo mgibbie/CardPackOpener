@@ -8,14 +8,14 @@ place Poni Beach   kind sea, ground LAYOUT_ALOLA_PONI_BEACH
 		before mantine open: "MANTINE takes you across, but only if you can stand up on him. That's taught by my cousin NALU, at BIG WAVE BEACH. All of us are cousins. It's a large wave." 
 		if ulaula beach:
 			choose "The long wave goes out from here. Where to?" Big Wave Beach, Heahea Beach, Ula'ula Beach
-				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@landing
-				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@landing
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@10,11
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@20,16
 				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
 				leave: "Good. Then I'll go on looking. That's half of it."
 		then:
 			choose "The long wave goes out from here. Where to?" Big Wave Beach, Heahea Beach
-				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@landing
-				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@landing
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@10,11
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@20,16
 				leave: "Good. Then I'll go on looking. That's half of it."
 	person MANTINE MANTINE @mantine, faces up
 		cry MANTINE ; "It has swum right round ALOLA, and it isn't even out of breath. You are, from looking at it."

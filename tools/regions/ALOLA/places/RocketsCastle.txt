@@ -405,7 +405,7 @@ place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
 			before cyrus lost: cry CLEFAIRY ; "It is wearing a very small nurse's cap out of paper."
 			before ghetsis lost: cry CLEFAIRY ; "CLEFAIRY is standing alone before the bed and trembles. LILLIE isn't here. It points at the mirror. Then it takes your hand, and it gets warm." ; heal
 			then: cry CLEFAIRY ; "CLEFAIRY is keeping the bed warm. It lays its hand on your team, and everybody feels better." ; heal
-		read @3,4 "The bed is made. On the pillow lies a picture that a child has painted: four people, and one of them has a hat."
+		read @3,6 "The bed is made. On the pillow lies a picture that a child has painted: four people, and one of them has a hat."
 
 	on Lusamine's Room Mirror Room:
 		person GHETSIS ghetsis#mirror @ghetsis-stands, faces down, until ghetsis lost

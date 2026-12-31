@@ -6,7 +6,7 @@ place Ten Carat Hill   kind cave, ground LAYOUT_ALOLA_TEN_CARAT_HILL
 
 	person hiker#mouth @19,19, faces right
 		"TEN CARAT, they call it. I have been knocking here for eleven years." "So far: two carat. And one tooth of mine."
-	person CARBINK CARBINK#wall @11,11, faces right
+	person CARBINK CARBINK#wall @11,9, faces left
 		cry CARBINK ; "What you took for a glint in the wall has eyes." "It moves a little to the left, and is a glint in the wall again."
 	person lab-f#rocks @31,16, faces left
 		before alola champion: "This hill is the inside of a volcano, and the water comes in from below." "A door in the sea leads up here, somewhere. Whoever finds it is wet."

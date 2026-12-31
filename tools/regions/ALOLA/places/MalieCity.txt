@@ -109,7 +109,13 @@ place Malie City   kind city, ground LAYOUT_ALOLA_MALIE_CITY
 		rematch daily, team SABLEYE, ABSOL, HONCHKROW, KROOKODILE, PERSIAN_ALOLA or SABLEYE, KROKOROK, PERSIAN_ALOLA
 			ask "Again? ...All right. The cats have eaten."
 			beaten "Hm. Good. Now go to bed."
-	wild grass: GRIMER_ALOLA 30, TRUBBISH 30, MAGNEMITE 20, MINCCINO 20, GUMSHOOS 4, RATICATE_ALOLA 4, GARBODOR 1
+
+	standing GRIMER_ALOLA @8,38
+		"Behind the houses somebody is sitting in the dustbin and enjoys it. He shines in all the colours of soap."
+		cry GRIMER_ALOLA
+		fight
+			gone: "The dustbin is empty, and cleaner than ever before."
+			ran: "He has pulled the lid shut. From inside."
 
 	use center @pokemon-center-door
 		use counter()

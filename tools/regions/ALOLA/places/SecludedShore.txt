@@ -29,6 +29,5 @@ place Secluded Shore   kind sea, ground LAYOUT_ALOLA_SECLUDED_SHORE
 	hidden Big Pearl @17,10
 	hidden Big Pearl#at-26-12 @26,12
 	berry Aspear @40,6
-	wild grass: CRABRAWLER 15
 	wild water: FINNEON 40, TENTACOOL 40, PELIPPER 20, FINLOCK 8
 	wild rods: MAGIKARP 99, WISHIWASHI 32, BRUXISH 9, FINLOCK 8, GYARADOS 3

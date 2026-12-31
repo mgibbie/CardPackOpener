@@ -11,6 +11,7 @@ place Poni Plains   kind route, ground LAYOUT_ALOLA_PONI_PLAINS
 		"The boss wants beasts. ULTRA ones. They come through HERE, it says in the plan. We've been sitting here for days. So far one BUTTERFREE."
 	person ROCKET GRUNT rainbow-m#camp-two @14,25, faces left, until giovanni lost
 		"Nobody climbs that tree! That's the look-out! ...I can't get up it myself. But nobody ELSE does either."
+	opens @5,23..@6,23 when giovanni lost, shut like @4,23
 	shut @choke-giovanni, back down, until giovanni lost "Between the trunk and the rock a rope is stretched, and a sign hangs on it: PROPERTY OF TEAM RAINBOW ROCKET. AND THE TREE. AND THE MEADOW. AND YOU."
 	read @leaning-tree
 		before giovanni lost: "One old tree leans on the cliff as if it were tired. One could walk up it. One could, if there were no camp in front of it."

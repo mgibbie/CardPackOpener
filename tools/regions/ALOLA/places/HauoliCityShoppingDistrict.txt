@@ -237,7 +237,7 @@ place Hau'oli City Shopping District   kind city, ground LAYOUT_ALOLA_HAUOLI_CIT
 		person cook#pan @4,4, faces down
 			before hau fought: "Dough, sugar, hot fat. The rest is love, and a large napkin."
 			then: "HALA's boy was here. HAU. He eats three and takes four." "He says the fourth is for his grandfather. His grandfather has never seen one."
-		read @2,2 "A picture of a very thin man with a frying pan." "And beside it one of the same man, today."
+		read @2,7 "On the table stands a picture of a very thin man with a frying pan." "And beside it one of the same man, today."
 
 	room Mall   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_MALL
 		door @battle-buffet-door -> room Mall Battle Buffet

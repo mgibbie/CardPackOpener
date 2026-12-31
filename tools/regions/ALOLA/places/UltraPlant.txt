@@ -5,8 +5,8 @@ place Ultra Plant   kind route, ground LAYOUT_ALOLA_ULTRA_PLANT
 		ask "The hole crackles. Your hair stands up towards it. Back to the ALTAR?"
 			yes: black ; shake ; warp to Altar of The Sunne@12,12
 			no: you walk down 1
-	read @14,14 "A cable, as thick as a leg. It is warm. If you lay your ear on it you hear the sea. Or a great many bees."
-	read @31,14 "The growths far off look like trees. One of them has just changed hands."
+	read @16,14 "A cable, as thick as a leg. It is warm. If you lay your ear on it you hear the sea. Or a great many bees."
+	read @29,14 "The growths far off look like trees. One of them has just changed hands."
 	read @9,30 "Cables come up out of the ground here and go down into it again there. They do not lead anywhere. They seem to enjoy it."
 	read @22,28 "The black ground is smooth as glass. Every flash is in it twice."
 	standing XURKITREE @xurkitree, faces down

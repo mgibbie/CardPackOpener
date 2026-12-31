@@ -20,7 +20,7 @@ place Seafolk Village   kind town, ground LAYOUT_ALOLA_SEAFOLK_VILLAGE
 	# ---- the first day on PONI
 	person LILLIE lillie#pier @lillie, faces right, here if poni reached and not chief asked
 		"I was not sick. Not ONCE. Well, once. But I did not tell NEBBY."
-	scene New shoes on old planks   once, step on @33,35..@33,37, until chief asked
+	scene New shoes on old planks   once, step on @33,35..@33,38, until chief asked
 		LILLIE faces you
 		LILLIE "{player}! We are on PONI! I stood right at the front, all the way, and the wind took my old hat. I let it GO."
 		LILLIE "The book says: whoever wants to go to the altar must ask the kahuna. I have already asked eleven people who the kahuna is. They all looked at their feet."
@@ -151,11 +151,13 @@ place Seafolk Village   kind town, ground LAYOUT_ALOLA_SEAFOLK_VILLAGE
 		item TM Flash Cannon @6,1
 
 	room Whiscash Boat   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_WHISCASH_BOAT
-		person MINA mina#studio @9,6, faces up, here if light back and not alola champion or alola champion and not third call or fourth call
+		person MINA mina#studio @9,6, faces up, here if light back and not alola champion
 			before mina petal: "Hm? ...You are standing in the blue."
 			before nanu petal: "Orange, green, blue, red, yellow, purple. In that order, please. Otherwise it is only a bunch of flowers. ILIMA is at the CEMETERY, on MELEMELE. He is always at the cemetery. He says it's quiet there."
 			before mina trial: "You have got them all. Put them down there. Don't BREATHE."
 			then: "I'm painting you. For three days. You're the green bit in the corner. No, that's a bush. You're the bush."
+		person MINA mina#painter @9,6, faces up, here if alola champion and not third call or alola champion and fourth call
+			"I'm painting you. For three days. You're the green bit in the corner. No, that's a bush. You're the bush."
 		scene The pink petal   once, talk to MINA#studio, if light back and not mina petal
 			MINA "Hm? ...You are standing in the blue."
 			MINA "Doesn't matter. I like your footprint better than my sky."

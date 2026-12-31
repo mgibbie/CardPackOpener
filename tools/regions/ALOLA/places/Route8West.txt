@@ -45,7 +45,7 @@ place Route 8 West   kind route, ground LAYOUT_ALOLA_ROUTE8_WEST, section Route 
 		"A little grey one lives in the hole over there. He sees you, and he is gone. He sees ME, and he is gone. I have never seen his back without his front." "Whoever comes over the water can stand in front of his hole."
 	person WIMPOD WIMPOD#shy @wimpod, faces right, here if day and not wimpod cornered
 		cry WIMPOD ; "He has already gone. He is only still here out of politeness."
-	standing WIMPOD#den @wimpod-den, here if day and lana trial and not wimpod cornered
+	standing WIMPOD#den @5,36, here if day and lana trial and not wimpod cornered
 		"You are standing in front of his hole. He comes running, he sees you, and there is nowhere left to run."
 		cry WIMPOD
 		fight
@@ -126,7 +126,7 @@ place Route 8 West   kind route, ground LAYOUT_ALOLA_ROUTE8_WEST, section Route 
 			give Ultra Ball 10 "ANABEL counts ten more balls into your hand."
 			ANABEL "After that on ULA'ULA. ROUTE 13, the motel at the edge of the desert. ACEROLA's uncle knows the way, he says he does not."
 			set third call
-		person sinnoh_maid#two @6,5, faces left, from xurkitree caught up
+		person sinnoh_maid#two @1,6, faces right, from xurkitree caught up
 			"The gentleman in the coat has left a tip and a note. On the note stands: THIS NOTE DOES NOT EXIST." "The tip does."
 
 	room Motel Room 3   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM

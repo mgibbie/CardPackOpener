@@ -11,18 +11,18 @@ place Big Wave Beach   kind sea, ground LAYOUT_ALOLA_BIG_WAVE_BEACH
 		before mantine open: "Then up you get! Knees soft, mouth shut. The sea is salty." ; set mantine open
 		if ulaula beach and poni beach:
 			choose "Where does the wave go today?" Heahea Beach, Ula'ula Beach, Poni Beach
-				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@landing
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@20,16
 				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
 				Poni Beach: cry MANTINE ; black ; warp to Poni Beach@landing
 				leave: "The wave comes round again. They always do."
 		if ulaula beach:
 			choose "Where does the wave go today?" Heahea Beach, Ula'ula Beach
-				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@landing
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@20,16
 				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
 				leave: "The wave comes round again. They always do."
 		then:
 			ask "Over to HEAHEA BEACH, on the big one?"
-				yes: cry MANTINE ; black ; warp to Heahea Beach@landing
+				yes: cry MANTINE ; black ; warp to Heahea Beach@20,16
 				no: "The wave comes round again. They always do."
 	person MANTINE MANTINE @mantine, faces left
 		before beach grunt gone: cry MANTINE ; "It would like to be somewhere else."
@@ -60,7 +60,6 @@ place Big Wave Beach   kind sea, ground LAYOUT_ALOLA_BIG_WAVE_BEACH
 	item Hyper Potion @17,2
 	item Big Pearl @7,38
 	hidden Pearl @25,15
-	wild grass: WINGULL 22, FURFROU 20, MIME_JR 15, ABRA 15, MEOWTH_ALOLA 10, MAGNEMITE 10, GRIMER_ALOLA 8, SNUGGLOW 8, YUNGOOS 4, RATTATA_ALOLA 4, PICHU 2, MR_MIME 2, HAPPINY 2, PIKACHU 1
 	wild water: TENTACOOL 40, MANTYKE 20, FINNEON 20, WINGULL 20, FLOATOY 8, REMORAID 2
 	wild rods: FLOATOY 8
 
@@ -69,7 +68,7 @@ place Big Wave Beach   kind sea, ground LAYOUT_ALOLA_BIG_WAVE_BEACH
 			sells Berry Juice, Full Heal, Max Potion, HP Up, Protein, Iron, Calcium, Zinc, Carbos, Ether, Max Revive, PP Up 10000
 		person swim-f#shop @6,5, faces left
 			"Everything here used to cost points. For tricks on the waves." "Then somebody did ONE trick and bought the shop empty. Now it is money."
-		read @7,2 "A board, bitten through in the middle." "Under it, very proud: SHARPEDO, 1 : KIMO, 0."
+		read @7,3 "A board, bitten through in the middle." "Under it, very proud: SHARPEDO, 1 : KIMO, 0."
 
 	room Tutor's Hut   ground LAYOUT_ALOLA_BIG_WAVE_BEACH_TUTORS_HUT
 		person KOA old_man_1#tutor @4,3, faces down

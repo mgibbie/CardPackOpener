@@ -57,7 +57,13 @@ place Berry Fields   kind route, ground LAYOUT_ALOLA_BERRY_FIELDS
 			ran: "It has dragged three berries off, sideways."
 		set pile crab out
 		CRABRAWLER vanishes
-	wild grass: CRABRAWLER 40, BERRYUM 20, DELIBIRD 15, PIKIPEK 15, CUTIEFLY 10
+
+	scene The smallest bush   every time, step on @33,14
+		"The smallest bush in the row is not on KAWIKA's list. It has eyes."
+		battle wild BERRYUM
+			gone: "The gap in the row stays empty for a moment."
+			ran: "It stands in the row again, and is a bush."
+		you walk down 1
 
 	room Farmhouse   ground LAYOUT_ALOLA_ROOM_TIMBER_HOUSE
 		person woman_2#farm @7,6, faces left

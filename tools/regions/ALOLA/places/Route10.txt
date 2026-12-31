@@ -24,7 +24,7 @@ place Route 10   kind route, ground LAYOUT_ALOLA_ROUTE10
 		"It's STUCK, yo! Pull!"
 	person SKULL SISTER skull-f#sign @grunt-2, faces up, here if garden talk and not bus stop saved
 		"I AM pulling! You are pulling the other WAY!"
-	scene The sign   once, step on @13,12..@13,15, if garden talk and not bus stop saved
+	scene The sign   once, step on @13,8..@13,15, if garden talk and not bus stop saved
 		SKULL GRUNT "A SIGN, yo! For the boss's room! It says BUS STOP! Where the boss is, there the bus STOPS!"
 		SKULL SISTER "That is actually quite good."
 		SKULL GRUNT "Isn't it? What do YOU want? Hands off, we saw it first!"
@@ -49,7 +49,7 @@ place Route 10   kind route, ground LAYOUT_ALOLA_ROUTE10
 		light
 	person BUS DRIVER sinnoh_worker#bus @bus-stop, faces down, from bus stop saved
 		ask "Up to MOUNT HOKULANI? Fifty-one curves. I count them out loud."
-			yes: "One..." ; black ; wait 1 ; warp to Mount Hokulani Top@bus-stop
+			yes: "One..." ; black ; wait 1 ; warp to Mount Hokulani Top@9,13
 			no: "It is nice on foot, too. For the first two curves."
 	# ---- eight STUFFUL
 	person STUFFUL LADY old_woman#stufful @old-lady, faces down

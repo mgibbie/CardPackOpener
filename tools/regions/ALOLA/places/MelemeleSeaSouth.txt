@@ -24,7 +24,6 @@ place Melemele Sea South   kind sea, ground LAYOUT_ALOLA_MELEMELE_SEA_SOUTH, sec
 	item TM Rock Slide @11,13
 	item Big Pearl @71,19
 	item Super Repel @26,19
-	opens @12,20 when sharpedo lent, shut like @11,20
-	opens @13,20 when sharpedo lent, shut like @14,20
+	opens @12,20..@13,20 when sharpedo lent, shut like @11,20
 	wild water: TENTACOOL 40, MANTYKE 20, FINNEON 20, WINGULL 20, TUBJAW 8, REMORAID 2
 	wild rods: LUVDISC 25, WISHIWASHI 25, MAGIKARP 25, REMORAID 15, FINJOY 8, CLAMPERL 5, CORSOLA 5, GYARADOS 2, OCTILLERY 2, MAREANIE 2, GOREBYSS 1, HUNTAIL 1

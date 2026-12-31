@@ -4,7 +4,7 @@ place Ruins of Abundance   kind cave, ground LAYOUT_ALOLA_RUINS_OF_ABUNDANCE
 	stairs @inner-door <-> Inner@mat
 
 	read @5,11 "A face is carved into the floor. It has horns, and its eyes are shut. A red line runs out of its nose, right across the room."
-	read @3,2 "On the wall: a man who gives another man a sheaf of corn. Behind them stands somebody large with a bell. HE has given it to BOTH."
+	read @3,3 "On the wall: a man who gives another man a sheaf of corn. Behind them stands somebody large with a bell. HE has given it to BOTH."
 	read @4,5 "The table of gifts. Three ears of corn, a nut, and a receipt from a supermarket. Somebody has a sense of humour."
 	person belt#hall @9,13, faces up, until alola champion
 		"I wanted to move the heavy stones. I had trained for it for a year. The stones had been training for LONGER."

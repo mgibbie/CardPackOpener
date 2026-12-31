@@ -124,8 +124,8 @@ place Hokulani Observatory   kind building, ground LAYOUT_ALOLA_HOKULANI_OBSERVA
 			beaten "Overheated! OVERHEATED!"
 			won: set sophocles petal ; "The YELLOW PETAL! It is a bit cold. It smells a bit of waffle." ; "The purple one is with ACEROLA, in the AETHER HOUSE on ROUTE 15. She never remembers where she has put things. Ask the cats."
 			talk "The purple one is with ACEROLA, in the AETHER HOUSE on ROUTE 15. Ask the cats."
-		read @7,5 "THE MACHINE. Five machines in one. One can still read on it: MAKES FOUR WAFFLES."
-		read @1,9 "A screen with a game on it. SOPHOCLES has the first nine places. In tenth place: MUM."
+		read @7,6 "THE MACHINE. Five machines in one. One can still read on it: MAKES FOUR WAFFLES."
+		read @9,11 "A screen with a game on it. SOPHOCLES has the first nine places. In tenth place: MUM."
 
 	room Yard   ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY_YARD, music sinnoh_MUS_DPP_LAB
 		sign @yard-sign "THE YARD." "PLEASE SHUT THE DOOR. (MOLAYNE!)"

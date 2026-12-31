@@ -81,7 +81,7 @@ place Malie Garden   kind route, ground LAYOUT_ALOLA_MALIE_GARDEN
 		"This stillness here, yeah? One could HOWL. Come, stand next to me."
 	person HAU hau#garden @24,19, faces left, here if malie reached and not garden talk
 		"They told me to be quiet. I have been quiet for FOUR MINUTES."
-	scene A house on the ice   once, step on @22,20..@26,20, if malie reached and not garden talk
+	scene A house on the ice   once, step on @19,20..@26,20, if malie reached and not garden talk
 		KUKUI "There you are! Both of you! Sit down. No, the bench is art. Remain standing."
 		KUKUI "You have been through KANTO, {player}. Further, even. Four up there, one on top, everybody knows it. A LEAGUE. We have never had one."
 		KUKUI "The islands have kahunas, and captains, and trials, and it is GOOD, yeah. But at the end of the road there was never a door one could knock at."
@@ -107,7 +107,7 @@ place Malie Garden   kind route, ground LAYOUT_ALOLA_MALIE_GARDEN
 		"The garden is SHUT, yo! For repairs! We are repairing the BOSS's mood!"
 	person SKULL SISTER skull-f#row-east @skull-east-1, faces right, until guzma lost, here if sophocles trial
 		"Shh! The boss is telling somebody off! That's the best bit!"
-	scene Two old friends   once, step on @22,20..@26,20, if garden talk and sophocles trial and not guzma lost
+	scene Two old friends   once, step on @19,20..@26,20, if garden talk and sophocles trial and not guzma lost
 		GUZMA "A LEAGUE! Ha! You, KUKUI? The man with NO SHIRT? And who shall sit up there? The kahunas' little darlings?"
 		KUKUI "Whoever is good enough. You too, GUZMA. I would have kept a chair for you."
 		GUZMA "I don't want a CHAIR! They never made me captain! I had the strongest bugs on the islands! And HALA looked at me and shook his HEAD!"

@@ -58,4 +58,9 @@ place Poni Coast   kind sea, ground LAYOUT_ALOLA_PONI_COAST
 	hidden Max Revive @7,12
 	rock @46,13
 	rock @46,14
-	wild grass: DUGTRIO_ALOLA 25, TERLARD 8
+	scene Something under the sand   every time, step on @14,13
+		"The sand under your shoes gives way a little. Then it pushes back."
+		battle wild TERLARD
+			gone: "The sand lies flat, as if somebody had stroked it smooth."
+			ran: "It digs itself in. Only the wind knows where."
+		you walk down 1

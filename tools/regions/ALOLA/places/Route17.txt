@@ -91,5 +91,4 @@ place Route 17   kind route, ground LAYOUT_ALOLA_ROUTE17
 			cry MEOWTH_ALOLA ; "It says something long and detailed. It is about food."
 		person MEOWTH MEOWTH_ALOLA#h @meowth-1, faces down
 			cry MEOWTH_ALOLA ; "This is the brown one. It sits in front in the car."
-		read @0,2 "The television is showing the rain. Only the rain. It might be the window."
 		read @7,4 "A desk. The newest paper on it is nine years old, and has a cup on it. The cup is from this morning."

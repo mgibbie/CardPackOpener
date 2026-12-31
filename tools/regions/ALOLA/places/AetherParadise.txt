@@ -66,7 +66,7 @@ place Aether Paradise   kind building
 			before paradise visited: "This one here goes to MALIE. As soon as I am told to. I am always told to LATER."
 			before lusamine lost: "MALIE, HEAHEA, HAU'OLI, and back. Everything in between is water."
 			then: "The night the sky opened I was out there. I saw a thing like a tree walk over the water. I said good evening."
-		shut @choke-aether1, back up, until paradise visited by SAILOR "Not yet, please. The PRESIDENT has not received you."
+		shut @choke-aether1, back down, until paradise visited by SAILOR "Not yet, please. The PRESIDENT has not received you."
 		scene Arrival   once, step on @35,18, @37,18, @36,19, if faba asked and not hall greeted
 			FABA appears at @33,18
 			HAU appears at @35,20

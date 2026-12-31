@@ -98,7 +98,7 @@ place Route 2   kind route, ground LAYOUT_ALOLA_ROUTE2
 		person tourist#room @2,4, faces right
 			before looker called: "The bed is hard, the towel is thin, and through the window one sees the whole sea." "Five stars."
 			then: "Somebody next door talks all night about HOLES IN THE SKY." "I have asked for a room further away."
-		read @6,2 "A picture of a WAILORD. The frame is too small." "It goes on behind the wall, one supposes."
+		read @6,4 "A picture of a WAILORD. The frame is too small." "It goes on behind the wall, one supposes."
 
 	room Motel Room 2   ground LAYOUT_ALOLA_ROUTE2_MOTEL_ROOM2
 		person gentleman#balls @ball-seller, faces down

@@ -3,14 +3,14 @@ place Mount Hokulani Top   kind town, ground LAYOUT_ALOLA_MOUNT_HOKULANI_TOP, se
 	south -> Mount Hokulani, offset -6
 	door @observatory-door -> Hokulani Observatory@mat   closed until hokulani open by MOLAYNE "One moment! First the speech!"
 
-	fly @bus-stop
+	fly @9,13
 	sign @bus-sign "BUS STOP." "LAST BUS: WHEN THE DRIVER HAS FINISHED HIS SOUP."
 	sign @summit-sign "THE TOP." "HIGHER ONLY WITH WINGS."
 	sign @observatory-sign "HOKULANI OBSERVATORY." "PLEASE SWITCH OFF YOUR LAMP. AND YOUR CHARJABUG."
 	use photo-spot(@photo-spot, NOTHING BUT SKY.)
 	person BUS DRIVER sinnoh_worker#top @bus-stop, faces right
 		ask "Fifty-one. All of them. Down again?"
-			yes: "Fifty-one..." ; black ; wait 1 ; warp to Route 10@bus-stop
+			yes: "Fifty-one..." ; black ; wait 1 ; warp to Route 10@9,14
 			no: "I have still got half a soup."
 	person hiker#top @10,14, faces right
 		"I walked. The bus passed me three times. The driver is called BENNY. We wave to each other now. We are practically related."

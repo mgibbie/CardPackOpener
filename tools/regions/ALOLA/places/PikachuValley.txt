@@ -41,8 +41,8 @@ place Pikachu Valley   kind route, ground LAYOUT_ALOLA_PIKACHU_VALLEY
 			cry PIKACHU ; "It is lying in the best bed."
 		person PIKACHU PIKACHU#two @pikachu-2, faces down
 			cry PIKACHU ; "It is guarding the biscuits. There are no more biscuits."
-		person woman_3#camper @3,5, faces up
+		person woman_3#camper @4,2, faces down
 			"The whole camper runs on PIKACHU. The light, the oven, the radio." "When they sleep we eat cold."
-		person fan-f#camper @7,5, faces left
+		person fan-f#camper @8,2, faces left
 			"I came for a photograph. That was in spring."
 		read @tail "The end of the camper: a tail, painted, in a zigzag." "It is warm."

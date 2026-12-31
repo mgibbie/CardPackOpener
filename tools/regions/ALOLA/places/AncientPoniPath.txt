@@ -78,7 +78,7 @@ place Ancient Poni Path   kind route, ground LAYOUT_ALOLA_ANCIENT_PONI_PATH
 			no: "Of course. One should think about such a thing. That's exactly what we did not do, back then."
 	person HAU hau#after-null @hau, faces up, from null taken
 		"One day I am going to walk this road right to the end. Up to the BATTLE TREE. I have already packed. It is only food. But it is PACKED."
-	item TM Scald @57,26
+	item TM Scald @52,26
 	item Dire Hit @26,33
 	item Shiny Stone @49,14
 	item Max Revive @10,32

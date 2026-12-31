@@ -57,7 +57,7 @@ place Diglett's Tunnel   kind cave, ground LAYOUT_ALOLA_DIGLETTS_TUNNEL
 			"This is OUR tunnel. Since ten minutes ago."
 		person HAU hau#tunnel @hau, faces up, here if burnet heard and not tunnel grunts gone
 			"{player}! Come over here! They are pulling DIGLETT out of the ground, by the HAIR!"
-		scene Hair pulling   once, step on @33,16..@34,16, if burnet heard and not tunnel grunts gone
+		scene Hair pulling   once, step on @27,16..@38,16, if burnet heard and not tunnel grunts gone
 			HAU "{player}! Good that you are here! Those two pull at the DIGLETT, by the HAIR! That is so MEAN!"
 			TALL GRUNT "Golden hair! It brings money, yo! Who cares if they squeak?"
 			HAU "I care! And {player} cares! And PELE cares, and she is a VOLCANO!"

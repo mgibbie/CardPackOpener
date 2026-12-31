@@ -168,5 +168,10 @@ place Hano Beach   kind sea, ground LAYOUT_ALOLA_HANO_BEACH
 	hidden Pearl#at-40-35 @40,35
 	hidden Heart Scale#at-60-29 @60,29
 	hidden Soda Pop @35,38
-	wild grass: STARYU 18, SANDYGAST 8, STARMIE 2
 	wild water: TENTACOOL 60, PYUKUMUKU 30, FINNEON 30, WINGULL 10, AQUALISK 8
+	standing SANDYGAST @6,24
+		"A sandcastle with a shovel stuck in it. It has a mouth. It is hoping that you will reach for the shovel."
+		cry SANDYGAST
+		fight
+			gone: "The tide will build another."
+			ran: "It pulls a face like a harmless castle."

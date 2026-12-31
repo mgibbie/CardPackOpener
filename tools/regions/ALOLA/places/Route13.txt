@@ -96,7 +96,7 @@ place Route 13   kind route, ground LAYOUT_ALOLA_ROUTE13
 	room Motel Room 2   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
 		person tourist-m#room @2,4, faces right
 			"I booked SEA VIEW. If I stand on the television I can see it."
-		read @6,2 "A cooler on the wall. It rattles in three-four time."
+		read @6,4 "A cooler on the wall. It rattles in three-four time."
 
 	room Motel Room 3   ground LAYOUT_ALOLA_ROUTE13_MOTEL_ROOM3
 		person THIRSTY MAN hiker#thirst @thirsty-guest, faces up, from thirst helped

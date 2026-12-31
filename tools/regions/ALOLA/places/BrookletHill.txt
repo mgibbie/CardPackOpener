@@ -9,7 +9,7 @@ place Brooklet Hill   kind route, ground LAYOUT_ALOLA_BROOKLET_HILL
 	person LANA lana#hill @lana-waits, faces right, here if lana waits and not lana trial
 		before shoal seen: "Over there on the far shore stands LAPRAS. Go across the bridge and round. LAPRAS will carry you out." "Then look at whatever it is that splashes. It might be a drowned sailor." "...It is not a drowned sailor. Probably."
 		then: "It got away? Down to the next lake? Then go after it. LAPRAS will be there already. She likes you."
-	scene LANA explains   once, step on @35,9..@37,9, if lana waits and not trial of water begun
+	scene LANA explains   once, step on @34,9..@41,9, if lana waits and not trial of water begun
 		LANA !
 		LANA faces you
 		LANA "There you are. This is my trial. Three lakes. In every one of them, something is splashing."

@@ -21,7 +21,6 @@ place Melemele Sea   kind sea, ground LAYOUT_ALOLA_MELEMELE_SEA
 		then: "You rode a SHARPEDO THROUGH the reef? My heart!" "Do it again, I was looking at the other side."
 	item Super Repel @24,34
 	hidden Rare Candy @1,20
-	opens @42,26 when sharpedo lent, shut like @41,26
-	opens @43,26 when sharpedo lent, shut like @44,26
+	opens @42,26..@43,26 when sharpedo lent, shut like @41,26
 	wild water: TENTACOOL 40, MANTYKE 20, FINNEON 20, WINGULL 20, TUBJAW 8, REMORAID 2
 	wild rods: LUVDISC 31, WISHIWASHI 31, MAGIKARP 31, REMORAID 21, CLAMPERL 16, CORSOLA 10, FINJOY 8, GYARADOS 3, OCTILLERY 3, MAREANIE 3, GOREBYSS 2, HUNTAIL 2

@@ -11,7 +11,7 @@ place Verdant Cavern   kind cave, ground LAYOUT_ALOLA_VERDANT_CAVERN
 		before ilima trial: "No picnics during the trial, please. They smell it."
 		before captain joke done: "You are allowed in for your own pleasure now. They hardly bite any more."
 		then: "You were the captain! I had tears in my eyes. One of them was from laughing."
-	scene The trial begins   once, step on @39,27, until trial begun
+	scene The trial begins   once, step on @37,27..@42,27, until trial begun
 		ILIMA "You are here. Good. Stand there. No, a little to the left. Now it is solemn."
 		ILIMA "I am ILIMA, captain of MELEMELE, and this is VERDANT CAVERN. Welcome to your first trial."
 		ILIMA "Somewhere in here are three dens. What lives in them knows that you are coming. Beat all three."
@@ -68,7 +68,7 @@ place Verdant Cavern   kind cave, ground LAYOUT_ALOLA_VERDANT_CAVERN
 			gone: set pheromosa caught up ; "Only the light still stands there."
 			caught: set pheromosa caught up ; "The ball does not stop trembling. It is as if it were running."
 			ran: "She runs once round the cave. You feel the wind of it afterwards."
-	read @30,4 "Claw marks, very old ones, in a row." "Somebody has been measuring how tall he is."
+	read @26,5 "Claw marks, very old ones, in a row." "Somebody has been measuring how tall he is."
 	item X Defend @9,5
 	item Super Potion @23,7
 	item Super Potion#at-42-23 @42,23

@@ -4,7 +4,7 @@ place Thrifty Megamart   kind building, ground LAYOUT_ALOLA_THRIFTY_MEGAMART, se
 	door @back-room-door -> room Back Room   closed until door rattled "A smooth wall. There is a calendar hanging on it."
 
 	use photo-spot(@photo-spot, NOBODY BEHIND YOU. PROBABLY.)
-	read @13,2 "THRIFTY MEGAMART. MORE FOR LESS." "Somebody has crossed out MORE. Somebody else has crossed out LESS."
+	read @13,3 "THRIFTY MEGAMART. MORE FOR LESS." "Somebody has crossed out MORE. Somebody else has crossed out LESS."
 	person ACEROLA acerola#trial @acerola, faces left, until acerola trial
 		before megamart begun: "You came! You came right IN!"
 		before totem seen: "Follow your ears! It rolls, it rattles, it jumps! And at the end there is a door."
@@ -89,7 +89,7 @@ place Thrifty Megamart   kind building, ground LAYOUT_ALOLA_THRIFTY_MEGAMART, se
 	wild floor: SHUPPET 30, HAUNTER 30, GOLBAT 20, KLEFKI 15, VOODOLL 6, BROKENSTEIN 6, MIMIKYU 5, GENGAR 2
 
 	room Back Room   ground LAYOUT_ALOLA_THRIFTY_MEGAMART_BACK_ROOM, music firered_MUS_POKE_TOWER
-		read @6,3 "PIKACHU. PIKACHU. PIKACHU with a hat. All of them are cut out by hand, along the line, very carefully."
+		read @6,4 "PIKACHU. PIKACHU. PIKACHU with a hat. All of them are cut out by hand, along the line, very carefully."
 		read @3,8 "A child's drawing of PIKACHU. The ears are right. The rest has been rubbed out and drawn again so often that there is a hole in the paper."
 		scene The thing under the rag   once, step on @7,8..@8,8, until totem seen
 			you walk to @6,6
