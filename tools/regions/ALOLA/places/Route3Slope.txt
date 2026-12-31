@@ -14,11 +14,11 @@ place Route 3 Slope   kind route, ground LAYOUT_ALOLA_ROUTE3_SLOPE, section Rout
 		before nebby found: "A girl in white asked me if I had seen a small cloud with a face." "I said: on which day?"
 		before MELEMELE STAMP: "They have lit the torches down there! You can smell it as far as here."
 		then: "I climbed up here with one shoe. The other one is with a ROCKRUFF."
-	use guard(LEHUA, guide-f#south, @11,59, down, @11,61..@13,61, up, ilima trial, This barrier goes up after ILIMA's trial. The other end of it is on ROUTE 2.)
+	use guard(LEHUA, guide-f#south, @11,59, down, @11,60..@13,60, down, ilima trial, This barrier goes up after ILIMA's trial. The other end of it is on ROUTE 2.)
 	person LEHUA guide-f#open @10,58, faces right, from ilima trial
 		"Up it went, all by itself! Well. Somebody pulled a rope, a long way off."
 	item Super Potion @13,17
 	item Nest Ball @16,45
 	berry Cheri @18,44
 	berry Cheri @17,44
-	wild grass: SPEAROW 38, MANKEY 30, CUTIEFLY 30, HAWLUCHA 10, CRABRAWLER 8, RUFFLET 4, DELIBIRD 2, YUNGOOS 2, RATTATA_ALOLA 2, VULLABY 1, SALAMENCE 1, BAGON 1
+	wild grass: SPEAROW 38, MANKEY 30, CUTIEFLY 30, HAWLUCHA 10, CRABRAWLER 8, WINGALE 6, WARBLU 6, RUFFLET 4, DELIBIRD 2, YUNGOOS 2, RATTATA_ALOLA 2, VULLABY 1, SALAMENCE 1, BAGON 1

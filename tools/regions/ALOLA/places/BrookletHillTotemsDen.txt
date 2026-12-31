@@ -39,5 +39,5 @@ place Brooklet Hill Totem's Den   kind route, ground LAYOUT_ALOLA_BROOKLET_HILL_
 	read @totem-stand-table
 		before lana trial: "A stone stand, wet all over. In the middle lies something blue."
 		then: "The stand is empty. A little puddle has moved in."
-	wild water: POLIWAG 27, DEWPIDER 13, PSYDUCK 13, SURSKIT 13, FINNEON 13, TENTACOOL 13, WINGULL 7
+	wild water: POLIWAG 27, DEWPIDER 13, PSYDUCK 13, SURSKIT 13, FINNEON 13, TENTACOOL 13, BUBBALO 8, WINGULL 7
 	wild rods: MAGIKARP 66, WISHIWASHI 25, GOLDEEN 20, BASCULIN 18, ALOMOMOLA 10, GYARADOS 3, FEEBAS 2, SEAKING 2

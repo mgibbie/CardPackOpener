@@ -78,4 +78,4 @@ place Memorial Hill   kind route, ground LAYOUT_ALOLA_MEMORIAL_HILL
 	hidden Heal Powder @22,5
 	hidden Dire Hit @23,20
 	hidden Revival Herb @8,24
-	wild grass: GASTLY 50, PHANTUMP 30, ZUBAT 20, NYARN 6, SWABONE 6, GOLBAT 2
+	wild grass: GASTLY 50, PHANTUMP 30, ZUBAT 20, NYARN 6, SWABONE 6, DECIDUEYE 2, GOLBAT 2

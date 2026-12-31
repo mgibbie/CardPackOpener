@@ -94,6 +94,10 @@ place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
 			LILLIE vanishes
 			HAU vanishes
 			light
+		scene Out of the gate   every time, step on @28,41..@30,41
+			"Behind you is the hall, with warm light and somebody who has made tea."
+			black
+			warp to Aether Paradise 1F@22,7
 		mould yard(TAG, WHO, AT, WAY, N, TEAM, MEET, BEATEN, TALK)
 			trainer ROCKET GRUNT WHO#TAG AT, faces WAY, sees N
 				TEAM
@@ -237,17 +241,17 @@ place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
 		opens @9,23..@9,24 when first flowers right, shut like @9,22
 		read @5,19 "You press the button in the floor. The flower on the LEFT lights up. Then the one on the RIGHT." "Now you, says a small voice out of the wall."
 		order @2,19, @8,19
-			done: "Both flowers shine. The red posts sink into the floor." ; sound fanfare badge ; set first flowers right
+			done: set first flowers right ; sound fanfare badge ; "Both flowers shine. The red posts sink into the floor."
 			wrong: "Everything goes dark. Somewhere someone goes: tut, tut."
 		opens @26,23..@26,24 when second flowers right, shut like @26,22
 		read @21,21 "You press the button. The flower at the TOP lights up. Then the one on the RIGHT. Then the one on the LEFT."
 		order @21,18, @25,20, @17,21
-			done: "All three shine. The red posts sink into the floor." ; sound fanfare badge ; set second flowers right
+			done: set second flowers right ; sound fanfare badge ; "All three shine. The red posts sink into the floor."
 			wrong: "Everything goes dark. The one at the top was the first, you think. Probably."
 		opens @43,23..@43,24 when third flowers right, shut like @43,22
 		read @38,20 "You press the button. The flower at the BOTTOM lights up. Then the one on the LEFT. Then the one at the TOP. Then the one on the RIGHT."
 		order @38,23, @34,20, @38,18, @42,20
-			done: "All four shine. The red posts sink into the floor." ; sound fanfare badge ; set third flowers right
+			done: set third flowers right ; sound fanfare badge ; "All four shine. The red posts sink into the floor."
 			wrong: "Everything goes dark. From the corner someone is grinning at you."
 		person ROCKET GRUNT rainbow-m#muddler @40,21, faces left
 			before third flowers right: "Three! Seven! Yesterday! Left, no, the other left! Banana! ...I'm not fighting. I'm only here to MUDDLE people."
@@ -255,7 +259,7 @@ place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
 		opens @35,10..@35,11 when fourth flowers right, shut like @35,9
 		read @39,8 "You press the button. TOP. Then bottom LEFT. Then the far RIGHT. Then the far LEFT. Then bottom RIGHT. And then it is dark, and very quiet."
 		order @39,5, @37,10, @43,6, @35,6, @41,10
-			done: "All five shine. The whole floor hums a chord. The red posts sink." ; sound fanfare badge ; set fourth flowers right
+			done: set fourth flowers right ; sound fanfare badge ; "All five shine. The whole floor hums a chord. The red posts sink."
 			wrong: "Everything goes dark. TOP, bottom LEFT, far RIGHT, far LEFT, bottom RIGHT, you say under your breath."
 		use wing(right-one, rainbow-m, @22,23, right, 3, "GOLBAT", "I've been standing on this flower for a month. It's NEVER lit up for me.", "It lit up! For YOU!", "I think it likes you better. I've even watered it.")
 		use wing(right-two, rainbow-f, @42,8, right, 2, "MUK", "FIVE flowers! I can only count as far as four! That's where I get angry!", "That was one too many.", "The fifth one I just call: AND THE OTHER ONE.")

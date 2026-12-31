@@ -81,6 +81,10 @@ place Aether Paradise   kind building
 			FABA vanishes
 			HAU vanishes
 			light
+		person BOATMAN sailor#hano @38,19, faces left, here if faba asked and not paradise visited
+			ask "The motor is still running. It always is. Shall I take you back to HANO? You may come again. FABA only counts the ARRIVALS."
+				yes: "Then mind the gap. It hums, too." ; black ; wait 1 ; warp to Hano Grand Resort@30,31
+				no: "They will tell you not to touch anything. I once touched something. It was only a door."
 		person aether-m#crates @18,11, faces left
 			before goods lift: "These crates contain blankets, beans and bandages." "And these there I am not allowed to say. I do not know it either."
 			before lusamine lost: "Something is up at the back. There is a banging behind the shutter. I count crates. I am counting the same ones over and over."
@@ -327,7 +331,7 @@ place Aether Paradise   kind building
 		scene To the castle   every time, step on @21,4..@22,4, if coat taken off and not giovanni lost
 			"Through the glass you see towers where yesterday there was a garden."
 			black
-			warp to Rocket's Castle Court@south-gate
+			warp to Rocket's Castle Court@29,39
 
 		scene The house is back   once, on enter, if giovanni lost and coat taken off and lusamine lost and paradise visited and goods lift and north door and squad home
 			black
@@ -364,6 +368,8 @@ place Aether Paradise   kind building
 			"That KOMALA has been asleep on my foot since I came. I can't feel it any more. I am so HAPPY."
 		scene The white lady   once, step on @22,20..@26,20, if hall greeted and not paradise visited
 			you walk to @24,20
+			WICKE walks to @22,18
+			HAU walks to @26,19
 			LUSAMINE "You must be {player}. The CHAMPION. Come closer. I like to look at people."
 			LUSAMINE "I am LUSAMINE. All this here is mine. No. All this here is SAFE. That is a finer word."
 			WICKE "Two hundred and eleven at present, Madam PRESIDENT."

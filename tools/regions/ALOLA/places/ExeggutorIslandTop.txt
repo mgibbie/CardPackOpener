@@ -17,4 +17,4 @@ place Exeggutor Island Top   kind sea, ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND_TOP,
 	person EXEGGUTOR EXEGGUTOR_ALOLA#lift @9,19, faces right, from mina trial
 		cry EXEGGUTOR_ALOLA ; "It bends down to you, and its middle head winks. If you go south it will set you down again."
 	read @stand "A second stand, higher than the one below. Nothing lies on it. Somebody has put a carrot there."
-	wild grass: TROPIUS 20, EXEGGCUTE 20, PELIPPER 20, EXEGGUTOR_ALOLA 20, GASTRODON 10, PINSIR 10
+	wild grass: TROPIUS 20, EXEGGCUTE 20, PELIPPER 20, EXEGGUTOR_ALOLA 20, GASTRODON 10, PINSIR 10, COCARAN 6, TROPIFOX 6

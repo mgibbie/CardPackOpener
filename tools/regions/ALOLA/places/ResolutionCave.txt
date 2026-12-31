@@ -26,7 +26,7 @@ place Resolution Cave   kind cave, ground LAYOUT_ALOLA_RESOLUTION_CAVE
 	hidden HP Up#at-25-7 @25,7
 	rock @27,18
 	rock @28,18
-	wild floor: DRUDDIGON 25, GOLBAT 30, CARBINK 25, NOIBAT 12, GABITE 8
+	wild floor: DRUDDIGON 25, GOLBAT 30, CARBINK 25, NOIBAT 12, GABITE 8, BAREWL 7, DRAMSAMA 7
 
 	room B1F   ground LAYOUT_ALOLA_RESOLUTION_CAVE_B1F
 		door @ramp -> room Den@ramp
@@ -36,7 +36,7 @@ place Resolution Cave   kind cave, ground LAYOUT_ALOLA_RESOLUTION_CAVE
 		item Life Orb @42,18
 		item Black Sludge @36,15
 		hidden Nugget @42,6
-		wild floor: DRUDDIGON 28, GOLBAT 30, CARBINK 22, NOIBAT 12, GABITE 8
+		wild floor: DRUDDIGON 28, GOLBAT 30, CARBINK 22, NOIBAT 12, GABITE 8, BAREWL 7, DRAMSAMA 7
 
 	room Den   ground LAYOUT_ALOLA_RESOLUTION_CAVE_DEN
 		person LOOKER looker#den @looker, faces up, here if celesteela caught up and not hunt closed
@@ -72,4 +72,4 @@ place Resolution Cave   kind cave, ground LAYOUT_ALOLA_RESOLUTION_CAVE
 			LOOKER vanishes
 			ANABEL vanishes
 			light
-		wild floor: DRUDDIGON 30, GOLBAT 30, CARBINK 20, NOIBAT 10, GABITE 10
+		wild floor: DRUDDIGON 30, GOLBAT 30, CARBINK 20, NOIBAT 10, GABITE 10, BAREWL 7, DRAMSAMA 7

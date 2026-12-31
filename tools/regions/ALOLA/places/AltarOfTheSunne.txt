@@ -31,8 +31,9 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 			black
 			SOLGALEO vanishes
 			set sun beast
+			set flutes played
 			light
-		if night:
+		else:
 			LUNALA appears at @12,14
 			light
 			cry LUNALA
@@ -40,11 +41,11 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 			black
 			LUNALA vanishes
 			set moon beast
+			set flutes played
 			light
 		LILLIE "...You have got so BIG."
 		LILLIE "It said PEW! {player}, did you hear? Quite deep! But it was a PEW!"
 		LILLIE "Come. Up there, to the two beasts of stone. The sky is quite thin there. I can feel it on my EARS."
-		set flutes played
 		black
 		LILLIE vanishes
 		light
@@ -135,6 +136,10 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 					Silence: black ; shake ; warp to Ultra Crater@landing
 					leave: you walk to @12,10 ; end
 			Coloured holes:
+				if not alola champion:
+					"The coloured ones are only shimmering. They are still thin as the skin on warm milk. They want a rest first."
+					you walk to @12,10
+					end
 				choose "Which colour?" Blue, Red, Green, Yellow
 					Blue: black ; shake ; warp to Ultra Space Water Wilds@landing
 					Red: black ; shake ; warp to Ultra Space Cliff Wilds@landing
@@ -159,7 +164,7 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 		light
 	item Ultra Ball @2,24
 	read @flute-stand-sun "A stand of white stone. The hollow in it is as long as a flute. On the rim somebody has carved a small sun with a face. It is grinning."
-	person STARLIGHT ITEM_BALL#moon @flute-stand-moon, here if sky black and nebby caught and night
+	person STARLIGHT ITEM_BALL#moon @flute-stand-moon, here if sky black and nebby caught and alola champion and night
 		ask "In the hollow of the moon's stand there is water, though it has not rained. In the water stands another altar, upside down. Touch it?"
 			yes: "The water is not wet." ; black ; shake ; warp to Mirrored Altar@landing
 			no: "The other altar waits. The other you has shaken its head, too. A moment LATER."

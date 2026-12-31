@@ -61,7 +61,7 @@ place Exeggutor Island   kind sea, ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND
 	hidden Heart Scale @12,28
 	rock @8,26
 	rock @9,26
-	wild grass: TROPIUS 20, EXEGGCUTE 20, PELIPPER 20, EXEGGUTOR_ALOLA 20, GASTRODON 10, PINSIR 10, COCARAN 6, TROPIFOX 6
+	wild grass: TROPIUS 20, EXEGGCUTE 20, PELIPPER 20, EXEGGUTOR_ALOLA 20, GASTRODON 10, PINSIR 10, COCARAN 6, TROPIFOX 6, TSAREENA 2
 
 	room Rain Cave   ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND_RAIN_CAVE
 		person LILLIE lillie#rain @lillies-seat, faces left, here if flute road free and not rain waited out
@@ -82,4 +82,4 @@ place Exeggutor Island   kind sea, ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND
 			LILLIE vanishes
 			light
 		hidden Big Pearl @12,4
-		wild grass: TROPIUS 20, EXEGGCUTE 20, PELIPPER 20, EXEGGUTOR_ALOLA 20, GASTRODON 10, PINSIR 10, COCARAN 6, TROPIFOX 6
+		wild grass: TROPIUS 20, EXEGGCUTE 20, PELIPPER 20, EXEGGUTOR_ALOLA 20, GASTRODON 10, PINSIR 10, COCARAN 6, TROPIFOX 6, TSAREENA 2

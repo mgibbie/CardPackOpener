@@ -30,7 +30,7 @@ place Wela Volcano Park   kind route, ground LAYOUT_ALOLA_WELA_VOLCANO_PARK
 	item Burn Heal @2,34
 	rock @42,19
 	rock @43,19
-	wild grass: FLETCHLING 30, SALANDIT 30, CUBONE 24, MAGBY 15, SOLOTL 6, SMORE 6, FLETCHINDER 2, SALAZZLE 2, MAGMAR 2, HAPPINY 2, KANGASKHAN 1
+	wild grass: FLETCHLING 30, SALANDIT 30, CUBONE 24, MAGBY 15, SOLOTL 6, SMORE 6, TORRACAT 2, FLETCHINDER 2, SALAZZLE 2, MAGMAR 2, HAPPINY 2, KANGASKHAN 1
 
 	room Cave   ground LAYOUT_ALOLA_WELA_VOLCANO_PARK_CAVE
 		door @upper-mouth -> room Upper Slope@cave-mouth
@@ -54,7 +54,7 @@ place Wela Volcano Park   kind route, ground LAYOUT_ALOLA_WELA_VOLCANO_PARK
 		item Charcoal @8,19
 		item TM Rock Tomb @42,19
 		item Burn Heal#at-12-34 @12,34
-		wild grass: FLETCHLING 30, SALANDIT 30, CUBONE 24, MAGBY 15, SOLOTL 6, SMORE 6, FLETCHINDER 2, SALAZZLE 2, MAGMAR 2, HAPPINY 2, KANGASKHAN 1
+		wild grass: FLETCHLING 30, SALANDIT 30, CUBONE 24, MAGBY 15, SOLOTL 6, SMORE 6, TORRACAT 2, FLETCHINDER 2, SALAZZLE 2, MAGMAR 2, HAPPINY 2, KANGASKHAN 1
 
 	room Totem's Den   ground LAYOUT_ALOLA_WELA_VOLCANO_PARK_TOTEMS_DEN
 		person KIAWE kiawe#stage @11,7, faces down, here if royal fought and not mallow petal

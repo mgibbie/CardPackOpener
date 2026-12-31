@@ -49,9 +49,9 @@ place Hau'oli City Shopping District   kind city, ground LAYOUT_ALOLA_HAUOLI_CIT
 		you face down
 		HALA "He goes where he likes, and he likes to be missed. That is all it is."
 		HALA walks to @37,12
+		HALA "Come on, old boy. The road was here first."
 		HALA walks to @36,7
 		HALA faces left
-		HALA "Come on, old boy. The road was here first."
 		cry TAUROS
 		black
 		wait 1
