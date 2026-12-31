@@ -1,0 +1,98 @@
+{
+ "name": "HisuiPracticeField",
+ "about": "PRACTICE FIELD: a hollow between grey hills outside the seaside gate; straw targets on poles round a clear pool, one of them on an islet in the middle; bushes on the slope, a pool and a heap of boulders for three small POKéMON to hide in",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiShore"],
+ "shelves": [
+  [[3, 0], [3, 8], [5, 8], [5, 11], [12, 11], [12, 9], [15, 9], [15, 6], [17, 6], [17, 3], [18, 3], [18, 0]],
+  [[3, 0], [3, 7], [5, 7], [5, 10], [12, 10], [12, 8], [15, 8], [15, 5], [17, 5], [17, 2], [18, 2], [18, 0]],
+  [[6, 0], [6, 3], [8, 3], [8, 5], [13, 5], [13, 0]],
+  [[6, 0], [6, 2], [8, 2], [8, 4], [13, 4], [13, 0]],
+  [[23, 0], [23, 3], [25, 3], [25, 7], [27, 7], [27, 13], [26, 13], [26, 18], [25, 18], [25, 21], [22, 21], [22, 24], [17, 24], [17, 26], [10, 26], [10, 24], [5, 24], [5, 22], [2, 22], [2, 29], [29, 29], [29, 0]],
+  [[23, 0], [23, 2], [25, 2], [25, 6], [27, 6], [27, 13], [26, 13], [26, 18], [25, 18], [25, 21], [22, 21], [22, 24], [17, 24], [17, 26], [10, 26], [10, 24], [5, 24], [5, 22], [2, 22], [2, 29], [29, 29], [29, 0]]
+ ],
+ "stamps": [
+  {"what": "straw target", "x": 15, "y": 18},
+  {"what": "bush", "x": 16, "y": 18},
+  {"what": "small boulder", "x": 16, "y": 19},
+  {"what": "straw man", "x": 9, "y": 22},
+  {"what": "straw target", "x": 12, "y": 24},
+  {"what": "straw target", "x": 15, "y": 24},
+  {"what": "straw man", "x": 20, "y": 21},
+  {"what": "straw target", "x": 9, "y": 15},
+  {"what": "straw target", "x": 18, "y": 22},
+  {"what": "straw target", "x": 21, "y": 15},
+  {"what": "straw target", "x": 19, "y": 25},
+  {"what": "great bush", "x": 6, "y": 6},
+  {"what": "great bush", "x": 9, "y": 6},
+  {"what": "bush", "x": 14, "y": 7},
+  {"what": "bush", "x": 10, "y": 9},
+  {"what": "great boulder", "x": 24, "y": 9},
+  {"what": "boulder", "x": 22, "y": 12},
+  {"what": "small boulder", "x": 23, "y": 8},
+  {"what": "pebbles", "x": 26, "y": 12},
+  {"what": "lamp", "x": 23, "y": 4},
+  {"what": "sign", "x": 17, "y": 8},
+  {"what": "crate", "x": 13, "y": 10},
+  {"what": "sacks", "x": 13, "y": 11},
+  {"what": "barrel", "x": 14, "y": 10},
+  {"what": "dune", "x": 2, "y": 13},
+  {"what": "dune", "x": 3, "y": 17},
+  {"what": "boulder", "x": 0, "y": 20},
+  {"what": "bush", "x": 1, "y": 22},
+  {"what": "lily pads", "x": 13, "y": 21},
+  {"what": "lily pads", "x": 19, "y": 18},
+  {"what": "reeds", "x": 10, "y": 20},
+  {"what": "reeds", "x": 11, "y": 20}
+ ],
+ "signs": [
+  {"x": 17, "y": 8, "name": "field-board"}
+ ],
+ "people": [
+  {"x": 14, "y": 13, "who": "HIKER", "faces": "down"}
+ ],
+ "items": [
+  {"x": 21, "y": 20, "item": "POKE_BALL"}
+ ],
+ "hidden": [
+  {"x": 16, "y": 25, "item": "POKE_BALL"},
+  {"x": 14, "y": 6, "item": "ORAN_BERRY"}
+ ],
+ "marks": {"targets": [13, 14], "taggart": [14, 13], "pool": [10, 18], "rocks": [24, 8], "bushes": [11, 7], "laventon": [17, 11], "bidoof": [22, 18], "starly": [6, 20]},
+ "exits": [
+  {"side": "up", "from": 19, "to": 22},
+  {"side": "left", "from": 12, "to": 19}
+ ],
+ "plan": [
+  "...................dddd.......",
+  "....TT..TT.TT..TT..dddd..TT.TT",
+  ".TT.TT..TT.TT..TT..dddd..TT.TT",
+  ".TT.TT........TT...dddd....TT.",
+  "TT..TT........TT..dddd.....TT.",
+  "TT................dddd......TT",
+  ".TT...............ddddd.....TT",
+  ".TT................dddd.....TT",
+  "TT.....f...........ddddf....TT",
+  "TT...............fddddd.....TT",
+  "TT......SS......fdddddf.....TT",
+  "TT......SS.....ddddddd......TT",
+  "bbbbbbb...ddddddddddd.......TT",
+  "bbbbb;;b..ddddddddd.........TT",
+  "bbbbbb;bb...ddddd.......,,..TT",
+  "bbbbbbbbb..............,,,.TT.",
+  "bbbbbbbb.....oooooo...,,,,.TT.",
+  "b;;bbbbb...oooOoooooo.,,,,..TT",
+  "b;bbbbbb...oooo..oOoo.,,,...TT",
+  "bbbbbb...oooOoo..oooo.,,,.TTTT",
+  "....f,,,.oooooooooo...,,..TTTT",
+  "...,,,,,.ooooooOooo........TT.",
+  "......,,,,..ooooo....f.....TT.",
+  "......,,,........f..f.....TTTT",
+  "TT.TT.........f...........TTTT",
+  "TT.TT......f............TT.TT.",
+  "TT.....TT............TT.TT.TT.",
+  "TT.....TT............TT...TTTT",
+  "TT.TTTT..TTTT.TTTT..TT..TTTTTT",
+  "TT.TTTT..TTTT.TTTT..TT..TT...."
+ ]
+}

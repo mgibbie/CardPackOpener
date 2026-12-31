@@ -1,0 +1,35 @@
+{
+ "name": "HisuiJubilifeVillage_Hairdresser",
+ "about": "the hairdresser: one red chair before one tall mirror, between two half walls, and a straw mat to wait on",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiShops", "Building"],
+ "plan": [
+  "WWWiWWWWiWW",
+  "WWWiWWWWiWW",
+  "...i....i..",
+  "...j....j..",
+  "...j....j..",
+  "mmm........",
+  "mmm........",
+  "mmm........",
+  "mmm........"
+ ],
+ "stamps": [
+  {"what": "tall mirror", "x": 5, "y": 0},
+  {"what": "chair of the hairdresser", "x": 5, "y": 3},
+  {"what": "paper window", "x": 0, "y": 0},
+  {"what": "photographs", "x": 9, "y": 0},
+  {"what": "blue robe on a pole", "x": 9, "y": 3},
+  {"what": "cushion on straw mats with a green hem", "x": 0, "y": 6},
+  {"what": "cushion on straw mats with a green hem", "x": 1, "y": 7},
+  {"what": "small old tree", "x": 0, "y": 3},
+  {"what": "paper lamp", "x": 10, "y": 6},
+  {"what": "stool", "x": 9, "y": 6},
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 6, "y": 4, "who": "BEAUTY", "faces": "left"}
+ ],
+ "marks": {"edith": [6, 5], "arezu": [6, 5], "chair": [5, 5], "mirror": [6, 3]}
+}

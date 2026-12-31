@@ -1,0 +1,38 @@
+{
+ "name": "HisuiJubilifeVillage_YourQuarters",
+ "about": "your quarters: your own hearth on straw mats, a chest, and a futon behind half a wall",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiRooms", "Building"],
+ "plan": [
+  "WWWWiWWWWWWWWWW",
+  "WWWWiWWWWWWWWWW",
+  "....i..........",
+  "....i.mmmmmm...",
+  "....j.mmmmmm...",
+  "....j.mmmmmm...",
+  "......mmmmmm...",
+  "......mmmmmm...",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {"what": "sunken hearth on straw mats with a green hem", "x": 7, "y": 4},
+  {"what": "cushion on straw mats with a green hem", "x": 10, "y": 5},
+  {"what": "mat", "x": 8, "y": 9, "name": "mat"},
+  {"what": "futon of the SURVEY CORPS", "x": 1, "y": 3},
+  {"what": "paper lamp", "x": 3, "y": 3},
+  {"what": "chest of drawers", "x": 2, "y": 1},
+  {"what": "paper window", "x": 0, "y": 0},
+  {"what": "paper window", "x": 6, "y": 0},
+  {"what": "chest", "x": 0, "y": 6},
+  {"what": "shelf with bowls", "x": 8, "y": 1},
+  {"what": "stove", "x": 11, "y": 1},
+  {"what": "mirror", "x": 13, "y": 2},
+  {"what": "small old tree", "x": 0, "y": 8},
+  {"what": "low table with papers", "x": 2, "y": 8},
+  {"what": "barrel", "x": 14, "y": 4}
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {"chest-rare-candy": [2, 7], "house-rules": [14, 2], "mirror": [13, 4], "photo-wall": [10, 2], "bed": [2, 4], "hearth": [8, 7], "table": [5, 8], "rotom-1": [10, 8], "rotom-2": [11, 8], "rotom-3": [12, 8], "rotom-4": [13, 8], "rotom-5": [14, 8]}
+}

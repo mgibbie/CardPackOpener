@@ -1,0 +1,43 @@
+{
+ "name": "HisuiJubilifeVillage_Farmhouse",
+ "about": "the farmhouse: white radishes hang to dry from every beam, over the beds, over the hearth and over the sacks",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiRooms", "Building"],
+ "plan": [
+  "VVVVVVVVVVVVV",
+  "VVVVVVVVVVVVV",
+  ".............",
+  ".............",
+  ".............",
+  "VVV..........",
+  "VVV..........",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "radishes hung to dry", "x": 0, "y": 0},
+  {"what": "radishes hung to dry", "x": 3, "y": 0},
+  {"what": "radishes hung to dry", "x": 6, "y": 0},
+  {"what": "radishes hung to dry", "x": 0, "y": 5},
+  {"what": "shelf with bowls on planks", "x": 9, "y": 0},
+  {"what": "stove on planks", "x": 11, "y": 1},
+  {"what": "futon of the AGRICULTURE CORPS", "x": 0, "y": 3},
+  {"what": "futon of the AGRICULTURE CORPS", "x": 2, "y": 3},
+  {"what": "sunken hearth", "x": 5, "y": 3},
+  {"what": "cushion", "x": 4, "y": 4},
+  {"what": "cushion", "x": 6, "y": 6},
+  {"what": "low table with trays of seeds", "x": 9, "y": 5},
+  {"what": "sacks", "x": 0, "y": 8},
+  {"what": "barrel", "x": 2, "y": 8},
+  {"what": "three jars", "x": 11, "y": 8},
+  {"what": "mat", "x": 6, "y": 9, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 8, "y": 3, "who": "EXPERT_M", "faces": "left"},
+  {"x": 9, "y": 7, "who": "MAN_4", "faces": "up"},
+  {"x": 4, "y": 8, "who": "LITTLE_BOY", "faces": "left"}
+ ],
+ "marks": {"colza": [8, 4], "miller": [9, 8], "kit": [4, 9]}
+}

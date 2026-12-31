@@ -1,0 +1,36 @@
+{
+ "name": "HisuiJubilifeVillage_PhotoStudio",
+ "about": "the studio: a camera on three legs looks at a painted mountain between two lamps, and behind a half wall waits a painted sea",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiShops", "Building"],
+ "plan": [
+  "WWWWWiWWWWWWW",
+  "WWWWWiWWWWWWW",
+  ".....i.......",
+  ".....j.mmmmm.",
+  ".....j.mmmmm.",
+  "WWWi.........",
+  "WWWi.........",
+  "...j.........",
+  "...j.........",
+  "............."
+ ],
+ "stamps": [
+  {"what": "painted mountain", "x": 7, "y": 0},
+  {"what": "painted coast", "x": 0, "y": 0},
+  {"what": "paper lamp", "x": 6, "y": 3},
+  {"what": "paper lamp", "x": 12, "y": 3},
+  {"what": "camera on three legs", "x": 9, "y": 5},
+  {"what": "photographs", "x": 0, "y": 5},
+  {"what": "red robe on a pole", "x": 0, "y": 3},
+  {"what": "small old tree", "x": 0, "y": 8},
+  {"what": "crates", "x": 11, "y": 7},
+  {"what": "stool", "x": 2, "y": 8},
+  {"what": "mat", "x": 8, "y": 9, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 10, "y": 6, "who": "CAMERAMAN", "faces": "left"}
+ ],
+ "marks": {"dagero": [10, 7], "pose": [9, 4], "camera": [9, 8], "coast": [3, 3], "photographs": [1, 7]}
+}

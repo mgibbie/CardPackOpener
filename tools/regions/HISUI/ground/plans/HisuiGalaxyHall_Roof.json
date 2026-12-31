@@ -1,0 +1,38 @@
+{
+ "name": "HisuiGalaxyHall_Roof",
+ "about": "the roof walk of GALAXY HALL: a narrow way round a ridge of copper tiles, eye to eye with two MAGIKARP of stone, and all Hisui behind them",
+ "kind": "hall",
+ "sheet": ["hoenn", "HisuiHallRoof", "Building"],
+ "plan": [
+  "ssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssss",
+  "llllllllllllllllllllllllllllllllll",
+  "t================================t",
+  "t=..............................=t",
+  "t=..............................=t",
+  "t=.......RRRRRRRRRRRRRRRR.......=t",
+  "t=.......RRRRRRRRRRRRRRRR.......=t",
+  "t=..............................=t",
+  "t=.......=====.....======.......=t",
+  "t=========ttt=======tttt=========t"
+ ],
+ "stamps": [
+  {"what": "the great mountain", "x": 12, "y": 0},
+  {"what": "far hills", "x": 2, "y": 2},
+  {"what": "far hills", "x": 26, "y": 2},
+  {"what": "cloud", "x": 5, "y": 1},
+  {"what": "cloud", "x": 23, "y": 1},
+  {"what": "roofs of the village", "x": 8, "y": 3},
+  {"what": "roofs of the village", "x": 22, "y": 3},
+  {"what": "stone MAGIKARP, it looks E", "x": 3, "y": 5},
+  {"what": "stone MAGIKARP, it looks W", "x": 26, "y": 5},
+  {"what": "gable with a door", "x": 15, "y": 6, "name": "balcony-door"},
+  {"what": "a sign scratched into the planks", "x": 8, "y": 9},
+  {"what": "stone lantern", "x": 2, "y": 9},
+  {"what": "stone lantern", "x": 31, "y": 9}
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {"unown-w": [8, 8], "left-magikarp": [8, 10], "right-magikarp": [25, 10], "view-north": [16, 5]}
+}

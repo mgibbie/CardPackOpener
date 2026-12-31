@@ -1,0 +1,46 @@
+{
+ "name": "HisuiJubilifeVillage_Craftworks",
+ "about": "the craft works: a forge of grey stone glows under its hood, the smith strikes the anvil beside it, and in the middle of the floor stands the work bench anyone may use",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiShops", "Building"],
+ "plan": [
+  "VVVViVVVVVVVVVV",
+  "VVVViVVVVVVVVVV",
+  "....i..........",
+  "....j..........",
+  "....j..........",
+  "...............",
+  "...............",
+  "...........mmmm",
+  "...........mmmm",
+  "...........mmmm",
+  "...........mmmm"
+ ],
+ "stamps": [
+  {"what": "forge", "x": 6, "y": 0},
+  {"what": "tools on the wall", "x": 9, "y": 0},
+  {"what": "paper window on planks", "x": 1, "y": 0},
+  {"what": "paper window on planks", "x": 12, "y": 0},
+  {"what": "logs", "x": 0, "y": 3},
+  {"what": "logs", "x": 2, "y": 3},
+  {"what": "logs", "x": 0, "y": 5},
+  {"what": "sacks", "x": 5, "y": 3},
+  {"what": "anvil", "x": 9, "y": 3},
+  {"what": "work bench", "x": 6, "y": 6},
+  {"what": "stool", "x": 10, "y": 7},
+  {"what": "crates", "x": 13, "y": 3},
+  {"what": "baskets of red and yellow fruit", "x": 13, "y": 5},
+  {"what": "baskets of roots and nuts", "x": 13, "y": 6},
+  {"what": "sacks", "x": 0, "y": 9},
+  {"what": "crates", "x": 2, "y": 9},
+  {"what": "cushion on straw mats with a green hem", "x": 12, "y": 9},
+  {"what": "cushion on straw mats with a green hem", "x": 14, "y": 8},
+  {"what": "barrel", "x": 10, "y": 8},
+  {"what": "mat", "x": 7, "y": 10, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 8, "y": 4, "who": "HIKER", "faces": "right"}
+ ],
+ "marks": {"anvin": [8, 5], "work-bench": [7, 8], "forge": [7, 3]}
+}

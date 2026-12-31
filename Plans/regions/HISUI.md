@@ -32,6 +32,255 @@ Short answers to what a builder has to know first. The reasons are in the sectio
 
 ---
 
+## Who draws what
+
+Agreed 2026-12-31. Two sessions draw the ground of HISUI at the same time, on two branches that are joined at the end.
+
+| | branch in this repository | tile data and notes (private hand-off repository) | maps | drawings |
+|---|---|---|---|---|
+| **PC** | `postgame/hisui-ground` | branch `hisui-ground` | 50 | 42 |
+| **MAC** | `postgame/hisui-ground-mac`, cut from the PC's | a branch of its own, `hisui-ground-mac` | 118 | 106 |
+
+PC has the village and the FIELDLANDS, whole. MAC has every other land, whole. **Each side changes only its own maps**: the plan `tools/regions/HISUI/ground/plans/<name>.json` and the two layout files made from it.
+A name below is the file name of a plan, without `.json`; the code before it is the batch of `kit/batch.py`. One drawing can serve several maps: that stands under the list. Batch W18 is split: the PC draws LAKE VERITY, the MAC draws LAKE VALOR.
+
+### PC
+
+**JUBILIFE VILLAGE**: 27 maps on 20 drawings
+- W1: `HisuiPreludeBeach`, `HisuiPracticeField`
+- W2: `HisuiJubilifeVillage`
+- W3: `HisuiGalaxyHall_1F`, `HisuiGalaxyHall_2F`, `HisuiGalaxyHall_3F`, `HisuiGalaxyHall_B1`, `HisuiGalaxyHall_Roof`, `HisuiJubilifeVillage_YourQuarters`
+- W4: `HisuiHome`, `HisuiJubilifeVillage_RivalsHouse`, `HisuiJubilifeVillage_TrainingHall`, `HisuiJubilifeVillage_Farmhouse`, `HisuiCorpsQuarters`
+- W5: `HisuiJubilifeVillage_Craftworks`, `HisuiJubilifeVillage_GeneralStore`, `HisuiJubilifeVillage_Clothier`, `HisuiJubilifeVillage_Hairdresser`, `HisuiJubilifeVillage_PhotoStudio`, `HisuiJubilifeVillage_TradingPost`
+  - `HisuiHome` serves `HisuiJubilifeVillage_SanquasHouse`, `HisuiJubilifeVillage_RiversideHouse`, `HisuiJubilifeVillage_IdasHouse`
+  - `HisuiCorpsQuarters` serves `HisuiJubilifeVillage_SurveyQuarters`, `HisuiJubilifeVillage_SecurityQuarters`, `HisuiJubilifeVillage_AgricultureQuarters`, `HisuiJubilifeVillage_SupplyQuarters`, `HisuiJubilifeVillage_ConstructionQuarters`, `HisuiJubilifeVillage_MedicalQuarters`
+
+**OBSIDIAN FIELDLANDS**: 23 maps on 22 drawings
+- W6: `HisuiFieldlandsCamp`, `HisuiCampTent`, `HisuiAspirationHill`
+- W7: `HisuiFloaroGardens`, `HisuiHorseshoePlains`
+- W8: `HisuiDeertrackPath`, `HisuiDeertrackPath_MaisTent`, `HisuiDeertrackHeights`, `HisuiWindsweptRun`, `HisuiNaturesPantry`
+- W9: `HisuiWornBridge`, `HisuiGruelingGrove`, `HisuiGruelingGrove_HiveHollow`, `HisuiObsidianFalls`
+- W10: `HisuiTidewaterDam`, `HisuiOreburrowTunnel`, `HisuiTheHeartwood`, `HisuiGrandtreeArena`
+- W17: `HisuiSandgemFlats`, `HisuiRamanasIsland`
+- W18: `HisuiLakeVerity`, `HisuiVerityCavern`
+  - `HisuiCampTent` serves `HisuiFieldlandsCamp_Tent`, `HisuiDeertrackHeights_Tent`, `HisuiGoldenLowlands_Tent` (MAC), `HisuiBogboundCamp_Tent` (MAC), `HisuiCoastlandsCamp_Tent` (MAC), `HisuiBeachsideCamp_Tent` (MAC), `HisuiHighlandsCamp_Tent` (MAC), `HisuiLonelySpring_Tent` (MAC), `HisuiSacredPlaza_Tent` (MAC), `HisuiSnowfieldsCamp_Tent` (MAC), `HisuiIcepeakCamp_Tent` (MAC)
+
+### MAC
+
+**CRIMSON MIRELANDS**: 27 maps on 24 drawings
+- W11: `HisuiGoldenLowlands`, `HisuiMirelandsRiverValley`, `HisuiSolaceonRuins`, `HisuiSolaceonRuins_Shaft`, `HisuiSolaceonRuins_Chamber`
+- W12: `HisuiDiamondHeath`, `HisuiDiamondSettlement`, `HisuiDiamondSettlement_AdamansHome`, `HisuiClanTent`
+- W13: `HisuiScarletBog`, `HisuiSludgeMound`
+- W14: `HisuiGapejawBog`, `HisuiHolmOfTrials`
+- W15: `HisuiBolderollSlope`, `HisuiBogboundCamp`, `HisuiUrsasRing`
+- W16: `HisuiCloudpoolRidge`, `HisuiBravaArena`, `HisuiShroudedRuins`, `HisuiShroudedRuins_InnerRoom`
+- W18: `HisuiLakeValor`, `HisuiValorCavern`
+- W19: `HisuiCottonsedgePrairie`, `HisuiDroningMeadow`
+  - `HisuiClanTent` serves `HisuiDiamondSettlement_WestHome`, `HisuiDiamondSettlement_SouthHome`, `HisuiPearlSettlement_TerraceHome`, `HisuiPearlSettlement_UpperHome`
+
+**COBALT COASTLANDS**: 26 maps on 24 drawings
+- E1: `HisuiCoastlandsCamp`, `HisuiCrossingSlope`, `HisuiGinkgoLanding`, `HisuiAipomHill`
+- E2: `HisuiHideawayBay`, `HisuiBathersLagoon`, `HisuiDeadwoodHaunt`
+- E3: `HisuiBeachsideCamp`, `HisuiSandsReach`
+- E4: `HisuiWindbreakStand`, `HisuiSpringPath`
+- E5: `HisuiCastawayShore`, `HisuiTidalPassage`, `HisuiIslespyShore`
+- E6: `HisuiVeilstoneCape`, `HisuiVeilstoneArches`
+- E7: `HisuiTranquilityCove`, `HisuiLunkersLair`, `HisuiSeagrassHaven`
+- E8: `HisuiFirespitIsland`, `HisuiMoltenArena`, `HisuiLavaDomeSanctum`, `HisuiSeasideHollow`
+- E23: `HisuiTurnbackCave`
+
+**CORONET HIGHLANDS**: 26 maps on 23 drawings
+- E9: `HisuiHeavenwardLookout`, `HisuiHighlandsCamp`, `HisuiWaywardCave`
+- E10: `HisuiWaywardWood`, `HisuiAncientQuarry`
+- E11: `HisuiSonorousPath`, `HisuiLonelySpring`
+- E12: `HisuiCelesticaTrail`, `HisuiBolderollRavine`, `HisuiFabledSpring`
+- E13: `HisuiClamberclawCliffs`, `HisuiCelesticaRuins`, `HisuiPrimevalGrotto`, `HisuiPrimevalGrotto_Cave`
+- E14: `HisuiSacredPlaza`, `HisuiMoonviewArena`, `HisuiStonetoothRows`, `HisuiCloudcapPass`
+- E24: `HisuiStonePortal`, `HisuiPeakPath`, `HisuiTempleOfSinnoh`, `HisuiTempleOfSinnoh_FarEnd`, `HisuiHallOfOrigin`
+
+**ALABASTER ICELANDS**: 37 maps on 33 drawings
+- E15: `HisuiSnowfieldsCamp`, `HisuiWhiteoutValley`, `HisuiCrevassePassage`
+- E16: `HisuiBonechillWastes`, `HisuiIcepeakCavern`, `HisuiHibernalCave`
+- E17: `HisuiIceboundFalls`, `HisuiArenasApproach`, `HisuiIcepeakCavern_Approach`
+- E18: `HisuiAvaluggsLegacy`, `HisuiAvaluggsLegacy_Top`, `HisuiGlacierTerrace`, `HisuiIcepeakCavern_High`, `HisuiSecretHollow`
+- E19: `HisuiPearlSettlement`, `HisuiPearlSettlement_IridasHome`, `HisuiHeartsCrag`
+- E20: `HisuiLakeAcuity`, `HisuiAcuityShoreCave`, `HisuiAcuityCavern`, `HisuiAvalancheSlopes`, `HisuiIceColumnChamber`
+- E21: `HisuiSnowpointTemple`, `HisuiSnowpointTemple_Hall`, `HisuiSnowpointTemple_Cellar`, `HisuiSnowpointTemple_Chamber`
+- E22: `HisuiIcepeakCamp`, `HisuiIcepeakArena`, `HisuiSnowfallHotSpring`
+- E25: `HisuiSnowpointTemple_1F`, `HisuiSnowpointTemple_2F`, `HisuiSnowpointTemple_3F`, `HisuiSnowpointTemple_Roof`
+
+**ANCIENT RETREAT**: 2 maps on 2 drawings
+- E23: `HisuiAncientRetreat`, `HisuiAncientRetreat_CogitasHouse`
+
+`HisuiCampTent` serves nine tents of the MAC's lands too. **The PC draws it; the MAC only names its door** (`tent-door` outside, `mat` inside).
+
+### Where a PC map meets a MAC map
+
+Worked out from the positions in `atlas.json`, all 168 maps: only these four borders touch. No door, no climbing face, no ship and no ledge crosses from one side to the other. Rows and columns count from 0. On every one of these borders **both edge rows lie on height 3**: a hill, a shelf or a cliff ends at least two tiles before it.
+
+**1. `HisuiHorseshoePlains` (PC) up to `HisuiFabledSpring` (MAC): open, by water**
+
+| | PC: HisuiHorseshoePlains, 52 x 50 | MAC: HisuiFabledSpring, 48 x 48 |
+|---|---|---|
+| edge | up, row 0 | down, row 47 |
+| touches | columns 0 to 47 | columns 0 to 47 (offset 0: the same numbers) |
+| open | **columns 24 to 26**, 3 wide, plain water `p` | **columns 24 to 26**, 3 wide, plain water `p` |
+| exit in the plan | `{"side": "up", "from": 24, "to": 26}` | `{"side": "down", "from": 24, "to": 26}` |
+| the rest of the edge | lawn or solid, but shut behind: from the river nobody gets on land here | **solid from corner to corner**, 0 to 23 and 27 to 47: `T` or `R`, rock right at the water |
+| also | the neck and its spot `choke-electrode-river` (3 wide, one row deep, opens after step 19) lie here, between rock on both banks | the river falls INSIDE this map. The stamp `waterfall` of Highwood is 2 wide and 3 high, so its foot ends at row 45 or above; rows 46 and 47 are three columns of plain `p` |
+
+The water of the two sets differs a little in tone: a known weak point, nothing to mend. The lawns differ too, so no lawn may touch lawn: that is why the MAC's last row is solid.
+
+**2. `HisuiGruelingGrove` (PC) right to `HisuiGoldenLowlands` (MAC): open, by road**
+
+| | PC: HisuiGruelingGrove, 42 x 40 | MAC: HisuiGoldenLowlands, 66 x 36 |
+|---|---|---|
+| edge | right, column 41 | left, column 0 |
+| touches | rows 7 to 39 | rows 0 to 32 (**the MAC's row = the PC's row less 7**) |
+| open | **rows 19 to 21**, 3 wide | **rows 12 to 14**, 3 wide |
+| exit in the plan | `{"side": "right", "from": 19, "to": 21}` | `{"side": "left", "from": 12, "to": 14}` |
+| ground of the road | trodden earth; the last 4 to 6 columns in letter `e`, the red earth of the MIRELANDS | trodden earth `d` from column 0 on |
+| the rest of the edge | **solid from corner to corner**, right up to the road at rows 18 and 22 | solid, seven columns deep (trees, rock, water). Rows 11 and 15 may be a row of lawn along the road, nothing else |
+| also | the neck and its spot `choke-kleavor` (3 wide, opens after step 6) lie here, in a cutting | nothing to shut; leave two free tiles of road behind the border |
+
+**3. `HisuiFieldlandsCamp` (PC, drawn) right to `HisuiFabledSpring` (MAC): shut.** The camp's column 51, rows 0 to 29, touches the spring's column 0, rows 18 to 47 (the spring's row = the camp's row + 18). No way across. The camp has trees there with bits of lawn between them that nobody reaches, so **the spring's column 0 is solid in all of rows 18 to 47**: the high edge of the mountain land, thick with trees.
+
+**4. `HisuiWornBridge` (PC) right to `HisuiGoldenLowlands` (MAC): shut.** The bridge's column 41, rows 0 to 2, touches the lowlands' column 0, rows 33 to 35 (the lowlands' row = the bridge's row + 33). No way across; both sides solid: the high hills between the two lands.
+
+The PC draws `HisuiHorseshoePlains` and `HisuiGruelingGrove` first in its next wave. When they are pushed, the MAC sees the true edges.
+
+### So that the two branches join
+
+- The MAC may bring `origin/postgame/hisui-ground` into its branch whenever it likes: that brings the tent, the border maps and new notes. The PC does not take the MAC's branch in before the end. Nobody merges into main, opens a pull request or uploads data without the owner's word.
+- **Made by a program, never merged by hand**: `tile_behaviours.json`. Take either side's file, then write it again: `node tools/regions/flood.mjs HISUI --behaviours --overlay "$MAPKIT_OVERLAY"`.
+- **Nobody changes** the atlas (`part_west.py`, `part_east.py`, `atlas_holds*.py`, and what `atlas_make.py` writes: `atlas.json`, `chokes.json`, `ATLAS.md`, section 1c here), a set of tiles that is done, `tools/mapkit`, `tools/regions/flood.mjs`. If the atlas is wrong for a map, write it under "Additions" and draw by the atlas until both sides have read it.
+- **A shared set or tool that lacks something** gets a NEW file of its own (a new set beside the old, a new script), one line below, and a push after the wave. A full set takes nothing more anyway.
+- **Moving tiles** come after the drawing. The PC writes `tools/hisui_tiles/moving.py` for its own sets and for the three both sides use; the MAC adds its sets in a file of its own, `moving_mac.py`. Sets of both: Cave, Lake, Tents. Of the PC alone: Cavern, Fieldlands, Fieldshore, Flats, Hall, HallRoof, Heartwood, Heights, Hive, Rooms, Shops, Shore, Village. All others are the MAC's.
+
+### Additions
+
+PC (only the PC writes here):
+- 2026-12-31: `tools/regions/HISUI/ground/kit/`: `batch.py`, `flood_part.mjs`, `crop.py`, `draw.py`, copied out of the PC's scratch folder.
+
+MAC (only the MAC writes here):
+- nothing yet
+
+## How to draw Hisui
+
+What the PC settled on while it made the 63 sets and the first maps. The long form is `DRAWER.md` in the hand-off repository (`scratchpad/hisui/ground/`); this is what one must know. The general craft is in `.claude/skills/map-making/SKILL.md`: read that whole first.
+
+### Setting up on another computer
+
+1. Clone this repository. `git fetch`, then `git switch -c postgame/hisui-ground-mac origin/postgame/hisui-ground`. `npm install`.
+2. `python3 -m pip install pillow numpy`. The kit needs nothing else; tried with Python 3.13, Pillow 12.0, numpy 2.2 and Node 22.
+3. `node tools/cloud/fetch-owdata.mjs` fetches `overworld/data` (13,500 files, about 270 MB, no login): Hoenn's tiles, on which ours stand. **Read only**: Hisui's tiles never go in there.
+4. Clone the private `magepunk-handoff` and check out `hisui-ground`. Then in every shell, from the root of this repository:
+
+       S=<path of the hand-off clone>/scratchpad; G=$S/hisui/ground
+       B=W11; O=$G/work/$B; mkdir -p $O                       # B: your batch
+       export PYTHONUTF8=1 MAPKIT_OVERLAY="$G/data" FLOOD=tools/regions/flood.mjs
+       K=tools/regions/HISUI/ground/kit
+
+   `DRAWER.md` uses the same `$S` and `$G`; its paths then hold. Two things differ there: it says `python -B $G/kit.py <command>` where you may say `python3 -B tools/mapkit <command>`, and it gives `MAPKIT_OVERLAY` two folders with `;` between them: the second is not needed for Hisui, and on a Mac the sign between two folders is `:`.
+5. Proof that all is well: `python3 -B tools/mapkit lay tools/regions/HISUI/ground/plans/HisuiFieldlandsCamp.json $O/lay --alone` says `FAIL: 0` and draws a picture. **Without the overlay it draws no picture and does not say why.**
+
+### The look
+
+- Game Boy Advance, like Hoenn: tiles of 16 x 16, a screen of 15 x 10. All drawing is ours: nothing copied from a game, no Gemini.
+- **Hisui must look like nothing we have.** An old northern land nearly without people. Outside the village, the camps and the two clans there are no fences, no signs and no paving; trodden earth fades out in the wild and grass takes over. Never bring in Hoenn's trees, houses or rocks: the kit offers them, but only the names in the set's row of `ART_READY.md` are Hisui's.
+- One colour a land: FIELDLANDS spring green and gold; MIRELANDS rust red under dead and golden trees; COASTLANDS teal sea, pale sand, fire; HIGHLANDS grey-violet stone with white ruins; ICELANDS blue-white.
+- **Open country, one path.** Wide openings between the maps of a land, height, water, side pockets, a landmark seen from afar; and yet each choke is a neck.
+- The one memorable thing of a map (the line `memorable` in the atlas) is large, and seen from the path.
+- Water, a landmark or the land's colour within the first screen. The great thing of a cave within two screens of its mouth. An alpha stands in a clearing with a way in, one tile off the road. Every map where one can catch something has grass, cave floor or water for it.
+
+### Tile sets
+
+- 63 sets, all done: `tools/hisui_tiles` draws them, `tools/mapkit/sheets/hisui_<set>.json` names their letters and stamps, the built tiles are in `$G/data`. The atlas names each map's set: open land and caves `["hoenn", "<Set>"]`, rooms `["hoenn", "<Set>", "Building"]`.
+- To see one: `python3 -B tools/mapkit letters emerald HisuiMirelands --out $O/letters.png`, `... stamps emerald HisuiMirelands --out $O/stamps.png`, the whole proof in `$G/proof/`, a laid scene in `$G/work/join/scenes/`. Each set's traps: ``grep '^| `HisuiMirelands' $G/ART_READY.md``.
+- A set holds at most 512 pieces and 512 metatiles, and most are full (`FULL` at the end of the row in `ART_READY.md`). **Do not build a done set again**: its numbers change and every map on it must be laid again. If one must be built: `python3 -B tools/hisui_tiles $G/data <set> --proof $G/proof`.
+- **A stamp stands with its whole foot on one ground.** The bare name lies on the set's first ground, `.. on snow`, `.. on ash`, `.. on pier` is the same thing for another. On an edge a square of the wrong ground shows.
+- Sets of one land join without a line. Lands with another lawn never touch lawn to lawn: the way crosses on road or bare rock, the rest is filled with trees, rock or water, seven columns or five rows deep.
+
+### Letters
+
+The same everywhere under the sky, unless the set's row says otherwise:
+
+| letter | what | letter | what |
+|---|---|---|---|
+| `.` | lawn; snow in the N | `C` | rock, cliff |
+| `,` | tall grass | `X` | hand-holds in a cliff: a wall until SNEASLER |
+| `f` | flowers | `S` | stairs, in the face, one row a level |
+| `d` | trodden earth or snow | `v < >` | ledges, one way |
+| `m` | rock floor | `T` | trees, 2 x 2 letters each |
+| `b` | sand | `n` | slim trees, 1 wide |
+| `p` | fresh water | `~` | shallows: these are WALKED |
+| `w` | open sea | `o e z g` | the neighbour land's ground, for border rows |
+
+- `e` red earth (Heartwood, Lookout), `o` the FIELDS' lawn (Heartwood), `z` the FIELDS' lawn (Flats, Highwood, Diamond), `g` for CLOUDCAP PASS to the snow. They run in tongues 2 to 6 deep, on one side of the border only.
+- Skyline and Glacier have no `#`, Windbreak and Lake no `b`: such a letter falls back to Hoenn's. Look at the letters picture first.
+- **Caves**: `"walls": false`. Each N side of a room by hand: two rows of `W` right above the floor, `C` above them; S, W and E only `C`. A high floor is `m` with two rows of `K` as its S edge and `S` 2 x 2 in it.
+- **Rooms**: one look a room; the way out is the mat in the last row; a free tile before each thing at the wall; at most three of one piece of furniture.
+
+### Scale and shape
+
+- Size, exits, doors, spots and set are the atlas's. `python3 -B $K/batch.py W11` prints all of it for a batch; without a batch it lists all 44.
+- Roads two to four wide, edges stepping by one tile every 2 to 4 tiles, something new every 15 steps, no empty rectangle over about 60 tiles.
+- Patches of another ground: 14 to 45 tiles with an outline that steps at every corner (runs of 1, 3, 2, 5), never a ruled box. Woods in slid rows, two deep here and six there; rock and water take turns as the edge. A row of plain lawn between a tree and what lies above it, for the crown.
+- **A hill needs heights.** The kit reads it from its height, not from the letters: a wall without heights becomes a thin ridge with two rims, the fault seen most often. Best as `shelves` (outlines of corner tiles), **each outline laid twice, the second one row shorter in the S**: faces two rows high look like rock, one row like a kerb. By digits: each row of the face counted from its foot, highest 5.
+- SKYLINE, PEAK and AVALUGG'S LEGACY_TOP stand in the air: give the plan a border block (`"map": {"border": [[683, 683], [683, 683]]}` on Skyline, 657 on Peak, 771 on Glacier), or Hoenn's wood grows round the summit.
+- Two free tiles before each door. No dead end with nothing in it.
+- What each place really has stands in this file, not in the atlas: read the land's section whole, then `grep -n -i "<place>" Plans/regions/HISUI.md` for the wisps, old verses, requests, arenas and UNOWN that other sections send there.
+
+### Chokes
+
+- 41 steps, 31 chokes, one path: `node tools/regions/chokes.mjs HISUI`. The neck is one to three tiles wide between solid things that touch from one side of the map to the other. The spot (`areas` or `marks`, the atlas's name letter for letter) is exactly the tiles whoever stands there fills. Closing these closes the road; every one is needed. Two free tiles in front. Draw the OPEN form: no `blocks`, no CUT, no STRENGTH.
+- Fresh water and sea are a wall until step 12 (BASCULEGION), a road afterwards. So a later neck needs rock or trees along its shore too, and shallows never lie across a river that must shut.
+- Climbing faces: 15, each wholly on one map, marks `climb-<name>-foot` and `-top` on free tiles right under and right above the `X`. A ledge and the tile one lands on lie on the same map.
+- Rivers the atlas calls `never` stay barred for good: a solid bar from bank to bank, water on both sides of it.
+
+### The checks, and how to run them
+
+One heavy process at a time on a small machine. No browser is needed.
+
+    python3 -B tools/mapkit lay tools/regions/HISUI/ground/plans/<Name>.json $O/lay --alone       # each round: FAIL 0, STYLE 0 to 2 broken; open the picture
+    python3 -B $K/crop.py $O/c.png 3 $O/lay/<Name>.png 0 0 20 14                                   # a part of it, in tiles, three times as large
+    python3 -B tools/mapkit region HISUI --so-far --dry --out $O/region --maps $O/maps --only <Names>   # borders and doors: FAIL 0; look at $O/region/seams
+    python3 -B tools/mapkit region HISUI --so-far --out $O/region --maps $O/maps --only <Names>         # the same without --dry writes ground/layouts
+    node $FLOOD HISUI --behaviours --overlay "$MAPKIT_OVERLAY"                                     # once, and whenever a set comes in for the first time
+    node tools/regions/HISUI/ground/neck.mjs <Names>                                              # "ok .. on foot" for each map and 0 faults
+    node $K/flood_part.mjs ; node $K/flood_part.mjs --finds                                       # all maps so far together: 0 faults, no NEVER
+    python3 -B tools/regions/HISUI/ground/atlas_make.py --check                                   # the atlas is untouched
+
+Then a fresh agent that did not draw them judges and mends the maps of the wave; then all checks again. `$K/draw.py` is a small painter for plans (spans, pairs of trees); `beach.py` and `camp.py` in `$G/work/join/maps` made the two examples with it. Plain `flood.mjs HISUI` stops with ENOENT until every layout exists: no fault, the last wave runs it.
+
+**What the checks and judges caught so far**
+
+- Beside an exit both maps could be walked: `lay` said 0 faults, `region` found it. Run `region` after every change near a border.
+- Maps cut in two on foot by a river, a cliff or a terrace without steps: only `neck.mjs` sees it.
+- Faults right after a change that were only old layouts: `region` without `--dry` first.
+- Ridges for hills, stamps half on another ground, tree crowns cut flat under a fence, a ledge that let one hop round a neck.
+- What judges send back most: a wide empty lawn, ruled lanes, square patches, shores that climb like stairs, trees on a chessboard, one green everywhere, a landmark hidden behind trees, the same room again and again.
+
+**Known weak points**: nothing moves yet; the lawn's and the water's tone jumps a little at a few borders between lands; no tool judges a room's look or sees a mark that lies on a solid tile by mistake. What the maps need of the engine is in `ENGINE_NEEDS.md`; `overworld/*.js` is not touched.
+
+### What is not in this repository
+
+This repository is public, so these lie in the private hand-off, branch `hisui-ground`, under `scratchpad/hisui/ground/`. They were made on the PC and exist nowhere else:
+
+| what | where |
+|---|---|
+| the built tiles of the 63 sets: the overlay every check needs | `data/` |
+| each set with all its letters and stamps, one picture each | `proof/` |
+| a laid scene of every set, and which plan shows which | `work/join/scenes/`, `work/join/scenes.txt` |
+| 35 laid borders between two sets, with their plans and scripts | `work/join/pairs/`, `pairs.py`, `more.py`, `fall.py` |
+| the drawer's guide, the brief, each set's row with its traps | `DRAWER.md`, `BRIEF.md`, `ART_READY.md`, `ART_BASE.md` |
+| the research on the source, places and rooms | `research_lands.md`, `research_inside.md` |
+| what the maps need of the engine; borders waiting for their neighbour | `ENGINE_NEEDS.md`, `work/borders_next.md` |
+| the script that runs a wave: draw, judge and mend, close | `claude-workflows/scripts/hisui-ground-wave.js` (at the hand-off's root; its first lines say what to give it) |
+| what GALAR's and ALOLA's waves taught | `scratchpad/galar/ground/LEARNED.md`, `scratchpad/alola/ground/LEARNED.md` |
+
+Nothing else is needed. The hand-off holds no keys, logins or players' saves.
+
 ## 0. How to read this
 
 ### The scale
