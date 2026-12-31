@@ -1,0 +1,85 @@
+# One green hill in the sea. The palms on it turn their heads when you go past.
+place Exeggutor Island   kind sea, ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND
+	north -> Exeggutor Island Top, offset 4
+	door @rain-cave-door -> room Rain Cave
+
+	fly @fly-landing
+	person CHIEF old_man_1#boat @37,45, faces left, from hapu kahuna
+		ask "I've stayed sitting here. Somebody has to hold the boat. Back to SEAFOLK?"
+			yes: "Sit in the middle." ; black ; wait 1 ; warp to Seafolk Village@21,35
+			no: "Take your time. I've brought a sandwich."
+	person EXEGGUTOR EXEGGUTOR_ALOLA#road @exeggutor, faces right, until flute road free
+		cry EXEGGUTOR_ALOLA ; "It is standing across the path. Its heads are so far up that they have not yet heard about you."
+	person LILLIE lillie#beach @lillie, faces left, here if hapu kahuna and not flute road free
+		"That palm over there has just BLINKED. All three of it. {player}, I think that the path goes through between its feet."
+	scene The palm that looks down   once, step on @28,36..@28,37, if hapu kahuna and not flute road free
+		cry EXEGGUTOR_ALOLA
+		"Slowly, very slowly, three heads come down out of the leaves. They look at you. They look at one another. They have agreed on something."
+		battle wild EXEGGUTOR_ALOLA
+			gone: "It thinks about that. Then it takes one single step to the side. It is a very large step."
+			caught: "All at once there is a great deal of sky where it stood."
+			ran: "It has already forgotten what it was about. It takes one single step to the side. It is a very large step."
+		black
+		EXEGGUTOR vanishes
+		light
+		LILLIE faces you
+		LILLIE "It only wanted to know who we are! I believe. ...Oh. A drop."
+		LILLIE "TWO drops. {player}... RUN!"
+		set flute road free
+		black
+		shake
+		warp to Rain Cave@seat
+	person LILLIE lillie#stand @13,6, faces down, here if rain waited out and not flute found
+		"Up here is nobody but us and the wind. And there... there it lies."
+	scene The second flute   once, step on @flute-stand, if rain waited out and not flute found
+		LILLIE "It just lies here. In the rain and in the sun. For so many years. And nobody has taken it away."
+		LILLIE "HAPU's grandfather knew that nobody who climbs up all this way STEALS."
+		"You take the flute. It is light, and as warm as a hand."
+		LILLIE "NEBBY has moved! In the bag! Only a little! {player}, it has MOVED!"
+		LILLIE "I'm going ahead, to the canyon. No, I'm not afraid. Yes, I am. But I'm going WITH it. That's something I've learned: one can take it along."
+		set flute found
+		black
+		LILLIE vanishes
+		light
+	shut @choke-mina, back down, until mina trial "Here a stair once went up. Now there is air. High above you stand EXEGGUTOR, looking politely in another direction."
+	scene Lifted   once, step on @14,5..@15,5, if mina trial
+		"The broken stair. High above, HAPU puts two fingers in her mouth and whistles."
+		cry EXEGGUTOR_ALOLA
+		"A shadow falls on you. A neck comes down, and goes on coming down. At the end of it are three faces, very friendly, and they pick you up by the bag."
+		black
+		wait 1
+		warp to Exeggutor Island Top@11,18
+	person PINSIR PINSIR#one @pinsir, faces right
+		cry PINSIR ; "It has got hold of a tree and is shaking it. It's waiting for the tree to give in. It can wait for a long time."
+	person PINSIR PINSIR#two @second-pinsir, faces left
+		cry PINSIR ; "It's practising on a rock. The rock is leading."
+	read @view "From here you can see the whole of SEAFOLK VILLAGE. It bobs."
+	read @12,8 "A stand of rock, quite plain. In the middle is a hollow, long and narrow, the length of a flute."
+	item PP Up @8,23
+	item Prism Scale @33,2
+	item Revive @40,30
+	hidden Heart Scale @12,28
+	rock @8,26
+	rock @9,26
+	wild grass: TROPIUS 20, EXEGGCUTE 20, PELIPPER 20, EXEGGUTOR_ALOLA 20, GASTRODON 10, PINSIR 10, COCARAN 6, TROPIFOX 6, TSAREENA 2
+
+	room Rain Cave   ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND_RAIN_CAVE
+		person LILLIE lillie#rain @lillies-seat, faces left, here if flute road free and not rain waited out
+			"It's raining so loudly that one could say anything."
+		scene Rain   once, on enter, if flute road free and not rain waited out
+			"The rain falls in front of the cave like a curtain. LILLIE wrings out her ribbon. Then she sits down, on the leaves, and for a while she says nothing."
+			LILLIE "When I was small it rained like this once, and I ran out. In my nightdress. I sang. MOTHER came after me. I thought that she would scold."
+			LILLIE "She took her shoes off. And then she sang too. Quite badly. She sings very badly, {player}. We both had colds for a week, and she slept in my bed, and all night she held on to my sleeve."
+			wait 1
+			LILLIE "That was before FATHER went. Afterwards she never ran out into the rain again. She only had glass made."
+			LILLIE "I think the one from the rain is still in there somewhere. And so I'm going to fetch her. If I find only the other one, I'll fetch her ALL THE SAME."
+			LILLIE "...And once I had run away, with NEBBY, and it was raining, and I did not know where to go. There was a lady there, with a soaking wet coat. It was BURNET. She didn't ask anything. She only said: you must be hungry."
+			LILLIE "Since then I like rain again. One meets people in it."
+			"It has stopped. Neither of you noticed when."
+			LILLIE "Come on! To the top! The path winds round the hill once, and then we're there! I'll run AHEAD!"
+			set rain waited out
+			black
+			LILLIE vanishes
+			light
+		hidden Big Pearl @12,4
+		wild grass: TROPIUS 20, EXEGGCUTE 20, PELIPPER 20, EXEGGUTOR_ALOLA 20, GASTRODON 10, PINSIR 10, COCARAN 6, TROPIFOX 6, TSAREENA 2

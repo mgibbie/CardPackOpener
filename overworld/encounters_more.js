@@ -13,6 +13,57 @@ export const MORE = {
 		water: [{id:'protowatt',min:8,max:16,w:5}],
 		fishing: [{id:'protowatt',min:10,max:18,w:5,rod:2}],
 	},
+	'MAP_ALOLA_BROOKLET_HILL': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_ALOLA_BROOKLET_HILL_LOW_POND': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_ALOLA_BROOKLET_HILL_MIDDLE_POND': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_ALOLA_BROOKLET_HILL_TOTEMS_DEN': {
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_ALOLA_KALAE_BAY': {
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_ALOLA_MALIE_GARDEN': {
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_ALOLA_PONI_BREAKER_COAST': {
+		land: [{id:'pogoroo',min:1,max:1,w:5}],
+	},
+	'MAP_ALOLA_PONI_GAUNTLET': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_ALOLA_PONI_MEADOW': {
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_ALOLA_PONI_WILDS': {
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_ALOLA_ROUTE_15': {
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_ALOLA_ROUTE_16': {
+		water: [{id:'cassnail',min:1,max:1,w:5}],
+	},
+	'MAP_ALOLA_ROUTE_7': {
+		land: [{id:'squick',min:1,max:1,w:5}],
+	},
+	'MAP_ALOLA_ROUTE_8_WEST': {
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_ALOLA_SEAWARD_CAVE': {
+		fishing: [{id:'floatoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_ALOLA_TEN_CARAT_HILL': {
+		water: [{id:'finjoy',min:1,max:1,w:5}],
+	},
+	'MAP_ALOLA_TEN_CARAT_HILL_UNDERSEA_CAVE': {
+		water: [{id:'privatyke',min:1,max:1,w:5}],
+	},
 	'MAP_ALTERING_CAVE': {
 		land: [{id:'jungore',min:18,max:28,w:5}],
 	},

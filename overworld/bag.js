@@ -569,6 +569,9 @@ export const ITEMS = {
 	tmretaliate:     { name: 'TM RETALIATE',         price: 2500, kind: 'tm' },
 	tmvoltswitch:    { name: 'TM VOLT SWITCH',       price: 2500, kind: 'tm' },
 	tmdreameater:    { name: 'TM DREAM EATER',       price: 3000, kind: 'tm' },
+	// ALOLA's machine shop in KONIKONI
+	tmvenoshock: { name: 'TM VENOSHOCK', price: 3000, kind: 'tm' }, tmdoubleteam: { name: 'TM DOUBLE TEAM', price: 3000, kind: 'tm' }, tmlowsweep: { name: 'TM LOW SWEEP', price: 3000, kind: 'tm' },
+	tmshadowclaw: { name: 'TM SHADOW CLAW', price: 3000, kind: 'tm' }, tmdragontail: { name: 'TM DRAGON TAIL', price: 3000, kind: 'tm' },
 };
 
 // Evolutions an item brings with it (`evolves: { species: target }`), laid over the species data when a battle

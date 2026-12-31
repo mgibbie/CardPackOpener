@@ -1,0 +1,63 @@
+# A lawn in steps with grey stones, one lamp, and a dimness that stays even at noon.
+place Hau'oli Cemetery   kind route, ground LAYOUT_ALOLA_HAUOLI_CEMETERY
+	west -> Route 2, offset -46
+
+	fly @fly-landing
+	sign @cemetery-gate "HAU'OLI CEMETERY." "PLEASE SPEAK SOFTLY. SOME ARE LIGHT SLEEPERS."
+	use photo-spot(@photo-spot, THE STONES AND THE SEA.)
+	person old_woman#flowers @26,10, faces down
+		before alola champion: "I bring flowers for all the ones nobody brings any." "It is a long round. But they are good company."
+		then: "They are proud of you, down there. I can tell by the grass."
+	person WIDOW madam#machamp @widow, faces right, here if night
+		once: "My husband is lying here. And that is his MACHAMP. He stands beside the stone every night, and I stand beside him." "He wants to give you something. My husband taught it to him, to throw what one is holding. He never needed it. He never let anything go." ; give TM Fling
+		then: "He is a good listener. He listens with all four arms."
+	person MACHAMP MACHAMP#stone @machamp, faces down, here if night
+		cry MACHAMP ; "It holds an umbrella over the stone. It is not raining."
+	trainer STANLEY gentleman @15,11, faces left, sees 3
+		MURKROW, MAKUHITA
+		meet "My bird is dressed for the occasion. I also."
+		beaten "We take it with composure."
+		talk "One visits one's elders on Sundays. They never have other plans."
+	trainer IKUE breeder @22,6, faces down, sees 2
+		PIKACHU, HAPPINY
+		meet "We are picnicking with grandfather. He is that stone there."
+		beaten "Grandfather would have laughed!"
+		talk "We lay him a rice ball. In the evening it is gone. I do not ask which of them it was."
+	trainer JEREMY office @34,8, faces down, sees 3
+		DIGLETT_ALOLA, PIKIPEK
+		meet "I come here in the lunch break. Nobody telephones here."
+		beaten "And now I have to go back."
+		talk "It is so quiet. I have thought about asking for a desk here."
+	trainer KEONI schoolboy @15,20, faces left, sees 3
+		GASTLY, ZUBAT
+		meet "I made a bet that I dare to do my homework here!"
+		beaten "My homework is blown away! Honestly, this time!"
+		talk "Question four: what floats, and is not there? I know that one now."
+	trainer LEILA child-f @30,10, faces left, sees 3
+		HAPPINY
+		meet "She gave her stone to a grave. So it has two."
+		beaten "Now she wants it back. No, you may not!"
+		talk "She is very generous. She is also very sorry afterwards."
+	trainer BRAIDEN fan-m#umbreon @28,13, faces left, here if masters asked and night
+		UMBREON
+		meet "KAGETORA? He taught me to wait. And then he forgot that I was waiting."
+		beaten "Worth the waiting."
+		talk "We go to him together. By night, of course."
+		won: set braiden found
+	# ---- the second round of the petals: ILIMA, in a black tie
+	trainer ILIMA ilima#petal @ilima, faces left, here if mina petal and not ilima petal
+		GUMSHOOS (Strong Jaw; Crunch, Earthquake, Return, Super Fang), SMEARGLE (Own Tempo; Extreme Speed, Spore, Moonblast, Dragon Pulse), KOMALA (Comatose; Wood Hammer, Sucker Punch, Return, Earthquake; holding Silk Scarf)
+		meet "MINA wrote to me. In paint. I have had to frame the letter." "You are collecting petals. Mine is the orange one, and it is not to be had by asking." "This is no trial. Nobody is hiding in a hole. This is only ILIMA, and all he can do."
+		beaten "Oh. OH. That was not in my notes."
+		won: set ilima petal ; "Here, the ORANGE PETAL. My grandmother lies over there, she kept it in a book on table manners." ; "Next is MALLOW, in LUSH JUNGLE. Go hungry. But not too hungry."
+		talk "Next is MALLOW, in LUSH JUNGLE. Go hungry. But not too hungry."
+	person ILIMA ilima#after @19,12, faces down, here if ilima petal and not mina trial
+		"I come here to practise losing with dignity." "It went well today."
+	item Paralyze Heal @3,18
+	item Super Potion @17,4
+	item Big Mushroom @32,3
+	item TM Confide @34,2
+	hidden Spooky Plate @17,9
+	hidden Ether @20,10
+	hidden Great Ball @18,11
+	wild grass: GASTLY 40, DRIFLOON 20, ZUBAT 20, MURKROW 20, LINKITE 6, SHEETRICK 6, MISDREAVUS 5

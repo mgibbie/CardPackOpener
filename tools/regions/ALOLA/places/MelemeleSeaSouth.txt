@@ -1,0 +1,29 @@
+# South of the lab: a line of buoys, a sandbank with four trees, and sea rocks with something inside.
+place Melemele Sea South   kind sea, ground LAYOUT_ALOLA_MELEMELE_SEA_SOUTH, section Melemele Sea
+	north -> Hau'oli Outskirts, offset 0
+	west -> Melemele Sea, offset -32
+	north-2 -> Melemele Sea East, offset 48
+
+	trainer KELSIE swim-f @25,7, faces right, sees 4
+		FINNEON, STARYU
+		meet "Out here nobody hears you losing!"
+		beaten "The gulls heard it."
+		talk "At night FINNEON glows. I swim home behind him."
+	trainer KALANI swim-m @22,21, faces right, sees 3
+		MAREANIE, REMORAID, WISHIWASHI
+		meet "I have been bitten, stung and spat at today! By my OWN!"
+		beaten "And now beaten as well. A full day."
+		talk "MAREANIE looks as if she were smiling. She has just eaten a CORSOLA's arm."
+	trainer FRANCIS belt#island @61,20, faces left, sees 4
+		HAWLUCHA, CRABRAWLER
+		meet "I train on this island because nobody comes here!" "...YOU HAVE COME HERE!"
+		beaten "I must find a smaller island."
+		talk "A thousand punches in the morning, a thousand kicks in the evening. In between I am rather lonely."
+	person swimmer-f#bank @33,11, faces down
+		"PROFESSOR KUKUI waves from his window sometimes. Then something hits him, and he falls over." "Then he waves again."
+	item TM Rock Slide @11,13
+	item Big Pearl @71,19
+	item Super Repel @26,19
+	opens @12,20..@13,20 when sharpedo lent, shut like @11,20
+	wild water: TENTACOOL 40, MANTYKE 20, FINNEON 20, WINGULL 20, TUBJAW 8, REMORAID 2
+	wild rods: LUVDISC 25, WISHIWASHI 25, MAGIKARP 25, REMORAID 15, FINJOY 8, CLAMPERL 5, CORSOLA 5, GYARADOS 2, OCTILLERY 2, MAREANIE 2, GOREBYSS 1, HUNTAIL 1

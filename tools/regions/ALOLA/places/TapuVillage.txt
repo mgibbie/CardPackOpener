@@ -1,0 +1,80 @@
+# There was a village here. Now there are floors without houses, two houses that were lucky, and a snow mountain looking over the edge.
+place Tapu Village   kind town, ground LAYOUT_ALOLA_TAPU_VILLAGE
+	east -> Route 13, offset 2
+	south -> Route 14, offset -4
+	west -> Route 15, offset -14
+	door @west-house-door -> room West House
+	door @east-house-door -> room East House
+	door @lanakila-lift -> Mount Lanakila@lift   closed until PONI STAMP by LIFT MAN "Four stamps. I count them every time. Three is not four, I am sorry."
+
+	fly @fly-landing
+	sign @village-sign "TAPU VILLAGE." "IT WAS BIGGER ONCE."
+	sign @lift-sign "NORTH: THE LIFT. MOUNT LANAKILA." "FOUR STAMPS, PLEASE."
+	sign @road-sign "EAST: ROUTE 13. SOUTH: ROUTE 14." "WEST: ROUTE 15. BRING A TOWEL."
+	trainer ANGUS veteran-m#test @37,18, faces left, sees 2
+		SHELGON, GABITE, SLIGGOO
+		meet "Three children of dragons, and an old man who has to cook for them. One of us four is tired. Guess who."
+		beaten "They will be bigger one day. I shall be SMALLER. It will even out."
+		won: give Choice Specs "They were for reading. With them one reads only ONE book, though. The same one, again and again."
+		talk "Every one of those walls there was somebody's bedroom. I walk round them, not through."
+	person KIAI guide-m#road @barrier-guide, faces right, until acerola trial
+		"The way west is shut until ACEROLA has done her trial with you. ROUTE 15 is all water, and the AETHER HOUSE lies behind it. She does not want just anybody ringing there."
+	shut @choke-acerola, back right, until acerola trial by KIAI "Not yet! First ACEROLA! She has gone SOUTH, to the old shop."
+	person KIAI guide-m#road-after @barrier-guide, faces right, from acerola trial
+		"You were in the back room? She says there IS no back room. ...I do not ask any more. I sleep better. Off to ROUTE 15 with you."
+	person ACEROLA acerola#village @acerola, faces down, here if mudsdale lent and not acerola trial
+		before shop named: "{player}! You came all the way over the rubble! I am the guide round here. That was a school. That was a baker's. That was the king's summer house, so it was OURS. It had a bath!" "TAPU BULU knocked it all over, or it was the light-eater, long before, nobody is quite sure. The people went and built a MEGAMART on the guardian's ground. He knocked that over as well. He is very fair." "And there is my TRIAL! In the old shop! Down ROUTE 14! It is dark, and it is full of friends of mine! Come when you are ready. Or when you are not, that is even better!" ; set shop named
+		then: "Down ROUTE 14, on the hill, the shop with no light! I shall be standing there and looking as if I were ALIVE! That was a joke. I am."
+	person DULSE dulse#village @recon-squad, faces right, here if mudsdale lent and not light back
+		before squad heard: "We have measured these walls. They were broken from ABOVE. Six hundred of your years ago." "Something came through the sky here and wanted the light. The people of this place had only their lamps. They held them up. All of them." ; set squad heard
+		then: "At home we have songs about places like this. They have no tune. Nobody was in the mood."
+	person ZOSSIE zossie#village @22,10, faces left, here if mudsdale lent and not light back
+		"In that house there was a CHILD'S room. One can see where the bed stood. {player}, it is coming back. NECROZMA. We feel it in our teeth."
+	person LIFT MAN sinnoh_worker#lift @hapu, faces right, until PONI STAMP
+		"The lift goes up to MOUNT LANAKILA. PROFESSOR KUKUI has put it in. Four stamps, he said, not one fewer. Up there it is so cold that three kahunas are not enough to keep one warm."
+	person LIFT MAN sinnoh_worker#lift-after @hapu, faces right, from PONI STAMP
+		"FOUR stamps! The first four I have ever seen on one card! In you get. Do not touch the railing with your tongue. Somebody asks me every day whether that is really true."
+	person lab-m#disc @28,15, faces down
+		before alola champion: "I collect DISCS. I have fifty. My wife has asked me when we are going to buy a machine that plays them."
+		before disc prize given: "You are the CHAMPION! You must know EVERY move there is! Then you understand me! At last somebody understands me! Please take this, it is the only thing I have that is not round." ; set disc prize given ; give Razor Claw
+		then: "Fifty-one now. My wife has moved out. She has moved into the garage. With the machine."
+	person lab-m#ice @26,4, faces left
+		"This boulder came down off the mountain. It has frozen feet marks in it. They are going DOWNHILL. Whoever it was, he got out."
+	person tourist-f#floor @22,16, faces left
+		"I am standing in somebody's kitchen. One can see where the stove was. I have said good morning. It seemed right."
+	person old_man_2#floor @16,19, faces left
+		"I was born here. In the corner there. No, THERE. I still sweep it on Saturdays."
+	person little_boy#wall @8,12, faces left
+		before sharpedo lent: "I am building it up again! I have done four stones! It is going to be a HOTEL!"
+		then: "Nine stones! ACEROLA's kids help me! We have already got a GUEST! It is a DUCKLETT!"
+	person hiker#road @36,16, faces right
+		"I came down from the snow. My nose is still up there. If you find it, it is the red one."
+	item Super Potion @17,11
+	item Ultra Ball @37,24
+	item X Attack @36,9
+	wild grass: PELIPPER 30, SNORUNT 20, GUMSHOOS 15, RATICATE_ALOLA 15, VULPIX_ALOLA 10, ABSOL 10, ABYSSOUL 8, SANDSHREW_ALOLA 2
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("X Attack, X Defend, X Speed, X Special, X SpDef, X Accuracy, Dire Hit, Guard Spec")
+		use cafe(Tapu Cocoa)
+		person lass#trade @4,6, faces right
+			trade HAUNTER for GRAVELER_ALOLA named PEBBLE, holding Hard Stone
+				ask "I am scared of the dark, and somebody once told me: then get yourself something the dark is scared of. A HAUNTER! I will give you my GRAVELER. He is scared of nothing. He is also VERY heavy."
+				no "Then I shall sleep with the lamp on. The lamp IS the GRAVELER."
+				done "Boo! ...It said boo BACK! I love it!"
+		person psychic-f#center @11,5, faces down
+			"In the night one hears somebody setting tables here. One hears plates. Then it is over. It is not a sad sound."
+
+	room West House   ground LAYOUT_ALOLA_TAPU_VILLAGE_WEST_HOUSE
+		person OLD MAN old_man_1#map @6,4, faces up
+			"That was the village. This was us, that was the well, that was the girl I wanted to marry. She lived so close by! It was four steps! I needed nine years for them."
+		person old_woman#map @1,4, faces right
+			"It was FIVE steps. I counted, too. From the other side."
+		read @5,3 "A map of the village, with all the houses. Beside every one there is a name, in the same careful writing."
+
+	room East House   ground LAYOUT_ALOLA_TAPU_VILLAGE_EAST_HOUSE
+		person woman_1#window @4,3, faces up
+			"The window looks out to sea. In the storm the whole house moves. Then my son says: we are a BOAT."
+		person little_boy#beds @2,5, faces up
+			"WE ARE A BOAT!"

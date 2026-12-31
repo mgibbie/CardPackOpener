@@ -1,0 +1,130 @@
+# Rails, barns, hay, and cattle who go where they please. Three trees stand in the south road that were not there yesterday.
+place Paniola Ranch   kind route, ground LAYOUT_ALOLA_PANIOLA_RANCH
+	south -> Paniola Town, offset 0
+	north -> Route 5, offset 4
+	south-2 -> Route 6, offset 60
+	door @nursery-door -> room Nursery
+
+	fly @fly-landing
+	sign @ranch-sign "PANIOLA RANCH." "THE TAUROS ARE FRIENDLY. THEY ARE ONLY FRIENDLY VERY FAST."
+	sign @nursery-sign "POKéMON NURSERY." "QUIET, PLEASE. SOMEBODY IS JUST ABOUT TO HATCH."
+	sign @route-6-sign "ROUTE 6, DOWN THE HILL." "THE ROAD IS FREE. IF NOBODY IS STANDING IN IT."
+	sign @track-sign "THE TRACK." "RUNNERS: LEFT. TAUROS: EVERYWHERE."
+	sign @route-5-sign "ROUTE 5 AND BROOKLET HILL." "BRING SOMETHING AGAINST THE RAIN."
+	use photo-spot(@photo-spot, THE PADDOCKS IN THE MORNING.)
+	person MALLOW mallow#ranch @52,18, faces down, here if akala reached and not lana trial
+		before ranch lent: "You are here! I have four cans of milk and only two hands! Hold this. Thanks. No, that one too." "Listen: I PROMISED you something. This is a STOUTLAND. Not THAT one from the street, his cousin. He has the best nose in ALOLA. If something is lying hidden, he will find it." "Whistle, and he comes. He is yours as long as you walk our islands." ; set ranch lent ; give Dowsing Machine
+		then: "The STOUTLAND likes you. He has put his nose in your pocket." "LANA is waiting up at BROOKLET HILL, past ROUTE 5. Do not believe everything she tells you. She says it with such a straight face!"
+	person MILTANK MILTANK#ride @ride-miltank, faces left
+		cry MILTANK ; "It has a saddle on. It is ready whenever you are not."
+	person MILTANK MILTANK#heals @miltank-heals, faces down
+		heal "The MILTANK licks all your POKéMON once across the face. They look surprised, and much better."
+	person TAUROS TAUROS#one @tauros-1, wanders 2
+		cry TAUROS ; "It stamps. The hat of somebody or other is hanging on its left horn."
+	person TAUROS TAUROS#two @tauros-2, wanders 2
+		cry TAUROS
+	person TAUROS TAUROS#three @tauros-3, faces down
+		cry TAUROS ; "It rubs its forehead on the fence. The fence gives way."
+	person TAUROS TAUROS#four @tauros-4, faces left
+		cry TAUROS ; "It runs a lap in its sleep."
+	trainer AMANDA breeder @35,21, faces down, sees 2
+		LILLIPUP, GROWLITHE
+		meet "They have herded everything here already! Now they herd YOU!"
+		beaten "Sit! Good! That was for me, I meant myself."
+		talk "In the evenings I count them. There is always one too many."
+	trainer WESLEY breeder-m#wild @33,28, faces up, sees 2
+		TAUROS
+		meet "He is wound up today! He needs somebody who goes at him properly! Would you?"
+		beaten "Look at him! As gentle as a lamb. As a very wide lamb."
+		talk "When he is like this I polish his horns, and he hums."
+		won: give Scope Lens "I found this out in the field. He had trodden on it. It is not even scratched."
+	trainer MICAH star-m @14,23, faces left, sees 4
+		LILLIPUP, MAGNEMITE
+		meet "The dog fetches the sheep, MAGNEMITE fetches the buckets!"
+		beaten "And who fetches us now?"
+		talk "There are no sheep here at all. I must talk to the dog."
+	trainer GERALD gentleman @62,20, faces left, sees 5
+		SABLEYE
+		meet "I only came for the air. My SABLEYE came for the silver spoons."
+		beaten "Give the lady back her spoons."
+		talk "One dines very well on a ranch. One only has to count the cutlery afterwards."
+	trainer ELIZABETH madam @40,11, faces left, sees 4
+		CARBINK, FLABEBE
+		meet "Do you call that a hat? THIS is a hat."
+		beaten "My hat is crooked. Look away."
+		talk "I own a thousand TAUROS. I know them all by name. They are all called TAUROS."
+	person farmer#south @58,16, faces down
+		before lana trial: "Three trees in the south road, and NO shade under them. They SWEAT, if you look closely." "LANA has a can up there, for such cases."
+		then: "I gave them a push, and they said OW."
+	person boy#trees @70,34, faces down
+		before lana trial: "I have watered them. They held their breath." "Trees do not hold their breath."
+		before trees gone: "You have a watering can? Go on, go on! Pour some over the middle one!"
+		once: "HA! Did you see them RUN? I have never seen a tree run!" "Here, that was worth it." ; give Mystic Water
+		then: "I am waiting to see if the fence moves too."
+	person little_boy#rail @25,8, faces left
+		"I ride that one. In my head. He is very fast in my head."
+	# ---- the three SUDOWOODO, until LANA's can
+	person LEFT TREE SUDOWOODO#left @sudowoodo-1, faces up, until trees gone
+		"A tree. It is a very straight sort of tree."
+	person RIGHT TREE SUDOWOODO#right @sudowoodo-3, faces up, until trees gone
+		"A tree. A drop of sweat runs down its bark."
+	person STRANGE TREE SUDOWOODO#middle @sudowoodo-2, faces up, until trees gone
+		"A tree, standing in the middle of the road." "It is trying very hard to be a tree."
+	scene Three trees and a can   once, talk to STRANGE TREE, if lana trial and not trees gone
+		"You take out LANA's can and tip it a little."
+		STRANGE TREE !
+		cry SUDOWOODO
+		"All three trees scream."
+		black
+		STRANGE TREE vanishes
+		LEFT TREE vanishes
+		RIGHT TREE vanishes
+		light
+		"In the road there are three holes. From far off one hears somebody running, on very stiff legs."
+		set trees gone
+	# ---- the squad and what they carry with them
+	person SOLIERA soliera#ranch @soliera, faces down, here if lana trial and not ranch squad beaten
+		"It pretended to be something else, out of fear. We know that. We do that too."
+	person DULSE dulse#ranch @dulse, faces down, here if lana trial and not ranch squad beaten
+		"Three beings said that they were trees. We have noted them down as trees."
+	scene The squad and the trees   once, talk to DULSE, if lana trial and not ranch squad beaten
+		DULSE "The bearer of the light. Good. We have a question about these TREES."
+		DULSE "They ran away. Here, trees run away. In our world we have no trees. We did not know that this is not how it is done."
+		SOLIERA "He is embarrassed. He had made a drawing."
+		DULSE "We would like to measure you a second time. We have brought someone of ours. Be careful of the sting."
+		battle DULSE#ranch (POIPOLE, FURFROU)
+			beaten "Again brighter. The scale ends here. I must stick another piece of paper to it."
+		SOLIERA "Our small one LAUGHED while it fought. It has never laughed at home. It is dark there, you see. One does not laugh much."
+		give Sun Stone "This is a stone from here that has kept the light. We cannot take it along, it goes out. You have it."
+		set ranch squad beaten
+		black
+		DULSE vanishes
+		SOLIERA vanishes
+		light
+	item Ether @3,34
+	item Heal Ball @73,30
+	item Amulet Coin @54,11
+	item X Defend @38,7
+	item X SpDef @56,33
+	item Paralyze Heal @73,17
+	item Dire Hit @20,8
+	hidden Moomoo Milk @45,25
+	hidden Fresh Water @9,23
+	hidden Repel @55,13
+	hidden Soda Pop @20,36
+	hidden Super Repel @67,27
+	hidden Oval Stone @47,26
+	hidden Big Mushroom @15,20
+	wild grass: MUDBRAY 40, MAREEP 30, LILLIPUP 20, WOOLAM 6, FAWNLORA 6, MILTANK 5, TAUROS 5
+
+	room Nursery   ground LAYOUT_ALOLA_PANIOLA_RANCH_NURSERY
+		person HINA breeder#nursery @13,5, faces down
+			before nursery egg given: "Shh. Come here. Hold out your hands. Both." "It was left on our step last night, with a scarf round it. It needs somebody who walks a lot. You walk a lot." ; set nursery egg given ; give egg EEVEE
+			if not nursery stones given and (EEVEE in the party or UMBREON in the party or ESPEON in the party or VAPOREON in the party or JOLTEON in the party or FLAREON in the party): "THAT is it? From the EGG? Oh, look at it! It has your walk!" "Here, three stones. It can choose, or it can leave it. They are to be asked, never told." ; give Fire Stone ; give Water Stone ; give Thunder Stone ; set nursery stones given
+			then: "Keep it warm. Tell it where you are walking. They hear that."
+		person lass#eggs @3,9, faces up
+			once: "I read to the eggs at night. This one here always wriggles at the exciting bits." "And this is for you. I have two of them, and only one bag." ; give TM Attract
+			then: "Chapter nine. The princess has a ROCK HEAD. The eggs adore it."
+		person old_woman#nursery @12,9, faces left
+			"I have hatched four thousand. I remember every single face." "They remember mine. That is why they are so cheerful."
+			day care

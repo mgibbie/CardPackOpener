@@ -1,0 +1,32 @@
+# A round floor, a ring of stones, and a stand with something on it that glitters. Nobody says that you should not take it.
+place Vast Poni Canyon Trial Bowl   kind route, ground LAYOUT_ALOLA_VAST_PONI_CANYON_TRIAL_BOWL, section Vast Poni Canyon
+	south -> Vast Poni Canyon Trial Corridor, offset 4
+	north -> Altar of The Sunne, offset 0
+
+	shut @choke-canyon, back down, until canyon trial "A gate of stone. In the middle is a hollow, the size of a crystal. Behind it a white stair goes up, up, up."
+	scene The trial without a captain   once, step on @totem-stand, if squad test and not canyon trial
+		"On the stand lies a crystal. No guide, no captain, no rules. Only this one stone, and very, very much silence."
+		choose "What do you do?" Take it, Bow first
+			Take it: "You take it. It is warm. Above you something stops breathing."
+			Bow first: "You bow. Above you something bows, too. It rattles. THEN you take the crystal."
+			leave: "You wait. The canyon waits. It has more practice. In the end you take it."
+		shake
+		cry KOMMO_O
+		black
+		BIGKOMMO appears at @12,14
+		light
+		you face down
+		"It has jumped down from the topmost edge, and it landed on its feet. It is as high as a house. It clenches its fists, and all its scales ring out like a bell."
+		battle wild KOMMO_O, boss, no catching
+			gone: "It gets up. It holds a claw out to you. You take hold of ONE finger, and shake it."
+			ran: "It has seen enough. It holds a claw out to you. You take hold of ONE finger, and shake it."
+		black
+		BIGKOMMO vanishes
+		light
+		heal
+		"In your hand lies the DRAGONIUM Z. Nobody is here to show you the pose. You try one. From behind the stones comes a very faint rattling. It could be applause."
+		give Dragon Fang
+		give TM Dragon Claw
+		"You lay the crystal in the hollow of the gate, and it fits. Then the gate gives it back to you, and opens."
+		set canyon trial
+	read @9,5 "A stone guardian. It has moss on its head, and somebody has knitted it a scarf. It says HAPU on the scarf."

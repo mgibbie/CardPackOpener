@@ -321,13 +321,16 @@ export function regionOfMap(mapId, fallback) {
 
 // badges required to use an HM field move in this region (0 = always allowed)
 export function hmReq(region, hmId) {
-	return HM_GATE[regionKey(region)]?.[hmId] || 0;
+	const n = HM_GATE[regionKey(region)]?.[hmId];
+	return typeof n === 'number' ? n : 0;
 }
 
 /** The badge you lack to use a field move in this region ({ id, name, leader }), null when you may use it. */
 export function badgeWanted(region, hmId) {
 	const rk = regionKey(region), named = HM_BADGE[rk]?.[hmId];
 	if (named) return has(rk, named) ? null : list(rk).find(b => b.id === named) || null;
+	const lent = HM_GATE[rk]?.[hmId];   // { flag, name }: no badge, but something the story hands over (ALOLA's rides)
+	if (lent?.flag) return EXTRA.get(rk)?.(lent.flag) ? null : { id: '', name: lent.name, leader: '' };
 	const req = hmReq(rk, hmId);
 	return req > count(rk) ? list(rk)[req - 1] || { id: '', name: 'right badge', leader: '' } : null;
 }

@@ -1,0 +1,31 @@
+# A white stair between flags, a gate of glass, and nobody who has ever walked through it. The paint is still wet.
+place Mount Lanakila Plaza   kind town, ground LAYOUT_ALOLA_MOUNT_LANAKILA_PLAZA, section Pokemon League
+	south -> Mount Lanakila High Mountainside, offset 0
+	door @league-door -> Pokémon League@mat
+
+	fly @fly-landing
+	sign @league-sign "THE POKéMON LEAGUE OF ALOLA." "NEW! PLEASE WIPE YOUR SHOES."
+	person HAU hau#plaza @hau, faces down, here if crater free and not alola champion
+		before elixer given: "{player}! You're here! I came by CHARIZARD! It's SO high! I had my eyes shut and a MALASADA in my mouth!" "It was dark up there in the crater, wasn't it? I walked past it yesterday and felt SAD. Without knowing why. And today I'm not any more!" ; give Max Elixer "Here! That's for the way in! From GRANDPA! He said, only give it away if you're really sure. I'm really sure!" ; set elixer given
+		then: "Go in! I'm coming too. LATER. I've got something planned. It's a SURPRISE. I'm not saying anything. ...It's got something to do with a CHAIR."
+	person GLADION gladion#plaza @gladion, faces right, here if crater free and not alola champion
+		"...I did not wave." "HAU says I did wave."
+	person ace-f#plaza @24,12, faces left
+		before alola champion: "You are the FIRST! Do you know that? In there everything is brand-new! They are still peeling the film off the thrones!"
+		then: "Now there's a scratch in the floor of the big hall. PROFESSOR KUKUI has had a rope put round it. A sign says: THE FIRST ONE."
+	person hiker#stairs @15,17, faces up
+		"Seventy-seven steps! And on the last one stands a man who asks whether you've wiped your SHOES!"
+	person old_man_1#edge @8,13, faces down
+		before alola champion: "When I was a boy one brought up here only stones. One for every person who was gone. Now they have built a house for the LIVING. I think that is all right."
+		then: "I've put a stone here for you as well. Not because you are gone. Because you CAME."
+	person schoolboy#plaza @22,17, faces left
+		"I've built a SNOW LEAGUE! There are four snowmen, and I beat them all! The last one has fallen on me!"
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Full Heal, Max Repel, Revive, Ice Heal, Dusk Ball, Timer Ball, Quick Ball")
+		use cafe(Tapu Cocoa)
+		person MADAM MEMORIAL old_woman#moves @4,6, faces right
+			move reminder
+		person ace-m#center @11,5, faces down
+			"I heal, I go out, I look at the door, I come back in. The nurse knows my name now."

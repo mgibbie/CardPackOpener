@@ -4,6 +4,7 @@ import { GYM_LINE } from './blockers.js';
 import { SHARED_REGIONS, johKantoOpen } from './johkanto_gate.js';
 import * as Story from './events.js';
 import { battle, world } from './ow_core.js';
+import { ALOLA_HOME, alolaHints, alolaLegendsCaught } from './ow_alola_legends.js';
 import { KALOS_FIVE, kalosHints, kalosLegendsCaught } from './ow_kalos_legends.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { SINNOH_ROSTER } from './ow_sinnoh.js';
@@ -18,9 +19,9 @@ import { EXTRA_REGIONS } from './regions_extra.js';
 const JOHKANTO_GYMS = GYM_LINE.JOHKANTO;
 // the first of them still unbeaten: whatever a save took out of turn, the guards leave this one open
 const nextJohkanto = () => JOHKANTO_GYMS.find(([, , badge]) => !Badges.has('JOHKANTO', badge));
-// every legendary the game holds: the placed ones (a map may hold several: an array), and SINNOH's, UNOVA's and KALOS's, met there
+// every legendary the game holds: the placed ones (a map may hold several: an array), and SINNOH's, UNOVA's, KALOS's and ALOLA's, met there
 export function legendRoster() {
-	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER, ...UNOVA_THIRTEEN.map(e => e.species), ...KALOS_FIVE.map(e => e.species)])];
+	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER, ...UNOVA_THIRTEEN.map(e => e.species), ...KALOS_FIVE.map(e => e.species), ...ALOLA_HOME.map(e => e.species)])];
 }
 export function legendStats() {
 	const species = legendRoster();
@@ -30,7 +31,7 @@ export function legendStats() {
 function legendRumor() {
 	const entry = Object.entries(LEGENDARY_ENCOUNTERS).flatMap(([map, v]) => [v].flat().map(e => [map, e]))
 		.find(([, e]) => !e.home && !Dex.isCaught(e.species) && !Story.getFlag(e.flag) && (!e.requires || e.requires()));
-	if (!entry) return openHints()[0] || kalosHints()[0] || null;
+	if (!entry) return openHints()[0] || kalosHints()[0] || alolaHints()[0] || null;
 	const pretty = entry[0].replace(/^MAP_(JOHKANTO_)?/, '').replace(/_/g, ' ');
 	return `Rumor places ${(battle.data?.species?.[entry[1].species]?.name || entry[1].species).toUpperCase()} in ${pretty}.`;
 }
@@ -81,18 +82,18 @@ const townOf = r => r.arrive.label.replace(/\s*\(.*\)$/, '').toUpperCase();
 /** Where the one you are in points: its first errands, its GYMS one by one, its League. */
 function landLine(r) {
 	const list = Badges.list(r.region), left = list.filter(b => !b.earned).length;
-	if (!left) return `All ${list.length} ${r.region} badges! The ${r.region} POKeMON LEAGUE waits beyond Victory Road.`;
+	if (!left) return `All ${list.length} ${r.region} ${r.marks || 'badges'}! The ${r.region} POKeMON LEAGUE waits ${r.league || 'beyond Victory Road'}.`;
 	const errand = left === list.length && (r.first || []).find(e => !Story.getFlag(e.until));
 	if (errand) return errand.text;
 	const up = r.badges[list.findIndex(b => !b.earned)];
-	return `${r.region} awaits: ${left} of its GYMS remain.${up.town ? ` Next: ${up.leader.toUpperCase()}, ${up.town.toUpperCase()}.` : ''}`;
+	return `${r.region} awaits: ${left} of its ${r.walls || 'GYMS'} remain.${up.town ? ` Next: ${up.leader.toUpperCase()}, ${up.town.toUpperCase()}.` : ''}`;
 }
-// ...", in HOOPA's rings, in UNOVA and in KALOS": only the places that still hide one you have not caught
+// ...", in HOOPA's rings, in UNOVA, in KALOS and in ALOLA": only the places that still hide one you have not caught
 function whereabouts() {
 	const some = list => list.some(e => !Dex.isCaught(e.species));
 	const at = [
 		some(Object.values(LEGENDARY_ENCOUNTERS).flat().filter(e => e.ring)) && "HOOPA's rings",
-		some(UNOVA_THIRTEEN) && 'UNOVA', some(KALOS_FIVE) && 'KALOS',
+		some(UNOVA_THIRTEEN) && 'UNOVA', some(KALOS_FIVE) && 'KALOS', some(ALOLA_HOME) && 'ALOLA',
 	].filter(Boolean).map(p => 'in ' + p);
 	return at.length ? `, ${at.slice(0, -1).join(', ')}${at.length > 1 ? ' and ' : ''}${at.at(-1)}` : '';
 }
@@ -100,8 +101,8 @@ function whereabouts() {
 function huntLine() {
 	const { caught, total } = legendStats();
 	if (caught >= total) return '';
-	// UNOVA's and KALOS's are met there, each its own way: a region you have begun gives its hint, the one you are in first
-	const hints = [['Unova', 'UNOVA_BEGUN', openHints], ['Kalos', 'KALOS_BEGUN', kalosHints]].filter(([, on]) => Story.getFlag(on));
+	// UNOVA's, KALOS's and ALOLA's are met there, each its own way: a region you have begun gives its hint, the one you are in first
+	const hints = [['Unova', 'UNOVA_BEGUN', openHints], ['Kalos', 'KALOS_BEGUN', kalosHints], ['Alola', 'ALOLA_BEGUN', alolaHints]].filter(([, on]) => Story.getFlag(on));
 	hints.sort((a, b) => (world.current?.name || '').startsWith(b[0]) - (world.current?.name || '').startsWith(a[0]));
 	const own = hints.map(([, , open]) => open()[0]).find(Boolean);
 	return `${total - caught} legendary POKeMON are still out there${whereabouts()} (${caught}/${total}). ${own || legendRumor() || ''}`;
@@ -119,7 +120,7 @@ export function postgameLog() {
 	// a row for each region past SINNOH that is open, whichever you take first
 	if (Badges.isChampion('SINNOH')) for (const r of EXTRA_REGIONS.filter(e => e.open)) {
 		const won = Badges.isChampion(r.region), n = Badges.count(r.region), of = Badges.list(r.region).length;
-		rows.push({ label: won ? `${r.region}: CHAMPION` : begun(r) ? `${r.region}: ${n}/${of} BADGES` : `${r.region}: S.S. ANNE, VERMILION HARBOR`, state: won ? 'done' : 'current', past: true });
+		rows.push({ label: won ? `${r.region}: CHAMPION` : begun(r) ? `${r.region}: ${n}/${of} ${(r.marks || 'badges').toUpperCase()}` : `${r.region}: S.S. ANNE, VERMILION HARBOR`, state: won ? 'done' : 'current', past: true });
 	}
 	const { caught, total } = legendStats();
 	rows.push({ label: `LEGENDS — ${caught}/${total}`, state: caught >= total ? 'done' : (Badges.isChampion('SINNOH') ? 'current' : 'locked'), past: Badges.isChampion('SINNOH') });
@@ -132,6 +133,11 @@ export function postgameLog() {
 		const n = kalosLegendsCaught(), of = KALOS_FIVE.length;
 		rows.push({ label: `LEGENDS OF KALOS — ${n}/${of}`, state: n >= of ? 'done' : 'current', past: true });
 		for (const label of kalosHints()) rows.push({ label, state: 'current', past: true });
+	}
+	if (Story.getFlag('ALOLA_BEGUN')) {
+		const n = alolaLegendsCaught(), of = ALOLA_HOME.length;
+		rows.push({ label: `LEGENDS OF ALOLA — ${n}/${of}`, state: n >= of ? 'done' : 'current', past: true });
+		for (const label of alolaHints().slice(0, 5)) rows.push({ label, state: 'current', past: true });
 	}
 	return rows;
 }

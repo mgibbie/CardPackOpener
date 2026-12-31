@@ -1,0 +1,66 @@
+# Sand, and wind above the sand, and something in the wind that would like to know what is in your shoe.
+place Poni Coast   kind sea, ground LAYOUT_ALOLA_PONI_COAST
+	south -> Poni Plains, offset -16
+	north -> Poni Gauntlet, offset 8
+
+	trainer STEVE tourist-m#ledge @15,9, faces right, sees 3, class Sightseer
+		EXEGGUTOR
+		meet "A photo! Would you hold the camera? No? Then a FIGHT! I'll have it painted!"
+		beaten "My eyes were shut, weren't they?"
+		talk "I've got four hundred photos of this coast. There's sand on all of them. INSIDE the camera."
+	trainer REIKA punk-girl#coast @29,7, faces left, sees 3
+		EXEGGUTOR_ALOLA
+		meet "He's TEN METRES tall and he's afraid of seagulls. If you laugh, you'll have ME to deal with!"
+		beaten "Nobody laughed. Good. Thanks."
+		talk "When the wind drops he sees as far as KANTO. Then he gets homesick. He's never been there."
+	trainer ANTON camper#coast @16,19, faces right, sees 3, class Youth Athlete
+		SANDSLASH_ALOLA
+		meet "Eleven kilometres along the beach! In the SAND! AGAINST the wind! And NOW you! HA! I can't feel my LEGS any more!"
+		beaten "I can feel them again. Oh no."
+		talk "SANDSLASH only rolls. I run. And who gets there first? We don't talk about it."
+	trainer DEVIN tourist-m#east @32,19, faces left, sees 3, class Sightseer
+		GEODUDE, GRAVELER, GOLEM
+		meet "Three brothers! One's little, one's middling, one's round! They always come one after the other! Out of POLITENESS!"
+		beaten "And now all together: BOW!"
+		talk "The guidebook says: BRING NOTHING, TAKE NOTHING WITH YOU. I've got three stones. They came of their own accord."
+	trainer NORIKO tourist-f#east @37,19, faces left, sees 3, class Sightseer
+		NINETALES, SANDSLASH
+		meet "My DEVIN is over there. He said he'd go for ICE CREAM. That was on Tuesday. I'm in the right mood. FIGHT!"
+		beaten "And he can't even hear it, with this wind!"
+		talk "NINETALES warms my feet. DEVIN has cold ones. That's really the whole problem."
+	trainer AIDEN hiker#north @34,10, faces left, sees 3, class Firefighter
+		OCTILLERY, CLAWITZER
+		meet "Fire brigade! It isn't burning! I'm TESTING! WATER, MARCH!"
+		beaten "Fire's out. I'm out, too."
+		talk "It's never burned here. There's only sand. I asked for this post. I'm a very CAREFUL person."
+	standing DUGTRIO_ALOLA#dust-one @dust-1, faces down
+		"A cloud of dust stops in front of you. It waits. Then three heads come out of the ground, and every one of them has the better hairdo."
+		cry DUGTRIO_ALOLA
+		fight
+			gone: "Three heads, three directions, one hole."
+			ran: "The cloud whirls on. It was not about you at all."
+	standing DUGTRIO_ALOLA#dust-two @dust-2, faces down
+		"The sand boils. Something is digging up out of it, very fast, and shaking its hair out."
+		cry DUGTRIO_ALOLA
+		fight
+			gone: "The hole closes. On top of it lies one golden hair."
+			ran: "The hole closes. It was only looking to see what the weather was like."
+	standing DUGTRIO_ALOLA#dust-three @dust-3, faces down
+		"This cloud does not move. It BREATHES."
+		cry DUGTRIO_ALOLA
+		fight
+			gone: "The sand slides down again. Three very satisfied humps remain."
+			ran: "You go backwards, on tiptoe. Something under it sighs, three times."
+	read @photo-spot "The last ledge before the sea. Far below lies a cove, and nobody has ever stood in it. There are footprints there."
+	item TM Dark Pulse @47,13
+	item Star Piece @48,14
+	item Protein @44,24
+	hidden Max Revive @7,12
+	rock @46,13
+	rock @46,14
+	scene Something under the sand   every time, step on @14,13
+		"The sand under your shoes gives way a little. Then it pushes back."
+		battle wild TERLARD
+			gone: "The sand lies flat, as if somebody had stroked it smooth."
+			ran: "It digs itself in. Only the wind knows where."
+		you walk down 1

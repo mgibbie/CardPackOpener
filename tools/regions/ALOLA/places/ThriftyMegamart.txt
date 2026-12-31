@@ -1,0 +1,126 @@
+# It is dark. It smells of cardboard and old sugar. Somewhere a trolley is rolling, and nobody is shopping.
+place Thrifty Megamart   kind building, ground LAYOUT_ALOLA_THRIFTY_MEGAMART, section Thrifty Megamart ruin, music firered_MUS_POKE_TOWER
+	door @mat -> Route 14@megamart-door
+	door @back-room-door -> room Back Room   closed until door rattled "A smooth wall. There is a calendar hanging on it."
+
+	use photo-spot(@photo-spot, NOBODY BEHIND YOU. PROBABLY.)
+	read @13,3 "THRIFTY MEGAMART. MORE FOR LESS." "Somebody has crossed out MORE. Somebody else has crossed out LESS."
+	person ACEROLA acerola#trial @acerola, faces left, until acerola trial
+		before megamart begun: "You came! You came right IN!"
+		before totem seen: "Follow your ears! It rolls, it rattles, it jumps! And at the end there is a door."
+		then: "You are quite pale! Wonderful!"
+	scene The trial in the dark   once, talk to ACEROLA, until megamart begun
+		ACEROLA "ALOLA, {player}! Welcome to my trial! This was a shop, and then TAPU BULU was cross, and since then only the ones shop here who need nothing any more."
+		ACEROLA "They are not wicked. They are only bored! Nobody has bought anything for fifty years!"
+		ACEROLA "I lend you my box camera. When something moves that ought not to move, take a PICTURE of it! They love that! And then they want to play."
+		"You have got a box camera, with a ribbon round it."
+		ACEROLA "The belt at the tills, the trolley in the west, and the three dolls. One of the three is not a doll. When you have found them all, somebody will knock. At the back, in the east."
+		ACEROLA "I shall wait here. I would come along, but then they always do MY hair."
+		set megamart begun
+	# ---- the belt
+	scene The belt at the tills   once, step on @10,18..@12,18, if megamart begun and not belt seen
+		"The belt starts running. There is no current in the house. It carries a tin of soup past you, and then the same tin again."
+		"You lift the camera. Click."
+		"On the picture somebody is sitting at the till. He is round, he is violet, and he would like to know whether you have a card."
+		battle wild GASTLY, no catching
+			gone: "The belt stops. A receipt comes out of the till. It says: THANK YOU. COME AGAIN. PLEASE."
+			ran: "The belt stops. A receipt comes out of the till. It says: THANK YOU. COME AGAIN. PLEASE."
+		set belt seen
+	# ---- the trolley
+	scene The trolley   once, step on @7,13..@9,13, @7,14..@9,14, if megamart begun and not trolley seen
+		shake
+		"A trolley rolls out of the dark, very straight, stops in front of your feet, and waits." "There is a shopping list in it. LIGHT BULBS. LIGHT BULBS. LIGHT BULBS."
+		"You lift the camera. Click."
+		"On the picture there are two hands on the handle. Behind the hands there is nothing."
+		battle wild HAUNTER, no catching
+			gone: "The hands let go. The trolley rolls back to its place, and one can hear it being put in line."
+			ran: "The hands let go. The trolley rolls back to its place, and one can hear it being put in line."
+		set trolley seen
+	# ---- the dolls
+	person LEFT DOLL CLEFAIRY#left @doll-1, faces down, until doll seen
+		"A plush CLEFAIRY, special offer. It hangs a hand's breadth above the floor." "You wave your hand underneath. No string. It does not breathe. It is really only a doll, and SOMEBODY is holding it up."
+	person RIGHT DOLL JIGGLYPUFF#right @doll-2, faces left, until doll seen
+		"A plush JIGGLYPUFF, special offer. It hangs in the air and turns slowly round." "There is a price tag on its foot. It is really only a doll."
+	person DOLL GENGAR#third @doll-3, faces down, until doll seen
+		"A plush GENGAR. It is very well made. There is no price tag on it."
+	scene The third doll   once, talk to DOLL#third, if megamart begun and not doll seen
+		"A plush GENGAR. It is very well made. It has no price tag. It has gooseflesh."
+		"You lift the camera. It smiles. Click."
+		battle wild GENGAR, no catching
+			gone: "It laughs until it has to sit down. At the back, in the other corners, two dolls drop to the floor."
+			ran: "It laughs until it has to sit down. At the back, in the other corners, two dolls drop to the floor."
+		set doll seen
+		black
+		DOLL vanishes
+		LEFT DOLL vanishes
+		RIGHT DOLL vanishes
+		light
+	# ---- the door
+	scene Somebody knocks   once, step on @23,4, @25,4, @24,5, if belt seen and trolley seen and doll seen and not door rattled
+		sound ui_select
+		"Something rattles at a door. From INSIDE." "You are quite sure that there was no door here before."
+		"You lift the camera. Click. The rattling stops."
+		"On the picture there is only a door. It is open by a crack. In the picture. And now it is so here, too."
+		set door rattled
+	# ---- the word of the captain
+	scene There is no back room   once, talk to ACEROLA, if totem seen and not acerola trial
+		ACEROLA "Belt! Trolley! Doll! All three! And you did not scream once! I heard that you did not!"
+		ACEROLA "And? Which one was the totem? The totem is always in one of the pictures!"
+		"You tell her of the back room, with the PIKACHU on the walls, and of the thing under the rag."
+		ACEROLA ...
+		ACEROLA "Which back room?"
+		ACEROLA "{player}. There is a WALL there. I come here every week. I have hung a calendar on it."
+		ACEROLA "...Oh! OH! Then it LIKES you! It has never shown it to ME!"
+		ACEROLA "Trial DONE! The GHOSTIUM Z! Hang your arms down and then jump, as if you wanted to frighten your own mother! And ten of these. They work best in the dark. Like me!"
+		give Dusk Ball 10
+		ACEROLA "Come to my home! The AETHER HOUSE! From TAPU VILLAGE to the west, and across the water! LILLIE is there already, and there is soup!"
+		set acerola trial
+		black
+		ACEROLA vanishes
+		light
+	# ---- after the League
+	standing MIMIKYU @gengar, here if alola champion and night
+		"In the middle of the aisle sits something small under a rag. Two ears are painted on the rag. One of them is bent."
+		"It has recognised you. It has got dressed up. It has drawn the cheeks NEW."
+		cry MIMIKYU
+		fight
+			gone: "It trundles off. It looks round twice. Both times you wave."
+			ran: "It has put a tin of soup in front of your feet. That is probably a present."
+	wild floor: SHUPPET 30, HAUNTER 30, GOLBAT 20, KLEFKI 15, VOODOLL 6, BROKENSTEIN 6, MIMIKYU 5, GENGAR 2
+
+	room Back Room   ground LAYOUT_ALOLA_THRIFTY_MEGAMART_BACK_ROOM, music firered_MUS_POKE_TOWER
+		read @6,4 "PIKACHU. PIKACHU. PIKACHU with a hat. All of them are cut out by hand, along the line, very carefully."
+		read @3,8 "A child's drawing of PIKACHU. The ears are right. The rest has been rubbed out and drawn again so often that there is a hole in the paper."
+		scene The thing under the rag   once, step on @7,8..@8,8, until totem seen
+			you walk to @6,6
+			you face up
+			"A very small room. From the floor to the ceiling there are pictures of PIKACHU on the walls."
+			"On the stool lies a rag. It has two ears. You lift the camera, and look through it."
+			"The stool is EMPTY."
+			choose "And now?" Look behind you, Look up, Go home
+				Look behind you: "You turn round. Very slowly. One does that wrong every time."
+				Look up: "Nothing. Only a drawing. The drawing is looking PAST you."
+				Go home: "A good idea. You turn round to the door."
+				leave: "Something is breathing on your neck."
+			BIGMIMIKYU appears at @6,8
+			you face down
+			cry MIMIKYU
+			"There it stands. As big as a wardrobe. It has painted a smile on itself, a little crooked. Under the rag something black has begun to stretch."
+			battle wild MIMIKYU, boss, no catching
+				gone: "The head tips over to one side. It holds it on with a claw. Then it sees the camera, and STANDS STILL. It wants a picture. A nice one."
+				ran: "The head tips over to one side. Then it sees the camera, and STANDS STILL. It wants a picture. A nice one."
+			"You take a nice one. It looks at it for a long time. Then it finds a free place on the wall, between two PIKACHU, and hangs it up."
+			heal
+			set totem seen
+			black
+			BIGMIMIKYU vanishes
+			light
+			"The room is quite still. On the stool lies only a rag."
+		standing MARSHADOW @mimikyu, here if alola champion and night
+			"It is night, and the room has no lamp. All the same you have TWO shadows."
+			"The second one stands up. It has got a green flame on its head, and it does everything that you do. A moment EARLIER."
+			cry MARSHADOW
+			fight, boss
+				gone: "It has slipped under the door. For the rest of the way your own shadow walks a little closer to you."
+				caught: "The ball throws no shadow. You turn it round twice. It throws none."
+				ran: "It has lain down flat on the floor again. It is copying the stool now."

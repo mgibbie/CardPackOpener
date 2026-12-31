@@ -1,0 +1,43 @@
+# The third lake, the deepest, and the captain's gate at the foot of it.
+place Brooklet Hill Low Pond   kind route, ground LAYOUT_ALOLA_BROOKLET_HILL_LOW_POND, section Brooklet Hill
+	north -> Brooklet Hill Middle Pond, offset 14
+	south -> Brooklet Hill Totem's Den, offset 4
+
+	sign @low-pond-sign "LOW POND." "THE BIG ONE LIVES DOWNSTAIRS."
+	person LAPRAS LAPRAS#three @lapras-shore, faces left, here if shoal chased and not shoal cornered
+		cry LAPRAS
+	scene Out on the third lake   once, talk to LAPRAS, if shoal chased and not shoal cornered
+		cry LAPRAS
+		black
+		wait 1
+		light
+		"No fish. Only one large bubble, and in it somebody who does not like visitors."
+		battle wild DEWPIDER, no catching
+			gone: "Under you, something as long as a ship swims to the south, through the gate, into the last pool."
+			ran: "Under you, something as long as a ship swims to the south, through the gate, into the last pool."
+		"From the shore somebody waves. The captain's gate is open."
+		set shoal cornered
+		black
+		LAPRAS vanishes
+		light
+	person MAKO guide-m#gate @21,26, faces up
+		before shoal cornered: "The captain's gate. Behind it lies the den, and in it lies something with a lot of teeth. Or a lot of somethings with a few teeth." "First the three lakes. Then the gate."
+		before lana trial: "It swam right through under the gate. I felt it in my knees." "LANA is down there. She is humming. That is no good sign."
+		then: "Since then it only rains here when one asks for it."
+	shut @18,27..@22,27, back up, until shoal cornered by MAKO "First the three lakes, please. Then the gate."
+	trainer HAL fisher @32,20, faces right, sees 3
+		TENTACOOL
+		meet "It has two arms and I have two arms, and we are NOT holding hands!"
+		beaten "We are holding hands. I cannot let go."
+		talk "Slowly, finger by finger. Ow."
+	trainer JOHNNY veteran-m @28,24, faces down, sees 2
+		WINGULL, MANTYKE, BARBOACH
+		meet "Forty years at this lake! I know every drop of it!"
+		beaten "That drop there was new."
+		talk "One does not fish to catch something. One fishes so that nobody asks what one is doing."
+		won: give Damp Rock "It lay in my shoe for forty years. It has never dried out."
+	item Hyper Potion @11,25
+	hidden Max Repel @39,18
+	wild grass: WINGULL 20, PSYDUCK 20, POLIWAG 20, PARAS 10, DEWPIDER 10, MORELULL 10, SURSKIT 10, SPONEE 8, LILLIPUP 4
+	wild water: POLIWAG 27, DEWPIDER 13, PSYDUCK 13, SURSKIT 13, FINNEON 13, TENTACOOL 13, BUBBALO 8, WINGULL 7, BRIONNE 2
+	wild rods: MAGIKARP 66, WISHIWASHI 25, GOLDEEN 20, BASCULIN 18, ALOMOMOLA 10, GYARADOS 3, FEEBAS 2, SEAKING 2

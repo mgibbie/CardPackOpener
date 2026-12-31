@@ -1,0 +1,25 @@
+# Old red stone, and the desert has moved in through a hole in the wall. At the back somebody rings a bell in his sleep.
+place Ruins of Abundance   kind cave, ground LAYOUT_ALOLA_RUINS_OF_ABUNDANCE
+	door @mat -> Haina Desert Fourth@north
+	stairs @inner-door <-> Inner@mat
+
+	read @5,11 "A face is carved into the floor. It has horns, and its eyes are shut. A red line runs out of its nose, right across the room."
+	read @3,3 "On the wall: a man who gives another man a sheaf of corn. Behind them stands somebody large with a bell. HE has given it to BOTH."
+	read @4,5 "The table of gifts. Three ears of corn, a nut, and a receipt from a supermarket. Somebody has a sense of humour."
+	person belt#hall @9,13, faces up, until alola champion
+		"I wanted to move the heavy stones. I had trained for it for a year. The stones had been training for LONGER."
+	person old_man_1#hall @8,13, faces up, from alola champion
+		"I brought him apples. The old ones say one must not ask him for anything. One must bring something, and then talk about the weather."
+
+	room Inner   ground LAYOUT_ALOLA_ROOM_RUIN_INNER
+		read @4,16 "On the wall is a picture: a bull tears out a tree. On the next one he is planting it again. On the third he is asleep underneath it. That is the whole story."
+		read @7,15 "Scratched into the stone, very small: SORRY ABOUT THE LAWN. SIGNED: THE MANAGEMENT."
+
+	room Altar   ground LAYOUT_ALOLA_ROOM_RUIN_ALTAR
+		standing TAPU BULU @7,9, here if alola champion
+			"It smells of cut grass. Between the flagstones little green blades are coming up, and they were not there when you came in."
+			"TAPU BULU hangs in the air, half asleep. He opens one eye. He rings his bell, once. That is probably a great compliment."
+			cry TAPU_BULU
+			fight, boss
+				ran: "He has already gone back to sleep. All round him there is a lawn."
+	stairs Inner@altar-door <-> Altar@mat

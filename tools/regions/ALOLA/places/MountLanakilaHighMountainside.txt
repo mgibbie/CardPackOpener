@@ -1,0 +1,28 @@
+# Above the clouds. The snow is so deep that it swallows every word, and near the top the first flags stand in the wind.
+place Mount Lanakila High Mountainside   kind route, ground LAYOUT_ALOLA_MOUNT_LANAKILA_HIGH_MOUNTAINSIDE, section Mount Lanakila
+	east -> Mount Lanakila Outer Ledge, offset 10
+	north -> Mount Lanakila Plaza, offset 0
+
+	sign @league-sign "THE POKéMON LEAGUE OF ALOLA." "STRAIGHT ON. YOU CANNOT MISS IT. IT IS THE BUILDING."
+	person ARISTO veteran-m#rest @21,11, faces left, until ANUHEA #terrace beaten and MINTY #cave beaten and ELLA #cave beaten and PEREN #cave beaten and JADA #cave beaten and KAIMANA #cave beaten and BREON #cave beaten and SETH #west beaten and KAILEE #west beaten and ALONSA #west beaten and OVID #west beaten and ALLON #ledge beaten and EIMAR #bear beaten and CRAIG #crab beaten and JASON #eagle beaten
+		"I am ARISTO. This mountain has fifteen people on it who are waiting for somebody like you. Beat every one of them. The crooked cave in the west, too." "Then I shall take my hands out of my pockets."
+	trainer ARISTO veteran-m#fight @22,11, faces left, from ANUHEA #terrace beaten and MINTY #cave beaten and ELLA #cave beaten and PEREN #cave beaten and JADA #cave beaten and KAIMANA #cave beaten and BREON #cave beaten and SETH #west beaten and KAILEE #west beaten and ALONSA #west beaten and OVID #west beaten and ALLON #ledge beaten and EIMAR #bear beaten and CRAIG #crab beaten and JASON #eagle beaten
+		CARBINK (Clear Body; Reflect, Light Screen, Moonblast, Power Gem; holding Light Clay), TORKOAL (Drought; Lava Plume, Solar Beam, Stealth Rock, Body Press; holding Heat Rock), PELIPPER (Drizzle; Hurricane, Hydro Pump, U-turn, Roost; holding Damp Rock), NINETALES_ALOLA (Snow Warning; Blizzard, Moonblast, Aurora Veil, Freeze-Dry; holding Icy Rock), GIGALITH (Sand Stream; Stone Edge, Earthquake, Heavy Slam, Stealth Rock; holding Smooth Rock)
+		meet "Fifteen! I counted along, from up here. One hears it, the snow carries it." "I bring the WEATHER. Sun, rain, snow and sand, one after the other. Nobody has yet got dry again."
+		beaten "And now it is clearing up."
+		won: give Life Orb "I've carried this for thirty years. It takes a little from you and gives a lot back. Like this mountain."
+		talk "Straight on now. Don't look round. The view is still there on the way back."
+	# ---- the lost VULPIX
+	person MOTHER NINETALES_ALOLA#mother @9,17, faces right, from alola champion
+		before vulpix basket: cry NINETALES_ALOLA ; "It stands in the snow, as white as the snow, and looks down at the sea. It has been looking for a long time. All round it there are only LARGE prints."
+		before vulpix home: "The basket in your hand begins to rattle. The lid flies off." ; cry VULPIX_ALOLA ; "A small white thing runs, falls over, runs on. The big one bends its head down. Then there is only ONE heap of white, and one can hear it breathing." ; "After a while the big one gets up, comes over to you, and blows on your hand. When you open it something cold is lying in it." ; give Icicle Plate ; set vulpix home
+		then: cry NINETALES_ALOLA ; "It bows its head to you, as if you were somebody."
+	person VULPIX VULPIX_ALOLA#home @10,17, faces left, from vulpix home
+		cry VULPIX_ALOLA ; "She has made a snow burrow. In front of it stands a bowl of ice. She has made that herself."
+	person ace-m#high @13,9, faces down
+		before alola champion: "I've got as far as here nine times. Each time I turned round. Today I'm only standing here. That is an improvement."
+		then: "I'm two metres further up than last week. Don't laugh. From here one can see the DOOR."
+	item Max Revive @18,14
+	item PP Max @28,8
+	item Moomoo Milk @7,26
+	wild grass: VULPIX_ALOLA 20, ABSOL 20, GLALIE 20, SNEASEL 13, SNORUNT 10, GOLBAT 10, SNOPACH 6, PUFLUFF 6, FAFURR 6, SANDSHREW_ALOLA 5, GUMSHOOS 3, RATICATE_ALOLA 3, CRABOMINABLE 2, DRAMPA 1

@@ -1,0 +1,55 @@
+# Red. Everything is red, as far as the woods, and boardwalks run through it, and in the red something is moving.
+place Ula'ula Meadow   kind route, ground LAYOUT_ALOLA_ULAULA_MEADOW
+	south -> Route 16, offset 6
+	east -> Lake of The Moone, offset -10
+	north -> Route 17, offset -4
+
+	use photo-spot(@photo-spot, RED IN FRONT. RED BEHIND.)
+	sign @meadow-sign "ULA'ULA MEADOW." "PLEASE STAY ON THE BOARDS. THE FLOWERS ARE NOT EMPTY."
+	sign @lake-sign "EAST: THE LAKE OF THE SUNNE AND OF THE MOONE." "BE QUIET. IT IS LISTENING."
+	read @nectar
+		before red nectar given: "The nectar of these flowers is red and thick. It smells of fire, and a little of ORANGE peel." ; set red nectar tasted ; give Honey ; set red nectar given
+		then: "The nectar of these flowers is red. An ORICORIO that drinks of it starts to stamp its feet and shout OLÉ."
+	trainer MIREILLE dancer#red @14,10, faces up, sees 2
+		FLOETTE
+		meet "One, two, turn! She has got a red flower, I have got a red dress! And you are in the MIDDLE of it!"
+		beaten "One, two... sit down."
+		talk "I came here to pick a flower. She picked ME one instead."
+	trainer RYLEE lass#boards @10,15, faces right, sees 3
+		SNEASEL, KOMALA
+		meet "One never sleeps and one never wakes up! With the two of them I have got every hour covered!"
+		beaten "And now BOTH are asleep."
+		talk "SNEASEL steals KOMALA's log. KOMALA goes on holding it. There's nothing there. He doesn't notice."
+	trainer MICHELLE office#meadow @30,25, faces left, sees 2
+		TORKOAL, WHIMSICOTT
+		meet "I have been out of the office for ONE hour. There is fluff in my hair and smoke in my bag. This is what I have been dreaming of!"
+		beaten "Oh well. Then back to the filing."
+		talk "I shall write in the report: METADATA CHECKED. IN THE MEADOW."
+	trainer MEREDITH actor#red @30,8, faces down, sees 2
+		ORICORIO
+		meet "Ah! My public! The first act was yellow, the second was pink, THIS one is RED! It is about LOVE! And in the end EVERYBODY burns!"
+		beaten "The fire is out. Curtain!"
+		talk "There is a fourth one. PURPLE. It is about death. I am leaving a longer pause before that one."
+	person DEAN golfer-m#rest @35,11, faces left, until MIREILLE #red beaten and RYLEE #boards beaten and MICHELLE #meadow beaten and MEREDITH #red beaten
+		"Hole nine. The ball lies in the flowers. Four people are standing in the flowers. When they have finished, I shall tee off. A golfer has PATIENCE."
+	trainer DEAN golfer-m#fight @36,11, faces left, from MIREILLE #red beaten and RYLEE #boards beaten and MICHELLE #meadow beaten and MEREDITH #red beaten
+		HARIYAMA, ALAKAZAM
+		meet "Free field at last! HARIYAMA hits and ALAKAZAM tells the ball where it has to go. It is not cheating. I asked ALAKAZAM."
+		beaten "In the water. BOTH of them."
+		won: give Expert Belt "The prize for hole nine. Nobody has ever got as far as hole nine. I just made it for myself."
+		talk "Hole ten is behind that wall in PO TOWN. I hit it over there once. It came BACK. With a skull on it."
+	# ---- FABA in the flowers
+	person FABA faba#meadow @faba, faces left, here if yungoos taken and not brother told
+		before faba counted flowers: "Do not step on that! Do you know who I am? I am BRANCH CHIEF FABA! We are only here to COUNT FLOWERS! Purely scientifically!" "By the way: you have not happened to see a girl? Blonde, white dress, a big BAG? ...Purely scientifically." ; set faba counted flowers
+		then: "Seven hundred and twelve. Seven hundred and thir... you are standing on it."
+	person AETHER WORKER aether-m#meadow-one @43,12, faces left, here if yungoos taken and not brother told
+		"Four thousand flowers, he says. We have been here for ten minutes, and he has written down the number of the HOUSE at the bottom of the hill. That is not a flower."
+	person AETHER WORKER aether-f#meadow-two @44,14, faces left, here if yungoos taken and not brother told
+		"I'm new. I was told: HELP POKéMON. Nobody mentioned any girls."
+	person woman_1#lake @41,14, faces right, from brother told
+		"I bring my kite here. It's the only place in ALOLA without a palm tree in the way. My kite has got its OWN opinion about that lake, though. It won't go over it."
+	item Honey @13,15
+	item Repeat Ball @42,7
+	item X SpDef @14,28
+	item Dire Hit @25,17
+	wild grass: FLOETTE 23, ORICORIO 20, COTTONEE 20, RIBOMBEE 20, LEDIAN 10, ARIADOS 10, PETILIL 6, CARDIWING 6, GREMLEAF 6

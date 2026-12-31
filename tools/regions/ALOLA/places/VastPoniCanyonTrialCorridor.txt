@@ -1,0 +1,26 @@
+# Two rows of stones, and nobody between them. All the same one walks more quietly.
+place Vast Poni Canyon Trial Corridor   kind route, ground LAYOUT_ALOLA_VAST_PONI_CANYON_TRIAL_CORRIDOR, section Vast Poni Canyon
+	north -> Vast Poni Canyon Trial Bowl, offset -4
+	door @bridge -> Vast Poni Canyon Under the Tree@bridge, open ground
+
+	scene Eyes   once, step on @5,21..@7,21, if squad test and not canyon trial
+		"Behind you a pebble rolls. You turn round. A pebble."
+		"In the shade between the stones there are two small lights. They go out. Then they are over THERE."
+		cry JANGMO_O
+	scene The first one   once, step on @9,10..@11,10, if squad test and not canyon trial
+		"Something rattles. It sounds like very many small plates. Then it jumps."
+		battle wild JANGMO_O
+			gone: "It bows. It hits its head on the ground doing so. That is part of it."
+			caught: "In the ball it goes on rattling for a while."
+			ran: "It bows. It hits its head on the ground doing so. That is part of it."
+		"Further up a rattling answers. A bigger one."
+	scene The second one   once, step on @7,1..@9,1, if squad test and not canyon trial
+		cry HAKAMO_O
+		"This one does not hide. It stands in the middle of the path, beats its scales together, and dances one step to the left, one to the right."
+		battle wild HAKAMO_O
+			gone: "It dances the step backwards, right off the path. It has let you through. It has not lost. That is important to it."
+			caught: "The echo dances one step more. Then it is quiet."
+			ran: "It dances the step backwards, right off the path. It has let you through. It has not lost. That is important to it."
+	read @12,17 "A prayer stone. A thousand hands have smoothed it. At the bottom there are also a few claws."
+	item TM Dragon Claw @2,27
+	wild grass: MIENFOO 20, LYCANROC 16, MACHOKE 16, CARBINK 13, MURKROW 10, SKARMORY 9, JANGMO_O 8, MOUNTAM 8

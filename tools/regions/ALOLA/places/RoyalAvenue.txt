@@ -1,0 +1,230 @@
+# A plaza for shouting in. The black dome in the middle, a supermarket, flowers, and a man with a mask nobody may name.
+place Royal Avenue   kind town, ground LAYOUT_ALOLA_ROYAL_AVENUE
+	west -> Route 6, offset -14
+	north -> Route 7, offset 42
+	door @battle-royal-dome-door -> room Battle Royal Dome
+	door @thrifty-megamart-door -> room Thrifty Megamart
+	door @malasada-shop-door -> room Malasada Shop
+	door @fan-club-door -> room Fan Club
+
+	fly @fly-landing
+	use photo-spot(@photo-spot, THE DOME AND THE FOUNTAIN.)
+	sign @garden-sign "THE PINK GARDEN." "THE FLOWERS ARE FOR ORICORIO. PLEASE STEP ASIDE WHEN ASKED."
+	sign @avenue-sign "ROYAL AVENUE." "SHOUTING ALLOWED UNTIL NINE."
+	sign @dome-sign "BATTLE ROYAL DOME." "FOUR GO IN. FOUR COME OUT. ONE IS HAPPY."
+	sign @megamart-sign "THRIFTY MEGAMART." "CHEAPER THAN FREE. NEARLY."
+	sign @west-sign "WEST: ROUTE 6."
+	sign @north-sign "NORTH: ROUTE 7." "HOT."
+	sign @malasada-sign "MALASADAS." "WE ARE OUT OF SUGAR. IT IS ALL IN THE MALASADAS."
+	person THE ROYAL royal#plaza @masked-royal, faces down, here if lana trial and not royal fought
+		"HA! HA! HAAA! Behold: a CAP!"
+	person HAU hau#plaza @hau-stands, faces right, here if lana trial and not royal fought
+		"{player}! It is HIM! THE ROYAL! He is so BIG! And he knows my NAME! How does he know my name?"
+	person GLADION gladion#plaza @gladion-stands, faces left, here if lana trial and not royal fought
+		"I am only here because the prize is money."
+	scene THE ROYAL   once, talk to THE ROYAL, if lana trial and not called to the ring
+		THE ROYAL faces you
+		THE ROYAL "HA! HA! The CHAMPION of far away! I am... THE ROYAL! Nobody knows who I am, yeah! I mean: HA!"
+		HAU "He says YEAH, just like the professor!"
+		THE ROYAL "...COINCIDENCE! HA!"
+		THE ROYAL "The BATTLE ROYAL! Four corners! Four fighters! Everybody against everybody! And when it is over everybody shakes hands! That is the best part!"
+		GLADION "I count three."
+		THE ROYAL "FOUR! With this one here! Into the ring with you, all of you! And drink some water first!"
+		set called to the ring
+	person boy#acrobat @25,22, faces left
+		if TM Acrobatics: "Is that the ACROBATICS disc? May he LOOK at it? Only look!" "...Thanks. He is just doing handstands because he is happy. We will learn it from the pictures."
+		before alola champion: "My INCINEROAR wants to do a backward somersault. He weighs as much as a piano." "He has already done it once. The other black belt is still lying down."
+		then: "He can do it now! Nobody stands behind him any more."
+	person INCINEROAR INCINEROAR @incineroar, faces right
+		cry INCINEROAR ; "He cracks his neck. Then he winks at you."
+	trainer MEREDITH actor#avenue @24,18, faces right, sees 3
+		ORICORIO_PAU, ORICORIO_POMPOM
+		meet "We open here tonight! It is a love story with a great many blows!"
+		beaten "Exit, both, hand in hand. Curtain!"
+		talk "I play a bush again. But this time a bush with FEELINGS."
+	trainer KENWAY youngster @43,19, faces left, sees 4
+		LYCANROC, ROCKRUFF
+		meet "I live here! I have a season ticket! I have SEEN things!"
+		beaten "I am going to see that one again tonight, with my eyes shut."
+		talk "Do you know that THE ROYAL parks a bicycle behind the dome? It has a child's bell on it."
+	person old_man_1#mart @57,25, faces left
+		"I drove here. I parked. That was last week. I am still looking."
+	person little_boy#fountain @29,21, faces right
+		before light back: "I collect stories. I am too shy to ask for one." "...That was me asking."
+		before dawn stone given: "The SKY WENT BLACK and YOU were THERE? Tell! No, wait. Sit down. Now tell." "...That is the best one I have. Here. It shines like the morning after." ; set dawn stone given ; give Dawn Stone
+		then: "I have told your story to three people. In my version there is a WAILORD."
+	person camper#dome @36,14, faces left
+		before royal fought: "I have painted my face for THE ROYAL. My mum does not recognise me." "I have painted hers as well."
+		then: "You STOOD in there! With HIM! May I touch your sleeve?"
+	person office#garden @17,29, faces left
+		"The pink nectar makes ORICORIO dance slowly, with hips." "I have tried it. It does not work on office workers."
+	person boy#south @18,30, faces up
+		"My ORICORIO was yellow yesterday, and today she is pink. I shall just call her by her name."
+	person woman_2#south @44,33, faces right
+		"I have come to buy an onion. Now I have a tent, forty tins and a paddling pool. I have forgotten the onion."
+	person lass#pokemon @16,15, faces right
+		"I come here for the shouting. We are not allowed to at home."
+	person boy#west @7,17, faces right
+		"From here one hears the dome. OOOH. That was a good one. AAAH. That was GLADION."
+	person old_man_2#lawn @14,22, faces down
+		"I mow this lawn in the shape of a mask. One only sees it from above." "KAHILI waved to me from a bird once. So it is good."
+	person woman_3#north @11,30, faces up
+		"They say KIAWE dances here in the evenings, when his shift is over." "I just happen to be sitting here. Every evening."
+	person punk-guy#wood @46,27, faces left
+		"We are a bad influence, us two. On whom, we haven't worked out."
+	person punk-girl#wood @50,28, faces left
+		"I kicked a bin over once. Then I picked everything up again. There was wind."
+	person beauty#north @56,8, faces left
+		"ROUTE 7 smells of eggs. That is the volcano. Or it is my husband's sandwich."
+	person tuber_m_land#pool @37,30, faces down
+		"Mum has bought a paddling pool! There is no water in it yet, but I am already swimming!"
+	person little_girl#garden @29,27, faces left
+		"I threw a coin in the fountain and wished for a coin." "It is right there. I just can't reach it."
+	person office#car @64,14, faces left
+		"Row C, space nine. Row C, space nine. Row..." "NOW look what you have done."
+	person schoolboy#east @57,30, faces right
+		"There is a wood pile over there somebody has forgotten. I do not think it is only wood."
+	item Ultra Ball @6,6
+	item HP Up @60,15
+	hidden Rare Candy @47,33
+	hidden Soda Pop @19,31
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("TM Hail 5000, TM Rain Dance 5000, TM Sunny Day 5000, TM Sandstorm 5000")
+		use cafe(Komala Coffee)
+		person cook#trade @4,6, faces left
+			trade TENTACOOL for BARBOACH named SLIPPY, holding Oran Berry
+				ask "I need something with a lot of arms, for the washing-up. Your TENTACOOL for my BARBOACH?"
+				no "Then I go on washing with two."
+				done "Look at that! Eight plates at once!"
+		person fan-m#hall @11,5, faces down
+			"I shouted so loudly for THE ROYAL that I have lost my voice." "This is it whispering."
+
+	room Battle Royal Dome   ground LAYOUT_ALOLA_ROYAL_AVENUE_BATTLE_ROYAL_DOME
+		door @ring-door -> room Battle Royal Dome Ring
+		person sinnoh_receptionist#left @4,9, faces down
+			sells HP Up, Protein, Iron, Calcium, Zinc, Carbos, Rare Candy 9600
+		person sinnoh_receptionist#ranks @13,6, faces down
+			before called to the ring: "The ring is not open to visitors today. THE ROYAL is out on the plaza, looking for a fourth." "One cannot miss him."
+			before royal fought: "In you go, through the door behind me! Mind the ropes. Somebody always trips over the ropes."
+			then: "You are in our book! Between THE ROYAL and a man who fell asleep in the ring."
+		person sinnoh_receptionist#right @23,10, faces down
+			sells Ability Capsule 50000, Focus Band 20000, Choice Band 30000, Choice Scarf 30000, Choice Specs 30000, Muscle Band 10000, Wise Glasses 10000
+		person fan-m#hall @10,5, faces down
+			"I have seen every single fight. Ask me something. No, not THAT."
+		person belt#hall @16,12, faces left
+			"In the ring you may only bring one at a time, and you must always watch three at once." "I have a stiff neck in three directions."
+		person boy#hall @3,7, faces left
+			"A long time ago the four guardians fought each other, they say. A king put a stop to it." "How? He made it a SPORT."
+		person lass#hall @6,14, faces up
+			"The mask, the muscles, the flip-flops. I wonder who he is."
+		person camper#hall @22,14, faces up
+			"I put on a mask too. My sister said: hello, TOBY."
+
+	room Battle Royal Dome Ring   ground LAYOUT_ALOLA_ROYAL_AVENUE_BATTLE_ROYAL_DOME_RING
+		person THE ROYAL royal#ring @9,8, faces right, here if called to the ring and not royal fought
+			"HA! The red corner is mine! Because of the boots!"
+		person HAU hau#ring @14,8, faces left, here if called to the ring and not royal fought
+			"I am so nervous that I have put my shoes on the wrong way round!"
+		person GLADION gladion#ring @14,10, faces left, here if called to the ring and not royal fought
+			"Come. Let us get it over with."
+		person KIAWE kiawe#ring @kiawe, faces left, here if called to the ring and not royal fought
+			"I sweep up here after the fights. And during them I LEARN."
+		scene Four corners   once, step on @11,15..@12,15, if called to the ring and not royal fought
+			you walk to @11,13
+			you face up
+			"The hall goes dark. Four lights fall on four corners."
+			black
+			you walk to @10,10
+			light
+			THE ROYAL "HA! HA! Ladies! Gentlemen! And everybody who has come with a season ticket! The BATTLE! ROYAL!"
+			"HAU runs forward first. THE ROYAL does too. There is a bang."
+			HAU "Ow! Out! I am out! That was GREAT!"
+			GLADION "Then it is us two. Again."
+			battle GLADION#ring (TYPE_NULL)
+				beaten "Out. I was not looking at him. I was looking at you. That was the mistake."
+			THE ROYAL "HA! Two are left! That is how I like it! Cap against mask, yeah! HA!"
+			battle THE ROYAL (ROCKRUFF, MACHOKE, INCINEROAR)
+				beaten "HA! HA! HAAA! The CAP wins! The CAP! WINS!"
+			heal
+			THE ROYAL "Did you SEE that? Every one of you came with something else, and the ring had room for it all! THAT is a fight! And now: hands!"
+			HAU "He has shaken my HAND! I am never washing it! GLADION, you too! Give it here!"
+			GLADION ...
+			"GLADION holds out his hand. For about a second."
+			KIAWE walks to @12,12
+			KIAWE "Allow me. I am KIAWE, captain of the fire. I work here because a stage teaches one more than a mountain."
+			KIAWE "I saw you look at all three of them AT ONCE. That is what my trial is about: LOOKING. Come up to me, to WELA VOLCANO, over ROUTE 7."
+			KIAWE "Bring something to drink. And eat no eggs beforehand. The mountain takes it personally."
+			give King's Rock "THE ROYAL presses something heavy into your hand. He smells of sunscreen."
+			set royal fought
+			black
+			THE ROYAL vanishes
+			HAU vanishes
+			GLADION vanishes
+			KIAWE vanishes
+			light
+		person janitor#ring @9,14, faces right, from royal fought
+			"After every fight I find one flip-flop here. ONE. Always the left."
+
+	room Thrifty Megamart   ground LAYOUT_ALOLA_ROYAL_AVENUE_THRIFTY_MEGAMART
+		person clerk#till @5,12, faces down
+			sells Fresh Water, Soda Pop, Lemonade, Moomoo Milk, Potion, Super Potion, Hyper Potion, Repel, Super Repel, Max Repel, Heal Ball, Net Ball, Nest Ball
+		person lass#coupons @14,15, faces left
+			"I hand out coupons. HALF PRICE on everything we have not got."
+		person KAGETORA veteran-m#eevee @5,5, faces down, until all masters found
+			before alola champion: "Eight pupils I had. Eight EEVEE, and every one of them became something else. I alone stayed as I am." "If ever a CHAMPION comes by, I shall ask a favour. Not before."
+			before masters asked: "A CHAMPION, by the frozen peas! Then I may ask now." "I have eight old pupils, all over ALOLA. I would like to see them once more. But they come only for somebody who beats them. I taught them that. It was foolish." "POLLY, at the TRAINERS' SCHOOL. JANE, in MALIE CITY. CHAD, in the TIDE SONG HOTEL. ISHAAN, on BLUSH MOUNTAIN. BRAIDEN, at HAU'OLI CEMETERY, only by night. LINNEA, on HANO BEACH. REA, in IKI TOWN. KIRA, in SEAFOLK VILLAGE." ; set masters asked
+			then: "POLLY, at the SCHOOL. JANE, in MALIE. CHAD, in the HOTEL. ISHAAN, on BLUSH MOUNTAIN." "BRAIDEN, at the CEMETERY by night. LINNEA, on HANO BEACH. REA, in IKI TOWN. KIRA, in SEAFOLK." "They will grumble. Tell them I have become older."
+		scene Eight old pupils   once, talk to KAGETORA, if polly found and jane found and chad found and ishaan found and braiden found and linnea found and rea found and kira found
+			KAGETORA "They were all here. All EIGHT. In the middle of the vegetable aisle. We cried so much that somebody fetched a mop."
+			KAGETORA "They say you fight like I used to. Back then. Before my knee."
+			KAGETORA "I have only ever had the one. She never wanted to become anything. I asked her every year. Come, my old girl. One more time."
+			battle KAGETORA (EEVEE (Adaptability; Last Resort, Quick Attack, Bite, Swift; holding Silk Scarf))
+				beaten "Oh, that was fine. That was as in the old days. Did you see her JUMP?"
+			KAGETORA "Take this. It feeds whoever holds it, a little, all the time. That is what a teacher should be, too."
+			give Leftovers
+			set all masters found
+			black
+			KAGETORA vanishes
+			light
+		person KAGETORA veteran-m#after @5,6, faces down, from all masters found
+			"We meet every Thursday now, by the frozen peas. The nine of us. The seventeen of us."
+		person DRIFLOON DRIFLOON#mart @drifloon, faces down
+			once: cry DRIFLOON ; "It is holding a tin by one string, and it holds the tin out to you." ; give Lemonade
+			then: cry DRIFLOON ; "It is a real one. The other balloons are for sale."
+		person little_girl#mart @22,12, faces left
+			"I want THAT balloon. The one that is looking at me."
+		person HYPNO HYPNO#mart @hypno, faces down
+			before hypno disc sold: ask "It swings its coin, and in front of it lies a disc with a price on it: 1000. You suddenly want the disc very much."
+				yes:
+					if money 1000: take money 1000 ; "You have paid, and you feel wide awake." ; give TM Rest ; set hypno disc sold
+					if not money 1000: "It looks into your purse, and stops the coin, out of pity."
+				no: "It stops the coin. Nobody has ever said no before."
+			then: cry HYPNO ; "It is counting its thousand."
+		person woman_3#mart @21,8, faces right
+			daily: "They hand out one berry a day for nothing. I take it, and then I give it to the next one. That is you." ; give one of Oran Berry, Pecha Berry, Cheri Berry, Rawst Berry
+			then: "Tomorrow there will be another."
+		person boy#mart @17,11, faces up
+			"This trolley only goes left. I have been round the tins eleven times."
+
+	room Malasada Shop   ground LAYOUT_ALOLA_ROOM_MALASADA
+		person cook#malasada @4,4, faces down
+			before lana trial: "HAU was here. We are closed until tomorrow. There is NOTHING left. He has thanked every single one of them."
+			then:
+				ask "One hot MALASADA, 350? It does the whole team good."
+					yes:
+						if money 350: take money 350 ; heal "Sugar everywhere. On the hands, on the nose, on the cap. All your POKéMON are wide awake."
+						if not money 350: "You are short of a few coins. Smell it for nothing, then."
+					no: "Suit yourself. It will be cold in a minute. A cold MALASADA is a tragedy."
+		person sinnoh_receptionist#malasada @7,4, faces down
+			"The sweet ones, the sour ones, the ones with the surprise. Nobody has ever found out what the surprise is."
+
+	room Fan Club   ground LAYOUT_ALOLA_ROYAL_AVENUE_FAN_CLUB
+		person CHAIRMAN gentleman#chair @5,6, faces up
+			"We meet here to talk about our POKéMON. And they meet outside to talk about us."
+		person woman_3#friend @3,4, faces right
+			if friendship 200: "This one here! It never takes its eyes off you! That is LOVE. Or you have a biscuit in your pocket."
+			then: "I can see how fond of you the first in your team is. Hmm. It KNOWS your name. That is a start."
+		person little_boy#club @7,6, faces left
+			"I am the youngest member. I have a MAGIKARP. He is my best friend, and he can do nothing at all."

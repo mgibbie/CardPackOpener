@@ -1,0 +1,80 @@
+# The clearing with the pot. Here the trial boils, and later something else hums.
+place Lush Jungle East   kind route, ground LAYOUT_ALOLA_LUSH_JUNGLE_EAST, section Lush Jungle
+	west -> Lush Jungle South, offset 4
+	door @cave-mouth -> Lush Jungle Cave@west-mouth
+
+	person THE POT ITEM_BALL#pot @17,14, here if trial of grass begun and not mallow trial
+		"It bubbles. It looks back at you."
+	person LANA lana#pot @helper-lana, faces right, here if trial of grass begun and not mallow trial
+		"I catch the vegetables. MALLOW says carrots do not swim. I have caught two."
+	person KIAWE kiawe#pot @helper-kiawe, faces left, here if trial of grass begun and not mallow trial
+		"I am the fire. It is a great honour. My eyebrows are honoured, too."
+	person MALLOW mallow#pot @captain-mallow, faces up, here if trial of grass begun and not mallow trial
+		if not mushroom found: "The TINY MUSHROOM is still missing! In the SOUTH, just behind the sign with the arrows."
+		if not mago found: "The MAGO BERRY is still missing! In the WEST, by the pond."
+		if not herb found: "The bitter HERB is still missing! In the NORTH, near the mossy rock."
+		if not seeds found: "The MIRACLE SEEDS are still missing! Over there in the lower grass, in the SOUTHEAST."
+		then: "Everything here! Come to the pot!"
+	scene The soup   once, talk to MALLOW, if trial of grass begun and mushroom found and mago found and herb found and seeds found and not mallow trial
+		MALLOW "You have EVERYTHING! In with it! MAGO BERRY, MUSHROOM, HERB, SEEDS! KIAWE, more YOU!"
+		KIAWE "I am giving my all!"
+		LANA "Shall I add the boot?"
+		MALLOW "No boot, LANA. ...Which boot?"
+		"All four of you stir. The soup turns green, then purple, then a colour for which there is no word."
+		shake
+		"The smell goes up into the trees. Everything that was singing stops singing."
+		LANA "Something is coming."
+		KIAWE "Something BIG is coming."
+		MALLOW "It worked! It worked! Step BACK, everybody! Except you!"
+		cry LURANTIS
+		BIGLURANTIS appears at @17,13
+		"Out of the giant leaves steps a flower, twice as tall as you. It breathes in. It bows to the pot. Then it notices you."
+		battle wild LURANTIS, boss, no catching
+			gone: "The great flower folds its petals together. Then it takes the spoon, tries the soup, and nods."
+			ran: "The great flower has seen enough. It takes the spoon, tries the soup, and nods."
+		black
+		BIGLURANTIS vanishes
+		light
+		heal
+		MALLOW "It LIKES it! The totem of the jungle likes my SOUP! Mum's recipe!"
+		MALLOW "You were GREAT! The GRASSIUM Z! Into the ring! And now like a flower: small, small, small, and OPEN!"
+		KIAWE "And now everybody a bowl."
+		LANA "..."
+		KIAWE "..."
+		"You all eat a bowl. It is hot, bitter, sweet, and looks at you. It is not bad. It is not good. It does you good."
+		MALLOW "I have kept back one of the seeds. That is for you, for your own soup. And come to KONIKONI, when you get there, to our restaurant! Dad cooks there. HE can really do it."
+		give Miracle Seed
+		MALLOW "That was the last trial on AKALA! PROFESSOR KUKUI is standing at the south gate, he was hoping for a plate. Tell him we are out of it. Be kind to him."
+		set mallow trial
+		black
+		MALLOW vanishes
+		LANA vanishes
+		KIAWE vanishes
+		THE POT vanishes
+		light
+	person GLOW ITEM_BALL#seeds @27,26, here if trial of grass begun and not seeds found
+		"Four little seeds, and each one glows by itself." "COMFEY has laid them out. It was not finished."
+	scene Four little lights   once, talk to GLOW#seeds, if trial of grass begun and not seeds found
+		"Four little seeds, and each one glows by itself." "COMFEY has laid them out. It was not finished."
+		battle wild COMFEY, no catching
+			gone: set seeds found ; "COMFEY puts a flower behind your ear and gives you the MIRACLE SEEDS. So it was only shy."
+			ran: set seeds found ; "COMFEY leaves the MIRACLE SEEDS where they lie, and one flower."
+		GLOW vanishes
+	person guide-m#cave @29,9, faces left
+		before mallow trial: "Through this cave you come out on ROUTE 8. Whoever needs fresh air goes this way. Everybody goes this way."
+		then: "The pot is clean again. It took three people and a MUDSDALE."
+	# ---- the third beast
+	standing XURKITREE @xurkitree, here if third call and not xurkitree caught up
+		"A bundle of cables stands in the clearing, on two legs, and hums. Where a face should be there is a white star." "It has put one arm in the ground. All around it the grass stands on end."
+		cry XURKITREE
+		fight, boss
+			gone: set xurkitree caught up ; "The hum goes up through the leaves and is gone. Far away, in KONIKONI, the lights come on again."
+			caught: set xurkitree caught up ; "The ball hums. It is a deep hum, like an old refrigerator. It sounds at home."
+			ran: "It has already forgotten you. It is listening to the ground."
+	item Big Root @5,9
+	item Miracle Seed @28,26
+	item Heal Powder @9,26
+	hidden X Attack @24,11
+	rock @26,22
+	rock @27,22
+	wild grass: FOMANTIS 17, STEENEE 11, TRUMBEAK 10, COMFEY 9, METAPOD 9, BONSLY 9, HOOTHOOT 9, GOLBAT 6, TIKIKI 6, SCURLEY 6, PASSIMIAN 5, PARAS 4, MORELULL 4, SALANDIT 4, DUGTRIO_ALOLA 4, PINSIR 3, BOUNSWEET 3, LURANTIS 2, ZUBAT 1, BUTTERFREE 1, SUDOWOODO 1, CATERPIE 1, HAPPINY 1, ORANGURU 1, NOCTOWL 1, DIGLETT_ALOLA 1, CROBAT 1, SALAZZLE 1, VOLCARONA 1, LARVESTA 1
