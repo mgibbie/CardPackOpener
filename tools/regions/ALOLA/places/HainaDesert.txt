@@ -1,15 +1,73 @@
+# Yellow sand that never lies still. Every way looks like the way back, and most of them are.
 place Haina Desert   kind route, ground LAYOUT_ALOLA_HAINA_DESERT
 	door @south -> Route 13@desert-gate, open ground
 	stairs @north <-> Second@south
 	stairs @east <-> @west
 
+	weather sandstorm
+	read @17,4 "Flat stones, one on top of the other. Two of them. Somebody built that on purpose."
+	read @25,7 "Flat stones in a row. Three. The wind has tried to knock them down. It has given up."
+	read @4,10 "One flat stone. It looks lonely, and a little bit pleased."
+	person THIRSTY MAN hiker#desert @8,11, faces down, until thirst helped
+		if Fresh Water:
+			ask "W... wa... I have got nine sandwiches. All dry. Do you have... water?"
+				yes: take Fresh Water ; "Glug. Glug. Glug. GLUG. Aaaah! I can feel my EARS again! You have saved my life! And the sandwiches!" ; "I am going back to the motel and shall lie down in the bath. Room THREE. Come and see me! I shall be the wet one!" ; set thirst helped ; give Max Elixer
+				no: "Then... a cheese one? No? ...No."
+		if not Fresh Water: "W... wa... water. Out by the motel there is a machine. FRESH WATER. I can hear it humming. All the way from here."
+	person STONE MAN collector#stone @24,15, faces left
+		if SOLROCK in the party and not sun stone shown: "There! The sun! It is looking at me! With EYES! Sixty years I have been looking for somebody who has got one along!" ; set sun stone shown ; give Sun Stone
+		if LUNATONE in the party and not moon stone shown: "The moon! In broad daylight! It is looking at me, very quietly! Oh, that I have lived to see that!" ; set moon stone shown ; give Moon Stone
+		if sun stone shown or moon stone shown: "One of them comes by day, and one by night. I have pitched my tent in the middle."
+		then: "They say that two stones fly about over this desert. One like the sun, and one like the moon. If you ever have one of them with you, SHOW it to me!"
+	item Max Elixer @29,20
+	wild grass: KROKOROK 88, DUGTRIO_ALOLA 35, SANDILE 15, SAHARASCAL 6, PICOCACTO 6, GOLETT 3, TRAPINCH 2, BALTOY 1
+
 	room Second   ground LAYOUT_ALOLA_HAINA_DESERT_SECOND
+		weather sandstorm
+		read @27,8 "One flat stone. There used to be a second one. It is lying next to it, offended."
+		read @13,3 "Flat stones in a row. Three of them."
+		read @4,19 "Flat stones. Two. Hm."
+		person NIGHT HIKER hiker#night @6,13, faces right, here if night
+			before night lens given: "By night one sees further here than by day. The sand is asleep then. I have seen EVERY star. I do not need this any more, and you squint." ; set night lens given ; give Wide Lens
+			then: "Listen. No, listen PROPERLY. That is the quietest place in ALOLA. I come here because at home there are five of them."
+		item Hyper Potion @29,14
+		wild grass: KROKOROK 88, DUGTRIO_ALOLA 35, SANDILE 15, SAHARASCAL 6, PICOCACTO 6, GOLETT 3, TRAPINCH 2, BALTOY 1
+
 	room Third   ground LAYOUT_ALOLA_HAINA_DESERT_THIRD
+		weather sandstorm
+		read @20,2 "Four flat stones in a row. Somebody has drawn a face on the last one."
+		read @doorway "A doorway, full of sand up to the top. Behind it nothing answers. It is a very large nothing."
+		person TREASURE HUNTER gentleman#dune @18,14, faces left
+			"I have been digging for a palace since spring. I have found: a spoon. A different spoon. A hole that I had dug myself." "The palace is UNDERNEATH us. My wife says that underneath us there is only more sand. That is why she is not a treasure hunter."
+		item Nugget @25,18
+		wild grass: KROKOROK 88, DUGTRIO_ALOLA 35, SANDILE 15, SAHARASCAL 6, PICOCACTO 6, GOLETT 3, TRAPINCH 2, BALTOY 1
+
 	room Fourth   ground LAYOUT_ALOLA_HAINA_DESERT_FOURTH
 		door @north -> Ruins of Abundance@mat
+		weather sandstorm
+		read @26,7 "Three flat stones in a row. The last heap, if the old man counted right."
+		read @5,12 "A cactus. It has got its arms up. Somebody has hung a hat on it."
+		person old_woman#lintel @17,8, faces left
+			before alola champion: "The red lintel up there is the door to the RUINS OF ABUNDANCE. TAPU BULU lives in there. He once knocked over a supermarket because it was standing on his lawn. I would wipe my shoes."
+			then: "Go in, he is awake today. I can hear the bell. When he is in a good mood it is grass that grows here. When he is in a bad one it is also grass, only FASTER."
+		wild grass: KROKOROK 88, DUGTRIO_ALOLA 35, SANDILE 15, SAHARASCAL 6, PICOCACTO 6, GOLETT 3, TRAPINCH 2, BALTOY 1
+
 	room West Hollow   ground LAYOUT_ALOLA_HAINA_DESERT_WEST_HOLLOW
+		read @black-ring "A black ring in the sand, and in the middle a stone as big as a football. It is still a little bit warm. It has been here for a hundred years."
+		item Star Piece @11,10
+		wild grass: KROKOROK 88, DUGTRIO_ALOLA 35, SANDILE 15, SAHARASCAL 6, PICOCACTO 6, GOLETT 3, TRAPINCH 2, BALTOY 1
+
 	room South Hollow   ground LAYOUT_ALOLA_HAINA_DESERT_SOUTH_HOLLOW
+		read @caravan "A caravan, up to its window in the sand. Inside a table is laid. The sand has taken a seat."
+		read @8,10 "Big bones, bleached white. Whatever it was, somebody has put a flower on it. Out here. A fresh one."
+		item TM Dream Eater @13,10
+		wild grass: KROKOROK 88, DUGTRIO_ALOLA 35, SANDILE 15, SAHARASCAL 6, PICOCACTO 6, GOLETT 3, TRAPINCH 2, BALTOY 1
+
 	room East Hollow   ground LAYOUT_ALOLA_HAINA_DESERT_EAST_HOLLOW
+		sign @pedestal
+			before desert crystal given: "Violet stones stand in a half circle. In the middle lies a crystal, and it hums inside your HEAD, not in your ears." "The PSYCHIUM Z. It jumps into the ring by itself. Behind it there lies a little jar, which smells of nothing you know." ; set desert crystal given ; give Odd Incense
+			then: "The low stone is empty. The humming in your head has stopped. You rather miss it."
+		wild grass: KROKOROK 88, DUGTRIO_ALOLA 35, SANDILE 15, SAHARASCAL 6, PICOCACTO 6, GOLETT 3, TRAPINCH 2, BALTOY 1
 	stairs Second@east <-> Third@west
 	stairs Second@north <-> Second@west
 	stairs Third@north <-> Fourth@south

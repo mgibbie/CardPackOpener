@@ -1,4 +1,69 @@
+# Black sand, sunk walls, and a road that goes up to a shop where nobody has bought anything for a long time.
 place Route 14   kind route, ground LAYOUT_ALOLA_ROUTE14
 	north -> Tapu Village, offset 4
 	door @megamart-door -> Thrifty Megamart@mat
 
+	sign @route-sign "ROUTE 14." "TO THE THRIFTY MEGAMART. OPEN DAILY. (IT IS NOT.)"
+	trainer NOHEA swim-m#wall @12,11, faces down, sees 2
+		PYUKUMUKU
+		meet "I am swimming through somebody's living room! Down there is a lamp! It is still ON!"
+		beaten "Now it is off."
+		talk "It was a CHINCHOU. It has moved in. It pays no rent."
+	trainer HISATO fisher#coast @28,17, faces up, sees 2
+		FEEBAS, GYARADOS
+		meet "I caught an ugly one and a beautiful one today. Do not ask me which is which. They can hear you."
+		beaten "The ugly one lost. No, the OTHER ugly one."
+		talk "I gave the little one a scarf. She holds her head up now. That is half of it."
+	trainer KAHALE collector#road @23,10, faces left, sees 3
+		LARVITAR
+		meet "This one eats mountains. A small one, first. I have given him a shelf of the shop to practise on."
+		beaten "He has spat out the shelf."
+		talk "He wanted the sign as well. I said: no, SOMETHING must stay, or nobody finds it."
+	trainer BRONE veteran-m#fence @38,17, faces left, sees 3
+		WHISCASH, HONCHKROW
+		meet "I was the night watchman up there. One year. I counted the dolls every night. Every night there were MORE."
+		beaten "Forty-one. I got as far as forty-one."
+		won: give Spell Tag "It hung on the inside of the till. Somebody there meant well by me."
+		talk "They never told me to stop. So I still watch it. From HERE."
+	# ---- the one who holds on
+	person SWIMMER swim-m#held @frillish, faces up, until swimmer loose
+		"Excuse me? I am being HUGGED. It is very friendly. It is also pulling me down to the bottom of the sea."
+	scene The long hug   once, talk to SWIMMER, until swimmer loose
+		cry FRILLISH
+		"A FRILLISH has all its arms round him and does not look as if it were thinking of letting go."
+		battle wild FRILLISH, no catching
+			gone: "It lets go, one arm after the other. The last one waves."
+			ran: "It has let go of the swimmer, to look after you. That is enough."
+		SWIMMER "Air! AIR! And I can feel my toes again! There are ten! That is right, isn't it?"
+		SWIMMER "Here. I was diving for these when it dived for me."
+		give Dive Ball 5
+		set swimmer loose
+		black
+		SWIMMER vanishes
+		light
+	# ---- the one who wants to go home
+	person SANDYGAST SANDYGAST#lonely @sandygast, faces down, until sandygast carried
+		cry SANDYGAST ; "A heap of black sand with a mouth. It is looking to the WEST, at the sea. It sighs, and a bit of it trickles down."
+		ask "It is a long way from its own beach. The sand there is white. Fill it into your bucket and take it along?"
+			yes: set sandygast carried ; "You have no bucket. It gets into your bag by itself. Your bag is now HEAVY, and hums."
+			no: "It goes on looking to the west."
+	person little_girl#castle @16,11, faces right
+		before sandygast carried: "I have built a castle, and it has said GOOD MORNING. I do not think I built that part."
+		then: "My castle has gone on holiday. It could have left me the tower."
+	# ---- after the League
+	person REPORTER REPORTER_F#news @reporter, faces left
+		before alola champion: "Good evening, ALOLA! I am standing here before the shop that the guardian himself knocked down! He is not saying anything about it! ...Cut. He REALLY isn't saying anything about it."
+		before guardian shown and TAPU_BULU in the party: "Is that... is that HIM? Please, a word for our viewers! WHY the shop?" "TAPU BULU looks at the camera. TAPU BULU rings his bell. TAPU BULU falls asleep." ; give Miracle Seed "THE best interview of my life! This was growing out of my microphone afterwards. Take it!" ; set guardian shown
+		before guardian shown: "CHAMPION! They say you go in and out of the guardian's house! If ever you have TAPU BULU with you, bring him past! ONE question! I have only one!"
+		then: "The film ran on every channel. Eleven minutes of him sleeping. The whole island watched. It was very restful."
+	person man#fence @33,14, faces right
+		before acerola trial: "I only wanted to buy milk. That was before I read the sign. Now I am standing here and I can hear a trolley."
+		then: "You were IN there? Did they have milk?"
+	item TM Shadow Ball @8,16
+	item Max Potion @37,12
+	item Max Revive @43,10
+	item Dusk Ball @8,7
+	hidden Pearl @17,12
+	hidden Big Pearl @12,17
+	wild water: FINNEON 30, TENTACRUEL 30, PELIPPER 20, FRILLISH 20, TENTACOOL 14, FORTOG 8
+	wild rods: MAGIKARP 71, WISHIWASHI 50, BRUXISH 19, FORTOG 8, GYARADOS 3
