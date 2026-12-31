@@ -18,8 +18,8 @@ place Route 21   kind route, ground LAYOUT_KALOS_ROUTE21, music sinnoh_MUS_DPP_R
 		"MACHOKE shows you how to push. It pushes the air."
 
 	# ---- the house of the DRACO METEOR
-	door @draco-tutors-house-door -> room Draco Tutors House
-	room Draco Tutors House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+	door @draco-tutors-house-door -> room Draco Tutor's House
+	room Draco Tutor's House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
 		person old_woman#draco @hearth, faces down
 			"I was up on every mountain in KALOS to see where the stars fall." "A DRAGON that is fond of you can call one down."
 			ask "The move is DRACO METEOR. ¥8000, and we do it in the garden. Shall I show it?"

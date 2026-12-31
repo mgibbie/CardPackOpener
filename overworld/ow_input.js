@@ -4,6 +4,7 @@ import { megaNpcTalk } from './ow_mega.js';
 import { MART_EXTRAS } from './mart_extras.js';
 import { phoneTalkDefeated } from './phone.js';
 import * as Bag from './bag.js';
+import * as Badges from './badges.js';
 import { elevCompatible } from './engine.js';
 import { tooFast } from './forced_moves.js';
 import { Contest } from './contest.js';
@@ -375,8 +376,71 @@ function runScriptedBall(sb) {
 			const f = sb.ev && sb.ev.flag;
 			if (f && f !== '0') Story.setFlag(f);
 		}
+		if (sb.ev && Story.objectHiddenByFlag(sb.ev)) sb.hidden = true;   // (its script set its flag and took nothing away: you have it, it does not lie there still)
 	};
 	requestAnimationFrame(watch);
+}
+
+// the sign at (x, y), read aloud; false when there is none
+function readSign(x, y) {
+	for (const ev of [...(world.current.map.bg_events || []), ...crystalSignsFor(world.current.name)]) {
+		if (+ev.x !== x || +ev.y !== y) continue;
+		if (ev.facing && ev.facing !== player.facing) continue;   // Crystal BGEVENT_UP etc.
+		if (ev.flag && Story.getFlag(ev.flag) !== !!ev.flagSet) continue;   // Crystal BGEVENT_IFSET / IFNOTSET
+		const lab = ev.script && ev.script !== '0x0' ? ev.script : null;
+		const scr = lab ? S.mapScripts[lab] : null;
+		// THE SCRIPT WINS WHENEVER IT DOES MORE THAN PRINT A LINE.
+		//
+		// sign_texts.json is a TEXT DUMP: it holds the `msg` a script would have
+		// shown. That is a faithful stand-in for a plain sign, and a lie for anything
+		// that branches, takes an item or sets a flag. Checking it FIRST — and
+		// returning — meant 373 scripted bg_events across the three regions never ran
+		// at all: the Abandoned Ship door puzzles, the gym statues, and
+		// Route25_SeaCottage_EventScript_Computer, whose Cell Separator sets
+		// FLAG_HELPED_BILL_IN_SEA_COTTAGE and is the ONLY source of the S.S. Ticket.
+		// Reported as "the PC only ever says 'TELEPORTER is displayed on the PC
+		// monitor'" — which is precisely the fallback line the dump captured, served
+		// in place of the script that was supposed to decide whether to show it.
+		//
+		// The other 1038 are genuinely display-only, and keep the cheaper dump.
+		if (scr && !scriptIsDisplayOnly(scr)) {
+			// These 373 have never executed for a player. If one throws, degrade to
+			// the old behaviour rather than eating the A press.
+			try {
+				runScriptLabel(lab);
+				// Some of these are machinery this port has no implementation for, so the
+				// script runs and produces nothing at all.
+				if (!dialog.blocking && !cutscene.blocking) dialog.open(signTexts[lab] ? Story.normalizeText(signTexts[lab], cutsceneCtx()) : '...');
+				return true;
+			} catch (e) {
+				console.warn('[bg_event] script failed, falling back to its sign text', lab, e);
+			}
+		}
+		if (signTexts[lab]) {
+			// same normalizer NPC speech uses, so a sign never shows a raw "#"
+			dialog.open(Story.normalizeText(signTexts[lab], cutsceneCtx()));
+			return true;
+		}
+		// A scripted bg_event with no entry in sign_texts.json used to fall
+		// straight through and say NOTHING — 381 of them across 84 maps, including
+		// every department-store elevator button and every Game Corner machine.
+		// The map's own script usually has the label; run it the same way an NPC's
+		// script runs, and let runScriptLabel's own fallback handle a dead label
+		// (it says "..." rather than freezing).
+		if (scr) {
+			runScriptLabel(lab);
+			if (!dialog.blocking && !cutscene.blocking) dialog.open('...');
+			return true;
+		}
+		// Neither text nor a script label. Say "..." rather than nothing, which is
+		// exactly what an NPC with an unresolvable script already does: pressing A
+		// must always acknowledge that something is there.
+		// runScriptLabel still gets first refusal: it answers labels that have no
+		// body of their own — every std radio (KurtsHouseRadio opens the RADIO menu)
+		// and Crystal's jumpstd objects — and returns false only for a dead label.
+		if (ev.script && ev.script !== '0x0') { if (!runScriptLabel(lab)) dialog.open('...'); return true; }
+	}
+	return false;
 }
 
 // Z in front of something: services, talk-to trainers (incl. gym leaders), signs
@@ -645,63 +709,7 @@ export function interact() {
 		}
 		return;
 	}
-	for (const ev of [...(world.current.map.bg_events || []), ...crystalSignsFor(world.current.name)]) {
-		if (+ev.x !== fx || +ev.y !== fy) continue;
-		if (ev.facing && ev.facing !== player.facing) continue;   // Crystal BGEVENT_UP etc.
-		if (ev.flag && Story.getFlag(ev.flag) !== !!ev.flagSet) continue;   // Crystal BGEVENT_IFSET / IFNOTSET
-		const lab = ev.script && ev.script !== '0x0' ? ev.script : null;
-		const scr = lab ? S.mapScripts[lab] : null;
-		// THE SCRIPT WINS WHENEVER IT DOES MORE THAN PRINT A LINE.
-		//
-		// sign_texts.json is a TEXT DUMP: it holds the `msg` a script would have
-		// shown. That is a faithful stand-in for a plain sign, and a lie for anything
-		// that branches, takes an item or sets a flag. Checking it FIRST — and
-		// returning — meant 373 scripted bg_events across the three regions never ran
-		// at all: the Abandoned Ship door puzzles, the gym statues, and
-		// Route25_SeaCottage_EventScript_Computer, whose Cell Separator sets
-		// FLAG_HELPED_BILL_IN_SEA_COTTAGE and is the ONLY source of the S.S. Ticket.
-		// Reported as "the PC only ever says 'TELEPORTER is displayed on the PC
-		// monitor'" — which is precisely the fallback line the dump captured, served
-		// in place of the script that was supposed to decide whether to show it.
-		//
-		// The other 1038 are genuinely display-only, and keep the cheaper dump.
-		if (scr && !scriptIsDisplayOnly(scr)) {
-			// These 373 have never executed for a player. If one throws, degrade to
-			// the old behaviour rather than eating the A press.
-			try {
-				runScriptLabel(lab);
-				// Some of these are machinery this port has no implementation for, so the
-				// script runs and produces nothing at all.
-				if (!dialog.blocking && !cutscene.blocking) dialog.open(signTexts[lab] ? Story.normalizeText(signTexts[lab], cutsceneCtx()) : '...');
-				return;
-			} catch (e) {
-				console.warn('[bg_event] script failed, falling back to its sign text', lab, e);
-			}
-		}
-		if (signTexts[lab]) {
-			// same normalizer NPC speech uses, so a sign never shows a raw "#"
-			dialog.open(Story.normalizeText(signTexts[lab], cutsceneCtx()));
-			return;
-		}
-		// A scripted bg_event with no entry in sign_texts.json used to fall
-		// straight through and say NOTHING — 381 of them across 84 maps, including
-		// every department-store elevator button and every Game Corner machine.
-		// The map's own script usually has the label; run it the same way an NPC's
-		// script runs, and let runScriptLabel's own fallback handle a dead label
-		// (it says "..." rather than freezing).
-		if (scr) {
-			runScriptLabel(lab);
-			if (!dialog.blocking && !cutscene.blocking) dialog.open('...');
-			return;
-		}
-		// Neither text nor a script label. Say "..." rather than nothing, which is
-		// exactly what an NPC with an unresolvable script already does: pressing A
-		// must always acknowledge that something is there.
-		// runScriptLabel still gets first refusal: it answers labels that have no
-		// body of their own — every std radio (KurtsHouseRadio opens the RADIO menu)
-		// and Crystal's jumpstd objects — and returns false only for a dead label.
-		if (ev.script && ev.script !== '0x0') { if (!runScriptLabel(lab)) dialog.open('...'); return; }
-	}
+	if (readSign(fx, fy)) return;
 	// a Safari Zone POKeBLOCK FEEDER (MB_POKEBLOCK_FEEDER, field_control_avatar.c):
 	// EventScript_PokeBlockFeeder (pokeblock_data.json) places or reports the block
 	if (world.behaviorAt(fx, fy) === MB_POKEBLOCK_FEEDER && safariZoneOf(world.current.map.id)
@@ -750,4 +758,7 @@ export function interact() {
 		// ported story script for this NPC (dialogue/movement/flags)
 		if (npc.ev && npc.ev.script && runScriptLabel(npc.ev.script, npc)) return;
 	}
+	// nothing there answers: the sign on the tile you stand on (KALOS has many: a view, a floor plate, a shelf read from the tile before it).
+	// Only past SINNOH: the older regions' signs were made to be faced.
+	if (!npc && Badges.isExtraRegion(Badges.regionOfMap(world.current.map.id))) readSign(player.tx, player.ty);
 }

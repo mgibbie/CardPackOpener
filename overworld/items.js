@@ -75,6 +75,7 @@ export class Items {
 	constructor(world) {
 		this.world = world;
 		this.balls = [];
+		this.ballsHeld = [];
 		this.trees = [];
 		this.fieldObjs = [];
 		this.fruitMap = {};
@@ -157,16 +158,17 @@ export class Items {
 	// A scene brings on a ball that was hidden when the map's balls were read (addobject): that ball alone, so
 	// what you smashed, cut and pushed on this visit stays as it is.
 	showBall(ev) {
-		const { balls, trees, fieldObjs } = this;
+		const { balls, trees, fieldObjs, ballsHeld } = this;
 		this.loadForMap(ev);
 		const ball = this.balls.find(b => b.tx === +ev.x && b.ty === +ev.y);
-		Object.assign(this, { balls, trees, fieldObjs });
+		Object.assign(this, { balls, trees, fieldObjs, ballsHeld: ballsHeld.filter(o => o !== ev) });
 		if (ball && !balls.some(b => b.key === ball.key && !b.hidden)) balls.push(ball);
 	}
 
 	loadForMap(shown = null) {
 		this.balls = [];
 		this.trees = [];
+		this.ballsHeld = []; // balls their flag hides right now (ow_objsync.js brings them on)
 		this.fieldObjs = []; // smashable rocks / cuttable trees (respawn per visit)
 		const map = this.world.current.map;
 		// (see itemsOwns below — npcs.js asks the same question through it)
@@ -211,7 +213,7 @@ export class Items {
 				// balls carry hide-flags too (scene props, story rewards): a flagged
 				// ball must not sit there grabbable — Birch's bag-scene starter
 				// balls were stacked three-deep on the lab floor
-				if (o !== shown && objectHiddenByFlag(o, !!map._crystal_tileset)) continue;
+				if (o !== shown && objectHiddenByFlag(o, !!map._crystal_tileset)) { this.ballsHeld.push(o); continue; }
 				// Crystal names an item ball's script <Map><Item>; that guess is only
 				// valid on a Crystal map. Applied to Emerald/FireRed it turned EVERY
 				// scripted ball into a junk pickup named after its script: Aqua

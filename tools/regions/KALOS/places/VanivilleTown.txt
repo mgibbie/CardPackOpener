@@ -2,8 +2,8 @@
 place Vaniville Town   kind town, ground LAYOUT_KALOS_VANIVILLE_TOWN
 	fly @fly-landing
 	north -> Route 1, offset 3
-	door @graces-house-door -> room Graces House
-	door @rivals-house-door -> room Rivals House
+	door @graces-house-door -> room Grace's House
+	door @rivals-house-door -> room Rival's House
 	door @west-house-door -> room West House
 	mark water-trough @26,11
 
@@ -102,9 +102,9 @@ place Vaniville Town   kind town, ground LAYOUT_KALOS_VANIVILLE_TOWN
 			done "Now we each have a bit of the other's journey. I love it already!"
 
 	# ============ GRACE's house
-	room Graces House   ground LAYOUT_KALOS_ROOM_FAMILY_HOUSE
+	room Grace's House   ground LAYOUT_KALOS_ROOM_FAMILY_HOUSE
 		mark cups @2,1 ; mark fire @4,2 ; mark big-screen @6,1 ; mark fridge @3,4
-		door @stairs -> room Graces House 2F@stairs
+		door @stairs -> room Grace's House 2F@stairs
 		person GRACE grace @parent, faces up
 			before first night over: "Soup is on. Your room is up the stairs, and the bed is made."
 			before dressed: "Good morning, {player}!" "Is that what CHAMPIONS wear? There is a mirror in your room."
@@ -130,13 +130,15 @@ place Vaniville Town   kind town, ground LAYOUT_KALOS_VANIVILLE_TOWN
 		scene The professor's letter   once, on enter, if letter in hand and not letter read
 			GRACE !
 			GRACE walks beside you
+			you face GRACE
 			GRACE "Back so soon? And with a letter!" "That is SYCAMORE's hand. Nobody else writes so crookedly."
 			GRACE ...
 			GRACE "He asks if I can spare you for a while." "He means the whole of KALOS, on foot, by all its GYMS."
 			GRACE "He says the five of you may find out something nobody has yet." "Well. My washing up can wait."
 			if Town Map: GRACE "You have a TOWN MAP already? Then I will draw our house on it."
 			else: GRACE "You will want a map for that." ; give Town Map
-			give Potion "And one of these. RHYHORN riders never leave without."
+			GRACE "And one of these. RHYHORN riders never leave without."
+			give Potion
 			GRACE "And this is a HOLO CASTER." "Your friends can call you on it, and the news comes in by itself."
 			GRACE "Go on, then. My door is never locked."
 			set letter read
@@ -144,12 +146,13 @@ place Vaniville Town   kind town, ground LAYOUT_KALOS_VANIVILLE_TOWN
 
 		scene The morning after   once, on enter, if parade over
 			GRACE walks beside you
+			you face GRACE
 			GRACE "Good morning, {player}. No bird today. I shooed it off."
 			GRACE "You came home last night with a medal round your neck, and fell asleep in your shoes."
 			GRACE "SHAUNA is at the front door." "She says she has an idea, so be careful."
 			GRACE goes home
 
-	room Graces House 2F   ground LAYOUT_KALOS_ROOM_LOFT
+	room Grace's House 2F   ground LAYOUT_KALOS_ROOM_LOFT
 		mark pillow @1,4 ; mark mirror @8,2 ; mark big-screen @3,1 ; mark desk @7,4 ; mark game @4,4 ; mark crates @7,7
 		person FLETCHLING FLETCHLING @3,5, faces left, here if first night over and not friends called
 			before dressed: cry FLETCHLING ; "FLETCHLING pulls at your sleeve." "It is a pyjama sleeve."
@@ -178,9 +181,9 @@ place Vaniville Town   kind town, ground LAYOUT_KALOS_VANIVILLE_TOWN
 			you walk down 1
 
 	# ============ next door: SERENA's people
-	room Rivals House   ground LAYOUT_KALOS_ROOM_NEIGHBOURS
+	room Rival's House   ground LAYOUT_KALOS_ROOM_NEIGHBOURS
 		mark laid-table @5,4 ; mark desk @9,6
-		door @stairs -> room Rivals House 2F@stairs
+		door @stairs -> room Rival's House 2F@stairs
 		person SERENA'S MOTHER sinnoh_socialite @parent, faces up
 			before friends called: "You are GRACE's guest! SERENA is upstairs, pretending not to be excited."
 			before tower fight won: "SERENA writes that you never seem to hurry." "She underlined it."
@@ -193,7 +196,7 @@ place Vaniville Town   kind town, ground LAYOUT_KALOS_VANIVILLE_TOWN
 		read @laid-table "The table is laid for five." "Somebody is always expected."
 		read @desk "SERENA's lists. TRAIN MORE. SLEEP MORE." "ASK {player} HOW."
 
-	room Rivals House 2F   ground LAYOUT_KALOS_ROOM_LOFT
+	room Rival's House 2F   ground LAYOUT_KALOS_ROOM_LOFT
 		mark pillow @1,4 ; mark big-screen @3,1 ; mark desk @7,4 ; mark crates @7,7
 		read @pillow "The blanket has no crease in it."
 		read @desk

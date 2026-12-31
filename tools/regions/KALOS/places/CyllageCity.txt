@@ -21,7 +21,7 @@ place Cyllage City   kind city, ground LAYOUT_KALOS_CYLLAGE_CITY
 	door @massage-house-door -> room Massage House
 	door @boutique-door -> room Boutique
 	door @hotel-cyllage-door -> room Hotel Cyllage
-	door @healing-cafe-door -> room Healing Cafe
+	door @healing-cafe-door -> room Healing Café
 	door @south-east-house-door -> room South East House
 	door @water-house-door -> room Water House
 	door @gym-door -> room Gym   closed until grant at the top by COLETTE "GRANT is not up here yet. He is down by the shore, at the foot of the cycle road." "He goes up and down that hill all day. Ask him for a race!"
@@ -158,7 +158,7 @@ place Cyllage City   kind city, ground LAYOUT_KALOS_CYLLAGE_CITY
 	wild rods: LUVDISC 40, HORSEA 12, CLAUNCHER 16, SKRELP 16, RELICANTH 10, CLAWITZER 3, DRAGALGE 3, SEADRA 1
 
 	# ============ the ten thousand and first customer
-	room Bicycle Shop   ground LAYOUT_KALOS_ROOM_STORE
+	room Bicycle Shop   ground LAYOUT_KALOS_CYLLAGE_CITY_BICYCLE_SHOP
 		person DEALER man_2#dealer @seller, faces down
 			once:
 				"STOP! Do not move! Do you know who you are?" "You are my ten thousand and FIRST customer! Number ten thousand only wanted to use the bell."
@@ -186,8 +186,9 @@ place Cyllage City   kind city, ground LAYOUT_KALOS_CYLLAGE_CITY
 			then: "I put up a new sign: THE CHAMPION SHOPS HERE." "It was one time, and it was free. I left that out."
 		person youngster#shop @customer, faces up
 			"I come in every day, and he looks up, and then he looks down again." "I do not count. I am his nephew."
-		mark wheel @8,6
-		person little_boy#wheel @ball-stand, faces left
+		read @red-bicycle "A red bicycle with a basket. The tyres have never touched a road."
+		read @blue-bicycle "A blue one. The price is on it, and it is long."
+		person little_boy#wheel @beside-the-wheel, faces left
 			"I turn the wheel, and it goes tick, tick, tick." "I have been here since noon."
 
 	# ============ three questions
@@ -290,7 +291,7 @@ place Cyllage City   kind city, ground LAYOUT_KALOS_CYLLAGE_CITY
 		read @east-shelf "ROPES AND KNOTS." "Page one is tied to page two."
 
 	# ============ soup for everybody
-	room Healing Cafe   ground LAYOUT_KALOS_ROOM_CAFE
+	room Healing Café   ground LAYOUT_KALOS_ROOM_CAFE
 		mark slate @8,1
 		person COOK chef#soup @seller, faces down
 			ask "Sit, sit! The soup is hot, and there is a bowl for each of your POKéMON. Yes?"

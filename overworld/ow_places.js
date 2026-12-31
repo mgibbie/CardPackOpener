@@ -46,6 +46,12 @@ export function healPoint() {
 	const home = Quest.START[playerRegion()];
 	return home ? { map: home, x: null, y: null, name: home } : null;
 }
+/** How a place is said out loud: a map's name is its file's (KalosVanivilleTown, PewterCity_PokemonCenter_1F) */
+export function saidPlace(name) {
+	const m = /^(.*?)_?(?:Pok[eé]mon_?|Poke)?Cent(?:er|re)(?=$|_|\d).*$/i.exec(name), bare = (m && m[1]) || name;
+	const said = bare.replace(/^(Kalos|Unova|Sinnoh|Hoenn2|JohKanto)_?(?=[A-Z])/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([a-zA-Z])(\d)/g, '$1 $2').toUpperCase();
+	return m && m[1] ? 'the POKeMON CENTER of ' + said : said;
+}
 // Losing every POKeMON: heal, pay the toll, and wake up at the last centre.
 // ONE shared path — nine battle-end handlers each just called healParty() in
 // place, which is why losing cost nothing and left you standing where you fell.
@@ -93,7 +99,7 @@ export function whiteOut() {
 	healParty(S.party);
 	saveParty(S.party);
 	const hp = healPoint();
-	const where = hp && hp.name ? hp.name : 'the last POKeMON CENTER';
+	const where = hp && hp.name ? saidPlace(hp.name) : 'the last POKeMON CENTER';
 	const lines = ['You have no POKeMON that can fight!', '', 'You scurried back to ' + where + '...'];
 	if (lost > 0) lines.push('', 'You panicked and dropped $' + lost.toLocaleString() + '.');
 	dialog.open(lines.join('\n'), () => {

@@ -4,7 +4,7 @@ place Lumiose City North Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 	south -> Lumiose City Jaune Plaza, offset 29
 	south-2 -> Lumiose City Hibernal Avenue, offset -1
 	door @galette-stand-door -> room Galette Stand
-	door @cafe-action-door -> room Cafe Action
+	door @cafe-action-door -> room Café Action
 	door @black-office-door -> room Black Office 1F
 	door @hotel-richissime-door -> Hotel Richissime Lobby@mat
 
@@ -102,7 +102,7 @@ place Lumiose City North Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 		read @fitting-room "A curtain, a mirror, a forgotten hat." "In the hat is a slip of paper: NOT MINE EITHER."
 
 	# ============ the Galette Stand
-	room Galette Stand   ground LAYOUT_KALOS_ROOM_STORE
+	room Galette Stand   ground LAYOUT_KALOS_LUMIOSE_CITY_GALETTE_STAND
 		person MARGUERITE sinnoh_middle_aged_woman#galette @seller, faces right
 			daily:
 				"LUMIOSE GALETTES! Butter, flour, a hot iron, and nobody may speak while they bake."
@@ -112,10 +112,10 @@ place Lumiose City North Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 		person LIONEL boy#queue @customer, faces left
 			before kalos champion: "I am holding a place for my uncle." "My uncle is holding a place at LE WOW."
 			then: "They want to name a galette after you. It is to be round." "They are all round."
-		read @balls "Four clocks hang over the irons: 3, 9, 15 and 21." "Not one of them is moving."
+		read @clocks "Four clocks hang on the wall: 3, 9, 15 and 21." "Not one of them is moving."
 
 	# ============ Café Action
-	room Cafe Action   ground LAYOUT_KALOS_ROOM_CAFE
+	room Café Action   ground LAYOUT_KALOS_ROOM_CAFE
 		person clerk#action @seller, faces down
 			before kalos champion: "Coffee! And... cut. Very good. Once more, with feeling: Coffee!"
 			then: "We are making a film about you. You are played by a coat rack." "It has your shoulders."

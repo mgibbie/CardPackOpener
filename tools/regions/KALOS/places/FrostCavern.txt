@@ -43,7 +43,7 @@ place Frost Cavern   kind route, ground LAYOUT_KALOS_FROST_CAVERN, weather snow
 	wild rods: POLIWAG 50, POLIWAG 50, BASCULIN 35, BASCULIN 35, POLIWHIRL 30, POLIWHIRL 35, POLIWHIRL 35, BASCULIN 20, BASCULIN 5, BASCULIN 5
 
 	# ============ the first floor, and a camp with a fire
-	room 1F   ground LAYOUT_KALOS_FROST_CAVERN_1F
+	room 1F   ground LAYOUT_KALOS_FROST_CAVERN_1F, music firered_MUS_MT_MOON
 		door @stairs-up -> room 2F@stairs-down
 		door @west-stairs-up -> room 2F@west-stairs-down
 		door @water-way -> room 1F Room 2@water-way
@@ -79,7 +79,7 @@ place Frost Cavern   kind route, ground LAYOUT_KALOS_FROST_CAVERN, weather snow
 		reach @never-melt-ice from @mouth+0,-1 needs SURF
 
 	# ============ the blue room behind the river
-	room 1F Room 2   ground LAYOUT_KALOS_FROST_CAVERN_1F_ROOM2
+	room 1F Room 2   ground LAYOUT_KALOS_FROST_CAVERN_1F_ROOM2, music firered_MUS_MT_MOON
 		wild cave: JYNX 20, PILOSWINE 20, BEARTIC 20, BERGMITE 20, HAUNTER 16, CRYOGONAL 4, VANILLITE 12, CUBCHOO 7, SMOOCHUM 2, SNOPACH 12, COLARVA 10, rare AURORUS, rare AVALUGG
 		wild water: POLIWHIRL 66, FLOATZEL 34, GLASLUG 12
 		read @ice-rock
@@ -89,7 +89,7 @@ place Frost Cavern   kind route, ground LAYOUT_KALOS_FROST_CAVERN, weather snow
 		item Icy Rock @icy-rock
 
 	# ============ the second floor, two ways up that meet in the middle
-	room 2F   ground LAYOUT_KALOS_FROST_CAVERN_2F
+	room 2F   ground LAYOUT_KALOS_FROST_CAVERN_2F, music firered_MUS_MT_MOON
 		door @stairs-up -> room 3F@stairs-down
 		wild cave: JYNX 20, PILOSWINE 20, BEARTIC 20, BERGMITE 20, HAUNTER 16, CRYOGONAL 4, VANILLITE 12, CUBCHOO 7, SMOOCHUM 2, SNOPACH 12, COLARVA 10, rare AURORUS, rare AVALUGG
 		wild water: POLIWHIRL 66, FLOATZEL 34, GLASLUG 12
@@ -121,7 +121,7 @@ place Frost Cavern   kind route, ground LAYOUT_KALOS_FROST_CAVERN, weather snow
 		hidden Pearl @hidden-pearl
 
 	# ============ the top: ABOMASNOW and the people in red
-	room 3F   ground LAYOUT_KALOS_FROST_CAVERN_3F
+	room 3F   ground LAYOUT_KALOS_FROST_CAVERN_3F, music firered_MUS_MT_MOON
 		wild cave: JYNX 20, PILOSWINE 20, BEARTIC 20, BERGMITE 20, HAUNTER 16, CRYOGONAL 4, VANILLITE 12, CUBCHOO 7, SMOOCHUM 2, SNOPACH 12, COLARVA 10, rare AURORUS, rare AVALUGG
 		trainer BRENT hiker @hiker-brent, faces down, sees 3
 			PROBOPASS
@@ -155,7 +155,9 @@ place Frost Cavern   kind route, ground LAYOUT_KALOS_FROST_CAVERN, weather snow
 
 		scene What howls up here   once, step on @28,14..@29,14, until abomasnow free
 			"From the cave in front of you comes a howl. Snow falls from the ceiling."
+			you walk to @28,14
 			TREVOR enters from south to @28,15
+			TREVOR faces up
 			TREVOR "{player}! W-wait for me!"
 			you face down
 			TREVOR "The camp people said the red coats were up here. So I ran. I never run!"
@@ -163,6 +165,8 @@ place Frost Cavern   kind route, ground LAYOUT_KALOS_FROST_CAVERN, weather snow
 			TREVOR "I am afraid too. But I am coming with you."
 			you walk to @29,13
 			TREVOR walks to @28,13
+			you face up
+			TREVOR faces up
 			MABLE faces down
 			MABLE "Company! And I had just got it to howl the right note."
 			MABLE "When an ABOMASNOW is cornered it gives off a force that we could make good use of. So I corner it. Science!"

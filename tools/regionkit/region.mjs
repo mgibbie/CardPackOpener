@@ -38,7 +38,7 @@ export function readRegion(ctx) {
 		stem(c) { r.stem = c.words(); },
 		arrive(c) { r.arrive = { node: c.node, place: c.words(), spot: c.spot() }; if (c.end) refuse(c.node, 'T2', 'where does the captain of the S.S. ANNE stand, who takes you home? write: arrive PLACE@spot, captain @spot'); if (!c.sym(',') || !c.eat('captain')) c.unknown(); r.arrive.captain = c.spot(); },
 		badges(c) { do { const name = c.words(); if (!name) c.unknown(); r.badges.push({ name, n: r.badges.length + 1 }); } while (c.sym(',')); },
-		music(c) { const k = c.oneOf('town', 'city', 'route', 'sea', 'cave', 'underwater', 'building', 'gym', 'center', 'mart'); if (!k) c.unknown(); r.music[k] = c.of(T.music, 'W5'); },
+		music(c) { const k = c.oneOf('town', 'city', 'route', 'sea', 'cave', 'underwater', 'building', 'gym', 'center', 'mart'); if (!k) c.unknown(); r.music[k] = k === 'building' && c.eat('same') ? 'same' : c.of(T.music, 'W5'); },
 		center(c) { r.center = desk(c, 'nurse'); },
 		mart(c) { r.mart = desk(c, 'clerk'); },
 		picture(c) { const w = c.words('='); if (!c.eat('=')) c.unknown(); r.saidAt.set(`picture ${norm(w)}`, c.node); r.pictures.set(norm(w), c.of(T.pictures, 'W4')); },

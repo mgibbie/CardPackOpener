@@ -1,4 +1,4 @@
-place Hotel Richissime   kind building
+place Hotel Richissime   kind building, music sinnoh_MUS_DPP_HEARTHOME
 
 	floor Lobby   ground LAYOUT_KALOS_HOTEL_RICHISSIME_LOBBY
 	floor 2F   ground LAYOUT_KALOS_HOTEL_RICHISSIME_2F
@@ -30,19 +30,19 @@ place Hotel Richissime   kind building
 		# ---- one job a day at the desk
 		person HONORINE sinnoh_socialite#desk @clerk, faces down
 			if rooms finished and not wages paid:
-				set wages paid ; unset job rooms
+				set wages paid ; unset job rooms ; give money 9000
 				"Three rooms, three creases. The guests have noticed nothing. That is the highest praise."
-				give money 9000
 				"Your wages. Come back tomorrow, beds do not stay made."
 			if lost finished and not wages paid:
-				set wages paid ; unset job lost
+				set wages paid ; unset job lost ; give money 8000
 				"The glove, the bell and the teeth! The gentleman with the teeth could not even say how glad he is."
-				give money 8000
 				"Your wages. By tomorrow they will have lost something else."
+			if desk done and desk slip and not wages paid:
+				set wages paid ; unset job desk ; give money 4000
+				"Well. Nobody is hurt." "Half wages. Tomorrow is another day, for all of us."
 			if desk done and not wages paid:
-				set wages paid
-				if desk slip: "Well. Nobody is hurt." ; give money 4000 ; "Half wages. Tomorrow is another day, for all of us."
-				else: "Three guests, three smiles! I shall have to be careful of my chair." ; give money 10000 ; "Your wages, and a little more."
+				set wages paid ; unset job desk ; give money 10000
+				"Three guests, three smiles! I shall have to be careful of my chair." "Your wages, and a little more."
 			if job desk: "The brass bell on the counter, beside the flowers. Ring it, and the guests will come."
 			if job rooms: "Three rooms on 2F are waiting for you. The doors are along the back wall."
 			if job lost: "A glove, a bell, a set of teeth. One on 2F, one on 3F, one on 5F." "Look on the floor. Guests never look on the floor."
@@ -59,8 +59,8 @@ place Hotel Richissime   kind building
 			then: "One job a day. The hotel would like to have you again tomorrow." "The hotel does not say that to everybody."
 
 		read @5,4
-			if job desk:
-				unset job desk
+			if job desk and not desk done:
+				unset desk slip
 				"A guest comes to the desk with four suitcases."
 				choose "He asks: Where is the wedding, please?" On 2F, On 4F, On the roof
 					On 2F: "He goes up, and comes back with a chambermaid's hat on." ; set desk slip
@@ -79,7 +79,7 @@ place Hotel Richissime   kind building
 					A bed downstairs: "The SKIDDO goes back to its place outside, content that it was asked."
 					Has it booked?: "It had. Under the name of SKIDDO. It goes back to its place outside."
 					leave: "The SKIDDO eats the guest book." ; set desk slip
-				set desk done ; "Then nobody else comes. HONORINE looks up from her list."
+				set desk done ; unset job desk ; "Then nobody else comes. HONORINE looks up from her list."
 			then: "A brass bell, polished bright." "Beside it lies a card: ONCE IS ENOUGH."
 
 		read @9,3 "2F AND 3F: ROOMS. 4F: BANQUET HALL. 5F: SUITES." "The lift is slow. The stairs are slower."
@@ -127,19 +127,27 @@ place Hotel Richissime   kind building
 			battle FOREIGN LADY#lace (WHIMSICOTT, GRANBULL, MAWILE)
 				beaten "Second face damaged. Changing."
 			CHALMERS !
-			"The dress goes out like a lamp. Before you stands a slim figure in a black suit, and where the face should be there is a smooth dark glass."
+			"The dress goes out like a lamp."
+			black
+			FOREIGN LADY vanishes
+			ESSENTIA appears at @foreign-lady
+			ESSENTIA faces you
+			light
+			"Before you stands a slim figure in a black suit, and where the face should be there is a smooth dark glass."
 			"It bends its head, as if it were listening to somebody far away."
-			battle FOREIGN LADY#glass (PERSIAN)
+			battle ESSENTIA#glass (PERSIAN)
 				beaten "Wearer is tired. Breaking off."
 			"The glass goes clear for a moment. Behind it is a girl's face, and its eyes are shut."
 			"She is asleep."
 			sound flee
 			black
-			FOREIGN LADY vanishes
+			ESSENTIA vanishes
 			wait 1
 			light
 			"The suit is gone. On the carpet lie three POKé BALLs, set down neatly in a row."
-			LOOKER enters from @mat to @lift-front
+			LOOKER enters from @mat to @16,8
+			LOOKER runs beside you
+			you face LOOKER
 			LOOKER "Too late! I ran. I always run. Partner, did you see her?"
 			LOOKER ...
 			LOOKER "Asleep, you say. A girl." "I do not like that. I do not like that at all."
@@ -218,9 +226,9 @@ place Hotel Richissime   kind building
 			before fifth case told: "The suite in the middle is let to a newsreader. She has ordered eleven red cushions."
 			then: "The newsreader has not read the news for days." "She stands there and waits for somebody."
 		person MALVA malva#hotel @malva, faces left, from fifth case told, until case five closed
-			before malva beaten: "She does not turn round. In the window you see her smile."
+			before hidden lift open: "She does not turn round. In the window you see her smile."
 			then: "Under the café, on the first floor down, there is a lift that never went anywhere. Now it does." "Go to the girl. I detest unfinished business."
-		scene The woman in red glasses   once, talk to MALVA, if fifth case told and not malva beaten
+		scene The woman in red glasses   once, talk to MALVA, if fifth case told and not hidden lift open
 			MALVA "The bureau of lost socks sends its CHAMPION. I had expected you sooner."
 			MALVA "You want to know who signs with a flame. I used to. We all did."
 			MALVA "I believed him, you know. LYSANDRE. A beautiful world! I read it to all of KALOS from a slip of paper."
@@ -232,7 +240,7 @@ place Hotel Richissime   kind building
 			MALVA "A girl without a home, he said to me. Nobody would ask after her. I put down the telephone."
 			MALVA "I should have done more than put down the telephone."
 			MALVA "The LYSANDRE LABS, first floor down, the lift to the right of the other. I have just had it switched on. Go."
-			set malva beaten
+			set hidden lift open
 		read @6,6
 			before fifth case told: "SUITE 1. A red card: NO INTERVIEWS."
 			then: "SUITE 1. Eleven red cushions, and none of them sat on."

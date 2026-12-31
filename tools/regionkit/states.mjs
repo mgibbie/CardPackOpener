@@ -85,6 +85,8 @@ export function readCond(ctx, unit, c) {
 		if (ev) {
 			const words = c.toks.slice(start, c.i).map(t => t.v).join(' ');
 			if (ctx.T.items.find(words)) c.fail('W9', `"${words}" is both an event and an item; write "item ${words}"`);
+			const foe = / beaten$/i.test(words) && ctx.trainerNamed(unit, words.replace(/ beaten$/i, ''));
+			if (foe) c.fail('W9', `"${words}" is both an event and a fight with ${foe.said}; give the event another name`);
 			ev.asked.push(c.node); return { ...flagIs(ev.flag), event: ev, one: ctx.region.only.get(norm(ev.name)) };
 		}
 		const who = c.longest(w => (ctx.trainerNamed(unit, w) ? w : null), 8);

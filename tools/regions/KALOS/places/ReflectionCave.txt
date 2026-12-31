@@ -116,7 +116,9 @@ place Reflection Cave   kind cave
 
 	on B3F:
 		mark crystal @7,12
-		read @crystal "Pink crystals, each cut like a jewel." "Nobody has cut them."
+		read @crystal
+			before kalos champion: "Pink crystals, each cut like a jewel." "The CARBINK stand round an empty place, as people stand round a chair that is kept for somebody."
+			then: "Pink crystals, each cut like a jewel." "Nobody has cut them."
 		standing CARBINK#one @carbink-one
 			"CARBINK is on guard. It does not move aside."
 			fight
@@ -132,7 +134,7 @@ place Reflection Cave   kind cave
 			fight
 				gone: "It leaves a little glitter on the ground."
 				ran: "It has seen enough of you."
-		standing DIANCIE @diancie
+		standing DIANCIE @diancie, here if kalos champion
 			"A small queen of pink stone sits in the light." "She has been expecting somebody. It may be you."
 			cry DIANCIE
 			fight, boss

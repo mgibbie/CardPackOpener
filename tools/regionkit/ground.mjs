@@ -13,6 +13,8 @@ const isIce = b => b === 0x20 || b === 0x26 || b === 0x27 || b === 0x48;
 export const isWater = b => (b >= 0x10 && b <= 0x19) || (b >= 0x50 && b <= 0x53) || b === 0x22 || b === 0x2A;
 export const isDoor = b => b >= 0x60 && b <= 0x6E;
 export const WILD_LAND = new Set([0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25]);
+// SINNOH's snowy tall grass: drawn as grass, its behaviour never filled in (engine.js and mapkit/gamedata.py say so too)
+const GRASS_UNMARKED = { gTileset_Snowpoint: [0x205] };
 export const k = (x, y) => `${x},${y}`;
 export const unk = s => s.split(',').map(Number);
 
@@ -35,7 +37,8 @@ export class Ground {
 		Object.assign(this, { layout, id: layout.id, w: layout.width, h: layout.height, compat });
 		const split = layout.game === 'firered' ? 640 : 512;
 		const a = attributes(dirs, layout.primary_tileset, true, layout.game), b = attributes(dirs, layout.secondary_tileset, false, layout.game);
-		this.beh = layout.map.map(r => r.map(c => { const t = c & 0x3FF; return ((t < split ? a[t] : b[t - split]) || 0) & 0x1FF; }));
+		const grass = (layout.game === 'sinnoh' && GRASS_UNMARKED[layout.secondary_tileset]) || [];
+		this.beh = layout.map.map(r => r.map(c => { const t = c & 0x3FF; return ((t < split ? a[t] : b[t - split]) || (grass.includes(t) ? 0x02 : 0)) & 0x1FF; }));
 		this.spots = {}; this.doors = {}; this.areas = {}; this.edges = {};
 		this.findOut();
 		if (spots) { Object.assign(this.spots, spots.spots); Object.assign(this.doors, spots.doors); Object.assign(this.areas, spots.areas); Object.assign(this.edges, spots.edges); }

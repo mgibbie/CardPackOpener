@@ -30,7 +30,7 @@ function readCondUpTo(ctx, u, c) {
 	const d = new Cursor(c.node, c.toks.slice(0, n), c.i), x = readCond(ctx, u, d); d.done(); c.i = n; return x;
 }
 /** Does a line `opens @x when ..., open like @y` make a way of this tile, which is drawn solid? */
-const drawnShut = (u, x, y) => u.lines.some(n => {
+export const drawnShut = (u, x, y) => u.lines.some(n => {
 	if (norm(n.toks[0]?.v) !== 'opens' || !n.toks.some((t, i) => t.v === 'open' && ['like', 'tile'].includes(n.toks[i + 1]?.v))) return false;
 	const c = new Cursor(n); c.i = 1; return u.tiles(n, c.spot()).some(([a, b]) => a === x && b === y);
 });
@@ -110,13 +110,15 @@ export const WAYS = {
 		if (!c.eat('when')) c.unknown();
 		if (c.eat('all beaten')) o.all = true; else o.cond = readCond(ctx, u, c);
 		while (c.sym(',')) {
+			if (c.eat('stays solid')) { o.solid = true; continue; }             // it only looks different: a lamp that is lit, a seal that burns
 			const what = c.oneOf('shut', 'open'); if (!what) c.unknown();
 			const g = u.ground, like = c.eat('like'); if (!like && !c.eat('tile')) c.unknown();
 			o[what === 'shut' ? 'tile' : 'look'] = like ? g.tile(...u.at(node, c.spot())) : c.num() ?? c.unknown();
 		}
 		c.done();
 		const solid = o.tiles.every(([x, y]) => u.ground.closed(x, y) && !isDoor(u.ground.at(x, y))) && o.tiles[0];
-		if (o.look === undefined) { if (solid) refuse(node, 'G12', `(${solid}) is drawn solid and would stay so; say what it looks like when it is open: , open like @spot`); } else if (solid) o.tile ??= u.ground.tile(...solid);
+		if (o.solid) { if (!solid || o.look !== undefined || o.tile === undefined) refuse(node, 'G12', 'stays solid: for tiles that are drawn solid, and with the look they have before: , shut tile 9, stays solid'); }
+		else if (o.look === undefined) { if (solid) refuse(node, 'G12', `(${solid}) is drawn solid and would stay so; say what it looks like when it is open: , open like @spot`); } else if (solid) o.tile ??= u.ground.tile(...solid);
 		if (o.tile === undefined) {
 			const near = o.tiles.flatMap(([x, y]) => Object.values(STEP).map(([a, b]) => [x + a, y + b])).find(([x, y]) => u.ground.in(x, y) && u.ground.closed(x, y));
 			if (!near) refuse(node, 'T2', 'what does it look like when it is shut? add: , shut like @spot');

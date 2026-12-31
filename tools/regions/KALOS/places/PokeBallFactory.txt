@@ -31,6 +31,8 @@ place Poké Ball Factory   kind route, ground LAYOUT_KALOS_BALL_FACTORY, music f
 		SHAUNA "The longest thing you know."
 		TREVOR walks to @16,12
 		TREVOR faces GUARD
+		you walk to @15,13
+		you face up
 		TREVOR "Excuse me, sir. Is it true that there are twenty different wing patterns of VIVILLON?"
 		GUARD "...What?"
 		TREVOR "I should like to describe all of them. If you came over here, you would see better."
@@ -169,6 +171,7 @@ place Poké Ball Factory   kind route, ground LAYOUT_KALOS_BALL_FACTORY, music f
 				you walk to @you
 				SERENA enters from south to @rival
 				SERENA faces you
+				you face right
 				SERENA "I ran the whole way! SHAUNA is still at the door. They have got to pattern sixteen."
 				SERENA "Two of them, two of us. I was hoping you would leave me something."
 				SERENA faces up
@@ -187,12 +190,12 @@ place Poké Ball Factory   kind route, ground LAYOUT_KALOS_BALL_FACTORY, music f
 				CELOSIA "Let them keep their factory. We have two trucks full already."
 				BRYONY "That is one in the sum that comes out right."
 				CELOSIA and BRYONY leave south
-				set factory free
 				PRESIDENT "They are gone! You are free, the machines are free, and I can go to lunch!"
 				PRESIDENT "Every year we make ONE that never misses. This year's is yours."
 				give Master Ball
 				PRESIDENT "And this lump of gold holds down my papers. The papers can fly."
 				give Nugget
+				set factory free
 				SHAUNA enters from south to @9,8
 				TREVOR enters from south to @9,7
 				SHAUNA "Did we miss it? We heard shouting, and then the guard ran off with his notebook!"

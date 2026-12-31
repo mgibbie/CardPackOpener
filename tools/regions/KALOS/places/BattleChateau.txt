@@ -1,6 +1,6 @@
 # A white house by the river where nobles fight for titles. Six pages in a book; beat a page and the next guests come down.
 # The titles take the place of the counted wins: BARON, VISCOUNT, EARL, MARQUIS (with DIANTHA beaten), DUKE, GRAND DUKE.
-place Battle Chateau   kind building, ground LAYOUT_KALOS_BATTLE_CHATEAU
+place Battle Chateau   kind building, ground LAYOUT_KALOS_BATTLE_CHATEAU, music emerald_MUS_B_FRONTIER
 	door @mat -> Route 7@battle-chateau-door
 	door @west-room -> room West Room
 	door @east-room -> room East Room

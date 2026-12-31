@@ -9,7 +9,7 @@ place Geosenge Town   kind town, ground LAYOUT_KALOS_GEOSENGE_TOWN
 	door @south-house-door -> room South House
 	opens @stone-door when weapon risen and not weapon stopped, open tile 167
 	door @stone-door -> Team Flare Secret HQ Entrance@mat
-	mark tall-stone @5,4 ; mark pond @31,16 ; mark leaning-stone @23,6
+	mark tall-stone @5,4 ; mark pond @30,16 ; mark leaning-stone @23,6
 
 	sign @town-sign
 		"GEOSENGE TOWN." "The stones were here first."
@@ -22,7 +22,8 @@ place Geosenge Town   kind town, ground LAYOUT_KALOS_GEOSENGE_TOWN
 	use photo-spot(@photo-sign, "Three stones and one of you.")
 	read @tall-stone
 		before weapon risen: "A stone as tall as a barn door." "Its edge is far too straight."
-		then: "The tall stone has slid into the ground." "Cold white light comes up from inside."
+		before weapon stopped: "The tall stone has slid into the ground." "Cold white light comes up from inside."
+		then: "A slab as tall as a barn door, sunk to its shoulders." "It has shut for good. No light, and no hum."
 	read @pond
 		"The pond lies quite still." "One stone stands upside down in it."
 	read @leaning-stone
@@ -44,9 +45,11 @@ place Geosenge Town   kind town, ground LAYOUT_KALOS_GEOSENGE_TOWN
 		"It has not looked away once."
 	scene The girl on skates   once, step on @41,11..@41,16, until korrina met
 		BRUNO "There! That one!" "Hey! Over here!"
-		KORRINA enters from west to beside you
-		FIRST LUCARIO appears at @lucario-one
-		SECOND LUCARIO appears at @lucario-two
+		you walk to @41,13
+		FIRST LUCARIO enters from west to @lucario-one
+		SECOND LUCARIO enters from west to @lucario-two
+		KORRINA enters from west to @korrina
+		you face KORRINA
 		KORRINA "Stop, stop, stop! ... There."
 		KORRINA "I am KORRINA. The GYM of SHALOUR is mine, when I am in it."
 		cry LUCARIO
@@ -59,9 +62,9 @@ place Geosenge Town   kind town, ground LAYOUT_KALOS_GEOSENGE_TOWN
 		KORRINA "They are not even cross. Look at them. They are pleased!"
 		KORRINA "Go and see my grandfather in the TOWER OF MASTERY. He talks about bonds all day."
 		KORRINA "Your friends are to come as well. I will be there before you!"
-		FIRST LUCARIO vanishes
-		SECOND LUCARIO vanishes
 		KORRINA leaves west
+		FIRST LUCARIO leaves west
+		SECOND LUCARIO leaves west
 		BRUNO "That was worth a cold foot." "The road is yours. We are off to dinner."
 		BRUNO vanishes
 		ALBIN vanishes
@@ -85,17 +88,35 @@ place Geosenge Town   kind town, ground LAYOUT_KALOS_GEOSENGE_TOWN
 		before weapon stopped: "It opened! It is a door! There is a LIFT in there!" "I have written down the time. My hand shakes."
 		then: "The lift has fallen down its own hole." "My book needs a new chapter. Several."
 
-	use grunt(lane, @grunt-goes-in, down, 2, "GOLBAT, MANECTRIC, SCRAFTY", "Nobody walks up this lane today!", "He will be so cross with me...", "The door is open. I never said that.")
+	trainer GRUNT flare#lane @grunt-goes-in, faces down, sees 2
+		GOLBAT, MANECTRIC, SCRAFTY
+		meet "Nobody walks up this lane today!"
+		beaten "He will be so cross with me..."
+		talk
+			before weapon stopped: "The door is open. I never said that."
+			then: "The door has shut, and I stand on the wrong side of it." "Or the right one. I shall look for another suit."
 
-	# ---- the day the ground opens
+	# ---- the day the ground opens: the flower stands in the street until the weapon is stopped, then planks lie over its hole
+	state if weapon risen and not weapon stopped:
+		ground LAYOUT_KALOS_GEOSENGE_TOWN_FLOWER
+	state after weapon stopped:
+		ground LAYOUT_KALOS_GEOSENGE_TOWN_SCAR
+	read @crystal-flower
+		before weapon risen: "The middle of the street, trodden hard." "Something hums, far below."
+		before weapon stopped: "Cold crystal, and a light deep inside." "It hums in your teeth."
+		then: "New planks. They sound hollow underfoot."
 	scene The crystal flower   once, on enter, if weapon risen and not weapon stopped
 		shake
 		"The street heaves. Windows ring all over town."
+		"It comes from the middle of town. You run."
 		black
+		wait 1
+		warp to Geosenge Town@25,11
+	# ... and there you stand, where the whole of it can be seen
+	scene Taller than the roofs   once, on enter, if weapon risen and not weapon stopped, after scene The crystal flower
+		"A flower of crystal has pushed up between the houses, taller than the roofs."
 		shake
-		"A flower of crystal pushes up between the houses, taller than the roofs."
-		"It opens, petal by petal. Then it folds, and sinks to wait."
-		light
+		"Petal by petal it turns its face to the sky."
 		"In the west something heavy slides." "Stone on stone."
 
 	scene Under the open sky   once, step on @22,6, @22,8, @23,7, if weapon stopped
@@ -116,13 +137,13 @@ place Geosenge Town   kind town, ground LAYOUT_KALOS_GEOSENGE_TOWN
 		everyone leaves south
 
 	# ---- the scar: the other of the two comes here when all is over
-	standing XERNEAS @crystal-flower, here if kalos champion and yveltal woken
+	standing XERNEAS @crystal-flower+1,0, here if weapon stopped and kalos champion and yveltal woken
 		"The planks over the scar have burst into leaf." "XERNEAS stands in the middle of them."
 		cry XERNEAS
 		fight, boss
 			gone: "The leaves stay green." "The street smells of a wood after rain."
 			ran: "XERNEAS lowers its head and stands where it stood."
-	standing YVELTAL @crystal-flower+0,1, here if kalos champion and xerneas woken
+	standing YVELTAL @crystal-flower+0,1, here if weapon stopped and kalos champion and xerneas woken
 		"No bird sings over the scar." "YVELTAL sits there with folded wings."
 		cry YVELTAL
 		fight, boss
@@ -205,7 +226,7 @@ place Geosenge Town   kind town, ground LAYOUT_KALOS_GEOSENGE_TOWN
 				"No, there is no sea here. The founder missed it."
 			before weapon stopped: "All guests down to the cellar, please!" "Bring a blanket and a cheerful face."
 			then: "Not one crack in the walls. I told you." "As thick as my arm."
-		use bonding(@4,6, up, X Speed)
+		use bonding(@3,5, up, X Speed)
 		person RIBBON WOMAN SINNOH_SOCIALITE @guest-by-the-window, faces down
 			on Wednesday:
 				ask "It is Wednesday, my day in GEOSENGE. Shall I tie a DOWNCAST RIBBON on your first POKéMON?"

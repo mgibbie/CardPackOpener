@@ -66,11 +66,14 @@ function arrive(ctx) {
 }
 /** Machines the engine knows on their one old map only (ENGINE_NEEDS E13). */
 const ONE_MAP = ['cans', 'beams', 'sliding doors', 'gates', 'turning floor', 'cracked floor', 'thin ice', 'dark maze'];
+/** The ways that are told more on the lines under them. */
+const DEEP = ['switch', 'quiz', 'order', 'lift'];
 function line(ctx, u, n) {
 	const w = n.toks[0]?.t === 'w' ? n.toks[0].v.toLowerCase() : null, c = new Cursor(n); c.i = 1;
 	if (w === 'scene') return;
 	const f = w && (Object.hasOwn(FORMS, w) ? FORMS[w] : Object.hasOwn(WAYS, w) ? WAYS[w] : null);
 	if (!f) { c.i = 0; const m = c.oneOf(...ONE_MAP); if (m) refuse(n, 'R6', `tied to one map in the engine: ${m}`); if (w === 'double' || w === 'call') refuse(n, 'T4', `"${w}" is not built yet`); refuse(n, 'T2', `I do not know the word "${n.toks[0]?.v}" here`); }
+	if (f === WAYS[w] && n.kids.length && !DEEP.includes(w)) ctx.rep.err(n.kids[0], 'T2', `nothing stands under a line "${w} ..."; write it on the line itself`);   // (it would be read by nobody: a door stayed open for that)
 	f(ctx, u, c, n);
 }
 /** Names that went out to players once may not vanish. */

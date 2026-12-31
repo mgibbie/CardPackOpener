@@ -234,18 +234,19 @@ function townMapText() {
 }
 
 // ---------- the HALL OF FAME ----------
-function hallOfFame() {
+// Every region past SINNOH crowns its Champion here: its last scene says which it is (op.region; UNOVA's own does not)
+function hallOfFame(region) {
 	const team = party().filter(m => !isEgg(m));
 	// (its League is won here: no trainer's name says so to ow_progression.js, as the other regions' Champions do)
-	if (Badges.isExtraRegion('UNOVA') && Badges.crown('UNOVA')) Journal.add('Became the UNOVA Champion!');
-	recordHallOfFame('UNOVA', team);
+	if (Badges.isExtraRegion(region) && Badges.crown(region)) Journal.add(`Became the ${region} Champion!`);
+	recordHallOfFame(region, team);
 	try { returnFaintedLegendaries(); } catch (e) { console.warn('[legend] return failed', e); }
 	healParty(S.party);
 	saveParty(S.party);
 	refreshObjective();
 	syncOverworldAchievements();
 	sfx('fanfare_badge');
-	return tell(`UNOVA's HALL OF FAME opens its book, and your team is written into it:\n\n${team.map(m => `${monCalled(m)}, Lv ${m.level}`).join('\n')}`);
+	return tell(`${region}'s HALL OF FAME opens its book, and your team is written into it:\n\n${team.map(m => `${monCalled(m)}, Lv ${m.level}`).join('\n')}`);
 }
 
 // ---------- phone calls to come ----------
@@ -347,7 +348,7 @@ export function runUnovaSpecial(name, set, op = {}) {
 		case 'UnovaBadgeCount': set(unovaBadgeCount()); return null;
 		case 'UnovaQuake': { const ms = Math.max(1, op.frames | 0) * 1000 / 60; startScreenShake(ms, 0, 2, 50); return specialWait(ms); }
 		case 'UnovaCall': setCalls(!op.call || op.call === 'NONE' ? [] : [...new Set([...callsDue(), op.call])]); return null;
-		case 'UnovaHallOfFame': return hallOfFame();
+		case 'UnovaHallOfFame': return hallOfFame(op.region || 'UNOVA');
 	}
 	return undefined;
 }

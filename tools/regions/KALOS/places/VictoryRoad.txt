@@ -36,6 +36,23 @@ place Victory Road   kind cave, music sinnoh_MUS_DPP_VICTORY_ROAD
 			then: "Eight lights for you. I have not seen that often." "Up the stairs. Take plenty to eat."
 		shut @3,3..@3,5, back left, until ICEBERG BADGE by BASTIEN "Halt! The road beyond asks for all eight badges of KALOS."
 		shut @3,7..@3,11, back left, until ICEBERG BADGE by BASTIEN "Halt! The road beyond asks for all eight badges of KALOS."
+		# a lamp burns when its badge is won; the dark flame is a shut tile, and nobody walks behind it before
+		opens @4,11 when BUG BADGE, shut tile 838
+		opens @4,12 when BUG BADGE, shut tile 839
+		opens @2,10 when CLIFF BADGE, shut tile 838
+		opens @2,11 when CLIFF BADGE, shut tile 839
+		opens @2,4 when RUMBLE BADGE, shut tile 838
+		opens @2,5 when RUMBLE BADGE, shut tile 839
+		opens @4,3 when PLANT BADGE, shut tile 838
+		opens @4,4 when PLANT BADGE, shut tile 839
+		opens @12,3 when VOLTAGE BADGE, shut tile 838
+		opens @12,4 when VOLTAGE BADGE, shut tile 839
+		opens @14,4 when FAIRY BADGE, shut tile 838
+		opens @14,5 when FAIRY BADGE, shut tile 839
+		opens @14,10 when PSYCHIC BADGE, shut tile 838
+		opens @14,11 when PSYCHIC BADGE, shut tile 839
+		opens @12,11 when ICEBERG BADGE, shut tile 838
+		opens @12,12 when ICEBERG BADGE, shut tile 839
 		scene The eight lights   once, step on @8,3, if ICEBERG BADGE
 			"A voice from the wall counts along."
 			sound ui_select
@@ -134,7 +151,7 @@ place Victory Road   kind cave, music sinnoh_MUS_DPP_VICTORY_ROAD
 			meet "I knew you would come! I did not know when. I have been standing here since spring."
 			beaten "That, too, I knew."
 			talk "You will meet somebody you know. Outside, in the wind. That is all I see."
-		trainer ARMAN & HUGO psychic-m & belt @brains-and-brawn-arman & @brains-and-brawn-hugo, faces left, sees 3
+		trainer ARMAN & HUGO psychic-m & belt @brains-and-brawn-arman & @brains-and-brawn-hugo, faces left, sees 2
 			MEDICHAM & GALLADE
 			meet "I do the thinking," & "and I do the lifting!"
 			beaten "I did not think of that." & "Too heavy."

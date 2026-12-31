@@ -3,8 +3,8 @@ place Lumiose City Estival Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_
 	south -> Lumiose City South Boulevard West, offset -36
 	east -> Lumiose City Centrico Plaza, offset -30
 	door @lumiose-press-door -> room Lumiose Press 1F
-	door @loto-id-center-door -> room Loto Id Center
-	door @cafe-rouleau-door -> room Cafe Rouleau
+	door @loto-id-center-door -> room Loto-ID Center
+	door @cafe-rouleau-door -> room Café Rouleau
 
 	sign @estival-avenue-sign "ESTIVAL AVENUE, the avenue of summer."
 	sign @press-square-sign "PRESS SQUARE." "Yesterday's paper may be sat upon."
@@ -82,7 +82,7 @@ place Lumiose City Estival Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_
 			"I shorten. Yesterday I made four pages into one word." "They kept it."
 
 	# ============ the daily number
-	room Loto Id Center   ground LAYOUT_KALOS_ROOM_STORE
+	room Loto-ID Center   ground LAYOUT_KALOS_LUMIOSE_CITY_LOTO_ID_CENTER
 		person LUCE clerk#loto @seller, faces right
 			daily:
 				"Welcome to LOTO-ID! We draw a number, and look whether one of your POKéMON has it."
@@ -93,10 +93,11 @@ place Lumiose City Estival Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_
 			then: "One draw a day." "The wheel must rest. It gets dizzy."
 		person AMEDEE balding_man#loto @customer, faces up
 			"I have worked it all out. I win on the third of next month." "I have already bought the hat."
-		read @balls "The big prize under glass: a MASTER BALL." "Fingerprints all over it, and all from one man."
+		read @wheel "Ten fields, and an arrow that points at nobody in particular."
+		read @prize "The big prize under glass: a MASTER BALL." "Fingerprints all over it, and all from one man."
 
 	# ============ the skaters' café
-	room Cafe Rouleau   ground LAYOUT_KALOS_ROOM_CAFE
+	room Café Rouleau   ground LAYOUT_KALOS_ROOM_CAFE
 		person clerk#rouleau @seller, faces down
 			"Hold on to the counter. Now order." "The other way round, and I find you by the door."
 		person skater-m#rouleau @guest-1, faces left

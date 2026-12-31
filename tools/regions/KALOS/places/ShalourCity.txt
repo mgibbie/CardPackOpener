@@ -6,7 +6,7 @@ place Shalour City   kind city, ground LAYOUT_KALOS_SHALOUR_CITY
 	door @east-house-door -> room East House
 	door @west-house-door -> room West House
 	door @next-west-house-door -> room Next West House
-	door @berry-traders-house-door -> room Berry Traders House
+	door @berry-traders-house-door -> room Berry Trader's House
 	door @gym-door -> room Gym
 	door @cave-mouth -> Reflection Cave 1F@north-mouth
 	door @route-12-gate -> Route 12 Shalour Gate@west
@@ -147,7 +147,7 @@ place Shalour City   kind city, ground LAYOUT_KALOS_SHALOUR_CITY
 		read @fire "The mantelpiece is full of small clay feet."
 
 	# ============ the house by the trees: berries for berries
-	room Berry Traders House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+	room Berry Trader's House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
 		mark jars @8,1
 		person gardener#trader @cook, faces right
 			if Sitrus Berry:
@@ -160,7 +160,7 @@ place Shalour City   kind city, ground LAYOUT_KALOS_SHALOUR_CITY
 		read @jars "Jam. Yellow jam, yellow jam, yellow jam."
 
 	# ============ the gym: a floor for wheels
-	room Gym   ground LAYOUT_KALOS_SHALOUR_CITY_GYM
+	room Gym   ground LAYOUT_KALOS_SHALOUR_CITY_GYM, music emerald_MUS_GYM
 		guide @gym-guide, faces down
 			before badge: "Hello, CHAMPION! You stand on the fastest floor in KALOS."
 				"Beat the four on wheels, and the rail to the middle opens." "FIGHTING types fear what flies, and what thinks."

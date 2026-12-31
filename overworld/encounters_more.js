@@ -374,6 +374,105 @@ export const MORE = {
 		water: [{id:'snaelstrom',min:62,max:69,w:3}],
 		fishing: [{id:'snaelstrom',min:62,max:64,w:3,rod:2}],
 	},
+	'MAP_KALOS_AMBRETTE_TOWN': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:3}],
+		rock_smash: [{id:'geomoss',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_AZURE_BAY': {
+		rock_smash: [{id:'cragoat',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_CYLLAGE_CITY': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:3}],
+		rock_smash: [{id:'comite',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_DENDEMILLE_TOWN': {
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_FROST_CAVERN': {
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_KALOS_GLITTERING_CAVE_MINE': {
+		rock_smash: [{id:'geomoss',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_PARFUM_PALACE': {
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_KALOS_PARFUM_PALACE_GARDEN': {
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_KALOS_POKEMON_VILLAGE': {
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_REFLECTION_CAVE_B1F': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_REFLECTION_CAVE_B2F': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_ROUTE_12': {
+		rock_smash: [{id:'barewl',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_ROUTE_13': {
+		land: [{id:'pogoroo',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_ROUTE_14': {
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_ROUTE_15': {
+		water: [{id:'cassnail',min:1,max:1,w:5}],
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_ROUTE_16': {
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_ROUTE_18': {
+		rock_smash: [{id:'grozard',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_ROUTE_19': {
+		fishing: [{id:'floatoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_ROUTE_2': {
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_KALOS_ROUTE_21': {
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_ROUTE_22': {
+		fishing: [{id:'fortog',min:1,max:1,w:5,rod:3}],
+	},
+	'MAP_KALOS_ROUTE_3': {
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_ROUTE_8': {
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:3}],
+		rock_smash: [{id:'slothohm',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_TERMINUS_CAVE_1F': {
+		rock_smash: [{id:'comite',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_TERMINUS_CAVE_B1F': {
+		rock_smash: [{id:'comite',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_TERMINUS_CAVE_B2F': {
+		rock_smash: [{id:'comite',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_VICTORY_ROAD_OUTSIDE_FAR_EAST': {
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_VICTORY_ROAD_ROOM_1': {
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+		rock_smash: [{id:'cragoat',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_VICTORY_ROAD_ROOM_2': {
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+		rock_smash: [{id:'cragoat',min:1,max:1,w:5}],
+	},
+	'MAP_KALOS_VICTORY_ROAD_ROOM_3': {
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_KALOS_VICTORY_ROAD_ROOM_4': {
+		fishing: [{id:'volkritter',min:1,max:1,w:5,rod:2}],
+	},
 	'MAP_KANTO_SAFARI_ZONE_NORTH': {
 		land: [{id:'dipplin',min:30,max:32,w:5},{id:'lopunny',min:30,max:32,w:5},{id:'floragato',min:23,max:32,w:2},{id:'torterra',min:32,max:32,w:2},{id:'sawsbuck',min:32,max:32,w:5},{id:'silkent',min:30,max:32,w:3,time:'day'},{id:'argalis',min:30,max:32,w:5,time:'night'}],
 		water: [{id:'sponaree',min:26,max:34,w:5}],

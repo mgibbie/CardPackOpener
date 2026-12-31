@@ -3,10 +3,10 @@ place Lumiose City Autumnal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY
 	north -> Lumiose City North Boulevard West, offset -36
 	east -> Lumiose City Centrico Plaza, offset 0
 	west -> Lumiose City Magenta Plaza, offset 0
-	door @poke-ball-boutique-door -> room Poke Ball Boutique
+	door @poke-ball-boutique-door -> room Poké Ball Boutique
 	door @juice-shoppe-door -> room Juice Shoppe
 	door @restaurant-le-yeah-door -> room Restaurant Le Yeah
-	door @cafe-lysandre-door -> Lysandre Labs Cafe@mat
+	door @cafe-lysandre-door -> Lysandre Labs Café@mat
 
 	sign @autumnal-avenue-sign "AUTUMNAL AVENUE, the avenue of autumn." "Please do not rake. It is meant to look like this."
 	sign @magenta-plaza-sign "MAGENTA PLAZA, through the alley."
@@ -39,7 +39,7 @@ place Lumiose City Autumnal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY
 		then: "I sat in the red café on my first day. I even took a spoon." "Do I have to hand it in?"
 
 	# ============ balls
-	room Poke Ball Boutique   ground LAYOUT_KALOS_ROOM_STORE
+	room Poké Ball Boutique   ground LAYOUT_KALOS_ROOM_STORE
 		person clerk#boutique @seller, faces right
 			"A ball for every water, and one for every hour of the night."
 			sells Great Ball 600, Ultra Ball 1200, Net Ball 1000, Dive Ball 1000, Nest Ball 1000, Repeat Ball 1000, Timer Ball 1000, Quick Ball 1000, Dusk Ball 1000, Heal Ball 300, Luxury Ball 1000, Premier Ball 200
@@ -55,7 +55,7 @@ place Lumiose City Autumnal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY
 			"I buy the ball first, and then the POKéMON to go with it." "It is a matter of colour."
 
 	# ============ juice
-	room Juice Shoppe   ground LAYOUT_KALOS_ROOM_STORE
+	room Juice Shoppe   ground LAYOUT_KALOS_LUMIOSE_CITY_JUICE_SHOPPE
 		person PRUNE woman_2#juice @seller, faces right
 			if Lansat Berry and Starf Berry:
 				ask "Is that a LANSAT and a STARF BERRY? I could make you the RARE SODA. Shall I?"
@@ -74,7 +74,7 @@ place Lumiose City Autumnal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY
 		person ARISTIDE fat_man#juice @customer, faces down
 			daily: "I ordered the COLOURFUL SHAKE for my POKéMON, and it is much too big. Do share it!" ; heal "Everybody drinks from one glass. They look at you, and are glad." ; "That was the last of it."
 			then: "One big shake a day." "The doctor said none, so I took the middle."
-		read @balls "Glasses in every colour." "One is black, and bubbles by itself: DO NOT SERVE."
+		read @glasses "Glasses in every colour." "One is black, and bubbles by itself: DO NOT SERVE."
 
 	# ============ Le Yeah
 	room Restaurant Le Yeah   ground LAYOUT_KALOS_ROOM_RESTAURANT

@@ -5,8 +5,8 @@ place Lumiose City South Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE
 	north-2 -> Lumiose City Estival Avenue, offset 36
 	door @pr-video-studio-door -> room PR Video Studio
 	door @restaurant-le-nah-door -> room Restaurant Le Nah
-	door @cafe-introversion-door -> room Cafe Introversion
-	door @cafe-shutterbug-door -> room Cafe Shutterbug
+	door @cafe-introversion-door -> room Café Introversion
+	door @cafe-shutterbug-door -> room Café Shutterbug
 	door @route-5-gate -> room Route 5 Gate@north
 
 	# ---- signs
@@ -25,8 +25,12 @@ place Lumiose City South Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE
 			no: "PHIL puts the cap back on his camera."
 
 	# ---- two streets without light
-	shut @14,1..@17,1, back down, until power back "The shutter is down. Behind it the street is black." "Somebody has chalked on it: NO LIGHT."
-	shut @48,1..@51,1, back down, until power back "A shutter. There is no light behind it." "A cold wind comes through the slats."
+	shut @14,2..@17,2, back down, until power back "The shutter is down. Behind it the street is black." "Somebody has chalked on it: NO LIGHT."
+	opens @14,0..@17,0 when power back, shut tile 851
+	opens @14,1..@17,1 when power back, shut tile 852
+	shut @48,2..@51,2, back down, until power back "A shutter. There is no light behind it." "A cold wind comes through the slats."
+	opens @48,0..@51,0 when power back, shut tile 851
+	opens @48,1..@51,1 when power back, shut tile 852
 
 	# ---- the west gate
 	shut @6,24, back down, until cafe talk by OCTAVE "The west gate is for people with an errand." "SYCAMORE's guests see him first, and their friends after that."
@@ -126,6 +130,8 @@ place Lumiose City South Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE
 		"It looks at you from between two buckets."
 	scene The girl in the alley   once, step on @29,7..@32,7, if case one closed and not case two closed
 		MACON !
+		you walk to @30,6
+		you face up
 		MACON "Stop! That is our alley. We know why you are here."
 		NATALIE "You want to take it away. You and your cap. Well, you will not get it!"
 		battle MACON#mimi (PANCHAM)
@@ -137,7 +143,9 @@ place Lumiose City South Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE
 		battle NATALIE#mimi (SKITTY, FLETCHINDER)
 			beaten "Then take what you want! Everybody does!"
 		heal
-		EMMA appears at @30,4
+		EMMA appears at @30,3
+		EMMA walks to @30,5
+		EMMA faces down
 		EMMA "NATALIE, stop it. All of you, stop."
 		MIMI jumps
 		cry ESPURR
@@ -153,7 +161,9 @@ place Lumiose City South Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE
 		MIMI heart
 		cry ESPURR
 		EMMA "It likes you! It never likes anybody. It did not even like me until Tuesday."
-		LOOKER enters from south to @31,8
+		LOOKER enters from south to @31,6
+		LOOKER faces left
+		you face LOOKER
 		LOOKER "I have seen everything, from behind that bin." "I am a policeman. Was. I am LOOKER."
 		LOOKER "There was no theft here. There is only a girl without a door to shut behind her."
 		LOOKER "EMMA, my bureau has a sofa. It has soup on Thursdays. MIMI may have the best cushion."
@@ -223,7 +233,7 @@ place Lumiose City South Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE
 			set nah eaten
 
 	# ============ two cafés
-	room Cafe Introversion   ground LAYOUT_KALOS_ROOM_CAFE
+	room Café Introversion   ground LAYOUT_KALOS_ROOM_CAFE
 		person clerk#introversion @seller, faces down
 			"Psst." "Coffee?"
 		use bonding(@guest-4, up, HP Up)
@@ -233,7 +243,7 @@ place Lumiose City South Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE
 			before broadcast heard: "..." "..." "Your shoes are loud."
 			then: "I spoke to the lady over there. After six years!" "I said: did you hear that too?"
 		read @slate "PLEASE POINT." "Coffee. Tea. The wall."
-	room Cafe Shutterbug   ground LAYOUT_KALOS_ROOM_CAFE
+	room Café Shutterbug   ground LAYOUT_KALOS_ROOM_CAFE
 		person AMBROISE man_2#shutterbug @seller, faces down
 			once: "Every table here is by a window, and every guest has a camera." "Look, I made this of you when you came in. Click!" ; sound ui_select ; "He gives you a picture. It is mostly your cap."
 			then: "Stand at a PHOTO SPOT, and PHIL will come running." "Nobody knows where he runs from."

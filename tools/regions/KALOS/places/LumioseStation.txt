@@ -1,5 +1,5 @@
 # The hall of the trains: four gates without a train behind them, until the great day is over. Then the gang in leather, and peace.
-place Lumiose Station   kind building, ground LAYOUT_KALOS_LUMIOSE_STATION
+place Lumiose Station   kind building, ground LAYOUT_KALOS_LUMIOSE_STATION, music sinnoh_MUS_DPP_HEARTHOME
 	door @mat -> Lumiose City North Boulevard West@station-door
 	door @train -> Kiloude City Station@train
 	mark timetable @12,13 ; mark clock-stone @13,16

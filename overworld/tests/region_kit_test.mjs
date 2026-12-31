@@ -13,7 +13,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { compile } from '../../tools/regionkit/compile.mjs';
 import { main } from '../../tools/regionkit/cli.mjs';
-import { Ground } from '../../tools/regionkit/ground.mjs';
+import { Ground, isWater, tilesetFile } from '../../tools/regionkit/ground.mjs';
 import { elevCompatible } from '../engine.js';
 import { parseBallScript } from '../ball_parse.js';
 import { ledgerOf, mergeText, prove, writeOut, writeReal } from '../../tools/regionkit/merge.mjs';
@@ -73,6 +73,12 @@ async function nodePart() {
 	// heights are walked as the game walks them: a stair (0) joins any two, a bridge (15) leaves you yours, a cliff stops you
 	const slab = (...hs) => { const g = new Ground({ id: 'SLAB', width: 1, height: hs.length, map: hs.map(h => [h << 12]) }, null, [], elevCompatible); return [g.flood([[0, 0]]).size, (g.walk([0, 0], [0, hs.length - 1]) || []).length]; };
 	A(`${slab(7, 0, 5)} ${slab(7, 5, 5)} ${slab(7, 15, 5)} ${slab(5, 15, 5)}` === '3,2 1,0 2,0 3,2', 'a stair between two heights is walked, a cliff and the side of a bridge are not', [slab(7, 0, 5), slab(7, 5, 5), slab(7, 15, 5), slab(5, 15, 5)]);
+	// SINNOH's snowy tall grass has no behaviour in the shared table: it is read as grass, as the engine reads it, and only there
+	const tuft = (secondary_tileset, game = 'sinnoh', table = null) => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rkit-grass-')); fs.mkdirSync(path.join(dir, 'tilesets'));
+		if (table) fs.writeFileSync(path.join(dir, 'tilesets', tilesetFile(secondary_tileset, false, game)), JSON.stringify({ attributes: table }));
+		const b = new Ground({ id: 'TUFT', game, width: 2, height: 1, map: [[0x204, 0x205]], primary_tileset: '', secondary_tileset }, null, [table ? dir : path.join(ROOT, 'overworld/data')], elevCompatible).beh[0]; fs.rmSync(dir, { recursive: true }); return b.join(); };
+	const tufts = [tuft('gTileset_Snowpoint'), tuft('gTileset_Snowpoint', 'sinnoh', [0, 0, 0, 0, 0, 0x21]), tuft('gTileset_Fortree', 'sinnoh', [0]), tuft('gTileset_Snowpoint', 'emerald', [0])];
+	A(tufts[0].endsWith(',2') && tufts.slice(1).join(' ') === '0,33 0,0 0,0', 'the snowy tall grass hides POKeMON in its own tileset, and only where the table says nothing', tufts);
 	// a door on a mat at the foot of an open floor: you can step onto it from beside, so the ones beside it are guarded too
 	const floor = open => { const g = new Ground({ id: 'FLOOR', width: 5, height: 3, map: [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [open ? 0 : 0x400, 0, 1, 1, open ? 0 : 0x400].map((c, x) => (x === 1 && !open ? 0x400 : c))] }, null, [], elevCompatible); g.beh[2][2] = g.beh[2][3] = 0x65; return gateTiles({ ground: g }, { way: { tiles: [[2, 2], [3, 2]], from: 'down' } }).tiles.map(String).sort().join(' '); };
 	A(floor(true) === '1,2 2,1 3,1 4,2' && floor(false) === '2,1 3,1', 'nobody walks round a closed way out by stepping onto its mat from the side', [floor(true), floor(false)]);
@@ -172,6 +178,21 @@ async function outputs(sample) {
 	b = await compile(lay(`\topens @9,1 when bell rung, open like @10,1\n\tdoor @9,1 -> room Den\n\troom Den   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1\n${bell}`), {});
 	const tiles = JSON.parse(fs.readFileSync(path.join(TRIAL, 'ground/layouts/LAYOUT_SAMPLE_ROUTE_1.json'), 'utf8')).map, set = ops(b).filter(o => /setmetatile/i.test(o.op) && o.x === 9 && o.y === 1);
 	A(b.ok && set.some(o => JSON.stringify(o).includes(String(tiles[1][10] & 0x3FF))) && field(b).coord_events.some(c => c.x === 9 && c.y === 1) && ops(b).some(o => o.op === 'warp' && o.map === 'MAP_TRIAL_FIELD_DEN'), 'a door drawn as a wall opens, and leads on', print(b) || set.length ? { e: print(b), set } : ops(b).map(o => o.op).filter((o, i, l) => l.indexOf(o) === i));
+	// on the map's other grounds too: what an `opens` line draws open is shut by design there; a door walled up with no such line is a fault
+	b = await compile(lay(`\topens @9,1 when bell rung, open like @10,1\n\tdoor @9,1 -> room Den\n\troom Den   ground LAYOUT_SINNOH_ETERNA_CITY_HOUSE1\n${bell}\tstate after bell rung:\n\t\tground LAYOUT_TRIAL_SHUT\n`), {});
+	A(b.ok, 'a door drawn as a wall may be one on another ground of its map as well', print(b));
+	const yard = JSON.parse(fs.readFileSync(path.join(GROUNDS, 'LAYOUT_SAMPLE_FERN_TOWN.json'), 'utf8')), wall = new Ground(yard, null, [DATA], elevCompatible).doors.door1.at;
+	yard.id = 'LAYOUT_TRIAL_WALLED'; for (const [x, y] of wall) yard.map[y][x] = yard.map[3][5];
+	for (const line of ['', '\topens @door1 when bell rung, shut like @5,3\n', '\topens @door2 when bell rung, open like @door2\n']) {
+		b = await compile(lay({ F: bell, Y: `${line}\tstate after bell rung:\n\t\tground LAYOUT_TRIAL_WALLED\n`, files: { 'ground/layouts/LAYOUT_TRIAL_WALLED.json': JSON.stringify(yard) } }), {});
+		A(b.report.errors.length === 1 && b.report.errors[0].code === 'D5' && /@door1 is not a door tile on LAYOUT_TRIAL_WALLED/.test(print(b)), `a door walled up on another ground is refused (${line.trim() || 'no opens line'})`, print(b) || 'compiled');
+	}
+	// a swimmer in the water, and nobody else
+	const pond = JSON.parse(fs.readFileSync(path.join(GROUNDS, 'LAYOUT_SAMPLE_ROUTE_1.json'), 'utf8')), wet = Array.from({ length: 1024 }, (_, i) => i).find(i => isWater(new Ground({ ...pond, width: 1, height: 1, map: [[i]] }, null, [DATA], elevCompatible).at(0, 0)));
+	pond.id = 'LAYOUT_TRIAL_POND'; pond.map[12][13] = pond.map[12][14] = 1 << 12 | wet;
+	const swim = pic => compile(lay({ sub: { F: ['LAYOUT_SAMPLE_ROUTE_1', 'LAYOUT_TRIAL_POND'] }, F: `\ttrainer CORAL ${pic} @13,12, faces right, sees 1\n\t\tSHINX\n\t\tmeet "A"\n\t\tbeaten "B"\n\t\ttalk "C"\n`, files: { 'ground/layouts/LAYOUT_TRIAL_POND.json': JSON.stringify(pond) } }), {});
+	b = await swim('SWIMMER_F_WATER'); const dry = await swim('SWIMMER_F_LAND');
+	A(wet && b.ok && field(b).object_events.some(o => o.x === 13 && o.y === 12 && o.elevation === 1) && dry.report.errors.map(e => e.code).join() === 'G1', 'a swimmer drawn in the water stands in the water; nobody else does', [wet, print(b), print(dry)]);
 	b = await compile(lay(`\tshut @10,2..@11,2, back down, until bell rung by BOB "Not yet."\n${bell}`), {});
 	const rows2 = field(b).coord_events.filter(c => c.y === 2 && (c.x === 10 || c.x === 11));
 	A(b.ok && rows2.length === 2, 'one person shuts a whole row of tiles', print(b) || field(b).coord_events);
@@ -228,7 +249,7 @@ async function outputs(sample) {
 	for (const t of new Set(tables)) { fs.mkdirSync(path.dirname(path.join(game, t)), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'overworld', t), path.join(game, t)); }
 	for (const d of ['maps', 'strings', 'layouts']) fs.mkdirSync(path.join(game, 'data', d), { recursive: true });
 	const dir = lay(nell), aim = async () => { const k = await compile(dir, {}); Object.assign(k.ctx, { engineDir: game, dataDir: path.join(game, 'data') }); return k; };
-	const refused = fn => { try { fn(); return ''; } catch (e) { return `${e.code} ${e.message}`; } }, index = () => Object.keys(JSON.parse(fs.readFileSync(path.join(game, 'data/map_index.json'), 'utf8'))).filter(k => /_TRIAL_/.test(k));
+	const refused = fn => { try { fn(); return ''; } catch (e) { return `${e.code} ${e.message}`; } }, index = () => Object.keys(JSON.parse(fs.readFileSync(path.join(game, 'data/map_index.json'), 'utf8'))).filter(k => /^MAP_TRIAL_/.test(k));
 	let w = refused(() => writeOut(sample, path.join(game, 'data'), []));
 	A(!/^R4/.test(w), 'a folder of its own may be anywhere', w);
 	Object.assign(sample.ctx, { engineDir: game, dataDir: path.join(game, 'data') });
@@ -268,7 +289,20 @@ async function parts(ops, get, row) {
 	A(b.ok && t?.ask === 'Mine for yours?' && t.no === 'Pity.' && t.done === 'Fine.', 'a trader\'s own words are in his row', { e: print(b), t });
 	const wild = of(b, 'wildbattle')[0];
 	A(wild?.boss === true && wild.noCatch === true, 'one of a kind says so', wild);
-	const r = get(b, 'region.json');
+	const rowOfB = b;
+	// caught and beaten part, where the writer says so; without it both go on as "gone"
+	const boss = more => compile(lay(`	standing SHINX @18,19\n		fight, boss\n			gone: "It is gone."\n${more}			ran: "It looks after you."\n`), {}), seven = k => ops(k).filter(o => (o.op === 'branch' || o.op === 'if') && JSON.stringify(o).includes('"value":7'));
+	b = await boss('			caught: "It is yours."\n'); const plain = await boss('');
+	A(b.ok && plain.ok && seven(b).length === 1 && !seven(plain).length && /It is yours/.test(JSON.stringify([...b.files])), 'one of a kind that was caught has words of its own', { e: print(b) + print(plain), seven: seven(b) });
+	// a rematch may draw one of several teams
+	const again = teams => compile(lay(`	trainer IDA lass @9,17, faces up, sees 2\n		SHINX\n		meet "A"\n		beaten "B"\n		talk "C"\n		rematch daily, team ${teams}\n`), {}), bouts = k => ops(k).filter(o => o.op === 'trainerbattle' && /REMATCH/.test(o.args[0])).map(o => o.args[0]);
+	b = await again('SHINX or STARLY, BIDOOF or BUNEARY'); const one = await again('SHINX');
+	A(b.ok && of(b, 'random').map(o => o.max).join() === '3' && new Set(bouts(b)).size === 3 && bouts(b).every(t => b.ctx.teams[t.replace(/^TRAINER_/, '')]) && b.ctx.teams[bouts(b)[1].replace(/^TRAINER_/, '')].party.length === 2, 'a rematch draws one of its teams', { e: print(b), t: bouts(b), r: of(b, 'random') });
+	A(one.ok && bouts(one).length === 1 && bouts(one)[0] === bouts(b)[0] && !of(one, 'random').length, 'one team needs no lot, and keeps its name when more join it', { e: print(one), t: bouts(one) });
+	// the League's last room: whose region it is goes along
+	b = await compile(lay({ F: scene('ANNA "Come in."', 'hall of fame') }), {});
+	A(b.ok && of(b, 'special').some(o => o.name === 'UnovaHallOfFame' && o.region === 'TRIAL'), 'the HALL OF FAME is told whose it is', { e: print(b), s: of(b, 'special') });
+	const r = get(rowOfB, 'region.json');
 	A(r.open === false, 'the region\'s row is shut', r);
 	A(JSON.stringify([r.arrive.x, r.arrive.y, r.arrive.captain]) === '[10,12,[19,7]]' && r.arrive.label === 'Field (Trial)', 'it says where the captain stands, and the list of sailings names the region with the town', r.arrive);
 	b = await compile(lay('\tperson CLIFF hiker @15,15\n\t\ttrade BIDOOF for BUNEARY\n\t\t\task "Well, {player}?"\n'), {});
@@ -296,6 +330,15 @@ async function parts(ops, get, row) {
 	Snd.byName(howl?.id); Snd.byName('door'); delete globalThis.Audio;
 	A(b.ok && howl?.id === 'cry:shinx' && played.join() === 'data/sounds/cries/shinx.ogg,data/sounds/sfx/door.ogg', 'a scene can let a POKeMON cry', { e: print(b), howl, played });
 	A(b.ok && Object.values(b.files.size ? get(b, 'data/maps/TrialField_map.json').coord_events : []).length === 2, 'a scene may start on tiles named one by one', print(b));
+	// whoever is brought somewhere by a talk or by a scene stands on no door there: the scene that waits must know that tile too
+	b = await compile(lay({ F: '\tperson GUS man @15,15\n\t\t"Hop on." ; warp to Yard@12,10\n\tscene Ride   once, step on @10,8\n\t\t"Off we go." ; warp to Yard@square\n', Y: '\tscene Welcome   once, on enter\n\t\tyou walk to @11,9\n\t\tyou face up\n' }), {});
+	const yard = b.ok ? get(b, 'data/scripts/TrialYard.json') : {}, first = Object.entries(yard).flatMap(([l, o]) => (l.includes('SceneWelcome') ? o : [])), wrong = [], known = [];
+	for (let i = 0; i + 2 < first.length; i++) if (first[i].cond?.var === 'VAR_0x8004' && first[i + 1].cond?.var === 'VAR_0x8005') {
+		let x = first[i].cond.value, y = first[i + 1].cond.value; known.push(`${x},${y}`);
+		for (const o of yard[first[i + 2].label]) if (o.op === 'move') for (const { dir } of o.steps) { x += (dir === 'right') - (dir === 'left'); y += (dir === 'down') - (dir === 'up'); }
+		if (x !== 11 || y !== 9) wrong.push([known.at(-1), x, y]);
+	}
+	A(b.ok && known.includes('12,10') && known.includes('10,8') && !wrong.length, 'a scene on entering leads you to its mark from wherever you are put down', { e: print(b), known, wrong, first: first.slice(0, 6) });
 	b = await compile(lay('\tperson ELENA lass @15,15\n\t\ttrade anything for EEVEE\n'), {});
 	const free = Object.values(b.rows['trades.json']?.trades || {}).find(x => x.give === 'eevee'), Tr = await import('../trades.js');
 	A(b.ok && Tr.accepts(free, { speciesId: 'bidoof' }) && Tr.accepts(free, { speciesId: 'onix' }) && !Tr.accepts({ want: 'onix' }, { speciesId: 'bidoof' }), 'a trader may take anything', { e: print(b), free });

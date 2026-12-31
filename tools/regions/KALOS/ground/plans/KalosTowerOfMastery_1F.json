@@ -73,13 +73,13 @@
   "gurkinn": [14, 14],
   "black-belt": [3, 13],
   "skater": [25, 13],
-  "rival": [18, 16],
-  "shauna": [10, 16],
-  "tierno": [17, 18],
-  "trevor": [11, 18],
+  "rival": [16, 15],
+  "shauna": [12, 15],
+  "tierno": [16, 17],
+  "trevor": [12, 17],
   "pupil": [2, 10],
-  "player-in-the-scene": [14, 16],
-  "korrina-waits": [14, 13],
+  "player-in-the-scene": [14, 15],
+  "korrina-waits": [15, 14],
   "fight-spot": [14, 18]
  }
 }

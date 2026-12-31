@@ -41,7 +41,7 @@ place Route 4   kind route, ground LAYOUT_KALOS_ROUTE4
 		DEXIO leaves by @lumiose-gate
 
 	# ---- the lower garden
-	trainer ROVER gardener @gardener-rover, faces right, sees 4
+	trainer ROVER gardener @gardener-rover+0,3, faces right, sees 5
 		CORPHISH
 		meet "Halt! You have a leaf on your shoe. That is one of mine."
 		beaten "Keep the leaf."

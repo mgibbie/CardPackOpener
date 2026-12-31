@@ -24,20 +24,20 @@ place Route 17   kind route, ground LAYOUT_KALOS_ROUTE17, weather snow, music si
 		if not drifts ploughed:
 			"MAMOSWINE looks at the drift. The drift is higher than MAMOSWINE." "It snorts, and goes down on its knees for you."
 			ask "Climb on its back?"
-				yes: cry MAMOSWINE ; "It lowers its tusks and walks INTO the snow." ; black ; shake ; sound hit_normal ; wait 1 ; shake ; sound hit_super ; "Something large and icy breaks in two in front of you. Then another." ; shake ; sound hit_normal ; wait 1 ; set drifts ploughed ; set mamoswine in the east ; light ; "The road lies open behind you, straight as a string." "MAMOSWINE shakes itself. Now you are the drift." ; warp to Route 17@step-down-east
+				yes: cry MAMOSWINE ; "It lowers its tusks and walks INTO the snow." ; black ; shake ; sound hit_normal ; wait 1 ; shake ; sound hit_super ; "Something large and icy breaks in two in front of you. Then another." ; shake ; sound hit_normal ; wait 1 ; set drifts ploughed ; set mamoswine in the east ; "The road lies open behind you, straight as a string." "MAMOSWINE shakes itself. Now you are the drift." ; warp to Route 17@step-down-east
 				no: "It stays on its knees a moment longer, to be polite."
 		then:
 			"Fresh snow has fallen into the trench. MAMOSWINE would like to see to it."
 			choose "Where to?" THE EAST END, THE CORNER
-				THE EAST END: cry MAMOSWINE ; black ; shake ; wait 1 ; set mamoswine in the east ; light ; warp to Route 17@step-down-east
-				THE CORNER: "It turns its head to the north-east, where two blocks of ice shut off a corner. It has been wanting to do that." ; cry MAMOSWINE ; black ; shake ; sound hit_super ; wait 1 ; shake ; set corner ploughed ; set mamoswine in the east ; light ; "The two blocks are only crumbs now. MAMOSWINE has trotted on to the east end, very pleased." ; warp to Route 17@step-down-east
+				THE EAST END: cry MAMOSWINE ; black ; shake ; wait 1 ; set mamoswine in the east ; warp to Route 17@step-down-east
+				THE CORNER: "It turns its head to the north-east, where two blocks of ice shut off a corner. It has been wanting to do that." ; cry MAMOSWINE ; black ; shake ; sound hit_super ; wait 1 ; shake ; set corner ploughed ; set mamoswine in the east ; "The two blocks are only crumbs now. MAMOSWINE has trotted on to the east end, very pleased." ; warp to Route 17@step-down-east
 				leave: "It yawns. A cloud comes out."
 	# ---- and at the east end, once you have ridden there
 	person MAMOSWINE MAMOSWINE#east @step-down-east+1,-1, faces left, here if mamoswine in the east
 		"MAMOSWINE is eating snow. It has plenty."
 		choose "Where to?" DENDEMILLE, THE CORNER
-			DENDEMILLE: cry MAMOSWINE ; black ; shake ; wait 1 ; unset mamoswine in the east ; light ; warp to Route 17@mamoswine-ride
-			THE CORNER: "Two blocks of ice shut off the corner in the north-east. MAMOSWINE looks at them as you look at cake." ; cry MAMOSWINE ; black ; shake ; sound hit_super ; wait 1 ; shake ; set corner ploughed ; light ; "The two blocks are only crumbs now. MAMOSWINE has trotted on to the east end, very pleased." ; warp to Route 17@step-down-east
+			DENDEMILLE: cry MAMOSWINE ; black ; shake ; wait 1 ; unset mamoswine in the east ; warp to Route 17@mamoswine-ride
+			THE CORNER: "Two blocks of ice shut off the corner in the north-east. MAMOSWINE looks at them as you look at cake." ; cry MAMOSWINE ; black ; shake ; sound hit_super ; wait 1 ; shake ; set corner ploughed ; "The two blocks are only crumbs now. MAMOSWINE has trotted on to the east end, very pleased." ; warp to Route 17@step-down-east
 			leave: "It goes on eating."
 
 	# ---- people
@@ -65,7 +65,8 @@ place Route 17   kind route, ground LAYOUT_KALOS_ROUTE17, weather snow, music si
 	reach @timer-ball from @step-down-east needs corner ploughed
 	reach @icicle-plate from @step-down-east needs corner ploughed
 
-	# ---- wild: the ground has no tile that hides anything, so the ones of this road stand about in the open snow
+	# ---- wild: the tall grass sticks out of the snow in the pockets beside the trench; a few of its people stand about in the open
+	wild grass: DELIBIRD 40, SNOVER 30, SNEASEL 29, ABOMASNOW 1, FAFURR 14, ARBLIZEN 8
 	standing DELIBIRD @21,14
 		"DELIBIRD is packing its bag. It takes things out, looks at them, and puts them in again."
 		fight

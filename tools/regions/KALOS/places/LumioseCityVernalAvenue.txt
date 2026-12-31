@@ -14,6 +14,11 @@ place Lumiose City Vernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_V
 		before power back: "CENTRICO PLAZA and PRISM TOWER." "A slip is pasted across it: CLOSED. NO LIGHT."
 		then: "CENTRICO PLAZA and PRISM TOWER."
 
+	# ---- the last shutter before PRISM TOWER
+	shut @14,2..@19,2, back down, until power back "The shutter is down. Behind it stands PRISM TOWER, black as a tree." "A slip of paper: NO LIGHT. DO NOT KNOCK."
+	opens @14,0..@19,0 when power back, shut tile 851
+	opens @14,1..@19,1 when power back, shut tile 852
+
 	# ---- the inventor and his sister look at a dark tower
 	person CLEMONT clemont#vernal @clemont-meeting, faces up, until power back
 		once: "The tower is whole. I listened to every cable in it." "The current stops somewhere outside the city."
@@ -24,6 +29,8 @@ place Lumiose City Vernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_V
 		BONNIE !
 		BONNIE faces you
 		BONNIE "Clem! Somebody with six POKé BALLS! And a champion's face!"
+		you walk to @clemont-meeting+0,1
+		you face up
 		CLEMONT faces you
 		CLEMONT "BONNIE, one does not count a stranger's belt." "Good day. I am CLEMONT, and that dark thing is my GYM."
 		CLEMONT "I built a machine to find the fault. It found the fuse, and ate it."
@@ -57,7 +64,7 @@ place Lumiose City Vernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_V
 		then: "I counted the lamps up to a hundred." "Then I had to begin again, because of a moth."
 
 	# ============ stones
-	room Stone Emporium   ground LAYOUT_KALOS_ROOM_STORE
+	room Stone Emporium   ground LAYOUT_KALOS_LUMIOSE_CITY_STONE_EMPORIUM
 		person clerk#stones @seller, faces right
 			"They were in the ground for a long time. They are patient. So am I."
 			sells Fire Stone 3000, Water Stone 3000, Leaf Stone 3000
@@ -72,27 +79,27 @@ place Lumiose City Vernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_V
 			then:
 				"The CHAMPION, in my corner! 10000." "My wife says that I should give them away. She does not know about the 10000."
 				sells Venusaurite 10000, Charizardite X 10000, Charizardite Y 10000, Blastoisinite 10000
-		read @balls "Stones on velvet. The dearest of them is holding the door."
+		read @case "Stones on velvet. The dearest of them is holding the door."
 
 	# ============ herbs
-	room Herboriste   ground LAYOUT_KALOS_ROOM_STORE
+	room Herboriste   ground LAYOUT_KALOS_LUMIOSE_CITY_HERBORISTE
 		person clerk#herbs @seller, faces right
 			"Hold your nose and swallow. And tell your POKéMON that you are sorry."
 			sells Energy Powder 500, Energy Root 1200, Heal Powder 300, Revival Herb 2800
 		person BLAISE old_man_2#herbs @customer, faces down
 			before weapon stopped: "One spoon of this, and you forget your cough." "You think only of the spoon."
 			then: "She sold out of the powder for nerves in one night." "I took the root for mine. I still taste it."
-		person TOUR GUIDE tourist-m#ticket @8,2, faces down, from looker calls, until case one closed
+		person TOUR GUIDE tourist-m#ticket @by-the-jars, faces down, from looker calls, until case one closed
 			before ticket herboriste:
 				"Dear visitors! On your left, herbs. On your right, the same herbs." "His beard hangs from one ear."
 				sound item_get
 				"He pushes a LOOKER TICKET into your pocket and looks at the ceiling."
 				set ticket herboriste
 			then: "I do not know you. I am a visitor. I like herbs."
-		read @balls "Dried leaves in glass jars." "One jar says: NOT TEA. NOT AGAIN."
+		read @jars "Dried leaves in glass jars." "One jar says: NOT TEA. NOT AGAIN."
 
 	# ============ the barber of FURFROU
-	room Friseur Furfrou   ground LAYOUT_KALOS_ROOM_BOUTIQUE
+	room Friseur Furfrou   ground LAYOUT_KALOS_LUMIOSE_CITY_FRISEUR_FURFROU
 		person FERNAND man_2#furfrou @seller, faces down
 			if FURFROU in the party and money 500:
 				ask "What a coat! A wash and a cut for your FURFROU is 500."
@@ -100,14 +107,14 @@ place Lumiose City Vernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_V
 					no: "There is a tangle behind the left ear. I only mention it."
 			if FURFROU in the party: "A cut is 500." "For nothing I can say something nice about the tail."
 			then: "I cut FURFROU and nobody else." "A LILLIPUP came in once. We do not speak of it."
-		person CORALIE woman_1#furfrou @customer, faces up
+		person CORALIE woman_1#furfrou @customer, faces right
 			if FURFROU in the party and not coralie moved: "Yours still has the look of the meadow about it. How lovely!" "Take this. Mine faints only from vanity." ; give Max Revive ; set coralie moved
 			before coralie moved: "Two hours under the brush, and he has not moved." "Bring me a FURFROU of your own, and we will compare."
 			then: "Mine asked for the same cut as yours." "I know what that look means."
-		person FURFROU FURFROU#chair @8,4, faces up
-			cry FURFROU ; "It is wearing a small cape, and wearing it well."
-		read @mirror "A low mirror, at the height of a FURFROU."
-		read @cabin "Drawings of cuts: STAR, HEART, DIAMOND." "And a last one, a cube, crossed out."
+		read @table
+			cry FURFROU ; "A FURFROU on the table, in front all curls, behind still a meadow." "It wears that well."
+		read @mirror "Lamps all round it, and nose prints along the bottom."
+		read @pole "A striped pole. Under it hang drawings of cuts: STAR, HEART, DIAMOND." "And a last one, a cube, crossed out."
 
 	# ============ dear clothes
 	room Boutique Couture   ground LAYOUT_KALOS_LUMIOSE_CITY_BOUTIQUE_COUTURE
@@ -122,5 +129,5 @@ place Lumiose City Vernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_V
 			before kalos champion: "I have been putting on this hat since noon."
 			then: "They say that you won the League in those shoes." "I shall have to sit down."
 		read @changing-cabin "A cabin with a velvet curtain." "Inside stands a chair, for the one who has to wait."
-		read @gown "A gown of black feathers." "The label has five noughts and no letters."
+		read @gown "A gown of cream-white silk." "The label has five noughts and no letters."
 		read @jewels "Three rings under glass." "Your breath makes a cloud on it, and a bell rings."

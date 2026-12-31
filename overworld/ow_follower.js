@@ -4,7 +4,7 @@ import * as Bag from './bag.js';
 import * as Clock from './clock.js';
 import { META, getImage } from './engine.js';
 import * as Story from './events.js';
-import { battle, dialog, evolution, hud, npcs, player, world } from './ow_core.js';
+import { battle, dialog, evolution, hud, npcs, player, trainers, world } from './ow_core.js';
 import { partnerNow } from './sinnoh_partners.js';
 import { clearBox, drawSheetFrame, sheetFrames } from './trainers.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
@@ -178,9 +178,13 @@ export function updateFollower(dt) {
 		else { follower.px = follower.from[0] + (follower.to[0] - follower.from[0]) * follower.t; follower.py = follower.from[1] + (follower.to[1] - follower.from[1]) * follower.t; }
 	}
 }
+// Your POKeMON blocks nobody, so whoever comes up to you in a scene may stop on its tile. It makes room: drawn there
+// too, it covered the one who speaks (SHAUNA in SANTALUNE FOREST, ALEXA at her gate).
+const roomTaken = () => [...npcs.list, ...trainers.list].some(n => !n.hidden && n.tx === follower.tx && n.ty === follower.ty);
 export function drawFollower(ctx, camX, camY) {
 	if (!follower || player.mounted) return;
 	if (follower.person) { drawPerson(ctx, camX, camY); return; }
+	if (roomTaken()) return;
 	// after a door it is on your own tile until your first step: behind you, not on top of you (as drawPerson)
 	if (!follower.moving && follower.tx === player.tx && follower.ty === player.ty) return;
 	const img = followSheet(follower.id);

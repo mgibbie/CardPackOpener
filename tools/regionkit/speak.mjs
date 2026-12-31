@@ -107,26 +107,28 @@ function second(ctx, u, row, talk, both, flag) {
 	if (flag) b.branch({ flag, state: false }, `${row.label}_After`);
 	b.emit({ op: 'faceplayer' }); p.body(talk, fresh(), row.talk, r.name); b.commit();
 }
-/** `rematch daily, team A, B` with `ask "..."` and `beaten "..."` under it. */
+/** `rematch daily, team A, B or C, D` (one of the teams, by lot) with `ask "..."` and `beaten "..."` under it. */
 function rematch(ctx, u, p, row) {
 	const n = row.rematch, c = new Cursor(n), b = p.b; c.i = 1;
 	if (!c.eat('daily')) c.fail('T2', 'write: rematch daily, team SPECIES, SPECIES');
 	c.sym(','); if (!c.eat('team')) c.unknown();
-	const party = readTeam(ctx, c, n); c.done();
+	const parties = []; do parties.push(readTeam(ctx, c, n)); while (c.eat('or')); c.done();
 	const words = { ask: ['Once more, for the joy of it?'], lost: row.lost[0] };
 	for (const k of n.kids) { const said = norm(k.toks[0]?.v), w = said === 'beaten' ? 'lost' : said; if (!words[w]) refuse(k, 'T2', 'under a rematch write: ask "..." or beaten "..."'); words[w] = strs(k); }
-	const id = ctx.N.own(ctx.N.trainer(u.path, row.name, 'REMATCH'), n.toks, n, `the rematch of ${row.name}`), day = memory(ctx, n, ctx.N.vari('DAY', u.path, row.words, 'REMATCH')), rest = b.fresh('NoRematch'), st = fresh();
-	saveTeam(ctx, { id, name: row.trainer.name }, ctx.teams[row.trainer.id.replace(/^TRAINER_/, '')]?.class || 'Trainer', party);
+	const ids = parties.map((_, i) => ctx.N.own(ctx.N.trainer(u.path, row.name, i ? `REMATCH ${i + 1}` : 'REMATCH'), i ? parties[i] : n.toks, n, `the rematch of ${row.name}`)), day = memory(ctx, n, ctx.N.vari('DAY', u.path, row.words, 'REMATCH')), rest = b.fresh('NoRematch'), st = fresh();
+	ids.forEach((id, i) => saveTeam(ctx, { id, name: row.trainer.name }, ctx.teams[row.trainer.id.replace(/^TRAINER_/, '')]?.class || 'Trainer', parties[i]));
 	b.branch({ var: day, cmp: 'eq', value: 'VAR_DAYS' }, rest);
 	p.say(n, st, words.ask); b.emit({ op: 'prompt' }); b.branch(result(0), rest);
-	b.emit({ op: 'trainerbattle', args: [id, p.speech(n, st, words.lost)] }, { op: 'copyvar', dst: day, src: 'VAR_DAYS' }); b.end();
+	const lost = p.speech(n, st, words.lost), fight = id => { b.emit({ op: 'trainerbattle', args: [id, lost] }, { op: 'copyvar', dst: day, src: 'VAR_DAYS' }); b.end(); };
+	if (ids.length > 1) { const ways = ids.map((id, i) => ({ i, label: b.fresh(`Team${i + 1}`) })); b.emit({ op: 'random', max: ids.length }); p.jump(ways); ways.forEach(w => { b.start(w.label); fight(ids[w.i]); }); } else fight(ids[0]);
 	b.start(rest);
 }
 
 /** A ball with a count or a condition: it needs a script of its own. */
 function ball(ctx, u, row) {
 	const p = new Play(ctx, u, row.label, row.words, { row });
-	p.b.emit({ op: 'finditem', item: ctx.T.itemSym(row.item), count: row.count }, { op: 'setflag', flag: row.own }, { op: 'hideobj', who: 'VAR_LAST_TALKED' }, { op: 'call', label: `${u.stem}_EventScript_People` });
+	// `finditem` gives and opens its box: what says that it is taken stands before it, for the game may be closed at the box
+	p.b.emit({ op: 'setflag', flag: row.own }, { op: 'hideobj', who: 'VAR_LAST_TALKED' }, { op: 'finditem', item: ctx.T.itemSym(row.item), count: row.count }, { op: 'call', label: `${u.stem}_EventScript_People` });
 	p.b.end(); p.b.commit();
 }
 function sign(ctx, u, s) { const p = new Play(ctx, u, s.label, s.words, {}); p.body(s.kids, known(p, s), s.node, s.name); p.b.commit(); }

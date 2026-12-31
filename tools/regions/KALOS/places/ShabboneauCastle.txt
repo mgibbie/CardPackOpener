@@ -32,22 +32,23 @@ place Shabboneau Castle   kind route, ground LAYOUT_KALOS_SHABBONEAU_CASTLE
 			before snorlax gone: "I would have lent you the flute with pleasure." "It was the last thing we gave away."
 			before kalos champion: "So the flute has been played again." "Then it was right to part with it."
 			then: "I would offer the CHAMPION a chair." "Would you accept a step of the stairs?"
-		person RUNNER man @runner-comes-in, faces up, from scene What the lords gave away, until snorlax gone
+		person RUNNER man @runner-comes-in+0,-1, faces up, from scene What the lords gave away, until snorlax gone
 			"I am still out of breath." "I came all the way from the bridge. It did not run after me. It never runs."
 		read @pale-wall "Pale squares on the wall." "One is the shape of a very fat man."
 		read @case "The glass case is empty, and very clean." "OPEN ME, says a card. It is not locked."
 		scene What the lords gave away   once, on enter by @mat, until flute sought
 			SHAUNA !
 			SHAUNA "{player}! Come and listen, he is just getting to the good part!"
-			you walk to @9,7
+			you walk to @black-belt+1,0
 			you face BLACK BELT
+			SHAUNA walks to @black-belt+2,0
 			SHAUNA "Please, sir. MEGA EVOLUTION. You must have heard of it."
 			BLACK BELT ...
 			BLACK BELT "No. I came to lift the furniture. There is none."
 			BLACK BELT "But I can tell you about the house. Its lords could never say no."
 			BLACK BELT "A farmer needed a plough, a widow a roof, a neighbour a clock." "Off it went, piece by piece, until they owned a table and a roof of their own."
 			SHAUNA "That is sad." "No, wait. That is lovely!"
-			RUNNER enters from south to @runner-comes-in
+			RUNNER enters from south to @runner-comes-in+0,-1
 			RUNNER !
 			RUNNER "My lord! It is that time of the year again!" "SNORLAX has lain down on the bridge of ROUTE 7!"
 			RUNNER "Nobody can get over. He only wakes for the POKé FLUTE, and we..."

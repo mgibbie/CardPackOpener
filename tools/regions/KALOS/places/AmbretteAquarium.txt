@@ -1,5 +1,5 @@
 # Two floors of glass: the bay above, the deep below, a golden MAGIKARP between them, and a back door to the beach.
-place Ambrette Aquarium   kind building
+place Ambrette Aquarium   kind building, music emerald_MUS_OCEANIC_MUSEUM
 	floor 1F   ground LAYOUT_KALOS_AMBRETTE_AQUARIUM_1F
 	floor B1F   ground LAYOUT_KALOS_AMBRETTE_AQUARIUM_B1F
 	on 1F:

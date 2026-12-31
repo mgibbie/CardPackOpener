@@ -98,7 +98,7 @@ place Terminus Cave   kind cave, music sinnoh_MUS_DPP_MT_CORONET
 			meet "My compass points at him, whichever way I turn it!"
 			beaten "North again, at last."
 			talk "Never lend him a spoon."
-		trainer RICARDO belt#ricardo @black-belt-ricardo, faces up, sees 3
+		trainer RICARDO belt#ricardo @black-belt-ricardo, faces up, sees 2
 			HARIYAMA
 			meet "He pushed a coal cart up from the bottom. You are lighter."
 			beaten "You are heavier than you look."
@@ -117,11 +117,11 @@ place Terminus Cave   kind cave, music sinnoh_MUS_DPP_MT_CORONET
 	on B2F:
 		door @way-down -> floor B3F@way-up
 		# the ladder stands free on the floor: she stops you on every side of it
-		shut @24,21, back left, until kalos champion by CORALIE "Not down there. Not yet."
+		# (she stands in the way to the south side herself)
 		shut @23,20, back left, until kalos champion by CORALIE "Not down there. Not yet."
 		shut @24,19, back left, until kalos champion by CORALIE "Not down there. Not yet."
 		shut @25,20, back right, until kalos champion by CORALIE "Not down there. Not yet."
-		person CORALIE sinnoh_worker @25,21, faces left
+		person CORALIE sinnoh_worker @23,21, faces left
 			before kalos champion: "This is where they stopped digging, and I see why." "Put your hand on the floor. It is breathing." "Come back when nobody in KALOS can beat you. Then I step aside."
 			once: "The one who beat DIANTHA? Then I have no more excuses." "It lies right under us. Go gently."
 			after zygarde gone: "The floor is still. I almost miss it."

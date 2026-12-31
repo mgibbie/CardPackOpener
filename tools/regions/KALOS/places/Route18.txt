@@ -28,7 +28,7 @@ place Route 18   kind route, ground LAYOUT_KALOS_ROUTE18, music sinnoh_MUS_DPP_R
 		then: "They say the ground under the mine has stopped humming." "Or somebody went and hummed back."
 
 	# ---- trainers, north to south
-	trainer LASS SARA lass @lass-sara, faces right, sees 3, class Lass
+	trainer SARA lass @lass-sara, faces right, sees 3, class Lass
 		GRANBULL, DEDENNE
 		meet "My GRANBULL only looks cross!"
 		beaten "Now he really is cross."
@@ -85,7 +85,7 @@ place Route 18   kind route, ground LAYOUT_KALOS_ROUTE18, music sinnoh_MUS_DPP_R
 			beaten "Hooray! I lost!"
 			talk "Come back yesterday, and we fight again."
 			won: "Take this out of my drawer. I have no use for it at all. So I kept it." ; give one of Sun Stone, Moon Stone, Fire Stone, Thunder Stone, Water Stone, Leaf Stone, Shiny Stone, Dusk Stone, Dawn Stone, Everstone, Rare Candy
-			rematch daily, team MAGCARGO, JOLTEON, AMOONGUSS
+			rematch daily, team MAGCARGO, JOLTEON, AMOONGUSS or GOLURK, PROBOPASS, EMOLGA or BISHARP, MAROWAK, PYROAR or SKUNTANK, GRANBULL, HAWLUCHA
 				ask "Is it yesterday already? A fight?"
 				beaten "Beaten again! What a fine day."
 		person little_girl#inverse @by-the-door, faces up

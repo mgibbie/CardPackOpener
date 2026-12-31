@@ -122,6 +122,7 @@ function hollow(ctx, p) {
 	const u = p.unit;
 	if (u.groundName || p.units.length < 2 || ctx.T.hasLayout(`LAYOUT_${ctx.region.name}_${key(u.path)}`) || ctx.hasLayout(`LAYOUT_${ctx.region.name}_${key(u.path)}`)) return false;
 	u.music ||= ctx.region.music[u.kind] || null;
+	if (u.music === 'same') u.music = null;
 	for (const n of u.lines) ctx.rep.guard(n, () => { if (!BETWEEN.includes(n.toks[0]?.v)) refuse(n, 'W8', `${u.path} is made only of floors; put this line under one of them (on ${p.units[1].room}:)`); });
 	for (const n of [u.fly?.node, u.looks[0], u.markLines?.[0][2]]) if (n) ctx.rep.guard(n, () => refuse(n, 'W8', `${u.path} is made only of floors; put this line under one of them (on ${p.units[1].room}:)`));
 	p.units[1].lines.push(...u.lines.filter(n => BETWEEN.includes(n.toks[0]?.v)));
@@ -136,8 +137,11 @@ function lay(ctx, u) {
 	u.ground = loadGround(full, ctx.T.layoutDirs(ctx.dir), ctx.T.dirs, ctx.compat);
 	if (!u.ground) refuse(u.groundNode || u.node, 'W8', `no layout "${full}"${u.groundName ? '' : `; ${u.room ? 'this room' : 'this place'} has no \`ground\` line, so that is the name looked for`}`);
 	for (const [m, s, n] of u.markLines || []) { if (u.marks[m]) refuse(n, 'T2', `two marks are called ${m}`); u.marks[m] = u.at(n, s); }
-	if (!u.music) u.music = u.sameMusic ? ctx.places.get(norm(u.place))?.unit.music : null;
+	// (`music building same` in region.txt: a house plays on what its town plays)
+	const out = ctx.places.get(norm(u.place))?.unit, inPlace = u.room && (u.sameMusic || r.music[u.kind] === 'same');
+	if (!u.music && inPlace && out) u.music = out.music || r.music[out.kind] || null;
 	if (!u.music) u.music = r.music[u.kind] || null;
+	if (u.music === 'same') u.music = null;
 	if (!u.music) refuse(u.node, 'W5', `no music for ${u.path}; add a line "music NAME" here, or "music ${u.kind} NAME" in region.txt`);
 }
 

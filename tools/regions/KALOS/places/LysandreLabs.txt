@@ -1,25 +1,25 @@
 # Red upstairs, black below. A king's tale, two buttons and a floor that is on no plan.
 # When the weapon is stopped the red suits are gone; the way to the hidden floor stays open for LOOKER's last case.
-place Lysandre Labs   kind building
-	floor Cafe   ground LAYOUT_KALOS_LYSANDRE_LABS_CAFE
+place Lysandre Labs   kind building, music sinnoh_MUS_DPP_GALACTIC_HQ
+	floor Café   ground LAYOUT_KALOS_LYSANDRE_LABS_CAFE, music sinnoh_MUS_DPP_HEARTHOME
 	floor B1F   ground LAYOUT_KALOS_LYSANDRE_LABS_B1F
 	floor B2F   ground LAYOUT_KALOS_LYSANDRE_LABS_B2F
 	floor B3F   ground LAYOUT_KALOS_LYSANDRE_LABS_B3F
 	floor Hidden Floor   ground LAYOUT_KALOS_LYSANDRE_LABS_HIDDEN_FLOOR
 
 	# ============ Café Lysandre
-	on Cafe:
+	on Café:
 		opens @bookcase when bookcase open, shut like @11,1
 		door @mat -> Lumiose City Autumnal Avenue@cafe-lysandre-door
 		door @bookcase -> floor B1F@lift
-		mark table-east @11,5 ; mark table-west @3,6 ; mark shelf @11,2
+		mark table-east @11,7 ; mark table-west @3,6 ; mark shelf @11,2
 
 		scene The red cafe   once, on enter by @mat, after VOLTAGE BADGE, until red cafe talk
 			LYSANDRE appears at @lysandre
 			SYCAMORE appears at @sycamore
 			you walk to @player-stop
 			you face right
-			SYCAMORE faces left
+			SYCAMORE faces down
 			LYSANDRE faces left
 			SYCAMORE "{player}! We were just speaking of you. Of nothing else, to be honest."
 			LYSANDRE "Five badges, and the city has its light again. Sit down. Everything here is red. It keeps people awake."
@@ -36,8 +36,9 @@ place Lysandre Labs   kind building
 			LYSANDRE "It comes from that king's time. It has seen how such things end."
 			LYSANDRE "Go on to LAVERRE, {player}. I shall be watching your light."
 			set red cafe talk
-			SYCAMORE walks to @8,8
 			LYSANDRE leaves by @mat
+			SYCAMORE walks to @lysandre
+			SYCAMORE faces you
 			SYCAMORE "He is tired. He works at night, somewhere, he never says where."
 			SYCAMORE "I have telephoned the guard on ROUGE PLAZA. He lets you through to ROUTE 14 now. Take care, {player}!"
 			SYCAMORE leaves by @mat
@@ -77,7 +78,7 @@ place Lysandre Labs   kind building
 	# ============ B1F: arrows, discs and good manners
 	on B1F:
 		opens @far-lift when lift unlocked, open like @lift
-		opens @locked-lift when malva beaten, open like @lift
+		opens @locked-lift when hidden lift open, open like @lift
 		stairs B1F@far-lift <-> B2F@lift
 		stairs B1F@locked-lift <-> Hidden Floor@lift
 		door @pad-a1 -> floor B1F@pad-a2
@@ -150,10 +151,12 @@ place Lysandre Labs   kind building
 		person BRYONY bryony#labs @bryony, faces left, until weapon stopped
 			"I will work out who let you past the bookcase. It was the waiter. Ninety-one in a hundred."
 		scene Purple and green   once, step on @36,24..@37,24, @35,29..@36,29, @38,32, until weapon risen
-			CELOSIA !
-			CELOSIA "BRYONY, look who it is. The one from the president's carpet."
 			you walk to @admins-player
 			you face down
+			CELOSIA !
+			CELOSIA faces up
+			BRYONY faces up
+			CELOSIA "BRYONY, look who it is. The one from the president's carpet."
 			BRYONY "I put the chance of meeting again at one in two hundred. We ought to have bought a ticket."
 			CELOSIA "One after the other this time. It looks better."
 			battle CELOSIA#labs (MANECTRIC, DRAPION)
@@ -177,7 +180,7 @@ place Lysandre Labs   kind building
 			before lift unlocked: "A lift. The lamp beside it is red, and under it is a slot for a key." "On a slip of paper: KEY AT MABLE's. ASK NICELY."
 			then: "A lift. The lamp beside it is green." "CELLS, says the plate. And below it, smaller: CONTROLS."
 		read @locked-slot
-			before malva beaten: "A lift door without a lamp, without a button, without a plate." "It is not on the plan that hangs beside it."
+			before hidden lift open: "A lift door without a lamp, without a button, without a plate." "It is not on the plan that hangs beside it."
 			then: "The door without a plate stands open. There is light in the cabin."
 		read @shelf-king "THE KING OF OLD, one shelf long." "He was twice as tall as other men, and he built as other men breathe." "The last forty pages have been cut out."
 		read @shelf-az "Only two letters stand on the back: A, Z." "His brother wrote it. It ends: I called after him for a year. He did not turn round."
@@ -227,7 +230,7 @@ place Lysandre Labs   kind building
 			before weapon risen: "The old man has never once tried to run. I do not know why he needs a guard." "At night he hums. Always the same song, and it is very short."
 			then: "The bars sprang open when the light came. He bowed to me, down to here, and went." "I did not run after him. Would you?"
 		read @bars
-			before weapon risen: "He sits behind the bars and looks at his hands." "Round his neck a string has left a pale line. No key hangs on it any more."
+			before weapon risen: "He sits behind the bars and looks at his hands." "Round his neck a string has left a pale line. No key hangs on it any more." "AZ: ...She had a red flower. Have you seen it?"
 			then: "The bars stand open. The bench is empty, and the blanket has been folded."
 		read @scratches
 			"Somebody has scratched a small flower into the wall." "And another, and another. They go up as high as two men, and there are thousands."
@@ -279,32 +282,32 @@ place Lysandre Labs   kind building
 	on Hidden Floor:
 		mark notes-a @2,7 ; mark notes-b @22,5 ; mark notes-c @24,7 ; mark notes-d @21,12 ; mark stand @14,5
 
-		trainer SONIA scientist#hidden @sonia, faces up, sees 3, here if malva beaten and not case five closed
+		trainer SONIA scientist#hidden @sonia, faces up, sees 3, here if hidden lift open and not case five closed
 			ELGYEM, KLINKLANG
 			meet "Visitors sign the book! Then they give up their shoes! Then they go away again!"
 			beaten "You have not even signed."
 			talk "We never see her face. We only see figures. That is easier, says XEROSIC." "It is easier."
-		trainer ERNST scientist#suit @ernst, faces left, sees 4, here if malva beaten and not case five closed
+		trainer ERNST scientist#suit @ernst, faces left, sees 4, here if hidden lift open and not case five closed
 			HELIOLISK, WEEZING
 			meet "Do not touch anything! She is being kept at an even temperature!"
 			beaten "Now I am at an uneven one."
 			talk "The hood shuts, and she sleeps. The hood opens, and she knows nothing. We have paid her on the dot, every time."
-		trainer NIX punk-guy#lab @nix, faces left, sees 3, here if malva beaten and not case five closed
+		trainer NIX punk-guy#lab @nix, faces left, sees 3, here if hidden lift open and not case five closed
 			DRUDDIGON, KROOKODILE
 			meet "You? No. Go home. EMMA is asleep in there, and if anybody goes in she does not wake up. He told us so!"
 			beaten "He told us so..."
 			talk "Is it not true? Then why did we..." "Hurry up."
-		trainer ERIS punk-girl#lab @eris, faces left, sees 4, here if malva beaten and not case five closed
+		trainer ERIS punk-girl#lab @eris, faces left, sees 4, here if hidden lift open and not case five closed
 			PANGORO, BOUFFALANT
 			meet "We watch over her. That is not a crime. You are the crime!"
 			beaten "Then you watch over her. But properly."
 			talk "The man with the red glasses gave us bread. Fresh bread. I ought to have thought about that."
-		trainer SEDNA punk-girl#lab-head @sedna, faces left, sees 4, here if malva beaten and not case five closed
+		trainer SEDNA punk-girl#lab-head @sedna, faces left, sees 4, here if hidden lift open and not case five closed
 			MANDIBUZZ
 			meet "I ate your soup, and all the same I stand here. For EMMA I would stand anywhere."
 			beaten "Then it is you who stands for her now."
 			talk "If he has lied to us, I want to have been beaten by you and not by him." "Bring her back."
-		trainer JUSTUS scientist#neck @justus, faces right, sees 2, here if malva beaten and not case five closed
+		trainer JUSTUS scientist#neck @justus, faces right, sees 2, here if hidden lift open and not case five closed
 			MUK
 			meet "Nobody goes past me who cannot name eight parts of the suit!"
 			beaten "The ninth is the off switch. There is none."
@@ -327,10 +330,10 @@ place Lysandre Labs   kind building
 			"She stands quite still. In the black glass you see yourself."
 		person XEROSIC xerosic#hidden @xerosic, faces down, until case five closed
 			"One moment, I am writing."
-		scene Wake up EMMA   once, step on @10,10..@17,10, until case five closed
+		scene Wake up EMMA   once, step on @10,9..@17,9, until case five closed
 			XEROSIC !
 			XEROSIC "The one with the buttons! How nice. I never had the chance to thank you."
-			you walk to @player
+			you walk to @14,9
 			you face up
 			XEROSIC "LYSANDRE wanted a beautiful world. I only want to know how far one can go. May I introduce: ESSENTIA."
 			XEROSIC "She can be anybody. She does not tire, she does not doubt. Four tests, without a break. Begin!"
@@ -341,7 +344,7 @@ place Lysandre Labs   kind building
 			"Her knees tremble. The suit holds her up."
 			battle ESSENTIA#three (PERSIAN)
 				beaten "Test three... Wearer... continuing."
-			LOOKER enters from @lift to @looker
+			LOOKER enters from @lift to @13,9
 			LOOKER "Stop it! STOP it! She is a CHILD!"
 			XEROSIC "She is a result. One more, please."
 			battle ESSENTIA#four (CROBAT, MALAMAR)

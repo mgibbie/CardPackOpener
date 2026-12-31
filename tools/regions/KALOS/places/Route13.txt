@@ -46,8 +46,10 @@ place Route 13   kind route, ground LAYOUT_KALOS_ROUTE13, weather sandstorm
 	# ---- the old man who is far too tall
 	scene A very tall man   once, step on @35,27..@36,27, if power back and not az met
 		"The wind drops all at once."
-		AZ enters from west to @33,24
-		AZ faces down
+		you walk to @35,27
+		AZ enters from west to @35,26
+		AZ faces you
+		you face AZ
 		AZ "...A flower. Have you seen a flower that flies?"
 		AZ "A small POKéMON holds it. It was given life, and it was too much. She looked at me, and she went."
 		AZ "They took a key from me. It hung here. They know what it opens. They do not know what it costs."
@@ -92,7 +94,7 @@ place Route 13   kind route, ground LAYOUT_KALOS_ROUTE13, weather sandstorm
 	rock @burn-heal-rock
 	rock @thunder-stone-rock
 
-	# ---- heaps of sand that run after you: the ground has no tile for a list, so each stands where you can see it
+	# ---- heaps of sand that run after you: these stand where you can see them; the smaller ones wait under the rippled sand (the list below)
 	mould heap(WHO, TAG, AT, LINE)
 		person WHO HEAP WHO#TAG AT, wanders 1
 			"It ducks into the sand and waits."
@@ -112,6 +114,7 @@ place Route 13   kind route, ground LAYOUT_KALOS_ROUTE13, weather sandstorm
 	use heap(GIBLE, heap-south, @30,50, "Something has bitten a piece out of the stone here.")
 	use heap(HELIOLISK, heap-sun, @58,49, "It has spread its frill to the sun, and is not pleased about your shadow.")
 
+	wild grass: DUGTRIO 40, TRAPINCH 40, GIBLE 20
 	wild rocks: GRAVELER 56, SLUGMA 30, JERBOLTA 8, LUNAPUP 6
 
 	# ============ the gate house of COUMARINE
@@ -127,8 +130,9 @@ place Route 13   kind route, ground LAYOUT_KALOS_ROUTE13, weather sandstorm
 		read @weather-board
 			"COUMARINE: mild. ROUTE 13: wind, wind, sand." "LUMIOSE: ---"
 		scene Two in a hurry   once, on enter by @west, if PLANT BADGE
-			SINA enters from @east to @5,5
-			DEXIO enters from @east to @5,4
+			SINA enters from @east to @2,5
+			DEXIO enters from @east to @2,4
+			you face SINA
 			SINA "Stop, {player}! Please stop. We have run all the way from LUMIOSE."
 			DEXIO "The professor sends us. This is the third part of the POKéDEX: MOUNTAIN KALOS."
 			sound item_get

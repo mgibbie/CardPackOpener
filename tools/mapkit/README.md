@@ -53,6 +53,8 @@ jungle, and six rooms (see Rooms). `examples/region` is a little world of four m
 | `height` | optional rows of digits at full size, `.` where the kit should count |
 | `shelves` | the easy way to a mountain: a list of outlines, each a list of corners `[x, y]`; see Heights |
 | `lowest` | the elevation of the lowest ground: 3, or 5, 7 .. when the map goes on from its neighbour's upper level |
+| `levels` | elevations said outright, `[x0, y0, x1, y1, elevation]`, over all others. For a wooden bridge out of a real set: its planks lie in the upper layer, and the engine draws only heights 4, 6, 8, 10 and 12 over that. So the deck is 4 (15 where one also swims under it) and the ground before both its ends 0, which joins any two heights |
+| `lit` | corners `[x0, y0, x1, y1]` of a dark wood (KalosForest) whose trees, grass and road stand in the sun: name a few, stepped, where it ends at a sunny map, so that the shade follows the crowns and not the border |
 | `steps` | how many rows deep a cliff without numbers is (2) |
 | `walls` | rock goes on above the highest ground, as in a cave (on for caves) |
 | `stamps` | `{"what": "center", "door": [6, 10], "warp": ["MAP_X", 0]}`, or `x` and `y` of its top left corner in place of `door` |

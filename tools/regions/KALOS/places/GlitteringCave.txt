@@ -58,7 +58,10 @@ place Glittering Cave   kind cave
 				RIGHT GRUNT faces down
 				LEFT GRUNT "Who let you in? Go and play outside, child."
 				RIGHT GRUNT "This man has two fossils and will not share. We are only helping him to share."
-				SERENA enters from south to beside you
+				you walk to @flare-grunt-3+0,1
+				you face up
+				SERENA enters from south to @flare-grunt-4+0,1
+				SERENA faces up
 				SERENA "I heard them from the entrance. Two of them, two of us. That seems fair to me."
 				SERENA "Left or right, {player}? You choose. I take what is over."
 				LEFT GRUNT "TEAM FLARE takes both!"

@@ -1,5 +1,5 @@
 # The farmhouse on Route 12.
-place Baa de Mer Ranch   kind building, ground LAYOUT_KALOS_ROOM_HOUSE
+place Baa de Mer Ranch   kind building, ground LAYOUT_KALOS_ROOM_HOUSE, music sinnoh_MUS_DPP_ROUTE201
 	door @mat -> Route 12@farmhouse-door
 	mark books @8,1 ; mark table @3,4
 

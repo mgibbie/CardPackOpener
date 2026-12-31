@@ -58,7 +58,7 @@ const { FERRY_DESTS, canvasMenuOpen, ferryDests, pressKey } = await import('../o
 const { nationalDexEnabled, runMapSetupScripts, runScriptLabel } = await import('../ow_story.js'), { refreshMapContent } = await import('../ow_transitions.js');
 const { healPoint } = await import('../ow_places.js'), { npcTradeKey, startNpcTrade } = await import('../ow_screens.js'), { HM_FIELD } = await import('../ow_fieldmoves.js');
 const { bgmTick } = await import('../ow_music.js'), { BATTLE_SAVE_KEY, resumeSavedBattle } = await import('../ow_battleresume.js');
-const { breakScene } = await import('../ow_cutscenes.js'), { ringFrom } = await import('../phone.js'), { heldKeys } = await import('../ow_input.js'), { tick } = await import('../ow_loop.js');
+const { breakScene } = await import('../ow_cutscenes.js'), { ringFrom } = await import('../phone.js'), { heldKeys, interact } = await import('../ow_input.js'), { tick } = await import('../ow_loop.js');
 const Trades = await import('../trades.js'), { buildMon } = await import('../battle.js');
 
 A(!S.loading && world.current?.name === 'UnovaNuvemaTown' && battle.data?.species, 'the game boots', [S.loading, world.current?.name]);
@@ -165,24 +165,24 @@ async function play(ops, { each = null, turns = 400, dt = 0.1, talker = null } =
 	A(Badges.count('UNOVA') === 1 && Badges.has('UNOVA', 'toxic') && /roxie/i.test(Badges.list('UNOVA').find(b => b.earned)?.leader), 'a badge is yours once the story holds its flag', Badges.list('UNOVA').filter(b => b.earned));
 	Story.clearFlag(toxic.flag);
 
-	const row = { region: 'KALOS', name: 'KALOS', stem: 'Kalos', after: 'SINNOH', open: false, gates: { surf: 1 }, arrive: { map: 'MAP_KALOS_PORT', file: 'KalosPort', x: 3, y: 4, label: 'Port (Kalos)' }, badges: [{ name: 'BUG BADGE', flag: 'FLAG_KALOS_BADGE_1', leader: 'VIOLA' }, { name: 'CLIFF BADGE', flag: 'FLAG_KALOS_BADGE_2', leader: 'GRANT' }], fly: [{ name: 'Port', map: 'MAP_KALOS_PORT', x: 3, y: 4 }] };
-	const real = Regions.EXTRA_REGIONS.findIndex(r => r.region === 'KALOS'); if (real >= 0) Regions.EXTRA_REGIONS.splice(real, 1);   // (its real row, once it has one)
+	const row = { region: 'RANSEI', name: 'RANSEI', stem: 'Ransei', after: 'SINNOH', open: false, gates: { surf: 1 }, arrive: { map: 'MAP_RANSEI_PORT', file: 'RanseiPort', x: 3, y: 4, label: 'Port (Ransei)' }, badges: [{ name: 'BUG BADGE', flag: 'FLAG_RANSEI_BADGE_1', leader: 'VIOLA' }, { name: 'CLIFF BADGE', flag: 'FLAG_RANSEI_BADGE_2', leader: 'GRANT' }], fly: [{ name: 'Port', map: 'MAP_RANSEI_PORT', x: 3, y: 4 }] };
+	const real = Regions.EXTRA_REGIONS.findIndex(r => r.region === 'RANSEI'); if (real >= 0) Regions.EXTRA_REGIONS.splice(real, 1);   // (its real row, once it has one)
 	Regions.addRegion(row, Story.getFlag);
-	A(Badges.regionOfMap('MAP_KALOS_PORT') === 'KALOS' && Badges.hmReq('KALOS', 'surf') === 1 && pages() === LIVE.join() && !Fly.REGION_ORDER.includes('kalos') && !Sail.captainAt('MAP_KALOS_PORT'), 'a row that is shut: its rules hold, and nobody is shown it');
-	const mine = Regions.EXTRA_REGIONS.findIndex(r => r.region === 'KALOS'); if (mine >= 0) Regions.EXTRA_REGIONS.splice(mine, 1);
+	A(Badges.regionOfMap('MAP_RANSEI_PORT') === 'RANSEI' && Badges.hmReq('RANSEI', 'surf') === 1 && pages() === LIVE.join() && !Fly.REGION_ORDER.includes('ransei') && !Sail.captainAt('MAP_RANSEI_PORT'), 'a row that is shut: its rules hold, and nobody is shown it');
+	const mine = Regions.EXTRA_REGIONS.findIndex(r => r.region === 'RANSEI'); if (mine >= 0) Regions.EXTRA_REGIONS.splice(mine, 1);
 	Regions.addRegion({ ...row, open: true }, Story.getFlag);
-	A(Fly.REGION_ORDER.at(-1) === 'kalos' && Fly.regionPage('MAP_KALOS_ANYWHERE', 'KANTO') === 'kalos' && Fly.FLY.kalos?.length === 1, 'open, it has its page on the fly map', Fly.REGION_ORDER);
+	A(Fly.REGION_ORDER.at(-1) === 'ransei' && Fly.regionPage('MAP_RANSEI_ANYWHERE', 'KANTO') === 'ransei' && Fly.FLY.ransei?.length === 1, 'open, it has its page on the fly map', Fly.REGION_ORDER);
 	const name = world.current.name, champ = Badges.isChampion('SINNOH'), at = n => { world.current.name = n; const l = ferryDests().map(d => d.label); world.current.name = name; return l; };
-	const before = at('SSAnne_Exterior'); Badges.crown('SINNOH'); const after = at('SSAnne_Exterior'), back = at('KalosPort');
-	A(!champ && !before.includes('Port (Kalos)') && after.includes('Port (Kalos)') && back.length === 1 && FERRY_DESTS.filter(d => d.label === 'Port (Kalos)').length === 1, 'the S.S. ANNE sails there once you are SINNOH\'s Champion, and its captain sails home', { before, after, back });
-	A(!!Sail.captainAt('MAP_KALOS_PORT'), '...he stands at the port');
-	Story.setFlag('FLAG_KALOS_BADGE_1');
-	A(pages() === [...LIVE, 'KALOS'].join() && Badges.list('KALOS').map(b => b.earned).join() === 'true,false', 'and its badges have a page');
+	const before = at('SSAnne_Exterior'); Badges.crown('SINNOH'); const after = at('SSAnne_Exterior'), back = at('RanseiPort');
+	A(!champ && !before.includes('Port (Ransei)') && after.includes('Port (Ransei)') && back.length === 1 && FERRY_DESTS.filter(d => d.label === 'Port (Ransei)').length === 1, 'the S.S. ANNE sails there once you are SINNOH\'s Champion, and its captain sails home', { before, after, back });
+	A(!!Sail.captainAt('MAP_RANSEI_PORT'), '...he stands at the port');
+	Story.setFlag('FLAG_RANSEI_BADGE_1');
+	A(pages() === [...LIVE, 'RANSEI'].join() && Badges.list('RANSEI').map(b => b.earned).join() === 'true,false', 'and its badges have a page');
 	round(LIVE.length + 2); card('ArrowLeft', LIVE.length + 2);
 	trainerCard.page = 0; menuTap('cardpg:right'); const tapped = trainerCard.page; menuTap('cardpg:left');
 	A(tapped === 1 && trainerCard.page === 0, 'a finger turns the pages too', [tapped, trainerCard.page]);
 	shut();
-	on('MAP_KALOS_PORT'); A(nationalDexEnabled(), 'the national dex is yours there'); on(home);
+	on('MAP_RANSEI_PORT'); A(nationalDexEnabled(), 'the national dex is yours there'); on(home);
 }
 
 // ===== E5. marks, two at once, a hop =====
@@ -404,6 +404,20 @@ const actor = (id, x, y, script = null) => ({ tx: x, ty: y, px: x * 16, py: y * 
 	A(again === '3,0', '...and UP pressed anew takes you out', again);
 	for (const k of Object.keys(real)) if (own.includes(k)) world[k] = real[k]; else delete world[k];
 	delete world.load; globalThis.requestAnimationFrame = raf; m.warp_events = keep; m.coord_events = evs; world.warps = warps; player.setTile(...at); player.elev = elev;
+}
+
+// ===== a sign on the tile you stand on =====
+{
+	const m = world.current.map, keep = m.bg_events, list = npcs.list, at = [player.tx, player.ty, player.facing], sign = (x, y, w) => ({ type: 'sign', x, y, elevation: 0, script: `Rg_Sign_${w}` });
+	npcs.list = []; player.setTile(X, Y); player.facing = 'up';
+	S.mapScripts = Object.fromEntries(['Floor', 'Wall'].map((w, i) => [`Rg_Sign_${w}`, [{ op: 'setvar', var: 'VAR_RG_SIGN', value: i + 1 }, END]]));
+	const press = async (...signs) => { m.bg_events = signs; Story.setVar('VAR_RG_SIGN', 0); interact(); for (let i = 0; i < 40 && (cutscene.blocking || dialog.blocking); i++) { cutscene.update(0.1); dialog.update(9); if (dialog.blocking) pressKey('z'); await sleep(1); } return ['', 'Floor', 'Wall'][V('VAR_RG_SIGN')]; };
+	const floor = sign(X, Y, 'Floor'), wall = sign(X, Y - 1, 'Wall');
+	const heard = [await press(floor), await press(floor, wall), await press(sign(X + 1, Y, 'Floor'))];
+	on('MAP_PETALBURG_CITY'); const older = await press(floor); on(home);
+	A(heard.join() === 'Floor,Wall,', 'a sign on your own tile is read when nothing before you answers; the one you face comes first', heard);
+	A(older === '', '...only past SINNOH', older);
+	m.bg_events = keep; npcs.list = list; S.mapScripts = {}; player.setTile(at[0], at[1]); player.facing = at[2];
 }
 
 A(!canvasMenuOpen() && !odd.length, 'nothing went wrong behind the scenes', odd.slice(0, 3));

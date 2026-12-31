@@ -4,9 +4,9 @@ place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 	north-2 -> Lumiose City Jaune Plaza, offset 56
 	west -> Lumiose City South Boulevard West, offset 0
 	north -> Lumiose City Vernal Avenue, offset -8
-	door @sycamores-lab-door -> room Sycamores Lab 1F
+	door @sycamores-lab-door -> room Sycamore's Lab 1F
 	door @coiffure-clips-door -> room Coiffure Clips
-	door @cafe-soleil-door -> room Cafe Soleil
+	door @cafe-soleil-door -> room Café Soleil
 	door @route-4-gate -> room Route 4 Gate@north
 
 	# ---- signs
@@ -22,7 +22,9 @@ place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 		"Above that it is rough."
 
 	# ---- the way to JAUNE PLAZA: no light, no way
-	shut @70,1..@73,1, back down, until power back by ARMAND "No light up there, so the shutter stays down." "Not one lamp, all the way to the canal."
+	shut @70,2..@73,2, back down, until power back by ARMAND "No light up there, so the shutter stays down." "Not one lamp, all the way to the canal."
+	opens @70,0..@73,0 when power back, shut tile 851
+	opens @70,1..@73,1 when power back, shut tile 852
 	person ARMAND sinnoh_policeman#shutter @71,2, faces down, until power back
 		"The whole north of LUMIOSE went dark, and the shutters came down by themselves."
 		"They want light to go up again. So do I. I have stood here for days."
@@ -33,6 +35,7 @@ place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 	person DEXIO dexio#gate @dexio, faces left, until professor beaten
 		"Three floors, and he is always on the top one." "Mind the books on the stairs."
 	scene Two at the gate   once, on enter by @route-4-gate, until professor beaten
+		you walk to @62,25
 		DEXIO "This is it. LUMIOSE CITY."
 		SINA "Well, half of it. The other half has no light."
 		SINA "This street runs round the whole city like the rim of a wheel. PRISM TOWER is the hub."
@@ -150,8 +153,8 @@ place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 			then: "The nurse smiles again. I checked." "She asked me to stop checking."
 
 	# ============ the professor's lab
-	room Sycamores Lab 1F   ground LAYOUT_KALOS_LUMIOSE_CITY_SYCAMORES_LAB_1F
-		door @stairs-up -> room Sycamores Lab 2F@stairs-down
+	room Sycamore's Lab 1F   ground LAYOUT_KALOS_LUMIOSE_CITY_SYCAMORES_LAB_1F, music sinnoh_MUS_DPP_LAB
+		door @stairs-up -> room Sycamore's Lab 2F@stairs-down
 		person VALENTIN scientist#guide @guide, faces down
 			before professor beaten: "Welcome! The professor is upstairs, two floors up." "There is no lift. He says that thinking needs stairs."
 			before mega ring: "One stone for the POKéMON, one for the trainer." "We have the first kind. The second kind we have only read about."
@@ -168,9 +171,10 @@ place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 		read @drawing-table "Stones, drawn from every side." "One of them has been drawn by a child, and it is the best."
 
 		scene The man with the red mane   once, on enter by @stairs-up, if professor beaten and not cafe talk
-			LYSANDRE enters from @mat to @lysandre
+			LYSANDRE enters from @mat to @player-stop+-1,0
 			you walk to @player-stop
-			SYCAMORE enters from @stairs-up to @sycamore
+			SYCAMORE enters from @stairs-up to @player-stop+1,0
+			LYSANDRE faces you
 			SYCAMORE "Ah, good! {player}, this is LYSANDRE. He pays for half of my books."
 			you face LYSANDRE
 			LYSANDRE "So you are one of the five." "I am always glad to meet somebody who has been chosen for something."
@@ -179,15 +183,15 @@ place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 			LYSANDRE "I hope to see what you make of your gift, {player}." "Beauty should not be wasted. Good day."
 			LYSANDRE leaves by @mat
 			SYCAMORE "He says such things. He means well, I believe."
-			SERENA enters from @mat to @before-stairs
+			SERENA enters from @mat to @player-stop+-1,0
+			SERENA faces you
 			SERENA "{player}! There you are. Have you got a minute?"
 			SERENA "I want to ask you something. Not here. CAFé SOLEIL, along the boulevard to the west."
 			SERENA leaves by @mat
 			SYCAMORE leaves by @stairs-up
-		mark before-stairs @9,8
 
-	room Sycamores Lab 2F   ground LAYOUT_KALOS_LUMIOSE_CITY_SYCAMORES_LAB_2F
-		door @stairs-up -> room Sycamores Lab 3F@stairs-down
+	room Sycamore's Lab 2F   ground LAYOUT_KALOS_LUMIOSE_CITY_SYCAMORES_LAB_2F, music sinnoh_MUS_DPP_LAB
+		door @stairs-up -> room Sycamore's Lab 3F@stairs-down
 		person ISALINE scientist#balls @luxury-ball-researcher, faces right
 			once: "I test POKé BALLS for comfort. I cannot get in, so I ask the POKéMON." "They all like this one best." ; give Luxury Ball 3
 			then: "The black ones win every time." "Soft inside, I am told. Mostly by snoring."
@@ -206,7 +210,7 @@ place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 			then: "The radar man's tip for Sunday: RALTS." "Look on ROUTE 4. Be gentle."
 		read @garden "Grass under glass. A bell on a string shows when something walks in it."
 
-	room Sycamores Lab 3F   ground LAYOUT_KALOS_LUMIOSE_CITY_SYCAMORES_LAB_3F
+	room Sycamore's Lab 3F   ground LAYOUT_KALOS_LUMIOSE_CITY_SYCAMORES_LAB_3F, music sinnoh_MUS_DPP_LAB
 		person SYCAMORE sycamore#office @sycamore, faces down
 			before professor beaten: "One moment. I am at the end of a page."
 			before mega ring: "MEGA EVOLUTION, {player}! It needs a stone, and a bond. And something else." "Go and find out what. I will read faster until then."
@@ -268,7 +272,7 @@ place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 			SYCAMORE goes home
 
 	# ============ hair
-	room Coiffure Clips   ground LAYOUT_KALOS_ROOM_BOUTIQUE
+	room Coiffure Clips   ground LAYOUT_KALOS_LUMIOSE_CITY_COIFFURE_CLIPS
 		person CLIPS woman_3#hairdresser @seller, faces down
 			if money 1500:
 				choose "What shall it be? A trim is 1500. The full works are 3000." A trim, The full works, Nothing
@@ -283,10 +287,10 @@ place Lumiose City South Boulevard East   kind city, ground LAYOUT_KALOS_LUMIOSE
 			before red cafe talk: "Everybody wants red this year." "I said yes, and now I look like a traffic light."
 			then: "I have let it grow out." "Red is not what it was."
 		read @mirror "A mirror with lamps all round." "The one in it looks like a CHAMPION who has walked a long way."
-		read @cabin "Capes on hooks, and a broom that has seen every colour."
+		read @basin "A basin for washing hair. The water in it has seen every colour."
 
 	# ============ Café Soleil
-	room Cafe Soleil   ground LAYOUT_KALOS_ROOM_CAFE
+	room Café Soleil   ground LAYOUT_KALOS_ROOM_CAFE
 		mark film-table @5,5
 		person garcon#soleil @seller, faces down
 			before cafe talk: "Do you see who is sitting there? I have poured the same cup four times."

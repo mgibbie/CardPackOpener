@@ -12,7 +12,7 @@ import { battle, dialog, hud, player, sctx } from './ow_core.js';
 import { openRadio, openTradeInbox, openTradeOffer } from './ow_features.js';
 import { toggleBike } from './ow_fieldmoves.js';
 import { bagMenu, canLearn, pcMenu } from './ow_menukeys.js';
-import { drawVertical, menuChrome, monRow } from './ow_menus.js';
+import { drawVertical, menuChrome, monRow, questRows } from './ow_menus.js';
 import { boosterLabel, enterMatch, leaveVisit, openMailbox, prettyId, sendCardChallenge, sendChallenge, sendMailChallenge, startTrade, visitWorld } from './ow_pvp.js';
 import { S } from './ow_state.js';
 import { addCaught, saveParty } from './party.js';
@@ -249,7 +249,7 @@ export function moveShopKey(k) {
 // dex filters (Batch 6): narrow the 1,751-entry national list by type, region,
 // and caught-status — the completionist lens. Cycled by T/R/F in dexKey.
 const DEX_TYPES = ['ALL', 'Normal', 'Fire', 'Water', 'Electric', 'Grass', 'Ice', 'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy'];
-const DEX_REGIONS = [['ALL', () => true], ['KANTO', n => n >= 1 && n <= 151], ['JOHTO', n => n >= 152 && n <= 251], ['HOENN', n => n >= 252 && n <= 386], ['SINNOH', n => n >= 387 && n <= 493], ['UNOVA', n => n >= 494 && n <= 649], ['OTHER', n => n > 649 || n < 1]];
+export const DEX_REGIONS = [['ALL', () => true], ['KANTO', n => n >= 1 && n <= 151], ['JOHTO', n => n >= 152 && n <= 251], ['HOENN', n => n >= 252 && n <= 386], ['SINNOH', n => n >= 387 && n <= 493], ['UNOVA', n => n >= 494 && n <= 649], ['KALOS', n => n >= 650 && n <= 721], ['OTHER', n => n > 721 || n < 1]];
 const DEX_CAUGHT = ['ALL', 'OWNED', 'SEEN', 'MISSING'];
 export const DEX_GRID_COLS = 12; // the LIVING DEX completion grid
 export function dexAll() {
@@ -378,7 +378,7 @@ export function startKey(k) {
 export function questKey(k) {
 	// ◄ ► flips between the quest LOG (page 0) and the THINGS TO DO checklist (1)
 	if (k === 'ArrowLeft' || k === 'ArrowRight') { questMenu.page = 1 - questMenu.page; questMenu.idx = 0; return; }
-	const n = questMenu.page === 1 ? THINGS_TO_DO.length : Quest.log(playerRegion()).length;
+	const n = questMenu.page === 1 ? THINGS_TO_DO.length : questRows().length;
 	if (k === 'ArrowUp') questMenu.idx = (questMenu.idx + n - 1) % n;
 	if (k === 'ArrowDown') questMenu.idx = (questMenu.idx + 1) % n;
 	if (k === 'x' || k === 'z' || k === 'Escape' || k === 'Enter') questMenu.open = false;

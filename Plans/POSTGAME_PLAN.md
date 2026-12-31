@@ -111,6 +111,10 @@ REGI, the EON pair, DEOXYS, MEW, and Sinnoh's) do not change.
 | 13 | Ransei | By hand: its 17 kingdoms, each a castle with its warlord, joined by routes we invent. Planned in full when we get there | Its own plan |
 | 14 | The audit | Every region, KANTO, JOHTO, HOENN and SINNOH among them, held against the games it comes from: each town, route, cave and building that is missing is listed, then built. `Plans/regions/<REGION>.md` keeps the list from the day a region is begun | Nothing on a list without its place, or the reason it has none |
 
+**Where stage 8 stands (30 December 2026):** the ground, the people, the battles and the story of KALOS are built and walked from the ship to the HALL OF FAME.
+All 324 maps are our own, laid with the map kit, so none of Fire Ash's maps is used after all, only 30 of its people. What is left: its data to the live site, the
+full gate, and its five legends leaving HOOPA's rings. `Plans/regions/KALOS.md`, "What stands", has the rest.
+
 A stage may be more than one PR. Nothing is stacked: each is cut from `main` after the last one is merged.
 
 ## Stage 7: getting better at maps

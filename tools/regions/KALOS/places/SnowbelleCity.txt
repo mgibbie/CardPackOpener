@@ -151,7 +151,7 @@ place Snowbelle City   kind city, ground LAYOUT_KALOS_SNOWBELLE_CITY, music sinn
 
 	# ---- the gym: floors of ice that turn a quarter round
 	door @gym-door -> room Gym   closed until wulfric met by ARVID "Nobody in there but the cold. WULFRIC is in the woods to the south."
-	room Gym   ground LAYOUT_KALOS_SNOWBELLE_CITY_GYM
+	room Gym   ground LAYOUT_KALOS_SNOWBELLE_CITY_GYM, music emerald_MUS_GYM
 		guide @12,27, faces right
 			before badge: "Take care, it is slippery, and it turns! Each switch belongs to one colour." "Press it, and every floor of that colour swings round a quarter." "One bridge breaks, another joins. Press it again, and all is as it was." "WULFRIC uses ICE. FIRE, stones and fists will do it. But you knew that when I was still a boy."
 			after badge: "He laughed so loud that a floor turned by itself!"

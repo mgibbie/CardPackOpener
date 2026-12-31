@@ -5,7 +5,7 @@ place Aquacorde Town   kind town, ground LAYOUT_KALOS_AQUACORDE_TOWN
 	north -> Route 2, offset -4
 	door @ball-shop-door -> room Ball Shop
 	door @potion-shop-door -> room Potion Shop
-	door @healers-shop-door -> room Healers Shop
+	door @healers-shop-door -> room Healer's Shop
 	door @stair-house-door -> room Stair House
 	mark fountain @18,20 ; mark high-bench @19,10
 
@@ -44,6 +44,7 @@ place Aquacorde Town   kind town, ground LAYOUT_KALOS_AQUACORDE_TOWN
 		then: "I want to fill every page." "One neat page after the other."
 
 	scene The wobbly chair   once, step on @17,25..@18,25, until starter chosen
+		you walk to @18,25
 		SHAUNA runs beside you
 		SHAUNA "You found it! TREVOR has counted the balls eleven times."
 		SHAUNA "The café is to the left of the fountain. Come on!"
@@ -97,6 +98,8 @@ place Aquacorde Town   kind town, ground LAYOUT_KALOS_AQUACORDE_TOWN
 	mould first-fight(HERS, YOURS)
 		scene SHAUNA and HERS   once, step on @17,25..@18,25, if starter chosen and YOURS chosen and not letter in hand
 			SHAUNA "Wait! Wait for me!"
+			you walk to @18,25
+			you face up
 			SHAUNA runs beside you
 			SHAUNA "Mine has never had a fight. Yours has never had one with ME."
 			SHAUNA "One round, before you go? Please!"
@@ -172,7 +175,7 @@ place Aquacorde Town   kind town, ground LAYOUT_KALOS_AQUACORDE_TOWN
 		read @boxes "FULL, says one box. EMPTY, says the other." "Both are full."
 
 	# ============ the healer: she stands in for a CENTER
-	room Healers Shop   ground LAYOUT_KALOS_ROOM_HEALER
+	room Healer's Shop   ground LAYOUT_KALOS_ROOM_HEALER
 		mark machine @6,1 ; mark herbs @3,5
 		person HEALER old_woman @healer, faces down
 			ask "No red roof in this town, only me. Shall I look after your POKéMON?"

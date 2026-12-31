@@ -3,11 +3,11 @@ import * as Badges from './badges.js';
 import { GYM_LINE } from './blockers.js';
 import { SHARED_REGIONS, johKantoOpen } from './johkanto_gate.js';
 import * as Story from './events.js';
-import { battle } from './ow_core.js';
+import { battle, world } from './ow_core.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { SINNOH_ROSTER } from './ow_sinnoh.js';
 import * as Dex from './pokedex.js';
-import * as Fly from './flydata.js';
+import { EXTRA_REGIONS } from './regions_extra.js';
 
 // ---------- the postgame arc, as guidance ----------
 // The content exists (JohKanto's 8 gyms, the Mt Silver league, SINNOH, then the legendaries); this is the layer that TELLS the player so. Lives here rather
@@ -61,14 +61,29 @@ export function postgameObjective() {
 		if (!Story.getFlag('sinnoh_starter_given')) return 'RED has fallen. A new land is open: any FERRY now sails to SANDGEM TOWN in SINNOH, where PROF. ROWAN is expecting you.';
 		return sn >= 8 ? 'All 8 SINNOH badges! The SINNOH POKeMON LEAGUE waits beyond Victory Road.' : `SINNOH awaits: ${8 - sn} of its GYMS remain.`;
 	}
-	// UNOVA opens on SINNOH's, once its row says so (regions_extra.json), and is next
-	if (Badges.isExtraRegion('UNOVA') && Fly.FLY.unova && !Badges.isChampion('UNOVA')) {
-		const un = Badges.count('UNOVA');
-		if (!Story.getFlag('UNOVA_BEGUN')) return `A new land is open: from VERMILION HARBOR the S.S. ANNE now sails to HUMILAU CITY in UNOVA. ${huntLine()}`;   // (the hunt goes on until you sail)
-		if (un >= 8) return 'All 8 UNOVA badges! The UNOVA POKeMON LEAGUE waits beyond Victory Road.';
-		return un || Story.getFlag('EVENT_UNOVA_GOT_A_POKEMON_FROM_ELM') ? `UNOVA awaits: ${8 - un} of its GYMS remain.` : 'You are ashore in UNOVA. MARLON, who runs the GYM in HUMILAU CITY, lives by the water: call at the house.';
+	// the regions past it (regions_extra.json) open on SINNOH's, and are played in any order: the one you are in comes first,
+	// then one you have begun, then the ones the S.S. ANNE would take you to. (The hunt goes on until you sail.)
+	const open = landsAhead(), here = world.current?.name || '';
+	const on = open.filter(begun).sort((a, b) => here.startsWith(b.stem) - here.startsWith(a.stem))[0];
+	if (on) return landLine(on);
+	if (open.length) {
+		const to = open.map(r => `${townOf(r)} in ${r.region}`);
+		return `${to.length > 1 ? 'New lands are' : 'A new land is'} open: from VERMILION HARBOR the S.S. ANNE now sails to ${to.length > 1 ? `${to.slice(0, -1).join(', ')} and ${to.at(-1)}` : to[0]}. ${huntLine()}`;
 	}
 	return huntLine() || 'Every League is won and every legend is caught. The world is yours to wander.';
+}
+// ---------- the regions past SINNOH ----------
+const begun = r => Story.getFlag(r.region + '_BEGUN');
+const landsAhead = () => EXTRA_REGIONS.filter(r => r.open && r.arrive && Badges.isChampion(r.after || 'SINNOH') && !Badges.isChampion(r.region));
+const townOf = r => r.arrive.label.replace(/\s*\(.*\)$/, '').toUpperCase();
+/** Where the one you are in points: its first errands, its GYMS one by one, its League. */
+function landLine(r) {
+	const list = Badges.list(r.region), left = list.filter(b => !b.earned).length;
+	if (!left) return `All ${list.length} ${r.region} badges! The ${r.region} POKeMON LEAGUE waits beyond Victory Road.`;
+	const errand = left === list.length && (r.first || []).find(e => !Story.getFlag(e.until));
+	if (errand) return errand.text;
+	const up = r.badges[list.findIndex(b => !b.earned)];
+	return `${r.region} awaits: ${left} of its GYMS remain.${up.town ? ` Next: ${up.leader.toUpperCase()}, ${up.town.toUpperCase()}.` : ''}`;
 }
 // the legendaries still out there, and where one is ('' once all are caught)
 function huntLine() {
@@ -85,7 +100,12 @@ export function postgameLog() {
 		state: Badges.has('JOHKANTO', row[2]) ? 'done' : (row === next ? 'current' : 'locked'),
 	}));
 	rows.push({ label: 'RED — MT SILVER', state: Story.getFlag('beat_red') ? 'done' : (jk >= 8 ? 'current' : 'locked') });
+	// a row for each region past SINNOH that is open, whichever you take first
+	if (Badges.isChampion('SINNOH')) for (const r of EXTRA_REGIONS.filter(e => e.open)) {
+		const won = Badges.isChampion(r.region), n = Badges.count(r.region), of = Badges.list(r.region).length;
+		rows.push({ label: won ? `${r.region}: CHAMPION` : begun(r) ? `${r.region}: ${n}/${of} BADGES` : `${r.region}: S.S. ANNE, VERMILION HARBOR`, state: won ? 'done' : 'current', past: true });
+	}
 	const { caught, total } = legendStats();
-	rows.push({ label: `LEGENDS — ${caught}/${total}`, state: caught >= total ? 'done' : (Badges.isChampion('SINNOH') ? 'current' : 'locked') });
+	rows.push({ label: `LEGENDS — ${caught}/${total}`, state: caught >= total ? 'done' : (Badges.isChampion('SINNOH') ? 'current' : 'locked'), past: Badges.isChampion('SINNOH') });
 	return rows;
 }

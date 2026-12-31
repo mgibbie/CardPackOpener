@@ -21,6 +21,8 @@ import { Graph } from '../../tools/regionkit/back.mjs';
 import { compile } from '../../tools/regionkit/compile.mjs';
 import { k, tilesetFile } from '../../tools/regionkit/ground.mjs';
 import { World, near } from '../../tools/regionkit/walk.mjs';
+import { ITEMS } from '../bag.js';
+import { closings } from './region_close_lib.mjs';
 import { bat, isFake, isSpecial } from '../../tools/wilds/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), arg = process.argv.indexOf('--region');
@@ -124,7 +126,7 @@ const badgesBefore = i => steps.slice(0, i).filter(s => typeof s.done === 'numbe
 say(GATES.cut === 1 && GATES.strength === 2 && GATES.surf === 3 && GATES.waterfall === 8, 'the four moves that ask for KALOS badges are in the row of the region', JSON.stringify(GATES));
 {
 	const kit = JSON.parse(built.files.get('region.json')), at = l => (l || []).map(f => [f.map, f.x, f.y].join(' ')).join(), badge = l => (l || []).map(b => `${b.name} ${b.flag} ${b.leader}`.toUpperCase()).join();
-	say(ROW.open === false && JSON.stringify(ROW.arrive) === JSON.stringify(kit.arrive) && at(ROW.fly) === at(kit.fly) && badge(ROW.badges) === badge(kit.badges), `the row is the one the kit writes, and shut: the landing, ${kit.badges.length} badges, ${kit.fly.length} places to fly to`);
+	say(ROW.open === true && JSON.stringify(ROW.arrive) === JSON.stringify(kit.arrive) && at(ROW.fly) === at(kit.fly) && badge(ROW.badges) === badge(kit.badges), `the row is the one the kit writes, and open: the landing, ${kit.badges.length} badges, ${kit.fly.length} places to fly to`);
 }
 // VOLTAGE, FAIRY and PSYCHIC BADGE are won inside the steps whose event comes just after them
 const INSIDE = { clemont: 5, valerie: 6, olympia: 7 };
@@ -205,6 +207,37 @@ say(!early.length, `the ${OPEN.length} side places open no earlier than they sho
 	say(count >= 60 && !none.length, `each of the ${count} shut tiles has its person, its turn-back row, its snow or its solid door in the compiled map`, none);
 }
 
+// whoever is carried off out of the dark stays in it until he is there: the light given back just before shows the old place for a wink
+{
+	const wink = []; let n = 0;
+	for (const [f, t] of built.files) if (/^data\/scripts\/Kalos.*\.json$/.test(f)) for (const [l, ops] of Object.entries(JSON.parse(t))) if (Array.isArray(ops)) {
+		let lit = false;
+		for (const o of ops) { if (o.op === 'black') lit = !o.on; else if (/^(msg|move|wait|yesno|multi)/.test(o.op)) lit = false; else if (/^warp/.test(o.op)) { n++; if (lit) wink.push(l); } }
+	}
+	say(n > 90 && !wink.length, `none of the ${n} rides and falls lights up the place it leaves`, wink);
+}
+
+// the ice floors of SNOWBELLE's gym turn back when their switch is pressed again: whatever you press, in whatever order, there is a
+// way out, and one up to WULFRIC (the rounds above only ever turn them once)
+{
+	const u = unit('SnowbelleCity_Gym'), text = fs.readFileSync(path.join(DIR, 'places/SnowbelleCity.txt'), 'utf8'), COLOURS = ['blue', 'gold', 'pink', 'green'];
+	const { spots, doors } = json(path.join(DIR, 'ground/layouts/LAYOUT_KALOS_SNOWBELLE_CITY_GYM.spots.json'));
+	const turns = new Map([...text.matchAll(/opens @(\d+,\d+) when (not )?(\w+) floor turned/g)].map(m => [m[1], [COLOURS.indexOf(m[3]), !m[2]]]));
+	const stands = new Set(Object.values(spots).map(String)), round = ([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]];
+	const free = (s, t) => !stands.has(`${t}`) && (turns.has(`${t}`) ? !!(s >> turns.get(`${t}`)[0] & 1) === turns.get(`${t}`)[1] : u.ground.open(...t));
+	const all = new Map(), next = [{ s: 0, at: doors.mat.at[0] }];
+	while (next.length) {
+		const { s, at, from } = next.pop(), seen = new Set([`${at}`]);
+		for (const q = [at]; q.length;) for (const t of round(q.pop())) if (!seen.has(`${t}`) && free(s, t)) { seen.add(`${t}`); q.push(t); }
+		const id = `${s} ${[...seen].sort()[0]}`; from?.to.add(id); if (all.has(id)) continue;
+		const n = { s, out: seen.has(`${doors.mat.at[0]}`), up: round(spots.wulfric).some(t => seen.has(`${t}`)), to: new Set() }; all.set(id, n);
+		COLOURS.forEach((c, i) => { for (const t of round(spots[`${c}-switch`])) if (seen.has(`${t}`)) next.push({ s: s ^ (1 << i), at: t, from: n }); });
+	}
+	const never = what => { const good = new Set([...all.values()].filter(n => n[what])); for (let n = -1; n !== good.size;) { n = good.size; for (const a of all.values()) if ([...a.to].some(id => good.has(all.get(id)))) good.add(a); } return [...all.values()].filter(n => !good.has(n)).map(n => `${COLOURS.filter((_, i) => n.s >> i & 1).join('+') || 'none'} turned`); };
+	const shut = never('out'), low = never('up'), once = [...all.values()].some(n => !n.s && !n.up);
+	say(turns.size === 56 && all.size >= 16 && once && !shut.length && !low.length, `the floors of SNOWBELLE's gym lock nobody in: ${all.size} ways they can lie, out of each a way to the door and to WULFRIC`, [`${turns.size} tiles, ${all.size} ways`, ...shut.map(t => `no way out: ${t}`), ...low.map(t => `no way up: ${t}`)]);
+}
+
 // ---------- the people of the research ----------
 const research = fs.readFileSync(path.join(ROOT, 'Plans/regions/KALOS.md'), 'utf8').split('\n').map(l => l.trimEnd());
 const plain = s => s.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase();
@@ -252,9 +285,20 @@ const plain = s => s.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase();
 	check('hidden items', list(HIDDEN), ({ map }, i) => (map.bg_events || []).some(e => e.item === `ITEM_${i}`));
 	check('gifts', list(GIVEN), gives);
 	check('wares', list(SOLD), ({ ops }, i) => ops.some(o => o.op === 'openmart' && o.items?.includes(`ITEM_${i}`)));
+	// a counter shows nothing it has no name and no price for (overworld/ow_pvp.js shopStockNow)
+	const idOf = i => i.replace(/^ITEM_/, '').toLowerCase().replace(/_/g, ''), counters = ctx.units.flatMap(u => Object.values(u.scripts).flat().filter(o => o.op === 'openmart').map(o => [u, o.items || []]));
+	const nameless = counters.flatMap(([u, l]) => l.filter(i => !(ITEMS[idOf(i)]?.name && ITEMS[idOf(i)].price > 0)).map(i => `${u.path} ${i}`));
+	say(counters.length >= 30 && !nameless.length, `all the wares of the ${counters.length} counters have a name and a price in the bag`, nameless);
 	check('gift POKéMON', list(MON), ({ ops }, i) => ops.some(o => o.op === 'givemon' && o.species === `SPECIES_${i}`));
 	const centers = ctx.units.filter(u => u.ground.id === 'LAYOUT_KALOS_ROOM_CENTER'), dry = centers.filter(u => !Object.values(u.scripts).flat().some(o => o.op === 'openmart'));
 	say(centers.length >= 16 && !dry.length, `${centers.length} CENTERs, each with its shop`, dry.map(u => u.path));
+}
+
+// ---------- the page closed at any box ----------
+{
+	const file = f => { const d = JSON.parse(built.files.get(f)); return d.scripts || d; };       // as they are written, with the map's own opening script
+	const r = closings(Object.fromEntries(ctx.units.map(u => [u.stem, { scripts: file(`data/scripts/${u.stem}.json`), map: file(`data/maps/${u.stem}_map.json`) }])));
+	say(r.entries > 2500 && !r.faults.length, `whoever closes the page at a box loses nothing and gets nothing twice (${r.ways} ways through ${r.entries} scripts)`, r.faults);
 }
 
 // ---------- the wild lists ----------

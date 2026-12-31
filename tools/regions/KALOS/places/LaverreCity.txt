@@ -14,7 +14,7 @@ place Laverre City   kind city, ground LAYOUT_KALOS_LAVERRE_CITY
 		person ranger-m#center @9,5, faces left
 			"Have you been in the old house on ROUTE 14?" "I patrol there. I patrol AROUND there."
 	door @boutique-door -> room Boutique
-	door @healing-cafe-door -> room Healing Cafe
+	door @healing-cafe-door -> room Healing Café
 	door @ribbon-house-door -> room Ribbon House
 	door @east-house-door -> room East House
 	door @fan-club-door -> room Fan Club
@@ -59,8 +59,8 @@ place Laverre City   kind city, ground LAYOUT_KALOS_LAVERRE_CITY
 
 	# ---- SHAUNA and TREVOR, the moment you leave the gym with the badge
 	scene News from the factory   once, on enter by @gym-door, if FAIRY BADGE, until factory news
-		SHAUNA enters from south to @12,17
-		TREVOR enters from south to @11,17
+		SHAUNA enters from south to @11,15
+		TREVOR enters from south to @12,15
 		SHAUNA "There you are! And you have the badge! I knew it, I told TREVOR."
 		TREVOR "We... we wanted to see how POKé BALLS are made." "The gate was open. And then it was not."
 		SHAUNA "There are people in red suits inside, and the workers are standing in the road!"
@@ -99,7 +99,7 @@ place Laverre City   kind city, ground LAYOUT_KALOS_LAVERRE_CITY
 		then: "The trucks go by my window again." "One lost a ball. It rolled all the way to the pond."
 	person old_man_1#bridge @29,16, faces down
 		"The planks were laid for people with small feet." "Go over it slowly, and it does not complain."
-	person mom#north @34,7, paces 2
+	person mom#north @34,6, paces 2
 		before factory news: "My husband works at the factory. He is home all day now." "Please do something."
 		before broadcast heard: "He is back at work. He paints the red halves." "It is so quiet. I am so happy."
 		before weapon stopped: "We heard the voice, right in the kitchen." "He went to work all the same. Balls will be needed, he said."
@@ -130,7 +130,7 @@ place Laverre City   kind city, ground LAYOUT_KALOS_LAVERRE_CITY
 		read @dark-shelf "Frills, sorted by size." "The largest box says: FOR FUNERALS OR FUN."
 
 	# ============ a cup for you, a rest for them
-	room Healing Cafe   ground LAYOUT_KALOS_ROOM_CAFE
+	room Healing Café   ground LAYOUT_KALOS_ROOM_CAFE
 		person woman_1#cafe @seller, faces down
 			if money 250:
 				ask "One cup of mushroom tea is 250, and your POKéMON lie down in the back. Shall I?"
@@ -192,7 +192,7 @@ place Laverre City   kind city, ground LAYOUT_KALOS_LAVERRE_CITY
 		read @weather-board "LAVERRE: mist. ROUTE 15: leaves." "DENDEMILLE: bring a coat."
 
 	# ============ the dolls' house
-	room Gym   ground LAYOUT_KALOS_LAVERRE_CITY_GYM
+	room Gym   ground LAYOUT_KALOS_LAVERRE_CITY_GYM, music emerald_MUS_GYM
 		door @pad-a1 -> room Gym@pad-a2
 		door @pad-b1 -> room Gym@pad-b2
 		door @pad-c1 -> room Gym@pad-c2

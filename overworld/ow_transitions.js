@@ -34,6 +34,7 @@ import { arriveSky } from './ow_weather.js';
 import { arriveTiles } from './ow_tiles.js';
 import { checkIntroTrigger, checkOnFrame, checkRivalTrigger, checkVillainTrigger, runMapSetupScripts } from './ow_story.js';
 import { seedUnova } from './ow_unova.js';
+import { rowOf } from './regions_extra.js';
 import { bugContestLeftPark, trickHouseOpenDoors } from './ow_venues.js';
 import * as Quest from './quest.js';
 import { safeLoad, safeSave } from './safestore.js';
@@ -131,9 +132,17 @@ npcs.taken = (tx, ty) => services.blocks(tx, ty);
 // likewise came back with its doors shut or its guards missing. The Trick House's
 // door-opening is entry-only: on a boot the puzzle's own setup script lays its doors
 // out (trickhouse3_test), and clearing their collision first undid that.
+/** Your first step into a region past SINNOH, noted for good (<REGION>_BEGUN: its page of badges, the NEXT line). */
+function firstAshore(label) {
+	const r = rowOf(label);
+	if (r?.region === 'UNOVA' || /^Unova/.test(label || '')) return seedUnova();   // (its story starts from a state of its own)
+	if (!r || S.visiting || Story.getFlag(r.region + '_BEGUN')) return false;
+	Story.setFlag(r.region + '_BEGUN');
+	return true;
+}
 export function applyMapFixups(label, { boot = false } = {}) {
 	if (!boot) trickHouseOpenDoors(label);
-	if (/^Unova/.test(label || '') && seedUnova()) noteHealPoint();   // (before its people are placed: who is not there yet; and until a CENTER is found you wake up where you landed)
+	if (firstAshore(label)) noteHealPoint();   // (before its people are placed: who is not there yet; and until a CENTER is found you wake up where you landed)
 	shoalFixup(label);
 	silphDoorsApply(label);
 	stampDecor({ boot });   // the SECRET BASE's and the bedroom's decorations (ow_decor.js)

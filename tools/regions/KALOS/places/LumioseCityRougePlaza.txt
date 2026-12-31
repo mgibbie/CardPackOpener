@@ -29,8 +29,7 @@ place Lumiose City Rouge Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_ROU
 		before weapon stopped: "Nobody goes out for a stroll now." "They go out to look at the sky."
 		then: "People go to LAVERRE for the frills again." "I count them out and I count them in."
 
-	# ---- two doors that wait for their day
-	shut @8,26, back right, until case five closed by MELCHIOR "SUSHI HIGH ROLLER is not open to you yet. The fish still chooses its guests." "It takes whom the whole city talks about."
+	# ---- a door that waits for its day (MELCHIOR stands before the other)
 	shut @29,26, back left, until looker calls "A brown door with a lamp above it. Locked." "Somebody is walking up and down behind it."
 
 	# ---- LOOKER's call
@@ -46,9 +45,10 @@ place Lumiose City Rouge Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_ROU
 	# ---- the people of the plaza
 	person boy#obelisk @boy-at-the-obelisk, faces down
 		"I drew a door on the stone. If you knock, somebody knocks back." "My sister says that is my own knock. She is seven."
-	person MELCHIOR sinnoh_gentleman#sushi @7,26, faces right
-		before case five closed: "SUSHI HIGH ROLLER. The menu is two words long: You pay." "They only let in guests that the whole city talks about."
-		then: "The city talks of nothing but you and that bureau." "The door is open. Bring half a million."
+	person MELCHIOR sinnoh_gentleman#sushi-door @8,26, faces right, until case five closed
+		"SUSHI HIGH ROLLER. The menu is two words long: You pay." "It is not open to you yet. The fish still chooses its guests." "It takes whom the whole city talks about."
+	person MELCHIOR sinnoh_gentleman#sushi @7,26, faces right, from case five closed
+		"The city talks of nothing but you and that bureau." "The door is open. Bring half a million."
 	person VIVIEN punk-guy#lane @man-in-the-lane, faces down
 		before looker calls: "Nothing happens in this lane." "I have been watching it happen for years."
 		before case five closed: "There is a man in a coat who hides behind a lamp post." "The lamp post is thinner than he is."
@@ -148,6 +148,8 @@ place Lumiose City Rouge Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_ROU
 		scene The bureau   once, on enter, after looker calls, until bureau met
 			LOOKER appears at @looker
 			LOOKER !
+			you walk to @7,4
+			you face up
 			LOOKER "Were you followed? Good. Were you not? Also good."
 			LOOKER "They call me LOOKER. I was a policeman, in many places. I looked. I ran. I found."
 			LOOKER "Now I am a detective of my own, with a desk, a lamp and no client at all."
@@ -189,21 +191,33 @@ place Lumiose City Rouge Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_ROU
 			before case five closed: cry ESPURR ; "MIMI stares at the door. It has been staring at the door all night."
 			then: cry ESPURR ; "MIMI holds your sleeve. Its ears are folded, and it purrs."
 		scene Three at one table   once, on enter, if case two closed and not third case told
+			you walk to @player-stop
+			LOOKER walks to @7,6
+			LOOKER faces left
+			you face LOOKER
 			LOOKER "Partner! See what a home we have. Somebody has washed the cups."
 			EMMA "I washed them. He used them for screws."
 			LOOKER "CASE THREE. At LUMIOSE STATION three people in black leather frighten the travellers." "They call themselves the LUMIOSE GANG."
 			EMMA "NIX, ERIS and SEDNA. I know them. They gave me bread when I was small." "They only shout because nobody listens."
 			LOOKER "Then we shall listen. You first, partner. You are better at it when they throw things."
+			LOOKER goes home
 			set third case told
 		scene A name on a wall   once, on enter, if case three closed and not fourth case told
+			you walk to @player-stop
+			LOOKER walks to @7,6
+			LOOKER faces left
+			you face LOOKER
 			LOOKER "Softly, partner. She has only just fallen asleep."
 			LOOKER "EMMA has found work! Good pay, she says. She does not say what. She comes home at dawn, and she does not know how."
 			LOOKER ...
 			LOOKER "CASE FOUR. In the night somebody painted a word across a wall in the MUSEUM: ESSENTIA."
 			LOOKER "In the same night POKéMON were stolen in the hotel. Nobody broke a lock. Everybody swears that it was somebody else."
 			LOOKER "Third floor of the MUSEUM. The paint is still wet. I am there before you."
+			LOOKER goes home
 			set fourth case told
 		scene The empty bed   once, on enter, if case four closed and not fifth case told
+			you walk to @7,4
+			you face up
 			LOOKER "Partner. EMMA is not here."
 			MIMI jumps
 			cry ESPURR

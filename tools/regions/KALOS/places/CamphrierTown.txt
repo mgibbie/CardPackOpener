@@ -4,7 +4,7 @@ place Camphrier Town   kind town, ground LAYOUT_KALOS_CAMPHRIER_TOWN
 	east -> Route 5, offset -10
 	west -> Route 7, offset 16
 	north -> Shabboneau Castle, offset 8
-	door @cassiuss-house-door -> room Cassiuss House
+	door @cassiuss-house-door -> room Cassius's House
 	door @hotel-camphrier-door -> room Hotel Camphrier
 	door @north-west-house-door -> room North West House
 	mark fountain @19,20
@@ -90,7 +90,7 @@ place Camphrier Town   kind town, ground LAYOUT_KALOS_CAMPHRIER_TOWN
 			then: "The bridge is free, and I still wait." "It was the tea all along."
 
 	# ============ CASSIUS and his boxes
-	room Cassiuss House   ground LAYOUT_KALOS_ROOM_HOUSE
+	room Cassius's House   ground LAYOUT_KALOS_ROOM_HOUSE
 		mark book-wall @8,1 ; mark box-pile @0,6
 		person CASSIUS cassius @by-the-table, faces right
 			once: "CASSIUS. I look after the PCs of KALOS." "You carry quite a crowd in yours. I know, I dust them."

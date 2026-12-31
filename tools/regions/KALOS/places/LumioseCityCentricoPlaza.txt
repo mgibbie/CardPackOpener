@@ -15,13 +15,10 @@ place Lumiose City Centrico Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_
 	sign @estival-avenue-sign "ESTIVAL AVENUE. The PRESS and the lottery."
 	sign @vernal-avenue-sign "VERNAL AVENUE. Stones, herbs, coats and poodles."
 
-	# ---- the last shutter, on the side of VERNAL AVENUE
-	shut @15,38..@18,38, back down, until power back "The shutter is down. Behind it stands PRISM TOWER, black as a tree." "A slip of paper: NO LIGHT. DO NOT KNOCK."
-
 	# ---- the lights come on
 	person CLEMONT clemont#plaza @before-the-tower, faces up, until tower lit
 		"One more fuse."
-	person BONNIE bonnie#before @14,18, faces right, until tower lit
+	person BONNIE bonnie#before @15,17, faces right, until tower lit
 		"My brother has the whole tower in his head. He only cannot find the switch." "Talk to him! He forgets that people are waiting."
 	scene The lights of PRISM TOWER   once, talk to CLEMONT, until tower lit
 		CLEMONT "One moment, please. The city has light, but the tower will not have it."
@@ -108,7 +105,7 @@ place Lumiose City Centrico Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_
 		"He stands very still. For once he has no pun ready, and no leaf to show."
 	person SERENA serena#parade @parade-friends, faces up, here if kalos champion and not parade over
 		"He is waiting for you. Not for me, not for the professor." "Go up to him."
-	person SHAUNA shauna#parade @15,27, faces up, here if kalos champion and not parade over
+	person SHAUNA shauna#parade @15,26, faces up, here if kalos champion and not parade over
 		"That is the tall man from GEOSENGE!" "He is not scary at all. He is only sad all the way up."
 	person TIERNO tierno#parade @16,28, faces up, here if kalos champion and not parade over
 		"Even the drummers have stopped. I have never heard a crowd be this quiet."
@@ -165,4 +162,4 @@ place Lumiose City Centrico Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_
 		set parade over
 		black
 		wait 1
-		warp to Vaniville Town Graces House 2F@2,4
+		warp to Vaniville Town Grace's House 2F@2,4

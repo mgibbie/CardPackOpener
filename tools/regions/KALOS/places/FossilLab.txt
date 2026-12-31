@@ -1,5 +1,5 @@
 # One long hall: stones on the left, a machine that wakes them in the middle, and pieces of the sky on the right.
-place Fossil Lab   kind building, ground LAYOUT_KALOS_FOSSIL_LAB
+place Fossil Lab   kind building, ground LAYOUT_KALOS_FOSSIL_LAB, music sinnoh_MUS_DPP_LAB
 	door @mat -> Ambrette Town@fossil-lab-door
 	mark bones @2,9 ; mark meteorites @24,5
 

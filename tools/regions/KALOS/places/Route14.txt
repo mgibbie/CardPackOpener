@@ -114,13 +114,17 @@ place Route 14   kind route, ground LAYOUT_KALOS_ROUTE14, weather fog
 	wild rods: POLIWAG 50, POLIWAG 50, BARBOACH 35, BARBOACH 35, POLIWHIRL 30, POLIWHIRL 35, POLIWHIRL 30, WHISCASH 15, WHISCASH 10, WHISCASH 10
 
 	# ============ one bare room, and no lamp
-	room Scary House   ground LAYOUT_KALOS_ROUTE14_SCARY_HOUSE
+	room Scary House   ground LAYOUT_KALOS_ROUTE14_SCARY_HOUSE, music sinnoh_MUS_DPP_OLD_CHATEAU
 		mark wall @5,2 ; mark crates @7,4 ; mark window @10,2
 		scene The tale in the dark   once, on enter
-			SHAUNA appears at @shauna
-			TIERNO appears at @tierno
-			TREVOR appears at @trevor
 			you walk to @you
+			you face up
+			TREVOR enters from south to @trevor
+			TREVOR faces up
+			TIERNO enters from south to @tierno
+			TIERNO faces up
+			SHAUNA enters from south to @shauna
+			SHAUNA faces up
 			STORYTELLER "Close the door. Sit where you like. There are no chairs."
 			STORYTELLER "Now I blow out the candle."
 			black
@@ -148,7 +152,7 @@ place Route 14   kind route, ground LAYOUT_KALOS_ROUTE14, weather fog
 			set scary tale told
 			SHAUNA "Let us go to LAVERRE. Into the light. All of us. Now!"
 			SHAUNA and TREVOR and TIERNO leave south
-		person STORYTELLER old_man_2#indoors @storyteller, faces left
+		person STORYTELLER old_man_2#indoors @storyteller, faces down
 			before scary tale told: "Shh. It has not begun yet."
 			before factory free: "I have another one. It is about a tax." "No, you are too young for that."
 			before weapon stopped: "Business is good. People come to be frightened." "Then they go out, and there is still the world."

@@ -3,7 +3,7 @@ place Lumiose City North Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE
 	east -> Lumiose City Rouge Plaza, offset 0
 	south -> Lumiose City Magenta Plaza, offset 0
 	south-2 -> Lumiose City Autumnal Avenue, offset 36
-	door @cafe-triste-door -> room Cafe Triste
+	door @cafe-triste-door -> room Café Triste
 	door @battle-institute-door -> room Battle Institute   closed until kalos champion by REMBRANDT "We are not open yet. We measure trainers, and we have nobody to measure them against."
 	door @north-office-door -> room North Office
 	door @museum-door -> Lumiose Museum 1F@mat
@@ -111,7 +111,7 @@ place Lumiose City North Boulevard West   kind city, ground LAYOUT_KALOS_LUMIOSE
 	# ============ Café Triste
 	person LEOPOLD gentleman#triste @guest-of-cafe-triste, faces up
 		"CAFé TRISTE. They play the same sad song from nine to nine." "I laughed out loud in there once. They asked me to leave."
-	room Cafe Triste   ground LAYOUT_KALOS_ROOM_CAFE
+	room Café Triste   ground LAYOUT_KALOS_ROOM_CAFE
 		person clerk#triste @seller, faces down
 			before weapon stopped: "Coffee, black. Sugar, if you must."
 			then: "On the day after, we gave every guest a slice of cake." "It was a sad cake. But it was cake."

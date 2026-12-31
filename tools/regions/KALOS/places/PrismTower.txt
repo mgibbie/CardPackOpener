@@ -15,6 +15,7 @@ place Prism Tower   kind gym
 		door @stairs-up -> floor 2F@stairs-down
 
 		scene The quiz begins   once, on enter by @mat, until VOLTAGE BADGE
+			you walk to @player-stop
 			BONNIE enters from @stairs-up to @bonnie
 			BONNIE jumps
 			BONNIE "There you are! Welcome to the great, the one and only, PRISM TOWER QUIZ!"
@@ -44,7 +45,7 @@ place Prism Tower   kind gym
 				set ticket tower
 			then: "I know no detective. The tour is over." "I say it as a stranger."
 
-		person woman_1#visitor @2,8, faces right
+		person woman_1#visitor @2,7, faces right
 			before VOLTAGE BADGE: "I only came to ride in the lift. Now I have to know what a DEDENNE is."
 			before broadcast heard: "I have learned the four shadows by heart." "Now the girl has drawn new ones. In green."
 			before weapon stopped: "They say the tower would be the last thing one sees." "I thought I would look at it from the inside."

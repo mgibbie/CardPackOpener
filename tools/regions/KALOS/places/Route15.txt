@@ -23,7 +23,10 @@ place Route 15   kind route, ground LAYOUT_KALOS_ROUTE15
 	scene A voice on the bridge   once, step on @36,20..@36,21
 		"Your HOLO CASTER rings, and so does every other one between here and the sea."
 		"A man with hair like a flame looks at all of KALOS at once."
+		you walk to @holo-caster
+		you face right
 		LYSANDRE appears at @holo-caster+1,0
+		LYSANDRE faces left
 		LYSANDRE "People of KALOS. I am LYSANDRE, and I made the box that you hold in your hand."
 		LYSANDRE "I will be brief. Our professors have looked into what they call MEGA EVOLUTION."
 		LYSANDRE "For a moment a POKéMON becomes more than it was. More strength. More beauty."

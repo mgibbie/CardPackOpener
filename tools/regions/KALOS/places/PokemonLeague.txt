@@ -33,8 +33,45 @@ place Pokémon League   kind route, ground LAYOUT_KALOS_POKEMON_LEAGUE, music si
 		door @south-east-door -> room Flood Chamber
 		door @north-west-door -> room Ironworks Chamber
 		door @south-west-door -> room Dragonmark Chamber
-		door @champion-door -> room Radiant Chamber
-			closed until MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten by AMBROSE "Four seals must burn on the floor before this door opens. Start with whichever you fear least."
+		door @champion-door -> room Radiant Chamber   closed until MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten by AMBROSE "Four seals must burn on the floor before this door opens. Start with whichever you fear least."
+		# a seal is plain stone until its master is beaten, and the pit is dark until all four burn (tools/mapkit/sheets/kalos_hall.json)
+		opens @13,9 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 840, stays solid
+		opens @14,9 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 841, stays solid
+		opens @15,9 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 842, stays solid
+		opens @12,10 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 843, stays solid
+		opens @13,10 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 844, stays solid
+		opens @14,10 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 845, stays solid
+		opens @15,10 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 846, stays solid
+		opens @16,10 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 847, stays solid
+		opens @12,11 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 848, stays solid
+		opens @13,11 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 849, stays solid
+		opens @14,11 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 850, stays solid
+		opens @15,11 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 851, stays solid
+		opens @16,11 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 852, stays solid
+		opens @12,12 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 853, stays solid
+		opens @13,12 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 854, stays solid
+		opens @14,12 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 855, stays solid
+		opens @15,12 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 856, stays solid
+		opens @16,12 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 857, stays solid
+		opens @13,13 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 858, stays solid
+		opens @14,13 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 859, stays solid
+		opens @15,13 when MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten, shut tile 860, stays solid
+		opens @10,5 when WIKSTROM beaten, shut tile 861
+		opens @11,5 when WIKSTROM beaten, shut tile 862
+		opens @10,6 when WIKSTROM beaten, shut tile 863, stays solid
+		opens @11,6 when WIKSTROM beaten, shut tile 864, stays solid
+		opens @17,5 when MALVA beaten, shut tile 865
+		opens @18,5 when MALVA beaten, shut tile 866
+		opens @17,6 when MALVA beaten, shut tile 867, stays solid
+		opens @18,6 when MALVA beaten, shut tile 868, stays solid
+		opens @10,14 when DRASNA beaten, shut tile 873
+		opens @11,14 when DRASNA beaten, shut tile 874
+		opens @10,15 when DRASNA beaten, shut tile 875, stays solid
+		opens @11,15 when DRASNA beaten, shut tile 876, stays solid
+		opens @17,14 when SIEBOLD beaten, shut tile 869
+		opens @18,14 when SIEBOLD beaten, shut tile 870
+		opens @17,15 when SIEBOLD beaten, shut tile 871, stays solid
+		opens @18,15 when SIEBOLD beaten, shut tile 872, stays solid
 		person AMBROSE garcon#hall @13,3, faces down
 			after kalos champion: "The door is open for you, CHAMPION. It is always open for you now."
 			if MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten: "All four seals are burning, and the pit is full of light." "Behind this door it is very quiet. Go in when you are ready."
@@ -55,11 +92,19 @@ place Pokémon League   kind route, ground LAYOUT_KALOS_POKEMON_LEAGUE, music si
 			if MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten: "Light rises out of the pit, as high as the roof."
 			if MALVA beaten or SIEBOLD beaten or WIKSTROM beaten or DRASNA beaten: "Far down in the pit something has begun to shine."
 			then: "A deep round pit. Cold air comes up out of it."
-		scene The fifth door   once, on enter, if MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten
+		scene Four seals   once, on enter, if MALVA beaten and SIEBOLD beaten and WIKSTROM beaten and DRASNA beaten
 			shake
-			"All four seals burn. Light shoots up out of the pit!"
+			"All four seals burn! The whole floor hums, and you run to the middle of the hall."
+			black
+			set four seals burning
+			warp to Pokémon League Hall@14,5
+		scene The fifth door   once, on enter, if four seals burning
+			you face down
+			shake
+			"Light shoots up out of the pit, as high as the roof!"
+			you face up
 			sound fanfare badge
-			"In the north of the hall a heavy door swings open."
+			"And in the north of the hall a heavy door swings open."
 
 	# ==== fire
 	room Blazing Chamber   ground LAYOUT_KALOS_POKEMON_LEAGUE_BLAZING_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
@@ -115,15 +160,14 @@ place Pokémon League   kind route, ground LAYOUT_KALOS_POKEMON_LEAGUE, music si
 
 	# ==== the white chamber
 	room Radiant Chamber   ground LAYOUT_KALOS_POKEMON_LEAGUE_RADIANT_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
-		door @north-door -> room Hall Of Fame
-			closed until kalos champion by DIANTHA "That door is for later. First you and I."
+		door @north-door -> room Hall Of Fame   closed until kalos champion by DIANTHA "That door is for later. First you and I."
 		trainer DIANTHA diantha @champion, faces down
 			HAWLUCHA (Limber; Poison Jab, Flying Press, Swords Dance, X-Scissor), TYRANTRUM (Strong Jaw; Head Smash, Dragon Claw, Earthquake, Crunch), AURORUS (Refrigerate; Thunder, Blizzard, Reflect, Light Screen), GOURGEIST (Pickup; Trick-or-Treat, Phantom Force, Seed Bomb, Shadow Sneak), GOODRA (Sap Sipper; Focus Blast, Dragon Pulse, Fire Blast, Muddy Water), GARDEVOIR (Synchronize; Thunderbolt, Moonblast, Psychic, Shadow Ball; holding Gardevoirite)
 			meet "{player}. We met in a café, do you remember? I had a feeling then." "In films I know how it ends. I have read the last page." "Here I never know. That is why I love this room more than any stage." "You stood under the flower at GEOSENGE when I could only watch the news." "KALOS wants to thank you. I would rather fight you. Will you allow me?"
 			beaten "And... curtain. Oh, that was beautiful."
 			won: "Look at them. They are out of breath, and they are happy. Yours and mine." ; "I did not hold back. I want you to know that. Not one step." ; "{player}, CHAMPION of KALOS. Come. There is one more room, and it is yours." ; set kalos champion ; black ; warp to Pokémon League Hall Of Fame@7,8
 			talk "I have lines to learn for a new film. I am better at them in here." "It is a story about somebody who loses, and is glad."
-			rematch daily, team HAWLUCHA, TYRANTRUM, AURORUS, GOURGEIST, GOODRA, GARDEVOIR
+			rematch daily, team HAWLUCHA, TYRANTRUM, AURORUS, GOURGEIST, GOODRA, GARDEVOIR (holding Gardevoirite)
 				ask "The stage is free, CHAMPION. Shall we play it once more, with another ending?"
 				beaten "The same ending. I would not change a word."
 
@@ -141,15 +185,13 @@ place Pokémon League   kind route, ground LAYOUT_KALOS_POKEMON_LEAGUE, music si
 			sound heal
 			wait 1
 			"One light after the other goes on above your team."
-			sound fanfare victory
-			"{player} and the whole team are written down in the HALL OF FAME!"
+			hall of fame
 			DIANTHA "There. In a thousand years somebody will read that, and wonder who you were."
 			DIANTHA "And now listen. Can you hear it? No? In LUMIOSE CITY you would hear it."
 			DIANTHA "The professor has shut the whole boulevard. They are all waiting for you."
 			DIANTHA "Go home, CHAMPION. Slowly, please. They have been practising the cheering."
 			black
 			DIANTHA vanishes
-			heal
 			warp to Lumiose City Centrico Plaza@parade-player
 		read @machine
 			"The machine hums. Name after name goes by, and the last one is yours."

@@ -3,7 +3,7 @@ place Anistar City   kind city, ground LAYOUT_KALOS_ANISTAR_CITY
 	badge PSYCHIC BADGE
 	west -> Route 17, offset 4
 	door @boutique-door -> room Boutique
-	door @healing-cafe-door -> room Healing Cafe
+	door @healing-cafe-door -> room Healing Café
 	door @center-house-door -> room Center House
 	door @sundial-house-door -> room Sundial House
 	door @west-house-door -> room West House
@@ -40,6 +40,7 @@ place Anistar City   kind city, ground LAYOUT_KALOS_ANISTAR_CITY
 			you walk to @11,17
 			you face left
 			SERENA enters from west to @rival
+			SERENA faces you
 			SERENA !
 			SERENA "I saw MAMOSWINE from the wall, and somebody on top who was holding on with both hands. I knew it was you."
 			SERENA "TREVOR has written to me. The red coats are after everything that gives off light, he says."
@@ -58,7 +59,10 @@ place Anistar City   kind city, ground LAYOUT_KALOS_ANISTAR_CITY
 	# ---- one voice over the whole land, the moment you leave the gym
 	scene Wiped clean   once, on enter by @gym-door, if PSYCHIC BADGE, until broadcast heard
 		"Your HOLO CASTER lights up by itself. So do all the others in the city, behind every window."
+		you walk to @holo-caster
+		you face right
 		LYSANDRE appears at @holo-caster+1,0
+		LYSANDRE faces left
 		LYSANDRE "People of KALOS. This is LYSANDRE. I speak for TEAM FLARE. I have always spoken for it."
 		LYSANDRE "I asked you once who should be allowed to keep what is beautiful. You were a long time answering."
 		LYSANDRE "I have given, all my life. And every hand that took, came back empty and wanted more. There are too many hands."
@@ -71,6 +75,7 @@ place Anistar City   kind city, ground LAYOUT_KALOS_ANISTAR_CITY
 		wait 1
 		SERENA enters from west to @28,8
 		SERENA faces you
+		you face left
 		SERENA "That was no joke. You saw his face. He was CRYING."
 		SERENA "He drank coffee with us! He asked me what I wanted to be!"
 		SERENA "His café in LUMIOSE, the red one. TREVOR always said the room behind it was too short for the house."
@@ -214,7 +219,7 @@ place Anistar City   kind city, ground LAYOUT_KALOS_ANISTAR_CITY
 		read @dark-shelf "Hats against the wind." "Every one has a string. The strings have strings."
 
 	# ============ a cup with a view
-	room Healing Cafe   ground LAYOUT_KALOS_ROOM_CAFE
+	room Healing Café   ground LAYOUT_KALOS_ROOM_CAFE
 		person woman_1#cafe @seller, faces down
 			if money 250:
 				ask "A pot of evening tea is 250, and your POKéMON lie down on the balcony. Would you like that?"
@@ -246,8 +251,8 @@ place Anistar City   kind city, ground LAYOUT_KALOS_ANISTAR_CITY
 			if sundial evening three: "Three evenings, and I have told nobody else so much in years." "The piece of star looks well on you."
 			daily:
 				if sundial evening two: "The third evening! We were two old friends today, yours and I. We did not say a word." ; heal "Here. This fell on my roof the night my wife moved in. A third of it belongs to you, and I have never been good at fractions." ; give Star Piece "Take all of it." ; set sundial evening three
-				if sundial evening one and not sundial evening two: "You came back! Today we looked at the sea, yours and I." "It leaned on me. One more evening?" ; heal "Till tomorrow." ; set sundial evening two
-				if not sundial evening one: "I am alone here with the clock out there. Would you leave me one of your POKéMON for the evening? Three evenings, no more." ; black ; wait 1 ; light ; heal "Thank you. It listened the whole time. Come again tomorrow." ; set sundial evening one
+				if sundial evening one and not sundial evening two: "You came back! Today we looked at the sea, yours and I." "It leaned on me. One more evening?" ; heal "Till tomorrow. And a pear from the garden, for the two of you." ; give Sitrus Berry ; set sundial evening two
+				if not sundial evening one and not sundial evening two: "I am alone here with the clock out there. Would you leave me one of your POKéMON for the evening? Three evenings, no more." ; black ; wait 1 ; light ; heal "Thank you. It listened the whole time. Take a plum along, and come again tomorrow." ; give Oran Berry ; set sundial evening one
 			then: "Not every evening at once." "Tomorrow. I will put the kettle on."
 		person child-f#evenings @child, faces left
 			"Grandfather talks to the SUNDIAL. It hums." "He says that is a better talk than with most people."
@@ -281,7 +286,7 @@ place Anistar City   kind city, ground LAYOUT_KALOS_ANISTAR_CITY
 		use bonding(@bonding, right, Super Repel)
 
 	# ============ the gym: a small plain room
-	room Gym   ground LAYOUT_KALOS_ANISTAR_CITY_GYM
+	room Gym   ground LAYOUT_KALOS_ANISTAR_CITY_GYM, music emerald_MUS_GYM
 		door @star-door -> room Gym Stars@star-door
 		guide @gym-guide, faces left
 			before badge: "It is a very small gym, you think. Everybody thinks so." "Walk over the sign in the middle of the carpet. And do not scream, the last one did."
@@ -300,7 +305,7 @@ place Anistar City   kind city, ground LAYOUT_KALOS_ANISTAR_CITY
 			warp to Anistar City Gym Stars@16,30
 
 	# ============ the gym: paths over nothing
-	room Gym Stars   ground LAYOUT_KALOS_ANISTAR_CITY_GYM_STARS
+	room Gym Stars   ground LAYOUT_KALOS_ANISTAR_CITY_GYM_STARS, music emerald_MUS_GYM
 		door @warp-a1 -> room Gym Stars@warp-a2
 		door @warp-b1 -> room Gym Stars@warp-b2
 		door @warp-c1 -> room Gym Stars@warp-c2

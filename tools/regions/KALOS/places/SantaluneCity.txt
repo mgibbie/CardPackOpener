@@ -6,7 +6,7 @@ place Santalune City   kind city, ground LAYOUT_KALOS_SANTALUNE_CITY
 	north -> Route 4, offset -8
 	east -> Route 22, offset 4
 	door @boutique-door -> room Boutique
-	door @cafe-door -> room Cafe
+	door @cafe-door -> room Café
 	door @west-house-door -> room West House
 	door @fountain-west-house-door -> room Fountain West House
 	door @fountain-east-house-door -> room Fountain East House
@@ -69,6 +69,8 @@ place Santalune City   kind city, ground LAYOUT_KALOS_SANTALUNE_CITY
 
 	scene Something from ALEXA   once, step on @12,1..@14,1, if BUG BADGE and scene A reporter in a hurry and not exp share given and not cafe talk
 		ALEXA !
+		ALEXA walks beside you
+		you face ALEXA
 		ALEXA "Not so fast! I have something for you. I heard the shutter from here."
 		ALEXA "This was given to me for a story. It lets the whole team learn from one fight."
 		if Exp. Share:
@@ -76,6 +78,7 @@ place Santalune City   kind city, ground LAYOUT_KALOS_SANTALUNE_CITY
 		else:
 			give Exp. Share
 		ALEXA "Now go on. LUMIOSE is a big city, and it does not wait."
+		ALEXA goes home
 		set exp share given
 
 	# ---- RINKA, on the steps of the GYM
@@ -134,7 +137,7 @@ place Santalune City   kind city, ground LAYOUT_KALOS_SANTALUNE_CITY
 			"There you are, from top to toe." "The mirror makes you a little taller. It is that sort of shop."
 
 	# ============ the café
-	room Cafe   ground LAYOUT_KALOS_ROOM_CAFE
+	room Café   ground LAYOUT_KALOS_ROOM_CAFE
 		person garcon#counter @seller, faces down
 			sells Lemonade, Fresh Water, Moomoo Milk
 		person tourist-m#guest @guest-2, faces right
@@ -189,7 +192,7 @@ place Santalune City   kind city, ground LAYOUT_KALOS_SANTALUNE_CITY
 			"Something is simmering. It has been, by the look of it, for a week."
 
 	# ============ the school
-	room School   ground LAYOUT_KALOS_SANTALUNE_CITY_SCHOOL
+	room School   ground LAYOUT_KALOS_SANTALUNE_CITY_SCHOOL, music emerald_MUS_SCHOOL
 		mark blackboard @4,2 ; mark lost-desk @1,5
 		person THE TEACHER sinnoh_middle_aged_woman @teacher, faces down
 			once: "Class, stand up! No, not on the chairs." "We have a visitor who has already seen what we read about." "The school keeps a cupboard for guests. Three of these, for the strong." ; give X Attack 3 ; "And three of these, for the patient." ; give X Defend 3
@@ -211,7 +214,7 @@ place Santalune City   kind city, ground LAYOUT_KALOS_SANTALUNE_CITY
 			"An empty desk. V. AND A. is cut into it, with a heart round it, and a line through the heart."
 
 	# ============ the gym, upstairs: the photographs
-	room Gym   ground LAYOUT_KALOS_SANTALUNE_CITY_GYM
+	room Gym   ground LAYOUT_KALOS_SANTALUNE_CITY_GYM, music emerald_MUS_GYM
 		door @pole -> room Gym Web Hall@pole
 		opens @photograph when BUG BADGE, open like @pole
 		stairs Gym@photograph <-> Gym Web Hall@photograph
@@ -238,7 +241,7 @@ place Santalune City   kind city, ground LAYOUT_KALOS_SANTALUNE_CITY
 			"A photograph taller than a door: VIOLA's tent, by night." "A draught comes from behind it."
 
 	# ============ the gym, below: the web
-	room Gym Web Hall   ground LAYOUT_KALOS_SANTALUNE_CITY_GYM_WEB_HALL
+	room Gym Web Hall   ground LAYOUT_KALOS_SANTALUNE_CITY_GYM_WEB_HALL, music emerald_MUS_GYM
 		trainer DAVID youngster @youngster-david, faces left, sees 5
 			LEDYBA
 			meet "Down the pole and straight to me! Tread on the thick ones."
@@ -256,7 +259,7 @@ place Santalune City   kind city, ground LAYOUT_KALOS_SANTALUNE_CITY
 			talk "The thick threads go round and round." "The way to VIOLA is up and to the right."
 		leader VIOLA viola @viola, faces left
 			SURSKIT (Swift Swim; Bubble, Water Sport, Quick Attack), VIVILLON (Shield Dust; Harden, Tackle, Infestation)
-			meet "Stay like that! Chin up. Now you look like somebody who has come a long way." "ALEXA told me: a CHAMPION, with KALOS still before him." "I look at things for a living. Let me look at how you fight!"
+			meet "Stay like that! Chin up. Now you look like somebody who has come a long way." "ALEXA told me: a CHAMPION, with all of KALOS still to come." "I look at things for a living. Let me look at how you fight!"
 			beaten "There! That face. I have never caught that one before."
 			won: "Out of focus for one blink, and it was over." "This belongs to you. Do not smudge it." ; badge ; "It makes CUT work anywhere in KALOS. The thorn trees have had it too easy." ; give TM Infestation "INFESTATION. It lets nobody go. A little like me, with a good subject."
 			talk "Your picture is still wet." "Go past the tent. The way out is a photograph, and it is my best."

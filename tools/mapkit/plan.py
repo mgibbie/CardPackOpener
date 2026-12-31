@@ -25,7 +25,7 @@ MOST_LEVELS = 6
 BRIDGE = range(0x70, 0x7B)
 KEYS = {'name', 'kind', 'sheet', 'colour', 'about', 'trees', 'plan', 'height', 'steps', 'walls', 'stamps', 'exits', 'warps', 'people', 'trainers', 'items', 'hidden',
         'signs', 'berries', 'blocks', 'triggers', 'rooms', 'moves', 'map', 'reasons', 'like', 'shelves', 'things', 'fray',
-        'things_from', 'marks', 'areas', 'lowest'}
+        'things_from', 'marks', 'areas', 'lowest', 'levels', 'lit'}
 BLOCKS = {  # what a field move clears: graphics, movement, script
     'cut': ('CUTTABLE_TREE', 'LOOK_AROUND', 'EventScript_CutTree'), 'smash': ('BREAKABLE_ROCK', 'LOOK_AROUND', 'EventScript_RockSmash'),
     'strength': ('PUSHABLE_BOULDER', 'LOOK_AROUND', 'EventScript_StrengthBoulder')}
@@ -343,12 +343,42 @@ def _target(warp):
     return warp, '0'
 
 
+def state_of(d, folder):
+    """a plan that is another state of a map ("of": the name of that map's plan) is that plan with this one's words over it: a word
+    that is a list goes on where the first one ends, "without" takes stamps out of it again, "swap" lays one stamp for another"""
+    if 'of' not in d:
+        return d
+    with open(os.path.join(folder, d['of'] + '.json'), encoding='utf8') as f:
+        out = json.load(f)
+    if not d.get('map', {}).get('layout'):
+        raise PlanError('another state of a map needs a layout of its own: "map": {"layout": "LAYOUT_..."}')
+    changed = {k for k in ('plan', 'exits', 'warps', 'name', 'kind') if k in d}
+    if changed:
+        raise PlanError('another state of a map keeps its %s' % ', '.join(sorted(changed)))
+    swap, without, used = d.get('swap', []), d.get('without', []), set()
+    stamps, same = [], lambda w, s: all(s.get(k) == v for k, v in w.items() if k != 'by')
+    for s in out.get('stamps', []):
+        k = next((k for k, w in enumerate(swap + without) if same(w, s)), None)
+        if k is not None:
+            used.add(k)
+        if k is None or k < len(swap):
+            stamps.append(s if k is None else {**s, 'what': swap[k]['by']})
+    left = [w for k, w in enumerate(swap + without) if k not in used]
+    if left:
+        raise PlanError('no such stamp in %s: %s' % (d['of'], left[0]))
+    out['stamps'] = stamps
+    for k, v in d.items():
+        if k not in ('of', 'swap', 'without'):
+            out[k] = out[k] + v if isinstance(v, list) and k in out and k != 'sheet' else {**out.get(k, {}), **v} if isinstance(v, dict) else v
+    return out
+
+
 def read(path, atlas=None):
     """a plan's file; when it lies in a region's plans/ folder the atlas beside that folder says its ids, joins and doors"""
     import region
     folder = os.path.dirname(os.path.abspath(path))
     with open(path, encoding='utf8') as f:
-        d = json.load(f)
+        d = state_of(json.load(f), folder)
     atlas = atlas or region.beside(folder)
     return Plan(d, folder, atlas and atlas.place_of(d['name']))
 
@@ -368,6 +398,10 @@ class Built:
         board = Board(plan.sheet, plan.letters, plan.high, plan.fixed, plan.under)
         near = learn.load(plan.game, plan.primary)[0] if learned else None
         self.ids = lay(board, near)
+        for x0, y0, x1, y1 in plan.d.get('lit', []):       # the edge of a dark wood towards a sunny map
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    self.ids[y][x] = plan.sheet.lit.get(self.ids[y][x], self.ids[y][x])
         self.notes = list(board.notes)
         self.notes += [(x, y, 'the sheet has no tile for "%s" here' % plan.letters[y][x]) for y, r in enumerate(self.ids) for x, i in enumerate(r) if i == NONE]
         self.elevations = self._elevations()
@@ -409,6 +443,11 @@ class Built:
                     e = number.get(p.high[y][x], lowest)
                 row.append(e)
             out.append(row)
+        for x0, y0, x1, y1, e in p.d.get('levels', []):      # said outright: a deck whose planks are drawn over whoever has not the height for it
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if not self.solid[y][x]:
+                        out[y][x] = e
         for x, y in doors:                    # a door is stepped into from any level
             out[y][x] = 0
         return out

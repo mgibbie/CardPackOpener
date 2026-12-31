@@ -22,6 +22,9 @@ place Route 11   kind route, ground LAYOUT_KALOS_ROUTE11
 		sound ui_select
 		"Your HOLO CASTER rings. A small blue professor stands on the road."
 		SYCAMORE appears at @5,19
+		you walk to @4,19
+		you face SYCAMORE
+		SYCAMORE faces you
 		SYCAMORE "{player}! Is this a good moment? You are outdoors, I hear wind. Splendid."
 		if mega ring: SYCAMORE "You wear the ring already! And I had prepared such a nice speech."
 		else: SYCAMORE "I am told you go towards SHALOUR. There is a tower there, and an old man in it."

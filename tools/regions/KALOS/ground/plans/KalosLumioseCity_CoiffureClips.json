@@ -1,0 +1,35 @@
+{
+ "name": "KalosLumioseCity_CoiffureClips",
+ "about": "A hairdresser's: three mirrors with a chair before each, the washbasin in the corner, a striped pole behind the counter",
+ "kind": "mart",
+ "sheet": ["hoenn", "KalosBoutique", "Building"],
+ "plan": [
+  "BBBBBBBBBBB",
+  "BBBBBBBBBBB",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "shop counter on salon", "x": 0, "y": 2, "name": "counter"},
+  {"what": "barber's pole", "x": 2, "y": 0, "name": "pole"},
+  {"what": "barber's mirror", "x": 4, "y": 0},
+  {"what": "barber's mirror", "x": 6, "y": 0, "name": "mirror"},
+  {"what": "barber's mirror", "x": 8, "y": 0},
+  {"what": "barber's chair", "x": 4, "y": 4},
+  {"what": "barber's chair", "x": 7, "y": 4, "name": "chair"},
+  {"what": "washbasin", "x": 9, "y": 6, "name": "basin"},
+  {"what": "pouf on salon", "x": 5, "y": 7},
+  {"what": "plant at the left wall on salon", "x": 0, "y": 7},
+  {"what": "mat for the hairdresser", "x": 2, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 2, "who": "WOMAN_2", "faces": "down"},
+  {"x": 3, "y": 5, "who": "RICH_BOY", "faces": "up"}
+ ],
+ "marks": {"seller": [1, 2], "before-the-counter": [2, 4], "customer": [3, 5], "before-the-mirror": [6, 2]}
+}

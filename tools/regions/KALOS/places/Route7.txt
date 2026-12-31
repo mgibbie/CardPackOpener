@@ -50,7 +50,7 @@ place Route 7   kind route, ground LAYOUT_KALOS_ROUTE7
 		then: "The nobles asked me to paint you from memory." "Is your nose always there?"
 	person MARILL MARILL#yard @yard-pokemon-left, faces right
 		cry MARILL ; "MARILL rolls to the fence and back."
-	person LILLIPUP LILLIPUP#yard @yard-pokemon-right, faces left
+	person LILLIPUP LILLIPUP#yard @yard-pokemon-right+0,3, faces left
 		cry LILLIPUP ; "LILLIPUP has dug a hole. It is very proud of it."
 
 	# ---- SERENA and you against TIERNO and TREVOR, before the chateau
@@ -62,7 +62,13 @@ place Route 7   kind route, ground LAYOUT_KALOS_ROUTE7
 		scene Two and two YOURS   once, step on @28,9, @28,12, @28,14..@28,17, @28,19, @28,21, if snorlax gone and YOURS chosen
 			TIERNO !
 			TIERNO "{player}! You moved the mountain off the bridge!"
-			SERENA enters from @battle-chateau-door to beside you
+			you walk to @trevor+1,0
+			you face TREVOR
+			TREVOR faces you
+			TIERNO walks to @trevor+0,1
+			TIERNO faces right
+			SERENA enters from @battle-chateau-door to @trevor+1,1
+			SERENA faces TIERNO
 			SERENA "I heard the flute from inside. I should have liked to see its face."
 			TREVOR "In there they fight for titles. Two against two, sometimes."
 			TIERNO "Then let us try it! TREVOR and me, against you two. I have practised the steps!"

@@ -5,7 +5,7 @@ region KALOS after SINNOH
 
 	music town sinnoh_MUS_DPP_SANDGEM ; city sinnoh_MUS_DPP_HEARTHOME ; route sinnoh_MUS_DPP_ROUTE201
 	music sea emerald_MUS_ROUTE122 ; cave firered_MUS_MT_MOON ; underwater emerald_MUS_UNDERWATER
-	music building firered_MUS_PALLET ; gym emerald_MUS_GYM ; center sinnoh_MUS_DPP_POKECENTER ; mart emerald_MUS_POKE_MART
+	music building same ; gym emerald_MUS_GYM ; center sinnoh_MUS_DPP_POKECENTER ; mart emerald_MUS_POKE_MART
 
 	# The shop stands inside every CENTER of Kalos: @clerk-1 and @clerk-2, see the moulds below.
 	center ground LAYOUT_KALOS_ROOM_CENTER nurse @7,2
@@ -20,7 +20,7 @@ region KALOS after SINNOH
 	picture lysandre = kalos_lysandre ; xerosic = kalos_xerosic
 	picture aliana = kalos_aliana ; bryony = kalos_bryony ; celosia = kalos_celosia ; mable = kalos_mable
 	picture gurkinn = kalos_gurkinn ; az = kalos_az ; bonnie = sinnoh_little_girl ; alexa = reporter_f ; grace = sinnoh_middle_aged_woman
-	picture looker = sinnoh_looker ; emma = lass_frlg ; essentia = rocket_f ; cassius = super_nerd ; bonding = gentleman_frlg
+	picture looker = sinnoh_looker ; emma = lass_frlg ; essentia = kalos_essentia ; cassius = super_nerd ; bonding = gentleman_frlg
 	picture inver = trainer_tower_dude ; phil = cameraman
 	picture nita = kalos_nita ; evelyn = kalos_evelyn ; dana = kalos_dana ; morgan = kalos_morgan
 
@@ -64,6 +64,7 @@ region KALOS after SINNOH
 	cast GRACE grace ; SERENA serena ; SHAUNA shauna ; TIERNO tierno ; TREVOR trevor ; SYCAMORE sycamore ; SINA sina ; DEXIO dexio
 	cast ALEXA alexa ; KORRINA korrina ; GURKINN gurkinn ; LYSANDRE lysandre ; DIANTHA diantha ; AZ az ; LOOKER looker ; EMMA emma
 	cast XEROSIC xerosic ; ALIANA aliana ; BRYONY bryony ; CELOSIA celosia ; MABLE mable ; BONNIE bonnie ; PHIL phil ; WULFRIC wulfric
+	cast XERNEAS XERNEAS ; YVELTAL YVELTAL ; ESSENTIA essentia
 
 	# ---- the way through, step by step (chokes.json). The table with places, tiles and people is the writers' EVENTS.md
 	event friends called "0 Vaniville: SERENA and SHAUNA have called for you; Route 1 opens"
@@ -128,7 +129,7 @@ region KALOS after SINNOH
 	event case two closed "EMMA and MIMI live at the bureau"
 	event case three closed "peace with the LUMIOSE GANG at the station"
 	event case four closed "ESSENTIA's three fights, the museum, the hotel"
-	event malva beaten "case 5 HOTEL RICHISSIME: MALVA sends you to the hidden floor"
+	event hidden lift open "case 5 HOTEL RICHISSIME: MALVA sends you to the hidden floor"
 	event case five closed "the Labs, hidden floor: EMMA is out of the suit, LOOKER is gone"
 
 	# ---- the shops inside the CENTERS

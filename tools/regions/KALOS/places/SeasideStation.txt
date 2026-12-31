@@ -1,5 +1,5 @@
 # Below: where the only way up begins, and where a professor introduces a film star.
-place Seaside Station   kind building, ground LAYOUT_KALOS_SEASIDE_STATION
+place Seaside Station   kind building, ground LAYOUT_KALOS_SEASIDE_STATION, music sinnoh_MUS_DPP_HEARTHOME
 	door @mat -> Coumarine City@seaside-station-door
 	door @monorail -> Hillcrest Station@monorail
 
@@ -14,11 +14,13 @@ place Seaside Station   kind building, ground LAYOUT_KALOS_SEASIDE_STATION
 		then: "I have been up now! Because of the CHAMPION's party." "One sees one's own house. It is quite small."
 
 	scene A film star on the platform   once, step on @7,8, @9,8, if not fly given
+		you walk to @7,7
 		SYCAMORE faces down
 		if mega ring: SYCAMORE "{player}! The RUMBLE BADGE, and a ring that shines! GURKINN called me. He was nearly polite."
 		else: SYCAMORE "{player}! The RUMBLE BADGE, but no ring? GURKINN called me. KORRINA still waits on that roof!"
 		SYCAMORE "And look who takes the same car! May I introduce... but you two have met?"
-		DIANTHA faces left
+		DIANTHA walks to @8,6
+		DIANTHA faces you
 		DIANTHA "Over a cup of coffee in LUMIOSE, yes. One does not forget such calm hands."
 		DIANTHA "People like us know one another, I think. We both walk in as if the floor were ours."
 		SYCAMORE "She plays queens in the cinema. One gets that from it."

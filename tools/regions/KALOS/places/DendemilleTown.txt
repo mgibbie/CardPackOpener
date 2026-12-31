@@ -55,6 +55,7 @@ place Dendemille Town   kind town, ground LAYOUT_KALOS_DENDEMILLE_TOWN
 	scene The keeper calls you back   once, step on @41,30..@41,36, until abomasnow free
 		KEEPER !
 		KEEPER "Stop! Not one step further, or I dig you out in spring!"
+		you walk to @41,32
 		you face left
 		KEEPER "The road behind there is one single drift. MAMOSWINE ploughs it, and MAMOSWINE is gone."
 		KEEPER "Something howled in the FROST CAVERN. They both pricked up their ears, and off they went, straight over the fence."

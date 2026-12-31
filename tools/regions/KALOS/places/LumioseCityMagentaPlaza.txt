@@ -18,7 +18,7 @@ place Lumiose City Magenta Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_M
 		"A pink stone, half as tall as the others."
 		"On the foot stands: IT IS STILL GROWING."
 
-	person EVARISTE cab-man-2#cab @21,23, faces down
+	person EVARISTE cab-man-2#cab @22,22, faces down
 		if money 710:
 			choose "Where to? It is 710, wherever it is." VERT PLAZA, BLEU PLAZA, JAUNE PLAZA, The station, The hotel, Nowhere
 				VERT PLAZA: take money 710 ; "Straight down, then!" ; warp to Lumiose City South Boulevard East@cab-stand

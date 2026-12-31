@@ -1,4 +1,4 @@
-place Lumiose Museum   kind building
+place Lumiose Museum   kind building, music emerald_MUS_LILYCOVE_MUSEUM
 
 	floor 1F   ground LAYOUT_KALOS_LUMIOSE_MUSEUM_1F
 	floor 2F   ground LAYOUT_KALOS_LUMIOSE_MUSEUM_2F
@@ -76,9 +76,12 @@ place Lumiose Museum   kind building
 			before case four closed: "Black paint, still wet. The letters are as tall as a man: ESSENTIA." "No brush hair, no drip. Whoever wrote this did not hesitate, and did not look."
 			then: "A framed wall. ESSENTIA, says the plate. PAINTER ASLEEP."
 		scene The wet paint   once, on enter by @stairs-down, if fourth case told and not case four closed
-			LOOKER appears at @looker
+			LOOKER appears at @5,11
+			LOOKER faces left
 			LOOKER !
-			LOOKER "Partner! Over here. Touch nothing. I have touched it already, look at my sleeve."
+			you walk to @4,11
+			you face LOOKER
+			LOOKER "Partner! It is on the far wall, at the other end. Touch nothing. I have touched it already, look at my sleeve."
 			LOOKER "The letters stand higher than a man can reach. And yet there is no ladder, and no foot mark."
 			LOOKER "The guard over there says he saw nothing at all. Speak with him, partner. People tell you things."
 			LOOKER "I follow the smell of the paint. It goes to the hotel, I think. Or to the kitchen."
@@ -95,11 +98,17 @@ place Lumiose Museum   kind building
 			"The voice is suddenly quite flat, like somebody talking in her sleep."
 			battle GUARD (JELLICENT)
 				beaten "Result noted. The subject is strong. Leaving."
-			"The uniform runs down like ink. For a breath a slim figure stands there, all in black, without a face."
-			GUARD jumps
+			"The uniform runs down like ink."
+			black
+			GUARD vanishes
+			ESSENTIA appears at @essentia
+			ESSENTIA faces you
+			light
+			"For a breath a slim figure stands there, all in black, without a face."
+			ESSENTIA jumps
 			black
 			sound flee
-			GUARD vanishes
+			ESSENTIA vanishes
 			light
 			"Then there is only an open window. From somewhere a voice says: next, the hotel."
 			set wall guard unmasked

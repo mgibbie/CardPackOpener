@@ -20,6 +20,7 @@ place Route 5   kind route, ground LAYOUT_KALOS_ROUTE5
 	scene Two LUCARIO   once, step on @65,7, @66,8, @67,7, until lucario took a liking
 		KORRINA !
 		KORRINA faces you
+		CALM LUCARIO and KEEN LUCARIO walk to @65,9, @67,9
 		KORRINA "Sorry! Did we block the gate?" "I am KORRINA. The wheels are mine, the manners are not."
 		cry LUCARIO
 		KEEN LUCARIO heart

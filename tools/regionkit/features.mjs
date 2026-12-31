@@ -9,6 +9,7 @@ const SIGNS = {
 	clock: ['ow_unova.js', /case 'UnovaTime'/, 'morning, day and night'],
 	raw: ['encounters.js', /grp\.raw/, 'a wild list with nothing mixed in'],
 	desks: ['ow_unova.js', /'UnovaMoveTutor'/, 'move tutor, name rater, day care'],
+	hall: ['ow_unova.js', /hallOfFame\(op\.region/, 'the HALL OF FAME of any region'],
 	levels: ['ow_scaling.js', /POSTGAME_REGIONS/, 'levels that follow the player'],
 	giftLevel: ['events.js', /postgameLevel/, 'a gift POKeMON at your level'],
 	healPoint: ['ow_story.js', /SetHealPoint/, 'a nurse who sets the place you wake up'],

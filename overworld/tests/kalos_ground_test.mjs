@@ -26,10 +26,18 @@ const none = (list, m) => A(!list.length, m, list.slice(0, 6).join('; ') + (list
 const atlas = json('atlas.json'), places = atlas.maps;
 const layoutFiles = fs.readdirSync(path.join(GROUND, 'layouts')), planFiles = fs.readdirSync(path.join(GROUND, 'plans'));
 const wanted = new Set(places.map(m => m.layout));
+// other states of a map (Geosenge with the crystal flower): a plan "of" the map's own, with a layout of its own that a place file asks for
+const states = planFiles.map(f => [f, json('plans/' + f)]).filter(([, p]) => p.of).map(([file, p]) => ({ file, layout: p.map.layout, base: places.find(m => m.name === p.of)?.layout }));
+const placeText = fs.readdirSync(path.join(GROUND, '../places')).map(f => fs.readFileSync(path.join(GROUND, '../places', f), 'utf8')).join(' ');
+const used = new Set([...wanted, ...states.filter(s => new RegExp(`\\bground ${s.layout}\\b`).test(placeText)).map(s => s.layout)]);
 none(places.filter(m => !layoutFiles.includes(m.layout + '.json') || !layoutFiles.includes(m.layout + '.spots.json')).map(m => m.name), `every one of the ${places.length} places has a layout and its names`);
-none(layoutFiles.filter(f => !wanted.has(f.replace(/(\.spots)?\.json$/, ''))), `no layout that no place uses (${wanted.size} layouts)`);
+none(layoutFiles.filter(f => !used.has(f.replace(/(\.spots)?\.json$/, ''))), `no layout that no place uses (${wanted.size} layouts, ${states.length} more states)`);
 A(new Set(places.map(m => m.name)).size === places.length && new Set(places.map(m => m.id)).size === places.length, 'names and ids are given once');
-A(planFiles.length === wanted.size, 'one plan for each layout', `${planFiles.length} plans, ${wanted.size} layouts`);
+A(planFiles.length === used.size, 'one plan for each layout', `${planFiles.length} plans, ${used.size} layouts`);
+none(states.filter(({ layout, base }) => {
+	const [s, b] = [layout, base].map(l => json(`layouts/${l}.json`));
+	return s.width !== b.width || s.height !== b.height;
+}).map(s => s.file), 'another state of a map has the size of the map');
 if (fail) { console.log(`\n${pass} passed, ${fail} failed`); process.exit(1); }          // the rest cannot be read
 
 const ground = loadGround('KALOS'), { maps, placeOfId } = ground;
@@ -42,6 +50,23 @@ for (const m of new Map(maps.map(m => [m.L, m])).values()) if (m.plan) {
 	for (const [plan, laid] of [[m.plan.marks, m.L.spots], [m.plan.areas, m.L.areas]]) for (const [n, at] of Object.entries(plan || {})) if (String(laid[n]) !== String(at)) strayed.push(`${m.name}: ${n}`);
 }
 none(strayed, 'the plans agree with what is laid: sizes, marks and areas');
+
+// ---------- wooden bridges ----------
+// Their planks lie in the upper layer, and the engine draws only heights 4, 6, 8, 10 and 12 over that (engine.js, drawsAboveTop):
+// on any other one walks under them, unseen. 15 keeps the height one came with, so it will do where every way onto it is from 4 or 15.
+const PLANKS = { gTileset_Cave: [699, 700, 701, 707, 708, 709], gTileset_KalosCrystal: [699, 700, 701, 707, 708, 709], gTileset_Snowpoint: [648, 649] }, under = [];
+let planks = 0;
+for (const f of layoutFiles.filter(f => !f.includes('.spots'))) {
+	const L = json('layouts/' + f), tiles = PLANKS[L.secondary_tileset] || []; if (!tiles.length) continue;
+	const cell = (x, y) => { const v = L.map[y]?.[x]; return v === undefined || v >> 10 & 3 ? null : { deck: tiles.includes(v & 1023), high: v >> 12 }; };
+	L.map.forEach((row, y) => row.forEach((_, x) => {
+		const c = cell(x, y); if (!c?.deck) return; planks++;
+		const from = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => cell(x + dx, y + dy)).filter(Boolean);
+		if (c.high !== 4 && !(c.high === 15 && from.filter(n => n.deck).every(n => [4, 15].includes(n.high)))) under.push(`${L.name} ${x},${y} height ${c.high}`);
+	}));
+}
+none(under, `whoever walks a wooden bridge is drawn on its planks, not under them (${planks} tiles)`);
+A(planks > 80, 'the bridges are found', String(planks));
 
 // ---------- joins ----------
 const OPPOSITE = { up: 'down', down: 'up', left: 'right', right: 'left' }, oneSided = [], shut = [];
@@ -73,6 +98,21 @@ for (const m of maps) {
 }
 none(lost, `every door leads to a door that leads back to it (${doors})`);
 none(twice, 'no tile is two doors');
+
+// ---------- where FLY sets you down ----------
+// before the CENTER's door, straight under it: beside it (as in four towns at first) you walk into its wall
+const beside = [], extra = json('../../../../overworld/regions_extra.json').find(r => r.fly?.some(t => t.map === 'MAP_KALOS_ANISTAR_CITY')).fly;
+let landings = 0;
+for (const m of maps) {
+	const center = m.atlas.doors.find(d => /pokemon-center-door$/.test(d.door)), land = m.L.spots['fly-landing'];
+	if (!center || !land) continue;
+	const [x, y] = m.L.doors[center.door].at[0]; landings++;
+	if (land[0] !== x || land[1] !== y + 1 || !ground.open([m, ...land])) beside.push(`${m.name}: door ${x},${y}, landing ${land}`);
+	const row = extra.find(t => t.map === m.id);
+	if (row && (row.x !== land[0] || row.y !== land[1])) beside.push(`${m.name}: regions_extra.json lands at ${row.x},${row.y}, the ground at ${land}`);
+}
+none(beside, `FLY sets you down right before the CENTER's door (${landings} towns)`);
+A(landings >= 10, 'and most towns have both', String(landings));
 
 // ---------- the story's shut roads ----------
 const result = ground.check();

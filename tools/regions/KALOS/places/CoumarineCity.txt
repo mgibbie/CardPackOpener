@@ -110,7 +110,7 @@ place Coumarine City   kind city, ground LAYOUT_KALOS_COUMARINE_CITY_COAST
 				if friendship 220: "It has not looked away from you once since you came in!" "This is for two who belong together." ; give Lucky Egg ; set lucky egg given
 				else: "I collect friendships. I only look at them, I do not take them." "Yours in front there is nearly ready."
 			then: "It has done something with that egg already. I can tell."
-		person RIBBON WOMAN SINNOH_SOCIALITE#ribbon @4,6, faces down
+		person RIBBON WOMAN SINNOH_SOCIALITE#ribbon @3,5, faces down
 			on Sunday: "Sunday is the day of smiles. Hold still, little one." ; sound levelup ; "She ties on a yellow ribbon. It smiles." ; "It suits you both."
 			on Thursday: "Thursday, my careless day. Where did I put the ribbon... ah, on my hat." ; sound levelup ; "She ties on a loose ribbon. It already hangs askew."
 			then: "I am here on Sundays and Thursdays, with ribbons." "Today I am here without."

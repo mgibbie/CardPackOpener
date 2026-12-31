@@ -22,7 +22,9 @@ place Route 8   kind route, ground LAYOUT_KALOS_ROUTE8
 	scene The coastal pages   once, step on @34,18..@35,18
 		SINA !
 		SINA "{player}! The professor said you would come by the cliff!"
-		you walk to @34,21
+		you walk to @34,22
+		SINA faces you
+		DEXIO faces you
 		DEXIO "We watch the sea for him. More POKéMON live along this coast than in all the woods behind us."
 		SINA "Your POKéDEX only knows the middle of KALOS so far. May I? It only takes a moment."
 		sound item_get
@@ -125,7 +127,7 @@ place Route 8   kind route, ground LAYOUT_KALOS_ROUTE8
 	item Water Stone @water-stone
 	item Pearl @pearl
 	item Rare Candy @rare-candy
-	hidden Super Potion @hidden-super-potion
+	hidden Super Potion @hidden-super-potion+-4,0
 	hidden Escape Rope @hidden-escape-rope
 	hidden Pearl @hidden-pearl
 	hidden Ultra Ball @hidden-ultra-ball

@@ -1,5 +1,5 @@
 # One hut with eighteen doors. Behind each lies a round meadow that somebody you know has taken to heart.
-place Friend Safari   kind building
+place Friend Safari   kind building, music emerald_MUS_SAFARI_ZONE
 
 	floor Hut   ground LAYOUT_KALOS_FRIEND_SAFARI_HUT
 	floor Normal Meadow   ground LAYOUT_KALOS_ROOM_SAFARI_MEADOW
@@ -117,7 +117,7 @@ place Friend Safari   kind building
 		person WULFRIC wulfric @friend, looks around
 			"Ha! Ice in KILOUDE, and it does not melt!" "They keep this meadow cold for them. That is a good host."
 		read @tree
-			"Frost on every twig. A bird has skated here."
+			"The bark is so cold that your hand sticks to it for a moment."
 		wild grass: DELIBIRD 30, SNORUNT 30, SPHEAL 30, SNOVER 30, SNEASEL 20, BEARTIC 20, BERGMITE 20, SIBERIZEN 15, DEWGONG 10, CLOYSTER 10, LAPRAS 10, PILOSWINE 10
 	on Fighting Meadow:
 		person KORRINA korrina @friend, looks around
@@ -129,19 +129,19 @@ place Friend Safari   kind building
 		person DEXIO dexio @friend, looks around
 			"SINA and I drew lots for our day off. She got the birds." "I got this. It grows on you. Do not let it grow on you."
 		read @tree
-			"Purple moss. You decide not to lean on it."
+			"It smells of old medicine. You decide not to lean on it."
 		wild grass: KAKUNA 30, GLOOM 30, CASCOON 30, SEVIPER 30, VENOMOTH 20, ARIADOS 20, SWALOT 20, GARBODOR 20, NEEDLION 15, MUK 10, DRAPION 10, TOXICROAK 10, WHIRLIPEDE 10
 	on Earth Meadow:
 		person GRACE grace @friend, looks around
 			"There you are! I took the train, with a flask and a sandwich." "Good firm ground. RHYHORN would love it. And the sandwich."
 		read @tree
-			"Half the roots are above the ground, enjoying the sun."
+			"The roots go down a long way. You can feel them hum."
 		wild grass: SANDSHREW 30, WOOPER 30, PHANPY 30, TRAPINCH 30, DUGTRIO 20, MAROWAK 20, NINCADA 20, CAMERUPT 20, TERLARD 15, GASTRODON 10, PALPITOAD 10, DIGGERSBY 10
 	on Flying Meadow:
 		person SINA sina @friend, looks around
 			"A meadow full of wings, and a whole day to look up." "DEXIO has the meadow with the smell. I drew the lots."
 		read @tree
-			"More feathers than leaves."
+			"Every branch bobs, as if somebody had just taken off."
 		wild grass: PIDGEY 30, SPEAROW 30, FARFETCH'D 30, DODUO 30, HOOTHOOT 20, TRANQUILL 20, WOOBAT 20, SWANNA 20, ESHOUTEN 15, TROPIUS 10, RUFFLET 10, FLETCHINDER 10, HAWLUCHA 10
 	on Psychic Meadow:
 		person OLYMPIA olympia @friend, looks around
@@ -189,5 +189,5 @@ place Friend Safari   kind building
 		person VALERIE valerie @friend, looks around
 			"Do sit. The grass has been told not to stain." "My sleeves are too wide for the door. I wait for a wind."
 		read @tree
-			"Pink blossom. It was white a moment ago."
+			"It smells of sugar. Somebody is giggling among the leaves."
 		wild grass: TOGEPI 30, SNUBBULL 30, KIRLIA 30, DEDENNE 30, JIGGLYPUFF 20, MAWILE 20, SPRITZEE 20, SWIRLIX 20, MINICORN 15, CLEFAIRY 10, FLOETTE 10

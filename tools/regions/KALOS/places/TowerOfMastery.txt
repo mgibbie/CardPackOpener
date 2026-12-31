@@ -17,7 +17,7 @@ place Tower of Mastery   kind route, ground LAYOUT_KALOS_TOWER_OF_MASTERY
 	wild rods: LUVDISC 50, LUVDISC 50, REMORAID 60, CHINCHOU 25, TUBAREEL 15, ALOMOMOLA 40, ALOMOMOLA 25, OCTILLERY 25, LANTURN 5, TUBAREEL 5
 
 	# ============ the hall
-	room 1F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_1F
+	room 1F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_1F, music crystal_MUSIC_SPROUT_TOWER
 		door @ramp-up -> room 2F@ramp-down
 		read @14,12
 			"A LUCARIO of stone, twice as tall as a man, with long locks in a wind that is not there."
@@ -48,6 +48,7 @@ place Tower of Mastery   kind route, ground LAYOUT_KALOS_TOWER_OF_MASTERY
 		scene One ring for five   once, on enter, if korrina met
 			KORRINA "That is the one, grandfather! That is {player}!"
 			you walk to @player-in-the-scene
+			you face GURKINN
 			GURKINN "Welcome to the TOWER OF MASTERY. I am GURKINN, the Mega Evolution Guru."
 			KORRINA "He is my grandfather. The other thing is on his card."
 			GURKINN "Long ago a LUCARIO stood on this rock beside a friend, and went past its last form."
@@ -68,6 +69,7 @@ place Tower of Mastery   kind route, ground LAYOUT_KALOS_TOWER_OF_MASTERY
 				battle SERENA#tower-YOURS (MEOWSTIC, ABSOL, HERS)
 					beaten "That was all of mine."
 				heal
+				SERENA faces you
 				SERENA "It is yours. It is even the right way round." "I will find something of my own."
 				SHAUNA jumps
 				SHAUNA "That was the best fight I ever did not watch!"
@@ -95,7 +97,7 @@ place Tower of Mastery   kind route, ground LAYOUT_KALOS_TOWER_OF_MASTERY
 			then: "They told me the secret! It was: keep sweeping."
 
 	# ============ the names
-	room 2F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_2F
+	room 2F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_2F, music crystal_MUSIC_SPROUT_TOWER
 		door @ramp-up -> room 3F@ramp-down
 		read @names+0,-1
 			before mega ring: "The names of all who ever wore the ring here, cut in the wall." "Below the last name there is a smooth place."
@@ -106,7 +108,7 @@ place Tower of Mastery   kind route, ground LAYOUT_KALOS_TOWER_OF_MASTERY
 			"I guard the names." "Nobody has ever tried to steal one."
 
 	# ============ the masters
-	room 3F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_3F
+	room 3F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_3F, music crystal_MUSIC_SPROUT_TOWER
 		door @ramp-up -> room 4F@ramp-down
 		item TM Low Sweep @tm47
 		person old_man_1#master @master, faces down
@@ -118,7 +120,7 @@ place Tower of Mastery   kind route, ground LAYOUT_KALOS_TOWER_OF_MASTERY
 			"Kneeling with wheels on is the hard part."
 
 	# ============ the room of LUCARIO
-	room 4F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_4F
+	room 4F   ground LAYOUT_KALOS_TOWER_OF_MASTERY_4F, music crystal_MUSIC_SPROUT_TOWER
 		door @ramp-up -> room Roof@ramp-down
 		person LUCARIO LUCARIO#west @lucario-one, faces right
 			"It holds out a paw and feels the air round you." "It nods."
@@ -130,7 +132,7 @@ place Tower of Mastery   kind route, ground LAYOUT_KALOS_TOWER_OF_MASTERY
 			"Through the slit you see the sand bank, the town, and somebody on wheels."
 
 	# ============ under the open sky
-	room Roof   ground LAYOUT_KALOS_TOWER_OF_MASTERY_ROOF
+	room Roof   ground LAYOUT_KALOS_TOWER_OF_MASTERY_ROOF, music crystal_MUSIC_SPROUT_TOWER
 		person KORRINA korrina#roof @korrina, faces up, here if RUMBLE BADGE and not mega ring
 			"Do not look down. I did once."
 		person HER LUCARIO LUCARIO#hers @lucario-of-korrina, faces up, here if RUMBLE BADGE and not mega ring
@@ -142,7 +144,7 @@ place Tower of Mastery   kind route, ground LAYOUT_KALOS_TOWER_OF_MASTERY
 				ask "Shall it come with you?"
 					yes: give pokemon LUCARIO, holding Lucarionite ; set lucario came
 					no: "It sits down again. It has time."
-		person belt#roof @4,3, faces down
+		person belt#roof @5,3, faces down
 			before RUMBLE BADGE: "From up here you see the whole bay." "And how far one falls."
 			then: "I sweep the roof." "The wind helps. The wind also hinders."
 

@@ -1,5 +1,5 @@
 # A theatre in purple and gold. You ask at a counter, you walk up the carpet, and four sisters see to the rest.
-place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
+place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON, music emerald_MUS_B_TOWER
 	door @mat -> Kiloude City@battle-maison-door
 	door @stage-door -> room Stage
 	mark poster-west @7,5 ; mark poster-east @20,5
@@ -7,7 +7,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 	# ---- the counters: one for each sister, one for friends
 	person noble-m#singles @clerk-singles, faces down
 		if maison singles: "The stage is yours. Up the carpet, through the great door."
-		if nita beaten:
+		if nita done:
 			"NITA's grand round. The same stage." "But she brings three from the storm clouds."
 			ask "Will you go up?"
 				yes:
@@ -31,7 +31,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 				no: "Then enjoy the carpet. It is very deep."
 	person garcon#doubles @clerk-doubles, faces down
 		if maison doubles: "The stage is yours. Up the carpet, through the great door."
-		if evelyn beaten:
+		if evelyn done:
 			"EVELYN's grand round." "Three swift ones and a dragon come with her."
 			ask "Will you try it?"
 				yes:
@@ -55,7 +55,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 				no: "Then enjoy the carpet. It is very deep."
 	person garcon#triples @clerk-triples, faces down
 		if maison triples: "The stage is yours. Up the carpet, through the great door."
-		if dana beaten:
+		if dana done:
 			"DANA's grand round. Three birds, three statues." "The floor has been made stronger."
 			ask "Shall I open the door?"
 				yes:
@@ -79,7 +79,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 				no: "Then enjoy the carpet. It is very deep."
 	person noble-m#rotation @clerk-rotation, faces down
 		if maison rotation: "The stage is yours. Up the carpet, through the great door."
-		if morgan beaten:
+		if morgan done:
 			"MORGAN's grand round." "Those who come with her have a great deal of patience."
 			ask "May I write you down?"
 				yes:
@@ -154,7 +154,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 		person MORGAN morgan @11,4, faces down, here if maison rotation, "The floor is yours."
 		person ISIDORE psychic-m @5,4, faces down, here if maison rotation, "After you."
 		person MADELEINE veteran-f @12,8, faces left, here if maison rotation, "After you."
-		scene NITA first round   every time, step on @7,9..@9,9, if maison singles and not nita beaten
+		scene NITA first round   every time, step on @7,9..@9,9, if maison singles and not nita done
 			you walk to @challenger
 			you face up
 			LOTTE walks to @chatelaine
@@ -179,7 +179,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 				beaten "Oh! That was quick, and I was not the quick one."
 			heal
 			NITA "From now on the grand round is open to you." "Ask at the counter where you asked today."
-			set nita beaten
+			set nita done
 			set maison won
 			black
 			LOTTE vanishes
@@ -187,7 +187,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 			NITA vanishes
 			unset maison singles
 			light
-		scene NITA grand round   every time, step on @7,9..@9,9, if maison singles and nita beaten
+		scene NITA grand round   every time, step on @7,9..@9,9, if maison singles and nita done
 			you walk to @challenger
 			you face up
 			LOTTE walks to @chatelaine
@@ -219,7 +219,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 			NITA vanishes
 			unset maison singles
 			light
-		scene EVELYN first round   every time, step on @7,9..@9,9, if maison doubles and not maison singles and not evelyn beaten
+		scene EVELYN first round   every time, step on @7,9..@9,9, if maison doubles and not maison singles and not evelyn done
 			you walk to @challenger
 			you face up
 			PAUL walks to @chatelaine
@@ -244,7 +244,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 				beaten "You may clap now. For you, I mean."
 			heal
 			EVELYN "From now on the grand round is open to you." "Ask at the counter where you asked today."
-			set evelyn beaten
+			set evelyn done
 			set maison won
 			black
 			PAUL vanishes
@@ -252,7 +252,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 			EVELYN vanishes
 			unset maison doubles
 			light
-		scene EVELYN grand round   every time, step on @7,9..@9,9, if maison doubles and not maison singles and evelyn beaten
+		scene EVELYN grand round   every time, step on @7,9..@9,9, if maison doubles and not maison singles and evelyn done
 			you walk to @challenger
 			you face up
 			PAUL walks to @chatelaine
@@ -284,7 +284,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 			EVELYN vanishes
 			unset maison doubles
 			light
-		scene DANA first round   every time, step on @7,9..@9,9, if maison triples and not maison singles and not maison doubles and not dana beaten
+		scene DANA first round   every time, step on @7,9..@9,9, if maison triples and not maison singles and not maison doubles and not dana done
 			you walk to @challenger
 			you face up
 			BASILE walks to @chatelaine
@@ -309,7 +309,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 				beaten "HA! Now that was a show! Did you hear the balcony?"
 			heal
 			DANA "From now on the grand round is open to you." "Ask at the counter where you asked today."
-			set dana beaten
+			set dana done
 			set maison won
 			black
 			BASILE vanishes
@@ -317,7 +317,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 			DANA vanishes
 			unset maison triples
 			light
-		scene DANA grand round   every time, step on @7,9..@9,9, if maison triples and not maison singles and not maison doubles and dana beaten
+		scene DANA grand round   every time, step on @7,9..@9,9, if maison triples and not maison singles and not maison doubles and dana done
 			you walk to @challenger
 			you face up
 			BASILE walks to @chatelaine
@@ -349,7 +349,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 			DANA vanishes
 			unset maison triples
 			light
-		scene MORGAN first round   every time, step on @7,9..@9,9, if maison rotation and not maison singles and not maison doubles and not maison triples and not morgan beaten
+		scene MORGAN first round   every time, step on @7,9..@9,9, if maison rotation and not maison singles and not maison doubles and not maison triples and not morgan done
 			you walk to @challenger
 			you face up
 			ISIDORE walks to @chatelaine
@@ -374,7 +374,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 				beaten "What I saw from the box was only half of it."
 			heal
 			MORGAN "From now on the grand round is open to you." "Ask at the counter where you asked today."
-			set morgan beaten
+			set morgan done
 			set maison won
 			black
 			ISIDORE vanishes
@@ -382,7 +382,7 @@ place Battle Maison   kind building, ground LAYOUT_KALOS_BATTLE_MAISON
 			MORGAN vanishes
 			unset maison rotation
 			light
-		scene MORGAN grand round   every time, step on @7,9..@9,9, if maison rotation and not maison singles and not maison doubles and not maison triples and morgan beaten
+		scene MORGAN grand round   every time, step on @7,9..@9,9, if maison rotation and not maison singles and not maison doubles and not maison triples and morgan done
 			you walk to @challenger
 			you face up
 			ISIDORE walks to @chatelaine

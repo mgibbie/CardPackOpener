@@ -3,8 +3,8 @@ place Lumiose City Hibernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY
 	north -> Lumiose City North Boulevard East, offset 1
 	west -> Lumiose City Centrico Plaza, offset 0
 	door @restaurant-le-wow-door -> room Restaurant Le Wow
-	door @cafe-ultimo-door -> room Cafe Ultimo
-	door @cafes-office-door -> room Cafes Office 1F
+	door @cafe-ultimo-door -> room Café Ultimo
+	door @cafes-office-door -> room Café's Office 1F
 
 	sign @hibernal-avenue-sign "HIBERNAL AVENUE, the avenue of winter." "Snow is ordered for December."
 	sign @centrico-plaza-sign "To the left: CENTRICO PLAZA."
@@ -79,7 +79,7 @@ place Lumiose City Hibernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY
 		read @grand-table "Eleven forks." "One would need a map."
 
 	# ============ Café Ultimo
-	room Cafe Ultimo   ground LAYOUT_KALOS_ROOM_CAFE
+	room Café Ultimo   ground LAYOUT_KALOS_ROOM_CAFE
 		person garcon#ultimo @seller, faces down
 			before weapon stopped: "The last coffee? Or the very last?"
 			then: "On that evening everybody ordered the very last one." "The next day they came back for another."
@@ -95,8 +95,8 @@ place Lumiose City Hibernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY
 		read @slate "THE LAST. THE VERY LAST. ONE FOR THE ROAD."
 
 	# ============ the office of the cafés
-	room Cafes Office 1F   ground LAYOUT_KALOS_LUMIOSE_CITY_CAFES_OFFICE_1F
-		door @stairs-up -> room Cafes Office 4F@stairs-down
+	room Café's Office 1F   ground LAYOUT_KALOS_LUMIOSE_CITY_CAFES_OFFICE_1F
+		door @stairs-up -> room Café's Office 4F@stairs-down
 		person MARIUS old_man_1#porter @porter, faces down
 			before weapon stopped: "Smell and taste is on the fourth floor." "The stairs go there and nowhere else. We never asked them why."
 			then: "The lift got stuck when the ground shook. Four tasters in it." "They came out knowing each other very well."
@@ -104,7 +104,7 @@ place Lumiose City Hibernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY
 		read @2,1 "4: SMELL AND TASTE. 3: SPOONS. 2: COMPLAINTS (OUT TO LUNCH)."
 		person woman_2#office @3,5, faces right
 			"I came with a complaint in March." "The chair is very comfortable."
-	room Cafes Office 4F   ground LAYOUT_KALOS_LUMIOSE_CITY_CAFES_OFFICE_4F
+	room Café's Office 4F   ground LAYOUT_KALOS_LUMIOSE_CITY_CAFES_OFFICE_4F
 		person ROSEMONDE woman_1#scent @star-piece-person, faces down
 			if (SPRITZEE in the party or AROMATISSE in the party or ROSELIA in the party or GLOOM in the party or VILEPLUME in the party or BELLOSSOM in the party) and not rosemonde smelled:
 				"Wait. Do not move. That scent!" "I have looked for it for eight years. It was in your pocket." ; give Star Piece "It shines, but it smells of nothing. Take it." ; set rosemonde smelled

@@ -27,7 +27,7 @@ place Route 19   kind route, ground LAYOUT_KALOS_ROUTE19, music sinnoh_MUS_DPP_R
 	mould shauna-fight(HERS, YOURS)
 		scene SHAUNA and HERS   once, step on @41,7..@41,8, if YOURS chosen and not shauna on the bridge
 			SHAUNA !
-			SHAUNA faces you
+			SHAUNA runs beside you
 			SHAUNA "{player}! You came! I told the boys you would come."
 			SHAUNA "We heard about GEOSENGE. All of it. I cried, and then I ate a whole cake."
 			SHAUNA "The last GYM is over there, so this is the last bridge where we can catch you."
@@ -44,7 +44,7 @@ place Route 19   kind route, ground LAYOUT_KALOS_ROUTE19, music sinnoh_MUS_DPP_R
 
 	scene TIERNO on the bridge   once, step on @33,7..@33,8, after shauna on the bridge
 		TIERNO jumps
-		TIERNO faces you
+		TIERNO walks beside you
 		TIERNO "Hey hey, {player}! Feel how the planks swing? One, two, one, two!"
 		TIERNO "My whole team knows the step now. Watch!"
 		battle TIERNO#bridge (TALONFLAME, ROSERADE, CRAWDAUNT)
@@ -55,7 +55,7 @@ place Route 19   kind route, ground LAYOUT_KALOS_ROUTE19, music sinnoh_MUS_DPP_R
 		TIERNO goes home
 
 	scene TREVOR on the bridge   once, step on @26,7..@26,8, after tierno on the bridge
-		TREVOR faces you
+		TREVOR walks beside you
 		TREVOR "Good day, {player}. It is raining, my pages are wet, and I am very happy."
 		TREVOR "I have seen so many POKéMON in KALOS. I would like to see yours again."
 		battle TREVOR#bridge (RAICHU, AERODACTYL, FLORGES)
@@ -100,7 +100,7 @@ place Route 19   kind route, ground LAYOUT_KALOS_ROUTE19, music sinnoh_MUS_DPP_R
 		meet "Halfway from the marsh to the snow. I keep one of each."
 		beaten "Neither wet nor cold was enough."
 		talk "BEARTIC walks home to SNOWBELLE on his day off."
-	trainer CORAL SWIMMER_F_LAND @40,24, faces down, sees 2
+	trainer CORAL SWIMMER_F_WATER @38,28, faces left, sees 3
 		STUNFISK
 		meet "Do not step on the... too late. Fight!"
 		beaten "He says you tickle."

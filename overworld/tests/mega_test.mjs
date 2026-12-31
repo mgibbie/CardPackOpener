@@ -71,8 +71,10 @@ if (M) {
 	// the trainers who Mega Evolve
 	const party = sp => sp.map(s => ({ speciesId: s }));
 	A(M.trainerMegaPick('Gym Leader Wattson', party(['voltorb', 'electrike', 'magneton', 'manectric']))?.stone === 'manectite', 'WATTSON arms Manectric with MANECTITE');
-	for (const [who, team, stone] of [['Leader Korrina', ['lucario'], 'lucarionite'], ['Boss Lysandre', ['mienshao', 'honchkrow', 'pyroar', 'gyarados'], 'gyaradosite'], ['Rival Serena', ['meowstic', 'absol', 'delphox'], 'absolite'], ['Champion Diantha', ['hawlucha', 'gardevoir'], 'gardevoirite']])
-		A(M.trainerMegaPick(who, party(team))?.stone === stone, `Kalos: ${who} arms the ace with ${stone.toUpperCase()}`);
+	for (const [who, team, stone] of [['Leader Korrina', ['lucario'], 'lucarionite'], ['Boss Lysandre', ['mienshao', 'honchkrow', 'pyroar', 'gyarados'], 'gyaradosite'], ['Rival Serena', ['meowstic', 'absol', 'delphox'], 'absolite'], ['Champion Diantha', ['hawlucha', 'gardevoir'], 'gardevoirite']]) {
+		const holding = party(team).map(m => m.speciesId === { lucarionite: 'lucario', gyaradosite: 'gyarados', absolite: 'absol', gardevoirite: 'gardevoir' }[stone] ? { ...m, heldItem: stone } : m);
+		A(M.trainerMegaPick(who, holding)?.stone === stone && M.trainerMegaPick(who, party(team)) === null, `Kalos: ${who}'s ace Mega Evolves in the fights where it holds ${stone.toUpperCase()}, and in no other`);
+	}
 	A(M.trainerMegaPick('Champion WALLACE', party(['wailord', 'gyarados', 'milotic']))?.stone === 'gyaradosite', 'Champion WALLACE arms Gyarados');
 	A(M.trainerMegaPick('Champion TERRY', party(['pidgeot', 'venusaur']))?.stone === 'venusaurite', "the FireRed Champion (a player-named rival) arms his starter");
 	A(M.trainerMegaPick('Champion RED', party(['pikachu', 'charizard']))?.stone === 'charizarditey', 'RED arms Charizard (Y)');

@@ -1,4 +1,4 @@
-# The town at the end of the line: warm stone, orange roofs, a theatre where people fight, and nobody in a hurry.
+# The town at the end of the line: warm stone, red roofs, a theatre where people fight, and nobody in a hurry.
 place Kiloude City   kind city, ground LAYOUT_KALOS_KILOUDE_CITY
 	fly @35,16
 	door @center-house-door -> room Center House
@@ -135,7 +135,7 @@ place Kiloude City   kind city, ground LAYOUT_KALOS_KILOUDE_CITY
 	person old_man_2#basin @man-by-the-basin, faces right
 		"I dug this basin with my brother." "He wanted it square. He has not said a word about it since."
 	person lass_frlg#basin @girl-by-the-basin, faces left
-		"The water is warm all year." "The palm trees put their feet in when nobody looks."
+		"The water is warm all year." "The flower tubs in the middle have never been so well off."
 	person boy#twin @twin-at-the-basin, faces up
 		"I am the older twin. By a minute." "She has been catching up ever since."
 	person child-f#twin @twin-at-the-basin-2, faces up
@@ -145,7 +145,7 @@ place Kiloude City   kind city, ground LAYOUT_KALOS_KILOUDE_CITY
 	person man#street @street-1, faces down
 		"I moved here for a week." "That was in the year of the big melons."
 	person woman_3#street @street-2, faces up
-		"Every roof is orange. It is a rule." "My neighbour painted his red. It faded into the right colour."
+		"Every roof is red. It is a rule." "My neighbour painted his orange. The sun put it right."
 	person worker_m#street @street-3, faces down
 		"I lay the paving. No two stones are alike." "I had two alike once. I broke one."
 	person mom#street @street-4, faces left
@@ -162,7 +162,7 @@ place Kiloude City   kind city, ground LAYOUT_KALOS_KILOUDE_CITY
 	person belt#street @street-9, faces down
 		"I train on the hot stones, barefoot." "It makes me fast."
 	person balding_man#street @street-10, faces right
-		before maison won: "A young lady got off the first train and asked for the MAISON." "She did not look at one single palm tree."
+		before maison won: "A young lady got off the first train and asked for the MAISON." "She did not look at one single flower bed."
 		before absolite given: "A young lady walks about at the north end, all day long." "She talks to her POKéMON. It is about you, I believe."
 		then: "I took my own chair up to the north end." "Best seat in KILOUDE, and no ticket."
 	person painter#street @street-11, faces right
@@ -172,7 +172,7 @@ place Kiloude City   kind city, ground LAYOUT_KALOS_KILOUDE_CITY
 	person old_man_1#street @street-13, faces down
 		"I drove the slow train, before there was a fast one." "It took two days. People got married on it."
 	person child-m#street @street-14, faces up
-		"I counted all the palm trees. There are many." "That is as far as I can count."
+		"I counted all the trees. There are many." "That is as far as I can count."
 	person hex#revive @hex-maniac-revive, faces down
 		after petals shown: "I still smell flowers." "It is awful. It is lovely. Go away. Come back."
 		before petals shown:

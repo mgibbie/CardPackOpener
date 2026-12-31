@@ -6,7 +6,7 @@ import { back } from './back.mjs';
 import { STEP, WILD_LAND, isDoor, isWater, k, unk } from './ground.mjs';
 import { atomsOf, dnf, not, together } from './states.mjs';
 import { World, near, solid } from './walk.mjs';
-import { entrances, gateTiles, land, partsOf } from './ways.mjs';
+import { drawnShut, entrances, gateTiles, land, partsOf } from './ways.mjs';
 
 const DIR = { UP: 'up', DOWN: 'down', LEFT: 'left', RIGHT: 'right' };
 
@@ -58,7 +58,7 @@ export function check(ctx) {
 		const from = w.from(u), at = w.reached.get(u);
 		// whoever comes in by one way must be kept from something: behind a bar in a thoroughfare the far side has a way in of its own
 		const bar = (node, tiles, o) => { const own = new Set(tiles); if (from.every(f => { const shut = w.walk(u, [f], o); return [...at].every(t => own.has(t) || shut.has(t)); })) rep.warn(node, 'D10', `shutting (${tiles[0]}) keeps nobody out: there is a way round`); };
-		for (const o of u.opens || []) { const own = o.tiles.map(t => k(...t)); bar(o.node, own, { shut: own }); }
+		for (const o of u.opens || []) if (!o.solid) { const own = o.tiles.map(t => k(...t)); bar(o.node, own, { shut: own }); }
 		for (const b of w.blockers(u)) if (b.gate?.back) bar(b.node, b.tiles, { force: new Set([b]) });
 		shutIn(ctx, w, u, from, at); if (u === ctx.arriveUnit) captain(ctx, w, u, from); wanderers(ctx, w, u, from, at); wild(ctx, u, at); reaches(ctx, w, u); newGround(ctx, w, u, from);
 		for (const s of u.scenes) if (s.step) round(ctx, w, u, s);
@@ -149,14 +149,15 @@ function places(ctx, u, v, clean) {
 	for (const r of rows) rep.guard(where(r.node), () => {
 		const { x, y } = r, err = (code, msg) => rep.err(where(r.node), code, msg + on);
 		if (isDoor(g.at(x, y)) || u.doors.some(d => d.tiles.some(t => t[0] === x && t[1] === y))) return err('G7', `${r.name} stands on a door`);
-		if (r.kind !== 'berry' && !g.open(x, y)) return err('G1', `${r.name} stands on a closed tile (${x},${y})${free(x, y)}`);
+		const swims = isWater(g.at(x, y)) && !g.closed(x, y) && /_WATER$/.test(r.gfx);   // a SWIMMER drawn in the water
+		if (r.kind !== 'berry' && !swims && !g.open(x, y)) return err('G1', `${r.name} stands on a closed tile (${x},${y})${free(x, y)}`);
 		if ((r.kind === 'trainer' || r.second) && r.sight && !r.allRound) for (const w of r.move.replace('FACE_', '').split('_AND_')) if (DIR[w]) {
 			const s = g.sight(x, y, DIR[w]);
 			if (s.n < r.sight) err(s.edge ? 'G9' : 'G8', s.edge ? `${r.name} sees ${r.sight} ${DIR[w]}, past the edge of the map (${s.n})` : `${r.name} sees ${r.sight} ${DIR[w]}, but the way is shut after ${s.n}${s.n ? `; write: sees ${s.n}` : free(x, y)}`);
 		}
 	});
 	if (v.cond) {
-		for (const d of u.doors) if (d.tiles.some(([x, y]) => (isDoor(u.ground.at(x, y)) ? !isDoor(g.at(x, y)) : !g.open(x, y)))) rep.err(v.node, 'D5', `${d.spot.text} is not a door tile${on}`);
+		for (const d of u.doors) if (d.tiles.some(([x, y]) => (isDoor(u.ground.at(x, y)) ? !isDoor(g.at(x, y)) : !g.open(x, y)) && !drawnShut(u, x, y))) rep.err(v.node, 'D5', `${d.spot.text} is not a door tile${on}`);
 		for (const e of u.edges) if (!u.ground.edgeTiles(partsOf(u, e)).some(([x, y]) => u.ground.open(x, y) && g.open(x, y))) rep.err(v.node, 'D4', `the ${e.side} edge has no opening${on}`);
 		return;
 	}

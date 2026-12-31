@@ -1,5 +1,5 @@
 # One warm room by the river. Two POKéMON may stay; now and then there is an egg in the straw.
-place The Day Care   kind building, ground LAYOUT_KALOS_DAY_CARE
+place The Day Care   kind building, ground LAYOUT_KALOS_DAY_CARE, music sinnoh_MUS_DPP_ROUTE201
 	door @mat -> Route 7@day-care-door
 	mark hearth @5,2 ; mark name-desk @9,7 ; mark little-table @1,6
 

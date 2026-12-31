@@ -41,6 +41,9 @@ place The Berry Field   kind route, ground LAYOUT_KALOS_BERRY_FIELD
 	berry Persim @15,14
 	item Miracle Seed @miracle-seed
 
+	# ---- the long grass behind the south fence, where the leaf-eaters wait for the harvest
+	wild grass: COMBEE 40, LEDYBA 30, CUBBLFLY 20, FLABEBE 20, MUNCHLAX 10
+
 	room Farmhouse   ground LAYOUT_KALOS_ROOM_COTTAGE
 		mark round-table @3,4 ; mark crates @0,5
 		person old_woman#jam @person-by-the-stove, faces up

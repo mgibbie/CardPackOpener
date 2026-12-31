@@ -31,6 +31,7 @@ place Coumarine City Cliff   kind city, ground LAYOUT_KALOS_COUMARINE_CITY_CLIFF
 	mould cliff-fight(HERS, YOURS)
 		scene The lawn and HERS   once, step on @24,14..@26,14, if YOURS chosen and not cliff fight done
 			SERENA !
+			you walk to @25,14
 			SERENA walks to @25,15
 			you face SERENA
 			if mega ring: SERENA "Wait. I saw the light over the tower from down on the beach. I sat there a long time."
@@ -51,6 +52,9 @@ place Coumarine City Cliff   kind city, ground LAYOUT_KALOS_COUMARINE_CITY_CLIFF
 		sound ui_select
 		"Your HOLO CASTER rings. A tall red man stands on the lawn."
 		LYSANDRE appears at @lysandre-call
+		you walk to @25,15
+		you face LYSANDRE
+		LYSANDRE faces you
 		LYSANDRE "Four badges of KALOS, and you made nothing of it. That is rare. Most people shout."
 		LYSANDRE "RAMOS has tended one tree for a whole life. I admire that. And yet: one tree, and so many hands that only pick."
 		LYSANDRE "Some give, and some only take. I count them, on bad nights. You I count among the first."
@@ -126,7 +130,7 @@ place Coumarine City Cliff   kind city, ground LAYOUT_KALOS_COUMARINE_CITY_CLIFF
 		read @books "CRIES OF THE WORLD, volumes one to eighteen. Volume nineteen is out on loan to the tower in SHALOUR."
 
 	# ============ the gym in the tree
-	room Gym   ground LAYOUT_KALOS_COUMARINE_CITY_CLIFF_GYM
+	room Gym   ground LAYOUT_KALOS_COUMARINE_CITY_CLIFF_GYM, music emerald_MUS_GYM
 		drop @rope-2-from -> @rope-2-drops
 		drop @rope-3-from -> @rope-3-drops
 		drop @rope-6-from -> @rope-6-drops

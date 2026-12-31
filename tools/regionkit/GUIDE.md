@@ -38,6 +38,7 @@ A spot is `@12,3`, a name from the ground `@square`, a mark `@west`, or a step f
 		arrive Harbour@pier, captain @pier+2,0       where you come ashore, and where the captain who sails you home stands
 		badges FIRST BADGE, SECOND BADGE
 		music town MUS_A ; route MUS_B               also city sea cave underwater building gym center mart
+		music building same                          houses play on what the town around them plays; a building that is a place of its own needs its `music`
 		center ground LAYOUT_X nurse @7,2            the ground of every `use center`
 		mart ground LAYOUT_Y clerk @1,3              looks over the counter by itself; or say: clerk @1,3, faces right
 		picture keeper = policeman                   your own word for a picture
@@ -85,6 +86,8 @@ A way that is closed for now. The person must stand in sight of it, and says why
 
 	north -> Route 2   closed until FIRST BADGE by OTTO "The bridge is not safe without a badge."
 	door @door2 -> Gym@mat   closed until bell rung by OTTO "Nobody is in."
+
+`closed until` stands on the line of the way itself, never on a line under it.
 
 You are stopped on the edge or before the door. When there is no room to stand there, say on which tiles instead:
 
@@ -228,6 +231,7 @@ Under a state, in a sign, or in a scene. On a `person` line a comma stands befor
 
 Only the species, **weakest first**. Levels follow the player and are never written.
 In brackets, each part if you want it: `SPECIES (Ability; Move, Move, Move, Move; holding Item; shiny)`. What you leave out the engine picks.
+A swimmer with the picture `SWIMMER_F_WATER` or `SWIMMER_M_WATER` stands in the water; nobody else does.
 
 ```field
 	trainer NELL lass @4,5, faces right, sees 3
@@ -236,7 +240,7 @@ In brackets, each part if you want it: `SPECIES (Ability; Move, Move, Move, Move
 		beaten "I looked away."
 		talk "It is hard not to look."
 		won: give Potion "For the road."
-		rematch daily, team SHINX, LUXIO
+		rematch daily, team SHINX, LUXIO or STARLY, STARAVIA
 			ask "Again?"
 			beaten "Again!"
 	trainer AGNES lass @13,12, faces down, class Beauty
@@ -253,6 +257,7 @@ In brackets, each part if you want it: `SPECIES (Ability; Move, Move, Move, Move
 
 A pair fights side by side: whichever of the two sees you, or is spoken to, both step in, and both are beaten together.
 `won:` and `rematch` belong to the pair, not to one of them.
+A rematch may have several teams, with `or` between them; which one comes is drawn by lot each day.
 
 The word before the name comes from the picture; `class Beauty` on the line, or `class picture = Beauty` in region.txt, sets it. A picture without one gives a warning.
 
@@ -304,9 +309,13 @@ A gym: `badge NAME`, one `leader`, and what opens when.
 		"It does not move an inch."
 		fight
 			gone: "It ran off, happy."
+			caught: "The BALL is still warm."
 			ran: "It sits down again."
 	wild grass: BIDOOF 45, STARLY 45, rare BUNEARY
 ```
+
+After a wild fight `gone:` is for a POKeMON that was beaten or caught, `ran:` for one that is still there. `caught:` beside them has the caught one to itself;
+what `gone:` sets, `caught:` must set too.
 
 `rock @x` is a rock to smash. `reach` is a promise you make: the kit walks it, and refuses if it can be reached without CUT, or not even with it.
 A second `item Potion` in the same place needs a `#tag`. Wild lists: `grass floor water rocks old rod good rod super rod rods`; the numbers are weights. At night the engine mixes its own night dwellers into every grass; `only these` keeps them out, once the engine has it.
@@ -348,6 +357,8 @@ A tile drawn **solid** opens the other way about, and may be a door. Say what it
 		then: "The rock moved!"
 ```
 
+Something solid that only looks different then (a statue that glows): `opens @x when COND, shut tile 9, stays solid`.
+
 `open tile 412` and `shut tile 9` take a number of the tileset. Real doors shut this way too: `opens @door2 when COND, shut like @wall`.
 
 A place that looks different later: another ground of the same size.
@@ -364,6 +375,8 @@ A place that looks different later: another ground of the same size.
 
 `scene TITLE   once, HOW IT STARTS[, after X]`. How: `step on @a..@b` (or `@a, @b, @c`), `on enter`, `on enter by south`, `talk to NAME`.
 `every time, step on ...` for one that repeats; it must leave you off the tile. You cannot walk until a scene ends.
+Whoever speaks stands at most two squares above you or two below: on a small screen the picture ends there. Nobody who is to be
+talked to stands behind the squares of a scene that starts before him: you would never reach him.
 
 ```field
 	person ANNA lass @13,12, faces left
@@ -397,6 +410,9 @@ A place that looks different later: another ground of the same size.
 			ran: ANNA "Run!"
 ```
 
+`hall of fame`, in the region's last scene: the engine writes the team into the book, makes the player this region's Champion (the badge page, the NEXT line,
+a friend's visit and FLY all ask for that; an event of your own does not do it), heals the team and says so.
+
 Also: `NAME jumps`, `you walk to @x`, `you walk down 1`, `NAME appears at @x`, `NAME vanishes`, `NAME stays`, `NAME leaves by @door1`,
 `NAME faces you|@x|left`, `everyone leaves south`. Over a head: `NAME !`, `NAME ?`, `NAME heart`, `NAME ...`.
 
@@ -408,6 +424,9 @@ Whoever finds his next tile taken stands still for a step.
 - A game closed in the middle of a scene plays it again from the start. What was given or taken is not given or taken twice; the kit
   remembers each thing by its name, so a scene that is in the game already keeps its gifts (or says `renamed`). Write `take` right before
   the `give` it pays for: closed between the two, a scene that waits for the thing you gave away would not start again.
+- The same goes for a person: whoever closes the game after `set E` finds the way `before E` shut. So the gifts of such a way stand
+  before its `set E` (refusal O8). The kit writes `once`, `daily` and the event a gift belongs to down before it hands the thing over;
+  a gift needs no trick of yours to be given once. `overworld/tests/region_close_lib.mjs` closes the game at every box of a region.
 - All who came must `leave`, `go home`, or `stay` (then a `person` line `from scene TITLE` must stand on that very tile).
 
 A rival whose team depends on what you chose: one scene for each choice, on the same tiles, and a `#tag` for each team.

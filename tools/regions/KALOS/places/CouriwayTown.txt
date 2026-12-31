@@ -79,7 +79,7 @@ place Couriway Town   kind town, ground LAYOUT_KALOS_COURIWAY_TOWN, music sinnoh
 			SYCAMORE "Go on. This time I shall be watching properly."
 			set couriway bridge talk
 			SYCAMORE leaves east
-	use professor(BRIDGE, @28,23..@28,26, SYCAMORE !, "{player}. I hoped it would be you. No, I knew it.")
+	use professor(BRIDGE, @28,23..@28,26, SYCAMORE ! ; SYCAMORE runs beside you, "{player}. I hoped it would be you. No, I knew it.")
 	use professor(ROAD, @3,32..@3,35, SYCAMORE vanishes ; SYCAMORE appears at @11,33 ; SYCAMORE runs beside you, "{player}! Wait! You crossed the town, and I was looking at water.")
 
 	# ---- things

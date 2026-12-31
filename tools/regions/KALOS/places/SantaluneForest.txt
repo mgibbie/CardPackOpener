@@ -14,6 +14,7 @@ place Santalune Forest   kind route, ground LAYOUT_KALOS_SANTALUNE_FOREST
 	scene Right behind you   once, step on @22,34..@24,34, if letter read, until scene The hall of light
 		SHAUNA enters from south to beside you
 		SHAUNA "Found you! It is dark in here. Good dark, not bad dark."
+		you face SHAUNA
 		SHAUNA "I will go behind and you go in front." "If one of yours gets hurt, turn round. I have a whole bag for that."
 		give Paralyze Heal "This is for the PIKACHU. They tingle."
 		SHAUNA walks to @shauna-waits
@@ -48,7 +49,12 @@ place Santalune Forest   kind route, ground LAYOUT_KALOS_SANTALUNE_FOREST
 		"There you are."
 	scene All five   once, step on @6,6..@11,6, @13,6..@14,6, if scene A twig cracks and scene Running feet
 		TIERNO !
-		TIERNO "Here comes the CHAMPION! And he has leaves in his hair!"
+		TIERNO "Here comes the CHAMPION! And half the wood came along, in leaves!"
+		you walk to @friends-meet
+		TIERNO walks to @friends-meet+1,0
+		TIERNO faces left
+		TREVOR walks to @friends-meet+2,1
+		TREVOR faces left
 		SHAUNA enters from south to beside you
 		SHAUNA "I kept up! Mostly. I stopped to look at the light."
 		TREVOR "I wrote down eleven kinds." "The... the twelfth bit my pencil."
