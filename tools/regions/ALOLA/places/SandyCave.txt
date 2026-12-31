@@ -1,0 +1,3 @@
+place Sandy Cave   kind cave, ground LAYOUT_ALOLA_SANDY_CAVE
+	door @north-mouth -> Big Wave Beach@sandy-cave-door
+

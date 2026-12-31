@@ -1,0 +1,14 @@
+place Route 8 West   kind route, ground LAYOUT_ALOLA_ROUTE8_WEST, section Route 8
+	east -> Route 8, offset 0
+	south -> Route 5 North, offset 0
+	door @pokemon-center-door -> room Pokémon Center
+	door @motel-room1-door -> room Motel Room 1
+	door @motel-room2-door -> room Motel Room 2
+	door @motel-room3-door -> room Motel Room 3
+	door @motel-room4-door -> room Motel Room 4
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room Motel Room 1   ground LAYOUT_ALOLA_ROUTE8_WEST_MOTEL_ROOM1
+	room Motel Room 2   ground LAYOUT_ALOLA_ROUTE8_WEST_MOTEL_ROOM2
+	room Motel Room 3   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+	room Motel Room 4   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM

@@ -1,0 +1,4 @@
+place Mount Lanakila Mountainside   kind route, ground LAYOUT_ALOLA_MOUNT_LANAKILA_MOUNTAINSIDE, section Mount Lanakila
+	south -> Mount Lanakila, offset 10
+	door @cave-mouth -> Mount Lanakila Cave@lower-mouth
+

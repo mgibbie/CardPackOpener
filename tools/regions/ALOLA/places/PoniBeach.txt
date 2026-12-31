@@ -1,0 +1,5 @@
+place Poni Beach   kind sea, ground LAYOUT_ALOLA_PONI_BEACH
+	east -> Poni Wilds, offset -4
+	door @surf-hut-door -> room Surf Hut
+
+	room Surf Hut   ground LAYOUT_ALOLA_PONI_BEACH_SURF_HUT

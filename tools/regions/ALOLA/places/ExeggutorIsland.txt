@@ -1,0 +1,5 @@
+place Exeggutor Island   kind sea, ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND
+	north -> Exeggutor Island Top, offset 4
+	door @rain-cave-door -> room Rain Cave
+
+	room Rain Cave   ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND_RAIN_CAVE

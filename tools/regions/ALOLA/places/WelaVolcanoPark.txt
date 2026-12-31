@@ -1,0 +1,9 @@
+place Wela Volcano Park   kind route, ground LAYOUT_ALOLA_WELA_VOLCANO_PARK
+	east -> Route 7, offset 8
+	stairs @cave-mouth <-> Cave@lower-mouth
+
+	room Cave   ground LAYOUT_ALOLA_WELA_VOLCANO_PARK_CAVE
+		door @upper-mouth -> room Upper Slope@cave-mouth
+	room Upper Slope   ground LAYOUT_ALOLA_WELA_VOLCANO_PARK_UPPER_SLOPE
+	room Totem's Den   ground LAYOUT_ALOLA_WELA_VOLCANO_PARK_TOTEMS_DEN
+	stairs Upper Slope@crater-gate <-> Totem's Den@gate

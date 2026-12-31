@@ -1,0 +1,33 @@
+place Aether Paradise   kind building
+	floor Front Dock   ground LAYOUT_ALOLA_AETHER_PARADISE_FRONT_DOCK
+	floor Works Quay   ground LAYOUT_ALOLA_AETHER_PARADISE_WORKS_QUAY
+	floor 1F   ground LAYOUT_ALOLA_AETHER_PARADISE_1F
+	floor Conservation Area   ground LAYOUT_ALOLA_AETHER_PARADISE_CONSERVATION_AREA
+	floor B2F   ground LAYOUT_ALOLA_AETHER_PARADISE_B2F
+	floor B2F Lab A   ground LAYOUT_ALOLA_AETHER_PARADISE_B2F_LAB_A
+	floor B2F Lab B   ground LAYOUT_ALOLA_AETHER_PARADISE_B2F_LAB_B
+	floor Court   ground LAYOUT_ALOLA_AETHER_PARADISE_COURT
+	floor Rear Lawns   ground LAYOUT_ALOLA_AETHER_PARADISE_REAR_LAWNS
+	floor Mansion   ground LAYOUT_ALOLA_AETHER_PARADISE_MANSION
+	floor Mansion Lusamine's Room   ground LAYOUT_ALOLA_AETHER_PARADISE_MANSION_LUSAMINES_ROOM
+	floor Mansion Preservation Room   ground LAYOUT_ALOLA_AETHER_PARADISE_MANSION_PRESERVATION_ROOM
+	on Front Dock:
+		door @front-lift -> floor 1F@front-lift
+		door @shutter -> floor Works Quay@shutter
+	on Works Quay:
+		door @goods-lift -> floor B2F@goods-lift
+	on 1F:
+		door @upper-lift -> floor Conservation Area@lift
+		door @lower-lift -> floor B2F@front-lift
+		door @north-door -> floor Court@south-gate
+		door @south-west-door -> floor Rear Lawns@west-door
+		door @south-east-door -> floor Rear Lawns@east-door
+	on B2F:
+		door @lab-a-door -> floor B2F Lab A
+		door @lab-b-door -> floor B2F Lab B
+	on Court:
+		door @mansion-door -> floor Mansion
+	on Mansion:
+		door @lusamines-room-door -> floor Mansion Lusamine's Room
+	on Mansion Lusamine's Room:
+		door @warp -> floor Mansion Preservation Room@warp

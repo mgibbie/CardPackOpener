@@ -1,0 +1,4 @@
+place Route 5 North   kind route, ground LAYOUT_ALOLA_ROUTE5_NORTH, section Route 5
+	north -> Route 8 West, offset 0
+	door @jungle-gate -> Lush Jungle South@south-gate, open ground
+

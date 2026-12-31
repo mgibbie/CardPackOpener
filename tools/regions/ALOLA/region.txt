@@ -1,0 +1,134 @@
+region ALOLA after SINNOH
+	arrive Hau'oli Marina@ss-anne, captain @ss-anne+1,0
+	badges MELEMELE STAMP, AKALA STAMP, ULA'ULA STAMP, PONI STAMP
+	music town sinnoh_MUS_DPP_SANDGEM ; city sinnoh_MUS_DPP_HEARTHOME ; route sinnoh_MUS_DPP_ROUTE201
+	music sea emerald_MUS_ROUTE122 ; cave firered_MUS_MT_MOON ; underwater emerald_MUS_UNDERWATER
+	music gym emerald_MUS_GYM ; building sinnoh_MUS_DPP_GALACTIC_HQ ; center sinnoh_MUS_DPP_POKECENTER ; mart emerald_MUS_POKE_MART
+	places
+		Hau'oli Outskirts
+		Route 1
+		Trainers' School
+		Iki Town
+		Mahalo Trail
+		Plank Bridge
+		Hau'oli City Shopping District
+		Hau'oli City Beachfront
+		Hau'oli Marina
+		Route 2
+		Hau'oli Cemetery
+		Berry Fields
+		Verdant Cavern
+		Route 3
+		Route 3 Slope
+		Melemele Meadow
+		Seaward Cave
+		Kala'e Bay
+		Big Wave Beach
+		Sandy Cave
+		Ten Carat Hill
+		Melemele Sea
+		Melemele Sea South
+		Melemele Sea East
+		Ruins of Conflict
+		Heahea City
+		Heahea City East
+		Heahea City Hotel Grounds
+		Heahea Beach
+		Route 4
+		Pikachu Valley
+		Paniola Town
+		Paniola Town East Yard
+		Paniola Ranch
+		Route 5
+		Route 5 North
+		Brooklet Hill
+		Brooklet Hill Middle Pond
+		Brooklet Hill Low Pond
+		Brooklet Hill Totem's Den
+		Route 6
+		Royal Avenue
+		Route 7
+		Wela Volcano Park
+		Dividing Peak Tunnel
+		Route 8
+		Route 8 West
+		Lush Jungle South
+		Lush Jungle North
+		Lush Jungle West
+		Lush Jungle East
+		Lush Jungle
+		Diglett's Tunnel
+		Route 9
+		Konikoni City
+		Konikoni City Lighthouse Point
+		Memorial Hill
+		Akala Outskirts
+		Ruins of Life
+		Hano Grand Resort
+		Hano Beach
+		Aether Paradise
+		Malie City
+		Malie City Pier
+		Malie Garden
+		Outer Cape
+		Route 10
+		Mount Hokulani
+		Mount Hokulani Top
+		Hokulani Observatory
+		Route 11
+		Route 12
+		Blush Mountain
+		Secluded Shore
+		Ula'ula Beach
+		Route 13
+		Haina Desert
+		Ruins of Abundance
+		Tapu Village
+		Route 14
+		Thrifty Megamart
+		Route 15
+		Aether House
+		Route 16
+		Ula'ula Meadow
+		Lake of The Moone
+		Route 17
+		Po Town
+		Shady House
+		Mount Lanakila
+		Mount Lanakila Mountainside
+		Mount Lanakila Outer Ledge
+		Mount Lanakila High Mountainside
+		Mount Lanakila Plaza
+		Pokémon League
+		Seafolk Village
+		Poni Wilds
+		Poni Beach
+		Ancient Poni Path
+		Poni Breaker Coast
+		Ruins of Hope
+		Exeggutor Island
+		Exeggutor Island Top
+		Vast Poni Canyon
+		Vast Poni Canyon Trial Corridor
+		Vast Poni Canyon Trial Bowl
+		Altar of The Sunne
+		Poni Grove
+		Poni Plains
+		Plains Grotto
+		Poni Meadow
+		Resolution Cave
+		Poni Coast
+		Poni Gauntlet
+		Battle Tree
+		Ultra Megalopolis
+		Megalo Tower
+		Ultra Deep Sea
+		Ultra Jungle
+		Ultra Desert
+		Ultra Plant
+		Ultra Forest
+		Ultra Crater
+		Ultra Ruin
+		Ultra Space
+		Mirrored Altar
+		Rocket's Castle

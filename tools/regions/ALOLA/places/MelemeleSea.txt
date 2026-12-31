@@ -1,0 +1,5 @@
+place Melemele Sea   kind sea, ground LAYOUT_ALOLA_MELEMELE_SEA
+	north -> Hau'oli City Beachfront, offset -32
+	east -> Melemele Sea South, offset 32
+	door @undersea-door -> Ten Carat Hill Undersea Cave@mouth
+

@@ -1,0 +1,8 @@
+place Big Wave Beach   kind sea, ground LAYOUT_ALOLA_BIG_WAVE_BEACH
+	north -> Hau'oli Marina, offset 4
+	door @surf-shop-door -> room Surf Shop
+	door @tutors-hut-door -> room Tutor's Hut
+	door @sandy-cave-door -> Sandy Cave@north-mouth
+
+	room Surf Shop   ground LAYOUT_ALOLA_ROOM_SURF_HUT
+	room Tutor's Hut   ground LAYOUT_ALOLA_BIG_WAVE_BEACH_TUTORS_HUT

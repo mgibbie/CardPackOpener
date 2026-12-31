@@ -1,0 +1,5 @@
+place Route 7   kind route, ground LAYOUT_ALOLA_ROUTE7
+	south -> Royal Avenue, offset -42
+	west -> Wela Volcano Park, offset -8
+	door @tunnel-door -> Dividing Peak Tunnel@south-mouth, open ground
+

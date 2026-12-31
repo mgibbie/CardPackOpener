@@ -1,0 +1,4 @@
+place Melemele Meadow   kind route, ground LAYOUT_ALOLA_MELEMELE_MEADOW
+	door @east-door -> Route 3@meadow-cave
+	door @south-west-hole -> Seaward Cave@north-hole
+

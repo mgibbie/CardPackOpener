@@ -1,0 +1,4 @@
+place Poni Gauntlet   kind route, ground LAYOUT_ALOLA_PONI_GAUNTLET
+	south -> Poni Coast, offset -8
+	north -> Battle Tree, offset -2
+

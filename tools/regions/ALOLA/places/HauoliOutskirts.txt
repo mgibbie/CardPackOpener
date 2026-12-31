@@ -1,0 +1,16 @@
+place Hau'oli Outskirts   kind town, ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS
+	north -> Route 1, offset -14
+	south -> Melemele Sea South, offset 0
+	door @lodgings-door -> room Lodgings
+	door @kukuis-lab-door -> room Kukui's Lab
+
+	room Lodgings   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_LODGINGS
+		door @bedroom-door -> room Lodgings Bedroom
+		door @garage-door -> room Lodgings Garage
+	room Lodgings Bedroom   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_LODGINGS_BEDROOM
+	room Lodgings Garage   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_LODGINGS_GARAGE
+	room Kukui's Lab   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_KUKUIS_LAB
+		door @loft-door -> room Kukui's Lab Loft
+		door @basement-door -> room Kukui's Lab Basement
+	room Kukui's Lab Loft   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_KUKUIS_LAB_LOFT
+	room Kukui's Lab Basement   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_KUKUIS_LAB_BASEMENT

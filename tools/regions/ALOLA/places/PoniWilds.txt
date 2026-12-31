@@ -1,0 +1,5 @@
+place Poni Wilds   kind route, ground LAYOUT_ALOLA_PONI_WILDS
+	south -> Seafolk Village, offset 0
+	west -> Poni Beach, offset 4
+	east -> Ancient Poni Path, offset 2
+

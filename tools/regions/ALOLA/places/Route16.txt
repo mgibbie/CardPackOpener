@@ -1,0 +1,9 @@
+place Route 16   kind route, ground LAYOUT_ALOLA_ROUTE16
+	south -> Route 15, offset 8
+	east -> Aether House, offset 18
+	north -> Ula'ula Meadow, offset -6
+	door @pokemon-center-door -> room Pokémon Center
+	door @aether-trailer-door -> room Aether Trailer
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room Aether Trailer   ground LAYOUT_ALOLA_ROOM_TRAILER

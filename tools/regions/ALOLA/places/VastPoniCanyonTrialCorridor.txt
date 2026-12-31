@@ -1,0 +1,4 @@
+place Vast Poni Canyon Trial Corridor   kind route, ground LAYOUT_ALOLA_VAST_PONI_CANYON_TRIAL_CORRIDOR, section Vast Poni Canyon
+	north -> Vast Poni Canyon Trial Bowl, offset -4
+	door @bridge -> Vast Poni Canyon Under the Tree@bridge, open ground
+

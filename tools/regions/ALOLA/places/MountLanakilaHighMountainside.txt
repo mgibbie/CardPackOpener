@@ -1,0 +1,4 @@
+place Mount Lanakila High Mountainside   kind route, ground LAYOUT_ALOLA_MOUNT_LANAKILA_HIGH_MOUNTAINSIDE, section Mount Lanakila
+	east -> Mount Lanakila Outer Ledge, offset 10
+	north -> Mount Lanakila Plaza, offset 0
+

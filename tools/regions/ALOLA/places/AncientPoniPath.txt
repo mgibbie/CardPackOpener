@@ -1,0 +1,8 @@
+place Ancient Poni Path   kind route, ground LAYOUT_ALOLA_ANCIENT_PONI_PATH
+	west -> Poni Wilds, offset -2
+	east -> Poni Breaker Coast, offset 16
+	north -> Vast Poni Canyon, offset 8
+	north-2 -> Poni Grove, offset 44
+	door @hapus-house-door -> room Hapu's House
+
+	room Hapu's House   ground LAYOUT_ALOLA_ANCIENT_PONI_PATH_HAPUS_HOUSE

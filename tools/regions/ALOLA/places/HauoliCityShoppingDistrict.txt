@@ -1,0 +1,27 @@
+place Hau'oli City Shopping District   kind city, ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT, section Hau'oli City
+	east -> Hau'oli City Beachfront, offset 4
+	south -> Hau'oli Marina, offset 10
+	north -> Route 2, offset 14
+	door @pokemon-center-door -> room Pokémon Center
+	door @tourist-bureau-door -> room Tourist Bureau
+	door @apparel-shop-door -> room Apparel Shop
+	door @salon-door -> room Salon
+	door @malasada-shop-door -> room Malasada Shop
+	door @mall-door -> room Mall
+	door @city-hall-door -> room City Hall
+	door @ilimas-house-door -> room Ilima's House
+	door @police-station-door -> room Police Station
+	door @photo-club-door -> room Photo Club
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room Tourist Bureau   ground LAYOUT_ALOLA_ROOM_BUREAU
+	room Apparel Shop   ground LAYOUT_ALOLA_ROOM_APPAREL
+	room Salon   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_SALON
+	room Malasada Shop   ground LAYOUT_ALOLA_ROOM_MALASADA
+	room Mall   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_MALL
+		door @battle-buffet-door -> room Mall Battle Buffet
+	room Mall Battle Buffet   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_MALL_BATTLE_BUFFET
+	room City Hall   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_CITY_HALL
+	room Ilima's House   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_ILIMAS_HOUSE
+	room Police Station   ground LAYOUT_ALOLA_ROOM_POLICE
+	room Photo Club   ground LAYOUT_ALOLA_HAUOLI_CITY_SHOPPING_DISTRICT_PHOTO_CLUB

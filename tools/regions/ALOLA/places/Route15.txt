@@ -1,0 +1,5 @@
+place Route 15   kind route, ground LAYOUT_ALOLA_ROUTE15
+	east -> Tapu Village, offset 14
+	north -> Aether House, offset 32
+	north-2 -> Route 16, offset -8
+

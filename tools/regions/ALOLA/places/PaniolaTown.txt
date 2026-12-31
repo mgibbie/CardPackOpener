@@ -1,0 +1,12 @@
+place Paniola Town   kind town, ground LAYOUT_ALOLA_PANIOLA_TOWN
+	south -> Route 4, offset -8
+	north -> Paniola Ranch, offset 0
+	door @pokemon-center-door -> room Pokémon Center
+	door @tavern-door -> room Tavern
+	door @kiawes-farmhouse-door -> room Kiawe's Farmhouse
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room Tavern   ground LAYOUT_ALOLA_PANIOLA_TOWN_TAVERN
+	room Kiawe's Farmhouse   ground LAYOUT_ALOLA_ROOM_FARMHOUSE
+		door @stairs -> room Kiawe's Farmhouse 2F@stairs
+	room Kiawe's Farmhouse 2F   ground LAYOUT_ALOLA_ROOM_UPSTAIRS

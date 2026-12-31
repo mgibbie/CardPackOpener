@@ -1,0 +1,4 @@
+place Dividing Peak Tunnel   kind cave, ground LAYOUT_ALOLA_DIVIDING_PEAK_TUNNEL
+	door @south-mouth -> Route 7@tunnel-door, open ground
+	door @north-mouth -> Route 8@tunnel-door
+

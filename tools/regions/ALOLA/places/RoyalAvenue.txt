@@ -1,0 +1,16 @@
+place Royal Avenue   kind town, ground LAYOUT_ALOLA_ROYAL_AVENUE
+	west -> Route 6, offset -14
+	north -> Route 7, offset 42
+	door @pokemon-center-door -> room Pokémon Center
+	door @battle-royal-dome-door -> room Battle Royal Dome
+	door @thrifty-megamart-door -> room Thrifty Megamart
+	door @malasada-shop-door -> room Malasada Shop
+	door @fan-club-door -> room Fan Club
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room Battle Royal Dome   ground LAYOUT_ALOLA_ROYAL_AVENUE_BATTLE_ROYAL_DOME
+		door @ring-door -> room Battle Royal Dome Ring
+	room Battle Royal Dome Ring   ground LAYOUT_ALOLA_ROYAL_AVENUE_BATTLE_ROYAL_DOME_RING
+	room Thrifty Megamart   ground LAYOUT_ALOLA_ROYAL_AVENUE_THRIFTY_MEGAMART
+	room Malasada Shop   ground LAYOUT_ALOLA_ROOM_MALASADA
+	room Fan Club   ground LAYOUT_ALOLA_ROYAL_AVENUE_FAN_CLUB

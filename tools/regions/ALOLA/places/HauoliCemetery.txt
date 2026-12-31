@@ -1,0 +1,3 @@
+place Hau'oli Cemetery   kind route, ground LAYOUT_ALOLA_HAUOLI_CEMETERY
+	west -> Route 2, offset -46
+

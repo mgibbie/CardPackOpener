@@ -1,0 +1,6 @@
+place Route 17   kind route, ground LAYOUT_ALOLA_ROUTE17
+	south -> Ula'ula Meadow, offset 4
+	north -> Po Town, offset 0
+	door @police-box-door -> room Police Box
+
+	room Police Box   ground LAYOUT_ALOLA_ROUTE17_POLICE_BOX

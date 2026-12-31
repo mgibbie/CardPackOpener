@@ -1,0 +1,15 @@
+place Heahea City East   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY_EAST, section Heahea City
+	west -> Heahea City, offset 0
+	north -> Route 6, offset 34
+	east -> Hano Grand Resort, offset 2
+	door @dimensional-research-lab-door -> room Dimensional Research Lab
+	door @office-block-door -> room Office Block
+
+	room Dimensional Research Lab   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_DIMENSIONAL_RESEARCH_LAB
+		door @lift -> room Dimensional Research Lab 3F@lift
+	room Dimensional Research Lab 3F   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_DIMENSIONAL_RESEARCH_LAB_3F
+	room Office Block   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_OFFICE_BLOCK
+		door @stairs -> room Office Block 2F@stairs-down
+	room Office Block 2F   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_OFFICE_BLOCK_2F
+		door @stairs-up -> room Office Block 3F@stairs
+	room Office Block 3F   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_OFFICE_BLOCK_3F

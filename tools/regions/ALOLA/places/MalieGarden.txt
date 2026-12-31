@@ -1,0 +1,7 @@
+place Malie Garden   kind route, ground LAYOUT_ALOLA_MALIE_GARDEN
+	south -> Malie City, offset -22
+	door @tea-house-door -> room Tea House
+	door @tower-door -> room Tower
+
+	room Tea House   ground LAYOUT_ALOLA_MALIE_GARDEN_TEA_HOUSE
+	room Tower   ground LAYOUT_ALOLA_MALIE_GARDEN_TOWER

@@ -1,0 +1,18 @@
+place Haina Desert   kind route, ground LAYOUT_ALOLA_HAINA_DESERT
+	door @south -> Route 13@desert-gate, open ground
+	stairs @north <-> Second@south
+	stairs @east <-> @west
+
+	room Second   ground LAYOUT_ALOLA_HAINA_DESERT_SECOND
+	room Third   ground LAYOUT_ALOLA_HAINA_DESERT_THIRD
+	room Fourth   ground LAYOUT_ALOLA_HAINA_DESERT_FOURTH
+		door @north -> Ruins of Abundance@mat
+	room West Hollow   ground LAYOUT_ALOLA_HAINA_DESERT_WEST_HOLLOW
+	room South Hollow   ground LAYOUT_ALOLA_HAINA_DESERT_SOUTH_HOLLOW
+	room East Hollow   ground LAYOUT_ALOLA_HAINA_DESERT_EAST_HOLLOW
+	stairs Second@east <-> Third@west
+	stairs Second@north <-> Second@west
+	stairs Third@north <-> Fourth@south
+	stairs Third@south <-> South Hollow@north
+	stairs Fourth@east <-> East Hollow@west
+	stairs Fourth@west <-> West Hollow@east

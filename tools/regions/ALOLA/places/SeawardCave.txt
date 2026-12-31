@@ -1,0 +1,4 @@
+place Seaward Cave   kind cave, ground LAYOUT_ALOLA_SEAWARD_CAVE
+	door @north-hole -> Melemele Meadow@south-west-hole
+	door @east-mouth -> Kala'e Bay@cave-mouth
+

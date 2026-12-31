@@ -1,0 +1,4 @@
+place Route 14   kind route, ground LAYOUT_ALOLA_ROUTE14
+	north -> Tapu Village, offset 4
+	door @megamart-door -> Thrifty Megamart@mat
+

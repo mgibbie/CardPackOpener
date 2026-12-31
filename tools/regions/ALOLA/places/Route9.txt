@@ -1,0 +1,7 @@
+place Route 9   kind route, ground LAYOUT_ALOLA_ROUTE9
+	west -> Konikoni City, offset -28
+	east -> Memorial Hill, offset -8
+	door @tunnel-door -> Diglett's Tunnel Lower Loop@south-mouth
+	door @police-station-door -> room Police Station
+
+	room Police Station   ground LAYOUT_ALOLA_ROOM_POLICE

@@ -1,0 +1,5 @@
+place Lush Jungle   kind cave
+	floor Cave   ground LAYOUT_ALOLA_LUSH_JUNGLE_CAVE
+	on Cave:
+		door @west-mouth -> Lush Jungle East@cave-mouth
+		door @east-mouth -> Route 8@jungle-ledge

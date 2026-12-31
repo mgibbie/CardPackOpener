@@ -1,0 +1,5 @@
+place Verdant Cavern   kind cave, ground LAYOUT_ALOLA_VERDANT_CAVERN
+	door @east-mouth -> Route 2@verdant-cavern-door
+	door @totems-den-door -> room Totem's Den
+
+	room Totem's Den   ground LAYOUT_ALOLA_VERDANT_CAVERN_TOTEMS_DEN

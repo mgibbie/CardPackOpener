@@ -1,0 +1,5 @@
+place Melemele Sea South   kind sea, ground LAYOUT_ALOLA_MELEMELE_SEA_SOUTH, section Melemele Sea
+	north -> Hau'oli Outskirts, offset 0
+	west -> Melemele Sea, offset -32
+	north-2 -> Melemele Sea East, offset 48
+

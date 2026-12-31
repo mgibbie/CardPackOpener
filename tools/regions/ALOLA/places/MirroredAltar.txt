@@ -1,0 +1,2 @@
+place Mirrored Altar   kind route, ground LAYOUT_ALOLA_MIRRORED_ALTAR, section Altar
+

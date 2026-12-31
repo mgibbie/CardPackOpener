@@ -1,0 +1,4 @@
+place Mount Hokulani   kind route, ground LAYOUT_ALOLA_MOUNT_HOKULANI
+	south -> Route 10, offset 0
+	north -> Mount Hokulani Top, offset 6
+

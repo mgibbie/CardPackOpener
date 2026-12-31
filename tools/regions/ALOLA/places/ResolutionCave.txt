@@ -1,0 +1,7 @@
+place Resolution Cave   kind cave, ground LAYOUT_ALOLA_RESOLUTION_CAVE
+	door @east-mouth -> Poni Meadow@resolution-cave-door
+	door @stairs -> room B1F@stairs
+
+	room B1F   ground LAYOUT_ALOLA_RESOLUTION_CAVE_B1F
+		door @ramp -> room Den@ramp
+	room Den   ground LAYOUT_ALOLA_RESOLUTION_CAVE_DEN

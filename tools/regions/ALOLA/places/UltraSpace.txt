@@ -1,0 +1,5 @@
+place Ultra Space   kind building, section The four Wilds
+	floor Water Wilds   ground LAYOUT_ALOLA_ULTRA_SPACE_WATER_WILDS
+	floor Cliff Wilds   ground LAYOUT_ALOLA_ULTRA_SPACE_CLIFF_WILDS
+	floor Forest Wilds   ground LAYOUT_ALOLA_ULTRA_SPACE_FOREST_WILDS
+	floor Cave Wilds   ground LAYOUT_ALOLA_ULTRA_SPACE_CAVE_WILDS

@@ -1,0 +1,20 @@
+place Vast Poni Canyon   kind route, ground LAYOUT_ALOLA_VAST_PONI_CANYON
+	south -> Ancient Poni Path, offset -8
+	door @cave-mouth -> room First Cave@south-mouth
+
+	room First Cave   ground LAYOUT_ALOLA_VAST_PONI_CANYON_FIRST_CAVE
+		door @north-mouth -> room Shelves@first-shelf
+	room Shelves   ground LAYOUT_ALOLA_VAST_PONI_CANYON_SHELVES
+		door @second-shelf -> room 2F@south-mouth
+		door @third-shelf -> room 2F@north-mouth
+		door @third-shelf-cave -> room 2F Deep@south-mouth
+		door @fourth-shelf -> room 3F@south-mouth
+		door @roots -> room Under the Tree@roots
+	room 2F   ground LAYOUT_ALOLA_VAST_PONI_CANYON_2F
+	room 2F Deep   ground LAYOUT_ALOLA_VAST_PONI_CANYON_2F_DEEP
+		door @stairs -> room 3F@stairs
+	room 3F   ground LAYOUT_ALOLA_VAST_PONI_CANYON_3F
+	room Under the Tree   ground LAYOUT_ALOLA_VAST_PONI_CANYON_UNDER_THE_TREE
+		door @lake-hole -> room Lake@stairs
+		door @bridge -> Vast Poni Canyon Trial Corridor@bridge, open ground
+	room Lake   ground LAYOUT_ALOLA_VAST_PONI_CANYON_LAKE

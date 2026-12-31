@@ -1,0 +1,3 @@
+place Megalo Tower   kind building, ground LAYOUT_ALOLA_MEGALO_TOWER
+	door @mat -> Ultra Megalopolis@tower-door
+

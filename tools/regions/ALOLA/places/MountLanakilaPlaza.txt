@@ -1,0 +1,6 @@
+place Mount Lanakila Plaza   kind town, ground LAYOUT_ALOLA_MOUNT_LANAKILA_PLAZA, section Pokemon League
+	south -> Mount Lanakila High Mountainside, offset 0
+	door @pokemon-center-door -> room Pokémon Center
+	door @league-door -> Pokémon League@mat
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER

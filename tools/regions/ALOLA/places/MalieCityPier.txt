@@ -1,0 +1,5 @@
+place Malie City Pier   kind city, ground LAYOUT_ALOLA_MALIE_CITY_PIER, section Malie City
+	west -> Malie City, offset -10
+	door @ferry-terminal-door -> room Ferry Terminal
+
+	room Ferry Terminal   ground LAYOUT_ALOLA_ROOM_FERRY_HALL

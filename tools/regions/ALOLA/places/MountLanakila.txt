@@ -1,0 +1,13 @@
+place Mount Lanakila   kind route, ground LAYOUT_ALOLA_MOUNT_LANAKILA
+	north -> Mount Lanakila Mountainside, offset -10
+	door @lift -> Tapu Village@lanakila-lift
+
+	room Cave   ground LAYOUT_ALOLA_MOUNT_LANAKILA_CAVE
+		door @lower-mouth -> Mount Lanakila Mountainside@cave-mouth
+		door @west-hole -> room West Cave@east-hole
+		door @upper-mouth -> room Mid Point@cave-mouth
+	room West Cave   ground LAYOUT_ALOLA_MOUNT_LANAKILA_WEST_CAVE
+	room Mid Point   ground LAYOUT_ALOLA_MOUNT_LANAKILA_MID_POINT
+	room Crater   ground LAYOUT_ALOLA_MOUNT_LANAKILA_CRATER
+		door @summit-path -> Mount Lanakila Outer Ledge@crater-path
+	stairs Mid Point@crater-path <-> Crater@way-in

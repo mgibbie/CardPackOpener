@@ -1,0 +1,4 @@
+place Melemele Sea East   kind sea, ground LAYOUT_ALOLA_MELEMELE_SEA_EAST, section Melemele Sea
+	south -> Melemele Sea South, offset -48
+	north -> Kala'e Bay, offset 0
+

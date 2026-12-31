@@ -1,0 +1,5 @@
+place Route 3   kind route, ground LAYOUT_ALOLA_ROUTE3
+	west -> Route 2, offset 8
+	east -> Route 3 Slope, offset 6
+	door @meadow-cave -> Melemele Meadow@east-door
+

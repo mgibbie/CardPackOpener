@@ -1,0 +1,5 @@
+place Blush Mountain   kind route, ground LAYOUT_ALOLA_BLUSH_MOUNTAIN
+	east -> Route 12, offset -22
+	door @power-station-door -> room Power Station
+
+	room Power Station   ground LAYOUT_ALOLA_BLUSH_MOUNTAIN_POWER_STATION

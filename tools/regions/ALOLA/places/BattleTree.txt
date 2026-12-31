@@ -1,0 +1,7 @@
+place Battle Tree   kind town, ground LAYOUT_ALOLA_BATTLE_TREE
+	south -> Poni Gauntlet, offset 2
+	door @hall-door -> room Hall
+
+	room Hall   ground LAYOUT_ALOLA_BATTLE_TREE_HALL
+		door @deck-door -> room Hall Deck
+	room Hall Deck   ground LAYOUT_ALOLA_BATTLE_TREE_HALL_DECK

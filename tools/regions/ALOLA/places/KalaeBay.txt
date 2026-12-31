@@ -1,0 +1,4 @@
+place Kala'e Bay   kind sea, ground LAYOUT_ALOLA_KALAE_BAY
+	south -> Melemele Sea East, offset 0
+	door @cave-mouth -> Seaward Cave@east-mouth
+

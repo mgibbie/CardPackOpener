@@ -1,0 +1,2 @@
+place Ultra Ruin   kind route, ground LAYOUT_ALOLA_ULTRA_RUIN
+

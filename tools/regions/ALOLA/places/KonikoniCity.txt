@@ -1,0 +1,22 @@
+place Konikoni City   kind city, ground LAYOUT_ALOLA_KONIKONI_CITY
+	east -> Route 9, offset 28
+	north -> Konikoni City Lighthouse Point, offset 6
+	door @pokemon-center-door -> room Pokémon Center
+	door @olivias-shop-door -> room Olivia's Shop
+	door @restaurant-door -> room Restaurant
+	door @lanas-house-door -> room Lana's House
+	door @machine-shop-door -> room Machine Shop
+	door @salon-door -> room Salon
+	door @photo-club-door -> room Photo Club
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room Olivia's Shop   ground LAYOUT_ALOLA_KONIKONI_CITY_OLIVIAS_SHOP
+		door @11,1 -> room Olivia's Shop 2F
+	room Olivia's Shop 2F   ground LAYOUT_ALOLA_KONIKONI_CITY_OLIVIAS_SHOP_2F
+	room Restaurant   ground LAYOUT_ALOLA_KONIKONI_CITY_RESTAURANT
+		door @14,1 -> room Restaurant 2F
+	room Restaurant 2F   ground LAYOUT_ALOLA_KONIKONI_CITY_RESTAURANT_2F
+	room Lana's House   ground LAYOUT_ALOLA_KONIKONI_CITY_LANAS_HOUSE
+	room Machine Shop   ground LAYOUT_ALOLA_KONIKONI_CITY_MACHINE_SHOP
+	room Salon   ground LAYOUT_ALOLA_KONIKONI_CITY_SALON
+	room Photo Club   ground LAYOUT_ALOLA_KONIKONI_CITY_PHOTO_CLUB

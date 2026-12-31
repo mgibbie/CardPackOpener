@@ -1,0 +1,4 @@
+place Brooklet Hill   kind route, ground LAYOUT_ALOLA_BROOKLET_HILL
+	south -> Brooklet Hill Middle Pond, offset -14
+	door @east-mouth -> Route 5@brooklet-hill-door
+

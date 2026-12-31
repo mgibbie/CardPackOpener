@@ -1,0 +1,9 @@
+place Lake of The Moone   kind sea, ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE, section The lake of the Sunne or Moone
+	west -> Ula'ula Meadow, offset 10
+	door @temple-door -> room Temple
+
+	room Temple   ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE_TEMPLE
+	room Temple Upper Room   ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE_TEMPLE_UPPER_ROOM
+	room Pedestal   ground LAYOUT_ALOLA_LAKE_OF_THE_MOONE_PEDESTAL
+	stairs Temple@upper-room-door <-> Temple Upper Room@mat
+	stairs Temple Upper Room@pedestal-door <-> Pedestal@way-in

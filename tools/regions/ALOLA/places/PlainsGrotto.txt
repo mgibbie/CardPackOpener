@@ -1,0 +1,3 @@
+place Plains Grotto   kind cave, ground LAYOUT_ALOLA_PLAINS_GROTTO, section Resolution Cave
+	door @mouth -> Poni Plains@grotto-door
+

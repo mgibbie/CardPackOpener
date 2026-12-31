@@ -1,0 +1,4 @@
+place Poni Grove   kind route, ground LAYOUT_ALOLA_PONI_GROVE
+	south -> Ancient Poni Path, offset -44
+	north -> Poni Plains, offset 2
+

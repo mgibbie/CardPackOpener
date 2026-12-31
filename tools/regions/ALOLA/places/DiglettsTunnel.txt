@@ -1,0 +1,7 @@
+place Diglett's Tunnel   kind cave, ground LAYOUT_ALOLA_DIGLETTS_TUNNEL
+	door @north-mouth -> Heahea City@digletts-tunnel-door
+	door @stairs -> room Lower Loop@stairs
+
+	room Lower Loop   ground LAYOUT_ALOLA_DIGLETTS_TUNNEL_LOWER_LOOP
+		door @south-mouth -> Route 9@tunnel-door
+		door @west-hole -> Konikoni City Lighthouse Point@tunnel-hole

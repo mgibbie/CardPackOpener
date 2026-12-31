@@ -1,0 +1,18 @@
+place Trainers' School   kind town, ground LAYOUT_ALOLA_TRAINERS_SCHOOL
+	west -> Hau'oli City Beachfront, offset 6
+	east -> Route 1, offset -6
+	door @18,11 -> room 1F
+
+	room 1F   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_1F
+		door @nurses-room-door -> room 1F Nurse's Room
+		door @classroom-door -> room 1F Classroom
+		door @stairs -> room 2F@stairs
+	room 1F Nurse's Room   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_1F_NURSES_ROOM
+	room 1F Classroom   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_1F_CLASSROOM
+	room 2F   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_2F
+		door @west-classroom-door -> room 2F West Classroom
+		door @east-classroom-door -> room 2F East Classroom
+		door @staff-office-door -> room 2F Staff Office
+	room 2F West Classroom   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_2F_WEST_CLASSROOM
+	room 2F East Classroom   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_2F_EAST_CLASSROOM
+	room 2F Staff Office   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_2F_STAFF_OFFICE

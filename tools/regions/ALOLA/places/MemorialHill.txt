@@ -1,0 +1,4 @@
+place Memorial Hill   kind route, ground LAYOUT_ALOLA_MEMORIAL_HILL
+	west -> Route 9, offset 8
+	east -> Akala Outskirts, offset -14
+

@@ -1,0 +1,10 @@
+place Heahea City Hotel Grounds   kind town, ground LAYOUT_ALOLA_HEAHEA_CITY_HOTEL_GROUNDS, section Heahea City
+	south -> Heahea City, offset 0
+	west -> Heahea Beach, offset 0
+	door @tide-song-hotel-door -> room Tide Song Hotel
+
+	room Tide Song Hotel   ground LAYOUT_ALOLA_HEAHEA_CITY_HOTEL_GROUNDS_TIDE_SONG_HOTEL
+		door @lift-2f -> room Tide Song Hotel 2F@lift
+		door @lift-3f -> room Tide Song Hotel 3F@lift
+	room Tide Song Hotel 2F   ground LAYOUT_ALOLA_ROOM_GUEST_FLOOR
+	room Tide Song Hotel 3F   ground LAYOUT_ALOLA_ROOM_GUEST_FLOOR

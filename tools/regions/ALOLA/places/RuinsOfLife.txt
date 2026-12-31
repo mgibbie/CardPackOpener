@@ -1,0 +1,7 @@
+place Ruins of Life   kind route, ground LAYOUT_ALOLA_RUINS_OF_LIFE
+	south -> Akala Outskirts, offset -4
+	door @ruins-door -> room Inner
+
+	room Inner   ground LAYOUT_ALOLA_ROOM_RUIN_INNER
+	room Altar   ground LAYOUT_ALOLA_ROOM_RUIN_ALTAR
+	stairs Inner@altar-door <-> Altar@mat

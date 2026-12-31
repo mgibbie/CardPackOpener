@@ -1,0 +1,17 @@
+place Pokémon League   kind building, ground LAYOUT_ALOLA_POKEMON_LEAGUE, section Pokemon League
+	door @mat -> Mount Lanakila Plaza@league-door
+	door @hub-door -> room Hub
+
+	room Hub   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB
+		door @steel-chamber-door -> room Hub Steel Chamber
+		door @rock-chamber-door -> room Hub Rock Chamber
+		door @ghost-chamber-door -> room Hub Ghost Chamber
+		door @flying-chamber-door -> room Hub Flying Chamber
+	room Hub Steel Chamber   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_STEEL_CHAMBER
+	room Hub Rock Chamber   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_ROCK_CHAMBER
+	room Hub Ghost Chamber   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_GHOST_CHAMBER
+	room Hub Flying Chamber   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_FLYING_CHAMBER
+	room Hub Throne Room   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_THRONE_ROOM
+		door @hall-of-fame-door -> room Hub Throne Room Hall of Fame
+	room Hub Throne Room Hall of Fame   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_THRONE_ROOM_HALL_OF_FAME
+	stairs Hub@throne-disc <-> Hub Throne Room@mat

@@ -1,0 +1,58 @@
+place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
+	floor Court   ground LAYOUT_ALOLA_ROCKETS_CASTLE_COURT
+	floor Main Hall   ground LAYOUT_ALOLA_ROCKETS_CASTLE_MAIN_HALL
+	floor Left Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LEFT_WING
+	floor Left Wing Archie's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LEFT_WING_ARCHIES_ROOM
+	floor Right Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_RIGHT_WING
+	floor Right Wing Maxie's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_RIGHT_WING_MAXIES_ROOM
+	floor Upper Hall   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_HALL
+	floor Upper Right Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_RIGHT_WING
+	floor Upper Right Wing Lysandre's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_RIGHT_WING_LYSANDRES_ROOM
+	floor Upper Left Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_LEFT_WING
+	floor Upper Left Wing Cyrus's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_LEFT_WING_CYRUSS_ROOM
+	floor Lusamine's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LUSAMINES_ROOM
+	floor Lusamine's Room Mirror Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LUSAMINES_ROOM_MIRROR_ROOM
+	floor Preservation Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_PRESERVATION_ROOM
+	on Court:
+		door @castle-door -> floor Main Hall
+	on Main Hall:
+		door @left-wing-door -> floor Left Wing@way-in
+		door @right-wing-door -> floor Right Wing@way-in
+		door @stairs -> floor Upper Hall@stairs
+	on Left Wing:
+		door @archies-room-door -> floor Left Wing Archie's Room
+	stairs Left Wing@pad-1-north-west <-> Left Wing@pad-2-in
+	stairs Left Wing@pad-2-out <-> Left Wing@pad-1-south-east
+	stairs Left Wing@pad-1-south-west <-> Left Wing@pad-3-right-in
+	stairs Left Wing@pad-3-right-north-west <-> Left Wing@pad-2-closet
+	stairs Left Wing@pad-3-right-south-west <-> Left Wing@pad-3-middle-in
+	stairs Left Wing@pad-3-middle-north <-> Left Wing@pad-4-in
+	stairs Left Wing@pad-4-out <-> Left Wing@pad-3-middle-back
+	stairs Left Wing@pad-3-middle-south <-> Left Wing@pad-3-left-in
+	stairs Left Wing@pad-3-left-south-east <-> Left Wing@pad-5-in
+	stairs Left Wing@pad-5-out <-> Left Wing@pad-6-in
+	stairs Left Wing@pad-6-out <-> Left Wing@pad-7-in
+	stairs Left Wing@pad-7-out <-> Left Wing@pad-8-in
+	stairs Left Wing@pad-8-out <-> Left Wing@pad-9-in
+	stairs Left Wing@pad-9-south <-> Left Wing@pad-8-closet
+	stairs Left Wing@pad-9-north <-> Left Wing@pad-7-closet
+	stairs Left Wing@pad-9-west <-> Left Wing@pad-10-in
+	on Right Wing:
+		door @maxies-room-door -> floor Right Wing Maxie's Room
+	stairs Right Wing@pad-1-out <-> Right Wing@pad-2-in
+	stairs Right Wing@pad-2-out <-> Right Wing@pad-3-in
+	stairs Right Wing@pad-3-out <-> Right Wing@pad-4-in
+	stairs Right Wing@pad-4-out <-> Right Wing@pad-5-in
+	stairs Right Wing@pad-5-out <-> Right Wing@pad-6-in
+	on Upper Hall:
+		door @right-wing-door -> floor Upper Right Wing@way-in
+		door @left-wing-door -> floor Upper Left Wing@way-in
+		door @lusamines-room-door -> floor Lusamine's Room
+	on Upper Right Wing:
+		door @lysandres-room-door -> floor Upper Right Wing Lysandre's Room
+	on Upper Left Wing:
+		door @cyruss-room-door -> floor Upper Left Wing Cyrus's Room
+	on Lusamine's Room:
+		door @mirror-room-door -> floor Lusamine's Room Mirror Room
+	on Lusamine's Room Mirror Room:
+		door @warp -> floor Preservation Room@warp

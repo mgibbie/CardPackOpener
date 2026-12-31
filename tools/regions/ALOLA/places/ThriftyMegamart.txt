@@ -1,0 +1,5 @@
+place Thrifty Megamart   kind building, ground LAYOUT_ALOLA_THRIFTY_MEGAMART, section Thrifty Megamart ruin
+	door @mat -> Route 14@megamart-door
+	door @back-room-door -> room Back Room
+
+	room Back Room   ground LAYOUT_ALOLA_THRIFTY_MEGAMART_BACK_ROOM

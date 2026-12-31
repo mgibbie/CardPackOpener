@@ -1,0 +1,4 @@
+place Akala Outskirts   kind route, ground LAYOUT_ALOLA_AKALA_OUTSKIRTS
+	west -> Memorial Hill, offset 14
+	north -> Ruins of Life, offset 4
+

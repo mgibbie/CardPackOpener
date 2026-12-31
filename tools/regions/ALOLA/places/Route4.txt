@@ -1,0 +1,5 @@
+place Route 4   kind route, ground LAYOUT_ALOLA_ROUTE4
+	south -> Heahea City, offset -22
+	north -> Pikachu Valley, offset -18
+	north-2 -> Paniola Town, offset 8
+

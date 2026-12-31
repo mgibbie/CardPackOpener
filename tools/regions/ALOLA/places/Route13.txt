@@ -1,0 +1,13 @@
+place Route 13   kind route, ground LAYOUT_ALOLA_ROUTE13
+	east -> Route 12, offset -48
+	west -> Tapu Village, offset -2
+	door @motel-room1-door -> room Motel Room 1
+	door @motel-room2-door -> room Motel Room 2
+	door @motel-room3-door -> room Motel Room 3
+	door @motel-room4-door -> room Motel Room 4
+	door @desert-gate -> Haina Desert@south, open ground
+
+	room Motel Room 1   ground LAYOUT_ALOLA_ROUTE13_MOTEL_ROOM1
+	room Motel Room 2   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+	room Motel Room 3   ground LAYOUT_ALOLA_ROUTE13_MOTEL_ROOM3
+	room Motel Room 4   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM

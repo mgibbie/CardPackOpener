@@ -1,0 +1,4 @@
+place Route 3 Slope   kind route, ground LAYOUT_ALOLA_ROUTE3_SLOPE, section Route 3
+	west -> Route 3, offset -6
+	south -> Route 1, offset 4
+

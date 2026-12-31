@@ -1,0 +1,3 @@
+place Secluded Shore   kind sea, ground LAYOUT_ALOLA_SECLUDED_SHORE
+	north -> Route 12, offset 24
+

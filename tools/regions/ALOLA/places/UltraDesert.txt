@@ -1,0 +1,2 @@
+place Ultra Desert   kind route, ground LAYOUT_ALOLA_ULTRA_DESERT
+

@@ -1,0 +1,4 @@
+place Lush Jungle East   kind route, ground LAYOUT_ALOLA_LUSH_JUNGLE_EAST, section Lush Jungle
+	west -> Lush Jungle South, offset 4
+	door @cave-mouth -> Lush Jungle Cave@west-mouth
+

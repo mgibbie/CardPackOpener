@@ -1,0 +1,4 @@
+place Route 10   kind route, ground LAYOUT_ALOLA_ROUTE10
+	east -> Malie City, offset -6
+	north -> Mount Hokulani, offset 0
+

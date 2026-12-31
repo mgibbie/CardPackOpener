@@ -1,0 +1,5 @@
+place Outer Cape   kind route, ground LAYOUT_ALOLA_OUTER_CAPE
+	south -> Malie City, offset 10
+	door @recycling-plant-door -> room Recycling Plant
+
+	room Recycling Plant   ground LAYOUT_ALOLA_OUTER_CAPE_RECYCLING_PLANT

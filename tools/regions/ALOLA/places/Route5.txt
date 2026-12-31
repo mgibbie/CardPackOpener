@@ -1,0 +1,6 @@
+place Route 5   kind route, ground LAYOUT_ALOLA_ROUTE5
+	south -> Paniola Ranch, offset -4
+	door @pokemon-center-door -> room Pokémon Center
+	door @brooklet-hill-door -> Brooklet Hill@east-mouth
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER

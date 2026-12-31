@@ -1,0 +1,4 @@
+place Brooklet Hill Middle Pond   kind route, ground LAYOUT_ALOLA_BROOKLET_HILL_MIDDLE_POND, section Brooklet Hill
+	north -> Brooklet Hill, offset 14
+	south -> Brooklet Hill Low Pond, offset -14
+

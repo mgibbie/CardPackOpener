@@ -1,0 +1,6 @@
+place Mount Hokulani Top   kind town, ground LAYOUT_ALOLA_MOUNT_HOKULANI_TOP, section Mount Hokulani
+	south -> Mount Hokulani, offset -6
+	door @pokemon-center-door -> room Pokémon Center
+	door @observatory-door -> Hokulani Observatory@mat
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER

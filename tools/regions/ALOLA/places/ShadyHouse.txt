@@ -1,0 +1,21 @@
+place Shady House   kind building, ground LAYOUT_ALOLA_SHADY_HOUSE
+	door @mat -> Po Town@shady-house-door
+	door @north-west-room-door -> room North West Room
+	door @kitchen-door -> room Kitchen
+	door @bedroom-door -> room Bedroom
+	door @stairs -> room 2F@stairs
+
+	room North West Room   ground LAYOUT_ALOLA_SHADY_HOUSE_NORTH_WEST_ROOM
+	room Kitchen   ground LAYOUT_ALOLA_SHADY_HOUSE_KITCHEN
+	room Bedroom   ground LAYOUT_ALOLA_SHADY_HOUSE_BEDROOM
+	room 2F   ground LAYOUT_ALOLA_SHADY_HOUSE_2F
+		door @south-west-room-door -> room 2F South West Room
+		door @bedroom-door -> room 2F Bedroom
+		door @monitor-room-door -> room 2F Monitor Room
+		door @balcony-door -> room 2F Balcony
+	room 2F South West Room   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_SOUTH_WEST_ROOM
+	room 2F Bedroom   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_BEDROOM
+	room 2F Monitor Room   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_MONITOR_ROOM
+	room 2F Balcony   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_BALCONY
+		door @guzmas-room-door -> room 2F Balcony Guzma's Room
+	room 2F Balcony Guzma's Room   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_BALCONY_GUZMAS_ROOM

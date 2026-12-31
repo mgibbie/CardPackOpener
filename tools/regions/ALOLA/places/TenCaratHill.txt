@@ -1,0 +1,9 @@
+place Ten Carat Hill   kind cave, ground LAYOUT_ALOLA_TEN_CARAT_HILL
+	door @mouth -> Route 1@ten-carat-hill-door
+	door @west-passage -> room West Ledge@way-in
+	door @north-door -> room Farthest Hollow@south-door
+
+	room West Ledge   ground LAYOUT_ALOLA_TEN_CARAT_HILL_WEST_LEDGE
+	room Farthest Hollow   ground LAYOUT_ALOLA_TEN_CARAT_HILL_FARTHEST_HOLLOW
+	room Undersea Cave   ground LAYOUT_ALOLA_TEN_CARAT_HILL_UNDERSEA_CAVE
+		door @mouth -> Melemele Sea@undersea-door

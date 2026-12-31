@@ -1,0 +1,3 @@
+place Hano Beach   kind sea, ground LAYOUT_ALOLA_HANO_BEACH
+	west -> Hano Grand Resort, offset -2
+

@@ -1,0 +1,3 @@
+place Brooklet Hill Totem's Den   kind route, ground LAYOUT_ALOLA_BROOKLET_HILL_TOTEMS_DEN, section Brooklet Hill
+	north -> Brooklet Hill Low Pond, offset -4
+

@@ -1,0 +1,7 @@
+place Paniola Ranch   kind route, ground LAYOUT_ALOLA_PANIOLA_RANCH
+	south -> Paniola Town, offset 0
+	north -> Route 5, offset 4
+	south-2 -> Route 6, offset 60
+	door @nursery-door -> room Nursery
+
+	room Nursery   ground LAYOUT_ALOLA_PANIOLA_RANCH_NURSERY

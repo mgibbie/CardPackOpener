@@ -1,0 +1,4 @@
+place Lush Jungle North   kind route, ground LAYOUT_ALOLA_LUSH_JUNGLE_NORTH, section Lush Jungle
+	south -> Lush Jungle South, offset 0
+	door @log -> Lush Jungle West@log, open ground
+

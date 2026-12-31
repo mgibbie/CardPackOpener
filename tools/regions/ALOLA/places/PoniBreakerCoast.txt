@@ -1,0 +1,4 @@
+place Poni Breaker Coast   kind sea, ground LAYOUT_ALOLA_PONI_BREAKER_COAST
+	west -> Ancient Poni Path, offset -16
+	door @ruins-door -> Ruins of Hope@mat
+

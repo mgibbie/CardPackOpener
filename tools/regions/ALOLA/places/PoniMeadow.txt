@@ -1,0 +1,4 @@
+place Poni Meadow   kind route, ground LAYOUT_ALOLA_PONI_MEADOW
+	east -> Poni Plains, offset 0
+	door @resolution-cave-door -> Resolution Cave@east-mouth
+

@@ -1,0 +1,4 @@
+place Plank Bridge   kind route, ground LAYOUT_ALOLA_PLANK_BRIDGE, section Mahalo Trail and Plank Bridge
+	west -> Mahalo Trail, offset -2
+	door @ruins-door -> Ruins of Conflict@mat
+

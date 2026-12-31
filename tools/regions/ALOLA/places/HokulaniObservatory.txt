@@ -1,0 +1,11 @@
+place Hokulani Observatory   kind building, ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY
+	door @mat -> Mount Hokulani Top@observatory-door
+	door @corridor-door -> room Corridor
+	door @yard-door -> room Yard@way-in
+
+	room Corridor   ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY_CORRIDOR
+		door @dome-door -> room Corridor Dome
+		door @machine-room-door -> room Corridor Machine Room
+	room Corridor Dome   ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY_CORRIDOR_DOME
+	room Corridor Machine Room   ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY_CORRIDOR_MACHINE_ROOM
+	room Yard   ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY_YARD

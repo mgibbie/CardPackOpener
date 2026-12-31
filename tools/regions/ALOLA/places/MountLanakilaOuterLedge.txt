@@ -1,0 +1,4 @@
+place Mount Lanakila Outer Ledge   kind route, ground LAYOUT_ALOLA_MOUNT_LANAKILA_OUTER_LEDGE, section Mount Lanakila
+	west -> Mount Lanakila High Mountainside, offset -10
+	door @crater-path -> Mount Lanakila Crater@summit-path
+

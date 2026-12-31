@@ -1,0 +1,15 @@
+place Seafolk Village   kind town, ground LAYOUT_ALOLA_SEAFOLK_VILLAGE
+	north -> Poni Wilds, offset 0
+	door @pokemon-center-door -> room Pokémon Center
+	door @huntail-boat-door -> room Huntail Boat
+	door @steelix-boat-door -> room Steelix Boat
+	door @whiscash-boat-door -> room Whiscash Boat
+	door @boat-builders-workshop-door -> room Boat Builder's Workshop
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room Huntail Boat   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_HUNTAIL_BOAT
+	room Steelix Boat   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_STEELIX_BOAT
+	room Steelix Boat Rear Deck   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_STEELIX_BOAT_REAR_DECK
+	room Whiscash Boat   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_WHISCASH_BOAT
+	room Boat Builder's Workshop   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_BOAT_BUILDERS_WORKSHOP
+	stairs Steelix Boat@rear-deck-door <-> Steelix Boat Rear Deck@mat

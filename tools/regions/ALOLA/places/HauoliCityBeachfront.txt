@@ -1,0 +1,5 @@
+place Hau'oli City Beachfront   kind city, ground LAYOUT_ALOLA_HAUOLI_CITY_BEACHFRONT, section Hau'oli City
+	west -> Hau'oli City Shopping District, offset -4
+	east -> Trainers' School, offset -6
+	south -> Melemele Sea, offset 32
+

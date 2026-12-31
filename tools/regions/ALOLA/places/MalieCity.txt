@@ -1,0 +1,27 @@
+place Malie City   kind city, ground LAYOUT_ALOLA_MALIE_CITY
+	east -> Malie City Pier, offset 10
+	north -> Malie Garden, offset 22
+	north-2 -> Outer Cape, offset -10
+	west -> Route 10, offset 6
+	south -> Route 11, offset 0
+	door @pokemon-center-door -> room Pokémon Center
+	door @apparel-shop-door -> room Apparel Shop
+	door @salon-door -> room Salon
+	door @sushi-high-roller-door -> room Sushi High Roller
+	door @malasada-shop-door -> room Malasada Shop
+	door @library-door -> room Library
+	door @community-center-door -> room Community Center
+	door @kantonian-gym-door -> room Kantonian Gym
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room Apparel Shop   ground LAYOUT_ALOLA_ROOM_APPAREL
+	room Salon   ground LAYOUT_ALOLA_MALIE_CITY_SALON
+	room Sushi High Roller   ground LAYOUT_ALOLA_MALIE_CITY_SUSHI_HIGH_ROLLER
+	room Malasada Shop   ground LAYOUT_ALOLA_ROOM_MALASADA
+	room Library   ground LAYOUT_ALOLA_MALIE_CITY_LIBRARY
+		door @19,1 -> room Library 2F
+	room Library 2F   ground LAYOUT_ALOLA_MALIE_CITY_LIBRARY_2F
+	room Community Center   ground LAYOUT_ALOLA_MALIE_CITY_COMMUNITY_CENTER
+		door @back-room-door -> room Community Center Back Room
+	room Community Center Back Room   ground LAYOUT_ALOLA_MALIE_CITY_COMMUNITY_CENTER_BACK_ROOM
+	room Kantonian Gym   ground LAYOUT_ALOLA_MALIE_CITY_KANTONIAN_GYM

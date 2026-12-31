@@ -1,0 +1,9 @@
+place Route 1   kind route, ground LAYOUT_ALOLA_ROUTE1
+	west -> Trainers' School, offset 6
+	south -> Hau'oli Outskirts, offset 14
+	north -> Iki Town, offset 20
+	north-2 -> Route 3 Slope, offset -4
+	door @pokemon-center-door -> room Pokémon Center
+	door @ten-carat-hill-door -> Ten Carat Hill@mouth
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER

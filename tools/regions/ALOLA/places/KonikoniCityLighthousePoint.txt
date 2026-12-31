@@ -1,0 +1,6 @@
+place Konikoni City Lighthouse Point   kind town, ground LAYOUT_ALOLA_KONIKONI_CITY_LIGHTHOUSE_POINT, section Konikoni City
+	south -> Konikoni City, offset -6
+	door @lighthouse-door -> room Lighthouse
+	door @tunnel-hole -> Diglett's Tunnel Lower Loop@west-hole
+
+	room Lighthouse   ground LAYOUT_ALOLA_KONIKONI_CITY_LIGHTHOUSE_POINT_LIGHTHOUSE

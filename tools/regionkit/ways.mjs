@@ -66,7 +66,9 @@ export const WAYS = {
 			const tiles = u.tiles(node, spot), [x, y] = tiles[0]; (u.openEnds ||= []).push({ node, tiles, door: true });
 			closed(ctx, u, c, { node, spot, tiles, from: u.ground.doors[spot.name]?.from || (u.ground.open(x, y + 1) || !u.ground.open(x, y - 1) ? 'up' : 'down') }); c.done(); return;
 		}
-		closed(ctx, u, c, addDoor(ctx, u, node, spot, target)); c.done();
+		// a gate, a log bridge, the open mouth of a gorge: plain floor that leads on
+		const any = c.sym(','); if (any && !c.eat('open ground')) c.unknown();
+		closed(ctx, u, c, addDoor(ctx, u, node, spot, target, any ? { any } : {})); c.done();
 	},
 	stairs(ctx, u, c, node) {
 		const a = floorSpot(ctx, u, c); c.need('<->'); const b = floorSpot(ctx, u, c); c.done();

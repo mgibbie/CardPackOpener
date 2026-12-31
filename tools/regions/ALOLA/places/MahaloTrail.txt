@@ -1,0 +1,4 @@
+place Mahalo Trail   kind route, ground LAYOUT_ALOLA_MAHALO_TRAIL, section Mahalo Trail and Plank Bridge
+	south -> Iki Town, offset -4
+	east -> Plank Bridge, offset 2
+

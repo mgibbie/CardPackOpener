@@ -1,0 +1,6 @@
+place Poni Plains   kind route, ground LAYOUT_ALOLA_PONI_PLAINS
+	south -> Poni Grove, offset -2
+	west -> Poni Meadow, offset 0
+	north -> Poni Coast, offset 16
+	door @grotto-door -> Plains Grotto@mouth
+

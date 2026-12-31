@@ -1,0 +1,5 @@
+place Pikachu Valley   kind route, ground LAYOUT_ALOLA_PIKACHU_VALLEY
+	south -> Route 4, offset 18
+	door @camper-door -> room Camper
+
+	room Camper   ground LAYOUT_ALOLA_PIKACHU_VALLEY_CAMPER

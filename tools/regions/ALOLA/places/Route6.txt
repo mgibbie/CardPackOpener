@@ -1,0 +1,6 @@
+place Route 6   kind route, ground LAYOUT_ALOLA_ROUTE6
+	south -> Heahea City East, offset -34
+	north -> Paniola Ranch, offset -60
+	west -> Paniola Town East Yard, offset 6
+	east -> Royal Avenue, offset 14
+

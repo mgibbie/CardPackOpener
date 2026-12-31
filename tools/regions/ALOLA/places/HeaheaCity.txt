@@ -1,0 +1,16 @@
+place Heahea City   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY
+	east -> Heahea City East, offset 0
+	north -> Heahea City Hotel Grounds, offset 0
+	north-2 -> Route 4, offset 22
+	door @ferry-terminal-door -> room Ferry Terminal
+	door @tourist-bureau-door -> room Tourist Bureau
+	door @apparel-shop-door -> room Apparel Shop
+	door @salon-door -> room Salon
+	door @pokemon-center-door -> room Pokémon Center
+	door @digletts-tunnel-door -> Diglett's Tunnel@north-mouth
+
+	room Ferry Terminal   ground LAYOUT_ALOLA_ROOM_FERRY_HALL
+	room Tourist Bureau   ground LAYOUT_ALOLA_ROOM_BUREAU
+	room Apparel Shop   ground LAYOUT_ALOLA_ROOM_APPAREL
+	room Salon   ground LAYOUT_ALOLA_HEAHEA_CITY_SALON
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER

@@ -1,0 +1,12 @@
+place Aether House   kind town, ground LAYOUT_ALOLA_AETHER_HOUSE
+	south -> Route 15, offset -32
+	west -> Route 16, offset -18
+	door @hall-door -> room Hall
+
+	room Hall   ground LAYOUT_ALOLA_AETHER_HOUSE_HALL
+		door @kitchen-door -> room Hall Kitchen
+		door @acerolas-room-door -> room Hall Acerola's Room
+		door @back-room-door -> room Hall Back Room
+	room Hall Kitchen   ground LAYOUT_ALOLA_AETHER_HOUSE_HALL_KITCHEN
+	room Hall Acerola's Room   ground LAYOUT_ALOLA_AETHER_HOUSE_HALL_ACEROLAS_ROOM
+	room Hall Back Room   ground LAYOUT_ALOLA_AETHER_HOUSE_HALL_BACK_ROOM

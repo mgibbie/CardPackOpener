@@ -1,0 +1,7 @@
+place Route 12   kind route, ground LAYOUT_ALOLA_ROUTE12
+	west -> Route 11, offset -4
+	west-2 -> Blush Mountain, offset 22
+	west-3 -> Route 13, offset 48
+	south -> Secluded Shore, offset -24
+	south-2 -> Ula'ula Beach, offset 20
+

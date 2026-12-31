@@ -1,0 +1,2 @@
+place Ultra Forest   kind route, ground LAYOUT_ALOLA_ULTRA_FOREST
+

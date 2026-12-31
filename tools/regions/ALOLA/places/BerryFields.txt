@@ -1,0 +1,5 @@
+place Berry Fields   kind route, ground LAYOUT_ALOLA_BERRY_FIELDS
+	west -> Route 2, offset -24
+	door @farmhouse-door -> room Farmhouse
+
+	room Farmhouse   ground LAYOUT_ALOLA_ROOM_TIMBER_HOUSE

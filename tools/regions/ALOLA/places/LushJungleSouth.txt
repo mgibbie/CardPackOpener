@@ -1,0 +1,6 @@
+place Lush Jungle South   kind route, ground LAYOUT_ALOLA_LUSH_JUNGLE_SOUTH, section Lush Jungle
+	north -> Lush Jungle North, offset 0
+	west -> Lush Jungle West, offset -10
+	east -> Lush Jungle East, offset -4
+	door @south-gate -> Route 5 North@jungle-gate, open ground
+

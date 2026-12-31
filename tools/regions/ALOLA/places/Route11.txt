@@ -1,0 +1,4 @@
+place Route 11   kind route, ground LAYOUT_ALOLA_ROUTE11
+	north -> Malie City, offset 0
+	east -> Route 12, offset 4
+

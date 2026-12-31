@@ -1,0 +1,5 @@
+place Ula'ula Meadow   kind route, ground LAYOUT_ALOLA_ULAULA_MEADOW
+	south -> Route 16, offset 6
+	east -> Lake of The Moone, offset -10
+	north -> Route 17, offset -4
+

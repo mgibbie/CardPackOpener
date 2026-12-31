@@ -1,0 +1,12 @@
+place Tapu Village   kind town, ground LAYOUT_ALOLA_TAPU_VILLAGE
+	east -> Route 13, offset 2
+	south -> Route 14, offset -4
+	west -> Route 15, offset -14
+	door @pokemon-center-door -> room Pokémon Center
+	door @west-house-door -> room West House
+	door @east-house-door -> room East House
+	door @lanakila-lift -> Mount Lanakila@lift
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room West House   ground LAYOUT_ALOLA_TAPU_VILLAGE_WEST_HOUSE
+	room East House   ground LAYOUT_ALOLA_TAPU_VILLAGE_EAST_HOUSE

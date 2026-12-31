@@ -1,0 +1,12 @@
+place Iki Town   kind town, ground LAYOUT_ALOLA_IKI_TOWN
+	south -> Route 1, offset -20
+	north -> Mahalo Trail, offset 4
+	door @halas-house-door -> room Hala's House
+	door @letter-house-door -> room Letter House
+	door @east-house-door -> room East House
+	door @north-house-door -> room North House
+
+	room Hala's House   ground LAYOUT_ALOLA_IKI_TOWN_HALAS_HOUSE
+	room Letter House   ground LAYOUT_ALOLA_ROOM_TIMBER_HOUSE
+	room East House   ground LAYOUT_ALOLA_ROOM_TIMBER_HOUSE
+	room North House   ground LAYOUT_ALOLA_IKI_TOWN_NORTH_HOUSE

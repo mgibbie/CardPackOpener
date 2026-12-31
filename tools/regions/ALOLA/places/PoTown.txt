@@ -1,0 +1,8 @@
+place Po Town   kind town, ground LAYOUT_ALOLA_PO_TOWN
+	south -> Route 17, offset 0
+	door @pokemon-center-door -> room Pokémon Center
+	door @wrecked-house-door -> room Wrecked House
+	door @shady-house-door -> Shady House@mat
+
+	room Pokémon Center   ground LAYOUT_ALOLA_PO_TOWN_POKEMON_CENTER
+	room Wrecked House   ground LAYOUT_ALOLA_PO_TOWN_WRECKED_HOUSE

@@ -1,0 +1,6 @@
+place Hano Grand Resort   kind town, ground LAYOUT_ALOLA_HANO_GRAND_RESORT
+	west -> Heahea City East, offset -2
+	east -> Hano Beach, offset 2
+	door @lobby-door -> room Lobby
+
+	room Lobby   ground LAYOUT_ALOLA_HANO_GRAND_RESORT_LOBBY

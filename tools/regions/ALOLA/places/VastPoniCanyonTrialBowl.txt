@@ -1,0 +1,4 @@
+place Vast Poni Canyon Trial Bowl   kind route, ground LAYOUT_ALOLA_VAST_PONI_CANYON_TRIAL_BOWL, section Vast Poni Canyon
+	south -> Vast Poni Canyon Trial Corridor, offset 4
+	north -> Altar of The Sunne, offset 0
+

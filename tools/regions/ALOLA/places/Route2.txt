@@ -1,0 +1,19 @@
+place Route 2   kind route, ground LAYOUT_ALOLA_ROUTE2
+	south -> Hau'oli City Shopping District, offset -14
+	east -> Hau'oli Cemetery, offset 46
+	east-2 -> Berry Fields, offset 24
+	east-3 -> Route 3, offset -8
+	door @pokemon-center-door -> room Pokémon Center
+	door @motel-room1-door -> room Motel Room 1
+	door @motel-room2-door -> room Motel Room 2
+	door @motel-room3-door -> room Motel Room 3
+	door @motel-room4-door -> room Motel Room 4
+	door @golf-house-door -> room Golf House
+	door @verdant-cavern-door -> Verdant Cavern@east-mouth
+
+	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	room Motel Room 1   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+	room Motel Room 2   ground LAYOUT_ALOLA_ROUTE2_MOTEL_ROOM2
+	room Motel Room 3   ground LAYOUT_ALOLA_ROUTE2_MOTEL_ROOM3
+	room Motel Room 4   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+	room Golf House   ground LAYOUT_ALOLA_ROUTE2_GOLF_HOUSE

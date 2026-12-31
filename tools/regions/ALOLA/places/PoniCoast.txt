@@ -1,0 +1,4 @@
+place Poni Coast   kind sea, ground LAYOUT_ALOLA_PONI_COAST
+	south -> Poni Plains, offset -16
+	north -> Poni Gauntlet, offset 8
+

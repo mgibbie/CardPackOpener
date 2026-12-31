@@ -1,0 +1,3 @@
+place Exeggutor Island Top   kind sea, ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND_TOP, section Exeggutor Island
+	south -> Exeggutor Island, offset -4
+

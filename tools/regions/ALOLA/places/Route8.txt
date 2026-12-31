@@ -1,0 +1,9 @@
+place Route 8   kind route, ground LAYOUT_ALOLA_ROUTE8
+	west -> Route 8 West, offset 0
+	door @tunnel-door -> Dividing Peak Tunnel@north-mouth
+	door @aether-trailer-door -> room Aether Trailer
+	door @fossil-restoration-center-door -> room Fossil Restoration Center
+	door @jungle-ledge -> Lush Jungle Cave@east-mouth
+
+	room Aether Trailer   ground LAYOUT_ALOLA_ROOM_TRAILER
+	room Fossil Restoration Center   ground LAYOUT_ALOLA_ROUTE8_FOSSIL_RESTORATION_CENTER

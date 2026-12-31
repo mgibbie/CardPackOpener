@@ -1,0 +1,3 @@
+place Paniola Town East Yard   kind town, ground LAYOUT_ALOLA_PANIOLA_TOWN_EAST_YARD, section Paniola Town
+	east -> Route 6, offset -6
+
