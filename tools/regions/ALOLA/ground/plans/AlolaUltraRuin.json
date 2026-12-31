@@ -1,0 +1,263 @@
+{
+ "name": "AlolaUltraRuin",
+ "about": "Hau'oli's shopping street in another future: the same big store and the same malasada shop on the same corner, windows out, sand over the road, snapped towers behind them and across the way, a dirty yellow sky",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraRuin"
+ ],
+ "plan": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "CCC.....................CCCCCC........CCCCCCCC",
+  "CCC......CCCCCC.........CCCCCCC......CCCCCCCCC",
+  "CCC......CCCCC..........CCCCCC.......CCCCCCCCC",
+  "CCC......CCCCC...........CCCC........CCCCCCCCC",
+  "CCC......CCCCC........................CCCCCCCC",
+  "CCC.......CCCC..........................CCCCCC",
+  "CCC.......CCCC............................CCCC",
+  "CCC.......CCC..............................CCC",
+  "CCC............................sss.........CCC",
+  "CCC...........................sssss........CCC",
+  "CCC.###############....######.sssss.#####..CCC",
+  "CCC#################..########ssss.#######.CCC",
+  "CCC##rrrrrrrrrrrrrrrrrrrrrrrrr.sss.rrrrrrrCCCC",
+  "CCC##rrrrrrrrrrrrrrrrrrrrrrrrr.....rrrrrrrrCCC",
+  "CCC##rrrrrrrrrrrrrrrrrrrrrrrrr.....rrrrrrrrCCC",
+  "CCC##rrrrr####################.....######..CCC",
+  "CCC##rrrrr####################.....######..CCC",
+  "CCC##rrrrr########.......####..ssss.####...CCC",
+  "CCC##rrrrr##..................ssssss.......CCC",
+  "CCC##rrrrr##..................sssssss......CCC",
+  "CCC.......##.ssss..............ssssss......CCC",
+  "CCC.........ssssss..............ssss.......CCC",
+  "CCC.........ssssss............................",
+  "CCC..........sss..........................CCCC",
+  "CCCC......................................CCCC",
+  "CCCC......CCCCC................CCCC.......CCCC",
+  "CCCC......CCCCCCCC.............CCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [0, 5],
+    [2, 5],
+    [2, 17],
+    [3, 17],
+    [3, 18],
+    [2, 18],
+    [2, 29],
+    [3, 29],
+    [3, 32],
+    [10, 32],
+    [10, 30],
+    [14, 30],
+    [14, 31],
+    [17, 31],
+    [17, 32],
+    [31, 32],
+    [31, 30],
+    [34, 30],
+    [34, 31],
+    [42, 31],
+    [42, 28],
+    [45, 28],
+    [45, 33],
+    [0, 33]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [9, 6],
+    [13, 6],
+    [13, 11],
+    [12, 11],
+    [12, 12],
+    [10, 12],
+    [10, 9],
+    [9, 9]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [24, 5],
+    [29, 5],
+    [29, 7],
+    [28, 7],
+    [28, 8],
+    [25, 8],
+    [25, 7],
+    [24, 7]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [37, 6],
+    [38, 6],
+    [38, 5],
+    [45, 5],
+    [45, 26],
+    [43, 26],
+    [43, 18],
+    [42, 18],
+    [42, 17],
+    [43, 17],
+    [43, 11],
+    [42, 11],
+    [42, 10],
+    [40, 10],
+    [40, 9],
+    [38, 9],
+    [38, 8],
+    [37, 8]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 5],
+    [1, 5],
+    [1, 17],
+    [2, 17],
+    [2, 18],
+    [1, 18],
+    [1, 29],
+    [2, 29],
+    [2, 32],
+    [11, 32],
+    [11, 30],
+    [13, 30],
+    [13, 31],
+    [16, 31],
+    [16, 32],
+    [32, 32],
+    [32, 30],
+    [33, 30],
+    [33, 31],
+    [43, 31],
+    [43, 28],
+    [45, 28],
+    [45, 33],
+    [0, 33]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [10, 6],
+    [12, 6],
+    [12, 11],
+    [11, 11],
+    [11, 9],
+    [10, 9]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [25, 5],
+    [28, 5],
+    [28, 7],
+    [25, 7]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [38, 6],
+    [39, 6],
+    [39, 5],
+    [45, 5],
+    [45, 25],
+    [44, 25],
+    [44, 18],
+    [43, 18],
+    [43, 17],
+    [44, 17],
+    [44, 11],
+    [43, 11],
+    [43, 10],
+    [42, 10],
+    [42, 9],
+    [40, 9],
+    [40, 8],
+    [38, 8]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "broken skyline", "x": 9, "y": 1},
+  {"what": "broken skyline, turned", "x": 21, "y": 1},
+  {"what": "broken skyline", "x": 37, "y": 1},
+  {"what": "hole back", "x": 5, "y": 25},
+  {"what": "dead mall", "x": 14, "y": 8},
+  {"what": "dead malasada shop", "x": 24, "y": 10},
+  {"what": "snapped tower, turned", "x": 31, "y": 5},
+  {"what": "snapped tower", "x": 3, "y": 6},
+  {"what": "rubble", "x": 20, "y": 15},
+  {"what": "dead lamp", "x": 20, "y": 20},
+  {"what": "sand drift", "x": 15, "y": 21},
+  {"what": "sand drift", "x": 23, "y": 21},
+  {"what": "dead lamp", "x": 12, "y": 20},
+  {"what": "dead lamp", "x": 27, "y": 20},
+  {"what": "dead lamp", "x": 38, "y": 20},
+  {"what": "sand over the road", "x": 17, "y": 17},
+  {"what": "rubble", "x": 11, "y": 14},
+  {"what": "rubble", "x": 7, "y": 20},
+  {"what": "snapped tower", "x": 19, "y": 22},
+  {"what": "fallen piece of a tower", "x": 26, "y": 25},
+  {"what": "fallen piece of a tower", "x": 37, "y": 24},
+  {"what": "rubble", "x": 25, "y": 29},
+  {"what": "rubble", "x": 17, "y": 28},
+  {"what": "boulder", "x": 28, "y": 29},
+  {"what": "boulder", "x": 16, "y": 29},
+  {"what": "boulder", "x": 30, "y": 19},
+  {"what": "boulder", "x": 14, "y": 23},
+  {"what": "rubble", "x": 23, "y": 18},
+  {"what": "rubble", "x": 34, "y": 14},
+  {"what": "boulder", "x": 34, "y": 21},
+  {"what": "rubble", "x": 35, "y": 28},
+  {"what": "boulder", "x": 40, "y": 28},
+  {"what": "small rock", "x": 9, "y": 28},
+  {"what": "boulder", "x": 11, "y": 29}
+ ],
+ "items": [
+  {
+   "x": 39,
+   "y": 28,
+   "item": "NUGGET"
+  }
+ ],
+ "people": [
+  {
+   "x": 10,
+   "y": 18,
+   "who": "SCIENTIST_1",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "landing": [6, 29],
+  "hole-back": [6, 28],
+  "guzzlord": [41, 18]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  },
+  {
+   "what": "longest straight edge",
+   "why": "the horizon under the sky"
+  }
+ ]
+}

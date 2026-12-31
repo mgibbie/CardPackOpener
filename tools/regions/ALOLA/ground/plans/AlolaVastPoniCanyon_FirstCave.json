@@ -1,0 +1,82 @@
+{
+ "name": "AlolaVastPoniCanyon_FirstCave",
+ "about": "the first cave of the canyon: a wide pool lit from far below, crossed by thin planks from island to island; rocks shut the way to the north mouth and a ledge leads back down to the south shore",
+ "kind": "cave",
+ "sheet": ["hoenn", "AlolaCaveGold"],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCmmmmmmmCCCCCCCCCCCCCCCCCCCCC.........CCC",
+  "CCCCCCmmmmmmmCCCCCCCCCCCCCCCCCCCC..........CCC",
+  "CCCCCCmmmmmmmCCCCCCCCCCCCCCCCCCCC..........CCC",
+  "CCCCCCCCSSCCCCCCCCuuuuuuuuuuuCCCC.........CCCC",
+  "CCCCCCC......CCuuuuu....uuuuuuuuCCCCC..CCCCCCC",
+  "CCCC.jjjj....CCuuuu.....uuuuuuuuCCCCC..CCCCCCC",
+  "CCCCjjjj......Cuuuu.....uuuuuuuuCC.........CCC",
+  "CCCCjjjj......ppppp.....uuuuuuuu...........CCC",
+  "CCCCjj........uuuuu.....uuuuuuuu...........CCC",
+  "CCCC..........uuuuuu....uu....uu...........CCC",
+  "CCCCC.....CCCuuuuuuuupuuu.....uu...........CCC",
+  "CCCCC.....CCCuuuuuuuupppp.....pp...........CCC",
+  "CCCCC.....CCCuuuuuuuuuuuu.....uu...........CCC",
+  "CCCCC.....CCCCCuuuuuuuuuuu....uu..........CCCC",
+  "CCCCC.....CCCCCCCCuuuuuuuuuuuCCC..........CCCC",
+  "CCCCC......uuuuCCCCCCCCCCCCCCCCCCvvvvvvvvvCCCC",
+  "CCCC.......uuuuuuCCCCCCCCCCCCCCCC..........CCC",
+  "CCCC........uuuu.CCCCCCCCCCCCCC............CCC",
+  "CCCC................jjjj....<..............CCC",
+  "CCCC...............jjjjjj...<..............CCC",
+  "CCCCC..........CCCC..jjjjj..<...C..........CCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "x": 8, "y": 25, "name": "south-mouth"},
+  {"what": "cave mouth", "x": 39, "y": 2, "name": "north-mouth"},
+  {"what": "large crystal on floor", "x": 6, "y": 18},
+  {"what": "large crystal on floor", "x": 35, "y": 12},
+  {"what": "large crystal on floor", "x": 40, "y": 21},
+  {"what": "crystal on floor", "x": 34, "y": 4},
+  {"what": "large crystal in the water on glow", "x": 26, "y": 9},
+  {"what": "small crystal on floor", "x": 5, "y": 16},
+  {"what": "small crystal on floor", "x": 39, "y": 17},
+  {"what": "small crystal on floor", "x": 33, "y": 21},
+  {"what": "small crystal on floor", "x": 22, "y": 9},
+  {"what": "small crystal on floor", "x": 12, "y": 8},
+  {"what": "rubble on floor", "x": 40, "y": 11},
+  {"what": "vines", "x": 36, "y": 2},
+  {"what": "fern on moss", "x": 21, "y": 24},
+  {"what": "fern on moss", "x": 24, "y": 24},
+  {"what": "small crystal on floor", "x": 10, "y": 24},
+  {"what": "small crystal on floor", "x": 26, "y": 24},
+  {"what": "rubble on floor", "x": 30, "y": 21},
+  {"what": "fern on moss", "x": 5, "y": 9},
+  {"what": "fern on moss", "x": 4, "y": 11}
+ ],
+ "moves": ["smash"],
+ "shelves": [
+  [[5, 3], [5, 7], [13, 7], [13, 3]]
+ ],
+ "trainers": [
+  {"x": 6, "y": 14, "who": "EXPERT_M", "faces": "right", "sees": 3},
+  {"x": 27, "y": 15, "who": "HIKER", "faces": "left", "sees": 2},
+  {"x": 38, "y": 15, "who": "COOLTRAINER_M", "faces": "down", "sees": 4},
+  {"x": 35, "y": 23, "who": "COOLTRAINER_F", "faces": "left", "sees": 4}
+ ],
+ "items": [
+  {"x": 21, "y": 9, "item": "MAX_POTION"},
+  {"x": 40, "y": 20, "item": "ELIXIR"},
+  {"x": 11, "y": 5, "item": "NUGGET"},
+  {"x": 42, "y": 5, "item": "PROTEIN"}
+ ],
+ "hidden": [
+  {"x": 42, "y": 12, "item": "STARDUST"}
+ ],
+ "blocks": [
+  {"x": 37, "y": 8, "what": "smash"},
+  {"x": 38, "y": 8, "what": "smash"}
+ ]
+}

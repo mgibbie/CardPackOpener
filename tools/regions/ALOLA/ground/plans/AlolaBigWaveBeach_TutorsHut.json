@@ -1,0 +1,35 @@
+{
+ "name": "AlolaBigWaveBeach_TutorsHut",
+ "about": "the hut of the one who teaches moves for Battle Points: a striped hammock hangs in the middle of the room beside a board with the moves and their price and a window with the sea in it, and stools stand round the rug for those who learn",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaShop",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  "..rrrr...",
+  "..rrrrr..",
+  "..rrrrr..",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 4, "y": 7, "name": "mat" },
+  {"what": "sea window", "x": 5, "y": 0 },
+  {"what": "best times", "x": 1, "y": 0 },
+  {"what": "hammock", "x": 2, "y": 3 },
+  {"what": "flowers", "x": 8, "y": 2 },
+  {"what": "flowers", "x": 0, "y": 6 },
+  {"what": "stool", "x": 1, "y": 5 },
+  {"what": "stool", "x": 7, "y": 5 },
+  {"what": "stool", "x": 7, "y": 6 },
+  {"what": "stool", "x": 0, "y": 3 }
+ ],
+ "people": [
+  {"x": 4, "y": 3, "who": "teacher" }
+ ]
+}

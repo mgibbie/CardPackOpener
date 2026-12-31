@@ -33,9 +33,15 @@ def tables():
             for k, v in t.get(part, {}).items():
                 have[part][k] = v
         have['same'] += t.get('same', [])
+        for part in ('dress', 'bare', 'mix', 'like'):
+            if part in t:
+                have[part] = t[part]
         have['lit'] = {**have.get('lit', {}), **t.get('lit', {})}
         have['walls'] = t.get('walls', have.get('walls', False))
         have['border'] = t.get('border', have.get('border'))
+    for key, t in out.items():           # the same set in other colours: the tables of the one it is "like"
+        if 'like' in t:
+            out[key] = {**out[(key[0], t['like']) + key[2:]], 'dress': t.get('dress'), 'like': t['like']}
     return out
 
 
@@ -87,6 +93,10 @@ class Sheet:
         first = tables().get((game, self.primary), nothing)
         second = tables().get((game, secondary) if self.primary == gamedata.GENERAL else (game, secondary, self.primary), nothing)
         self.letters, self.things = dict(first['letters']), dict(first['things'])
+        self.dress = second.get('dress') or self.primary                # the primary set a layout names: the same one in other colours
+        numbers = lambda t: {k if ',' in k else int(k): v for k, v in t.items()}
+        self.bare = numbers(second.get('bare', {}))                      # see mix.py
+        self.mix = {tile: numbers(t) for tile, t in numbers(second.get('mix', {})).items()}
         taken = {}
         for c, rule in second['letters'].items():
             if 'more' not in rule and c in self.letters and c in ASIDE:

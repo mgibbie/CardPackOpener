@@ -1,0 +1,134 @@
+{
+ "name": "AlolaMountLanakila_WestCave",
+ "about": "A dead end in the ice cave: a fall that froze as it fell, lit from behind, over a smooth pool of ice",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaIceCave"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC....CCC",
+  "CCC...CCCCCCCCCC......CC",
+  "CC.....C.iiiiii.......CC",
+  "CC.....C.iiiiii.......CC",
+  "CC........iiii........CC",
+  "CC...................CCC",
+  "CC.......CC..........CCC",
+  "CCC....CCCCCC........CCC",
+  "CCCCCCCCCCCCCCC......CCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {
+   "what": "frozen waterfall",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "icicles",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "what": "icicles",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "way out",
+   "x": 16,
+   "y": 13,
+   "name": "east-hole"
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "what": "block of ice on floor",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "what": "rubble on floor",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 19,
+   "y": 10
+  }
+ ],
+ "items": [
+  {
+   "x": 18,
+   "y": 5,
+   "item": "MAX_ELIXIR"
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "item": "MAX_REVIVE"
+  },
+  {
+   "x": 5,
+   "y": 11,
+   "item": "RARE_CANDY"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 8,
+   "y": 7,
+   "item": "PP_MAX"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 18,
+   "y": 7,
+   "who": "SINNOH_ACE_TRAINER_M",
+   "faces": "left",
+   "sees": 3
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "who": "SINNOH_ACE_TRAINER_F",
+   "faces": "left",
+   "sees": 3
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "who": "EXPERT_F",
+   "faces": "right",
+   "sees": 3
+  },
+  {
+   "x": 4,
+   "y": 5,
+   "who": "SINNOH_WORKER",
+   "faces": "down",
+   "sees": 2
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "name": "AlolaUltraDeepSea",
+ "about": "The bottom of a sea that is not ours: a bent way of glassy rock from the hole past a fall and round a black deep, and at its end a shining shape like a tree with an empty chair before it",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraDeep"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.........CCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.........CCCCCC",
+  "CCCCCCCC....wwwwwwCCCCCCCCCCC....llllll....CCC",
+  "CCCCCCC.....wwwwwwCCCCCCCCCCC...llllllll...CCC",
+  "CCCCC........wwwww....ddd......llllllllll..CCC",
+  "CCCCC.........www......dddd....lllllllllll.CCC",
+  "CCCCC...................ddddd.llllllllllll..CC",
+  "CCCCCC..............qqq...ddddllllllllllll..CC",
+  "CCCCCC.dd..........qqqqq...dddllllllllllll..CC",
+  "CCCCCC.dddd.CCCCCCqqqqqqq......lllllllllll..CC",
+  "CCCC....dddd.CCCCCqqqqqqq......llllllllll...CC",
+  "CCC......ddd.CCCCCqqqqqq...C....lllllllll...CC",
+  "CCCuu.........CCCCqqqq.....CC...lllllllldddCCC",
+  "CCCuuu........CCCC.........CC....llllll.dddCCC",
+  "CCCuuuu.......CCCCC.......CCCC....llll...ddCCC",
+  "CCCuuuu.......CCCCCCCCCCCCCCCCCC.........CCCCC",
+  "CCCCuuuu......CCCCCCCCCCCCCCCCCC.........CCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {
+   "what": "waterfall into the pool",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "what": "shining tree",
+   "x": 32,
+   "y": 6
+  },
+  {
+   "what": "empty chair",
+   "x": 35,
+   "y": 15
+  },
+  {
+   "what": "hole back",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "what": "great pale growth",
+   "x": 40,
+   "y": 6
+  },
+  {
+   "what": "pale growth",
+   "x": 29,
+   "y": 6
+  },
+  {
+   "what": "great pale growth",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "what": "pale growth",
+   "x": 42,
+   "y": 13
+  },
+  {
+   "what": "small growth",
+   "x": 34,
+   "y": 19
+  },
+  {
+   "what": "small growth",
+   "x": 42,
+   "y": 10
+  },
+  {
+   "what": "small growth",
+   "x": 28,
+   "y": 11
+  },
+  {
+   "what": "stalagmites",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "stalagmite",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "small growth",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "what": "small growth",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "what": "small growth",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "what": "stalagmite",
+   "x": 12,
+   "y": 14
+  },
+  {
+   "what": "stalagmite",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "what": "small growth",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "what": "stalagmites",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "what": "stalagmite",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "what": "small growth",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "what": "pale growth",
+   "x": 25,
+   "y": 15
+  },
+  {
+   "what": "small growth",
+   "x": 24,
+   "y": 17
+  },
+  {
+   "what": "small growth",
+   "x": 26,
+   "y": 8
+  },
+  {
+   "what": "rubble",
+   "x": 38,
+   "y": 18
+  }
+ ],
+ "items": [
+  {
+   "x": 22,
+   "y": 17,
+   "item": "BIG_PEARL"
+  }
+ ],
+ "marks": {
+  "landing": [9, 18],
+  "hole-back": [9, 17],
+  "guzma": [11, 16],
+  "nihilego": [35, 5],
+  "empty-chair": [35, 18]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  }
+ ]
+}

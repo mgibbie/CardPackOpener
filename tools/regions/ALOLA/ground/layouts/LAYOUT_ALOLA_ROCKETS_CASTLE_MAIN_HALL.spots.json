@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ROCKETS_CASTLE_MAIN_HALL","spots":{"card-key-grunt":[15,8]},"doors":{"mat":{"at":[[12,17],[13,17]],"from":"down"},"left-wing-door":{"at":[[2,3]],"from":"up"},"right-wing-door":{"at":[[23,3]],"from":"up"},"stairs":{"at":[[12,3]],"from":"up"}},"areas":{"choke-archie":[22,6,23,6],"choke-maxie":[12,6,13,6]},"edges":{}}

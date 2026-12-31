@@ -1,0 +1,36 @@
+{
+ "name": "AlolaTapuVillage_EastHouse",
+ "about": "the east house: straw mats and paper screens, and a window full of grey sea",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRoomsSea",
+  "Building"
+ ],
+ "plan": [
+  "PPPPPPPPP",
+  "PPPPPPPPP",
+  "_________",
+  "_________",
+  "_________",
+  "_________",
+  "---------",
+  "---------"
+ ],
+ "stamps": [
+  {"what": "mat on stone", "x": 3, "y": 7, "name": "mat"},
+  {"what": "bucket on stone", "x": 0, "y": 6},
+  {"what": "stool on stone", "x": 7, "y": 6},
+  {"what": "scroll", "x": 1, "y": 0},
+  {"what": "sea window on straw", "x": 3, "y": 0},
+  {"what": "two small beds on straw", "x": 7, "y": 1},
+  {"what": "low table on straw", "x": 1, "y": 3},
+  {"what": "floor cushion", "x": 1, "y": 5},
+  {"what": "floor cushion", "x": 3, "y": 5},
+  {"what": "stool on straw", "x": 5, "y": 2}
+ ],
+ "people": [
+  {"x": 4, "y": 3, "who": "WOMAN_3", "faces": "up"},
+  {"x": 2, "y": 5, "who": "LITTLE_BOY", "faces": "up"}
+ ]
+}

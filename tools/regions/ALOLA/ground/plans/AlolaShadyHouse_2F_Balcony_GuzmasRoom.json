@@ -1,0 +1,41 @@
+{
+ "name": "AlolaShadyHouse_2F_Balcony_GuzmasRoom",
+ "about": "GUZMA's room: a throne of junk under violet light, a chest beside it, and a great deal of floor between him and the door",
+ "kind": "hall",
+ "sheet": ["hoenn", "AlolaShadyrooms", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "M.....lllllllll......M",
+  "M.....lllllllll......M",
+  "M.....lllllllll......M",
+  "M.....lllllllll......M",
+  "M.....lllllllll......M",
+  "M.....lllllllll......M",
+  "M....................M",
+  "MMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 10, "y": 11, "name": "mat"},
+  {"what": "throne of junk on violet light", "x": 8, "y": 3},
+  {"what": "violet lamp", "x": 5, "y": 1},
+  {"what": "violet lamp", "x": 13, "y": 1},
+  {"what": "crown on the wall", "x": 2, "y": 2},
+  {"what": "crown on the wall", "x": 16, "y": 2},
+  {"what": "chest under black shirts", "x": 16, "y": 4},
+  {"what": "worn armchair", "x": 2, "y": 5},
+  {"what": "empty cans", "x": 2, "y": 8},
+  {"what": "rubbish", "x": 17, "y": 9},
+  {"what": "worn armchair", "x": 19, "y": 8}
+ ],
+ "people": [
+  {"x": 10, "y": 8, "who": "TEAM_AQUA_MEMBER_M", "faces": "down"}
+ ],
+ "marks": {
+  "guzma": [10, 8],
+  "chest": [17, 7],
+  "yungoos": [5, 6]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "name": "AlolaKonikoniCity_LanasHouse",
+ "about": "LANA's house: nets and glass floats on the wall, a window on the sea, and two small sisters who wait for her",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaRoomsSea", "Building"],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".rrrrr...",
+  ".rrrrr...",
+  ".rrrrr...",
+  ".rrrrr...",
+  ".rrrrr...",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 4, "y": 7, "name": "mat"},
+  {"what": "nets and floats", "x": 0, "y": 0},
+  {"what": "sea window", "x": 4, "y": 0},
+  {"what": "two small beds", "x": 7, "y": 1},
+  {"what": "low table on mat", "x": 2, "y": 4},
+  {"what": "floor cushion on mat", "x": 2, "y": 3},
+  {"what": "floor cushion on mat", "x": 3, "y": 3},
+  {"what": "stool", "x": 8, "y": 6},
+  {"what": "bucket", "x": 7, "y": 6}
+ ],
+ "people": [
+  {"x": 6, "y": 4, "who": "LITTLE_GIRL", "faces": "left"},
+  {"x": 0, "y": 5, "who": "LITTLE_GIRL", "faces": "right"}
+ ],
+ "marks": {
+  "sister-1": [6, 4],
+  "sister-2": [0, 5],
+  "lana": [4, 3]
+ }
+}

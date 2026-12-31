@@ -1,0 +1,35 @@
+{
+ "name": "AlolaUlaulaBeach_TutorsHut",
+ "about": "the hut of the one who teaches moves for Battle Points: a wheel of prizes taller than its owner, a board beside it with what every pupil has reached, and before the sea window a table for two on a plaited mat with nobody at it",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaShop",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".rrrrr...",
+  ".rrrrr...",
+  ".rrrrr...",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 7, "name": "mat"},
+  {"what": "sea window", "x": 1, "y": 0},
+  {"what": "best times", "x": 5, "y": 0},
+  {"what": "table for two", "x": 1, "y": 4},
+  {"what": "wheel of prizes", "x": 6, "y": 2},
+  {"what": "flowers", "x": 0, "y": 2},
+  {"what": "flowers", "x": 8, "y": 6}
+ ],
+ "people": [
+  {"x": 5, "y": 2, "who": "teacher", "faces": "down"}
+ ],
+ "marks": {
+  "teacher": [5, 2]
+ }
+}

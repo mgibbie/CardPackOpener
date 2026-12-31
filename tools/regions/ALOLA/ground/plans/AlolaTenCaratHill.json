@@ -1,0 +1,92 @@
+{
+ "name": "AlolaTenCaratHill",
+ "about": "Ten Carat Hill: two arches of grey rock like the ribs of a whale stand over the way in, crystals glint in the walls and by a pool with a light far down; a door north into the hollow, and a long passage west behind a heavy block",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCaveRib"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCC.lll.CCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCC..llll.CCCCCCCCCCCC",
+  "CCCCCC....CCCCCCCCC..lll...CCCCCCCCCCC",
+  "CCCC........CCCCCCC........CCCCCCCCCCC",
+  "CCCC.........CCCCCCC.....CCCCCCCCCCCCC",
+  "CCCC..........CCCCCC....CCCCCC.....CCC",
+  "CCCCC..........CCCCC....CCCCC.......CC",
+  "CCCCCCC..........CC.....CCC...uuuu...C",
+  "CCCCCCCCCC...............C..uuuuuuu..C",
+  "CCCCCCCCCCCC...............uuuuuuuu..C",
+  "CCCCCCCCCCCCC............uuuuuuuuu...C",
+  "CCCCCCCCCCCCC...........uuuuuuuu....CC",
+  "CCCCCCCCCCCCCC...........uuuuu.....CCC",
+  "CCC...CCCCCCCC....................CCCC",
+  "CC...............................CCCCC",
+  "CC.....CCCCCCC..................CCCCCC",
+  "CC....CCCCCCCCC...............CCCCCCCC",
+  "CCC...CCCCCCCCCC............CCCCCCCCCC",
+  "CCC...CCCCCCCCCCC..lll.....CCCCCCCCCCC",
+  "CCC.lllCCCCCCCCCCCCllll..CCCCCCCCCCCCC",
+  "CCCClllCCCCCCCCCCCCClll.CCCCCCCCCCCCCC",
+  "CCCC...CCCCCCCCCCCCC...CCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "blocks": [
+  {"x": 10, "y": 17, "what": "strength" }
+ ],
+ "stamps": [
+  {"what": "way out", "x": 20, "y": 24, "name": "mouth" },
+  {"what": "way out", "x": 4, "y": 24, "name": "west-passage" },
+  {"what": "cave mouth", "x": 22, "y": 1, "name": "north-door" },
+  {"what": "arch of ribs", "x": 19, "y": 17 },
+  {"what": "arch of ribs", "x": 17, "y": 12 },
+  {"what": "large crystal", "x": 13, "y": 11 },
+  {"what": "large crystal", "x": 25, "y": 17 },
+  {"what": "crystal", "x": 5, "y": 6 },
+  {"what": "crystal", "x": 30, "y": 7 },
+  {"what": "crystal", "x": 3, "y": 17 },
+  {"what": "crystal", "x": 28, "y": 16 },
+  {"what": "small crystal", "x": 16, "y": 17 },
+  {"what": "small crystal", "x": 24, "y": 6 },
+  {"what": "small crystal", "x": 9, "y": 9 },
+  {"what": "small crystal", "x": 35, "y": 14 },
+  {"what": "small crystal", "x": 34, "y": 9 },
+  {"what": "small crystal", "x": 28, "y": 8 },
+  {"what": "small crystal", "x": 14, "y": 15 },
+  {"what": "boulder", "x": 15, "y": 18 },
+  {"what": "stalagmites", "x": 10, "y": 6 },
+  {"what": "stalagmite", "x": 19, "y": 6 },
+  {"what": "stalagmite", "x": 31, "y": 16 },
+  {"what": "stalagmite", "x": 11, "y": 9 },
+  {"what": "stalagmite", "x": 2, "y": 18 },
+  {"what": "rubble", "x": 12, "y": 9 },
+  {"what": "rubble", "x": 20, "y": 9 },
+  {"what": "rubble", "x": 3, "y": 20 },
+  {"what": "rock in the water", "x": 31, "y": 11 },
+  {"what": "rock in the water", "x": 26, "y": 13 },
+  {"what": "glints in the wall", "x": 13, "y": 5 },
+  {"what": "glints in the wall", "x": 6, "y": 3 },
+  {"what": "glints in the wall", "x": 33, "y": 6 },
+  {"what": "glints in the wall", "x": 9, "y": 14 },
+  {"what": "glints in the wall", "x": 2, "y": 14 },
+  {"what": "glints in the wall", "x": 20, "y": 2 },
+  {"what": "glints in the wall", "x": 25, "y": 3 }
+ ],
+ "items": [
+  {"x": 21, "y": 16, "item": "X_ATTACK" },
+  {"x": 7, "y": 6, "item": "PROTEIN" }
+ ],
+ "hidden": [
+  {"x": 35, "y": 12, "item": "ELIXIR" }
+ ],
+ "moves": [
+  "smash",
+  "surf",
+  "strength"
+ ]
+}

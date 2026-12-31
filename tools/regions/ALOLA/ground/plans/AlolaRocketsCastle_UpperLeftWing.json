@@ -1,0 +1,135 @@
+{
+ "name": "AlolaRocketsCastle_UpperLeftWing",
+ "about": "five tall rooms with red arrows in the floor, which carry whoever steps on them until they end; walls of light leave no other way, and not every arrow leads on",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaRocketcastle",
+  "Building"
+ ],
+ "reasons": [
+  {
+   "what": "the same thing more than three times",
+   "why": "five rooms in one map, furnished from one store"
+  }
+ ],
+ "items": [
+  {
+   "x": 36,
+   "y": 16,
+   "item": "REVIVE"
+  },
+  {
+   "x": 27,
+   "y": 24,
+   "item": "ZINC"
+  },
+  {
+   "x": 12,
+   "y": 16,
+   "item": "HP_UP"
+  },
+  {
+   "x": 1,
+   "y": 18,
+   "item": "HYPER_POTION"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 41,
+   "y": 13,
+   "who": "ROCKET_M",
+   "faces": "down",
+   "sees": 2
+  },
+  {
+   "x": 33,
+   "y": 14,
+   "who": "ROCKET_F",
+   "faces": "right",
+   "sees": 2
+  },
+  {
+   "x": 25,
+   "y": 5,
+   "who": "ROCKET_M",
+   "faces": "left",
+   "sees": 3
+  },
+  {
+   "x": 6,
+   "y": 15,
+   "who": "ROCKET_F",
+   "faces": "right",
+   "sees": 2
+  },
+  {
+   "x": 2,
+   "y": 16,
+   "who": "ROCKET_M",
+   "faces": "right",
+   "sees": 3
+  }
+ ],
+ "plan": [
+  "MMMMMMMMMMXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWMXMWWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWMXMWWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWMXMWWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWWWWM",
+  "M..rrr...MXM................MM................M",
+  "M..rrr...MXM................MM................M",
+  "M..rrr...MXM.......MM.......MM...5..5MM.......M",
+  "M..rrr...MXM.51115.MM4.....5MM.4.3.43MM....5..M",
+  "M..rrr...MXM=3...4=MM4=====3MM=4=3=43MM....3.4M",
+  "M..555..4MXM=3...4=MM4=11113MM=4=3=43MM....3=4M",
+  "M..333..4MMM=3...4=MM4=3====MM=4=3=43MM====3=4M",
+  "M==333==4WWW=3...4=MM4=32222WW=113=43MM...=3=4M",
+  "M..333..4WWW.52225.MM5......WW=====43MM...=3.4M",
+  "M..333..4WWW.......MM.......WW.....43MM...=..5M",
+  "M.......5..........MM..............5.MM...=...M",
+  "M..................MM................MM5..=5..M",
+  "M........MMM.......MM......5MM.......MM3.4=3.4M",
+  "M........MXMMMMMMMMMM4.....3MMMMMMMMMMM3=4=3=4M",
+  "M........MXXXXXXXXXXM4=====3MXXXXXXXXXM3=4=3=4M",
+  "MMMMMMMMMMXXXXXXXXXXM4.....3MXXXXXXXXXM3=4=3=4M",
+  "XXXXXXXXXXXXXXXXXXXXM4.....3MXXXXXXXXXM3.4.3.4M",
+  "XXXXXXXXXXXXXXXXXXXXM5......MXXXXXXXXXM..5...5M",
+  "XXXXXXXXXXXXXXXXXXXXM.......MXXXXXXXXXM.......M",
+  "XXXXXXXXXXXXXXXXXXXXM.......MXXXXXXXXXM.......M",
+  "XXXXXXXXXXXXXXXXXXXXM.......MXXXXXXXXXM.......M",
+  "XXXXXXXXXXXXXXXXXXXXMMMMMMMMMXXXXXXXXXMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 41, "y": 25, "name": "way-in"},
+  {"what": "crate with an R", "x": 39, "y": 22},
+  {"what": "crate with an R", "x": 44, "y": 22},
+  {"what": "banner with an R", "x": 41, "y": 1},
+  {"what": "window of a red night", "x": 44, "y": 1},
+  {"what": "torch", "x": 39, "y": 4},
+  {"what": "torch", "x": 45, "y": 4},
+  {"what": "red sofa", "x": 39, "y": 11},
+  {"what": "window of a red night", "x": 31, "y": 1},
+  {"what": "banner with an R", "x": 34, "y": 1},
+  {"what": "torch", "x": 30, "y": 4},
+  {"what": "crate with an R", "x": 33, "y": 15},
+  {"what": "window of a red night", "x": 23, "y": 1},
+  {"what": "banner with an R", "x": 25, "y": 1},
+  {"what": "tank of red light", "x": 24, "y": 13},
+  {"what": "crate with an R", "x": 23, "y": 21},
+  {"what": "crate with an R", "x": 25, "y": 21},
+  {"what": "torch", "x": 27, "y": 4},
+  {"what": "banner with an R", "x": 13, "y": 1},
+  {"what": "window of a red night", "x": 16, "y": 1},
+  {"what": "red cat, asleep", "x": 14, "y": 8},
+  {"what": "torch", "x": 12, "y": 4},
+  {"what": "torch", "x": 18, "y": 13},
+  {"what": "black door", "x": 3, "y": 1, "name": "cyruss-room-door"},
+  {"what": "torch", "x": 2, "y": 4},
+  {"what": "torch", "x": 6, "y": 4},
+  {"what": "banner with an R", "x": 1, "y": 1},
+  {"what": "window of a red night", "x": 7, "y": 1},
+  {"what": "crate with an R", "x": 1, "y": 13},
+  {"what": "crate with an R", "x": 4, "y": 16}
+ ]
+}

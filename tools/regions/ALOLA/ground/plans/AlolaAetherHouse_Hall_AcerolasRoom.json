@@ -1,0 +1,41 @@
+{
+ "name": "AlolaAetherHouse_Hall_AcerolasRoom",
+ "about": "ACEROLA's room: a family tree over the whole back wall with its top in gold, a small red bed, a shelf of old books and a cushion on a blue mat before them",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaAetherHome",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...ppppp...",
+  "...ppppp...",
+  "...ppppp...",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 7, "name": "mat"},
+  {"what": "family tree, gold at its top", "x": 2, "y": 0},
+  {"what": "small red bed", "x": 0, "y": 2},
+  {"what": "bookcase", "x": 9, "y": 0},
+  {"what": "plant", "x": 9, "y": 6},
+  {"what": "two small drawings", "x": 0, "y": 0},
+  {"what": "lamp", "x": 2, "y": 2},
+  {"what": "chest of papers", "x": 9, "y": 3},
+  {"what": "visitor's chair", "x": 8, "y": 5},
+  {"what": "cushion on mat", "x": 4, "y": 4},
+  {"what": "chest of toys", "x": 0, "y": 6}
+ ],
+ "reasons": [
+  {"what": "nobody", "why": "the room is empty until ACEROLA comes home after the League"}
+ ],
+ "marks": {
+  "porygon": [6, 4],
+  "up-grade": [8, 2],
+  "acerola": [5, 2]
+ }
+}

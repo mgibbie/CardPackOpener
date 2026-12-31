@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_AKALA_OUTSKIRTS","spots":{"fly-landing":[8,30],"plumeria":[16,6],"grunt-left":[15,6],"grunt-right":[17,6],"fishing-spot-1":[32,26],"fishing-spot-2":[14,39],"route-sign":[7,29],"ruins-sign":[13,10]},"doors":{},"areas":{"choke-plumeria1":[15,6,17,6]},"edges":{"west":{"from":30,"to":32},"north":{"from":15,"to":17}}}

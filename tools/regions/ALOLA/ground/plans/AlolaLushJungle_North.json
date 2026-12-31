@@ -1,0 +1,148 @@
+{
+ "name": "AlolaLushJungle_North",
+ "about": "Lush Jungle, north: a glade with one great mossy rock and pink flowers grown thick on its shaded side, under a stepped cliff where a stream falls and runs off to a pool; a fallen trunk lies across the stream, and in the west a hollow log lies over a ditch",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaJungle"
+ ],
+ "warps": [
+  {"x": 6, "y": 12, "name": "log", "from": "right"},
+  {"x": 6, "y": 13, "name": "log", "from": "right"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTCCCCCCCCCCCCCCCCCCCCTT",
+  "TTTTTTTTTTTTTTCCCCCCCCCCCCCCCCCCCCTT",
+  "TTTTTTTT......CCCCCCCCCCCCCCCCCCCCTT",
+  "TTTTTTTT......CCCCCCCCCCCCCCCCCCC.TT",
+  "TTTTTT...........CCCCCCCCCCCCC..TTTT",
+  "TTTTTT.............CCCCCCCC.....TTTT",
+  "TTTTTT......iiii....wwwww.......TTTT",
+  "TTTTTT....iiiiiii...wwwwww......TTTT",
+  "TTTTTT....iiiiiiii..wwwww.........TT",
+  "TTwwTT...iiii...ii...wwww...,,,...TT",
+  "TT.ww.....iii...ii....www..,,,,,..TT",
+  "TT.www....iii.........wwww.,,.....TT",
+  "TT.www.....ii.........wwwww,,.....TT",
+  "TT.www................wwwwwww.....TT",
+  "TTwwww.................wwwwwwwTTTTTT",
+  "TTwww...................wwwwwwTTTTTT",
+  "TTTTTT......ddd.....TTTT.wwwwwTTTTTT",
+  "TTTTTT......ddd.....TTTT....TTTTTTTT",
+  "TTTTTTTTTT...ddd......TTTTTTTTTTTTTT",
+  "TTTTTTTTTT...ddd......TTTTTTTTTTTTTT",
+  "TTTTTTTT.....dddd.........TTTTTTTTTT",
+  "TTTTTTTT.,,,..dddd........TTTTTTTTTT",
+  "TTTTTT.,,,,,...dddd...,,,...TTTTTTTT",
+  "TTTTTT..,,,,,..dddd..,,,,...TTTTTTTT",
+  "TTTTTT..,,,,,,,.dddd.,,,,...TTTTTTTT",
+  "TTTTTT...,,,,,,.ddd.,,,,,...TTTTTTTT",
+  "TTTTTTTTTTTT....ddd.....TTTTTTTTTTTT",
+  "TTTTTTTTTTTT....ddd.....TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTdddnTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTdddnTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [14, 0],
+    [14, 3],
+    [17, 3],
+    [17, 4],
+    [19, 4],
+    [19, 5],
+    [26, 5],
+    [26, 4],
+    [29, 4],
+    [29, 3],
+    [32, 3],
+    [32, 2],
+    [34, 2],
+    [34, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [17, 0],
+    [17, 1],
+    [20, 1],
+    [20, 2],
+    [25, 2],
+    [25, 1],
+    [28, 1],
+    [28, 0]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "waterfall", "x": 21, "y": 4},
+  {"what": "trunk bridge west end", "x": 20, "y": 9},
+  {"what": "trunk bridge", "x": 21, "y": 9},
+  {"what": "trunk bridge", "x": 22, "y": 9},
+  {"what": "trunk bridge", "x": 23, "y": 9},
+  {"what": "trunk bridge", "x": 24, "y": 9},
+  {"what": "trunk bridge east end", "x": 25, "y": 9},
+  {"what": "trunk bridge west end", "x": 2, "y": 12},
+  {"what": "trunk bridge", "x": 3, "y": 12},
+  {"what": "trunk bridge", "x": 4, "y": 12},
+  {"what": "trunk bridge", "x": 5, "y": 12},
+  {"what": "hollow log, mouth to the east", "x": 6, "y": 12},
+  {"what": "mossy rock", "x": 13, "y": 8},
+  {"what": "giant leaves", "x": 9, "y": 3},
+  {"what": "giant leaves", "x": 16, "y": 13},
+  {"what": "giant leaves", "x": 7, "y": 8},
+  {"what": "giant leaves", "x": 29, "y": 7},
+  {"what": "giant leaves", "x": 8, "y": 22},
+  {"what": "giant leaves", "x": 22, "y": 20},
+  {"what": "jungle plant", "x": 12, "y": 3},
+  {"what": "jungle plant", "x": 6, "y": 9},
+  {"what": "jungle plant", "x": 18, "y": 6},
+  {"what": "jungle plant", "x": 27, "y": 7},
+  {"what": "jungle plant", "x": 18, "y": 16},
+  {"what": "jungle plant", "x": 11, "y": 20},
+  {"what": "jungle plant", "x": 21, "y": 18},
+  {"what": "jungle plant", "x": 32, "y": 9},
+  {"what": "jungle plant", "x": 10, "y": 18},
+  {"what": "fern", "x": 8, "y": 5},
+  {"what": "fern", "x": 19, "y": 14},
+  {"what": "fern", "x": 9, "y": 14},
+  {"what": "fern", "x": 28, "y": 6},
+  {"what": "fern", "x": 31, "y": 11},
+  {"what": "fern", "x": 12, "y": 23},
+  {"what": "fern", "x": 26, "y": 22},
+  {"what": "fern", "x": 17, "y": 15},
+  {"what": "hibiscus", "x": 18, "y": 11},
+  {"what": "hibiscus", "x": 10, "y": 14},
+  {"what": "hibiscus", "x": 20, "y": 22},
+  {"what": "hibiscus", "x": 7, "y": 24},
+  {"what": "hibiscus", "x": 19, "y": 8},
+  {"what": "mossy boulder", "x": 29, "y": 10},
+  {"what": "mossy boulder", "x": 25, "y": 23},
+  {"what": "mossy boulder", "x": 7, "y": 14}
+ ],
+ "exits": [
+  {"side": "down", "from": 16, "to": 18}
+ ],
+ "items": [
+  {"x": 8, "y": 11, "item": "REVIVAL_HERB"},
+  {"x": 31, "y": 6, "item": "HEAL_POWDER"},
+  {"x": 6, "y": 24, "item": "MAX_REVIVE"}
+ ],
+ "hidden": [
+  {"x": 12, "y": 18, "item": "HYPER_POTION"}
+ ],
+ "trainers": [
+  {"x": 17, "y": 12, "who": "WOMAN_3", "faces": "left", "sees": 3}
+ ],
+ "signs": [
+  {"x": 11, "y": 17, "board": "wooden board", "name": "jungle-north-sign"}
+ ],
+ "marks": {
+  "mossy-rock": [14, 11],
+  "captain-mallow": [15, 13],
+  "forage-revival-herb": [8, 11],
+  "totem-helper": [26, 12]
+ }
+}

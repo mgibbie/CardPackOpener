@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_PLANK_BRIDGE","spots":{"choke-league-ruins":[29,8],"nebby":[15,8],"spearow-1":[14,8],"spearow-2":[16,8],"spearow-3":[17,8],"lillie":[6,8],"sparkling-stone":[21,8],"solgaleo-lunala":[29,10],"ruins-sign":[26,10]},"doors":{"ruins-door":{"at":[[29,7]],"from":"up"}},"areas":{},"edges":{"west":{"from":7,"to":9}}}

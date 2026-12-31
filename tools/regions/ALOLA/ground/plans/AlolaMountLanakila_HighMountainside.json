@@ -1,0 +1,563 @@
+{
+ "name": "AlolaMountLanakila_HighMountainside",
+ "about": "Deep snow above the clouds: the trodden way winds up two rises between ice pillars, finds lie off it in the drifts, and near the top the first flags of the League stand in the snow",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaPeak"
+ ],
+ "lowest": 5,
+ "plan": [
+  "..............dddd................",
+  "CCCCCCCCCCCC..dddd..CCCCCCCCCCCCCC",
+  "CCCCCCCCCCCC..dddd..CCCCCCCCCCCCCC",
+  "CCCCCCCCC.....dddd.......CCCCCCCCC",
+  "CCCCCCCCC.....ddddd...........CCCC",
+  "CCCCCCCCC......ddddd......,,,.CCCC",
+  "CCCCCCCCCC......ddddd.....,,,.CCCC",
+  "CCCCCCCCCCCCCCC..dddd...CCCCCCCCCC",
+  "CCCCCCCCC.....C...ddd...C......CCC",
+  "CCCCCCCCC.....CCCCSSSCCCC......CCC",
+  "CCC.........ddddddddd...........CC",
+  "CCC.....dddddddddd..............CC",
+  "CC.....dddd...................CCCC",
+  "CCCCCCCSSSCCC................CCCCC",
+  "CC.....ddd..C.......CCCCCCCCCCCCCC",
+  "CC.....dddd.C..............CCCCCCC",
+  "CC......dddddCCCCCCC..........dddd",
+  "CC......dddddddddddddddddddddddddd",
+  "CC........dddddddddddddddddddddddd",
+  "CCC.........dddd..................",
+  "CCC.........ddd.....TT......TTTTTT",
+  "CCCCCCCCCC..ddd.....TT......TTTTTT",
+  "CCCC.....C..ddd.........CCCCCCCCCC",
+  ".........CCCSSSCCCCCCCCCC.........",
+  "TTTT.......dddd..,,,,.....TTTTTTTT",
+  "TTTT,,,...ddd...,,,,,,....TTTTTTTT",
+  "TTTT,,,,,........,,,,.TTTTTTTTTTTT",
+  "TTTT.,,,,.............TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     22
+    ],
+    [
+     4,
+     22
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     9,
+     23
+    ],
+    [
+     24,
+     23
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     33,
+     22
+    ],
+    [
+     33,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     13
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     20,
+     16
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     27,
+     14
+    ],
+    [
+     27,
+     15
+    ],
+    [
+     33,
+     15
+    ],
+    [
+     33,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     14,
+     7
+    ],
+    [
+     14,
+     9
+    ],
+    [
+     24,
+     9
+    ],
+    [
+     24,
+     7
+    ],
+    [
+     33,
+     7
+    ],
+    [
+     33,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     11,
+     1
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     20,
+     1
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     25,
+     2
+    ],
+    [
+     25,
+     3
+    ],
+    [
+     30,
+     3
+    ],
+    [
+     30,
+     6
+    ],
+    [
+     33,
+     6
+    ],
+    [
+     33,
+     1
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     33,
+     9
+    ],
+    [
+     32,
+     9
+    ],
+    [
+     32,
+     11
+    ],
+    [
+     30,
+     11
+    ],
+    [
+     30,
+     13
+    ],
+    [
+     33,
+     13
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     2,
+     20
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     14
+    ]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {
+   "what": "flag blue",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "what": "flag blue",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "what": "flag gold",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "what": "flag violet",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "what": "ice pillar",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "what": "ice pillar",
+   "x": 27,
+   "y": 9
+  },
+  {
+   "what": "small ice pillar",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "small ice pillar",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "ice block",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "what": "pine",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "what": "young pine",
+   "x": 24,
+   "y": 10
+  },
+  {
+   "what": "young pine",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "what": "young pine",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "what": "young pine",
+   "x": 29,
+   "y": 9
+  },
+  {
+   "what": "boulder",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "what": "boulder",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "what": "small rock",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "what": "snow heap",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "what": "snow heap",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "what": "ice pillar",
+   "x": 22,
+   "y": 11
+  },
+  {
+   "what": "small ice pillar",
+   "x": 25,
+   "y": 12
+  },
+  {
+   "what": "boulder",
+   "x": 27,
+   "y": 13
+  },
+  {
+   "what": "snow heap",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "what": "boulder",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "what": "snow heap",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "what": "small rock",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "what": "boulder",
+   "x": 24,
+   "y": 21
+  },
+  {
+   "what": "boulder",
+   "x": 25,
+   "y": 23
+  },
+  {
+   "what": "boulder",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "what": "small rock",
+   "x": 8,
+   "y": 24
+  },
+  {
+   "what": "boulder",
+   "x": 10,
+   "y": 25
+  },
+  {
+   "what": "snow heap",
+   "x": 17,
+   "y": 26
+  },
+  {
+   "what": "ice pillar",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "what": "boulder",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "boulder",
+   "x": 20,
+   "y": 0
+  }
+ ],
+ "exits": [
+  {
+   "side": "right",
+   "from": 16,
+   "to": 18
+  },
+  {
+   "side": "up",
+   "from": 14,
+   "to": 17
+  }
+ ],
+ "items": [
+  {
+   "x": 18,
+   "y": 14,
+   "item": "MAX_REVIVE"
+  },
+  {
+   "x": 28,
+   "y": 8,
+   "item": "PP_MAX"
+  },
+  {
+   "x": 7,
+   "y": 26,
+   "item": "SWEET_HEART"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 21,
+   "y": 11,
+   "who": "EXPERT_M",
+   "faces": "left",
+   "sees": 3
+  }
+ ],
+ "signs": [
+  {
+   "x": 12,
+   "y": 5,
+   "board": "wooden board",
+   "name": "league-sign"
+  }
+ ]
+}

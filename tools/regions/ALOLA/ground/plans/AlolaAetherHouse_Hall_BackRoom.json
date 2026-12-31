@@ -1,0 +1,43 @@
+{
+ "name": "AlolaAetherHouse_Hall_BackRoom",
+ "about": "the back room: two small beds for the little ones and between them a basket with a cushion for their YUNGOOS",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaAetherHome",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  ".....pppp..",
+  ".....pppp..",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 2, "y": 7, "name": "mat"},
+  {"what": "small blue bed", "x": 3, "y": 2},
+  {"what": "small red bed", "x": 8, "y": 2},
+  {"what": "box of supplies", "x": 0, "y": 2},
+  {"what": "lamp", "x": 7, "y": 2},
+  {"what": "plant", "x": 0, "y": 5},
+  {"what": "visitor's chair", "x": 10, "y": 2},
+  {"what": "basket with a cushion", "x": 5, "y": 3},
+  {"what": "window", "x": 5, "y": 0},
+  {"what": "two small drawings", "x": 1, "y": 0},
+  {"what": "chest of toys", "x": 9, "y": 6},
+  {"what": "bricks on mat", "x": 6, "y": 5},
+  {"what": "bricks", "x": 3, "y": 6}
+ ],
+ "people": [
+  {"x": 2, "y": 4, "who": "LITTLE_BOY", "faces": "down"}
+ ],
+ "marks": {
+  "yungoos": [7, 5],
+  "child-1": [2, 3],
+  "child-2": [7, 6]
+ }
+}

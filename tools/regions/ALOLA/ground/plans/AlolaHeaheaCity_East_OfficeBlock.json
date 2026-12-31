@@ -1,0 +1,144 @@
+{
+ "name": "AlolaHeaheaCity_East_OfficeBlock",
+ "about": "[ours] the hall under the offices: the porter at his desk under a board with the names of the three firms, and surfboards on legs to wait on",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaTownRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {"what": "window", "x": 9, "y": 0},
+  {"what": "window", "x": 10, "y": 0},
+  {"what": "stool", "x": 7, "y": 6},
+  {"what": "stool", "x": 9, "y": 6},
+  {"what": "plant", "x": 8, "y": 6},
+  {
+   "what": "mat",
+   "x": 7,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "stairs up",
+   "x": 11,
+   "y": 0,
+   "name": "stairs"
+  },
+  {
+   "what": "board with three names",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "window",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "window",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "desk of the bureau",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "surfboard for a bench",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "surfboard for a bench",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "stool",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "what": "stool",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "what": "plant by the wall",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "plant by the wall",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "x": 9,
+   "y": 2,
+   "who": "MAN_5",
+   "faces": "down"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "who": "surfer",
+   "faces": "down"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "who": "MAN_3",
+   "faces": "up"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "who": "WOMAN_2",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "board": [
+   7,
+   2
+  ]
+ },
+ "reasons": [
+  {
+   "what": "the ground floor",
+   "why": "the notes name the second and the third floor only"
+  }
+ ]
+}

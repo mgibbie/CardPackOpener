@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_AETHER_PARADISE_COURT","spots":{"guard-gate":[29,36],"guard-west":[12,24],"guard-east":[46,24],"guard-steps":[29,16],"sweeper":[23,14],"faba-stands":[29,32]},"doors":{"mansion-door":{"at":[[29,11]],"from":"up"},"south-gate":{"at":[[28,41],[29,41],[30,41]],"from":"down"}},"areas":{"choke-guzma3":[29,12,29,12]},"edges":{}}

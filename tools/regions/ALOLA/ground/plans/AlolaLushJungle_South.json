@@ -1,0 +1,118 @@
+{
+ "name": "AlolaLushJungle_South",
+ "about": "Lush Jungle, south: four paths meet round a stand of leaves as big as doors; a gate of posts stands across the way in from the south, a passage of tall grass goes up on the right, and pink and red flowers fill the hollows",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaJungle"
+ ],
+ "warps": [
+  {"x": 16, "y": 29, "name": "south-gate", "from": "down"},
+  {"x": 17, "y": 29, "name": "south-gate", "from": "down"},
+  {"x": 18, "y": 29, "name": "south-gate", "from": "down"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTdddnTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTdddnTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..dddnTTTTTT....TTTTTT",
+  "TTTTTTTTTTTTTT..dddnTTTTTT.,,.TTTTTT",
+  "TTTTTTTTTTTT...dddd.TTTTTT..,,,.TTTT",
+  "TTTTTTTTTTTT..dddd..TTTTTT..,,,,TTTT",
+  "TTTTTT.iiii...ddd.....TTTT.,,,,,TTTT",
+  "TTTTTTiiiii..dddd.....TTTT,,,,,.TTTT",
+  "TTTT..i.....dddddddd....TT.,,,,,TTTT",
+  "TTTT........dddddddddd..TT.,,,,,TTTT",
+  "ddddddd...ddddd.....ddd.TT.,..TTTTTT",
+  "dddddddddddddd......ddd.TT,,..TTTTTT",
+  "dddddddddddddd......dddddddddddddddd",
+  "....ddddd..dddd.....dddddddddddddddd",
+  "TTTT,.......dddddddddd.....ddddddddd",
+  "TTTT,........dddddddd...............",
+  "TTTT.,,,,.TT...dddddd...........TTTT",
+  "TTTT,,,,,.TT....dddd............TTTT",
+  "TTTT,,,.TTTT.....ddd..TTTTaaa.....TT",
+  "TTTT....TTTT.....ddd..TTTTaaa.....TT",
+  "TTTTTTTTTTTTTT..ddd.TTTTaaaaaaa...TT",
+  "TTTTTTTTTTTTTT..ddd.TTTT..aaaaaa..TT",
+  "TTTTTTTTTTTTTT..ddd.TTTTTT......TTTT",
+  "TTTTTTTTTTTTTT..ddd.TTTTTT......TTTT",
+  "TTTTTTTTTTTTTTxxdddxxxTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..ddd...TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..ddd...TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..ddd...TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTdddnTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTdddnTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "giant leaves", "x": 15, "y": 10},
+  {"what": "giant leaves", "x": 17, "y": 12},
+  {"what": "giant leaves", "x": 7, "y": 8},
+  {"what": "giant leaves", "x": 18, "y": 6},
+  {"what": "giant leaves", "x": 26, "y": 15},
+  {"what": "giant leaves", "x": 29, "y": 18},
+  {"what": "giant leaves", "x": 5, "y": 14},
+  {"what": "jungle plant", "x": 19, "y": 10},
+  {"what": "jungle plant", "x": 15, "y": 12},
+  {"what": "jungle plant", "x": 13, "y": 5},
+  {"what": "jungle plant", "x": 23, "y": 15},
+  {"what": "jungle plant", "x": 12, "y": 17},
+  {"what": "jungle plant", "x": 4, "y": 8},
+  {"what": "jungle plant", "x": 31, "y": 15},
+  {"what": "jungle plant", "x": 21, "y": 25},
+  {"what": "jungle plant", "x": 28, "y": 10},
+  {"what": "fern", "x": 18, "y": 11},
+  {"what": "fern", "x": 22, "y": 9},
+  {"what": "fern", "x": 24, "y": 16},
+  {"what": "fern", "x": 13, "y": 18},
+  {"what": "fern", "x": 15, "y": 25},
+  {"what": "fern", "x": 11, "y": 8},
+  {"what": "fern", "x": 9, "y": 14},
+  {"what": "fern", "x": 1, "y": 13},
+  {"what": "fern", "x": 34, "y": 15},
+  {"what": "fern", "x": 21, "y": 9},
+  {"what": "hibiscus", "x": 0, "y": 13},
+  {"what": "hibiscus", "x": 35, "y": 15},
+  {"what": "hibiscus", "x": 16, "y": 13},
+  {"what": "hibiscus", "x": 19, "y": 23},
+  {"what": "hibiscus", "x": 14, "y": 20},
+  {"what": "hibiscus", "x": 20, "y": 17},
+  {"what": "mossy boulder", "x": 32, "y": 19},
+  {"what": "mossy boulder", "x": 14, "y": 21}
+ ],
+ "exits": [
+  {"side": "up", "from": 16, "to": 18},
+  {"side": "left", "from": 10, "to": 12},
+  {"side": "right", "from": 12, "to": 14}
+ ],
+ "items": [
+  {"x": 27, "y": 2, "item": "MAX_REVIVE"},
+  {"x": 28, "y": 22, "item": "NEST_BALL"},
+  {"x": 5, "y": 18, "item": "SUPER_POTION"},
+  {"x": 10, "y": 7, "item": "TINY_MUSHROOM"},
+  {"x": 31, "y": 21, "item": "BIG_MUSHROOM"}
+ ],
+ "hidden": [
+  {"x": 9, "y": 16, "item": "X_DEFENSE"}
+ ],
+ "trainers": [
+  {"x": 20, "y": 18, "who": "LASS", "faces": "left", "sees": 2},
+  {"x": 25, "y": 13, "who": "WOMAN_1", "faces": "down", "sees": 1}
+ ],
+ "signs": [
+  {"x": 11, "y": 9, "board": "wooden board", "name": "jungle-sign"}
+ ],
+ "reasons": [
+  {"what": "longest straight on the way", "why": "the west and the east path lie in line, but the stand of leaves stands between them and everybody goes round it"},
+  {"what": "turns per 20 steps", "why": "the same"}
+ ],
+ "marks": {
+  "captain": [17, 22],
+  "kukui": [18, 26],
+  "fly-landing": [17, 17],
+  "rustling-patch": [7, 16],
+  "forage-tiny-mushroom": [10, 8]
+ },
+ "areas": {
+  "captains-gate": [16, 24, 18, 24]
+ }
+}

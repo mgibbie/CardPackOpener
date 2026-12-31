@@ -1,0 +1,66 @@
+{
+ "name": "AlolaKonikoniCity_LighthousePoint",
+ "about": "Konikoni City, the lighthouse point: a white lighthouse on the top of a rock over the sea, steps up to it, and under the rock's back a hollow that only the tunnel reaches",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "AlolaMarinaAkala"
+ ],
+ "moves": [
+  "surf"
+ ],
+ "lowest": 3,
+ "fray": true,
+ "plan": [
+  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "www~CCCCCCCCCC~~wwwwwwww",
+  "w~~~CCmmmmmmmC~~~~~~~~~w",
+  "~~~~CCmmmmmmmCCCCCCCCCC~",
+  "~~CCCCmm###mmmmmmmmmm.C~",
+  "~~C..Cmm###mmmmmmmmmmmC~",
+  "~~C.mmmm###mmmmmmmmmm.C~",
+  "~~C.mmmm###mmmmmmmmmm.C~",
+  "~~C.mmmm###mm.........C~",
+  "~~C.mmm#####m.........C~",
+  "~~C.mmm#####m.........C~",
+  "~~C.mmm#####m.........C~",
+  "TTTT..m#####m.TTTTTTTTTT",
+  "TTTT..CCSSCCC.TTTTTTTTTT",
+  "TTTTTTTTssTTTTTTTTTTTTTT",
+  "TTTTTTTTssTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [[2, 15], [2, 4], [4, 4], [4, 1], [13, 1], [13, 3], [22, 3], [22, 15]],
+  [[6, 2], [6, 6], [4, 6], [4, 11], [6, 11], [6, 13], [12, 13], [12, 7], [20, 7], [20, 4], [12, 4], [12, 2]]
+ ],
+ "stamps": [
+  {"what": "bench", "x": 8, "y": 3},
+  {"what": "fishing boat on sea", "x": 19, "y": 0},
+  {"what": "lighthouse on paving", "door": [9, 11], "name": "lighthouse-door"},
+  {"what": "cave mouth", "door": [17, 7], "name": "tunnel-hole"},
+  {"what": "hibiscus", "x": 3, "y": 9},
+  {"what": "hibiscus", "x": 14, "y": 9},
+  {"what": "hibiscus", "x": 21, "y": 5},
+  {"what": "hibiscus", "x": 5, "y": 12},
+  {"what": "small rock", "x": 20, "y": 10},
+  {"what": "boulder", "x": 3, "y": 11},
+  {"what": "boulder", "x": 14, "y": 11},
+  {"what": "small boulder on rock", "x": 18, "y": 5},
+  {"what": "small boulder on rock", "x": 5, "y": 8},
+  {"what": "hibiscus", "x": 20, "y": 8}
+ ],
+ "exits": [
+  {"side": "down", "from": 8, "to": 9}
+ ],
+ "marks": {"bench": [9, 3], "pikachu-girl": [7, 12]},
+ "items": [
+  {"x": 10, "y": 3, "item": "EVIOLITE"},
+  {"x": 19, "y": 9, "item": "TM61"}
+ ],
+ "reasons": [
+  {"what": "cannot be reached", "x": 17, "y": 9, "near": 3, "why": "shut on purpose: the hollow is reached only through the hole of the tunnel, once MACHAMP can move the block"}
+ ],
+ "hidden": [
+  {"x": 16, "y": 9, "item": "BIG_PEARL"}
+ ]
+}

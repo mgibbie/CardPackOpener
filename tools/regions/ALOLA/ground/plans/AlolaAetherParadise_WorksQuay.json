@@ -1,0 +1,127 @@
+{
+ "name": "AlolaAetherParadise_WorksQuay",
+ "about": "the back half of the dock: crates in the dark, a goods lift inside yellow stripes, and a landing stage that runs out over a black basin",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaAetherLab",
+  "Building"
+ ],
+ "trainers": [
+  {
+   "x": 7,
+   "y": 7,
+   "who": "SINNOH_WORKER",
+   "faces": "down",
+   "sees": 3
+  },
+  {
+   "x": 12,
+   "y": 10,
+   "who": "SCIENTIST_1",
+   "faces": "right",
+   "sees": 3
+  },
+  {
+   "x": 16,
+   "y": 10,
+   "who": "SINNOH_WORKER",
+   "faces": "down",
+   "sees": 2
+  },
+  {
+   "x": 26,
+   "y": 11,
+   "who": "SCIENTIST_2",
+   "faces": "left",
+   "sees": 3
+  },
+  {
+   "x": 30,
+   "y": 9,
+   "who": "SINNOH_WORKER",
+   "faces": "down",
+   "sees": 2
+  },
+  {
+   "x": 5,
+   "y": 12,
+   "who": "SINNOH_WORKER",
+   "faces": "right",
+   "sees": 3
+  }
+ ],
+ "reasons": [
+  {
+   "what": "the large crate",
+   "why": "four, two on either side of the way to the lift: they close its neck"
+  },
+  {
+   "what": "gladions-boat",
+   "why": "the sheet has no water and no boat: the landing stage runs out over the dark, the boat itself is a figure of the story"
+  }
+ ],
+ "marks": {
+  "gladions-boat": [
+   17,
+   17
+  ]
+ },
+ "areas": {
+  "choke-faba1": [
+   22,
+   10,
+   23,
+   10
+  ],
+  "choke-faba1-shutter": [
+   4,
+   4,
+   6,
+   4
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMXXXXXX",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWMXXXXXX",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "M..........................WWWWWWM",
+  "M..........................WWWWWWM",
+  "M................................M",
+  "M................................M",
+  "M................................M",
+  "M................................M",
+  "M.........................yyyyyyyM",
+  "M........yyyyyyyyyyyyyyyyyyyyyyyyM",
+  "M........yyyyyyyyyyyyyyyyyyyXXXXXM",
+  "M........yyXXXXXyyyyXXXXXXXXXXXXXX",
+  "M.....yyyyyXXXXXyyyyXXXXXXXXXXXXXX",
+  "M.....yyyyyXXXXXyyyyXXXXXXXXXXXXXX",
+  "M.....yyXXXXXXXXyyyyXXXXXXXXXXXXXX",
+  "MMMMMMMMXXXXXXXXyyyyXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+ ],
+ "stamps": [
+  {"what": "shutter, up", "x": 3, "y": 1, "name": "shutter"},
+  {"what": "goods lift", "x": 20, "y": 4, "name": "goods-lift"},
+  {"what": "yellow post", "x": 16, "y": 16},
+  {"what": "yellow post", "x": 19, "y": 16},
+  {"what": "container", "x": 1, "y": 9},
+  {"what": "stack of crates", "x": 1, "y": 14},
+  {"what": "stack of crates", "x": 9, "y": 4},
+  {"what": "crate", "x": 12, "y": 5},
+  {"what": "lifting cart", "x": 13, "y": 7},
+  {"what": "container", "x": 28, "y": 6},
+  {"what": "large crate", "x": 18, "y": 8},
+  {"what": "large crate", "x": 20, "y": 9},
+  {"what": "large crate", "x": 24, "y": 9},
+  {"what": "large crate", "x": 26, "y": 8},
+  {"what": "pillar at the wall", "x": 8, "y": 1},
+  {"what": "pillar at the wall", "x": 18, "y": 1},
+  {"what": "sign of the foundation", "x": 12, "y": 1},
+  {"what": "camera", "x": 16, "y": 3},
+  {"what": "camera", "x": 30, "y": 5}
+ ]
+}

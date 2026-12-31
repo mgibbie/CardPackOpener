@@ -528,6 +528,22 @@ ground.neighbour = gone
 e = {(plan_side, way['map']): (way['from'], way['to']) for p in w.plans.values() if p.name == 'PracticeVale' for way in p.exits for plan_side in (way['side'],)}
 print(json.dumps([[e[c['direction'], c['map']] for _, _, c in g._exits()], [[min(i), max(i)] for i in ([x if d in ('up', 'down') else y for x, y in cells] for d, cells, _ in g._exits())]]))`, WORLD);
 		A(Array.isArray(wide) && wide[0].length && JSON.stringify(wide[0]) === JSON.stringify(wide[1]), 'the same for a whole region with a place still missing', JSON.stringify(wide));
+		// a rule meant for a new region must not redraw a live one: piers and rocks in the sea are where the coast's rules differ
+		const live = path.join(ROOT, 'tools/regions/KALOS/ground');
+		if (fs.existsSync(path.join(ROOT, 'overworld/data/tilesets/emerald_kalos_routes_pal.json'))) {
+			const again = inside(`import region, os
+w = region.World(region.Atlas(os.path.join(sys.argv[2], 'atlas.json')))
+w.lay(only=['KalosAzureBay', 'KalosTowerOfMastery'], write=False)
+out = []
+for p in w.places.values():
+    if p['id'] in w.wanted:
+        with open(os.path.join(sys.argv[2], 'layouts', p['layout'] + '.json'), encoding='utf8') as f:
+            was = json.load(f)['map']
+        now = w.maps[p['id']].layout['map']
+        out.append([p['name'], sum(a != b for r, q in zip(was, now) for a, b in zip(r, q))])
+print(json.dumps(out))`, live);
+			A(Array.isArray(again) && again.length === 2 && again.every(([, n]) => n === 0), 'coasts of Kalos that are live are laid again tile for tile', JSON.stringify(again));
+		}
 	} finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 

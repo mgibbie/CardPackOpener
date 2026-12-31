@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_LODGINGS","spots":{"meowth":[10,6],"host":[5,3],"rest":[5,8]},"doors":{"mat":{"at":[[6,9],[7,9]],"from":"down"},"garage-door":{"at":[[5,1]],"from":"up"},"bedroom-door":{"at":[[11,1]],"from":"up"}},"areas":{},"edges":{}}

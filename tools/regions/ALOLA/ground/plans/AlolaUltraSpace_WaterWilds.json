@@ -1,0 +1,100 @@
+{
+ "name": "AlolaUltraSpace_WaterWilds",
+ "about": "A round pool under a waterfall that comes out of nowhere, with a bank of pale stone running down into it where CAIMANOE bathes",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraDeep"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCC.....wwwwwwwwww.CCCC",
+  "CCC.....wwwwwwwwwww..CCC",
+  "CC......wwwwwwwwwwww.CCC",
+  "CC......lllwwwwwwwwww.CC",
+  "CC.....lllllwwwwwwwww.CC",
+  "CC.....llllllwwwwwww..CC",
+  "CC..ddd.lllllwwwwwddd.CC",
+  "CCC.dddd.lll.....dddd.CC",
+  "CCCCC.ddd.......ddd..CCC",
+  "CCCCCCCC...........CCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {
+   "what": "waterfall into the pool",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "hole back",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "great pale growth",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "what": "pale growth",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "what": "small growth",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "what": "small growth",
+   "x": 12,
+   "y": 14
+  },
+  {
+   "what": "small growth",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "what": "stalagmite",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "what": "small growth",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "what": "small growth",
+   "x": 9,
+   "y": 14
+  }
+ ],
+ "people": [
+  {
+   "x": 10,
+   "y": 10,
+   "who": "AZUMARILL",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "landing": [4, 11],
+  "hole-back": [4, 10],
+  "caimanoe": [10, 10]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  }
+ ]
+}

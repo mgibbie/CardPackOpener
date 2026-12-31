@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_PONI_BEACH","spots":{"mantine":[24,22],"landing":[24,19],"fly-landing":[29,16],"score-board":[18,10]},"doors":{"surf-hut-door":{"at":[[12,13]],"from":"up"}},"areas":{},"edges":{"east":{"from":14,"to":18}}}

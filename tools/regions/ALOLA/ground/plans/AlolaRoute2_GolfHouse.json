@@ -1,0 +1,41 @@
+{
+ "name": "AlolaRoute2_GolfHouse",
+ "about": "a white house kept too tidy: golf cups along the whole wall, one photograph among them turned to face it, and a green mat in the corner to practise putting on",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRoomsWhite",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...rrrrr...",
+  "oo.rrrrr...",
+  "oo.rrrrr...",
+  "oo.rrrrr...",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 8, "y": 7, "name": "mat"},
+  {"what": "golf cups", "x": 0, "y": 0},
+  {"what": "golf cups", "x": 3, "y": 0},
+  {"what": "golf cups", "x": 8, "y": 0},
+  {"what": "photograph turned to the wall", "x": 6, "y": 0},
+  {"what": "white sofa on mat", "x": 3, "y": 3},
+  {"what": "glass table on mat", "x": 4, "y": 5},
+  {"what": "rattan chair on mat", "x": 7, "y": 5},
+  {"what": "bag of clubs", "x": 2, "y": 3},
+  {"what": "bag of clubs", "x": 10, "y": 3},
+  {"what": "flowers", "x": 10, "y": 5}
+ ],
+ "people": [
+  {"x": 1, "y": 5, "who": "OLD_MAN", "faces": "right"},
+  {"x": 8, "y": 4, "who": "WOMAN_3", "faces": "left"}
+ ],
+ "marks": {
+  "guzma": [7, 4],
+  "photograph": [7, 2]
+ }
+}

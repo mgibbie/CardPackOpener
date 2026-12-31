@@ -1,0 +1,63 @@
+{
+ "name": "AlolaMountLanakila_OuterLedge",
+ "about": "A ledge behind Mount Lanakila where the sun comes back: grass through the snow on the far side of the crater, four fighters training on it, the green lowland small and warm at the foot of the drop, and the way round into the deep snow",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaPeak"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCC.,,..CCC.....ddd.CCC",
+  "CC..,,,,..CC....dddd..CC",
+  "ddd..,,,......ddddd...CC",
+  "ddddd........dddd....CCC",
+  "dddddd.......SSS.....CCC",
+  "....dddd....dddd....CCCC",
+  "TT....dddddddddd.....CCC",
+  "TT........ddddd,,,....CC",
+  "CCCCCCCCC..d...,,,,...CC",
+  "CCCCCCCCC.....,,,CCCCCCC",
+  "TTNNNNNCCCCCCCCCCCCCCCCC",
+  "TTNNNNNCCCCCCCCCCCC99999",
+  "TTNNNNNNNN99999999999999",
+  "TTNNNN999999nn9999nn99n9"
+ ],
+ "shelves": [
+  {"points": [[0, 0], [0, 13], [7, 13], [7, 15], [18, 15], [18, 14], [23, 14], [23, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 12], [8, 12], [8, 14], [17, 14], [17, 13], [23, 13], [23, 0]], "narrow": true},
+  {"points": [[11, 0], [11, 8], [23, 8], [23, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 5], [1, 5], [1, 4], [4, 4], [4, 3], [8, 3], [8, 4], [11, 4], [11, 5], [12, 5], [12, 3], [20, 3], [20, 4], [22, 4], [22, 6], [21, 6], [21, 8], [23, 8], [23, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 3], [2, 3], [2, 1], [14, 1], [14, 2], [23, 2], [23, 0]], "narrow": true},
+  {"points": [[23, 9], [20, 9], [20, 10], [21, 10], [21, 11], [22, 11], [22, 13], [23, 13]], "narrow": true}
+ ],
+ "stamps": [
+  {"what": "cave mouth", "x": 18, "y": 2, "name": "crater-path"},
+  {"what": "young pine", "x": 21, "y": 5},
+  {"what": "young pine", "x": 8, "y": 3},
+  {"what": "boulder", "x": 12, "y": 7},
+  {"what": "boulder", "x": 19, "y": 10},
+  {"what": "small ice pillar", "x": 9, "y": 11},
+  {"what": "small ice pillar", "x": 20, "y": 6},
+  {"what": "small rock", "x": 12, "y": 5},
+  {"what": "snow heap", "x": 18, "y": 9},
+  {"what": "snow heap", "x": 7, "y": 7},
+  {"what": "boulder", "x": 4, "y": 11}
+ ],
+ "exits": [
+  {"side": "left", "from": 6, "to": 8}
+ ],
+ "items": [
+  {"x": 18, "y": 12, "item": "FULL_RESTORE"}
+ ],
+ "trainers": [
+  {"x": 5, "y": 9, "who": "BLACK_BELT", "faces": "right", "sees": 2},
+  {"x": 9, "y": 6, "who": "BLACK_BELT", "faces": "down", "sees": 3},
+  {"x": 13, "y": 12, "who": "BLACK_BELT", "faces": "right", "sees": 3},
+  {"x": 15, "y": 7, "who": "BLACK_BELT", "faces": "up", "sees": 2}
+ ],
+ "lowest": 5
+}

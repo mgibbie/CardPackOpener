@@ -1,0 +1,41 @@
+{
+ "name": "AlolaTrainersSchool_2F_EastClassroom",
+ "about": "a classroom dressed for a feast: a garland of paper on the wall and on every chair",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 6, "y": 9, "name": "mat" },
+  { "what": "garland of paper", "x": 0, "y": 0 },
+  { "what": "notices", "x": 5, "y": 0 },
+  { "what": "garland of paper", "x": 9, "y": 0 },
+  { "what": "teacher's desk next to the wall", "x": 5, "y": 2 },
+  { "what": "plant at the left wall", "x": 0, "y": 8 },
+  { "what": "plant", "x": 12, "y": 8 },
+  { "what": "pupil's desk with garlands", "x": 1, "y": 4 },
+  { "what": "pupil's desk with garlands", "x": 10, "y": 4 },
+  { "what": "pupil's desk with garlands", "x": 1, "y": 6 },
+  { "what": "pupil's desk with garlands", "x": 10, "y": 6 },
+  { "what": "pupil's desk with garlands", "x": 3, "y": 7 },
+  { "what": "pupil's desk with garlands", "x": 8, "y": 7 }
+ ],
+ "people": [
+  { "x": 4, "y": 6, "who": "LASS", "faces": "right" },
+  { "x": 8, "y": 6, "who": "LITTLE_GIRL", "faces": "left" }
+ ]
+}

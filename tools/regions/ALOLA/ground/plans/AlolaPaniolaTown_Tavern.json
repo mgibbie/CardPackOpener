@@ -1,0 +1,54 @@
+{
+ "name": "AlolaPaniolaTown_Tavern",
+ "about": "a saloon with a bar as long as the street outside: bottles and a mirror behind it, a red carpet from the swing doors to the bar with barrels for tables on both sides, an old piano in the corner and a pair of horns on the wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaPaniolaInside",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".......rrrr......",
+  ".......rrrr......",
+  ".......rrrr......",
+  ".......rrrr......",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {"what": "bottles and a mirror", "x": 2, "y": 0},
+  {"what": "lantern", "x": 1, "y": 0},
+  {"what": "lantern", "x": 10, "y": 0},
+  {"what": "horns on a board", "x": 11, "y": 0},
+  {"what": "old piano", "x": 14, "y": 0},
+  {"what": "bar", "x": 2, "y": 2},
+  {"what": "stool", "x": 4, "y": 4},
+  {"what": "stool", "x": 6, "y": 4},
+  {"what": "stool", "x": 11, "y": 4},
+  {"what": "stool", "x": 15, "y": 3},
+  {"what": "barrel for a table", "x": 3, "y": 6},
+  {"what": "barrel for a table", "x": 12, "y": 6},
+  {"what": "barrels in the room", "x": 1, "y": 8},
+  {"what": "barrels in the room", "x": 15, "y": 8},
+  {"what": "wall beside the swing doors", "x": 5, "y": 9},
+  {"what": "swing doors", "x": 7, "y": 9},
+  {"what": "wall beside the swing doors", "x": 11, "y": 9},
+  {"what": "wall beside the swing doors", "x": 3, "y": 9},
+  {"what": "wall beside the swing doors", "x": 13, "y": 9},
+  {"what": "mat", "x": 8, "y": 11, "name": "mat"}
+ ],
+ "people": [
+  {"x": 8, "y": 2, "who": "MAN_4", "faces": "down"},
+  {"x": 4, "y": 5, "who": "GENTLEMAN", "faces": "up"},
+  {"x": 13, "y": 5, "who": "OLD_MAN", "faces": "down"}
+ ],
+ "reasons": [
+  {"what": "stool", "why": "a row of them stands along the bar"}
+ ]
+}

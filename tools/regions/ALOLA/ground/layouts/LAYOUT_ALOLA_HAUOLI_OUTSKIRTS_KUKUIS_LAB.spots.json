@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_KUKUIS_LAB","spots":{"kukui":[8,5],"burnet":[12,9],"lillie":[10,4],"hau":[6,11]},"doors":{"mat":{"at":[[7,12],[8,12]],"from":"down"},"loft-door":{"at":[[7,1],[8,1]],"from":"up"},"basement-door":{"at":[[14,1]],"from":"up"}},"areas":{},"edges":{}}

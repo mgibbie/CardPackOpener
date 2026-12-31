@@ -1,0 +1,193 @@
+{
+ "name": "AlolaAetherParadise_ConservationArea",
+ "about": "a park under a glass roof: white walkways between rails lead over a pond to a sunlit isle in the middle",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaGlassPark",
+  "Building"
+ ],
+ "people": [
+  {
+   "x": 35,
+   "y": 28,
+   "who": "WOMAN_5",
+   "faces": "right"
+  },
+  {
+   "x": 6,
+   "y": 23,
+   "who": "SCIENTIST_1",
+   "faces": "left"
+  },
+  {
+   "x": 28,
+   "y": 9,
+   "who": "SCIENTIST_2",
+   "faces": "down"
+  },
+  {
+   "x": 29,
+   "y": 31,
+   "who": "WOMAN_4",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "lusamine-stands": [
+   24,
+   18
+  ],
+  "nihilego": [
+   24,
+   20
+  ],
+  "gladion-stands": [
+   15,
+   32
+  ],
+  "faba-stands": [
+   24,
+   8
+  ],
+  "wicke-stands": [
+   20,
+   8
+  ],
+  "recon-squad": [
+   27,
+   20
+  ],
+  "pokemon-1": [
+   2,
+   12
+  ],
+  "pokemon-2": [
+   3,
+   17
+  ],
+  "pokemon-3": [
+   9,
+   31
+  ],
+  "pokemon-4": [
+   23,
+   33
+  ],
+  "pokemon-5": [
+   38,
+   27
+  ],
+  "pokemon-6": [
+   42,
+   21
+  ]
+ },
+ "plan": [
+  "XXXXXXXXXXXXMMMMMMMMMMMMMMMMMMMMMXXXXXXXXXXXX",
+  "XXXXXXXXXXXXMWWWWWWWWWWWWWWWWWWWMXXXXXXXXXXXX",
+  "XXXXXMMMMMMMMWWWWWWWWWWWWWWWWWWWMMMMMMMMXXXXX",
+  "XXXXXMWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWMXXXXX",
+  "XXXXXMWWWWWWW......wwwwwww......WWWWWWWMXXXXX",
+  "MMMMMMWWWWWWW......wwwwwww......WWWWWWWMMMMMM",
+  "MWWWWW.............wwwwwww.............WWWWWM",
+  "MWWWWW.............wwwwwww.............WWWWWM",
+  "MWWWWW...........wwwwwwwwwww...........WWWWWM",
+  "M.............wwwwwwwwwwwwwwwwww............M",
+  "M..........wwwwwwwwwwwwwwwwwwwwwwww.........M",
+  "M........wwwwwww....wwwww.....wwwwwww.......M",
+  "M.......wwwww........bbb~~~~~....wwwww......M",
+  "M......wwww........~~bbb~~~~~~~~...wwww.....M",
+  "M.....wwww........~~~bbb~~~~~~~~~...wwww....M",
+  "M.....ww.....~~~.~~~~bbb~~~~~~~~~~...www....M",
+  "M....www...~~~~~~~~~~www....~~~~~~~..www....M",
+  "M....ww...~~~~~~~~~~.wwwlll..~~~~~~~..ww....M",
+  "M...www..~~~~~~~~~~..lllllll..~~~~~~.www....M",
+  "M...ww..~~~~~~~~~~~..lllllllwwbbbbbbbwww....M",
+  "M...ww..~~~~~~~~~~~...lllll.wwbbbbbbbwww....M",
+  "M...wwww~~~~~~~~~~...........~~~~~~~.www....M",
+  "M...wwwwbbbbbbbbbbbww.......~~~~~~~~.www....M",
+  "M...wwwwbbbbbbbbbbbww..~~~~~~~~~~~~..ww.....M",
+  "M...wwww~~~~~~~~~~~..~~~~~~~~~~~~~..www.....M",
+  "M....ww..~~~~~~~~~~~~~~~~~~~~~~~~...ww......M",
+  "M....www..~~~~~~~~~~~~~~~~~~~~~~...www......M",
+  "M.....ww...~~~~~~~~~~~~~~~~~~....wwwww......M",
+  "MMMM..wwww...~~~~~~~~~~~~~~....wwwwww....MMMM",
+  "XXXM...wwwww......~~~~~~~.....wwwww......MXXX",
+  "XXXM....wwwwwww...........wwwwwww........MXXX",
+  "XXXM......wwwwwwwwwwwwwwwwwwwwww.........MXXX",
+  "XXXMMMMMM....wwwwwwwwwwwwwww........MMMMMMXXX",
+  "XXXXXXXXM...........................MXXXXXXXX",
+  "XXXXXXXXM...........................MXXXXXXXX",
+  "XXXXXXXXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXXXXXXXX"
+ ],
+ "stamps": [
+  {"what": "door", "x": 21, "y": 1, "name": "lift"},
+  {"what": "arch of the glass roof", "x": 14, "y": 1},
+  {"what": "arch of the glass roof", "x": 25, "y": 1},
+  {"what": "arch of the glass roof", "x": 6, "y": 3},
+  {"what": "arch of the glass roof", "x": 33, "y": 3},
+  {"what": "spring of white shells", "x": 13, "y": 16},
+  {"what": "water lilies", "x": 10, "y": 19},
+  {"what": "water lilies", "x": 11, "y": 25},
+  {"what": "water lilies", "x": 16, "y": 26},
+  {"what": "water lilies", "x": 20, "y": 13},
+  {"what": "water lilies", "x": 31, "y": 15},
+  {"what": "water lilies", "x": 30, "y": 24},
+  {"what": "water lilies", "x": 25, "y": 27},
+  {"what": "lily leaves", "x": 9, "y": 20},
+  {"what": "lily leaves", "x": 12, "y": 26},
+  {"what": "lily leaves", "x": 32, "y": 16},
+  {"what": "lily leaves", "x": 29, "y": 24},
+  {"what": "lily leaves", "x": 26, "y": 12},
+  {"what": "lily leaves", "x": 20, "y": 25},
+  {"what": "bank of hibiscus", "x": 8, "y": 6},
+  {"what": "white blossom tree", "x": 11, "y": 6},
+  {"what": "white bench", "x": 15, "y": 7},
+  {"what": "sign with a leaf", "x": 18, "y": 5},
+  {"what": "palm", "x": 27, "y": 5},
+  {"what": "palm", "x": 30, "y": 6},
+  {"what": "hibiscus", "x": 33, "y": 7},
+  {"what": "hibiscus", "x": 34, "y": 7},
+  {"what": "dish of food", "x": 36, "y": 9},
+  {"what": "sign with a leaf", "x": 26, "y": 5},
+  {"what": "palm", "x": 1, "y": 9},
+  {"what": "leaning palm", "x": 3, "y": 12},
+  {"what": "long leaves", "x": 1, "y": 13},
+  {"what": "fern", "x": 2, "y": 14},
+  {"what": "bank of hibiscus", "x": 1, "y": 18},
+  {"what": "white blossom tree", "x": 1, "y": 21},
+  {"what": "white blossom tree", "x": 2, "y": 23},
+  {"what": "long leaves", "x": 1, "y": 25},
+  {"what": "white blossom tree", "x": 10, "y": 32},
+  {"what": "fern", "x": 12, "y": 33},
+  {"what": "palm", "x": 30, "y": 32},
+  {"what": "bank of hibiscus", "x": 26, "y": 33},
+  {"what": "dish of food", "x": 21, "y": 34},
+  {"what": "white bench", "x": 16, "y": 33},
+  {"what": "palm", "x": 41, "y": 9},
+  {"what": "palm", "x": 40, "y": 12},
+  {"what": "bank of hibiscus", "x": 41, "y": 16},
+  {"what": "white bench", "x": 41, "y": 19},
+  {"what": "dish of food", "x": 41, "y": 22},
+  {"what": "leaning palm", "x": 41, "y": 24},
+  {"what": "fern", "x": 40, "y": 26},
+  {"what": "hibiscus", "x": 39, "y": 26},
+  {"what": "fern", "x": 26, "y": 21},
+  {"what": "fern", "x": 10, "y": 14},
+  {"what": "fern", "x": 33, "y": 26},
+  {"what": "tuft of grass", "x": 20, "y": 21},
+  {"what": "white clover", "x": 26, "y": 17},
+  {"what": "fallen petals", "x": 10, "y": 15},
+  {"what": "tuft of grass", "x": 11, "y": 13},
+  {"what": "white clover", "x": 34, "y": 25},
+  {"what": "fallen petals", "x": 6, "y": 11},
+  {"what": "tuft of grass", "x": 2, "y": 16},
+  {"what": "white clover", "x": 22, "y": 21},
+  {"what": "fallen petals", "x": 14, "y": 33},
+  {"what": "tuft of grass", "x": 25, "y": 33},
+  {"what": "white clover", "x": 40, "y": 22},
+  {"what": "fallen petals", "x": 38, "y": 10},
+  {"what": "tuft of grass", "x": 12, "y": 9}
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "name": "AlolaKonikoniCity_MachineShop",
+ "about": "a shop of machine discs: discs of every colour hang on a string over the counter, one machine reads them to you",
+ "kind": "mart",
+ "sheet": ["hoenn", "AlolaMall", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 7, "name": "mat"},
+  {"what": "discs on a string", "x": 3, "y": 0},
+  {"what": "counter with a till", "x": 4, "y": 3},
+  {"what": "disc machine", "x": 8, "y": 0},
+  {"what": "trays of discs", "x": 0, "y": 3},
+  {"what": "trays of discs", "x": 8, "y": 5},
+  {"what": "window", "x": 0, "y": 0},
+  {"what": "palm in a tub", "x": 0, "y": 5},
+  {"what": "bench", "x": 2, "y": 7}
+ ],
+ "people": [
+  {"x": 5, "y": 2, "who": "SCIENTIST_1", "faces": "down"},
+  {"x": 9, "y": 4, "who": "YOUNGSTER", "faces": "up"}
+ ],
+ "marks": {
+  "clerk": [5, 2]
+ }
+}

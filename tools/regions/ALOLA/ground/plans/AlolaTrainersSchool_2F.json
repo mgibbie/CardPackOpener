@@ -1,0 +1,50 @@
+{
+ "name": "AlolaTrainersSchool_2F",
+ "about": "the upper corridor: a row of windows over the court between the doors of the rooms, and a wing at each end",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaSchool",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBBBBBB",
+  "________________________",
+  "________________________",
+  "________________________",
+  "_______XXXXXXXXXXX______",
+  "_______XXXXXXXXXXX______",
+  "_______XXXXXXXXXXX______",
+  "_______XXXXXXXXXXX______",
+  "_______XXXXXXXXXXX______",
+  "_______XXXXXXXXXXXXXXXXX",
+  "_______XXXXXXXXXXXXXXXXX"
+ ],
+ "stamps": [
+  { "what": "sliding door", "x": 1, "y": 0, "name": "staff-office-door" },
+  { "what": "window over the court", "x": 3, "y": 0 },
+  { "what": "sliding door", "x": 8, "y": 0, "name": "west-classroom-door" },
+  { "what": "window over the court", "x": 10, "y": 0 },
+  { "what": "sliding door", "x": 15, "y": 0, "name": "east-classroom-door" },
+  { "what": "window over the court", "x": 17, "y": 0 },
+  { "what": "stairs down", "x": 21, "y": 0, "name": "stairs" },
+  { "what": "desks pushed aside", "x": 0, "y": 6 },
+  { "what": "plant on hall", "x": 7, "y": 3 },
+  { "what": "plant on hall", "x": 14, "y": 3 },
+  { "what": "shoe lockers in the room, all shut", "x": 20, "y": 7 },
+  { "what": "plant on hall", "x": 18, "y": 8 },
+  { "what": "plant at the left wall on hall", "x": 0, "y": 10 },
+  { "what": "desk of a teacher on hall", "x": 3, "y": 10 },
+  { "what": "broken loudspeaker", "x": 7, "y": 0 }
+ ],
+ "people": [
+  { "x": 11, "y": 3, "who": "SCHOOL_KID_M", "faces": "up" },
+  { "x": 21, "y": 5, "who": "LASS", "faces": "left" }
+ ],
+ "marks": {
+  "loudspeaker": [ 7, 2 ],
+  "gastly": [ 21, 3 ],
+  "court-window": [ 12, 2 ]
+ }
+}

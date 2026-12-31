@@ -1,0 +1,28 @@
+{
+ "name": "AlolaShadyHouse_2F_MonitorRoom",
+ "about": "a wall of televisions, and every one of them shows the rain outside",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaShadyrooms", "Building"],
+ "plan": [
+  "MMMMMMMMMMM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "MMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 8, "y": 7, "name": "mat"},
+  {"what": "wall of televisions with rain", "x": 2, "y": 1},
+  {"what": "worn armchair", "x": 4, "y": 5},
+  {"what": "empty cans", "x": 1, "y": 6}
+ ],
+ "trainers": [
+  {"x": 7, "y": 5, "who": "TEAM_AQUA_MEMBER_M", "faces": "up", "sees": 2}
+ ],
+ "items": [
+  {"x": 9, "y": 4, "item": "IRON"}
+ ]
+}

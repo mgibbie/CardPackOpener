@@ -1,0 +1,72 @@
+{
+ "name": "AlolaResolutionCave_B1F",
+ "about": "Four ways cross round a black hole deep under Poni: a pocket at each corner, and north a ramp that something big has rubbed smooth",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCaveDeep"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCC......CCCCCCCC........CCC",
+  "CCCC.......CCCCCCCCCC......CCCCCCC..jjj.....CC",
+  "CCCC.......CCCCCCCCCC......CCCCCCC.jjjjj....CC",
+  "CCC.........CCCCCC...........CCCC.jjjjjj...CCC",
+  "CCC.........CCCCCC...qqq..........jjjjCCCCCCCC",
+  "CCCC..........CC....qqqqq.............CCCCCCCC",
+  "CCCCCCCCC...........qqqqqqq........CCCCCCCCCCC",
+  "CCCCCCCCC...........qqqqqqqq..CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCC............qqqqqq.....CCCCCCCCCCCCC",
+  "CCCCCCCC......CC....................CCCCCCCCCC",
+  "CCCCCjjj....CCCCCC..........C..............CCC",
+  "CCCC.jjjj...CCCCCC..........CCC............CCC",
+  "CCC...jjj...CCCCCCCCC....CCCCCCCC....wwww...CC",
+  "CCC.........CCCCCCCCC....CCCCCCCC....wwwww..CC",
+  "CCC.........CCCCCCCCC....CCCCCCCC.....wwww..CC",
+  "CCCC.......CCCCCCCCC......CCCCCCCC.........CCC",
+  "CCCCCCCCCCCCCCCCCCCC......CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  { "what": "way out", "x": 21, "y": 21, "name": "stairs" },
+  { "what": "cave mouth", "x": 22, "y": 2, "name": "ramp" },
+  { "what": "bitten rock", "x": 5, "y": 5 },
+  { "what": "small bitten rock", "x": 26, "y": 8 },
+  { "what": "small bitten rock", "x": 35, "y": 17 },
+  { "what": "small bitten rock", "x": 4, "y": 17 },
+  { "what": "bite in the wall", "x": 18, "y": 5 },
+  { "what": "stalagmites", "x": 16, "y": 10 },
+  { "what": "stalagmites", "x": 40, "y": 4 },
+  { "what": "stalagmites", "x": 9, "y": 14 },
+  { "what": "stalagmite", "x": 27, "y": 13 },
+  { "what": "stalagmite", "x": 42, "y": 16 },
+  { "what": "rubble", "x": 10, "y": 9 },
+  { "what": "rubble", "x": 31, "y": 12 },
+  { "what": "rubble", "x": 24, "y": 4 },
+  { "what": "rubble", "x": 18, "y": 14 },
+  { "what": "fern on moss", "x": 37, "y": 5 },
+  { "what": "fern on moss", "x": 35, "y": 7 },
+  { "what": "fern on moss", "x": 6, "y": 15 }
+ ],
+ "items": [
+  { "x": 5, "y": 19, "item": "LIGHT_BALL" },
+  { "x": 9, "y": 6, "item": "ADRENALINE_ORB" },
+  { "x": 42, "y": 18, "item": "LIFE_ORB" },
+  { "x": 36, "y": 15, "item": "TOXIC_ORB" }
+ ],
+ "hidden": [
+  { "x": 42, "y": 6, "item": "BIG_NUGGET" }
+ ],
+ "rooms": [
+  { "name": "the crossing", "box": [ 16, 7, 29, 15 ], "thing": "a black hole in the floor" },
+  { "name": "north west pocket", "box": [ 3, 5, 11, 9 ], "thing": "an adrenaline orb" },
+  { "name": "south west pocket", "box": [ 3, 13, 11, 19 ], "thing": "a light ball" },
+  { "name": "north east pocket", "box": [ 33, 4, 43, 9 ], "thing": "a hidden big nugget" },
+  { "name": "south east pocket", "box": [ 31, 13, 43, 19 ], "thing": "two orbs by a pool" }
+ ]
+}

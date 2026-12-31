@@ -1,0 +1,277 @@
+{
+ "name": "AlolaRoute8_West",
+ "about": "Route 8, west end: the road turns south round a motel and the POKéMON CENTER; in the southwest a headland of rock and tide pools reaches into the sea, with a den in its rock that is also open to the water; an islet lies off it and the grass grows on a bluff in the northwest",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaCoastRoad"
+ ],
+ "warps": [
+  {"x": 10, "y": 17, "name": "motel-room1-door"},
+  {"x": 12, "y": 17, "name": "motel-room2-door"},
+  {"x": 14, "y": 17, "name": "motel-room3-door"},
+  {"x": 16, "y": 17, "name": "motel-room4-door"}
+ ],
+ "moves": [
+  "surf"
+ ],
+ "plan": [
+  "wwwwwwwwwwwww~CC~wwwwwwwwww~CCC~wwwwwwww",
+  "ww~~~wwwwwwww~CC~wwwwwwwwww~CCC~www~~www",
+  "w~CCC~wwwwwwww~~wwwwwwwwwww~CCC~ww~CC~ww",
+  "w~CCC~wwwwww~~~~~~~~ww~~~www~~~www~CC~ww",
+  "w~CCC~www~~~CCCCCCCC~~~~~~~~wwwwwww~~www",
+  "ww~~~ww~~CCCC.,,,,,..Cbbbb~~~~~~~~~wwwww",
+  "wwwwww~CCC..,,,,,,,,..bbbbbbbbbb~~~~~~~~",
+  "wwwww~~C...,,,,,,,,...bbbbbbbbbbbbbbbbbb",
+  "wwww~CCC..,,,,,,,,......bbbbbbbbbbbbbbbb",
+  "wwww~C.....,,,,,........................",
+  "wwww~C..................................",
+  "wwww~C.............SS...........========",
+  "www~CC..................rrrrrrrrrrrrrrrr",
+  "w~~~C..................rrrrrrrrrrrrrrrrr",
+  "~CC~C.................rrrrrrrrrrrrrrrrrr",
+  "~CC~C................rrrrrrrrrrrrrrrrrrr",
+  "w~~~C...............rrrrr...............",
+  "www~C...............rrrrr...............",
+  "www~CCCCCrrrrrrrrrrrrrrrr..fff..TTTTTTTT",
+  "wwww~~~~bbbrrrrrrrrrrrrrr.fff...TTTTTTTT",
+  "wwwwwww~bbbrrrrrrrrrrrrrr.,,,,....TTTTTT",
+  "wwwwwwww~bb========.rrrr.,,,,,,...TTTTTT",
+  "w~~~~~ww~bbb........rrrr..,,,,,,....TTTT",
+  "~~bbb~~ww~bbbb,,,,.rrrrr............TTTT",
+  "~bbbbb~ww~bbbb,,,,.rrrr.TTTTvvvvvvTTTTTT",
+  "~~bbbb~www~bbbb,,.rrrrr.TTTT......TTTTTT",
+  "w~~~~~~www~bbbb...rrrr..TT.,,,,,TTTTTTTT",
+  "wwwwwwwww~bbbb....rrrr..TT,,,,,,TTTTTTTT",
+  "wwwwwwwww~bbbb...rrrrr....,,,,,,,,TTTTTT",
+  "~~~~~~~~~bbbbb...rrrr....,,,,,,,,,TTTTTT",
+  "~CCCCCCC~bbbbb..rrrrr...,,,,,,,,,,..TTTT",
+  "~CmmmmmC~bbbb...rrrr....,,,,,,,,....TTTT",
+  "~CmmmmmCCbbbb..rrrrrTTTT.,,,,,......TTTT",
+  "~Cmmmmmmmbbbb..rrrr.TTTT............TTTT",
+  "~Cmmmmmmmbbbbb.rrrr...TT..........TTTTTT",
+  "~CCCmmmmmbbbbb.rrrr...TT.fffff....TTTTTT",
+  "~~~bbbbbbb~~bb.rrrr.....ffff....TTTTTTTT",
+  "~~~~bbCCCC~~~b.rrrr.............TTTTTTTT",
+  "CCC~~bCmmC~~~b.rrrr.......TTTT....TTTTTT",
+  "CCC~~bCCCC~~bb.rrrr.......TTTT.,,,TTTTTT",
+  "CCCbbbbb~~bbb..rrrr.....TTTTTT,,,,TTTTTT",
+  "CCCCCCCb~~bCCC.rrrr.....TTTTTT,,,,TTTTTT",
+  "CCCCCCCbb~~CCC.rrrrr..TTTTTTTTTT,,,.TTTT",
+  "CCCbbbbbbbbbbb..rrrr..TTTTTTTTTT,,,,TTTT",
+  "TTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT....ssss..TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT....ssss..TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..ssssTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..ssssTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [
+   [5, 8],
+   [5, 12],
+   [4, 12],
+   [4, 18],
+   [8, 18],
+   [8, 11],
+   [22, 11],
+   [22, 7],
+   [21, 7],
+   [21, 4],
+   [12, 4],
+   [12, 5],
+   [9, 5],
+   [9, 6],
+   [7, 6],
+   [7, 8]
+  ],
+  {
+   "points": [
+    [1, 30],
+    [1, 35],
+    [8, 35],
+    [8, 32],
+    [7, 32],
+    [7, 30]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [2, 31],
+    [2, 34],
+    [6, 34],
+    [6, 31]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [6, 37],
+    [6, 39],
+    [9, 39],
+    [9, 37]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 38],
+    [0, 43],
+    [2, 43],
+    [2, 38]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [11, 41],
+    [11, 42],
+    [13, 42],
+    [13, 41]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [3, 41],
+    [3, 42],
+    [6, 42],
+    [6, 41]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [2, 2],
+    [2, 4],
+    [4, 4],
+    [4, 2]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [28, 0],
+    [28, 2],
+    [30, 2],
+    [30, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [35, 2],
+    [35, 3],
+    [36, 3],
+    [36, 2]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [1, 14],
+    [1, 15],
+    [2, 15],
+    [2, 14]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [14, 0],
+    [14, 1],
+    [15, 1],
+    [15, 0]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "road dash across", "x": 38, "y": 13},
+  {"what": "road dash across", "x": 34, "y": 13},
+  {"what": "road dash across", "x": 30, "y": 13},
+  {"what": "road dash across", "x": 26, "y": 13},
+  {"what": "road dash along", "x": 17, "y": 33},
+  {"what": "road dash along", "x": 17, "y": 37},
+  {"what": "road dash along", "x": 17, "y": 41},
+  {"what": "vending machine", "x": 19, "y": 16},
+  {"what": "motel", "x": 9, "y": 13},
+  {"what": "center 4x4", "x": 27, "y": 8, "name": "pokemon-center-door"},
+  {"what": "cave mouth", "x": 4, "y": 34},
+  {"what": "boulder on sand", "x": 11, "y": 30},
+  {"what": "boulder on sand", "x": 13, "y": 35},
+  {"what": "boulder on sand", "x": 5, "y": 40},
+  {"what": "boulder on sand", "x": 8, "y": 42},
+  {"what": "boulder on sand", "x": 39, "y": 7},
+  {"what": "boulder on sand", "x": 39, "y": 8},
+  {"what": "hibiscus", "x": 24, "y": 9},
+  {"what": "hibiscus", "x": 35, "y": 10},
+  {"what": "hibiscus", "x": 39, "y": 10},
+  {"what": "hibiscus", "x": 31, "y": 17},
+  {"what": "hibiscus", "x": 10, "y": 21},
+  {"what": "hibiscus", "x": 29, "y": 34},
+  {"what": "hibiscus", "x": 13, "y": 28},
+  {"what": "hibiscus", "x": 7, "y": 13},
+  {"what": "fern", "x": 33, "y": 16},
+  {"what": "fern", "x": 25, "y": 11},
+  {"what": "fern", "x": 15, "y": 27},
+  {"what": "fern", "x": 27, "y": 33},
+  {"what": "fern", "x": 23, "y": 38},
+  {"what": "fern", "x": 15, "y": 43},
+  {"what": "fern", "x": 18, "y": 8},
+  {"what": "fern", "x": 24, "y": 20},
+  {"what": "fern", "x": 5, "y": 16},
+  {"what": "fern", "x": 30, "y": 37},
+  {"what": "plumeria", "x": 33, "y": 9},
+  {"what": "plumeria", "x": 23, "y": 17},
+  {"what": "plumeria", "x": 13, "y": 25},
+  {"what": "palm", "x": 36, "y": 8},
+  {"what": "palm", "x": 31, "y": 20},
+  {"what": "clay pots", "x": 20, "y": 17},
+  {"what": "boulder", "x": 34, "y": 22},
+  {"what": "boulder", "x": 22, "y": 30},
+  {"what": "boulder", "x": 39, "y": 9},
+  {"what": "boulder", "x": 20, "y": 41},
+  {"what": "boulder", "x": 6, "y": 17},
+  {"what": "boulder", "x": 15, "y": 9},
+  {"what": "boulder on sand", "x": 2, "y": 24},
+  {"what": "boulder", "x": 39, "y": 17}
+ ],
+ "exits": [
+  {"side": "right", "from": 12, "to": 15},
+  {"side": "down", "from": 16, "to": 19}
+ ],
+ "items": [
+  {"x": 7, "y": 10, "item": "ULTRA_BALL"},
+  {"x": 11, "y": 12, "item": "DIVE_BALL"},
+  {"x": 5, "y": 25, "item": "WATER_STONE"}
+ ],
+ "trainers": [
+  {"x": 32, "y": 41, "who": "BLACK_BELT", "faces": "left", "sees": 3},
+  {"x": 21, "y": 24, "who": "SINNOH_ACE_TRAINER_F", "faces": "left", "sees": 3},
+  {"x": 17, "y": 34, "who": "LITTLE_BOY", "faces": "left", "sees": 2},
+  {"x": 29, "y": 22, "who": "WOMAN_3", "faces": "up", "sees": 2}
+ ],
+ "people": [
+  {"x": 30, "y": 17, "who": "BOY_1", "faces": "up"},
+  {"x": 18, "y": 20, "who": "OLD_MAN", "faces": "up"}
+ ],
+ "signs": [
+  {"x": 28, "y": 16, "board": "wooden board", "name": "route-sign"}
+ ],
+ "reasons": [
+  {"what": "door that leads nowhere", "x": 4, "y": 35, "near": 1, "why": "the den of the WIMPOD: nobody but it goes in"},
+  {"what": "the level changes", "x": 4, "y": 35, "near": 1, "why": "the hole of the den: nothing walks into it but the WIMPOD"},
+  {"what": "way, width", "why": "the road for cars is four wide and opens before the motel"}
+ ],
+ "marks": {
+  "wimpod": [5, 38],
+  "wimpod-den": [4, 36],
+  "fly-landing": [28, 12],
+  "vending-machine": [20, 16]
+ }
+}

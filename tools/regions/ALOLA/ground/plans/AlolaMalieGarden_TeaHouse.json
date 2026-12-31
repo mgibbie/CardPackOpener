@@ -1,0 +1,42 @@
+{
+ "name": "AlolaMalieGarden_TeaHouse",
+ "about": "a kettle over the coals right before the wall that is drawn aside on the pond",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaTeaRooms", "Building"],
+ "plan": [
+  "PPPPPPPPPPPPP",
+  "PPPPPPPPPPPPP",
+  "_____________",
+  "_____________",
+  "_____________",
+  "_____________",
+  "_____________",
+  "_____________",
+  "_____________"
+ ],
+ "stamps": [
+  {"what": "wall open on the pond", "x": 4, "y": 0},
+  {"what": "small old tree", "x": 11, "y": 0},
+  {"what": "scroll", "x": 2, "y": 0},
+  {"what": "paper lantern", "x": 3, "y": 0},
+  {"what": "paper lantern", "x": 10, "y": 0},
+  {"what": "scroll", "x": 0, "y": 0},
+  {"what": "hearth with a kettle", "x": 5, "y": 3},
+  {"what": "cushion", "x": 4, "y": 3},
+  {"what": "cushion", "x": 8, "y": 4},
+  {"what": "cushion", "x": 6, "y": 5},
+  {"what": "table with tea", "x": 1, "y": 6},
+  {"what": "cushion", "x": 0, "y": 7},
+  {"what": "cushion", "x": 4, "y": 6},
+  {"what": "table with tea", "x": 9, "y": 5},
+  {"what": "cushion", "x": 12, "y": 5},
+  {"what": "cushion", "x": 8, "y": 6},
+  {"what": "mat", "x": 6, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 3, "y": 2, "who": "SINNOH_LADY", "faces": "down"},
+  {"x": 12, "y": 5, "who": "GENTLEMAN", "faces": "left"},
+  {"x": 4, "y": 6, "who": "OLD_WOMAN", "faces": "left"}
+ ],
+ "marks": {"tea-lady": [3, 2]}
+}

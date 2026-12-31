@@ -1,0 +1,302 @@
+{
+ "name": "AlolaRoute3",
+ "about": "Route 3 runs along green cliffs with a white rail and the sea far below on its right hand: from the gate up log steps to a ledge that hangs over a cove, past the cave to the flower meadow and the palm hollow where the birds nest, down again to a grassy shelf, round a lone crag and on to the great bridge",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaIsle"
+ ],
+ "lowest": 9,
+ "moves": [
+  "smash"
+ ],
+ "plan": [
+  "TTTTTTTTTTTT..TTTTTTmmmCCCCCCCCCCCCCCCmmmmmmmmmmmmmmmmmmmmTT.mmCCCCCmmmTT.........TT",
+  "TTTTTTTTTTTT..TTTTTTmmmCCCCCCCCCCCCCCCmmmmmmmmmmmmmmmmmmmmTT.mmCCCCCmmmTT.........TT",
+  "TTTTTTTTTT....TTTTTTmmmCCCCCCCCCCCCCCCmmmmmmmmmmmmmmmmmmmmTT.mmCCCCCmmm...........TT",
+  "TTTTTTTTTT....TTTTTTmmmmmmCCCCCCCCCCCCmmm..........mmmmmmmTT.mmmmmmmmmm...........TT",
+  "TTTTTTTTTTTT....TTTTmmmmmmCCCCCCCCCCCCmmmTT........mmmmmmmTT.mmmmm................TT",
+  "TTTTTTTTTTTT....TTTT...mmmCCCCCCCCmmmmmmmTT........mmmmm..TT.mmmmm................TT",
+  "TTTTTTTTTT......TTTTTT.mmmCCCCCCCCmmmmmmmTT........mmmmmTTTTTT....................TT",
+  "TTTTTTTTTT......TTTTTT.mmmCCCCCCCCmm.....TT........mmmmmTTTTTT....................TT",
+  "TTTTTTTT........TTTT...mmmmmmmmmmmmm.fff..........................................TT",
+  "TTTTTTTT........TTTT........sss.......ff...........................,,,,,,.........TT",
+  "TTTTTTTTTT..................sss...ssssssssss..........TT.......,,,,,,,,,,,,.......TT",
+  "TTTTTTTTTT.................ssssssssssssssssssss.......TT......,,,,,,,,,,,,,,......TT",
+  "TTTTTT..,,,,.............sssssssssssssssssssssssss..............mmmmmmm.,,,,,.TTTTTT",
+  "TTTTTT.,,,,,,...........sssssssssss,,,,,,.sssssssss.............mmmmmmm..,,,,.TTTTTT",
+  "TTTT....,,,,,,,.........ssssss...,,,,,,,,,....sssss.........mmmmmmmmmmm.........TTTT",
+  "TTTT.....,,,,,,,........ssss....,,,,,,,,,,,....ssss.........mmmmmmmmmmmvvvvvvvv.TTTT",
+  "..........,,,,..........SSS......,,,,,,,,......SSS..........mmmmmmmmmmm.....ssssssss",
+  "........................sss.=...===========...=sss..........mmmmmmmm......ssssssssss",
+  "sssssssssss............ssss.=.................=ssss.........mmmmmmmm....ssssssssssss",
+  "sssssssssssssss.......sssss.=...mmmmmmmmmmm...=sssssss...............sssssssss......",
+  "sssssssssssssssssssssssssss.=.....CCCCCCC.....=sssssssssssssssss..ssssssssss........",
+  ".........sssssssssssssssss..=.....CCCCCCC.....=..ssssssssssssssssssssssss.....TTTTTT",
+  "TTTT.........ssssssssssss...=.....CCCCCCC.....=.......sssssssssssssssss.......TTTTTT",
+  "TTTT....,,,,,,......fff.....=.CCCCCC~~~CCCCCC.=..ff..TTTT,,,,,,...,,,,,,,...TTTTTTTT",
+  "TTTTTT.,,,,,,,,,TTTT.========.CCCCCC~~~CCCCCC.======.TTTT.,,,,,.============TTTTTTTT",
+  "TTTTTT..,,,,,,,,TTTT.=........CC~~~~~~~~~~~CC.......................................",
+  "TTTT.....,,,,,========.CCCCCCCCC~~~~~~~~~~~CCCCCCCCC.==========.CCCCCCCCCCCCCCCCCCCC",
+  "TTTT..........=........CCCCCCCCC~~~~~~~~~~~CCCCCCCCC............CCCCCCCCCCCCCCCCCCCC",
+  "TTTTTTTT..=====.CCCCCCCCCwwwwwwww~~~~~~~~wwwwwwwwwCCCCCCCCCCCCCCCCwwwwwwwCCCCCCCCwww",
+  "TTTTTTTT........CCCCCCCCCwwwwwwwwww~~~~wwwwwwwwwwwCCCCCCCCCCCCCCCCwwwwwwwCCCCCCCCwww",
+  "TTTTTT....CCCCCCCCwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "TTTTTT....CCCCCCCCwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [0, 31],
+   [17, 31],
+   [17, 29],
+   [24, 29],
+   [24, 27],
+   [31, 27],
+   [31, 24],
+   [35, 24],
+   [35, 22],
+   [39, 22],
+   [39, 24],
+   [43, 24],
+   [43, 27],
+   [50, 27],
+   [50, 29],
+   [65, 29],
+   [65, 27],
+   [73, 27],
+   [73, 29],
+   [80, 29],
+   [80, 27],
+   [83, 27],
+   [83, 0]
+  ],
+  [
+   [0, 0],
+   [0, 31],
+   [9, 31],
+   [9, 29],
+   [15, 29],
+   [15, 27],
+   [22, 27],
+   [22, 25],
+   [29, 25],
+   [29, 22],
+   [33, 22],
+   [33, 20],
+   [41, 20],
+   [41, 22],
+   [45, 22],
+   [45, 25],
+   [52, 25],
+   [52, 27],
+   [63, 27],
+   [63, 25],
+   [83, 25],
+   [83, 0]
+  ],
+  [
+   [13, 0],
+   [13, 4],
+   [15, 4],
+   [15, 10],
+   [18, 10],
+   [18, 13],
+   [22, 13],
+   [22, 16],
+   [31, 16],
+   [31, 18],
+   [43, 18],
+   [43, 16],
+   [53, 16],
+   [53, 13],
+   [57, 13],
+   [57, 8],
+   [66, 8],
+   [66, 6],
+   [71, 6],
+   [71, 8],
+   [73, 8],
+   [73, 2],
+   [79, 2],
+   [79, 8],
+   [81, 8],
+   [81, 0]
+  ],
+  [
+   [20, 0],
+   [20, 4],
+   [23, 4],
+   [23, 8],
+   [35, 8],
+   [35, 6],
+   [40, 6],
+   [40, 2],
+   [51, 2],
+   [51, 7],
+   [55, 7],
+   [55, 4],
+   [57, 4],
+   [57, 0]
+  ],
+  {
+   "points": [
+    [23, 0],
+    [23, 2],
+    [26, 2],
+    [26, 7],
+    [33, 7],
+    [33, 4],
+    [37, 4],
+    [37, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [28, 0],
+    [28, 3],
+    [31, 3],
+    [31, 2],
+    [34, 2],
+    [34, 0]
+   ],
+   "narrow": true
+  },
+  [
+   [61, 0],
+   [61, 5],
+   [65, 5],
+   [65, 3],
+   [70, 3],
+   [70, 0]
+  ],
+  {
+   "points": [
+    [63, 0],
+    [63, 2],
+    [67, 2],
+    [67, 0]
+   ],
+   "narrow": true
+  },
+  [
+   [60, 14],
+   [60, 18],
+   [67, 18],
+   [67, 16],
+   [70, 16],
+   [70, 12],
+   [64, 12],
+   [64, 14]
+  ],
+  {
+   "points": [
+    [65, 14],
+    [65, 15],
+    [68, 15],
+    [68, 14]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "cave mouth", "x": 29, "y": 7, "name": "meadow-cave"},
+  {"what": "palm", "x": 44, "y": 3},
+  {"what": "palm", "x": 16, "y": 14},
+  {"what": "palm", "x": 51, "y": 9},
+  {"what": "palm", "x": 59, "y": 9},
+  {"what": "palm", "x": 24, "y": 21},
+  {"what": "palm", "x": 76, "y": 9},
+  {"what": "plumeria", "x": 19, "y": 11},
+  {"what": "plumeria", "x": 62, "y": 6},
+  {"what": "plumeria", "x": 48, "y": 22},
+  {"what": "plumeria", "x": 71, "y": 3},
+  {"what": "boulder", "x": 44, "y": 7},
+  {"what": "boulder", "x": 49, "y": 7},
+  {"what": "boulder", "x": 31, "y": 15},
+  {"what": "boulder on sand", "x": 52, "y": 20},
+  {"what": "boulder", "x": 58, "y": 16},
+  {"what": "boulder", "x": 33, "y": 9},
+  {"what": "boulder", "x": 74, "y": 6},
+  {"what": "boulder", "x": 78, "y": 6},
+  {"what": "small rock", "x": 20, "y": 14},
+  {"what": "small boulder on rock", "x": 21, "y": 1},
+  {"what": "small boulder on rock", "x": 25, "y": 5},
+  {"what": "small boulder on rock", "x": 38, "y": 2},
+  {"what": "small boulder on rock", "x": 43, "y": 1},
+  {"what": "small boulder on rock", "x": 54, "y": 2},
+  {"what": "small boulder on rock", "x": 48, "y": 1},
+  {"what": "small boulder on rock", "x": 63, "y": 16},
+  {"what": "small boulder on rock", "x": 69, "y": 14},
+  {"what": "small boulder on rock", "x": 62, "y": 4},
+  {"what": "fern", "x": 12, "y": 16},
+  {"what": "fern", "x": 27, "y": 14},
+  {"what": "fern", "x": 37, "y": 8},
+  {"what": "fern", "x": 45, "y": 8},
+  {"what": "fern", "x": 22, "y": 11},
+  {"what": "fern", "x": 56, "y": 15},
+  {"what": "fern", "x": 59, "y": 14},
+  {"what": "fern", "x": 79, "y": 19},
+  {"what": "fern", "x": 15, "y": 24},
+  {"what": "fern", "x": 65, "y": 23},
+  {"what": "fern", "x": 68, "y": 5},
+  {"what": "fern", "x": 76, "y": 14},
+  {"what": "fern", "x": 5, "y": 17},
+  {"what": "fern", "x": 50, "y": 14},
+  {"what": "hibiscus", "x": 6, "y": 22},
+  {"what": "hibiscus", "x": 19, "y": 17},
+  {"what": "hibiscus", "x": 32, "y": 9},
+  {"what": "hibiscus", "x": 41, "y": 16},
+  {"what": "hibiscus", "x": 46, "y": 5},
+  {"what": "hibiscus", "x": 52, "y": 15},
+  {"what": "hibiscus", "x": 59, "y": 20},
+  {"what": "hibiscus", "x": 77, "y": 19},
+  {"what": "hibiscus", "x": 64, "y": 7},
+  {"what": "hibiscus", "x": 71, "y": 14},
+  {"what": "hibiscus", "x": 12, "y": 23},
+  {"what": "fern", "x": 76, "y": 4}
+ ],
+ "exits": [
+  {"side": "left", "from": 18, "to": 20},
+  {"side": "right", "from": 16, "to": 18}
+ ],
+ "items": [
+  {"x": 77, "y": 3, "item": "TM83"},
+  {"x": 48, "y": 3, "item": "SHARP_BEAK"},
+  {"x": 33, "y": 15, "item": "HEAL_BALL"}
+ ],
+ "hidden": [
+  {"x": 43, "y": 4, "item": "STARDUST"}
+ ],
+ "trainers": [
+  {"x": 19, "y": 18, "who": "SCHOOL_KID_F", "faces": "down", "sees": 3},
+  {"x": 33, "y": 11, "who": "BOY_1", "faces": "down", "sees": 3},
+  {"x": 53, "y": 18, "who": "SCHOOL_KID_M", "faces": "down", "sees": 3},
+  {"x": 71, "y": 19, "who": "SCHOOL_KID_M", "faces": "right", "sees": 3},
+  {"x": 77, "y": 16, "who": "SINNOH_ACE_TRAINER_F", "faces": "left", "sees": 4}
+ ],
+ "people": [
+  {"x": 81, "y": 19, "who": "OLD_MAN", "faces": "up"},
+  {"x": 3, "y": 17, "who": "MAN_3", "faces": "down"}
+ ],
+ "signs": [
+  {"x": 8, "y": 17, "board": "wooden board", "name": "route-sign"},
+  {"x": 27, "y": 10, "board": "wooden board", "name": "meadow-sign"}
+ ],
+ "berries": [
+  {"x": 58, "y": 11},
+  {"x": 58, "y": 10}
+ ],
+ "blocks": [
+  {"x": 75, "y": 6, "what": "smash"},
+  {"x": 76, "y": 6, "what": "smash"},
+  {"x": 77, "y": 6, "what": "smash"}
+ ],
+ "marks": {
+  "barrier": [2, 19],
+  "bird-shadow-ledge": [37, 12],
+  "bird-shadow-shelf": [56, 21],
+  "bird-shadow-crag": [73, 19]
+ }
+}

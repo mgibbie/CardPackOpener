@@ -1,0 +1,108 @@
+{
+ "name": "AlolaRoomBureau",
+ "about": "posters of all four islands and a wheel of numbers",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaTownRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "posters of the four islands",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "desk of the bureau",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "wheel of numbers",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "window",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "surfboard for a bench",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "plant at the left wall",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "x": 3,
+   "y": 3,
+   "who": "SINNOH_RECEPTIONIST",
+   "faces": "down"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "who": "WOMAN_2",
+   "faces": "down"
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "who": "SINNOH_SCIENTIST_M",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "poke-finder": [
+   3,
+   5
+  ],
+  "loto": [
+   9,
+   6
+  ],
+  "ultra-balls": [
+   6,
+   5
+  ]
+ }
+}

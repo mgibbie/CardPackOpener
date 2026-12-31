@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_BROOKLET_HILL","spots":{"photo-spot":[33,21],"lana-waits":[33,11],"first-pool-shore":[9,18],"splash-1":[16,14],"splash-2":[24,17],"splash-3":[28,17],"lapras-shore":[10,15],"hill-sign":[34,8],"lower-pond-sign":[14,25]},"doors":{"east-mouth":{"at":[[36,7]],"from":"up"}},"areas":{"past-the-bridge":[5,9,11,11]},"edges":{"south":{"from":10,"to":13}}}

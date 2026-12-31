@@ -1,0 +1,54 @@
+{
+ "name": "AlolaShadyHouse_2F_Balcony",
+ "about": "the balcony high over the forecourt: pale tiles in the rain under the eaves, a plain door out, a grand door on, and a grunt with one question where the flower boxes leave one tile between them",
+ "kind": "town",
+ "sheet": ["hoenn", "AlolaPo"],
+ "plan": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "W7#######77######77W",
+  "W##################W",
+  "WWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWW"
+ ],
+ "stamps": [
+  {"what": "front of the upper floor, west", "x": 0, "y": 0, "name": "mat"},
+  {"what": "front of the upper floor, east", "x": 10, "y": 0, "name": "guzmas-room-door"},
+  {"what": "rail and the storey below", "x": 0, "y": 6},
+  {"what": "rail and the storey below", "x": 4, "y": 6},
+  {"what": "rail and the storey below", "x": 8, "y": 6},
+  {"what": "rail and the storey below", "x": 12, "y": 6},
+  {"what": "rail and the storey below", "x": 16, "y": 6},
+  {"what": "tiled deck", "x": 2, "y": 4},
+  {"what": "tiled deck", "x": 3, "y": 4},
+  {"what": "tiled deck", "x": 4, "y": 4},
+  {"what": "tiled deck", "x": 5, "y": 4},
+  {"what": "tiled deck", "x": 6, "y": 4},
+  {"what": "tiled deck", "x": 7, "y": 4},
+  {"what": "tiled deck", "x": 8, "y": 4},
+  {"what": "tiled deck", "x": 11, "y": 4},
+  {"what": "tiled deck", "x": 12, "y": 4},
+  {"what": "tiled deck", "x": 13, "y": 4},
+  {"what": "tiled deck", "x": 14, "y": 4},
+  {"what": "tiled deck", "x": 15, "y": 4},
+  {"what": "tiled deck", "x": 16, "y": 4},
+  {"what": "edge of the deck", "x": 1, "y": 5},
+  {"what": "edge of the deck", "x": 9, "y": 5},
+  {"what": "edge of the deck", "x": 10, "y": 5},
+  {"what": "edge of the deck", "x": 17, "y": 5},
+  {"what": "edge of the deck", "x": 18, "y": 5}
+ ],
+ "items": [
+  {"x": 1, "y": 5, "item": "ESCAPE_ROPE"}
+ ],
+ "marks": {
+  "password-grunt": [10, 5]
+ },
+ "reasons": [
+  {"what": "open share", "why": "a balcony is a narrow strip between a wall and a parapet"},
+  {"what": "straight edges", "why": "a balcony: one wall, one parapet"},
+  {"what": "ground 1-2 wide", "why": "a balcony two tiles deep, so that one grunt bars it"}
+ ]
+}

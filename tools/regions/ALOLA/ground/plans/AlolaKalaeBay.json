@@ -1,0 +1,104 @@
+{
+ "name": "AlolaKalaeBay",
+ "about": "Kala'e Bay: a white crescent of sand and clear shallow water that the cliffs hide on every side, two islets in the middle and a green hollow in the corner; a cave is the only way in on foot, and the sea leaves it by a gap in the south-west",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaShore"
+ ],
+ "moves": [
+  "surf"
+ ],
+ "plan": [
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmbb.......mmmmm",
+  "mmmmmmmmmmmmmbbbbbbbbbbb.......mmmmm",
+  "mmmmmmbbbbbbbbbbbbbbbbbbb...,,,mmmmm",
+  "mmmmmmbbbbbbbbbbbbbbbbbbb..,,,,..mmm",
+  "mmmmmmbbbbbbbbbbbbbbbbbbbb.,,,,,.mmm",
+  "mmmmmmbbbbbbbbbbbbbbbbbbbb.,,,,,,mmm",
+  "mmmmbbbbbbbbbbb~~~~~~bbbbbb..,,TTmmm",
+  "mmmmbbbbbbbb~~~~~~~w~~~bbbbb..,TTmmm",
+  "mmmmbbbbbb~~~~~~~~~www~~~bbbb....mmm",
+  "mmmmbbbbb~~~~~~wwwwwwwww~~bbb....mmm",
+  "mmmmbbbbb~~~~~wwwwwwwwww~~~bbb...mmm",
+  "mmmmbbbb~~~~ww~~~~~wwwwww~~bbbbbbmmm",
+  "mmmmbbbb~~~~w~~bbb~~wwwww~~bbbbbbmmm",
+  "mmmmmbbb~~~ww~bbbbb~wwww~~~bbbbbbmmm",
+  "mmmmmbbb~~~ww~bbbbb~wwww~~bbbbbbbmmm",
+  "mmmmmbb~~~~~~~~bbbb~wwww~~bbbbbbbmmm",
+  "mmmmm~~~~~~~~~~~~~~~www~~~bbbbbbmmmm",
+  "mmmmm~~~mmm~~~~wwwwwwww~~bbbbbbbmmmm",
+  "mmmmm~~~mmm~~~~~wwwwww~~~bbbbbbbmmmm",
+  "mmmmm~~~~~mmm~~~wwwwww~~bbbbbbbbmmmm",
+  "mmmmm~w~~~~~~~~~wwwww~~~bbbbbbbbmmmm",
+  "mmmmwwwww~~~~~~wwwww~~~~~mmmmmmmmmmm",
+  "mmmmwwwwwwwwwwwwwwwwmmmmmmmmmmmmmmmm",
+  "mmmmwwwwwwwwwwwwwwmmmmmmmmmmmmmmmmmm",
+  "CCCmwwwwwwwwwwwwwwmCCCCCCCCCCCCCCCCC",
+  "CCCmwwwwwwwwwwwwwwmCCCCCCCCCCCCCCCCC",
+  "CCCmwwwwwwwwwwwwwwmCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [[0, 0], [0, 33], [3, 33], [3, 28], [4, 27], [4, 20], [3, 19], [3, 13], [5, 12], [5, 8], [12, 8], [13, 7], [21, 7], [22, 6], [31, 6], [31, 9], [33, 10], [33, 22], [32, 23], [32, 27], [31, 28], [25, 28], [24, 29], [20, 29], [18, 30], [18, 33], [35, 33], [35, 0]],
+  [[0, 0], [0, 24], [1, 24], [1, 11], [3, 10], [3, 7], [11, 7], [12, 5], [20, 5], [21, 4], [33, 4], [33, 7], [35, 8], [35, 0]],
+  [[0, 0], [0, 8], [1, 8], [1, 5], [8, 5], [9, 3], [18, 3], [19, 2], [35, 2], [35, 0]],
+  [[7, 23], [7, 26], [9, 26], [9, 27], [13, 27], [13, 25], [11, 25], [11, 23]]
+ ],
+ "stamps": [
+  {"what": "cave mouth", "x": 8, "y": 7, "name": "cave-mouth"},
+  {"what": "palm", "x": 24, "y": 7},
+  {"what": "hibiscus", "x": 28, "y": 8},
+  {"what": "hibiscus", "x": 28, "y": 14},
+  {"what": "hibiscus", "x": 25, "y": 10},
+  {"what": "sea rocks", "x": 20, "y": 24},
+  {"what": "palm leaning on sand", "x": 13, "y": 8},
+  {"what": "palm on sand", "x": 5, "y": 14},
+  {"what": "palm leaning on sand", "x": 28, "y": 18},
+  {"what": "palm on sand", "x": 26, "y": 23},
+  {"what": "palm on sand", "x": 15, "y": 18},
+  {"what": "boulder on sand", "x": 12, "y": 10},
+  {"what": "boulder on sand", "x": 17, "y": 9},
+  {"what": "boulder on sand", "x": 31, "y": 21},
+  {"what": "boulder on sand", "x": 26, "y": 26},
+  {"what": "hibiscus on sand", "x": 6, "y": 11},
+  {"what": "hibiscus on sand", "x": 31, "y": 17},
+  {"what": "hibiscus on sand", "x": 23, "y": 10},
+  {"what": "palm on sand", "x": 18, "y": 9},
+  {"what": "small boulder on rock", "x": 11, "y": 26},
+  {"what": "small boulder on rock", "x": 5, "y": 4},
+  {"what": "small boulder on rock", "x": 14, "y": 1},
+  {"what": "small boulder on rock", "x": 26, "y": 0},
+  {"what": "small boulder on rock", "x": 29, "y": 30},
+  {"what": "small boulder on rock", "x": 23, "y": 31},
+  {"what": "small boulder on rock", "x": 2, "y": 21},
+  {"what": "small boulder on rock", "x": 34, "y": 15},
+  {"what": "boulder on rock", "x": 2, "y": 2},
+  {"what": "boulder on rock", "x": 23, "y": 0},
+  {"what": "boulder on rock", "x": 31, "y": 30}
+ ],
+ "exits": [
+  {"side": "down", "from": 4, "to": 17}
+ ],
+ "items": [
+  {"x": 6, "y": 9, "item": "NET_BALL"},
+  {"x": 17, "y": 21, "item": "DIVE_BALL"},
+  {"x": 30, "y": 26, "item": "TM05"}
+ ],
+ "hidden": [
+  {"x": 5, "y": 18, "item": "PEARL"},
+  {"x": 24, "y": 25, "item": "BIG_PEARL"},
+  {"x": 31, "y": 10, "item": "STAR_PIECE"},
+  {"x": 28, "y": 27, "item": "PRISM_SCALE"}
+ ],
+ "signs": [
+  {"x": 30, "y": 16, "board": "wooden sign", "name": "bay-board"}
+ ],
+ "marks": {"photo-spot": [29, 16], "bottle": [20, 11], "slowpoke-1": [8, 15], "slowpoke-2": [26, 20], "slowpoke-3": [16, 11], "bagon": [29, 11], "fly-landing": [9, 11]}
+}

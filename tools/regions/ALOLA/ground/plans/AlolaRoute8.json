@@ -1,0 +1,273 @@
+{
+ "name": "AlolaRoute8",
+ "about": "Route 8: a grey coast road with a white rail at its very edge and nothing but rock and sea beyond; a lookout stands out over the water, two white trailers wait beside the road, the tunnel closes it in the east, and from the wood of the jungle a ledge looks down that no path climbs",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaCoastRoad"
+ ],
+ "moves": [
+  "surf"
+ ],
+ "plan": [
+  "wwwwww~~~wwwwwwwwwwwww~~~~~~~~~~~~wwwww~CC~wwwww~~~w~~~~~~~~~mmmmmmmmmmmmmmmmm",
+  "w~~ww~CCC~wwwwwwwwwwwwww~~~~~~~~~~~~~ww~CC~wwww~CCC~~~~~~~~~~mmmmmmmmmmmmmmmmm",
+  "~CC~w~CCC~www~~www~~~~~~~=======~~~~~~~~~~~~~~~~CCC~~CCCCCCCCmmmmmmmmmmmmmmmmm",
+  "~CC~ww~~~www~CC~www~..............~~~~~~~~~~~~~~CCC~~CCCCCCCCmmmmmmmmmmmmmmmmm",
+  "w~~wwwwwwwww~CC~www~................CCCCCCCCCC~~~~~~~========mmmmmmmmmmmmmmmmm",
+  "~~~~~~~wwwwww~~~~~~~................CCCCCCCCCC~~www~~Cddddddd.mmmmmmmmmmmmmmmm",
+  "~bbb~~~~~~~~~~~~~~~~................==========~~~ww~~Cddddddd.mmmmmmmmmmmmmmmm",
+  "bbbbb~~~~~~~~~~CCCCC.......SS................=~~~~~~~C.....dd.mmmmmmmmmmmmmmmm",
+  "bbbbbCCCCCCCCCCCCCCC......dddd...............=CC~~~~~C.....dd.mmmmmmmmmmmmmmmm",
+  "......CCCCCCCCC=====......dddd...............=CCCCCCCC..............rrrrr.....",
+  ".......========...........dddd...............===CCCCCdddddddd.....rrrrrrr...TT",
+  "========.............rrrrrrrrrrrrrrrrrrrrrrrrrr======dddddddd..rrrrrrrrrr...TT",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.TTTT",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.TTTT",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr..TTTTTT",
+  "rrrrrrrrrrrrrrrrrrrrrrrrr....................rrrrrrrrrrrrrrrrrrrrrr.....TTTTTT",
+  ".....ffff......,,,,,......mmmmmmmmmmmmmmm..TTTT.........................TTTTTT",
+  "......ffff.....,,,,,,,....mmmmmmmmmmmmmm...TTTT....,,,,,,,,.............TTTTTT",
+  "TTTTTTTTTTTT..,,,,,,,,......mmmmmmmm.......TTTTTT.,,,,,,,,,,,.............TTTT",
+  "TTTTTTTTTTTT.,,,,,,,,,.....................TTTTTT..,,,,,,,,,,,............TTTT",
+  "TTTTTTTTTTTTTT.,,,,,,,.....................TTTTTTTT..,,,,,,,,,....TT......TTTT",
+  "TTTTTTTTTTTTTT..,,,,,,,....................TTTTTTTT....,,,,,,,....TT......TTTT",
+  "TTTTTTTTTTTTTTTTTT,,,,,,,,.......,,,,,,,,,.TTTTTTTTTT...,,,,....TTTTff..TTTTTT",
+  "TTTTTTTTTTTTTTTTTT,,,,,,,,,,....,,,,,,,,,,,TTTTTTTTTT...........TTTTff..TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [
+   [20, 3],
+   [20, 7],
+   [35, 7],
+   [35, 3],
+   [32, 3],
+   [32, 1],
+   [24, 1],
+   [24, 3]
+  ],
+  [
+   [61, 0],
+   [61, 4],
+   [62, 4],
+   [62, 8],
+   [77, 8],
+   [77, 0]
+  ],
+  {
+   "points": [
+    [63, 0],
+    [63, 3],
+    [64, 3],
+    [64, 5],
+    [67, 5],
+    [67, 7],
+    [74, 7],
+    [74, 6],
+    [77, 6],
+    [77, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [66, 0],
+    [66, 3],
+    [69, 3],
+    [69, 5],
+    [73, 5],
+    [73, 4],
+    [77, 4],
+    [77, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [70, 0],
+    [70, 2],
+    [75, 2],
+    [75, 0]
+   ],
+   "narrow": true
+  },
+  [
+   [24, 15],
+   [24, 17],
+   [23, 17],
+   [23, 20],
+   [26, 20],
+   [26, 21],
+   [38, 21],
+   [38, 20],
+   [42, 20],
+   [42, 17],
+   [41, 17],
+   [41, 15]
+  ],
+  [
+   [26, 16],
+   [26, 17],
+   [28, 17],
+   [28, 18],
+   [35, 18],
+   [35, 17],
+   [39, 17],
+   [40, 16]
+  ],
+  {
+   "points": [
+    [29, 16],
+    [29, 17],
+    [34, 17],
+    [34, 16]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [6, 1],
+    [6, 2],
+    [8, 2],
+    [8, 1]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [13, 3],
+    [13, 4],
+    [14, 4],
+    [14, 3]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [48, 1],
+    [48, 3],
+    [50, 3],
+    [50, 1]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [40, 0],
+    [40, 1],
+    [41, 1],
+    [41, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [1, 2],
+    [1, 3],
+    [2, 3],
+    [2, 2]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "road dash across", "x": 4, "y": 13},
+  {"what": "road dash across", "x": 8, "y": 13},
+  {"what": "road dash across", "x": 12, "y": 13},
+  {"what": "road dash across", "x": 16, "y": 13},
+  {"what": "road dash across", "x": 27, "y": 12},
+  {"what": "road dash across", "x": 31, "y": 12},
+  {"what": "road dash across", "x": 35, "y": 12},
+  {"what": "road dash across", "x": 39, "y": 12},
+  {"what": "road dash across", "x": 43, "y": 12},
+  {"what": "road dash across", "x": 51, "y": 13},
+  {"what": "road dash across", "x": 55, "y": 13},
+  {"what": "road dash across", "x": 59, "y": 13},
+  {"what": "cave mouth", "x": 70, "y": 7, "name": "tunnel-door"},
+  {"what": "cave mouth", "x": 31, "y": 17, "name": "jungle-ledge"},
+  {"what": "fern", "x": 26, "y": 19},
+  {"what": "fern", "x": 40, "y": 16},
+  {"what": "hibiscus", "x": 35, "y": 20},
+  {"what": "hibiscus", "x": 24, "y": 19},
+  {"what": "hibiscus", "x": 41, "y": 18},
+  {"what": "small boulder on rock", "x": 27, "y": 16},
+  {"what": "small boulder on rock", "x": 37, "y": 16},
+  {"what": "hibiscus", "x": 32, "y": 5},
+  {"what": "hibiscus", "x": 25, "y": 4},
+  {"what": "fern", "x": 21, "y": 5},
+  {"what": "fern", "x": 33, "y": 6},
+  {"what": "white caravan", "x": 39, "y": 8, "name": "fossil-restoration-center-door"},
+  {"what": "road cone", "x": 38, "y": 9},
+  {"what": "road cone", "x": 38, "y": 10},
+  {"what": "road cone", "x": 44, "y": 10},
+  {"what": "hibiscus", "x": 37, "y": 8},
+  {"what": "trailer of the Foundation", "x": 54, "y": 7, "name": "aether-trailer-door"},
+  {"what": "boulder", "x": 63, "y": 16},
+  {"what": "boulder", "x": 16, "y": 15},
+  {"what": "boulder", "x": 71, "y": 17},
+  {"what": "boulder", "x": 63, "y": 20},
+  {"what": "hibiscus", "x": 4, "y": 10},
+  {"what": "hibiscus", "x": 48, "y": 16},
+  {"what": "hibiscus", "x": 71, "y": 14},
+  {"what": "hibiscus", "x": 58, "y": 21},
+  {"what": "fern", "x": 12, "y": 17},
+  {"what": "fern", "x": 3, "y": 16},
+  {"what": "fern", "x": 63, "y": 22},
+  {"what": "fern", "x": 13, "y": 15},
+  {"what": "fern", "x": 47, "y": 15},
+  {"what": "fern", "x": 61, "y": 9},
+  {"what": "palm", "x": 64, "y": 15},
+  {"what": "boulder on sand", "x": 0, "y": 7},
+  {"what": "boulder on sand", "x": 0, "y": 8},
+  {"what": "boulder", "x": 0, "y": 9},
+  {"what": "hibiscus", "x": 0, "y": 10},
+  {"what": "hibiscus", "x": 0, "y": 16}
+ ],
+ "exits": [
+  {"side": "left", "from": 12, "to": 15}
+ ],
+ "items": [
+  {"x": 38, "y": 19, "item": "TM53"},
+  {"x": 40, "y": 7, "item": "THUNDER_STONE"},
+  {"x": 54, "y": 5, "item": "BIG_PEARL"},
+  {"x": 40, "y": 23, "item": "MIRACLE_SEED"},
+  {"x": 70, "y": 22, "item": "HYPER_POTION"}
+ ],
+ "hidden": [
+  {"x": 22, "y": 22, "item": "IRON"},
+  {"x": 60, "y": 23, "item": "MAX_REPEL"},
+  {"x": 36, "y": 8, "item": "ADRENALINE_ORB"}
+ ],
+ "trainers": [
+  {"x": 10, "y": 12, "who": "CAMPER", "faces": "right", "sees": 3},
+  {"x": 22, "y": 10, "who": "SCHOOL_KID_M", "faces": "left", "sees": 3},
+  {"x": 34, "y": 11, "who": "SCHOOL_KID_F", "faces": "right", "sees": 3},
+  {"x": 68, "y": 18, "who": "SCIENTIST_1", "faces": "left", "sees": 3},
+  {"x": 47, "y": 14, "who": "WOMAN_2", "faces": "left", "sees": 2},
+  {"x": 53, "y": 18, "who": "GENTLEMAN", "faces": "up", "sees": 3},
+  {"x": 17, "y": 19, "who": "LITTLE_BOY", "faces": "up", "sees": 2}
+ ],
+ "people": [
+  {"x": 45, "y": 12, "who": "SINNOH_SCIENTIST_M", "faces": "left"},
+  {"x": 61, "y": 12, "who": "LITTLE_BOY", "faces": "left"}
+ ],
+ "signs": [
+  {"x": 5, "y": 15, "board": "wooden board", "name": "route-sign"},
+  {"x": 68, "y": 14, "board": "wooden board", "name": "tunnel-sign"}
+ ],
+ "berries": [
+  {"x": 22, "y": 5},
+  {"x": 23, "y": 5}
+ ],
+ "reasons": [
+  {"what": "door cannot be reached", "x": 31, "y": 18, "near": 1, "why": "shut on purpose: the ledge is reached only through the cave of the jungle (step 30)"},
+  {"what": "item cannot be reached", "x": 38, "y": 19, "near": 1, "why": "shut on purpose with the ledge it lies on"},
+  {"what": "longest straight", "why": "a coast road, straight as the notes say"},
+  {"what": "turns per 20 steps", "why": "a coast road for cars, straight as the notes say"}
+ ],
+ "marks": {
+  "photo-spot": [30, 3]
+ }
+}

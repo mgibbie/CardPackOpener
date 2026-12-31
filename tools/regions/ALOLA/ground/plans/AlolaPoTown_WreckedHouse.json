@@ -1,0 +1,34 @@
+{
+ "name": "AlolaPoTown_WreckedHouse",
+ "about": "a front door, and across from it a hole in the wall as big as a TAUROS; what is left of the good room has been pushed into the corners",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaShadyhouse", "Building"],
+ "plan": [
+  "MMMMMMMMMMM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "MMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 4, "y": 8, "name": "mat"},
+  {"what": "hole in the wall, seen from the floor", "x": 3, "y": 1},
+  {"what": "web in the left corner", "x": 1, "y": 1},
+  {"what": "window with rain", "x": 7, "y": 1},
+  {"what": "burst sofa", "x": 7, "y": 4},
+  {"what": "table on its side", "x": 7, "y": 6},
+  {"what": "rubbish bags", "x": 1, "y": 4},
+  {"what": "rubbish", "x": 1, "y": 7},
+  {"what": "rubbish", "x": 5, "y": 5}
+ ],
+ "people": [
+  {"x": 6, "y": 6, "who": "TEAM_AQUA_MEMBER_F", "faces": "up"}
+ ],
+ "marks": {
+  "hole": [4, 4]
+ }
+}

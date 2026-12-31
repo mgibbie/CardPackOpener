@@ -1,0 +1,57 @@
+{
+ "name": "AlolaRoyalAvenue_BattleRoyalDome_Ring",
+ "about": "the ring of the Battle Royal Dome: four corners of four colours, the crowd on three sides, lamps the size of cars over it",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaRoyaldome",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "M......................M",
+  "Muuu................uuuM",
+  "Muuu................uuuM",
+  "Muuu................uuuM",
+  "Muuu................uuuM",
+  "Muuu................uuuM",
+  "Muuu................uuuM",
+  "Muuu................uuuM",
+  "Muuu................uuuM",
+  "Muuu................uuuM",
+  "Muuu......rrrr......uuuM",
+  "Muuu......rrrr......uuuM",
+  "Muuuuuuu..rrrr..uuuuuuuM",
+  "Muuuuuuu..rrrr..uuuuuuuM",
+  "Muuuuuuu..rrrr..uuuuuuuM",
+  "MMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "lamp as big as a car", "x": 1, "y": 1},
+  {"what": "lamp as big as a car", "x": 18, "y": 1},
+  {"what": "board of the four", "x": 9, "y": 1},
+  {"what": "ring with four corners", "x": 6, "y": 4},
+  {"what": "mat", "x": 11, "y": 18, "name": "mat"},
+  {"what": "gold post", "x": 9, "y": 15},
+  {"what": "gold post", "x": 14, "y": 15}
+ ],
+ "people": [
+  {"x": 9, "y": 7, "who": "EXPERT_M", "faces": "right"},
+  {"x": 14, "y": 7, "who": "BOY_2", "faces": "left"},
+  {"x": 9, "y": 10, "who": "BOY_1", "faces": "right"},
+  {"x": 14, "y": 10, "who": "CAMPER", "faces": "left"},
+  {"x": 17, "y": 14, "who": "HIKER", "faces": "left"},
+  {"x": 6, "y": 14, "who": "GIRL_1", "faces": "up"}
+ ],
+ "marks": {
+  "corner-red": [8, 6],
+  "corner-blue": [15, 6],
+  "corner-green": [8, 11],
+  "corner-yellow": [15, 11],
+  "referee": [11, 8],
+  "kiawe": [17, 14]
+ }
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_SHADY_HOUSE","spots":{"foot-of-the-stair":[13,8],"nailed-door":[6,13]},"doors":{"mat":{"at":[[13,17],[14,17]],"from":"down"},"north-west-room-door":{"at":[[4,3]],"from":"up"},"kitchen-door":{"at":[[18,3]],"from":"up"},"bedroom-door":{"at":[[2,12]],"from":"up"},"stairs":{"at":[[26,3]],"from":"up"}},"areas":{},"edges":{}}

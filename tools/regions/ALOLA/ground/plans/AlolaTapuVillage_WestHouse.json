@@ -1,0 +1,40 @@
+{
+ "name": "AlolaTapuVillage_WestHouse",
+ "about": "the west house: the village as it was, drawn on a map on the wall, and an old man who has it by heart",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRoomsSea",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBB",
+  "BBBBBBBBBBB",
+  "-----------",
+  "-----------",
+  "-rrrrr-----",
+  "-rrrrr-----",
+  "-rrrrr-----",
+  "-rrrrr-----",
+  "-----------"
+ ],
+ "stamps": [
+  {"what": "mat on stone", "x": 6, "y": 8, "name": "mat"},
+  {"what": "sink on stone", "x": 0, "y": 0},
+  {"what": "stove on stone", "x": 2, "y": 0},
+  {"what": "map of the village", "x": 5, "y": 0},
+  {"what": "window on stone", "x": 9, "y": 0},
+  {"what": "low table on mat", "x": 2, "y": 5},
+  {"what": "floor cushion on mat", "x": 3, "y": 4},
+  {"what": "stool on stone", "x": 8, "y": 2},
+  {"what": "stool on stone", "x": 9, "y": 5},
+  {"what": "bucket on stone", "x": 0, "y": 3}
+ ],
+ "people": [
+  {"x": 6, "y": 3, "who": "EXPERT_M", "faces": "up"},
+  {"x": 1, "y": 4, "who": "OLD_WOMAN", "faces": "up"}
+ ],
+ "marks": {
+  "map": [5, 2]
+ }
+}

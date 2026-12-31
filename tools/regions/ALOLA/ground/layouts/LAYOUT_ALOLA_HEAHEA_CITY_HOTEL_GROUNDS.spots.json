@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_HEAHEA_CITY_HOTEL_GROUNDS","spots":{"dexio-sina-stop":[8,18],"hotel-sign":[7,21],"beach-sign":[4,21]},"doors":{"tide-song-hotel-door":{"at":[[10,12]],"from":"up"}},"areas":{},"edges":{"south":{"from":8,"to":11},"west":{"from":18,"to":22}}}

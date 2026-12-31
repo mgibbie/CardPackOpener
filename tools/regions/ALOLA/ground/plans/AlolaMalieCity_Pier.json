@@ -1,0 +1,72 @@
+{
+ "name": "AlolaMalieCity_Pier",
+ "about": "Malie's pier: a railed causeway over the open sea to a paved island with the ferry hall between two flower lawns, the ferry moored along the quay in the south, and in the east a breakwater of dark rock like a horseshoe round a small basin in which one boat lies apart",
+ "kind": "city",
+ "sheet": ["hoenn", "AlolaMarinaUlaula"],
+ "plan": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwCCCww",
+  "wwwCCCwwwwwwwww============wwwwwwCCCww",
+  "wwwCCCwwwwwwww##############wwwwwwwwww",
+  "wwwwwwwwwwwwwwf.#########fff#wwwwwwwww",
+  "wwwwwwwwwwwww#f.#########...#wwCCCCCww",
+  "wwwwwwppwwwww#..#########...#wCCCCCCCw",
+  "wwwwwwppwwwww#..#########...#wCCwwwCCw",
+  "wwwwwwppwwwww################wCCwwwCCw",
+  "wwwwwwppwwww####hhh####hh####wCCwwwCCw",
+  "##====##===##################wCCwwwCCw",
+  "#############################pppppwCCw",
+  "#############################pppppwCCw",
+  "qqqqqqqqqqq#################=wwwwwwCCw",
+  "wwwwwwwwwww#################=wwwwwwCCw",
+  "wwwwwwwwwwww################=CCCCCCCCw",
+  "wwwwwwwwwwwwwqqqqqqqqqqqqqqqwCCCCCCCCw",
+  "wwwwwwwwwwwwwwwwwwwwwwwppwwwwwwwwwwwww",
+  "wwwCCCwwwwwwwwwwwwwwwwwppwwwwwwwwwwwww",
+  "wwwCCCCCwwwwwwwwwwwwwwwppwwwwwwwwwwwww",
+  "wwwwwCCCwwwwwwwwwwwwwwpppwwwwCCCwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwpppwwwwCCCwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "stamps": [
+  {"what": "ferry hall", "x": 16, "y": 3, "name": "ferry-terminal-door"},
+  {"what": "ferry", "x": 12, "y": 18},
+  {"what": "fishing boat", "x": 32, "y": 9},
+  {"what": "canoe", "x": 8, "y": 7},
+  {"what": "canoe", "x": 3, "y": 6},
+  {"what": "palm", "x": 25, "y": 5},
+  {"what": "palm on paving", "x": 13, "y": 12},
+  {"what": "hibiscus", "x": 14, "y": 7},
+  {"what": "hibiscus", "x": 15, "y": 4},
+  {"what": "crates on paving", "x": 25, "y": 12},
+  {"what": "crates on paving", "x": 13, "y": 9},
+  {"what": "parasol red", "x": 18, "y": 12},
+  {"what": "parasol red", "x": 22, "y": 12},
+  {"what": "bollard", "x": 17, "y": 15},
+  {"what": "bollard", "x": 21, "y": 15},
+  {"what": "bollard", "x": 4, "y": 12},
+  {"what": "bollard", "x": 9, "y": 12},
+  {"what": "bollard", "x": 12, "y": 15},
+  {"what": "vending machine", "x": 25, "y": 8}
+ ],
+ "exits": [
+  {"side": "left", "from": 10, "to": 13}
+ ],
+ "signs": [
+  {"x": 22, "y": 9, "board": "sign", "name": "ferry-sign"}
+ ],
+ "people": [
+  {"x": 7, "y": 7, "who": "FISHERMAN", "faces": "left"},
+  {"x": 17, "y": 13, "who": "BEAUTY", "faces": "right"},
+  {"x": 22, "y": 15, "who": "SAILOR", "faces": "down"},
+  {"x": 28, "y": 9, "who": "GENTLEMAN", "faces": "left"}
+ ],
+ "marks": {"ferry": [22, 20], "gladions-boat": [33, 11], "hau": [12, 11], "hau-landing": [20, 11]},
+ "areas": {"choke-nanu": [29, 11, 29, 12]},
+ "rooms": [
+  {"name": "causeway", "box": [0, 5, 11, 14], "thing": "the only way over the sea, a jetty with rowing boats halfway"},
+  {"name": "hall court", "box": [12, 8, 29, 16], "thing": "the blue roof of the ferry hall over red parasols"},
+  {"name": "basin", "box": [30, 4, 37, 19], "thing": "a breakwater round one boat that lies apart"}
+ ]
+}

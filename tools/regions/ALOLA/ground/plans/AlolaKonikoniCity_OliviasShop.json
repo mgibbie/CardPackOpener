@@ -1,0 +1,41 @@
+{
+ "name": "AlolaKonikoniCity_OliviasShop",
+ "about": "OLIVIA's jewel shop: dark hangings with gold thread, raw stones under glass, a PROBOPASS that stands at the till",
+ "kind": "mart",
+ "sheet": ["hoenn", "AlolaMall", "Building"],
+ "plan": [
+  "JJJJJJJJJJJJJ",
+  "JJJJJJJJJJJJJ",
+  "_____________",
+  "_____________",
+  "_____________",
+  "_____rrrr____",
+  "_____rrrr____",
+  "_____rrrr____",
+  "_____rrrr____",
+  "_____rrrr____"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 9, "name": "mat"},
+  {"what": "counter with a till", "x": 5, "y": 3},
+  {"what": "stairs up", "door": [11, 1], "name": "2f-door"},
+  {"what": "stones under glass", "x": 0, "y": 3},
+  {"what": "stones under glass", "x": 9, "y": 5},
+  {"what": "necklaces", "x": 1, "y": 6},
+  {"what": "window on gem", "x": 0, "y": 0},
+  {"what": "window on gem", "x": 8, "y": 0},
+  {"what": "palm in a tub on gem", "x": 11, "y": 7},
+  {"what": "bench", "x": 2, "y": 9}
+ ],
+ "people": [
+  {"x": 5, "y": 2, "who": "SINNOH_LADY", "faces": "down"},
+  {"x": 3, "y": 8, "who": "GENTLEMAN", "faces": "up"},
+  {"x": 10, "y": 7, "who": "BEAUTY", "faces": "up"}
+ ],
+ "marks": {
+  "clerk": [5, 2],
+  "probopass": [8, 3],
+  "olivia": [8, 4],
+  "fossil-seller": [11, 4]
+ }
+}

@@ -1,0 +1,253 @@
+{
+ "name": "AlolaMountLanakila_Plaza",
+ "about": "The summit of Mount Lanakila: a broad white stair between flags climbs two terraces in the snow to the glass gate of the POKéMON LEAGUE, the CENTER beside its door",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "AlolaPeak"
+ ],
+ "lowest": 11,
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCC..............................CC",
+  "CCC.TTTT......................TTTTCC",
+  "CCC.TTTT......................TTTTCC",
+  "CCC......######################....C",
+  "CC....#########################....C",
+  "CC....#########################.TT.C",
+  "CC....#########################.TT.C",
+  "CC....WWWWWWWWkkkkkWWWWWWWWWWWW...CC",
+  "CC....WWWWWWWWkkkkkWWWWWWWWWWWW...CC",
+  "CCC.TT...#################.......CCC",
+  "CCC.TT...#################.......CCC",
+  "CCCC.....#################..TT..CCCC",
+  ".........WWWWWkkkkkWWWWWWW..TT......",
+  "TTTT.....WWWWWkkkkkWWWWWWW......TTTT",
+  "TTTT........#########...........TTTT",
+  "TTTTTTTTTT..#########.....TTTTTTTTTT",
+  "TTTTTTTTTT....ddddd.......TTTTTTTTTT",
+  "TTTTTTTTTT....dddd....TTTTTTTTTTTTTT",
+  "TTTTTTTTTT....dddd....TTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {
+   "what": "the League",
+   "x": 10,
+   "y": 1,
+   "name": "league-door"
+  },
+  {
+   "what": "center in snow",
+   "x": 25,
+   "y": 8,
+   "name": "pokemon-center-door"
+  },
+  {
+   "what": "flag blue on white",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "what": "flag blue on white",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "what": "flag gold on white",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "what": "flag gold on white",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "what": "flag violet on white",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "what": "flag violet on white",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "what": "flag violet",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "what": "flag violet",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "what": "ice pillar on white",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "what": "ice pillar on white",
+   "x": 22,
+   "y": 11
+  },
+  {
+   "what": "snow heap",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "what": "snow heap",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "what": "snow heap on white",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "what": "boulder",
+   "x": 31,
+   "y": 15
+  },
+  {
+   "what": "small ice pillar",
+   "x": 13,
+   "y": 24
+  },
+  {
+   "what": "small ice pillar",
+   "x": 18,
+   "y": 24
+  },
+  {
+   "what": "young pine",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "what": "young pine",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "what": "boulder",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "what": "boulder",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "what": "small rock",
+   "x": 10,
+   "y": 24
+  },
+  {
+   "what": "small rock",
+   "x": 20,
+   "y": 24
+  },
+  {
+   "what": "small rock",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "what": "boulder",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "what": "snow heap",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "what": "boulder",
+   "x": 12,
+   "y": 25
+  },
+  {
+   "what": "boulder",
+   "x": 19,
+   "y": 25
+  },
+  {
+   "what": "boulder",
+   "x": 25,
+   "y": 21
+  }
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 14,
+   "to": 17
+  }
+ ],
+ "people": [
+  {
+   "x": 24,
+   "y": 12,
+   "who": "COOLTRAINER_F",
+   "faces": "left"
+  },
+  {
+   "x": 15,
+   "y": 17,
+   "who": "HIKER",
+   "faces": "up"
+  },
+  {
+   "x": 8,
+   "y": 13,
+   "who": "OLD_MAN",
+   "faces": "down"
+  },
+  {
+   "x": 22,
+   "y": 17,
+   "who": "BOY_3",
+   "faces": "left"
+  }
+ ],
+ "signs": [
+  {
+   "x": 19,
+   "y": 21,
+   "board": "wooden board",
+   "name": "league-sign"
+  }
+ ],
+ "reasons": [
+  {
+   "what": "flag",
+   "why": "the stair lined with flags is the one thing of the summit"
+  }
+ ],
+ "marks": {
+  "fly-landing": [
+   26,
+   12
+  ],
+  "hau": [
+   20,
+   12
+  ],
+  "gladion": [
+   12,
+   12
+  ]
+ }
+}

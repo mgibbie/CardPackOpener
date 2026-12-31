@@ -1,0 +1,71 @@
+{
+ "name": "AlolaRoyalAvenue_ThriftyMegamart",
+ "about": "the Thrifty Megamart: six aisles in two columns, three tills by the door and a DRIFLOON tied to the last of them",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaMegamart",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 12, "y": 16, "name": "mat"},
+  {"what": "sign of the shop", "x": 9, "y": 1},
+  {"what": "freezer", "x": 1, "y": 3},
+  {"what": "photo spot", "x": 19, "y": 1},
+  {"what": "aisle of cans", "x": 6, "y": 4},
+  {"what": "aisle of bread", "x": 13, "y": 4},
+  {"what": "aisle of drinks", "x": 8, "y": 8},
+  {"what": "aisle of bread", "x": 6, "y": 12},
+  {"what": "aisle of drinks", "x": 14, "y": 12},
+  {"what": "crates of fruit", "x": 16, "y": 8},
+  {"what": "pyramid of cans", "x": 19, "y": 8},
+  {"what": "till", "x": 2, "y": 12},
+  {"what": "till", "x": 2, "y": 8},
+  {"what": "till with a DRIFLOON tied to it", "x": 21, "y": 11},
+  {"what": "crates of fruit", "x": 22, "y": 8},
+  {"what": "camera on three legs", "x": 21, "y": 5},
+  {"what": "stack of baskets", "x": 10, "y": 15},
+  {"what": "stack of baskets", "x": 9, "y": 15},
+  {"what": "trolley", "x": 16, "y": 15},
+  {"what": "trolley", "x": 18, "y": 15},
+  {"what": "plant", "x": 23, "y": 5}
+ ],
+ "people": [
+  {"x": 14, "y": 16, "who": "GIRL_2", "faces": "left"},
+  {"x": 5, "y": 5, "who": "EXPERT_M", "faces": "down"},
+  {"x": 20, "y": 15, "who": "LITTLE_GIRL", "faces": "right"},
+  {"x": 17, "y": 10, "who": "BOY_3", "faces": "up"},
+  {"x": 21, "y": 9, "who": "WOMAN_3", "faces": "right"}
+ ],
+ "marks": {
+  "till-1": [5, 13],
+  "till-2": [5, 9],
+  "till-3": [20, 14],
+  "hypno": [2, 7],
+  "coupon": [14, 16],
+  "free-berry": [23, 10],
+  "photo-spot": [20, 4],
+  "kagetora": [5, 5],
+  "drifloon": [20, 15]
+ }
+}

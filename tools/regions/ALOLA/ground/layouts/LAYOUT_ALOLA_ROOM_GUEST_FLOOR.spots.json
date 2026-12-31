@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ROOM_GUEST_FLOOR","spots":{"west-room":[3,4],"music-room":[8,4],"east-room":[11,4],"corridor":[8,8],"window":[12,2],"guest-west":[3,3],"guest-east":[12,4]},"doors":{"lift":{"at":[[5,7],[6,7]],"from":"up"}},"areas":{},"edges":{}}

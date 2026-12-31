@@ -1,0 +1,39 @@
+{
+ "name": "AlolaKonikoniCity_PhotoClub",
+ "about": "the photo club of the market town: a painted temple on a roller, two lamps before it, a desk with pictures",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaTownRooms", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 8, "name": "mat"},
+  {"what": "painted temple on a roller", "x": 5, "y": 0},
+  {"what": "lamp that looks right", "x": 3, "y": 2},
+  {"what": "lamp that looks left", "x": 11, "y": 2},
+  {"what": "wall of notices", "x": 0, "y": 0},
+  {"what": "camera", "x": 8, "y": 5},
+  {"what": "desk of the bureau", "x": 0, "y": 5},
+  {"what": "stool", "x": 9, "y": 7},
+  {"what": "stool", "x": 11, "y": 7},
+  {"what": "stool", "x": 12, "y": 7},
+  {"what": "plant at the left wall", "x": 0, "y": 7}
+ ],
+ "people": [
+  {"x": 9, "y": 6, "who": "CAMERAMAN", "faces": "up"},
+  {"x": 1, "y": 4, "who": "WOMAN_4", "faces": "down"},
+  {"x": 10, "y": 7, "who": "GIRL_3", "faces": "up"}
+ ],
+ "marks": {
+  "photo-stand": [8, 4],
+  "club-man": [9, 6]
+ }
+}

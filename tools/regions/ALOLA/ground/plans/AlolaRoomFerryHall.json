@@ -1,0 +1,107 @@
+{
+ "name": "AlolaRoomFerryHall",
+ "about": "the ticket desk under a painted map of the islands, an anchor in the floor",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaHarbourHall",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 7,
+   "y": 9,
+   "name": "mat"
+  },
+  {
+   "what": "glass with the ferry",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "map of the islands",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "ticket desk",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "vending machine",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "anchor in the floor",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "seats",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "seats",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "what": "flowers at the left wall",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 4
+  }
+ ],
+ "people": [
+  {
+   "x": 6,
+   "y": 3,
+   "who": "SINNOH_RECEPTIONIST",
+   "faces": "down"
+  },
+  {
+   "x": 10,
+   "y": 3,
+   "who": "SAILOR",
+   "faces": "down"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "who": "OLD_MAN",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "ticket-desk": [
+   8,
+   5
+  ]
+ },
+ "reasons": [
+  {
+   "what": "in line with it",
+   "why": "the desk stands right under the map, so that the clerk can point at an island"
+  }
+ ]
+}

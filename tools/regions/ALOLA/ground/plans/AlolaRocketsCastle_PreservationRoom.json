@@ -1,0 +1,75 @@
+{
+ "name": "AlolaRocketsCastle_PreservationRoom",
+ "about": "a dark hall under a red wall that is all one letter; the carpet runs to it between tanks of red light, and a panel of light is the only way in",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaRocketcastle",
+  "Building"
+ ],
+ "reasons": [
+  {
+   "what": "the same thing more than three times",
+   "why": "the hall keeps its beasts in tanks, two on each hand, and is lit by four fires"
+  }
+ ],
+ "marks": {
+  "giovanni-stands": [
+   12,
+   5
+  ],
+  "mewtwo-stands": [
+   10,
+   6
+  ],
+  "lusamine-lies": [
+   14,
+   6
+  ],
+  "colress-stands": [
+   13,
+   12
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "M.....rrrrrrrrrrrr.....M",
+  "M.....rrrrrrrrrrrr.....M",
+  "M.....rrrrrrrrrrrr.....M",
+  "M.....rrrrrrrrrrrr.....M",
+  "M.........rrrr.........M",
+  "M.........rrrr.........M",
+  "M.........rrrr.........M",
+  "M.........rrrr.........M",
+  "M.........rrrr.........M",
+  "M.........rrrr.........M",
+  "M.........rrrr.........M",
+  "M.........rrrr.........M",
+  "MMMMM..............MMMMM",
+  "XXXXM..............MXXXX",
+  "XXXXM..............MXXXX",
+  "XXXXMMMMMMMMMMMMMMMMXXXX"
+ ],
+ "stamps": [
+  {"what": "panel of light", "x": 11, "y": 17, "name": "warp"},
+  {"what": "wall that is one red R", "x": 6, "y": 1},
+  {"what": "window of a red night", "x": 2, "y": 1},
+  {"what": "window of a red night", "x": 20, "y": 1},
+  {"what": "tank of red light", "x": 3, "y": 4},
+  {"what": "tank of red light", "x": 19, "y": 4},
+  {"what": "tank of red light", "x": 7, "y": 9},
+  {"what": "tank of red light", "x": 15, "y": 9},
+  {"what": "torch", "x": 1, "y": 4},
+  {"what": "torch", "x": 22, "y": 4},
+  {"what": "torch", "x": 8, "y": 14},
+  {"what": "torch", "x": 15, "y": 14},
+  {"what": "desk of switches", "x": 2, "y": 10},
+  {"what": "empty cage", "x": 18, "y": 9},
+  {"what": "empty cage", "x": 20, "y": 13},
+  {"what": "crate with an R", "x": 1, "y": 14},
+  {"what": "crate with an R", "x": 3, "y": 14}
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "name": "AlolaPlainsGrotto",
+ "about": "A little grotto in the rock at the corner of the plains: one stone stand in a patch of light, with a ring of stone round it",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCaveRib"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCC",
+  "CCCC.llll...CCCC",
+  "CCC.llllll...CCC",
+  "CC..llllll...CCC",
+  "CC...llll....CCC",
+  "CC...........CCC",
+  "CCCC........CCCC",
+  "CCCCCC....CCCCCC",
+  "CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  { "what": "way out", "x": 6, "y": 9, "name": "mouth" },
+  { "what": "trial stand on light", "x": 6, "y": 3 },
+  { "what": "large crystal", "x": 10, "y": 4 },
+  { "what": "stalagmite", "x": 3, "y": 4 },
+  { "what": "rubble", "x": 3, "y": 6 },
+  { "what": "small crystal", "x": 9, "y": 8 },
+  { "what": "glints in the wall", "x": 4, "y": 1 },
+  { "what": "glints in the wall", "x": 9, "y": 1 }
+ ],
+ "marks": { "stand": [ 7, 6 ] }
+}

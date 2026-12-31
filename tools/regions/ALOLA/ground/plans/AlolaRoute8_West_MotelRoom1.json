@@ -1,0 +1,36 @@
+{
+ "name": "AlolaRoute8_West_MotelRoom1",
+ "about": "a rented room that nobody lives in: the spread on the bed has no fold in it, the wardrobe is shut, and one stool stands turned to the window",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaMotel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".........",
+  "...rrr...",
+  "...rrr...",
+  "........."
+ ],
+ "stamps": [
+  {"what": "plant", "x": 8, "y": 6},
+  {"what": "boots full of sand", "x": 1, "y": 5},
+  {"what": "mat", "x": 6, "y": 7, "name": "mat"},
+  {"what": "lilac bed next to the wall", "x": 3, "y": 2},
+  {"what": "lamp on a table next to the wall", "x": 2, "y": 2},
+  {"what": "wardrobe", "x": 7, "y": 0},
+  {"what": "window", "x": 1, "y": 0},
+  {"what": "stool", "x": 1, "y": 3},
+  {"what": "plant", "x": 0, "y": 6},
+  {"what": "cooler that rattles", "x": 4, "y": 0}
+ ],
+ "marks": {
+  "gladion": [6, 4],
+  "by-the-bed": [2, 5]
+ }
+}

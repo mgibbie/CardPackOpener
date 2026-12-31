@@ -1,0 +1,108 @@
+{
+ "name": "AlolaTapuVillage",
+ "about": "Tapu Village: a village knocked flat long ago in a bowl of grey rock; square floors with nothing on them, bits of wall, two houses and the CENTER left; snow and iced boulders come down off Mount Lanakila in the north, where the lift goes up; three roads meet at the CENTER",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "AlolaWaste"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCNNMkkkM.CCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCNNkkkkkNNCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCNNkkkkkNNCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCNNNCCCCSSCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCNNNNNNNNNNsssNNNNNCCCCCCCCCCCCCCCCCC",
+  "sssssssss.NNNNNNNNNNsssNNNNNNNNNNN.CCCCCCCCCCC",
+  "sssssssssssNNNN.NNNN.ss..NNNNNNNNN....NNNCCCCC",
+  "ssssssssssss..MMMMM..ss....NNNNNNkkkkk.NNCCCCC",
+  "CCCC.ssssssss.kkkkM..ss.....NNNN.kkkkkkNNCCCCC",
+  "CCCC,,,,sssss.kkkkk..ss.....NNNN.kkkkkM..CCCCC",
+  "CCCC,,,,.sssss..kkk..ssssssssss..kkkkkM..CCCCC",
+  "CCCCC,,....sssssss....sssssssss..MMMMMM.ssssss",
+  "CCCCC.kk....ssssss.....ssssss.....ssssssssssss",
+  "CCCCCkkk.....sssss....ssssss......ssssssssssss",
+  "CCCCCkkk.........ssssssss.........ssssssssssss",
+  "CCCCCMMM.sss....sssssss...................CCCC",
+  "CCCCC....ssssssssssss..MMMkk......MMMMM...CCCC",
+  "CCCCC.......sssssssss..Mkkkk......kkkkk...CCCC",
+  "CCCCCCCC..kkkM,,,,.sss.Mkkkk.......kkkk...CCCC",
+  "CCCCCCCCkkkkkM,,,..sss.Mkkk........,,,CCCCCCCC",
+  "CCCCCCCCkkkkkM.,,,.sss...........,,,,,CCCCCCCC",
+  "CCCCCCCCMMMMkk.,,..ssssssssssssss.,,,,CCCCCCCC",
+  "CCCCCCCCCCCCC.....sssssssssssss..,,,,.CCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCssssCCCCCC..CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [[0, 0], [0, 7], [9, 7], [9, 6], [13, 6], [13, 5], [17, 5], [17, 6], [28, 6], [28, 7], [35, 7], [35, 8], [41, 8], [41, 13], [45, 13], [45, 0]],
+  {"points": [[2, 0], [2, 3], [5, 3], [5, 2], [26, 2], [26, 3], [33, 3], [33, 4], [38, 4], [38, 6], [43, 6], [43, 10], [45, 10], [45, 0]], "narrow": true},
+  [[0, 11], [0, 29], [17, 29], [17, 26], [12, 26], [12, 25], [7, 25], [7, 21], [4, 21], [4, 14], [3, 14], [3, 11]],
+  [[22, 26], [22, 29], [45, 29], [45, 18], [42, 18], [42, 22], [38, 22], [38, 26], [30, 26], [30, 27], [27, 27], [27, 26]],
+  {"points": [[0, 22], [0, 29], [12, 29], [12, 28], [4, 28], [4, 24], [2, 24], [2, 22]], "narrow": true},
+  {"points": [[41, 24], [41, 27], [37, 27], [37, 29], [45, 29], [45, 21], [44, 21], [44, 24]], "narrow": true}
+ ],
+ "stamps": [
+  {"what": "center", "door": [25, 13], "name": "pokemon-center-door"},
+  {"what": "house still standing", "door": [10, 17], "name": "west-house-door"},
+  {"what": "house still standing", "door": [30, 23], "name": "east-house-door"},
+  {"what": "cave mouth", "door": [22, 2], "name": "lanakila-lift"},
+  {"what": "boulder with ice", "x": 17, "y": 7},
+  {"what": "boulder with ice", "x": 30, "y": 8},
+  {"what": "boulder with ice", "x": 12, "y": 7},
+  {"what": "boulder with ice", "x": 34, "y": 8},
+  {"what": "boulder with ice", "x": 18, "y": 4},
+  {"what": "boulder with ice", "x": 28, "y": 10},
+  {"what": "boulder with ice", "x": 19, "y": 14},
+  {"what": "boulder", "x": 26, "y": 17},
+  {"what": "boulder", "x": 40, "y": 13},
+  {"what": "boulder", "x": 16, "y": 17},
+  {"what": "boulder", "x": 13, "y": 12},
+  {"what": "boulder", "x": 30, "y": 12},
+  {"what": "boulder", "x": 24, "y": 23},
+  {"what": "rubble", "x": 16, "y": 12},
+  {"what": "rubble", "x": 26, "y": 20},
+  {"what": "rubble", "x": 35, "y": 12},
+  {"what": "rubble", "x": 10, "y": 22},
+  {"what": "rubble", "x": 12, "y": 18},
+  {"what": "rubble", "x": 36, "y": 20},
+  {"what": "fern", "x": 32, "y": 18},
+  {"what": "fern", "x": 16, "y": 25},
+  {"what": "fern", "x": 29, "y": 25},
+  {"what": "small rock", "x": 39, "y": 20},
+  {"what": "small rock", "x": 30, "y": 15},
+  {"what": "small rock", "x": 30, "y": 17}
+ ],
+ "exits": [
+  {"side": "right", "from": 14, "to": 17},
+  {"side": "down", "from": 18, "to": 21},
+  {"side": "left", "from": 8, "to": 10}
+ ],
+ "items": [
+  {"x": 17, "y": 11, "item": "SUPER_POTION"},
+  {"x": 37, "y": 24, "item": "ULTRA_BALL"},
+  {"x": 36, "y": 9, "item": "X_ATTACK"}
+ ],
+ "trainers": [
+  {"x": 37, "y": 18, "who": "EXPERT_M", "faces": "left", "sees": 2}
+ ],
+ "people": [
+  {"x": 28, "y": 15, "who": "SCIENTIST_1", "faces": "down"},
+  {"x": 26, "y": 4, "who": "SCIENTIST_2", "faces": "left"},
+  {"x": 22, "y": 16, "who": "WOMAN_5", "faces": "left"},
+  {"x": 16, "y": 19, "who": "OLD_MAN", "faces": "left"},
+  {"x": 8, "y": 12, "who": "BOY_2", "faces": "left"},
+  {"x": 36, "y": 16, "who": "HIKER", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 18, "y": 16, "board": "sign", "name": "village-sign"},
+  {"x": 20, "y": 4, "board": "wooden board", "name": "lift-sign"},
+  {"x": 33, "y": 17, "board": "wooden board", "name": "road-sign"}
+ ],
+ "marks": {"fly-landing": [25, 14], "acerola": [14, 15], "barrier-guide": [4, 9], "recon-squad": [21, 10], "hapu": [21, 5]},
+ "areas": {"choke-acerola": [3, 8, 3, 10], "choke-hapu": [21, 6, 22, 6]}
+}

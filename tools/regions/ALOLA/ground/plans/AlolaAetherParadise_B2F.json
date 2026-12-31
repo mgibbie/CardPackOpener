@@ -1,0 +1,82 @@
+{
+ "name": "AlolaAetherParadise_B2F",
+ "about": "a steel corridor below the island: three cameras look down on a blue line that runs from the goods lift past two doors to the lift of the hall",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaAetherLab",
+  "Building"
+ ],
+ "trainers": [
+  {
+   "x": 16,
+   "y": 5,
+   "who": "SCIENTIST_1",
+   "faces": "left",
+   "sees": 3
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "who": "SCIENTIST_2",
+   "faces": "up",
+   "sees": 3
+  },
+  {
+   "x": 35,
+   "y": 7,
+   "who": "SCIENTIST_1",
+   "faces": "up",
+   "sees": 3
+  }
+ ],
+ "marks": {
+  "guard-west": [
+   16,
+   7
+  ],
+  "guard-middle": [
+   22,
+   7
+  ],
+  "guard-east": [
+   35,
+   7
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "M............b.................b........b...M",
+  "M............b.................b........b...M",
+  "M.......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...M",
+  "M.......b...................................M",
+  "M.......b..MMMMMM...........................M",
+  "M....b..b..MXXXXM.............MMMMMMMMMMMMMMM",
+  "M....bbbb..MXXXXM.............MXXXXXXXXXXXXXX",
+  "MMMMMMMMMMMMXXXXMMMMMMMMMMMMMMMXXXXXXXXXXXXXX"
+ ],
+ "stamps": [
+  {"what": "goods lift", "x": 2, "y": 4, "name": "goods-lift"},
+  {"what": "door", "x": 12, "y": 1, "name": "lab-a-door"},
+  {"what": "door", "x": 30, "y": 1, "name": "lab-b-door"},
+  {"what": "door", "x": 39, "y": 1, "name": "front-lift"},
+  {"what": "camera", "x": 10, "y": 3},
+  {"what": "camera", "x": 25, "y": 3},
+  {"what": "camera", "x": 37, "y": 3},
+  {"what": "sign of the foundation", "x": 21, "y": 1},
+  {"what": "pillar at the wall", "x": 9, "y": 1},
+  {"what": "pillar at the wall", "x": 17, "y": 1},
+  {"what": "pillar at the wall", "x": 27, "y": 1},
+  {"what": "pillar at the wall", "x": 35, "y": 1},
+  {"what": "tank of blue light", "x": 15, "y": 2},
+  {"what": "tank of blue light", "x": 33, "y": 2},
+  {"what": "work bench", "x": 18, "y": 9},
+  {"what": "panel on a stand", "x": 23, "y": 8},
+  {"what": "stack of crates", "x": 26, "y": 8},
+  {"what": "large crate", "x": 42, "y": 7},
+  {"what": "yellow post", "x": 43, "y": 4}
+ ]
+}

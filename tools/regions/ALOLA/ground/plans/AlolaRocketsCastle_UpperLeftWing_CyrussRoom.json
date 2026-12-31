@@ -1,0 +1,44 @@
+{
+ "name": "AlolaRocketsCastle_UpperLeftWing_CyrussRoom",
+ "about": "CYRUS' room, bare: a grey edge, a ring in the floor between two pillars of white light, his yellow G on the wall and a cold panel on either hand of it, one of them lit, which holds a key",
+ "kind": "gym",
+ "sheet": [
+  "hoenn",
+  "AlolaRocketrooms",
+  "Building"
+ ],
+ "marks": {
+  "cyrus-stands": [
+   7,
+   6
+  ],
+  "galactic-key": [
+   10,
+   4
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M.............M",
+  "M..ggggggggg..M",
+  "M..ggggggggg..M",
+  "M..ggggggggg..M",
+  "MM.ggggggggg.MM",
+  "XM.ggggggggg.MX",
+  "XM.ggggggggg.MX",
+  "XM.ggggggggg.MX",
+  "XMMMMMMMMMMMMMX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 12, "name": "mat"},
+  {"what": "panel in the wall", "x": 2, "y": 1},
+  {"what": "yellow G", "x": 5, "y": 1},
+  {"what": "panel in the wall, lit", "x": 10, "y": 1},
+  {"what": "mark in the floor, ring", "x": 5, "y": 6},
+  {"what": "pillar of white light", "x": 3, "y": 4},
+  {"what": "pillar of white light", "x": 10, "y": 4}
+ ]
+}

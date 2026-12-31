@@ -1,0 +1,45 @@
+{
+ "name": "AlolaThriftyMegamart_BackRoom",
+ "about": "the back room: PIKACHU pictures from wall to wall round one great picture, drawings all over the floor and a small thing with a rag on a stool in the middle",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaDeadmart",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "MMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 7, "y": 9, "name": "mat"},
+  {"what": "PIKACHU pictures A", "x": 1, "y": 1},
+  {"what": "PIKACHU pictures, narrow", "x": 4, "y": 1},
+  {"what": "PIKACHU pictures, narrow", "x": 12, "y": 1},
+  {"what": "great picture of PIKACHU", "x": 6, "y": 1},
+  {"what": "PIKACHU pictures B", "x": 9, "y": 1},
+  {"what": "stool with a rag on it", "x": 7, "y": 6},
+  {"what": "drawings on the floor", "x": 2, "y": 5},
+  {"what": "drawings on the floor", "x": 10, "y": 7},
+  {"what": "drawings on the floor", "x": 3, "y": 8},
+  {"what": "drawings on the floor", "x": 5, "y": 6},
+  {"what": "drawings on the floor", "x": 11, "y": 9},
+  {"what": "old boxes", "x": 12, "y": 5},
+  {"what": "broken tiles", "x": 9, "y": 5}
+ ],
+ "reasons": [
+  {"what": "nobody", "why": "MIMIKYU alone, and it hides"}
+ ],
+ "marks": {
+  "mimikyu": [7, 5]
+ }
+}

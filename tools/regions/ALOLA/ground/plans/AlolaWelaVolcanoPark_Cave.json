@@ -1,0 +1,66 @@
+{
+ "name": "AlolaWelaVolcanoPark_Cave",
+ "about": "The cave inside the volcano: a stream of molten rock wells out of the east wall and winds down to a pool, the floor along it is split by cracks that glow red, and a way between cairns bends round it to a terrace and the upper mouth",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaLavaAkalaAsh"
+ ],
+ "warps": [
+  {"x": 8, "y": 22, "name": "lower-mouth", "from": "down"},
+  {"x": 9, "y": 22, "name": "lower-mouth", "from": "down"}
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCddddddddCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCddggdddddddCCCCCCddddddddddCCCC",
+  "CCCdggggddddddddCCdddddddddddddCCC",
+  "CCCdggggddddddddCCdddddddddddddCCC",
+  "CCddgggddddddddCCCdddddSSddddddCCC",
+  "CCdddddddddddddCCCddddddddddddddCC",
+  "CCdddddddddddddCCdddddddggggggggCC",
+  "CCCddddddddddddCCddddddggLLLLLLgCC",
+  "CCCdddddddddddddddggggggggLLLgggCC",
+  "CCCCddddddddgggggggLLLLLggggggddCC",
+  "CCCCdddddddggLLLLLLLLLLggggddddCCC",
+  "CCCCCdddddggLLLLLLLgggggdddddddCCC",
+  "CCCCCdddddggggggggggdddddddddCCCCC",
+  "CCCCCddddddgggggdddCCCddddddCCCCCC",
+  "CCCCCddddddddddddCCCCCddddddCCCCCC",
+  "CCCCCCdddddddCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCddddCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCddddCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCddddCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  {"points": [[20, 2], [20, 7], [21, 7], [21, 8], [27, 8], [27, 7], [28, 7], [28, 2]], "narrow": true}
+ ],
+ "stamps": [
+  {"what": "cave mouth", "x": 24, "y": 3, "name": "upper-mouth"},
+  {"what": "cairn on dirt", "x": 6, "y": 18},
+  {"what": "cairn on dirt", "x": 11, "y": 18},
+  {"what": "cairn on dirt", "x": 8, "y": 12},
+  {"what": "cairn on dirt", "x": 13, "y": 10},
+  {"what": "cairn on dirt", "x": 19, "y": 9},
+  {"what": "cairn on dirt", "x": 22, "y": 9},
+  {"what": "steam vent on lava", "x": 5, "y": 7},
+  {"what": "steam vent on dirt", "x": 26, "y": 15},
+  {"what": "boulder on rock", "x": 16, "y": 6},
+  {"what": "boulder on rock", "x": 30, "y": 2},
+  {"what": "boulder on rock", "x": 19, "y": 21},
+  {"what": "boulder on rock", "x": 1, "y": 19},
+  {"what": "small boulder on rock", "x": 25, "y": 20},
+  {"what": "small boulder on rock", "x": 26, "y": 20},
+  {"what": "small boulder on rock", "x": 3, "y": 16},
+  {"what": "small boulder on rock", "x": 16, "y": 1},
+  {"what": "small boulder on rock", "x": 17, "y": 2}
+ ],
+ "items": [
+  {"x": 12, "y": 6, "item": "ANTIDOTE"}
+ ],
+ "marks": {"guide-heals": [10, 9], "guide-tells": [22, 7]}
+}

@@ -1,0 +1,63 @@
+{
+ "name": "AlolaAetherParadise_B2F_LabB",
+ "about": "a laboratory with a map of the sky over the whole wall, and there are holes in it",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaAetherLab",
+  "Building"
+ ],
+ "trainers": [
+  {
+   "x": 5,
+   "y": 6,
+   "who": "SCIENTIST_1",
+   "faces": "down",
+   "sees": 2
+  },
+  {
+   "x": 5,
+   "y": 9,
+   "who": "SCIENTIST_2",
+   "faces": "left",
+   "sees": 2
+  }
+ ],
+ "marks": {
+  "files-of-the-ultra-beasts": [
+   8,
+   6
+  ],
+  "wicke-stands": [
+   10,
+   5
+  ],
+  "hau-stands": [
+   3,
+   8
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MHHHHHHHHHHHHHM",
+  "MHHHHHHHHHHHHHM",
+  "MHHHHHHHHHHHHHM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwwwwwM",
+  "MwwwwwwwwwwMMMM",
+  "MwwwwwwwwwwMXXX",
+  "MMMMMMMMMMMMXXX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 3, "y": 11, "name": "mat"},
+  {"what": "screens over a desk", "x": 1, "y": 2},
+  {"what": "map of the sky with holes", "x": 5, "y": 1},
+  {"what": "tank of blue light", "x": 12, "y": 2},
+  {"what": "panel on a stand", "x": 8, "y": 4},
+  {"what": "work bench", "x": 7, "y": 9},
+  {"what": "work bench", "x": 10, "y": 7}
+ ]
+}
