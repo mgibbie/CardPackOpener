@@ -43,19 +43,46 @@ const resize = (img, w, h) => { const o = blank(Math.max(1, w), Math.max(1, h));
 export function coloursOf(img) { const set = new Set(); let soft = 0; for (let i = 0; i < img.d.length; i += 4) { const a = img.d[i + 3]; if (!a) continue; if (a < 255) soft++; set.add((img.d[i] << 16) | (img.d[i + 1] << 8) | img.d[i + 2]); } return { n: set.size, soft }; }
 
 // ------------------------------------------------------------------ 1. the background
+// (the commonest colour of the whole picture, not the border's middle one: Squawkabilly's drawing has a dark grid line round it)
 export function keyColour(img) {
-	const rs = [], gs = [], bs = [], m = Math.max(2, Math.round(Math.min(img.w, img.h) * 0.01));
-	for (let y = 0; y < img.h; y++) for (let x = 0; x < img.w; x++) { if (x >= m && y >= m && x < img.w - m && y < img.h - m) continue; const i = at(img, x, y); rs.push(img.d[i]); gs.push(img.d[i + 1]); bs.push(img.d[i + 2]); }
-	return [median(rs), median(gs), median(bs)];
+	const bins = new Map();
+	for (let i = 0; i < img.d.length; i += 4) { const k = ((img.d[i] >> 3) << 10) | ((img.d[i + 1] >> 3) << 5) | (img.d[i + 2] >> 3), b = bins.get(k) || [0, 0, 0, 0]; b[0]++; b[1] += img.d[i]; b[2] += img.d[i + 1]; b[3] += img.d[i + 2]; bins.set(k, b); }
+	// (the green asked for, #00FF00 or near it, if there is any; else whatever there is most of)
+	let top = [0, 0, 0, 0], green = top; for (const b of bins.values()) { if (b[0] > top[0]) top = b; if (b[0] > green[0] && Math.hypot(b[1] / b[0], 255 - b[2] / b[0], b[3] / b[0]) < 60) green = b; }
+	if (green[0] * 100 > img.w * img.h) top = green;
+	return top[0] ? [top[1] / top[0], top[2] / top[0], top[3] / top[0]] : [0, 255, 0];
+}
+/** How far from the key colour the creature starts. 100 suits most; but a GREEN creature's own colours sit 70-110 from the green
+ *  background and were erased with it (2026-12-31: Nupin's whole cape, Chicoatl's belly). There the distances have a second
+ *  hill, past a valley: the cut goes in the valley. hist: how many pixels at each distance, 5 a bin. */
+export function keyCut(hist) {
+	const h = hist.map((v, i) => (v * 2 + (hist[i - 1] ?? v) + (hist[i + 1] ?? v)) / 4), tot = hist.reduce((a, b) => a + b, 0);
+	let low = 9; for (let i = 9; i <= 17; i++) if (h[i] < h[low]) low = i;
+	let hill = low; for (let i = low; i <= 24; i++) if (h[i] > h[hill]) hill = i;
+	return h[hill] > 2 * h[low] && h[hill] > tot * 0.003 ? low * 5 + 2 : 100;
+}
+export function keyHist(img, key = keyColour(img), hist = new Array(89).fill(0)) {
+	for (let i = 0; i < img.d.length; i += 4) if (img.d[i + 3] >= 128) { const dr = img.d[i] - key[0], dg = img.d[i + 1] - key[1], db = img.d[i + 2] - key[2]; hist[Math.floor(Math.sqrt(dr * dr + dg * dg + db * db) / 5)]++; }
+	return hist;
 }
 // mask: 1 = the creature, 0 = background (or transparent)
-export function keyOut(img, key = keyColour(img)) {
-	const n = img.w * img.h, mask = new Uint8Array(n), dist = (i) => { const dr = img.d[i] - key[0], dg = img.d[i + 1] - key[1], db = img.d[i + 2] - key[2]; return Math.sqrt(dr * dr + dg * dg + db * db); };
-	for (let p = 0; p < n; p++) { const i = p * 4; mask[p] = img.d[i + 3] >= 128 && dist(i) > 100 ? 1 : 0; }
-	// (the soft fringe the model paints between the creature and the key: still close to the key and touching the background)
-	const fr = [];
-	for (let y = 1; y < img.h - 1; y++) for (let x = 1; x < img.w - 1; x++) { const p = y * img.w + x; if (!mask[p] || dist(p * 4) > 170) continue; if (!mask[p - 1] || !mask[p + 1] || !mask[p - img.w] || !mask[p + img.w]) fr.push(p); }
-	for (const p of fr) mask[p] = 0;
+export function keyOut(img, key = keyColour(img), cut = 0) {
+	const { w, h } = img, n = w * h, mask = new Uint8Array(n), dist = (i) => { const dr = img.d[i] - key[0], dg = img.d[i + 1] - key[1], db = img.d[i + 2] - key[2]; return Math.sqrt(dr * dr + dg * dg + db * db); };
+	cut = cut || keyCut(keyHist(img, key));
+	for (let p = 0; p < n; p++) { const i = p * 4; mask[p] = img.d[i + 3] >= 128 && dist(i) > cut ? 1 : 0; }
+	// (grid lines the model drew between its cells: a thin line filled nearly the whole way across is no creature)
+	const col = new Array(w).fill(0), row = new Array(h).fill(0); for (let p = 0; p < n; p++) if (mask[p]) { col[p % w]++; row[(p / w) | 0]++; }
+	// (thin, and mostly clear either side: a row of plump creatures can fill a line too, but not a line on its own)
+	const lines = (sum, full) => { const out = []; for (let i = 0; i < sum.length; i++) { if (sum[i] <= full * 0.95) continue; let j = i; while (j + 1 < sum.length && sum[j + 1] > full * 0.95) j++; if (j - i < 6 && (sum[i - 5] ?? 0) < full * 0.6 && (sum[j + 5] ?? 0) < full * 0.6) for (let k = i - 1; k <= j + 1; k++) if (k >= 0 && k < sum.length) out.push(k); i = j; } return out; };
+	for (const x of lines(col, h)) for (let y = 0; y < h; y++) mask[y * w + x] = 0;
+	for (const y of lines(row, w)) for (let x = 0; x < w; x++) mask[y * w + x] = 0;
+	// (the soft fringe the model paints between the creature and the key: still close to the key and touching the background; one
+	// more pixel of it where the cut was closer)
+	for (const far of cut < 100 ? [100, 170] : [170]) {
+		const fr = [];
+		for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const p = y * w + x; if (!mask[p] || dist(p * 4) > far) continue; if (!mask[p - 1] || !mask[p + 1] || !mask[p - w] || !mask[p + w]) fr.push(p); }
+		for (const p of fr) mask[p] = 0;
+	}
 	return mask;
 }
 // 8-connected pieces of the mask: { label: Int32Array, parts: [{ id, n, x0, y0, x1, y1, sx, sy }] }
@@ -91,8 +118,8 @@ export function bands(profile, k) {
 	return cuts;
 }
 // split one raw grid into cells[row][col] = { img (the cell's pixels, cropped tight), cx, feet, ox, oy (centroid and feet in the source), box }
-export function cells(img, cols, rows = ROWS) {
-	const mask = keyOut(img), { w, h } = img;
+export function cells(img, cols, rows = ROWS, cut = 0) {
+	const mask = keyOut(img, undefined, cut), { w, h } = img;
 	const { label, parts } = pieces(mask, w, h);
 	const minPart = Math.max(24, Math.round(w * h * 0.00003));
 	const keep = parts.filter((p) => p.n >= minPart);
@@ -214,7 +241,9 @@ export function salientPalette(battle, max = MAX_COLOURS) {
 	if (!keep.length || lum(keep[0]) > 40) keep.unshift([0, 0, 0]);
 	return keep.slice(0, max);
 }
-export function downsampleVote(img, f, pal) {
+// cover: how much of a pixel's block must be drawn for it to be drawn. Half suits most; a creature of thin sticks needs less, or
+// its limbs are lost and its hands float.
+export function downsampleVote(img, f, pal, cover = 0.5) {
 	const tw = Math.max(1, Math.round(img.w / f)), th = Math.max(1, Math.round(img.h / f)), o = blank(tw, th), near = new Map();
 	const fx = img.w / tw, fy = img.h / th;
 	const nearest = (r, g, b) => { const k = (r << 16) | (g << 8) | b; let p = near.get(k); if (p === undefined) { let bd = Infinity; pal.forEach((q, j) => { const d = wdist([r, g, b], q); if (d < bd) { bd = d; p = j; } }); near.set(k, p); } return p; };
@@ -222,7 +251,7 @@ export function downsampleVote(img, f, pal) {
 		const sx0 = Math.floor(x * fx), sx1 = Math.max(sx0 + 1, Math.floor((x + 1) * fx)), sy0 = Math.floor(y * fy), sy1 = Math.max(sy0 + 1, Math.floor((y + 1) * fy));
 		const votes = new Map(); let n = 0, tot = 0;
 		for (let sy = sy0; sy < sy1; sy++) for (let sx = sx0; sx < sx1; sx++) { tot++; const i = at(img, sx, sy); if (!img.d[i + 3]) continue; n++; const j = nearest(img.d[i], img.d[i + 1], img.d[i + 2]); votes.set(j, (votes.get(j) || 0) + 1); }
-		if (n * 2 < tot) continue;
+		if (n < tot * cover) continue;
 		let top = -1, tn = 0; for (const [j, m] of votes) if (m > tn) { tn = m; top = j; }
 		// (a salient colour, an eye or an ear's inside, wins the pixel with a third of its votes)
 		for (const [j, m] of votes) if (j !== top && m * 3 >= n && (sat(pal[j]) > sat(pal[top]) + 0.25 || Math.abs(lum(pal[j]) - lum(pal[top])) > 85)) { top = j; break; }
@@ -333,10 +362,13 @@ export const targetHeight = (battle, bst) => { const b = battle && bbox(battle);
 // raws: { Idle, Walk, Attack } raw grid images (any may be missing: Walk is needed; Idle falls back to Walk's first frames)
 // flips: { Idle|Walk|Attack: [rows] } — side rows (1 DownRight, 2 Right, 3 UpRight) the model drew facing LEFT, turned round
 // before the left-hand rows are mirrored from them (packSet's facing check finds them; the owner, 2026-12-18: Aurumoth's were)
-export function packCreature({ raws, battle = null, battleBack = null, height = 24, cols = 4, flips = null, detail = false }) {
+export function packCreature({ raws, battle = null, battleBack = null, height = 24, cols = 4, flips = null, detail = false, cut = 0, cover = 0.5 }) {
 	const report = { warnings: [] };
 	const grids = {};
-	for (const [k, img] of Object.entries(raws)) if (img) grids[k] = cells(img, cols);
+	// (one cut for the creature: a green tail found in one drawing is kept in all three)
+	const all3 = Object.values(raws).filter(Boolean), cuts = all3.map((img) => keyCut(keyHist(img))), use = cut || Math.min(100, ...cuts);
+	for (const [k, img] of Object.entries(raws)) if (img) grids[k] = cells(img, cols, ROWS, use);
+	report.cut = use;
 	if (!grids.Walk) throw new Error('no Walk grid');
 	// (an empty cell borrows its row's neighbour; an empty row fails that animation)
 	for (const [k, g] of Object.entries(grids)) {
@@ -361,7 +393,7 @@ export function packCreature({ raws, battle = null, battleBack = null, height = 
 	for (const [k, g] of Object.entries(grids)) {
 		const f = ref(g) / H;
 		small[k] = g.map((row) => {
-			const fs = row.map((c) => ({ img: vpal ? downsampleVote(c.img, f, vpal) : downsample(c.img, f), ox: (c.cx - c.cellCx) / f, oy: (c.feet - c.cellBottom) / f }));
+			const fs = row.map((c) => ({ img: vpal ? downsampleVote(c.img, f, vpal, cover) : downsample(c.img, f), ox: (c.cx - c.cellCx) / f, oy: (c.feet - c.cellBottom) / f }));
 			const mx = median(fs.map((x) => x.ox)), my = median(fs.map((x) => x.oy));
 			// (Attack keeps its own sideways and vertical motion, a few pixels at most; Idle and Walk stand still on the line)
 			const keep = k === 'Attack';

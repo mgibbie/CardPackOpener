@@ -4,6 +4,7 @@
 // view with no input. Rendering reuses the battle UI components.
 import { getImage } from './engine.js';
 import * as UI from './battleui.js';
+import { drawScene, drawShadow } from './battle_scenery.js';
 // button sounds: the site kit's (Micatro's Balatro presses), as in the wild battle
 import { sfx as kitSfx } from '../site/ui/sfx.js';
 // FIGHT / SWITCH / - / FORFEIT in the battle menu's colours (FORFEIT sits where RUN does)
@@ -272,13 +273,9 @@ export class Pvp {
 		// landscape-phone canvases, where `compact` is also set — battleui.layout)
 		const { portrait, compact, u, ubar: ub, barY, barH } = UI.layout(W, H);
 		a.ui = [];
-		// static backdrop — cache the gradient instead of rebuilding it per frame
-		if (!this._bg || this._bgH !== H) {
-			this._bg = ctx.createLinearGradient(0, 0, 0, H);
-			this._bg.addColorStop(0, '#7db8e0'); this._bg.addColorStop(0.55, '#b8d8b8'); this._bg.addColorStop(1, '#5f8f5f');
-			this._bgH = H;
-		}
-		ctx.fillStyle = this._bg; ctx.fillRect(0, 0, W, H);
+		// the same meadow a wild battle on a route has (battle_scenery.js)
+		this._bg = drawScene(ctx, this._bg, { terrain: 'grass', W, H, u, floor: barY,
+			spots: () => [false, true].map(near => { const { x, y } = this.standAt(near, W, H, u); return { x, y, rx: (near ? 150 : 128) * u }; }) });
 
 		const bottom = this.bottomSide(), top = 1 - bottom;
 		this.drawMon(ctx, W, H, u, top, false);
@@ -401,20 +398,21 @@ export class Pvp {
 	}
 
 	withShown(s) { const m = this.monAt(s); return m; }
-	drawMon(ctx, W, H, u, s, near) {
-		const a = this.active;
-		const m = this.monAt(s);
+	standAt(near, W, H, u) {
 		const { portrait, compact, barY } = UI.layout(W, H);
-		const pose = near
+		return near
 			? (portrait ? { x: W * 0.26, y: barY - 24 * u, scale: 3.8 * u }
 				: { x: W * (compact ? 0.30 : 0.235), y: barY - (compact ? 16 : 22) * u, scale: (compact ? 3.2 : 4.2) * u })
 			: (portrait ? { x: W * 0.68, y: barY * 0.40, scale: 3.1 * u }
 				: { x: W * (compact ? 0.62 : 0.70), y: H * 0.42, scale: (compact ? 2.8 : 3.4) * u });
-		const tc = UI.TYPE_COLORS[m.types[0]] || '#888';
-		ctx.save(); ctx.globalAlpha = 0.28; ctx.fillStyle = tc;
-		ctx.beginPath(); ctx.ellipse(pose.x, pose.y, 118 * u, 30 * u, 0, 0, Math.PI * 2); ctx.fill();
-		ctx.globalAlpha = 0.5; ctx.fillStyle = 'rgba(40,70,50,0.8)';
-		ctx.beginPath(); ctx.ellipse(pose.x, pose.y, 104 * u, 24 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+	}
+	drawMon(ctx, W, H, u, s, near) {
+		const a = this.active;
+		const m = this.monAt(s);
+		const pose = this.standAt(near, W, H, u);
+		ctx.save(); ctx.globalAlpha = 0.6;
+		drawShadow(ctx, { terrain: 'grass' }, pose.x, pose.y, (near ? 76 : 66) * u, u);
+		ctx.restore();
 		if (!m.sprite || m.curHP <= 0) return;
 		const front = this.sprites.get(m.sprite);
 		const img = near ? (this.sprites.get(m.sprite.replace(/\.(png|gif)$/, '-b.$1')) || front) : front;

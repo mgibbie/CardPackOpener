@@ -82,5 +82,11 @@
 		"name": "Refused: built in code (2) — polished",
 		"base": "/spritelab/sets/refused-code-polished/",
 		"meta": "/spritelab/sets/refused-code-polished/meta.json"
+	},
+	{
+		"id": "lively",
+		"name": "Livelier walks and fixed backs",
+		"base": "/spritelab/sets/lively/",
+		"meta": "/spritelab/sets/lively/meta.json"
 	}
 ]

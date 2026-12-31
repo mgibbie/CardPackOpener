@@ -16,6 +16,10 @@ Tools (all Node, no packages, no AI spend):
 - `node tools/sprites/pmdstyle.mjs compare` scores every made set: medians against the real ones, and counts outside range.
 - `node tools/sprites/polish.mjs --set <id> --register` makes `<id>-polished` beside it (listed in `spritelab/sets.json`,
   so the owner sees both). The test is `overworld/tests/spritelab_polish_test.mjs`.
+- `node tools/sprites/liven.mjs --set <set> --nums <a,b> --out <new set>` turns stiff walks into stand / step / stand / step
+  (below) and swaps in the back views drawn in `tools/sprites/backs.mjs`. Works on the packed sheets: no raw drawings needed.
+- `node tools/sprites/backface.mjs --set <set>` flags back-facing rows that show a FACE. Run it on every new set. The test
+  of both is `overworld/tests/spritelab_lively_test.mjs`.
 
 ## The format (never changes)
 7 animations (Idle, Walk, Attack, Shoot, Charge, Hurt, Faint), each a PNG of 8 rows = directions (0 Down, 1 DownRight,
@@ -63,10 +67,32 @@ Studied with `/watch` (2026-12-21): an RPG walk cycle (youtube w1EsWjlQL48), "Pi
 | tinted outlines (183) | polish.mjs: dark edge pixels → 0,0,0 (now 0) |
 | flat shadows (95) | polish.mjs: darker shades of a flat family gain saturation (now 27) |
 | stray pixels (68) | polish.mjs: removed, repeated until none (now 1) |
-| stiff walks: change 57% vs 75% (173), bob 1 px vs 2 (112) | NOT YET: needs a walk re-timing / re-draw (a flag, for now) |
+| stiff walks: change 57% vs 75% (173), bob 1 px vs 2 (112) | liven.mjs (2026-12-31; 178 creatures in `spritelab/sets/lively`: 43% to 72% over all 5 directions, bob about 2 px) |
+| a wrong back view (a face on it, or turned to one side) | backface.mjs flags faces; draw the back in backs.mjs |
 | few inner lines (124) | NOT YET: flag |
 | too few colours (115), short ramps (87) | partly: richer shadows; adding shades needs a redraw |
 | too big: 30 px vs 24 (39) | flag: rescaling pixel art spoils it; regenerate at the right size |
+
+## The walk: stand, step, stand, step (read off the real sheets, 2026-12-31)
+Most real walks are 4 frames, 8,10,8,10. Frames 1 and 3 are the SAME standing picture; 2 and 4 are a step on each foot. On a
+step the head drops 2 px, the body leans over the foot that lands, and that foot reaches 2-3 px further. From the side the
+legs swing apart and the body rocks. Gemini draws 4 near-equal poses instead, which is why its walks look stiff. `liven.mjs`
+sorts a row's own frames into that order and moves them by whole pixels; rows are only added or taken out of the legs, so a
+face is never cut. A creature with no legs needs `slither` (its `GAITS` table, or `--gait -165=slither`): it rises, sways, sinks.
+Look at every creature it makes: a foot in the middle of the body, or a cape over the legs, is where it can go wrong.
+
+## Back views
+- `GAITS` in liven.mjs says which creatures have no legs to step on: `slither` (snakes, slugs, gowns: one frame that rises, sways and
+  sinks), `sway` (the same from its own four frames), `float` (wings, ghosts, machines: its own frames, the whole body rising).
+- LOOK at DownRight and UpRight beside Right before keeping a sheet: about one creature in four had a row, or one frame of a row,
+  drawn facing LEFT, and `facing.mjs` passed them. The tail tells: facing right, it is on the left. `FRAMES` in liven.mjs turns them round,
+  and drops a frame in another pose (turned round, a wing gone), which flashes by once a step.
+- `backface.mjs` is a small net trained on real fronts and backs. On creatures it never saw it flags about 2 in 100 good backs
+  and about half of real fronts. A flag means look; no flag does not prove a back is right. It does not see a back that is
+  merely turned to one side (Baashaun -146): only the eye does.
+- Drawing one (`backs.mjs`): a text grid of the left half, mirrored, with tails as strokes over it. Look at the battle sprite's
+  back (`overworld/data/pokemon/<sprite>-b.png`) and the sheet's own UpRight row first. Two tails drawn evenly read as raised
+  arms or rabbit ears: make them uneven. Stripes across the middle of a back read as a mouth: keep them at its sides.
 
 ## Where the detail went (the owner, 2026-12-22: "a massive degradation of quality between the input and the output")
 Look at the RAW Gemini drawing first (`tools/sprites/raw/<set>/<num>/*.png`, kept locally, gitignored): Felunge's raw
@@ -87,6 +113,23 @@ The fix is the packer's DETAIL mode (`packCreature({ detail: true, battle, battl
 turns come from the set's meta), polishes it, and writes `<id>-polished` ("— improved" in the Sprite Lab). Result over
 296 creatures: height / battle 0.365 (PMD 0.364), 11 colours (was 9; PMD 12). Still off: a little brighter than PMD
 (value / battle 0.83 vs 0.72), stiff walks, few inner lines.
+
+## Green creatures (2026-12-31)
+Drawings are made on a #00FF00 background, and a green body's own colours sit only 70-110 from it. The old fixed cut of 100
+erased them (Nupin, Chicoatl, Squawkabilly ...); the raw drawings were whole. `keyCut` (pack.mjs) now finds the gap between the
+two. So a sheet with holes: look at the raw drawing before paying for a new one. What the packer can't tell by itself (a row
+turned the wrong way, a glow that fades into the background, limbs thinner than half a pixel) goes in `FIXES` in repack.mjs,
+one line a creature. Holes made the facing check guess wrong too: after a repack, look at which way every row faces.
+
+## What the numbers miss: judging by eye
+From looking at all 296 made creatures beside real sheets (2026-12-31). A sheet can pass every measure above and still be wrong, so look as well.
+Real sheets keep an eye with a bright highlight in every front and side view, part the limbs with black inner lines and strong light and dark, and
+hold colours and size through every animation. The commonest faults in ours, with how many creatures had them:
+face or eyes unreadable 27, design changes between animations or directions 22, faces the wrong way in some frames 14, wrong back view 13,
+thin parts broken off 12, green parts erased 11, colours change 10, size jumps 10, a "front" that is really three-quarter 9. Stiff walks: nearly all.
+- Look at Walk and Attack going **Up**, not only Idle: Feliger (-127) has a good back in Idle and a face in its walk.
+- A four-legged creature from behind shows its rump and the back of its head, no face. In a side walk the legs change shape in every frame.
+- Put the battle sprite beside the sheet and name its parts: eyes, crest, tail, limbs. Is each one there in every direction?
 
 ## How to work
 1. Measure before changing anything: `compare` for a set, `check` for one creature.
