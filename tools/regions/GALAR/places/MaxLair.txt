@@ -1,0 +1,153 @@
+# A cave with desks in it. Behind the gate things wake up that nobody here owns.
+place Max Lair   kind building, ground LAYOUT_GALAR_MAX_LAIR, section MAX LAIR, music emerald_MUS_B_PIKE
+	door @mat -> Slippery Slope East@lair-door
+	door @den-gate -> room Den@gate
+	door @inner-door -> room Wormholes@lair-door
+
+	person PEONIA peonia#lair @peonia, faces up, here if peony lost and not doormat note
+		before lair tried: "Did he FOLLOW me? He did follow me. Listen: go in there once and win something big, and he will be happy. For an HOUR."
+		then: "I have been in there eleven times. The scientists KNOW me here. They call me BOSS. Dad does not need to know."
+	person PEONY peony#lair @peony, faces down, here if peony lost and not lair tried
+		"CHIEF! My PEONIA says NO KISSES in front of the scientists! I am having a sit-down! You go in there! Do it for the FAMILY! After that I will move my sledge!"
+	person PEONIA peonia#worried @peonia, faces right, here if doormat note and lair tried and not light swallowed
+		"Dad read MY note? Really? I wrote it in the winter! ...The inner door. The lights are coming out of the walls. And I TOLD them so."
+	person PEONY peony#worried @peony, faces right, here if doormat note and lair tried and not light swallowed
+		"She wants to go on an EXPEDITION! With ME! She WROTE it! CHIEF, I am not crying, that is condensation! After you!"
+	person scientist#desk @8,8, faces down
+		before lair tried: "Through the gate, up to the glow, and do not take fright. Whatever sits in there is not from here. It only has the LIGHT from here."
+		daily: "The LAIR pays by the day! For our statistics! Thank you for not having been eaten!" ; give one of Iron, Calcium, Protein, Zinc, Carbos, HP Up, Rare Candy, PP Up, Premier Ball
+		then: "Go in as often as you like. The bookkeeping only counts once a day."
+	person scientist#counter @16,9, faces right
+		"Things from the LAIR. We are not allowed to say what they are worth. So we just say a NUMBER."
+		sells Protein 9800, Iron 9800, Carbos 9800, Calcium 9800, Zinc 9800, HP Up 9800, Premier Ball 200
+	person sinnoh_scientist_f#screen @13,8, faces up
+		"On the screen you see all the paths. There. And there. That one was not there YESTERDAY."
+	person sinnoh_scientist_f#inner @door-scientist, faces down, until doormat note
+		"No entry. We do not know what is behind it. We know only that it knocks."
+	shut @choke-birds, back down, until doormat note "The inner door hums. NO ENTRY, it says. Beneath it somebody has written by hand: PLEASE."
+	trainer PEONY peony#after @peony, faces down, here if light swallowed and doormat note and lair tried
+		SCIZOR, BRONZONG, PERRSERKER, AGGRON, COPPERAJAH
+		meet "CHIEF! My PEONIA says I am her favourite DAD! I have so much STRENGTH! It has to go SOMEWHERE!"
+		beaten "KLONNNGG! That was the BELL! Dinner!"
+		won: "Take it! I have got TWO! One for me, one for my best CHIEF!" ; give PP Max ; give Metal Coat
+		talk "We have been on ALL the expeditions now! All THREE! And next we are going on the one about SOUVENIRS! HER idea!"
+		rematch daily, team SCIZOR, BRONZONG, PERRSERKER, AGGRON, COPPERAJAH
+			ask "CHIEF! One more ROUND of STEEL?"
+			beaten "I am DENTED! And HAPPY!"
+	person PEONIA peonia#after @peonia, faces down, here if light swallowed and doormat note and lair tried
+		"He tells EVERYBODY that I saved the world. I say every time: that was the CHIEF, dad." "...He has knitted partner jumpers. I am wearing mine UNDERNEATH."
+	item Metal Coat#lair @25,9
+
+	room Den   ground LAYOUT_GALAR_MAX_LAIR_DEN, music emerald_MUS_CAVE_OF_ORIGIN
+		person SUICUNE SUICUNE#glow @11,13, faces down, here if peony lost and not lair tried
+			"The glow in the middle of the hall has got a shape. Four legs, a mane like smoke, a crest like ice."
+		scene The first adventure   once, talk to SUICUNE#glow, if peony lost and not lair tried
+			cry SUICUNE
+			"It is far larger than it should be. The light of the LAIR has blown it up like a lantern. The scientists behind the glass wave politely."
+			battle wild SUICUNE, boss, no catching
+				gone: "It shrinks to its proper size, shakes itself, and walks straight through the wall as if the wall were rain." ; set lair tried
+				ran: "You run. Behind you it goes calmly back into its glow. The scientists note down: SPRINTS WELL." ; set lair tried
+			black
+			SUICUNE vanishes
+			light
+			"In front, somebody is roaring with joy. Then you hear a sledge start to move."
+		person sinnoh_scientist_m#glow @5,12, faces right
+			before lair tried: "Go right up to it. It is used to that. I am NOT used to it, I am staying here."
+			then: "Stand in the glow and think of something big. What comes is up to the LAIR. What goes is up to you. It ALWAYS goes, that is the rule here."
+		person BOSS sinnoh_scientist_f#glow @10,13, faces right
+			"The glow is taken at the moment. By something with a MANE. I shall wait."
+		scene The LAIR glows   every time, talk to BOSS#glow, if lair tried
+			choose "The glow divides. In each half something is moving." The hot one, The wet one, The high one, The heavy one, The bright one
+				The hot one: battle wild HO_OH, boss, no catching
+					gone: "It turns to sparks. They go out one after another, in every colour."
+					ran: "You step out of the light."
+				The wet one: battle wild KYOGRE, boss, no catching
+					gone: "The hall smells of sea. Then of nothing."
+					ran: "You step out of the light. Your shoes are wet."
+				The high one: battle wild RAYQUAZA, boss, no catching
+					gone: "It goes up through the roof. The roof stays whole. The scientists are measuring it."
+					ran: "You step out of the light."
+				The heavy one: battle wild GIRATINA, boss, no catching
+					gone: "It sinks into its own shadow, and the shadow folds itself up."
+					ran: "You step out of the light. Your shadow comes after you, a little late."
+				The bright one: battle wild RESHIRAM, boss, no catching
+					gone: "White, whiter, gone. For a while you see it with your eyes shut."
+					ran: "You step out of the light."
+				leave: "The two halves close up again."
+
+	room Wormholes   ground LAYOUT_GALAR_MAX_LAIR_WORMHOLES, music emerald_MUS_CAVE_OF_ORIGIN
+		person NIHILEGO NIHILEGO#tear @6,6, faces down, here if doormat note and not tear one
+			"A jellyfish made of glass, with a hat. It drifts as if it were thinking of somebody."
+		scene The first tear   once, talk to NIHILEGO#tear, if doormat note and not tear one
+			cry NIHILEGO
+			battle wild NIHILEGO, boss, no catching
+				gone: "It drifts back into the tear, quite without a sound." ; set tear one
+				ran: "It stays where it is. It does not seem to know where else to be." ; end for now
+			black
+			NIHILEGO vanishes
+			light
+		person BUZZWOLE BUZZWOLE#tear @3,8, faces down, here if doormat note and not tear two
+			"It is showing you its muscles. First the left ones. Then the right ones. It has got a great many."
+		scene The second tear   once, talk to BUZZWOLE#tear, if doormat note and not tear two
+			cry BUZZWOLE
+			battle wild BUZZWOLE, boss, no catching
+				gone: "It shows you a thumb. It has only got the ONE. Then it jumps." ; set tear two
+				ran: "It stays where it is. It does not seem to know where else to be." ; end for now
+			black
+			BUZZWOLE vanishes
+			light
+		person PHEROMOSA PHEROMOSA#tear @7,11, faces down, here if doormat note and not tear three
+			"White, slim, and it finds this floor DISGUSTING."
+		scene The third tear   once, talk to PHEROMOSA#tear, if doormat note and not tear three
+			cry PHEROMOSA
+			battle wild PHEROMOSA, boss, no catching
+				gone: "One step, and it is gone, before the floor could touch it." ; set tear three
+				ran: "It stays where it is. It does not seem to know where else to be." ; end for now
+			black
+			PHEROMOSA vanishes
+			light
+		person XURKITREE XURKITREE#tear @5,15, faces down, here if doormat note and not tear four
+			"A bundle of cables that is walking. All the lamps in the LAIR are bowing."
+		scene The fourth tear   once, talk to XURKITREE#tear, if doormat note and not tear four
+			cry XURKITREE
+			battle wild XURKITREE, boss, no catching
+				gone: "It pulls out its own plug. The tear goes dark." ; set tear four
+				ran: "It stays where it is. It does not seem to know where else to be." ; end for now
+			black
+			XURKITREE vanishes
+			light
+		person GUZZLORD GUZZLORD#tear @17,6, faces down, here if doormat note and not tear five
+			"A mouth. Behind that, more of it. It has started on the wall."
+		scene The fifth tear   once, talk to GUZZLORD#tear, if doormat note and not tear five
+			cry GUZZLORD
+			battle wild GUZZLORD, boss, no catching
+				gone: "It has eaten its way back out. The hole closes behind it like a lid." ; set tear five
+				ran: "It stays where it is. It does not seem to know where else to be." ; end for now
+			black
+			GUZZLORD vanishes
+			light
+		person NECROZMA NECROZMA#light @11,9, faces down, here if tear one and tear two and tear three and tear four and tear five and not light swallowed
+			"Something black, made of splinters. All the light in the hall runs towards it and does not come back."
+		scene The light is swallowed   once, talk to NECROZMA#light, if tear one and tear two and tear three and tear four and tear five and not light swallowed
+			PEONY enters from south to @10,11
+			PEONIA enters from south to @12,11
+			PEONIA "THAT was knocking! The whole TIME! It is HUNGRY, dad. It is eating the LIGHT!"
+			PEONY "Then it can have MINE! I SHINE! CHIEF! We are holding the lamps! YOU do the rest!"
+			cry NECROZMA
+			battle wild NECROZMA, boss, no catching
+				gone: "It breaks open, and for a moment it is not black at all, but made entirely of light. It looks surprised. Then it goes home." ; set light swallowed
+				ran: PEONIA "Do not stop NOW! It has got to the THIRD lamp!" ; black ; PEONY vanishes ; PEONIA vanishes ; light ; end for now
+			PEONIA "...Gone. It was not even angry. It was only so EMPTY."
+			PEONIA "Dad? Your three EXPEDITIONS. Is there one left?"
+			PEONY "ALL of them! I have not been on ANY! The CHIEF did them ALL for me! I kept the MAPS warm!"
+			PEONIA "Good. Then you and I are going. From the beginning. And I am holding the MAP."
+			PEONY "CHIEF... did you HEAR that? She said YOU AND I! That is a PARTNER LOOK for the EARS!"
+			black
+			PEONY vanishes
+			PEONIA vanishes
+			NECROZMA vanishes
+			light
+		person sinnoh_scientist_m#hole @17,12, faces up
+			before light swallowed: "I am only here for the readings. The readings say: LEAVE."
+			before hole gift: "Look here! When the holes closed, somebody was left over. It came THROUGH, and it is only so big. I am allowed no POKéMON at my desk. Would you?" ; give pokemon DARIBUZZ ; set hole gift
+			then: "The readings say: nice weather. In a CAVE. I am going to have the readings looked at."

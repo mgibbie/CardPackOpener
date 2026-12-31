@@ -1,0 +1,62 @@
+# A tall brown cave. One climbs it, or one does not.
+place Brawlers' Cave   kind cave, ground LAYOUT_GALAR_BRAWLERS_CAVE, section BRAWLERS' CAVE
+	door @west-mouth -> Soothing Wetlands@brawlers-mouth
+	door @lowlands-mouth -> Training Lowlands@brawlers-mouth
+	door @top-mouth -> Challenge Road@brawlers-mouth
+
+	person blackbelt#pillar @21,36, faces down
+		"This pillar holds the roof up. I hold the pillar up. Somebody has to START somewhere."
+	person sinnoh_battle_girl#bridge @27,24, faces right
+		"Whoever gets out at the top is a brawler. Whoever gets out at the bottom is WET."
+	item TM Iron Tail @item-tr31
+	item Nugget#bone @item-rare-bone
+	hidden Silk Scarf @item-normal-gem
+	hidden Iron#ore @item-armorite-ore
+	use hairs(brawlers, @diglett-1, Moon Stone)
+	standing GIGALITH#strong-gigalith @strong-gigalith
+		"It is collecting light. In a cave. It is PATIENT."
+		fight
+	standing WHISCASH#at-33-44 @33,44
+		"When it moves, the stalactites tremble."
+		fight
+	standing DRUDDIGON#strong-druddigon @strong-druddigon
+		"It is lying on the only warm stone."
+		fight
+	standing POLIWRATH#at-15-42 @15,42
+		"It is practising the crawl, on dry land."
+		fight
+	standing CRUSTLE#strong-crustle @strong-crustle
+		"It has changed houses today. It is still cross."
+		fight
+	standing GOLDUCK#at-30-35 @30,35
+		"Its forehead is glowing. It is the only lamp down here."
+		fight
+	standing LOUDRED#strong-loudred @strong-loudred
+		"WHAT? it says. The cave says it too. Eight times."
+		fight
+	standing SCRAFTY#strong-scrafty @strong-scrafty
+		"It has slipped into its skin up to the chin and is staring at you."
+		fight
+	standing SWOOBAT#strong-swoobat @strong-swoobat
+		"It sends a heart into the darkness and listens to what comes back."
+		fight
+	standing TOXICROAK#strong-toxicroak @strong-toxicroak
+		"Something down there is laughing with its throat."
+		fight
+	standing ROCKRUFF#strong-rockruff @strong-rockruff
+		"It is howling at the hole in the roof. It thinks it is the moon."
+		fight
+	use den(@den-1, brawlerscave-1, BRONZONG, BRONZONG)
+	use den(@den-2, brawlerscave-2, KLINKLANG, KLINKLANG)
+	item Iron#at-26-8 @26,8
+	item Nugget#at-6-30 @6,30
+	item Rare Candy @9,29
+	hidden Moon Stone @11,20
+	hidden Hard Stone @39,30
+	hidden Max Revive @7,46
+	hidden Star Piece @29,46
+	hidden Ultra Ball @37,46
+	hidden Great Ball @12,13
+	hidden Ultra Ball#at-16-34 @16,34
+	wild floor: WHISMUR 56, WOOBAT 16, PSYDUCK 11, POLIWAG 5, AZURILL 5, LICKITUNG 5, JUNGORE 5, TACTITE 5, CHANSEY 1
+	wild water: POLIWAG 50, BARBOACH 50, WHISCASH 5

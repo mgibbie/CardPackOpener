@@ -1,0 +1,71 @@
+# A cold bay of black rocks and small beaches. Every one of them has a person on it who insists that it is warm.
+place Circhester Bay   kind sea, ground LAYOUT_GALAR_CIRCHESTER_BAY, section CIRCHESTER BAY
+	north -> Route 9, offset -20
+	west -> Route 9 Shore, offset 0
+	south -> Outer Spikemuth, offset 28
+
+	sign @island-sign "THIS ISLAND HAS NO NAME." "SUGGESTIONS GO IN THE BOTTLE."
+	person woman_2#sunbather @gift-tm45-dive, faces left
+		once: "SUNNY, is it not? Minus four! One only has to BELIEVE in it! You look as if you believed in water. Here. Go under in it." ; give TM Dive
+		then: "My husband has turned blue. He says it is a tan."
+	person tuber_f#beach @18,45, faces left
+		"I have built a sandcastle! It is made of SNOW! It counts!"
+	trainer MARINA angler#marina @32,25, faces left, sees 1
+		QWILFISH, PYUKUMUKU
+		meet "I came out here for peace and quiet! PEACE AND QUIET! Do you hear how peaceful it is?"
+		beaten "Now it is quiet. Thank you."
+		talk "PYUKUMUKU is my anchor. It does not mind. It does not mind anything."
+	trainer GRUNT yell-m#rocks @46,46, faces up, sees 2
+		LINOONE_GALAR, PANGORO
+		meet "Last man before SPIKEMUTH! Er. Before NOWHERE! There's NOTHING behind me!"
+		beaten "I was s'posed to be the last man..."
+		talk "Did I say SPIKEMUTH? I said... SPIKE. MOUTH. It's a dentist."
+	trainer JACOB swimmer_m_water @20,17, faces left, sees 1
+		CLOYSTER, CRAWDAUNT
+		meet "Come in, the water is LOVELY! I cannot feel my legs any more!"
+		beaten "I cannot feel the defeat either!"
+		talk "One swims oneself warm. I have been swimming myself warm since October."
+	trainer LOGAN swimmer_m_water @31,31, faces down, sees 1
+		WISHIWASHI, WAILORD
+		meet "Small fish, big fish! Which one comes first? You will NEVER guess!"
+		beaten "The small one was first. You could have guessed it."
+		talk "WAILORD makes the waves. I ride on them. It does not know."
+	trainer SCARLETT swimmer_f_water @48,33, faces left, sees 1
+		REMORAID, OCTILLERY, MANTINE
+		meet "Three beaches, two seals and one of you! And I shall overtake EVERYBODY!"
+		beaten "Overtaken."
+		talk "The REMORAID holds on to MANTINE. I hold on to the REMORAID. It works."
+	trainer LAYLA swimmer_f_water @57,20, faces down, sees 1
+		TOXAPEX
+		meet "Do not come too near! TOXAPEX is just closing up!"
+		beaten "It opened again too early!"
+		talk "Inside it is quite cosy, it says. I have only its word for that."
+	trainer CARTER blackbelt#carter @9,36, faces right, sees 3
+		GRAPPLOCT, PRIMEAPE
+		meet "Eight arms against two! I train at a DISADVANTAGE! Now it is YOUR turn!"
+		beaten "It let go. It NEVER lets go."
+		talk "I wrestle with GRAPPLOCT every morning. By midday I am usually free."
+	trainer REECE blackbelt#reece @39,47, faces up, sees 1
+		SAWK, THROH
+		meet "The red one throws, the blue one hits! Or the other way round! By then it does not matter any more!"
+		beaten "They have fallen over EACH OTHER."
+		talk "My brother in the DOJO on the island writes that it is WARM there. I have not written back."
+	standing GRAPPLOCT#strong-grapploct @strong-grapploct
+		"Eight arms, and with each of them it is beckoning. It wants a wrestle."
+		fight
+	item Zoom Lens @item-zoom-lens
+	item TM Rock Slide @item-tm22-rock-slide
+	item Protector @item-protector
+	hidden Big Pearl#string @item-pearl-string
+	hidden Ice Stone @item-ice-stone
+	item Black Belt @5,36
+	item Max Revive @38,22
+	item Max Elixer @53,47
+	hidden Dive Ball @8,42
+	hidden Dive Ball#at-9-42 @9,42
+	hidden Dive Ball#at-10-42 @10,42
+	hidden Big Pearl#at-63-9 @63,9
+	hidden Big Pearl#at-50-48 @50,48
+	wild grass: CRAMORANT 20, CLOBBOPUS 15, GASTRODON 15, INKAY 12, OCTILLERY 12, BERGMITE 9, BARBARACLE 8, GREEDENT 8, TOXAPEX 6, FROSULO 5, RABBISH 5, PINCURCHIN 2, GRAPPLOCT 1
+	wild water: WAILMER 40, MANTYKE 35, REMORAID 15, MANTINE 10, NARPOON 8
+	wild rods: MANTYKE 50, WAILMER 34, MANTINE 10, WAILORD 5, LAPRAS 1

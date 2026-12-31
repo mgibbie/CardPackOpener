@@ -1,0 +1,169 @@
+# The capital: a river, a tower, a wheel, and this week everybody is wearing a scarf.
+place Wyndon   kind city, ground LAYOUT_GALAR_WYNDON, section WYNDON
+	south -> Route 10, offset 8
+	east -> Wyndon Park, offset 0
+	north -> Wyndon North Bank, offset 4
+	door @battle-cafe-door -> room Battle Cafe
+	door @hair-salon-door -> room Hair Salon
+	door @boutique-door -> room Boutique
+	door @station-door -> room Station
+	door @isaacs-house-door -> room Isaac's House
+	door @traders-house-door -> room Trader's House
+
+	fly @fly-landing
+	sign @sign-city "WYNDON." "THE CITY THAT NEVER SLEEPS, BECAUSE OF THE TOWER."
+	sign @sign-monorail "MONORAIL TO ROSE TOWER."
+	sign @sign-fares "FARES: ONE KEY."
+	sign @sign-station "WYNDON STATION. TRAINS TO EVERYWHERE ELSE."
+	sign @sign-square "NORTH: THE HOTEL. EAST: THE PARK AND THE STADIUM."
+	sign @sign-north "OVER THE BRIDGE: THE ROSE OF THE RONDELANDS."
+	sign @sign-park "WYNDON PARK. PLEASE FEED NOBODY."
+
+	# ---- the evening after the semi-finals: a key, three hiding places
+	person HOP hop#monorail @49,42, faces right, here if semis won and not oleana lost
+		before eric once: "Shut! On OLEANA's orders! A man with DARK GLASSES has the key! He ran off to the west, past the cafe! He looks like ANYBODY, that is the trouble!"
+		before eric twice: "He is in the PARK! TEAM YELL are singing so that he does not hear us coming! ...I can hear them from HERE!"
+		before key taken: "Over the BRIDGE! To the north, by the hotel! On the right, by the water! He cannot swim! I ASKED somebody!"
+		then: "The KEY! {player}, you are the best! ...I am coming with you. He is MY brother. Get in!"
+	person rail-m#monorail @52,42, faces left
+		before semis won: "The monorail is only for people from MACRO COSMOS this week. And for the CHAIRMAN. And for his plants."
+		before key taken: "I am not allowed to say who has the key. I am not allowed to say that he has DARK GLASSES. I have said NOTHING."
+		then: "All aboard! It hums, it glides, it is always one minute late!"
+	shut @choke-semis, back down, until key taken "The barrier of the monorail is locked. One can see the key-hole. It looks very pleased with itself."
+	scene The monorail   every time, step on @50,40..@51,40, if key taken
+		ask "The monorail is hovering here and humming. To the TOWER?"
+			yes: black ; warp to Rose Tower@monorail
+			no:
+				you walk down
+				you walk down
+				you walk down
+	person ERIC sinnoh_gentleman#one @eric-one, faces up, here if semis won and not eric once
+		"I am a tourist. I am admiring this wall."
+	scene The first hiding place   once, talk to ERIC#one, if semis won and not eric once
+		ERIC "Dark glasses? At NIGHT? I have... sensitive eyes. And this is NOT a key. It is a spoon. With teeth."
+		ERIC "Oh, very well! For MACRO COSMOS!"
+		battle ERIC#one (PERRSERKER, DURANT)
+			beaten "The spoon stays with ME!"
+		set eric once
+		black
+		ERIC vanishes
+		light
+		"He is running! To the east, towards the park! He is surprisingly quick for a man in patent leather!"
+		LOUD appears at @8,34
+		LOUD "Oi! You there! PIERS says: we're goin' to SING now! Loud! Then he won't hear you comin'! ONE, TWO!"
+		LOUD "LAAAST TRAIN FROM SPIKEMUUUTH!"
+		black
+		LOUD vanishes
+		light
+
+	# ---- people
+	person little_boy#square @25,29, faces right
+		"I am running round the monument until the final starts! It starts on SUNDAY!"
+	person gentleman#square @34,26, faces left
+		before sky clear: "That is the monument to the unknown challenger. Somebody has put a hat on it. Now it looks like somebody I know."
+		then: "They want to make a new monument. With you on it. I said: please WITHOUT a hat."
+	person woman_2#shops @17,27, faces left
+		"I bought a cape. A CHAMPION's cape. On the underground everybody stepped on it."
+	person lass#cafe @10,26, faces up
+		"RICHARD in the cafe has never lost! Except on Mondays. On Mondays he has his thoughts elsewhere."
+	person man#station @43,36, faces right
+		"My train was cancelled because of the CUP. Now I am watching the CUP. I think that was the plan."
+	person boy#quay @27,38, faces up
+		"The big wheel goes round once in forty minutes. I got stuck at the top once. It was my best afternoon."
+	person lass#houses @40,20, faces left
+		"In that house lives ISAAC. His washing machine talks. The FRIDGE as well. One of them is in love."
+	person old_man_1#houses @45,14, faces down
+		"I lived here when WYNDON was a village. It was a village until about four o'clock."
+	person man#park @54,21, faces right
+		"In the park there is a maze. My wife went in on Saturday. She sends postcards."
+	person woman_1#ctr @11,8, faces up
+		"This is the SOUTH CENTER. The other one is up at the stadium. It has better magazines."
+	person schoolboy#ctr @25,6, faces down
+		"My teacher is off sick today. So is the whole class. So is the headmaster. The headmaster is standing over there in a SCARF."
+	person old_woman#ctr @12,13, faces down
+		"Every year I put my money on the girl with the long hair. Every year there is one. That way one always has a favourite."
+	person blackbelt#west @13,40, faces right
+		"I ran here from SPIKEMUTH. In one go. I had missed the train and then I was too proud."
+	person lass#houses2 @35,10, faces right
+		"The TOWER is pretty, is it not? All in green glass. At night you see somebody walking to and fro up there. Always the same man."
+	person old_man_1#quay @31,38, faces down
+		"I feed the CRAMORANT. It eats the bread, then the bag, then it looks at my hand."
+	person woman_2#houses @56,9, faces left
+		"These houses all look the same so that nobody gets jealous. I have been in the wrong one three times. They had cake."
+	person lass#west @22,38, faces right
+		before galar champion: "I have painted HOP on my left cheek and YOU on my right! So I can only ever look at one of you!"
+		then: "You WON! I shall never wash the right cheek again!"
+	person man#mid @38,22, faces right
+		"Taxi? Taxi! ...That was a WINGULL. I waved to a WINGULL."
+	person woman_1#park @51,18, faces up
+		"I walk my YAMPER through the park. Or it walks me. We have not settled that."
+	person boy#north @28,14, faces up
+		"Over the bridge is the hotel where the CHALLENGERS sleep! I wanted to see a CHALLENGER! ...I have imagined it bigger."
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Luxury Ball, Quick Ball 1000, Repeat Ball 1000, HP Up 9800, Protein 9800, Iron 9800, Calcium 9800, Zinc 9800, Carbos 9800")
+		person man#ctr @4,7, faces right
+			"The vitamins cost ten thousand. I bought one. I took it MYSELF. Nothing. Well. My hair, perhaps."
+		person lass#ctr @10,7, faces left
+			"I am through to the CUP! As a STEWARDESS! I show people where the LOO is! It is a big responsibility!"
+
+	room Battle Cafe   ground LAYOUT_GALAR_ROOM_BATTLE_CAFE
+		person RICHARD cafe#counter @dwight, faces down
+			"I am the hardest of the three. DWIGHT does chocolate, BERNARD does cream. I do BOTH. At the SAME TIME."
+		trainer RICHARD cafe#battle @6,5, faces down
+			SLURPUFF, POLTEAGEIST, ALCREMIE
+			meet "Whoever wants cake here must EARN it! Fork in the left hand! En garde!"
+			beaten "The cake is yours. My heart too. No, only the cake."
+			talk "On Mondays I think of the sea. Do not come on Mondays."
+			won: give Moomoo Milk 3 "Three glasses. One for each layer."
+			rematch daily, team SLURPUFF, APPLETUN, POLTEAGEIST, ALCREMIE
+				ask "A second helping?"
+				beaten "Not a crumb left."
+		person woman_1#cafe @15,6, faces left
+			"I only come for the draught. Outside the wind smells of tower. In here it smells of vanilla."
+		person gentleman#cafe @12,9, faces right
+			"Their mother runs a tea room. She thinks all three are wasting their talent. She does JELLY."
+
+	room Hair Salon   ground LAYOUT_GALAR_ROOM_SALON
+		person beauty#hair @4,5, faces down
+			"A LEON? Do you know how much conditioner that takes? We order it by TANKER."
+		person woman_1#hair @10,5, faces down
+			"I said: surprise me. I am sitting here with my eyes shut and I am afraid."
+
+	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+		person woman_2#clerk @seller, faces down
+			before galar champion: "This cape is only for CHAMPIONS. You may touch it. With gloves."
+			then: "For YOU, CHAMPION, we have taken it in at the shoulders. No? Not even for a photograph?"
+		person beauty#mirror @7,3, faces up
+			"In this light I look like money. In the street I look like CHANGE."
+
+	room Station   ground LAYOUT_GALAR_ROOM_STATION
+		use tickets(MAUD, @ticket-clerk, down, Hulbury, Hulbury Station@platform, Wedgehurst, Wedgehurst Station@platform, Motostoke, Motostoke Station@platform)
+		person clerk#shop @clerk, faces down
+			sells Ultra Ball, Hyper Potion, Max Potion, Revive, Full Heal, Max Repel, Fresh Water
+		person old_woman#bench @7,10, faces left
+			"That man on the clock does not move. Oh, that is the HAND? Then it is quarter to."
+		person boy#bench @14,10, faces up
+			"I am collecting train numbers! Here only ONE train comes. I have got it four hundred times."
+		read @clock "The clock of WYNDON is right. People come here to look at it."
+
+	room Isaac's House   ground LAYOUT_GALAR_ROOM_FLAT
+		trainer ISAAC staff-m#isaac @brian, faces down
+			ROTOM, ROTOM, ROTOM
+			meet "One is in the toaster, one is in the lamp, one is in the telephone! NOW they are all THREE cross with you! ZZZT!"
+			beaten "The fuse has blown. Thank goodness."
+			won: "Take this magnet, please. They all want to move into it, and there is only ONE magnet." ; give Magnet
+			talk "I cook on ROTOM, I wash in ROTOM, and in the evening ROTOM reads to me. It does all the voices."
+		person woman_2#isaac @woman, faces left
+			"I am his sister. My flat has CANDLES."
+
+	room Trader's House   ground LAYOUT_GALAR_ROOM_FLAT
+		person VERA woman_1#trade @mother, faces right
+			trade FROSMOTH for DURALUDON named GIRDER
+				ask "It leaves scratches on the ceiling. I need something LIGHT that FLUTTERS! Have you got a FROSMOTH?"
+				no "Then I shall have to raise the ceiling."
+				done "Look how it sits on the lampshade! NOTHING breaks!"
+		person little_boy#trade @child, faces left
+			"GIRDER is my best friend! He may go, if he writes. He writes with his HEAD. On walls."

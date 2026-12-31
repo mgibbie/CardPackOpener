@@ -1,0 +1,41 @@
+# Mud, scrap metal and a crooked signpost. The town behind the fence has shut itself up, and MARNIE knows why.
+place Outer Spikemuth   kind route, ground LAYOUT_GALAR_OUTER_SPIKEMUTH, section OUTER SPIKEMUTH
+	north -> Circhester Bay, offset -28
+	door @hidden-way -> Spikemuth@hidden-way   closed until marnie path "Boards and scrap metal. One of the boards is loose, but you do not know which."
+
+	sign @signpost "SPIKEMUTH: THAT WAY." "SPIKEMUTH: GO AWAY." "THE SECOND LINE IS IN DIFFERENT HANDWRITING."
+	person MARNIE marnie#fence @marnie, faces down, here if bike floats and not marnie path
+		"...So you did come over the water. I thought as much."
+	scene MARNIE at the fence   once, talk to MARNIE#fence, if not marnie path
+		MARNIE "The shutter's down. You have seen it. TEAM YELL did that. They're no gang, {player}. They're my NEIGHBOURS."
+		MARNIE "Him with the drum is the baker. They want me to win, so they're stopping everybody else. They mean it kindly. It's EMBARRASSING."
+		MARNIE "Without a power spot nobody comes here any more. No giants, no tourists. If I'm the CHAMPION, they'll come. That's my whole plan."
+		MARNIE "I want to win FAIRLY, though. So first I've got to know whether I can beat you. MORPEKO, off you go."
+		battle MARNIE#fence (LIEPARD, TOXICROAK, SCRAFTY, MORPEKO)
+			beaten "...No. Not yet, then. But it's good to know."
+		MARNIE "Here, behind the boards. As a child I always got out this way when I was grounded. Mind the nail."
+		MARNIE "My brother's at the far end, on the stage. Clap, even if it's sad. ESPECIALLY then."
+		set marnie path
+		black
+		MARNIE vanishes
+		light
+
+	trainer OWEN sinnoh_guitarist @26,14, faces up, sees 4
+		TOXTRICITY, OBSTAGOON
+		meet "PIERS once let me tune his guitar! ONE string! Now listen to what became of me!"
+		beaten "Out of tune."
+		talk "Everybody here plays something. The police play the triangle."
+	trainer ANDREA beauty @17,22, faces right, sees 4
+		MARACTUS, ORICORIO
+		meet "I dance against the grey! With THORNS! Tschika!"
+		beaten "The grey has won. No, wait, that was YOU."
+		talk "Before, there were three dance halls here. Now I am one."
+	item Repeat Ball @3,23
+	item Scope Lens @2,9
+	hidden Guard Spec @3,20
+	hidden Guard Spec#at-3-21 @3,21
+	hidden Guard Spec#at-2-22 @2,22
+	hidden Dire Hit @28,21
+	hidden Dire Hit#at-28-23 @28,23
+	hidden Dire Hit#at-29-23 @29,23
+	wild grass: BERGMITE 27, CLOBBOPUS 20, MAREANIE 16, PERRSERKER 13, THIEVUL 10, LIEPARD 8, GREEDENT 5, FROSULO 5, RABBISH 5, MORPEKO 2, TOXAPEX 2, JELLICENT 2

@@ -122,6 +122,9 @@ if (!process.argv.includes('--ignore-postgame')) {
 	// ALOLA's eighteen, at home
 	const al = fs.readFileSync('overworld/ow_alola_legends.js', 'utf8');
 	for (const m of al.matchAll(/\b(?:one|beast)\('([a-z0-9_]+)'/g)) add(m[1], 'legendary');
+	// GALAR's seven, at home
+	const ga = fs.readFileSync('overworld/ow_galar_legends.js', 'utf8');
+	for (const m of ga.matchAll(/\bone\('([a-z0-9_]+)'/g)) add(m[1], 'legendary');
 }
 // ...and the hand-placed table in ow_legendaries.js. Note the name: LEGENDARY_ENCOUNTERS is
 // now the MERGE of the two, so reading from it here would find a spread

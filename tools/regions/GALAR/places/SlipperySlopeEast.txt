@@ -1,0 +1,42 @@
+# At the end of the slope a cave has got a door, and the door has got a keypad.
+place Slippery Slope East   kind route, ground LAYOUT_GALAR_SLIPPERY_SLOPE_EAST, section SLIPPERY SLOPE
+	west -> Slippery Slope, offset 0
+	door @lair-door -> Max Lair@mat
+
+	fly @fly-landing
+	person scientist#lair @40,19, faces left
+		before lair tried: "MAX LAIR research post. You go in with nothing and come out with less, but HAPPIER. A man with a sledge has just run in. SHOUTING."
+		before doormat note: "The inner door stays shut. There is something behind it that is not on the plan. The plan was very expensive."
+		before light swallowed: "The inner door is OPEN? Who opened the... WHAT is that light?"
+		then: "We are renaming the inner door. The suggestions so far are: LOCKED."
+	person sinnoh_skier_m#east @25,21, faces down
+		"I heard a horse. Here. In THIS snow. I have stopped telling people."
+	hidden Rare Candy#m @hidden-exp-candy-m
+	use twig(lair, @hidden-galarica-twig)
+	standing CRYOGONAL#strong-cryogonal @strong-cryogonal
+		"Six points, each exactly like the other. It turns so that you can check."
+		fight
+	standing WEAVILE#strong-weavile @strong-weavile
+		"It has scratched a sign into the ice. It means you."
+		fight
+	standing SWABLU#strong-swablu @strong-swablu
+		"It is polishing an icicle with its wings. It does not like it when somebody breathes on it."
+		fight
+	standing JYNX#strong-jynx @strong-jynx
+		"She is singing. The snow keeps time."
+		fight
+	standing ABOMASNOW#strong-abomasnow @strong-abomasnow
+		"A tree in the snow. The tree takes a step."
+		fight
+	standing FROSLASS#strong-froslass @strong-froslass
+		"She is waiting for somebody who has not worn a scarf."
+		fight
+	use den(@den-1, slipperyslopeeast-1, MAWILE, MAWILE)
+	use den(@den-2, slipperyslopeeast-2, MR, MR_RIME)
+	use den(@den-3, slipperyslopeeast-3, SABLEYE, SABLEYE)
+	use den(@den-4, slipperyslopeeast-4, MIMIKYU, MIMIKYU)
+	use den(@den-5, slipperyslopeeast-5, DUBWOOL, DUBWOOL)
+	hidden Hyper Potion @23,5
+	hidden Revive @5,18
+	hidden Awakening @27,29
+	wild grass: SNOM 22, PILOSWINE 12, MIME_JR 10, SMOOCHUM 10, SWINUB 10, JYNX 5, AMAURA 5, DUBWOOL 5, FAFURR 5, FAWNILER 5, WOOLOO 4, SWABLU 4, HATENNA 3, CRYOGONAL 2, MAGBY 2, AUDINO 1, MAGMAR 1, SKWOVET 1, SNEASEL 1, PHANTUMP 1

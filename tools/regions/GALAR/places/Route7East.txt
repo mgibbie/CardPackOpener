@@ -1,0 +1,20 @@
+# The quiet end of ROUTE 7, reached through the tunnel once the shutter is up.
+place Route 7 East   kind route, ground LAYOUT_GALAR_ROUTE7_EAST, section ROUTE 7
+	west -> Route 7, offset -2
+	door @tunnel-mouth -> Route 9 Tunnel@west-mouth
+
+	sign @tunnel-sign "ROUTE 9 TUNNEL. TO SPIKEMUTH AND THE SEA." "PLEASE SING. THERE IS A LOVELY ECHO."
+	person RENEE camper#camp @camp, faces down
+		"I came in here before TEAM YELL shut it, and then they had shut it. They brought me soup. Every day. Very loudly."
+	person picnicker#camp @24,7, faces left
+		"RENEE thinks we were prisoners. I think we were on HOLIDAY."
+	trainer CADEN gentleman @20,20, faces left, sees 1
+		DOUBLADE, PASSIMIAN, POLTEAGEIST
+		meet "I take my tea here at five. You are standing in my tea. That demands satisfaction!"
+		beaten "Touché. Another cup?"
+		talk "DOUBLADE cuts the cucumber. Both ends at once. Every sandwich is a duel."
+	item TM Assurance @item-tm58-assurance
+	item Go-Goggles @item-safety-goggles
+	item Quick Ball @24,19
+	item Quick Ball#at-26-21 @26,21
+	item Quick Ball#at-23-21 @23,21

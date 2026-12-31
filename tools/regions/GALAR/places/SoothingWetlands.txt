@@ -1,0 +1,154 @@
+# Yellow grass, shallow pools, and three SLOWPOKE that have learnt to run.
+place Soothing Wetlands   kind route, ground LAYOUT_GALAR_SOOTHING_WETLANDS, section SOOTHING WETLANDS
+	south -> Fields of Honor, offset 0
+	north -> Forest of Focus, offset 0
+	west -> Challenge Beach, offset -40
+	door @cavern-mouth -> Courageous Cavern@north-mouth
+	door @brawlers-mouth -> Brawlers' Cave@west-mouth
+
+	person MIRA dojo-f#rope @39,5, faces down, until uniforms back
+		"The forest is for those who have the first trial behind them. That is the one with the washing."
+	shut @choke-trial1, back down, until uniforms back by MIRA "White rope! First the washing, then the forest!"
+	person JUN dojo-m#rope @5,15, faces right, until kubfu given
+		"The beach comes with the THIRD trial. I know, one can hear it from here. I have been hearing it since March."
+	shut @choke-trial3, back right, until kubfu given by JUN "White rope! The beach is for after the THIRD trial!"
+	opens @choke-trial3-river when kubfu given, shut like @0,2
+	shut @choke-trial3-cavern, back down, until kubfu given "A white rope hangs before the cave. A label: THIRD TRIAL. THE CAVE WILL WAIT. IT IS GOOD AT THAT."
+	shut @choke-trial3-brawlers, back down, until kubfu given "A white rope hangs before the cave. A label: BRAWLERS ONLY. That is: after the third trial."
+	# ---- the first trial
+	person QUICK SLOWPOKE_GALAR#fast1 @slowpoke-1, faces left, here if dojo uniform and not slow one
+		"It is wearing a yellow jacket. Badly. It looks at you. It looks at the grass. It is tensing its legs."
+	scene The first SLOWPOKE   once, talk to QUICK#fast1, if dojo uniform and not slow one
+		cry SLOWPOKE_GALAR
+		"It SHOOTS off, twice round the pool, and comes to a stop in front of you, because you did not run after it."
+		battle wild SLOWPOKE_GALAR, boss, no catching
+			gone: "It holds out one sleeve to you, and you pull it out of the jacket." ; set slow one
+			ran: "It does another lap, just because it can." ; end for now
+		black
+		QUICK vanishes
+		light
+	person QUICKER SLOWPOKE_GALAR#fast2 @slowpoke-2, faces up, here if dojo uniform and not slow two
+		"It is wearing the trousers as a hat. It can see nothing. That does not slow it down."
+	scene The second SLOWPOKE   once, talk to QUICKER#fast2, if dojo uniform and not slow two
+		cry SLOWPOKE_GALAR
+		"It races off, straight ahead, into a bush, and out again on YOUR side."
+		battle wild SLOWPOKE_GALAR, boss, no catching
+			gone: "It sits down. The trousers slide off its head. It is astonished at how bright it is." ; set slow two
+			ran: "Into the bush again. Out again. It is enjoying itself." ; end for now
+		black
+		QUICKER vanishes
+		light
+	person QUICKEST SLOWPOKE_GALAR#fast3 @slowpoke-3, faces down, here if dojo uniform and not slow three
+		"It has EATEN half the uniform. One yellow sleeve is hanging out of its mouth."
+	scene The third SLOWPOKE   once, talk to QUICKEST#fast3, if dojo uniform and not slow three
+		cry SLOWPOKE_GALAR
+		"It runs so fast that for a moment there are two of it. Then it is hungry, and stops."
+		battle wild SLOWPOKE_GALAR, boss, no catching
+			gone: "It gives the sleeve back. It is wet. One could say that it is WASHED." ; set slow three
+			ran: "It has gone round the pool before you have turned your head." ; end for now
+		black
+		QUICKEST vanishes
+		light
+	person old_man_1#pool @30,26, faces left
+		before uniforms back: "Three yellow streaks went past here. I said to my wife: those were SLOWPOKE. She has made me lie down."
+		then: "It is quiet again. I MISS them, you know. There was something going on for once."
+	person lass#boots @21,31, faces down
+		"One needs rubber boots here. One needs TWO. The WETLANDS have got the other one."
+	item TM Grass Knot @item-tr77
+	item Black Sludge @item-black-sludge
+	item Damp Rock @item-damp-rock
+	item TM Muddy Water @item-tr45
+	item TM Endure @item-tr26
+	item Adamant Mint @item-mints
+	use twig(wetlands, @item-galarica-twig)
+	use hairs(wetlands, @diglett-1, Damp Rock)
+	standing DREDNAW#strong-drednaw @strong-drednaw
+		"It is the lake's lid. It opens when somebody drinks."
+		fight
+	standing BOUFFALANT#strong-bouffalant @strong-bouffalant
+		"It has got grass in its hair and will not have it mentioned."
+		fight
+	standing LICKILICKY#strong-lickilicky @strong-lickilicky
+		"It licks the air, twice. You taste of dojo."
+		fight
+	standing LOPUNNY#strong-lopunny @strong-lopunny
+		"One kick, and the pool has got a new shape."
+		fight
+	standing QUAGSIRE#strong-quagsire @strong-quagsire
+		"It is smiling. It was smiling before you came. It will be smiling afterwards."
+		fight
+	standing DRAPION#strong-drapion @strong-drapion
+		"It can turn its head right round. It is doing it now, to look at you."
+		fight
+	standing MALAMAR#strong-malamar @strong-malamar
+		"The lights on its belly are blinking. It is a very simple sentence: GO TO SLEEP."
+		fight
+	standing POLITOED#strong-politoed @strong-politoed
+		"It is conducting. The rest of the frogs are late on the beat."
+		fight
+	standing LUXRAY#strong-luxray @strong-luxray
+		"It sees through the trees. It saw you at the bridge already."
+		fight
+	standing LILLIGANT#strong-lilligant @strong-lilligant
+		"The finest flower of the ISLE. It knows."
+		fight
+	standing TALONFLAME#strong-talonflame @strong-talonflame
+		"It is drying its wings. The puddle underneath is boiling."
+		fight
+	standing KADABRA#strong-kadabra @strong-kadabra
+		"It has laid out nine spoons in the grass, by size."
+		fight
+	standing WIGGLYTUFF#strong-wigglytuff @strong-wigglytuff
+		"It has filled its lungs. It is waiting for silence."
+		fight
+	standing AZUMARILL#strong-azumarill @strong-azumarill
+		"The tail floats, the rest of it is standing about on the bottom."
+		fight
+	standing SCRAGGY#strong-scraggy @strong-scraggy
+		"It pulls up its trousers. It means business."
+		fight
+	standing ZORUA#strong-zorua @strong-zorua
+		"For a moment there is a little boy sitting there. He has got a tail."
+		fight
+	standing EMOLGA#strong-emolga @strong-emolga
+		"It lands on your head, looks about, and jumps back into the tree."
+		fight
+	use den(@den-1, soothingwetlands-1, MILTANK, MILTANK)
+	use den(@den-2, soothingwetlands-2, GOLDUCK, GOLDUCK)
+	use den(@den-3, soothingwetlands-3, WHISCASH, WHISCASH)
+	use den(@den-4, soothingwetlands-4, STARMIE, STARMIE)
+	use den(@den-5, soothingwetlands-5, SEISMITOAD, SEISMITOAD)
+	use den(@den-6, soothingwetlands-6, LICKITUNG, LICKITUNG)
+	use den(@den-7, soothingwetlands-7, KROOKODILE, KROOKODILE)
+	use den(@den-8, soothingwetlands-8, EXPLOUD, EXPLOUD)
+	use den(@den-9, soothingwetlands-9, TAUROS, TAUROS)
+	use den(@den-10, soothingwetlands-10, ABOMASNOW, ABOMASNOW)
+	use den(@den-11, soothingwetlands-11, ZOROARK, ZOROARK)
+	use den(@den-12, soothingwetlands-12, EXEGGUTOR, EXEGGUTOR)
+	use den(@den-13, soothingwetlands-13, MUSHARNA, MUSHARNA)
+	use den(@den-14, soothingwetlands-14, LIEPARD, LIEPARD)
+	use den(@den-15, soothingwetlands-15, SHARPEDO, SHARPEDO)
+	use den(@den-16, soothingwetlands-16, SCOLIPEDE, SCOLIPEDE)
+	use den(@den-17, soothingwetlands-17, MARACTUS, MARACTUS)
+	use den(@den-18, soothingwetlands-18, ALAKAZAM, ALAKAZAM)
+	item Poke Doll @17,57
+	item Protein @53,34
+	hidden Big Mushroom @54,12
+	hidden Pearl @49,31
+	hidden Big Pearl @6,57
+	hidden Tiny Mushroom @29,6
+	wild grass: SKORUPI 36, DUNSPARCE 17, SHELMET 15, WOOPER 9, HAPPINY 5, FORTOG 5, GORGARDEN 5, SNUGGLOW 5, CORPHISH 4, FOMANTIS 4, BOUFFALANT 3, PAWNIARD 3, LICKITUNG 2, SKWOVET 1, QUAGSIRE 1, CHANSEY 1
+	wild rods: MAGIKARP 50, BARBOACH 40, WHISCASH 10
+	# ---- the bird that flies in rings, second meeting
+	person BIRD MOLTRES_GALAR#wet @moltres, faces down, here if darkbird fled and not darkbird done
+		"The ring has got as narrow as it can be. It is standing on the tree stump and lets its fire drip into the grass. Nothing burns."
+	scene The ring closes   once, talk to BIRD#wet, if darkbird fled and not darkbird done
+		"It looks you in the eyes. You are tired. You stay standing. It puts its head on one side."
+		cry MOLTRES_GALAR
+		battle wild MOLTRES_GALAR, boss
+			gone: "The dark fire goes out and comes on again. It flies one last ring, quite low, round YOU." "Then it lands on your shadow and folds its wings. The shadow is good enough for it." ; give pokemon MOLTRES_GALAR ; set darkbird done
+			caught: "The BALL goes cold, then warm. Up over the ISLE the sky is empty, and a good deal lighter." ; set darkbird done
+			ran: "It looks after you, bored. It has got all day. It has got all days." ; end for now
+		black
+		BIRD vanishes
+		light

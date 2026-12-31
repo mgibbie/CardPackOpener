@@ -1,0 +1,101 @@
+# Yellow sand, a plank bridge with lanterns, and a blue tower that waits for a small bear.
+place Challenge Beach   kind sea, ground LAYOUT_GALAR_CHALLENGE_BEACH, section CHALLENGE BEACH
+	east-2 -> Soothing Wetlands, offset 40
+	east -> Forest of Focus, offset -8
+	north -> Honeycalm Sea, offset -16
+	west -> Stepping-Stone Sea, offset 0
+	door @tower-door -> Tower of Waters@mat
+	door @cavern-mouth -> Courageous Cavern Pillar Hall@beach-mouth
+
+	opens @choke-tower when urshifu risen, shut like @25,1
+	opens @choke-tower-west when urshifu risen, shut like @3,29
+	sign @18,33 "TOWER OF WATERS. FIVE FLOORS. ONE BEAR. NO HELPING."
+	person FAY dojo-f#planks @19,33, faces left
+		before urshifu risen: "Water goes round everything and through everything. That is what they teach in there. And how to dry a bear."
+		then: "Your bear! It MOVES like a river! ...What have you got in your hair? Seaweed?"
+	person sailor#boat @21,25, faces up
+		before urshifu risen: "I go fishing. Up to THERE. There is where the SHARPEDO start. They have got a line. I respect the line."
+		then: "The pack has gone off! With you on the water they get quite shy. Now I shall catch them all. The FISH, I mean."
+	person beauty#sun @32,51, faces down
+		"I came for the challenge. The challenge is not to fall asleep."
+	person fisher#rocks @43,42, faces down
+		daily: "I fish here for POKéMON. I catch BALLS. Somebody must be throwing very badly. Take one." ; give one of Dive Ball, Net Ball, Lure Ball, Great Ball, Ultra Ball
+		then: "Shh. There is one nibbling. It is round."
+	item TM Liquidation @item-tr98
+	item TM Electro Ball @item-tr80
+	item Magnet#cell @item-cell-battery
+	item Jolly Mint @item-mints
+	item Lum Berry#leek @item-large-leek
+	item Dive Ball @item-dive-ball
+	use hairs(beach, @diglett-1, Big Pearl)
+	standing LOPUNNY#strong-lopunny @strong-lopunny
+		"It hops along the edge of the wood and leaves only every fourth footprint."
+		fight
+	standing COMFEY#strong-comfey @strong-comfey
+		"It has hung itself over a branch to dry."
+		fight
+	standing PELIPPER#strong-pelipper @strong-pelipper
+		"It has caught a fish as large as itself and is thinking it over."
+		fight
+	standing DREDNAW#strong-drednaw @strong-drednaw
+		"It is snapping at the waves. The waves keep coming back."
+		fight
+	standing GOLISOPOD#strong-golisopod @strong-golisopod
+		"It was a coward once. It does not like to be reminded."
+		fight
+	standing MAGNEZONE#strong-magnezone @strong-magnezone
+		"Three eyes, one hum, and your watch has stopped."
+		fight
+	standing LILLIGANT#strong-lilligant @strong-lilligant
+		"Sand on the petals. It is beside itself."
+		fight
+	standing KINGLER#at-33-42 @33,42
+		"It is waving. It is not a greeting."
+		fight
+	standing STARMIE#at-32-35 @32,35
+		"It spins on the spot. It is getting a better signal."
+		fight
+	standing AZUMARILL#strong-azumarill @strong-azumarill
+		"It is building a sandcastle. It is a very good sandcastle."
+		fight
+	standing TOXAPEX#at-7-33 @7,33
+		"It has closed up. Inside, somebody is being dissolved, in peace."
+		fight
+	standing DRAPION#strong-drapion @strong-drapion
+		"It has buried itself up to the neck and is enjoying the warmth."
+		fight
+	standing VOLCARONA#strong-volcarona @strong-volcarona
+		"The sand beneath it is turning to glass."
+		fight
+	standing WIGGLYTUFF#strong-wigglytuff @strong-wigglytuff
+		"It rolls down the dune. It has been doing so since this morning."
+		fight
+	standing LUXRAY#strong-luxray @strong-luxray
+		"Its eyes glow yellow, and it has seen what is in your bag."
+		fight
+	use den(@den-1, challengebeach-1, GARDEVOIR, GARDEVOIR)
+	use den(@den-2, challengebeach-2, KANGASKHAN, KANGASKHAN)
+	use den(@den-3, challengebeach-3, CHANDELURE, CHANDELURE)
+	use den(@den-4, challengebeach-4, SANDSLASH, SANDSLASH)
+	use den(@den-5, challengebeach-5, GOLURK, GOLURK)
+	use den(@den-6, challengebeach-6, STARMIE, STARMIE)
+	use den(@den-7, challengebeach-7, BARBARACLE, BARBARACLE)
+	use den(@den-8, challengebeach-8, DRIFBLIM, DRIFBLIM)
+	use den(@den-9, challengebeach-9, FLYGON, FLYGON)
+	use den(@den-10, challengebeach-10, CLOYSTER, CLOYSTER)
+	use den(@den-11, challengebeach-11, OCTILLERY, OCTILLERY)
+	use den(@den-12, challengebeach-12, KROOKODILE, KROOKODILE)
+	use den(@den-13, challengebeach-13, SCRAFTY, SCRAFTY)
+	use den(@den-14, challengebeach-14, TORKOAL, TORKOAL)
+	use den(@den-15, challengebeach-15, SALAZZLE, SALAZZLE)
+	use den(@den-16, challengebeach-16, CLOBBOPUS, CLOBBOPUS)
+	item Mystic Water @20,19
+	item Zinc @47,35
+	item Revival Herb @45,51
+	hidden Pearl @37,54
+	hidden Big Pearl @23,24
+	hidden Soft Sand @45,8
+	hidden Pearl#at-24-53 @24,53
+	wild grass: MAGNEMITE 24, PSYDUCK 18, BLIPBUG 13, BUNEARY 13, JIGGLYPUFF 8, SHRIMPUTY 8, STARYU 4, HAPPINY 4, INKAY 4, SHINX 4, FOMANTIS 4, DEDENNE 3, MORPEKO 3, SKWOVET 1, CHANSEY 1, PELIPPER 1, DREDNAW 1, CRAMORANT 1
+	wild water: WINGULL 29, TENTACOOL 25, SPONAREE 8, TENTACRUEL 6, BARRASKEWDA 4, JELLICENT 3, PELIPPER 3, CORPHISH 2, ARROKUDA 2, DRIFLOON 2, CLOYSTER 2, LANTURN 2, GYARADOS 2, OCTILLERY 1, CRAWDAUNT 1
+	wild rods: MAGIKARP 50, WISHIWASHI 40, DHELMISE 10

@@ -1,0 +1,280 @@
+# An old spa town under deep snow, with a pool in the middle that has been steaming since the time of the heroes.
+place Circhester   kind town, ground LAYOUT_GALAR_CIRCHESTER, section CIRCHESTER
+	south -> Route 8 Steamdrift Way, offset -14
+	south-2 -> Route 9, offset 32
+	door @first-house-door -> room First House
+	door @hotel-ionia-west-door -> room Hotel Ionia West
+	door @hotel-ionia-east-door -> room Hotel Ionia East
+	door @bobs-your-uncle-door -> room Bob's Your Uncle
+	door @boutique-door -> room Boutique
+	door @hair-salon-door -> room Hair Salon
+	door @stadium-door -> Circhester Stadium@mat
+
+	fly @fly-landing
+	sign @town-sign "CIRCHESTER." "HOT WATER SINCE THREE THOUSAND YEARS. TOWELS SINCE TUESDAY."
+	sign @stadium-sign "CIRCHESTER STADIUM. LEADER: GORDIE." "HIS MOTHER: MELONY. SHE SITS IN THE FRONT ROW."
+	sign @bath-sign "THE HERO'S BATH. DO NOT DRINK. DO NOT DIVE. DO NOT PROPOSE."
+	sign @route-9-sign "SOUTH-EAST: ROUTE 9 AND THE BAY."
+	sign @hotel-ionia-west-sign "HOTEL IONIA, WEST HOUSE."
+	sign @hotel-ionia-east-sign "HOTEL IONIA, EAST HOUSE. THE BERRIES IN THE LOBBY ARE FOR DECORATION."
+	read @bath "The two heroes are said to have washed their wounds in here. The steam smells of stone, and faintly of dog."
+
+	# ---- the great drift, and who may clear it
+	person COALOSSAL COALOSSAL#drift @46,44, faces down, here if ROCK BADGE and not snowdrift gone
+		"The hill on its back glows. The snow in front of it is already getting nervous."
+	person GORDIE gordie#drift @48,44, faces left, here if ROCK BADGE and not snowdrift gone
+		"Your friend with the big collar is sitting at the bath, looking for you. Have a word with him first. We have to warm up anyway. HE has to. I am cool."
+	shut @choke-circhester, back up, until snowdrift gone "The snow lies as high as the roofs. No getting through."
+	scene GORDIE clears the way   once, talk to GORDIE#drift, if bath battle and not snowdrift gone
+		GORDIE "Road to ROUTE 9! Shut for two weeks! MUM wanted to blow it away. With LAPRAS. MORE ice! That is how she solves EVERYTHING!"
+		GORDIE "COALOSSAL! Nice and slowly! We want a road, not a LAKE!"
+		cry COALOSSAL
+		black
+		shake
+		"It hisses like a thousand kettles."
+		light
+		GORDIE "THERE! Down there is the bay, and beyond it SPIKEMUTH. PIERS lives there. He does without the big show. No power spot, no giants. Only his voice. It hurts, but one gets used to it."
+		set snowdrift gone
+		black
+		GORDIE vanishes
+		COALOSSAL vanishes
+		light
+
+	# ---- HOP at the bath
+	person HOP hop#bath @hop, faces left, here if ROCK BADGE and not bath battle
+		"{player}. Come here. Not too close, I am steaming."
+	scene HOP's own team grookey   once, talk to HOP#bath, if ROCK BADGE and not bath battle and grookey chosen
+		HOP "I have been sitting here for an hour. SONIA showed me a tapestry, over there in the restaurant. The two heroes, after they had won. And they are CRYING."
+		HOP "They had won, {player}! And it did not help them at all, because somebody was missing."
+		HOP "And then I thought: who is missing from MINE? And I ran to the CENTER and fetched DUBWOOL. It licked my whole face. In THIS cold!"
+		HOP "I am not LEE. I am HOP. That is less impressive, but I know my way about in it. BATTLE!"
+		battle HOP#bath-grookey (DUBWOOL, CORVIKNIGHT, PINCURCHIN, SNORLAX, INTELEON)
+			beaten "HA! Lost! And it was GREAT! Did you see DUBWOOL?"
+		HOP "THAT is my team! I shall see you in WYNDON, and there I shall beat you! Or not! But it will be ME!"
+		set bath battle
+		black
+		HOP vanishes
+		light
+	scene HOP's own team scorbunny   once, talk to HOP#bath, if ROCK BADGE and not bath battle and scorbunny chosen
+		HOP "I have been sitting here for an hour. SONIA showed me a tapestry, over there in the restaurant. The two heroes, after they had won. And they are CRYING."
+		HOP "They had won, {player}! And it did not help them at all, because somebody was missing."
+		HOP "And then I thought: who is missing from MINE? And I ran to the CENTER and fetched DUBWOOL. It licked my whole face. In THIS cold!"
+		HOP "I am not LEE. I am HOP. That is less impressive, but I know my way about in it. BATTLE!"
+		battle HOP#bath-scorbunny (DUBWOOL, CORVIKNIGHT, PINCURCHIN, SNORLAX, RILLABOOM)
+			beaten "HA! Lost! And it was GREAT! Did you see DUBWOOL?"
+		HOP "THAT is my team! I shall see you in WYNDON, and there I shall beat you! Or not! But it will be ME!"
+		set bath battle
+		black
+		HOP vanishes
+		light
+	scene HOP's own team sobble   once, talk to HOP#bath, if ROCK BADGE and not bath battle and sobble chosen
+		HOP "I have been sitting here for an hour. SONIA showed me a tapestry, over there in the restaurant. The two heroes, after they had won. And they are CRYING."
+		HOP "They had won, {player}! And it did not help them at all, because somebody was missing."
+		HOP "And then I thought: who is missing from MINE? And I ran to the CENTER and fetched DUBWOOL. It licked my whole face. In THIS cold!"
+		HOP "I am not LEE. I am HOP. That is less impressive, but I know my way about in it. BATTLE!"
+		battle HOP#bath-sobble (DUBWOOL, CORVIKNIGHT, PINCURCHIN, SNORLAX, CINDERACE)
+			beaten "HA! Lost! And it was GREAT! Did you see DUBWOOL?"
+		HOP "THAT is my team! I shall see you in WYNDON, and there I shall beat you! Or not! But it will be ME!"
+		set bath battle
+		black
+		HOP vanishes
+		light
+
+	person MELONY melony#town @melony, faces left, until ROCK BADGE
+		"My GORDIE has the stadium today. He wears those sunglasses indoors. I have KNITTED him a hat. He says rocks do not wear hats."
+	person GORDIE gordie#town @gordie, faces right, here if snowdrift gone and not semis won
+		"MUM! I have a stadium! I have FANS! You cannot blow my NOSE in front of my FANS!"
+	person MELONY melony#town2 @32,17, faces left, here if snowdrift gone and not semis won
+		"He forgets everything but his hair gel. ...He was good today, was he not? I shall not tell him. I am telling YOU."
+	person man#draco @draco-meteor-tutor, faces down
+		before DRAGON BADGE: "I wear pink so that the DRAGONS see me from above. I teach the strongest move they have. Come when RAIHAN has given you his badge. Before that they laugh."
+		then: "The badge! And NOBODY is laughing! Look up and think of stones." ; teaches Draco Meteor for money 5000
+	person GELATA beauty#ice @ice-cream-swap, faces up
+		trade VANILLISH for THROH named SCOOP
+			ask "I sell ICE in the SNOW. My THROH eats it all himself. Have you a VANILLISH? As an ADVERTISEMENT!"
+			no "Then it will have to be lemon."
+			done "It is even the right SHAPE! Two scoops, please!"
+	person BALLGUY ballguy#town @ball-guy, faces left
+		once: "BALL! It is round, it is pale, it shines at night: a MOON BALL! Like my head in this cold!" ; give Moon Ball
+		then: "I cannot feel my hands. I no longer know WHERE they are."
+	person woman_2#bath @30,29, faces up
+		"My great-grandmother was ninety-nine and bathed here daily. In secret. At night. One is NOT ALLOWED to."
+	person old_man_1#bath @36,26, faces left
+		"Two heroes, says the young professor. We had always only washed ONE statue. I have a bad conscience towards the other."
+	person little_boy#snow @24,16, faces right
+		"I am building a snow-GIANT! Do not tell the snow, else it gets a fright!"
+	person gentleman#hotel @13,24, faces right
+		"In the west house live people who claim to have MADE all this. The grass, the towns, us. Harmless, but they order a lot of coffee."
+	person man#hotel @49,22, faces left
+		"Do NOT go into the east house. There is a detective in there, and he suspects everybody of a BERRY."
+	person cook#bob @8,28, faces right
+		"I am only outside for a breath of air. In there there are forty steaks, and all of them are called BOB."
+	person lass#west @19,36, faces left
+		"I have thrown eleven snowballs and hit twelve people."
+	person little_girl#ice @40,37, faces right
+		"I am having ice cream! Mum says I shall freeze! I am ALREADY frozen!"
+	person woman_1#boutique @31,42, faces up
+		"Fur boots! With heels! On ICE! I take two pairs. One for each hospital."
+	person lass#salon @56,28, faces left
+		"At minus ten hairstyles hold by THEMSELVES. You only have to wash it beforehand and step outside."
+	person worker_m#route @47,37, faces down
+		before snowdrift gone: "Shovel broken. Spare shovel broken. The snow: in the best of health."
+		then: "COALOSSAL did in a minute what I did not do in two weeks. I am holding my shovel for the photograph."
+	person hiker#first @8,43, faces right
+		"In the first house somebody knows a cold trick. He tells it to everybody. He does not get out much."
+	person schoolboy#stadium @33,12, faces up
+		"In there the floor falls away! You get a ROD that hums! If it hums a LOT you should NOT step there! I stepped there."
+	person old_woman#north @15,8, faces up
+		"GORDIE used to train with ice, like his mother. Then one day he brought home a STONE. She did not talk to him for two days. She NEVER is silent for two days."
+	person boy#north @47,8, faces up
+		"From up here you see the bay! There are lights on the far side. Or fish. Fish with lights."
+	person hiker#north2 @16,3, faces left
+		"I have come to escape the heat of the canyon. I may have overdone it."
+	person man#east @53,38, faces left
+		"That is a SNOM, no, that is an icicle. That is an icicle, no... ouch."
+	person little_boy#north3 @52,5, faces left
+		"Hide and seek! I am WHITE! Nobody finds me! ...It is getting dark."
+	person woman_1#south @40,28, faces down
+		"MELONY has five children and a LAPRAS. The LAPRAS is the only one that listens."
+	person old_woman#bath @23,31, faces up
+		"The water heals everything except impatience."
+	person man#south @50,33, faces down
+		"They say the tapestry in the restaurant used to hang in the castle. Somebody paid a bill with it."
+	person little_girl#west @5,15, faces right
+		"My EISCUE has a square head! When it is warm it has a SMALL head! Then it is ashamed!"
+	person schoolboy#east @57,15, faces down
+		"Terrace houses. ROUND ones. My homework is to say why. I wrote: because of the curve."
+	person little_girl#bay @46,30, faces left
+		"The bicycle man went that way with TWO air cushions! He wants to ride on the SEA!"
+	person little_boy#ctr @20,35, faces down
+		"I have licked the lamp post. I am free again since noon."
+	item TM Icicle Spear @item-tm51-icicle-spear
+	hidden Never Melt Ice @item-snowball
+	hidden Lemonade @23,26
+	hidden Poke Doll @39,32
+	hidden X Special @22,8
+	hidden X Special#at-18-6 @18,6
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Ultra Ball, Quick Ball, TM Hail 10000, TM Aurora Veil 10000, TM Rock Blast 10000, TM Blizzard 10000")
+		person woman_1#ctr @4,7, faces right
+			"Nurse JOY has hot-water bottles for POKéMON. My SNOM did not want one. My SNOM was QUITE against it."
+		person youngster#ctr @10,7, faces left
+			"Six badges! People ask me for an autograph! I have FIVE, but I do not tell them that!"
+
+	room First House   ground LAYOUT_GALAR_ROOM_COTTAGE
+		person old_man_1#icy @7,5, faces down
+			once: "Breathe out. Slowly. As if you wanted to mist up a window that you do not like. THAT is the whole trick. Here." ; give TM Icy Wind
+			then: "My windows have been iced over since 1970. I practise a lot."
+		person old_woman#icy @5,6, faces up
+			"He talks and the soup freezes. Forty years of cold soup."
+
+	room Hotel Ionia West   ground LAYOUT_GALAR_CIRCHESTER_HOTEL_IONIA_WEST
+		door @room-1 -> room Hotel Ionia West Room 1
+		door @room-2 -> room Hotel Ionia West Room 2
+		person sinnoh_receptionist#west @2,5, faces down
+			"HOTEL IONIA. Rooms one and two are taken by gentlemen who say they are not finished yet. For twenty-five years."
+		person sinnoh_ruin_maniac#maker @game-maker-1, faces down
+			"I drew the snow. Every flake different. Then somebody said: nobody will notice. NOBODY WILL NOTICE!"
+		person scientist#maker @game-maker-2, faces up
+			"I wrote the music for the lift. There is no lift. I shall keep it for later."
+		person woman_2#lobby @4,11, faces right
+			"They argue at night about whether a POKéMON should have three or four toes."
+
+	room Hotel Ionia East   ground LAYOUT_GALAR_CIRCHESTER_HOTEL_IONIA_EAST
+		door @room-2 -> room Hotel Ionia East Room 2
+		door @room-3 -> room Hotel Ionia East Room 3
+		door @room-4 -> room Hotel Ionia East Room 4
+		person sinnoh_receptionist#east @18,8, faces down
+			before berries solved: "Somebody has eaten the decorative berries. They were made of WAX. The gentleman in room two is on the case."
+			then: "GREEDENT has a tummy ache and a room of its own now. Wax!"
+		read @crumbs-1
+			if case taken and not crumbs one: "Crumbs of wax. Beside them the print of a small paw. It leads to the left." ; set crumbs one
+			then: "The carpet has been swept."
+		read @crumbs-2
+			if crumbs one and not crumbs two: "More wax, with teeth marks. Two big front teeth. And a bit of brown fur." ; set crumbs two
+			then: "The carpet has been swept."
+		read @crumbs-3
+			if crumbs two and not crumbs three: "Behind the curtain it is smacking its lips. A bushy tail sticks out. It is trying very hard to be a curtain." ; set crumbs three
+			then: "Only a curtain. This time really."
+		person woman_1#lobby @8,10, faces left
+			"I am innocent! I have been sitting here since breakfast and I cannot STAND berries!"
+		person gentleman#lobby @1,9, faces right
+			"It was the cook. In books it is always the cook. Or the gardener. Have they a gardener?"
+		person beauty#lobby @18,11, faces up
+			"My lipstick is NOT made of wax berries! ...It is made of real ones."
+
+	room Hotel Ionia West Room 1   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+		person DIRECTOR gentleman#director @guest, faces down
+			if caught 100 and not charm given: "A HUNDRED sorts! You have really LOOKED at them! That is all we ever wanted. Here. A little luck for the next hundred." ; give Amulet Coin ; set charm given
+			before charm given: "I decide which POKéMON lives where. Show me that you look closely. When you have caught a hundred sorts, come back."
+			then: "Between ourselves: the VEEVILLE were my idea. I am very proud and a little sorry."
+
+	room Hotel Ionia West Room 2   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+		person MAKER scientist#early @guest, faces down, until galar champion
+			"I am building a team that nobody can beat. Come back when you are CHAMPION. Before that it would be unkind."
+		trainer MAKER scientist#maker2 @5,3, faces down, from galar champion
+			CURSOLA, GRAPPLOCT, STONJOURNER, DRAGAPULT, COALOSSAL, SNORLAX
+			meet "I have built hundreds of POKéMON, and all of them are after ME today! CHAMPION! Show me what you have made of them!"
+			beaten "Wonderful! You use them quite DIFFERENTLY from how I meant! That is the best there is!"
+			talk "I sneaked myself in at the last minute, you know. When everything was finished and nobody was looking."
+			won: give PP Max "For your trouble. I have a drawer full of them."
+			rematch daily, team CURSOLA, GRAPPLOCT, DRACOVISH, DRAGAPULT, COALOSSAL, SNORLAX
+				ask "I have changed one number. One quite small one. Shall we try it out?"
+				beaten "It was the wrong number."
+
+	room Hotel Ionia East Room 2   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+		person HOWSES sinnoh_gentleman#howses @guest, faces down
+			before case taken: "Ah! You have mud on your left shoe, so you came by the bridge, so you are my new ASSISTANT! The berries in the lobby: eaten! Look for CRUMBS! Report to me!" ; set case taken
+			before crumbs three: "Crumbs, my dear friend! On the carpet of the lobby! From right to left! It is ELEMENTARY! I only cannot find any."
+			before berries solved: "Big front teeth, brown fur, a bushy tail... Then it was... the GARDENER!" "...A GREEDENT? Behind the CURTAIN? Hm. I would have got that too. By Friday. Take my lens. You need it less than I do." ; give Wide Lens ; set berries solved
+			then: "The case of the wax berries. I am writing it down. In my version I am a bit taller."
+
+	room Hotel Ionia East Room 3   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+		person hiker#screech @guest, faces down
+			once: "On the mountain one calls loudly so that somebody hears. I called so loudly that everybody went AWAY. Take it, I am not allowed to in the hotel." ; give TM Screech
+			then: "I whisper now. The neighbours have thanked me in writing."
+
+	room Hotel Ionia East Room 4   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+		person sinnoh_guitarist#tears @guest, faces down
+			once: "I write sad songs. For them one has to cry. I am quite a cheerful person. So I have LEARNT it. Here, like this: sniff." ; give TM Fake Tears
+			then: "PIERS says my tears are not real. HE should know."
+
+	room Bob's Your Uncle   ground LAYOUT_GALAR_CIRCHESTER_BOBS_YOUR_UNCLE
+		person SONIA sonia#bob @8,4, faces up, here if ROCK BADGE and not wolves seen
+			"Up there. Over the steak sauce. Do you SEE it?"
+		scene The last tapestry   once, step on @9,4..@10,4, if ROCK BADGE and not wolves seen
+			SONIA "Three thousand years old, and beside it: the DISH OF THE DAY."
+			SONIA "Here are our two heroes. They have won. And look at their faces. And there, quite at the bottom, under the gravy: a sword and a shield, laid down in a WOOD. And no wolves any more."
+			SONIA "The wolves had the sword and the shield THEMSELVES, {player}. In their mouths. They did it. Not the heroes. And then they went to sleep somewhere, and the heroes wept."
+			SONIA "And the kings afterwards wrote: it was US. And whoever knew better got a new wall in front of him."
+			SONIA "A wood. An altar in a wood. With fog, I should think. ...Where have I heard of fog?"
+			SONIA "I must go to GRANNY. BOB! The bill! ...Oh. You are all called BOB."
+			set wolves seen
+			SONIA leaves south
+		read @tapestry
+			before wolves seen: "An old cloth with sauce on it. Two people with bowed heads."
+			then: "Two heroes who have lost two friends. The sauce looks like a sunset."
+		person cook#counter @17,5, faces down
+			daily: "There is only one dish here. It is called BOB. For challengers a small one to take away." ; give Moomoo Milk
+			then: "BOB is off. There is BOB tomorrow."
+		person old_man_1#bob @9,8, faces up
+			"Sixty years I have been sitting opposite this cloth. I thought they were looking so sad because of the PRICES."
+		person hiker#bob @3,8, faces up
+			"I ordered a BOB with BOB and got two."
+		person sinnoh_gentleman#bob @15,9, faces down
+			"I am BOB. No relation."
+
+	room Boutique   ground LAYOUT_GALAR_ROOM_BOUTIQUE
+		person woman_2#clerk @seller, faces down
+			"Everything here is lined. Even the price tags."
+		person beauty#mirror @7,3, faces up
+			"This coat makes me look like a BEARTIC. I shall take it. Nobody pushes in front of a BEARTIC."
+
+	room Hair Salon   ground LAYOUT_GALAR_ROOM_SALON
+		person beauty#hair @4,5, faces down
+			"The GORDIE today: gelled up on top, and on the sides like a cliff. Hold on tight, it sets."
+		person woman_1#hair @10,5, faces down
+			"I have been waiting since the snowdrift. Which one? The FIRST one."

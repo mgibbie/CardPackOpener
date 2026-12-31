@@ -1,0 +1,45 @@
+# The black wood. The mushrooms are the lamps, and the lamps are looking at you.
+place Glimwood Tangle   kind route, ground LAYOUT_GALAR_GLIMWOOD_TANGLE, section GLIMWOOD TANGLE
+	south -> Stow-on-Side, offset 2
+	north -> Ballonlea, offset -2
+
+	read @glow-1-red "You touch the red cap. It flares up, warm as a cheek, and further in a pink one answers."
+	read @glow-2-pink "Pink light, soft as cotton wool. Beside your hand somebody small is holding the mushroom as well. Then not."
+	read @glow-3-green "Green, and with it a sound like a wet finger on the rim of a glass."
+	read @glow-4-blue "Blue. For a moment you can see every single tree, and between the trees a great many eyes. Then it is dark again."
+	read @glow-5-pink "The last one. Behind it the air is violet, and somewhere somebody is making tea."
+	person IMPIDIMP IMPIDIMP#path @impidimp, faces down
+		"It sticks out its tongue. It has just taken something from your bag. It puts it back, disappointed."
+	trainer DEREK cook#derek @32,27, faces right, sees 4
+		MILCERY, SINISTEA, SHIINOTIC
+		meet "Mushroom soup! I need only ONE more ingredient! Surprise me!"
+		beaten "That was not salt."
+		talk "One may eat the brown ones. The glowing ones eat you."
+	trainer ROBERT rail-m#robert @39,8, faces down, sees 2
+		NINETALES, LAMPENT
+		meet "We are on our honeymoon! It is dark, it is damp, it is PERFECT!"
+		beaten "JACQUELINE! He has lost! I mean: I have!"
+		talk "I promised her lights. I had not said that they were mushrooms."
+	trainer JACQUELINE beauty @39,12, faces up, sees 2
+		KIRLIA, SYLVEON
+		meet "Nobody interrupts our honeymoon! ...But if you are already here!"
+		beaten "ROBERT! Hold me! No, hold the LAMP!"
+		talk "We have been lost since Thursday. It is the happiest Thursday of my life."
+	trainer JUDY sinnoh_lady#judy @43,3, faces left, sees 4
+		INDEEDEE, INDEEDEE, HATTREM
+		meet "My staff will see to you now! They have been told to be polite and merciless!"
+		beaten "They apologise. I do not."
+		talk "I had a tea house built in this wood. I can no longer find it. The staff can. They will not say."
+	standing MORGREM#strong-morgrem @strong-morgrem
+		"It has put on a very sad face. It has something behind its back."
+		fight
+	item Big Root @item-big-root
+	item TM Snore @item-tm24
+	item TM U-turn @item-tm56
+	hidden Miracle Seed @item-luminous-moss
+	item Hyper Potion @48,3
+	item Hyper Potion#at-49-5 @49,5
+	item Bright Powder @31,36
+	hidden Full Heal @61,23
+	hidden Full Heal#at-58-31 @58,31
+	wild grass: MORGREM 21, SHIINOTIC 18, HATTREM 12, SINISTEA 11, PHANTUMP 10, SWIRLIX 5, INDEEDEE 5, PONYTA_GALAR 5, SPRITZEE 5, NOHFACE 5, KIRICORN 5, MIASMITE 5, PASSIMIAN 4, ORANGURU 4, IMPIDIMP 1

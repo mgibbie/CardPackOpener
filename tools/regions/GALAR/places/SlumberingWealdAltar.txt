@@ -1,0 +1,250 @@
+# The glade behind the fog: an arch, an altar, still water. Three scenes happen here, and all of them are about giving something back.
+place Slumbering Weald Altar   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD_ALTAR, section SLUMBERING WEALD
+	south -> Slumbering Weald, offset -14
+
+	read @altar
+		if relics found and not relics home: "The altar is empty. Two shapes are still lying on it, in the dust."
+		before relics found: "A sword and a shield, eaten by rust. They look as though somebody had only put them down for a moment."
+		then: "The moss has already begun on the altar again. It is in no hurry."
+
+	# ---- the red night
+	scene The sword and the shield   once, step on @13,10..@16,10, if sky red and not relics found and not relics home
+		HOP enters from south to @13,12
+		HOP "Here it is. It is so QUIET. Out there the whole sky is burning, and here there is a duck on the pond."
+		HOP "Look. On the altar. A sword... and a shield. All rust. Are THOSE what beat the DARKEST DAY?"
+		HOP "I had thought they would shine."
+		cry ZACIAN
+		HOP !
+		HOP "Did you hear that? From nowhere. And from everywhere."
+		HOP "Two heroes. You take one, I take the other. I do not feel like a hero, {player}. I feel sick."
+		HOP "But the tapestry in HAMMERLOCKE... they did not look like heroes on it either. They looked like two children who came after all."
+		set relics found
+		HOP "LEE is up there, on that tower. Come on! RAIHAN is holding the stadium for us! I have whistled for a taxi!"
+		black
+		HOP vanishes
+		warp to Hammerlocke@fly-landing
+
+	# ---- the relics come home
+	person HOP hop#home @hop, faces up, here if relics found and galar champion and not relics home
+		"I have polished them. A bit. Then I thought: who am I to polish THAT?"
+	scene The relics come home grookey   once, talk to HOP#home, if galar champion and not relics home and grookey chosen
+		you walk to @14,11
+		HOP "{player}. CHAMPION {player}! I have practised it in front of the mirror, and it still sounds odd. Good odd."
+		HOP "We said we would bring them back. I have kept my word, and I have kept them dry."
+		black
+		"You lay the sword on the altar. HOP lays the shield beside it. A little wind goes over the pond."
+		light
+		HOP "There. ...And now I would like a battle. Not for a cup, not for a badge. Just to know."
+		battle HOP#home-grookey (SNORLAX, PINCURCHIN, CRAMORANT, CORVIKNIGHT, DUBWOOL, INTELEON)
+			beaten "So that is how it is. You are better than I am. And do you know what? It does not hurt any more."
+		HOP "I always wanted to be what LEE is. But when I look at my team I do not think WIN. I think: how do you do that? Why? Since when?"
+		black
+		SONIA appears at @13,12
+		light
+		SONIA "There you two are! I have finished it! My BOOK! TWO HEROES, TWO WOLVES! Hot off the press, smell it!"
+		black
+		SORDWARD appears at @13,13
+		SHIELBERT appears at @15,13
+		light
+		SORDWARD "We HAVE smelt it, young lady. It smells of LIES."
+		SHIELBERT "We are SORDWARD and SHIELBERT. Of the ROYAL line. Look at our hair and then say again that there were no kings in it."
+		SONIA "It says there WERE kings in it! It only says they were scruffy and had dogs!"
+		SORDWARD "SCRUFFY!"
+		battle SORDWARD#grookey (GOLISOPOD, DOUBLADE, BISHARP, SIRFETCHD)
+			beaten "Brother! It is BATTLING us! Do something noble!"
+		battle SHIELBERT#grookey (KLINKLANG, FALINKS, BRONZONG, SIRFETCHD)
+			beaten "I did do something noble. It did not help."
+		SHIELBERT "But while they were looking at your hair, brother, I had a look at the altar."
+		HOP "The sword! The shield! Give those BACK!"
+		SORDWARD "Give back? They are INHERITED! GALAR shall see what became of its wolves. We shall feed it the proof, stadium by stadium!"
+		black
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		light
+		HOP "They run like SCORBUNNY! In those SHOES!"
+		SONIA "Stadium by stadium... HOP, my telephone. MILO says that something is growing in TURFFIELD that is not a pumpkin."
+		HOP "TURFFIELD, {player}! I shall run ahead. I am good at that at least."
+		set relics home
+		set heirs lost
+		black
+		HOP vanishes
+		SONIA vanishes
+		light
+	scene The relics come home scorbunny   once, talk to HOP#home, if galar champion and not relics home and scorbunny chosen
+		you walk to @14,11
+		HOP "{player}. CHAMPION {player}! I have practised it in front of the mirror, and it still sounds odd. Good odd."
+		HOP "We said we would bring them back. I have kept my word, and I have kept them dry."
+		black
+		"You lay the sword on the altar. HOP lays the shield beside it. A little wind goes over the pond."
+		light
+		HOP "There. ...And now I would like a battle. Not for a cup, not for a badge. Just to know."
+		battle HOP#home-scorbunny (SNORLAX, PINCURCHIN, CRAMORANT, CORVIKNIGHT, DUBWOOL, RILLABOOM)
+			beaten "So that is how it is. You are better than I am. And do you know what? It does not hurt any more."
+		HOP "I always wanted to be what LEE is. But when I look at my team I do not think WIN. I think: how do you do that? Why? Since when?"
+		black
+		SONIA appears at @13,12
+		light
+		SONIA "There you two are! I have finished it! My BOOK! TWO HEROES, TWO WOLVES! Hot off the press, smell it!"
+		black
+		SORDWARD appears at @13,13
+		SHIELBERT appears at @15,13
+		light
+		SORDWARD "We HAVE smelt it, young lady. It smells of LIES."
+		SHIELBERT "We are SORDWARD and SHIELBERT. Of the ROYAL line. Look at our hair and then say again that there were no kings in it."
+		SONIA "It says there WERE kings in it! It only says they were scruffy and had dogs!"
+		SORDWARD "SCRUFFY!"
+		battle SORDWARD#scorbunny (GOLISOPOD, DOUBLADE, BISHARP, SIRFETCHD)
+			beaten "Brother! It is BATTLING us! Do something noble!"
+		battle SHIELBERT#scorbunny (KLINKLANG, FALINKS, BRONZONG, SIRFETCHD)
+			beaten "I did do something noble. It did not help."
+		SHIELBERT "But while they were looking at your hair, brother, I had a look at the altar."
+		HOP "The sword! The shield! Give those BACK!"
+		SORDWARD "Give back? They are INHERITED! GALAR shall see what became of its wolves. We shall feed it the proof, stadium by stadium!"
+		black
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		light
+		HOP "They run like SCORBUNNY! In those SHOES!"
+		SONIA "Stadium by stadium... HOP, my telephone. MILO says that something is growing in TURFFIELD that is not a pumpkin."
+		HOP "TURFFIELD, {player}! I shall run ahead. I am good at that at least."
+		set relics home
+		set heirs lost
+		black
+		HOP vanishes
+		SONIA vanishes
+		light
+	scene The relics come home sobble   once, talk to HOP#home, if galar champion and not relics home and sobble chosen
+		you walk to @14,11
+		HOP "{player}. CHAMPION {player}! I have practised it in front of the mirror, and it still sounds odd. Good odd."
+		HOP "We said we would bring them back. I have kept my word, and I have kept them dry."
+		black
+		"You lay the sword on the altar. HOP lays the shield beside it. A little wind goes over the pond."
+		light
+		HOP "There. ...And now I would like a battle. Not for a cup, not for a badge. Just to know."
+		battle HOP#home-sobble (SNORLAX, PINCURCHIN, CRAMORANT, CORVIKNIGHT, DUBWOOL, CINDERACE)
+			beaten "So that is how it is. You are better than I am. And do you know what? It does not hurt any more."
+		HOP "I always wanted to be what LEE is. But when I look at my team I do not think WIN. I think: how do you do that? Why? Since when?"
+		black
+		SONIA appears at @13,12
+		light
+		SONIA "There you two are! I have finished it! My BOOK! TWO HEROES, TWO WOLVES! Hot off the press, smell it!"
+		black
+		SORDWARD appears at @13,13
+		SHIELBERT appears at @15,13
+		light
+		SORDWARD "We HAVE smelt it, young lady. It smells of LIES."
+		SHIELBERT "We are SORDWARD and SHIELBERT. Of the ROYAL line. Look at our hair and then say again that there were no kings in it."
+		SONIA "It says there WERE kings in it! It only says they were scruffy and had dogs!"
+		SORDWARD "SCRUFFY!"
+		battle SORDWARD#sobble (GOLISOPOD, DOUBLADE, BISHARP, SIRFETCHD)
+			beaten "Brother! It is BATTLING us! Do something noble!"
+		battle SHIELBERT#sobble (KLINKLANG, FALINKS, BRONZONG, SIRFETCHD)
+			beaten "I did do something noble. It did not help."
+		SHIELBERT "But while they were looking at your hair, brother, I had a look at the altar."
+		HOP "The sword! The shield! Give those BACK!"
+		SORDWARD "Give back? They are INHERITED! GALAR shall see what became of its wolves. We shall feed it the proof, stadium by stadium!"
+		black
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		light
+		HOP "They run like SCORBUNNY! In those SHOES!"
+		SONIA "Stadium by stadium... HOP, my telephone. MILO says that something is growing in TURFFIELD that is not a pumpkin."
+		HOP "TURFFIELD, {player}! I shall run ahead. I am good at that at least."
+		set relics home
+		set heirs lost
+		black
+		HOP vanishes
+		SONIA vanishes
+		light
+
+	# ---- the other wolf
+	person HOP hop#wolf @14,10, faces up, here if relics home and roof calm and not armor pass
+		"Shh. It is right here."
+	person ZAMAZENTA ZAMAZENTA#calm @wolf-1, faces right, here if relics home and roof calm and not armor pass
+		"The wolf looks at HOP. Not at you. For once, not at you."
+	scene The other wolf grookey   once, talk to HOP#wolf, if relics home and roof calm and not armor pass and grookey chosen
+		HOP "It was raging when it came in here. I did not do anything. I just sat down. I had nothing in my hands."
+		HOP "And after an hour it sat down as well. An HOUR, {player}! I have never kept still for so long!"
+		ZAMAZENTA walks to @12,9
+		cry ZAMAZENTA
+		HOP "It wants to come with me. With ME. I asked it twice, in case it meant you."
+		HOP "One battle. Our best one. After that I have something to tell you."
+		battle HOP#wolf-grookey (SNORLAX, PINCURCHIN, CORVIKNIGHT, DUBWOOL, INTELEON, ZAMAZENTA)
+			beaten "That was it. That was the best I have in me. And it was GOOD, was it not?"
+		HOP "It WAS good. So. Now I will say it. I do not want to be CHAMPION. I want to be a PROFESSOR."
+		SONIA enters from south to @16,11
+		SONIA "HA! I KNEW it! Forty questions before breakfast! I need an assistant anyway. The last one was a spy."
+		SORDWARD enters from south to @12,11
+		SHIELBERT enters from south to @13,11
+		SORDWARD "We have come to... Brother, you say it."
+		SHIELBERT "We have come to say sorry. The wolf bit through our family tree. We have read it properly now, for the first time."
+		SORDWARD "Our ancestor was the kings' HAIRDRESSER."
+		HOP "But that is BRILLIANT! Somebody has to have been!"
+		SONIA "And this came for the new CHAMPION. From an island. It smells of sea and of curry. An ARMOR PASS."
+		SONIA "It is for the small platform in WEDGEHURST. The one with the SLOWPOKE in it. LEON was there as a boy. He says it is where he learnt to lose."
+		set armor pass
+		black
+		HOP vanishes
+		SONIA vanishes
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		ZAMAZENTA vanishes
+		light
+	scene The other wolf scorbunny   once, talk to HOP#wolf, if relics home and roof calm and not armor pass and scorbunny chosen
+		HOP "It was raging when it came in here. I did not do anything. I just sat down. I had nothing in my hands."
+		HOP "And after an hour it sat down as well. An HOUR, {player}! I have never kept still for so long!"
+		ZAMAZENTA walks to @12,9
+		cry ZAMAZENTA
+		HOP "It wants to come with me. With ME. I asked it twice, in case it meant you."
+		HOP "One battle. Our best one. After that I have something to tell you."
+		battle HOP#wolf-scorbunny (SNORLAX, PINCURCHIN, CORVIKNIGHT, DUBWOOL, RILLABOOM, ZAMAZENTA)
+			beaten "That was it. That was the best I have in me. And it was GOOD, was it not?"
+		HOP "It WAS good. So. Now I will say it. I do not want to be CHAMPION. I want to be a PROFESSOR."
+		SONIA enters from south to @16,11
+		SONIA "HA! I KNEW it! Forty questions before breakfast! I need an assistant anyway. The last one was a spy."
+		SORDWARD enters from south to @12,11
+		SHIELBERT enters from south to @13,11
+		SORDWARD "We have come to... Brother, you say it."
+		SHIELBERT "We have come to say sorry. The wolf bit through our family tree. We have read it properly now, for the first time."
+		SORDWARD "Our ancestor was the kings' HAIRDRESSER."
+		HOP "But that is BRILLIANT! Somebody has to have been!"
+		SONIA "And this came for the new CHAMPION. From an island. It smells of sea and of curry. An ARMOR PASS."
+		SONIA "It is for the small platform in WEDGEHURST. The one with the SLOWPOKE in it. LEON was there as a boy. He says it is where he learnt to lose."
+		set armor pass
+		black
+		HOP vanishes
+		SONIA vanishes
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		ZAMAZENTA vanishes
+		light
+	scene The other wolf sobble   once, talk to HOP#wolf, if relics home and roof calm and not armor pass and sobble chosen
+		HOP "It was raging when it came in here. I did not do anything. I just sat down. I had nothing in my hands."
+		HOP "And after an hour it sat down as well. An HOUR, {player}! I have never kept still for so long!"
+		ZAMAZENTA walks to @12,9
+		cry ZAMAZENTA
+		HOP "It wants to come with me. With ME. I asked it twice, in case it meant you."
+		HOP "One battle. Our best one. After that I have something to tell you."
+		battle HOP#wolf-sobble (SNORLAX, PINCURCHIN, CORVIKNIGHT, DUBWOOL, CINDERACE, ZAMAZENTA)
+			beaten "That was it. That was the best I have in me. And it was GOOD, was it not?"
+		HOP "It WAS good. So. Now I will say it. I do not want to be CHAMPION. I want to be a PROFESSOR."
+		SONIA enters from south to @16,11
+		SONIA "HA! I KNEW it! Forty questions before breakfast! I need an assistant anyway. The last one was a spy."
+		SORDWARD enters from south to @12,11
+		SHIELBERT enters from south to @13,11
+		SORDWARD "We have come to... Brother, you say it."
+		SHIELBERT "We have come to say sorry. The wolf bit through our family tree. We have read it properly now, for the first time."
+		SORDWARD "Our ancestor was the kings' HAIRDRESSER."
+		HOP "But that is BRILLIANT! Somebody has to have been!"
+		SONIA "And this came for the new CHAMPION. From an island. It smells of sea and of curry. An ARMOR PASS."
+		SONIA "It is for the small platform in WEDGEHURST. The one with the SLOWPOKE in it. LEON was there as a boy. He says it is where he learnt to lose."
+		set armor pass
+		black
+		HOP vanishes
+		SONIA vanishes
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		ZAMAZENTA vanishes
+		light
+	person old_man_2#later @22,9, faces left, from armor pass
+		"One hears two wolves here in the evenings. One near, one far off. They are talking, I believe. It is not about us."

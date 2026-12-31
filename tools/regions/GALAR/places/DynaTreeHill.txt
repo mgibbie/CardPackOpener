@@ -1,0 +1,40 @@
+# One red tree on a round hill, and three birds that cannot stand one another.
+place Dyna Tree Hill   kind route, ground LAYOUT_GALAR_DYNA_TREE_HILL, section DYNA TREE HILL
+	west -> Ballimere Lake, offset -18
+	north -> Ballimere Lake North, offset 0
+	south -> Ballimere Lake South, offset 0
+	east -> Ballimere Lake East, offset -18
+
+	person ICEBIRD ARTICUNO_GALAR#tree @bird-articuno, faces right, here if giant asleep and not tree fight
+		"Violet, with a mask. It is floating and will not touch the ground. The ground is beneath it."
+	person RUNBIRD ZAPDOS_GALAR#tree @bird-zapdos, faces left, here if giant asleep and not tree fight
+		"Orange, on long legs. It is kicking a root. The root is losing."
+	person DARKBIRD MOLTRES_GALAR#tree @15,20, faces up, here if giant asleep and not tree fight
+		"Black, with a fire that makes nothing bright. It is looking at the fruit as if the fruit owed it something."
+	scene Three birds and one tree   once, talk to DARKBIRD#tree, if giant asleep and not tree fight
+		cry ARTICUNO_GALAR
+		cry ZAPDOS_GALAR
+		cry MOLTRES_GALAR
+		"They shriek at one another, all three at once. It is about the topmost berry. It has been about the topmost berry for a hundred years."
+		shake
+		"The tree has had enough. It shakes itself. The berry falls, rolls, and comes to rest at YOUR feet."
+		"Three heads turn round to you. That was a bad moment to be standing there."
+		black
+		ICEBIRD vanishes
+		RUNBIRD vanishes
+		DARKBIRD vanishes
+		light
+		"One glides off north into the snow. One runs over the water, over the sea, away to the WILD AREA. One rises and flies off to the ISLE OF ARMOR."
+		give Sitrus Berry
+		set tree fight
+	person hiker#tree @8,17, faces right
+		before tree fight: "They come together once a year and QUARREL. I bring a folding chair."
+		then: "Shortest quarrel in years. I had not even got the CHAIR open."
+	person GREEDENT GREEDENT#tree @23,16, faces left, from tree fight
+		daily: "You shake the branch. Berries come down, and then a GREEDENT comes down. It looks at the berries. It looks at you. It slides three of them over." ; give Sitrus Berry 2 ; give Lum Berry
+		then: "It is lying under the tree with its belly up. Nothing more will come down today."
+	item TM Brave Bird @item-tr66
+	hidden Leppa Berry#apricorn @hidden-apricorns
+	use den(@den-1, dynatreehill-1, GREEDENT, GREEDENT)
+	use den(@den-2, dynatreehill-2, TROPIUS, TROPIUS)
+	wild grass: BERRYUM 5, CARDIWING 5, GREEDENT 1

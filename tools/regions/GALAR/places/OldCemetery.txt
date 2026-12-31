@@ -1,0 +1,64 @@
+# Leaning stones in dark grass, a plot of poor soil, and mist that listens.
+place Old Cemetery   kind route, ground LAYOUT_GALAR_OLD_CEMETERY, section OLD CEMETERY
+	north -> Giant's Bed East, offset -26
+
+	person old_woman#flowers @20,14, faces left
+		"I bring them flowers. I do not know anybody here by name. The names have worn off. So I say: good day, YOU."
+	person hiker#gate @11,3, faces down
+		before horse fled: "There is a plot of earth back there where nothing grows. Or: not YET."
+		then: "I heard it! A gallop, right through the stones! And not ONE has fallen over!"
+	person OLEANA oleana#grave @oleana, faces up, here if galar champion
+		"...You. Please do not be alarmed. I am only visiting." "My grandmother came from here. I used to say I came from ROSE TOWER. It sounded better. It was not TRUE."
+	person PLOT little_boy#plot @28,31, faces right
+		before king remembered: "I have dug here. There was only earth."
+		before seeds given: "Grandpa in the village has got the old SEEDS. He keeps them in a sock."
+		before ice carrot or shade carrot: "A black carrot comes up here, grandpa says. Shall we? It is a bit CREEPY. I like it."
+		before horse fled: "One is enough, grandpa says. THE HORSE KNOWS ALREADY."
+		then: "The earth is warm now. In the middle. As if somebody had been lying there."
+	scene The black carrot   once, talk to PLOT#plot, if seeds given and not ice carrot and not shade carrot
+		ask "Seven seeds, black as pepper. Plant them here, by the graves? Then the BLACK horse will come, and only that one."
+			yes: "You press the seeds into the cold earth. Mist creeps over the plot." ; black ; light ; "And there is the tuft. Black, with a violet root that shines." ; set shade carrot
+			no: "Then in the snow, up on SNOWSLIDE SLOPE. There it comes up white." ; end for now
+		"Far off, somebody whinnies. The boy takes hold of your sleeve."
+		PLOT "It is going to the VILLAGE!"
+	person HORSE SPECTRIER#home @30,28, faces down, here if king rides and not shade horse
+		"SPECTRIER is standing among the stones. It is grazing where nothing grows. It lifts one eye out of its mane."
+	scene The night has hooves   once, talk to HORSE#home, if king rides and not shade horse
+		cry SPECTRIER
+		battle wild SPECTRIER, boss
+			gone: "It walks once round you, in a ring. Then it lays its head on your shoulder. It weighs nothing." ; give pokemon SPECTRIER ; set shade horse
+			caught: "The BALL turns cold, and somewhere underneath the ground something is galloping, gladly." ; set shade horse
+			ran: "It looks after you and goes on grazing." ; end for now
+		black
+		HORSE vanishes
+		light
+	item TM Shadow Ball @item-tr33
+	standing POLTEAGEIST#strong-polteageist @strong-polteageist
+		"A teapot on a gravestone. Steam is rising out of it. Nobody has lit a fire."
+		fight
+	standing DRAGAPULT#strong-dragapult @strong-dragapult
+		"It has loaded two DREEPY. They are looking forward to it."
+		fight
+	standing TREVENANT#strong-trevenant @strong-trevenant
+		"The only tree here with leaves. The leaves are pointing at you."
+		fight
+	standing FROSLASS#strong-froslass @strong-froslass
+		"She bows, as to somebody who has been expected."
+		fight
+	standing MIMIKYU#strong-mimikyu @strong-mimikyu
+		"It is standing between the stones and practising being a PIKACHU."
+		fight
+	standing RAPIDASH_GALAR#at-23-14 @23,14
+		"It is far too brightly coloured for this place. It does not let that bother it."
+		fight
+	use den(@den-1, oldcemetery-1, GENGAR, GENGAR)
+	use den(@den-2, oldcemetery-2, DUSKNOIR, DUSKNOIR)
+	use den(@den-3, oldcemetery-3, COFAGRIGUS, COFAGRIGUS)
+	use den(@den-4, oldcemetery-4, CHANDELURE, CHANDELURE)
+	use den(@den-5, oldcemetery-5, SPIRITOMB, SPIRITOMB)
+	item Soothe Bell @16,11
+	item Poke Doll @17,28
+	hidden Net Ball @35,30
+	hidden Energy Root @35,18
+	hidden Tiny Mushroom @4,8
+	wild grass: NIDORAN_F 20, NIDORAN_M 20, SINISTEA 19, MIME_JR 8, KARRABLAST 8, DRAKLOAK 5, SPOOKAYE 5, ABYSSOUL 5, BROKENSTEIN 5, PHANTUMP 2, DEWPIDER 2, ARAQUANID 2, CRYOGONAL 2, VANILLISH 2, LAMPENT 2, VANILLITE 1, MAGBY 1, HATENNA 1, ELEKID 1

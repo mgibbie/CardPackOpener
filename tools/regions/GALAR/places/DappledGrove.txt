@@ -1,0 +1,53 @@
+# A dark wood with light in spots. Everything here drops something on your head.
+place Dappled Grove   kind route, ground LAYOUT_GALAR_DAPPLED_GROVE, section DAPPLED GROVE
+	east -> Rolling Fields, offset 54
+	east-2 -> West Lake Axewell, offset 0
+	north -> Watchtower Ruins, offset 30
+
+	person HOLLY staff-f#watt @25,46, faces down
+		once: "The wood is quiet, but it throws things. Nuts mostly. Take an umbrella. We have no umbrellas. Take this." ; give Repel 3
+		then:
+			"Balls? Berries? A hat? I have only the first two."
+			sells Poke Ball, Great Ball, Nest Ball, Potion, Super Potion, Antidote, Paralyze Heal
+	person man#wish @15,34, faces down
+		once: "I found this under the tree. It hums. It hums at NIGHT. My tent is over there. Please take it with you." ; give Star Piece
+		then: "I slept! Eleven hours! Nothing hummed!"
+	standing ORBEETLE#guardian-orbeetle @guardian-orbeetle
+		"It hangs between the trunks and does not move its legs. It moves the leaves instead."
+		fight, boss
+	standing LUDICOLO#strong-ludicolo @strong-ludicolo
+		"It dances. It is not a friendly dance. It is only a very GOOD one."
+		fight
+	standing SHIFTRY#strong-shiftry @strong-shiftry
+		"The wind here comes out of its hands."
+		fight
+	standing VILEPLUME#strong-vileplume @strong-vileplume
+		"The biggest flower in the wood. Under it there is snoring."
+		fight
+	standing BEWEAR#strong-bewear @strong-bewear
+		"It waves. Do NOT wave back."
+		fight
+	standing SEISMITOAD#at-25-73 @25,73
+		"The bumps on its back are humming, and your knees hum along."
+		fight
+	standing VANILLISH#strong-vanillish @strong-vanillish
+		"In all that green, something white. It has a cone and an opinion."
+		fight
+	standing PANGORO#strong-pangoro @strong-pangoro
+		"It has come from the hills to be alone. And now this."
+		fight
+	standing CLAYDOL#strong-claydol @strong-claydol
+		"Eyes all round. There is no sneaking up."
+		fight
+	use den(@den-1, dappledgrove-1, VILEPLUME, VILEPLUME)
+	use den(@den-2, dappledgrove-2, LOMBRE, LOMBRE)
+	use den(@den-3, dappledgrove-3, ESCAVALIER, ESCAVALIER)
+	use den(@den-4, dappledgrove-4, TREVENANT, TREVENANT)
+	use den(@den-5, dappledgrove-5, DOTTLER, DOTTLER)
+	use den(@den-6, dappledgrove-6, SHIINOTIC, SHIINOTIC)
+	use den(@den-7, dappledgrove-7, FLAPPLE, FLAPPLE)
+	berry Cheri @22,50
+	berry Pecha @28,42
+	berry Lum @39,17
+	berry Cheri @35,4
+	wild grass: BUNNELBY 10, TYMPOLE 9, BALTOY 9, ODDISH 9, DELIBIRD 7, VANILLITE 5, HOOTHOOT 5, CUBBLFLY 5, EMBIRCH 5, PURRLOIN 4, GRUBBIN 4, SEEDOT 4, LOTAD 4, RALTS 4, BUDEW 3, SNORUNT 3, STUFFUL 2, JOLTIK 2, SNOVER 2, GROOKEY 2, STUNKY 2

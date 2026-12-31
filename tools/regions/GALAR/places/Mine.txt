@@ -1,0 +1,67 @@
+# A warm brown working mine. At its far mouth stands the first rival who does not wish you well.
+place Mine   kind cave, ground LAYOUT_GALAR_MINE, section GALAR MINE
+	door @south-mouth -> Route 3@mine-mouth
+	door @ledge -> Route 3@ledge
+	door @north-mouth -> Route 4@mine-mouth
+
+	trainer KEITH worker @49,22, faces left, sees 4
+		ROGGENROLA, TIMBURR
+		meet "Helmet! ...No helmet? Then a battle!"
+		beaten "All right. You have a hard enough head."
+		talk "The cart goes round by itself. We only keep it company."
+	trainer GEORGIA worker#georgia @25,15, faces left, sees 3
+		TIMBURR, TIMBURR, TIMBURR
+		meet "Three brothers! They only work together! They only BATTLE together!"
+		beaten "Three at once. That has not happened to them since the scaffolding."
+		talk "They are called BEAM, PLANK and KEVIN."
+	trainer SANDRA worker#sandra @12,21, faces down, sees 4
+		DIGLETT, DRILBUR
+		meet "Careful! One of mine is under you!"
+		beaten "It was not under you. It was under ME."
+		talk "The boy up there at the exit has been shining his shoes for an hour. In a MINE."
+	trainer RUSSEL worker#russel @40,8, faces left, sees 4
+		ROLYCOLY, CARKOL
+		meet "These boots here are mine! ...They are not mine. But I am GUARDING them!"
+		beaten "Then take them. They pinch, anyway."
+		talk "I have been guarding things all my life. Most of them were empty."
+	item TM Scary Face @item-tm26-scary-face
+	item Heavy Duty Boots @item-heavy-duty-boots
+	standing CARKOL#strong @strong-carkol
+		"It glows. The rails under it are already soft."
+		fight
+
+	person BEDE bede#mouth @bede, faces down, here if not stars given
+		"This way is occupied. By me."
+	person LEONARD worker#mouth @11,11, faces right
+		before stars given: "The young gentleman up there is chipping stars out of our wall. For the CHAIRMAN, he says. With a NAIL FILE."
+		then: "He has gone, and he took a pink stone with him. That was not even a star. That was my sandwich tin."
+	shut @choke-bede, back down, until stars given by BEDE "I am not finished with you yet."
+	scene Bede and the stars   once, talk to BEDE#mouth, if not stars given
+		BEDE "Ah. The wild card. I had hoped I would not have to speak to you until WYNDON."
+		BEDE "I am collecting WISHING STARS. For CHAIRMAN ROSE. He needs them, and he asked ME."
+		BEDE "He found me when I was nothing. A home full of children and no name on the door. He said: that one there."
+		BEDE "And therefore I shall be CHAMPION. It has already been decided. You are only on the way."
+		battle BEDE#mouth (SOLOSIS, GOTHITA, HATENNA)
+			beaten "...I was not concentrating. I had stars in my hands."
+		BEDE "That counts for nothing. A battle in a cellar, before three men with shovels. Nobody SAW it."
+		BEDE "In front of an audience that will not happen to me. Good day."
+		set stars given
+		black
+		BEDE vanishes
+		light
+
+	person OLEANA oleana#shovel @oleana-later, faces left, from galar champion
+		before roof calm: "Two hundred hours of work for the public good. That is what the judge said. I have asked for four hundred." "One does not think of him so much when one is shovelling."
+		then: "The men call me BOSS. I did not ask them to. ...I did not ask them to stop, either." "Mr ROSE writes to me. About kettles, and about the light. He is allowed one letter a week."
+	item Revive @41,29
+	item Great Ball @47,10
+	item Great Ball#at-48-9 @48,9
+	item Great Ball#at-49-11 @49,11
+	item Super Potion @20,39
+	item Super Potion#at-31-27 @31,27
+	hidden Stardust @5,21
+	hidden Revive#at-43-6 @43,6
+	hidden Ether @36,5
+	hidden Star Piece @27,38
+	hidden Stardust#at-11-13 @11,13
+	wild floor: ROLYCOLY 35, TIMBURR 15, WOOBAT 15, ROGGENROLA 15, DIGLETT 10, DRILBUR 10, REBBLE 5, TACTITE 5, CARKOL 1

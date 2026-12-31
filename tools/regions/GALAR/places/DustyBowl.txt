@@ -1,0 +1,70 @@
+# A bowl full of sand, and an arch that belongs to nothing any more.
+place Dusty Bowl   kind route, ground LAYOUT_GALAR_DUSTY_BOWL, section DUSTY BOWL
+	south -> Stony Wilderness, offset -20
+	west -> Giant's Cap, offset 0
+	east -> Giant's Mirror, offset 0
+	north -> Hammerlocke Hills, offset -46
+
+	person scientist#arch @16,25, faces right
+		"This arch is the only piece left of a very large house. Or the only piece of a very large DOOR. We have been arguing since spring."
+	person YAMASK YAMASK_GALAR#arch @yamask, faces down
+		"It drags a piece of slab along behind it. It fits the arch. It fits it exactly."
+	person camper#bowl @30,44, faces up
+		"My tent is under the sand. My brother is in my tent. He says it is nice and cool."
+	item TM Cross Poison @item-tm73
+	item Hard Stone @31,28
+	item Razor Claw @item-razor-claw
+	person STONES breakable_rock#bird @item-fossilized-bird, faces down, until bird piece
+		"In the sand lies half a skeleton: a beak, and two short wings. The other half is missing. You take it along, wrapped in your spare shirt." ; set bird piece
+	person STONES breakable_rock#fish @item-fossilized-fish, faces down, until fish piece
+		"A head like a fish, as long as your arm, turned to stone. Only the head. You take it along." ; set fish piece
+	person STONES breakable_rock#drake @item-fossilized-drake, faces down, until drake piece
+		"Half a dragon: a tail and two strong legs. It has nothing further forward. You take it along." ; set drake piece
+	person STONES breakable_rock#dino @item-fossilized-dino, faces down, until dino piece
+		"A round belly and two flippers, cold to the touch even in the sun. You take it along." ; set dino piece
+	standing SANDACONDA#guardian-sandaconda @guardian-sandaconda
+		"The sand moves in a ring, and in the middle of it lies the ring's owner."
+		fight, boss
+	standing SHUCKLE#strong-shuckle @strong-shuckle
+		"It has drawn in all of itself but its patience."
+		fight
+	standing GOLURK#strong-golurk @strong-golurk
+		"The sand has got into its joints. It creaks when it is angry. It is creaking."
+		fight
+	standing TYRANITAR#strong-tyranitar @strong-tyranitar
+		"The storm is not in the bowl. The storm is IT."
+		fight
+	standing GIGALITH#strong-gigalith @strong-gigalith
+		"The sun sinks into it by day. In the evening you do not want to stand in front of it."
+		fight
+	standing SUDOWOODO#strong-sudowoodo @strong-sudowoodo
+		"It is the only green tree in the whole bowl. It is a little bit too proud of that."
+		fight
+	standing FLYGON#strong-flygon @strong-flygon
+		"A song in the sand, high and clear. That is no singer. That is wings."
+		fight
+	use den(@den-1, dustybowl-1, SANDACONDA, SANDACONDA)
+	use den(@den-2, dustybowl-2, HIPPOWDON, HIPPOWDON)
+	use den(@den-3, dustybowl-3, FLYGON, FLYGON)
+	use den(@den-4, dustybowl-4, RUNERIGUS, RUNERIGUS)
+	use den(@den-5, dustybowl-5, EXCADRILL, EXCADRILL)
+	use den(@den-6, dustybowl-6, COFAGRIGUS, COFAGRIGUS)
+	use den(@den-7, dustybowl-7, TYRANITAR, TYRANITAR)
+	use den(@den-8, dustybowl-8, DARMANITAN, DARMANITAN)
+	use den(@den-9, dustybowl-9, GOLETT, GOLETT)
+	use den(@den-10, dustybowl-10, CLAYDOL, CLAYDOL)
+	use den(@den-11, dustybowl-11, SILICOBRA, SILICOBRA)
+	use den(@den-12, dustybowl-12, KROOKODILE, KROOKODILE)
+	use den(@den-13, dustybowl-13, HEATMOR, HEATMOR)
+	use den(@den-14, dustybowl-14, TORKOAL, TORKOAL)
+	use den(@den-15, dustybowl-15, MUDSDALE, MUDSDALE)
+	use den(@den-16, dustybowl-16, DUGTRIO, DUGTRIO)
+	item Moon Stone @37,14
+	item Sun Stone @12,21
+	hidden Stardust @18,19
+	hidden Stardust#at-32-23 @32,23
+	hidden Tiny Mushroom @5,20
+	hidden Big Mushroom @30,37
+	wild grass: ELDEGOSS 8, NICKIT 8, HIPPOPOTAS 6, HATTREM 6, ELECTRIKE 6, DORSOIL 5, JUSTYKE 5, REVENANKH 5, CUBCHOO 4, RHYDON 3, WOBBUFFET 3, PALPITOAD 3, SNOVER 3, BRONZONG 3, DRILBUR 2, MEOWSTIC 2, PILOSWINE 2, SKUNTANK 2, KOFFING 2, PELIPPER 2, DREDNAW 2, DRACOZOLT 2, RUNERIGUS 2
+	wild water: SHELLOS 50, FRILLISH 31, VANILLITE 16, INKAY 3
+	wild rods: BARRASKEWDA 50, LANTURN 35, QWILFISH 10, GYARADOS 5

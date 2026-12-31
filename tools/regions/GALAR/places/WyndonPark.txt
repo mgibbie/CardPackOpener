@@ -1,0 +1,77 @@
+# Lawns, a hedge maze and a small court. Somewhere in the maze there is a bench, and on it sits somebody's wife.
+place Wyndon Park   kind city, ground LAYOUT_GALAR_WYNDON_PARK, section WYNDON
+	west -> Wyndon, offset 0
+	north -> Wyndon Stadium Hill, offset 2
+
+	sign @sign-park "WYNDON PARK. OPEN UNTIL IT IS SHUT."
+	sign @sign-hill "NORTH: THE STADIUM."
+	sign @sign-maze "THE MAZE. ENTER AT YOUR OWN LEISURE."
+	sign @sign-court "BATTLE COURT. NO GIANTS ON THE FLOWER BEDS."
+	sign @sign-wheel "THE BIG WHEEL. ONE ROUND, FORTY MINUTES, NO LOO."
+	sign @sign-river "THE RIVER. IT IS COLDER THAN IT LOOKS."
+	person ERIC sinnoh_gentleman#two @eric-two, faces down, here if eric once and not eric twice
+		"I am a statue."
+	person PIERS piers#park @18,24, faces right, here if eric once and not eric twice
+		"Don't look round. He's behind you, he thinks he's a statue. TEAM YELL are doin' the second verse. Go on. I'll hold the note."
+	scene The second hiding place   once, talk to ERIC#two, if eric once and not eric twice
+		ERIC "Statues do not SPEAK! ...Oh, bother."
+		ERIC "Why does that singing come from EVERYWHERE? I cannot THINK! I must not THINK! That is what Miss OLEANA said!"
+		battle ERIC#two (MAWILE, EXCADRILL)
+			beaten "Three hiding places I had written down! THREE! This was the SECOND!"
+		set eric twice
+		"Beyond the hedges the singing stops. PIERS calls across: He's off! Over the bridge by the shops, to the hotel! He's just told us he's got one more. What a professional."
+		black
+		ERIC vanishes
+		PIERS vanishes
+		light
+	person MUSTAFF old_man_2#tutor @first-partner-tutor, faces left
+		"You had a partner before you had a map. That is the oldest strength there is. If yours is grown up, I shall show it the great move."
+		teaches Frenzy Plant for money 5000
+	person MUSTAFFA old_woman#tutor @12,5, faces down
+		"I do the fiery one. My husband says it is too loud for the park. I say the park is too quiet."
+		teaches Blast Burn for money 5000
+	person boy#tutor @7,12, faces up
+		"And I do the wet one! Stand back! No, FURTHER!"
+		teaches Hydro Cannon for money 5000
+	person lass#maze @22,28, faces down
+		"In: easy. Out: my aunt is still in there."
+	person schoolboy#maze @12,34, faces up
+		"If you always keep your hand on the left hedge you get out! My hand is full of THORNS!"
+	person little_boy#maze @6,37, faces right
+		"I live here now."
+	person old_woman#maze @30,42, faces up
+		"The ducks here are actually PSYDUCK. They pretend, so that they get bread."
+	person gentleman#lawn @30,14, faces down
+		"I read my newspaper here. It says: SUN. It is raining on the word SUN."
+	person little_boy#lawn @32,18, faces up
+		"My kite is stuck in the big wheel. In forty minutes it will be back."
+	person woman_2#lawn @37,20, faces down
+		before sky red: "From this bank you can see the TOWER in the water. Upside down it looks friendlier."
+		then: "From this bank you can see the TOWER in the water. Now it looks friendly both ways up."
+	person man#court @20,12, faces up
+		"The stadium is up there. I always go as far as here and listen. If they shout HOORAY I shout too."
+	person lass#lawn2 @10,21, faces right
+		"We are playing: LEON gets lost. I am LEON. I have been hiding for an hour and nobody is LOOKING for me."
+	person old_woman#river @37,5, faces up
+		"My husband proposed to me here. He fell in. I said yes, out of pity. Fifty years of pity."
+	person lass#river @29,33, faces down
+		"I paint the river. It does not hold still, but it does it REGULARLY."
+	person boy#river @38,32, faces right
+		"One can fish here. One catches umbrellas."
+	person woman_1#wheel @24,22, faces left
+		"When the wheel stands still they say: LEON has got in again and cannot find the door."
+	person blackbelt#lawn @7,21, faces right
+		"One hundred press-ups! Ninety-nine... The ducks count with me. They cannot count."
+	person man#river @34,38, faces right
+		"I used to swim across every morning. Then I noticed that there is a bridge."
+	person lass#picnic @31,29, faces left
+		"There is a cloth, there is cake, there is a SNORLAX. There WAS cake."
+	person little_boy#river @36,36, faces down
+		"I have thrown in a coin and made a wish! I have wished for my COIN back!"
+	person schoolboy#north @19,5, faces up
+		"I am doing a survey! Who wins the CUP? A: LEON. B: LEON. C: somebody else. C has ONE vote. That was ME."
+	person lass#west @6,14, faces up
+		"On this court OPAL once beat eleven men in one afternoon. In a HAT."
+	item Miracle Seed @item-grassy-seed
+	hidden Big Mushroom @hidden-balm-mushroom
+	hidden Rare Candy @4,41

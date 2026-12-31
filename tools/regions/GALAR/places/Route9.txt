@@ -1,0 +1,62 @@
+# A blue evening road through the snow down to the bay, and a man who wants to ride a bicycle on the sea.
+place Route 9   kind route, ground LAYOUT_GALAR_ROUTE9, section ROUTE 9
+	north -> Circhester, offset -32
+	south -> Route 9 Shore, offset -6
+	south-2 -> Circhester Bay, offset 20
+
+	sign @route-sign "ROUTE 9. SOUTH: THE BAY. HERE THE ROAD ENDS AND THE WATER BEGINS."
+	person LOUD yell-m#float @37,22, faces left, until bike floats
+		"Hand over those FLOATS! MARNIE needs them! She does not KNOW that she needs them!"
+	person SHRILL yell-f#float @37,23, faces up, until bike floats
+		"We thought it was a giant rubber duck! We WANT the giant rubber duck!"
+	person PEDAR old_man_2#floats @bike-man, faces right
+		before bike floats: "Not AGAIN! You again! The ones with the hair again! Is this going to be a HABIT?"
+		then: "On land it rolls, on water it glides. I am working on AIR. My wife has forbidden me to work on air."
+	scene The floats   once, talk to PEDAR, if not bike floats
+		PEDAR "This is my LIFE'S WORK! Two FLOATS! You strap them on and ride over the WATER! And these two want them for a DUCK!"
+		LOUD "It would've been such a lovely duck!"
+		SHRILL "Quiet! There's that one with the bike! MARNIE's friend! ...Rival! ...We have to BATTLE!"
+		battle LOUD#float (LINOONE_GALAR, PANGORO)
+			beaten "There goes the duck!"
+		battle SHRILL#float (THIEVUL, SCRAFTY)
+			beaten "Let's go HOME! ...And don't you ask where that IS!"
+		black
+		LOUD vanishes
+		SHRILL vanishes
+		light
+		PEDAR "Twice now! You have saved me TWICE! Bring your bike here. Hold on to this. Not to THAT."
+		black
+		sound levelup
+		"He hammers, he pumps, he sings something about the sea."
+		light
+		PEDAR "FINISHED! Now it floats! Ride straight into the water from the shore! It looks wrong! It IS right!"
+		PEDAR "Every water in GALAR is yours. The bay, the lakes, the island with the tree in the south. Only not my bathtub."
+		set bike floats
+	trainer ZOE beauty @21,12, faces left, sees 4
+		DARUMAKA_GALAR, BELLOSSOM
+		meet "I dance so that I do not freeze solid! DANCE WITH ME! Or battle! Something with MOVEMENT!"
+		beaten "And REST. Oh no. I am getting cold."
+		talk "Left, right, turn, stamp. The DARUMAKA always stamps on my foot."
+	trainer HARRIET angler @33,21, faces up, sees 2
+		BARRASKEWDA, LANTURN
+		meet "Psst! ...Now it is gone. The big one. After four hours. YOU owe me a battle!"
+		beaten "And now that has gone as well."
+		talk "BARRASKEWDA jumped into the boat by itself once. Then through it."
+	person STEPHAN camper#camp @17,23, faces left
+		"My curry has frozen. I am eating it as an ice lolly. It is... it is a new experience."
+	standing GLALIE#strong-glalie @strong-glalie
+		"It hangs there in the air and stares. It stares at a snowman. It is sizing it up."
+		fight
+	item TM Avalanche @item-tm64-avalanche
+	item Rare Candy @19,24
+	item Max Potion @23,5
+	item Never Melt Ice @45,25
+	hidden Full Heal @12,1
+	hidden Full Heal#at-12-2 @12,2
+	hidden Full Heal#at-13-2 @13,2
+	hidden PP Up @43,28
+	hidden Pearl @22,23
+	hidden Pearl#at-14-20 @14,20
+	wild grass: PELIPPER 20, CRAMORANT 20, OCTILLERY 15, KINGLER 12, MAREANIE 10, JELLICENT 10, GASTRODON 8, FROSULO 5, RABBISH 5, PYUKUMUKU 2, PINCURCHIN 2, GLALIE 1
+	wild water: PELIPPER 40, QWILFISH 30, MANTYKE 25, NARPOON 8, JELLICENT 5
+	wild rods: OCTILLERY 60, WISHIWASHI 30, PYUKUMUKU 10

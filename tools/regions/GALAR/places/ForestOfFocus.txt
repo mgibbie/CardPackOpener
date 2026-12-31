@@ -1,0 +1,159 @@
+# A dark wet wood. Somebody small has lost somebody in it.
+place Forest of Focus   kind route, ground LAYOUT_GALAR_FOREST_OF_FOCUS, section FOREST OF FOCUS
+	south -> Soothing Wetlands, offset 0
+	north -> Training Lowlands, offset 0
+	west -> Challenge Beach, offset 8
+
+	person SEN dojo-m#rope @5,25, faces right, until kubfu given
+		"Here it goes out to the beach. After the third trial. I hold the rope, the rope holds me."
+	shut @choke-trial3-forest, back right, until kubfu given by SEN "White rope! Third trial!"
+	person ranger-f#stump @29,34, faces down
+		before petilil home: "Everybody gets lost here once. I have been getting lost here for six years. I am a RANGER."
+		then: "A LILLIGANT was dancing on the north side, with a little one. I stood there and forgot what I had been lost for."
+	person old_woman#mushroom @42,36, faces right
+		"I am looking for mushrooms. The AMOONGUSS are looking for me. We always miss one another by about a yard."
+	# ---- HOP and the lost PETILIL
+	person HOP hop#wood @44,37, faces right, here if urshifu risen and not petilil home
+		"Shh! There! It is CRYING! I have already offered it my jumper!"
+	person PETILIL PETILIL#lost @petilil, faces left, here if urshifu risen and not petilil home
+		"A tiny PETILIL. Its three leaves are hanging down. It looks at every tree and none is the right one."
+	scene The lost PETILIL   once, talk to PETILIL#lost, if urshifu risen and not petilil home
+		cry PETILIL
+		HOP "The POKéDEX says: PETILIL never go far from their LILLIGANT. This one HAS gone far. And it knows the tree we need, I am sure of it!"
+		HOP "We must not carry it. It is afraid of hands. We have to walk. SLOWLY. Me! SLOWLY!"
+		"You walk. After every ten steps you wait. PETILIL takes three small steps, looks up, and takes three more."
+		black
+		"Over the little bridges. Past the great roots. HOP does not say a word for eleven minutes. It nearly kills him."
+		light
+		"On the north side of the water somebody is standing between the ferns, turning round and round and calling."
+		cry LILLIGANT
+		"PETILIL runs. The last bit it does not walk, it RUNS."
+		HOP "...I have got something in my eye. It is moss."
+		"LILLIGANT bows. Then it points with one leaf, back south, at a tree that smells of apples as far as here."
+		set petilil home
+		HOP "The APPLIN tree! COMBEE love that smell! With THAT on us they will let us on to their island! I will fetch my boat! I mean: I will FIND a boat!"
+		black
+		HOP vanishes
+		PETILIL vanishes
+		light
+	person LILLIGANT LILLIGANT#home @lilligant, faces down, from petilil home
+		"She is dancing, very slowly, so that somebody small can keep up."
+	person PETILIL PETILIL#home @33,7, faces right, from petilil home
+		cry PETILIL ; "It remembers you. It gives you a leaf. It is its smallest one."
+	read @applin-tree
+		before urshifu risen: "A thick old tree full of apples. Some of the apples are looking at you."
+		before petilil home: "It smells of apples, very strongly. HOP is waving from the south. Something is crying over there."
+		then: "You shake the branch. Apples rain down, one says APP, and now your jacket smells of APPLIN. It does not wash out."
+	# ---- the one that lives in the vines
+	person ZARUDE ZARUDE#vines @zarude, faces down, here if uniforms back and not zarude met
+		"Two eyes in the vines, high up. They have not blinked yet."
+	scene The one in the vines   once, talk to ZARUDE#vines, if uniforms back and not zarude met
+		"High up in the vines hangs somebody grey and very large. It has got a pink cloth round its neck. It is watching you."
+		cry ZARUDE
+		"It drops down in front of you, and the whole forest goes quiet. It sniffs at you. It sniffs at your hands."
+		battle wild ZARUDE, boss
+			gone: "It gives a snort that may be a laugh, and pulls itself up into the green. A vine is still swinging." "Then it comes down again, and in its hand lies your open BALL. It has looked it over. It gets IN." ; give pokemon ZARUDE ; set zarude met
+			caught: "The BALL closes. Somewhere in the trees something begins to call, and something answers. They are wishing it a good journey." ; set zarude met
+			ran: "It beats its chest twice. It is not going anywhere. It LIVES here." ; end for now
+		black
+		ZARUDE vanishes
+		light
+	item TM Sludge Wave @item-tr78
+	item Shed Shell @item-shed-shell
+	item Poison Barb#sticky @item-sticky-barb
+	item Star Piece#wish @item-wishing-piece
+	item Old Gateau @item-old-gateau
+	use twig(forest, @item-galarica-twig)
+	use hairs(forest, @diglett-1, Leaf Stone)
+	standing EMOLGA#strong-emolga @strong-emolga
+		"It glides from trunk to trunk and drops sparks. It does it for the noise."
+		fight
+	standing CRAMORANT#at-27-20 @27,20
+		"It has got something in its beak. It does not know what either."
+		fight
+	standing PIKACHU#strong-pikachu @strong-pikachu
+		"The rain hisses on its cheeks."
+		fight
+	standing AMOONGUSS#strong-amoonguss @strong-amoonguss
+		"It holds out two POKé BALLS to you. They are its hands."
+		fight
+	standing PASSIMIAN#strong-passimian @strong-passimian
+		"It throws a berry. It wants it back. FAST."
+		fight
+	standing ORANGURU#strong-oranguru @strong-oranguru
+		"It is fanning itself and thinking. You have interrupted a very long thought."
+		fight
+	standing SCOLIPEDE#strong-scolipede @strong-scolipede
+		"Two and a half yards of purple, and all of it in a hurry."
+		fight
+	standing GARDEVOIR#strong-gardevoir @strong-gardevoir
+		"She has bowed to a tree. The tree has bowed back."
+		fight
+	standing WIGGLYTUFF#strong-wigglytuff @strong-wigglytuff
+		"Three listeners are lying round it. Asleep."
+		fight
+	standing ZORUA#strong-zorua @strong-zorua
+		"A berry bush laughs."
+		fight
+	standing AZUMARILL#strong-azumarill @strong-azumarill
+		"It is wringing out its ears."
+		fight
+	standing JIGGLYPUFF#strong-jigglypuff @strong-jigglypuff
+		"It has got a pen in its hand. Take care of your face."
+		fight
+	standing ACCELGOR#strong-accelgor @strong-accelgor
+		"You hear it. You see where it WAS."
+		fight
+	standing GOLDUCK#strong-golduck @strong-golduck
+		"It is swimming upstream, in no hurry, faster than the river."
+		fight
+	standing TANGROWTH#strong-tangrowth @strong-tangrowth
+		"A bush with shoes. They are its own shoes."
+		fight
+	standing LURANTIS#at-46-11 @46,11
+		"It pretends to be a flower. The other flowers are embarrassed."
+		fight
+	standing HERACROSS#strong-heracross @strong-heracross
+		"It has shaken the tree so often that nothing falls down any more. It goes on."
+		fight
+	standing PINSIR#strong-pinsir @strong-pinsir
+		"Its horns are stuck in a trunk. It says it is meant to be like that."
+		fight
+	standing LARVESTA#strong-larvesta @strong-larvesta
+		"All round it the forest is dry."
+		fight
+	standing RAICHU#strong-raichu @strong-raichu
+		"The tail is stuck in the ground. It is letting off a bit of current, it says."
+		fight
+	standing ESCAVALIER#strong-escavalier @strong-escavalier
+		"It is guarding the ford. Nobody has asked it to."
+		fight
+	standing GOOMY#strong-goomy @strong-goomy
+		"It is so happy about the rain that it is falling apart a bit."
+		fight
+	standing COMFEY#strong-comfey @strong-comfey
+		"It puts a flower on you. That was the opening of the battle."
+		fight
+	standing CRAWDAUNT#strong-crawdaunt @strong-crawdaunt
+		"This stretch of river is ITS stretch of river."
+		fight
+	use den(@den-1, forestoffocus-1, VENUSAUR, VENUSAUR)
+	use den(@den-2, forestoffocus-2, VILEPLUME, VILEPLUME)
+	use den(@den-3, forestoffocus-3, SHIINOTIC, SHIINOTIC)
+	use den(@den-4, forestoffocus-4, ROSERADE, ROSERADE)
+	use den(@den-5, forestoffocus-5, TOXAPEX, TOXAPEX)
+	use den(@den-6, forestoffocus-6, MAGNEZONE, MAGNEZONE)
+	use den(@den-7, forestoffocus-7, ORBEETLE, ORBEETLE)
+	use den(@den-8, forestoffocus-8, KLEFKI, KLEFKI)
+	use den(@den-9, forestoffocus-9, SEISMITOAD, SEISMITOAD)
+	use den(@den-10, forestoffocus-10, BUTTERFREE, BUTTERFREE)
+	use den(@den-11, forestoffocus-11, AMOONGUSS, AMOONGUSS)
+	use den(@den-12, forestoffocus-12, BOLTUND, BOLTUND)
+	item Hyper Potion @6,42
+	item Leaf Stone @60,44
+	item Miracle Seed @4,22
+	hidden Tiny Mushroom @8,42
+	hidden Big Mushroom @28,32
+	wild grass: VENIPEDE 36, FOONGUS 17, KARRABLAST 14, TANGELA 9, HAPPINY 5, MUMBAO 5, BAMBOON 5, NECTURINE 5, CORPHISH 4, PIKACHU 3, FOMANTIS 3, PAWNIARD 2, ZORUA 2, SILICOBRA 2, PASSIMIAN 1, ORANGURU 1, CHANSEY 1, EMOLGA 1
+	wild water: CORPHISH 45, ARROKUDA 45, CRAMORANT 10, WHISCASH 5, BARRASKEWDA 5
+	wild rods: MAGIKARP 40, GOLDEEN 40, ARROKUDA 20

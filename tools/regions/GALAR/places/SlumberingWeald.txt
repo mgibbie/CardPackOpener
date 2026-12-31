@@ -1,0 +1,89 @@
+# Blue fog, tall trunks. The first time it lets you as far as the wolf; the glade behind it opens on the red night.
+place Slumbering Weald   kind route, ground LAYOUT_GALAR_SLUMBERING_WEALD, section SLUMBERING WEALD
+	east -> Postwick, offset 18
+	north -> Slumbering Weald Altar, offset 14
+
+	# ---- the first visit
+	person HOP hop#wood @hop, faces left, here if garden fought and not wood seen and not fog entered
+		"WOOLOO! Where ARE you?"
+	scene Two in the fog   once, talk to HOP#wood, if garden fought and not wood seen and not fog entered
+		HOP "WOOLOO! Woooo-loo! ...It does not answer. It never answers. It is a WOOLOO."
+		HOP "My gran says that whoever goes too deep in here meets something that was already old when the kings came."
+		HOP "Stay close by me, all right? Not because I am afraid. Because YOU are. A bit."
+		set fog entered
+		black
+		HOP vanishes
+		light
+	scene The wolf in the fog   once, step on @25,12..@30,12, if fog entered and not wood seen
+		black
+		HOP appears at @29,13
+		light
+		HOP "{player}! There! There is something white! ...No. That is too big for a WOOLOO."
+		ZACIAN appears at @wolf-in-the-fog
+		cry ZACIAN
+		ZACIAN ...
+		HOP "It is just LOOKING at us. Your team, quick! Anything!"
+		black
+		"You call out your strongest. It strikes. It strikes again."
+		"Every blow goes through the wolf as if through breath on a window."
+		light
+		HOP "Nothing! You are a CHAMPION, and NOTHING! What IS that?"
+		ZACIAN jumps
+		cry ZACIAN
+		black
+		"The fog closes over you like water."
+		wait 2
+		"..."
+		"Somebody is calling. Somebody has been calling for a good while."
+		ZACIAN vanishes
+		LEON appears at @28,11
+		light
+		LEON "HOP! {player}! Open your eyes! You have been lying in the moss!"
+		HOP "LEE? You FOUND us?"
+		LEON "I was looking for the gate. I walked in the wrong direction for an hour. It was the right one!"
+		HOP "There was a wolf. Nothing touched it, LEE. Not one blow. And {player} hits HARD."
+		LEON "Nothing touched it... I should like to see that. No. I should NOT like to see that. Come along. The WOOLOO is waiting at the edge, it is eating."
+		LEON "I shall write to PROFESSOR MAGNOLIA at the lake house. And the gate will be nailed up. By somebody who can find it."
+		set wood seen
+		black
+		HOP vanishes
+		LEON vanishes
+		warp to Postwick@8,14
+
+	# ---- the fog before the glade
+	shut @choke-finals, back down, until sky red "The fog turns you round. You are walking back the way you came."
+	shut @again-wolf-fog, back down, until not heirs lost or roof calm "A wolf's fog lies over the wood, thick and warm. It turns you round."
+
+	# ---- later on
+	person old_man_1#log @44,33, faces left, from galar champion
+		"I came in here in search of my youth. I found a mushroom. It is a fair exchange."
+	item TM Phantom Force @item-tm86
+	item Life Orb @item-life-orb
+	item Miracle Seed @item-misty-seed
+	standing SKWOVET#strong @strong-skwovet, from galar champion
+		"A SKWOVET with cheeks like two footballs. It does not mean to share."
+		fight
+	standing STUNFISK_GALAR#strong @strong-stunfisk, from galar champion
+		"Two yellow lips in the mud. You were nearly in them."
+		fight
+	standing ROOKIDEE#strong @49,36, from galar champion
+		"A ROOKIDEE that stares you down from below."
+		fight
+	standing WEEZING_GALAR#one @weezing-1, from galar champion
+		"It smokes thoughtfully through both its hats."
+		fight
+	standing WEEZING_GALAR#two @weezing-2, from galar champion
+		"It breathes in the fog and breathes it out again, washed."
+		fight
+	standing MUNNA#dream @munna, from galar champion
+		"It is asleep. In its dream you are standing in front of it."
+		fight
+	standing CORVIKNIGHT#watch @corviknight, from galar champion
+		"A black knight on a black branch. It has seen you long since."
+		fight
+	item Mental Herb @6,31
+	item Smoke Ball @44,3
+	hidden Full Restore @36,32
+	hidden Elixer @60,6
+	wild grass: SKWOVET 23, WEEZING_GALAR 20, MUNNA 14, ROOKIDEE 13, BLIPBUG 8, ORBEETLE 8, CORVIKNIGHT 6, NUPIN 5, MUMBAO 5, GRUBBIN 4, HOOTHOOT 4, THWACKEY 2, STUNFISK_GALAR 2, BUTTERFREE 1
+	wild rods: WHISCASH 60, BARBOACH 20, MAGIKARP 20

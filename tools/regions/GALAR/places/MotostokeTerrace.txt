@@ -1,0 +1,210 @@
+# The upper level: the stadium between two fountains, the inn where all challengers sleep, and the road west.
+place Motostoke Terrace   kind city, ground LAYOUT_GALAR_MOTOSTOKE_TERRACE, section MOTOSTOKE
+	south -> Motostoke Canal, offset 2
+	west -> Route 3   closed until season open by NEIL "First the ceremony, then the west. The CHAIRMAN wants to wave you off."
+	door @west-center-door -> room West Center
+	door @budew-drop-inn-door -> room Budew Drop Inn
+	door @gear-lift -> Motostoke@gear-lift
+	door @stadium-door -> Motostoke Stadium@mat
+
+	sign @stadium-sign "MOTOSTOKE STADIUM. FIRE." "THE SEASON OPENS HERE. IT ALWAYS HAS."
+	sign @inn-sign "BUDEW DROP INN." "BREAKFAST UNTIL TEN. SINGING UNTIL NINE."
+	sign @lift-sign "THE GEAR LIFT. DOWN TO THE TOWN."
+	sign @docks-sign "DOWN TO THE CANAL."
+	sign @fire-station-sign "FIRE STATION." "KABU, PLEASE RING BEFORE YOU PRACTISE."
+
+	person NEIL staff-m#west @1,18, faces right, until season open
+		"The road west to TURFFIELD opens with the season. First the ceremony. Up here in the stadium."
+	person staff-f#west @3,17, faces right
+		before season open: "Everybody would like to go off early. That is why there are two of us."
+		then: "ROUTE 3, the mine, ROUTE 4, TURFFIELD. MILO is waiting. He waits very patiently. He is a farmer."
+
+	# ---- HOP's battle on the way out
+	person HOP hop#west @hop, faces right, here if season open and not west road fought
+		"There you are! I could not go. Not without having battled you first!"
+	scene Hop on the west road grookey   once, step on @5,18..@5,20, if season open and not west road fought and grookey chosen
+		HOP faces you
+		HOP "Did you HEAR them? A whole stadium! And I stood in the middle of it and forgot which foot is the left one!"
+		HOP "I need a battle. Now. Otherwise I shall burst."
+		battle HOP#west-grookey (WOOLOO, ROOKIDEE, SOBBLE)
+			beaten "All right! I did not burst! That is something!"
+		HOP "You know, on ROUTE 3 one can see the CHAIRMAN's tower already, all the way up in the north. That is where the final is. LEE is there."
+		HOP "He is probably looking for the door. See you in TURFFIELD!"
+		set west road fought
+		black
+		HOP vanishes
+		light
+	scene Hop on the west road scorbunny   once, step on @5,18..@5,20, if season open and not west road fought and scorbunny chosen
+		HOP faces you
+		HOP "Did you HEAR them? A whole stadium! And I stood in the middle of it and forgot which foot is the left one!"
+		HOP "I need a battle. Now. Otherwise I shall burst."
+		battle HOP#west-scorbunny (WOOLOO, ROOKIDEE, GROOKEY)
+			beaten "All right! I did not burst! That is something!"
+		HOP "You know, on ROUTE 3 one can see the CHAIRMAN's tower already, all the way up in the north. That is where the final is. LEE is there."
+		HOP "He is probably looking for the door. See you in TURFFIELD!"
+		set west road fought
+		black
+		HOP vanishes
+		light
+	scene Hop on the west road sobble   once, step on @5,18..@5,20, if season open and not west road fought and sobble chosen
+		HOP faces you
+		HOP "Did you HEAR them? A whole stadium! And I stood in the middle of it and forgot which foot is the left one!"
+		HOP "I need a battle. Now. Otherwise I shall burst."
+		battle HOP#west-sobble (WOOLOO, ROOKIDEE, SCORBUNNY)
+			beaten "All right! I did not burst! That is something!"
+		HOP "You know, on ROUTE 3 one can see the CHAIRMAN's tower already, all the way up in the north. That is where the final is. LEE is there."
+		HOP "He is probably looking for the door. See you in TURFFIELD!"
+		set west road fought
+		black
+		HOP vanishes
+		light
+
+	person little_boy#minccino @8,17, faces down
+		once: "I have lost my MINCCINO! It loves water! And whistling! I cannot whistle, I have lost a tooth!" ; set minccino asked
+		if minccino found and not minccino home: "You whistled and it CAME? You have got all your TEETH! Here! That is for the throat. In case one day you need it." ; give White Herb ; set minccino home
+		before minccino found: "Whistle by the water! By the fountain! Please!"
+		then: "I have learnt it! Listen! Pffff. ...It is coming all the same."
+	person MINCCINO MINCCINO#fountain @minccino-in-the-left-fountain, faces up, here if minccino asked and not minccino found
+		"You whistle. A pair of wet ears comes up out of the fountain. The MINCCINO sweeps its way home." ; set minccino found
+	person man#fountain @man-in-the-right-fountain, faces up
+		once: "Do not give me away! We are playing hide and seek! Since TUESDAY!" "Here, for your silence. It is still cold." ; give Fresh Water
+		then: "I have begun to suspect that nobody is looking for me."
+
+	person woman_2#inn @17,16, faces up
+		before inn cleared: "There is a racket in the inn! They have taken up the whole counter, and they are SINGING at the receptionist!"
+		then: "Quiet again in the inn. The girl with the MORPEKO only had to look at them."
+	person man#centre @5,16, faces right
+		"Two CENTERS in one town, and I live exactly between them. When I stub my toe I have a CHOICE."
+	person youngster#plaza @23,17, faces left
+		before season open: "Seven leaders are coming! EIGHT! No, seven. PIERS never comes."
+		then: "I waved to OPAL. She waved back with her umbrella. I have to sit down again."
+	person lass#plaza @27,18, faces up
+		"The CHAIRMAN shook my hand. I have not washed it. My mum has, though."
+	person police#stadium @40,16, faces left
+		"On match days ten thousand people go in here. Afterwards ten thousand hats lie about."
+	person schoolboy#plaza @34,19, faces right
+		before FIRE BADGE: "Most people give up at KABU. My brother did. He is a baker now. He is happy. It still annoys me."
+		then: "You got past KABU! Nobody gets past KABU! My brother says I should give you a bun."
+	person gentleman#east @51,17, faces up
+		"From up here one looks right down into the works. All those wheels. And somewhere in there my watch."
+	person lass#south @20,24, faces right
+		"The stairs down there lead to the canal. It is quiet there. The fish are brown. The man who catches them is brown too."
+	person old_woman#west @8,21, faces down
+		"I have seen forty openings. The best one was the one when it rained. Only the real ones stayed."
+	person little_girl#fountain @25,25, faces left
+		"I threw a coin in the fountain. A man said OUCH."
+	person worker#lift @49,28, faces right
+		"I am the lift man. Up, down. I once stopped halfway. That was a day!"
+	item Burn Heal @25,12
+	item Burn Heal#at-28-11 @28,11
+	item Burn Heal#at-31-12 @31,12
+	item Great Ball @11,36
+	item Great Ball#at-44-24 @44,24
+	item Great Ball#at-56-25 @56,25
+	hidden Repel @48,13
+	hidden Poke Ball @55,23
+	hidden Poke Ball#at-59-19 @59,19
+
+	room West Center   ground LAYOUT_GALAR_ROOM_CENTER
+		use counter()
+		use rotomi()
+		use second-counter("TM False Swipe 10000, TM Round 10000, TM Light Screen 10000, TM Reflect 10000, TM Safeguard 10000, TM Protect 10000, TM Helping Hand 10000")
+		person cook#seat @4,6, faces left
+			"I cook at the inn. For challengers. Before the match they do not eat a thing, and afterwards they eat everything."
+
+	room Budew Drop Inn   ground LAYOUT_GALAR_MOTOSTOKE_TERRACE_BUDEW_DROP_INN
+		door @rooms-door -> room Budew Drop Inn Rooms
+		person LOUD yell-m#inn @team-yell-1, faces right, here if signed up and not inn cleared
+			"This counter is reserved! For MARNIE! Both sides of it!"
+		person SHRILL yell-f#inn @team-yell-2, faces left, here if signed up and not inn cleared
+			"MAAAR-NIE! MAAAR-NIE! ...Your turn, love, sing the second line!"
+		person MARNIE marnie#mat @14,13, faces up, here if signed up and not inn cleared
+			"In a moment. I want to hear if they get to a second verse."
+		person sinnoh_receptionist#desk @19,4, faces down
+			if signed up and not inn cleared: "They have been singing at me for an hour. I only asked for their NAMES."
+			before signed up: "The rooms are for challengers. Sign up at the stadium first, and then come and sleep."
+			then:
+				"Your room is always ready."
+				ask "Would you like to lie down for a little?"
+					yes: black ; wait 1 ; light ; heal "The bed was made before you were quite out of it."
+					no: "Breakfast is until ten."
+		person SONIA sonia#inn @12,10, faces down, here if signed up and not inn cleared
+			"Look at the statue later. First, those TWO."
+		person HOP hop#inn @hop, faces right, here if signed up and not inn cleared
+			"They will not let anybody at the desk!"
+		scene A song at the counter   once, step on @17,10, @16,11, @16,12, if signed up and not inn cleared
+			you walk to @18,9
+			LOUD "OI! Stop there! Nobody checks in before MARNIE!"
+			SHRILL "We are TEAM YELL! We are her FANS! And who are YOU a fan of?"
+			HOP walks to @16,8
+			HOP "Of {player}! And of my BROTHER! And of SLEEP!"
+			battle LOUD#inn (ZIGZAGOON_GALAR, NICKIT)
+				beaten "My throat! It is all scratchy now!"
+			battle SHRILL#inn (NICKIT, ZIGZAGOON_GALAR)
+				beaten "I am a SOPRANO! One does not battle a SOPRANO!"
+			MARNIE walks to @15,11
+			LOUD !
+			MARNIE "What are you lot doin'?"
+			SHRILL "MARNIE! We are only keepin' it nice and QUIET for you!"
+			MARNIE "I can hear you from the station. Go home. And say sorry to the lady."
+			LOUD "Sorry, lady."
+			SHRILL "Sorry, lady. ...It is a good counter."
+			black
+			LOUD vanishes
+			SHRILL vanishes
+			light
+			MARNIE "Sorry about them. They mean well. They are from my town. There is not much to do there, so they shout."
+			MARNIE "I am MARNIE. This is MORPEKO. You are the one from abroad. I shall win, you know. I have to."
+			black
+			MARNIE vanishes
+			light
+			SONIA "Now that you can hear yourself think: look at the statue over there. ONE hero. With sword AND shield."
+			SONIA "He is said to have ended the DARKEST DAY. The sky went black, POKéMON grew up to the clouds and lost their heads. ONE man. I have never quite believed it."
+			HOP "Tomorrow, the OPENING! I shall not sleep a WINK!"
+			set inn cleared
+			black
+			HOP vanishes
+			SONIA vanishes
+			"You sleep like a stone. Next door somebody is walking up and down all night, whispering his number."
+			heal
+			light
+		person MARNIE marnie#inn @marnie, faces left, here if inn cleared and mine cleared and not marnie inn
+			"KABU next, then? Me too."
+		scene Marnie at the inn   once, talk to MARNIE#inn, if mine cleared and not marnie inn
+			MARNIE "You helped KABU in the mine. With my lot. He told me. He did not tell me off, he just looked. That was worse."
+			MARNIE "I watched you against NESSA. I could not see where you are weak. That bothers me."
+			MARNIE "Battle me. Here. The receptionist says it is all right as long as nobody sings."
+			battle MARNIE#inn (CROAGUNK, SCRAGGY, MORPEKO)
+				beaten "Hm. So THAT is how it is. MORPEKO is hungry now. That is how it loses."
+			MARNIE "I liked that. Do not tell anybody that I smiled. Did I smile?"
+			MARNIE "Here, for KABU. You will need them more than I do."
+			give Burn Heal 2
+			set marnie inn
+			black
+			MARNIE vanishes
+			light
+		read @statue "THE HERO OF GALAR. ONE HERO, ONE SWORD, ONE SHIELD." "Somebody has lent him a scarf."
+		person hiker#inn @1,10, faces down
+			"I have been staying here for three weeks. I gave up at KABU. I cannot bring myself to give up the breakfast."
+		person little_boy#inn @19,13, faces up
+			before galar champion: "Is that LEON's bed upstairs? They say EVERY bed is LEON's bed. He always went into the wrong room."
+			then: "I slept in YOUR bed! It cost extra!"
+
+	room Budew Drop Inn Rooms   ground LAYOUT_GALAR_MOTOSTOKE_TERRACE_BUDEW_DROP_INN_ROOMS
+		door @far-left-room -> room Budew Drop Inn Far Left Room
+		person schoolboy#hall @9,3, faces up
+			"My room is number 3. I have been knocking for an hour. Then I remembered that I live alone in there."
+		person lass#hall @13,6, faces right
+			"One hears everything through these walls. Number 6 is afraid of KABU. Number 7 IS afraid of KABU, too. We are thinking of forming a club."
+		person youngster#hall @17,9, faces up
+			before FIRE BADGE: "Three badges, that is all I want. Then I may go north! They do not let anybody go north with two."
+			then: "NORTH! You are going NORTH! Write to me what is there!"
+		person schoolboy#two @4,9, faces right
+			"I am learning the types by heart. Fire melts ice. Ice... melts. I will manage it."
+		person beauty#hall @21,8, faces down
+			"I am not a challenger. I just love the soap here."
+
+	room Budew Drop Inn Far Left Room   ground LAYOUT_GALAR_ROOM_HOTEL_ROOM
+		person gentleman#guest @guest, faces down
+			once: "Room service? No? You just walk into people's rooms? ...I did that when I was your age. This is what I found." ; give Star Piece
+			then: "Lock the door behind you, please. From the outside. No, from... oh, leave it."

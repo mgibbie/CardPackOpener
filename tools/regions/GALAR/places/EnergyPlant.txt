@@ -1,0 +1,52 @@
+# A round hall far under the castle, with red light in glass pipes, and in the middle a man who meant well.
+place Energy Plant   kind building, ground LAYOUT_GALAR_ENERGY_PLANT, section ENERGY PLANT, music sinnoh_MUS_DPP_GALACTIC_HQ
+	door @lift -> Hammerlocke Stadium@lift
+	door @summit-lift -> Tower Summit@lift   closed at @choke-rose until rose lost and (not sky clear or hammerlocke calm) "The second lift is locked. Something rumbles in the shaft, a very long way up."
+
+	person HOP hop#plant @hop, faces up, here if relics found and not rose lost
+		"That is him. Up there, by the lift. He is... HUMMING. {player}, hold on, first your team." ; heal ; "I shall talk to him. If that does not help, then you."
+	person OLEANA oleana#plant @oleana, faces left, here if relics found and not sky clear
+		"I beg you. I have never begged. He has been standing before it for three days, telling it about the future. It does not LISTEN. It EATS. Stop him. Please. Before it sees HIM."
+	person ROSE rose#plant @rose, faces down, here if relics found and not rose lost
+		"Ah, there you are. Mind the pipes. They are hot, but they are the FUTURE."
+	scene The CHAIRMAN's sum   once, talk to ROSE#plant, if relics found and not rose lost
+		ROSE "Do you know that my father was a miner? He used to come home black, and in the kitchen there was ONE lamp. When it went out he sat in the dark so that WE should have the next one."
+		ROSE "I swore to myself that here nobody would ever sit in the dark again. NOBODY. Not in a hundred years. Not in a THOUSAND."
+		ROSE "LEON is up there now. He is trying to catch it. It is going... not entirely to plan. But a CHAIRMAN does not run away just because his sum has TEETH."
+		ROSE "You want to stop me. That is all right. You are young, you think of tomorrow. Somebody has to think of the day after."
+		battle ROSE#plant (ESCAVALIER, FERROTHORN, PERRSERKER, KLINKLANG, COPPERAJAH)
+			beaten "...And yet I was right. In a thousand years you will see it."
+		ROSE "Go up, then. The lift is free. ...{player}. If the lights go out up there: he is afraid of nothing, my LEON. Only of getting lost. Shout for him."
+		set rose lost
+		black
+		ROSE vanishes
+		HOP vanishes
+		light
+
+	# ---- the brothers, much later
+	person SORDWARD sordward#plant @19,6, faces down, here if hammerlocke calm and not plant cleared
+		"HALT! This plant is occupied! By BLOOD! Royal blood!"
+	person SHIELBERT shielbert#plant @22,6, faces down, here if hammerlocke calm and not plant cleared
+		"ROYAL! Upstairs our wolf is just learning MANNERS!"
+	scene Two very tall hairdos   once, talk to SORDWARD#plant, if hammerlocke calm and not plant cleared
+		SORDWARD "Our ancestors were KINGS! And then comes a girl with a TICKET BOOK and writes that it was two DOGS!"
+		SHIELBERT "WOLVES, brother! She writes WOLVES! I have read it! Page forty! It is quite WELL written!"
+		SORDWARD "You have READ it?"
+		SHIELBERT "Only so as to be ANGRY!"
+		SORDWARD "We fed six giants, and now we shall feed a WOLF! And then all of GALAR will see what your heroes are: BEASTS! Now out of the way, commoner!"
+		battle SORDWARD#plant (SIRFETCHD, GOLISOPOD, DOUBLADE, BISHARP)
+			beaten "My FRINGE!"
+		battle SHIELBERT#plant (SIRFETCHD, BRONZONG, FALINKS, KLINKLANG)
+			beaten "And MINE!"
+		SHIELBERT "Brother? The wolf up there is no longer learning manners. It is EATING the sofa."
+		SORDWARD "RETREAT! Upwards! No, THAT is where the wolf is! ...UPWARDS ALL THE SAME!"
+		set plant cleared
+		black
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		light
+		heal
+		"Behind you TEAM YELL cheer. The baker has brought rolls. Your team is fit again."
+	person worker_m#pipes @12,24, faces right, from sky clear
+		before hammerlocke calm: "We are taking out the pipes. What comes in instead? WINDMILLS, says the new boss. The new boss is MILO. He brought a cake."
+		then: "Eleven windmills already. They squeak in the night. It is a CHEERFUL squeak."

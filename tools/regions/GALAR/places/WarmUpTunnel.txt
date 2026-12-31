@@ -1,0 +1,36 @@
+# A short warm cave, three glowing mushrooms, and somebody with an aura.
+place Warm-Up Tunnel   kind cave, ground LAYOUT_GALAR_WARM_UP_TUNNEL, section WARM-UP TUNNEL
+	door @south-mouth -> Training Lowlands@tunnel-mouth
+	door @north-mouth -> Potbottom Desert@tunnel-mouth
+
+	shut @choke-trial2-desert, back down, until soup cooked "Fallen rock, right up to the roof. Something on the other side is singing: sand."
+	opens @10,7..@11,7 when dojo uniform, shut like @9,7
+	read @25,12
+		before uniforms back: "Something on the wall glows red. It is still small. It is thinking about growing."
+		before cap one: "A MAX MUSHROOM! It glows red and hums. You pick it. For a moment your hand is twice as big." ; set cap one
+		then: "Here a mushroom was growing. The wall still glows a little."
+	read @26,15
+		before uniforms back: "Something on the wall glows red. It is still small. It is thinking about growing."
+		before cap two: "The second MAX MUSHROOM. It is the size of a hat. You try it on. Nobody is looking." ; set cap two
+		then: "Here a mushroom was growing. It suited you."
+	person AVERY avery#cave @rival-klara-avery, faces down, here if uniforms back and not mushrooms found
+		"Pssst. I am meditating. The mushrooms will come to me of their own accord. ...Any moment."
+	scene The third mushroom   once, talk to AVERY#cave, if cap one and cap two and not mushrooms found
+		AVERY "You have TWO? They came to YOU? This one here came to ME! After four hours! It grew on my HAT!"
+		AVERY "The third trial belongs to my FAMILY. We are the finest PSYCHICS in all GALAR. I am the one who... who still has to PRACTISE."
+		AVERY "I shall take your two. By the force of my MIND!"
+		battle AVERY#cave (SLOWPOKE_GALAR, WOOBAT, KADABRA)
+			beaten "The spoon! It is bending the WRONG way!"
+		AVERY "At home nobody is allowed to lose. They look THROUGH one then. All of them. At breakfast."
+		AVERY "...Take it. It was itching on my hat anyway. Do not tell KLARA that I cried. I did not cry. It was an AURA."
+		set mushrooms found
+		shake
+		"Somewhere to the north a big stone rolls. A warm wind blows through the tunnel, with sand in it."
+		black
+		AVERY vanishes
+		light
+	item TM Stealth Rock @item-tr76
+	hidden Heal Ball @item-heal-ball
+	use hairs(tunnel, @diglett-1, Hard Stone)
+	hidden Hard Stone @12,16
+	wild floor: SANDSHREW 56, CUBONE 32, TORKOAL 5, KANGASKHAN 5, REBBLE 5, SWABONE 5, CHANSEY 1, BLISSEY 1

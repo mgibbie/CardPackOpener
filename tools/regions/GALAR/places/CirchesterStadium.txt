@@ -1,0 +1,124 @@
+# Three white fields with holes under the snow, and a rod that hums when you are about to fall into one.
+place Circhester Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_GALAR_STADIUM_CIRCHESTER, section CIRCHESTER STADIUM, music emerald_MUS_B_DOME_LOBBY
+	door @mat -> Circhester@stadium-door
+	door @changing-door -> room Changing Room
+	door @pitch-door -> room Pitch@side-tunnel   closed until ballonlea calm "This is the way to the stands. Snow is blowing out from under the door."
+
+	badge ROCK BADGE
+	use lobby(@12,7, @ball-guy, "CIRCHESTER STADIUM. Balls, blankets, tea. One loses fewer toes since we have had the rod.")
+	person old_man_1#lobby @4,9, faces up
+		"GORDIE does stone. His mother does ice. At table each of them wants the window at a different height."
+	person woman_2#lobby @2,10, faces down
+		"Every time he takes off his glasses somebody faints. Today: me. Twice."
+	person little_girl#lobby @15,12, faces up
+		"I have a rod TOO! It is a breadstick! It never hums!"
+	person man#lobby @23,4, faces up
+		"When GORDIE is having a bad day, MELONY takes over. When he is having a good day, she takes over as well. She calls it helping."
+	person schoolboy#lobby @8,10, faces right
+		"Hum means STOP! I have drawn it on my hand!"
+	person beauty#lobby @20,9, faces up
+		"I am the president of the fan club. MELONY is the president of the OTHER fan club. He has only the two."
+
+	room Mission   ground LAYOUT_GALAR_CIRCHESTER_STADIUM_MISSION, music emerald_MUS_GYM
+		door @finish -> room Mission Second Field@start   closed until ABIGAIL beaten "The gate stays shut until ABIGAIL has lost."
+		door @start -> room Changing Room@field-door
+		person WARREN staff-m#rod @11,20, faces right
+			"The ROCK MISSION! Under this snow there are holes. The ROD hums when one is near. If you fall we fish you out, right back here at the start. Off you go!"
+		trainer ABIGAIL gym-f @13,12, faces down, sees 2
+			BOLDORE, LYCANROC
+			meet "I am standing on the only spot that I am sure of. Come HERE!"
+			beaten "Now I have to stand somewhere ELSE. Oh dear."
+			talk "BOLDORE does not fall in. It IS the bottom."
+		scene The rod hums   once, step on @13,19
+			sound notice
+			"HUMMMM. The rod shivers in your hand. Somewhere just ahead there is nothing under the snow."
+		scene The first field gives way   every time, step on @13,16, @14,14, @10,14, @15,11, @10,10
+			sound flee
+			black
+			"The snow says PFFF, and then you are under it. A friendly man with a ladder says: UPSY-DAISY."
+			warp to Circhester Stadium Mission@fall-back
+
+	room Mission Second Field   ground LAYOUT_GALAR_CIRCHESTER_STADIUM_MISSION_SECOND_FIELD, music emerald_MUS_GYM
+		door @finish -> room Mission Storm@start   closed until KIERA beaten and OLIVER beaten "The gate stays shut until KIERA and OLIVER have lost."
+		trainer KIERA gym-f @13,14, faces left, sees 2
+			CRUSTLE, ONIX
+			meet "Did it hum? Was that YOU? No, that was my stomach!"
+			beaten "Now I hear something quite different. Applause."
+			talk "CRUSTLE has bored holes itself. At night. For FUN."
+		trainer OLIVER gym-m @18,12, faces left, sees 2
+			CARKOL, RHYDON
+			meet "CARKOL warms my hands! It will warm YOU as well! A bit TOO much!"
+			beaten "Out. Well then. Cold hands again."
+			talk "I have never once fallen in. I have never once MOVED."
+		scene The second field gives way   every time, step on @14,20, @13,20, @16,18, @12,16, @11,14, @19,9, @15,8
+			sound flee
+			black
+			"PFFF. The friendly man has brought a chair along by now."
+			warp to Circhester Stadium Mission Second Field@fall-back
+
+	room Mission Storm   ground LAYOUT_GALAR_CIRCHESTER_STADIUM_MISSION_STORM, music emerald_MUS_GYM
+		door @finish -> room Pitch@tunnel   closed until WENDY beaten "The gate stays shut until WENDY has lost."
+		weather snow
+		trainer WENDY gym-f @9,21, faces right, sees 3
+			SUDOWOODO, STONJOURNER
+			meet "In this storm I took SUDOWOODO for a TREE! It took ME for a tree! We stood there for an HOUR!"
+			beaten "Timber!"
+			talk "The gate is up there on the left. Or was that a tree?"
+		scene The storm field gives way   every time, step on @pit-01, @pit-02, @pit-03, @pit-04, @pit-05, @pit-06, @pit-07, @pit-09, @pit-10, @pit-11, @pit-12, @pit-13, @pit-14, @pit-15, @pit-16, @pit-17, @pit-18, @pit-19, @pit-20, @pit-21, @pit-22, @pit-23, @pit-24, @pit-25, @pit-26, @pit-27, @pit-28, @pit-29, @pit-30, @pit-31
+			sound flee
+			black
+			"PFFF. The friendly man says: I shall just stay here then."
+			warp to Circhester Stadium Mission Storm@fall-back
+
+	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_CIRCHESTER, music emerald_MUS_B_DOME_LOBBY
+		person youngster#frozen @4,4, faces up
+			"I have fallen down eleven times. ELEVEN. Beneath there is only more snow. And a very friendly man with a ladder."
+		person lass#gloves @11,4, faces up
+			"When the rod hums loudly it is standing right NEXT to it. Go round. Not THROUGH. Round!"
+
+	room Pitch   ground LAYOUT_GALAR_ROOM_PITCH_GALAR_PITCH_CIRCHESTER, music emerald_MUS_B_DOME
+		leader GORDIE gordie @gordie, faces down, here if not (ballonlea calm and not circhester calm)
+			BARBARACLE, SHUCKLE, STONJOURNER, COALOSSAL
+			meet "You have found every hole, have you? By looking or by FALLING? Doesn't matter! I am GORDIE, and I am HARD as rock and twice as handsome! MUM! Do NOT take a photograph!"
+			beaten "My glasses have slipped. Nobody look. ...MUM!"
+			won: "The ROCK BADGE. It does not suit anybody as well as me, but on you it is all right too." ; badge ; give TM Rock Slide ; "The road south-east is snowed up. Come to the gate, COALOSSAL and I shall see to it. After that it is PIERS. Bring earplugs."
+			talk "My mother says I am a rock like my grandfather. He was a baker. A HARD one."
+			rematch daily, team BARBARACLE, SHUCKLE, STONJOURNER, TYRANITAR, COALOSSAL
+				ask "New glasses. Unbreakable. Shall we test them?"
+				beaten "They ARE unbreakable. I am not."
+		trainer MELONY melony @melony, faces down, here if galar champion and not (ballonlea calm and not circhester calm)
+			FROSMOTH, DARMANITAN_GALAR, EISCUE, LAPRAS
+			meet "Have you a scarf on? No? Then this will be SHORT, dear, else you will catch your death. LAPRAS, gently!"
+			beaten "Oh, how LOVELY. You are like my children. Only that you listen."
+			won: "Put this in your bag, it keeps the cold in and the rubbish out." ; give TM Avalanche
+			talk "GORDIE was standing up there and clapping. I saw it. He was wearing the HAT."
+			rematch daily, team FROSMOTH, DARMANITAN_GALAR, MR_RIME, EISCUE, LAPRAS
+				ask "Have you eaten? ...Good. Then we may battle."
+				beaten "You have grown again. I shall knit it a size bigger."
+
+		# ---- the fifth giant
+		person HOP hop#giant @14,14, faces up, here if ballonlea calm and not circhester calm
+			"TWO of them had to hold on! The whole FAMILY! And it is still not ENOUGH!"
+		person GORDIE gordie#giant @18,14, faces up, here if ballonlea calm and not circhester calm
+			"MUM is outside with the audience. She is handing out BLANKETS. In the middle of a DISASTER."
+		person GIGALITH GIGALITH#giant @giant-gigalith, faces down, here if ballonlea calm and not circhester calm
+			"The red crystals glow like oven doors. The snow never even gets as far as it."
+		scene The fifth giant   once, talk to HOP#giant, if ballonlea calm and not circhester calm
+			HOP "GIGALITH! It is afraid, {player}! I can tell by now. They are not angry. They only do not know where to put it all."
+			GORDIE "I raised it from a pebble. A PEBBLE! Do not hurt it more than you must!"
+			HOP "I am counting to three! One! TWO!"
+			black
+			light
+			cry GIGALITH
+			battle wild GIGALITH, boss, no catching
+				gone: GORDIE "Good boy. GOOD boy. ...I have something in my eye. It is a stone."
+				ran: GORDIE "It is sitting up again! Once more!" ; end for now
+			black
+			GIGALITH vanishes
+			light
+			HOP "One is left. HAMMERLOCKE. That is where it began. RAIHAN says he will hold on until we come. He has posted it."
+			set circhester calm
+			black
+			HOP vanishes
+			GORDIE vanishes
+			light

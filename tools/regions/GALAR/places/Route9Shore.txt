@@ -1,0 +1,26 @@
+# The west shore. Behind the rocks lies the tunnel, and TEAM YELL's scarf across it.
+place Route 9 Shore   kind route, ground LAYOUT_GALAR_ROUTE9_SHORE, section ROUTE 9
+	north -> Route 9, offset 6
+	east -> Circhester Bay, offset 0
+	door @tunnel-mouth -> Route 9 Tunnel@shore-mouth
+
+	sign @tunnel-notice "ROUTE 9 TUNNEL." "SHUT FOR TECHNICAL REASONS. THE REASONS HAVE BIG HAIR."
+	person LOUD yell-m#shore @7,52, faces down, until shutter raised
+		"This way it goes to a tunnel, and the tunnel goes to a shutter, and the shutter is DOWN! So there's no point! We're savin' you a walk!"
+	shut @choke-piers-shore, back down, until shutter raised "A long pink scarf hangs across the way to the tunnel."
+	trainer GRUNT yell-m#sand @10,28, faces up, sees 1
+		WEEZING_GALAR, LINOONE_GALAR
+		meet "You came by BIKE? Over the WATER? That's not FAIR! We had to WALK!"
+		beaten "My shoes are full of sand and I've LOST!"
+		talk "We walked round the whole bay. Singin'. A gull joined in."
+	person angler#shore @14,45, faces right
+		"There a PYUKUMUKU is lying in the sun, spitting. I throw it back in. It crawls out. We have been at this since noon."
+	person PYUKUMUKU PYUKUMUKU#shore @pyukumuku-1, faces right
+		"It is lying there. It has been lying there for a long time. It is happy."
+	person MAREANIE MAREANIE#shore @mareanie-1, faces down
+		"Do not step on it."
+	item Silk Scarf @item-normal-gem
+	hidden Pearl @8,13
+	wild grass: PELIPPER 20, CRAMORANT 20, OCTILLERY 15, KINGLER 12, MAREANIE 10, JELLICENT 10, GASTRODON 8, FROSULO 5, RABBISH 5, PYUKUMUKU 2, PINCURCHIN 2, GLALIE 1
+	wild water: PELIPPER 40, QWILFISH 30, MANTYKE 25, NARPOON 8, JELLICENT 5
+	wild rods: OCTILLERY 60, WISHIWASHI 30, PYUKUMUKU 10

@@ -1,0 +1,37 @@
+# The round station on the Isle. One door, and somebody in it.
+place Armor Station   kind building, ground LAYOUT_GALAR_ARMOR_STATION, section ARMOR STATION, music crystal_MUSIC_SS_AQUA
+	door @mat -> Fields of Honor Beach@station-door
+
+	person KLARA klara#door @rival, faces up, until station rival
+		"You there! With the PASS! Stop right where you are!"
+	shut @choke-rival, back up, until station rival by KLARA "Oh no you do NOT! First you talk to ME!"
+	scene The rival in the door   once, talk to KLARA#door, if not station rival
+		KLARA "Hiii! You are new, are you not? How SWEET! I am KLARA! You may have heard my record!"
+		KLARA "...No? There were EIGHT of them! Eight people BOUGHT it! One was my mum. Seven times."
+		KLARA "Listen, sweetie. The DOJO is shut. Burnt down. Also moved. So hop back on your little train."
+		KLARA "You are still standing there. Ooh. You are here for the training as WELL. I hate that."
+		battle KLARA#door (VENIPEDE, SLOWPOKE_GALAR)
+			beaten "Are you KIDDING me? ...I mean: well done, sweetie. Tee hee."
+		KLARA "Fine! It is NOT shut! Straight up the beach, big yellow roof! But I was here FIRST! Remember that!"
+		set station rival
+		black
+		KLARA vanishes
+		light
+	person woman_2#uniform @uniform, faces down
+		before dojo uniform: "Isle clothes, dojo clothes, sun hats. The yellow ones I may only sell to pupils. The old man sends them over with a note." ; sells Silk Scarf 2000, Focus Band 4000, Black Belt 2000, Expert Belt 9000
+		then: "Yellow suits you! It suits nobody, but it suits you." ; sells Silk Scarf 2000, Focus Band 4000, Black Belt 2000, Expert Belt 9000
+	person clerk#desk @15,4, faces down
+		"Food for the island. Eat before you train. Eat after you train. That is all I know about training."
+		sells standard
+	person scientist#marks @mark-charm, faces right
+		if caught 300 and not isle counted: "THREE HUNDRED sorts! And I have been sitting here with a pencil for a YEAR! Take this. I am going outside now. To LOOK." ; give Rare Candy 5 ; set isle counted
+		if isle counted: "I have been outside. It is wonderful. Everything there bites."
+		then: "I am counting what lives on the ISLE. From this chair. If you ever have three hundred sorts in your book, I shall get up."
+	person lass#window @20,9, faces up
+		before urshifu risen: "From here you see the water. All those fins are SHARPEDO. They let nobody out. The old man says: nobody who is not ready."
+		then: "The fins make room when you come past. They have heard about your bear."
+	person rail-m#armor @1,6, faces right
+		ask "The train back to WEDGEHURST. It is always here. The ISLE only has the one."
+			yes: "All aboard. That is you." ; black ; warp to Wedgehurst Station@platform
+			no: "Then the sun is yours."
+	sign @10,11 "ISLE OF ARMOR. PLEASE DO NOT FEED THE SLOWPOKE. PLEASE DO NOT WAIT FOR THE SLOWPOKE."

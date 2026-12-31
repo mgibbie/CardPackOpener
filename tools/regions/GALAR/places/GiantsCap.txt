@@ -1,0 +1,51 @@
+# A hill with a hat on. One can see half the world from under it, and most of the world is wet.
+place Giant's Cap   kind route, ground LAYOUT_GALAR_GIANTS_CAP, section GIANT'S CAP
+	south -> Stony Wilderness, offset 26
+	east -> Dusty Bowl, offset 0
+	north -> Hammerlocke Hills, offset 0
+	west -> Lake of Outrage, offset -30
+
+	sign @33,31 "THE GIANT'S CAP." "ONE TAKES ONE'S OWN OFF TO IT."
+	person hiker#cap @28,34, faces up
+		before bike floats: "West of here lies a lake where nobody goes. Nobody I know. Nobody who came back and told me."
+		then: "Your bike floats? Then you can get across to the LAKE OF OUTRAGE! Greet it from me. From a distance."
+	person little_boy#cap @27,47, faces right
+		"I put my hat next to the giant's hat. Mine is BLUER."
+	person DOTTLER DOTTLER#grass @dottler, faces right
+		"It has not moved for days. It is thinking. When it has finished it will have six spots."
+	item Dawn Stone @item-dawn-stone
+	item Scope Lens @item-large-leek
+	item Energy Root @item-pungent-root
+	standing COALOSSAL#guardian-coalossal @guardian-coalossal
+		"On its back a mountain is burning. It has a hill to match."
+		fight, boss
+	standing ORBEETLE#strong-orbeetle @strong-orbeetle
+		"Round it the pebbles are floating. In order of size."
+		fight
+	standing CORVIKNIGHT#strong-corviknight @strong-corviknight
+		"It has flown the taxi route for years, without a taxi, for the pleasure of it."
+		fight
+	standing DREDNAW#strong-drednaw @strong-drednaw
+		"It is chewing on the shore."
+		fight
+	standing DOUBLADE#strong-doublade @strong-doublade
+		"Two swords, and they are quarrelling about you."
+		fight
+	standing GENGAR#strong-gengar @strong-gengar
+		"It is standing in your shadow. It was there the whole time."
+		fight
+	use den(@den-1, giantscap-1, CORVIKNIGHT, CORVIKNIGHT)
+	use den(@den-2, giantscap-2, COALOSSAL, COALOSSAL)
+	use den(@den-3, giantscap-3, DURALUDON, DURALUDON)
+	use den(@den-4, giantscap-4, MACHAMP, MACHAMP)
+	use den(@den-5, giantscap-5, CENTISKORCH, CENTISKORCH)
+	use den(@den-6, giantscap-6, DREDNAW, DREDNAW)
+	use den(@den-7, giantscap-7, MALAMAR, MALAMAR)
+	use den(@den-8, giantscap-8, TOXTRICITY, TOXTRICITY)
+	use den(@den-9, giantscap-9, GENGAR, GENGAR)
+	use den(@den-10, giantscap-10, KROOKODILE, KROOKODILE)
+	hidden Star Piece @40,33
+	hidden Revival Herb @33,16
+	hidden Poke Ball @13,33
+	wild grass: DOTTLER 15, CHEWTLE 12, VANILLITE 5, SNEASEL 5, STRATAGEM 5, MIASMITE 5, ROLYCOLY 3, LINOONE_GALAR 3, BUNNELBY 3, NOCTOWL 2, MINCCINO 2, WOOPER 2, DREDNAW 2, CARKOL 2, ELDEGOSS 2, GOLETT 2, QUAGSIRE 2, TOXTRICITY 2, GLOOM 2, DIGGERSBY 2, SOLOSIS 2
+	wild rods: GOLDEEN 50, KRABBY 35, CORPHISH 10, GYARADOS 5

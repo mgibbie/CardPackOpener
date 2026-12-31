@@ -1,0 +1,75 @@
+# Old orange walls in sunken pits, with golden grass on top. Something small and very military lives here.
+place Route 8   kind route, ground LAYOUT_GALAR_ROUTE8, section ROUTE 8
+	south -> Route 7, offset -1
+	north -> Route 8 Steamdrift Way, offset 29
+
+	sign @route-sign "ROUTE 8. AN ANCIENT PLACE. PLEASE LEAVE IT EXACTLY AS OLD AS YOU FOUND IT."
+	sign @notice-board "THIS LADDER LEADS TO THIS NOTICE BOARD." "THANK YOU FOR YOUR INTEREST."
+	sign @gatehouse-sign "THE GATEHOUSE. BUILT BY: SOMEBODY. AGAINST: SOMEBODY ELSE."
+	read @gatehouse "Orange brick, joined without mortar. Low down on one stone somebody has scratched two crowns, one large and one larger."
+	trainer JOANNA doctor-f @47,41, faces left, sees 3
+		ROSELIA, HATTREM
+		meet "Ladders are dangerous! I have treated eleven people today! You will be the TWELFTH!"
+		beaten "You were not on my list at all."
+		talk "Always three limbs on the ladder. With a STEELIX: all of it."
+	trainer BARBARA backpacker @4,4, faces right, sees 4
+		DREEPY, VULLABY
+		meet "I have found a gold lump up here! It is MINE! Unless you win! I am fair, you know!"
+		beaten "I should not have said the bit about fair."
+		talk "DREEPY says it used to live here. Before the walls. It is a bit cross about the walls."
+	trainer CHARLES sinnoh_guitarist @22,10, faces down, sees 1
+		TOGEDEMARU, TOXTRICITY
+		meet "These walls have an echo of FOUR SECONDS! Listen! BATTLE! ...attle... attle..."
+		beaten "Lost! ...ost... ost... I heard it."
+		talk "I am recording an album here. It is called FOUR SECONDS. It lasts two hours."
+	trainer JORDAN sinnoh_gentleman#jordan @48,20, faces down, sees 3
+		EXCADRILL, LUCARIO
+		meet "I have my lunch break in ruins! It puts the office into perspective! QUICK, I have got eleven minutes!"
+		beaten "Nine minutes left. I shall eat my sandwich in silence."
+		talk "ALISON and I do not talk about work here. So we do not talk."
+	trainer ALISON sinnoh_lady#alison @61,20, faces down, sees 3
+		HIPPOWDON, PERRSERKER
+		meet "In the office I am always nice. ALWAYS. So: come HERE!"
+		beaten "Aaaah. That did me good. Back to the spreadsheet."
+		talk "PERRSERKER sharpens my pencils. With its forehead."
+	person worker_m#dig @38,47, faces left
+		"We have been digging for nine years. Up to now: bricks. Under the bricks: older bricks. My wife says: what did you EXPECT?"
+	person hiker#dig @24,46, faces down
+		"If you hear six small steps, always together: stand quite still. They have the right of way."
+	person hiker#gate @47,14, faces down
+		"Up behind the gatehouse the snow begins. From one step to the next. As if somebody had spilled it."
+	person LISA picnicker#camp @camp, faces down
+		"I have pitched my tent on the only flat brick. In the night it knocks from underneath. I knock back."
+	person FALINKS FALINKS#one @falinks-1, faces left
+		"One."
+	person FALINKS FALINKS#two @falinks-2, faces left
+		"Two."
+	person FALINKS FALINKS#three @15,19, faces left
+		"Three."
+	person FALINKS FALINKS#four @16,19, faces left
+		"Four. It is looking for five."
+	standing FALINKS#strong-falinks @strong-falinks
+		"The foremost of them. It has a plan. It has had the same plan for three thousand years."
+		fight
+	standing CRUSTLE#strong-crustle @strong-crustle
+		"It carries a piece of the wall on its back. The archaeologists would like to have it back."
+		fight
+	item Shiny Stone @item-shiny-stone
+	item TM Smart Strike @item-tm96-smart-strike
+	hidden Mind Plate @item-pixie-plate
+	hidden Nugget#big @item-big-nugget
+	item TM Brick Break @item-tm43-brick-break
+	item Grip Claw @item-terrain-extender
+	item Hyper Potion @24,35
+	item Hyper Potion#at-16-30 @16,30
+	item Hyper Potion#at-14-34 @14,34
+	item Luxury Ball @41,33
+	item Luxury Ball#at-59-31 @59,31
+	item Luxury Ball#at-49-34 @49,34
+	item Max Revive @5,22
+	item Kings Rock @17,19
+	hidden X Defend @57,14
+	hidden X Defend#at-56-16 @56,16
+	hidden Elixer @56,24
+	hidden Nugget#at-23-14 @23,14
+	wild grass: SNOM 20, SNEASEL 11, SANDACONDA 8, GOLETT 6, SNORUNT 6, PAWNIARD 5, RHYHORN 5, SNOVER 5, GEOMOSS 5, FAFURR 5, GURDURR 4, BOLDORE 4, DUSCLOPS 4, DELIBIRD 3, HAUNTER 2, BRONZONG 2, VANILLISH 2, HIPPOWDON 2, TOGEDEMARU 1, RUFFLET 1

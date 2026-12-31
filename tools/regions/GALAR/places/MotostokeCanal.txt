@@ -1,0 +1,29 @@
+# The docks below the terrace: containers, brown water, men who like their peace.
+place Motostoke Canal   kind city, ground LAYOUT_GALAR_MOTOSTOKE_CANAL, section MOTOSTOKE
+	north -> Motostoke Terrace, offset -2
+
+	sign @docks-sign "MOTOSTOKE DOCKS." "NO FISHING. NO SWIMMING. NO ASKING."
+	person worker#tutor @steel-beam-tutor, faces up
+		teaches Steel Beam for money 8000
+	person worker#crates @16,10, faces left
+		"Forty crates of cogwheels. For what? For the machine that makes the cogwheels."
+	person worker#north @8,18, faces right
+		"The CHAIRMAN started out like us, they say. Down in a mine, with a lamp. Now the lamps belong to him."
+	person angler#canal @16,23, faces right
+		once: "NO FISHING, it says. I am not fishing. I am holding a stick, and there is a string on it." "You have not seen anything. Here." ; give Super Rod
+		then: "You have still not seen anything. Good."
+	person old_man_2#canal @25,19, faces left
+		"There used to be a barge here every hour. Now I look at the water where the barge would be. It is nearly the same."
+	person youngster#wall @3,10, faces left
+		"I have run away from home. As far as here. In an hour I shall run back, there is pie."
+	person sailor#canal @23,32, faces up
+		"From here to the sea is nine locks. In the eighth one we stop for tea. That is why it takes a day."
+	person woman_1#canal @25,27, faces left
+		"I feed the DUCKLETT. There are no DUCKLETT. The bread goes all the same."
+	item TM Pay Day @item-tm02-pay-day
+	item Silk Scarf @8,14
+	item Black Glasses @2,27
+	hidden X Accuracy @4,14
+	hidden Poke Doll @25,18
+	wild water: PRIVATYKE 8
+	wild rods: MAGIKARP 50, CHEWTLE 40, BARBOACH 10, FLAGER 8

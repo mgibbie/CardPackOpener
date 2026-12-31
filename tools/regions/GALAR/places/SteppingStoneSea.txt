@@ -1,0 +1,31 @@
+# Rocks and islets in a row, as if somebody had wanted to walk across.
+place Stepping-Stone Sea   kind sea, ground LAYOUT_GALAR_STEPPING_STONE_SEA, section STEPPING-STONE SEA
+	north -> Insular Sea, offset -12
+	east -> Challenge Beach, offset 0
+	south -> Stepping-Stone Sea South, offset 0
+
+	person hiker#stones @19,17, faces down
+		"A giant is supposed to have laid these stones so as to keep his feet dry. I say: he jumped short at the end."
+	person swimmer-f#stones @29,45, faces down
+		"I swim from stone to stone. At every stone I have a cake. It is training."
+	item TM Hurricane @item-tr89
+	item Miracle Seed @item-psychic-seed
+	hidden Iron#ore @item-armorite-ore
+	use hairs(stones, @diglett-1, Pearl)
+	use den(@den-1, steppingstonesea-1, KROOKODILE, KROOKODILE)
+	use den(@den-2, steppingstonesea-2, LUCARIO, LUCARIO)
+	use den(@den-3, steppingstonesea-3, KLEFKI, KLEFKI)
+	use den(@den-4, steppingstonesea-4, BLASTOISE, BLASTOISE)
+	use den(@den-5, steppingstonesea-5, MAROWAK, MAROWAK)
+	use den(@den-6, steppingstonesea-6, FLYGON, FLYGON)
+	use den(@den-7, steppingstonesea-7, STOUTLAND, STOUTLAND)
+	use den(@den-8, steppingstonesea-8, ALAKAZAM, ALAKAZAM)
+	use den(@den-9, steppingstonesea-9, SCOLIPEDE, SCOLIPEDE)
+	hidden Pearl @41,19
+	hidden Pearl#at-43-64 @43,64
+	hidden Stardust @15,27
+	hidden Stardust#at-33-65 @33,65
+	hidden Big Pearl @51,54
+	wild grass: SKWOVET 41, WINGULL 33, EXEGGCUTE 19, BLIPBUG 6, FRYNAI 5, BIRBIE 5, HAPPINY 2, FLAPPLE 2, APPLETUN 2, APPLIN 1, CHANSEY 1, BLISSEY 1
+	wild water: WINGULL 30, TENTACOOL 26, FRILLISH 19, PELIPPER 5, SHARPEDO 3, MANTYKE 2, CLAUNCHER 2, SKRELP 2, TENTACRUEL 2, FLETCHINDER 2, DRIFLOON 2, CHINCHOU 2, GYARADOS 1
+	wild rods: MAGIKARP 60, WISHIWASHI 40

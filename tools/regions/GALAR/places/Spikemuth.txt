@@ -1,0 +1,97 @@
+# One roofed street of pink neon and shut shops. The whole town is in TEAM YELL, and the gym is a stage.
+place Spikemuth   kind town, ground LAYOUT_GALAR_SPIKEMUTH, section SPIKEMUTH
+	door @hidden-way -> Outer Spikemuth@hidden-way
+	door @store-room-door -> room Store Room
+	door @marnies-home-door -> room Marnie's Home
+	door @shutter -> Route 9 Tunnel@shutter   closed at @choke-piers-shutter until shutter raised "The great shutter is down. Outside somebody rattles, shouts MARNIE, and goes away again."
+
+	fly @fly-landing
+	badge DARK BADGE
+	person LOUD yell-m#gate @12,9, faces right
+		before shutter raised: "How did YOU get in 'ere? ...MARNIE let you? Through the BOARDS? Well, then you're practically FAMILY!"
+		then: "The shutter's UP! There's LIGHT comin' in! I can see how dirty it is! It's BEAUTIFUL!"
+	person LOUD yell-m#baker @27,8, faces down
+		"I'm the baker, really. In the mornin' I make rolls, at noon I paint my face, in the evenin' I shout. You need a RHYTHM."
+	trainer GRUNT yell-m#one @23,10, faces left, sees 4
+		LINOONE_GALAR, SCRAFTY
+		meet "A challenger! A REAL one! We haven't had one since SPRING! Do it PROPERLY now, everybody!"
+		beaten "Was that all right? I'm out of practice!"
+		talk "In the old days they queued right down to the CENTER. For AUTOGRAPHS. From US."
+	trainer GRUNT yell-m#two @39,12, faces left, sees 4
+		THIEVUL, LIEPARD
+		meet "I used to sell umbrellas here! Under a ROOF! Now guess why the shop's SHUT!"
+		beaten "Would you like an umbrella?"
+		talk "Three pounds. Two. ...One?"
+	trainer GRUNT yell-m#three @47,11, faces left, sees 4
+		WEAVILE, SCRAFTY
+		meet "Backflip! And another! And... ooh. My back."
+		beaten "The last one was one too many."
+		talk "I was a gymnast. Then I was a postman. Now I'm a gymnast in the POST."
+	trainer JOSHUA yell-m#joshua @63,11, faces left, sees 4
+		DRAPION, SKUNTANK
+		meet "I'm the last before the stage! I'm holdin' the CURTAIN! If you want through, you've got to beat the CURTAIN!"
+		beaten "Curtain up!"
+		talk "There isn't a curtain. We sold it. I'm holdin' it all the same."
+	person LOUD yell-m#chorus @50,12, faces left
+		"I sing SECOND voice! Nobody sings FIRST voice! PIERS does that himself!"
+	person SHRILL yell-f#chorus @58,10, faces down
+		"MARNIE taught my little one to read. That's why I've got her face on my jacket. And on my trousers."
+	person ZACK man#swap @swap-man, faces down
+		trade MR_MIME for OBSTAGOON named RIFF
+			ask "I want somethin' QUIET. I live next door to the stage. Have you got a MR. MIME? A quiet one, with ordinary shoes?"
+			no "Then I'll put my fingers back in my ears."
+			done "It says NOTHIN'. It only leans on a wall that isn't there. BLISS."
+	person lass#poster @6,11, faces up
+		"Everybody has gone away except us. Mum says: somebody has to switch off the light. But it's NEON. You can't find the SWITCH."
+	person MARNIE marnie#stage @marnie, faces right, here if marnie path and not shutter raised
+		"He's just about to start. He always starts with the sad one. Then comes the sadder one."
+	person MARNIE marnie#stage2 @marnie, faces right, here if DARK BADGE and shutter raised and not wyndon reached
+		"My brother wants ME to have the gym. I've said no. First WYNDON. ...I'll see you there. I'm practisin' my smile. I pull it up with my fingers. See?"
+
+	leader PIERS piers @piers, faces left, until galar champion
+		SCRAFTY, MALAMAR, SKUNTANK, OBSTAGOON
+		meet "This one's called LAST TRAIN FROM SPIKEMUTH. ...Oh. A challenger. The first since the last." "I'm PIERS. I do without the giants. No power spot, no show. ROSE offered to move the whole town somewhere brighter. I said: then it isn't this town." "OI! You lot there! Join in! ONE! TWO!"
+		beaten "The set is over. You played well. I only sang."
+		won: "The DARK BADGE. I had to look for it first. It was in the guitar case." ; badge ; set shutter raised ; give TM Snarl ; "And now I'll tell my people to pull up that shutter. Shuttin' folk in for the good of my sister. They're idiots. I LOVE 'em." ; "Go through the tunnel, that's the quick way to HAMMERLOCKE. And {player}: that boom at night, from over there. It's in no key I know."
+		talk "MARNIE's better than me. She doesn't know it yet. I've written a song about it. It's sad. I don't know why."
+	trainer PIERS piers#after @72,10, faces left, from galar champion
+		SCRAFTY, MALAMAR, SKUNTANK, TOXTRICITY, OBSTAGOON
+		meet "The gym belongs to MARNIE now. I'm only the support act. But the support act is allowed to be LOUD. Now and then."
+		beaten "Encore denied."
+		talk "On Fridays it's full here now. FULL. I've written a cheerful song. Nobody recognised it."
+		rematch daily, team SCRAFTY, MALAMAR, SKUNTANK, TOXTRICITY, OBSTAGOON
+			ask "Encore?"
+			beaten "That was the encore. Good night."
+	trainer MARNIE marnie#leader @piers, faces left, from galar champion
+		LIEPARD, TOXICROAK, SCRAFTY, MORPEKO, GRIMMSNARL
+		meet "I'm the LEADER now. I haven't won the CUP. They came all the same. Because of YOU, partly. They want to see where you got in. I charge fifty for the loose board."
+		beaten "...Hm. I smiled just then. Without fingers."
+		talk "TEAM YELL are now called the TOURIST OFFICE. They still shout. But they shout: WELCOME."
+		rematch daily, team LIEPARD, TOXICROAK, SCRAFTY, MORPEKO, GRIMMSNARL
+			ask "MORPEKO's hungry. So this will be quick. Ready?"
+			beaten "It ate during the battle. Again."
+	item Choice Specs @item-choice-specs
+	item Max Revive @37,13
+
+	use center @pokemon-center-door
+		use counter()
+		use rotomi()
+		use second-counter("Dusk Ball, Net Ball, Super Repel, Escape Rope 1000, TM Torment 10000, TM Fake Tears 10000, TM Sucker Punch 10000")
+		person SHRILL yell-f#ctr @4,7, faces right
+			"Our nurse is in TEAM YELL as well! Listen, how she whispers: YOUR POKéMON ARE FIT AGAIN! ...That was her WHISPER."
+		person man#ctr @10,7, faces left
+			"The CENTER was going to be shut. MARNIE sat down in front of the door. For four days. With a book."
+
+	room Store Room   ground LAYOUT_GALAR_SPIKEMUTH_STORE_ROOM
+		person LOUD yell-m#store @3,5, faces right
+			"We're waitin' here to jump out! ...Oh. You've come IN. That's not how it GOES!"
+		trainer GRUNT yell-m#crates @8,6, faces left, sees 4
+			SKUNTANK, WEAVILE
+			meet "SURPRISE! ...You could at least JUMP a bit!"
+			beaten "I've got a splinter."
+			talk "The crates are full of scarves. Ten thousand scarves. The order was meant to be a HUNDRED."
+
+	room Marnie's Home   ground LAYOUT_GALAR_ROOM_FLAT
+		person woman_1#neighbour @2,3, faces right
+			"I cook for the two of them. PIERS eats nothin'. MARNIE eats, and MORPEKO eats what's left, and then the TABLE."
+		read @7,5 "A poster of the young PIERS. Somebody has drawn a smile on it with a felt pen. Somebody else has rubbed out half of it."

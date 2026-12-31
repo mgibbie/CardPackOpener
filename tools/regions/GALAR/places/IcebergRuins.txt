@@ -1,0 +1,22 @@
+# It is colder in here than outside. Outside there is a blizzard.
+place Iceberg Ruins   kind building, ground LAYOUT_GALAR_ICEBERG_RUINS, section ICEBERG RUINS, music emerald_MUS_SEALED_CHAMBER
+	door @mat -> Snowslide Slope@iceberg-ruins-door
+
+	read @titan-statue
+		before ice still: "The statue is one with the wall. Nobody carved it. It has always stood there."
+		then: "The statue is dark. The one who sits before it is not."
+	person TITAN REGICE#stone @titan, faces down, here if iron still
+		"It sits there with light in its face, and it knows you."
+	scene The ice that wakes   once, talk to TITAN#stone, if iron still and not ice still
+		"A figure made of ice, older than the mountain. Dots in its face, all dark."
+		"You step on the plates and WAIT on each. Whoever hurries here slips. The light comes slowly, and it is blue."
+		shake
+		cry REGICE
+		battle wild REGICE, boss, no catching
+			gone: "It stops, and the frost on the walls stops growing. In its face the light stays on."
+			ran: "Behind you the plates go out, one after another. It is stone again." ; end for now
+		"Something is lying on the floor that was not there before."
+		give Never Melt Ice
+		give TM Ice Beam
+		"Down in the meadow you hear a rumbling. That is the boulders in the gap, rolling to one side. The way east is free."
+		set ice still

@@ -1,0 +1,23 @@
+# A short lane between daisies. Nobody battles here; the WOOLOO would not like it.
+place Route 1   kind route, ground LAYOUT_GALAR_ROUTE1, section ROUTE 1
+	south -> Postwick, offset -6
+	north -> Wedgehurst, offset -8
+
+	sign @route-sign "ROUTE 1." "POSTWICK TO WEDGEHURST. TEN MINUTES. WITH WOOLOO, THIRTY."
+
+	person lass#wall @12,28, faces right
+		before wood seen: "In the tall grass a SKWOVET stole my sandwich. Then it came back for the crisps."
+		then: "I put my sandwich on the wall now, for the SKWOVET. It has stopped stealing. It is almost a pity."
+	person man#wall @18,14, faces left
+		once: "Lovely day. I say that every day. One day I shall be right. Here, a good stone, I found two." ; give Everstone
+		then: "Lovely day."
+	person HOP hop#lane @hop, faces up, here if starter chosen and not garden fought
+		"We are nearly there! LEE is looking for a short cut. There IS no short cut. There is ONE road."
+	standing WOOLOO#road @wooloo-on-the-road
+		"The WOOLOO lies in the road. The road goes round it."
+	standing WOOLOO#gate @22,27
+		"It is looking back at the lilac gate. The flowers behind it are gone. Nobody has seen anything."
+	item Potion @28,37
+	item Paralyze Heal @27,13
+	item Paralyze Heal#at-23-10 @23,10
+	wild grass: SKWOVET 45, ROOKIDEE 15, BLIPBUG 15, WOOLOO 8, CATERPIE 8, GRUBBIN 5, CHYINMUNK 5, SPARRUFF 5, NICKIT 2, HOOTHOOT 2

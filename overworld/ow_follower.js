@@ -13,6 +13,7 @@ import { syncOverworldAchievements } from './ow_saves.js';
 import { runScriptLabel } from './ow_story.js';
 import { kalosLegendAt } from './ow_kalos_legends.js';
 import { alolaLegendAt } from './ow_alola_legends.js';
+import { galarLegendAt } from './ow_galar_legends.js';
 import { spent } from './ow_unova_legends.js';
 import { skyAfter } from './ow_weather.js';
 import { scaleLegendaryLevel } from './ow_scaling.js';
@@ -231,11 +232,11 @@ export function legendariesHere() {
 // `loadwildmon CELEBI` + `startbattle`) when the tile system places the same
 // species here: the script's battle takes that entry's flag, so a save still
 // gets one of it whichever way it comes (ow_scaling.js startScriptedWildBattle).
-// KALOS's five and ALOLA's eighteen are met by their maps' scripts and by nothing else: they have rows of their own (ow_kalos_legends.js, ow_alola_legends.js)
+// KALOS's five, ALOLA's eighteen and GALAR's seven are met by their maps' scripts and by nothing else: they have rows of their own (ow_kalos_legends.js, ow_alola_legends.js, ow_galar_legends.js)
 export function scriptLegendFor(species) {
 	const here = world.current?.map?.id, v = LEGENDARY_ENCOUNTERS[here];
 	if (!species) return null;
-	if (!v) return kalosLegendAt(here, species) || alolaLegendAt(here, species);
+	if (!v) return kalosLegendAt(here, species) || alolaLegendAt(here, species) || galarLegendAt(here, species);
 	return (Array.isArray(v) ? v : [v]).find(e => e.species === species) || null;
 }
 /** a legendary of UNOVA's homes stands in the way: you stop before it, and Z meets it (the older ones are walked into) */

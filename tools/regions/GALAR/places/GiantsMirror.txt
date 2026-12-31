@@ -1,0 +1,40 @@
+# A stone that leans over a pond as if it were looking for something in its own face.
+place Giant's Mirror   kind route, ground LAYOUT_GALAR_GIANTS_MIRROR, section GIANT'S MIRROR
+	south -> Stony Wilderness, offset -60
+	west -> Dusty Bowl, offset 0
+	north -> Hammerlocke Hills, offset -86
+
+	sign @24,30 "THE GIANT'S MIRROR." "PLEASE THROW NO STONES INTO IT. IT IS VAIN."
+	person beauty#mirror @24,33, faces up
+		"On a calm day you see the stone twice, and yourself twice. That is one too many of each."
+	person old_man_2#mirror @31,12, faces down
+		once: "My eyes are bad, but down there in the pond I see everything sharply. Odd, is it not? Here, I do not need these any more." ; give Wide Lens
+		then: "Now it is blurred down there as well. Hm. Perhaps I ought to have kept them."
+	item Energy Root @item-pungent-root
+	standing PERRSERKER#guardian-perrserker @guardian-perrserker
+		"A helmet, a beard, and under it a cat that has long forgotten that it is one."
+		fight, boss
+	standing MACHAMP#strong-machamp @strong-machamp
+		"Four arms, and none of them is waving."
+		fight
+	standing STEELIX#strong-steelix @strong-steelix
+		"It comes out of the ground here and goes back in over there."
+		fight
+	standing BELLOSSOM#strong-bellossom @strong-bellossom
+		"It dances alone in the golden grass, and does not break a single blade."
+		fight
+	use den(@den-1, giantsmirror-1, SLURPUFF, SLURPUFF)
+	use den(@den-2, giantsmirror-2, GALLADE, GALLADE)
+	use den(@den-3, giantsmirror-3, APPLETUN, APPLETUN)
+	use den(@den-4, giantsmirror-4, MANTINE, MANTINE)
+	use den(@den-5, giantsmirror-5, DUBWOOL, DUBWOOL)
+	use den(@den-6, giantsmirror-6, ALCREMIE, ALCREMIE)
+	use den(@den-7, giantsmirror-7, AEGISLASH, AEGISLASH)
+	use den(@den-8, giantsmirror-8, WHIMSICOTT, WHIMSICOTT)
+	use den(@den-9, giantsmirror-9, INDEEDEE, INDEEDEE)
+	use den(@den-10, giantsmirror-10, SEISMITOAD, SEISMITOAD)
+	hidden Big Mushroom @39,18
+	hidden Great Ball @18,17
+	wild grass: MASKING 8, KOFFING 7, CUBCHOO 6, SKORUPI 5, NICKIT 5, TRANQUILL 5, HIPPOPOTAS 4, ELECTRIKE 4, MACHOP 3, SNOVER 3, PALPITOAD 3, VANILLITE 3, DRILBUR 3, SWINUB 3, JOLTIK 2, GLOOM 2, DOTTLER 2, WOBBUFFET 2, SIRFETCHD 2, CURSOLA 2, ALCREMIE 2, PAWNIARD 2
+	wild water: SHELLOS 50, FRILLISH 31, VANILLITE 16, STARPHIN 8, INKAY 3
+	wild rods: DREDNAW 50, MAREANIE 35, CHINCHOU 10, GYARADOS 5

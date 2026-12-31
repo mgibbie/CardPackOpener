@@ -112,6 +112,8 @@
  "frontier_test.mjs": 5,
  "frontier_town_test.mjs": 385,
  "fruit_trees_test.mjs": 2,
+ "galar_legends_test.mjs": 25,
+ "galar_story_test.mjs": 330,
  "game_corner_vendors_test.mjs": 14,
  "gamecorner_test.mjs": 3,
  "gamepad_core_test.mjs": 0,

@@ -1,0 +1,47 @@
+# Snow, blue spruces, and a sledge lying where it should not.
+place Slippery Slope   kind route, ground LAYOUT_GALAR_SLIPPERY_SLOPE, section SLIPPERY SLOPE
+	east -> Slippery Slope East, offset 0
+	south -> Freezington, offset 14
+	door @station-door -> Crown Tundra Station@mat
+
+	fly @fly-landing
+	sign @7,15 "CROWN TUNDRA. EAST: MAX LAIR. SOUTH: FREEZINGTON. EVERYWHERE ELSE: DOWN."
+	shut @choke-lair, back up, until lair tried "A sledge lies across the path, packed as high as a house. On it is written: PEONY. EXPEDITION. DO NOT PUSH, I MEAN IT."
+	person hiker#sledge @38,29, faces left, until lair tried
+		"He has just left it here! LYING ACROSS! He said: first the LAIR, then the sledge. Forty maps, a cooker, and a wooden PILLOW."
+	person hiker#sledge2 @38,29, faces down, from lair tried
+		"He came back, took the rope over his shoulder and PULLED it. All alone. SINGING."
+	person little_girl#snow @17,17, faces down
+		"I have built a snowman. He has a carrot. Mum says I must not tell anybody where I got a CARROT."
+	person sinnoh_skier_f#slope @28,18, faces left
+		"SLIPPERY SLOPE! It is called that because they already had a sign for GENTLE SLOPE."
+	item Star Piece#odd @item-odd-incense
+	item TM Cosmic Power @item-tr44-cosmic-power
+	hidden Never Melt Ice#snow @hidden-snowball
+	hidden Rare Candy#xs @hidden-exp-candy-xs
+	hidden Rare Candy#s @hidden-exp-candy-s
+	use twig(slope, @hidden-galarica-twig)
+	standing SNORLAX#strong-snorlax @strong-snorlax
+		"A snowdrift. It breathes. The snow on top of it has not melted since autumn."
+		fight
+	standing MAMOSWINE#strong-mamoswine @strong-mamoswine
+		"It has pushed the path clear. YOU are the next thing on the path."
+		fight
+	standing DUBWOOL#strong-dubwool @strong-dubwool
+		"It rolls down the slope, climbs up, rolls down. It has understood holidays."
+		fight
+	standing AMAURA#strong-amaura @strong-amaura
+		"It sings, very quietly, and the light above it turns green."
+		fight
+	standing TREVENANT#strong-trevenant @strong-trevenant
+		"A dead spruce that looks at you."
+		fight
+	use den(@den-1, slipperyslope-1, LAIRON, LAIRON)
+	use den(@den-2, slipperyslope-2, ALTARIA, ALTARIA)
+	use den(@den-3, slipperyslope-3, FROSLASS, FROSLASS)
+	use den(@den-4, slipperyslope-4, DARMANITAN, DARMANITAN_GALAR)
+	use den(@den-5, slipperyslope-5, GREEDENT, GREEDENT)
+	item Full Restore @12,10
+	hidden Never Melt Ice#at-4-30 @4,30
+	hidden Star Piece#at-17-22 @17,22
+	wild grass: SNOM 22, PILOSWINE 12, MIME_JR 10, SMOOCHUM 10, SWINUB 10, JYNX 5, AMAURA 5, DUBWOOL 5, FAFURR 5, FAWNILER 5, WOOLOO 4, SWABLU 4, HATENNA 3, CRYOGONAL 2, MAGBY 2, AUDINO 1, MAGMAR 1, SKWOVET 1, SNEASEL 1, PHANTUMP 1
