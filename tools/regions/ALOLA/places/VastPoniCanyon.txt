@@ -1,20 +1,204 @@
+# Gold rock, shelf upon shelf, and so deep that the evening begins down below at noon. No captain lives here. The canyon does it by itself.
 place Vast Poni Canyon   kind route, ground LAYOUT_ALOLA_VAST_PONI_CANYON
 	south -> Ancient Poni Path, offset -8
 	door @cave-mouth -> room First Cave@south-mouth
 
+	person HAPU hapu#mouth @hapu, faces down, here if last grunts gone and not canyon trial
+		"From here on you do not need a guide. You need shoes." "There is no captain in there. There are only the stones, and what lives between them. My grandfather went in as a boy, and he came out with a grey hair. ONE."
+	person old_woman#mouth @13,20, faces right
+		before light back: "I walk to the first bridge every day. Then I look down. Then I walk home. That's enough for ONE day."
+		then: "The day it went dark I was standing on the bridge. I just stood there. When the light came back I was on the OTHER side. I don't know how."
+	item Max Potion @29,16
+	item Max Revive @6,13
+	wild grass: CRABRAWLER 25, MACHOKE 20, MURKROW 18, BOLDORE 15, SKARMORY 12, MOUNTAM 10
+	wild water: GOLBAT 60, GOLDUCK 32, DARSCALE 8
+	wild rods: MAGIKARP 45, BASCULIN 25, BARBOACH 22, DARSCALE 8
+
 	room First Cave   ground LAYOUT_ALOLA_VAST_PONI_CANYON_FIRST_CAVE
 		door @north-mouth -> room Shelves@first-shelf
+		trainer HARRY veteran-m#cave @6,14, faces right, sees 2
+			BEHEEYEM, BANETTE
+			meet "I was young when I came into this cave. That was this MORNING. Come here, I'll show you how one gets old!"
+			beaten "And now I'm older still."
+			talk "BANETTE used to be a doll. She belonged to my daughter. My daughter's forty. BANETTE is still cross."
+		trainer PERDY hiker#planks @27,15, faces left, sees 2, class Backpacker
+			SPINDA
+			meet "Careful, the plank's wobbling! Or it's SPINDA! Or it's ME!"
+			beaten "It was the plank."
+			talk "SPINDA has never yet fallen in. She staggers so much that she always ends up in the MIDDLE."
+		trainer KENT ace-m#cave @38,15, faces down, sees 3
+			SANDSLASH_ALOLA (Snow Cloak; Icicle Spear, Metal Claw, Slash)
+			meet "My wife and I hike with ICE. Then the drinks stay cold. She's over there. Beat ME first."
+			beaten "Melted."
+			talk "It's our wedding anniversary. She wished for a cave. I'd suggested a hotel WITH a cave."
+		trainer AIMEE ace-f#cave @35,23, faces left, sees 3
+			NINETALES_ALOLA (Snow Warning; Dazzling Gleam, Ice Beam, Ice Shard)
+			meet "KENT has lost? Oh, he always lets people win when he's in love. I DON'T."
+			beaten "...then I suppose I am, too."
+			talk "NINETALES has let it snow a little. In a cave. For US. Isn't that lovely?"
+		item Max Potion#at-21-9 @21,9
+		item Elixer @40,20
+		item Nugget @11,5
+		item Protein @42,5
+		hidden Stardust @42,12
+		rock @37,8
+		rock @38,8
+		wild floor: BOLDORE 30, GOLBAT 28, CARBINK 18, DUGTRIO_ALOLA 16, GROZARD 8
+		wild water: GOLBAT 60, GOLDUCK 32, DARSCALE 8
+		wild rods: MAGIKARP 45, BARBOACH 35, CORPHISH 12, DARSCALE 8
+
 	room Shelves   ground LAYOUT_ALOLA_VAST_PONI_CANYON_SHELVES
 		door @second-shelf -> room 2F@south-mouth
 		door @third-shelf -> room 2F@north-mouth
 		door @third-shelf-cave -> room 2F Deep@south-mouth
 		door @fourth-shelf -> room 3F@south-mouth
 		door @roots -> room Under the Tree@roots
+		person MINA mina#shelf @mina, faces down, here if last grunts gone and not sky black
+			"Shh. The light's just coming round the corner."
+			"I'm a captain. I ought to have a trial. I've got a PICTURE. Would you like to look at it for three hours? That'd be a trial."
+		read @mina-easel
+			before sky black: "The canyon, in gold and violet. Down in the corner a very small person is walking along. It has your bag on."
+			then: "The easel is still here. The picture is black from edge to edge. Below it says: WEDNESDAY."
+		read @photo "A flat stone, quite worn, with the best view in the canyon. Somebody has scratched two feet into it, so that one knows where to stand."
+		trainer ANNA punk-girl#shelf @12,36, faces up, sees 3
+			SCRAFTY
+			meet "I shouted my name down there. It came back and it was ANGRIER. I like this place. FIGHT!"
+			beaten "ANNA! ...anna. ...anna. ...See?"
+			talk "ADAM's across the bridge. We've quarrelled. We shout at each other. The echo always agrees with ME."
+		trainer ADAM punk-guy#shelf @33,35, faces up, sees 3
+			PANGORO, CRAWDAUNT
+			meet "Did she send you? ANNA? Tell her I'm NOT sorry! Tell her LOUDLY! No, first I'll beat you!"
+			beaten "Tell her I'm sorry."
+			talk "PANGORO has a leaf in his mouth. It's the same one as yesterday. Loyal, that's what he is."
+		trainer CURTIS belt#shelf @38,9, faces down, sees 3
+			POLIWRATH
+			meet "I punch the wall, the wall punches back. We've been doing this for eleven years. Now YOU!"
+			beaten "The wall never says a word when it wins. You're nicer."
+			talk "It's got a dent. I'm not saying which of us."
+		trainer HEATHER veteran-f#shelf @43,11, faces left, sees 3
+			TALONFLAME, WAILORD, GLACEON
+			meet "A WAILORD on a ledge, you're thinking. That can't work. YOU just watch how that works!"
+			beaten "It slipped a little. Only a LITTLE."
+			talk "He's always wanted to see the mountains. I couldn't bring the mountains to him."
+		trainer HIROSHI ace-m#lookout @63,9, faces left, sees 3
+			GRAVELER_ALOLA (Galvanize; Rock Blast, Discharge, Stealth Rock, Thunder Punch), LAPRAS (Shell Armor; Ice Beam, Brine, Hydro Pump, Safeguard)
+			meet "From up here I can see everybody who comes. I've been watching you for an HOUR. You went the wrong way twice."
+			beaten "And yet you've got here."
+			talk "The stairs on the left would've been quicker. I called out. You waved."
+		trainer ERIC veteran-m#tree @49,30, faces right, sees 3
+			NOCTOWL, GENGAR, SLOWKING, FLYGON
+			meet "Down there under the tree it gets serious. So up here I look at whether somebody's READY. That's my hobby. Others have a garden."
+			beaten "Ready. More than ready. I'll go and get myself a garden."
+			talk "The tree is older than the canyon. It was standing there, and then the ground went away. It simply held ON."
+		item Full Heal @12,40
+		item X Attack @43,31
+		item Revive @26,12
+		item X Special @40,17
+		item Dusk Ball @60,7
+		item Max Revive#at-66-14 @66,14
+		item X SpDef @60,40
+		hidden Nugget#at-20-7 @20,7
+		use rubble(rubble-55-37, @55,37)
+		use rubble(rubble-56-37, @56,37)
+		wild grass: MIENFOO 20, LYCANROC 16, MACHOKE 16, CARBINK 13, MURKROW 10, SKARMORY 9, JANGMO_O 8, MOUNTAM 8
+		wild water: GOLBAT 60, GOLDUCK 32, DARSCALE 8
+		wild rods: MAGIKARP 45, BASCULIN 25, BARBOACH 22, DARSCALE 8
+
 	room 2F   ground LAYOUT_ALOLA_VAST_PONI_CANYON_2F
+		trainer ZACHARY hiker#second @8,21, faces right, sees 3
+			KABUTOPS, TYRANTRUM
+			meet "I knocked on this wall and it knocked BACK! Then two of them came out! Do you want to meet them?"
+			beaten "Back into the wall, boys. No? Then not."
+			talk "TYRANTRUM doesn't fit through the slot. Sideways neither. We live here now."
+		trainer LYNN veteran-f#second @8,7, faces down, sees 3
+			XATU, DEWGONG, KANGASKHAN
+			meet "XATU told me this morning that somebody would come. And who'd win. He won't tell me the second bit AGAIN."
+			beaten "He KNEW it! That's why he looked like that!"
+			talk "He's looking at the wall again. I'm not asking."
+		trainer JUNKO ace-f#second @28,11, faces left, sees 1
+			MAWILE (Intimidate; Iron Head, Play Rough, Crunch, Sucker Punch), WEAVILE (Pressure; Night Slash, Ice Punch, Punishment, Snatch)
+			meet "This is my corner. It is small, it is dark, and it's MINE. Knock next time!"
+			beaten "All right. You can have HALF."
+			talk "To the south there's a pocket in the rock. I threw something in and now I can't get at it. You've got thinner arms."
+		item Escape Rope @4,19
+		item TM Dazzling Gleam @41,17
+		item X Defend @42,8
+		wild floor: BOLDORE 30, GOLBAT 28, CARBINK 18, DUGTRIO_ALOLA 16, GROZARD 8
+
 	room 2F Deep   ground LAYOUT_ALOLA_VAST_PONI_CANYON_2F_DEEP
 		door @stairs -> room 3F@stairs
+		read @7,16 "Chiselled into the pillar: PUSH, BUT THINK. Below it, much later: I PUSHED FIRST."
+		item Full Restore @11,16
+		boulder @11,18
+		boulder @24,15
+		boulder @20,7
+		wild floor: BOLDORE 30, GOLBAT 25, CARBINK 18, DUGTRIO_ALOLA 14, GROZARD 8, SABLEYE 5
+
 	room 3F   ground LAYOUT_ALOLA_VAST_PONI_CANYON_3F
+		trainer IKAIKA scientist#crystals @15,15, faces left, sees 3
+			MAGNEZONE
+			meet "Every crystal here sings its own note! I'm writing them down! You've just walked right through the SLOW MOVEMENT!"
+			beaten "Bravo. From the top."
+			talk "All together it's a tune. I've nearly got it. I think it's the one from the ferry."
+		item TM Wild Charge @27,9
+		item Nugget#at-4-18 @4,18
+		item Full Restore#at-13-18 @13,18
+		wild floor: BOLDORE 28, GOLBAT 25, CARBINK 21, DUGTRIO_ALOLA 18, GROZARD 8
+
 	room Under the Tree   ground LAYOUT_ALOLA_VAST_PONI_CANYON_UNDER_THE_TREE
 		door @lake-hole -> room Lake@stairs
 		door @bridge -> Vast Poni Canyon Trial Corridor@bridge, open ground
+		person LILLIE lillie#tree @26,8, faces down, here if last grunts gone and not canyon trial
+			heal "I have climbed over everything that was in the way. Now I have a hole in my sock. Show me your POKéMON, I've got everything with me. ...So. Like new."
+		use grunt(tree, @29,11, left, 2, "PAWNIARD", "Yo! Which way's OUT? I've been in here since TUESDAY! Say it, or... FIGHT, I suppose!", "So, no way out, yo.", "Down the tree, up the shelf, through the cave. DOWN the tree. I'm afraid of trees.")
+		person DULSE dulse#tree @squad-3, faces right, here if last grunts gone and not squad test
+			"This bridge leads to a place that we know only from a very old picture."
+		person ZOSSIE zossie#tree @squad-2, faces right, here if last grunts gone and not squad test
+			"Hello! We were quicker! We flew!"
+		shut @choke-squad3, back right, until squad test by DULSE "One moment, please. We should like to know something first."
+		scene The last question of the RECON SQUAD   once, step on @4,20, if last grunts gone and not squad test
+			ZOSSIE "There you are! We were quicker! We flew!"
+			DULSE "You know it now. What sleeps in the light above us has a name. NECROZMA. It was once OUR light. We took from it, for a thousand years. Then it broke."
+			DULSE "Now it is hungry. It is on its way here, to your sun. We have asked in fourteen worlds for somebody to stand in its way. Thirteen said yes."
+			DULSE "Those thirteen are dark today."
+			ZOSSIE "DULSE. Not so FAST. You're frightening everybody."
+			DULSE "I am only frightening myself. I should like to see once more what you can do. Not for the report. For me."
+			battle DULSE#tree (POIPOLE (Beast Boost; Nasty Plot, Poison Jab, Toxic, Fell Stinger; holding Black Sludge))
+				beaten "...There. Now I can feel something in my chest. ZOSSIE, what is that?"
+			heal
+			ZOSSIE "That's HOPE, DULSE! I've read about it! It's ALLOWED to hurt a bit!"
+			DULSE "I shall note it down."
+			DULSE "Go on up. The canyon will look at you. Let it. We shall be there when it gets dark. We are good in the dark. We come from there."
+			set squad test
+			black
+			DULSE vanishes
+			ZOSSIE vanishes
+			light
+		item X Defend#at-25-10 @25,10
+		hidden PP Max @17,6
+		wild floor: MIENFOO 20, LYCANROC 16, MACHOKE 16, CARBINK 13, MURKROW 10, SKARMORY 9, JANGMO_O 8, MOUNTAM 8
+		wild water: GOLBAT 60, GOLDUCK 32, DARSCALE 8
+		wild rods: MAGIKARP 45, BASCULIN 25, BARBOACH 22, DARSCALE 8
+
 	room Lake   ground LAYOUT_ALOLA_VAST_PONI_CANYON_LAKE
+		trainer JOSHAH surfer#lake @33,13, faces right, sees 3
+			GOLDUCK
+			meet "No wind, no wave, no sun. The PERFECT water! Nobody else has understood that! COME ON!"
+			beaten "Flat. As flat as the lake."
+			talk "I've been waiting for a wave since spring. If one comes down here it'll be a really BIG one."
+		trainer TERRY belt#lake @38,15, faces down, sees 1
+			CRABOMINABLE
+			meet "In the dark every blow counts double! Because you can't see it coming! Neither can I! HAAA!"
+			beaten "Who was that?"
+			talk "CRABOMINABLE hit the ladder first. It's shorter now. The ladder."
+		item Rare Candy @8,8
+		item TM Flamethrower @8,22
+		item Star Piece @30,4
+		item Big Pearl @20,26
+		opens @15,10 when sharpedo lent, shut like @15,9
+		opens @15,11 when sharpedo lent, shut like @15,12
+		opens @15,18 when sharpedo lent, shut like @15,17
+		opens @15,19 when sharpedo lent, shut like @15,20
+		wild floor: BOLDORE 30, GOLBAT 28, CARBINK 18, DUGTRIO_ALOLA 16, GROZARD 8
+		wild water: GOLBAT 60, GOLDUCK 32, DARSCALE 8
+		wild rods: MAGIKARP 40, BARBOACH 25, CORPHISH 15, DRATINI 12, DARSCALE 8

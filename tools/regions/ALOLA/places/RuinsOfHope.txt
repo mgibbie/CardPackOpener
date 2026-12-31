@@ -1,7 +1,52 @@
+# Water runs down the walls, a stone lies on an altar, and a girl in too large a hat has been asking the same question for eleven days.
 place Ruins of Hope   kind cave, ground LAYOUT_ALOLA_RUINS_OF_HOPE
 	door @mat -> Poni Breaker Coast@ruins-door
 	stairs @inner-door <-> Inner@mat
 
+	person HAPU hapu#ruins @hapu, faces up, here if poni reached and not hapu kahuna
+		"Shh."
+	person LILLIE lillie#ruins @12,14, faces up, here if hapu met and not hapu kahuna
+		"I have only just got here. I did not want to go in to her. One doesn't interrupt somebody who is asking something."
+	scene The stone falls   once, step on @7,18..@13,18, if hapu met and not hapu kahuna
+		you walk to @10,16
+		"HAPU is standing before the inner door. She has taken off her hat."
+		HAPU "TAPU FINI. It is me again."
+		HAPU "I have brought carrots. I do not know if you like carrots. My grandfather always said you liked fish. I am not so good at fish."
+		HAPU "I have been on all four islands. I saw a boy who laughs when he loses. I saw a girl who had never carried her own bag, and now she carries the whole world in it. I saw people in black who only wanted somebody to call them in to supper."
+		HAPU "I do not know if I am big enough. I am not going to GROW any faster. But I am here. I am always going to be here. That is all I have got."
+		wait 1
+		"It is quiet. Only the water runs."
+		shake
+		cry TAPU_FINI
+		"Something falls. It is not loud. A stone rolls out of the dark, over three steps, and stops at the toe of her shoe."
+		HAPU jumps
+		HAPU "..."
+		HAPU "It is quite warm."
+		you walk to @10,14
+		LILLIE "HAPU! Is that... does that mean..."
+		HAPU "It means that I have work to do."
+		HAPU "Alola. I am HAPU. I am the kahuna of PONI. ...I must practise that. It squeaked at the end."
+		HAPU faces you
+		HAPU "{player}. LILLIE. You want to go to the altar. To that belong two flutes. One is in ... in a drawer, you say? Good. My grandfather hid the other one himself. On EXEGGUTOR ISLAND, quite at the back, on a stand of rock."
+		HAPU "Tell the CHIEF in SEAFOLK that he is to row you over. Tell him it is a kahuna's WORD. He has not heard one for years. He will cry. Do not look."
+		LILLIE "An island! With EXEGGUTOR! I've read about it! I'll run ahead!"
+		HAPU "She runs ahead a lot these days. It suits her."
+		set hapu kahuna
+		black
+		HAPU vanishes
+		LILLIE vanishes
+		light
+	read @13,4 "The table of gifts. A bowl of water, a fish hook, and seven carrots in a row, by size."
+
 	room Inner   ground LAYOUT_ALOLA_ROOM_RUIN_INNER
+		read @4,16 "A picture: a woman in a shell pours a bowl of water over a black field. On the next one it is green. On the third the water has carried away the people, too. The painter was honest."
+		read @7,16 "Scratched into the stone, very low down, as if by a child: HAPU WAS HERE. Beside it in a grown-up's hand: SO WAS I."
+
 	room Altar   ground LAYOUT_ALOLA_ROOM_RUIN_ALTAR
+		standing TAPU FINI @7,9, here if alola champion
+			"Mist comes over the flagstones, up to your knees. It is cool. All at once you cannot think of a single thing you are cross about."
+			"In the mist stands a shell, and in the shell is somebody, looking at you as one looks into a well."
+			cry TAPU_FINI
+			fight, boss
+				ran: "The mist goes back into the wall. Your shoes are clean. They have not been so clean since you bought them."
 	stairs Inner@altar-door <-> Altar@mat

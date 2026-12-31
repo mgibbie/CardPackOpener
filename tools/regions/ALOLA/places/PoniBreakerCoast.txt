@@ -1,4 +1,37 @@
+# Violet stone, white water, and in the middle a hole that spits. The sea has been knocking here for a thousand years. It wants to go to the ruins as well.
 place Poni Breaker Coast   kind sea, ground LAYOUT_ALOLA_PONI_BREAKER_COAST
 	west -> Ancient Poni Path, offset -16
 	door @ruins-door -> Ruins of Hope@mat
 
+	fly @13,18
+	sign @coast-sign "PONI BREAKER COAST. EAST: RUINS OF HOPE." "IF IT GURGLES, STEP BACK. IF IT IS QUIET, STEP BACK FURTHER."
+	read @blow-hole "The hole gurgles. It draws a breath. ...Nothing. You bend over it. THEN it comes."
+	person WIMPOD WIMPOD#coast @wimpod, faces up, until coast wimpod gone
+		cry WIMPOD ; "It has seen you, and it has seen the sea behind it. It takes the sea. On the slab lies something it had just been keeping quite safe." ; give Heart Scale ; set coast wimpod gone
+	trainer JAMIE tourist-m#slabs @13,17, faces left, sees 4, class Sightseer
+		SANDSHREW_ALOLA, PERSIAN_ALOLA
+		meet "I've got the wrong shoes on, the wrong hat, and the wrong guidebook! It's called KANTO ON FOOT! Do you know the way? No? THEN FIGHT!"
+		beaten "It isn't in the book, that."
+		talk "In KANTO there's supposed to be a cave here. I've been knocking on the wall for an hour."
+	trainer DEREK swim-m#west @24,22, faces down, sees 3
+		DRAGALGE
+		meet "This is a bit of seaweed. LOOK at it closely. Closer. Closer..."
+		beaten "Now it's just seaweed."
+		talk "DRAGALGE spits poison. In the water one notices it only by the fact that all the others get out."
+	trainer KYLIE swim-f#twins-one @36,24, faces up, sees 3
+		LUMINEON
+		meet "ASHLYN! There's someone! I'll have them FIRST! You had the last one!"
+		beaten "ASHLYN! You can have them now!"
+		won: give TM Waterfall "It's no use to us here. There isn't a waterfall. We've looked."
+		talk "We swim round PONI every morning. She goes left and I go right. Where we meet there's breakfast."
+	trainer ASHLYN swim-f#twins-two @38,24, faces up, sees 2
+		LANTURN
+		meet "She ALWAYS says it was my turn last! It was hers! ALL RIGHT, come here!"
+		beaten "KYLIE! It was YOUR fault!"
+		won: give TM Surf "Out of spite. SHE wanted to keep that one."
+		talk "LANTURN shines for us when we're out too long. We're always out too long."
+	item Big Pearl @42,18
+	hidden Calcium @31,18
+	wild grass: WIMPOD 20
+	wild water: TENTACRUEL 30, LUMINEON 25, WAILMER 21, PELIPPER 20, GASTRODON 20, HYDROTAUR 8, CLAWITZER 6, LAPRAS 5, WAILORD 3, DRAGALGE 2
+	wild rods: MAGIKARP 65, WAILMER 52, CARVANHA 18, HYDROTAUR 8, RELICANTH 5, GYARADOS 3, WAILORD 3, SHARPEDO 3

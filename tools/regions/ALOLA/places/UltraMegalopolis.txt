@@ -1,3 +1,31 @@
+# A city that has turned out its lights. Behind every window sits somebody and keeps quiet, so as not to use anything up.
 place Ultra Megalopolis   kind city, ground LAYOUT_ALOLA_ULTRA_MEGALOPOLIS
 	door @tower-door -> Megalo Tower@mat
 
+	person DULSE dulse#city @8,20, faces right
+		before light back: "Everybody is at home. They have been for a very long time. They are looking at you through the blinds. It is a great compliment."
+		before squad home: "Somebody opened a window this morning. Only one. The street stood still and looked at it."
+		then: "There are children on the road now. They are afraid of the sun. Then they are not. It takes four minutes. I have timed it."
+	person ZOSSIE zossie#city @8,21, faces right
+		before light back: "That's my HOUSE there! No, the one behind it! No, you can't see it. It's DARK. But it's there!"
+		then: "I have a SHADOW, {player}! It does everything that I do! Do YOU have one? You have! Do they KNOW each other?"
+	person PHYCO phyco#city @13,19, faces left
+		before light back: "I am the captain of this squad. I sent two children into fourteen worlds because I did not dare to go myself. If you see them, tell them that supper is on the table."
+		then: "They have come home. I had the soup kept warm for eleven years. It was still good."
+	person SOLIERA soliera#city @14,19, faces left
+		before light back: "The tower stands at the end of the road. It is the only light we have got. IT is sitting on top of it. It is not wicked, you know. It is only broken. We broke it."
+		then: "We have understood something. One does not TAKE light. One asks. We ask every morning now. At first the whole street felt rather silly."
+	person POIPOLE POIPOLE#left @poipole, faces down, here if light back and not poipole taken
+		ask "POIPOLE sits on its little bag, and looks up as you come. It has been waiting for you here. Will you take it?"
+			yes: cry POIPOLE ; give pokemon POIPOLE ; "It has packed ONE thing: a picture of itself, painted with poison. It is quite a good likeness." ; set poipole taken
+			no: "It nods, and unpacks its picture again. It will ask tomorrow."
+	scene A dark city   once, on enter, until light back
+		"You slide off the beast's back. The ground is smooth, and quite cold. There is no wind, and there is no smell."
+		"One road shines. It leads north, to the only tower that has a light on it. Somewhere up there somebody roars, and at every roar all the blinds in the city tremble."
+	scene The way back   every time, step on @12,46, if light back
+		ask "The hole you came through hums. Back to ALOLA?"
+			yes: black ; shake ; warp to Altar of The Sunne@12,12
+			no: you walk to @12,44
+	scene Not yet   every time, step on @12,46, until light back
+		"The beast shakes its head. ALOLA is dark. There is only one way today."
+		you walk to @12,44

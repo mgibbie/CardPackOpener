@@ -126,9 +126,9 @@ place Aether Paradise   kind building
 			set poni reached
 			warp to Seafolk Village@ferry
 		# ---- the call for help
-		person LILLIE lillie#call @23,10, faces down, here if squad home and not coat taken off
+		person LILLIE lillie#call @23,10, faces down, from squad home, until coat taken off
 			"There you are! Thank goodness! They came out of the SKY! In a ZEPPELIN! With an R on it!"
-		scene The letter R   once, step on @35,18, @37,18, @20,14..@24,14, if squad home and not rocket news heard
+		scene The letter R   once, step on @35,18, @37,18, @20,14..@24,14, if hall greeted and north door and squad home and not rocket news heard
 			you walk to @23,12
 			LILLIE "{player}! You heard my call! Men in black have taken our house! They have turned it into a CASTLE, overnight, with TOWERS!"
 			LILLIE "MOTHER was in there! And WICKE! GLADION ran straight in and has not come out!"
@@ -303,9 +303,9 @@ place Aether Paradise   kind building
 			then: "I have seen nothing. I am new here. I only came for the boots."
 		person LILLIE lillie#hall @25,7, faces left, from squad home, until coat taken off
 			"FABA stands in front of the north door. In a new coat."
-		person FABA faba#rocket @21,6, faces down, here if squad home and not coat taken off
+		person FABA faba#rocket @21,6, faces down, from squad home, until coat taken off
 			"Admire the coat. Black. It makes one taller."
-		scene The new coat   once, step on @20,7..@24,7, if rocket news heard and not coat taken off
+		scene The new coat   once, step on @20,7..@24,7, if goods lift and north door and squad home and rocket news heard and not coat taken off
 			FABA "HA! There they are, the good ones! Look at me! VICE EXECUTIVE of TEAM RAINBOW ROCKET! They RECOGNISED me!"
 			LILLIE "FABA. MOTHER gave you a second chance."
 			FABA "She gave me PAPER CLIPS!"
@@ -319,11 +319,11 @@ place Aether Paradise   kind building
 			LILLIE "I know. Sit down there. WICKE will bring you a blanket. That is what we do here: blankets."
 			FABA "...I opened the gate for them, yes. But the one with the quiet voice frightens me. He looks at people as one looks at a bill."
 			LILLIE "We are going in, {player}. GUZMA is already standing out there. He has shouted at the castle for an hour. It has not answered."
+			set coat taken off
 			black
 			FABA vanishes
 			LILLIE vanishes
 			light
-			set coat taken off
 		scene To the castle   every time, step on @21,4..@22,4, if coat taken off and not giovanni lost
 			"Through the glass you see towers where yesterday there was a garden."
 			black

@@ -1,4 +1,67 @@
+# One road, seven bridges, and at the end of each somebody who has been waiting. Nobody gets round. Nobody really wants to, either.
 place Poni Gauntlet   kind route, ground LAYOUT_ALOLA_PONI_GAUNTLET
 	south -> Poni Coast, offset -8
 	north -> Battle Tree, offset -2
 
+	trainer KYLE scientist#bridge @5,61, faces down, sees 3
+		DITTO, PORYGON_Z
+		meet "Seven bridges, eight people! I've calculated your chances! They are... that can't be right. I'll calculate it AGAIN, by HAND!"
+		beaten "It was right."
+		talk "DITTO has turned into me. It stood here while I was at lunch. It wins MORE than I do."
+	trainer SHERI veteran-f#bridge @15,56, faces left, sees 3
+		JELLICENT, PYROAR, FROSLASS
+		meet "Water, fire, ice. And then me. Most people are most afraid of ME."
+		beaten "I'm not at all angry. Look. I'm smiling."
+		talk "It's called the GAUNTLET because one throws it down. I've thrown both of mine in the river. My hands are cold."
+	trainer TROY punk-guy#bridge @21,45, faces down, sees 3
+		HONCHKROW
+		meet "This bridge belongs to ME. And to HONCHKROW. Well, HONCHKROW thinks it's only HIS."
+		beaten "He says you can go. I wasn't asked."
+		talk "He sits on the railing and people give him things. I sit beside him. I get NOTHING."
+	trainer YUHO hiker#bridge @11,43, faces right, sees 3, class Backpacker
+		AMBIPOM
+		meet "AMBIPOM's holding my rucksack, my map, my sandwich AND my hat! I've got BOTH HANDS FREE! COME ON!"
+		beaten "Hands up. All SIX."
+		talk "It ate the sandwich. It's still holding the paper, and it's looking at me so innocently."
+	trainer TRACY belt#bridge @7,35, faces left, sees 2
+		HAWLUCHA, MACHAMP
+		meet "I train under the waterfall! It has been hitting me on the head for nine YEARS! What did you say? LOUDER!"
+		beaten "WHAT? I'VE LOST? ...OH."
+		talk "PARDON? THE WEATHER? YES, VERY WET!"
+	trainer TSUNEKAZU veteran-m#bridge @17,27, faces left, sees 3
+		HOUNDOOM, MAGMORTAR, VOLCARONA
+		meet "Three fires, and all round us water. That is what I call courage. My wife calls it something else."
+		beaten "And out."
+		talk "In winter people come up here only to stand next to us. Nobody fights then. We make tea on MAGMORTAR."
+	trainer MARIE punk-girl#bridge @19,19, faces right, sees 3
+		LYCANROC_MIDNIGHT
+		meet "We've been howling at the falls all night. The falls are LOUDER. We're in a bad mood. BOTH of us!"
+		beaten "Awooo. ...That was him."
+		talk "He only stands on two legs so that he can put his hands in his pockets. He hasn't GOT any pockets."
+	trainer NOBUKO veteran-f#last @17,8, faces down, sees 3
+		COMFEY, WHIMSICOTT, LILLIGANT
+		meet "Seven bridges! And not one flower along the way! So I brought some. The last bridge ought to smell NICE."
+		beaten "One for your buttonhole. You have earned it."
+		talk "Up there under the tree stand two young men. One doesn't say anything, and the other says too much. I've made them BOTH a garland."
+	trainer MINA mina#falls @mina, faces down, from alola champion, class Captain
+		KLEFKI (Prankster; Dazzling Gleam, Flash Cannon, Light Screen, Reflect), GRANBULL (Intimidate; Crunch, Play Rough, Earthquake, Stone Edge), SHIINOTIC (Effect Spore; Spore, Moonblast, Dream Eater, Giga Drain), WIGGLYTUFF (Cute Charm; Dazzling Gleam, Hyper Voice, Flamethrower, Ice Beam), RIBOMBEE (Shield Dust; Pollen Puff, Dazzling Gleam, Psychic, Energy Ball)
+		meet "Hm? ...You're standing in the white. That's all right. The water looks better with somebody in front of it." "I'm AWAKE today. That happens. Shall we make use of it?"
+		beaten "Now I'm tired. A GOOD tired."
+		won: give PP Max "I found that in my paint box. I don't know what colour it is."
+		talk "I've been painting water for eleven days. It never holds still. I'm not cross with it."
+	person old_man_2#trade @trade, faces left
+		trade BEWEAR for TAUROS named RUCKUS, holding Silk Scarf
+			ask "TAUROS and I have been going up and down this road for thirty years. My back is done for. I'd like something that HUGS. A BEWEAR?"
+			done "Careful, careful... oh. OH. My back! It has gone CRACK, and it's all right AGAIN!"
+			no "Then I'll lean on this rock. It's not the same."
+	item Guard Spec @28,71
+	item Miracle Seed @1,62
+	item Big Pearl @24,54
+	item Metal Coat @30,48
+	item Max Elixer @4,41
+	item Zinc @3,30
+	item Full Restore @27,29
+	hidden PP Up @13,19
+	wild grass: PELIPPER 25, GRANBULL 20, LICKITUNG 20, INKAY 15, GOLDUCK 10, BEWEAR 10, OWLMINOUS 6, SIBERIZEN 6, GUMSHOOS 5, RATICATE_ALOLA 5
+	wild water: THRASHARK 8
+	wild rods: MAGIKARP 79, BARBOACH 56, DRATINI 5, GYARADOS 3, WHISCASH 3, DRAGONITE 3, DRAGONAIR 3

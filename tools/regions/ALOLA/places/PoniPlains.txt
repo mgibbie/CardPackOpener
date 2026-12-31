@@ -1,6 +1,79 @@
+# So wide that you can see tomorrow's weather. The grass runs before the wind, and everything else runs through the grass.
 place Poni Plains   kind route, ground LAYOUT_ALOLA_PONI_PLAINS
 	south -> Poni Grove, offset -2
 	west -> Poni Meadow, offset 0
 	north -> Poni Coast, offset 16
 	door @grotto-door -> Plains Grotto@mouth
 
+	sign @trainer-tips "TRAINER TIPS." "IF YOU SEE GRASS MOVING, IT IS THE WIND. IF THE GRASS SEES YOU, IT IS NOT THE WIND."
+	# ---- the camp by the leaning tree
+	person ROCKET GRUNT rainbow-m#camp-one @9,25, faces right, until giovanni lost
+		"The boss wants beasts. ULTRA ones. They come through HERE, it says in the plan. We've been sitting here for days. So far one BUTTERFREE."
+	person ROCKET GRUNT rainbow-m#camp-two @14,25, faces left, until giovanni lost
+		"Nobody climbs that tree! That's the look-out! ...I can't get up it myself. But nobody ELSE does either."
+	shut @choke-giovanni, back down, until giovanni lost "Between the trunk and the rock a rope is stretched, and a sign hangs on it: PROPERTY OF TEAM RAINBOW ROCKET. AND THE TREE. AND THE MEADOW. AND YOU."
+	read @leaning-tree
+		before giovanni lost: "One old tree leans on the cliff as if it were tired. One could walk up it. One could, if there were no camp in front of it."
+		then: "The camp is gone. In the grass lie a tin, a sock and a plan. Somebody has drawn a BUTTERFREE on the plan, very lovingly."
+	# ---- the rope across the north road
+	person LOOKER looker#rope @43,5, faces left, until celesteela caught up
+		"Good day. This road is closed. Officially it's because of FALLING ROCKS. Unofficially the rocks have been EATEN."
+		"I'm not from the police. I'm a completely ordinary walker. In a coat. With a rope."
+	person OFFICER policeman#rope @looker, faces down, until guzzlord caught up
+		"Orders from above. Nobody gets through to the coast. From up here you can hear it sometimes. It sounds like somebody eating gravel."
+	shut @choke-guzzlord, back down, until guzzlord caught up by OFFICER "I'm sorry. Not even a CHAMPION. ESPECIALLY not. They always want to go and look."
+	# ---- the trainers
+	trainer LEON veteran-m#west @21,31, faces left, sees 3
+		SKARMORY, ARAQUANID, ELECTIVIRE
+		meet "Forty years I've been walking across these plains. I've never got to the end. That's what's good about them. ON GUARD!"
+		beaten "A little further, then."
+		talk "I've got a hut. Somewhere. I go for a walk in the morning, and in the evening it's always somewhere ELSE."
+	trainer RYAN hiker#west @9,43, faces down, sees 1
+		AERODACTYL
+		meet "I found him in a stone! In a STONE! And he looked at me as if I'D woken HIM too early! WHICH I HAD!"
+		beaten "Back to bed, old boy."
+		talk "He's still got the time difference. A hundred million years. That takes a week or two."
+	trainer ANGELA ace-f#middle @28,40, faces right, sees 3
+		GOREBYSS (Swift Swim; Psychic, Aqua Tail, Coil, Hydro Pump), LURANTIS (Contrary; Leaf Storm, Solar Blade, Leaf Blade, Sunny Day)
+		meet "The wind has blown my hat to the NORTH. Then to the WEST. It's working its way round. While we wait: FIGHT!"
+		beaten "There it goes again."
+		talk "I've stopped running. It comes past every two hours. I'll just grab it."
+	trainer SHERIFF policeman#east @62,25, faces right, sees 3
+		STOUTLAND
+		meet "HALT! Your name! Where from! Where to! ...Sorry. There's nobody else here, and I have to stay in practice."
+		beaten "You may go on. With my compliments."
+		talk "My name's SHERIFF. That's my FIRST name. My mother knew what she wanted."
+	trainer DEXIO dexio#plains @25,50, faces left, sees 3, class Pokémon Trainer
+		ESPEON (Synchronize; Psychic, Shadow Ball, Dazzling Gleam, Power Swap), RAICHU_ALOLA (Surge Surfer; Psychic, Thunderbolt, Light Screen, Reflect), SLOWKING (Regenerator; Psychic, Power Gem, Ice Beam, Flamethrower), METAGROSS (Clear Body; Meteor Mash, Zen Headbutt, Bullet Punch, Brick Break), ALAKAZAM (Magic Guard; Psychic, Psyshock, Focus Blast, Energy Ball)
+		meet "Ah! The champion, in person! SINA said, let them have some PEACE. But I leave tomorrow, and I would never forgive myself. EN GARDE!"
+		beaten "Magnificent! I must write that down before I start crying."
+		won: give Alakazite "My professor collects stones like this. He has two of these. He has ONE of these. I am a bad assistant and a good loser."
+		talk "We leave with a trunk full of notes and one shell. SINA says the shell is the more important of the two."
+	person COLE ace-m#rest @39,11, faces right, until LEON #west beaten and RYAN #west beaten and ANGELA #middle beaten and SHERIFF #east beaten and DEXIO #plains beaten
+		"I only fight whoever has beaten all the others here. Not out of pride. I've got THREE DRAGONS. That's a lot of food for one fight."
+	trainer COLE ace-m#fight @40,11, faces left, from LEON #west beaten and RYAN #west beaten and ANGELA #middle beaten and SHERIFF #east beaten and DEXIO #plains beaten
+		DRUDDIGON (Rough Skin; Dragon Claw, Night Slash, Slash), DRAGALGE (Adaptability; Dragon Pulse, Hydro Pump, Sludge Bomb), KOMMO_O (Bulletproof; Dragon Claw, Close Combat, Dragon Dance; holding Dragon Fang)
+		meet "All of them? Even DEXIO? He cried, didn't he? He always cries. Then I'll wake the three of them. STAND BACK."
+		beaten "They're asleep again. That's a compliment. They only sleep when they're content."
+		won: give TM Dragon Pulse "I know it by heart. And by the burn marks."
+		talk "The one in the middle snores in three voices."
+	standing AGGRON @aggron, faces down
+		"An AGGRON has dug itself a hollow, and has planted a tree round it. Quite small trees. In rows. It looks up. You are standing on one."
+		cry AGGRON
+		fight
+			gone: "It pats the earth flat again where you were standing."
+			ran: "It pats the earth flat again where you were standing. Then it points to the way round."
+	item X Defend @9,7
+	item Star Piece @3,45
+	item TM Thunderbolt @30,3
+	item Star Piece#at-72-4 @72,4
+	item Carbos @56,44
+	item Carbos#at-72-47 @72,47
+	hidden PP Max @23,20
+	berry Lum @8,40
+	berry Oran @9,40
+	berry Pecha @8,41
+	rock @17,12
+	rock @18,12
+	rock @19,12
+	wild grass: COTTONEE 19, TRUMBEAK 15, GUMSHOOS 15, RATICATE_ALOLA 15, MILTANK 10, TAUROS 10, FEAROW 7, ALPALAINE 6, YUVIRRO 6, PELIPPER 5, MUDSDALE 5, PETILIL 5, HARIYAMA 4, HYPNO 4, PRIMEAPE 2, PYROAR 2, CRABRAWLER 2, TOUCANNON 2, SCYTHER 1, BRAVIARY 1, AIPOM 1, EMOLGA 1, CHANSEY 1, MANDIBUZZ 1, AMBIPOM 1, BLISSEY 1

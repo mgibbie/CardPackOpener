@@ -1,2 +1,13 @@
+# The same steps, the same sky, and everything the other way round. It is so quiet that you can hear the stars going about their business.
 place Mirrored Altar   kind route, ground LAYOUT_ALOLA_MIRRORED_ALTAR, section Altar
 
+	person old_woman#mirror @16,26, faces left
+		"Good evening. Or good morning, with you. I live here. On the other side I live there. We wave to each other, in puddles." "Your other self was here yesterday. It has a tidy bag. I hope that doesn't hurt."
+	person CHILD OF STARS COSMOEM#mirror @child-of-stars, faces down
+		before mirror gift: cry COSMOEM ; "A small, hard, dark thing floats above the stand. It is asleep. It belongs to THIS sky, one can see that. You don't pick up somebody who is sleeping at home." ; "But beside it, on the stone, lies something that has fallen down from up there, and nobody seems to be missing it." ; give Star Piece 3 ; set mirror gift
+		then: cry COSMOEM ; "It turns round in its sleep. For a moment you smell flowers, and a very old ribbon."
+	read @flute-stand "In the hollow lies a flute. It is exactly like yours, but the holes are on the other side. You leave it there. Somebody will be along."
+	scene Back through the water   every time, step on @hole-back
+		ask "A puddle stands in the stone. In it is the altar, the right way up. Step in?"
+			yes: black ; shake ; warp to Altar of The Sunne@12,18
+			no: you walk to @7,11

@@ -1,4 +1,29 @@
+# Violet from edge to edge. Whoever stands here lowers their voice, even the brook. Only behind it, in the rock, somebody is chewing.
 place Poni Meadow   kind route, ground LAYOUT_ALOLA_PONI_MEADOW
 	east -> Poni Plains, offset 0
 	door @resolution-cave-door -> Resolution Cave@east-mouth
 
+	trainer MEREDITH beauty#stage @29,18, faces left, sees 3, class Actor
+		ORICORIO_SENSU
+		meet "I am playing a widow. It is a silent part. I have been talking about it for an hour. ORICORIO! Your ENTRANCE!"
+		beaten "I am dying. Beautifully. Slowly. Still. There."
+		won: give TM Swords Dance "The producer cut the scene with the swords. I still have the swords."
+		talk "ORICORIO drank from the violet flowers. She was quite cheerful before. Now she reads poems."
+	read @photo-spot "A flat stone. From here you can see all the bridges at once, and each one is upside down in the water as well."
+	person OFFICER policeman#cave @rope, faces up, until celesteela caught up
+		"The world police. The cave is closed. Even to a CHAMPION. ANABEL's orders. She says: not until the others are caught. One at a time."
+	shut @choke-hunt4, back down, until celesteela caught up by OFFICER "Please keep back from the rope. It is only a rope."
+	read @fishing-hole "The water boils over with fish here. One looks out, sees you, and tells the others."
+	person ORICORIO ORICORIO_SENSU#meadow @26,13, faces down
+		cry ORICORIO_SENSU ; "It is dancing by itself, very slowly. It is as if it were dancing with somebody who isn't there any more. You stop until it has finished."
+	item Honey @33,9
+	item Honey#at-44-26 @44,26
+	item TM Overheat @15,28
+	item White Herb @46,10
+	item Calcium @16,12
+	item Max Potion @31,27
+	item Max Revive @19,28
+	hidden Poison Barb @11,17
+	wild grass: COTTONEE 30, RIBOMBEE 25, FLOETTE 23, ORICORIO 20, PETILIL 10, SPLENDIFOWL 8, MISDREAVUS 5, ORICORIO_SENSU 2
+	wild water: SYRENTIDE 8
+	wild rods: MAGIKARP 79, BARBOACH 56, DRATINI 5, GYARADOS 3, WHISCASH 3, DRAGONAIR 3

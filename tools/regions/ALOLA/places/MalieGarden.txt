@@ -143,8 +143,8 @@ place Malie Garden   kind route, ground LAYOUT_ALOLA_MALIE_GARDEN
 			caught: set celesteela caught up ; "Nine hundred and ninety-nine kilos, and it fits in the hand. The bridge gives a sigh."
 			ran: "It has not moved. It has not even noticed that you were here."
 	scene The rope comes down   once, step on @20,34..@26,34, if celesteela caught up and not guzzlord caught up
-		ANABEL appears at @23,31
-		ANABEL walks to @23,33
+		ANABEL appears at @27,33
+		ANABEL walks to @25,33
 		ANABEL "I watched from the bridge. LOOKER held my sleeve the whole time. He thought I didn't notice."
 		ANABEL "There is one left. The largest. We call it GUZZLORD, because it does nothing but eat. It is on PONI, in RESOLUTION CAVE. We have stretched a rope in front of it. As if that would help."
 		ANABEL "Ten years ago LOOKER, NANU and a third stood before one like that. She did not come back. LOOKER has never told me. He talks in his sleep."

@@ -1,5 +1,45 @@
+# The end of the island, the end of the wave. Nobody is here to see how good you are, except a swimmer, and she is asleep.
 place Poni Beach   kind sea, ground LAYOUT_ALOLA_PONI_BEACH
 	east -> Poni Wilds, offset -4
 	door @surf-hut-door -> room Surf Hut
 
+	fly @fly-landing
+	person MAKANI surfer#mantine @23,19, faces right
+		before mantine open: "MANTINE takes you across, but only if you can stand up on him. That's taught by my cousin NALU, at BIG WAVE BEACH. All of us are cousins. It's a large wave." 
+		if ulaula beach:
+			choose "The long wave goes out from here. Where to?" Big Wave Beach, Heahea Beach, Ula'ula Beach
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@landing
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@landing
+				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
+				leave: "Good. Then I'll go on looking. That's half of it."
+		then:
+			choose "The long wave goes out from here. Where to?" Big Wave Beach, Heahea Beach
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@landing
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@landing
+				leave: "Good. Then I'll go on looking. That's half of it."
+	person MANTINE MANTINE @mantine, faces up
+		cry MANTINE ; "It has swum right round ALOLA, and it isn't even out of breath. You are, from looking at it."
+	scene The last beach   once, on enter
+		"A beach like a keyhole. There is one wave, one board, and one line of footprints. It leads into the water, and it does not come out again."
+		"...It comes out again over there. Good."
+		set poni beach
+	read @score-board "BEST TIMES, PONI. FIRST: MAKANI. SECOND: MAKANI. THIRD: MAKANI'S MANTINE, ALONE."
+	person swimmer-m#pearl @6,22, faces right
+		"I'm hiding something behind my back. No. I'm standing in front of something. No. There isn't ANYTHING here. Go on looking over there."
+	person swimmer-f#sun @25,20, faces down
+		"...hm? ...Is it Tuesday? ...Then I still have two days."
+	person little_boy#board @20,11, faces left
+		once: "I built a castle here, and dug deep, and there was gold in it! Mum says people who find gold don't tell anybody. So I'm telling only YOU. Here. It's too HEAVY for me." ; give Nugget
+		then: "I'm digging deeper now. If I come out on the other side I'll WAVE."
+	item Max Repel @27,9
+	hidden Big Pearl @18,9
+	hidden Big Pearl#at-18-7 @18,7
+	hidden Pearl @5,22
+	wild water: STARPHIN 8
+	wild rods: STARPHIN 8
+
 	room Surf Hut   ground LAYOUT_ALOLA_PONI_BEACH_SURF_HUT
+		person surfer#hammock @1,3, faces right
+			"Shhh. I'm working. I am the hut."
+		read @best-times "The times of the year, in chalk. Under them, in another hand: IT IS NOT ABOUT THE TIME. Under that, in the first hand: SAYS THE SLOWEST."
+		read @counter "BOARDS FOR HIRE. TAKE ONE. BRING IT BACK. OR BRING BACK ANOTHER ONE."

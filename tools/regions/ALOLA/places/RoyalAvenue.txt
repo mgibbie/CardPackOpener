@@ -185,7 +185,9 @@ place Royal Avenue   kind town, ground LAYOUT_ALOLA_ROYAL_AVENUE
 			KAGETORA "Take this. It feeds whoever holds it, a little, all the time. That is what a teacher should be, too."
 			give Leftovers
 			set all masters found
-			KAGETORA goes home
+			black
+			KAGETORA vanishes
+			light
 		person KAGETORA veteran-m#after @5,6, faces down, from all masters found
 			"We meet every Thursday now, by the frozen peas. The nine of us. The seventeen of us."
 		person DRIFLOON DRIFLOON#mart @drifloon, faces down
