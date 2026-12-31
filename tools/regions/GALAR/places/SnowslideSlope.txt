@@ -1,6 +1,156 @@
+# Birches, bricks and blizzards. Up here even the path is out of breath.
 place Snowslide Slope   kind route, ground LAYOUT_GALAR_SNOWSLIDE_SLOPE, section SNOWSLIDE SLOPE
 	south -> Giant's Bed East, offset -14
 	door @iceberg-ruins-door -> Iceberg Ruins@mat
 	door @tunnel-mouth -> Tunnel To the Top@south-mouth
 	door @alcove-mouth -> Tunnel To the Top@alcove-mouth
 
+	shut @choke-horse, back down, until horse fled "A wall of old ice fills the mouth of the tunnel. Far inside it something has scratched at it. With hooves."
+	shut @choke-horse-alcove, back down, until horse fled "Ice, from top to bottom. It is older than the village."
+	shut @choke-iron, back down, until iron still "A door without a keyhole and without a word on it. It is blank. It waits its turn."
+	sign @13,45
+		before iron still: "A stone slab beside the door. It is blank."
+		then: "Light runs over the slab, and there are dots, and the dots can be read: LET THE COLD WALK BEFORE YOU. DO NOT HURRY. IT DOES NOT."
+	person watt#foot @watt-trader, faces right
+		"Everything for up there. Down here I am the last shop. Up there I would be the ONLY one. I have thought about it. Too COLD."
+		sells Hyper Potion, Full Restore 3000, Revive, Ultra Ball, Ice Heal, TM Blizzard 10000, TM Fire Blast 10000
+	person PLOT hiker#plot @12,66, faces down
+		before king remembered: "Somebody once had a bed here. In the SNOW. People had ideas in those days."
+		before seeds given: "White carrots used to grow here, grandpa told me. The seeds are down in the village."
+		before ice carrot or shade carrot: "Are those the OLD ones? A white one would come up here. It needs frost, otherwise it sulks."
+		before horse fled: "One tuft. It is all there ever is. And IT has already heard."
+		then: "The ice up there BURST! I was sitting on it a minute before! For my LUNCH!"
+	scene The white carrot   once, talk to PLOT#plot, if seeds given and not ice carrot and not shade carrot
+		ask "Seven seeds, white as teeth. Plant them here, in the snow? Then the WHITE horse will come, and only that one."
+			yes: "You press the seeds through the snow. The frost shuts over them." ; black ; light ; "And there is the tuft. White, with a blue root that crackles." ; set ice carrot
+			no: "Then by the graves, down in the OLD CEMETERY. There it comes up black." ; end for now
+		"From above comes a whinny like breaking ice. Snow slides off the birches."
+		PLOT "Down to the VILLAGE with you! It is QUICKER than we are!"
+	person HORSE GLASTRIER#home @16,69, faces left, here if king rides and not ice horse
+		"GLASTRIER is standing in the driven snow. The snow makes a detour round it."
+	scene The ice has hooves   once, talk to HORSE#home, if king rides and not ice horse
+		cry GLASTRIER
+		battle wild GLASTRIER, boss
+			gone: "It snorts, and your eyebrows freeze. Then it lowers its head as far as your hand. That is a great deal, for this horse." ; give pokemon GLASTRIER ; set ice horse
+			caught: "The BALL is white with frost, and stamps. Once. Then it is content." ; set ice horse
+			ran: "It turns its great back on you." ; end for now
+		black
+		HORSE vanishes
+		light
+	# ---- the bird that becomes three
+	person ICEBIRD ARTICUNO_GALAR#one @roaming-articuno, faces down, here if tree fight and not icebird done
+		"Three of them float over the snow, all violet, all with the same mask, all looking at you as if you were a stain."
+	person ICEBIRD ARTICUNO_GALAR#two @9,8, faces down, here if tree fight and not icebird done
+		"It does not move. It does not breathe, either."
+	person ICEBIRD ARTICUNO_GALAR#three @13,9, faces down, here if tree fight and not icebird done
+		"The snow falls straight through it."
+	scene Three and one   once, talk to ICEBIRD#one, if tree fight and not icebird done
+		choose "Only one of the three is real. Which?" Eyes shut, Wings raised, Smiling
+			Eyes shut: "It bursts like a soap bubble. The others laugh without a sound, and change places." ; end for now
+			Wings raised: cry ARTICUNO_GALAR ; "The other two go out. The last one lowers its wings, offended."
+			Smiling: "Your hand goes through it. None of them was smiling. You only WISHED it." ; end for now
+			leave: "They hang there and wait. They have got time and are looking down on you." ; end for now
+		battle wild ARTICUNO_GALAR, boss
+			gone: "It adjusts its mask. Then it nods, by about the width of a feather." ; set icebird done
+			caught: "The BALL lies in the snow. For a moment there are three of it. Then only one." ; set icebird done
+			ran: "Three again. All of them turn away." ; end for now
+		black
+		ICEBIRD vanishes
+		light
+	item TM Close Combat @item-tr53
+	item Shell Bell#throat @item-throat-spray
+	item TM Ice Beam @item-tr05
+	item X Speed @item-eject-pack
+	item TM Ally Switch @item-tr83
+	hidden Star Piece#wish @hidden-wishing-piece
+	standing SNOM#strong-snom @strong-snom
+		"It is eating snow. It has got a great deal ahead of it."
+		fight
+	standing AMAURA#strong-amaura @strong-amaura
+		"It is looking for its mother. Its mother is standing behind YOU."
+		fight
+	standing DRUDDIGON#strong-druddigon @strong-druddigon
+		"It has got frozen feet and lays the blame on you."
+		fight
+	standing DUBWOOL#strong-dubwool @strong-dubwool
+		"A snowball with horns."
+		fight
+	standing METANG#strong-metang @strong-metang
+		"It hovers over the ruins and is reading them."
+		fight
+	standing AURORUS#strong-aurorus @strong-aurorus
+		"It walks, and over its back walks the light of the north."
+		fight
+	standing METAGROSS#strong-metagross @strong-metagross
+		"Four legs, four brains. All four consider you an error in the sum."
+		fight
+	standing WEAVILE#strong-weavile @strong-weavile
+		"It has written something in the snow. It is a price."
+		fight
+	standing TREVENANT#strong-trevenant @strong-trevenant
+		"The birches have moved away from it a bit."
+		fight
+	standing CRYOGONAL#strong-cryogonal @strong-cryogonal
+		"The snow is falling upwards. There is the reason."
+		fight
+	standing GLALIE#strong-glalie @strong-glalie
+		"It has bitten a birch. The birch is ice now."
+		fight
+	standing BEARTIC#strong-beartic @strong-beartic
+		"Its breath is a sword. It is breathing out."
+		fight
+	standing VANILLUXE#strong-vanilluxe @strong-vanilluxe
+		"Two heads. One is laughing. The other is laughing about the first."
+		fight
+	standing FROSLASS#strong-froslass @strong-froslass
+		"She was not here a moment ago. She has ALWAYS been here."
+		fight
+	standing ABSOL#strong-absol @strong-absol
+		"It is standing on the ledge and looks DOWN on the valley. For once nothing is going to happen."
+		fight
+	standing DARMANITAN_GALAR#at-24-18 @24,18
+		"A snowman. It gets up."
+		fight
+	standing MAGMAR#strong-magmar @strong-magmar
+		"It has melted itself a comfortable hole."
+		fight
+	standing MAGMORTAR#strong-magmortar @strong-magmortar
+		"It is shooting holes in the clouds. It wants some sun."
+		fight
+	standing CLEFABLE#strong-clefable @strong-clefable
+		"It walks across the snow and leaves no prints."
+		fight
+	standing MIMIKYU#strong-mimikyu @strong-mimikyu
+		"It has built a snow PIKACHU. The likeness is better."
+		fight
+	standing GRIMMSNARL#strong-grimmsnarl @strong-grimmsnarl
+		"Its hair is frozen stiff. It creaks when it is angry. It is creaking."
+		fight
+	standing BRONZONG#strong-bronzong @strong-bronzong
+		"It rings. A small avalanche answers."
+		fight
+	use den(@den-1, snowslideslope-1, FROSMOTH, FROSMOTH)
+	use den(@den-2, snowslideslope-2, AVALUGG, AVALUGG)
+	use den(@den-3, snowslideslope-3, LAPRAS, LAPRAS)
+	use den(@den-4, snowslideslope-4, MAMOSWINE, MAMOSWINE)
+	use den(@den-5, snowslideslope-5, ABOMASNOW, ABOMASNOW)
+	use den(@den-6, snowslideslope-6, GLACEON, GLACEON)
+	use den(@den-7, snowslideslope-7, WEAVILE, WEAVILE)
+	use den(@den-8, snowslideslope-8, DARMANITAN, DARMANITAN_GALAR)
+	use den(@den-9, snowslideslope-9, EISCUE, EISCUE)
+	use den(@den-10, snowslideslope-10, AURORUS, AURORUS)
+	use den(@den-11, snowslideslope-11, SALAMENCE, SALAMENCE)
+	use den(@den-12, snowslideslope-12, METAGROSS, METAGROSS)
+	use den(@den-13, snowslideslope-13, BEARTIC, BEARTIC)
+	use den(@den-14, snowslideslope-14, FROSLASS, FROSLASS)
+	use den(@den-15, snowslideslope-15, GARCHOMP, GARCHOMP)
+	use den(@den-16, snowslideslope-16, CLOYSTER, CLOYSTER)
+	use den(@den-17, snowslideslope-17, DUSCLOPS, DUSCLOPS)
+	use den(@den-18, snowslideslope-18, MACHAMP, MACHAMP)
+	item Full Heal @13,74
+	item Dusk Stone @17,50
+	item Full Restore @13,36
+	item Revive @50,9
+	hidden PP Up @13,44
+	wild grass: SNOM 29, BELDUM 24, MIME_JR 12, AMAURA 6, SNOPACH 5, ARBLIZEN 5, PHANTUMP 4, WOOLOO 4, DUBWOOL 3, VANILLITE 2, DRUDDIGON 2, CRYOGONAL 2, BEARTIC 2, ARCTOZOLT 2, SNORUNT 2, VANILLISH 2, MORGREM 2, MAGBY 2, MAGMAR 1, SNEASEL 1, METANG 1
+	wild rods: MAGIKARP 45, BASCULIN 40, GYARADOS 15

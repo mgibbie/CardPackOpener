@@ -1,3 +1,4 @@
+# Blue ice, and far below it steaming water. A wall lies here in pieces.
 place Tunnel To the Top   kind cave, ground LAYOUT_GALAR_TUNNEL_TO_THE_TOP, section TUNNEL TO THE TOP
 	door @south-mouth -> Snowslide Slope@tunnel-mouth
 	door @alcove-mouth -> Snowslide Slope@alcove-mouth
@@ -5,4 +6,63 @@ place Tunnel To the Top   kind cave, ground LAYOUT_GALAR_TUNNEL_TO_THE_TOP, sect
 	door @ledge-down -> room Hot Springs@ledge-up
 	door @north-mouth -> Path To the Peak@tunnel-mouth
 
+	person hiker#ice @11,44, faces left
+		"It went THROUGH here. A wall as thick as a house! And it did not even slow down. The bits are still ringing."
+	item TM Fire Blast @item-tr15
+	item Go-Goggles @item-safety-goggles
+	item Heavy Duty Boots @item-heavy-duty-boots
+	hidden Silk Scarf @item-normal-gem
+	standing ZUBAT#strong-zubat @strong-zubat
+		"It hangs from an icicle. The icicle is the braver of the two."
+		fight
+	standing BAGON#strong-bagon @strong-bagon
+		"It is jumping off the ledge. Again. Today it is going to fly."
+		fight
+	standing FROSLASS#strong-froslass @strong-froslass
+		"The ice wall has got a face."
+		fight
+	standing SALAMENCE#strong-salamence @strong-salamence
+		"It jumped off this ledge as well, once. Look at it now."
+		fight
+	standing CARBINK#strong-carbink @strong-carbink
+		"It has lain in the ice for so long that it thinks it is the light."
+		fight
+	standing GOLBAT#strong-golbat @strong-golbat
+		"It has got its mouth open. It has not been able to shut it for years."
+		fight
+	standing CLEFABLE#strong-clefable @strong-clefable
+		"It hears a coin fall a mile away. It has just heard your bag."
+		fight
+	standing DRUDDIGON#strong-druddigon @strong-druddigon
+		"It has laid its wings on the ice, to cool."
+		fight
+	standing GIBLE#strong-gible @strong-gible
+		"It has bitten into the mountain and is waiting for the mountain to give in."
+		fight
+	standing GARCHOMP#strong-garchomp @strong-garchomp
+		"It could be faster than sound. It is waiting for you to say something."
+		fight
+	standing METANG#strong-metang @strong-metang
+		"It is stuck to the ceiling, quite without meaning to."
+		fight
+	item PP Up @36,41
+	hidden Nugget @20,37
+	hidden Max Revive @36,21
+	wild floor: ZUBAT 41, CARBINK 25, SNORUNT 20, BAGON 6, GIBLE 6, CLEFAIRY 5, MOUSUMMIT 5, COMETEOR 5, FROSLASS 1, GOLBAT 1, CLEFABLE 1, DRUDDIGON 1, AUDINO 1, SALAMENCE 1, GARCHOMP 1
+
 	room Hot Springs   ground LAYOUT_GALAR_TUNNEL_TO_THE_TOP_HOT_SPRINGS
+		person old_man_2#bath @18,14, faces down
+			"Come in, there is room! It is only hot in the first minute. After that you do not feel ANYTHING any more." ; heal
+		person old_woman#bath @15,15, faces right
+			"We climbed up here on our wedding day. Forty years ago. We have never quite got OUT."
+		item Magmarizer @item-magmarizer
+		standing GIBLE#strong-gible @strong-gible
+			"Only the fin is sticking out of the water. It is a very small fin. It is a very big bite."
+			fight
+		standing CLEFABLE#strong-clefable @strong-clefable
+			"It is having a bath and would rather be alone with the moon."
+			fight
+		item Moon Stone @21,16
+		item Dragon Fang @13,21
+		hidden Rare Candy @2,14
+		wild floor: ZUBAT 41, CARBINK 25, SNORUNT 20, BAGON 6, GIBLE 6, CLEFAIRY 5, MOUSUMMIT 5, COMETEOR 5, FROSLASS 1, GOLBAT 1, CLEFABLE 1, DRUDDIGON 1, AUDINO 1, SALAMENCE 1, GARCHOMP 1

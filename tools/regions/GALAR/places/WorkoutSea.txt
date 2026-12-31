@@ -14,14 +14,14 @@ place Workout Sea   kind sea, ground LAYOUT_GALAR_WORKOUT_SEA, section WORKOUT S
 		"The WAILORD out there? I thought it was an island. I had put up the TENT already."
 	hidden Magnet#disc @item-dubious-disc
 	use hairs(workout, @diglett-1, Net Ball)
-	standing WAILORD#at-91-14 @91,14
+	standing WAILORD#at-94-12 @94,12
 		"An island. It breathes. It has got an eye. The eye is friendly and as big as you."
 		fight
 	standing ROTOM#at-32-15 @32,15
 		"Somebody has thrown a washing machine into the sea. It is still running."
 		fight
 	use den(@den-1, workoutsea-1, SHARPEDO, SHARPEDO)
-	use den(@den-2, workoutsea-2, PELIPPER, PELIPPER)
+	use den(@den-2, workoutsea-2, KRABBY, KRABBY)
 	use den(@den-3, workoutsea-3, BLASTOISE, BLASTOISE)
 	use den(@den-4, workoutsea-4, LANTURN, LANTURN)
 	use den(@den-5, workoutsea-5, SCIZOR, SCIZOR)

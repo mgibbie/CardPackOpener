@@ -6,9 +6,9 @@ place Honeycalm Sea   kind sea, ground LAYOUT_GALAR_HONEYCALM_SEA, section HONEY
 	west -> Insular Sea, offset 0
 
 	opens @choke-petilil when petilil home, shut like @37,3
-	person COMBEE COMBEE#guard @20,11, faces right, until petilil home
+	person COMBEE COMBEE#guard @17,20, faces right, until petilil home
 		"Three faces, one opinion: NO. Behind it hums the whole swarm. To the island in the north goes only who smells of apples."
-	person COMBEE COMBEE#later @20,11, faces right, from petilil home
+	person COMBEE COMBEE#later @17,20, faces right, from petilil home
 		"Three noses. APPLIN tree! The swarm makes room, straight up into the sky."
 	person sailor#drift @44,19, faces down
 		"My engine has gone out. That was on Tuesday. It is so NICE here that I have not looked what day it is."

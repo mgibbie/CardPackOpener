@@ -1,5 +1,78 @@
+# The top of the land. A door in white stone, and hoofprints leading in.
 place Crown Shrine   kind route, ground LAYOUT_GALAR_CROWN_SHRINE, section CROWN SHRINE
 	south -> Path To the Peak, offset 2
 	stairs @temple-door <-> Temple@mat
 
+	sign @20,13 "WHOEVER COMES WITH FULL HANDS, LET HIM ENTER." "WHOEVER COMES WITH A CARROT, LET HIM ENTER FIRST."
+	read @view-over-the-tundra
+		before king rides: "All of it lies below you: the village, the great meadow, the graves, the lake far in the south. And everything is very quiet."
+		then: "All of it lies below you. In the village there are lights. LANTERNS. You can hear them singing up here."
+	item TM Psychic @item-tr11
+	use den(@den-1, crownshrine-1, AVALUGG, AVALUGG)
+	use den(@den-2, crownshrine-2, METAGROSS, METAGROSS)
+	item Max Revive @2,10
+	hidden Nugget @23,13
+	wild grass: COLARVA 5, ORBITALON 5
+
 	room Temple   ground LAYOUT_GALAR_CROWN_SHRINE_TEMPLE
+		person CALYREX CALYREX#wait @altar, faces up, here if horse fled and not king rides
+			"He floats before the white tree, and he has never looked so small. \'...Thou hast the REINS,\' somebody says, inside your head."
+		scene The king and the white horse   once, talk to CALYREX#wait, if ice carrot and horse fled and not king rides
+			PEONY enters from south to @15,23
+			PEONY "CHIEF! WAIT! I ran up BEHIND you! All those STAIRS! I just wanted to see if... Fie. Be greeted, bearer."
+			PEONY "We feel it. It is standing out there and dares not come in. We parted in anger. We believe it was OUR fault."
+			"You lay the carrot in the old basket. The scent goes up into the branches of the white tree."
+			GLASTRIER appears at @17,21
+			cry GLASTRIER
+			"Hooves on stone. GLASTRIER steps through the door, white and huge, and will not look at the king."
+			PEONY "...Forgive us. We bound thee with a carrot, and called it friendship."
+			"It eats the carrot. Then, very slowly, it lowers its head. CALYREX lays the REINS round its neck, and they shine."
+			PEONY "Up! UP! O CHIEF, look, look, we can see over the WALL again!"
+			PEONY "And now show this land that its king is back. With ALL that we have, bearer!"
+			battle wild CALYREX_ICE, boss, no catching
+				gone: "The white tree puts out a leaf. Then a second. Then you can no longer count them."
+				ran: PEONY "The king has only just got ON! Come back!" ; black ; GLASTRIER vanishes ; PEONY vanishes ; light ; end for now
+			"Far below, in the grey patches round the village, something turns green. Even from up here you see it."
+			PEONY "They remember. We feel it. It is like SOUP."
+			PEONY "On the first of the stone doors in the great meadow the writing is shining again. The SE one. What sleeps there has slept long enough."
+			set king rides
+			GLASTRIER vanishes
+			black
+			CALYREX vanishes
+			PEONY vanishes
+			light
+		scene The king and the black horse   once, talk to CALYREX#wait, if shade carrot and horse fled and not king rides
+			PEONY enters from south to @15,23
+			PEONY "CHIEF! WAIT! I ran up BEHIND you! All those STAIRS! I just wanted to see if... Fie. Be greeted, bearer."
+			PEONY "We feel it. It is standing out there and dares not come in. We parted in anger. We believe it was OUR fault."
+			"You lay the carrot in the old basket. The scent goes up into the branches of the white tree."
+			SPECTRIER appears at @17,21
+			cry SPECTRIER
+			"No hooves are to be heard. SPECTRIER is simply there, black before the white tree, and will not look at the king."
+			PEONY "...Forgive us. We bound thee with a carrot, and called it friendship."
+			"It eats the carrot. Then, very slowly, it lowers its head. CALYREX lays the REINS round its neck, and they shine."
+			PEONY "Up! UP! O CHIEF, look, look, we can see over the WALL again!"
+			PEONY "And now show this land that its king is back. With ALL that we have, bearer!"
+			battle wild CALYREX_SHADOW, boss, no catching
+				gone: "The white tree puts out a leaf. Then a second. Then you can no longer count them."
+				ran: PEONY "The king has only just got ON! Come back!" ; black ; SPECTRIER vanishes ; PEONY vanishes ; light ; end for now
+			"Far below, in the grey patches round the village, something turns green. Even from up here you see it."
+			PEONY "They remember. We feel it. It is like SOUP."
+			PEONY "On the first of the stone doors in the great meadow the writing is shining again. The SE one. What sleeps there has slept long enough."
+			set king rides
+			SPECTRIER vanishes
+			black
+			CALYREX vanishes
+			PEONY vanishes
+			light
+		person CALYREX CALYREX#king @altar, faces down, here if king rides and not king joined
+			"The king has got down from his horse. He is waiting. For YOU, it seems."
+		scene The king asks   once, talk to CALYREX#king, if king rides and not king joined
+			"\'The horse wishes to run, and so it shall. It goes where its carrots grew. We too would like to see more than one mountain.\'"
+			battle wild CALYREX, boss
+				gone: "\'Enough. We are convinced. We were so BEFORE.\' He climbs into your open BALL, crown first." ; give pokemon CALYREX ; set king joined
+				caught: "\'A small castle. But a dry one,\' says somebody out of the BALL." ; set king joined
+				ran: "\'We have waited three hundred years. We can manage until after supper.\'" ; end for now
+			black
+			CALYREX vanishes
+			light

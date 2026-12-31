@@ -1,3 +1,4 @@
+# A poor quiet village that has forgotten why it was ever a happy one.
 place Freezington   kind town, ground LAYOUT_GALAR_FREEZINGTON, section FREEZINGTON
 	north -> Slippery Slope, offset -14
 	south -> Frostpoint Field, offset -4
@@ -8,8 +9,205 @@ place Freezington   kind town, ground LAYOUT_GALAR_FREEZINGTON, section FREEZING
 	door @south-house-door -> room South House
 	door @east-house-door -> room East House
 
+	fly @fly-landing
+	sign @24,13 "FREEZINGTON. PEOPLE: 31. CARROTS: SEE BELOW." "BELOW NOTHING IS WRITTEN."
+	shut @choke-calyrex, back up, until king awake by WARDEN "Barrier is down. The MAYOR's orders. At night something eats up our fields out there. Until we know what, nobody goes out."
+	shut @choke-calyrex-east, back left, until king awake "A barrier across the way. On it hangs a lantern and a board: CLOSED UNTIL FURTHER CARROTS."
+	person WARDEN hiker#barrier @24,36, faces left
+		before king awake: "The barrier stays down. I get a bowl of soup for that. A SMALL bowl."
+		before horse fled: "The MAYOR says: open up. He met somebody in the fields who had a very big HEAD. Do take care out there."
+		then: "The barrier is firewood now. That was a good evening. There was singing."
+	# ---- the first clue: a king without a crown
+	read @40,21
+		before crown carried: "A stone king on a stone horse. There is a notch on his head, as if something belonged there. The snow has filled it up."
+		then: "A stone king on a stone horse, and on his head sits a crown of wood. It fits as if it had never been anywhere else."
+	person NED old_man_1#statue @44,23, faces up
+		before crown carried: "My grandfather used to greet him. I asked why. He said: MY grandfather did. That is all we know any more."
+		before king awake: "What have you got there? That is a PILLOW. No... hold it up to the light, will you?"
+		before king rides: "Greetings to you, KING. ...It comes quite naturally to me. As if my mouth had always known."
+		then: "I am telling everybody about him now. The children say: again! AGAIN! My voice is gone. It is wonderful."
+	scene A crown of wood   once, talk to NED#statue, if crown carried and not king awake
+		NED "The notch on his head! It is as wide as... Put it on him! My back is no good for it."
+		sound door
+		"You put the wooden crown on the stone head. It clicks. Snow falls from the horse's ears."
+		CALYREX appears at @42,22
+		cry CALYREX
+		"Somebody very small is floating over the snow. He has got a great green head, like a bud, and hardly any strength to carry it."
+		PEONY enters from west to @41,23
+		PEONY "CHIEF! I thought I heard you FI... FI... Fie. We greet thee, bearer of the crown."
+		"PEONY's feet are no longer touching the ground. His eyes shine blue. His voice is quiet. PEONY's voice is never quiet."
+		PEONY "We are CALYREX. We borrow this man's tongue. It is a LOUD tongue. We beg his pardon."
+		PEONY "Once we were king of this land, and the fields were green. Then the people forgot, and with every year we grew less."
+		PEONY "Show us with whom we are dealing. We have little strength. We shall give thee all of it."
+		battle wild CALYREX, boss, no catching
+			gone: "He sinks down in the snow and laughs. It is a very small, very old laugh."
+			ran: PEONY "Fie! Thou fleest from one who weighs less than a cabbage? Come again when thou hast slept." ; black ; PEONY vanishes ; CALYREX vanishes ; light ; end for now
+		PEONY "Good. Very good. Then listen. We had a STEED. We know not which. That, too, is forgotten. Ask the people. Look in their books."
+		PEONY "And bring us to the old plots in the great meadow, S of here. There we wish to wait."
+		black
+		CALYREX vanishes
+		light
+		PEONY "...IGHTING! I heard you FIGHTING! CHIEF! Why am I standing in the SNOW? Why have I got a taste of CABBAGE in my mouth?"
+		set king awake
+		PEONY "The MAYOR is having the barriers put up! He saw something GREEN! I am going to lie down for a bit!"
+		PEONY leaves west
+	# ---- the horse in the fields
+	person FARMER hiker#field @28,30, faces up
+		before king awake: "Three plots, twelve carrots. That is per YEAR. Something comes in the night and tramples what there is."
+		before king remembered: "A king? With a horse? My gran used to sing something like that. Ask the MAYOR, he has got the BOOKS."
+		before seeds given: "A horse that would give up a kingdom for a carrot? Then you need THESE seeds. Old ones. They want a bed with the right soil. In the snow, on SNOWSLIDE SLOPE. Or by the graves, in the OLD CEMETERY." "The one sort comes up white, the other black. One tuft is all they give. So: CHOOSE." ; set seeds given
+		before ice carrot or shade carrot: "In the snow it comes up white. By the graves it comes up black. Whichever you plant, THAT one is coming to eat it."
+		before horse fled: "The ground is shaking! It is in the FIELDS!"
+		before king rides: "It has run home, up through the TUNNEL. And we have still got nine carrots!"
+		then: "LOOK at that! They have come UP! Overnight! I have had to learn to count further than twelve!"
+	person HORSE GLASTRIER#raid-glastrier @31,28, faces left, here if ice carrot and king remembered and not horse fled
+		"White as a wall of ice, and as broad as one. It is standing in the middle of the plot and CHEWING."
+	person HORSE SPECTRIER#raid-spectrier @31,28, faces left, here if shade carrot and king remembered and not horse fled
+		"Black, and thin as smoke. It is standing in the middle of the plot, and none of the snow underneath it is pressed down."
+	scene The white horse   once, talk to HORSE#raid-glastrier, if ice carrot and king remembered and not horse fled
+		FARMER "My CARROTS! It is eating them with the TOPS on!"
+		cry GLASTRIER
+		battle wild GLASTRIER, boss, no catching
+			gone: "It shakes its mane, and ice flies. It leaves hair behind, and a hole in the fence in the shape of a horse."
+			ran: "It turns its back on you and goes on eating." ; end for now
+		black
+		HORSE vanishes
+		light
+		MAYOR enters from north to @29,27
+		MAYOR "It ran N! Through the old ICE in the TUNNEL! I heard it break as far as HERE!"
+		MAYOR "And there, a tuft of its mane. In my book there is a drawing. REINS, woven out of horsehair and a shining petal. Such a flower stands on my window sill. My wife waters it. NOBODY knows why."
+		black
+		"He weaves. His fingers do it by themselves, he says. He has never learnt it."
+		light
+		MAYOR "There. The REINS OF UNITY. Bring them to the king. Up to the CROWN SHRINE, at the very top. And tell him that we are sorry."
+		set horse fled
+		MAYOR leaves north
+
+	scene The black horse   once, talk to HORSE#raid-spectrier, if shade carrot and king remembered and not horse fled
+		FARMER "My CARROTS! It is eating them with the TOPS on!"
+		cry SPECTRIER
+		battle wild SPECTRIER, boss, no catching
+			gone: "It dissolves, puts itself together again on the far side of the fence, and leaves a tuft of night behind."
+			ran: "It turns its back on you and goes on eating." ; end for now
+		black
+		HORSE vanishes
+		light
+		MAYOR enters from north to @29,27
+		MAYOR "It ran N! Through the old ICE in the TUNNEL! I heard it break as far as HERE!"
+		MAYOR "And there, a tuft of its mane. In my book there is a drawing. REINS, woven out of horsehair and a shining petal. Such a flower stands on my window sill. My wife waters it. NOBODY knows why."
+		black
+		"He weaves. His fingers do it by themselves, he says. He has never learnt it."
+		light
+		MAYOR "There. The REINS OF UNITY. Bring them to the king. Up to the CROWN SHRINE, at the very top. And tell him that we are sorry."
+		set horse fled
+		MAYOR leaves north
+
+	# ---- the village
+	person old_man_1#path @8,17, faces down
+		"That house has been let. To a man who sings. At SIX in the morning."
+	person woman_1#well @16,9, faces left
+		before king rides: "In my mother's day there was a festival here. With lanterns. I do not know what we were celebrating."
+		then: "We are having the FESTIVAL again! The MAYOR has found the lanterns! They were labelled: FOR THE KING."
+	person little_girl#carrot @21,31, faces up
+		"I have planted a carrot and I am waiting. Mum says I should come in in between."
+	person lass#fence @48,18, faces left
+		"In the night I heard HOOVES. On the ROOF. Nobody believes me. I have got a hoof PRINT."
+	person boy#snowball @20,10, faces down
+		"Snowball fight? You look slow."
+	person youngster#crown @24,20, faces left
+		before king awake: "The stone man over there used to have a hat, grandpa NED says. I think he has got a cold."
+		then: "He has got his hat back! And I SAW him! He is only THIS big! With a head like THIS!"
+	person old_woman#peddler @9,29, faces right
+		"Peddling I am, over every mountain. Everything in here is WARM. Except the milk."
+		sells Moomoo Milk 600, Lava Cookie 350, Big Pearl 8000, Hyper Potion, Full Heal, Revive, Ultra Ball
+	person old_woman#star @33,20, faces up
+		before horse fled: "I have got a small friend. It flew into my kitchen one evening. It only eats SUGAR."
+		before starry taken: "The horse frightened it so. It is trembling in the sugar bowl. It ought to be with somebody who is AFRAID of nothing. Would you take my small friend along?" ; give pokemon COMETILE ; set starry taken
+		then: "Does it get its sugar? One lump. TWO on Sundays."
+	person hiker#tracks @35,18, faces down
+		before king awake: "I found tracks outside, in the east. Three sorts. I am NOT going back on my own."
+		then: "A young woman with a dog is out by the big tree in the east, COUNTING. My tracks! I found them FIRST!"
+	person little_girl#lantern @19,24, faces up
+		"If I put my ear to the snow I hear galloping. My brother says that is my HEART."
+	person old_woman#south @46,33, faces down
+		"Come and warm yourself. Every door here is open. That is because the latches have frozen off."
+	item Shell Bell#umbrella @item-utility-umbrella
+	item Star Piece#policy @item-blunder-policy
+	item TM Amnesia @item-tr17-amnesia
+	item Charcoal @item-charcoal
+	item TM Gunk Shot @item-tr73-gunk-shot
+	hidden Nugget#cap @hidden-bottle-cap
+	hidden Leppa Berry#leek @hidden-large-leek
+	hidden Rare Candy#s @hidden-exp-candy-s
+	hidden Star Piece#wish @hidden-wishing-piece
+	hidden Nugget#at-14-7 @14,7
+	hidden Energy Root @3,28
+
 	room Peony's House   ground LAYOUT_GALAR_FREEZINGTON_PEONYS_HOUSE
+		person PEONY peony#home @peony, faces down, here if lair tried and not clues given
+			"CHIEF! Come in! Shoes off! The CLUES are on the table!"
+		scene Three clues   once, talk to PEONY#home, if lair tried and not clues given
+			PEONY "Three LEGENDS, CHIEF! Three EXPEDITIONS! I have cut them out of old BOOKS! ...Out of library books. Do not tell ANYBODY."
+			PEONY "FIRST: the KING without a crown. SECOND: the GIANTS who sleep in stone. THIRD: the TREE where birds come together that never come together."
+			PEONY "One after the OTHER! Otherwise I muddle them up! And you get a UNIFORM! And THIS! I won it in a RAFFLE! It says MASTER on it!"
+			give Master Ball
+			set clues given
+			PEONY "I would come along at once, CHIEF, but I slept DREADFULLY! This wooden PILLOW from the junk shop has got PRONGS!"
+			black
+			PEONY vanishes
+			light
+		person PEONY peony#home2 @peony, faces left, here if lair tried and clues given and not light swallowed
+			before crown carried: "FIRST the king, CHIEF! And if you see a decent PILLOW anywhere: buy it! This one there is no good!"
+			before king rides: "I have such a funny DREAM lately! I am very SMALL in it and very POLITE!"
+			before giant asleep: "SECOND: the GIANTS! Four temples! The first is in the GIANT'S BED, in the SE! It says on the note: ONE WAKES THE NEXT!"
+			before icebird done and runbird done and darkbird done: "THIRD: the TREE! South, by the big LAKE! Three birds! And if they fly off: AFTER them! One loves the snow, one runs round the WILD AREA, one circles over that ISLE!"
+			before doormat note: "ALL THREE! CHIEF! I have no more clues! I have looked EVERYWHERE! Even under the... no, not under the DOORMAT. Who looks under a DOORMAT?"
+			then: "She wrote me a NOTE! With an EXPEDITION in it! CHIEF! To the LAIR! I am only putting my BOOTS on!"
+		read @wooden-crown
+			before clues given: "On the bed lies a wooden pillow with prongs. It is about as comfortable as it looks."
+			before crown carried: "You turn the wooden pillow round. Prongs at the top, a ring below. That is not a pillow. That is a CROWN. PEONY says: TAKE it! My NECK will thank you!" ; set crown carried
+			then: "On the bed lies a cushion now. It says HOME SWEET HOME. PEONIA has embroidered it. There is a mistake in it."
+		read @healing-stove
+			"The stove is glowing. You all sit down in front of it for a while. Nobody says anything. It does you good." ; heal
+		read @doormat-note
+			before icebird done and runbird done and darkbird done: "A doormat. WIPE YOUR FEET, it says. And underneath, quite small: DAD."
+			before doormat note: "Under the doormat lies a note, already quite flat. DAD, IF YOU EVER FIND THIS: BEHIND THE INNER DOOR OF THE LAIR SOMETHING IS KNOCKING. SHALL WE GO AND LOOK? TOGETHER? P." ; set doormat note
+			then: "The spot under the doormat is empty. PEONY is carrying the note over his heart. It is LAMINATED."
+
 	room Mayor's House   ground LAYOUT_GALAR_FREEZINGTON_MAYORS_HOUSE
+		person MAYOR mayor#home @14,8, faces up
+			before king awake: "I am the MAYOR. I decide about barriers. There is not much else to decide here."
+			before king remembered: "The one with the big head! I SAW him! My grandfather's picture books, over there on the table. Read them. My eyes will not do it any more."
+			before horse fled: "A horse that loves carrots. And we are WONDERING who tramples our fields! ...My man in the field has still got the old seeds."
+			before king rides: "The REINS I wove myself. My hands still remember. Bring them to him, up there."
+			then: "I was up there. I wanted to say sorry. He waved it aside and asked how the CARROTS are."
+		person old_woman#mayoress @4,9, faces up
+			before horse fled: "This flower shines at night. My mother watered it, and hers. One simply does."
+			then: "One petal is missing. It is growing back already. It wanted to be USED, I believe."
+		read @king-book
+			before king awake: "A picture book. The first page is missing, and the last. In between a great many carrots."
+			then: "THE KING CAME DOWN FROM THE MOUNTAIN. HE GAVE THE PEOPLE HIS STRENGTH, AND THE FIELDS GREW. ON THE OTHER TABLE LIES THE SECOND VOLUME."
+		read @king-on-horse-book
+			before king awake: "A picture book, volume two. Somebody has painted moustaches on everybody."
+			before king remembered: "THE KING'S HORSE WAS WILD AND OBEYED NOBODY. SO HE LAID A CARROT IN A BASKET. SOME SAY THE HORSE WAS WHITE AS ICE. SOME SAY BLACK AS NIGHT." "FROM THEN ON IT CARRIED HIM. AS LONG AS THERE WERE CARROTS." ; set king remembered
+			then: "On the last page the king is riding. Somebody has painted a moustache on the horse as well."
+
 	room West House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+		person woman_1#hungry @6,3, faces up
+			before king rides: "Carrot soup. Without carrot. One gets used to it."
+			then: "Carrot soup! With CARROT! Sit down, there is ENOUGH! Do you know how long I have wanted to say that?"
+		person little_boy#table @3,6, faces right
+			"I am looking at the table. If you look for long enough, supper appears."
+
 	room South House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+		person man#window @9,4, faces left
+			before king awake: "From here I can see the barrier. I have been watching it for a year. It has never done anything."
+			then: "They have put the barrier UP. I had to sit down."
+		person old_woman#cat @5,6, faces up
+			"Out there in the great meadow stand four old houses without windows. My mother said: one does not knock there."
+
 	room East House   ground LAYOUT_GALAR_ROOM_TIMBER_HOUSE
+		person old_man_1#songs @6,3, faces down
+			"ON HIS HORSE HE RODE THE HILL... How does it go on? I have been trying to remember for sixty years."
+		person little_girl#songs @3,6, faces right
+			"...AND THE CARROTS GREW THERE STILL! I made that up. Grandpa is CRYING. Was it bad?"

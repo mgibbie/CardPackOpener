@@ -54,7 +54,7 @@ region GALAR after SINNOH
 	cast HOP hop ; LEON leon ; SONIA sonia ; MAGNOLIA magnolia ; BEDE bede ; MARNIE marnie ; ROSE rose ; OLEANA oleana ; ERIC eric
 	cast MILO milo ; NESSA nessa ; KABU kabu ; BEA bea ; ALLISTER allister ; OPAL opal ; GORDIE gordie ; MELONY melony ; PIERS piers ; RAIHAN raihan
 	cast SORDWARD sordward ; SHIELBERT shielbert ; MUSTARD mustard ; HONEY honey ; KLARA klara ; AVERY avery ; PEONY peony ; PEONIA peonia
-	cast LOUD yell-m ; SHRILL yell-f ; STEWARD staff-m ; BALLGUY ballguy
+	cast MAYOR mayor ; LOUD yell-m ; SHRILL yell-f ; STEWARD staff-m ; BALLGUY ballguy
 	cast YAMPER YAMPER ; WOOLOO WOOLOO ; ZACIAN ZACIAN ; ZAMAZENTA ZAMAZENTA ; COPPERAJAH COPPERAJAH ; KUBFU KUBFU ; URSHIFU URSHIFU ; SLOWPOKE SLOWPOKE_GALAR
 	cast CALYREX CALYREX ; GLASTRIER GLASTRIER ; SPECTRIER SPECTRIER ; ICEBIRD ARTICUNO_GALAR ; RUNBIRD ZAPDOS_GALAR ; DARKBIRD MOLTRES_GALAR
 	cast TSAREENA TSAREENA ; GYARADOS GYARADOS ; TORKOAL TORKOAL ; CONKELDURR CONKELDURR ; GIGALITH GIGALITH ; HAXORUS HAXORUS ; VESPIQUEN VESPIQUEN ; PETILIL PETILIL
@@ -175,12 +175,18 @@ region GALAR after SINNOH
 	event slow one "35 Soothing Wetlands: a quick SLOWPOKE" ; event slow two "35 Soothing Wetlands: a quick SLOWPOKE" ; event slow three "35 Soothing Wetlands: a quick SLOWPOKE"
 	event cap one "36 Warm-Up Tunnel: a MAX MUSHROOM" ; event cap two "36 Warm-Up Tunnel: a MAX MUSHROOM"
 	event darkbird fled "52 Fields of Honor: the bird that flies in rings went north"
-	event porygon given "Master Dojo: HYDE and the PORYGON" ; event cuff given "Workout Sea: the cuff of twigs" ; event wreath given "Freezington: the wreath of twigs"
+	event porygon given "Master Dojo: HYDE and the PORYGON" ; event cuff given "Workout Sea: the cuff of twigs" ; event wreath given "Roaring-Sea Caves: the wreath of twigs"
 	event diglett honor "Isle of Armor: a lost DIGLETT" ; event diglett wetlands "Isle of Armor: a lost DIGLETT" ; event diglett forest "Isle of Armor: a lost DIGLETT" ; event diglett lowlands "Isle of Armor: a lost DIGLETT" ; event diglett tunnel "Isle of Armor: a lost DIGLETT" ; event diglett desert "Isle of Armor: a lost DIGLETT" ; event diglett beach "Isle of Armor: a lost DIGLETT" ; event diglett road "Isle of Armor: a lost DIGLETT" ; event diglett brawlers "Isle of Armor: a lost DIGLETT" ; event diglett cavern "Isle of Armor: a lost DIGLETT" ; event diglett lagoon "Isle of Armor: a lost DIGLETT" ; event diglett workout "Isle of Armor: a lost DIGLETT" ; event diglett stones "Isle of Armor: a lost DIGLETT" ; event diglett insular "Isle of Armor: a lost DIGLETT" ; event diglett calm "Isle of Armor: a lost DIGLETT" ; event diglett island "Isle of Armor: a lost DIGLETT"
 	event thanks honor "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks wetlands "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks forest "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks lowlands "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks desert "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks road "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks lagoon "Fields of Honor: the DIGLETT TRAINER paid" ; event thanks island "Fields of Honor: the DIGLETT TRAINER paid"
 	event twig honor "Isle of Armor: a twig" ; event twig wetlands "Isle of Armor: a twig" ; event twig forest "Isle of Armor: a twig" ; event twig lagoon "Isle of Armor: a twig" ; event twig workout "Isle of Armor: a twig"
 	event zarude met "Forest of Focus: the one in the vines"
 	event isle counted "Armor Station: three hundred sorts"
+	event crown carried "44 Freezington: PEONY's wooden pillow is a crown" ; event seeds given "45 Freezington: a bag of carrot seeds" ; event starry taken "Freezington: the old woman's small friend"
+	event eleki met "Split-Decision Ruins: the yellow one" ; event drago met "Split-Decision Ruins: the red one"
+	event ice horse "Snowslide Slope: GLASTRIER came to the plot" ; event shade horse "Old Cemetery: SPECTRIER came to the plot" ; event king joined "Crown Shrine: CALYREX goes along"
+	event keldeo met "Ballimere Lake: the pot on the islet" ; event prints paid "Frostpoint Field East Way: SONIA's MASTER BALL" ; event spiritomb met "Ballimere Lake East: the lone grave"
+	event tear one "53 Max Lair" ; event tear two "53 Max Lair" ; event tear three "53 Max Lair" ; event tear four "53 Max Lair" ; event tear five "53 Max Lair"
+	event hole gift "Max Lair: somebody small came through" ; event twig slope "Tundra: a twig" ; event twig lair "Tundra: a twig" ; event twig bed "Tundra: a twig" ; event twig lake "Tundra: a twig"
 	event brothers chased "26 Wedgehurst: the brothers have run into the laboratory"
 	event letter taken "Turffield: an old letter for FRANK in BALLONLEA"
 	event footprints asked "after 44 Freezington: SONIA counts footprints"
