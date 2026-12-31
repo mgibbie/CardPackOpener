@@ -3,7 +3,7 @@
 // The region is walked from `arrive` in rounds (walk.mjs): every script you can start may set events, and those open the
 // next ways. What waits for something not set yet is not there yet; who stands there UNTIL something is still there.
 import { back } from './back.mjs';
-import { STEP, WILD_LAND, isDoor, k, unk } from './ground.mjs';
+import { STEP, WILD_LAND, isDoor, isWater, k, unk } from './ground.mjs';
 import { atomsOf, dnf, not, together } from './states.mjs';
 import { World, near, solid } from './walk.mjs';
 import { drawnShut, entrances, gateTiles, land, partsOf } from './ways.mjs';
@@ -177,7 +177,7 @@ function wild(ctx, u, at) {
 		const ok = w.word === 'floor' ? !u.outdoor && tiles.length > 0
 			: w.group === 'land' ? tiles.some(([x, y]) => WILD_LAND.has(g.at(x, y)))
 				: w.group === 'rock_smash' ? u.rows.some(r => r.needs === 'ROCK SMASH')
-					: w.group === 'water' ? tiles.some(([x, y]) => g.in(x, y) && g.wet(x, y)) : tiles.some(([x, y]) => Object.values(STEP).some(([a, b]) => g.in(x + a, y + b) && g.wet(x + a, y + b)));
+					: w.group === 'water' ? tiles.some(([x, y]) => isWater(g.at(x, y))) : tiles.some(([x, y]) => Object.values(STEP).some(([a, b]) => isWater(g.at(x + a, y + b))));
 		if (!ok) ctx.rep.err(w.node, 'G10', `a list for ${w.word}, but ${w.word === 'floor' ? 'this map is no cave' : `no ${w.word} can be reached here`}`);
 	}
 }

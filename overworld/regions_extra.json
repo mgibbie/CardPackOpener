@@ -81,7 +81,8 @@
 		]
 	},
 	{
-		"region": "ALOLA", "stem": "Alola", "after": "SINNOH", "open": false,
+		"region": "ALOLA", "stem": "Alola", "after": "SINNOH", "open": true,
+		"walls": "KAHUNAS", "marks": "stamps", "league": "on top of MOUNT LANAKILA",
 		"needs": {"file": "scripts/AlolaHauoliMarina.json", "key": "AlolaHauoliMarina_OnTransition"},
 		"gates": {"rocksmash": 1, "surf": {"flag": "FLAG_ALOLA_EV_LANA_TRIAL", "name": "LAPRAS of LANA"}, "strength": {"flag": "FLAG_ALOLA_EV_MACHAMP_LENT", "name": "MACHAMP of HAPU's grandmother"}},
 		"arrive": {"map": "MAP_ALOLA_HAUOLI_MARINA", "file": "AlolaHauoliMarina", "x": 26, "y": 12, "captain": [27, 13], "label": "Hau'oli Marina (Alola)"},

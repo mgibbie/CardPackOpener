@@ -176,7 +176,7 @@ async function sail(re, map) {
 	const log = () => postgameLog().filter(r => /^(KALOS|UNOVA)/.test(r.label)).map(r => `${r.label} [${r.state}]`);
 	const l1 = log(); crown('KALOS'); const l2 = log();
 	A(l1.join('; ') === 'UNOVA: S.S. ANNE, VERMILION HARBOR [current]; KALOS: 2/8 BADGES [current]' && /KALOS: CHAMPION \[done\]/.test(l2.join()), 'the quest log has a row for each', [l1, l2]);
-	const won = postgameObjective(); A(/HUMILAU CITY in UNOVA/.test(won) && !/VANIVILLE|KALOS awaits/.test(won) && /in UNOVA and in KALOS \(/.test(won), "KALOS won first: it points on to UNOVA, and KALOS is named only for the legendaries that hide there", won);
+	const won = postgameObjective(); A(/HUMILAU CITY in UNOVA/.test(won) && !/VANIVILLE|KALOS awaits/.test(won) && /in UNOVA, in KALOS and in ALOLA \(/.test(won), "KALOS won first: it points on to UNOVA, and KALOS is named only for the legendaries that hide there", won);
 	uncrown(); crown('KANTO', 'JOHTO', 'HOENN'); earn(0); Story.clearFlag('KALOS_BEGUN');
 	const shut = Extra.badgePages().map(r => r.region); crown('SINNOH'); const open = Extra.badgePages().map(r => r.region); earn(3);
 	A(!shut.includes('KALOS') && open.includes('KALOS') && Badges.list('KALOS').length === 8 && Badges.count('KALOS') === 3 && Badges.count('UNOVA') === 0, 'its page of badges: there once you may sail, eight on it, and its own only', [shut, open, Badges.count('KALOS'), Badges.count('UNOVA')]);

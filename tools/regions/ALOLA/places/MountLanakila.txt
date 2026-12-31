@@ -133,6 +133,13 @@ place Mount Lanakila   kind route, ground LAYOUT_ALOLA_MOUNT_LANAKILA
 				gone: set crater free ; "It stands up. For a moment every colour runs through it that there is. Then it rises, straight up, very quietly, and leaves the light where it is."
 				caught: set crater free ; "The ball closes, and grows warm. Something in it has stopped being cold, for the first time in a very long while."
 				ran: "It has lain down again. It is still looking at you. It is waiting for you to come back. It is good at waiting."
+		standing NECROZMA#again @necrozma, here if crater free and alola champion
+			"The cleft is dark again. It lies there as it lay the first time, and this time it lifts its head at once."
+			cry NECROZMA
+			fight, boss
+				gone: "It rises, straight up. It looks back once, and that is new."
+				caught: "The ball closes, and grows warm. Something in it has stopped being cold, for the first time in a very long while."
+				ran: "It lies down again. It is good at waiting."
 		shut @choke-crater, back down, until crater free "It lies right across the cleft. There is no way past, only a way to it."
 		item X SpDef @4,13
 	stairs Mid Point@crater-path <-> Crater@way-in

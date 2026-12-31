@@ -73,10 +73,18 @@ place Outer Cape   kind route, ground LAYOUT_ALOLA_OUTER_CAPE
 			cry GRIMER_ALOLA ; "It pushes a tin towards you. It is a present. The tin is open. Something was in it."
 		person GRIMER GRIMER_ALOLA#five @grimer-5, faces up
 			cry GRIMER_ALOLA ; "Whatever is left over at the end belongs to this one. It is the largest."
-		standing MELTAN @scrap-heap, from alola champion
+		standing MELTAN @scrap-heap, here if alola champion and not meltan met
 			"On the scrap heap sits a drop of silver with one eye, and a nut on its head. It is holding a second nut. It seems to be trying it on."
 			cry MELTAN
 			fight
-				gone: "It runs away in all directions and joins up again outside."
-				caught: "The BALL rattles a little. It has eaten the hinge."
+				gone: set meltan met ; "It runs away in all directions and joins up again outside. Somewhere in the scrap, a hundred more nuts begin to turn."
+				caught: set meltan met ; "The BALL rattles a little. It has eaten the hinge. Somewhere in the scrap, a hundred more nuts begin to turn."
 				ran: "It holds the nut in front of its face. Now you cannot see it."
+		standing MELMETAL @scrap-heap, here if meltan met
+			"The scrap heap has stood up. It has two iron arms and one eye, and on its head sits a nut as big as a cartwheel."
+			"It is all the little ones at once. It has recognised you."
+			cry MELMETAL
+			fight, boss
+				gone: "It falls into a hundred drops. Every one of them takes its own nut along."
+				caught: "The BALL is very heavy. The conveyor belt squeaks with relief."
+				ran: "It has sat down again, and it is a scrap heap. The scrap heap blinks."

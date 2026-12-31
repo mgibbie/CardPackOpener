@@ -151,6 +151,7 @@ region ALOLA after SINNOH
 	event four beaten "42 the League: all four of the round hall"
 	event alola champion "42 DONE. Pokémon League: HAU lost on the last stair"
 	event feast over "43 DONE. Iki Town: the feast, TAPU KOKO, GLADION's leaving; the next morning"
+	event meltan met "After the League. Outer Cape: the MELTAN on the scrap heap has been met; next time they are a MELMETAL"
 	event squad home "44 DONE. Poni Grove: BLACEPHALON and STAKATAKA; the net is down; LILLIE calls from the Paradise"
 	event castle open "45 DONE. Rocket's Castle: FABA, then the grunts at the door, GUZMA beside you"
 	event archie lost "46 DONE. Rocket's Castle: the posts sink"

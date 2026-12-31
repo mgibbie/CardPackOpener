@@ -117,6 +117,7 @@ place Route 8 West   kind route, ground LAYOUT_ALOLA_ROUTE8_WEST, section Route 
 			before third call: "Oh. It is you. I was only painting the wallpaper. It was too brown."
 			then: "It is made of wires, and of light. I'd love to paint it, but it does not sit still. Or it does, and then the paint boils."
 		scene The third meeting   once, step on @2,6..@3,6, after scene The first meeting, if anabel tried and pheromosa caught up and not third call
+			LOOKER walks to @2,4
 			LOOKER "In! In! We are four now! Next time I take a room with a window!"
 			ANABEL "MINA has seen the third one. She was looking for a green she did not have."
 			MINA "In the LUSH JUNGLE. In the clearing in the east. I thought: that is a tree with fairy lights. Then it went for a walk."
@@ -128,6 +129,7 @@ place Route 8 West   kind route, ground LAYOUT_ALOLA_ROUTE8_WEST, section Route 
 			give Ultra Ball 10 "ANABEL counts ten more balls into your hand."
 			ANABEL "After that on ULA'ULA. ROUTE 13, the motel at the edge of the desert. ACEROLA's uncle knows the way, he says he does not."
 			set third call
+			LOOKER goes home
 		person sinnoh_maid#two @1,6, faces right, from xurkitree caught up
 			"The gentleman in the coat has left a tip and a note. On the note stands: THIS NOTE DOES NOT EXIST." "The tip does."
 

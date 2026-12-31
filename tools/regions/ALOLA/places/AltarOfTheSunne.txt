@@ -153,11 +153,11 @@ place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, s
 					leave: you walk to @12,10 ; end
 			The city: black ; shake ; warp to Ultra Megalopolis@landing
 			leave: you walk to @12,10 ; end
-	person LILLIE lillie#home @14,14, faces up, here if light back and not nebby greeted
-		"You're BACK! You're all BACK!"
-	scene Light   once, on enter, if light back and not nebby greeted
+	scene Light   once, on enter, if light back and sky black and not nebby greeted
 		"The sun is rising. It is the wrong time for it. Nobody complains."
-		LILLIE walks to @13,17
+		black
+		LILLIE appears at @13,17
+		light
 		LILLIE "You're BACK! {player}! It has got light! And NEBBY fell out of the sky, right on top of me! It is so HEAVY now!"
 		LILLIE "MOTHER opened her eyes. She said: your ribbon is crooked. Then she cried. Then she tied it for me."
 		LILLIE "GLADION is coming with the boat. She has to lie down for a long time. The doctor says: the poison is slow, but we are slower. That's meant to be GOOD."

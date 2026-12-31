@@ -16,7 +16,8 @@ import { WILD_BASE } from './encounters_postgame.js';
 import { whiteOut } from './ow_places.js';
 import { dexMilestoneCheck, legendFaintedNotice, scriptLegendFor } from './ow_follower.js';
 import { syncOverworldAchievements } from './ow_saves.js';
-import { KALOS_FIVE, owned } from './ow_kalos_legends.js';
+import { KALOS_FIVE } from './ow_kalos_legends.js';
+import { ALOLA_HOME, knowsYours } from './ow_alola_legends.js';
 import { SINNOH_LEGENDS } from './ow_sinnoh.js';
 import { spent } from './ow_unova_legends.js';
 import { cutsceneCtx } from './ow_cutscenes.js';
@@ -216,9 +217,9 @@ export function cycleForm(mon) {
 // a static wild battle's result, as the script reads it (VAR_RESULT /
 // GetBattleOutcome). True when the script runs on; a black-out abandons it.
 // `legendFlag`: the tile legendary's flag the battle shares (scriptLegendFor),
-// set as the tile battle sets it, on a catch or a win. `ko` (KALOS's five): the
+// set as the tile battle sets it, on a catch or a win. `ko` (KALOS's and ALOLA's): the
 // flag of its faint, for one that is back after the next HALL OF FAME. `known`:
-// no battle at all, it knew the one you have (KALOS's five); the script runs on as if won.
+// no battle at all, it knew the one you have (theirs too); the script runs on as if won.
 export function staticBattleOutcome(result, legendFlag = null, ko = null) {
 	if (result === 'known') { S.lastBattleOutcome = B_OUTCOME_WON; Story.setVar('VAR_RESULT', B_OUTCOME_WON); return true; }
 	if (legendFlag && (result === 'victory' || (result === 'caught' && battle.lastCaught))) Story.setFlag(legendFlag);
@@ -240,7 +241,7 @@ export function staticBattleOutcome(result, legendFlag = null, ko = null) {
 		return true;
 	}
 	if (result === 'victory') {
-		if (ko) { Story.setFlag(ko); legendFaintedNotice(KALOS_FIVE.find(e => e.ko === ko)); }
+		if (ko) { Story.setFlag(ko); legendFaintedNotice([...KALOS_FIVE, ...ALOLA_HOME].find(e => e.ko === ko)); }
 		S.lastBattleOutcome = B_OUTCOME_WON;
 		Story.setVar('VAR_RESULT', B_OUTCOME_WON);
 		evolution.check(S.party, battle.data);
@@ -297,9 +298,9 @@ export function startScriptedWildBattle(species, level, opts) {
 	// a legendary the tile system also places here shares its flag: once caught
 	// or beaten either way, the script's battle doesn't happen (nothing to fight)
 	const leg = opts?.noCatch ? null : scriptLegendFor(species);
-	// one of KALOS's, and you have it (from a ring): a word instead of a battle, and the scene goes on as if you had won.
-	// (Only the climax comes to this: everywhere else it does not stand there, ow_kalos_legends.js. As RAN, the climax would never end.)
-	if (leg?.knows && owned(leg)) {
+	// one of KALOS's or ALOLA's, and you have it (from a ring): a word instead of a battle, and the scene goes on as if you had won.
+	// (Only a battle of the story comes to this: everywhere else it does not stand there, ow_kalos_legends.js. As RAN, the story would stop there.)
+	if (knowsYours(leg)) {
 		staticBattleOutcome('known');
 		dialog.open(leg.knows, () => cutscene.resume());
 		return 'wait';
