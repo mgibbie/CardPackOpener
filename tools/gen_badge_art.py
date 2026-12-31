@@ -18,9 +18,10 @@
 # depictions; retune the table and re-run to restyle.
 #
 # UNOVA's eight are OUR OWN drawings (DRAWN below): its source keeps gym badges as Crystal does, and none of its
-# pixels are used. Rows of letters, coloured by the same ramp mechanism as the rest. So are KALOS's eight.
+# pixels are used. Rows of letters, coloured by the same ramp mechanism as the rest. So are KALOS's eight and
+# ALOLA's four stamps.
 #
-# Output: overworld/fx/badges/<region>_<id>.png  (48 files, 16x16 RGBA, git-tracked —
+# Output: overworld/fx/badges/<region>_<id>.png  (52 files, 16x16 RGBA, git-tracked —
 # fx/ is the tracked-sprite home, NOT the offloaded overworld/data/).
 # Also writes a 4x contact sheet for eyeballing to tools/data/badge_art_contact.png.
 #
@@ -60,6 +61,7 @@ HOENN_ORDER = ['stone', 'knuckle', 'dynamo', 'heat', 'balance', 'feather', 'mind
 SINNOH_ORDER = ['coal', 'forest', 'relic', 'cobble', 'fen', 'mine', 'icicle', 'beacon']
 UNOVA_ORDER = ['wave', 'spooky', 'insect', 'toxic', 'basic', 'garnish', 'jet', 'legend']
 KALOS_ORDER = ['bug', 'cliff', 'rumble', 'plant', 'voltage', 'fairy', 'psychic', 'iceberg']
+ALOLA_ORDER = ['melemelestamp', 'akalastamp', 'ulaulastamp', 'ponistamp']
 CRYSTAL_ROWS = ['zephyr', 'hive', 'plain', 'fog', 'mineral', 'storm', 'glacier', 'rising']
 
 OUTLINE = (16, 18, 26, 255)
@@ -355,6 +357,79 @@ oooooooooooooooo
 ....o56677oo....
 .....o667o......
 ......ooo.......'''),
+    # ALOLA's four stamps: a stamp with a perforated edge, and on it what the island is known for
+    # MELEMELE: a hibiscus flower
+    'alola_melemelestamp': ('f4c430', 'e84a5f', '''
+.oo.oo.oo.oo.oo.
+o11111111111111o
+o12222oooo22223o
+.1222o5566o223..
+o12ooo5566ooo23o
+o1o556o56o5667oo
+.1o5566oo5667o..
+o1o6661111667o3o
+o12ooo1111ooo23o
+.12o56611667o3..
+o1o5566oo6667o3o
+o1o566oooo667o3o
+.12ooo2222ooo3..
+o12222222222223o
+o23333333333333o
+.oo.oo.oo.oo.oo.'''),
+    # AKALA: the volcano, and its fire
+    'alola_akalastamp': ('f0a0b8', 'c8442c', '''
+.oo.oo.oo.oo.oo.
+o11111111111111o
+o12221122222223o
+.1222111222223..
+o12222211222223o
+o12222oooo22223o
+.1222o5555o223..
+o122o665566o223o
+o122o665667o223o
+.12o67656677o3..
+o1o6677566777o3o
+o1o6777567778o3o
+.o677775677788o.
+oooooooooooooooo
+o23333333333333o
+.oo.oo.oo.oo.oo.'''),
+    # ULA'ULA: the crescent moon over the mountain
+    'alola_ulaulastamp': ('d84848', 'f8e8a0', '''
+.oo.oo.oo.oo.oo.
+o11111111111111o
+o12222222222223o
+.12222oooo2223..
+o1222o5566o223o.
+o122o566oo2223o.
+.12o566o222o23..
+o12o66o2222223o.
+o12o66o2222o23o.
+.12o666o22o7o3..
+o122o666oo67o3o.
+o1222o66777o23o.
+.12222ooooo223..
+o1222222222223o.
+o23333333333333o
+.oo.oo.oo.oo.oo.'''),
+    # PONI: the great canyon's shell, a spiral
+    'alola_ponistamp': ('9a68c8', 'f0d8b0', '''
+.oo.oo.oo.oo.oo.
+o11111111111111o
+o12222222222223o
+.1222oooooo223..
+o122o555566o23o.
+o12o55oooo66o3o.
+.1o55o5566o6o3..
+o1o5o56oo6o67oo.
+o1o5o5o66o667oo.
+.1o6o66oo667o3..
+o1o66o66667o23o.
+o12o66oooo7o23o.
+.12o6666777o23..
+o1222ooooooo23o.
+o23333333333333o
+.oo.oo.oo.oo.oo.'''),
 }
 
 
@@ -486,10 +561,11 @@ def main():
              + [f'hoenn_{b}' for b in HOENN_ORDER]
              + [f'sinnoh_{b}' for b in SINNOH_ORDER]
              + [f'unova_{b}' for b in UNOVA_ORDER]
-             + [f'kalos_{b}' for b in KALOS_ORDER])
+             + [f'kalos_{b}' for b in KALOS_ORDER]
+             + [f'alola_{b}' for b in ALOLA_ORDER])
     assert set(order) == set(made), 'the contact sheet misses a badge'
     S, PAD = 64, 8
-    sheet = Image.new('RGBA', (8 * (S + PAD) + PAD, (len(order) // 8) * (S + PAD) + PAD), (30, 54, 92, 255))
+    sheet = Image.new('RGBA', (8 * (S + PAD) + PAD, -(-len(order) // 8) * (S + PAD) + PAD), (30, 54, 92, 255))
     for n, name in enumerate(order):
         big = made[name].resize((S, S), Image.NEAREST)
         x, y = (n % 8) * (S + PAD) + PAD, (n // 8) * (S + PAD) + PAD

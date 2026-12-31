@@ -9,6 +9,7 @@
 //   OWDATA_OVER=<dir> data files that wait to be copied over overworld/data lie over the ones there
 //   SOFT=1           walk on after a step that failed (to see several at once)
 //   SHOTS=<dir>      pictures of the great moments; SCENES=1 as well: a picture of every scene, at its first words and on
+// ALOLA's walks (alola_walk_<n>_test.mjs) use it too: the region is the first word of the test's name.
 // Covers the places of tools/regions/KALOS as they play, regions_extra.json, sailings.js, flydata.js.
 import fs from 'fs';
 import path from 'path';
@@ -18,17 +19,19 @@ import { loadMap } from '../../tools/audit_tile_reach.mjs';
 const SAVES = process.env.SAVES || null, LOG = !!process.env.LOG, OVER = process.env.OWDATA_OVER ? path.resolve(process.env.OWDATA_OVER) : null;
 let pass = 0, fail = 0, walking = false;   // (a step that fails ends the walk: nothing after it could be right)
 export const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '\n      ' + String(typeof extra === 'string' ? extra : JSON.stringify(extra)).slice(0, 1400) : '')); if (walking && !process.env.SOFT) throw new Error('STOP'); } return !!c; };
-export const K = n => 'MAP_KALOS_' + n;                       // a map
-export const EV = n => 'FLAG_KALOS_EV_' + n;                  // something that has happened
-export const SCENE = (place, n) => `VAR_KALOS_SCENE_${place}_${n}=1`;   // a scene that has played
+const LAND = path.basename(process.argv[1]).split('_')[0], REGION = LAND.toUpperCase();
+export const K = n => `MAP_${REGION}_${n}`;                       // a map
+export const EV = n => `FLAG_${REGION}_EV_${n}`;                  // something that has happened
+export const SCENE = (place, n) => `VAR_${REGION}_SCENE_${place}_${n}=1`;   // a scene that has played
 const data = (...rel) => { const own = OVER && path.join(OVER, ...rel); return JSON.parse(fs.readFileSync(own && fs.existsSync(own) ? own : path.join(ROOT, 'overworld/data', ...rel), 'utf8')); };
 
 // A Champion of the regions before it, at the level they come at, whose party can learn every field move
 const mv = id => ({ id, name: id.toUpperCase(), pp: 20, maxPp: 20 });
 const mon = (speciesId, level, moves) => { const all = data('species_battle.json'), s = (all.species || all)[speciesId]; return { speciesId, name: speciesId.toUpperCase(), level, gender: 'M', friend: 70, types: ['Normal'], ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 }, stats: { hp: 900, atk: 600, def: 600, spa: 600, spd: 600, spe: 600 }, maxHP: 900, curHP: 900, exp: 0, moves: moves.map(mv), sprite: s.sprite, num: s.num }; };
 export const party = () => [mon('lapras', 255, ['surf', 'waterfall', 'whirlpool', 'strength']), mon('rhyperior', 250, ['flash', 'rocksmash', 'fly', 'cut'])];
-// a field move and how many badges of KALOS it asks for (regions_extra.json "gates"); ROCK SMASH asks for none
-const GATES = { ...JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/regions_extra.json'), 'utf8')).find(r => r.region === 'KALOS').gates, rock: 0 };
+// a field move and how many badges of the region (or which flag of its story) it asks for (regions_extra.json "gates"); ROCK SMASH asks for none
+const GATES = { ...JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/regions_extra.json'), 'utf8')).find(r => r.region === REGION).gates };
+GATES.rock = GATES.rocksmash ?? 0;
 GATES.boulder = GATES.strength;
 
 const legs = [];
@@ -44,7 +47,7 @@ export class Kalos extends Walker {
 		if (!this.heard.has(s.map)) { const m = await this.page.evaluate(async () => { const F = window.__feet; if (F.busy()) return null; await F.frame(6); const [S, M] = [await import('/overworld/sound.js'), await import('/overworld/ow_music.js')]; const map = window.__ow.world.current.map; return F.busy() || window.__ow.player.surfing || !M.musicMap ? null : [map.id, S.bgmNow(), M.musicMap[map.id]]; }); if (m && m[0] === s.map) this.heard.set(s.map, m.slice(1)); }
 		return s;
 	}
-	can(move) { if (move === 'ball') return true; if (move === 'boulder' && this.noShove) return false; const n = GATES[move]; return n != null && (this.at?.badges || 0) >= n; }
+	can(move) { if (move === 'ball') return true; if (move === 'boulder' && this.noShove) return false; const n = GATES[move]; return n != null && (n.flag ? !!this.at?.flags?.has(n.flag) : (this.at?.badges || 0) >= n); }
 	/** The doors of a map, and with them the squares whose step carries you away by a script (a lift that has two ends of its own). */
 	warps(m) {
 		m.lifts ||= (data('maps', m.name + '_map.json').coord_events || []).filter(c => !c.var).flatMap(c => {
@@ -64,7 +67,7 @@ export class Kalos extends Walker {
 		const r = typeof how === 'function' ? await how() : await this.to(how, { until: keys.every(k => k[0] === '@') ? undefined : s => keys.every(k => so(s, k)), ...opts });
 		await this.settle(opts.settle); await this.state();
 		const not = []; for (const k of keys) if (!(await this.knows(k))) not.push(k);
-		return A(!not.length, `${what} (${keys.map(k => k.replace(/^(FLAG|VAR)_KALOS_(EV_|SCENE_)?/, '')).join(', ')})`, { not, why: r?.why, at: this.where(), said: this.says.slice(-4), shut: [...this.shut.keys()].slice(0, 12) });
+		return A(!not.length, `${what} (${keys.map(k => k.replace(/^(FLAG|VAR)_[A-Z]+_(EV_|SCENE_)?/, '')).join(', ')})`, { not, why: r?.why, at: this.where(), said: this.says.slice(-4), shut: [...this.shut.keys()].slice(0, 12) });
 	}
 	/** Every way there is shut: tried, and turned back. */
 	async cannot(what, goal, opts = {}) {
@@ -89,7 +92,7 @@ export class Kalos extends Walker {
 	/** Healed at the CENTER of a town: from now on you wake there after a lost fight. */
 	async rest(town) {
 		await this.goes({ map: K(town + '_CENTER') }, 'into the CENTER of ' + town); await this.speak(K(town + '_CENTER'), 'Nurse', 'the nurse there', { settle: { pick: [['.', 'Yes']] } });
-		const at = await this.page.evaluate(() => JSON.parse(localStorage.getItem('magepunk_healpoint_v1') || 'null')); A(at && ('MAP_KALOS_' + town).replace(/_/g, '') === ('MAP_' + at.map).toUpperCase().replace(/_/g, '').replace(/CENTER$/, ''), 'you will wake there', at);
+		const at = await this.page.evaluate(() => JSON.parse(localStorage.getItem('magepunk_healpoint_v1') || 'null')); A(at && (K('') + town).replace(/_/g, '') === ('MAP_' + at.map).toUpperCase().replace(/_/g, '').replace(/CENTER$/, ''), 'you will wake there', at);
 	}
 	/** The same street with its light again: nothing of the shutter is left, and you walk through where it was, and back. */
 	async lifted(map, x1, x2, name) {
@@ -115,7 +118,7 @@ export class Kalos extends Walker {
 	async badge(gym, who, n, id, name, by = null) {
 		await this.goes({ map: gym }, `into ${name}'s gym`);
 		if (by) await by();
-		await this.gets(['#' + id, 'FLAG_KALOS_BADGE_' + n], () => this.talk(gym, who, { max: 600 }), `${name} beaten: the ${id.toUpperCase()} BADGE`);
+		await this.gets(['#' + id, `FLAG_${REGION}_BADGE_${n}`], () => this.talk(gym, who, { max: 600 }), `${name} beaten: the ${id.toUpperCase()} BADGE`);
 		const b = this.battles.filter(b => b.trainer).at(-1); A(b?.map === gym && b.foes.length >= 2, `${name} fought with a team`, b);
 	}
 	/** Ask a sailor at `spot`, find the row of the ferry's list and take it: by keys, for it is a drawn menu. */
@@ -197,7 +200,7 @@ export class Kalos extends Walker {
 			const r = await this.look(map, +o.x, +o.y, { settle, ...opts }); if (r.ok) n++; else no.push([o.script.split('Script_')[1], +o.x, +o.y, r.why]);
 		}
 		if (this.at.map !== map) await this.to({ map });
-		A(!no.length, `${map.slice(10)}: ${n} people and signs answered`, no); if (quiet.length) console.log('    say nothing: ' + quiet.join(' ')); if (away.length) console.log('    not there now: ' + away.join(' '));
+		A(!no.length, `${map.replace(K(''), '')}: ${n} people and signs answered`, no); if (quiet.length) console.log('    say nothing: ' + quiet.join(' ')); if (away.length) console.log('    not there now: ' + away.join(' '));
 	}
 	/** What the page itself keeps an eye on: lines wider than their box, a speaker who cannot be seen or turns his back, and (SCENES) a picture of every scene. Laid again after a reload. */
 	async eyes() {
@@ -220,7 +223,7 @@ export class Kalos extends Walker {
 				const g = window.__ow, text = g.cutscene.blocking && d.blocking && !window.__hold ? (d.pages || []).flat().join(' ') : '';
 				if (text && text !== last) {
 					last = text; const at = String(g.cutscene.runningLabels()[0] || 'x').replace(/_EventScript_/, '-').replace(/[^\w-]/g, ''), n = shot[at] = (shot[at] || 0) + 1;
-					if (n === 1 || n % 3 === 0) { window.__hold = 'scene'; for (let i = 0; i < 60 && d.revealed < 90; i++) await new Promise(r => requestAnimationFrame(r)); await window.__snap('s_' + at.replace(/^Kalos/, '') + '_' + String(n).padStart(2, '0')); window.__hold = false; }
+					if (n === 1 || n % 3 === 0) { window.__hold = 'scene'; for (let i = 0; i < 60 && d.revealed < 90; i++) await new Promise(r => requestAnimationFrame(r)); await window.__snap('s_' + at.replace(/^(Kalos|Alola)/, '') + '_' + String(n).padStart(2, '0')); window.__hold = false; }
 				}
 				requestAnimationFrame(look);
 			}; look();
@@ -241,8 +244,8 @@ export class Kalos extends Walker {
 
 const KEEP = ['story', 'party_v1', 'bag_v1', 'badges_v1', 'pos_v1', 'flypoints', 'defeated_v1', 'collected_v1', 'dex_v1', 'region', 'settings', 'healpoint_v1', 'roamers_v1', 'phone_v1', 'ow_rev', 'local_owner_v1'].map(k => 'magepunk_' + k);
 /** What the story of a save has come to: where it is, what has happened, its badges. (Who was fought on the way may differ.) */
-const cameTo = s => { const st = JSON.parse(s.magepunk_story); return [JSON.parse(s.magepunk_pos_v1).map, ...Object.keys(st.flags).filter(k => /^FLAG_KALOS_(EV_|BADGE_\d)/.test(k) && st.flags[k]).sort(), ...Object.keys(JSON.parse(s.magepunk_badges_v1).badges.KALOS || {}).sort()].join(' '); };
-export const fixture = n => path.join(ROOT, `overworld/tests/fixtures/kalos_walk_${n}.json`);
+const cameTo = s => { const st = JSON.parse(s.magepunk_story); return [JSON.parse(s.magepunk_pos_v1).map, ...Object.keys(st.flags).filter(k => /^FLAG_[A-Z]+_(EV_|BADGE_\d)/.test(k) && st.flags[k]).sort(), ...Object.keys(JSON.parse(s.magepunk_badges_v1).badges[REGION] || {}).sort()].join(' '); };
+export const fixture = n => path.join(ROOT, `overworld/tests/fixtures/${LAND}_walk_${n}.json`);
 
 /** Walk the legs declared with `leg`. `n`: which walk this is (it ends by comparing itself with fixtures/kalos_walk_<n>.json,
  *  the save the next one starts from, but the `end` of the last walk, with nobody after it); the first starts on the pier of VERMILION, the others from the fixture before it. */
@@ -251,13 +254,14 @@ export async function walk({ n, port, end = false }) {
 	if (first < 0 || last < 0) throw new Error('no such leg');
 	const file = l => path.join(SAVES, l + '.json'), saved = first > 0 ? file(legs[first - 1].name) : n > 1 ? fixture(n - 1) : null;
 	const t0 = Date.now(), g = await startGame({
-		serve: OVER ? u => { const f = u.startsWith('/overworld/data/') && path.join(OVER, u.slice(16)); return f && fs.existsSync(f) ? fs.readFileSync(f) : null; } : null,
+		// (data that waits may belong to a region that waits: it is open here, as it will be when the data is there)
+		serve: OVER ? u => { if (u === '/overworld/regions_extra.json') return JSON.stringify(JSON.parse(fs.readFileSync(path.join(ROOT, u.slice(1)), 'utf8')).map(r => (r.region === REGION ? { ...r, open: true } : r))); const f = u.startsWith('/overworld/data/') && path.join(OVER, u.slice(16)); return f && fs.existsSync(f) ? fs.readFileSync(f) : null; } : null,
 		port, party: party(), at: { map: 'SSAnne_Exterior', x: 30, y: 20 }, region: 'kanto', saved: saved && JSON.parse(fs.readFileSync(saved, 'utf8')), shots: process.env.SHOTS ? path.resolve(process.env.SHOTS) : null,
 		badges: ['KANTO', 'JOHTO', 'HOENN', 'JOHKANTO', 'SINNOH'],
 		story: { flags: { intro_started: true, intro_greeted: true, intro_done: true, story_seeded: true, newgame_flags_seeded: true, rival_tier0_done: true, grand_champion: true, beat_red: true }, vars: {} },
 		bag: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(i => ['hm' + i, 1])),
 	});
-	const w = new Kalos(g, { log: LOG ? console.log : () => { }, region: 'KALOS' });
+	const w = new Kalos(g, { log: LOG ? console.log : () => { }, region: REGION });
 	try {
 		await w.eyes();
 		for (const l of legs.slice(first, last + 1)) {
@@ -283,8 +287,8 @@ export async function walk({ n, port, end = false }) {
 		A(!stock.length, 'no trainer met is without a name or a team', stock.slice(0, 5).map(b => [b.map, b.foes]));
 		const far = w.battles.filter(b => b.trainer).flatMap(b => b.foes.filter(([, l]) => !(l >= b.lead - 12 && l <= b.lead + 5)).map(f => [b.name, f, b.lead, b.map]));
 		A(!far.length, `the ${w.battles.filter(b => b.trainer).length} trainers met are at the level of the party's best (12 below to 5 above)`, far.slice(0, 8));
-		const dumb = [...w.heard].filter(([m, [now, own]]) => /KALOS/.test(m) && (!own || now !== own));
-		A(!dumb.length, `each of the ${[...w.heard.keys()].filter(m => /KALOS/.test(m)).length} places plays its own tune`, dumb.slice(0, 8));
+		const dumb = [...w.heard].filter(([m, [now, own]]) => m.includes(`_${REGION}_`) && (!own || now !== own));
+		A(!dumb.length, `each of the ${[...w.heard.keys()].filter(m => m.includes(`_${REGION}_`)).length} places plays its own tune`, dumb.slice(0, 8));
 		A(!g.page.errors.length, 'nothing threw', g.page.errors.slice(0, 5));
 	} catch (e) { walking = false; if (e.message !== 'STOP') A(false, 'the walk went to its end', e.stack); console.log('    stopped on ' + w.at?.map + ' ' + w.at?.x + ',' + w.at?.y); await w.shot('stopped').catch(() => { }); } finally { await g.close(); }
 	console.log(`${pass} passed, ${fail} failed  (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
