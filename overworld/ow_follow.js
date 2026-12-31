@@ -23,6 +23,7 @@ import { VIEW_W, VIEW_H, META } from './engine.js';
 import { hud, npcs, screen, sctx, world } from './ow_core.js';
 import { drawFriendGhosts, ghosts } from './ow_pvp.js';
 import { drawScene } from './ow_scenes.js';
+import { drawWaterAnim } from './ow_menustate.js';
 import { foldFrames, listJourneys } from './ow_worldcast.js';
 import { refused } from './ow_readonly.js';
 import { betsPanelOpen, watchBets, unwatchBets } from './ow_bets.js';
@@ -209,7 +210,9 @@ function loop(v, t) {
 		const g = ghostOf(v);
 		const camX = Math.round(g.px + META / 2 - VIEW_W / 2), camY = Math.round(g.py + META / 2 - VIEW_H / 2 - 8);
 		ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+		world.moveTiles(camX, camY);   // the ground moves as it does for the one who plays
 		world.drawLayer(ctx, 'bottom', camX, camY);
+		drawWaterAnim(ctx, camX, camY);
 		for (const n of [...(npcs.list || [])].sort((a, b) => a.py - b.py)) { try { n.draw(ctx, camX, camY); } catch (e) { } }
 		drawFriendGhosts(ctx, camX, camY);
 		world.drawLayer(ctx, 'top', camX, camY);

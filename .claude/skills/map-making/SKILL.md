@@ -37,6 +37,7 @@ Three rounds is about right for a small map. A mountain or a harbour takes six o
     python -B tools/mapkit windows Route114 --out p.png    the player's view along its way
     python -B tools/mapkit examples                        lays tools/mapkit/examples again, after a table changes
     python -B tools/mapkit region KALOS --out out --so-far  all plans of a region: joins, borders, doors, one picture of the whole
+    python -B -m tools.mapkit.moving KALOS --data <tilesets> --out <folder> --look <pics>   what moves in the region's own tilesets, made and checked
 
 Tilesets that are not in `overworld/data` yet: add `--overlay <their folder>` to any of these.
 
@@ -114,6 +115,9 @@ The atlas (`tools/regions/<REGION>/ground/atlas.json`) fixes sizes, offsets, ope
    mountains go on, or does every map end in a frame?
 5. Walk it: `--maps FOLDER` writes the maps with every door and join linked; serve that folder over `overworld/data` (the way
    `overworld/tests/sinnoh_maps_test.mjs` serves the game) and go in and out of each door and over each border.
+6. Make it move. **A region is not finished before its water, falls, fire and lights move.** Write `tools/<region>_tiles/moving.py` (Kalos's is the
+   model), run `python -B -m tools.mapkit.moving <REGION> ..` until it says "no faults", and look at every strip at 4x beside Emerald's, twice at least.
+   Again after every new map: it may use the first lamp or pond of its sheet. What stays still gets a line in `STILL` with the reason. README, What moves.
 
 ## Judging by eye
 Look at the picture whole for the shape, then in windows, because the whole hides dull screens. Of each window ask: **what do I

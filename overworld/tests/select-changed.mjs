@@ -139,6 +139,9 @@ export const BY_PATH = [
 	// (the map kit is Python, and its tables and example maps are JSON: no suite names them, so their path selects the one that
 	// checks them. A change to only the skill's .md or a picture is in IGNORE and selects nothing.)
 	{ re: /^tools\/mapkit\/|^\.claude\/skills\/map-making\//, suites: ['map_kit_test.mjs'], why: 'the map kit changed: its tables, its example maps and the map-making skill' },
+	// (what moves in the tilesets is Python too: the films of the source games, and the tables of the regions we draw)
+	{ re: /^tools\/(tile_motion_|gen_tile_motion)/, suites: ['tile_motion_test.mjs', 'region_motion_test.mjs'], why: 'the films of the moving tiles changed' },
+	{ re: /^tools\/mapkit\/(moving\.py$|sheets\/)|^tools\/\w+_tiles\/moving\.py$/, suites: ['region_motion_test.mjs'], why: 'what moves in the tilesets we draw ourselves changed' },
 	// (the region kit reads places written as .txt, and its test compiles the examples in GUIDE.md: see SOURCE_TEXT)
 	{ re: /^tools\/regionkit\/|^tools\/regions\//, suites: ['region_kit_test.mjs', 'region_engine_test.mjs'], why: 'the region kit or a region written with it changed' },
 	// (a region's ground is JSON: atlas, plans, layouts, choke points)

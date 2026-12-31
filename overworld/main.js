@@ -21,6 +21,7 @@ import { loadCrystalParties } from './crystal_parties.js';
 import { loadSubvarFixData } from './subvar_fix.js';
 import { loadScrollMultichoice } from './scroll_multichoice.js';
 import { World, Player, VIEW_W, VIEW_H, setViewSize, META } from './engine.js';
+import { tileClock } from './tile_motion.js';
 import { syncRegionToMap } from './region_sync.js';
 import { doorBlocked } from './johkanto_gate.js';
 import { startTabLock } from './tab_lock.js';
@@ -1070,7 +1071,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		miscEvents, museumBackfill, museumPaintTalk, museumCuratorTalk, drawMuseum, ruinsWordTalk, fossilPick, fossilUnderpassTalk, fossilManiacTalk, generatorTalk, MUSEUM_PAINTINGS, FOSSIL_MONS,
 		useGadget, HM_FIELD, dexList, dexKey, HEADBUTT_MAPS, HEADBUTT_SETS,
 		toggleBike, bikeShopTalk, silphDoorsApply, silphDoorAt, SILPH_DOORS, get fluteState() { return S.fluteState; }, set fluteState(v) { S.fluteState = v; },
-		momTalk, MOM_SCRIPTS, drawWaterAnim,
+		momTalk, MOM_SCRIPTS, drawWaterAnim, tileClock,
 		Story, get cutscene() { return cutscene; }, startCutscene, npcById, maybeIntroCutscene, starterMenu,
 		runScriptLabel, checkCoordTrigger, checkOnFrame, cutsceneCtx, syncStoryVars, seedCrystalEvents,
 		postgameObjective, postgameLog, legendStats, shopStockNow, services, pickupCheck, mapWeatherNow, battleWeatherNow, setSky, resumeSky,
