@@ -1,0 +1,382 @@
+region ALOLA after SINNOH
+	# The frame of Alola. Every place shares what stands here; a place's own things stand in its own file.
+	arrive Hau'oli Marina@ss-anne, captain @captain
+	badges MELEMELE STAMP, AKALA STAMP, ULA'ULA STAMP, PONI STAMP
+
+	music town sinnoh_MUS_DPP_SANDGEM ; city sinnoh_MUS_DPP_SUNYSHORE ; route sinnoh_MUS_DPP_ROUTE213
+	music sea emerald_MUS_ROUTE122 ; cave firered_MUS_MT_MOON ; underwater emerald_MUS_UNDERWATER
+	music building same ; gym emerald_MUS_GYM ; center sinnoh_MUS_DPP_POKECENTER ; mart emerald_MUS_POKE_MART
+
+	# The shop stands inside every CENTER of Alola, right of the nurse (12,2 and 14,2), the cafe left of her (2,2): see the moulds below.
+	center ground LAYOUT_ALOLA_ROOM_CENTER nurse @7,2
+
+	# ---- the named people. The first word is what a writer writes: person LILLIE lillie @x
+	picture kukui = alola_kukui ; royal = alola_royal ; burnet = alola_burnet ; samson = alola_samson
+	picture hau = alola_hau ; lillie = alola_lillie ; gladion = alola_gladion
+	picture hala = alola_hala ; olivia = alola_olivia ; nanu = alola_nanu ; hapu = alola_hapu
+	picture ilima = alola_ilima ; lana = alola_lana ; kiawe = alola_kiawe ; mallow = alola_mallow
+	picture sophocles = alola_sophocles ; acerola = alola_acerola ; mina = alola_mina
+	picture molayne = alola_molayne ; kahili = alola_kahili ; ryuki = alola_ryuki ; anabel = alola_anabel
+	picture guzma = alola_guzma ; plumeria = alola_plumeria ; lusamine = alola_lusamine ; faba = alola_faba
+	picture wicke = sinnoh_scientist_f ; sina = sinnoh_ace_trainer_f ; dexio = sinnoh_ace_trainer_m
+	picture dulse = sinnoh_saturn ; zossie = sinnoh_mars ; phyco = sinnoh_charon ; soliera = sinnoh_jupiter
+	picture looker = sinnoh_looker ; colress = unova_colress ; grimsley = unova_grimsley
+	picture cyrus = sinnoh_cyrus ; lysandre = kalos_lysandre ; ghetsis = unova_ghetsis
+	picture emily = teala ; hostess = sinnoh_middle_aged_woman ; tristan = youngster_frlg
+
+	class kukui = Pokémon Prof. ; royal = Masked Royal ; burnet = Pokémon Prof. ; samson = Pokémon Prof.
+	class hau = Pokémon Trainer ; lillie = Pokémon Trainer ; gladion = Pokémon Trainer
+	class hala = Island Kahuna ; olivia = Island Kahuna ; nanu = Island Kahuna ; hapu = Island Kahuna
+	class ilima = Captain ; lana = Captain ; kiawe = Captain ; mallow = Captain ; sophocles = Captain ; acerola = Captain ; mina = Captain
+	class molayne = Elite Four ; kahili = Elite Four ; ryuki = Gym Leader ; anabel = World Police ; looker = World Police
+	class guzma = Skull Boss ; plumeria = Skull Admin ; lusamine = Aether President ; faba = Aether Branch Chief ; wicke = Aether Foundation
+	class sina = Pokémon Trainer ; dexio = Pokémon Trainer
+	class dulse = Ultra Recon Squad ; zossie = Ultra Recon Squad ; phyco = Ultra Recon Squad ; soliera = Ultra Recon Squad
+	class colress = Pokémon Trainer ; grimsley = Pokémon Trainer
+	class archie = Team Aqua ; maxie = Team Magma
+	class cyrus = Galactic Boss ; lysandre = Team Flare ; ghetsis = Team Plasma ; giovanni = Rainbow Rocket Boss
+	class old_woman = Expert ; old_man_1 = Expert ; old_man_2 = Expert ; fat_man = Sightseer ; woman_1 = Sightseer ; woman_3 = Sightseer ; man_2 = Sightseer
+	class emily = Teacher ; tristan = Pokémon Trainer ; red_normal = Pokémon Trainer ; blue = Pokémon Trainer
+
+	# ---- the trainers of the road. One word for each class of the source, with the picture that comes nearest
+	picture skull-m = alola_skull_m ; skull-f = alola_skull_f
+	class skull-m = Skull Grunt ; skull-f = Skull Grunt
+	picture aether-m = sinnoh_scientist_m ; aether-f = sinnoh_scientist_f
+	class aether-m = Aether Foundation ; aether-f = Aether Foundation
+	picture rainbow-m = rocket_m ; rainbow-f = rocket_f
+	class rainbow-m = Rainbow Rocket ; rainbow-f = Rainbow Rocket
+	picture guide-m = sinnoh_ranger_m ; guide-f = sinnoh_ranger_f
+	class guide-m = Trial Guide ; guide-f = Trial Guide
+	picture star-m = cooltrainer_m ; star-f = cooltrainer_f ; ace-m = sinnoh_ace_trainer_m ; ace-f = sinnoh_ace_trainer_f
+	class star-m = Rising Star ; star-f = Rising Star ; ace-m = Ace Trainer ; ace-f = Ace Trainer
+	picture veteran-m = gentleman ; veteran-f = sinnoh_socialite ; tourist-m = sinnoh_collector ; tourist-f = woman_2
+	class veteran-m = Veteran ; veteran-f = Veteran ; tourist-m = Sightseer ; tourist-f = Sightseer
+	picture athlete-m = youngster ; athlete-f = sinnoh_battle_girl ; backpacker = sinnoh_hiker ; golfer-m = sinnoh_gentleman ; golfer-f = sinnoh_lass
+	class athlete-m = Youth Athlete ; athlete-f = Youth Athlete ; backpacker = Backpacker ; golfer-m = Golfer ; golfer-f = Golfer
+	picture surfer = tuber_m_land ; dancer = sinnoh_cyclist_m ; fire-man = sinnoh_worker ; actor = sinnoh_clown ; bellhop = sinnoh_waiter
+	class surfer = Surfer ; dancer = Dancer ; fire-man = Firefighter ; actor = Actor ; bellhop = Bellhop
+	picture cook = chef ; janitor = worker_m ; office-m = man ; office-f = sinnoh_receptionist ; officer = sinnoh_policeman
+	class cook = Cook ; janitor = Janitor ; office-m = Office Worker ; office-f = Office Worker ; officer = Police Officer
+	picture punk-guy = kalos_punk_guy ; punk-girl = kalos_punk_girl ; gardener = old_man_1 ; farmer = hiker
+	class punk-guy = Punk Guy ; punk-girl = Punk Girl ; gardener = Gardener ; farmer = Rancher
+	picture ranger-m = sinnoh_ranger_m ; ranger-f = sinnoh_ranger_f ; breeder-m = sinnoh_breeder_m ; breeder-f = sinnoh_breeder_f
+	class ranger-m = Pokémon Ranger ; ranger-f = Pokémon Ranger ; breeder-m = Pokémon Breeder ; breeder-f = Pokémon Breeder
+	picture schoolboy = youngster_frlg ; schoolgirl = sinnoh_school_kid_f ; child-m = little_boy ; child-f = little_girl
+	class schoolboy = Schoolboy ; schoolgirl = Schoolgirl ; child-m = Preschooler ; child-f = Preschooler
+	picture fan-m = sinnoh_pokefan_m ; fan-f = sinnoh_pokefan_f ; belt = blackbelt ; painter = sinnoh_artist ; madam = sinnoh_lady
+	class fan-m = Poké Fan ; fan-f = Poké Fan ; belt = Black Belt ; painter = Artist ; madam = Madame
+	picture psychic-m = sinnoh_psychic_m ; psychic-f = sinnoh_psychic_f ; lab-m = scientist ; lab-f = sinnoh_scientist_f ; collector = sinnoh_collector
+	class psychic-m = Psychic ; psychic-f = Psychic ; lab-m = Scientist ; lab-f = Scientist ; collector = Collector
+	picture breeder = sinnoh_breeder_f ; office = man ; tourist = woman_2 ; swimmer-m = SWIMMER_M_LAND ; swimmer-f = SWIMMER_F_LAND
+	class breeder = Pokémon Breeder ; office = Office Worker ; tourist = Sightseer ; swimmer-m = Swimmer ; swimmer-f = Swimmer
+	picture dragon = sinnoh_dragon_tamer ; medium = sinnoh_bruja ; swim-m = SWIMMER_M_WATER ; swim-f = SWIMMER_F_WATER
+	class dragon = Dragon Tamer ; medium = Hex Maniac ; swim-m = Swimmer ; swim-f = Swimmer
+
+	# ---- people who may come in a scene without standing on the map
+	cast KUKUI kukui ; HAU hau ; LILLIE lillie ; GLADION gladion ; HALA hala ; OLIVIA olivia ; NANU nanu ; HAPU hapu ; BURNET burnet
+	cast ILIMA ilima ; LANA lana ; KIAWE kiawe ; MALLOW mallow ; SOPHOCLES sophocles ; ACEROLA acerola ; MINA mina ; MOLAYNE molayne ; KAHILI kahili
+	cast BIGGUMSHOOS GUMSHOOS ; BIGARAQUANID ARAQUANID ; BIGMAROWAK MAROWAK_ALOLA ; BIGLURANTIS LURANTIS ; BIGTOGEDEMARU TOGEDEMARU ; BIGMIMIKYU MIMIKYU ; BIGKOMMO KOMMO_O ; BIGRIBOMBEE RIBOMBEE
+	cast GUZMA guzma ; PLUMERIA plumeria ; LUSAMINE lusamine ; FABA faba ; WICKE wicke ; LOOKER looker ; ANABEL anabel
+	cast DULSE dulse ; ZOSSIE zossie ; PHYCO phyco ; SOLIERA soliera ; SINA sina ; DEXIO dexio ; COLRESS colress ; GRIMSLEY grimsley
+	cast HIKER hiker ; TAPUKOKO TAPU_KOKO ; JELLYFISH NIHILEGO ; NEBBY COSMOG ; COSMOEM COSMOEM ; NECROZMA NECROZMA ; SOLGALEO SOLGALEO ; LUNALA LUNALA ; POIPOLE POIPOLE ; GIOVANNI giovanni
+
+	# ---- the way through, step by step (chokes.json). The table with places, tiles and people is the writers' EVENTS.md
+	event kukui met "0 Hau'oli Marina: KUKUI has met the ship and walks ahead to the bungalow in the Outskirts"
+	event room lent "0 Hau'oli Outskirts: the bungalow is yours; KUKUI goes up to Iki Town"
+	event bridge saved "1 Plank Bridge: the SPEAROW are gone, NEBBY is safe, the guardian left a stone in your hand"
+	event starter chosen "1 Iki Town: HALA's stage, one of the three is yours"
+	event rowlet chosen "1 Iki Town: yours is ROWLET, HAU's POPPLIO"
+	event litten chosen "1 Iki Town: yours is LITTEN, HAU's ROWLET"
+	event popplio chosen "1 Iki Town: yours is POPPLIO, HAU's LITTEN"
+	only one of rowlet chosen, litten chosen, popplio chosen
+	event hau fought "1 DONE. Iki Town: HAU has lost to you; HALA keeps the stone overnight"
+	event school done "2 DONE. Trainers' School: EMILY's class has seen its fight; tonight is the festival"
+	event festival fought "3 DONE. Iki Town: the fight before the guardian; the Z-Ring; the next morning"
+	event marina cleared "4 Hau'oli Marina: two men of TEAM SKULL sent off"
+	event tauros gone "4 DONE. Hau'oli: ILIMA's test, then HALA led the TAUROS out of the road to Route 2"
+	event ilima trial "5 DONE. Verdant Cavern: the totem of ILIMA's trial; both barriers to Route 3 go up"
+	event nebby lost "6 Route 3: HAU lost there; LILLIE has lost NEBBY among the flowers"
+	event nebby found "6 DONE. Seaward Cave: NEBBY is back with LILLIE"
+	event akala reached "7 KUKUI's boat has brought you to Heahea; the ferry between the two runs"
+	event ranch lent "8 Paniola Ranch: MALLOW lent STOUTLAND"
+	event gladion met "8 DONE. Route 5: GLADION lost on the road; LANA waits by the cave"
+	event lana trial "9 DONE. Brooklet Hill: the totem of LANA's trial; LAPRAS; the can that moves the SUDOWOODO"
+	event royal fought "10 DONE. Royal Avenue: the four-way fight; KIAWE goes home to his volcano"
+	event kiawe trial "11 DONE. Wela Volcano: the totem of KIAWE's trial; CHARIZARD; the tunnel opens"
+	event mallow trial "12 DONE. Lush Jungle: the totem of MALLOW's trial"
+	event burnet heard "12 Heahea, laboratory: BURNET has told of the holes in the sky; OLIVIA lets you into the tunnel"
+	event plumeria lost "13 DONE. Akala Outskirts: PLUMERIA is off the path"
+	event list signed "14 Heahea: FABA's list names you, after OLIVIA's stamp; the resort opens"
+	event faba asked "15 Hano Resort: FABA's boat waits at the end of the deck"
+	event paradise visited "15 DONE. Aether Paradise: NIHILEGO driven back; the ferries sell MALIE and the PARADISE"
+	event malie reached "16 the ferry has set you down at Malie"
+	event garden talk "16 DONE. Malie Garden: KUKUI told his plan; the bus stands no more in the west gate"
+	event sophocles trial "17 DONE. Hokulani: the totem of SOPHOCLES's trial; Malie's south gate opens"
+	event guzma lost "18 DONE. Malie Garden: GUZMA lost and threw down the bar of the captain's gate"
+	event mudsdale lent "19 DONE. Route 12: HAPU lent MUDSDALE; the rubble is no wall now"
+	event acerola trial "20 DONE. Thrifty Megamart: the totem of ACEROLA's trial; Route 15 and the desert open"
+	event sharpedo lent "20 Route 15: GRIMSLEY lent SHARPEDO; the reefs give way"
+	event yungoos taken "21 DONE. Aether House: PLUMERIA lost, the grunts ran for Po Town with the YUNGOOS"
+	event po door open "22 DONE. Route 17: NANU unlocked the iron door"
+	event yungoos back "23 DONE. Shady House: GUZMA lost in his room; the YUNGOOS is on your arm"
+	event brother told "24 DONE. Aether House: LILLIE is gone, GLADION is her brother; his boat lies at Malie"
+	event goods lift "26 DONE. Aether Paradise, works quay: FABA's key"
+	event works log read "27 Aether Paradise, LAB A: the first file"
+	event beast file read "27 Aether Paradise, LAB B: the second file"
+	event north door "27 DONE. Aether Paradise, 1F: FABA lost again; the hall's north door is open"
+	event mansion free "28 DONE. Aether court: GUZMA stepped aside"
+	event squad aside "29 DONE. the mansion: the squad let you by"
+	event lusamine lost "30 DONE. Preservation Room: LUSAMINE went through the hole; the next morning on the front dock"
+	event poni reached "30 GLADION's boat has set you and LILLIE down at Seafolk Village"
+	event hapu kahuna "31 DONE. Ruins of Hope: the guardian chose HAPU; the rowing boat goes"
+	event flute found "32 DONE. Exeggutor Island: the second flute"
+	event last grunts gone "33 DONE. Ancient Poni Path: the last two grunts, then PLUMERIA; the canyon gate"
+	event machamp lent "33 Ancient Poni Path: HAPU's grandmother lent MACHAMP"
+	event squad test "34 DONE. Vast Poni Canyon: the squad step off the bridge"
+	event canyon trial "35 DONE. Vast Poni Canyon: KOMMO-O; the crystal in the stone opens the stair"
+	event sun beast "36 the Altar, by day: NEBBY is SOLGALEO"
+	event moon beast "36 the Altar, by night: NEBBY is LUNALA"
+	only one of sun beast, moon beast
+	event sky black "36 DONE. the Altar: NECROZMA took the light and fled; the hole stands open"
+	event light back "37 DONE. Megalo Tower: ULTRA NECROZMA fell; the light is home, MINA unbolts her hatch"
+	event mina petal "38 Seafolk Village: MINA's pink petal"
+	event ilima petal "38 Hau'oli Cemetery: ILIMA's orange petal"
+	event mallow petal "38 Lush Jungle: MALLOW's green petal and LANA's blue"
+	event kiawe petal "38 Wela Volcano: KIAWE's red petal"
+	event sophocles petal "38 Hokulani: SOPHOCLES's yellow petal"
+	event nanu petal "38 Aether House: ACEROLA's purple petal, by NANU's hand"
+	event mina trial "38 DONE. Seafolk Village: the Rainbow Flower and its totem; the EXEGGUTOR bow"
+	event gladion waved "40 DONE. Mount Lanakila: GLADION lost at the lift cage"
+	event crater free "41 DONE. Mount Lanakila: NECROZMA is out of the path"
+	event four beaten "42 the League: all four of the round hall"
+	event alola champion "42 DONE. Pokémon League: HAU lost on the last stair"
+	event feast over "43 DONE. Iki Town: the feast, TAPU KOKO, GLADION's leaving; the next morning"
+	event meltan met "After the League. Outer Cape: the MELTAN on the scrap heap has been met; next time they are a MELMETAL"
+	event squad home "44 DONE. Poni Grove: BLACEPHALON and STAKATAKA; the net is down; LILLIE calls from the Paradise"
+	event castle open "45 DONE. Rocket's Castle: FABA, then the grunts at the door, GUZMA beside you"
+	event archie lost "46 DONE. Rocket's Castle: the posts sink"
+	event maxie lost "47 DONE. Rocket's Castle: the card key for the stairs"
+	event lysandre lost "48 DONE. Rocket's Castle: the arrows turn"
+	event cyrus lost "49 DONE. Rocket's Castle: the key of the mirror"
+	event ghetsis lost "50 DONE. Rocket's Castle: LILLIE is free, the warp too"
+	event giovanni lost "51 DONE. Rocket's Castle: all of them went home; the camp on Poni Plains is empty"
+	event looker called "52 a card from LOOKER: the motel on Route 8"
+	event nihilego caught up "52 DONE. Diglett's Tunnel: the first beast"
+	event second call "53 the motel on Route 2: NANU sat in the corner"
+	event buzzwole caught up "53 Melemele Meadow"
+	event pheromosa caught up "53 DONE. Verdant Cavern"
+	event third call "54 the motel on Route 8: MINA tried you"
+	event xurkitree caught up "54 DONE. Lush Jungle"
+	event fourth call "55 the motel on Route 13"
+	event kartana caught up "55 Route 17"
+	event celesteela caught up "55 DONE. Malie Garden: ANABEL has the rope taken down"
+	event guzzlord caught up "56 DONE. Resolution Cave: LOOKER leaves the road to the coast"
+	event red blue met "57 DONE. Battle Tree: RED or BLUE"
+
+	# ---- side stories that run through several places
+	event mantine open "after 7 Big Wave Beach: MANTINE carries you to beaches you have walked on"
+	event ulaula beach "Ula'ula Beach: you have stood on it"
+	event poni beach "Poni Beach: you have stood on it"
+	event nebby caught "Mahalo Trail, after 41: SOLGALEO or LUNALA came with you"
+	event captain joke done "after 42 Verdant Cavern: you played captain for ILIMA"
+	event masters asked "Royal Avenue: KAGETORA wants to see his eight EEVEE friends"
+	event polly found "EEVEE masters: VAPOREON, Trainers' School"
+	event jane found "EEVEE masters: JOLTEON, Malie City"
+	event chad found "EEVEE masters: FLAREON, Tide Song Hotel"
+	event ishaan found "EEVEE masters: ESPEON, Blush Mountain"
+	event braiden found "EEVEE masters: UMBREON, Hau'oli Cemetery"
+	event linnea found "EEVEE masters: LEAFEON, Hano Beach"
+	event rea found "EEVEE masters: GLACEON, Iki Town"
+	event kira found "EEVEE masters: SYLVEON, Seafolk Village"
+
+	# ---- the shops inside the CENTERS
+	mould counter()
+		person clerk#counter @12,2, faces down
+			sells standard
+	mould second-counter(GOODS)
+		person clerk#second @14,2, faces down
+			sells GOODS
+
+	# ---- the cafe corner: a drink, and the sweet of the day
+	mould cafe(DRINK)
+		person BARISTA sinnoh_waiter#cafe @2,2, faces down
+			daily: "One DRINK, as always. And the sweet of the day lies beside the cup." ; give one of Lava Cookie, Rage Candy Bar, Old Gateau, Casteliacone, Moomoo Milk
+			then: "One sweet a day. The DRINK I pour you all day long."
+
+	# ---- a grunt of TEAM SKULL who fights: use grunt(marina, @4,5, right, 4, "ZUBAT", "...", "...", "...")
+	mould grunt(TAG, AT, WAY, FAR, TEAM, MEET, BEATEN, TALK)
+		trainer GRUNT skull-m#TAG AT, faces WAY, sees FAR
+			TEAM
+			meet "MEET"
+			beaten "BEATEN"
+			talk "TALK"
+
+	# ---- a row of tiles that is shut, and the one who stands there and says why
+	mould guard(WHO, PIC, AT, WAY, ROW, BACK, COND, LINE)
+		shut ROW, back BACK, until COND by WHO "LINE"
+		person WHO PIC AT, faces WAY, until COND
+			"LINE"
+
+	# ---- the ticket desk of a ferry hall: a name is on the list only when the story has taken you there
+	mould ferry-desk(WHO, AT, WAY, ONE, TOONE, TWO, TOTWO, THREE, TOTHREE)
+		person WHO sinnoh_receptionist#desk AT, faces WAY
+			if poni reached:
+				choose "The ferries of ALOLA. Whoever walks the islands rides for nothing. Where to?" ONE, TWO, THREE, Seafolk Village
+					ONE: "Mind the gap." ; black ; warp to TOONE
+					TWO: "Mind the gap." ; black ; warp to TOTWO
+					THREE: "Mind the gap." ; black ; warp to TOTHREE
+					Seafolk Village: "The long way, then." ; black ; warp to Seafolk Village@ferry
+					leave: "The sea will still be there."
+			if paradise visited:
+				choose "The ferries of ALOLA. Whoever walks the islands rides for nothing. Where to?" ONE, TWO, THREE
+					ONE: "Mind the gap." ; black ; warp to TOONE
+					TWO: "Mind the gap." ; black ; warp to TOTWO
+					THREE: "Mind the gap." ; black ; warp to TOTHREE
+					leave: "The sea will still be there."
+			if akala reached:
+				ask "There is one line today, to ONE. The next boat?"
+					yes: "Mind the gap." ; black ; warp to TOONE
+					no: "The sea will still be there."
+			then: "Tickets go by stamps here. One kahuna, one island." "You have no stamp yet, so I have no ticket."
+
+	# ---- what only a ride can move: rubble for MUDSDALE (a reef for SHARPEDO is a line of its own: opens @x when sharpedo lent, shut like @rock)
+	mould rubble(TAG, AT)
+		person RUBBLE breakable_rock#TAG AT, until mudsdale lent
+			"Loose rubble. It slides away under every foot." "It would take something heavy, with wide hooves."
+
+	# ---- a place with a view, and the box camera on its post
+	mould photo-spot(AT, LINE)
+		sign AT
+			"PHOTO SPOT." "LINE"
+			ask "There is a box camera on a post, with a string. Pull the string?"
+				yes: sound ui_select ; black ; wait 1 ; light ; "Click! A little picture falls out. You look taller than you are."
+				no: "You leave the string alone."
+
+	places
+		Hau'oli Outskirts
+		Route 1
+		Trainers' School
+		Iki Town
+		Mahalo Trail
+		Plank Bridge
+		Hau'oli City Shopping District
+		Hau'oli City Beachfront
+		Hau'oli Marina
+		Route 2
+		Hau'oli Cemetery
+		Berry Fields
+		Verdant Cavern
+		Route 3
+		Route 3 Slope
+		Melemele Meadow
+		Seaward Cave
+		Kala'e Bay
+		Big Wave Beach
+		Sandy Cave
+		Ten Carat Hill
+		Melemele Sea
+		Melemele Sea South
+		Melemele Sea East
+		Ruins of Conflict
+		Heahea City
+		Heahea City East
+		Heahea City Hotel Grounds
+		Heahea Beach
+		Route 4
+		Pikachu Valley
+		Paniola Town
+		Paniola Town East Yard
+		Paniola Ranch
+		Route 5
+		Route 5 North
+		Brooklet Hill
+		Brooklet Hill Middle Pond
+		Brooklet Hill Low Pond
+		Brooklet Hill Totem's Den
+		Route 6
+		Royal Avenue
+		Route 7
+		Wela Volcano Park
+		Dividing Peak Tunnel
+		Route 8
+		Route 8 West
+		Lush Jungle South
+		Lush Jungle North
+		Lush Jungle West
+		Lush Jungle East
+		Lush Jungle
+		Diglett's Tunnel
+		Route 9
+		Konikoni City
+		Konikoni City Lighthouse Point
+		Memorial Hill
+		Akala Outskirts
+		Ruins of Life
+		Hano Grand Resort
+		Hano Beach
+		Aether Paradise
+		Malie City
+		Malie City Pier
+		Malie Garden
+		Outer Cape
+		Route 10
+		Mount Hokulani
+		Mount Hokulani Top
+		Hokulani Observatory
+		Route 11
+		Route 12
+		Blush Mountain
+		Secluded Shore
+		Ula'ula Beach
+		Route 13
+		Haina Desert
+		Ruins of Abundance
+		Tapu Village
+		Route 14
+		Thrifty Megamart
+		Route 15
+		Aether House
+		Route 16
+		Ula'ula Meadow
+		Lake of The Moone
+		Route 17
+		Po Town
+		Shady House
+		Mount Lanakila
+		Mount Lanakila Mountainside
+		Mount Lanakila Outer Ledge
+		Mount Lanakila High Mountainside
+		Mount Lanakila Plaza
+		Pokémon League
+		Seafolk Village
+		Poni Wilds
+		Poni Beach
+		Ancient Poni Path
+		Poni Breaker Coast
+		Ruins of Hope
+		Exeggutor Island
+		Exeggutor Island Top
+		Vast Poni Canyon
+		Vast Poni Canyon Trial Corridor
+		Vast Poni Canyon Trial Bowl
+		Altar of The Sunne
+		Poni Grove
+		Poni Plains
+		Plains Grotto
+		Poni Meadow
+		Resolution Cave
+		Poni Coast
+		Poni Gauntlet
+		Battle Tree
+		Ultra Megalopolis
+		Megalo Tower
+		Ultra Deep Sea
+		Ultra Jungle
+		Ultra Desert
+		Ultra Plant
+		Ultra Forest
+		Ultra Crater
+		Ultra Ruin
+		Ultra Space
+		Mirrored Altar
+		Rocket's Castle

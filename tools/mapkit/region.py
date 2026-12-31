@@ -65,6 +65,8 @@ class Atlas:
                 p['doors'][name] = {'map': full(o.get('map')), 'to': o.get('to'), 'one_way': bool(o.get('oneWay'))}
         if self.start:
             self.start = full(self.start['map'] if isinstance(self.start, dict) else self.start)
+        # ferries, flights and the like: ways that are neither join nor door
+        self.links = [(full(l['a']), full(l['b'])) for l in (d.get('links') if isinstance(d, dict) else None) or [] if l.get('a') and l.get('b')]
 
     def place_of(self, name):
         """what the atlas says of the map that a plan is called after, or {}"""
@@ -339,6 +341,8 @@ class World:
         if road:
             whole = not any(a.kind[c[1], c[0]] in ROAD and b.kind[d[1], d[0]] in ROAD for c, d in ((edge(a, j['side'], i), edge(b, BACK[j['side']], i - j['offset'])) for i in opening if i in span))
             (self.fail if whole or len(road) > 1 else self.look)(p, 'the join %s: %s at %s' % (name, 'the road stops at the border' if whole else 'the road is shifted or of another width', _runs(road)))
+        wide = {i for w in p.get('widens') or [] if w['side'] == j['side'] and w['map'] == j['map'] for i in range(w['from'], w['to'] + 1)}
+        found['beyond'] = [i for i in found['beyond'] if i not in wide]         # the atlas widens this opening later: a rope lies there till then
         say('beyond', self.look if len(found['beyond']) < 3 else self.fail, 'both sides are open beyond the opening of the atlas')
         say('swim', self.look, 'a second way over the border, by water,')
         say('half', self.look, 'one side is open, the other shut')
@@ -416,10 +420,12 @@ class World:
                     elif at[o['id']] != spot and p['id'] < o['id']:
                         self.look(p, 'the joins do not close: by this way %s lies %d,%d tiles from where another way puts it' % (o['name'], spot[0] - at[o['id']][0], spot[1] - at[o['id']][1]))
         if self.start_id():
-            seen, q = {self.start_id()}, [self.start_id()]
+            seen, q, over = {self.start_id()}, [self.start_id()], collections.defaultdict(list)
+            for a, b in self.atlas.links:
+                over[a].append(b), over[b].append(a)
             while q:
                 p = self.places[q.pop()]
-                for i in [j['map'] for j in p['joins']] + [d['map'] for d in p['doors'].values()]:
+                for i in [j['map'] for j in p['joins']] + [d['map'] for d in p['doors'].values()] + over[p['id']]:
                     if i in rest and i not in seen:
                         seen.add(i)
                         q.append(i)

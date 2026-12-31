@@ -1,0 +1,88 @@
+{
+ "name": "AlolaPlankBridge",
+ "about": "Plank Bridge: one long bridge of planks and rope over a gorge between two cliffs, a waterfall coming down its head and stacks of rock standing in the river; at the far end the shut front of the ruins, and past them a find in the grass",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaIsle"
+ ],
+ "plan": [
+  "TTTTCCCmmmmmmmwwwwmmmmmmmmmmmmmmmC",
+  "TTTT..CCCmmmmmwwwwmmmmmmCCCCCCCCCC",
+  "TTTT....CCmmmmwwwwmmmmCCC.........",
+  "TTTT,,...CCCCCwwwwCCCCC..........n",
+  "TT,,,,...CwwwwwwwwwwwwC..........n",
+  "TT,,,,.CCCwwwwwwwwwwwwCC..........",
+  ".......CCwwwwwwwwwwwwwCC..........",
+  "sssssssswwwwwwwwwwwwwwwsss........",
+  "sssssssswwwwwwwwwwwwwwwsssssssss..",
+  "sssssssswwwwwwwwwwwwwwwssssssssss.",
+  "TT.....CCwwwwwwwwwwwwwCC,,..sssss,",
+  "TT.,,,.CwwwwwwwwCCCwwwwC,,,,.sss,,",
+  "TTTT,,.CwwwCCwwwCCCwwwwC,,,,,.TTTT",
+  "TTTT.CCCwwwCCwwwCCCwwwwCC,,...TTTT",
+  "TTTTTTCwwwwCCwwwwwwwwwwwC.TTTTTTTT",
+  "TTTTTTCwwwwwwwwwwwwwwwwwCCTTTTTTTT"
+ ],
+ "lowest": 9,
+ "stamps": [
+  {"what": "boulder", "x": 0, "y": 6},
+  {"what": "rope bridge west end", "x": 7, "y": 7},
+  {"what": "rope bridge", "x": 8, "y": 7},
+  {"what": "rope bridge", "x": 9, "y": 7},
+  {"what": "rope bridge", "x": 10, "y": 7},
+  {"what": "rope bridge", "x": 11, "y": 7},
+  {"what": "rope bridge", "x": 12, "y": 7},
+  {"what": "rope bridge", "x": 13, "y": 7},
+  {"what": "rope bridge", "x": 14, "y": 7},
+  {"what": "rope bridge", "x": 15, "y": 7},
+  {"what": "rope bridge", "x": 16, "y": 7},
+  {"what": "rope bridge", "x": 17, "y": 7},
+  {"what": "rope bridge", "x": 18, "y": 7},
+  {"what": "rope bridge", "x": 19, "y": 7},
+  {"what": "rope bridge", "x": 20, "y": 7},
+  {"what": "rope bridge", "x": 21, "y": 7},
+  {"what": "rope bridge", "x": 22, "y": 7},
+  {"what": "rope bridge east end", "x": 23, "y": 7},
+  {"what": "hall yellow", "x": 26, "y": 2, "name": "ruins-door"},
+  {"what": "plumeria", "x": 24, "y": 3},
+  {"what": "hibiscus", "x": 6, "y": 2},
+  {"what": "fern", "x": 3, "y": 10},
+  {"what": "waterfall", "x": 14, "y": 2},
+  {"what": "waterfall", "x": 16, "y": 2},
+  {"what": "tiki post", "x": 25, "y": 5},
+  {"what": "tiki post", "x": 33, "y": 6}
+ ],
+ "height": [
+  "1111222222222222222222222222222222",
+  "1111112222222222222222222222222222",
+  "1111111122222222222222222111111111",
+  "1111111111111111111111111111111111",
+  "1111111111000000000000111111111111",
+  "1111111111000000000000111111111111",
+  "1111111110000000000000111111111111",
+  "1111111111111111111111111111111111",
+  "1111111111111111111111111111111111",
+  "1111111111111111111111111111111111",
+  "1111111110000000000000111111111111",
+  "1111111100000000111000011111111111",
+  "1111111100011000111000011111111111",
+  "1111111100011000111000011111111111",
+  "1111111000011000000000001111111111",
+  "1111111000000000000000001111111111"
+ ],
+ "items": [
+  {"x": 33, "y": 10, "item": "ELECTRIC_SEED", "name": "electric-seed"}
+ ],
+ "people": [
+  {"x": 27, "y": 8, "who": "BLACK_BELT", "faces": "down"},
+  {"x": 5, "y": 6, "who": "HIKER", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 26, "y": 10, "board": "wooden board", "name": "ruins-sign"}
+ ],
+ "marks": {"choke-league-ruins": [29, 8], "nebby": [15, 8], "spearow-1": [14, 8], "spearow-2": [16, 8], "spearow-3": [17, 8], "lillie": [6, 8], "sparkling-stone": [21, 8], "solgaleo-lunala": [29, 10]},
+ "exits": [
+  {"side": "left", "from": 7, "to": 9}
+ ]
+}

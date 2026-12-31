@@ -1,0 +1,57 @@
+{
+ "name": "GalarMotostoke_Terrace_BudewDropInn",
+ "about": "The lobby of the BUDEW DROP INN: one hero of bronze with sword and shield on a red carpet, the desk to its right, the stairs to its left",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarInns",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBBBBBB",
+  "bbbbbbbrrrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrrrbbbbbbb",
+  "bbbbbbbbbrrrrrrbbbbbbbbb",
+  "bbbbbbbbbrrrrrrbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "stairs to the rooms, inn", "x": 0, "y": 0, "name": "rooms-door"},
+  {"what": "window, inn", "x": 5, "y": 0},
+  {"what": "picture of a bud", "x": 8, "y": 0},
+  {"what": "window, inn", "x": 14, "y": 0},
+  {"what": "tall clock", "x": 22, "y": 1},
+  {"what": "board of keys, inn", "x": 17, "y": 1},
+  {"what": "statue of the hero", "x": 10, "y": 4, "name": "statue"},
+  {"what": "front desk, inn", "x": 17, "y": 4, "name": "desk"},
+  {"what": "fern", "x": 5, "y": 3},
+  {"what": "fern", "x": 23, "y": 9},
+  {"what": "sofa, inn", "x": 1, "y": 5},
+  {"what": "low table", "x": 1, "y": 7},
+  {"what": "armchair, faces left, inn", "x": 4, "y": 7},
+  {"what": "fern", "x": 0, "y": 9},
+  {"what": "low table", "x": 19, "y": 11},
+  {"what": "armchair, faces right, inn", "x": 17, "y": 11},
+  {"what": "armchair, faces left, inn", "x": 21, "y": 11},
+  {"what": "mat", "x": 11, "y": 14, "name": "mat"},
+  {"what": "low table", "x": 2, "y": 11},
+  {"what": "armchair, faces right, inn", "x": 0, "y": 11},
+  {"what": "armchair, faces left, inn", "x": 4, "y": 11},
+  {"what": "fern", "x": 21, "y": 2}
+ ],
+ "people": [
+  {"x": 19, "y": 4, "who": "SINNOH_RECEPTIONIST", "faces": "down"},
+  {"x": 1, "y": 10, "who": "HIKER", "faces": "down"},
+  {"x": 19, "y": 13, "who": "LITTLE_BOY", "faces": "up"}
+ ],
+ "marks": {"sonia": [12, 9], "before-the-statue": [11, 10], "marnie": [18, 7], "team-yell-1": [19, 7], "team-yell-2": [21, 7], "before-the-desk": [20, 6], "hop": [13, 10], "league-staff": [4, 4]}
+}

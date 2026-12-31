@@ -1,0 +1,210 @@
+{
+ "name": "AlolaRoute10",
+ "about": "Route 10: the green road that swings round the foot of the grey mountain, rock always on the inside of the bend and long grass on the outside; in the west the bus stop with its roof, where the road turns up to the hairpins",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaCrag"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCTTTTTTTTTTTT",
+  "CCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCTTTTTTTTTTTT",
+  "CCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....TTTTTTTT",
+  "CCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....TTTTTTTT",
+  "CCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....TTTTTTTT",
+  "CCCCCCCCCCC..ssss..ffCCCCCCCCCCCCCCCCCCCCCCCCCCC......TTTTTTTT",
+  "CCCCCCCCCCC..ssss.ff.CCCCCCCCCCCCCCCCCCCCCCCCCC,,,......TTTTTT",
+  "CCCCCCC......ssss.fffCCCCCCCCCCCCCCCCCCCCCCCCC,,,,,,,,..TTTTTT",
+  "CCCCCCC......ssss.fffff.CCCCCCCCCCCCCCCCCCCC.,,,,,,,,.....TTTT",
+  "CCCC.........sssss.ffff.CCCCCCCCCCCCCCCCCCCC,,,,..........TTTT",
+  "CCCC.........ssssss.....CCCCCCCCCCCCCCCCC.......ssssssssssssss",
+  ".............sssssss.......CCCCCCCCCCCCCC....sssssssssssssssss",
+  "TT...........ssssssss......CCCCCCCCC......ssssssssssssssssssss",
+  "TT......sssssssssssssss....CCCCCCCCC...sssssssssss...===xxxxxx",
+  "TT......ssssssssssssssssss...........ssssssssss====...........",
+  "TT,,,,....ssssssssssssssssssssssssssssssss==..==..............",
+  "TT,,,,,,....======..=ssssssssssssssssssss==...............TTTT",
+  "TT,,,,,,,,..fff.....=====sssssssssssss====......,,,,......TTTT",
+  "TTTT,,,,,,,.ffff........======...======........,,,,,,,..TTTTTT",
+  "TTTT,,,,,,,,.fff.........,,,,.................,,,,,,....TTTTTT",
+  "TTTT,,,,,,,,....TTTTTT..,,,,,,,.....TTTTTT...,,,,,,,TTTTTTTTTT",
+  "TTTT..,,,,,,,...TTTTTT.,,,,,,,,,,,..TTTTTT..,,,,,,..TTTTTTTTTT",
+  "TTTTTTTT,,,,..TTTTTTTT.,,,,,,,,,,,TTTTTTTTTT,,,,,.TTTTTTTTTTTT",
+  "TTTTTTTT......TTTTTTTT..,,,,,,,,..TTTTTTTTTT......TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [18, 0],
+    [18, 4],
+    [21, 4],
+    [21, 7],
+    [24, 7],
+    [24, 10],
+    [27, 10],
+    [27, 13],
+    [35, 13],
+    [35, 11],
+    [40, 11],
+    [40, 9],
+    [43, 9],
+    [43, 7],
+    [47, 7],
+    [47, 4],
+    [49, 4],
+    [49, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [23, 0],
+    [23, 2],
+    [25, 2],
+    [25, 5],
+    [28, 5],
+    [28, 8],
+    [30, 8],
+    [30, 11],
+    [33, 11],
+    [33, 9],
+    [37, 9],
+    [37, 6],
+    [41, 6],
+    [41, 3],
+    [43, 3],
+    [43, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [28, 0],
+    [28, 3],
+    [31, 3],
+    [31, 6],
+    [35, 6],
+    [35, 4],
+    [38, 4],
+    [38, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [0, 10],
+    [3, 10],
+    [3, 8],
+    [6, 8],
+    [6, 6],
+    [10, 6],
+    [10, 4],
+    [13, 4],
+    [13, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [0, 8],
+    [1, 8],
+    [1, 6],
+    [4, 6],
+    [4, 4],
+    [8, 4],
+    [8, 2],
+    [12, 2],
+    [12, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [0, 3],
+    [5, 3],
+    [5, 1],
+    [7, 1],
+    [7, 0]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "boulder", "x": 39, "y": 12},
+  {"what": "boulder", "x": 51, "y": 14},
+  {"what": "small rock", "x": 34, "y": 13},
+  {"what": "shaking tree", "x": 43, "y": 19},
+  {"what": "shaking tree", "x": 50, "y": 5},
+  {"what": "palm", "x": 53, "y": 15},
+  {"what": "bus stop", "x": 7, "y": 10},
+  {"what": "small rock", "x": 53, "y": 8},
+  {"what": "small rock", "x": 5, "y": 12},
+  {"what": "boulder", "x": 26, "y": 12},
+  {"what": "boulder", "x": 37, "y": 13},
+  {"what": "boulder", "x": 12, "y": 8},
+  {"what": "boulder", "x": 20, "y": 18},
+  {"what": "boulder", "x": 33, "y": 19},
+  {"what": "hibiscus", "x": 18, "y": 10},
+  {"what": "hibiscus", "x": 22, "y": 18},
+  {"what": "hibiscus", "x": 41, "y": 12},
+  {"what": "hibiscus", "x": 3, "y": 12},
+  {"what": "hibiscus", "x": 33, "y": 14},
+  {"what": "hibiscus", "x": 54, "y": 14},
+  {"what": "fern", "x": 11, "y": 7},
+  {"what": "fern", "x": 36, "y": 12},
+  {"what": "fern", "x": 35, "y": 19},
+  {"what": "fern", "x": 11, "y": 18},
+  {"what": "fern", "x": 51, "y": 8},
+  {"what": "fern", "x": 31, "y": 14},
+  {"what": "fern", "x": 46, "y": 20},
+  {"what": "banana plant", "x": 42, "y": 18},
+  {"what": "banana plant", "x": 12, "y": 20}
+ ],
+ "exits": [
+  {"side": "up", "from": 14, "to": 17},
+  {"side": "right", "from": 10, "to": 12}
+ ],
+ "items": [
+  {"x": 28, "y": 14, "item": "PARALYZE_HEAL"},
+  {"x": 5, "y": 18, "item": "X_ACCURACY"},
+  {"x": 52, "y": 14, "item": "MAX_REVIVE"}
+ ],
+ "hidden": [
+  {"x": 54, "y": 10, "item": "LEMONADE"},
+  {"x": 21, "y": 11, "item": "TINY_MUSHROOM"}
+ ],
+ "trainers": [
+  {"x": 28, "y": 17, "who": "HIKER", "faces": "up", "sees": 2},
+  {"x": 46, "y": 12, "who": "BEAUTY", "faces": "down", "sees": 2},
+  {"x": 14, "y": 8, "who": "GENTLEMAN", "faces": "right", "sees": 2}
+ ],
+ "signs": [
+  {"x": 22, "y": 12, "board": "wooden board", "name": "route-sign"},
+  {"x": 12, "y": 12, "board": "wooden sign", "name": "bus-sign"}
+ ],
+ "berries": [
+  {"x": 21, "y": 10, "name": "berry-tree"}
+ ],
+ "marks": {
+  "bus-stop": [9, 13],
+  "grunt-1": [10, 13],
+  "grunt-2": [8, 14],
+  "kukui": [13, 14],
+  "old-lady": [22, 14],
+  "shaking-tree-1": [50, 7],
+  "shaking-tree-2": [43, 21],
+  "stufful-1": [52, 12],
+  "stufful-2": [47, 8],
+  "stufful-3": [48, 19],
+  "stufful-4": [33, 21],
+  "stufful-5": [13, 19],
+  "stufful-6": [20, 8],
+  "stufful-7": [6, 20],
+  "stufful-8": [4, 14]
+ }
+}

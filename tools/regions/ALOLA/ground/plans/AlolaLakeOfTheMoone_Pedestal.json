@@ -1,0 +1,47 @@
+{
+ "name": "AlolaLakeOfTheMoone_Pedestal",
+ "about": "The pedestal on the roof of the lake temple: a white stand on two steps under the open sky, the whole dark lake far below it on every side; a stand of the sun and a stand of the moon keep the place between them where the newborn waits",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaAltar"
+ ],
+ "warps": [
+  {"x": 9, "y": 13, "name": "way-in", "from": "down"},
+  {"x": 10, "y": 13, "name": "way-in", "from": "down"},
+  {"x": 11, "y": 13, "name": "way-in", "from": "down"},
+  {"x": 12, "y": 13, "name": "way-in", "from": "down"}
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLL##########LLLLLL",
+  "LLLLLL##########LLLLLL",
+  "LLLLLL##########LLLLLL",
+  "LLLLLL##########LLLLLL",
+  "LLLLLLWWWkkkkWWWLLLLLL",
+  "LLL################LLL",
+  "LLL################LLL",
+  "LLL################LLL",
+  "LLL################LLL",
+  "LLL################LLL",
+  "LLLWWWWWWkkkkWWWWWWLLL",
+  "LLLWWWWWWkkkkWWWWWWLLL",
+  "LLLLLLLLLkkkkLLLLLLLLL"
+ ],
+ "stamps": [
+  {"what": "flute stand: sun", "x": 8, "y": 2},
+  {"what": "flute stand: moon", "x": 13, "y": 2},
+  {"what": "beast of the sun", "x": 5, "y": 7},
+  {"what": "beast of the moon", "x": 15, "y": 7}
+ ],
+ "items": [
+  {"x": 14, "y": 3, "item": "SOLGANIUM_Z"},
+  {"x": 7, "y": 3, "item": "LUNALIUM_Z"}
+ ],
+ "marks": {
+  "cosmog": [10, 2]
+ },
+ "areas": {
+  "pedestal": [10, 2, 11, 3]
+ }
+}

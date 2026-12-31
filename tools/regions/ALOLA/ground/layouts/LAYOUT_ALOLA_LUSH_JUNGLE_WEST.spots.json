@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_LUSH_JUNGLE_WEST","spots":{"photo-spot":[12,21],"forage-mago-berry":[18,16],"forage-wrong":[9,16],"log-mouth":[17,8],"photo-sign":[23,20]},"doors":{"log":{"at":[[18,7],[18,8]],"from":"left"}},"areas":{},"edges":{"east":{"from":20,"to":22}}}

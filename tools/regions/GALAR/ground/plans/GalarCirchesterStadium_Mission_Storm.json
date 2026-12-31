@@ -1,0 +1,380 @@
+{
+ "name": "GalarCirchesterStadium_Mission_Storm",
+ "about": "CIRCHESTER STADIUM, the last field, in a storm: nothing on the ground can be told from anything else, the rod is all one has. The way goes in a half circle round a hollow of snow blocks with three great pits in it, past two cannons that blow; what one sees through the snow stands beside the gaps",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarMissionPits",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAAAAA|AAAAAAAAAAAAAAAAAA|AAAAAA",
+  "AAaaaA|AAAAAAAAAAAAAAAAAA|AaaaAA",
+  "AaaaAA|AAAAAAAAAAAAAAAAAA|AAAAAA",
+  "EEEEeWWWWWWWWWWWWWWWWWWWWWWijjjj",
+  "EEEEeWWWWWWWWWWWWWWWWWWWWWWijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "____e~~~~~~~~~~~~~~~BBBBBBBijjjj",
+  "EEEEe~~~~~~~~~~~~~~~B~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~B~~~~~~ijjjj",
+  "EEEEe~~~~~~BBB~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~B~~~~~~~~~~~~~~~i____",
+  "EEEEe~~~~~~B~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~B~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~BBBBBBBBBBBBBBBBijjjj",
+  "____e~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEe~~~~~~~~~~~~~~~~~~~~~~ijjjj",
+  "EEEEeuuuuuuuuuuuuuuuuuuuuuuijjjj",
+  "VVVVVV|VVVVVVVVVVVVVVVVVV|VVVVVV",
+  "VVVVVV|VVVVVVVVVVVVVVVVVV|VVVVVV",
+  "VVVVVV|VVVVVVVVVVVVVVVVVV|VVVVVV"
+ ],
+ "stamps": [
+  {
+   "what": "floodlights",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "what": "hanging banner",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "hanging banner in the second colour",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "what": "waving flag",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "what": "tunnel",
+   "x": 14,
+   "y": 4,
+   "name": "finish"
+  },
+  {
+   "what": "south tunnel",
+   "x": 21,
+   "y": 26,
+   "name": "start"
+  },
+  {
+   "what": "great open pit on storm",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "what": "great open pit on storm",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "what": "great open pit on storm",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "what": "great open pit on storm",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "what": "great open pit on storm",
+   "x": 24,
+   "y": 13
+  },
+  {
+   "what": "great open pit on storm",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "what": "open pit on storm",
+   "x": 17,
+   "y": 24
+  },
+  {
+   "what": "open pit on storm",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "what": "open pit on storm",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "what": "open pit on storm",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "what": "rock on storm",
+   "x": 14,
+   "y": 24
+  },
+  {
+   "what": "spikes of ice on storm",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "what": "rock on storm",
+   "x": 25,
+   "y": 23
+  },
+  {
+   "what": "rock on storm",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "lamp, dark on storm",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "what": "spikes of ice on storm",
+   "x": 25,
+   "y": 16
+  },
+  {
+   "what": "stone on storm",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "what": "snow cannon on storm",
+   "x": 5,
+   "y": 20
+  },
+  {
+   "what": "snow cannon on storm",
+   "x": 25,
+   "y": 7
+  },
+  {
+   "what": "drift on storm",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "what": "drift on storm",
+   "x": 22,
+   "y": 10
+  },
+  {
+   "what": "drift on storm",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "what": "drift on storm",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "what": "lamp, red on storm",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "what": "lamp, dark on storm",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "what": "small flag on storm",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "what": "gust",
+   "x": 7,
+   "y": 22
+  },
+  {
+   "what": "gust",
+   "x": 18,
+   "y": 22
+  },
+  {
+   "what": "gust",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "what": "gust",
+   "x": 5,
+   "y": 16
+  }
+ ],
+ "trainers": [
+  {
+   "x": 9,
+   "y": 21,
+   "who": "CAMPER",
+   "faces": "right",
+   "sees": 3
+  }
+ ],
+ "people": [],
+ "marks": {
+  "fall-back": [
+   22,
+   25
+  ],
+  "cannon-west": [
+   6,
+   23
+  ],
+  "cannon-east": [
+   25,
+   10
+  ],
+  "pit-01": [
+   12,
+   7
+  ],
+  "pit-02": [
+   11,
+   8
+  ],
+  "pit-03": [
+   19,
+   8
+  ],
+  "pit-04": [
+   9,
+   9
+  ],
+  "pit-05": [
+   12,
+   9
+  ],
+  "pit-06": [
+   18,
+   9
+  ],
+  "pit-07": [
+   19,
+   10
+  ],
+  "pit-08": [
+   7,
+   11
+  ],
+  "pit-09": [
+   11,
+   11
+  ],
+  "pit-10": [
+   18,
+   11
+  ],
+  "pit-11": [
+   12,
+   12
+  ],
+  "pit-12": [
+   14,
+   12
+  ],
+  "pit-13": [
+   5,
+   13
+  ],
+  "pit-14": [
+   8,
+   13
+  ],
+  "pit-15": [
+   11,
+   13
+  ],
+  "pit-16": [
+   7,
+   14
+  ],
+  "pit-17": [
+   10,
+   14
+  ],
+  "pit-18": [
+   6,
+   16
+  ],
+  "pit-19": [
+   5,
+   18
+  ],
+  "pit-20": [
+   9,
+   18
+  ],
+  "pit-21": [
+   10,
+   18
+  ],
+  "pit-22": [
+   6,
+   19
+  ],
+  "pit-23": [
+   8,
+   19
+  ],
+  "pit-24": [
+   17,
+   19
+  ],
+  "pit-25": [
+   16,
+   20
+  ],
+  "pit-26": [
+   17,
+   21
+  ],
+  "pit-27": [
+   16,
+   22
+  ],
+  "pit-28": [
+   20,
+   22
+  ],
+  "pit-29": [
+   23,
+   22
+  ],
+  "pit-30": [
+   8,
+   24
+  ],
+  "pit-31": [
+   16,
+   25
+  ]
+ },
+ "exits": []
+}

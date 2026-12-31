@@ -1,0 +1,174 @@
+{
+ "name": "GalarWedgehurst",
+ "about": "WEDGEHURST: a country town on a slope; pink-grey cobbles climb in two flights from the stream to a small brick station, with flower boxes on the way",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "GalarWedgehurst"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [51, 0],
+   [51, 18],
+   [36, 18],
+   [36, 23],
+   [12, 23],
+   [12, 21],
+   [0, 21]
+  ],
+  [
+   [0, 0],
+   [51, 0],
+   [51, 9],
+   [46, 9],
+   [46, 7],
+   [35, 7],
+   [35, 14],
+   [17, 14],
+   [17, 12],
+   [0, 12]
+  ],
+  [
+   [35, 0],
+   [51, 0],
+   [51, 4],
+   [35, 4]
+  ]
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT###TTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT###TTTTTTTTTTT",
+  "TTTT..TTTT....TTTTTTTT........TTTT..TT###TTTTTTTTTTT",
+  "TTTT..TTTT....TTTTTTTT.......fTTTT.fTT###TTTTTTTTTTT",
+  "TTTT..ff........TT...........f........SSS...........",
+  "TTTT...f........TT.................ccccccc....ff....",
+  "TT....hh..........TT............cccccccccc...f..TTTT",
+  "TT....hh..........TT...........ccccccc..........TTTT",
+  "TTTT.f.............f.f.........cccc.................",
+  "TTTTff.....cc.f.....ccccccccccccc..............f....",
+  "TT........cccccccccccccccccccccccc.............ff...",
+  "TT........cccccccccccccccccccccccc.............f..TT",
+  "...................cccccccccccc...................TT",
+  ".....................ccccccccc..................TTTT",
+  "TTTT.ff.TT........f....SSSSS.f...ff.............TTTT",
+  "TTTT..ffTT.......f.....ccccc.....ff..f.........fTTTT",
+  "TT..TT.................ccccc........cccccccccc..TTTT",
+  "TT..TT..f..............ccccc.....cc.cccccccc........",
+  "TTTT..TT...............ccccc.....cc............f....",
+  "TTTT.fTT....ccccccccccccccccccccccc...ff............",
+  "....ff......ccccccccccccccccccccccc.f......hh...TTTT",
+  "...........cccccccccccccccccccccccc.f.....fhh...TTTT",
+  "....ff........................................TT..TT",
+  "TT...ff.TT........SSSS....f.................f.TTf.TT",
+  "TT......TT...ff...cccc.ff......................ff...",
+  "ppppp.........f...cccccccccccccccccccccccc.f....pppp",
+  "ppppppppp..........cccccccccccccc.....f....ppppppppp",
+  "pppppppppppppp.......ccccc.....ppppppppppppppppppppp",
+  "....ppppppppppppppppp.....pppppppppppppppppppppppppp",
+  "TT......ppppppppppppp.....pppppppppppp..............",
+  "TTTTTTTT....ppppppppp.....pppppppp....TTffTTTTTTTTTT",
+  "..TTTTTT............f.###.............TT..TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT..###.TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTf.###.TTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {
+   "what": "station",
+   "door": [25, 8],
+   "name": "station-door"
+  },
+  {
+   "what": "brick house",
+   "door": [11, 8],
+   "name": "west-house-door"
+  },
+  {
+   "what": "CENTER",
+   "door": [14, 18],
+   "name": "pokemon-center-door"
+  },
+  {"what": "berry stall", "x": 18, "y": 16},
+  {"what": "boulder", "x": 43, "y": 5},
+  {"what": "boulder", "x": 47, "y": 8},
+  {
+   "what": "boutique",
+   "door": [31, 18],
+   "name": "boutique-door"
+  },
+  {
+   "what": "laboratory",
+   "door": [41, 15],
+   "name": "laboratory-door"
+  },
+  {
+   "what": "brick house",
+   "door": [39, 24],
+   "name": "south-house-door"
+  },
+  {"what": "slab bridge", "x": 21, "y": 28},
+  {"what": "phone box", "x": 29, "y": 6},
+  {"what": "street lamp", "x": 21, "y": 6},
+  {"what": "street lamp", "x": 22, "y": 15},
+  {"what": "street lamp", "x": 17, "y": 24},
+  {"what": "street lamp", "x": 34, "y": 3},
+  {"what": "street lamp", "x": 10, "y": 17},
+  {"what": "flower box on cobbles", "x": 22, "y": 12},
+  {"what": "flower box on cobbles", "x": 27, "y": 12},
+  {"what": "flower box on cobbles", "x": 24, "y": 20},
+  {"what": "flower box", "x": 16, "y": 22},
+  {"what": "flower box", "x": 22, "y": 22},
+  {"what": "flower box", "x": 28, "y": 22},
+  {"what": "flower box", "x": 30, "y": 22},
+  {"what": "letter box", "x": 42, "y": 23},
+  {"what": "letter box", "x": 14, "y": 7}
+ ],
+ "exits": [
+  {"side": "down", "from": 22, "to": 24},
+  {"side": "up", "from": 38, "to": 40}
+ ],
+ "signs": [
+  {"x": 26, "y": 27, "name": "town-sign", "board": "sign"},
+  {"x": 35, "y": 17, "name": "laboratory-sign", "board": "sign"},
+  {"x": 30, "y": 8, "name": "station-sign", "board": "sign"}
+ ],
+ "people": [
+  {"x": 8, "y": 6, "who": "LITTLE_GIRL", "faces": "up"},
+  {"x": 45, "y": 21, "who": "WOMAN_1", "faces": "up"},
+  {"x": 33, "y": 26, "who": "MAN_4", "faces": "down"},
+  {"x": 46, "y": 17, "who": "SCIENTIST_1", "faces": "left"},
+  {"x": 21, "y": 18, "who": "WOMAN_2", "faces": "left"},
+  {"x": 37, "y": 17, "who": "MAN_3", "faces": "right"},
+  {"x": 31, "y": 21, "who": "GIRL_1", "faces": "up"},
+  {"x": 12, "y": 10, "who": "WOMAN_3", "faces": "right"},
+  {"x": 23, "y": 11, "who": "BOY_1", "faces": "up"},
+  {"x": 27, "y": 11, "who": "MAN_5", "faces": "up"},
+  {"x": 27, "y": 25, "who": "LITTLE_BOY", "faces": "down"},
+  {"x": 47, "y": 24, "who": "OLD_MAN_1", "faces": "down"},
+  {"x": 5, "y": 24, "who": "BOY_2", "faces": "down"},
+  {"x": 8, "y": 20, "who": "GIRL_2", "faces": "up"}
+ ],
+ "items": [
+  {"x": 47, "y": 13, "item": "RARE_CANDY"},
+  {"x": 34, "y": 16, "item": "POKE_DOLL"}
+ ],
+ "hidden": [
+  {"x": 43, "y": 5, "item": "REVIVE"}
+ ],
+ "reasons": [
+  {"what": "walk with nothing new", "why": "the long walks are the two back gardens and the far bank of the stream; the way from the bridge to the stair N passes a lamp, a shop front or a flight of steps every few tiles"}
+ ],
+ "marks": {
+  "fly-landing": [14, 20],
+  "again-giant3": [41, 16],
+  "yamper-on-the-stair": [39, 5],
+  "hop-again": [25, 11],
+  "sordward": [40, 17],
+  "shielbert": [42, 17],
+  "leon": [25, 10],
+  "sonia": [36, 17]
+ },
+ "areas": {
+  "choke-wood": [38, 5, 40, 5]
+ }
+}

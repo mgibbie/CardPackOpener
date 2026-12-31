@@ -1,0 +1,60 @@
+{
+ "name": "GalarBallimereLake_North",
+ "about": "BALLIMERE LAKE: open water N of the red tree; a white cliff above it, and the slabs of the valley's end that lean over its brink",
+ "kind": "wild place",
+ "sheet": ["hoenn", "GalarBallimere"],
+ "like": "Route119",
+ "moves": ["surf"],
+ "plan": [
+  "BBBBBBBBTTTTTTTTTTTTTTTTTTTTTTBBBB",
+  "BBBBBBBBTTTTTTTTTTTTTTTTTTTTTTBBBB",
+  "pppBBBBB....................F.BBpp",
+  "pppBBBBB...................BBBBBpp",
+  "pppppppB...................BBBBBpp",
+  "pppppppBf......F........ff.BBBBBpp",
+  "pppppppBBBBBF..........BBBBBpppppp",
+  "pppppppBBBBBBB.......f.BBBBBpppppp",
+  "pppppppBBBBBBB.ff....f.BBBBBpppppp",
+  "pppppppppppBBBp.f...F.pppppppppppp",
+  "pppppppppppppppp....pppppppppppppp",
+  "pppppppppppppppppppppppppppppppppp",
+  "ppppppppppppppppppppppppp....ppppp",
+  "ppppppppppppppppppppp.........pppp",
+  "pppppppppppppppppppp.f......TT.ppp",
+  "pppppppppppppppppppp.ff.....TTFppp",
+  "pppppppppppppppppppppp.....F..pppp",
+  "pppppppppppppppppppppppppppppppppp"
+ ],
+ "stamps": [
+  {"what": "leaning slab", "x": 9, "y": 2},
+  {"what": "leaning slab", "x": 11, "y": 3},
+  {"what": "leaning slab", "x": 13, "y": 2},
+  {"what": "leaning slab", "x": 21, "y": 3},
+  {"what": "leaning slab", "x": 24, "y": 2},
+  {"what": "den", "x": 17, "y": 5},
+  {"what": "shrub", "x": 17, "y": 2},
+  {"what": "leaning slab in water", "x": 8, "y": 10},
+  {"what": "leaning slab in water 2", "x": 10, "y": 11},
+  {"what": "leaning slab in water", "x": 13, "y": 13},
+  {"what": "leaning slab in water 2", "x": 3, "y": 6},
+  {"what": "den", "x": 23, "y": 13},
+  {"what": "red leaves adrift", "x": 17, "y": 14},
+  {"what": "red leaves adrift 2", "x": 18, "y": 16},
+  {"what": "red leaves adrift", "x": 16, "y": 12},
+  {"what": "red leaves adrift 2", "x": 6, "y": 15},
+  {"what": "red leaves adrift", "x": 32, "y": 14},
+  {"what": "red leaves adrift 2", "x": 4, "y": 13},
+  {"what": "red leaves adrift", "x": 31, "y": 9},
+  {"what": "red leaves adrift 2", "x": 8, "y": 15},
+  {"what": "red leaves adrift", "x": 24, "y": 10}
+ ],
+ "exits": [
+  {"side": "left", "from": 2, "to": 15},
+  {"side": "right", "from": 2, "to": 15},
+  {"side": "down", "from": 2, "to": 31}
+ ],
+ "reasons": [
+  {"what": "screens with nobody, door, sign or item", "why": "open water: two dens, swimmers and a strong one are marks of the story"}
+ ],
+ "marks": {"den-1": [18, 8], "den-2": [24, 16], "strong-gyarados": [5, 11], "strong-araquanid": [18, 9], "swimmer-1": [3, 14], "swimmer-2": [31, 8]}
+}

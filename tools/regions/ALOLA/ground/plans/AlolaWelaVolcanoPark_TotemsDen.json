@@ -1,0 +1,59 @@
+{
+ "name": "AlolaWelaVolcanoPark_TotemsDen",
+ "about": "The rim of the crater: a floor of great flat stones laid for dancers, with molten rock glowing on three sides of it",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaLavaAkalaAsh"
+ ],
+ "warps": [
+  {"x": 11, "y": 18, "name": "gate", "from": "down"},
+  {"x": 12, "y": 18, "name": "gate", "from": "down"}
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCgggggggggggCCCCCC",
+  "CCCCggggLLLLLLLLLgggCCCC",
+  "CCCggLLLLLLLLLLLLLgggCCC",
+  "CCCgLLLggggggggggggggCCC",
+  "CCCgLLggkkkkkkkkggggggCC",
+  "CCggLLgkkkkkkkkkkggLLgCC",
+  "CCggLLgkkkkkkkkkkgLLLgCC",
+  "CCCgLLgkkkkkkkkkkgLLggCC",
+  "CCCggLgkkkkkkkkkkgLggCCC",
+  "CCCCggggkkkkkkkkgggggCCC",
+  "CCCCCggggkkkkkkggggCCCCC",
+  "CCCCCCCgggkkkkggggCCCCCC",
+  "CCCCCCCCCgkkkkgCCCCCCCCC",
+  "CCCCCCCCCCkkkkCCCCCCCCCC",
+  "CCCCCCCCCCkkkkCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "cairn on lava", "x": 9, "y": 15},
+  {"what": "cairn on lava", "x": 14, "y": 15},
+  {"what": "cairn on lava", "x": 19, "y": 12},
+  {"what": "cairn on lava", "x": 18, "y": 8},
+  {"what": "steam vent on lava", "x": 17, "y": 12},
+  {"what": "boulder on rock", "x": 4, "y": 1},
+  {"what": "boulder on rock", "x": 17, "y": 1},
+  {"what": "boulder on rock", "x": 4, "y": 17},
+  {"what": "boulder on rock", "x": 19, "y": 17},
+  {"what": "small boulder on rock", "x": 10, "y": 1},
+  {"what": "small boulder on rock", "x": 1, "y": 4},
+  {"what": "small boulder on rock", "x": 22, "y": 6},
+  {"what": "small boulder on rock", "x": 7, "y": 18},
+  {"what": "small boulder on rock", "x": 21, "y": 15},
+  {"what": "small boulder on rock", "x": 2, "y": 13}
+ ],
+ "items": [
+  {"x": 8, "y": 14, "item": "QUICK_BALL"}
+ ],
+ "trainers": [
+  {"x": 14, "y": 14, "who": "HIKER", "faces": "left", "sees": 2}
+ ],
+ "marks": {"totem-stand": [11, 9], "dancer-left": [8, 10], "dancer-middle": [12, 10], "dancer-right": [15, 10], "watcher": [11, 13]}
+}

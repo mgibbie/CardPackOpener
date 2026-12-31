@@ -1,0 +1,109 @@
+{
+ "name": "AlolaUltraForest",
+ "about": "A golden autumn wood under a pale sky, and in it one winding path through flowers that look folded out of paper, from the hole to the clearing where KARTANA stands before a boulder",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraForest"
+ ],
+ "plan": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "............aaaa................",
+  "TTTT.........aaaaaTTTTTTTTTTTTTT",
+  "TTTT..........aaaaTTTTTTTTTTTTTT",
+  "TTTT.....ssss.......TTTTTTTTTTTT",
+  "TTTT.....ssssss.....TTTTTTTTTTTT",
+  "TTTT.....sssssss....TTTTTTTTTTTT",
+  "TTTT......sssssss...TTTTTTTTTTTT",
+  "TTTTTT......ssssssss..........TT",
+  "TTTTTT........ssssssss........TT",
+  "TTTTTTTTTTTT.....sssssss......TT",
+  "TTTTTTTTTTTT......ssyysss.....TT",
+  "TTTTTTTTTTTTTT....yyyyyii.....TT",
+  "TTTTTTTTTTTTTT..yyyyyyiii.....TT",
+  "TT........TTTTyyyyssiiii......TT",
+  "TT........TTTTsssssss.........TT",
+  "TT........ssssssssTTTTTTTTTTTTTT",
+  "TT.......ssssssi..TTTTTTTTTTTTTT",
+  "TT......sssssiiiTTTTTTTTTTTTTTTT",
+  "TT......ssssii..TTTTTTTTTTTTTTTT",
+  "TT.lll..ssss..TTTTTTTT........TT",
+  "TT..llllsssss.TTTTTTTT........TT",
+  "TTTTllllsssssss...aaaaa.....TTTT",
+  "TTTT..llsssssssssssaaaaa....TTTT",
+  "TTTTTT...sssssssssssssss....TTTT",
+  "TTTTTT.......ssssssssssssss.TTTT",
+  "TTTTTTTTTTTT.....ssssssssss.TTTT",
+  "TTTTTTTTTTTT................TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "great paper lily", "x": 2, "y": 18},
+  {"what": "great paper lily, turned", "x": 25, "y": 13},
+  {"what": "hole back", "x": 24, "y": 24},
+  {"what": "cut trunk", "x": 5, "y": 7},
+  {"what": "boulder", "x": 9, "y": 7},
+  {"what": "boulder", "x": 4, "y": 5},
+  {"what": "boulder", "x": 17, "y": 8},
+  {"what": "paper flower, white", "x": 18, "y": 8},
+  {"what": "paper flower, red", "x": 23, "y": 12},
+  {"what": "paper flower, pink", "x": 9, "y": 5},
+  {"what": "paper flower, white", "x": 14, "y": 14},
+  {"what": "paper flower, red", "x": 7, "y": 27},
+  {"what": "paper flower, pink", "x": 8, "y": 18},
+  {"what": "paper flower, white", "x": 7, "y": 11},
+  {"what": "boulder", "x": 13, "y": 30}
+ ],
+ "items": [
+  {
+   "x": 16,
+   "y": 5,
+   "item": "X_ATTACK"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 13,
+   "y": 25,
+   "who": "BLACK_BELT",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 17,
+   "y": 15,
+   "who": "BLACK_BELT",
+   "faces": "right",
+   "sees": 5
+  }
+ ],
+ "people": [
+  {
+   "x": 17,
+   "y": 11,
+   "who": "EXPERT_M",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "landing": [25, 28],
+  "hole-back": [25, 27],
+  "kartana": [10, 7],
+  "boulder": [9, 7]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  },
+  {
+   "what": "longest straight edge",
+   "why": "the horizon under the sky"
+  }
+ ]
+}

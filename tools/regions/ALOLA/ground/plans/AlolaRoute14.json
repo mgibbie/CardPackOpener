@@ -1,0 +1,98 @@
+{
+ "name": "AlolaRoute14",
+ "about": "Route 14: a beach of black sand under grey rock, broken walls standing in the shallows, a stone floor on a spit with a disc on it; a cracked car road comes out of the sand and climbs by steps to a ruined shop behind what is left of its fence",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaWaste"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCssssCCCCCC..........CCCC",
+  "CCCCCCCCCCCCCCCCCCC...ssssCCC.............CCCC",
+  "CCCCCCCCCCCCCCb.......ssss................CCCC",
+  "CCCCCCCCbbbbbb........sss.................CCCC",
+  "CCCCCCCCbbbbbbbbb.....sss..b..............CCCC",
+  "CCCCCCCCbbbbbbbbbbbb.....bbb................CC",
+  "CCCC~~~bbbbbbbbbbbbbbbbbbbbb................CC",
+  "CCCC~~~~~bbbbbbbbbbbbbbbbbbb................CC",
+  "CCCC~~~~~~bbbbbbbbbbbbbbbbbb....ddrrrrrdd...CC",
+  "CCCC~~~~~~bbbb~bbbbbbbbbbbbb.====rrrrrr=d===CC",
+  "CCCC~~bbbbbbbb~~~bbbbbbbbbbb.ddddSSSSSddd.....",
+  "ww~o~bMMMkkbbb~~~~~~bbbbbbbbbbbbbrrrrrbb......",
+  "ww~obbMkkkkbbb~~~~~~~~~bbbbbbbbbbrrrrrbbb..bbb",
+  "owo~bbMkkkMbbb~~~~~~~~~~~bbbbbbrrrrrrrbbbbbb~~",
+  "wwo~bbMkkkMbbb~~w~~w~w~~~~~~brrrrrrrrbbbbbb~~~",
+  "wo~~~bbbbbbbb~~~wwwwwww~~~~~~~~bbbbbbbbbb~~~~~",
+  "wowo~~bbbbb~~~~wwwwwwwwww~~~~~~~~~bbbb~~~~~~~~",
+  "wwow~~~~~~~~~~wwwwwwwwwwww~~~~~~~~~~~~~~~~~~ww",
+  "owowo~~~~~~~wwwwwwwwwwwwwwwwwwww~~~~~~~~~~~www",
+  "wwwowwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~wwwwwwwwww",
+  "wwowwowwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwowowwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wowwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "shelves": [
+  [[0, 0], [0, 13], [3, 13], [3, 8], [7, 8], [7, 5], [13, 5], [13, 4], [18, 4], [18, 3], [21, 3], [21, 0]],
+  {"points": [[0, 0], [0, 8], [1, 8], [1, 5], [4, 5], [4, 2], [10, 2], [10, 1], [16, 1], [16, 0]], "narrow": true},
+  [[26, 0], [26, 4], [28, 4], [28, 13], [45, 13], [45, 0]],
+  {"points": [[41, 0], [41, 3], [42, 3], [42, 7], [44, 7], [44, 12], [45, 12], [45, 0]], "narrow": true}
+ ],
+ "stamps": [
+  {"what": "ruined shop", "door": [36, 10], "name": "megamart-door"},
+  {"what": "sunk walls", "x": 16, "y": 15},
+  {"what": "sunk walls", "x": 23, "y": 16},
+  {"what": "sunk walls", "x": 7, "y": 20},
+  {"what": "sunk walls", "x": 29, "y": 19},
+  {"what": "sunk walls", "x": 37, "y": 20},
+  {"what": "crack", "x": 34, "y": 15},
+  {"what": "crack", "x": 31, "y": 15},
+  {"what": "crack", "x": 35, "y": 11},
+  {"what": "sand drift", "x": 34, "y": 17},
+  {"what": "sand drift", "x": 29, "y": 17},
+  {"what": "rubble", "x": 8, "y": 15},
+  {"what": "rubble", "x": 20, "y": 8},
+  {"what": "rubble", "x": 40, "y": 15},
+  {"what": "palm", "x": 11, "y": 6},
+  {"what": "palm", "x": 25, "y": 8},
+  {"what": "boulder", "x": 16, "y": 6},
+  {"what": "boulder", "x": 21, "y": 11},
+  {"what": "boulder", "x": 39, "y": 16},
+  {"what": "boulder", "x": 30, "y": 15},
+  {"what": "small rock", "x": 44, "y": 14},
+  {"what": "small rock", "x": 30, "y": 5},
+  {"what": "small rock", "x": 41, "y": 8},
+  {"what": "fern", "x": 26, "y": 6},
+  {"what": "fern", "x": 41, "y": 5},
+  {"what": "fern", "x": 15, "y": 5},
+  {"what": "fern", "x": 29, "y": 9}
+ ],
+ "exits": [
+  {"side": "up", "from": 22, "to": 25}
+ ],
+ "items": [
+  {"x": 8, "y": 16, "item": "TM30"},
+  {"x": 37, "y": 12, "item": "MAX_POTION"},
+  {"x": 43, "y": 10, "item": "MAX_REVIVE"},
+  {"x": 8, "y": 7, "item": "DUSK_BALL"}
+ ],
+ "hidden": [
+  {"x": 17, "y": 12, "item": "PEARL"},
+  {"x": 12, "y": 17, "item": "BIG_PEARL"}
+ ],
+ "trainers": [
+  {"x": 12, "y": 11, "who": "SWIMMER_M", "faces": "down", "sees": 2},
+  {"x": 28, "y": 17, "who": "FISHERMAN", "faces": "down", "sees": 2},
+  {"x": 23, "y": 10, "who": "COLLECTOR", "faces": "left", "sees": 3},
+  {"x": 38, "y": 17, "who": "EXPERT_M", "faces": "left", "sees": 3}
+ ],
+ "people": [
+  {"x": 29, "y": 15, "who": "REPORTER_F", "faces": "left"}
+ ],
+ "signs": [
+  {"x": 21, "y": 5, "board": "wooden board", "name": "route-sign"}
+ ],
+ "marks": {"sandygast": [18, 11], "frillish": [25, 18], "reporter": [29, 15]}
+}

@@ -1,0 +1,58 @@
+# One long beach and one long wave. The wave has been rolling in since the morning, and nobody has the heart to get off it.
+place Ula'ula Beach   kind sea, ground LAYOUT_ALOLA_ULAULA_BEACH
+	north -> Route 12, offset -20
+	door @surf-shop-door -> room Surf Shop
+	door @tutors-hut-door -> room Tutor's Hut
+
+	person IOLANA surfer#mantine @21,17, faces up
+		before mantine open: "MANTINE takes nobody who has not learnt to stand on him. My cousin NALU teaches it, at BIG WAVE BEACH. He teaches it LOUDLY."
+		if poni beach:
+			choose "Knees soft. Where to?" Big Wave Beach, Heahea Beach, Poni Beach
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@10,11
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@20,16
+				Poni Beach: cry MANTINE ; black ; warp to Poni Beach@landing
+				leave: "He will wait. He is good at waiting. He is flat."
+		then:
+			choose "Knees soft. Where to?" Big Wave Beach, Heahea Beach
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@10,11
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@20,16
+				leave: "He will wait. He is good at waiting. He is flat."
+	person MANTINE MANTINE @mantine, faces up
+		cry MANTINE ; "Under its wings two REMORAID are hanging, and arguing."
+	scene First feet in the sand   once, on enter
+		"Warm sand, right up to the ankles. Out there something big and flat jumps out of the wave, and waves."
+		set ulaula beach
+	person BOTTLE ITEM_BALL#surfer @bottle, until cape letter found
+		"A bottle, and a letter in it. The writing goes up and down like a boat." "FOR KEONI, WHO ALWAYS STANDS ON THE CAPE AND LOOKS AT THE SEA." ; set cape letter found
+	person surfer#board @23,12, faces up
+		"I wax my board, then I lean it against the rack, and then I look at it. SURFING? No. I am more of a waxer."
+	person swimmer-m#shore @30,16, faces down
+		"Three waves further out it is so deep that it has got no floor. I once dropped a coin. I think it is still going."
+	person tourist-m#sun @11,12, faces right
+		"I have booked fourteen days of sun. Today is day three. I am already the colour of a CRAWDAUNT."
+	person LADY IN WHITE beauty#sunday @37,14, faces down, from cape letter found
+		before cape letter handed: "I am waiting for somebody. I wrote to him. SUNDAY, I wrote. ...Did I write WHICH Sunday?"
+		then: "He was here yesterday. It was a Wednesday. He said he had not been able to stand it until Sunday. I had not either."
+	item Revive @3,15
+	hidden Dive Ball @6,10
+	hidden Stardust @44,12
+	wild water: FINNEON 40, TENTACOOL 40, PELIPPER 20, FINLOCK 8
+	wild rods: MAGIKARP 99, WISHIWASHI 32, BRUXISH 9, FINLOCK 8, GYARADOS 3
+
+	room Surf Shop   ground LAYOUT_ALOLA_ROOM_SURF_HUT
+		person surfer#shop @1,3, faces down
+			sells Berry Juice, Full Heal, Max Potion, HP Up, Protein, Iron, Calcium, Zinc, Carbos, Ether, Max Revive, PP Up 10000
+		person lass#shirts @7,4, faces left
+			"All the shirts have got a wave on them. I am looking for one with a SHORE. I like the shore."
+		read @5,2 "A photograph of a wave. Under it: THE ONE THAT GOT AWAY."
+
+	room Tutor's Hut   ground LAYOUT_ALOLA_ULAULA_BEACH_TUTORS_HUT
+		person KEKAI old_man_2#tutor @teacher, faces down
+			"You have been to my brother and to my sister. They talk a lot. I say only what is necessary. That was already too much."
+			choose "Choose." Iron Head, Thunder Punch, Ice Punch, Zen Headbutt
+				Iron Head: teaches Iron Head for money 4000
+				Thunder Punch: teaches Thunder Punch for money 4000
+				Ice Punch: teaches Ice Punch for money 4000
+				Zen Headbutt: teaches Zen Headbutt for money 4000
+				leave: "Good."
+		read @2,3 "A table for two, laid. Nobody is sitting at it. A card says: WHEN THE SEA HAS TIME."

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ROUTE8","spots":{"photo-spot":[30,3],"route-sign":[5,15],"tunnel-sign":[68,14]},"doors":{"tunnel-door":{"at":[[70,8]],"from":"up"},"jungle-ledge":{"at":[[31,18]],"from":"up"},"fossil-restoration-center-door":{"at":[[41,10]],"from":"up"},"aether-trailer-door":{"at":[[56,9]],"from":"up"}},"areas":{},"edges":{"west":{"from":12,"to":15}}}

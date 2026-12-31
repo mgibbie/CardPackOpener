@@ -136,18 +136,18 @@ async function sail(re, map) {
 }
 {   // seven regions on the list
 	const row = (n, i) => ({ region: n, after: 'SINNOH', label: `Harbor (${n})`, map: `MAP_${n}_HARBOR`, file: n + 'Harbor', x: 1, y: 1, captain: [2, 1], requires: () => true });
-	const more = ['ALOLA', 'GALAR', 'HISUI', 'PALDEA', 'RANSEI'].map(row), at = SAILINGS.length;
+	const more = ['GALAR', 'HISUI', 'PALDEA', 'RANSEI'].map(row), at = SAILINGS.length;
 	await visit('SSAnne_Exterior'); const was = ferryDests().length;
 	Badges.registerRegion && more.forEach(m => { SAILINGS.push(m); Extra.EXTRA_REGIONS.push({ region: m.region, open: true, stem: m.file, badges: [], arrive: { ...m }, after: 'SINNOH' }); });
 	const all = labels(), i = all.findIndex(l => /Kalos/.test(l)), end = all.findIndex(l => /RANSEI/.test(l));
-	A(all.length === was + 5 && end === i + 5 && /Seagallop/.test(all[end + 1]), 'with seven regions past SINNOH they stand together, before the islands', all);
+	A(all.length === was + 4 && end === i + 5 && /Seagallop/.test(all[end + 1]), 'with seven regions past SINNOH they stand together, before the islands', all);
 	ferryMenu.open = true; ferryMenu.idx = 0; const seen = new Set();
 	for (let k = 0; k < all.length; k++) { seen.add(ferryDests()[ferryMenu.idx].label); pressKey('ArrowDown'); }
 	A(seen.size === all.length && ferryMenu.idx === 0, 'and the keys come past every one of them', [...seen]);
 	pressKey('x');
 	const next = postgameObjective();
 	A(/New lands are open/.test(next) && /VANIVILLE TOWN in KALOS/.test(next) === !flag('KALOS_BEGUN') || /KALOS/.test(next), '(the NEXT line has room for them)', next);
-	SAILINGS.length = at; Extra.EXTRA_REGIONS.splice(-5);
+	SAILINGS.length = at; Extra.EXTRA_REGIONS.splice(-4);
 	const { FERRY_DESTS } = await import('../ow_menukeys.js'); for (const m of more) FERRY_DESTS.splice(FERRY_DESTS.findIndex(d => d.sailing === m), 1);
 }
 
@@ -157,8 +157,8 @@ async function sail(re, map) {
 	await visit('SSAnne_Exterior');
 	Story.clearFlag('KALOS_BEGUN');
 	const both = postgameObjective(); crown('UNOVA'); const alone = postgameObjective();
-	A(/New lands are open/.test(both) && /HUMILAU CITY in UNOVA and VANIVILLE TOWN in KALOS/.test(both), 'both open: the NEXT line names both', both);
-	A(/A new land is open/.test(alone) && /VANIVILLE TOWN in KALOS/.test(alone) && !/HUMILAU|sails to [^.]*UNOVA/.test(alone) && /legendary POKeMON are still out there/.test(alone), "with UNOVA won it names KALOS, and still says how the hunt stands", alone);
+	A(/New lands are open/.test(both) && /HUMILAU CITY in UNOVA, VANIVILLE TOWN in KALOS and HAU'OLI MARINA in ALOLA\./.test(both), 'all open: the NEXT line names each', both);
+	A(/New lands are open/.test(alone) && /VANIVILLE TOWN in KALOS/.test(alone) && !/HUMILAU|sails to [^.]*UNOVA/.test(alone) && /legendary POKeMON are still out there/.test(alone), "with UNOVA won it names KALOS, and still says how the hunt stands", alone);
 	uncrown(); crown('KANTO', 'JOHTO', 'HOENN', 'SINNOH');
 	Story.setFlag('KALOS_BEGUN'); for (const f of FIRST) Story.clearFlag(f); earn(0);
 	const steps = [];
@@ -176,7 +176,7 @@ async function sail(re, map) {
 	const log = () => postgameLog().filter(r => /^(KALOS|UNOVA)/.test(r.label)).map(r => `${r.label} [${r.state}]`);
 	const l1 = log(); crown('KALOS'); const l2 = log();
 	A(l1.join('; ') === 'UNOVA: S.S. ANNE, VERMILION HARBOR [current]; KALOS: 2/8 BADGES [current]' && /KALOS: CHAMPION \[done\]/.test(l2.join()), 'the quest log has a row for each', [l1, l2]);
-	const won = postgameObjective(); A(/HUMILAU CITY in UNOVA/.test(won) && !/VANIVILLE|KALOS awaits/.test(won) && /in UNOVA and in KALOS \(/.test(won), "KALOS won first: it points on to UNOVA, and KALOS is named only for the legendaries that hide there", won);
+	const won = postgameObjective(); A(/HUMILAU CITY in UNOVA/.test(won) && !/VANIVILLE|KALOS awaits/.test(won) && /in UNOVA, in KALOS and in ALOLA \(/.test(won), "KALOS won first: it points on to UNOVA, and KALOS is named only for the legendaries that hide there", won);
 	uncrown(); crown('KANTO', 'JOHTO', 'HOENN'); earn(0); Story.clearFlag('KALOS_BEGUN');
 	const shut = Extra.badgePages().map(r => r.region); crown('SINNOH'); const open = Extra.badgePages().map(r => r.region); earn(3);
 	A(!shut.includes('KALOS') && open.includes('KALOS') && Badges.list('KALOS').length === 8 && Badges.count('KALOS') === 3 && Badges.count('UNOVA') === 0, 'its page of badges: there once you may sail, eight on it, and its own only', [shut, open, Badges.count('KALOS'), Badges.count('UNOVA')]);
@@ -353,7 +353,17 @@ async function sail(re, map) {
 	A(!before && !far && there(), 'ROUTE 13: the pass that flew off the GRUNT lies by the big stone at once, not only when you come back', [before, far, there()]);
 	player.facing = 'right'; interact(); await until(() => flag(GOT) && !cutscene.blocking && !dialog.blocking); await sleep(5);
 	A(flag(GOT) && !there(), 'and once taken it lies there no more', [flag(GOT), there()]);
-	Story.clearFlag(GOT); stop();
+	Story.clearFlag(GOT);
+	// a TRAINER whose hour comes while you stand there: the masters of the SUSHI HIGH ROLLER, called up by paying at the door
+	// (only people came on; the five one had just paid 500000 for were not there until one left and came back)
+	const { trainers } = await import('../ow_core.js'), SUSHI = 'KalosLumioseCityRougePlaza_SushiHighRoller', SEAT = 'FLAG_KALOS_EV_SUSHI_SEATED', masters = () => trainers.list.filter(t => !t.hidden && /_Sushi$|Sushi\d$/.test(t.ev.script)).length;
+	Story.clearFlag(SEAT); await visit(SUSHI, 6, 7);
+	const none = masters(), theirs = (world.current.map.object_events || []).filter(o => /Sushi\d$/.test(o.script)); for (const o of theirs) Story.clearFlag(o.flag);
+	syncFlaggedObjects(); await until(() => masters() >= theirs.length); syncFlaggedObjects(); await sleep(5);
+	A(none === 0 && theirs.length === 5 && masters() === 5, 'the five masters one has paid for stand there at once, each of them once', [none, theirs.length, masters()]);
+	for (const o of theirs) Story.setFlag(o.flag); player.setTile(60, 60); syncFlaggedObjects(); const gone = masters(); for (const o of theirs) Story.clearFlag(o.flag); player.setTile(6, 7); syncFlaggedObjects();
+	A(gone === 0 && masters() === 5, 'and one sent off comes back when called again', [gone, masters()]);
+	stop();
 }
 // ===== 8. what the menus say =====
 {

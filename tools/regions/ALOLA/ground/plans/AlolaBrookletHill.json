@@ -1,0 +1,165 @@
+{
+ "name": "AlolaBrookletHill",
+ "about": "Brooklet Hill, the top: out of the cave the path runs on to a wooden bridge over the first pond, rain rings on the water; down the west bank, past the anglers' pier, log steps lead to the lower ground, where the pond falls over its lip",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaFalls"
+ ],
+ "lowest": 7,
+ "fray": true,
+ "moves": [
+  "surf"
+ ],
+ "like": "Route119",
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT........TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT........TTTTTTTTTT",
+  "TT............TTTTTTTTTT..........TTTTTTTT",
+  "TT...,,,,,....TTTTTTTTTT..........TTTTTTTT",
+  "TT..,,,,,,,,....wwwwww....TT..............",
+  "TT..,,,,,,,....wwwooowwww.TT..............",
+  "TT....,,,......wwwoooowwwww........ssss...",
+  "TT.....ssssss..wwwwwwwwwwww.......sssss,,.",
+  "......sssssss..wwwwwwwwwwww..ssssssssss,,.",
+  ".....ssssssss..wwwwwwwwwwww..sssssssss,,,.",
+  ".....sssssss..wwwwwwwwwwwww..ssssssss,,,TT",
+  ".,,,.ssss.....wwooowwwwwwwwww...........TT",
+  ".,,,.ssss...wwwoooowwwwwwwwww.TTTTTTTTTTTT",
+  ".,,.ssss...wwwwwooowwwwwwwwwwwTTTTTTTTTTTT",
+  ",,,.ssss.pppppwwwwwwwwoooowooww...........",
+  ".,,,ssss.pppppwwww...wwoooooooww.....,,,..",
+  ".,,,sssss..wwwwww.....woooowwww.....,,,...",
+  "..,,,ssss...wwwww.....wwwwwwwww...,,,,,...",
+  "TT.,,sssss...wwoww....wwwwwwwwww..,,,,....",
+  "TT....ssssss.wwoowwwwwwwwwwwwwwfff..,,,,..",
+  "TTTT...ssssssswwwoowwwwwwwwwwww.fff...,,..",
+  "TTTT.....sssss..wwwwwwwwwwwww.............",
+  "TTTTTT....SSSS....wwwwwwwwww............TT",
+  "TTTTTT.ff.ssss.....wwCCCCww.............TT",
+  "TTTT......ssss..................TTTTTTTTTT",
+  "TTTT.....ssss.....wwwwwwwww.....TTTTTTTTTT",
+  "TTTT.....ssss....wwwwwwwwwww..............",
+  "TTTT.....sssss...wwwwwwwww................",
+  "TTTTTT....ssss.....wwwwww.....TTTTTTTTTTTT",
+  "TTTTTT....ssss......wwww......TTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [
+   [41, 0],
+   [41, 28],
+   [31, 28],
+   [31, 26],
+   [17, 26],
+   [17, 24],
+   [0, 24],
+   [0, 0]
+  ],
+  [
+   [41, 0],
+   [41, 7],
+   [32, 7],
+   [32, 5],
+   [29, 5],
+   [29, 3],
+   [24, 3],
+   [24, 0]
+  ],
+  {
+   "points": [
+    [41, 0],
+    [41, 6],
+    [33, 6],
+    [33, 4],
+    [30, 4],
+    [30, 2],
+    [25, 2],
+    [25, 0]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "bridge, east", "x": 27, "y": 9},
+  {"what": "bridge, west", "x": 13, "y": 9},
+  {"what": "bridge, middle", "x": 15, "y": 9},
+  {"what": "bridge, middle", "x": 17, "y": 9},
+  {"what": "bridge, middle", "x": 19, "y": 9},
+  {"what": "bridge, middle", "x": 21, "y": 9},
+  {"what": "bridge, middle", "x": 23, "y": 9},
+  {"what": "bridge, middle", "x": 25, "y": 9},
+  {"what": "cave mouth", "x": 36, "y": 6, "name": "east-mouth"},
+  {"what": "low fall", "x": 21, "y": 25},
+  {"what": "giant leaves", "x": 8, "y": 13},
+  {"what": "giant leaves", "x": 30, "y": 8},
+  {"what": "jungle plant", "x": 13, "y": 13},
+  {"what": "mossy rock", "x": 31, "y": 17},
+  {"what": "fern", "x": 40, "y": 19},
+  {"what": "palm", "x": 2, "y": 9},
+  {"what": "jungle plant", "x": 33, "y": 9},
+  {"what": "fern", "x": 9, "y": 19},
+  {"what": "fern", "x": 4, "y": 11},
+  {"what": "hibiscus", "x": 11, "y": 8},
+  {"what": "hibiscus", "x": 8, "y": 22},
+  {"what": "hibiscus", "x": 33, "y": 20},
+  {"what": "fern", "x": 14, "y": 26},
+  {"what": "jungle plant", "x": 6, "y": 28},
+  {"what": "water lilies", "x": 12, "y": 18},
+  {"what": "water lily", "x": 14, "y": 19},
+  {"what": "water lilies", "x": 28, "y": 19},
+  {"what": "reeds", "x": 30, "y": 18},
+  {"what": "reeds", "x": 29, "y": 14},
+  {"what": "reeds", "x": 28, "y": 14},
+  {"what": "water lily", "x": 24, "y": 21},
+  {"what": "reeds", "x": 15, "y": 22},
+  {"what": "fern", "x": 34, "y": 23},
+  {"what": "jungle plant", "x": 38, "y": 22},
+  {"what": "boulder", "x": 29, "y": 28},
+  {"what": "mossy boulder", "x": 14, "y": 28},
+  {"what": "mossy boulder on sea", "x": 20, "y": 30},
+  {"what": "mossy boulder on sea", "x": 22, "y": 30},
+  {"what": "hibiscus", "x": 28, "y": 27},
+  {"what": "water lily", "x": 24, "y": 29},
+  {"what": "palm", "x": 18, "y": 17},
+  {"what": "mossy boulder", "x": 12, "y": 5},
+  {"what": "fern", "x": 21, "y": 18},
+  {"what": "fern", "x": 28, "y": 25},
+  {"what": "hibiscus", "x": 7, "y": 16},
+  {"what": "boulder", "x": 30, "y": 28},
+  {"what": "mossy boulder", "x": 35, "y": 17}
+ ],
+ "exits": [
+  {"side": "down", "from": 10, "to": 13}
+ ],
+ "items": [
+  {"x": 11, "y": 14, "item": "NET_BALL"},
+  {"x": 3, "y": 18, "item": "X_SP_ATK"},
+  {"x": 39, "y": 22, "item": "REVIVE"},
+  {"x": 18, "y": 20, "item": "RARE_CANDY"}
+ ],
+ "hidden": [
+  {"x": 39, "y": 10, "item": "ELIXIR"}
+ ],
+ "trainers": [
+  {"x": 13, "y": 16, "who": "FISHERMAN", "faces": "down", "sees": 2},
+  {"x": 5, "y": 20, "who": "PICNICKER", "faces": "right", "sees": 3}
+ ],
+ "signs": [
+  {"x": 34, "y": 8, "board": "wooden board", "name": "hill-sign"},
+  {"x": 14, "y": 25, "board": "wooden board", "name": "lower-pond-sign"}
+ ],
+ "marks": {
+  "photo-spot": [33, 21],
+  "lana-waits": [33, 11],
+  "first-pool-shore": [9, 18],
+  "splash-1": [16, 14],
+  "splash-2": [24, 17],
+  "splash-3": [28, 17],
+  "lapras-shore": [10, 15]
+ },
+ "areas": {
+  "past-the-bridge": [5, 9, 11, 11]
+ }
+}

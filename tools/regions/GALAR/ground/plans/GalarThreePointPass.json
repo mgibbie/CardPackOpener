@@ -1,0 +1,112 @@
+{
+ "name": "GalarThreePointPass",
+ "about": "THREE-POINT PASS: a cape of snow and bare rock, and from it a causeway one step wide through three arches of rock, one behind the other, to a temple door in the last cliff; pillars stand in the water on both sides",
+ "kind": "route",
+ "sheet": ["hoenn", "GalarFrigid"],
+ "shelves": [
+  {"points": [[10, 20], [10, 21], [8, 21], [8, 24], [14, 24], [14, 20]], "narrow": true},
+  {"points": [[0, 0], [0, 14], [9, 14], [9, 5], [11, 5], [11, 3], [9, 3], [9, 0]], "narrow": true},
+  {"points": [[0, 15], [0, 31], [7, 31], [7, 29], [2, 29], [2, 15]], "narrow": true},
+  {"points": [[0, 32], [13, 32], [13, 32], [0, 32]], "narrow": true},
+  {"points": [[34, 0], [34, 3], [42, 3], [42, 13], [41, 13], [41, 17], [42, 17], [42, 27], [45, 27], [45, 0]], "narrow": true},
+  {"points": [[41, 28], [41, 30], [39, 30], [39, 31], [45, 31], [45, 28]], "narrow": true},
+  {"points": [[30, 32], [45, 32], [45, 32], [30, 32]], "narrow": true},
+  {"points": [[0, 33], [45, 33], [45, 33], [0, 33]], "narrow": true},
+  {"points": [[10, 21], [10, 22], [13, 22], [13, 21]], "narrow": true},
+  {"points": [[0, 0], [0, 28], [1, 28], [1, 12], [6, 12], [6, 0]], "narrow": true},
+  {"points": [[40, 0], [40, 2], [43, 2], [43, 12], [44, 12], [44, 21], [43, 21], [43, 31], [41, 31], [41, 33], [45, 33], [45, 0]], "narrow": true},
+  {"points": [[0, 0], [0, 9], [4, 9], [4, 0]], "narrow": true}
+ ],
+ "like": "Route125",
+ "moves": [
+  "surf"
+ ],
+ "fray": true,
+ "map": {"border": [[573, 573], [573, 573]]},
+ "plan": [
+  "CCCCCCCCCCppppppppppppppppppppppppCCCCCCCCCCCC",
+  "CmmmmmmmmmppppppppppppppppppppppppmmmmmmmmmmmC",
+  "Cmmmmmmmmm...pppppppppppppppppppppmmmmmmmmmmmC",
+  "Cmmmmmmmmmmm..ppppppppppppppppppppmmmmmmmmmmmC",
+  "Cmmmmmmmmmmm..ppppppppppppppppppp.........mmmC",
+  "Cmmmmmmmmmmm..pppppppppppppppppp..........mmmC",
+  "Cmmmmmmmmm....pppppppppppppppppppp.ppp....mmmC",
+  "Cmmmmmmmmm...ppppppppppppppppppppp.pppppppmmmC",
+  "Cmmmmmmmmmsssssppppppppppppppppppp.pppppppmmmC",
+  "Cmmmmmmmmm....ssspppppppp...pppppp.pppppppmmmC",
+  "Cmmmmmmmmm.....ssspppppp.sss.ppppp.pppppppmmmC",
+  "Cmmmmmmmmm.....sssppppp.ssss.ppppp.pppppppmmmC",
+  "Cmmmmmmmmm,,,...ssspppp.ssssspppp...ppppp.mmmC",
+  "Cmmm......,,,,..ssppppp.ssssspppp...pppppmmmmC",
+  "Cmmmmmmmmm.,,,..sspppppp...sss.......ppppmmmmC",
+  "Cmm............ssppppppppppppp.ppppppppppmmmmC",
+  "Cmm...ddddd....ssspppppppppppp.ppppppppppmmmmC",
+  "Cmm...dddddddd..sspppppppppppp.ppppppppppmmmmC",
+  "Cmm.........ddd....ppppppppppp.pppppppppp.mmmC",
+  "Cmm...........dd...ppppppppppp.pppppppppp.mmmC",
+  "Cmm.......mmmmmdd..ppppppppppp.ppppppsspp.mmmC",
+  "Cmm.....mmmmmmmdd.spppss.pppp...pppppss.ppmmmC",
+  "Cmm.....mmmmmmm.d.ssppssspppp...pppppsssppmmmC",
+  "Cmmvvvvvmmmmmmm.d.sspppsss........ssssspppmmmC",
+  "Cmm.....mmmmmmm.d.sssppppp.pppppp.ssspppppmmmC",
+  "Cmm............dd.sspppppp.pppppppppppppppmmmC",
+  "Cmm.....,,,,,..dd.sppppppp.pppppppppppppppmmmC",
+  "Cmm.....,,,,,,.dd.sppppppp.pppppppppppppp.mmmC",
+  "Cmm......,,,,,.dd..ppppppp.pppppppppppp..mmmmC",
+  "Cmmmmmmm..,,,..dd..ppppppp.ppppppppppp...mmmmC",
+  "Cmmmmmmm.......ddd..pppppssspppppppppp.mmmmmmC",
+  "Cmmmmmmm........dddd.ppppssspppppppp...mmmmmmC",
+  "Cmmmmmmmmmmmmm...ddddd...sssssmmmmmmmmmmmmmmmC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "rock arch over a path", "x": 22, "y": 25},
+  {"what": "rock arch over a path", "x": 26, "y": 16},
+  {"what": "rock arch over a path", "x": 30, "y": 7},
+  {"what": "spire", "x": 26, "y": 3},
+  {"what": "black rock", "x": 22, "y": 6},
+  {"what": "spire", "x": 20, "y": 10},
+  {"what": "black rock", "x": 20, "y": 16},
+  {"what": "spire", "x": 23, "y": 16},
+  {"what": "spire", "x": 22, "y": 2},
+  {"what": "black rock", "x": 29, "y": 2},
+  {"what": "spire", "x": 38, "y": 15},
+  {"what": "black rock", "x": 38, "y": 25},
+  {"what": "spire", "x": 35, "y": 26},
+  {"what": "spire", "x": 15, "y": 2},
+  {"what": "black rock", "x": 18, "y": 5},
+  {"what": "den", "x": 12, "y": 9},
+  {"what": "den", "x": 4, "y": 25},
+  {"what": "den", "x": 3, "y": 18},
+  {"what": "den", "x": 39, "y": 4},
+  {"what": "cave mouth", "door": [6, 14], "name": "ledge-mouth"},
+  {"what": "temple door", "door": [37, 3], "name": "split-decision-ruins-door"}
+ ],
+ "exits": [
+  {"side": "up", "from": 10, "to": 33}
+ ],
+ "items": [
+  {"x": 36, "y": 4, "item": "ULTRA_BALL"}
+ ],
+ "hidden": [
+  {"x": 37, "y": 20, "item": "STAR_PIECE"},
+  {"x": 24, "y": 21, "item": "REVIVAL_HERB"}
+ ],
+ "reasons": [
+  {"what": "screens with nobody", "why": "the end of the world: no trainer and no sign stands here; dens, the four strong ones and the finds are marks"}
+ ],
+ "marks": {
+  "den-1": [13, 12],
+  "den-2": [5, 28],
+  "den-3": [4, 21],
+  "den-4": [40, 7],
+  "item-tr09-thunder": [34, 5],
+  "item-tr24-outrage": [38, 6],
+  "item-rare-bone": [26, 12],
+  "riddle": [38, 4],
+  "strong-golurk": [27, 23],
+  "strong-dragapult": [33, 14],
+  "strong-electivire": [12, 19],
+  "strong-beartic": [12, 30]
+ }
+}

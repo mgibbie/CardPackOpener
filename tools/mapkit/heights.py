@@ -143,7 +143,8 @@ def lower_sides(rule):
         say(i, {'s'})
     for k, i in spec.get('joint', {}).items():
         say(i, (), {k})
-    out[spec['flat']] = {(frozenset(), frozenset())}
+    for i in (spec['flat'], *spec.get('loose', ())):
+        out[i] = {(frozenset(), frozenset())}
     return {i: next(iter(ways)) for i, ways in out.items() if len(ways) == 1}
 
 

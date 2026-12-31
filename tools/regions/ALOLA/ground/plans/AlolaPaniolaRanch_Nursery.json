@@ -1,0 +1,50 @@
+{
+ "name": "AlolaPaniolaRanch_Nursery",
+ "about": "the inside of a barn: straw to the rafters, a railed pen full of nests on the left, bales and feed on the right with a corner for the keeper, and in the middle under a lantern one EGG in a box of glass, with lamplight on it",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaPaniolaInside",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBB",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________"
+ ],
+ "stamps": [
+  {"what": "hay with a fork", "x": 0, "y": 0},
+  {"what": "window on barn", "x": 4, "y": 0},
+  {"what": "saddle, rope and shoe on barn", "x": 5, "y": 0},
+  {"what": "lantern on barn", "x": 9, "y": 0},
+  {"what": "horns on a board on barn", "x": 10, "y": 0},
+  {"what": "bales against the wall", "x": 13, "y": 0},
+  {"what": "the EGG in its box of glass", "x": 6, "y": 3},
+  {"what": "nest", "x": 1, "y": 3},
+  {"what": "nest", "x": 3, "y": 4},
+  {"what": "nest", "x": 1, "y": 5},
+  {"what": "nest", "x": 4, "y": 6},
+  {"what": "rail", "x": 0, "y": 8},
+  {"what": "rail", "x": 3, "y": 8},
+  {"what": "barrels in the room on barn", "x": 0, "y": 9},
+  {"what": "barrels in the room on barn", "x": 14, "y": 3},
+  {"what": "rail", "x": 14, "y": 7},
+  {"what": "bales of straw", "x": 12, "y": 9},
+  {"what": "mat on barn", "x": 8, "y": 11, "name": "mat"}
+ ],
+ "people": [
+  {"x": 14, "y": 6, "who": "WOMAN_4", "faces": "down"}
+ ],
+ "reasons": [
+  {"what": "nest", "why": "the POKéMON of the nursery sleep in them"}
+ ]
+}

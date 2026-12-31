@@ -1,0 +1,51 @@
+{
+ "name": "GalarRoseTower_Hall_LiftHall",
+ "about": "the hall of the lifts by night: three lifts in a wall of black glass, men in suits before every one, a stub wall on either side with a sofa in its shadow, and one line of light in the floor that shows which of them goes up to ROSE",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarRosehall", "Building"],
+ "plan": [
+  "LLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLL",
+  "..................",
+  "............._....",
+  "........______....",
+  "........_.........",
+  "LLLLL..._....LLLLL",
+  "LLLLL..._....LLLLL",
+  "LLLLL..._....LLLLL",
+  "........_.........",
+  "........_.........",
+  "........_.........",
+  ".................."
+ ],
+ "stamps": [
+  {"what": "lift, open", "x": 2, "y": 0},
+  {"what": "battle lift", "x": 7, "y": 0, "name": "battle-lift"},
+  {"what": "lift", "x": 12, "y": 0, "name": "lift"},
+  {"what": "pillar", "x": 0, "y": 0},
+  {"what": "pillar", "x": 6, "y": 0},
+  {"what": "pillar", "x": 10, "y": 0},
+  {"what": "pillar", "x": 16, "y": 0},
+  {"what": "pillar", "x": 4, "y": 7},
+  {"what": "pillar", "x": 13, "y": 7},
+  {"what": "red sofa", "x": 0, "y": 10},
+  {"what": "clipped tree", "x": 3, "y": 10},
+  {"what": "blue sofa", "x": 15, "y": 10},
+  {"what": "clipped tree", "x": 14, "y": 10},
+  {"what": "mat", "x": 8, "y": 13, "name": "mat"}
+ ],
+ "areas": {"choke-leon-battle": [8, 3, 8, 3]},
+ "marks": {"leon": [8, 4], "red-counter-by-day": [2, 5], "blue-counter-by-day": [14, 5], "judge": [5, 8], "hyper-trainer": [12, 8], "tm-shop": [5, 11], "bp-shop": [12, 11], "readies-old-pokemon": [4, 12], "type-null-gift": [13, 12]},
+ "people": [
+  {"x": 4, "y": 4, "who": "GENTLEMAN", "faces": "down"},
+  {"x": 2, "y": 5, "who": "MAN_4", "faces": "right"},
+  {"x": 7, "y": 4, "who": "GENTLEMAN", "faces": "down"},
+  {"x": 9, "y": 4, "who": "GENTLEMAN", "faces": "down"},
+  {"x": 11, "y": 4, "who": "GENTLEMAN", "faces": "right"},
+  {"x": 15, "y": 5, "who": "WOMAN_5", "faces": "left"},
+  {"x": 6, "y": 8, "who": "MAN_4", "faces": "right"},
+  {"x": 11, "y": 9, "who": "GENTLEMAN", "faces": "left"},
+  {"x": 3, "y": 12, "who": "GENTLEMAN", "faces": "right"}
+ ]
+}

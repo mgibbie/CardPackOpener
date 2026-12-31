@@ -1,0 +1,116 @@
+{
+ "name": "GalarRoomChangingRoomGalarStadiumWyndon",
+ "about": "WYNDON STADIUM, the changing room: a crown of pink carpet with three points, two benches that leave a single step between them before the door to the pitch, and shirts of pink and gold on both sides of it",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumWyndon",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "..............",
+  "..............",
+  "..cc..ccc..cc.",
+  "..ccccccccccc.",
+  "..ccccccccccc.",
+  "....ccccccc...",
+  ".............."
+ ],
+ "stamps": [
+  {
+   "what": "open locker",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "shirt 2",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "shirt 3",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "what": "door to the pitch",
+   "x": 6,
+   "y": 0,
+   "name": "field-door"
+  },
+  {
+   "what": "shirt 1",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "drinks machine",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "what": "low bench",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "what": "low bench",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "low bench",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "what": "standing banner",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "marks": {
+  "again-eternatus-match": [
+   7,
+   3
+  ],
+  "again-oleana-pitch": [
+   7,
+   3
+  ]
+ },
+ "people": [
+  {
+   "x": 10,
+   "y": 6,
+   "who": "BOY_2",
+   "faces": "left"
+  },
+  {
+   "x": 2,
+   "y": 7,
+   "who": "GIRL_1",
+   "faces": "down"
+  }
+ ],
+ "exits": []
+}

@@ -1,0 +1,97 @@
+{
+ "name": "AlolaRocketsCastle_MainHall",
+ "about": "a black hall in lines of green light: two red letters as high as the wall over two bays shut off by light, a red carpet to three ways, and each way shut by something else",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaRockethalls",
+  "Building"
+ ],
+ "reasons": [
+  {
+   "what": "the same thing more than three times",
+   "why": "pairs of fires in the bays and beside the carpet"
+  }
+ ],
+ "people": [
+  {
+   "x": 7,
+   "y": 13,
+   "who": "ROCKET_M",
+   "faces": "right"
+  },
+  {
+   "x": 18,
+   "y": 13,
+   "who": "ROCKET_F",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "card-key-grunt": [
+   15,
+   8
+  ]
+ },
+ "areas": {
+  "choke-archie": [
+   22,
+   6,
+   23,
+   6
+  ],
+  "choke-maxie": [
+   12,
+   6,
+   13,
+   6
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "M.rr=.....=....=.....=rr.M",
+  "M.rr=.....=....=.....=rr.M",
+  "M.rr=.....=....=.....=rr.M",
+  "M.rr=======rrrr=======rr.M",
+  "M.rrrrrrrrrrrrrrrrrrrrrr.M",
+  "M.rrrrrrrrrrrrrrrrrrrrrr.M",
+  "M..........rrrr..........M",
+  "M..........rrrr..........M",
+  "M..........rrrr..........M",
+  "M..........rrrr..........M",
+  "M..........rrrr..........M",
+  "MMM........rrrr........MMM",
+  "XXM........rrrr........MXX",
+  "XXMMMMMMMMMMMMMMMMMMMMMMXX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 12, "y": 17, "name": "mat"},
+  {"what": "black door", "x": 1, "y": 1, "name": "left-wing-door"},
+  {"what": "black door", "x": 22, "y": 1, "name": "right-wing-door"},
+  {"what": "stairs up", "x": 11, "y": 1, "name": "stairs"},
+  {"what": "great red R", "x": 5, "y": 1},
+  {"what": "great red R", "x": 16, "y": 1},
+  {"what": "card gate", "x": 11, "y": 4},
+  {"what": "post out of the floor", "x": 24, "y": 5},
+  {"what": "post, sunk", "x": 22, "y": 6},
+  {"what": "post, sunk", "x": 23, "y": 6},
+  {"what": "empty cage", "x": 6, "y": 4},
+  {"what": "torch", "x": 5, "y": 4},
+  {"what": "torch", "x": 9, "y": 4},
+  {"what": "desk of switches", "x": 16, "y": 4},
+  {"what": "torch", "x": 20, "y": 4},
+  {"what": "column with red bands", "x": 8, "y": 10},
+  {"what": "column with red bands", "x": 16, "y": 10},
+  {"what": "red cat, asleep", "x": 4, "y": 11},
+  {"what": "red cat, asleep", "x": 19, "y": 11},
+  {"what": "torch", "x": 9, "y": 14},
+  {"what": "torch", "x": 16, "y": 14},
+  {"what": "crate with an R", "x": 3, "y": 15},
+  {"what": "crate with an R", "x": 5, "y": 15},
+  {"what": "red sofa", "x": 19, "y": 15},
+  {"what": "crate with an R", "x": 1, "y": 10}
+ ]
+}

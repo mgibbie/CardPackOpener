@@ -1,0 +1,37 @@
+{
+ "name": "AlolaRoute2_MotelRoom3",
+ "about": "the room at the end of the motel: a map of four islands with a string run from pin to pin, and a table with two cups before it",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaMotel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".rrrrr...",
+  ".rrrrr...",
+  ".rrrrr...",
+  ".rrrrr...",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 7, "name": "mat"},
+  {"what": "map with a string", "x": 2, "y": 0},
+  {"what": "television", "x": 0, "y": 0},
+  {"what": "narrow lilac bed next to the wall", "x": 7, "y": 2},
+  {"what": "window", "x": 7, "y": 0},
+  {"what": "table with two cups", "x": 2, "y": 4},
+  {"what": "stool", "x": 1, "y": 5},
+  {"what": "stool", "x": 5, "y": 5},
+  {"what": "plant", "x": 8, "y": 6},
+  {"what": "plant", "x": 0, "y": 6},
+  {"what": "lamp on a table next to the wall", "x": 6, "y": 2}
+ ],
+ "marks": {
+  "looker": [2, 3],
+  "anabel": [4, 3]
+ }
+}

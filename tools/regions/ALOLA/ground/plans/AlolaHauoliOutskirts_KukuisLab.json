@@ -1,0 +1,55 @@
+{
+ "name": "AlolaHauoliOutskirts_KukuisLab",
+ "about": "KUKUI's laboratory in the beach house: a hole in the roof mended with a net, a ladder up through it, and the mat for trying moves in the sun below",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaLaboratory",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 7, "y": 12, "name": "mat" },
+  { "what": "desk with a screen", "x": 0, "y": 0 },
+  { "what": "window", "x": 4, "y": 0 },
+  { "what": "roof mended with a net", "x": 5, "y": 0, "name": "loft-door" },
+  { "what": "shelf", "x": 11, "y": 0 },
+  { "what": "stairs down", "x": 13, "y": 0, "name": "basement-door" },
+  { "what": "mat for trying moves", "x": 4, "y": 6 },
+  { "what": "dummy of sacks", "x": 10, "y": 6 },
+  { "what": "rack of balls", "x": 2, "y": 6 },
+  { "what": "stool", "x": 2, "y": 3 },
+  { "what": "desk with a screen", "x": 13, "y": 9 },
+  { "what": "stool", "x": 14, "y": 8 },
+  { "what": "books on the floor", "x": 11, "y": 10 },
+  { "what": "flowers", "x": 16, "y": 2 },
+  { "what": "tower of books with a cup", "x": 0, "y": 8 },
+  { "what": "flowers", "x": 0, "y": 6 },
+  { "what": "books on the floor", "x": 2, "y": 10 },
+  { "what": "tower of books", "x": 14, "y": 4 }
+ ],
+ "people": [
+  { "x": 4, "y": 4, "who": "SCIENTIST_1", "faces": "right" },
+  { "x": 12, "y": 9, "who": "WOMAN_2", "faces": "down" }
+ ],
+ "marks": {
+  "kukui": [ 8, 5 ],
+  "burnet": [ 12, 9 ],
+  "lillie": [ 10, 4 ],
+  "hau": [ 6, 11 ]
+ }
+}

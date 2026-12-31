@@ -1,0 +1,138 @@
+{
+ "name": "AlolaVerdantCavern",
+ "about": "Verdant Cavern: a brown cave whose roof has fallen in, so that light and moss lie in the middle of its hall; dens in its walls, a rock gallery that winds between dark pits to the inner door, and low ledges that let you down but not up",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCave"
+ ],
+ "moves": [
+  "smash"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCmmmmmmmmmmmmmmmmmCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCmmmmmmmmmmmmmmmmmCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCmmmmmmmmmmmmmmmmmCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCmmmmmmmmmmmmmmmmmCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCmmmmmmmmmCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCmmmmmmmmmCC.......CCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCSSCCCCCCCCC.......CCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCC..........................CCCCCCCCCCCC",
+  "CCCCCCCC..........................CCCCCCCCCCCC",
+  "CCCCCCCC.........CCC.......jjjjj..CCCCCCCCCCCC",
+  "CCCCCCCC.........CCCCC...jjjjjgggjjj.CCCCCCCCC",
+  "CCC.............CCCCCCCCjjjjjgggggjjj.CCCCCCCC",
+  "CCC.............CCCCCCCCjjjjggggggjjjCCCCCCCCC",
+  "CCC...............CCCCC...jjggggjjjjjCCCCCCCCC",
+  "CCC........jjj..CC........jjjjjjjj....C.....CC",
+  "CCCC.......jjjjjC............jjjjj..........CC",
+  "CCCCCCCCCCC.jjjj....CCC.......jjj...........CC",
+  "CCCmmmmmmmmm...vvvvvCCCC....................CC",
+  "CCCmmmmmmmmm........CCCCCC..CCCCCCCC...CC...CC",
+  "CCCmmmmmmCC..........CCC......CCCCCCC..CC...CC",
+  "CCCmmmmmmCC...qqqq...CCC......CCCCCCC.......CC",
+  "CCCCCSSCCCC..qqqqq..CCCC......CCCCCC.......CCC",
+  "CCC..........qqqq..CCCCCC....CCCCCCC.......CCC",
+  "CCC...............CCCCCCCCCCCCCCCCCCC......CCC",
+  "CCCC............CCCCCCCCCCCCCCCCCCCCC......CCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [
+   [8, 3],
+   [8, 10],
+   [18, 10],
+   [18, 8],
+   [26, 8],
+   [26, 3]
+  ],
+  [
+   [2, 20],
+   [2, 25],
+   [9, 25],
+   [9, 23],
+   [12, 23],
+   [12, 20]
+  ],
+  [
+   [11, 5],
+   [11, 8],
+   [13, 8],
+   [13, 7],
+   [14, 7],
+   [14, 5]
+  ],
+  [
+   [18, 4],
+   [18, 6],
+   [20, 6],
+   [20, 4]
+  ]
+ ],
+ "stamps": [
+  {"what": "hole in the roof", "x": 28, "y": 4},
+  {"what": "beam of light", "x": 28, "y": 8},
+  {"what": "way out", "x": 38, "y": 28, "name": "east-mouth"},
+  {"what": "cave mouth", "x": 21, "y": 2, "name": "totems-den-door"},
+  {"what": "burrow", "x": 40, "y": 16},
+  {"what": "burrow", "x": 34, "y": 12},
+  {"what": "burrow", "x": 3, "y": 13},
+  {"what": "burrow", "x": 6, "y": 13},
+  {"what": "vines", "x": 25, "y": 2},
+  {"what": "vines", "x": 36, "y": 13},
+  {"what": "roots", "x": 10, "y": 1},
+  {"what": "roots", "x": 15, "y": 2},
+  {"what": "fern", "x": 11, "y": 12},
+  {"what": "fern", "x": 23, "y": 13},
+  {"what": "fern", "x": 37, "y": 19},
+  {"what": "fern", "x": 42, "y": 21},
+  {"what": "fern", "x": 4, "y": 19},
+  {"what": "fern", "x": 19, "y": 23},
+  {"what": "fern", "x": 24, "y": 10},
+  {"what": "fern", "x": 28, "y": 26},
+  {"what": "fern", "x": 36, "y": 25},
+  {"what": "fern on moss", "x": 26, "y": 17},
+  {"what": "fern on moss", "x": 34, "y": 14},
+  {"what": "stalagmite", "x": 24, "y": 20},
+  {"what": "stalagmite", "x": 42, "y": 25},
+  {"what": "stalagmite", "x": 7, "y": 17},
+  {"what": "stalagmite", "x": 11, "y": 26},
+  {"what": "stalagmite", "x": 16, "y": 8},
+  {"what": "stalagmites", "x": 9, "y": 14},
+  {"what": "stalagmites", "x": 33, "y": 20}
+ ],
+ "items": [
+  {"x": 9, "y": 5, "item": "X_DEFENSE"},
+  {"x": 23, "y": 7, "item": "SUPER_POTION"},
+  {"x": 42, "y": 23, "item": "SUPER_POTION"},
+  {"x": 4, "y": 22, "item": "TM31"},
+  {"x": 29, "y": 24, "item": "TM46"}
+ ],
+ "hidden": [
+  {"x": 22, "y": 14, "item": "REVIVE"},
+  {"x": 24, "y": 25, "item": "ENERGY_ROOT"}
+ ],
+ "trainers": [
+  {"x": 20, "y": 18, "who": "TEAM_AQUA_MEMBER_M", "faces": "left", "sees": 4}
+ ],
+ "blocks": [
+  {"x": 26, "y": 22, "what": "smash"},
+  {"x": 27, "y": 22, "what": "smash"}
+ ],
+ "marks": {
+  "den-1": [40, 18],
+  "den-2": [34, 14],
+  "den-3-left": [4, 15],
+  "den-3-right": [7, 15],
+  "grunt-1": [23, 18],
+  "grunt-2": [11, 19],
+  "captain": [39, 26],
+  "mossy-light": [30, 12]
+ }
+}

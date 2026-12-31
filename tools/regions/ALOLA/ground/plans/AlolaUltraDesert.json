@@ -1,0 +1,301 @@
+{
+ "name": "AlolaUltraDesert",
+ "about": "A pale desert under a hot white sky: a road between towers of rock with doors and windows cut in them, like houses or like nests, goes round a long ridge and back, past stone blocks that shut the lanes between the towers and through a gap full of rubble, to the last and tallest tower, where PHEROMOSA stands",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraDesert"
+ ],
+ "plan": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  ".............CCCCCCC..........................",
+  "CC...........CCCCCCC.............bbbbbb.......",
+  "CC............CCCCCC............bbbbbbbb......",
+  "CC.bb.........CCCCCC............bbbbbbbb...CCC",
+  "CCbbb.........CCCCCC.............bbbbb.....CCC",
+  "CCCbb.........CCCCCCC......................CCC",
+  "CCC...........CCCCCCC.......................CC",
+  "CCC...........CCCCCCC.......................CC",
+  "CC............CCCCCC........................CC",
+  "CC............CCCCC.........................CC",
+  "CC............CCCCC.........................CC",
+  "CCC.........ssssssssssssssssssssssssssss...CCC",
+  "CCC..ssssssssssssssssssssssssssssssssssss..CCC",
+  "CCC..ssssssssssssssssssssssssssssssssssss.CCCC",
+  "CCCCCCCCCCCCCCCCCCCCC..............ssssss.CCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.....ssssss..CCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...ssssssbbCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..sssssssbbCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...sssssss.bb.CC",
+  "CCC.....................ssssssssssssssss....CC",
+  "CCC..............sssssssssssssssssssssss...CCC",
+  "CCC......ssssssssssssssssssssssssssssss...CCCC",
+  "CCC.ssssssssssssssssssssssssss............CCCC",
+  "CCC.sssssssssssssssss....bbbbb............CCCC",
+  "CCC.sssssssssss.........bbbbbb......CCCCCCCCCC",
+  "CCC.sssssss.............bbbbb.......CCCCCCCCCC",
+  "CCCCCCCCCC...................CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [0, 6],
+    [1, 6],
+    [1, 10],
+    [2, 10],
+    [2, 12],
+    [1, 12],
+    [1, 16],
+    [2, 16],
+    [2, 19],
+    [20, 19],
+    [20, 20],
+    [29, 20],
+    [29, 21],
+    [31, 21],
+    [31, 22],
+    [29, 22],
+    [29, 23],
+    [2, 23],
+    [2, 31],
+    [9, 31],
+    [9, 32],
+    [29, 32],
+    [29, 31],
+    [36, 31],
+    [36, 29],
+    [42, 29],
+    [42, 26],
+    [43, 26],
+    [43, 25],
+    [44, 25],
+    [44, 22],
+    [43, 22],
+    [43, 19],
+    [42, 19],
+    [42, 18],
+    [43, 18],
+    [43, 16],
+    [44, 16],
+    [44, 10],
+    [43, 10],
+    [43, 8],
+    [45, 8],
+    [45, 33],
+    [0, 33]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [13, 5],
+    [19, 5],
+    [19, 10],
+    [20, 10],
+    [20, 12],
+    [19, 12],
+    [19, 13],
+    [18, 13],
+    [18, 15],
+    [14, 15],
+    [14, 6],
+    [13, 6]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 10],
+    [1, 10],
+    [1, 12],
+    [0, 12]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 16],
+    [1, 16],
+    [1, 19],
+    [19, 19],
+    [19, 20],
+    [28, 20],
+    [28, 21],
+    [29, 21],
+    [29, 22],
+    [2, 22],
+    [2, 23],
+    [1, 23],
+    [1, 31],
+    [8, 31],
+    [8, 32],
+    [30, 32],
+    [30, 31],
+    [37, 31],
+    [37, 29],
+    [43, 29],
+    [43, 26],
+    [44, 26],
+    [44, 25],
+    [45, 25],
+    [45, 33],
+    [0, 33]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [14, 5],
+    [18, 5],
+    [18, 10],
+    [19, 10],
+    [19, 12],
+    [18, 12],
+    [18, 13],
+    [17, 13],
+    [17, 14],
+    [15, 14],
+    [15, 6],
+    [14, 6]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [43, 18],
+    [44, 18],
+    [44, 16],
+    [45, 16],
+    [45, 22],
+    [44, 22],
+    [44, 19],
+    [43, 19]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [44, 8],
+    [45, 8],
+    [45, 10],
+    [44, 10]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [15, 7],
+    [17, 7],
+    [17, 8],
+    [18, 8],
+    [18, 9],
+    [17, 9],
+    [17, 10],
+    [15, 10]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "far towers", "x": 3, "y": 1},
+  {"what": "far towers, turned", "x": 22, "y": 1},
+  {"what": "far towers", "x": 35, "y": 1},
+  {"what": "tower of rock", "x": 5, "y": 5},
+  {"what": "low tower of rock", "x": 10, "y": 11},
+  {"what": "slim tower of rock", "x": 21, "y": 8},
+  {"what": "tower of rock", "x": 25, "y": 5},
+  {"what": "slim tower of rock", "x": 30, "y": 8},
+  {"what": "low tower of rock", "x": 39, "y": 11},
+  {"what": "small rock", "x": 32, "y": 19},
+  {"what": "boulder", "x": 31, "y": 20},
+  {"what": "boulder", "x": 21, "y": 24},
+  {"what": "small rock", "x": 10, "y": 24},
+  {"what": "small rock", "x": 14, "y": 24},
+  {"what": "boulder", "x": 27, "y": 30},
+  {"what": "hole back", "x": 4, "y": 24},
+  {"what": "sunken tower", "x": 21, "y": 28},
+  {"what": "sunken tower", "x": 30, "y": 27},
+  {"what": "small rock", "x": 11, "y": 5},
+  {"what": "boulder", "x": 10, "y": 10},
+  {"what": "small rock", "x": 34, "y": 13},
+  {"what": "boulder", "x": 36, "y": 14},
+  {"what": "boulder", "x": 42, "y": 18},
+  {"what": "small rock", "x": 41, "y": 8},
+  {"what": "small rock", "x": 15, "y": 29},
+  {"what": "boulder", "x": 17, "y": 30},
+  {"what": "small rock", "x": 39, "y": 26},
+  {"what": "boulder", "x": 41, "y": 25},
+  {"what": "boulder", "x": 33, "y": 28},
+  {"what": "small boulder on rock", "x": 22, "y": 21},
+  {"what": "small boulder on rock", "x": 7, "y": 20},
+  {"what": "small boulder on rock", "x": 22, "y": 32},
+  {"what": "small boulder on rock", "x": 40, "y": 30}
+ ],
+ "items": [
+  {
+   "x": 21,
+   "y": 6,
+   "item": "NUGGET"
+  },
+  {
+   "x": 11,
+   "y": 8,
+   "item": "STAR_PIECE"
+  }
+ ],
+ "blocks": [
+  {
+   "x": 16,
+   "y": 16,
+   "what": "smash"
+  },
+  {
+   "x": 16,
+   "y": 17,
+   "what": "smash"
+  },
+  {
+   "x": 16,
+   "y": 18,
+   "what": "smash"
+  },
+  {
+   "x": 24,
+   "y": 13,
+   "what": "strength"
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "what": "strength"
+  }
+ ],
+ "moves": [
+  "strength",
+  "smash"
+ ],
+ "areas": {
+  "rubble-gap": [15, 16, 17, 18]
+ },
+ "marks": {
+  "landing": [5, 28],
+  "hole-back": [5, 27],
+  "pheromosa": [7, 17]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  },
+  {
+   "what": "longest straight edge",
+   "why": "the horizon under the sky"
+  }
+ ]
+}

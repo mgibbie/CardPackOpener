@@ -360,6 +360,7 @@ export class Trainers {
 	async loadForMap() {
 		const gen = this._loadGen = (this._loadGen || 0) + 1;
 		this.list = [];
+		this.flagSkipped = [];   // left out by their hide flag: ow_objsync brings one on when it clears while you stand here
 		this._dupBases = null;
 		this.engagement = null;
 		const evs = this.world.current.map.object_events || [];
@@ -378,7 +379,7 @@ export class Trainers {
 			// are all flagged trainers, and treating any flag as permanent removal is
 			// what made the Cascade and Earth badges unobtainable.
 			const hidden = objectHiddenByFlag(ev, crystal);
-			if (hidden && !(this.spawnFlagged && this.spawnFlagged(ev))) return;
+			if (hidden && !(this.spawnFlagged && this.spawnFlagged(ev))) { this.flagSkipped.push(ev); return; }
 			// "villain" means a story-flagged trainer the ACTIVE quest beat is
 			// populating — a Rocket on a hideout floor, not just any flagged NPC. It
 			// used to be inferred from `hidden`, which worked only while "hidden" meant
@@ -388,24 +389,31 @@ export class Trainers {
 			// Say what it means instead of deriving it from a coincidence.
 			const storyFlagged = !!(ev.flag && ev.flag !== '0');
 			const claimedByBeat = storyFlagged && !!(this.spawnFlagged && this.spawnFlagged(ev));
-			// gfx map first, then guess from the id (OBJ_EVENT_GFX_BROCK -> brock.png)
-			// (UNOVA dresses a few by a var)
-			const look = lookId(ev, this.world.current.map.id, /GFX_VAR_UN/.test(ev.graphics_id || '') ? objectGfx(ev) : ev.graphics_id), file = peopleFile(this.gfx, look);
-			// missing sprite (e.g. Hoenn leaders) must NOT hide a battleable trainer —
-			// use their real people_extra art, else a generic
-			const { img, late } = await entrySprite([file ? `data/people/${file}` : null, spritePath(look, true)]);
-			if (gen !== this._loadGen) return;   // a newer load owns the list now
-			if (img && !this.list.some(o => o.ev === ev)) {
-				const t = new Trainer(ev, img); if (claimedByBeat) t.villain = true;
-				if (hidden) t.forceShown = true;   // spawned in spite of its flag: ow_objsync leaves it be
-				this.place?.(t);
-				this.list.push(t);
-				adoptLateSprite(t, late, o => { this.list = this.list.filter(x => x !== o); });
-			}
+			await this.build(ev, gen, { claimedByBeat, hidden });
 		}));
-		if (gen !== this._loadGen) return;
+		if (gen === this._loadGen) this.settleList();
+	}
+	settleList() {
 		this.recomputeDupBases();
 		for (const t of this.list) if (t.cover && this.isDefeated(t)) t.cover = null;
+	}
+
+	/** One trainer onto this map's list, unless a newer load owns it by then. */
+	async build(ev, gen = this._loadGen, { claimedByBeat = false, hidden = false } = {}) {
+		// gfx map first, then guess from the id (OBJ_EVENT_GFX_BROCK -> brock.png)
+		// (UNOVA dresses a few by a var)
+		const look = lookId(ev, this.world.current.map.id, /GFX_VAR_UN/.test(ev.graphics_id || '') ? objectGfx(ev) : ev.graphics_id), file = peopleFile(this.gfx, look);
+		// missing sprite (e.g. Hoenn leaders) must NOT hide a battleable trainer —
+		// use their real people_extra art, else a generic
+		const { img, late } = await entrySprite([file ? `data/people/${file}` : null, spritePath(look, true)]);
+		if (gen !== this._loadGen) return;   // a newer load owns the list now
+		if (img && !this.list.some(o => o.ev === ev)) {
+			const t = new Trainer(ev, img); if (claimedByBeat) t.villain = true;
+			if (hidden) t.forceShown = true;   // spawned in spite of its flag: ow_objsync leaves it be
+			this.place?.(t);
+			this.list.push(t);
+			adoptLateSprite(t, late, o => { this.list = this.list.filter(x => x !== o); });
+		}
 	}
 
 	// which base ids appear more than once on THIS map? Only those need the

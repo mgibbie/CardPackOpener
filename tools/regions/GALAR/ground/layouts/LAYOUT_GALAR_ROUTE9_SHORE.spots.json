@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_ROUTE9_SHORE","spots":{"item-normal-gem":[7,20],"pyukumuku-1":[8,24],"mareanie-1":[14,48],"tunnel-notice":[10,56]},"doors":{"tunnel-mouth":{"at":[[7,49]],"from":"up"}},"areas":{"choke-piers-shore":[7,53,8,53]},"edges":{"north":{"from":10,"to":19},"east":{"from":12,"to":31}}}

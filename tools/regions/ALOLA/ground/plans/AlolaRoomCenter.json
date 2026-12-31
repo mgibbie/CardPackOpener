@@ -1,0 +1,46 @@
+{
+ "name": "AlolaRoomCenter",
+ "about": "a POKéMON CENTER as every island has it: the nurse in the middle, two shop counters on the right, the cafe on the left",
+ "kind": "center",
+ "sheet": [
+  "hoenn",
+  "AlolaCenter",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "..........*....",
+  "..............*",
+  "....*..........",
+  ".........*.....",
+  "...............",
+  "....*.........."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 6, "y": 9, "name": "mat" },
+  { "what": "cafe counter", "x": 0, "y": 2 },
+  { "what": "nurse counter", "x": 5, "y": 2 },
+  { "what": "shop counter", "x": 11, "y": 2 },
+  { "what": "cafe shelf", "x": 0, "y": 0 },
+  { "what": "shell sign", "x": 6, "y": 0 },
+  { "what": "healing machine", "x": 9, "y": 0 },
+  { "what": "pc", "x": 10, "y": 0, "name": "pc" },
+  { "what": "shop shelves", "x": 11, "y": 0 },
+  { "what": "shell in the floor", "x": 5, "y": 4 },
+  { "what": "tall stool", "x": 1, "y": 4 },
+  { "what": "tall stool", "x": 3, "y": 4 },
+  { "what": "sofa", "x": 11, "y": 7 },
+  { "what": "low table", "x": 11, "y": 6 },
+  { "what": "plant at the left wall", "x": 0, "y": 8 },
+  { "what": "low table", "x": 1, "y": 7 },
+  { "what": "tall stool", "x": 3, "y": 7 }
+ ],
+ "people": [
+  { "x": 7, "y": 2, "who": "NURSE", "faces": "down" },
+  { "x": 12, "y": 2, "who": "MART_EMPLOYEE", "faces": "down" },
+  { "x": 1, "y": 2, "who": "WOMAN_2", "faces": "down" }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "name": "AlolaSeawardCave",
+ "about": "Seaward Cave: a wet blue-grey cave that goes down in steps and low ledges beside a stream, from a dark hole in the north to a chamber where the sea shines in through a great gap in the rock",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCaveSea"
+ ],
+ "moves": [
+  "smash",
+  "surf"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCmmmmmmmmmmmmCCmmmCCCCCCCCCCCCC",
+  "CCCmmmmmmmmmmmmmmmmmmmCCCCCCCCCCCC",
+  "CCCmmmmmmmmmmmmmmmmmmmCCCCCCCCCCCC",
+  "CCCmmvvvvvvvmCCCCCCCCCCCCCCCCCCCCC",
+  "CCCmmmmmmmmmCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCmmmmmmSSmCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCmmmmmmmmmmwwmmmCCCCCCCCCCCCCCCC",
+  "CCCmmmmmmmmmmwwwmmCCCCCCCCCCCCCCCC",
+  "CCCmmmmmmmmmwwwwmmCCCCCC.......CCC",
+  "CCCvvvvvmmmmwwwmmmCCCCC.........CC",
+  "CCCmmmmmmmmwwwwmmCCCCC..........CC",
+  "CCCmmmmmmmmmwwwmmCCCC...........CC",
+  "CCCSSCCCCCCCCCCCCCCC............CC",
+  "CCC......CC.wwww............mmmmCC",
+  "CCC......CC.wwwww...CC......mmmmCC",
+  "CCC........wwwwwww..CC......mmmmCC",
+  "CCC........wwwwww...........mSSmCC",
+  "CCCC............................CC",
+  "CCCCCCCC.....................CCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [
+   [2, 3],
+   [2, 9],
+   [12, 9],
+   [12, 7],
+   [22, 7],
+   [22, 3]
+  ],
+  [
+   [2, 3],
+   [2, 16],
+   [17, 16],
+   [18, 15],
+   [18, 8],
+   [22, 8],
+   [22, 3]
+  ],
+  [
+   [27, 16],
+   [27, 20],
+   [32, 20],
+   [32, 16]
+  ]
+ ],
+ "stamps": [
+  {"what": "waterfall", "x": 12, "y": 16},
+  {"what": "cave mouth", "x": 5, "y": 2, "name": "north-hole"},
+  {"what": "way out", "x": 24, "y": 22, "name": "east-mouth"},
+  {"what": "hole to the sea", "x": 25, "y": 8},
+  {"what": "light from the sea", "x": 24, "y": 12},
+  {"what": "stalagmites", "x": 18, "y": 17},
+  {"what": "stalagmite", "x": 3, "y": 19},
+  {"what": "stalagmite", "x": 8, "y": 14},
+  {"what": "stalagmite", "x": 14, "y": 5},
+  {"what": "stalagmite", "x": 31, "y": 17},
+  {"what": "rubble", "x": 6, "y": 17},
+  {"what": "rubble", "x": 8, "y": 10},
+  {"what": "shells", "x": 25, "y": 17},
+  {"what": "shells", "x": 23, "y": 20},
+  {"what": "shells", "x": 26, "y": 19},
+  {"what": "driftwood", "x": 24, "y": 18},
+  {"what": "vines", "x": 19, "y": 2},
+  {"what": "vines", "x": 13, "y": 2}
+ ],
+ "items": [
+  {"x": 8, "y": 4, "item": "ESCAPE_ROPE"},
+  {"x": 19, "y": 5, "item": "EXPERT_BELT"},
+  {"x": 30, "y": 18, "item": "NEVER_MELT_ICE"},
+  {"x": 16, "y": 12, "item": "MAX_REVIVE"},
+  {"x": 4, "y": 11, "item": "SUPER_POTION"},
+  {"x": 5, "y": 21, "item": "HEAL_BALL"}
+ ],
+ "hidden": [
+  {"x": 3, "y": 8, "item": "STAR_PIECE"},
+  {"x": 21, "y": 17, "item": "STARDUST"}
+ ],
+ "trainers": [
+  {"x": 17, "y": 21, "who": "SINNOH_ACE_TRAINER_M", "faces": "left", "sees": 4},
+  {"x": 23, "y": 16, "who": "SINNOH_ACE_TRAINER_F", "faces": "down", "sees": 4}
+ ],
+ "blocks": [
+  {"x": 13, "y": 4, "what": "smash"},
+  {"x": 13, "y": 5, "what": "smash"},
+  {"x": 13, "y": 6, "what": "smash"}
+ ],
+ "marks": {
+  "nebby": [25, 20]
+ }
+}

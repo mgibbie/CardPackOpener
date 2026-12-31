@@ -1,0 +1,22 @@
+# Three terraces, on each of them a little more white, and under the highest wall the mouth of the ice cave.
+place Mount Lanakila Mountainside   kind route, ground LAYOUT_ALOLA_MOUNT_LANAKILA_MOUNTAINSIDE, section Mount Lanakila
+	south -> Mount Lanakila, offset 10
+	door @cave-mouth -> Mount Lanakila Cave@lower-mouth
+
+	use photo-spot(@photo-spot, SNOW. AND A TREE THAT DOES NOT CARE.)
+	sign @mountain-sign "MOUNT LANAKILA." "UP: COLDER. DOWN: LESS COLD."
+	sign @cave-sign "THE ICE CAVE." "MIND YOUR HEAD, YOUR FEET, AND EVERYTHING IN BETWEEN."
+	trainer ANUHEA hiker#terrace @22,20, faces down, sees 2
+		GIGALITH
+		meet "PUFF! I'm carrying GIGALITH up, because he wants to see SNOW! Do you know what he WEIGHS? He is carrying ME down again. That's the deal."
+		beaten "He has sat down. On my rucksack. There were BISCUITS in it."
+		talk "He looked at the snow for an hour. Then he said something that sounds like two stones. I think it was: PRETTY."
+	person SNOW SCULPTOR tourist-m#snowman @33,20, faces left
+		before snowman hat given: "I built a SNOWMAN! And when I went to fetch a carrot he had WALKED AWAY! His hat was lying there! And three little hoof marks!" ; give Never Melt Ice "This was his heart. It won't melt. I can't bear to look at it. You take it." ; set snowman hat given
+		then: "I'm building another one. This time I'll tie him down."
+	person tourist-f#cold @14,16, faces down
+		"The brochure said: ALOLA, ISLANDS OF THE SUN. I'm wearing SANDALS."
+	item Escape Rope @41,16
+	item TM Poison Jab @11,5
+	hidden PP Max @9,29
+	wild grass: VULPIX_ALOLA 20, ABSOL 20, GLALIE 20, SNEASEL 13, SNORUNT 10, GOLBAT 10, SNOPACH 6, PUFLUFF 6, FAFURR 6, SANDSHREW_ALOLA 5, GUMSHOOS 3, RATICATE_ALOLA 3, DRAMPA 1

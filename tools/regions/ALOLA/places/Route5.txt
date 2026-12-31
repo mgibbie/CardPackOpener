@@ -1,0 +1,117 @@
+# Forest floor and little streams. HAU has lost here, to a boy in black who takes no joy in it.
+place Route 5   kind route, ground LAYOUT_ALOLA_ROUTE5
+	south -> Paniola Ranch, offset -4
+	door @brooklet-hill-door -> Brooklet Hill@east-mouth   closed until gladion met by HAU "Not yet! First look at HIM there!"
+
+	fly @fly-landing
+	sign @center-sign "POKéMON CENTER." "IF YOU ARE WET: BROOKLET HILL IS THE DOOR ON THE RIGHT."
+	sign @route-sign "ROUTE 5." "UP: BROOKLET HILL. DOWN: MILK."
+	person HAU hau#road @hau-stands, faces left, here if akala reached and not gladion met
+		"{player}... I have lost. In four minutes. He did not even look at me while he did it."
+	person GLADION gladion#road @gladion-stands, faces right, here if akala reached and not gladion met
+		"You laugh when you lose. I cannot stand that."
+	person LANKY GRUNT skull-m#one @grunt-1, faces left, here if akala reached and not gladion met
+		"Yo! That there is our hired muscle! He costs us TWO sandwiches a day!"
+	person SNIFFY GRUNT skull-f#two @grunt-2, faces left, here if akala reached and not gladion met
+		"He never says hello. And he brushes his FRINGE for an hour, yo."
+	scene GLADION   once, talk to GLADION#road, if akala reached and not gladion met
+		GLADION faces you
+		GLADION ...
+		GLADION "The red cap. TEAM SKULL has told me about you. They speak of little else. It is tiring."
+		HAU "{player}, watch out! He has one with a HELMET on! It never makes a sound!"
+		GLADION "I am GLADION. I fight for whoever pays. I need the money, and I need to be strong. That is all you have to know."
+		GLADION "Its name is NULL. They locked its head in that thing so that it could not be what it is."
+		GLADION "Do not feel sorry for it. Try to win."
+		battle GLADION#road (GOLBAT, ZORUA, TYPE_NULL)
+			beaten "...Again. It is still not enough."
+		LANKY GRUNT "Yo, he LOST! Our muscle lost! We want one sandwich back!"
+		GLADION !
+		GLADION "Go away."
+		LANKY GRUNT "Yo. Yes. We were just going. We were thinking of going all day, yo."
+		black
+		LANKY GRUNT vanishes
+		SNIFFY GRUNT vanishes
+		light
+		GLADION "You with the cap. That girl in white. She has a bag with her."
+		GLADION "Look after it. If what is in that bag wakes up, all of this here is over. I am not joking. I never do."
+		HAU "How do you know LILLIE? Hey! HEY!"
+		black
+		GLADION vanishes
+		light
+		HAU "...He is not bad. He is only sad, and he does it so LOUDLY."
+		HAU "I am going to train now. Properly. After lunch. {player}, that is LANA by the cave door over there! Her trial is something with WATER!"
+		set gladion met
+		black
+		HAU vanishes
+		light
+	person LANA lana#door @lana-at-the-cave-door, faces down, here if gladion met and not lana waits
+		"Alola. I am LANA. I once pulled a KYOGRE out of this puddle here." "...That was not true. But your eyes went so nicely round." "Something is splashing in my lakes and nobody dares go near. You look as if you dared. Come in, please. Watch the step. There are nine hundred of them." ; set lana waits
+	person LANA lana#told @13,8, faces down, here if lana waits and not lana trial
+		"Go in. I shall be there before you. I know a way under water." "...That was true, that one."
+	person fisher#center @fisherman-by-the-center, faces down
+		once: "It has rained on that hill for eleven days. On that hill. HERE it is dry." "I have two of these. If it bites, throw one after it." ; give Dive Ball
+		then: "They say LANA talks to the rain. They say the rain answers."
+	person lab-m#researcher @4,13, faces down
+		if CORSOLA in the party and not corsola seen: "CORSOLA! Hold it still. No, hold ME still. Four branches. FOUR! My paper is saved!" ; set corsola seen ; give Star Piece
+		before corsola seen: "I am writing a paper on CORSOLA. I live in a wood. I did not plan this very well." "If you have one with you some day, please show me."
+		then: "The paper has come out. It has been read by two people. One of them was CORSOLA."
+	person COMFEY COMFEY @comfey, wanders 1, here if morning
+		cry COMFEY ; "It hangs a flower round your neck, looks at it, and takes it off again. It is the wrong one."
+	trainer NICO child-m @14,17, faces left, sees 2
+		PETILIL
+		meet "Are you big? How big? Bigger than HER?"
+		beaten "You are bigger."
+		talk "I water her every day. And me she waters too."
+	trainer ISA child-f @17,11, faces down, sees 3
+		COTTONEE
+		meet "I blow on it and it flies! And then I run after it all day!"
+		beaten "It has blown away... no, there it is."
+		talk "It landed on a TAUROS once. The TAUROS sneezed. We had to walk home for two hours."
+	trainer YUKA breeder @25,13, faces down, sees 3
+		MORELULL, LEDYBA
+		meet "In the evening they glow! Now it is not evening. But they can FIGHT now!"
+		beaten "They will glow for you all the same."
+		talk "I read under him at night. Then I am asleep by page two, every time."
+	trainer JUSTIN star-m @35,29, faces down, sees 2
+		RUFFLET
+		meet "He picks a fight with everything that is bigger than him! Everything is!"
+		beaten "He wants to go again. He ALWAYS wants to go again."
+		talk "He looks at the sky and is offended that it is higher than he is."
+	trainer LAUREN star-f @41,25, faces left, sees 3
+		VULLABY
+		meet "She has knitted her trousers herself! Out of BONES!"
+		beaten "A bone has come loose. She minds that."
+		talk "JUSTIN's one shouts. Mine remembers."
+	trainer CORY breeder-m#east @57,10, faces left, sees 4
+		PARAS, SPINARAK
+		meet "Sixteen legs and two mushrooms! Tell me that is not beautiful!"
+		beaten "Sixteen legs in the air. That is also beautiful."
+		talk "My flatmate has moved out. He never said why."
+	person BRONSON guide-m#rest @30,37, faces left, until NICO beaten and ISA beaten and YUKA beaten and JUSTIN beaten and LAUREN beaten and CORY #east beaten
+		"I am the one who tests people who have beaten EVERYBODY on this road." "You have not beaten everybody. Somebody told me. Everybody told me."
+	trainer BRONSON guide-m#fight @30,36, faces left, from NICO beaten and ISA beaten and YUKA beaten and JUSTIN beaten and LAUREN beaten and CORY #east beaten
+		SLOWPOKE, MR_MIME
+		meet "All six? Then it is my turn. Please take a moment. SLOWPOKE needs one as well."
+		beaten "Oh. We have lost? SLOWPOKE does not know that yet. Do not tell him."
+		talk "He found out just now. He took it well."
+		won: give TM Nature Power "For everybody who takes a road to the end. Off with you, up into the wet."
+	item TM Torment @60,18
+	item Revive @5,35
+	item Super Potion @31,31
+	hidden Star Piece @59,29
+	berry Leppa @58,9
+	berry Oran @60,9
+	wild grass: FOMANTIS 25, GRUBBIN 20, DIGLETT_ALOLA 12, PIKIPEK 10, LILLIPUP 10, CATERPIE 10, TRUMBEAK 10, METAPOD 9, CRABRAWLER 8, COTYLIT 8, BONSLY 5, EEVEE 2, DARTRIX 2, BUTTERFREE 1, SUDOWOODO 1, HAPPINY 1
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("X Speed, X Attack, X Defend, Guard Spec, Dire Hit, X Accuracy, X Special")
+		use cafe(Komala Coffee)
+		person fisher#trade @4,6, faces left
+			trade LILLIPUP for NOIBAT named SPEAKER, holding Sitrus Berry
+				ask "He screams at night, and I want to sleep. Your LILLIPUP for my NOIBAT?"
+				no "He has only just begun, you know. He is still little."
+				done "Tonight I shall sleep! ...It is awfully quiet here."
+		person backpacker#wet @11,5, faces down
+			before lana trial: "I went to BROOKLET HILL with an umbrella. The umbrella is still up there." "It is happy there, I believe."
+			then: "It stopped raining! Just like that! And then it started again. But more kindly."

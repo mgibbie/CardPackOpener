@@ -1,0 +1,35 @@
+{
+ "name": "AlolaKonikoniCity_Restaurant_2F",
+ "about": "the family's room over the kitchen: recipes pinned to the wall, a low table where they eat after closing",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaRoomsSea", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  ".rrrrrr....",
+  ".rrrrrr....",
+  ".rrrrrr....",
+  ".rrrrrr....",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "stairs down", "door": [9, 1], "name": "mat"},
+  {"what": "recipes", "x": 0, "y": 0},
+  {"what": "sink", "x": 3, "y": 0},
+  {"what": "stove", "x": 5, "y": 0},
+  {"what": "window", "x": 7, "y": 0},
+  {"what": "low table on mat", "x": 2, "y": 4},
+  {"what": "floor cushion on mat", "x": 5, "y": 4},
+  {"what": "floor cushion on mat", "x": 5, "y": 5},
+  {"what": "stool", "x": 9, "y": 6},
+  {"what": "tv", "x": 10, "y": 6},
+  {"what": "bucket", "x": 10, "y": 3}
+ ],
+ "people": [
+  {"x": 9, "y": 4, "who": "MAN_5", "faces": "left"}
+ ],
+ "marks": {
+  "father": [9, 4]
+ }
+}

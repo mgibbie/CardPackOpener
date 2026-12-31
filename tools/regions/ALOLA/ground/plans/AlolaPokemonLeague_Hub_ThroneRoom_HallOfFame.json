@@ -1,0 +1,57 @@
+{
+ "name": "AlolaPokemonLeague_Hub_ThroneRoom_HallOfFame",
+ "about": "[ours] The Hall of Fame: a quiet room of white marble with standing water on both sides of the way to a machine that remembers",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosLeague",
+  "Building"
+ ],
+ "plan": [
+  "XXXLLLLLLLLLXXX",
+  "XXXLLLLLLLLLXXX",
+  "XXXLLLLLLLLLXXX",
+  "LLLLLLLLLLLLLLL",
+  "LLLlll777lllLLL",
+  "LLLlll777lllLLL",
+  "luulll777llluul",
+  "luulll777llluul",
+  "luulll777llluul",
+  "llllll777llllll",
+  "XXllll777llllXX",
+  "XXXXXXlllXXXXXX"
+ ],
+ "stamps": [
+  {
+   "what": "machine that remembers",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "column on light",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "column on light",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "column on light",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "column on light",
+   "x": 14,
+   "y": 3
+  }
+ ]
+}

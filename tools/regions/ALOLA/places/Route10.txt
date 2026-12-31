@@ -1,0 +1,148 @@
+# A green road up to a mountain, with a bus stop. The stop has a sign. The sign has admirers.
+place Route 10   kind route, ground LAYOUT_ALOLA_ROUTE10
+	east -> Malie City, offset -6
+	north -> Mount Hokulani, offset 0
+
+	sign @route-sign "ROUTE 10." "NORTH: MOUNT HOKULANI. BY BUS OR BY BREATH."
+	sign @bus-sign "BUS STOP." "THE BUS COMES WHEN IT COMES. IT HAS A LOT OF CURVES."
+	trainer ALEX fire-man @28,17, faces up, sees 2
+		OCTILLERY
+		meet "Fire brigade! Is it burning anywhere? No? Then I'll have to practise on you!"
+		beaten "Extinguished."
+		talk "He is the hose AND the crew. I only carry the helmet."
+	trainer ANDREA beauty @46,12, faces down, sees 2
+		FLAAFFY
+		meet "Feel how soft! No, with BOTH hands! ...I did say that she is charged."
+		beaten "Now her wool is flat."
+		talk "In the evening one can read by her. I am on chapter nine."
+	trainer MITCHELL sinnoh_policeman @14,8, faces right, sees 2
+		GROWLITHE
+		meet "Somebody has stolen the bus stop sign SEVEN times! Are you a sign thief? You look like someone who can carry a sign!"
+		beaten "The suspicion is lifted."
+		talk "GROWLITHE has the scent. It leads to a sausage stall every time. We go on investigating."
+	person SKULL GRUNT skull-m#sign @grunt-1, faces right, here if garden talk and not bus stop saved
+		"It's STUCK, yo! Pull!"
+	person SKULL SISTER skull-f#sign @grunt-2, faces up, here if garden talk and not bus stop saved
+		"I AM pulling! You are pulling the other WAY!"
+	scene The sign   once, step on @13,8..@13,15, if garden talk and not bus stop saved
+		SKULL GRUNT "A SIGN, yo! For the boss's room! It says BUS STOP! Where the boss is, there the bus STOPS!"
+		SKULL SISTER "That is actually quite good."
+		SKULL GRUNT "Isn't it? What do YOU want? Hands off, we saw it first!"
+		battle SKULL GRUNT#sign (HOUNDOUR)
+			beaten "But it would have looked so GOOD!"
+		SKULL SISTER "Now me! I didn't get up at six for NOTHING!"
+		battle SKULL SISTER#sign (GOLBAT)
+			beaten "Six. O'clock."
+		KUKUI enters from east to @16,14
+		KUKUI "WOO! I ran the whole way! What have I missed? Everything? Yeah, that's how it always goes!"
+		SKULL GRUNT "That's the man with no shirt! The boss HATES him! Let's go!"
+		black
+		SKULL GRUNT vanishes
+		SKULL SISTER vanishes
+		light
+		KUKUI "They were children in my class, those two. She was good at sums."
+		KUKUI "The bus goes from here! Up to the OBSERVATORY! I'm driving ahead and warning MOLAYNE. He tidies up so seldom."
+		set bus stop saved
+		give Escape Rope
+		black
+		KUKUI vanishes
+		light
+	person BUS DRIVER sinnoh_worker#bus @bus-stop, faces down, from bus stop saved
+		ask "Up to MOUNT HOKULANI? Fifty-one curves. I count them out loud."
+			yes: "One..." ; black ; wait 1 ; warp to Mount Hokulani Top@9,13
+			no: "It is nice on foot, too. For the first two curves."
+	# ---- eight STUFFUL
+	person STUFFUL LADY old_woman#stufful @old-lady, faces down
+		before eight stufful asked: "My STUFFUL! All eight of them! I only sneezed, and they ran off in eight directions!" "They are here along the road somewhere. They do not come when one calls. They come when one HUGS. That is the difficulty." ; set eight stufful asked
+		if stufful one home and stufful two home and stufful three home and stufful four home and stufful five home and stufful six home and stufful seven home and stufful eight home and not eight stufful home: "All EIGHT! My darlings! They want to hug you, all of them at once! No, stand STILL, it is quicker that way!" ; give money 15000 ; give Never Melt Ice "For the ribs." ; set eight stufful home
+		before eight stufful home: "Eight! Along the road, in the bushes, up by the bus. Do not squeeze first. Let THEM squeeze."
+		then: "They are asleep now, in a heap. I am at the bottom of it at night."
+	person STUFFUL STUFFUL#one @stufful-1, faces down, here if eight stufful asked and not stufful one home
+		cry STUFFUL ; "It stands in the grass and practises looking dangerous."
+	scene Hug number one   once, talk to STUFFUL#one, if eight stufful asked and not stufful one home
+		cry STUFFUL
+		"It stands in the grass and practises looking dangerous."
+		"It hugs you. Something goes crack. Then it trots off home, very content."
+		set stufful one home
+		black
+		STUFFUL vanishes
+		light
+	person STUFFUL STUFFUL#two @stufful-2, faces down, here if eight stufful asked and not stufful two home
+		cry STUFFUL ; "It has a bee on its nose, and is going cross-eyed."
+	scene Hug number two   once, talk to STUFFUL#two, if eight stufful asked and not stufful two home
+		cry STUFFUL
+		"It has a bee on its nose, and is going cross-eyed."
+		"It hugs you. Something goes crack. Then it trots off home, very content."
+		set stufful two home
+		black
+		STUFFUL vanishes
+		light
+	person STUFFUL STUFFUL#three @stufful-3, faces down, here if eight stufful asked and not stufful three home
+		cry STUFFUL ; "It is hugging a signpost. The signpost is leaning."
+	scene Hug number three   once, talk to STUFFUL#three, if eight stufful asked and not stufful three home
+		cry STUFFUL
+		"It is hugging a signpost. The signpost is leaning."
+		"It hugs you. Something goes crack. Then it trots off home, very content."
+		set stufful three home
+		black
+		STUFFUL vanishes
+		light
+	person STUFFUL STUFFUL#four @stufful-4, faces down, here if eight stufful asked and not stufful four home
+		cry STUFFUL ; "It has eaten somebody's sandwich, and is wearing the paper."
+	scene Hug number four   once, talk to STUFFUL#four, if eight stufful asked and not stufful four home
+		cry STUFFUL
+		"It has eaten somebody's sandwich, and is wearing the paper."
+		"It hugs you. Something goes crack. Then it trots off home, very content."
+		set stufful four home
+		black
+		STUFFUL vanishes
+		light
+	person STUFFUL STUFFUL#five @stufful-5, faces down, here if eight stufful asked and not stufful five home
+		cry STUFFUL ; "It is sitting there with its arms out. It has been doing so for hours."
+	scene Hug number five   once, talk to STUFFUL#five, if eight stufful asked and not stufful five home
+		cry STUFFUL
+		"It is sitting there with its arms out. It has been doing so for hours."
+		"It hugs you. Something goes crack. Then it trots off home, very content."
+		set stufful five home
+		black
+		STUFFUL vanishes
+		light
+	person STUFFUL STUFFUL#six @stufful-6, faces down, here if eight stufful asked and not stufful six home
+		cry STUFFUL ; "It is asleep in the shade, on top of a PIKIPEK. The PIKIPEK does not dare to move."
+	scene Hug number six   once, talk to STUFFUL#six, if eight stufful asked and not stufful six home
+		cry STUFFUL
+		"It is asleep in the shade, on top of a PIKIPEK. The PIKIPEK does not dare to move."
+		"It hugs you. Something goes crack. Then it trots off home, very content."
+		set stufful six home
+		black
+		STUFFUL vanishes
+		light
+	person STUFFUL STUFFUL#seven @stufful-7, faces down, here if eight stufful asked and not stufful seven home
+		cry STUFFUL ; "It is trying to climb into the bushes. Its behind does not fit."
+	scene Hug number seven   once, talk to STUFFUL#seven, if eight stufful asked and not stufful seven home
+		cry STUFFUL
+		"It is trying to climb into the bushes. Its behind does not fit."
+		"It hugs you. Something goes crack. Then it trots off home, very content."
+		set stufful seven home
+		black
+		STUFFUL vanishes
+		light
+	person STUFFUL STUFFUL#eight @stufful-8, faces down, here if eight stufful asked and not stufful eight home
+		cry STUFFUL ; "It has found a puddle, and another STUFFUL in it."
+	scene Hug number eight   once, talk to STUFFUL#eight, if eight stufful asked and not stufful eight home
+		cry STUFFUL
+		"It has found a puddle, and another STUFFUL in it."
+		"It hugs you. Something goes crack. Then it trots off home, very content."
+		set stufful eight home
+		black
+		STUFFUL vanishes
+		light
+	person hiker#east @56,12, faces left
+		"I am walking up. I told the driver so, proudly. He drove past me three times. He waved."
+	item Paralyze Heal @28,14
+	item X Accuracy @5,18
+	item Max Revive @52,14
+	hidden Lemonade @54,10
+	hidden Tiny Mushroom @21,11
+	berry Pecha @21,10
+	wild grass: FEAROW 36, GUMSHOOS 15, RATICATE_ALOLA 15, SKARMORY 12, LEDIAN 10, PANCHAM 10, ARIADOS 10, CRABRAWLER 8, VOLCHIK 8, PINECO 4, PANGORO 2

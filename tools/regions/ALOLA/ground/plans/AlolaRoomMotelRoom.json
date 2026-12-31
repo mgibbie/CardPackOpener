@@ -1,0 +1,32 @@
+{
+ "name": "AlolaRoomMotelRoom",
+ "about": "a small roadside motel room: a wide bed under a lilac spread with a lamp beside it, a cooler on the wall over it that rattles, and two stools on a rug before the television",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaMotel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".rrrr....",
+  ".rrrr....",
+  ".rrrr....",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 3, "y": 7, "name": "mat"},
+  {"what": "television", "x": 0, "y": 0},
+  {"what": "window", "x": 3, "y": 0},
+  {"what": "cooler that rattles", "x": 6, "y": 0},
+  {"what": "lilac bed next to the wall", "x": 6, "y": 2},
+  {"what": "lamp on a table next to the wall", "x": 5, "y": 2},
+  {"what": "stool", "x": 1, "y": 4},
+  {"what": "stool", "x": 3, "y": 4},
+  {"what": "plant", "x": 8, "y": 6},
+  {"what": "boots full of sand", "x": 0, "y": 6}
+ ]
+}

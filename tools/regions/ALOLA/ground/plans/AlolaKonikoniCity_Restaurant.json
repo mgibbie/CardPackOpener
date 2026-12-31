@@ -1,0 +1,51 @@
+{
+ "name": "AlolaKonikoniCity_Restaurant",
+ "about": "the restaurant of MALLOW's family: an open kitchen with the fire in sight, a long counter before it, a few tables",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaParlours", "Building"],
+ "plan": [
+  "BBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBB",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________"
+ ],
+ "stamps": [
+  {"what": "mat on grill", "x": 8, "y": 11, "name": "mat"},
+  {"what": "open kitchen", "x": 1, "y": 0},
+  {"what": "counter with plates", "x": 3, "y": 4},
+  {"what": "stairs up", "door": [14, 1], "name": "2f-door"},
+  {"what": "stool on grill", "x": 4, "y": 6},
+  {"what": "stool on grill", "x": 6, "y": 6},
+  {"what": "stool on grill", "x": 9, "y": 6},
+  {"what": "table for two", "x": 12, "y": 4},
+  {"what": "table for two", "x": 1, "y": 7},
+  {"what": "table for two", "x": 4, "y": 9},
+  {"what": "table for two", "x": 12, "y": 8},
+  {"what": "window", "x": 10, "y": 0},
+  {"what": "window", "x": 12, "y": 0},
+  {"what": "plant by the wall on grill", "x": 11, "y": 1},
+  {"what": "plant on grill", "x": 16, "y": 10},
+  {"what": "plant at the left wall on grill", "x": 0, "y": 10}
+ ],
+ "people": [
+  {"x": 5, "y": 3, "who": "COOK", "faces": "down"},
+  {"x": 11, "y": 6, "who": "SINNOH_WAITRESS", "faces": "left"},
+  {"x": 9, "y": 7, "who": "MAN_4", "faces": "up"}
+ ],
+ "marks": {
+  "cook": [5, 3],
+  "waitress": [11, 6],
+  "olivia": [13, 6],
+  "mallow": [8, 3],
+  "lana": [10, 9],
+  "kiawe": [15, 7]
+ }
+}

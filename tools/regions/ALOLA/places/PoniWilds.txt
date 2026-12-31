@@ -1,0 +1,78 @@
+# No road, only grass, and everything is a little too green. Whoever comes this way knows where he wants to go, or has got lost.
+place Poni Wilds   kind route, ground LAYOUT_ALOLA_PONI_WILDS
+	south -> Seafolk Village, offset 0
+	west -> Poni Beach, offset 4
+	east -> Ancient Poni Path, offset 2
+
+	sign @seafolk-sign "PONI WILDS." "SOUTH: SEAFOLK VILLAGE. WEST: A BEACH. EAST: THE OLD ROAD. ROAD: NONE."
+	sign @path-sign "EAST: ANCIENT PONI PATH. MIND THE STONES. THEY WERE HERE FIRST."
+	person HAPU hapu#wilds @hapu, faces down, here if poni reached and not hapu met
+		before chief asked: "Alola. You have come over on GLADION's boat. I have seen the smoke. First go and speak to the CHIEF, down by the rowing boat. One greets the oldest first."
+		then: "Alola, {player}. So we meet again."
+	person MUDSDALE MUDSDALE#wilds @mudsdale, faces down, here if poni reached and not hapu met
+		cry MUDSDALE ; "It remembers you. It blows down your collar."
+	scene The girl who is no kahuna   once, talk to HAPU#wilds, if chief asked and not hapu met
+		HAPU "Alola, {player}. So we meet again. My grandfather was right once more. It is getting tiring."
+		HAPU "The CHIEF sends you? Because of the basket?"
+		HAPU "...Because of the KAHUNA. I see."
+		HAPU "There is none. My grandfather was kahuna. When he died I laid his hat on the altar, and I waited. Eleven days. No stone fell. So I went travelling. I thought: whoever has only seen one island is no use to one."
+		HAPU "Now I have seen all four. I am twelve, I have sore feet, and I am not sure whether that is enough."
+		cry MUDSDALE
+		HAPU "He says I should simply ask. He always says that. He is a horse."
+		HAPU "I am going to the RUINS OF HOPE now. East, past our farm, then down to the coast. If you want, come along. It is easier to ask a question if there is somebody standing behind one."
+		set hapu met
+		black
+		HAPU vanishes
+		MUDSDALE vanishes
+		light
+	trainer KEKOA ace-m#neck @33,25, faces up, sees 3
+		GRANBULL (Intimidate; Play Rough, Ice Fang, Fire Fang, Thunder Fang), SHARPEDO (Rough Skin; Aqua Jet, Night Slash, Liquidation), AMPHAROS (Static; Discharge, Power Gem, Dragon Pulse)
+		meet "There isn't any road here. I make myself one. It goes right through YOU."
+		beaten "And there it bends."
+		talk "AMPHAROS shines at night. I've been here for a week, and three ships have run up to us. We say good evening every time."
+	trainer CARA beauty#cliff @56,20, faces down, class Dancer
+		MIENFOO
+		meet "One, two, and TURN! Oh, somebody's watching! DOUGLAS, somebody's watching! ONCE MORE, and with a kick!"
+		beaten "And... bow."
+		talk "He proposed to me here, on this cliff. I said yes and kicked him over. By mistake! It was a very happy kick."
+	trainer DOUGLAS belt#cliff @58,20, faces down
+		MIENFOO
+		meet "My wife dances, I kick. From a distance it looks the same. From close by it HURTS."
+		beaten "She'd have caught that one."
+		talk "Our MIENFOO are brother and sister. They practise on their own at night. We've been told not to look."
+	trainer LINDSEY ace-f#cliff @65,18, faces up, sees 3
+		GARBODOR (Stench; Toxic, Gunk Shot, Protect, Body Slam), TOXAPEX (Merciless; Poison Jab, Liquidation, Pin Missile; holding Poison Barb)
+		meet "Everybody thinks the wilds are clean. Then I come along, with GARBODOR. It eats up what the others leave lying about. THANK you, by the way."
+		beaten "Well. Somebody has to clear THAT up now."
+		talk "TOXAPEX has closed up. It does that when it's thinking, and when it's sulking. I can hear by the clicking which. It's sulking."
+	trainer ELWOOD ace-m#east @76,26, faces up, sees 3
+		TROPIUS (Solar Power; Solar Beam, Air Slash, Leaf Storm, Synthesis), LILLIGANT (Chlorophyll; Solar Beam, Petal Dance, Quiver Dance, Sleep Powder)
+		meet "The sun's just right. Hold STILL for a moment. It has to load."
+		beaten "...cloud. Typical."
+		talk "TROPIUS has bananas on its neck. I've been living on them for four days. We don't talk about it."
+	trainer FIL cook#west @9,21, faces up, sees 3
+		EXEGGCUTE, RIBOMBEE (Shield Dust; Pollen Puff, Dazzling Gleam, Bug Buzz, Stun Spore; holding Leftovers)
+		meet "Here grow roots that no cook has ever tasted! I've tasted them ALL! My tongue's blue! COME ON!"
+		beaten "Too much salt. My mistake."
+		talk "RIBOMBEE makes little balls of pollen. The noodle cook in SEAFOLK pays anything for them. I've told her they come from a FARM."
+	person JULIA beauty#rest @25,38, faces right, until KEKOA #neck beaten and CARA #cliff beaten and DOUGLAS #cliff beaten and LINDSEY #cliff beaten and ELWOOD #east beaten and FIL #west beaten
+		"I am the finale. A finale doesn't come at the beginning. Six people dance on this meadow. Ask EACH of them, then come back to me."
+	trainer JULIA beauty#fight @26,38, faces left, class Dancer, from KEKOA #neck beaten and CARA #cliff beaten and DOUGLAS #cliff beaten and LINDSEY #cliff beaten and ELWOOD #east beaten and FIL #west beaten
+		ORICORIO, ORICORIO_POMPOM, ORICORIO_PAU, ORICORIO_SENSU
+		meet "All six? Then it's MY entrance! Red for the passion, yellow for the fun, pink for the dream, and violet for afterwards! FOUR dances! MUSIC!"
+		beaten "And CURTAIN!"
+		won: give Focus Sash "I tie it round my head so that I don't fall over in the last turn. You don't fall over ANYWAY."
+		talk "They all used to be the same bird. Then each of them drank something different. Like my sisters."
+	person WIMPOD WIMPOD#shore @wimpod, faces left, until wilds wimpod gone
+		cry WIMPOD ; "It sees you. It has never seen anything so terrible. It is already round the corner, and it has lost something on the way." ; give Pearl ; set wilds wimpod gone
+	item Dusk Stone @17,8
+	item Rare Candy @60,21
+	item Big Pearl @53,36
+	item Max Potion @85,23
+	item Repeat Ball @18,37
+	berry Cheri @27,5
+	berry Rawst @29,4
+	berry Lum @30,6
+	wild grass: PELIPPER 30, GRANBULL 20, INKAY 20, FURFROU 20, CRABRAWLER 15, GASTRODON 10, BOTANEER 8, GUMSHOOS 5, RATICATE_ALOLA 5, EXEGGCUTE 4, WIMPOD 4
+	wild water: TENTACRUEL 30, WAILMER 27, LUMINEON 25, PELIPPER 20, GASTRODON 20, DAIKATUNA 8, LAPRAS 5, WAILORD 3, GOLISOPOD 2
+	wild rods: MAGIKARP 99, WAILMER 36, RELICANTH 5, GYARADOS 3, WAILORD 3

@@ -1,0 +1,828 @@
+{
+ "name": "AlolaMountLanakila_Mountainside",
+ "about": "The side of Mount Lanakila: three terraces of brown rock with more snow on each, grass poking through the lower drifts, ledges to hop down and the mouth of the ice cave under the highest wall",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaPeak"
+ ],
+ "lowest": 5,
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCC......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCC......CCCCCCCCCCCCCCCCC.dddddCCCCCCCCCCC",
+  "CCCCCC..........CCCCCCCCCCC.....dddddd..CCCCCCCC",
+  "CCCCC..............CCCC......ddddddddd....CCCCCC",
+  "CCCCC.....dddddddd.......ddddddddd........CCCCCC",
+  "CCCC.....ddddddddddddddddddddddd............CCCC",
+  "CCCC....ddddd...dddddddddddddd..............CCCC",
+  "CCCC....dddd................................CCCC",
+  "CCCC....SSSS................................CCCC",
+  "CCCC....SSSS................................CCCC",
+  "CCCC....dddd................................CCCC",
+  "CCCC....ddddd...............,,,,............CCCC",
+  "CCC.....dddddd....TTTTTT..,,,,,,,,..........CCCC",
+  "CCC......dddddd...TTTTTT.,,,,,,,,,..........CCCC",
+  "CCC.......ddddddd.vvvvvvv.,,,,,,,,..vvvvvvvvCCCC",
+  "CCCC.......dddddddd.........,,,,............CCCC",
+  "CCCC..TTTT...dddddddddd.................TT..CCCC",
+  "CCCC..TTTT.....dddddddddddddddd.........TT..CCCC",
+  "CCCC....TTTTTT....ddddddddddddddddd.TTTTTT.CCCCC",
+  "CCCC....TTTTTT...........dddddddddddTTTTTT.CCCCC",
+  "................................................",
+  ".................................SSS............",
+  "TTTT.............................SSS........TTTT",
+  "TTTT...,,,,......................ddd........TTTT",
+  "TTTTTT,,,,,,,............dddddddddddd.....TTTTTT",
+  "TTTTTT.,,,,,,........dddddddddddddd.......TTTTTT",
+  "TTTTTTTTTT,,.......ddddddddddd......TTTTTTTTTTTT",
+  "TTTTTTTTTT........dddddddd..........TTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..dddd..TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..dddd..TTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     24
+    ],
+    [
+     5,
+     24
+    ],
+    [
+     5,
+     25
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     16,
+     26
+    ],
+    [
+     39,
+     26
+    ],
+    [
+     39,
+     25
+    ],
+    [
+     43,
+     25
+    ],
+    [
+     43,
+     24
+    ],
+    [
+     47,
+     24
+    ],
+    [
+     47,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     23
+    ],
+    [
+     6,
+     23
+    ],
+    [
+     6,
+     24
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     38,
+     25
+    ],
+    [
+     38,
+     24
+    ],
+    [
+     42,
+     24
+    ],
+    [
+     42,
+     23
+    ],
+    [
+     47,
+     23
+    ],
+    [
+     47,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     27,
+     13
+    ],
+    [
+     27,
+     12
+    ],
+    [
+     38,
+     12
+    ],
+    [
+     38,
+     11
+    ],
+    [
+     47,
+     11
+    ],
+    [
+     47,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     26,
+     12
+    ],
+    [
+     26,
+     11
+    ],
+    [
+     37,
+     11
+    ],
+    [
+     37,
+     10
+    ],
+    [
+     47,
+     10
+    ],
+    [
+     47,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     13,
+     4
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     15,
+     6
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     18,
+     7
+    ],
+    [
+     22,
+     7
+    ],
+    [
+     22,
+     6
+    ],
+    [
+     26,
+     6
+    ],
+    [
+     26,
+     5
+    ],
+    [
+     31,
+     5
+    ],
+    [
+     31,
+     4
+    ],
+    [
+     37,
+     4
+    ],
+    [
+     37,
+     5
+    ],
+    [
+     39,
+     5
+    ],
+    [
+     39,
+     6
+    ],
+    [
+     41,
+     6
+    ],
+    [
+     41,
+     8
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     43,
+     9
+    ],
+    [
+     47,
+     9
+    ],
+    [
+     47,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     14,
+     2
+    ],
+    [
+     14,
+     3
+    ],
+    [
+     17,
+     3
+    ],
+    [
+     17,
+     5
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     29,
+     4
+    ],
+    [
+     29,
+     3
+    ],
+    [
+     38,
+     3
+    ],
+    [
+     38,
+     4
+    ],
+    [
+     41,
+     4
+    ],
+    [
+     41,
+     5
+    ],
+    [
+     43,
+     5
+    ],
+    [
+     43,
+     7
+    ],
+    [
+     47,
+     7
+    ],
+    [
+     47,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     19,
+     0
+    ],
+    [
+     19,
+     2
+    ],
+    [
+     27,
+     2
+    ],
+    [
+     27,
+     1
+    ],
+    [
+     40,
+     1
+    ],
+    [
+     40,
+     2
+    ],
+    [
+     44,
+     2
+    ],
+    [
+     44,
+     5
+    ],
+    [
+     47,
+     5
+    ],
+    [
+     47,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     22
+    ],
+    [
+     3,
+     22
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     2,
+     19
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     3,
+     14
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     47,
+     12
+    ],
+    [
+     44,
+     12
+    ],
+    [
+     44,
+     23
+    ],
+    [
+     47,
+     23
+    ]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {
+   "what": "cave mouth",
+   "x": 34,
+   "y": 3,
+   "name": "cave-mouth"
+  },
+  {
+   "what": "small ice pillar",
+   "x": 19,
+   "y": 32
+  },
+  {
+   "what": "small ice pillar",
+   "x": 24,
+   "y": 32
+  },
+  {
+   "what": "small ice pillar",
+   "x": 41,
+   "y": 12
+  },
+  {
+   "what": "pine",
+   "x": 38,
+   "y": 14
+  },
+  {
+   "what": "young pine",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "what": "snow heap",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "what": "snow heap",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "what": "snow heap",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "what": "small rock",
+   "x": 32,
+   "y": 14
+  },
+  {
+   "what": "boulder",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "what": "boulder",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "what": "boulder",
+   "x": 35,
+   "y": 18
+  },
+  {
+   "what": "boulder",
+   "x": 28,
+   "y": 14
+  },
+  {
+   "what": "ice pillar",
+   "x": 40,
+   "y": 7
+  },
+  {
+   "what": "small ice pillar",
+   "x": 39,
+   "y": 8
+  },
+  {
+   "what": "small ice pillar",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "what": "small ice pillar",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "what": "ice block",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "what": "small rock",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "what": "small rock",
+   "x": 12,
+   "y": 26
+  },
+  {
+   "what": "boulder",
+   "x": 14,
+   "y": 27
+  },
+  {
+   "what": "boulder",
+   "x": 11,
+   "y": 26
+  },
+  {
+   "what": "small rock",
+   "x": 40,
+   "y": 27
+  },
+  {
+   "what": "boulder",
+   "x": 39,
+   "y": 28
+  },
+  {
+   "what": "snow heap",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "what": "snow heap",
+   "x": 15,
+   "y": 23
+  },
+  {
+   "what": "boulder",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "what": "boulder",
+   "x": 18,
+   "y": 33
+  },
+  {
+   "what": "boulder",
+   "x": 25,
+   "y": 33
+  },
+  {
+   "what": "boulder",
+   "x": 4,
+   "y": 25
+  },
+  {
+   "what": "small rock",
+   "x": 42,
+   "y": 20
+  }
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 20,
+   "to": 23
+  }
+ ],
+ "items": [
+  {
+   "x": 41,
+   "y": 16,
+   "item": "ESCAPE_ROPE"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "item": "TM84"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 9,
+   "y": 29,
+   "item": "PP_MAX"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 22,
+   "y": 20,
+   "who": "HIKER",
+   "faces": "down",
+   "sees": 2
+  }
+ ],
+ "signs": [
+  {
+   "x": 26,
+   "y": 27,
+   "board": "wooden board",
+   "name": "mountain-sign"
+  },
+  {
+   "x": 30,
+   "y": 6,
+   "board": "wooden board",
+   "name": "cave-sign"
+  }
+ ],
+ "marks": {
+  "photo-spot": [
+   41,
+   14
+  ]
+ }
+}

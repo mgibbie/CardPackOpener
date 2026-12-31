@@ -11,6 +11,7 @@ import { rumble } from '../site/gamepad.js';
 import { pocketCatch } from './ow_pocketcard.js';
 import { figCatch } from './ow_figurine.js';
 import * as UI from './battleui.js';
+import { drawScene, drawShadow } from './battle_scenery.js';
 import { cry, sfx } from './sound.js';
 // the battle menus' button sounds are the site kit's (Micatro's Balatro presses), not the GBA beeps
 import { sfx as kitSfx } from '../site/ui/sfx.js';
@@ -49,20 +50,6 @@ function animArchFor(move, mv) {
 	if (ANIM_SHOT.test(id)) return 'shot';
 	return mv.category === 'Special' ? 'burst' : 'strike';
 }
-
-// Per-terrain battle STAGE look (Batch A): sky = 3 gradient stops, ground = the
-// lower band, plat = the platform disc under each mon. main.js battleStageNow()
-// picks the terrain; night darkens it. Replaces the one flat sky for every fight.
-const STAGE_PALETTES = {
-	grass:  { sky: ['#7db8e0', '#bfe0bf', '#6aa05f'], ground: '#4e7a44', plat: 'rgba(40,70,50,0.85)' },
-	forest: { sky: ['#5f8f7a', '#77a56f', '#3f6a3a'], ground: '#365f30', plat: 'rgba(28,52,32,0.88)' },
-	cave:   { sky: ['#2a2636', '#39344a', '#211c2c'], ground: '#2b2436', plat: 'rgba(58,52,70,0.85)' },
-	water:  { sky: ['#6fb0e0', '#8fcae8', '#3f7fb8'], ground: '#3a78b0', plat: 'rgba(40,92,132,0.72)' },
-	sand:   { sky: ['#e6c98a', '#ecdca0', '#c9a25f'], ground: '#c4a05a', plat: 'rgba(150,120,70,0.85)' },
-	city:   { sky: ['#9fb4c8', '#c0ccd6', '#8a8f98'], ground: '#7a7f88', plat: 'rgba(78,82,90,0.85)' },
-	indoor: { sky: ['#8a7f9a', '#9c92ac', '#645a74'], ground: '#6a5f7a', plat: 'rgba(70,62,84,0.85)' },
-};
-const stagePalette = stage => STAGE_PALETTES[stage?.terrain] || STAGE_PALETTES.grass;
 
 // moves whose power is computed from battle state; (battle, user, target,
 // userBoosts, targetBoosts) => power. Falls back to data power when absent.
@@ -5116,21 +5103,25 @@ export class Battle {
 	}
 
 	// ---------- full-resolution scene (Love2D-style presentation) ----------
-	// sprite base positions + fx offsets; side: 'me' | 'foe'
-	spritePose(a, side, W, H, u, slot = 0) {
+	// where one Pokémon a side stands, and how large
+	standAt(side, W, H, u) {
 		const { portrait, compact, barY } = UI.layout(W, H);
 		// positions hang off the scene area (0..barY), not the full canvas — on
 		// the classic 3:2 frame barY - 22u equals the old H - 140u exactly, and
 		// it stays correct when the bar grows (portrait deck, landscape phones).
 		// compact (wide-short landscape phone): sprites shrink a notch and move
 		// toward the middle so they clear the corner info panels
-		const base = side === 'foe'
+		return side === 'foe'
 			? (portrait
 				? { x: W * 0.68, y: barY * 0.40, scale: 3.1 * u }
 				: { x: W * (compact ? 0.62 : 0.70), y: H * 0.42, scale: (compact ? 2.8 : 3.4) * u })
 			: (portrait
 				? { x: W * 0.26, y: barY - 24 * u, scale: 3.8 * u }
 				: { x: W * (compact ? 0.30 : 0.235), y: barY - (compact ? 16 : 22) * u, scale: (compact ? 3.2 : 4.2) * u });
+	}
+	// sprite base positions + fx offsets; side: 'me' | 'foe'
+	spritePose(a, side, W, H, u, slot = 0) {
+		const base = this.standAt(side, W, H, u);
 		// four on the field: each stands on a spot of its own, clear of every box, in `room` to fit in
 		if (a.double) {
 			const spot = UI.doublesLayout(W, H).spots[side][slot];
@@ -5233,30 +5224,18 @@ export class Battle {
 		ctx.globalAlpha = 1;
 	}
 
-	// per-terrain backdrop: sky gradient + a ground band for depth + a night wash,
-	// cached to an offscreen canvas keyed by terrain|night|size (Batch A)
-	drawStage(ctx, stage, W, H) {
-		const P = stagePalette(stage);
-		const night = !!(stage && stage.night);
-		const key = (stage?.terrain || 'grass') + '|' + night + '|' + W + 'x' + H;
-		if (!this._stage || this._stage.key !== key) {
-			const cv = (typeof document !== 'undefined') ? document.createElement('canvas') : null;
-			if (!cv) { this._stage = { key, cv: null, P, night }; }
-			else {
-				cv.width = W; cv.height = H;
-				const c = cv.getContext('2d');
-				const g = c.createLinearGradient(0, 0, 0, H);
-				g.addColorStop(0, P.sky[0]); g.addColorStop(0.55, P.sky[1]); g.addColorStop(1, P.sky[2]);
-				c.fillStyle = g; c.fillRect(0, 0, W, H);
-				const gy = Math.round(H * 0.64);                     // horizon
-				c.fillStyle = P.ground; c.fillRect(0, gy, W, H - gy);
-				c.fillStyle = 'rgba(255,255,255,0.06)'; c.fillRect(0, gy - 2, W, 2);
-				if (night) { c.fillStyle = 'rgba(18,22,55,0.4)'; c.fillRect(0, 0, W, H); }
-				this._stage = { key, cv, P, night };
-			}
+	// where the feet rest, before any slide, bob or hit: what the scene keeps clear and lays level ground under
+	stageSpots(a, W, H, u) {
+		if (a?.double) {
+			const { foe, me } = UI.doublesLayout(W, H).spots;
+			return [...foe, ...me].map(s => ({ x: s.x, y: s.y - 14 * u, rx: Math.min(118 * u, s.w * 0.5) }));
 		}
-		if (this._stage.cv) ctx.drawImage(this._stage.cv, 0, 0);
-		else { ctx.fillStyle = P.sky[1]; ctx.fillRect(0, 0, W, H); } // headless fallback
+		return ['foe', 'me'].map((side, i) => { const { x, y } = this.standAt(side, W, H, u); return { x, y, rx: (i ? 150 : 128) * u }; });
+	}
+	// the scene behind the fight, kept until the place or the canvas changes
+	drawStage(ctx, a, W, H) {
+		const { u, barY } = UI.layout(W, H);
+		this._stage = drawScene(ctx, this._stage, { ...a.stage, W, H, u, floor: barY, key: a.double ? 'double' : 'single', spots: () => this.stageSpots(a, W, H, u) });
 	}
 	// subtle per-terrain atmosphere behind the mons (pollen / dust / sparkles) — Batch B
 	drawStageAmbient(ctx, stage, W, H, u) {
@@ -5369,17 +5348,13 @@ export class Battle {
 		const ballHere = side === 'foe' && (a.ballSlot || 0) === slot;
 		if (!mon || mon.curHP <= 0) return;
 		const pose = this.spritePose(a, side, W, H, u, slot);
-		// platform with a type glow (Love2D drawPokemonSprite)
-		const tc = UI.TYPE_COLORS[mon.types[0]] || '#888';
-		const disc = Math.min(118 * u, pose.room ? pose.room.w * 0.5 : Infinity);
-		ctx.save();
-		ctx.globalAlpha = 0.28;
-		ctx.fillStyle = tc;
-		ctx.beginPath(); ctx.ellipse(pose.x, pose.y, disc, 30 * u, 0, 0, Math.PI * 2); ctx.fill();
-		ctx.globalAlpha = 0.5;
-		ctx.fillStyle = stagePalette(a.stage).plat; // platform disc tinted to the terrain
-		ctx.beginPath(); ctx.ellipse(pose.x, pose.y, disc * 0.88, 24 * u, 0, 0, Math.PI * 2); ctx.fill();
-		ctx.restore();
+		// its shadow on the level ground the scene keeps there (nobody out yet: no shadow)
+		if (!hidden) {
+			ctx.save();
+			ctx.globalAlpha = 0.6 * pose.alpha;
+			drawShadow(ctx, a.stage, pose.x, pose.y, Math.min((side === 'foe' ? 66 : 76) * u, pose.room ? pose.room.w * 0.3 : Infinity), u);
+			ctx.restore();
+		}
 		// the ball, mid-catch
 		const fx = a.fx;
 		if (ballHere && fx?.side === 'foe' && fx.kind === 'ballthrow') {
@@ -5526,7 +5501,7 @@ export class Battle {
 		ctx.save();
 		if (a.shakeT > 0) { const m = (a.shakeMag || 8) * u; ctx.translate((Math.random() - 0.5) * m, (Math.random() - 0.5) * m); }
 		// per-terrain backdrop (cached offscreen — rebuilt only when stage/size changes)
-		this.drawStage(ctx, a.stage, W, H);
+		this.drawStage(ctx, a, W, H);
 		this.drawStageAmbient(ctx, a.stage, W, H, u); // subtle drifting motes behind the mons
 
 		if (a.weather) { // colour wash behind the combatants; the particles + label sit in front

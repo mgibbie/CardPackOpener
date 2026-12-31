@@ -1,0 +1,39 @@
+{
+ "name": "AlolaPoTown_PokemonCenter",
+ "about": "Po Town's POKéMON CENTER with the lights off: two grunts sit where the nurse should stand and sell what they feel like",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaShadycenter", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "MMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 9, "name": "mat"},
+  {"what": "PC that still runs", "x": 1, "y": 2},
+  {"what": "skull on the wall", "x": 3, "y": 2},
+  {"what": "dark healing machine", "x": 7, "y": 1},
+  {"what": "window with rain", "x": 11, "y": 1},
+  {"what": "desk without a nurse", "x": 4, "y": 4},
+  {"what": "burst sofa", "x": 11, "y": 4},
+  {"what": "rubbish bags", "x": 12, "y": 7},
+  {"what": "rubbish", "x": 10, "y": 6},
+  {"what": "rubbish", "x": 1, "y": 8}
+ ],
+ "people": [
+  {"x": 5, "y": 4, "who": "TEAM_AQUA_MEMBER_M", "faces": "down"},
+  {"x": 8, "y": 4, "who": "TEAM_AQUA_MEMBER_F", "faces": "down"},
+  {"x": 11, "y": 7, "who": "TEAM_AQUA_MEMBER_M", "faces": "left"}
+ ],
+ "marks": {
+  "nurse-desk": [6, 8],
+  "pc": [1, 5]
+ }
+}

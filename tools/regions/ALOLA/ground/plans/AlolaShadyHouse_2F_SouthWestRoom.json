@@ -1,0 +1,30 @@
+{
+ "name": "AlolaShadyHouse_2F_SouthWestRoom",
+ "about": "a poster of one POKéMON, kissed on the nose so often that the colour is gone, and the one who did it",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaShadyrooms", "Building"],
+ "plan": [
+  "MMMMMMMMMMM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "MMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 3, "y": 7, "name": "mat"},
+  {"what": "poster with a kissed nose", "x": 4, "y": 1},
+  {"what": "crown on the wall", "x": 7, "y": 2},
+  {"what": "worn armchair", "x": 1, "y": 5},
+  {"what": "empty cans", "x": 5, "y": 6},
+  {"what": "rubbish", "x": 8, "y": 6}
+ ],
+ "marks": {
+  "note": [5, 4]
+ },
+ "trainers": [
+  {"x": 6, "y": 5, "who": "TEAM_AQUA_MEMBER_F", "faces": "left", "sees": 3}
+ ]
+}

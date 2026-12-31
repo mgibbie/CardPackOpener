@@ -249,7 +249,7 @@ export function moveShopKey(k) {
 // dex filters (Batch 6): narrow the 1,751-entry national list by type, region,
 // and caught-status — the completionist lens. Cycled by T/R/F in dexKey.
 const DEX_TYPES = ['ALL', 'Normal', 'Fire', 'Water', 'Electric', 'Grass', 'Ice', 'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy'];
-export const DEX_REGIONS = [['ALL', () => true], ['KANTO', n => n >= 1 && n <= 151], ['JOHTO', n => n >= 152 && n <= 251], ['HOENN', n => n >= 252 && n <= 386], ['SINNOH', n => n >= 387 && n <= 493], ['UNOVA', n => n >= 494 && n <= 649], ['KALOS', n => n >= 650 && n <= 721], ['OTHER', n => n > 721 || n < 1]];
+export const DEX_REGIONS = [['ALL', () => true], ['KANTO', n => n >= 1 && n <= 151], ['JOHTO', n => n >= 152 && n <= 251], ['HOENN', n => n >= 252 && n <= 386], ['SINNOH', n => n >= 387 && n <= 493], ['UNOVA', n => n >= 494 && n <= 649], ['KALOS', n => n >= 650 && n <= 721], ['ALOLA', n => n >= 722 && n <= 809], ['OTHER', n => n > 809 || n < 1]];
 const DEX_CAUGHT = ['ALL', 'OWNED', 'SEEN', 'MISSING'];
 export const DEX_GRID_COLS = 12; // the LIVING DEX completion grid
 export function dexAll() {

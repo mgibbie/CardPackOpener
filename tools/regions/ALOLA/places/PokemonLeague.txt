@@ -1,0 +1,174 @@
+# The LEAGUE of ALOLA: a week old, white and blue, with the snow peaks in the window. Four doors, one disc of light, and at the top a throne nobody has sat on yet.
+place Pokémon League   kind building, ground LAYOUT_ALOLA_POKEMON_LEAGUE, section Pokemon League, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+	door @mat -> Mount Lanakila Plaza@league-door
+	door @hub-door -> room Hub
+
+	person ace-m#entry @8,4, faces down
+		before alola champion: "I am NUMBER TWO on the list. I have been number two for a week, because nobody wanted to be number one." "Now you are here. THANK YOU. Take your time. Really. Take a LOT of time."
+		then: "I went in after you. I got as far as the first door. It was a very good door."
+	person ace-f#entry @16,10, faces left
+		before alola champion: "Four doors, any order. No NURSE inside, no shop. You may come out again whenever you like, the four don't run away. One of them GLIDES a bit." "Then the disc of light. Then one more. Nobody will tell us who."
+		then: "You can still go up. Every day somebody comes who wants that chair from you. There is a list for it. PROFESSOR KUKUI wrote it himself. In crayon."
+	person gentleman#entry @6,4, faces up
+		"I paid for one of those columns. The third from the left. My wife says that a column of ICE is not an investment."
+	read @2,3 "Behind the glass stand the snow peaks. On the inside of the pane somebody small has pressed his nose."
+
+	room Hub   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		door @steel-chamber-door -> room Hub Steel Chamber
+		door @rock-chamber-door -> room Hub Rock Chamber
+		door @ghost-chamber-door -> room Hub Ghost Chamber
+		door @flying-chamber-door -> room Hub Flying Chamber
+		person office-m#hub @8,14, faces up
+			before four beaten:
+				"Steel, rock, ghosts and the wind. When all four doors are lit, the disc in the middle lights up." "I polish it. It doesn't get any shinier. I polish it."
+			then: "The disc is bright. I had not known that it HUMS."
+		opens @throne-disc when four beaten, shut tile 588
+		scene The disc lights up   once, on enter, if MOLAYNE#league beaten and OLIVIA#league beaten and ACEROLA#league beaten and KAHILI#league beaten and not four beaten
+			"Behind you the last of the four doors lights up."
+			shake
+			"Four lines of light run through the floor, one from each door. They meet in the middle."
+			sound fanfare badge
+			"The disc of glass begins to shine."
+			set four beaten
+
+	room Hub Steel Chamber   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_STEEL_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		trainer MOLAYNE molayne#league @molayne, faces down
+			KLEFKI (Prankster; Spikes, Thunder Wave, Flash Cannon, Reflect), BISHARP (Defiant; Night Slash, Iron Head, X-Scissor, Metal Sound), MAGNEZONE (Sturdy; Flash Cannon, Thunderbolt, Tri Attack, Screech), METAGROSS (Clear Body; Hammer Arm, Meteor Mash, Bullet Punch, Zen Headbutt), DUGTRIO_ALOLA (Tangling Hair; Earthquake, Iron Head, Sucker Punch, Fissure)
+			meet "There you are. I have measured the way from the door to here. Eleven steps. You took nine. I shall note that down." "KUKUI asked me whether I wanted to be one of the four. I said: I gave away my captaincy because somebody was better. He said: EXACTLY, yeah. That is why." "I have been thinking about that answer for a year. I believe it is a compliment." "The cogs are real. They turn something. I have not found out yet what. Shall we?"
+			beaten "Yes. That agrees with my calculation. I had hoped that it was wrong."
+			won: "The door is lit. SOPHOCLES wired it. If it flickers, please don't tell him." ; "I like losing in here. The echo is so ACCURATE."
+			talk after alola champion: "CHAMPION. SOPHOCLES has hung your picture in the dome, between two planets. He says you are the brighter one."
+			talk "Three lines to go, or two, or one. I could tell you exactly, but you know it yourself."
+			rematch daily, team KLEFKI (Prankster; Spikes, Thunder Wave, Flash Cannon, Reflect), BISHARP (Defiant; Night Slash, Iron Head, X-Scissor, Poison Jab), MAGNEZONE (Sturdy; Flash Cannon, Thunderbolt, Tri Attack, Signal Beam), METAGROSS (Clear Body; Hammer Arm, Meteor Mash, Bullet Punch, Zen Headbutt), DUGTRIO_ALOLA (Tangling Hair; Earthquake, Iron Head, Sucker Punch, Stone Edge)
+				ask "I have changed three screws since yesterday. Shall we see whether it helps?"
+				beaten "It was not the screws."
+		read @7,4 "Behind a polished plate the cogs turn. One can see oneself in it, in pieces, and every piece is moving on."
+
+	room Hub Rock Chamber   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_ROCK_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		trainer OLIVIA olivia#league @olivia, faces down
+			ARMALDO (Battle Armor; Crush Claw, X-Scissor, Rock Blast, Aqua Jet), CRADILY (Suction Cups; Rock Tomb, Energy Ball, Stealth Rock, Giga Drain), GIGALITH (Sturdy; Stone Edge, Bulldoze, Iron Head, Rock Blast), PROBOPASS (Sturdy; Earth Power, Power Gem, Thunder Wave, Sandstorm), LYCANROC_MIDNIGHT (No Guard; Crunch, Stone Edge, Counter, Rock Climb)
+			meet "WELCOME! Mind the pink one, it grows. It was as big as a thumb on Tuesday." "I was so NERVOUS! I closed the shop, I locked the door, I came up here, and then I had to go down again, because the LYCANROC was still in the shop!" "On AKALA I held back a little. A kahuna does that, dear. One wants people to come back." "HERE one doesn't have to come back. So today I'm not holding back ANYTHING."
+			beaten "Oh! OH! That was better than any stone I've ever dug up!"
+			won: "The door's shining! Look, all pink! That's my doing, I put a filter on it." ; "I'd love to give you a present. But I've given you a present each time, and now I've run out of island."
+			talk after alola champion: "CHAMPION! I've put your photograph in the window of the shop! Next to the diamonds! The diamonds look quite DULL!"
+			talk "Go on, go on! And tell me what it's like upstairs! I'm not allowed to look!"
+			rematch daily, team ARMALDO (Battle Armor; Crush Claw, X-Scissor, Stone Edge, Liquidation), CRADILY (Suction Cups; Stone Edge, Seed Bomb, Sludge Wave, Earth Power), GIGALITH (Sturdy; Stone Edge, Earthquake, Iron Head, Throat Chop), PROBOPASS (Sturdy; Earth Power, Power Gem, Dazzling Gleam, Flash Cannon), LYCANROC_MIDNIGHT (No Guard; Crunch, Stone Edge, Fire Punch, Rock Climb)
+				ask "You're back! Shall we shake the crystals a bit?"
+				beaten "One has fallen off! Take it as praise!"
+
+	room Hub Ghost Chamber   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_GHOST_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		trainer ACEROLA acerola#league @acerola, faces down
+			BANETTE (Insomnia; Shadow Claw, Feint Attack, Infestation, Screech), DRIFBLIM (Aftermath; Ominous Wind, Focus Energy, Amnesia, Baton Pass), DHELMISE (Steelworker; Slam, Shadow Ball, Energy Ball, Whirlpool), FROSLASS (Snow Cloak; Blizzard, Shadow Ball, Confuse Ray, Ice Shard), PALOSSAND (Water Compaction; Shadow Ball, Earth Power, Giga Drain, Iron Defense)
+			meet "Boo! ...You didn't jump. Nobody jumps with me. They only jump when they turn ROUND." "HALA was asked, you know? He said: I'm staying with my island. So somebody was missing. And UNCLE NANU said: ask the little one, she's not afraid of anything except vegetables." "I'm a PRINCESS, a CAPTAIN and one of the FOUR now. At the AETHER HOUSE they have painted me a badge. It has got a carrot on it. That was mean." "The chairs float by themselves. I only told them that they may."
+			beaten "Oooh! All my friends have fallen over! They thought that was FUNNY!"
+			won: "Your door's lit! And the candles as well! They only do that for people they like." ; "You've got one standing behind you, by the way. A nice one. It's always been there. Don't turn round, it's shy."
+			talk after alola champion: "CHAMPION! The little ones at the house play LEAGUE now! Everybody wants to be you! Nobody wants to be ACEROLA! I'm thinking about it!"
+			talk "Psst. Up there is somebody who's terribly excited. I've seen through the ceiling."
+			rematch daily, team BANETTE (Insomnia; Shadow Claw, Sucker Punch, Infestation, Shadow Sneak), DRIFBLIM (Aftermath; Shadow Ball, Thunderbolt, Psychic, Will-O-Wisp), DHELMISE (Steelworker; Phantom Force, Heavy Slam, Earthquake, Power Whip), FROSLASS (Snow Cloak; Blizzard, Shadow Ball, Thunderbolt, Ice Shard), PALOSSAND (Water Compaction; Shadow Ball, Earth Power, Sludge Bomb, Giga Drain)
+				ask "They want to play again! ALL of them! Do you as well?"
+				beaten "Once more tomorrow, they say! They haven't got anything else to do, you know!"
+		read @1,3 "A mirror. The candles are in it, and the chairs. You are not. ...Now you are. It was only slow."
+
+	room Hub Flying Chamber   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_FLYING_CHAMBER, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		trainer KAHILI kahili#league @kahili, faces down
+			BRAVIARY (Keen Eye; Crush Claw, Brave Bird, Air Slash, Scary Face), HAWLUCHA (Limber; Flying Press, Throat Chop, Dual Chop, Poison Jab), ORICORIO (Dancer; Revelation Dance, Teeter Dance, Air Slash, Feather Dance), MANDIBUZZ (Big Pecks; Bone Rush, Brave Bird, Punishment, Flatter), TOUCANNON (Keen Eye; Bullet Seed, Rock Blast, Beak Blast, Screech)
+			meet "A side wind, from the left. Eleven knots. You feel it on the ear." "I did the island walk as a girl. All four stamps in one summer. And then I looked round for something higher, and there was nothing. So I flew away." "I have played on every lawn in the world. Everywhere people asked: does ALOLA not have a LEAGUE? And I said: no. We have the sea." "Then came a letter from a man without a shirt. NOW there is something higher. I came by the next wind."
+			beaten "Straight past me. A clean shot. I hardly saw it leave."
+			won: "Your door is lit. The wind has dropped. That does not happen often up here." ; "My first ball on this platform went over the edge. If somebody in KONIKONI complains: that was not me."
+			talk after alola champion: "I always said that I would come home when ALOLA had a CHAMPION. Now I have to look for a flat."
+			talk "Do not look down. Or do. I always do."
+			rematch daily, team BRAVIARY (Keen Eye; Crush Claw, Brave Bird, Superpower, Scary Face), HAWLUCHA (Limber; Flying Press, Throat Chop, Dual Chop, Poison Jab), ORICORIO (Dancer; Revelation Dance, Teeter Dance, Air Slash, Feather Dance), MANDIBUZZ (Big Pecks; Snarl, Air Slash, Roost, Toxic), TOUCANNON (Keen Eye; Bullet Seed, Rock Blast, Beak Blast, Brick Break)
+				ask "Good wind today. Another round?"
+				beaten "One stroke over. I shall practise."
+
+		# ---- the throne: the professor's idea, and a boy with a kitchen chair
+
+	room Hub Throne Room   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_THRONE_ROOM, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		door @hall-of-fame-door -> room Hub Throne Room Hall of Fame   closed until alola champion "That door is for later. It says: PLEASE BE A CHAMPION FIRST."
+		person KUKUI kukui#throne @13,13, faces down, here if chair brought and not alola champion
+			"I wanted this fight so much that I dreamt of it, yeah. And now I'm standing beside it with a towel. It's even BETTER."
+		person KUKUI kukui#beside @15,13, faces left, here if alola champion and not Wednesday
+			"The last door of ALOLA! Every day somebody comes and wants that chair from you. Look at the list! It's LONG, yeah!"
+			"You don't have to sit on it. It's uncomfortable. I built it, I ought to know."
+		scene A kitchen chair   once, on enter, if four beaten and not chair brought and not alola champion
+			KUKUI appears at @champion
+			you walk to @11,15
+			KUKUI "{player}! WELCOME to the top of ALOLA, yeah!"
+			KUKUI "I was a boy when I went to KANTO. I stood before the four there, and I lost, and I flew home, and the whole way I had one thought: THIS IS WHAT WE NEED, TOO."
+			KUKUI "This hall is twenty years old. It just wasn't STANDING yet."
+			KUKUI "And nobody has ever sat on this chair. It belongs to whoever wins the last fight. So: somebody has to be the last. And who has waited for that longer than the man who..."
+			HAU appears at @11,20
+			you face down
+			HAU walks to @11,17
+			HAU "STOOOP! Wait! I'm COMING! It's so HEAVY!"
+			"HAU is carrying a chair. A kitchen chair. One leg is mended with string."
+			HAU "PROFESSOR! Let ME! Please! I've beaten the four! YESTERDAY! ACEROLA let me out by the back door, so that it would be a SURPRISE!"
+			KUKUI "And what is the CHAIR for?"
+			HAU "It's GRAMPS's. He sat on it when he was a kahuna for the first time, because the real one hadn't arrived yet. I thought: I can't sit on a throne nobody's WON. So I've brought my own along."
+			HAU "{player} came ashore on the very first day. We both got our POKéMON on the same evening. I've lost every single time. EVERY time! And every time I was so HAPPY! That isn't normal, is it?"
+			HAU "Today I don't want to be happy. Today I want to WIN. And I want that to be against YOU, and I want it to be HERE."
+			KUKUI "..."
+			KUKUI "I've had the shirt washed for this. I've even got one ON."
+			KUKUI "Well then! A professor who doesn't make room for a better idea isn't one, yeah! HAU! It's YOURS!"
+			black
+			KUKUI vanishes
+			HAU vanishes
+			set chair brought
+			light
+			"HAU puts his kitchen chair in front of the throne, sits down on it, jumps up again, and is ready."
+		mould last-fight(HIS, MOVES, EEVEES, SKILL, YOURS)
+			trainer HAU hau#last-YOURS @champion, faces down, here if YOURS chosen and chair brought and not alola champion
+				RAICHU_ALOLA (Surge Surfer; Thunderbolt, Quick Attack, Psychic, Focus Blast), EEVEES (SKILL, Quick Attack, Charm, Baby-Doll Eyes), TAUROS (Intimidate; Zen Headbutt, Iron Head, Earthquake, Double-Edge), NOIVERN (Frisk; Dragon Pulse, Air Slash, Dark Pulse, Super Fang), CRABOMINABLE (Hyper Cutter; Power-Up Punch, Ice Hammer, Stone Edge, Dizzy Punch), HIS (MOVES)
+				meet "I'm not going to say anything clever. I've thought of something clever, and now it's GONE." "READY? AS HARD AS WE CAN!"
+				beaten "...Oh. OH! That was the best one! That was the best one EVER!"
+				won: "I said that I don't want to be happy today. ...It hasn't worked." ; "Sit down! Go on! SIT DOWN! No? Then I'll take my chair home again. GRAMPS needs it for breakfast." ; "The professor's crying. He says it's the ICE." ; heal ; set alola champion ; black ; warp to Pokémon League Hub Throne Room Hall of Fame@7,9
+				talk "Phew."
+		use last-fight(PRIMARINA, "Torrent; Sparkling Aria, Moonblast, Hyper Voice", FLAREON, "Flash Fire; Flare Blitz", rowlet)
+		use last-fight(DECIDUEYE, "Overgrow; Spirit Shackle, Leaf Blade, Smack Down", VAPOREON, "Water Absorb; Hydro Pump", litten)
+		use last-fight(INCINEROAR, "Blaze; Darkest Lariat, Flare Blitz, Earthquake", LEAFEON, "Leaf Guard; Leaf Blade", popplio)
+
+		# ---- afterwards: for each day of the week somebody who wants the chair
+		mould for-the-title(NAME, TAG, SPOT, WHEN, TEAM, MEET, BEATEN, TALK, ASK, AGAIN)
+			trainer NAME TAG SPOT, faces down, here if alola champion and WHEN
+				TEAM
+				meet "MEET"
+				beaten "BEATEN"
+				talk "TALK"
+				rematch daily, team TEAM
+					ask "ASK"
+					beaten "AGAIN"
+		use for-the-title(GLADION, gladion#title, @9,13, Monday, "CROBAT (Infiltrator; Acrobatics, Cross Poison, X-Scissor, Steel Wing), ZOROARK (Illusion; Night Daze, Hyper Voice, Grass Knot, Foul Play), PORYGONZ (Adaptability; Tri Attack, Dark Pulse, Ice Beam, Thunderbolt), LUCARIO (Inner Focus; Aura Sphere, Flash Cannon, Extreme Speed, Psychic), SILVALLY (Rks System; Crunch, Crush Claw, X-Scissor, Multi-Attack)", "...I do not want the chair. It is white. Everything in our house was white. I want to see how far away you still are.", "Still that far. Good.", "LILLIE has asked whether I waved. I said yes. Do not contradict me.", "It is Monday. I have been standing here since six.", "Next Monday.")
+		use for-the-title(HAPU, hapu#title, @10,13, Tuesday, "GOLURK (Iron Fist; Dynamic Punch, Earthquake, Phantom Force, Stone Edge), GASTRODON (Storm Drain; Muddy Water, Mud Bomb, Sludge Wave, Ice Beam), KROOKODILE (Intimidate; Earthquake, Crunch, Dragon Claw, Aerial Ace), FLYGON (Levitate; Dragon Rush, Earthquake, Stone Edge, Steel Wing), MUDSDALE (Stamina; Heavy Slam, Earthquake, Payback, Rock Slide)", "MUDSDALE walked up seventy-seven steps for this. BACKWARDS, because he did not trust the flags. On PONI there is one kahuna and one chair, and both are me. I wish to see what a second one is like.", "Good. Then I shall go home before the radishes are thirsty.", "Your floor is too smooth. A decent throne stands in EARTH.", "MUDSDALE is standing properly today. That makes a difference. Shall we?", "It made no difference. He looked good, though.")
+		use for-the-title(KUKUI, kukui#title, @12,13, Wednesday, "LYCANROC (Keen Eye; Stone Edge, Accelerock, Crunch, Stealth Rock), NINETALES_ALOLA (Snow Cloak; Dazzling Gleam, Blizzard, Ice Shard, Safeguard), BRAVIARY (Keen Eye; Crush Claw, Brave Bird, Whirlwind, Tailwind), MAGNEZONE (Sturdy; Thunderbolt, Flash Cannon, Thunder Wave, Mirror Coat), SNORLAX (Thick Fat; Body Slam, Crunch, Heavy Slam, High Horsepower), INCINEROAR (Blaze; Flare Blitz, Darkest Lariat, Outrage, Cross Chop)", "I gave HAU my fight, yeah. I don't regret it for a second! ...I've regretted it since Thursday. So I've put myself on the list, quite properly. Under W. For: WANTS TO, AT LAST!", "WOOOO! Twenty years! And it was WORTH it, yeah!", "BURNET was watching! She says I should have worn the mask!", "It's WEDNESDAY! I've eaten porridge! COME ON!", "I felt every single move, yeah! That's what they're FOR!")
+		use for-the-title(PLUMERIA, plumeria#title, @10,12, Thursday, "GENGAR (Cursed Body; Shadow Ball, Dark Pulse, Sludge Bomb, Dazzling Gleam), MUK_ALOLA (Poison Touch; Venoshock, Brick Break, Toxic, Rock Slide), CROBAT (Inner Focus; Leech Life, Fly, Poison Fang, Protect), TOXAPEX (Limber; Liquidation, Baneful Bunker, Recover, Poison Jab), SALAZZLE (Corrosion; Sludge Bomb, Flamethrower, Dragon Pulse, Protect)", "Don't look at me like that. My boys put me on the list. All of them signed. Two with a cross, one with a drawing. They're sitting outside on the steps with a flag. So make an EFFORT, or they'll cry.", "Ugh. I'll tell them that it was close. You'll nod.", "They're singing. Can you hear that? I didn't teach them that.", "They've made a second flag. I've got no choice.", "It was CLOSE. Nod.")
+		use for-the-title(SOPHOCLES, sophocles#title, @11,12, Friday, "TOGEDEMARU (Iron Barbs; Electric Terrain, Zing Zap, Spiky Shield, Fell Stinger), MAGNEZONE (Sturdy; Flash Cannon, Discharge, Tri Attack, Reflect), ELECTIVIRE (Motor Drive; Thunder Punch, Giga Impact, Fire Punch, Quick Attack), VIKAVOLT (Levitate; Bug Buzz, Thunderbolt, Air Slash, Guillotine), GOLEM_ALOLA (Sturdy; Stone Edge, Steamroller, Thunder Punch, Heavy Slam)", "My COMPUTER says that I have a chance of ELEVEN per cent! That's three more than last week! I've oiled it! MOLAYNE's standing downstairs behind his plate and pretending that he isn't listening! HI, MOLAYNE!", "The other eighty-nine! It was the OTHER EIGHTY-NINE!", "I'm going to put more biscuits into the computer. I mean INTO MYSELF.", "TWELVE per cent! It's going UP!", "Thirteen next time! It's a TREND!")
+		use for-the-title(HAU, hau#title, @12,12, Saturday, "RAICHU_ALOLA (Surge Surfer; Thunderbolt, Quick Attack, Psychic, Focus Blast), TAUROS (Intimidate; Zen Headbutt, Iron Head, Earthquake, Double-Edge), NOIVERN (Frisk; Dragon Pulse, Air Slash, Dark Pulse, Super Fang), KOMALA (Comatose; Wood Hammer, Sucker Punch, Earthquake, Shadow Claw), CRABOMINABLE (Hyper Cutter; Close Combat, Ice Hammer, Stone Edge, Brutal Swing)", "It's SATURDAY! That's OUR day! I've crossed it out for everybody else! My oldest one is staying downstairs today. He's got a cold. So you may be a bit GLAD!", "AGAIN! You've done it AGAIN! How do you DO that?", "I've brought two MALASADAS. One for whoever wins. And one for whoever doesn't.", "SATURDAY! I've dreamt that I won! I also dreamt that I could fly! COME ON!", "Neither of them, then! MALASADA?")
+		use for-the-title(RYUKI, ryuki#title, @9,12, Sunday, "GARCHOMP (Rough Skin; Dragon Claw, Crunch, Earthquake, Poison Jab), DRAMPA (Berserk; Dragon Pulse, Hyper Voice, Blizzard, Thunder), TURTONATOR (Shell Armor; Overheat, Dragon Pulse, Fire Blast, Focus Blast), DRAGONITE (Inner Focus; Hurricane, Dragon Rush, Fire Punch, Thunder Punch), KOMMOO (Overcoat; Clanging Scales, Focus Blast, Flash Cannon, Flamethrower)", "I am RYUKI! In ALOLA there are no HALLS where one earns badges! So I shall found one! For DRAGONS! With GUITARS! But first I need a poster. And on the poster it says: BEAT THE CHAMPION. So kindly stand still!", "Then I shall write: STOOD VERY CLOSE TO THE CHAMPION!", "The guitar is still downstairs. The lady with the ghosts did not let it past. It was HAUNTED, she says.", "A new song, a new poster! FROM THE TOP!", "What a CHORD! What a FALL!")
+		read @11,4 "The throne of ALOLA. Under the seat somebody has written in crayon: THIS SIDE DOWN, YEAH."
+
+	room Hub Throne Room Hall of Fame   ground LAYOUT_ALOLA_POKEMON_LEAGUE_HUB_THRONE_ROOM_HALL_OF_FAME, music sinnoh_MUS_DPP_LEAGUE_INSIDE
+		scene The names of ALOLA   once, on enter, if alola champion
+			HAU appears at @5,9
+			KUKUI appears at @9,9
+			you walk to @7,6
+			KUKUI walks to @8,6
+			HAU walks to @6,6
+			KUKUI "This machine is brand-new. It has never heard a name. It doesn't even know what a name IS, yeah."
+			KUKUI "Put your POKé BALLS down here. One after the other."
+			HAU "Can it write my chair in, too?"
+			KUKUI "We'll ask it."
+			you face up
+			sound heal
+			wait 1
+			"One light after the other goes on above your team."
+			hall of fame
+			KUKUI "THE FIRST CHAMPION OF ALOLA. There. Now it stands somewhere where nobody can wipe it out."
+			KUKUI "I've been a professor, a wrestler and a husband. But I've never before been RIGHT for twenty years. What a feeling, yeah!"
+			HAU "And now DOWN! QUICK! GRAMPS has been standing over the fire since this morning! There's a FEAST! In IKI TOWN! They've hung up lamps, ALL of them, even the broken ones!"
+			black
+			HAU vanishes
+			KUKUI vanishes
+			warp to Iki Town@18,20
+		read @7,4
+			"The machine remembers. Beside your name there is a small drawing of a kitchen chair."
+	stairs Hub@throne-disc <-> Hub Throne Room@mat

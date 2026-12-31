@@ -1,0 +1,102 @@
+# An old road through an old town. The pillars have fallen, the lanterns still stand, and somebody has hung washing between two of them.
+place Ancient Poni Path   kind route, ground LAYOUT_ALOLA_ANCIENT_PONI_PATH
+	west -> Poni Wilds, offset -2
+	east -> Poni Breaker Coast, offset 16
+	north -> Vast Poni Canyon, offset 8
+	north-2 -> Poni Grove, offset 44
+	door @hapus-house-door -> room Hapu's House
+
+	sign @farm-sign "HAPU'S FARM." "CARROTS: YES. ADVICE: ONLY FROM GRANDMOTHER. HORSE: ALREADY TAKEN."
+	sign @street-sign "ANCIENT PONI PATH." "HERE THERE ONCE STOOD A TOWN. IT DID NOT LOOK WHERE IT WAS GOING, EITHER."
+	sign @pass-sign "NORTH: VAST PONI CANYON." "FOR THOSE WHO MUST. THE OTHERS HAVE A NICE VIEW FROM HERE."
+	shut @choke-league, back down, until alola champion "A fence, new and very neat. BEHIND THIS: PONI GROVE. ONLY FOR A CHAMPION OF ALOLA. HAPU. Below it, smaller: YES, EVEN THEN WIPE YOUR FEET."
+	shut @choke-lastgrunts, back down, until last grunts gone "The old gate to the canyon. It has no lock and no handle. A sign says: WITH TWO FLUTES. HAPU."
+	trainer RAYMOND collector#road @17,26, faces right, sees 2, until RAYMOND #road beaten
+		TURTONATOR, DRAMPA
+		meet "Stop! Do not tread there! There lies something from the year ONE! ...No, a bottle top. I collect those, too. And FIGHTS."
+		beaten "I shall put this one at the very bottom."
+		talk "Everything here is old. Even the dust. I have three jars of it." "By day I know what my eleven hundred POKéMON are all called. At night I have to count."
+	person MILTANK MILTANK#farm @miltank, faces down
+		heal "The MILTANK looks at your POKéMON as a grandmother looks at thin children. Then she sees to it."
+	person MUDSDALE MUDSDALE#farm @mudsdale, faces down, from hapu kahuna
+		cry MUDSDALE ; "It is standing in its field, being a wall. It is VERY good at it."
+	# ---- step 33: the last two
+	person SKULL GRUNT skull-m#last-one @24,9, faces down, here if flute found and not last grunts gone
+		"We're not budging, yo. We're the last. We've counted."
+	person SKULL SISTER skull-f#last-two @26,9, faces down, here if flute found and not last grunts gone
+		"There were a hundred and four of us. Now there's him and me. And I can't even STAND him."
+	scene The last two of TEAM SKULL   once, step on @24,10..@26,10, if flute found and not last grunts gone
+		SKULL GRUNT "Stop! Here stands TEAM SKULL! ALL of it!"
+		SKULL SISTER "He means the two of us."
+		SKULL GRUNT "The boss went into that hole, and he didn't come back! And you were THERE! So you're to blame, yo! Somebody has to be!"
+		battle SKULL GRUNT#last-one (FOMANTIS, HOUNDOUR, GOLBAT)
+			beaten "Yo... that didn't make it better."
+		SKULL SISTER "My turn. I don't blame you. I only want to have done something before it's over."
+		battle SKULL SISTER#last-two (EKANS, MAREANIE, RATICATE_ALOLA)
+			beaten "Good. NOW it's over."
+		heal
+		PLUMERIA appears at @25,12
+		PLUMERIA "That's enough, you two."
+		SKULL SISTER "Big sister!"
+		PLUMERIA "I've been looking for you everywhere. The others are at the MEGAMART. They're learning to stack shelves. NANU's making soup. It's terrible soup. Go and eat it."
+		SKULL GRUNT "And the boss?"
+		PLUMERIA "I'm seeing to that. Off you go."
+		black
+		SKULL GRUNT vanishes
+		SKULL SISTER vanishes
+		light
+		PLUMERIA walks to @25,11
+		you face down
+		PLUMERIA "So. Now you. I practised this on the boat, and now it's gone."
+		PLUMERIA "I had the YUNGOOS taken so that you'd come. I knew that LILLIE would go with FABA. I told myself: not my child. That was the worst thing I've ever said, and I said it only to myself."
+		PLUMERIA "I'm sorry. That's all. It isn't much."
+		PLUMERIA "And now I'm going to ask you for something, though I've no right. GUZMA went in after that woman. Because she said, just once, that he was GOOD. Nobody had ever said that to him. Not even I. I always thought he knew."
+		PLUMERIA "If you get up there, and if that sky opens again: bring the idiot back. Please."
+		PLUMERIA "Here. The POISONIUM Z. TAPU FINI knows how I got it, and nobody else does. And this. It was for the final fight between us two. We'll leave that one out."
+		give Black Sludge
+		give TM Sludge Bomb
+		black
+		PLUMERIA vanishes
+		HAPU appears at @25,9
+		light
+		you face up
+		HAPU "I heard all that. I was standing behind the gate. That was brave. Of her, I mean. You only stood there. But you stood there well."
+		HAPU "Show me the flutes. ...Yes. The one from the island, and the one from GLADION's drawer. My grandfather drew them for me in the sand. I thought he could not draw."
+		HAPU "Behind this gate is the VAST PONI CANYON, and at the end the altar. LILLIE has already gone in. She said good morning to me, and then she simply climbed over the gate. In that SKIRT."
+		HAPU "I am the kahuna, so I say it as the kahuna: PONI lets you through. ...Did that sound right?"
+		HAPU "And look in on my grandmother before you go up. There is somebody sitting in her kitchen who would like to come with you. He has got to go out. He lifts the STOVE."
+		set last grunts gone
+		black
+		HAPU vanishes
+		light
+	# ---- after the League: HAU and WICKE with TYPE: NULL
+	person HAU hau#null @hau, faces down, here if feast over and not null taken
+		"WICKE has something for you! It is big! It has a HELMET on! I am not allowed to say more! It is a POKéMON!"
+	person WICKE wicke#null @26,17, faces down, here if feast over and not null taken
+		ask "GLADION wrote from abroad. There were three of them, he says. One went with him. One has found its way by itself. And the third shall go to somebody who won't lock it up. Will you take TYPE: NULL?"
+			yes: give pokemon TYPE_NULL ; "It doesn't like the helmet. It'll take it off itself when it trusts you. Don't pull at it. PLEASE don't pull at it." ; HAU "It has looked at me! Right through the slit! I gave it half my malasada, and it gave me the PAPER back!" ; set null taken
+			no: "Of course. One should think about such a thing. That's exactly what we did not do, back then."
+	person HAU hau#after-null @hau, faces up, from null taken
+		"One day I am going to walk this road right to the end. Up to the BATTLE TREE. I have already packed. It is only food. But it is PACKED."
+	item TM Scald @52,26
+	item Dire Hit @26,33
+	item Shiny Stone @49,14
+	item Max Revive @10,32
+	hidden Max Potion @57,15
+	hidden PP Up @18,24
+	hidden Revival Herb @39,21
+	wild grass: PELIPPER 30, GRANBULL 20, INKAY 20, FURFROU 20, GASTRODON 10, SKOWL 6, STARGAZAUR 6, GUMSHOOS 5, RATICATE_ALOLA 5, EXEGGCUTE 4
+
+	room Hapu's House   ground LAYOUT_ALOLA_ANCIENT_PONI_PATH_HAPUS_HOUSE
+		person GRANDMOTHER old_woman#hapu @grandmother, faces down
+			before hapu kahuna: "HAPU? She is at the RUINS. She was there yesterday, too. She takes her hat off, stands there, puts her hat on again and comes home. She does not say anything, and then she eats three plates." 
+			before last grunts gone: "The stone FELL? ...Then I must cook something. Then I must sit down. In the other order." "She is always in the wrong hat for it. It is still HIS. It slips over her eyes. Good. Then nobody sees when she cries."
+			before machamp lent: "HAPU says that you are going up into the canyon. Then take MACHAMP with you. He pushed the big stones for my husband. Now he pushes my table. Every DAY. To a different place." "Go on, boy. With the four hands. And bring them all back." ; cry MACHAMP ; set machamp lent ; "MACHAMP puts down the table. If a heavy stone lies in your way from now on, he will push it."
+			before alola champion: "Are you eating enough? No. One can see that."
+			then: "CHAMPION of ALOLA! And you wiped your feet! HAPU, look, this one wipes his FEET!"
+		person MACHAMP MACHAMP#kitchen @machamp, faces right, until machamp lent
+			cry MACHAMP ; "It is holding a table, a chair, a pot and a kettle. It does not know where to."
+		person MEOWTH MEOWTH_ALOLA#bed @meowth, faces up
+			cry MEOWTH_ALOLA ; "It is sitting in front of something, and is looking past it with great care."
+		person MUDSDALE MUDSDALE#parlour @mudsdale, faces right, until hapu kahuna
+			cry MUDSDALE ; "A second one. It has the sitting room. The people have the rest."

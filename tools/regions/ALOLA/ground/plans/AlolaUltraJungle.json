@@ -1,0 +1,480 @@
+{
+ "name": "AlolaUltraJungle",
+ "about": "A jungle under a red sky: from the hole one climbs from one huge tree to the next, up two walls of rock and under the vines that tie two of them together, to the tallest crown beside the fire mountain, where BUZZWOLE leaps down",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraJungle"
+ ],
+ "plan": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "..............................................",
+  "TTTTTT............ddddddddddd.........TTTTTTTT",
+  "TTTTTT...........ddddddddddddddd......TTTTTTTT",
+  "TTTT............ddddddddddddddddd.........TTTT",
+  "TTTT............ddddddd.......SS..........TTTT",
+  "................dddddd........SS..............",
+  ".................ddddd.......dddd.............",
+  ".............................dddd.............",
+  ".............................ddddd............",
+  "TT...........................ddddd........TTTT",
+  "TT...........................ddddd........TTTT",
+  "TTTT..............TTTT.......ddddd........TTTT",
+  "TTTT..............TTTT.......ddddd........TTTT",
+  ".............................ddddd............",
+  ".................ddddddddddddddddd............",
+  "................ddddddddddddddddddd...........",
+  "...............dddddddddddddddddd.............",
+  "TTTT...........dddddd.......................TT",
+  "TTTT............SSS.....wwwwwwwww...........TT",
+  "TT..............SSS.....wwwwwwwww...........TT",
+  "TT.............ddddd.....wwwwwww............TT",
+  "TT.............dddddddd..........dddddd.....TT",
+  "TT.............dddddddddddddddddddddddd.....TT",
+  "TT.............dddddddddddddddddddd.........TT",
+  "TT................ddddd.....................TT",
+  "TTTT....................TTTTTTTTTT........TTTT",
+  "TTTT....................TTTTTTTTTT........TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [0, 0],
+    [45, 0],
+    [45, 12],
+    [40, 12],
+    [40, 10],
+    [21, 10],
+    [21, 12],
+    [17, 12],
+    [17, 15],
+    [6, 15],
+    [6, 12],
+    [0, 12]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [45, 0],
+    [45, 11],
+    [41, 11],
+    [41, 10],
+    [40, 10],
+    [40, 9],
+    [21, 9],
+    [21, 10],
+    [20, 10],
+    [20, 11],
+    [17, 11],
+    [17, 12],
+    [16, 12],
+    [16, 14],
+    [7, 14],
+    [7, 12],
+    [6, 12],
+    [6, 11],
+    [0, 11]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [45, 0],
+    [45, 20],
+    [33, 20],
+    [33, 22],
+    [20, 22],
+    [20, 24],
+    [15, 24],
+    [15, 22],
+    [13, 22],
+    [13, 20],
+    [0, 20]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [45, 0],
+    [45, 19],
+    [33, 19],
+    [33, 20],
+    [32, 20],
+    [32, 21],
+    [20, 21],
+    [20, 22],
+    [19, 22],
+    [19, 23],
+    [16, 23],
+    [16, 22],
+    [15, 22],
+    [15, 21],
+    [14, 21],
+    [14, 20],
+    [13, 20],
+    [13, 19],
+    [0, 19]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {
+   "what": "volcano",
+   "x": 28,
+   "y": 1
+  },
+  {
+   "what": "great trunk",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "two trunks tied by vines",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "what": "great trunk",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "what": "hole back",
+   "x": 38,
+   "y": 23
+  },
+  {
+   "what": "root",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "what": "root",
+   "x": 11,
+   "y": 28
+  },
+  {
+   "what": "root",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "what": "root",
+   "x": 36,
+   "y": 29
+  },
+  {
+   "what": "jungle plant",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "what": "fern",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "fern",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "what": "small rock",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "what": "fern",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "what": "jungle plant",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "what": "fern",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "what": "small rock",
+   "x": 36,
+   "y": 7
+  },
+  {
+   "what": "fern",
+   "x": 38,
+   "y": 8
+  },
+  {
+   "what": "jungle plant",
+   "x": 40,
+   "y": 8
+  },
+  {
+   "what": "fern",
+   "x": 41,
+   "y": 10
+  },
+  {
+   "what": "boulder",
+   "x": 41,
+   "y": 9
+  },
+  {
+   "what": "jungle plant",
+   "x": 22,
+   "y": 15
+  },
+  {
+   "what": "fern",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "what": "fern",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "what": "fern",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "what": "fern",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "what": "fern",
+   "x": 40,
+   "y": 13
+  },
+  {
+   "what": "jungle plant",
+   "x": 41,
+   "y": 14
+  },
+  {
+   "what": "small rock",
+   "x": 40,
+   "y": 16
+  },
+  {
+   "what": "fern",
+   "x": 41,
+   "y": 18
+  },
+  {
+   "what": "fern",
+   "x": 41,
+   "y": 13
+  },
+  {
+   "what": "boulder",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "what": "fern",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "what": "jungle plant",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "what": "fern",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "what": "fern",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "what": "fern",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "what": "jungle plant",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "what": "fern",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "what": "boulder",
+   "x": 2,
+   "y": 24
+  },
+  {
+   "what": "jungle plant",
+   "x": 2,
+   "y": 26
+  },
+  {
+   "what": "fern",
+   "x": 3,
+   "y": 27
+  },
+  {
+   "what": "fern",
+   "x": 3,
+   "y": 28
+  },
+  {
+   "what": "jungle plant",
+   "x": 12,
+   "y": 24
+  },
+  {
+   "what": "fern",
+   "x": 13,
+   "y": 25
+  },
+  {
+   "what": "small rock",
+   "x": 12,
+   "y": 26
+  },
+  {
+   "what": "fern",
+   "x": 14,
+   "y": 30
+  },
+  {
+   "what": "jungle plant",
+   "x": 15,
+   "y": 29
+  },
+  {
+   "what": "fern",
+   "x": 10,
+   "y": 30
+  },
+  {
+   "what": "fern",
+   "x": 9,
+   "y": 30
+  },
+  {
+   "what": "fern",
+   "x": 22,
+   "y": 24
+  },
+  {
+   "what": "jungle plant",
+   "x": 23,
+   "y": 24
+  },
+  {
+   "what": "fern",
+   "x": 22,
+   "y": 25
+  },
+  {
+   "what": "fern",
+   "x": 33,
+   "y": 24
+  },
+  {
+   "what": "jungle plant",
+   "x": 34,
+   "y": 23
+  },
+  {
+   "what": "fern",
+   "x": 33,
+   "y": 25
+  },
+  {
+   "what": "fern",
+   "x": 34,
+   "y": 25
+  },
+  {
+   "what": "small rock",
+   "x": 42,
+   "y": 23
+  },
+  {
+   "what": "fern",
+   "x": 43,
+   "y": 25
+  },
+  {
+   "what": "jungle plant",
+   "x": 42,
+   "y": 25
+  },
+  {
+   "what": "boulder",
+   "x": 43,
+   "y": 22
+  },
+  {
+   "what": "fern",
+   "x": 36,
+   "y": 22
+  },
+  {
+   "what": "fern",
+   "x": 42,
+   "y": 28
+  },
+  {
+   "what": "fern",
+   "x": 39,
+   "y": 30
+  },
+  {
+   "what": "jungle plant",
+   "x": 40,
+   "y": 29
+  }
+ ],
+ "items": [
+  {
+   "x": 2,
+   "y": 18,
+   "item": "PP_UP"
+  }
+ ],
+ "marks": {
+  "landing": [39, 27],
+  "hole-back": [39, 26],
+  "buzzwole": [18, 9]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  },
+  {
+   "what": "longest straight edge",
+   "why": "the horizon under the sky"
+  }
+ ]
+}

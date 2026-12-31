@@ -1,0 +1,48 @@
+{
+ "name": "GalarTowerOfDarkness",
+ "about": "TOWER OF DARKNESS, the ground floor",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarDojotowers", "Building"],
+ "plan": [
+  "RRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRR",
+  "eeeeeeeeeeeeeee",
+  "eeekkkkkkeeeeee",
+  "eekkkkkkkkeeeee",
+  "eekkkkkkkkeeeee",
+  "eekkkkkkkkeeeee",
+  "eekkkkkkkkeeeee",
+  "eeekkkkkkeeeeee",
+  "eeeeeeeeeeeeeee",
+  "eeeeeeeeeeeeeee"
+ ],
+ "stamps": [
+  {"what": "court mark, red", "x": 4, "y": 5},
+  {"what": "stairs up, red", "door": [12, 2], "name": "stairs-up"},
+  {"what": "tall candle, red floor", "x": 10, "y": 4},
+  {"what": "tall candle, red floor", "x": 10, "y": 6},
+  {"what": "tall candle, red floor", "x": 12, "y": 6},
+  {"what": "tall candle, red floor", "x": 13, "y": 5},
+  {"what": "tall candle, red floor", "x": 14, "y": 6},
+  {"what": "tall candle, red floor", "x": 0, "y": 9},
+  {"what": "tall candle, red floor", "x": 13, "y": 9},
+  {"what": "great lantern, red", "x": 0, "y": 0},
+  {"what": "bench of candles, red floor", "x": 2, "y": 2},
+  {"what": "bench of candles, burnt down, red floor", "x": 5, "y": 2},
+  {"what": "bench of candles, red floor", "x": 8, "y": 2},
+  {"what": "red mat", "door": [5, 11], "name": "mat"}
+ ],
+ "reasons": [
+  {"what": "stands here 6 times", "why": "the candles are what this tower is known by: a screen before the stair, or a ring round the court"}
+ ],
+ "marks": {
+  "student-zorua": [5, 4]
+ },
+ "areas": {
+  "kubfu-gap": [12, 3, 12, 3]
+ },
+ "warps": [
+  {"x": 6, "y": 11, "name": "mat", "from": "down"}
+ ]
+}

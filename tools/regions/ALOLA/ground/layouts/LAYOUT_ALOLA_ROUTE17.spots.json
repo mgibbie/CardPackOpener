@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ROUTE17","spots":{"nanu":[21,6],"door-grunt-1":[19,4],"door-grunt-2":[22,4],"kartana":[34,29],"rustle-1":[30,8],"police-meowth":[15,33],"route-sign":[18,40],"police-sign":[14,34]},"doors":{"police-box-door":{"at":[[12,34]],"from":"up"}},"areas":{"choke-podoor":[20,3,21,3]},"edges":{"south":{"from":20,"to":23},"north":{"from":20,"to":21}}}

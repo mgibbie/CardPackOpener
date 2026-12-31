@@ -1,0 +1,55 @@
+{
+ "name": "AlolaPaniolaTown_EastYard",
+ "about": "The far end of the town street, shut off by a fence: the same brown earth, a cart of hay, bales stacked in the corner and a wind pump, and a way in only from the road in the east",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "AlolaRanch"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTxxxxxxxxxxTTTT",
+  "TTx.........TTTT",
+  "TTx...eeeee;..TT",
+  "TTx..eeeeeee;;TT",
+  "TTx..eeeeeeeesss",
+  "TTx..eeeeeeeesss",
+  "TTx..eeeeeeeesss",
+  "TTx..eeeeeee....",
+  "TTx...eee;;;TTTT",
+  "TT..........TTTT",
+  "TTTT....TTTTTTTT",
+  "TTTT....TTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "hay bale", "x": 3, "y": 3},
+  {"what": "hay bale", "x": 4, "y": 3},
+  {"what": "hay bale", "x": 5, "y": 3},
+  {"what": "hay bale", "x": 5, "y": 4},
+  {"what": "hay bale", "x": 11, "y": 3},
+  {"what": "hay bale", "x": 3, "y": 10},
+  {"what": "hay bale", "x": 4, "y": 10},
+  {"what": "wind pump", "x": 3, "y": 5},
+  {"what": "hay cart on earth", "x": 7, "y": 5},
+  {"what": "hibiscus", "x": 10, "y": 3},
+  {"what": "fern", "x": 12, "y": 4},
+  {"what": "fern", "x": 4, "y": 12},
+  {"what": "water trough", "x": 7, "y": 3},
+  {"what": "plumeria", "x": 5, "y": 11}
+ ],
+ "exits": [
+  {"side": "right", "from": 6, "to": 8}
+ ],
+ "items": [
+  {"x": 4, "y": 4, "item": "TM88"}
+ ],
+ "hidden": [
+  {"x": 8, "y": 6, "item": "SUPER_REPEL"}
+ ],
+ "reasons": [
+  {"what": "hay bale", "why": "the yard is where the town keeps its hay"}
+ ]
+}

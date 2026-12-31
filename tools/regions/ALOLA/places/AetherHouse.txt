@@ -1,0 +1,196 @@
+# A white house with a slide in front of it, eleven children, one princess, and always a pot on the stove.
+place Aether House   kind town, ground LAYOUT_ALOLA_AETHER_HOUSE
+	south -> Route 15, offset -32
+	west -> Route 16, offset -18
+	door @hall-door -> room Hall
+
+	fly @15,16
+	sign @house-sign "AETHER HOUSE." "WHOEVER HAS NO HOUSE LIVES HERE."
+	sign @path-sign "NORTH-WEST: ROUTE 16. THE MEADOW." "SOUTH: ROUTE 15. PLEASE DRY YOUR FEET."
+	read @swing "The swing is still swinging. Somebody has just jumped off."
+	# ---- the path round the house
+	person LANKY GRUNT skull-m#path @2,4, faces right, until yungoos taken
+		"Road's shut! 'Cause we're SITTING on it!" "PLUMERIA wants a word with you first. She says, wait in the house. She's just doing her hair."
+	person TALL GRUNT skull-m#path-two @2,5, faces right, until yungoos taken
+		"I'm the second half of the roadblock."
+	shut @choke-plumeria2, back right, until yungoos taken by LANKY GRUNT "Shut! Into the house with you! She'll come to YOU!"
+	# ---- before the door
+	trainer HUNTER little_boy#elekid @hunter, faces right, sees 2, class Preschooler
+		ELEKID
+		meet "I'm HUNTER! I'm the STRONGEST in the house! There are eleven of us! TWELVE with ELEKID!"
+		beaten "ELEKID is only tired. He was up at SEVEN."
+		won: give Magnet "ELEKID sticks spoons to himself with it. ACEROLA says I'm to get rid of it. Here."
+		talk "Tomorrow I'll be the strongest again. And the day after I'll be bigger than ACEROLA. That's not hard."
+	person GLADION gladion#door @gladion, faces up, here if yungoos back and not brother told
+		"The YUNGOOS first. To the children. In the back room." "And then I have something to say to you. I am going ahead."
+	person LILLIE lillie#sea @lillie, faces right, here if yungoos taken and not yungoos back
+		"I am staying here, with the little ones. Somebody has to. ...I should like to be somebody who goes along." "Bring him back, {player}? He only has three teeth, and he is so frightened."
+	trainer NANU nanu#petal @nanu, faces up, here if sophocles petal and not giovanni lost
+		SABLEYE (Prankster; Power Gem, Dark Pulse, Shadow Ball, Fake Out), ABSOL (Super Luck; Night Slash, Psycho Cut, Sucker Punch, Aerial Ace), PERSIAN_ALOLA (Fur Coat; Power Gem, Fake Out, Dark Pulse, Play Rough; holding Black Glasses)
+		meet "The purple petal. Yes. ACEROLA pressed it into my hand. UNCLE, hold this for a moment. That was in spring." "I'd just give it to you. But she made me promise. Only after a proper fight. She's watching. Second window from the left."
+		beaten "So. Is she waving? She's waving."
+		won: set nanu petal ; "The PURPLE PETAL. It was in my wallet. It's the only thing in there." ; "That makes seven, with MINA's. Take them to her, over on PONI. And eat something. You look like me."
+		talk "I'm not here for the soup. I'm here BECAUSE of the soup. It's a difference."
+	person little_girl#flowers @10,21, faces up
+		before yungoos taken: "I'm planting MALASADAS. I've watered them already."
+		then: "Nothing has come up yet. ACEROLA says MALASADAS need a hundred years. I'll wait."
+	person woman_2#yard @13,16, faces down
+		"I came here for a week, to help with the washing. I have got eleven pairs of shoes on the line. One week is a strange measure."
+	person little_boy#hill @22,6, faces up
+		"From up here you can see if somebody is coming. Nobody is coming. But if somebody DOES, I'll see him FIRST."
+	person old_woman#bench @16,5, faces left
+		"I was a child in this house myself. It had a different roof then. The soup was the same. I believe it is the SAME soup."
+	person schoolboy#bugs @5,4, faces down
+		before yungoos taken: "Shh! The men with the caps haven't seen me! I'm a BUSH!"
+		then: "They ran past me. One of them said sorry. To a BUSH."
+	person fisher#cove @26,16, faces right
+		"The little ones bring me shells, and I must say: OOH. Forty times a day. It does not wear out."
+	person lass#south @16,26, faces down
+		"My brother swims across to ROUTE 15 to school. Every day he comes back wet, and says: I have forgotten my homework. In the SEA."
+	item Rare Candy @27,12
+	hidden Leaf Stone @7,14
+
+	room Hall   ground LAYOUT_ALOLA_AETHER_HOUSE_HALL
+		door @kitchen-door -> room Hall Kitchen
+		door @acerolas-room-door -> room Hall Acerola's Room
+		door @back-room-door -> room Hall Back Room   closed until yungoos back by NALANI "It is locked. They only open for YUNGOOS."
+		person ACEROLA acerola#home @acerola, faces down, until alola champion
+			before acerola trial: "Hallo! We're cooking!"
+			before yungoos taken: "Sit down, sit down! Where there are eleven there is room for one more!"
+			before yungoos back: "They took the YUNGOOS, {player}. He belongs to the two little ones. They found him in a drainpipe, with only one eye open." "The little ones have locked themselves in, in the back. They will only open for HIM. PO TOWN is in the north, behind the meadow. I would come along. But then nobody is here."
+			before brother told: "You HAVE him! Quick, quick, in the back! They have not eaten a bite!"
+			before nanu petal: "The house is so quiet when LILLIE is not reading aloud. The little ones ask every evening. I say: she is on a journey. It is even true."
+			then: "UNCLE NANU won't admit that he likes it here. He has his own CUP here! With a cat on it! He pretends he has not noticed!"
+		person ACEROLA acerola#champion @9,3, faces down, from alola champion
+			before toys tidied:
+				"CHAMPION! In our hall! And it looks like THIS here! There are bricks everywhere, and the little ones are asleep at last!"
+				ask "Will you help me to tidy up? QUIETLY?"
+					yes: black ; wait 1 ; light ; "Forty-one bricks, eleven crayons and somebody's tooth. You found one of the bricks with your foot. You did not make a sound." ; give PP Up "You're a real HERO! Heroes get what is at the bottom of the toy chest!" ; set toys tidied
+					no: "Then I shall just step over them. I am a princess. We float."
+			before giovanni lost: "By day I am up at the LEAGUE, and in the evening I am here. The CHARIZARD taxi knows the way in his sleep. He IS asleep, sometimes."
+			then: "Go into my room some time! Something with corners is sitting there. It came out of the computer and does not want to go back in. It would like YOU, I think."
+		person LILLIE lillie#hall @lillie, faces up, here if acerola trial and not yungoos taken
+			"{player}! I have learnt to make soup! It has burnt on. ACEROLA says that is the best part." "NEBBY is asleep in the bag. The little ones have painted a sign for him. DO NOT PRESS."
+		person YUNGOOS YUNGOOS#hall @yungoos, faces down, until yungoos taken
+			cry YUNGOOS ; "It bites your shoelace, looks at you, and waits for you to praise it."
+		person little_girl#hall @8,7, faces up
+			before yungoos taken: "I'm painting ACEROLA with a crown. She has got a crown. It's only invisible."
+			before yungoos back: "I'm painting YUNGOOS. So that nobody forgets what he looks like."
+			then: "I'm painting YOU! You've got four arms, so that you can carry more!"
+		person little_boy#hall @16,7, faces left
+			"Did you know that ACEROLA's great great great great great grandfather was a KING? He could fly! No. He could DANCE. One of the two."
+		person NALANI little_girl#door @19,3, faces left
+			before yungoos taken: "Sssh. The little ones are asleep in there. They sleep in SHIFTS."
+			before yungoos back: "They've locked it. From inside. They only want YUNGOOS. I've already said I'm him. They didn't believe it."
+			then: "It's open again. They've taught YUNGOOS to knock. He does it with his head."
+		read @7,2 "A drawing, painted with crayon, of a girl with a crown. Underneath it says ACEROLA. And under that, in another hand: IS LATE FOR DINNER."
+		# ---- step 21
+		scene PLUMERIA at the door   once, talk to ACEROLA#home, if acerola trial and not yungoos taken
+			ACEROLA "You found it! That is LILLIE, you know her, that is the YUNGOOS, he bites, and those are nine others, they bite less."
+			shake
+			LILLIE !
+			"Somebody knocks at the door. Knock, knock. Very politely, and with a boot."
+			you walk to @10,7
+			you face down
+			PLUMERIA appears at @10,10
+			PLUMERIA walks to @10,9
+			PLUMERIA "Nice in here. Smells of soup. I'll be quick, sweetheart."
+			PLUMERIA "You beat my boys on AKALA. You beat ME. And in MALIE you beat GUZMA, in front of everybody, among the flowers. He has not come out of his room since."
+			PLUMERIA "He's an IDIOT. But he's OUR idiot. So. For the family."
+			battle PLUMERIA#house (GOLBAT (Infiltrator; Wing Attack, Poison Fang, Acrobatics, Venoshock), SALAZZLE (Corrosion; Dragon Pulse, Flamethrower, Sludge Bomb, Poison Gas))
+				beaten "...Again. Fine. But I wasn't here for winning."
+			cry YUNGOOS
+			black
+			YUNGOOS vanishes
+			wait 1
+			light
+			LILLIE "The YUNGOOS! They climbed in at the window! They have got the YUNGOOS!"
+			ACEROLA walks to @10,5
+			ACEROLA "THAT is LOW! He is a BABY!"
+			PLUMERIA "I'm not proud of it. The boss wants to see you. In PO TOWN. Alone. He said I was to bring something you'd come after."
+			PLUMERIA "The kid gets it back. I promise you that. I don't promise much."
+			set yungoos taken
+			heal
+			black
+			PLUMERIA vanishes
+			LILLIE vanishes
+			ACEROLA goes home
+			light
+			ACEROLA "The boys on the path have run off, too. {player}... would you?"
+
+	room Hall Kitchen   ground LAYOUT_ALOLA_AETHER_HOUSE_HALL_KITCHEN
+		person cook#kitchen @6,3, faces up
+			once: "Nine small bowls and one big pot. The trick is: never let it get empty. Then it never has to be new." ; give Moomoo Milk 2 "Drink. You are too thin. EVERYBODY is too thin."
+			then: "Today there is soup. Tomorrow, too. On Sunday there is soup with a DUMPLING."
+		read @1,2 "The sink. Eleven toothbrushes stand in a row. The twelfth is purple and says PRINCESS on it."
+
+	room Hall Acerola's Room   ground LAYOUT_ALOLA_AETHER_HOUSE_HALL_ACEROLAS_ROOM
+		read @5,2 "A family tree, right across the wall. At the very top the names are painted in gold. At the very bottom, in crayon, somebody has added eleven more."
+		read @9,2 "A book lies open. THE LIGHT WAS EATEN, AND THE ISLANDS HELD UP THEIR LAMPS. In the margin: LILLIE LIKES THIS PAGE. SO DO I."
+		person PORYGON PORYGON#gift @porygon, faces left, here if giovanni lost and not porygon taken
+			before porygon taken:
+				cry PORYGON ; "It is pink and blue and has no soft places. It has sorted ACEROLA's books by COLOUR."
+				ask "It looks at you as if you were a very interesting number. Take it along?"
+					yes: give pokemon PORYGON ; set porygon taken
+					no: "It sorts the books by size instead."
+			then: cry PORYGON
+		item Upgrade @up-grade, from giovanni lost
+
+	room Hall Back Room   ground LAYOUT_ALOLA_AETHER_HOUSE_HALL_BACK_ROOM
+		person child-m#little @child-1, faces right
+			before yungoos back: "Zzz."
+			then: "He slept in MY bed! He's allowed to! He bit the pillow!"
+		person child-f#little @child-2, faces up
+			before yungoos back: "Zzz."
+			then: "I counted his teeth. FOUR! He has grown one! In PRISON!"
+		person YUNGOOS YUNGOOS#home @yungoos, faces down, from brother told
+			cry YUNGOOS ; "It is lying in its basket, and it is snoring, and somebody has put a paper crown on it."
+		# ---- steps 23 and 24
+		scene Bringing him home   once, step on @2,6, if yungoos back and not brother told
+			you walk to @4,5
+			you face left
+			cry YUNGOOS
+			"You set the YUNGOOS down. He runs round in a circle, skids, and bites both children in the sleeve."
+			"Nobody says anything. That is what it sounds like when somebody has got everything back."
+			ACEROLA appears at @2,4
+			ACEROLA faces you
+			ACEROLA "He is back. Oh, {player}. He is back. And I... I have to tell you something, and I do not know how."
+			GLADION appears at @2,6
+			GLADION walks to @3,5
+			GLADION "Where is LILLIE?"
+			ACEROLA "There were people here. In white. Very polite. They said she must come HOME. They wanted the bag, and what is in it."
+			ACEROLA "I wanted to fight. She stood in front of me. She said: if I go with you, will you leave the children in peace? And they said YES, and she went. She did not cry. She folded up her apron."
+			GLADION ...
+			GLADION "You were supposed to look after her. I SAID so to you. On ROUTE 13."
+			GLADION "And you ran after a YUNGOOS."
+			GLADION "...I would have run, too. That is why I am so angry. Come on. Hit me. Or I hit the wall."
+			battle GLADION#house (GOLBAT (Infiltrator; Acrobatics, Poison Fang, Venoshock, Steel Wing), ZOROARK (Illusion; Snarl, Hyper Voice, Grass Knot, Night Slash), TYPE_NULL (Battle Armor; Pursuit, Crush Claw, X-Scissor, Iron Head))
+				beaten "Enough. ENOUGH. That is what I wanted to know."
+			heal
+			GLADION "I shall say it only once. LILLIE is my SISTER. And the woman who had her fetched is our MOTHER."
+			GLADION "LUSAMINE. The PRESIDENT. What is in that bag opens the sky, and she wants what is on the other side. She does not care what it costs. It costs NEBBY."
+			ACEROLA "Your MOTHER? But then she could simply have RUNG."
+			GLADION "I have a boat. It lies at MALIE, at the very end of the pier. No lights, no name. I take you with me. But only if you can hold your own down there."
+			GLADION "Three stamps you need. You have two. The third one is standing behind me and thinks I have not heard him."
+			black
+			GLADION vanishes
+			NANU appears at @2,6
+			light
+			NANU walks to @3,5
+			NANU "Good ears, the boy. Evening."
+			NANU "I sit in a box in the rain and watch that nobody bothers anybody. And then they come here. In WHITE shoes. To MY niece's children."
+			ACEROLA "UNCLE NANU! You are ANGRY!"
+			NANU "I'm not. I always look like this. Kid. I'm the kahuna of this island. I never mention it. Come to MALIE at night. Then we'll get it over with."
+			set brother told
+			ask "NANU rattles a bunch of keys. The police car is dented and smells of cats. Ride to MALIE with him?"
+				yes: NANU "Belt on. The brown cat sits in front."
+				no:
+					NANU "Then walk. It's good for you, I hear."
+					black
+					NANU vanishes
+					ACEROLA vanishes
+					light
+					end
+			black
+			wait 1
+			warp to Malie City Pier@ferry

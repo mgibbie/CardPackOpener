@@ -1,0 +1,47 @@
+{
+ "name": "AlolaMalieCity_Library_2F",
+ "about": "one old book in a case of its own, alone on a red carpet with the shelves standing back from it",
+ "kind": "hall",
+ "sheet": ["hoenn", "AlolaEasternRooms", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWW",
+  "......................",
+  "....rrrrrrrrr.........",
+  "....rrrrrrrrr.........",
+  "....rrrrrrrrr.........",
+  "....rrrrrrrrr.........",
+  "....rrrrrrrrr.........",
+  "....rrrrrrrrr.........",
+  "....rrrrrrrrr.........",
+  "......................",
+  "......................",
+  "......................",
+  "......................"
+ ],
+ "stamps": [
+  {"what": "stairs down", "x": 18, "y": 0, "name": "mat"},
+  {"what": "shelf on the wall with its ladder", "x": 2, "y": 0},
+  {"what": "shelf on the wall with its ladder", "x": 11, "y": 0},
+  {"what": "paper lantern", "x": 7, "y": 0},
+  {"what": "scroll", "x": 8, "y": 0},
+  {"what": "paper lantern", "x": 9, "y": 0},
+  {"what": "scroll", "x": 0, "y": 0},
+  {"what": "scroll", "x": 16, "y": 0},
+  {"what": "paper lantern", "x": 21, "y": 0},
+  {"what": "old book under glass on mat", "x": 6, "y": 4},
+  {"what": "tall shelf with its ladder", "x": 0, "y": 4},
+  {"what": "tall shelf with its ladder", "x": 13, "y": 4},
+  {"what": "tall shelf with its ladder", "x": 18, "y": 8},
+  {"what": "table for reading", "x": 1, "y": 11},
+  {"what": "cushion", "x": 8, "y": 11},
+  {"what": "cushion", "x": 10, "y": 12},
+  {"what": "cushion", "x": 12, "y": 11},
+  {"what": "plant", "x": 17, "y": 12}
+ ],
+ "people": [
+  {"x": 2, "y": 13, "who": "SCHOOL_KID_M", "faces": "up"},
+  {"x": 10, "y": 12, "who": "OLD_WOMAN", "faces": "up"}
+ ],
+ "marks": {"acerola": [11, 7], "lillie": [5, 7], "before-the-book": [8, 8]}
+}

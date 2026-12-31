@@ -1,0 +1,482 @@
+{
+ "name": "GalarGlimwoodTangle",
+ "about": "GLIMWOOD TANGLE: a black fairy wood that only its mushrooms light. The lane from STOW-ON-SIDE is broken: it gives out in the dark, and the next light shows where it goes on. A red one stands at the first gap, a giant green one above the fork, a blue one on the climb N; the side ways stay dark until a hand touches the mushroom at their mouth. Hollow trunks as wide as houses stand between, and a giant pink one glows alone deep in the SW",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "GalarGlimwood"
+ ],
+ "plan": [
+  "TTTTTTKKVVVVVVVVVVVVcccVVVVVVVVVVVVVVTTTTTTTTKKTTTTTT.KKTTTTTTTT",
+  "TTTTTTKKVVVVVVVVVVVVcccVVVVVVVVVVVVVVTTTTTTTTKKTTTTTT.KKTTTTTTTT",
+  "TTKK.....ggggg..ggggdddggggg..ggg.................KKTTTTTTTTTTTT",
+  "TTKK......ggg.....ggdddg..........................KKTTTTTTTTTTTT",
+  "TTTT..........TTTT.gddd.....TTTTTT..................TTTTTTKKTTTT",
+  "TTTT..........TTTT..ddd.....TTTTTT..................TTTTTTKKTTTT",
+  "TTTT............KK..ddd.......TTTT...SS.............TTTTTTTTTTTT",
+  "TTTT............KK..ddddddd...TTTT..................TTTTTTTTTTTT",
+  "TTTTTT..........t...dddddddd..........................TTTTKKTTTT",
+  "TTTTTT...........................dddddddddddd.........TTTTKKTTTT",
+  "TTTTTT..............TTTTKKTT.....dddddddddddddddd.........TTKKKK",
+  "TTTTTT..............TTTTKKTT..................dddddddd....TTKKKK",
+  "TTKKTTTTTT........KKTTTTTTTTTTTT....t.....TTTT..ddddddd...TTTTTT",
+  "TTKKTTTTTT........KKTTTTTTTTTTTT..........TTTT......ddd...TTTTTT",
+  "TTTTTTTT........TTTTKKTTTTTT........TTTTTTTTTTKKTTTT.t........TT",
+  "TTTTTTTT........TTTTKKTTTTTT........TTTTTTTTTTKKTTTT..........TT",
+  "TT..........,,TTTTKKTTKKKK........TTTTTTKKKKTTKKTTKK..........TT",
+  "TT........,,,,TTTTKKTTKKKK........TTTTTTKKKKTTKKTTKK..........TT",
+  "TT........,,,,KKTTTTTTKKTT......TTTTTTKK..........KKTT........TT",
+  "TT.........,,,KKTTTTTTKKTT......TTTTTTKK..........KKTT........TT",
+  "TT............TTKKTTTTKKTTKKTTTTTTTTTTTT..........TT..dd..TTTTTT",
+  "TT............TTKKTTTTKKTTKKTTTTTTTTTTTT..........TT..dd..TTTTTT",
+  "TT............TTTTTTTTTTTTTTTTTTTTKKKK............TTTTdd......TT",
+  "TT...SS.......TTTTTTTTTTTTTTTTTTTTKKKK............TTTTdd......TT",
+  "TT............TTTTTTTT..........TT................TT..dd......TT",
+  "TT............TTTTTTTT.......,,.TT................TT..dd......TT",
+  "TTTT..........TTTTTT........,,,..................ddddddd......TT",
+  "TTTT.t........TTTTTT........,,....................dddddd......TT",
+  "TTTTKK........TTTTTT.......................t..TTTT...ddd......TT",
+  "TTTTKK..t.....TTTTTT......................tt..TTTT...dd.......TT",
+  "TTTTTTTT......TT..................TTTTTTTTKKTTTTTTKK.dd.......TT",
+  "TTTTTTTT......TT.t................TTTTTTTTKKTTTTTTKK.dd....t..TT",
+  "TTTTTTTT......KK........KKTTTT....TTTTTTTTTTTTTTTTTT.ddd..TTTTTT",
+  "TTTTTTTTvvvvvvKK..t.....KKTTTTt...TTTTTTTTTTTTTTTTTT..dd..TTTTTT",
+  "KKTTTTTT......TTTT......TTTTTT....TTTTKKTTTTKKTTTTTT..dd..TTTTTT",
+  "KKTTTTTT......TTTT......TTTTTT....TTTTKKTTTTKKTTTTTT..dd..TTTTTT",
+  "TTTT..........TTKK......TTTTTT......TTTTTTTTTT........dd....TTTT",
+  "TTTT..........TTKK......TTTTTT....t.TTTTTTTTTT........dd....TTTT",
+  "TTTT............TT......TTTTTT......TTTTTTTT..........dd....TTTT",
+  "TTTT............TT..,,,,TTTTTT......TTTTTTTTt.........dd....TTTT",
+  "TTTT................,,,,KKKKTT....KKTTKKTTTT..........dd..TTTTTT",
+  "TTTT...............,,,,,KKKKTT....KKTTKKTTTT..............TTTTTT",
+  "TTKK................,,TTTTTTTT....TTTTTT..................TTTTTT",
+  "TTKK.t................TTTTTTTT....TTTTTT..................TTTTTT",
+  "TTTT.tt.............TTTTTTKK........TTTT................KKTTTTTT",
+  "TTTT................TTTTTTKK........TTTT................KKTTTTTT",
+  "KKTTTT..............TTKKTTKK..........TT..........dd....TTKKTTTT",
+  "KKTTTT..............TTKKTTKK.,,,,.....TT..........dd....TTKKTTTT",
+  "TTTTKKTTTT..........TTKKKKTT,,,,,............t....ddd.TTKKTTTTTT",
+  "TTTTKKTTTT..........TTKKKKTT.,,,,,,...............ddd.TTKKTTTTTT",
+  "KKTTKKTTTTTTTTTTTTKKTTTTKKTTKK.,,,,.......TTTTTT..dd.tTTTTTTTTTT",
+  "KKTTKKTTTTTTTTTTTTKKTTTTKKTTKK..,,,.......TTTTTT..dd..TTTTTTTTTT",
+  "TTTTTTKKTTTTKKTTKKTT....TTTTTTTT.TTTTTTTTKK.......%%..mmm...KKTT",
+  "TTTTTTKKTTTTKKTTKKTT....TTTTTTTT.TTTTTTTTKK...mm..%%..mmm...KKTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTKKTTTTTTKK.mmmmm.heeh.mmmmm.TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTKKTTTTTTKK.mmmmm.heeh.mmmmm.TTTT"
+ ],
+ "shelves": [
+  [
+   [
+    35,
+    1
+   ],
+   [
+    35,
+    6
+   ],
+   [
+    44,
+    6
+   ],
+   [
+    44,
+    7
+   ],
+   [
+    51,
+    7
+   ],
+   [
+    51,
+    4
+   ],
+   [
+    50,
+    4
+   ],
+   [
+    50,
+    1
+   ]
+  ],
+  [
+   [
+    42,
+    54
+   ],
+   [
+    42,
+    55
+   ],
+   [
+    48,
+    55
+   ],
+   [
+    48,
+    52
+   ],
+   [
+    45,
+    52
+   ],
+   [
+    45,
+    53
+   ],
+   [
+    43,
+    53
+   ],
+   [
+    43,
+    54
+   ]
+  ],
+  [
+   [
+    53,
+    51
+   ],
+   [
+    53,
+    55
+   ],
+   [
+    59,
+    55
+   ],
+   [
+    59,
+    53
+   ],
+   [
+    57,
+    53
+   ],
+   [
+    57,
+    51
+   ]
+  ],
+  [
+   [
+    2,
+    16
+   ],
+   [
+    2,
+    22
+   ],
+   [
+    4,
+    22
+   ],
+   [
+    4,
+    23
+   ],
+   [
+    8,
+    23
+   ],
+   [
+    8,
+    20
+   ],
+   [
+    7,
+    20
+   ],
+   [
+    7,
+    18
+   ],
+   [
+    5,
+    18
+   ],
+   [
+    5,
+    16
+   ]
+  ]
+ ],
+ "stamps": [
+  {
+   "what": "lit red mushroom",
+   "x": 45,
+   "y": 39
+  },
+  {
+   "what": "lit green mushroom, giant",
+   "x": 41,
+   "y": 18
+  },
+  {
+   "what": "lit blue mushroom",
+   "x": 56,
+   "y": 14
+  },
+  {
+   "what": "lit pink mushroom, giant",
+   "x": 6,
+   "y": 36
+  },
+  {
+   "what": "lit blue mushroom",
+   "x": 18,
+   "y": 34
+  },
+  {
+   "what": "dark pink mushroom",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "what": "dark green mushroom",
+   "x": 36,
+   "y": 24
+  },
+  {
+   "what": "dark red mushrooms",
+   "x": 47,
+   "y": 48
+  },
+  {
+   "what": "dark pink mushrooms",
+   "x": 31,
+   "y": 40
+  },
+  {
+   "what": "dark blue mushrooms",
+   "x": 34,
+   "y": 13
+  },
+  {
+   "what": "dark pink mushrooms",
+   "x": 28,
+   "y": 18
+  },
+  {
+   "what": "dark green mushrooms",
+   "x": 30,
+   "y": 15
+  },
+  {
+   "what": "great trunk",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "great trunk",
+   "x": 23,
+   "y": 24
+  },
+  {
+   "what": "great trunk",
+   "x": 57,
+   "y": 24
+  },
+  {
+   "what": "great trunk",
+   "x": 14,
+   "y": 43
+  },
+  {
+   "what": "great trunk",
+   "x": 40,
+   "y": 43
+  },
+  {
+   "what": "trunk to walk under",
+   "x": 28,
+   "y": 44
+  },
+  {
+   "what": "lit green mushrooms",
+   "x": 57,
+   "y": 36
+  },
+  {
+   "what": "lit pink mushrooms",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "what": "lit pink mushrooms",
+   "x": 29,
+   "y": 8
+  },
+  {
+   "what": "lit blue mushrooms",
+   "x": 46,
+   "y": 2
+  },
+  {
+   "what": "lit green mushrooms",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "what": "lit red mushrooms",
+   "x": 53,
+   "y": 43
+  },
+  {
+   "what": "lit green mushrooms",
+   "x": 35,
+   "y": 48
+  },
+  {
+   "what": "roots",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "what": "roots",
+   "x": 29,
+   "y": 29
+  },
+  {
+   "what": "roots",
+   "x": 56,
+   "y": 30
+  },
+  {
+   "what": "roots",
+   "x": 8,
+   "y": 46
+  }
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 50,
+   "to": 51
+  },
+  {
+   "side": "up",
+   "from": 20,
+   "to": 22
+  }
+ ],
+ "trainers": [
+  {
+   "x": 32,
+   "y": 27,
+   "who": "CAMPER",
+   "faces": "right",
+   "sees": 4
+  },
+  {
+   "x": 39,
+   "y": 8,
+   "who": "MAN_1",
+   "faces": "down",
+   "sees": 3
+  },
+  {
+   "x": 39,
+   "y": 11,
+   "who": "WOMAN_2",
+   "faces": "up",
+   "sees": 3
+  },
+  {
+   "x": 43,
+   "y": 3,
+   "who": "OLD_WOMAN",
+   "faces": "left",
+   "sees": 4
+  }
+ ],
+ "items": [
+  {
+   "x": 48,
+   "y": 3,
+   "item": "HYPER_POTION"
+  },
+  {
+   "x": 49,
+   "y": 5,
+   "item": "HYPER_POTION"
+  },
+  {
+   "x": 31,
+   "y": 36,
+   "item": "BRIGHT_POWDER"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 61,
+   "y": 23,
+   "item": "FULL_HEAL"
+  },
+  {
+   "x": 58,
+   "y": 31,
+   "item": "FULL_HEAL"
+  }
+ ],
+ "marks": {
+  "item-big-root": [
+   60,
+   30
+  ],
+  "item-tm24": [
+   27,
+   16
+  ],
+  "item-luminous-moss": [
+   3,
+   18
+  ],
+  "item-tm56": [
+   5,
+   3
+  ],
+  "impidimp": [
+   52,
+   40
+  ],
+  "strong-morgrem": [
+   15,
+   38
+  ],
+  "glow-1-red": [
+   47,
+   48
+  ],
+  "glow-2-pink": [
+   31,
+   40
+  ],
+  "glow-3-green": [
+   36,
+   24
+  ],
+  "glow-4-blue": [
+   34,
+   13
+  ],
+  "glow-5-pink": [
+   15,
+   10
+  ]
+ },
+ "lowest": 9,
+ "like": "PetalburgWoods",
+ "fray": true,
+ "reasons": [
+  {
+   "what": "screens with nobody, door, sign or item",
+   "why": "the notes name four trainers, two POKéMON that stand and seven finds, and all are here; what one meets between them is a mushroom, lit or dark, on almost every screen"
+  },
+  {
+   "what": "walk with nothing new",
+   "why": "the round through the W, past the shelf and over the ledge to the pink giant, is nobody's way N: it is walked for its lights and its grass"
+  }
+ ]
+}

@@ -49,23 +49,27 @@ function syncHours(out) {
 	}
 	bringOn(out, ev => keepsHours(ev) && !inObjectView(+ev.x, +ev.y));
 }
-// objects left out when the map loaded whose reason to be hidden is gone
+// objects left out when the map loaded whose reason to be hidden is gone (the people, and the trainers among them)
 function bringOn(out, when) {
-	const skipped = npcs.flagSkipped || [];
-	for (let i = skipped.length - 1; i >= 0; i--) {
-		const ev = skipped[i];
-		if (spawning.has(ev) || objectHiddenByFlag(ev) || !when(ev)) continue;
-		skipped.splice(i, 1);
-		if ((npcs.list || []).some(n => n.ev === ev)) continue;
-		spawning.add(ev);
-		const gen = npcs._loadGen;
-		npcs.build(ev).then(n => {
-			spawning.delete(ev);
-			// a newer map load owns the list now, or something else spawned it meanwhile
-			if (!n || gen !== npcs._loadGen || npcs.list.some(o => o.ev === ev)) return;
-			npcs.list.push(n);
-		}).catch(() => spawning.delete(ev));
-		out.shown.push(ev);
+	for (const crowd of [npcs, trainers]) {
+		const skipped = crowd.flagSkipped || [];
+		for (let i = skipped.length - 1; i >= 0; i--) {
+			const ev = skipped[i];
+			if (spawning.has(ev) || objectHiddenByFlag(ev) || !when(ev)) continue;
+			skipped.splice(i, 1);
+			if ((crowd.list || []).some(n => n.ev === ev)) continue;
+			spawning.add(ev);
+			const gen = crowd._loadGen;
+			// (a trainer puts itself on the list and minds the newer load; a person is put on it here)
+			if (crowd === trainers) trainers.build(ev).then(() => { spawning.delete(ev); if (gen === trainers._loadGen) trainers.settleList(); }).catch(() => spawning.delete(ev));
+			else npcs.build(ev).then(n => {
+				spawning.delete(ev);
+				// a newer map load owns the list now, or something else spawned it meanwhile
+				if (!n || gen !== npcs._loadGen || npcs.list.some(o => o.ev === ev)) return;
+				npcs.list.push(n);
+			}).catch(() => spawning.delete(ev));
+			out.shown.push(ev);
+		}
 	}
 }
 
@@ -86,7 +90,7 @@ export function syncFlaggedObjects() {
 		out.hidden.push(ev);
 	}
 	// come back: an object this sync hid whose flag cleared again
-	for (const o of npcs.list || []) {
+	for (const o of [...(npcs.list || []), ...(trainers.list || [])]) {
 		if (!o.flagHidden || objectHiddenByFlag(o.ev) || !inObjectView(+o.ev.x, +o.ev.y)) continue;
 		o.hidden = false; o.flagHidden = false;
 		out.shown.push(o.ev);

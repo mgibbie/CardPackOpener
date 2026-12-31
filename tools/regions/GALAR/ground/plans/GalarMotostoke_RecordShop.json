@@ -1,0 +1,38 @@
+{
+ "name": "GalarMotostoke_RecordShop",
+ "about": "A dark little shop under a wall of records: bins to leaf through, and a boy at the listening post who means to hear them all",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarGoods",
+  "Building"
+ ],
+ "plan": [
+  "NNNNNNNNNNNN",
+  "NNNNNNNNNNNN",
+  "nnnnnnnnnnnn",
+  "nnnnnnnnnnnn",
+  "nnnnnnnnnnnn",
+  "nnnnnnnnnnnn",
+  "nnnnnnnnnnnn",
+  "nnnnnnnnnnnn",
+  "nnnnnnnnnnnn"
+ ],
+ "stamps": [
+  {"what": "poster with a guitar", "x": 0, "y": 0},
+  {"what": "wall of records", "x": 3, "y": 0, "name": "wall-of-records"},
+  {"what": "poster with a star", "x": 10, "y": 0},
+  {"what": "counter", "x": 0, "y": 3, "name": "counter"},
+  {"what": "listening post", "x": 10, "y": 3, "name": "listening-post"},
+  {"what": "bins of records", "x": 4, "y": 4},
+  {"what": "bins of records", "x": 0, "y": 6},
+  {"what": "bins of records", "x": 9, "y": 6},
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "ROCKER", "faces": "down"},
+  {"x": 10, "y": 5, "who": "BOY_1", "faces": "up"},
+  {"x": 7, "y": 4, "who": "LASS", "faces": "left"}
+ ],
+ "marks": {"seller": [1, 3], "before-the-counter": [1, 5], "boy-who-listens": [10, 5]}
+}

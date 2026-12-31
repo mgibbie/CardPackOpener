@@ -1,0 +1,64 @@
+{
+ "name": "AlolaHainaDesert_SouthHollow",
+ "about": "The south hollow of Haina Desert: a caravan stood still here and the sand has eaten it; the flat roof and a window still look out of a dune, a load under a blue cover lies where it was let go, and the bones of what drew it are bleaching in front",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaDesert"
+ ],
+ "map": {"weather": "WEATHER_SANDSTORM"},
+ "warps": [
+  {"x": 8, "y": 0, "name": "north", "from": "up"},
+  {"x": 9, "y": 0, "name": "north", "from": "up"},
+  {"x": 10, "y": 0, "name": "north", "from": "up"},
+  {"x": 11, "y": 0, "name": "north", "from": "up"}
+ ],
+ "plan": [
+  "AAAAAAAAssssAAAAAAAA",
+  "AAAAAAAAssssAAAAAAAA",
+  "AAAAAAAAssssAAAAAAAA",
+  "AADDDDAAssssAAADDDAA",
+  "AADDDDDDDssDDDDDDDAA",
+  "AADDDDDDDDDDDDDDDDAA",
+  "AADDDDDDDDDDDDDDDDAA",
+  "AAADDDDDDDDDDDDDDDDA",
+  "AAADDDDDDDDDDDDDDDDA",
+  "AAADDDDDDDDDDDDDDDDA",
+  "AAADDDDDDDDDDDDDDDAA",
+  "AAADDDDDDDDDDDDDDDAA",
+  "AAADDDDDDAAAAADDDDAA",
+  "AAADDDDDAAAAAADDDAAA",
+  "AAAAAAAAAAAAAAAAAAAA",
+  "AAAAAAAAAAAAAAAAAAAA"
+ ],
+ "stamps": [
+  {"what": "caravan in a dune", "x": 9, "y": 6},
+  {"what": "covered load in a dune", "x": 4, "y": 7},
+  {"what": "bones on dunes", "x": 8, "y": 10},
+  {"what": "boulder on sand", "x": 15, "y": 10},
+  {"what": "boulder on sand", "x": 4, "y": 12},
+  {"what": "boulder on sand", "x": 16, "y": 4},
+  {"what": "dry bush on dunes", "x": 6, "y": 12},
+  {"what": "dry bush on dunes", "x": 13, "y": 4},
+  {"what": "dry bush on dunes", "x": 16, "y": 12},
+  {"what": "cactus on dunes", "x": 3, "y": 4},
+  {"what": "leaning pillar on dunes", "x": 16, "y": 6},
+  {"what": "rubble 2", "x": 8, "y": 1},
+  {"what": "rubble 2", "x": 10, "y": 1},
+  {"what": "rubble 1", "x": 11, "y": 1},
+  {"what": "rubble 1", "x": 8, "y": 2},
+  {"what": "rubble 2", "x": 9, "y": 2},
+  {"what": "rubble 2", "x": 11, "y": 2},
+  {"what": "rubble 1", "x": 9, "y": 3},
+  {"what": "rubble 2", "x": 10, "y": 3}
+ ],
+ "items": [
+  {"x": 13, "y": 10, "item": "TM85"}
+ ],
+ "marks": {
+  "caravan": [11, 9]
+ },
+ "areas": {
+  "rubble": [8, 1, 11, 3]
+ }
+}

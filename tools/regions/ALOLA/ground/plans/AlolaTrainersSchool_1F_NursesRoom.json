@@ -1,0 +1,37 @@
+{
+ "name": "AlolaTrainersSchool_1F_NursesRoom",
+ "about": "the nurse's room: two white beds with a curtain, and a skeleton that wears a hat",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaSchool",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBB",
+  "BBBBBBBBBBB",
+  "___________",
+  "___________",
+  "___________",
+  "___________",
+  "___________",
+  "___________"
+ ],
+ "stamps": [
+  { "what": "mat", "x": 5, "y": 7, "name": "mat" },
+  { "what": "white bed with a curtain", "x": 0, "y": 1 },
+  { "what": "white bed with a curtain", "x": 3, "y": 1 },
+  { "what": "medicine chest", "x": 7, "y": 0 },
+  { "what": "skeleton with a hat", "x": 9, "y": 0 },
+  { "what": "desk of a teacher on hall", "x": 7, "y": 4 },
+  { "what": "plant at the left wall on hall", "x": 0, "y": 6 },
+  { "what": "plant on hall", "x": 10, "y": 6 }
+ ],
+ "people": [
+  { "x": 8, "y": 3, "who": "NURSE", "faces": "down" }
+ ],
+ "marks": {
+  "beds": [ 5, 5 ],
+  "diary": [ 3, 5 ]
+ }
+}

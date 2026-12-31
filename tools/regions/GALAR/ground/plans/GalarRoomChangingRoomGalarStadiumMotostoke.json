@@ -1,0 +1,105 @@
+{
+ "name": "GalarRoomChangingRoomGalarStadiumMotostoke",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumMotostoke",
+  "Building"
+ ],
+ "about": "MOTOSTOKE STADIUM, the changing room: lockers on both walls, one left open, shirts with numbers beside the way out to the field, a mirror over the bench",
+ "plan": [
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "..............",
+  "......ccc.....",
+  "......ccc.....",
+  ".....ccccc....",
+  ".....ccccc....",
+  "......ccc.....",
+  ".............."
+ ],
+ "stamps": [
+  {
+   "what": "lockers",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "mirror",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "shirt 1",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "what": "door to the pitch",
+   "x": 6,
+   "y": 0,
+   "name": "field-door"
+  },
+  {
+   "what": "shirt 3",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "open locker",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "plant",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "what": "low bench",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "low bench",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "low bench",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {
+   "x": 11,
+   "y": 4,
+   "who": "LASS",
+   "faces": "up"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "who": "YOUNGSTER",
+   "faces": "up"
+  }
+ ]
+}

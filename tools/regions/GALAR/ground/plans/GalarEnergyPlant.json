@@ -1,0 +1,202 @@
+{
+ "name": "GalarEnergyPlant",
+ "about": "ENERGY PLANT: the lift lets you out in a low side chamber, and a strip of grating with the red light under it leads into the great round hall; glass tubes stand round the dark dais like candles round a bowl, the empty cradle in its middle still alight; behind it a second red strip ends between two rails at the lift to the summit, where ROSE stands",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarPlant",
+  "Building"
+ ],
+ "plan": [
+  "xxxxxxxxxxxxxxxWWWWWWWWWWWWxxxxxxx",
+  "xxxxxxxxxxxxxWWWWWWWWWWWWWWWWxxxxx",
+  "xxxxxxxxxxxxWWWWWWWWWWWWWWWWWWxxxx",
+  "xxxxxxxxxxxxWWW....|..|....WWWxxxx",
+  "xxxxxxxxxxxWW......|gg|......WWxxx",
+  "xxxxxxxxxxxW........gg........Wxxx",
+  "xxxxxxxxxxWW........gg........WWxx",
+  "xxxxxxxxxxW.........gg.........Wxx",
+  "xxxxxxxxxxW.........gg.........Wxx",
+  "xxxxxxxxxW........DDDDDD........Wx",
+  "xxxxxxxxxW......DDDDDDDDDD......Wx",
+  "xxxxxxxxxW.....DDDDDDDDDDDD.....Wx",
+  "xxxxxxxxx...=..DDDDDDDDDDDD..=...x",
+  "xxxxxxxxx...==DDDDDDDDDDDDDD==...x",
+  "xxxxxxxxx.=...DDDDDDDDDDDDDD...=.x",
+  "xxxxxxxxx.=...DDDDDDDDDDDDDD...=.x",
+  "xxxxxxxxx.====DDDDDDDDDDDDDD====.x",
+  "xxxxxxxxx......DDDDDDDDDDDD......x",
+  "xxxxxxxxxx.....DDDDDDDDDDDD.....xx",
+  "xWWWWWWWWx......DDDDDDDDDD......xx",
+  "xWWWWWWWWx........DDDDDD........xx",
+  "xWWWWWWWWxx.........gg.........xxx",
+  "x..gg....xx.........gg.........xxx",
+  "x..gg...............gg........xxxx",
+  "x..ggggggggggggggggggg........xxxx",
+  "x..ggggggggggggggggggg.......xxxxx",
+  "x........xxxxx..............xxxxxx",
+  "x........xxxxxxx..........xxxxxxxx",
+  "xxx.....xxxxxxxxxx......xxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "stamps": [
+  {
+   "what": "lift",
+   "x": 3,
+   "y": 19,
+   "name": "lift"
+  },
+  {
+   "what": "dials",
+   "x": 1,
+   "y": 20
+  },
+  {
+   "what": "tube on the wall",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "what": "lift to the summit",
+   "x": 19,
+   "y": 0,
+   "name": "summit-lift"
+  },
+  {
+   "what": "tube on the wall",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "tube on the wall",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "what": "dials",
+   "x": 22,
+   "y": 1
+  },
+  {
+   "what": "red lamp",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "what": "red lamp",
+   "x": 6,
+   "y": 20
+  },
+  {
+   "what": "red lamp",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "what": "cradle, alight",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "what": "great tube",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "great tube",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "what": "great tube",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "what": "great tube",
+   "x": 30,
+   "y": 9
+  },
+  {
+   "what": "great tube",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "what": "great tube",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "what": "console",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "what": "console",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "what": "dynamo",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "what": "dynamo",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "what": "console",
+   "x": 24,
+   "y": 26
+  },
+  {
+   "what": "console",
+   "x": 6,
+   "y": 26
+  }
+ ],
+ "marks": {
+  "dais": [
+   20,
+   18
+  ],
+  "rose": [
+   20,
+   5
+  ],
+  "sordward": [
+   20,
+   5
+  ],
+  "shielbert": [
+   21,
+   5
+  ],
+  "hop": [
+   19,
+   19
+  ],
+  "oleana": [
+   25,
+   16
+  ]
+ },
+ "areas": {
+  "choke-rose": [
+   20,
+   4,
+   21,
+   4
+  ],
+  "again-giant7": [
+   20,
+   4,
+   21,
+   4
+  ]
+ },
+ "exits": []
+}

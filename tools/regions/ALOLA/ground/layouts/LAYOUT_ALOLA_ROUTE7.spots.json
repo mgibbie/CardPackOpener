@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ROUTE7","spots":{"guide":[18,13],"route-sign":[12,33],"volcano-sign":[5,13]},"doors":{"tunnel-door":{"at":[[18,8]],"from":"up"}},"areas":{"choke-kiawe":[17,10,19,10]},"edges":{"south":{"from":6,"to":9},"west":{"from":14,"to":16}}}

@@ -260,7 +260,7 @@ export class NPCs {
 		// statues (44 of them!), the SS Tidal / Seagallop / Mr Briney's boat, the
 		// submarine + Kecleon-bridge shadows, cable car, moving boxes, dolls, etc.
 		// Draw nothing rather than a wrong villager.
-		if (!/_GFX_UNOVA_/.test(look || '') && /POKEDEX|TRUCK|GFX_VAR_|GFX_FOSSIL|STATUE|SUBMARINE|SS_TIDAL|SS_ANNE|SEAGALLOP|MR_BRINEY|_BOAT|CABLE_CAR|SHADOW|MOVING_BOX|BIRCHS_BAG|CLIPBOARD|CONSOLE|TOWN_MAP|OLD_AMBER|_DOLL/.test(look || '')) return null;
+		if (!/_GFX_UNOVA_/.test(look || '') && /POKEDEX|TRUCK|GFX_VAR_|GFX_FOSSIL|STATUE|SUBMARINE|SS_TIDAL|SS_ANNE|SEAGALLOP|MR_BRINEY|_BOAT|CABLE_CAR|(?<!MAR)SHADOW|MOVING_BOX|BIRCHS_BAG|CLIPBOARD|CONSOLE|TOWN_MAP|OLD_AMBER|_DOLL/.test(look || '')) return null;
 		// Pokémon object_events (Kecleon, roamers, dept-store pets, legendaries) were
 		// ALSO drawn as a man — render the actual overworld mon sprite instead
 		const species = this.speciesOf(look);

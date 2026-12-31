@@ -1,0 +1,229 @@
+{
+ "name": "AlolaRoute5_North",
+ "about": "Route 5, the north half: the road comes down a cleft between two wooded hills of rock ledges one above another, dens dug into their faces before bare rock; steps climb the eastern ledges to the jungle's gate, a gap in the wood at the very top",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaMeadowAkala"
+ ],
+ "warps": [
+  {"x": 41, "y": 2, "name": "jungle-gate", "from": "up"},
+  {"x": 42, "y": 2, "name": "jungle-gate", "from": "up"}
+ ],
+ "lowest": 3,
+ "fray": true,
+ "like": "Route114",
+ "plan": [
+  "TTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTTnssnTT",
+  "TTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTTnssnTT",
+  "TTTTTTTTTTTTTT..ssss....TTTTTTTTTTTTTTTTnssn..",
+  "TTTTTTTTTTTTTT..ssss....TTTTTTTTTTTTTTTT.ss...",
+  "TTTTTTTT..TTTTffsssss.TTTTTTTT..TTTTTT...ss.TT",
+  "TTTTTTTT..TTTTf..ssss.TTTTTTTT..TTTTTT..sss.TT",
+  ".iiiii....TTTT...ssss...TTTT............sss.TT",
+  "iiiiii....TTTT...sssss..TTTT...........ssss.TT",
+  "iiiii.............ssss.........mmmmmm.ssss....",
+  "..................ssss...iii.mmmmmmmm.sss.....",
+  "..................ssss...iiimmmmmmmmm.SSS.....",
+  ".....mmmm........sssss...iiiimmmmmmm..SSS.....",
+  ".....mmmm........ssss....iiiimm.......sssmmmmm",
+  "....mmmmm.......sssss................sssmmmmmm",
+  ".mmmmmmm........sssss.,,,,,,........sssss.mmmm",
+  ".mmmm...........sssss.,,,,,,,....sssssss.,,,,,",
+  "......SSS.......sssss..,,,TTTT...sssss..,,,,,.",
+  "......SSS.......ssssss..,,TTTT...SSS..........",
+  "......sss.......sssssss..........SSS..........",
+  "......ssss......sssssssss........sss..........",
+  "......ssssssssssssssssssssss....sssss..wwwww..",
+  ".......ssssssssssssssssssssssssssssss.wwwwwww.",
+  "TT..,,,,,ssssssssssssssssssssssssssss.wwwwwwww",
+  "TT..,,,,,,.sssssss.....ssssssssssss....wwwwwww",
+  "TT....,,,,,,......TTTT.,,.ssssss....ff..wwww..",
+  "TT......,,,,,,,...TTTT.,,,,,,,,,,,.fff........",
+  "TT....TT.,,,,,,.TTTTTT,,,,,,,,,,,,..TTTTTTTTTT",
+  "TT....TT........TTTTTT..,,,,,,,,....TTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [
+   [0, 3],
+   [0, 20],
+   [5, 20],
+   [5, 17],
+   [10, 17],
+   [10, 13],
+   [14, 13],
+   [14, 8],
+   [11, 8],
+   [11, 3]
+  ],
+  {
+   "points": [
+    [0, 3],
+    [0, 19],
+    [4, 19],
+    [4, 16],
+    [9, 16],
+    [9, 12],
+    [13, 12],
+    [13, 9],
+    [10, 9],
+    [10, 3]
+   ],
+   "narrow": true
+  },
+  [
+   [0, 3],
+   [0, 13],
+   [4, 13],
+   [4, 10],
+   [8, 10],
+   [8, 6],
+   [7, 6],
+   [7, 3]
+  ],
+  {
+   "points": [
+    [0, 3],
+    [0, 12],
+    [3, 12],
+    [3, 9],
+    [7, 9],
+    [7, 7],
+    [6, 7],
+    [6, 3]
+   ],
+   "narrow": true
+  },
+  [
+   [25, 3],
+   [25, 8],
+   [23, 8],
+   [23, 14],
+   [30, 14],
+   [30, 18],
+   [45, 18],
+   [45, 0],
+   [38, 0],
+   [38, 3]
+  ],
+  {
+   "points": [
+    [26, 3],
+    [26, 9],
+    [24, 9],
+    [24, 13],
+    [31, 13],
+    [31, 17],
+    [45, 17],
+    [45, 0],
+    [38, 0],
+    [38, 3]
+   ],
+   "narrow": true
+  },
+  [
+   [31, 3],
+   [31, 7],
+   [37, 7],
+   [37, 11],
+   [45, 11],
+   [45, 0],
+   [38, 0],
+   [38, 3]
+  ],
+  {
+   "points": [
+    [32, 3],
+    [32, 6],
+    [38, 6],
+    [38, 10],
+    [45, 10],
+    [45, 0],
+    [39, 0],
+    [39, 3]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "cave mouth", "x": 33, "y": 6},
+  {"what": "cave mouth", "x": 35, "y": 6},
+  {"what": "cave mouth", "x": 43, "y": 10},
+  {"what": "cave mouth", "x": 2, "y": 12},
+  {"what": "cave mouth", "x": 6, "y": 9},
+  {"what": "fern", "x": 14, "y": 3},
+  {"what": "hibiscus", "x": 15, "y": 6},
+  {"what": "banana plant", "x": 21, "y": 3},
+  {"what": "hibiscus", "x": 22, "y": 7},
+  {"what": "fern", "x": 15, "y": 11},
+  {"what": "boulder", "x": 21, "y": 12},
+  {"what": "plumeria", "x": 12, "y": 14},
+  {"what": "fern", "x": 15, "y": 14},
+  {"what": "boulder", "x": 24, "y": 15},
+  {"what": "hibiscus", "x": 12, "y": 18},
+  {"what": "fern", "x": 24, "y": 18},
+  {"what": "small rock", "x": 36, "y": 8},
+  {"what": "hibiscus", "x": 30, "y": 8},
+  {"what": "boulder", "x": 37, "y": 14},
+  {"what": "hibiscus", "x": 32, "y": 14},
+  {"what": "fern", "x": 31, "y": 16},
+  {"what": "banana plant", "x": 37, "y": 15},
+  {"what": "small rock", "x": 43, "y": 8},
+  {"what": "boulder", "x": 39, "y": 8},
+  {"what": "hibiscus", "x": 43, "y": 3},
+  {"what": "banana plant", "x": 40, "y": 3},
+  {"what": "hibiscus", "x": 39, "y": 4},
+  {"what": "boulder", "x": 12, "y": 9},
+  {"what": "boulder", "x": 15, "y": 9},
+  {"what": "small rock", "x": 14, "y": 16},
+  {"what": "fern", "x": 8, "y": 14},
+  {"what": "small rock", "x": 1, "y": 17},
+  {"what": "boulder", "x": 3, "y": 16},
+  {"what": "fern", "x": 0, "y": 15},
+  {"what": "fern", "x": 31, "y": 19},
+  {"what": "hibiscus", "x": 38, "y": 19},
+  {"what": "fern", "x": 37, "y": 23},
+  {"what": "palm", "x": 2, "y": 23},
+  {"what": "hibiscus", "x": 3, "y": 21},
+  {"what": "boulder", "x": 12, "y": 24},
+  {"what": "plumeria", "x": 22, "y": 24},
+  {"what": "boulder", "x": 44, "y": 19},
+  {"what": "banana plant", "x": 34, "y": 25}
+ ],
+ "exits": [
+  {"side": "up", "from": 16, "to": 19}
+ ],
+ "items": [
+  {"x": 32, "y": 15, "item": "HYPER_POTION"},
+  {"x": 11, "y": 10, "item": "FULL_HEAL_OR_ETHER"},
+  {"x": 9, "y": 5, "item": "TM59"}
+ ],
+ "hidden": [
+  {"x": 42, "y": 8, "item": "PP_UP"},
+  {"x": 29, "y": 11, "item": "NUGGET"}
+ ],
+ "trainers": [
+  {"x": 33, "y": 14, "who": "GIRL_3", "faces": "right", "sees": 3},
+  {"x": 7, "y": 13, "who": "HIKER", "faces": "down", "sees": 3},
+  {"x": 21, "y": 23, "who": "YOUNGSTER", "faces": "right", "sees": 3}
+ ],
+ "signs": [
+  {"x": 23, "y": 17, "board": "wooden board", "name": "route-sign"},
+  {"x": 39, "y": 6, "board": "wooden board", "name": "jungle-sign"}
+ ],
+ "reasons": [
+  {"what": "the level changes", "x": 2, "y": 13, "near": 1, "why": "a den: nobody goes in, it only looks out of the face"},
+  {"what": "the level changes", "x": 6, "y": 10, "near": 1, "why": "a den: nobody goes in, it only looks out of the face"},
+  {"what": "the level changes", "x": 33, "y": 7, "near": 1, "why": "a den: nobody goes in, it only looks out of the face"},
+  {"what": "the level changes", "x": 35, "y": 7, "near": 1, "why": "a den: nobody goes in, it only looks out of the face"},
+  {"what": "the level changes", "x": 43, "y": 11, "near": 1, "why": "a den: nobody goes in, it only looks out of the face"}
+ ],
+ "marks": {
+  "dens": [34, 9],
+  "dens-west": [6, 12],
+  "rustling-patch": [28, 25],
+  "rock-by-the-gate": [42, 8]
+ }
+}

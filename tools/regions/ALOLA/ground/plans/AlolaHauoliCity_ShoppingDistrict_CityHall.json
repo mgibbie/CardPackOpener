@@ -1,0 +1,195 @@
+{
+ "name": "AlolaHauoliCity_ShoppingDistrict_CityHall",
+ "about": "a DELIBIRD behind the wedding desk, rows of seats left and right of the aisle",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosOffice",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 8,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "reception desk",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "window",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "window",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "clock",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "noticeboard",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "filing cabinets",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "shelf of binders",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "desk with a computer",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "what": "office chair",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "what": "water cooler",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "what": "sofa",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "row of seats",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "row of seats",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "what": "row of seats",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "row of seats",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "what": "plant at the left wall",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "what": "plant",
+   "x": 16,
+   "y": 10
+  }
+ ],
+ "people": [
+  {
+   "x": 9,
+   "y": 3,
+   "who": "SINNOH_RECEPTIONIST",
+   "faces": "down"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "who": "BEAUTY",
+   "faces": "up"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "who": "WOMAN_2",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "delibird": [
+   8,
+   3
+  ],
+  "wedding-desk": [
+   8,
+   5
+  ],
+  "sofa-revive": [
+   3,
+   6
+  ],
+  "couple": [
+   9,
+   5
+  ],
+  "father": [
+   8,
+   7
+  ]
+ },
+ "reasons": [
+  {
+   "what": "row of seats",
+   "why": "two rows left and two right make the aisle of a wedding"
+  }
+ ],
+ "things": {
+  "row of seats": {
+   "ids": [
+    [
+     868,
+     869,
+     869,
+     870
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  }
+ }
+}

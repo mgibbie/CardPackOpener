@@ -1,0 +1,30 @@
+{
+ "name": "AlolaMalieCity_CommunityCenter_BackRoom",
+ "about": "a stall with a curtain, and a tall shelf pushed before it so that nobody sees it from the stairs",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaEasternRooms", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "rrrr.......",
+  "rrrr.......",
+  "rrrr.......",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "stairs up", "x": 8, "y": 0, "name": "mat"},
+  {"what": "stall behind a curtain", "x": 0, "y": 0},
+  {"what": "paper lantern", "x": 7, "y": 0},
+  {"what": "tall shelf with its ladder", "x": 4, "y": 3},
+  {"what": "cushion", "x": 9, "y": 5},
+  {"what": "plant", "x": 10, "y": 6},
+  {"what": "plant at the left wall", "x": 0, "y": 6},
+  {"what": "scroll", "x": 6, "y": 0}
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "MAN_4", "faces": "down"}
+ ],
+ "marks": {"stall": [2, 3], "skull-grunt": [3, 3]}
+}

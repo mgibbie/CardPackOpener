@@ -1,0 +1,89 @@
+{
+ "name": "AlolaRoomMalasada",
+ "about": "a glass counter of round sugared cakes and tables for two",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaShop",
+  "Building"
+ ],
+ "plan": [
+  "CCCCCCCCCCCC",
+  "CCCCCCCCCCCC",
+  "____________",
+  "____________",
+  "____________",
+  "____________",
+  "____________",
+  "____________",
+  "____________"
+ ],
+ "stamps": [
+  {
+   "what": "mat on sugar",
+   "x": 6,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "malasada board",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "fryer",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "sea window on sugar",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "glass counter",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "till",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "table for two",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "table for two",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "flowers on sugar",
+   "x": 11,
+   "y": 3
+  }
+ ],
+ "people": [
+  {
+   "x": 7,
+   "y": 4,
+   "who": "MART_EMPLOYEE",
+   "faces": "down"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "who": "COOK",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "counter": [
+   7,
+   6
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_SHADY_HOUSE_2F","spots":{"password-door":[5,7]},"doors":{"balcony-door":{"at":[[5,9],[6,9]],"from":"down"},"stairs":{"at":[[26,3]],"from":"up"},"monitor-room-door":{"at":[[20,3]],"from":"up"},"bedroom-door":{"at":[[15,4]],"from":"up"},"south-west-room-door":{"at":[[3,3]],"from":"up"}},"areas":{},"edges":{}}

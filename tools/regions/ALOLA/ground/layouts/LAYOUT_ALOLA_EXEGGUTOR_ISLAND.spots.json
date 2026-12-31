@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_EXEGGUTOR_ISLAND","spots":{"flute-stand":[13,8],"rowing-boat":[38,45],"fly-landing":[35,38],"exeggutor":[27,37],"pinsir":[26,30],"second-pinsir":[38,25],"lillie":[34,39],"view":[32,24],"flute-board":[13,7]},"doors":{"rain-cave-door":{"at":[[10,36]],"from":"up"}},"areas":{"choke-mina":[14,4,15,4]},"edges":{"north":{"from":14,"to":15}}}

@@ -1,0 +1,1286 @@
+{
+ "name": "GalarRoute7",
+ "about": "ROUTE 7: an old viaduct with battlements marches over the whole map, a stream and the road to ROUTE 8 go through its arches; the road from HAMMERLOCKE crosses the stream on a walled bridge, winds along the foot of the arches and squeezes past a mountain to the E; S of it, below a rock ridge, lies a hollow with a small bridge and a pond",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "GalarViaduct"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTT###.TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT###.TTTTTTTTTTTTTTTTTTTTTT",
+  "..................###.......................",
+  "...................dd.......................",
+  "...................dd.......................",
+  "...................dd.......................",
+  "...................dd.......................",
+  "...................dd.......................",
+  "...................dd.......................",
+  "..pppp......,,.....dd..............,,.......",
+  "..pppp.....,,,.....dd.............,,,,......",
+  "..pppp......,,.....dd..............,,,......",
+  "..pppp.............dd..............,........",
+  "...................dd.......................",
+  "#########ddTT.TTf..ddd..f.TTTT...ddddddddddd",
+  "#########ddTT.TTf..ddd..f.TTTT.ddddddddddddd",
+  "#########dddd......ddd.......ddddddddddddddd",
+  "..........dddddddddddddd...dddddd.........CC",
+  "..pppp.....dddddddddddd...dddd.............C",
+  "..ppppp......dddddddddddddd.................",
+  "TTpppppff..ddd,,,,dddddddddd...........,,,,C",
+  "TT.pppppp.ddd...,,,.....ddd...............CC",
+  "TT..ppppppddd............................CCC",
+  "TT...pppppddd.....................,,......CC",
+  "TT....pppppppppp....ff....................CC",
+  "TT.....ppppppppp...........................C",
+  "TTTT...ppppppppp.........................CCC",
+  "TTTT......ddd.pp.................,,,......CC",
+  "TT..,,,,..ddd.ppppppp.,,,,,,.......,,......C",
+  "TT.,,,,,...ddd.pppppp,,,,,,,...............C",
+  "TTTT,,,,,..ddd.ppppppppp,,,,,..........ff.CC",
+  "TTTT.,,,....ddd..ppppppp,,,................C",
+  "TTTTTT.......df.......,,..TT..TTTTTT........",
+  "TTTTTT....................TT.fTTTTTT........",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "things": {
+  "viaduct from the W edge": {
+   "ids": [
+    [
+     753,
+     753,
+     754,
+     754,
+     754,
+     754,
+     753
+    ],
+    [
+     756,
+     756,
+     757,
+     757,
+     757,
+     757,
+     756
+    ],
+    [
+     759,
+     759,
+     760,
+     760,
+     760,
+     760,
+     759
+    ],
+    [
+     762,
+     762,
+     763,
+     763,
+     763,
+     763,
+     762
+    ],
+    [
+     716,
+     717,
+     718,
+     719,
+     720,
+     721,
+     717
+    ],
+    [
+     722,
+     723,
+     724,
+     725,
+     726,
+     727,
+     728
+    ],
+    [
+     729,
+     730,
+     731,
+     null,
+     null,
+     732,
+     733
+    ],
+    [
+     734,
+     735,
+     null,
+     null,
+     null,
+     null,
+     736
+    ],
+    [
+     738,
+     739,
+     null,
+     null,
+     null,
+     null,
+     740
+    ],
+    [
+     741,
+     742,
+     null,
+     null,
+     null,
+     null,
+     743
+    ],
+    [
+     745,
+     746,
+     null,
+     null,
+     null,
+     null,
+     747
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "viaduct to the E edge": {
+   "ids": [
+    [
+     753,
+     753,
+     753,
+     754,
+     754
+    ],
+    [
+     756,
+     756,
+     756,
+     757,
+     757
+    ],
+    [
+     759,
+     759,
+     759,
+     760,
+     760
+    ],
+    [
+     762,
+     762,
+     762,
+     763,
+     763
+    ],
+    [
+     716,
+     716,
+     717,
+     718,
+     719
+    ],
+    [
+     722,
+     722,
+     723,
+     724,
+     725
+    ],
+    [
+     722,
+     729,
+     730,
+     731,
+     null
+    ],
+    [
+     734,
+     734,
+     735,
+     null,
+     null
+    ],
+    [
+     737,
+     738,
+     739,
+     null,
+     null
+    ],
+    [
+     722,
+     741,
+     742,
+     null,
+     null
+    ],
+    [
+     744,
+     745,
+     746,
+     null,
+     null
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "bank left of the water in the arch": {
+   "ids": [
+    [
+     632
+    ],
+    [
+     635
+    ],
+    [
+     635
+    ],
+    [
+     638
+    ]
+   ],
+   "solid": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ]
+  },
+  "bank right of the water in the arch": {
+   "ids": [
+    [
+     634
+    ],
+    [
+     637
+    ],
+    [
+     637
+    ],
+    [
+     640
+    ]
+   ],
+   "solid": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ]
+  }
+ },
+ "stamps": [
+  {
+   "what": "viaduct from the W edge",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "bank left of the water in the arch",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "what": "bank right of the water in the arch",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "what": "viaduct over the lawn",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "what": "viaduct over a road",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "what": "viaduct over the lawn",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "what": "viaduct over the lawn",
+   "x": 31,
+   "y": 2
+  },
+  {
+   "what": "viaduct to the E edge",
+   "x": 39,
+   "y": 2
+  },
+  {
+   "what": "battlements on lawn",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "what": "battlements on lawn",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "what": "battlements on lawn",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "what": "battlements on lawn",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "what": "battlements on lawn",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "what": "battlements on lawn",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "what": "battlements on lawn",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "what": "battlements on lawn",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "what": "stone bridge",
+   "x": 9,
+   "y": 24
+  },
+  {
+   "what": "berry tree",
+   "x": 22,
+   "y": 13
+  },
+  {
+   "what": "berry tree",
+   "x": 9,
+   "y": 30
+  },
+  {
+   "what": "signpost",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "what": "small rock",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "what": "boulder",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "round bush",
+   "x": 31,
+   "y": 14
+  },
+  {
+   "what": "round bush",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "what": "boulder",
+   "x": 25,
+   "y": 21
+  },
+  {
+   "what": "boulder",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "what": "small rock",
+   "x": 28,
+   "y": 9
+  },
+  {
+   "what": "round bush",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "what": "boulder",
+   "x": 8,
+   "y": 28
+  },
+  {
+   "what": "round bush",
+   "x": 32,
+   "y": 16
+  },
+  {
+   "what": "boulder",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "what": "round bush",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "what": "small rock",
+   "x": 42,
+   "y": 8
+  },
+  {
+   "what": "small rock",
+   "x": 42,
+   "y": 10
+  },
+  {
+   "what": "round bush",
+   "x": 42,
+   "y": 12
+  },
+  {
+   "what": "round bush",
+   "x": 43,
+   "y": 12
+  },
+  {
+   "what": "round bush",
+   "x": 38,
+   "y": 13
+  },
+  {
+   "what": "boulder",
+   "x": 39,
+   "y": 13
+  },
+  {
+   "what": "round bush",
+   "x": 43,
+   "y": 13
+  },
+  {
+   "what": "boulder",
+   "x": 26,
+   "y": 25
+  },
+  {
+   "what": "round bush",
+   "x": 28,
+   "y": 25
+  },
+  {
+   "what": "round bush",
+   "x": 19,
+   "y": 32
+  },
+  {
+   "what": "boulder",
+   "x": 38,
+   "y": 25
+  },
+  {
+   "what": "boulder",
+   "x": 41,
+   "y": 30
+  },
+  {
+   "what": "round bush",
+   "x": 35,
+   "y": 24
+  }
+ ],
+ "marks": {
+  "hop": [
+   7,
+   15
+  ],
+  "berry-tree-n": [
+   22,
+   16
+  ],
+  "berry-tree-s": [
+   11,
+   32
+  ]
+ },
+ "areas": {
+  "choke-piers-yell": [
+   38,
+   14,
+   38,
+   16
+  ]
+ },
+ "people": [
+  {
+   "x": 24,
+   "y": 32,
+   "who": "FISHERMAN",
+   "faces": "up"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 17,
+   "y": 18,
+   "who": "BEAUTY",
+   "faces": "left",
+   "sees": 3
+  },
+  {
+   "x": 29,
+   "y": 19,
+   "who": "SINNOH_WORKER",
+   "faces": "up",
+   "sees": 3
+  }
+ ],
+ "hidden": [
+  {
+   "x": 17,
+   "y": 22,
+   "item": "ETHER"
+  },
+  {
+   "x": 13,
+   "y": 15,
+   "item": "BALM_MUSHROOM"
+  }
+ ],
+ "signs": [
+  {
+   "x": 17,
+   "y": 15,
+   "name": "route-sign"
+  }
+ ],
+ "exits": [
+  {
+   "side": "left",
+   "from": 14,
+   "to": 16
+  },
+  {
+   "side": "right",
+   "from": 14,
+   "to": 16
+  },
+  {
+   "side": "up",
+   "from": 18,
+   "to": 20
+  }
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     18,
+     22
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     18,
+     22
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     32,
+     17
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     29,
+     20
+    ],
+    [
+     29,
+     22
+    ],
+    [
+     43,
+     22
+    ],
+    [
+     43,
+     17
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     16,
+     23
+    ],
+    [
+     16,
+     26
+    ],
+    [
+     43,
+     26
+    ],
+    [
+     43,
+     23
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     16,
+     27
+    ],
+    [
+     19,
+     27
+    ],
+    [
+     19,
+     27
+    ],
+    [
+     16,
+     27
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     23,
+     27
+    ],
+    [
+     43,
+     27
+    ],
+    [
+     43,
+     27
+    ],
+    [
+     23,
+     27
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     29,
+     28
+    ],
+    [
+     29,
+     29
+    ],
+    [
+     43,
+     29
+    ],
+    [
+     43,
+     28
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     32,
+     30
+    ],
+    [
+     43,
+     30
+    ],
+    [
+     43,
+     30
+    ],
+    [
+     32,
+     30
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     36,
+     31
+    ],
+    [
+     36,
+     32
+    ],
+    [
+     43,
+     32
+    ],
+    [
+     43,
+     31
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     18,
+     22
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     18,
+     22
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     32,
+     17
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     29,
+     20
+    ],
+    [
+     29,
+     22
+    ],
+    [
+     43,
+     22
+    ],
+    [
+     43,
+     17
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     16,
+     23
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     43,
+     25
+    ],
+    [
+     43,
+     23
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     16,
+     26
+    ],
+    [
+     19,
+     26
+    ],
+    [
+     19,
+     26
+    ],
+    [
+     16,
+     26
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     23,
+     26
+    ],
+    [
+     43,
+     26
+    ],
+    [
+     43,
+     26
+    ],
+    [
+     23,
+     26
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     29,
+     27
+    ],
+    [
+     29,
+     28
+    ],
+    [
+     43,
+     28
+    ],
+    [
+     43,
+     27
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     32,
+     29
+    ],
+    [
+     43,
+     29
+    ],
+    [
+     43,
+     29
+    ],
+    [
+     32,
+     29
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     36,
+     30
+    ],
+    [
+     36,
+     31
+    ],
+    [
+     43,
+     31
+    ],
+    [
+     43,
+     30
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     33,
+     18
+    ],
+    [
+     33,
+     21
+    ],
+    [
+     31,
+     21
+    ],
+    [
+     31,
+     25
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     33,
+     26
+    ],
+    [
+     36,
+     26
+    ],
+    [
+     36,
+     28
+    ],
+    [
+     43,
+     28
+    ],
+    [
+     43,
+     18
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     33,
+     18
+    ],
+    [
+     33,
+     21
+    ],
+    [
+     31,
+     21
+    ],
+    [
+     31,
+     24
+    ],
+    [
+     33,
+     24
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     36,
+     25
+    ],
+    [
+     36,
+     27
+    ],
+    [
+     43,
+     27
+    ],
+    [
+     43,
+     18
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     36,
+     19
+    ],
+    [
+     36,
+     23
+    ],
+    [
+     39,
+     23
+    ],
+    [
+     39,
+     25
+    ],
+    [
+     43,
+     25
+    ],
+    [
+     43,
+     19
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     36,
+     19
+    ],
+    [
+     36,
+     22
+    ],
+    [
+     39,
+     22
+    ],
+    [
+     39,
+     24
+    ],
+    [
+     43,
+     24
+    ],
+    [
+     43,
+     19
+    ]
+   ],
+   "narrow": true
+  }
+ ],
+ "like": "Route116",
+ "fray": true
+}

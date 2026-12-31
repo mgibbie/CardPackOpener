@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_ENERGY_PLANT","spots":{"dais":[20,18],"rose":[20,5],"sordward":[20,5],"shielbert":[21,5],"hop":[19,19],"oleana":[25,16]},"doors":{"lift":{"at":[[4,21]],"from":"up"},"summit-lift":{"at":[[20,2]],"from":"up"}},"areas":{"choke-rose":[20,4,21,4],"again-giant7":[20,4,21,4]},"edges":{}}

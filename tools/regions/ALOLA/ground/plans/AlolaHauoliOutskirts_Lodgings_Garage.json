@@ -1,0 +1,36 @@
+{
+ "name": "AlolaHauoliOutskirts_Lodgings_Garage",
+ "about": "the garage: a surfboard on the beams, half a car somebody means to finish, tools and nets",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRoomsSea",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 4, "y": 7, "name": "mat" },
+  { "what": "tools and bench", "x": 0, "y": 0 },
+  { "what": "nets and floats", "x": 3, "y": 0 },
+  { "what": "window", "x": 8, "y": 0 },
+  { "what": "tools and bench", "x": 9, "y": 0 },
+  { "what": "half a car", "x": 5, "y": 2 },
+  { "what": "surfboard on the beams", "x": 0, "y": 5 },
+  { "what": "bucket", "x": 8, "y": 4 },
+  { "what": "stool", "x": 10, "y": 3 },
+  { "what": "bucket", "x": 2, "y": 3 },
+  { "what": "straw bale", "x": 9, "y": 6 }
+ ],
+ "people": [
+  { "x": 7, "y": 5, "who": "MAN_3", "faces": "up" }
+ ]
+}

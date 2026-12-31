@@ -1,0 +1,101 @@
+{
+ "name": "GalarRoomChangingRoomGalarStadiumCirchester",
+ "about": "CIRCHESTER STADIUM, the changing room: a small snow crystal of pale blue carpet, its long arms between the benches where wet things dry; three shirts hung up to warm on the left, lockers on the right with one left open",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumCirchester",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "......ccc.....",
+  ".....ccccc....",
+  "..ccccccccccc.",
+  "..ccccccccccc.",
+  ".....ccccc....",
+  "......ccc.....",
+  ".............."
+ ],
+ "stamps": [
+  {
+   "what": "shirt 1",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "shirt 2",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "shirt 3",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "what": "door to the pitch",
+   "x": 6,
+   "y": 0,
+   "name": "field-door"
+  },
+  {
+   "what": "lockers",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "open locker",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "low bench",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "low bench",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "low bench",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {
+   "x": 10,
+   "y": 4,
+   "who": "BOY_2",
+   "faces": "up"
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "who": "GIRL_2",
+   "faces": "down"
+  }
+ ],
+ "exits": []
+}

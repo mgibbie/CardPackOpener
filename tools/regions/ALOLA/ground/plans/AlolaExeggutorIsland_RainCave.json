@@ -1,0 +1,34 @@
+{
+ "name": "AlolaExeggutorIsland_RainCave",
+ "about": "a shallow cave: the rain falls through its roof in one curtain and runs out of the door in puddles; in the one dry corner two mats of leaves lie side by side",
+ "kind": "cave",
+ "sheet": ["hoenn", "AlolaCaveRain"],
+ "marks": {"seat": [10, 4], "lillies-seat": [11, 5]},
+ "plan": [
+  "CCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCC",
+  "CCuuuuu..jjjCC",
+  "C.uuuuuu.jjjjC",
+  "C..uuuuuu.jjjC",
+  "C..uuuuuu..j.C",
+  "CC..uuuuu....C",
+  "CC...uuuu...CC",
+  "CCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "door": [6, 9], "name": "mat"},
+  {"what": "curtain of rain", "x": 2, "y": 0},
+  {"what": "mat of leaves", "x": 9, "y": 4},
+  {"what": "mat of leaves", "x": 11, "y": 5},
+  {"what": "fern on floor", "x": 2, "y": 7},
+  {"what": "fern on floor", "x": 12, "y": 7},
+  {"what": "roots", "x": 9, "y": 0},
+  {"what": "stalagmite on floor", "x": 1, "y": 5},
+  {"what": "rubble on floor", "x": 10, "y": 7}
+ ],
+ "hidden": [
+  {"x": 12, "y": 4, "item": "BIG_PEARL"}
+ ]
+}

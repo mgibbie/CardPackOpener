@@ -1,0 +1,88 @@
+{
+ "name": "AlolaHauoliMarina",
+ "about": "Hau'oli Marina: a causeway from the city to a pier of pale slabs, the blue and white ferry hall at its head, the white S.S. ANNE with three decks and two funnels along its north side, the ferry and a small boat south of it, planks to a lower dock in the east, and a sand road down to Big Wave Beach",
+ "kind": "city",
+ "sheet": ["hoenn", "AlolaMarina"],
+ "plan": [
+  "CCCCTTTTTTTTTT####wwwwwwwwwwwwwwwwwwww",
+  "CCCCTTTTTTTTTT####wwwwwwwwwwwwwwwwwwww",
+  "CCCCTT....TTTT####wwwwwwwwwwwwwwwwwwww",
+  "....TT....TTTT####wwwwwwwwwwwwwwwwwwww",
+  "TTTT..........####wwwwwwwwwwwwwwwwwwww",
+  "TTTT..........####wwwwwwwwwwwwwwwwwwww",
+  "TTTT..........####wwwwwwwwwwwwwwwwwwww",
+  "TTTT.......##########wwwwwwwwwwwwwwwww",
+  "TT...fff.############wwwwwwwwwwwwwwwww",
+  "TT..ffff.############wwwwwwwwwwwwwwwww",
+  "TT..fff..############wwwwwwwwwwwwwwwww",
+  "TT...hhhh############wwwwwwwwwwwwwwwww",
+  "TTTT.....############wwwwwppwwwwwwwwww",
+  "TTTT.....#########################wwww",
+  "TTTT.....#########################wwww",
+  "TTTT...ss#########################wwww",
+  "TT....sss#########################wwww",
+  "TT...ssss###qqqqqqqqqqqqqqqqqqqqqqwwww",
+  "TTTTsssssbbbbbb~~~wwwwppwwwwwwwppppwww",
+  "TTTTsssssbbbbbb~~~wwwwppwwwwwwwppppwww",
+  "TT..sssssbbbbbb~~~wwwwwwwwwwwwwppppwww",
+  "TT.sssssbbbbbb~~~wwwwwwwwwwwwwwppppwww",
+  "TT.sssssbbbbbb~~~wwwwwwwwwwwwwwppppwww",
+  "TT.sssssbbbbb~~~wwwwwwwwwwwwpppppppwww",
+  "TT..sssssCCC~~~~wwwwwwwwwwwwpppppppwww",
+  "TT..sssssCCC~~~wwwwwwwwwwwwwpppppppwww",
+  "TT..sssssCCCwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "TT..sssssCCCwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "stamps": [
+  {"what": "ferry hall on paving", "x": 11, "y": 8, "name": "ferry-terminal-door"},
+  {"what": "S.S. ANNE, a liner of three decks", "x": 21, "y": 5},
+  {"what": "ferry", "x": 18, "y": 20},
+  {"what": "fishing boat", "x": 25, "y": 19},
+  {"what": "canoe on sea", "x": 28, "y": 20},
+  {"what": "vending machine on paving", "x": 10, "y": 12},
+  {"what": "crates on paving", "x": 32, "y": 13},
+  {"what": "crates", "x": 29, "y": 23},
+  {"what": "parasol red on paving", "x": 13, "y": 15},
+  {"what": "parasol red on paving", "x": 28, "y": 14},
+  {"what": "palm on paving", "x": 9, "y": 14},
+  {"what": "palm on paving", "x": 18, "y": 14},
+  {"what": "palm", "x": 9, "y": 4},
+  {"what": "hibiscus", "x": 8, "y": 3},
+  {"what": "hibiscus", "x": 13, "y": 6},
+  {"what": "hibiscus", "x": 8, "y": 14},
+  {"what": "hibiscus", "x": 3, "y": 10},
+  {"what": "hibiscus", "x": 3, "y": 16},
+  {"what": "hibiscus", "x": 3, "y": 20},
+  {"what": "hibiscus", "x": 8, "y": 12},
+  {"what": "palm on sand", "x": 11, "y": 18},
+  {"what": "bollard on paving", "x": 21, "y": 16},
+  {"what": "bollard on paving", "x": 26, "y": 16},
+  {"what": "bollard on paving", "x": 30, "y": 16}
+ ],
+ "items": [
+  {"x": 33, "y": 25, "item": "SUPER_POTION"}
+ ],
+ "people": [
+  {"x": 28, "y": 13, "who": "SAILOR", "faces": "left"},
+  {"x": 24, "y": 16, "who": "SAILOR", "faces": "down"},
+  {"x": 16, "y": 4, "who": "MAN_4", "faces": "down"},
+  {"x": 24, "y": 14, "who": "WOMAN_3", "faces": "up"},
+  {"x": 31, "y": 16, "who": "FISHERMAN", "faces": "down"},
+  {"x": 10, "y": 20, "who": "TUBER_M", "faces": "right"},
+  {"x": 6, "y": 13, "who": "OLD_MAN", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 13, "y": 5, "board": "sign", "name": "marina-sign"},
+  {"x": 9, "y": 22, "board": "sign", "name": "beach-sign"}
+ ],
+ "like": "SlateportCity",
+ "reasons": [
+  {"what": "open ground runs off the map's edge", "x": 2, "y": 27, "near": 1, "why": "lawn beside the sand road, as the neighbour goes on"}
+ ],
+ "exits": [
+  {"side": "up", "from": 14, "to": 17},
+  {"side": "down", "from": 4, "to": 8}
+ ],
+ "areas": {"choke-hala": [22, 18, 23, 18]},
+ "marks": {"ferry": [22, 19], "ss-anne": [26, 12], "fly-landing": [15, 15], "kukui": [25, 17], "ilima": [18, 15], "grunt-left": [17, 14], "grunt-right": [17, 16], "captain": [27, 13]}
+}

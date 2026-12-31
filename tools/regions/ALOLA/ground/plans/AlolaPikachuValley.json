@@ -1,0 +1,107 @@
+{
+ "name": "AlolaPikachuValley",
+ "about": "A dead-end glade gone yellow with flowers, round a camper with two long ears on its roof; a stream drops into it from the rocks and runs away under a boardwalk",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaMeadowAkala"
+ ],
+ "lowest": 7,
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "...yyyyCCCCCCCCCCCCCC...",
+  "TT.yyyyyy..CCCCCCCC...TT",
+  "TTyyyyyyyy...wwww.yyy.TT",
+  "TTyyyyyyyy..wwwww.yyyyTT",
+  "TTy.....yy..wwww.yyyyyTT",
+  "TTy.....yy.wwwww..yyy.TT",
+  "TT.......pppppppp.....TT",
+  "TT.......pppppppp.....TT",
+  "TT..sss...wwwww.......TT",
+  "TT.ssss..wwwww...yyy..TT",
+  "TT.ssss.wwwww.....yyyyTT",
+  "TT.sssspppppppsssss...TT",
+  "TT.sssspppppppsssssss.TT",
+  "TTTT....wwwww....ssssssn",
+  "TTTT....wwwww......ssssn",
+  "TTTTTTTTwwwwwwTTTT..sssn",
+  "TTTTTTTTwwwwwwTTTT..sssn",
+  "TTTTTTTTwwwwwwTTTTTTsssn",
+  "TTTTTTTTwwwwwwTTTTTTsssn"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [0, 2],
+   [7, 2],
+   [7, 3],
+   [11, 3],
+   [11, 4],
+   [18, 4],
+   [18, 3],
+   [20, 3],
+   [20, 2],
+   [23, 2],
+   [23, 0]
+  ],
+  {
+   "points": [
+    [9, 0],
+    [9, 1],
+    [13, 1],
+    [13, 2],
+    [17, 2],
+    [17, 0]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "waterfall", "x": 14, "y": 3},
+  {"what": "yellow camper", "x": 3, "y": 7, "name": "camper-door"},
+  {"what": "palm", "x": 18, "y": 9},
+  {"what": "banana plant", "x": 10, "y": 5},
+  {"what": "banana plant", "x": 2, "y": 11},
+  {"what": "hibiscus", "x": 17, "y": 11},
+  {"what": "hibiscus", "x": 21, "y": 4},
+  {"what": "hibiscus", "x": 5, "y": 16},
+  {"what": "hibiscus", "x": 21, "y": 14},
+  {"what": "fern", "x": 10, "y": 8},
+  {"what": "fern", "x": 17, "y": 8},
+  {"what": "fern", "x": 15, "y": 12},
+  {"what": "fern", "x": 14, "y": 16},
+  {"what": "fern", "x": 20, "y": 12},
+  {"what": "boulder", "x": 12, "y": 5},
+  {"what": "boulder", "x": 17, "y": 5},
+  {"what": "boulder", "x": 15, "y": 13},
+  {"what": "boulder", "x": 7, "y": 16},
+  {"what": "small boulder on rock", "x": 4, "y": 1},
+  {"what": "small boulder on rock", "x": 20, "y": 1},
+  {"what": "small boulder on rock", "x": 12, "y": 3}
+ ],
+ "exits": [
+  {"side": "down", "from": 20, "to": 22}
+ ],
+ "items": [
+  {"x": 4, "y": 6, "item": "MAGNET"}
+ ],
+ "people": [
+  {"x": 8, "y": 10, "who": "GENTLEMAN", "faces": "left"},
+  {"x": 7, "y": 13, "who": "LITTLE_GIRL", "faces": "down"},
+  {"x": 12, "y": 9, "who": "WOMAN_2", "faces": "up"}
+ ],
+ "signs": [
+  {"x": 17, "y": 10, "board": "wooden board", "name": "photo-sign"},
+  {"x": 18, "y": 17, "board": "wooden board", "name": "valley-sign"}
+ ],
+ "marks": {
+  "photo-spot": [13, 10],
+  "pikachu-camper": [7, 11],
+  "pikachu-flowers": [7, 6],
+  "pikachu-stream": [16, 7],
+  "pikachu-road": [16, 15],
+  "pikachu-farthest-east": [20, 7]
+ }
+}

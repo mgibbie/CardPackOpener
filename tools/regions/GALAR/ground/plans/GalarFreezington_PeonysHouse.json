@@ -1,0 +1,47 @@
+{
+ "name": "GalarFreezington_PeonysHouse",
+ "about": "a rented room with a stove that heals you, and a wooden thing somebody uses as a pillow",
+ "kind": "house",
+ "sheet": ["hoenn", "GalarHomes", "Building"],
+ "plan": [
+  "BBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBB",
+  "bbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbb",
+  "bbbbbbbbrrrrrrbb",
+  "bbbbbbbbrrrrrrbb",
+  "bbbbbbbbrrrrrrbb",
+  "bbbbbbbbrrrrrrbb",
+  "bbbbbbbbrrrrrrbb",
+  "bbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "bed with a carved pillow on timber", "x": 0, "y": 0},
+  {"what": "window on snow", "x": 3, "y": 0},
+  {"what": "clock on timber", "x": 5, "y": 0},
+  {"what": "suitcase from far away on timber", "x": 0, "y": 3},
+  {"what": "healing stove on timber", "x": 9, "y": 0, "name": "healing-stove"},
+  {"what": "window on snow", "x": 7, "y": 0},
+  {"what": "window on snow", "x": 13, "y": 0},
+  {"what": "low table on red rug", "x": 10, "y": 6},
+  {"what": "chair, faces right on red rug", "x": 9, "y": 6},
+  {"what": "chair, faces left on red rug", "x": 12, "y": 6},
+  {"what": "table on timber", "x": 3, "y": 7},
+  {"what": "chair, faces right on timber", "x": 2, "y": 7},
+  {"what": "chair, faces left on timber", "x": 5, "y": 8},
+  {"what": "sofa on timber", "x": 4, "y": 2},
+  {"what": "parcels on timber", "x": 0, "y": 10},
+  {"what": "parcels on timber", "x": 12, "y": 10},
+  {"what": "pot plant on timber", "x": 15, "y": 10},
+  {"what": "mat", "x": 7, "y": 11, "name": "mat"}
+ ],
+ "marks": {
+  "wooden-crown": [2, 2],
+  "peony": [10, 8],
+  "peonia": [5, 5],
+  "stove-heals": [10, 3],
+  "doormat-note": [8, 10]
+ }
+}

@@ -27,6 +27,7 @@ import { dueEntryScene } from './crystal_entry_scenes.js';
 import { reconcileAwakeningResolution } from './awakening_sync.js';
 import { Journal } from './journal.js';
 import { joinKalosLegends } from './ow_kalos_legends.js';
+import { joinAlolaLegends } from './ow_alola_legends.js';
 import { battle, cutscene, dialog, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { S } from './ow_state.js';
@@ -98,7 +99,8 @@ export function placeAfterScene() {
 // ---------- ported map-script triggers ----------
 // resolve a script label (an NPC's `script`, a coord_event, a map trigger) and
 // run it through the interpreter with the current map's strings
-export function runScriptLabel(label, talker, then) {   // (`then`: once the scene has reached its end)
+// `then`: once the scene has reached its end; `did`: it is written down as played already, so that it must be played to its end (ow_scenekeep.js)
+export function runScriptLabel(label, talker, then, did = false) {
 	if (cutscene.blocking || !label) return false;
 	S.lastScriptLabel = label;   // diagnostics + tests: which script the last interaction started
 	// VAR_LAST_TALKED resolves to whoever this script was started ON. Recorded
@@ -133,7 +135,9 @@ export function runScriptLabel(label, talker, then) {   // (`then`: once the sce
 	// cutscene.stop() drops the scene without it, which is exactly the signal a
 	// post-battle beat needs — an interrupted beat stays un-done and is retried.
 	const keepPlace = placeAfterScene();
-	cutscene.run(S.mapScripts, label, cutsceneCtx(talker, label), () => { saveParty(S.party); notePostBattleFinished(); keepPlace(); then?.(); });
+	const ctx = cutsceneCtx(talker, label);
+	if (did && ctx.keep) ctx.keep.did = true;
+	cutscene.run(S.mapScripts, label, ctx, () => { saveParty(S.party); notePostBattleFinished(); keepPlace(); then?.(); });
 	return true;
 }
 
@@ -609,6 +613,7 @@ export async function runMapSetupScripts(isBoot, opts) {
 	// loaded with the map, so the reload below must see the change
 	reconcileAwakeningResolution();   // the decomp vars the Hoenn awakening's resolution leaves (awakening_sync.js)
 	applyRestedSceneOutcomes(world.current?.name);   // after the snapshot, so the objects it hides reload
+	joinAlolaLegends();
 	joinKalosLegends();              // ...and KALOS's: who is caught does not stand there again (ow_kalos_legends.js)
 	const run = () => {
 		_setupMode = travel ? 'travel' : 'load';
@@ -798,7 +803,7 @@ export function checkCoordTrigger(then) {
 			}
 			// (a script that runs as you pass, without stopping you: MT. PYRE's fog, ROUTE 111's sand)
 			if (e.var === 'TRIGGER_RUN_IMMEDIATELY') { runScriptLabel(e.script); if (cutscene.blocking) return true; continue; }
-			return runScriptLabel(e.script, null, then);
+			return runScriptLabel(e.script, null, then, !!once);
 		}
 	}
 	return false;
@@ -1245,9 +1250,10 @@ export function cableCarDestination() {
 // was still open, so it's checked here once that scene has ended.
 const CABLE_RIDE_MS = 1100;
 function rideCableCar() {
-	const d = S.cableCarDest;
+	// (a page closed on the ride goes on with the ride, ow_scenekeep.js, and what CableCarWarp noted was only in memory: its
+	// var is in the scene's note)
+	const d = S.cableCarDest || cableCarDestination();
 	S.cableCarDest = null;
-	if (!d) return;                     // no CableCarWarp first: nothing to ride to
 	S.cableCarRiding = true;
 	(async () => {
 		await fadeTo(1);

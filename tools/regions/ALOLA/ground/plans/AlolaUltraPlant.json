@@ -1,0 +1,512 @@
+{
+ "name": "AlolaUltraPlant",
+ "about": "Black ground under a violet sky, and the ground itself is shaped like the one who lives here: a head, a body, two arms with a grown pylon in each hand, two legs; live cables run down its limbs, and in the head, under the lightning, stands XURKITREE",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraPlant"
+ ],
+ "plan": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "CCC......CCCCCC................CCCCCCC.....CCC",
+  "CCC......CCCCCC................CCCCCCC.....CCC",
+  "CCC.......CCCC.......bbbbb......CCCCC.......CC",
+  "CC........CCCC......bbbbbbb.....CCCCC.......CC",
+  "CC........CCCC.....bbbbbbbb.....CCCC........CC",
+  "CC........CCCC......bbbbbbb.....CCCC........CC",
+  "CC........CCCC.......bbbbb......CCCC........CC",
+  "CC........CCCCC................CCCCC........CC",
+  "CC........CCCCC........l.......CCCCC........CC",
+  "CC........CCCCCCC......l.....CCCCCCC........CC",
+  "CC........CCCCCCC......l.....CCCCCCC........CC",
+  "CC.........CCCCCC......l.....CCCCCC.........CC",
+  "CC...........CCCC......l.....CCCC...........CC",
+  "CC....l................................l....CC",
+  "CC....lllllllllllllll.....llllllllllllll....CC",
+  "CCC........................................CCC",
+  "CCCC................l.....l...............CCCC",
+  "CCCCCCCCCCCCCCCCC...l.....l..CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC...l.....l..CCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC...l.....l...CCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCC....l.....l....CCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCC.......l.....l......CCCCCCCCCCCCC",
+  "CCCCC......llllllllll.....lllllllll......CCCCC",
+  "CCC..................CCCCC...........bbbb..CCC",
+  "CCC................CCCCCCCCC........bbbbbb..CC",
+  "CCC...............CCCCCCCCCCCC.......bbbbb..CC",
+  "CCC............CCCCCCCCCCCCCCCCC...........CCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [0, 5],
+    [2, 5],
+    [2, 7],
+    [1, 7],
+    [1, 20],
+    [2, 20],
+    [2, 21],
+    [3, 21],
+    [3, 22],
+    [16, 22],
+    [16, 24],
+    [15, 24],
+    [15, 25],
+    [12, 25],
+    [12, 26],
+    [4, 26],
+    [4, 27],
+    [2, 27],
+    [2, 32],
+    [15, 32],
+    [15, 31],
+    [18, 31],
+    [18, 30],
+    [19, 30],
+    [19, 29],
+    [21, 29],
+    [21, 28],
+    [25, 28],
+    [25, 29],
+    [27, 29],
+    [27, 30],
+    [29, 30],
+    [29, 31],
+    [31, 31],
+    [31, 32],
+    [43, 32],
+    [43, 31],
+    [44, 31],
+    [44, 28],
+    [43, 28],
+    [43, 27],
+    [41, 27],
+    [41, 26],
+    [33, 26],
+    [33, 25],
+    [31, 25],
+    [31, 24],
+    [30, 24],
+    [30, 23],
+    [29, 23],
+    [29, 22],
+    [42, 22],
+    [42, 21],
+    [43, 21],
+    [43, 20],
+    [44, 20],
+    [44, 6],
+    [43, 6],
+    [43, 5],
+    [45, 5],
+    [45, 33],
+    [0, 33]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [9, 5],
+    [14, 5],
+    [14, 6],
+    [13, 6],
+    [13, 12],
+    [14, 12],
+    [14, 14],
+    [16, 14],
+    [16, 17],
+    [13, 17],
+    [13, 16],
+    [11, 16],
+    [11, 15],
+    [10, 15],
+    [10, 6],
+    [9, 6]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [29, 14],
+    [31, 14],
+    [31, 12],
+    [32, 12],
+    [32, 6],
+    [31, 6],
+    [31, 5],
+    [37, 5],
+    [37, 6],
+    [36, 6],
+    [36, 8],
+    [35, 8],
+    [35, 15],
+    [34, 15],
+    [34, 16],
+    [32, 16],
+    [32, 17],
+    [29, 17]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 5],
+    [1, 5],
+    [1, 7],
+    [0, 7]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 20],
+    [1, 20],
+    [1, 21],
+    [2, 21],
+    [2, 22],
+    [15, 22],
+    [15, 24],
+    [12, 24],
+    [12, 25],
+    [4, 25],
+    [4, 26],
+    [2, 26],
+    [2, 27],
+    [1, 27],
+    [1, 32],
+    [16, 32],
+    [16, 31],
+    [19, 31],
+    [19, 30],
+    [20, 30],
+    [20, 29],
+    [22, 29],
+    [22, 28],
+    [24, 28],
+    [24, 29],
+    [26, 29],
+    [26, 30],
+    [28, 30],
+    [28, 31],
+    [30, 31],
+    [30, 32],
+    [44, 32],
+    [44, 31],
+    [45, 31],
+    [45, 33],
+    [0, 33]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [10, 5],
+    [13, 5],
+    [13, 6],
+    [12, 6],
+    [12, 12],
+    [13, 12],
+    [13, 14],
+    [15, 14],
+    [15, 16],
+    [13, 16],
+    [13, 15],
+    [11, 15],
+    [11, 6],
+    [10, 6]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [30, 14],
+    [32, 14],
+    [32, 12],
+    [33, 12],
+    [33, 6],
+    [32, 6],
+    [32, 5],
+    [36, 5],
+    [36, 6],
+    [35, 6],
+    [35, 8],
+    [34, 8],
+    [34, 15],
+    [32, 15],
+    [32, 16],
+    [30, 16]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [30, 22],
+    [43, 22],
+    [43, 21],
+    [44, 21],
+    [44, 20],
+    [45, 20],
+    [45, 28],
+    [44, 28],
+    [44, 27],
+    [43, 27],
+    [43, 26],
+    [41, 26],
+    [41, 25],
+    [33, 25],
+    [33, 24],
+    [31, 24],
+    [31, 23],
+    [30, 23]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [44, 5],
+    [45, 5],
+    [45, 6],
+    [44, 6]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {
+   "what": "lightning",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "far growths",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "far growths",
+   "x": 35,
+   "y": 2
+  },
+  {
+   "what": "far growths",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "what": "far growths",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "what": "grown pylon",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "grown pylon",
+   "x": 37,
+   "y": 7
+  },
+  {
+   "what": "hole back",
+   "x": 5,
+   "y": 27
+  },
+  {
+   "what": "young growth",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "what": "young growth",
+   "x": 28,
+   "y": 8
+  },
+  {
+   "what": "tangle of cables",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "what": "tangle of cables",
+   "x": 26,
+   "y": 12
+  },
+  {
+   "what": "small rock",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "what": "tangle of cables",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "what": "tangle of cables",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "what": "tangle of cables",
+   "x": 30,
+   "y": 20
+  },
+  {
+   "what": "young growth",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "what": "young growth",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "what": "boulder",
+   "x": 22,
+   "y": 25
+  },
+  {
+   "what": "small rock",
+   "x": 23,
+   "y": 24
+  },
+  {
+   "what": "boulder",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "what": "boulder",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "what": "young growth",
+   "x": 13,
+   "y": 28
+  },
+  {
+   "what": "young growth",
+   "x": 32,
+   "y": 28
+  },
+  {
+   "what": "tangle of cables",
+   "x": 15,
+   "y": 28
+  },
+  {
+   "what": "tangle of cables",
+   "x": 29,
+   "y": 28
+  },
+  {
+   "what": "boulder",
+   "x": 9,
+   "y": 30
+  },
+  {
+   "what": "boulder",
+   "x": 42,
+   "y": 30
+  },
+  {
+   "what": "small rock",
+   "x": 38,
+   "y": 20
+  },
+  {
+   "what": "boulder",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "what": "boulder",
+   "x": 30,
+   "y": 6
+  },
+  {
+   "what": "boulder",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "what": "boulder",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "what": "boulder",
+   "x": 17,
+   "y": 24
+  },
+  {
+   "what": "small rock",
+   "x": 28,
+   "y": 23
+  }
+ ],
+ "people": [
+  {
+   "x": 23,
+   "y": 9,
+   "who": "KECLEON",
+   "faces": "down"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 8,
+   "y": 31,
+   "item": "THUNDER_STONE"
+  },
+  {
+   "x": 41,
+   "y": 29,
+   "item": "THUNDER_STONE"
+  },
+  {
+   "x": 23,
+   "y": 20,
+   "item": "THUNDER_STONE"
+  },
+  {
+   "x": 18,
+   "y": 9,
+   "item": "THUNDER_STONE"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "item": "THUNDER_STONE"
+  },
+  {
+   "x": 27,
+   "y": 9,
+   "item": "THUNDER_STONE"
+  }
+ ],
+ "marks": {
+  "landing": [6, 31],
+  "hole-back": [6, 30],
+  "xurkitree": [23, 9]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  },
+  {
+   "what": "longest straight edge",
+   "why": "the horizon under the sky"
+  }
+ ]
+}

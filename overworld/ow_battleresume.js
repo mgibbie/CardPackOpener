@@ -21,7 +21,8 @@ import * as Quest from './quest.js';
 import { rivalFlag } from './rivals.js';
 import { safeLoad, safeSave } from './safestore.js';
 import { healedFirst } from './sinnoh_partners.js';
-import { kalosLegend, owned } from './ow_kalos_legends.js';
+import { kalosLegend } from './ow_kalos_legends.js';
+import { alolaLegend, knowsYours } from './ow_alola_legends.js';
 import { oldMeeting } from './ow_unova_legends.js';
 import { skyAfter } from './ow_weather.js';
 import { towerOutcome } from './trainer_tower.js';
@@ -85,6 +86,7 @@ export function persistBattle() {
 			decidedSaved = true;
 			try {
 				safeSave(BATTLE_SAVE_KEY, { v: 1, id: trackedId, decided, caught: decided === 'caught' ? stripMon(a.caughtMon) : null, end: battle.endSpec, map: world.current.name });
+				Story.dropScene();   // (the battle knows how its scene goes on, from here on: only one of the two does)
 				saveParty(S.party);
 			} catch (e) { console.warn('[battle-save] decided record failed', e); }
 			return;
@@ -96,6 +98,7 @@ export function persistBattle() {
 			const snap = battle.snapshot();
 			if (!snap) return;
 			safeSave(BATTLE_SAVE_KEY, { v: 1, id: trackedId, snap, end: battle.endSpec, map: world.current.name });
+			Story.dropScene();
 			saveParty(S.party);   // the party's mid-battle HP/PP must match the snapshot
 		} catch (e) { console.warn('[battle-save] snapshot failed', e); }
 	} else if (tracked && !battle.blocking) {
@@ -247,14 +250,21 @@ export function resumeScriptAfterBattle(end, talker) {
 	if (!ok) console.warn('[battle-resume] the script after the battle could not be resumed', end.frames.map(f => f.label).join(' > '));
 	return ok;
 }
+/** Is there a battle to go back to? (what resumeSavedBattle refuses is none) */
+export function battleWaits() {
+	const saved = safeLoad(BATTLE_SAVE_KEY, null);
+	let ended = null; try { ended = localStorage.getItem(BATTLE_ENDED_KEY); } catch (e) { /* storage gone */ }
+	return !!saved && !!S.party && !(saved.id && saved.id === ended) && (!!saved.decided || (!!saved.snap && !snapshotOver(saved.snap)));
+}
 // A legendary is had once a save, and a battle with one may have been saved in one place before you caught it in the other
 // (HOOPA's rings and KALOS had the same five for a while). -> the species that you have already, or ''.
 // A ball that held is yours, unless you have one with you or in the box.
+const scripted = species => kalosLegend(species) || alolaLegend(species);
 function hadAlready(saved) {
 	const end = saved.end || {}, species = saved.snap?.foe?.speciesId || saved.caught?.speciesId;
 	if (!species || saved.decided && saved.decided !== 'caught') return '';
-	const row = end.kind === 'static' && kalosLegend(species);
-	const have = row ? owned(row) : end.kind === 'legendary' && !!end.flag && Story.getFlag(end.flag) && Dex.isCaught(species);
+	const row = end.kind === 'static' && scripted(species);
+	const have = row ? knowsYours(row) : end.kind === 'legendary' && !!end.flag && Story.getFlag(end.flag) && Dex.isCaught(species);
 	return have && (!saved.decided || [...S.party, ...getBox()].some(m => m?.speciesId === species)) ? species : '';
 }
 export function resumeSavedBattle() {
@@ -269,9 +279,9 @@ export function resumeSavedBattle() {
 	const ending = resumeEndHandler(saved.end, saved.map), onEnd = saved.end?.partner ? healedFirst(ending) : ending;
 	const had = hadAlready(saved);
 	if (had) {
-		// no second one. In KALOS it says why, and its script goes on as if you had won (ow_scaling.js): the climax must come to its end
+		// no second one. In KALOS and ALOLA it says why, and its script goes on as if you had won (ow_scaling.js): the climax must come to its end
 		markEnded(saved.id); battle.endSpec = null;
-		if (saved.end.kind === 'static' && saved.end.frames && !cutscene.blocking && saved.end.map === world.current?.name) { dialog.open(kalosLegend(had).knows, () => onEnd('known')); return true; }
+		if (saved.end.kind === 'static' && saved.end.frames && !cutscene.blocking && saved.end.map === world.current?.name) { dialog.open(scripted(had).knows, () => onEnd('known')); return true; }
 		hud.textContent = `${had.toUpperCase()} is not there any more: you have caught one already.`;
 		return false;
 	}

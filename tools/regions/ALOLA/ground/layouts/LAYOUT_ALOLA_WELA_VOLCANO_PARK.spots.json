@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_WELA_VOLCANO_PARK","spots":{"fly-landing":[42,24],"photo-spot":[41,13],"park-sign":[45,24],"ledge-sign":[36,15]},"doors":{"cave-mouth":{"at":[[13,18]],"from":"up"}},"areas":{},"edges":{"east":{"from":22,"to":24}}}

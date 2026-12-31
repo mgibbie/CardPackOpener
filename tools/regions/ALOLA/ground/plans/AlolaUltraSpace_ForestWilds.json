@@ -1,0 +1,90 @@
+{
+ "name": "AlolaUltraSpace_ForestWilds",
+ "about": "A field of folded flowers in three colours at the edge of the golden wood, bent round one great lily under which MUMBAO sits",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraForest"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT..........TTTTTTTT",
+  "TTTTTT..........TTTTTTTT",
+  "TTTT...yy......iiiTTTTTT",
+  "TTTT.yyyyy.....iiiTTTTTT",
+  "TT..yyyyyy.....iiiiiTTTT",
+  "TT.yyyyyyy.....iiiiiTTTT",
+  "TT.yyyyyy......iii....TT",
+  "TT.yyyyyy......ii.....TT",
+  "TT..yyyy..............TT",
+  "TT.....aaa............TT",
+  "TTTT..aaaaaaa.........TT",
+  "TTTT...aaaaaaa........TT",
+  "TTTTTT...aaaa.......TTTT",
+  "TTTTTT..............TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {
+   "what": "great paper lily",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "hole back",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "what": "paper flower, red",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "what": "paper flower, white",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "what": "paper flower, pink",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "what": "paper flower, white",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "boulder",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "what": "boulder",
+   "x": 6,
+   "y": 13
+  }
+ ],
+ "people": [
+  {
+   "x": 12,
+   "y": 9,
+   "who": "AZURILL",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "landing": [18, 13],
+  "hole-back": [18, 12],
+  "mumbao": [12, 9]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  }
+ ]
+}

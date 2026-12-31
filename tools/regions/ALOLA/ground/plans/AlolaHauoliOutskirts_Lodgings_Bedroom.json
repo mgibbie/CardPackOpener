@@ -1,0 +1,38 @@
+{
+ "name": "AlolaHauoliOutskirts_Lodgings_Bedroom",
+ "about": "your room: the bed under the window, a globe turned to KANTO, the last boxes of the move",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  "..ooooo..",
+  "..ooooo..",
+  "..ooooo..",
+  "........."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 4, "y": 7, "name": "mat" },
+  { "what": "sea window", "x": 0, "y": 0 },
+  { "what": "bed", "x": 0, "y": 2 },
+  { "what": "shelf", "x": 3, "y": 0 },
+  { "what": "window", "x": 5, "y": 0 },
+  { "what": "globe", "x": 7, "y": 2 },
+  { "what": "low table", "x": 3, "y": 4 },
+  { "what": "stool", "x": 4, "y": 6 },
+  { "what": "box", "x": 7, "y": 6 },
+  { "what": "box", "x": 7, "y": 4 },
+  { "what": "flowers", "x": 0, "y": 6 },
+  { "what": "window", "x": 7, "y": 0 }
+ ],
+ "marks": {
+  "bed": [ 2, 3 ],
+  "globe": [ 6, 3 ]
+ }
+}

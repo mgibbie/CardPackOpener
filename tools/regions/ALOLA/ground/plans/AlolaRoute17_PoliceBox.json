@@ -1,0 +1,50 @@
+{
+ "name": "AlolaRoute17_PoliceBox",
+ "about": "the police box on Route 17 where NANU lives: one sofa, one low table with yesterday's cups, a television nobody turns off, a desk nobody works at, and a floor that belongs to his MEOWTH",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosOffice", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "cccccc.....",
+  "cccccc.....",
+  "cccccc.....",
+  "cccccc.....",
+  "cccccc.....",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 7, "y": 8, "name": "mat"},
+  {"what": "window", "x": 2, "y": 0},
+  {"what": "noticeboard", "x": 7, "y": 0},
+  {"what": "clock", "x": 5, "y": 0},
+  {"what": "sofa on press", "x": 1, "y": 3},
+  {"what": "low table on press", "x": 1, "y": 5},
+  {"what": "tv", "x": 0, "y": 2},
+  {"what": "desk with a computer", "x": 7, "y": 3},
+  {"what": "office chair", "x": 8, "y": 2},
+  {"what": "filing cabinets", "x": 9, "y": 0},
+  {"what": "water cooler", "x": 6, "y": 1},
+  {"what": "plant", "x": 10, "y": 6},
+  {"what": "plant at the left wall on press", "x": 0, "y": 6}
+ ],
+ "people": [
+  {"x": 4, "y": 4, "who": "POLICEMAN", "faces": "down"}
+ ],
+ "marks": {
+  "nanu": [4, 4],
+  "meowth-1": [0, 3],
+  "meowth-2": [3, 6],
+  "meowth-3": [4, 7],
+  "meowth-4": [5, 3],
+  "meowth-5": [5, 5],
+  "meowth-6": [6, 3],
+  "meowth-7": [6, 6],
+  "meowth-8": [10, 2],
+  "meowth-9": [2, 7],
+  "meowth-10": [1, 2],
+  "meowth-11": [9, 5],
+  "meowth-12": [4, 2]
+ }
+}

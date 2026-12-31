@@ -1,0 +1,43 @@
+# A round pool at the foot of the cliffs, open to the sea. Here everything that splashes comes together.
+place Brooklet Hill Totem's Den   kind route, ground LAYOUT_ALOLA_BROOKLET_HILL_TOTEMS_DEN, section Brooklet Hill
+	north -> Brooklet Hill Low Pond, offset -4
+
+	person LANA lana#den @lana-stands, faces left, here if shoal cornered and not lana trial
+		"There lies the stand, on that table. Go up to it." "I shall stay here, where it is dry. Drier."
+	scene The totem of the lakes   once, step on @totem-stand, if shoal cornered and not lana trial
+		weather rain
+		"It begins to rain. Only here. Only on you."
+		LANA "It is coming. It always comes when it rains. Or it always rains when it comes."
+		"In the pool the little fish gather, hundreds, thousands. An eye forms, then a jaw."
+		cry WISHIWASHI
+		"And then the whole shoal flees, in every direction. Behind it stands somebody on long legs."
+		shake
+		BIGARAQUANID appears at @15,15
+		cry ARAQUANID
+		battle wild ARAQUANID, boss, no catching
+			gone: "The big bubble bursts. It blows itself a new one, and looks at you through it with respect."
+			ran: "It has seen enough. It dips its bubble to you, like a hat."
+		black
+		BIGARAQUANID vanishes
+		light
+		heal
+		LANA walks to @16,13
+		LANA "...I had really expected the shoal. That was the shoal's MOTHER-IN-LAW, so to speak."
+		LANA "You passed. This is the WATERIUM Z. Its light goes into your ring. The arms go like waves. So. No, like WAVES."
+		LANA "And this is for round your neck. It never dries. That is not a fault, it is a feature."
+		give Mystic Water
+		LANA "LAPRAS wishes to come with you. She told me so. SURF, from now on, wherever ALOLA is wet. She will sing."
+		LANA "And a can. It is dented and it leaks, and SUDOWOODO are more afraid of it than of anything. There stand three of them, in the south road at the ranch."
+		give Water Stone
+		LANA "KIAWE is the next one. He spends his evenings at the ring in ROYAL AVENUE. Follow ROUTE 6. Follow the noise."
+		set lana trial
+		black
+		LANA vanishes
+		light
+	person LANA lana#home @16,13, faces down, from lana trial, until kiawe trial
+		"I am waiting for the small one who swam forward. I would like to tell it something." "One is only small as long as nobody else dares."
+	read @totem-stand-table
+		before lana trial: "A stone stand, wet all over. In the middle lies something blue."
+		then: "The stand is empty. A little puddle has moved in."
+	wild water: POLIWAG 27, DEWPIDER 13, PSYDUCK 13, SURSKIT 13, FINNEON 13, TENTACOOL 13, BUBBALO 8, WINGULL 7
+	wild rods: MAGIKARP 66, WISHIWASHI 25, GOLDEEN 20, BASCULIN 18, ALOMOMOLA 10, GYARADOS 3, FEEBAS 2, SEAKING 2

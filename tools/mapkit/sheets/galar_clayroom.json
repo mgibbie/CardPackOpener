@@ -1,0 +1,38 @@
+{
+"set": "gTileset_GalarClayroom",
+"game": "emerald",
+"notes": "GalarClayroom: a clay house of STOW-ON-SIDE inside. Primary Building: sheet [\"hoenn\",\"GalarClayroom\",\"Building\"].\nW clay wall, three rows, its ends round where the map ends; . clay tiles (the wall's foot comes round at the map's sides); c woven rug, 2x2 or more.\nAt y 0: beaded doorway 3x3, red / violet rug on the wall 2x3, bird's harness 3x3, ladder to the roof 1x4. At y 1: niche with pots, niche with a lamp, round window, rider's cap 2x2, pottery shelf 3x3 (its feet on the first floor row).\nkiln 3x3 at y 2 (its chimney on the wall); potter's wheel 2x2, cracked pots 2x2, cracked pot 1x2, 'pot that looks back' 2x2, low round table 3x2 and cushions 1x1 (walked on) also 'on woven rug', bed on a step 2x3, cactus 1x2, mat 2x1, wide mat 3x1.\nNothing free-standing in the first and last column: there the floor shows the wall's foot.",
+"primary": "gTileset_Building",
+"letters": {
+  "W": {"name": "clay wall with beam ends, 3 rows", "solid": true, "edges": true, "joins": "", "blob": [517, 512, 518, 519, 513, 520, 521, 514, 522], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  ".": {"name": "clay tiles", "edges": true, "joins": "c", "blob": [523, 515, 524, 525, 516, 526, 525, 516, 526], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}, "fill": [516, 516, 516, 516, 516, 527]},
+  "c": {"name": "woven rug", "blob": [528, 529, 530, 531, 532, 533, 534, 535, 536], "thin": {"h": [537, 538, 539], "v": [540, 541, 542], "one": 543}, "joins": ""}
+},
+"things": {
+  "beaded doorway": {"ids": [[544, 545, 546], [547, 548, 549], [550, 551, 552]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "ladder to the roof": {"ids": [[553], [554], [555], [556]], "solid": [[1], [1], [1], [0]], "door": [0, 3]},
+  "niche with pots": {"ids": [[557, 558], [559, 560]], "solid": [[1, 1], [1, 1]]},
+  "niche with a lamp": {"ids": [[561, 562], [563, 564]], "solid": [[1, 1], [1, 1]]},
+  "round window": {"ids": [[565, 566], [567, 568]], "solid": [[1, 1], [1, 1]]},
+  "red rug on the wall": {"ids": [[569, 570], [571, 572], [573, 574]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "violet rug on the wall": {"ids": [[575, 576], [577, 578], [579, 580]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "bird's harness": {"ids": [[581, 582, 583], [584, 585, 586], [587, 588, 589]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "rider's cap": {"ids": [[590, 591], [592, 593]], "solid": [[1, 1], [1, 1]]},
+  "pottery shelf": {"ids": [[594, 595, 596], [597, 598, 599], [600, 601, 602]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "kiln": {"ids": [[603, 604, 605], [606, 607, 608], [609, 610, 611]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "potter's wheel": {"ids": [[612, 613], [614, 615]], "solid": [[1, 1], [1, 1]]},
+  "cracked pots": {"ids": [[616, 617], [618, 619]], "solid": [[1, 1], [1, 1]]},
+  "cracked pot": {"ids": [[620], [621]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "pot that looks back": {"ids": [[622, 623], [624, 625]], "solid": [[0, 0], [1, 1]], "over": [[1, 1], [0, 0]]},
+  "low round table": {"ids": [[626, 627, 628], [629, 630, 631]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "low round table on woven rug": {"ids": [[632, 633, 634], [635, 636, 637]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "red cushion": {"ids": [[638]], "solid": [[0]]},
+  "red cushion on woven rug": {"ids": [[639]], "solid": [[0]]},
+  "violet cushion": {"ids": [[640]], "solid": [[0]]},
+  "violet cushion on woven rug": {"ids": [[641]], "solid": [[0]]},
+  "bed on a step": {"ids": [[642, 643], [644, 645], [646, 647]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "cactus": {"ids": [[648], [649]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "mat": {"ids": [[650, 651]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "wide mat": {"ids": [[650, 652, 651]], "solid": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]], "elevation": [[0, 0, 0]]}
+}
+}

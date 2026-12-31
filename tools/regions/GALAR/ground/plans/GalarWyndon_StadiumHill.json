@@ -1,0 +1,452 @@
+{
+ "name": "GalarWyndon_StadiumHill",
+ "about": "The hill NE of WYNDON: two broad flights of rose stone climb between rose walls to the pink and gold front of the greatest stadium, with food stalls beside it, a terrace over the city E of the stairs, and a POKéMON CENTER and a car park at the foot",
+ "kind": "city",
+ "sheet": [
+  "hoenn",
+  "GalarWyndonhill"
+ ],
+ "plan": [
+  "TTTTTT.########################.TTTTTTTTTTTTTT",
+  "TTTTTT.########################.TTTTTTTTTTTTTT",
+  "TTTT...########################.....TTTTTTTTTT",
+  "TTTT...########################..TT.TTTTTTTTTT",
+  "TTTT...########################..TT.....TTTTTT",
+  "TTTT...########################......TT.TTTTTT",
+  "TT.....########################..TT..TT.....TT",
+  "TT.TT..########################..TT.......TTTT",
+  "TT.TT..########################...........TTTT",
+  "TT..###################################.....TT",
+  "TT..###################################.....TT",
+  "TT..###################################.....TT",
+  "TT..####################################......",
+  "TT..####################################BBBBBB",
+  "....####################################BBBBBB",
+  "BBBBBB##################################B.....",
+  "BBBBBB##################################B...TT",
+  ".....BBBBBBBSSSSSSSSSSSSSSBBBBBBBBBBBBBBB...TT",
+  "TTTT.BBBBBBBSSSSSSSSSSSSSSBBBBBBBBBBBBBBB...TT",
+  "TTTT.....####################.....##########TT",
+  ".........####################....###########TT",
+  "BBBB.TTTT###################################TT",
+  "BBBB.TTTT###################################TT",
+  "...BBBBBBBBBBBSSSSSSSSSSBBBBBBB..###########TT",
+  "TT.BBBBBBBBBBBSSSSSSSSSSBBBBBBB...#########...",
+  "TT..#######...##########......BBBBBBBBBBBBBBBB",
+  "TTTT#######...##########......BBBBBBBBBBBBBBBB",
+  "TTTT#######....########........cccccccccccc...",
+  "TTTT#######....########........cccccccccccc...",
+  "TTTT#######...#########...TTccccccc....cccccTT",
+  "TT..#######...#########...TTccccccc.TT.cccccTT",
+  "TT.####################.....ccccccc.TT.cccccTT",
+  "TT..############ccccccccccccccccccc....cccccTT",
+  "TT...#######....ccccccccccccccccccccccccccccTT",
+  "TTTT............ccccc.........ccccccccc.....TT",
+  "TTTT..TT..TT....ccccc....TT............TT...TT",
+  "TTTTTTTTTTTTTTTTcccccTTTTTTTTTTTTTTTTTTTTTTTT.",
+  "TTTTTT..TT..TTTTcccccTTTT..TTTTTTTTTTTT..TTTT."
+ ],
+ "stamps": [
+  {
+   "what": "stadium on slabs",
+   "x": 8,
+   "y": 0,
+   "name": "stadium-door"
+  },
+  {
+   "what": "flag end",
+   "x": 30,
+   "y": 1
+  },
+  {
+   "what": "CENTER on slabs",
+   "x": 5,
+   "y": 26,
+   "name": "north-center-door"
+  },
+  {
+   "what": "red car on cobbles",
+   "x": 32,
+   "y": 28
+  },
+  {
+   "what": "advert screen",
+   "x": 26,
+   "y": 25
+  },
+  {
+   "what": "black cab on cobbles",
+   "x": 40,
+   "y": 28
+  },
+  {
+   "what": "black cab on cobbles",
+   "x": 30,
+   "y": 31
+  },
+  {
+   "what": "red car on cobbles",
+   "x": 40,
+   "y": 31
+  },
+  {
+   "what": "food stall on slabs",
+   "x": 32,
+   "y": 9
+  },
+  {
+   "what": "food stall on slabs",
+   "x": 36,
+   "y": 9
+  },
+  {
+   "what": "food stall on slabs",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "what": "food stall on slabs",
+   "x": 38,
+   "y": 19
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 27,
+   "y": 13
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 36,
+   "y": 20
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 41,
+   "y": 20
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 16,
+   "y": 27
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 21,
+   "y": 27
+  },
+  {
+   "what": "street lamp",
+   "x": 23,
+   "y": 29
+  },
+  {
+   "what": "roses on slabs",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "what": "roses on slabs",
+   "x": 29,
+   "y": 15
+  },
+  {
+   "what": "roses on slabs",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "what": "roses on slabs",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "what": "roses",
+   "x": 12,
+   "y": 25
+  },
+  {
+   "what": "roses",
+   "x": 24,
+   "y": 25
+  },
+  {
+   "what": "roses",
+   "x": 13,
+   "y": 27
+  },
+  {
+   "what": "roses",
+   "x": 23,
+   "y": 27
+  },
+  {
+   "what": "roses",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "what": "roses",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "what": "roses",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "roses",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "what": "roses",
+   "x": 31,
+   "y": 4
+  },
+  {
+   "what": "roses",
+   "x": 31,
+   "y": 6
+  },
+  {
+   "what": "roses",
+   "x": 13,
+   "y": 34
+  },
+  {
+   "what": "roses",
+   "x": 22,
+   "y": 34
+  },
+  {
+   "what": "roses",
+   "x": 36,
+   "y": 32
+  },
+  {
+   "what": "roses",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "what": "roses",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "what": "roses",
+   "x": 41,
+   "y": 11
+  },
+  {
+   "what": "bin on slabs",
+   "x": 35,
+   "y": 11
+  },
+  {
+   "what": "phone box",
+   "x": 11,
+   "y": 28
+  },
+  {
+   "what": "manhole on cobbles",
+   "x": 33,
+   "y": 31
+  },
+  {
+   "what": "manhole on cobbles",
+   "x": 18,
+   "y": 34
+  }
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 16,
+   "to": 20
+  }
+ ],
+ "areas": {
+  "forecourt": [
+   11,
+   14,
+   26,
+   16
+  ]
+ },
+ "marks": {},
+ "signs": [
+  {
+   "x": 15,
+   "y": 33,
+   "board": "sign",
+   "name": "sign-hill"
+  },
+  {
+   "x": 21,
+   "y": 15,
+   "board": "sign",
+   "name": "sign-stadium"
+  },
+  {
+   "x": 27,
+   "y": 31,
+   "board": "sign",
+   "name": "sign-car-park"
+  }
+ ],
+ "people": [
+  {
+   "x": 33,
+   "y": 13,
+   "who": "BOY_2",
+   "faces": "up"
+  },
+  {
+   "x": 33,
+   "y": 14,
+   "who": "GIRL_1",
+   "faces": "up"
+  },
+  {
+   "x": 34,
+   "y": 15,
+   "who": "WOMAN_2",
+   "faces": "up"
+  },
+  {
+   "x": 37,
+   "y": 13,
+   "who": "LITTLE_BOY",
+   "faces": "up"
+  },
+  {
+   "x": 37,
+   "y": 14,
+   "who": "OLD_MAN",
+   "faces": "up"
+  },
+  {
+   "x": 5,
+   "y": 13,
+   "who": "MAN_3",
+   "faces": "up"
+  },
+  {
+   "x": 39,
+   "y": 22,
+   "who": "LASS",
+   "faces": "up"
+  },
+  {
+   "x": 40,
+   "y": 23,
+   "who": "SCHOOL_KID_M",
+   "faces": "left"
+  },
+  {
+   "x": 38,
+   "y": 23,
+   "who": "OLD_MAN",
+   "faces": "down"
+  },
+  {
+   "x": 42,
+   "y": 30,
+   "who": "MAN_1",
+   "faces": "left"
+  },
+  {
+   "x": 35,
+   "y": 7,
+   "who": "GIRL_1",
+   "faces": "up"
+  },
+  {
+   "x": 3,
+   "y": 11,
+   "who": "LITTLE_BOY",
+   "faces": "right"
+  },
+  {
+   "x": 16,
+   "y": 21,
+   "who": "GENTLEMAN",
+   "faces": "up"
+  },
+  {
+   "x": 20,
+   "y": 20,
+   "who": "WOMAN_1",
+   "faces": "up"
+  },
+  {
+   "x": 17,
+   "y": 27,
+   "who": "MAN_1",
+   "faces": "up"
+  },
+  {
+   "x": 8,
+   "y": 32,
+   "who": "OLD_WOMAN",
+   "faces": "right"
+  },
+  {
+   "x": 33,
+   "y": 32,
+   "who": "BLACK_BELT",
+   "faces": "left"
+  },
+  {
+   "x": 13,
+   "y": 15,
+   "who": "LASS",
+   "faces": "right"
+  },
+  {
+   "x": 25,
+   "y": 15,
+   "who": "BOY_2",
+   "faces": "left"
+  }
+ ],
+ "items": [],
+ "hidden": [
+  {
+   "x": 37,
+   "y": 27,
+   "item": "X SPEED"
+  }
+ ],
+ "things": {
+  "flag end": {
+   "ids": [
+    [
+     606
+    ]
+   ],
+   "solid": [
+    [
+     0
+    ]
+   ]
+  }
+ }
+}

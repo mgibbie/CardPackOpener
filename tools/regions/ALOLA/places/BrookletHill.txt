@@ -1,0 +1,56 @@
+# LANA's hill: three lakes on a staircase, rain that comes and goes, and something that splashes.
+place Brooklet Hill   kind route, ground LAYOUT_ALOLA_BROOKLET_HILL
+	south -> Brooklet Hill Middle Pond, offset -14
+	door @east-mouth -> Route 5@brooklet-hill-door
+
+	sign @hill-sign "BROOKLET HILL." "THE STEPS ARE WET. SO IS EVERYTHING."
+	sign @lower-pond-sign "TO THE MIDDLE POND." "KEEP LEFT. RIGHT IS POND."
+	use photo-spot(@photo-spot, THE FIRST LAKE IN THE RAIN.)
+	person LANA lana#hill @lana-waits, faces right, here if lana waits and not lana trial
+		before shoal seen: "Over there on the far shore stands LAPRAS. Go across the bridge and round. LAPRAS will carry you out." "Then look at whatever it is that splashes. It might be a drowned sailor." "...It is not a drowned sailor. Probably."
+		then: "It got away? Down to the next lake? Then go after it. LAPRAS will be there already. She likes you."
+	scene LANA explains   once, step on @34,9..@41,9, if lana waits and not trial of water begun
+		LANA !
+		LANA faces you
+		LANA "There you are. This is my trial. Three lakes. In every one of them, something is splashing."
+		LANA "I have watched it from the bank. I am brave on land. In the water I am braver, but then I cannot see it any more."
+		LANA "I will lend you LAPRAS. She carries people. She sings a little while she does it. Please do not join in."
+		set trial of water begun
+	person LAPRAS LAPRAS#one @lapras-shore, faces right, here if lana waits and not shoal seen
+		cry LAPRAS
+	scene Out on the first lake   once, talk to LAPRAS, if lana waits and not shoal seen
+		cry LAPRAS
+		"LAPRAS lowers her neck. You climb on."
+		black
+		wait 1
+		light
+		"Out here something is splashing about, very busily. You lean over."
+		battle wild DEWPIDER, no catching
+			gone: "That was not all of it. Something much bigger moves under you, and glitters, and goes down the waterfall."
+			ran: "That was not all of it. Something much bigger moves under you, and glitters, and goes down the waterfall."
+		cry LAPRAS
+		set shoal seen
+		black
+		LAPRAS vanishes
+		light
+		"LAPRAS has set you down again, and swum on ahead."
+	trainer ERNEST fisher @13,16, faces down, sees 1
+		BARBOACH, GOLDEEN
+		meet "Shh! You are frightening the fish! Now you must fight one instead!"
+		beaten "The fish are laughing."
+		talk "I caught an umbrella this morning. It is a good umbrella."
+	trainer MIKIKO backpacker @5,20, faces right, sees 3
+		FLETCHLING
+		meet "I have been following the map for a week! The map is WET!"
+		beaten "It says here that I win. Or that is a lake."
+		talk "FLETCHLING dries my socks. We are a good team."
+	person LANA lana#champion @32,12, faces right, here if alola champion and day
+		"KYOGRE sends its regards." "...It did not. But it would, if it knew you."
+	item Net Ball @11,14
+	item X Special @3,18
+	item Revive @39,22
+	item Rare Candy @18,20
+	hidden Elixer @39,10
+	wild grass: WINGULL 20, PSYDUCK 20, POLIWAG 20, PARAS 10, DEWPIDER 10, MORELULL 10, SURSKIT 10, SPONEE 8, LILLIPUP 4
+	wild water: POLIWAG 27, DEWPIDER 13, PSYDUCK 13, SURSKIT 13, FINNEON 13, TENTACOOL 13, BUBBALO 8, WINGULL 7
+	wild rods: MAGIKARP 66, WISHIWASHI 25, GOLDEEN 20, BASCULIN 18, ALOMOMOLA 10, GYARADOS 3, FEEBAS 2, SEAKING 2

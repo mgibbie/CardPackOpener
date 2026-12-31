@@ -1,0 +1,22 @@
+# The long way north round the island, with two sandbanks to catch one's breath.
+place Melemele Sea East   kind sea, ground LAYOUT_ALOLA_MELEMELE_SEA_EAST, section Melemele Sea
+	south -> Melemele Sea South, offset -48
+	north -> Kala'e Bay, offset 0
+
+	trainer YASU swim-m @14,22, faces left, sees 4
+		WISHIWASHI, TENTACOOL
+		meet "He is small. But wait until his friends come!"
+		beaten "His friends have not come."
+		talk "They are all shy. When one of them dares, all of them dare. I know that from myself."
+	trainer SHELBY swim-f @9,39, faces right, sees 4
+		CORSOLA, LUVDISC
+		meet "Careful, she is growing! Do not bump into her!"
+		beaten "No branch broken. That is the main thing."
+		talk "She loses a twig sometimes. It grows again. I wish my hair did that."
+	person fisher#islet @10,18, faces up
+		"I came here with a boat. The boat was here for a while, too." "I am not worried. I have fish."
+	person swimmer-f#islet @16,49, faces left
+		"From here the whole island looks like a sleeping TAUROS." "Now you see it as well. You will never see anything else again."
+	item Soft Sand @22,50
+	wild water: TENTACOOL 40, MANTYKE 20, FINNEON 20, WINGULL 20, TUBJAW 8, REMORAID 2
+	wild rods: LUVDISC 25, WISHIWASHI 25, MAGIKARP 25, REMORAID 15, FINJOY 8, CLAMPERL 5, CORSOLA 5, GYARADOS 2, OCTILLERY 2, MAREANIE 2, GOREBYSS 1, HUNTAIL 1

@@ -1,0 +1,41 @@
+{
+ "name": "AlolaHokulaniObservatory_Corridor",
+ "about": "A long dark corridor with a line of blue lamps in the floor; at one end, among parts left over, the shutter down to the machine room, at the other a bench and a small telescope before the great dome",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaStargaze",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "M.........oooooooooooM",
+  "MooooooooooooooooooooM",
+  "MooooooooooooooooooooM",
+  "Mooooooooooooo.......M",
+  "M....................M",
+  "MMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 10, "y": 9, "name": "mat"},
+  {"what": "door", "x": 2, "y": 1, "name": "machine-room-door"},
+  {"what": "door", "x": 17, "y": 1, "name": "dome-door"},
+  {"what": "blue lamp in the floor on round place", "x": 3, "y": 6},
+  {"what": "blue lamp in the floor on round place", "x": 6, "y": 6},
+  {"what": "blue lamp in the floor on round place", "x": 9, "y": 6},
+  {"what": "blue lamp in the floor on round place", "x": 12, "y": 6},
+  {"what": "blue lamp in the floor on round place", "x": 15, "y": 5},
+  {"what": "blue lamp in the floor on round place", "x": 18, "y": 5},
+  {"what": "bookcase", "x": 5, "y": 2},
+  {"what": "column with a light", "x": 8, "y": 1},
+  {"what": "chart of stars", "x": 12, "y": 2},
+  {"what": "tv", "x": 1, "y": 8},
+  {"what": "tv", "x": 3, "y": 8},
+  {"what": "pc", "x": 2, "y": 8},
+  {"what": "small telescope", "x": 14, "y": 7},
+  {"what": "bench", "x": 17, "y": 7}
+ ]
+}

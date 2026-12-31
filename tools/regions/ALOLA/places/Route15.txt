@@ -1,0 +1,103 @@
+# White sand, bright water, and five islets with somebody on every one of them who will not let you by.
+place Route 15   kind route, ground LAYOUT_ALOLA_ROUTE15
+	east -> Tapu Village, offset 14
+	north -> Aether House, offset 32
+	north-2 -> Route 16, offset -8
+
+	sign @route-sign "ROUTE 15. BEWARE OF THE WATER." "WEST: MORE WATER."
+	read @11,20 "A beach hut. There is a card on the door: GONE SURFING. BACK WHEN DRY."
+	# ---- the man with the coin
+	person GRIMSLEY grimsley#coin @grimsley, faces down
+		before sharpedo lent:
+			"A lovely evening. It might be a morning, too. I did not bet on it. My name is GRIMSLEY. I used to win for a living. Then I lost, for a change. It was so refreshing that I stayed with it."
+			"A small game? I toss this coin. You say how it falls."
+			choose "He flicks the coin. It spins for a long time." Heads, Tails, Neither
+				Heads: "Tails. What a pity. The coin has no quarrel with you. Come back when you are less certain."
+				Tails: "Heads. What a pity. The coin has no quarrel with you. Come back when you are less certain."
+				Neither: "The coin comes down in the sand. It is standing on its edge." "Ha. HA! Do you know how many people have stood here and thought there were only TWO answers?" "Whoever says that has nothing to fear from the sea. I lend you my SHARPEDO. She knows only one direction, and that is FORWARDS. Rocks do not interest her. Afterwards there are none." ; set sharpedo lent ; "The rocks out there, in front of the small islands. Try it. Hold on to the fin, and to your hat."
+				leave: "To leave the table is also a move. Not a bad one."
+		then: "Luck is a thing one can lend as well. Take good care of her. She wins oftener than I do."
+	# ---- the water way to ROUTE 16: rocks rolled into it by TEAM SKULL (the kit cannot stop anybody on water)
+	opens @10,2..@12,2 when yungoos taken, shut like @9,2
+	# ---- the messenger
+	person SNIFFY GRUNT skull-m#message @landing, faces right, here if yungoos taken and not yungoos back
+		"I'm to give you a message! From the BOSS! 'Come to PO TOWN. ALONE.' That's all. He wrote it on my hand." "We've rolled our ROCKS out of the water, too, so you can swim. Or up past the AETHER HOUSE, over the meadow, and on until it rains. Then you're there. ...The YUNGOOS is all right. He's bitten FOUR of us."
+	# ---- GUZMA by the water
+	person GUZMA guzma#shore @guzma, faces down, here if ilima petal and not giovanni lost
+		before grip claw given: "What are you staring at? I'm looking at the SEA. That's allowed." "That thing in there, in the other world... I thought I'd be big in there. I was the smallest thing I've ever seen." ; set grip claw given ; give Grip Claw "There. GOLISOPOD sheds them. When HE holds on he doesn't let go. I always thought that was STUPID of him."
+		then: "The old man in PONI, with the boat... he asked me if I could cook. ME. ...I can make eggs."
+	# ---- the sand that went home
+	person SANDYGAST SANDYGAST#big @57,13, faces right
+		if sandygast carried and not sandygast home: cry SANDYGAST ; "In your bag something starts to hum. The heap of sand on the beach hums, too. You open the bag." "Black sand runs out, forms a tower, falls over, and laughs. The big one lays a shovel on it like an arm." ; set sandygast home ; give Stardust 3 "In the bag, where it sat, something is left that glitters."
+		if sandygast home: cry SANDYGAST ; "The big one is being a castle, and the little one is being the moat."
+		then: cry SANDYGAST ; "A sandcastle with a mouth. It has kept a place free beside it."
+	person SANDYGAST SANDYGAST#little @58,13, faces left, from sandygast home
+		cry SANDYGAST ; "It is the only BLACK sand on the whole white beach. It is very proud of that."
+	person sailor#hut @surf-hut, faces right
+		"I'm looking after the hut until he comes back. He went out for ONE wave. That was before breakfast. I don't say WHICH breakfast."
+	# ---- the islets
+	trainer YUKI ace-m#beach @66,21, faces left, sees 4
+		GIBLE, MAROWAK_ALOLA
+		meet "Halt! Before the sea comes the test! After the sea comes ANOTHER test! There are a lot of tests here!"
+		beaten "Passed. Next, please."
+		talk "GIBLE bites into everything. Into the test papers as well. That is why I have to ask them by heart."
+	trainer SKULL GRUNT skull-m#beach @67,26, faces left, sees 3, class Team Skull Grunt
+		DROWZEE
+		meet "I'm on GUARD! I'm wide... awake... yo..."
+		beaten "Whuh? Is it my turn?"
+		talk "DROWZEE eats my dreams. There's only ever MALASADAS in them, he's getting fat."
+	trainer JARED swim-m#straits @55,25, faces left, sees 4
+		TENTACRUEL
+		meet "It has eighty arms and I have to rub sun cream on EVERY one of them!"
+		beaten "And now it has washed off."
+		talk "Sixty-one, sixty-two... do NOT talk to me now."
+	trainer KARLA ace-f#islet @41,24, faces right, sees 2
+		SANDSHREW_ALOLA, HAUNTER, WIGGLYTUFF
+		meet "One is ice, one is air, one is only fluff. You have to think THREE times. Most only manage twice."
+		beaten "You thought four times. That is cheating with the head."
+		talk "WIGGLYTUFF is the dangerous one. Nobody ever believes me. She counts on it."
+	trainer ALEXANDRIA swim-f#south @48,29, faces up, sees 3
+		BRUXISH
+		meet "Look how pretty! Look how it smiles! Do NOT look at the smile for too long!"
+		beaten "It has stopped smiling. Finally."
+		talk "It grinds its teeth at night. I can hear it as far as the beach. So can the beach."
+	trainer YUMI swim-f#lagoon @32,17, faces down, sees 4
+		FRILLISH
+		meet "Mine is PINK! My brother's is blue! We do not talk to each other any more!"
+		beaten "Do not tell him."
+		talk "Has he asked about me? No? GOOD. ...Not even a LITTLE?"
+	trainer JAKE swim-m#west @20,27, faces right, sees 4
+		FRILLISH
+		meet "Mine is BLUE! My sister's is pink! She thinks pink is FASTER!"
+		beaten "Pink IS faster."
+		talk "Swim over and tell her that I'm not sorry. And that dinner is at seven."
+	trainer KYRA swimmer-f#sand @23,32, faces up, sees 2
+		SEAKING, LUMINEON
+		meet "I've got SAND everywhere! I hate sand! I only swim so that I don't have to STAND on it!"
+		beaten "And now I am sitting on it."
+		talk "LUMINEON shines for me at night. Then I can see all the sand."
+	trainer JENNIS sailor#surf @15,22, faces down, sees 2, class Surfer
+		MANTINE
+		meet "Yo! Perfect wave! Wait for it! Wait... wait... that was it. Fight?"
+		beaten "And THAT was the second one."
+		talk "The third one is mine. MANTINE says so. She has never been right yet."
+	# ---- when all the others are through
+	person KATRINA guide-f#rest @44,5, faces down, until YUKI #beach beaten and SKULL GRUNT #beach beaten and JARED #straits beaten and KARLA #islet beaten and ALEXANDRIA #south beaten and YUMI #lagoon beaten and JAKE #west beaten and KYRA #sand beaten and JENNIS #surf beaten
+		"I am a trial guide. My trial is this: everybody on ROUTE 15. The gentleman in the black cap counts as well. Then come to me."
+	trainer KATRINA guide-f#fight @46,5, faces down, class Trial Guide, from YUKI #beach beaten and SKULL GRUNT #beach beaten and JARED #straits beaten and KARLA #islet beaten and ALEXANDRIA #south beaten and YUMI #lagoon beaten and JAKE #west beaten and KYRA #sand beaten and JENNIS #surf beaten
+		KLEFKI, SKARMORY
+		meet "All nine! I watched it with my binoculars! And now the tenth. That is me. I have polished them BOTH."
+		beaten "Not a scratch. On YOU, I mean."
+		won: give PP Max "I'm allowed to give away one a year. I've been standing here for six years. Take it, before I change my mind."
+		talk "The YUMI and JAKE thing was finished at seven, by the way. They had dinner. I saw it through the binoculars."
+	item TM Wild Charge @19,20
+	item Dive Ball @76,17
+	item Hyper Potion @29,13
+	item Silk Scarf @51,21
+	item Stardust @60,13
+	item Luxury Ball @44,39
+	hidden Pearl @32,32
+	opens @44,34..@45,34 when sharpedo lent, shut like @43,34
+	wild grass: PELIPPER 50, SLOWPOKE 20, GUMSHOOS 15, RATICATE_ALOLA 15, SPONAREE 8, SANDYGAST 2, PALOSSAND 2
+	wild water: FINNEON 40, TENTACRUEL 40, PELIPPER 20, TENTACOOL 14, SHARFIN 8, LUMINEON 2
+	wild rods: MAGIKARP 58, WISHIWASHI 44, CLAMPERL 19, BRUXISH 19, GYARADOS 3, GOREBYSS 2, HUNTAIL 2

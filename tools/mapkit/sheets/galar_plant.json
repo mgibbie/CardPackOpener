@@ -1,0 +1,27 @@
+{
+"set": "gTileset_GalarPlant",
+"game": "emerald",
+"notes": "GalarPlant: the machine hall. Primary Building: sheet [\"hoenn\",\"GalarPlant\",\"Building\"].\nW steel wall, three rows, may step down to left and right for a round hall; x the dark outside (solid; it draws the edge). . dark plates; g grating over red light, 2x2 or more; D dark round dais, 4x4 or more, walked on; = channel of light, 1 wide, walked on; | rail.\nAt y 0 of the wall: lift, lift to the summit (3x3, door in the middle of the last row), tube on the wall 2x4. One row lower: dials 2x2, red lamp 1x2.\ngreat tube 2x5 (four rows walked behind), cradle, alight / dark 6x6 on the dais, console 2x2, dynamo 3x3.",
+"primary": "gTileset_Building",
+"letters": {
+  "W": {"name": "steel wall, 3 rows", "solid": true, "edges": true, "joins": "x", "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  ".": {"name": "dark plates", "edges": true, "joins": "gD=|", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}, "fill": [516, 516, 516, 516, 516, 517]},
+  "g": {"name": "grating with red light under it, 2x2 or more", "blob": [518, 519, 520, 521, 522, 523, 524, 525, 526], "inner": {"tl": 527, "tr": 528, "bl": 529, "br": 530}, "thin": {"h": [531, 532, 533], "v": [534, 535, 536], "one": 537}},
+  "D": {"name": "dark round dais, one low step: 4x4 or more", "blob": [538, 539, 540, 541, 542, 543, 544, 545, 546], "inner": {"tl": 547, "tr": 548, "bl": 549, "br": 550}, "thin": {"h": [551, 552, 553], "v": [554, 555, 556], "one": 557}},
+  "x": {"name": "the dark outside, with the wall seen from above", "solid": true, "fill": [562], "against": {"W.gD=|": {"blob": [558, 559, 560, 561, 562, 563, 564, 565, 566], "inner": {"tl": 567, "tr": 568, "bl": 569, "br": 570}}}},
+  "=": {"name": "channel of light in the floor, 1 wide, walked on", "solid": false, "mask": {"": 578, "N": 579, "E": 580, "NE": 581, "S": 582, "NS": 583, "ES": 584, "NES": 585, "W": 586, "NW": 587, "EW": 588, "NEW": 589, "SW": 590, "NSW": 591, "ESW": 592, "NESW": 593}},
+  "|": {"name": "steel rail, by its neighbours", "solid": true, "mask": {"": 594, "N": 594, "E": 595, "NE": 595, "S": 596, "NS": 596, "ES": 597, "NES": 597, "W": 598, "NW": 598, "EW": 599, "NEW": 599, "SW": 600, "NSW": 600, "ESW": 601, "NESW": 601}}
+},
+"things": {
+  "lift": {"ids": [[602, 603, 604], [605, 606, 607], [608, 609, 610]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "lift to the summit": {"ids": [[611, 612, 613], [614, 615, 616], [617, 609, 618]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "dials": {"ids": [[619, 620], [621, 622]], "solid": [[1, 1], [1, 1]]},
+  "red lamp": {"ids": [[623], [624]], "solid": [[1], [1]]},
+  "tube on the wall": {"ids": [[625, 626], [627, 628], [629, 630], [631, 632]], "solid": [[1, 1], [1, 1], [1, 1], [1, 1]]},
+  "great tube": {"ids": [[633, 634], [635, 636], [637, 638], [635, 636], [639, 640]], "solid": [[0, 0], [0, 0], [0, 0], [0, 0], [1, 1]], "over": [[1, 1], [1, 1], [1, 1], [1, 1], [0, 0]]},
+  "cradle, alight": {"ids": [[641, 642, 643, 644, 645, 646], [647, 648, 649, 650, 651, 652], [653, 654, 655, 656, 657, 658], [659, 660, 661, 662, 663, 664], [665, 666, 667, 668, 669, 670], [671, 672, 673, 674, 675, 676]], "solid": [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]], "over": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]},
+  "cradle, dark": {"ids": [[641, 642, 643, 644, 645, 646], [677, 678, null, null, 679, 680], [681, 682, null, null, 683, 684], [685, 686, null, null, 687, 688], [665, 689, 690, 691, 692, 670], [671, 693, 694, 695, 696, 676]], "solid": [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]], "over": [[1, 1, 1, 1, 1, 1], [1, 1, 0, 0, 1, 1], [1, 1, 0, 0, 1, 1], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]},
+  "console": {"ids": [[697, 698], [699, 700]], "solid": [[1, 1], [1, 1]]},
+  "dynamo": {"ids": [[701, 702, 703], [704, 705, 706], [707, 708, 709]], "solid": [[0, 0, 0], [1, 1, 1], [1, 1, 1]], "over": [[1, 1, 1], [0, 0, 0], [0, 0, 0]]}
+}
+}

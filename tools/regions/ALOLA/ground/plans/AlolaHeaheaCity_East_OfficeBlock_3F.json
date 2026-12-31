@@ -1,0 +1,126 @@
+{
+ "name": "AlolaHeaheaCity_East_OfficeBlock_3F",
+ "about": "one floor for two firms: AETHER's desk and notices on the left of the partition, the surfing club on the right, with a painted beach, sand on the floor before it, and a lamp and a camera to have one's picture taken",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaTownRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "........I......",
+  "........I......",
+  "........I......",
+  "........I......",
+  "........I......",
+  "........I......",
+  "........I......",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "stairs down",
+   "x": 0,
+   "y": 0,
+   "name": "stairs"
+  },
+  {
+   "what": "wall of notices",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "painted beach on a roller",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "desk of the bureau",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "what": "stool",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "what": "plant at the left wall",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "what": "sand on the floor",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "lamp that looks left",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "what": "camera",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "surfboard for a bench",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 10
+  }
+ ],
+ "people": [
+  {
+   "x": 3,
+   "y": 3,
+   "who": "WOMAN_4",
+   "faces": "down"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "who": "MAN_3",
+   "faces": "up"
+  },
+  {
+   "x": 11,
+   "y": 6,
+   "who": "surfer",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "left-poke-ball": [
+   6,
+   5
+  ],
+  "surf-office": [
+   12,
+   8
+  ],
+  "aether": [
+   4,
+   9
+  ]
+ }
+}

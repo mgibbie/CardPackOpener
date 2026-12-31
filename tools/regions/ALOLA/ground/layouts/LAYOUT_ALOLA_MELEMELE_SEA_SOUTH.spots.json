@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_MELEMELE_SEA_SOUTH","spots":{"rope-west":[24,6],"rope-east":[41,6],"kelsie":[25,7],"kalani":[22,21],"francis":[61,20]},"doors":{},"areas":{"sharpedo-rocks":[12,20,13,20],"rope":[25,6,40,6]},"edges":{"north":{"from":12,"to":21},"west":{"from":2,"to":7},"north-2":{"from":52,"to":65}}}

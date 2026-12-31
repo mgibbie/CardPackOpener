@@ -1,0 +1,162 @@
+{
+ "name": "GalarRoomPitchGalarPitchCirchester",
+ "about": "CIRCHESTER STADIUM, the pitch in ice white and grey-blue: the field is cut like a star of snow with six points, two of them under the leader and the challenger, and the dark track runs into the notches between; four rows of lamps, flags at the outer blocks, breath smoking over a stand that lifts its arms in points",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarPitchCirchester",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAAaAAAAA|AAAAAAAAAAAAAA|AAAAAaAAA",
+  "AAaaaAAAA|AAAaAAAAAAaAAA|AAAAaaaAA",
+  "AaaaaaAAA|AAaaaAAAAaaaAA|AAAaaaaaA",
+  "EEEEEEeWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "EEEEEEeWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "EEEEEEe-------------------ijjjjjjj",
+  "EEEEEEe-------=====-------ijjjjjjj",
+  "______e------=======------i_______",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe---=============---ijjjjjjj",
+  "______e---=============---i_______",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe------=======------ijjjjjjj",
+  "EEEEEEe-------=====-------ijjjjjjj",
+  "EEEEEEeuuuuuuuuuuuuuuuuuuuijjjjjjj",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV"
+ ],
+ "stamps": [
+  {
+   "what": "big screen",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "what": "waving flag",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "waving flag",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "what": "tunnel",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "what": "south tunnel",
+   "x": 15,
+   "y": 21,
+   "name": "tunnel"
+  },
+  {
+   "what": "side tunnel W",
+   "x": 4,
+   "y": 11,
+   "name": "side-tunnel"
+  },
+  {
+   "what": "centre circle",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "what": "line across, its W end",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "what": "line across, its E end",
+   "x": 22,
+   "y": 14
+  },
+  {
+   "what": "trainer box",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "what": "trainer box",
+   "x": 15,
+   "y": 18
+  }
+ ],
+ "marks": {
+  "gordie": [
+   16,
+   9
+  ],
+  "melony": [
+   17,
+   9
+  ],
+  "challenger": [
+   16,
+   18
+  ],
+  "giant-gigalith": [
+   16,
+   11
+  ],
+  "giant-froslass": [
+   17,
+   11
+  ],
+  "referee": [
+   22,
+   13
+  ],
+  "hop": [
+   12,
+   18
+  ],
+  "partner": [
+   20,
+   18
+  ]
+ },
+ "exits": []
+}

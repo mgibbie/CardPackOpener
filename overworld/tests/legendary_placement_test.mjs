@@ -1,6 +1,7 @@
-// legendary_placement_test.mjs — the 57 legendaries that belong to no region here come through HOOPA's rings, one at the
-// bottom of each of 57 dungeons, once SINNOH's League is won (owner, 2026-12-28), and every one of those tiles is reachable.
-// (They were 75: UNOVA's thirteen live in UNOVA since it can be played, unova_legends_test.mjs, and KALOS's five in KALOS, kalos_legends_test.mjs.)
+// legendary_placement_test.mjs — the 39 legendaries that belong to no region here come through HOOPA's rings, one at the
+// bottom of each of 39 dungeons, once SINNOH's League is won (owner, 2026-12-28), and every one of those tiles is reachable.
+// (They were 75: UNOVA's thirteen live in UNOVA since it can be played, unova_legends_test.mjs, KALOS's five in KALOS, kalos_legends_test.mjs,
+// and ALOLA's eighteen in ALOLA, alola_legends_test.mjs.)
 //
 // This is the assertion that matters. A legendary is anchored to a TILE and fires
 // when you step onto it, so a coordinate picked off a layout by eye is a legendary
@@ -40,7 +41,7 @@ const mainSrc = overworldSource();
 const ids = Object.keys(POSTGAME_LEGENDS);
 
 // ---------- the table itself ----------
-A(ids.length === 57, `${ids.length} legendaries are placed`, String(ids.length));
+A(ids.length === 39, `${ids.length} legendaries are placed`, String(ids.length));
 A(ids.every(m => /^MAP_[A-Z0-9_]+$/.test(m)), 'every key is a map id');
 const species = ids.map(m => POSTGAME_LEGENDS[m].species);
 A(new Set(species).size === species.length, 'no species is placed twice');
@@ -147,7 +148,7 @@ try {
 		}, spots.slice(i, i + CHUNK));
 		bad.push(...res);
 	}
-	A(bad.length === 0, 'all 57 tiles are walkable and connected to an entrance',
+	A(bad.length === 0, 'all 39 tiles are walkable and connected to an entrance',
 		bad.slice(0, 5).map(b => `${b.species}@${b.map.replace('MAP_', '')}: ${b.why}`).join(' | '));
 } catch (e) {
 	A(false, 'harness crashed: ' + e.message);

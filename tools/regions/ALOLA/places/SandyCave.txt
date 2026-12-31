@@ -1,0 +1,15 @@
+# Pale sand, tan walls, blue pools. A cave one hears before one sees it.
+place Sandy Cave   kind cave, ground LAYOUT_ALOLA_SANDY_CAVE
+	door @north-mouth -> Big Wave Beach@sandy-cave-door
+
+	person swimmer-m#north @14,5, faces down
+		"I swim in the pools here. It is like the sea, only without waves, wind, sun and sea."
+	person backpacker#sand @8,9, faces right
+		"I am looking for the big pearl. It lies on the island there, one can see it." "I have not learnt to swim. I did not think that through."
+	read @13,5 "Drawings in the wall: a ship, a wave, a MANTINE." "And quite small, underneath: a PSYDUCK, with a question mark."
+	item Big Pearl @10,14
+	item TM Thunderbolt @25,5
+	item Light Clay @26,19
+	boulder @20,7
+	opens @21,14..@21,15 when sharpedo lent, shut like @21,13
+	wild floor: ZUBAT 70, PSYDUCK 30, FORTOG 8

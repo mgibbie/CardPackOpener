@@ -1,0 +1,68 @@
+{
+ "name": "AlolaRocketsCastle_LusaminesRoom_MirrorRoom",
+ "about": "the other side of the mirror: a dark room of red curtains, a floor edged in red from the door between them to the way out with a lamp of red wax on either hand, four black chairs of a council, and the back of the great mirror over against them",
+ "kind": "gym",
+ "sheet": [
+  "hoenn",
+  "AlolaRocketrooms",
+  "Building"
+ ],
+ "reasons": [
+  {
+   "what": "the same thing more than three times",
+   "why": "curtains hang from wall to wall and join; the chairs are a council of four, two and two"
+  }
+ ],
+ "marks": {
+  "ghetsis-stands": [
+   8,
+   5
+  ],
+  "lillie-held": [
+   9,
+   5
+  ],
+  "colress-stands": [
+   9,
+   9
+  ]
+ },
+ "areas": {
+  "choke-ghetsis": [
+   8,
+   5,
+   8,
+   5
+  ]
+ },
+ "plan": [
+  "XXXXXXXXXXXXXXXXX",
+  "MMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWM",
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "MM...rrrrrrr...MM",
+  "XMMMMMMMMMMMMMMMX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 7, "y": 12, "name": "mat"},
+  {"what": "black door", "x": 7, "y": 2, "name": "warp"},
+  {"what": "red curtain", "x": 1, "y": 2},
+  {"what": "red curtain", "x": 4, "y": 2},
+  {"what": "red curtain", "x": 10, "y": 2},
+  {"what": "red curtain", "x": 13, "y": 2},
+  {"what": "back of a mirror", "x": 12, "y": 6},
+  {"what": "black chair", "x": 1, "y": 5},
+  {"what": "black chair", "x": 3, "y": 5},
+  {"what": "black chair", "x": 1, "y": 8},
+  {"what": "black chair", "x": 3, "y": 8},
+  {"what": "lamp of red wax", "x": 5, "y": 5},
+  {"what": "lamp of red wax", "x": 11, "y": 5}
+ ]
+}

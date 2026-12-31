@@ -1,0 +1,34 @@
+{
+ "name": "GalarRoomHotelRoom",
+ "about": "A hotel room: a double bed by the window, a green carpet with a low table, a wardrobe, somebody's trunks",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "KalosHotel",
+  "Building"
+ ],
+ "plan": [
+  "YYYYYYYYYYYY",
+  "YYYYYYYYYYYY",
+  "cccccccccccc",
+  "cccccccccccc",
+  "ccccoooooccc",
+  "ccccoooooccc",
+  "ccccoooooccc",
+  "ccccoooooccc",
+  "cccccccccccc"
+ ],
+ "stamps": [
+  {"what": "wardrobe", "x": 0, "y": 0, "name": "wardrobe"},
+  {"what": "window with curtains", "x": 3, "y": 0, "name": "window"},
+  {"what": "bedside table", "x": 7, "y": 1},
+  {"what": "double bed", "x": 8, "y": 1, "name": "bed"},
+  {"what": "plant by the wall on plain", "x": 11, "y": 1},
+  {"what": "sofa", "x": 0, "y": 4},
+  {"what": "low table", "x": 0, "y": 6},
+  {"what": "luggage", "x": 9, "y": 5},
+  {"what": "plant on plain", "x": 11, "y": 7},
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"}
+ ],
+ "marks": {"guest": [4, 3], "before-the-guest": [4, 4], "bedside": [7, 3]}
+}

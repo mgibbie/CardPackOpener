@@ -1,0 +1,31 @@
+{
+ "name": "AlolaKonikoniCity_OliviasShop_2F",
+ "about": "OLIVIA's bedroom: a bed grown out of pink crystal and a dressing table, all in pink, for a woman who works with rock",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaRoomsWhite", "Building"],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...qqqqqq..",
+  "...qqqqqq..",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "stairs down", "door": [1, 1], "name": "mat"},
+  {"what": "crystal bed", "x": 4, "y": 1},
+  {"what": "crystal", "x": 3, "y": 2},
+  {"what": "crystal", "x": 8, "y": 2},
+  {"what": "dressing table", "x": 9, "y": 1},
+  {"what": "glass table", "x": 0, "y": 6},
+  {"what": "rattan chair", "x": 2, "y": 6},
+  {"what": "flowers at the left wall", "x": 0, "y": 3},
+  {"what": "shelf", "x": 9, "y": 5}
+ ],
+ "marks": {
+  "core": [6, 5],
+  "olivia": [8, 4]
+ }
+}

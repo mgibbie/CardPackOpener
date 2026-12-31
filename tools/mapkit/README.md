@@ -290,7 +290,7 @@ A file holds one table or a list; a table may name several games. `primary` name
 the last word on a letter. Each letter has one of these:
 
 - `fill`: `[tiles]`, one everywhere (several take turns). `below`: another tile under some letters.
-- `carpet`: rows of a pattern that lies over the whole map (Kanto's lawn is 2 by 2); `loose`: tiles dropped in here and there.
+- `carpet`: rows of a pattern that lies over the whole map (Kanto's lawn is 2 by 2); `loose`: tiles dropped in here and there. On a rock with General's own flat tile they are left out of what is learned from the real maps, and put in last.
 - `blob`: nine tiles, top, middle and bottom row (`edges`: in a room, `true` or `"ns"`, the map's rim counts as an end). With `inner` (`tl` is the tile whose top left corner shows the other
   ground), `thin` (`h`, `v`: first, middle, last of a run one wide; `one`), `joins` (letters it runs into without an edge).
 - `rock`: `flat`, and nines for `outer` (over ground) and `inner` (over lower rock), `joint` corners, `against` (other nines
@@ -298,8 +298,16 @@ the last word on a letter. Each letter has one of these:
 - `pair`: stairs, left and right (and a middle). `ledge`: `down`, `left` or `right` with `fill`, `ends`, `over`, `corners`
   and `holds` (what it may end at). `mask`: fences by which of N E S W go on; two tiles in a list are a post on the left or
   on the right, and the fence's next bend says which.
+  A `rock` may have `loose`: tiles for its plain top (a crack, rubble, a tuft) that are strewn over wide tops, one in eleven; a `blob` too, for its middle.
+  A table's `fits` lists `{"tiles": [one picture on several grounds], "on": {"laid tile": the one for it}}`: a stamp's tile gives way to the one
+  of its group for the ground that lies there. Where none fits, `check` asks a person to look.
+  `shade` is `{"of": [things], "on": {"laid tile": {"side", "foot", "top", "corner", "inner"}}}`: right of and below these houses the ground is laid in its shaded picture,
+  where nothing else stands.
 - `trees`: `body` (upper and lower half), `foot`, `crown` for each letter behind it (`shore`: lawn right under a bank), `foot_end`, `body_end`, `shift`.
+  `other`: a second picture (`body`, `foot`, `shift`) that takes turns with the first.
   `narrow`: the same, one tile wide.
+  Beside `trees` a `T` may have `mist`: `{"U": {a second set of the same keys}}`. A plan writes that letter for a big tree of the other
+  look (paler in fog, another species); for every rule and check it is a `T`.
 
 And for any letter: `solid`, `level` (a fixed elevation), `against` (edges beside some letters), `coast` (water that carries
 the shore's edge), `also` (rarer tiles that mean the same letter), `like` (another letter's rule), `more` (add to General's rule

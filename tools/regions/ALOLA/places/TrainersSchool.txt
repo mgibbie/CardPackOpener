@@ -1,0 +1,211 @@
+# A long dark roof, a yellow court, and a class that wants to see a CHAMPION fight. By night, seven mysteries.
+place Trainers' School   kind town, ground LAYOUT_ALOLA_TRAINERS_SCHOOL
+	west -> Hau'oli City Beachfront, offset 6
+	east -> Route 1, offset -6
+	door @18,11 -> room 1F
+
+	sign @school-sign "TRAINERS' SCHOOL." "MOTTO: ASK."
+	sign @pen-sign "TALL GRASS. FOR LESSONS ONLY." "WHAT IS IN IT HAS NOT READ THIS SIGN."
+	sign @road-sign-west "WEST: HAU'OLI CITY."
+	sign @road-sign-east "EAST: ROUTE 1 AND A POKéMON CENTER."
+	sign @incinerator-sign "INCINERATOR." "HOMEWORK IS NOT RUBBISH. WE CHECK."
+	read @29,7 "It is still warm." "Between the ashes one can read: ...AND THEREFORE I COULD NOT..."
+
+	trainer JOEY youngster @14,20, faces left, sees 3
+		GRIMER_ALOLA
+		meet "TEACHER EMILY says: first look, then act. I have looked!"
+		beaten "I should have looked for longer."
+		talk "He eats the chalk. The colours on him are all chalk."
+	trainer MIA child-f @24,18, faces left, sees 2
+		METAPOD (holding Oran Berry)
+		meet "He does not move. That is his plan!"
+		beaten "It was a good plan. It only took too long."
+		talk "Tomorrow he will hatch. He has said so every day this week."
+	trainer HIROMI athlete-f @21,25, faces left, sees 3
+		BONSLY
+		meet "Ten laps round the yard, then a fight, then ten laps!"
+		beaten "Then twenty laps now!"
+		talk "He pretends to be a tree when I say RUN."
+	trainer DEEDRA athlete-f#court @18,19, faces right, sees 2
+		GROWLITHE
+		meet "This is the court. Whoever stands on it means it."
+		beaten "You really did mean it."
+		talk "I shall stand here again tomorrow. And mean it more."
+
+	person boy#pen @9,12, wanders 1
+		"We are allowed into the grass on Tuesdays." "What day is it? Do not tell me."
+	person lass#yard @26,21, faces right
+		before school done: "Are you the guest? You do not look like the picture." "I drew the picture. It had wings."
+		then: "I have rubbed out the wings. Now it looks like you."
+	person woman_2#mother @22,32, faces left
+		"I have forgotten his lunch. Now I stand here and eat it." "Do not judge me. It is a very good lunch."
+	person man#father @7,29, wanders 1
+		"I went to this school. My name is cut into a table on the first floor." "And below it: WILL NOT DO IT AGAIN. A hundred times."
+	person boy#gate @31,30, faces left
+		"I stand here every morning and see who is late." "That makes me late."
+	person boy#watch @21,19, faces left
+		"DEEDRA has never lost on that court." "...DEEDRA had never lost on that court."
+
+	# ---- KUKUI has told them that you are coming
+	person EMILY emily#front @school-front, faces down, here if hau fought and not school done and not class greeted
+		"There you are. Come here a moment, please. Do not run."
+	scene The guest   once, step on @17,16..@19,16, if hau fought and not school done
+		EMILY walks to @18,15
+		EMILY "The CHAMPION. On time. I had told the class it could not be done."
+		EMILY "I am EMILY. I teach here. KUKUI says that you explain nothing and show everything. That is the best kind of guest."
+		EMILY "Four of my pupils are waiting for you. JOEY, MIA and HIROMI are in the yard. JOSEPH is in the classroom, because he wants to be found."
+		EMILY "Fight all four. They will learn more in an afternoon than from me in a month, and I say that only once."
+		EMILY "Then come up to the staff office. Second floor, first door on the left."
+		set class greeted
+		EMILY leaves by @18,11
+
+	# ---- after dark: seven mysteries
+	person KEALA lass#ghost @drifloon-girl, faces down, here if MELEMELE STAMP and not school mysteries solved
+		if loudspeaker heard and stairs climbed and slime wiped and fire seen and diary read and ghost class seen: "Six. You have been to all six." "The seventh is easy. How many pupils stood in this yard when you came? And who told you about me?" ; black ; wait 1 ; cry DRIFLOON ; light ; "Nobody is there. On the ground lies a pair of glasses, neatly folded." ; set school mysteries solved ; give Wise Glasses
+		before mysteries heard: "Do you like stories that are not over? This school has seven of them." "A loudspeaker that breathes. A stair with one step too many. A slime that sings. A fire with nobody at it. A diary that bites. A class after class." "Go and look at six. Then I will show you the seventh." ; set mysteries heard
+		then: "Loudspeaker, stairs, slime, fire, diary, class." "I have all the time in the world."
+	person lass#fire @30,9, faces up
+		before mysteries heard: "I am only warming my hands." "On my homework."
+		before fire seen: "The fire with nobody at it? That is me! I duck when somebody comes." "I got two out of ten for this essay. It burns like a ten." ; set fire seen
+		then: "Do not tell TEACHER EMILY. She knows. But do not tell her."
+	trainer DUANE belt#yard @16,21, faces down, from alola champion
+		PRIMEAPE, HERACROSS
+		meet "Twenty-two years in the same class! They say when I beat a CHAMPION I may move up!"
+		beaten "Twenty-three, then."
+		talk "The young ones ask me for advice. I tell them: do your homework."
+	trainer POLLY fan-f#vaporeon @28,22, faces left, from masters asked
+		VAPOREON
+		meet "KAGETORA sent you? That old boaster!" "He owes me an umbrella. Fight me, and then I will forgive him."
+		beaten "He always did pick good messengers."
+		talk "Tell him I come. Tell him to bring the umbrella."
+		won: set polly found
+	item Potion @22,13
+	item Potion#at-13-26 @13,26
+	item Antidote @5,9
+	item Paralyze Heal @10,13
+	hidden Great Ball @19,20
+	hidden Flame Plate @30,8
+	hidden Poke Ball @32,24
+	wild grass: MEOWTH_ALOLA 50, ZORUA 30, MAGNEMITE 10, GRIMER_ALOLA 10, OWTEN 8
+
+	room 1F   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_1F
+		door @nurses-room-door -> room 1F Nurse's Room
+		door @classroom-door -> room 1F Classroom
+		door @stairs -> room 2F@stairs
+		person janitor#hall @1,4, faces right
+			before mysteries heard: "I mop from the front to the back, and then they come in at the front."
+			before slime wiped: "The slime that sings? Well, yes. That is my GRIMER. He likes it damp and he likes it loud." "I put him in the bucket when somebody comes. He sings in there too." ; set slime wiped
+			then: "He is on key today. Listen."
+		person GRIMER GRIMER_ALOLA @grimer, faces down, from slime wiped
+			cry GRIMER_ALOLA ; "It gurgles a tune. You nearly know it."
+		person lass#white @12,3, faces down
+			once: "I sit right at the back, and I am always first out." "You need claws for the door. Here, I have two." ; give Quick Claw
+			then: "The bell goes in four minutes. I am already gone."
+		person little_boy#hall @17,9, faces up
+			"TEACHER EMILY has eyes in the back of her head. JOEY has seen them."
+		person youngster#stairs @21,4, faces down
+			before school done: "Up there is the staff office. I have been in it. I do not want to talk about it."
+			then: "You came out of the office LAUGHING. Nobody has ever done that."
+		read @berry-locker "A shoe locker. In it lie one shoe and nine berries."
+		read @3,5 "NOTICE: WHOEVER HAS TAKEN THE BELL, PLEASE RING IT."
+
+	room 1F Nurse's Room   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_1F_NURSES_ROOM
+		person nurse#school @8,3, faces down
+			heal "There, all done. Does anybody want a plaster? There are ones with a TOGEPI on them."
+		read @2,4 "Four beds. Three of them have a headache." "It is exam day."
+		person DIARY ITEM_BALL#diary @diary, here if mysteries heard and not diary read
+			"A diary, left lying on the floor."
+		scene The diary that bites   once, talk to DIARY, if mysteries heard and not diary read
+			"Day one: she took me by the hand. Day two: we went up a little. Day three: why is everything so small?"
+			"The last page moves by itself."
+			cry DRIFLOON
+			battle wild DRIFLOON
+				gone: "The page is empty now. It smells of balloons."
+				ran: "It floats out of the window, and waves with one string."
+			set diary read
+
+	room 1F Classroom   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_1F_CLASSROOM
+		person EMILY emily#desk @teacher, faces down, from school done
+			"Today: what does one do when a POKéMON is afraid? KAIPO, put your hand down. That was not a question about you."
+		trainer JOSEPH star-m @joseph, faces down
+			EKANS
+			meet "You found me! I was not hiding. I was being strategic."
+			beaten "My strategy was to be found. It worked very well."
+			talk "Next time I hide where nobody finds me. Will you look for me all the same?"
+			won: give TM Work Up "It is my best one. I have another best one at home."
+		person schoolboy#front @5,6, faces up
+			"The front row learns the most. And gets the most chalk."
+		person lass#row @8,8, faces up
+			"I write down everything she says. She said that I should stop."
+		person youngster#sleep @2,8, faces up
+			"Zzz... I am awake... zzz..."
+		person HYPNO HYPNO#ghosts @10,2, faces down, here if mysteries heard and not ghost class seen
+			cry HYPNO ; "In front of the board stands a HYPNO with a stick of chalk. Every chair is full of children who are not there." "It takes a bow. They were only a trick. It wanted somebody to teach." ; set ghost class seen
+
+	room 2F   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_2F
+		door @west-classroom-door -> room 2F West Classroom
+		door @east-classroom-door -> room 2F East Classroom
+		door @staff-office-door -> room 2F Staff Office
+		person schoolboy#loud @11,3, faces up
+			"From up here you can see the court. JOEY has lost again."
+		person lass#stairs @20,4, faces right
+			before mysteries heard: "I count the steps every time. It is a habit."
+			then: "Nineteen going up. Eighteen going down." "I have asked the maths teacher. He went home early."
+		read @7,1
+			before mysteries heard: "A loudspeaker. NOT IN USE, says a paper."
+			before loudspeaker heard: "The loudspeaker breathes in. It breathes out." "Behind it is a nest. A PIKIPEK is asleep in it, and it snores." ; set loudspeaker heard
+			then: "It breathes in. It breathes out."
+		person GASTLY GASTLY#step @gastly, faces down, here if mysteries heard and not stairs climbed
+			"One step too many. And this one is looking at you."
+		scene One step too many   once, talk to GASTLY#step, if mysteries heard and not stairs climbed
+			cry GASTLY
+			battle wild GASTLY
+				gone: "Now there are eighteen, both ways."
+				ran: "It has gone to be a step somewhere else."
+			set stairs climbed
+
+	room 2F West Classroom   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_2F_WEST_CLASSROOM
+		person youngster#west @4,5, faces right
+			"She says her type beats my type." "I say my type has beaten YOU, in long jump."
+		person lass#west @9,5, faces left
+			"There are eighteen types, and he has learnt four. Then he got hungry."
+		person schoolboy#west @11,5, faces left
+			"I am the referee. I have fallen asleep twice."
+		read @5,2 "On the board: FIRE, WATER, GRASS, in a ring." "Someone has drawn a sandwich in the middle."
+
+	room 2F East Classroom   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_2F_EAST_CLASSROOM
+		person lass#east @4,6, faces right
+			before MELEMELE STAMP: "I am not going to be a trainer. I am going to build the balls." "Somebody has to, or you would all have to use sacks."
+			then: "I looked inside a ball. There was a smaller room than I had hoped, and a bigger one than I had thought."
+		person little_girl#east @8,6, faces left
+			"I am too small for this class. I just come in." "Nobody asks when you carry a folder."
+		read @6,3 "On the board, in white chalk: THE FOUR ISLANDS." "In very small letters below: AND LUNCH."
+
+	room 2F Staff Office   ground LAYOUT_ALOLA_TRAINERS_SCHOOL_2F_STAFF_OFFICE
+		person woman_2#office @2,5, faces up
+			"The kettle is the most important thing in any school. Then come the children."
+		person EMILY emily @emily, faces down, until school done
+			before hau fought: "If you are looking for the CHAMPION, so am I. KUKUI has promised me one."
+			if class greeted and JOEY beaten and MIA beaten and HIROMI beaten and JOSEPH beaten: "All four? Before lunch?"
+			then: "JOEY, MIA, HIROMI in the yard. JOSEPH in the classroom." "I hear everything through this window. Everything."
+		scene Teacher against guest   once, step on @9,6..@12,6, if class greeted and JOEY beaten and MIA beaten and HIROMI beaten and JOSEPH beaten and not school done
+			EMILY walks to @12,5
+			EMILY "I watched all four from the window. JOEY wept a little. He wept like somebody who has learnt something."
+			EMILY "Now it is my turn. If I send them to you and do not go myself, what sort of a teacher am I?"
+			battle EMILY (TORRACAT (Intimidate; Fire Fang, Lick, Bite, Double Kick), MAGNETON)
+				beaten "Good. Very good. I shall give MYSELF homework."
+			heal
+			EMILY "I shall tell them that I lost. They will not believe it, and then I shall tell them why."
+			EMILY "Here. From the prize cupboard. It was meant for sports day. It rained."
+			give Great Ball 5
+			EMILY "And now go up to IKI TOWN! Tonight is the festival, and it does not start until you are there. HALA has said so."
+			set school done
+			EMILY leaves by @mat
+		person ASUKA old_woman#head @5,7, faces up, here if alola champion and not DUANE #yard beaten
+			"DUANE is in the yard again. If you beat him, come and see me. I need to know what to write in his report."
+		trainer ASUKA veteran-f @3,8, faces up, here if DUANE #yard beaten
+			GRANBULL, STOUTLAND, ARCANINE
+			meet "I am the headmistress. I bark only when I must." "But sometimes I would like to, you know."
+			beaten "Woof. Oh, that does one good."
+			talk "DUANE stays another year. He cried for joy."
+			won: give King's Rock "From my own school days. I threw it at a teacher. I have been sorry ever since."

@@ -1,0 +1,133 @@
+{
+ "name": "AlolaAkalaOutskirts",
+ "about": "Akala Outskirts: a headland of long grass over the sea, hewn steps up a bluff in the middle of it, a beach under the cliff, two places to fish, and one gap between rock and wood in the north",
+ "kind": "wild place",
+ "sheet": ["hoenn", "AlolaMeadowAkala"],
+ "moves": [
+  "surf"
+ ],
+ "lowest": 3,
+ "fray": true,
+ "plan": [
+  "TTTTTTTTTTTTTT.sss..TTTTTTTTTT~~ww",
+  "TTTTTTTTTTTTTT.sss..TTTTTTTTTT~~ww",
+  "TTTTTTTTTTTTTT.sss...........~~~ww",
+  "TTTTTTTTTTTTTT.sss..mmmmmmm..~~~ww",
+  "TTTTTTTTTTTTTT.sss..mmmmmmm....~~w",
+  "TTTTTTTTTTTTTT.sss..mmmmmmm....~~w",
+  "TTTTTTTTTTTTTT.sss..mmmmmm.....~~w",
+  "TTTTTTTTTTTTTT.sss..mmmmmm.....~~w",
+  "TTTTTTTTTT....sssss...TT.......~~w",
+  "TTTTTTTTTT....sssss,,,TT.......~~w",
+  "TTTTTT,,,,...sssss,,,,,,TT..bb~~ww",
+  "TTTTTT,,,,...sssss.,,,,,TT..bb~~ww",
+  "TTTTTT.,,,.sssssss.,,,......bb~~ww",
+  "TTTTTT.....sssss...vvvvvv...bb~~ww",
+  "TTTTTT.,,,.sssss..........bbb~~www",
+  "TTTTTT.,,,,sssss.,,,,,,...bbb~~www",
+  "TTTTTT.,,,,ssss..,,,,,,,..bbb~~www",
+  "TTTTTT.,,,.ssss...,,,,,,..bbb~~www",
+  "TTTTTT.,,,.ssssss.,,TT,...bbb~~www",
+  "TTTTTT......sssss..,TT,...bbb~~www",
+  "TTTTTT......ssssss.........bbb~~ww",
+  "TTTTTT......ssssss.........bbb~~ww",
+  "TTTT.iiii.....ssss.........bbb~~ww",
+  "TTTTiiiii.....ssss.........bbb~~ww",
+  "TTTTiiiii.....SSSs.........bbb~~ww",
+  "TTTT..iiii....ssss..;;;;;;.ppppppw",
+  "TTTTTTTT......ssss.;;;;;;;.ppppppw",
+  "TTTTTTTT..ssssssss;;;;;;;;;bbb~~ww",
+  "TTTTTT....sssssss.;;;;;;;;.bb~~~ww",
+  "TTTTTssssssssssss;;;;;;;;;.bb~~~ww",
+  "sssssssssssss...;;;;;;;;;..bb~~~ww",
+  "sssssssss;;;;;..;;;;;;;;...bb~~~ww",
+  "sssssssss;;;;;;..;;;;;;..bbb~~~www",
+  "........;;;;;;....;;;;...bbb~~~www",
+  "TTTTTTTT;;;;........bbbbbbb~~~wwww",
+  "TTTTTTTT....bbppbbbbbbbbbbb~~~wwww",
+  "TTTTTTTTbbbbbbppbbbbbbb~~~~~~~wwww",
+  "TTTTTTTTbbbb~~ppbbbb~~~~~~~~~~wwww",
+  "TTTTTTTT~~~~~~pp~~~~~~~~~~~wwwwwww",
+  "TTTTTTTT~~~~~~pp~~~~wwwwwwwwwwwwww",
+  "TTTTTTTT~~~wwwwwwwwwwwwwwwwwwwwwww",
+  "TTTTTTTT~~wwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "shelves": [
+  [[0, 0], [0, 13], [6, 13], [6, 18], [9, 18], [9, 24], [19, 24], [19, 22], [23, 22], [23, 17], [25, 17], [25, 13], [27, 13], [27, 10], [30, 10], [30, 4], [28, 4], [28, 0]],
+  [[19, 2], [19, 8], [24, 8], [24, 5], [27, 5], [27, 2]]
+ ],
+ "stamps": [
+  {"what": "small boulder on rock", "x": 22, "y": 4},
+  {"what": "boulder", "x": 14, "y": 6},
+  {"what": "boulder", "x": 18, "y": 6},
+  {"what": "boulder", "x": 18, "y": 13},
+  {"what": "boulder", "x": 13, "y": 22},
+  {"what": "boulder", "x": 9, "y": 16},
+  {"what": "boulder", "x": 11, "y": 27},
+  {"what": "boulder on sand", "x": 29, "y": 12},
+  {"what": "boulder on sand", "x": 27, "y": 32},
+  {"what": "boulder on sand", "x": 10, "y": 37},
+  {"what": "small rock", "x": 21, "y": 23},
+  {"what": "small rock", "x": 7, "y": 19},
+  {"what": "small rock", "x": 25, "y": 30},
+  {"what": "palm", "x": 23, "y": 23},
+  {"what": "palm", "x": 8, "y": 25},
+  {"what": "palm on sand", "x": 26, "y": 19},
+  {"what": "palm on sand", "x": 20, "y": 34},
+  {"what": "palm on sand", "x": 11, "y": 34},
+  {"what": "hibiscus", "x": 12, "y": 9},
+  {"what": "hibiscus", "x": 18, "y": 21},
+  {"what": "hibiscus", "x": 23, "y": 15},
+  {"what": "hibiscus", "x": 8, "y": 17},
+  {"what": "hibiscus", "x": 18, "y": 33},
+  {"what": "hibiscus", "x": 29, "y": 6},
+  {"what": "hibiscus", "x": 14, "y": 0},
+  {"what": "hibiscus", "x": 18, "y": 0},
+  {"what": "hibiscus", "x": 25, "y": 28},
+  {"what": "fern", "x": 10, "y": 10},
+  {"what": "fern", "x": 12, "y": 25},
+  {"what": "fern", "x": 24, "y": 18},
+  {"what": "fern", "x": 16, "y": 31},
+  {"what": "fern", "x": 9, "y": 30},
+  {"what": "fern", "x": 17, "y": 21},
+  {"what": "plumeria", "x": 26, "y": 8},
+  {"what": "banana plant", "x": 10, "y": 13},
+  {"what": "banana plant", "x": 21, "y": 15}
+ ],
+ "exits": [
+  {"side": "left", "from": 30, "to": 32},
+  {"side": "up", "from": 15, "to": 17}
+ ],
+ "areas": {
+  "choke-plumeria1": [15, 6, 17, 6]
+ },
+ "marks": {
+  "fly-landing": [8, 30],
+  "plumeria": [16, 6],
+  "grunt-left": [15, 6],
+  "grunt-right": [17, 6],
+  "fishing-spot-1": [32, 26],
+  "fishing-spot-2": [14, 39]
+ },
+ "signs": [
+  {"x": 7, "y": 29, "board": "wooden sign", "name": "route-sign"},
+  {"x": 13, "y": 10, "board": "wooden board", "name": "ruins-sign"}
+ ],
+ "items": [
+  {"x": 26, "y": 16, "item": "TM28"}
+ ],
+ "hidden": [
+  {"x": 19, "y": 28, "item": "BIG_MUSHROOM"},
+  {"x": 23, "y": 28, "item": "TINY_MUSHROOM"},
+  {"x": 20, "y": 32, "item": "TINY_MUSHROOM"}
+ ],
+ "trainers": [
+  {"x": 31, "y": 25, "who": "FISHERMAN", "faces": "right", "sees": 1},
+  {"x": 21, "y": 29, "who": "BLACK_BELT", "faces": "left", "sees": 3}
+ ],
+ "people": [
+  {"x": 15, "y": 38, "who": "FISHERMAN", "faces": "down"},
+  {"x": 12, "y": 19, "who": "HIKER", "faces": "right"},
+  {"x": 8, "y": 23, "who": "LASS", "faces": "left"}
+ ]
+}

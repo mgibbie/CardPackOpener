@@ -1,0 +1,29 @@
+{
+ "name": "AlolaShadyHouse_2F_Bedroom",
+ "about": "a chest under a heap of black shirts, all of one size, and two beds with something lying between them",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaShadyrooms", "Building"],
+ "plan": [
+  "MMMMMMMMMMM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "MMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 7, "name": "mat"},
+  {"what": "chest under black shirts", "x": 4, "y": 3},
+  {"what": "bed without a pillow", "x": 1, "y": 3},
+  {"what": "bed without a pillow", "x": 8, "y": 3},
+  {"what": "rubbish", "x": 8, "y": 6}
+ ],
+ "items": [
+  {"x": 3, "y": 4, "item": "TM36"}
+ ],
+ "marks": {
+  "chest": [5, 6]
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "name": "AlolaRoute13",
+ "about": "Route 13: the red rock of Ula'ula's east ends here and grey rock begins; between the two a cleft goes up to the desert. A cheap motel, a pool with reeds, a camp of trailers under thin palms, and in the south a small cove with one parked truck above it",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaCape"
+ ],
+ "warps": [
+  {"x": 44, "y": 9, "name": "motel-room1-door"},
+  {"x": 46, "y": 9, "name": "motel-room2-door"},
+  {"x": 48, "y": 9, "name": "motel-room3-door"},
+  {"x": 50, "y": 9, "name": "motel-room4-door"},
+  {"x": 35, "y": 0, "name": "desert-gate", "from": "up"},
+  {"x": 36, "y": 0, "name": "desert-gate", "from": "up"}
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCss8888888888888888888888888888888888888",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCss8888888888888888888888888888888888888",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCss8888888888888888888888888888888888888",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCssss888888888888888888888888888888888888",
+  "CCCCCCCCCCCCCCCC......CCCCCCCCCCCCssss8888888..........8888888888888888888",
+  "CCCCCCCCCCCCCCC...PPP..CCCCCCCCCCCssss8888.............8888888888888888888",
+  "CCCCCCCCCCCCCCC..PPPPPPCCCCCCCCCCCssss8888.............8888888888888888888",
+  "CCCCCCCCCCCC....PPPPPP.CCCCCCCCCCCsssss................8888888888888888888",
+  "CCCCCCCCCCCC....PPPPPP...CCCCCCCCCssssss...............8888888888888888888",
+  "CCCCCCCCCCCC.....PPPP....CCCCCCCCC.sssss.................88888888888888888",
+  "CCCCCCCCC................CCCCCC...sssssssssssssssss......88888888888888888",
+  "CCCCCCCCC................CCCCCC...ssssssssssssssssssss...8888888.....88888",
+  "ssssss..ssssssssssssss...CCCCCC...ssssssssssssssssssssss.8888888......ssss",
+  "ssssssssssssssssssssssss.CCCCCC..sssss....sssssssssssssss8888888..ssssssss",
+  "ssssssssssssssssssssssssssssssssssssss....sssssssssssssssss.....ssssssssss",
+  "ssssssssssssssssssssssssssssssssssssss......33333333..sssssssssssss.888888",
+  "CCCCCCCC..........3333....ssssssssssss......333333333...sssssssss...888888",
+  "CCCCCCCC..........3333333.....TTTTTT.......3333333333...........8888888888",
+  "CCCCCCCCCCC.......3333333.....TTTTTT.......3333333333...........8888888888",
+  "CCCCCCCCCCC.......33333333....TTTT..........33333333.....88888888888888888",
+  "CCCCCCCCCCC.....3333333333....TTTT....bb.....33333.......88888888888888888",
+  "CCCCCCCCCCC.....3333333333........bbbbbbbb.....bbbbbbb...88888888888888888",
+  "CCCCCCCCCCCCCC...3333333.......bbbbbbbbbbbbbbbbbbbbbbbbbb88888888888888888",
+  "CCCCCCCCCCCCCC..............bbbbbbbbbb~~~~bbbbbbb~~~~~bbb88888888888888888",
+  "CCCCCCCCCCCCCCTTTTTTTT....bbbbb~bbb~~~~~~~~~~~~~~~~~~~~~~88888888888888888",
+  "CCCCCCCCCCCCCCTTTTTTTT...bbbb~~~~~~~~~wwww~~~~~~~wwwww~~~88888888888888888",
+  "CCCCCCCCCCCCCCTTTTTTTTTTbbb~~~~wwwwwwwwwwwwwwwwwwwwww~~~~88888888888888888",
+  "CCCCCCCCCCCCCCTTTTTTTTTT~~~~~wwwwwwwwwwwwwwwwwwwwwwww~w~~88888888888888888"
+ ],
+ "shelves": [
+  [
+   [37, 0],
+   [37, 2],
+   [38, 2],
+   [38, 6],
+   [41, 6],
+   [41, 4],
+   [44, 4],
+   [44, 3],
+   [55, 3],
+   [55, 8],
+   [57, 8],
+   [57, 13],
+   [63, 13],
+   [63, 10],
+   [69, 10],
+   [69, 11],
+   [73, 11],
+   [73, 0]
+  ],
+  {
+   "points": [
+    [58, 0],
+    [58, 4],
+    [61, 4],
+    [61, 7],
+    [67, 7],
+    [67, 8],
+    [73, 8],
+    [73, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [64, 0],
+    [64, 3],
+    [70, 3],
+    [70, 4],
+    [73, 4],
+    [73, 0]
+   ],
+   "narrow": true
+  },
+  [
+   [73, 15],
+   [68, 15],
+   [68, 17],
+   [64, 17],
+   [64, 19],
+   [57, 19],
+   [57, 27],
+   [73, 27]
+  ],
+  {
+   "points": [
+    [73, 18],
+    [70, 18],
+    [70, 21],
+    [65, 21],
+    [65, 23],
+    [61, 23],
+    [61, 27],
+    [73, 27]
+   ],
+   "narrow": true
+  },
+  [
+   [0, 0],
+   [0, 11],
+   [8, 11],
+   [8, 9],
+   [11, 9],
+   [11, 6],
+   [14, 6],
+   [14, 4],
+   [15, 4],
+   [15, 3],
+   [21, 3],
+   [21, 4],
+   [23, 4],
+   [23, 7],
+   [25, 7],
+   [25, 13],
+   [30, 13],
+   [30, 9],
+   [33, 9],
+   [33, 2],
+   [34, 2],
+   [34, 0]
+  ],
+  {
+   "points": [
+    [0, 0],
+    [0, 8],
+    [5, 8],
+    [5, 6],
+    [8, 6],
+    [8, 3],
+    [11, 3],
+    [11, 1],
+    [26, 1],
+    [26, 4],
+    [27, 4],
+    [27, 9],
+    [29, 9],
+    [29, 6],
+    [31, 6],
+    [31, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [[2, 0], [2, 4], [5, 4], [5, 2], [7, 2], [7, 0]],
+   "narrow": true
+  },
+  [
+   [0, 16],
+   [7, 16],
+   [7, 18],
+   [10, 18],
+   [10, 22],
+   [13, 22],
+   [13, 27],
+   [0, 27]
+  ],
+  {
+   "points": [
+    [0, 19],
+    [4, 19],
+    [4, 22],
+    [7, 22],
+    [7, 25],
+    [9, 25],
+    [9, 27],
+    [0, 27]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "motel", "x": 43, "y": 5},
+  {"what": "yellow truck on dirt", "x": 46, "y": 15},
+  {"what": "trailer", "x": 14, "y": 13},
+  {"what": "white caravan", "x": 21, "y": 17},
+  {"what": "trailer", "x": 12, "y": 18},
+  {"what": "palm", "x": 37, "y": 16},
+  {"what": "palm", "x": 54, "y": 16},
+  {"what": "palm", "x": 26, "y": 18},
+  {"what": "palm", "x": 9, "y": 10},
+  {"what": "palm", "x": 38, "y": 11},
+  {"what": "palm on sand", "x": 32, "y": 21},
+  {"what": "reeds", "x": 22, "y": 5},
+  {"what": "reeds", "x": 23, "y": 8},
+  {"what": "reeds", "x": 17, "y": 9},
+  {"what": "reeds", "x": 15, "y": 8},
+  {"what": "reeds", "x": 13, "y": 9},
+  {"what": "hibiscus", "x": 23, "y": 11},
+  {"what": "hibiscus", "x": 53, "y": 17},
+  {"what": "hibiscus", "x": 40, "y": 19},
+  {"what": "fern", "x": 12, "y": 16},
+  {"what": "fern", "x": 29, "y": 22},
+  {"what": "fern", "x": 68, "y": 11},
+  {"what": "fern", "x": 39, "y": 18},
+  {"what": "small rock", "x": 65, "y": 11},
+  {"what": "small rock", "x": 27, "y": 16},
+  {"what": "boulder", "x": 54, "y": 19},
+  {"what": "boulder", "x": 24, "y": 10},
+  {"what": "boulder on rock", "x": 1, "y": 1},
+  {"what": "small boulder on rock", "x": 12, "y": 7},
+  {"what": "small boulder on rock", "x": 9, "y": 1},
+  {"what": "boulder on rock", "x": 28, "y": 2},
+  {"what": "small boulder on rock", "x": 5, "y": 25},
+  {"what": "boulder on rock", "x": 1, "y": 20},
+  {"what": "palm", "x": 40, "y": 7},
+  {"what": "fern", "x": 60, "y": 17},
+  {"what": "hibiscus", "x": 59, "y": 18},
+  {"what": "desert gate", "x": 34, "y": 3},
+  {"what": "vending machine", "x": 53, "y": 8}
+ ],
+ "exits": [
+  {"side": "right", "from": 12, "to": 14},
+  {"side": "left", "from": 12, "to": 15}
+ ],
+ "items": [
+  {"x": 17, "y": 5, "item": "MOON_STONE"},
+  {"x": 26, "y": 25, "item": "GUARD_SPEC"}
+ ],
+ "hidden": [
+  {"x": 53, "y": 8, "item": "RARE_CANDY"}
+ ],
+ "people": [
+  {"x": 34, "y": 5, "who": "HIKER", "faces": "down", "name": "desert-guide"},
+  {"x": 17, "y": 17, "who": "BIKER", "faces": "right", "name": "punk-guy"},
+  {"x": 32, "y": 15, "who": "OLD_MAN", "faces": "down", "name": "murmuring-old-man"}
+ ],
+ "signs": [
+  {"x": 54, "y": 10, "board": "wooden board", "name": "motel-sign"},
+  {"x": 33, "y": 10, "board": "wooden board", "name": "desert-sign"}
+ ],
+ "reasons": [
+  {"what": "trailer", "why": "somebody lives in it and keeps the door shut; the notes give the trailers no room"},
+  {"what": "white caravan", "why": "somebody lives in it and keeps the door shut; the notes give the trailers no room"}
+ ],
+ "marks": {
+  "photo-spot": [38, 19],
+  "vending-machine": [53, 10],
+  "hau": [50, 13],
+  "gladion": [28, 15],
+  "looker": [48, 11],
+  "plumeria": [21, 20]
+ },
+ "areas": {
+  "choke-acerola-desert": [35, 2, 36, 2]
+ }
+}

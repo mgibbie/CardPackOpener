@@ -1,0 +1,55 @@
+{
+ "name": "AlolaTenCaratHill_WestLedge",
+ "about": "the open ledge at the end of the long passage: hewn steps go up to a shelf of bare rock with one block of stone on it like a table, and the sea lies far below on two sides",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaCragMelemele"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCC.....ss..CCCCC",
+  "wCmmmmmm.sss...CCC",
+  "wCmmmmmm..sss.;;CC",
+  "wCmmmmmm..sss.;;CC",
+  "wCmmmmmm.sss..;;CC",
+  "wCmmSSmmsss....CCC",
+  "wCC.sssssss...CCCC",
+  "wCC..ssss...CCCwww",
+  "wwCCCCCCCCCCCwwwww",
+  "wwwCCCCCCCCCwwwwww",
+  "wwwwwwwwwwwwwwwwww"
+ ],
+ "shelves": [
+  [
+   [1, 4],
+   [7, 4],
+   [7, 8],
+   [1, 8]
+  ]
+ ],
+ "stamps": [
+  {"what": "cave mouth", "x": 10, "y": 1, "name": "way-in" },
+  {"what": "small boulder on rock", "x": 2, "y": 7 },
+  {"what": "small boulder on rock", "x": 6, "y": 5 },
+  {"what": "palm", "x": 12, "y": 4 },
+  {"what": "banana plant", "x": 8, "y": 4 },
+  {"what": "hibiscus", "x": 12, "y": 9 },
+  {"what": "hibiscus", "x": 5, "y": 3 },
+  {"what": "hibiscus", "x": 3, "y": 9 },
+  {"what": "fern", "x": 14, "y": 8 },
+  {"what": "fern", "x": 4, "y": 3 },
+  {"what": "fern", "x": 9, "y": 10 },
+  {"what": "fern", "x": 8, "y": 7 },
+  {"what": "pedestal", "x": 4, "y": 5 }
+ ],
+ "items": [
+  {"x": 14, "y": 7, "item": "SUPER_POTION" },
+  {"x": 5, "y": 10, "item": "ULTRA_BALL" }
+ ],
+ "marks": {
+  "pedestal": [4, 7]
+ }
+}

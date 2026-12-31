@@ -1,0 +1,176 @@
+# White steps, above the canyon, above the island, above the clouds. Up here one speaks quietly, because the sky is so near.
+place Altar of The Sunne   kind route, ground LAYOUT_ALOLA_ALTAR_OF_THE_SUNNE, section Altar
+	south -> Vast Poni Canyon Trial Bowl, offset 0
+
+	fly @12,24
+	sign @4,21 "NOBODY BUILT THIS ALTAR FOR A FIGHT. PLEASE THINK OF THAT."
+	shut @choke-dusk, back down, until sky black "Between the two beasts of stone there is only air. It feels stretched, like the skin of a drum."
+	person LILLIE lillie#altar @12,17, faces down, here if canyon trial and not flutes played and not sky black
+		"I waited for you. One should not do this kind of thing alone."
+	scene Two flutes   once, step on @11,20..@13,20, if canyon trial and not flutes played and not sun beast and not moon beast and not sky black
+		you walk to @12,18
+		LILLIE "{player}. We are there."
+		LILLIE "I waited for you. I have learned that one can go alone, and that one doesn't HAVE to."
+		LILLIE "I'll take the moon side. You take the sun. I practised, on the way. It sounds like a kettle. But it is a tune."
+		LILLIE walks to @19,16
+		you walk to @5,16
+		LILLIE faces up
+		you face up
+		"You play. She plays. It is not beautiful, and it does not quite fit, and then all of a sudden it fits."
+		shake
+		black
+		you walk to @11,18
+		LILLIE walks to @13,18
+		you face up
+		COSMOEM appears at @12,15
+		light
+		LILLIE "NEBBY!"
+		"The small, hard, dark thing has floated out of the bag. It hangs over the platform, and out of the disc on the wall falls light, as wide as a door, straight on to it."
+		black
+		COSMOEM vanishes
+		if day:
+			SOLGALEO appears at @12,15
+			light
+			cry SOLGALEO
+			"Where the stone was stands a white lion, with the sun on its brow. It looks round, as one looks round one's own room after a long journey."
+			black
+			SOLGALEO vanishes
+			set sun beast
+			set flutes played
+			light
+		else:
+			LUNALA appears at @12,14
+			light
+			cry LUNALA
+			"Where the stone was somebody opens two wings, and there is a night in them, with all its stars. It looks round, as one looks round one's own room after a long journey."
+			black
+			LUNALA vanishes
+			set moon beast
+			set flutes played
+			light
+		LILLIE "...You have got so BIG."
+		LILLIE "It said PEW! {player}, did you hear? Quite deep! But it was a PEW!"
+		LILLIE "Come. Up there, to the two beasts of stone. The sky is quite thin there. I can feel it on my EARS."
+		black
+		LILLIE vanishes
+		light
+	person SOLGALEO SOLGALEO#altar @12,15, faces up, here if sun beast and not sky black
+		cry SOLGALEO ; "It is looking up at the sky between the two beasts of stone. Its mane is standing on end."
+	person LUNALA LUNALA#altar @12,15, faces up, here if moon beast and not sky black
+		cry LUNALA ; "It is looking up at the sky between the two beasts of stone. All its stars have gone small."
+	mould dark-thing(BEAST, KIND, JOINED)
+		scene The dark thing over KIND   once, step on @11,13..@13,13, if BEAST and flutes played and not light back and not sky black
+			black
+			you walk to @12,13
+			you face down
+			LILLIE appears at @13,14
+			light
+			LILLIE "NEBBY. Can you open the sky? Once more? My MOTHER is in there."
+			shake
+			"The sky over the two beasts of stone tears open. But nobody has opened it. Somebody comes OUT."
+			black
+			GUZMA appears at @12,11
+			LUSAMINE appears at @11,11
+			light
+			GUZMA "Shut it! SHUT IT! Shut the hole!"
+			LILLIE "MOTHER!"
+			GUZMA "She's alive. I carried her. The jellyfish let go of her, because... because there was something BEHIND it. The jellyfish ran AWAY, do you understand? From IT!"
+			"Something black falls out of the sky. It has no face. It has edges."
+			cry NECROZMA
+			shake
+			black
+			KIND vanishes
+			NECROZMA appears at @10,15
+			light
+			"It does not even look at you. It falls on the shining beast like a shadow on a lamp. And then there is only ONE of them left."
+			LILLIE "NEBBY! No! Let it GO!"
+			heal
+			battle wild JOINED, boss, no catching
+				gone: "It staggers. For a moment you see NEBBY's eyes, very far down inside."
+				ran: "It has already forgotten you. It is looking at the sun."
+			"Then it raises its head, and drinks."
+			black
+			wait 1
+			"First the sea goes dark. Then the islands. Then the sky. It does not get night. Night has stars."
+			NECROZMA vanishes
+			DULSE appears at @11,15
+			ZOSSIE appears at @13,15
+			light
+			DULSE "So. Now you know what it looks like at home."
+			LILLIE "It has flown back through the hole. With NEBBY. {player}... it has taken NEBBY with it."
+			ZOSSIE "It's flown to US! Because the last bit of light is there! On our TOWER!"
+			DULSE "There is a second one of those beasts. The other half. It has slept in our city ever since the light went. It has woken up. Just now. It is standing behind you."
+			"Something large and warm breathes on the back of your neck."
+			DULSE "It will carry ONE. We argued about which of us three goes. It has decided."
+			LILLIE "I'm staying with MOTHER. You go. You always bring everybody back. Bring me NEBBY."
+			GUZMA "...I'll carry them down. Both, if I have to. Somebody's WAITING for me? PLUMERIA? ...What sort of idiot is she?"
+			set sky black
+			black
+			LILLIE vanishes
+			LUSAMINE vanishes
+			GUZMA vanishes
+			DULSE vanishes
+			ZOSSIE vanishes
+			light
+	use dark-thing(sun beast, SOLGALEO, NECROZMA_DUSK_MANE)
+	use dark-thing(moon beast, LUNALA, NECROZMA_DAWN_WINGS)
+	scene After NEBBY   every time, step on @hole, if sky black and not light back
+		ask "The hole stands open. The great beast lowers its back. Climb up?"
+			yes:
+				black
+				shake
+				wait 1
+				warp to Ultra Megalopolis@landing
+			no:
+				"It waits. It has waited so long, it can manage this, too."
+				you walk to @12,10
+				end
+	scene Through the sky   every time, step on @hole, if light back
+		choose "The sky opens. Where to?" White holes, Dark worlds, Coloured holes, The city
+			White holes:
+				choose "It smells of..." Salt, Rain, Dust, Rust
+					Salt: black ; shake ; warp to Ultra Deep Sea@landing
+					Rain: black ; shake ; warp to Ultra Jungle@landing
+					Dust: black ; shake ; warp to Ultra Desert@landing
+					Rust: black ; shake ; warp to Ultra Ruin@landing
+					leave: you walk to @12,10 ; end
+			Dark worlds:
+				choose "It sounds like..." Thunder, Paper, Silence
+					Thunder: black ; shake ; warp to Ultra Plant@landing
+					Paper: black ; shake ; warp to Ultra Forest@landing
+					Silence: black ; shake ; warp to Ultra Crater@landing
+					leave: you walk to @12,10 ; end
+			Coloured holes:
+				if not alola champion:
+					"The coloured ones are only shimmering. They are still thin as the skin on warm milk. They want a rest first."
+					you walk to @12,10
+					end
+				choose "Which colour?" Blue, Red, Green, Yellow
+					Blue: black ; shake ; warp to Ultra Space Water Wilds@landing
+					Red: black ; shake ; warp to Ultra Space Cliff Wilds@landing
+					Green: black ; shake ; warp to Ultra Space Forest Wilds@landing
+					Yellow: black ; shake ; warp to Ultra Space Cave Wilds@landing
+					leave: you walk to @12,10 ; end
+			The city: black ; shake ; warp to Ultra Megalopolis@landing
+			leave: you walk to @12,10 ; end
+	scene Light   once, on enter, if light back and sky black and not nebby greeted
+		"The sun is rising. It is the wrong time for it. Nobody complains."
+		black
+		LILLIE appears at @13,17
+		light
+		LILLIE "You're BACK! {player}! It has got light! And NEBBY fell out of the sky, right on top of me! It is so HEAVY now!"
+		LILLIE "MOTHER opened her eyes. She said: your ribbon is crooked. Then she cried. Then she tied it for me."
+		LILLIE "GLADION is coming with the boat. She has to lie down for a long time. The doctor says: the poison is slow, but we are slower. That's meant to be GOOD."
+		LILLIE "GUZMA is sitting down there on the steps. PLUMERIA hit him. And then she did not let go of him for ten minutes. They both said that they had something in their eye."
+		LILLIE "Go to SEAFOLK, {player}. Everybody is out on the piers, in the light, in their pyjamas. And MINA has unbolted her hatch! She says she has had an IDEA."
+		LILLIE "And... thank you. That's too small a word. I'll look for a bigger one."
+		set nebby greeted
+		black
+		LILLIE vanishes
+		light
+	item Ultra Ball @2,24
+	read @flute-stand-sun "A stand of white stone. The hollow in it is as long as a flute. On the rim somebody has carved a small sun with a face. It is grinning."
+	person STARLIGHT ITEM_BALL#moon @flute-stand-moon, here if sky black and nebby caught and alola champion and night
+		ask "In the hollow of the moon's stand there is water, though it has not rained. In the water stands another altar, upside down. Touch it?"
+			yes: "The water is not wet." ; black ; shake ; warp to Mirrored Altar@landing
+			no: "The other altar waits. The other you has shaken its head, too. A moment LATER."

@@ -1,0 +1,45 @@
+{
+ "name": "GalarIronRuins",
+ "about": "IRON RUINS: a grey giant of steel, and a door that wants to hear you whistle",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarTitans"],
+ "warps": [
+  {"x": 8, "y": 13, "name": "mat", "from": "down"},
+  {"x": 9, "y": 13, "name": "mat", "from": "down"}
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMM",
+  "MMWWWWWWWWWWWWWWMM",
+  "MMWWWWWWWWWWWWWWMM",
+  "MMWWWWWWWWWWWWWWMM",
+  "MMWWWWWWWWWWWWWWMM",
+  "MM..............MM",
+  "MM..............MM",
+  "MM..............MM",
+  "MMM............MMM",
+  "MMM............MMM",
+  "MMMMM........MMMMM",
+  "MMMMM........MMMMM",
+  "MMMMMMM....MMMMMMM",
+  "MMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "idol, grey", "x": 6, "y": 0},
+  {"what": "mat", "x": 8, "y": 13, "name": ""},
+  {"what": "great plate", "x": 8, "y": 6},
+  {"what": "great plate", "x": 5, "y": 7},
+  {"what": "great plate", "x": 11, "y": 7},
+  {"what": "great plate", "x": 8, "y": 8},
+  {"what": "great plate", "x": 5, "y": 9},
+  {"what": "great plate", "x": 11, "y": 9},
+  {"what": "great plate", "x": 8, "y": 10},
+  {"what": "pillar", "x": 2, "y": 2},
+  {"what": "pillar", "x": 4, "y": 2, "name": "p2"},
+  {"what": "pillar", "x": 12, "y": 2, "name": "p3"},
+  {"what": "pillar", "x": 14, "y": 2, "name": "p4"},
+  {"what": "cracked slab", "x": 14, "y": 7, "name": "s13"},
+  {"what": "cracked slab", "x": 3, "y": 8, "name": "s14"},
+  {"what": "cracked slab", "x": 7, "y": 12, "name": "s15"}
+ ],
+ "marks": {"titan-statue": [8, 6], "titan": [8, 7]}
+}

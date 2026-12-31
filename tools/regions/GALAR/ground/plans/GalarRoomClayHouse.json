@@ -1,0 +1,89 @@
+{
+ "name": "GalarRoomClayHouse",
+ "about": "a clay house in the canyon: a great bird's harness and the rider's cap on the wall, the potter's wheel under the shelf, and among the pots one that looks back",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarClayroom",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWW",
+  "WWWWWWWWWW",
+  "WWWWWWWWWW",
+  "..........",
+  "...cccc...",
+  "...cccc...",
+  "...cccc...",
+  "..........",
+  ".........."
+ ],
+ "stamps": [
+  {
+   "what": "pottery shelf",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "bird's harness",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "rider's cap",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "what": "niche with a lamp",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "what": "pot that looks back",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "low round table on woven rug",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "violet cushion on woven rug",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "red cushion on woven rug",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "potter's wheel",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "cracked pot",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "what": "bed on a step",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "cactus",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 8,
+   "name": "mat"
+  }
+ ]
+}

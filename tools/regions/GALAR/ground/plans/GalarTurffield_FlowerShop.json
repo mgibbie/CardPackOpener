@@ -1,0 +1,48 @@
+{
+ "name": "GalarTurffield_FlowerShop",
+ "about": "TURFFIELD, the flower shop: so many flowers that the counter is hard to find; it stands on the far side from the door, behind a stand and buckets set right in the way",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarBlooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww"
+ ],
+ "stamps": [
+  {"what": "wall of flowers", "x": 0, "y": 0},
+  {"what": "hanging basket", "x": 4, "y": 0},
+  {"what": "tall mirror", "x": 6, "y": 0},
+  {"what": "hanging basket", "x": 7, "y": 0},
+  {"what": "wall of flowers", "x": 9, "y": 0},
+  {"what": "stand of flowers", "x": 0, "y": 4},
+  {"what": "counter under flowers", "x": 8, "y": 4},
+  {"what": "bucket of violet flowers", "x": 12, "y": 4},
+  {"what": "stand of flowers", "x": 4, "y": 6},
+  {"what": "bucket of red flowers", "x": 7, "y": 4},
+  {"what": "bucket of yellow flowers", "x": 7, "y": 7},
+  {"what": "bucket of violet flowers", "x": 0, "y": 8},
+  {"what": "bucket of red flowers", "x": 11, "y": 7},
+  {"what": "bucket of yellow flowers", "x": 12, "y": 8},
+  {"what": "bucket of violet flowers", "x": 12, "y": 6},
+  {"what": "mat", "x": 2, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 9, "y": 8, "who": "WOMAN_2", "faces": "up"},
+  {"x": 3, "y": 4, "who": "LITTLE_GIRL", "faces": "left"}
+ ],
+ "marks": {
+  "counter": [9, 6],
+  "seller": [9, 4]
+ }
+}

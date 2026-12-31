@@ -1,0 +1,88 @@
+# Forty old boards over a gorge. NEBBY in the middle, three SPEAROW round it, and below, a great deal of air.
+place Plank Bridge   kind route, ground LAYOUT_ALOLA_PLANK_BRIDGE, section Mahalo Trail and Plank Bridge
+	west -> Mahalo Trail, offset -2
+	door @ruins-door -> Ruins of Conflict@mat   closed until alola champion by HOKUAO "Shut. TAPU KOKO opens it for a CHAMPION of these islands."
+
+	sign @ruins-sign "RUINS OF CONFLICT." "TAPU KOKO LIVES HERE. KNOCK WITH YOUR HEART."
+	person LILLIE lillie @lillie, faces right, until bridge saved
+		"I cannot... I cannot go out there. My feet will not do it."
+	person NEBBY COSMOG @nebby, faces right, until bridge saved
+		"It is shaking, and it is shining a little."
+	person BIG SPEAROW SPEAROW#one @spearow-1, faces right, until bridge saved
+		cry SPEAROW ; "It does not even look at you."
+	person LOUD SPEAROW SPEAROW#two @spearow-2, faces left, until bridge saved
+		cry SPEAROW ; "It does not even look at you."
+	person THIN SPEAROW SPEAROW#three @spearow-3, faces left, until bridge saved
+		cry SPEAROW ; "It does not even look at you."
+	scene Out on the boards   once, step on @1,7..@1,9, until bridge saved
+		LILLIE !
+		LILLIE faces left
+		LILLIE "Please! Oh, please! You there, with the cap!"
+		you walk to @5,8
+		LILLIE faces left
+		LILLIE "It got out of the bag. It always gets out of the bag! Now it is out there, and those birds are after the shining."
+		LILLIE "I want to go to it, and my feet stay here. Can you... can you go?"
+		LILLIE walks to @6,7
+		LILLIE faces right
+		you walk to @13,8
+		BIG SPEAROW faces you
+		cry SPEAROW
+		battle wild SPEAROW, no catching
+			gone: "It flutters off, very offended. The other two come instead."
+			ran: "It flutters off. The other two come instead."
+		BIG SPEAROW vanishes
+		cry SPEAROW
+		"You stand in front of the little one and pull your cap down."
+		NEBBY jumps
+		cry COSMOG
+		shake
+		"It shines. All at once it shines so hard that you can see your own bones."
+		"And under you, the oldest rope of the oldest bridge gives up."
+		LILLIE "NEBBYYY!"
+		black
+		LOUD SPEAROW vanishes
+		THIN SPEAROW vanishes
+		sound LEDGE
+		wait 1
+		cry TAPU_KOKO
+		"Air. A great deal of air. Then something yellow, faster than falling."
+		NEBBY vanishes
+		you walk to @6,8
+		light
+		LILLIE faces you
+		you face up
+		LILLIE "You are here. You are both here! I had my eyes shut. I counted to three, and at two you stood there."
+		LILLIE "That was TAPU KOKO. The guardian of this island. They say he is moody. They never say that he is kind."
+		"There is something in your hand that was not there before. A stone, and it sparkles."
+		sound item_get
+		LILLIE "This is NEBBY. I... look after it. I cannot tell you more. Please tell nobody that it exists."
+		LILLIE "I am LILLIE. I live at the professor's. I have no POKéMON of my own, and I do not like it when they fight."
+		LILLIE "But I was glad that yours did. Is that very wrong?"
+		LILLIE "Down in the town they are waiting for you. HALA was running up and down and shouting for a CHAMPION. Come! I know the way, now that I have run it."
+		set bridge saved
+		black
+		warp to Iki Town@18,3
+	person HOKUAO belt#ruins @27,8, faces down
+		before alola champion: "The way in is shut. TAPU KOKO opens it for a CHAMPION of these islands." "I have stood here for a year in case I become one by standing."
+		then: "It is open! For you. I tried to slip in after you, and it was shut again."
+	person backpacker#west @5,6, faces right
+		before bridge saved: "Do not look down, they said. So I looked down." "Now I live here."
+		then: "The bridge fell, and an hour later it hung there again." "I have stopped asking questions on this island."
+
+	# ---- the sun or the moon, at rest
+	person LILLIE lillie#farewell @28,11, faces up, here if crater free and not nebby caught
+		"NEBBY wants to ask you something. I think I know what it is. That is why I have been crying a little. It is a good sort."
+	mould nebby-stands(WHO, BEAST, AT)
+		standing WHO#farewell AT, here if BEAST and crater free and not nebby caught
+			cry WHO ; "It looks at LILLIE for a long time. Then it stands in front of you, and waits."
+			fight, boss
+				gone: set nebby caught ; "It puts its forehead against LILLIE's, and goes home through the air."
+				caught: set nebby caught ; "Still warm, the ball. Like the stone, back then on this bridge."
+				ran: "It lies down in the grass. It has time."
+	use nebby-stands(SOLGALEO, sun beast, @solgaleo-lunala)
+	use nebby-stands(LUNALA, moon beast, @29,11)
+	person LILLIE lillie#thanks @27,11, faces up, from nebby caught, until feast over
+		"It was so small that it fitted into a hat. Now I would fit into ITS hat."
+		"Go up to the LEAGUE, {player}. I shall come too. I have good shoes now."
+	item Miracle Seed @33,10
+	wild grass: CATERPIE 15, PIKIPEK 13, BUNEARY 13, YUNGOOS 12, RATTATA_ALOLA 12, BONSLY 10, SPARRUFF 8, ROCKRUFF 7, GRUBBIN 5, LEDYBA 3, SPINARAK 3, MUNCHLAX 3, METAPOD 2, PICHU 2, HAPPINY 1, PIKACHU 1, SUDOWOODO 1, SNORLAX 1

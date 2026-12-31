@@ -1,0 +1,54 @@
+{
+ "name": "AlolaRuinsOfHope",
+ "about": "the outer hall of the ruins: water runs down the walls in three places and stands in the floor, and one violet line runs from the mat to the inner door with an arm to each of the three holes; three heavy stones wait, each in the row of its hole",
+ "kind": "cave",
+ "sheet": ["hoenn", "AlolaRuin", "Building"],
+ "warps": [
+  {"x": 10, "y": 1, "name": "inner-door", "from": "up"}
+ ],
+ "marks": {"hapu": [10, 12]},
+ "reasons": [
+  {"what": "nobody, door, sign or item", "why": "a hall of prayer: its blocks, holes and water are what one meets"}
+ ],
+ "plan": [
+  "MMMMMMMMMXXXMMMMMMMMMM",
+  "MDDDDDDDM.u.MDDDDDDDMM",
+  "MDDDDDDDM.u.MDDDDDDDMM",
+  "MDDDDDDDM.u.MDDDDDDDMM",
+  "M...ww....u......ww.MM",
+  "M...wwww..u......ww.MM",
+  "M...wwww..u.........MM",
+  "M.........uuuuu.....MM",
+  "M.........u.........MM",
+  "M.uuuuuuuuu.......MMMM",
+  "M.........u.......MMMM",
+  "M...MMMM..u......DDDDM",
+  "M...DDDD..u......DDDDM",
+  "M...DDDD..u......DDDDM",
+  "M...DDDD..u......wwwwM",
+  "MM..wwww..u......wwwwM",
+  "MM........uuuuuu.....M",
+  "MMMMMM....u....M.....M",
+  "MMMMMM....u....MMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 10, "y": 19, "name": "mat"},
+  {"what": "water down the wall", "x": 4, "y": 1},
+  {"what": "water down the wall", "x": 17, "y": 1},
+  {"what": "water down the wall", "x": 18, "y": 11},
+  {"what": "water down the wall", "x": 5, "y": 12},
+  {"what": "carved wall", "x": 12, "y": 1},
+  {"what": "hole for a block, purple", "x": 2, "y": 9},
+  {"what": "hole for a block, purple", "x": 14, "y": 7},
+  {"what": "hole for a block, purple", "x": 16, "y": 16},
+  {"what": "block, purple", "x": 2, "y": 14},
+  {"what": "block, purple", "x": 14, "y": 11},
+  {"what": "block, purple", "x": 12, "y": 15},
+  {"what": "fire bowl", "x": 8, "y": 3},
+  {"what": "fire bowl", "x": 12, "y": 4},
+  {"what": "tiki", "x": 6, "y": 17},
+  {"what": "tiki", "x": 14, "y": 17},
+  {"what": "table of gifts", "x": 13, "y": 4}
+ ]
+}

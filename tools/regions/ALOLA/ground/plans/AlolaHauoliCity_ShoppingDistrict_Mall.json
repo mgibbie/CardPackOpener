@@ -1,0 +1,263 @@
+{
+ "name": "AlolaHauoliCity_ShoppingDistrict_Mall",
+ "about": "a fountain between the shops, a stage for the RIDE show behind it",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaMall",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWJJJJJJWWWWWWWWWWWWWWWWWWW",
+  "WWWWWJJJJJJWWWWWWWWWWWWWWWWWWW",
+  "..............................",
+  "..............................",
+  "..............................",
+  "..............................",
+  "..............rr..............",
+  "..............rr..............",
+  "..............rr..............",
+  "IIIIIIII......rr......IIIIIIII",
+  "WWWWWWWW..............WWWWWWWW",
+  "WWWWWWWW..............WWWWWWWW",
+  "..............................",
+  "..............................",
+  "..............................",
+  "..............rr..............",
+  "..............rr..............",
+  "..............rr..............",
+  "..............rr..............",
+  "..............rr.............."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 14,
+   "y": 19,
+   "name": "mat"
+  },
+  {
+   "what": "stage of the riders",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "fountain",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "what": "front of a shop",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "counter with a till",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "what": "necklaces",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "counter with a till",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "stairs up",
+   "x": 26,
+   "y": 0,
+   "name": "battle-buffet-door"
+  },
+  {
+   "what": "front of a shop that is shut",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "front of a berry shop",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "what": "window",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "what": "stones under glass",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "what": "front of a book shop",
+   "x": 25,
+   "y": 10
+  },
+  {
+   "what": "disc machine",
+   "x": 22,
+   "y": 11
+  },
+  {
+   "what": "trays of discs",
+   "x": 26,
+   "y": 13
+  },
+  {
+   "what": "palm in a tub",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "palm in a tub",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "what": "bench",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "what": "bench",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "what": "bench",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "what": "bench",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "what": "palm in a tub",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "what": "palm in a tub",
+   "x": 0,
+   "y": 17
+  }
+ ],
+ "people": [
+  {
+   "x": 3,
+   "y": 3,
+   "who": "MART_EMPLOYEE",
+   "faces": "down"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "who": "SINNOH_LADY",
+   "faces": "down"
+  },
+  {
+   "x": 4,
+   "y": 12,
+   "who": "OLD_MAN",
+   "faces": "down"
+  },
+  {
+   "x": 26,
+   "y": 12,
+   "who": "GENTLEMAN",
+   "faces": "down"
+  },
+  {
+   "x": 20,
+   "y": 7,
+   "who": "EXPERT_M",
+   "faces": "left"
+  },
+  {
+   "x": 11,
+   "y": 14,
+   "who": "LITTLE_BOY",
+   "faces": "right"
+  },
+  {
+   "x": 18,
+   "y": 13,
+   "who": "WOMAN_3",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "antiques": [
+   4,
+   15
+  ],
+  "clothes": [
+   3,
+   5
+  ],
+  "boutique": [
+   7,
+   5
+  ],
+  "tutors": [
+   26,
+   15
+  ],
+  "mr-hype": [
+   20,
+   7
+  ],
+  "ride-show": [
+   14,
+   4
+  ],
+  "bewear": [
+   16,
+   4
+  ],
+  "janitor": [
+   24,
+   17
+  ],
+  "smear-1": [
+   2,
+   7
+  ],
+  "smear-2": [
+   10,
+   6
+  ],
+  "smear-3": [
+   22,
+   4
+  ],
+  "smear-4": [
+   18,
+   16
+  ],
+  "smear-5": [
+   6,
+   17
+  ],
+  "smear-6": [
+   28,
+   8
+  ]
+ },
+ "reasons": [
+  {
+   "what": "bench",
+   "why": "four seats set evenly round the fountain"
+  },
+  {
+   "what": "palm in a tub",
+   "why": "two frame the stage and two the way out"
+  }
+ ]
+}

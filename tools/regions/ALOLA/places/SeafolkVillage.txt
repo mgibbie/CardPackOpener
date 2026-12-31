@@ -1,0 +1,213 @@
+# A town without one street. Piers, ropes, and ships painted like beasts of the sea, and nobody here says GO. They say CAST OFF.
+place Seafolk Village   kind town, ground LAYOUT_ALOLA_SEAFOLK_VILLAGE
+	north -> Poni Wilds, offset 0
+	door @huntail-boat-door -> room Huntail Boat
+	door @steelix-boat-door -> room Steelix Boat
+	door @whiscash-boat-door -> room Whiscash Boat   closed until light back "The hatch is bolted. Behind it somebody is snoring in colour."
+	door @boat-builders-workshop-door -> room Boat Builder's Workshop
+
+	fly @fly-landing
+	sign @village-sign "SEAFOLK VILLAGE." "IF IT ROCKS, IT IS NOT YOU."
+	sign @workshop-sign "BOATS, NEW AND MENDED." "ALSO: ONE CHAIR, VERY GOOD, FOR SALE."
+	# ---- the ferry
+	person FERRY SKIPPER sailor#ferry @36,35, faces left
+		choose "The ferry goes everywhere. Slowly, but everywhere. Where to?" Malie City, Heahea City, Hau'oli City, Aether Paradise
+			Malie City: "Cast off!" ; black ; warp to Malie City Pier@ferry
+			Heahea City: "Cast off!" ; black ; warp to Heahea City@ferry
+			Hau'oli City: "Cast off!" ; black ; warp to Hau'oli Marina@ferry
+			Aether Paradise: "Cast off!" ; black ; warp to Aether Paradise Front Dock@ferry
+			leave: "Then not. The sea has never run away from anybody yet."
+	# ---- the first day on PONI
+	person LILLIE lillie#pier @lillie, faces right, here if poni reached and not chief asked
+		"I was not sick. Not ONCE. Well, once. But I did not tell NEBBY."
+	scene New shoes on old planks   once, step on @33,35..@33,38, until chief asked
+		LILLIE faces you
+		LILLIE "{player}! We are on PONI! I stood right at the front, all the way, and the wind took my old hat. I let it GO."
+		LILLIE "The book says: whoever wants to go to the altar must ask the kahuna. I have already asked eleven people who the kahuna is. They all looked at their feet."
+		LILLIE "Only the old man over there, with the rowing boat, said: come here, child, and sit down first."
+		LILLIE walks to @25,35
+		LILLIE "This way! I am walking AHEAD! Look!"
+		set lillie ahead
+		black
+		LILLIE vanishes
+		light
+	person LILLIE lillie#chief @21,35, faces left, here if lillie ahead and not hapu met and not hapu kahuna
+		before chief asked: "This is the CHIEF. He knows every story here. He tells them in the order in which he remembers them."
+		then: "HAPU! The girl with the big horse! She must know something about it. I shall go on ahead, up the path. I am quite fast these days!"
+	person CHIEF old_man_1#chief @20,34, faces right
+		before chief asked: "The altar? Yes. Up at the back of the canyon. My grandmother heard two flutes there, once. She said it was as if the sky were clearing its throat." "The kahuna would know the way. But PONI hasn't had one. Not since the old man on the farm died. The stone never fell for anybody again." "Go and see his granddaughter. HAPU. North through the wilds, then east, along the old road. Tell her the CHIEF sends you, and that she still owes me a basket." ; set chief asked
+		before hapu kahuna: "The rowing boat? That goes to EXEGGUTOR ISLAND. I row nobody across without a kahuna's word. That's not spite. The reefs know that rule, too."
+		before flute found:
+			"The stone FELL? For little HAPU? ...I've got something in my eye. It's the salt."
+			ask "Out to EXEGGUTOR ISLAND?"
+				yes: "Sit in the middle. If something under us is bigger than the boat, don't say so." ; black ; wait 1 ; warp to Exeggutor Island@rowing-boat
+				no: "Then I'll just sit here. I'm good at that."
+		before PONI STAMP:
+			"The boat's always ready. My arms aren't, but the boat is."
+			ask "Out to EXEGGUTOR ISLAND?"
+				yes: "Sit in the middle. If something under us is bigger than the boat, don't say so." ; black ; wait 1 ; warp to Exeggutor Island@rowing-boat
+				no: "Then I'll just sit here. I'm good at that."
+		then:
+			"Four stamps. I've known people who were proud of ONE all their lives. I'm one of them."
+			ask "Out to EXEGGUTOR ISLAND?"
+				yes: "Sit in the middle. If something under us is bigger than the boat, don't say so." ; black ; wait 1 ; warp to Exeggutor Island@rowing-boat
+				no: "Then I'll just sit here. I'm good at that."
+	shut @choke-hope, back right, until hapu kahuna by CHIEF "Not without a kahuna's word."
+	# ---- the people of the piers
+	person MAGNET LADY woman_1#pier @19,28, faces left
+		before magneton shown:
+			if MAGNETON in the party: "A MAGNETON! May I? ...It has found my wedding ring! It was in the soup ladle! For YEARS!" ; give Paralyze Heal 2 "It did tingle a bit, though." ; set magneton shown
+			if not MAGNETON in the party: "I should so like to see a MAGNETON close to. I have lost something small, made of metal. I'm not saying what. My husband is standing over there."
+		before salazzle shown:
+			if SALAZZLE in the party: "So THAT is a SALAZZLE! How she looks at one! My husband has just carried the shopping in, all by himself. What IS that scent?" ; give Smoke Ball "In case he gets USED to it." ; set salazzle shown
+			if not SALAZZLE in the party: "And now I should like to see a SALAZZLE. They say she only has to look at a man and he does the washing-up."
+		before exeggutor shown:
+			if EXEGGUTOR_ALOLA in the party: "It doesn't fit into the picture! It doesn't fit into the VILLAGE! Hallo up there!" ; give Heart Scale 2 "It has dropped something on my head. That's surely lucky." ; set exeggutor shown
+			if not EXEGGUTOR_ALOLA in the party: "One last one! An EXEGGUTOR, one of the LONG ones! From here I only ever see their heads, over there above the island."
+		then: "Now I've seen everything. Well. Three things. But those I've seen PROPERLY."
+	trainer KIRA beauty#sylveon @36,24, faces left, class Sylveon User, from masters asked
+		SYLVEON
+		meet "KAGETORA sent you? With the peas? Oh, he hasn't changed a BIT!" "SYLVEON has not fought for ages. She ties her ribbons round people, that's all. Come, my sweet. One more time, as we used to."
+		beaten "And she has tied one round YOU! Then it was a good fight."
+		won: set kira found ; "Tell him that I'm coming on THURSDAY. And that I'm bringing the peas MYSELF."
+		talk "She always wanted to be the prettiest of the eight. I told her: you are the KINDEST. She was cross for a week."
+	person beauty#wait @36,25, faces left, until masters asked
+		"I live on the smallest boat. There's room on it for one, and for eight ribbons."
+	trainer MARCUS tourist-m#egg @25,14, faces right, class Sightseer, from alola champion
+		EXEGGCUTE
+		meet "Look! LOOK! It's GOLDEN! Eleven thousand EXEGGCUTE have I looked at, and THIS one's golden! I have to show it to SOMEBODY!"
+		beaten "It's just as golden as before! Isn't it BEAUTIFUL?"
+		won: give Nugget "It lay in the nest. I think that they are related."
+		talk "Six heads, and every one of them says GOOD MORNING. I need half an hour until I can go and have breakfast."
+	person tourist-m#pier @26,10, faces right
+		"I've paid for a FIRM bed. It's firmly tied to a boat."
+	person woman_1#trade @28,20, faces left
+		trade GRANBULL for SHELLOS named PONI, holding Shell Bell
+			ask "I've got a SHELLOS from the western sea. It leaves wet patches on the bed. I'd rather have something that BARKS. A GRANBULL?"
+			done "Oh, what a FACE! Nobody will ever dare to sell me anything at the door again!"
+			no "Then it goes on dripping. I've put a bowl under it."
+	person little_girl#jump @33,36, faces down
+		"I can jump from boat to boat, right round the village, without touching a plank! Except for one plank. It's a BAD plank."
+	person schoolboy#fish @15,11, faces up
+		"Dad painted our boat like a WAILORD. A WAILORD came by yesterday, and looked at it for a long time. I think it was a compliment."
+	person fisher#south @13,28, faces down
+		"One eye's on the float, the other's on the wife. Both bob."
+	person fisher#west @5,20, faces down
+		before hapu kahuna: "HAPU used to sit here with her grandfather. He caught nothing, she caught everything. He was so proud that he told it in every harbour."
+		then: "The new kahuna came by today. She caught a fish, looked at it, and put it back. Just like the old man."
+	person sailor#workshop @49,14, faces up
+		"I know the names of all the winds. There's one I'm not allowed to say in front of the children."
+	person lass#east @52,27, faces up
+		before light back: "MINA has bolted her hatch. When she paints she doesn't hear. When she doesn't paint she SLEEPS. You've got no chance."
+		then: "MINA's up! The whole pier smells of paint and toast! It's one of HER days!"
+	person old_woman#letter @32,15, faces left
+		before letter handed: "I threw a letter into the sea, for my sister on MELEMELE. It has got my new address in it. If it doesn't arrive I'll move back. Then the old one's right again."
+		then: "She's WRITTEN! By bottle! It arrived in my FISH!"
+	wild water: KRILOWATT 8
+	wild rods: MAGIKARP 71, WAILMER 50, DHELMISE 19, KRILOWATT 8, GYARADOS 3, WAILORD 3
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("X Attack, X Defend, X Speed, X Special, X SpDef, X Accuracy, Dire Hit, Guard Spec")
+		use cafe(Tapu Cocoa)
+		person DRAGON TUTOR dragon#draco @4,6, faces right
+			teaches Draco Meteor for money 8000
+		person WIND TUTOR old_man_2#ascent @11,5, faces down
+			teaches Dragon Ascent for money 8000
+
+	room Huntail Boat   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_HUNTAIL_BOAT
+		person TRADER sailor#trader @6,6, faces down
+			before trader gift given: "Goods from all the seas! Half of it I bought, half of it swam past!" "That there is a WING. Of stone. Nobody wanted it. Then it MOVED." ; give Magmarizer ; give Electirizer "These two were in the same crate. They hum at each other. Take BOTH, or I'll never get any sleep." ; set trader gift given
+			before aerodactyl taken:
+				ask "And in the back there sits what belongs to the wing. AERODACTYL. It hatched out of the ballast. It eats more than I do. Would YOU...?"
+					yes: give pokemon AERODACTYL ; "It's a hundred million years old and it cuddles up to me when there's thunder. Be good to it!" ; set aerodactyl taken
+					no: "It has to go somewhere with more ceiling. Think about it."
+			then: "It's got so quiet in here. I've started to talk to the CRATES."
+		person AERODACTYL AERODACTYL#hold @aerodactyl, faces down, until aerodactyl taken
+			cry AERODACTYL ; "It has folded itself up as small as it can. That isn't very small. It has a bucket on its head and doesn't know it."
+		read @1,7 "An open chest. Seven left boots, a compass that points at the galley, and a sign: DO NOT ASK."
+
+	room Steelix Boat   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_STEELIX_BOAT
+		person COOK cook#counter @7,3, faces down
+			"STEELIX NOODLES! One bowl, ONE noodle! It's nine metres long! Whoever bites it off gets bad luck and the bill!"
+		person HAPU hapu#noodles @hapu, faces up, from PONI STAMP
+			daily: "You eat from the left, I eat from the right. Where we meet somebody has to be polite. My grandfather was never polite." ; heal "You are full. HAPU is full. There are still three metres left." ; give Heart Scale 2
+			then: "One bowl a day. MUDSDALE is standing outside, and he is not allowed to know how good it was."
+		person LUCKY GIRL lass#punch @lucky-punch, faces left
+			once: "I hit the fortune machine with my fist, and it gave me THIS! And then it gave me everything ELSE. I had to pay for the machine." ; give Lucky Punch
+			then: "I'm paying it off in bowls of noodles. The other way round. I WASH them."
+		person sinnoh_waitress#galley @waitress, faces down
+			"Slurping is not rude here. NOT slurping is rude. The table over there is waiting for you to begin."
+		person RAICHU LOVER fan-m#raichu @5,8, faces right
+			before raichu shown:
+				if RAICHU_ALOLA in the party: "It's STANDING ON ITS TAIL! It's SURFING! In a RESTAURANT! It smells of pancakes!" ; give Thunder Stone "I was saving that for my own. But I would rather look at yours." ; set raichu shown
+				if not RAICHU_ALOLA in the party: "I've been told that the RAICHU here surf in the AIR. On their own tails. I've been here for two weeks, and I've seen NOTHING but noodles."
+			then: "I'm eating my ninth pancake. I want to know if it works with ME."
+
+	room Steelix Boat Rear Deck   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_STEELIX_BOAT_REAR_DECK
+		person fisher#hole @fisher, faces right
+			before cap fished: "The cook sawed this hole. So that the fish have a shorter way. You may have a go, my arm's asleep." ; "Something is on the line at once. It is heavy, it is round, and it isn't a fish." ; give Big Pearl ; set cap fished
+			then: "Since you were here nothing but boots come up. All LEFT ones. The trader's delighted."
+		item TM Flash Cannon @6,1
+
+	room Whiscash Boat   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_WHISCASH_BOAT
+		person MINA mina#studio @9,6, faces up, here if light back and not alola champion
+			before mina petal: "Hm? ...You are standing in the blue."
+			before nanu petal: "Orange, green, blue, red, yellow, purple. In that order, please. Otherwise it is only a bunch of flowers. ILIMA is at the CEMETERY, on MELEMELE. He is always at the cemetery. He says it's quiet there."
+			before mina trial: "You have got them all. Put them down there. Don't BREATHE."
+			then: "I'm painting you. For three days. You're the green bit in the corner. No, that's a bush. You're the bush."
+		person MINA mina#painter @9,6, faces up, here if alola champion and not third call or alola champion and fourth call
+			"I'm painting you. For three days. You're the green bit in the corner. No, that's a bush. You're the bush."
+		scene The pink petal   once, talk to MINA#studio, if light back and not mina petal
+			MINA "Hm? ...You are standing in the blue."
+			MINA "Doesn't matter. I like your footprint better than my sky."
+			MINA "It was so DARK. For one whole day. I couldn't tell one colour from another. I bolted the hatch and I thought: if it stays like that I'll have to learn the FLUTE."
+			MINA "I'm the captain here. I haven't got a trial. I never got round to it. The others all have one. With DANCING. With SOUP."
+			MINA "But now the light's back, and I've had an idea in the bath. Seven petals. Seven captains, or so. Each of them keeps one. I'll show you what comes of it."
+			MINA "The first one is mine. You get it when you have WOKEN me properly."
+			battle MINA#petal (MAWILE (Intimidate; Iron Head, Play Rough, Sucker Punch, Fire Fang), GRANBULL (Intimidate; Stone Edge, Play Rough, Earthquake, Crunch), RIBOMBEE (Shield Dust; Pollen Puff, Dazzling Gleam, Psychic, Quiver Dance))
+				beaten "Oh. I'm AWAKE. What a strange feeling."
+			heal
+			MINA "The PINK PETAL. It was behind my ear the whole time."
+			MINA "Now to ILIMA, he's got ORANGE. At the CEMETERY on MELEMELE. Tell him he owes me a brush. He'll know. He'll say he DOESN'T know."
+			set mina petal
+		scene The Rainbow Flower   once, talk to MINA#studio, if nanu petal and not mina trial
+			MINA "You have got them all. Put them down there. Don't BREATHE."
+			"She lays the seven petals in a ring on the wet picture. Pink, orange, green, blue, red, yellow, purple. She thinks. She turns the yellow one round."
+			MINA "There. THAT is my trial. You have been to every captain, and every one of them has given you something. I only said: go."
+			"The petals stick to one another. The flower opens. The whole cabin turns seven colours, and through the round window comes a humming."
+			MINA "Oh. I didn't invite HER."
+			cry RIBOMBEE
+			black
+			BIGRIBOMBEE appears at @8,7
+			light
+			"It has pollen on its trousers and is as big as a cupboard. It looks at the flower as one looks at a cake."
+			battle wild RIBOMBEE, boss, no catching
+				gone: "It sits down in the puddle of colour. Then it flies once round the room and leaves its footprints on the ceiling. MINA leaves them there."
+				ran: "It takes one single speck of pollen and is content. It leaves its footprints on the ceiling. MINA leaves them there."
+			black
+			BIGRIBOMBEE vanishes
+			light
+			heal
+			MINA "Now the picture is FINISHED. I have been looking for that bit on the ceiling for eleven years."
+			MINA "The FAIRIUM Z. The pose is: you have forgotten what you were going to do, and then you remember that it was something nice."
+			give Bright Powder "It trickles out of the flower and will not stop."
+			MINA "HAPU called. She shouted, she hasn't got a telephone. She's waiting on EXEGGUTOR ISLAND, at the very top. She says, you'll be LIFTED. I didn't ask."
+			set mina trial
+		read @9,2 "Hands, printed on the wall in every colour. The small ones are at the bottom. The biggest says KIAWE next to it, and is still smoking a little."
+
+	room Boat Builder's Workshop   ground LAYOUT_ALOLA_SEAFOLK_VILLAGE_BOAT_BUILDERS_WORKSHOP
+		person BOAT BUILDER hiker#builder @8,8, faces up
+			before alola champion: "I'm building a boat that can FLY. Up to now I've got the bit that doesn't." "Somebody's asleep in the corner. She was here before I was. She doesn't take up any room, and she turns red when one oils the saw."
+			then: "She has woken up! When the light came back over the LEAGUE she suddenly sat up! She BOWED to me! I bowed back. It cracked."
+		person ROUND ONE MAGEARNA#asleep @2,8, faces right, until alola champion
+			"Something round, under a sheet. It's as cold as a teapot. If you hold your ear to it, it ticks. Very, very slowly."
+		standing MAGEARNA @3,8, from alola champion
+			"The sheet is folded, quite neatly. Next to it stands a lady made of brass and roses. She curtsies."
+			"She lays one hand on her chest, where it glows, and looks at your POKéMON, one after the other. Then she raises her fists. Very politely."
+			cry MAGEARNA
+			fight, boss
+				gone: "She folds herself up into a ball and rolls out over the planks, into the sun. On the workbench there lies a rose made of brass."
+				caught: "In the ball it ticks. A little faster than before. It sounds like somebody who is looking forward to something."
+				ran: "She has sat down in the corner again. She is folding the sheet once more, because it was not neat enough."
+	stairs Steelix Boat@rear-deck-door <-> Steelix Boat Rear Deck@mat

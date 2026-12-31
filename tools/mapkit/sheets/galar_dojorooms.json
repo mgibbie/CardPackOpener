@@ -1,0 +1,31 @@
+{
+"set": "gTileset_GalarDojorooms",
+"game": "emerald",
+"notes": "GalarDojorooms: the MASTER DOJO's kitchen and its sleeping room, two looks. Sheet [\"hoenn\",\"GalarDojorooms\",\"Building\"]. Every wall is THREE rows high (y 0 to 2).\nKitchen: A tiled wall, k tiled floor, 'kitchen mat'; 'great pot' 6x6 needs a free place, 'steps' beside it, worktops, stove, sink and cold box against the wall.\nSleeping room: W the hall's wall, t straw floor; 'blue mat' and 'red mat' 1x2 in two rows (they are solid), 'shelves of the students' 4x4, 'round window' 3x3, 'mat', 'door with a cloth' (in the kitchen 'kitchen door').",
+"primary": "gTileset_Building",
+"letters": {
+  "W": {"name": "plaster between posts, panels below, 3 rows", "solid": true, "edges": true, "joins": "", "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  "t": {"name": "floor of straw", "edges": true, "joins": "", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}},
+  "A": {"name": "white tiles, a green line, 3 rows", "solid": true, "edges": true, "joins": "", "blob": [517, 517, 517, 518, 518, 518, 519, 519, 519], "thin": {"v": [517, 518, 519], "h": [519, 519, 519], "one": 519}},
+  "k": {"name": "floor of green tiles", "edges": true, "joins": "", "blob": [520, 520, 520, 521, 521, 521, 521, 521, 521], "thin": {"v": [520, 521, 521], "h": [520, 520, 520], "one": 520}}
+},
+"things": {
+  "kitchen mat": {"ids": [[522, 523]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "great pot": {"ids": [[null, 524, 525, 526, 527, 528], [529, 530, 531, 532, 533, 534], [535, 536, 537, 538, 539, 540], [541, 542, 543, 544, 545, 546], [547, 548, 549, 550, 551, 552], [553, 554, 555, 556, 557, 558]], "solid": [[0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]], "over": [[0, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]},
+  "steps": {"ids": [[559], [560]], "solid": [[1], [1]]},
+  "sink": {"ids": [[561, 562, 563], [564, 565, 566], [567, 568, 569]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "worktop": {"ids": [[570, 571, 572], [573, 574, 575], [576, 577, 578]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "stove": {"ids": [[579, 580, 581], [582, 583, 584], [585, 586, 587]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "cold box": {"ids": [[588, 589], [590, 591], [592, 593], [594, 595]], "solid": [[1, 1], [1, 1], [1, 1], [1, 1]]},
+  "long table": {"ids": [[596, 597, 598, 599], [600, 601, 602, 603], [604, 605, 605, 606]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]},
+  "sacks": {"ids": [[607, 608], [609, 610]], "solid": [[1, 1], [1, 1]]},
+  "blue mat": {"ids": [[611], [612]], "solid": [[1], [1]]},
+  "red mat": {"ids": [[613], [614]], "solid": [[1], [1]]},
+  "shelves of the students": {"ids": [[615, 616, 617, 618], [619, 620, 621, 622], [623, 624, 625, 626], [627, 628, 629, 630]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]},
+  "round window": {"ids": [[631, 632, 633], [634, 635, 636], [637, 638, 639]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "mat": {"ids": [[640, 641]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "wide mat": {"ids": [[640, 642, 641]], "solid": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]], "elevation": [[0, 0, 0]]},
+  "kitchen door": {"ids": [[643, 644, 645], [646, 647, 648], [649, 650, 651]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]},
+  "door with a cloth": {"ids": [[652, 653, 654], [655, 656, 657], [658, 659, 660]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2]}
+}
+}

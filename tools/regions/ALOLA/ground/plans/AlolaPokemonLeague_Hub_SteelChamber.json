@@ -1,0 +1,82 @@
+{
+ "name": "AlolaPokemonLeague_Hub_SteelChamber",
+ "about": "The hall of steel: cogs turn behind polished plates, pistons stand in two bays, and the floor itself lies over a gear",
+ "kind": "gym",
+ "sheet": [
+  "hoenn",
+  "AlolaFourhalls",
+  "Building"
+ ],
+ "plan": [
+  "XXMMMMMMMMMMMXX",
+  "XXMWWWWWWWWWMXX",
+  "MMMWWWWWWWWWMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWW.........WWM",
+  "MWW.........WWM",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "M.............M",
+  "MMMM.......MMMM",
+  "XXXM.......MXXX",
+  "XXXMMMM..MMMXXX"
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 7,
+   "y": 15,
+   "name": "mat"
+  },
+  {
+   "what": "cogs behind a plate",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "what": "cogs behind a plate",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "what": "sign one fights on",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "what": "cog under the floor",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "what": "cog under the floor",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "what": "piston",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "piston",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "cog under the floor",
+   "x": 6,
+   "y": 11
+  }
+ ],
+ "marks": {
+  "molayne": [
+   7,
+   5
+  ]
+ }
+}

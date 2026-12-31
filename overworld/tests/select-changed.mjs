@@ -145,9 +145,13 @@ export const BY_PATH = [
 	// (the region kit reads places written as .txt, and its test compiles the examples in GUIDE.md: see SOURCE_TEXT)
 	{ re: /^tools\/regionkit\/|^tools\/regions\//, suites: ['region_kit_test.mjs', 'region_engine_test.mjs'], why: 'the region kit or a region written with it changed' },
 	// (a region's ground is JSON: atlas, plans, layouts, choke points)
+	{ re: /^tools\/regions\/(flood\.mjs$|GALAR\/ground\/)/, suites: ['galar_ground_test.mjs'], why: 'the ground of Galar, or the flood that walks it, changed' },
 	{ re: /^tools\/regions\/(flood\.mjs$|KALOS\/ground\/)/, suites: ['kalos_ground_test.mjs'], why: 'the ground of Kalos, or the flood that walks it, changed' },
+	{ re: /^tools\/regions\/(flood\.mjs$|ALOLA\/ground\/)/, suites: ['alola_ground_test.mjs'], why: 'the ground of Alola, or the flood that walks it, changed' },
 	// (its story is .txt and is compiled by the suite; the kit, the table's row and the research are what it is held against)
 	{ re: /^tools\/regionkit\/.*\.mjs$|^tools\/regions\/KALOS\/|^overworld\/regions_extra\.json$|^Plans\/regions\/KALOS\.md$/, suites: ['kalos_story_test.mjs'], why: 'the story of Kalos, or the kit that compiles it, changed' },
+	// (a script closed half way goes on from its note: every script of every region, and one per region in the game itself)
+	{ re: /^overworld\/(events|scene_note|ow_scenekeep|ow_cutscenes|ow_story|ow_battleresume)\.js$/, suites: ['scene_note_test.mjs', 'scene_note_play_test.mjs'], why: 'how scripts run, or how a half-done one is kept, changed' },
 	// (the table of the regions past Sinnoh is JSON: no suite's import names it)
 	{ re: /^overworld\/regions_extra\.json$/, suites: ['region_kit_test.mjs', 'region_engine_test.mjs'], why: 'the table of the regions past Sinnoh changed' },
 ];

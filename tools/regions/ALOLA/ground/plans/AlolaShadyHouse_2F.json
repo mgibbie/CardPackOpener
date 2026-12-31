@@ -1,0 +1,42 @@
+{
+ "name": "AlolaShadyHouse_2F",
+ "about": "the upstairs corridor: rooms on one side, the balcony on the other, and the red carpet torn off board by board as far as somebody had the patience",
+ "kind": "hall",
+ "sheet": ["hoenn", "AlolaShadyhouse", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMXXXXXXMMMMMMMMMMMM",
+  "MWWWWWWWWWWMMMMMMMMWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "M..........WWWWWWWW..........M",
+  "M...oooooooooo...............M",
+  "M...oooooooooooooooooorrrrrr.M",
+  "M...ooo.....oooooooooorrrrrr.M",
+  "M...ooo....MMMMMMMM..........M",
+  "MMMMMMMMMMMMXXXXXXMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 9, "name": "balcony-door"},
+  {"what": "stairs down", "x": 25, "y": 1, "name": "stairs"},
+  {"what": "door", "x": 19, "y": 1, "name": "monitor-room-door"},
+  {"what": "door", "x": 14, "y": 2, "name": "bedroom-door"},
+  {"what": "door", "x": 2, "y": 1, "name": "south-west-room-door"},
+  {"what": "window with rain", "x": 22, "y": 1},
+  {"what": "window with rain", "x": 8, "y": 1},
+  {"what": "torn paper", "x": 11, "y": 2},
+  {"what": "skull on the wall", "x": 5, "y": 2},
+  {"what": "rubbish", "x": 26, "y": 4},
+  {"what": "table on its side", "x": 8, "y": 7},
+  {"what": "rubbish bags", "x": 1, "y": 7},
+  {"what": "rubbish", "x": 1, "y": 5}
+ ],
+ "trainers": [
+  {"x": 10, "y": 6, "who": "TEAM_AQUA_MEMBER_M", "faces": "right", "sees": 5}
+ ],
+ "people": [
+  {"x": 24, "y": 5, "who": "TEAM_AQUA_MEMBER_F", "faces": "down"}
+ ],
+ "marks": {
+  "password-door": [5, 7]
+ }
+}

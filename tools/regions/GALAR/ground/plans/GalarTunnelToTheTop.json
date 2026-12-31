@@ -1,0 +1,659 @@
+{
+ "name": "GalarTunnelToTheTop",
+ "about": "TUNNEL TO THE TOP: ledges along a wall of blue ice round a pit, and steam that rises from springs far below",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "GalarIcecave"
+ ],
+ "stamps": [
+  {
+   "what": "mouth into daylight",
+   "x": 20,
+   "y": 5,
+   "name": "north-mouth"
+  },
+  {
+   "what": "frozen fall",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "what": "frozen fall",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "what": "icicles",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "what": "icicles",
+   "x": 36,
+   "y": 3
+  },
+  {
+   "what": "icicles",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "icicles 2",
+   "x": 29,
+   "y": 6
+  },
+  {
+   "what": "icicles 2",
+   "x": 34,
+   "y": 12
+  },
+  {
+   "what": "broken wall of ice on floor",
+   "x": 6,
+   "y": 40
+  },
+  {
+   "what": "way out",
+   "x": 7,
+   "y": 46,
+   "name": "south-mouth"
+  },
+  {
+   "what": "way out",
+   "x": 38,
+   "y": 27,
+   "name": "alcove-mouth"
+  },
+  {
+   "what": "ladder down",
+   "x": 38,
+   "y": 37,
+   "name": "way-down"
+  },
+  {
+   "what": "ladder down",
+   "x": 35,
+   "y": 17,
+   "name": "ledge-down"
+  },
+  {
+   "what": "springs far below on pit",
+   "x": 17,
+   "y": 24
+  },
+  {
+   "what": "steam from the pit",
+   "x": 22,
+   "y": 27
+  },
+  {
+   "what": "steam from the pit",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "what": "wall of ice on floor",
+   "x": 22,
+   "y": 34
+  },
+  {
+   "what": "tall rock",
+   "x": 14,
+   "y": 35
+  },
+  {
+   "what": "tall rock",
+   "x": 36,
+   "y": 22
+  },
+  {
+   "what": "stalagmites on floor",
+   "x": 31,
+   "y": 34
+  },
+  {
+   "what": "stalagmites on floor",
+   "x": 11,
+   "y": 36
+  },
+  {
+   "what": "stalagmites on floor",
+   "x": 34,
+   "y": 20
+  }
+ ],
+ "marks": {
+  "item-tr15": [
+   26,
+   22
+  ],
+  "item-safety-goggles": [
+   4,
+   15
+  ],
+  "item-heavy-duty-boots": [
+   40,
+   7
+  ],
+  "item-normal-gem": [
+   4,
+   35
+  ],
+  "strong-zubat": [
+   10,
+   37
+  ],
+  "strong-bagon": [
+   34,
+   24
+  ],
+  "strong-froslass": [
+   24,
+   10
+  ],
+  "strong-salamence": [
+   29,
+   10
+  ],
+  "strong-carbink": [
+   37,
+   8
+  ],
+  "strong-golbat": [
+   25,
+   35
+  ],
+  "strong-clefable": [
+   35,
+   35
+  ],
+  "strong-druddigon": [
+   7,
+   24
+  ],
+  "strong-gible": [
+   7,
+   38
+  ],
+  "strong-garchomp": [
+   8,
+   11
+  ],
+  "strong-metang": [
+   33,
+   28
+  ]
+ },
+ "items": [
+  {
+   "x": 36,
+   "y": 41,
+   "item": "PP_UP"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 20,
+   "y": 37,
+   "item": "NUGGET"
+  },
+  {
+   "x": 36,
+   "y": 21,
+   "item": "MAX_REVIVE"
+  }
+ ],
+ "exits": [],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCmmmmCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCmmmmmCC",
+  "CCCCCCCCCCCCCCCCCmmmmmmmmmmmmmmmCCCCCmmmmmCC",
+  "CCCCCCCCCCmmiiimmmmmmmmmmmmmmmmmmCmmmmmmmmCC",
+  "CCCCCCCCmmmmiiiiimmmmmmmmmmmmmmmmmmCCCmmmCCC",
+  "CCCCCCmmmmmmmmiiimmmmmmmmmmmmmmmmmCCCCCCCCCC",
+  "CCCCCmmmmmmmmCCCCCCCCCCCCCCCCCCSSSCCCCCCCCCC",
+  "CCCCCmmmmmmmmCCCCCCCCCCCCCCCCCCSSSCCCCCCCCCC",
+  "CCCCCmmmmmmmmCCCCOOOOOOOOCCCCCC.....CCCCCCCC",
+  "CCCCmmmmmmmmmCCCOOOOOOOOOOOOOCC......CCCCCCC",
+  "CCCCmmmmmmmmmCCCOOOOOOOOOOOOOOO......CCCCCCC",
+  "CCCCmmmmmmmmmmCCOOOOOOOOOOOOOOOO.......CCCCC",
+  "CCCCmmmmmmmmmmCOOOOOOOOOOOOOOOOO.......CCCCC",
+  "CCCCCSSmmmmmmmCOOOOOOOOOOOOOOOOO.......CCCCC",
+  "CCCCCmmmmmmmmCCOOOOOOOOOOOOOOOOO........CCCC",
+  "CCCCCCiiimmmmCCOOOOOOOOOOC..............CCCC",
+  "CCCCCCiiiimmmCCOOOOOOOOOCC.............CCCCC",
+  "CCCCCmiiiiimmCCOOOOOOOOOOCC............CCCCC",
+  "CCCCCmmiiiimmCOOOOOOOOOOOOOOOCC...........CC",
+  "CCCCCmmmiimmCCOOOOOOOOOOOOOOOOCC..........CC",
+  "CCCCmmmmmmmmCCOOOOOOOOOOOOOOOOOO..........CC",
+  "CCCCmmmmmmmmCCOOOOOOOOOOOOOOOOOO..........CC",
+  "CCCCmmmmmmmmmCOOOOOOOOOOOOOOOOOO......CCCCCC",
+  "CCCCCmmmmmmmmCCCOOOOOOOOOOOOOOOO.....CCCCCCC",
+  "CCCCCCmmmmmmmmCCCOOOOOOOOOOOOOOO.....CCCCCCC",
+  "CCCCCCmmmmmmmmC..OOOOOOOOOOOOO.CCvvvCCCCCCCC",
+  "CCCCCCCCSSSCCCm....OOOOOOOCC...CCCCCCCCCCCCC",
+  "CCCCC.............................CCCCCCCCCC",
+  "CCCC.........CCC....................CCCCCCCC",
+  "CCCC...................................CCCCC",
+  "CCCC.......................CC............CCC",
+  "CCCC...............C.......CC.............CC",
+  "CCCCC.............CCCCCCCCCCCC.iiiii......CC",
+  "CCCCC........CC..CCCCCCCCCCCCC.iiiiii.....CC",
+  "CCCCCC.....CCCCCCCCCCCCCCCCCCCCiiiiiii....CC",
+  "CCCCCC.....CCCCCCCCCCCCCCCCCCCC.iiiiii...CCC",
+  "CCCCCC.....CCCCCCCCCCCCCCCCCCCCC........CCCC",
+  "CCCCCC.....CCCCCCCCCCCCCCCCCCCCCCCC....CCCCC",
+  "CCCCC.......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCC........CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCC......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     16,
+     7
+    ],
+    [
+     32,
+     7
+    ],
+    [
+     32,
+     7
+    ],
+    [
+     16,
+     7
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     37,
+     5
+    ],
+    [
+     37,
+     6
+    ],
+    [
+     36,
+     6
+    ],
+    [
+     36,
+     7
+    ],
+    [
+     42,
+     7
+    ],
+    [
+     42,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     9,
+     8
+    ],
+    [
+     42,
+     8
+    ],
+    [
+     42,
+     8
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     7,
+     9
+    ],
+    [
+     42,
+     9
+    ],
+    [
+     42,
+     9
+    ],
+    [
+     7,
+     9
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     5,
+     10
+    ],
+    [
+     42,
+     10
+    ],
+    [
+     42,
+     10
+    ],
+    [
+     5,
+     10
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     37,
+     11
+    ],
+    [
+     41,
+     11
+    ],
+    [
+     41,
+     11
+    ],
+    [
+     37,
+     11
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     4,
+     11
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     4,
+     11
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     4,
+     12
+    ],
+    [
+     34,
+     12
+    ],
+    [
+     34,
+     12
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     4,
+     13
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     3,
+     14
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     13,
+     13
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     3,
+     16
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     4,
+     24
+    ],
+    [
+     13,
+     24
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     14,
+     16
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     3,
+     25
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     3,
+     25
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     3,
+     26
+    ],
+    [
+     12,
+     26
+    ],
+    [
+     12,
+     26
+    ],
+    [
+     3,
+     26
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     3,
+     27
+    ],
+    [
+     3,
+     28
+    ],
+    [
+     13,
+     28
+    ],
+    [
+     13,
+     27
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     3,
+     29
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     3,
+     29
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     4,
+     30
+    ],
+    [
+     14,
+     30
+    ],
+    [
+     14,
+     30
+    ],
+    [
+     4,
+     30
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     5,
+     31
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     14,
+     32
+    ],
+    [
+     14,
+     31
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     3,
+     14
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     8,
+     14
+    ]
+   ],
+   "narrow": true
+  }
+ ]
+}

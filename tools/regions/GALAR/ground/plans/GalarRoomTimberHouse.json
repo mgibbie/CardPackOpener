@@ -1,0 +1,39 @@
+{
+ "name": "GalarRoomTimberHouse",
+ "about": "A timbered room: a laid and empty table under a tall clock, a stove that burns for nothing, and a household that looks from the one to the other",
+ "kind": "house",
+ "sheet": ["hoenn", "GalarHomes", "Building"],
+ "plan": [
+  "BBBBBBBBBBBB",
+  "BBBBBBBBBBBB",
+  "bbbbbbbbbbbb",
+  "bbbbbbbbbbbb",
+  "rrrrbbbbbbbb",
+  "rrrrbbbbbbbb",
+  "rrrrbbbbbbbb",
+  "rrrrbbbbbbbb",
+  "bbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "stove on timber", "x": 0, "y": 0, "name": "stove"},
+  {"what": "window on timber", "x": 2, "y": 0},
+  {"what": "clock on timber", "x": 5, "y": 0, "name": "clock"},
+  {"what": "dresser on timber", "x": 7, "y": 0},
+  {"what": "window on timber", "x": 9, "y": 0},
+  {"what": "pot plant on timber", "x": 11, "y": 1},
+  {"what": "table on timber", "x": 6, "y": 4, "name": "table"},
+  {"what": "chair, faces right on timber", "x": 5, "y": 4},
+  {"what": "chair, faces left on timber", "x": 8, "y": 4},
+  {"what": "dog's basket on red rug", "x": 1, "y": 5},
+  {"what": "sofa on timber", "x": 9, "y": 6},
+  {"what": "low table on timber", "x": 9, "y": 8},
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 6, "y": 3, "who": "WOMAN_1", "faces": "up"},
+  {"x": 9, "y": 4, "who": "MAN_4", "faces": "left"},
+  {"x": 3, "y": 6, "who": "LITTLE_BOY", "faces": "right"}
+ ],
+ "marks": {"hungry-one": [6, 3], "before-the-table": [6, 6]},
+ "exits": []
+}

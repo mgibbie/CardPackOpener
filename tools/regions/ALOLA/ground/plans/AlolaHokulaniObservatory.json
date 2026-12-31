@@ -1,0 +1,48 @@
+{
+ "name": "AlolaHokulaniObservatory",
+ "about": "The hall of the observatory: a rock from space on a stand in a dark round place, the desk to its right, charts of the stars on the wall between two pillars of light",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaStargaze",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "M....................M",
+  "M.......oooooo.......M",
+  "M.......oooooo.......M",
+  "M.....oooooooooo.....M",
+  "M.....oooooooooo.....M",
+  "M.....oooooooooo.....M",
+  "M.......oooooo.......M",
+  "M.......oooooo.......M",
+  "M....................M",
+  "MMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 10, "y": 13, "name": "mat"},
+  {"what": "rock from space on a stand on round place", "x": 9, "y": 6},
+  {"what": "door", "x": 17, "y": 1, "name": "corridor-door"},
+  {"what": "door", "x": 2, "y": 1, "name": "yard-door"},
+  {"what": "column with a light", "x": 6, "y": 1},
+  {"what": "column with a light", "x": 15, "y": 1},
+  {"what": "chart of stars", "x": 8, "y": 2},
+  {"what": "chart of other stars", "x": 11, "y": 2},
+  {"what": "desk with papers", "x": 17, "y": 8},
+  {"what": "model of the planets", "x": 2, "y": 10},
+  {"what": "small telescope", "x": 1, "y": 6},
+  {"what": "bookcase", "x": 19, "y": 10},
+  {"what": "bench", "x": 14, "y": 11}
+ ],
+ "people": [
+  {"x": 18, "y": 7, "who": "SCIENTIST_1", "faces": "down"}
+ ],
+ "marks": {
+  "star-desk": [16, 9],
+  "molayne": [15, 5]
+ }
+}

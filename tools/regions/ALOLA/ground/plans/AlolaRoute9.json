@@ -1,0 +1,94 @@
+{
+ "name": "AlolaRoute9",
+ "about": "Route 9: a short road that bends round the foot of a dark crag with a tunnel mouth in it, rocks in the shallows under the road, a police box by the west end, one jetty and one beach the size of a towel",
+ "kind": "route",
+ "sheet": ["hoenn", "AlolaShoreAkala"],
+ "moves": [
+  "surf"
+ ],
+ "lowest": 3,
+ "fray": true,
+ "plan": [
+  "TTTTTTTTTTmmmmmmmmmmmmmmmmmmmmmmTTTT",
+  "TTTTTTTTTTmmmmmmmmmmmmmmmmmmmmmmTTTT",
+  "TTTTTT....mmmmmmmmmmmmmmmmmmmmmmTTTT",
+  "TTTTTT....mmmmmmmmmmmmmmmmmmmmmmTTTT",
+  "TT............mmmmmmmmmmmmmmmmmmTTTT",
+  "TT............mmmmmmmmmmmmmmmmmmTTTT",
+  "TT............mmmmmmmmmmmmmmmmm.TTTT",
+  "TT......sss........sss.mmmmmmmm.TTTT",
+  "ssssssssssss......ssss.mmmmmmmm.TTTT",
+  "sssssssssssss...ssssss..........TTTT",
+  "sssssssssssssssssssss...sss...ssssss",
+  "......ssssssssssssssssssssssssssssss",
+  "bbbbb....sssssssssssssssssssssssssss",
+  "~~~~bppb....ssss...sssssss..........",
+  "~~~~~ppbbb..................TTTTTTTT",
+  "wwwwwpp~~bbbb..bbbbb........TTTTTTTT",
+  "wwwwwpp~~~~bbbbbbbbbbb......TTTTTTTT",
+  "wwwwwppww~~~~bbbbbbbbbb.....TTTTTTTT",
+  "wwwwwppwww~~~~bbbbbbbbb...TTTTTTTTTT",
+  "wwwwwwwwwww~~~~~bbbbbbbb~.TTTTTTTTTT",
+  "wwwwwwwwwCCw~~~~~~~~~~~~..TTTTTTTTTT",
+  "wwwwwwwwwCCwwwwww~~~~~~~..TTTTTTTTTT",
+  "wwwwwwwwwwwwwwwwwwwww~~~~.TTTTTTTTTT",
+  "wwwwwwwwwwwwwwwwwwwwwwwww.TTTTTTTTTT"
+ ],
+ "shelves": [
+  [[10, 0], [10, 3], [14, 3], [14, 6], [23, 6], [23, 8], [30, 8], [30, 5], [32, 5], [32, 0]],
+  [[12, 0], [12, 1], [17, 1], [17, 3], [24, 3], [24, 5], [28, 5], [28, 2], [30, 2], [30, 0]],
+  [[24, 23], [24, 18], [26, 18], [26, 15], [35, 15], [35, 23]]
+ ],
+ "stamps": [
+  {"what": "cave mouth", "door": [20, 6], "name": "tunnel-door"},
+  {"what": "police box", "door": [9, 6], "name": "police-station-door"},
+  {"what": "palm on sand", "x": 19, "y": 15},
+  {"what": "palm leaning on sand", "x": 9, "y": 13},
+  {"what": "parasol pink on sand", "x": 14, "y": 16},
+  {"what": "canoe ashore on sand", "x": 17, "y": 17},
+  {"what": "hibiscus", "x": 3, "y": 7},
+  {"what": "hibiscus", "x": 6, "y": 4},
+  {"what": "hibiscus", "x": 12, "y": 4},
+  {"what": "hibiscus", "x": 24, "y": 9},
+  {"what": "hibiscus", "x": 31, "y": 8},
+  {"what": "hibiscus", "x": 3, "y": 11},
+  {"what": "boulder", "x": 12, "y": 5},
+  {"what": "boulder", "x": 17, "y": 7},
+  {"what": "boulder", "x": 23, "y": 9},
+  {"what": "boulder", "x": 30, "y": 9},
+  {"what": "boulder", "x": 17, "y": 9},
+  {"what": "boulder", "x": 27, "y": 14},
+  {"what": "boulder on sand", "x": 13, "y": 16},
+  {"what": "boulder on sand", "x": 22, "y": 17},
+  {"what": "boulder on sand", "x": 4, "y": 12},
+  {"what": "small rock", "x": 28, "y": 9},
+  {"what": "small rock", "x": 7, "y": 11},
+  {"what": "small boulder on rock", "x": 15, "y": 4},
+  {"what": "small boulder on rock", "x": 26, "y": 7},
+  {"what": "boulder on rock", "x": 20, "y": 0},
+  {"what": "boulder on rock", "x": 14, "y": 1}
+ ],
+ "exits": [
+  {"side": "left", "from": 8, "to": 10},
+  {"side": "right", "from": 10, "to": 12}
+ ],
+ "signs": [
+  {"x": 13, "y": 8, "board": "wooden sign", "name": "route-sign"},
+  {"x": 11, "y": 6, "board": "sign", "name": "police-sign"}
+ ],
+ "items": [
+  {"x": 8, "y": 14, "item": "NET_BALL"}
+ ],
+ "hidden": [
+  {"x": 23, "y": 18, "item": "X_ACCURACY"}
+ ],
+ "trainers": [
+  {"x": 13, "y": 12, "who": "POLICEMAN", "faces": "left", "sees": 3},
+  {"x": 5, "y": 17, "who": "FISHERMAN", "faces": "left", "sees": 1}
+ ],
+ "marks": {
+  "fishing-spot": [6, 18],
+  "looker": [9, 8],
+  "rustle-1": [20, 17]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "name": "AlolaRuinsOfAbundance",
+ "about": "the outer hall of the ruins: the wall has broken open next to the old face, daylight falls in and the desert with it, a slope of sand over the tables of the floor; one red line runs from the mat into the face in the floor, turns, and goes up to the inner door, and three holes lie across it, one of them filled, each empty one with its heavy stone a few steps away",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaRuin",
+  "Building"
+ ],
+ "warps": [
+  {"x": 16, "y": 1, "name": "inner-door", "from": "up"}
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMXXXMMMM",
+  "MBBBBBBBBBBBBBM.r.MMMM",
+  "MBBBBBBBBBBBBBM.r.MMMM",
+  "MBBBBBBBBBBBBBM.r.MMMM",
+  "M.......ssssss..r..MMM",
+  "M.......sssssss.r..MMM",
+  "M......ssssssss.r...MM",
+  "M......sssssss..r...MM",
+  "MM.....sssssss..r...MM",
+  "MMMM....ssss....r..MMM",
+  "MBBB.....ss.....r..MMM",
+  "MBBB............r..MMM",
+  "MBBB...rrrrrrrrrr..MMM",
+  "M...........MMMMMMMMMM",
+  "MM...r...MMMMMMMMMMMMM",
+  "MMM..r..MMMMMMMMMMMMMM",
+  "MMM..r..MMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 17, "name": "mat"},
+  {"what": "carved wall", "x": 3, "y": 1},
+  {"what": "daylight on the wall", "x": 9, "y": 1},
+  {"what": "carving in the floor", "x": 4, "y": 11},
+  {"what": "hole for a block, red", "x": 9, "y": 12},
+  {"what": "filled hole, red", "x": 16, "y": 10},
+  {"what": "hole for a block, red", "x": 16, "y": 6},
+  {"what": "block, red", "x": 14, "y": 7},
+  {"what": "block, red", "x": 18, "y": 6},
+  {"what": "table of gifts", "x": 4, "y": 4},
+  {"what": "fire bowl", "x": 2, "y": 4},
+  {"what": "fire bowl", "x": 14, "y": 3},
+  {"what": "fire bowl", "x": 18, "y": 3},
+  {"what": "tiki", "x": 3, "y": 15},
+  {"what": "tiki", "x": 7, "y": 15},
+  {"what": "tiki", "x": 18, "y": 11},
+  {"what": "fire bowl", "x": 14, "y": 10},
+  {"what": "tiki", "x": 7, "y": 8},
+  {"what": "tiki", "x": 2, "y": 7},
+  {"what": "block, red", "x": 4, "y": 7},
+  {"what": "table of gifts", "x": 11, "y": 10}
+ ],
+ "reasons": [
+  {"what": "screens with nobody", "why": "nobody comes here before the story does; the notes name no one"},
+  {"what": "tiki", "why": "a pair guards the way in"}
+ ],
+ "marks": {
+  "blocks": [9, 11]
+ }
+}

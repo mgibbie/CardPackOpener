@@ -1,0 +1,216 @@
+{
+ "name": "GalarCirchester_BobsYourUncle",
+ "about": "BOB'S YOUR UNCLE, a steak house: a red carpet leads from the door to the long table under the old cloth of the two sad heroes; meat over the fire in the corner, the cook behind the roast, tables for four on both sides",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarTables",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBB",
+  "bbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbrrrrrrrrbbbbbb",
+  "bbbbbbrrrrrrrrbbbbbb",
+  "bbbbbbrrrrrrrrbbbbbb",
+  "bbbbbbrrrrrrrrbbbbbb",
+  "bbbbbbbbbrrbbbbbbbbb",
+  "bbbbbbbbbrrbbbbbbbbb",
+  "bbbbbbbbbrrbbbbbbbbb",
+  "bbbbbbbbbrrbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {
+   "what": "cloth of the sad heroes",
+   "x": 7,
+   "y": 0,
+   "name": "tapestry"
+  },
+  {
+   "what": "grill",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "horned head",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "wall lamp",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "wall lamp",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "what": "counter with the roast",
+   "x": 15,
+   "y": 5,
+   "name": "counter"
+  },
+  {
+   "what": "barrel",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "barrel",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "what": "table with steaks on red carpet",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "table with steaks on red carpet",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "chair, faces right on red carpet",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "what": "chair, faces right on red carpet",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "what": "chair, faces left on red carpet",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "what": "chair, faces left on red carpet",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "table with steaks",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "chair, faces right on brick",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "chair, faces left on brick",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "what": "table with steaks",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "what": "chair, faces right on brick",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "what": "chair, faces right on brick",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "what": "chair, faces left on brick",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "what": "chair, faces left on brick",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "what": "table with steaks",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "what": "table with steaks",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "what": "chair, faces right on brick",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "what": "chair, faces right on brick",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "what": "chair, faces left on brick",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "what": "barrel",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 9,
+   "y": 12,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {
+   "x": 17,
+   "y": 5,
+   "who": "CHEF",
+   "faces": "down"
+  },
+  {
+   "x": 9,
+   "y": 4,
+   "who": "EXPERT_M",
+   "faces": "up"
+  },
+  {
+   "x": 3,
+   "y": 8,
+   "who": "HIKER",
+   "faces": "up"
+  },
+  {
+   "x": 15,
+   "y": 9,
+   "who": "FAT_MAN",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "before-the-tapestry": [
+   10,
+   4
+  ],
+  "opal-or-guest": [
+   9,
+   7
+  ],
+  "before-the-counter": [
+   17,
+   7
+  ]
+ },
+ "exits": []
+}

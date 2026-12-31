@@ -1,0 +1,350 @@
+{
+ "name": "GalarTunnelToTheTop_HotSprings",
+ "about": "TUNNEL TO THE TOP, the bottom of the pit: hot springs in a blue ice cave, and a narrow path high on the wall above them",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "GalarIcespring"
+ ],
+ "stamps": [
+  {
+   "what": "frozen fall",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "what": "icicles",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "icicles",
+   "x": 26,
+   "y": 1
+  },
+  {
+   "what": "icicles 2",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "icicles 2",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "what": "steam from a spring on spring",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "what": "steam, low on spring",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "what": "steam, low on spring",
+   "x": 26,
+   "y": 13
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "what": "boulder on floor",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "what": "stalagmites on floor",
+   "x": 22,
+   "y": 14
+  },
+  {
+   "what": "stalagmites on floor",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "what": "ladder up",
+   "x": 24,
+   "y": 21,
+   "name": "way-up"
+  },
+  {
+   "what": "ladder out of a hole",
+   "x": 30,
+   "y": 6,
+   "name": "ledge-up"
+  }
+ ],
+ "marks": {
+  "item-magmarizer": [
+   11,
+   6
+  ],
+  "strong-gible": [
+   24,
+   17
+  ],
+  "strong-clefable": [
+   8,
+   14
+  ]
+ },
+ "items": [
+  {
+   "x": 21,
+   "y": 16,
+   "item": "MOON_STONE"
+  },
+  {
+   "x": 13,
+   "y": 21,
+   "item": "DRAGON_FANG"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 2,
+   "y": 14,
+   "item": "RARE_CANDY"
+  }
+ ],
+ "exits": [],
+ "reasons": [
+  {
+   "what": "open share",
+   "why": "the hot springs are waded, so the kit counts their water as open ground; they are the floor of the pit and the one thing of the map"
+  }
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCmmmmmmmmmCCCCCC",
+  "CCCCCCCCCCCCCCCmmmmmmmmmmmmmmmmCCC",
+  "CCCCCCCCCCmmmmmmmmmCCCCCCmmmmmmmCC",
+  "CCCCmmmmmmmmmmmCCCCCCCCCCCCmmmmmCC",
+  "CCCmmmmmmmCCCCCCCCCCCCCCCCCCmmmmCC",
+  "CCCmmmmCCCCC............CCCCCCCCCC",
+  "CCCmmmmCCCC............CCCCCCCCCCC",
+  "CCCCmmmCCCC...hhhhh....CCCCCCCCCCC",
+  "CCCCSSCCCCC.hhhhhhhhh...CCCCCCCCCC",
+  "CCCC.....CChhhhhhhhhhh...hhhhCCCCC",
+  "CCCC.....C.hhhhhhhhhhh..hhhhhh.CCC",
+  "CC..hh......hhhhhhhhhh..hhhhhh.CCC",
+  "CC.hhhh.......hhhhhhh...hhhhh.CCCC",
+  "CChhhhh.........hhhh.....hhhh.CCCC",
+  "CChhhhhh.........hhhh..........CCC",
+  "CCChhhhhh.......hhhhhhh.........CC",
+  "CCCCChhhh.......hhhhhhhh........CC",
+  "CCCCCCCCCCC......hhhhhhh....CCCCCC",
+  "CCCCCCCCCCCCC.....hhhhh......CCCCC",
+  "CCCCCCCCCCCCC.............CCCCCCCC",
+  "CCCCCCCCCCCCC...............CCCCCC",
+  "CCCCCCCCCCCCCCCC........CCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     18,
+     2
+    ],
+    [
+     28,
+     2
+    ],
+    [
+     28,
+     2
+    ],
+    [
+     18,
+     2
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     14,
+     3
+    ],
+    [
+     31,
+     3
+    ],
+    [
+     31,
+     3
+    ],
+    [
+     14,
+     3
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     9,
+     4
+    ],
+    [
+     31,
+     4
+    ],
+    [
+     31,
+     4
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     3,
+     5
+    ],
+    [
+     32,
+     5
+    ],
+    [
+     32,
+     5
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     24,
+     6
+    ],
+    [
+     24,
+     8
+    ],
+    [
+     32,
+     8
+    ],
+    [
+     32,
+     6
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     2,
+     6
+    ],
+    [
+     19,
+     6
+    ],
+    [
+     19,
+     6
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     2,
+     7
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     2,
+     7
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     2,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     9
+    ]
+   ],
+   "narrow": true
+  }
+ ]
+}

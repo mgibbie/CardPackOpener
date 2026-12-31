@@ -1,0 +1,36 @@
+{
+ "name": "AlolaRoomSurfHut",
+ "about": "a beach hut, the same on three beaches: boards along the back wall, a counter, a rail of shirts and wet footprints from the mat to the boards",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaShop",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  ".....rrr.",
+  ".....rrr.",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 4, "y": 7, "name": "mat" },
+  {"what": "surfboards", "x": 0, "y": 0 },
+  {"what": "photograph of a wave", "x": 5, "y": 0 },
+  {"what": "surf counter", "x": 0, "y": 4 },
+  {"what": "rail of shirts", "x": 6, "y": 2 },
+  {"what": "wet feet", "x": 4, "y": 5 },
+  {"what": "wet feet", "x": 5, "y": 3 },
+  {"what": "flowers", "x": 0, "y": 6 },
+  {"what": "stool", "x": 7, "y": 6 },
+  {"what": "stool", "x": 8, "y": 5 },
+  {"what": "flowers", "x": 8, "y": 6 }
+ ],
+ "people": [
+  {"x": 1, "y": 3, "who": "seller" }
+ ]
+}

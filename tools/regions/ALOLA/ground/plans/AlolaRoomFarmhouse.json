@@ -1,0 +1,36 @@
+{
+ "name": "AlolaRoomFarmhouse",
+ "about": "a farmhouse kitchen: milk cans in the corner, one long family table on a plaited mat with a chair at its head and stools along it, the stove and the sink along the wall under garlands, and the stairs",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  ".rrrrrrrr..",
+  ".rrrrrrrr..",
+  ".rrrrrrrr..",
+  ".rrrrrrrr..",
+  ".rrrrrrrr..",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"},
+  {"what": "stairs up", "x": 8, "y": 0, "name": "stairs"},
+  {"what": "stove", "x": 0, "y": 0},
+  {"what": "sink", "x": 2, "y": 0},
+  {"what": "window", "x": 4, "y": 0},
+  {"what": "garlands", "x": 5, "y": 0},
+  {"what": "family table on mat", "x": 2, "y": 4},
+  {"what": "rattan chair on mat", "x": 7, "y": 4},
+  {"what": "stool on mat", "x": 2, "y": 6},
+  {"what": "stool on mat", "x": 4, "y": 6},
+  {"what": "stool on mat", "x": 6, "y": 6},
+  {"what": "milk cans", "x": 9, "y": 6},
+  {"what": "flowers", "x": 10, "y": 3}
+ ]
+}

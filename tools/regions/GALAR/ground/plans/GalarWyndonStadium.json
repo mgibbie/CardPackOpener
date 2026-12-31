@@ -1,0 +1,281 @@
+{
+ "name": "GalarWyndonStadium",
+ "about": "The lobby of WYNDON STADIUM: six great screens and balconies full of people over a great round desk, a carpet that is red on the healers' side and blue on the shop's, and two golden cups in glass",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarLeague",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAaaAAAAAAAAaAAAaaaAAAAAAAAAAaAaAA",
+  "AAAAAAaAAaAAAAAAAAAAAaAAAaaAAAAAAA",
+  "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "..............rrrrrr..............",
+  "..............rrrrrr..............",
+  "..................................",
+  "..................................",
+  "..rrrrr....................bbbbb..",
+  "..rrrrr....................bbbbb..",
+  "..rrrrrrrrrrr........bbbbbbbbbbb..",
+  "..rrrrrrrrrrrrrrrbbbbbbbbbbbbbbb..",
+  "..rrrrrrrrrrrrrrrbbbbbbbbbbbbbbb..",
+  "..rrrrrrrrrrrrrrrbbbbbbbbbbbbbbb..",
+  ".................................."
+ ],
+ "stamps": [
+  {
+   "what": "great screen, a match",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "great screen, the cup",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "great screen, the pitch",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "great screen, a match",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "what": "great screen, the cup",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "what": "great screen, the pitch",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "what": "pillar",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "healing wall",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "pillar",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "banner",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "pillar",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "golden banner",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "what": "door to the changing rooms",
+   "x": 15,
+   "y": 6,
+   "name": "changing-door"
+  },
+  {
+   "what": "golden banner",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "what": "pillar",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "what": "banner",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "what": "pillar",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "what": "shop wall",
+   "x": 26,
+   "y": 6
+  },
+  {
+   "what": "pillar",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "what": "healing counter",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "what": "shop counter",
+   "x": 26,
+   "y": 10
+  },
+  {
+   "what": "great round desk",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "what": "sofa on red carpet",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "what": "sofa on blue carpet",
+   "x": 28,
+   "y": 14
+  },
+  {
+   "what": "sofa on red carpet",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "what": "the cup in its case",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "what": "the cup in its case",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "what": "plant",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "what": "plant",
+   "x": 33,
+   "y": 18
+  },
+  {
+   "what": "mat",
+   "x": 16,
+   "y": 19,
+   "name": "mat"
+  }
+ ],
+ "marks": {
+  "finals-desk": [
+   17,
+   16
+  ],
+  "ball-guy": [
+   21,
+   17
+  ]
+ },
+ "people": [
+  {
+   "x": 17,
+   "y": 10,
+   "who": "GENTLEMAN",
+   "faces": "down"
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "who": "WOMAN_2",
+   "faces": "down"
+  },
+  {
+   "x": 28,
+   "y": 10,
+   "who": "MAN_3",
+   "faces": "down"
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "who": "LITTLE_BOY",
+   "faces": "right"
+  },
+  {
+   "x": 12,
+   "y": 16,
+   "who": "OLD_MAN",
+   "faces": "up"
+  },
+  {
+   "x": 24,
+   "y": 16,
+   "who": "MAN_1",
+   "faces": "up"
+  },
+  {
+   "x": 23,
+   "y": 17,
+   "who": "WOMAN_1",
+   "faces": "up"
+  },
+  {
+   "x": 5,
+   "y": 17,
+   "who": "LASS",
+   "faces": "right"
+  },
+  {
+   "x": 29,
+   "y": 17,
+   "who": "BOY_2",
+   "faces": "left"
+  },
+  {
+   "x": 22,
+   "y": 11,
+   "who": "GIRL_1",
+   "faces": "up"
+  },
+  {
+   "x": 12,
+   "y": 14,
+   "who": "BLACK_BELT",
+   "faces": "right"
+  },
+  {
+   "x": 20,
+   "y": 18,
+   "who": "OLD_WOMAN",
+   "faces": "left"
+  }
+ ],
+ "exits": []
+}

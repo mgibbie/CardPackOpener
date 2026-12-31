@@ -1,0 +1,37 @@
+{
+ "name": "AlolaRoomUpstairs",
+ "about": "two beds under the windows with a warm teal mat between them where MAGMAR lies, a third bed in the corner, and a plaited mat with a stool and a globe to play at",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  "..oo.....",
+  "..oo.....",
+  "..oo.....",
+  "...rrr...",
+  "...rrr...",
+  "...rrr..."
+ ],
+ "stamps": [
+  {"what": "stairs down", "x": 6, "y": 0, "name": "stairs"},
+  {"what": "window", "x": 1, "y": 0},
+  {"what": "window", "x": 4, "y": 0},
+  {"what": "bed", "x": 0, "y": 2},
+  {"what": "bed", "x": 4, "y": 2},
+  {"what": "bed", "x": 0, "y": 5},
+  {"what": "stool on mat", "x": 4, "y": 6},
+  {"what": "globe", "x": 7, "y": 5},
+  {"what": "flowers", "x": 8, "y": 2}
+ ],
+ "items": [
+  {"x": 8, "y": 7, "item": "QUICK_BALL"}
+ ],
+ "marks": {
+  "magmar": [3, 3]
+ }
+}

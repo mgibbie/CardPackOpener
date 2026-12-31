@@ -1,0 +1,74 @@
+{
+ "name": "AlolaSandyCave",
+ "about": "Sandy Cave: sand from wall to wall under the beach, wet lines where the tide stood round a wide bent pool, a crooked island in it, a nook behind a heavy block and a last beach past a strait",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCaveSand"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCsssssCC",
+  "CCCCCCCCCCCCCsssssCCCCsssssssC",
+  "CCCCCCCCCCsssssssssCCCsssssssC",
+  "CCCssssCCCssssssssssCCCsssssCC",
+  "CCsssssssssssssssssssssssssCCC",
+  "CCssssssssssssssssCCCCCCCCCCCC",
+  "CCsssstttttttssttttCCCCCCCCCCC",
+  "CCssttttuuuttttttuutCCCCCCCCCC",
+  "CCstttuuuuuuuttuuuuuuCCCCCCCCC",
+  "CCsttuuuuuuuuuuuuuuuuuCCCCCCCC",
+  "CCsttuuutttttuuuuuuuuCCCuuuCCC",
+  "CCsttuuttssstttuuuuuuuuuuuuuCC",
+  "CCstttuutssstttuuuCCuuuuuuuttC",
+  "CCsssttuuttttuuuuuCCCCuuuuttsC",
+  "CCCsssttuuuuuuuuuCCCCCuuttsssC",
+  "CCCCsssttuuuuuuCCCCCCCttssssCC",
+  "CCCCCssstttttCCCCCCCCCCsssssCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "blocks": [
+  {"x": 20, "y": 7, "what": "strength" },
+  { "x": 21, "y": 14, "what": "sharpedo" },
+  { "x": 21, "y": 15, "what": "sharpedo" }
+ ],
+ "stamps": [
+  {"what": "way out to daylight", "x": 14, "y": 1, "name": "north-mouth" },
+  {"what": "stalagmites", "x": 3, "y": 5 },
+  {"what": "stalagmites", "x": 24, "y": 2 },
+  {"what": "stalagmite", "x": 11, "y": 4 },
+  {"what": "stalagmite", "x": 5, "y": 7 },
+  {"what": "stalagmite", "x": 17, "y": 4 },
+  {"what": "stalagmite", "x": 27, "y": 17 },
+  {"what": "rubble", "x": 26, "y": 4 },
+  {"what": "rubble", "x": 4, "y": 17 },
+  {"what": "burrow", "x": 7, "y": 7 },
+  {"what": "shells", "x": 12, "y": 7 },
+  {"what": "shells", "x": 13, "y": 7 },
+  {"what": "shells", "x": 24, "y": 19 },
+  {"what": "shells", "x": 11, "y": 15 },
+  {"what": "starfish", "x": 3, "y": 16 },
+  {"what": "starfish", "x": 14, "y": 8 },
+  {"what": "starfish", "x": 26, "y": 16 },
+  {"what": "driftwood", "x": 15, "y": 7 },
+  {"what": "driftwood", "x": 7, "y": 19 },
+  {"what": "shells on wet", "x": 5, "y": 11 },
+  {"what": "shells on wet", "x": 13, "y": 14 },
+  {"what": "starfish on wet", "x": 13, "y": 10 },
+  {"what": "starfish on wet", "x": 8, "y": 13 }
+ ],
+ "items": [
+  {"x": 10, "y": 14, "item": "BIG_PEARL" },
+  {"x": 25, "y": 5, "item": "TM24" },
+  {"x": 26, "y": 19, "item": "LIGHT_CLAY" }
+ ],
+ "areas": {
+  "sharpedo-rocks": [21, 14, 21, 15]
+ },
+ "moves": [
+  "surf",
+  "strength", "sharpedo"]
+}

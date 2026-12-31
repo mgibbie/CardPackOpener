@@ -1,0 +1,45 @@
+{
+ "name": "GalarFreezington_MayorsHouse",
+ "about": "the mayor's warm study: old picture books in which a king wears a great white head, first on foot, then on a horse of snow",
+ "kind": "house",
+ "sheet": ["hoenn", "GalarStudy", "Building"],
+ "plan": [
+  "RRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR",
+  "bbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbb",
+  "bbbbbbgggggggbbbbb",
+  "bbbbbbgggggggbbbbb",
+  "bbbbbbgggggggbbbbb",
+  "bbbbbbgggggggbbbbb",
+  "bbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "big window", "x": 7, "y": 0},
+  {"what": "sunlight", "x": 6, "y": 4},
+  {"what": "bookcase", "x": 0, "y": 0},
+  {"what": "bookcase with a ladder", "x": 2, "y": 0},
+  {"what": "bookcase 2", "x": 4, "y": 0},
+  {"what": "stove with a kettle", "x": 12, "y": 0},
+  {"what": "bookcase 3", "x": 14, "y": 0},
+  {"what": "bookcase", "x": 16, "y": 0},
+  {"what": "picture book on green rug", "x": 6, "y": 6, "name": "king-book"},
+  {"what": "picture book, on a snow horse on green rug", "x": 10, "y": 6, "name": "king-on-horse-book"},
+  {"what": "desk with papers", "x": 13, "y": 5},
+  {"what": "globe", "x": 17, "y": 6},
+  {"what": "tea table", "x": 1, "y": 6},
+  {"what": "armchair", "x": 4, "y": 6},
+  {"what": "pile of books", "x": 0, "y": 4},
+  {"what": "open book on a pile", "x": 13, "y": 9},
+  {"what": "big plant", "x": 0, "y": 9},
+  {"what": "big plant", "x": 16, "y": 9},
+  {"what": "mat", "x": 8, "y": 11, "name": "mat"}
+ ],
+ "people": [
+  {"x": 14, "y": 8, "who": "OLD_MAN", "faces": "up"},
+  {"x": 4, "y": 9, "who": "OLD_WOMAN", "faces": "up"}
+ ]
+}

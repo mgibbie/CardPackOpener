@@ -118,7 +118,7 @@ for (const game of [...Object.keys(PREFIX), 'emerald_building', 'sinnoh_building
 
 // ---------- the sheets' tables ----------
 const RULES = new Set(['name', 'solid', 'level', 'on', 'like', 'more', 'also', 'fill', 'blob', 'inner', 'thin', 'joins', 'against', 'rock', 'ledge', 'ends', 'corners', 'holds', 'over', 'top', 'below',
-	'coast', 'pair', 'trees', 'narrow', 'mask', 'carpet', 'loose', 'strict', 'edges', 'stands']);
+	'coast', 'pair', 'trees', 'narrow', 'mask', 'carpet', 'loose', 'rare', 'strict', 'edges', 'stands', 'mist']);
 const DRAWN = ['fill', 'blob', 'rock', 'trees', 'narrow', 'mask', 'pair', 'thin', 'more', 'like', 'carpet'];
 const rect = (rows, ok) => Array.isArray(rows) && rows.length > 0 && rows.every(r => Array.isArray(r) && r.length === rows[0].length && r.every(ok));
 const isTile = v => Number.isInteger(v) && v >= 0 && v < 1024;
@@ -134,6 +134,10 @@ const LETTERS = {};                                                 // game|set:
 			const where = `${f} "${c}"`; count++;
 			if ([...c].length !== 1) bad.push(`${where}: a letter is one character`);
 			for (const k of Object.keys(rule)) if (!RULES.has(k)) bad.push(`${where}: unknown rule "${k}"`);
+			for (const [m, look] of Object.entries(rule.mist || {})) {      // big trees in other pictures: the keys of `trees` (a second picture, `second`, is as optional here as there), under a letter that is free
+				if (c !== 'T' || !rule.trees || [...m].length !== 1 || m in t.letters) bad.push(`${where}: mist "${m}" is no free letter for a big tree`);
+				if (Object.keys(rule.trees || {}).some(k => k !== 'second' && k !== 'other' && !(k in look)) || !rect(look.body, isTile) || look.body.length !== 2 || !Object.keys(look.crown).some(g => g in t.letters) || !rect(Object.values(look.crown), isTile)) bad.push(`${where}: mist "${m}" lacks a part of a big tree`);
+			}
 			if (!DRAWN.some(k => k in rule)) bad.push(`${where}: nothing says how it is drawn`);
 			if (rule.blob && rule.blob.length !== 9) bad.push(`${where}: a blob has nine tiles, not ${rule.blob.length}`);
 			numbers(rule, where);
@@ -528,6 +532,22 @@ ground.neighbour = gone
 e = {(plan_side, way['map']): (way['from'], way['to']) for p in w.plans.values() if p.name == 'PracticeVale' for way in p.exits for plan_side in (way['side'],)}
 print(json.dumps([[e[c['direction'], c['map']] for _, _, c in g._exits()], [[min(i), max(i)] for i in ([x if d in ('up', 'down') else y for x, y in cells] for d, cells, _ in g._exits())]]))`, WORLD);
 		A(Array.isArray(wide) && wide[0].length && JSON.stringify(wide[0]) === JSON.stringify(wide[1]), 'the same for a whole region with a place still missing', JSON.stringify(wide));
+		// a rule meant for a new region must not redraw a live one: piers and rocks in the sea are where the coast's rules differ
+		const live = path.join(ROOT, 'tools/regions/KALOS/ground');
+		if (fs.existsSync(path.join(ROOT, 'overworld/data/tilesets/emerald_kalos_routes_pal.json'))) {
+			const again = inside(`import region, os
+w = region.World(region.Atlas(os.path.join(sys.argv[2], 'atlas.json')))
+w.lay(only=['KalosAzureBay', 'KalosTowerOfMastery'], write=False)
+out = []
+for p in w.places.values():
+    if p['id'] in w.wanted:
+        with open(os.path.join(sys.argv[2], 'layouts', p['layout'] + '.json'), encoding='utf8') as f:
+            was = json.load(f)['map']
+        now = w.maps[p['id']].layout['map']
+        out.append([p['name'], sum(a != b for r, q in zip(was, now) for a, b in zip(r, q))])
+print(json.dumps(out))`, live);
+			A(Array.isArray(again) && again.length === 2 && again.every(([, n]) => n === 0), 'coasts of Kalos that are live are laid again tile for tile', JSON.stringify(again));
+		}
 	} finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 

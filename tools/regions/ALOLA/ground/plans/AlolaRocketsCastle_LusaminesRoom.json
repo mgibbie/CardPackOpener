@@ -1,0 +1,52 @@
+{
+ "name": "AlolaRocketsCastle_LusaminesRoom",
+ "about": "LUSAMINE's room inside the castle, just as she left it: the bed, the gold lamps, the mirror that is a door, and LILLIE on guard",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaMansion",
+  "Building"
+ ],
+ "marks": {
+  "lillie-stands": [
+   7,
+   6
+  ],
+  "clefairy-stands": [
+   8,
+   6
+  ]
+ },
+ "areas": {
+  "choke-cyrus": [
+   11,
+   4,
+   11,
+   4
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M.........ppp.M",
+  "M.........ppp.M",
+  "M.....ppppppp.M",
+  "M.....ppppppp.M",
+  "M.....ppppppp.M",
+  "MM....ppp.....M",
+  "XM....ppp.....M",
+  "XMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 11, "name": "mat"},
+  {"what": "mirror, open", "x": 10, "y": 1, "name": "mirror-room-door"},
+  {"what": "bed with curtains", "x": 1, "y": 2},
+  {"what": "chandelier", "x": 6, "y": 1},
+  {"what": "gold lamp", "x": 9, "y": 2},
+  {"what": "gold lamp", "x": 13, "y": 2},
+  {"what": "dressing table", "x": 11, "y": 9},
+  {"what": "violet sofa", "x": 2, "y": 8}
+ ]
+}

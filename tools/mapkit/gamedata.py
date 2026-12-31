@@ -25,6 +25,8 @@ MADE = ('Hoenn2_', 'Prototype_', 'Craft_', 'Practice', 'Kalos', 'Unova', 'Alola'
 
 SOLID = 0x400
 GENERAL = 'gTileset_General'      # the primary set of everything outdoors; rooms have gTileset_Building
+# General again in other colours, tile for tile: each island of Alola has a green of its own. The kit counts these as General.
+DRESSES = re.compile('^gTileset_AlolaGreen(Melemele|Akala|AkalaAsh|Ulaula|UlaulaRain|Poni|PoniDry)$')
 
 
 def word(tile, solid=False, elevation=3):
@@ -237,7 +239,8 @@ class Map:
             raise ValueError('there is no map called %s%s' % (name, '; there is ' + ', '.join(like) if like else ''))
         self.layout = L = read('layouts/%s.json' % self.map['layout'])
         self.w, self.h, self.game = L['width'], L['height'], L['game']
-        self.primary, self.secondary = L['primary_tileset'], L['secondary_tileset']
+        self.dress, self.secondary = L['primary_tileset'], L['secondary_tileset']
+        self.primary = GENERAL if DRESSES.match(self.dress) else self.dress
         self.v = L['map']
         self.split = PRIMARY_TILES[self.game]
 
@@ -252,7 +255,7 @@ class Map:
 
     @property
     def tiles(self):
-        return tiles(self.primary, self.secondary, self.game)
+        return tiles(self.dress, self.secondary, self.game)
 
     def behavior(self, x, y):
         return self.tiles.behavior(self.id(x, y))

@@ -1,0 +1,44 @@
+{
+ "name": "AlolaBattleTree_Hall_Deck",
+ "about": "A floor of planks among the leaves of the Battle Tree: one great leaf to fight on, lights hung in the boughs and a ladder down into the trunk",
+ "kind": "gym",
+ "sheet": [
+  "hoenn",
+  "AlolaBattletree",
+  "Building"
+ ],
+ "plan": [
+  "~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~",
+  "~~~~kkkkkkkk~~~~~",
+  "~~~kkkkkkkkkkk~~~",
+  "~~kkkkkkkkkkkkk~~",
+  "~~kkkkkkkkkkkkk~~",
+  "~~kkkkkkkkkkkkk~~",
+  "~~kkkkkkkkkkkkk~~",
+  "~~kkkkkkkkkkkkk~~",
+  "~~~kkkkkkkkkkkk~~",
+  "~~~~kkkkkkkkkk~~~",
+  "~~~~~~kkkkk~~~~~~",
+  "~~~~~~~~~~~~~~~~~"
+ ],
+ "stamps": [
+  { "what": "ladder down", "x": 7, "y": 10, "name": "mat" },
+  { "what": "leaf one fights on", "x": 6, "y": 5 },
+  { "what": "branch with a light", "x": 2, "y": 4 },
+  { "what": "boughs over the deck", "x": 5, "y": 2 },
+  { "what": "post with a rope", "x": 6, "y": 10 },
+  { "what": "post with a rope", "x": 10, "y": 10 },
+  { "what": "stump to sit on on deck", "x": 13, "y": 8 },
+  { "what": "stump to sit on on deck", "x": 12, "y": 3 }
+ ],
+ "people": [
+  { "x": 11, "y": 3, "who": "EXPERT_F", "faces": "down" },
+  { "x": 14, "y": 6, "who": "COOLTRAINER_M", "faces": "left" }
+ ],
+ "marks": {
+  "player": [ 7, 7 ],
+  "rival": [ 11, 7 ],
+  "judge": [ 11, 3 ]
+ }
+}

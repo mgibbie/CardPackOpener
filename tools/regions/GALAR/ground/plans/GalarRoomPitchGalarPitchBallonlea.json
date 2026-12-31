@@ -1,0 +1,166 @@
+{
+ "name": "GalarRoomPitchGalarPitchBallonlea",
+ "about": "BALLONLEA STADIUM, the pitch in pale pink with glitter in it: the field has the outline of a great mushroom, or of an old stage with its apron, broad and round before the leader and narrow where the challenger comes on; OPAL plays the upper box like a stage. The middle block of the far stand is on its feet",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarPitchBallonlea",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "aAAAAaAAA|AAAAAAAAAAAAAA|AAAaAAAAa",
+  "AAaAAAAaA|AAaaAAAAAAaaAA|AaAAAAaAA",
+  "AAAAaAAAA|aaaaaaAAaaaaaa|AAAAaAAAA",
+  "EEEEEEeWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "EEEEEEeWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "EEEEEEe-------------------ijjjjjjj",
+  "______e-----=========-----i_______",
+  "EEEEEEe---=============---ijjjjjjj",
+  "EEEEEEe--===============--ijjjjjjj",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe-=================-ijjjjjjj",
+  "EEEEEEe--===============--ijjjjjjj",
+  "EEEEEEe----===========----ijjjjjjj",
+  "______e-----=========-----i_______",
+  "EEEEEEe-----=========-----ijjjjjjj",
+  "EEEEEEe-----=========-----ijjjjjjj",
+  "EEEEEEe-------------------ijjjjjjj",
+  "EEEEEEeuuuuuuuuuuuuuuuuuuuijjjjjjj",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV"
+ ],
+ "stamps": [
+  {
+   "what": "big screen",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "what": "waving flag",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "what": "waving flag",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "what": "tunnel",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "what": "south tunnel",
+   "x": 15,
+   "y": 21,
+   "name": "tunnel"
+  },
+  {
+   "what": "side tunnel W",
+   "x": 4,
+   "y": 11,
+   "name": "side-tunnel"
+  },
+  {
+   "what": "centre circle",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "what": "line across, its W end",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "what": "line across",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "what": "line across, its E end",
+   "x": 24,
+   "y": 14
+  },
+  {
+   "what": "trainer box",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "what": "trainer box",
+   "x": 15,
+   "y": 18
+  }
+ ],
+ "marks": {
+  "giant": [
+   16,
+   14
+  ],
+  "bede-as-leader": [
+   17,
+   9
+  ],
+  "opal": [
+   16,
+   9
+  ],
+  "challenger": [
+   16,
+   18
+  ],
+  "giant-alcremie": [
+   16,
+   11
+  ],
+  "bede": [
+   13,
+   10
+  ],
+  "referee": [
+   24,
+   17
+  ],
+  "hop": [
+   11,
+   18
+  ],
+  "partner": [
+   21,
+   18
+  ]
+ },
+ "exits": []
+}

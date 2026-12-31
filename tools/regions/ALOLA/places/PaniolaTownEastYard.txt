@@ -1,0 +1,10 @@
+# A yard behind the last fence. Someone's hat, a great deal of grass, and quiet.
+place Paniola Town East Yard   kind town, ground LAYOUT_ALOLA_PANIOLA_TOWN_EAST_YARD, section Paniola Town
+	east -> Route 6, offset -6
+
+	person MUDBRAY MUDBRAY @10,8, wanders 1
+		cry MUDBRAY ; "It is wearing a hat. It is not a bad fit."
+	person backpacker#yard @7,9, faces right
+		"I climbed over the wall because it was the shortest way. It is not the way to anything." "But it is quiet here."
+	item TM Sleep Talk @4,4
+	hidden Super Repel @8,6

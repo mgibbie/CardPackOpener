@@ -1,0 +1,32 @@
+{
+ "name": "AlolaShadyHouse_NorthWestRoom",
+ "about": "a dart board with a note where the darts should go, two armchairs too good to throw away, and one player who does not like to be watched",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaShadyrooms", "Building"],
+ "plan": [
+  "MMMMMMMMMMM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "MWWWWWWWWWM",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "MMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 4, "y": 7, "name": "mat"},
+  {"what": "dart board with a note", "x": 5, "y": 2},
+  {"what": "crown on the wall", "x": 1, "y": 2},
+  {"what": "worn armchair", "x": 8, "y": 4},
+  {"what": "worn armchair", "x": 1, "y": 4},
+  {"what": "empty cans", "x": 7, "y": 6},
+  {"what": "rubbish", "x": 1, "y": 6},
+  {"what": "tv", "x": 7, "y": 4}
+ ],
+ "trainers": [
+  {"x": 6, "y": 5, "who": "TEAM_AQUA_MEMBER_M", "faces": "left", "sees": 2}
+ ],
+ "marks": {
+  "note": [5, 4]
+ }
+}

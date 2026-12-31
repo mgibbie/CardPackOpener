@@ -1,0 +1,135 @@
+{
+ "name": "AlolaUlaulaBeach",
+ "about": "a long surfers' beach under tall cliffs: two huts lean on the rock with a rack of boards between them, a spit of sand cuts the shore into two shallow bays, and one unbroken wave rolls in along the whole of it, up to the head of a short plank slip where MANTINE lands",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaStrand"
+ ],
+ "moves": [
+  "surf"
+ ],
+ "plan": [
+  "CCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCssssCCbbbbbbbCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCbbssssCCbbbbbbbCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCbbssssCCbbbbbbbCCCCbbbbbbbbCCCCbbbbCCCCC",
+  "CCCCCCCCbbbbbbbbbbbbbbbbbbbbbbbbbbbCCCCbbbbCCCCC",
+  "CCCCCbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbCCCCC",
+  "CCCCCbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbCCCCC",
+  "CCCCCbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbCC",
+  "CCCCCbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbCC",
+  "CCCCCbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbCC",
+  "CCCCCbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbCC",
+  "CCCbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb~~~~CC",
+  "CCCbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb~~~~~~~~~~",
+  "CCCbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb~~~~~~~~~vvvvvv",
+  "CCCbbbbbbbbbb~~~~~~bppbbbbbbbbbbb~~~~~vvvvwwwwww",
+  "CCCbbbbbbbbbb~~~~~~~pp~bbbbbb~~~~vvvvvwwwwwwwwww",
+  "CCCbbbb~~~~~~vvvvvv~pp~bbbbbb~~~~wwwwwwwwwwwwwww",
+  "CCC~~~~~~~~~~wwwwwwvvvv~~~~~~vvvvwwwwwwwwwwwwwww",
+  "CCC~~~~vvvvvvwwwwwwwwww~~~~~~wwwwwwwwwwwwwwwwwww",
+  "CCCvvvvwwwwwwwwwwwwwwwwvvvvvvwwwwwwwwwwwwwwwwwww",
+  "CCCwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "CCCwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "CCCwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [0, 25],
+   [2, 25],
+   [2, 13],
+   [4, 13],
+   [4, 7],
+   [7, 7],
+   [7, 4],
+   [9, 4],
+   [9, 0]
+  ],
+  [
+   [14, 0],
+   [14, 6],
+   [15, 6],
+   [15, 3],
+   [23, 3],
+   [23, 6],
+   [26, 6],
+   [26, 5],
+   [35, 5],
+   [35, 7],
+   [38, 7],
+   [38, 5],
+   [43, 5],
+   [43, 9],
+   [46, 9],
+   [46, 14],
+   [47, 14],
+   [47, 0]
+  ],
+  [[0, 0], [0, 8], [2, 8], [2, 4], [5, 4], [5, 2], [8, 2], [8, 0]],
+  [
+   [36, 0],
+   [36, 3],
+   [44, 3],
+   [44, 6],
+   [47, 6],
+   [47, 0]
+  ]
+ ],
+ "stamps": [
+  {"what": "beach hut on sand", "x": 16, "y": 5, "name": "surf-shop-door"},
+  {"what": "beach hut on sand", "x": 28, "y": 8, "name": "tutors-hut-door"},
+  {"what": "surfboards on sand", "x": 14, "y": 11},
+  {"what": "surfboards on sand", "x": 20, "y": 11},
+  {"what": "guard tower on sand", "x": 40, "y": 9},
+  {"what": "parasol yellow on sand", "x": 35, "y": 12},
+  {"what": "lounger blue on sand", "x": 37, "y": 12},
+  {"what": "parasol red on sand", "x": 8, "y": 14},
+  {"what": "lounger pink on sand", "x": 10, "y": 14},
+  {"what": "palm leaning on sand", "x": 13, "y": 8},
+  {"what": "palm leaning on sand", "x": 4, "y": 14},
+  {"what": "palm on sand", "x": 24, "y": 8},
+  {"what": "canoe ashore on sand", "x": 24, "y": 16},
+  {"what": "boulder on sand", "x": 4, "y": 18},
+  {"what": "boulder on sand", "x": 37, "y": 9},
+  {"what": "boulder on sand", "x": 8, "y": 7},
+  {"what": "hibiscus on sand", "x": 27, "y": 12},
+  {"what": "hibiscus on sand", "x": 21, "y": 9},
+  {"what": "hibiscus on sand", "x": 34, "y": 12},
+  {"what": "hibiscus on sand", "x": 39, "y": 7},
+  {"what": "sea rocks", "x": 9, "y": 24},
+  {"what": "sea rocks", "x": 42, "y": 20},
+  {"what": "canoe on sea", "x": 33, "y": 22},
+  {"what": "board stand on sand", "x": 16, "y": 11},
+  {"what": "parasol blue on sand", "x": 25, "y": 13},
+  {"what": "lounger pink on sand", "x": 27, "y": 13},
+  {"what": "tent orange on sand", "x": 7, "y": 11},
+  {"what": "boulder on rock", "x": 38, "y": 1},
+  {"what": "boulder on rock", "x": 1, "y": 10},
+  {"what": "small boulder on rock", "x": 28, "y": 2}
+ ],
+ "exits": [
+  {"side": "up", "from": 10, "to": 13}
+ ],
+ "items": [
+  {"x": 3, "y": 15, "item": "REVIVE"}
+ ],
+ "hidden": [
+  {"x": 6, "y": 10, "item": "DIVE_BALL"},
+  {"x": 44, "y": 12, "item": "STARDUST"}
+ ],
+ "people": [
+  {"x": 23, "y": 12, "who": "surfer", "faces": "up"},
+  {"x": 30, "y": 15, "who": "SWIMMER_M", "faces": "down"},
+  {"x": 11, "y": 11, "who": "TOURIST", "faces": "right"}
+ ],
+ "marks": {
+  "bottle": [27, 19],
+  "mantine": [20, 19],
+  "landing": [20, 16]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "name": "AlolaBattleTree_Hall",
+ "about": "The hollow foot of the Battle Tree: the rings of the old trunk are its floor, the desk of the fights and the desk of the prizes stand under leaves on either side, and between two knotholes a stair goes up into the crown",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaBattletree",
+  "Building"
+ ],
+ "plan": [
+  "XXXXMMMMMMMMMMMMMMXXXX",
+  "XMMMWWWWWWWWWWWWWWMMMX",
+  "MMWWWWWWWWWWWWWWWWWWMM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "M....................M",
+  "M....................M",
+  "M....................M",
+  "M....................M",
+  "M....................M",
+  "M....................M",
+  "M....................M",
+  "M....................M",
+  "MM..................MM",
+  "XMM................MMX",
+  "XXMMM............MMMXX",
+  "XXXXMMMMM....MMMMMXXXX"
+ ],
+ "stamps": [
+  { "what": "counter under leaves", "x": 1, "y": 4 },
+  { "what": "counter under leaves", "x": 15, "y": 4 },
+  { "what": "stairs up", "x": 10, "y": 1, "name": "deck-door" },
+  { "what": "mat", "x": 10, "y": 15, "name": "mat" },
+  { "what": "rings of the tree", "x": 7, "y": 8 },
+  { "what": "knothole", "x": 6, "y": 1 },
+  { "what": "knothole", "x": 14, "y": 1 },
+  { "what": "lights on a vine", "x": 9, "y": 1 },
+  { "what": "lights on a vine", "x": 13, "y": 1 },
+  { "what": "root in the floor", "x": 16, "y": 10 },
+  { "what": "board of the wins", "x": 3, "y": 10 },
+  { "what": "stump to sit on", "x": 8, "y": 5 },
+  { "what": "stump to sit on", "x": 13, "y": 5 }
+ ],
+ "people": [
+  { "x": 2, "y": 5, "who": "WOMAN_1", "faces": "down" },
+  { "x": 3, "y": 5, "who": "WOMAN_2", "faces": "down" },
+  { "x": 5, "y": 5, "who": "MAN_5", "faces": "down" },
+  { "x": 16, "y": 5, "who": "WOMAN_4", "faces": "down" },
+  { "x": 17, "y": 5, "who": "WOMAN_5", "faces": "down" },
+  { "x": 19, "y": 5, "who": "MAN_3", "faces": "down" },
+  { "x": 2, "y": 11, "who": "EXPERT_M", "faces": "right" },
+  { "x": 20, "y": 11, "who": "BLACK_BELT", "faces": "left" },
+  { "x": 13, "y": 7, "who": "COOLTRAINER_F", "faces": "left" }
+ ],
+ "marks": {
+  "desk-single": [ 2, 9 ],
+  "desk-double": [ 3, 9 ],
+  "desk-multi": [ 5, 9 ],
+  "shop-left": [ 16, 9 ],
+  "shop-middle": [ 17, 9 ],
+  "shop-right": [ 19, 9 ],
+  "judge": [ 2, 11 ],
+  "tutor": [ 20, 11 ]
+ }
+}
