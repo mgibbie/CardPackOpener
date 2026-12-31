@@ -100,10 +100,10 @@
   "TT.c..ccccc...ccccccccc....ccccc..TT",
   "TT..TT......ccccccccccc..ccccccc..TT",
   ".TT.TT........ccccccc..TTcccccccc.TT",
-  ".TT............ccc.....TTccccccc..TT",
-  "TT.....TT...fff...TT......cccccccTT.",
-  "TT.....TT.........TT.............TT.",
-  "TTTTTT...cccc.......cccc..TTTTTTTTTT",
-  "TTTTTT....ccc.......cccc..TTTTTTTTTT"
+  ".TT............ccccc...TTccccccc..TT",
+  "TT.....TT...fff...........cccccccTT.",
+  "TT.....TTcccc.....cccc...........TT.",
+  "TTTTTT..cccc....ccccc.....TTTTTTTTTT",
+  "TTTTTT..cccc.....cccc.....TTTTTTTTTT"
  ]
 }
