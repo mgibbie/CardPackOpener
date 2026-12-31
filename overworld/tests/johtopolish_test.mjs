@@ -61,8 +61,8 @@ let allSigns = 0, allText = 0; const allMissing = [];
 for (const f of fs.readdirSync(MAPS)) {
 	if (!f.endsWith('_map.json')) continue;
 	const m = JSON.parse(fs.readFileSync(path.join(MAPS, f), 'utf8'));
-	// UNOVA's and KALOS's signs are not in sign_texts.json: each runs a script of its own map
-	const own = /^(Unova|Kalos)/.test(f) ? JSON.parse(fs.readFileSync(path.join(MAPS, '../scripts', f.replace('_map', '')), 'utf8')) : {};
+	// UNOVA's, KALOS's and ALOLA's signs are not in sign_texts.json: each runs a script of its own map
+	const own = /^(Unova|Kalos|Alola)/.test(f) ? JSON.parse(fs.readFileSync(path.join(MAPS, '../scripts', f.replace('_map', '')), 'utf8')) : {};
 	for (const b of (m.bg_events || [])) {
 		if (!/sign/i.test(b.type || '') || !b.script || NOT_A_SIGN.test(b.script)) continue;
 		// Battle Frontier record boards + cave-entrance puzzle triggers are

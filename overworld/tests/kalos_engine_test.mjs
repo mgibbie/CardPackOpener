@@ -136,18 +136,18 @@ async function sail(re, map) {
 }
 {   // seven regions on the list
 	const row = (n, i) => ({ region: n, after: 'SINNOH', label: `Harbor (${n})`, map: `MAP_${n}_HARBOR`, file: n + 'Harbor', x: 1, y: 1, captain: [2, 1], requires: () => true });
-	const more = ['ALOLA', 'GALAR', 'HISUI', 'PALDEA', 'RANSEI'].map(row), at = SAILINGS.length;
+	const more = ['GALAR', 'HISUI', 'PALDEA', 'RANSEI'].map(row), at = SAILINGS.length;
 	await visit('SSAnne_Exterior'); const was = ferryDests().length;
 	Badges.registerRegion && more.forEach(m => { SAILINGS.push(m); Extra.EXTRA_REGIONS.push({ region: m.region, open: true, stem: m.file, badges: [], arrive: { ...m }, after: 'SINNOH' }); });
 	const all = labels(), i = all.findIndex(l => /Kalos/.test(l)), end = all.findIndex(l => /RANSEI/.test(l));
-	A(all.length === was + 5 && end === i + 5 && /Seagallop/.test(all[end + 1]), 'with seven regions past SINNOH they stand together, before the islands', all);
+	A(all.length === was + 4 && end === i + 5 && /Seagallop/.test(all[end + 1]), 'with seven regions past SINNOH they stand together, before the islands', all);
 	ferryMenu.open = true; ferryMenu.idx = 0; const seen = new Set();
 	for (let k = 0; k < all.length; k++) { seen.add(ferryDests()[ferryMenu.idx].label); pressKey('ArrowDown'); }
 	A(seen.size === all.length && ferryMenu.idx === 0, 'and the keys come past every one of them', [...seen]);
 	pressKey('x');
 	const next = postgameObjective();
 	A(/New lands are open/.test(next) && /VANIVILLE TOWN in KALOS/.test(next) === !flag('KALOS_BEGUN') || /KALOS/.test(next), '(the NEXT line has room for them)', next);
-	SAILINGS.length = at; Extra.EXTRA_REGIONS.splice(-5);
+	SAILINGS.length = at; Extra.EXTRA_REGIONS.splice(-4);
 	const { FERRY_DESTS } = await import('../ow_menukeys.js'); for (const m of more) FERRY_DESTS.splice(FERRY_DESTS.findIndex(d => d.sailing === m), 1);
 }
 
@@ -157,8 +157,8 @@ async function sail(re, map) {
 	await visit('SSAnne_Exterior');
 	Story.clearFlag('KALOS_BEGUN');
 	const both = postgameObjective(); crown('UNOVA'); const alone = postgameObjective();
-	A(/New lands are open/.test(both) && /HUMILAU CITY in UNOVA and VANIVILLE TOWN in KALOS/.test(both), 'both open: the NEXT line names both', both);
-	A(/A new land is open/.test(alone) && /VANIVILLE TOWN in KALOS/.test(alone) && !/HUMILAU|sails to [^.]*UNOVA/.test(alone) && /legendary POKeMON are still out there/.test(alone), "with UNOVA won it names KALOS, and still says how the hunt stands", alone);
+	A(/New lands are open/.test(both) && /HUMILAU CITY in UNOVA, VANIVILLE TOWN in KALOS and HAU'OLI MARINA in ALOLA\./.test(both), 'all open: the NEXT line names each', both);
+	A(/New lands are open/.test(alone) && /VANIVILLE TOWN in KALOS/.test(alone) && !/HUMILAU|sails to [^.]*UNOVA/.test(alone) && /legendary POKeMON are still out there/.test(alone), "with UNOVA won it names KALOS, and still says how the hunt stands", alone);
 	uncrown(); crown('KANTO', 'JOHTO', 'HOENN', 'SINNOH');
 	Story.setFlag('KALOS_BEGUN'); for (const f of FIRST) Story.clearFlag(f); earn(0);
 	const steps = [];
