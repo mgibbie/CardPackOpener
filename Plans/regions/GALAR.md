@@ -28,6 +28,20 @@ What the owner has settled is marked **(owner)**. The rest are our defaults: a b
 - What stands in for SPIRITOMB's "speak to 32 other players" (speak to 32 different people in the Wild Area and the Crown Tundra).
 - The locks marked [ours] in the table "Choke points", and the order of PEONY's clues: the king, the titans, the birds (as written there).
 
+## What stands
+The people, trainers and story are written: `tools/regions/GALAR` (132 places, 261 maps, 242 trainers, 53 story steps). The region is shut to
+players (`open: false`). `galar_story_test`, `galar_ground_test` and `galar_legends_test` hold it. Where these notes left a choice open:
+
+- **Journey.** You arrive by ship in HULBURY. "Your home" is a guest house that DOT keeps. Trains end at the MEETUP SPOT until you are signed up. The first visit's wolf is ZACIAN; ZAMAZENTA goes with HOP.
+- **Gyms.** BEA and GORDIE lead, ALLISTER and MELONY come after the League. BEDE takes over BALLONLEA, MARNIE SPIKEMUTH. The CHAMPION CUP is one match at a time. The BATTLE TOWER is four trainers and then LEON, daily.
+- **Giants.** Dynamax is a bigger battle at set moments. Dens are single battles that come again. WATTS are money and gifts instead.
+- **Legendaries.** ZACIAN, ETERNATUS, ZARUDE, REGIELEKI, REGIDRAGO, GLASTRIER, SPECTRIER, CALYREX and the three birds come along whether caught or beaten. Both of each pair can be had. REGIGIGAS, the swords, the ULTRA BEASTS and other regions' legendaries in the MAX LAIR are fought, not kept. ZAMAZENTA keeps its ring, because nobody could get one here.
+- **Isle of Armor.** KUBFU becomes URSHIFU at the scroll; a second KUBFU waits at the other tower. One DIGLETT to a zone, and DAN and DORA pay for them.
+- **Crown Tundra.** You plant one carrot, in the snow or by the graves, and later both horses can be had. CALYREX joins after the ride.
+- **Gifts.** MASTER BALLS from MAGNOLIA, PEONY and SONIA; EEVEE at the MEETUP SPOT, TOXEL on ROUTE 5, SPIRITOMB at 108 caught.
+
+Still to do when it opens: the seven rows of HOOPA's rings leave `legendaries_postgame.js` (and join RETIRED there), `open: true`, the credits.
+
 ## Choke points
 The one path, step by step. Fights the region is built round are in bold. `tools/regions/GALAR/chokes.json` says the same with every road, and `node tools/regions/chokes.mjs GALAR` proves that nobody gets past. **[ours]** marks what we invented.
 
