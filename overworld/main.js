@@ -57,8 +57,9 @@ import {
 } from './ow_transitions.js';
 // ow_battleresume.js: ow_battleresume.js — leave-and-resume for battles: the periodic battle snapshot, and rebuilding the right battle ending from it after a reload.
 import {
-	BATTLE_ENDED_KEY, BATTLE_SAVE_KEY, persistBattle, resumeSavedBattle,
+	BATTLE_ENDED_KEY, BATTLE_SAVE_KEY, battleWaits, persistBattle, resumeSavedBattle,
 } from './ow_battleresume.js';
+import { lookAtSave, resumeSavedScene, scenePlace } from './ow_scenekeep.js';
 // ow_menustate.js: the menus' state objects, the service-map tables + MOM, and the water animation
 import {
 	MOM_SCRIPTS, OPTION_ACTIONS, OPTION_KEYS, THINGS_TO_DO, cardsMenu, deckSelect, dexMenu,
@@ -817,6 +818,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	startTabLock({ keys: [...OW_KEYS, BATTLE_SAVE_KEY, BATTLE_ENDED_KEY] });
 	await hydrateOw(); // server-authoritative: refresh starter/region/position from D1 before reading them
 	installImportInput(); // #ow-save-import: a persistent file input for automated save restores
+	lookAtSave();        // (what a half-done scene had done when the page closed)
 	S.party = loadParty(battle.data);
 	grantPhoneIfDue();   // every save past the intro has a PHONE, whichever region it started in
 	if (S.party) { Dex.seedFrom([...S.party, ...getBox()]); dexMilestoneCheck(); }
@@ -857,7 +859,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 	} else {
 		// resume from the saved position unless the URL pins a map
 		let saved = null;
-		if (!params.has('map')) saved = safeLoad(POS_KEY, null);
+		if (!params.has('map')) saved = scenePlace(safeLoad(POS_KEY, null));
 		startMap = params.get('map') || saved?.map || 'PalletTown';
 		try { await world.load(startMap); } catch (e) { saved = null; await world.load('PalletTown'); }
 		if (saved?.dyn && !S.dynamicWarp) S.dynamicWarp = saved.dyn;   // a MAP_DYNAMIC exit's destination survives a reload
@@ -904,7 +906,12 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		// ...and the STARTING map's onFrame pass. moveToMap runs one on every later
 		// entry, but boot loads the first map directly (world.load, not moveToMap),
 		// so a scene waiting on the map you resume into would never fire.
-		try { checkOnFrame(); } catch (e) { console.warn('[plot] boot onFrame failed', e); if (cutscene.blocking) cutscene.stop(); }
+		// (a script that had given something and not yet written it down goes on from where it stood, before anything else is
+		// begun; a battle knows its own scene)
+		let sceneResumed = false;
+		if (battleWaits()) Story.dropScene();
+		else try { sceneResumed = await resumeSavedScene(); } catch (e) { console.warn('[scene] it could not go on', e); if (cutscene.blocking) cutscene.stop(); Story.dropScene(); }
+		try { if (!sceneResumed) checkOnFrame(); } catch (e) { console.warn('[plot] boot onFrame failed', e); if (cutscene.blocking) cutscene.stop(); }
 		// booting straight into a Safari Zone (reload mid-game, or a save standing
 		// inside with no session) must speak the PA line too — boot bypasses
 		// refreshMapContent, where the gate check normally lives

@@ -83,6 +83,7 @@ export function persistBattle() {
 			decidedSaved = true;
 			try {
 				safeSave(BATTLE_SAVE_KEY, { v: 1, id: trackedId, decided, caught: decided === 'caught' ? stripMon(a.caughtMon) : null, end: battle.endSpec, map: world.current.name });
+				Story.dropScene();   // (the battle knows how its scene goes on, from here on: only one of the two does)
 				saveParty(S.party);
 			} catch (e) { console.warn('[battle-save] decided record failed', e); }
 			return;
@@ -94,6 +95,7 @@ export function persistBattle() {
 			const snap = battle.snapshot();
 			if (!snap) return;
 			safeSave(BATTLE_SAVE_KEY, { v: 1, id: trackedId, snap, end: battle.endSpec, map: world.current.name });
+			Story.dropScene();
 			saveParty(S.party);   // the party's mid-battle HP/PP must match the snapshot
 		} catch (e) { console.warn('[battle-save] snapshot failed', e); }
 	} else if (tracked && !battle.blocking) {
@@ -244,6 +246,12 @@ export function resumeScriptAfterBattle(end, talker) {
 	const ok = goOn({ ...S.mapScripts, __tbresume__: end.rest }, end, cutsceneCtx(talker || null, end.frames[0].label), keepPlace);
 	if (!ok) console.warn('[battle-resume] the script after the battle could not be resumed', end.frames.map(f => f.label).join(' > '));
 	return ok;
+}
+/** Is there a battle to go back to? (what resumeSavedBattle refuses is none) */
+export function battleWaits() {
+	const saved = safeLoad(BATTLE_SAVE_KEY, null);
+	let ended = null; try { ended = localStorage.getItem(BATTLE_ENDED_KEY); } catch (e) { /* storage gone */ }
+	return !!saved && !!S.party && !(saved.id && saved.id === ended) && (!!saved.decided || (!!saved.snap && !snapshotOver(saved.snap)));
 }
 export function resumeSavedBattle() {
 	const saved = safeLoad(BATTLE_SAVE_KEY, null);
