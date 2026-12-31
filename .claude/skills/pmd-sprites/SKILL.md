@@ -67,7 +67,7 @@ Studied with `/watch` (2026-12-21): an RPG walk cycle (youtube w1EsWjlQL48), "Pi
 | tinted outlines (183) | polish.mjs: dark edge pixels → 0,0,0 (now 0) |
 | flat shadows (95) | polish.mjs: darker shades of a flat family gain saturation (now 27) |
 | stray pixels (68) | polish.mjs: removed, repeated until none (now 1) |
-| stiff walks: change 57% vs 75% (173), bob 1 px vs 2 (112) | liven.mjs (2026-12-31; 5 creatures so far: 37% to 65% on average over all 5 directions, bob 2 px or more) |
+| stiff walks: change 57% vs 75% (173), bob 1 px vs 2 (112) | liven.mjs (2026-12-31; 178 creatures in `spritelab/sets/lively`: 43% to 72% over all 5 directions, bob about 2 px) |
 | a wrong back view (a face on it, or turned to one side) | backface.mjs flags faces; draw the back in backs.mjs |
 | few inner lines (124) | NOT YET: flag |
 | too few colours (115), short ramps (87) | partly: richer shadows; adding shades needs a redraw |
@@ -82,6 +82,11 @@ face is never cut. A creature with no legs needs `slither` (its `GAITS` table, o
 Look at every creature it makes: a foot in the middle of the body, or a cape over the legs, is where it can go wrong.
 
 ## Back views
+- `GAITS` in liven.mjs says which creatures have no legs to step on: `slither` (snakes, slugs, gowns: one frame that rises, sways and
+  sinks), `sway` (the same from its own four frames), `float` (wings, ghosts, machines: its own frames, the whole body rising).
+- LOOK at DownRight and UpRight beside Right before keeping a sheet: about one creature in four had a row, or one frame of a row,
+  drawn facing LEFT, and `facing.mjs` passed them. The tail tells: facing right, it is on the left. `FRAMES` in liven.mjs turns them round,
+  and drops a frame in another pose (turned round, a wing gone), which flashes by once a step.
 - `backface.mjs` is a small net trained on real fronts and backs. On creatures it never saw it flags about 2 in 100 good backs
   and about half of real fronts. A flag means look; no flag does not prove a back is right. It does not see a back that is
   merely turned to one side (Baashaun -146): only the eye does.

@@ -24,6 +24,11 @@ const BUDGET =+(process.env.SPRITE_BUDGET || 100);   // (the owner, 2026-12-18: 
 const MODEL = arg('model') || 'gemini-nano-banana-3';
 // (a call's cost from its own token counts: image output, text and thinking output, input; set on the high side)
 const PRICE = { image: 30e-6, text: 12e-6, input: 2e-6 };
+// (a creature that came out unreadable small is asked for again with one more rule; 2026-12-31: arms and legs thinner than a block vanish)
+const HINT = {
+	'-8': 'Its arms and legs are thin wires in the references: draw every arm and leg here at least TWO blocks thick, in solid purple, short and bent close to the body, and each hand and foot as one small simple rounded orange shape without separate fingers. Its red head is the biggest part, about half of its height, with two clear white eyes.',
+	'-11': 'It is a floating stone spearhead with a small body: draw the blade wide and solid, as the biggest part, and its four claws thick (at least THREE blocks), close to the body, joined to it, with no loose pebbles or crumbs floating around it.',
+};
 const SPEND = path.join(RAW, 'spend.json');
 const ledger = () => (fs.existsSync(SPEND) ? JSON.parse(fs.readFileSync(SPEND, 'utf8')) : { total: 0, calls: [] });
 function record(entry) { const l = ledger(); l.calls.push(entry); l.total = +(l.total + entry.usd).toFixed(4); fs.mkdirSync(RAW, { recursive: true }); fs.writeFileSync(SPEND, JSON.stringify(l, null, 1)); return l.total; }
@@ -64,8 +69,8 @@ const ACT = {
 // desc: a creature described in words instead of its two pictures (tools/sprites/describe.json) — for the ones Gemini's filter
 // refuses from their sprites (2026-12-19: Tubjaw and Tubareel, every animation, every retry). The packer still pulls the colours
 // to the battle sprite's palette.
-export function promptFor(anim, height, desc = null) {
-	const p = promptFromPictures(anim, height);
+export function promptFor(anim, height, desc = null, num = 0) {
+	const p = promptFromPictures(anim, height) + (HINT[num] ? '\n- ' + HINT[num] : '');
 	if (!desc) return p;
 	return p.replace(/^Image 1 is this creature's FRONT view, image 2 its BACK view \(pixel art from a handheld game\)\./, `The creature: ${desc}`)
 		.replace(' (we see its face and front, like image 1)', ' (we see its face and front)')
@@ -137,7 +142,7 @@ async function main() {
 				const t0 = Date.now();
 				// --describe: the words only, no pictures (the pictures are what the filter refused)
 				const desc = DESCRIBE && DESCRIBE[job.num];
-				const parts = desc ? [{ text: promptFor(job.anim, job.height, desc) }] : [{ text: promptFor(job.anim, job.height) }, { inline_data: { mime_type: 'image/png', data: reference(job.front) } }, { inline_data: { mime_type: 'image/png', data: reference(job.back) } }];
+				const parts = desc ? [{ text: promptFor(job.anim, job.height, desc, job.num) }] : [{ text: promptFor(job.anim, job.height, null, job.num) }, { inline_data: { mime_type: 'image/png', data: reference(job.front) } }, { inline_data: { mime_type: 'image/png', data: reference(job.back) } }];
 				const j = await call(k, parts);
 				const u = j.usageMetadata || {}, imgTok = ((u.candidatesTokensDetails || []).find((d) => d.modality === 'IMAGE') || {}).tokenCount || u.candidatesTokenCount || 0;
 				const usd = imgTok * PRICE.image + ((u.candidatesTokenCount || 0) - imgTok + (u.thoughtsTokenCount || 0)) * PRICE.text + (u.promptTokenCount || 0) * PRICE.input;
