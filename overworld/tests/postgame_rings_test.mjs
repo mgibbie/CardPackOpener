@@ -97,8 +97,8 @@ try {
 	// ===== 1 =====
 	await step();
 	A(!/ring/.test(await saying()), "1. with four crowns no scene plays: SINNOH is not won", await saying());
-	await go('MtMoon_1F');
-	A(await here() === '', '1. ...and nothing waits at the bottom of MT MOON', await here());
+	await go('MagmaHideout_1F');
+	A(await here() === '', '1. ...and nothing waits in the MAGMA HIDEOUT', await here());
 
 	// ===== 2 =====
 	await page.evaluate(() => window.__ow.Badges.crown('SINNOH'));
@@ -127,8 +127,9 @@ try {
 		gone.push(await page.evaluate((X, Y) => { const O = window.__ow; O.player.setTile(X, Y); O.checkLegendaryTrigger?.(); return O.legendariesHere().length || O.battle.blocking || O.dialog.blocking; }, x, y));
 	}
 	A(gone.length === 5 && gone.every(g => !g), "3. ...and the five caves that had KALOS's rings are empty", JSON.stringify(gone));
-	await go('MtMoon_1F');
-	A(await here() === 'guzzlord', '3. GUZZLORD waits in MT MOON', await here());
+	A(await page.evaluate(() => import('./legendaries_postgame.js').then(m => !m.POSTGAME_LEGENDS.MAP_MT_MOON_1F)), "3. MT MOON had ALOLA's GUZZLORD: he lives there now, alola_legends_test.mjs");
+	await go('MagmaHideout_1F');
+	A(await here() === 'zarude', '3. ZARUDE waits in the MAGMA HIDEOUT', await here());
 	const drawn = await page.evaluate(async () => {
 		const O = window.__ow, R = await import('./ow_rings.js');
 		const e = O.legendariesHere()[0];
@@ -140,20 +141,20 @@ try {
 		return { gold, sky };
 	});
 	A(drawn.gold > 150 && drawn.sky > 200, '3. its ring is drawn: gold, with another sky inside', JSON.stringify(drawn));
-	if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'rings-guzzlord.png') });
+	if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'rings-zarude.png') });
 	const lv = await page.evaluate(async () => {
 		const O = window.__ow, b = O.battle, out = {};
 		const start = b.start; b.start = (p, sp, level) => { out[sp] = level; };
 		const fight = e => { O.startLegendaryBattle(e); for (let i = 0; i < 40 && O.dialog.blocking; i++) O.dialog.key('z'); };
 		const T = O.LEGENDARY_ENCOUNTERS;
-		fight(T.MAP_MT_MOON_1F); fight(T.MAP_METEOR_FALLS_STEVENS_CAVE);
+		fight(T.MAP_MAGMA_HIDEOUT_1F); fight(T.MAP_METEOR_FALLS_STEVENS_CAVE);
 		fight(T.MAP_MARINE_CAVE_END);                        // hand-placed, Lv70
 		O.party[0].level = 500; fight(T.MAP_SEVEN_ISLAND_SEVAULT_CANYON);   // nothing passes the last level
 		O.party[0].level = 20; fight(T.MAP_POWER_PLANT);     // hand-placed, Lv50: never down
 		O.party[0].level = 90; b.start = start;
 		return out;
 	});
-	A(lv.guzzlord === 91 && lv.eternatus === 92 && lv.hoopa === 500, '3. they come 1 over the strongest of your team (Lv90: 91), the mightiest 2 (92), and never past the last level', JSON.stringify(lv));
+	A(lv.zarude === 91 && lv.eternatus === 92 && lv.hoopa === 500, '3. they come 1 over the strongest of your team (Lv90: 91), the mightiest 2 (92), and never past the last level', JSON.stringify(lv));
 
 	// ===== 4 =====
 	A(lv.kyogre === 90 && lv.zapdos === 50, "4. a region's own legend meets your strongest, and is never under its own level", JSON.stringify(lv));

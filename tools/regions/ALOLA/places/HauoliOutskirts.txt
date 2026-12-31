@@ -1,0 +1,127 @@
+# The bungalow KUKUI has borrowed for you, his beach house with the patched wall, and the sea at the end of every path.
+place Hau'oli Outskirts   kind town, ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS
+	north -> Route 1, offset -14
+	south -> Melemele Sea South, offset 0
+	door @lodgings-door -> room Lodgings
+	door @kukuis-lab-door -> room Kukui's Lab
+
+	sign @outskirts-sign "HAU'OLI OUTSKIRTS." "NORTH: ROUTE 1. SOUTH: SAND."
+	sign @lodgings-sign "GUEST HOUSE." "MIND THE CAT. THE CAT WILL NOT MIND YOU."
+	sign @lab-sign "POKéMON RESEARCH LAB." "IF YOU HEAR A BANG, KNOCK LATER."
+	sign @beach-sign "STEPS TO THE BEACH." "PLEASE LEAVE THE SAND HERE."
+
+	person KUKUI kukui#door @22,10, faces up, from kukui met, until room lent
+		"Found it! This is the place. A roof, a bed, and a cat that owns both."
+	scene The white house   once, step on @11,1..@14,1, if kukui met and not room lent
+		KUKUI walks to @14,3
+		KUKUI "Down here! You walk fast, yeah. The bed is made. Well, it is flat."
+		you walk to @14,2
+		KUKUI "The house belongs to LEILANI. She cooks for whoever lies in the guest room, and she mends POKéMON while the pot boils."
+		KUKUI "Come back whenever you or your team are tired. My lab is the one on the beach that looks as if it lost a fight."
+		KUKUI "It did. Several."
+		KUKUI "Now I must go up to IKI TOWN. HALA wants to meet you, and nobody lets HALA wait."
+		KUKUI "ROUTE 1, then up the hill, all the way. Do not mind the statue. It minds you, a little."
+		set room lent
+		KUKUI leaves north
+
+	person woman_2#neighbour @26,12, faces up
+		before festival fought: "New shoes on the step. So LEILANI has a guest again." "Say yes to the soup. Say no to the second bowl. It is a trap."
+		before alola champion: "You were at the festival! I stood right at the back." "TAPU KOKO called, just once, over the roofs. I have goosebumps still."
+		then: "My guest-room neighbour is CHAMPION of ALOLA!" "I have told the hairdresser. So now everybody knows."
+	person fisher#beach @8,24, faces down
+		"The water here is as warm as tea." "The fish are lazy. So am I. We leave each other alone."
+	person little_girl#grass @12,6, wanders 1
+		before room lent: "There is a man without a shirt looking for a CHAMPION." "I said I am one. He laughed."
+		then: "I saw a SLOWPOKE yawn. Now I must yawn. Now YOU must."
+	person man#van @34,7, faces right
+		"I was only going to park here for a night." "The wheels like it. Look, grass is growing on them."
+	person CORSOLA CORSOLA#beach @corsola, faces down
+		if 1 of Potion:
+			ask "The CORSOLA has a crack in one branch. Give it a POTION?"
+				yes: take Potion ; cry CORSOLA ; "The crack closes. It pushes something out of the sand with its nose." ; give Wide Lens ; set corsola mended
+				no: "It looks at the sea, and then at you."
+		before corsola mended: "A CORSOLA, high on the sand. One of its branches is cracked." "A POTION would do."
+		then: cry CORSOLA ; "It hops once round your feet, and goes back to looking at the sea."
+	trainer KEVIN youngster @15,8, faces left, sees 3
+		INKAY
+		meet "Do not look at my INKAY for too long!" "Too late. Now we have to fight."
+		beaten "It made you dizzy, and you still won!"
+		talk "It flashes when it is happy. And when it is angry. I never know."
+	trainer MADISON lass @21,20, faces down, sees 3
+		YUNGOOS
+		meet "He has eaten my sandwich, my hat and my homework." "He is still hungry!"
+		beaten "He lost, and he is still hungry."
+		talk "The hat was straw. He says it was the best of the three."
+	trainer NATASHA swim-f @31,28, faces up, sees 1
+		WINGULL
+		meet "You are standing on my towel!"
+		beaten "All right, it is a big towel."
+		talk "The current runs west here. I swim east. That way I stay in one place."
+	item Awakening @16,6
+	item Potion @2,16
+	hidden Mind Plate @30,9
+	hidden Earth Plate @34,13
+	hidden Pearl @25,27
+	wild grass: WINGULL 50, INKAY 30, SLOWPOKE 20, BIRBIE 8, YUNGOOS 5, RATTATA_ALOLA 5
+	wild water: TENTACOOL 35, WINGULL 25, FINNEON 25, MANTYKE 10, TUBJAW 6
+	wild rods: MAGIKARP 60, FINNEON 20, WISHIWASHI 12, FINJOY 8
+
+	room Lodgings   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_LODGINGS
+		door @bedroom-door -> room Lodgings Bedroom
+		door @garage-door -> room Lodgings Garage
+		person LEILANI hostess @host, faces down
+			before room lent: "You must be the guest. KUKUI is outside somewhere. He never uses the door."
+			once: "Sit! Eat! You are LEILANI's guest, and LEILANI's guests do not carry their own bags." "Put your team on the kitchen table. I have mended bigger things there." ; heal ; give Poke Ball 5 "Somebody left these in the last bed."
+			before hau fought: heal "There. The soup needs an hour, and you need ten minutes. As always."
+			if giovanni lost and not looker called:
+				"A letter came for you. No, a card. The man had a brown coat, in this heat, and he looked at my curtains as if they were lying."
+				"MOTEL, ROUTE 8, AKALA. COME QUIETLY. L., says the card."
+				"Quietly! You! With those shoes!"
+				set looker called
+				heal "Eat something before you go. Police never feed anybody."
+			daily: heal "All better. And put this in your bag, or the cat will." ; give Poke Ball
+			then: heal "There. Go on, the door is open. It is always open. It jams."
+		person MEOWTH MEOWTH @10,5, faces left
+			cry MEOWTH ; "The MEOWTH looks at your cap, then at the highest shelf. It is making a plan."
+		person HOKU man#sofa @8,8, faces left
+			before festival fought: "I am the husband. I mend nets." "You sleep in the room where I keep the nets. If something holds on to your foot, it is a net."
+			before alola champion: "She has put your name on a hook by the door. That is where the family hangs its hats."
+			then: "I shall say it once. We are proud." "Now help me with this net."
+		read @3,2 "A row of hats on hooks." "The last hook has a new label. It says: {player}."
+		read @10,1 "A picture of the four guardians, cut out of a calendar." "It is last year's."
+
+	room Lodgings Bedroom   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_LODGINGS_BEDROOM
+		read @2,2 "A bed as flat as a board." "It is a board. There is a blanket on it."
+		read @6,2 "A globe of the world." "KANTO is worn away where a finger has pointed at it."
+
+	room Lodgings Garage   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_LODGINGS_GARAGE
+		person man#garage @7,5, faces up
+			"The van outside belongs to nobody. I mend it all the same." "One day nobody will come for it, and be glad."
+		read @3,3 "Nets, all in one heap." "Something in the middle of it snores."
+
+	room Kukui's Lab   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_KUKUIS_LAB
+		door @loft-door -> room Kukui's Lab Loft
+		door @basement-door -> room Kukui's Lab Basement
+		person KUKUI kukui#lab @kukui, faces down, from alola champion
+			if caught 50 and not lucky egg given: "Fifty kinds from ALOLA in your POKéDEX! My beach house is not big enough for my pride, yeah!" "This has sat in my desk for the right day." ; set lucky egg given ; give Lucky Egg
+			once: "My first CHAMPION! In my own kitchen! Here, a move I took on the chin only this morning." ; give TM Substitute
+			then: "What do I do with my evenings, now that the LEAGUE stands?" "BURNET has a list. It is a long list."
+		person lab-m#tables @4,4, faces right
+			before alola champion: "The professor is out. He is always out." "Whenever a POKéMON somewhere shouts, he runs there and stands in front of it."
+			then: "He has come home as a man who lost, and he whistles all day." "I shall never understand moves."
+		person BURNET burnet @burnet, faces down, from burnet heard
+			"KUKUI cooks and I repair the kitchen. That is a marriage." "The roof has a new hole. He says it was a very fine HYDRO PUMP."
+		read @8,3 "A heap of papers. HOW IT FELT, Volume 41." "THUNDERBOLT: warm. TAKE DOWN: see hospital."
+		read @4,2 "A row of masks for the ring, behind a sheet." "Somebody has pinned a note to the sheet: THESE ARE NOT MINE. K."
+
+	room Kukui's Lab Loft   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_KUKUIS_LAB_LOFT
+		person LILLIE lillie @lillie, faces down, here if bridge saved and not festival fought
+			"This is where I live. The professor found me on the beach, and he never asked for a reason." "NEBBY sleeps in the hat. I sleep in the hammock. We both fall out."
+		read @bag "LILLIE's bag. It is a very ordinary bag." "It moves."
+		read @2,2 "A shelf of old tales, all read to pieces." "The one about the sun and the moon has four bookmarks."
+
+	room Kukui's Lab Basement   ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS_KUKUIS_LAB_BASEMENT
+		person lab-m#rotom @10,10, faces right
+			"Five old machines, and one ROTOM that cannot decide." "On Mondays it is an oven. We plan our lunch by it."
+		read @machines "A mower, a fan, an oven, a washer and an icebox." "Each has a small bite taken out of the plug."
+		read @3,2 "A tank of sea water." "Something waves. You wave back."

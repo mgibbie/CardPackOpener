@@ -1,0 +1,20 @@
+# The top of the island, a round lawn. On three sides there is sea, and on the fourth a girl with a large horse.
+place Exeggutor Island Top   kind sea, ground LAYOUT_ALOLA_EXEGGUTOR_ISLAND_TOP, section Exeggutor Island
+	south -> Exeggutor Island, offset -4
+
+	badge PONI STAMP
+	leader HAPU hapu#leader @hapu, faces down, from mina trial
+		GOLURK (Iron Fist; Hammer Arm, Earthquake, Shadow Punch, Stealth Rock), GASTRODON (Storm Drain; Muddy Water, Earth Power, Ice Beam, Recover), FLYGON (Levitate; Earth Power, Dragon Claw, Rock Slide, Dragon Breath), MUDSDALE (Stamina; Heavy Slam, Earthquake, Double Kick, Payback; holding Soft Sand)
+		meet "There you are. They are gentle, aren't they? One must only not look down." "This is my first grand trial. I did not sleep. Then I thought: MUDSDALE did sleep, and he is the one who is fighting." "My grandfather said: a kahuna does not have to win. A kahuna has to stand there when somebody comes. I am standing here. COME, {player}!"
+		beaten "I am still standing. Did you see that?"
+		won: "The fourth stamp. PONI. I drew it myself. It is supposed to be a horse." ; badge ; "And the GROUNDIUM Z. You stamp, and then you wait until it is quiet. In the quiet it happens." ; give Soft Sand ; give TM Earthquake ; give TM Earth Power ; "Four stamps. Now the lift in TAPU VILLAGE goes for you, up to the League. The first League ALOLA ever had." ; "I shall be there. I have a new hat. It is the old one, but I have sewn it smaller."
+		talk "If you are ever in SEAFOLK, sit down with me at the noodles. One of us begins on the left, and one on the right."
+		rematch daily, team GOLURK, GASTRODON, KROOKODILE, FLYGON, DUGTRIO_ALOLA, MUDSDALE or GOLURK, GASTRODON, FLYGON, MUDSDALE
+			ask "MUDSDALE is asking for you. He says that you owe him something. Shall we?"
+			beaten "He says you still owe it to him."
+	person MUDSDALE MUDSDALE#top @mudsdale, faces left, from mina trial
+		cry MUDSDALE ; "It was carried up here by three EXEGGUTOR. It does not want to talk about it."
+	person EXEGGUTOR EXEGGUTOR_ALOLA#lift @9,19, faces right, from mina trial
+		cry EXEGGUTOR_ALOLA ; "It bends down to you, and its middle head winks. If you go south it will set you down again."
+	read @stand "A second stand, higher than the one below. Nothing lies on it. Somebody has put a carrot there."
+	wild grass: TROPIUS 20, EXEGGCUTE 20, PELIPPER 20, EXEGGUTOR_ALOLA 20, GASTRODON 10, PINSIR 10, COCARAN 6, TROPIFOX 6

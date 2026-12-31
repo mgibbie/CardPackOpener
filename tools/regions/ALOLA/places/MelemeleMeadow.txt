@@ -1,0 +1,46 @@
+# A bowl of cliffs filled to the brim with yellow. Dancers live here, and somebody small has run away here.
+place Melemele Meadow   kind route, ground LAYOUT_ALOLA_MELEMELE_MEADOW
+	door @east-door -> Route 3@meadow-cave
+	door @south-west-hole -> Seaward Cave@north-hole
+
+	fly @fly-landing
+	sign @meadow-sign "MELEMELE MEADOW." "YOU MAY WALK THROUGH THE FLOWERS. THEY STAND UP AGAIN."
+	use photo-spot(@photo-spot, ALL THAT YELLOW.)
+	person LILLIE lillie#hole @4,26, faces up, here if nebby lost and not nebby found
+		"There was a little light at the hole. Then it slid in." "It goes down steeply. I am coming after you. I am only... I am just tying my shoe."
+	person HAU hau#flowers @24,20, wanders 2, here if nebby lost and not nebby found
+		"NEBBY! NEEEBBY! No, that is an ORICORIO. Excuse me!" "I have looked under EVERY flower. Well, under eleven."
+	person MEREDITH actor#oricorio @23,18, faces up, until film scene done
+		"Wait. She is just about to start. It is not good to interrupt her."
+	person ORICORIO ORICORIO_POMPOM#stage @meredith-oricorio, faces left, from film scene done
+		cry ORICORIO_POMPOM ; "She dances round you once. Your hair stands on end."
+	trainer MEREDITH actor @23,17, faces up, sees 2, until film scene done
+		ORICORIO_POMPOM
+		meet "We are rehearsing! You are the villain. Come on, look MEANER!"
+		beaten "Cut! CUT! That was wonderful! That was not in the script at all!"
+		talk "Next week we play a love story. She is the lead. I am a bush."
+		won: set film scene done
+	person ORICORIO ORICORIO_POMPOM#one @oricorio-1, wanders 1
+		cry ORICORIO_POMPOM ; "It shakes its pompoms at you. It crackles."
+	person ORICORIO ORICORIO_POMPOM#two @oricorio-3, wanders 1
+		cry ORICORIO_POMPOM ; "It shows you two steps. You are allowed to repeat them."
+	person painter#meadow @8,26, faces right
+		before ilima trial: "I have used up all my yellow. All of it. Today."
+		then: "I am painting the meadow in blue now. For the yellow you have to go there yourself."
+	person old_woman#meadow @28,11, faces left
+		"When I was a girl we came here to dance. The ORICORIO were better." "They have not got any worse. I have."
+	# ---- the second beast hunt, first half
+	standing BUZZWOLE @22,19, here if second call and not buzzwole caught up
+		"Something red stands in the flowers and shows its arms to an ORICORIO." "The ORICORIO is not impressed. Now it shows them to YOU."
+		cry BUZZWOLE
+		fight, boss
+			gone: set buzzwole caught up ; "The flowers get up again, one by one."
+			caught: set buzzwole caught up ; "The ball is heavy. You would swear it is doing press-ups."
+			ran: "It turns round, so that you may see it from behind as well."
+	item Great Ball @33,25
+	item Net Ball @5,18
+	item Poison Barb @1,10
+	hidden Honey @22,14
+	hidden Honey#at-9-22 @9,22
+	hidden Honey#at-33-17 @33,17
+	wild grass: FLABEBE 23, ORICORIO 20, COTTONEE 20, CUTIEFLY 20, CATERPIE 10, METAPOD 9, PETILIL 6, NIMFLORA 6, CUBBLFLY 6, ORICORIO_POMPOM 2, BUTTERFREE 1

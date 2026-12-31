@@ -31,7 +31,7 @@ const POCKET = {
 	cure: ['casteliacone'], stone: ['shellstone', 'magicribbon'], xitem: ['xspdef'],
 	held: ['damprock', 'heatrock', 'smoothrock', 'icyrock', 'airballoon', 'zoomlens', 'metalpowder', 'miracleberry', 'bigroot'],
 	hm: ['hmcut', 'hmfly', 'hmsurf', 'hmstrength', 'hmwaterfall'],
-	tm: ['tmreflect', 'tmlightscreen', 'tmbulldoze', 'tmblizzard', 'tmthunder', 'tmfireblast', 'tmhyperbeam'],
+	tm: ['tmreflect', 'tmlightscreen', 'tmbulldoze', 'tmblizzard', 'tmthunder', 'tmfireblast', 'tmhyperbeam', 'tmvenoshock', 'tmdoubleteam', 'tmlowsweep', 'tmshadowclaw', 'tmdragontail'],
 };
 const wrong = Object.entries(POCKET).flatMap(([kind, ids]) => ids.filter(id => I[id]?.kind !== kind || !I[id].name));
 A(!wrong.length, `${Object.values(POCKET).flat().length} items are in the table, each in its pocket`, wrong);

@@ -20,7 +20,12 @@ Nothing else of it is used there. SNOWBELLE CITY
 stands on SINNOH's Snowpoint tiles. The goods and counters of its shops (bicycles, stones, bottles, cakes, mirrors) are drawn for it; its snow, and the sunny
 strip where a wood ends, are HOENN's own pieces in other colours.
 
-## Alola, Galar (to come)
+## Alola
+Its ground is our own: laid with `tools/mapkit`, on tiles drawn for it by `tools/alola_tiles`. 31 of its people's pictures come from
+**POKéMON FIRE ASH** by **Reinhartmax**, at half size. Nothing else of it is used there. The four stamps
+(`tools/gen_badge_art.py`) and the town map (`tools/build_alola_townmap.py`) are drawn for it.
+
+## Galar (to come)
 From **POKéMON FIRE ASH** by **Reinhartmax**, with maps by **Grip** and **JasonParadox64**.
 
 ## Johto's people

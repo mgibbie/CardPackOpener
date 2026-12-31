@@ -1,0 +1,112 @@
+# Here the red earth ends and the grey begins. A cheap motel, a green pool, a camp of trailers, and a crack in the rock out of which it blows sand.
+place Route 13   kind route, ground LAYOUT_ALOLA_ROUTE13
+	east -> Route 12, offset -48
+	west -> Tapu Village, offset -2
+	door @motel-room1-door -> room Motel Room 1
+	door @motel-room2-door -> room Motel Room 2
+	door @motel-room3-door -> room Motel Room 3
+	door @motel-room4-door -> room Motel Room 4
+	door @desert-gate -> Haina Desert@south, open ground
+
+	sign @motel-sign "MOTEL DESERT ROSE." "SAND FREE. (THE SAND IS FREE.)"
+	sign @desert-sign "NORTH: HAINA DESERT." "TAKE WATER WITH YOU. TAKE MORE WATER WITH YOU."
+	use photo-spot(@photo-spot, SEA IN FRONT. DESERT BEHIND.)
+	read @vending-machine
+		ask "A machine with drinks. It stands next to a desert, and it knows that. A FRESH WATER for 400?"
+			yes:
+				if money 400: take money 400 ; "Clonk." ; give Fresh Water
+				if not money 400: "It gives you your coins back. They are warm, and sandy."
+			no: "It hums. Behind it the desert hums, too."
+	# ---- the gate
+	person KIMI guide-f#desert @34,3, faces right, until acerola trial
+		"The desert is shut until ACEROLA's trial is done. Not because of the desert. Because of the people who get LOST in it." "She has got eleven children to look after. She cannot go looking for tourists as well."
+	shut @choke-acerola-desert, back down, until acerola trial by KIMI "Not yet, please. First ACEROLA. Behind TAPU VILLAGE, on ROUTE 14."
+	person KIMI guide-f#desert-after @34,3, faces right, from acerola trial
+		once: "The gate is open. If you do not know the way, ask the old man down there. He knows it, he only does not know that he is saying it." ; give Dire Hit "Against the fear. It does not help against the sand."
+		then: "If you come out where you went in, you turned wrong. If you come out somewhere ELSE where you went in, you turned wrong twice."
+	person MURMURING MAN old_man_1#way @32,15, faces down
+		"...two stones... then one stone... then four... then three..." "Hm? Did I say something? I was asleep. My grandfather used to mumble that, too. He was a guide in the desert. A very tired one."
+		"At every way out there lies a heap of flat stones. TWO, ONE, FOUR, THREE. But where the ruins are, my grandfather never told me. Only that at the last one you should not turn off."
+	person hiker#sand @36,14, faces up
+		before thirst helped: "A colleague of mine went into the desert this morning. With a bag full of SANDWICHES. And not one bottle. I said so to him. He said: SAND-wiches."
+		then: "He is back! He is lying in room three with his boots on, drinking the bath."
+	# ---- two warnings
+	person GLADION gladion#warning @gladion, faces right, here if mudsdale lent and not acerola trial
+		before gladion warned: "...You. I was not waiting for you." "I was waiting for you." "The girl with the bag. LILLIE. There is something in that bag. You know it, and I know it, and soon others will know it too." "If anybody frightens it badly enough it opens the sky. And then things come through that nobody has invited. Keep it OUT of trouble. Keep HER out of trouble." ; set gladion warned
+		then: "I have said what I wanted to say. That does not happen often. Go."
+	person HAU hau#sad @hau, faces down, here if mudsdale lent and not acerola trial
+		before hau cheered: "Oh. {player}. Alola." "I lost. To one of those SKULL people. They wanted to take somebody's rucksack, and I said NO, and then I lost. And they took it." "I always say that losing is fun. It was NOT fun. The lady was crying." ; ask "...Do you think I am too soft for this?"
+			yes: "Hm. Then I have to get HARDER. No. Then I have to get BETTER. Hard is silly." ; set hau cheered ; give Max Potion "Here, I bought two. I am going to go and get that rucksack back. TOMORROW. First I eat."
+			no: "...Really? You are not just saying that? Good. Then I shall go and get that rucksack back. TOMORROW. First I eat." ; set hau cheered ; give Max Potion "Here, I bought two. One for me, one for whoever finds me."
+		then: "I have thought about it. I do not want to win so that somebody loses. I want to win so that nobody has to cry about a rucksack."
+	# ---- the camp
+	person PUNK MAN punk-guy#camp @17,16, faces down
+		before camp disc given: "We came for a festival. The festival was three years ago. Nobody has told the others yet." "You look as if you could keep a secret, and a disc. It is for making people angry. I do not need it. I have got neighbours." ; set camp disc given ; give TM Taunt
+		then: "Tonight there is a concert. I am playing. There is nobody else."
+	person woman_1#camp @24,20, faces right
+		before po door open: "In the evening we hear drums from the north. That is PO TOWN. My husband drums back. Since then it has been QUIETER over there."
+		then: "Two of those white caps have moved in next door. They bring back every cup one lends them. WASHED."
+	trainer PLUMERIA plumeria#camp @plumeria, faces down, from giovanni lost
+		SALAZZLE (Corrosion; Sludge Bomb, Flamethrower, Dragon Pulse, Protect), GENGAR (Cursed Body; Shadow Ball, Dark Pulse, Sludge Bomb, Dazzling Gleam), MUK_ALOLA (Poison Touch; Venoshock, Brick Break, Toxic, Rock Slide), CROBAT (Infiltrator; Leech Life, Fly, Poison Fang, Protect), TOXAPEX (Regenerator; Liquidation, Baneful Bunker, Recover, Poison Jab)
+		meet "Sweetheart! Look at me! No cap, no gang, no chains. I have rented a trailer. It has CURTAINS." "The boys come on Sundays. I make soup. Nobody steals it, because it is for them anyway." "But I have not hit anybody for a month. My fingers are itching. You do not mind."
+		beaten "Oh, that did me good. Do you want soup?"
+		won: give Black Sludge "From the bottom of the pot. SALAZZLE loves it. I would not eat it, in your place."
+		talk "GUZMA is learning to say THANK YOU. We practise it on the postman."
+		rematch daily, team SALAZZLE, GENGAR, MUK_ALOLA, CROBAT, TOXAPEX
+			ask "Hungry, or bored? With me there is something for both."
+			beaten "And now sit down. It is getting cold."
+	person LOOKER looker#outside @looker, faces down, here if kartana caught up and not celesteela caught up
+		"Pssst. I am a vending machine. The second one stands in MALIE GARDEN, on the middle island. It is as tall as a tower and it thinks it is hidden. Like me."
+	item Moon Stone @17,5
+	item Guard Spec @26,25
+	hidden Rare Candy @53,8
+	wild water: PROTOWATT 8
+	wild rods: MAGIKARP 71, WISHIWASHI 50, BRUXISH 19, PROTOWATT 8, GYARADOS 3
+
+	room Motel Room 1   ground LAYOUT_ALOLA_ROUTE13_MOTEL_ROOM1
+		read @3,2 "A map of the islands, and red string from pin to pin. It looks like a very bad spider."
+		person LOOKER looker#room @3,3, faces down, here if third call and not fourth call
+			before xurkitree caught up: "Ssh! The room is not taken! Nobody is here! The third one is in the LUSH JUNGLE, in the east! Go there FIRST!"
+			then: "Come in, come in. We are three, and a cup too few."
+		person ANABEL anabel#room @1,5, faces right, here if third call and not fourth call
+			"The sand gets in everywhere. I like it. One hears if somebody is coming."
+		person NANU nanu#room @7,5, faces left, here if third call and not fourth call
+			"I was only passing. For four hours."
+		scene The fourth meeting   once, step on @6,6..@7,6, if xurkitree caught up and not fourth call
+			LOOKER walks to @5,4
+			LOOKER "Codename: ELECTRICIAN! Good work! All of KONIKONI has warm soup again!"
+			ANABEL "Two are left, LOOKER. Show the map."
+			LOOKER "Both on this island! Number one, KARTANA. As thin as paper, and it cuts through STEEL. It cut a telegraph pole on ROUTE 17 into slices. Very even slices."
+			LOOKER "Number two is in MALIE, in the garden. But it only came out of its hole half-way. We think that it is waiting for the first. So: first KARTANA."
+			NANU "ROUTE 17. That's in front of my door. I came out this morning and my umbrella was confetti."
+			NANU "Before you go, kid. Outside there I looked away, last time, when it counted. I'd like to know that I need not look this time. Hit me."
+			battle NANU#motel (SABLEYE (Prankster; Power Gem, Dark Pulse, Shadow Ball, Toxic), ABSOL (Super Luck; Night Slash, Psycho Cut, Sucker Punch, Aerial Ace), HONCHKROW (Super Luck; Aerial Ace, Sucker Punch, Snarl, Psychic), KROOKODILE (Intimidate; Crunch, Dragon Claw, Aerial Ace, Earthquake), PERSIAN_ALOLA (Fur Coat; Power Gem, Fake Out, Dark Pulse, Thunderbolt))
+				beaten "...Good. Then I'll sleep tonight."
+			heal
+			ANABEL "Here are ten more. And {player}: when it comes at you, do not run. It only cuts what runs away."
+			give Ultra Ball 10
+			set fourth call
+			black
+			NANU vanishes
+			LOOKER vanishes
+			ANABEL vanishes
+			light
+		person sinnoh_maid#room @7,5, faces left, from fourth call
+			"I have cleaned everything. The string I left hanging. My little boy says it is ART."
+
+	room Motel Room 2   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+		person tourist-m#room @2,4, faces right
+			"I booked SEA VIEW. If I stand on the television I can see it."
+		read @6,4 "A cooler on the wall. It rattles in three-four time."
+
+	room Motel Room 3   ground LAYOUT_ALOLA_ROUTE13_MOTEL_ROOM3
+		person THIRSTY MAN hiker#thirst @thirsty-guest, faces up, from thirst helped
+			before ten bottles given: "It is YOU! The bottle! I would be a raisin now!" "I have thought it over. I shall never again go anywhere without water. I have bought FORTY bottles. Now I cannot lift my rucksack. Please, take ten!" ; set ten bottles given ; give Fresh Water 10
+			then: "I am lying here, and I listen to the tap dripping. It is the most beautiful music in the world."
+		read @1,5 "Boots, full of sand. Something in the left one is building a castle."
+
+	room Motel Room 4   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+		person office-m#room @6,5, faces left
+			"I am here on a business trip. Nobody has told me what the business is. I have been waiting for a call since autumn."
+		person lass#room @2,4, faces up
+			"Dad says we are going to the sea TOMORROW. The sea is right THERE."

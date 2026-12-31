@@ -1265,7 +1265,7 @@ export function drawQuest(W, H) {
 	const next = (Quest.stage(rk) === Quest.DONE && postgameObjective()) || Quest.objective(rk), here = rowOf(world.current?.name);
 	// the title carries the SHARED gym tier (all three regions must clear each tier), in a region past SINNOH its own badges; the
 	// objective already spells out the cross-region "who's behind" when relevant. It is as long as it is: it gets the rows it needs
-	const title = here && here.open ? `${here.region} — ${Badges.count(here.region)}/${here.badges.length} BADGES` : `${rk} — GYM TIER ${Quest.globalTier()}/8`;
+	const title = here && here.open ? `${here.region} — ${Badges.count(here.region)}/${here.badges.length} ${(here.marks || "badges").toUpperCase()}` : `${rk} — GYM TIER ${Quest.globalTier()}/8`;
 	const lines = wrapped('NEXT: ' + next, W - 48 * u, u, 14, 5), extra = lines.length * 18;
 	optionList(W, H, u, title, '◄ ► things to do', questRows(), questMenu.idx, 'quest:', null, 68 + extra);
 	lines.forEach((l, i) => BUI.text(sctx, l, 24 * u, (78 + i * 18) * u, u, { size: 14, shadow: false }));

@@ -1,0 +1,46 @@
+# Black and yellow stone, dry air that prickles, and at the very back somebody who likes a good fight.
+place Ruins of Conflict   kind cave, ground LAYOUT_ALOLA_RUINS_OF_CONFLICT
+	door @mat -> Plank Bridge@ruins-door
+	stairs @inner-door <-> Inner@mat
+
+	read @5,6 "A stone with a shell carved into it." "If you put your hand on it your hair stands up."
+	read @11,6 "In very old letters: THE FIRST STRIKE IS A QUESTION." "ANSWER IT."
+	person old_woman#hall @7,8, faces up, from alola champion
+		"I have laid a berry in front of the door every week. For forty years." "In all that time I never once thought that one might go IN."
+
+	room Inner   ground LAYOUT_ALOLA_ROOM_RUIN_INNER
+		read @4,16 "The wall shows four figures: a cockerel, a butterfly, a bull and a fish." "They hold up an island each. The cockerel does it with one wing."
+		read @7,15 "Four people stand on the picture, with their arms outstretched." "One of them is very fat, and drawn with great love."
+
+	room Altar   ground LAYOUT_ALOLA_ROOM_RUIN_ALTAR
+		person LILLIE lillie#altar @3,9, faces up, here if feast night and not koko met
+			"It smells of thunder in here. And of berries."
+		scene The guardian of MELEMELE   once, step on @6,10..@8,10, if feast night and not koko met
+			LILLIE !
+			LILLIE faces you
+			LILLIE "You came. Good. I have been standing in front of it for quite a while, and saying nothing."
+			LILLIE faces up
+			LILLIE "TAPU KOKO? It is me. LILLIE. From the bridge."
+			LILLIE "I wanted to say thank you. For NEBBY, and for me. I was not brave back then. I am a bit braver now. That is because of you, as well."
+			cry TAPU_KOKO
+			shake
+			"The altar crackles. Then somebody is there who was not there before."
+			black
+			TAPUKOKO appears at @7,9
+			light
+			LILLIE "It is not looking at me. {player}, it is looking at YOU. It has that face. HALA has that face, too, before he takes off his jacket."
+			black
+			TAPUKOKO vanishes
+			LILLIE vanishes
+			set koko met
+			light
+		standing TAPU KOKO @7,9, here if koko met and alola champion
+			"TAPU KOKO claps its shell shut and open again. It has waited long enough."
+			cry TAPU_KOKO
+			fight, boss
+				gone: "A last spark jumps from the altar to your ring. It tickles." ; set koko done
+				ran: "It has all night, and all the nights after."
+		person LILLIE lillie#morning @3,10, faces right, here if koko met and not morning after
+			before koko done: "I shall stand over here, by the wall. I am watching. Nearly the whole time."
+			then: "That was... I forgot to be frightened!" "It is nearly morning, {player}. GLADION's ship sails at first light, and he has told nobody. I know him. Come!" ; set morning after ; black ; warp to Hau'oli Outskirts Lodgings Bedroom@3,3
+	stairs Inner@altar-door <-> Altar@mat

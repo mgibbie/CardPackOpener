@@ -1,0 +1,143 @@
+# A road along the cliffs. A caravan that wakes old stones, a white trailer with a patient, and a man who measures everything.
+place Route 8   kind route, ground LAYOUT_ALOLA_ROUTE8
+	west -> Route 8 West, offset 0
+	door @tunnel-door -> Dividing Peak Tunnel@north-mouth
+	door @aether-trailer-door -> room Aether Trailer
+	door @fossil-restoration-center-door -> room Fossil Restoration Center
+	door @jungle-ledge -> Lush Jungle Cave@east-mouth
+
+	use photo-spot(@photo-spot, THE CLIFFS AND THE LONG RAIL.)
+	sign @route-sign "ROUTE 8." "KEEP LEFT. OR RIGHT. KEEP."
+	sign @tunnel-sign "DIVIDING PEAK TUNNEL." "LIGHTS ON, PLEASE. LITLEO TOO."
+	trainer KIANA backpacker @10,12, faces right, sees 3
+		EEVEE
+		meet "I am walking round all four islands, and she gets carried!"
+		beaten "Now I have to carry TWO."
+		talk "She could become eight different things, they say. She has decided to become heavy."
+	trainer MIKEY schoolboy#west @22,10, faces left, sees 3
+		PHANTUMP, TRUMBEAK
+		meet "One day I shall be famous! You were there! Remember the day!"
+		beaten "Forget the day."
+		talk "I practise my autograph. Look. That is a K, really."
+	trainer NICKI schoolgirl#cliff @34,11, faces right, sees 3
+		STUFFUL
+		meet "Do not stroke him! Everybody wants to stroke him! That is how it BEGINS!"
+		beaten "Did you stroke him? Admit it."
+		talk "He gave me a hug on my birthday. I got out of hospital on Friday."
+	trainer MAILE golfer-f @47,14, faces left, sees 2
+		NATU
+		meet "FORE! That means get out of the way!"
+		beaten "Eighteen. I have counted everything. Even the talking."
+		talk "NATU sees where the ball is going to land. She never tells me. She only sighs."
+	trainer ALAN golfer-m @53,18, faces up, sees 3
+		HOOTHOOT
+		meet "I hit a ball down here an hour ago. You are not standing on it by any chance?"
+		beaten "And the match is lost too. A round day."
+		talk "HOOTHOOT is standing on it. He has been sitting on it since noon. He thinks it will hatch."
+	trainer TYRONE lab-m @68,18, faces left, sees 3
+		AMAURA, OMANYTE
+		meet "These two together are two hundred million years old! And you?"
+		beaten "Extinct. Again."
+		talk "Everything on this road was under the sea once. The road, too. That was last spring. The rain."
+	trainer SAMUEL child-m#road @17,19, faces up, sees 2
+		MACHOP
+		meet "He carries ME, and I carry the BANNER!"
+		beaten "The banner has got dirty."
+		talk "There is nothing on the banner. I can't write yet."
+	person COLRESS colress @45,13, faces left, from kiawe trial
+		before flame notes given: "Ah. Please stand still. Thank you. You may move again. No. Yes. Fascinating." "I am COLRESS. I study what makes a POKéMON strong. For years I thought it was a machine." "Then somebody convinced me it was TRUST. I have been trying to measure that ever since. The needle always jumps when I am not looking." "Here. My notes on warmth." ; set flame notes given ; give TM Flame Charge
+		before mallow trial: "MALLOW cooks in the jungle behind that door in the rock. The smell alone has raised my readings by a third." "The way in is from ROUTE 5, though. This side has a cliff in the way."
+		before alola champion: "There are two people with visors about. They asked me what a TUNNEL is for." "I explained it for an hour. They thanked me and went round the mountain."
+		before colress thanked: "The CHAMPION! Then I have three things to say, and two are figures." "You beat the League, and your team was not the strongest there. By my numbers you ought to have lost." "So my numbers are wrong. That is the nicest result I have had for years. Please take this." ; give Upgrade ; give Dubious Disc ; set colress thanked
+		then: "I have thrown away the machine and bought a chair. One sees more."
+	person child-m#passimian @61,12, faces left
+		before passimian shown:
+			if PASSIMIAN in the party: "A PASSIMIAN! A real one! With the BALL! Can he throw it? Can he throw ME?" "...That was very high. Thank you. That is for you!" ; set passimian shown ; give Rare Candy
+			if not PASSIMIAN in the party: "In the jungle there are PASSIMIAN, they play ball all day with rules only they know." "I am not allowed in there. I would so like to see one!"
+		then: "I am in the team now. I am number eleven. They are ten."
+	person guide-f#ledge @33,13, faces up
+		before mallow trial: "There is a door in the rock, high up, and it leads to the jungle. It is only an exit from here." "MALLOW is through there. You smell it, don't you?"
+		then: "You have eaten MALLOW's soup? ALL of it?" "...And you can still see? Good. Good."
+	item TM Energy Ball @38,19
+	item Thunder Stone @40,7
+	item Big Pearl @54,5
+	item Miracle Seed @40,23
+	item Hyper Potion @70,22
+	hidden Iron @22,22
+	hidden Max Repel @60,23
+	hidden Dire Hit @36,8
+	berry Leppa @22,5
+	berry Persim @23,5
+	wild grass: TRUMBEAK 30, YUNGOOS 15, FLETCHLING 15, SALANDIT 15, RATTATA_ALOLA 15, WIMPOD 10, STUFFUL 10, CRABRAWLER 8, CUPRA 8, FLETCHINDER 2, GUMSHOOS 1, RATICATE_ALOLA 1, PIKIPEK 1
+
+	room Aether Trailer   ground LAYOUT_ALOLA_ROOM_TRAILER
+		person AETHER WORKER aether-f#nurse @nurse, faces down
+			before vulpix fed: "Quiet, please, she is asleep. A man in black had her on a string, in PANIOLA. She ran all the way here." "She will not eat. Perhaps she would drink. But it has to be something quite plain and cold."
+			before alola champion: "She drinks, she eats, and she has frozen my slippers. She is getting better." "She belongs on a mountain, with snow. MOUNT LANAKILA, on ULA'ULA. But who goes up there?"
+			before vulpix basket: "She is well, {player}, and she stands at the door all night. Her mother lives on MOUNT LANAKILA. You go up there as if it were a staircase!" "Would you take her along? She fits in this basket. She will be good. She is only cold." ; set vulpix basket
+			before vulpix home: "Look for tracks on the high side of the mountain, small ones beside big ones."
+			then: "It is so warm in here now. I keep opening the freezer, out of habit."
+		person VULPIX VULPIX_ALOLA#patient @patient, faces down, until vulpix basket
+			before vulpix fed:
+				if Fresh Water:
+					ask "She lies there with her nose between her paws. Put down a bowl of FRESH WATER?"
+						yes: take Fresh Water ; "She sniffs. She drinks. Then the water in the bowl freezes over, and she licks the ice. She is pleased." ; cry VULPIX_ALOLA ; set vulpix fed ; give Never Melt Ice "Something is left in the bowl that does not melt. She pushes it over to you with her nose."
+						no: "She sighs through her nose."
+				if not Fresh Water: cry VULPIX_ALOLA ; "She lies there with her nose between her paws. The bowl in front of her is empty."
+			then: cry VULPIX_ALOLA ; "She gives you one cold paw."
+
+	room Fossil Restoration Center   ground LAYOUT_ALOLA_ROUTE8_FOSSIL_RESTORATION_CENTER
+		person REVIVER sinnoh_scientist_m#reviver @8,6, faces left
+			if Skull Fossil or Cover Fossil or Helix Fossil or Claw Fossil or Armor Fossil or Plume Fossil or Dome Fossil or Root Fossil or Old Amber:
+				ask "You are carrying a stone that was once somebody. I hear it. Into the machine with it?"
+					yes: "Lights, please. No, OFF."
+					no:
+						"It has waited a hundred million years. It is not in a hurry."
+						end
+				if Skull Fossil:
+					take Skull Fossil
+					give pokemon CRANIDOS
+					"CRANIDOS! It has said hello to the caravan. There is now a second door."
+					end
+				if Cover Fossil:
+					take Cover Fossil
+					give pokemon TIRTOUGA
+					"TIRTOUGA! It is asking where the sea has gone. Down there, my dear."
+					end
+				if Helix Fossil:
+					take Helix Fossil
+					give pokemon OMANYTE
+					"OMANYTE! It has hold of my thumb, and my watch."
+					end
+				if Claw Fossil:
+					take Claw Fossil
+					give pokemon ANORITH
+					"ANORITH! It swims through the air. Nobody has told it yet."
+					end
+				if Armor Fossil:
+					take Armor Fossil
+					give pokemon SHIELDON
+					"SHIELDON! It looks at me like a door."
+					end
+				if Plume Fossil:
+					take Plume Fossil
+					give pokemon ARCHEN
+					"ARCHEN! It jumps off the table, and believes in it every time."
+					end
+				if Dome Fossil:
+					take Dome Fossil
+					give pokemon KABUTO
+					"KABUTO! It has gone straight under the cupboard. There it will stay."
+					end
+				if Root Fossil:
+					take Root Fossil
+					give pokemon LILEEP
+					"LILEEP! It waves. It has been waving since before there were hands."
+					end
+				if Old Amber:
+					take Old Amber
+					give pokemon AERODACTYL
+					"AERODACTYL! Heads DOWN, please!"
+					end
+			then: "I wake old stones. One switch, one hum, and somebody yawns." "OLIVIA, in KONIKONI, sells them in her jewel shop. She thinks they are too sad to be earrings."
+		read @5,7 "The machine. A note is stuck to it: DO NOT PUT SANDWICHES IN. (AGAIN.)"

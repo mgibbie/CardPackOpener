@@ -1,0 +1,24 @@
+# The bottom of a sea that is not ours. LUSAMINE stood here, and here one still finds a chair.
+place Ultra Deep Sea   kind route, ground LAYOUT_ALOLA_ULTRA_DEEP_SEA
+
+	scene Back out of the salt   every time, step on @hole-back
+		ask "The hole hangs in the air and smells of PONI: of salt and warm stone. Back to the ALTAR?"
+			yes: black ; shake ; warp to Altar of The Sunne@12,12
+			no: you walk down 1
+	person GUZMA guzma#deep @guzma, faces left, here if giovanni lost and not chair fetched
+		before chair seen: "Don't say anything. I'm not here. NOBODY's here. I've been down here before, on my backside, and I shouted. This time I wanted to stand." "She had a chair back there. Is it still there? I'm not going any further. My legs say no. MY LEGS, not me."
+		then: "Still there, is it? And nobody on it. ...Good. That's how it should be." "I'm going home. Mum's making SOUP." ; set chair fetched ; black ; "He goes through the hole without looking round. That takes courage, for GUZMA."
+	read @empty-chair
+		before giovanni lost: "A white chair, from the PARADISE. She sat here and waited for somebody to love her back. On the armrest are the marks of ten fingers."
+		before chair seen: "A white chair, from the PARADISE. The marks of ten fingers are still on the armrest. Small white growths have begun to climb up its legs. They look like flowers." ; set chair seen
+		then: "The chair has almost become a flower bed."
+	read @28,16 "Dust that shines sinks down past you. It has been sinking for a thousand years, and it is in no hurry."
+	read @35,4 "The shape shines like a tree. Between its branches hang many quiet bells. Some of them are looking at you."
+	standing NIHILEGO @nihilego, faces down
+		"It floats before the shining tree and turns, quite slowly. It does not want anything. It is at home here. YOU are the one who fell out of the sky."
+		cry NIHILEGO
+		fight, boss
+			gone: "It lets itself sink among the others. After a moment you do not know which one it was."
+			caught: "In the ball it is quiet. It still sounds as if somebody were breathing under water."
+			ran: "It has forgotten you already. It is turning again."
+	item Big Pearl @22,17

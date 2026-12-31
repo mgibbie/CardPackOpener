@@ -1,0 +1,156 @@
+# Black rock, a wide car park, and a pink motel with four doors. Behind one of them somebody is always packing.
+place Route 8 West   kind route, ground LAYOUT_ALOLA_ROUTE8_WEST, section Route 8
+	east -> Route 8, offset 0
+	south -> Route 5 North, offset 0
+	door @motel-room1-door -> room Motel Room 1
+	door @motel-room2-door -> room Motel Room 2
+	door @motel-room3-door -> room Motel Room 3
+	door @motel-room4-door -> room Motel Room 4
+
+	fly @fly-landing
+	sign @route-sign "ROUTE 8." "SOUTH: ROUTE 5, AND THE GREEN GATE OF THE JUNGLE."
+	read @vending-machine
+		ask "A machine with drinks. Everything costs double, and it knows it. A FRESH WATER for 400?"
+			yes:
+				if money 400: take money 400 ; "Clonk." ; give Fresh Water
+				if not money 400: "It gives your coins back, one by one. It almost sounds sorry."
+			no: "It hums. It has time."
+	trainer GUY belt @32,41, faces left, sees 2
+		MACHOP
+		meet "I have hit this rock nine hundred times today!"
+		beaten "The rock is winning as well."
+		talk "Tomorrow I try it with the other hand."
+	trainer EILEEN ace-f @21,24, faces left, sees 3
+		FLETCHINDER, FEAROW
+		meet "Everything that flies on this road belongs to me! ...In a manner of speaking. We are friends."
+		beaten "Down we come. Softly."
+		talk "I let them go every evening. In the morning they are sitting on my car again."
+		won: give TM Sky Drop "You have fought your way past me, so you may as well learn it from me."
+	trainer KALEB child-m#grass @17,34, faces left, sees 2
+		KANGASKHAN
+		meet "She has a baby in her pouch! And when I am tired she has TWO!"
+		beaten "The baby wants to fight as well! No! BED!"
+		talk "My mum asked KANGASKHAN if she babysits. She has done since."
+	trainer LEHUA tourist-f @29,22, faces up, sees 2
+		PASSIMIAN, ORICORIO
+		meet "The tour bus has left without me! I have been standing here since Sunday! It is WONDERFUL!"
+		beaten "I shall miss the next one, too."
+		talk "The motel does breakfast until eleven, and I do nothing until twelve."
+	person boy#stop @30,17, faces up
+		"I wait here for my dad. He is only getting a drink from the machine. He is looking for coins." "He went to the bank."
+	person old_man_1#door @18,20, faces up
+		before nihilego caught up: "Two came with suitcases yesterday. Long coats, in this heat. He asked if the walls have ears." "I said: no, only damp."
+		then: "I heard it through the wall. THE BEASTS. Then somebody made tea." "I hear nothing any more. I have bought ear plugs."
+	person fisher#rocks @15,37, faces left
+		"A little grey one lives in the hole over there. He sees you, and he is gone. He sees ME, and he is gone. I have never seen his back without his front." "Whoever comes over the water can stand in front of his hole."
+	person WIMPOD WIMPOD#shy @wimpod, faces right, here if day and not wimpod cornered
+		cry WIMPOD ; "He has already gone. He is only still here out of politeness."
+	standing WIMPOD#den @5,36, here if day and lana trial and not wimpod cornered
+		"You are standing in front of his hole. He comes running, he sees you, and there is nowhere left to run."
+		cry WIMPOD
+		fight
+			gone: set wimpod cornered ; "He is gone, straight through your legs."
+			caught: set wimpod cornered ; "He sits in the ball and breathes out. It is dark in there, and nobody comes. He likes it."
+			ran: "He is quicker than you. He always was."
+	item Ultra Ball @7,10
+	item Dive Ball @11,12
+	item Water Stone @5,25
+	wild grass: TRUMBEAK 30, YUNGOOS 15, FLETCHLING 15, SALANDIT 15, RATTATA_ALOLA 15, WIMPOD 10, STUFFUL 10, CRABRAWLER 8, CUPRA 8, FLETCHINDER 2, GUMSHOOS 1, RATICATE_ALOLA 1, PIKIPEK 1
+	wild water: TENTACOOL 40, MANTYKE 20, FINNEON 20, WINGULL 20, BLUBBARK 8, REMORAID 2
+	wild rods: MAGIKARP 66, WISHIWASHI 38, CHINCHOU 19, REMORAID 17, GYARADOS 3, OCTILLERY 3, LANTURN 3
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Quick Ball, Dusk Ball, Dive Ball, X Speed, X Attack, X Defend, Guard Spec, Dire Hit, X Accuracy, X Special, X SpDef")
+		use cafe(Tapu Cocoa)
+		person backpacker#trade @4,6, faces left
+			trade TRUMBEAK for ARBOK named NOODLE, holding Pecha Berry
+				ask "I am looking for somebody who sings at my window. My ARBOK only hisses. Your TRUMBEAK for my NOODLE?"
+				no "He hisses very kindly. But one can't dance to it."
+				done "It is singing already! It is singing LOUDLY! Has it got an off switch?"
+		person woman_2#hall @11,5, faces down
+			"The road through the tunnel used to take a day, over the mountain." "Now it takes ten minutes, and I miss the sandwiches."
+
+	room Motel Room 1   ground LAYOUT_ALOLA_ROUTE8_WEST_MOTEL_ROOM1
+		person GLADION gladion @gladion, faces left, here if kiawe trial and not faba asked
+			before gladion room seen: "...The door was open. That is not an invitation." "Eight hundred a night. I pay for it with fights. NULL sleeps on the bed. I take the chair." "He used to wake up at every footstep. Here he sleeps through. So we stay a while." ; set gladion room seen
+			before AKALA STAMP: "You want advice? TEAM SKULL is not your problem. They are loud. Watch out for those who are quiet and wear white."
+			then: "I leave tomorrow. If FABA sends you a boat..." "Nothing. Look at everything. And then ask yourself what they did not show you."
+		person TYPE NULL TYPE_NULL#motel @2,4, faces down, here if kiawe trial and not faba asked
+			cry TYPE_NULL ; "Under the helmet one eye opens. It looks at you, and closes again."
+		person sinnoh_maid#one @6,5, faces left, from faba asked
+			before alola champion: "He has paid until the end of the month, in small coins, and he made the bed himself." "In twenty years nobody has made the bed himself."
+			then: "A boy with yellow hair once lived here, they say. Now they all want room one!" "I show them room four. It looks just the same."
+		read @2,3 "A bag, packed. It has been standing ready for a long time."
+
+	room Motel Room 2   ground LAYOUT_ALOLA_ROUTE8_WEST_MOTEL_ROOM2
+		person tourist-m#two @5,6, faces left, until looker called
+			"We booked the sea view. There is a picture of the sea. It is quite a nice picture."
+		person LOOKER looker @looker, faces down, here if looker called and not xurkitree caught up
+			before anabel tried: "Shut the door. No, open it. No, shut. Now nobody knows what we want."
+			before nihilego caught up: "DIGLETT'S TUNNEL. It hangs there like a jellyfish with a lamp in it. Do not let it sit on your head." "That is not a joke. That is written in the file. Underlined."
+			before third call: "MELEMELE first. The motel on ROUTE 2."
+			then: "XURKITREE is in the LUSH JUNGLE, in the eastern clearing. It has eaten the light from MALLOW's kitchen."
+		person ANABEL anabel @anabel, faces left, here if looker called and not xurkitree caught up
+			before anabel tried: "You must be {player}. I am ANABEL, of the INTERNATIONAL POLICE. I am his boss. He forgets that at times."
+			before nihilego caught up: "It has not done anything. It has only lost its way. Please remember that when you see it."
+			then: "They say it smells of thunder over there. Take something that sleeps deeply. It sends you to sleep, too."
+		scene The first meeting   once, step on @2,6..@3,6, if looker called and not anabel tried
+			LOOKER walks to @2,4
+			LOOKER "Aha! {player}! You received my card, which nobody was meant to see!"
+			LOOKER "The affair is this. In the last days holes have opened in the sky, and beasts from the other side have come through. We call them ULTRA BEASTS."
+			LOOKER "The other police do not believe us. ALOLA has four kahunas. And one CHAMPION. So, you."
+			ANABEL "LOOKER. We do not ask that of anybody I have not seen fight. It would not be right."
+			ANABEL "May I? With everything I have. I was good at this, once, I believe. I do not remember who told me so."
+			battle ANABEL (ALAKAZAM (Synchronize; Psychic, Focus Blast, Psyshock, Disable), WEAVILE (Pressure; Night Slash, Quick Attack, X-Scissor, Brick Break), MISMAGIUS (Levitate; Shadow Ball, Dazzling Gleam, Energy Ball, Thunderbolt), SALAMENCE (Intimidate; Dragon Claw, Zen Headbutt, Fire Fang, Thunder Fang), SNORLAX (Thick Fat; Body Slam, Crunch, Heavy Slam, Yawn; holding Leftovers))
+				beaten "Yes. That is enough. That is more than enough."
+			heal
+			ANABEL "Strange. For a moment I was in quite another place. High up, and somebody was applauding."
+			LOOKER "Boss! You are pale! Sit down on the suitcase!"
+			ANABEL "I am all right. {player}, the first is in DIGLETT'S TUNNEL, in the upper half. The guards call it NIHILEGO."
+			give Ultra Ball 10 "For what will not stay in ordinary balls."
+			LOOKER "When it is done, we meet in the motel on ROUTE 2! Never twice in the same room! That is the first rule!"
+			LOOKER "The second I have forgotten!"
+			set anabel tried
+			LOOKER goes home
+		person MINA mina#motel @7,5, faces left, here if pheromosa caught up and not xurkitree caught up
+			before third call: "Oh. It is you. I was only painting the wallpaper. It was too brown."
+			then: "It is made of wires, and of light. I'd love to paint it, but it does not sit still. Or it does, and then the paint boils."
+		scene The third meeting   once, step on @2,6..@3,6, after scene The first meeting, if anabel tried and pheromosa caught up and not third call
+			LOOKER walks to @2,4
+			LOOKER "In! In! We are four now! Next time I take a room with a window!"
+			ANABEL "MINA has seen the third one. She was looking for a green she did not have."
+			MINA "In the LUSH JUNGLE. In the clearing in the east. I thought: that is a tree with fairy lights. Then it went for a walk."
+			LOOKER "XURKITREE! It eats current. All of KONIKONI had cold soup yesterday!"
+			MINA "I was going to ask it to go home. But then I heard that YOU go to them. I want to see if you are kind when it gets difficult. Do you mind?"
+			battle MINA (KLEFKI (Prankster; Dazzling Gleam, Flash Cannon, Light Screen, Reflect), GRANBULL (Intimidate; Crunch, Play Rough, Earthquake, Stone Edge), SHIINOTIC (Effect Spore; Spore, Moonblast, Dream Eater, Giga Drain), WIGGLYTUFF (Cute Charm; Dazzling Gleam, Hyper Voice, Flamethrower, Ice Beam), RIBOMBEE (Shield Dust; Pollen Puff, Dazzling Gleam, Psychic, Energy Ball))
+				beaten "Yes. Kind. And a little stubborn. That is a good colour."
+			heal
+			give Ultra Ball 10 "ANABEL counts ten more balls into your hand."
+			ANABEL "After that on ULA'ULA. ROUTE 13, the motel at the edge of the desert. ACEROLA's uncle knows the way, he says he does not."
+			set third call
+			LOOKER goes home
+		person sinnoh_maid#two @1,6, faces right, from xurkitree caught up
+			"The gentleman in the coat has left a tip and a note. On the note stands: THIS NOTE DOES NOT EXIST." "The tip does."
+
+	room Motel Room 3   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+		person STUFFUL STUFFUL#motel @7,5, faces left, until stufful hugged
+			cry STUFFUL ; "It is sitting on the bed as if it had paid for it."
+		person woman_1#three @5,5, faces right
+			before stufful hugged: "It came in through the window and got into my bed! It looks so SOFT! And I have a bad feeling."
+			then: "I sleep so well now, in half a bed."
+		scene The bed is taken   once, talk to STUFFUL, until stufful hugged
+			"It looks so soft. You take it round the middle, to lift it out. It takes you round the middle."
+			"Something goes crack. It was the bed."
+			cry STUFFUL
+			"Then it climbs back out of the window, very content."
+			black
+			STUFFUL vanishes
+			light
+			give Muscle Band "It has left its bracelet behind."
+			set stufful hugged
+
+	room Motel Room 4   ground LAYOUT_ALOLA_ROOM_MOTEL_ROOM
+		person office#four @2,5, faces right
+			"I am a salesman. I sell doors." "The motel has very bad doors. I have been here for three weeks. They will not buy any."
+		read @6,5 "On the bedside table lies a leaflet. ULTRA RECON TOURS. SEE A TUNNEL FROM INSIDE. Somebody has written it by hand."

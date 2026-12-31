@@ -1,0 +1,45 @@
+# The last light of a whole world, and somebody is sitting on it who cannot get warm.
+place Megalo Tower   kind building, ground LAYOUT_ALOLA_MEGALO_TOWER, music emerald_MUS_SEALED_CHAMBER
+	door @mat -> Ultra Megalopolis@tower-door
+
+	read @13,16 "On the wall are pictures. People, standing round a light, with their hands held out. On the last one the light is small, and the hands are very many."
+	read @8,33 "A counter in the wall. It counts backwards. It has been standing at ONE for a long time."
+	person NECROZMA NECROZMA#roof @ultra-necrozma, faces down, until light back
+		"It is not looking at you. It is looking at what it is holding."
+	scene The light of two worlds   once, step on @10,12..@13,12, until light back
+		you walk to @arrival
+		cry NECROZMA
+		"It stands with its back to you, bent over something bright. It is holding it as one holds something that must not get cold."
+		"Then it turns round. It is not black any more. It is made of LIGHT, from claw to wing, and every edge of it hurts your eyes."
+		"Down in the city the blinds go up. One, then ten, then all of them. Nobody has ever seen it like this. They used to be told about it."
+		heal
+		battle wild NECROZMA_ULTRA, boss, no catching
+			gone: "A crack runs through the light. Then a second one."
+			ran: "It wants to rear up once more. A crack runs through the light. Then a second one."
+		shake
+		black
+		NECROZMA vanishes
+		light
+		"It does not break. It lets go. That is something quite different. It opens its claws, and out of them light runs, down the tower, along the road, into every single window."
+		if sun beast: cry SOLGALEO
+		if moon beast: cry LUNALA
+		"Something large and warm flies past you, once round the roof, and away through the sky. It sounded like PEW. Quite deep."
+		"And something small and black falls after it, slowly, like ash. It is hurt. It has fallen into YOUR world, somewhere where it is high and cold."
+		heal
+		DULSE appears at @10,13
+		ZOSSIE appears at @13,13
+		you face down
+		ZOSSIE "It's LIGHT! DULSE! You've got FRECKLES!"
+		DULSE "I... have been wanting to say for eleven years that something is good. I did not know how one does that. It is GOOD, {player}."
+		DULSE "I have no medal. We have not got any. Nobody has done anything here that would have needed one."
+		ZOSSIE "But somebody wants to go with you! It asked me! It drew me a PICTURE!"
+		POIPOLE appears at @11,13
+		ask "POIPOLE tugs at your sleeve. Take it with you?"
+			yes: cry POIPOLE ; give pokemon POIPOLE ; ZOSSIE "It's allowed to stay up late, and it bites when it is happy. Write to me! Oh. You can't. Then SHOUT!" ; set poipole taken
+			no: ZOSSIE "Then it'll wait down in the street. It's very good at waiting. It's from HERE."
+		set light back
+		DULSE "The beast is waiting at the edge of the roof. It will take you home. Look at the sun for us when you are there. Not DIRECTLY. We have made that mistake."
+		black
+		shake
+		wait 1
+		warp to Altar of The Sunne@12,18

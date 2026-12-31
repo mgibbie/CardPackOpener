@@ -1,0 +1,44 @@
+# Black rock, yellow sand, steam. Uphill the volcano, straight on the tunnel, and out in the bay a pool on an island.
+place Route 7   kind route, ground LAYOUT_ALOLA_ROUTE7
+	south -> Royal Avenue, offset -42
+	west -> Wela Volcano Park, offset -8
+	door @tunnel-door -> Dividing Peak Tunnel@south-mouth, open ground
+
+	sign @route-sign "ROUTE 7." "THE SEA IS WARM. DO NOT ASK WHY."
+	sign @volcano-sign "WELA VOLCANO PARK." "PLEASE STAY ON THE PATH. THE PATH IS THE PART THAT IS NOT GLOWING."
+	person NOA guide-m#tunnel @17,13, faces up
+		before royal fought: "The tunnel opens after KIAWE's trial. KIAWE is not up there, though. He is at the dome, sweeping." "I could tell you something about priorities."
+		before kiawe trial: "KIAWE came running past, with a broom. He is up on his mountain now." "First him, then the tunnel."
+		then: "Off you go, into the dark! It is quite straight. Most people still get lost."
+	shut @choke-kiawe, back down, until kiawe trial by NOA "Not before KIAWE's trial. The tunnel is full of bugs, and they ask for proof."
+	trainer TIARE swim-f @26,28, faces left, sees 3
+		ALOMOMOLA
+		meet "It is like swimming in tea! Do you take sugar?"
+		beaten "I am well steeped."
+		talk "ALOMOMOLA puts her arms round every one that is hurt. I trod on a stone. We hugged for an hour."
+	trainer DAKOTA swim-m @40,24, faces right, sees 3
+		BASCULIN, PSYDUCK
+		meet "One of mine bites, and the other one wonders!"
+		beaten "Now they both wonder."
+		talk "I swim to that island and back every day. I have never landed. There is a sign there that says: DO NOT LAND. I cannot read it from here."
+	trainer VANESSA swim-f#south @45,33, faces up, sees 3
+		SHELLDER
+		meet "She sticks out her tongue at everybody. I apologise for her in advance."
+		beaten "Now she is sticking it out at ME."
+		talk "She only shuts up when it thunders."
+	trainer CASEY swim-m#east @56,16, faces down, sees 3
+		SURSKIT, MASQUERAIN
+		meet "He WALKS! On the WATER! And I drown next to him!"
+		beaten "Glub."
+		talk "I asked him how he does it. He looked at his feet and sank."
+	person woman_1#beach @13,38, faces right
+		"I have cooked an egg in the sand. It took nine minutes. The egg was happy." "What was in it was, I mean. It hatched."
+	item Max Repel @47,4
+	item TM Thunder Wave @52,21
+	hidden Antidote @58,4
+	hidden Net Ball @19,41
+	hidden Pearl @29,23
+	hidden Star Piece @41,9
+	wild grass: DIGLETT_ALOLA 25
+	wild water: FINNEON 30, TENTACOOL 30, PYUKUMUKU 20, WINGULL 20, FRYNAI 8
+	wild rods: MAGIKARP 73, WISHIWASHI 48, STARYU 19, FRYNAI 8, GYARADOS 3, STARMIE 3

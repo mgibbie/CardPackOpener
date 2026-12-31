@@ -1,0 +1,136 @@
+# KIAWE's mountain. Up in a spiral, through a cave, to a stage above the fire, where the dance is a question.
+place Wela Volcano Park   kind route, ground LAYOUT_ALOLA_WELA_VOLCANO_PARK
+	east -> Route 7, offset 8
+	stairs @cave-mouth <-> Cave@lower-mouth
+
+	fly @fly-landing
+	use photo-spot(@photo-spot, THE CONE SMOKES.)
+	sign @park-sign "WELA VOLCANO PARK." "IT IS ASLEEP. IT SNORES. THAT IS NORMAL."
+	sign @ledge-sign "ONE CAN JUMP DOWN HERE." "UP: THE LONG WAY."
+	trainer MARIAH tourist-f @37,30, faces left, sees 4
+		MEOWTH_ALOLA, LITLEO
+		meet "I only wanted a photo of the smoke! Now look at my hair!"
+		beaten "My hair is the smoke."
+		talk "My husband said: let's go somewhere warm. He is standing down there with his feet in a bucket."
+	trainer JIM ace-m @39,12, faces left, sees 3
+		NOIBAT, KADABRA
+		meet "One hears you, one knows you. I only have to stand here."
+		beaten "I had known it. KADABRA had told me."
+		talk "He bends my spoons. I eat soup with a fork up here."
+	trainer CALHOUN hiker @27,25, faces down, sees 2
+		ROGGENROLA, TURTONATOR
+		meet "Hot stones! Hot tortoise! Hot FEET!"
+		beaten "Ow, ow, ow."
+		talk "Never sit down up here before you have asked what you are sitting on."
+	person tourist#foot @40,26, faces up
+		before kiawe trial: "They say one hears drums from up there and then somebody screams. That is the trial." "I bought a ticket for it, and it is not a show at all."
+		then: "THAT was you, the screaming? Very convincing."
+	item Hyper Potion @35,21
+	item Hard Stone @41,8
+	item Burn Heal @2,34
+	rock @42,19
+	rock @43,19
+	wild grass: FLETCHLING 30, SALANDIT 30, CUBONE 24, MAGBY 15, SOLOTL 6, SMORE 6, TORRACAT 2, FLETCHINDER 2, SALAZZLE 2, MAGMAR 2, HAPPINY 2, KANGASKHAN 1
+
+	room Cave   ground LAYOUT_ALOLA_WELA_VOLCANO_PARK_CAVE
+		door @upper-mouth -> room Upper Slope@cave-mouth
+		person KEAHI guide-f#heals @guide-heals, faces down
+			heal "Hold still. This is ointment, this is water, and this is an ice lolly. All better."
+		person guide-m#tells @guide-tells, faces left
+			before royal fought: "KIAWE is still down at the dome. The gate up on top opens once he is back." "He runs up here in eleven minutes. I need an hour, and an ice lolly."
+			before kiawe trial: "Three dances, three questions. Watch closely. Something is always different the second time." "Do not trust the hiker."
+			then: "You did not trust the hiker, did you? Or you did. Everybody trusts him once."
+		item Antidote @12,6
+		wild floor: ZUBAT 25, CUBONE 20, MAGBY 15, SALANDIT 15, FLETCHLING 10, KANGASKHAN 3, SOLOTL 8
+
+	room Upper Slope   ground LAYOUT_ALOLA_WELA_VOLCANO_PARK_UPPER_SLOPE
+		use photo-spot(@photo-spot, THE SEA AND ONE CLOUD.)
+		sign @slope-sign "THE CRATER." "WHAT IS HOT UP HERE IS MEANT TO BE HOT."
+		shut @21,10, back down, until royal fought by LOI "KIAWE is not here yet. The gate stays shut."
+		person LOI guide-m#crater @22,10, faces left
+			before royal fought: "The crater is shut. KIAWE is out." "He has left a note: BACK SOON. FIGHTING. SWEEPING."
+			before kiawe trial: "KIAWE is waiting on the stage. Watch with your eyes, he says. As if one watched with something else."
+			then: "KIAWE dances alone in the evenings now. He says he is practising being different."
+		item Charcoal @8,19
+		item TM Rock Tomb @42,19
+		item Burn Heal#at-12-34 @12,34
+		wild grass: FLETCHLING 30, SALANDIT 30, CUBONE 24, MAGBY 15, SOLOTL 6, SMORE 6, TORRACAT 2, FLETCHINDER 2, SALAZZLE 2, MAGMAR 2, HAPPINY 2, KANGASKHAN 1
+
+	room Totem's Den   ground LAYOUT_ALOLA_WELA_VOLCANO_PARK_TOTEMS_DEN
+		person KIAWE kiawe#stage @11,7, faces down, here if royal fought and not mallow petal
+			before kiawe trial: "Here my people have danced since the mountain first spoke. It spoke one word. The word was HOT."
+			then: "I have already thought up a fourth dance. In it everybody is a hiker."
+		person MAROWAK MAROWAK_ALOLA#left @dancer-left, faces down
+			cry MAROWAK_ALOLA ; "It twirls its bone, and at both ends of the bone burns a green fire."
+		person MAROWAK MAROWAK_ALOLA#middle @dancer-middle, faces down
+			cry MAROWAK_ALOLA ; "The one in the middle. It knows that it is the one in the middle."
+		person MAROWAK MAROWAK_ALOLA#right @dancer-right, faces down
+			cry MAROWAK_ALOLA ; "It counts the beat with one foot."
+		scene The dance   once, step on @11,15..@12,15, if royal fought and not kiawe trial
+			you walk to @11,13
+			KIAWE walks to @13,12
+			you face up
+			KIAWE "Alola! I dance in the dome so that I am seen. Here I dance so that YOU see."
+			KIAWE "They will dance. Then they dance once more. You tell me what was different. Right or wrong, somebody will want to fight afterwards. It is that sort of mountain."
+			"The drums begin. Three bones twirl to the left. They stop. They twirl again, and the one in the middle has turned its bone upright."
+			choose "What was different?" The middle bone, The left one, KIAWE's hair
+				The middle bone: KIAWE "RIGHT!"
+				The left one: KIAWE "Wrong! But it is flattered that you noticed it."
+				KIAWE's hair: KIAWE "...Is it? Is something wrong with it?"
+				leave: KIAWE "Do not blink so much."
+			cry MAROWAK_ALOLA
+			battle wild MAROWAK_ALOLA, no catching
+				gone: "It bows and goes back to its place, still in step."
+				ran: "It bows and goes back to its place, still in step."
+			KIAWE "The second dance! Drums!"
+			"Left, right, turn. And again: left, right, turn. Between the left and the middle one now stands a fat man with a rucksack. He is trying hard to keep up."
+			choose "What was different?" The hiker, The tune, The volcano
+				The hiker: KIAWE "RIGHT! There is a HIKER! DAVID, how did you get up here again?"
+				The tune: KIAWE "Wrong! You did not see the HIKER? He is so WIDE!"
+				The volcano: KIAWE "It is always different. But no. The HIKER!"
+				leave: KIAWE "The HIKER! Look, there! He is WAVING!"
+			black
+			HIKER appears at @10,11
+			light
+			HIKER "Good evening! I am DAVID! I heard drums. I cannot help it. My feet simply go."
+			battle HIKER#dance (MAGMAR)
+				beaten "Puff! The dance was harder."
+			black
+			HIKER vanishes
+			light
+			KIAWE "The third and last one! And now watch as if your life depended on it. It does, a little."
+			"The drums go faster. Three MAROWAK leap up, and land. And then all is quiet. In the middle of the stage stands somebody who was not standing there. He is twice as big, and nobody looks at the others any more."
+			cry MAROWAK_ALOLA
+			choose "What was different?" All of it, Nothing at all
+				All of it: KIAWE "RIGHT! RUN! No! Do not run! FIGHT!"
+				Nothing at all: KIAWE "Then LOOK AGAIN!"
+				leave: KIAWE "There is no leaving now! Behind you is a GATE!"
+			shake
+			BIGMAROWAK appears at @11,11
+			battle wild MAROWAK_ALOLA, boss, no catching
+				gone: "The great fire goes down to a little flame. It holds the bone out to you, for one beat. You may touch it."
+				ran: "The great fire goes down to a little flame. It has seen how you look. That is enough for it."
+			black
+			BIGMAROWAK vanishes
+			KIAWE walks to @11,11
+			light
+			heal
+			KIAWE "You SAW it. You were afraid, and you looked all the same. That is the whole secret of dancing. And of volcanoes."
+			KIAWE "The FIRINIUM Z! In the ring with it! The arms rise like a flame, and you must MEAN it. And carry this. It is from the heart of the mountain."
+			give Charcoal
+			KIAWE "And one more thing. Whistle twice, and CHARIZARD comes. He carries you wherever you have already been. He knows all the landing places. He laughs at the wind."
+			KIAWE "The tunnel on ROUTE 7 is open now. Behind it live ROUTE 8 and the jungle. MALLOW is there, and she is stirring something. Good luck. I mean that."
+			set kiawe trial
+			KIAWE goes home
+		trainer KIAWE kiawe#petal @12,7, faces down, here if mallow petal and not kiawe petal
+			ARCANINE (Intimidate; Flare Blitz, Extreme Speed, Crunch, Play Rough), TALONFLAME (Gale Wings; Brave Bird, Flare Blitz, Roost, U-turn), MAROWAK_ALOLA (Rock Head; Flare Blitz, Shadow Bone, Bonemerang, Detect)
+			meet "The red petal! It has lain in the hot ash for three years and has not burnt. It is waiting for somebody worthy." "This time there is no question, {player}. This time I AM the answer!"
+			beaten "The fire... has bowed!"
+			won: set kiawe petal ; "The RED PETAL! Carry it quickly, it is still hot!" ; "SOPHOCLES has the yellow one, up in the observatory on ULA'ULA. Tell him he should go outside for once."
+			talk "SOPHOCLES has the yellow one, on ULA'ULA. Tell him he should go outside for once."
+		trainer DAVID hiker#den @14,14, faces left, sees 2, from kiawe petal
+			MAGMAR, TORKOAL
+			meet "Good evening! I still know the dance! Left, right, MAGMAR!"
+			beaten "And turn! Oof."
+			talk "I am moving up here. I have brought my slippers. They have melted."
+	stairs Upper Slope@crater-gate <-> Totem's Den@gate

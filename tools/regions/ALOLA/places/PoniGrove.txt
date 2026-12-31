@@ -1,0 +1,60 @@
+# The tall wood. The light falls in stripes, and something in it is walking about that has got eyes on a stick.
+place Poni Grove   kind route, ground LAYOUT_ALOLA_PONI_GROVE
+	south -> Ancient Poni Path, offset -44
+	north -> Poni Plains, offset 2
+
+	trainer ROY belt#brook @13,20, faces down, sees 3
+		MIENSHAO
+		meet "HAPU's fence is behind you. So you're a CHAMPION. I've been waiting here for somebody like that for THREE WEEKS. I came in through the brook."
+		beaten "It was worth getting wet."
+		talk "Don't tell HAPU about the brook. She'd do nothing. She'd only LOOK."
+	trainer JACKSON ace-m#grove @31,19, faces left, sees 3
+		HUNTAIL (Swift Swim; Crunch, Aqua Tail, Coil, Hydro Pump), MAROWAK_ALOLA (Rock Head; Flare Blitz, Shadow Bone, Stomping Tantrum, Bonemerang), BRAVIARY (Sheer Force; Air Slash, Crush Claw, Whirlwind, Brave Bird)
+		meet "Further up they're all as strong as I am. Or stronger. I'm the DOORMAT. Please wipe your feet."
+		beaten "Clean. Go on in."
+		talk "Up on the plains the wind's so strong that you have to lean. When it stops everybody falls over."
+	# ---- step 44: the two loose beasts
+	person ZOSSIE zossie#grove @zossie, faces right, here if feast over and not squad home
+		before blacephalon caught up: "Don't get too close! One of them throws its HEAD! It takes it off and THROWS it! And then it's got another!"
+		before stakataka caught up: "ONE! One of them's done! The other's the wall. No, THAT wall. The one with the eyes."
+		then: "BOTH! You've got BOTH! Come over to us, quick, before DULSE cries again! He says it's the pollen!"
+	person SOLIERA soliera#grove @soliera, faces left, here if feast over and not squad home
+		before blacephalon caught up: "When NECROZMA fell it tore two more holes. Small ones. Two came through before we could sew them up." "We have stretched a net over the steps to the north. It is made of light. We asked first." "We should not ask you again. We are asking you again."
+		then: "They are not angry with you. I can tell. They are only very far from home. One gets loud then."
+	shut @choke-grove, back down, until squad home by SOLIERA "Please, not past the net. It tickles, and then it burns."
+	standing BLACEPHALON @first-beast, here if feast over and not blacephalon caught up
+		"It bows, very low. Its head rolls off and stops in front of your feet. It is grinning at you."
+		"The rest of it comes after, on tiptoe, and holds out its hands as if to say: may I have it back?"
+		cry BLACEPHALON
+		fight, boss
+			gone: set blacephalon caught up ; "It throws its head up into the air, catches it on its neck, and bows. Then it is gone. A little confetti floats down."
+			caught: set blacephalon caught up ; "In the ball there is a bang. Then somebody applauds. Probably itself."
+			ran: "It pulls a sad face. It has several with it."
+	standing STAKATAKA @second-beast, here if feast over and not stakataka caught up
+		"An old wall stands across the path. You are quite sure that it was not there before."
+		"One stone opens an eye. Then the one beside it. Then ALL of them."
+		cry STAKATAKA
+		fight, boss
+			gone: set stakataka caught up ; "It takes itself apart, stone by stone, and carries itself away. It has forgotten one. It comes back for it."
+			caught: set stakataka caught up ; "Eight hundred and twenty kilos of wall. The ball has eyes now, you would swear."
+			ran: "It has closed its eyes again. It is a wall. It has always been a wall."
+	scene The squad goes home   once, talk to SOLIERA#grove, if blacephalon caught up and stakataka caught up and not squad home
+		SOLIERA "It is quiet. Listen. Only birds."
+		ZOSSIE "Then... we're finished here? Quite finished? With ALL of it?"
+		SOLIERA "With all of it. We may go home, ZOSSIE. And it will be LIGHT when we get there."
+		ZOSSIE "I'm going to show everybody my shadow! And I'm taking a malasada with me! For DULSE! He always says he doesn't want one, and then he STARES."
+		SOLIERA "{player}. In our city people have begun to put something on the window sill in the evenings. Whatever they have. A lamp. A spoon. For you. In case you should ever come by."
+		give Ultra Ball 5 "They have a blue shimmer. The squad had them made for what comes out of holes."
+		black
+		ZOSSIE vanishes
+		SOLIERA vanishes
+		light
+		"The net of light goes out, thread by thread. Then your telephone rings. The line crackles."
+		"It is LILLIE. She is whispering. There are people in the Paradise. In black. With a big red R. MOTHER's house looks DIFFERENT all of a sudden. Could you come? Please? Quite soon?"
+		set squad home
+	item Max Potion @13,27
+	item Max Ether @3,12
+	item X Special @14,17
+	hidden Elixer @47,17
+	hidden Max Elixer @26,26
+	wild grass: TRUMBEAK 30, BUNEARY 25, ZOROARK 20, PINSIR 10, HERACROSS 10, GRANBULL 7, FRIKITIKI 6, KANGALOOP 6, GUMSHOOS 5, RATICATE_ALOLA 5, RIOLU 5, TOUCANNON 2, LOPUNNY 2, LUCARIO 1, HAPPINY 1, CHANSEY 1

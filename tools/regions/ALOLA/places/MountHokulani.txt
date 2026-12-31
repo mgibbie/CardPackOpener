@@ -1,0 +1,53 @@
+# Fifty-one curves, five of them with a view. On top the road ends, and the sky begins straight away.
+place Mount Hokulani   kind route, ground LAYOUT_ALOLA_MOUNT_HOKULANI
+	south -> Route 10, offset 0
+	north -> Mount Hokulani Top, offset 6
+
+	fly @fly-landing
+	sign @route-sign "MOUNT HOKULANI." "OBSERVATORY: UP." "EVERYTHING ELSE: DOWN."
+	sign @bend-sign "CURVE 26 OF 51." "HALFWAY. ALMOST."
+	use photo-spot(@photo-spot, MALIE. FROM HERE IT FITS IN ONE HAND.)
+	trainer JESSICA office-f @24,50, faces up, sees 2
+		CLEFAIRY
+		meet "I came straight from the office! In these SHOES! If I must suffer, so must you!"
+		beaten "I would like to complain about the mountain."
+		talk "On nights with a full moon they all dance up there, in a ring. I took a day off for it. It was cloudy."
+	trainer THOMAS hiker @10,29, faces down, sees 3
+		GEODUDE_ALOLA
+		meet "Careful! He is electric! My hair was straight this morning!"
+		beaten "He has run down. Has anybody got a socket?"
+		talk "The iron in the ground up here pulls at him. We only ever walk uphill. Downhill I have to carry him."
+	trainer SKY golfer-m @30,45, faces up, sees 3
+		MINIOR, MINIOR, MINIOR
+		meet "My ball flew over the edge. Three others came back. From ABOVE. Look!"
+		beaten "All three in the bunker!"
+		talk "They hit the ground as stones and crack open, and there is a colour inside. Every time I guess. Every time I guess blue."
+	trainer TODD collector @22,23, faces up, sees 2
+		PASSIMIAN, ORANGURU
+		meet "Most people can only find ONE of the two! I have BOTH! They cannot STAND each other!"
+		beaten "They blame each other."
+		talk "The one throws fruit. The other one holds up a leaf and sighs. That is my whole evening, every evening."
+	person AKIRA veteran-m#rest @25,8, faces left, until JESSICA beaten and THOMAS beaten and SKY beaten and TODD beaten
+		"Four people are waiting for a fight along this road. I am number five. I have learnt to wait. I have learnt it from a cat."
+	trainer AKIRA veteran-m#fight @26,8, faces left, from JESSICA beaten and THOMAS beaten and SKY beaten and TODD beaten
+		PERSIAN_ALOLA, ABSOL
+		meet "All four. Then nothing is left but the dark one. Do you know why ABSOL comes before a disaster? Because it wants to WARN us. And we throw stones."
+		beaten "It did warn me. This morning. It laid a paw on my shoe."
+		won: give TM Snarl "It is quieter than it sounds. One only has to mean it."
+		talk "Up on top they look at the stars. I look at the gaps in between. Somebody has to."
+	person SAMSON OAK samson#mountain @samson-oak, faces right
+		before moon ball given: "There! That one! ...No. That was an aeroplane." "In KANTO, GEODUDE is a stone with arms. Here he has got EYEBROWS. Of iron sand! The mountain is one big magnet, and he has walked past it. That is the whole secret." "Here. Somebody made this out of a stone that fell from up there. Or so the man told me." ; set moon ball given ; give Moon Ball
+		then: "My cousin has a telescope as well. He watches the neighbours with it. He calls it RESEARCH."
+	person tourist-f#lower @15,39, faces down
+		"My husband counts the curves out loud. He is one ahead of the sign. We are not speaking."
+	person painter#bend @37,20, faces up
+		"I have been painting the night sky since spring. I started with the black. I am running out of black."
+	person hiker#stone @9,23, faces down
+		"A star fell on my rucksack. PLING. There is a dent in my flask, and in the dent there was a MINIOR. It has gone on. It had somewhere to be."
+	item TM Volt Switch @41,37
+	item Heavy Ball @35,33
+	item Fast Ball @22,26
+	item Level Ball @38,14
+	item Max Potion @8,45
+	hidden Rare Candy @6,29
+	wild grass: MINIOR 22, ELGYEM 22, BELDUM 15, DITTO 10, CLEFFA 10, FEAROW 10, COMITE 8, ELEKID 5, SKARMORY 5, HAPPINY 1, CLEFAIRY 1, ELECTABUZZ 1, CHANSEY 1

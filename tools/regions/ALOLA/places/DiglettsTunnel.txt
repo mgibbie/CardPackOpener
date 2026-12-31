@@ -1,0 +1,94 @@
+# Earth, planks and lamps. Men in helmets, men in white, and heads coming out of the ground and wishing one a good day.
+place Diglett's Tunnel   kind cave, ground LAYOUT_ALOLA_DIGLETTS_TUNNEL
+	door @north-mouth -> Heahea City@digletts-tunnel-door
+	door @stairs -> room Lower Loop@stairs
+
+	trainer VACLAV worker-m @34,11, faces left, sees 1
+		ARCHEN
+		meet "Helmet on! ...You have no helmet. Then I must knock on yours! Metaphorically!"
+		beaten "Now I have a dent. Metaphorically."
+		talk "ARCHEN finds the gas before we do. He falls over. Then we go out."
+	trainer FRANK worker-m#west @13,11, faces down, sees 2
+		SHIELDON
+		meet "We prop, and they dig! We prop, and they dig! Since eighty-six!"
+		beaten "They have won. As always."
+		talk "They say the tunnel is finished. It was finished before we came. It is only different every morning."
+	person DIGLETT DIGLETT_ALOLA#one @30,12, faces down
+		cry DIGLETT_ALOLA ; "Three golden hairs come out of the ground, and then the rest. It looks at you. It goes back down."
+	person AETHER WORKER aether-m#slowpoke @25,18, faces right, until alola champion
+		before plumeria lost: "We measure how the POKéMON down here are doing. We come from AETHER. We only want to help." "Nobody has asked us to. That is the lovely thing about us."
+		then: "Our PRESIDENT says every creature deserves shelter. Every one. Whether it likes it or not."
+	person worker-m#north @35,19, faces left
+		before nihilego caught up: "Mind your head. Mind your feet. Mind DIGLETT."
+		then: "Something hung from the ceiling here for days. Like a glass bell. The men have stopped wearing their helmets. They wear TWO."
+	# ---- the first beast
+	standing NIHILEGO @32,12, here if anabel tried and not nihilego caught up
+		"It hangs in the middle of the tunnel as if there were water in it. It is quite clear, and glows from inside." "It looks like a girl in a big hat. It has no face to look with. It looks."
+		cry NIHILEGO
+		fight, boss
+			gone: set nihilego caught up ; "It has gone thin, and then there was only the lamp behind it."
+			caught: set nihilego caught up ; "The ball turns quite cold and quite light. Up in the open somebody will be glad of this."
+			ran: "It sways a little. It does not follow. It does not know the way either."
+	item Dusk Ball @41,12
+	item Fire Stone @7,4
+	item Hyper Potion @6,20
+	hidden Escape Rope @29,20
+	hidden X Attack @31,21
+	rock @6,7
+	rock @7,7
+	wild floor: ZUBAT 45, DIGLETT_ALOLA 30, LARVITAR 10, GOLBAT 7, DRILGANN 8
+
+	room Lower Loop   ground LAYOUT_ALOLA_DIGLETTS_TUNNEL_LOWER_LOOP
+		door @south-mouth -> Route 9@tunnel-door
+		door @west-hole -> Konikoni City Lighthouse Point@tunnel-hole
+		trainer JEFF worker-m#lower @24,13, faces left, sees 3
+			DIGLETT_ALOLA, DUGTRIO_ALOLA
+			meet "Two golden heads! And one bald one, mine!"
+			beaten "All three bowed."
+			talk "The hair is a sort of whisker. We are not allowed to touch it. PELE gets angry. Or OLIVIA, it depends who sees it."
+		trainer GREG belt#lower @15,18, faces down, sees 2
+			HARIYAMA
+			meet "I train in the dark! So that I am not distracted by how good I look!"
+			beaten "It is dark. Nobody has seen it. We say nothing."
+			talk "Behind there is a block that nobody can push. I have been pushing at it since Monday. The hole behind it leads up to the lighthouse."
+		person TALL GRUNT skull-m#tall @grunt-1, faces right, here if burnet heard and not tunnel grunts gone
+			"Yo! Occupied! We are at work here!"
+		person SHORT GRUNT skull-f#small @grunt-2, faces left, here if burnet heard and not tunnel grunts gone
+			"This is OUR tunnel. Since ten minutes ago."
+		person HAU hau#tunnel @hau, faces up, here if burnet heard and not tunnel grunts gone
+			"{player}! Come over here! They are pulling DIGLETT out of the ground, by the HAIR!"
+		mould hair(WHERE, RANGE)
+			scene Hair pulling WHERE   once, step on RANGE, if burnet heard and not tunnel grunts gone
+				you walk to @33,17
+				HAU "{player}! Good that you are here! Those two pull at the DIGLETT, by the HAIR! That is so MEAN!"
+				TALL GRUNT "Golden hair! It brings money, yo! Who cares if they squeak?"
+				HAU "I care! And {player} cares! And PELE cares, and she is a VOLCANO!"
+				SHORT GRUNT "...Is that true? With the volcano?"
+				TALL GRUNT "Rubbish! Come here, you!"
+				battle TALL GRUNT#tunnel (SALANDIT, EKANS)
+					beaten "My hair! It got my hair!"
+				"Out of the ground beside you come three golden heads. And beside those three more. And three more."
+				SHORT GRUNT "There are... a lot of them. They are looking at us."
+				HAU "They only want to say good day!"
+				SHORT GRUNT "WE ARE GOING!"
+				black
+				TALL GRUNT vanishes
+				SHORT GRUNT vanishes
+				light
+				HAU "HA! We are a good team! You did the fighting, and I did the volcano!"
+				give Max Ether "HAU presses something into your hand. It sticks a little. It was next to a MALASADA."
+				HAU "OLIVIA's town is just behind! KONIKONI! It smells of soup and of jewels there. I'll go ahead, before it is all eaten!"
+				set tunnel grunts gone
+				black
+				HAU vanishes
+				light
+		use hair(west, @27,16..@34,16)
+		use hair(east, @35,16..@38,16)
+		person aether-f#lower @aether-staff, faces right, here if burnet heard and not plumeria lost
+			before tunnel grunts gone: "Two hooligans went past me, down there. I noted down their shoe size."
+			then: "You drove them off? How good. We have written a report about it as well. It is a long one. You are not in it."
+		person DIGLETT DIGLETT_ALOLA#lower @31,18, faces down, from tunnel grunts gone
+			cry DIGLETT_ALOLA ; "It lets you look at its hair. Not touch. LOOK."
+		hidden Nugget @39,19
+		boulder @8,12
+		wild floor: ZUBAT 45, DIGLETT_ALOLA 30, LARVITAR 10, GOLBAT 7, DRILGANN 8

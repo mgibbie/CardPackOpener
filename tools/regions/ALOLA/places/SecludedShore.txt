@@ -1,0 +1,33 @@
+# A cove the cliffs hide from everybody. One man has found it, and a SLOWPOKE has found the man.
+place Secluded Shore   kind sea, ground LAYOUT_ALOLA_SECLUDED_SHORE
+	north -> Route 12, offset 24
+
+	trainer NOELANI swim-f @14,20, faces right, sees 2
+		ALOMOMOLA
+		meet "Shhh! Nobody knows this cove! Now I must make you FORGET it!"
+		beaten "You will still know it."
+		talk "She hugs everything that is hurt. She hugged a rock yesterday. The rock looks better."
+	trainer KALANI swim-m @29,23, faces left, sees 3
+		WHISCASH, SANDYGAST
+		meet "There is going to be an earthquake! He told me! He has been telling me since May!"
+		beaten "THAT was the earthquake."
+		talk "He was right once. Since then he has been unbearable."
+	person SLOWPOKE MAN fisher#slowpoke @20,10, faces down
+		before shore man thanked:
+			ask "I do not fish. HE fishes. He hangs his tail in, and falls asleep. I hold him, so that he does not follow it. Would you hold him a moment? My arm has gone to sleep as well."
+				yes: "You hold a SLOWPOKE. It is heavier than it looks, and more peaceful. Ten minutes go by. It might also be an hour." ; "Thank you. That was the first time since Easter that I have scratched my nose. This was hanging on the tail." ; set shore man thanked ; give Kings Rock
+				no: "It does not matter. He does not know that he is falling."
+		then: "A SHELLDER bit once. For a moment he was looking at me quite cleverly. Then I said something stupid, and it was gone."
+	person SLOWPOKE SLOWPOKE @slowpoke, faces down
+		cry SLOWPOKE ; "Its tail hangs in the water. Its eyes are open. It is asleep. Or the other way round."
+	person lass#tree @36,9, faces down
+		"The tree there is the only one for miles. All the birds who want to sit down know each other."
+	person youngster#canoe @33,16, faces right
+		"I found the canoe. If nobody comes for a year it is mine. It has got my brother's name on it. He has not come YET."
+	hidden Pearl @10,15
+	hidden Pearl#at-36-18 @36,18
+	hidden Big Pearl @17,10
+	hidden Big Pearl#at-26-12 @26,12
+	berry Aspear @40,6
+	wild water: FINNEON 40, TENTACOOL 40, PELIPPER 20, FINLOCK 8
+	wild rods: MAGIKARP 99, WISHIWASHI 32, BRUXISH 9, FINLOCK 8, GYARADOS 3

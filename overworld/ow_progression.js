@@ -19,6 +19,7 @@ import { SINNOH_LEGENDS, sinnohDoneFlag } from './ow_sinnoh.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { returnUnovaRoamers } from './ow_features.js';
 import { returnFaintedKalos } from './ow_kalos_legends.js';
+import { returnFaintedAlola } from './ow_alola_legends.js';
 import * as Quest from './quest.js';
 import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 import { sfx } from './sound.js';
@@ -635,7 +636,7 @@ function watchPendingHallOfFame() {
 // sets, so one slip (a critical hit, poison taking the last HP) cost the player that POKeMON for the whole save: a
 // tester's ZAPDOS, with a catch-them-all goal. Each time you enter a HALL OF FAME, every legendary whose encounter is
 // spent but which you have never caught is there again. One you caught stays caught (the POKeDEX is the proof); one
-// you have not met yet is untouched. Only the encounter's own flag is cleared: no decomp flag, no object (KALOS's five apart).
+// you have not met yet is untouched. Only the encounter's own flag is cleared: no decomp flag, no object (KALOS's and ALOLA's apart).
 export function returnFaintedLegendaries() {
 	const back = [], seen = new Set();
 	for (const v of Object.values(LEGENDARY_ENCOUNTERS)) for (const e of Array.isArray(v) ? v : [v]) {
@@ -644,6 +645,7 @@ export function returnFaintedLegendaries() {
 		if (Story.getFlag(e.flag) && !Dex.isCaught(e.species)) { Story.clearFlag(e.flag); if (e.ko) Story.clearFlag(e.ko); back.push(e.species); }
 	}
 	back.push(...returnUnovaRoamers());   // (UNOVA's two brothers are on the roads: ow_features.js)
+	back.push(...returnFaintedAlola());
 	back.push(...returnFaintedKalos());   // (KALOS's five are its maps' own people, who come out again: ow_kalos_legends.js)
 	// (SINNOH's are met by scripts, each with its own flag. ROTOM too: its room is shut without it)
 	for (const sp of [...SINNOH_LEGENDS, 'rotom']) if (Story.getFlag(sinnohDoneFlag(sp)) && !Dex.isCaught(sp)) { Story.clearFlag(sinnohDoneFlag(sp)); if (!back.includes(sp)) back.push(sp); }

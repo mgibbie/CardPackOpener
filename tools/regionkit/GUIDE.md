@@ -80,6 +80,7 @@ The captain of the S.S. ANNE never moves: give him an open tile of his own, besi
 ```
 
 A door is written once if it leads to a room: the kit makes the way back. Between places both sides say it.
+Where no door is drawn and you just walk on (a gate, a log, the mouth of a gorge), both sides add `, open ground`: `door @gate -> Moor@south, open ground`.
 Edges: `north -> Route 2`, or `north -> Route 2, offset -4`.
 
 A way that is closed for now. The person must stand in sight of it, and says why. The way opens by itself:
