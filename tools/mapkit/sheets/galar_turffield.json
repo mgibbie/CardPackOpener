@@ -9,7 +9,7 @@
   ".": {"name": "lawn", "fill": [512]},
   ",": {"name": "tall grass", "fill": [513, 514]},
   "f": {"name": "daisies", "fill": [515]},
-  "d": {"name": "brown dirt lane", "blob": [516, 517, 518, 519, 520, 521, 522, 523, 524], "inner": {"tl": 525, "tr": 526, "bl": 527, "br": 528}, "thin": {"h": [529, 530, 531], "v": [532, 533, 534], "one": 535}, "joins": "#crkS%", "loose": [874, 875]},
+  "d": {"name": "brown dirt lane", "blob": [516, 517, 518, 519, 520, 521, 522, 523, 524], "inner": {"tl": 525, "tr": 526, "bl": 527, "br": 528}, "thin": {"h": [529, 530, 531], "v": [532, 533, 534], "one": 535}, "joins": "#crkS%", "rare": [874, 875]},
   "T": {"name": "round trees", "solid": true, "level": 0, "trees": {"body": [[540, 541], [542, 543]], "foot": [544, 545], "shift": [546, 547], "crown": {".": [536, 537], "f": [538, 539], "shore": [536, 537]}}},
   "C": {"name": "rock", "solid": true, "rock": {"flat": 548, "outer": [549, 550, 551, 552, 548, 553, 554, 555, 556], "inner": [557, 558, 559, 560, 548, 561, 562, 563, 564], "joint": {"tl": 565, "tr": 566, "bl": 567, "br": 568}, "tall": {"top": 563, "middle": 569, "foot": 570}}},
   "m": {"name": "rock to walk on", "like": "C"},

@@ -18,7 +18,7 @@
   "<": {"name": "ledge left", "solid": true, "ledge": "left", "fill": [604], "top": 605},
   ">": {"name": "ledge right", "solid": true, "ledge": "right", "fill": [606], "top": 607},
   "S": {"name": "stairs", "blob": [608, 609, 610, 608, 609, 610, 608, 609, 610], "inner": {"tl": 609, "tr": 609, "bl": 609, "br": 609}, "thin": {"h": [608, 609, 610], "v": [611, 611, 611], "one": 611}, "level": 0},
-  "M": {"name": "a town wall of brick, three rows or more", "blob": [612, 613, 614, 615, 616, 617, 618, 619, 620], "inner": {"tl": 616, "tr": 616, "bl": 616, "br": 616}, "solid": true, "loose": [621]},
+  "M": {"name": "a town wall of brick, three rows or more", "blob": [612, 613, 614, 615, 616, 617, 618, 619, 620], "inner": {"tl": 616, "tr": 616, "bl": 616, "br": 616}, "solid": true, "rare": [621]},
   "V": {"name": "purple flowers", "fill": [748, 749, 750]},
   "Y": {"name": "yellow flowers", "fill": [751, 752, 753]},
   "h": {"name": "flower boxes", "solid": true, "fill": [774]}

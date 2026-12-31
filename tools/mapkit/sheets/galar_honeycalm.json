@@ -21,10 +21,10 @@
   "b": {"name": "beach", "blob": [608, 609, 610, 611, 612, 613, 614, 615, 616], "joins": "skKCm.", "against": {"wp": {"blob": [653, 654, 655, 656, 612, 658, 659, 660, 661], "inner": {"tl": 662, "tr": 663, "bl": 664, "br": 665}}, "~x": {"blob": [666, 667, 668, 669, 612, 670, 671, 672, 673], "inner": {"tl": 674, "tr": 675, "bl": 676, "br": 677}}}},
   "p": {"name": "sea, and the rivers that run into it", "level": 1, "fill": [587], "coast": "plain", "against": {".,;fdqVYTnRge..": {"blob": [588, 589, 590, 591, 587, 592, 591, 587, 592], "inner": {"tl": 593, "tr": 594}}}, "joins": "j"},
   "x": {"name": "shallows to wade through on foot", "blob": [705, 706, 707, 708, 599, 709, 710, 711, 712], "inner": {"tl": 713, "tr": 714, "bl": 715, "br": 716}, "joins": "bC.,;RfslrdTnVYqkK~"},
-  "Y": {"name": "yellow flowers, blossom beside blossom", "blob": [890, 891, 892, 893, 717, 894, 895, 896, 897], "thin": {"h": [898, 899, 900], "v": [901, 902, 903], "one": 904}, "joins": "VYnh", "loose": [717, 718]},
-  "n": {"name": "violet flowers, blossom beside blossom", "blob": [905, 906, 907, 908, 719, 909, 910, 911, 912], "thin": {"h": [913, 914, 915], "v": [916, 917, 918], "one": 919}, "joins": "VYnh", "loose": [719, 720]},
-  "V": {"name": "red flowers, blossom beside blossom", "blob": [920, 921, 922, 923, 721, 924, 925, 926, 927], "thin": {"h": [928, 929, 930], "v": [931, 932, 933], "one": 934}, "joins": "VYnh", "loose": [721, 722]},
-  "h": {"name": "white flowers, blossom beside blossom", "blob": [935, 936, 937, 938, 723, 939, 940, 941, 942], "thin": {"h": [943, 944, 945], "v": [946, 947, 948], "one": 949}, "joins": "VYnh", "loose": [723, 724]},
+  "Y": {"name": "yellow flowers, blossom beside blossom", "blob": [890, 891, 892, 893, 717, 894, 895, 896, 897], "thin": {"h": [898, 899, 900], "v": [901, 902, 903], "one": 904}, "joins": "VYnh", "rare": [717, 718]},
+  "n": {"name": "violet flowers, blossom beside blossom", "blob": [905, 906, 907, 908, 719, 909, 910, 911, 912], "thin": {"h": [913, 914, 915], "v": [916, 917, 918], "one": 919}, "joins": "VYnh", "rare": [719, 720]},
+  "V": {"name": "red flowers, blossom beside blossom", "blob": [920, 921, 922, 923, 721, 924, 925, 926, 927], "thin": {"h": [928, 929, 930], "v": [931, 932, 933], "one": 934}, "joins": "VYnh", "rare": [721, 722]},
+  "h": {"name": "white flowers, blossom beside blossom", "blob": [935, 936, 937, 938, 723, 939, 940, 941, 942], "thin": {"h": [943, 944, 945], "v": [946, 947, 948], "one": 949}, "joins": "VYnh", "rare": [723, 724]},
   "j": {"name": "water as still as glass", "blob": [726, 727, 728, 729, 725, 731, 732, 733, 734], "inner": {"tl": 735, "tr": 736, "bl": 737, "br": 738}, "thin": {"h": [739, 740, 741], "v": [742, 743, 744], "one": 745}, "level": 1, "joins": "~xb"}
 },
 "things": {

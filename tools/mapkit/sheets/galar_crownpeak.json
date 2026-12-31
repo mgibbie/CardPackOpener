@@ -6,7 +6,7 @@
 "letters": {
   ".": {"name": "snow, untrodden", "fill": [512]},
   "d": {"name": "trodden snow", "blob": [513, 514, 515, 516, 517, 518, 519, 520, 521], "inner": {"tl": 522, "tr": 523, "bl": 524, "br": 525}, "thin": {"h": [526, 527, 528], "v": [529, 530, 531], "one": 532}, "joins": "#crkS%"},
-  "u": {"name": "deep snow", "blob": [534, 535, 536, 537, 538, 539, 540, 541, 542], "inner": {"tl": 543, "tr": 544, "bl": 545, "br": 546}, "thin": {"h": [547, 548, 549], "v": [550, 551, 552], "one": 553}, "loose": [533]},
+  "u": {"name": "deep snow", "blob": [534, 535, 536, 537, 538, 539, 540, 541, 542], "inner": {"tl": 543, "tr": 544, "bl": 545, "br": 546}, "thin": {"h": [547, 548, 549], "v": [550, 551, 552], "one": 553}, "rare": [533]},
   "C": {"name": "rock", "solid": true, "rock": {"flat": 554, "outer": [555, 556, 557, 558, 554, 559, 560, 561, 562], "inner": [563, 564, 565, 566, 554, 567, 568, 569, 570], "joint": {"tl": 571, "tr": 572, "bl": 573, "br": 574}, "tall": {"top": 569, "middle": 575, "foot": 576}}},
   "m": {"name": "rock to walk on", "like": "C"},
   "v": {"name": "ledge down", "solid": true, "ledge": "down", "fill": [577], "holds": "TnCmWH=", "ends": [578, 579], "corners": [580, 581]},

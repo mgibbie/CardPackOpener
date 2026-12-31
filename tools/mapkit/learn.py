@@ -80,6 +80,15 @@ def bare(board, x, y, tile, ruled):
     return ruled != tile and ruled in rule['blob'] + list(rule.get('inner', {}).values())
 
 
+def strange(board, x, y, tile):
+    """a set's own piece of rock on the ground of a letter that is not beside it (the "against" of a letter's rule).
+    Only the sets of ALOLA ask for it: the older maps are committed as they were drawn."""
+    against = board.sheet.letters.get(board.g[y][x], {}).get('rock', {}).get('against', {})
+    beside = {board.at(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    own = [k for k, tiles in against.items() if tile in tiles]
+    return bool(own) and str(board.sheet.secondary).startswith('gTileset_Alola') and not any(beside & set(k) for k in own)
+
+
 class Learned:
     def __init__(self, table, pairs=None):
         self.table, self.pairs = table, pairs
@@ -95,6 +104,10 @@ class Learned:
 
     def apply(self, grid, board):
         out, swapped = [list(r) for r in grid], []
+        for y, row in enumerate(grid):
+            if None in row:             # a masked letter that has no piece for its place
+                x = row.index(None)
+                raise ValueError('the letter "%s" has no tile for its place at %d,%d (often a rim it was not drawn for): move it or its neighbour' % (board.g[y][x], x, y))
         for y in range(board.h):
             for x in range(board.w):
                 if (x, y) not in board.fixed and (x, y) not in board.settled and grid[y][x] != NONE:
@@ -126,8 +139,11 @@ class Learned:
                 now = cost(x, y, out[y][x])
                 if now < MEND:
                     continue
-                best = min(((cost(x, y, i), k, i) for k, i in enumerate(sheet.tiles_of(board.g[y][x]))
-                            if not stray(board, x, y, i) and not bare(board, x, y, i, grid[y][x])), default=None)
+                rule = sheet.letters.get(board.g[y][x], {})
+                calm = rule.get('loose', ()) if rule.get('rock', {}).get('flat', sheet.split) < sheet.split else ()      # lay() puts these in later
+                best = min(((cost(x, y, i), k, i) for k, i in enumerate(sheet.tiles_of(board.g[y][x])) if i < sheet.split or i not in calm
+                            if not stray(board, x, y, i) and not bare(board, x, y, i, grid[y][x])
+                            and (i == grid[y][x] or not strange(board, x, y, i))), default=None)
                 if best and best[0] <= now - MEND:
                     out[y][x] = best[2]
 

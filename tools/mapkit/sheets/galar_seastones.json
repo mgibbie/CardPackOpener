@@ -8,7 +8,7 @@
   ".": {"name": "lawn", "fill": [512], "against": {"b": {"blob": [894, 895, 896, 897, 512, 898, 899, 900, 901], "inner": {"tl": 902, "tr": 903, "bl": 904, "br": 905}}, "~": {"blob": [906, 907, 908, 909, 512, 910, 911, 912, 913], "inner": {"tl": 914, "tr": 915, "bl": 916, "br": 917}}}},
   ",": {"name": "tall grass", "fill": [513, 514]},
   ";": {"name": "long grass", "fill": [515, 516]},
-  "d": {"name": "brown dirt lane", "blob": [517, 518, 519, 520, 521, 522, 523, 524, 525], "inner": {"tl": 526, "tr": 527, "bl": 528, "br": 529}, "thin": {"h": [530, 531, 532], "v": [533, 534, 535], "one": 536}, "joins": "#crkS%", "loose": [941, 942]},
+  "d": {"name": "brown dirt lane", "blob": [517, 518, 519, 520, 521, 522, 523, 524, 525], "inner": {"tl": 526, "tr": 527, "bl": 528, "br": 529}, "thin": {"h": [530, 531, 532], "v": [533, 534, 535], "one": 536}, "joins": "#crkS%", "rare": [941, 942]},
   "T": {"name": "round trees", "solid": true, "level": 0, "trees": {"body": [[543, 544], [545, 546]], "foot": [547, 548], "shift": [549, 550], "crown": {".": [537, 538], ",": [539, 540], ";": [541, 542], "shore": [537, 538]}}},
   "C": {"name": "rock", "solid": true, "rock": {"flat": 551, "outer": [552, 553, 554, 555, 551, 556, 557, 558, 559], "inner": [560, 561, 562, 563, 551, 564, 565, 566, 567], "joint": {"tl": 568, "tr": 569, "bl": 570, "br": 571}, "tall": {"top": 566, "middle": 572, "foot": 573}, "against": {"bs": [678, 679, 680, 681, 551, 682, 683, 573, 684], "~": [699, 679, 700, 701, 551, 702, 703, 558, 704], "wp": [692, 693, 694, 695, 551, 696, 697, 558, 698]}, "loose": [918, 919, 920]}},
   "m": {"name": "rock to walk on", "like": "C"},
@@ -20,10 +20,10 @@
   "~": {"name": "shallow sea", "level": 1, "blob": [641, 642, 643, 644, 599, 645, 646, 647, 648], "inner": {"tl": 649, "tr": 650, "bl": 651, "br": 652}, "joins": "bC.,;RfslrdTnVYqkK"},
   "b": {"name": "beach", "blob": [608, 609, 610, 611, 612, 613, 614, 615, 616], "joins": "skKCm.", "against": {"~": {"blob": [666, 667, 668, 669, 612, 670, 671, 672, 673], "inner": {"tl": 674, "tr": 675, "bl": 676, "br": 677}}, "wp": {"blob": [653, 654, 655, 656, 612, 658, 659, 660, 661], "inner": {"tl": 662, "tr": 663, "bl": 664, "br": 665}}}},
   "p": {"name": "sea, and the rivers that run into it", "level": 1, "fill": [587], "coast": "plain", "against": {".,;fdqVYTnRge..": {"blob": [588, 589, 590, 591, 587, 592, 591, 587, 592], "inner": {"tl": 593, "tr": 594}}}},
-  "V": {"name": "red flowers, blossom beside blossom", "blob": [825, 826, 827, 828, 705, 829, 830, 831, 832], "thin": {"h": [833, 834, 835], "v": [836, 837, 838], "one": 839}, "joins": "VYne", "loose": [705, 706]},
-  "Y": {"name": "yellow flowers, blossom beside blossom", "blob": [840, 841, 842, 843, 707, 844, 845, 846, 847], "thin": {"h": [848, 849, 850], "v": [851, 852, 853], "one": 854}, "joins": "VYne", "loose": [707, 708]},
-  "n": {"name": "violet flowers, blossom beside blossom", "blob": [855, 856, 857, 858, 709, 859, 860, 861, 862], "thin": {"h": [863, 864, 865], "v": [866, 867, 868], "one": 869}, "joins": "VYne", "loose": [709, 710]},
-  "e": {"name": "pink flowers, blossom beside blossom", "blob": [870, 871, 872, 873, 711, 874, 875, 876, 877], "thin": {"h": [878, 879, 880], "v": [881, 882, 883], "one": 884}, "joins": "VYne", "loose": [711, 712]},
+  "V": {"name": "red flowers, blossom beside blossom", "blob": [825, 826, 827, 828, 705, 829, 830, 831, 832], "thin": {"h": [833, 834, 835], "v": [836, 837, 838], "one": 839}, "joins": "VYne", "rare": [705, 706]},
+  "Y": {"name": "yellow flowers, blossom beside blossom", "blob": [840, 841, 842, 843, 707, 844, 845, 846, 847], "thin": {"h": [848, 849, 850], "v": [851, 852, 853], "one": 854}, "joins": "VYne", "rare": [707, 708]},
+  "n": {"name": "violet flowers, blossom beside blossom", "blob": [855, 856, 857, 858, 709, 859, 860, 861, 862], "thin": {"h": [863, 864, 865], "v": [866, 867, 868], "one": 869}, "joins": "VYne", "rare": [709, 710]},
+  "e": {"name": "pink flowers, blossom beside blossom", "blob": [870, 871, 872, 873, 711, 874, 875, 876, 877], "thin": {"h": [878, 879, 880], "v": [881, 882, 883], "one": 884}, "joins": "VYne", "rare": [711, 712]},
   ":": {"name": "turf that ends on the rock", "blob": [921, 922, 923, 924, 925, 926, 927, 928, 929], "inner": {"tl": 930, "tr": 931, "bl": 932, "br": 933}, "thin": {"h": [934, 935, 936], "v": [937, 938, 939], "one": 940}, "joins": ".,;fdTnv<>S#crk"}
 },
 "things": {

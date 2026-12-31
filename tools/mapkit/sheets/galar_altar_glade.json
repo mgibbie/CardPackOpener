@@ -7,7 +7,7 @@
 "letters": {
   ".": {"name": "gold lawn", "fill": [512]},
   "#": {"name": "worn stone slabs", "blob": [513, 514, 515, 516, 517, 518, 519, 520, 521], "inner": {"tl": 522, "tr": 523, "bl": 524, "br": 525}, "thin": {"h": [526, 527, 528], "v": [529, 530, 531], "one": 532}, "joins": "dcrkS%"},
-  "p": {"name": "still water: lake, pond, stream", "blob": [533, 534, 535, 536, 537, 538, 539, 540, 541], "inner": {"tl": 542, "tr": 543, "bl": 544, "br": 545}, "thin": {"h": [546, 547, 548], "v": [549, 550, 551], "one": 552}, "level": 1, "coast": true, "joins": "C", "loose": [758, 759]},
+  "p": {"name": "still water: lake, pond, stream", "blob": [533, 534, 535, 536, 537, 538, 539, 540, 541], "inner": {"tl": 542, "tr": 543, "bl": 544, "br": 545}, "thin": {"h": [546, 547, 548], "v": [549, 550, 551], "one": 552}, "level": 1, "coast": true, "joins": "C", "rare": [758, 759]},
   "C": {"name": "rock", "solid": true, "rock": {"flat": 553, "outer": [554, 555, 556, 557, 553, 558, 559, 560, 561], "inner": [562, 563, 564, 565, 553, 566, 567, 568, 569], "joint": {"tl": 570, "tr": 571, "bl": 572, "br": 573}, "tall": {"top": 568, "middle": 574, "foot": 575}, "loose": [735, 736, 737]}},
   "m": {"name": "rock to walk on", "like": "C"},
   "v": {"name": "ledge down", "solid": true, "ledge": "down", "fill": [576], "holds": "TnCmWH=", "ends": [577, 578], "corners": [579, 580]},
@@ -18,7 +18,7 @@
   "g": {"name": "wood, the dark floor of the weald for the way out", "blob": [609, 610, 611, 612, 613, 614, 615, 616, 617], "inner": {"tl": 618, "tr": 619, "bl": 620, "br": 621}, "thin": {"h": [622, 623, 624], "v": [625, 626, 627], "one": 628}, "joins": "#T"},
   "k": {"name": "a causeway of old slabs over the water", "blob": [629, 630, 631, 632, 517, 633, 634, 635, 636], "inner": {"tl": 637, "tr": 638, "bl": 639, "br": 640}, "thin": {"h": [641, 642, 643], "v": [644, 645, 646], "one": 647}, "joins": "#.i"},
   "f": {"name": "ferns in the sun", "fill": [648]},
-  "T": {"name": "trunks in gold light", "solid": true, "level": 0, "trees": {"body": [[655, 656], [657, 658]], "foot": [659, 660], "shift": [661, 662], "crown": {".": [649, 650], "i": [651, 652], "f": [649, 650], "g": [653, 654], "shore": [649, 650]}, "other": {"body": [[760, 761], [762, 763]], "foot": [764, 765], "shift": [766, 767]}}, "mist": {"I": {"body": [[667, 668], [669, 670]], "foot": [671, 672], "shift": [673, 674], "crown": {"g": [663, 664], ".": [665, 666], "shore": [665, 666]}, "other": {"body": [[768, 769], [770, 771]], "foot": [772, 773], "shift": [774, 775]}}}},
+  "T": {"name": "trunks in gold light", "solid": true, "level": 0, "trees": {"body": [[655, 656], [657, 658]], "foot": [659, 660], "shift": [661, 662], "crown": {".": [649, 650], "i": [651, 652], "f": [649, 650], "g": [653, 654], "shore": [649, 650]}, "second": {"body": [[760, 761], [762, 763]], "foot": [764, 765], "shift": [766, 767]}}, "mist": {"I": {"body": [[667, 668], [669, 670]], "foot": [671, 672], "shift": [673, 674], "crown": {"g": [663, 664], ".": [665, 666], "shore": [665, 666]}, "second": {"body": [[768, 769], [770, 771]], "foot": [772, 773], "shift": [774, 775]}}}},
   ":": {"name": "turf that ends on the rock", "blob": [738, 739, 740, 741, 742, 743, 744, 745, 746], "inner": {"tl": 747, "tr": 748, "bl": 749, "br": 750}, "thin": {"h": [751, 752, 753], "v": [754, 755, 756], "one": 757}, "joins": ".,;fdTnv<>S#crk"}
 },
 "things": {

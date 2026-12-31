@@ -77,7 +77,7 @@ def windows(m, things, places, across=3, size=(15, 10)):
         x0, y0 = min(max(0, x - size[0] // 2), max(0, m.w - size[0])), min(max(0, y - size[1] // 2), max(0, m.h - size[1]))
         ox, oy = k % across * (w + 6), k // across * (h + 20)
         d.text((ox + 2, oy + 3), '%d,%d' % (x, y), fill='white')
-        out.paste(whole.crop((x0 * 16, y0 * 16, (x0 + size[0]) * 16, (y0 + size[1]) * 16)), (ox, oy + 18))
+        out.paste(whole.crop((x0 * 16, y0 * 16, min(whole.width, (x0 + size[0]) * 16), min(whole.height, (y0 + size[1]) * 16))), (ox, oy + 18))
     return out
 
 
@@ -127,7 +127,7 @@ def legend(sheet, colour=None, across=6):
     import heights
     import learn
     from lay import NONE, Board, lay
-    t = gamedata.tiles(sheet.primary, sheet.secondary, sheet.game)
+    t = gamedata.tiles(sheet.dress, sheet.secondary, sheet.game)
     names = sorted(c for c in sheet.letters if c != '.')
     wide, high = 9, 8
     out = Image.new('RGB', (across * (wide * 16 + 8), -(-len(names) // across) * (high * 16 + 20)), (30, 30, 30))

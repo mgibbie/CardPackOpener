@@ -112,6 +112,10 @@ MOVES = [
     (r'(?<!_lakewall)$', r'^reeds', REEDS),
 ]
 STILL = [
+    (r'.', r'^L:p sea', "the sea is the game's own, and moves by itself"),
+    (r'.', r'^L:j water', "the game's own deep water, which moves by itself, over a light that stands"),
+    (r'.', r'(root|boulder( 2)?|rocks|slab|stone|beam|viaduct) (in|over) (the )?(water|river|lake|pond)', 'wood and stone; the water beside it moves'),
+    (r'_dojoyard$', r'^river start', "the game's own water goes in under the arch"),
     (r'_lakewall$', r'^reeds', 'they stand on tiles of the open lake, which would sway with them'),
     (r'_riverbank$', r'^block 96', 'the stone foot of the railway bridge, the river beside it moves'),
     (r'_tables$', r'^window on the sea', 'the sea far off, behind the glass'),
@@ -119,9 +123,9 @@ STILL = [
     (r'_ice(cave|spring)$', r'^frozen fall', 'it is ice'),
     (r'_ballimere$', r'^L:B ', 'a white cliff, the lake at its foot moves'),
     (r'_ballimere$', r'^(broken wall|leaning slab) in water', 'stone; the lake round it moves'),
-    (r'.', r'^L:[pk] .*(planks|causeway).*', 'wood or stone over the water'),
+    (r'.', r'^L:[pkK] .*(planks|causeway).*', 'wood or stone over the water'),
     (r'_pillarhall$', r'^L:g ', 'stones on the bank'),
-    (r'_lakeland$', r'^L:b ', 'sand'),
+    (r'_lakeland$', r'^L:b ', 'the sand of the shore; the edge of the lake beside it moves'),
     (r'_altar_glade$', r'^L:i ', 'sun on the lawn, no water'),
     (r'_lakewood$', r'pool of light', 'sun on the floor of the wood, no water'),
     (r'_mission_cups$', r'^glove on a spring', 'a steel spring, no water'),

@@ -6,7 +6,7 @@
 "fits": [],
 "letters": {
   ".": {"name": "the black floor of the wood", "fill": [512]},
-  "d": {"name": "brown dirt lane", "blob": [513, 514, 515, 516, 517, 518, 519, 520, 521], "inner": {"tl": 522, "tr": 523, "bl": 524, "br": 525}, "thin": {"h": [526, 527, 528], "v": [529, 530, 531], "one": 532}, "joins": "#crkS%e", "loose": [1023]},
+  "d": {"name": "brown dirt lane", "blob": [513, 514, 515, 516, 517, 518, 519, 520, 521], "inner": {"tl": 522, "tr": 523, "bl": 524, "br": 525}, "thin": {"h": [526, 527, 528], "v": [529, 530, 531], "one": 532}, "joins": "#crkS%e", "rare": [1023]},
   "C": {"name": "rock", "solid": true, "rock": {"flat": 533, "outer": [534, 535, 536, 537, 533, 538, 539, 540, 541], "inner": [542, 543, 544, 545, 533, 546, 547, 548, 549], "joint": {"tl": 550, "tr": 551, "bl": 552, "br": 553}, "tall": {"top": 548, "middle": 554, "foot": 555}, "loose": [1020, 1021, 1022]}},
   "m": {"name": "rock to walk on", "like": "C"},
   "v": {"name": "ledge down", "solid": true, "ledge": "down", "fill": [556], "holds": "TnCmWH=", "ends": [557, 558], "corners": [559, 560]},

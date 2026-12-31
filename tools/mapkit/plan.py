@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 import gamedata
 import heights
 import learn
+import mix
 import spots
 import stamps
 from lay import NONE, Board, lay
@@ -28,7 +29,9 @@ KEYS = {'name', 'kind', 'sheet', 'colour', 'about', 'trees', 'plan', 'height', '
         'things_from', 'marks', 'areas', 'lowest', 'levels', 'lit'}
 BLOCKS = {  # what a field move clears: graphics, movement, script
     'cut': ('CUTTABLE_TREE', 'LOOK_AROUND', 'EventScript_CutTree'), 'smash': ('BREAKABLE_ROCK', 'LOOK_AROUND', 'EventScript_RockSmash'),
-    'strength': ('PUSHABLE_BOULDER', 'LOOK_AROUND', 'EventScript_StrengthBoulder')}
+    'strength': ('PUSHABLE_BOULDER', 'LOOK_AROUND', 'EventScript_StrengthBoulder'),
+    # Alola's rides that break rocks: SHARPEDO those in the water, MUDSDALE rubble
+    'sharpedo': ('BREAKABLE_ROCK', 'LOOK_AROUND', 'EventScript_RockSmash'), 'mudsdale': ('BREAKABLE_ROCK', 'LOOK_AROUND', 'EventScript_RockSmash')}
 BLOCKS_KANTO = {'cut': 'CUT_TREE', 'smash': 'ROCK_SMASH_ROCK', 'strength': 'PUSHABLE_BOULDER'}
 
 
@@ -71,6 +74,7 @@ class Plan:
         self.letters = self._letters()
         self.h, self.w = len(self.letters), len(self.letters[0])
         self.fixed, self.placed, self.warps = {}, [], []
+        self.beneath = {}                     # (x, y): the tiles of stamps that lie under another one there
         self.stamp_words = {}                 # (x, y): (solid, elevation) of a stamp's tile
         self.under = {}                       # (x, y): the plan's letter there
         self.remarks = []                     # (x, y, what): for a person to look at
@@ -204,6 +208,8 @@ class Plan:
                     if (x + a, y + b) in owner and self.fixed[x + a, y + b] != i:
                         covers.setdefault(owner[x + a, y + b], (x + a, y + b))
                     owner[x + a, y + b] = s['what']
+                    if (x + a, y + b) in self.fixed:
+                        self.beneath.setdefault((x + a, y + b), []).append(self.fixed[x + a, y + b])
                     self.fixed[x + a, y + b] = i
                     level = (one.get('elevation') or [[None] * len(row)] * (b + 1))[b][a]
                     if 'set' in one and level not in (0, 15):     # cut out of a real map: it stood on that map's ground, not on this one's
@@ -328,7 +334,12 @@ class Plan:
                     given[y][x] = int(c)
                 elif c not in '. ':
                     raise PlanError('height: digits or . , not "%s" at %d,%d' % (c, x, y))
-        return heights.fill(self.letters, given, self.sheet.rocks, self.d.get('steps', 2), walls=self.d.get('walls', self.sheet.walls or self.kind == 'cave'))
+        letters, vague = self.letters, heights.VAGUE
+        if self.sheet.bare:                                    # its stamps and trees stand on ground of a known height: the rock beside them ends as beside any other
+            flat = lambda c: c in self.sheet.letters and c not in self.sheet.rocks and c not in 'STn'
+            letters = [[self.under[x, y] if c == '?' and flat(self.under.get((x, y))) else c for x, c in enumerate(row)] for y, row in enumerate(letters)]
+            vague = 'n?S'
+        return heights.fill(letters, given, self.sheet.rocks, self.d.get('steps', 2), vague, self.d.get('walls', self.sheet.walls or self.kind == 'cave'))
 
 
 def _inside(points, w, h):
@@ -412,6 +423,10 @@ class Built:
             at = [(x, y) for x, y in board.square if s['x'] <= x < s['x'] + s['w'] and s['y'] <= y < s['y'] + s['h']]
             if at:
                 plan.remarks.append((*at[0], 'the "%s" brings another ground than the one here, on %d of its tiles' % (s['what'], len(at))))
+        self.wanted = mix.settle(plan, board, self.ids, near)         # stamps on a ground this sheet cannot show under them
+        if self.wanted:
+            plan.remarks.append((*self.wanted[0][:2], 'stamps on a ground this sheet cannot show under them yet: %d tiles, at %s; mixes.py of the drawings gathers them'
+                                 % (len(self.wanted), ' '.join('%d,%d' % t[:2] for t in self.wanted[:8]))))
         self.notes += [(x, y, 'the sheet has no tile for "%s" here' % plan.letters[y][x]) for y, r in enumerate(self.ids) for x, i in enumerate(r) if i == NONE]
         self.elevations = self._elevations()
         self.layout, self.map = self._layout(), self._map()
@@ -471,7 +486,7 @@ class Built:
         p = self.plan
         border = p.d.get('map', {}).get('border') or p.sheet.border or [[1, 1], [1, 1]]
         return {'id': p.layout_id, 'name': p.name + '_Layout', 'width': p.w, 'height': p.h, 'border_width': len(border[0]), 'border_height': len(border),
-                'primary_tileset': p.primary, 'secondary_tileset': p.secondary, 'border': border, 'game': p.game,
+                'primary_tileset': p.sheet.dress, 'secondary_tileset': p.secondary, 'border': border, 'game': p.game,
                 'map': [[gamedata.word(max(0, self.ids[y][x]), self.solid[y][x], self.elevations[y][x]) for x in range(p.w)] for y in range(p.h)]}
 
     def _at(self, x, y):

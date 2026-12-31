@@ -65,7 +65,8 @@ class Atlas:
                 p['doors'][name] = {'map': full(o.get('map')), 'to': o.get('to'), 'one_way': bool(o.get('oneWay'))}
         if self.start:
             self.start = full(self.start['map'] if isinstance(self.start, dict) else self.start)
-        self.links = [(full(k.get('a')), full(k.get('b'))) for k in (d.get('links') if isinstance(d, dict) else None) or [] if isinstance(k, dict)]
+        # ferries, flights and the like: ways that are neither join nor door
+        self.links = [(full(l['a']), full(l['b'])) for l in (d.get('links') if isinstance(d, dict) else None) or [] if l.get('a') and l.get('b')]
 
     def place_of(self, name):
         """what the atlas says of the map that a plan is called after, or {}"""
@@ -419,13 +420,12 @@ class World:
                     elif at[o['id']] != spot and p['id'] < o['id']:
                         self.look(p, 'the joins do not close: by this way %s lies %d,%d tiles from where another way puts it' % (o['name'], spot[0] - at[o['id']][0], spot[1] - at[o['id']][1]))
         if self.start_id():
-            seen, q, links = {self.start_id()}, [self.start_id()], collections.defaultdict(list)
-            for a, b in self.atlas.links:      # trains and ships join places as doors do
-                links[a].append(b)
-                links[b].append(a)
+            seen, q, over = {self.start_id()}, [self.start_id()], collections.defaultdict(list)
+            for a, b in self.atlas.links:
+                over[a].append(b), over[b].append(a)
             while q:
                 p = self.places[q.pop()]
-                for i in [j['map'] for j in p['joins']] + [d['map'] for d in p['doors'].values()] + links[p['id']]:
+                for i in [j['map'] for j in p['joins']] + [d['map'] for d in p['doors'].values()] + over[p['id']]:
                     if i in rest and i not in seen:
                         seen.add(i)
                         q.append(i)

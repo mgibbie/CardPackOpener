@@ -10,7 +10,7 @@
   ",": {"name": "tall grass", "fill": [513, 514]},
   ";": {"name": "long grass", "fill": [515, 516]},
   "f": {"name": "daisies", "fill": [517, 518, 519]},
-  "d": {"name": "brown dirt lane", "blob": [520, 521, 522, 523, 524, 525, 526, 527, 528], "inner": {"tl": 529, "tr": 530, "bl": 531, "br": 532}, "thin": {"h": [533, 534, 535], "v": [536, 537, 538], "one": 539}, "joins": "#crkS%", "loose": [803, 804]},
+  "d": {"name": "brown dirt lane", "blob": [520, 521, 522, 523, 524, 525, 526, 527, 528], "inner": {"tl": 529, "tr": 530, "bl": 531, "br": 532}, "thin": {"h": [533, 534, 535], "v": [536, 537, 538], "one": 539}, "joins": "#crkS%", "rare": [803, 804]},
   "p": {"name": "still water: lake, pond, stream", "blob": [540, 541, 542, 543, 544, 545, 546, 547, 548], "inner": {"tl": 549, "tr": 550, "bl": 551, "br": 552}, "thin": {"h": [553, 554, 555], "v": [556, 557, 558], "one": 559}, "level": 1, "coast": true, "joins": "C"},
   "T": {"name": "round trees", "solid": true, "level": 0, "trees": {"body": [[568, 569], [570, 571]], "foot": [572, 573], "shift": [574, 575], "crown": {".": [560, 561], "f": [562, 563], ",": [564, 565], ";": [566, 567], "shore": [560, 561]}}},
   "n": {"name": "slim conifers", "solid": true, "level": 0, "narrow": {"body": [580, 581], "foot": [582, 583], "crown": {".": [576, 576], "f": [577, 577], ",": [578, 578], ";": [579, 579]}}},

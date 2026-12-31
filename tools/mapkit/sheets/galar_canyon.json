@@ -9,7 +9,7 @@
   ";": {"name": "long grass", "fill": [515, 516]},
   "f": {"name": "dry tufts and pebbles", "fill": [517, 518, 519, 520]},
   "#": {"name": "worn stone slabs", "blob": [521, 522, 523, 524, 525, 526, 527, 528, 529], "inner": {"tl": 530, "tr": 531, "bl": 532, "br": 533}, "thin": {"h": [534, 535, 536], "v": [537, 538, 539], "one": 540}, "joins": "dcrkS%"},
-  "p": {"name": "still water: lake, pond, stream", "blob": [541, 542, 543, 544, 545, 546, 547, 548, 549], "inner": {"tl": 550, "tr": 551, "bl": 552, "br": 553}, "thin": {"h": [554, 555, 556], "v": [557, 558, 559], "one": 560}, "level": 1, "coast": true, "joins": "C", "loose": [848, 849]},
+  "p": {"name": "still water: lake, pond, stream", "blob": [541, 542, 543, 544, 545, 546, 547, 548, 549], "inner": {"tl": 550, "tr": 551, "bl": 552, "br": 553}, "thin": {"h": [554, 555, 556], "v": [557, 558, 559], "one": 560}, "level": 1, "coast": true, "joins": "C", "rare": [848, 849]},
   "C": {"name": "rock", "solid": true, "rock": {"flat": 561, "outer": [562, 563, 564, 565, 561, 566, 567, 568, 569], "inner": [570, 571, 572, 573, 561, 574, 575, 576, 577], "joint": {"tl": 578, "tr": 579, "bl": 580, "br": 581}, "tall": {"top": 576, "middle": 582, "foot": 583}, "loose": [825, 826, 827]}},
   "m": {"name": "rock to walk on", "like": "C"},
   "v": {"name": "ledge down", "solid": true, "ledge": "down", "fill": [584], "holds": "TnCmWH=", "ends": [585, 586], "corners": [587, 588]},

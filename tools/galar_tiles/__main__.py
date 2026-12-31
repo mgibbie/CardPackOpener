@@ -26,7 +26,7 @@ def modules():
     """(every module of this folder that draws a set, those whose name a helper of ours or of Kalos has already)"""
     out, taken = [], []
     for f in sorted(os.listdir(HERE)):
-        if f.endswith('.py') and not f.startswith('_'):
+        if f.endswith('.py') and not f.startswith('_') and f != 'moving.py':          # (that one is a table for the kit)
             if os.path.exists(os.path.join(KALOS, f)) or os.path.exists(os.path.join(ROOT, 'tools', 'mapkit', f)):
                 taken.append(f)
             with open(os.path.join(HERE, f), encoding='utf8') as h:
@@ -53,6 +53,7 @@ def main():
     for name in a.sets or SETS:
         s, notes = importlib.import_module(name).make(general)
         galar.finish(s)
+        galar.rare(s)
         print('%-10s %4d pieces, %3d metatiles, %d palettes; %s' % (name, len(s.pieces), len(s.meta), len(s.banks), ', '.join('%s %s' % kv for kv in s.used.items())))
         if a.proof:
             import galar_proof

@@ -662,10 +662,10 @@ def second_trees(s):
             continue
         cut = lambda canvas, x, row: s.cell([Layer(canvas, bank)], x, row, floor)
         mid, slid = _over(o, 0, t), _over(o, 16, t)
-        spec['other'] = {'body': [[cut(o, 0, 1), cut(o, 1, 1)], [cut(mid, 0, 2), cut(mid, 1, 2)]], 'foot': [cut(o, 0, 2), cut(o, 1, 2)],
+        spec['second'] = {'body': [[cut(o, 0, 1), cut(o, 1, 1)], [cut(mid, 0, 2), cut(mid, 1, 2)]], 'foot': [cut(o, 0, 2), cut(o, 1, 2)],
                          'shift': [cut(slid, 0, 2), cut(slid, 1, 2)]}
         if len(s.pieces) > 512 or len(s.meta) > 512:                  # no room: as if it had never been
-            del spec['other']
+            del spec['second']
             undo(s, before)
 
 
@@ -846,6 +846,11 @@ def dry(s):
     for i in shut - free:
         if 512 <= i < 512 + len(s.attr) and 0x10 <= s.attr[i - 512] & 255 <= 0x19:
             s.attr[i - 512] &= ~255
+
+
+def rare(s):
+    """what lies loose in a wide ground of its own is `rare` to the kit: one tile in eleven"""
+    s.letters = {c: {'rare' if k == 'loose' and 'blob' in r else k: v for k, v in r.items()} for c, r in s.letters.items()}
 
 
 def finish(s):

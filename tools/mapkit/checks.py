@@ -214,6 +214,7 @@ def _next_to(some, i):
 def _reach(r, g, d, plan=None):
     """from every exit (or every door, in a place without exits) to every thing, and back"""
     moves = set(d.get('moves', ['surf', 'cut', 'smash', 'strength', 'waterfall'] if not d else []))
+    moves |= {'smash'} if moves & {'sharpedo', 'mudsdale'} else set()      # rocks that a ride breaks look like the others
     swim = 'surf' in moves
     shut = {(p[0], p[1]) for k in ('person', 'trainer', 'item', 'berry', 'prop') for p in g.things[k]}
     shut |= {(p[0], p[1]) for k, need in NEEDS.items() if need not in moves for p in g.things[k]}
@@ -330,6 +331,8 @@ def _pairs(r, m, plan):
             seams += 1                         # inside a stamp, or a stamp on plain ground: counted, not listed
             continue
         block = letters and letters[y][x] == letters[b][a] != '?'
+        if block and i == j == (plan.sheet.letters[letters[y][x]].get('blob') or [None] * 9)[4]:
+            continue                           # a letter's own middle beside itself is what its sheet draws: no real map need show it
         if room:
             continue
         same += [(x, y)] if block and one is None and two is None else []       # a thing set into a wall is no fault of the wall
@@ -502,7 +505,7 @@ def _mountain(r, m, g):
     sheet = Sheet(m.game, m.secondary)
     if sheet.walls or r.numbers.get('water, share', 0) > 0.5:
         return
-    flats = {i for c in sheet.rocks if 'rock' in sheet.letters[c] for i in (sheet.letters[c]['rock']['flat'], *sheet.letters[c]['rock'].get('loose', ()))}
+    flats = {i for c in sheet.rocks if 'rock' in sheet.letters[c] for i in [sheet.letters[c]['rock']['flat'], *sheet.letters[c]['rock'].get('loose', ()), *sheet.letters[c].get('loose', ())]}
     top = np.isin(g.ids, list(flats))
     if top.sum() < ROCK_TOP:
         return

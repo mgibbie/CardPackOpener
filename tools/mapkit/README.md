@@ -290,7 +290,7 @@ A file holds one table or a list; a table may name several games. `primary` name
 the last word on a letter. Each letter has one of these:
 
 - `fill`: `[tiles]`, one everywhere (several take turns). `below`: another tile under some letters.
-- `carpet`: rows of a pattern that lies over the whole map (Kanto's lawn is 2 by 2); `loose`: tiles dropped in here and there.
+- `carpet`: rows of a pattern that lies over the whole map (Kanto's lawn is 2 by 2); `loose`: tiles dropped in here and there. On a rock with General's own flat tile they are left out of what is learned from the real maps, and put in last.
 - `blob`: nine tiles, top, middle and bottom row (`edges`: in a room, `true` or `"ns"`, the map's rim counts as an end). With `inner` (`tl` is the tile whose top left corner shows the other
   ground), `thin` (`h`, `v`: first, middle, last of a run one wide; `one`), `joins` (letters it runs into without an edge).
 - `rock`: `flat`, and nines for `outer` (over ground) and `inner` (over lower rock), `joint` corners, `against` (other nines
