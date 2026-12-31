@@ -109,6 +109,13 @@ turns come from the set's meta), polishes it, and writes `<id>-polished` ("— i
 296 creatures: height / battle 0.365 (PMD 0.364), 11 colours (was 9; PMD 12). Still off: a little brighter than PMD
 (value / battle 0.83 vs 0.72), stiff walks, few inner lines.
 
+## Green creatures (2026-12-31)
+Drawings are made on a #00FF00 background, and a green body's own colours sit only 70-110 from it. The old fixed cut of 100
+erased them (Nupin, Chicoatl, Squawkabilly ...); the raw drawings were whole. `keyCut` (pack.mjs) now finds the gap between the
+two. So a sheet with holes: look at the raw drawing before paying for a new one. What the packer can't tell by itself (a row
+turned the wrong way, a glow that fades into the background, limbs thinner than half a pixel) goes in `FIXES` in repack.mjs,
+one line a creature. Holes made the facing check guess wrong too: after a repack, look at which way every row faces.
+
 ## How to work
 1. Measure before changing anything: `compare` for a set, `check` for one creature.
 2. Code fixes first (polish.mjs), each one that can't spoil a sprite: run it on a REAL sheet, it must change ~nothing
