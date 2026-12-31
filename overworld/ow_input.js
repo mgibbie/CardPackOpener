@@ -222,7 +222,7 @@ function waterObject(npc, t) {
 	if (cutscene.blocking) return false;
 	S.lastTalkedNpc = npc;
 	S.lastScriptLabel = t.label;
-	return cutscene.runFrom(S.mapScripts, [{ label: t.label, i: t.from }], cutsceneCtx(npc, t.label));
+	return cutscene.runFrom(S.mapScripts, [{ label: t.label, i: t.from }], cutsceneCtx(npc, t.label), undefined, false);
 }
 export function useWateringItem(id) {
 	if (!WATER_TARGETS.some(t => t.item === id)) return false;
@@ -284,7 +284,11 @@ export function savePos() {
 	// Ship). That source lived only in memory, so reloading inside one of them
 	// left backWarp() with nothing to go back TO and the exit silently did
 	// nothing — you were sealed in. See backWarp's fallback for the second net.
-	safeSave(POS_KEY, {
+	safeSave(POS_KEY, placeNow());
+}
+/** Where you stand, as it is saved. (The note above goes for `back`.) */
+export function placeNow() {
+	return {
 		map: world.current.name, x: player.tx, y: player.ty,
 		back: world.lastWarpSource || null,
 		// where a MAP_DYNAMIC exit leads (Terra Cave's way out): a reload inside
@@ -294,7 +298,7 @@ export function savePos() {
 		// the height you stand at: over a bridge or under it. A place saved without one is older than HOENN's cliffs (engine.js asBefore)
 		h: world.asBefore() ? undefined : player.elev,
 		tiles: S.tilesAt || null,   // ...and who the rotating tiles have moved (ow_tiles.js)
-	});
+	};
 }
 // the `msg` right after a script's first trainerbattle: what an already-beaten
 // trainer says (the decomp's trainerbattle skips the battle once beaten)
