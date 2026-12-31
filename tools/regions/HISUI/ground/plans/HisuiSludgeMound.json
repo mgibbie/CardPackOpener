@@ -101,10 +101,10 @@
   {"what": "way, width", "why": "a bog one wades through"}
  ],
  "plan": [
-  "DDDDDDDDDDDDDDDD............,,,...DDDDDDDDDDDDDDDDDD",
-  "DDDDDDDDDDDDDDDD...........,,,,,,.DDDDDDDDDDDDDDDDDD",
-  "DD,,,,,,....DD..........HH,,,,,,,...DD.DD...........",
-  "DD,,,,HH....DD......ff..HH.,,,,.,...DD.DD...........",
+  "DDDDDDDDDDDDDDDD......,,,,,.......DDDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDD.......,,,,.......DDDDDDDDDDDDDDDDDD",
+  "DD,,,,,,....DD.......,,,,,,.........DD.DD...........",
+  "DD,,,,HH....DD......ff..............DD.DD...........",
   "DD,,,,HH,DD...............................DD........",
   "DD,,,,,,,DD...............................DD...HH...",
   ".DD,,DD,,,.......,,,,,,........................HH...",
@@ -127,8 +127,8 @@
   ".DD.ff.............DD..bbbb..DD................HH...",
   "DD...DD.........SS.....bbbb......SS......DD....HH.DD",
   "DD.DDDD.........SS......bbbb.....SS......DD,,,,...DD",
-  "DD.DD...bbbbiiiibbbbb...bbbbb..DD,,.DD..DD,,DD,,DDDD",
-  "DD.bbbbbbbbbiiiibbbbbbb.bbbbb.,DD,,,DD..DD,,DD,,DDDD",
+  "DD.DD...bbbbiiiibbbbb...bbbbb...,,,.DD..DD,,DD,,DDDD",
+  "DD.bbbbbbbbbiiiibbbbbbb.bbbbb.,,,,,,DD..DD,,DD,,DDDD",
   "DD.bbbbbbbbbiiiibbbbbbbbDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
   "DD..bbbbbbbbiiiibbbbbbb.DDDDDDDDDDDDDDDDDDDDDDDDDDDD"
  ]
