@@ -36,6 +36,8 @@ MOVES = [
     (r'_falls$', r'^water lil', {**SLOW, 'name': 'pool', 'do': 'swell', 'ink': '#40b4b4 #6cd4c8'}),
     (r'_(falls|cape)$', r'^reeds', REEDS),
     (r'_(heahea_east|resort)$', r'^L:W ', pool('#64d4d8', '#b4f4ec')),
+    (r'_hauoli$', r'^swimming pool', pool('#459fe0', '#6cc0ee', part=[[6, 13, 42, 42]])),
+    (r'_peak$', r'^L:w ', {**SLOW, 'name': 'sea_below', 'do': 'swell', 'ink': '#459fe0 #6cc0ee #c9f8ee', 'ax': 1}),
     (r'_garden$', r'^L:W ', {**SLOW, 'name': 'pool', 'do': 'glint', 'ink': '#5cb4d0', 'lap': '#9cdce4'}),
     (r'_altar$', r'^L:q ', pool('#50bce4', '#a8ecf8')),
     (r'_altar$', r'^L:L ', pool('#40609c', name='lake', share=True)),
@@ -43,7 +45,7 @@ MOVES = [
     (r'_cape$', r'^L:P ', pool('#587c48', ink='green blue')),
     (r'_rain$', r'^L:i ', pool('#5c8ca4', '#90b4c4', name='stream', share=True)),
     (r'_marina', r'^L:w ', {**SLOW, 'name': 'quay_foam', 'do': 'swell', 'ink': '#c9f8ee #a6ece2 #ffffff', 'ax': 1.6}),
-    (r'_shore', r'^L:v ', {**SLOW, 'name': 'breaker', 'do': 'swell', 'ink': 'blue white', 'ax': .6, 'ay': 1.5}),
+    (r'_(shore|strand)', r'^L:v ', {**SLOW, 'name': 'breaker', 'do': 'swell', 'ink': 'blue white', 'ax': .6, 'ay': 1.5}),
     (r'_(ranch|canyon_poni)$', r'^water trough', {**SLOW, 'name': 'trough', 'do': 'drift', 'way': 'right', 'ink': '#bce8f0', 'over': 'blue', 'part': [[4, 6, 27, 9]]}),
     (r'_royal$', r'^flower bed', {**SLOW, 'name': 'fountain', 'do': 'swell', 'ink': 'blue white', 'body': '#60c0e4', 'ax': 1, 'wink': True, 'part': [[30, 34, 66, 54]], 'also': [
         {'do': 'pulse', 'ink': '#b4ecf8', 'ramp': '#60c0e4 #b4ecf8 #f8f4ec', 'by': 'y', 'long': 12, 'a': 1.6, 'part': [[38, 13, 46, 39], [46, 10, 50, 24], [50, 13, 58, 39]]}]}),
@@ -127,8 +129,8 @@ MOVES = [
     (r'_rocketcastle$', r'^L:2 ', {**ARROW, 'by': '-x'}),
     (r'_rocketcastle$', r'^L:3 ', {**ARROW, 'by': '-y'}),
     (r'_rocketcastle$', r'^L:4 ', {**ARROW, 'by': 'y'}),
-    (r'_rocketcastle$', r'^L:= ', {**LINE, 'name': 'wall_light', 'ink': 'blue !dark', 'ramp': '#2c68d0 #5cb8f8 #b8ecff #ffffff', 'by': 'x'}),
-    (r'_rocketcastle$', r'^torch', {**FIRE, 'part': [[3, 0, 14, 11]]}),
+    (r'_rocket(castle|halls)$', r'^L:= ', {**LINE, 'name': 'wall_light', 'ink': 'blue !dark', 'ramp': '#2c68d0 #5cb8f8 #b8ecff #ffffff', 'by': 'x'}),
+    (r'_rocket(castle|halls)$', r'^torch', {**FIRE, 'part': [[3, 0, 14, 11]]}),
     (r'_rocketcastle$', r'^tank of red light', {**LINE, 'name': 'tube', 'ink': '#f85058 #b42840', 'ramp': '#b42840 #f85058 #fce488', 'by': '-y', 'long': 40, 'part': [[12, 12, 24, 54]], 'n': 10}),
     (r'_rocketrooms$', r'^lamp of red wax', {**SLOW, 'name': 'wax', 'do': 'sway', 'ink': 'fire', 'part': [[3, 6, 14, 36]], 'a': 1, 'lift': 1, 'long': 16, 'hold': 'none'}),
     (r'_recycling$', r'^L:1 ', {**BELT, 'way': 'right'}),
@@ -147,6 +149,7 @@ MOVES = [
     (r'_aether_court$', r'^L:r ', {**LINE, 'ink': '#50bce4', 'ramp': '#50bce4 #a8ecf8'}),
     (r'_castle_court$', r'^L:r ', {**LINE, 'ink': '#e03444', 'ramp': '#e03444 #ff8c70'}),
     (r'_aether_court$', r'^L:V ', {**LINE, 'name': 'sea_below', 'ink': '#2c80c0 #50bce4', 'ramp': '#2c80c0 #50bce4 #a8ecf8', 'by': 'x', 'ms': 268}),
+    (r'_castle_court$', r'^L:V ', {**LINE, 'name': 'sea_below', 'ink': '#8c1c34 #e03444', 'ramp': '#8c1c34 #e03444 #ff8c70', 'by': 'x', 'ms': 268}),
     (r'_(aether|castle)_court$', r'^pool of light', {**SLOW, 'name': 'light', 'do': 'rings', 'ink': 'any !dark', 'part': [[37, 30, 107, 76]], 'a': 1.2, 'long': 48, 'flat': 1.4, 'middle': (71.5, 54), 'also': [
         {'do': 'twinkle', 'ink': 'pale white', 'most': 13, 'part': [[16, 28, 37, 60], [48, 30, 56, 37], [87, 30, 95, 37], [107, 28, 128, 60], [36, 65, 46, 86], [98, 65, 108, 86], [56, 74, 88, 86]]}]}),
     (r'_(aether|castle)_court$', r'^light in the floor', {**LAMP, 'ink': 'any !dark', 'part': [[3, 3, 13, 13]]}),
@@ -210,6 +213,8 @@ MOVES = [
 # their first sets draw Emerald's foam with palette 7, where entries 3 and 4 are brown
 FOAM = {'General_SandWaterEdge': {3: 2, 4: 9}}
 STILL = [
+    (r'.', r'^L:o rock in the open sea', 'the rock; the sea it stands in is Emerald\'s own and moves by itself'),
+    (r'_rocketrooms$', r'^mark in the floor, flame', 'a sign painted on the floor'),
     (r'_altar$', r'^lake temple', 'a building, the lake is only in its name'),
     (r'alola_ruin$', r'^L:[E,] ', 'wall and floor, the lake is only in their names'),
     (r'_po$', r'^L:Q ', 'a pool without water'),
