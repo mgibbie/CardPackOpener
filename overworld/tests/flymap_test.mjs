@@ -138,8 +138,8 @@ try {
 		A(s.page === 'sinnoh' && s.idx === 13, 'opened there, the map is on Sinnoh with Sunyshore selected: where you are', [s.page, s.idx]);
 		// the pages turn, each with its own list
 		const pages = [];
-		for (let i = 0; i < 9; i++) { await page.keyboard.press('ArrowRight'); await sleep(250); const q = await state(page); pages.push(`${q.page}:${q.n}:${q.dots}`); }
-		A(JSON.stringify(pages.map(p => p.split(':')[0])) === JSON.stringify(['unova', 'kalos', 'alola', 'kanto', 'sevii', 'johto', 'johkanto', 'hoenn', 'sinnoh']) && pages.every(p => { const [, n, d] = p.split(':'); return n === d; }), '◄► turns the pages in order, each drawing a dot for every one of its places', pages);
+		for (let i = 0; i < 10; i++) { await page.keyboard.press('ArrowRight'); await sleep(250); const q = await state(page); pages.push(`${q.page}:${q.n}:${q.dots}`); }
+		A(JSON.stringify(pages.map(p => p.split(':')[0])) === JSON.stringify(['unova', 'kalos', 'alola', 'galar', 'kanto', 'sevii', 'johto', 'johkanto', 'hoenn', 'sinnoh']) && pages.every(p => { const [, n, d] = p.split(':'); return n === d; }), '◄► turns the pages in order, each drawing a dot for every one of its places', pages);
 		if (SHOTS) { await page.keyboard.press('ArrowRight'); await sleep(500); await page.screenshot({ path: path.join(SHOTS, 'flymap-unova.png') }); for (const _ of [1, 2, 3]) { await page.keyboard.press('ArrowRight'); await sleep(400); } await page.screenshot({ path: path.join(SHOTS, 'flymap-sevii.png') }); }
 		A(page.errors.length === 0, 'no page error', page.errors.slice(0, 3));
 		await page.close();
