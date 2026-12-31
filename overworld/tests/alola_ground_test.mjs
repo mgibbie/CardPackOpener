@@ -84,6 +84,9 @@ for (const m of maps) {
 }
 none(lost, `every door leads to a door that leads back to it (${doors})`);
 none(twice, 'no tile is two doors');
+// A door tile may be shut only if it is a door you walk into (behaviour 96 or 105). Route 5 North's gate stood on mountain edge, shut.
+const walled = maps.flatMap(m => Object.entries(m.L.doors).flatMap(([door, d]) => d.at.filter(([x, y]) => { const i = y * m.w + x; return m.L.sol[i] && ![96, 105].includes(m.L.beh[i]); }).map(at => `${m.name} ${door} ${at}`)));
+none(walled, 'no way out of a map is laid on a wall');
 
 // ---------- where FLY sets you down ----------
 // before the CENTER's door, straight under it: beside it you walk into its wall
