@@ -1,2 +1,24 @@
+# Black ground, violet sky. From above it would look like somebody with a pylon in each hand. Nobody has ever been above.
 place Ultra Plant   kind route, ground LAYOUT_ALOLA_ULTRA_PLANT
 
+	scene Back out of the thunder   every time, step on @hole-back
+		ask "The hole crackles. Your hair stands up towards it. Back to the ALTAR?"
+			yes: black ; shake ; warp to Altar of The Sunne@12,12
+			no: you walk down 1
+	read @14,14 "A cable, as thick as a leg. It is warm. If you lay your ear on it you hear the sea. Or a great many bees."
+	read @31,14 "The growths far off look like trees. One of them has just changed hands."
+	read @9,30 "Cables come up out of the ground here and go down into it again there. They do not lead anywhere. They seem to enjoy it."
+	read @22,28 "The black ground is smooth as glass. Every flash is in it twice."
+	standing XURKITREE @xurkitree, faces down
+		"It is standing among the flashes with its arms raised, like someone who is finally getting a proper shower. One strikes it right on the head. It LIKES that." ; shake
+		cry XURKITREE
+		fight, boss
+			gone: "It plugs itself into the ground, and all at once the whole country is a little brighter."
+			caught: "The ball has begun to glow. One could read by it."
+			ran: "It has put both hands into the ground. It is having its breakfast."
+	hidden Thunder Stone @8,31
+	hidden Thunder Stone#at-41-29 @41,29
+	hidden Thunder Stone#at-23-20 @23,20
+	hidden Thunder Stone#at-18-9 @18,9
+	hidden Thunder Stone#at-23-5 @23,5
+	hidden Thunder Stone#at-27-9 @27,9

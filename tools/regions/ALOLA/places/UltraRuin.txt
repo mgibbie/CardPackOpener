@@ -1,2 +1,25 @@
+# You know this street. Here is the big store, there is the MALASADA shop. Only nobody is here any more.
 place Ultra Ruin   kind route, ground LAYOUT_ALOLA_ULTRA_RUIN
 
+	scene Back out of the rust   every time, step on @hole-back
+		ask "The hole hangs over the crossing where at home the bus stops. Back to the ALTAR?"
+			yes: black ; shake ; warp to Altar of The Sunne@12,12
+			no: you walk down 1
+	person SEALED SUIT scientist#suit @10,18, faces left
+		before guest told: "Stop. Are you... breathing? Just like that? Without a hose? Then there still IS a place." "This was HAU'OLI CITY. I am here to read the instruments. Once a year. The others left long ago, on ships. It ate the harbour first, then the sea." "We call it MR GLUTTON. That sounds nicer. My grandmother said: it isn't evil. It is HUNGRY. Nobody ever asked it what it would LIKE." ; set guest told
+		before crumb given: "You have got a bag. Is there... it's silly. Is there a MALASADA in it? There is a shop here. The sign is still hanging. I have always wanted to know what it was."
+		then: "Warm, round, sugar on the outside. I've written it down word for word. I'm going to read it to the others on the ship."
+	read @25,14
+		if guest told and not crumb given: "The MALASADA shop. The glass is out, the oven is cold. You tell the person in the suit through the window what they taste like. It takes a while. You leave nothing out." ; set crumb given
+		then: "The MALASADA shop. On the blackboard one can still read: TODAY: SWEET. TOMORROW: SWEET."
+	read @18,14 "The big store. The moving stairs stand still. In the window a dummy is wearing sunglasses. It is still smiling."
+	read @20,22 "A street lamp, snapped off. Somebody has put a little boat made of paper on it, a long time ago."
+	read @30,27 "A piece of a tower. On it is a clock. It stopped at a quarter past MALASADA, as HAU would say."
+	standing GUZZLORD @guzzlord, faces down
+		"At the end of the street sits something as big as a house and eats the house next door. It chews carefully. It looks up. It looks quite guilty." ; shake
+		cry GUZZLORD
+		fight, boss
+			gone: "It takes the rest of the house along for the journey."
+			caught: "The ball weighs nothing at all. From inside comes a small, contented hiccup."
+			ran: "It has gone on with its meal. It has left you the letter box."
+	item Nugget @39,28

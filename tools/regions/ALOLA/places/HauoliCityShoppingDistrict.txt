@@ -206,7 +206,7 @@ place Hau'oli City Shopping District   kind city, ground LAYOUT_ALOLA_HAUOLI_CIT
 			daily: "Good day, and here is your number! Is it the lucky number? Let me see... it is NEARLY the lucky number." ; give one of Moomoo Milk, Fresh Water, Lemonade, PP Up
 			then: "One number a day. Tomorrow there is a new one. It is never seven."
 		person lab-m#kinds @6,5, faces down
-			if 10 caught and not ten kinds shown: "Ten kinds! I count along, you see. Somebody has to." "The office pays in balls." ; set ten kinds shown ; give Ultra Ball 10
+			if caught 10 and not ten kinds shown: "Ten kinds! I count along, you see. Somebody has to." "The office pays in balls." ; set ten kinds shown ; give Ultra Ball 10
 			before ten kinds shown: "I count how many kinds visitors catch." "At ten I am allowed to open the cupboard."
 			then: "The cupboard is empty now. I look into it all the same."
 		read @3,2 "Leaflets. SUN. SAND. MORE SUN." "One is about rain. It is very thin."

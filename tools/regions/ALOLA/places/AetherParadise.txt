@@ -329,12 +329,12 @@ place Aether Paradise   kind building
 			black
 			warp to Rocket's Castle Court@south-gate
 
-		scene The house is back   once, on enter, if giovanni lost and coat taken off and lusamine lost and paradise visited
+		scene The house is back   once, on enter, if giovanni lost and coat taken off and lusamine lost and paradise visited and goods lift and north door and squad home
 			black
-			LILLIE appears at @23,8
-			LUSAMINE appears at @24,8
-			COLRESS appears at @19,8
-			FABA appears at @26,9
+			LILLIE appears at @24,7
+			LUSAMINE appears at @25,7
+			COLRESS appears at @19,7
+			FABA appears at @27,7
 			light
 			"You are standing in the hall. Through the glass you see the garden, the house, and a towel with a PIKIPEK on it."
 			COLRESS "Everything is back where it belongs. One tower is missing. I shall find it. It cannot be large."

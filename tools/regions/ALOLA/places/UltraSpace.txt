@@ -1,5 +1,67 @@
+# Four small places that belong to no one. Behind each coloured hole there is one of them.
 place Ultra Space   kind building, section The four Wilds
+
 	floor Water Wilds   ground LAYOUT_ALOLA_ULTRA_SPACE_WATER_WILDS, music emerald_MUS_CAVE_OF_ORIGIN
+
 	floor Cliff Wilds   ground LAYOUT_ALOLA_ULTRA_SPACE_CLIFF_WILDS, music emerald_MUS_CAVE_OF_ORIGIN
+
 	floor Forest Wilds   ground LAYOUT_ALOLA_ULTRA_SPACE_FOREST_WILDS, music emerald_MUS_CAVE_OF_ORIGIN
+
 	floor Cave Wilds   ground LAYOUT_ALOLA_ULTRA_SPACE_CAVE_WILDS, music emerald_MUS_CAVE_OF_ORIGIN
+
+	on Water Wilds:
+		scene Back through the blue hole   every time, step on @hole-back
+			ask "The hole shimmers blue, like the underside of a wave. Back to the ALTAR?"
+				yes: black ; shake ; warp to Altar of The Sunne@12,12
+				no: you walk down 1
+		scene The CAIMANOE of the Wilds   every time, step on @10,10
+			"Something lies on the bank with its snout in the water, long and green, and lets the current comb it."
+			battle wild CAIMANOE
+				gone: "It is quiet again."
+				ran: "It looks after you for a while."
+			you walk down 1
+		read @13,7 "A waterfall. Above it there is nothing. The water simply begins."
+		wild grass: CAIMANOE 20, QUAGSIRE 25, LOMBRE 20, STUNFISK 15, BARBARACLE 10, FLOATZEL 10
+
+	on Cliff Wilds:
+		scene Back through the red hole   every time, step on @hole-back
+			ask "The hole flaps red in the wind like a flag. Back to the ALTAR?"
+				yes: black ; shake ; warp to Altar of The Sunne@12,12
+				no: you walk down 1
+		scene The TERRITORE of the Wilds   every time, step on @16,6
+			"Before the only tree somebody stands and looks out over the edge. He has got the whole wind to himself."
+			battle wild TERRITORE
+				gone: "It is quiet again."
+				ran: "It looks after you for a while."
+			you walk down 1
+		read @10,5 "The tree has grown sideways. The wind asked it to, for as long as it took."
+		read @5,5 "Beyond the edge there is only the black, and a planet with a ring. The planet looks as if it had been put there for decoration."
+		wild floor: TERRITORE 20, SWELLOW 25, ALTARIA 15, SIGILYPH 15, SWANNA 15, YANMEGA 10
+
+	on Forest Wilds:
+		scene Back through the green hole   every time, step on @hole-back
+			ask "The hole is green, and flowers grow round it as round a pond. Back to the ALTAR?"
+				yes: black ; shake ; warp to Altar of The Sunne@12,12
+				no: you walk down 1
+		scene The MUMBAO of the Wilds   every time, step on @12,9
+			"Under the great lily sits something small and round with a leaf on its head. It is not hiding. It is sitting in the SHADE."
+			battle wild MUMBAO
+				gone: "It is quiet again."
+				ran: "It looks after you for a while."
+			you walk down 1
+		read @8,5 "The flowers have three colours. Between them there are paths, as wide as one foot."
+		wild grass: MUMBAO 20, NUZLEAF 25, GRUMPIG 15, AUDINO 15, HELIOLISK 15, DRAPION 10
+
+	on Cave Wilds:
+		scene Back through the yellow hole   every time, step on @hole-back
+			ask "The hole is yellow, like a lamp behind a curtain. Back to the ALTAR?"
+				yes: black ; shake ; warp to Altar of The Sunne@12,12
+				no: you walk down 1
+		scene The ASTRONITE of the Wilds   every time, step on @16,5
+			"In the pale light something is asleep, dark and full of little points. It looks like a piece of night that has lain down."
+			battle wild ASTRONITE
+				gone: "It is quiet again."
+				ran: "It looks after you for a while."
+			you walk down 1
+		read @11,9 "A black crack in the floor. You drop a pebble in. You do not hear it land. Later, somewhere, someone says: ow."
+		wild grass: ASTRONITE 20, MAGCARGO 20, MEDICHAM 20, CRUSTLE 15, HIPPOWDON 15, ABOMASNOW 10

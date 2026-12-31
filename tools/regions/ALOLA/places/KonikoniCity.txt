@@ -170,7 +170,7 @@ place Konikoni City   kind city, ground LAYOUT_ALOLA_KONIKONI_CITY
 		person MALLOW mallow#restaurant @mallow, faces down, here if mallow trial and not ilima petal
 			before alola champion: "There you are! Sit! Eat! Dad cooks, so nothing can happen to you!"
 			then: "The CHAMPION eats at OURS! I am hanging up a plate with your name on it!"
-		person OLIVIA olivia#table @13,7, faces up, here if badge AKALA STAMP
+		person OLIVIA olivia#table @13,7, faces up, here if AKALA STAMP
 			daily: "Sit down, darling. I have ordered for two. I always order for two." ; heal "She tells of a rock that she loves. It is a sad story, with a good end. The food is very good." ; give Heart Scale
 			then: "Tomorrow again? I do not mind asking twice."
 		person LANA lana#restaurant @lana, faces up, here if alola champion and not mina petal

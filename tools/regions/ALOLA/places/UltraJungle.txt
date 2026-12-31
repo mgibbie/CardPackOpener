@@ -1,2 +1,19 @@
+# A red sky, trees as thick as houses, and at the top somebody who is very proud of his arms.
 place Ultra Jungle   kind route, ground LAYOUT_ALOLA_ULTRA_JUNGLE
 
+	scene Back out of the rain   every time, step on @hole-back
+		ask "The hole hums between two roots. Behind it one can hear the wind over the canyon. Back to the ALTAR?"
+			yes: black ; shake ; warp to Altar of The Sunne@12,12
+			no: you walk down 1
+	read @36,30 "The root is as thick as a bus. Something has bent it, for practice."
+	read @23,25 "The water tastes of iron. On the bank are two prints, as if somebody had been doing press-ups."
+	read @10,8 "On the trunk are dents. In rows. Twelve, twelve, twelve, and then a pause."
+	read @17,14 "Vines, as thick as an arm, tie one tree to the next. Somebody must have done the knots. They are BOWS."
+	standing BUZZWOLE @buzzwole, faces down
+		"The mountain rumbles. Something drops out of the tallest crown, lands on both fists and holds a pose. It is waiting for you to have LOOKED." ; shake
+		cry BUZZWOLE
+		fight, boss
+			gone: "It nods to you, as one athlete to another, and leaps back into the crown."
+			caught: "The ball bulges a bit. Then it settles down. It is probably looking for a mirror."
+			ran: "It has turned round, so that you can see its back as well."
+	item PP Up @2,18

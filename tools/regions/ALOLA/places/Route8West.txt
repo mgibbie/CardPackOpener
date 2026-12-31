@@ -74,7 +74,7 @@ place Route 8 West   kind route, ground LAYOUT_ALOLA_ROUTE8_WEST, section Route 
 	room Motel Room 1   ground LAYOUT_ALOLA_ROUTE8_WEST_MOTEL_ROOM1
 		person GLADION gladion @gladion, faces left, here if kiawe trial and not faba asked
 			before gladion room seen: "...The door was open. That is not an invitation." "Eight hundred a night. I pay for it with fights. NULL sleeps on the bed. I take the chair." "He used to wake up at every footstep. Here he sleeps through. So we stay a while." ; set gladion room seen
-			before badge AKALA STAMP: "You want advice? TEAM SKULL is not your problem. They are loud. Watch out for those who are quiet and wear white."
+			before AKALA STAMP: "You want advice? TEAM SKULL is not your problem. They are loud. Watch out for those who are quiet and wear white."
 			then: "I leave tomorrow. If FABA sends you a boat..." "Nothing. Look at everything. And then ask yourself what they did not show you."
 		person TYPE NULL TYPE_NULL#motel @2,4, faces down, here if kiawe trial and not faba asked
 			cry TYPE_NULL ; "Under the helmet one eye opens. It looks at you, and closes again."

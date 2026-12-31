@@ -1,2 +1,25 @@
+# White sky, pale sand, and towers with windows. Whoever lives in them is quicker than one looks.
 place Ultra Desert   kind route, ground LAYOUT_ALOLA_ULTRA_DESERT
 
+	scene Back out of the dust   every time, step on @hole-back
+		ask "The hole flickers over the sand like hot air. It smells of rain from PONI. Back to the ALTAR?"
+			yes: black ; shake ; warp to Altar of The Sunne@12,12
+			no: you walk down 1
+	read @7,10 "Doors, windows, a ledge for flowers. There are no flowers. It is all swept, though. It is swept very, very clean."
+	read @23,18 "A track runs through the sand, straight as a ruler. Between one footprint and the next there are eleven steps."
+	read @32,13 "Behind the window something white went past. Behind the next one as well. Behind the one after that, before you had turned your head."
+	read @16,15 "Rubble in the gap between two towers. Someone ran through here who did not see any reason to stop."
+	standing PHEROMOSA @pheromosa, faces down
+		"It stands before the last tower, white and very slender. It looks at the ground under your shoes, and then at your shoes. It takes one step back."
+		cry PHEROMOSA
+		fight, boss
+			gone: "For a moment there is a white line in the air. Then the sand comes down again."
+			caught: "It did not touch the wall of the ball once. It is standing exactly in the middle."
+			ran: "It is standing somewhere else. It was already standing there."
+	item Nugget @21,6
+	item Star Piece @11,8
+	rock @16,16
+	rock @16,17
+	rock @16,18
+	boulder @24,13
+	boulder @13,13

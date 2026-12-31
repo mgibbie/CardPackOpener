@@ -507,4 +507,4 @@ place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
 			set giovanni lost
 			black
 			wait 1
-			warp to Aether Paradise 1F@21,9
+			warp to Aether Paradise 1F@22,7

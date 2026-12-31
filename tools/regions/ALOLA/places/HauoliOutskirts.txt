@@ -103,7 +103,7 @@ place Hau'oli Outskirts   kind town, ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS
 		door @loft-door -> room Kukui's Lab Loft
 		door @basement-door -> room Kukui's Lab Basement
 		person KUKUI kukui#lab @kukui, faces down, from alola champion
-			if 50 caught and not lucky egg given: "Fifty kinds from ALOLA in your POKéDEX! My beach house is not big enough for my pride, yeah!" "This has sat in my desk for the right day." ; set lucky egg given ; give Lucky Egg
+			if caught 50 and not lucky egg given: "Fifty kinds from ALOLA in your POKéDEX! My beach house is not big enough for my pride, yeah!" "This has sat in my desk for the right day." ; set lucky egg given ; give Lucky Egg
 			once: "My first CHAMPION! In my own kitchen! Here, a move I took on the chin only this morning." ; give TM Substitute
 			then: "What do I do with my evenings, now that the LEAGUE stands?" "BURNET has a list. It is a long list."
 		person lab-m#tables @4,4, faces right
