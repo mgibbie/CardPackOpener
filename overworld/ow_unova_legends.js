@@ -137,10 +137,10 @@ const HINTS = {
 	kyurem: () => flag(LEAGUE) ? 'It is cold in LACUNOSA. The wind comes from GIANT CHASM.' : '',
 	genesect: () => flag('EVENT_UNOVA_OPENED_TWIST_MOUNTAIN') ? 'N opened TWIST MOUNTAIN. Something waits inside.' : '',
 };
-/** the log's line for one of them: '' when it is spent or its way is not open yet */
+/** the log's line for one of them: '' when you have it (by a trade too: the log counts by the POKeDEX), when it is spent, or when its way is not open yet */
 export const legendHint = species => {
 	const e = unovaLegend(species);
-	return e && !spent(e) ? HINTS[e.species]() : '';
+	return e && !Dex.isCaught(e.species) && !spent(e) ? HINTS[e.species]() : '';
 };
 /** every line that is open, in the order of the road, each said once (two brothers under one storm, two stones) */
 export const openHints = () => [...new Set(Object.keys(HINTS).map(legendHint).filter(Boolean))];

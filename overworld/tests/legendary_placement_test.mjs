@@ -1,6 +1,6 @@
-// legendary_placement_test.mjs — the 62 legendaries that belong to no region here come through HOOPA's rings, one at the
-// bottom of each of 62 dungeons, once SINNOH's League is won (owner, 2026-12-28), and every one of those tiles is reachable.
-// (They were 75: UNOVA's thirteen live in UNOVA since it can be played; unova_legends_test.mjs.)
+// legendary_placement_test.mjs — the 57 legendaries that belong to no region here come through HOOPA's rings, one at the
+// bottom of each of 57 dungeons, once SINNOH's League is won (owner, 2026-12-28), and every one of those tiles is reachable.
+// (They were 75: UNOVA's thirteen live in UNOVA since it can be played, unova_legends_test.mjs, and KALOS's five in KALOS, kalos_legends_test.mjs.)
 //
 // This is the assertion that matters. A legendary is anchored to a TILE and fires
 // when you step onto it, so a coordinate picked off a layout by eye is a legendary
@@ -40,7 +40,7 @@ const mainSrc = overworldSource();
 const ids = Object.keys(POSTGAME_LEGENDS);
 
 // ---------- the table itself ----------
-A(ids.length === 62, `${ids.length} legendaries are placed`, String(ids.length));
+A(ids.length === 57, `${ids.length} legendaries are placed`, String(ids.length));
 A(ids.every(m => /^MAP_[A-Z0-9_]+$/.test(m)), 'every key is a map id');
 const species = ids.map(m => POSTGAME_LEGENDS[m].species);
 A(new Set(species).size === species.length, 'no species is placed twice');
@@ -62,7 +62,7 @@ A(clash.length === 0, 'no dungeon is double-booked with the hand-placed legendar
 A(ids.every(m => typeof POSTGAME_LEGENDS[m].requires === 'function'), 'every one is gated behind a requirement');
 const bst = s => Object.values(bat[s].baseStats || {}).reduce((a, b) => a + b, 0);
 const chained = ids.filter(m => /legendsCaught/.test(String(POSTGAME_LEGENDS[m].requires)));
-A(chained.length === ids.filter(m => bat[POSTGAME_LEGENDS[m].species] && Object.values(bat[POSTGAME_LEGENDS[m].species].baseStats || {}).reduce((a, b) => a + b, 0) >= 680).length && chained.length >= 3, `${chained.length} of the strongest also need other legendaries caught first`, String(chained.length));
+A(chained.length === ids.filter(m => bat[POSTGAME_LEGENDS[m].species] && Object.values(bat[POSTGAME_LEGENDS[m].species].baseStats || {}).reduce((a, b) => a + b, 0) >= 680).length && chained.length >= 1, `the strongest (${chained.length}) also need other legendaries caught first`, String(chained.length));
 A(chained.every(m => bst(POSTGAME_LEGENDS[m].species) >= 680), 'and those are exactly the BST 680+ ones');
 A(legendsCaught() === 0, 'a fresh save has caught none of them');
 // with no badges at all, nothing may be available
@@ -147,7 +147,7 @@ try {
 		}, spots.slice(i, i + CHUNK));
 		bad.push(...res);
 	}
-	A(bad.length === 0, 'all 62 tiles are walkable and connected to an entrance',
+	A(bad.length === 0, 'all 57 tiles are walkable and connected to an entrance',
 		bad.slice(0, 5).map(b => `${b.species}@${b.map.replace('MAP_', '')}: ${b.why}`).join(' | '));
 } catch (e) {
 	A(false, 'harness crashed: ' + e.message);
