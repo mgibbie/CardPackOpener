@@ -437,7 +437,7 @@ What each map holds, its marks, doors and borders: `tools/regions/HISUI/ground/A
 
 ### Choices that are the owner's
 
-Each stands as written here until the owner says otherwise.
+The owner agreed to all of them on 2026-12-31, and to drawing all 148 maps. FLOARO GARDENS bare, then in bloom, and WAYWARD CAVE lit by torches were asked for by name.
 
 | What | What stands now |
 |---|---|

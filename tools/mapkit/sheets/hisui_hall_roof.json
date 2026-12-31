@@ -1,0 +1,27 @@
+{
+"set": "gTileset_HisuiHallRoof",
+"game": "emerald",
+"notes": "the roof of the GALAXY TEAM's hall",
+"primary": "gTileset_Building",
+"border": [[517, 517], [517, 517]],
+"letters": {
+  ".": {"name": "the walk of planks", "fill": [512]},
+  "R": {"name": "the ridge: a cap of stone and copper tiles down to its foot, 2 rows or more", "blob": [513, 514, 515, 516, 517, 518, 519, 520, 521], "solid": true},
+  "t": {"name": "the lower roof, copper, outside the rail", "fill": [517], "solid": true},
+  "=": {"name": "rail, 1 wide", "blob": [529, 529, 529, 529, 529, 529, 529, 529, 529], "thin": {"h": [529, 529, 529], "v": [530, 531, 530], "one": 530}, "solid": true},
+  "s": {"name": "sky, light towards the land: 3 rows", "blob": [532, 532, 532, 533, 533, 533, 534, 534, 534], "thin": {"v": [532, 533, 534], "h": [534, 534, 534], "one": 534}, "solid": true, "edges": true},
+  "l": {"name": "the woods of the land, far below", "blob": [535, 535, 535, 536, 536, 536, 537, 537, 537], "thin": {"h": [538, 538, 538], "v": [535, 536, 537], "one": 538}, "solid": true}
+},
+"things": {
+  "stone MAGIKARP, it looks W": {"ids": [[null, 539, 540, 541, 542], [null, 543, 544, 545, null], [546, 547, 548, 549, null], [550, 551, 552, 553, null], [554, 555, 556, 557, 558], [559, 560, 561, 562, 563]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [1, 1, 1, 1, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "over": [[0, 1, 1, 1, 1], [0, 1, 1, 1, 0], [1, 1, 1, 1, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "note": "its first three rows go over whoever stands behind it"},
+  "stone MAGIKARP, it looks E": {"ids": [[564, 565, 566, 567, null], [null, 568, 569, 570, null], [null, 571, 572, 573, 574], [null, 575, 576, 577, 578], [579, 580, 581, 582, 583], [584, 585, 586, 587, 588]], "solid": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], "over": [[1, 1, 1, 1, 0], [0, 1, 1, 1, 0], [0, 1, 1, 1, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]},
+  "the great mountain": {"ids": [[null, null, null, 589, 590, 591, null, null, null], [null, null, 592, 593, 594, 595, 596, null, null], [null, 597, 598, 599, 600, 601, 602, 603, null], [604, 605, 606, 607, 608, 609, 610, 611, 612]], "solid": [[0, 0, 0, 1, 1, 1, 0, 0, 0], [0, 0, 1, 1, 1, 1, 1, 0, 0], [0, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1]]},
+  "far hills": {"ids": [[null, 613, 614, 615, 616, null], [617, 618, 619, 620, 621, 622]], "solid": [[0, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1]]},
+  "cloud": {"ids": [[623, 624, 625]], "solid": [[1, 1, 1]]},
+  "roofs of the village": {"ids": [[626, 627, 628, 629]], "solid": [[1, 1, 1, 1]]},
+  "gable with a door": {"ids": [[630, 631, 632], [633, 634, 635], [636, 637, 638]], "solid": [[1, 1, 1], [1, 1, 1], [1, 0, 1]], "door": [1, 2], "note": "the door is the middle of its last row"},
+  "flag on a pole": {"ids": [[639, 640], [641, 642], [643, null]], "solid": [[0, 0], [0, 0], [1, 0]], "over": [[1, 1], [1, 1], [0, 0]], "note": "a flag: it will move"},
+  "stone lantern": {"ids": [[644], [645]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "a sign scratched into the planks": {"ids": [[646]], "solid": [[0]]}
+}
+}

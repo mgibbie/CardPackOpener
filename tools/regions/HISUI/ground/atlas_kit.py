@@ -3,11 +3,14 @@
 Nothing here knows a place. part_west.py (JUBILIFE VILLAGE, the FIELDLANDS, the MIRELANDS) and part_east.py (the rest) both begin with
 `from atlas_kit import *` and call these functions; atlas_make.py reads the tables, checks them and writes the atlas.
 Grown from GALAR/ground/atlas_kit.py. Sizes and places are in tiles of 16 px; a screen is 15 x 10. All outdoor maps lie on ONE grid."""
+import json
+import os
 import re
 
 PRE = 'Hisui'
+SHEETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'mapkit', 'sheets')
 MAPS, JOINS, DOORS, AT, NECKS, SHUT, LINKS, WAIT = {}, [], [], {}, [], [], [], {}
-SEAMS, RIVERS, CLIMBS, COMMON, SHEET_WISHES, SMALL_SETS, BATCHES = {}, [], [], {}, {}, {}, []
+SEAMS, RIVERS, CLIMBS, COMMON, BATCHES, SETS = {}, [], [], {}, [], {}
 BACK = {'up': 'down', 'down': 'up', 'left': 'right', 'right': 'left'}
 # what a road is made of where it goes over a border: the same word on both sides
 EARTH, GRASS, SAND, ROCK, PLANKS, MUD = 'trodden earth', 'grass', 'pale sand', 'cream rock', 'logs and planks', 'firm mud'
@@ -38,12 +41,24 @@ def short(n):
     return n[len(PRE):] if n.startswith(PRE) else n
 
 
+def drawn(name):
+    """A set of tools/hisui_tiles by its name (`Fieldlands`, `HallRoof`): the sheet list a plan writes. Its table in tools/mapkit/sheets, which the drawing
+    of the set writes, says what is in it and whether it is for rooms"""
+    f = os.path.join(SHEETS, words(PRE + name).lower() + '.json')
+    assert os.path.exists(f), 'the set %s is not drawn: no %s' % (name, os.path.basename(f))
+    if name not in SETS:
+        with open(f, encoding='utf8') as h:
+            SETS[name] = json.load(h)
+        assert SETS[name]['set'] == 'gTileset_' + PRE + name, SETS[name]['set']
+    return ['hoenn', PRE + name] + (['Building'] if SETS[name].get('primary') == 'gTileset_Building' else [])
+
+
 def out(name, place, kind, w, h, sheet, memo, at=None, shape=None, places=()):
     """A map with a layout of its own. at: its upper left corner on the grid. shape: the outline of the ground one walks on, no two alike.
-    places: the names in tools/regions/HISUI/chokes.json that lie on this map (one or several)"""
+    sheet: the set it is drawn with, by the name tools/hisui_tiles gives it. places: the names in tools/regions/HISUI/chokes.json that lie on this map (one or several)"""
     name = full(name)
     assert name not in MAPS, name
-    MAPS[name] = dict(name=name, place=place, kind=kind, size=[w, h], sheet=sheet, memorable=memo, shape=shape, places=list(places), shared=None)
+    MAPS[name] = dict(name=name, place=place, kind=kind, size=[w, h], sheet=drawn(sheet), memorable=memo, shape=shape, places=list(places), shared=None)
     if at:
         AT[name] = tuple(at)
     return name
@@ -155,25 +170,6 @@ def own(town, place, rname, kind, w, h, sheet, memo, places=(), da=None, name=No
     n = out(name or '%s_%s' % (full(town), rname), place, kind, w, h, sheet, memo, places=places)
     door(town, da or kebab(rname) + '-door', n)
     return n
-
-
-def sheet_wish(name, *must):
-    """a set that is still to be drawn: what it must hold. A map asks for it with 'hisui:<name>'"""
-    assert name not in SHEET_WISHES, name
-    SHEET_WISHES[name] = list(must)
-
-
-def small_set(name, *must):
-    """A small set of pieces that many large ones need: drawn once, then packed into the free pages of each sheet whose wish says `the small set <name>`,
-    in that sheet's own colours. A map has one large sheet, so whatever stands on it must be in that sheet"""
-    assert name not in SMALL_SETS, name
-    SMALL_SETS[name] = list(must)
-
-
-def carry(name, *sheets):
-    """these large sheets carry the small set"""
-    for s in sheets:
-        SHEET_WISHES[s].append('the small set %s' % name)
 
 
 def batch(key, title, *maps):

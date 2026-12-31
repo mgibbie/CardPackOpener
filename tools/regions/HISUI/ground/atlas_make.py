@@ -18,8 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import atlas_kit as kit                                                                    # noqa: E402
-from atlas_kit import (AT, BACK, BATCHES, CLIMBS, COMMON, DOORS, JOINS, LINKS, MAPS, NECKS, OUTDOOR, RIDES, RIVERS, SEAMS, SHEET_WISHES, SHUT,  # noqa: E402
-                       SMALL_SETS, WAIT, WATER, full, short, words)
+from atlas_kit import (AT, BACK, BATCHES, CLIMBS, COMMON, DOORS, JOINS, LINKS, MAPS, NECKS, OUTDOOR, RIDES, RIVERS, SEAMS, SETS, SHUT, WAIT, WATER,  # noqa: E402
+                       full, short, words)
 
 PARTS = [importlib.import_module(p) for p in ('part_west', 'part_east') if os.path.exists(os.path.join(HERE, p + '.py'))]
 for _n in NECKS:                         # a neck or a shut way may be written before the map it leads to
@@ -137,6 +137,15 @@ FIRST_PLACE = first(ROADS, STORY['start'])
 
 # ------------------------------------------------------------ the checks; each returns what is wrong
 
+def set_of(m):
+    return m['sheet'][1][len(kit.PRE):]
+
+
+# what a set may draw such a road with where it goes over a border; a face for climbing (ROCK) is X on the map that carries it
+LETTERS = {kit.EARTH: 'd', kit.HEATH: 'd', kit.GRASS: '.,og', kit.SAND: 'bd', kit.WATER: 'pw', kit.PLANKS: '=', kit.MUD: 'dbo', kit.STONE: '#K', kit.STAIR: 'S', kit.WHITE: 'S', kit.ICE: 'S', kit.LEDGE: 'v<>;', kit.SNOW: 'd'}
+CAVE_DOORS = 'cave mouth|old door|mouth of the|temple|steps down|cleft|on the water|isle, open|inner room'
+
+
 def check_maps():
     bad, shapes = [], {}
     for n, m in MAPS.items():
@@ -160,8 +169,8 @@ def check_maps():
         if m['kind'] != 'roof' and n in AT and not any(n in (j[0], j[2]) for j in JOINS):
             bad.append('%s joins nothing' % n)
         s = m['sheet']
-        if s.startswith('hisui:') and s[6:] not in SHEET_WISHES:
-            bad.append('%s asks for a sheet nobody describes: %s' % (n, s))
+        if (len(s) == 3) != (m['kind'] in ('house', 'shop', 'hall', 'tent') and s[1] != 'HisuiSnowTemple' or s[1] == 'HisuiHallRoof'):
+            bad.append('%s is a %s, and its set %s is not one for that' % (n, m['kind'], s[1]))
         if m['place'] not in PLACES:
             bad.append('%s lies in no land: %s' % (n, m['place']))
     memo = {}
@@ -169,17 +178,20 @@ def check_maps():
         if m['memorable'] in memo and not m['shared']:
             bad.append('%s and %s are remembered for the same thing' % (n, memo[m['memorable']]))
         memo[m['memorable']] = n
-    bad += ['nobody asks for the sheet hisui:' + s for s in SHEET_WISHES if not any(m['sheet'] == 'hisui:' + s for m in MAPS.values())]
-    named = {s: [k for k, v in SHEET_WISHES.items() if 'the small set ' + s in v] for s in SMALL_SETS}
-    bad += ['no sheet carries the small set ' + s for s, v in named.items() if not v]
-    bad += ['the sheet %s asks for a small set nobody describes: %s' % (k, x) for k, v in SHEET_WISHES.items() for x in v if x.startswith('the small set ') and x[14:] not in SMALL_SETS]
+    drawn = {f[6:-5] for f in os.listdir(kit.SHEETS) if f.startswith('hisui_')}
+    bad += ['the set %s is drawn and no map uses it' % s for s in sorted(drawn - {words(s).lower() for s in SETS})]
+    # what the marks and doors of a map ask of its set: tents and a fire for a camp, a way into the rock for a cave, a letter for each road over the border
     for n, m in MAPS.items():
-        s = m['sheet'][6:]
-        if m['kind'] in OUTDOOR and s in SHEET_WISHES:
+        name = set_of(m)
+        things, letters = ' ; '.join(SETS[name]['things']), SETS[name]['letters']
+        if m['kind'] in OUTDOOR:
             caves = any(n in (d[0], d[2]) and 'cave' in (MAPS[d[0]]['kind'], MAPS[d[2]]['kind']) for d in DOORS)
-            l = SPOTS.get(short(n), [])
-            need = {'camp': any(x.startswith('camp-fire') for x in l), 'mouths': caves}
-            bad += ['%s needs the small set %s, its sheet %s does not carry it' % (n, k, s) for k, v in need.items() if v and s not in named.get(k, [])]
+            for what, need, have in (('a camp fire', any(x.startswith('camp-fire') for x in SPOTS.get(short(n), [])), 'fire' in things), ('a way into a cave', caves, re.search(CAVE_DOORS, things))):
+                if need and not have:
+                    bad.append('%s needs %s, its set %s has none' % (n, what, name))
+        for a, side, b, *_, road in JOINS:
+            if n in (a, b) and road in LETTERS and not set(LETTERS[road]) & set(letters):
+                bad.append('%s to %s is %s, and the set %s has no letter for it (%s)' % (a, b, road, name, LETTERS[road]))
     bad += ['no map uses the shared room ' + c for c in COMMON if not any(m['shared'] == c for m in MAPS.values())]
     return bad
 
@@ -408,7 +420,7 @@ def check_batches():
         load = sum(plans.values())
         if not 1 <= len(plans) <= SITTING:
             bad.append('batch %s has %d plans' % (b['id'], len(plans)))
-        if load > LOAD and not all(MAPS[m]['sheet'] == 'hisui:opensea' for m in b['maps'] if m in MAPS):       # open water is quickly laid
+        if load > LOAD and not all(set_of(MAPS[m]) == 'Opensea' for m in b['maps'] if m in MAPS):       # open water is quickly laid
             bad.append('batch %s has %d tiles' % (b['id'], load))
         seen += b['maps']
     bad += ['%s stands in %d batches' % (m, seen.count(m)) for m in MAPS if seen.count(m) != 1]
@@ -426,9 +438,9 @@ def check_holds():
         if (m['kind'] in OUTDOOR or m['kind'] == 'cave') and wild == (short(n) in QUIET):
             bad.append('%s %s' % (n, 'has wild ones and stands in QUIET' if wild else 'has no wild ones and no reason in QUIET'))
     # many maps on one sheet look alike unless each has something of its own
-    for s in {m['sheet'] for m in MAPS.values()}:
-        l = [n for n, m in MAPS.items() if m['sheet'] == s and n in AT]
-        bad += ['%s shares the sheet %s with %d others and has nothing in ONLY' % (n, s, len(l) - 1) for n in l if len(l) >= CROWD and short(n) not in ONLY]
+    for s in SETS:
+        l = [n for n, m in MAPS.items() if set_of(m) == s and n in AT]
+        bad += ['%s shares the set %s with %d others and has nothing in ONLY' % (n, s, len(l) - 1) for n in l if len(l) >= CROWD and short(n) not in ONLY]
     for land, k in WISPS_OF.items():
         got = sum(c for n, c in WISPS.items() if full(n) in MAPS and MAPS[full(n)]['place'] == land)
         if got != k:
@@ -553,13 +565,13 @@ def summary(maps):
     outdoor = [m for m in maps if m['kind'] in OUTDOOR]
     return dict(maps=len(maps), outdoor=len(outdoor), indoor=len(maps) - len(outdoor), layouts=len({m['layout'] for m in maps}), joins=len(JOINS), doors=len(DOORS), spots=sum(len(m['spots']) for m in maps),
                 necks=len(NECKS), chokes=len({n['id'] for n in NECKS}), tiles=sum(m['size'][0] * m['size'][1] for m in {m['layout']: m for m in maps}.values()),
-                fly=sum(bool(m.get('fly')) for m in maps), sheets=len(SHEET_WISHES), batches=len(BATCHES))
+                fly=sum(bool(m.get('fly')) for m in maps), sheets=len(SETS), batches=len(BATCHES))
 
 
 def atlas_md(maps, counts):
     by, t = {m['name']: m for m in maps}, []
     t += ['# The atlas of Hisui', '', 'Written by `tools/regions/HISUI/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).', '',
-          '%(maps)d maps, %(outdoor)d under the sky and %(indoor)d inside, on %(layouts)d plans; %(joins)d joins, %(doors)d doors, %(necks)d necks for %(chokes)d chokes, %(sheets)d sets to draw.' % counts, '']
+          '%(maps)d maps, %(outdoor)d under the sky and %(indoor)d inside, on %(layouts)d plans; %(joins)d joins, %(doors)d doors, %(necks)d necks for %(chokes)d chokes, %(sheets)d sets.' % counts, '']
     if waiting():
         t += ['## Ways that wait for land without maps', ''] + ['- `%s`: %s, %s %d to %d, %s; after `%s` to %s. %s' % (w['key'], w['map'], w['side'], w['from'], w['to'], w['road'], w['step'], w['beyond'], w['note']) for w in waiting()] + ['']
     t += ['## Chokes', '']
@@ -567,10 +579,10 @@ def atlas_md(maps, counts):
         l = [n for n in NECKS if n['id'] == s['id']]
         if l:
             t += ['- %d `%s`: ' % (N[s['id']], s['id']) + '; '.join('%s `%s` (%d wide, %s): %s' % (short(n['map']), n['spot'], n['width'], n['at'], n['what']) for n in l)]
-    t += ['', '## Sets to draw', ''] + ['- `hisui:%s`: %s.' % (k, '; '.join(v)) for k, v in SHEET_WISHES.items()] + ['']
-    t += ['### Small sets', '', 'Each is drawn once and packed into the free pages of the sets above that name it, in their colours.', ''] + ['- `%s`: %s.' % (k, '; '.join(v)) for k, v in SMALL_SETS.items()] + ['']
+    t += ['', '## The sets', '', 'All drawn by tools/hisui_tiles, which also writes their tables, tools/mapkit/sheets/hisui_*.json. `python -B tools/mapkit letters` and `stamps` show what each has.', '']
+    t += ['- `%s`: %s. On it: %s.' % (kit.PRE + k, v['notes'], ', '.join(short(n) for n, m in MAPS.items() if set_of(m) == k)) for k, v in SETS.items()] + ['']
     if OWNER:
-        t += ['## Choices that are the owner\'s, and what stands here until then', ''] + ['- %s: %s.' % kv for kv in OWNER.items()] + ['']
+        t += ['## Choices that are the owner\'s, and what stands here (agreed 2026-12-31)', ''] + ['- %s: %s.' % kv for kv in OWNER.items()] + ['']
     if LEFT_OUT:
         t += ['## Left out', ''] + ['- %s: %s.' % kv for kv in LEFT_OUT.items()] + ['']
     t += ['## The maps, one sitting after the other', '',
@@ -579,7 +591,7 @@ def atlas_md(maps, counts):
         t += ['### %s. %s' % (b['id'], b['title']), '']
         for n in b['maps']:
             m = by[n]
-            t.append('- **%s** (%s, %d x %d, `%s`%s). Remember: %s.%s' % (n, m['kind'], *m['size'], m['sheet'], ', opens after step %d' % m['opens'] if m['opens'] else '', m['memorable'], ' Shape: %s.' % m['shape'] if m.get('shape') else ''))
+            t.append('- **%s** (%s, %d x %d, `%s`%s). Remember: %s.%s' % (n, m['kind'], *m['size'], m['sheet'][1], ', opens after step %d' % m['opens'] if m['opens'] else '', m['memorable'], ' Shape: %s.' % m['shape'] if m.get('shape') else ''))
             t += ['  - joins: ' + '; '.join('%s to %s, %d to %d, offset %d, %s' % (j['side'], j['map'][10:], j['from'], j['to'], j['offset'], j['road']) for j in m['joins'])] if m['joins'] else []
             t += ['  - doors: ' + '; '.join('`%s` to %s `%s`' % (d['door'], d['map'][10:], d['to']) for d in m['doors'])] if m['doors'] else []
             t += ['  - holds: ' + '; '.join(m['holds'])]
@@ -613,7 +625,7 @@ def plan_section(maps, counts):
             holds += ['%d %s to %s' % (N[x[2]], x[2], short(x[1])) for x in SHUT if x[0] == n and not any(k['map'] == n and k['to'] == x[1] for k in NECKS)]
             t.append('| ' + ' | '.join(map(cell, (short(n), '%d x %d' % tuple(m['size']), m['memorable'] + ('; ' + m['shape'] if m.get('shape') else ''), ', '.join(ways + doors + faces + boats), str(m['opens'] or 'start'), '; '.join(dict.fromkeys(holds)) or '-'))) + ' |')
         t.append('')
-    t += ["### Choices that are the owner's", '', 'Each stands as written here until the owner says otherwise.', '', '| What | What stands now |', '|---|---|'] + ['| %s | %s |' % (cell(k), cell(v)) for k, v in OWNER.items()]
+    t += ["### Choices that are the owner's", '', 'The owner agreed to all of them on 2026-12-31, and to drawing all 148 maps. FLOARO GARDENS bare, then in bloom, and WAYWARD CAVE lit by torches were asked for by name.', '', '| What | What stands now |', '|---|---|'] + ['| %s | %s |' % (cell(k), cell(v)) for k, v in OWNER.items()]
     t += ['', '### Left out', '', '| What | Why |', '|---|---|'] + ['| %s | %s |' % (cell(k), cell(v)) for k, v in LEFT_OUT.items()]
     return '\n'.join(t)
 
@@ -632,7 +644,7 @@ def plan_file(text):
 def files(maps, counts):
     """what is written: path -> text"""
     d, ch, body = lambda x: json.dumps(x, ensure_ascii=False), chokes_file(), []
-    head = dict(region='HISUI', start=ident(START), within={}, leftOut=LEFT_OUT, owner=OWNER, sheetWishes=SHEET_WISHES, smallSets=SMALL_SETS, counts=counts, waiting=waiting(), links=ch['links'])
+    head = dict(region='HISUI', start=ident(START), within={}, leftOut=LEFT_OUT, owner=OWNER, sheets={kit.PRE + k: v['notes'] for k, v in SETS.items()}, counts=counts, waiting=waiting(), links=ch['links'])
     batches = [dict(id=b['id'], title=b['title'], places=sorted({MAPS[m]['place'] for m in b['maps']}), maps=[ident(m) for m in b['maps']]) for b in order()]
     for k, v in ch.items():
         body.append(' %s: %s' % (d(k), '[\n  ' + ',\n  '.join(map(d, v)) + '\n ]' if isinstance(v, list) and v else d(v)))
