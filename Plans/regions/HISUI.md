@@ -165,6 +165,7 @@ PC (only the PC writes here):
 - 2026-12-31, after wave 1: `kit/pockets.py` (floor nobody can reach, marks on solid tiles) and `kit/sheet.py` (one picture of a wave's maps from a list). What wave 1 taught stands in `LEARNED.md` in the hand-off.
 - 2026-12-31, after wave 2: `kit/flood_part2.mjs`, which is `kit/flood_part.mjs` with one mistake mended: a neck that stands on a border to a map not laid yet (HORSESHOE PLAINS up to FABLED SPRING, step 19) now counts as what shuts that border. **Use it instead of `flood_part.mjs`**; that file is unchanged.
 - 2026-12-31, after wave 2: `HisuiHorseshoePlains`, `HisuiGruelingGrove` and `HisuiWornBridge` are drawn, with the edges as in the tables above. What each neighbour sees there, tile by tile, stands in `work/borders_next.md` in the hand-off, under W7 and W9.
+- 2026-12-31, after wave 3: **all 42 drawings of the PC stand**, `HisuiCampTent` among them. No shared set or tool was changed. Two things to know: `region` can end in `FAIL: 0` and still send one map back (a fault that begins with "the exit" is not in the sum), so read each map's own line; and the stamp `boulder on sand` of `HisuiFieldshore` carries sand of another tone, so do not use it.
 
 MAC (only the MAC writes here):
 - nothing yet

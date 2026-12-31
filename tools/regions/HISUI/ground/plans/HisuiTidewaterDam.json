@@ -24,9 +24,8 @@
   {"what": "bush", "x": 35, "y": 14},
   {"what": "small boulder", "x": 34, "y": 15},
   {"what": "bush", "x": 35, "y": 15},
-  {"what": "small boulder", "x": 0, "y": 20},
-  {"what": "small boulder", "x": 1, "y": 20},
-  {"what": "pebbles", "x": 0, "y": 21},
+  {"what": "reef", "x": 0, "y": 20},
+  {"what": "reef", "x": 0, "y": 26},
   {"what": "reeds", "x": 29, "y": 3},
   {"what": "reeds", "x": 19, "y": 8},
   {"what": "reeds", "x": 31, "y": 9},
@@ -51,7 +50,7 @@
   {"what": "bush", "x": 8, "y": 26},
   {"what": "bush", "x": 11, "y": 27},
   {"what": "bush", "x": 8, "y": 27},
-  {"what": "bush", "x": 2, "y": 22}
+  {"what": "small boulder", "x": 3, "y": 27}
  ],
  "exits": [
   {"side": "up", "from": 6, "to": 21},
@@ -73,7 +72,7 @@
  "marks": {"watcher-1": [33, 12], "watcher-2": [33, 13], "alpha-bibarel": [19, 16], "alpha-kricketune": [10, 24], "wisp-1": [23, 8], "unown-s": [3, 22], "gobblin": [8, 22], "bidoof": [20, 2], "bibarel": [27, 17], "kricketot": [7, 3], "staravia": [22, 22], "zubat": [30, 17], "burmy": [23, 24], "geodude": [29, 24]},
  "areas": {"choke-clans": [35, 12, 35, 13]},
  "reasons": [
-  {"what": "without surfing", "x": 0, "y": 6, "near": 1, "why": "the river is the wall of this border until the water can be ridden (step 12)"}
+  {"what": "without surfing", "x": 0, "y": 6, "near": 6, "why": "the river is the wall of this border until the water can be ridden (step 12)"}
  ],
  "plan": [
   "wwbbb....fffddd..,,,,.TTTTTTppppp.TT",
@@ -95,14 +94,14 @@
   "wwwpppppppppppp%%%%%%%%%%%%%%%.dddTT",
   "wwwpppppppppppp%%%%%%%%%%%%%%%%dd.TT",
   "wwwppppppppppppppppp%%%%%%%%%%%dd.TT",
-  "wwbbbppppppppppppppppp%%%%%%%%dd,,TT",
-  "bbbbbbbbpppppppppppp,,........dd,TT.",
-  "bbbbbbbbbbbppp...,,,,,,.....ddd,,TT.",
-  "TT.bbbb......ff.,,,,,,,,,..ddd,,,TT.",
-  "TT......,,,,,.ff..,,,,,,,.ddd.,,,TT.",
-  "TTTT...,,,,,,,,.....,,,,,.........TT",
-  "TTTT.....TT....,......TT..........TT",
-  "TTTTTTTT.TT.TTTTTTTTTTTTTT....TTTTTT",
-  "TTTTTTTT.TT.TTTTTTTTTTTTTTTTTTTTTTTT"
+  "wwwbbppppppppppppppppp%%%%%%%%dd,,TT",
+  "wwwbbbbbpppppppppppp,,........dd,TT.",
+  "wwwbbbbbbbbppp...,,,,,,.....ddd,,TT.",
+  "wwbbbbb......ff.,,,,,,,,,..ddd,,,TT.",
+  "wwbb....,,,,,.ff..,,,,,,,.ddd.,,,TT.",
+  "wwbbb..,,,,,,,,.....,,,,,.........TT",
+  "wwbb.....TT....,......TT..........TT",
+  "wwwbTTTT.TT.TTTTTTTTTTTTTT....TTTTTT",
+  "wwwbTTTT.TT.TTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }
