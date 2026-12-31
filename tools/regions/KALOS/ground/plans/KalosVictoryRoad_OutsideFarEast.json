@@ -34,7 +34,7 @@
   {"x": 12, "y": 21, "item": "X_DEFENSE"}
  ],
  "items": [
-  {"x": 21, "y": 5, "item": "MAX_ETHER"},
+  {"x": 21, "y": 4, "item": "MAX_ETHER"},
   {"x": 15, "y": 2, "item": "TM02"}
  ],
  "trainers": [
@@ -42,7 +42,7 @@
   {"x": 15, "y": 22, "who": "ARTIST", "faces": "left", "sees": 4},
   {"x": 4, "y": 6, "who": "SINNOH_ACE_TRAINER_F", "faces": "right", "sees": 4}
  ],
- "marks": {"hidden-x-defense": [12, 21], "max-ether": [21, 5], "tm02": [15, 2], "hiker-corwin": [20, 8], "artist-vincent": [15, 22], "ace-trainer-michele": [4, 6], "ambush-1": [13, 22], "ambush-2": [11, 6]},
+ "marks": {"hidden-x-defense": [12, 21], "max-ether": [21, 4], "tm02": [15, 2], "hiker-corwin": [20, 8], "artist-vincent": [15, 22], "ace-trainer-michele": [4, 6], "ambush-1": [13, 22], "ambush-2": [11, 6]},
  "plan": [
   "mmmmmmmmmmmmmmmmmmmmmm",
   "mmmmmmmmmmmmmmmmmmmmmm",

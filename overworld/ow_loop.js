@@ -246,6 +246,7 @@ export function tick(now) {
 	evolution.update(dt);
 	dialog.update(dt);
 	cutscene.update(dt);
+	if (cutscene.blocking && follower && !follower.person) updateFollower(dt);   // where a scene walks you, your POKeMON walks too (a partner has its own part in a scene)
 	// the moment combat ends, drop any key still held from before it — otherwise
 	// the player takes one stray step straight out of the battle
 	const inBattleNow = battle.blocking || pvp.blocking;
@@ -328,6 +329,7 @@ export function tick(now) {
 				const g = gateReport();
 				console.warn('[input-watchdog] movement input refused at the door for ' + REJECT_STARVE_LIMIT + 's — blocker:', g.blockedBy, g);
 				if (g.blockedBy === 'trainers.engaging') { trainers.letGo(); hud.textContent = 'Recovered from a stuck trainer approach.'; }
+				else if (/^(canvasMenu|battle|pvp|evolution|factorySpec)/.test(g.blockedBy || '')) { /* its own screen is up: the arrows work THERE, nothing is stuck */ }
 				else hud.textContent = 'Movement is blocked by: ' + (g.blockedBy || 'something invisible') + '. Reloading recovers it.';
 			}
 		} else S.rejectStarveT = 0;
@@ -346,8 +348,9 @@ export function tick(now) {
 	else if (!overlayOwnsFrame) {
 		const [camX, camY] = cameraPos();
 		ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+		world.moveTiles(camX, camY, editView.on); // water, flowers, torches (the editor stays exact)
 		world.drawLayer(ctx, 'bottom', camX, camY);
-		if (!editView.on) drawWaterAnim(ctx, camX, camY); // the sea moves (editor stays exact)
+		if (!editView.on) drawWaterAnim(ctx, camX, camY); // ...and the water of a tileset with nothing that moves
 		if (!editView.on) drawStepFx(ctx, camX, camY, 'print'); // footprints lie on the ground
 		services.draw(ctx, camX, camY);
 		arcade.draw(ctx, camX, camY);

@@ -31,6 +31,9 @@ function paginate(text) {
 	return pages.length ? pages : [['...']];
 }
 
+/** The words a text box says for the keys: ow_gamepad.js puts the buttons in your hands in their place. */
+export const buttonWords = { of: text => text };
+
 export class Dialog {
 	constructor() {
 		this.pages = null;
@@ -41,7 +44,7 @@ export class Dialog {
 	/** `pic`: something to draw over the box while this text is up, (ctx, W, H, u, the box's top edge). */
 	open(text, onClose, pic) {
 		this.pic = pic || null;
-		this.pages = paginate(text);
+		this.pages = paginate(buttonWords.of(text));
 		this.idx = 0;
 		this.onClose = onClose || null;
 		this.revealed = 0; // chars shown on the current page (typewriter)

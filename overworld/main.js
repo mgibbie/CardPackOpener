@@ -21,6 +21,7 @@ import { loadCrystalParties } from './crystal_parties.js';
 import { loadSubvarFixData } from './subvar_fix.js';
 import { loadScrollMultichoice } from './scroll_multichoice.js';
 import { World, Player, VIEW_W, VIEW_H, setViewSize, META } from './engine.js';
+import { tileClock } from './tile_motion.js';
 import { syncRegionToMap } from './region_sync.js';
 import { doorBlocked } from './johkanto_gate.js';
 import { startTabLock } from './tab_lock.js';
@@ -72,7 +73,7 @@ import {
 // ow_follower.js: ow_follower.js — the follower (your lead POKeMON walks behind you, HG/SS style).
 import {
 	checkLegendaryTrigger, dexMilestoneCheck, drawFollower, followCache, followMini, followSheet,
-	follower, legendariesHere, legendaryHere, refreshFollower, setFollowerSpecies,
+	follower, homeLegendAt, legendariesHere, legendaryHere, refreshFollower, setFollowerSpecies,
 	startLegendaryBattle,
 } from './ow_follower.js';
 import { arriveSky, battleWeatherNow, mapWeatherNow, resumeSky, setSky } from './ow_weather.js';
@@ -413,7 +414,7 @@ export const urlPinnedMap = new URLSearchParams(location.search).has('map');
 // instead of committing one more step into it. Same condition the tick uses to
 // decide whether input moves the player at all, so the two cannot disagree.
 player.canStep = () => !menuBlocking() && !trainers.engaging;
-player.blocked = (tx, ty) => doorBlocked(world, tx, ty) || npcs.npcBlocks(tx, ty, player.elev) || ruinsWallClosed(world.current?.name, world.warpAt(tx, ty)) || trainers.occupied(tx, ty, player.elev) || services.blocks(tx, ty) || arcade.blocks(tx, ty) || blockers.blocks(tx, ty) || portals.blocks(tx, ty) || items.occupied(tx, ty) || decorSolid(tx, ty);
+player.blocked = (tx, ty) => doorBlocked(world, tx, ty) || npcs.npcBlocks(tx, ty, player.elev) || ruinsWallClosed(world.current?.name, world.warpAt(tx, ty)) || trainers.occupied(tx, ty, player.elev) || services.blocks(tx, ty) || arcade.blocks(tx, ty) || blockers.blocks(tx, ty) || portals.blocks(tx, ty) || items.occupied(tx, ty) || decorSolid(tx, ty) || homeLegendAt(tx, ty);
 
 // Strength: shove a boulder one tile ahead if a party mon can use Strength and
 // the destination is clear. Returns true when the boulder actually moved.
@@ -1070,7 +1071,7 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		miscEvents, museumBackfill, museumPaintTalk, museumCuratorTalk, drawMuseum, ruinsWordTalk, fossilPick, fossilUnderpassTalk, fossilManiacTalk, generatorTalk, MUSEUM_PAINTINGS, FOSSIL_MONS,
 		useGadget, HM_FIELD, dexList, dexKey, HEADBUTT_MAPS, HEADBUTT_SETS,
 		toggleBike, bikeShopTalk, silphDoorsApply, silphDoorAt, SILPH_DOORS, get fluteState() { return S.fluteState; }, set fluteState(v) { S.fluteState = v; },
-		momTalk, MOM_SCRIPTS, drawWaterAnim,
+		momTalk, MOM_SCRIPTS, drawWaterAnim, tileClock,
 		Story, get cutscene() { return cutscene; }, startCutscene, npcById, maybeIntroCutscene, starterMenu,
 		runScriptLabel, checkCoordTrigger, checkOnFrame, cutsceneCtx, syncStoryVars, seedCrystalEvents,
 		postgameObjective, postgameLog, legendStats, shopStockNow, services, pickupCheck, mapWeatherNow, battleWeatherNow, setSky, resumeSky,

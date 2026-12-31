@@ -1,0 +1,55 @@
+# The first lawn beyond the bridge. SERENA wants to see how a CHAMPION catches; AUSTIN wants to be the first to fight one.
+place Route 2   kind route, ground LAYOUT_KALOS_ROUTE2
+	south -> Aquacorde Town, offset 4
+	north -> Santalune Forest, offset -3
+
+	sign @route-sign
+		"ROUTE 2, AVANCE TRAIL." "NORTH: SANTALUNE FOREST."
+	sign @tips-sign
+		"HOP DOWN A LEDGE, AND YOU SAVE THE WALK." "HOP UP ONE, AND YOU ARE A BIRD."
+
+	# ---- the catch: on the way up from the bridge
+	person SERENA serena#lawn @lesson-neighbour, faces down, from letter read, until scene A CHAMPION at work
+		"Over here, {player}."
+	person SHAUNA shauna#lawn @lesson-shauna, faces down, from letter read, until scene A CHAMPION at work
+		"Come on, come on!"
+	scene A CHAMPION at work   once, step on @18,24..@21,24, if letter read
+		SHAUNA !
+		SHAUNA "{player}! Up here! Tread softly!"
+		you walk to @catching-lesson+0,1
+		you face up
+		SERENA "I know how it is done from eleven books." "I have never seen it done by a CHAMPION."
+		SHAUNA "There is one in the grass over there. I can see its ears!"
+		SERENA "Would you? I will take notes."
+		you walk to @lesson-grass
+		SERENA and SHAUNA walk to @22,18, @21,18
+		battle wild BUNNELBY
+			gone: SERENA "Wait before the throw. I had not written that down."
+			ran: SERENA "So it happens to you as well." "I find that a comfort."
+		SHAUNA jumps
+		SHAUNA "I want to do that! I want to do that all day!"
+		SERENA "These are for you. The shop in AQUACORDE had a special price, and I had a list."
+		give 10 of Poke Ball "Ten. I counted twice."
+		SERENA "The wood begins at the top of the trail. TIERNO and TREVOR have gone round the other way."
+		SHAUNA "I will be right behind you. Nearly right behind you."
+		SHAUNA leaves north
+		SERENA leaves north
+
+	trainer AUSTIN youngster @youngster-austin, faces left, sees 5
+		ZIGZAGOON
+		meet "They said a CHAMPION was coming up the trail!" "I have been first in line since breakfast."
+		beaten "First in line, first to lose."
+		talk "I am going to tell everybody at school." "I will say it was close."
+		rematch daily, team ZIGZAGOON, LINOONE
+			ask "I have moved to the front of the line again. Shall we?"
+			beaten "Back to the end of it."
+
+	person woman_2#picnic @11,18, faces right
+		before kalos champion: "We came for the quiet." "Then YOUNGSTER AUSTIN found his spot."
+		then: "AUSTIN sells the place where he lost to you." "It is this wide, he says. Two POKé DOLLARS."
+	person old_man_2#pond @10,9, faces left
+		if Old Rod: "You carry a rod? Only MAGIKARP in there." "I know each of them by its sigh."
+		then: "Nobody fishes here any more." "The MAGIKARP look disappointed."
+
+	wild grass: BUNNELBY 20, FLETCHLING 20, SCATTERBUG 20, ZIGZAGOON 15, PIDGEY 14, WEEDLE 11, CATERPIE 11, BIRBIE 10, CUBBUG 10
+	wild rods: MAGIKARP 100, MAGIKARP 100, MAGIKARP 100, MAGIKARP 100, MAGIKARP 100, MAGIKARP 100, MAGIKARP 100, MAGIKARP 100, MAGIKARP 100, MAGIKARP 100

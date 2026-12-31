@@ -491,7 +491,7 @@
   {"x": 37, "y": 20, "who": "LASS", "moves": "wander_left_and_right"}
  ],
  "marks": {
-  "natalie": [29, 3],
+  "natalie": [29, 4],
   "lily": [31, 3],
   "callie": [32, 5],
   "macon": [29, 6],

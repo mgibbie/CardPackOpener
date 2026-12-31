@@ -10,7 +10,7 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { startGame, Walker, ROOT } from './sinnoh_walk_lib.mjs';
 
-const PORT = 9953, SAVES = process.env.SAVES || null, LOG = !!process.env.LOG, OFF = process.env.FUNCS;
+const PORT = +process.env.WALK_PORT || 9953, SAVES = process.env.SAVES || null, LOG = !!process.env.LOG, OFF = process.env.FUNCS;
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '\n      ' + String(typeof extra === 'string' ? extra : JSON.stringify(extra)).slice(0, 1200) : '')); } return !!c; };
 const S = n => 'MAP_SINNOH_' + n;

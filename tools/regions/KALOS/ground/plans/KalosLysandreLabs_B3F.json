@@ -54,5 +54,5 @@
   {"x": 8, "y": 5, "who": "SINNOH_SCIENTIST_M", "faces": "down"}
  ],
  "areas": {"the-middle": [6, 9, 10, 9]},
- "marks": {"xerosic": [8, 5], "player": [8, 8], "xerosic-aside": [8, 4], "before-red": [4, 8], "before-blue": [12, 8], "red-button": [5, 8], "blue-button": [11, 8], "arrival": [2, 3], "lysandre-voice": [8, 4]}
+ "marks": {"xerosic": [8, 5], "player": [8, 7], "xerosic-aside": [8, 4], "before-red": [4, 8], "before-blue": [12, 8], "red-button": [5, 8], "blue-button": [11, 8], "arrival": [2, 3], "lysandre-voice": [8, 4]}
 }

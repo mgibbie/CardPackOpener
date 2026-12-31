@@ -18,9 +18,9 @@
 # depictions; retune the table and re-run to restyle.
 #
 # UNOVA's eight are OUR OWN drawings (DRAWN below): its source keeps gym badges as Crystal does, and none of its
-# pixels are used. Rows of letters, coloured by the same ramp mechanism as the rest.
+# pixels are used. Rows of letters, coloured by the same ramp mechanism as the rest. So are KALOS's eight.
 #
-# Output: overworld/fx/badges/<region>_<id>.png  (40 files, 16x16 RGBA, git-tracked —
+# Output: overworld/fx/badges/<region>_<id>.png  (48 files, 16x16 RGBA, git-tracked —
 # fx/ is the tracked-sprite home, NOT the offloaded overworld/data/).
 # Also writes a 4x contact sheet for eyeballing to tools/data/badge_art_contact.png.
 #
@@ -59,6 +59,7 @@ KANTO_ORDER = ['boulder', 'cascade', 'thunder', 'rainbow', 'soul', 'marsh', 'vol
 HOENN_ORDER = ['stone', 'knuckle', 'dynamo', 'heat', 'balance', 'feather', 'mind', 'rain']
 SINNOH_ORDER = ['coal', 'forest', 'relic', 'cobble', 'fen', 'mine', 'icicle', 'beacon']
 UNOVA_ORDER = ['wave', 'spooky', 'insect', 'toxic', 'basic', 'garnish', 'jet', 'legend']
+KALOS_ORDER = ['bug', 'cliff', 'rumble', 'plant', 'voltage', 'fairy', 'psychic', 'iceberg']
 CRYSTAL_ROWS = ['zephyr', 'hive', 'plain', 'fog', 'mineral', 'storm', 'glacier', 'rising']
 
 OUTLINE = (16, 18, 26, 255)
@@ -210,6 +211,150 @@ o122o7788ooo334o
 .o122222333344o.
 ..oo33333444oo..
 ....oooooooo....'''),
+    # a moth with its wings open
+    'kalos_bug': ('e88838', '7c5c4c', '''
+....o......o....
+.....o....o.....
+.ooo..o..o..ooo.
+o1112oo55oo2223o
+o12222o56o22233o
+o12662o67o26623o
+o22662o67o26633o
+o22222o67o22333o
+.oo222o67o2333o.
+...oo2o67o3oo...
+..o122o67o233o..
+.o1262o67o2634o.
+.o2222o78o3334o.
+.o223oo78oo334o.
+..ooo..oo..ooo..
+................'''),
+    # a rock wall in three steps, with a hold on each
+    'kalos_cliff': ('a08468', 'f0b048', '''
+................
+.........ooooo..
+........o11112o.
+........o22223o.
+........o26523o.
+.....oooo26634o.
+....o1111o2334o.
+....o22222o334o.
+....o26522334o..
+.oooo26632234o..
+o1111o2332334o..
+o222222333344o..
+o265223333444o..
+o266322333444o..
+oo34443444444oo.
+.ooooooooooooo..'''),
+    # a fist, and the shock of its blow
+    'kalos_rumble': ('e06848', 'f8e060', '''
+.5.....o......5.
+..5...o6o....5..
+...o.oo6oo..o...
+....o11o12oo....
+.oo1o11o12o1oo..
+o11o12o22o122o..
+o12o12o22o123oo.
+o12o22o23o223o2o
+o22o23o23o233o3o
+o233oo3oo3oo33o.
+o22333333333334o
+.o2222233333344o
+.o223333333344o.
+..o3333333444o..
+...oooooooooo...
+................'''),
+    # a sprout with two leaves in a mound of earth
+    'kalos_plant': ('58b048', 'a87850', '''
+................
+.oooo......oooo.
+o11112o..oo1112o
+o122222oo122223o
+o1232222o222333o
+.o1223223o2323o.
+.o2222323o3233o.
+..o22233o33333o.
+...ooo33o33ooo..
+......oo33o.....
+.......o33o.....
+.....ooo34oo....
+...oo5563466oo..
+..o55666666677o.
+.o5666666777778o
+.oooooooooooooo.'''),
+    # a round lamp with a bolt in it
+    'kalos_voltage': ('f4c830', '6880a8', '''
+.....oooooo.....
+...oo555566oo...
+..o55oooooo66o..
+.o55ooo112oo66o.
+.o5ooo112ooo67o.
+o5oooo12ooooo67o
+o5ooo112ooooo67o
+o5oo11222223o67o
+o6oo33322333o77o
+o6ooooo233ooo77o
+o6ooooo23oooo77o
+.o6ooo233ooo77o.
+.o66oo34ooo778o.
+..o66oooooo78o..
+...oo677778oo...
+.....oooooo.....'''),
+    # two pairs of small wings round a bright heart
+    'kalos_fairy': ('f07cb0', 'f8f0a0', '''
+................
+.ooo........ooo.
+o1112oo..oo2223o
+o11222oooo22233o
+o122222oo222233o
+o222222oo222333o
+.o2222o55o3333o.
+..oooo5556oooo..
+...ooo5566ooo...
+..o122o66o233o..
+.o12222oo22333o.
+.o2222o..o2334o.
+.o222o....o334o.
+..o2o......o4o..
+...o........o...
+................'''),
+    # an eye that looks at the stars
+    'kalos_psychic': ('9060d0', 'f0c8f8', '''
+.......oo.......
+......o11o......
+......o12o......
+..o...o12o...o..
+.o2oooo22oooo3o.
+..o1112222233o..
+..o122oooo233o..
+.o12oo5556oo33o.
+o122o55oo66o334o
+.o12oo6oo6oo34o.
+..o222oooo334o..
+..o2223333344o..
+.o3oooo33oooo4o.
+..o...o34o...o..
+......o44o......
+.......oo.......'''),
+    # an iceberg: the small part over the water, the great part under it
+    'kalos_iceberg': ('b0e0f4', '4878c0', '''
+.......oo.......
+......o11o......
+.....o1112o.....
+....o11123oo....
+...o1112233oo...
+..o111222333oo..
+.o11222223333o..
+oooooooooooooooo
+.o5566666667777o
+.o5566666677778o
+..o55666667778o.
+...o5666677778o.
+...o566667778o..
+....o56677oo....
+.....o667o......
+......ooo.......'''),
 }
 
 
@@ -340,7 +485,8 @@ def main():
              + [f'johto_{b}' for b in ['zephyr', 'hive', 'plain', 'fog', 'storm', 'mineral', 'glacier', 'rising']]
              + [f'hoenn_{b}' for b in HOENN_ORDER]
              + [f'sinnoh_{b}' for b in SINNOH_ORDER]
-             + [f'unova_{b}' for b in UNOVA_ORDER])
+             + [f'unova_{b}' for b in UNOVA_ORDER]
+             + [f'kalos_{b}' for b in KALOS_ORDER])
     assert set(order) == set(made), 'the contact sheet misses a badge'
     S, PAD = 64, 8
     sheet = Image.new('RGBA', (8 * (S + PAD) + PAD, (len(order) // 8) * (S + PAD) + PAD), (30, 54, 92, 255))

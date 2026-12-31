@@ -140,8 +140,8 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 			'after RED the game points at SINNOH, and the legends wait', arc.sinnoh);
 		A([/S\.S\. ANNE.*HUMILAU CITY in UNOVA/, /MARLON/, /8 of its GYMS/, /7 of its GYMS/, /UNOVA POKeMON LEAGUE/].every((re, i) => re.test(arc.unova[i])),
 			"after SINNOH's League it points at UNOVA: the ship, the first house, its GYMS one by one, its League", JSON.stringify(arc.unova));
-		A(/legendary POKeMON still hide/.test(arc.afterUnova) && /Rumor places .+ in .+/.test(arc.afterUnova),
-			"after UNOVA's the hunt takes over, with a rumor naming a real lair", arc.afterUnova);
+		A(/legendary POKeMON are still out there/.test(arc.afterUnova) && /SAILOR on CASTELIA's east pier/.test(arc.afterUnova),
+			"after UNOVA's the hunt takes over, with the first way to one of UNOVA's own (a rumor in general: objective_refresh_test)", arc.afterUnova);
 		A(arc.log.some(r => /done:MISTY — CERULEAN CITY/.test(r)) && arc.log.some(r => /done:RED — MT SILVER/.test(r))
 			&& arc.log.some(r => /LEGENDS — \d+\/\d+/.test(r)),
 			'the quest log carries the OLD KANTO rows, RED, and the legend count', JSON.stringify(arc.log.slice(0, 4)));

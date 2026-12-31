@@ -147,7 +147,9 @@ def recoloured(s, rule, banks, metas, key=None):
         return rule
     if isinstance(rule, int):
         words = [w & 0xFFF | banks.get(w >> 12, w >> 12) << 12 if w & 0x3FF else 0 for w in metas['metatiles'][rule]]
-        return s.metatile(words[:4], words[4:], metas['attributes'][rule])
+        dark = s.metatile(words[:4], words[4:], metas['attributes'][rule])
+        s.table.setdefault('lit', {})[str(dark)] = rule
+        return dark
     if isinstance(rule, list):
         return [recoloured(s, v, banks, metas) for v in rule]
     return {k: recoloured(s, v, banks, metas, k) for k, v in rule.items()}
@@ -157,8 +159,9 @@ def make(general):
     dark = lambda i: [shade(c[1:]) for c in general[i]][1:]
     sand = gravel_colours(general)
     path = [{10: 'b4bed0', 11: '9aa7be', 12: '7f8caa', 13: '637093'}.get(i, shade(c)) for i, c in enumerate(sand)]
-    s = Set('gTileset_KalosForest', {'d0': dark(0), 'd1': dark(1), 'd2': dark(2), 'd3': dark(3), 'gravel': path, 'bark': [shade(c, .8, .84, .88) for c in BARK_COLOURS],
-                                     'light': sum((lit(general, k) for k in range(5)), []), 'cap': CAP_COLOURS, 'flower': FLOWER_COLOURS}, general)
+    s = Set('gTileset_KalosForest', {'d0': dark(0), 'd1': dark(1), 'd2': dark(2), 'd3': dark(3), 'gravel': path, 'road': sand,
+                                     'light': sum((lit(general, k) for k in range(5)), []), 'cap': CAP_COLOURS, 'flower': FLOWER_COLOURS,
+                                     'bark': [shade(c, .8, .84, .88) for c in BARK_COLOURS]}, general)
     metas = gamedata.read('tilesets/emerald_primary_general_metatiles.json')
     banks = {i: s.banks['d%d' % i] for i in range(4)}
     table = sheets.tables()[('emerald', 'gTileset_General')]
@@ -185,6 +188,10 @@ def make(general):
         t = table['things'][thing]
         s.things['dark ' + thing] = {**t, 'ids': recoloured(s, t['ids'], banks, metas)}
     props(s, ('lawn',), ('town sign', 'bench'))
+    for i in s.letters['s']['blob']:                                # the same road in the sun, as it lies on the maps outside
+        words = [w & 0xFFF | s.banks['road'] << 12 for w in s.meta[i - 512][:4]]
+        s.table['lit'][str(i)] = s.metatile(words, [0] * 4, 0)
     return s, ('The deep woods (Santalune Forest; the woods of Routes 10, 14 and 20 and the far village want them too): lawn, tall and long grass, trees, pale grass and '
                'flowers in the shade, a blue-grey path (s), light shafts to walk through ("light shaft" five by six, "narrow light shaft" four by five: on dark lawn "." only, their '
-               'top edge against the trees), "great trunk", "fallen trunk", "mossy stump", mushrooms, "dark wooden sign" (the board of a sign here), "dark boulder", "dark small rock", dark ledges (v). The sunny lawn stays as the digit 9.')
+               'top edge against the trees), "great trunk", "fallen trunk", "mossy stump", mushrooms, "dark wooden sign" (the board of a sign here), "dark boulder", "dark small rock", dark ledges (v). The sunny lawn stays as the digit 9. Where a wood ends at a sunny map, name a few corners under "lit" in the plan: trees, grass and road there stand in the sun, '
+               'so that the shade ends along the crowns and not along the border.')

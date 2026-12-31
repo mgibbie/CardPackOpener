@@ -94,7 +94,7 @@ export function loadGround(region, dir = groundDir(region)) {
 		return layCache[id] = { id, w, h, beh, sol, el, spots: sp.spots || {}, doors: sp.doors || {}, areas: sp.areas || {} };
 	};
 	const squash = s => s.toUpperCase().replace(/[^A-Z0-9]/g, ''), plans = {};
-	for (const f of fs.readdirSync(path.join(dir, 'plans'))) if (f.endsWith('.json')) { const p = json(path.join(dir, 'plans', f)); plans[squash(p.name)] = p; }
+	for (const f of fs.readdirSync(path.join(dir, 'plans'))) if (f.endsWith('.json')) { const p = json(path.join(dir, 'plans', f)); if (!p.of) plans[squash(p.name)] = p; }          // (a plan "of" another: a second state of its map, which has its marks)
 	const maps = ATLAS.maps.map(a => {
 		const L = layout(a.layout);
 		return { name: a.name, id: a.id, atlas: a, L, w: L.w, h: L.h, plan: plans[squash(a.name)] || plans[squash(a.layout.replace(/^LAYOUT_/, ''))], joins: [], warp: new Map() };

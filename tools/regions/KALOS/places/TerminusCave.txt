@@ -1,0 +1,164 @@
+# Terminus Cave: the shut coal mine east of Route 18. ZYGARDE waits on B3F after the League.
+place Terminus Cave   kind cave, music sinnoh_MUS_DPP_MT_CORONET
+
+	floor 1F   ground LAYOUT_KALOS_TERMINUS_CAVE_1F
+	floor 2F Left   ground LAYOUT_KALOS_TERMINUS_CAVE_2F_LEFT
+	floor 2F Right   ground LAYOUT_KALOS_TERMINUS_CAVE_2F_RIGHT
+	floor B1F   ground LAYOUT_KALOS_TERMINUS_CAVE_B1F
+	floor B2F   ground LAYOUT_KALOS_TERMINUS_CAVE_B2F
+	floor B3F   ground LAYOUT_KALOS_TERMINUS_CAVE_B3F
+
+	on 1F:
+		door @high-stairs -> floor 2F Right@high-stairs
+		door @low-stairs -> floor 2F Right@low-stairs
+		door @left-stairs -> floor 2F Left@stairs
+		door @way-down -> floor B1F@way-up
+		trainer AARON hiker @hiker-aaron, faces left, sees 4
+			RHYDON
+			meet "My RHYDON hears footsteps through solid rock. He heard yours."
+			beaten "He did not hear that coming."
+			talk "He sleeps with one ear on the ground. The other one snores."
+		trainer NAREK worker_m @worker-narek, faces up, sees 3
+			GRAVELER, GRAVELER, GOLEM
+			meet "This gallery is closed! Unless you beat three round fellows."
+			beaten "Rolled right over us."
+			talk "The mine shut, but somebody has to look after the timber."
+		trainer DIMITRI worker_m#dimitri @worker-dimitri, faces left, sees 4
+			OCTILLERY
+			meet "You wonder why I bring an OCTILLERY into a mine?"
+			beaten "I wonder myself, now."
+			talk "Eight arms and a jet of water. Best miner I ever had."
+		trainer BERGIN hiker#bergin @hiker-bergin, faces up, sees 4
+			BOLDORE, STEELIX
+			meet "I came for the stones and stayed for the quiet. You are loud!"
+			beaten "Quiet again. Too quiet."
+			talk "Knock on the small rocks. Some of them are hollow."
+		person worker_f#bridge @21,11, faces left
+			before kalos champion: "TEAM FLARE bored holes down here for months." "They measured something under us, packed up, and never said what."
+			then: "The boards of this bridge hold a full cart." "They will hold you."
+		rock @moon-stone-rock
+		rock @heat-rock-rock
+		rock @star-piece-rock
+		rock @soft-sand-rock
+		rock @revive-rock
+		rock @40,13
+		rock @5,22
+		hidden Moon Stone @moon-stone-rock
+		hidden Heat Rock @heat-rock-rock
+		hidden Star Piece @star-piece-rock
+		hidden Soft Sand @soft-sand-rock
+		hidden Revive @revive-rock
+		item X Attack @x-attack
+		item Escape Rope @escape-rope
+		hidden Dusk Ball @hidden-dusk-ball
+		hidden Hyper Potion @hidden-hyper-potion
+		wild floor: DURANT 34, SANDSLASH 16, GRAVELER 16, LAIRON 8, PUPITAR 8, ARIADOS 5, NOIBAT 3, DRILGANN 5, BAREWL 5
+		wild rocks: GRAVELER 95, SHUCKLE 5
+
+	on 2F Left:
+		read @lunch-box
+			"A lunch box of tin. A name is scratched in the lid: COLLIER." "There is still a crust in it. It rings like a stone."
+		person COLLIER old_man_2 @10,4, faces left
+			before kalos champion: "Forty years I sat in this corner at noon." "The mine shut on a Friday. I left my box, so I had a reason to come back."
+			then: "They tell me the CHAMPION of KALOS goes about down here." "Mind your head, CHAMPION. The roof does not know who you are."
+		wild floor: DURANT 34, SANDSLASH 16, GRAVELER 16, LAIRON 8, PUPITAR 8, ARIADOS 5, NOIBAT 3, DRILGANN 5, BAREWL 5
+
+	on 2F Right:
+		door @high-door -> Route 18@cave-high-door
+		door @low-door -> Route 18@cave-low-door
+		item TM Brick Break @tm31
+		item Dragon Scale @dragon-scale
+		hidden Hard Stone @hidden-normal-gem
+		wild floor: DURANT 34, SANDSLASH 16, GRAVELER 16, LAIRON 8, PUPITAR 8, ARIADOS 5, NOIBAT 3, DRILGANN 5, BAREWL 5
+
+	on B1F:
+		door @way-down -> floor B2F@way-up
+		trainer ANDREA battle_girl @battle-girl-andrea, faces right, sees 4
+			THROH, CONKELDURR
+			meet "He carries two pillars. Nobody asked him to."
+			beaten "Put them down, then. Rest."
+			talk "The roof is safer since he moved in. He holds it up for fun."
+		trainer GUNNAR belt @black-belt-gunnar, faces down, sees 3
+			TOXICROAK, SAWK
+			meet "No sun, no clock, no telephone. Only training!"
+			beaten "What day is it?"
+			talk "I came down in spring. I have not checked since."
+		trainer HAILEY battle_girl#hailey @battle-girl-hailey, faces left, sees 4
+			MEDICHAM, HAWLUCHA
+			meet "One of mine thinks. One of mine jumps. Choose!"
+			beaten "Neither helped."
+			talk "MEDICHAM saw the end of our fight a minute before it came."
+		trainer FERN & LEE ranger-f & ranger-m @ranger-fern & @ranger-lee, faces up, sees 3
+			NIDOQUEEN & NIDOKING
+			meet "Every patrol needs a queen," & "and every queen needs a king."
+			beaten "The crown is a little bent." & "The patrol goes on, bent or not."
+			talk "We walk the lower gallery twice a day." & "Three times, if she forgets the lamp."
+		trainer YUSIF worker_m#yusif @worker-yusif, faces up, sees 3
+			PROBOPASS
+			meet "My compass points at him, whichever way I turn it!"
+			beaten "North again, at last."
+			talk "Never lend him a spoon."
+		trainer RICARDO belt#ricardo @black-belt-ricardo, faces up, sees 2
+			HARIYAMA
+			meet "He pushed a coal cart up from the bottom. You are lighter."
+			beaten "You are heavier than you look."
+			talk "Behind me it goes down once more. I do not care for the air there."
+		rock @iron-rock
+		rock @14,7
+		rock @35,34
+		rock @41,28
+		hidden Iron @iron
+		item Iron Plate @iron-plate
+		hidden Dire Hit @hidden-dire-hit
+		hidden Max Potion @hidden-max-potion
+		wild floor: DURANT 34, SANDSLASH 16, GRAVELER 16, LAIRON 8, PUPITAR 8, ARIADOS 5, NOIBAT 3, DRILGANN 5, BAREWL 5, rare TYRANTRUM
+		wild rocks: GRAVELER 95, SHUCKLE 5
+
+	on B2F:
+		door @way-down -> floor B3F@way-up
+		# the ladder stands free on the floor: she stops you on every side of it
+		# (she stands in the way to the south side herself)
+		shut @23,20, back left, until kalos champion by CORALIE "Not down there. Not yet."
+		shut @24,19, back left, until kalos champion by CORALIE "Not down there. Not yet."
+		shut @25,20, back right, until kalos champion by CORALIE "Not down there. Not yet."
+		person CORALIE sinnoh_worker @23,21, faces left
+			before kalos champion: "This is where they stopped digging, and I see why." "Put your hand on the floor. It is breathing." "Come back when nobody in KALOS can beat you. Then I step aside."
+			once: "The one who beat DIANTHA? Then I have no more excuses." "It lies right under us. Go gently."
+			after zygarde gone: "The floor is still. I almost miss it."
+			then: "I will hold the lamp up here. Call, if you need it."
+		item TM Shadow Ball @tm30
+		item Elixir @elixir
+		item Dusk Stone @dusk-stone
+		item Full Heal @full-heal
+		item Reaper Cloth @reaper-cloth
+		rock @max-repel-rock
+		rock @find-rock-1
+		rock @find-rock-2
+		rock @find-rock-3
+		rock @find-rock-4
+		rock @find-rock-5
+		rock @find-rock-6
+		rock @find-rock-7
+		rock @find-rock-8
+		hidden Max Repel @max-repel
+		hidden Heart Scale @find-rock-1
+		hidden Max Revive @find-rock-2
+		hidden Pearl @find-rock-3
+		hidden Big Pearl @find-rock-4
+		hidden Ether @find-rock-5
+		hidden Max Ether @find-rock-6
+		hidden Soft Sand @find-rock-7
+		hidden Hard Stone @find-rock-8
+		wild floor: DURANT 34, SANDSLASH 16, GRAVELER 16, LAIRON 8, PUPITAR 8, ARIADOS 5, NOIBAT 3, DRILGANN 5, BAREWL 5, rare TYRANTRUM
+		wild rocks: GRAVELER 95, SHUCKLE 5
+
+	on B3F:
+		standing ZYGARDE @zygarde
+			"Green light runs through the floor, and all of it runs to one place." "It lifts its head. It has known of you for a while."
+			fight, boss
+				gone: "The light goes out of the floor. The mine is only a mine." ; set zygarde gone
+				ran: "It coils up again. It is in no hurry. It never was."
+		item Spooky Plate @griseous-orb
+		item Adamant Orb @adamant-orb
+		item Lustrous Orb @lustrous-orb
+		hidden Nugget @hidden-big-nugget

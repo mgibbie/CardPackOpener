@@ -13,26 +13,32 @@ const isIce = b => b === 0x20 || b === 0x26 || b === 0x27 || b === 0x48;
 export const isWater = b => (b >= 0x10 && b <= 0x19) || (b >= 0x50 && b <= 0x53) || b === 0x22 || b === 0x2A;
 export const isDoor = b => b >= 0x60 && b <= 0x6E;
 export const WILD_LAND = new Set([0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25]);
+// SINNOH's snowy tall grass: drawn as grass, its behaviour never filled in (engine.js and mapkit/gamedata.py say so too)
+const GRASS_UNMARKED = { gTileset_Snowpoint: [0x205] };
 export const k = (x, y) => `${x},${y}`;
 export const unk = s => s.split(',').map(Number);
 
 const mangle = n => n.replace('gTileset_', '').replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
 	.replace(/([A-Za-z])(\d+)/g, '$1_$2').toLowerCase().replace(/^_/, '').replace(/__/g, '_');
+/** The file a tileset's tiles stand in. */
+export const tilesetFile = (name, first, game) => `${game === 'firered' ? '' : game + '_'}${first ? 'primary_' : 'secondary_'}${mangle(name)}_metatiles.json`;
 const attrs = new Map();
-function attributes(dataDir, name, first, game) {
+function attributes(dirs, name, first, game) {
 	if (!name) return [];
-	const f = path.join(dataDir, 'tilesets', `${game === 'firered' ? '' : game + '_'}${first ? 'primary_' : 'secondary_'}${mangle(name)}_metatiles.json`);
+	const at = dirs.map(d => path.join(d, 'tilesets', tilesetFile(name, first, game))), f = at.find(p => fs.existsSync(p)) || at.at(-1);
 	if (!attrs.has(f)) attrs.set(f, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).attributes || [] : []);
 	return attrs.get(f);
 }
 
 export class Ground {
-	/** @param compat elevCompatible of engine.js: the engine's own rule of heights */
-	constructor(layout, spots, dataDir, compat) {
+	/** @param dirs the data folders to look in for the tilesets
+	 *  @param compat elevCompatible of engine.js: the engine's own rule of heights */
+	constructor(layout, spots, dirs, compat) {
 		Object.assign(this, { layout, id: layout.id, w: layout.width, h: layout.height, compat });
 		const split = layout.game === 'firered' ? 640 : 512;
-		const a = attributes(dataDir, layout.primary_tileset, true, layout.game), b = attributes(dataDir, layout.secondary_tileset, false, layout.game);
-		this.beh = layout.map.map(r => r.map(c => { const t = c & 0x3FF; return ((t < split ? a[t] : b[t - split]) || 0) & 0x1FF; }));
+		const a = attributes(dirs, layout.primary_tileset, true, layout.game), b = attributes(dirs, layout.secondary_tileset, false, layout.game);
+		const grass = (layout.game === 'sinnoh' && GRASS_UNMARKED[layout.secondary_tileset]) || [];
+		this.beh = layout.map.map(r => r.map(c => { const t = c & 0x3FF; return ((t < split ? a[t] : b[t - split]) || (grass.includes(t) ? 0x02 : 0)) & 0x1FF; }));
 		this.spots = {}; this.doors = {}; this.areas = {}; this.edges = {};
 		this.findOut();
 		if (spots) { Object.assign(this.spots, spots.spots); Object.assign(this.doors, spots.doors); Object.assign(this.areas, spots.areas); Object.assign(this.edges, spots.edges); }
@@ -41,6 +47,8 @@ export class Ground {
 	raw(x, y) { return this.layout.map[y][x]; }
 	tile(x, y) { return this.raw(x, y) & 0x3FF; }
 	height(x, y) { return this.raw(x, y) >> 12; }
+	/** The height you have on (x,y), come there at height e: a stair (0) joins any two, a bridge (15) leaves you yours. */
+	level(x, y, e) { const h = this.height(x, y); return h === 15 ? e : h; }
 	at(x, y) { return this.in(x, y) ? this.beh[y][x] : 0; }
 	closed(x, y) { return !this.in(x, y) || !!(this.raw(x, y) & 0x0C00); }
 	/** A tile somebody can stand on. */
@@ -63,9 +71,12 @@ export class Ground {
 		const e = { north: run(this.w, x => this.open(x, 0)), south: run(this.w, x => this.open(x, this.h - 1)), west: run(this.h, y => this.open(0, y)), east: run(this.h, y => this.open(this.w - 1, y)) };
 		for (const s in e) if (e[s]) this.edges[s] = e[s];
 	}
-	/** The tiles of one stretch, `inwards` steps from the edge. */
-	edgeTiles(side, inwards = 0) {
-		const e = this.edges[side]; if (!e) return [];
+	/** The stretches of one side: `south`, `south-2`, ... */
+	stretches(side) { return Object.keys(this.edges).filter(n => this.edges[n] && n.replace(/-\d+$/, '') === side); }
+	/** The tiles of one stretch or of several, `inwards` steps from the edge. */
+	edgeTiles(name, inwards = 0) {
+		if (Array.isArray(name)) return name.flatMap(n => this.edgeTiles(n, inwards));
+		const e = this.edges[name], side = name.replace(/-\d+$/, ''); if (!e) return [];
 		const out = [];
 		for (let i = e.from; i <= e.to; i++) out.push(side === 'north' ? [i, inwards] : side === 'south' ? [i, this.h - 1 - inwards] : side === 'west' ? [inwards, i] : [this.w - 1 - inwards, i]);
 		return out;
@@ -81,10 +92,10 @@ export class Ground {
 		if (LEDGE[b]) {
 			if (LEDGE[b] !== dir || o.plain) return null;
 			const lx = nx + dx, ly = ny + dy;
-			return this.open(lx, ly) && !o.shut?.has(k(lx, ly)) ? { x: lx, y: ly, e: this.height(lx, ly) || e } : null;
+			return this.open(lx, ly) && !o.shut?.has(k(lx, ly)) ? { x: lx, y: ly, e: this.level(lx, ly, e) } : null;
 		}
 		const door = o.doors?.has(k(nx, ny));
-		if (door) return { x: nx, y: ny, e: this.height(nx, ny) || e };
+		if (door) return { x: nx, y: ny, e: this.level(nx, ny, e) };
 		if (this.closed(nx, ny)) return null;
 		const wet = isWater(b), wasWet = isWater(here);
 		if (wet && !o.moves?.has('SURF')) return null;
@@ -92,8 +103,8 @@ export class Ground {
 		if (b === 0xD0 && !o.moves?.has('BIKE')) return null;
 		const h = this.height(nx, ny);
 		if (!wet && !wasWet && !this.compat(e, h)) return null;
-		if (o.plain) return wet || FORCED[b] || isIce(b) || isDoor(b) ? null : { x: nx, y: ny, e: h && h !== 15 ? h : e };
-		const at = { x: nx, y: ny, e: h && h !== 15 ? h : e };
+		if (o.plain) return wet || FORCED[b] || isIce(b) || isDoor(b) ? null : { x: nx, y: ny, e: this.level(nx, ny, e) };
+		const at = { x: nx, y: ny, e: this.level(nx, ny, e) };
 		// ice and arrows carry you on until something stops you
 		const on = isIce(b) ? dir : FORCED[b];
 		if (on && (o.slid || 0) < 200) return this.step(nx, ny, at.e, on, { ...o, slid: (o.slid || 0) + 1 }) || at;
@@ -118,16 +129,16 @@ export class Ground {
 		const done = typeof goal === 'function' ? goal : (x, y) => x === goal[0] && y === goal[1];
 		const target = Array.isArray(goal) ? goal : null;
 		if (done(from[0], from[1])) return [];
-		const seen = new Map([[k(...from), null]]), todo = [{ x: from[0], y: from[1], e: this.height(...from) }];
+		const id = p => `${p.x},${p.y},${p.e}`, first = { x: from[0], y: from[1], e: this.height(...from) }, seen = new Map([[id(first), null]]), todo = [first];
 		for (let i = 0; i < todo.length; i++) {
 			const p = todo[i];
 			for (const d in STEP) {
 				let n = this.step(p.x, p.y, p.e, d, { ...o, plain: true });
 				// the goal itself may be a door
 				if (!n && target && o.intoDoor && p.x + STEP[d][0] === target[0] && p.y + STEP[d][1] === target[1]) n = { x: target[0], y: target[1], e: p.e };
-				if (!n || seen.has(k(n.x, n.y))) continue;
-				seen.set(k(n.x, n.y), { p, d }); todo.push(n);
-				if (done(n.x, n.y)) { const dirs = []; for (let s = seen.get(k(n.x, n.y)); s; s = seen.get(k(s.p.x, s.p.y))) dirs.unshift(s.d); return dirs; }
+				if (!n || seen.has(id(n))) continue;
+				seen.set(id(n), { p, d }); todo.push(n);
+				if (done(n.x, n.y)) { const dirs = []; for (let s = seen.get(id(n)); s; s = seen.get(id(s.p))) dirs.unshift(s.d); return dirs; }
 			}
 		}
 		return null;
@@ -147,13 +158,14 @@ export class Ground {
 	}
 }
 
-export function loadGround(id, dirs, dataDir, compat) {
+/** `dirs`: the folders of layouts; `data`: those with tilesets in them, the game's own last. */
+export function loadGround(id, dirs, data, compat) {
 	for (const d of dirs) {
 		const f = path.join(d, `${id}.json`);
 		if (!fs.existsSync(f)) continue;
 		const s = path.join(d, `${id}.spots.json`);
-		const g = new Ground(JSON.parse(fs.readFileSync(f, 'utf8')), fs.existsSync(s) ? JSON.parse(fs.readFileSync(s, 'utf8')) : null, dataDir, compat);
-		g.file = f; g.own = d !== path.join(dataDir, 'layouts');
+		const g = new Ground(JSON.parse(fs.readFileSync(f, 'utf8')), fs.existsSync(s) ? JSON.parse(fs.readFileSync(s, 'utf8')) : null, data, compat);
+		g.file = f; g.own = d !== path.join(data.at(-1), 'layouts');
 		return g;
 	}
 	return null;

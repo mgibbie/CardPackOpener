@@ -1,0 +1,14 @@
+# One bare room behind the falls. Nobody, nothing wild, and a stone in the middle that is worn smooth on one side.
+place Chamber of Emptiness   kind cave, ground LAYOUT_KALOS_CHAMBER_OF_EMPTINESS
+	door @mouth -> Route 22@waterfall-cave
+	mark north-wall @8,2
+
+	read @the-stone
+		"A stone as high as your chest. One side is worn smooth." "Something leaned here for a long time, and then it did not."
+	read @north-wall
+		before kalos champion: "The wall gives back your breath, a little late."
+		if ring stronger and not Banettite: "There is a warm light on the ground behind you." "Your ring answers it."
+		then: "Your lamp makes one shadow." "You count again, to be sure."
+
+	item Spooky Plate @spooky-plate
+	item Banettite @banettite, from ring stronger

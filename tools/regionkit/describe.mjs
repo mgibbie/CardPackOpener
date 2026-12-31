@@ -18,7 +18,8 @@ export function describe(ctx, name) {
 		for (const h of u.hiddens) row('hidden', h.x, h.y, h.item);
 		for (const d of u.doors) row('door', ...d.tiles[0], `-> ${d.target.unit.path}`);
 		for (const e of u.edges) out.push(`  ${e.side.padEnd(9)}-> ${e.target.path}${e.offset ? `, offset ${e.offset}` : ''}`);
-		for (const g of u.gates) out.push(`  closed    ${g.tiles?.map(t => `(${t})`).join(' ')} until ${say(g.cond)}, by ${g.by}`);
+		for (const g of u.gates) out.push(`  closed    ${g.tiles?.map(t => `(${t})`).join(' ')} until ${say(g.cond)}${g.by ? `, by ${g.by}` : ''}`);
+		for (const s of u.snows || []) out.push(`  snow      ${s.areas.map(a => `(${a.slice(0, 2)})..(${a.slice(2)})`).join(' ')} deep until ${say(s.cond)}`);
 		for (const s of u.scenes) out.push(`  scene     ${s.title}: ${s.enter ? 'on enter' : s.step ? `step on ${s.step.map(t => `(${t})`).join(' ')}` : 'talk'}${s.cond?.k && s.cond.k !== 'true' ? `, if ${say(s.cond)}` : ''}`);
 		for (const w of u.wild) out.push(`  wild      ${w.word}: ${[...new Set(w.slots.map(s => s.species))].join(', ')}`);
 		out.push('');
@@ -29,18 +30,18 @@ const say = c => (c.k === 'atom' ? `${c.on ? '' : 'not '}${c.key}` : c.k === 'no
 
 /** `words pictures lass`: every name of a list that holds these letters. */
 export async function words(list, part = '', o = {}) {
-	const engine = path.resolve(o.engine || ENGINE), data = path.resolve(o.data || path.join(engine, 'data')), T = await readTables(data, engine);
-	const LISTS = { pictures: [T.pictures, T.monPictures], music: [T.music], classes: [T.classes], items: [T.items], moves: [T.moves], species: [T.species], abilities: [T.abilities] };
+	const engine = path.resolve(o.engine || ENGINE), data = path.resolve(o.data || path.join(engine, 'data')), T = await readTables(data, engine, (o.more || []).map(d => path.resolve(d)));
+	const LISTS = { pictures: [T.pictures, T.monPictures], music: [T.music], sounds: [T.sounds], classes: [T.classes], items: [T.items], moves: [T.moves], species: [T.species], abilities: [T.abilities] };
 	if (list !== 'layouts' && !Object.hasOwn(LISTS, list || '')) return { ok: false, text: `words knows these lists: ${Object.keys(LISTS).join(' ')} layouts` };
-	const rows = list === 'layouts' ? fs.readdirSync(path.join(data, 'layouts')).filter(f => /^LAYOUT_.*\.json$/.test(f)).map(f => [f.slice(0, -5)]) : LISTS[list].flatMap(l => l.rows());
+	const rows = list === 'layouts' ? T.layoutDirs().filter(d => fs.existsSync(d)).flatMap(d => fs.readdirSync(d)).filter(f => /^LAYOUT_.*\.json$/.test(f)).map(f => [f.slice(0, -5)]) : LISTS[list].flatMap(l => l.rows());
 	const hit = rows.filter(r => r.some(n => norm(n).includes(norm(part)))).map(r => [...new Set(r)].join('   ')).sort();
 	return { ok: true, text: `${hit.slice(0, 200).join('\n')}${hit.length > 200 ? `\n... and ${hit.length - 200} more; give some letters` : ''}${hit.length ? '' : `nothing like "${part}"`}` };
 }
 /** The names of the spots on a ground, and its picture in letters. */
 export function spots(id, dir, o = {}) {
 	const data = path.resolve(o.data || path.join(o.engine || ENGINE, 'data'));
-	const full = /^LAYOUT_/.test(id || '') ? id : `LAYOUT_${id}`, own = dir ? [path.join(path.resolve(dir), 'ground', 'layouts')] : [];
-	const g = loadGround(full, [...own, path.join(data, 'layouts')], data, elevCompatible);
+	const full = /^LAYOUT_/.test(id || '') ? id : `LAYOUT_${id}`, own = dir ? [path.join(path.resolve(dir), 'ground', 'layouts')] : [], dirs = [...(o.more || []).map(d => path.resolve(d)), data];
+	const g = loadGround(full, [...own, ...dirs.map(d => path.join(d, 'layouts'))], dirs, elevCompatible);
 	if (!g) return `no layout "${full}"`;
 	const list = [];
 	for (const [n, v] of Object.entries(g.spots)) list.push(`  @${n}  (${v})`);

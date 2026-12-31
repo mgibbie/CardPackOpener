@@ -17,6 +17,8 @@ import { healParty, saveParty } from './party.js';
 import * as Dex from './pokedex.js';
 import { SINNOH_LEGENDS, sinnohDoneFlag } from './ow_sinnoh.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
+import { returnUnovaRoamers } from './ow_features.js';
+import { returnFaintedKalos } from './ow_kalos_legends.js';
 import * as Quest from './quest.js';
 import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 import { sfx } from './sound.js';
@@ -628,14 +630,16 @@ function watchPendingHallOfFame() {
 // sets, so one slip (a critical hit, poison taking the last HP) cost the player that POKeMON for the whole save: a
 // tester's ZAPDOS, with a catch-them-all goal. Each time you enter a HALL OF FAME, every legendary whose encounter is
 // spent but which you have never caught is there again. One you caught stays caught (the POKeDEX is the proof); one
-// you have not met yet is untouched. Only the encounter's own flag is cleared: no decomp flag, no object.
+// you have not met yet is untouched. Only the encounter's own flag is cleared: no decomp flag, no object (KALOS's five apart).
 export function returnFaintedLegendaries() {
 	const back = [], seen = new Set();
 	for (const v of Object.values(LEGENDARY_ENCOUNTERS)) for (const e of Array.isArray(v) ? v : [v]) {
 		if (!e || !e.flag || seen.has(e.flag)) continue;
 		seen.add(e.flag);   // (a legendary with a lair in two regions shares one flag: once)
-		if (Story.getFlag(e.flag) && !Dex.isCaught(e.species)) { Story.clearFlag(e.flag); back.push(e.species); }
+		if (Story.getFlag(e.flag) && !Dex.isCaught(e.species)) { Story.clearFlag(e.flag); if (e.ko) Story.clearFlag(e.ko); back.push(e.species); }
 	}
+	back.push(...returnUnovaRoamers());   // (UNOVA's two brothers are on the roads: ow_features.js)
+	back.push(...returnFaintedKalos());   // (KALOS's five are its maps' own people, who come out again: ow_kalos_legends.js)
 	// (SINNOH's are met by scripts, each with its own flag. ROTOM too: its room is shut without it)
 	for (const sp of [...SINNOH_LEGENDS, 'rotom']) if (Story.getFlag(sinnohDoneFlag(sp)) && !Dex.isCaught(sp)) { Story.clearFlag(sinnohDoneFlag(sp)); if (!back.includes(sp)) back.push(sp); }
 	if (back.length) Journal.add(back.length === 1 ? `Word is that ${String(back[0]).toUpperCase()} has been seen again.` : `Word is that ${back.length} legendary POKeMON you drove off have been seen again.`);

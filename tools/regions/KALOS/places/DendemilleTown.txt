@@ -1,0 +1,174 @@
+# A farm village in the first frost. The windmill turns, MAMOSWINE has run away, and the snow in the east is deeper than a man.
+place Dendemille Town   kind town, ground LAYOUT_KALOS_DENDEMILLE_TOWN
+	west -> Route 15, offset -2
+	north -> Frost Cavern, offset 2
+	east -> Route 17, offset 22
+	door @move-house-door -> room Move House
+	door @north-east-house-door -> room North East House
+	door @south-west-house-door -> room South West House
+	door @windmill-door -> room Windmill
+	fly @fly-landing
+	deep snow @44,32..@44,35 until abomasnow free
+
+	sign @dendemille-sign
+		"DENDEMILLE TOWN." "Good earth, cold feet."
+	sign @windmill-sign
+		"THE WINDMILL. The sails drink the sun, too." "Fresh milk at the door."
+	sign @frost-cavern-sign
+		"NORTH: FROST CAVERN." "It is colder inside than out. Yes, really."
+	sign @route-17-sign
+		if abomasnow free: "EAST: ROUTE 17, the MAMOSWINE WAY." "MAMOSWINE is at work."
+		else: "EAST: ROUTE 17, the MAMOSWINE WAY." "CLOSED WHILE MAMOSWINE IS AWAY."
+
+	# ---- the professor beyond the bridge: two old tales
+	person SYCAMORE sycamore @sycamore, faces left, until broadcast heard
+		before scene Two old tales: "Hm. A tree, and an egg. A tree, and an egg..."
+		before abomasnow free: "I shall read here a little longer. The cold keeps one awake." "The road east is shut, I hear. Ask the man out on that road."
+		then: "MAMOSWINE is back? Then ANISTAR is open to you." "Look at the SUNDIAL for me. Nobody knows who put it there."
+	person DEXIO dexio @dexio, faces left, until broadcast heard
+		before scene Two old tales: "The professor is thinking. One can hear it."
+		then: "I carry the books." "He carries the thoughts. The books are heavier."
+	scene Two old tales   once, step on @20,16..@20,17, until broadcast heard
+		SYCAMORE !
+		you walk to @24,17
+		SYCAMORE faces you
+		SYCAMORE "{player}! You come at the right moment. DEXIO, read it once more."
+		DEXIO faces you
+		DEXIO "In the north there stood a white tree, and it had antlers for branches."
+		DEXIO "When it woke, all that was tired grew young again. Then it gave its light away and was a tree once more."
+		SYCAMORE "And the other page?"
+		DEXIO "In the north there hung a black egg. When it opened, two wings came out, and a tail like a third."
+		DEXIO "It drew breath, and all that lived near it breathed out for the last time. Then it slept again."
+		SYCAMORE "One gives life, one takes it. And both of them sleep, as a tree or an egg, for a thousand years."
+		SYCAMORE "The last thousand years are nearly over. That is what troubles me."
+		DEXIO "Professor, you said you would not frighten anybody before lunch."
+		SYCAMORE "So I did. ...I once told this tale to a friend. He asked me only one thing: how it could be woken."
+		SYCAMORE "Well! You will want to go on to ANISTAR. Your sixth badge is behind you, and the seventh waits by the sea."
+		SYCAMORE "Only the road in the east is shut, I am afraid. MAMOSWINE has run away, and a very sad man stands in the road."
+
+	# ---- the road to the east: a stall, a keeper, and what was in it
+	person KEEPER hiker#keeper @mamoswine-keeper, faces left
+		before abomasnow free: "The snow on ROUTE 17 is deeper than I am tall. Only MAMOSWINE can plough it." "And both of mine have run off, north, to the FROST CAVERN! Something up there was howling."
+		before PSYCHIC BADGE: "They came down the hill as if nothing had happened." "The big one is out on the road. Climb on, he knows the way."
+		before weapon stopped: "ANISTAR and back, by midnight if need be." "If you have to run, run to my big one."
+		then: "He has ploughed that road all his life, and has never asked where it goes." "I think he likes it best that way."
+	scene The keeper calls you back   once, step on @41,30..@41,36, until abomasnow free
+		KEEPER !
+		KEEPER "Stop! Not one step further, or I dig you out in spring!"
+		you walk to @41,32
+		you face left
+		KEEPER "The road behind there is one single drift. MAMOSWINE ploughs it, and MAMOSWINE is gone."
+		KEEPER "Something howled in the FROST CAVERN. They both pricked up their ears, and off they went, straight over the fence."
+		KEEPER "The cavern is due north, past the windmill. If you go up there, look what the matter is. I am too old for the ice."
+	person MAMOSWINE MAMOSWINE#stall @mamoswine+0,1, faces down, from abomasnow free
+		"MWOOH." "It has snow on its back and does not seem to mind." "Round its neck hangs a card: DAY OFF. HIS BROTHER WORKS."
+
+	# ---- people
+	person woman_2#milk @moomoo-milk-seller, faces down
+		sells Moomoo Milk 500
+	person gentleman#pumpkin @big-nugget-man, faces down
+		if dendemille pumpkin seen: "I dream of it. It walks past the window, and the window goes dark." "What a pumpkin!"
+		if GOURGEIST in the party and not dendemille pumpkin seen: "Is that... THE pumpkin? All my life I have grown them, and never one with a face like that!" ; give Nugget "I had kept it for the finest pumpkin of my life. Here you are." ; set dendemille pumpkin seen
+		then: "I grow pumpkins. Big ones. They say there is one that walks about at night and sings." "GOURGEIST! If I could see one, just once."
+	person man#north-east @north-east-man, faces up
+		before abomasnow free: "Those are not clouds up there, that is the wind blowing snow off the cavern." "It howls louder than it did last week."
+		before weapon stopped: "Quiet up there at last." "Quiet everywhere, in fact. I do not like it."
+		then: "Up here we saw the light over GEOSENGE before we heard it." "It took eleven breaths. I counted."
+	person woman_1#field @field-farmer, faces left
+		"The frost makes the cabbage sweet." "It does not do that with my husband."
+	person little_girl#berries @berry-girl, faces right
+		"These three grow in the snow! I water them, and then the water freezes." "So I water them again."
+	person little_boy#bridge @bridge-boy, faces right
+		before kalos champion: "If you spit from the bridge, it is ice before it lands." "Mother says I am not to tell people that."
+		then: "The CHAMPION came over OUR bridge!" "I am going to stand here until it happens again."
+	person fisher#stream @stream-fisherman, faces right
+		"The stream comes out of the FROST CAVERN." "The fish in it have the coldest noses in KALOS."
+	person lass#leaves @route-15-lass, faces left
+		before broadcast heard: "On this side of the town there are still leaves on the ground." "On that side there is snow. I live in autumn, and I go to school in winter."
+		before weapon stopped: "Everyone has gone in and shut the door." "The leaves come down all the same."
+		then: "The leaves and the snow are both still here." "I checked, first thing."
+	person hiker#cavern @cavern-hiker, faces up
+		before abomasnow free: "People in red went up there, with a cage." "Very light shoes for this weather, I thought."
+		then: "The ones in red came down again. On their backs, most of the way." "I pointed out the bridge to them. Late, perhaps."
+	person old_man_1#walker @gate-road-walker, faces up
+		before abomasnow free: "My daughter lives in ANISTAR. Every Sunday I ride over." "It is the first Sunday I have stayed at home in thirty years."
+		then: "My daughter says I smell of MAMOSWINE." "I say: be glad I came."
+	person gardener#south-west @south-west-gardener, faces down
+		"Nothing grows in this bed from now until March." "I look after it, so that it knows I have not forgotten."
+	person boy#frost @frost-boy, faces left
+		if fly given: "You can FLY here from anywhere? Even in the snow?" "Then why do you ever wear a scarf?"
+		then: "I licked the lamp post once." "Do not lick the lamp post."
+
+	# ---- things
+	item Big Root @big-root
+	hidden Nugget @hidden-nugget
+	hidden Heal Ball @hidden-heal-ball
+	hidden X Speed @hidden-x-speed
+	berry Aspear @28,28
+	berry Oran @30,28
+	berry Chesto @32,28
+
+	# the stream is the one that comes out of Frost Cavern, so the same fish swim in it
+	wild water: POLIWHIRL 66, FLOATZEL 34, GLASLUG 10
+	# the engine reads the ten places in order: 1-2 Old Rod, 3-5 Good Rod, 6-10 Super Rod
+	wild rods: POLIWAG 50, POLIWAG 50, BASCULIN 35, BASCULIN 35, POLIWHIRL 30, POLIWHIRL 35, POLIWHIRL 35, BASCULIN 20, BASCULIN 5, BASCULIN 5
+
+	# ============ the CENTER
+	use center @pokemon-center-door
+		use counter()
+		use bonding(@by-the-table-west, right, X Accuracy)
+		person lass_frlg#berry @by-the-table-east, faces left
+			once: "You are shivering. Here, this is from our field." ; give Sitrus Berry "It helps when one is hurt. Against cold feet nothing helps."
+			before abomasnow free: "Half the people here are waiting for MAMOSWINE." "The other half are waiting for the first half to stop talking about him."
+			then: "They have all ridden off to ANISTAR." "I can hear the clock again."
+
+	# ============ the one who takes and the one who brings back
+	room Move House   ground LAYOUT_KALOS_ROOM_HOUSE
+		person old_man_2#deleter @by-the-table, faces right
+			move deleter
+		person old_woman#reminder @second-seat, faces left
+			move reminder
+		person woman_3#daughter @by-the-door, faces left
+			"Father makes them forget. Mother makes them remember." "Guess which of them knows where the keys are."
+		read @long-table
+			"Two cups. One is full." "Somebody has forgotten to drink it."
+		read @7,2
+			"HOW TO REMEMBER, second edition." "The first one could not be found."
+
+	# ============ seventy kinds
+	room North East House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		person man_2#bell @person-at-the-table, faces up
+			if dendemille bell given: "Does it ring when they hit something?" "Then a little of it comes back to them. I like that."
+			if caught 70 and not dendemille bell given: "Seventy kinds, and all of them well fed! Let me shake your hand." ; give Shell Bell "My wife had it round her neck when we met. She says you may." ; set dendemille bell given
+			then: "I have lived among mountains for sixty years and know seventy kinds of POKéMON by name." "Catch seventy, and we shall talk as equals."
+		person old_woman#bell @person-by-the-stove, faces right
+			before dendemille bell given: "He counts POKéMON. I count the logs." "Mine is the more useful sum."
+			then: "I heard it ring all the way down the steps." "It suits you."
+		read @books
+			"MOUNTAINS I HAVE SEEN FROM BELOW." "He has written it himself. It is good."
+
+	# ============ a boy who jumps, a girl with berries
+	room South West House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		person youngster_frlg#facade @child, faces left
+			once: "When I am ill I jump HIGHER. Mother says that is not possible. Look!" ; give TM Facade "Whoever is burnt or poisoned hits twice as hard with it. But then go to bed."
+			then: "I sneezed today, and nearly touched the ceiling."
+		person lass#leppa @table-end, faces right
+			if not dendemille gentle berry and (FARFETCH'D in the party or SCYTHER in the party or SCIZOR in the party or CUBONE in the party or MAROWAK in the party or GALLADE in the party): "Oh, you have one that can hold back! One little cut, and always a breath left over." ; give Leppa Berry "I like the gentle ones." ; set dendemille gentle berry
+			if TM Will-O-Wisp and not dendemille wisp berry: "You have that machine with the little blue flame! Show me!" ; sound heal ; "Ooooh." ; give Leppa Berry "Now I will not sleep tonight. Thank you!" ; set dendemille wisp berry
+			before dendemille gentle berry: "I give my berries to the ones that are gentle." "A SCYTHER can be, or a FARFETCH'D. They stop the sword just before it is too late."
+			before dendemille wisp berry: "Somewhere on ROUTE 14 a little blue flame hangs over the swamp." "They have made a machine of it. I would so like to see that."
+			then: "No more berries until spring." "Then you must come and be gentle again."
+		person mom#facade @cook, faces up
+			"One jumps, one gives away the berries." "I cook soup. Soup stays where it is."
+		read @books
+			"Under the bed of the boy lies a mattress." "Under the mattress lies another."
+
+	# ============ under the sails
+	room Windmill   ground LAYOUT_KALOS_DENDEMILLE_TOWN_WINDMILL
+		person old_man_1#miller @miller, faces right
+			before weapon stopped: "The wind grinds the flour, and the sun on the sails lights the lamps." "My father would have called it cheating. Then he would have sat down under the lamp."
+			then: "They shut the power off in the whole land that night. Not here." "The sails turned, and half the town sat in my mill."
+		person worker_f#milk @milk-packer, faces left
+			"Four bottles, a slip, a lid." "Give it to one that is tired. It drinks, and it looks at you like a calf."
+		person little_girl#wheel @under-the-wheel, faces up
+			"If you look up long enough, the mill stands still and YOU turn." "Try it. I have already fallen over twice."

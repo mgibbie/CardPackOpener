@@ -1,0 +1,19 @@
+# The farmhouse on Route 12.
+place Baa de Mer Ranch   kind building, ground LAYOUT_KALOS_ROOM_HOUSE, music sinnoh_MUS_DPP_ROUTE201
+	door @mat -> Route 12@farmhouse-door
+	mark books @8,1 ; mark table @3,4
+
+	person lass#ranch @second-seat, faces left
+		once: "My MAREEP follows me to school, to market and to the dentist." "Teacher says it must be this." ; give TM Attract "Try it on somebody you like. Not on the dentist."
+		then: "The dentist has asked for me to come alone."
+	person mom#ranch @by-the-books, faces down
+		before power back: "No light, no radio. We sing to the MILTANK ourselves." "They have asked us to stop."
+		before kalos champion: "A bottle for the road? It is this morning's." ; sells Moomoo Milk, Fresh Water
+		then: "For the CHAMPION the good bottle!" "You pay all the same, dear." ; sells Moomoo Milk, Fresh Water
+	person old_man_2#ranch @by-the-table, faces right
+		before weapon stopped: "SKIDDO gives milk if you ask it nicely, GOGOAT if you ask it twice."
+		then: "I lay down in the hay with the herd that night." "If the world ends, I said, then warm."
+	person child-m#ranch @by-the-door, faces up
+		"I am not allowed to ride indoors any more." "The lamp was old anyway."
+	read @books "THE GOOD SHEPHERD'S YEAR. All the pages about winter are chewed."
+	read @table "Bread, butter, and cheese in the shape of a SKIDDO."

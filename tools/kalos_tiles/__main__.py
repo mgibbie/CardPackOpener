@@ -14,7 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'mapkit')]
-SETS = [s for s in ('town', 'city', 'routes', 'lumiose', 'landmarks', 'castle', 'palace', 'coast', 'island', 'harbour', 'hills', 'wood', 'forest', 'plant', 'snow', 'crystal', 'rooms', 'shop', 'center',
+SETS = [s for s in ('town', 'city', 'routes', 'lumiose', 'landmarks', 'castle', 'palace', 'coast', 'island', 'harbour', 'hills', 'wood', 'forest', 'plant', 'snow', 'crystal', 'rooms', 'shop', 'stall', 'center',
                     'cafe', 'boutique', 'office', 'hotel', 'keep', 'court', 'tower', 'league', 'ruin', 'kitchen', 'haunt', 'laboratory', 'lysandre', 'powerhouse', 'station', 'aquarium',
                     'prism', 'maison', 'gymweb', 'gymrock', 'gymrink', 'gymtree', 'gymdoll', 'gymstars', 'gymice') if os.path.exists(os.path.join(HERE, s + '.py'))]
 

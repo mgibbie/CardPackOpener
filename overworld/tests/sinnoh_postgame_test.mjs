@@ -37,7 +37,9 @@ const isFake = id => (species[id]?.num || 0) <= 0;
 const fakemon = Object.keys(species).filter(id => isFake(id) && (species[id].learnset || []).length);
 const elsewhere = new Set();
 const note = slots => { for (const s of slots || []) if (s && s.id) elsewhere.add(s.id); };
-for (const t of Object.values(base)) for (const g of Object.values(t)) note(g && g.slots);
+// not the regions past SINNOH: they open after these tables do, and may have the same fakemon (KALOS: MOUNTAM, BUBBALO and three more)
+const LATER = J('../regions_extra.json').map(r => `MAP_${r.region}_`);
+for (const [map, t] of Object.entries(base)) if (!LATER.some(l => map.startsWith(l))) for (const g of Object.values(t)) note(g && g.slots);
 for (const t of Object.values(DAYNIGHT)) for (const ph of Object.values(t)) for (const slots of Object.values(ph || {})) note(slots);
 for (const t of Object.values(FREM_NIGHT)) note(t.land && t.land.night);
 for (const t of Object.values(POSTGAME)) for (const v of Object.values(t)) { if (Array.isArray(v)) note(v); else for (const slots of Object.values(v || {})) note(slots); }

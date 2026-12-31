@@ -1,0 +1,27 @@
+# The lane between the two towns: clipped cones, two benches, and people with time.
+place Route 1   kind route, ground LAYOUT_KALOS_ROUTE1
+	south -> Vaniville Town, offset -3
+	north -> Aquacorde Town, offset -7
+	mark west-bench @5,9 ; mark east-bench @14,9
+
+	sign @route-sign
+		"ROUTE 1, VANIVILLE PATHWAY." "Please walk between the cones, not over them."
+	sign @town-ahead-sign
+		"NORTH: AQUACORDE TOWN." "You can smell the bread from here."
+
+	person ODILE old_woman#cones @9,7, faces left
+		before letter read: "I clip these cones by eye." "My eye leans to the left. So do they."
+		before kalos champion: "Five of you, off to see the GYMS!" "Walk in a straight line for me. I cannot cut one."
+		then: "They want one cut like you." "I have the cap already."
+	person RAOUL man#walker @crossing, wanders 1
+		before friends called: "Down to VANIVILLE and up again, every day." "I meet the same six people."
+		before starter chosen: "Four young people passed me at a run." "With a box! I got out of the way."
+		if broadcast heard and not weapon stopped: "He spoke in my kitchen, on my screen." "I walk twice as far today."
+		then: "Now I meet seven people. You count."
+	person little_boy#stones @16,16, faces up
+		"This bush is round. That one is pointed." "I have asked them why. They will not say."
+	read @west-bench
+		"IN MEMORY OF A LONG LUNCH." "The brass plate is warm from the sun."
+	read @east-bench
+		before parade over: "Somebody forgot a glove here." "Somebody else has put it on the armrest."
+		then: "The glove is gone." "There is a flower in its place."

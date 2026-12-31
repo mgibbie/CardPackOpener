@@ -33,6 +33,7 @@ How to design a map, and how to judge one, is in the skill `.claude/skills/map-m
 | `beside emerald Cave 513` | what the real maps have on the four sides of a tile |
 | `relay emerald [Route101 ..] [--rules-only] [--wrong 20]` | turns real maps into letters, lays them again, counts the tiles that come out the same |
 | `learn [emerald]` | makes the files of `learned/` again |
+| `python -B -m tools.mapkit.moving KALOS --data <tilesets> --out <folder> [--look pics]` | (its own command, from the root of the tree) makes and checks what moves in a region's own tilesets; see What moves |
 | `examples [--out folder] [--no-pictures]` | lays every plan of `examples/` again: the small pictures and `examples/laid`, which the test reads |
 
 The games are `emerald` (Hoenn), `firered` (Kanto) and `sinnoh`. A plan may say `hoenn` and `kanto`.
@@ -53,6 +54,8 @@ jungle, and six rooms (see Rooms). `examples/region` is a little world of four m
 | `height` | optional rows of digits at full size, `.` where the kit should count |
 | `shelves` | the easy way to a mountain: a list of outlines, each a list of corners `[x, y]`; see Heights |
 | `lowest` | the elevation of the lowest ground: 3, or 5, 7 .. when the map goes on from its neighbour's upper level |
+| `levels` | elevations said outright, `[x0, y0, x1, y1, elevation]`, over all others. For a wooden bridge out of a real set: its planks lie in the upper layer, and the engine draws only heights 4, 6, 8, 10 and 12 over that. So the deck is 4 (15 where one also swims under it) and the ground before both its ends 0, which joins any two heights |
+| `lit` | corners `[x0, y0, x1, y1]` of a dark wood (KalosForest) whose trees, grass and road stand in the sun: name a few, stepped, where it ends at a sunny map, so that the shade follows the crowns and not the border |
 | `steps` | how many rows deep a cliff without numbers is (2) |
 | `walls` | rock goes on above the highest ground, as in a cave (on for caves) |
 | `stamps` | `{"what": "center", "door": [6, 10], "warp": ["MAP_X", 0]}`, or `x` and `y` of its top left corner in place of `door` |
@@ -227,6 +230,8 @@ two heights at the border, a road that stops or is shifted there (it may go on a
 does not lead back; a map nobody can come to. **Look**: a second way by water, one side open and the other shut, trees beside rock at the border and the like.
 Each map's own fails count too; `lay` on the plan shows them in full. Ends 1 when something fails.
 
+The last step is the motion: new maps bring new things into use, so run `tools.mapkit.moving` again (What moves). The region is finished when it says "no faults".
+
 `--so-far` lists maps without a plan and does not fail them; an exit to one of them counts as open from its `from` to its `to`. `--only` takes the names of a few maps, with what they join. `--dry` writes no layouts.
 `--out` makes `region.png` (all maps where they join, four pixels to a tile, rooms below, grey what has no plan) and `seams/`, a picture across each join
 at the game's size, with what is wrong ringed. `--maps FOLDER` writes what was laid as the game reads it (`maps/`, `layouts/`, `map_index.json`), with every
@@ -252,6 +257,7 @@ the road at the same width. Copy the last two rows of the neighbour's plan as yo
 | `stamps.py`, `learned/stamps.json` | buildings read out of the real maps round their doors: tiles, what blocks, elevations, door |
 | `plan.py` | reads a plan, builds and writes the two JSON files |
 | `spots.py` | the names of a place, written and checked |
+| `moving.py`, `tools/<region>_tiles/moving.py` | what moves in the tilesets we draw ourselves: the kit, and a region's table |
 | `region.py`, `examples/region` | a whole region: the atlas, the seams, the doors, its pictures |
 | `ground.py` | a finished map as kinds of ground, and where one can walk |
 | `checks.py`, `style.py`, `learned/style.json` | the checks |
@@ -316,6 +322,53 @@ of their own; a neighbour seen in the plain colour counts as seen in the others.
    `letters .. --out` shows whether they are right.
 4. There are no real maps to learn from, so the neighbours are not checked and the report says so. Its buildings go into the
    table under `things`, with `door`. When a few good maps of it exist in the data, `learn` takes them like any others.
+5. Write its `tools/<region>_tiles/moving.py`, what of it moves. The region is not finished before that; see What moves.
+
+## What moves
+
+Water, falls, fire and lights move in this game, in the regions we draw ourselves too. `overworld/tile_motion.js` plays a film for each tileset,
+`<stem>_anim.json` beside its other files; `anim_index.json` lists the tilesets that have one. The films of the source games come from
+`tools/gen_tile_motion.py`, those of our own regions from here:
+
+    python -B -m tools.mapkit.moving KALOS --data <folder with the tilesets> --out <folder> --look <folder for the pictures>
+
+It reads `tools/kalos_tiles/moving.py` (the table), `sheets/kalos_*.json` (which tiles a thing is made of) and the laid maps (which are used), draws the
+frames from the sheet's own pixels and writes the films. `--games` names the folder with `emerald_general_anim.json` when `overworld/data` has none yet,
+`--tree` another checkout, `--only <regex>` does a few sets.
+
+**The table** is plain data. `MOVES` has lines `(sets, things, motion)`, the first that fits counts: both are regular expressions, a thing is a stamp's name
+or `L:<letter> <name>`. `STILL` has lines `(sets, things, why)`. A motion names what is done to which ink:
+
+| do | for |
+| --- | --- |
+| `swell`, `glint` | water and lava: the surface rolls, short light dashes come and go on it |
+| `roll`, `drift` | falls, pipes, belts, bubbles, rain: the picture runs round, or the ink runs over the ground behind it |
+| `sway` | flames, steam, reeds, flowers; with `side` a flag |
+| `pulse`, `twinkle` | lamps, lines of light, crystals; stars, keys, small lights on a machine |
+| `spin`, `rings` | a wheel; a portal, a reactor, the rings in a basin |
+
+The head of `moving.py` lists every word. Kalos's table has an example of each.
+
+**What moves by itself**: tiles copied unchanged from a source game's set get that game's frames, and a first set that keeps General's water, flowers and
+falls at General's numbers moves as Hoenn does. A copy with one pixel changed does not. Emerald's foam goes to tiles at the water only. When your first set
+draws a group of General's with a palette of its own, `FOAM` in the table says which entries stand for General's (`{group: {entry: entry}}`); without it the foam is brown.
+
+**The checks** (ends 1 when one fails): the first frame is the sheet's own picture; the loop closes; no tile is in two films; every block a map uses that is
+called water, fall, lava, fire, torch, candle, steam, belt and the like, or that the engine treats as water, moves or has its reason in `STILL`; no large
+surface changes its light more than three times a second.
+
+**What to know while drawing the sheet**
+
+- Frames cost no room in the sheet. Tiles do: a tile that a moving and a still thing share stays still, and the report names it (`still: 2 tiles of ..`).
+  Give the flame, the lamp's glass and the water's edge tiles of their own.
+- Open water is one body. Its film is drawn over the whole surface and cut into tiles, so its blocks fit; a tile used mirrored in one place and not in another cannot.
+- Emerald's pace is calm: water eight frames at 268 ms, flames 134 ms, flowers 268 to 402 ms. A lamp rests longer than it changes.
+- Look at every strip at 4x beside Emerald's, and draw again: ink that takes the stone along (say `part`, the piece in pixels), light that blinks all at once
+  (say `by` and `long`), dashes that all vanish in one frame.
+
+`node overworld/tests/region_motion_test.mjs` holds the table against the sheets and the maps, also before the region's data is live; with
+`DATA="<films>;<tilesets>;<Emerald's films>"` it reads the films too, with `REGION` one region, with `TREE` another checkout. When the region goes live its films go to
+`overworld/data/tilesets` with the tilesets, and its names are added to the `anim_index.json` there, not written over it.
 
 ## How good it is
 

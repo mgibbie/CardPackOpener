@@ -85,10 +85,26 @@ COMMON = {
 }
 
 
+# shops as big as a common one, but furnished with what they sell, on a plan of their own
+FITTED = {
+    'KalosCyllageCity_BicycleShop': ('Shop', "two bicycles for sale, and a third whose wheel a boy keeps turning"),
+    'KalosLumioseCity_StoneEmporium': ('Shop', "stones on velvet under glass"),
+    'KalosLumioseCity_Herboriste': ('Shop', "bunches of bitter herbs over the jars"),
+    'KalosLumioseCity_LotoIdCenter': ('Stall', "the wheel of the daily draw, taller than its owner"),
+    'KalosLumioseCity_JuiceShoppe': ('Stall', "three glass tanks of juice, and crates of fruit"),
+    'KalosLumioseCity_GaletteStand': ('Stall', "the hot irons, and four clocks that have stopped"),
+    'KalosLumioseCity_CoiffureClips': ('Boutique', "mirrors with lamps, a red chair before each"),
+    'KalosLumioseCity_FriseurFurfrou': ('Boutique', "a FURFROU on the table, half done"),
+}
+
+
 def room(name, place, layout, memo=None):
     """a map that uses one of the shared rooms"""
     assert name not in MAPS, name
     w, h, kind, sheet, m = COMMON[layout]
+    if name in FITTED:
+        fit, memo = FITTED[name]
+        sheet, layout = inside(fit), None
     MAPS[name] = dict(name=name, place=place, kind=kind, size=[w, h], sheet=sheet, memorable=memo or m, shared=layout)
     return name
 
@@ -153,6 +169,8 @@ ROOM_SHEETS = {
     'KalosKitchen': 'LOST HOTEL, the south: a dead kitchen and its cellar',
     'KalosHaunt': 'the SCARY HOUSE of Route 14',
     'KalosTower': 'TOWER OF MASTERY inside: pale stone, the giant statue, a ramp, the roof in the sky',
+    'KalosShop': 'shops: balls, bottles, bicycles, herbs, stones',
+    'KalosStall': 'the lottery office, the juice bar and the GALETTE STAND',
 }
 
 # ------------------------------------------------------------------ A. Vaniville to Santalune, and Routes 4 and 22
@@ -257,28 +275,28 @@ floors(L + '_SycamoresLab', P, 'hall', inside('Laboratory'), (
     ('3F', 15, 11, 'the professor\'s desk under the skylight')), SE, 'sycamores-lab-door')
 own(L + '_PRVideoStudio', P, 'hall', 15, 10, inside('Office'), 'a stage with a painted sky and one camera')
 door(SW, 'pr-video-studio-door', L + '_PRVideoStudio')
-lum(SE, 'CoiffureClips', 'BOUTIQUE', 'three barber\'s chairs in a row')
+lum(SE, 'CoiffureClips', 'BOUTIQUE')
 lum(SW, 'RestaurantLeNah', 'RESTAURANT', 'the paint is new, the cloths are not')
 lum(SW, 'CafeIntroversion', 'CAFE', 'every table has just one chair')
 lum(SE, 'CafeSoleil', 'CAFE', 'film posters, and DIANTHA\'s table by the window')
 lum(SW, 'CafeShutterbug', 'CAFE', 'photographs on strings above the tables')
-lum(VE, 'StoneEmporium', 'STORE', 'stones that glow in their cases')
-lum(VE, 'Herboriste', 'STORE', 'bunches of bitter herbs from the beams')
-lum(VE, 'FriseurFurfrou', 'BOUTIQUE', 'a FURFROU on the table, half done')
+lum(VE, 'StoneEmporium', 'STORE')
+lum(VE, 'Herboriste', 'STORE')
+lum(VE, 'FriseurFurfrou', 'BOUTIQUE')
 own(L + '_BoutiqueCouture', P, 'mart', 17, 11, inside('Boutique'), 'a guard at the door and prices nobody says aloud')
 door(VE, 'boutique-couture-door', L + '_BoutiqueCouture')
 floors(L + '_LumiosePress', P, 'house', inside('Office'), (
     ('1F', 15, 10, 'yesterday\'s front page, framed'), ('2F', 15, 10, 'ALEXA\'s desk under a hill of paper')), ES, 'lumiose-press-door')
-lum(ES, 'LotoIdCenter', 'STORE', 'the wheel with the day\'s number')
+lum(ES, 'LotoIdCenter', 'STORE')
 lum(ES, 'CafeRouleau', 'CAFE')
 lum(AU, 'PokeBallBoutique', 'STORE', 'one ball to a cushion')
-lum(AU, 'JuiceShoppe', 'STORE', 'a press that sings, and berries in baskets')
+lum(AU, 'JuiceShoppe', 'STORE')
 lum(AU, 'RestaurantLeYeah', 'RESTAURANT', 'candles, and a waiter for every table')
 lum(HI, 'RestaurantLeWow', 'RESTAURANT', 'a chandelier over the only free table')
 lum(HI, 'CafeUltimo', 'CAFE')
 floors(L + '_CafesOffice', P, 'house', inside('Office'), (
     ('1F', 13, 9, 'a porter who knows every name'), ('4F', 13, 9, 'a room full of coffee samples')), HI, 'cafes-office-door')
-lum(NE, 'GaletteStand', 'STORE', 'the hot plate, and a queue marked on the floor')
+lum(NE, 'GaletteStand', 'STORE')
 lum(NW, 'CafeTriste', 'CAFE', 'rain painted on the window')
 lum(NE, 'CafeAction', 'CAFE', 'fencing swords crossed over the counter')
 own(L + '_BattleInstitute', P, 'hall', 17, 13, inside('Office'), 'two halves, single and double, and a scoreboard between')
@@ -391,7 +409,7 @@ out(GC + '_Mine', P, 'cave', 40, 26, 'KalosCrystal', 'rails, a tipped cart, and 
 door(R9, 'cave-mouth', GC + '_Passages', 'mouth'); door(GC + '_Passages', 'mine-way', GC + '_Mine', 'passages-way')
 P = 'Cyllage City'; CY = 'KalosCyllageCity'
 out(CY, P, 'city', 75, 56, 'KalosCoast', 'cliffs with doors in them over a harbour of small boats')
-center(CY, P); shared(CY, P, 'BicycleShop', 'STORE', 'bicycles hung from the ceiling')
+center(CY, P); shared(CY, P, 'BicycleShop', 'STORE')
 shared(CY, P, 'QuizHouse', 'HOUSE'); shared(CY, P, 'MassageHouse', 'PARLOUR', 'one long couch')
 shared(CY, P, 'Boutique', 'BOUTIQUE'); hotel(CY, P, 'HotelCyllage'); shared(CY, P, 'HealingCafe', 'CAFE')
 shared(CY, P, 'SouthEastHouse', 'STONE_HOUSE'); shared(CY, P, 'WaterHouse', 'COTTAGE', 'the sea seen through the floor boards')

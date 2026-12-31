@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_KALOS_FLARE_HQ_ENTRANCE","spots":{"lysandre":[7,4],"player":[7,7],"lysandre-leaves":[7,3]},"doors":{"lift":{"at":[[7,2]],"from":"up"},"mat":{"at":[[6,11],[7,11]],"from":"down"}},"areas":{"before-the-lift":[4,3,10,4]},"edges":{}}
+{"layout":"LAYOUT_KALOS_FLARE_HQ_ENTRANCE","spots":{"lysandre":[7,4],"player":[7,6],"lysandre-leaves":[7,3]},"doors":{"lift":{"at":[[7,2]],"from":"up"},"mat":{"at":[[6,11],[7,11]],"from":"down"}},"areas":{"before-the-lift":[4,3,10,4]},"edges":{}}

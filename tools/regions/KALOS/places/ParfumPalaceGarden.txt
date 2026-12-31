@@ -1,0 +1,132 @@
+# Four hedge mazes round a fountain. The FURFROU hides in the north-west one and has to be driven into its dead end.
+place Parfum Palace Garden   kind route, ground LAYOUT_KALOS_PARFUM_PALACE_GARDEN, section Parfum Palace
+	door @palace-back-door -> Parfum Palace 1F@garden-door
+
+	sign @garden-sign
+		"THE GARDEN OF PARFUM PALACE." "Four mazes. Lost visitors are collected at six."
+
+	# ---- 1. SHAUNA by the bridge, and a white tail behind the hedge
+	person SHAUNA shauna#bridge @shauna, faces left, from furfrou lost, until furfrou bolted
+		before furfrou seen: "I saw something white in the maze to the north-west!" "You can get in by the gap at its bottom, or by the side."
+		then: "It is quick! It went round to the far corner." "Try again. I will watch from here."
+	person FURFROU FURFROU#first @furfrou-first, faces left, from furfrou lost, until furfrou seen
+		cry FURFROU ; "It wags its tail and will not be touched."
+	scene A white tail   once, step on @15,18, @11,20, if furfrou lost and not furfrou seen
+		FURFROU !
+		cry FURFROU
+		"FURFROU barks once, and is gone between the hedges."
+		FURFROU vanishes
+		set furfrou seen
+		SHAUNA "The corner! It ran up to the corner in the west!"
+	person FURFROU FURFROU#north @furfrou-north, faces down, from furfrou seen, until furfrou bolted
+		cry FURFROU ; "It is off again before you can hold it."
+
+	# ---- 2. it gets away by the gap; so somebody must stand in the gap
+	scene Out by the gap   once, step on @7,17, @5,18, if furfrou seen and not furfrou bolted
+		FURFROU !
+		cry FURFROU
+		"It is past you like a white wind, and out by the gap at the bottom."
+		FURFROU vanishes
+		SHAUNA "Oh no! {player}! Come down to the gap, I have an idea!"
+		SHAUNA vanishes
+		set furfrou bolted
+	person SHAUNA shauna#asks @8,24, faces down, from furfrou bolted, until gap held
+		"It slipped back in. It thinks this is a game."
+	scene Somebody in the gap   once, talk to SHAUNA#asks, if furfrou seen and furfrou bolted and not gap held
+		SHAUNA "It only got away because this gap was open. It has gone back in, the rascal."
+		SHAUNA "I could stand in it! Then you go in by the side, on the east, and all the way round."
+		ask "Shall SHAUNA stand in the gap?"
+			yes: SHAUNA "One hedge, coming up!"
+			no:
+				SHAUNA "No? Then I will wait here until you say yes. I am quite sure of this."
+				end for now
+		black
+		SHAUNA vanishes
+		set gap held
+		light
+		"SHAUNA squeezes into the gap and spreads her arms."
+	person SHAUNA shauna#gap @shauna-gap, faces up, from gap held, until furfrou found
+		before furfrou cornered: "Nobody gets past me! Not even you, silly." "Go in by the side, on the east, and come at it from the corner."
+		then: "It is in the dead end! Go and talk to it, gently!"
+
+	# ---- 3. round the corner, down the west side, and into the dead end
+	person FURFROU FURFROU#west @furfrou-west, faces right, from gap held, until furfrou cornered
+		cry FURFROU ; "It looks at the gap, and at SHAUNA in it."
+	scene Into the dead end   once, step on @5,18, if furfrou seen and furfrou bolted and gap held and not furfrou cornered
+		FURFROU !
+		cry FURFROU
+		"It runs for the gap, and there stands SHAUNA."
+		SHAUNA "Oh no you do not!"
+		black
+		FURFROU vanishes
+		set furfrou cornered
+		light
+		SHAUNA "It turned round and ran into the dead end, in the middle! We have it!"
+	person FURFROU FURFROU#dead-end @furfrou-dead-end, faces left, from furfrou cornered, until furfrou found
+		"It has nowhere left to run."
+	scene Good dog   once, talk to FURFROU#dead-end, if furfrou seen and furfrou bolted and gap held and furfrou cornered and not furfrou found
+		cry FURFROU
+		"FURFROU looks left. FURFROU looks right."
+		"Then it sits down in the mud and gives you its paw."
+		FURFROU heart
+		black
+		FURFROU vanishes
+		SHAUNA vanishes
+		light
+		set furfrou found
+		"It trots off to the fountain in the south, with SHAUNA behind it."
+
+	# ---- 4. the owner by the fountain
+	person OWNER gentleman#fountain @owner, faces down, from furfrou found, until fireworks ready
+		"My FURFROU!"
+	person BUTLER sinnoh_waiter#fountain @butler, faces down, from furfrou found, until fireworks ready
+		"I shall need more towels."
+	person SHAUNA shauna#fountain @21,31, faces up, from furfrou found, until fireworks ready
+		"Look at him! He is hugging it, mud and all!"
+	person FURFROU FURFROU#fountain @22,31, faces up, from furfrou found, until fireworks ready
+		cry FURFROU ; "It is muddy up to the ears, and very happy."
+	scene The owner is happy   once, talk to OWNER, if furfrou found and not fireworks ready
+		OWNER "There it is! Look at it. It has never been so dirty. It has never looked so pleased."
+		BUTLER "Neither have you, sir."
+		OWNER "This calls for something large. Butler! The fireworks!"
+		BUTLER "It is noon, sir."
+		OWNER "Then they must be large fireworks!"
+		SHAUNA "Fireworks! {player}, from the balcony, upstairs! We will have the best place in KALOS!"
+		black
+		OWNER vanishes
+		BUTLER vanishes
+		SHAUNA vanishes
+		FURFROU vanishes
+		light
+		set fireworks ready
+	person BUTLER sinnoh_waiter#rockets @fireworks, faces down, from fireworks ready, until flute won
+		"Please stand well back." "Better still, go up to the balcony. The master is counting on it."
+
+	# ---- the visitors
+	person gentleman#walk @19,26, faces right
+		before flute won: "The fountain is the middle. All four mazes look at it." "Whoever sees the fountain is not lost."
+		then: "One of those rockets landed in my tea." "It fizzed. I finished it."
+	person beauty#maze @34,33, faces up
+		"Left, left, left. That is what they told me." "I have been past this leaf nine times."
+	person woman_1#east @39,24, faces left
+		before weapon stopped: "Water, hedge, water, hedge." "I came to count my worries, and I count hedges."
+		then: "The hedges leaned over that day, all to the south." "The gardener has straightened them with a string."
+	person old_man_2#pond @14,11, faces down
+		"The fish here are fat and will not take bread." "They have been served cake."
+	person fisher#pond @29,11, faces down
+		"I was told no fishing. I was also told it by a man with a rod."
+	person woman_3#fountain @26,25, faces up
+		before kalos champion: "They say a coin in the fountain brings luck." "They also say who empties it on Sundays."
+		then: "I threw a coin for you, before your fight with DIANTHA." "You owe me one coin."
+
+	# ---- things
+	item HM Cut @hm01
+	item Super Potion @super-potion
+	item Guard Spec @guard-spec
+	item Antidote @antidote
+	hidden X Special @hidden-x-sp-atk
+	hidden Protein @hidden-pretty-wing
+	hidden Rare Candy @hidden-rare-candy
+
+	wild water: GOLDEEN 50, SELKID 25, MAGIKARP 25
+	wild rods: MAGIKARP 40, GOLDEEN 35, GYARADOS 15, SEAKING 6, CORPHISH 3, CRAWDAUNT 1

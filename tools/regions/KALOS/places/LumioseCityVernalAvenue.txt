@@ -1,0 +1,133 @@
+# The south-east spoke: stones, herbs, cut FURFROU and dear clothes. Its north end looks at PRISM TOWER.
+place Lumiose City Vernal Avenue   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_VERNAL_AVENUE, section Lumiose City
+	south -> Lumiose City South Boulevard East, offset 8
+	north -> Lumiose City Centrico Plaza, offset 0
+	door @stone-emporium-door -> room Stone Emporium
+	door @herboriste-door -> room Herboriste
+	door @friseur-furfrou-door -> room Friseur Furfrou
+	door @boutique-couture-door -> room Boutique Couture
+
+	sign @vernal-avenue-sign "VERNAL AVENUE, the avenue of spring." "Stones, herbs, haircuts. Mostly for POKéMON."
+	sign @boutique-sign "BOUTIQUE COUTURE." "Not everything has a price. Do ask, and turn pale."
+	sign @herboriste-sign "THE HERBORISTE." "It is bitter. It helps."
+	sign @centrico-plaza-sign
+		before power back: "CENTRICO PLAZA and PRISM TOWER." "A slip is pasted across it: CLOSED. NO LIGHT."
+		then: "CENTRICO PLAZA and PRISM TOWER."
+
+	# ---- the last shutter before PRISM TOWER
+	shut @14,2..@19,2, back down, until power back "The shutter is down. Behind it stands PRISM TOWER, black as a tree." "A slip of paper: NO LIGHT. DO NOT KNOCK."
+	opens @14,0..@19,0 when power back, shut tile 851
+	opens @14,1..@19,1 when power back, shut tile 852
+
+	# ---- the inventor and his sister look at a dark tower
+	person CLEMONT clemont#vernal @clemont-meeting, faces up, until power back
+		once: "The tower is whole. I listened to every cable in it." "The current stops somewhere outside the city."
+		then: "I look after that tower. When it works." "No light, no lift, no GYM. The power is made out past the coast."
+	person BONNIE bonnie#vernal @18,25, faces left, until power back
+		"He has not slept. Nor has his arm." "The metal one, I mean. It twitches."
+	scene The inventor and his sister   once, step on @14,27..@19,27, until power back
+		BONNIE !
+		BONNIE faces you
+		BONNIE "Clem! Somebody with six POKé BALLS! And a champion's face!"
+		you walk to @clemont-meeting+0,1
+		you face up
+		CLEMONT faces you
+		CLEMONT "BONNIE, one does not count a stranger's belt." "Good day. I am CLEMONT, and that dark thing is my GYM."
+		CLEMONT "I built a machine to find the fault. It found the fuse, and ate it."
+		BONNIE "He is the LEADER! Come back when it is light, and he will battle you!"
+		CLEMONT "The light of this city is made at the POWER PLANT, far off, past the coast." "The road there is a long way round."
+		CLEMONT "Somebody ought to look. I cannot leave her alone with the machines."
+
+	# ---- the people
+	person ODILON sinnoh_policeman#couture @guard-of-the-boutique, faces down
+		before VOLTAGE BADGE: "You may go in. You may look at the carpet." "Past the ropes one needs a name in this city."
+		then: "Ah! A badge of LUMIOSE. Do go in." "Madame will pretend that she has always known you."
+	person woman_3#window @lady-at-the-window, faces up
+		before kalos champion: "That gown costs as much as my flat." "I like the gown better."
+		then: "They have put a red cap in the window. A cap!" "It costs as much as the gown."
+	person JADE sinnoh_middle_aged_woman#stones @stone-collector, faces down
+		before kalos champion: "I bought a LEAF STONE for my mantelpiece." "My GLOOM looked at it, and now I have a VILEPLUME."
+		then: "VILEPLUME looks at the mantelpiece every day." "I have put a clock there."
+	person old_woman#herbs @woman-of-the-herbs, faces up
+		"The bitterest root is the best one." "The same goes for husbands. Mine was a saint."
+	person ZOE lass_frlg#vernal @lass, faces up
+		before power back: "On clear evenings one saw the tower from here, all gold." "Now one sees where it is not."
+		before weapon risen: "All gold again! I came out in my slippers."
+		before weapon stopped: "The tower blinks. Is it afraid as well?"
+		then: "It is all gold, and nobody looks up any more." "I do. Every evening."
+	person SYLVIANE sinnoh_socialite#furfrou @woman-with-a-furfrou, faces right
+		"PRINCE had the diamond cut last month, and the star before that." "He would like to be a dog for once."
+	person FURFROU FURFROU#prince @7,26, faces down
+		cry FURFROU ; "It holds its head very still, as if it carried a tray."
+	person little_boy#tower @boy-looking-at-the-tower, faces up
+		before power back: "The shutter went rrrrr and then bang." "I want it to do it again."
+		then: "I counted the lamps up to a hundred." "Then I had to begin again, because of a moth."
+
+	# ============ stones
+	room Stone Emporium   ground LAYOUT_KALOS_LUMIOSE_CITY_STONE_EMPORIUM
+		person clerk#stones @seller, faces right
+			"They were in the ground for a long time. They are patient. So am I."
+			sells Fire Stone 3000, Water Stone 3000, Leaf Stone 3000
+		person HECTOR old_man_1#mega @customer, faces down
+			before professor beaten: "I sell something that you cannot see yet." "SYCAMORE knows about it. Ask him what he studies."
+			before VOLTAGE BADGE:
+				"Stones for the great ones of KANTO. Real ones. 500000 each." "You think that is dear? Then nobody here knows you yet."
+				sells Venusaurite 500000, Charizardite X 500000, Charizardite Y 500000, Blastoisinite 500000
+			before kalos champion:
+				"They talk of you in the cafés now." "For people one talks of, it is 100000."
+				sells Venusaurite 100000, Charizardite X 100000, Charizardite Y 100000, Blastoisinite 100000
+			then:
+				"The CHAMPION, in my corner! 10000." "My wife says that I should give them away. She does not know about the 10000."
+				sells Venusaurite 10000, Charizardite X 10000, Charizardite Y 10000, Blastoisinite 10000
+		read @case "Stones on velvet. The dearest of them is holding the door."
+
+	# ============ herbs
+	room Herboriste   ground LAYOUT_KALOS_LUMIOSE_CITY_HERBORISTE
+		person clerk#herbs @seller, faces right
+			"Hold your nose and swallow. And tell your POKéMON that you are sorry."
+			sells Energy Powder 500, Energy Root 1200, Heal Powder 300, Revival Herb 2800
+		person BLAISE old_man_2#herbs @customer, faces down
+			before weapon stopped: "One spoon of this, and you forget your cough." "You think only of the spoon."
+			then: "She sold out of the powder for nerves in one night." "I took the root for mine. I still taste it."
+		person TOUR GUIDE tourist-m#ticket @by-the-jars, faces down, from looker calls, until case one closed
+			before ticket herboriste:
+				"Dear visitors! On your left, herbs. On your right, the same herbs." "His beard hangs from one ear."
+				sound item_get
+				"He pushes a LOOKER TICKET into your pocket and looks at the ceiling."
+				set ticket herboriste
+			then: "I do not know you. I am a visitor. I like herbs."
+		read @jars "Dried leaves in glass jars." "One jar says: NOT TEA. NOT AGAIN."
+
+	# ============ the barber of FURFROU
+	room Friseur Furfrou   ground LAYOUT_KALOS_LUMIOSE_CITY_FRISEUR_FURFROU
+		person FERNAND man_2#furfrou @seller, faces down
+			if FURFROU in the party and money 500:
+				ask "What a coat! A wash and a cut for your FURFROU is 500."
+					yes: take money 500 ; black ; "Snip, snip. Brush. Snip." ; light ; cry FURFROU ; "It looks at itself for a long time, and is content."
+					no: "There is a tangle behind the left ear. I only mention it."
+			if FURFROU in the party: "A cut is 500." "For nothing I can say something nice about the tail."
+			then: "I cut FURFROU and nobody else." "A LILLIPUP came in once. We do not speak of it."
+		person CORALIE woman_1#furfrou @customer, faces right
+			if FURFROU in the party and not coralie moved: "Yours still has the look of the meadow about it. How lovely!" "Take this. Mine faints only from vanity." ; give Max Revive ; set coralie moved
+			before coralie moved: "Two hours under the brush, and he has not moved." "Bring me a FURFROU of your own, and we will compare."
+			then: "Mine asked for the same cut as yours." "I know what that look means."
+		read @table
+			cry FURFROU ; "A FURFROU on the table, in front all curls, behind still a meadow." "It wears that well."
+		read @mirror "Lamps all round it, and nose prints along the bottom."
+		read @pole "A striped pole. Under it hang drawings of cuts: STAR, HEART, DIAMOND." "And a last one, a cube, crossed out."
+
+	# ============ dear clothes
+	room Boutique Couture   ground LAYOUT_KALOS_LUMIOSE_CITY_BOUTIQUE_COUTURE
+		shut @gap-left..@gap-right, back down, until VOLTAGE BADGE by VICTOR "Behind this point, one is somebody." "A badge from the tower would do."
+		person VICTOR sinnoh_policeman#ropes @guard, faces right
+			before VOLTAGE BADGE: "Look, do not touch. Breathe, but to the side."
+			then: "Good day, and welcome. I never forget a badge."
+		person MADAME ISEULT sinnoh_socialite#couture @clerk, faces down
+			"We do not sell clothes. We allow them to leave with you."
+			sells Silk Scarf 100000, Black Belt 100000, Black Glasses 100000, Expert Belt 200000
+		person noble-f#couture @10,5, faces left
+			before kalos champion: "I have been putting on this hat since noon."
+			then: "They say that you won the League in those shoes." "I shall have to sit down."
+		read @changing-cabin "A cabin with a velvet curtain." "Inside stands a chair, for the one who has to wait."
+		read @gown "A gown of cream-white silk." "The label has five noughts and no letters."
+		read @jewels "Three rings under glass." "Your breath makes a cloud on it, and a bell rings."

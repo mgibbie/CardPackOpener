@@ -2,7 +2,7 @@
  "name": "KalosPokemonLeague_Hall",
  "about": "a round hall of grey marble: a pit of light in the middle, four statues about it, and from each statue's side a path in its colour to its own door; the champion's door is in the north",
  "kind": "hall",
- "sheet": ["hoenn", "KalosLeague", "Building"],
+ "sheet": ["hoenn", "KalosHall", "Building"],
  "stamps": [
   {"what": "pit of light", "x": 12, "y": 9},
   {"what": "champion's door", "door": [14, 2], "name": "champion-door"},

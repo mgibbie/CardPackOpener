@@ -26,6 +26,7 @@ import { LOCKED_WARPS } from './locked_warps_data.js';
 import { dueEntryScene } from './crystal_entry_scenes.js';
 import { reconcileAwakeningResolution } from './awakening_sync.js';
 import { Journal } from './journal.js';
+import { joinKalosLegends } from './ow_kalos_legends.js';
 import { battle, cutscene, dialog, hud, items, npcs, player, trainers, world } from './ow_core.js';
 import { syncOverworldAchievements } from './ow_saves.js';
 import { S } from './ow_state.js';
@@ -85,12 +86,11 @@ import {
 
 // Where you stand is saved when YOU step (player.onArrive), and a scene's steps are not yours: a reload after one that had
 // walked you into a room put you back in its door, with the scene spent and the door shut behind you. In the regions past
-// SINNOH, a scene that ends with you somewhere else than it began saves that place. Call it as the scene begins, and what
-// it gives back when the scene is over. (Not from a warp's own tile: the map behind it saves you, and there is no way off.)
+// SINNOH, the place a scene ends in is saved, also when it is the very square the scene began on (the step onto it was not
+// saved: the scene came first). Call it as the scene begins, and what it gives back when the scene is over. (Not from a warp's own tile: the map behind it saves you, and there is no way off.)
 export function placeAfterScene() {
-	const map = world.current, x = player.tx, y = player.ty;
 	return () => {
-		if (S.loading || (world.current === map && player.tx === x && player.ty === y)) return;
+		if (S.loading) return;
 		if (Badges.isExtraRegion(Badges.regionOfMap(world.current?.map?.id)) && !world.warpAt(player.tx, player.ty)) savePos();
 	};
 }
@@ -609,6 +609,7 @@ export async function runMapSetupScripts(isBoot, opts) {
 	// loaded with the map, so the reload below must see the change
 	reconcileAwakeningResolution();   // the decomp vars the Hoenn awakening's resolution leaves (awakening_sync.js)
 	applyRestedSceneOutcomes(world.current?.name);   // after the snapshot, so the objects it hides reload
+	joinKalosLegends();              // ...and KALOS's: who is caught does not stand there again (ow_kalos_legends.js)
 	const run = () => {
 		_setupMode = travel ? 'travel' : 'load';
 		try { runSetupPass(); } finally { _setupMode = null; }

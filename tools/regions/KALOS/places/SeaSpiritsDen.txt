@@ -1,0 +1,24 @@
+# A hole in the rock of the north islet. Empty, until DIANTHA is beaten.
+place Sea Spirit's Den   kind cave, ground LAYOUT_KALOS_SEA_SPIRITS_DEN
+	door @mouth -> Azure Bay@den-mouth
+	mark east-wall @12,5 ; mark pool @8,7
+
+	item Splash Plate @splash-plate
+	read @east-wall
+		before kalos champion: "Scratched into the rock, very old:" "IT SINGS WHEN THE LAND HAS A NEW CHAMPION."
+		then: "IT SINGS WHEN THE LAND HAS A NEW CHAMPION." "The scratches are wet, as if they were new."
+	read @pool
+		if singer met: "The water in the pool lies still." "You can see your own face, and behind it the sky."
+		before kalos champion: "Clear, cold, and deeper than it looks."
+		then: "Something is singing down there."
+	scene The singer in the pool   every time, step on @8,8, if kalos champion and not singer met
+		"Something is singing down there." "It comes nearer. The song stops."
+		cry MERMEIDON
+		battle wild MERMEIDON, boss
+			gone: set singer met ; "Now it is only a pool."
+			ran: "It sinks back into the deep." "After a while the song begins again."
+		you walk down 1
+	scene The song in the rock   once, on enter
+		"It is cool in here, and the pool is very clear."
+		if kalos champion: "Somebody is singing."
+		else: "The wind sings in the rock. Or it is not the wind."

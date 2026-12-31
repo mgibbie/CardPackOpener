@@ -1,0 +1,398 @@
+# Red upstairs, black below. A king's tale, two buttons and a floor that is on no plan.
+# When the weapon is stopped the red suits are gone; the way to the hidden floor stays open for LOOKER's last case.
+place Lysandre Labs   kind building, music sinnoh_MUS_DPP_GALACTIC_HQ
+	floor Café   ground LAYOUT_KALOS_LYSANDRE_LABS_CAFE, music sinnoh_MUS_DPP_HEARTHOME
+	floor B1F   ground LAYOUT_KALOS_LYSANDRE_LABS_B1F
+	floor B2F   ground LAYOUT_KALOS_LYSANDRE_LABS_B2F
+	floor B3F   ground LAYOUT_KALOS_LYSANDRE_LABS_B3F
+	floor Hidden Floor   ground LAYOUT_KALOS_LYSANDRE_LABS_HIDDEN_FLOOR
+
+	# ============ Café Lysandre
+	on Café:
+		opens @bookcase when bookcase open, shut like @11,1
+		door @mat -> Lumiose City Autumnal Avenue@cafe-lysandre-door
+		door @bookcase -> floor B1F@lift
+		mark table-east @11,7 ; mark table-west @3,6 ; mark shelf @11,2
+
+		scene The red cafe   once, on enter by @mat, after VOLTAGE BADGE, until red cafe talk
+			LYSANDRE appears at @lysandre
+			SYCAMORE appears at @sycamore
+			you walk to @player-stop
+			you face right
+			SYCAMORE faces down
+			LYSANDRE faces left
+			SYCAMORE "{player}! We were just speaking of you. Of nothing else, to be honest."
+			LYSANDRE "Five badges, and the city has its light again. Sit down. Everything here is red. It keeps people awake."
+			LYSANDRE "Do you like old stories? There was a king in KALOS, three thousand years ago. He had a brother."
+			LYSANDRE "The king built something that was too great for him. The brother stayed and picked up what was left."
+			LYSANDRE "That brother was my forefather. So I come from the ones who tidy up."
+			SYCAMORE "He tells it better every time."
+			LYSANDRE "And what do I see when I look out of this window, {player}? People. More every year, and all of them holding out a hand."
+			LYSANDRE "Sometimes I think this world could be so beautiful. It would only need fewer of them."
+			SYCAMORE ...
+			SYCAMORE "That is how he speaks when he has had no lunch."
+			LYSANDRE "I give and they take. Let me give you something too. You at least will do something with it."
+			give King's Rock
+			LYSANDRE "It comes from that king's time. It has seen how such things end."
+			LYSANDRE "Go on to LAVERRE, {player}. I shall be watching your light."
+			set red cafe talk
+			LYSANDRE leaves by @mat
+			SYCAMORE walks to @lysandre
+			SYCAMORE faces you
+			SYCAMORE "He is tired. He works at night, somewhere, he never says where."
+			SYCAMORE "I have telephoned the guard on ROUGE PLAZA. He lets you through to ROUTE 14 now. Take care, {player}!"
+			SYCAMORE leaves by @mat
+
+		person BASTIEN garcon#early @before-the-bookcase, faces down, until broadcast heard
+			before VOLTAGE BADGE: "We are full." "Yes, I see the empty chairs. They are reserved. Every one of them, every day."
+			then: "Pardon, not here. Your table is over there." "The bookcase? A bookcase. One does not read the books, they are red."
+		person ORIANE sinnoh_maid#early @behind-the-counter, faces down, until broadcast heard
+			before VOLTAGE BADGE: "Red coffee, red cake, red napkins. The guests come in red too, mostly." "They go in and I never see them go out."
+			then: "MR. LYSANDRE pays everybody well and shouts at nobody." "I do not know why I count the days."
+		trainer BASTIEN garcon#fight @waiter, faces down, sees 2, from broadcast heard, class Waiter
+			SCRAFTY
+			meet "We are closed. For good, for you, for nearly everybody." "I have orders not to let a guest get as far as the bookcase."
+			beaten "Your bill, please. I mean, mine."
+			won: if ORIANE#fight beaten: "Behind the wall something clicks. The bookcase slides aside." ; set bookcase open
+			talk:
+				if weapon stopped: "The boss has not come back. We draw the coffee ourselves and drink it ourselves." "I hung up the red jacket. It is cold without it." ; end
+				if bookcase open: "The bookcase is open. I have seen nothing, I am a waiter." ; end
+				"The bookcase has two latches. I have one, ORIANE has the other."
+		trainer ORIANE sinnoh_maid#fight @waitress, faces down, sees 3, from broadcast heard, class Waitress
+			LIEPARD
+			meet "One more step and I ring the bell. Too late, I have rung it."
+			beaten "And I had only just polished the floor."
+			won: if BASTIEN#fight beaten: "Behind the wall something clicks. The bookcase slides aside." ; set bookcase open
+			talk:
+				if weapon stopped: "We serve ordinary coffee now. Brown. The first guest cried." ; end
+				if bookcase open: "Five million it costs, a place in his beautiful world. I am still paying it off." "Go down. Somebody ought to." ; end
+				"The bookcase has two latches. BASTIEN has one, I have the other."
+		read @table-east
+			before broadcast heard: "A red cloth, a red cup, and a card: RESERVED."
+			then: "All the cards say RESERVED. On the back is the same red flame everywhere."
+		read @table-west "A HOLO CASTER on a red cushion. It is the very first one." "FOR EVERYBODY, says the plate."
+		read @shelf
+			before bookcase open: "Red books, all alike. Your finger leaves no mark in the dust, because there is none."
+			then: "The bookcase stands aside. Behind it warm air comes up, and a hum."
+
+	# ============ B1F: arrows, discs and good manners
+	on B1F:
+		opens @far-lift when lift unlocked, open like @lift
+		opens @locked-lift when hidden lift open, open like @lift
+		stairs B1F@far-lift <-> B2F@lift
+		stairs B1F@locked-lift <-> Hidden Floor@lift
+		door @pad-a1 -> floor B1F@pad-a2
+		door @pad-b1 -> floor B1F@pad-b2
+		door @pad-c1 -> floor B1F@pad-c2
+		mark far-slot @19,2 ; mark locked-slot @26,2
+		mark shelf-king @9,3 ; mark shelf-az @4,3 ; mark shelf-war @8,7 ; mark beds @36,18
+
+		scene A host at his door   once, on enter by @lift
+			LYSANDRE appears at @lysandre
+			LYSANDRE faces left
+			you walk to @lysandre-player
+			you face right
+			LYSANDRE "Welcome to my laboratories. You found the bookcase. I had hoped it would be you."
+			LYSANDRE "You heard me speak to KALOS. I meant every word, and I took no pleasure in it."
+			LYSANDRE "I have given all my life long. What was given was eaten up, and they came back for more."
+			LYSANDRE "A thing cannot stay beautiful if it has to be shared with everybody. So I choose a few. I would have chosen you."
+			LYSANDRE "Show me whether I was right."
+			battle LYSANDRE#labs (MIENFOO, MURKROW, PYROAR, GYARADOS)
+				beaten "I was right. That is the sad thing about it."
+			heal
+			LYSANDRE "Look round. Everything is labelled. My people will be in your way, that is their work."
+			LYSANDRE "Below there sits a man who can tell you how it is when one stops halfway."
+			LYSANDRE leaves by @lift
+
+		mould labs-grunt(TAG, AT, WAY, FAR, TEAM, MEET, BEATEN, TALK)
+			trainer GRUNT flare#TAG AT, faces WAY, sees FAR, until weapon stopped
+				TEAM
+				meet "MEET"
+				beaten "BEATEN"
+				talk "TALK"
+		use labs-grunt(labs-1, @grunt-1, left, 2, "SWALOT, LIEPARD", "The floor carries everybody off sooner or later. You sooner.", "It carries me off too, I see.", "Blue arrows: the floor walks for you. Stand still and enjoy it.")
+		use labs-grunt(labs-2, @grunt-2, left, 4, "LIEPARD, MIGHTYENA", "I have not seen the lift for a week. You are in the way.", "Take me with you when you go up.", "I went for a coffee on Monday. The arrows have not let me back since.")
+		use labs-grunt(labs-3, @grunt-3, right, 3, "HOUNDOOM, TOXICROAK", "Five million, that is what I paid to be here! You came in for nothing!", "Do I get anything back?", "My mother thinks I work in a café. It is not quite a lie.")
+		use labs-grunt(labs-4, @grunt-4, left, 4, "MANECTRIC, SCRAFTY", "The boss said: be polite, but be in the way.", "I was both.", "He has never once raised his voice. I would feel better if he did.")
+		use labs-grunt(labs-5, @grunt-5, down, 3, "MIGHTYENA, TOXICROAK", "Those beds are for staff only!", "I need one myself now.", "Lie down if you like. In the beautiful world nobody will be tired, they say.")
+		use labs-grunt(labs-6, @grunt-6, right, 4, "GOLBAT", "Quiet! This is a library!", "Ssssh...", "The shelf over there is about the king. The boss reads it at night, and afterwards he says nothing for hours.")
+		use labs-grunt(labs-7, @grunt-7, left, 3, "TOXICROAK, LIEPARD", "You came out of a disc? They let ANYBODY out of a disc!", "I shall write to the disc people.", "A warp disc always goes to its twin and back again. One cannot get lost. One can only get dizzy.")
+		trainer GRUNT flare#taunt @tm12-grunt, faces right, sees 3
+			SWALOT
+			meet "Ha! Is THAT your walk? Is THAT your hat? I practise this all day long."
+			beaten "I have run out of insults."
+			won: "Here, you have it. I was too good at it, nobody ate lunch with me any more." ; give TM Taunt
+			talk:
+				if weapon stopped: "They all ran. I stayed, because I had to finish a sentence." "I have been nice to a door today. It is a beginning." ; end
+				"TAUNT somebody, and he forgets everything but hitting you. I know. I had it done to me at breakfast."
+
+		person ALIANA aliana#labs @aliana, faces left, until weapon stopped
+			"The way on is behind me, with the arrows. I am not going to say it twice."
+		scene The orange visor   once, step on @15,28..@15,29, until weapon risen
+			ALIANA !
+			ALIANA "It is the one with the lamps!"
+			you walk to @aliana-player
+			you face ALIANA
+			ALIANA "Do you know how many forms there are for a lost power plant? I do. All of them."
+			ALIANA "This time I have brought the big one."
+			battle ALIANA#labs (MIGHTYENA, DRUDDIGON)
+				beaten "I need another form."
+			ALIANA "Go on, then. CELOSIA and BRYONY always say that they would have stopped you. Let them."
+			ALIANA stays
+
+		person MASKED LADY sina#labs @sina, faces down, from scene The orange visor, until weapon risen
+			once: "Halt, brave friend! We are two heroes in masks, and nobody knows who we are. Do they, DEXIO? ...Oh." "Never mind. Here, for the way down." ; give Revive 3
+			then: "We hold this crossing. Heroes hold crossings." "The PROFESSOR has not left his room since the broadcast. Bring him some good news."
+		person MASKED MAN dexio#labs @dexio, faces down, from scene The orange visor, until weapon risen
+			"I practised the pose with the cape before the mirror. Then the lift door shut on the cape." "Go on. We shall look after your back."
+
+		person CELOSIA celosia#labs @celosia, faces left, until weapon stopped
+			"A whole hall full of machines, and not one flower. I said so at the time."
+		person BRYONY bryony#labs @bryony, faces left, until weapon stopped
+			"I will work out who let you past the bookcase. It was the waiter. Ninety-one in a hundred."
+		scene Purple and green   once, step on @36,24..@37,24, @35,29..@36,29, @38,32, until weapon risen
+			you walk to @admins-player
+			you face down
+			CELOSIA !
+			CELOSIA faces up
+			BRYONY faces up
+			CELOSIA "BRYONY, look who it is. The one from the president's carpet."
+			BRYONY "I put the chance of meeting again at one in two hundred. We ought to have bought a ticket."
+			CELOSIA "One after the other this time. It looks better."
+			battle CELOSIA#labs (MANECTRIC, DRAPION)
+				beaten "It did not look better."
+			BRYONY "My turn. By my reckoning you are tired now."
+			battle BRYONY#labs (LIEPARD, BISHARP)
+				beaten "You are not tired. I have to do it all again."
+			CELOSIA "The lift to the cells wants a key. MABLE has it round her neck and sleeps with it."
+			BRYONY "North of here, through the discs. I tell you only because it no longer changes the result."
+			CELOSIA stays
+			BRYONY stays
+
+		trainer MABLE mable#labs @mable, faces right, sees 3, until weapon stopped
+			HOUNDOOM, WEAVILE
+			meet "You! My curve! My beautiful curve, on the mountain!" "HOUNDOOM has not forgotten you either."
+			beaten "Two curves. You have ruined two curves."
+			won: "There, the key to the lift. Go down and see what it is all for. Then try to tell me it is not clever." ; sound item_get ; "MABLE's key turns the lamp at the lift to green." ; set lift unlocked
+			talk "The lift is to the left of here. The lamp is green, even you can see that." "The other door has no lamp. Nobody ever told me why."
+
+		read @far-slot
+			before lift unlocked: "A lift. The lamp beside it is red, and under it is a slot for a key." "On a slip of paper: KEY AT MABLE's. ASK NICELY."
+			then: "A lift. The lamp beside it is green." "CELLS, says the plate. And below it, smaller: CONTROLS."
+		read @locked-slot
+			before hidden lift open: "A lift door without a lamp, without a button, without a plate." "It is not on the plan that hangs beside it."
+			then: "The door without a plate stands open. There is light in the cabin."
+		read @shelf-king "THE KING OF OLD, one shelf long." "He was twice as tall as other men, and he built as other men breathe." "The last forty pages have been cut out."
+		read @shelf-az "Only two letters stand on the back: A, Z." "His brother wrote it. It ends: I called after him for a year. He did not turn round."
+		read @shelf-war "THE WAR. Two lands, no names left, three thousand years ago." "Everybody sent his POKéMON. In the margin somebody wrote in red: AND FOR WHAT?"
+		read @beds
+			before weapon stopped: "Six beds, all made, all red." "You lie down for a moment. Only for a moment." ; heal
+			then: "Six beds. Somebody has taken the pillows home." "It still does you good to lie down." ; heal
+		item Revive @revive
+		item Hyper Potion @hyper-potion
+		item Black Glasses @black-glasses
+		item Rare Candy @rare-candy
+		person sinnoh_policeman#labs @5,27, faces right, from weapon stopped
+			before case five closed: "We have counted the rooms twice, and got two numbers." "There must be a floor that does not want to be found."
+			then: "Three floors and a hidden one. At last the sum comes out." "The clever gentleman with the red glasses carried his own bag."
+
+	# ============ B2F: the man in the cell
+	on B2F:
+		opens @cell-gate when weapon risen, shut like @5,13
+		door @stairs-down -> floor B3F@stairs-up
+		mark bars @5,13 ; mark scratches @1,12
+
+		scene The king in the cell   once, on enter by @lift, until weapon risen
+			LYSANDRE appears at @lysandre
+			AZ appears at @az
+			LYSANDRE faces left
+			AZ faces right
+			you walk to @player-stop
+			you face left
+			LYSANDRE "Here he is. Look at him well, {player}. Nobody alive is older."
+			AZ ...
+			AZ "...A king there was. He had a small POKéMON with a flower. He loved it more than his crown."
+			AZ "Then a war came. The POKéMON went to it, as all did. A box was brought back to the king."
+			AZ "He could not bear it. He built a machine, and the machine gave life. She came back to him."
+			AZ "But his grief had not gone. He made the machine over, and pointed it at the war, and ended it. The war, and all who were in it."
+			AZ "She learned what her life had been paid with, and by whom. She looked at him once. Then she flew."
+			AZ "Three thousand years the king has been looking for her. The light that woke her does not let him die."
+			LYSANDRE "That is my forefather's brother. He had it in his hand, and he let it rust."
+			LYSANDRE "The key he wore round his neck I have now. The flower under GEOSENGE is his machine. It has slept long enough."
+			AZ "...Do not wake it. Please."
+			LYSANDRE "He says that every day."
+			LYSANDRE "One floor down are two buttons. XEROSIC will explain them to you. I must be under the stones when it blooms."
+			LYSANDRE leaves by @lift
+			AZ stays
+		person AZ az#cell @az, faces right, from scene The king in the cell, until weapon risen
+			"...She had a red flower. Have you seen it?"
+		person CELL GRUNT flare#cells @guard, faces left, until weapon stopped
+			before weapon risen: "The old man has never once tried to run. I do not know why he needs a guard." "At night he hums. Always the same song, and it is very short."
+			then: "The bars sprang open when the light came. He bowed to me, down to here, and went." "I did not run after him. Would you?"
+		read @bars
+			before weapon risen: "He sits behind the bars and looks at his hands." "Round his neck a string has left a pale line. No key hangs on it any more." "AZ: ...She had a red flower. Have you seen it?"
+			then: "The bars stand open. The bench is empty, and the blanket has been folded."
+		read @scratches
+			"Somebody has scratched a small flower into the wall." "And another, and another. They go up as high as two men, and there are thousands."
+
+	# ============ B3F: red or blue
+	on B3F:
+		door @stairs-up -> floor B2F@stairs-down
+		mark red @5,7 ; mark blue @11,7
+
+		scene Two buttons   once, on enter by @stairs-up, until weapon risen
+			XEROSIC appears at @xerosic
+			you walk to @player
+			you face up
+			XEROSIC "Ah! A visitor who has come down the whole way on foot. I am XEROSIC. The suits, the lamps, the tubes: all mine."
+			XEROSIC "You have come to switch it off. They all want to switch things off. I should first like to measure you a little."
+			battle XEROSIC#labs (CROBAT, MALAMAR)
+				beaten "Remarkable! And quite without a tube!"
+			XEROSIC "Good. You have earned a fair chance. I am a man of science, not a villain, please make a note of that."
+			XEROSIC "Red and blue. The red one wakes the weapon. The blue one is there to stop it. Press!"
+			XEROSIC walks to @xerosic-aside
+			XEROSIC faces down
+			XEROSIC stays
+		person XEROSIC xerosic#labs @xerosic-aside, faces down, from scene Two buttons, until weapon stopped
+			before weapon risen: "Red or blue? I shall not help. I am much too curious."
+			then: "I said that the blue one is there to stop it. I did not say that anybody ever wired it up." "Do run, the flower under GEOSENGE is opening. I shall take notes."
+
+		mould weapon-button(AT, COLOUR, OTHER, WISH)
+			read AT
+				before weapon risen:
+					"A COLOUR button under a glass lid. WISH"
+					ask "Press the COLOUR button?"
+						yes:
+							sound ui_select
+							"Click."
+							wait 1
+							shake
+							sound faint
+							"The floor trembles. Far away something very large turns over in its sleep."
+							"LYSANDRE's voice comes out of the wall: Thank you, {player}. Somebody had to press it, and I wanted it to be a good person."
+							"The OTHER one would have done the same. At GEOSENGE the flower is breaking through the street. Come and see it bloom."
+							"XEROSIC writes something down."
+							set weapon risen
+						no: "You take your finger away. It has left a print on the glass."
+				then: "The COLOUR button is stuck. It will not come up again."
+		use weapon-button(@red, red, blue, "It is warm.")
+		use weapon-button(@blue, blue, red, "A slip of paper says: STOP.")
+
+	# ============ the floor that is on no plan: LOOKER's fifth case
+	on Hidden Floor:
+		mark notes-a @2,7 ; mark notes-b @22,5 ; mark notes-c @24,7 ; mark notes-d @21,12 ; mark stand @14,5
+
+		trainer SONIA scientist#hidden @sonia, faces up, sees 3, here if hidden lift open and not case five closed
+			ELGYEM, KLINKLANG
+			meet "Visitors sign the book! Then they give up their shoes! Then they go away again!"
+			beaten "You have not even signed."
+			talk "We never see her face. We only see figures. That is easier, says XEROSIC." "It is easier."
+		trainer ERNST scientist#suit @ernst, faces left, sees 4, here if hidden lift open and not case five closed
+			HELIOLISK, WEEZING
+			meet "Do not touch anything! She is being kept at an even temperature!"
+			beaten "Now I am at an uneven one."
+			talk "The hood shuts, and she sleeps. The hood opens, and she knows nothing. We have paid her on the dot, every time."
+		trainer NIX punk-guy#lab @nix, faces left, sees 3, here if hidden lift open and not case five closed
+			DRUDDIGON, KROOKODILE
+			meet "You? No. Go home. EMMA is asleep in there, and if anybody goes in she does not wake up. He told us so!"
+			beaten "He told us so..."
+			talk "Is it not true? Then why did we..." "Hurry up."
+		trainer ERIS punk-girl#lab @eris, faces left, sees 4, here if hidden lift open and not case five closed
+			PANGORO, BOUFFALANT
+			meet "We watch over her. That is not a crime. You are the crime!"
+			beaten "Then you watch over her. But properly."
+			talk "The man with the red glasses gave us bread. Fresh bread. I ought to have thought about that."
+		trainer SEDNA punk-girl#lab-head @sedna, faces left, sees 4, here if hidden lift open and not case five closed
+			MANDIBUZZ
+			meet "I ate your soup, and all the same I stand here. For EMMA I would stand anywhere."
+			beaten "Then it is you who stands for her now."
+			talk "If he has lied to us, I want to have been beaten by you and not by him." "Bring her back."
+		trainer JUSTUS scientist#neck @justus, faces right, sees 2, here if hidden lift open and not case five closed
+			MUK
+			meet "Nobody goes past me who cannot name eight parts of the suit!"
+			beaten "The ninth is the off switch. There is none."
+			talk "I asked him once what happens if she will not wake up. He wrote the question down."
+
+		read @notes-a
+			"NOTES, page 1. The suit walks, climbs, fights and paints. It looks like whomever it has seen." "It only lacks a body."
+		read @notes-b
+			"NOTES, page 9. The wearer must be asleep. Awake people have opinions."
+		read @notes-c
+			"NOTES, page 14. Subject E., sixteen years old. No parents, no address, does not ask much. Thinks she is trying on clothes."
+			"Asks every evening whether she may have something to eat."
+		read @notes-d
+			"NOTES, page 20. She has painted a word on the wall of the MUSEUM, though nobody told her to. ESSENTIA." "What does she want with a name?"
+		read @stand
+			before case five closed: "An empty stand, and a drawing of a hood of black glass. There are tubes as thin as hairs in it."
+			then: "The tubes on the stand have been cut through, one by one. The suit has gone with EMMA. It obeys her now."
+
+		person ESSENTIA essentia#suit @emma, faces down, until case five closed
+			"She stands quite still. In the black glass you see yourself."
+		person XEROSIC xerosic#hidden @xerosic, faces down, until case five closed
+			"One moment, I am writing."
+		scene Wake up EMMA   once, step on @10,9..@17,9, until case five closed
+			XEROSIC !
+			XEROSIC "The one with the buttons! How nice. I never had the chance to thank you."
+			you walk to @14,9
+			you face up
+			XEROSIC "LYSANDRE wanted a beautiful world. I only want to know how far one can go. May I introduce: ESSENTIA."
+			XEROSIC "She can be anybody. She does not tire, she does not doubt. Four tests, without a break. Begin!"
+			battle ESSENTIA#one (VOLCARONA)
+				beaten "Test one: failed. Continuing."
+			battle ESSENTIA#two (WHIMSICOTT, GRANBULL, MAWILE)
+				beaten "Test two: failed. Continuing."
+			"Her knees tremble. The suit holds her up."
+			battle ESSENTIA#three (PERSIAN)
+				beaten "Test three... Wearer... continuing."
+			LOOKER enters from @lift to @13,9
+			LOOKER "Stop it! STOP it! She is a CHILD!"
+			XEROSIC "She is a result. One more, please."
+			battle ESSENTIA#four (CROBAT, MALAMAR)
+				beaten "Test... four..."
+			"The suit takes one more step, all by itself."
+			"Then something small climbs down from LOOKER's coat and runs to her on short legs. It is MIMI."
+			cry ESPURR
+			"MIMI takes hold of the black glove with both paws, and calls. You have never heard it call before."
+			wait 1
+			cry ESPURR
+			"Voice not recognised. Voice... not..."
+			"...MIMI?"
+			sound flee
+			black
+			ESSENTIA vanishes
+			EMMA appears at @emma
+			EMMA faces down
+			wait 1
+			light
+			EMMA "Where am I? Is it morning? I dreamt that I was a lot of people."
+			LOOKER "Good morning, EMMA. Yes. It is morning."
+			EMMA "Why are you crying, LOOKER? Did you burn the soup?"
+			LOOKER ...
+			LOOKER "XEROSIC. I have hunted people like you through four lands. Give me a reason to do it once more."
+			XEROSIC "No. I think not. I had measured everything, and an ESPURR of three kilos was in none of my tables."
+			XEROSIC "She heard it. Through the glass, in her sleep. I should like to sit down somewhere and think about that. In a cell, if need be."
+			XEROSIC "The suit I give to the girl. It will do nothing any more that she does not want."
+			LOOKER "EMMA, the bureau is yours. The key is under the hat. Look after MIMI, and MIMI will look after you."
+			EMMA "Are you going away?"
+			LOOKER "A policeman brings his man in himself, and stays until the man has understood. That may take a while."
+			LOOKER faces you
+			LOOKER "Partner. LOOKER is no name, it is a code name. One hands it on. I have been carrying it for a long time."
+			LOOKER "From today it is yours. Look, and do not look away. That is the whole secret."
+			sound fanfare badge
+			"You have been given LOOKER's code name."
+			set case five closed
+			black
+			XEROSIC vanishes
+			LOOKER vanishes
+			EMMA vanishes
+			sound door
+			wait 1
+			light
+			"The lift hums, a long way up. On the floor lies a sock."
+		trainer XEROSIC xerosic#later @17,7, faces down, from xerosic sweeps
+			CROBAT, MALAMAR
+			meet "The one with the buttons! They let me out to sweep. There is one figure still missing in my notes." "How do you win when nobody makes anybody? Stand there. This time I fight for myself."
+			beaten "Written down. Beaten, and by my own free will."
+			talk "LOOKER is waiting in the car with two cups of soup. It is burnt." "I have asked for more. Do not write that down."
+		person MALVA malva#lab @malva, faces up, from case five closed
+			"I am switching off his lamps, one by one. It takes longer than I thought." "Do not look at me like that. Somebody has to do it, and I know where the switches are."

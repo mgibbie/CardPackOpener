@@ -1,6 +1,6 @@
 # The atlas of Kalos
 
-Made by `atlas_make.py`; do not edit. 324 maps on 199 layouts, 51 joins, 307 doors, about 1295 screens of ground.
+Made by `atlas_make.py`; do not edit. 324 maps on 207 layouts, 51 joins, 307 doors, about 1300 screens of ground.
 
 Sizes are in tiles. A join reads: side, neighbour, the opening on this map, and the offset of the neighbour. The lift in a tall building is a
 script's work; its floors are also linked by stairs. Pads in one map (LAVERRE's gym, LYSANDRE LABS) are doors that lead to the same map.
@@ -38,6 +38,8 @@ In a plan: `["hoenn", "KalosCafe", "Building"]`.
 - `KalosKitchen`: LOST HOTEL, the south: a dead kitchen and its cellar
 - `KalosHaunt`: the SCARY HOUSE of Route 14
 - `KalosTower`: TOWER OF MASTERY inside: pale stone, the giant statue, a ramp, the roof in the sky
+- `KalosShop`: shops: balls, bottles, bicycles, herbs, stones
+- `KalosStall`: the lottery office, the juice bar and the GALETTE STAND
 
 ## Batch 1a
 
@@ -211,7 +213,7 @@ In a plan: `["hoenn", "KalosCafe", "Building"]`.
   - doors: `stairs-down` to KalosLumioseCity_SycamoresLab_2F `stairs-up`
 - **KalosLumioseCity_PRVideoStudio** hall 15x10, KalosOffice: a stage with a painted sky and one camera
   - doors: `mat` to KalosLumioseCitySouthBoulevardWest `pr-video-studio-door`
-- **KalosLumioseCity_CoiffureClips** mart 11x9, KalosBoutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: three barber's chairs in a row
+- **KalosLumioseCity_CoiffureClips** mart 11x9, KalosBoutique: mirrors with lamps, a red chair before each
   - doors: `mat` to KalosLumioseCitySouthBoulevardEast `coiffure-clips-door`
 - **KalosLumioseCity_RestaurantLeNah** house 15x10, KalosCafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: the paint is new, the cloths are not
   - doors: `mat` to KalosLumioseCitySouthBoulevardWest `restaurant-le-nah-door`
@@ -221,11 +223,11 @@ In a plan: `["hoenn", "KalosCafe", "Building"]`.
   - doors: `mat` to KalosLumioseCitySouthBoulevardEast `cafe-soleil-door`
 - **KalosLumioseCity_CafeShutterbug** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: photographs on strings above the tables
   - doors: `mat` to KalosLumioseCitySouthBoulevardWest `cafe-shutterbug-door`
-- **KalosLumioseCity_StoneEmporium** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: stones that glow in their cases
+- **KalosLumioseCity_StoneEmporium** mart 11x8, KalosShop: stones on velvet under glass
   - doors: `mat` to KalosLumioseCityVernalAvenue `stone-emporium-door`
-- **KalosLumioseCity_Herboriste** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: bunches of bitter herbs from the beams
+- **KalosLumioseCity_Herboriste** mart 11x8, KalosShop: bunches of bitter herbs over the jars
   - doors: `mat` to KalosLumioseCityVernalAvenue `herboriste-door`
-- **KalosLumioseCity_FriseurFurfrou** mart 11x9, KalosBoutique, shares `LAYOUT_KALOS_ROOM_BOUTIQUE`: a FURFROU on the table, half done
+- **KalosLumioseCity_FriseurFurfrou** mart 11x9, KalosBoutique: a FURFROU on the table, half done
   - doors: `mat` to KalosLumioseCityVernalAvenue `friseur-furfrou-door`
 - **KalosLumioseCity_BoutiqueCouture** mart 17x11, KalosBoutique: a guard at the door and prices nobody says aloud
   - doors: `mat` to KalosLumioseCityVernalAvenue `boutique-couture-door`
@@ -233,13 +235,13 @@ In a plan: `["hoenn", "KalosCafe", "Building"]`.
   - doors: `mat` to KalosLumioseCityEstivalAvenue `lumiose-press-door`; `stairs-up` to KalosLumioseCity_LumiosePress_2F `stairs-down`
 - **KalosLumioseCity_LumiosePress_2F** house 15x10, KalosOffice: ALEXA's desk under a hill of paper
   - doors: `stairs-down` to KalosLumioseCity_LumiosePress_1F `stairs-up`
-- **KalosLumioseCity_LotoIdCenter** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: the wheel with the day's number
+- **KalosLumioseCity_LotoIdCenter** mart 11x8, KalosStall: the wheel of the daily draw, taller than its owner
   - doors: `mat` to KalosLumioseCityEstivalAvenue `loto-id-center-door`
 - **KalosLumioseCity_CafeRouleau** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: a zinc counter and small round tables
   - doors: `mat` to KalosLumioseCityEstivalAvenue `cafe-rouleau-door`
 - **KalosLumioseCity_PokeBallBoutique** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: one ball to a cushion
   - doors: `mat` to KalosLumioseCityAutumnalAvenue `poke-ball-boutique-door`
-- **KalosLumioseCity_JuiceShoppe** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: a press that sings, and berries in baskets
+- **KalosLumioseCity_JuiceShoppe** mart 11x8, KalosStall: three glass tanks of juice, and crates of fruit
   - doors: `mat` to KalosLumioseCityAutumnalAvenue `juice-shoppe-door`
 - **KalosLumioseCity_RestaurantLeYeah** house 15x10, KalosCafe, shares `LAYOUT_KALOS_ROOM_RESTAURANT`: candles, and a waiter for every table
   - doors: `mat` to KalosLumioseCityAutumnalAvenue `restaurant-le-yeah-door`
@@ -251,7 +253,7 @@ In a plan: `["hoenn", "KalosCafe", "Building"]`.
   - doors: `mat` to KalosLumioseCityHibernalAvenue `cafes-office-door`; `stairs-up` to KalosLumioseCity_CafesOffice_4F `stairs-down`
 - **KalosLumioseCity_CafesOffice_4F** house 13x9, KalosOffice: a room full of coffee samples
   - doors: `stairs-down` to KalosLumioseCity_CafesOffice_1F `stairs-up`
-- **KalosLumioseCity_GaletteStand** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: the hot plate, and a queue marked on the floor
+- **KalosLumioseCity_GaletteStand** mart 11x8, KalosStall: the hot irons, and four clocks that have stopped
   - doors: `mat` to KalosLumioseCityNorthBoulevardEast `galette-stand-door`
 - **KalosLumioseCity_CafeTriste** house 12x9, KalosCafe, shares `LAYOUT_KALOS_ROOM_CAFE`: rain painted on the window
   - doors: `mat` to KalosLumioseCityNorthBoulevardWest `cafe-triste-door`
@@ -468,7 +470,7 @@ In a plan: `["hoenn", "KalosCafe", "Building"]`.
   - doors: `pokemon-center-door` to KalosCyllageCity_PokemonCenter `mat`; `bicycle-shop-door` to KalosCyllageCity_BicycleShop `mat`; `quiz-house-door` to KalosCyllageCity_QuizHouse `mat`; `massage-house-door` to KalosCyllageCity_MassageHouse `mat`; `boutique-door` to KalosCyllageCity_Boutique `mat`; `hotel-cyllage-door` to KalosCyllageCity_HotelCyllage `mat`; `healing-cafe-door` to KalosCyllageCity_HealingCafe `mat`; `south-east-house-door` to KalosCyllageCity_SouthEastHouse `mat`; `water-house-door` to KalosCyllageCity_WaterHouse `mat`; `gym-door` to KalosCyllageCity_Gym `mat`; `cave-mouth` to KalosConnectingCave `north-west-mouth`
 - **KalosCyllageCity_PokemonCenter** center 15x10, KalosCenter, shares `LAYOUT_KALOS_ROOM_CENTER`: the nurse in the middle, the fitting room left, the shop counters right
   - doors: `mat` to KalosCyllageCity `pokemon-center-door`
-- **KalosCyllageCity_BicycleShop** mart 11x8, KalosShop, shares `LAYOUT_KALOS_ROOM_STORE`: bicycles hung from the ceiling
+- **KalosCyllageCity_BicycleShop** mart 11x8, KalosShop: two bicycles for sale, and a third whose wheel a boy keeps turning
   - doors: `mat` to KalosCyllageCity `bicycle-shop-door`
 - **KalosCyllageCity_QuizHouse** house 11x9, KalosRooms, shares `LAYOUT_KALOS_ROOM_HOUSE`: yellow walls, a long table and a wall of books
   - doors: `mat` to KalosCyllageCity `quiz-house-door`

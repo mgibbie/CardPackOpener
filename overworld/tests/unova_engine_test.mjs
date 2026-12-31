@@ -211,7 +211,8 @@ battle.startTrainer = (party, foes, info, onEnd) => {
 			g[y][x] = was; if (got.size !== 2) wrong.push([m, c, 'never shut, or never open']);
 		}
 	}
-	A(list.length === 4 && !wrong.length, 'a door a script shuts is a wall until a script opens it: ' + list.map(([m, c]) => m + ' ' + c.length).join(', '), wrong);
+	// (four of the story's maps, and the three with a way to a legendary: MISTRALTON CAVE, PINWHEEL FOREST, VICTORY ROAD)
+	A(list.length === 7 && !wrong.length, 'a door a script shuts is a wall until a script opens it: ' + list.map(([m, c]) => m + ' ' + c.length).join(', '), wrong);
 	await world.load(back); await refreshMapContent(back);
 }
 

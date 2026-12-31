@@ -29,7 +29,7 @@
 // explicitly, and its object flags already follow those ops.
 // (Except the people who keep hours, UNOVA's: they go and come by the clock, by the same out-of-sight rule.)
 import { objectHiddenByFlag, timeMatches } from './events.js';
-import { cutscene, npcs, player, trainers, world } from './ow_core.js';
+import { cutscene, items, npcs, player, trainers, world } from './ow_core.js';
 
 // the GBA object window around the player, in tiles (RemoveObjectEventIfOutsideView:
 // pos.x-2 .. pos.x+17 and pos.y .. pos.y+16 in MAP_OFFSET (7) coordinates)
@@ -93,5 +93,7 @@ export function syncFlaggedObjects() {
 	}
 	// appear: hidden by its flag at load, flag clear now, home tile in the window
 	bringOn(out, ev => inObjectView(+ev.x, +ev.y));
+	// ...and a BALL likewise (KALOS, ROUTE 13: the pass flies off the GRUNT you beat and lies by the big stone)
+	for (const ev of items?.ballsHeld || []) if (!objectHiddenByFlag(ev) && inObjectView(+ev.x, +ev.y)) { items.showBall(ev); out.shown.push(ev); }
 	return out;
 }

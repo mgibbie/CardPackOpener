@@ -35,6 +35,7 @@ def tables():
         have['same'] += t.get('same', [])
         have['fits'] = have.get('fits', []) + t.get('fits', [])
         have['shade'] = t.get('shade', have.get('shade'))
+        have['lit'] = {**have.get('lit', {}), **t.get('lit', {})}
         have['walls'] = t.get('walls', have.get('walls', False))
         have['border'] = t.get('border', have.get('border'))
     return out
@@ -109,6 +110,7 @@ class Sheet:
         self.fits = {i: group for group in second.get('fits', ()) for i in group['tiles']}     # the same picture on other grounds: lay takes the one that fits
         self.shade = second.get('shade')              # a house's shade on the grounds beside it
         self.border = second.get('border') or first.get('border')
+        self.lit = {int(i): j for i, j in second.get('lit', {}).items()}       # a dark wood: the tile that stands in the sun for each of its own
         self.walls = second.get('walls', False)       # a cave: its rock goes on above every floor
         self.known = bool(self.letters)
         if colour and colour not in second['colours']:

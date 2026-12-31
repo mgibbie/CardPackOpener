@@ -19,9 +19,26 @@ Ours, not the games'. Where one of them is still the owner's to make it says so,
 11. **For the last audit:** the 59 places in the join table of section 2 and the 15 inside places of section 4c are the full list. Nothing on them may be missing from the built region.
 12. **One path inside (owner).** The later regions may be seen in any order, but inside Kalos there is one road. After every gym, and after every fight that counts as one, stands one choke point: a named spot on the road on that nobody passes until that step is done, with no way round. The section **Choke points** lists all of them, with what shuts each other way. Side places hang behind the step they belong to and have no order among themselves.
 
-**Still the owner's to decide**
-- What waits in the **Unknown Dungeon** and the **Sea Spirit's Den**. MEWTWO and the three birds live in KANTO in our game already, so here they would be seconds. Our suggestion: build both caves, keep the two Mewtwonites in the first, and give each one strong fakemon that is met only once.
-- Whether **ZYGARDE** lives here, in Terminus Cave (our suggestion: Kalos is its own region), or in ALOLA's Resolution Cave, where the later games also show it.
+## What stands (30 December 2026)
+Built, and played from VERMILION's pier to the HALL OF FAME and home again by four walks (`overworld/tests/kalos_walk_1..4_test.mjs`). Whoever
+asks what the game has looks here first; the sections below are the source games', not ours.
+- **Ground and people:** 324 maps from `tools/regions/KALOS` (87 places, written in the words of `tools/regionkit/GUIDE.md`), all 23 steps of the table
+  "Choke points", 8 badges, 18 places to FLY to, 77 maps with wild POKéMON, all with a fakemon.
+- **Its shops are furnished with what they sell:** the BICYCLE SHOP at CYLLAGE, and in LUMIOSE the STONE EMPORIUM, the HERBORISTE, the LOTO-ID CENTER, the
+  JUICE SHOPPE, the GALETTE STAND, COIFFURE CLIPS and FRISEUR FURFROU.
+- **Told another way, because the game has no such thing:** no clothes, hair, eye lenses or FURFROU trims (the shops wash, talk and sell other things), no Style and
+  no tenth off, no O-Powers, no Battle Points (the BATTLE MAISON and the Institute pay in things), no horde, triple, rotation or inverse
+  fight (single and double fights stand in; INVER draws one of four teams), no camera, no galettes (one Lava Cookie a day).
+- **Its five legendaries are at home:** XERNEAS, YVELTAL, ZYGARDE, DIANCIE and VOLCANION have left HOOPA's rings. Whoever caught one in a ring does not meet it
+  here again (at the climax it knows your own and goes without a fight, and the story goes on); whoever only knocked it out there does. One that faints here is back
+  after the next HALL OF FAME. A battle saved before the move does not give a second one.
+  CORALIE, the reactor's SCIENTIST and the woman at the planks have other words when theirs is not there: those are in the game's code, not in the place files.
+  `overworld/ow_kalos_legends.js`.
+- **To the live site** go the files made from `tools/regions/KALOS`; until the site serves them nothing of KALOS shows (`needs` in `overworld/regions_extra.json`).
+
+**Still the owner's to decide** (built the way we suggest, until he says otherwise)
+- What waits in the **Unknown Dungeon** and the **Sea Spirit's Den**. MEWTWO and the three birds live in KANTO in our game already, so here they would be seconds. Our suggestion: build both caves, keep the two Mewtwonites in the first, and give each one strong fakemon that is met only once. *Built so: KAIJUPITER in the first, MERMEIDON in the second.*
+- Whether **ZYGARDE** lives here, in Terminus Cave (our suggestion: Kalos is its own region), or in ALOLA's Resolution Cave, where the later games also show it. *Built here.*
 - Whether trainers who carry just-born POKéMON in the source (SHAUNA's first fight) should show them grown when the player's team is near level 100.
 
 ## How to read it
@@ -2112,7 +2129,7 @@ Opens after Kalos's League, when the Mega Ring has been made stronger at the sun
 (In the source a level given for one of a pair stands for the pair's stronger; the weaker one is a level or two below.)
 
 ## 9. Legendary POKéMON
-Kalos's own come home from HOOPA's rings when this region opens. The levels are the source's; ours are 1 above your strongest, 2 for the mightiest.
+Kalos's own have come home from HOOPA's rings. The levels are the source's; ours are 1 above your strongest, 2 for the mightiest.
 
 **Where each lives in our game**
 - **XERNEAS, YVELTAL:** the base under Geosenge; one for the climax, the other afterwards (see below).

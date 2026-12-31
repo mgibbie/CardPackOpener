@@ -12,7 +12,7 @@ import { battle, dialog, hud, player, sctx } from './ow_core.js';
 import { openRadio, openTradeInbox, openTradeOffer } from './ow_features.js';
 import { toggleBike } from './ow_fieldmoves.js';
 import { bagMenu, canLearn, pcMenu } from './ow_menukeys.js';
-import { drawVertical, menuChrome, monRow } from './ow_menus.js';
+import { drawVertical, menuChrome, monRow, questRows } from './ow_menus.js';
 import { boosterLabel, enterMatch, leaveVisit, openMailbox, prettyId, sendCardChallenge, sendChallenge, sendMailChallenge, startTrade, visitWorld } from './ow_pvp.js';
 import { S } from './ow_state.js';
 import { addCaught, saveParty } from './party.js';
@@ -47,7 +47,7 @@ export function startNpcTrade(trade, talker) {
 		dialog.open(own(trade, 'done') || `How's ${trade.nickname || monName(trade.give)} doing?\n\nI'm glad we traded.`);
 		return;
 	}
-	dialog.open(own(trade, 'ask') || `I have a ${monName(trade.give)}.\n\nWould you trade me your ${monName(trade.want)} for it?`, () => {
+	dialog.open(own(trade, 'ask') || `I have a ${monName(trade.give)}.\n\nWould you trade me ${Trades.wantsAny(trade) ? 'any POKeMON of yours' : `your ${monName(trade.want)}`} for it?`, () => {
 		tradeMenu.open = true; tradeMenu.trade = trade; tradeMenu.idx = 0;
 		tradeMenu.flash = null; tradeMenu.talker = talker || null;
 	});
@@ -60,7 +60,7 @@ export function npcTradeKey(k) {
 	if (k !== 'z' && k !== 'Enter') return;
 	const given = S.party[tradeMenu.idx];
 	if (!given || !t) return;
-	if (given.speciesId !== t.want) {
+	if (!Trades.accepts(t, given)) {
 		tradeMenu.flash = `That's not a ${monName(t.want)}!`;
 		return;
 	}
@@ -74,8 +74,8 @@ export function npcTradeKey(k) {
 	Dex.markSeen(got.speciesId); Dex.markCaught(got.speciesId); dexMilestoneCheck();
 	Story.setFlag(Trades.flagFor(t.key));
 	tradeMenu.open = false;
-	dialog.open(`You traded your ${monName(t.want)} for ${got.name}!\n\n${own(t, 'done') || 'Thanks — take good care of it!'}`);
-	hud.textContent = `Traded ${monName(t.want)} for ${got.name} (Lv${got.level}).`;
+	dialog.open(`You traded your ${monName(given.speciesId)} for ${got.name}!\n\n${own(t, 'done') || 'Thanks — take good care of it!'}`);
+	hud.textContent = `Traded ${monName(given.speciesId)} for ${got.name} (Lv${got.level}).`;
 }
 export function drawNpcTrade(W, H) {
 	const u = H / 480;
@@ -249,7 +249,7 @@ export function moveShopKey(k) {
 // dex filters (Batch 6): narrow the 1,751-entry national list by type, region,
 // and caught-status — the completionist lens. Cycled by T/R/F in dexKey.
 const DEX_TYPES = ['ALL', 'Normal', 'Fire', 'Water', 'Electric', 'Grass', 'Ice', 'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy'];
-const DEX_REGIONS = [['ALL', () => true], ['KANTO', n => n >= 1 && n <= 151], ['JOHTO', n => n >= 152 && n <= 251], ['HOENN', n => n >= 252 && n <= 386], ['SINNOH', n => n >= 387 && n <= 493], ['UNOVA', n => n >= 494 && n <= 649], ['OTHER', n => n > 649 || n < 1]];
+export const DEX_REGIONS = [['ALL', () => true], ['KANTO', n => n >= 1 && n <= 151], ['JOHTO', n => n >= 152 && n <= 251], ['HOENN', n => n >= 252 && n <= 386], ['SINNOH', n => n >= 387 && n <= 493], ['UNOVA', n => n >= 494 && n <= 649], ['KALOS', n => n >= 650 && n <= 721], ['OTHER', n => n > 721 || n < 1]];
 const DEX_CAUGHT = ['ALL', 'OWNED', 'SEEN', 'MISSING'];
 export const DEX_GRID_COLS = 12; // the LIVING DEX completion grid
 export function dexAll() {
@@ -378,7 +378,7 @@ export function startKey(k) {
 export function questKey(k) {
 	// ◄ ► flips between the quest LOG (page 0) and the THINGS TO DO checklist (1)
 	if (k === 'ArrowLeft' || k === 'ArrowRight') { questMenu.page = 1 - questMenu.page; questMenu.idx = 0; return; }
-	const n = questMenu.page === 1 ? THINGS_TO_DO.length : Quest.log(playerRegion()).length;
+	const n = questMenu.page === 1 ? THINGS_TO_DO.length : questRows().length;
 	if (k === 'ArrowUp') questMenu.idx = (questMenu.idx + n - 1) % n;
 	if (k === 'ArrowDown') questMenu.idx = (questMenu.idx + 1) % n;
 	if (k === 'x' || k === 'z' || k === 'Escape' || k === 'Enter') questMenu.open = false;

@@ -76,7 +76,7 @@ function mangle(n) { n = n.replace('gTileset_', ''); n = n.replace(/([a-z0-9])([
 const em = g => g === 'emerald' ? 'emerald_' : '';
 
 function crawlCandidates() {
-	const c = ['strings/_common.json', 'tilesets/pal_index.json'];
+	const c = ['strings/_common.json', 'tilesets/pal_index.json', 'tilesets/anim_index.json'];
 	for (const name of Object.values(J('map_index.json') || {})) c.push(`maps/${name}_map.json`, `scripts/${name}.json`, `strings/${name}.json`);
 	for (const f of fs.existsSync(path.join(DEST, 'maps')) ? fs.readdirSync(path.join(DEST, 'maps')) : []) { const m = J('maps/' + f); if (m && m.layout) c.push(`layouts/${m.layout}.json`); }
 	for (const f of fs.existsSync(path.join(DEST, 'layouts')) ? fs.readdirSync(path.join(DEST, 'layouts')) : []) {
@@ -85,6 +85,7 @@ function crawlCandidates() {
 			c.push(`tilesets/${em(l.game)}${mangle(gfxName(n, l.game))}_tiles.png`, `tilesets/${em(l.game)}${prim ? 'primary_' : 'secondary_'}${mangle(n)}_metatiles.json`);
 	}
 	for (const s of (J('tilesets/pal_index.json') || [])) c.push(`tilesets/${s}_pal.json`);
+	for (const s of (J('tilesets/anim_index.json') || [])) c.push(`tilesets/${s}_anim.json`);
 	for (const v of Object.values(J('music_map.json') || {})) if (typeof v === 'string') c.push(`sounds/bgm/${v}.ogg`);
 	for (const [id, sp] of Object.entries(J('species_index.json') || {})) {
 		c.push(`sounds/cries/${id}.ogg`, `pokemon_follow/${id}.png`, `pokemon_ow/${id}.png`);

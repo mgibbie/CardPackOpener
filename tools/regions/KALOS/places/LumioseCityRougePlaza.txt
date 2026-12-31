@@ -1,0 +1,252 @@
+# The northern plaza: the red obelisk, the gate of Route 14, Sushi High Roller, and LOOKER's bureau in the side street.
+place Lumiose City Rouge Plaza   kind city, ground LAYOUT_KALOS_LUMIOSE_CITY_ROUGE_PLAZA, section Lumiose City
+	west -> Lumiose City North Boulevard West, offset 0
+	east -> Lumiose City North Boulevard East, offset 0
+	door @sushi-high-roller-door -> room Sushi High Roller
+	door @looker-bureau-door -> room Looker Bureau
+	door @route-14-gate -> room Route 14 Gate@south
+
+	# ---- signs
+	sign @rouge-plaza-sign "ROUGE PLAZA. The red stone is one of five."
+	sign @route-14-sign "ROUTE 14, to LAVERRE CITY." "Swamp. Bring other shoes."
+	sign @looker-bureau-sign
+		before looker calls: "ROOM TO LET. Somebody has crossed out TO LET."
+		before case five closed: "LOOKER BUREAU. Lost things found." "Found things too."
+		then: "LOOKER BUREAU. EMMA AND MIMI." "Knock twice. MIMI counts."
+	sign @north-boulevard-west-sign "NORTH BOULEVARD, west half." "Station, museum, institute."
+	sign @north-boulevard-east-sign "NORTH BOULEVARD, east half." "Hotel, galettes, CENTER."
+	read @rouge-obelisk
+		"A tall red stone. In the evening it is the last thing to go dark."
+		"Children have drawn a small chalk door on it."
+
+	# ---- the gate of ROUTE 14
+	shut @18,7, back down, until red cafe talk by FABRICE "Behind me is ROUTE 14, and behind that a swamp." "I let you out when you have finished here."
+	person FABRICE sinnoh_policeman#gate @guard-of-route-14, faces down, until red cafe talk
+		before VOLTAGE BADGE: "CLEMONT asks me every evening who went out without seeing his Gym." "I say nobody. Please leave it at that."
+		then: "The VOLTAGE BADGE! Good. One thing more: Mr. LYSANDRE has asked for you." "CAFé LYSANDRE, the red one, in the alley off AUTUMNAL AVENUE."
+	person FABRICE sinnoh_policeman#aside @guard-of-route-14-aside, faces up, from red cafe talk
+		before factory free: "ROUTE 14 is open. Keep to the planks." "If a sign sinks, do not wait for it."
+		before weapon stopped: "Nobody goes out for a stroll now." "They go out to look at the sky."
+		then: "People go to LAVERRE for the frills again." "I count them out and I count them in."
+
+	# ---- a door that waits for its day (MELCHIOR stands before the other)
+	shut @29,26, back left, until looker calls "A brown door with a lamp above it. Locked." "Somebody is walking up and down behind it."
+
+	# ---- LOOKER's call
+	scene The call at the north gate   once, on enter, after ring stronger, until looker calls
+		sound ui_select
+		"Your HOLO CASTER rings. A man in a long coat looks over his shoulder."
+		"LOOKER: Psst. Is this the CHAMPION? Do not say yes. Cough."
+		"LOOKER: I have opened a bureau in this city, and I need you."
+		"LOOKER: It is on the very plaza where you are standing. Do not look round!"
+		"LOOKER: The side street in the east. The brown door. The picture goes out."
+		set looker calls
+
+	# ---- the people of the plaza
+	person boy#obelisk @boy-at-the-obelisk, faces down
+		"I drew a door on the stone. If you knock, somebody knocks back." "My sister says that is my own knock. She is seven."
+	person MELCHIOR sinnoh_gentleman#sushi-door @8,26, faces right, until case five closed
+		"SUSHI HIGH ROLLER. The menu is two words long: You pay." "It is not open to you yet. The fish still chooses its guests." "It takes whom the whole city talks about."
+	person MELCHIOR sinnoh_gentleman#sushi @7,26, faces right, from case five closed
+		"The city talks of nothing but you and that bureau." "The door is open. Bring half a million."
+	person VIVIEN punk-guy#lane @man-in-the-lane, faces down
+		before looker calls: "Nothing happens in this lane." "I have been watching it happen for years."
+		before case five closed: "There is a man in a coat who hides behind a lamp post." "The lamp post is thinner than he is."
+		then: "He is gone, the one in the coat." "The lamp post looks lonely."
+	person GISELE woman_2#rouge @woman, faces left
+		before broadcast heard: "ROUGE PLAZA is the oldest of the five. The others only say so."
+		before weapon stopped: "I put out my best tablecloth when he had finished speaking. I do not know why."
+		then: "The plaza was full on the evening it was over." "Nobody went home. Nobody wanted to be the first."
+	person tourist-m#rouge @tourist, faces right
+		before power back: "I am waiting for the light."
+		before factory free: "I have seen the blue stone, the green one and this. I am collecting them." "In my head. They are heavy."
+		then: "Red, blue, green, yellow. The pink one is hiding." "By the canal, says the map."
+	person child-m#rouge @boy, faces left
+		before kalos champion: "I walk round the stone a hundred times, and then I am strong." "Ninety-nine was not enough."
+		then: "How many times did YOU walk round it?"
+	person JOACHIM old_man_1#pool @man-at-the-pool, faces up
+		before kalos champion: "I throw in a coin every day, and take out yesterday's." "It is the same coin."
+		then: "On the day of the parade I let the coin lie there." "One should be generous."
+	person LOOKER looker#lane @looker, faces up, here if looker calls and not bureau met
+		"I am not standing here. Go in, go in! I come after you, through the window."
+
+	# ============ the gate house of Route 14
+	room Route 14 Gate   ground LAYOUT_KALOS_ROOM_GATE_SN
+		door @north -> Route 14@lumiose-gate
+		person sinnoh_policeman#route-14 @guard, faces left
+			before factory free: "People come back from LAVERRE with frills and green feet." "The feet are from the swamp."
+			before weapon stopped: "They have all gone home and shut the window. I have nothing to guard but the clock."
+			then: "Five hats have I found on the planks since spring." "No heads."
+		person ACE hex#gate @bonding, faces right
+			"There is a house on ROUTE 14 where somebody tells you a story for money." "It is the paying that is scary."
+		person backpacker#route-14 @traveller, faces up
+			before weapon risen: "My left boot is still out there. It went down with a sigh."
+			then: "A GOOMY moved into my boot. We are both glad."
+		read @weather-board "ROUTE 14 today: rain, then the rest of the rain."
+
+	# ============ Sushi High Roller: after LOOKER
+	room Sushi High Roller   ground LAYOUT_KALOS_ROOM_RESTAURANT
+		person HILARION garcon#sushi @waiter, faces down
+			if money 500000 and not sushi seated:
+				ask "Five masters, five courses, one bill: 500000. Shall I pull out the chair?"
+					yes: take money 500000 ; set sushi seated ; "A cushion was embroidered for you a week ago. Speak to the masters, all five."
+					no: "One should know when to stand up. You have not even sat down."
+			before sushi seated: "The meal is 500000. I say it softly. It is the same number."
+			if GWYNETH#sushi-1 beaten and INVA#sushi-2 beaten and THALASSA#sushi-3 beaten and NERISSA#sushi-4 beaten and KAZU#sushi-5 beaten and not sushi eaten:
+				"The masters bow. They have not done that since the old king." ; give Nugget 25 "There is gold under the rice. It is the custom of the house." ; set sushi eaten
+			before sushi eaten: "Five masters, five courses. The order is yours."
+			if money 500000:
+				ask "The meal without the fighting? It is 500000, and the gold is a little smaller."
+					yes: take money 500000 ; give Nugget 20 "Do not bite too hard on the rice."
+					no: "A wise guest. I go home on foot myself."
+			then: "Your cushion is here. Your chair too." "The bill is 500000, whatever you eat."
+		trainer GWYNETH chef#sushi-1 @cook-1, faces right, from sushi seated
+			CHERRIM, TROPIUS, NINETALES
+			meet "First course: the sun. It is served at once, or it sets."
+			beaten "It has set."
+			talk "Rice, vinegar, noon. More one does not need."
+			rematch daily, team CHERRIM, TROPIUS, NINETALES
+				ask "The sun has come up again. Will you taste it?"
+				beaten "Evening already."
+		trainer INVA chef#sushi-2 @cook-2, faces down, from sushi seated
+			GLISCOR, HIPPOWDON, SCIZOR
+			meet "Second: sand. It cleans the plate and the guest."
+			beaten "There is sand in my knives now."
+			talk "HIPPOWDON yawns, and the table is laid."
+			rematch daily, team GLISCOR, HIPPOWDON, SCIZOR
+				ask "A little sand?"
+				beaten "I shall be sweeping until Friday."
+		trainer THALASSA chef#sushi-3 @cook-3, faces down, from sushi seated
+			LUDICOLO, BEARTIC, POLITOED
+			meet "Third: rain. The fish must not notice that it has been caught."
+			beaten "It has noticed."
+			talk "POLITOED claps, and it rains. The roof is glass, so it is only on us."
+			rematch daily, team LUDICOLO, BEARTIC, POLITOED
+				ask "It is raining again. Have you an umbrella?"
+				beaten "Wet to the hat."
+		trainer NERISSA chef#sushi-4 @cook-4, faces up, from sushi seated
+			FROSLASS, MAMOSWINE, ABOMASNOW
+			meet "Fourth: hail. Everything must be very fresh. You too."
+			beaten "Now I am the one who is cold."
+			talk "FROSLASS keeps the fish. She looks at it once."
+			rematch daily, team FROSLASS, MAMOSWINE, ABOMASNOW
+				ask "The ice is ready. Are you?"
+				beaten "Melted away under my hands."
+		trainer KAZU chef#sushi-5 @cook-5, faces down, from sushi seated
+			SLOWKING, COFAGRIGUS, BRONZONG
+			meet "Last: time. The slowest eats first here."
+			beaten "Too fast for me. That is to say, too slow."
+			talk "I learned rice for ten years. In the eleventh I was allowed to cook it."
+			rematch daily, team SLOWKING, COFAGRIGUS, BRONZONG
+				ask "There is no hurry. But shall we?"
+				beaten "Time is up."
+		read @grand-table "One bowl, one pair of sticks, one flower." "Under the bowl lies the bill, face down."
+
+	# ============ LOOKER's bureau
+	room Looker Bureau   ground LAYOUT_KALOS_LUMIOSE_CITY_LOOKER_BUREAU
+		# ---- case one: the tour in disguise
+		scene The bureau   once, on enter, after looker calls, until bureau met
+			LOOKER appears at @looker
+			LOOKER !
+			you walk to @7,4
+			you face up
+			LOOKER "Were you followed? Good. Were you not? Also good."
+			LOOKER "They call me LOOKER. I was a policeman, in many places. I looked. I ran. I found."
+			LOOKER "Now I am a detective of my own, with a desk, a lamp and no client at all."
+			LOOKER "A detective needs a partner. You have seen a thing or two. I need to know whether you also see small things."
+			LOOKER "So, the test. Five LOOKER TICKETS wait in this city. A tour guide has them." "He is a stranger to me. Quite a stranger."
+			LOOKER "One at the CENTER on NORTH BOULEVARD, one in PRISM TOWER, one with the HERBORISTE."
+			LOOKER "One in HOTEL RICHISSIME, one in the MUSEUM. Bring me all five, and you are in."
+			set bureau met
+			LOOKER stays
+		scene Five tickets   once, talk to LOOKER, if ticket center and ticket tower and ticket herboriste and ticket hotel and ticket museum and not case one closed
+			LOOKER "One, two, three, four, five. You have them all!"
+			LOOKER "Tell me, that tour guide. Did you notice anything about him?"
+			choose "What was it?" The false beard, His fine manners, Nothing at all
+				The false beard: LOOKER "The beard! Of course the beard. I said so to myself, in the mirror."
+				His fine manners: LOOKER "Yes? One hears that he is a most distinguished man."
+				Nothing at all: LOOKER "Good answer. A partner must be able to keep silent."
+				leave: LOOKER "You say nothing. You smile. That is how it is done."
+			LOOKER "It was I! All five times. My knees hurt."
+			sound item_get
+			LOOKER "CASE ONE is closed. From today we are LOOKER and partner."
+			set case one closed
+			LOOKER "And the next one is on my desk already. Something has been stolen by LE NAH, on SOUTH BOULEVARD."
+			LOOKER "Four children sit in the alley beside it and say that they saw nothing. All four at once." "Go and look. I come behind you, unseen."
+		person LOOKER looker#bureau @looker, faces down, from scene The bureau, until case five closed
+			before case one closed: "Five tickets: the north CENTER, PRISM TOWER, the HERBORISTE, the hotel, the MUSEUM." "I sit here all day. I am in none of those places."
+			before case two closed: "The alley beside LE NAH, on SOUTH BOULEVARD. Four children, one secret." "Be kind. That is not in the police book. It is in mine."
+			before case three closed: "The station, partner. NIX, ERIS and SEDNA. Loud, black leather, and scared." "I have the soup on, for afterwards."
+			before case four closed: "ESSENTIA. A name painted on a wall, at the MUSEUM, third floor." "And at the hotel a lady is weeping. Two cases, one shadow."
+			then: "EMMA did not come home. Her bed is not slept in." "MALVA was one of LYSANDRE's. She lives at the hotel now, fifth floor. She must talk."
+		# ---- the house fills up
+		person EMMA emma#desk @10,7, faces left, here if case two closed and not case three closed
+			"A drawer. My own drawer. There is a sock in it." "The sock is mine too."
+			"The gang at the station, they were good to me once. Do not hurt them more than you must."
+		person EMMA emma#asleep @emma-asleep, faces right, here if case three closed and not case four closed
+			"EMMA is asleep with her cheek on the table. There is black dust on her sleeve." "MIMI puts a paw to its mouth."
+		person MIMI ESPURR#bureau @mimi, faces down, from case two closed
+			before case three closed: cry ESPURR ; "MIMI looks at you, then at the cushion, then at you." "It wants to be told that this is really its cushion."
+			before case four closed: cry ESPURR ; "MIMI sits beside EMMA's chair and does not take its eyes off her."
+			before case five closed: cry ESPURR ; "MIMI stares at the door. It has been staring at the door all night."
+			then: cry ESPURR ; "MIMI holds your sleeve. Its ears are folded, and it purrs."
+		scene Three at one table   once, on enter, if case two closed and not third case told
+			you walk to @player-stop
+			LOOKER walks to @7,6
+			LOOKER faces left
+			you face LOOKER
+			LOOKER "Partner! See what a home we have. Somebody has washed the cups."
+			EMMA "I washed them. He used them for screws."
+			LOOKER "CASE THREE. At LUMIOSE STATION three people in black leather frighten the travellers." "They call themselves the LUMIOSE GANG."
+			EMMA "NIX, ERIS and SEDNA. I know them. They gave me bread when I was small." "They only shout because nobody listens."
+			LOOKER "Then we shall listen. You first, partner. You are better at it when they throw things."
+			LOOKER goes home
+			set third case told
+		scene A name on a wall   once, on enter, if case three closed and not fourth case told
+			you walk to @player-stop
+			LOOKER walks to @7,6
+			LOOKER faces left
+			you face LOOKER
+			LOOKER "Softly, partner. She has only just fallen asleep."
+			LOOKER "EMMA has found work! Good pay, she says. She does not say what. She comes home at dawn, and she does not know how."
+			LOOKER ...
+			LOOKER "CASE FOUR. In the night somebody painted a word across a wall in the MUSEUM: ESSENTIA."
+			LOOKER "In the same night POKéMON were stolen in the hotel. Nobody broke a lock. Everybody swears that it was somebody else."
+			LOOKER "Third floor of the MUSEUM. The paint is still wet. I am there before you."
+			LOOKER goes home
+			set fourth case told
+		scene The empty bed   once, on enter, if case four closed and not fifth case told
+			you walk to @7,4
+			you face up
+			LOOKER "Partner. EMMA is not here."
+			MIMI jumps
+			cry ESPURR
+			LOOKER "I looked in her drawer. One does not do that. I did it. A contract, with a red stamp: a flame."
+			LOOKER "Good pay, for trying on a suit. She sleeps while she works, it says. She sleeps!"
+			LOOKER "And the dust on her sleeve is paint."
+			LOOKER ...
+			LOOKER "I have been a very bad detective, partner. It sat at my own table."
+			LOOKER "MALVA knows who signs with a flame. HOTEL RICHISSIME, fifth floor." "Go. I look for the door behind the contract."
+			set fifth case told
+		# ---- afterwards
+		read @desk
+			before bureau met: "A desk, a lamp, a hat. Under the hat lies a false beard."
+			before case five closed: "CASES CLOSED, says the book." "There are more pages than cases."
+			then: "A letter: Partner. A man must bring back what he has caught. XEROSIC goes to prison, and I go with him, so that he does not talk all alone. EMMA has the key."
+		read @table
+			before case two closed: "Two cups. One is full of screws."
+			then: "Three cups, and a saucer on the floor."
+		read @espurrs-bed
+			before case two closed: "The best cushion of the house. Nobody dares to sit on it."
+			then: "MIMI's cushion. It is warm."
+		read @sofa "A sofa with a hollow in it, in the shape of a detective."
+		trainer EMMA emma#daily @emma, faces left, from case five closed
+			JELLICENT, GRANBULL, MAWILE, WHIMSICOTT, PERSIAN, CROBAT
+			meet "The bureau is open! And the suit is mine now. I pull up the hood when I want to, and I am awake."
+			beaten "Awake, and beaten! That feels wonderful."
+			won: "By the way, LOOKER has written. XEROSIC gets one afternoon under the café, to sweep up what he left there." "He asked whether you would come by." ; set xerosic sweeps
+			talk "NATALIE and the others do the footwork. I do the thinking. MIMI does the looking."
+			rematch daily, team JELLICENT, GRANBULL, MAWILE, WHIMSICOTT, PERSIAN, CROBAT
+				ask "No client today. Shall we? I will put on the hood."
+				beaten "Again! I learn something each time. Today it was falling."
+

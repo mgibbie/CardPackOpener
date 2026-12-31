@@ -1,0 +1,169 @@
+# The upper town: lawns, a CENTER, and a tree as high as a house with a GYM inside.
+place Coumarine City Cliff   kind city, ground LAYOUT_KALOS_COUMARINE_CITY_CLIFF, section Coumarine City
+	fly @landing
+	badge PLANT BADGE
+	door @east-house-door -> room East House
+	door @west-house-door -> room West House
+	door @gym-door -> room Gym
+	door @hillcrest-station-door -> Hillcrest Station@mat
+	door @route-13-gate -> Route 13 Coumarine Gate@west
+
+	sign @gym-sign
+		"COUMARINE CITY POKéMON GYM. LEADER: RAMOS." "PLEASE WIPE YOUR FEET. IT IS ALIVE."
+	sign @coumarine-cliff-sign
+		"COUMARINE CITY, THE UPPER TOWN." "THE GRASS MAY BE WALKED ON. IT LIKES THAT."
+	sign @hillcrest-station-sign
+		"HILLCREST STATION. DOWN TO THE SEA."
+	sign @route-13-sign
+		"EAST: ROUTE 13, THE LUMIOSE BADLANDS." "TAKE WATER."
+	sign @bay-view-sign
+		"BAY VIEW. PLEASE THROW NOTHING DOWN. SOMEBODY LIVES THERE."
+
+	# ---- nobody goes to the badlands without RAMOS
+	shut @choke-ramos, back down, until PLANT BADGE by BERTIL "Stop, stop. Beyond this gate blows a wind that carried off my tent." "RAMOS lets nobody out who does not stand firm. Show him, up in the tree."
+	person BERTIL hiker#gate @choke-ramos+1,1, faces left
+		before PLANT BADGE: "First the PLANT BADGE, then the wind." "RAMOS sits at the very top of the big tree."
+		then: "The PLANT BADGE! You have roots." "If you see a green tent out there, it is mine."
+
+	# ---- SERENA, before the tree
+	person SERENA serena#cliff @rival-waits, faces up, until cliff fight done
+		"I have been looking at that tree for an hour." "It is a very good tree."
+	mould cliff-fight(HERS, YOURS)
+		scene The lawn and HERS   once, step on @24,14..@26,14, if YOURS chosen and not cliff fight done
+			SERENA !
+			you walk to @25,14
+			SERENA walks to @25,15
+			you face SERENA
+			if mega ring: SERENA "Wait. I saw the light over the tower from down on the beach. I sat there a long time."
+			else: SERENA "Wait. You have not fetched your ring yet, have you? I thought about that ring for a long time."
+			SERENA "I am not jealous. I looked it up, and it is not that. I only want to know how far off you are."
+			battle SERENA#cliff-YOURS (MEOWSTIC, ABSOL, HERS)
+				beaten "Still far. But I can see your back now."
+			heal
+			SERENA "Thank you. RAMOS lets you swing from ropes, by the way. I have written down which ones to leave alone."
+			SERENA "I will not tell you. You would not tell me either."
+			SERENA leaves south
+			set cliff fight done
+	use cliff-fight(BRAIXEN, chespin)
+	use cliff-fight(FROGADIER, fennekin)
+	use cliff-fight(QUILLADIN, froakie)
+
+	scene A call from LYSANDRE   once, step on @24,15..@26,15, if PLANT BADGE
+		sound ui_select
+		"Your HOLO CASTER rings. A tall red man stands on the lawn."
+		LYSANDRE appears at @lysandre-call
+		you walk to @25,15
+		you face LYSANDRE
+		LYSANDRE faces you
+		LYSANDRE "Four badges of KALOS, and you made nothing of it. That is rare. Most people shout."
+		LYSANDRE "RAMOS has tended one tree for a whole life. I admire that. And yet: one tree, and so many hands that only pick."
+		LYSANDRE "Some give, and some only take. I count them, on bad nights. You I count among the first."
+		LYSANDRE "There is a cafe of mine in LUMIOSE. When the lights burn there again, be my guest."
+		LYSANDRE vanishes
+		"When the lights burn there again? They must have gone out."
+
+	person TIERNO tierno#cliff @tierno, faces right, from kalos champion
+		before tierno moved:
+			"{player}! I am looking for the SWORDS DANCE. The old one, with blades."
+			if ABSOL in the party or SCIZOR in the party or GALLADE in the party or ROSERADE in the party or LUCARIO in the party:
+				"You have one with you who has it in the legs! Show me, show me!" ; sound notice ; "Your POKéMON turns once on one foot. TIERNO holds his breath." ; "That is the new middle part! Here, I found this while doing the splits." ; give Heart Scale
+				set tierno moved
+			else: "ABSOL can do it, or SCIZOR, or GALLADE. Or ROSERADE, or LUCARIO." "Bring one along when you pass by!"
+		then: "The team does the middle part with rakes for now." "RAMOS wants his rakes back."
+	person woman_1#rail @woman-at-the-rail, faces left
+		before weapon stopped: "From here you see how round the sea is." "I come up every evening to check."
+		then: "That night there was a light in the south-west, straight up, like a stalk." "In the morning the sea was still round. I cried a little."
+	person little_girl#steps @girl-on-the-steps, faces left
+		"Green step, green step, stone step!" "You stepped on a green one. That is allowed."
+	person backpacker#way @traveller, faces up
+		before PLANT BADGE: "Station, stairs, lawn, tree. I sleep in the CENTER." "To the east one cannot go yet, there stands a man."
+		then: "I was in the badlands for ten minutes." "Now I have sand in places I did not know."
+	person gardener#lawn @gardener, faces down
+		before PLANT BADGE: "RAMOS planted that tree when he was a boy." "They were both small. He has stopped growing."
+		then: "He was in fine humour today. He watered me."
+	person child-f#budew @child-with-budew, faces left
+		"BUDEW only opens for people who sing." "Papa sang. It shut again."
+	person BUDEW BUDEW#lawn @child-with-budew+-1,0, faces right
+		"It is shut tight, and hums."
+	person sinnoh_gentleman#rail @rail-watcher, faces up
+		before power back: "The monorail runs. The street lamps do not. Something drinks the power, out in the east."
+		then: "Up, down, up, down." "People ask me what I do all day. This."
+
+	item Sky Plate @sky-plate
+
+	# ============ the red roof
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Quick Ball 1000, Timer Ball 1000, Repeat Ball 1000")
+		use bonding(@fitting-room-front, down, Friend Ball)
+		person ranger-f#table @by-the-table-west, faces down
+			"The ropes up there are vines. RAMOS cuts new ones each spring." "I always ask how old mine is."
+		person old_woman#table @by-the-table-east, faces left
+			before kalos champion: "RAMOS and I danced in this hall when it was still a barn." "He trod on my foot. Politely."
+			then: "RAMOS sent me flowers, because of you." "He says you gave him his youth back, and a sore back."
+
+	# ============ the house behind the CENTER: the one who counts leaves
+	room East House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		mark shelf @7,1
+		person mom#leaf @person-by-the-stove, faces right
+			"The tree drops one leaf each autumn. One." "The whole town turns out to sweep it."
+		person schoolboy#leaf @person-at-the-table, faces left
+			before power back: "I do my sums by candle light." "Teacher does not believe me."
+			then: "The lamp works again. So do the sums. A pity."
+		read @shelf "A leaf in a frame, as long as an arm."
+
+	# ============ the house below: who says what
+	room West House   ground LAYOUT_KALOS_ROOM_HOUSE
+		mark books @8,1
+		person balding_man#cry @second-seat, faces left
+			before cry guessed:
+				"I know every POKéMON by ear. My wife knows me by ear. Listen!"
+				cry EXPLOUD
+				choose "Who was that?" EXPLOUD, LOUDRED, SNORLAX
+					EXPLOUD: "Yes! The window broke, but yes! Here, this always calms it." ; give Poke Doll ; set cry guessed
+					LOUDRED: "That is what the neighbours thought. It is bigger. Try again when the plates hang straight."
+					SNORLAX: "That one does not shout. That one breathes." "Try again!"
+					leave: "Did it hurt? One gets used to it."
+			then: "We are learning CHATOT now." "He has learnt me already."
+		person woman_3#cry @by-the-table, faces right
+			"What did you say?" "WHAT DID YOU SAY?"
+		read @books "CRIES OF THE WORLD, volumes one to eighteen. Volume nineteen is out on loan to the tower in SHALOUR."
+
+	# ============ the gym in the tree
+	room Gym   ground LAYOUT_KALOS_COUMARINE_CITY_CLIFF_GYM, music emerald_MUS_GYM
+		drop @rope-2-from -> @rope-2-drops
+		drop @rope-3-from -> @rope-3-drops
+		drop @rope-6-from -> @rope-6-drops
+		guide @gym-guide, faces left
+			before badge: "Hello, CHAMPION! Inside this tree one travels by rope."
+				"Six ropes hang down. Three carry you on, three let you fall." "GRASS fears fire, ice, wings, poison and beetles. RAMOS fears nothing."
+			after badge: "You can slide down now! I do it each evening." "Do not tell RAMOS. He does it too."
+		trainer CHASE ranger-m#chase @chase, faces right, sees 3
+			SIMISAGE
+			meet "Good grip on that rope? Then good grip on this!"
+			beaten "I let go too soon."
+			talk "If the leaves under a rope are flattened, somebody has already fallen there." "Often me."
+		trainer MAURICE ranger-m#maurice @maurice, faces left, sees 2
+			FERROSEED, LOMBRE, CARNIVINE
+			meet "Three plants, and only one of them bites." "Guess which."
+			beaten "They all lay down. Even the one that bites."
+			talk "You fell down here, did you not?" "I live down here for that reason."
+		trainer BROOKE ranger-f#brooke @brooke, faces left, sees 4
+			ROSELIA, WORMADAM
+			meet "One with thorns, one with a coat." "And you in the middle!"
+			beaten "You did not even get scratched."
+			talk "Moss grows on you if you stand here long." "I have been here since Tuesday."
+		trainer TWIGGY ranger-f#twiggy @twiggy, faces left, sees 2
+			GLOOM, EXEGGUTOR
+			meet "Hold your nose or hold your ground!"
+			beaten "You did both. Clever."
+			talk "GLOOM is sweet, really." "One only has to stand up the wind."
+		leader RAMOS ramos @leader-ramos
+			JUMPLUFF (Chlorophyll; Bullet Seed, Acrobatics, Leech Seed), WEEPINBELL (Chlorophyll; Grass Knot, Poison Powder, Acid, Gastro Acid), GOGOAT (Sap Sipper; Bulldoze, Grass Knot, Take Down)
+			meet "Ho! Somebody at the top who is not out of breath. That is one in a hundred."
+				"I planted this tree with a spoon. It was shorter than you." "Friends are like that. Water, patience, and scissors where needed."
+				"I have the scissors here. Let us see if you want trimming."
+			beaten "Ho ho! Not a twig to cut."
+			won: "Grown straight, and grown deep. That is the PLANT BADGE for you." ; badge ; give TM Grass Knot "The bigger they are, the harder they trip. I knew a SNORLAX once..."
+				"The man at the gate in the east will let you by. Lean into the wind. Do not argue with it."
+			talk "Go down by the slide. Whee, one says on the way." "I am eighty-four, and I say it."

@@ -38,9 +38,11 @@ export const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'fr
 // what a picture says of a trainer's class; the rest is read off the file name ("bug_catcher" -> Bug Catcher)
 const CLASS_BY_PICTURE = { cooltrainerf: 'Cooltrainer', cooltrainerm: 'Cooltrainer', swimmerfland: 'Swimmer F', swimmerfwater: 'Swimmer F', swimmermland: 'Swimmer M', swimmermwater: 'Swimmer M', fisher: 'Fisherman', blackbelt: 'Black Belt', schoolkidf: 'School Kid', psychicf: 'Psychic', psychicm: 'Psychic', rangerf: 'Pkmn Ranger', rangerm: 'Pkmn Ranger', breederf: 'Pkmn Breeder', breederm: 'Pkmn Breeder', pokefanf: 'Pokefan', pokefanm: 'Pokefan', acetrainerf: 'Ace Trainer', acetrainerm: 'Ace Trainer', pokemaniacfrlg: 'Pokemaniac', cyclistm: 'Cyclist', workerm: 'Worker', workerf: 'Worker' };
 
-export async function readTables(dataDir, engineDir) {
+/** `more`: folders built like the data folder, for what the game does not have yet: tilesets, layouts, people. */
+export async function readTables(dataDir, engineDir, more = []) {
 	const D = f => path.join(dataDir, f), E = f => path.join(engineDir, f);
-	const T = { dataDir, engineDir };
+	const T = { dataDir, engineDir, dirs: [...more, dataDir] };
+	T.layoutDirs = region => [...(region ? [path.join(region, 'ground', 'layouts')] : []), ...T.dirs.map(d => path.join(d, 'layouts'))];
 	const mod = f => import(pathToFileURL(path.resolve(E(f))).href);
 	const bag = await mod('bag.js');
 	T.itemRows = bag.ITEMS;
@@ -57,7 +59,7 @@ export async function readTables(dataDir, engineDir) {
 	for (const [id, r] of Object.entries(moves)) T.items.add('tm' + id, 'TM ' + (r.name || id));
 	T.itemName = id => bag.nameOf(id);
 	T.itemSym = id => { const tm = /^tm/.test(id) && !T.itemRows[id] && moves[id.slice(2)]; if (tm) { const m = key(tm.name || id.slice(2)); return 'ITEM_TM_' + (norm(m) === id.slice(2) ? m : id.slice(2).toUpperCase()); } const s = key(T.itemRows[id]?.name || ''); return 'ITEM_' + (norm(s) === id ? s : id.toUpperCase()); };
-	const people = fs.readdirSync(D('people')).filter(f => f.endsWith('.png')).map(f => f.slice(0, -4));
+	const people = [...new Set(T.dirs.map(d => path.join(d, 'people')).filter(d => fs.existsSync(d)).flatMap(d => fs.readdirSync(d)))].filter(f => f.endsWith('.png')).map(f => f.slice(0, -4));
 	const looks = await mod('people_looks.js');
 	T.pictures = new Words('picture', people.map(p => [p.toUpperCase(), p]));
 	for (const g of looks.EXTRA_ART) T.pictures.add(g.replace('OBJ_EVENT_GFX_', ''));
@@ -85,7 +87,7 @@ export async function readTables(dataDir, engineDir) {
 	T.flagHint = f => flags.hint(f);
 	T.price = id => bag.ITEMS[id]?.price || 0;
 	T.layoutFile = id => D(`layouts/${id}.json`);
-	T.hasLayout = id => /^LAYOUT_/.test(id) && fs.existsSync(T.layoutFile(id));
+	T.hasLayout = id => /^LAYOUT_/.test(id) && T.layoutDirs().some(d => fs.existsSync(path.join(d, `${id}.json`)));
 	return T;
 }
 export { json };

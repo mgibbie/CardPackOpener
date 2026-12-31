@@ -1,0 +1,383 @@
+# The town on the cliff: a cycle road from the shore up to the gym, and GRANT, who waits at the bottom of it.
+place Cyllage City   kind city, ground LAYOUT_KALOS_CYLLAGE_CITY
+	fly @fly-landing
+	badge CLIFF BADGE
+	south -> Route 8, offset -2
+	north -> Route 10, offset -20
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Net Ball, Nest Ball, Dusk Ball")
+		person FARRIS hiker#trade @by-the-table-west, faces down
+			trade LUVDISC for STEELIX named GIRDER
+				ask "My STEELIX is nine metres long, and my flat is six. Have you a LUVDISC? That I could keep in the bath."
+				no "Then we sleep with the door open again."
+				done "A heart in my bath! Give GIRDER plenty of room, {player}."
+		person sinnoh_cyclist_m#rest @by-the-table-east, faces left
+			before power back: "Down the hill in one minute, up the hill in twenty." "I live for the one minute."
+			before weapon stopped: "LUMIOSE has light again, says the radio." "We never lost ours. Everybody here pedals for it."
+			then: "On the bad day nobody rode. The road looked so long." "Next morning we all rode, and nobody had planned it."
+	door @bicycle-shop-door -> room Bicycle Shop
+	door @quiz-house-door -> room Quiz House
+	door @massage-house-door -> room Massage House
+	door @boutique-door -> room Boutique
+	door @hotel-cyllage-door -> room Hotel Cyllage
+	door @healing-cafe-door -> room Healing Café
+	door @south-east-house-door -> room South East House
+	door @water-house-door -> room Water House
+	door @gym-door -> room Gym   closed until grant at the top by COLETTE "GRANT is not up here yet. He is down by the shore, at the foot of the cycle road." "He goes up and down that hill all day. Ask him for a race!"
+	door @cave-mouth -> Connecting Cave@north-west-mouth
+
+	sign @cyllage-sign
+		"CYLLAGE CITY." "Two wheels, one hill."
+	sign @gym-sign
+		"CYLLAGE CITY POKéMON GYM. LEADER: GRANT." "THE WALL THAT IS HARD TO CLIMB."
+	sign @hotel-sign
+		"HOTEL CYLLAGE." "Bicycles sleep downstairs, please."
+	sign @bicycle-shop-sign
+		before customer counted: "THE BICYCLE SHOP." "Number 10,000 has been. Who is next?"
+		then: "THE BICYCLE SHOP." "Number 10,001 has been! Who is next?"
+	sign @cycle-road-sign
+		"CYCLE ROAD. Down: ring your bell. Up: breathe."
+	sign @route-10-sign
+		"NORTH: ROUTE 10, over the bridge."
+	sign @connecting-cave-sign
+		"CONNECTING CAVE, up the yard." "There is a heavy block in it."
+
+	# ---- GRANT on the cycle road, and then beside his gym
+	person GRANT grant#shore @grant-waits, faces right, until race begun
+		"This hill never gets smaller. That is what I like about it."
+	scene The race   once, talk to GRANT#shore, if not race begun
+		GRANT "You came by the beach, and your team is not even out of breath. I saw it from the wall."
+		GRANT "My name is GRANT. I climb. When my hands are tired, I ride, and when my legs are tired, I climb again."
+		ask "From here to the door of my GYM. First one up waits for the other. Shall we race?"
+			yes:
+				GRANT "Good! On three. Three!"
+				set race run
+			no: GRANT "No? Then take your time, and look at the sea on the way. I will be at the top."
+		black
+		GRANT vanishes
+		set race begun
+		light
+		if race run:
+			"He is round the first bend already. You run, past the houses, past the tables, past somebody with a sandwich."
+			warp to Cyllage City@race-finish
+		else: "He is round the first bend already."
+	person GRANT grant#summit @grant-after-race, faces down, from race begun, until grant at the top
+		"There you are."
+	scene At the top   once, talk to GRANT#summit, if race begun and not grant at the top
+		if race run: GRANT "Ha! I could hear you breathing behind me the whole way up. That happens to me once in a year."
+		else: GRANT "There you are! Did you see the bay from the third bend? I look at it every time."
+		GRANT "Most people say that they stop for the sea. They stop because they cannot breathe."
+		GRANT "Take this. A wall asks two things of you: that you do not give up, and that you push."
+		give HM Strength
+		GRANT "With my badge your POKéMON may use it on the road. So come in, and earn it."
+		set grant at the top
+		GRANT leaves by @gym-door
+	person COLETTE lass#gym @gym-watcher, faces up
+		before race begun: "GRANT is down at the shore again." "He says the view from here is better when one has earned it."
+		before grant at the top: "He came up that hill without one deep breath." "He is standing right there. Say something to him!"
+		before CLIFF BADGE: "In you go! Whoever falls off the wall lands softly." "I have landed softly eleven times."
+		before kalos champion: "You climbed it! I was up to here once." "Here is not very high."
+		then: "GRANT hung your picture up inside, at the very top." "One has to climb to see it. He thinks that is funny."
+
+	# ---- the bridge to ROUTE 10
+	use guard(PERRIN, camper#bridge, @bridge-guard-1, down, @10,9..@13,9, down, CLIFF BADGE, "Stones came down on the bridge in the night. We two are clearing them." "GRANT will ask us whether you know how to climb. Beat him, and we let you over.")
+	person ROXANE picnicker#bridge @bridge-guard-2, faces down, until CLIFF BADGE
+		"Mind your feet! Some of the planks are still loose." "GRANT's badge first. He knows who can jump."
+	person PERRIN camper#aside @bridge-guard-1-aside, faces right, from CLIFF BADGE
+		before weapon stopped: "The CLIFF BADGE! Then a loose plank will not frighten you." "ROUTE 10 is over there. It is all stones, but they stay where they are."
+		then: "Three thousand stones on ROUTE 10, and now we know what for." "I take my cap off when I cross."
+	person ROXANE picnicker#aside @bridge-guard-2-aside, faces left, from CLIFF BADGE
+		before kalos champion: "All clear! We are leaving the last stone where it is." "It is the one he sat on."
+		then: "We were the ones who held up the CHAMPION!" "We tell everybody. We leave out how short it was."
+
+	# ---- the shore
+	person boy#race @race-watcher, faces left
+		before race begun: "See the tall one, with the stones in his hair? Talk to him!" "He likes it when somebody says yes."
+		before weapon stopped: "He was up before I had counted to ten!" "I count slowly."
+		then: "The sea went flat that day, and GRANT carried my grandfather up the hill." "On his back. In one go."
+	person sailor#harbour @harbour-sailor, faces left
+		"All my boats are called CLOVIS. The first one was a good boat."
+	person fisher#bar @6,39, faces down
+		"I row to the bar when I want to be alone." "So. Here we are."
+	person tuber_m_land#pool @pool-boy, faces up
+		"The water stays here when the sea goes away." "I think it likes me."
+	person sinnoh_waitress#cafe @cafe-guest, faces up
+		"The café on the shore heals your POKéMON, and it is not even a CENTER." "It is the soup."
+
+	# ---- up the hill
+	person man#bend @half-way-watcher, faces left
+		"Half way! From here it is only up." "Well. It was only up before, too."
+	person sinnoh_cyclist_m#runner @hill-runner, faces right
+		"I started as a runner. Then I saw the hill, and bought a bicycle."
+	person schoolgirl#terrace @terrace-reader, faces down
+		before broadcast heard: "I read on every terrace, one chapter each." "The end of the book is at the gym."
+		before weapon stopped: "Did you hear that man on all the screens?" "I closed my book. I have not opened it since."
+		then: "I went back to my book today, on the lowest terrace." "From the beginning."
+	person old_man_2#rail @rail-gazer, faces right
+		"When I was young there was no road, only a rope." "The post came on Tuesdays, if it held."
+	person little_boy#cliff-house @cliff-house-child, faces down
+		"My bed is inside the cliff! When it rains, I hear the cliff drink."
+	person beauty#boutique @boutique-visitor, faces left
+		"Everything in that window is made for cycling." "Even the dress. I asked."
+	person hiker#center @center-hiker, faces down
+		before CLIFF BADGE: "GRANT uses TYRUNT and AMAURA. Those two have not lived for a hundred million years." "He got them from the lab in AMBRETTE. He calls them the little ones."
+		then: "You have the badge! Then push that block in CONNECTING CAVE out of the way." "It saves you the whole beach."
+	person sinnoh_cyclist_m#shop @cyclist, faces down
+		before customer counted: "The man in there has waited for his next customer for two years." "I am only looking in, I told him. He cried."
+		then: "He came running out to tell me: number 10,001 has been!" "He hugged my handlebars."
+	person lass_frlg#view @spectator, faces down
+		"Everybody who races comes round this bend." "I hold up numbers. Nobody ever stops to read them."
+	person old_woman#quiz @quiz-visitor, faces left
+		"The girl in that house asks me the same three questions each day." "I get two right. I am getting better."
+	person woman_3#pond @pond-lady, faces up
+		"A spring up here, on top of a cliff!" "It runs down through the gym, over the wall and into the sea."
+	person gentleman#bay @bay-gazer, faces down
+		before weapon stopped: "On clear days one can see the tower of SHALOUR from here, very small." "It is only a line in the sea."
+		then: "I saw the light come up over GEOSENGE from this very spot." "I would rather look at the sea now."
+	person tourist-f#hotel @hotel-guest, faces up
+		"They have put my bicycle in the cellar, and me in the attic."
+	person sitting_boy#table @table-talker, faces right
+		"This was going to be a picnic." "Then my sandwich went down the hill."
+	person hiker#cave @cave-hiker, faces up
+		before CLIFF BADGE: "I came through here from ROUTE 7. No, that is not true." "I came to the block, and went back, and took the beach."
+		then: "GRANT's badge, and STRENGTH! Then this is the short way for you."
+
+	# ---- things
+	rock @12,46
+	rock @18,53
+	item Super Potion @super-potion
+	item X Defend @x-defense
+	item X Special @x-sp-atk
+	item X Speed @x-speed
+	hidden Ether @hidden-ether
+	hidden Protein @hidden-protein
+
+	wild rocks: DWEBBLE 65, ONIX 18, BINACLE 17
+	wild water: TENTACOOL 58, WAILMER 28, PRIVATYKE 14
+	wild rods: LUVDISC 40, HORSEA 12, CLAUNCHER 16, SKRELP 16, RELICANTH 10, CLAWITZER 3, DRAGALGE 3, SEADRA 1
+
+	# ============ the ten thousand and first customer
+	room Bicycle Shop   ground LAYOUT_KALOS_CYLLAGE_CITY_BICYCLE_SHOP
+		person DEALER man_2#dealer @seller, faces down
+			once:
+				"STOP! Do not move! Do you know who you are?" "You are my ten thousand and FIRST customer! Number ten thousand only wanted to use the bell."
+				"But a bicycle must go to the right person. Two questions!"
+				choose "You ride down the cycle road, and somebody walks up. What do you do?" Shut my eyes, Ring the bell, Ride faster
+					Shut my eyes:
+						"With closed eyes? On that hill? Go outside and think it over!"
+						end for now
+					Ring the bell: "Right! Loudly, and with a smile."
+					Ride faster:
+						"Faster! No, no, no. Go outside and think it over!"
+						end for now
+				choose "And what does a bicycle need most?" A good friend, A red bell, Another bicycle
+					A good friend: "Oh, that is much nicer than my own answer. I had: air."
+					A red bell:
+						"It has a bell. It needs something else. Come again!"
+						end for now
+					Another bicycle:
+						"That is how my trouble began. Come again!"
+						end for now
+				set customer counted
+				if Bicycle: "But you HAVE a bicycle! And it has seen more roads than I have. Then take the prize money, and oil the chain." ; give Nugget
+				else: give Bicycle "It is yours, for nothing! Ride it until it squeaks, and then a little further."
+			before kalos champion: "Number ten thousand and two has not come yet." "I have time."
+			then: "I put up a new sign: THE CHAMPION SHOPS HERE." "It was one time, and it was free. I left that out."
+		person youngster#shop @customer, faces up
+			"I come in every day, and he looks up, and then he looks down again." "I do not count. I am his nephew."
+		read @red-bicycle "A red bicycle with a basket. The tyres have never touched a road."
+		read @blue-bicycle "A blue one. The price is on it, and it is long."
+		person little_boy#wheel @beside-the-wheel, faces left
+			"I turn the wheel, and it goes tick, tick, tick." "I have been here since noon."
+
+	# ============ three questions
+	room Quiz House   ground LAYOUT_KALOS_ROOM_HOUSE
+		mark shelf @8,1 ; mark boxes @0,6
+		person CLEMENCE schoolgirl#quiz @second-seat, faces left
+			once:
+				"I ask three questions. If you know all three, you get my berry."
+				choose "Which type does GRANT love best?" ROCK, WATER, FIRE
+					ROCK: "Right! That one was to warm up."
+					WATER:
+						"He climbs over the water, he does not love it. Try again!"
+						end for now
+					FIRE:
+						"No! Try again!"
+						end for now
+				choose "What sleeps inside a FOSSIL?" A stone, Nothing at all, A POKéMON
+					A stone:
+						"It IS a stone. No! Try again!"
+						end for now
+					Nothing at all:
+						"The people in AMBRETTE would cry if they heard you. Try again!"
+						end for now
+					A POKéMON: "Right! For a very, very long time."
+				choose "And what comes after ROUTE 9?" ROUTE 8, ROUTE 10, More spikes
+					ROUTE 8:
+						"You are going backwards. Try again!"
+						end for now
+					ROUTE 10: "Right, right, right! I wanted to eat this one myself."
+					More spikes:
+						"Ha! But no. Try again!"
+						end for now
+				give Persim Berry
+			then: "I am thinking up three new ones." "It takes a while. The answers are the hard part."
+		person mom#quiz @by-the-books, faces down
+			"She asks at breakfast, too." "No egg without an answer."
+		read @shelf "A HUNDRED QUESTIONS." "The answers have been cut out."
+		read @boxes "PRIZES, it says on the box." "It holds berries, and one sock."
+
+	# ============ a pair of good hands
+	room Massage House   ground LAYOUT_KALOS_ROOM_PARLOUR
+		mark fire @5,2 ; mark shelf @1,1
+		person MASSEUSE woman_3#hands @host, faces down
+			daily:
+				ask "Every POKéMON that lives with a TRAINER has a stiff neck. Shall I take the first in your team?"
+					yes: black ; wait 1 ; light ; "There, and there, and one more behind the ear. Look how it leans on you now." ; give one of Oran Berry, Pecha Berry, Persim Berry
+					no:
+						"Then only a cup of tea."
+						end for now
+			then:
+				if friendship 200: "That one trusts you to the tips of its ears." "I have nothing to teach you."
+				"One a day. My hands are only two."
+		person balding_man#guest @guest, faces left
+			"I am here for my SNORLAX. We have booked the week."
+		read @fire "Warm stones lie in the ashes." "They go on the back, not in the pocket."
+
+	# ============ made for riding
+	room Boutique   ground LAYOUT_KALOS_ROOM_BOUTIQUE
+		mark mirror @6,2 ; mark cabin @9,2
+		person woman_1#seller @seller, faces down
+			sells Silk Scarf 9800, Hard Stone 9800, Soft Sand 9800
+		person sinnoh_cyclist_m#mirror @before-the-mirror, faces up
+			"If I bend like this, I look faster." "If I stand up, I look like my uncle."
+		person beauty#customer @customer, faces up
+			"She has caps that stay on, down the whole hill." "She threw one after me to prove it."
+		read @cabin "The curtain is shut. Somebody inside says: one moment."
+
+	# ============ the hotel
+	room Hotel Cyllage   ground LAYOUT_KALOS_ROOM_HOTEL_LOBBY
+		door @stairs -> room Hotel Cyllage 2F@stairs
+		person sinnoh_receptionist#desk @clerk, faces down
+			ask "HOTEL CYLLAGE, with a view of everybody's legs going by. Will you rest an hour?"
+				yes: heal "Good morning! It is still the same day."
+				no: "The beds stay where they are."
+		person GENTLEMAN sinnoh_gentleman#rest @guest-by-the-sofa, faces up
+			once: "I rode up here once, in the year I married. Then I sat down on this sofa." "I have not wanted anything since. This is how it is done." ; give TM Rest
+			then: "Nobody rests well by accident." "It is practice."
+		use bonding(@guest-by-the-window, down, Stardust)
+		person woman_3#ribbon @guest-by-the-stairs, faces left
+			on Saturday:
+				before sleep talk given: "Ribbons! Today I have SNOOZE RIBBONS." "And this fell out of the box. I sleep too well to need it." ; give TM Sleep Talk ; set sleep talk given
+				daily: "Ribbons! SNOOZE RIBBONS, soft, and blue like a pillow." "This one is for your team." ; sound item_get ; "Your POKéMON wears it for the rest of the day."
+				then: "One nap, one ribbon."
+			then: "I bring SNOOZE RIBBONS on SATURDAYS." "On the other days people here must stay awake."
+	room Hotel Cyllage 2F   ground LAYOUT_KALOS_ROOM_HOTEL_ROOMS
+		mark east-shelf @14,2
+		person CHAMBERMAID sinnoh_maid#knot @corridor, faces up
+			once: "I found this under a bed, and nobody has asked for it in two years." "I think two people tied it, and then forgot which room it was." ; give Destiny Knot
+			then: "Forty beds, and one of them is always warm." "I do not ask."
+		person CAVEAT hiker#hotel @guest-west, faces down
+			trade GYARADOS for MAGIKARP named EMPEROR
+				ask "This is no common MAGIKARP. It is a rare one, from a rare pond, sold to me by a very honest man. For a GYARADOS it is yours!"
+				no "You will think of me, some day by the water."
+				done "Splendid! And no returns, {player}. That is the hotel's rule. Or mine."
+		person tourist-m#hotel @guest-middle, faces down
+			"The man next door sells fish out of his bath." "I would not. But I would not have bought the first one, either."
+		person fan-f#hotel @east-room, faces left
+			before CLIFF BADGE: "I came to see GRANT climb. He was so quick that I saw only the wall."
+			then: "You beat GRANT! What are his hands like?" "Dusty. I knew it."
+		read @east-shelf "ROPES AND KNOTS." "Page one is tied to page two."
+
+	# ============ soup for everybody
+	room Healing Café   ground LAYOUT_KALOS_ROOM_CAFE
+		mark slate @8,1
+		person COOK chef#soup @seller, faces down
+			ask "Sit, sit! The soup is hot, and there is a bowl for each of your POKéMON. Yes?"
+				yes: heal "Empty bowls! That is the only thanks I want."
+				no: "It will be hot tomorrow, too."
+		person old_man_1#soup @guest-1, faces left
+			"Thirty years, the same soup." "I still do not know what is in it."
+		person woman_2#soup @guest-2, faces right
+			before cave free: "The man at the aquarium shut the beach, so half my friends could not come." "They are eating worse soup in AMBRETTE."
+			then: "The beach is open, and the whole table is full again!"
+		person swimmer_f_land#soup @guest-4, faces up
+			"First the sea, then the soup, then the sea."
+		read @slate "TODAY: SOUP. TOMORROW: SEE TODAY."
+
+	# ============ cream or scent
+	room South East House   ground LAYOUT_KALOS_ROOM_STONE_HOUSE
+		mark shelf @8,1 ; mark hearth @5,2 ; mark pans @1,1
+		person ANSELME fat_man#sweets @cook, faces down
+			once:
+				"My brother makes cream, and my sister makes perfume, and both send me more than I can use." "You may have one of the two."
+				choose "Which one?" The cream, The perfume
+					The cream: give Whipped Dream "A SWIRLIX would do anything for that." ; set cream taken
+					The perfume: give Sachet "A SPRITZEE would follow you home for that." ; set perfume taken
+					leave:
+						"Hard, is it not? Think it over."
+						end for now
+			if kalos champion and cream taken and not perfume taken: "I am sending the CHAMPION my sister's greetings. And this, before the house smells of it." ; give Sachet ; set perfume taken
+			if kalos champion and perfume taken and not cream taken: "I am sending the CHAMPION my brother's greetings. And this, before I eat it." ; give Whipped Dream ; set cream taken
+			then: "A POKéMON that is traded with it in its hands comes out quite changed." "So do I, after the cream."
+		person little_girl#sweets @child, faces up
+			"Uncle smells of roses and looks like a pudding."
+		read @hearth "A pot, a flask and a warning in chalk: DO NOT MIX."
+		read @pans "Each pan has a name." "The small one is called the big one."
+
+	# ============ out on the water
+	room Water House   ground LAYOUT_KALOS_ROOM_COTTAGE
+		mark round-table @3,4 ; mark crates @0,5
+		person little_boy#berry @person-at-the-table, faces left
+			once: "You swam here? Nobody comes here! Sit down, sit down!" "This is for you. It is good against a hard day, says Mum." ; give Sitrus Berry
+			then: "At low water I can walk to school." "So I hope for high water."
+		person woman_2#berry @person-by-the-stove, faces up
+			before weapon stopped: "One hears the sea on all four sides." "One hears my son on all four sides, too."
+			then: "The sea drew back from the house that day, right out to the bar." "I held him very tight. Then it came back."
+		read @round-table "Two cups, and a third one, for whoever comes."
+		read @crates "FISH, says the first crate. SCHOOL BOOKS, says the second." "The second smells of fish, too."
+
+	# ============ the gym: a cliff indoors, up on the left, over the water, and up again on the right
+	room Gym   kind gym, ground LAYOUT_KALOS_CYLLAGE_CITY_GYM
+		door @mat -> Cyllage City@gym-door
+		guide @gym-guide, faces left
+			before CLIFF BADGE: "Hey! That is a wall, and GRANT is on top of it." "Go up on the left, over the spring, and let yourself drop. Then up again on the right." "He uses ROCK. WATER, GRASS and a strong FIST will do." "AMAURA there is ICE as well. Bring steel, and it breaks."
+			then: "You did not fall once! I had already called for a mattress."
+		person youngster#pupil @climbing-pupil, faces down
+			before CLIFF BADGE: "This hold leads nowhere." "GRANT put it here so that we learn to look up first."
+			then: "I found out where this hold goes!" "Back down."
+		trainer BERNARD hiker#bernard @hiker-bernard, faces left, sees 3
+			RHYHORN, NOSEPASS, ONIX
+			meet "First lesson: hold on. Second lesson: hold on to something! Come here!"
+			beaten "Third lesson: let go in time."
+			talk "Where the edge hangs over, you can only go down." "So look where you land before you jump. That is the whole art."
+		trainer DIDIER star-m#didier @rising-star-didier, faces left, sees 3
+			DWEBBLE, RELICANTH
+			meet "I have hung on this ledge since breakfast! I need somebody to talk to. And to beat!"
+			beaten "I am still hanging. That counts."
+			talk "RELICANTH does not climb. I carry it up." "It is good for my arms."
+		trainer CRAIG hiker#craig @hiker-craig, faces left, sees 3
+			ROGGENROLA
+			meet "You came down behind the water, and quite dry! That calls for a fight."
+			beaten "Now I am the one who is wet."
+			talk "ROGGENROLA has one ear and no eyes, and it never slips." "Think about that."
+		trainer MANON star-f#manon @rising-star-manon, faces right, sees 3
+			LUNATONE, SOLROCK
+			meet "Sun and moon! One pulls up, the other pulls down. Guess where that leaves you!"
+			beaten "In the middle, it seems."
+			talk "GRANT is right above us." "He can hear everything. Hello, GRANT!"
+		leader GRANT grant#leader @grant, faces down
+			TYRUNT (Strong Jaw; Bite, Rock Tomb, Stomp), AMAURA (Refrigerate; Thunder Wave, Rock Tomb, Aurora Beam, Take Down)
+			meet "You are up! Turn round for a moment. That is what I climb for."
+				"A wall is honest. It does not care who you were yesterday, not even if you were a CHAMPION somewhere."
+				"My two are older than every wall in KALOS. Let us see whether you get over them!"
+			beaten "Ha! Right over the top."
+			won: "You looked for the next hold, and never down. The CLIFF BADGE is yours." ; badge ; give TM Rock Tomb "It slows down whoever it hits. One does not run well with a rock on one's feet."
+				"With this badge STRENGTH moves boulders on the road. And my two at the bridge will let you pass." "ROUTE 10 is over there, and GEOSENGE. Good climbing, {player}!"
+			talk:
+				if kalos champion: "The highest wall in KALOS, and you are standing on it." "Look round, CHAMPION. Then find a higher one." ; end
+				if weapon stopped: "When the ground shook I was half way up, with one hand." "I thought of you all down there, and held on." ; end
+				"I start at the bottom again each morning." "The top is nice. The way is nicer."
+		item Tyranitarite @far-wall-stone, from ring stronger
+		item Aggronite @6,3, from ring stronger

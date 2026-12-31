@@ -46,5 +46,5 @@
   {"x": 9, "y": 4, "who": "OLD_WOMAN", "faces": "up"},
   {"x": 3, "y": 7, "who": "BLACK_BELT", "faces": "up"}
  ],
- "marks": {"reader-of-names": [9, 4], "black-belt": [3, 7], "names": [8, 3]}
+ "marks": {"reader-of-names": [9, 4], "black-belt": [2, 7], "names": [8, 3]}
 }

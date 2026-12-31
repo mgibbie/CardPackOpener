@@ -1,0 +1,28 @@
+# Unknown Dungeon: a plain cave where somebody once hid from everyone
+place Unknown Dungeon   kind cave, ground LAYOUT_KALOS_UNKNOWN_DUNGEON, music sinnoh_MUS_DPP_LAKE
+	door @mouth -> Pokémon Village@cave-mouth
+	mark scratches @11,2 ; mark dark-wall @8,1
+
+	scene Something in the head   once, on enter
+		"It is only a cave. Water drips." "And yet you feel that somebody is reading over your shoulder."
+
+	read @scratches
+		"Lines in the rock, pressed in with a thumb. One for each day. Hundreds." "Beneath them: NOBODY WILL FIND ME HERE."
+		"The last line is old. MEWTWO has long gone home to KANTO."
+
+	# MEWTWO is at home in KANTO; here lives the one that moved in after it. It has no walking picture yet, so it is met as a voice in the narrow place
+	read @dark-wall
+		if cave guest gone: "A wall like any other. It is cold and wet."
+		then: "The wall is warm. It breathes."
+	scene The voice in the dark   every time, step on @8,13..@9,13, until cave guest gone
+		"THE OTHER ONE WENT AWAY. THIS IS MY DARK NOW."
+		"The voice does not come from outside." "WHAT DO YOU WANT IN IT?"
+		cry KAIJUPITER
+		battle wild KAIJUPITER, boss
+			gone: set cave guest gone ; "The pressure in your head is gone." "Further in, two stones begin to shine."
+			ran: "The voice laughs. It has time." ; you walk down 1
+	item Mewtwonite X @mewtwonite, from cave guest gone
+	item Mewtwonite Y @mewtwonite+1,0, from cave guest gone
+
+	rock @oval-stone-rock
+	hidden Oval Stone @oval-stone
