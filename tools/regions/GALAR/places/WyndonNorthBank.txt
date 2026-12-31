@@ -1,7 +1,83 @@
+# The grand hotel on the far bank, and at the water's edge the last place a man with a key can hide.
 place Wyndon North Bank   kind city, ground LAYOUT_GALAR_WYNDON_NORTH_BANK, section WYNDON
 	south -> Wyndon, offset -4
 	door @rose-of-the-rondelands-door -> room Rose of The Rondelands
 
+	sign @sign-north-bank "NORTH BANK. PLEASE WALK QUIETLY. THE CHALLENGERS ARE ASLEEP."
+	sign @sign-hotel "THE ROSE OF THE RONDELANDS. FIVE STARS. ONE OF THEM FLICKERS."
+	sign @sign-garden "THE HOTEL GARDEN. KEEP OFF THE CHAIRMAN'S ROSES."
+	sign @sign-lawn "CROQUET. THE HOOPS ARE NOT ONIX."
+	person ERIC sinnoh_gentleman#three @eric-three, faces left, here if eric twice and not key taken
+		"There is only water behind me. I have thought about it. I cannot swim."
+	scene The last hiding place   once, talk to ERIC#three, if eric twice and not key taken
+		ERIC "It is not FAIR! You are two children and a CHOIR!"
+		ERIC "Miss OLEANA said: give the key to NOBODY. So I have to... I am terribly sorry!"
+		battle ERIC#three (FERROSEED, STEELIX, KLINKLANG)
+			beaten "Here! Take it! TAKE it! It has been jabbing me in the leg since noon!"
+		sound fanfare badge
+		"You have the key of the monorail."
+		ERIC "The CHAMPION is up there with the CHAIRMAN. They are only TALKING. It is just that he is not allowed to leave until they have talked. That is a bit odd, is it not? I thought so all along."
+		set key taken
+		black
+		ERIC vanishes
+		light
+	person gentleman#hotel @25,13, faces down
+		"Welcome to the ROSE OF THE RONDELANDS. Your POKéMON are welcome too. The SNORLAX floor is the ground floor."
+	person woman_2#square @29,15, faces left
+		"I have just seen NESSA in the lobby! Barefoot! Even her FEET have a contract!"
+	person man#garden @14,19, faces down
+		"I am the gardener. The CHAIRMAN planted these himself. He comes every Thursday and talks to them. Of late he only talks about ENERGY."
+	person lass#lawn @37,16, faces up
+		"We wait here until somebody famous comes out. So far: a cook, a cook, a plumber."
+	person old_woman#garden @5,17, faces up
+		"I have booked the same room for forty CUPS. This year they gave it to a boy with a sheep."
+	person old_man_1#garden @8,10, faces left
+		"One hears the river, the wheel and, when the wind is right, somebody sighing on the TOWER."
+	person boy#square @24,25, faces down
+		"The fountain is lit up in the colour of whoever is WINNING! It has been purple for ten years!"
+	person man#bridge @40,30, faces left
+		"I have bet my house on LEON. My wife has bet OUR house on YOU. This is going to be an interesting week."
+	person lass#bridge @15,32, faces up
+		"I only want to see HOP. He waved to me once. He was waving to a TAXI, but I was standing in FRONT."
+	person little_boy#lawn @43,11, faces down
+		"I am hitting the ball through all the hoops! With my HEAD! Like a WOOLOO!"
+	person schoolboy#square @35,25, faces right
+		"I have to write an essay: MY VISIT TO THE CAPITAL. I have got: THE."
+	item Air Balloon @item-air-balloon
+	hidden Black Sludge @hidden-black-sludge
+	hidden Nugget#square @hidden-big-nugget
+	hidden Max Revive @33,9
+
 	room Rose of The Rondelands   ground LAYOUT_GALAR_WYNDON_NORTH_BANK_ROSE_OF_THE_RONDELANDS
 		door @rooms-door -> room Rose of The Rondelands Rooms
+		person HOP hop#lobby @14,10, faces up, here if semis won and not eric once
+			"He was going to have dinner with us at seven. LEE! He gets lost, but never when there is FOOD! OLEANA has shut the monorail to the TOWER. Come down to the stop!"
+		person woman_2#desk @4,4, faces down
+			"Rooms for challengers are through at the back. Four beds, one mirror, no secrets."
+		person gentleman#desk @6,4, faces down
+			"The minibar is for guests. The maxibar is for SNORLAX."
+		person man#desk @5,7, faces up
+			"There is a WOOLOO in my bath. I am not complaining. I only want to know whether it was ORDERED."
+		person lass#lobby @16,13, faces left
+			before sky red: "GORDIE is in the lift! With his MOTHER! She is combing his HAIR!"
+			then: "All the leaders were in here when the sky went red. RAIHAN counted us. He did not take one photograph."
+		person old_woman#lobby @23,12, faces down
+			"I knit scarves for both sides. That way I always win."
+		person old_man_1#lobby @4,15, faces left
+			"On this sofa LEON slept the night before his first final. He had not found his room."
+		person lass#lobby2 @2,7, faces up
+			"The chandelier is made of STAR PIECES. I have counted: eleven hundred, and one lump of glass."
+		person boy#lobby @20,8, faces right
+			"I am the CHAMPION's lookalike! ...From behind! ...In the DARK!"
+		person little_boy#lobby @11,8, faces up
+			"The lift says PING. I say PONG. We have been playing since breakfast."
+
 	room Rose of The Rondelands Rooms   ground LAYOUT_GALAR_WYNDON_NORTH_BANK_ROSE_OF_THE_RONDELANDS_ROOMS
+		person blackbelt#rooms @12,3, faces down
+			"I sleep standing up. That way I am out of bed sooner."
+		person schoolboy#rooms @12,10, faces right
+			"There are little soaps here! I have FORTY! I shall never be dirty again!"
+		person woman_2#rooms @21,8, faces right
+			"I was knocked out in the first round. I am staying for the BREAKFAST."
+		person MARNIE marnie#room @20,4, faces left, here if semis won and not sky red
+			"MORPEKO's eaten the pillow. ...I'm all right. I wanted to win and I didn't. SPIKEMUTH rang. All of them at once. They were singin'. So I'm all right."

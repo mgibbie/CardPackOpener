@@ -1,11 +1,134 @@
+# The tallest house in GALAR. Below there are roses, and above stands a man who counts in thousands of years.
 place Rose Tower   kind city, ground LAYOUT_GALAR_ROSE_TOWER, section ROSE TOWER
-	door @hall-door -> room Hall
+	door @hall-door -> room Hall   closed until key taken "The glass door does not open. In it you see yourself, looking as if you had not been invited."
+
+	sign @tower-sign "ROSE TOWER." "MACRO COSMOS: TRAINS, TAXIS, POWER, TELEVISION AND, FROM NEXT YEAR, SOUP."
+	person rail-m#stop @9,29, faces right
+		"The monorail goes back from the lower step. It is patient. It is the only thing here that is."
+	scene The monorail back   every time, step on @10,30..@12,30
+		ask "Back to the city?"
+			yes: black ; warp to Wyndon@50,43
+			no: you walk up
+	person gentleman#yard @16,24, faces up
+		before oleana lost: "I work on floor nineteen. What do we do there? We supply floor TWENTY."
+		then: "They let us go home early yesterday. For the first time. I did not know where I LIVED."
+	person woman_1#yard @10,23, faces right
+		"He has nine hundred rose bushes and he knows every one by name. Mine he calls MRS ER."
+	person boy#yard @33,21, faces left
+		"From here you see all of GALAR! There is our house! There is my BED! ...I did not make it."
+	person man#yard @32,14, faces left
+		"The hedges are cut to the millimetre. Miss OLEANA does it herself. When she is ANGRY. They are very neat."
+	person little_girl#yard @19,29, faces down
+		"I have lost my balloon. It is up there now. It is the CHAIRMAN's now."
+	person old_man_1#yard @13,8, faces left
+		"Before the tower there was a mine here. ROSE's father worked in it. The boy always said: one day I shall build something that points UP."
+	person little_boy#yard @30,9, faces right
+		"I am a hedge."
+	person man#yard2 @27,27, faces right
+		"I deliver the paper up there. He reads it back to front. The weather first. Then the weather in a THOUSAND YEARS."
+	person sinnoh_policeman#yard @14,14, faces down
+		"Everything is quiet. Too quiet. No, exactly quiet enough."
+	person lass#yard @26,8, faces right
+		"I have an interview! They asked: where do you see yourself in a thousand years? I said: LYING DOWN."
+	person man#gate @4,29, faces up
+		"Fishing prohibited. Swimming prohibited. Sighing: only on the roof."
+	item Zap Plate @item-cell-battery
+	hidden TM Eerie Impulse @item-tm93-eerie-impulse
+	item Magnet @item-electric-seed
+	item Rare Candy @5,21
+	hidden Nugget @19,3
+	hidden PP Up @2,28
+	hidden Rare Candy#at-37-29 @37,29
 
 	room Hall   ground LAYOUT_GALAR_ROSE_TOWER_HALL
+		trainer ELIJAH sinnoh_gentleman#elijah @elijah, faces left, sees 4, until galar champion
+			DURANT, PERRSERKER
+			meet "The CHAIRMAN is in a MEETING! With the CHAMPION! It has been going on for FIVE HOURS! Nobody interrupts a MEETING!"
+			beaten "The meeting has been interrupted. Please initial it here."
+			talk "Straight on to the lift. I have not seen you. I have seen you, but I have not NOTED it."
+		person woman_2#hall @2,6, faces down, until galar champion
+			"Visiting hours are over. Visiting hours are always over."
+		person staff-f#red @2,4, faces down, from galar champion
+			"Welcome to the BATTLE TOWER! The lift in the middle of the back hall goes up. LEON is standing next to it so that he does not lose it."
+		person staff-m#blue @27,4, faces down, from galar champion
+			"Whoever beats the four up there wins a prize. Every day. LEON's idea. He says he used to have a poster and no TOWER. Now he has a tower and no poster."
+
 	room Lift Hall   ground LAYOUT_GALAR_ROSE_TOWER_HALL_LIFT_HALL
-		door @battle-lift -> Battle Tower@lift
+		door @battle-lift -> Battle Tower@lift   closed until galar champion "This lift is out of order. Somebody has built a rose bed into it."
+		person woman_1#lifthall @15,5, faces left, until galar champion
+			"The lift on the right goes to the roof. There are people in it. There are ALWAYS people in it. They ride up and down. That is their DEPARTMENT."
+
 	room Lift   ground LAYOUT_GALAR_ROSE_TOWER_LIFT
-		door @top -> room Roof@lift
+		door @top -> room Roof@lift   closed until JANE beaten and MATEO beaten and KEVIN beaten and CARLA beaten and ADALYN beaten and JUSTIN beaten "The lift stands still between two floors. It will not go on until everybody in it has had a turn."
+		trainer JANE beauty @jane, faces right, until galar champion
+			CUFANT, KLANG
+			meet "Going UP! Please hold on! There will be a short interruption to your journey!"
+			beaten "Floor ten. Ladies' hats."
+			talk "I have been riding in this lift since Monday."
+		trainer MATEO sinnoh_gentleman @mateo, faces left, until galar champion
+			BRONZONG, MAGNETON
+			meet "DING! Next stop: DEFEAT!"
+			beaten "Oh. That was my stop."
+			talk "DING. ...Sorry. It has become a habit."
+		trainer KEVIN sinnoh_gentleman @kevin, faces down, until galar champion
+			KLANG, LAIRON
+			meet "It is very narrow in here! Whoever loses has to breathe IN!"
+			beaten "HHHHH."
+			talk "I am holding my breath until somebody gets out."
+		trainer CARLA beauty @carla, faces down, until galar champion
+			MAWILE, FERROTHORN
+			meet "I am from HUMAN RESOURCES! I am going to let you GO!"
+			beaten "I shall let MYSELF go."
+			talk "I have a form for this. It is in the other lift."
+		trainer ADALYN beauty @adalyn, faces right, until galar champion
+			STEELIX, SKARMORY
+			meet "STEELIX does not fit in here! It is going to be UNCOMFORTABLE for everybody!"
+			beaten "Everybody OFF! There is a foot in my ear!"
+			talk "Half of STEELIX is still on floor thirty."
+		trainer JUSTIN sinnoh_gentleman @justin, faces left, until galar champion
+			STUNFISK_GALAR, COPPERAJAH
+			meet "The last one before the roof! I have been thinking about what to say for forty floors! ...It has GONE!"
+			beaten "NOW I remember! It was: PLEASE DO NOT!"
+			talk "You can see the stars from up there. I know it only from hearsay."
+		person HOP hop#lift @hop, faces up, here if key taken and not oleana lost
+			"I shall hold the DOOR! And your back! Hold still, I have POTIONS! Hundreds! MUM packed them!" ; heal
+
 	room Roof   ground LAYOUT_GALAR_ROSE_TOWER_ROOF
+		person OLEANA oleana#roof @oleana, faces down, here if key taken and not oleana lost
+			"You are standing on a roof that you were not invited to."
+		person ROSE rose#roof @17,5, faces down, here if key taken and not oleana lost
+			"A thousand years, LEON! Imagine it! Only once, really IMAGINE it!"
+		person LEON leon#roof @12,3, faces right, here if key taken and not oleana lost
+			"I am trying to, CHAIRMAN! I get as far as TUESDAY!"
+		scene OLEANA on the roof   once, talk to OLEANA#roof, if key taken and not oleana lost
+			OLEANA "ERIC. The LIFT. Forty floors of trained staff. And here you stand. In WALKING BOOTS."
+			OLEANA "The CHAIRMAN has not slept for eleven days. He is thinking FOR you. For ALL of you. And you want to take the CHAMPION to DINNER."
+			OLEANA "I was nobody. I came from a street with no lamps in it. HE saw me. Whoever wants to get to him gets past ME, and I am NOT pretty when I get going!"
+			battle OLEANA#roof (FROSLASS, TSAREENA, SALAZZLE, MILOTIC, GARBODOR)
+				beaten "No... No! Do not LOOK at me! My HAIR..."
+			black
+			OLEANA vanishes
+			OLEANA appears at @19,5
+			ROSE vanishes
+			ROSE appears at @17,7
+			LEON vanishes
+			LEON appears at @15,8
+			HOP appears at @19,9
+			light
+			HOP "LEE! It is COLD! The pudding is COLD!"
+			LEON "HOP! {player}! Is it seven already? We were only talking about... it was about light, was it not, CHAIRMAN?"
+			ROSE "About the END of the light. In a thousand years GALAR's energy runs out. I have the sum here. I have worked it out four hundred times. It always comes to nought."
+			ROSE "I have found something that could save us. It sleeps. I must wake it TONIGHT, and I need the CHAMPION beside me."
+			LEON "And I say: tomorrow is the FINAL. A thousand years, CHAIRMAN! It will still be there on MONDAY! After the final I am all yours. My word on it."
+			ROSE "...After the final. Yes. Of course. How right you are. One should not make a fuss. Good night, my boys and girls."
+			"He is smiling. He goes on smiling after everybody has turned round."
+			LEON "He is a good man. He only works too much. Now: PUDDING! Which way is DOWN?"
+			set oleana lost
+			black
+			LEON vanishes
+			ROSE vanishes
+			OLEANA vanishes
+			HOP vanishes
+			warp to Wyndon North Bank@25,11
 	stairs Hall@lift-hall-door <-> Lift Hall@mat
 	stairs Lift Hall@lift <-> Lift@mat

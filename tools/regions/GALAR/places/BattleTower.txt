@@ -1,3 +1,47 @@
+# The BATTLE TOWER: four strangers and then LEON, every day anew, with nobody saving the world.
 place Battle Tower   kind building, ground LAYOUT_GALAR_BATTLE_TOWER, section BATTLE TOWER, music crystal_MUSIC_BATTLE_TOWER_THEME
 	door @lift -> Rose Tower Lift Hall@battle-lift
 
+	trainer ROLAND sinnoh_ace_trainer_m @4,7, faces right
+		BOLTUND, TOXTRICITY, VIKAVOLT, DRACOZOLT
+		meet "Class ONE! In here nothing counts but THIS! No badge, no sky, no wolves! LOVELY, is it not?"
+		beaten "Class two, please. Over there."
+		talk "I have been in class one for a week. I like it here. One meets people."
+		rematch daily, team BOLTUND, TOXTRICITY, VIKAVOLT, DRACOZOLT, ELECTIVIRE
+			ask "Class ONE! Anew?"
+			beaten "Next, please!"
+	trainer MINERVA sinnoh_lady @19,7, faces left
+		POLTEAGEIST, FROSLASS, TREVENANT, JELLICENT
+		meet "Class TWO. I read about you in the paper. They have drawn your nose badly."
+		beaten "They have drawn your BATTLING badly as well. It is much better."
+		talk "I come up here for the view, and there are no windows. I shall write to the management."
+		rematch daily, team POLTEAGEIST, FROSLASS, TREVENANT, GOLURK, JELLICENT
+			ask "They have still not put in a window. Shall we?"
+			beaten "I shall write once more."
+	trainer OSWIN gentleman @4,10, faces right
+		PERRSERKER, BRONZONG, STEELIX, COPPERAJAH
+		meet "Class THREE! I used to work here! In ACCOUNTS! Since then I have NEVER been so happy in this building!"
+		beaten "I shall enter that under LOSSES."
+		talk "On floor nineteen there is now a bowling alley. It is the first useful thing that has ever been on floor nineteen."
+		rematch daily, team PERRSERKER, MAWILE, BRONZONG, STEELIX, COPPERAJAH
+			ask "Shall we go over the books again?"
+			beaten "It comes to the same."
+	trainer SASKIA sinnoh_ace_trainer_f @19,10, faces left
+		DRAPION, GARBODOR, WEEZING_GALAR, TOXAPEX
+		meet "Class FOUR! After me comes only LEON! Most people greet me quite ABSENTLY!"
+		beaten "Go on, go on. He is over there. Behind you. No, he has moved."
+		talk "He practises the walk from the lift to here. With CHALK MARKS."
+		rematch daily, team TOXICROAK, DRAPION, GARBODOR, WEEZING_GALAR, TOXAPEX
+			ask "Look at ME for once! Ready?"
+			beaten "That was NICE of you."
+	person LEON leon#waits @leon, faces up, until ROLAND beaten and MINERVA beaten and OSWIN beaten and SASKIA beaten
+		"First my four! Then ME! That is the rule! I MADE the rule! I am very proud of the rule!"
+	trainer LEON leon#tower @13,12, faces up, here if ROLAND beaten and MINERVA beaten and OSWIN beaten and SASKIA beaten
+		AEGISLASH, DRAGAPULT, SEISMITOAD, RHYPERIOR, MR_RIME, CHARIZARD
+		meet "All FOUR! In THAT time! Oh, I have MISSED this! No cap, no cape, no CUP! Only the two of us! It is... what do I call it now? BATTLE TIME!"
+		beaten "HA! And again! I shall have to think up something NEW!"
+		won: "The prize of the house! I bought it myself. I got lost in the shop. I was in there for a DAY. It has a BED department!" ; give PP Max ; give Rare Candy 3
+		talk "HOP is studying with SONIA now. He uses words that I have to look UP. I look them up. I find them, {player}! In the ALPHABET one cannot get lost!"
+		rematch daily, team AEGISLASH, DRAGAPULT, HAXORUS, SEISMITOAD, RHYPERIOR, CHARIZARD
+			ask "BATTLE TIME?"
+			beaten "I am getting BETTER at losing! No, that is not how one says it. But it is TRUE!"

@@ -1,3 +1,95 @@
+# The top of the tower, under a sky like an open oven. Here one night ends, and later two wolves begin.
 place Tower Summit   kind building, ground LAYOUT_GALAR_TOWER_SUMMIT, section TOWER SUMMIT, music emerald_MUS_CAVE_OF_ORIGIN
 	door @lift -> Energy Plant@summit-lift
 
+	person LEON leon#summit @leon, faces right, here if rose lost and not sky clear
+		"Stay BACK! It is not finished yet! It only looks... it only looks SMALL!"
+	person HOP hop#summit @hop, faces up, here if rose lost and not sky clear
+		"LEE! ...{player}, I have the shield. My hands are shaking. It is WARM, {player}. The shield is getting warm."
+	person ETERNATUS ETERNATUS#core @eternatus, faces down, here if rose lost and not sky clear
+		"Bones like burnt ropes, and in the ribs a red star that beats."
+	scene The Darkest Day   once, talk to ETERNATUS#core, if rose lost and not sky clear
+		LEON "I have it down to the last bit! One ball! A good ball! NOW!"
+		black
+		sound flee
+		light
+		shake
+		"The ball closes. It rocks once, twice. Then it breaks into a hundred pieces. LEON throws himself in front of the two of you."
+		HOP "LEE! LEE!"
+		LEON "I am... I am just lying down for a moment. HOP. {player}. It is CHAMPION TIME. I mean YOU."
+		cry ETERNATUS
+		battle wild ETERNATUS, boss, no catching
+			gone: "It falls. But it does not lie down."
+			ran: HOP "It has pushed us back to the lift! ONCE MORE!" ; end for now
+		black
+		shake
+		light
+		"The red sky pours into it from every side. What was bone becomes a hand, and the hand is as big as the sky."
+		HOP "Nothing WORKS! {player}, nothing does ANYTHING to it! ...The sword! The SHIELD! HOLD THEM UP!"
+		sound notice
+		"You hold up a rusty piece of iron against the end of the world. For one breath nothing happens."
+		black
+		ZACIAN appears at @16,18
+		ZAMAZENTA appears at @16,20
+		light
+		cry ZACIAN
+		cry ZAMAZENTA
+		"Two wolves. One with a scar over its eye. They howl, and the rust falls off like leaves in autumn."
+		HOP "THEY HAVE COME! They have come BACK! For US! After three thousand YEARS! TOGETHER now!"
+		heal
+		battle wild ETERNATUS, boss
+			gone: "The hand closes, grows small, and falls into your open BALL as if it had been tired for a very long time." ; give pokemon ETERNATUS
+			caught: "The BALL closes. It does not rock. It is as if it had been tired for a very long time."
+			ran: HOP "The wolves are holding it! ONCE MORE!" ; black ; ZACIAN vanishes ; ZAMAZENTA vanishes ; light ; end for now
+		black
+		ETERNATUS vanishes
+		ZACIAN vanishes
+		ZAMAZENTA vanishes
+		light
+		"The sky turns violet, then grey, then quite ordinary. Somewhere far below a dog is barking."
+		HOP "LEE! Say something!"
+		LEON "...Is it seven yet?"
+		black
+
+		"Three days later."
+		LEON vanishes
+		HOP vanishes
+		"Outside sixty thousand people are singing. The match that was postponed is being called."
+		set sky clear
+		warp to Wyndon Stadium Changing Room@7,8
+
+	# ---- the brothers and the first wolf
+	person SORDWARD sordward#roof @sordward, faces down, here if sky clear and plant cleared and not roof calm
+		"It does not OBEY! We gave it a BISCUIT, and it does not OBEY!"
+	person SHIELBERT shielbert#roof @shielbert, faces down, here if sky clear and plant cleared and not roof calm
+		"It has bitten off my HAIR, brother! MY HAIR!"
+	person ZACIAN ZACIAN#roof @18,15, faces down, here if sky clear and plant cleared and not roof calm
+		"It is standing there with bared teeth and does not know any more whom it is angry with. The scar over its eye glows."
+	person HOP hop#roof @16,20, faces up, here if sky clear and plant cleared and not roof calm
+		"Slowly, {player}. No quick movements. It KNOWS us. It only has to remember."
+	scene The wolf on the roof   once, talk to HOP#roof, if sky clear and plant cleared and not roof calm
+		HOP "HEY! You two with the hair! Get DOWN from there! That is not a CROWN you can put ON! That is somebody who is in PAIN!"
+		SORDWARD "We only wanted to be IMPORTANT!"
+		HOP "So did I! For YEARS! Then I stopped! It is GREAT!"
+		cry ZACIAN
+		"The wolf leaps. Not at the brothers. Not at HOP. It has chosen you. It wants to know who you are."
+		battle wild ZACIAN, boss
+			gone: "It lies down before you, breathes, and lays its head on your BALL. It has decided." ; give pokemon ZACIAN
+			caught: "The BALL closes round it. For a moment you smell moss and fog."
+			ran: HOP "It is still up there! It is WAITING for you!" ; end for now
+		black
+		ZACIAN vanishes
+		light
+		SHIELBERT "It went with the commoner. By itself. With no biscuit at all."
+		SORDWARD "...Do you know what, brother? I am tired. I have been royal since six o'clock this morning."
+		SHIELBERT "We could apologise."
+		SORDWARD "How does one do THAT?"
+		HOP "You start with: SORRY. The rest comes by itself. PIERS will show you. He has written a song about it."
+		shake
+		HOP "Did you hear? A howl. From the SOUTH. The OTHER one! It has run off, home, into the WEALD! I am going ahead! Come AFTER me!"
+		set roof calm
+		black
+		HOP vanishes
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		light

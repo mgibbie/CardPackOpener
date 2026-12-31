@@ -1,4 +1,77 @@
+# The last road: up through a blizzard, and from the top one sees where it all ends.
 place Route 10   kind route, ground LAYOUT_GALAR_ROUTE10, section ROUTE 10
 	south -> White Hill Station, offset 6
 	north -> Wyndon, offset -8
 
+	sign @route-sign "ROUTE 10. WYNDON: OVER THE TOP."
+	sign @climb-sign "HALF WAY." "SOMEBODY HAS CROSSED IT OUT AND WRITTEN: NOT HALF."
+	scene The lights of Wyndon   once, step on @21,2..@23,2, if not wyndon reached
+		HOP enters from south to @22,3
+		HOP "WAIT! {player}! Wait for ME! ...Phew. DUBWOOL refused to go downhill. It wanted to ROLL."
+		HOP "LOOK. All those lights. That is it. That is where he stands on the grass with his silly cape and one finger in the air."
+		HOP "I used to fall asleep in front of the television with that picture on. And now I have wet socks and I am HERE."
+		HOP "First the CUP. You and me and MARNIE. Two matches, and whoever is left over plays in the FINALS. Come on! The last one there is a DROOPY-EAR!"
+		set wyndon reached
+		HOP leaves north
+	trainer GRAHAM doctor-m @24,68, faces left, sees 3
+		GARDEVOIR, AUDINO
+		meet "Show me your fingers! All ten? Good! Now show me your POKéMON!"
+		beaten "Nothing frozen. Only my pride."
+		talk "GARDEVOIR warms the patients with kindness. It does not work on toes."
+	trainer DOUGLAS hiker#douglas @9,57, faces right, sees 3
+		STEELIX, MUDSDALE
+		meet "I am walking this mountain for the FORTIETH time! And every time somebody is standing at THIS spot! Today: YOU!"
+		beaten "Forty mountains, one draw, thirty-nine defeats."
+		talk "MUDSDALE knows the way. I only hold on to it and talk."
+	trainer RONALD sinnoh_gentleman#ronald @35,54, faces left, sees 3
+		WEAVILE, CLAYDOL
+		meet "I am on my way to the office! In WYNDON! From HAMMERLOCKE! On FOOT! Every DAY! Do you want to know what I THINK of that?"
+		beaten "I shall take the day off."
+		talk "They say the line will be finished next year. They said that to my father as well."
+	trainer GEOFFREY worker_m#geoffrey @17,41, faces right, sees 4
+		CORVIKNIGHT, FLYGON
+		meet "No taxis to WYNDON in this weather! But a battle is always on! The meter is running!"
+		beaten "Your trip was free."
+		talk "CORVIKNIGHT flies in every weather. It is ME who does not."
+	trainer HARPER worker_m#harper @18,26, faces right, sees 4
+		PELIPPER, NOCTOWL
+		meet "Post for WYNDON! Two sacks of letters for LEON! And one for the loser! Is that YOU?"
+		beaten "Then the letter is for me. Oh. It is from my mum."
+		talk "Ninety out of a hundred letters to LEON say the same thing. The other ten are maps."
+	trainer DONALD hiker#donald @24,25, faces left, sees 4
+		GIGALITH, RHYPERIOR
+		meet "Three of us are standing here in a row! We have not planned it! We are STUCK!"
+		beaten "Now I am stuck AND beaten."
+		talk "RHYPERIOR keeps the wind off. If it sneezes, take cover."
+	trainer GLENN gentleman#glenn @21,22, faces right, sees 4
+		DARMANITAN_GALAR, FALINKS, GRAPPLOCT
+		meet "One does not climb a mountain in patent leather shoes. I know that NOW. En garde!"
+		beaten "And in patent leather shoes one does not lose, either. One slides."
+		talk "The FALINKS keep my feet warm. Two on each side, two on watch."
+	trainer GILLIAN reporter_f @26,17, faces down, sees 2, class Reporter
+		HELIOLISK, NOIVERN
+		meet "LIVE from ROUTE 10! A challenger! How do you FEEL? Say it with a BATTLE!"
+		beaten "And back to the studio!"
+		talk "It was not live. The cable froze at the foot of the hill."
+	trainer CAM reporter_m @23,18, faces right, sees 3, class Reporter
+		KLINKLANG, TOGEDEMARU
+		meet "Hold still! A bit to the left! And now lose in SLOW MOTION!"
+		beaten "The lens has misted up. Those are my tears."
+		talk "GILLIAN talks, I carry. It has been a good marriage for nine years."
+	person TRISTAN camper#camp @tristan, faces left
+		"I have three sleeping bags on. I look like a CATERPIE. A CATERPIE came by earlier and greeted me."
+	person lass#top @27,12, faces up
+		"Down there! The big wheel! The TOWER! And the pink thing is the STADIUM! I have a ticket! Row ninety-one! Behind a PILLAR!"
+	standing ABOMASNOW#strong-abomasnow @strong-abomasnow
+		"One of the trees is breathing."
+		fight
+	standing BEARTIC#strong-beartic @strong-beartic
+		"Its beard is an icicle, and it is freshly sharpened."
+		fight
+	item Star Piece @item-comet-shard
+	item Iron Ball @item-power-herb
+	item TM Stomping Tantrum @item-tm98-stomping-tantrum
+	read @wyndon-in-sight "The storm stops as if it had come up against a wall. Below there is a sea of lights, with a river through it."
+	item Max Revive @40,66
+	hidden PP Up @4,55
+	wild grass: MR_MIME_GALAR 20, VANILLISH 16, SNOVER 15, ABOMASNOW 15, BEARTIC 13, CUBCHOO 8, SNEASEL 7, SNOM 5, TERUNDRA 5, RUFFSKI 5, MR_RIME 2, DARUMAKA_GALAR 1

@@ -1,3 +1,33 @@
+# The end of the line: a brick station under a metre of snow, with a big 10 on its sign.
 place White Hill Station   kind town, ground LAYOUT_GALAR_WHITE_HILL_STATION, section WHITE HILL STATION
 	north -> Route 10, offset -6
 
+	sign @station-sign "WHITE HILL. ROUTE 10 STARTS HERE." "IF YOU CAN READ THIS IT HAS STOPPED SNOWING."
+	person RENNIE rail-m#platform @stationmaster, faces down
+		before wyndon reached: "End of the line! From here there is only up, and then down again, and then WYNDON. The line to WYNDON is not finished. It has not been finished since 1911."
+		then: "You have walked it? On FOOT? Then the trains take you straight there from now on. Regulations. I made up that regulation."
+	person rail-m#guard @12,11, faces left
+		"The train back to HAMMERLOCKE leaves when somebody gets in. Just step up to the edge."
+	scene The train back   every time, step on @13,12
+		ask "The train to HAMMERLOCKE is standing here, dripping. Get in?"
+			yes: black ; warp to Hammerlocke East Station@11,9
+			no:
+				"It goes on dripping."
+				you walk left
+	person clerk#window @shop-window, faces down
+		sells Ultra Ball, Hyper Potion, Max Potion, Revive, Full Heal, Max Repel, Fresh Water, Moomoo Milk
+	person old_man_1#platform @6,12, faces right
+		"I have been waiting for my brother for three trains now. He writes that he is waiting for ME. At the other end."
+	person woman_1#hill @22,10, faces up
+		"The CUP is this week. Everybody walks up there, and in the evening everybody comes down again. Except one."
+	person hiker#track @13,7, faces right
+		"I am shovelling the track free. When I have got to the end, the beginning is snowed up again. I have made my peace with it."
+	person little_girl#hill @27,10, faces left
+		"I am a MR. MIME! There is a wall HERE! And HERE! And my feet are cold! That bit is REAL!"
+	person gentleman#hill @24,12, faces down
+		"I have been to every final since I was six. I have never once seen the winner. Always just his cape."
+	person camper#hill @29,16, faces up
+		"At night the lights of WYNDON shine on the clouds. As if somebody up there had left the fridge open."
+	hidden X Attack @23,9
+	hidden X Attack#at-20-9 @20,9
+	wild grass: VANILLISH 16, MR_MIME_GALAR 15, CUBCHOO 15, KLANG 15, RHYDON 12, SNOVER 10, GLALIE 5, VANILLUXE 5, SNOM 5, MR_RIME 2, DARUMAKA_GALAR 1

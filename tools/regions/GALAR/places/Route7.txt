@@ -82,5 +82,5 @@ place Route 7   kind route, ground LAYOUT_GALAR_ROUTE7, section ROUTE 7
 	person angler#bridge @24,32, faces up
 		"Under the viaduct they bite best. The trains shake the flies off the trees. GALAR RAILWAYS: at your service."
 	hidden Ether @17,22
-	hidden Balm Mushroom @13,15
+	hidden Big Mushroom @13,15
 	wild grass: PERRSERKER 15, LIEPARD 12, TOXEL 12, THIEVUL 10, GALVANTULA 10, CORVIKNIGHT 10, KARRABLAST 8, SHELMET 8, INKAY 5, MEOWSTIC 5, SKOWL 5, MINICORN 5, GREEDENT 4, MORPEKO 2, SEISMITOAD 2
