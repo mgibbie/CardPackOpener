@@ -85,6 +85,12 @@ A(FIGURINE_BALLS === BALLS2, 'the overworld\'s figurine balls are the book\'s ta
 	const sinnoh = wild.get('sneasel').find((p) => p.region === 'SINNOH');
 	const unova = [...wild.values()].flat().filter((p) => p.region === 'UNOVA');
 	A(unova.length > 100 && !unova.some((p) => /^Unova/i.test(p.map)), 'UNOVA is open: its wild places are listed, by name', [unova.length, unova[0]]);
+	const kalos = [...wild.values()].flat().filter((p) => p.region === 'KALOS'), early = new Set(['KANTO', 'JOHTO', 'HOENN', 'SINNOH', 'JOHKANTO', 'OTHER']);
+	A(kalos.length > 100 && !kalos.some((p) => /^Kalos/i.test(p.map)), 'KALOS is open: its wild places are listed, by name', [kalos.length, kalos[0]]);
+	const mixed = [...wild].find(([, l]) => l.some((p) => !early.has(p.region || 'OTHER')) && l.findIndex((p) => !early.has(p.region || 'OTHER')) < l.findLastIndex((p) => early.has(p.region || 'OTHER')));
+	A(!mixed, 'the regions past SINNOH come after the earlier ones in every list', mixed);
+	const only = [...wild].find(([id, l]) => data.species[id] && Bk.canBeFigurine(data.species[id]) && l.every((p) => p.region === 'KALOS')), told = only && Bk.whereToFind(only[0], data, wild).find((w) => w.k === 'wild').text;
+	A(only && /Kalos · /.test(told) && /as strong as your team/.test(told) && !/Lv \d/.test(told), 'and no made-up level is told for them: they match your team', told);
 	A(sinnoh && !/^Sinnoh/.test(sinnoh.map), 'no region twice ("Sinnoh · Route 216", not "Sinnoh · Sinnoh Route 216")', sinnoh);
 }
 
