@@ -131,6 +131,10 @@ async function nodePart() {
 	for (const f of fs.readdirSync(KIT).filter(f => f.endsWith('.mjs') && f !== 'refusals.mjs')) for (const m of fs.readFileSync(path.join(KIT, f), 'utf8').matchAll(/'([TWGDPOSR]\d+)'/g)) used.add(m[1]);
 	A(used.size > 40 && [...used].every(c => seen.has(c)), `every one of the ${used.size} refusals in the kit has a case`, [...used].filter(c => !seen.has(c)));
 
+	// coming in twice finds the same hour: somebody who is only there by night is no "different map" (S12, ALOLA's cafes)
+	const hour = await compile(lay({ F: '\n\tperson lass @5,6, here if night\n\t\t"The moon is out."\n' }), {});
+	A(hour.ok, 'a person who is only there by night does not make the map another one', print(hour));
+
 	// a speech that begins with a word of the language is still a speech
 	const here = await compile(lay({ F: '\n\tperson lass @5,6\n\t\tonce: "Here." ; give Potion\n\t\tthen: "Bye."\n' }), {});
 	A(here.ok, 'a speech beginning "Here." is a speech, not the word', print(here));

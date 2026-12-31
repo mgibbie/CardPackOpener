@@ -74,7 +74,7 @@ function explore(ctx, u, e) {
 /** One way through. `plan`: the answers to give first; after them always the first one. `twice`: run it again on what it left. */
 function once(ctx, u, e, at, start, plan, seen, twice) {
 	E.resetStory(); E.setScriptMap(u.stem);
-	const took = [], trainers = new Map(), items = new Map(), money = new Map(), set = new Set(), moved = new Set(), changes = [], g = u.ground;
+	const took = [], hour = new Map(), trainers = new Map(), items = new Map(), money = new Map(), set = new Set(), moved = new Set(), changes = [], g = u.ground;
 	const cs = new E.Cutscene(), file = u.scriptFile, people = `${u.stem}_EventScript_People`;
 	const player = { tx: at[0], ty: at[1], facing: 'down' }, actors = new Map(u.rows.map(r => [r.local, { row: r, tx: r.x ?? -99, ty: r.y ?? -99, facing: 'down', hidden: !!r.staged || r.kind === 'cast' }]));
 	const where = () => JSON.stringify([cs.cur?.frames.map(f => [Object.keys(cs.cur.program).find(l => cs.cur.program[l] === f.ops) || f.ops.length, f.i]), [...set].map(s => [s, E.getFlag(s), E.getVar(s)]), E.getVar('VAR_RESULT'), [...trainers], [...items], [...money], player.tx, player.ty, [...moved].map(a => [a.row.local, a.tx, a.ty, a.hidden])]);
@@ -110,7 +110,8 @@ function once(ctx, u, e, at, start, plan, seen, twice) {
 		hideObj(who) { const f = actors.get(who)?.row.flag; if (f && f !== '0') { set.add(f); E.setFlag(f); } }, showObj() {}, setMetatile() {}, changeBlock() {},
 		startBattle: beat, trainerDefeated(id) { if (!trainers.has(id)) trainers.set(id, !!pick(2)); return trainers.get(id); }, setTrainerFlag(id, v) { trainers.set(id, v); },
 		wildBattle() { E.setVar('VAR_RESULT', [1, 4, 7][pick(3)]); }, openMart() {}, money() { const n = cs.cur.frames.at(-1); const need = +n.ops[n.i].amount; if (!money.has(need)) money.set(need, pick(2) ? 0 : need); return money.get(need); }, spendMoney() { money.clear(); }, giveMoney() { changes.push('money'); money.clear(); },
-		special(name, store) { const v = store || 'VAR_RESULT', all = values(v); E.setVar(v, all[pick(all.length)]); },
+		// coming in a second time finds the same hour: the clock is asked once for a set-up
+		special(name, store) { const v = store || 'VAR_RESULT'; if (!e.setup || !hour.has(name)) { const all = values(v); hour.set(name, all[pick(all.length)]); } E.setVar(v, hour.get(name)); },
 		multichoice(o) { const n = (o.options || []).length, i = pick(n + (o.ignoreB === false ? 1 : 0)); E.setVar('VAR_RESULT', i === n ? 127 : i); },
 	};
 	for (const a of start) {
