@@ -445,6 +445,8 @@ export class Walker {
 			if (!this.snaps.has(s.map)) await this.lookRound();
 			const way = this.plan(near, { limit });
 			if (!way) return end(false, 'no way');
+			if (process.env.WAY) {   // (WAY=1 with LOG: say by which maps it means to go)
+				const v = way.filter(x => x.leaves || x.door).map(x => x.map.replace(/^MAP_[A-Z]+_/, '') + ' ' + x.x + ',' + x.y).join(' > '); if (v !== this.lastWay) this.log(`  way from ${s.map.replace(/^MAP_/, '')} ${s.x},${s.y} to ${goal.map.replace(/^MAP_/, '')} ${goal.x},${goal.y}: ${v || 'on foot'}`); this.lastWay = v; }
 			const cut = way.findIndex(x => x.leaves), leg = cut < 0 ? way : way.slice(0, cut + 1);
 			const r = await this.feet('go', leg); this.stats.steps += r.took; this.note(r.log);
 			if (leg.some(x => x.rolls) || (leg.some(x => x.leaves || x.door) && (await this.feet('settle', settle).then(l => { this.note(l); return this.feet('where'); })).map === s.map)) this.snaps.delete(s.map);   // (a door may lead back into this very map, laid anew)

@@ -19,7 +19,8 @@ import { loadMap } from '../../tools/audit_tile_reach.mjs';
 const SAVES = process.env.SAVES || null, LOG = !!process.env.LOG, OVER = process.env.OWDATA_OVER ? path.resolve(process.env.OWDATA_OVER) : null;
 let pass = 0, fail = 0, walking = false;   // (a step that fails ends the walk: nothing after it could be right)
 export const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '\n      ' + String(typeof extra === 'string' ? extra : JSON.stringify(extra)).slice(0, 20000) : '')); if (walking && !process.env.SOFT) throw new Error('STOP'); } return !!c; };
-const LAND = path.basename(process.argv[1]).split('_')[0], REGION = LAND.toUpperCase();
+const LAND = path.basename(process.argv[1]).split('_')[0];
+export const REGION = LAND.toUpperCase();
 export const K = n => `MAP_${REGION}_${n}`;                       // a map
 export const EV = n => `FLAG_${REGION}_EV_${n}`;                  // something that has happened
 export const SCENE = (place, n) => `VAR_${REGION}_SCENE_${place}_${n}=1`;   // a scene that has played
@@ -223,7 +224,7 @@ export class Kalos extends Walker {
 				const g = window.__ow, text = g.cutscene.blocking && d.blocking && !window.__hold ? (d.pages || []).flat().join(' ') : '';
 				if (text && text !== last) {
 					last = text; const at = String(g.cutscene.runningLabels()[0] || 'x').replace(/_EventScript_/, '-').replace(/[^\w-]/g, ''), n = shot[at] = (shot[at] || 0) + 1;
-					if (n === 1 || n % 3 === 0) { window.__hold = 'scene'; for (let i = 0; i < 60 && d.revealed < 90; i++) await new Promise(r => requestAnimationFrame(r)); await window.__snap('s_' + at.replace(/^(Kalos|Alola)/, '') + '_' + String(n).padStart(2, '0')); window.__hold = false; }
+					if (n === 1 || n % 3 === 0) { window.__hold = 'scene'; for (let i = 0; i < 60 && d.revealed < 90; i++) await new Promise(r => requestAnimationFrame(r)); await window.__snap('s_' + at.replace(/^(Kalos|Alola|Galar)/, '') + '_' + String(n).padStart(2, '0')); window.__hold = false; }
 				}
 				requestAnimationFrame(look);
 			}; look();
