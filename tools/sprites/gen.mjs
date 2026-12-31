@@ -142,7 +142,7 @@ async function main() {
 				const t0 = Date.now();
 				// --describe: the words only, no pictures (the pictures are what the filter refused)
 				const desc = DESCRIBE && DESCRIBE[job.num];
-				const parts = desc ? [{ text: promptFor(job.anim, job.height, desc, job.num) }] : [{ text: promptFor(job.anim, job.height, null, job.num) }, { inline_data: { mime_type: 'image/png', data: reference(job.front) } }, { inline_data: { mime_type: 'image/png', data: reference(job.back) } }];
+				const parts = desc ? [{ text: promptFor(job.anim, job.height, desc) }] : [{ text: promptFor(job.anim, job.height, null, job.num) }, { inline_data: { mime_type: 'image/png', data: reference(job.front) } }, { inline_data: { mime_type: 'image/png', data: reference(job.back) } }];
 				const j = await call(k, parts);
 				const u = j.usageMetadata || {}, imgTok = ((u.candidatesTokensDetails || []).find((d) => d.modality === 'IMAGE') || {}).tokenCount || u.candidatesTokenCount || 0;
 				const usd = imgTok * PRICE.image + ((u.candidatesTokenCount || 0) - imgTok + (u.thoughtsTokenCount || 0)) * PRICE.text + (u.promptTokenCount || 0) * PRICE.input;
