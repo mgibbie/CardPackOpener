@@ -5,7 +5,7 @@ import * as Badges from './badges.js';
 import * as Bag from './bag.js';
 import { statsFor } from './battle.js';
 import * as Story from './events.js';
-import { battle, cutscene, evolution, hud, world } from './ow_core.js';
+import { battle, cutscene, dialog, evolution, hud, world } from './ow_core.js';
 import { offerNickname } from './ow_screens.js';
 import { S } from './ow_state.js';
 import { B_OUTCOME_CAUGHT, B_OUTCOME_LOST, B_OUTCOME_RAN, B_OUTCOME_WON, stageKept } from './ow_story.js';
@@ -14,7 +14,9 @@ import * as Dex from './pokedex.js';
 import { WILD_BASE } from './encounters_postgame.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { whiteOut } from './ow_places.js';
-import { dexMilestoneCheck, scriptLegendFor } from './ow_follower.js';
+import { dexMilestoneCheck, legendFaintedNotice, scriptLegendFor } from './ow_follower.js';
+import { syncOverworldAchievements } from './ow_saves.js';
+import { KALOS_FIVE, owned } from './ow_kalos_legends.js';
 import { SINNOH_LEGENDS } from './ow_sinnoh.js';
 import { spent } from './ow_unova_legends.js';
 import { cutsceneCtx } from './ow_cutscenes.js';
@@ -214,14 +216,18 @@ export function cycleForm(mon) {
 // a static wild battle's result, as the script reads it (VAR_RESULT /
 // GetBattleOutcome). True when the script runs on; a black-out abandons it.
 // `legendFlag`: the tile legendary's flag the battle shares (scriptLegendFor),
-// set as the tile battle sets it, on a catch or a win.
-export function staticBattleOutcome(result, legendFlag = null) {
+// set as the tile battle sets it, on a catch or a win. `ko` (KALOS's five): the
+// flag of its faint, for one that is back after the next HALL OF FAME. `known`:
+// no battle at all, it knew the one you have (KALOS's five); the script runs on as if won.
+export function staticBattleOutcome(result, legendFlag = null, ko = null) {
+	if (result === 'known') { S.lastBattleOutcome = B_OUTCOME_WON; Story.setVar('VAR_RESULT', B_OUTCOME_WON); return true; }
 	if (legendFlag && (result === 'victory' || (result === 'caught' && battle.lastCaught))) Story.setFlag(legendFlag);
 	if (result === 'caught' && battle.lastCaught) {
 		Dex.markCaught(battle.lastCaught.speciesId); dexMilestoneCheck();
 		const where = addCaught(S.party, battle.lastCaught);
 		hud.textContent = `${battle.lastCaught.name} ${where === 'party' ? 'joined the party!' : 'was sent to the box'}`;
 		offerNickname(battle.lastCaught);
+		if (legendFlag) syncOverworldAchievements();
 		S.lastBattleOutcome = B_OUTCOME_CAUGHT;
 		Story.setVar('VAR_RESULT', B_OUTCOME_CAUGHT);
 		// a CAUGHT static leaves through its map's ON_RESUME, not its script: every
@@ -234,6 +240,7 @@ export function staticBattleOutcome(result, legendFlag = null) {
 		return true;
 	}
 	if (result === 'victory') {
+		if (ko) { Story.setFlag(ko); legendFaintedNotice(KALOS_FIVE.find(e => e.ko === ko)); }
 		S.lastBattleOutcome = B_OUTCOME_WON;
 		Story.setVar('VAR_RESULT', B_OUTCOME_WON);
 		evolution.check(S.party, battle.data);
@@ -290,7 +297,14 @@ export function startScriptedWildBattle(species, level, opts) {
 	// a legendary the tile system also places here shares its flag: once caught
 	// or beaten either way, the script's battle doesn't happen (nothing to fight)
 	const leg = opts?.noCatch ? null : scriptLegendFor(species);
-	if (leg && spent(leg)) { S.lastBattleOutcome = B_OUTCOME_RAN; return 'skip'; }
+	// one of KALOS's, and you have it (from a ring): a word instead of a battle, and the scene goes on as if you had won.
+	// (Only the climax comes to this: everywhere else it does not stand there, ow_kalos_legends.js. As RAN, the climax would never end.)
+	if (leg?.knows && owned(leg)) {
+		staticBattleOutcome('known');
+		dialog.open(leg.knows, () => cutscene.resume());
+		return 'wait';
+	}
+	if (leg && !leg.knows && spent(leg)) { S.lastBattleOutcome = B_OUTCOME_RAN; return 'skip'; }
 	const legend = !!leg || !!opts?.boss || (inUnova() && species === 'genesect') || (inSinnoh() && SINNOH_LEGENDS.includes(species));
 	if (inPostgame()) level = legend ? postgameLevel(2) : wildEncounterLevel(level);
 	else if (legend) level = scaleLegendaryLevel(level);
@@ -303,11 +317,11 @@ export function startScriptedWildBattle(species, level, opts) {
 	// Power Plant's ELECTRODE item on the floor, unfought (2026-10-06, Instinct).
 	const frames = cutscene.bookmark(1);
 	battle.endSpec = frames
-		? { kind: 'static', map: world.current?.name || null, frames, obj: staticObjIndex(), ...stageKept(), ...(leg ? { legendFlag: leg.flag } : {}) }
+		? { kind: 'static', map: world.current?.name || null, frames, obj: staticObjIndex(), ...stageKept(), ...(leg ? { legendFlag: leg.flag, ...(leg.knows ? { ko: leg.ko } : {}) } : {}) }
 		: { kind: 'wild' };
 	if (legend) battle.themeHint = 'legendary';
 	battle.start(S.party, species, level, result => {
-		if (!staticBattleOutcome(result, leg?.flag)) return;
+		if (!staticBattleOutcome(result, leg?.flag, leg?.knows ? leg.ko : null)) return;
 		runOnResumeAfterBattle();
 		cutscene.resume();
 	}, null, opts || {});

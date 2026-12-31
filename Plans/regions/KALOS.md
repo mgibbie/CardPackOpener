@@ -29,8 +29,11 @@ asks what the game has looks here first; the sections below are the source games
 - **Told another way, because the game has no such thing:** no clothes, hair, eye lenses or FURFROU trims (the shops wash, talk and sell other things), no Style and
   no tenth off, no O-Powers, no Battle Points (the BATTLE MAISON and the Institute pay in things), no horde, triple, rotation or inverse
   fight (single and double fights stand in; INVER draws one of four teams), no camera, no galettes (one Lava Cookie a day).
-- **Not there yet:** XERNEAS, YVELTAL, ZYGARDE, DIANCIE and VOLCANION have their fights here, but still stand in HOOPA's rings as well: they leave them in
-  a change of its own, as UNOVA's do.
+- **Its five legendaries are at home:** XERNEAS, YVELTAL, ZYGARDE, DIANCIE and VOLCANION have left HOOPA's rings. Whoever caught one in a ring does not meet it
+  here again (at the climax it knows your own and goes without a fight, and the story goes on); whoever only knocked it out there does. One that faints here is back
+  after the next HALL OF FAME. A battle saved before the move does not give a second one.
+  CORALIE, the reactor's SCIENTIST and the woman at the planks have other words when theirs is not there: those are in the game's code, not in the place files.
+  `overworld/ow_kalos_legends.js`.
 - **To the live site** go the files made from `tools/regions/KALOS`; until the site serves them nothing of KALOS shows (`needs` in `overworld/regions_extra.json`).
 
 **Still the owner's to decide** (built the way we suggest, until he says otherwise)
@@ -2126,7 +2129,7 @@ Opens after Kalos's League, when the Mega Ring has been made stronger at the sun
 (In the source a level given for one of a pair stands for the pair's stronger; the weaker one is a level or two below.)
 
 ## 9. Legendary POKéMON
-Kalos's own come home from HOOPA's rings when this region opens. The levels are the source's; ours are 1 above your strongest, 2 for the mightiest.
+Kalos's own have come home from HOOPA's rings. The levels are the source's; ours are 1 above your strongest, 2 for the mightiest.
 
 **Where each lives in our game**
 - **XERNEAS, YVELTAL:** the base under Geosenge; one for the climax, the other afterwards (see below).

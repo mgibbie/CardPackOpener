@@ -86,7 +86,8 @@ checked against the real region's map, corrected and dressed. Its story is the c
 |---|---|---|
 | Sinnoh has its own already (UXIE, MESPRIT, AZELF, DIALGA, PALKIA, GIRATINA, HEATRAN, REGIGIGAS, CRESSELIA, DARKRAI, SHAYMIN, ARCEUS) | 12 | The stand-ins in the other regions go. Anyone who caught one keeps it, and it still counts |
 | Unova's (VICTINI, the swords, the genies, RESHIRAM, ZEKROM, KYUREM, KELDEO, MELOETTA, GENESECT) | 13 | Home in Unova (stage 6); no ring holds them any more. `Plans/regions/UNOVA.md`, "Legendaries" |
-| Generations 6 to 9 | 60 | Hoopa's rings now, home as each region is built |
+| Kalos's (XERNEAS, YVELTAL, ZYGARDE, DIANCIE, VOLCANION) | 5 | Home in Kalos (stage 8); no ring holds them any more. `Plans/regions/KALOS.md`, "Legendary POKéMON" |
+| HOOPA and generations 7 to 9 | 55 | Hoopa's rings now, home as each region is built (HOOPA keeps its ring) |
 | JIRACHI and MANAPHY, which no game here places | 2 | Hoopa's rings, for good |
 
 The legendaries already in their own places (the birds, MEWTWO, the beasts, HO-OH, LUGIA, CELEBI, the weather three, the
@@ -95,7 +96,7 @@ REGI, the EON pair, DEOXYS, MEW, and Sinnoh's) do not change.
 ## Stages
 | # | Stage | What | How we know it is done |
 |---|---|---|---|
-| 1 | The rings | The 12 stand-ins go; the other 75 (62 since stage 6) wait for Sinnoh's crown and stand in a golden ring; HOOPA tells you so when the League is won; the quest log and its rumours name only legends you can reach. Their levels: 1 above your strongest, 2 for the mightiest | Before Sinnoh's crown none of the 75 is there; after it, all are; a save that caught a stand-in keeps it and its count; old saves load |
+| 1 | The rings | The 12 stand-ins go; the other 75 (62 since stage 6, 57 since stage 8) wait for Sinnoh's crown and stand in a golden ring; HOOPA tells you so when the League is won; the quest log and its rumours name only legends you can reach. Their levels: 1 above your strongest, 2 for the mightiest | Before Sinnoh's crown none of the 75 is there; after it, all are; a save that caught a stand-in keeps it and its count; old saves load |
 | 2 | Unova: the ground | A converter from BW3G's tiles to ours, every map, door and edge. The importer lists every command it does not know, so nothing is dropped in silence (Sinnoh's lesson) | Every map can be walked to, or is on a short list with the reason |
 | 3 | Unova: the people | Signs, people, items, hidden items, shops, trades, berry trees; its text, kept with the other regions' text outside the public repo | Every person and sign speaks; no unknown command is left unexplained |
 | 4 | Unova: the battles | Trainers, gyms, the League, wild POKéMON; the post-game's levels | Every trainer is level with your strongest, or 1 or 2 above |
@@ -111,9 +112,9 @@ REGI, the EON pair, DEOXYS, MEW, and Sinnoh's) do not change.
 | 13 | Ransei | By hand: its 17 kingdoms, each a castle with its warlord, joined by routes we invent. Planned in full when we get there | Its own plan |
 | 14 | The audit | Every region, KANTO, JOHTO, HOENN and SINNOH among them, held against the games it comes from: each town, route, cave and building that is missing is listed, then built. `Plans/regions/<REGION>.md` keeps the list from the day a region is begun | Nothing on a list without its place, or the reason it has none |
 
-**Where stage 8 stands (30 December 2026):** the ground, the people, the battles and the story of KALOS are built and walked from the ship to the HALL OF FAME.
-All 324 maps are our own, laid with the map kit, so none of Fire Ash's maps is used after all, only 30 of its people. What is left: its data to the live site, the
-full gate, and its five legends leaving HOOPA's rings. `Plans/regions/KALOS.md`, "What stands", has the rest.
+**Where stage 8 stands (31 December 2026):** the ground, the people, the battles and the story of KALOS are built and walked from the ship to the HALL OF FAME.
+All 324 maps are our own, laid with the map kit, so none of Fire Ash's maps is used after all, only 30 of its people. Its five legends have left
+HOOPA's rings and are met there. It is live since 31 December (PR #2185). `Plans/regions/KALOS.md`, "What stands", has the rest.
 
 A stage may be more than one PR. Nothing is stacked: each is cut from `main` after the last one is merged.
 

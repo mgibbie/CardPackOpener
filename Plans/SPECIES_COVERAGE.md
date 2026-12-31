@@ -10,8 +10,8 @@ UNREACHABLE                      69   (real 69, imported 0)
 first route that reaches each one  (sources checked wild > starter > legendary >
 trade > gift > rift, then evolution and breeding closure — so a small number
 here means that route is rarely the ONLY way to get something)
-   1359  wild
-    235  rift
+   1369  wild
+    225  rift
      93  legendary
      12  static
       8  evolve
@@ -30,6 +30,7 @@ unreachable real species: 0 BASE species + 69 alternate forms
 wild-encounter species per region  (what JohKanto has to compete with)
     666  JOHKANTO
     458  KANTO
+    458  KALOS
     400  HOENN
     349  JOHTO
     331  SINNOH
@@ -39,16 +40,16 @@ wild-encounter species per region  (what JohKanto has to compete with)
       0  species whose only wild table is in an unwired region
 
 species found in exactly ONE region (wild)
-    292  JOHKANTO
-    104  HOENN
-     91  KANTO
-     82  JOHTO
-     16  SINNOH
-      8  UNOVA
-      3  OTHER
+    258  JOHKANTO
+     85  HOENN
+     74  KANTO
+     67  JOHTO
+     15  SINNOH
+     10  KALOS
+      7  UNOVA
 
-script gifts (givemon/giveegg): 39
-  Eevee, Abra, Clefairy, Dratini, Pinsir, Scyther, Porygon, Omanyte, Kabuto, Aerodactyl, Cyndaquil, Totodile, Chikorita, Beldum, Castform, Lileep, Anorith, Bulbasaur, Charmander, Squirtle, Magikarp, Hitmonlee, Hitmonchan, Lapras, Cranidos, Shieldon, Litwick, Axew, Heracross, Snivy, Tepig, Oshawott, Klink, Cryogonal, Deino, Tirtouga, Archen, Riolu, Togepi
+script gifts (givemon/giveegg): 45
+  Eevee, Abra, Clefairy, Dratini, Pinsir, Scyther, Porygon, Omanyte, Kabuto, Aerodactyl, Cyndaquil, Totodile, Chikorita, Beldum, Castform, Lileep, Anorith, Chespin, Fennekin, Froakie, Tyrunt, Amaura, Cranidos, Shieldon, Tirtouga, Archen, Bulbasaur, Charmander, Squirtle, Lapras, Lucario, Magikarp, Hitmonlee, Hitmonchan, Litwick, Axew, Heracross, Snivy, Tepig, Oshawott, Klink, Cryogonal, Deino, Riolu, Togepi
 ```
 
 ## The gen 1-3 gaps, traced
