@@ -1,6 +1,95 @@
+# On the line where the meadow ends it begins to rain. It rains on the cobbles, on the caps, and on twelve cats.
 place Route 17   kind route, ground LAYOUT_ALOLA_ROUTE17
 	south -> Ula'ula Meadow, offset 4
 	north -> Po Town, offset 0
 	door @police-box-door -> room Police Box
 
+	weather rain
+	sign @route-sign "ROUTE 17." "NORTH: PO TOWN. (Somebody has painted a skull over the O. It fits very well.)"
+	sign @police-sign "POLICE BOX." "KNOCK. IF NOBODY OPENS I AM ASLEEP. IF I OPEN I AM ALSO ASLEEP."
+	person MEOWTH MEOWTH_ALOLA#fence @police-meowth, faces down
+		cry MEOWTH_ALOLA ; "It is sitting in the rain and pretends that this was its own idea."
+	use grunt(road-one, @21,38, left, 3, "MAREANIE, GRIMER_ALOLA", "Yo! End of the line! Here comes the RAIN, and here come WE!", "And here we GO!", "I've got no umbrella. An umbrella isn't hard enough. ...I've got a cold.")
+	use grunt(road-two, @18,34, down, 3, "RATTATA_ALOLA, HAUNTER", "Halt! Password! ...No, wait, that's further up. Then FIGHT!", "I did know it. The password. I did.", "It's got something to do with his favourite drink. I'm not saying anything. It's SWEET.")
+	use grunt(road-three, @23,28, left, 4, "GOLBAT", "Listen to the rain, listen to the beat, I am TEAM SKULL and I've got wet feet!", "And no more rhymes!", "I've got one with CAPS and TRAPS. It isn't finished.")
+	use grunt(road-four, @16,26, right, 4, "PAWNIARD", "He's got blades EVERYWHERE! I can't even PET him!", "He'd have liked it, too.", "I bought him corks. For the points. He looks silly. He likes it.")
+	use grunt(road-five, @15,19, right, 4, "SCRAGGY", "His trousers are slipping, MY trousers are slipping, but our PRIDE stays UP!", "That slipped, too.", "The boss says belts are for people who've got something to lose.")
+	use grunt(road-six, @30,19, up, 1, "GOLBAT, PAWNIARD", "You came up HERE? On purpose? Then I've got to do something now!", "Done. I've done something.", "You can only jump down here. I've been up here since Tuesday. I'm waiting for the way to turn round.")
+	use grunt(road-seven, @42,34, left, 3, "MAREANIE, HAUNTER", "How did YOU get in? This is my SECRET corner! I sulk here!", "Now I'm REALLY sulking!", "Nobody finds me here. Nobody's looked, though.")
+	# ---- step 22: the iron door
+	person LEFT GRUNT skull-m#door-left @door-grunt-1, faces down, until po door open
+		"The door's SHUT! The boss is sulking! That's no news, he always sulks, but today he's doing it with the door shut!"
+	person RIGHT GRUNT skull-m#door-right @door-grunt-2, faces down, until po door open
+		"Nobody gets in! The boss said: only the red cap, and ALONE. ...Is that a red cap? It's dark. It's raining. I can't make it out."
+	shut @choke-podoor, back down, until po door open by LEFT GRUNT "SHUT means SHUT!"
+	person NANU nanu#wall @nanu, faces up, here if yungoos taken and not po door open
+		"I've got the key to that door. I'm the police. Nobody has asked me. So I'm standing here and waiting for someone to ask." "The two up there want to fight first. Do them the favour. They've been practising the sentence all day."
+	scene The iron door   once, step on @20,4..@21,4, if yungoos taken and not po door open
+		LEFT GRUNT "Halt! Who goes there! I say it goes HERE! No. I mean..."
+		RIGHT GRUNT "We've PRACTISED that! NOBODY GOES THERE!"
+		LEFT GRUNT "NOBODY GOES THERE! And now: FIGHT!"
+		battle LEFT GRUNT (GOLBAT, SCRAGGY)
+			beaten "I had the longer sentence! That's why!"
+		battle RIGHT GRUNT (MAREANIE, PAWNIARD)
+			beaten "I've got the shorter sentence, and it didn't help either!"
+		NANU walks to @21,6
+		NANU "Finished? Good. My feet are wet."
+		LEFT GRUNT "The OLD MAN! He's had a key the WHOLE TIME?"
+		NANU "The town belongs to nobody. So I look after it. They got the houses, I got the door. That was the agreement. They pay their electricity bill, I don't look too closely."
+		NANU "But a YUNGOOS from the children's house. That wasn't in the agreement."
+		sound ui_select
+		"He turns the key. It sticks. He kicks the door, once, without anger. It opens."
+		NANU "Go in, kid. I'm supposed to say BE CAREFUL. But I've seen you. I'd rather say it to THEM."
+		NANU "The boy at the very top. The one with the hair. He was good, once. I was there. He lost ONE fight too many, and nobody told him that it didn't matter. I didn't either."
+		heal
+		set po door open
+		black
+		LEFT GRUNT vanishes
+		RIGHT GRUNT vanishes
+		NANU vanishes
+		light
+	# ---- the fourth beast
+	standing KARTANA @kartana, here if fourth call and not kartana caught up
+		"A sheet of paper is standing in the rain. It does not get wet. The drops are cut in two before they touch it."
+		"It bows, very politely. Behind you a lamp-post falls over in five equal slices."
+		cry KARTANA
+		fight, boss
+			gone: set kartana caught up ; "It folds itself up, once, twice, seven times, and is gone. It is raining on you again."
+			caught: set kartana caught up ; "The ball weighs no more than a letter. You put it away very carefully. With the edge to the outside."
+			ran: "It bows once more. It is standing exactly where it stood before. It has manners."
+	person office-m#rain @20,36, faces up, from giovanni lost
+		"The caps still fight here. But now they say GOOD MORNING first. And the rain has stayed. So it was never THEIR rain. We have wronged them there."
+	item Lemonade @5,29
+	item Full Heal @30,15
+	item TM Poison Jab @44,33
+	item Nest Ball @2,16
+	hidden Dire Hit @16,13
+	hidden X Attack @32,20
+	berry Lum @31,7
+	rock @6,16
+	wild grass: SCRAGGY 30, FEAROW 20, GUMSHOOS 10, RATICATE_ALOLA 10, GRAVELER_ALOLA 10, SKARMORY 8, BAASHAUN 6, MINYAN 6, PANCHAM 5, LEDIAN 5, ARIADOS 5, CRABRAWLER 4, BISHARP 2, PAWNIARD 1, PANGORO 1
+
 	room Police Box   ground LAYOUT_ALOLA_ROUTE17_POLICE_BOX
+		person NANU nanu#box @nanu, faces down, here if po door open and not brother told or ULA'ULA STAMP and not sophocles petal or fourth call
+			if fourth call: "The job is done. Six of the things, and nobody missing. I wrote that down. NOBODY MISSING. I've waited ten years to write that."
+			if ULA'ULA STAMP: "Kahuna? Yes, yes. I sit here and I radiate. The cats like it." "ACEROLA is not my niece, by the way. She's anybody's. I only happen to be her uncle."
+			then: "Sit down. No, not there. That's THEIR sofa. ...Not there either."
+		person MEOWTH MEOWTH_ALOLA#a @meowth-3, faces up
+			daily: cry MEOWTH_ALOLA ; "It pushes a coin across the floor to you. It wants to see what you do with it." ; give money 200
+			then: cry MEOWTH_ALOLA ; "It is sitting on your foot. You now live here."
+		person MEOWTH MEOWTH_ALOLA#b @meowth-4, faces left
+			cry MEOWTH_ALOLA ; "The biggest. It has its own cushion, and a second cushion for its tail."
+		person MEOWTH MEOWTH_ALOLA#c @meowth-5, faces down
+			cry MEOWTH_ALOLA ; "It is washing. It has stopped in the middle, with its tongue out, and is thinking."
+		person MEOWTH MEOWTH_ALOLA#d @meowth-6, faces right
+			cry MEOWTH_ALOLA ; "It looks past you at the wall. There is nothing on the wall. It looks HARDER."
+		person MEOWTH MEOWTH_ALOLA#e @meowth-7, faces left
+			cry MEOWTH_ALOLA ; "Asleep. One ear follows you."
+		person MEOWTH MEOWTH_ALOLA#f @meowth-9, faces up
+			cry MEOWTH_ALOLA ; "It is stealing a sandwich, very slowly, so that it is not stealing."
+		person MEOWTH MEOWTH_ALOLA#g @meowth-11, faces down
+			cry MEOWTH_ALOLA ; "It says something long and detailed. It is about food."
+		person MEOWTH MEOWTH_ALOLA#h @meowth-1, faces down
+			cry MEOWTH_ALOLA ; "This is the brown one. It sits in front in the car."
+		read @0,2 "The television is showing the rain. Only the rain. It might be the window."
+		read @7,4 "A desk. The newest paper on it is nine years old, and has a cup on it. The cup is from this morning."

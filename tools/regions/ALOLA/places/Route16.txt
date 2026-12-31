@@ -1,9 +1,78 @@
+# A green slope over a grey cove. A stair of planks, a white trailer, and a man who has not blinked for four hours.
 place Route 16   kind route, ground LAYOUT_ALOLA_ROUTE16
 	south -> Route 15, offset 8
 	east -> Aether House, offset 18
 	north -> Ula'ula Meadow, offset -6
-	door @pokemon-center-door -> room Pokémon Center
 	door @aether-trailer-door -> room Aether Trailer
 
-	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	fly @fly-landing
+	sign @route-sign "ROUTE 16." "NORTH: ULA'ULA MEADOW. IT IS RED. DO NOT BE ALARMED."
+	sign @center-sign "POKéMON CENTER." "THE LAST DRY ONE BEFORE THE RAIN."
+	trainer REID scientist#cable @31,22, faces left, sees 3
+		CHARJABUG, MUK_ALOLA
+		meet "Careful, a cable! And that is CHARJABUG, he is a cable as well. And THAT is MUK, he has eaten the cable!"
+		beaten "Power cut."
+		talk "The trailer needs a lot of current. What for? I'm not allowed to say. I don't know, that's why."
+	trainer KINDRA little_girl#rag @21,31, faces left, sees 1, class Preschooler
+		MIMIKYU
+		meet "This is my PIKACHU! He has a cold! That is why he is wearing a blanket!"
+		beaten "Now he is SAD. PIKACHU, don't be sad!"
+		talk "Mummy says I must never lift the blanket. I don't want to. He's shy. That's allowed."
+	trainer SKULL GRUNT skull-m#stairs @15,8, faces right, sees 2, class Team Skull Grunt, until giovanni lost
+		TRUBBISH
+		meet "Yo! Up there's OUR meadow! And behind it OUR rain! And down here's MY... er... rubbish bag!"
+		beaten "It's burst!"
+		talk "I found him behind the CENTER. He looked at me like I was somebody. So I took him along."
+	person ace-m#wires @32,10, faces down
+		before alola champion: "There are wires all round the trailer. One must not touch them, says the sign. I touched one. The sign is RIGHT."
+		then: "The gentleman in the trailer has beaten me five times running. He apologised each time. That was the worst thing."
+	# ---- the staring match
+	person FISHERMAN fisher#stare @3,29, faces down
+		before stare won:
+			"Don't... talk to me. I'm LOOKING at it. It's looking at ME. Whoever blinks has lost. Four hours, now. It hasn't even got an EYE. What did I let myself in for?"
+			choose "The STARMIE does not move. What do you do?" Tickle it, Wait, Blow in his ear
+				Tickle it: "You tickle the STARMIE under its lowest point. It holds out for one second. Two. Then it laughs so much that it turns round like a wheel." ; give Star Piece "It BLINKED! I SAW it! What with? No idea! But it BLINKED! That there fell out of it. You take it. I've got my HONOUR." ; set stare won
+				Wait: "You wait. The sea comes, the sea goes. Nobody blinks. Your own eyes begin to water."
+				Blow in his ear: "He jumps, but he does NOT blink. A hard man."
+				leave: "Behind you nobody has blinked."
+		then: "Tomorrow it wants a return match. I've been practising on my wife. She thinks I'm being ROMANTIC."
+	person STARMIE STARMIE#stare @3,30, faces up
+		before stare won: cry STARMIE ; "The jewel in the middle glows, and does not flicker. This is a professional."
+		then: cry STARMIE ; "It keeps its lowest point turned away from you."
+	person CRABRAWLER CRABRAWLER @crabrawler, faces down
+		cry CRABRAWLER ; "It is standing under the berries, with its fists up. It is not letting ANY of them past."
+	item TM X-Scissor @28,6
+	item PP Up @34,24
+	item Silk Scarf @14,38
+	hidden Pearl @9,33
+	berry Oran @21,19
+	berry Cheri @22,19
+	wild grass: PELIPPER 30, SCRAGGY 30, SLOWPOKE 20, GUMSHOOS 10, RATICATE_ALOLA 10, CRABRAWLER 8, CIGUAPO 6, NYMPHLORA 6
+	wild water: FINNEON 40, TENTACRUEL 40, PELIPPER 20, LUMINEON 2
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("Quick Ball, Timer Ball, Repeat Ball, Dusk Ball, Net Ball, Dive Ball")
+		use cafe(Tapu Cocoa)
+		trainer SKULL GRUNT skull-m#cafe @2,4, faces up, class Team Skull Grunt, until giovanni lost
+			RATTATA_ALOLA, SCRAGGY
+			meet "I said MOOMOO MILK! With FOAM! And a SKULL in the foam! What's so hard about that? ...What are YOU looking at?"
+			beaten "All right! Without the skull!"
+			won: "Thank you, says the waiter, and puts three bottles on the counter. He has been drawing skulls in milk since this morning." ; give Moomoo Milk 3
+			talk "He did it after all. Look. It's a really GOOD skull. I can't drink it now."
+		person sailor#center @11,5, faces down
+			"North of here is the meadow, and behind it the rain begins. As if somebody had drawn a line. On the line there's a fellow selling umbrellas. No, there isn't. There ought to be."
+
 	room Aether Trailer   ground LAYOUT_ALOLA_ROOM_TRAILER
+		person SINA sina#trailer @3,3, faces right
+			before alola champion: "Bonjour. You again! Do not mind the cage. It is open, you see? Nobody has to stay in it. PROFESSOR SYCAMORE was very strict about that." "We came for a very green POKéMON. It is not here. It has never been here. DEXIO does not admit it."
+			then: "It was at home the whole time. In KALOS! And we have counted footprints on four islands! ...They were very NICE islands."
+		trainer DEXIO dexio#trailer @6,6, faces up, class Pokémon Trainer, from alola champion
+			ESPEON (Magic Bounce; Psychic, Shadow Ball, Dazzling Gleam, Calm Mind), RAICHU_ALOLA (Surge Surfer; Psychic, Thunderbolt, Focus Blast, Nuzzle), SLOWKING (Regenerator; Surf, Psychic, Flamethrower, Slack Off), METAGROSS (Clear Body; Meteor Mash, Zen Headbutt, Bullet Punch, Earthquake), ALAKAZAM (Magic Guard; Psychic, Shadow Ball, Focus Blast, Dazzling Gleam)
+			meet "The CHAMPION, in our little trailer! Would you do me a favour? I have been counting footprints for months. I would so much like to WIN at something again."
+			beaten "Or not. Not is also a result."
+			won: give Weakness Policy "PROFESSOR SYCAMORE gave me this. He said: DEXIO, you will need it. I wonder how he meant that."
+			talk "If you ever see something green that watches over everything, greet it from us. It knows us. It has been ignoring us for years."
+		person DEXIO dexio#counting @7,5, faces right, until alola champion
+			"Four thousand and eleven. Footprints. Not one of them the right one." "SINA says I should count something else for a change. I have begun on her sighs."
+		read @4,2 "A cage with glass walls. The door is open. Somebody has laid a cushion inside, and a berry."

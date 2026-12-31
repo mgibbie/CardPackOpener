@@ -1,8 +1,91 @@
+# There were white villas here once, with hedges and a pool. Now there is rain, paint, and a hundred and eleven people who did not want to go home.
 place Po Town   kind town, ground LAYOUT_ALOLA_PO_TOWN
 	south -> Route 17, offset 0
 	door @pokemon-center-door -> room Pokémon Center
 	door @wrecked-house-door -> room Wrecked House
 	door @shady-house-door -> Shady House@mat
 
+	weather rain
+	fly @fly-landing
+	sign @town-sign "PO TOWN." "A DISTINGUISHED PLACE TO LIVE. (Underneath in spray paint: YO.)"
+	read @behind-barricade-1 "Sofas, tyres, a street sign, half a piano. Whoever built this had TIME."
+	use grunt(town-one, @12,39, up, 3, "TRUBBISH", "Yo! Visitors! We never get VISITORS! Wait, I'll just... FIGHT you!", "That was nice. Come again.", "I'd have offered you something. We've only got rain.")
+	trainer SKULL SISTER skull-f#garden @34,26, faces right, sees 4
+		EKANS, SALANDIT
+		meet "This was my gran's garden. I know every hole in every hedge. And you're standing in ALL of them."
+		beaten "Gran would have thrown you out quicker."
+		talk "She planted roses. They still come up, between the tyres. I don't tell anyone. YOU'RE not telling anyone either."
+	use grunt(town-three, @33,19, left, 4, "DROWZEE, RATICATE_ALOLA", "The boss is UPSTAIRS! He threw a CHAIR! I'm supposed to say he's in a good mood!", "He'll throw the second one now.", "He goes and gets them back himself, afterwards. The chairs. He thinks nobody sees it.")
+	person SKULL GRUNT skull-m#barricade-two @behind-barricade-2, faces down
+		before yungoos back: "No way through! You'll have to go round! Through the hedge, through the garden, through the house with the hole, up the... no, WAIT, I wasn't supposed to say that."
+		then: "We're leaving the barricade up. It's come out so well."
+	person SKULL SISTER skull-f#barricade-three @behind-barricade-3, faces down
+		before yungoos back: "You got through THREE barricades? In this RAIN? For a YUNGOOS? ...Nobody ever came for me."
+		then: "ACEROLA was here. She came for the YUNGOOS's blanket. And then she asked if I'd eaten. ...I'm going there on Sunday."
+	# ---- the one who cannot make up his mind
+	person WAVERING GRUNT skull-m#wavering @wavering-grunt, faces up
+		before grunt advised:
+			"I failed on AKALA. At the second trial. Then I came here. My mother rang yesterday. She said there's soup."
+			ask "I don't know what to do. If I go, the boys are one fewer. Should I stay with them?"
+				yes: "Right! You're RIGHT! You don't leave people alone in the rain! I'll ring her and say she's to make MORE soup!" ; give Full Restore "She sent that along as well. Mothers always think you're hurt." ; set grunt advised
+				no: "You think? ...Maybe tomorrow. It's raining so much today."
+		then: "She did come. With a POT. That big. GUZMA carried it up the stairs himself. Nobody's allowed to mention it."
+	person SKULL SISTER skull-f#hedge @12,13, faces up
+		"This was the swimming pool. I learnt to swim in it. I was six. Now I'm sitting on the edge and I'm waiting for it to rain ENOUGH."
+	person SKULL GRUNT skull-m#watch @10,20, faces down
+		"The boy behind me has been thinking since this morning. I've never seen anybody think for so long. It must hurt."
+	person SKULL GRUNT skull-m#dance @15,29, faces down
+		"One, two, elbow, three, hand! We practise it every day! If we're in step for once, we're going to be FAMOUS!"
+	person SKULL SISTER skull-f#dance-two @17,29, faces left
+		"He's always an elbow ahead."
+	person SKULL GRUNT skull-m#truck @36,30, faces up
+		"The yellow truck? It was here before us. It doesn't start. We sit inside and play GOING TO THE SEASIDE."
+	person SKULL GRUNT skull-m#door @24,15, faces down
+		before yungoos back: "This is the SHADY HOUSE. It's called that because of the trees. There aren't any trees. Upstairs you need a PASSWORD. I'm not saying it. It's THREE. I'm not saying anything more."
+		then: "He's not coming down. He's sitting in his chair. PLUMERIA's taken him a cocoa. He's let it get cold."
+	person SKULL SISTER skull-f#mail @37,14, faces down
+		"There's still a letter-box here. Yesterday there was a letter in it! TO THE OCCUPANT! That's ME!"
+	person SKULL GRUNT skull-m#paint @6,22, faces up
+		"I'm writing something on the wall. I've got the P and the O. I'm wondering whether TOWN has got one W or two."
+	person SKULL GRUNT skull-m#way @30,39, faces left
+		"The CENTER's open! We've got a MACHINE! It goes PING! Nobody knows how to turn it off, that's all!"
+	person SKULL SISTER skull-f#lane @6,38, faces right
+		"At night we all sing. It sounds awful. The old man at the police box has been known to hum along."
+	trainer ROYCE office-m#nugget @royce, faces down, class Office Worker, from alola champion
+		ELGYEM, METANG
+		meet "Real estate! My firm wants to BUY all of this! The villas, the pool, the piano! I only have to get past the residents. And past YOU, apparently!"
+		beaten "Unsaleable."
+		won: give Nugget "Take this as a deposit. I'm not telling the firm. I'm starting to LIKE it here."
+		talk "I've rented the third villa on the left. It has a hole. They call it a SEA VIEW."
+		rematch daily, team ELGYEM, METANG
+			ask "Shall we negotiate once more?"
+			beaten "The price goes up every day. YOURS, I mean."
+	item Max Repel @43,42
+	item Rare Candy @42,25
+	item Full Restore @39,30
+	item Smoke Ball @35,9
+	item Ice Stone @4,12
+	rock @42,40
+	rock @3,22
+
 	room Pokémon Center   ground LAYOUT_ALOLA_PO_TOWN_POKEMON_CENTER
+		read @6,7
+			ask "Where the nurse ought to be there are two black caps. A sign: HEALING. 10 COINS. NO GUARANTEE. Put ten down?"
+				yes:
+					if money 10: take money 10 ; heal "PING! goes the machine. PING! PING! They look at one another proudly."
+					if not money 10: "Not even TEN? One of them pushes a coin over to you. That is meant kindly, but it does not help."
+				no: "All right. It would have gone PING."
+		person SKULL GRUNT skull-m#nurse @5,4, faces down
+			before alola champion: "I'm the DOCTOR. She's the NURSE. We take turns. The cap stays on."
+			then:
+				"You're the CHAMPION! We've got a SHOP now! It's all legal! There's a RECEIPT! It's got a skull on it!"
+				sells Black Glasses 1000, Silk Scarf 1000, Smoke Ball 2000, Poison Barb 1000
+		person SKULL SISTER skull-f#nurse @8,4, faces down
+			"A real nurse was here before, they say. She left a book. I've read it. TWICE. I can do bandages now. Do you need a bandage? Really not?"
+		person SKULL GRUNT skull-m#sofa @11,7, faces left
+			"I'm ill. It's nothing. I only like it when somebody asks."
+
 	room Wrecked House   ground LAYOUT_ALOLA_PO_TOWN_WRECKED_HOUSE
+		person SKULL SISTER skull-f#hole @6,6, faces up
+			"The front door is there, and the hole is there. Everybody uses the hole. The door SQUEAKS."
+		read @4,3 "A hole in the wall as big as a TAUROS. It was a TAUROS. Somebody has written the date next to it, like for a birthday."

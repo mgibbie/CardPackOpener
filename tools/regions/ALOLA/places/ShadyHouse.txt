@@ -1,3 +1,4 @@
+# The chandelier lies where it fell. It smells of wet dog and cocoa, and somewhere up above somebody is walking to and fro.
 place Shady House   kind building, ground LAYOUT_ALOLA_SHADY_HOUSE, music sinnoh_MUS_DPP_OLD_CHATEAU
 	door @mat -> Po Town@shady-house-door
 	door @north-west-room-door -> room North West Room
@@ -5,17 +6,129 @@ place Shady House   kind building, ground LAYOUT_ALOLA_SHADY_HOUSE, music sinnoh
 	door @bedroom-door -> room Bedroom
 	door @stairs -> room 2F@stairs
 
+	read @13,7 "The grand staircase. In the middle eleven steps are missing. Somebody has written on the wall: USE THE BACK STAIRS. (EAST.)"
+	read @6,12 "Nailed shut, with forty nails. On the door it says: NOT A SECRET."
+	use grunt(hall-one, @7,15, right, 3, "DROWZEE", "Hey! Wipe your FEET! ...No, don't. It's all the same now.", "Now there's a stain. Next to all the other ones.", "I sweep here on Mondays. You can't tell. Nobody says anything. That's the worst thing.")
+	trainer SKULL SISTER skull-f#hall @24,14, faces left, sees 4
+		SALANDIT, FOMANTIS
+		meet "The way up's behind ME! And in front of me's ME, TOO!"
+		beaten "Then go round me. On the left."
+		talk "FOMANTIS stands at the window all day and waits for sun. I've drawn him one. On the pane. It ran."
+	use grunt(hall-three, @8,4, down, 3, "RATICATE_ALOLA", "In here there's a note that nobody's allowed to read! So I'm standing in front of it! So that nobody reads it! It's in the NEXT room!", "Oh. I've said it.", "It's only his favourite move. He's proud of it. It STINGS.")
+	person SKULL SISTER skull-f#landing @25,9, faces left
+		before yungoos back: "He asks for the password at the top, on the balcony. DRINK, MOVE, POKéMON. I've forgotten it three times. I've lived on the ground floor since then."
+		then: "The boy at the top has changed the password. Now it's PLEASE."
+	person SKULL GRUNT skull-m#chandelier @18,9, faces down
+		"The chandelier fell in the first week. GUZMA was standing underneath. It missed him by THAT much. He laughed. He was the only one."
+
 	room North West Room   ground LAYOUT_ALOLA_SHADY_HOUSE_NORTH_WEST_ROOM, music sinnoh_MUS_DPP_OLD_CHATEAU
+		use grunt(dart, @6,5, left, 1, "TRUBBISH, HOUNDOUR", "I'm playing DARTS! And you're standing where I'm THROWING!", "Not even the board.", "Read it, then. Everybody reads it. He only wrote it so that somebody would.")
+		read @5,3 "A note is hanging on the dart board: THE BOSS'S FAVOURITE MOVE. POISON JAB! IT WORKS EVERY TIME! (EXCEPT ON STEEL.) (AND ON PLUMERIA.)"
+
 	room Kitchen   ground LAYOUT_ALOLA_SHADY_HOUSE_KITCHEN, music sinnoh_MUS_DPP_OLD_CHATEAU
+		person SKULL GRUNT skull-m#cook @5,6, faces left
+			"I'm making the cocoa. Two spoons, he says. I put in FOUR. He's never said anything. But he always finishes the cup."
+		read @3,4 "Forty cans, and a note: FOR THE BOSS ONLY!! TAPU COCOA!! WHOEVER DRINKS IT WASHES UP!! Nobody has washed up."
+		item Heal Powder @9,4
+
 	room Bedroom   ground LAYOUT_ALOLA_SHADY_HOUSE_BEDROOM, music sinnoh_MUS_DPP_OLD_CHATEAU
+		person SKULL GRUNT skull-m#pillow @7,5, faces down
+			"Three beds and one pillow. We take turns. On Thursday it's MINE. I look forward to it from Friday on."
+		item Max Revive @3,4
+
 	room 2F   ground LAYOUT_ALOLA_SHADY_HOUSE_2F, music sinnoh_MUS_DPP_OLD_CHATEAU
 		door @south-west-room-door -> room 2F South West Room
 		door @bedroom-door -> room 2F Bedroom
 		door @monitor-room-door -> room 2F Monitor Room
 		door @balcony-door -> room 2F Balcony
+		use grunt(corridor, @10,6, right, 5, "SCRAGGY", "Up here only people who BELONG here are allowed! I've been allowed since TUESDAY!", "And from tomorrow I'll be downstairs again.", "The balcony's at the other end. There's a grunt with a question standing on it. With THREE. He wrote them out himself.")
+		person PLUMERIA plumeria#corridor @24,5, faces down, here if not yungoos back
+			"There you are. Good. I'm not fighting. I've had enough of it." "He's at the end of the balcony. He hasn't eaten since MALIE. The YUNGOOS has, he has given him his own dinner. Don't tell him that I told you." "Beat him. Properly. Maybe then he'll SLEEP."
+		read @5,8 "Through the pane in the door one can see the balcony, and the rain."
+
 	room 2F South West Room   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_SOUTH_WEST_ROOM, music sinnoh_MUS_DPP_OLD_CHATEAU
+		trainer SKULL SISTER skull-f#poster @6,5, faces left, sees 1
+			RATTATA_ALOLA, RATICATE_ALOLA
+			meet "You saw NOTHING! I was NOT kissing the poster! There was a STAIN on it!"
+			beaten "All right. It's a very sweet nose."
+			talk "He only hung it up himself because he thinks nobody comes in here. He says GOOD NIGHT to it."
+		read @5,3 "A poster of a BOUNSWEET, kissed on the nose until the colour came off. Across it in pen: THE BOSS'S FAVOURITE!! IF ANYBODY LAUGHS HE FLIES OUT!!"
+
 	room 2F Bedroom   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_BEDROOM, music sinnoh_MUS_DPP_OLD_CHATEAU
+		read @4,5 "A chest full of black shirts, all in one size. At the bottom lies a white one. MELEMELE JUNIOR CUP is on it, and a name that has been cut out."
+		item TM Sludge Bomb @3,4
+
 	room 2F Monitor Room   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_MONITOR_ROOM, music sinnoh_MUS_DPP_OLD_CHATEAU
+		use grunt(monitors, @7,5, left, 1, "HAUNTER, GRIMER_ALOLA", "I'm watching EVERYTHING! On nine screens! It's raining on ALL of them!", "I didn't see that coming.", "Number four shows the police box. The old man waves at the camera every evening. I wave back. He can't see it.")
+		item Iron @9,4
+
 	room 2F Balcony   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_BALCONY, music sinnoh_MUS_DPP_OLD_CHATEAU
 		door @guzmas-room-door -> room 2F Balcony Guzma's Room
+		weather rain
+		person PASSWORD GRUNT skull-m#password @password-grunt, faces left, until password told
+			"Nobody gets past ME without the password!"
+		scene Three questions   once, talk to PASSWORD GRUNT, until password told
+			PASSWORD GRUNT "STOP! I am the DOOR! And the door has got three QUESTIONS!"
+			choose "What does the BOSS drink?" Lemonade, Tapu Cocoa, Soda Pop, Rainwater
+				Lemonade: PASSWORD GRUNT "WRONG! The door's shut!" ; end for now
+				Tapu Cocoa: PASSWORD GRUNT "...Right. That was the easy one."
+				Soda Pop: PASSWORD GRUNT "WRONG! That gives him hiccups! The door's shut!" ; end for now
+				Rainwater: PASSWORD GRUNT "Only on Sundays! WRONG!" ; end for now
+				leave: PASSWORD GRUNT "The door's staying here. The door's got time." ; end for now
+			choose "And what's his favourite move?" Beat Up, Poison Jab, First Impression, Splash
+				Beat Up: PASSWORD GRUNT "That was LAST year! WRONG!" ; end for now
+				Poison Jab: PASSWORD GRUNT "...RIGHT! Who told you that?"
+				First Impression: PASSWORD GRUNT "He never makes a good one! WRONG!" ; end for now
+				Splash: PASSWORD GRUNT "Are you laughing at us? WRONG!" ; end for now
+				leave: PASSWORD GRUNT "The door's staying here. The door's got time." ; end for now
+			choose "And which POKéMON does he like best?" GOLISOPOD, BOUNSWEET, MASQUERAIN, SPINARAK
+				GOLISOPOD: PASSWORD GRUNT "Everybody says that! That's just what he WANTS you to say! WRONG!" ; end for now
+				BOUNSWEET: PASSWORD GRUNT "Ssssh! Not so LOUD! ...Right."
+				MASQUERAIN: PASSWORD GRUNT "WRONG! But I'll tell her you said that!" ; end for now
+				SPINARAK: PASSWORD GRUNT "WRONG! He's got one in his shoe, that's something else!" ; end for now
+				leave: PASSWORD GRUNT "The door's staying here. The door's got time." ; end for now
+			PASSWORD GRUNT "All three! So you're in on it! One last thing, just for form's sake."
+			ask "You're one of US now. You're ready for ANYTHING, then?"
+				yes:
+					PASSWORD GRUNT "HA! WRONG! Nobody who belongs to US is ready for anything! We're never ready! That's how I spot them! From the beginning!"
+					end for now
+				no: PASSWORD GRUNT "...EXACTLY! We're never ready! You ARE one of us! Come here, elbow, three, hand!"
+			PASSWORD GRUNT "He's behind the big door. Knock. No, don't knock. He doesn't like that. He doesn't like it if you DON'T knock, either."
+			set password told
+			black
+			PASSWORD GRUNT vanishes
+			light
+		item Escape Rope @1,5
+
 	room 2F Balcony Guzma's Room   ground LAYOUT_ALOLA_SHADY_HOUSE_2F_BALCONY_GUZMAS_ROOM, music sinnoh_MUS_DPP_OLD_CHATEAU
+		person GUZMA guzma#throne @guzma, faces down, here if not brother told
+			before yungoos back: "..."
+			then: "What are you still doing here? Take him home. He bites. ...He only bit me ONCE. After that he fell asleep. On my arm. I didn't move for four hours."
+		person YUNGOOS YUNGOOS#caged @yungoos, faces down, until yungoos back
+			cry YUNGOOS ; "There is no cage. It is sitting on the best cushion in the house, next to an empty plate."
+		scene The boss in his chair   once, step on @10,10..@11,10, until yungoos back
+			GUZMA "So you did come."
+			GUZMA "Do you know who that is, on the chair here? That's the one who was ALWAYS second. In the JUNIOR CUP. Second. In the island challenge. Second. The old man with the stone looked at me and said: NOT THIS YEAR."
+			GUZMA "My father had a golf club for that. For each second place."
+			GUZMA "And then I found out: if you SMASH everything there is no first any more, and no second either. There's only big, bad GUZMA. And all of them downstairs. Nobody wanted them. I took them ALL."
+			GUZMA "And then YOU come along with your little cap. In front of my people. Among the FLOWERS."
+			GUZMA "GUZMA doesn't lose twice. Come HERE!"
+			battle GUZMA#throne (MASQUERAIN (Intimidate; Air Slash, Bug Buzz, Icy Wind, Quiver Dance), PINSIR (Mold Breaker; Throat Chop, Storm Throw, X-Scissor, Stone Edge), GOLISOPOD (Emergency Exit; Sucker Punch, Razor Shell, First Impression, Swords Dance))
+				beaten "GUZMA! What is WRONG with you!"
+			heal
+			GUZMA ...
+			GUZMA "He's over there. On the cushion. Take him. I never wanted the YUNGOOS. I only wanted somebody to COME."
+			cry YUNGOOS
+			black
+			YUNGOOS vanishes
+			wait 1
+			light
+			"You lift him up. He bites your sleeve, for a long time and without anger. Then he goes to sleep on your arm."
+			GUZMA "There was a phone call. From the PARADISE. She's got WORK for me. She says I'm the only one who understands her. Do you know how long it is since anybody NEEDED me?"
+			GUZMA "Go. Go before I say something nice."
+			set yungoos back
+		read @chest+0,-1
+			before yungoos back: "GUZMA is watching you. You leave the lid alone."
+			before throne chest open: "A chest under black shirts. Right at the bottom, in a sock: something that glitters like the wing of an insect." ; give Silver Powder ; set throne chest open
+			then: "Black shirts, all of one size. GUZMA's size. Nobody but him has shoulders like that."
+		read @10,7 "A throne made of junk and old television sets. On the back rest there is a cushion, and on the cushion a sewn-on heart. Somebody has tried to cut it off, and then sewn it on again."
