@@ -1,13 +1,138 @@
+# The lift stops with a jerk. It is colder here. The snow begins at a line that somebody seems to have drawn with a ruler.
 place Mount Lanakila   kind route, ground LAYOUT_ALOLA_MOUNT_LANAKILA
 	north -> Mount Lanakila Mountainside, offset -10
 	door @lift -> Tapu Village@lanakila-lift
+
+	fly @18,16
+	use photo-spot(@photo-spot, ALL OF ULA'ULA AND ONE CLOUD.)
+	sign @lift-sign "THE LIFT. DOWN: TAPU VILLAGE." "PLEASE RING. PLEASE DO NOT LICK."
+	sign @snow-sign "THE SNOW LINE." "FROM HERE ON SOCKS ARE A GOOD IDEA."
+	person hiker#lift @14,13, faces right
+		before crater free: "I came up here with FOUR stamps, thirty years ago. There was no LEAGUE then. There was only the view. I sat down, ate a sandwich, and went home a CHAMPION."
+		then: "The mountain was dark up there, for a while. Not dark like at night. Dark as if somebody had forgotten it. Now it's gone. I had a second sandwich."
+	# ---- step 40
+	scene The boy at the lift   once, step on @17,16, until gladion waved
+		GLADION appears at @14,16
+		GLADION walks to @15,16
+		GLADION "Four stamps. I heard the lift creak and thought: nobody else would let it creak like that."
+		GLADION "LILLIE is well. She talks, all day long. She has made up for eleven years in a week. MOTHER is learning to listen. It is hard for her. She is doing it."
+		GLADION "I never said thank you to you. I am not saying it now, either. I am showing it to you. This here was called TYPE: NULL. It wore a mask, so that nobody was hurt."
+		GLADION "Then it trusted somebody, and the mask broke. It is called SILVALLY now. I should like it to meet you PROPERLY."
+		battle GLADION#lift (CROBAT (Infiltrator; Acrobatics, Cross Poison, U-turn, Roost), ZOROARK (Illusion; Night Daze, Hyper Voice, Grass Knot, Flamethrower), LUCARIO (Inner Focus; Aura Sphere, Metal Claw, Quick Attack, Dragon Pulse), SILVALLY (RKS System; Crunch, Crush Claw, X-Scissor, Multi-Attack))
+			beaten "Yes. Exactly like that."
+		heal
+		GLADION "It is wagging its tail. It does that only for LILLIE otherwise. Don't tell anybody."
+		GLADION "Further up something lies in the crater. It fell out of the sky when you came back. It is hurt and it is dark. I have not got past it. I think that it is waiting for YOU."
+		GLADION "I shall go round by the ledge and stand at the top, when you arrive. ...I would WAVE. Now go, before I really do it."
+		set gladion waved
+		black
+		GLADION vanishes
+		light
+	item Max Elixer @22,5
+	wild grass: VULPIX_ALOLA 20, ABSOL 20, GLALIE 20, SNEASEL 13, SNORUNT 10, GOLBAT 10, SNOPACH 6, PUFLUFF 6, FAFURR 6, SANDSHREW_ALOLA 5, GUMSHOOS 3, RATICATE_ALOLA 3, DRAMPA 1
 
 	room Cave   ground LAYOUT_ALOLA_MOUNT_LANAKILA_CAVE
 		door @lower-mouth -> Mount Lanakila Mountainside@cave-mouth
 		door @west-hole -> room West Cave@east-hole
 		door @upper-mouth -> room Mid Point@cave-mouth
+		read @39,22
+			if EEVEE in the party and not ice stone found: "The rock is so cold that it smokes. EEVEE sneezes. The sneeze stays in the air, falls down, and lies there. It is a STONE." ; give Ice Stone ; set ice stone found
+			then: "A rock that is so cold that it smokes. EEVEE changes here, they say, and grows an icicle on each side."
+		read @38,14 "Something stood on this pedestal and shone blue. The people who set it up here must have been very cold and very sure."
+		trainer MINTY collector#cave @41,33, faces left, sees 4
+			FLORGES
+			meet "I collect COLD places! This is number seven! In number six I lost my hat!"
+			beaten "And here my scarf, I suppose."
+			talk "FLORGES holds a flower that does not freeze. I hold FLORGES's hand. That is my whole trick."
+		trainer ELLA veteran-f#cave @31,23, faces right, sees 3
+			PYROAR, CLAYDOL, MILOTIC
+			meet "One warms, one watches, one is beautiful. That's how one gets through a winter, child."
+			beaten "And one gets through a defeat in the same way."
+			talk "My husband is standing further back, by the way out. We have quarrelled. I am winning."
+		trainer PEREN backpacker#cave @16,26, faces down, sees 3
+			EMOLGA
+			meet "I've got four jumpers on and EMOLGA is sitting under the third one! If I scratch myself there's a SPARK!"
+			beaten "Zzzt! Ow!"
+			talk "The dark hole on the left? There's a frozen WATERFALL in it. It stopped in the middle of falling. I know how it feels."
+		trainer JADA ace-f#cave @48,16, faces left, sees 1
+			VANILLUXE, MISMAGIUS
+			meet "Two scoops, and a ghost on top! NOBODY orders that twice!"
+			beaten "It's melting! HERE! How does that even work?"
+			talk "It has got two heads, and they cannot agree. One wanted to give up. It was the LEFT one."
+		trainer KAIMANA ace-m#cave @33,13, faces up, sees 2
+			VIKAVOLT, FORRETRESS
+			meet "The crystal is up here! I saw it FIRST! No? You saw it first? Then we shall have to settle that."
+			beaten "All right. You saw it first."
+			talk "It never was about the crystal. It is only so quiet up here. One is glad when somebody comes."
+		trainer BREON veteran-m#cave @64,8, faces down, sees 4
+			GLALIE, BISHARP, TYRANITAR
+			meet "Forty years married, and today she says I'm STUBBORN! I've been standing here for six hours, to show her that I'm NOT!"
+			beaten "...Perhaps a little."
+			talk "Did you meet her? Is she still angry? Is she warm enough? ...Don't tell her I asked."
+		person lab-f#pillars @52,12, faces up
+			"The pillars grow by the thickness of a hair a year. This one is older than the islands' oldest song. I tapped on it. It HUMS the song."
+		item Never Melt Ice @39,12
+		item Full Restore @51,7
+		item TM Ice Beam @73,25
+		use rubble(rubble-20-21, @20,21)
+		use rubble(rubble-21-21, @21,21)
+		rock @24,11
+		rock @24,12
+		boulder @50,11
+		wild floor: GLALIE 25, GOLBAT 20, SNEASEL 18, ABSOL 12, SNORUNT 12, FAFURR 8, DRAMPA 5
+
 	room West Cave   ground LAYOUT_ALOLA_MOUNT_LANAKILA_WEST_CAVE
+		trainer SETH ace-m#west @18,7, faces left, sees 3
+			SCYTHER, MALAMAR
+			meet "A dead end! Everybody who walks into it is annoyed! I like fighting annoyed people, they don't THINK!"
+			beaten "You weren't annoyed."
+			talk "MALAMAR stands on its head and thinks that WE are the wrong way up."
+		trainer KAILEE ace-f#west @14,10, faces left, sees 1
+			SHIINOTIC, CLEFABLE
+			meet "Shh. They are dancing. When the ice glows, they dance. You are just in time to disturb."
+			beaten "They have stopped. Now they are looking at YOU."
+			talk "Come back when there's a moon. Bring a cushion, and don't clap."
+		trainer ALONSA veteran-f#west @5,8, faces right, sees 3
+			LICKITUNG, GOODRA
+			meet "Do not let either of them lick you in this cold, dear. You would STICK."
+			beaten "Now I'm stuck."
+			talk "It comes off again with warm water. Or with patience. Mostly with GOODRA, that one is always sorry."
+		trainer OVID worker-m#west @4,5, faces down, sees 2
+			RELICANTH
+			meet "I hacked him OUT of here! Frozen, for a hundred million years! He opened one eye and was in a BAD mood!"
+			beaten "He wants to go back in."
+			talk "The boss asked what I'd found up here. I said: a COLLEAGUE."
+		item Max Elixer#at-18-5 @18,5
+		item Max Revive @3,6
+		item Rare Candy @5,11
+		hidden PP Max @8,7
+		wild floor: GLALIE 25, GOLBAT 25, SNEASEL 20, ABSOL 12, DRAMPA 8, FAFURR 8
+
 	room Mid Point   ground LAYOUT_ALOLA_MOUNT_LANAKILA_MID_POINT
+		use photo-spot(@photo-spot, FOUR ISLANDS AND YOU.)
+		sign @view-sign "THE HALF-WAY SHELF." "THE WHITE THING OUT AT SEA IS NOT A CLOUD. IT IS THE PARADISE."
+		person ACE ace-f#shelf @12,6, faces down
+			before crater free: "Behind there is the crater. I went in, and came straight out again. My lamp is good. It shines eleven metres. In there it shone NOT AT ALL."
+			then: "It's bright again in there. Warm, even. Somebody has left my lamp on the edge. With NEW batteries."
+		person old_man_2#shelf @7,8, faces down
+			"From here I can see my house. My wife is standing in the garden. She is waving. No. She is hanging up the washing. I am waving, all the same."
+		item Max Revive#at-27-4 @27,4
+
 	room Crater   ground LAYOUT_ALOLA_MOUNT_LANAKILA_CRATER
 		door @summit-path -> Mount Lanakila Outer Ledge@crater-path
+		person COLRESS colress#crater @colress, faces right
+			before crater free: "Please do walk quietly. There it lies. The needle points at it, whichever way I turn the instrument. It is EMPTY, do you understand? It has given everything back." "Machines are of no use here. I have tried eleven. I believe it needs what you have on your wrist. A little LIGHT, freely given. I cannot put that in a formula. I am very happy about that."
+			before colress gift given: "You gave it light. Out of your own ring. And it did not TAKE any more than you gave. I have written that down three times." "I have built two instruments which were supposed to bind it to the sun and to the moon. I am going to take them apart again. Some things should not be fastened together." ; give Shiny Stone "The lens out of the first one. It has nothing left to do but shine." ; set colress gift given
+			then: "The ash is still warm where it lay. Around it something has begun to GROW. I shall stay until I know what."
+		standing NECROZMA @necrozma, here if gladion waved and not crater free
+			"There is something in the cleft that is darker than the dark. It is black and broken, like glass that somebody has put together again in a hurry."
+			"It once ate the light of a whole world. It does not even lift its head."
+			"Your Z-RING begins to glow, all by itself. You hold it out. A little light runs over. The black thing LOOKS at you."
+			cry NECROZMA
+			fight, boss
+				gone: set crater free ; "It stands up. For a moment every colour runs through it that there is. Then it rises, straight up, very quietly, and leaves the light where it is."
+				caught: set crater free ; "The ball closes, and grows warm. Something in it has stopped being cold, for the first time in a very long while."
+				ran: "It has lain down again. It is still looking at you. It is waiting for you to come back. It is good at waiting."
+		shut @choke-crater, back down, until crater free "It lies right across the cleft. There is no way past, only a way to it."
+		item X SpDef @4,13
 	stairs Mid Point@crater-path <-> Crater@way-in

@@ -148,11 +148,9 @@ place Aether House   kind town, ground LAYOUT_ALOLA_AETHER_HOUSE
 		scene Bringing him home   once, step on @2,6, if yungoos back and not brother told
 			you walk to @4,5
 			you face left
-			YUNGOOS appears at @3,5
 			cry YUNGOOS
 			"You set the YUNGOOS down. He runs round in a circle, skids, and bites both children in the sleeve."
 			"Nobody says anything. That is what it sounds like when somebody has got everything back."
-			YUNGOOS goes home
 			ACEROLA appears at @2,4
 			ACEROLA faces you
 			ACEROLA "He is back. Oh, {player}. He is back. And I... I have to tell you something, and I do not know how."
