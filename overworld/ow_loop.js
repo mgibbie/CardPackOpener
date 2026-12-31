@@ -346,8 +346,9 @@ export function tick(now) {
 	else if (!overlayOwnsFrame) {
 		const [camX, camY] = cameraPos();
 		ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+		world.moveTiles(camX, camY, editView.on); // water, flowers, torches (the editor stays exact)
 		world.drawLayer(ctx, 'bottom', camX, camY);
-		if (!editView.on) drawWaterAnim(ctx, camX, camY); // the sea moves (editor stays exact)
+		if (!editView.on) drawWaterAnim(ctx, camX, camY); // ...and the water of a tileset with nothing that moves
 		if (!editView.on) drawStepFx(ctx, camX, camY, 'print'); // footprints lie on the ground
 		services.draw(ctx, camX, camY);
 		arcade.draw(ctx, camX, camY);
