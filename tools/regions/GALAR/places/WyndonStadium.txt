@@ -41,7 +41,7 @@ place Wyndon Stadium   kind building, ground LAYOUT_GALAR_WYNDON_STADIUM, sectio
 		light
 
 	room Changing Room   ground LAYOUT_GALAR_ROOM_CHANGING_ROOM_GALAR_STADIUM_WYNDON, music emerald_MUS_B_DOME_LOBBY
-		door @field-door -> room Pitch@tunnel   closed until not (semis won and not finals called) and not (sky red and not sky clear) "The gate to the pitch is shut. Nobody plays today."
+		door @field-door -> room Pitch@tunnel   closed until not (semis won and not oleana lost) and not (sky red and not sky clear) "The gate to the pitch is shut. Nobody plays today."
 		person boy#locker @10,6, faces left
 			"I was in the last sixteen! I have kept the towel! I shall never WASH it!"
 		person lass#locker @2,7, faces down

@@ -25,5 +25,5 @@ place Motostoke Canal   kind city, ground LAYOUT_GALAR_MOTOSTOKE_CANAL, section 
 	item Black Glasses @2,27
 	hidden X Accuracy @4,14
 	hidden Poke Doll @25,18
-	wild grass: VULPIX 1, LITWICK 1, SIZZLIPEDE 1
-	wild rods: MAGIKARP 50, CHEWTLE 40, BARBOACH 10
+	wild water: PRIVATYKE 8
+	wild rods: MAGIKARP 50, CHEWTLE 40, BARBOACH 10, FLAGER 8

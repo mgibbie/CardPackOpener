@@ -26,6 +26,6 @@ place Courageous Cavern Pillar Hall   kind cave, ground LAYOUT_GALAR_COURAGEOUS_
 	use den(@den-3, courageouscavernpillarhall-3, GOLURK, GOLURK)
 	use den(@den-4, courageouscavernpillarhall-4, KANGASKHAN, KANGASKHAN)
 	item Great Ball @41,26
-	wild floor: CHEWTLE 69, WOOBAT 11, WIMPOD 11, PINCURCHIN 5, DWEBBLE 5, CHANSEY 1
-	wild water: TENTACOOL 60, CLOBBOPUS 40, TENTACRUEL 5, WHISCASH 5
+	wild floor: CHEWTLE 69, WOOBAT 11, WIMPOD 11, SLOTHOHM 8, PINCURCHIN 5, DWEBBLE 5, CHANSEY 1
+	wild water: TENTACOOL 60, CLOBBOPUS 40, MOREEL 8, TENTACRUEL 5, WHISCASH 5
 	wild rods: MAGIKARP 50, SHELLDER 40, CLOYSTER 10

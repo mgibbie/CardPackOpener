@@ -30,4 +30,4 @@ place White Hill Station   kind town, ground LAYOUT_GALAR_WHITE_HILL_STATION, se
 		"At night the lights of WYNDON shine on the clouds. As if somebody up there had left the fridge open."
 	hidden X Attack @23,9
 	hidden X Attack#at-20-9 @20,9
-	wild grass: VANILLISH 16, MR_MIME_GALAR 15, CUBCHOO 15, KLANG 15, RHYDON 12, SNOVER 10, GLALIE 5, VANILLUXE 5, SNOM 5, MR_RIME 2, DARUMAKA_GALAR 1
+	wild grass: VANILLISH 16, MR_MIME_GALAR 15, CUBCHOO 15, KLANG 15, RHYDON 12, SNOVER 10, GLALIE 5, VANILLUXE 5, SNOM 5, TERUNDRA 5, RUFFSKI 5, MR_RIME 2, DARUMAKA_GALAR 1

@@ -102,7 +102,7 @@ place Turffield   kind town, ground LAYOUT_GALAR_TURFFIELD, section TURFFIELD
 	use center @pokemon-center-door
 		use counter()
 		use rotomi()
-		use second-counter("Miracle Seed, TM Absorb 10000, TM Grass Knot 10000")
+		use second-counter("Miracle Seed, TM Energy Ball 10000, TM Grass Knot 10000")
 		person woman_2#ctr @4,6, faces right
 			"The nurse gave my GOSSIFLEUR a pot. It ASKED for a pot."
 		person boy#ctr @10,7, faces left

@@ -3,7 +3,7 @@ place Warm-Up Tunnel   kind cave, ground LAYOUT_GALAR_WARM_UP_TUNNEL, section WA
 	door @south-mouth -> Training Lowlands@tunnel-mouth
 	door @north-mouth -> Potbottom Desert@tunnel-mouth
 
-	shut @choke-trial2-desert, back down, until mushrooms found "Fallen rock, right up to the roof. Something on the other side is singing: sand."
+	shut @choke-trial2-desert, back down, until soup cooked "Fallen rock, right up to the roof. Something on the other side is singing: sand."
 	opens @10,7..@11,7 when dojo uniform, shut like @9,7
 	read @25,12
 		before uniforms back: "Something on the wall glows red. It is still small. It is thinking about growing."

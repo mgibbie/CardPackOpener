@@ -70,7 +70,7 @@ place Crown Shrine   kind route, ground LAYOUT_GALAR_CROWN_SHRINE, section CROWN
 		scene The king asks   once, talk to CALYREX#king, if king rides and not king joined
 			"\'The horse wishes to run, and so it shall. It goes where its carrots grew. We too would like to see more than one mountain.\'"
 			battle wild CALYREX, boss
-				gone: "\'Enough. We are convinced. We were so BEFORE.\' He climbs into your open BALL, crown first." ; give pokemon CALYREX ; set king joined
+				gone: "\'Enough. We are convinced. We were so BEFORE.\' He climbs into your open BALL, crown first." ; set king joined ; give pokemon CALYREX
 				caught: "\'A small castle. But a dry one,\' says somebody out of the BALL." ; set king joined
 				ran: "\'We have waited three hundred years. We can manage until after supper.\'" ; end for now
 			black

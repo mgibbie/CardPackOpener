@@ -6,8 +6,8 @@ place Hulbury   kind town, ground LAYOUT_GALAR_HULBURY, section HULBURY
 	door @incense-shop-door -> room Incense Shop
 	door @herb-shop-door -> room Herb Shop
 	door @delivery-house-door -> room Delivery House
-	door @stadium-door -> Hulbury Stadium@mat   closed until GRASS BADGE by GRETA "Not yet, dear. MILO first."
-	door @mine-mouth -> Mine No. 2@north-mouth   closed until rose dinner by BAZ "OI! Nobody goes in! This is MARNIE's mine! She does not know it yet!"
+	door @stadium-door -> Hulbury Stadium@mat   closed at @choke-milo-stadium until GRASS BADGE by GRETA "Not yet, dear. MILO first."
+	door @mine-mouth -> Mine No. 2@north-mouth   closed at @choke-nessa-mine until rose dinner by BAZ "OI! Nobody goes in! This is MARNIE's mine! She does not know it yet!"
 
 	fly @fly-landing
 	sign @town-sign "HULBURY." "MIND YOUR HAT. MIND THE GULLS."

@@ -64,4 +64,4 @@ place Mine   kind cave, ground LAYOUT_GALAR_MINE, section GALAR MINE
 	hidden Ether @36,5
 	hidden Star Piece @27,38
 	hidden Stardust#at-11-13 @11,13
-	wild floor: ROLYCOLY 35, TIMBURR 15, WOOBAT 15, ROGGENROLA 15, DIGLETT 10, DRILBUR 10, CARKOL 1
+	wild floor: ROLYCOLY 35, TIMBURR 15, WOOBAT 15, ROGGENROLA 15, DIGLETT 10, DRILBUR 10, REBBLE 5, TACTITE 5, CARKOL 1
