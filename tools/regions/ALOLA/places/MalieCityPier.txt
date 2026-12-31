@@ -1,5 +1,62 @@
+# A long stone pier. Here everybody arrives, and somebody is always waiting. Often with crumbs on the collar.
 place Malie City Pier   kind city, ground LAYOUT_ALOLA_MALIE_CITY_PIER, section Malie City
 	west -> Malie City, offset -10
 	door @ferry-terminal-door -> room Ferry Terminal
 
+	sign @ferry-sign "MALIE FERRY." "HAU'OLI. HEAHEA. AETHER PARADISE. THE SMELL IS FREE."
+	mould malie-landing(HIS, EEVEES, YOURS)
+		scene HAU on the pier with HIS   once, step on @19,11..@19,12, @21,11..@21,12, @20,14, if YOURS chosen and paradise visited and not malie reached
+			HAU enters from west to @17,12
+			HAU "STOP! Nobody comes ashore! Except... no. NOBODY! I have thought about it the whole way over!"
+			HAU "I always run ahead. And then you come, and you have always done something BIG. I would like to do something big for once, too."
+			HAU "In the garden of that PARADISE I had only one thing in my head: run. And you stood there. So. Right here. As hard as we can!"
+			battle HAU#malie-YOURS (NOIBAT, TAUROS, EEVEES, RAICHU_ALOLA, HIS)
+				beaten "AAAH! Close! That was CLOSE! Wasn't it? Say that it was close!"
+			heal
+			HAU "I think I was afraid that you would get too good. Then who would eat with me?"
+			HAU "But you are standing here, and you have got seaweed on your shoe. So everything is all right."
+			give Hyper Potion 3
+			HAU "The professor is in the GARDEN, north of the city. He wants to tell us something, and he has got that LOOK. I'm going to the MALASADA shop first. To the third one on this island!"
+			set malie reached
+			HAU leaves west
+	use malie-landing(BRIONNE, FLAREON, rowlet)
+	use malie-landing(DARTRIX, VAPOREON, litten)
+	use malie-landing(TORRACAT, LEAFEON, popplio)
+	person fisher#pier @7,7, faces left
+		"MALIE was built by people who were homesick. The roofs are from JOHTO. The tea, too. The homesickness is from here by now."
+	person beauty#pier @17,13, faces right
+		"I am drawing the ship. It always leaves before I have got to the chimney."
+	person sailor#pier @22,15, faces down
+		before brother told: "The gentlemen in white used to come once a month with crates. Now they come every night. Crates don't cough, do they?"
+		then: "There is a dark boat at the end of the pier, without a name. I have not seen it. The boy gave me his sandwich so that I don't."
+	person gentleman#pier @28,9, faces left
+		"When the fog comes, one sees AETHER's island hanging in the air. My wife says: a UFO. I say: worse. A FOUNDATION."
+	# ---- step 25: GLADION's dark boat
+	person GLADION gladion#boat @31,11, faces left, here if brother told and not north door
+		before ULA'ULA STAMP: "Not without a third stamp. I do not take anybody along who can't hold his own against a kahuna. I have seen what is down there." "NANU is in the city. At night. He says he is just out for a walk. He never goes for a walk."
+		then: "The engine is running."
+	shut @choke-nanu, back left, until ULA'ULA STAMP by GLADION "First the stamp."
+	scene The dark boat   every time, talk to GLADION#boat, if ULA'ULA STAMP and not north door
+		ask "To the PARADISE, without lights? Once we are there I can bring you back whenever you say."
+			yes: "Then get in. Do not speak until I speak."
+			no:
+				"The later, the more guards."
+				end
+		black
+		wait 1
+		warp to Aether Paradise Works Quay@17,15
+
 	room Ferry Terminal   ground LAYOUT_ALOLA_ROOM_FERRY_HALL
+		use ferry-desk(HOKULEA, @6,3, down, Hau'oli City, Hau'oli Marina@ferry, Heahea City, Heahea City@ferry, Aether Paradise, Aether Paradise Front Dock@ferry)
+		person sailor#counter @10,3, faces down
+			before lusamine lost: "The boat to SEAFOLK? There is none. There was one. Nobody knows who called it off. The letter was very white."
+			then: "SEAFOLK is back on the board! I wrote the S again myself."
+		person old_man_1#hall @3,4, faces up
+			once: "I found this in the coat I bought second hand. It's not mine. It's not yours either. So it fits." ; give Nugget
+			then: "I also found a letter in it. It is a love letter. I have answered it."
+		read @12,3
+			ask "A drinks machine with a wooden roof, like a temple. SODA POP for 300?"
+				yes:
+					if money 300: take money 300 ; "Clonk. Somewhere a little bell rings." ; give Soda Pop
+					if not money 300: "It bows. Nothing comes."
+				no: "The little bell does not ring."

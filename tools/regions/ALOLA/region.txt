@@ -118,7 +118,7 @@ region ALOLA after SINNOH
 	event yungoos taken "21 DONE. Aether House: PLUMERIA lost, the grunts ran for Po Town with the YUNGOOS"
 	event po door open "22 DONE. Route 17: NANU unlocked the iron door"
 	event yungoos back "23 DONE. Shady House: GUZMA lost in his room; the YUNGOOS is on your arm"
-	event gladion told "24 DONE. Aether House: LILLIE is gone, GLADION is her brother; his boat lies at Malie"
+	event brother told "24 DONE. Aether House: LILLIE is gone, GLADION is her brother; his boat lies at Malie"
 	event goods lift "26 DONE. Aether Paradise, works quay: FABA's key"
 	event works log read "27 Aether Paradise, LAB A: the first file"
 	event beast file read "27 Aether Paradise, LAB B: the second file"

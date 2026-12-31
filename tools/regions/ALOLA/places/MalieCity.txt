@@ -1,10 +1,10 @@
+# Dark roofs with turned-up corners, paper lanterns, plum trees. The streets have marks instead of names.
 place Malie City   kind city, ground LAYOUT_ALOLA_MALIE_CITY
 	east -> Malie City Pier, offset 10
 	north -> Malie Garden, offset 22
 	north-2 -> Outer Cape, offset -10
 	west -> Route 10, offset 6
 	south -> Route 11, offset 0
-	door @pokemon-center-door -> room Pokémon Center
 	door @apparel-shop-door -> room Apparel Shop
 	door @salon-door -> room Salon
 	door @sushi-high-roller-door -> room Sushi High Roller
@@ -13,15 +13,312 @@ place Malie City   kind city, ground LAYOUT_ALOLA_MALIE_CITY
 	door @community-center-door -> room Community Center
 	door @kantonian-gym-door -> room Kantonian Gym
 
-	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	badge ULA'ULA STAMP
+	fly @fly-landing
+	sign @library-sign "MALIE LIBRARY." "QUIET. THE BOOKS ARE ASLEEP."
+	sign @gym-sign "KANTONIAN GYM." "AS GOOD AS THE REAL ONE. BETTER, SAYS THE OWNER."
+	sign @garden-sign "NORTH: MALIE GARDEN."
+	sign @harbour-sign "EAST: THE PIER."
+	sign @community-center-sign "COMMUNITY CENTER." "DRUMS ON TUESDAY. WEATHER ALWAYS."
+	sign @cape-sign "NORTHWEST: OUTER CAPE." "IT SMELLS. IT IS MEANT TO."
+	sign @route-11-sign "SOUTH: ROUTE 11."
+	trainer JANE beauty#jolteon @58,30, faces left, sees 1, from masters asked
+		JOLTEON (Volt Absorb; Thunderbolt, Shadow Ball, Double Kick, Agility; holding Magnet)
+		meet "KAGETORA! That old thunderstorm! He sent me home in the rain once, for training!" "Now I like the rain. Come on, before it stops!"
+		beaten "It struck. Right in the middle."
+		won: set jane found ; "I am coming. Tell him I am NOT bringing an umbrella."
+		talk "I am coming. Tell him I am NOT bringing an umbrella."
+	# ---- the bus in the west gate
+	person BUS DRIVER sinnoh_worker#gate @7,16, faces right, until garden talk
+		"This seat is paid for. And that one. By PROFESSOR KUKUI. He said: wait for me. So I wait." "I am standing in the middle of the gate, I know. That is where I was when he said it."
+	shut @4,16..@4,18, back right, until garden talk by BUS DRIVER "Nobody gets past the bus. It is wider than it looks."
+	person guide-m#south @gate-guide, faces down, until sophocles trial
+		"The road south opens after SOPHOCLES's trial. He is up on MOUNT HOKULANI. He was awake all night, so do not go before noon."
+	person PUA guide-f#south @32,38, faces down, until sophocles trial
+		"The barrier is new. It has got a light. SOPHOCLES built in the light. It blinks MORSE. It says: SNACK."
+	shut @choke-sophocles, back up, until sophocles trial by PUA "Not yet. First the observatory."
+	person guide-f#south-after @33,38, faces left, from sophocles trial
+		"Off you go! ROUTE 11 is all bamboo. Whoever gets lost should follow the PANCHAM. No, better not."
+	# ---- the street marks
+	person OLD MARK MAN old_man_1#marks @old-man-of-the-marks, faces left
+		before marks asked: "Do you see what is painted on the streets? Circles, triangles, squares, white and black. That is how we find our way here." "I once walked ten of them in a row. In the right order. It took me nine years. I'll give something to whoever does it in one." "WHITE SQUARE. WHITE TRIANGLE. BLACK TRIANGLE. BLACK CIRCLE. WHITE CIRCLE." "BLACK TRIANGLE. BLACK SQUARE. WHITE CIRCLE. WHITE TRIANGLE. WHITE SQUARE." ; set marks asked
+		before mark ten walked: "WHITE SQUARE. WHITE TRIANGLE. BLACK TRIANGLE. BLACK CIRCLE. WHITE CIRCLE." "BLACK TRIANGLE. BLACK SQUARE. WHITE CIRCLE. WHITE TRIANGLE. WHITE SQUARE." "The first one is in the north, over there, east of the library."
+		before marks prize given: "In ONE day! My feet are weeping! Here, take them, I bought them for the next nine years." ; set marks prize given ; give Max Repel 5
+		then: "Now I am looking for somebody to do it backwards."
+	mould mark(AT, WHAT, DONE, BEFORE)
+		scene The DONE mark   once, step on AT, if BEFORE and not mark DONE walked
+			sound ui_select
+			"The WHAT. That was number DONE."
+			set mark DONE walked
+	use mark(@street-mark-1-white-square, WHITE SQUARE, one, marks asked)
+	use mark(@street-mark-2-white-triangle, WHITE TRIANGLE, two, mark one walked)
+	use mark(@street-mark-3-black-triangle, BLACK TRIANGLE, three, mark two walked)
+	use mark(@street-mark-4-black-circle, BLACK CIRCLE, four, mark three walked)
+	use mark(@street-mark-5-white-circle, WHITE CIRCLE, five, mark four walked)
+	use mark(@street-mark-6-black-triangle, BLACK TRIANGLE, six, mark five walked)
+	use mark(@street-mark-7-black-square, BLACK SQUARE, seven, mark six walked)
+	use mark(@street-mark-8-white-circle, WHITE CIRCLE, eight, mark seven walked)
+	use mark(@street-mark-9-white-triangle, WHITE TRIANGLE, nine, mark eight walked)
+	use mark(@street-mark-10-white-square, WHITE SQUARE, ten, mark nine walked)
+	# ---- the old ball from HEAHEA
+	person THE SON man#son @14,18, faces left
+		before old ball carried: "My father was a TRAINER. He was always away. When he came home he smelled of rain and of POKéMON." "I have got a letter from HEAHEA. I haven't opened it."
+		before old ball given: "...Where did you get that ball? I'd know it anywhere. That dent is from me. I threw it out of the window when I was six, because he was leaving again." "There is somebody in it?" "...Come out. It is only me. He talked about you all the time. I was jealous of an OWL." "It has come out. It is sitting on my shoulder. It is quite HEAVY." "Thank you. This was in his coat. It is supposed to help against sadness. It doesn't help against that. But it's for you." ; set old ball given ; give Mental Herb
+		then: "DARTRIX sleeps on the back of father's chair. In the mornings it wakes my boy. It pulls his ear." "I have read the letters now. All of them."
+	person little_boy#son @13,18, faces up
+		before old ball given: "Dad looks at the harbour every evening. He says he is looking at the weather."
+		then: "We have an OWL! It was GRANDPA's! It knows stories, it just can't TELL them!"
+	person tourist-f#kimono @47,10, faces down
+		"I am wearing the traditional dress. I can't sit down in it, and I can't run. I look WONDERFUL."
+	person old_woman#lantern @30,10, faces up
+		"Every lantern has got a name on it. That is so that they know who has blown them out."
+	person fan-m#dango @18,33, faces right
+		"Three dumplings on a stick! And afterwards one has a STICK! It is the best invention in the world!"
+	person little_girl#hop @34,32, faces up
+		"I may only step on the white ones! The black ones are LAVA! The green ones are... there aren't any green ones."
+	person beauty#cherry @52,20, faces left
+		"The plum trees blossom for three days. On the fourth the whole town is pink, and we sweep."
+	person old_man_2#wall @13,38, faces left
+		before po door open: "In the northwest there is a town behind a wall. PO TOWN. We used to go dancing there. Now one hears music from it, but it is a different sort of dancing."
+		then: "They say the gate in the wall is open again. I am getting my dancing shoes out. I only want to have a look at them."
+	person sailor#bar @58,28, faces right
+		"From here to SEAFOLK it is one day by sea. Or one hour, if nobody asks how."
+	person hiker#cape @8,8, faces up
+		"I smell garbage from the left and tea from the right. That's MALIE for you."
+	person fan-f#gym @22,26, faces down
+		"My husband has gone into the KANTONIAN GYM. He wants to look into every single bin. He says that belongs to it."
+	person tuber_m_land#pier @54,37, faces right
+		"I want to swim, but Mum says the harbour is for SHIPS. I said: then I AM a ship."
+	person man#street @58,13, faces right
+		before brother told: "On nights with no moon a policeman stands under that lantern there. Red eyes. He is not doing anything. That is what makes one so nervous."
+		then: "I saw him stretch yesterday. He NEVER stretches."
+	person gentleman#north @42,6, faces up
+		"The garden is made so that from every spot one sees one stone fewer than there are. I have counted. It is LYING."
+	person ACEROLA acerola#street @20,16, faces down, here if garden talk and not acerola trial
+		before sophocles trial: "Ooh, a guest! I'm ACEROLA! I'm a princess, but it's not urgent. I only came for the library. I have to go home and cook for eleven children!"
+		then: "You were at SOPHOCLES's? Then you're coming to ME next! TAPU VILLAGE! Bring something against the dark!"
+	# ---- step 25: the grand trial of a man who does not want one
+	person NANU nanu#wait @43,27, faces down, here if brother told and not ULA'ULA STAMP and day
+		"Hm? I'm asleep. I sleep standing up. Come back when it's dark. A kahuna in the daylight looks like somebody waiting for a bus."
+	leader NANU nanu#trial @nanu, faces down, from brother told, here if night or ULA'ULA STAMP
+		SABLEYE (Keen Eye; Power Gem, Shadow Ball, Fake Out, Dark Pulse), KROKOROK (Intimidate; Crunch, Assurance, Swagger, Earthquake), PERSIAN_ALOLA (Fur Coat; Power Gem, Fake Out, Dark Pulse, Play Rough; holding Black Glasses)
+		meet "There you are. The boy with the boat told me. I told him: I'm busy. He said: with what?" "I didn't want to be a kahuna, you know. TAPU BULU stood in front of my door one morning with the stone. You don't say no to somebody with horns." "You want to go over there and get the girl. And I am to say that you are ready. All right. Show me. Quickly, my cats are waiting."
+		beaten "Hm. Yes. Ready."
+		won: "The stamp. ULA'ULA. Don't lick it, someone did that once." ; badge ; "And the DARKINIUM Z. The pose looks silly on everybody. On me too. Nobody has ever laughed." ; give Black Glasses ; give TM Dark Pulse ; "Listen, kid. I was once in a job where one arrived too late. Once was enough. So go. Now. The boat's at the end of the pier." ; "And bring her back. The little one, I mean. The other one, too, if she wants."
+		talk "What are you still standing here for?"
+		rematch daily, team SABLEYE, ABSOL, HONCHKROW, KROOKODILE, PERSIAN_ALOLA or SABLEYE, KROKOROK, PERSIAN_ALOLA
+			ask "Again? ...All right. The cats have eaten."
+			beaten "Hm. Good. Now go to bed."
+	wild grass: GRIMER_ALOLA 30, TRUBBISH 30, MAGNEMITE 20, MINCCINO 20, GUMSHOOS 4, RATICATE_ALOLA 4, GARBODOR 1
+
+	use center @pokemon-center-door
+		use counter()
+		use cafe(Tapu Bulu Tea)
+		person little_boy#center @4,6, faces left
+			once: "I am playing GHOST! Boo! This was my sheet, but Mum says it's too good for a sheet. You have it." ; give Reaper Cloth
+			then: "Now I am a ghost without a sheet. Nobody notices."
+		person tourist-m#center @11,5, faces down
+			"I wanted to go to JOHTO. The ticket was too dear. So I came here, and I squint a little."
+
 	room Apparel Shop   ground LAYOUT_ALOLA_ROOM_APPAREL
+		person clerk#apparel @6,2, faces down
+			sells Silk Scarf 1000, Black Belt 1000, Charcoal 1000, Mystic Water 1000, Miracle Seed 1000, Magnet 1000
+		person beauty#mirror @3,4, faces up
+			"This robe comes in dark blue, black, and nearly black."
+
 	room Salon   ground LAYOUT_ALOLA_MALIE_CITY_SALON
+		person beauty#hairdresser @2,5, faces right
+			"A cut like NANU's? Nobody has ever asked for that. That is not a cut. That is sleep."
+		person woman_1#salon @3,4, faces up
+			"I said: only a trim. That was in spring."
+		person old_woman#salon @9,7, faces left
+			"I have come for the gossip. The hair is only my excuse."
+
 	room Sushi High Roller   ground LAYOUT_ALOLA_MALIE_CITY_SUSHI_HIGH_ROLLER
+		person cook#sushi @4,5, faces down
+			ask "HIGH ROLLER! The plate for 800! It comes past on the belt, and you have to be quicker than your POKéMON!"
+				yes:
+					if money 800: take money 800 ; heal "You got two pieces. The rest was quicker. All your POKéMON are full to the brim."
+					if not money 800: "Eight hundred. Watching costs nothing, but it makes one hungry."
+				no: "The belt goes on without you. It always does."
+		trainer KEIJI gentleman#sushi @2,7, faces up
+			KINGLER, SHELLDER
+			meet "Here one FIGHTS for the last piece! That is the custom! I invented it!"
+			beaten "The salmon is yours. I shall mourn."
+			won: give money 1500 ; "And the bill is on me. That is the custom as well. Unfortunately."
+			talk "I have invented a new custom: whoever sits first, eats."
+		person woman_1#sushi @7,7, faces up
+			"I put my ring on an empty plate, so that it would not get dirty. Now it goes round and round. It has just passed for the ninth time."
+		person man#sushi @3,2, faces down
+			"A plate with a lid went by. It moved. I let it go by."
+		person sinnoh_waitress#sushi @9,8, faces left
+			before alola champion: "The gentleman with the red eyes always sits right at the back. He orders for one, and then eats nothing, and takes it all with him. For the cats, he says."
+			then: "He eats here now. And lets people sit next to him. He looks at them as if they were a parking ticket."
+		person NANU nanu#sushi @nanu-eats, faces left, from alola champion
+			daily: "Sit. Eat. Don't talk." ; heal "Nobody talks. It is one of the nicest meals of your life." ; give Heart Scale
+			then: "Once a day. I've got a reputation."
+		person lass#sushi @10,8, faces right
+			trade PANCHAM for HAPPINY named EGGY, holding Sitrus Berry
+				ask "My HAPPINY wraps every guest up and says HEAL. In a SUSHI shop. I need something that looks strict. Your PANCHAM?"
+				no "Then she'll go on wrapping up the customers."
+				done "Look how it chews on that leaf! NOBODY is going to complain about anything here any more!"
+
 	room Malasada Shop   ground LAYOUT_ALOLA_ROOM_MALASADA
+		person cook#malasada @4,4, faces down
+			ask "MALASADA with bean paste, 350. Your friend has had nine of them. He is lying in the back."
+				yes:
+					if money 350: take money 350 ; heal "Sweet, hot, a bit green. Everybody in the team wants a second one."
+					if not money 350: "Not enough for a bean."
+				no: "He said that too. Before the first."
+		person ORANGURU ORANGURU#malasada @8,7, faces left, here if night
+			before oranguru treated:
+				ask "An ORANGURU sits in the shop as if it belonged there. It points at the counter, and then at you. Buy it a MALASADA, for 350?"
+					yes:
+						if money 350: take money 350 ; "It eats, with its eyes shut. Then it puts a disc on the table, like somebody paying." ; set oranguru treated ; give TM Frustration
+						if not money 350: "It looks into your purse, and pats you on the hand."
+					no: "It has got time."
+			then: cry ORANGURU ; "It lifts one finger. It is thinking."
+
 	room Library   ground LAYOUT_ALOLA_MALIE_CITY_LIBRARY
 		door @19,1 -> room Library 2F
+		person scientist#librarian @15,11, faces left
+			"Books about the islands: second floor. Books about the sky: second floor. Books about books: I have written them."
+		person tourist-m#tm @8,10, faces down
+			once: "I flew eleven hours, and it is RAINING, and I have now read the whole shelf from A to D. Do you want this? I am at E." ; give TM Struggle Bug
+			then: "F for FOG. It's getting exciting."
+		person SAMSON OAK samson#library @samson-oak, faces down
+			if PERSIAN_ALOLA in the party and not samson love given: "A PERSIAN with such a ROUND face! One wants to pat it, and one gets SCRATCHED. Marvellous! In KANTO they are all corners!" ; set samson love given ; give Heart Scale
+			then: "I am the cousin of the other one. The one in KANTO, with the little boy whose name he forgets. I collect ALOLA's shapes. An ALOLAN PERSIAN I have not seen from close up yet."
+		person old_man_1#library @16,9, faces up
+			"I'm looking for a book. It was blue. That's all I remember."
+		person woman_1#library @3,4, faces up
+			"I read here because my children are not allowed to shout here. They don't come in. It's paradise."
+		person schoolgirl#library @4,13, faces up
+			"I am writing about LUSAMINE. In every photo she is smiling the same smile. I put them on top of one another. It fits EXACTLY."
+
 	room Library 2F   ground LAYOUT_ALOLA_MALIE_CITY_LIBRARY_2F
+		person LILLIE lillie#book @lillie, faces right, here if malie reached and not book read
+			"I have been looking for a certain book for two hours. My arms are so TIRED."
+		person ACEROLA acerola#book @acerola, faces left, here if malie reached and not book read
+			"I know where it is! I'm only waiting for you to ASK!"
+		scene The old book   once, step on @7,8..@9,8, if malie reached and not book read
+			LILLIE "{player}! I am looking for a book. About the beast that eats the sun and the beast that calls the moon. It is said to stand here somewhere. It does NOT stand here."
+			ACEROLA "Because I'm SITTING on it! I was too short for the chair!"
+			LILLIE "...You are sitting on it."
+			ACEROLA "It belongs to my family, sort of. We were kings, a long time ago. Now we're ME. I'm ACEROLA! Here!"
+			"LILLIE opens the book quite slowly. The pages crackle."
+			LILLIE "IN THE OLD DAYS THE SKY HAD A CRACK, AND OUT OF IT CAME A BEAST THAT SWALLOWS THE LIGHT. THE KING GAVE IT SHELTER."
+			LILLIE "IT LAY WITH ANOTHER, AND A CHILD WAS BORN, LIKE A CLOUD FULL OF STARS. IT WAS CALLED... COSMOG."
+			"The bag says: PEW. ACEROLA looks at the bag. Then at the ceiling."
+			ACEROLA "I didn't hear anything! I'm a princess, we never hear anything!"
+			LILLIE "It goes on: WITH TWO FLUTES, ON THE ALTAR, THE CHILD BECAME A BEAST OF THE SUN, OR OF THE MOON. Then a page is missing."
+			ACEROLA "I made a paper boat out of it when I was four. It floated REALLY well."
+			LILLIE "So NEBBY is... it isn't just lost. It has a home. Behind the sky."
+			LILLIE "I'll copy it all out. Go ahead, {player}. When I write I forget everything around me. It is the nicest thing I can do."
+			give Destiny Knot "It was the bookmark. ACEROLA says you should have it."
+			set book read
+			black
+			ACEROLA vanishes
+			LILLIE vanishes
+			light
+		person schoolboy#library @2,13, faces up
+			"Somebody has drawn an X on the last page of every book of crime. I hate that person. It's my sister."
+		person old_woman#library @10,13, faces up
+			"The first settlers brought three things with them: tea, plums, and the opinion that everything was better at home."
+		read @2,8 "THE FOUR GUARDIANS, VOLUME 4. TAPU BULU: LAZY. TEARS TREES OUT AND PLANTS THEM AGAIN. DO NOT WAKE."
+		read @14,9 "THE CHILDREN OF KANTO IN ALOLA. HOW RATTATA TURNED BLACK, AND WHY IT IS THE FAULT OF YUNGOOS."
+
 	room Community Center   ground LAYOUT_ALOLA_MALIE_CITY_COMMUNITY_CENTER
 		door @back-room-door -> room Community Center Back Room
+		person gentleman#souvenir @15,10, faces up
+			once: "I have a souvenir from HOENN. Or from UNOVA. It is called STRANGE SOUVENIR, so it was strange there, too. I'd be glad to be rid of it." ; give Smoke Ball
+			then: "The place on the shelf is empty now. It's looking at me."
+		person WEATHER LADY woman_1#weather @14,4, faces up
+			before weather told:
+				choose "I guess people's weather. What is your mood like, right now?" Sunny, Rainy, Sandy, Hail
+					Sunny: "I thought so. You're squinting." ; set weather told ; give Heat Rock
+					Rainy: "Oh dear. Here, that will not help, but it fits." ; set weather told ; give Damp Rock
+					Sandy: "In your teeth as well? That's the worst." ; set weather told ; give Smooth Rock
+					Hail: "Hard and in little pieces. I know that." ; set weather told ; give Icy Rock
+					leave: "Foggy, then."
+			then: "Tomorrow: weather."
+		person old_man_1#drum @8,4, faces down
+			"I teach the big drum. The first lesson is WAITING. The second is WAITING. In the third one hits it once."
+		person old_man_2#game @2,9, faces up
+			"I am playing against myself. I am cheating. I've caught me twice."
+		person old_woman#needle @6,10, faces up
+			"I am embroidering a cushion with TAPU BULU. He has only got one horn so far. He looks thoughtful."
+		person belt#center @9,7, faces left
+			"I came for the karate class. It's the flower class. I've made a nice one. It's a very STRONG flower."
+		person old_woman#guard @14,2, faces right
+			"Nothing goes on in the back room. Nothing at ALL. Please go in quietly, so that I don't notice."
+
 	room Community Center Back Room   ground LAYOUT_ALOLA_MALIE_CITY_COMMUNITY_CENTER_BACK_ROOM
+		person STALL MAN man#stall @1,3, faces right
+			sells Shiny Stone 3000, Dusk Stone 3000
+		trainer SKULL GRUNT skull-m#stall @skull-grunt, faces down, until guzma lost
+			MAREANIE
+			meet "Yo! Best goods! A LEFT shoe! A SPOON! Half a KITE! No? Then FIGHT me, so that something happens here at last!"
+			beaten "Not even the fight was sold..."
+			talk "I pay rent for this stall. To an old lady. She's HARDER than PLUMERIA, yo."
+			won: give Everstone "Take the stone. It's a normal stone, yo. I told everybody it's special. Nobody believed me."
+
 	room Kantonian Gym   ground LAYOUT_ALOLA_MALIE_CITY_KANTONIAN_GYM
+		person sailor#gym @5,20, faces right
+			before gym locks open: "This here is like in VERMILION! Bins, a double door, and behind it a big man! I built it from MEMORY!" "There are two switches in the bins. The second one is always right beside the first. No, I won't say more. That's how it was for me, too."
+			then: "He was in a WAR, the man at the back. In VERMILION. He says so three times a day. It was a snowball fight."
+		person gentleman#gym @10,20, faces left
+			"I have come from KANTO to see whether it is right. The third bin on the left has the wrong dent."
+		trainer ADRIAN belt#gym @2,14, faces right, sees 3
+			SMOOCHUM
+			meet "OSU! That's what one says there!"
+			beaten "Osu..."
+			talk "In a KANTO gym you have to stand still for hours until somebody comes. I've got VERY good at it."
+		trainer LEE schoolboy#gym @12,16, faces left, sees 3
+			MINCCINO
+			meet "I am a YOUNGSTER! I like SHORTS! They're comfy and EASY to wear! ...I had to learn that by heart."
+			beaten "They are, though. Comfy."
+			talk "MINCCINO tidies the bins. That's a problem, with THIS gym."
+		trainer BLAIR lass#gym @5,18, faces right, sees 3
+			CUTIEFLY
+			meet "I'm the one who looks in the wrong direction until you walk past!"
+			beaten "I should have gone on looking."
+			talk "The leader only fights with ONE. He says more isn't CLASSIC."
+		trainer DALLAS beauty#gym @8,12, faces down, sees 2
+			FOMANTIS
+			meet "The last one before the door! I'm supposed to say: YOU'LL NEVER BEAT HIM! You will, though. Everyone does."
+			beaten "See?"
+			talk "When he loses he says OW, YEAH. I think that's lovely."
+		read @bin-1 "A tin. An empty tin. It is looking at you."
+		read @bin-2 "A newspaper from KANTO. It is eleven years old and still bad news."
+		read @bin-3 "Nothing. A very tidy nothing."
+		read @bin-4 "Half a sandwich. Somebody has put it to bed in a napkin."
+		read @bin-5 "A note: NOT THIS ONE EITHER."
+		read @bin-6 "A TRUBBISH. It is asleep. It is in the right place."
+		read @bin-8 "A second note: WARMER."
+		read @bin-9 "Banana skins. As it should be."
+		read @bin-10 "A glove. A LEFT one."
+		read @bin-11 "Your own reflection, in a biscuit tin."
+		read @bin-13 "A map of the bins. All of them are marked."
+		read @bin-14 "Dust. It sneezes."
+		read @bin-15 "A third note: MY WIFE HAS LEFT ME. SHE COULD NOT STAND THE BINS."
+		read @bin-7
+			before gym switch found: "Between two apple cores there is a switch. You press it. CLICK." "Somewhere a second switch wakes up. It must be right next to this one." ; sound pc_on ; set gym switch found
+			then: "The switch. It is pressed."
+		read @bin-12
+			if gym switch found and not gym locks open: "Under a pizza box there is the SECOND switch! CLICK!" ; sound door ; "The double door at the back hums and opens." ; set gym locks open
+			before gym locks open: "Under a pizza box there is a switch. It does nothing. It isn't its turn."
+			then: "The second switch. It is pressed. The pizza is untouched."
+		shut @7,11, back down, until gym locks open "An electric double door. Two locks. It hums in two notes."
+		trainer THE MAJOR sailor#leader @leader, faces down
+			MACHOKE
+			meet "HEY, KID! In the war I... wait, that's the other one's text. I am the LEADER here! And I only have one POKéMON, but it is LARGE!"
+			beaten "OW! YEAH! That's the REAL thing!"
+			won: "The badge of this gym! It looks like a surge! It does nothing at all! Wear it with PRIDE!" ; give Soda Pop 10 "Ten SODA POPS! A classic! The girl at the door used to want one."
+			talk "In KANTO the leader sits there his whole life. I have got a second job. I do gardens."
+		trainer RYUKI punk-guy#gym @9,5, faces down, from alola champion
+			TURTONATOR (Shell Armor; Overheat, Dragon Pulse, Fire Blast, Focus Blast), DRAMPA (Berserk; Dragon Pulse, Hyper Voice, Blizzard, Thunder), GARCHOMP (Rough Skin; Dragon Claw, Crunch, Earthquake, Poison Jab), DRAGONITE (Multiscale; Hurricane, Dragon Rush, Fire Punch, Thunder Punch), KOMMO_O (Bulletproof; Clanging Scales, Focus Blast, Flash Cannon, Flamethrower)
+			meet "RYUKI! The DRAGON of ROCK! I came from far away to be somebody here! And now they say the best one is ALREADY here! Then I open with my LAST song!"
+			beaten "What an ENCORE!"
+			won: give Dragon Scale "It fell off during the solo. Keep it, it's signed."
+			talk "One day I shall have a gym of my own. With LIGHTS. And smoke. The smoke comes from TURTONATOR."

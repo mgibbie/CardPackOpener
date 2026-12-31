@@ -1,7 +1,185 @@
+# Raked gravel, red bridges, a pond that looks back. Here everybody speaks more quietly. Nearly everybody.
 place Malie Garden   kind route, ground LAYOUT_ALOLA_MALIE_GARDEN
 	south -> Malie City, offset -22
 	door @tea-house-door -> room Tea House
 	door @tower-door -> room Tower
 
+	sign @garden-sign "MALIE GARDEN." "PLEASE LET THE GRAVEL LIE AS IT LIES."
+	trainer LANDON bellhop @10,10, faces right, sees 3
+		VULPIX_ALOLA
+		meet "I am off duty! I am only wearing the hat because my hair looks like a hat!"
+		beaten "Would you like your luggage carried?"
+		talk "She cools the drinks. She does it by sneezing."
+	trainer YURIKO tourist-f @7,24, faces right, sees 1
+		VULPIX
+		meet "Mine is WARM! The one of that bellhop is cold! We are going to mix them!"
+		beaten "Lukewarm."
+		talk "In JOHTO we have a garden just like this. With the same pond. I have flown nine hours to see the same pond."
+	trainer MITCH tourist-m @39,21, faces left, sees 3
+		RATICATE
+		meet "Two teeth, one plan!"
+		beaten "The plan was the teeth."
+		talk "He tested the bridge. Now it has got a notch. Please do not tell anyone."
+	trainer NANCY child-f @31,34, faces left, sees 3
+		CLEFFA
+		meet "He fell from the MOON! And I caught him! With my HAT!"
+		beaten "He wants to go back to the moon."
+		talk "At night he sits by the pond. There is a moon in it he can reach."
+	trainer AKALI beauty @38,28, faces up, sees 3
+		RAICHU
+		meet "An ordinary RAICHU! With FEET! Those exist, you know!"
+		beaten "Feet are no help either."
+		talk "Everyone asks where the surfboard is. He is a bit hurt by now."
+	trainer LISA lass#north @9,8, faces down, sees 2
+		DEWPIDER
+		meet "Don't splash! He lives in there!"
+		beaten "Now I have to top him up."
+		talk "The pond is not deep. I only say that because somebody always asks AFTERWARDS."
+		won: give Net Ball "It floated past. It must be yours. Or the pond's."
+	# ---- the row on the long bridge
+	trainer ELIJAH youngster#bridge @14,27, faces left, sees 2
+		CATERPIE, WEEDLE
+		meet "The LONG BRIDGE! Six of us! I am the first, so that you feel good!"
+		beaten "Do you feel good?"
+		talk "At the end there is a prize! I don't know which. I have never been at the end."
+	trainer RIKA lass#bridge-one @17,28, faces left, sees 2
+		PIDGEY, NIDORAN_F
+		meet "Number two! Smile! The pond is watching!"
+		beaten "The pond is laughing."
+		talk "We do this every Saturday. On Sundays we feed the ones that fell in."
+	trainer TYLER youngster#bridge-two @20,27, faces left, sees 2
+		RATTATA, EKANS, ZUBAT
+		meet "Number three! With three! That's no accident, that's STYLE!"
+		beaten "Three times out!"
+		talk "Next time I'll swap with number four. She has the better parasol."
+	trainer EMMY lass#bridge-three @24,28, faces left, sees 2
+		PIDGEOTTO, NIDORINA
+		meet "Number four! From here on it stops being cute!"
+		beaten "It was still cute."
+		talk "RIKA has the same team as I have, only smaller. We are sisters. One can tell."
+	trainer SEAN youngster#bridge-four @27,27, faces left, sees 2
+		MANKEY
+		meet "Number five! He is ANGRY! He does not know at whom!"
+		beaten "At me. He is angry at me."
+		talk "The gravel calms him. He rakes it. Then he sees footprints in it."
+	trainer DON veteran-m#bridge @31,28, faces left, sees 2
+		EKANS, ZUBAT
+		meet "Number six and last. I say something wise now. ...I had it a minute ago."
+		beaten "That was it: ALWAYS LOOK DOWN."
+		won: give Nugget "Whoever gets across the bridge gets the nugget. It is an old custom. Since March."
+		talk "The gold does not come from us, by the way. One of the KECLEON lost it."
+	person RIDDLE GIRL lass#riddle @riddle-girl, faces down
+		before riddle solved:
+			choose "I am a riddle! LONG I am, and BLUE, and in a BAD mood. When I was small everybody laughed at me. Who am I?" MAGIKARP, GYARADOS, My brother
+				MAGIKARP: "Nearly! That's him BEFORE! Before the mood!"
+				GYARADOS: "RIGHT! He lives in the pond, in the deep bit! Here, this holds you up if you fall in!" ; give Air Balloon ; set riddle solved
+				My brother: "I have one of those too. But no."
+				leave: "Then I'll go on being a riddle."
+		then: "I am thinking up a new one. It is short and green. That's all I have."
+	# ---- step 16: what KUKUI is planning
+	person KUKUI kukui#garden @kukui, faces down, here if malie reached and not garden talk
+		"This stillness here, yeah? One could HOWL. Come, stand next to me."
+	person HAU hau#garden @24,19, faces left, here if malie reached and not garden talk
+		"They told me to be quiet. I have been quiet for FOUR MINUTES."
+	scene A house on the ice   once, step on @22,20..@26,20, if malie reached and not garden talk
+		KUKUI "There you are! Both of you! Sit down. No, the bench is art. Remain standing."
+		KUKUI "You have been through KANTO, {player}. Further, even. Four up there, one on top, everybody knows it. A LEAGUE. We have never had one."
+		KUKUI "The islands have kahunas, and captains, and trials, and it is GOOD, yeah. But at the end of the road there was never a door one could knock at."
+		HAU "What sort of door?"
+		KUKUI "I am building it. Up there. Look, over the roofs: the white one. MOUNT LANAKILA. On the very top. Concrete, ice, and my whole savings. ALOLA's own LEAGUE!"
+		HAU "WITH A CANTEEN?"
+		KUKUI "...I am making a note of that."
+		KUKUI "I lost, long ago, against the best there was, in KANTO. I lay on my back and thought: THIS. I want the children at home to have THIS."
+		KUKUI "My old friend MOLAYNE is helping with the machines. He is up on MOUNT HOKULANI, in the OBSERVATORY. And his cousin SOPHOCLES is the captain there. That is your next trial."
+		KUKUI "I have paid for two seats on the bus. It stands in the west gate. The driver is waiting for me. For an hour now. Oh, WOO, I must run!"
+		HAU "I'll come after! I have to see the pond at the back, it has FISH in it!"
+		set garden talk
+		black
+		KUKUI vanishes
+		HAU vanishes
+		light
+	# ---- step 18: GUZMA
+	person KUKUI kukui#row @22,18, faces right, here if sophocles trial and not guzma lost
+		"Not now, {player}. An old friend is visiting. He would not like me to say FRIEND."
+	person GUZMA guzma#row @guzma, faces left, here if sophocles trial and not guzma lost
+		"What are you staring at?"
+	person SKULL GRUNT skull-m#row-west @skull-west-1, faces left, until guzma lost, here if sophocles trial
+		"The garden is SHUT, yo! For repairs! We are repairing the BOSS's mood!"
+	person SKULL SISTER skull-f#row-east @skull-east-1, faces right, until guzma lost, here if sophocles trial
+		"Shh! The boss is telling somebody off! That's the best bit!"
+	scene Two old friends   once, step on @22,20..@26,20, if sophocles trial and not guzma lost
+		GUZMA "A LEAGUE! Ha! You, KUKUI? The man with NO SHIRT? And who shall sit up there? The kahunas' little darlings?"
+		KUKUI "Whoever is good enough. You too, GUZMA. I would have kept a chair for you."
+		GUZMA "I don't want a CHAIR! They never made me captain! I had the strongest bugs on the islands! And HALA looked at me and shook his HEAD!"
+		KUKUI "He shook it because you had broken his door, yeah."
+		GUZMA "And who's THAT? The cap. That's the one who makes my boys cry. PLUMERIA said: do not underestimate. Pah!"
+		KUKUI "This is {player}. A CHAMPION. The first of ours, I hope. You can try, if you want. I will hold your chain."
+		GUZMA "Nobody holds my CHAIN! Here comes DESTRUCTION in human form! The big, the bad: GUZMA!"
+		battle GUZMA (MASQUERAIN (Intimidate; Air Slash, Bug Buzz, Icy Wind), GOLISOPOD (Emergency Exit; Sucker Punch, Razor Shell, First Impression))
+			beaten "GUZMA!!! What is WRONG with you!"
+		heal
+		GUZMA "...Not me. YOU lot. All of you. You wait. This is not over."
+		KUKUI "You still have the bar of the captain's gate, by the way. On ROUTE 11."
+		GUZMA "I can't even USE it! It's a BAR! Here! Take your stupid BAR!"
+		"He throws down an iron bar. The fish in the pond look up."
+		set guzma lost
+		black
+		GUZMA vanishes
+		SKULL GRUNT vanishes
+		SKULL SISTER vanishes
+		light
+		KUKUI "We were always in the ring together, he and I. He hit harder. I got up more often. That was the whole difference."
+		KUKUI "I'll send the bar down. ROUTE 11 is clear, and ROUTE 12 behind it. HAPU is roaming about there. And ACEROLA is your next captain, in TAPU VILLAGE. Say hello to the ghosts from me!"
+		give Choice Band "And that belonged to me, in the old days. When I wore a... no. I do not know who wore that."
+		black
+		KUKUI vanishes
+		light
+	# ---- the fourth beast's twin
+	standing CELESTEELA @beast, here if kartana caught up and not celesteela caught up
+		"On the middle island stands a tower that was not there yesterday. It has a skirt of steel, and two green arms like rockets." "It is very quiet. It is looking at the pond."
+		cry CELESTEELA
+		fight, boss
+			gone: set celesteela caught up ; "It lights a fire beneath itself and goes up, slowly, like a lift. The gravel is all over the place."
+			caught: set celesteela caught up ; "Nine hundred and ninety-nine kilos, and it fits in the hand. The bridge gives a sigh."
+			ran: "It has not moved. It has not even noticed that you were here."
+	scene The rope comes down   once, step on @20,34..@26,34, if celesteela caught up and not guzzlord caught up
+		ANABEL appears at @23,31
+		ANABEL walks to @23,33
+		ANABEL "I watched from the bridge. LOOKER held my sleeve the whole time. He thought I didn't notice."
+		ANABEL "There is one left. The largest. We call it GUZZLORD, because it does nothing but eat. It is on PONI, in RESOLUTION CAVE. We have stretched a rope in front of it. As if that would help."
+		ANABEL "Ten years ago LOOKER, NANU and a third stood before one like that. She did not come back. LOOKER has never told me. He talks in his sleep."
+		ANABEL "I am having the rope taken down for you. For nobody else. Please come back."
+		give Ultra Ball 10
+		black
+		ANABEL vanishes
+		light
+	item Miracle Seed @45,31
+	item Luxury Ball @5,32
+	item Big Mushroom @44,9
+	item TM Thunder Wave @6,11
+	item Rage Candy Bar @12,12
+	hidden Hard Stone @4,28
+	wild grass: MEOWTH_ALOLA 20, POLIWHIRL 20, LEDIAN 10, ARAQUANID 10, PSYDUCK 10, COTTONEE 10, ARIADOS 10, MASQUERAIN 10, BAMBOON 8, POLIWAG 5, PETILIL 2, PERSIAN_ALOLA 2
+	wild water: MOREEL 8
+	wild rods: MAGIKARP 52, GOLDEEN 38, BASCULIN 31, GYARADOS 19, SEAKING 3
+
 	room Tea House   ground LAYOUT_ALOLA_MALIE_GARDEN_TEA_HOUSE
+		person TEA LADY sinnoh_lady#tea @tea-lady, faces down
+			ask "Tea? It comes with silence. 200, the silence is free."
+				yes:
+					if money 200: take money 200 ; heal "You drink. Nobody says a word. A bamboo pipe goes: tock. All your POKéMON are rested."
+					if not money 200: "Then only the silence. That is the better part anyway."
+				no: "The pond is over there. It is also silent."
+		person gentleman#tea @12,5, faces left
+			"I have been learning the tea ceremony for thirty years. Next year I may touch the cup."
+		person old_woman#tea @4,6, faces left
+			"I come here because nobody asks how I am. How are you? Oh. Now I have started it."
+
 	room Tower   ground LAYOUT_ALOLA_MALIE_GARDEN_TOWER
+		person STAIR KEEPER old_man_2#stairs @4,7, faces down
+			"Up there one can see all of ULA'ULA. But the stairs are asleep. They are two hundred years old, one lets them sleep."
+		person belt#tower @0,7, faces right
+			"I came to climb the stairs. Now I climb in my mind. I am on the fourth floor."
+		person old_woman#tower @10,4, faces left
+			before guzma lost: "Young people in black were at the door. They wanted to spray the tower. He offered them tea. They stayed for two hours."
+			then: "A big white-haired one shouted in the garden. The gravel people have needed three days."
