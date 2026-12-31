@@ -68,7 +68,7 @@ G.Modes = (() => {
   function dailySeed(d = new Date()) { return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); }
   /** El Pokémon del día: uno no legendario con sprites, el mismo para todos. */
   function dailyDex(sd) {
-    const pool = G.DEX.filter(p => !p.leg && G.SPRITE_META[p.dex]).map(p => p.dex);
+    const pool = G.DEX.filter(p => !p.fk && !p.leg && G.SPRITE_META[p.dex]).map(p => p.dex);
     return pool.length ? pool[(sd * 7919 + 13) % pool.length] : PARTY_DEX;
   }
   /** La regla del día: uno de los 6 modificadores. */

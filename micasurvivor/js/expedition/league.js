@@ -496,7 +496,7 @@ G.ExpLeague = (() => {
   /** D13: the generation a member is listed under (one generation a page; D19: a generation of more than K.PAGE members has
    *  pages of K.PAGE, the roster being 553). */
   const genOf = d => (G.DEX_BY[d] || {}).gen || 1;
-  const GENS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const GENS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];   // (10: the fakemon)
   /** D13: what the League has done with member d: {runs, best (level), research, need, avatar}. */
   function records(d) {
     const M = G.ExpMeta, out = { runs: Sv().get('lg.runs.' + d), best: Sv().get('lg.best.' + d) };
@@ -559,7 +559,7 @@ G.ExpLeague = (() => {
         + (pr.done ? `<div class="lg-ok">${T.t(wild(m.dex) ? 'Cumplido: atrápalo en tu próxima partida' : 'Cumplido: ya puedes jugarlo')}</div>` : '');
     const extra = hub ? hubLines(m) : '';
     const megaTxt = G.ExpMega ? G.ExpMega.textOf(m) : '';   // (D14: the Mega Evolutions of its line)
-    const genChips = `<div class="filters lg-gens" id="league-gens">${GENS.map(g => { const l = all.filter(d => genOf(d) === g); return `<button type="button" class="chip${g === gen ? ' on' : ''}" data-gen="${g}">${esc(T.f('Gen. {x}', g))} <small>${l.filter(playable).length}/${l.length}</small></button>`; }).join('')}</div>`;
+    const genChips = `<div class="filters lg-gens" id="league-gens">${GENS.map(g => { const l = all.filter(d => genOf(d) === g); return `<button type="button" class="chip${g === gen ? ' on' : ''}" data-gen="${g}">${g === 10 ? 'Fakemon' : esc(T.f('Gen. {x}', g))} <small>${l.filter(playable).length}/${l.length}</small></button>`; }).join('')}</div>`;
     const go = !ok ? '' : hub
       ? `<div class="lg-plays">${(opts.modes || ['exp-classic', 'exp-survival']).map(md => `<button class="btn lg-play" type="button" data-play="${md}">${G.Icons.html(G.Expedition.ICON[md] || 'ball', 18)} ${esc(T.t(md === 'exp-survival' ? 'Jugar Supervivencia' : 'Jugar Clásico'))}</button>`).join('')}</div>`
       : `<button class="btn lg-go" id="league-go">${G.Icons.html('ball', 18)} ${T.t('Empieza con él')}</button>`;

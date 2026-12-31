@@ -90,6 +90,7 @@ export const WILD_SPECIES = WILD.map((w) => w.sp);
  *   combo   three sturdy foes that stand still: every hit after the first in one Execute deals more
  *   throw   foes on the ledges: Lift and Throw an ally up to them
  *   catch   wild Pokémon by your base, already weak: throw one onto the base tile
+ *   fakemon four of WILD_FAKEMON (by the battle's seed), to fight or to catch: a way to a fakemon figurine without the overworld
  *   types   a foe for each of your team that is weak to it: read the forecast, send the right one
  */
 export const DRILLS = Object.freeze({
@@ -97,8 +98,11 @@ export const DRILLS = Object.freeze({
 	combo: { name: 'Combos', icon: '🔗', say: 'many hits in one Execute', tip: 'Queue an attack from each of your figurines on ONE foe, then Execute: each hit after the first deals 10% more than the one before. These three are sturdy and stand still.' },
 	throw: { name: 'Throwing', icon: '🤾', say: 'toss an ally up a ledge', tip: 'The foes stand on ledges. A figurine that can Lift (a Fighting type, or a strong one) stands next to an ally, picks it up with Throw and tosses it up there. No lifter in this team? Moves with reach get there too.' },
 	catch: { name: 'Catching', icon: '🫳', say: 'throw a weak wild one onto your base', tip: 'These wild Pokémon are already weak. Lift one with Throw and throw it onto your base tile (the pale square): it may be caught and join your figurines. Knock it out and it is gone.' },
+	fakemon: { name: 'Wild fakemon', icon: '🌱', say: 'four of them, different each time', tip: 'Four wild fakemon, picked anew every time. To keep one, weaken it, lift it with Throw and throw it onto your base tile (the pale square): it may be caught and join your figurines.' },
 	types: { name: 'Type matchups', icon: '⚖️', say: 'each foe is weak to one of your team', tip: 'Each foe here is weak to one of your team. Aim a move and read the forecast: "×2" is the right figurine for that foe.' },
 });
+/** The first stages of the 18 fakemon lines whose walking sheets are finished (tools/micasurvivor/gen_fakemon.mjs GROUP). */
+export const WILD_FAKEMON = Object.freeze(['baashaun', 'eletux', 'flager', 'chicoatl', 'cubbug', 'fortog', 'swabone', 'barewl', 'glaslug', 'modrille', 'costraw', 'jungore', 'slothohm', 'chyinmunk', 'scratchet', 'ramnarok', 'zephy', 'sakurovix']);
 export const DRILL_IDS = Object.freeze(Object.keys(DRILLS));
 const STURDY = ['slowpoke', 'geodude', 'lickitung'], LEDGES = [[7, 3], [7, 5], [10, 1]], BY_BASE = [[3, 6], [1, 6], [3, 8]];   // (the ledges: 3, 3 and 2 levels up; by the base: open ground two or three tiles from it)
 // (a foe weak to each type, the first that the game's own type chart agrees with)
@@ -114,6 +118,10 @@ function drillFoes(drill, team, level, data, seed) {
 	if (drill === 'combo') return STURDY.map((sp, i) => ({ fig: wildFig(sp, level + 2, data, seed + ':drill' + i), x: WILD[i].x, y: WILD[i].y, ai: 'hold' }));
 	if (drill === 'throw') return LEDGES.map(([x, y], i) => ({ fig: wildFig(WILD[i].sp, level, data, seed + ':drill' + i, WILD[i].moves), x, y, ai: 'hold' }));
 	if (drill === 'catch') return BY_BASE.map(([x, y], i) => ({ fig: wildFig(WILD[i].sp, Math.max(1, level - 3), data, seed + ':drill' + i, WILD[i].moves), x, y, ai: 'passive', hpFrac: 0.2 }));
+	if (drill === 'fakemon') {
+		const left = WILD_FAKEMON.filter((sp) => data.species[sp]), rng = makeRng(seed + ':fakemon');
+		return WILD.map((w, i) => ({ fig: wildFig(left.splice(rng.int(left.length), 1)[0], level, data, seed + ':drill' + i), x: w.x, y: w.y, ai: w.ai }));
+	}
 	if (drill === 'types') return team.slice(0, 4).map((f, i) => ({ fig: wildFig(weakTo(((data.species[f.species] || {}).types || ['Normal'])[0], data), level, data, seed + ':drill' + i), x: WILD[i].x, y: WILD[i].y, ai: i < 2 ? 'aggro' : 'passive' }));
 	return null;
 }

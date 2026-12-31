@@ -189,7 +189,7 @@ try {
 			const A = G.Abilities;
 			const ids = Object.keys(A.FX);
 			// (U3: a regional forme uses its species' ability, G.Abilities.of -> G.Forms.speciesOf)
-			const abOf = d => A.BY_DEX[d] || (G.Forms && A.BY_DEX[G.Forms.speciesOf(d)]);
+			const abOf = d => A.BY_DEX[d] || (G.Forms && A.BY_DEX[G.Forms.speciesOf(d)]) || (G.DEX_BY[d] || {}).ab;   // (a fakemon's is in its row)
 			const noAb = G.DEX.filter(m => !abOf(m.dex) || !A.FX[abOf(m.dex)]).map(m => m.dex);
 			const keys = new Set(); for (const id of ids) for (const k in A.FX[id].fx) keys.add(k);
 			const unhandled = [...keys].filter(k => !A.HANDLED.includes(k));

@@ -30,8 +30,8 @@ G.Unlocks = (() => {
     const now = Date.now();
     for (const d0 of list || []) {
       const d = d0 | 0;
-      // (U3: a regional forme, 10091-10253, is a collection entry of its own; a Mega never is)
-      if (!((d >= 1 && d <= 1025) || (G.Forms && G.Forms.is(d))) || !G.DEX_BY[d] || s.owned[d]) continue;
+      // (U3: a regional forme, 10091-10253, is a collection entry of its own; a Mega never is; so is a fakemon, 20000 + its number, js/data/fakemon.js)
+      if (!((d >= 1 && d <= 1025) || (G.Forms && G.Forms.is(d)) || (G.DEX_BY[d] || {}).fk) || !G.DEX_BY[d] || s.owned[d]) continue;
       s.owned[d] = { at: now, from: from || 'unlock' };
       n++;
     }

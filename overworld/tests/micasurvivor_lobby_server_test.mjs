@@ -179,6 +179,9 @@ try {
 	const lv = (await al('msurv-lobby-poll', { id })).body.lobby;
 	A(lv.members.every(m => m.ready) && lv.members.find(m => m.name === 'bob').dex === 9 && lv.members.find(m => m.name === 'bob').shiny, 'guests set ready and their Pokémon');
 	A((await al('msurv-lobby-update', { id, dex: 99999 })).body.lobby.members[0].dex === 25, 'a bad dex is clamped to a safe one');
+	// REGRESSION: a regional forme (10100, Alolan Raichu) or a fakemon (20146 Baashaun) showed as Pikachu in the lobby
+	for (const d of [10100, 20146]) A((await al('msurv-lobby-update', { id, dex: d })).body.lobby.members[0].dex === d, `a forme or a fakemon keeps its own picture in the lobby (${d})`);
+	A((await al('msurv-lobby-update', { id, dex: 20999 })).body.lobby.members[0].dex === 25, 'a fakemon that is not playable is clamped too');
 	await al('msurv-lobby-update', { id, dex: 6 });
 	const st = await al('msurv-lobby-update', { id, start: { seed: 4242 } });
 	const sl = st.body.lobby;

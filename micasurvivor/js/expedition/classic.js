@@ -154,10 +154,11 @@ G.ExpClassic = (() => {
   const zoneStream = (seed, map, zone, salt) => R(mix(seed | 0, MAP_IDS.indexOf(map) + 1, zone | 0, salt));
 
   // ---------------- the plan (pure) ----------------
+  // (no fakemon among the foes, p.fk: a plan comes from the run's seed, so a new row in these lists would change saved runs and replays)
   /** The zone's Pokémon: its residents (with sprites) and every other one of the map's types in its BST band. */
   function poolOf(map, zone) {
     const M = MAPS[map], zi = Math.min(3, zone) - 1, band = M.bands[zi], res = M.residents[zi].filter(d => G.SPRITE_META[d]);
-    const others = G.DEX.filter(p => !p.leg && p.rarity < 5 && G.SPRITE_META[p.dex] && p.bst >= band[0] && p.bst <= band[1]
+    const others = G.DEX.filter(p => !p.fk && !p.leg && p.rarity < 5 && G.SPRITE_META[p.dex] && p.bst >= band[0] && p.bst <= band[1]
       && p.types.some(t => M.types.includes(t)) && !res.includes(p.dex)).map(p => p.dex);
     return { res, others };
   }
@@ -165,11 +166,11 @@ G.ExpClassic = (() => {
   /** The zone's wanderers' pool: the Pokémon of no map type in the zone's band (zone 1: below it too, e.g. Wishiwashi, BST 175). */
   function wanderPool(map, zone) {
     const M = MAPS[map], zi = Math.min(3, zone) - 1, band = M.bands[zi];
-    return G.DEX.filter(p => !p.leg && p.rarity < 5 && G.SPRITE_META[p.dex] && p.bst <= band[1] && (p.bst >= band[0] || zi === 0)
+    return G.DEX.filter(p => !p.fk && !p.leg && p.rarity < 5 && G.SPRITE_META[p.dex] && p.bst <= band[1] && (p.bst >= band[0] || zi === 0)
       && (!p.types.some(t => M.types.includes(t)) || p.bst < band[0])).map(p => p.dex);
   }
   /** The rarity-5 Pokémon that are not legendary (Dragonite, Tyranitar, Slaking, the Paradox...): zone 3's elite packs. */
-  const rare5 = () => G.DEX.filter(p => !p.leg && p.rarity >= 5 && G.SPRITE_META[p.dex]).map(p => p.dex);
+  const rare5 = () => G.DEX.filter(p => !p.fk && !p.leg && p.rarity >= 5 && G.SPRITE_META[p.dex]).map(p => p.dex);
   /** The legendaries and mythicals that may roam (all but the map's own shrine legendary). */
   const roamers = map => G.DEX.filter(p => p.leg && G.SPRITE_META[p.dex] && p.dex !== MAPS[map].legend).map(p => p.dex);
   /**
