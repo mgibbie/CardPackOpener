@@ -49,7 +49,7 @@ place Bridge Field   kind route, ground LAYOUT_GALAR_BRIDGE_FIELD, section BRIDG
 	use den(@4,47, bridgefield-7, TSAREENA, TSAREENA)
 	use den(@den-8, bridgefield-8, DHELMISE, DHELMISE)
 	use den(@den-9, bridgefield-9, KLANG, KLANG)
-	use den(@den-10, bridgefield-10, EMOLGA, EMOLGA)
+	use den(@6,43, bridgefield-10, EMOLGA, EMOLGA)
 	use den(@den-11, bridgefield-11, ORBEETLE, ORBEETLE)
 	use den(@den-12, bridgefield-12, HIPPOWDON, HIPPOWDON)
 	use den(@den-13, bridgefield-13, GOURGEIST, GOURGEIST)

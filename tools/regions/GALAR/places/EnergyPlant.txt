@@ -22,3 +22,31 @@ place Energy Plant   kind building, ground LAYOUT_GALAR_ENERGY_PLANT, section EN
 		ROSE vanishes
 		HOP vanishes
 		light
+
+	# ---- the brothers, much later
+	person SORDWARD sordward#plant @19,6, faces down, here if hammerlocke calm and not plant cleared
+		"HALT! This plant is occupied! By BLOOD! Royal blood!"
+	person SHIELBERT shielbert#plant @22,6, faces down, here if hammerlocke calm and not plant cleared
+		"ROYAL! Upstairs our wolf is just learning MANNERS!"
+	scene Two very tall hairdos   once, talk to SORDWARD#plant, if hammerlocke calm and not plant cleared
+		SORDWARD "Our ancestors were KINGS! And then comes a girl with a TICKET BOOK and writes that it was two DOGS!"
+		SHIELBERT "WOLVES, brother! She writes WOLVES! I have read it! Page forty! It is quite WELL written!"
+		SORDWARD "You have READ it?"
+		SHIELBERT "Only so as to be ANGRY!"
+		SORDWARD "We fed six giants, and now we shall feed a WOLF! And then all of GALAR will see what your heroes are: BEASTS! Now out of the way, commoner!"
+		battle SORDWARD#plant (SIRFETCHD, GOLISOPOD, DOUBLADE, BISHARP)
+			beaten "My FRINGE!"
+		battle SHIELBERT#plant (SIRFETCHD, BRONZONG, FALINKS, KLINKLANG)
+			beaten "And MINE!"
+		SHIELBERT "Brother? The wolf up there is no longer learning manners. It is EATING the sofa."
+		SORDWARD "RETREAT! Upwards! No, THAT is where the wolf is! ...UPWARDS ALL THE SAME!"
+		set plant cleared
+		black
+		SORDWARD vanishes
+		SHIELBERT vanishes
+		light
+		heal
+		"Behind you TEAM YELL cheer. The baker has brought rolls. Your team is fit again."
+	person worker_m#pipes @12,24, faces right, from sky clear
+		before hammerlocke calm: "We are taking out the pipes. What comes in instead? WINDMILLS, says the new boss. The new boss is MILO. He brought a cake."
+		then: "Eleven windmills already. They squeak in the night. It is a CHEERFUL squeak."

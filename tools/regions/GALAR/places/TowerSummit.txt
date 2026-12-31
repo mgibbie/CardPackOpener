@@ -2,13 +2,13 @@
 place Tower Summit   kind building, ground LAYOUT_GALAR_TOWER_SUMMIT, section TOWER SUMMIT, music emerald_MUS_CAVE_OF_ORIGIN
 	door @lift -> Energy Plant@summit-lift
 
-	person LEON leon#summit @leon, faces right, here if rose lost and not sky clear
+	person LEON leon#summit @leon, faces right, here if rose lost and not plant cleared and not sky clear
 		"Stay BACK! It is not finished yet! It only looks... it only looks SMALL!"
-	person HOP hop#summit @hop, faces up, here if rose lost and not sky clear
+	person HOP hop#summit @hop, faces up, here if rose lost and not plant cleared and not sky clear
 		"LEE! ...{player}, I have the shield. My hands are shaking. It is WARM, {player}. The shield is getting warm."
-	person ETERNATUS ETERNATUS#core @eternatus, faces down, here if rose lost and not sky clear
+	person ETERNATUS ETERNATUS#core @eternatus, faces down, here if rose lost and not plant cleared and not sky clear
 		"Bones like burnt ropes, and in the ribs a red star that beats."
-	scene The Darkest Day   once, talk to ETERNATUS#core, if rose lost and not sky clear
+	scene The Darkest Day   once, talk to ETERNATUS#core, if rose lost and not plant cleared and not sky clear
 		LEON "I have it down to the last bit! One ball! A good ball! NOW!"
 		black
 		sound flee

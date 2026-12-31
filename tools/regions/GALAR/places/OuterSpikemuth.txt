@@ -19,3 +19,23 @@ place Outer Spikemuth   kind route, ground LAYOUT_GALAR_OUTER_SPIKEMUTH, section
 		black
 		MARNIE vanishes
 		light
+
+	trainer OWEN sinnoh_guitarist @26,14, faces up, sees 4
+		TOXTRICITY, OBSTAGOON
+		meet "PIERS once let me tune his guitar! ONE string! Now listen to what became of me!"
+		beaten "Out of tune."
+		talk "Everybody here plays something. The police play the triangle."
+	trainer ANDREA beauty @17,22, faces right, sees 4
+		MARACTUS, ORICORIO
+		meet "I dance against the grey! With THORNS! Tschika!"
+		beaten "The grey has won. No, wait, that was YOU."
+		talk "Before, there were three dance halls here. Now I am one."
+	item Repeat Ball @3,23
+	item Scope Lens @2,9
+	hidden Guard Spec @3,20
+	hidden Guard Spec#at-3-21 @3,21
+	hidden Guard Spec#at-2-22 @2,22
+	hidden Dire Hit @28,21
+	hidden Dire Hit#at-28-23 @28,23
+	hidden Dire Hit#at-29-23 @29,23
+	wild grass: BERGMITE 27, CLOBBOPUS 20, MAREANIE 16, PERRSERKER 13, THIEVUL 10, LIEPARD 8, GREEDENT 5, MORPEKO 2, TOXAPEX 2, JELLICENT 2

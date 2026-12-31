@@ -52,7 +52,7 @@ place Hammerlocke Hills   kind route, ground LAYOUT_GALAR_HAMMERLOCKE_HILLS, sec
 	use den(@den-7, hammerlockehills-7, HATTERENE, HATTERENE)
 	use den(@den-8, hammerlockehills-8, GRIMMSNARL, GRIMMSNARL)
 	use den(@den-9, hammerlockehills-9, ALCREMIE, ALCREMIE)
-	use den(@den-10, hammerlockehills-10, KOMMO, KOMMO_O)
+	use den(@89,9, hammerlockehills-10, KOMMO, KOMMO_O)
 	use den(@den-11, hammerlockehills-11, FROSMOTH, FROSMOTH)
 	use den(@den-12, hammerlockehills-12, VANILLUXE, VANILLUXE)
 	use den(@den-13, hammerlockehills-13, DRAKLOAK, DRAKLOAK)

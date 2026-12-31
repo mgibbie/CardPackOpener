@@ -81,7 +81,7 @@ place Lake of Outrage   kind route, ground LAYOUT_GALAR_LAKE_OF_OUTRAGE, section
 	use den(@den-1, lakeofoutrage-1, DRAGAPULT, DRAGAPULT)
 	use den(@den-2, lakeofoutrage-2, HYDREIGON, HYDREIGON)
 	use den(@den-3, lakeofoutrage-3, URSARING, URSARING)
-	use den(@den-4, lakeofoutrage-4, TYRANITAR, TYRANITAR)
+	use den(@8,36, lakeofoutrage-4, TYRANITAR, TYRANITAR)
 	use den(@den-5, lakeofoutrage-5, HAXORUS, HAXORUS)
 	use den(@den-6, lakeofoutrage-6, GOODRA, GOODRA)
 	use den(@den-7, lakeofoutrage-7, DHELMISE, DHELMISE)

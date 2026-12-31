@@ -57,6 +57,20 @@ place Rose Tower   kind city, ground LAYOUT_GALAR_ROSE_TOWER, section ROSE TOWER
 		door @battle-lift -> Battle Tower@lift   closed until galar champion "This lift is out of order. Somebody has built a rose bed into it."
 		person woman_1#lifthall @15,5, faces left, until galar champion
 			"The lift on the right goes to the roof. There are people in it. There are ALWAYS people in it. They ride up and down. That is their DEPARTMENT."
+		person LEON leon#tower @7,4, faces right, from galar champion
+			"I asked for this tower! It stood EMPTY! Now it is the BATTLE TOWER! And I live right beside the lift, so I can NOT get lost! ...I have been lost twice. Up there wait four of my best, and then ME!"
+		person old_man_2#judge @judge, faces right, from galar champion
+			if friendship 200: "I look at POKéMON the way others look at paintings. Your first one there: MASTERLY. And it knows that you love it. That is in its eyebrows."
+			then: "I look at POKéMON the way others look at paintings. Your first one there: a fine frame. The picture is still being painted. By YOU."
+		person blackbelt#trainer @hyper-trainer, faces down, from galar champion
+			"I train old POKéMON until they feel like young ones. I do it on myself as well. I am a hundred and four."
+		person clerk#tms @tm-shop, faces up, from galar champion
+			sells TM Swords Dance 50000, TM Calm Mind 50000, TM Stealth Rock 50000, TM Trick Room 50000, TM Earthquake 50000, TM Ice Beam 50000
+		person clerk#things @12,12, faces up, from galar champion
+			sells Life Orb 50000, Leftovers 50000, Focus Sash 20000, Choice Band 50000, Assault Vest 50000, Rocky Helmet 30000, Eviolite 30000
+		person NULLA scientist#present @4,11, faces right, from galar champion
+			once: "In the cellar of this house stood a glass box, and in it something sat that had no name. It is all right now, it lives with a family. It left this behind. The CHAMPION should have it." ; give Rare Candy 5
+			then: "It has a name now. It is called BISCUIT."
 
 	room Lift   ground LAYOUT_GALAR_ROSE_TOWER_LIFT
 		door @top -> room Roof@lift   closed until JANE beaten and MATEO beaten and KEVIN beaten and CARLA beaten and ADALYN beaten and JUSTIN beaten "The lift stands still between two floors. It will not go on until everybody in it has had a turn."

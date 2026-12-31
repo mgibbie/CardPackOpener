@@ -69,6 +69,8 @@ place Spikemuth   kind town, ground LAYOUT_GALAR_SPIKEMUTH, section SPIKEMUTH
 		rematch daily, team LIEPARD, TOXICROAK, SCRAFTY, MORPEKO, GRIMMSNARL
 			ask "MORPEKO's hungry. So this will be quick. Ready?"
 			beaten "It ate during the battle. Again."
+	item Choice Specs @item-choice-specs
+	item Max Revive @37,13
 
 	use center @pokemon-center-door
 		use counter()
