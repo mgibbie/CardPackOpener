@@ -22,9 +22,8 @@ place Max Lair   kind building, ground LAYOUT_GALAR_MAX_LAIR, section MAX LAIR, 
 		sells Protein 9800, Iron 9800, Carbos 9800, Calcium 9800, Zinc 9800, HP Up 9800, Premier Ball 200
 	person sinnoh_scientist_f#screen @13,8, faces up
 		"On the screen you see all the paths. There. And there. That one was not there YESTERDAY."
-	person sinnoh_scientist_f#inner @door-scientist, faces down
-		before doormat note: "No entry. We do not know what is behind it. We know only that it knocks."
-		then: "It has stopped knocking. It has OPENED. From the INSIDE. I am going on my break now."
+	person sinnoh_scientist_f#inner @door-scientist, faces down, until doormat note
+		"No entry. We do not know what is behind it. We know only that it knocks."
 	shut @choke-birds, back down, until doormat note "The inner door hums. NO ENTRY, it says. Beneath it somebody has written by hand: PLEASE."
 	trainer PEONY peony#after @peony, faces down, here if light swallowed and doormat note and lair tried
 		SCIZOR, BRONZONG, PERRSERKER, AGGRON, COPPERAJAH
@@ -37,7 +36,7 @@ place Max Lair   kind building, ground LAYOUT_GALAR_MAX_LAIR, section MAX LAIR, 
 			beaten "I am DENTED! And HAPPY!"
 	person PEONIA peonia#after @peonia, faces down, here if light swallowed and doormat note and lair tried
 		"He tells EVERYBODY that I saved the world. I say every time: that was the CHIEF, dad." "...He has knitted partner jumpers. I am wearing mine UNDERNEATH."
-	item Metal Coat#lair @27,11
+	item Metal Coat#lair @25,9
 
 	room Den   ground LAYOUT_GALAR_MAX_LAIR_DEN, music emerald_MUS_CAVE_OF_ORIGIN
 		person SUICUNE SUICUNE#glow @11,13, faces down, here if peony lost and not lair tried

@@ -38,5 +38,5 @@ place Crown Tundra Station   kind building, ground LAYOUT_GALAR_CROWN_TUNDRA_STA
 		"I am taking the train back. I have been taking the train back since yesterday. It is so cosy in here."
 	person rail-m#crown @2,8, faces right
 		ask "Back to WEDGEHURST? The heating is on. In the last carriage. A bit."
-			yes: "Shut the door, please. QUICKLY." ; black ; warp to Wedgehurst Station@24,10
+			yes: "Shut the door, please. QUICKLY." ; black ; warp to Wedgehurst Station@platform
 			no: "Then do your collar up."

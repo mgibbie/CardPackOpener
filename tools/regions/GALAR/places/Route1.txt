@@ -15,8 +15,8 @@ place Route 1   kind route, ground LAYOUT_GALAR_ROUTE1, section ROUTE 1
 		"We are nearly there! LEE is looking for a short cut. There IS no short cut. There is ONE road."
 	standing WOOLOO#road @wooloo-on-the-road
 		"The WOOLOO lies in the road. The road goes round it."
-	standing WOOLOO#gate @22,25
-		"It looks at you through the lilac gate as if YOU were the one shut in."
+	standing WOOLOO#gate @22,27
+		"It is looking back at the lilac gate. The flowers behind it are gone. Nobody has seen anything."
 	item Potion @28,37
 	item Paralyze Heal @27,13
 	item Paralyze Heal#at-23-10 @23,10

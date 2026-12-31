@@ -67,4 +67,3 @@ place Route 5 Viaduct   kind route, ground LAYOUT_GALAR_ROUTE5_VIADUCT, section 
 	item X Special @item-x-sp-atk
 	item Ether @item-absorb-bulb
 	wild grass: STUFFUL 18, DOTTLER 13, SWIRLIX 11, SPRITZEE 11, ESPURR 10, MINCCINO 9, SKWOVET 8, WOBBUFFET 5, NUZLEAF 5, APPLIN 5, LOMBRE 5, DRIFLOON 2, DEWPIDER 2, NINCADA 2, FARFETCHD_GALAR 1, ELDEGOSS 1
-	wild rods: MAGIKARP 70, CHEWTLE 20, GOLDEEN 10

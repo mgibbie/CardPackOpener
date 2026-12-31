@@ -30,7 +30,7 @@ place Honeycalm Sea   kind sea, ground LAYOUT_GALAR_HONEYCALM_SEA, section HONEY
 	use den(@den-7, honeycalmsea-7, LUXRAY, LUXRAY)
 	use den(@den-8, honeycalmsea-8, THIEVUL, THIEVUL)
 	use den(@den-9, honeycalmsea-9, MORPEKO, MORPEKO)
-	use den(@den-10, honeycalmsea-10, RAICHU, RAICHU)
+	use den(@72,45, honeycalmsea-10, RAICHU, RAICHU)
 	hidden Dragon Scale @36,49
 	hidden Pearl @26,46
 	hidden Pearl#at-17-18 @17,18

@@ -32,6 +32,6 @@ place Armor Station   kind building, ground LAYOUT_GALAR_ARMOR_STATION, section 
 		then: "The fins make room when you come past. They have heard about your bear."
 	person rail-m#armor @1,6, faces right
 		ask "The train back to WEDGEHURST. It is always here. The ISLE only has the one."
-			yes: "All aboard. That is you." ; black ; warp to Wedgehurst Station@4,11
+			yes: "All aboard. That is you." ; black ; warp to Wedgehurst Station@platform
 			no: "Then the sun is yours."
-	sign @7,9 "ISLE OF ARMOR. PLEASE DO NOT FEED THE SLOWPOKE. PLEASE DO NOT WAIT FOR THE SLOWPOKE."
+	sign @10,11 "ISLE OF ARMOR. PLEASE DO NOT FEED THE SLOWPOKE. PLEASE DO NOT WAIT FOR THE SLOWPOKE."

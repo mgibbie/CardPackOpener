@@ -3,7 +3,7 @@ place Giant's Seat   kind route, ground LAYOUT_GALAR_GIANTS_SEAT, section GIANT'
 	west -> South Lake Miloch, offset 0
 	north -> North Lake Miloch, offset -46
 
-	sign @23,22 "THE GIANT'S SEAT. PLEASE DO NOT SIT ON IT." "SOMEBODY MIGHT WANT IT BACK."
+	sign @20,24 "THE GIANT'S SEAT. PLEASE DO NOT SIT ON IT." "SOMEBODY MIGHT WANT IT BACK."
 	person hiker#seat @12,31, faces right
 		once: "I have climbed up there! From the top you see everything! And then you have to get down AGAIN, nobody mentions that." ; give Hard Stone
 		then: "I am still practising the getting down."
@@ -60,4 +60,3 @@ place Giant's Seat   kind route, ground LAYOUT_GALAR_GIANTS_SEAT, section GIANT'
 	item Leftovers @43,5
 	berry Persim @23,36
 	wild grass: BRONZOR 14, BEWEAR 12, SNOVER 7, DELIBIRD 6, MACHOP 5, BAREWL 5, MOUNTAM 5, ONIX 4, GASTLY 4, ELECTRIKE 3, MUDBRAY 3, GOLETT 3, DUSKULL 3, MUDSDALE 3, DWEBBLE 3, NUZLEAF 3, LOMBRE 3, SNORUNT 3, QUAGSIRE 3, MANECTRIC 3
-	wild rods: SHELLDER 60, PYUKUMUKU 25, GYARADOS 10, CLOYSTER 5

@@ -16,7 +16,7 @@ place White Hill Station   kind town, ground LAYOUT_GALAR_WHITE_HILL_STATION, se
 				you walk left
 	person clerk#window @shop-window, faces down
 		sells Ultra Ball, Hyper Potion, Max Potion, Revive, Full Heal, Max Repel, Fresh Water, Moomoo Milk
-	person old_man_1#platform @6,12, faces right
+	person old_man_1#platform @16,12, faces right
 		"I have been waiting for my brother for three trains now. He writes that he is waiting for ME. At the other end."
 	person woman_1#hill @22,10, faces up
 		"The CUP is this week. Everybody walks up there, and in the evening everybody comes down again. Except one."

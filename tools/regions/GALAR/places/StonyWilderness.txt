@@ -29,7 +29,7 @@ place Stony Wilderness   kind route, ground LAYOUT_GALAR_STONY_WILDERNESS, secti
 		fight
 	use den(@den-1, stonywilderness-1, GIGALITH, GIGALITH)
 	use den(@den-2, stonywilderness-2, LYCANROC, LYCANROC)
-	use den(@4,15, stonywilderness-3, DUGTRIO, DUGTRIO)
+	use den(@12,16, stonywilderness-3, DUGTRIO, DUGTRIO)
 	use den(@34,9, stonywilderness-4, KROOKODILE, KROOKODILE)
 	use den(@46,9, stonywilderness-5, BARBARACLE, BARBARACLE)
 	use den(@den-6, stonywilderness-6, STEELIX, STEELIX)

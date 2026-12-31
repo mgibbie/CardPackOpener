@@ -140,7 +140,7 @@ place Snowslide Slope   kind route, ground LAYOUT_GALAR_SNOWSLIDE_SLOPE, section
 	use den(@den-9, snowslideslope-9, EISCUE, EISCUE)
 	use den(@den-10, snowslideslope-10, AURORUS, AURORUS)
 	use den(@den-11, snowslideslope-11, SALAMENCE, SALAMENCE)
-	use den(@den-12, snowslideslope-12, METAGROSS, METAGROSS)
+	use den(@30,19, snowslideslope-12, METAGROSS, METAGROSS)
 	use den(@den-13, snowslideslope-13, BEARTIC, BEARTIC)
 	use den(@den-14, snowslideslope-14, FROSLASS, FROSLASS)
 	use den(@den-15, snowslideslope-15, GARCHOMP, GARCHOMP)
@@ -153,4 +153,3 @@ place Snowslide Slope   kind route, ground LAYOUT_GALAR_SNOWSLIDE_SLOPE, section
 	item Revive @50,9
 	hidden PP Up @13,44
 	wild grass: SNOM 29, BELDUM 24, MIME_JR 12, AMAURA 6, SNOPACH 5, ARBLIZEN 5, PHANTUMP 4, WOOLOO 4, DUBWOOL 3, VANILLITE 2, DRUDDIGON 2, CRYOGONAL 2, BEARTIC 2, ARCTOZOLT 2, SNORUNT 2, VANILLISH 2, MORGREM 2, MAGBY 2, MAGMAR 1, SNEASEL 1, METANG 1
-	wild rods: MAGIKARP 45, BASCULIN 40, GYARADOS 15

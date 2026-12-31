@@ -9,7 +9,7 @@ place Giant's Cap   kind route, ground LAYOUT_GALAR_GIANTS_CAP, section GIANT'S 
 	person hiker#cap @28,34, faces up
 		before bike floats: "West of here lies a lake where nobody goes. Nobody I know. Nobody who came back and told me."
 		then: "Your bike floats? Then you can get across to the LAKE OF OUTRAGE! Greet it from me. From a distance."
-	person little_boy#cap @23,48, faces right
+	person little_boy#cap @27,47, faces right
 		"I put my hat next to the giant's hat. Mine is BLUER."
 	person DOTTLER DOTTLER#grass @dottler, faces right
 		"It has not moved for days. It is thinking. When it has finished it will have six spots."
