@@ -1,0 +1,38 @@
+{
+ "name": "AlolaRocketsCastle_UpperRightWing_LysandresRoom",
+ "about": "LYSANDRE's room, wide at its back where two buttons stand, one blue and one orange, and narrow before them: a floor with an orange edge and a sun in it, and the plan of a machine like a flower",
+ "kind": "gym",
+ "sheet": [
+  "hoenn",
+  "AlolaRocketrooms",
+  "Building"
+ ],
+ "marks": {
+  "lysandre-stands": [
+   7,
+   5
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWM",
+  "M...ooooooo...M",
+  "M...ooooooo...M",
+  "M...ooooooo...M",
+  "M...ooooooo...M",
+  "M...ooooooo...M",
+  "MMM.ooooooo.MMM",
+  "XXM.ooooooo.MXX",
+  "XXM.ooooooo.MXX",
+  "XXMMMMMMMMMMMXX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 12, "name": "mat"},
+  {"what": "plan of a flower machine", "x": 5, "y": 1},
+  {"what": "mark in the floor, sun", "x": 5, "y": 5},
+  {"what": "blue button", "x": 1, "y": 5},
+  {"what": "orange button", "x": 11, "y": 5}
+ ]
+}

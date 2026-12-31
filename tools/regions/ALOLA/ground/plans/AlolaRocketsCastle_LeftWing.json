@@ -1,0 +1,276 @@
+{
+ "name": "AlolaRocketsCastle_LeftWing",
+ "about": "ten dark rooms with not one door between them: only round panels of blue light join them, and most of those lead back",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaRocketcastle",
+  "Building"
+ ],
+ "reasons": [
+  {
+   "what": "the same thing more than three times",
+   "why": "ten rooms in one map, furnished from one store"
+  }
+ ],
+ "items": [
+  {
+   "x": 16,
+   "y": 34,
+   "item": "IRON_BALL"
+  },
+  {
+   "x": 40,
+   "y": 16,
+   "item": "GUARD_SPEC"
+  },
+  {
+   "x": 30,
+   "y": 6,
+   "item": "RARE_CANDY"
+  },
+  {
+   "x": 26,
+   "y": 5,
+   "item": "MAX_POTION"
+  },
+  {
+   "x": 1,
+   "y": 10,
+   "item": "FULL_RESTORE"
+  },
+  {
+   "x": 29,
+   "y": 6,
+   "item": "REVIVE"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 24,
+   "y": 31,
+   "who": "ROCKET_M",
+   "faces": "right",
+   "sees": 3
+  },
+  {
+   "x": 32,
+   "y": 20,
+   "who": "ROCKET_F",
+   "faces": "right",
+   "sees": 2
+  },
+  {
+   "x": 42,
+   "y": 19,
+   "who": "ROCKET_M",
+   "faces": "right",
+   "sees": 2
+  },
+  {
+   "x": 42,
+   "y": 9,
+   "who": "ROCKET_F",
+   "faces": "right",
+   "sees": 2
+  },
+  {
+   "x": 23,
+   "y": 9,
+   "who": "ROCKET_M",
+   "faces": "right",
+   "sees": 2
+  },
+  {
+   "x": 15,
+   "y": 8,
+   "who": "ROCKET_F",
+   "faces": "right",
+   "sees": 2
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "who": "ROCKET_M",
+   "faces": "left",
+   "sees": 2
+  }
+ ],
+ "people": [
+  {
+   "x": 43,
+   "y": 33,
+   "who": "ROCKET_M",
+   "faces": "left"
+  },
+  {
+   "x": 29,
+   "y": 18,
+   "who": "ROCKET_F",
+   "faces": "down"
+  },
+  {
+   "x": 21,
+   "y": 19,
+   "who": "ROCKET_M",
+   "faces": "right"
+  },
+  {
+   "x": 23,
+   "y": 18,
+   "who": "ROCKET_F",
+   "faces": "down"
+  },
+  {
+   "x": 17,
+   "y": 20,
+   "who": "ROCKET_M",
+   "faces": "right"
+  }
+ ],
+ "marks": {
+  "electrode-loop": [
+   26,
+   34
+  ],
+  "electrode-true-way": [
+   43,
+   8
+  ],
+  "persians": [
+   5,
+   20
+  ],
+  "golbats": [
+   33,
+   8
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWMMWWWWWWWWMMWWWWWWWMMWWWWWWWWMMWWWWWWWM",
+  "MWWWWWWWMMWWWWWWWWMMWWWWWWWMMWWWWWWWWMMWWWWWWWM",
+  "MWWWWWWWMMWWWWWWWWMMWWWWWWWMMWWWWWWWWMMWWWWWWWM",
+  "M..rrr..MM........MM....=..MM..=.....MM.......M",
+  "M..rrr..MM...rr...MM....=..MM..=.....MM.......M",
+  "M..rrr..MM...rr...MM....=..MM..=.....MM.......M",
+  "M..rrr..MM.rrrrrr.MM....===MM..=.....MM.......M",
+  "M.......MM.rrrrrr.MM.......MM===.....MM.......M",
+  "M.......MM...rr...MM.......MM........MM.......M",
+  "M.......MM........MM.......MM........MM.......M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWMMWWWWWWWWWWWWWWWWWWWWWWWWWMMWWWWWWWWM",
+  "MWWWWWWWWMMWWWWWWWWWWWWWWWWWWWWWWWWWMMWWWWWWWWM",
+  "MWWWWWWWWMMWWWWWWWWWWWWWWWWWWWWWWWWWMMWWWWWWWWM",
+  "M........MM........=..=.=..=..=.....MM........M",
+  "M........MM........=..=.=..=..=.....MM........M",
+  "M........MM........=.......=........MM........M",
+  "M...rr...MM.rrrrrr.=.rrrrr.=.rrrrr..MM...=....M",
+  "M...rr...MM.rrrrrr.=.rrrrr.=.rrrrr..MM...=....M",
+  "M...rr...MM.....=..=..=.=..=..=.....MM...=....M",
+  "M...rr...MM.....=..=..=.=..=..=.....MM...=....M",
+  "M...rr...MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "M...rr...MXXXXXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "M...rr...MXXXXXMWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWM",
+  "M...rr...MXXXXXMWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWM",
+  "M........MXXXXXMWWWWWWWWWWWWWWWMMWWWWWWWWWWWWWM",
+  "M........MXXXXXM...............MM.............M",
+  "M........MXXXXXM...............MM.............M",
+  "MMMMMMMMMMXXXXXM...............MM....rrrr.....M",
+  "XXXXXXXXXXXXXXXM...............MM....rrrr.....M",
+  "XXXXXXXXXXXXXXXM====...........MM....rrrr.....M",
+  "XXXXXXXXXXXXXXXM...=...........MM....rrrr.....M",
+  "XXXXXXXXXXXXXXXM...=...........MM....rrrr.....M",
+  "XXXXXXXXXXXXXXXM...=...........MM....rrrr.....M",
+  "XXXXXXXXXXXXXXXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 38, "y": 36, "name": "way-in"},
+  {"what": "panel of light", "x": 34, "y": 29, "name": "pad-1-north-west"},
+  {"what": "panel of light", "x": 34, "y": 34, "name": "pad-1-south-west"},
+  {"what": "panel of light", "x": 44, "y": 34, "name": "pad-1-south-east"},
+  {"what": "window of a red night", "x": 38, "y": 25},
+  {"what": "banner with an R", "x": 35, "y": 25},
+  {"what": "banner with an R", "x": 41, "y": 25},
+  {"what": "column with red bands", "x": 35, "y": 30},
+  {"what": "column with red bands", "x": 41, "y": 30},
+  {"what": "torch", "x": 44, "y": 28},
+  {"what": "crate with an R", "x": 43, "y": 31},
+  {"what": "panel of light", "x": 29, "y": 29, "name": "pad-2-in"},
+  {"what": "panel of light", "x": 28, "y": 34, "name": "pad-2-out"},
+  {"what": "panel of light", "x": 17, "y": 35, "name": "pad-2-closet"},
+  {"what": "crate with an R", "x": 16, "y": 28},
+  {"what": "crate with an R", "x": 18, "y": 28},
+  {"what": "crate with an R", "x": 20, "y": 28},
+  {"what": "crate with an R", "x": 16, "y": 30},
+  {"what": "crate with an R", "x": 18, "y": 30},
+  {"what": "empty cage", "x": 23, "y": 28},
+  {"what": "crate with an R", "x": 21, "y": 33},
+  {"what": "crate with an R", "x": 23, "y": 33},
+  {"what": "window of a red night", "x": 26, "y": 25},
+  {"what": "banner with an R", "x": 18, "y": 25},
+  {"what": "panel of light", "x": 35, "y": 19, "name": "pad-3-right-in"},
+  {"what": "panel of light", "x": 29, "y": 16, "name": "pad-3-right-north-west"},
+  {"what": "panel of light", "x": 29, "y": 22, "name": "pad-3-right-south-west"},
+  {"what": "panel of light", "x": 26, "y": 19, "name": "pad-3-middle-in"},
+  {"what": "panel of light", "x": 23, "y": 16, "name": "pad-3-middle-north"},
+  {"what": "panel of light", "x": 20, "y": 19, "name": "pad-3-middle-back"},
+  {"what": "panel of light", "x": 23, "y": 22, "name": "pad-3-middle-south"},
+  {"what": "panel of light", "x": 18, "y": 19, "name": "pad-3-left-in"},
+  {"what": "panel of light", "x": 17, "y": 22, "name": "pad-3-left-south-east"},
+  {"what": "great red R", "x": 21, "y": 13},
+  {"what": "window of a red night", "x": 14, "y": 13},
+  {"what": "window of a red night", "x": 31, "y": 13},
+  {"what": "red sofa", "x": 32, "y": 16},
+  {"what": "desk of switches", "x": 12, "y": 16},
+  {"what": "crate with an R", "x": 12, "y": 21},
+  {"what": "crate with an R", "x": 33, "y": 21},
+  {"what": "panel of light", "x": 44, "y": 21, "name": "pad-4-in"},
+  {"what": "panel of light", "x": 39, "y": 21, "name": "pad-4-out"},
+  {"what": "red sofa", "x": 43, "y": 16},
+  {"what": "banner with an R", "x": 39, "y": 13},
+  {"what": "window of a red night", "x": 43, "y": 13},
+  {"what": "torch", "x": 38, "y": 16},
+  {"what": "panel of light", "x": 4, "y": 28, "name": "pad-5-in"},
+  {"what": "panel of light", "x": 4, "y": 17, "name": "pad-5-out"},
+  {"what": "red cat, asleep", "x": 1, "y": 17},
+  {"what": "red cat, asleep", "x": 6, "y": 17},
+  {"what": "red cat, asleep", "x": 1, "y": 23},
+  {"what": "red cat, asleep", "x": 6, "y": 23},
+  {"what": "banner with an R", "x": 4, "y": 13},
+  {"what": "panel of light", "x": 44, "y": 9, "name": "pad-6-in"},
+  {"what": "panel of light", "x": 39, "y": 9, "name": "pad-6-out"},
+  {"what": "tank of red light", "x": 39, "y": 4},
+  {"what": "empty cage", "x": 41, "y": 4},
+  {"what": "tank of red light", "x": 44, "y": 4},
+  {"what": "banner with an R", "x": 41, "y": 1},
+  {"what": "panel of light", "x": 35, "y": 9, "name": "pad-7-in"},
+  {"what": "panel of light", "x": 30, "y": 10, "name": "pad-7-out"},
+  {"what": "panel of light", "x": 29, "y": 5, "name": "pad-7-closet"},
+  {"what": "column with red bands", "x": 34, "y": 4},
+  {"what": "window of a red night", "x": 32, "y": 1},
+  {"what": "torch", "x": 33, "y": 4},
+  {"what": "panel of light", "x": 25, "y": 10, "name": "pad-8-in"},
+  {"what": "panel of light", "x": 21, "y": 9, "name": "pad-8-out"},
+  {"what": "panel of light", "x": 25, "y": 5, "name": "pad-8-closet"},
+  {"what": "crate with an R", "x": 20, "y": 4},
+  {"what": "crate with an R", "x": 20, "y": 6},
+  {"what": "banner with an R", "x": 22, "y": 1},
+  {"what": "panel of light", "x": 17, "y": 7, "name": "pad-9-in"},
+  {"what": "panel of light", "x": 13, "y": 4, "name": "pad-9-north"},
+  {"what": "panel of light", "x": 13, "y": 10, "name": "pad-9-south"},
+  {"what": "panel of light", "x": 10, "y": 7, "name": "pad-9-west"},
+  {"what": "torch", "x": 10, "y": 4},
+  {"what": "torch", "x": 17, "y": 4},
+  {"what": "torch", "x": 10, "y": 8},
+  {"what": "torch", "x": 17, "y": 8},
+  {"what": "great red R", "x": 11, "y": 1},
+  {"what": "panel of light", "x": 4, "y": 9, "name": "pad-10-in"},
+  {"what": "black door", "x": 3, "y": 1, "name": "archies-room-door"},
+  {"what": "torch", "x": 2, "y": 4},
+  {"what": "torch", "x": 6, "y": 4},
+  {"what": "banner with an R", "x": 1, "y": 1},
+  {"what": "banner with an R", "x": 6, "y": 1}
+ ]
+}

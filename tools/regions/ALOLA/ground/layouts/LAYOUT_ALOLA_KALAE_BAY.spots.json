@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_KALAE_BAY","spots":{"photo-spot":[29,16],"bottle":[20,11],"slowpoke-1":[8,15],"slowpoke-2":[26,20],"slowpoke-3":[16,11],"bagon":[29,11],"fly-landing":[9,11],"bay-board":[30,16]},"doors":{"cave-mouth":{"at":[[8,8]],"from":"up"}},"areas":{},"edges":{"south":{"from":4,"to":17}}}

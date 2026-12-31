@@ -1,0 +1,34 @@
+{
+ "name": "AlolaRoute13_MotelRoom1",
+ "about": "the last room of LOOKER: string runs from pin to pin across a map of the islands, the table with two cups, one of them full, is drawn up under it and the stools are pushed back in haste; the bed nobody has slept in stands at the far wall, files and a lamp lie by the door",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaMotel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".rrrrr...",
+  ".rrrrr...",
+  ".rrrrr...",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 6, "y": 7, "name": "mat"},
+  {"what": "map with a string", "x": 1, "y": 0},
+  {"what": "window", "x": 7, "y": 0},
+  {"what": "table with two cups", "x": 2, "y": 4},
+  {"what": "stool", "x": 1, "y": 3},
+  {"what": "stool", "x": 5, "y": 5},
+  {"what": "lilac bed next to the wall", "x": 6, "y": 2},
+  {"what": "table with a lamp and a file", "x": 0, "y": 6},
+  {"what": "plant by the wall", "x": 0, "y": 1}
+ ],
+ "marks": {
+  "looker": [3, 3]
+ }
+}

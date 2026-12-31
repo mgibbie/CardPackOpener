@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_PONI_GROVE","spots":{"zossie":[23,12],"soliera":[28,14],"net":[25,7],"first-beast":[25,13],"second-beast":[27,15]},"doors":{},"areas":{"choke-grove":[24,8,26,8]},"edges":{"south":{"from":10,"to":12},"north":{"from":24,"to":26}}}

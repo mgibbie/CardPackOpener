@@ -1,0 +1,45 @@
+{
+ "name": "AlolaPokemonLeague_Hub_ThroneRoom",
+ "about": "The throne room on the roof of Alola: five bright lanes, one an island and the widest for you, rise side by side to a round dais with a throne, and behind it nothing but a yellow sky",
+ "kind": "gym",
+ "sheet": ["hoenn", "AlolaSkythrone", "Building"],
+ "plan": [
+  "XXXMMMMMMMMMMMMMMMMMXXXX",
+  "XXXMWWWWWWWWWWWWWWWMXXXX",
+  "MMMMWWWWWWWWWWWWWWWMMMMX",
+  "MWWWWWWWWWWWWWWWWWWWWWMX",
+  "MWWW...............WWWMX",
+  "MWWW...............WWWMX",
+  "M.....................MX",
+  "M.....................MX",
+  "M.....................MX",
+  "M.vv...............vv.MX",
+  "M.vv...............vv.MX",
+  "M.vv...............vv.MX",
+  "M.vv...............vv.MX",
+  "M.vv..vv..vvv..vv..vv.MX",
+  "M.vv..vv..vvv..vv..vv.MX",
+  "M.vv..vv..vvv..vv..vv.MX",
+  "MMM...vv..vvv..vv...MMMX",
+  "XXM...vv..vvv..vv...MXXX",
+  "XXMMM.....vvv.....MMMXXX",
+  "XXXXM.....vvv.....MXXXXX",
+  "XXXXMMM.........MMMXXXXX",
+  "XXXXXXMMMMM..MMMMXXXXXXX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 11, "y": 21, "name": "mat"},
+  {"what": "throne on its round dais", "x": 6, "y": 4},
+  {"what": "cloud", "x": 5, "y": 1},
+  {"what": "cloud", "x": 9, "y": 1},
+  {"what": "door", "x": 15, "y": 1, "name": "hall-of-fame-door"},
+  {"what": "lamp of the sun", "x": 5, "y": 13},
+  {"what": "lamp of the sun", "x": 17, "y": 13},
+  {"what": "lamp of the sun", "x": 8, "y": 16},
+  {"what": "lamp of the sun", "x": 14, "y": 16}
+ ],
+ "reasons": [
+  {"what": "lamp of the sun", "why": "two pairs, one at each step of the fan of lanes"}
+ ],
+ "marks": {"champion": [11, 13]}
+}

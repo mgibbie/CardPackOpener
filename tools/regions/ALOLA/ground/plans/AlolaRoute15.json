@@ -1,0 +1,408 @@
+{
+ "name": "AlolaRoute15",
+ "about": "Route 15: bright shallow sea in a ring of grey rock with green islets in it, each of its own shape: one with a surf hut, one with a lagoon, one that is only sand; a beach in the east, the far shore of the Aether House in the north, a gap in the northern rocks where a raft lies",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "AlolaHeadland"
+ ],
+ "moves": [
+  "surf",
+  "sharpedo"
+ ],
+ "plan": [
+  "CCCCCCCCCC~w~CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCC~w~CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCC~w~CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCssssCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCC~w~CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCbbbbCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCC~w~CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCsssbbbbbbbbCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCC~~~~~www~~~~CCCCCCCCC~~~~~~~CCCCCCC~~bsssbbbbbbbbCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCC~wwwwwwwwww~CCCCCCCCC~wwwww~CCCCCCC~~bbssbbbbbbb~CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "~~~~~wwwwwwwwwwww~~~~~~~~~~~~~~~~~~~~~~~w~~bbbbbbb~~~~~~~~~~~~CCCCCCCCCCCCCCCCCC",
+  "wwwwwwwwwwwwwwwwwwwwwwww~~~~~~~~~~~~wwwwww~~~~~~~~~~~~wwwwwww~CCCCCCCCCCCCCCCCCC",
+  "www~~wwwwwwwwwwwwwwwwww~~~~bbbbbbbb~~wwwwwww~~~~~~~wwwwwwwwww~CCCCCCCCCCCCCCCCCC",
+  "ww~CC~wwwwwwwwwwwwwwww~~~bbb....bbb~~~~~~wwwwwwwwwwwwww~~~~~~~~~~~~~~CCCCCCCCCCC",
+  "ww~CC~wwwwwwwwwwwwwwww~~~b....,,,,bb~~CCC~wwwwwwwwwwww~~bbbbb~~wwwww~CCCCCCCCCCC",
+  "ww~CC~wwwwwwwwww~~~~~~~~bb.....,,,,b~~CCC~wwwwwwwwwww~~~bsssb~~~wwww~CCCCCCCCCCC",
+  "www~~ww~~~~~~~~~~~~~~~~~~bb...,,,,bb~~~~~wwwwwwwwwww~~~bbsssbb~~~www~~~~bbCCCCCC",
+  "wwwww~~~~~~~~~~~bbbbb~~~~~bbb..bbbb~~~wwwwwwwwwwwwww~~~bbbsbb~~~www~~~bbbbCCCCCC",
+  "wwww~~~~bbbbbbbbbsssb~~~~~~~bbbb~~~~~ww~~~~~~~~~~wwww~~~~bbb~~~ww~~~~bbbbbCCCCCC",
+  "www~~~bbb......bbsssbb~~~~~~~~~~~~~~w~~~~~~~~~~~~~~~ww~~~~~~~~w~~~~~bbbbbbb..CCC",
+  "ww~~~bb.........bssbbb~CCC~~~~~~~ww~~~~~bbbbbbbb~~~~~www~~~~CC~~~~bbbbbbb....CCC",
+  "ww~~~bb...........bb~~~CCC~wwwwwww~~~~bbb.bbbbbbbbb~~~wwwww~CC~~bbbbbbbb.....CCC",
+  "www~~~b............bb~~CCC~wwwwww~~~bbb,,bb~~~bbb.bb~~~wwwww~~~~bbbbbbb......CCC",
+  "www~~~bb........,,..b~~~~~www~~ww~~~b,,,bb~~~~~~b..bb~~~w~~~~~bbbbbbbbb......CCC",
+  "wwww~~~b..sss.,,,,,bb~~~wwww~CC~w~~~bb,,b~~~~~~bb...b~~~~CC~~~bbbbbbbbbbb....CCC",
+  "www~~~bb..sss.,,,bbb~~~wwwww~CC~ww~~~b,,bbb~~~~bsssbb~~~~CC~~bbbbbbbbbbsssssssss",
+  "w~~~~~bbb.sss.bbbb~~~~wwwwww~CC~ww~~~bbb..bb~~~bsssb~~~ww~~~~bbbbbbbbbbsssssssss",
+  "~CCC~~~~bbbbbbbb~~~~~wwwwwwww~~wwww~~~~bb..b~~~bssbb~~wwwww~~~bbbbbbbbbsssssssss",
+  "~CCC~~~~~bbbbb~~~~~wwwwwwwwwwwwwwwww~~~~bbbb~~~bbbb~~wwwwww~~~bbbsssbbbbbb,,,.CC",
+  "~CCC~ww~~~~~~~~~~wwwwwwwwwwwwwwww~~~ww~~~~~~~~~~~~~~ww~~~~~~~~~bbsssbbbb.,,,,.CC",
+  "~CCC~www~~~~~~~wwww~~~~~~~wwwwww~CCC~ww~~~~~~w~~~~ww~~~~bbbbbb~~bbssbbb..,,,,,CC",
+  "w~~~wwwwwwwwwwwww~~~~~~~~~~~~~~~~CCC~wwwwwwwwwwwwww~~~~bbbbbbb~~~bbbbbb...,,,,CC",
+  "wwwwwwwwwwwwww~~~~~~bbbbbbbbbbbb~CCC~wwwwwwwwwwwww~~~bbb.TTTTbb~~~bbbbbbb.....CC",
+  "wwwwwwwwwwwww~CC~~bbb,,,.bbbbbbbb~~~wwwwwwwwwwwww~~~bb...TTTT.bb~~~bbbbbbb....CC",
+  "wwwwwwwwwwwww~CC~~bb,,,,,,..TTTTb~~~wwwwwwwwwwwww~~~bb.....TTTTbb~~~~bbbbbbCCCCC",
+  "~~~~~~wwwwwwww~~~~~bbbb,,,,.TTTTbb~~~wwwwwwwwwwwww~~~bb....TTTTbb~~~~~bbbbbCCCCC",
+  "CCCCCC~wwwwwwwwww~~~~~bbbbb......bb~~~wwwwwwwwwwwww~~~bbbbbbbbbb~~~w~~CCCCCCCCCC",
+  "CCCCCC~wwwwwwwwwww~~~~~~~~bbbbbbbb~~~~~~wwoowwoow~~~~~~~bbbbb~~~~~www~CCCCCCCCCC",
+  "CCCCCC~wwwwwwwwwwwwww~~~~~~~~~~~~~~CCCCCoowwwwwwoCCC~~~~~~~~~~~~~wwww~CCCCCCCCCC",
+  "CCCCCC~wwwwwwwwwwwwwwwwww~~~~~~~~~~CCCCC~~~~~~~w~CCC~ww~~~~~~~wwww~~~~CCCCCCCCCC",
+  "CCCCCC~~~~~wwwwwwwwwwwwwwwww~~~www~CCCCC~~~~~~~~~CCC~wwwwwwwwwwww~CCCCCCCCCCCCCC",
+  "CCCCCCCCCCC~wwwwwwwwwwwwwww~CCC~wwoCCCCC~~bbbb~~~CCC~wwww~~~wwwww~CCCCCCCCCCCCCC",
+  "CCCCCCCCCCC~wwwwwwwww~~wwww~CCC~oo~CCCCC~bbbbbb~~CCC~~ww~CCC~wwww~CCCCCCCCCCCCCC",
+  "CCCCCCCCCCC~~~~~~www~CC~oow~CCCowww~~CCC~~bbbbb~~CCCCC~w~CCC~wwwooCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCowwoCCowwooCCC~wwww~CCC~~~~~~~~~CCCCC~ooCCCowooww~~~~~CCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC~oo~CC~wwww~~~wwwww~CCC~~~~~~~~~CCCCCow~CCC~owwwwwwww~CCCCCCCCC",
+  "CCCCCCCCCCCCCCCCC~www~~wwwwwwwwwwwww~CCC~wwwwwww~CCCCC~ww~~~wwwwwwwwww~CCCCCCCCC"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [0, 6],
+   [4, 6],
+   [4, 4],
+   [9, 4],
+   [9, 0]
+  ],
+  [
+   [13, 0],
+   [13, 4],
+   [17, 4],
+   [17, 6],
+   [25, 6],
+   [25, 4],
+   [33, 4],
+   [33, 6],
+   [39, 6],
+   [39, 4],
+   [42, 4],
+   [42, 3],
+   [45, 3],
+   [45, 0]
+  ],
+  [
+   [50, 0],
+   [50, 3],
+   [54, 3],
+   [54, 6],
+   [62, 6],
+   [62, 9],
+   [69, 9],
+   [69, 12],
+   [74, 12],
+   [74, 15],
+   [77, 15],
+   [77, 21],
+   [79, 21],
+   [79, 0]
+  ],
+  [
+   [78, 25],
+   [78, 31],
+   [75, 31],
+   [75, 33],
+   [70, 33],
+   [70, 37],
+   [66, 37],
+   [66, 40],
+   [71, 40],
+   [71, 43],
+   [79, 43],
+   [79, 25]
+  ],
+  [
+   [0, 33],
+   [0, 43],
+   [16, 43],
+   [16, 41],
+   [10, 41],
+   [10, 38],
+   [5, 38],
+   [5, 33]
+  ],
+  {
+   "points": [
+    [0, 0],
+    [0, 2],
+    [5, 2],
+    [5, 1],
+    [7, 1],
+    [7, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [15, 0],
+    [15, 2],
+    [20, 2],
+    [20, 3],
+    [23, 3],
+    [23, 1],
+    [35, 1],
+    [35, 3],
+    [37, 3],
+    [37, 1],
+    [40, 1],
+    [40, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [57, 0],
+    [57, 3],
+    [65, 3],
+    [65, 6],
+    [72, 6],
+    [72, 9],
+    [77, 9],
+    [77, 12],
+    [79, 12],
+    [79, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [[73, 36], [73, 40], [74, 40], [74, 43], [79, 43], [79, 36]],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 36],
+    [0, 41],
+    [7, 41],
+    [7, 40],
+    [3, 40],
+    [3, 36]
+   ],
+   "narrow": true
+  },
+  [
+   [35, 35],
+   [35, 39],
+   [37, 39],
+   [37, 43],
+   [39, 43],
+   [39, 35]
+  ],
+  [
+   [49, 35],
+   [49, 43],
+   [53, 43],
+   [53, 40],
+   [51, 40],
+   [51, 35]
+  ],
+  {
+   "points": [
+    [23, 17],
+    [23, 19],
+    [25, 19],
+    [25, 17]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [29, 21],
+    [29, 23],
+    [30, 23],
+    [30, 21]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [33, 27],
+    [33, 29],
+    [35, 29],
+    [35, 27]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [34, 27],
+    [34, 28],
+    [35, 28],
+    [35, 27]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [57, 21],
+    [57, 22],
+    [58, 22],
+    [58, 21]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [1, 24],
+    [1, 27],
+    [3, 27],
+    [3, 24]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [3, 10],
+    [3, 12],
+    [4, 12],
+    [4, 10]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [38, 11],
+    [38, 12],
+    [40, 12],
+    [40, 11]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [14, 30],
+    [14, 31],
+    [15, 31],
+    [15, 30]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [60, 17],
+    [60, 18],
+    [61, 18],
+    [61, 17]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [21, 40],
+    [21, 42],
+    [22, 42],
+    [22, 40]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [28, 38],
+    [28, 41],
+    [30, 41],
+    [30, 38]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [29, 38],
+    [29, 39],
+    [30, 39],
+    [30, 38]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [57, 39],
+    [57, 42],
+    [59, 42],
+    [59, 39]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [57, 39],
+    [57, 40],
+    [58, 40],
+    [58, 39]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "beach hut", "x": 9, "y": 16},
+  {"what": "palm", "x": 17, "y": 15},
+  {"what": "palm", "x": 57, "y": 12},
+  {"what": "palm", "x": 48, "y": 22},
+  {"what": "palm", "x": 73, "y": 17},
+  {"what": "palm", "x": 65, "y": 25},
+  {"what": "palm", "x": 43, "y": 4},
+  {"what": "hibiscus", "x": 8, "y": 21},
+  {"what": "hibiscus", "x": 50, "y": 20},
+  {"what": "hibiscus", "x": 76, "y": 21},
+  {"what": "hibiscus", "x": 20, "y": 31},
+  {"what": "fern", "x": 27, "y": 12},
+  {"what": "fern", "x": 53, "y": 30},
+  {"what": "fern", "x": 73, "y": 29},
+  {"what": "small rock", "x": 28, "y": 10},
+  {"what": "boulder", "x": 33, "y": 10},
+  {"what": "boulder", "x": 74, "y": 30},
+  {"what": "boulder", "x": 51, "y": 5}
+ ],
+ "exits": [
+  {"side": "right", "from": 22, "to": 24},
+  {"side": "up", "from": 46, "to": 49},
+  {"side": "up", "from": 10, "to": 12}
+ ],
+ "items": [
+  {"x": 19, "y": 20, "item": "TM93"},
+  {"x": 76, "y": 17, "item": "DIVE_BALL"},
+  {"x": 29, "y": 13, "item": "HYPER_POTION"},
+  {"x": 51, "y": 21, "item": "NORMAL_GEM"},
+  {"x": 60, "y": 13, "item": "STARDUST"},
+  {"x": 44, "y": 39, "item": "LUXURY_BALL"}
+ ],
+ "hidden": [
+  {"x": 32, "y": 32, "item": "PEARL"}
+ ],
+ "trainers": [
+  {"x": 66, "y": 21, "who": "ACE_TRAINER_M", "faces": "left", "sees": 4},
+  {"x": 67, "y": 26, "who": "GRUNT_M", "faces": "left", "sees": 3},
+  {"x": 47, "y": 5, "who": "WOMAN_5", "faces": "down", "sees": 2},
+  {"x": 44, "y": 4, "who": "EXPERT_F", "faces": "down", "sees": 2},
+  {"x": 55, "y": 25, "who": "SWIMMER_M", "faces": "left", "sees": 4},
+  {"x": 41, "y": 24, "who": "ACE_TRAINER_F", "faces": "right", "sees": 2},
+  {"x": 32, "y": 17, "who": "SWIMMER_F", "faces": "down", "sees": 4},
+  {"x": 20, "y": 27, "who": "SWIMMER_M", "faces": "right", "sees": 4},
+  {"x": 48, "y": 29, "who": "SWIMMER_F", "faces": "up", "sees": 4},
+  {"x": 15, "y": 22, "who": "SURFER", "faces": "down", "sees": 2},
+  {"x": 23, "y": 32, "who": "TUBER_F", "faces": "up", "sees": 2}
+ ],
+ "people": [
+  {"x": 15, "y": 20, "who": "SURFER_2", "faces": "left"}
+ ],
+ "signs": [
+  {"x": 74, "y": 21, "board": "wooden board", "name": "route-sign"}
+ ],
+ "blocks": [
+  {"x": 44, "y": 34, "what": "sharpedo"},
+  {"x": 45, "y": 34, "what": "sharpedo"}
+ ],
+ "reasons": [
+  {"what": "beach hut", "why": "a surf hut nobody opens: the surfer sits before it"}
+ ],
+ "marks": {
+  "surf-hut": [14, 20],
+  "grimsley": [70, 20],
+  "raft": [11, 4],
+  "guzma": [51, 4],
+  "landing": [68, 23],
+  "sandygast": [58, 14]
+ },
+ "areas": {
+  "choke-plumeria2-raft": [10, 2, 12, 2],
+  "sharpedo-rocks": [44, 34, 45, 34]
+ }
+}

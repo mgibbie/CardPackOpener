@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_HAINA_DESERT_THIRD","spots":{"doorway":[16,13]},"doors":{"west":{"at":[[0,13],[0,14],[0,15],[0,16]],"from":"left"},"north":{"at":[[23,0],[24,0],[25,0],[26,0]],"from":"up"},"south":{"at":[[7,23],[8,23],[9,23],[10,23]],"from":"down"}},"areas":{"rubble-south":[7,20,10,22]},"edges":{}}

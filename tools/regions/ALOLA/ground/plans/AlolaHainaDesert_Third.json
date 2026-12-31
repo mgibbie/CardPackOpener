@@ -1,0 +1,92 @@
+{
+ "name": "AlolaHainaDesert_Third",
+ "about": "Haina Desert, the third room: one great dune of sandstone fills the middle, and out of it looks the head of a doorway the sand has filled to the threshold; four stones stand by the north side, rubble shuts the south",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaDesert"
+ ],
+ "map": {"weather": "WEATHER_SANDSTORM"},
+ "warps": [
+  {"x": 0, "y": 13, "name": "west", "from": "left"},
+  {"x": 0, "y": 14, "name": "west", "from": "left"},
+  {"x": 0, "y": 15, "name": "west", "from": "left"},
+  {"x": 0, "y": 16, "name": "west", "from": "left"},
+  {"x": 23, "y": 0, "name": "north", "from": "up"},
+  {"x": 24, "y": 0, "name": "north", "from": "up"},
+  {"x": 25, "y": 0, "name": "north", "from": "up"},
+  {"x": 26, "y": 0, "name": "north", "from": "up"},
+  {"x": 7, "y": 23, "name": "south", "from": "down"},
+  {"x": 8, "y": 23, "name": "south", "from": "down"},
+  {"x": 9, "y": 23, "name": "south", "from": "down"},
+  {"x": 10, "y": 23, "name": "south", "from": "down"}
+ ],
+ "plan": [
+  "AAAAAAAAAAAAAAAAAAAAAAAssssAAAAA",
+  "AAAAAAAAAAAAAAAAAAAAAAAssssAAAAA",
+  "AAAAAAAAAAAAADDDDDDDDDDssssAAAAA",
+  "AAAAAADDDDDDDDDDDDDDDDDDsssAAAAA",
+  "AAAAAADDDDDDDDDDDDDDDDDDDDDAAAAA",
+  "AAAADDDDDDDDDAAAAAAAADDDDDDDDAAA",
+  "AAAADDDDDDDAAAAAAAAAAADDDDDDDAAA",
+  "AAAADDDDDDAAAAAAAAAAAAADDDDDDAAA",
+  "AAAADDDDDDAAAADDDDDAAAAADDDDDAAA",
+  "AADDDDDDDAAAADDDDDDDAAADDDDDDAAA",
+  "AADDDDDDDAAAADDDDDDDAAADDDDDDDAA",
+  "AADDDDDDDDAAADDDDDDDDAADDDDDDDAA",
+  "AADDDDDDDDDDDDDsssDDDDDDDDDDDDAA",
+  "sssssDDDDDDDDsssssssDDDDDDDDDDAA",
+  "ssssssDDDDDDDssssssDDDDDDDDDDDAA",
+  "sssssDDDDDDDDDDssssDDDDAAAAADDAA",
+  "ssssDDDDDDDDDDDDssDDDDDAAAAADDAA",
+  "AAADDDDDDDDDDDDDDDDDDDDDAADDDAAA",
+  "AAADDDDDssDDDDDDDDDDDDDDDDDDDAAA",
+  "AAADDDDDsssDDDDDDDDDDDDDDDDAAAAA",
+  "AAADDDDssssDDDDDDDDDDDDAAAAAAAAA",
+  "AAAAAAAssssAAAAADDDDDDDAAAAAAAAA",
+  "AAAAAAAssssAAAAAAAAAAAAAAAAAAAAA",
+  "AAAAAAAssssAAAAAAAAAAAAAAAAAAAAA"
+ ],
+ "stamps": [
+  {"what": "ruin door under sand on dunes", "x": 13, "y": 9},
+  {"what": "flat stones on dunes", "x": 19, "y": 2},
+  {"what": "flat stones on dunes", "x": 20, "y": 2},
+  {"what": "flat stones on dunes", "x": 21, "y": 2},
+  {"what": "flat stones on dunes", "x": 22, "y": 2},
+  {"what": "leaning pillar on dunes", "x": 11, "y": 13},
+  {"what": "buried pillar on dunes", "x": 20, "y": 13},
+  {"what": "fallen pillar on dunes", "x": 17, "y": 18},
+  {"what": "buried pillar on dunes", "x": 6, "y": 5},
+  {"what": "cactus on dunes", "x": 24, "y": 12},
+  {"what": "cactus on dunes", "x": 5, "y": 11},
+  {"what": "dry bush on dunes", "x": 8, "y": 9},
+  {"what": "dry bush on dunes", "x": 27, "y": 12},
+  {"what": "dry bush on dunes", "x": 5, "y": 17},
+  {"what": "bones on dunes", "x": 12, "y": 17},
+  {"what": "boulder on sand", "x": 8, "y": 4},
+  {"what": "boulder on sand", "x": 26, "y": 6},
+  {"what": "boulder on sand", "x": 28, "y": 18},
+  {"what": "dry bush on dunes", "x": 14, "y": 16},
+  {"what": "dry bush on dunes", "x": 25, "y": 9},
+  {"what": "rubble 2", "x": 7, "y": 20},
+  {"what": "rubble 1", "x": 9, "y": 20},
+  {"what": "rubble 2", "x": 10, "y": 20},
+  {"what": "rubble 1", "x": 7, "y": 21},
+  {"what": "rubble 2", "x": 8, "y": 21},
+  {"what": "rubble 1", "x": 10, "y": 21},
+  {"what": "rubble 2", "x": 8, "y": 22},
+  {"what": "rubble 1", "x": 9, "y": 22}
+ ],
+ "items": [
+  {"x": 25, "y": 18, "item": "BIG_NUGGET"}
+ ],
+ "people": [
+  {"x": 18, "y": 14, "who": "GENTLEMAN", "faces": "left", "name": "stone-man"}
+ ],
+ "marks": {
+  "doorway": [16, 13]
+ },
+ "areas": {
+  "rubble-south": [7, 20, 10, 22]
+ }
+}

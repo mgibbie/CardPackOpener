@@ -1,0 +1,41 @@
+{
+ "name": "AlolaPokemonLeague_Hub",
+ "about": "The hub of the League: a round hall of ice and glass with four doors, one a master, and in the middle a disc of light that lifts you to the throne when all four are beaten",
+ "kind": "hall",
+ "sheet": ["hoenn", "AlolaSummit", "Building"],
+ "plan": [
+  "XXXXXMMMMMMMMMMMMMMXXXXX",
+  "XXXXXMWWWWWWWWWWWWMXXXXX",
+  "MMMMMMWWWWWWWWWWWWMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWW............WWWWWM",
+  "MWWWWW............WWWWWM",
+  "M........oooooo........M",
+  "M......oooooooooo......M",
+  "M.....oooooooooooo.....M",
+  "M.....oooooooooooo.....M",
+  "M.....oooooooooooo.....M",
+  "M.....oooooooooooo.....M",
+  "MM....oooooooooooo....MM",
+  "XM.....oooooooooo.....MX",
+  "XMMM.....oooooo.....MMMX",
+  "XXXM................MXXX",
+  "XXXMMMM..........MMMMXXX",
+  "XXXXXXMMMMM..MMMMMXXXXXX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 11, "y": 17, "name": "mat"},
+  {"what": "disc of light", "x": 8, "y": 7},
+  {"what": "door of steel", "x": 2, "y": 3, "name": "steel-chamber-door"},
+  {"what": "door of rock", "x": 7, "y": 1, "name": "rock-chamber-door"},
+  {"what": "door of ghosts", "x": 14, "y": 1, "name": "ghost-chamber-door"},
+  {"what": "door of the wind", "x": 19, "y": 3, "name": "flying-chamber-door"},
+  {"what": "heap of snow", "x": 5, "y": 13},
+  {"what": "heap of snow", "x": 17, "y": 14},
+  {"what": "column of ice", "x": 1, "y": 8},
+  {"what": "column of ice", "x": 21, "y": 8}
+ ],
+ "warps": [
+  {"x": 11, "y": 10, "name": "throne-disc", "from": "down"}
+ ]
+}

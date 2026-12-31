@@ -1,0 +1,101 @@
+{
+ "name": "AlolaMelemeleMeadow",
+ "about": "Melemele Meadow: a bowl of yellow flowers shut in by golden cliffs, a thin green track winding through them from the cave in the north-east to the hole in the south-west, and a long rock ledge above it all in the west",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaMeadow"
+ ],
+ "lowest": 3,
+ "plan": [
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmm.mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmm.....yyyyyyy.mmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmm.yy..yyyy.............mmmmmmmmmmmmmm",
+  "mmmm.yy.yyy...............mmmm.........m",
+  "mmmm.yyy.....SSS...........mmmmmmmmmmm.m",
+  "..mm..yy.............................m.m",
+  "mmmm.................................m.m",
+  "mmm.........y....yyyyyyyyyy......y...m.m",
+  ".........yyyyyyyyyyyyy..........yyy..m.m",
+  "yy.......yyyy.................yyyyy..m.m",
+  "yy...yyy..yy...........yyyyyTTyyyyy..m.m",
+  "yyy..yyyy.y....yyyyyyyyyyyyyTT..yyymm.mm",
+  "yy...yyyy.y....yyyyyyyyyyyyyTTTTyy.mm.mm",
+  ".SS..yyy..yy......yyyyyyyyyyTTTTyy.mm.mm",
+  "..........yyyyyyyyyy....yyyyyyyyyy.mm.mm",
+  "..........yyyyyyyy........yyyyyyyy.mm.mm",
+  "..........yyyyyyyyyyy.....yyyyyyyy.mm.mm",
+  "........yyyyyyyyy.....y....yyyyyyy.mm.mm",
+  "...fff..yyyyyyyyy.mmm.yy.....yyyyy.mm.mm",
+  "........yyyyyyyyy.mmm.yyyy....yyyyymm.mm",
+  "........yyyyyyyyy.....yyyyyy....yyymm.mm",
+  "........yyyyyyyyyyyyyyyyyyyyyy....ymm.mm",
+  "........y....yyyyyyyyyyyyyyy.....yymm.mm",
+  "TT...........yyyyyyyyyy.......yyyyymm.mm",
+  "TT..........yy.....yyyyyyy........ymm.mm",
+  "TTTT....TT....TTTT..yyyy..TTTTTTTT..m.mm",
+  "TTTT....TT....TTTT........TTTTTTTT..m.mm",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTm.mm",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTm.mm"
+ ],
+ "shelves": [
+  [[0, 0], [0, 25], [6, 25], [7, 24], [7, 20], [9, 19], [9, 10], [11, 9], [11, 7], [18, 7], [19, 8], [26, 8], [27, 9], [35, 9], [35, 14], [34, 15], [34, 21], [35, 22], [35, 31], [39, 31], [39, 0]],
+  [[0, 0], [0, 16], [3, 16], [3, 11], [4, 10], [4, 5], [8, 4], [8, 3], [16, 3], [17, 5], [25, 5], [26, 8], [36, 8], [36, 13], [37, 14], [37, 31], [39, 31], [39, 0]],
+  [[0, 0], [0, 8], [1, 8], [1, 3], [5, 2], [5, 1], [22, 1], [23, 3], [27, 3], [28, 6], [38, 6], [38, 31], [39, 31], [39, 0]],
+  {"points": [[1, 23], [1, 24], [5, 24], [5, 23]], "narrow": true},
+  [[17, 20], [17, 23], [21, 23], [21, 21], [20, 20]]
+ ],
+ "stamps": [
+  {"what": "cave mouth", "x": 30, "y": 8, "name": "east-door"},
+  {"what": "cave mouth", "x": 3, "y": 24, "name": "south-west-hole"},
+  {"what": "boulder", "x": 12, "y": 10},
+  {"what": "boulder", "x": 24, "y": 9},
+  {"what": "boulder", "x": 16, "y": 15},
+  {"what": "boulder", "x": 33, "y": 20},
+  {"what": "boulder", "x": 25, "y": 17},
+  {"what": "boulder", "x": 8, "y": 21},
+  {"what": "small rock", "x": 10, "y": 18},
+  {"what": "small rock", "x": 23, "y": 24},
+  {"what": "hibiscus", "x": 20, "y": 10},
+  {"what": "hibiscus", "x": 33, "y": 11},
+  {"what": "hibiscus", "x": 22, "y": 16},
+  {"what": "hibiscus", "x": 13, "y": 24},
+  {"what": "hibiscus", "x": 27, "y": 24},
+  {"what": "hibiscus", "x": 10, "y": 14},
+  {"what": "fern", "x": 17, "y": 9},
+  {"what": "fern", "x": 9, "y": 25},
+  {"what": "fern", "x": 16, "y": 23},
+  {"what": "banana plant", "x": 10, "y": 11},
+  {"what": "banana plant", "x": 31, "y": 20},
+  {"what": "palm", "x": 12, "y": 20},
+  {"what": "hibiscus", "x": 5, "y": 9},
+  {"what": "hibiscus", "x": 16, "y": 5},
+  {"what": "hibiscus", "x": 2, "y": 15},
+  {"what": "fern", "x": 2, "y": 12},
+  {"what": "boulder", "x": 6, "y": 17},
+  {"what": "boulder", "x": 12, "y": 8}
+ ],
+ "items": [
+  {"x": 33, "y": 25, "item": "GREAT_BALL"},
+  {"x": 5, "y": 18, "item": "NET_BALL"},
+  {"x": 1, "y": 10, "item": "POISON_BARB"}
+ ],
+ "hidden": [
+  {"x": 22, "y": 14, "item": "HONEY"},
+  {"x": 9, "y": 22, "item": "HONEY"},
+  {"x": 33, "y": 17, "item": "HONEY"}
+ ],
+ "trainers": [
+  {"x": 23, "y": 18, "who": "BEAUTY", "faces": "up", "sees": 3}
+ ],
+ "signs": [
+  {"x": 11, "y": 26, "board": "wooden board", "name": "meadow-sign"}
+ ],
+ "reasons": [
+  {"what": "biggest grass patch", "why": "The meadow is its flowers from wall to wall; the green track cuts them in four."}
+ ],
+ "marks": {"nebby": [4, 22], "meredith-oricorio": [24, 18], "photo-spot": [10, 26], "nectar-1": [25, 14], "nectar-2": [14, 18], "nectar-3": [29, 19], "nectar-4": [17, 26], "oricorio-1": [21, 13], "oricorio-2": [30, 24], "oricorio-3": [16, 18], "fly-landing": [24, 19]}
+}

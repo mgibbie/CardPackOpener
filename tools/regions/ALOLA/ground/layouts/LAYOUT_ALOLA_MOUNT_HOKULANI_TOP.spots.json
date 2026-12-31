@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_MOUNT_HOKULANI_TOP","spots":{"bus-stop":[9,12],"molayne":[17,10],"kukui":[14,13],"photo-spot":[28,13],"bus-sign":[11,12],"summit-sign":[21,16],"observatory-sign":[20,10]},"doors":{"observatory-door":{"at":[[17,9]],"from":"up"},"pokemon-center-door":{"at":[[24,11]],"from":"up"}},"areas":{},"edges":{"south":{"from":16,"to":19}}}

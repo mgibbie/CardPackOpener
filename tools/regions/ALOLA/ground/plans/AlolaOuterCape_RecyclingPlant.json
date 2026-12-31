@@ -1,0 +1,45 @@
+{
+ "name": "AlolaOuterCape_RecyclingPlant",
+ "about": "one long belt that carries rubbish past a row of happy GRIMER, and at its end a press that lets the cubes down a second belt",
+ "kind": "hall",
+ "sheet": ["hoenn", "AlolaRecycling", "Building"],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "M......................M",
+  "M.....mmmmmmmmmmm......M",
+  "M......................M",
+  "M.................444..M",
+  "M.................444..M",
+  "M.................444..M",
+  "M.................444..M",
+  "M......................M",
+  "M......................M",
+  "M......................M",
+  "M......................M",
+  "MMMMMMMMMMM..MMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "chute where the rubbish falls", "x": 1, "y": 1},
+  {"what": "press that makes cubes", "x": 17, "y": 2},
+  {"what": "sign of the round arrows", "x": 9, "y": 2},
+  {"what": "cube of pressed rubbish", "x": 21, "y": 10},
+  {"what": "cube of pressed rubbish", "x": 21, "y": 12},
+  {"what": "cube of pressed rubbish", "x": 16, "y": 12},
+  {"what": "cube of pressed rubbish", "x": 14, "y": 12},
+  {"what": "heap of rubbish", "x": 1, "y": 7},
+  {"what": "heap of rubbish", "x": 2, "y": 11},
+  {"what": "green bin", "x": 6, "y": 8},
+  {"what": "red bin", "x": 8, "y": 8},
+  {"what": "yellow bin", "x": 10, "y": 9},
+  {"what": "mat", "x": 11, "y": 15, "name": "mat"}
+ ],
+ "people": [
+  {"x": 16, "y": 7, "who": "SINNOH_WORKER", "faces": "up"},
+  {"x": 7, "y": 11, "who": "JANITOR", "faces": "left"},
+  {"x": 13, "y": 10, "who": "SINNOH_WORKER", "faces": "right"}
+ ],
+ "marks": {"grimer-1": [6, 6], "grimer-2": [8, 6], "grimer-3": [10, 6], "grimer-4": [12, 6], "grimer-5": [14, 6], "scrap-heap": [6, 12], "foreman": [16, 7]}
+}

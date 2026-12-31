@@ -1,0 +1,47 @@
+{
+ "name": "AlolaMalieCity_Library",
+ "about": "shelves so tall that each has its ladder, set like the lanes of a small town; the red carpet is its street",
+ "kind": "hall",
+ "sheet": ["hoenn", "AlolaEasternRooms", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWW",
+  "..................rrr.",
+  "..................rrr.",
+  ".........rrrrrrrrrrrr.",
+  ".........rrrrrrrrrrrr.",
+  ".........rrrr.........",
+  ".........rrrr.........",
+  ".........rrrr.........",
+  ".........rrrr.........",
+  ".........rrrr.........",
+  ".........rrrr.........",
+  ".........rrrr.........",
+  ".........rrrr........."
+ ],
+ "stamps": [
+  {"what": "stairs up", "x": 18, "y": 0, "name": "2f-door"},
+  {"what": "shelf on the wall with its ladder", "x": 0, "y": 0},
+  {"what": "shelf on the wall with its ladder", "x": 4, "y": 0},
+  {"what": "shelf on the wall with its ladder", "x": 12, "y": 0},
+  {"what": "scroll", "x": 9, "y": 0},
+  {"what": "paper lantern", "x": 17, "y": 0},
+  {"what": "paper lantern", "x": 21, "y": 0},
+  {"what": "tall shelf with its ladder", "x": 0, "y": 5},
+  {"what": "tall shelf with its ladder", "x": 4, "y": 5},
+  {"what": "tall shelf with its ladder", "x": 18, "y": 7},
+  {"what": "table for reading", "x": 13, "y": 7},
+  {"what": "desk with books", "x": 13, "y": 11},
+  {"what": "table for reading", "x": 3, "y": 11},
+  {"what": "plant", "x": 8, "y": 12},
+  {"what": "plant", "x": 21, "y": 12},
+  {"what": "mat", "x": 10, "y": 13, "name": "mat"}
+ ],
+ "people": [
+  {"x": 15, "y": 11, "who": "SCIENTIST_2", "faces": "left"},
+  {"x": 16, "y": 9, "who": "OLD_MAN", "faces": "up"},
+  {"x": 3, "y": 4, "who": "WOMAN_5", "faces": "up"},
+  {"x": 4, "y": 13, "who": "SCHOOL_KID_F", "faces": "up"}
+ ],
+ "marks": {"sightseer-tm76": [8, 10], "samson-oak": [13, 6], "librarian": [15, 11]}
+}

@@ -1,0 +1,63 @@
+{
+ "name": "AlolaHainaDesert_WestHollow",
+ "about": "The west hollow of Haina Desert: something came down out of the sky here, low from the northeast; its burned streak runs down to a black ring with the stone lying in it, and what it broke was thrown on against the far wall",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaDesert"
+ ],
+ "map": {"weather": "WEATHER_SANDSTORM"},
+ "warps": [
+  {"x": 19, "y": 5, "name": "east", "from": "right"},
+  {"x": 19, "y": 6, "name": "east", "from": "right"},
+  {"x": 19, "y": 7, "name": "east", "from": "right"},
+  {"x": 19, "y": 8, "name": "east", "from": "right"}
+ ],
+ "plan": [
+  "AAAAAAAAAAAAAAAAAAAA",
+  "AAAAAAAAAAAADDDDAAAA",
+  "AAAAAAAAADDDDDddDAAA",
+  "AAAAADDDDDDDDddddDAA",
+  "AAAADDDDDDDddBBddDAA",
+  "AAADDDDDdddddBBdDDDs",
+  "AADDDDDddBBBBBBdDDss",
+  "AADDDDddBBBBBddDDsss",
+  "AADDDddBBdddBBdDDDss",
+  "AADDDddBBdddBBdDDAAA",
+  "AADDDddBBdddBBdDDAAA",
+  "AAADDddBBBBBBddDDAAA",
+  "AAADDDdddBBBddDDDAAA",
+  "AAADDDDDdddddDDDAAAA",
+  "AAAAADDDDDDDAAAAAAAA",
+  "AAAAAAAAAAAAAAAAAAAA"
+ ],
+ "stamps": [
+  {"what": "fallen star", "x": 10, "y": 8},
+  {"what": "boulder on sand", "x": 4, "y": 9},
+  {"what": "boulder on sand", "x": 3, "y": 11},
+  {"what": "boulder on sand", "x": 5, "y": 12},
+  {"what": "boulder on sand", "x": 3, "y": 8},
+  {"what": "boulder on sand", "x": 7, "y": 14},
+  {"what": "boulder on sand", "x": 4, "y": 5},
+  {"what": "dry bush on dunes", "x": 9, "y": 3},
+  {"what": "dry bush on dunes", "x": 15, "y": 12},
+  {"what": "dry bush on dunes", "x": 2, "y": 7},
+  {"what": "rubble 2", "x": 16, "y": 5},
+  {"what": "rubble 1", "x": 17, "y": 5},
+  {"what": "rubble 2", "x": 17, "y": 6},
+  {"what": "rubble 1", "x": 18, "y": 6},
+  {"what": "rubble 2", "x": 16, "y": 7},
+  {"what": "rubble 2", "x": 18, "y": 7},
+  {"what": "rubble 1", "x": 16, "y": 8},
+  {"what": "rubble 2", "x": 17, "y": 8}
+ ],
+ "items": [
+  {"x": 11, "y": 10, "item": "COMET_SHARD"}
+ ],
+ "marks": {
+  "black-ring": [9, 10]
+ },
+ "areas": {
+  "rubble": [16, 5, 18, 8]
+ }
+}

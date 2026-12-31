@@ -1,0 +1,54 @@
+{
+ "name": "AlolaResolutionCave_Den",
+ "about": "A great round den, everything in it bitten: rocks with whole mouthfuls gone, the wall chewed, and rubble swept to the sides",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCaveDeep"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCC......CCCCCCCCC",
+  "CCCCC..............CCCCC",
+  "CCCCC..............CCCCC",
+  "CCCCC..............CCCCC",
+  "CCCC................CCCC",
+  "CCCC............www.CCCC",
+  "CCCC...........wwww.CCCC",
+  "CCCC...........wwww.CCCC",
+  "CCCC...........www..CCCC",
+  "CCCCC..............CCCCC",
+  "CCCCCC............CCCCCC",
+  "CCCCCCCC........CCCCCCCC",
+  "CCCCCCCCCC....CCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  { "what": "way out", "x": 10, "y": 17, "name": "ramp" },
+  { "what": "bite in the wall", "x": 6, "y": 3 },
+  { "what": "bite in the wall", "x": 15, "y": 3 },
+  { "what": "beam of light", "x": 9, "y": 1 },
+  { "what": "bitten rock", "x": 4, "y": 8 },
+  { "what": "small bitten rock", "x": 17, "y": 7 },
+  { "what": "small bitten rock", "x": 7, "y": 13 },
+  { "what": "small bitten rock", "x": 14, "y": 5 },
+  { "what": "rubble", "x": 5, "y": 6 },
+  { "what": "rubble", "x": 12, "y": 14 },
+  { "what": "stalagmite", "x": 16, "y": 13 },
+  { "what": "stalagmite", "x": 19, "y": 8 }
+ ],
+ "people": [
+  { "x": 9, "y": 14, "who": "MAN_3", "faces": "up" },
+  { "x": 14, "y": 14, "who": "WOMAN_2", "faces": "up" }
+ ],
+ "marks": {
+  "guzzlord": [ 11, 8 ],
+  "looker": [ 9, 14 ],
+  "anabel": [ 14, 14 ]
+ }
+}

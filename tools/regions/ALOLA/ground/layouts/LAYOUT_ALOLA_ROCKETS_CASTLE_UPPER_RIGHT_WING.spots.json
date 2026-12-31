@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_RIGHT_WING","spots":{"cat-1":[10,21],"cat-2":[18,21],"cat-3":[26,19],"cat-4":[34,21],"cat-5":[38,21],"cat-6":[41,19],"cat-7":[38,8],"cat-8":[33,5],"cat-9":[10,8],"cat-10":[22,8]},"doors":{"way-in":{"at":[[6,25],[7,25]],"from":"down"},"lysandres-room-door":{"at":[[4,3]],"from":"up"}},"areas":{},"edges":{}}

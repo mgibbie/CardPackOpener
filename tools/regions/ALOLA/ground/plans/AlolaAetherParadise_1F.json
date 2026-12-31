@@ -1,0 +1,198 @@
+{
+ "name": "AlolaAetherParadise_1F",
+ "about": "the entrance of Aether Paradise: a round white hall, and in the middle of a ring of light and pillars a lift like a glass flower",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaAether",
+  "Building"
+ ],
+ "people": [
+  {
+   "x": 25,
+   "y": 20,
+   "who": "NURSE",
+   "faces": "down"
+  },
+  {
+   "x": 18,
+   "y": 7,
+   "who": "SCIENTIST_1",
+   "faces": "down"
+  },
+  {
+   "x": 16,
+   "y": 19,
+   "who": "WOMAN_5",
+   "faces": "right"
+  },
+  {
+   "x": 7,
+   "y": 12,
+   "who": "SCIENTIST_2",
+   "faces": "left"
+  },
+  {
+   "x": 39,
+   "y": 13,
+   "who": "WOMAN_4",
+   "faces": "up"
+  },
+  {
+   "x": 24,
+   "y": 7,
+   "who": "SCIENTIST_M",
+   "faces": "down"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 29,
+   "y": 7,
+   "who": "SCIENTIST_1",
+   "faces": "right",
+   "sees": 3
+  },
+  {
+   "x": 35,
+   "y": 9,
+   "who": "SCIENTIST_2",
+   "faces": "left",
+   "sees": 3
+  },
+  {
+   "x": 17,
+   "y": 17,
+   "who": "SCIENTIST_1",
+   "faces": "right",
+   "sees": 3
+  }
+ ],
+ "reasons": [
+  {
+   "what": "the pillar at the wall",
+   "why": "a pair on either side of each of the three doors: they close the necks"
+  },
+  {
+   "what": "the bench",
+   "why": "four, two seats on either side of a hall that is mirrored"
+  },
+  {
+   "what": "the round tree in a tub",
+   "why": "mirrored on the middle line"
+  }
+ ],
+ "marks": {
+  "reception-desk": [
+   22,
+   23
+  ],
+  "healer": [
+   25,
+   21
+  ],
+  "wicke-stands": [
+   15,
+   18
+  ],
+  "faba-stands": [
+   33,
+   7
+  ],
+  "hau-stands": [
+   29,
+   18
+  ],
+  "gladion-stands": [
+   15,
+   7
+  ]
+ },
+ "areas": {
+  "choke-faba1-lift": [
+   33,
+   5,
+   33,
+   5
+  ],
+  "choke-faba2": [
+   21,
+   5,
+   22,
+   5
+  ],
+  "choke-faba2-lawn-west": [
+   11,
+   22,
+   11,
+   22
+  ],
+  "choke-faba2-lawn-east": [
+   33,
+   22,
+   33,
+   22
+  ]
+ },
+ "plan": [
+  "XXXXXXXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXXXXXXX",
+  "XXXXXXXMWWWWWWWWWWWWWWWWWWWWWWWWWWWWWMXXXXXXX",
+  "XXXMMMMMWWWWWWWWWWWWWWWWWWWWWWWWWWWWWMMMMMXXX",
+  "XXXMWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWMXXX",
+  "XXXMWWWW...c.........cc..........c...WWWWMXXX",
+  "MMMMWWWW.==c==....===cc====....==c==.WWWWMMMM",
+  "MWWW......ccc....ccccccccccc....ccc......WWWM",
+  "MWWW......ccc...ccccccccccccc...ccc......WWWM",
+  "MWWW......ccc..ccc.........ccc..ccc......WWWM",
+  "M.........ccc.ccc...........ccc.ccc.........M",
+  "M.........cccccc.............cccccc.........M",
+  "M.........ccccc...............ccccc.........M",
+  "M.........ccccc...............ccccc.........M",
+  "M.........cccccc.............cccccc.........M",
+  "M.........ccc.ccc...........ccc.ccc.........M",
+  "M.........ccc..ccc...ccc...ccc..ccc.........M",
+  "M.........ccc...ccccccccccccc...ccc.........M",
+  "M.........ccc....ccccccccccc....ccc.........M",
+  "M.........ccc.......ccccc.......ccc.........M",
+  "MMMM......ccc...................ccc......MMMM",
+  "XXXM......ccc...................ccc......MXXX",
+  "XXXM......ccc...................ccc......MXXX",
+  "XXXMMMMM===c===...............===c===MMMMMXXX",
+  "XXXXXXXM=.ccc.=...............=.ccc.=MXXXXXXX",
+  "XXXXXXXM=.ccc.=...............=.ccc.=MXXXXXXX",
+  "XXXXXXXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXXXXXXX"
+ ],
+ "stamps": [
+  {"what": "lift like a glass flower", "x": 19, "y": 8, "name": "front-lift"},
+  {"what": "door", "x": 21, "y": 1, "name": "north-door"},
+  {"what": "door", "x": 10, "y": 1, "name": "upper-lift"},
+  {"what": "door", "x": 32, "y": 1, "name": "lower-lift"},
+  {"what": "pillar at the wall", "x": 9, "y": 1},
+  {"what": "pillar at the wall", "x": 35, "y": 1},
+  {"what": "pillar at the wall", "x": 13, "y": 1},
+  {"what": "pillar at the wall", "x": 31, "y": 1},
+  {"what": "pillar at the wall", "x": 18, "y": 1},
+  {"what": "pillar at the wall", "x": 26, "y": 1},
+  {"what": "mat", "x": 10, "y": 25, "name": "south-west-door"},
+  {"what": "mat", "x": 33, "y": 25, "name": "south-east-door"},
+  {"what": "sign of the foundation", "x": 14, "y": 1},
+  {"what": "sign of the foundation", "x": 28, "y": 1},
+  {"what": "pillar", "x": 14, "y": 5},
+  {"what": "pillar", "x": 30, "y": 5},
+  {"what": "pillar", "x": 14, "y": 14},
+  {"what": "pillar", "x": 30, "y": 14},
+  {"what": "round desk", "x": 20, "y": 20},
+  {"what": "round tree in a tub", "x": 5, "y": 10},
+  {"what": "round tree in a tub", "x": 38, "y": 10},
+  {"what": "bench", "x": 4, "y": 9},
+  {"what": "bench", "x": 38, "y": 9},
+  {"what": "bench", "x": 4, "y": 14},
+  {"what": "bench", "x": 38, "y": 14},
+  {"what": "round tree in a tub", "x": 17, "y": 21},
+  {"what": "round tree in a tub", "x": 26, "y": 21},
+  {"what": "round tree in a tub", "x": 5, "y": 18},
+  {"what": "round tree in a tub", "x": 38, "y": 18},
+  {"what": "pc", "x": 19, "y": 19},
+  {"what": "panel on a stand", "x": 25, "y": 18}
+ ]
+}

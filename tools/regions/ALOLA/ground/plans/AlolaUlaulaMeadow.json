@@ -1,0 +1,108 @@
+{
+ "name": "AlolaUlaulaMeadow",
+ "about": "Ula'ula Meadow: a sea of deep red flowers between woods and golden rock; boardwalks wind through it low down, a second one runs over the top of a long rock shelf in the east with a lookout at its end, and a still pond lies in the south west",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaMeadowUlaula"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTTTTTTTT",
+  "CCCCCCCCC.TT....ssss........................TT",
+  "CCCCCCCCCaTTaaa.sss....aaaaaaaaaaa.....aaa..TT",
+  "CCCCCCCCCaaaaaa..pp....aaaaaapppaa.....aaaa.TT",
+  "CCCCCCCCCaaaaaa..pp.a.aaaaaaapppaaaaaa..aaa.TT",
+  "CCCCCCCCCaaaaaaaappaa.apppppppppppppaa......TT",
+  "CCCCCC.aappppppppppaa.apppppppppppppaa......TT",
+  "CCCCCC.aappppppppppaa.appaaaaaaaappaaa......TT",
+  "CCCCCC.aappaaaaaaaaaa.appaaaaaaaappaaa......TT",
+  "CCCCCCaaappaaaaaaaaaa.appaaaaaaaappaaa..ssssss",
+  "CCCCCCaaappaaaaaaaaaa..SS....aaaappaaa..ppssss",
+  "CCCC..aaappaaaaaaaaaa..ppaaa.aaaappaaa..ppssss",
+  "CCCC..aaappaaaaaaaaaa..ppaaaaaaaappaaa..ppaaCC",
+  "CCCC..aaappaaaaaaaaaa..ppaaaaaaaappaaa..ppaaCC",
+  "CCCC..aaappaaaaapppppppppaaa.....pp.....ppaaCC",
+  "CCCC..aaappaaaaapppppppppaaa.....SS.....ppa.CC",
+  "CCCC.....pppppppppaaaaappa.......pp.....pp..CC",
+  "CCCCCCC..pppppppppaaaaappaTTTT...pp....app..CC",
+  "CCCCCCC......aaaaaaaaaappaTTTT...pppppppppaaCC",
+  "CCCCCCC.wwww...aaaaaaaappaaaTTTTapppppppppaaCC",
+  "CCCCCCCwwwwwww...a....appaaaTTTTappppaaaaaaaCC",
+  "CCCCCCCwwwwwwwww.aTTTTappaaapppppppppaaaaaa.CC",
+  "CCCCCCCwwwwwwwww..TTTTappaaapppppppppaaaaCCCCC",
+  "CCCCCCCwwwwwww...aTTTTapppppppaaaaaaaaa..CCCCC",
+  "CCCCCCC.www....a..TTTTapppppppaaaaaaaaa..CCCCC",
+  "CCCCCCC......aaaTTTTaaappa...............CCCCC",
+  "CCCC............TTTT..ssss....................",
+  "CCCCTTTTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTT",
+  "CCCCTTTTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTT",
+  "CCCCTTTTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTT",
+  "CCCCTTTTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [[21, 4], [21, 13], [28, 13], [28, 18], [38, 18], [38, 9], [43, 9], [43, 4]],
+  [[0, 4], [0, 33], [3, 33], [3, 28], [6, 28], [6, 20], [3, 20], [3, 13], [5, 13], [5, 8], [8, 8], [8, 4]],
+  {"points": [[0, 4], [0, 24], [2, 24], [2, 17], [1, 17], [1, 9], [2, 9], [2, 4]], "narrow": true},
+  [[45, 15], [45, 28], [41, 28], [41, 25], [44, 25], [44, 15]]
+ ],
+ "stamps": [
+  {"what": "plumeria", "x": 13, "y": 12},
+  {"what": "plumeria", "x": 14, "y": 21},
+  {"what": "plumeria", "x": 38, "y": 26},
+  {"what": "plumeria", "x": 35, "y": 6},
+  {"what": "banana plant", "x": 20, "y": 5},
+  {"what": "banana plant", "x": 20, "y": 15},
+  {"what": "banana plant", "x": 38, "y": 20},
+  {"what": "banana plant", "x": 26, "y": 14},
+  {"what": "hibiscus", "x": 9, "y": 28},
+  {"what": "hibiscus", "x": 30, "y": 28},
+  {"what": "hibiscus", "x": 32, "y": 22},
+  {"what": "hibiscus", "x": 42, "y": 16},
+  {"what": "hibiscus", "x": 13, "y": 17},
+  {"what": "fern", "x": 22, "y": 22},
+  {"what": "fern", "x": 15, "y": 13},
+  {"what": "fern", "x": 35, "y": 27},
+  {"what": "fern", "x": 40, "y": 8},
+  {"what": "small rock", "x": 19, "y": 11},
+  {"what": "boulder", "x": 36, "y": 28},
+  {"what": "boulder", "x": 41, "y": 6},
+  {"what": "boulder", "x": 12, "y": 28}
+ ],
+ "exits": [
+  {"side": "down", "from": 22, "to": 25},
+  {"side": "right", "from": 12, "to": 14},
+  {"side": "up", "from": 16, "to": 19}
+ ],
+ "items": [
+  {"x": 13, "y": 15, "item": "RED_NECTAR"},
+  {"x": 42, "y": 7, "item": "REPEAT_BALL"},
+  {"x": 14, "y": 28, "item": "X_SP_DEF"},
+  {"x": 25, "y": 17, "item": "ADRENALINE_ORB"}
+ ],
+ "trainers": [
+  {"x": 14, "y": 10, "who": "BEAUTY", "faces": "up", "sees": 2},
+  {"x": 10, "y": 15, "who": "LASS", "faces": "right", "sees": 3},
+  {"x": 30, "y": 25, "who": "WOMAN_2", "faces": "left", "sees": 2},
+  {"x": 35, "y": 11, "who": "EXPERT_M", "faces": "left", "sees": 2},
+  {"x": 30, "y": 8, "who": "GENTLEMAN", "faces": "down", "sees": 2}
+ ],
+ "people": [
+  {"x": 43, "y": 12, "who": "SCIENTIST_1", "faces": "left"},
+  {"x": 44, "y": 14, "who": "SCIENTIST_2", "faces": "left"}
+ ],
+ "signs": [
+  {"x": 20, "y": 4, "board": "wooden board", "name": "meadow-sign"},
+  {"x": 39, "y": 13, "board": "wooden board", "name": "lake-sign"}
+ ],
+ "reasons": [
+  {"what": "open share, median screen", "why": "a meadow: a sea of flowers lies open to the eye, boards and beds divide it"}
+ ],
+ "marks": {
+  "photo-spot": [30, 6],
+  "faba": [42, 12],
+  "nectar": [13, 15]
+ }
+}

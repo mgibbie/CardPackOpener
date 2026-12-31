@@ -1,0 +1,77 @@
+{
+ "name": "AlolaRocketsCastle_UpperHall",
+ "about": "the hall at the head of the stairs: a black door in a bay at either end and one of gold between them, and windows on a red night",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaRocketcastle",
+  "Building"
+ ],
+ "marks": {
+  "lillie-waits": [
+   13,
+   5
+  ]
+ },
+ "people": [
+  {
+   "x": 13,
+   "y": 11,
+   "who": "ROCKET_F",
+   "faces": "up"
+  }
+ ],
+ "areas": {
+  "choke-lysandre": [
+   2,
+   6,
+   3,
+   6
+  ]
+ },
+ "reasons": [
+  {
+   "what": "the same thing more than three times",
+   "why": "a fire on each side of the gold door and at each end"
+  }
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWMMWWWWWWWWWWWWWWMMWWWM",
+  "MWWWMMWWWWWWWWWWWWWWMMWWWM",
+  "MWWWMMWWWWWWWWWWWWWWMMWWWM",
+  "M.rrMM.rr..rrrr.....MMrr.M",
+  "M.rrMM.rr..rrrr.....MMrr.M",
+  "M.rrMM.rr..rrrr.....MMrr.M",
+  "M.rr...rr..rrrr.......rr.M",
+  "M.rrrrrrrrrrrrrrrrrrrrrr.M",
+  "M.rrrrrrrrrrrrrrrrrrrrrr.M",
+  "M........................M",
+  "M........................M",
+  "M........................M",
+  "MMMM.......MMMM.......MMMM",
+  "XXXM.......MXXM.......MXXX",
+  "XXXMMMMMMMMMXXMMMMMMMMMXXX"
+ ],
+ "stamps": [
+  {"what": "stairs down", "x": 6, "y": 1, "name": "stairs"},
+  {"what": "black door", "x": 1, "y": 1, "name": "left-wing-door"},
+  {"what": "gold door", "x": 11, "y": 1, "name": "lusamines-room-door"},
+  {"what": "black door", "x": 22, "y": 1, "name": "right-wing-door"},
+  {"what": "banner with an R", "x": 9, "y": 1},
+  {"what": "banner with an R", "x": 15, "y": 1},
+  {"what": "window of a red night", "x": 18, "y": 1},
+  {"what": "post out of the floor", "x": 1, "y": 5},
+  {"what": "post, sunk", "x": 2, "y": 6},
+  {"what": "post, sunk", "x": 3, "y": 6},
+  {"what": "torch", "x": 10, "y": 4},
+  {"what": "torch", "x": 15, "y": 4},
+  {"what": "desk of switches", "x": 16, "y": 4},
+  {"what": "red cat that sees", "x": 4, "y": 10},
+  {"what": "red cat that sees", "x": 19, "y": 10},
+  {"what": "red sofa", "x": 8, "y": 12},
+  {"what": "red sofa", "x": 15, "y": 12},
+  {"what": "torch", "x": 1, "y": 10},
+  {"what": "torch", "x": 24, "y": 10}
+ ]
+}

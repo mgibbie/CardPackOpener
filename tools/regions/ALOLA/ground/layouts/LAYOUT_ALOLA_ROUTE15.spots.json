@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ROUTE15","spots":{"surf-hut":[14,20],"grimsley":[70,20],"raft":[11,4],"guzma":[51,4],"landing":[68,23],"sandygast":[58,14],"route-sign":[74,21]},"doors":{},"areas":{"choke-plumeria2-raft":[10,2,12,2],"sharpedo-rocks":[44,34,45,34]},"edges":{"east":{"from":22,"to":24},"north":{"from":46,"to":49},"north-2":{"from":10,"to":12}}}

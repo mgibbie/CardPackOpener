@@ -1,0 +1,45 @@
+{
+ "name": "AlolaVerdantCavern_TotemsDen",
+ "about": "The totem's den: a round hollow with moss on its floor, where one beam of sun falls through the roof on the trial's stone stand",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCave"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCjj.CCCCCC...CCC",
+  "CCjjjj..........CC",
+  "CCjjjj.......jj.CC",
+  "CCjjjj......jjjjCC",
+  "CCjjj......jjjjjCC",
+  "CCC........jjj..CC",
+  "CCCC..........CCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "beam of light", "x": 6, "y": 2},
+  {"what": "trial stand on light", "x": 7, "y": 5},
+  {"what": "way out", "x": 8, "y": 10, "name": "mat"},
+  {"what": "roots", "x": 12, "y": 1},
+  {"what": "vines", "x": 3, "y": 2},
+  {"what": "fern", "x": 14, "y": 5},
+  {"what": "fern", "x": 5, "y": 9},
+  {"what": "fern on moss", "x": 2, "y": 8},
+  {"what": "fern on moss", "x": 12, "y": 9},
+  {"what": "stalagmite", "x": 4, "y": 9},
+  {"what": "stalagmite", "x": 15, "y": 5}
+ ],
+ "items": [
+  {"x": 15, "y": 8, "item": "GREAT_BALL"}
+ ],
+ "marks": {
+  "totem-stand": [8, 8],
+  "totem": [9, 9]
+ }
+}

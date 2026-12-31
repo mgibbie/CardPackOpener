@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_HEAHEA_BEACH","spots":{"mantine":[20,22],"landing":[20,17],"samson-oak":[18,13],"bottle":[3,18],"beach-sign":[41,17]},"doors":{"surf-shop-door":{"at":[[10,8]],"from":"up"},"tutors-hut-door":{"at":[[27,9]],"from":"up"}},"areas":{},"edges":{"east":{"from":18,"to":22}}}

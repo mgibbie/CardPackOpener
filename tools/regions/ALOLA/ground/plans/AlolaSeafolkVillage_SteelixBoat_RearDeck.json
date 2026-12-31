@@ -1,0 +1,39 @@
+{
+ "name": "AlolaSeafolkVillage_SteelixBoat_RearDeck",
+ "about": "the stern of the noodle boat: planks that narrow to a tail over the sea, and in the middle a square hole somebody sawed to fish through; beside it the tail of the steel ship bends up out of the water",
+ "kind": "town",
+ "sheet": ["hoenn", "AlolaSeafolk"],
+ "warps": [
+  {"x": 5, "y": 8, "name": "mat", "from": "down"}
+ ],
+ "marks": {"fishing-hole": [6, 5], "fisher": [5, 5], "hole-bank": [6, 6]},
+ "reasons": [
+  {"what": "different tiles", "why": "one small deck with nothing but the sea about it"},
+  {"what": "commonest tile", "why": "one small deck with nothing but the sea about it"},
+  {"what": "kinds of thing", "why": "one small deck with nothing but the sea about it"},
+  {"what": "open share", "why": "a deck of thirteen by nine: one hole and one item"}
+ ],
+ "plan": [
+  "wwwwwpppwwwww",
+  "wwwwwpppwwwww",
+  "wwwwpppppwwww",
+  "wwwppppppppww",
+  "wwpppppppppww",
+  "wwpppppppppww",
+  "wpppppppppppw",
+  "wpppppppppppw",
+  "wwwwppwwwwwww"
+ ],
+ "stamps": [
+  {"what": "barrel and fish on pier", "x": 9, "y": 7},
+  {"what": "nets on pier", "x": 1, "y": 6},
+  {"what": "rope on pier", "x": 9, "y": 3},
+  {"what": "steel tail", "x": 9, "y": 0},
+  {"what": "pennants on pier", "x": 8, "y": 4},
+  {"what": "rowing boat on sea", "x": 1, "y": 1},
+  {"what": "fishing hole", "x": 6, "y": 4}
+ ],
+ "items": [
+  {"x": 6, "y": 1, "item": "TM91"}
+ ]
+}

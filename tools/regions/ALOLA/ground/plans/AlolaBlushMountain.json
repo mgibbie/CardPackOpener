@@ -1,0 +1,160 @@
+{
+ "name": "AlolaBlushMountain",
+ "about": "Blush Mountain: a shelf of red rock with a power station that lives on the steam of the ground; three towers in a row along one fat pipe, a wire fence at the edge, and a yard below where the vents blow",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaRust"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCddddddddddddddddddddCCCCCCCCCCCCCCC",
+  "CCCddddddddddddddddddddCCCCCCCCCCCCCCC",
+  "CCCddddddddddddddddddddCCCCCCCCCCCCCCC",
+  "CCCddddddddddddddddddddCCCCCCCCCCCCCCC",
+  "CCCddddddddddddddddddddCCCCCCCCCCCCCCC",
+  "CCCddddddddPPPPPPPPPPPPPCCCdddCCCCCCCC",
+  "CCCddddddddddddddXXXXXXXXXCddddddCCCCC",
+  "CCCddddddddddddddXddddddCCddddddddddss",
+  "CCCddddddXXXXdddXXddddddddddddddddddss",
+  "CCCXXXXXXX...SSS......ddddddddddddddss",
+  "CCC................dddddddddd,,,ddCCCC",
+  "CCC...........dddddddddddddd,,,,,CCCCC",
+  "CCC.........ddddddddddddddd.,,,,,CCCCC",
+  "CCC........dddddddddddddd....,,,,CCCCC",
+  "CCC,,,,....dddddddddd........,,,,..CCC",
+  "CCC,,,,,....dddddPPPPPPPdddd..,,,CCCCC",
+  "CCC,,,,,,.....dddPdddddPddddd,,,CCCCCC",
+  "CCC,,,,,,......ddPdddddPddddd,,,CCCCCC",
+  "CCC..,,,,......ddPdddddPddddCCCCCCCCCC",
+  "CCC...CCCCCCCC.ddPdddddP.CCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [0, 15],
+   [4, 15],
+   [4, 13],
+   [10, 13],
+   [10, 12],
+   [18, 12],
+   [18, 10],
+   [26, 10],
+   [26, 8],
+   [30, 8],
+   [30, 9],
+   [37, 9],
+   [37, 0]
+  ],
+  {
+   "points": [
+    [0, 0],
+    [0, 13],
+    [2, 13],
+    [2, 2],
+    [23, 2],
+    [23, 8],
+    [25, 8],
+    [25, 6],
+    [37, 6],
+    [37, 0]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [27, 0],
+    [27, 3],
+    [33, 3],
+    [33, 2],
+    [35, 2],
+    [35, 0]
+   ],
+   "narrow": true
+  },
+  [
+   [0, 16],
+   [0, 25],
+   [37, 25],
+   [37, 13],
+   [33, 13],
+   [33, 16],
+   [35, 16],
+   [35, 18],
+   [32, 18],
+   [32, 21],
+   [25, 21],
+   [25, 23],
+   [13, 23],
+   [13, 22],
+   [6, 22],
+   [6, 23],
+   [2, 23],
+   [2, 16]
+  ],
+  {
+   "points": [
+    [36, 20],
+    [36, 22],
+    [33, 22],
+    [33, 25],
+    [37, 25],
+    [37, 20]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {"what": "power station", "x": 4, "y": 4, "name": "power-station-door"},
+  {"what": "steam tower", "x": 12, "y": 3},
+  {"what": "steam tower", "x": 16, "y": 3},
+  {"what": "steam tower", "x": 20, "y": 3},
+  {"what": "steam vent", "x": 19, "y": 19},
+  {"what": "steam vent", "x": 27, "y": 17},
+  {"what": "steam vent", "x": 9, "y": 16},
+  {"what": "red truck", "x": 16, "y": 14},
+  {"what": "small rock", "x": 11, "y": 20},
+  {"what": "small rock", "x": 26, "y": 14},
+  {"what": "boulder", "x": 3, "y": 6},
+  {"what": "boulder", "x": 31, "y": 12},
+  {"what": "boulder", "x": 12, "y": 16},
+  {"what": "boulder", "x": 24, "y": 16},
+  {"what": "boulder", "x": 3, "y": 16},
+  {"what": "boulder", "x": 22, "y": 11},
+  {"what": "cairn", "x": 3, "y": 20},
+  {"what": "cairn", "x": 30, "y": 9},
+  {"what": "hibiscus", "x": 28, "y": 8},
+  {"what": "hibiscus", "x": 7, "y": 21},
+  {"what": "hibiscus", "x": 28, "y": 20},
+  {"what": "fern", "x": 10, "y": 14},
+  {"what": "fern", "x": 25, "y": 19},
+  {"what": "fern", "x": 14, "y": 21}
+ ],
+ "exits": [
+  {"side": "right", "from": 10, "to": 12}
+ ],
+ "items": [
+  {"x": 4, "y": 21, "item": "SUN_STONE"},
+  {"x": 34, "y": 17, "item": "TIMER_BALL"}
+ ],
+ "hidden": [
+  {"x": 24, "y": 21, "item": "ZINC"}
+ ],
+ "trainers": [
+  {"x": 20, "y": 16, "who": "GENTLEMAN", "faces": "left", "sees": 3},
+  {"x": 29, "y": 11, "who": "PSYCHIC_M", "faces": "left", "sees": 2}
+ ],
+ "signs": [
+  {"x": 12, "y": 14, "board": "wooden board", "name": "station-sign"}
+ ],
+ "marks": {
+  "photo-spot": [3, 11],
+  "fly-landing": [23, 14],
+  "scientist": [10, 10]
+ }
+}

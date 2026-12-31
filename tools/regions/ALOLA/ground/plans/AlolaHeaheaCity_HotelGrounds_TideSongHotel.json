@@ -1,0 +1,180 @@
+{
+ "name": "AlolaHeaheaCity_HotelGrounds_TideSongHotel",
+ "about": "the lobby of the Tide Song Hotel: a back wall open on the lagoon, a long desk with a wave along its front, a blue mat that leads to it, a wall of water with fish beside the lifts, a corner to sit in and a heap of cases",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaMotel",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBBBB",
+  "______________________",
+  "______________________",
+  "______________________",
+  "______________________",
+  "______________________",
+  "_rrrrr_________rrrrr__",
+  "_rrrrr___qqqq__rrrrr__",
+  "_rrrrr___qqqq__rrrrr__",
+  "_rrrrr___qqqq__rrrrr__",
+  "_rrrrr___qqqq__rrrrr__",
+  "_rrrrr___qqqq__rrrrr__",
+  "______________________"
+ ],
+ "stamps": [
+  {"what": "wall of water with fish", "x": 0, "y": 4},
+  {"what": "stool", "x": 1, "y": 11},
+  {"what": "stool", "x": 5, "y": 11},
+  {"what": "plant", "x": 7, "y": 8},
+  {"what": "stool", "x": 15, "y": 9},
+  {
+   "what": "mat",
+   "x": 10,
+   "y": 13,
+   "name": "mat"
+  },
+  {
+   "what": "lift",
+   "x": 1,
+   "y": 0,
+   "name": "lift-2f"
+  },
+  {
+   "what": "lift",
+   "x": 4,
+   "y": 0,
+   "name": "lift-3f"
+  },
+  {
+   "what": "wall open on the lagoon",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "wall open on the lagoon",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "what": "desk like a wave",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "pillar",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "pillar",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "what": "wall of cases",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "what": "sofa",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "table with two cups",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "what": "sofa",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "what": "table with two cups",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "what": "plant by the wall",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "plant by the wall",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "what": "plant by the wall",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "what": "plant",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 11
+  }
+ ],
+ "people": [
+  {
+   "x": 11,
+   "y": 4,
+   "who": "BEAUTY",
+   "faces": "down"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "who": "bellhop",
+   "faces": "down"
+  },
+  {
+   "x": 12,
+   "y": 9,
+   "who": "MAN_5",
+   "faces": "left"
+  },
+  {
+   "x": 6,
+   "y": 9,
+   "who": "BEAUTY",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "lillie": [
+   9,
+   9
+  ],
+  "bellhop": [
+   18,
+   6
+  ],
+  "collector": [
+   12,
+   9
+  ],
+  "dancer": [
+   6,
+   9
+  ],
+  "desk": [10, 7]
+ },
+ "trainers": [
+  {
+   "x": 20,
+   "y": 8,
+   "who": "CHAD",
+   "faces": "left",
+   "sees": 1
+  }
+ ]
+}

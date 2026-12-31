@@ -6,7 +6,7 @@
 //   node tools/regions/flood.mjs KALOS                 every step: is the road shut, and does it open? Ends 1 when something is wrong
 //   node tools/regions/flood.mjs KALOS --why 7         the way round, tile by tile, when step 7 leaks
 //   node tools/regions/flood.mjs KALOS --behaviours [--overlay DIR]
-//                                                      writes tile_behaviours.json anew from the tilesets (after a tileset or a plan's sheet changed)
+//                                                      writes tile_behaviours.json anew from the tilesets (after a tileset or a plan's sheet changed); several folders: as in PATH
 //
 // It reads only committed files of tools/regions/<REGION>/ground:
 //   atlas.json, layouts/, plans/     what tools/mapkit lays (its README, "A whole region")
@@ -19,6 +19,9 @@
 //                goal     what must be reached while the step is played ("Map", "Map mark" or "Map x y"; beside it will do)
 //                beyond   what must stay out of reach until the step is done, and come into reach then
 //     opens      { "Map": 14 }: side places, and the step after which they can first be reached
+//     links      boats and lifts: { from: "Map mark", to: "Map mark", open }: there and back, once step `open` is done (while it is played too, when
+//                that step has a choke on the map it leaves from: then the choke is what shuts it). list: true, the list of a ticket desk
+//                shuts it and no choke does: never before the step is done
 //     letsOut    { "Map": "why" }: places that only a script lets you out of
 // What shuts a step's road is on the maps: every mark or area named "choke-<id>" or "choke-<id>-<more>". These are the tiles a
 // person, a locked door or a turn-back tile of the story must fill.
@@ -64,7 +67,7 @@ const JUMP = { right: 0x38, left: 0x39, up: 0x3A, down: 0x3B }, ARROW = { right:
 const EDGE = { right: [1, 2], left: [2, 1], up: [4, 8], down: [8, 4] };          // the wall you leave through, the wall you come in by
 const wallOf = b => b >= 0x30 && b <= 0x37 ? [1, 2, 4, 8, 5, 6, 9, 10][b - 0x30] : b === 0xC0 ? 12 : b === 0xC1 ? 3 : 0;
 const isArrow = b => b >= 0x62 && b <= 0x65;
-const NEEDS = { cut: 'CUT', smash: 'SMASH', strength: 'STRENGTH', boulder: 'STRENGTH' };
+const NEEDS = { cut: 'CUT', smash: 'SMASH', strength: 'STRENGTH', boulder: 'STRENGTH', sharpedo: 'SHARPEDO', mudsdale: 'MUDSDALE' };
 const NEAR = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 /** The region as one ground. `dir` is another ground folder than the region's own. */
@@ -183,6 +186,7 @@ export function loadGround(region, dir = groundDir(region)) {
 		for (const p of starts) enter(p, 0, water(p) ? 1 : 0, -1);
 		for (let i = 0; i < q.length; i++) {
 			const [p, e, s, k] = q[i];
+			for (const to of world.links?.get(cell(...p)) || []) if (!barred(to)) enter(to, 0, 0, k);
 			for (const dir of SIDE) {
 				if (warpOf(p) && B(p) === ARROW[dir]) { through(p, k); continue; }
 				const r = step(p, e, s, dir); if (!r) continue;
@@ -203,21 +207,34 @@ export function loadGround(region, dir = groundDir(region)) {
 		return [[0, 0], ...(near ? NEAR : [])].some(([dx, dy]) => { const x = p[0] + dx, y = p[1] + dy; return x >= 0 && y >= 0 && x < m.w && y < m.h && f.tiles[cell(m, x, y)] === 1; });
 	};
 	const steps = STORY.steps.map((s, i) => {
-		const own = n => n === 'choke-' + s.id || n.startsWith(`choke-${s.id}-`), fill = new Set();
+		const own = n => n === 'choke-' + s.id || n.startsWith(`choke-${s.id}-`), fill = new Set(), parts = [];
 		for (const m of maps) {
-			for (const [n, [x, y]] of Object.entries(m.L.spots)) if (own(n)) fill.add(cell(m, x, y));
-			for (const [n, [x0, y0, x1, y1]] of Object.entries(m.L.areas)) if (own(n)) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) fill.add(cell(m, x, y));
+			for (const [n, [x, y]] of Object.entries(m.L.spots)) if (own(n)) { fill.add(cell(m, x, y)); parts.push([cell(m, x, y)]); }
+			for (const [n, [x0, y0, x1, y1]] of Object.entries(m.L.areas)) if (own(n)) { const l = []; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) l.push(cell(m, x, y)); l.forEach(c => fill.add(c)); parts.push(l); }
 		}
-		return { ...s, n: i + 1, fill: [...fill] };
+		return { ...s, n: i + 1, fill: [...fill], parts };
 	});
 	const ids = steps.map(s => s.id);
 	for (const m of maps) for (const n of [...Object.keys(m.L.spots), ...Object.keys(m.L.areas)]) if (n.startsWith('choke-') && !ids.some(i => n === 'choke-' + i || n.startsWith(`choke-${i}-`))) groundFaults.push(`${m.name}: ${n} is no step of chokes.json`);
+	const links = (STORY.links || []).flatMap(l => {
+		const [a, b] = [l.from, l.to].map(s => {
+			const [n, mark] = s.split(' '), m = byName.get(STORY.prefix + n); if (!m) return null;          // another region's
+			const p = markTile(m, mark); if (!p) groundFaults.push(`${m.name}: no mark ${mark} for the ${l.kind || 'link'} ${l.from} - ${l.to}`);
+			return p ? [m, ...p] : null;
+		});
+		return a && b ? [{ a, b, open: l.open, list: l.list }, { a: b, b: a, open: l.open, list: l.list }] : [];
+	});
+	const linksOf = n => {
+		const out = new Map(), here = new Set((steps[n - 1]?.fill || []).map(mapAt));
+		for (const { a, b, open, list } of links) if (open < n || (open === n && !list && here.has(a[0]))) out.set(cell(...a), [...(out.get(cell(...a)) || []), b]);
+		return out;
+	};
 	const start = () => { const [n, mark] = STORY.start.split(' '), m = map(n); return [[m, ...markTile(m, mark)]]; };
 	/** the world while step n is played; one past the last when all is done */
 	const world = n => {
-		const moves = new Set(Object.keys(STORY.moves).filter(k => STORY.moves[k] < n)), shut = new Set(steps.filter(s => s.n >= n).flatMap(s => s.fill));
+		const all = { ...STORY.rides, ...STORY.moves }, moves = new Set(Object.keys(all).filter(k => all[k] < n)), shut = new Set(steps.filter(s => s.n >= n).flatMap(s => s.fill));
 		for (const m of maps) for (const b of m.plan?.blocks || []) if (!moves.has(NEEDS[b.what])) shut.add(cell(m, b.x, b.y));
-		return { shut, moves };
+		return { shut, moves, links: linksOf(n) };
 	};
 	/** the tiles of the open world from which there is no way back to the start, by map */
 	const shutIn = () => {
@@ -234,13 +251,30 @@ export function loadGround(region, dir = groundDir(region)) {
 		for (; k != null && k !== -1; k = f.parent.get(k)) out.push([...tileName(k >> 5).split(' '), k & 1]);
 		return out.reverse().map(([mn, xy, wet]) => { const s = (mn !== cur ? `\n    ${mn}: ` : ' ') + xy + (wet ? '~' : ''); cur = mn; return s; }).join('');
 	};
+	/** Two necks of one step may stand in a row on one road, and a neck may hold what an earlier step keeps shut: is this tile what shuts
+	 *  something at its own step, or at the earlier step that holds the map it stands on, with some of its step's other necks open? */
+	const holds = (s, c) => {
+		const others = s.parts.filter(p => !p.includes(c)); if (others.length > 6) return false;
+		for (let n = s.n; n > 0; n--) if (n === s.n || s.fill.some(o => steps[n - 1].beyond.includes(short(mapAt(o))))) for (let bits = n === s.n ? 1 : 0; bits < 1 << others.length; bits++) {
+			const w = world(n); others.forEach((p, i) => { if (bits >> i & 1) for (const o of p) w.shut.delete(o); });
+			const past = () => { const f = flood(w, start()); return steps[n - 1].beyond.some(b => got(f, b)); };
+			if (past()) continue;
+			w.shut.delete(c); if (past()) return true;
+		}
+		return false;
+	};
+	/** the far side of a door that is shut from both sides: the neck before its other end holds */
+	const farSide = (s, c) => {
+		const m = mapAt(c), i = c - m.off, beside = (q, x, y) => NEAR.map(([dx, dy]) => cell(q, x + dx, y + dy));
+		return NEAR.some(([dx, dy]) => { const w = m.warp.get(i + dx + dy * m.w); return w && beside(w.m, w.x, w.y).some(o => s.fill.includes(o) && mapAt(o) !== m && holds(s, o)); });
+	};
 	/** Every step, checked. Per step the lists of what is wrong; all empty is good. */
 	function check() {
 		const at = []; for (let n = 1; n <= steps.length + 1; n++) at[n] = flood(world(n), start());
 		const rows = steps.map(s => {
 			const now = at[s.n], then = at[s.n + 1], needless = [];
 			// each of its tiles is needed: left open alone, it lets you past
-			for (const c of s.fill) { const w = world(s.n); w.shut.delete(c); const f = flood(w, start()); if (!s.beyond.some(b => got(f, b))) needless.push(tileName(c)); }
+			for (const c of s.fill) { const w = world(s.n); w.shut.delete(c); const f = flood(w, start()); if (!s.beyond.some(b => got(f, b)) && !holds(s, c) && !farSide(s, c)) needless.push(tileName(c)); }
 			return { id: s.id, n: s.n, fill: s.fill.length, goalNotReached: s.goal.filter(g => !got(now, g, true)), leaks: s.beyond.filter(b => got(now, b)), staysShut: s.beyond.filter(b => !got(then, b)), needless };
 		});
 		const first = new Map(); for (let n = 1; n < at.length; n++) for (const m of maps) if (!first.has(m) && got(at[n], m.name)) first.set(m, n - 1);
@@ -254,7 +288,8 @@ export function faults(ground, r = ground.check()) {
 	const out = [...ground.groundFaults];
 	for (const s of r.rows) {
 		const say = (list, what) => { if (list.length) out.push(`step ${s.n} ${s.id}: ${what}: ${list.join(', ')}`); };
-		if (!s.fill) out.push(`step ${s.n} ${s.id}: no mark or area choke-${s.id} on any map`);
+		const own = ground.steps[s.n - 1], byWord = own.open || (own.necks?.length && own.necks.every(k => k.kind === 'list'));          // a step that shuts nothing, or whose only gate is what a desk sells
+		if (!s.fill && !byWord) out.push(`step ${s.n} ${s.id}: no mark or area choke-${s.id} on any map`);
 		say(s.goalNotReached, 'its goal cannot be reached'); say(s.leaks, 'there is a way round to'); say(s.staysShut, 'still out of reach when it is done'); say(s.needless, 'shuts nothing');
 	}
 	if (r.never.length) out.push('never reached: ' + r.never.join(', '));
@@ -268,7 +303,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 	const argv = process.argv.slice(2), region = argv[0], val = f => argv.includes(f) ? argv[argv.indexOf(f) + 1] : null;
 	if (!region || region.startsWith('--')) { console.log('node tools/regions/flood.mjs <REGION> [--why STEP | --behaviours [--overlay DIR]]'); process.exit(2); }
 	if (argv.includes('--behaviours')) {
-		const f = path.join(groundDir(region), 'tile_behaviours.json'); fs.writeFileSync(f, writeBehaviours(readBehaviours(region, [val('--overlay'), path.join(ROOT, 'overworld/data')].filter(Boolean)))); console.log('wrote ' + f);
+		const f = path.join(groundDir(region), 'tile_behaviours.json'); fs.writeFileSync(f, writeBehaviours(readBehaviours(region, [...(val('--overlay') || '').split(path.delimiter), path.join(ROOT, 'overworld/data')].filter(Boolean)))); console.log('wrote ' + f);
 	} else {
 		const g = loadGround(region), why = +val('--why');
 		if (why) {
@@ -276,7 +311,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 			for (const b of s.beyond) console.log(g.got(f, b) ? `the way to ${b}${g.roadTo(f, b)}` : `${b} is out of reach`);
 		} else {
 			const r = g.check(), bad = faults(g, r);
-			for (const s of r.rows) console.log(`${s.goalNotReached.length + s.leaks.length + s.staysShut.length + s.needless.length || !s.fill ? 'BAD' : 'ok '} ${String(s.n).padStart(2)} ${s.id.padEnd(10)} ${s.fill} tiles`);
+			for (const s of r.rows) console.log(`${s.goalNotReached.length + s.leaks.length + s.staysShut.length + s.needless.length || bad.some(b => b.startsWith(`step ${s.n} `)) ? 'BAD' : 'ok '} ${String(s.n).padStart(2)} ${s.id.padEnd(10)} ${s.fill} tiles`);
 			for (const [m, l] of Object.entries(r.shutIn)) if (r.letsOut[m]) console.log(`${m}: a script lets you out of ${l.length} tiles (${r.letsOut[m]})`);
 			for (const b of bad) console.log('FAIL: ' + b);
 			console.log(`${g.maps.length} maps, ${r.rows.length} steps, ${bad.length} faults`); process.exitCode = bad.length ? 1 : 0;

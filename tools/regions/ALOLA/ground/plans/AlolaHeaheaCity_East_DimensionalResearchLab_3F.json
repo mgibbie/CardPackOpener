@@ -1,0 +1,130 @@
+{
+ "name": "AlolaHeaheaCity_East_DimensionalResearchLab_3F",
+ "about": "BURNET's room: a wall of screens with the same hole in the sky on each, a cable from it to a ring let into the floor, two rows of shelves for her books and a desk that turns its back to the lift",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaDimensionLab",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {
+   "what": "lift with no buttons",
+   "x": 13,
+   "y": 0,
+   "name": "lift"
+  },
+  {
+   "what": "screens with the hole in the sky",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "ring in the floor",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "what": "cable in the floor",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "cable in the floor",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "cable in the floor",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "shelf",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "shelf",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "shelf",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "shelf",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "coil that holds a hole",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "what": "white desk",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "what": "plant by the wall",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "what": "stool",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "what": "plant at the left wall",
+   "x": 0,
+   "y": 10
+  }
+ ],
+ "people": [
+  {
+   "x": 3,
+   "y": 4,
+   "who": "SCIENTIST_2",
+   "faces": "up"
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "who": "SCIENTIST_1",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "burnet": [
+   7,
+   5
+  ],
+  "ring": [
+   8,
+   8
+  ],
+  "player": [
+   8,
+   10
+  ]
+ }
+}

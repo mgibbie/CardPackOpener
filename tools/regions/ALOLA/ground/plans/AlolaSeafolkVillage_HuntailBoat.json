@@ -1,0 +1,32 @@
+{
+ "name": "AlolaSeafolkVillage_HuntailBoat",
+ "about": "the hold of the trader's boat: a stone wing as wide as half the room hangs on chains from the beams, one walks under it; goods and an open chest stand about it as they were thrown in",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaBoats", "Building"],
+ "marks": {"aerodactyl": [8, 6]},
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 3, "y": 8, "name": "mat"},
+  {"what": "stone wing on chains", "x": 4, "y": 0},
+  {"what": "lantern", "x": 3, "y": 0},
+  {"what": "round window", "x": 11, "y": 0},
+  {"what": "cargo", "x": 9, "y": 5},
+  {"what": "open chest", "x": 0, "y": 5},
+  {"what": "stool on hold", "x": 7, "y": 6},
+  {"what": "stool on hold", "x": 2, "y": 6},
+  {"what": "barrels", "x": 11, "y": 2}
+ ],
+ "people": [
+  {"x": 6, "y": 6, "who": "SAILOR", "faces": "down", "name": "trader"}
+ ]
+}

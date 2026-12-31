@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_PIKACHU_VALLEY","spots":{"photo-spot":[13,10],"pikachu-camper":[7,11],"pikachu-flowers":[7,6],"pikachu-stream":[16,7],"pikachu-road":[16,15],"pikachu-farthest-east":[20,7],"photo-sign":[17,10],"valley-sign":[18,17]},"doors":{"camper-door":{"at":[[5,10]],"from":"up"}},"areas":{},"edges":{"south":{"from":20,"to":22}}}

@@ -1,0 +1,107 @@
+{
+ "name": "AlolaPokemonLeague",
+ "about": "The entry hall of the POKéMON LEAGUE: a colonnade of ice under one long front of glass with the snow peaks behind it, a blue band in the ice floor from the doors to the stairs",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaSummit",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWM",
+  "M....................M",
+  "M....oooooooooooo....M",
+  "M....oooooooooooo....M",
+  "M........oooo........M",
+  "M........oooo........M",
+  "M........oooo........M",
+  "M........oooo........M",
+  "M........oooo........M",
+  "MMMM.....oooo.....MMMM",
+  "XXXM.....oooo.....MXXX",
+  "XXXM..............MXXX",
+  "XXXMMMMMMM..MMMMMMMXXX"
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 10,
+   "y": 15,
+   "name": "mat"
+  },
+  {
+   "what": "stairs up",
+   "x": 9,
+   "y": 1,
+   "name": "hub-door"
+  },
+  {
+   "what": "window to the peaks",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "window to the peaks",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "what": "column of ice",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "column of ice",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "what": "column of ice",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "what": "column of ice",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "what": "heap of snow",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "what": "heap of snow",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "what": "heap of snow",
+   "x": 4,
+   "y": 13
+  }
+ ],
+ "people": [
+  {
+   "x": 8,
+   "y": 4,
+   "who": "EXPERT_M",
+   "faces": "down"
+  },
+  {
+   "x": 16,
+   "y": 10,
+   "who": "COOLTRAINER_F",
+   "faces": "left"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "who": "GENTLEMAN",
+   "faces": "up"
+  }
+ ]
+}

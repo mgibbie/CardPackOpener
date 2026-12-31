@@ -1,0 +1,134 @@
+{
+ "name": "AlolaBrookletHill_MiddlePond",
+ "about": "Brooklet Hill, the middle pond: down log steps and out on a long pier that crosses the water and turns west; a spur of it ends right under the low waterfall",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaFalls"
+ ],
+ "lowest": 5,
+ "fray": true,
+ "moves": [
+  "surf"
+ ],
+ "like": "Route119",
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTssssTTTTTTwwwwTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTssssTTTTTTwwwwTTTT",
+  "TTTTTTTTTTTTTTTTTTTT....ssss......wwww..TT",
+  "TTTTTTTTTTTTTTTTTTTT...sssss.....wwww...TT",
+  "TTTTTTTTTTTTTTTTTT..,,.ssss.....wwwww...TT",
+  "TTTTTTTTTTTTTTTTTT,,,,,sssss...wwwwwwww.TT",
+  "TTTTTTTTTTTTTT..........ssss.wwwwwwwwww.TT",
+  "TTTTTTTTTTTTTT..........SSSS..wwwwwwwww.TT",
+  "TTTTTTTT................ssss....wwwwww..TT",
+  "TTTTTTTT.........wwwwww.ssss....wwwwwww.TT",
+  "TTTT..........wwwwwwwww.ppp....wwwwww...TT",
+  "TTTT.........wwwwwwwwwwwpppw...wwwwww...TT",
+  "TT..,,,,,...wwoowooooowwpppw....CCCC......",
+  "TT.,,,,,,,.wwooooooooowwpppw....CCCC......",
+  "...,,,,,,.wwoooowwwwwwwwpppwwwwwwwwwww....",
+  "..,,,,,,..wwwwwwwwwwwwwwpppwwoowwwwwwww...",
+  "..,,,....wwwwwwwwwwwwwwwpppwwwwwwwwwwww...",
+  ".....sss.wwwwwwwwwwwwwwwppppppppppwwwwww..",
+  "....ssssppppppppppppppppppppppppppwwooww..",
+  "...ssssspppppppppppppppppppwwwwwwwwooow...",
+  "...sssss..wwwwwwwwwwwwwwwwwwwwoooowwwww...",
+  "...ssss...wwwwwwwwwwwwwwwwwwwoooooowwww...",
+  "TT.ssss....wwwwoooowwwwwwwwwwwoooowwww..TT",
+  "TT..ssss....wwwooooowwwwwwwwwwwwwwwww..fTT",
+  "TTTTsssss.....wwwwoowwwwwwwwwwwwwww...ffTT",
+  "TTTT.sssssss.....wwwwwwwwwwwwwww........TT",
+  "TTTT..ssssssss.....wwwwwwwww,,,,,.........",
+  "TTTT....sssssss.........,,,,,,,,,,........",
+  "TTTTTT..sssssss..........,,,,,,,,.........",
+  "TTTTTT....ssss.............,,,,...........",
+  "TTTTTTTTTTssssTTTTTTTT..TTTTTTTT..TTTTTTTT",
+  "TTTTTTTTTTssssTTTTTTTT..TTTTTTTT..TTTTTTTT"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [0, 10],
+   [8, 10],
+   [8, 9],
+   [15, 9],
+   [15, 7],
+   [28, 7],
+   [28, 13],
+   [37, 13],
+   [37, 15],
+   [41, 15],
+   [41, 0]
+  ]
+ ],
+ "stamps": [
+  {"what": "low fall", "x": 32, "y": 12},
+  {"what": "mossy boulder", "x": 29, "y": 9},
+  {"what": "giant leaves", "x": 19, "y": 8},
+  {"what": "palm", "x": 10, "y": 11},
+  {"what": "jungle plant", "x": 9, "y": 14},
+  {"what": "fern", "x": 22, "y": 3},
+  {"what": "hibiscus", "x": 28, "y": 5},
+  {"what": "fern", "x": 28, "y": 9},
+  {"what": "water lilies", "x": 19, "y": 15},
+  {"what": "water lily", "x": 18, "y": 16},
+  {"what": "water lilies", "x": 12, "y": 21},
+  {"what": "water lily", "x": 14, "y": 22},
+  {"what": "water lily", "x": 30, "y": 14},
+  {"what": "water lilies", "x": 35, "y": 20},
+  {"what": "reeds", "x": 18, "y": 10},
+  {"what": "reeds", "x": 17, "y": 9},
+  {"what": "reeds", "x": 22, "y": 20},
+  {"what": "reeds", "x": 21, "y": 21},
+  {"what": "reeds", "x": 36, "y": 21},
+  {"what": "reeds", "x": 37, "y": 20},
+  {"what": "reeds", "x": 11, "y": 15},
+  {"what": "mossy boulder on sea", "x": 28, "y": 21},
+  {"what": "mossy boulder", "x": 1, "y": 18},
+  {"what": "jungle plant", "x": 2, "y": 20},
+  {"what": "giant leaves", "x": 9, "y": 22},
+  {"what": "hibiscus", "x": 8, "y": 21},
+  {"what": "fern", "x": 4, "y": 11},
+  {"what": "mossy boulder", "x": 40, "y": 12},
+  {"what": "palm", "x": 34, "y": 24},
+  {"what": "hibiscus", "x": 38, "y": 20},
+  {"what": "fern", "x": 39, "y": 17},
+  {"what": "mossy boulder", "x": 22, "y": 28},
+  {"what": "giant leaves", "x": 14, "y": 27},
+  {"what": "boulder", "x": 16, "y": 28},
+  {"what": "fern", "x": 7, "y": 27},
+  {"what": "hibiscus", "x": 18, "y": 28},
+  {"what": "jungle plant", "x": 37, "y": 26},
+  {"what": "fern", "x": 5, "y": 25},
+  {"what": "boulder", "x": 35, "y": 28},
+  {"what": "hibiscus", "x": 32, "y": 29},
+  {"what": "mossy boulder", "x": 39, "y": 26}
+ ],
+ "exits": [
+  {"side": "up", "from": 24, "to": 27},
+  {"side": "down", "from": 10, "to": 13}
+ ],
+ "items": [
+  {"x": 38, "y": 28, "item": "TM55"}
+ ],
+ "trainers": [
+  {"x": 15, "y": 19, "who": "FISHERMAN", "faces": "down", "sees": 2},
+  {"x": 23, "y": 27, "who": "EXPERT_M", "faces": "left", "sees": 4}
+ ],
+ "signs": [
+  {"x": 22, "y": 6, "board": "wooden board", "name": "middle-pond-sign"},
+  {"x": 8, "y": 28, "board": "wooden board", "name": "low-pond-sign"}
+ ],
+ "reasons": [
+  {"what": "stamps", "why": "reeds stand in the ponds of this hill, that is its look"}
+ ],
+ "marks": {
+  "pier-end": [32, 17],
+  "second-pool-shore": [7, 18],
+  "splash-1": [18, 14],
+  "splash-2": [31, 21],
+  "splash-3": [17, 23],
+  "lapras-shore": [25, 18]
+ }
+}

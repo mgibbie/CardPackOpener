@@ -1,0 +1,49 @@
+{
+ "name": "AlolaTrainersSchool_1F_Classroom",
+ "about": "the classroom: a table of types in chalk on the board, with one mistake in it, and the desks looking at it",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 6, "y": 9, "name": "mat" },
+  { "what": "window over the court", "x": 0, "y": 0 },
+  { "what": "table of types", "x": 4, "y": 0 },
+  { "what": "notices", "x": 10, "y": 0 },
+  { "what": "teacher's desk", "x": 5, "y": 3 },
+  { "what": "plant at the left wall", "x": 0, "y": 8 },
+  { "what": "pupil's desk", "x": 1, "y": 5 },
+  { "what": "pupil's desk", "x": 4, "y": 5 },
+  { "what": "pupil's desk", "x": 8, "y": 5 },
+  { "what": "pupil's desk", "x": 11, "y": 5 },
+  { "what": "pupil's desk", "x": 1, "y": 7 },
+  { "what": "pupil's desk", "x": 4, "y": 7 },
+  { "what": "pupil's desk", "x": 8, "y": 7 },
+  { "what": "pupil's desk", "x": 11, "y": 7 }
+ ],
+ "people": [
+  { "x": 6, "y": 2, "who": "TEACHER", "faces": "down" },
+  { "x": 5, "y": 6, "who": "SCHOOL_KID_M", "faces": "up" },
+  { "x": 8, "y": 8, "who": "LASS", "faces": "up" },
+  { "x": 2, "y": 8, "who": "YOUNGSTER", "faces": "up" }
+ ],
+ "marks": {
+  "teacher": [ 6, 2 ],
+  "ghost-class": [ 8, 6 ],
+  "joseph": [ 9, 4 ]
+ }
+}

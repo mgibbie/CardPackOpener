@@ -1,0 +1,109 @@
+{
+ "name": "AlolaPoniBreakerCoast",
+ "about": "Poni Breaker Coast: a causeway of violet slabs between two seas, white water on the stacks on both sides of it, and at its end the front of a hall cut into the cliff, whose door two stone guardians watch",
+ "kind": "wild place",
+ "sheet": ["hoenn", "AlolaBreaker"],
+ "moves": ["surf"],
+ "marks": {"blow-hole": [26, 16], "wimpod": [8, 25]},
+ "exits": [
+  {"side": "left", "from": 16, "to": 19}
+ ],
+ "plan": [
+  "...........bb~~~~wowwwwwwwwwwwwwwwwwww.CCCCCCCCCCC",
+  "...........bb~~~~wwwwwwwwwwwwwwowwwwww.CCCCCCCCCCC",
+  "...........bb~~~~wwwwwCCCCCCwwwwwwwwww.CCCCCCCCCCC",
+  "............bb~~~~~wwwCCCCwwwwwwwowwww.CCCCCCCCCCC",
+  "............bb~~~~~wwwwwwwwwwwwwwwwwww.CCCCCCCCCCC",
+  ".............bbb~~~~~~~~~~~~~~~~~~~~~~.CCCCCCCCCCC",
+  ".............bbb~~~~~~~~~~~~~~~~~~~~~~.CCCCCCCCCCC",
+  "...............bbbb~~~~~~kkk~~~~bbbbbb.CCCCCCCCCCC",
+  "...............bbbb~~~~~kkkk~~~~bbbbbb.CCCCCCCCCCC",
+  "............,,,,,bbbb~~~kkkkk~~~.....CCCCCCCCCCCCC",
+  "............,,,,,bbbbbbbkkkkkbb......CCCCCCCCCCCCC",
+  "............,,,,,.......kkkkk........CCCCCCCCCCCCC",
+  "...............kkkkkk..kkkkkkkk.........CCCCCCCCCC",
+  "...............kkkkkk..kkkkkkkkkkkkk....CCCCCCCCCC",
+  ".............kkkkkkkk..kkkwwkkkkkkkkkkk.CCCCCCCCCC",
+  "vvvvvvvvvsssskkkkkkkkkkkkkwwkkkkkkkkkkk........CCC",
+  "sssssssssssssss.kkuukkkkkkkkkkk..kkkkkkkkkkkk..CCC",
+  "sssssssssssssss.kkuukkk..........kkkkkkkkkkkk..CCC",
+  "sssssssssssssss.kkkkkkk.....mmmm.kkkk..kkkkkk..CCC",
+  "ssssssss,,,,,.....kkkkk.....mmmm.kkkk.zzzzzzz.....",
+  ".........,,,,,bbbbkkkkkbbbbbbSS..kkkk..zzzzzzz....",
+  "........,,,,,.bbbbkkkkkbbbbbbb...kkkk...zzzzzz....",
+  "..........bbbb~~~~kkkk~~~~~~~bbbbkkkk.............",
+  "..........bbbb~~~~~kkk~~~~~~~bbbbkkkk.............",
+  "........bb~~~~~~~~wwwwwwwwww~~~~~~kkkbbbb.........",
+  "........bb~~~~~~~~wwowwwwwwwwww~~~kk~~~~bbbbb.....",
+  "......bb~~~~~~wwwwwwwwwwwwwwwww~~~~~~~~~bbbbb.....",
+  "......bb~~~~~~wwwwwCCCCCCwwowwwowwww~~~~~~~~bbb...",
+  "......bb~~~~~~owwwwwwCCCCwwwwwwwowww~~~~~~~~bbb...",
+  "......bbb~~~~~~wwwwwwCCCCwwwwowwwwwwww~~~~~~~bbbbb",
+  "......bbb~~~~~~wwwwwwwwwwwwwwwwwwwwoww~~~~~~~bbbbb",
+  "......bbb~~~~~~wwwwwwwwwwwwwwwwwwwwwww~~~~~~~bbbbb"
+ ],
+ "trees": [
+  "TTTTT....................",
+  "TTTTT....................",
+  "TTTT.....................",
+  "TTTT.....................",
+  "TTTTT....................",
+  "TTTTT....................",
+  "TTTTT....................",
+  ".........................",
+  ".........................",
+  ".........................",
+  "TTT.T....................",
+  "TTTT...................TT",
+  "TTTT....................T",
+  "TTT......................",
+  "TT.......................",
+  "TT......................."
+ ],
+ "shelves": [
+  [[38, 0], [38, 8], [36, 8], [36, 12], [39, 12], [39, 15], [46, 15], [46, 19], [49, 19], [49, 0]],
+  {"points": [[42, 0], [42, 4], [40, 4], [40, 14], [46, 14], [46, 15], [49, 15], [49, 0]], "narrow": true},
+  {"points": [[45, 0], [45, 8], [49, 8], [49, 0]], "narrow": true},
+  [[21, 1], [21, 4], [26, 4], [26, 3], [28, 3], [28, 1]],
+  [[18, 26], [18, 28], [20, 28], [20, 30], [25, 30], [25, 26]],
+  [[27, 17], [27, 20], [32, 20], [32, 17]]
+ ],
+ "stamps": [
+  {"what": "stone guardian", "x": 40, "y": 16},
+  {"what": "stone guardian", "x": 43, "y": 16},
+  {"what": "hall in the rock", "x": 40, "y": 12, "name": "ruins-door"},
+  {"what": "boulder", "x": 9, "y": 15},
+  {"what": "boulder", "x": 31, "y": 11},
+  {"what": "boulder", "x": 38, "y": 20},
+  {"what": "boulder on sand", "x": 18, "y": 9},
+  {"what": "boulder on sand", "x": 30, "y": 21},
+  {"what": "small rock", "x": 11, "y": 13},
+  {"what": "small rock", "x": 21, "y": 13},
+  {"what": "standing stone", "x": 20, "y": 10},
+  {"what": "standing stone", "x": 32, "y": 10},
+  {"what": "sunk slabs", "x": 14, "y": 16},
+  {"what": "sunk slabs", "x": 23, "y": 19},
+  {"what": "sunk slabs", "x": 29, "y": 11},
+  {"what": "fern", "x": 10, "y": 12},
+  {"what": "hibiscus", "x": 38, "y": 21},
+  {"what": "palm on sand", "x": 46, "y": 26},
+  {"what": "spout", "x": 26, "y": 14},
+  {"what": "spout", "x": 23, "y": 2},
+  {"what": "spout", "x": 23, "y": 28}
+ ],
+ "items": [
+  {"x": 42, "y": 18, "item": "PEARL_STRING"}
+ ],
+ "hidden": [
+  {"x": 31, "y": 18, "item": "CALCIUM"}
+ ],
+ "trainers": [
+  {"x": 13, "y": 17, "who": "CAMPER", "faces": "left", "sees": 4, "name": "jamie"},
+  {"x": 36, "y": 24, "who": "SWIMMER_F", "faces": "up", "sees": 3, "name": "kylie"},
+  {"x": 38, "y": 24, "who": "SWIMMER_F", "faces": "up", "sees": 3, "name": "ashlyn"},
+  {"x": 24, "y": 22, "who": "SWIMMER_M", "faces": "up", "sees": 3, "name": "derek"}
+ ],
+ "signs": [
+  {"x": 12, "y": 19, "board": "wooden sign", "name": "coast-sign"}
+ ]
+}

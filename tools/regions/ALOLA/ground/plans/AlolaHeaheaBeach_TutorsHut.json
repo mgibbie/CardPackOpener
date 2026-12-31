@@ -1,0 +1,98 @@
+{
+ "name": "AlolaHeaheaBeach_TutorsHut",
+ "about": "the hut of the one who teaches moves for Battle Points: three photographs of great waves side by side, a counter with two stools, and a plaited mat with wet feet across it",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaShop",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".rrr.....",
+  ".rrr.....",
+  ".rrr.....",
+  ".rrr.....",
+  "........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 4,
+   "y": 7,
+   "name": "mat"
+  },
+  {
+   "what": "photograph of a wave",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "photograph of a wave",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "photograph of a wave",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "surf counter",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "flowers",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "stool",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "stool",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "what": "wet feet on mat",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "flowers",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "flowers",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "people": [
+  {
+   "x": 6,
+   "y": 2,
+   "who": "teacher",
+   "faces": "down"
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "who": "surfer",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "teacher": [
+   6,
+   2
+  ]
+ }
+}

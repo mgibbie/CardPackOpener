@@ -1,0 +1,73 @@
+{
+ "name": "AlolaAetherParadise_Mansion",
+ "about": "the hall of the mansion: twin stairs climb on either side of a great portrait, and one figure in it is painted out",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaMansion",
+  "Building"
+ ],
+ "people": [
+  {
+   "x": 16,
+   "y": 10,
+   "who": "SINNOH_MAID",
+   "faces": "left"
+  }
+ ],
+ "reasons": [
+  {
+   "what": "the table with flowers",
+   "why": "it stands across the foot of the second of the twin stairs, so that the neck is one tile: both climb to the same landing before her door"
+  }
+ ],
+ "marks": {
+  "recon-squad": [
+   6,
+   9
+  ],
+  "recon-squad-2": [
+   7,
+   9
+  ]
+ },
+ "areas": {
+  "choke-squad2": [
+   5,
+   6,
+   5,
+   6
+  ]
+ },
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWM",
+  "M......................M",
+  "M.........pppp.........M",
+  "M.........pppp.........M",
+  "M...pppppppppp.........M",
+  "M...pppppppppp.........M",
+  "M.........pppp.........M",
+  "M.........pppp.........M",
+  "MMMMMM....pppp....MMMMMM",
+  "XXXXXM....pppp....MXXXXX",
+  "XXXXXMMMMMMMMMMMMMMXXXXX"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 11, "y": 13, "name": "mat"},
+  {"what": "portrait with one figure painted out", "x": 9, "y": 1},
+  {"what": "grand stair", "x": 4, "y": 1, "name": "lusamines-room-door"},
+  {"what": "grand stair", "x": 17, "y": 1},
+  {"what": "table with flowers", "x": 17, "y": 7},
+  {"what": "column", "x": 7, "y": 1},
+  {"what": "column", "x": 16, "y": 1},
+  {"what": "column", "x": 3, "y": 1},
+  {"what": "column", "x": 20, "y": 1},
+  {"what": "gold lamp", "x": 8, "y": 9},
+  {"what": "gold lamp", "x": 15, "y": 9},
+  {"what": "violet sofa", "x": 1, "y": 8},
+  {"what": "violet sofa", "x": 20, "y": 9}
+ ]
+}

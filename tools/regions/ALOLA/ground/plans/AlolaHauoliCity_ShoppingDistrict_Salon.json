@@ -1,0 +1,98 @@
+{
+ "name": "AlolaHauoliCity_ShoppingDistrict_Salon",
+ "about": "a row of dryers and one very green PIKIPEK",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "AlolaParlours",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  },
+  {
+   "what": "row of dryers",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "bowl of combs and incense",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "what": "mirror with a shelf",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "window",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "chair with three heads",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "plant at the left wall",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "stool",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "x": 5,
+   "y": 5,
+   "who": "BEAUTY",
+   "faces": "right"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "who": "WOMAN_4",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "hairdresser": [
+   5,
+   5
+  ],
+  "pikipek": [
+   3,
+   5
+  ]
+ }
+}

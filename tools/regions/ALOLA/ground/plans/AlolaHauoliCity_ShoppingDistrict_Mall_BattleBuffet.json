@@ -1,0 +1,274 @@
+{
+ "name": "AlolaHauoliCity_ShoppingDistrict_Mall_BattleBuffet",
+ "about": "one table as long as the room, and nobody sharing",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosCafe",
+  "Building"
+ ],
+ "plan": [
+  "YYYYYYYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYYYYYYY",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc",
+  "cccccccccccccccccccc"
+ ],
+ "stamps": [
+  {
+   "what": "mat for the restaurant",
+   "x": 9,
+   "y": 13,
+   "name": "mat"
+  },
+  {
+   "what": "one long table",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "window on restaurant",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "bottles on restaurant",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "window on restaurant",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "sideboard on restaurant",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "cake case on restaurant",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "what": "slate on restaurant",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "wine rack",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "what": "plant at the left wall on restaurant",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "what": "plant on restaurant",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "what": "stool on restaurant",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "stool on restaurant",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "what": "stool on restaurant",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "what": "stool on restaurant",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "what": "round table with flowers on restaurant",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "what": "chair, faces right on restaurant",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "what": "chair, faces left on restaurant",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "what": "round table on restaurant",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "what": "chair, faces right on restaurant",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "chair, faces left on restaurant",
+   "x": 17,
+   "y": 9
+  }
+ ],
+ "people": [
+  {
+   "x": 11,
+   "y": 2,
+   "who": "COOK",
+   "faces": "down"
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "who": "FAT_MAN",
+   "faces": "down"
+  },
+  {
+   "x": 7,
+   "y": 4,
+   "who": "WOMAN_1",
+   "faces": "down"
+  },
+  {
+   "x": 17,
+   "y": 4,
+   "who": "GENTLEMAN",
+   "faces": "down"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "who": "LASS",
+   "faces": "up"
+  },
+  {
+   "x": 10,
+   "y": 7,
+   "who": "YOUNGSTER",
+   "faces": "up"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "who": "EXPERT_F",
+   "faces": "up"
+  },
+  {
+   "x": 11,
+   "y": 11,
+   "who": "SINNOH_WAITRESS",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "hostess": [
+   11,
+   11
+  ],
+  "dishes": [
+   13,
+   4
+  ]
+ },
+ "things": {
+  "one long table": {
+   "ids": [
+    [
+     703,
+     704,
+     705,
+     704,
+     705,
+     704,
+     705,
+     704,
+     705,
+     704,
+     705,
+     704,
+     705,
+     704,
+     705,
+     706
+    ],
+    [
+     697,
+     707,
+     708,
+     707,
+     708,
+     707,
+     708,
+     707,
+     708,
+     707,
+     708,
+     707,
+     708,
+     707,
+     708,
+     709
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "name": "AlolaResolutionCave",
+ "about": "A cave of green-black rock with great bites out of it: a pool under a hall of stalagmites, a crooked way west, a crack two steps wide down to a hidden chamber and a chamber shut by broken rock",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaCaveDeep"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCC.......CCCCCCCCCCCCCCC........CCCCCCCCCCC",
+  "CCCCC.......CCCCCCCCCCCC................CCCCCC",
+  "CCCCC.......CCCCCCCCCCCC................CCCCCC",
+  "CCC..........CCCCCCCCCCC.....wwww.......CCCCCC",
+  "CCC..jjjj....CCCCCCCC.......wwwwwww.......CCCC",
+  "CCC..jjjjj...CC............wwwwwwwww......CCCC",
+  "CCC....jjj.................wwwwwwwww......CCCC",
+  "CCC........................wwwwwwwwww.....CCCC",
+  "CCCwwww...........CCC.........wwwwwww.....CCCC",
+  "CCCwwwwww......CCCCCCC..........wwww.....CCCCC",
+  "CCC.wwwww......CCCCCCC...................CCCCC",
+  "CCCC.wwww....CCCCCCCCCCCC.........CC.....CCCCC",
+  "CCCC.........CCCCCCCCCCCCCC..CCCCCCCC...CCCCCC",
+  "CCCCCC..CCCCCCCCCCCCCCCCCCC..CCCCCCCC...CCCCCC",
+  "CCCCCC..CCCCCCCCCCCCCCCCCCC..CCCCCCCC...CCCCCC",
+  "CCCCCC..CCCCCCCCCCCCCC.......CCCCCC.......CCCC",
+  "CCCCCC..CCCCCCCCCCCCCC.......CCCCCC.......CCCC",
+  "CCCCCC....CCCCCCCC..........CCCCCC.........CCC",
+  "CCCCC........CCCCC..........CCCCCCjjjj....CCCC",
+  "CCCCC.........CCCC..........CCCC..jjjjjj...CCC",
+  "CCCCC.........CCCC..........CCCC..jjjjjjj..CCC",
+  "CCCCC.........CCCCC.......CCCCCC...jjjjjj..CCC",
+  "CCCCCC.....CCCCCCCC.......CCCCCCC..jjjjjjCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....jjjjCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  { "what": "way out", "x": 36, "y": 29, "name": "east-mouth" },
+  { "what": "cave mouth", "x": 6, "y": 3, "name": "stairs" },
+  { "what": "bitten rock", "x": 22, "y": 9 },
+  { "what": "small bitten rock", "x": 40, "y": 21 },
+  { "what": "small bitten rock", "x": 9, "y": 7 },
+  { "what": "bite in the wall", "x": 29, "y": 3 },
+  { "what": "bite in the wall", "x": 37, "y": 4 },
+  { "what": "stalagmites", "x": 25, "y": 13 },
+  { "what": "stalagmites", "x": 38, "y": 13 },
+  { "what": "stalagmites", "x": 11, "y": 12 },
+  { "what": "stalagmites", "x": 5, "y": 24 },
+  { "what": "stalagmite", "x": 37, "y": 14 },
+  { "what": "stalagmite", "x": 24, "y": 25 },
+  { "what": "stalagmite", "x": 36, "y": 20 },
+  { "what": "stalagmite", "x": 10, "y": 15 },
+  { "what": "rubble", "x": 17, "y": 10 },
+  { "what": "rubble", "x": 14, "y": 12 },
+  { "what": "rubble", "x": 32, "y": 24 },
+  { "what": "rubble", "x": 25, "y": 22 },
+  { "what": "boulder", "x": 37, "y": 8 },
+  { "what": "fern on moss", "x": 38, "y": 24 },
+  { "what": "fern on moss", "x": 35, "y": 25 },
+  { "what": "fern on moss", "x": 39, "y": 27 },
+  { "what": "fern on moss", "x": 6, "y": 10 }
+ ],
+ "items": [
+  { "x": 11, "y": 25, "item": "TERRAIN_EXTENDER" },
+  { "x": 20, "y": 26, "item": "TM26" },
+  { "x": 41, "y": 25, "item": "POWER_WEIGHT" },
+  { "x": 40, "y": 10, "item": "ELIXIR" },
+  { "x": 3, "y": 12, "item": "STAR_PIECE" }
+ ],
+ "hidden": [
+  { "x": 25, "y": 7, "item": "HP_UP" }
+ ],
+ "blocks": [
+  { "x": 27, "y": 18, "what": "smash" },
+  { "x": 28, "y": 18, "what": "smash" }
+ ],
+ "moves": [
+  "smash"
+ ],
+ "trainers": [
+  { "x": 37, "y": 21, "who": "EXPERT_F", "faces": "down", "sees": 4 },
+  { "x": 27, "y": 14, "who": "PICNICKER", "faces": "right", "sees": 4 },
+  { "x": 8, "y": 11, "who": "HIKER", "faces": "right", "sees": 4 }
+ ],
+ "rooms": [
+  { "name": "the mouth", "box": [ 32, 20, 42, 28 ], "thing": "a power weight and Veteran LETICIA" },
+  { "name": "the pool", "box": [ 21, 5, 41, 16 ], "thing": "water, an elixir and a hidden HP up" },
+  { "name": "the west hall", "box": [ 3, 5, 14, 17 ], "thing": "the way down, a star piece and Hiker TRAVIS" },
+  { "name": "the narrow way", "box": [ 5, 18, 13, 27 ], "thing": "a terrain extender" },
+  { "name": "behind the boulders", "box": [ 18, 17, 28, 27 ], "thing": "TM26" }
+ ]
+}

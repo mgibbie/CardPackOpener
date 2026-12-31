@@ -1,0 +1,37 @@
+{
+ "name": "AlolaRoute13_MotelRoom3",
+ "about": "a thirsty hiker's room: the boots full of sand stand where he fell onto the bed, the cooler rattles above the pillow, and in the other half of the room the television talks to an empty stool",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaMotel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  ".........",
+  "....rrrr.",
+  "....rrrr.",
+  "....rrrr.",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 2, "y": 7, "name": "mat"},
+  {"what": "cooler that rattles", "x": 0, "y": 0},
+  {"what": "window", "x": 3, "y": 0},
+  {"what": "television", "x": 5, "y": 0},
+  {"what": "narrow lilac bed next to the wall", "x": 0, "y": 2},
+  {"what": "boots full of sand", "x": 1, "y": 5},
+  {"what": "stool", "x": 5, "y": 5},
+  {"what": "wardrobe", "x": 7, "y": 1},
+  {"what": "plant", "x": 8, "y": 6}
+ ],
+ "people": [
+  {"x": 5, "y": 3, "who": "HIKER", "faces": "up"}
+ ],
+ "marks": {
+  "thirsty-guest": [5, 3]
+ }
+}

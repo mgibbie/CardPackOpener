@@ -1,0 +1,93 @@
+{
+ "name": "AlolaDiglettsTunnel",
+ "about": "Diglett's Tunnel, the upper workings: a prop-lined gallery where the lamps hang, a loop to the west round one great pillar with a barrow left in it, and a bank to jump down on the way to the ladder",
+ "kind": "cave",
+ "sheet": ["hoenn", "AlolaTunnel"],
+ "moves": [
+  "smash"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCC....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCC.llll.CCCCCCCCCCCCCCCCCCllllllCCCCCCCCCCCC",
+  "CCCC.llll.CCCCCCCCCCCCCCCC..llllll..CCCCCCCCCC",
+  "CCCCC....CCCCCCCCCCCCCCC.....llll.....CCCCCCCC",
+  "CCCCCC..CCCCCCCCCCCCCCC...............CCCCCCCC",
+  "CCCCC.......CCCCCCCCC........CCCC......CCCCCCC",
+  "CCC..........CCCCCC.........CCCCC.......CCCCCC",
+  "CC.............CCC..........CCCCC.........CCCC",
+  "CC.............................CC..........CCC",
+  "CC....CCCC.................................CCC",
+  "CCC...CCCCC....CC.............CCC.......CCCCCC",
+  "CCC...CCCCCCvvCCCCCC......CCCCCCCCC...CCCCCCCC",
+  "CC....CCCCCC...CCCCCvvvvCCCCCCCCCCC...CCCCCCCC",
+  "CC....CCCCC....CCCC......CCCCCCCCC....CCCCCCCC",
+  "CC.............CCCC......CCCCCCClllll..CCCCCCC",
+  "CCC..lllll......CC........CCCCC.llllll..CCCCCC",
+  "CCCC.llllll...............CCCC...lllll..CCCCCC",
+  "CCCCCClllll...............CCC...........CCCCCC",
+  "CCCCCCCCC......CCCCCC...CCCCCC.........CCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCC.CCCCCCCC......CCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "door": [33, 22], "name": "north-mouth"},
+  {"what": "ladder down", "door": [22, 22], "name": "stairs"},
+  {"what": "props", "x": 35, "y": 13},
+  {"what": "props", "x": 23, "y": 10},
+  {"what": "props at the wall", "x": 29, "y": 2},
+  {"what": "props at the wall", "x": 9, "y": 6},
+  {"what": "barrow with a DIGLETT on light", "x": 7, "y": 18},
+  {"what": "lamp on the wall", "x": 27, "y": 4},
+  {"what": "lamp on the wall", "x": 34, "y": 4},
+  {"what": "lamp on the wall", "x": 7, "y": 2},
+  {"what": "lamp on the wall", "x": 13, "y": 8},
+  {"what": "lamp on the wall", "x": 22, "y": 6},
+  {"what": "lamp on the wall", "x": 33, "y": 16},
+  {"what": "lamp on the wall", "x": 38, "y": 16},
+  {"what": "rubble", "x": 28, "y": 19},
+  {"what": "rubble", "x": 29, "y": 17},
+  {"what": "rubble", "x": 40, "y": 10},
+  {"what": "crate", "x": 38, "y": 8},
+  {"what": "crate", "x": 38, "y": 7},
+  {"what": "crate", "x": 37, "y": 20},
+  {"what": "crate", "x": 12, "y": 16},
+  {"what": "crate", "x": 38, "y": 20},
+  {"what": "tall rock", "x": 3, "y": 9},
+  {"what": "tall rock", "x": 24, "y": 17},
+  {"what": "tall rock", "x": 2, "y": 11},
+  {"what": "boulder", "x": 35, "y": 8},
+  {"what": "hole of a DIGLETT", "x": 21, "y": 9},
+  {"what": "hole of a DIGLETT", "x": 17, "y": 11},
+  {"what": "hole of a DIGLETT", "x": 12, "y": 18},
+  {"what": "hole of a DIGLETT", "x": 26, "y": 12},
+  {"what": "hole of a DIGLETT", "x": 18, "y": 19},
+  {"what": "DIGLETT in its hole", "x": 22, "y": 10}
+ ],
+ "items": [
+  {"x": 41, "y": 12, "item": "DUSK_BALL"},
+  {"x": 7, "y": 4, "item": "FIRE_STONE"},
+  {"x": 6, "y": 20, "item": "HYPER_POTION"}
+ ],
+ "hidden": [
+  {"x": 29, "y": 20, "item": "ESCAPE_ROPE"},
+  {"x": 31, "y": 21, "item": "X_ATTACK"}
+ ],
+ "blocks": [
+  {"x": 6, "y": 7, "what": "smash"},
+  {"x": 7, "y": 7, "what": "smash"}
+ ],
+ "trainers": [
+  {"x": 34, "y": 11, "who": "SINNOH_WORKER", "faces": "left", "sees": 4},
+  {"x": 13, "y": 11, "who": "SINNOH_WORKER", "faces": "down", "sees": 3}
+ ],
+ "marks": {
+  "rustle-1": [22, 11],
+  "rustle-2": [8, 18],
+  "rustle-3": [38, 19]
+ }
+}

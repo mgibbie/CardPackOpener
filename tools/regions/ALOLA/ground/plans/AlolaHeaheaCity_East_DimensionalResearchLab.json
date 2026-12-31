@@ -1,0 +1,140 @@
+{
+ "name": "AlolaHeaheaCity_East_DimensionalResearchLab",
+ "about": "the white ground floor of the laboratory: one long desk, a corner to wait in, a dish that listens to the sky standing between plants like a statue, and a lift with no buttons",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaDimensionLab",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  ".................",
+  "................."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 8,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "lift with no buttons",
+   "x": 13,
+   "y": 0,
+   "name": "lift"
+  },
+  {
+   "what": "white desk",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "shelf",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "window",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "window",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "window",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "dish that listens",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "what": "plant by the wall",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "what": "plant by the wall",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "what": "sofa",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "stool",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "what": "stool",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "what": "plant",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 16,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "x": 8,
+   "y": 3,
+   "who": "SCIENTIST_1",
+   "faces": "down"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "who": "SCIENTIST_2",
+   "faces": "left"
+  },
+  {
+   "x": 4,
+   "y": 9,
+   "who": "WOMAN_4",
+   "faces": "left"
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "who": "SCHOOL_KID_M",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "desk": [
+   8,
+   6
+  ]
+ }
+}

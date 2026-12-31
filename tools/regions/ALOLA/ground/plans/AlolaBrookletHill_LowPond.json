@@ -1,0 +1,151 @@
+{
+ "name": "AlolaBrookletHill_LowPond",
+ "about": "Brooklet Hill, the low pond: the widest of the three, with reeds across it like a fence; the path keeps to the east bank and comes round to the gate of the Totem's Den",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaFalls"
+ ],
+ "lowest": 3,
+ "fray": true,
+ "moves": [
+  "surf"
+ ],
+ "like": "Route119",
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTssssTTTTTTTTTTTTTT",
+  "TTTTTT............TT....ssss..TTTTTTTTTTTT",
+  "TTTTTT..wwwwww....TT....sssss.TTTTTTTTTTTT",
+  "........wwwwwww..........ssss...TTTTTTTTTT",
+  ".........wwwwww..........SSSS...TTTTTTTTTT",
+  ".........CCCC............ssss.............",
+  ".........CCCC............sssss............",
+  "TTTT....wwwwwwww....,,,,..ssssss..........",
+  "TTTT..wwwwwwwwwwww..,,,,,,,.ssssss........",
+  "TTff.wwwwwwwwwwwww...,,,,,,,..sssss.......",
+  "TT.wwwwwwwwwwwooowww....,,,,,..sssss...,,.",
+  "...wwwwwwwwwwwooooowwwwwwww......sss.,,,,.",
+  "..wwwwwww....wwwwwwwwwwwwwwww....ssss.,,,.",
+  "..wwwwww.......wwwwwwwwwwooowww...ssss.,,.",
+  "..wwwwww........wwwwwwwwooooowwww.ssss.,,.",
+  "..wwwwwwww......wwwwwwwwoooowwwww.ssss....",
+  "...wooowwww....wwwwwwwwwwwwwwwwww.ssss....",
+  "...wwooowwwwwwwwwwwwwwwwwwwwwwww..sss.....",
+  "....wwoooowwwwwwwwwwwwwwwwwwwwww.ssss..,,.",
+  "..bbbwwwwwwwwwwwwwwwwwwwoooooww..ssss.,,TT",
+  "..bbbbbwwwwwwwoooooowwwwoooowww.sssss,,,TT",
+  "...bbbbbbwwwwwooooowwwwwwwwwww..ssss.,,,,.",
+  "....bbbbbbbbwwwwwwwwwwwwwwwwww.sssss.,,,..",
+  ".....bbbbbbbbbwwwwwwwwwwwwww.ssssss.......",
+  ".......bbbbbbbbbbbwwwwww..ssssssss........",
+  "..........bbbbbbbbsssssssssssss...........",
+  "..................sssssssss...............",
+  "TTTTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT..ssss..TTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [
+   [0, 0],
+   [0, 5],
+   [7, 5],
+   [7, 7],
+   [19, 7],
+   [19, 5],
+   [30, 5],
+   [30, 7],
+   [41, 7],
+   [41, 0]
+  ],
+  [
+   [0, 27],
+   [0, 31],
+   [17, 31],
+   [17, 27]
+  ],
+  [
+   [23, 27],
+   [23, 31],
+   [41, 31],
+   [41, 27]
+  ]
+ ],
+ "stamps": [
+  {"what": "low fall", "x": 9, "y": 6},
+  {"what": "reeds", "x": 20, "y": 12},
+  {"what": "reeds", "x": 21, "y": 13},
+  {"what": "reeds", "x": 20, "y": 14},
+  {"what": "reeds", "x": 21, "y": 15},
+  {"what": "reeds", "x": 22, "y": 16},
+  {"what": "reeds", "x": 21, "y": 18},
+  {"what": "reeds", "x": 22, "y": 19},
+  {"what": "reeds", "x": 21, "y": 21},
+  {"what": "reeds", "x": 22, "y": 22},
+  {"what": "reeds", "x": 20, "y": 23},
+  {"what": "palm", "x": 10, "y": 13},
+  {"what": "mossy boulder", "x": 13, "y": 15},
+  {"what": "fern", "x": 11, "y": 16},
+  {"what": "giant leaves", "x": 15, "y": 3},
+  {"what": "mossy rock", "x": 36, "y": 8},
+  {"what": "fern", "x": 31, "y": 9},
+  {"what": "jungle plant", "x": 21, "y": 3},
+  {"what": "hibiscus", "x": 37, "y": 17},
+  {"what": "fern", "x": 33, "y": 18},
+  {"what": "mossy boulder", "x": 38, "y": 16},
+  {"what": "water lilies", "x": 15, "y": 18},
+  {"what": "water lily", "x": 17, "y": 19},
+  {"what": "water lily", "x": 5, "y": 14},
+  {"what": "water lilies", "x": 23, "y": 13},
+  {"what": "water lilies", "x": 27, "y": 18},
+  {"what": "water lily", "x": 29, "y": 16},
+  {"what": "water lily", "x": 24, "y": 12},
+  {"what": "mossy boulder on sea", "x": 29, "y": 15},
+  {"what": "mossy boulder on sea", "x": 12, "y": 19},
+  {"what": "giant leaves", "x": 0, "y": 15},
+  {"what": "jungle plant", "x": 0, "y": 18},
+  {"what": "boulder", "x": 0, "y": 4},
+  {"what": "boulder", "x": 41, "y": 6},
+  {"what": "fern", "x": 1, "y": 14},
+  {"what": "palm on sand", "x": 3, "y": 21},
+  {"what": "boulder on sand", "x": 13, "y": 25},
+  {"what": "boulder on sand", "x": 14, "y": 26},
+  {"what": "hibiscus", "x": 35, "y": 24},
+  {"what": "giant leaves", "x": 36, "y": 25},
+  {"what": "fern", "x": 29, "y": 3},
+  {"what": "hibiscus", "x": 23, "y": 4},
+  {"what": "jungle plant", "x": 7, "y": 3},
+  {"what": "mossy boulder", "x": 18, "y": 9}
+ ],
+ "exits": [
+  {"side": "up", "from": 24, "to": 27},
+  {"side": "down", "from": 18, "to": 21}
+ ],
+ "items": [
+  {"x": 11, "y": 25, "item": "HYPER_POTION"}
+ ],
+ "hidden": [
+  {"x": 39, "y": 18, "item": "MAX_REPEL"}
+ ],
+ "trainers": [
+  {"x": 32, "y": 20, "who": "FISHERMAN", "faces": "right", "sees": 3},
+  {"x": 28, "y": 24, "who": "FISHERMAN", "faces": "down", "sees": 3}
+ ],
+ "signs": [
+  {"x": 23, "y": 2, "board": "wooden board", "name": "low-pond-sign"}
+ ],
+ "reasons": [
+  {"what": "reeds", "why": "the reeds stand across this pond like a fence"}
+ ],
+ "marks": {
+  "den-gate": [19, 28],
+  "den-gate-east": [20, 28],
+  "lana-after-the-league": [23, 26],
+  "third-pool-shore": [29, 24],
+  "splash-1": [16, 12],
+  "splash-2": [24, 15],
+  "splash-3": [8, 20],
+  "lapras-shore": [33, 14]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "name": "AlolaBerryFields",
+ "about": "Berry Fields: long beds of berry bushes on both sides of a sunken cart road, one of them freshly dug, a farmhouse in its own railed yard under the cliff and one great blossoming tree in a pool of red flowers at the end of the field",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaHomes"
+ ],
+ "lowest": 7,
+ "plan": [
+  "TTTTTT....TTTT............TTTTTT....",
+  "TTTTTT....TTTT............TTTTTT....",
+  "....................................",
+  ".....x.qqqqqqq...........=..........",
+  "TTTT.x.qqqqqqq...........=........TT",
+  "TTTT.x.qqqqqqqqqqq.......=........TT",
+  "TT...x.qqqqqqqqqqq.qqqqq.=........TT",
+  "TT...x.qqqqqqqqqqq.qqqqq.=........TT",
+  ".....x.qqqqqqqqqqq.qqqqq.==.........",
+  "sssssxxxxxxxxxxxx..xxxxxx=..sss.ff..",
+  "ssssssssssssssssssss.......ssss.fff.",
+  "sssssssssssssssssssssssssssssss.....",
+  "hh.xxxxxx..ssssssssssssssssssss...TT",
+  "...x.qqqqqqq..........ssssss......TT",
+  "TT.x.qqqqqqq..qqqqqqq.x.....ffff..TT",
+  "TT.x.qqqqqqq..qqqqqqq.x....ffffff.TT",
+  "TT.x.qqqqqqq..qqqqqqq.x...ffffffTTTT",
+  "TT.x....xxxxxx....xxxxx....fffffTTTT",
+  "TT..TTTT......TTTT......TT.fff..TTTT",
+  "TT..TTTT......TTTT......TT......TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "shelves": [
+  [[0, 0], [0, 2], [15, 2], [15, 4], [23, 4], [23, 2], [35, 2], [35, 0]]
+ ],
+ "stamps": [
+  {"what": "farmhouse", "x": 27, "y": 3, "name": "farmhouse-door"},
+  {"what": "hibiscus", "x": 26, "y": 7},
+  {"what": "clay pots", "x": 32, "y": 8},
+  {"what": "berry bush red", "x": 26, "y": 5},
+  {"what": "palm", "x": 31, "y": 9},
+  {"what": "plumeria", "x": 29, "y": 16},
+  {"what": "hibiscus", "x": 22, "y": 18},
+  {"what": "hibiscus", "x": 32, "y": 14},
+  {"what": "palm", "x": 24, "y": 14},
+  {"what": "fern", "x": 23, "y": 17},
+  {"what": "fern", "x": 12, "y": 18},
+  {"what": "fern", "x": 12, "y": 13},
+  {"what": "fern", "x": 24, "y": 10},
+  {"what": "bucket", "x": 26, "y": 9},
+  {"what": "hibiscus", "x": 1, "y": 8},
+  {"what": "berry bush red on soil", "x": 7, "y": 5},
+  {"what": "berry bush red on soil", "x": 8, "y": 5},
+  {"what": "berry bush red on soil", "x": 9, "y": 5},
+  {"what": "berry bush red on soil", "x": 10, "y": 5},
+  {"what": "berry bush red on soil", "x": 11, "y": 5},
+  {"what": "berry bush red on soil", "x": 12, "y": 5},
+  {"what": "berry bush red on soil", "x": 7, "y": 7},
+  {"what": "berry bush red on soil", "x": 8, "y": 7},
+  {"what": "berry bush red on soil", "x": 9, "y": 7},
+  {"what": "berry bush red on soil", "x": 10, "y": 7},
+  {"what": "berry bush red on soil", "x": 11, "y": 7},
+  {"what": "berry bush red on soil", "x": 14, "y": 7},
+  {"what": "berry bush red on soil", "x": 15, "y": 7},
+  {"what": "berry bush red on soil", "x": 16, "y": 7},
+  {"what": "berry bush red on soil", "x": 17, "y": 7},
+  {"what": "berry bush orange on soil", "x": 5, "y": 14},
+  {"what": "berry bush orange on soil", "x": 6, "y": 14},
+  {"what": "berry bush orange on soil", "x": 7, "y": 14},
+  {"what": "berry bush orange on soil", "x": 9, "y": 14},
+  {"what": "berry bush orange on soil", "x": 10, "y": 14},
+  {"what": "berry bush orange on soil", "x": 11, "y": 14},
+  {"what": "berry bush orange on soil", "x": 14, "y": 15},
+  {"what": "berry bush orange on soil", "x": 15, "y": 15},
+  {"what": "berry bush orange on soil", "x": 16, "y": 15},
+  {"what": "berry bush orange on soil", "x": 18, "y": 15},
+  {"what": "berry bush orange on soil", "x": 19, "y": 15},
+  {"what": "berry bush orange on soil", "x": 20, "y": 15}
+ ],
+ "exits": [
+  {"side": "left", "from": 9, "to": 11}
+ ],
+ "items": [
+  {"x": 33, "y": 4, "item": "SILVER_POWDER"},
+  {"x": 2, "y": 18, "item": "BIG_MUSHROOM"}
+ ],
+ "hidden": [
+  {"x": 26, "y": 9, "item": "REPEL"},
+  {"x": 32, "y": 8, "item": "PARALYZE_HEAL"}
+ ],
+ "trainers": [
+  {"x": 21, "y": 11, "who": "TEAM_AQUA_MEMBER_M", "faces": "right", "sees": 3}
+ ],
+ "people": [
+  {"x": 24, "y": 11, "who": "OLD_MAN", "faces": "left"},
+  {"x": 16, "y": 10, "who": "EXPERT_M", "faces": "down"},
+  {"x": 12, "y": 15, "who": "WOMAN_5", "faces": "down"}
+ ],
+ "signs": [
+  {"x": 4, "y": 8, "board": "wooden board", "name": "field-sign"}
+ ],
+ "berries": [
+  {"x": 19, "y": 6},
+  {"x": 22, "y": 6},
+  {"x": 23, "y": 7},
+  {"x": 20, "y": 8},
+  {"x": 22, "y": 8}
+ ],
+ "marks": {"delibird-1": [13, 5], "delibird-2": [8, 14], "delibird-3": [28, 13], "cart": [24, 14], "bucket": [26, 9], "pots": [32, 8], "recon-squad": [23, 11], "crabrawler": [31, 17], "fly-landing": [9, 11]}
+}

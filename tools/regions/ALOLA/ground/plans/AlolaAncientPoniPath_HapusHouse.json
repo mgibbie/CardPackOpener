@@ -1,0 +1,38 @@
+{
+ "name": "AlolaAncientPoniPath_HapusHouse",
+ "about": "HAPU's house, half of it a stable: a stall with straw for a great horse stands where others have a parlour, the stove and the sink next to it, a pole of herbs over the table",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaRoomsSea", "Building"],
+ "marks": {"meowth": [12, 3], "grandmother": [10, 5], "machamp": [5, 6], "mudsdale": [2, 4]},
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "........rrrrr..",
+  "........rrrrr..",
+  "........rrrrr..",
+  "........rrrrr..",
+  "..............."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 4, "y": 9, "name": "mat"},
+  {"what": "stall", "x": 0, "y": 1},
+  {"what": "straw bale", "x": 0, "y": 6},
+  {"what": "bucket", "x": 5, "y": 4},
+  {"what": "stove", "x": 6, "y": 1},
+  {"what": "sink", "x": 8, "y": 1},
+  {"what": "window", "x": 10, "y": 0},
+  {"what": "two small beds", "x": 13, "y": 1},
+  {"what": "low table on mat", "x": 9, "y": 6},
+  {"what": "floor cushion on mat", "x": 8, "y": 7},
+  {"what": "floor cushion on mat", "x": 12, "y": 6},
+  {"what": "floor cushion on mat", "x": 10, "y": 8},
+  {"what": "straw bale", "x": 0, "y": 8},
+  {"what": "scroll", "x": 11, "y": 0}
+ ],
+ "items": [
+  {"x": 12, "y": 2, "item": "AWAKENING"}
+ ]
+}

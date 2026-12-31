@@ -1,0 +1,38 @@
+{
+ "name": "AlolaRoute2_MotelRoom2",
+ "about": "a motel room turned into a shop: luggage is stacked to the ceiling along one wall, a case of green balls stands open on the rug before it, and the bed in the corner is not slept in",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaMotel",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWW",
+  "WWWWWWWWW",
+  ".........",
+  "....rrrrr",
+  "....rrrrr",
+  "....rrrrr",
+  ".........",
+  "........."
+ ],
+ "stamps": [
+  {"what": "mat", "x": 5, "y": 7, "name": "mat"},
+  {"what": "narrow lilac bed next to the wall", "x": 0, "y": 2},
+  {"what": "lamp on a table next to the wall", "x": 2, "y": 2},
+  {"what": "cooler that rattles", "x": 0, "y": 0},
+  {"what": "window", "x": 3, "y": 0},
+  {"what": "wall of cases", "x": 5, "y": 0},
+  {"what": "case of green balls", "x": 6, "y": 3},
+  {"what": "stool", "x": 2, "y": 5},
+  {"what": "boots full of sand", "x": 0, "y": 6},
+  {"what": "plant", "x": 8, "y": 6}
+ ],
+ "people": [
+  {"x": 5, "y": 3, "who": "GENTLEMAN", "faces": "down"}
+ ],
+ "marks": {
+  "ball-seller": [5, 3]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "name": "AlolaSeafolkVillage_SteelixBoat",
+ "about": "a galley as long as a serpent: noodles by the metre dry on a frame, two pots steam over one long counter, the round windows are blind with it; a door in the stern leads out on the rear deck",
+ "kind": "house",
+ "sheet": ["hoenn", "AlolaBoats", "Building"],
+ "marks": {"hapu": [7, 6], "lucky-punch": [11, 8], "waitress": [9, 3]},
+ "plan": [
+  "BBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBB",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________",
+  "_________________"
+ ],
+ "stamps": [
+  {"what": "door in the stern", "x": 14, "y": 0, "name": "rear-deck-door"},
+  {"what": "mat on galley", "x": 8, "y": 10, "name": "mat"},
+  {"what": "noodles by the metre", "x": 0, "y": 1},
+  {"what": "noodles by the metre", "x": 13, "y": 7},
+  {"what": "counter with two pots", "x": 6, "y": 3},
+  {"what": "round window, steamed over", "x": 6, "y": 0},
+  {"what": "round window, steamed over", "x": 11, "y": 0},
+  {"what": "lantern on galley", "x": 9, "y": 0},
+  {"what": "barrels on galley", "x": 0, "y": 8},
+  {"what": "stool", "x": 6, "y": 6},
+  {"what": "stool", "x": 8, "y": 6},
+  {"what": "stool", "x": 9, "y": 6},
+  {"what": "stool", "x": 11, "y": 6},
+  {"what": "baskets of steam", "x": 15, "y": 3}
+ ]
+}

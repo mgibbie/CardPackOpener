@@ -1,0 +1,100 @@
+{
+ "name": "AlolaHeaheaBeach",
+ "about": "Heahea Beach: a closed bay in the shape of a bow, pale sand under a wood, two huts roofed with straw and a row of boards stuck upright between them, a pier with a broad head where MANTINE lands, a guard's tower over the bathers",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaShoreAkala"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT.....llllllll.TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT...llllllllll.TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT.........llllllllll.......TTTTTTTTTTTTTT",
+  "TTTTTT...........lllllll........TTTTTTTTTTTTTT",
+  "TTTT.........fff....................TTTTTTTTTT",
+  "TTTT.........fff....................TTTTTTTTTT",
+  "TT..fff.......ff..............fff.....TTTTTTTT",
+  "TT..fff.........bbbbbbb........fff....TTTTTTTT",
+  "TT.fff...bbbbbbbbbbbbbbbbbbbbb..........TTTTTT",
+  "TT....bbbbbbbbbbbbbbbbbbbbbbbbbbb.......TTTTTT",
+  "TT..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbffff..TTTT",
+  "TTbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfff..TTTT",
+  "TTbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbTTTT",
+  "TTbbbbbbbbbbbbbbbbbbppbbbbbbbbbbbbbbbbbbbbTTTT",
+  "TTbbbbbbbbbbbbbb~~~~pp~~~~~bbbbbbbbbbbbbbbTTTT",
+  "TTbbbbbbbbbb~~~~~~~~pp~~~~~~~~bbbbbbbbbbbbTTTT",
+  "CCbbbbbbbbbb~~~~wwwwppw~~~~~~~~~~bbbbbbsssssss",
+  "CCbbbbbbb~~~~~~~wwwwppwwwwwwww~~~~~~bsssssssss",
+  "CCCbbb~~~~~~wwwwwwppppppwwwwww~~~~~~bsssssssss",
+  "CCCbbb~~o~~~wwwwwwppppppwwwwwwwww~~~bsbbssssss",
+  "CCCb~~~oowwwwwwwwwppppppwwwwwwwww~~~oo~bbbbsss",
+  "CCCCC~~~~wwwwwwwwwwwwwwwwwwwwwwww~~~~o~~~~~bb.",
+  "CCCCC~wwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~~~bbTT",
+  "CCCCC~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~bbTT",
+  "CCCCCwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~bbTT",
+  "CCCCCwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~bbTT"
+ ],
+ "stamps": [
+  {"what": "beach hut", "x": 8, "y": 4, "name": "surf-shop-door"},
+  {"what": "beach hut", "x": 25, "y": 5, "name": "tutors-hut-door"},
+  {"what": "surfboards", "x": 15, "y": 9},
+  {"what": "surfboards", "x": 17, "y": 9},
+  {"what": "surfboards", "x": 19, "y": 9},
+  {"what": "board stand", "x": 20, "y": 3},
+  {"what": "palm", "x": 13, "y": 2},
+  {"what": "palm", "x": 33, "y": 6},
+  {"what": "palm leaning", "x": 38, "y": 15},
+  {"what": "palm leaning", "x": 4, "y": 16},
+  {"what": "palm leaning", "x": 28, "y": 14},
+  {"what": "guard tower", "x": 31, "y": 11},
+  {"what": "hibiscus", "x": 7, "y": 10},
+  {"what": "hibiscus", "x": 6, "y": 10},
+  {"what": "hibiscus", "x": 7, "y": 9},
+  {"what": "hibiscus", "x": 24, "y": 10},
+  {"what": "hibiscus", "x": 24, "y": 9},
+  {"what": "hibiscus", "x": 34, "y": 9},
+  {"what": "hibiscus", "x": 34, "y": 10},
+  {"what": "hibiscus", "x": 35, "y": 11},
+  {"what": "hibiscus", "x": 40, "y": 13},
+  {"what": "hibiscus", "x": 40, "y": 14},
+  {"what": "hibiscus", "x": 41, "y": 14},
+  {"what": "hibiscus", "x": 17, "y": 6},
+  {"what": "hibiscus", "x": 18, "y": 6},
+  {"what": "hibiscus", "x": 2, "y": 12},
+  {"what": "hibiscus", "x": 2, "y": 11},
+  {"what": "parasol pink", "x": 25, "y": 12},
+  {"what": "lounger pink", "x": 27, "y": 12},
+  {"what": "parasol green", "x": 12, "y": 14},
+  {"what": "lounger blue", "x": 11, "y": 14},
+  {"what": "lounger blue", "x": 14, "y": 14},
+  {"what": "parasol yellow", "x": 34, "y": 15},
+  {"what": "lounger pink", "x": 36, "y": 15},
+  {"what": "canoe ashore", "x": 8, "y": 17}
+ ],
+ "exits": [
+  {"side": "right", "from": 18, "to": 22}
+ ],
+ "marks": {"mantine": [20, 22], "landing": [20, 17], "samson-oak": [18, 13], "bottle": [3, 18]},
+ "items": [
+  {"x": 36, "y": 10, "item": "SODA_POP"},
+  {"x": 3, "y": 17, "item": "LETTER"},
+  {"x": 10, "y": 13, "item": "STAR_PIECE"}
+ ],
+ "hidden": [
+  {"x": 23, "y": 12, "item": "REVIVE"},
+  {"x": 19, "y": 21, "item": "PEARL"}
+ ],
+ "people": [
+  {"x": 18, "y": 12, "who": "SAMSON OAK", "faces": "down"},
+  {"x": 14, "y": 12, "who": "an old friend by the boards", "faces": "right"},
+  {"x": 26, "y": 15, "who": "TUBER_F"},
+  {"x": 36, "y": 18, "who": "surfer", "faces": "left"},
+  {"x": 22, "y": 21, "who": "surfer", "faces": "down"},
+  {"x": 13, "y": 16, "who": "BEAUTY", "faces": "down"}
+ ],
+ "signs": [
+  {"x": 41, "y": 17, "board": "wooden sign", "name": "beach-sign"}
+ ]
+}

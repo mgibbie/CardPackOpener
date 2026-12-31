@@ -1,0 +1,50 @@
+{
+ "name": "AlolaMalieCity_SushiHighRoller",
+ "about": "plates that go round on a little river with the cook inside it, and one small table where a man in black eats alone",
+ "kind": "house",
+ "sheet": ["hoenn", "KalosCafe", "Building"],
+ "plan": [
+  "YYYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYYY",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccrrrrc",
+  "ccccccccccrrrrc",
+  "ccccccccccrrrrc",
+  "ccccccccccccccc",
+  "ccccccccccccccc",
+  "ccccccccccccccc"
+ ],
+ "stamps": [
+  {"what": "river of plates", "x": 1, "y": 3},
+  {"what": "stool on restaurant", "x": 2, "y": 7},
+  {"what": "stool on restaurant", "x": 4, "y": 7},
+  {"what": "stool on restaurant", "x": 7, "y": 7},
+  {"what": "stool on restaurant", "x": 9, "y": 4},
+  {"what": "stool on restaurant", "x": 0, "y": 5},
+  {"what": "table with candles on carpet", "x": 11, "y": 4},
+  {"what": "chair, faces left on carpet", "x": 13, "y": 5},
+  {"what": "chair, faces right on carpet", "x": 10, "y": 5},
+  {"what": "window on restaurant", "x": 1, "y": 0},
+  {"what": "bottles on restaurant", "x": 5, "y": 0},
+  {"what": "slate on restaurant", "x": 9, "y": 0},
+  {"what": "picture on restaurant", "x": 11, "y": 0},
+  {"what": "sideboard on restaurant", "x": 13, "y": 0},
+  {"what": "round table with flowers on restaurant", "x": 11, "y": 7},
+  {"what": "chair, faces right on restaurant", "x": 10, "y": 8},
+  {"what": "chair, faces left on restaurant", "x": 13, "y": 8},
+  {"what": "plant on restaurant", "x": 14, "y": 8},
+  {"what": "plant on restaurant", "x": 10, "y": 2},
+  {"what": "plant at the left wall on restaurant", "x": 0, "y": 8},
+  {"what": "mat for the restaurant", "x": 6, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 4, "y": 5, "who": "COOK", "faces": "down"},
+  {"x": 2, "y": 7, "who": "GENTLEMAN", "faces": "up"},
+  {"x": 7, "y": 7, "who": "WOMAN_1", "faces": "up"},
+  {"x": 3, "y": 2, "who": "MAN_3", "faces": "down"},
+  {"x": 9, "y": 8, "who": "SINNOH_WAITRESS", "faces": "left"},
+  {"x": 10, "y": 8, "who": "LASS", "faces": "right"}
+ ],
+ "marks": {"nanu-eats": [13, 5], "trader": [9, 4], "battle-guest-1": [7, 2], "battle-guest-2": [13, 8], "hostess": [9, 8]}
+}

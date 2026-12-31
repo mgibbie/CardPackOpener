@@ -1,0 +1,197 @@
+{
+ "name": "AlolaUltraSpace_CliffWilds",
+ "about": "One high shelf of rock at the edge of a world, nothing behind it but the black and a ringed planet: the wind has bent its only tree flat, and before the tree TERRITORE looks out over the edge",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaUltraCrater"
+ ],
+ "plan": [
+  "kkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkk..............",
+  "kkkkkkk...........bbbb..",
+  ".................bbbbb..",
+  ".................bbbbb..",
+  "..................bbb...",
+  "........................",
+  "........................",
+  "..........SS............",
+  "..........SS............",
+  "CC........SS....bbb.....",
+  "CC.............bbbb...CC",
+  "CCC............bbb..CCCC",
+  "CCC...............CCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [0, 0],
+    [23, 0],
+    [23, 10],
+    [14, 10],
+    [14, 12],
+    [8, 12],
+    [8, 10],
+    [0, 10]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [23, 0],
+    [23, 9],
+    [14, 9],
+    [14, 10],
+    [13, 10],
+    [13, 11],
+    [9, 11],
+    [9, 10],
+    [8, 10],
+    [8, 9],
+    [0, 9]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 0],
+    [23, 0],
+    [23, 8],
+    [14, 8],
+    [14, 9],
+    [13, 9],
+    [13, 10],
+    [9, 10],
+    [9, 9],
+    [8, 9],
+    [8, 8],
+    [0, 8]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [0, 12],
+    [1, 12],
+    [1, 14],
+    [2, 14],
+    [2, 16],
+    [18, 16],
+    [18, 15],
+    [20, 15],
+    [20, 14],
+    [22, 14],
+    [22, 13],
+    [23, 13],
+    [23, 17],
+    [0, 17]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {
+   "what": "hole back",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "what": "pale planet",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "gust of wind",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "gust of wind",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "what": "tree bent by the wind",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "what": "small rock",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "what": "small rock",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "what": "boulder",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "small crater",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "small crater",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "what": "small rock",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "what": "boulder",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "what": "boulder",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "small crater",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "what": "small crater",
+   "x": 4,
+   "y": 5
+  }
+ ],
+ "people": [
+  {
+   "x": 16,
+   "y": 6,
+   "who": "KECLEON",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "landing": [5, 15],
+  "hole-back": [5, 14],
+  "territore": [16, 6]
+ },
+ "reasons": [
+  {
+   "what": "no way in",
+   "why": "a world of its own: one is set down on the spot landing by the flight and leaves by the hole beside it"
+  },
+  {
+   "what": "longest straight edge",
+   "why": "the horizon under the stars"
+  }
+ ]
+}

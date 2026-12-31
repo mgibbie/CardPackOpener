@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_RUINS_OF_LIFE","spots":{"olivia":[12,10],"fly-landing":[12,13],"hau":[14,11],"lillie":[10,12],"aether-chief":[11,13],"ruins-sign":[14,15]},"doors":{"ruins-door":{"at":[[12,7]],"from":"up"}},"areas":{},"edges":{"south":{"from":11,"to":13}}}

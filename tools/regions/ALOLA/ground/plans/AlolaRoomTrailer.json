@@ -1,0 +1,34 @@
+{
+ "name": "AlolaRoomTrailer",
+ "about": "a narrow white room on wheels: a cage with its door open stands in the middle, a bench of instruments and a shelf of jars along the wall, one chair drawn up to the cage",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaAetherHome",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHH",
+  "HHHHHHHHHHHHH",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww",
+  "wwwwwwwwwwwww"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 9, "y": 6, "name": "mat"},
+  {"what": "bench of instruments", "x": 1, "y": 1},
+  {"what": "trailer's window", "x": 7, "y": 0},
+  {"what": "shelf of jars", "x": 10, "y": 0},
+  {"what": "cage, open", "x": 4, "y": 3},
+  {"what": "visitor's chair", "x": 7, "y": 3},
+  {"what": "box of supplies", "x": 0, "y": 4},
+  {"what": "lamp", "x": 12, "y": 4},
+  {"what": "chest of papers", "x": 10, "y": 4}
+ ],
+ "marks": {
+  "patient": [7, 5],
+  "nurse": [3, 3]
+ }
+}

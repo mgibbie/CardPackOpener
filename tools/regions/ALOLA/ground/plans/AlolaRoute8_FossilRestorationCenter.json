@@ -1,0 +1,45 @@
+{
+ "name": "AlolaRoute8_FossilRestorationCenter",
+ "about": "the inside of a white caravan: one great machine with a skeleton afloat in it, half a monster yet, and a table of stones that waits for its turn",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "KalosLaboratory",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHH",
+  "HHHHHHHHHHHHH",
+  "fffffffffffff",
+  "fffffffffffff",
+  "fffffffffffff",
+  "fffffffffffff",
+  "fffffffffffff",
+  "fffffffffffff",
+  "fffffffffffff"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 9, "y": 8, "name": "mat"},
+  {"what": "waking machine", "x": 3, "y": 1},
+  {"what": "tube of blue light on clean", "x": 0, "y": 1},
+  {"what": "cupboard with dials on clean", "x": 8, "y": 1},
+  {"what": "cupboard with slots on clean", "x": 9, "y": 1},
+  {"what": "stack of boxes by the wall on clean", "x": 12, "y": 1},
+  {"what": "stack of boxes by the wall on clean", "x": 11, "y": 1},
+  {"what": "fossil table", "x": 9, "y": 5},
+  {"what": "drawing table on clean", "x": 0, "y": 5},
+  {"what": "stool on clean", "x": 2, "y": 6},
+  {"what": "bin on clean", "x": 12, "y": 7},
+  {"what": "plant on clean", "x": 0, "y": 7},
+  {"what": "stack of boxes on clean", "x": 1, "y": 7}
+ ],
+ "items": [
+  {"x": 12, "y": 4, "item": "AWAKENING"}
+ ],
+ "people": [
+  {"x": 8, "y": 6, "who": "SINNOH_SCIENTIST_M", "faces": "left"}
+ ],
+ "marks": {
+  "machine": [5, 5]
+ }
+}

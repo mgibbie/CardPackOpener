@@ -1,0 +1,41 @@
+{
+ "name": "AlolaTrainersSchool_2F_WestClassroom",
+ "about": "a classroom with its desks pushed aside, and a ring of chalk on the boards for a fight",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  { "what": "mat", "x": 6, "y": 9, "name": "mat" },
+  { "what": "window over the court", "x": 0, "y": 0 },
+  { "what": "notices", "x": 5, "y": 0 },
+  { "what": "window over the court", "x": 9, "y": 0 },
+  { "what": "ring of chalk", "x": 4, "y": 3 },
+  { "what": "desks pushed aside", "x": 0, "y": 2 },
+  { "what": "desks pushed aside", "x": 9, "y": 7 },
+  { "what": "desks pushed aside", "x": 0, "y": 6 },
+  { "what": "teacher's desk next to the wall", "x": 10, "y": 2 }
+ ],
+ "people": [
+  { "x": 4, "y": 5, "who": "YOUNGSTER", "faces": "right" },
+  { "x": 9, "y": 5, "who": "LASS", "faces": "left" },
+  { "x": 11, "y": 5, "who": "SCHOOL_KID_M", "faces": "left" }
+ ],
+ "marks": {
+  "ring": [ 6, 5 ]
+ }
+}

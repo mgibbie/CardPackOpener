@@ -1,0 +1,68 @@
+{
+ "name": "AlolaAetherParadise_Mansion_PreservationRoom",
+ "about": "the preservation room: a black round hall, cold as ice, where a path runs between clear cases to a great one with a jelly in it",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaMansion",
+  "Building"
+ ],
+ "marks": {
+  "lusamine-stands": [
+   11,
+   10
+  ],
+  "guzma-stands": [
+   13,
+   9
+  ]
+ },
+ "plan": [
+  "XXXXXXNNNNNNNNNNNNXXXXXX",
+  "XXXXXXNHHHHHHHHHHNXXXXXX",
+  "XXXXXXNHHHHHHHHHHNXXXXXX",
+  "XXXXXXNHHHHHHHHHHNXXXXXX",
+  "NNNNNNNkkkkkkkkkkNNNNNNN",
+  "NHHHHHHkkkkkkkkkkHHHHHHN",
+  "NHHHHHHkkkkkkkkkkHHHHHHN",
+  "NHHHHHHkkkkkkkkkkHHHHHHN",
+  "NkkkkkkkkkkkkkkkkkkkkkkN",
+  "NkkkkkkkkkkkkkkkkkkkkkkN",
+  "NkkkkkkkkkkkkkkkkkkkkkkN",
+  "NkkkkkkkkkkkkkkkkkkkkkkN",
+  "NkkkkkkkkkkkkkkkkkkkkkkN",
+  "NkkkkkkkkkkkkkkkkkkkkkkN",
+  "NkkkkkkkkkkkkkkkkkkkkkkN",
+  "NNNNkkkkkkkkkkkkkkkkNNNN",
+  "XXXNkkkkkkkkkkkkkkkkNXXX",
+  "XXXNNNNkkkkkkkkkkNNNNXXX",
+  "XXXXXXNkkkkkkkkkkNXXXXXX",
+  "XXXXXXNNNNNNNNNNNNXXXXXX"
+ ],
+ "stamps": [
+  {"what": "tall case with a great jelly", "x": 10, "y": 4},
+  {"what": "panel on a stand", "x": 8, "y": 7},
+  {"what": "panel on a stand", "x": 15, "y": 7},
+  {"what": "mat", "x": 11, "y": 19, "name": "warp"},
+  {"what": "column on cold", "x": 7, "y": 1},
+  {"what": "column on cold", "x": 16, "y": 1},
+  {"what": "column on cold", "x": 4, "y": 5},
+  {"what": "column on cold", "x": 19, "y": 5},
+  {"what": "column on cold", "x": 1, "y": 5},
+  {"what": "column on cold", "x": 22, "y": 5},
+  {"what": "case with a flower", "x": 8, "y": 9},
+  {"what": "case with a star", "x": 14, "y": 9},
+  {"what": "case with a jelly", "x": 8, "y": 12},
+  {"what": "case, empty", "x": 14, "y": 12},
+  {"what": "case, empty", "x": 8, "y": 15},
+  {"what": "case with a jelly", "x": 14, "y": 15},
+  {"what": "case with a star", "x": 5, "y": 10},
+  {"what": "case with a flower", "x": 17, "y": 10},
+  {"what": "case, empty", "x": 5, "y": 13},
+  {"what": "case with a star", "x": 17, "y": 13},
+  {"what": "case with a jelly", "x": 2, "y": 9},
+  {"what": "case, empty", "x": 20, "y": 9},
+  {"what": "case with a flower", "x": 2, "y": 12},
+  {"what": "case with a jelly", "x": 20, "y": 12}
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "name": "AlolaMountLanakila_Cave",
+ "about": "The ice cave of Mount Lanakila: a hall of blue ice pillars round a black pit, an icy rock in its bay, a crystal on a pedestal up on a gallery, and a field of smooth ice before the way out",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaIceCave"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.......CCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....CCCC.............CCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.....CCC...............CCCCC",
+  "CCCCCCCCCCCCCCCCCmmmmmmCCCCCCCCCCCCCCCCCCCCCCCCC.....CCC................CCCC",
+  "CCCCCCCCCCCCCCCCCmmmmmmCCCCCCCmmmmmmmmmmCCCCCCCCC....CC.................CCCC",
+  "CCCCCCCCCCCCCCCCCmmmmmmCCCCCCCmmmmmmmmmmCCCCCCCCCC.CCCC................CCCCC",
+  "CCCCCCCCCCCCCCCCCmmmmmmmmmmmmmmmmmmmmmmmmmmmmmCCCC.CCCCC...............CCCCC",
+  "CCCCCCCCCCCCCCCCCmmmmmmmmmmmmmmmmmmmmmmmmmmmmmCC.....CCCC..............CCCCC",
+  "CCCCCCCCCCCCCCCCCmmmmmmCCCCCCCmmmmmmmmmmmmmmmmC.......CCCC......CC.....CCCCC",
+  "CCCCCCCCCCCCCCCCCmmmmmmCCCCCCCmmmmmmmmmmmmmmmmC.......CCCCC.....CCC...CCCCCC",
+  "CCCCCCCCCCCCCCCCCCSSSCCCCCCCCCmmmmmmmmmmmmmmmmC......CCCCCCC....CCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCCCCCCC......CCCCCCC....CCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC....CCCCC..........................CCCCCCC....CCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCC....CCCC...........................CCCCCiiiiiCCCCiiiCCCCCC",
+  "CCCCCCCCCCCCCCCCCC....CCCC............................CCiiiiiiiCCCCiiiiCCCCC",
+  "CCCCCCCCCCCCCCCCCC....CCC...........qqqqqq.............iiiiiiiiCCCCiiiiCCCCC",
+  "CCCCCCCCCCCCCCCCCC....CCC..........qqqqqqqq............iiiiiiiiiiiiiiiiCCCCC",
+  "CCCCCCCCCCCCCCCCCC....CCCC.........qqqqqqqq............iiiiiiiiiiiiiiiiCCCCC",
+  "CCCCCCCCCCCCCCCCCC....CCCCCC.......................CCCCCiiiiiiiiiiiiiiiiCCCC",
+  "CCCCCCCCC.......CC....CCCCCCCCCC................CCCCCCCCCCCiiiiiiiiiiiii..CC",
+  "CCCCCCCC..............CCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCiiiiiiiiiiiii..CC",
+  "CCCCCCC...............CCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCiiiiiiiiiiiii..CC",
+  "CCCCCC................CCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCiiiiiiiiiiiiCCCCC",
+  "CCCCCC....qqqq.........CCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCiiiiiiiiiCCCCCCCCCC",
+  "CCCCCC....qqqqqq.......CCCCCCCCCC...........CCCCCCCCCCCCCCiiiiiiiiCCCCCCCCCC",
+  "CCCCCCC....qqqqqq.......CCCCCCC...............CCCCCCCCCCCCCiiiiiiiCCCCCCCCCC",
+  "CCCCCCCC....qqqqq.......CCCCCCC.................CCCCCCCCCCC....CCCCCCCCCCCCC",
+  "CCCCCCCC........................................CCCCCCCCCCC....CCCCCCCCCCCCC",
+  "CCCCCCCCC.......................................C<.............CCCCCCCCCCCCC",
+  "CCCCCCCCCCCC.....................................<...........CCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCC...........CCCCCCCCCC................CCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCC.......CCCCCCCCCCCCC..........CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     16,
+     7
+    ],
+    [
+     16,
+     15
+    ],
+    [
+     23,
+     15
+    ],
+    [
+     23,
+     13
+    ],
+    [
+     29,
+     13
+    ],
+    [
+     29,
+     16
+    ],
+    [
+     46,
+     16
+    ],
+    [
+     46,
+     10
+    ],
+    [
+     40,
+     10
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     29,
+     8
+    ],
+    [
+     29,
+     10
+    ],
+    [
+     23,
+     10
+    ],
+    [
+     23,
+     7
+    ]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {
+   "what": "lone rock on ice",
+   "x": 57,
+   "y": 21
+  },
+  {
+   "what": "lone rock on ice",
+   "x": 69,
+   "y": 21
+  },
+  {
+   "what": "lone rock on ice",
+   "x": 61,
+   "y": 22
+  },
+  {
+   "what": "pillar of ice on ice",
+   "x": 65,
+   "y": 24
+  },
+  {
+   "what": "pillar of ice on ice",
+   "x": 60,
+   "y": 25
+  },
+  {
+   "what": "block of ice on ice",
+   "x": 59,
+   "y": 19
+  },
+  {
+   "what": "way out",
+   "x": 38,
+   "y": 39,
+   "name": "lower-mouth"
+  },
+  {
+   "what": "cave mouth",
+   "x": 11,
+   "y": 22,
+   "name": "west-hole"
+  },
+  {
+   "what": "way out",
+   "x": 67,
+   "y": 15,
+   "name": "upper-mouth"
+  },
+  {
+   "what": "pillar of ice on shelf",
+   "x": 31,
+   "y": 8
+  },
+  {
+   "what": "pillar of ice on shelf",
+   "x": 43,
+   "y": 11
+  },
+  {
+   "what": "stump of ice on shelf",
+   "x": 36,
+   "y": 12
+  },
+  {
+   "what": "stump of ice on shelf",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "what": "block of ice on shelf",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 44,
+   "y": 18
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 27,
+   "y": 21
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 48,
+   "y": 20
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 33,
+   "y": 30
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 57,
+   "y": 8
+  },
+  {
+   "what": "ICY ROCK on floor",
+   "x": 38,
+   "y": 17
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 51,
+   "y": 14
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 45,
+   "y": 32
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 9,
+   "y": 31
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 58,
+   "y": 6
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 68,
+   "y": 10
+  },
+  {
+   "what": "block of ice on floor",
+   "x": 43,
+   "y": 30
+  },
+  {
+   "what": "block of ice on floor",
+   "x": 8,
+   "y": 25
+  },
+  {
+   "what": "block of ice on floor",
+   "x": 62,
+   "y": 6
+  },
+  {
+   "what": "rubble on floor",
+   "x": 18,
+   "y": 20
+  },
+  {
+   "what": "pedestal",
+   "x": 38,
+   "y": 11
+  },
+  {
+   "what": "pillar of ice on floor",
+   "x": 17,
+   "y": 31
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 16,
+   "y": 33
+  },
+  {
+   "what": "block of ice on floor",
+   "x": 13,
+   "y": 33
+  },
+  {
+   "what": "rubble on floor",
+   "x": 25,
+   "y": 31
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 31,
+   "y": 31
+  },
+  {
+   "what": "stump of ice on floor",
+   "x": 35,
+   "y": 17
+  },
+  {
+   "what": "block of ice on floor",
+   "x": 33,
+   "y": 19
+  }
+ ],
+ "blocks": [
+  {
+   "x": 20,
+   "y": 21,
+   "what": "mudsdale"
+  },
+  {
+   "x": 21,
+   "y": 21,
+   "what": "mudsdale"
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "what": "smash"
+  },
+  {
+   "x": 24,
+   "y": 12,
+   "what": "smash"
+  },
+  {
+   "x": 50,
+   "y": 11,
+   "what": "strength"
+  }
+ ],
+ "items": [
+  {
+   "x": 39,
+   "y": 12,
+   "item": "ICIUM_Z"
+  },
+  {
+   "x": 51,
+   "y": 7,
+   "item": "FULL_RESTORE"
+  },
+  {
+   "x": 73,
+   "y": 25,
+   "item": "TM13"
+  }
+ ],
+ "trainers": [
+  {
+   "x": 41,
+   "y": 33,
+   "who": "COLLECTOR",
+   "faces": "left",
+   "sees": 4
+  },
+  {
+   "x": 31,
+   "y": 23,
+   "who": "EXPERT_F",
+   "faces": "right",
+   "sees": 3
+  },
+  {
+   "x": 16,
+   "y": 26,
+   "who": "CAMPER",
+   "faces": "down",
+   "sees": 3
+  },
+  {
+   "x": 48,
+   "y": 16,
+   "who": "COOLTRAINER_F",
+   "faces": "left",
+   "sees": 3
+  },
+  {
+   "x": 33,
+   "y": 13,
+   "who": "COOLTRAINER_M",
+   "faces": "up",
+   "sees": 2
+  },
+  {
+   "x": 64,
+   "y": 8,
+   "who": "EXPERT_M",
+   "faces": "down",
+   "sees": 4
+  }
+ ],
+ "reasons": [
+  {
+   "what": "pillar of ice on shelf",
+   "why": "the pillars of blue ice are the one thing of the cave"
+  }
+ ],
+ "marks": {
+  "icy-rock": [
+   39,
+   23
+  ],
+  "aristo": [
+   66,
+   12
+  ],
+  "pedestal": [
+   38,
+   13
+  ]
+ },
+ "moves": [
+  "smash",
+  "strength",
+  "mudsdale"
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "name": "AlolaMountLanakila_Crater",
+ "about": "The crater of Mount Lanakila: a bowl of black ash with a last pool of fire in it, and one cleft in its far wall, where the way to the summit goes out",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "AlolaLavaAkalaAsh"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCdddCCCCCCC",
+  "CCCCCCCCCCCCCCdddCCCCCCC",
+  "CCCCCCCCCCCCCCdddCCCCCCC",
+  "CCCCCCCCCCCCCCdddCCCCCCC",
+  "CCCCCCCddddddddddddCCCCC",
+  "CCCCCCCdgggddddddddCCCCC",
+  "CCCCdddgLLLggddddddddCCC",
+  "CCCCddggLLLLLgdddddddCCC",
+  "CCCdddggLLLLLgdddddddCCC",
+  "CCCdddddggLLggddddddCCCC",
+  "CCCddddgggggddddddddCCCC",
+  "CCCCCddgggdddddddCCCCCCC",
+  "CCCCCddddddddddddCCCCCCC",
+  "CCCCCCCCCddddCCCCCCCCCCC",
+  "CCCCCCCCCddddCCCCCCCCCCC",
+  "CCCCCCCCCddddCCCCCCCCCCC",
+  "CCCCCCCCCddddCCCCCCCCCCC"
+ ],
+ "shelves": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     23,
+     0
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     17,
+     16
+    ],
+    [
+     17,
+     14
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     21,
+     8
+    ],
+    [
+     19,
+     8
+    ],
+    [
+     19,
+     6
+    ],
+    [
+     17,
+     6
+    ],
+    [
+     17,
+     2
+    ],
+    [
+     13,
+     2
+    ],
+    [
+     13,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     0,
+     19
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     23,
+     0
+    ],
+    [
+     23,
+     5
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     18,
+     1
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     0,
+     7
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     21,
+     0
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     23,
+     3
+    ],
+    [
+     23,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     0,
+     19
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     23,
+     7
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     19,
+     16
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     22,
+     7
+    ]
+   ],
+   "narrow": true
+  }
+ ],
+ "stamps": [
+  {
+   "what": "cave mouth",
+   "x": 15,
+   "y": 1,
+   "name": "summit-path"
+  },
+  {
+   "what": "steam vent on dirt",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "what": "steam vent on dirt",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "what": "boulder",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "what": "boulder",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "what": "boulder",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "what": "boulder",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "cairn on dirt",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "what": "boulder on rock",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "what": "boulder on rock",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "what": "boulder",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "what": "cairn on dirt",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "what": "boulder",
+   "x": 12,
+   "y": 18
+  }
+ ],
+ "items": [
+  {
+   "x": 4,
+   "y": 13,
+   "item": "X_SP_DEF"
+  }
+ ],
+ "marks": {
+  "colress": [
+   13,
+   8
+  ],
+  "necrozma": [
+   15,
+   5
+  ]
+ },
+ "areas": {
+  "choke-crater": [
+   14,
+   4,
+   16,
+   4
+  ]
+ },
+ "warps": [
+  {
+   "x": 9,
+   "y": 19,
+   "name": "way-in",
+   "from": "down"
+  },
+  {
+   "x": 10,
+   "y": 19,
+   "name": "way-in",
+   "from": "down"
+  },
+  {
+   "x": 11,
+   "y": 19,
+   "name": "way-in",
+   "from": "down"
+  },
+  {
+   "x": 12,
+   "y": 19,
+   "name": "way-in",
+   "from": "down"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_TRAINERS_SCHOOL_1F","spots":{"girl-in-white":[12,2],"janitor":[1,4],"berry-locker":[16,8],"grimer":[3,4],"hall-middle":[11,6]},"doors":{"mat":{"at":[[11,13],[12,13]],"from":"down"},"nurses-room-door":{"at":[[4,1],[5,1]],"from":"up"},"classroom-door":{"at":[[17,1],[18,1]],"from":"up"},"stairs":{"at":[[22,1]],"from":"up"}},"areas":{},"edges":{}}

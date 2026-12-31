@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_AETHER_HOUSE_HALL","spots":{"acerola":[10,3],"plumeria":[11,10],"yungoos":[4,8],"lillie":[5,6]},"doors":{"mat":{"at":[[10,11],[11,11]],"from":"down"},"kitchen-door":{"at":[[3,1]],"from":"up"},"acerolas-room-door":{"at":[[12,1]],"from":"up"},"back-room-door":{"at":[[18,1]],"from":"up"}},"areas":{"choke-guzma2":[18,2,18,2]},"edges":{}}

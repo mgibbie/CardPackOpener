@@ -1,0 +1,76 @@
+{
+ "name": "AlolaHeaheaCity_HotelGrounds",
+ "about": "the grounds of the Tide Song Hotel: a yellow and white tower with a wing on either side, a wood behind it, a blue lagoon with a marble rim on the terrace before the doors with parasols beside it, the way to the beach in the west",
+ "kind": "town",
+ "sheet": ["hoenn", "AlolaHeaheaEast"],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT........TTTTTTTT",
+  "TTTTTT........TTTTTTTT",
+  "TTTT................TT",
+  "TTTT................TT",
+  "TT..................TT",
+  "TT..................TT",
+  "TT..................TT",
+  "TT..................TT",
+  "TT..................TT",
+  "TT..................TT",
+  "TT..................TT",
+  "TT...#############..TT",
+  "TThhh#############..TT",
+  "TT...hhhh##########.TT",
+  "TT...fff####WWWW###.TT",
+  "TT...#######WWWW###.TT",
+  "sssss#####WWWWWWW##.TT",
+  "sssss#####WWWWWWW#..TT",
+  "sssss######WWWW###..TT",
+  "ssss..###...ffff....TT",
+  "sss...######TTTTTTTTTT",
+  "..fffff.####TTTTTTTTTT",
+  "TTTTTTTT####TTTTTTTTTT",
+  "TTTTTTTT####TTTTTTTTTT"
+ ],
+ "stamps": [
+  {"what": "hotel", "door": [10, 12], "name": "tide-song-hotel-door"},
+  {"what": "west wing of the hotel, shut behind", "x": 3, "y": 7},
+  {"what": "east wing of the hotel, shut behind", "x": 14, "y": 5},
+  {"what": "parasol", "x": 17, "y": 15},
+  {"what": "parasol", "x": 17, "y": 18},
+  {"what": "palm", "x": 2, "y": 15},
+  {"what": "street lamp", "x": 8, "y": 13},
+  {"what": "street lamp", "x": 13, "y": 13},
+  {"what": "planter", "x": 14, "y": 13},
+  {"what": "hibiscus", "x": 6, "y": 3},
+  {"what": "hibiscus", "x": 6, "y": 4},
+  {"what": "hibiscus", "x": 4, "y": 5},
+  {"what": "hibiscus", "x": 4, "y": 4},
+  {"what": "hibiscus", "x": 2, "y": 13},
+  {"what": "hibiscus", "x": 3, "y": 13},
+  {"what": "hibiscus", "x": 19, "y": 13},
+  {"what": "hibiscus", "x": 19, "y": 14},
+  {"what": "hibiscus", "x": 10, "y": 21},
+  {"what": "hibiscus", "x": 7, "y": 5},
+  {"what": "hibiscus", "x": 13, "y": 3}
+ ],
+ "exits": [
+  {"side": "down", "from": 8, "to": 11},
+  {"side": "left", "from": 18, "to": 22}
+ ],
+ "marks": {"dexio-sina-stop": [8, 18]},
+ "trainers": [
+  {"x": 7, "y": 17, "who": "COOLTRAINER_M", "faces": "down", "sees": 2},
+  {"x": 9, "y": 17, "who": "COOLTRAINER_F", "faces": "down", "sees": 2}
+ ],
+ "people": [
+  {"x": 16, "y": 17, "who": "SWIMMER_M", "faces": "left"},
+  {"x": 9, "y": 23, "who": "MAN_3", "faces": "up"},
+  {"x": 2, "y": 20, "who": "TUBER_F", "faces": "left"},
+  {"x": 16, "y": 14, "who": "BEAUTY", "faces": "down"},
+  {"x": 5, "y": 13, "who": "BUG_CATCHER", "faces": "right"}
+ ],
+ "signs": [
+  {"x": 7, "y": 21, "board": "sign", "name": "hotel-sign"},
+  {"x": 4, "y": 21, "board": "wooden sign", "name": "beach-sign"}
+ ]
+}

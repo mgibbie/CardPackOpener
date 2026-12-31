@@ -1,0 +1,45 @@
+{
+ "name": "AlolaLakeOfTheMoone_Temple",
+ "about": "the first room of the temple: white walls and pillars, a tablet that tells of the beast that ate the light, dark water in channels on both sides of the way",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "AlolaRuin",
+  "Building"
+ ],
+ "warps": [
+  {"x": 2, "y": 0, "name": "upper-room-door", "from": "up"}
+ ],
+ "plan": [
+  "M,,,MMMMMMMMMMM",
+  "M,,,EEEEEEEEEEM",
+  "M,,,EEEEEEEEEEM",
+  "M,,,EEEEEEEEEEM",
+  "M,,,,,,,,,,,,,M",
+  "M,,,,,,,,,,,,,M",
+  "M,,,,,,,,,,,,,M",
+  "M,,,,,,,,,,,,,M",
+  "Mwwww,,,,,wwwwM",
+  "Mwwww,,,,,wwwwM",
+  "Mwwww,,,,,wwwwM",
+  "MMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 7, "y": 10, "name": "mat"},
+  {"what": "tablet of the eaten light", "x": 7, "y": 1},
+  {"what": "white pillar", "x": 4, "y": 4},
+  {"what": "white pillar", "x": 10, "y": 4},
+  {"what": "white pillar", "x": 13, "y": 5},
+  {"what": "fire bowl", "x": 6, "y": 5},
+  {"what": "fire bowl", "x": 9, "y": 5}
+ ],
+ "items": [
+  {"x": 13, "y": 4, "item": "TM03"}
+ ],
+ "reasons": [
+  {"what": "nobody", "why": "nobody comes here; the notes name no one"}
+ ],
+ "marks": {
+  "tablet": [8, 5]
+ }
+}

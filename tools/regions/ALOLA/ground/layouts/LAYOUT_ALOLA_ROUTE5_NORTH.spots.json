@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_ROUTE5_NORTH","spots":{"dens":[34,9],"dens-west":[6,12],"rustling-patch":[28,25],"rock-by-the-gate":[42,8],"route-sign":[23,17],"jungle-sign":[39,6]},"doors":{"jungle-gate":{"at":[[41,2],[42,2]],"from":"up"}},"areas":{},"edges":{"north":{"from":16,"to":19}}}

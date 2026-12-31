@@ -1,0 +1,67 @@
+{
+ "name": "AlolaRoyalAvenue_BattleRoyalDome",
+ "about": "the hall of the Battle Royal Dome: a red carpet from the door to the ring between four golden fighters with their fists up, three counters for the points",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "AlolaRoyaldome",
+  "Building"
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "M...........rrrr...........M",
+  "M...........rrrr...........M",
+  "M........rrrrrrrrrr........M",
+  "M........rrrrrrrrrr........M",
+  "M........rrrrrrrrrr........M",
+  "M........rrrrrrrrrr........M",
+  "M........rrrrrrrrrr........M",
+  "M........rrrrrrrrrr........M",
+  "M...........rrrr...........M",
+  "Mrrrrrrr....rrrr....rrrrrrrM",
+  "Mrrrrrrr....rrrr....rrrrrrrM",
+  "M...........rrrr...........M",
+  "M...........rrrr...........M",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "mat", "x": 13, "y": 16, "name": "mat"},
+  {"what": "door", "x": 12, "y": 1, "name": "ring-door"},
+  {"what": "board of the four", "x": 7, "y": 1},
+  {"what": "board of the four", "x": 16, "y": 1},
+  {"what": "fighter of gold", "x": 5, "y": 5},
+  {"what": "fighter of gold", "x": 20, "y": 5},
+  {"what": "fighter of gold", "x": 8, "y": 12},
+  {"what": "fighter of gold", "x": 17, "y": 12},
+  {"what": "desk of the dome", "x": 1, "y": 10},
+  {"what": "desk of the dome", "x": 10, "y": 7},
+  {"what": "desk of the dome", "x": 20, "y": 10},
+  {"what": "bench", "x": 2, "y": 15},
+  {"what": "bench", "x": 5, "y": 15},
+  {"what": "bench", "x": 23, "y": 15},
+  {"what": "gold post", "x": 9, "y": 4},
+  {"what": "gold post", "x": 18, "y": 4},
+  {"what": "lamp as big as a car", "x": 1, "y": 1},
+  {"what": "lamp as big as a car", "x": 22, "y": 1}
+ ],
+ "people": [
+  {"x": 4, "y": 9, "who": "WOMAN_2", "faces": "down"},
+  {"x": 13, "y": 6, "who": "WOMAN_2", "faces": "down"},
+  {"x": 23, "y": 9, "who": "WOMAN_2", "faces": "down"},
+  {"x": 10, "y": 5, "who": "MAN_1", "faces": "down"},
+  {"x": 16, "y": 12, "who": "BLACK_BELT", "faces": "left"},
+  {"x": 3, "y": 7, "who": "BOY_2", "faces": "left"},
+  {"x": 6, "y": 14, "who": "GIRL_1", "faces": "up"},
+  {"x": 22, "y": 14, "who": "CAMPER", "faces": "up"}
+ ],
+ "marks": {
+  "left-counter": [4, 14],
+  "middle-counter": [13, 11],
+  "right-counter": [23, 14],
+  "ranks-desk": [14, 11],
+  "kukui-stands": [14, 5]
+ }
+}

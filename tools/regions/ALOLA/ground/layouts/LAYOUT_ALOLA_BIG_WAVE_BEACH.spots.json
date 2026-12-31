@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_ALOLA_BIG_WAVE_BEACH","spots":{"mantine":[28,27],"landing":[10,10],"pyukumuku":[26,5]},"doors":{"surf-shop-door":{"at":[[8,28]],"from":"up"},"tutors-hut-door":{"at":[[19,29]],"from":"up"},"sandy-cave-door":{"at":[[11,35]],"from":"up"}},"areas":{},"edges":{"north":{"from":8,"to":12}}}

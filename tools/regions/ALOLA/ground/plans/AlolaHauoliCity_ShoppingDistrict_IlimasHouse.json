@@ -1,0 +1,116 @@
+{
+ "name": "AlolaHauoliCity_ShoppingDistrict_IlimasHouse",
+ "about": "everything white, a piano, a door to the pool",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "AlolaRoomsWhite",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWW",
+  ".................",
+  ".................",
+  ".oooooo..........",
+  ".oooooo..rrrrrrr.",
+  ".oooooo..rrrrrrr.",
+  ".oooooo..rrrrrrr.",
+  ".oooooo..rrrrrrr.",
+  ".oooooo..rrrrrrr.",
+  ".........rrrrrrr.",
+  "................."
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "x": 8,
+   "y": 11,
+   "name": "mat"
+  },
+  {
+   "what": "door to the pool",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "sea window",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "sink",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "what": "stove",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "what": "shelf",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "what": "white piano on teal",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "piano bench on teal",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "what": "white sofa on mat",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "glass table on mat",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "what": "rattan chair on mat",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "what": "flowers at the left wall",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "what": "flowers",
+   "x": 16,
+   "y": 10
+  }
+ ],
+ "people": [
+  {
+   "x": 14,
+   "y": 7,
+   "who": "SINNOH_LADY",
+   "faces": "left"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "who": "SINNOH_MAID",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "mother": [
+   14,
+   7
+  ],
+  "ilima": [
+   6,
+   7
+  ]
+ }
+}
