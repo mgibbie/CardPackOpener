@@ -14,6 +14,6 @@ story('starter', 'sonia met', train('Hulbury', 'Wedgehurst'), 'leon met', ['star
 story('wood', 'wood seen', 'trains open');
 story('season', train('Wedgehurst', 'Meetup Spot'), 'signed up', 'inn cleared', 'season open');
 story('grass', 'stars given', 'yamper followed', 'GRASS BADGE');
-story('water', 'bike given', 'nessa fetched', 'WATER BADGE', 'rose dinner');
+story('water', 'bike given', 'nessa fetched', 'blue one', 'red turned', 'blue two', 'yellow turned', 'WATER BADGE', 'rose dinner');
 
 walk({ n: 1, port: 8191 });
