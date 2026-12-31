@@ -1,0 +1,42 @@
+{
+ "name": "GalarMotostoke_UniformShop",
+ "about": "The shop for gym uniforms: the shirts of all the gyms on one long rail, two dolls in full kit, a table of folded ones",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "GalarBlooms",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWW",
+  "wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwww"
+ ],
+ "stamps": [
+  {"what": "tall mirror", "x": 0, "y": 0, "name": "mirror"},
+  {"what": "long rail of shirts", "x": 1, "y": 0, "name": "rail"},
+  {"what": "changing cabin", "x": 11, "y": 0, "name": "cabin"},
+  {"what": "table of shirts", "x": 2, "y": 4},
+  {"what": "doll in red", "x": 5, "y": 4},
+  {"what": "doll in green", "x": 8, "y": 4},
+  {"what": "table of shirts", "x": 9, "y": 4},
+  {"what": "counter", "x": 0, "y": 7, "name": "counter"},
+  {"what": "doll in green", "x": 9, "y": 7},
+  {"what": "table of shirts", "x": 10, "y": 7},
+  {"what": "doll in red", "x": 13, "y": 7},
+  {"what": "mat", "x": 6, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 1, "y": 7, "who": "MART_EMPLOYEE", "faces": "down"},
+  {"x": 7, "y": 3, "who": "YOUNGSTER", "faces": "up"},
+  {"x": 11, "y": 6, "who": "SCHOOL_KID_M", "faces": "down"}
+ ],
+ "marks": {"seller": [1, 7], "before-the-counter": [3, 8], "before-the-rail": [5, 3], "before-the-cabin": [11, 3]}
+}

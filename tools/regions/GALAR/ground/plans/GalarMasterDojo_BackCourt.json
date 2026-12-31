@@ -1,0 +1,72 @@
+{
+ "name": "GalarMasterDojo_BackCourt",
+ "about": "the back court of the MASTER DOJO",
+ "kind": "wild place",
+ "sheet": ["hoenn", "GalarDojoyard"],
+ "shelves": [
+  {"points": [[0, 0], [0, 5], [33, 5], [33, 0]], "narrow": true},
+  {"points": [[0, 6], [0, 19], [2, 19], [2, 11], [3, 11], [3, 7], [5, 7], [5, 6]], "narrow": true},
+  {"points": [[27, 6], [27, 8], [30, 8], [30, 12], [31, 12], [31, 19], [33, 19], [33, 6]], "narrow": true},
+  {"points": [[0, 0], [0, 4], [33, 4], [33, 0]], "narrow": true},
+  {"points": [[0, 5], [0, 10], [1, 10], [1, 6], [2, 6], [2, 5]], "narrow": true},
+  {"points": [[31, 5], [31, 8], [32, 8], [32, 12], [33, 12], [33, 5]], "narrow": true},
+  {"points": [[0, 0], [0, 2], [12, 2], [12, 3], [19, 3], [19, 2], [33, 2], [33, 0]], "narrow": true}
+ ],
+ "like": "Route119",
+ "plan": [
+  "TTTT.TTTT....TT.TTTT....TTTT....TT",
+  "TTTT.TTTT....TT.TTTT....TTTT....TT",
+  "..................................",
+  "....VVVVV.............VVVVVV......",
+  "..................................",
+  "..................................",
+  "............................pp....",
+  "............................pp....",
+  ".......................bb.........",
+  "........bb............bbb.........",
+  "....TT.bbbb...........bbb..ppp....",
+  "....TT.bbbb...........bb..ppppp...",
+  "........bbb...........bb..ppppp...",
+  ".....V..bbb............VVV.ppp....",
+  "...TT.........bbbbbb.......VV.....",
+  "...TT,,,......bbbbbb.........TT...",
+  ".....,,,,....................TT...",
+  "...YYYYYYYYYYYYYYYYYYYYYYYYYYYY...",
+  "...YYYYYYYYYYYYYYYYYYYYYYYYYYYY...",
+  "...YYYYYYYYYYYYYYYYYYYYYYYYYYYY..."
+ ],
+ "stamps": [
+  {"what": "battle court", "x": 12, "y": 8},
+  {"what": "waterfall", "x": 28, "y": 8},
+  {"what": "back way", "door": [16, 18], "name": "hall-doors"},
+  {"what": "bench", "x": 11, "y": 6},
+  {"what": "bench", "x": 15, "y": 6},
+  {"what": "bench", "x": 19, "y": 6},
+  {"what": "bench", "x": 9, "y": 15},
+  {"what": "bench", "x": 23, "y": 15},
+  {"what": "palm", "x": 6, "y": 6},
+  {"what": "lantern post", "x": 9, "y": 6},
+  {"what": "lantern post", "x": 23, "y": 6},
+  {"what": "lantern post", "x": 12, "y": 15},
+  {"what": "lantern post", "x": 21, "y": 15},
+  {"what": "red bush", "x": 6, "y": 14},
+  {"what": "red bush", "x": 25, "y": 7},
+  {"what": "red bush", "x": 26, "y": 14}
+ ],
+ "people": [
+  {"x": 23, "y": 10, "who": "BLACK_BELT", "faces": "left"},
+  {"x": 8, "y": 11, "who": "BLACK_BELT", "faces": "right"}
+ ],
+ "reasons": [
+  {"what": "empty rectangle, tiles", "why": "the battle court itself, nine by six, and the walk round it"},
+  {"what": "screens with nobody, door, sign or item", "why": "the court fills with people when the story calls them"}
+ ],
+ "marks": {
+  "mustard": [16, 9],
+  "rival": [16, 12],
+  "students": [11, 7]
+ },
+ "warps": [
+  {"x": 17, "y": 18, "name": "hall-doors"}
+ ]
+}

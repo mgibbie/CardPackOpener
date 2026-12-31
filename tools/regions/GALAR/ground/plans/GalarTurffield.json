@@ -1,0 +1,247 @@
+{
+ "name": "GalarTurffield",
+ "about": "TURFFIELD: an old farming town under a hill; a giant with its arms up is cut into the turf above it, standing stones are strewn between the houses, the slab street widens into a square round one more of them, and the only road on crosses the river by a stone bridge",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "GalarTurffield"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTT..TTTT...TTTTTT.......TTTT..ppppTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTT..TTTT...TTTTTT.......TTTT..ppppTTTTTTTTTTTT",
+  "TTTT............TT..........TT............TT..pppp.TT....TT.TT",
+  "TTTT............TT..........TT............TT..pppp.TT....TT.TT",
+  "TT..............TT...ppp...TT..f..............pppp........TTTT",
+  "TT..............TT..pppp...TT.............f...pppp........TTTT",
+  ".TT.................ppp.....TT...f.........f..pppp..f....TT.TT",
+  ".TT.........................TT..f..............ppppf.dd..TT.TT",
+  "TT......................f..TT..................ppppf.dddf.TTTT",
+  "TT.........................TT....f.###.........pppp.dddd..TTTT",
+  "TT.f..............f.........TT...f.###...f.....pppp.ddd..TT.TT",
+  "TT..........................TT.....###.........pppp..dd..TT.TT",
+  "...................ff.......TT.....SSS..........pppp.dddf.TTTT",
+  "TT..........................TT.....###.f........ppppf.dd..TTTT",
+  "TT.........................f.f.TTf.###.f........pppp..dd.TT.TT",
+  ".TT........................f..fTT..###.f.....f..pppp...ddTT.TT",
+  ".TT................=======........#####......f..pppp...ddd..TT",
+  "TT....ddddddd...........f.f......######.........pppp....ddffTT",
+  "TT...ddddddd............####################.#################",
+  ".........SS............####...################################",
+  "..f.....dddd...........####f..################################",
+  "TT...dddddddddddddd........f..################..pppp..======..",
+  "TT..ddddddddddddddddd..........dd########.....,,pppp..........",
+  ".....SS..................f....fdddd........,,,,.pppp..........",
+  ".....ddff....pppp...ff..ff.fTT.fdd........,,,,,ppppp....TT....",
+  "TT...dd......pppp...........TT.dddf..f....,,,.ppppppp...TT..TT",
+  "TT...dd..TT..pppp.............ddddf.......,,.pppppppppp.....TT",
+  ".TT..ddd.TT..pppp...........dddddd..........ppppp...pppp..TTTT",
+  ".TTf.ddd.....pppp.........fdddd............ppppp..TT.pppp.TTTT",
+  "TTf..ddd.....pppp.......dddddddddddddddddddppppp..TTf.pppp....",
+  "TT....dddd###pppp###dddddddddddddddddddddddppppp.f....pppp..TT",
+  "TT...dddd####pppp##ddddddddddddddddddddddddpppppp....pppppp.TT",
+  "TT..dddddd...pppp...........ddd.............pppppp..ppppppp.TT",
+  ".....dddd...fpppp.....,,,,,.ddf.......f.....ppppppppppppppppTT",
+  ".....ddd....fpppppf..,,,,,,.ddd.......f......pppppppppppppppTT",
+  "............ppppppf..,,,,,,,ddd................pppppppppppppTT",
+  "............pppppppp,,,,,,,,ddd.............,,,..pppppppppppTT",
+  ".............pppppppf...,,,,ddd............,,,,,....ppppppppTT",
+  ".............fppppp...TTff..ddddddddddd....,,,,,,.....ppppppTT",
+  "......................TT....ddddddddd........,,,,....f...f..TT",
+  "TT....TT.....TTTTTTTT...TT..ddd.......TTTTTT.....TT.......TTTT",
+  "TT....TT.....TTTTTTTT...TT..ddd.......TTTTTT...ffTT...f...TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTdddTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT."
+ ],
+ "stamps": [
+  {"what": "giant", "x": 4, "y": 3},
+  {"what": "stadium", "x": 33, "y": 1, "name": "stadium-door"},
+  {"what": "high bridge", "x": 48, "y": 17},
+  {"what": "high bridge", "x": 13, "y": 29},
+  {
+   "what": "flower shop",
+   "door": [22, 28],
+   "name": "flower-shop-door"
+  },
+  {
+   "what": "CENTER",
+   "door": [35, 37],
+   "name": "pokemon-center-door"
+  },
+  {
+   "what": "cottage",
+   "door": [42, 17],
+   "name": "north-house-door"
+  },
+  {
+   "what": "cottage",
+   "door": [39, 28],
+   "name": "river-house-door"
+  },
+  {"what": "standing stone", "x": 18, "y": 25},
+  {"what": "standing stone", "x": 35, "y": 23},
+  {"what": "standing stone", "x": 41, "y": 35},
+  {"what": "standing stone", "x": 52, "y": 15},
+  {"what": "standing stone", "x": 52, "y": 21},
+  {"what": "standing stone", "x": 3, "y": 33},
+  {"what": "standing stone", "x": 9, "y": 35},
+  {"what": "standing stone", "x": 1, "y": 36},
+  {"what": "standing stone", "x": 3, "y": 38},
+  {"what": "standing stone", "x": 9, "y": 38},
+  {"what": "standing stone", "x": 24, "y": 3},
+  {"what": "signpost", "x": 28, "y": 15},
+  {"what": "letter box", "x": 44, "y": 18},
+  {"what": "flower box", "x": 32, "y": 28},
+  {"what": "flower box", "x": 25, "y": 27},
+  {"what": "letter box", "x": 32, "y": 36},
+  {"what": "flower box on slabs", "x": 34, "y": 19},
+  {"what": "flower box on slabs", "x": 37, "y": 19},
+  {"what": "signpost", "x": 15, "y": 16},
+  {"what": "signpost", "x": 26, "y": 38},
+  {"what": "standing stone", "x": 60, "y": 21},
+  {"what": "standing stone", "x": 54, "y": 3},
+  {"what": "standing stone", "x": 28, "y": 19},
+  {"what": "flower box on slabs", "x": 24, "y": 19},
+  {"what": "flower box on slabs", "x": 31, "y": 19}
+ ],
+ "exits": [
+  {"side": "down", "from": 28, "to": 30},
+  {"side": "right", "from": 18, "to": 20}
+ ],
+ "signs": [
+  {"x": 18, "y": 27, "name": "stone-of-grass"},
+  {"x": 35, "y": 25, "name": "stone-of-water"},
+  {"x": 41, "y": 37, "name": "stone-of-fire"},
+  {"x": 24, "y": 5, "name": "spring-on-the-hill"},
+  {"x": 3, "y": 40, "name": "ring-of-stones"},
+  {"x": 52, "y": 17, "name": "stone-by-the-bridge"},
+  {"x": 28, "y": 16, "name": "signpost-to-the-giant"},
+  {"x": 31, "y": 37, "board": "sign", "name": "town-sign"},
+  {"x": 38, "y": 13, "board": "sign", "name": "stadium-sign"},
+  {"x": 15, "y": 17, "name": "giant-sign"},
+  {"x": 54, "y": 17, "board": "sign", "name": "road-sign"},
+  {"x": 26, "y": 39, "name": "south-sign"}
+ ],
+ "people": [
+  {"x": 25, "y": 30, "who": "OLD_MAN_1", "faces": "left"},
+  {"x": 20, "y": 29, "who": "WOMAN_2", "faces": "up"},
+  {"x": 39, "y": 21, "who": "BOY_1", "faces": "right"},
+  {"x": 24, "y": 15, "who": "MAN_4", "faces": "down"},
+  {"x": 10, "y": 32, "who": "LITTLE_BOY", "faces": "left"},
+  {"x": 22, "y": 8, "who": "MAN_3", "faces": "up"},
+  {"x": 3, "y": 13, "who": "MANIAC", "faces": "right"},
+  {"x": 3, "y": 21, "who": "LITTLE_GIRL", "faces": "up"},
+  {"x": 53, "y": 7, "who": "HIKER", "faces": "left"},
+  {"x": 23, "y": 13, "who": "BOY_4", "faces": "left"},
+  {"x": 53, "y": 40, "who": "MAN_2", "faces": "up"},
+  {"x": 17, "y": 39, "who": "WOMAN_5", "faces": "right"},
+  {"x": 40, "y": 3, "who": "BOY_3", "faces": "left"},
+  {"x": 38, "y": 31, "who": "WOMAN_3", "faces": "up"},
+  {"x": 31, "y": 40, "who": "MAN_3", "faces": "left"},
+  {"x": 45, "y": 20, "who": "OLD_WOMAN_1", "faces": "left"},
+  {"x": 14, "y": 21, "who": "GIRL_1", "faces": "up"},
+  {"x": 41, "y": 33, "who": "FISHERMAN", "faces": "right"},
+  {"x": 20, "y": 9, "who": "GIRL_2", "faces": "up"},
+  {"x": 57, "y": 19, "who": "MAN_5", "faces": "left"},
+  {"x": 3, "y": 31, "who": "BOY_2", "faces": "down"},
+  {"x": 36, "y": 28, "who": "OLD_WOMAN_2", "faces": "down"},
+  {"x": 30, "y": 21, "who": "WOMAN_4", "faces": "right"}
+ ],
+ "items": [
+  {"x": 5, "y": 37, "item": "X_ATTACK"},
+  {"x": 6, "y": 36, "item": "X_ATTACK"},
+  {"x": 6, "y": 38, "item": "X_ATTACK"},
+  {"x": 31, "y": 16, "item": "MAX_REVIVE"},
+  {"x": 47, "y": 21, "item": "ENERGY_ROOT"}
+ ],
+ "hidden": [
+  {"x": 20, "y": 7, "item": "FRESH_WATER"},
+  {"x": 2, "y": 24, "item": "LEAF_STONE"},
+  {"x": 44, "y": 13, "item": "EVERSTONE"}
+ ],
+ "marks": {
+  "fly-landing": [35, 39],
+  "turf-giant": [10, 17],
+  "sonia": [9, 18],
+  "yamper": [7, 24],
+  "milo": [36, 14],
+  "riddle-man": [25, 30],
+  "strong-crawdaunt": [45, 37],
+  "item-tm97-brutal-swing": [40, 8],
+  "item-tm11-solar-beam": [51, 31]
+ },
+ "areas": {
+  "choke-milo-bridge": [50, 18, 50, 19]
+ },
+ "shelves": [
+  [
+   [0, 0],
+   [19, 0],
+   [19, 11],
+   [17, 11],
+   [17, 20],
+   [13, 20],
+   [13, 19],
+   [0, 19]
+  ],
+  [
+   [0, 0],
+   [26, 0],
+   [26, 7],
+   [24, 7],
+   [24, 13],
+   [26, 13],
+   [26, 17],
+   [22, 17],
+   [22, 23],
+   [0, 23]
+  ],
+  [
+   [30, 0],
+   [44, 0],
+   [44, 9],
+   [42, 9],
+   [42, 12],
+   [32, 12],
+   [32, 9],
+   [30, 9]
+  ]
+ ],
+ "things": {
+  "high bridge": {
+   "ids": [[853, 854, 855, 856], [588, 588, 588, 588], [857, 858, 859, 860], [861, 862, 863, 864]],
+   "solid": [
+    [1, 1, 1, 1],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [1, 1, 1, 1]
+   ],
+   "elevation": [
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [9, 9, 9, 9],
+    [9, 9, 9, 9],
+    [
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "on": "p"
+  }
+ },
+ "reasons": [
+  {"what": "longest straight on the way", "why": "the road from ROUTE 5 comes over the only bridge and goes on past one house: a straight town street of 23 steps, broken by the bridge"},
+  {"what": "different tiles, 10th screen", "why": "the wood in the NE corner and the S rim are quiet on purpose: turf, trees and flowers round the busy middle of the town"},
+  {"what": "way, width", "why": "the slabs widen into a town square round a standing stone, where the street, the stadium path and the lane to the S meet"}
+ ],
+ "like": "LavaridgeTown",
+ "lowest": 9,
+ "moves": [
+  "surf"
+ ]
+}

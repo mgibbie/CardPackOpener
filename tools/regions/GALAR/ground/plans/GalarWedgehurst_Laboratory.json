@@ -1,0 +1,71 @@
+{
+ "name": "GalarWedgehurst_Laboratory",
+ "about": "bookcases to the ceiling round one crowded desk, and a dog asleep under it",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStudy",
+  "Building"
+ ],
+ "plan": [
+  "RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRR",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrbbbbbbb",
+  "bbbbbbbrrrrrrrrbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "bookcase", "x": 0, "y": 0},
+  {"what": "bookcase 2", "x": 2, "y": 0},
+  {"what": "bookcase with a ladder", "x": 4, "y": 0},
+  {"what": "bookcase 3", "x": 6, "y": 0},
+  {"what": "big window", "x": 9, "y": 0},
+  {"what": "bookcase 2", "x": 14, "y": 0},
+  {"what": "stairs up", "x": 18, "y": 0},
+  {"what": "desk with papers", "x": 9, "y": 6},
+  {"what": "mat", "x": 10, "y": 14, "name": "mat"},
+  {"what": "board of notes", "x": 16, "y": 1},
+  {"what": "low bookcase", "x": 7, "y": 5},
+  {"what": "low bookcase", "x": 13, "y": 5},
+  {"what": "low bookcase", "x": 20, "y": 5},
+  {"what": "globe", "x": 15, "y": 6},
+  {"what": "wave machine", "x": 0, "y": 4},
+  {"what": "table with flasks", "x": 0, "y": 8},
+  {"what": "open book on a pile", "x": 3, "y": 6},
+  {"what": "open book on a pile", "x": 3, "y": 13},
+  {"what": "pile of books", "x": 19, "y": 7},
+  {"what": "pile of books", "x": 5, "y": 12},
+  {"what": "pile of books", "x": 6, "y": 7},
+  {"what": "armchair", "x": 3, "y": 11},
+  {"what": "armchair", "x": 19, "y": 9},
+  {"what": "big plant", "x": 0, "y": 12},
+  {"what": "big plant", "x": 20, "y": 12},
+  {"what": "tea table", "x": 16, "y": 9},
+  {"what": "chair", "x": 15, "y": 10},
+  {"what": "pile of books", "x": 18, "y": 13}
+ ],
+ "people": [
+  {"x": 2, "y": 8, "who": "SCIENTIST_1", "faces": "left"}
+ ],
+ "marks": {
+  "yamper": [10, 8],
+  "sonia": [9, 9],
+  "magnolia": [11, 9],
+  "player": [10, 11],
+  "hop": [12, 11],
+  "leon": [8, 11],
+  "starter-1": [9, 10],
+  "starter-2": [10, 10],
+  "starter-3": [11, 10]
+ }
+}

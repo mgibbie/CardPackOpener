@@ -1,0 +1,222 @@
+{
+ "name": "GalarRoomStadiumLobbyGalarStadiumBallonlea",
+ "about": "BALLONLEA STADIUM, the lobby: the foyer of a small old theatre. A plum carpet lies on the floor like a butterfly, its upper wings under the two doors, its lower wings before the round desk, its tail at the street; bills of the plays, sponsors' banners, benches for the audience and the BALL GUY",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumBallonlea",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "..........................",
+  ".....ccc..........ccc.....",
+  "....ccccc........ccccc....",
+  "....ccccc........ccccc....",
+  "....ccccc........ccccc....",
+  ".....cccc........cccc.....",
+  ".......cccccccccccc.......",
+  "......cccccccccccccc......",
+  ".....cccccccccccccccc.....",
+  ".....cccccc.cc.cccccc.....",
+  "......cccc..cc..cccc......",
+  "............cc............",
+  ".........................."
+ ],
+ "stamps": [
+  {
+   "what": "poster",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "banner",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "door to the changing rooms",
+   "x": 5,
+   "y": 0,
+   "name": "changing-door"
+  },
+  {
+   "what": "banner in the second colour",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "screen on the wall",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "what": "banner in the second colour",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "door to the pitch",
+   "x": 18,
+   "y": 0,
+   "name": "pitch-door"
+  },
+  {
+   "what": "banner",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "what": "poster with the sign",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "what": "round desk",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "standing banner",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "what": "standing banner",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "bench",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "bench",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "what": "bench",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "what": "drinks machine",
+   "x": 24,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "what": "standing banner",
+   "x": 22,
+   "y": 12
+  },
+  {
+   "what": "standing banner",
+   "x": 25,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "what": "mat",
+   "x": 12,
+   "y": 15,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {
+   "x": 1,
+   "y": 5,
+   "who": "GENTLEMAN",
+   "faces": "down"
+  },
+  {
+   "x": 8,
+   "y": 11,
+   "who": "OLD_WOMAN",
+   "faces": "up"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "who": "LASS",
+   "faces": "up"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "who": "MANIAC",
+   "faces": "right"
+  },
+  {
+   "x": 23,
+   "y": 14,
+   "who": "LITTLE_GIRL",
+   "faces": "up"
+  },
+  {
+   "x": 22,
+   "y": 9,
+   "who": "WOMAN_2",
+   "faces": "right"
+  },
+  {
+   "x": 2,
+   "y": 14,
+   "who": "MAN_4",
+   "faces": "right"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "who": "SINNOH_RECEPTIONIST",
+   "faces": "down"
+  },
+  {
+   "x": 17,
+   "y": 10,
+   "who": "CAMPER",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "yamask-trade": [
+   22,
+   4
+  ],
+  "ball-guy": [
+   24,
+   13
+  ],
+  "desk": [
+   13,
+   10
+  ]
+ },
+ "areas": {
+  "choke-giant4": [
+   19,
+   3,
+   19,
+   3
+  ]
+ },
+ "exits": []
+}

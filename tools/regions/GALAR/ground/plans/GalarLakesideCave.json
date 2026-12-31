@@ -1,0 +1,61 @@
+{
+ "name": "GalarLakesideCave",
+ "about": "LAKESIDE CAVE: a small brown cave, its pool lit from the two mouths S; a bay at the back for TERRAKION",
+ "kind": "cave",
+ "sheet": ["hoenn", "GalarGrotto"],
+ "like": "Route119",
+ "moves": ["surf"],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCC........CCCCCCCCCCCC",
+  "CCCCCCCCC....MMM...CCCCCCCCCCC",
+  "CCCCCCCCC...MMMM...CCC....CCCC",
+  "CCCCCCCCC...MMM....CC......CCC",
+  "CCC....CCCC......CCCC.......CC",
+  "CCC.........................CC",
+  "CC..........................CC",
+  "CCMMM.........uuuuu.........CC",
+  "CCMMMM......uuUUUuuu....MMMCCC",
+  "CCMMMM...uuuuuUUUUUuu...MMMCCC",
+  "CCMMMM...uuuuuUUUUUuu...MMMMCC",
+  "CCCMMM.ll..uuuuuUUUu.ll..MMMCC",
+  "CCCC...lll.....uuuu.llll....CC",
+  "CCCC..llll..........llll..CCCC",
+  "CCCCC.llll.CCC.......lll..CCCC",
+  "CCCCC.lll.CCCCCCCCCC.lll.CCCCC",
+  "CCCCCClllCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "way out", "door": [7, 19], "name": "west-mouth"},
+  {"what": "way out", "door": [22, 18], "name": "east-mouth"},
+  {"what": "stalagmites on floor", "x": 9, "y": 4},
+  {"what": "stalagmites on floor", "x": 17, "y": 4},
+  {"what": "tall rock", "x": 16, "y": 3},
+  {"what": "roots over the wall", "x": 23, "y": 2},
+  {"what": "boulder on floor", "x": 20, "y": 8},
+  {"what": "boulder on floor", "x": 24, "y": 7},
+  {"what": "small mushrooms on floor", "x": 23, "y": 11},
+  {"what": "fern on floor", "x": 23, "y": 13},
+  {"what": "fern on floor", "x": 26, "y": 6},
+  {"what": "stalagmites on floor", "x": 3, "y": 7},
+  {"what": "rubble on floor", "x": 6, "y": 9},
+  {"what": "tall rock", "x": 5, "y": 7},
+  {"what": "small mushrooms on floor", "x": 6, "y": 12},
+  {"what": "fern on floor", "x": 4, "y": 15},
+  {"what": "fern on floor", "x": 10, "y": 16},
+  {"what": "rubble on floor", "x": 17, "y": 16}
+ ],
+ "exits": [],
+ "hidden": [
+  {"x": 3, "y": 13, "item": "STARDUST"},
+  {"x": 16, "y": 5, "item": "STAR_PIECE"}
+ ],
+ "reasons": [
+  {"what": "screens with nobody, door, sign or item", "why": "TERRAKION, the strong ones and the SHINY STONE are marks of the story"}
+ ],
+ "marks": {"item-shiny-stone": [23, 9], "terrakion": [14, 5], "hidden-dusk-ball": [27, 14], "strong-aggron": [7, 12], "strong-ferrothorn": [22, 12], "strong-coalossal": [4, 11], "strong-lairon": [15, 17], "strong-noivern": [11, 16]}
+}

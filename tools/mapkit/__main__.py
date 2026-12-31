@@ -217,7 +217,7 @@ def main():
     c.add_argument('region', help='such as KALOS: a folder of tools/regions, or a path to one')
     c.add_argument('--out', help='where the pictures go (region.png, seams/); without it none are made')
     c.add_argument('--maps', metavar='FOLDER', help='also writes them there as the game reads them, joins and doors linked, to try them in it')
-    c.add_argument('--only', nargs='*', default=[], metavar='MAP', help='only these maps, with their joins and doors')
+    c.add_argument('--only', nargs='+', default=[], metavar='MAP', help='only these maps, with their joins and doors')
     c.add_argument('--so-far', action='store_true', help='work in progress: a map without a plan is listed, not failed')
     c.add_argument('--dry', action='store_true', help='do not write ground/layouts')
     c.add_argument('--scale', type=int, default=4, help='pixels for a tile in the picture of the region')

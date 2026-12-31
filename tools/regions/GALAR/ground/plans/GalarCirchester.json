@@ -1,0 +1,949 @@
+{
+ "name": "GalarCirchester",
+ "about": "CIRCHESTER, the spa town in deep snow: curved terraces of brown-pink stone step down from the white stadium to a round square with the HERO'S BATH steaming in it, two hotels under yellow flags, wide stairs to the lower street, and a great arch in the SE that the snow has shut",
+ "kind": "town",
+ "sheet": [
+  "hoenn",
+  "GalarCirchester"
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT..............TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT..............TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT....TT....TTTT..................TTTT..TT..TTTT....TTTT",
+  "TTTTTTTT....TT....TTTT..................TTTTTTTT..TTTT....TTTT",
+  "TTTTTT..TT................................TTTT....TT........TT",
+  "TTTTTT..TT................................TT......TT........TT",
+  "TTTT..TT..................................TT........ddddddTTTT",
+  "TTTT..TT........................................ddddddddddTTTT",
+  "TT..TT.............ddddd.................dddddddddddddddddd.TT",
+  "TT..TT.............ddddd..............dddddddd...dddddddddd.TT",
+  "BBBBBBBBBBBBB......dddddddddddddddddddddddd......BBBBBBSSBBBBB",
+  "......................dddddddddddddddddd...............dd.....",
+  "TTTTTT..TT...............dddddddddddd..................dd...TT",
+  "TTTTTT..TT............BBBBBBSSSSSSBBBBBB....................TT",
+  "TTTT.......................dddddddd.......................TTTT",
+  "TTTT................TT....dddddddddd......................TTTT",
+  "TT..TT............TTTT...dddddddddddd.....TTTT..............TT",
+  "TT..TT............TT......ddddddddd.......TTTT..............TT",
+  "TTTT.....................ddddddddddd......................TTTT",
+  "TTTT....................ddddddddddddd.....................TTTT",
+  "TT..TT............d....ddddddddddddddd.....d..dddddddd....TTTT",
+  "TT..TT...........dd....ddddddddddddddd.....ddddddddddddd..TTTT",
+  "TT.......dddddddddd....ddddddddddddddd.....ddddddddddddddd..TT",
+  "TT......ddddddddddd....ddddddddddddddd.....ddddddddddd......TT",
+  "TT......ddddddddddd.....ddddddddddddd......dd.....dddd......TT",
+  "TT......dddddddddddd.....ddddddddddd......ddd.....dddd......TT",
+  "TT......dddddd....ddd.....ddddddddd......ddd..TT..dddd........",
+  "TT......ddddd.TT....dddddddddddddddddddddd....TT...ddd........",
+  "TT...dddddddd.TTTT..dddddddddddddddddddddd..TT.....dddddddddTT",
+  "TT..ddddddddd...TT..dddddddddddddddddddddd..TT.....dddddddddTT",
+  "BBBBBBBBBBBB........dddddddddddddddddddddd.........dddd.......",
+  "....................dddddddddddddddddddddd....BBBBBBSSBBBBBBBB",
+  "..................BBSSSSBBBBBBBBBBBBBBSSSSB.........dd........",
+  "...................ddddd.............dddddd........dddd.......",
+  "TT........TT......ddddddTT........TT.ddddddd......ddddd...TTTT",
+  "TT........TT.....ddddd..TT........TT.dddddddd...dddddd....TTTT",
+  "....ddddddddddddddddddTT.............ddddddddddddddd..TT....TT",
+  "....ddddddddddddddddd.TT............ddddddddddddddd...TT....TT",
+  ".....dddddddddddddd......TT.........ddddddd...dddd......TTTTTT",
+  ".....ddddddddddddd.......TT.......ddddddddd...dddd......TTTTTT",
+  ".....dddddddddddd...TTTT....dddddddddddddddd..dddd..BBBBBBBBBB",
+  ".....dddddddd.......TTTT...ddddddddddddddddd..dddd............",
+  ".....ddddddd..TT.............dddddddddddddd...dddd..TTTTTTTTTT",
+  ".dddddddddd...TT...............dddddddddBBBB..dddd..TTTTTTTTTT",
+  ".dddddddddd...TTTT......................B.....dddd..TTTTTTTTTT",
+  "......dddd....TTTT......................B....BdddB..TTTTTTTTTT",
+  "TTTTTTddddTTTTTTTT......................B.TT.BdddBTTTTTTTTTTTT",
+  "TTTTTTddddTTTTTTTT......................B.TT.BdddBTTTTTTTTTTTT"
+ ],
+ "stamps": [
+  {
+   "what": "terrace end left",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "what": "terrace end left",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "what": "terrace end left",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "what": "terrace end right",
+   "x": 40,
+   "y": 12
+  },
+  {
+   "what": "terrace end right",
+   "x": 43,
+   "y": 11
+  },
+  {
+   "what": "terrace end right",
+   "x": 46,
+   "y": 10
+  },
+  {
+   "what": "terrace end left",
+   "x": 12,
+   "y": 30
+  },
+  {
+   "what": "terrace end left",
+   "x": 15,
+   "y": 31
+  },
+  {
+   "what": "terrace end right",
+   "x": 43,
+   "y": 31
+  },
+  {
+   "what": "arch",
+   "x": 44,
+   "y": 38
+  },
+  {
+   "what": "stadium",
+   "x": 24,
+   "y": 0,
+   "name": "stadium-door"
+  },
+  {
+   "what": "bath",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "what": "hotel",
+   "x": 8,
+   "y": 14,
+   "name": "hotel-ionia-west-door"
+  },
+  {
+   "what": "hotel",
+   "x": 47,
+   "y": 12,
+   "name": "hotel-ionia-east-door"
+  },
+  {
+   "what": "steak house",
+   "x": 2,
+   "y": 22,
+   "name": "bobs-your-uncle-door"
+  },
+  {
+   "what": "hair salon",
+   "x": 55,
+   "y": 22,
+   "name": "hair-salon-door"
+  },
+  {
+   "what": "center",
+   "x": 3,
+   "y": 31,
+   "name": "pokemon-center-door"
+  },
+  {
+   "what": "house",
+   "x": 0,
+   "y": 37,
+   "name": "first-house-door"
+  },
+  {
+   "what": "boutique",
+   "x": 27,
+   "y": 34,
+   "name": "boutique-door"
+  },
+  {
+   "what": "ice-cream stall",
+   "x": 41,
+   "y": 33
+  },
+  {
+   "what": "white front",
+   "x": 18,
+   "y": 42
+  },
+  {
+   "what": "front of five",
+   "x": 24,
+   "y": 44
+  },
+  {
+   "what": "tall front",
+   "x": 29,
+   "y": 43
+  },
+  {
+   "what": "front of five",
+   "x": 35,
+   "y": 44
+  },
+  {
+   "what": "pier",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "pier",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "pier",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "what": "pier",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "what": "pier",
+   "x": 40,
+   "y": 19
+  },
+  {
+   "what": "pier",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "what": "heap of snow",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "what": "great heap of snow",
+   "x": 45,
+   "y": 5
+  },
+  {
+   "what": "street lamp",
+   "x": 54,
+   "y": 3
+  },
+  {
+   "what": "snowman",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "what": "snowman",
+   "x": 40,
+   "y": 24
+  },
+  {
+   "what": "snowman",
+   "x": 48,
+   "y": 4
+  },
+  {
+   "what": "snowman",
+   "x": 57,
+   "y": 18
+  },
+  {
+   "what": "snowman",
+   "x": 33,
+   "y": 36
+  },
+  {
+   "what": "snowman",
+   "x": 34,
+   "y": 37
+  },
+  {
+   "what": "snowman",
+   "x": 13,
+   "y": 43
+  },
+  {
+   "what": "street lamp",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "what": "street lamp",
+   "x": 33,
+   "y": 15
+  },
+  {
+   "what": "street lamp",
+   "x": 22,
+   "y": 28
+  },
+  {
+   "what": "street lamp",
+   "x": 39,
+   "y": 28
+  },
+  {
+   "what": "street lamp",
+   "x": 13,
+   "y": 37
+  },
+  {
+   "what": "street lamp",
+   "x": 35,
+   "y": 40
+  },
+  {
+   "what": "street lamp",
+   "x": 10,
+   "y": 24
+  },
+  {
+   "what": "street lamp",
+   "x": 39,
+   "y": 36
+  },
+  {
+   "what": "street lamp",
+   "x": 52,
+   "y": 26
+  },
+  {
+   "what": "garland on lane",
+   "x": 24,
+   "y": 28
+  },
+  {
+   "what": "garland on lane",
+   "x": 33,
+   "y": 28
+  }
+ ],
+ "things": {
+  "front of five": {
+   "ids": [
+    [
+     761,
+     762,
+     762,
+     762,
+     763
+    ],
+    [
+     721,
+     722,
+     722,
+     722,
+     764
+    ],
+    [
+     725,
+     726,
+     726,
+     726,
+     765
+    ],
+    [
+     729,
+     730,
+     730,
+     730,
+     766
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "the upper storeys of a house that stands in the street below the edge: no door on this side"
+  },
+  "tall front": {
+   "ids": [
+    [
+     715,
+     716,
+     717,
+     718,
+     719,
+     720
+    ],
+    [
+     721,
+     722,
+     722,
+     722,
+     722,
+     724
+    ],
+    [
+     725,
+     726,
+     726,
+     726,
+     726,
+     728
+    ],
+    [
+     725,
+     726,
+     726,
+     726,
+     726,
+     728
+    ],
+    [
+     729,
+     730,
+     730,
+     730,
+     730,
+     736
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "a boarding house of the street below, its flagpoles over the snow"
+  },
+  "white front": {
+   "ids": [
+    [
+     761,
+     762,
+     762,
+     762,
+     762,
+     763
+    ],
+    [
+     660,
+     661,
+     662,
+     662,
+     664,
+     665
+    ],
+    [
+     666,
+     667,
+     668,
+     668,
+     670,
+     671
+    ],
+    [
+     672,
+     667,
+     673,
+     673,
+     670,
+     679
+    ],
+    [
+     680,
+     667,
+     681,
+     681,
+     670,
+     689
+    ],
+    [
+     690,
+     667,
+     691,
+     691,
+     670,
+     699
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "the old assembly rooms in white stone, from behind [ours]"
+  },
+  "pier": {
+   "ids": [
+    [
+     819,
+     823
+    ],
+    [
+     830,
+     837
+    ],
+    [
+     838,
+     843
+    ],
+    [
+     852,
+     857
+    ]
+   ],
+   "solid": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "about": "a pillar of the old bath house, snow on its head"
+  },
+  "heap of snow": {
+   "ids": [
+    [
+     858,
+     861
+    ],
+    [
+     866,
+     869
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "about": "snow swept together"
+  },
+  "great heap of snow": {
+   "ids": [
+    [
+     858,
+     859,
+     861
+    ],
+    [
+     866,
+     867,
+     869
+    ]
+   ],
+   "solid": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "about": "snow swept together"
+  }
+ },
+ "exits": [
+  {
+   "side": "down",
+   "from": 6,
+   "to": 9
+  },
+  {
+   "side": "down",
+   "from": 46,
+   "to": 48
+  }
+ ],
+ "areas": {
+  "choke-circhester": [
+   46,
+   46,
+   48,
+   46
+  ]
+ },
+ "marks": {
+  "bath": [
+   30,
+   27
+  ],
+  "fly-landing": [
+   6,
+   37
+  ],
+  "item-tm51-icicle-spear": [
+   39,
+   22
+  ],
+  "item-snowball": [
+   21,
+   32
+  ],
+  "hop": [
+   33,
+   28
+  ],
+  "gordie": [
+   30,
+   16
+  ],
+  "melony": [
+   32,
+   16
+  ],
+  "ball-guy": [
+   34,
+   11
+  ],
+  "draco-meteor-tutor": [
+   17,
+   24
+  ],
+  "ice-cream-swap": [
+   42,
+   37
+  ]
+ },
+ "signs": [
+  {
+   "x": 10,
+   "y": 42,
+   "board": "sign",
+   "name": "town-sign"
+  },
+  {
+   "x": 28,
+   "y": 12,
+   "board": "sign",
+   "name": "stadium-sign"
+  },
+  {
+   "x": 28,
+   "y": 27,
+   "board": "sign",
+   "name": "bath-sign"
+  },
+  {
+   "x": 41,
+   "y": 39,
+   "board": "sign",
+   "name": "route-9-sign"
+  },
+  {
+   "x": 14,
+   "y": 23,
+   "board": "sign",
+   "name": "hotel-ionia-west-sign"
+  },
+  {
+   "x": 52,
+   "y": 21,
+   "board": "sign",
+   "name": "hotel-ionia-east-sign"
+  }
+ ],
+ "people": [
+  {
+   "x": 30,
+   "y": 28,
+   "who": "WOMAN_2",
+   "faces": "up"
+  },
+  {
+   "x": 36,
+   "y": 26,
+   "who": "OLD_MAN_1",
+   "faces": "left"
+  },
+  {
+   "x": 24,
+   "y": 16,
+   "who": "LITTLE_BOY",
+   "faces": "right"
+  },
+  {
+   "x": 13,
+   "y": 24,
+   "who": "GENTLEMAN",
+   "faces": "right"
+  },
+  {
+   "x": 49,
+   "y": 22,
+   "who": "MAN_4",
+   "faces": "left"
+  },
+  {
+   "x": 8,
+   "y": 28,
+   "who": "COOK",
+   "faces": "right"
+  },
+  {
+   "x": 19,
+   "y": 36,
+   "who": "GIRL_1",
+   "faces": "left"
+  },
+  {
+   "x": 42,
+   "y": 37,
+   "who": "BEAUTY",
+   "faces": "up"
+  },
+  {
+   "x": 40,
+   "y": 37,
+   "who": "LITTLE_GIRL",
+   "faces": "right"
+  },
+  {
+   "x": 31,
+   "y": 42,
+   "who": "WOMAN_5",
+   "faces": "up"
+  },
+  {
+   "x": 56,
+   "y": 28,
+   "who": "LASS",
+   "faces": "left"
+  },
+  {
+   "x": 47,
+   "y": 37,
+   "who": "SINNOH_WORKER",
+   "faces": "down"
+  },
+  {
+   "x": 8,
+   "y": 43,
+   "who": "HIKER",
+   "faces": "right"
+  },
+  {
+   "x": 33,
+   "y": 11,
+   "who": "SCHOOL_KID_M",
+   "faces": "up"
+  },
+  {
+   "x": 15,
+   "y": 8,
+   "who": "EXPERT_F",
+   "faces": "up"
+  },
+  {
+   "x": 47,
+   "y": 8,
+   "who": "BOY_2",
+   "faces": "up"
+  },
+  {
+   "x": 16,
+   "y": 3,
+   "who": "HIKER",
+   "faces": "left"
+  },
+  {
+   "x": 53,
+   "y": 38,
+   "who": "MAN_5",
+   "faces": "left"
+  },
+  {
+   "x": 52,
+   "y": 5,
+   "who": "LITTLE_BOY",
+   "faces": "left"
+  },
+  {
+   "x": 40,
+   "y": 28,
+   "who": "WOMAN_1",
+   "faces": "down"
+  },
+  {
+   "x": 23,
+   "y": 31,
+   "who": "OLD_WOMAN",
+   "faces": "up"
+  },
+  {
+   "x": 50,
+   "y": 33,
+   "who": "MAN_1",
+   "faces": "down"
+  },
+  {
+   "x": 5,
+   "y": 15,
+   "who": "GIRL_2",
+   "faces": "right"
+  },
+  {
+   "x": 57,
+   "y": 15,
+   "who": "SCHOOL_KID_M",
+   "faces": "down"
+  },
+  {
+   "x": 46,
+   "y": 29,
+   "who": "LITTLE_GIRL",
+   "faces": "left"
+  },
+  {
+   "x": 20,
+   "y": 35,
+   "who": "LITTLE_BOY",
+   "faces": "down"
+  }
+ ],
+ "items": [],
+ "hidden": [
+  {
+   "x": 23,
+   "y": 26,
+   "item": "LEMONADE"
+  },
+  {
+   "x": 39,
+   "y": 32,
+   "item": "POKE_DOLL"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "item": "X_SPECIAL"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "item": "X_SPECIAL"
+  }
+ ]
+}

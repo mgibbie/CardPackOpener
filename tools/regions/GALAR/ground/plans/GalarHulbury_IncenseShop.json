@@ -1,0 +1,35 @@
+{
+ "name": "GalarHulbury_IncenseShop",
+ "about": "The incense shop: nine jars on one long shelf, each with its own thread of smoke, and nothing else that would draw the nose away",
+ "kind": "house",
+ "sheet": ["hoenn", "GalarGoods", "Building"],
+ "plan": [
+  "BBBBBBBBBBB",
+  "BBBBBBBBBBB",
+  "bbbbbbbbbbb",
+  "bbbrrrrrbbb",
+  "bbbrrrrrbbb",
+  "bbbrrrrrbbb",
+  "bbbrrrrrbbb",
+  "bbbbbbbbbbb",
+  "bbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "nine jars that smoke", "x": 1, "y": 0, "name": "nine-jars"},
+  {"what": "counter on beams", "x": 0, "y": 5, "name": "counter"},
+  {"what": "table with a mortar on a rug", "x": 4, "y": 4},
+  {"what": "table with a mortar", "x": 8, "y": 6},
+  {"what": "mat", "x": 5, "y": 8, "name": "mat"},
+  {"what": "sacks", "x": 0, "y": 8},
+  {"what": "sacks", "x": 9, "y": 8},
+  {"what": "stool", "x": 0, "y": 3},
+  {"what": "stool", "x": 10, "y": 4}
+ ],
+ "people": [
+  {"x": 1, "y": 5, "who": "WOMAN_3", "faces": "down"},
+  {"x": 8, "y": 3, "who": "BEAUTY", "faces": "up"},
+  {"x": 3, "y": 3, "who": "OLD_WOMAN", "faces": "up"}
+ ],
+ "marks": {"seller": [1, 5], "before-the-counter": [1, 7]},
+ "exits": []
+}

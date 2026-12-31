@@ -1,0 +1,56 @@
+{
+ "name": "GalarRoute2_MagnoliasHouse",
+ "about": "one big warm room: tea is laid among a thousand books, with a kettle on the stove",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarStudy",
+  "Building"
+ ],
+ "plan": [
+  "RRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRR",
+  "bbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbb",
+  "bbbbbgggggggbbbbbb",
+  "bbbbbgggggggbbbbbb",
+  "bbbbbgggggggbbbbbb",
+  "bbbbbgggggggbbbbbb",
+  "bbbbbgggggggbbbbbb",
+  "bbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "bookcase", "x": 0, "y": 0},
+  {"what": "bookcase with a ladder", "x": 2, "y": 0},
+  {"what": "bookcase 2", "x": 4, "y": 0},
+  {"what": "stove with a kettle", "x": 6, "y": 0},
+  {"what": "big window", "x": 8, "y": 0},
+  {"what": "bookcase 3", "x": 12, "y": 0},
+  {"what": "stairs up", "x": 14, "y": 0},
+  {"what": "tea table on green rug", "x": 7, "y": 6},
+  {"what": "chair on green rug", "x": 6, "y": 7},
+  {"what": "chair on green rug", "x": 10, "y": 7},
+  {"what": "mat", "x": 8, "y": 11, "name": "mat"},
+  {"what": "low bookcase", "x": 12, "y": 4},
+  {"what": "low bookcase", "x": 0, "y": 4},
+  {"what": "low bookcase", "x": 2, "y": 4},
+  {"what": "desk with papers", "x": 14, "y": 5},
+  {"what": "pile of books", "x": 4, "y": 5},
+  {"what": "pile of books", "x": 4, "y": 10},
+  {"what": "pile of books", "x": 17, "y": 8},
+  {"what": "open book on a pile", "x": 14, "y": 10},
+  {"what": "open book on a pile", "x": 1, "y": 7},
+  {"what": "picture book", "x": 1, "y": 8},
+  {"what": "armchair", "x": 12, "y": 9},
+  {"what": "big plant", "x": 16, "y": 9}
+ ],
+ "marks": {
+  "magnolia": [9, 5],
+  "sonia": [14, 8],
+  "leon": [12, 8],
+  "hop": [11, 10],
+  "player": [8, 9]
+ }
+}

@@ -1,0 +1,425 @@
+{
+ "name": "GalarStowOnSideStadium_Mission",
+ "about": "STOW-ON-SIDE STADIUM, the mission: three slopes of one great pinball table under a full house; one sits in a spinning cup, and at every bumper picks the side one falls to; the wrong side ends in the gutter and the arrows carry the cup up again",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarMissionCups",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAAAAAA|AAaAAAAAAAAAAAAAAA|AAAAAAA",
+  "AAAaaAA|AAAAAAAAAAAAAAAAAA|aAAAAAA",
+  "AAAAAAA|AAAaAAAAAAAAAaaAAA|AAAAAAA",
+  "AaAAAAA|AaAAAAAAAAAAAAAAAA|AAAAaAA",
+  "EEEEeWWWWWWWWWWWWWWWWWWWWWWWWijjjj",
+  "EEEEeWWWWWWWWWWWWWWWWWWWWWWWWijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEeRRRRRRRR......RRRRRRRR.Rijjjj",
+  "EEEEetttttttttttttttttttttRnRijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "____erssssssssssssssssssssrnri____",
+  "EEEEersssss>>>>>>>ssssssssrnrijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "EEEEerssssssss<<<<rsssssssrnrijjjj",
+  "EEEEerssssssssssssrsssssssrnrijjjj",
+  "EEEEerssssssssssssrs>>>>>>>nrijjjj",
+  "EEEEerrrrrrssssrrrrrrrrrrrrnrijjjj",
+  "EEEEeRRRRRRllllRRRRRRRRRRRRnRijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEe........................ijjjj",
+  "____eR.RRRRRRRRRRR......RRRRRi____",
+  "EEEEeRnRtttttttttttttttttttttijjjj",
+  "EEEEernrssssssssssssssssssssrijjjj",
+  "EEEEernrssssssssssssssssssssrijjjj",
+  "EEEEernrsssssrssssssssssssssrijjjj",
+  "EEEEernrsssssrssssssssssssssrijjjj",
+  "EEEEernrsssssrssssssssssssssrijjjj",
+  "EEEEernrrrrrrrssssssssssssssrijjjj",
+  "EEEEernrssssssssssssssssssssrijjjj",
+  "EEEEernrss<<<<<<<<ssssssssssrijjjj",
+  "EEEEernrssssssssssssss<<ssssrijjjj",
+  "EEEEernrssssssssssssssrsssssrijjjj",
+  "EEEEernrssssssssssssssrsssssrijjjj",
+  "____ern<<<<<<<<<<<<<<<rsssssri____",
+  "EEEEernrrrrrrrrrrrrrrrrrsssrrijjjj",
+  "EEEEeRnRRRRRRRRRRRRRRRRRlllRRijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEeRRR.....RRRRRRRRRRRRRR.Rijjjj",
+  "EEEEetttttttttttttttttttttRnRijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "EEEEer>>>>>>>>>>>>sssssrssrnrijjjj",
+  "EEEEersssssssssssssssssrssrnrijjjj",
+  "EEEEersssssssssssssssssrssrnrijjjj",
+  "EEEEersssssssrrrrsssssssssrnrijjjj",
+  "____erssssssssssssssssssssrnri____",
+  "EEEEerssoooooooooooooooossrnrijjjj",
+  "EEEEerssooooo<<<<<oooooossrnrijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "EEEEerssssssssssssssssssssrnrijjjj",
+  "EEEEerssssssssrsssssssssssrnrijjjj",
+  "EEEEerssssssssr>>>>>>>>>>>>nrijjjj",
+  "EEEEerrrrrsssrrrrrrrrrrrrrrnrijjjj",
+  "EEEEeRRRRRlllRRRRRRRRRRRRRRnRijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEe........................ijjjj",
+  "EEEEeuuuuuuuuuuuuuuuuuuuuuuuuijjjj",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVV|VVVVVVVVV"
+ ],
+ "stamps": [
+  {
+   "what": "violet bumper",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "what": "orange bumper",
+   "x": 18,
+   "y": 20
+  },
+  {
+   "what": "red bumper",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "what": "red bumper",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "what": "glove on a spring, to the E",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "what": "glove on a spring, to the W",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "what": "cup with a rider, facing E",
+   "x": 7,
+   "y": 20
+  },
+  {
+   "what": "wedge SW",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "what": "cup with a rider, facing S on slope",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "what": "cup with a rider, facing S on slope",
+   "x": 20,
+   "y": 32
+  },
+  {
+   "what": "red bumper",
+   "x": 18,
+   "y": 35
+  },
+  {
+   "what": "violet bumper",
+   "x": 22,
+   "y": 35
+  },
+  {
+   "what": "spinner",
+   "x": 20,
+   "y": 38
+  },
+  {
+   "what": "cup with a rider, facing W",
+   "x": 24,
+   "y": 38
+  },
+  {
+   "what": "orange bumper",
+   "x": 9,
+   "y": 33
+  },
+  {
+   "what": "glove on a spring, to the W",
+   "x": 25,
+   "y": 33
+  },
+  {
+   "what": "paddles",
+   "x": 12,
+   "y": 41
+  },
+  {
+   "what": "orange bumper",
+   "x": 15,
+   "y": 33
+  },
+  {
+   "what": "red bumper",
+   "x": 9,
+   "y": 40
+  },
+  {
+   "what": "violet bumper",
+   "x": 18,
+   "y": 54
+  },
+  {
+   "what": "cup with a rider, facing E",
+   "x": 9,
+   "y": 54
+  },
+  {
+   "what": "spinner",
+   "x": 20,
+   "y": 59
+  },
+  {
+   "what": "red bumper",
+   "x": 21,
+   "y": 51
+  },
+  {
+   "what": "glove on a spring, to the W",
+   "x": 23,
+   "y": 55
+  },
+  {
+   "what": "orange bumper",
+   "x": 16,
+   "y": 60
+  },
+  {
+   "what": "red bumper",
+   "x": 6,
+   "y": 55
+  },
+  {
+   "what": "orange bumper",
+   "x": 13,
+   "y": 53
+  },
+  {
+   "what": "paddles",
+   "x": 8,
+   "y": 60
+  },
+  {
+   "what": "floodlights",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "what": "hanging banner",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "hanging banner in the second colour",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "what": "head of the table",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "what": "waving flag",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "what": "waving flag",
+   "x": 28,
+   "y": 2
+  },
+  {
+   "what": "tunnel",
+   "x": 5,
+   "y": 5,
+   "name": "start"
+  },
+  {
+   "what": "south tunnel",
+   "x": 22,
+   "y": 68,
+   "name": "finish"
+  },
+  {
+   "what": "arch at the start",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "what": "stage light",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "what": "stage light",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "what": "empty cup",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "what": "empty cup",
+   "x": 25,
+   "y": 8
+  },
+  {
+   "what": "empty cup",
+   "x": 7,
+   "y": 27
+  },
+  {
+   "what": "stage light",
+   "x": 21,
+   "y": 27
+  },
+  {
+   "what": "stage light",
+   "x": 17,
+   "y": 27
+  },
+  {
+   "what": "empty cup",
+   "x": 13,
+   "y": 46
+  },
+  {
+   "what": "stage light",
+   "x": 7,
+   "y": 46
+  },
+  {
+   "what": "stage light",
+   "x": 17,
+   "y": 46
+  },
+  {
+   "what": "arch at the end",
+   "x": 9,
+   "y": 65
+  },
+  {
+   "what": "stage light",
+   "x": 6,
+   "y": 65
+  },
+  {
+   "what": "stage light",
+   "x": 16,
+   "y": 65
+  },
+  {
+   "what": "empty cup",
+   "x": 24,
+   "y": 65
+  },
+  {
+   "what": "cup with a rider, facing S",
+   "x": 18,
+   "y": 65
+  }
+ ],
+ "trainers": [
+  {
+   "x": 24,
+   "y": 28,
+   "who": "EXPERT_M",
+   "faces": "left",
+   "sees": 5
+  },
+  {
+   "x": 8,
+   "y": 47,
+   "who": "WOMAN_4",
+   "faces": "right",
+   "sees": 5
+  },
+  {
+   "x": 22,
+   "y": 67,
+   "who": "CAMPER",
+   "faces": "left",
+   "sees": 4
+  }
+ ],
+ "people": [
+  {
+   "x": 8,
+   "y": 9,
+   "who": "MAN_3",
+   "faces": "down"
+  },
+  {
+   "x": 24,
+   "y": 46,
+   "who": "LASS",
+   "faces": "down"
+  }
+ ],
+ "marks": {
+  "cup-first": [
+   14,
+   10
+  ],
+  "cup-second": [
+   20,
+   29
+  ],
+  "cup-third": [
+   10,
+   48
+  ],
+  "referee": [
+   8,
+   9
+  ]
+ },
+ "signs": [
+  {
+   "x": 10,
+   "y": 10,
+   "name": "rules-board"
+  }
+ ]
+}

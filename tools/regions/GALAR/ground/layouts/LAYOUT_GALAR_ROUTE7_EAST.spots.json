@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_ROUTE7_EAST","spots":{"camp":[23,7],"item-tm58-assurance":[27,9],"item-safety-goggles":[21,28],"tunnel-sign":[12,18]},"doors":{"tunnel-mouth":{"at":[[23,16]],"from":"up"}},"areas":{},"edges":{"west":{"from":12,"to":14}}}

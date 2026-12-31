@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_EAST_LAKE_AXEWELL_SOUTH_SHORE","spots":{"den-1":[25,17],"den-2":[16,33],"swimmer-1":[3,10],"swimmer-2":[5,17]},"doors":{},"areas":{},"edges":{"south":{"from":2,"to":21},"north":{"from":2,"to":21},"west":{"from":4,"to":25},"south-2":{"from":25,"to":32}}}

@@ -1,0 +1,156 @@
+{
+ "name": "GalarRoute9Tunnel",
+ "about": "ROUTE 9 TUNNEL: a round road tunnel in yellow tiles, wide enough for a lorry, every second lamp dead; under the dead one the lay-by stands full of water and cones close the south lane; one mouth W to ROUTE 7, one to the shore, one to the great shutter of SPIKEMUTH",
+ "kind": "cave",
+ "sheet": [
+  "hoenn",
+  "GalarTunnel"
+ ],
+ "stamps": [
+  {
+   "what": "tunnel mouth",
+   "door": [
+    4,
+    4
+   ],
+   "name": "west-mouth"
+  },
+  {
+   "what": "tunnel mouth",
+   "door": [
+    29,
+    4
+   ],
+   "name": "shore-mouth"
+  },
+  {
+   "what": "shutter open",
+   "door": [
+    41,
+    4
+   ],
+   "name": "shutter"
+  },
+  {
+   "what": "rib",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "what": "rib",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "what": "rib",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "what": "rib",
+   "x": 32,
+   "y": 1
+  },
+  {
+   "what": "rib",
+   "x": 38,
+   "y": 1
+  },
+  {
+   "what": "lamp and its light",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "what": "lamp and its light",
+   "x": 33,
+   "y": 1
+  },
+  {
+   "what": "dead lamp",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "what": "telephone",
+   "x": 22,
+   "y": 3
+  },
+  {
+   "what": "traffic cone on road",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "what": "traffic cone on road",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "what": "traffic cone on road",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "what": "traffic cone on road",
+   "x": 27,
+   "y": 9
+  },
+  {
+   "what": "traffic cone on road",
+   "x": 30,
+   "y": 9
+  },
+  {
+   "what": "traffic cone on road",
+   "x": 32,
+   "y": 9
+  },
+  {
+   "what": "traffic cone on road",
+   "x": 33,
+   "y": 10
+  }
+ ],
+ "reasons": [
+  {
+   "what": "open share",
+   "why": "the notes ask for a plain round road tunnel wide enough for a lorry: road from wall to wall"
+  },
+  {
+   "what": "straight edges",
+   "why": "a road tunnel is straight; the lay-by, the cones and the puddles break its line"
+  },
+  {
+   "what": "turns",
+   "why": "the same"
+  },
+  {
+   "what": "way, width",
+   "why": "the same"
+  },
+  {
+   "what": "empty rectangle",
+   "why": "the same: nothing stands on a road but what warns of the water"
+  }
+ ],
+ "exits": [],
+ "fray": false,
+ "like": "RusturfTunnel",
+ "plan": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWM",
+  "MkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkM",
+  "M.........................yyy.........yyy....M",
+  "M.......................yyyy..........yy.....M",
+  "M--------------------------------------------M",
+  "M...yyy...............yyyy...................M",
+  "M.yyyyyy............yyyyyyyy.................M",
+  "Mkkkkkkkkkkkkkkkkkk..yyyyyyyy..kkkkkkkkkkkkkkM",
+  "MMMMMMMMMMMMMMMMMMkkkkkkkkkkkkkkMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ]
+}

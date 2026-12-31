@@ -1,0 +1,54 @@
+{
+ "name": "GalarRoomBattleCafe",
+ "about": "A cafe for battles: cakes under glass on both sides of the counter, a red carpet kept free in the middle, tables and chairs pushed against the left wall",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "KalosCafe",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWW",
+  "................",
+  "................",
+  "................",
+  "....rrrrrrrr....",
+  "....rrrrrrrr....",
+  "....rrrrrrrr....",
+  "....rrrrrrrr....",
+  "....rrrrrrrr....",
+  "................",
+  "................"
+ ],
+ "stamps": [
+  {"what": "window", "x": 0, "y": 0},
+  {"what": "slate", "x": 4, "y": 0, "name": "slate"},
+  {"what": "bottles", "x": 5, "y": 0},
+  {"what": "photographs on a string", "x": 8, "y": 0},
+  {"what": "picture", "x": 11, "y": 0},
+  {"what": "window", "x": 13, "y": 0},
+  {"what": "zinc counter", "x": 5, "y": 2, "name": "counter"},
+  {"what": "cake case", "x": 11, "y": 2},
+  {"what": "round table with flowers", "x": 13, "y": 5},
+  {"what": "chair, faces left", "x": 15, "y": 6},
+  {"what": "round table", "x": 13, "y": 8},
+  {"what": "chair, faces right", "x": 12, "y": 9},
+  {"what": "plant at the left wall", "x": 0, "y": 3},
+  {"what": "plant", "x": 14, "y": 10},
+  {"what": "mat", "x": 7, "y": 11, "name": "mat"},
+  {"what": "round table", "x": 0, "y": 5},
+  {"what": "round table", "x": 2, "y": 6},
+  {"what": "round table", "x": 0, "y": 8},
+  {"what": "chair, faces left", "x": 2, "y": 9},
+  {"what": "stool", "x": 0, "y": 7},
+  {"what": "stool", "x": 1, "y": 10},
+  {"what": "stool", "x": 3, "y": 8}
+ ],
+ "people": [
+  {"x": 7, "y": 2, "who": "COOK", "faces": "down"},
+  {"x": 15, "y": 6, "who": "WOMAN_5", "faces": "left"},
+  {"x": 12, "y": 9, "who": "GENTLEMAN", "faces": "right"}
+ ],
+ "marks": {"dwight": [7, 2], "before-the-counter": [7, 4], "battle-dwight": [7, 5], "battle-partner": [9, 5], "battle-player": [7, 9], "battle-player-2": [9, 9]}
+}

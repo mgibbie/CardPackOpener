@@ -1,0 +1,106 @@
+{
+ "name": "GalarSpikemuth_StoreRoom",
+ "about": "SPIKEMUTH, the store room: posters of MARNIE in crates up to the wall, and two of TEAM YELL who sit about on them",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarStoreroom"
+ ],
+ "stamps": [
+  {
+   "what": "mat",
+   "door": [
+    7,
+    8
+   ],
+   "name": "mat"
+  },
+  {
+   "what": "roller shutter",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "what": "crates",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "crates",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "crate",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "crate",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "loudspeakers",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "bags",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "fallen posters",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "green tube",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "what": "poster, girl",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "what": "poster, girl",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "poster, girl",
+   "x": 7,
+   "y": 3
+  }
+ ],
+ "people": [
+  {
+   "x": 3,
+   "y": 5,
+   "who": "BIKER",
+   "faces": "right"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "who": "BIKER",
+   "faces": "left"
+  }
+ ],
+ "exits": [],
+ "fray": false,
+ "plan": [
+  "MMMMMMMMMMMM",
+  "MWWWWWWWWWWM",
+  "MWWWWWWWWWWM",
+  "MWWWWWWWWWWM",
+  "MWWWWWWWWWWM",
+  "M..........M",
+  "M..........M",
+  "M..........M",
+  "MMMMMMMMMMMM"
+ ]
+}

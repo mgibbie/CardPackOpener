@@ -1,0 +1,35 @@
+{
+"set": "gTileset_GalarRondelands",
+"game": "emerald",
+"notes": "The hall of WYNDON's great hotel; walls are three rows. R ivory paper with roses, m rosy marble, p rose carpet (4x4 or more). Furniture is named \"sofa, rose\", on the carpet \"sofa, rose on rose carpet\". The clerk stands in the first row of the front desk.",
+"primary": "gTileset_Building",
+"letters": {
+  "R": {"name": "ivory paper with roses over white panels, 3 rows", "solid": true, "edges": true, "joins": "", "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  "m": {"name": "rosy marble", "edges": true, "joins": "p", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}},
+  "p": {"name": "rose carpet", "blob": [517, 518, 519, 520, 521, 522, 523, 524, 525], "thin": {"h": [526, 527, 528], "v": [529, 530, 531], "one": 532}, "joins": ""}
+},
+"things": {
+  "front desk, rose": {"ids": [[533, 534, 535, 536, 537, 538], [539, 540, 540, 540, 540, 541]], "solid": [[1, 0, 0, 0, 0, 1], [1, 1, 1, 1, 1, 1]]},
+  "board of keys, rose": {"ids": [[542, 543, 544], [545, 546, 547]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "sofa, rose": {"ids": [[548, 549, 550], [551, 552, 553]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "sofa, rose on rose carpet": {"ids": [[554, 555, 556], [557, 558, 559]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "armchair, faces right, rose": {"ids": [[560, 561], [562, 563]], "solid": [[1, 1], [1, 1]]},
+  "armchair, faces right, rose on rose carpet": {"ids": [[564, 565], [566, 567]], "solid": [[1, 1], [1, 1]]},
+  "armchair, faces left, rose": {"ids": [[568, 569], [570, 571]], "solid": [[1, 1], [1, 1]]},
+  "armchair, faces left, rose on rose carpet": {"ids": [[572, 573], [574, 575]], "solid": [[1, 1], [1, 1]]},
+  "stairs to the rooms, rose": {"ids": [[576, 577, 578, 579], [580, 581, 582, 583], [584, 585, 586, 587]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 0, 0, 1]], "doors": [[1, 2], [2, 2]]},
+  "window, rose": {"ids": [[588, 589], [590, 591], [592, 593]], "solid": [[1, 1], [1, 1], [1, 1]]},
+  "low table": {"ids": [[594, 595], [596, 597]], "solid": [[1, 1], [1, 1]]},
+  "low table on rose carpet": {"ids": [[598, 599], [600, 601]], "solid": [[1, 1], [1, 1]]},
+  "fern": {"ids": [[602], [603]], "solid": [[0], [1]], "over": [[1], [0]]},
+  "painted rose": {"ids": [[604, 605, 606, 607], [608, 609, 610, 611], [612, 613, 614, 615]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]},
+  "rose in the carpet": {"ids": [[616, 617, 618, 619], [620, 621, 622, 623], [624, 625, 626, 627], [628, 629, 630, 631]], "solid": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]},
+  "mountain of roses": {"ids": [[632, 633, 634, 635], [636, 637, 638, 639], [640, 641, 642, 643], [644, 645, 646, 647]], "solid": [[0, 0, 0, 0], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], "over": [[1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]},
+  "mountain of roses on rose": {"ids": [[648, 649, 650, 651], [652, 653, 654, 655], [656, 657, 658, 659], [660, 661, 662, 663]], "solid": [[0, 0, 0, 0], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], "over": [[1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]},
+  "vase of roses": {"ids": [[664, 665], [666, 667], [668, 669]], "solid": [[0, 0], [1, 1], [1, 1]], "over": [[1, 1], [0, 0], [0, 0]]},
+  "vase of roses on rose carpet": {"ids": [[670, 671], [672, 673], [674, 675]], "solid": [[0, 0], [1, 1], [1, 1]], "over": [[1, 1], [0, 0], [0, 0]]},
+  "white pillar": {"ids": [[676], [677], [678], [679]], "solid": [[1], [1], [1], [1]]},
+  "mat": {"ids": [[680, 681]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "wide mat": {"ids": [[680, 682, 681]], "solid": [[0, 0, 0]], "doors": [[0, 0], [1, 0], [2, 0]], "elevation": [[0, 0, 0]]}
+}
+}

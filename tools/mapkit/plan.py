@@ -161,6 +161,10 @@ class Plan:
                                 g[2 * y][2 * x + a + on] = g[2 * y + 1][2 * x + a + on] = 'T'
                     elif c not in '. ':
                         raise PlanError('trees: only T and . , not "%s" (row %d)' % (c, y))
+        mist = self.sheet.letters.get('T', {}).get('mist', {})      # a wood's trees in other pictures, each with a letter of its own
+        self.mist = {(x, y): c for y, r in enumerate(g) for x, c in enumerate(r) if c in mist}
+        for x, y in self.mist:
+            g[y][x] = 'T'
         for y, r in enumerate(g):
             for x, c in enumerate(r):
                 if c == ' ':
@@ -366,9 +370,14 @@ class Built:
     def __init__(self, plan, learned=True):
         self.plan = plan
         board = Board(plan.sheet, plan.letters, plan.high, plan.fixed, plan.under)
+        board.mist, board.placed = plan.mist, plan.placed
         near = learn.load(plan.game, plan.primary)[0] if learned else None
         self.ids = lay(board, near)
         self.notes = list(board.notes)
+        for s in plan.placed:
+            at = [(x, y) for x, y in board.square if s['x'] <= x < s['x'] + s['w'] and s['y'] <= y < s['y'] + s['h']]
+            if at:
+                plan.remarks.append((*at[0], 'the "%s" brings another ground than the one here, on %d of its tiles' % (s['what'], len(at))))
         self.notes += [(x, y, 'the sheet has no tile for "%s" here' % plan.letters[y][x]) for y, r in enumerate(self.ids) for x, i in enumerate(r) if i == NONE]
         self.elevations = self._elevations()
         self.layout, self.map = self._layout(), self._map()

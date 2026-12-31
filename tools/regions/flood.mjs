@@ -6,7 +6,7 @@
 //   node tools/regions/flood.mjs KALOS                 every step: is the road shut, and does it open? Ends 1 when something is wrong
 //   node tools/regions/flood.mjs KALOS --why 7         the way round, tile by tile, when step 7 leaks
 //   node tools/regions/flood.mjs KALOS --behaviours [--overlay DIR]
-//                                                      writes tile_behaviours.json anew from the tilesets (after a tileset or a plan's sheet changed)
+//                                                      writes tile_behaviours.json anew from the tilesets (after a tileset or a plan's sheet changed); several folders: as in PATH
 //
 // It reads only committed files of tools/regions/<REGION>/ground:
 //   atlas.json, layouts/, plans/     what tools/mapkit lays (its README, "A whole region")
@@ -205,6 +205,8 @@ export function loadGround(region, dir = groundDir(region)) {
 	const steps = STORY.steps.map((s, i) => {
 		const own = n => n === 'choke-' + s.id || n.startsWith(`choke-${s.id}-`), fill = new Set();
 		for (const m of maps) {
+			// a room that several places share: its mark is a neck only in the places the story names for it
+			if ((s.necks || []).some(k => byName.get(STORY.prefix + k.map)?.L === m.L && own(k.spot || '')) && !s.necks.some(k => byName.get(STORY.prefix + k.map) === m)) continue;
 			for (const [n, [x, y]] of Object.entries(m.L.spots)) if (own(n)) fill.add(cell(m, x, y));
 			for (const [n, [x0, y0, x1, y1]] of Object.entries(m.L.areas)) if (own(n)) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) fill.add(cell(m, x, y));
 		}
@@ -268,7 +270,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 	const argv = process.argv.slice(2), region = argv[0], val = f => argv.includes(f) ? argv[argv.indexOf(f) + 1] : null;
 	if (!region || region.startsWith('--')) { console.log('node tools/regions/flood.mjs <REGION> [--why STEP | --behaviours [--overlay DIR]]'); process.exit(2); }
 	if (argv.includes('--behaviours')) {
-		const f = path.join(groundDir(region), 'tile_behaviours.json'); fs.writeFileSync(f, writeBehaviours(readBehaviours(region, [val('--overlay'), path.join(ROOT, 'overworld/data')].filter(Boolean)))); console.log('wrote ' + f);
+		const f = path.join(groundDir(region), 'tile_behaviours.json'); fs.writeFileSync(f, writeBehaviours(readBehaviours(region, [...(val('--overlay') || '').split(path.delimiter), path.join(ROOT, 'overworld/data')].filter(Boolean)))); console.log('wrote ' + f);
 	} else {
 		const g = loadGround(region), why = +val('--why');
 		if (why) {

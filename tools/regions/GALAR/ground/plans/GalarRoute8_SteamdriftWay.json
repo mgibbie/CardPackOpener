@@ -1,0 +1,602 @@
+{
+ "name": "GalarRoute8_SteamdriftWay",
+ "about": "STEAMDRIFT WAY: the first snow of the north; the lawn goes white and the slab road is lost under trodden snow, swings round a grassy bank and crosses the outflow of a hot spring on an arched bridge, with steam blowing from the cracks on both banks, then winds up between firs to CIRCHESTER",
+ "kind": "route",
+ "sheet": [
+  "hoenn",
+  "GalarSnow"
+ ],
+ "plan": [
+  "mmmmmmmmmmmmm.TTTTTTddddTTTTTTTT",
+  "mmmmmmmmmmmmm.TTTTTTddddTTTTTTTT",
+  "mmmmmmmmmmmmm.TT..n.dddd..TTTTTT",
+  "mmmmmmmmmmmmm.TT..n.dddd..TTTTTT",
+  "mmmmmmmmmmmmm...n.n.dddd...uTTTT",
+  "mmmmmmmmmmm.....n....dddd.uuTTTT",
+  "mmmmmmmmmmm..TT.n....ddddd.uuuTT",
+  "mmmmmmmmmmm..TT....,,.dddd..uuTT",
+  "mmmmmm..........,,TT..dddddd..TT",
+  "mmmmmm............TT..ddddddTTTT",
+  "mmmmmm..ppp...........ddddddTTmm",
+  "mmmm..ppppppp.,,......dddd..mmmm",
+  "mmmm..pppppppp.,,,.TT..dddmmmmmm",
+  "...n.pppppppppp,,,,TT.ddddmmmmmm",
+  "...n.pppppppppp,,,,,,.ddddmmmmmm",
+  ".....pppppppppp..,,,,.ddd.mmmmmm",
+  "TT....pppppppppp...,,.ddd...mmmm",
+  "TT.....ppppppppp.....dddd.....mm",
+  "TTTT.....ppppppp....dddd...n..mm",
+  "TTTT........pppp....ddd....n....",
+  "TT..........pppp..ddddd...nuu.TT",
+  "TT.TTdddddddppppdddddd.....uu.TT",
+  "...TTdddddddppppdddd..n..uuuuTTT",
+  "....dddd....pppp......n...u.nTTT",
+  "TT..ddd.....pppp......n,,,..n.TT",
+  "TT..ddd.TT..pppp.....,,,,,,...TT",
+  "TT..ddddTT..pppp.....,,,,,,TTTTT",
+  "TT...ddd....ppppp....,,,,..TTTTT",
+  "TTTT.dddd.TTpppppp...,,,TTTTTTTT",
+  "TTTT..ddddTTpppppppp....TTTTTTTT",
+  "TT,,,..dddd..ppppppppp....TTTTTT",
+  "TT,,,,..dddd...pppppppp...TTTTTT",
+  "TT,,,,,,.dddd...ppppppp.TTTTTTTT",
+  "TT.,,,,,,.dddd...ppppp..TTTTTTTT",
+  "TT.,,,,,,,.ddd.TT...g.TTTTTTTTTT",
+  "TT..,,,,,..ddd.TT..gg.TTTTTTTTTT",
+  "TTTT.......ddd.gg..ggg..TTTTTTTT",
+  "TTTT...gg..ddd#gg.gggg..TTTTTTTT",
+  "TT....gggg..d##gggggggg.....TTTT",
+  "TT...gggggg.###ggggggggg....TTTT",
+  "...gggggggg.###ggggggggggggggg..",
+  "gggggggggggg###ggggggggggggggggg",
+  "gggggggggggg###ggggggggggggggggg",
+  "gggggggggggg###ggggggggggggggggg"
+ ],
+ "things": {
+  "green fir": {
+   "ids": [[698, 699], [700, 701], [704, 705]],
+   "solid": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "stamps": [
+  {
+   "what": "slab bridge",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "what": "steam",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "what": "steam",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "what": "steam",
+   "x": 19,
+   "y": 24
+  },
+  {
+   "what": "steam",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "what": "steam",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "what": "green fir",
+   "x": 0,
+   "y": 41
+  },
+  {
+   "what": "green fir",
+   "x": 2,
+   "y": 41
+  },
+  {
+   "what": "green fir",
+   "x": 4,
+   "y": 41
+  },
+  {
+   "what": "green fir",
+   "x": 6,
+   "y": 41
+  },
+  {
+   "what": "green fir",
+   "x": 8,
+   "y": 41
+  },
+  {
+   "what": "green fir",
+   "x": 7,
+   "y": 38
+  },
+  {
+   "what": "green fir",
+   "x": 15,
+   "y": 41
+  },
+  {
+   "what": "green fir",
+   "x": 18,
+   "y": 40
+  },
+  {
+   "what": "green fir",
+   "x": 20,
+   "y": 37
+  },
+  {
+   "what": "green fir",
+   "x": 22,
+   "y": 41
+  },
+  {
+   "what": "green fir",
+   "x": 25,
+   "y": 40
+  },
+  {
+   "what": "green fir",
+   "x": 29,
+   "y": 41
+  },
+  {
+   "what": "rock",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "what": "rock",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "what": "snowman",
+   "x": 24,
+   "y": 4
+  }
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 12,
+   "to": 14
+  },
+  {
+   "side": "up",
+   "from": 20,
+   "to": 23
+  }
+ ],
+ "trainers": [
+  {
+   "x": 19,
+   "y": 19,
+   "who": "SINNOH_POLICEMAN",
+   "faces": "down",
+   "sees": 3
+  }
+ ],
+ "hidden": [
+  {
+   "x": 2,
+   "y": 29,
+   "item": "STAR_PIECE"
+  },
+  {
+   "x": 2,
+   "y": 30,
+   "item": "STAR_PIECE"
+  }
+ ],
+ "signs": [
+  {
+   "x": 16,
+   "y": 38,
+   "board": "sign",
+   "name": "route-sign"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "board": "sign",
+   "name": "circhester-sign"
+  }
+ ],
+ "marks": {
+  "hot-spring": [
+   8,
+   18
+  ],
+  "steam-on-the-bridge": [
+   18,
+   22
+  ]
+ },
+ "shelves": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     30,
+     10
+    ],
+    [
+     30,
+     11
+    ],
+    [
+     28,
+     11
+    ],
+    [
+     28,
+     12
+    ],
+    [
+     26,
+     12
+    ],
+    [
+     26,
+     15
+    ],
+    [
+     28,
+     15
+    ],
+    [
+     28,
+     16
+    ],
+    [
+     30,
+     16
+    ],
+    [
+     30,
+     18
+    ],
+    [
+     31,
+     18
+    ],
+    [
+     31,
+     10
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     30,
+     10
+    ],
+    [
+     30,
+     11
+    ],
+    [
+     28,
+     11
+    ],
+    [
+     28,
+     12
+    ],
+    [
+     26,
+     12
+    ],
+    [
+     26,
+     14
+    ],
+    [
+     28,
+     14
+    ],
+    [
+     28,
+     15
+    ],
+    [
+     30,
+     15
+    ],
+    [
+     30,
+     17
+    ],
+    [
+     31,
+     17
+    ],
+    [
+     31,
+     10
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     29,
+     12
+    ],
+    [
+     29,
+     14
+    ],
+    [
+     31,
+     14
+    ],
+    [
+     31,
+     12
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     29,
+     12
+    ],
+    [
+     29,
+     13
+    ],
+    [
+     31,
+     13
+    ],
+    [
+     31,
+     12
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "narrow": true
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "narrow": true
+  }
+ ],
+ "reasons": [
+  {
+   "what": "way, width",
+   "why": "the trodden snow is the way, two to four wide; plain snow beside it can be walked on too, as in every snow field"
+  }
+ ],
+ "like": "Route113",
+ "fray": true
+}

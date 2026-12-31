@@ -1,0 +1,516 @@
+{
+ "name": "GalarWyndon_Park",
+ "about": "The park of WYNDON: a tall wheel with bright cabins turns over the lawns, a hedge maze with roses in its walls fills one corner, a clay court lies under the trees, and a walk of slabs follows the river up to a small lookout",
+ "kind": "city",
+ "sheet": [
+  "hoenn",
+  "GalarWyndonpark"
+ ],
+ "plan": [
+  "TT..TT..TT..TT..TTccccc.TTTT..TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTccccc.TTTTTTTTTTTTTTTTTTTT",
+  "TTTT..TT..TT..TT..ccccc.....TT......###.....",
+  "TT.............TT.ccccc.TT.........####.pppp",
+  "TT.HHHHH..HHHH.TT.cccc..TT.........####.pppp",
+  "TT.H.........HTTTTccccTT...........####.pppp",
+  "TT.H.........HTTTTccccTTTT.........####.pppp",
+  "TT.H..............cccc..TT..........###Hpppp",
+  "...H.........cccccccccTT............SSSHpppp",
+  "TT.H.........cccccccccTTTT..........SSSHpppp",
+  "TT................cccc..TT..........###Hpppp",
+  "TT............TT..ccccTT............###..ppp",
+  "TT............TTTTccccTT............###..ppp",
+  "TT..........TT..TTcccc..............###..ppp",
+  "TT..TT.TT...TT....ccccc..H#############..ppp",
+  "....TT.TT.TT......ccccc..H#############..ppp",
+  "TTTT.TT...TT.....ccccccc.H#############..ppp",
+  "TTTT.TT.........cccc..cccH#############..ppp",
+  "TT..............ccc.TT.ccc....###...###..ppp",
+  "TT........HHHHH.ccc.TT.ccc....###...###..ppp",
+  "cccccccccccccccccccc..cccc....###...###..ppp",
+  "ccccccccccccccccccccccccccccccccccccc###.ppp",
+  "ccccccccccccccccccccccccccccccccccccc###.ppp",
+  "ccc..HHHHH.HHH.ccc.HHHH....###HHHH..c###.ppp",
+  "HH.TT..........ccc.........###......H###..pp",
+  "...TT.TT...TT..ccc...TT....####.....H###..pp",
+  "......TT...TT..cccc..TT.....####..TTH###..pp",
+  "TT.....................TT....####.TTH###..pp",
+  "TT.HHH..HHHH..HH.HHHHH.TT....####...H###..pp",
+  "TT.H.......H...H...H.H...TT..###.....###..pp",
+  "TT.H.HHHHH.H.H.HHH.H.H...TT.####.TT..###..pp",
+  "TT.H.H...H.H.H...H...H.TT...###..TT..###..pp",
+  "TT.H.H.HHH.H.HHH.HHH.H.TT...####..TT.###..pp",
+  "...H.H...H...H.H...H.HTT.TT..####.TT.###..pp",
+  "TT.H.HHH.HH....HHH.H.HTT.TT..###########..pp",
+  "TT.H...H.........H...H.TT...############..pp",
+  "TT.HHH.H.HH....H.HHHHH.TTTT.############..pp",
+  "TT.H...H.H...H.H.....H...TT..######ppppppppp",
+  "TT.H.HHHHH.H.H.H.HHH.H.......######ppppppppp",
+  "TT.H.H.....H.H.H.H.H.HTT......#####ppppppppp",
+  "TT.H.H.HHHHH.HHH.H.H.HTT....HH.....ppppppppp",
+  "TT.H...H.........H...H.TT.TT...TT..ppppppppp",
+  "TT.HH..HHHH..HHHH..HHH.TT.TT...TT.......pppp",
+  "TT..............................TT..TT..pppp",
+  "TTTTTTTT.TTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTpppp",
+  "TTTTTTTT.TTTTTTTT.TTTTTTTTTTTTTT..TT..TTpppp"
+ ],
+ "stamps": [
+  {
+   "what": "roses",
+   "x": 6,
+   "y": 28
+  },
+  {
+   "what": "roses",
+   "x": 12,
+   "y": 28
+  },
+  {
+   "what": "roses",
+   "x": 5,
+   "y": 42
+  },
+  {
+   "what": "roses",
+   "x": 11,
+   "y": 42
+  },
+  {
+   "what": "roses",
+   "x": 17,
+   "y": 42
+  },
+  {
+   "what": "battle court",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "great wheel",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "what": "street lamp",
+   "x": 39,
+   "y": 15
+  },
+  {
+   "what": "street lamp",
+   "x": 39,
+   "y": 11
+  },
+  {
+   "what": "street lamp",
+   "x": 39,
+   "y": 2
+  },
+  {
+   "what": "street lamp",
+   "x": 40,
+   "y": 20
+  },
+  {
+   "what": "street lamp",
+   "x": 40,
+   "y": 26
+  },
+  {
+   "what": "street lamp",
+   "x": 40,
+   "y": 32
+  },
+  {
+   "what": "street lamp",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "what": "street lamp",
+   "x": 26,
+   "y": 22
+  },
+  {
+   "what": "street lamp",
+   "x": 14,
+   "y": 24
+  },
+  {
+   "what": "street lamp",
+   "x": 25,
+   "y": 11
+  },
+  {
+   "what": "street lamp on slabs",
+   "x": 33,
+   "y": 36
+  },
+  {
+   "what": "street lamp",
+   "x": 32,
+   "y": 28
+  },
+  {
+   "what": "bench on slabs",
+   "x": 28,
+   "y": 16
+  },
+  {
+   "what": "bench on slabs",
+   "x": 32,
+   "y": 16
+  },
+  {
+   "what": "bench on slabs",
+   "x": 36,
+   "y": 4
+  },
+  {
+   "what": "bench on slabs",
+   "x": 30,
+   "y": 36
+  },
+  {
+   "what": "bench",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "what": "bench",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "what": "bench",
+   "x": 34,
+   "y": 11
+  },
+  {
+   "what": "bench",
+   "x": 34,
+   "y": 19
+  },
+  {
+   "what": "bench",
+   "x": 32,
+   "y": 26
+  },
+  {
+   "what": "bench",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "what": "bench",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "what": "roses",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "roses",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "what": "roses",
+   "x": 33,
+   "y": 24
+  },
+  {
+   "what": "roses",
+   "x": 19,
+   "y": 26
+  },
+  {
+   "what": "roses",
+   "x": 32,
+   "y": 32
+  },
+  {
+   "what": "roses",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "what": "roses",
+   "x": 8,
+   "y": 24
+  },
+  {
+   "what": "roses",
+   "x": 24,
+   "y": 24
+  },
+  {
+   "what": "roses",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "what": "roses",
+   "x": 27,
+   "y": 20
+  },
+  {
+   "what": "roses",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "what": "roses",
+   "x": 39,
+   "y": 18
+  },
+  {
+   "what": "roses",
+   "x": 2,
+   "y": 26
+  },
+  {
+   "what": "roses",
+   "x": 9,
+   "y": 27
+  },
+  {
+   "what": "roses",
+   "x": 40,
+   "y": 30
+  },
+  {
+   "what": "roses",
+   "x": 26,
+   "y": 39
+  },
+  {
+   "what": "bin on slabs",
+   "x": 31,
+   "y": 16
+  },
+  {
+   "what": "bin on cobbles",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "what": "phone box",
+   "x": 24,
+   "y": 12
+  }
+ ],
+ "exits": [
+  {
+   "side": "left",
+   "from": 20,
+   "to": 23
+  },
+  {
+   "side": "up",
+   "from": 18,
+   "to": 22
+  }
+ ],
+ "areas": {
+  "maze": [
+   3,
+   28,
+   21,
+   42
+  ],
+  "battle-court": [
+   4,
+   6,
+   12,
+   11
+  ]
+ },
+ "marks": {
+  "eric-two": [
+   20,
+   29
+  ],
+  "first-partner-tutor": [
+   13,
+   8
+  ],
+  "item-grassy-seed": [
+   12,
+   35
+  ],
+  "hidden-balm-mushroom": [
+   34,
+   42
+  ]
+ },
+ "signs": [
+  {
+   "x": 4,
+   "y": 19,
+   "board": "sign",
+   "name": "sign-park"
+  },
+  {
+   "x": 17,
+   "y": 14,
+   "board": "sign",
+   "name": "sign-hill"
+  },
+  {
+   "x": 17,
+   "y": 27,
+   "board": "sign",
+   "name": "sign-maze"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "board": "sign",
+   "name": "sign-court"
+  },
+  {
+   "x": 27,
+   "y": 18,
+   "board": "sign",
+   "name": "sign-wheel"
+  },
+  {
+   "x": 36,
+   "y": 33,
+   "board": "sign",
+   "name": "sign-river"
+  }
+ ],
+ "people": [
+  {
+   "x": 22,
+   "y": 28,
+   "who": "LASS",
+   "faces": "down"
+  },
+  {
+   "x": 12,
+   "y": 34,
+   "who": "SCHOOL_KID_M",
+   "faces": "up"
+  },
+  {
+   "x": 6,
+   "y": 37,
+   "who": "LITTLE_BOY",
+   "faces": "right"
+  },
+  {
+   "x": 30,
+   "y": 42,
+   "who": "OLD_WOMAN",
+   "faces": "up"
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "who": "OLD_MAN",
+   "faces": "left"
+  },
+  {
+   "x": 30,
+   "y": 14,
+   "who": "GENTLEMAN",
+   "faces": "down"
+  },
+  {
+   "x": 32,
+   "y": 18,
+   "who": "LITTLE_BOY",
+   "faces": "up"
+  },
+  {
+   "x": 37,
+   "y": 20,
+   "who": "WOMAN_2",
+   "faces": "down"
+  },
+  {
+   "x": 20,
+   "y": 12,
+   "who": "MAN_1",
+   "faces": "up"
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "who": "LASS",
+   "faces": "right"
+  },
+  {
+   "x": 37,
+   "y": 5,
+   "who": "OLD_WOMAN",
+   "faces": "up"
+  },
+  {
+   "x": 29,
+   "y": 33,
+   "who": "GIRL_1",
+   "faces": "down"
+  },
+  {
+   "x": 38,
+   "y": 32,
+   "who": "BOY_2",
+   "faces": "right"
+  },
+  {
+   "x": 24,
+   "y": 22,
+   "who": "WOMAN_1",
+   "faces": "left"
+  },
+  {
+   "x": 7,
+   "y": 21,
+   "who": "BLACK_BELT",
+   "faces": "right"
+  },
+  {
+   "x": 34,
+   "y": 38,
+   "who": "MAN_3",
+   "faces": "right"
+  },
+  {
+   "x": 31,
+   "y": 29,
+   "who": "LASS",
+   "faces": "left"
+  },
+  {
+   "x": 36,
+   "y": 36,
+   "who": "LITTLE_BOY",
+   "faces": "down"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "who": "SCHOOL_KID_M",
+   "faces": "up"
+  },
+  {
+   "x": 6,
+   "y": 13,
+   "who": "GIRL_1",
+   "faces": "up"
+  }
+ ],
+ "items": [],
+ "hidden": [
+  {
+   "x": 4,
+   "y": 41,
+   "item": "RARE CANDY"
+  }
+ ]
+}

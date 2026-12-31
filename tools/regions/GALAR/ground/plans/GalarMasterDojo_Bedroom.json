@@ -1,0 +1,50 @@
+{
+ "name": "GalarMasterDojo_Bedroom",
+ "about": "where the students of the MASTER DOJO sleep: twenty mats in two rows, the red one is yours",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarDojorooms", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWW",
+  "tttttttttttttt",
+  "tttttttttttttt",
+  "tttttttttttttt",
+  "tttttttttttttt",
+  "tttttttttttttt",
+  "tttttttttttttt",
+  "tttttttttttttt"
+ ],
+ "stamps": [
+  {"what": "round window", "x": 0, "y": 0},
+  {"what": "shelves of the students", "x": 5, "y": 0},
+  {"what": "round window", "x": 11, "y": 0},
+  {"what": "blue mat", "x": 0, "y": 4},
+  {"what": "blue mat", "x": 1, "y": 4},
+  {"what": "blue mat", "x": 3, "y": 4},
+  {"what": "blue mat", "x": 4, "y": 4},
+  {"what": "blue mat", "x": 6, "y": 4},
+  {"what": "blue mat", "x": 7, "y": 4},
+  {"what": "blue mat", "x": 9, "y": 4},
+  {"what": "blue mat", "x": 10, "y": 4},
+  {"what": "blue mat", "x": 12, "y": 4},
+  {"what": "blue mat", "x": 13, "y": 4},
+  {"what": "blue mat", "x": 0, "y": 7},
+  {"what": "blue mat", "x": 1, "y": 7},
+  {"what": "blue mat", "x": 3, "y": 7},
+  {"what": "blue mat", "x": 4, "y": 7},
+  {"what": "blue mat", "x": 6, "y": 7},
+  {"what": "blue mat", "x": 7, "y": 7},
+  {"what": "red mat", "x": 9, "y": 7},
+  {"what": "blue mat", "x": 10, "y": 7},
+  {"what": "blue mat", "x": 12, "y": 7},
+  {"what": "blue mat", "x": 13, "y": 7},
+  {"what": "mat", "x": 6, "y": 9, "name": "mat"}
+ ],
+ "people": [
+  {"x": 2, "y": 6, "who": "BLACK_BELT", "faces": "right"}
+ ],
+ "marks": {
+  "your-mat": [8, 7]
+ }
+}

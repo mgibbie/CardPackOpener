@@ -1,0 +1,50 @@
+{
+ "name": "GalarRockPeakRuins",
+ "about": "ROCK PEAK RUINS: an orange giant of rock behind a floor of round plates",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarTitans"],
+ "warps": [
+  {"x": 8, "y": 13, "name": "mat", "from": "down"},
+  {"x": 9, "y": 13, "name": "mat", "from": "down"}
+ ],
+ "plan": [
+  "MMMMMMMMMMMMMMMMMM",
+  "MMMWWWWWWWWWWWWWWM",
+  "MMMWWWWWWWWWWWWWWM",
+  "MMMWWWWWWWWWWWWWWM",
+  "MMMWWWWWWWWWWWWWWM",
+  "MMM..............M",
+  "M................M",
+  "M................M",
+  "M................M",
+  "M................M",
+  "M................M",
+  "M..............MMM",
+  "MMM............MMM",
+  "MMMMMMMMMMMMMMMMMM"
+ ],
+ "stamps": [
+  {"what": "idol, orange", "x": 6, "y": 0},
+  {"what": "mat", "x": 8, "y": 13, "name": ""},
+  {"what": "great plate", "x": 3, "y": 6},
+  {"what": "great plate", "x": 8, "y": 6},
+  {"what": "great plate", "x": 13, "y": 6},
+  {"what": "great plate", "x": 8, "y": 8},
+  {"what": "great plate", "x": 3, "y": 10},
+  {"what": "great plate", "x": 8, "y": 10},
+  {"what": "great plate", "x": 13, "y": 10},
+  {"what": "pillar", "x": 4, "y": 2},
+  {"what": "cracked wall", "x": 14, "y": 2},
+  {"what": "fallen bricks", "x": 13, "y": 5, "name": "s11"},
+  {"what": "fallen bricks", "x": 15, "y": 5, "name": "s12"},
+  {"what": "fallen bricks", "x": 15, "y": 8, "name": "s13"},
+  {"what": "fallen bricks", "x": 1, "y": 9, "name": "s14"},
+  {"what": "mossy slab", "x": 5, "y": 9, "name": "s15"},
+  {"what": "mossy slab", "x": 1, "y": 7, "name": "s16"},
+  {"what": "mossy slab", "x": 11, "y": 11, "name": "s17"},
+  {"what": "cracked slab", "x": 11, "y": 8, "name": "s18"},
+  {"what": "cracked slab", "x": 14, "y": 8, "name": "s19"},
+  {"what": "cracked slab", "x": 6, "y": 12, "name": "s20"}
+ ],
+ "marks": {"titan-statue": [8, 6], "titan": [8, 7]}
+}

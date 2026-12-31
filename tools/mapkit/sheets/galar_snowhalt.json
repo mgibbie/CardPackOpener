@@ -1,0 +1,29 @@
+{
+"set": "gTileset_GalarSnowhalt",
+"game": "emerald",
+"notes": "A room with one platform, as GalarHalts: three rows of wall L; the railway x two rows high from the left edge, one row of platform edge e under it, floor b; the right part of the room has no railway and keeps the wall for the stove.",
+"primary": "gTileset_Building",
+"letters": {
+  "L": {"name": "logs, 3 rows", "solid": true, "edges": true, "joins": "", "blob": [512, 512, 512, 513, 513, 513, 514, 514, 514], "thin": {"v": [512, 513, 514], "h": [514, 514, 514], "one": 514}},
+  "b": {"name": "boards", "edges": true, "joins": "er", "blob": [515, 515, 515, 516, 516, 516, 516, 516, 516], "thin": {"v": [515, 516, 516], "h": [515, 515, 515], "one": 515}},
+  "x": {"name": "the railway, exactly 2 rows", "solid": true, "edges": true, "blob": [518, 518, 518, 519, 519, 519, 519, 519, 519], "thin": {"h": [519, 519, 519], "v": [518, 519, 519], "one": 519}},
+  "e": {"name": "the platform's edge, 1 row, right under the railway", "fill": [517], "joins": "b"},
+  "r": {"name": "red rug", "blob": [563, 564, 565, 566, 567, 568, 569, 570, 571], "thin": {"h": [572, 573, 574], "v": [575, 576, 577], "one": 578}, "joins": ""}
+},
+"things": {
+  "train": {"ids": [[520, 521, 521, 522, 523, 524, 525, 521, 526, 527, 528], [529, 530, 530, 531, 532, 533, 534, 530, 535, 536, 537], [538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548]], "solid": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1]], "doors": [[4, 2], [5, 2]], "note": "its first row on the last of the wall, its last on the second row of the railway; the two doors are walked into from the platform"},
+  "end of the line": {"ids": [[549, 550], [551, 552]], "solid": [[1, 1], [1, 1]]},
+  "bench": {"ids": [[553, 554, 555], [556, 557, 558]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "bags": {"ids": [[559, 560], [561, 562]], "solid": [[1, 1], [1, 1]]},
+  "mat": {"ids": [[579, 580]], "solid": [[0, 0]], "doors": [[0, 0], [1, 0]], "elevation": [[0, 0]]},
+  "poster of the mountains": {"ids": [[581, 582], [583, 584]], "solid": [[1, 1], [1, 1]]},
+  "snow window": {"ids": [[585, 586, 587], [588, 589, 590], [591, 592, 593]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "iron stove": {"ids": [[594, 595, null], [596, 597, 598], [599, 600, 601], [602, 603, 604], [605, 606, 607]], "solid": [[1, 1, 0], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "firewood": {"ids": [[608, 609], [610, 611]], "solid": [[1, 1], [1, 1]]},
+  "counter": {"ids": [[612, 613, 614, 615], [616, 617, 618, 619]], "solid": [[1, 1, 1, 1], [1, 1, 1, 1]]},
+  "shelf of goods": {"ids": [[620, 621, 622], [623, 624, 625], [626, 627, 628]], "solid": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+  "map of the snow lands": {"ids": [[629, 630, 631], [632, 633, 634]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "coats": {"ids": [[635, 636, 637], [638, 639, 640]], "solid": [[1, 1, 1], [1, 1, 1]]},
+  "skis": {"ids": [[641, 642], [643, 644], [645, 646]], "solid": [[1, 1], [1, 1], [1, 1]]}
+}
+}

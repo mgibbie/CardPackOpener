@@ -33,6 +33,8 @@ def tables():
             for k, v in t.get(part, {}).items():
                 have[part][k] = v
         have['same'] += t.get('same', [])
+        have['fits'] = have.get('fits', []) + t.get('fits', [])
+        have['shade'] = t.get('shade', have.get('shade'))
         have['walls'] = t.get('walls', have.get('walls', False))
         have['border'] = t.get('border', have.get('border'))
     return out
@@ -104,6 +106,8 @@ class Sheet:
             for a, b in ((c, digit), (digit, c)):
                 self.letters[a] = {**self.letters[a], 'joins': self.letters[a].get('joins', '') + b}
         self.things.update(second['things'])
+        self.fits = {i: group for group in second.get('fits', ()) for i in group['tiles']}     # the same picture on other grounds: lay takes the one that fits
+        self.shade = second.get('shade')              # a house's shade on the grounds beside it
         self.border = second.get('border') or first.get('border')
         self.walls = second.get('walls', False)       # a cave: its rock goes on above every floor
         self.known = bool(self.letters)
@@ -154,7 +158,7 @@ class Sheet:
                     who.setdefault(i, c)
         crowns = {}
         for c, rule in self.letters.items():
-            for spec in (rule.get('trees'), rule.get('narrow')):
+            for spec in (rule.get('trees'), rule.get('narrow'), *rule.get('mist', {}).values()):
                 if spec:
                     for ground, ids in spec['crown'].items():
                         for i in ids:
@@ -164,7 +168,7 @@ class Sheet:
     def read(self, tile, solid=False):
         """the letter a real map's tile stands for, or ? for a building, a sign or anything without a letter"""
         c = self._reading.get(tile, '?')
-        if c == 'C' and not solid and 'm' in self.letters and tile == self.letters['C'].get('rock', {}).get('flat'):
+        if c == 'C' and not solid and 'm' in self.letters and tile in (lambda r: [r.get('flat'), *r.get('loose', ())])(self.letters['C'].get('rock', {})):
             return 'm'
         return c
 

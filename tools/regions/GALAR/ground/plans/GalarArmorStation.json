@@ -1,0 +1,58 @@
+{
+ "name": "GalarArmorStation",
+ "about": "ARMOR STATION: a round white hall by the beach, where the train from the mainland ends",
+ "kind": "hall",
+ "sheet": ["hoenn", "GalarHalts", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "xxxxxxxxxxxxxxwwwwwwwwww",
+  "xxxxxxxxxxxxxxwwwwwwwwww",
+  "eeeeeeeeeeeeeewwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "stamps": [
+  {"what": "round end of the wall, left", "x": 0, "y": 0},
+  {"what": "round end of the wall, right", "x": 20, "y": 0},
+  {"what": "wide window", "x": 4, "y": 0},
+  {"what": "surfboards", "x": 14, "y": 1},
+  {"what": "poster of an island", "x": 18, "y": 1},
+  {"what": "train", "x": 0, "y": 2},
+  {"what": "end of the line", "x": 12, "y": 3},
+  {"what": "ring with a palm", "x": 4, "y": 6},
+  {"what": "rack of island clothes", "x": 16, "y": 6},
+  {"what": "mirror", "x": 22, "y": 5},
+  {"what": "bench", "x": 13, "y": 7},
+  {"what": "bags", "x": 17, "y": 12},
+  {"what": "bench", "x": 8, "y": 13},
+  {"what": "bench", "x": 13, "y": 13},
+  {"what": "bags", "x": 2, "y": 8},
+  {"what": "round corner, left", "x": 0, "y": 11},
+  {"what": "round corner, right", "x": 20, "y": 11},
+  {"what": "mat", "x": 11, "y": 14, "name": "mat"}
+ ],
+ "people": [
+  {"x": 18, "y": 9, "who": "WOMAN_2", "faces": "down"},
+  {"x": 15, "y": 4, "who": "MART_EMPLOYEE", "faces": "down"},
+  {"x": 15, "y": 11, "who": "SCIENTIST_1", "faces": "right"},
+  {"x": 20, "y": 9, "who": "GIRL_3", "faces": "up"}
+ ],
+ "marks": {
+  "platform": [4, 6],
+  "rival": [11, 13],
+  "mark-charm": [15, 11],
+  "uniform": [18, 9]
+ },
+ "areas": {
+  "choke-rival": [11, 13, 12, 13]
+ }
+}

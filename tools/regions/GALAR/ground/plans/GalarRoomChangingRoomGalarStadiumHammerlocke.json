@@ -1,0 +1,106 @@
+{
+ "name": "GalarRoomChangingRoomGalarStadiumHammerlocke",
+ "about": "HAMMERLOCKE STADIUM, the changing room: a carpet cut like a dragon's shield, broad in the shoulders and pointed towards the street; lockers on both sides of the shirts, a mirror by the door for whoever wants one more picture of himself",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarStadiumHammerlocke",
+  "Building"
+ ],
+ "plan": [
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLL",
+  "...ccccccccc..",
+  "...ccccccccc..",
+  "...ccccccccc..",
+  "....ccccccc...",
+  ".....ccccc....",
+  "......ccc.....",
+  ".............."
+ ],
+ "stamps": [
+  {
+   "what": "open locker",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "lockers",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "shirt 3",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "what": "door to the pitch",
+   "x": 6,
+   "y": 0,
+   "name": "field-door"
+  },
+  {
+   "what": "mirror",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "lockers",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "what": "low bench",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "low bench",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "standing banner",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "standing banner",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "what": "wide mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "people": [
+  {
+   "x": 10,
+   "y": 3,
+   "who": "BOY_3",
+   "faces": "up"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "who": "SCHOOL_KID_M",
+   "faces": "up"
+  }
+ ],
+ "exits": []
+}

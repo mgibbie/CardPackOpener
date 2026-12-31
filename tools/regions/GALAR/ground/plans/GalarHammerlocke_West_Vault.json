@@ -1,0 +1,72 @@
+{
+ "name": "GalarHammerlocke_West_Vault",
+ "about": "the treasure room of the vault: armour, a crown, a cup and a chest of gold in bays behind ropes, and stairs up between two banners",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarVault",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWW",
+  "........cccc........",
+  "........cccc........",
+  "........cccc........",
+  "=====...cccc...=====",
+  "........cccc........",
+  "WWWWW...cccc...WWWWW",
+  "WWWWW...cccc...WWWWW",
+  "WWWWW...cccc...WWWWW",
+  "........cccc........",
+  "......cccccccc......",
+  "......cccccccc......",
+  "WWW.....cccc........",
+  "WWW.....cccc........",
+  "WWW.....cccc........",
+  "........cccc...====.",
+  "........cccc........",
+  "...................."
+ ],
+ "stamps": [
+  {"what": "stairs up", "x": 8, "y": 0, "name": "upper-hall-door"},
+  {"what": "banner", "x": 6, "y": 0},
+  {"what": "banner", "x": 12, "y": 0},
+  {"what": "torch", "x": 5, "y": 1},
+  {"what": "torch", "x": 14, "y": 1},
+  {"what": "torch", "x": 1, "y": 9},
+  {"what": "torch", "x": 18, "y": 9},
+  {"what": "torch", "x": 1, "y": 15},
+  {"what": "shield and swords", "x": 2, "y": 1},
+  {"what": "tall window", "x": 16, "y": 0},
+  {"what": "tall window", "x": 18, "y": 0},
+  {"what": "shield and swords", "x": 16, "y": 9},
+  {"what": "dragon pillar", "x": 5, "y": 7},
+  {"what": "dragon pillar", "x": 13, "y": 7},
+  {"what": "chest of gold", "x": 1, "y": 4},
+  {"what": "tall vase", "x": 0, "y": 3},
+  {"what": "tall vase", "x": 4, "y": 4},
+  {"what": "crown in glass", "x": 16, "y": 4},
+  {"what": "armour", "x": 19, "y": 3},
+  {"what": "armour", "x": 14, "y": 3},
+  {"what": "sword in glass", "x": 1, "y": 12},
+  {"what": "cup in glass", "x": 16, "y": 12},
+  {"what": "armour", "x": 0, "y": 11},
+  {"what": "armour", "x": 4, "y": 11},
+  {"what": "armour", "x": 19, "y": 11},
+  {"what": "plate in glass", "x": 3, "y": 17},
+  {"what": "tall vase", "x": 0, "y": 17},
+  {"what": "tall vase", "x": 19, "y": 17},
+  {"what": "chest of gold", "x": 16, "y": 15},
+  {"what": "mat", "x": 9, "y": 19, "name": "mat"}
+ ],
+ "marks": {
+  "sonia": [11, 5],
+  "revive-from-sonia": [11, 5]
+ },
+ "people": [
+  {"x": 6, "y": 16, "who": "EXPERT_M", "faces": "left"},
+  {"x": 14, "y": 12, "who": "GIRL_1", "faces": "right"}
+ ]
+}

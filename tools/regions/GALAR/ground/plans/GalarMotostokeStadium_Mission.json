@@ -1,0 +1,208 @@
+{
+ "name": "GalarMotostokeStadium_Mission",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarMissionGrass",
+  "Building"
+ ],
+ "about": "MOTOSTOKE STADIUM, the catching mission: a hall whose tall grass is laid out as one great flame that leans in the wind, three tongues, two sparks and a burning bowl at its heart. Two rails shut the aisles, so the way from the start in the SW to the far tunnel in the NE wades through the grass, past three trainers after the same POKéMON",
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAaaAAAAA|AAAAAAAAAAAAAAAAAA|AAAAAAAAA",
+  "AAAAAAAAA|AAaaAAAAAAAAAAAAAA|AAAAAAAAA",
+  "AAAAAAaaA|AAAAAAAaaAAAaaAAAA|AAAAaaaAA",
+  "EEEEeWWWWWWWWWWWWWWWWWWWWWWWWWWWijjjjj",
+  "EEEEeWWWWWWWWWWWWWWWWWWWWWWWWWWWijjjjj",
+  "EEEEe...........................ijjjjj",
+  "EEEEe....gg.........gg..........ijjjjj",
+  "EEEEe....gg........ggg..........ijjjjj",
+  "EEEEe.............gggg....gg....ijjjjj",
+  "EEEEe............ggggg....gg....ijjjjj",
+  "EEEEe...gg......gggggg..........ijjjjj",
+  "EEEEe...ggg....gggggggg.....gg..ijjjjj",
+  "EEEEe...gggg..ggggggggg....ggg..ijjjjj",
+  "EEEEe..gggggg.gggggggggg..gggg..ijjjjj",
+  "EEEEe..ggggggggggg..ggggg.gggg..ijjjjj",
+  "EEEEe..gggggggggg...gggggggggg..ijjjjj",
+  "EEEEe..ggggggggg.....gggggggggg.ijjjjj",
+  "EEEEe..gggggggg.......ggggggggg.ijjjjj",
+  "EEEEe..gggggggg........gggggggg.ijjjjj",
+  "EEEEe..gggggggg........gggggggg.ijjjjj",
+  "EEEEe..gggggggg........gggggggg.ijjjjj",
+  "EEEEe...ggggggg........gggggggg.ijjjjj",
+  "EEEEe...gggggggg......gggggggg..ijjjjj",
+  "EEEEerrrrgggggggg....gggggggg...ijjjjj",
+  "EEEEe.....ggggggg...gggggggrrrrrijjjjj",
+  "EEEEe.......ggggg...gggggg......ijjjjj",
+  "EEEEe...........................ijjjjj",
+  "EEEEe...........................ijjjjj",
+  "EEEEe...........................ijjjjj",
+  "EEEEeuuuuuuuuuuuuuuuuuuuuuuuuuuuijjjjj",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+ ],
+ "stamps": [
+  {
+   "what": "board, 0 points",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "what": "waving flag",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "what": "waving flag",
+   "x": 29,
+   "y": 2
+  },
+  {
+   "what": "hanging banner",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "hanging banner in the second colour",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "what": "tunnel",
+   "x": 22,
+   "y": 4,
+   "name": "finish"
+  },
+  {
+   "what": "south tunnel",
+   "x": 9,
+   "y": 31,
+   "name": "start"
+  },
+  {
+   "what": "great brazier",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "what": "start line",
+   "x": 9,
+   "y": 29
+  },
+  {
+   "what": "start line",
+   "x": 11,
+   "y": 29
+  },
+  {
+   "what": "arrow",
+   "x": 10,
+   "y": 27
+  },
+  {
+   "what": "arrow",
+   "x": 18,
+   "y": 26
+  },
+  {
+   "what": "arrow",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "what": "brazier",
+   "x": 16,
+   "y": 28
+  },
+  {
+   "what": "brazier",
+   "x": 20,
+   "y": 28
+  },
+  {
+   "what": "brazier",
+   "x": 31,
+   "y": 7
+  },
+  {
+   "what": "brazier",
+   "x": 5,
+   "y": 7
+  }
+ ],
+ "trainers": [
+  {
+   "x": 11,
+   "y": 19,
+   "who": "YOUNGSTER",
+   "faces": "down",
+   "sees": 3
+  },
+  {
+   "x": 25,
+   "y": 20,
+   "who": "LASS",
+   "faces": "left",
+   "sees": 3
+  },
+  {
+   "x": 18,
+   "y": 13,
+   "who": "BEAUTY",
+   "faces": "down",
+   "sees": 2
+  }
+ ],
+ "marks": {
+  "vulpix-1": [
+   9,
+   14
+  ],
+  "vulpix-2": [
+   24,
+   25
+  ],
+  "vulpix-3": [
+   20,
+   10
+  ],
+  "litwick-1": [
+   12,
+   24
+  ],
+  "litwick-2": [
+   27,
+   16
+  ],
+  "sizzlipede-1": [
+   28,
+   21
+  ],
+  "sizzlipede-2": [
+   8,
+   21
+  ],
+  "sizzlipede-3": [
+   15,
+   16
+  ],
+  "catching-board": [
+   25,
+   8
+  ]
+ }
+}

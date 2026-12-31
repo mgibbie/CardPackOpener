@@ -1,0 +1,165 @@
+{
+ "name": "GalarWyndon_NorthBank_RoseOfTheRondelands_Rooms",
+ "about": "Upstairs in the ROSE OF THE RONDELANDS: a corridor with thick red carpet that runs straight in at the open end to the challenger's own room, with a four-poster bed and a sofa, and two rooms of other challengers with their doors open",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "KalosHotel",
+  "Building"
+ ],
+ "plan": [
+  "GGGGGGGGIGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGIGGGGGGGGGGGGGGGGG",
+  "ggggggggIggggggggggggggggg",
+  "gggggggrrrrrrrrrrrrrrrrrrg",
+  "gggggggrrrrrrrrrrrrrrrrrrg",
+  "grrrrrrgIIIIIIrrIIIrrIIIII",
+  "grrrrrrgIGGGGGrrGIGrrGGGGG",
+  "grrrrrrgIGGGGGrrGIGrrGGGGG",
+  "grrrrrrgIggggrrrrIrrrrgggg",
+  "grrrrrrgIggggrrrrIrrrrgggg",
+  "grrrrrrgIggggrrrrIrrrrgggg",
+  "ggggggggIggggggggIgggggggg"
+ ],
+ "stamps": [
+  {
+   "what": "window with curtains on corridor",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "four-poster bed",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "red room bedside table",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "what": "grand sofa on red",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "what": "grand low table on red",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "plant on corridor",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "what": "luggage on corridor",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "room door",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "window with curtains on corridor",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "room door",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "what": "plant by the wall on corridor",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "what": "grand stairs down on corridor",
+   "x": 22,
+   "y": 0,
+   "name": "mat"
+  },
+  {
+   "what": "red room bedside table",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "what": "red bed",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "dark wardrobe",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "what": "grand sofa on corridor",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "what": "grand low table on red",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "red double bed",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "what": "luggage on corridor",
+   "x": 22,
+   "y": 10
+  },
+  {
+   "what": "red room bedside table",
+   "x": 25,
+   "y": 7
+  },
+  {
+   "what": "plant on corridor",
+   "x": 25,
+   "y": 10
+  },
+  {
+   "what": "grand low table on red",
+   "x": 19,
+   "y": 9
+  }
+ ],
+ "marks": {},
+ "people": [
+  {
+   "x": 12,
+   "y": 3,
+   "who": "BLACK_BELT",
+   "faces": "down"
+  },
+  {
+   "x": 12,
+   "y": 10,
+   "who": "SCHOOL_KID_M",
+   "faces": "right"
+  },
+  {
+   "x": 21,
+   "y": 8,
+   "who": "WOMAN_2",
+   "faces": "right"
+  },
+  {
+   "x": 19,
+   "y": 4,
+   "who": "LASS",
+   "faces": "right"
+  }
+ ],
+ "exits": []
+}

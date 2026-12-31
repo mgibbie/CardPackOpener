@@ -1,0 +1,93 @@
+{
+ "name": "GalarSlumberingWeald_Altar",
+ "about": "the glade of ZACIAN and ZAMAZENTA: out of the dark wood, over a causeway through a still pond, under a broken arch to a round altar in the sun, where a sword and a shield lie",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "GalarAltarGlade"
+ ],
+ "plan": [
+  "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+  "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+  "IIIIIIgggggiiiiiiiigggggIIIIII",
+  "IIIIIIg...iiiiiiiiii...gIIIIII",
+  "IIggggTT.iiiiiiiiiii..TTggggII",
+  "IIg...TT.iiiiiiiiiii..TT..ggII",
+  "IIg.TT..f.iiiiiiiiii.f..TT.gII",
+  "IIg.TT...fiiiiiiiii.f...TT.gII",
+  "IIg.TT......i##ii...iii.TT.gII",
+  "IIg.TT.f.....###....iiiiTTfgII",
+  "IIg..iii.....###.ff.iii....gII",
+  "IIggiiiii....###...f.ii....gII",
+  "IIg.fiii.f...###....ppppppggII",
+  "IIg..fppppp..###..pppppppppgII",
+  "IIg.pppppppppkkkpppppppppppgII",
+  "IIgppppppppppkkkpppppppppppgII",
+  "IIgppppppppppkkkppppppppppggII",
+  "IIggpppppppppkkkppppppppppggII",
+  "IIIIgppppppppkkkpppppppppgIIII",
+  "IIIIgggppppp.###..pppppgggIIII",
+  "IIIIIIgggff..###.f....ggIIIIII",
+  "IIIIIIggggggg###ggggggggIIIIII",
+  "IIgIIIIIIIIII###IIIIIIIIIIIIII",
+  "IIgIIIIIIIIII###IIIIIIIIIIIIII"
+ ],
+ "stamps": [
+  {"what": "altar with sword and shield", "x": 12, "y": 2},
+  {"what": "broken arch", "x": 11, "y": 8},
+  {"what": "fallen stones", "x": 18, "y": 9},
+  {"what": "fallen stones", "x": 8, "y": 10},
+  {"what": "mossy stone", "x": 21, "y": 6},
+  {"what": "roots", "x": 3, "y": 10},
+  {"what": "reeds", "x": 5, "y": 15},
+  {"what": "reeds", "x": 10, "y": 18},
+  {"what": "reeds", "x": 24, "y": 13},
+  {"what": "reeds", "x": 18, "y": 15},
+  {"what": "lily pads", "x": 8, "y": 16},
+  {"what": "lily pads", "x": 21, "y": 15},
+  {"what": "lily pads", "x": 23, "y": 17},
+  {"what": "lily pads", "x": 6, "y": 17}
+ ],
+ "exits": [
+  {
+   "side": "down",
+   "from": 13,
+   "to": 15
+  }
+ ],
+ "marks": {
+  "altar": [
+   14,
+   7
+  ],
+  "wolf-1": [
+   11,
+   7
+  ],
+  "wolf-2": [
+   17,
+   7
+  ],
+  "hop": [
+   14,
+   10
+  ],
+  "sonia": [
+   16,
+   10
+  ],
+  "sordward": [
+   13,
+   17
+  ],
+  "shielbert": [
+   15,
+   17
+  ]
+ },
+ "moves": [
+  "surf"
+ ],
+ "like": "PetalburgWoods",
+ "fray": true
+}

@@ -1,0 +1,203 @@
+{
+ "name": "GalarWyndonStadium_Pitch",
+ "about": "WYNDON STADIUM, the pitch: a field as round as a POKé BALL, with its line and its button, under pink and golden light; two screens, the arch of the League over the way in, and a wall of people on all four sides",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "GalarPitchWyndon",
+  "Building"
+ ],
+ "plan": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "AAAAaAAAA|AAAAAAAAAAAAAAAAAAAA|AAAAaAAAA",
+  "AAAaaaAAA|AAAAAAAAAAAAAAAAAAAA|AAAaaaAAA",
+  "AaAaaaAaA|AAAaAAAAAAAAAAAAaAAA|AaAaaaAaA",
+  "AaaaaaaaA|aaAAAAAAAAAAAAAAAAaa|AaaaaaaaA",
+  "AaaaaaaaA|AAAAaAAAAAAAAAAaAAAA|AaaaaaaaA",
+  "EEEEEEEeWWWWWWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "EEEEEEEeWWWWWWWWWWWWWWWWWWWWWWWWijjjjjjj",
+  "EEEEEEEe------------------------ijjjjjjj",
+  "EEEEEEEe-------=========--------ijjjjjjj",
+  "EEEEEEEe-----=============------ijjjjjjj",
+  "EEEEEEEe----===============-----ijjjjjjj",
+  "_______e---=================----i_______",
+  "EEEEEEEe---=================----ijjjjjjj",
+  "EEEEEEEe--===================---ijjjjjjj",
+  "EEEEEEEe--===================---ijjjjjjj",
+  "EEEEEEEe--===================---ijjjjjjj",
+  "EEEEEEEe--===================---ijjjjjjj",
+  "EEEEEEEe--===================---ijjjjjjj",
+  "EEEEEEEe--===================---ijjjjjjj",
+  "EEEEEEEe--===================---ijjjjjjj",
+  "EEEEEEEe---=================----ijjjjjjj",
+  "_______e---=================----i_______",
+  "EEEEEEEe----===============-----ijjjjjjj",
+  "EEEEEEEe-----=============------ijjjjjjj",
+  "EEEEEEEe-------=========--------ijjjjjjj",
+  "EEEEEEEe------------------------ijjjjjjj",
+  "EEEEEEEeuuuuuuuuuuuuuuuuuuuuuuuuijjjjjjj",
+  "VVVVVVVVV|VVVVVVVVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVVVVVVVV|VVVVVVVVV",
+  "VVVVVVVVV|VVVVVVVVVVVVVVVVVVVV|VVVVVVVVV"
+ ],
+ "stamps": [
+  {
+   "what": "big screen",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "big screen",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "what": "floodlights",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "waving flag",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "what": "waving flag",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "what": "arch of the League",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "what": "tunnel",
+   "x": 18,
+   "y": 6,
+   "name": "tunnel"
+  },
+  {
+   "what": "south tunnel",
+   "x": 18,
+   "y": 28
+  },
+  {
+   "what": "centre circle",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "what": "line across, its W end",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "what": "line across",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "what": "line across",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "what": "line across",
+   "x": 22,
+   "y": 18
+  },
+  {
+   "what": "line across",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "what": "line across, its E end",
+   "x": 28,
+   "y": 18
+  },
+  {
+   "what": "trainer box",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "what": "trainer box",
+   "x": 18,
+   "y": 23
+  },
+  {
+   "what": "pink light",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "what": "golden light",
+   "x": 28,
+   "y": 9
+  },
+  {
+   "what": "golden light",
+   "x": 8,
+   "y": 25
+  },
+  {
+   "what": "pink light",
+   "x": 28,
+   "y": 25
+  }
+ ],
+ "marks": {
+  "leon": [
+   19,
+   13
+  ],
+  "challenger": [
+   19,
+   23
+  ],
+  "giant-charizard": [
+   19,
+   15
+  ],
+  "giant": [
+   19,
+   21
+  ],
+  "referee": [
+   30,
+   18
+  ],
+  "chairman-on-the-screen": [
+   19,
+   10
+  ]
+ },
+ "people": [
+  {
+   "x": 30,
+   "y": 20,
+   "who": "MAN_3",
+   "faces": "left"
+  },
+  {
+   "x": 9,
+   "y": 20,
+   "who": "GENTLEMAN",
+   "faces": "right"
+  }
+ ],
+ "exits": []
+}

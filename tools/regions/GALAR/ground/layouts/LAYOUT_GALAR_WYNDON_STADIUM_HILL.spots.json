@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_GALAR_WYNDON_STADIUM_HILL","spots":{"sign-hill":[15,33],"sign-stadium":[21,15],"sign-car-park":[27,31]},"doors":{"stadium-door":{"at":[[18,12]],"from":"up"},"north-center-door":{"at":[[7,30]],"from":"up"}},"areas":{"forecourt":[11,14,26,16]},"edges":{"south":{"from":16,"to":20}}}

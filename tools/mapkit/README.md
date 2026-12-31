@@ -292,8 +292,16 @@ the last word on a letter. Each letter has one of these:
 - `pair`: stairs, left and right (and a middle). `ledge`: `down`, `left` or `right` with `fill`, `ends`, `over`, `corners`
   and `holds` (what it may end at). `mask`: fences by which of N E S W go on; two tiles in a list are a post on the left or
   on the right, and the fence's next bend says which.
+  A `rock` may have `loose`: tiles for its plain top (a crack, rubble, a tuft) that are strewn over wide tops, one in eleven; a `blob` too, for its middle.
+  A table's `fits` lists `{"tiles": [one picture on several grounds], "on": {"laid tile": the one for it}}`: a stamp's tile gives way to the one
+  of its group for the ground that lies there. Where none fits, `check` asks a person to look.
+  `shade` is `{"of": [things], "on": {"laid tile": {"side", "foot", "top", "corner", "inner"}}}`: right of and below these houses the ground is laid in its shaded picture,
+  where nothing else stands.
 - `trees`: `body` (upper and lower half), `foot`, `crown` for each letter behind it (`shore`: lawn right under a bank), `foot_end`, `body_end`, `shift`.
+  `other`: a second picture (`body`, `foot`, `shift`) that takes turns with the first.
   `narrow`: the same, one tile wide.
+  Beside `trees` a `T` may have `mist`: `{"U": {a second set of the same keys}}`. A plan writes that letter for a big tree of the other
+  look (paler in fog, another species); for every rule and check it is a `T`.
 
 And for any letter: `solid`, `level` (a fixed elevation), `against` (edges beside some letters), `coast` (water that carries
 the shore's edge), `also` (rarer tiles that mean the same letter), `like` (another letter's rule), `more` (add to General's rule

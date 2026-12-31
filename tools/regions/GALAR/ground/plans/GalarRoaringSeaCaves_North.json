@@ -1,0 +1,56 @@
+{
+ "name": "GalarRoaringSeaCaves_North",
+ "about": "ROARING-SEA CAVES, the N end: a dry chamber above the waves, where a lady ties wreaths",
+ "kind": "cave",
+ "sheet": ["hoenn", "GalarGrottored"],
+ "shelves": [
+  {"points": [[3, 4], [3, 9], [2, 9], [2, 11], [13, 11], [13, 4]], "narrow": true}
+ ],
+ "moves": [
+  "surf"
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCC.........CCCCCCCCCCCCCCCCCC",
+  "CCCC.MMM...........uUUUUUUUu.CCC",
+  "CCCC.MMMMM.........uUUUUUUUu.CCC",
+  "CCCC..MMMMM.......uuUUUUUUuuuCCC",
+  "CCCC....MMM.......uuuUUUUuuuuCCC",
+  "CCCC............uuuuuuuuuuuuuCCC",
+  "CCC....SS.....uuuuuuuuuuuuuuuCCC",
+  "CCC...........uuuuuuuuuuuuuuu.CC",
+  "CCCCC.MMM......uuuuuuuuuuuu...CC",
+  "CCCCC.MMM.....MMMuuuuuuuuu...CCC",
+  "CCCCCCMM......MMMM.......MM..CCC",
+  "CCCCCC...CCCC..MMM....lllMM.CCCC",
+  "CCCCCCCCCCCCCCC.......lll.CCCCCC",
+  "CCCCCCCCCCCCCCCCCCCC..lllCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCC...CCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "stamps": [
+  {"what": "river mouth", "x": 20, "y": 3},
+  {"what": "way out", "door": [23, 19], "name": "sea-mouth"},
+  {"what": "boulder", "x": 10, "y": 6},
+  {"what": "rubble", "x": 12, "y": 14},
+  {"what": "rubble", "x": 18, "y": 16},
+  {"what": "stalagmites", "x": 15, "y": 7},
+  {"what": "stalagmites", "x": 3, "y": 8},
+  {"what": "tall rock", "x": 10, "y": 12},
+  {"what": "tall rock", "x": 28, "y": 14},
+  {"what": "rocks in the river", "x": 23, "y": 10},
+  {"what": "rocks in the river", "x": 17, "y": 11}
+ ],
+ "people": [
+  {"x": 8, "y": 8, "who": "WOMAN_5", "faces": "down"}
+ ],
+ "marks": {
+  "wreath-lady": [8, 8],
+  "item-tr92": [11, 9]
+ }
+}

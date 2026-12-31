@@ -1,0 +1,251 @@
+{
+ "name": "GalarCrownShrine_Temple",
+ "about": "CROWN SHRINE, the temple: a giant white tree growing out of the floor of a roofless hall, a small altar at its foot",
+ "kind": "wild place",
+ "sheet": [
+  "hoenn",
+  "GalarCrowntree"
+ ],
+ "plan": [
+  "..........bbbbbbbbbbbb........",
+  "........bbbbbbbbbbbbbb........",
+  "..bbbbbbbbBBBBBBBBBBbbbb......",
+  "..bbbbbbbbBBBBBBBBBBbbbbbbb...",
+  "..bbBBBBBBBBBBBBBBBBBBBBBBb...",
+  "..bbBBBBBB######....BBBBBBb...",
+  "..bbBBBBBB########..BBBBBBb...",
+  "..bb###################...b...",
+  "..bb..##################..b...",
+  "..bb...###################bb..",
+  "..bb...###################bb..",
+  "..bb.#####################bb..",
+  "...b######################bb..",
+  "...b####################..bb..",
+  "...b##################....bb..",
+  "...b####..#############...bb..",
+  "..bb..#....############...bb..",
+  ".bbb...#...#############..bb..",
+  ".bbbbbbb##############bbbbbb..",
+  ".bbbbbbb############..bbbbbb..",
+  "..BBBBbb############..bbBBBB..",
+  "..BBBBbb..##########..bbBBBB..",
+  "..BBBBbbbbbbb####bbbbbbbBBBB..",
+  "......BBBBBBB####BBBBBBB......",
+  "......BBBBBBB.###BBBBBBB......",
+  "......BBBBBBB####BBBBBBB......"
+ ],
+ "stamps": [
+  {
+   "what": "shade of the wall",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "what": "shade of the wall",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "what": "shade of the wall",
+   "x": 25,
+   "y": 7
+  },
+  {
+   "what": "the white tree",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "what": "altar",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "what": "broken column on floor",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "what": "broken column on floor",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "what": "broken column on floor",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "what": "broken column on floor",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "what": "broken column on floor",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "what": "broken column on floor",
+   "x": 18,
+   "y": 18
+  }
+ ],
+ "marks": {
+  "altar": [
+   14,
+   21
+  ],
+  "carrot-basket": [
+   14,
+   19
+  ],
+  "horse-w": [
+   12,
+   21
+  ],
+  "horse-e": [
+   17,
+   21
+  ],
+  "king": [
+   15,
+   21
+  ]
+ },
+ "hidden": [
+
+ ],
+ "warps": [
+  {
+   "x": 13,
+   "y": 25,
+   "name": "mat",
+   "from": "down"
+  },
+  {
+   "x": 14,
+   "y": 25,
+   "name": "mat",
+   "from": "down"
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "name": "mat",
+   "from": "down"
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "name": "mat",
+   "from": "down"
+  }
+ ],
+ "reasons": [
+  {
+   "what": "empty rectangle",
+   "why": "the ground under the crown of the white tree is walked: it is the tree that fills it"
+  },
+  {
+   "what": "screens with nobody",
+   "why": "the temple is empty on purpose: the tree, the altar and the three who stand at it by the story"
+  }
+ ],
+ "exits": []
+}

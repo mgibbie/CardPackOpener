@@ -1,0 +1,42 @@
+{
+ "name": "GalarRoomSalon",
+ "about": "A hair salon in white tiles: three red chairs before three mirrors, a basin in the corner, a pouf to wait on",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "KalosBoutique",
+  "Building"
+ ],
+ "plan": [
+  "BBBBBBBBBBBB",
+  "BBBBBBBBBBBB",
+  "bbbbbbbbbbbb",
+  "bbbbbbbbbbbb",
+  "bbbbbbbbbbbb",
+  "bbbbbbbbbbbb",
+  "bbbbbbbbbbbb",
+  "bbbbbbbbbbbb",
+  "bbbbbbbbbbbb"
+ ],
+ "stamps": [
+  {"what": "barber's pole", "x": 0, "y": 0},
+  {"what": "barber's mirror", "x": 1, "y": 0},
+  {"what": "barber's mirror", "x": 4, "y": 0},
+  {"what": "barber's mirror", "x": 7, "y": 0},
+  {"what": "barber's chair", "x": 1, "y": 3, "name": "chair"},
+  {"what": "barber's chair", "x": 4, "y": 3},
+  {"what": "barber's chair", "x": 7, "y": 3},
+  {"what": "washbasin", "x": 10, "y": 1},
+  {"what": "shop counter on salon", "x": 0, "y": 6, "name": "counter"},
+  {"what": "pouf on salon", "x": 8, "y": 6},
+  {"what": "pouf on salon", "x": 10, "y": 6},
+  {"what": "plant on salon", "x": 11, "y": 4},
+  {"what": "plant at the left wall on salon", "x": 0, "y": 4},
+  {"what": "mat for the hairdresser", "x": 5, "y": 8, "name": "mat"}
+ ],
+ "people": [
+  {"x": 6, "y": 4, "who": "BEAUTY", "faces": "right"},
+  {"x": 10, "y": 5, "who": "WOMAN_5", "faces": "down"}
+ ],
+ "marks": {"hairdresser": [3, 4], "seller": [1, 6], "before-the-chair": [2, 5]}
+}

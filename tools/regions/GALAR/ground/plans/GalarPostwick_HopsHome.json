@@ -1,0 +1,164 @@
+{
+ "name": "GalarPostwick_HopsHome",
+ "about": "the home of HOP and LEON: a long family table under a whole wall of cups, the dog's basket beside the sofa",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "GalarFlats",
+  "Building"
+ ],
+ "plan": [
+  "PPPPPPPPPPPPPPPPP",
+  "PPPPPPPPPPPPPPPPP",
+  "ppppppppppppppppp",
+  "ppppprrrrrrrrrrpp",
+  "ppppprrrrrrrrrrpp",
+  "ppppprrrrrrrrrrpp",
+  "ppppprrrrrrrrrrpp",
+  "ppppprrrrrrrrrrpp",
+  "ppppppppppppppppp",
+  "ppppppppppppppppp",
+  "ppppppppppppppppp",
+  "ppppppppppppppppp"
+ ],
+ "stamps": [
+  {
+   "what": "kitchen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "clock",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "wall of cups",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "stairs up",
+   "x": 14,
+   "y": 0,
+   "name": "stairs"
+  },
+  {
+   "what": "family table on red rug",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "what": "chair, faces right on red rug",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "what": "chair, faces left on red rug",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "what": "chair, faces away on red rug",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "chair, faces away on red rug",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "what": "sofa",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "what": "low table",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "what": "chair, faces left",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "what": "dog's basket",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "table",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "what": "chair, faces right",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "what": "pot plant",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "what": "mat",
+   "x": 8,
+   "y": 11,
+   "name": "mat"
+  }
+ ],
+ "marks": {
+  "hops-mother": [
+   2,
+   3
+  ],
+  "hop": [
+   13,
+   3
+  ],
+  "grandfather": [
+   4,
+   8
+  ],
+  "grandmother": [
+   15,
+   10
+  ],
+  "leon": [
+   9,
+   3
+  ],
+  "the-wall-of-cups": [
+   8,
+   3
+  ]
+ },
+ "people": [
+  {
+   "x": 2,
+   "y": 3,
+   "who": "WOMAN_2",
+   "faces": "up"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "who": "EXPERT_M",
+   "faces": "left"
+  },
+  {
+   "x": 15,
+   "y": 10,
+   "who": "EXPERT_F",
+   "faces": "left"
+  }
+ ]
+}

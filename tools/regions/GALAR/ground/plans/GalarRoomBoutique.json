@@ -1,0 +1,53 @@
+{
+ "name": "GalarRoomBoutique",
+ "about": "a boutique with one long mirror at the end of a rose carpet, and mannequins that look out of the window",
+ "kind": "mart",
+ "sheet": [
+  "hoenn",
+  "KalosBoutique",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWW",
+  "..............",
+  "..............",
+  "....rrrrrr....",
+  "....rrrrrr....",
+  "....rrrrrr....",
+  "....rrrrrr....",
+  "..............",
+  ".............."
+ ],
+ "stamps": [
+  {"what": "mannequin in red next to the wall", "x": 0, "y": 1},
+  {"what": "mannequin in blue next to the wall", "x": 1, "y": 1},
+  {"what": "shelf of hats", "x": 3, "y": 0},
+  {"what": "tall mirror", "x": 6, "y": 0, "name": "mirror"},
+  {"what": "shelf of folded clothes", "x": 9, "y": 0},
+  {"what": "drawing of a dress", "x": 8, "y": 0},
+  {"what": "shop counter", "x": 0, "y": 5, "name": "counter"},
+  {"what": "short clothes rail on rose", "x": 4, "y": 4},
+  {"what": "short clothes rail on rose", "x": 8, "y": 4},
+  {"what": "pouf on rose", "x": 6, "y": 6},
+  {"what": "clothes rail", "x": 11, "y": 5},
+  {"what": "table of shoes", "x": 10, "y": 8},
+  {"what": "plant", "x": 13, "y": 8},
+  {"what": "mannequin in blue", "x": 4, "y": 8},
+  {"what": "plant at the left wall", "x": 0, "y": 8},
+  {"what": "mat", "x": 6, "y": 9, "name": "mat"},
+  {"what": "hat stand next to the wall", "x": 2, "y": 1},
+  {"what": "changing cabin, open", "x": 12, "y": 0, "name": "cabin"},
+  {"what": "mannequin in white", "x": 9, "y": 8},
+  {"what": "plant by the wall", "x": 11, "y": 1}
+ ],
+ "people": [
+  {"x": 1, "y": 5, "who": "WOMAN_2", "faces": "down"},
+  {"x": 7, "y": 3, "who": "BEAUTY", "faces": "up"}
+ ],
+ "marks": {
+  "seller": [1, 5],
+  "before-the-mirror": [6, 3],
+  "before-the-cabin": [12, 3]
+ }
+}
