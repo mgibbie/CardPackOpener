@@ -63,8 +63,8 @@ place Hammerlocke Stadium   kind building, ground LAYOUT_GALAR_HAMMERLOCKE_STADI
 				ran: RAIHAN "It is getting up again! Weather! I need WEATHER!" ; end for now
 			black
 			HAXORUS vanishes
-			PIERS appears at @11,17
-			MARNIE appears at @10,18
+			PIERS appears at @11,15
+			MARNIE appears at @10,16
 			light
 			PIERS "Sorry we're late. We took the lift. The WRONG lift."
 			MARNIE "The brothers are down in the plant. They've locked it from inside. TEAM YELL has... opened it. With a baker."
