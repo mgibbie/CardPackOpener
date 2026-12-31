@@ -1,4 +1,54 @@
+# A soft lane that crawls in under the bamboo. Inside it is green and quiet, and something is always chewing.
 place Route 11   kind route, ground LAYOUT_ALOLA_ROUTE11
 	north -> Malie City, offset 0
 	east -> Route 12, offset 4
 
+	sign @route-sign "ROUTE 11." "NORTH: MALIE CITY. EAST: ROUTE 12." "INSIDE THE BAMBOO: BAMBOO."
+	sign @gate-sign "THE CAPTAINS' GATE." "WHOEVER FINDS THE BAR, PLEASE BRING IT BACK."
+	trainer ALYSSA athlete-f @28,8, faces left, sees 3
+		LILLIGANT
+		meet "On your marks! I have been standing on mine since breakfast!"
+		beaten "Second place! Out of two!"
+		talk "She runs in that dress. I run in this vest. She wins, and she does not even sweat."
+	trainer SHO athlete-m @41,14, faces up, sees 3
+		WHIMSICOTT
+		meet "He weighs nothing! With wind from behind we are UNBEATABLE!"
+		beaten "The wind has turned."
+		talk "I tied him to my wrist with a string. Now people ask me what he costs."
+	trainer HAYDEN child-m @12,10, faces down, sees 1
+		DEDENNE
+		meet "He plugged himself into our TOASTER! He has never been so STRONG!"
+		beaten "Now he is empty. He needs toast."
+		talk "Mum has bought a second toaster. It has a lock."
+	trainer ALVARO belt#north @46,17, faces up, sees 2
+		BEWEAR
+		meet "He is waving. Do NOT wave back."
+		beaten "You waved, did you? No? Then how did you win?"
+		won: give TM Payback "Whoever strikes second strikes harder. I learnt it from behind. With my ribs."
+		talk "Training him is easy. I am still there, that is the proof."
+	trainer CLAYTON belt#east @50,12, faces down, sees 3
+		HARIYAMA
+		meet "One slap for luck, one for breakfast, and one for YOU!"
+		beaten "I did not get as far as the third."
+		talk "He slaps the bamboo every evening. It bows. That is no joke, it really bows."
+	person HEALER lass#healer @healer, faces right
+		"You look as if the bamboo had won." ; heal "Water, a pat, and a leaf to chew. That is all the PANCHAM need, too."
+	person old_man_2#bench @4,17, faces up
+		"I sit here on the red bench and listen to it grow. An arm's length a day. In the summer it is almost too loud."
+	person woman_1#lost @31,11, faces down
+		"I only wanted to go round the bamboo. That was on Wednesday. I can hear the road, but it is always on the OTHER side."
+	# ---- step 18: the captains' gate without its bar
+	person GATE GUIDE guide-m#gate @guide, faces left, until guzma lost
+		"The gate is JAMMED! Somebody has pulled out the bar and run away with it! White caps, big trousers!" "Without the bar the doors only go DOWN. They shouted that their boss needed it, in the garden in MALIE. What for? It is a BAR!"
+	shut @choke-guzma1, back left, until guzma lost by GATE GUIDE "It is stuck. TEAM SKULL has got the bar. They were off to MALIE GARDEN with it."
+	person GATE GUIDE guide-m#gate-after @guide, faces down, from guzma lost
+		"PROFESSOR KUKUI brought me the bar himself. He carried it on his bare shoulder. He need not have, it weighs two pounds." "Through you go. Behind there it is ROUTE 12. It has more stones than road."
+	item TM Gyro Ball @22,15
+	item Quick Ball @51,20
+	item Big Mushroom @5,19
+	item Big Mushroom#at-50-9 @50,9
+	item Tiny Mushroom @25,3
+	hidden Stardust @9,20
+	hidden Star Piece @42,20
+	hidden PP Up @56,16
+	wild grass: KOMALA 30, PANCHAM 20, TRUMBEAK 20, LEDIAN 10, ARIADOS 10, BRAMBOON 8, PARASECT 5, SHIINOTIC 5, GUMSHOOS 4, RATICATE_ALOLA 4, PARAS 2, MORELULL 2, TOUCANNON 2, PANGORO 2

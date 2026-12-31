@@ -99,15 +99,15 @@ place Malie Garden   kind route, ground LAYOUT_ALOLA_MALIE_GARDEN
 		HAU vanishes
 		light
 	# ---- step 18: GUZMA
-	person KUKUI kukui#row @22,18, faces right, here if sophocles trial and not guzma lost
+	person KUKUI kukui#row @22,18, faces right, here if garden talk and sophocles trial and not guzma lost
 		"Not now, {player}. An old friend is visiting. He would not like me to say FRIEND."
-	person GUZMA guzma#row @guzma, faces left, here if sophocles trial and not guzma lost
+	person GUZMA guzma#row @guzma, faces left, here if garden talk and sophocles trial and not guzma lost
 		"What are you staring at?"
 	person SKULL GRUNT skull-m#row-west @skull-west-1, faces left, until guzma lost, here if sophocles trial
 		"The garden is SHUT, yo! For repairs! We are repairing the BOSS's mood!"
 	person SKULL SISTER skull-f#row-east @skull-east-1, faces right, until guzma lost, here if sophocles trial
 		"Shh! The boss is telling somebody off! That's the best bit!"
-	scene Two old friends   once, step on @22,20..@26,20, if sophocles trial and not guzma lost
+	scene Two old friends   once, step on @22,20..@26,20, if garden talk and sophocles trial and not guzma lost
 		GUZMA "A LEAGUE! Ha! You, KUKUI? The man with NO SHIRT? And who shall sit up there? The kahunas' little darlings?"
 		KUKUI "Whoever is good enough. You too, GUZMA. I would have kept a chair for you."
 		GUZMA "I don't want a CHAIR! They never made me captain! I had the strongest bugs on the islands! And HALA looked at me and shook his HEAD!"
@@ -122,7 +122,6 @@ place Malie Garden   kind route, ground LAYOUT_ALOLA_MALIE_GARDEN
 		KUKUI "You still have the bar of the captain's gate, by the way. On ROUTE 11."
 		GUZMA "I can't even USE it! It's a BAR! Here! Take your stupid BAR!"
 		"He throws down an iron bar. The fish in the pond look up."
-		set guzma lost
 		black
 		GUZMA vanishes
 		SKULL GRUNT vanishes
@@ -131,6 +130,7 @@ place Malie Garden   kind route, ground LAYOUT_ALOLA_MALIE_GARDEN
 		KUKUI "We were always in the ring together, he and I. He hit harder. I got up more often. That was the whole difference."
 		KUKUI "I'll send the bar down. ROUTE 11 is clear, and ROUTE 12 behind it. HAPU is roaming about there. And ACEROLA is your next captain, in TAPU VILLAGE. Say hello to the ghosts from me!"
 		give Choice Band "And that belonged to me, in the old days. When I wore a... no. I do not know who wore that."
+		set guzma lost
 		black
 		KUKUI vanishes
 		light

@@ -1,11 +1,187 @@
+# Dark blue rooms, a stone from space, and a boy in the cellar who has soldered five machines into one.
 place Hokulani Observatory   kind building, ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY, music sinnoh_MUS_DPP_LAB
 	door @mat -> Mount Hokulani Top@observatory-door
-	door @corridor-door -> room Corridor
+	door @corridor-door -> room Corridor   closed until current back by MOLAYNE "The shutter does not go up without current. Three CHARJABUG, please. From the yard."
 	door @yard-door -> room Yard@way-in
+
+	read @9,8 "THE STONE FROM SPACE." "PLEASE DO NOT LICK. (THIS MEANS YOU, SOPHOCLES.)"
+	read @8,3 "A chart of the stars. Somebody has joined them up with a pencil. It is a hamburger."
+	read @11,3 "A chart of other stars. In the corner, very small: NOBODY HAS BEEN HERE YET."
+	read @2,10 "A model of the planets. One of them is a table tennis ball."
+	person STAR LADY lab-f#desk @18,7, faces down
+		before star chat held: "The desk is only for questions. But only for questions about STARS. The last person asked where the toilet is. I said: under CASSIOPEIA. He understood." "You are listening! Nobody listens. Take this, it fell into the car park, right beside my car. BESIDE. I had hoped for a little more." ; set star chat held ; give Star Piece
+		if not star quiz done:
+			choose "A question for you, then. What is a shooting star, really?" A star, A small stone, A MINIOR
+				A star: "That is what the poets say. They are nice, and wrong."
+				A small stone: "Correct. A crumb. It burns for a second, and a whole village makes a wish. Not a bad life for a crumb." ; set star quiz done ; give Stardust
+				A MINIOR: "Very often! On this mountain, nearly always. But I meant the others."
+				leave: "Under CASSIOPEIA."
+		then: "Light from that star there takes a thousand years. When it set out nobody had invented the desk."
+	# ---- the lights are out
+	person MOLAYNE molayne#hall @molayne, faces down, from hokulani open, until alola champion
+		before current asked: "The current is gone. We do not run on the mains here, we run on CHARJABUG. Three of them. Each one is a battery with feet." "Somebody left the yard door open. It was me. They have dug themselves in out there, in the warm earth. You see a heap, you pat it, and out comes one." "Without them the shutter to the cellar does not go up. And SOPHOCLES is behind it. In the DARK. He will be delighted." ; set current asked
+		if charjabug one home and charjabug two home and charjabug three home and not current back: "All three! Into the box with you. One, two... the other way ROUND, please. Three." ; sound pc_on ; "A hum goes through the building. The blue lamps in the floor wake up, one after the other." ; "There! The door to the corridor is open. The machine room is at the left end. Follow the lamps, and the voice that is saying HOORAY." ; set current back
+		before current back: "Three heaps of earth, out in the yard, through that door on the left. Bend your knees when you pat. That is all the advice I have."
+		before sophocles trial: "Down the corridor, on the left. If he talks too fast, say OVERHEATED. Then he stops and drinks something."
+		before metal coat given: "I heard it all the way up here. The lamps flickered, and then somebody cheered. Two people. One of them was SOPHOCLES. He never cheers. He says it wastes air." "This is for you. I had it from my time as captain: the STEELIUM. One crosses the fists and thinks of something that does not bend. And a coat to go with it." ; set metal coat given ; give Metal Coat
+		then: "KUKUI wants me for his LEAGUE. I am to sit in a round room, and be hard to beat. I said that I would have to measure the room first."
+	person lab-m#hall @7,6, faces up, until alola champion
+		before current back: "Do not move! I put my glasses down somewhere, and it is dark. ...You are standing very well. Thank you."
+		then: "I have found my glasses. I was wearing them."
+	person lab-m#mask @16,5, faces down, from alola champion
+		before mask given: "MOLAYNE is out in the yard, with his boards. He left this here for you. A mask. It belonged to PROFESSOR KUKUI, he says, in the days when nobody knew that it was PROFESSOR KUKUI." "Everybody knew. Inside it there was a belt." ; set mask given ; give Black Belt
+		then: "I tried the mask on. I said: WOO. My colleagues did not speak to me for a day."
 
 	room Corridor   ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY_CORRIDOR, music sinnoh_MUS_DPP_LAB
 		door @dome-door -> room Corridor Dome
 		door @machine-room-door -> room Corridor Machine Room
+		read @12,3 "A chart of the stars, and a line in red: YOU ARE HERE. The red line leads to the fridge."
+		read @1,8 "A screen. It shows the corridor. You are in it, and you are looking at a screen."
+		person lab-f#corridor @15,6, faces up
+			before sophocles trial: "To the left it goes down to SOPHOCLES. If you hear something go BANG, wait. If you hear it twice, run."
+			then: "It went BANG today, and then somebody laughed. That is the better kind of BANG."
+		person child-m#corridor @8,6, faces left
+			"I am walking only on the blue lamps. I have been to SPACE four times now."
+
 	room Corridor Dome   ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY_CORRIDOR_DOME, music sinnoh_MUS_DPP_LAB
+		person ASTRONOMER lab-m#dome @3,7, faces up
+			before burnet heard: "Stars are punctual. That is what I love about them."
+			before alola champion: "Look at the chart. Here, here and here there should be something. There is a HOLE. A hole in the sky does not go away because one cleans the lens. I have cleaned it nine times."
+			then: "The holes are shut. I looked every night. And every night I thought: somebody did that. Down here. With their hands."
+		person TELESCOPE GIRL lass#dome @telescope, faces up
+			if night: "Look, quick! That bright one there! And there is another beside it, quite small. They are going round each other. They have been dancing for a hundred years."
+			then: "In the daytime one sees only blue. But it is a very DEEP blue."
+		person gentleman#dome @17,9, faces left
+			"My wife wanted me to show her the stars. I showed her the bill for the telescope. She said it was the larger number."
+		person schoolboy#dome @5,16, faces right
+			"It weighs as much as six hundred SNORLAX. I asked. They have not TRIED it, though."
+		read @8,16 "A telescope as big as a house. It has a letter box."
+
 	room Corridor Machine Room   ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY_CORRIDOR_MACHINE_ROOM, music sinnoh_MUS_DPP_LAB
+		person SOPHOCLES sophocles#cellar @sophocles, faces down, here if not kiawe petal
+			before sophocles trial: "You are standing on the cable. No, the OTHER cable."
+			then: "I have got the machine to make toast. It wins every quiz about toast."
+		scene Who was that?   once, step on @6,10..@7,10, if current back and not sophocles trial
+			you walk to @7,10
+			you face up
+			SOPHOCLES "The CURRENT is back! That was YOU? HOORAY! Two hours in the dark! I was not afraid. TOGEDEMARU was afraid. I held her paw. She holds very TIGHT."
+			SOPHOCLES "I am SOPHOCLES, I am the captain, I built this out of five other machines, one of them was a waffle iron. It calls the totem of the mountain. With SOUND!"
+			SOPHOCLES "Only it does not know yet which sound. So: the light goes out, it plays something, and you say who that was. Ready? No? GOOD!"
+			black
+			"It is pitch dark. Something crackles."
+			cry FEAROW
+			choose "Who was that?" A FEAROW, A door, MOLAYNE
+				A FEAROW: SOPHOCLES "RIGHT! Ding! That was the ding!"
+				A door: SOPHOCLES "WRONG! But we do have a door that sounds like that!"
+				MOLAYNE: SOPHOCLES "WRONG! He only sounds like that before breakfast!"
+				leave: SOPHOCLES "Say SOMETHING! It is so DARK!"
+			light
+			"Something has followed the noise in. It has pincers, and it is chewing on a cable."
+			battle wild GRUBBIN, no catching
+				gone: "It spits out the cable and goes off in a huff."
+				ran: "It spits out the cable and goes off in a huff."
+			SOPHOCLES "It is always the GRUBBIN! They like the taste of the insulation! Second round! LIGHT!"
+			black
+			"Click. Hum. A long, low hum, with a little hiccup in it."
+			choose "Who was that?" A CHARJABUG, The fridge, His stomach
+				A CHARJABUG: SOPHOCLES "RIGHT! And you did not even see it!"
+				The fridge: SOPHOCLES "WRONG! The fridge has a deeper hum! I tuned it myself!"
+				His stomach: SOPHOCLES "WRONG! ...Not entirely wrong. But wrong!"
+				leave: SOPHOCLES "Somebody say something, PLEASE!"
+			light
+			battle wild CHARJABUG, no catching
+				gone: "It folds in its legs and is a box again."
+				ran: "It folds in its legs and is a box again."
+			SOPHOCLES "Last round! This is the big one! The machine takes EVERYTHING it has got! If we all fly into the air, it was nice to have met you!"
+			black
+			shake
+			"The hum climbs, and climbs. Your hair stands on end. Then something in the dark says, quite near and quite softly:"
+			cry TOGEDEMARU
+			choose "Who was that?" A TOGEDEMARU, Something enormous
+				A TOGEDEMARU: SOPHOCLES "Right! But mine is sitting on my HEAD! And that came from the FLOOR!"
+				Something enormous: SOPHOCLES "Right! That counts! I am counting that!"
+				leave: SOPHOCLES "It is standing right in FRONT of us!"
+			BIGTOGEDEMARU appears at @7,8
+			light
+			"Between the four lamps sits a ball of quills, as big as an armchair. Sparks run round it. It is in a very good mood. That is the dangerous thing about it."
+			battle wild TOGEDEMARU, boss, no catching
+				gone: "The great ball rolls once round the machine, crackling. All the lamps on the mountain burn a little brighter. Then it is gone."
+				ran: "The great ball has had its fun. All the lamps on the mountain burn a little brighter. Then it is gone."
+			black
+			BIGTOGEDEMARU vanishes
+			light
+			heal
+			SOPHOCLES "It WORKED! It came! It LIKED the machine! It sat on the waffle iron!"
+			SOPHOCLES "Most people laugh at round three. Because I am scared, and I am the captain. You did not laugh. You just stood there next to me."
+			SOPHOCLES "The ELECTRIUM Z! Into the ring! You do THIS with your arms, like a lightning bolt with elbows! And that here is out of the machine. It works without it. I THINK."
+			give Magnet
+			SOPHOCLES "I am ringing them up down in MALIE, they can switch off the barrier. It has been blinking SNACK for three weeks. I was hungry when I built it."
+			SOPHOCLES "And PROFESSOR KUKUI has already gone back down, to the garden. Somebody was waiting for him there, he said. He did not look pleased."
+			set sophocles trial
+		trainer SOPHOCLES sophocles#petal @9,7, faces down, here if kiawe petal and not giovanni lost
+			TOGEDEMARU (Lightning Rod; Zing Zap, Fell Stinger, Spiky Shield, Iron Head), MAGNEZONE (Magnet Pull; Flash Cannon, Discharge, Tri Attack, Reflect), GOLEM_ALOLA (Galvanize; Stone Edge, Steamroller, Thunder Punch, Heavy Slam)
+			meet "KIAWE rang up! He said I should go OUTSIDE! I am not going outside, I have got the YELLOW petal in the fridge!" "I am supposed to test you, MINA says. I am not good at being strict. TOGEDEMARU does the strict part."
+			beaten "Overheated! OVERHEATED!"
+			won: set sophocles petal ; "The YELLOW PETAL! It is a bit cold. It smells a bit of waffle." ; "The purple one is with ACEROLA, in the AETHER HOUSE on ROUTE 15. She never remembers where she has put things. Ask the cats."
+			talk "The purple one is with ACEROLA, in the AETHER HOUSE on ROUTE 15. Ask the cats."
+		read @7,5 "THE MACHINE. Five machines in one. One can still read on it: MAKES FOUR WAFFLES."
+		read @1,9 "A screen with a game on it. SOPHOCLES has the first nine places. In tenth place: MUM."
+
 	room Yard   ground LAYOUT_ALOLA_HOKULANI_OBSERVATORY_YARD, music sinnoh_MUS_DPP_LAB
+		sign @yard-sign "THE YARD." "PLEASE SHUT THE DOOR. (MOLAYNE!)"
+		mould heap(TAG, AT, LINE)
+			person HEAP CHARJABUG#TAG AT, faces down, here if current asked and not charjabug TAG home
+				"LINE"
+		use heap(one, @charjabug-1, Two mandibles stick out of the warm earth. They are snoring.)
+		use heap(two, @charjabug-2, A box with a face looks out of the heap and blinks.)
+		use heap(three, @charjabug-3, Behind the bus the earth is humming.)
+		scene Battery number one   once, talk to HEAP#one, if current asked and not charjabug one home
+			"Two mandibles stick out of the warm earth. They are snoring. You bend your knees, and pat."
+			cry CHARJABUG
+			"It yawns, and climbs on to your arm. It weighs as much as a car battery. It IS a car battery."
+			set charjabug one home
+			black
+			HEAP vanishes
+			light
+		scene Battery number two   once, talk to HEAP#two, if current asked and not charjabug two home
+			"A box with a face looks out of the heap and blinks. Somebody else has smelt the current as well."
+			battle wild ELEKID, no catching
+				gone: "It swings its arms round once more and runs off to look for a socket."
+				ran: "It swings its arms round once more and runs off to look for a socket."
+			cry CHARJABUG
+			"The box folds its legs in. It wants to be carried."
+			set charjabug two home
+			black
+			HEAP vanishes
+			light
+		scene Battery number three   once, talk to HEAP#three, if current asked and not charjabug three home
+			"Behind the bus the earth is humming. Next to it stands somebody yellow and wide, licking his lips."
+			battle wild ELECTABUZZ, no catching
+				gone: "He beats his chest, and his hair falls flat. He has to go and lie down."
+				ran: "He beats his chest, and his hair falls flat. He has to go and lie down."
+			cry CHARJABUG
+			"It was hiding under the bus. It has a bit of the bus in its mouth."
+			set charjabug three home
+			black
+			HEAP vanishes
+			light
+		# ---- after the LEAGUE: the four boards
+		person MOLAYNE molayne#yard @molayne, faces down, from alola champion
+			before boards asked: "{player}! I have got a chair up there now, and a round room. But on my free days I am here. I have built something. Four boards. Each one has a wire, and a CHARJABUG at the end of it that would like to get HOME." "One turns the plates until the wire joins up. I made them for SOPHOCLES. He solved them in his sleep. Really. In his sleep. I saw it." ; set boards asked
+			if board one lit and board two lit and board three lit and board four lit and not boards prize given: "All four! And you were AWAKE! I had bet with SOPHOCLES that it could not be done awake." ; set boards prize given ; give PP Max
+			before boards prize given: "Four boards. Read what is on them, then turn. Whoever turns first and reads afterwards gets a small shock. A friendly one."
+			then: "I am building a fifth. It has got a trick in it. The trick is that it has no solution. No, that would be mean. I am building a cake."
+		mould board(TAG, AT, HOW, GOOD, BADONE, BADTWO)
+			sign AT
+				if boards asked and not board TAG lit:
+					choose "HOW" GOOD, BADONE, BADTWO
+						GOOD: sound pc_on ; "The wire joins up. A CHARJABUG trundles along it, right across the board, and is home." ; set board TAG lit
+						BADONE: "Bzzt. A friendly shock."
+						BADTWO: "Bzzt. A friendly shock."
+						leave: "The CHARJABUG sits down and waits."
+				after board TAG lit: "The board is lit. The CHARJABUG is asleep at the end of the wire."
+				then: "Four plates with bits of wire on them, in a steel frame. A red button at every corner. It does nothing yet."
+		use board(one, @board-1+0,-1, The wire comes in at the top left and must go out at the bottom right. One plate at the BOTTOM RIGHT is askew., Turn bottom right, Turn top left, Turn top right)
+		use board(two, @board-2+0,-1, Everything is straight. Only the plate below the CHARJABUG is askew. It sits at the TOP LEFT., Turn bottom left, Turn bottom right, Turn top right)
+		use board(three, @board-3+0,-1, Two plates are askew: both on the same side. The wire on the LEFT is whole., Turn both right, Turn both left, Turn both top)
+		use board(four, @board-4+0,-1, All four are askew. Two turns each would put them back. The CHARJABUG has gone round once already., Turn each once, Turn each twice, Turn none)

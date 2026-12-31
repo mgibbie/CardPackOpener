@@ -1,6 +1,57 @@
+# The top: a blue dome, two dishes, a bus stop. The wind up here has nothing to do, so it does everything twice.
 place Mount Hokulani Top   kind town, ground LAYOUT_ALOLA_MOUNT_HOKULANI_TOP, section Mount Hokulani
 	south -> Mount Hokulani, offset -6
-	door @pokemon-center-door -> room Pokémon Center
-	door @observatory-door -> Hokulani Observatory@mat
+	door @observatory-door -> Hokulani Observatory@mat   closed until hokulani open by MOLAYNE "One moment! First the speech!"
 
-	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	fly @bus-stop
+	sign @bus-sign "BUS STOP." "LAST BUS: WHEN THE DRIVER HAS FINISHED HIS SOUP."
+	sign @summit-sign "THE TOP." "HIGHER ONLY WITH WINGS."
+	sign @observatory-sign "HOKULANI OBSERVATORY." "PLEASE SWITCH OFF YOUR LAMP. AND YOUR CHARJABUG."
+	use photo-spot(@photo-spot, NOTHING BUT SKY.)
+	person BUS DRIVER sinnoh_worker#top @bus-stop, faces right
+		ask "Fifty-one. All of them. Down again?"
+			yes: "Fifty-one..." ; black ; wait 1 ; warp to Route 10@bus-stop
+			no: "I have still got half a soup."
+	person hiker#top @10,14, faces right
+		"I walked. The bus passed me three times. The driver is called BENNY. We wave to each other now. We are practically related."
+	person tourist-f#top @25,13, faces left
+		before alola champion: "One sees MOUNT LANAKILA from here. Somebody is building something on it. At night there is a light, and somebody SHOUTS for joy."
+		then: "One sees the LEAGUE from here! And if one has very good eyes one sees the canteen."
+	person office-m#top @17,19, faces up
+		before sophocles trial: "I wanted to book a tour. The door is shut, and in front of it stands a man with very round glasses and no plan at all."
+		then: "I looked into the big telescope. I saw a spot. It was on the lens. It was a VERY good spot."
+	person KUKUI kukui#top @kukui, faces right, here if bus stop saved and not sophocles trial
+		before hokulani open: "MOLAYNE and I were in the ring together, at school. He never hit anybody. He CALCULATED at them, yeah!" "He will want to test you. He tests everything. He tested my SHIRT once. That is why I have none."
+		then: "In with you! I'll stay out here. I'm not allowed near the machines. There was a thing with a smoothie."
+	# ---- the man at the door
+	person MOLAYNE molayne#door @molayne, faces down, until hokulani open
+		"Oh! Visitors! One moment. I had a speech for this."
+	scene The man at the door   once, talk to MOLAYNE#door, until hokulani open
+		MOLAYNE "Oh! Visitors! One moment. I had a speech for this. It is on the back of a circuit diagram. The diagram is inside. I am outside."
+		MOLAYNE "I am MOLAYNE. I look after the OBSERVATORY. I used to be the captain here. Then my cousin SOPHOCLES came, and he was better, so I gave it to him. It is quite simple when one says it like that."
+		MOLAYNE "KUKUI says you are a CHAMPION. I should like to measure that. Nothing personal. I measure everybody."
+		battle MOLAYNE#door (SKARMORY (Sturdy; Air Cutter, Steel Wing, Spikes, Night Slash), METANG (Clear Body; Zen Headbutt, Bullet Punch, Pursuit, Metal Claw), DUGTRIO_ALOLA (Tangling Hair; Iron Head, Mud Bomb, Sucker Punch, Earthquake))
+			beaten "Remarkable. You are off the scale. I shall need a longer scale."
+		heal
+		MOLAYNE "I will tell you something. I put the captain's badge down because I thought: it is only a badge. I miss it every day. Tell nobody. KUKUI knows."
+		MOLAYNE "Come in, come in. SOPHOCLES is downstairs. He is always downstairs. And mind the step, it is not th..."
+		sound door
+		"All the lamps in the building go out."
+		MOLAYNE "...That is new."
+		set hokulani open
+		black
+		MOLAYNE vanishes
+		light
+	# ---- after the castle: a boy in the daylight
+	person SOPHOCLES sophocles#outside @20,13, faces up, from giovanni lost
+		once: "Is it always so BRIGHT out here? {player}! I went OUTSIDE! By myself! TOGEDEMARU pulled me a bit." "I built something. It gets people OUT of a building. I thought of it when you were in that castle. It is only a rope. But I thought of it all by MYSELF." ; give Escape Rope 5
+		then: "I have been outside for eleven minutes. That is a record. My cousin has written it down."
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("HP Up, Protein, Iron, Calcium, Zinc, Carbos")
+		use cafe(Hokulani Cocoa)
+		person psychic-m#center @4,6, faces right
+			"I read the future in the stars. They say: put on a jacket."
+		person belt#center @11,5, faces down
+			"I came up for the thin air. I breathe in, and nothing comes. That is TRAINING."

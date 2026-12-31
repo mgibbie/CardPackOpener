@@ -1,3 +1,4 @@
+# Orange rock, red dust, and below it the sea, which has nothing to do with all this. The road is made of what fell on it.
 place Route 12   kind route, ground LAYOUT_ALOLA_ROUTE12
 	west -> Route 11, offset -4
 	west-2 -> Blush Mountain, offset 22
@@ -5,3 +6,86 @@ place Route 12   kind route, ground LAYOUT_ALOLA_ROUTE12
 	south -> Secluded Shore, offset -24
 	south-2 -> Ula'ula Beach, offset 20
 
+	sign @route-sign "ROUTE 12." "MIND THE STONES. THE STONES WILL NOT MIND YOU."
+	sign @west-sign "WEST: ROUTE 13." "HOOVES RECOMMENDED."
+	sign @beach-sign "SOUTH: ULA'ULA BEACH." "SHOES OFF AT THE BOTTOM."
+	trainer LANE punk-guy @31,8, faces left, sees 3
+		KROKOROK
+		meet "Look into his eyes! He wears sunglasses, and I STILL see them glow!"
+		beaten "He took the glasses off. He is crying."
+		talk "He was a very soft egg. I sang to him. Heavy metal. Quietly."
+	trainer YOKO punk-girl @29,20, faces left, sees 3
+		PANCHAM
+		meet "He practises his evil look on me every morning! Now he practises on YOU!"
+		beaten "You laughed! One does NOT laugh!"
+		talk "He has hung up a photo of LANE's KROKOROK. To copy it. Do not tell LANE."
+	trainer JAYSON lab-m @19,36, faces left, sees 3
+		PORYGON, MAGNETON
+		meet "One I wrote. Three found each other. Let us see who is better at arithmetic!"
+		beaten "Rounding error."
+		talk "BLUSH MOUNTAIN pulls at both of them. PORYGON walks sideways ever since. I call it an update."
+	trainer SARA swimmer-f @33,35, faces left, sees 1
+		STARMIE
+		meet "I swam here from AKALA! It took me two days! And now there is SAND in it!"
+		beaten "Then I shall swim back again."
+		talk "At night her jewel blinks, and up in the sky something blinks back. I pretend I have not noticed."
+	trainer ROBERT surfer @32,30, faces left, sees 2
+		REMORAID, SANDYGAST
+		meet "Have you seen a shovel? HE wants it back!"
+		beaten "He has taken my bucket now as well."
+		talk "Never pull out the shovel, they say. I needed it for my car."
+	trainer LEILANI star-f @30,53, faces left, sees 3
+		TIRTOUGA
+		meet "He is a hundred million years old! And I am ELEVEN! Together that is still a hundred million!"
+		beaten "We are too young for this. I am, I mean."
+		talk "I tell him what he missed. I have got as far as breakfast."
+	trainer MATTHEW star-m @23,61, faces left, sees 3
+		CRANIDOS
+		meet "Head down and THROUGH! We have no other plan! We have never had another one!"
+		beaten "Head up again."
+		talk "Do you see the trailer? That dent was us. The other one, too."
+	person ANDREW collector#rest @26,62, faces left, until LANE beaten and YOKO beaten and JAYSON beaten and SARA beaten and ROBERT beaten and LEILANI beaten and MATTHEW beaten
+		"I collect the ones who are left over at the end. Seven people stand on this road. When you have been past all of them you are in my collection."
+	trainer ANDREW collector#fight @26,63, faces left, from LANE beaten and YOKO beaten and JAYSON beaten and SARA beaten and ROBERT beaten and LEILANI beaten and MATTHEW beaten
+		PINSIR, LARVESTA
+		meet "Seven! Complete! Do you know how RARE that is? Hold still, I want to look at you!"
+		beaten "And you will not go into the box, either."
+		won: give TM Dragon Tail "A doublet. I have it in mint as well."
+		talk "One has horns, one has fire. I needed something with a face, for the middle. I took a selfie."
+	person hiker#trailer @29,63, faces left
+		"The trailer broke down, then the truck that was to fetch the trailer, and then the truck that was to fetch the TRUCK." "I am waiting for the fourth."
+	# ---- step 19: HAPU
+	person HAPU hapu#stones @hapu, faces right, here if not mudsdale lent
+		"Easy, MUDSDALE. There is somebody coming."
+	person MUDSDALE MUDSDALE#stones @mudsdale, faces down, here if not mudsdale lent
+		cry MUDSDALE ; "It looks down at you, for a long time, from very far up."
+	scene The girl with the big horse   once, step on @8,7..@8,9, @9,10, @9,11, until mudsdale lent
+		HAPU "Alola. I said one always meets again. My grandfather said that, to be exact. He was right about most things."
+		HAPU "You want to go further. And there lie the stones. They come down after every rain. You step on them, they slide, and you are lying at the bottom again."
+		HAPU "I have asked round about you, on the way. In AKALA they say you win, and then you help the other one up. That is the right order."
+		HAPU "I am going home to PONI. There is something I have to think about there. MUDSDALE does not like boats. He gets sick, and then the boat gets sick."
+		HAPU "So: he stays here, and he goes with you. Whistle, and he comes. He only walks. But NOTHING lies in his way when he has walked there."
+		cry MUDSDALE
+		"MUDSDALE takes two steps. The heap of stones becomes a road."
+		HAPU "He likes carrots, and he likes it when one tells him the truth. He notices when one does not."
+		HAPU "Be good to him. No. He will be good to you. That was always how it went with me."
+		set mudsdale lent
+		black
+		HAPU vanishes
+		MUDSDALE vanishes
+		light
+	mould stones(TAG, A, B, C)
+		use rubble(TAG-one, A)
+		use rubble(TAG-two, B)
+		use rubble(TAG-three, C)
+	use stones(south, @4,60, @4,61, @4,62)
+	use stones(blush, @4,32, @4,33, @4,34)
+	use stones(first, @17,10, @18,10, @19,10)
+	use rubble(first-four, @20,10)
+	use rubble(first-five, @21,10)
+	item Burn Heal @20,13
+	item Elixer @30,55
+	item Hyper Potion @22,60
+	item X Attack @36,61
+	hidden PP Up @30,69
+	wild grass: MUDBRAY 30, GRAVELER_ALOLA 30, HOUNDOOM 20, TORKOAL 20, GEODUDE_ALOLA 9, ARIDART 6, CHIMICAL 6, ELEKID 2, MANECTRIC 2, MUDSDALE 2, ELECTABUZZ 1, CHANSEY 1

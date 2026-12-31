@@ -1,5 +1,82 @@
+# A green nose of land with a grey box on it. Everything ALOLA throws away comes here, and is given a second chance.
 place Outer Cape   kind route, ground LAYOUT_ALOLA_OUTER_CAPE
 	south -> Malie City, offset 10
 	door @recycling-plant-door -> room Recycling Plant
 
+	sign @plant-sign "MALIE RECYCLING." "NOTHING IS RUBBISH." "PLEASE LEAVE YOUR RUBBISH HERE."
+	trainer SHAWN janitor @18,18, faces left, sees 3
+		MUK_ALOLA
+		meet "Halt! What have you got in your pockets? Sort it! Paper left, glass right, fighting HERE!"
+		beaten "That goes in the bin for defeats."
+		talk "The yard was full once, up to the roof. Then he came, and he was hungry. Now I sweep round him."
+	trainer MELVIN janitor @13,23, faces right, sees 3
+		TRUBBISH, TRUBBISH
+		meet "Two bags! One is left over from yesterday! I do not know which!"
+		beaten "Both of them are flat."
+		talk "I tied a ribbon round one, so that I can tell them apart. The other one was hurt. Now they have both got a ribbon."
+	trainer CHASE ace-m @22,7, faces down, sees 3
+		GRIMER_ALOLA
+		meet "An ACE TRAINER on a rubbish tip. Go on, laugh. Everybody laughs until they smell him."
+		beaten "He has lost. He smells exactly the same."
+		talk "At home nobody hugs me any more. HE does, though."
+	trainer NAINOA star-m @24,14, faces left, sees 1
+		MUDBRAY, DELIBIRD
+		meet "I am going to be KAHUNA one day! I have already got the look! Look! That is the look!"
+		beaten "The look did not work."
+		talk "NANU says I can have the job whenever I like. He was not joking. That worries me."
+	person SAMSON OAK samson#cape @samson-oak, faces right
+		before friend ball given: "PERSIAN there! PURR-SIAN! No? ...All right." "A GRIMER in KANTO is purple, and smells of factories. Ours is green and yellow, and smells of EVERYTHING. It eats what we throw away. What we eat, it becomes. A little bit like us." "This BALL makes friends quickly. I never needed one for GRIMER." ; set friend ball given ; give Friend Ball
+		then: "Its teeth are crystals, did you know? Poison, pressed hard. I have one in my pocket. No, wait. I HAD a pocket."
+	person POSE MAN belt#pose @pose-man, faces down
+		choose "Whoever throws a BALL should throw it with STYLE. I teach three throws. Which one?" The quiet one, The loud one, With a spin
+			The quiet one: "You stand still. You breathe out. The arm goes by itself. Beautiful. The BALL does not fly further, but YOU do, inside."
+			The loud one: "HAAAA! Again! HAAAA! The gulls have gone now. That is a good sign."
+			With a spin: "Once round on the left foot, and let go BEFORE you are dizzy. After. You let go after. It happens to everybody."
+			leave: "One can throw without style, too. It is only a little sad."
+	person KEONI surfer#letter @kainoa, faces right, until cape letter handed
+		"I have been looking at the sea for three weeks. Somebody wanted to write to me. By bottle." "I said: write to the CENTER, like everybody else. She said: that is not romantic."
+	scene The letter for the surfer   once, talk to KEONI#letter, if cape letter found and not cape letter handed
+		KEONI "Is that... out of a BOTTLE? Give it here! No, read it to me! No, give it here!"
+		KEONI "SHE HAS WRITTEN! It says: MEET ME AT ULA'ULA BEACH, SUNDAY."
+		KEONI "...It does not say WHICH Sunday."
+		KEONI "I am so nervous! I have to do something! Quick, FIGHT me!"
+		battle KEONI#letter (PELIPPER, WHISCASH, GYARADOS)
+			beaten "Phew! That was good. Now I am only half as nervous."
+		give Big Pearl "I had it for her. But one does not give a pearl on the first Sunday. That is too much, on the first Sunday."
+		set cape letter handed
+		black
+		KEONI vanishes
+		light
+	item Antidote @10,16
+	item X Speed @17,7
+	item Nugget @29,24
+	wild grass: GRIMER_ALOLA 30, TRUBBISH 30, MAGNEMITE 20, MINCCINO 20, RABBISH 8, GUMSHOOS 4, RATICATE_ALOLA 4, GARBODOR 1
+	wild water: BRAILIP 8
+	wild rods: BRAILIP 8
+
 	room Recycling Plant   ground LAYOUT_ALOLA_OUTER_CAPE_RECYCLING_PLANT
+		person FOREMAN sinnoh_worker#foreman @foreman, faces left
+			before foreman paid: "In at the top, along the belt, past the five gentlemen, and out come cubes. The gentlemen are GRIMER. They are paid in full: they get the lot." "We used to have a chimney. We do not need it now. Here, one of the cubes had something in it." ; set foreman paid ; give Twisted Spoon
+			before alola champion: "You must not laugh at them. They work three shifts and never ask for a holiday. Where should they go? This IS the holiday."
+			then: "Something is stealing from the scrap heap at night. Not a lot. Only the hexagonal bits. I have never known a thief with TASTE."
+		person janitor#plant @7,11, faces left
+			"I sort by colour. The machine sorts by weight. GRIMER sorts by flavour. GRIMER is always right."
+		person sinnoh_worker#cubes @13,10, faces right
+			"The cube in the corner is all bicycles. That one is all umbrellas. And that one ticks. We leave that one alone."
+		person GRIMER GRIMER_ALOLA#one @grimer-1, faces up
+			cry GRIMER_ALOLA ; "It is eating a boot. It eats the laces last, like spaghetti."
+		person GRIMER GRIMER_ALOLA#two @grimer-2, faces up
+			cry GRIMER_ALOLA ; "It has found an old love song on a tape. It is humming."
+		person GRIMER GRIMER_ALOLA#three @grimer-3, faces up
+			cry GRIMER_ALOLA ; "It waves the glass on to the next one. It has had enough glass."
+		person GRIMER GRIMER_ALOLA#four @grimer-4, faces up
+			cry GRIMER_ALOLA ; "It pushes a tin towards you. It is a present. The tin is open. Something was in it."
+		person GRIMER GRIMER_ALOLA#five @grimer-5, faces up
+			cry GRIMER_ALOLA ; "Whatever is left over at the end belongs to this one. It is the largest."
+		standing MELTAN @scrap-heap, from alola champion
+			"On the scrap heap sits a drop of silver with one eye, and a nut on its head. It is holding a second nut. It seems to be trying it on."
+			cry MELTAN
+			fight
+				gone: "It runs away in all directions and joins up again outside."
+				caught: "The BALL rattles a little. It has eaten the hinge."
+				ran: "It holds the nut in front of its face. Now you cannot see it."

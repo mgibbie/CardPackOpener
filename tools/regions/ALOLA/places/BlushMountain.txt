@@ -1,5 +1,54 @@
+# A red shelf where the ground breathes out. Somebody has put three towers on the breath, and now it makes light.
 place Blush Mountain   kind route, ground LAYOUT_ALOLA_BLUSH_MOUNTAIN
 	east -> Route 12, offset -22
 	door @power-station-door -> room Power Station
 
+	fly @fly-landing
+	sign @station-sign "BLUSH POWER STATION." "THE MOUNTAIN SNORES. WE MAKE TEA WITH IT. AND LIGHT."
+	use photo-spot(@photo-spot, STEAM AND THREE TOWERS.)
+	trainer SHANE office-m @20,16, faces left, sees 3
+		ELECTRIKE, ELECTABUZZ
+		meet "I am on my break! I have got exactly eleven minutes! That is enough for you!"
+		beaten "That took only four. What do I do with the other seven?"
+		talk "They live on what falls off the wires. The company calls it LOSSES. I call it lunch."
+	trainer ISHAAN psychic-m#espeon @29,11, faces left, sees 2, from masters asked
+		ESPEON (Magic Bounce; Psychic, Shadow Ball, Signal Beam, Morning Sun; holding Twisted Spoon)
+		meet "Do not say it. You come from KAGETORA. He is old, he has got rain in his shoes, and he misses us." "I knew it this morning. ESPEON's tail twitched. It twitched in the shape of a K."
+		beaten "I knew that, too. I had only hoped that I was wrong for once."
+		won: set ishaan found ; "Tell him I am already on my way. He knows it. No, HE does not. That is ME."
+		talk "I am already on my way. In my head I have been there for some time."
+	person SCIENTIST lab-m#tm @scientist, faces down
+		once: "This ground is one big magnet. My watch has stopped, my keys are on the ceiling, and nobody here can use a compass." "You get this from me, because my bag will not close any more: everything in it holds on to everything." ; give TM Embargo
+		then: "Some POKéMON are only half finished until they come here. CHARJABUG, NOSEPASS, MAGNETON. The mountain pulls the rest out of them." ; "Somebody ought to lead me round up here."
+	person worker-m#pipe @13,17, faces up
+		"The pipe is hot. The fence is hot. The bench is hot. We have got the only canteen in ALOLA that serves everything COLD."
+	person hiker#vent @26,18, faces right
+		"Every eleven minutes it blows. I hold my socks into it. There is nothing better than a warm sock from inside the earth."
+	person office-f#truck @17,16, faces left
+		"The red truck does not start. It has not started since they parked it over the vent. It is WARM, though. We hold our meetings in it."
+	person old_man_1#cairn @4,20, faces up
+		"Whoever comes up here lays a stone on the heap. I lay one down every day. At home they say I am moving the mountain. They are right."
+	item Sun Stone @4,21
+	item Timer Ball @34,17
+	hidden Zinc @24,21
+	wild grass: MUDBRAY 20, GRAVELER_ALOLA 20, ELEKID 10, TOGEDEMARU 10, TURTONATOR 10, TORKOAL 10, CHARJABUG 10, DEDENNE 10, QUETZAP 6, SLOTHOHM 6, GEODUDE_ALOLA 5, MUDSDALE 2, ELECTABUZZ 2, HAPPINY 2, VIKAVOLT 1, GRUBBIN 1, CHANSEY 1
+
 	room Power Station   ground LAYOUT_ALOLA_BLUSH_MOUNTAIN_POWER_STATION
+		person SAMSON OAK samson#station @samson-oak, faces down
+			before lure ball given: "SHOCKING! Ha! No? ...I practised that one in the lift." "In KANTO, GEODUDE lives next to a power station like this one, too, and is still only a stone. Here he has got electricity in his beard! Why? I ask him. He gives me a shock. That is an ANSWER, my dear colleague!" "This BALL is for things that one pulls out of the water. I do not go fishing. I fall in." ; set lure ball given ; give Lure Ball
+			then: "The big wheels go round because the mountain breathes. I have adjusted my breathing. Now I am dizzy."
+		person worker-m#wheel @8,10, faces up
+			before alola champion: "The three wheels are called AUNTIE, UNCLE and THE LITTLE ONE. THE LITTLE ONE squeaks."
+			then: "Last night AUNTIE turned BACKWARDS. All by herself. And the lamps got brighter, not darker. Something is sitting in there, and paying us back."
+		person lab-f#switch @18,10, faces down
+			before sophocles trial: "Everybody ran off when the switchboard hissed. I stayed. I wanted to know what it had to say."
+			then: "Two hours ago the whole of MOUNT HOKULANI went dark, and then came the biggest spark I have ever measured. I have framed the paper."
+		read @17,12 "A desk, left in a hurry. The tea is still warm. Everything here is still warm."
+		standing ZERAORA @zeraora, from alola champion
+			"In front of the middle wheel stands a big yellow cat on two legs. Lightning runs over its fists, and into the wheel. The wheel turns."
+			"It makes no current of its own, the books say. It has to collect it. It is giving it back. It looks at you, and raises its paws like a boxer."
+			cry ZERAORA
+			fight, boss
+				gone: "One flash, from the wheel to the door. Then only the wheel is left, and it is still turning."
+				caught: "All three wheels stop for one second. Then they go on. Somebody claps."
+				ran: "It has gone back to the wheel. It has a job to do."
