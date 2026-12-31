@@ -7,9 +7,10 @@
 // No browser: the whole game in node (unova_node_boot.mjs).
 //   node overworld/tests/galar_legends_test.mjs        (OWDATA_OVER=<folder>: files there are used before overworld/data's)
 import fs from 'fs';
-import { A, Badges, Dex, J, S, Postgame, Story, anew, battle, count, dataFile, enter, fights, flag, fromRing, go, next, odd, person, said, story, talk } from './unova_node_boot.mjs';
+import { A, Badges, Dex, J, S, LEGENDARY_ENCOUNTERS, POSTGAME_LEGENDS, Postgame, Story, anew, battle, count, dataFile, enter, fights, flag, fromRing, go, next, odd, person, said, story, talk } from './unova_node_boot.mjs';
 
 const Home = await import('../ow_galar_legends.js');
+const { legendsCaught } = await import('../legendaries_postgame.js');
 const { hud } = await import('../ow_core.js'), { getBox } = await import('../ow_menukeys.js');
 const ALL = Home.GALAR_HOME.map(e => e.species), EV = f => 'FLAG_GALAR_EV_' + f, CAUGHT = s => 'legend_caught_' + s;
 const heard = part => said.some(s => String(s).replace(/\s+/g, ' ').includes(part));
@@ -64,6 +65,9 @@ const meet = async (at, result) => { next.result = result; if (see(at)) { await 
 	const bad = Home.GALAR_HOME.flatMap(e => [...e.maps.filter(m => !maps.has(m)), ...(e.species !== 'zarude' && !given.has(e.gift) ? [e.gift] : []), ...(e.gone && !SET.has(EV(e.gone)) ? [e.gone] : []), ...(battle.data.species[e.species]?.num === e.dex ? [] : [e.species])]);
 	A(ALL.length === 7 && !bad.length, 'every map, gift and event in the table is one that the scripts know', bad);
 	A(!ALL.includes('zamazenta') && !/"species":\s*"SPECIES_ZAMAZENTA"/.test(text), 'ZAMAZENTA is not given in GALAR, and not in the table: its ring keeps it');
+	const rings = Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), rows = Object.values(POSTGAME_LEGENDS).flat();
+	A(!rings.some(r => ALL.includes(r)) && rows.length === 32 && rings.filter(r => r === 'zamazenta').length === 1, 'none of the seven stands in a ring any more; the other 32 rings stay, ZAMAZENTA\'s too', [rows.length, rings.filter(r => ALL.includes(r))]);
+	galar(); const n = legendsCaught(); Story.setFlag(CAUGHT('eternatus')); A(legendsCaught() === n + 1, 'one caught in a ring before still counts');
 	const roster = Postgame.legendRoster(); A(ALL.every(s => roster.filter(r => r === s).length === 1), 'the roster has each of them once');
 	A(AT && Object.values(AT).every(at => !at || idOf(at)), 'everybody this test talks to is on the maps', Object.values(AT).filter(at => at && !idOf(at)));
 }
