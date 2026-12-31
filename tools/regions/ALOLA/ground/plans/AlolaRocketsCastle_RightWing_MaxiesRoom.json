@@ -1,6 +1,6 @@
 {
  "name": "AlolaRocketsCastle_RightWing_MaxiesRoom",
- "about": "MAXIE's room: a red edge almost from wall to wall, a flame in the floor, lamps of red wax and a painting of a volcano with a switch behind it",
+ "about": "MAXIE's room: a red edge almost from wall to wall, a flame in the floor between two pillars of white light, lamps of red wax and a painting of a volcano with a switch behind it",
  "kind": "gym",
  "sheet": [
   "hoenn",
@@ -36,8 +36,10 @@
   {"what": "mat", "x": 6, "y": 12, "name": "mat"},
   {"what": "painting of a volcano", "x": 3, "y": 1},
   {"what": "mark in the floor, flame", "x": 5, "y": 6},
-  {"what": "lamp of red wax", "x": 3, "y": 7},
-  {"what": "lamp of red wax", "x": 11, "y": 7},
+  {"what": "pillar of white light", "x": 3, "y": 4},
+  {"what": "pillar of white light", "x": 10, "y": 4},
+  {"what": "lamp of red wax", "x": 1, "y": 7},
+  {"what": "lamp of red wax", "x": 13, "y": 7},
   {"what": "red curtain", "x": 10, "y": 1}
  ]
 }

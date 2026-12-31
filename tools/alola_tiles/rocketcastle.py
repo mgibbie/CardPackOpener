@@ -1,4 +1,4 @@
-"""AlolaRocketcastle: the halls and wings of TEAM ROCKET'S CASTLE. Black floors with thin green lines, a red R as high as the wall,
+"""AlolaRocketcastle: the wings of TEAM ROCKET'S CASTLE and the hall behind its mirror; AlolaRockethalls (rockethalls.py) are its two halls. Black floors with thin green lines, a red R as high as the wall,
 walls that are only light, flowers in the floor that light up, red cats with eyes, arrows that carry one off, panels of light to jump by.
 """
 import math
@@ -186,12 +186,20 @@ def pads_and_posts(s):
     c = l.canvas
     g.oval(c, 7.5, 10, 7, 4.8, 'K'), g.oval(c, 7.5, 10, 6, 3.8, 's'), g.oval(c, 7.5, 10, 4.6, 2.7, 'K'), g.oval(c, 7.5, 9.6, 3.6, 1.9, 'd')
     s.thing_on('post, sunk', l, ['floor'], [''], solid=[[0]], note='1 x 1, walked on: where a post stands when the way is shut')
-    l = s.layer(4, 3, 'dark')                                                  # two tiles of way between two pillars, a beam over them
-    c = l.canvas
-    for x in (1, 49):
-        g.box(c, x, 8, x + 13, 46, 'bcd'), c.rect(x + 5, 16, x + 8, 40, 'K').rect(x + 6, 17, x + 7, 39, 'r')
-    g.box(c, 0, 1, 63, 13, 'bcd'), c.rect(3, 9, 60, 10, 's').box(28, 3, 35, 11, 'K', 'g'), c.box(51, 25, 60, 33, 'K', 'e').h_line(53, 58, 28, 'y').h_line(53, 58, 30, 'c')
-    s.thing_on('card gate', l, ['floor'] * 3, [''], solid=[[0] * 4, [0] * 4, [1, 0, 0, 1]], over=2)
+    for name, shut in (('card gate', False), ('card gate, shut', True)):       # two tiles of way between two pillars, a beam over them
+        l = s.layer(4, 3, 'dark')
+        c = l.canvas
+        if shut:                                                               # a grille comes down out of the beam, its lamp turns red
+            for x in range(16, 48, 5):
+                c.rect(x, 13, x + 2, 45, 'K').v_line(x + 1, 13, 44, 'b' if x < 32 else 'c')
+            for y in (19, 33):
+                c.rect(15, y, 48, y + 3, 'K').h_line(15, 48, y + 1, 'b').h_line(15, 48, y + 2, 'd')
+            g.box(c, 27, 21, 36, 32, 'yYG'), c.rect(31, 25, 32, 29, 'K')
+            c.rect(15, 44, 48, 46, 'K').h_line(15, 48, 45, 'd')
+        for x in (1, 49):
+            g.box(c, x, 8, x + 13, 46, 'bcd'), c.rect(x + 5, 16, x + 8, 40, 'K').rect(x + 6, 17, x + 7, 39, 'r')
+        g.box(c, 0, 1, 63, 13, 'bcd'), c.rect(3, 9, 60, 10, 's').box(28, 3, 35, 11, 'K', 'r' if shut else 'g'), c.box(51, 25, 60, 33, 'K', 'e').h_line(53, 58, 28, 'y').h_line(53, 58, 30, 'c')
+        s.thing_on(name, l, ['floor'] * 3, [''], solid=[[0] * 4, [0] * 4, [1] * 4 if shut else [1, 0, 0, 1]], over=2)
     l = s.layer(1, 1, 'light')
     c = l.canvas
     for r, ink in ((7.9, 'K'), (7, 'n'), (5.6, 'K'), (4.8, 'r'), (2, 'o')):
@@ -243,16 +251,40 @@ def furniture(s):
     s.thing_on('empty cage', l, ['floor'] * 3, [''], solid=[[0] * 3, [1] * 3, [1] * 3], over=1)
 
 
-def make(general):
-    s = g.Great('Rocketcastle', COLOURS)
+def black_door(s, name='black door', frame='bcd', leaf='def', far='Kfed'):
+    """a tall door of two leaves with a letter over both, open and shut"""
+    for shut in (False, True):
+        l = s.layer(3, 3, 'dark')
+        c = l.canvas
+        g.door(c, frame, leaf, open_=None if shut else far)
+        if shut:
+            gold = frame[0] == 'y'
+            big_r(c, 16, 18, 16, 19, *('KKK' if gold else 'rrs'), ink='y' if gold else 'K')
+            for x in (20, 26):
+                c.box(x, 39, x + 2, 43, 'K', 'K' if gold else 'Y')
+        s.thing_on(name + ', shut' * shut, l, ['top', 'mid', 'low'], [''], solid=[[1] * 3] * 3 if shut else [[1] * 3] * 2 + [[1, 0, 1]], **({} if shut else {'door': (1, 2), 'behaviour': {(1, 2): g.UP}}))
+
+
+HALLS = ('card gate', 'card gate, shut', 'gold door', 'gold door, shut', 'stairs up', 'stairs down', 'post out of the floor')
+SHARED = ('black door', 'black door, shut', 'great red R', 'banner with an R', 'window of a red night', 'column with red bands', 'crate with an R', 'desk of switches', 'empty cage',
+          'post, sunk', 'red cat that sees', 'red cat, asleep', 'red sofa', 'torch')
+
+
+def make(general, name='Rocketcastle', halls=False):
+    s = g.Great(name, COLOURS)
+    if halls:
+        s.only = HALLS + SHARED
+    else:
+        s.without = HALLS
     s.mass('dark', 'KsrdceefK')
     s.wall('dark', castle_wall(), name='dark blocks with a red line, 3 rows')
-    s.floor('dark', black_floor, {'f': 'K', 'e': 'f', 'd': 'e', 'h': 'h', 'g': 'h'}, name='black plates with thin green lines', joins='r=12345')
+    s.floor('dark', black_floor, {'f': 'K', 'e': 'f', 'd': 'e', 'h': 'h', 'g': 'h'}, name='black plates with thin green lines', joins='r=' if halls else 'r=12345')
     s.look('')
     s.area('r', 'red carpet, 2 wide or more', 'dark', g.carpet('K', 'Y', 't', 's', 't'), key='carpet')
-    for c, way in (('1', 'right'), ('2', 'left'), ('3', 'up'), ('4', 'down')):
+    for c, way in () if halls else (('1', 'right'), ('2', 'left'), ('3', 'up'), ('4', 'down')):
         s.fill(c, 'arrow that carries you ' + way, 'dark', arrow(way), behaviour=g.CARRY[way])
-    s.fill('5', 'tile where the arrows end', 'dark', lambda x, y: 'K' if x in (0, 15) or y in (0, 15) else 'r' if 4 <= x <= 11 and 4 <= y <= 11 and (x in (4, 11) or y in (4, 11)) else 's' if 6 <= x <= 9 and 6 <= y <= 9 else 'f')
+    if not halls:
+        s.fill('5', 'tile where the arrows end', 'dark', lambda x, y: 'K' if x in (0, 15) or y in (0, 15) else 'r' if 4 <= x <= 11 and 4 <= y <= 11 and (x in (4, 11) or y in (4, 11)) else 's' if 6 <= x <= 9 and 6 <= y <= 9 else 'f')
 
     def panel(near):
         c = s.layer(1, 1, 'light').canvas
@@ -279,10 +311,7 @@ def make(general):
             s.thing_on('%s flower%s' % (n, ', lit' if lit else ''), l, ['floor'] * 3, [''], solid=[[0] * 3] * 3, note='3 x 3, walked on')
     cat(s, 'red cat that sees', True), cat(s, 'red cat, asleep', False), cat_behind(s)
 
-    for name, frame, leaf, far in (('black door', 'bcd', 'def', 'Kfed'), ('gold door', 'yYG', 'yYG', 'KGYy')):      # no room for shut ones, and no way needs them
-        l = s.layer(3, 3, 'dark')
-        g.door(l.canvas, frame, leaf, open_=far)
-        s.thing_on(name, l, ['top', 'mid', 'low'], [''], solid=[[1] * 3] * 2 + [[1, 0, 1]], door=(1, 2), behaviour={(1, 2): g.UP})
+    black_door(s), black_door(s, 'gold door', 'yYG', 'yYG', 'KGYy')
     g.fittings(s, 'dark', 'bcd', 'def', 'abcdK', 'f', looks=[''], which=('stairs up', 'stairs down'))
     l = s.layer(2, 4, 'dark')                                                  # a column with a red band
     c = l.canvas
@@ -298,5 +327,8 @@ def make(general):
     s.thing_on('torch', l, ['floor'] * 3, [''], solid=[[0], [0], [1]], over=2)
     behind_the_mirror(s)
     pads_and_posts(s), furniture(s)
-    return s, ('TEAM ROCKET\'S CASTLE, halls and wings. M the wall from above, W its face (3 rows), . black plates with green lines, r red carpet, = a wall of blue light (one tile, solid, bends by itself; '
+    if halls:
+        return s, ('TEAM ROCKET\'S CASTLE, its two halls: what the wings (AlolaRocketcastle) have, less their flowers, arrows and panels, and the ways that are shut at first: a card gate, a door of gold, black doors. '
+                   'M the wall from above, W its face (3 rows), . black plates with green lines, r red carpet, = a wall of blue light. The way out is `mat`.')
+    return s, ('TEAM ROCKET\'S CASTLE, its wings and the hall behind the mirror. M the wall from above, W its face (3 rows), . black plates with green lines, r red carpet, = a wall of blue light (one tile, solid, bends by itself; '
                'its lamps come at ends and corners), 1 2 3 4 red arrows right left up down, 5 where they end. The way out is `mat`.')

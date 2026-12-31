@@ -7,7 +7,7 @@ MATS = {                                                       # rim, field, str
     'Aether': ('2c5c9c', 'f0f8fc', '58a8e8'), 'AetherHome': ('2c5c9c', 'f0f8fc', '58a8e8'), 'AetherLab': ('244468', 'e4ecf0', '48a0d8'),
     'Battletree': ('2c4c2c', '6c9c50', 'd8e0a0'), 'Deadmart': ('282830', '605c68', '888490', 'torn'), 'Fourhalls': ('303048', '6870a0', 'd8d8e8'),
     'GlassPark': ('285048', '58a088', 'd8f0d8'), 'Mansion': ('481c28', 'a83040', 'e8c068'), 'MegaloHall': ('3c68c8', 'ffffff', 'a8d8ff', 'bright'),
-    'Megamart': ('204060', '3880b8', 'f0f0f0'), 'Recycling': ('2c3438', '586870', 'e0c040'), 'Rocketcastle': ('281828', '782838', 'c8c0c8'),
+    'Megamart': ('204060', '3880b8', 'f0f0f0'), 'Recycling': ('2c3438', '586870', 'e0c040'), 'Rocketcastle': ('281828', '782838', 'c8c0c8'), 'Rockethalls': ('281828', '782838', 'c8c0c8'),
     'Rocketrooms': ('281828', '782838', 'c8c0c8'), 'Royaldome': ('40204c', '9040a0', 'f0d070'), 'Ruin': ('403c40', 'a49478', 'd8c8a0'),
     'Shadycenter': ('201c30', '504468', '8878a0', 'torn'), 'Shadyhouse': ('201c30', '584060', '907898', 'torn'), 'Shadyrooms': ('201c30', '584060', '907898', 'torn'),
     'Skythrone': ('384878', '6888c8', 'f0e0a0'), 'Stardome': ('181c44', '38489c', 'f0d878'), 'Stargaze': ('181c44', '38489c', 'f0d878'),

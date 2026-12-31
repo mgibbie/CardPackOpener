@@ -1,6 +1,6 @@
 {
  "name": "AlolaRocketsCastle_LeftWing_ArchiesRoom",
- "about": "ARCHIE's room, cut like the bow of a ship: a blue edge, a drop of water in the floor, a chair on either hand of it, and a painting of a storm with a switch behind it",
+ "about": "ARCHIE's room, cut like the bow of a ship: a blue edge, a drop of water in the floor between two pillars of white light, a chair on either hand of it, and a painting of a storm with a switch behind it",
  "kind": "gym",
  "sheet": [
   "hoenn",
@@ -36,6 +36,8 @@
   {"what": "mat", "x": 6, "y": 12, "name": "mat"},
   {"what": "painting of a storm", "x": 5, "y": 1},
   {"what": "mark in the floor, drop", "x": 5, "y": 6},
+  {"what": "pillar of white light", "x": 3, "y": 4},
+  {"what": "pillar of white light", "x": 10, "y": 4},
   {"what": "black chair", "x": 1, "y": 6},
   {"what": "black chair", "x": 12, "y": 6}
  ]

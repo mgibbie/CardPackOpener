@@ -1,7 +1,8 @@
 """AlolaHauoli: the streets of Hau'oli and of Heahea: asphalt with kerbs, white pavements, shops under blinds, mall, city hall, police."""
-from alola import coast, doors, SAND, SEA
+from alola import coast, doors, FOAM, SAND, SEA
 from beach import drifts
 from build import Layer, Set
+from canvas import Canvas
 from coast import flat_slabs, FLOOR, paint
 from grounds import fence, letter, paved
 from marina import QUAY
@@ -31,6 +32,28 @@ def streets(s):
     a['h'] = fence(s, 'g2', hedge, 'clipped hedge')
     for name, picture in (('road dash across', paint(True)), ('road dash along', paint(False)), ('crossing north to south', zebra(False)), ('crossing east to west', zebra(True))):
         s.thing(name, [Layer(picture, 'floor')], 0, open_=((0, 0),), grounds=('asphalt',))
+
+
+GLINTS = {(3, 5), (4, 4), (5, 4), (6, 5), (7, 6), (8, 6), (9, 5), (11, 12), (12, 11), (13, 11), (14, 12), (0, 13), (1, 13), (2, 12)}
+
+
+def swimming_pool(w=48, h=48):
+    """a pool behind a villa: a white rim, the tiles of the far wall seen through the water, a ladder in its corner (FOAM letters)"""
+    def look(x, y):
+        d = min(x, y, w - 1 - x, h - 1 - y)
+        if min(x, w - 1 - x) + min(y, h - 1 - y) < 3:
+            return ' '
+        if d < 5:
+            return 'pl**s'[d] if y < h - 5 else 'psl**'[d]
+        if y < 12:
+            return 'c' if y == 5 else 'K' if y < 11 and x % 4 else 'T'
+        return 'S' if d == 5 else 'l' if (x % 16, y % 16) in GLINTS else 'd'
+    c = Canvas(w, h, FOAM).fill(lambda x, y: look(x, y) != ' ', look)
+    for x in (w - 15, w - 10):
+        c.v_line(x, 1, 13, 'p').v_line(x + 1, 1, 13, '*')
+    for y in (6, 10):
+        c.h_line(w - 13, w - 11, y, '*')
+    return c
 
 
 def back_row(s):
@@ -75,9 +98,16 @@ def make(general, name='gTileset_AlolaHauoli', left_out=()):
     s.thing('street lamp', [Layer(lamp(), 'g5')], 1, grounds=front, on=True)
     s.thing('palm', [Layer(palm(), 'g2')], 2, grounds=('lawn', 'paving'), on=True)
     s.thing('hibiscus', [Layer(hibiscus(), 'g2')], 0, on=True)
+    if 'swimming pool' not in left_out:
+        s.thing('swimming pool', [Layer(swimming_pool(), 'sea')], 0, grounds=('paving',), note='solid; it stands on the pavement behind a villa')
     s.thing('villa', [Layer(shop('', 'e*', 4, 32, ''), 'sunny')], 1, door=(2, 4), grounds=('lawn',))
     drifts(s, ('asphalt', 'paving'))
     back_row(s)
+    if name == 'gTileset_AlolaHauoli':                              # the set is full: what its own map has goes before what only others have
+        s.skip = ('shallows', 'woods', 'lip')
+        for one in ('villa', 'striped house, shut behind', 'blue flats, shut behind', 'tall blue flats, shut behind', 'patrol car on paving',
+                    'sand drift', 'sand drift on asphalt', 'sand drift on paving'):
+            del s.things[one]
     return s, NOTE
 
 

@@ -259,7 +259,8 @@ borders between two towns. What a border is made of stands at each join, and bot
 - **AlolaRanch**: PaniolaRanch, PaniolaTown, PaniolaTown_EastYard, Route6
 - **AlolaRecycling**: OuterCape_RecyclingPlant
 - **AlolaResort**: HanoGrandResort
-- **AlolaRocketcastle**: RocketsCastle_LeftWing, RocketsCastle_MainHall, RocketsCastle_PreservationRoom, RocketsCastle_RightWing, RocketsCastle_UpperHall, RocketsCastle_UpperLeftWing, RocketsCastle_UpperRightWing
+- **AlolaRocketcastle**: RocketsCastle_LeftWing, RocketsCastle_PreservationRoom, RocketsCastle_RightWing, RocketsCastle_UpperLeftWing, RocketsCastle_UpperRightWing
+- **AlolaRockethalls**: RocketsCastle_MainHall, RocketsCastle_UpperHall
 - **AlolaRocketrooms**: RocketsCastle_LeftWing_ArchiesRoom, RocketsCastle_LusaminesRoom_MirrorRoom, RocketsCastle_RightWing_MaxiesRoom, RocketsCastle_UpperLeftWing_CyrussRoom, RocketsCastle_UpperRightWing_LysandresRoom
 - **AlolaRooms**: BerryFields_Farmhouse, HauoliOutskirts_Lodgings, HauoliOutskirts_Lodgings_Bedroom, IkiTown_EastHouse, IkiTown_HalasHouse, IkiTown_LetterHouse, IkiTown_NorthHouse, PaniolaTown_KiawesFarmhouse, PaniolaTown_KiawesFarmhouse_2F, PikachuValley_Camper, RoyalAvenue_FanClub
 - **AlolaRoomsSea**: AncientPoniPath_HapusHouse, HauoliOutskirts_Lodgings_Garage, KonikoniCity_LanasHouse, KonikoniCity_LighthousePoint_Lighthouse, KonikoniCity_Restaurant_2F, TapuVillage_EastHouse, TapuVillage_WestHouse
@@ -1446,7 +1447,7 @@ The notes count: 28 items, 3 trainers.
 - **AlolaAncientPoniPath** wild place 62x44, AlolaCanyonPoni: broken pillars on both sides, a farm with MUDSDALE among them
   - holds: HAPU's farm with yard, well and paddock; a ledge with a disc that only the Breaker Coast's ramp reaches; a find by the NE pillar; grass S; a find over the water (L); the old gate N; HAPU's fence NE
   - left: AlolaPoniWilds, 22-25 on sand path, offset -2
-  - right: AlolaPoniBreakerCoast, 32-35 on sand path, offset 16
+  - right: AlolaPoniBreakerCoast, 33-35 on sand path, offset 16
   - up: AlolaVastPoniCanyon, 24-26 on old paving of great flat stones, offset 8
   - up: AlolaPoniGrove, 54-56 on sand path, offset 44
   - doors: `hapus-house-door` to AlolaAncientPoniPath_HapusHouse `mat`
@@ -1459,7 +1460,7 @@ The notes count: 28 items, 3 trainers.
 The notes count: 4 items, 4 trainers.
 - **AlolaPoniBreakerCoast** coast 50x32, AlolaBreaker: white water on violet rocks, two statues looking at each other
   - holds: the ramp to the Ancient Path's ledge; a rock that spouts; two statues that look at each other, a find between them; a pair of trainers side by side; the door of the ruins
-  - left: AlolaAncientPoniPath, 16-19 on sand path, offset -16
+  - left: AlolaAncientPoniPath, 17-19 on sand path, offset -16
   - doors: `ruins-door` to AlolaRuinsOfHope `mat`
 
 ### Ruins of Hope
@@ -1752,7 +1753,7 @@ The notes count: 0 items, 1 trainers.
   - doors: `castle-door` to AlolaRocketsCastle_MainHall `mat`
   - choke rrgate: `choke-rrgate`, 1 wide, at the door castle-door
   - spots: `south-gate`
-- **AlolaRocketsCastle_MainHall** hall 26x18, AlolaRocketcastle: black floor, thin green lines, a red R as high as the wall
+- **AlolaRocketsCastle_MainHall** hall 26x18, AlolaRockethalls: black floor, thin green lines, a red R as high as the wall
   - doors: `mat` to AlolaRocketsCastle_Court `castle-door`; `left-wing-door` to AlolaRocketsCastle_LeftWing `way-in`; `right-wing-door` to AlolaRocketsCastle_RightWing `way-in`; `stairs` to AlolaRocketsCastle_UpperHall `stairs`
   - choke archie: `choke-archie`, 2 wide, at the door right-wing-door
   - choke maxie: `choke-maxie`, 2 wide, at the door stairs
@@ -1764,7 +1765,7 @@ The notes count: 0 items, 1 trainers.
   - doors: `way-in` to AlolaRocketsCastle_MainHall `right-wing-door`; `pad-1-out` to AlolaRocketsCastle_RightWing `pad-2-in`; `pad-2-in` to AlolaRocketsCastle_RightWing `pad-1-out`; `pad-2-out` to AlolaRocketsCastle_RightWing `pad-3-in`; `pad-3-in` to AlolaRocketsCastle_RightWing `pad-2-out`; `pad-3-out` to AlolaRocketsCastle_RightWing `pad-4-in`; `pad-4-in` to AlolaRocketsCastle_RightWing `pad-3-out`; `pad-4-out` to AlolaRocketsCastle_RightWing `pad-5-in`; `pad-5-in` to AlolaRocketsCastle_RightWing `pad-4-out`; `pad-5-out` to AlolaRocketsCastle_RightWing `pad-6-in`; `pad-6-in` to AlolaRocketsCastle_RightWing `pad-5-out`; `maxies-room-door` to AlolaRocketsCastle_RightWing_MaxiesRoom `mat`
 - **AlolaRocketsCastle_RightWing_MaxiesRoom** gym 15x13, AlolaRocketrooms: a red edge, a painting of a volcano, a switch behind it
   - doors: `mat` to AlolaRocketsCastle_RightWing `maxies-room-door`
-- **AlolaRocketsCastle_UpperHall** hall 26x16, AlolaRocketcastle: two black doors left and right, one of gold between
+- **AlolaRocketsCastle_UpperHall** hall 26x16, AlolaRockethalls: two black doors left and right, one of gold between
   - doors: `stairs` to AlolaRocketsCastle_MainHall `stairs`; `right-wing-door` to AlolaRocketsCastle_UpperRightWing `way-in`; `left-wing-door` to AlolaRocketsCastle_UpperLeftWing `way-in`; `lusamines-room-door` to AlolaRocketsCastle_LusaminesRoom `mat`
   - choke lysandre: `choke-lysandre`, 2 wide, at the door left-wing-door
 - **AlolaRocketsCastle_UpperRightWing** hall 47x26, AlolaRocketcastle: red statues of PERSIAN whose eyes throw you out

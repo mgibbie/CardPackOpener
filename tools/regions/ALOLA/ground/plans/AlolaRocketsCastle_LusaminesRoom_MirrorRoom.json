@@ -1,6 +1,6 @@
 {
  "name": "AlolaRocketsCastle_LusaminesRoom_MirrorRoom",
- "about": "the other side of the mirror: a dark room of red curtains, two black chairs on either hand of the one who bars the way between the curtains, two more down the wall, and the back of the great mirror over against them",
+ "about": "the other side of the mirror: a dark room of red curtains, a floor edged in red from the door between them to the way out with a lamp of red wax on either hand, four black chairs of a council, and the back of the great mirror over against them",
  "kind": "gym",
  "sheet": [
   "hoenn",
@@ -10,7 +10,7 @@
  "reasons": [
   {
    "what": "the same thing more than three times",
-   "why": "curtains hang from wall to wall and join; the chairs are a council, two and two"
+   "why": "curtains hang from wall to wall and join; the chairs are a council of four, two and two"
   }
  ],
  "marks": {
@@ -41,14 +41,14 @@
   "MWWWWWWWWWWWWWWWM",
   "MWWWWWWWWWWWWWWWM",
   "MWWWWWWWWWWWWWWWM",
-  "M...............M",
-  "M...............M",
-  "M...............M",
-  "M...............M",
-  "M...............M",
-  "M...............M",
-  "M...............M",
-  "MMMMMMMMMMMMMMMMM"
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "M....rrrrrrr....M",
+  "MM...rrrrrrr...MM",
+  "XMMMMMMMMMMMMMMMX"
  ],
  "stamps": [
   {"what": "mat", "x": 7, "y": 12, "name": "mat"},
@@ -58,9 +58,11 @@
   {"what": "red curtain", "x": 10, "y": 2},
   {"what": "red curtain", "x": 13, "y": 2},
   {"what": "back of a mirror", "x": 12, "y": 6},
-  {"what": "black chair", "x": 5, "y": 5},
-  {"what": "black chair", "x": 10, "y": 5},
-  {"what": "black chair", "x": 2, "y": 6},
-  {"what": "black chair", "x": 2, "y": 9}
+  {"what": "black chair", "x": 1, "y": 5},
+  {"what": "black chair", "x": 3, "y": 5},
+  {"what": "black chair", "x": 1, "y": 8},
+  {"what": "black chair", "x": 3, "y": 8},
+  {"what": "lamp of red wax", "x": 5, "y": 5},
+  {"what": "lamp of red wax", "x": 11, "y": 5}
  ]
 }

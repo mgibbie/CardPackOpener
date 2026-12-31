@@ -4,7 +4,7 @@ from beach import lounger, parasol, TOYS
 from build import Layer
 from canvas import Canvas
 
-LEFT_OUT = ('salon', 'photo club', 'police station', 'patrol car')
+LEFT_OUT = ('salon', 'photo club', 'police station', 'patrol car', 'swimming pool')
 PAIRS = {'red': ('e', 'blue'), 'teal': ('e', 'coral'), 'yellow': ('R', 'sunny')}       # the letter of the stripes, and the look that says its colour
 
 

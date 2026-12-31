@@ -6,7 +6,7 @@
  "moves": ["surf"],
  "marks": {"blow-hole": [26, 16], "wimpod": [8, 25]},
  "exits": [
-  {"side": "left", "from": 16, "to": 19}
+  {"side": "left", "from": 17, "to": 19}
  ],
  "plan": [
   "...........bb~~~~wowwwwwwwwwwwwwwwwwww.CCCCCCCCCCC",
@@ -24,8 +24,8 @@
   "...............kkkkkk..kkkkkkkk.........CCCCCCCCCC",
   "...............kkkkkk..kkkkkkkkkkkkk....CCCCCCCCCC",
   ".............kkkkkkkk..kkkwwkkkkkkkkkkk.CCCCCCCCCC",
-  "vvvvvvvvvsssskkkkkkkkkkkkkwwkkkkkkkkkkk........CCC",
-  "sssssssssssssss.kkuukkkkkkkkkkk..kkkkkkkkkkkk..CCC",
+  "....vvvvvsssskkkkkkkkkkkkkwwkkkkkkkkkkk........CCC",
+  "vvv.sssssssssss.kkuukkkkkkkkkkk..kkkkkkkkkkkk..CCC",
   "sssssssssssssss.kkuukkk..........kkkkkkkkkkkk..CCC",
   "sssssssssssssss.kkkkkkk.....mmmm.kkkk..kkkkkk..CCC",
   "ssssssss,,,,,.....kkkkk.....mmmm.kkkk.zzzzzzz.....",
@@ -69,6 +69,7 @@
   [[27, 17], [27, 20], [32, 20], [32, 17]]
  ],
  "stamps": [
+  {"what": "small rock", "x": 3, "y": 16},
   {"what": "stone guardian", "x": 40, "y": 16},
   {"what": "stone guardian", "x": 43, "y": 16},
   {"what": "hall in the rock", "x": 40, "y": 12, "name": "ruins-door"},

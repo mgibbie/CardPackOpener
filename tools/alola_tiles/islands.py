@@ -32,12 +32,15 @@ VIOLET = {'Poni': ['AlolaMeadow', 'AlolaJungle']}
 ROSY = {'Melemele': ['AlolaMeadow']}
 #        and grey on Ula'ula, where its meadow lies between Routes 16 and 17
 GREYED = {'Ulaula': ['AlolaMeadow']}
+#        the jungle of Poni stands wall to wall with the woods of the Plains and the Ancient Path: General's own leaves there, and the blue sea
+OPEN = {'Poni': ['AlolaJungle']}
 SETS = {
     'AlolaIsle': 'Melemele', 'AlolaHomes': 'Melemele', 'AlolaHauoli': 'Melemele', 'AlolaBeachfront': 'Melemele', 'AlolaYard': 'Melemele', 'AlolaMemorial': 'Melemele Akala',
     'AlolaMarina': 'Melemele Akala Ulaula', 'AlolaShore': 'Melemele Akala', 'AlolaStrand': 'Ulaula Poni Melemele', 'AlolaMeadow': 'Melemele Akala Ulaula Poni', 'AlolaRanch': 'Akala',
     'AlolaHeahea': 'Akala', 'AlolaHeaheaEast': 'Akala', 'AlolaCoastRoad': 'Akala', 'AlolaRoyal': 'Akala', 'AlolaResort': 'Akala', 'AlolaKonikoni': 'Akala', 'AlolaJungle': 'Akala Poni', 'AlolaFalls': 'Akala',
     'AlolaLava': 'Akala AkalaAsh', 'AlolaRust': 'Ulaula', 'AlolaMalie': 'Ulaula', 'AlolaGarden': 'Ulaula', 'AlolaDesert': 'Ulaula', 'AlolaWaste': 'Ulaula',
-    'AlolaPo': 'UlaulaRain', 'AlolaRain': 'UlaulaRain', 'AlolaCape': 'Ulaula', 'AlolaHeadland': 'Ulaula', 'AlolaOuterCape': 'Ulaula', 'AlolaPeak': 'Ulaula', 'AlolaSlope': 'Ulaula',
+    # the wall of Po Town parts its wet green from the olive of the island; Route 17 lies outside it
+    'AlolaPo': 'UlaulaRain', 'AlolaRain': 'Ulaula', 'AlolaCape': 'Ulaula', 'AlolaHeadland': 'Ulaula', 'AlolaOuterCape': 'Ulaula', 'AlolaPeak': 'Ulaula', 'AlolaSlope': 'Ulaula',
     'AlolaCrag': 'Ulaula Melemele', 'AlolaPoni': 'Poni', 'AlolaBreaker': 'Poni', 'AlolaCanyon': 'PoniDry Poni', 'AlolaSeafolk': 'Poni', 'AlolaAltar': 'Poni', 'AlolaShrine': 'Akala',
 }
 
@@ -90,12 +93,16 @@ def worn(s, land):
     s.colours = {b: [swap.get(c, c) for c in p] for b, p in s.colours.items()}
     if any(s.name.startswith('gTileset_' + n) for n in VIOLET.get(land, ())):
         from land import PURPLE
-        s.colours['rock'] = list(PURPLE)
+        s.colours['rock'] = [swap.get(c, c) for c in PURPLE]
     if any(s.name.startswith('gTileset_' + n) for n in ROSY.get(land, ())):
         from land import rock
-        s.colours['rock'] = rock(' '.join(ROCK))
+        s.colours['rock'] = [swap.get(c, c) for c in rock(' '.join(ROCK))]
     if any(s.name.startswith('gTileset_' + n) for n in GREYED.get(land, ())):
         from land import GREY
-        s.colours['rock'] = list(GREY)
+        s.colours['rock'] = [swap.get(c, c) for c in GREY]
+    if any(s.name.startswith('gTileset_' + n) for n in OPEN.get(land, ())):
+        from alola import SEA
+        s.colours['shade'] = [swap.get(c.lstrip('#'), c.lstrip('#')) for c in s.general[2]][-15:]
+        s.colours['sea'] = [swap.get(c, c) for c in SEA]
     s.general = general_in(land, s.general)
     return was

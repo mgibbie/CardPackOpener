@@ -1,6 +1,6 @@
 {
  "name": "AlolaRocketsCastle_UpperLeftWing_CyrussRoom",
- "about": "CYRUS' room, bare: a grey edge, a ring in the floor, his yellow G on the wall and a cold panel on either hand of it, one of them lit, which holds a key",
+ "about": "CYRUS' room, bare: a grey edge, a ring in the floor between two pillars of white light, his yellow G on the wall and a cold panel on either hand of it, one of them lit, which holds a key",
  "kind": "gym",
  "sheet": [
   "hoenn",
@@ -37,6 +37,8 @@
   {"what": "panel in the wall", "x": 2, "y": 1},
   {"what": "yellow G", "x": 5, "y": 1},
   {"what": "panel in the wall, lit", "x": 10, "y": 1},
-  {"what": "mark in the floor, ring", "x": 5, "y": 6}
+  {"what": "mark in the floor, ring", "x": 5, "y": 6},
+  {"what": "pillar of white light", "x": 3, "y": 4},
+  {"what": "pillar of white light", "x": 10, "y": 4}
  ]
 }

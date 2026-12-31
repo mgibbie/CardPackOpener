@@ -872,7 +872,7 @@ own(BT + '_Hall', P, 'Deck', 'gym', 17, 13, inside('Battletree'), 'a floor among
 grid(SV, 'up', PW, 26, 4)
 grid(PW, 'left', PN, 74, 5)
 grid(PW, 'right', AP, 80, 4)
-grid(AP, 'right', 'AlolaPoniBreakerCoast', 90, 4)
+grid(AP, 'right', 'AlolaPoniBreakerCoast', 91, 3)
 grid(AP, 'up', VP, 112, 3, STONE)
 grid(AP, 'up', PG, 142, 3)
 grid(PG, 'up', PP, 156, 3)
@@ -930,7 +930,7 @@ P = 'TEAM ROCKET\'S CASTLE'
 CA = 'AlolaRocketsCastle'
 out(CA + '_Court', P, 'town', 60, 44, drawn('CastleCourt'), 'red light on white paving, a brick castle where the mansion stood')
 MH = CA + '_MainHall'
-out(MH, P, 'hall', 26, 18, inside('Rocketcastle'), 'black floor, thin green lines, a red R as high as the wall')
+out(MH, P, 'hall', 26, 18, inside('Rockethalls'), 'black floor, thin green lines, a red R as high as the wall')
 door(CA + '_Court', 'castle-door', MH)
 LW, RW, UH = CA + '_LeftWing', CA + '_RightWing', CA + '_UpperHall'
 out(LW, P, 'hall', 47, 37, inside('Rocketcastle'), 'ten rooms and not one door between them, only panels of blue light')
@@ -946,7 +946,7 @@ door(MH, 'right-wing-door', RW, 'way-in')
 for k in range(1, 6):
     door(RW, 'pad-%d-out' % k, RW, 'pad-%d-in' % (k + 1))
 own(RW, P, 'MaxiesRoom', 'gym', 15, 13, inside('Rocketrooms'), 'a red edge, a painting of a volcano, a switch behind it')
-out(UH, P, 'hall', 26, 16, inside('Rocketcastle'), 'two black doors left and right, one of gold between')
+out(UH, P, 'hall', 26, 16, inside('Rockethalls'), 'two black doors left and right, one of gold between')
 door(MH, 'stairs', UH, 'stairs')
 UR, UL = CA + '_UpperRightWing', CA + '_UpperLeftWing'
 out(UR, P, 'hall', 47, 26, inside('Rocketcastle'), 'red statues of PERSIAN whose eyes throw you out')

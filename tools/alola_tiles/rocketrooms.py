@@ -10,6 +10,7 @@ import rocketcastle as castle
 
 COLOURS = {
     'dark': castle.DARK,
+    'rim': 'K 100c1c a ffffff x a8a8c0 c 4c98ec d 2c58ac e 2c2648 f 1c1830 g 64f0c0 h 247c70 r e84838 m 8c2838 z 5c5c78 o f89038 b b8dcf8 G 8c5c28',      # e to h stand where they stand in `dark`: one floor inside and outside
     'paint': 'K 100c1c a ffffff b b8dcf8 c 4c98ec d 2c58ac e 1c2c64 y fce878 o f89038 r e84838 m 8c2838 Y d8a040 G 8c5c28 x a8a8c0 z 5c5c78 k 1c1830',
 }
 WALL = ['top', 'mid', 'low']
@@ -20,8 +21,22 @@ def edge(body, dark):
     def colour(x, y, d, side, near):
         if d < 10:
             return 'K' if d in (0, 9) else 'a' if d == 1 else dark if d in (7, 8) else body
-        return 'z' if (x, y) == (15, 15) else 'e' if x == 15 or y == 15 else 'k'
+        return castle.black_floor(x, y)
     return colour
+
+
+def pillar(s):
+    """a pillar of white light that stands out of the floor: hot in the middle, blue at its edge, thinner the higher it goes"""
+    l = s.layer(2, 5, 'rim')
+    c = l.canvas
+    g.oval(c, 15.5, 70, 14.4, 7.4, 'd'), g.oval(c, 15.5, 70, 12.8, 6, 'c'), g.oval(c, 15.5, 70, 11, 4.8, 'a')
+
+    def beam(x, y):
+        """how wide the light is at y, and that its top breaks up into rays"""
+        a = abs(x - 15.5)
+        return y > (4, 10, 2, 13, 6, 0, 8, 15, 5, 12, 20)[int(a)] if a < 11 else False
+    c.fill(lambda x, y: y <= 70 and beam(x, y), lambda x, y: 'abcd'[min(3, max(0, int((abs(x - 15.5) - 4) // 2)) + (y < 9) + (y < 16 and x % 4 == 1))])      # its rays are faint
+    s.thing_on('pillar of white light', l, ['floor'] * 5, [''], solid=[[0, 0]] * 4 + [[1, 1]], over=4, note='2 x 5, a pair of them beside each master')
 
 
 def storm(x, y):
@@ -81,7 +96,7 @@ def button(s, name, tones):
     g.oval(c, 23.5, 27, 16, 7, 'K'), g.oval(c, 23.5, 26, 15, 6, 'Y')
     c.fill(lambda x, y: abs(x - 23.5) <= 13 and 14 <= y <= 24 or math.hypot((x - 23.5) / 13, (y - 24) / 6) <= 1, 'K').fill(lambda x, y: abs(x - 23.5) <= 12 and 14 <= y <= 24 or math.hypot((x - 23.5) / 12, (y - 24) / 5) <= 1, tones[2])
     g.oval(c, 23.5, 14, 13, 6.6, 'K'), g.oval(c, 23.5, 14, 12, 5.6, tones[1]), g.oval(c, 20, 12, 6, 2, tones[0])
-    s.thing_on(name, l, ['floor'] * 3, ['', 'an edged floor'], solid=[[0] * 3, [1] * 3, [1] * 3], over=1)
+    s.thing_on(name, l, ['floor'] * 3, [''], solid=[[0] * 3, [1] * 3, [1] * 3], over=1)
 
 
 def bosses(s):
@@ -123,7 +138,7 @@ def bosses(s):
         k.even(c)
         for y in range(18):
             c.px[63 - y] = c.px[y]
-        s.thing_on('mark in the floor, ' + name, l, ['floor'] * 4, ['an edged floor'], solid=[[0] * 5] * 4, note='5 x 4, walked on, inside an edge')
+        s.thing_on('mark in the floor, ' + name, l, ['floor'] * 4, [''], solid=[[0] * 5] * 4, note='5 x 4, walked on, inside an edge')
 
     l = s.layer(1, 3, 'paint')                                                 # a lamp in which red wax goes up and down
     c = l.canvas
@@ -132,7 +147,7 @@ def bosses(s):
     for x, y, r in ((7.4, 31, 3.4), (8.4, 22, 2.6), (6.6, 14, 1.9), (8, 9, 1)):
         g.oval(c, x, y, r + .8, r + 1, 'r'), g.oval(c, x, y, r, r, 'o'), g.oval(c, x - .6, y - .8, r * .4, r * .4, 'y')
     c.box(4, 1, 11, 5, 'K', 'x').h_line(5, 10, 2, 'a')
-    s.thing_on('lamp of red wax', l, ['floor'] * 3, ['an edged floor'], solid=[[0], [1], [1]], over=1)
+    s.thing_on('lamp of red wax', l, ['floor'] * 3, [''], solid=[[0], [1], [1]], over=1)
 
 
 def letter_g(c, cx, cy, r):
@@ -152,9 +167,8 @@ def make(general):
     s.floor('dark', castle.black_floor, {'f': 'K', 'e': 'f', 'd': 'e', 'h': 'h', 'g': 'h'}, name='black plates with thin green lines', joins='brog')
     s.look('')
     for c, name, body, dark in (('b', 'blue', 'c', 'd'), ('r', 'red', 'r', 'm'), ('o', 'orange', 'o', 'G'), ('g', 'grey', 'x', 'z')):
-        s.area(c, 'black floor with a %s edge, 3 wide or more' % name, 'paint', edge(body, dark), key=name)
-    edges = ['an edged floor']                                                # inside their edges the four are one floor
-    s.looks[edges[0]] = ('', 'blue')
+        s.area(c, 'black floor with a %s edge, 3 wide or more' % name, 'rim', edge(body, dark), key=name)
+        s.letters[c]['blob'][4] = s.letters['.']['blob'][4]                    # inside its edge it is the floor of the whole house
 
     picture(s, 'painting of a storm', storm), picture(s, 'painting of a volcano', volcano), behind(s)
     button(s, 'blue button', 'bcd'), button(s, 'orange button', 'yor')
@@ -170,19 +184,11 @@ def make(general):
             c.box(7 + i % 3 * 6, 22 + i // 3 * 6, 11 + i % 3 * 6, 26 + i // 3 * 6, 'K', 'y' if lit else 'z')
         s.thing_on(n, l, WALL, [''], note='2 x 3, on the wall')
 
-    # what every boss has: a desk as black as the floor, its chair, a mark of the house
-    l = s.layer(5, 3, 'dark')
-    c = l.canvas
-    g.block(c, 2, 12, 77, 46, 'bc', 'cde', 22), c.h_line(3, 76, 26, 'r').h_line(3, 76, 44, 'r')
-    castle.big_r(c, 32, 28, 18, 14, 'r', 'r', 's')
-    c.box(8, 8, 24, 17, 'K', 'e').h_line(9, 23, 9, 'b').h_line(11, 21, 12, 'g').h_line(11, 17, 14, 'h'), c.box(54, 14, 66, 20, 'K', 'a').h_line(56, 64, 17, 'c')
-    c.box(70, 6, 73, 18, 'K', 'Y').rect(66, 4, 75, 7, 'Y')
-    s.thing_on('desk of a boss', l, ['floor'] * 3, [''] + edges, solid=[[0] * 5, [1] * 5, [1] * 5], over=1)
     l = s.layer(2, 3, 'dark')                                                  # a black chair with a high back
     c = l.canvas
     k.polygon(c, [(5, 8), (15.5, 1), (26, 8), (27, 36), (4, 36)], 'K'), k.polygon(c, [(6, 9), (15.5, 2.6), (25, 9), (26, 35), (5, 35)], 'c'), k.polygon(c, [(9, 11), (15.5, 7), (22, 11), (22, 28), (9, 28)], 'K'), k.polygon(c, [(10, 12), (15.5, 8), (21, 12), (21, 27), (10, 27)], 'd')
     c.v_line(7, 10, 34, 'b').box(5, 28, 26, 38, 'K', 'd').h_line(6, 25, 29, 'b').box(3, 22, 7, 39, 'K', 'c').box(24, 22, 28, 39, 'K', 'c').box(5, 38, 8, 44, 'K', 'c').box(23, 38, 26, 44, 'K', 'c')
-    s.thing_on('black chair', l, ['floor'] * 3, [''] + edges, solid=[[0, 0], [1, 1], [1, 1]], over=1)
+    s.thing_on('black chair', l, ['floor'] * 3, [''], solid=[[0, 0], [1, 1], [1, 1]], over=1)
     l = s.layer(3, 3, 'dark')                                                  # a red curtain as high as the wall
     c = l.canvas
     c.box(0, 1, 47, 5, 'K', 'Y').h_line(1, 46, 2, 'y')
@@ -192,7 +198,8 @@ def make(general):
     c = l.canvas
     for r, col in ((1.4, 'K'), (0, 'G'), (-3, 'K'), (-4, 't')):
         c.fill(lambda x, y, r=r: math.hypot((x - 31.5) / (27 + r), (y - 28) / (26 + r)) <= 1 or 28 <= y <= 64 + r and abs(x - 31.5) <= 27 + r, col)
-    c.fill(lambda x, y: c.get(x, y) == 't' and x % 9 == 4, 'K').fill(lambda x, y: c.get(x, y) == 't' and x % 9 in (5, 6), 's')
+    T = c.letters['t']
+    c.fill(lambda x, y: c.get(x, y) == T and x % 9 == 4, 'K').fill(lambda x, y: c.get(x, y) == T and x % 9 in (5, 6), 's')
     for a, b, p, q in ((10, 20, 53, 60), (53, 20, 10, 60)):
         k.line(c, a, b, p, q, 3, 'K'), k.line(c, a, b, p, q, 2, 'G'), k.line(c, a, b - 1, p, q - 1, .5, 'Y')
     for x in (4, 50):
@@ -200,8 +207,7 @@ def make(general):
     c.box(24, 0, 39, 6, 'K', 'Y').h_line(25, 38, 1, 'y')
     s.thing_on('back of a mirror', l, ['floor'] * 5, [''], solid=[[0] * 4] * 3 + [[1] * 4] * 2, over=3, note='4 x 5, stands free')
 
-    l = s.layer(3, 3, 'dark')
-    g.door(l.canvas, 'bcd', 'def', open_='Kfed')
-    s.thing_on('black door', l, WALL, [''], solid=[[1] * 3] * 2 + [[1, 0, 1]], door=(1, 2), behaviour={(1, 2): g.UP})
+    pillar(s)
+    castle.black_door(s)
     return s, ('TEAM ROCKET\'S CASTLE, the bosses\' rooms. M the wall from above, W its face (3 rows), . black plates with green lines; '
-               'black floor with an edge: b blue, r red, o orange, g grey (3 wide or more, lay it one tile inside the room). Each master has a wall of his own: blue the storm; red the volcano and the lamp of wax; orange the plan of the flower machine and the buttons; grey the yellow G, the panels; and a mark in the floor (drop, flame, sun, ring). The way out is `mat`.')
+               'black floor with an edge: b blue, r red, o orange, g grey (3 wide or more, lay it one tile inside the room); two pillars of white light on it. Each master has a wall of his own: blue the storm; red the volcano and the lamp of wax; orange the plan of the flower machine and the buttons; grey the yellow G, the panels; and a mark in the floor (drop, flame, sun, ring). The way out is `mat`.')
