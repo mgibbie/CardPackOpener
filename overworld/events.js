@@ -8,6 +8,7 @@ import { STD_OF, STD_TEXT } from './crystal_stds.js';
 import { SCENE_SET } from './crystal_scenes.js';
 import { brailleText } from './braille.js';
 import * as Clock from './clock.js';
+import { BATTLES_TO_COME, STORY_OPS, STOPS, SCREENS, isScratchVar, isTempFlag, lasts, owesMore, packFrames, takeUpAt, unpackFrames } from './scene_note.js';
 import { CRYSTAL_CONSTANTS, ITEM_NUMBERS, MAP_CONSTANTS, SCRIPT_CONSTANTS } from './script_constants.js';
 const KEY = 'magepunk_story';
 const META = 16;
@@ -144,6 +145,23 @@ export function seedStory(flags, vars = {}) {
 		for (const [v, val] of Object.entries(vars)) if (!Object.prototype.hasOwnProperty.call(s.vars, v)) s.vars[v] = val;
 	});
 }
+// THE HALF-DONE SCENE (scene_note.js): where a script stands that has done something lasting and has more to do. It is kept in
+// the story itself, so that it is saved with the flags in one write, travels with them, and goes when they go.
+export function savedScene() { sync(); return store.scene || null; }
+export function saveScene(note) { mutate(s => { s.scene = note; }); }
+export function dropScene() { if (store.scene) mutate(s => { delete s.scene; }); }
+/** The scene's own counters, exactly as `note` has them: what the map's setup has done to them since is undone. */
+export function layScratch(note, { answers = true } = {}) {
+	mutate(s => {
+		for (const f of Object.keys(s.flags)) if (isTempFlag(f)) delete s.flags[f];
+		for (const f of note.temp || []) s.flags[f] = true;
+		for (const [v, n] of Object.entries(note.vars || {})) if (answers || !/^VAR_(RESULT|0x8)/.test(v)) s.vars[v] = n;
+	});
+	Object.assign(strVars, note.str || {});
+}
+/** The story without its counters and without the note: what a scene changes for good. */
+export const lastingStory = () => { sync(); return JSON.stringify([Object.keys(store.flags).filter(f => !isTempFlag(f)).sort(), Object.entries(store.vars).filter(([v]) => !isScratchVar(v)).sort(([a], [b]) => (a < b ? -1 : 1))]); };
+const scratch = () => ({ temp: Object.keys(store.flags).filter(isTempFlag), vars: Object.fromEntries(Object.entries(store.vars).filter(([v]) => isScratchVar(v))), str: { ...strVars } });
 export function resetStory() { store = fresh(); if (safeSave(KEY, store)) storeRaw = readRaw(); }
 
 // ---------- object visibility ----------
@@ -450,8 +468,9 @@ export function crystalStd(label) {
 // `.Branch` and only fires when that branch is actually taken.
 function applyScenes(label) {
 	const sets = SCENE_SET[label];
-	if (!sets) return;
+	if (!sets) return false;
 	for (const [v, n] of sets) setVar(v, n);
+	return true;
 }
 
 export class Cutscene {
@@ -460,6 +479,8 @@ export class Cutscene {
 
 	// hand-authored linear list: run it as a one-label program
 	start(steps, ctx, onDone) {
+		if (this.cur?.ctx?.keep) dropScene();   // (a scene this one takes the place of)
+		if (ctx?.keep) ctx.keep = null;   // (whoever wrote it finishes it: it is not on any map's list)
 		this.run({ __entry__: steps }, '__entry__', ctx, onDone);
 	}
 
@@ -467,8 +488,8 @@ export class Cutscene {
 	run(program, entryLabel, ctx, onDone) {
 		const ops = program[entryLabel];
 		if (!ops) { onDone?.(); return; }
-		applyScenes(entryLabel);
-		this.cur = { program, ctx, onDone, frames: [{ ops, i: 0 }], sub: null };
+		const did = applyScenes(entryLabel) || !!ctx?.keep?.did;
+		this.cur = { program, ctx, onDone, frames: [{ ops, i: 0 }], sub: null, did };
 		this._enter();
 	}
 
@@ -491,7 +512,7 @@ export class Cutscene {
 		const c = this.cur;
 		const ops = c && c.program && c.program[label];
 		if (!Array.isArray(ops)) return false;
-		applyScenes(label);
+		if (applyScenes(label)) c.did = true;
 		c.frames.push({ ops, i: 0, asCall: true });   // its `end` returns here (see 'end')
 		return true;
 	}
@@ -505,10 +526,39 @@ export class Cutscene {
 	}
 	// re-enter a bookmarked script (ow_battleresume: a static battle resumed after
 	// a reload runs its post-battle branch — the fought flag, the object removed)
-	runFrom(program, frames, ctx, onDone) {
+	// (`did`: it had done something already, which a battle always is; see _mark)
+	runFrom(program, frames, ctx, onDone, did = true) {
 		const fr = (frames || []).map(f => ({ ops: program[f.label] || COMMON_STUBS[f.label], i: f.i | 0 }));
 		if (!fr.length || fr.some(f => !f.ops)) return false;
-		this.cur = { program, ctx, onDone, frames: fr, sub: null };
+		this.cur = { program, ctx, onDone, frames: fr, sub: null, did };
+		this._enter();
+		return true;
+	}
+
+	// THE NOTE OF A HALF-DONE SCENE (scene_note.js says why and when). `ctx.keep` (ow_scenekeep.js) knows the people and the
+	// place; a script without one (a map's own setup, a scene of the game's own) neither leaves a note nor takes one away.
+	// Called before every op that may wait; `next`: that op has done its thing already, go on after it (`said`: with this box).
+	_mark(next = false, said = null) {
+		const c = this.cur, keep = c?.ctx?.keep;
+		if (!keep) return;
+		const frames = c.frames.map(f => ({ ...f }));
+		const top = frames[frames.length - 1], op = top.ops[top.i], screen = !next && SCREENS.has(op?.op);
+		if (screen) keep.look(c.did || lasts(op));
+		if (next) top.i++; else top.i = takeUpAt(top);
+		const first = !c.did && screen && lasts(op);   // (its first deed is this screen's own: only if that was done is there anything to go on with)
+		if (first) { frames[frames.length - 1].i++; if (!owesMore(c.program, COMMON_STUBS, frames)) { dropScene(); return; } frames[frames.length - 1].i--; }
+		else if (!c.did || !(keep.due?.() || owesMore(c.program, COMMON_STUBS, frames))) { dropScene(); return; }
+		if (said != null) frames.push({ ops: [{ op: 'msg', text: said }], i: 0 });
+		keep.write({ frames: packFrames(c.program, COMMON_STUBS, frames), ...scratch(), ...(c.menu && { menu: c.menu }), ...(first && { first }) }, screen);
+	}
+	/** Go on from a note. `past`: the screen it stood at had done its thing. false: the script is not the one it was taken of. */
+	takeUp(program, note, ctx, onDone, past = false) {
+		const frames = note.first && !past ? null : unpackFrames(program, COMMON_STUBS, note.frames);
+		if (!frames) return false;
+		if (past) frames[frames.length - 1].i++;
+		layScratch(note, { answers: !past });
+		this.cur = { program, ctx, onDone, frames, sub: null, did: true, ...(note.menu && { menu: note.menu }) };
+		if (note.black) ctx.black?.(true, this.cur);
 		this._enter();
 		return true;
 	}
@@ -539,8 +589,8 @@ export class Cutscene {
 		}
 		set.clear();
 	}
-	stop() { this._releaseActors(); const ctx = this.cur?.ctx; this.cur = null; ctx?.stopped?.(); }
-	_finish() { this._releaseActors(); const cb = this.cur?.onDone; this.cur = null; cb?.(); }
+	stop() { this._releaseActors(); const ctx = this.cur?.ctx; this.cur = null; if (ctx?.keep) dropScene(); ctx?.stopped?.(); }
+	_finish() { this._releaseActors(); const cb = this.cur?.onDone; if (this.cur?.ctx?.keep) dropScene(); this.cur = null; cb?.(); }
 
 	_frame() { const f = this.cur.frames; return f[f.length - 1]; }
 
@@ -556,7 +606,7 @@ export class Cutscene {
 	_goto(label, isCall) {
 		const ops = this.cur.program[label] || COMMON_STUBS[label];
 		if (!ops) return false;
-		applyScenes(label);
+		if (applyScenes(label)) this.cur.did = true;
 		if (isCall) this.cur.frames.push({ ops, i: 0 });
 		else { const fr = this._frame(); fr.ops = ops; fr.i = 0; }
 		return true;
@@ -588,6 +638,9 @@ export class Cutscene {
 			if (fr.i >= fr.ops.length) { c.frames.pop(); continue; }
 			const op = fr.ops[fr.i];
 			const ctx = c.ctx;
+			if (c.wrote !== undefined) { if (c.wrote !== storeRaw) c.did = true; c.wrote = undefined; }
+			if (STOPS.has(op.op)) this._mark();
+			if (!c.did && lasts(op)) { if (STORY_OPS.has(op.op)) c.wrote = storeRaw; else if (!BATTLES_TO_COME.has(op.op)) c.did = true; }   // (a flag set that was set already is nothing done)
 			switch (op.op) {
 				case 'lock': case 'release': case 'waitmove': case 'waitmsg':
 				case 'closemsg': case 'waitstate': case 'fade': break;
@@ -741,14 +794,18 @@ export class Cutscene {
 				case 'finditem': {
 					const g = giveArgs(op); setVar('VAR_RESULT', g.id ? 1 : 0); if (!g.id) break;
 					ctx.giveItem?.(g.id, g.n);
-					ctx.dialog.open(normalizeText(`{PLAYER} found ${g.n > 1 ? g.n + ' ' : 'one '}${bufferText({ kind: 'item', src: op.item })}!`, ctx)); this._advance(); c.sub = { kind: 'say' }; return;
+					const line = normalizeText(`{PLAYER} found ${g.n > 1 ? g.n + ' ' : 'one '}${bufferText({ kind: 'item', src: op.item })}!`, ctx);
+					this._mark(true, line);
+					ctx.dialog.open(line); this._advance(); c.sub = { kind: 'say' }; return;
 				}
 				case 'decorspace': setVar('VAR_RESULT', 1); break;   // (a decoration is owned or not: there is always room)
 				case 'givedecor': {
 					const d = /^VAR_/.test(op.decor) ? getVar(op.decor) : op.decor, ok = /^DECOR_/.test(d); setVar('VAR_RESULT', ok ? 1 : 0); if (!ok) break;
 					ctx.giveDecor?.(d);
 					if (!op.say) break;
-					ctx.dialog.open(normalizeText(`{PLAYER} obtained the ${symbolName(d, /^DECOR_/)}!`, ctx)); this._advance(); c.sub = { kind: 'say' }; return;
+					const line = normalizeText(`{PLAYER} obtained the ${symbolName(d, /^DECOR_/)}!`, ctx);
+					this._mark(true, line);
+					ctx.dialog.open(line); this._advance(); c.sub = { kind: 'say' }; return;
 				}
 				// `multi_2_vs_2` / `multi_fixed_2_vs_2`: two trainers at once, each with a line for losing
 				// (`whoA`, `whoB`: their objects on the map; both are beaten, whichever of them you spoke to)
@@ -775,7 +832,10 @@ export class Cutscene {
 					break;
 				}
 				case 'special':
-					if (ctx.special?.(op.name, op.store, op) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
+					if (ctx.special?.(op.name, op.store, op) === 'wait') {
+						if (this.cur === c && ctx.keep?.moved()) this._mark(true);   // (it gave first, and is only telling now)
+						this._advance(); c.sub = { kind: 'special' }; return;
+					}
 					break;
 				// A jump to a label this map doesn't define used to `continue`
 				// without advancing — the same op re-ran until the loop guard
