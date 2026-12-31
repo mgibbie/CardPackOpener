@@ -1,4 +1,81 @@
+# A hill full of quiet people. Old steps, moss, flowers in jam jars, and today, unfortunately, visitors.
 place Memorial Hill   kind route, ground LAYOUT_ALOLA_MEMORIAL_HILL
 	west -> Route 9, offset 8
 	east -> Akala Outskirts, offset -14
 
+	fly @fly-landing
+	sign @west-sign "MEMORIAL HILL." "WHOEVER LIES HERE HAS TIME. PLEASE TAKE SOME, TOO."
+	sign @east-sign "EAST: AKALA OUTSKIRTS, AND THE RUINS OF LIFE."
+	trainer SMITH gentleman @10,21, faces up, sees 3
+		JOLTEON
+		meet "I visit my old rival every Sunday. Today he is not up to it. Would you stand in for him?"
+		beaten "He would have liked that."
+		talk "Four hundred and six to four hundred and five. I have never told him who has the six."
+	trainer LIAM child-m#hill @12,13, faces right, sees 3
+		MAGBY, LEDIAN
+		meet "Grandma says one mustn't shout here! So I'll fight you VERY QUIETLY!"
+		beaten "(boo hoo.)"
+		talk "MAGBY lights the little lamps. He is good at it. He has only burnt down one wreath."
+	trainer SAYURI madam @31,16, faces left, sees 1
+		FURFROU, COMFEY
+		meet "Straighten your cap, please. One is being watched here."
+		beaten "Dignified. Thank you."
+		talk "COMFEY goes from stone to stone and puts something on each. Nobody has asked her to."
+	trainer MELISSA punk-girl @34,22, faces up, sees 2
+		ARIADOS
+		meet "I come here because it is quiet! AND THEN SOMEBODY COMES!"
+		beaten "...I shouted, didn't I. Sorry, everybody."
+		talk "I know them all by name. The third from the left was a pirate. Or a baker. The letters have worn off."
+	person old_woman#flowers @22,8, faces left
+		before xurkitree caught up: "I talk to my husband. He answers more than he used to." "It is chiefly the birds."
+		then: "A blue light walked past here at night, with cables. My husband was an electrician. He would have LOVED it."
+	# ---- step 13: a hurt POKéMON between two sorts of people
+	person SKULL GRUNT skull-m#hill @grunt-skull, faces left, here if tunnel grunts gone and not hill grunt gone
+		"It's OURS! We saw it first! It can come and be in the team!"
+	person AETHER WORKER aether-f#hill @aether-staff, faces right, here if tunnel grunts gone and not hill grunt gone
+		"It is hurt! It belongs in our care! At once! With a form!"
+	person SLOWPOKE SLOWPOKE#hill @hurt-pokemon, faces down, here if tunnel grunts gone and not hill grunt gone
+		cry SLOWPOKE ; "There is a scratch on its tail. It has not noticed yet."
+	scene Two sorts of help   once, talk to SKULL GRUNT, if tunnel grunts gone and not hill grunt gone
+		SKULL GRUNT faces you
+		SKULL GRUNT "What? It limps! We all limp! It fits in with us!"
+		AETHER WORKER "It is not limping. It is a SLOWPOKE. They walk like that."
+		SKULL GRUNT "You people in white put everything in a glass box! With us it could at least WATCH TELEVISION!"
+		AETHER WORKER "...We have no television. But it would be SAFE!"
+		SKULL GRUNT "You there, with the cap! You look at me like PLUMERIA looks at me! I don't LIKE that!"
+		battle SKULL GRUNT#hill (RATICATE_ALOLA)
+			beaten "I only wanted to be nice for ONCE!"
+		SKULL GRUNT "I am telling my big sister on you! She is sitting at the RUINS, and she has NAILS!"
+		black
+		SKULL GRUNT vanishes
+		light
+		AETHER WORKER "Thank you. That was, erm, very physical of you."
+		cry SLOWPOKE
+		"The SLOWPOKE has noticed the scratch. It says: ow. Then it gets up and walks off."
+		black
+		SLOWPOKE vanishes
+		light
+		FABA appears at @aether-chief
+		FABA walks to @21,16
+		FABA "What is going on here? Where is the specimen? I mean: the poor dear creature?"
+		AETHER WORKER "BRANCH CHIEF! It... went away. By itself."
+		FABA "By ITSELF. Write that down. No, do not write that down."
+		FABA "And you are? The CHAMPION, I hear? I am FABA, of the AETHER FOUNDATION. The BRANCH CHIEF. The only one. There is no other."
+		FABA "Our PRESIDENT collects... people like you. If OLIVIA's stamp should be in your passport one day, you will hear from me. Remember the glasses."
+		black
+		FABA vanishes
+		AETHER WORKER vanishes
+		light
+		set hill grunt gone
+		give Super Potion "Where the worker stood lies a small white parcel. FOR HELPERS, it says on it."
+	person SLOWPOKE SLOWPOKE#after @23,23, faces left, from hill grunt gone
+		cry SLOWPOKE ; "It is looking for something. It has forgotten what. It is having a good time."
+	item Cleanse Tag @13,13
+	item Dusk Ball @11,4
+	item Hyper Potion @24,29
+	hidden Super Repel @15,12
+	hidden Spell Tag @34,8
+	hidden Heal Powder @22,5
+	hidden Dire Hit @23,20
+	hidden Revival Herb @8,24
+	wild grass: GASTLY 50, PHANTUMP 30, ZUBAT 20, NYARN 6, SWABONE 6, GOLBAT 2

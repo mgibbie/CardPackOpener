@@ -77,7 +77,7 @@ region ALOLA after SINNOH
 	cast BIGGUMSHOOS GUMSHOOS ; BIGARAQUANID ARAQUANID ; BIGMAROWAK MAROWAK_ALOLA ; BIGLURANTIS LURANTIS ; BIGTOGEDEMARU TOGEDEMARU ; BIGMIMIKYU MIMIKYU ; BIGKOMMO KOMMO_O ; BIGRIBOMBEE RIBOMBEE
 	cast GUZMA guzma ; PLUMERIA plumeria ; LUSAMINE lusamine ; FABA faba ; WICKE wicke ; LOOKER looker ; ANABEL anabel
 	cast DULSE dulse ; ZOSSIE zossie ; PHYCO phyco ; SOLIERA soliera ; SINA sina ; DEXIO dexio ; COLRESS colress ; GRIMSLEY grimsley
-	cast NEBBY COSMOG ; GIOVANNI giovanni
+	cast HIKER hiker ; NEBBY COSMOG ; GIOVANNI giovanni
 
 	# ---- the way through, step by step (chokes.json). The table with places, tiles and people is the writers' EVENTS.md
 	event kukui met "0 Hau'oli Marina: KUKUI has met the ship and walks ahead to the bungalow in the Outskirts"
@@ -104,14 +104,14 @@ region ALOLA after SINNOH
 	event kiawe trial "11 DONE. Wela Volcano: the totem of KIAWE's trial; CHARIZARD; the tunnel opens"
 	event mallow trial "12 DONE. Lush Jungle: the totem of MALLOW's trial"
 	event burnet heard "12 Heahea, laboratory: BURNET has told of the holes in the sky; OLIVIA lets you into the tunnel"
-	event plumeria beaten "13 DONE. Akala Outskirts: PLUMERIA is off the path"
+	event plumeria lost "13 DONE. Akala Outskirts: PLUMERIA is off the path"
 	event list signed "14 Heahea: FABA's list names you, after OLIVIA's stamp; the resort opens"
 	event faba asked "15 Hano Resort: FABA's boat waits at the end of the deck"
 	event paradise visited "15 DONE. Aether Paradise: NIHILEGO driven back; the ferries sell MALIE and the PARADISE"
 	event malie reached "16 the ferry has set you down at Malie"
 	event garden talk "16 DONE. Malie Garden: KUKUI told his plan; the bus stands no more in the west gate"
 	event sophocles trial "17 DONE. Hokulani: the totem of SOPHOCLES's trial; Malie's south gate opens"
-	event guzma beaten "18 DONE. Malie Garden: GUZMA lost and threw down the bar of the captain's gate"
+	event guzma lost "18 DONE. Malie Garden: GUZMA lost and threw down the bar of the captain's gate"
 	event mudsdale lent "19 DONE. Route 12: HAPU lent MUDSDALE; the rubble is no wall now"
 	event acerola trial "20 DONE. Thrifty Megamart: the totem of ACEROLA's trial; Route 15 and the desert open"
 	event sharpedo lent "20 Route 15: GRIMSLEY lent SHARPEDO; the reefs give way"
@@ -125,7 +125,7 @@ region ALOLA after SINNOH
 	event north door "27 DONE. Aether Paradise, 1F: FABA lost again; the hall's north door is open"
 	event mansion free "28 DONE. Aether court: GUZMA stepped aside"
 	event squad aside "29 DONE. the mansion: the squad let you by"
-	event lusamine beaten "30 DONE. Preservation Room: LUSAMINE went through the hole; the next morning on the front dock"
+	event lusamine lost "30 DONE. Preservation Room: LUSAMINE went through the hole; the next morning on the front dock"
 	event poni reached "30 GLADION's boat has set you and LILLIE down at Seafolk Village"
 	event hapu kahuna "31 DONE. Ruins of Hope: the guardian chose HAPU; the rowing boat goes"
 	event flute found "32 DONE. Exeggutor Island: the second flute"
@@ -152,12 +152,12 @@ region ALOLA after SINNOH
 	event feast over "43 DONE. Iki Town: the feast, TAPU KOKO, GLADION's leaving; the next morning"
 	event squad home "44 DONE. Poni Grove: BLACEPHALON and STAKATAKA; the net is down; LILLIE calls from the Paradise"
 	event castle open "45 DONE. Rocket's Castle: FABA, then the grunts at the door, GUZMA beside you"
-	event archie beaten "46 DONE. Rocket's Castle: the posts sink"
-	event maxie beaten "47 DONE. Rocket's Castle: the card key for the stairs"
-	event lysandre beaten "48 DONE. Rocket's Castle: the arrows turn"
-	event cyrus beaten "49 DONE. Rocket's Castle: the key of the mirror"
-	event ghetsis beaten "50 DONE. Rocket's Castle: LILLIE is free, the warp too"
-	event giovanni beaten "51 DONE. Rocket's Castle: all of them went home; the camp on Poni Plains is empty"
+	event archie lost "46 DONE. Rocket's Castle: the posts sink"
+	event maxie lost "47 DONE. Rocket's Castle: the card key for the stairs"
+	event lysandre lost "48 DONE. Rocket's Castle: the arrows turn"
+	event cyrus lost "49 DONE. Rocket's Castle: the key of the mirror"
+	event ghetsis lost "50 DONE. Rocket's Castle: LILLIE is free, the warp too"
+	event giovanni lost "51 DONE. Rocket's Castle: all of them went home; the camp on Poni Plains is empty"
 	event looker called "52 a card from LOOKER: the motel on Route 8"
 	event nihilego caught up "52 DONE. Diglett's Tunnel: the first beast"
 	event second call "53 the motel on Route 2: NANU sat in the corner"

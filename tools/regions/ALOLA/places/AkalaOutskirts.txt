@@ -1,4 +1,62 @@
+# Wind, long grass, and at the top of the path three people who have decided to sit there.
 place Akala Outskirts   kind route, ground LAYOUT_ALOLA_AKALA_OUTSKIRTS
 	west -> Memorial Hill, offset 14
 	north -> Ruins of Life, offset 4
 
+	sign @route-sign "AKALA OUTSKIRTS." "NORTH: THE RUINS OF LIFE. PLEASE BE POLITE TO THE BUTTERFLY."
+	sign @ruins-sign "RUINS OF LIFE." "STRAIGHT ON."
+	fly @fly-landing
+	trainer VERNON fisher @31,25, faces right, sees 1
+		STARYU, WISHIWASHI
+		meet "Shush! A bite! A big one! Oh. It was you, on my line!"
+		beaten "The one that got away was THIS big."
+		talk "Never laugh at a small WISHIWASHI. I laughed once. I sat on that rock until Wednesday."
+	trainer KENJI belt @21,29, faces left, sees 3
+		CRABRAWLER
+		meet "I eat mushrooms and hit things! In that order!"
+		beaten "I ought to have hit first."
+		talk "It has blue fists from the berries. I have blue fists from him."
+	person fisher#south @15,37, faces down
+		"I have been fishing here since the war with my wife. She sits on the other rock."
+	person hiker#ruins @12,19, faces right
+		before plumeria lost: "I wanted to go to the RUINS. A lady with pink and yellow hair asked me if I was tired of living." "I said: only on Mondays."
+		then: "The way up is open. It is the butterfly's island up there. If you feel well for no reason, that was her."
+	person lass#north @8,23, faces left
+		"In the evening TAPU LELE scatters light over this grass. The flowers get well. The caterpillars get MUCH too well."
+	# ---- step 13: PLUMERIA
+	person PLUMERIA plumeria @plumeria, faces down, until plumeria lost
+		"Turn round, sweetheart. There is nothing for you up here."
+	person SKULL GRUNT skull-m#left @grunt-left, faces down, until plumeria lost
+		"That's her! That's PLUMERIA! She cooks for us!"
+	person SKULL SISTER skull-f#right @grunt-right, faces down, until plumeria lost
+		"She makes me go to bed on time!"
+	shut @choke-plumeria1, back down, until plumeria lost by PLUMERIA "Not this way, sweetheart."
+	scene The big sister   once, step on @14,8..@18,8, until plumeria lost
+		PLUMERIA "So you are the one."
+		SKULL GRUNT "That's them! From the hill! And from the tunnel! And from the dumplings!"
+		PLUMERIA "From the WHAT?"
+		SKULL GRUNT ...
+		PLUMERIA "We'll talk about that later. You. With the cap. I am PLUMERIA. These idiots call me BIG SISTER, and not one of them is related to me."
+		PLUMERIA "They are loud, they are stupid, and they steal soup. I know. But they are MINE. Nobody else wanted them."
+		PLUMERIA "And you make them cry. One after the other, on four roads now. I had to sew three pairs of trousers last night."
+		PLUMERIA "So now I shall hit YOU. That is no bad temper. That is family."
+		battle PLUMERIA (GOLBAT (Inner Focus; Poison Fang, Wing Attack, Confuse Ray, Air Cutter), SALAZZLE (Corrosion; Flame Burst, Dragon Rage, Poison Gas, Double Slap))
+			beaten "Hm. So that's how it is."
+		SKULL SISTER "Big sister LOST! What do we do now?"
+		PLUMERIA "We go home, that is what. And you wash your hands."
+		PLUMERIA "You are good, {player}. You did not even enjoy it. That is rare. So listen, once only: keep out of our way. The next time I shall bring the boss."
+		PLUMERIA "And eat something proper. You are all bones."
+		give Poison Barb "She takes a pin out of her hair and puts it into your hand, point first."
+		set plumeria lost
+		black
+		PLUMERIA vanishes
+		SKULL GRUNT vanishes
+		SKULL SISTER vanishes
+		light
+	item TM Leech Life @26,16
+	hidden Big Mushroom @19,28
+	hidden Tiny Mushroom @23,28
+	hidden Tiny Mushroom#at-20-32 @20,32
+	wild grass: WINGULL 40, NOSEPASS 15, STUFFUL 15, NATU 10, GUMSHOOS 10, RATICATE_ALOLA 10, FORELK 8, XATU 1
+	wild water: CORSOREEF 8
+	wild rods: MAGIKARP 71, WISHIWASHI 50, CHINCHOU 19, CORSOREEF 8, GYARADOS 3, LANTURN 3

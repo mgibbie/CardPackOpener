@@ -82,7 +82,7 @@ place Hau'oli City Shopping District   kind city, ground LAYOUT_ALOLA_HAUOLI_CIT
 		then: "You were on it yesterday! I waved!"
 	person old_man_2#corner @48,36, faces down
 		before paradise visited: "This street was a path with one goat on it." "The goat had the right of way as well."
-		before lusamine beaten: "Something tore the sky open over the sea. I saw it from here." "I finished my malasada first. At my age one does."
+		before lusamine lost: "Something tore the sky open over the sea. I saw it from here." "I finished my malasada first. At my age one does."
 		then: "First the sky was torn, and then it was black." "And the malasadas tasted the same through it all. That is a comfort."
 	person boy#corner @53,37, faces down
 		"I can say ALOLA with my arms, like this." "I hit a lady with a cake."

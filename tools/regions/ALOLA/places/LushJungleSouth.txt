@@ -1,6 +1,55 @@
+# Leaves as big as tables, and a smell of soup. MALLOW stands behind the gate and hands out the shopping list.
 place Lush Jungle South   kind route, ground LAYOUT_ALOLA_LUSH_JUNGLE_SOUTH, section Lush Jungle
 	north -> Lush Jungle North, offset 0
 	west -> Lush Jungle West, offset -10
 	east -> Lush Jungle East, offset -4
 	door @south-gate -> Route 5 North@jungle-gate, open ground
 
+	fly @fly-landing
+	sign @jungle-sign "LUSH JUNGLE." "NORTH: THE MOSSY ROCK. WEST: THE POND." "EAST: MALLOW'S POT. FOLLOW THE SMELL. OR DON'T."
+	person MALLOW mallow#gate @captain, faces down, here if kiawe trial and not trial of grass begun
+		"There you are! I have been stirring since this morning, and only WATER so far!"
+	scene The shopping list   once, step on @16,24..@18,24, if kiawe trial and not trial of grass begun
+		MALLOW walks to @17,23
+		MALLOW "{player}! Alola! You have come up from ROUTE 5, haven't you? Is STOUTLAND well? Has he SMELLED yet? I mean: has he found anything?"
+		MALLOW "Welcome to my kitchen! It has no walls and no ceiling, and the dishes run away. My trial is a SOUP!"
+		MALLOW "I need four things. A MAGO BERRY, which grows by the pond, in the west. A TINY MUSHROOM, right here, behind the sign."
+		MALLOW "A bitter HERB, in the north, near the mossy rock. And MIRACLE SEEDS, in the east, in the lower grass."
+		MALLOW "The spots glow a little. Not everything that glows is food, though! Some of it would like to eat YOU."
+		MALLOW "I'll be at the pot in the east. LANA and KIAWE are helping. KIAWE is the fire."
+		set trial of grass begun
+		black
+		MALLOW vanishes
+		light
+	person GLOW ITEM_BALL#mushroom @forage-tiny-mushroom, here if trial of grass begun and not mushroom found
+		"Something glows under the leaf." "You reach in. Something bites. It has a mushroom on its back, and is attached to it."
+	scene Under the leaf   once, talk to GLOW#mushroom, if trial of grass begun and not mushroom found
+		"Something glows under the leaf." "You reach in. Something bites. It has a mushroom on its back, and is attached to it."
+		battle wild PARAS, no catching
+			gone: set mushroom found ; "It has left you one, out of fright. A TINY MUSHROOM, still warm."
+			ran: set mushroom found ; "It drops one as it goes. A TINY MUSHROOM, still warm."
+		GLOW vanishes
+	person KUKUI kukui#gate @kukui, faces up, here if mallow trial and not burnet heard
+		before smart strike given: "Yeah! One smells it as far as the road! You ATE it? Oh yeah! You are a hero!" "Three captains on this island, and three crystals in your ring! There is only OLIVIA left. But first: my wife wants to see you!" "BURNET, at the laboratory in HEAHEA CITY. LILLIE is there already. It is about holes. I never quite follow." "Take this along. A blow that never misses. Like BURNET!" ; set smart strike given ; give TM Smart Strike
+		then: "To HEAHEA, yeah! The laboratory is in the east of the city. Do not touch the ring. I touched the ring."
+	trainer LEILA lass#fern @20,18, faces left, sees 2
+		FOMANTIS, CUTIEFLY
+		meet "Psst! We are playing hide and seek! Now you have FOUND me!"
+		beaten "And now everybody has heard us."
+		talk "I have been hidden since yesterday. Nobody is any good at looking."
+	trainer NOELANI woman_1#east @25,13, faces down, sees 1
+		BONSLY, STEENEE
+		meet "Walk on tiptoe, please! STEENEE is dancing, and BONSLY is crying about it!"
+		beaten "Now they are both crying."
+		talk "If you come upon a little tree that weeps, do not water it. It gets worse."
+	person guide-f#gate @19,26, faces left
+		before kiawe trial: "MALLOW is not here yet. She is at the dome in ROYAL AVENUE, trying to sell soup." "Come back when you have been up at KIAWE's."
+		before mallow trial: "Please breathe through your mouth."
+		then: "The trial is over. The smell is not."
+	item Max Revive @27,2
+	item Nest Ball @28,22
+	item Super Potion @5,18
+	item Tiny Mushroom @10,7
+	item Big Mushroom @31,21
+	hidden X Defend @9,16
+	wild grass: FOMANTIS 17, STEENEE 11, TRUMBEAK 10, COMFEY 9, METAPOD 9, BONSLY 9, HOOTHOOT 9, GOLBAT 6, PASSIMIAN 5, PARAS 4, MORELULL 4, SALANDIT 4, DUGTRIO_ALOLA 4, PINSIR 3, BOUNSWEET 3, ZUBAT 1, BUTTERFREE 1, SUDOWOODO 1, CATERPIE 1, HAPPINY 1, ORANGURU 1, NOCTOWL 1, DIGLETT_ALOLA 1, CROBAT 1, SALAZZLE 1, VOLCARONA 1, LARVESTA 1

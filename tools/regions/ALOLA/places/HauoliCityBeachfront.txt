@@ -37,7 +37,7 @@ place Hau'oli City Beachfront   kind city, ground LAYOUT_ALOLA_HAUOLI_CITY_BEACH
 				no: "It watches the waves."
 		before shore corsola mended: "A CORSOLA lies on the wet sand, very pale." "A POTION might help."
 		then: cry CORSOLA ; "It is as pink as a sweet. It waves with one branch."
-	trainer GUZMA guzma#beach @guzma, faces down, from giovanni beaten
+	trainer GUZMA guzma#beach @guzma, faces down, from giovanni lost
 		GOLISOPOD, VIKAVOLT, PINSIR, MASQUERAIN, SCIZOR
 		meet "Yo. Mum says I have to go outside. So I am outside." "You. Me. No boss, no team, no reason. Just because. When did I last do THAT?"
 		beaten "Guzma, what is wrong with you... Nothing. Huh. Nothing at all."

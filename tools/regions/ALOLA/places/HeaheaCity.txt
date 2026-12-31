@@ -1,3 +1,4 @@
+# One long white street by the sea. The boat lands here, and behind every tall window somebody wears a tie.
 place Heahea City   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY
 	east -> Heahea City East, offset 0
 	north -> Heahea City Hotel Grounds, offset 0
@@ -6,11 +7,119 @@ place Heahea City   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY
 	door @tourist-bureau-door -> room Tourist Bureau
 	door @apparel-shop-door -> room Apparel Shop
 	door @salon-door -> room Salon
-	door @pokemon-center-door -> room Pokémon Center
 	door @digletts-tunnel-door -> Diglett's Tunnel@north-mouth
 
+	fly @fly-landing
+	sign @ferry-sign "FERRY HALL." "HAU'OLI. MALIE. THE PARADISE." "PLEASE HAVE YOUR STAMPS READY."
+	sign @hotel-sign "TIDE SONG HOTEL." "FOUR STARS AND A LAGOON."
+	sign @route-4-sign "ROUTE 4, UP THE HILL." "PANIOLA TOWN. HATS WELCOME."
+	sign @city-sign "HEAHEA CITY." "THE CITY THAT IRONS ITS SHIRTS."
+	sign @tunnel-sign "DIGLETT'S TUNNEL." "TO ROUTE 9 AND KONIKONI CITY. DUCK."
+	sign @harbour-sign "THE WEST QUAY." "PLEASE DO NOT FEED THE GULLS. THEY HAVE A UNION."
+
+	# ---- the landing
+	scene Two at the quay   once, step on @17,28..@18,28, if akala reached
+		KUKUI enters from south to @17,25
+		HAU enters from south to @18,25
+		black
+		LILLIE appears at @18,26
+		light
+		KUKUI "AKALA! And we are dry! Mostly. My boat likes you, yeah."
+		LILLIE "I had my eyes shut the whole way. NEBBY did not. NEBBY wanted to steer."
+		OLIVIA enters from north to @17,23
+		MALLOW enters from north to @18,23
+		OLIVIA "KUKUI! That thing still floats? I owe somebody money, then."
+		KUKUI "This is OLIVIA, kahuna of AKALA. She sells jewels and she hits like a landslide. And MALLOW, captain. She cooks."
+		MALLOW "Alola! You are the one HALA wrote about! He never writes more than one line. About you he wrote TWO!"
+		OLIVIA "Three captains, three trials, and then me. That is AKALA. LANA by the lakes, KIAWE on his volcano, MALLOW in the jungle."
+		OLIVIA "Start with LANA. Up ROUTE 4, through PANIOLA, past the ranch. And eat something. One does not fight me on an empty stomach."
+		MALLOW "I shall be at the ranch! I need milk! Come by, I have something there for you!"
+		black
+		OLIVIA vanishes
+		MALLOW vanishes
+		light
+		LILLIE "I have a room in the TIDE SONG HOTEL. The professor arranged it. There is a library. With a chair."
+		KUKUI "And I shall drop in on a friend of mine. A big one. With a mask. You do not know him. Nobody knows him, yeah!"
+		HAU "Race you to PANIOLA! I am starting NOW!"
+		everyone leaves north
+
+	# ---- the way down into the tunnel
+	person OLIVIA olivia#tunnel @50,28, faces left, here if scene Two at the quay and not burnet heard
+		before mallow trial: "Down there it goes to KONIKONI, to my shop and to my ruins. You are too early." "Three captains first. Then I am looking forward to you."
+		then: "All three! In that time? HALA said so, and I did not believe a word." "PROFESSOR BURNET asked for you. The laboratory, at the east end. Go there first. The tunnel will not run away."
+	shut @choke-mallow, back down, until burnet heard by OLIVIA "Not yet, my dear. The three captains first, and then a word with PROFESSOR BURNET."
+
+	person woman_1#candy @rare-candy-woman, faces up
+		once: "I am comparing the dress in the window with the dress in my head." "Mine is cheaper. Here, so that you do not stand about with nothing in your hands either." ; give Rare Candy
+		then: "They have changed the window. Now I must begin again."
+	person old_man_1#friend @old-friend-dock, faces down
+		if three friends asked and not dock friend told: "The hotel? The third floor? HE is here?" "I still owe him a boat. I shall go up. I shall say I have come about the towels." ; set dock friend told
+		before three friends told: "I used to have a boat with three others. It sank from laughing."
+		then: "We sit on his balcony now, the four of us. We are thinking about buying a boat."
+	person sailor#quay @23,23, faces left
+		before paradise visited: "The white ship out there does not belong to us. AETHER. They wave with gloves on."
+		then: "You have been out to the PARADISE? Is it true that they iron the sea?"
+	person beauty#window @38,15, faces left
+		"In HAU'OLI one wears flowers. Here one wears a collar." "I wear both, and nobody talks to me."
+	person woman_2#hotel @9,10, faces up
+		"From the lagoon you can hear music at night." "It is the bellhop. He practises the triangle."
+	person hiker#route @44,21, faces right
+		before lana trial: "ROUTE 6 is shut, they say. A STOUTLAND lies across the street." "Not on purpose. He is just that long."
+		then: "I am walking round the island. This is my third day in this street. There is so much to look at."
+	person fan-f#west @2,21, faces down
+		"I collect pictures of ferries." "All the pictures look the same. The ferry is so punctual."
+	person little_girl#gulls @12,26, faces down
+		"One, two, three gulls. One, two... NO. Stand still!"
+	person office#lunch @42,7, faces up
+		"I sell holidays. I have never had one." "What is it like? No, do not tell me. I have a customer."
+	person tuber_m_land#tunnel @48,29, faces down
+		"DIGLETT look out of the sand here in the evenings." "I built a castle. In the morning it had three windows more."
+	person HAPU hapu#street @20,19, faces right, from red blue met
+		"I am shopping. A kahuna needs new gloves, too." "MUDSDALE is waiting outside the hotel. They have offered him a room."
+
 	room Ferry Terminal   ground LAYOUT_ALOLA_ROOM_FERRY_HALL
+		use ferry-desk(KALEA, @8,3, down, Hau'oli City, Hau'oli Marina@ferry, Malie City, Malie City Pier@ferry, Aether Paradise, Aether Paradise Front Dock@ferry)
+		person gentleman#ball @3,5, faces right
+			once: "I am seeing somebody off. She left an hour ago. I am still seeing her off." "She left this behind. Take it, or I will stand here until she comes back for it." ; give Premier Ball
+			then: "I have waved so much that my arm goes by itself."
+		person sailor#hall @10,6, faces up
+			before light back: "Four halls, one timetable. It is the same one everywhere. We simply sail when everybody has sat down."
+			then: "On the black day a WAILORD swam in front of us, with a light on its back. Nobody believes me. The WAILORD does."
+		read @3,2 "The chart of ALOLA. HEAHEA has been rubbed away by fingers." "YOU ARE HERE, everybody shows everybody."
+
 	room Tourist Bureau   ground LAYOUT_ALOLA_ROOM_BUREAU
+		person sinnoh_receptionist#desk @3,3, faces down
+			before mallow trial: "Our top three: the volcano, the jungle, the lakes." "In each of them something is waiting for you that wants to fight. It does not say so in the leaflet."
+			then: "You have seen all three? Would you write us a line for the leaflet?" "I HAVE BEEN BITTEN EVERYWHERE. Wonderful. Thank you."
+		person woman_2#queue @10,6, faces down
+			"I have asked for something quiet. They are sending me to a volcano."
+		person scientist#balls @6,5, faces down
+			once: "I look into lost property. A wallet, a wig, and these. Nobody asks about them." "Three of the good black ones. Off with you, before somebody does ask." ; give Ultra Ball 3
+			then: "The wig is still here."
+		read @11,3 "Leaflets. ALOLA IN ONE DAY. ALOLA IN ONE HOUR." "ALOLA, A PHOTOGRAPH."
+
 	room Apparel Shop   ground LAYOUT_ALOLA_ROOM_APPAREL
+		person sinnoh_receptionist#clerk @clerk, faces down
+			"A red cap, a red jacket. No, I would change nothing about it. It has CHARACTER." "Now I must sit down."
+		person beauty#mirror @3,5, faces up
+			if three friends asked and not shop friend told: "THIRD FLOOR? With a view of the sea? He always said he would make it one day!" "Does this blouse go with an apology? Good. I am on my way." ; set shop friend told
+			before three friends told: "I had three friends once, and all of us had the same shirt." "I am still looking for that shirt."
+			then: "We all wear the same shirt again. It suits none of us. It is wonderful."
+
 	room Salon   ground LAYOUT_ALOLA_HEAHEA_CITY_SALON
-	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+		person sinnoh_beauty#hair @7,3, faces left
+			"I could do something with your hair. If you would take off the cap." "...You sleep in it? Good. Then we shall leave it."
+		person woman_2#chair @7,6, faces up
+			"She has been cutting for an hour, and nothing has changed. That is art."
+		person little_girl#salon @2,6, faces right
+			"Mum says I may choose. I choose BLUE. Mum says I may not choose."
+
+	use center @pokemon-center-door
+		use counter()
+		use second-counter("TM Light Screen 10000, TM Protect 10000, TM Safeguard 10000, TM Reflect 10000")
+		use cafe(Komala Coffee)
+		person office#cafe @4,6, faces left
+			"I have three meetings, and all three are in this chair."
+		person sailor#cafe @11,5, faces down
+			before nihilego caught up: "Lights over the sea again last night. Not ships. Not stars." "I had a cocoa, and then I had seen nothing."
+			then: "They no longer turn up, those lights. I sort of miss them."

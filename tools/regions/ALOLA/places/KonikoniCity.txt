@@ -1,7 +1,7 @@
+# A market street that smells of soup, incense and rain. Everybody has something to sell and somebody to tell about.
 place Konikoni City   kind city, ground LAYOUT_ALOLA_KONIKONI_CITY
 	east -> Route 9, offset 28
 	north -> Konikoni City Lighthouse Point, offset 6
-	door @pokemon-center-door -> room Pokémon Center
 	door @olivias-shop-door -> room Olivia's Shop
 	door @restaurant-door -> room Restaurant
 	door @lanas-house-door -> room Lana's House
@@ -9,14 +9,214 @@ place Konikoni City   kind city, ground LAYOUT_ALOLA_KONIKONI_CITY
 	door @salon-door -> room Salon
 	door @photo-club-door -> room Photo Club
 
-	room Pokémon Center   ground LAYOUT_ALOLA_ROOM_CENTER
+	fly @fly-landing
+	sign @town-sign "KONIKONI CITY." "THE STREET IS ONE LONG KITCHEN."
+	sign @route-sign "EAST: ROUTE 9."
+	sign @jewel-sign "OLIVIA'S JEWELS." "STONES FOR EARS. STONES FOR FIGHTS."
+	person TWO TONE skull-m#street @grunt-1, faces right, here if tunnel grunts gone and not street grunts gone
+		"Free samples, yo! It says SAMPLE! So it's FREE! All of it!"
+	person LITTLE BIG skull-f#street @grunt-2, faces up, here if tunnel grunts gone and not street grunts gone
+		"We have had thirty dumplings. I don't feel so good."
+	scene Free samples   once, talk to TWO TONE, if tunnel grunts gone and not street grunts gone
+		TWO TONE faces you
+		TWO TONE "What? It says so THERE! Sample! We are SAMPLING! For an hour and a half!"
+		TWO TONE "You are no fun. You look like somebody who pays."
+		battle TWO TONE#dumplings (EKANS, FOMANTIS)
+			beaten "Not... on a full stomach..."
+		LITTLE BIG "Is your stomach making that noise, or mine?"
+		TWO TONE "Both. Come. PLUMERIA is waiting behind the hill. And not a WORD about dumplings."
+		black
+		TWO TONE vanishes
+		LITTLE BIG vanishes
+		light
+		set street grunts gone
+		give Ether "From the restaurant somebody waves and throws you something. It is not a dumpling."
+	trainer DUGAL gentleman#pier @2,30, faces right, sees 2
+		CLAMPERL (Shell Armor; Clamp, Whirlpool, Water Gun, Iron Defense; holding Eviolite)
+		meet "Stop! You have one of those rings! I have had myself hit by every Z-MOVE on AKALA. Only yours is missing!"
+		beaten "MAGNIFICENT! I flew as far as the third bollard!"
+		won: give Max Revive "I always carry one with me. One has to, with a hobby like mine."
+		talk "The one from KIAWE was the warmest. The one from LANA was wet. Yours goes into my diary. With a drawing."
+	trainer SARAH child-f#left @25,39, faces right, sees 2
+		CORSOLA
+		meet "We play kahuna! I am OLIVIA! And you must cry afterwards!"
+		beaten "No, YOU have to cry!"
+		talk "The real OLIVIA cries as well. When a stone gets a scratch."
+	trainer HARPER child-f#right @28,39, faces left, sees 2
+		LUVDISC
+		meet "And I am the OTHER OLIVIA! There are two today!"
+		beaten "Then I'll be HALA tomorrow."
+		talk "SARAH always gets the big flower. Because it is hers."
+	person woman_3#incense @31,13, faces up
+		sells Sea Incense 2000, Lax Incense 5000, Rose Incense 2000, Pure Incense 6000, Rock Incense 2000, Odd Incense 2000, Luck Incense 11000, Full Incense 5000, Wave Incense 2000
+	person HERB SELLER old_woman#herbs @6,13, faces up, until ditto two caught
+		if ditto one caught: "Good against. Everything. Good for. Everything. Buy. Everything."
+		then: sells Heal Powder 300, Energy Powder 500, Energy Root 1200, Revival Herb 2800
+	scene The herb seller   once, talk to HERB SELLER, if ditto one caught and not ditto two caught
+		"You ask for something against a cough. She nods. For a cold. She nods. For a broken kite. She nods."
+		"One of the herbs on the stall blinks as well."
+		battle wild DITTO
+			gone: "It flows away between two bundles of thyme."
+			caught: "The ball smells of thyme."
+			ran: "It flows away between two bundles of thyme."
+		give money 16000
+		set ditto two caught
+		black
+		HERB SELLER vanishes
+		light
+	person old_woman#herbs-real @6,13, faces up, from ditto two caught
+		sells Heal Powder 300, Energy Powder 500, Energy Root 1200, Revival Herb 2800
+	person MASSEUSE woman_2#massage @26,25, faces up, until ditto four caught
+		if ditto three caught: "Lie down. Relax. I have. No bones. YOU have no bones. Relax."
+		daily: heal "She kneads you all through, one after the other, you last. You are two fingers taller."
+		then: "Once a day is enough. Otherwise you won't stand up again."
+	scene Hands without bones   once, talk to MASSEUSE, if ditto three caught and not ditto four caught
+		"She puts her hand on your shoulder. The hand goes on, round the back, and arrives at the other shoulder."
+		battle wild DITTO
+			gone: "It runs down the gutter, humming."
+			caught: "The ball is very relaxed."
+			ran: "It runs down the gutter, humming."
+		give money 24000
+		set ditto four caught
+		black
+		MASSEUSE vanishes
+		light
+	person woman_2#massage-real @26,25, faces up, from ditto four caught
+		daily: heal "There. That was the real thing. It hurts more, doesn't it?"
+		then: "People ask if I could not do it as I did last week. I was not HERE last week."
+	person man#friendship @35,25, faces up
+		if friendship 200: "This one in front? It would walk into the sea for you. Please never ask it to."
+		then: "I hold my hand over it, and I feel... not much yet. A tickle. Walk about together. Eat something."
+	person man#south @24,37, faces up
+		"LANA lives over there on the corner. She told me her father is a WAILORD. He sells nets. I have known him for thirty years." "I am no longer sure."
+	person boy#queue @12,20, faces left
+		"I am queueing for dumplings. There is no queue. I am the first. Nobody has come after me. Is it shut?"
+	person SALON GIRL beauty#salon @salon-girl, faces up
+		before dugtrio shown:
+			if DUGTRIO_ALOLA in the party: "THAT is it! That is the hair! THREE TIMES! Hold still, all of you, I must look at the parting!" "Thank you! Here, that is good for the skin, mine or yours!" ; set dugtrio shown ; give Soft Sand
+			if not DUGTRIO_ALOLA in the party: "I want hair like an ALOLAN DUGTRIO. I have shown the hairdresser a photo. She said: which of the three?" "If only somebody had one with him."
+		then: "I have three partings now. I love every one."
+	person beauty#east @20,16, faces right
+		"I bought an earring from OLIVIA. ONE. She said the other one was not finished being a mountain yet."
+	person woman_1#road @37,37, faces up
+		before plumeria lost: "Young people in black are sitting behind MEMORIAL HILL and let nobody past to the RUINS. OLIVIA is up there and waits for her challengers. She must have finished her book."
+		then: "One can walk up to the RUINS again. I did. Half way. It is steep."
+	person old_man_1#west @9,20, faces left
+		"The lighthouse stands on the north rock. There is a hole in the rock too, one hears digging in it." "I have never seen anyone come out who said why."
+	wild water: SELKID 8
+	wild rods: SELKID 8
+
+	use center @pokemon-center-door
+		use counter()
+		use cafe(Tapu Cocoa)
+		person tourist-m#hall @4,6, faces left
+			trade ZUBAT for POLIWHIRL named SPIN, holding Persim Berry
+				ask "My POLIWHIRL makes me dizzy. The tummy, you know? A ZUBAT has no pattern at all. Shall we swap?"
+				no "I shall go on not looking down."
+				done "How restful. It has no eyes either. We shall get on."
+		person fan-f#hall @11,5, faces down
+			"I came for one night. For the food. That was four kilos ago."
+
 	room Olivia's Shop   ground LAYOUT_ALOLA_KONIKONI_CITY_OLIVIAS_SHOP
 		door @11,1 -> room Olivia's Shop 2F
+		person sinnoh_lady#clerk @5,2, faces down
+			sells Fire Stone 3000, Thunder Stone 3000, Water Stone 3000, Leaf Stone 3000
+		person gentleman#fossils @11,4, faces down
+			sells Skull Fossil 7000, Cover Fossil 7000, Helix Fossil 7000, Claw Fossil 7000, Armor Fossil 7000, Plume Fossil 7000, Dome Fossil 7000, Root Fossil 7000
+		person PROBOPASS PROBOPASS#shop @probopass, faces down
+			once: cry PROBOPASS ; "All the paper clips in the shop hang on its nose. And a bottle. You may have the bottle." ; give Max Potion
+			then: cry PROBOPASS ; "Now a spoon is hanging there."
+		person gentleman#buyer @3,8, faces up
+			"It is our thirtieth. She would like something that lasts." "I had thought of an ONIX."
+		person beauty#buyer @10,7, faces up
+			"This one here SPARKLES. It says: not for sale. It says: I bite. It is a SABLEYE."
+		person OLIVIA olivia#shop @olivia, faces down, from alola champion
+			"The CHAMPION, in my little shop! Try the ring on! No? You have one. How silly of me." "Eat with me tonight. Over there. I pay. I always pay, that is why I need company."
+
 	room Olivia's Shop 2F   ground LAYOUT_ALOLA_KONIKONI_CITY_OLIVIAS_SHOP_2F
+		read @7,5 "On the bedside table lies a book: THE HANDSOME PRINCE AND THE ROCK. The bookmark is at the end. It has been read often."
+		read @2,3 "A photograph. OLIVIA, HALA, NANU, and an old man in a hat. All four are laughing. NANU has his hand in front of the camera."
+
 	room Restaurant   ground LAYOUT_ALOLA_KONIKONI_CITY_RESTAURANT
 		door @14,1 -> room Restaurant 2F
+		person WAITRESS sinnoh_waitress#meals @11,6, faces left
+			choose "KONIKONI's kitchen! What may it be?" Dumplings 500, AKALA plate 1200, Nothing
+				Dumplings 500:
+					if money 500: take money 500 ; heal "Eight dumplings. Everybody gets one and a third. All your POKéMON are full of life."
+					if not money 500: "One dumpling, then. On the house. Do not tell the cook."
+				AKALA plate 1200:
+					if money 1200: take money 1200 ; heal "Rice, fish, something green, something that crackles. Nobody says a word for ten minutes." ; "At the edge of the plate lay one more thing." ; give one of Oran Berry, Sitrus Berry, Lum Berry, Leppa Berry
+					if not money 1200: "That one costs 1200. Look at it, though. Looking is free."
+				Nothing: "Then just sit here for a bit. That does one good as well."
+				leave: "Then just sit here for a bit. That does one good as well."
+		person COOK cook#kitchen @5,3, faces down, until ditto three caught
+			if ditto two caught: "Soup. Soup soup. Soup?"
+			then: "MALLOW's soup? I know the recipe. I keep it in a drawer. With a lock."
+		scene The pinker soup   once, talk to COOK, if ditto two caught and not ditto three caught
+			"He stirs. You look into the pot. It is empty, and he stirs with his hand. The hand IS a ladle."
+			battle wild DITTO
+				gone: "It pours itself out of the window. It has left its apron on the hook."
+				caught: "Even in the ball it is still stirring."
+				ran: "It pours itself out of the window. It has left its apron on the hook."
+			give money 20000
+			set ditto three caught
+			black
+			COOK vanishes
+			light
+		person cook#kitchen-real @5,3, faces down, from ditto three caught
+			"I was on holiday. Two weeks. They say the soup was marvellous. I am trying not to take it personally."
+		person man#guest @9,7, faces up
+			"I order number four. I get number seven. It is always number seven, and it is always right."
+		person MALLOW mallow#restaurant @mallow, faces down, here if mallow trial and not ilima petal
+			before alola champion: "There you are! Sit! Eat! Dad cooks, so nothing can happen to you!"
+			then: "The CHAMPION eats at OURS! I am hanging up a plate with your name on it!"
+		person OLIVIA olivia#table @13,7, faces up, here if badge AKALA STAMP
+			daily: "Sit down, darling. I have ordered for two. I always order for two." ; heal "She tells of a rock that she loves. It is a sad story, with a good end. The food is very good." ; give Heart Scale
+			then: "Tomorrow again? I do not mind asking twice."
+		person LANA lana#restaurant @lana, faces up, here if alola champion and not mina petal
+			"This is number eleven. It is fish. I knew it. Not THE fish. A fish."
+		person KIAWE kiawe#restaurant @15,8, faces up, here if alola champion and not mina petal
+			"A little more pepper. A little more. More. ...Water, please."
+
 	room Restaurant 2F   ground LAYOUT_ALOLA_KONIKONI_CITY_RESTAURANT_2F
+		person MALLOW'S DAD man#dad @father, faces left
+			once: "You are the one who ate the whole bowl! In the jungle! And you are STANDING here!" "Whoever survives my daughter's cooking has teeth of iron. This one here fits you, then." ; give Dragon Fang
+			before alola champion: "Her mother could cook. She cooked with her eyes shut. MALLOW does it like her. Only the eyes, though."
+			before dessert given: "CHAMPION! Now it's time for DESSERT! From the good cupboard!" ; set dessert given ; give Whipped Dream ; give Sachet
+			then: "She has got better. The spoon no longer dissolves."
+
 	room Lana's House   ground LAYOUT_ALOLA_KONIKONI_CITY_LANAS_HOUSE
+		person little_girl#sister-one @5,5, faces right
+			"Has LANA told you about the KYOGRE in the bath? It is TRUE. We were there. It was a small one."
+		person little_girl#sister-two @0,5, faces right
+			"When LANA lies her ears wiggle. Do not tell her that we know."
+		trainer LANA lana#home @lana, faces down, here if burnet heard and not ilima petal
+			CHINCHOU (Volt Absorb; Electro Ball, Bubble Beam, Thunder Wave), SHELLDER (Shell Armor; Supersonic, Icicle Spear, Water Gun), ARAQUANID (Water Bubble; Bubble Beam, Bug Bite, Bite)
+			meet "Oh. A guest. I have just caught a sea monster. It is in the kitchen." "...That was a joke. The kitchen is upstairs. Shall we fight? The little ones would like to watch."
+			beaten "Splash. That is all I have to say."
+			won: give Deep Sea Tooth "I fished these two up. One is sharp and one is round." ; give Deep Sea Scale
+			talk "The sea monster is a teapot. It looks like one, though. Like a sea monster."
+
 	room Machine Shop   ground LAYOUT_ALOLA_KONIKONI_CITY_MACHINE_SHOP
+		person scientist#machines @5,2, faces down
+			sells TM Bulk Up 10000, TM Venoshock 10000, TM Aerial Ace 10000, TM Double Team 10000, TM Low Sweep 10000, TM Steel Wing 10000, TM Shadow Claw 10000, TM Bulldoze 10000, TM Dragon Tail 10000
+		person youngster#machines @9,4, faces up
+			"I am saving for BULK UP. For me, not for a POKéMON."
+
 	room Salon   ground LAYOUT_ALOLA_KONIKONI_CITY_SALON
+		person beauty#hairdresser @7,5, faces left
+			before kiawe trial: "Tips only? Everybody says that. Then they see the photo of KIAWE."
+			then: "You have singed your fringe. You were at KIAWE's. Sit down. That is the third this week."
+		person lass#salon @3,8, faces left
+			"I have been waiting for so long that my hair has got long."
+		person DUGTRIO DUGTRIO_ALOLA#salon @dugtrio-seat, faces up
+			cry DUGTRIO_ALOLA ; "The best customer in the house. It is having all three done."
+
 	room Photo Club   ground LAYOUT_ALOLA_KONIKONI_CITY_PHOTO_CLUB
+		person cameraman#club @9,6, faces up
+			before photo taken: "Welcome to the PHOTO CLUB! We take your picture with the first one in your team! For nothing! We only need people who can sit still!" "One, two... CLICK! Your POKéMON blinked. YOU blinked. It is perfect." ; set photo taken ; give Silk Scarf "And the scarf from the costume box. It suits it."
+			then: "Your picture hangs in the window. People ask who the one next to the POKéMON is."
+		person woman_1#club @1,4, faces down
+			"The costumes are over there. The MIMIKYU one is popular. The real MIMIKYU has asked for it back."
+		person lass#club @10,7, faces up
+			"I am the one who shouts LOOK HERE and squeaks the duck. It is a responsible job."

@@ -1,7 +1,38 @@
+# Pink stone in the evening light. Outside waits a kahuna with a broken heart and hard fists, and inside a butterfly.
 place Ruins of Life   kind route, ground LAYOUT_ALOLA_RUINS_OF_LIFE
 	south -> Akala Outskirts, offset -4
 	door @ruins-door -> room Inner
 
+	badge AKALA STAMP
+	fly @fly-landing
+	sign @ruins-sign "RUINS OF LIFE." "SHE HEALS WHAT IS HURT. SHE DOES NOT ASK HOW MUCH."
+	leader OLIVIA olivia @olivia, faces down
+		ANORITH (Battle Armor; Bug Bite, Smack Down, Metal Claw, Aqua Jet), LILEEP (Suction Cups; Giga Drain, Ancient Power, Brine, Ingrain), LYCANROC_MIDNIGHT (Keen Eye; Rock Slide, Bite, Counter, Sucker Punch; holding Hard Stone)
+		meet "Oh! Somebody has come! And so well dressed! Wait, I must straighten my hair." "I am the kahuna of AKALA. And I sell earrings. People think the one is hard and the other soft. It is just the other way about." "Stones break slowly, {player}. Hearts break quickly. I have got a lot of practice at both. Come, darling. Break me!"
+		beaten "Right through the middle. How beautiful!"
+		won: "The stamp of AKALA. My grandmother drew it. It is a flower, or a fist. She never told anybody." ; badge ; "And the ROCKIUM Z. In with it! Arms like a wall, and then the wall comes DOWN." ; give Hard Stone ; give TM Rock Slide ; give TM Stone Edge ; "Every kahuna has lost to you with a smile. We only have two more. NANU does not smile." ; "A gentleman in green glasses left a card for you with me. The gate to the big hotel in HEAHEA is open to you now. I did not like his shoes. Look after yourself."
+		talk "I come up here in the evenings, when the shop is shut. TAPU LELE throws a bit of light on me. It does not help with the heart. But the hair shines."
+		rematch daily, team GIGALITH, PROBOPASS, RELICANTH, CARBINK, ARMALDO, LYCANROC_MIDNIGHT or ANORITH, LILEEP, LYCANROC_MIDNIGHT
+			ask "Do you want to break my heart again? Then come, darling."
+			beaten "Oh, you are GOOD at it!"
+	person HAU hau#ruins @hau, faces left, here if plumeria lost and not list signed
+		before AKALA STAMP: "OLIVIA hugged me before the fight. And after it. In between she flattened me." "I got the stamp in the end! At the third try! You will manage it at the first, I bet!"
+		then: "Two stamps each! We are HALF WAY! I must tell GRANDPA! And eat something! At the same time!"
+	person LILLIE lillie#ruins @10,12, faces up, here if plumeria lost and not list signed
+		before AKALA STAMP: "I read about this place to NEBBY. NEBBY fell asleep. It snores stars."
+		then: "You were quite calm. I counted my breaths for you." "NEBBY has got heavier. Or I have got tired. It is so quiet these days."
+	person old_man_2#court @7,14, faces up
+		"I come because of my knee. I sit here for an hour, and then it goes. The knee, I mean. It goes."
+
 	room Inner   ground LAYOUT_ALOLA_ROOM_RUIN_INNER
+		read @4,16 "A picture: a butterfly over a field of people, all lying down. Scales fall on them like snow." "On the next picture they are standing. On the one after that they are DANCING, and cannot stop."
+		read @7,16 "Somebody has written on the stone, long ago: ENOUGH IS ENOUGH, TAPU LELE."
+
 	room Altar   ground LAYOUT_ALOLA_ROOM_RUIN_ALTAR
+		standing TAPU LELE @7,9, here if alola champion
+			"Pink dust falls from above. Your bruise from yesterday has gone. So has the button from your shirt."
+			"TAPU LELE hovers over the altar and smiles. Nobody can say what at."
+			cry TAPU_LELE
+			fight, boss
+				ran: "She waves you goodbye with both shells. She thinks it was a game. It was."
 	stairs Inner@altar-door <-> Altar@mat

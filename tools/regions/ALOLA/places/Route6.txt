@@ -1,6 +1,71 @@
+# Straight Street. It goes south, and it goes south, and it goes south.
 place Route 6   kind route, ground LAYOUT_ALOLA_ROUTE6
 	south -> Heahea City East, offset -34
 	north -> Paniola Ranch, offset -60
 	west -> Paniola Town East Yard, offset 6
 	east -> Royal Avenue, offset 14
 
+	sign @ranch-sign "NORTH: PANIOLA RANCH." "SOUTH: MORE ROAD."
+	sign @avenue-sign "EAST: ROYAL AVENUE." "PLEASE WALK, DO NOT WRESTLE, UNTIL YOU ARE INSIDE."
+	sign @city-sign "SOUTH: HEAHEA CITY." "NORTH: MORE ROAD."
+	person HAPU hapu#road @hapu-stands, faces right, here if lana trial and not hapu helped
+		"Step back, lad. He has a kick like a barn door."
+	person MUDSDALE MUDSDALE#road @mudsdale, faces right, here if lana trial and not hapu helped
+		cry MUDSDALE
+	person GRUNT skull-m#road @grunt-stands, faces left, here if lana trial and not hapu helped
+		"Yo, granny! That horse goes with US!"
+	scene HAPU and her MUDSDALE   once, step on @14,28..@14,32, if lana trial and not hapu helped
+		GRUNT "Yo, granny! Hand over the horse! We are tired of walking!"
+		HAPU "I am twelve. And he is not a horse. He is MUDSDALE, and he weighs as much as your whole gang."
+		cry MUDSDALE
+		GRUNT "It... it LOOKED at me, yo."
+		HAPU "You there, in the cap. You are standing about anyway. Would you be so good? If HE does it, there will be a hole in the road."
+		GRUNT "Oh no. It is the CAP. Why is it always the CAP?"
+		battle GRUNT#road (DROWZEE, SCRAGGY)
+			beaten "Yo! We will walk! We LIKE walking!"
+		black
+		GRUNT vanishes
+		light
+		HAPU faces you
+		HAPU "Neatly done. Alola. I am HAPU, from PONI. I am here to look around. My grandfather used to say: whoever has only seen one island has not seen that one either."
+		HAPU "You are on your way to KIAWE? He will be at that dome over there, with the masks. I do not go in. MUDSDALE takes everything there for real."
+		HAPU "We shall meet again. One always meets again on islands."
+		set hapu helped
+		black
+		HAPU vanishes
+		MUDSDALE vanishes
+		light
+	trainer JEN office @15,13, faces left, sees 3
+		JIGGLYPUFF
+		meet "I am taking the straight way to work! It takes TWO HOURS!"
+		beaten "Now I shall be late. Oh no. How sad."
+		talk "JIGGLYPUFF sings on the way there, and I sleep on the way back."
+	trainer FUMIKO child-f @9,17, faces right, sees 3
+		IGGLYBUFF
+		meet "BOING! BOING! That is all we can do!"
+		beaten "Boing."
+		talk "Mum says I must not bounce him on the road. I only bounce him a BIT."
+	trainer WILLIAM breeder-m @17,22, faces left, sees 4
+		BOUNSWEET, MAREEP
+		meet "One smells of fruit, one smells of thunder! I smell of neither!"
+		beaten "I smell of defeat."
+		talk "BOUNSWEET sleeps in the wool. In the morning she sticks out in every direction."
+	trainer BRITTNEY beauty @9,23, faces right, sees 4
+		CUBONE
+		meet "He will not take the skull off for photographs. I respect that."
+		beaten "He cried under it. You cannot see it, but I can."
+		talk "I sing to him in the evening. His mother's song. I have made it up. He knows that."
+	trainer MAIKA dancer @15,46, faces left, sees 4
+		ORICORIO_SENSU
+		meet "Step, step, turn, and YOU!"
+		beaten "And bow."
+		talk "The road is so straight that one can close one's eyes while dancing. For two hours."
+	person backpacker#south @11,58, faces up
+		"Is there a bend up there? No? I had hoped for a bend."
+	item Revive @23,4
+	item Rare Candy @3,22
+	hidden Carbos @3,53
+	hidden X Speed @24,53
+	rock @6,22
+	rock @6,23
+	wild grass: LILLIPUP 25, PIKIPEK 20, MUDBRAY 10, GRUBBIN 10, ORICORIO 10, IGGLYBUFF 10, KIRICORN 6, DORSOIL 6, RATTATA_ALOLA 5, EEVEE 5, YUNGOOS 5, UMBREON 1, JIGGLYPUFF 1, ESPEON 1, HAPPINY 1

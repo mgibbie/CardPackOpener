@@ -1,10 +1,92 @@
+# The yellow tower, a blue lagoon, and two people who ask very politely for a fight.
 place Heahea City Hotel Grounds   kind town, ground LAYOUT_ALOLA_HEAHEA_CITY_HOTEL_GROUNDS, section Heahea City
 	south -> Heahea City, offset 0
 	west -> Heahea Beach, offset 0
 	door @tide-song-hotel-door -> room Tide Song Hotel
 
+	sign @hotel-sign "TIDE SONG HOTEL." "THE LAGOON OPENS AT SEVEN. THE LAGOON HAS NOT BEEN TOLD."
+	sign @beach-sign "HEAHEA BEACH." "SAND THIS WAY."
+	person SINA sina @7,17, faces down, until zygarde pair beaten
+		"One moment. We would like to ask you something. DEXIO always forgets what."
+	person DEXIO dexio @9,17, faces down, until zygarde pair beaten
+		"It was my turn to ask. SINA always asks too early."
+	scene Two agents from KALOS   once, step on @7,19..@9,19, until zygarde pair beaten
+		SINA "Stop, please. Bonjour. I am SINA, and that is DEXIO. We work for PROFESSOR SYCAMORE, in KALOS."
+		DEXIO "We are here in secret."
+		SINA "DEXIO. If one says it, it is not a secret any more."
+		DEXIO "We are here in secret NO LONGER. The professor writes that the CHAMPION of KALOS has a red cap. So: we must check the cap."
+		choose "Which of us will you check it with?" SINA, DEXIO
+			SINA:
+				SINA "Me? Good taste. DELIBIRD, GLACEON, up with you!"
+				battle SINA (SMOOCHUM, DELIBIRD, GLACEON)
+					beaten "It is the cap. Without a doubt."
+			DEXIO:
+				DEXIO "Me? Very well. I shall take my gloves off. No, I shall leave them on."
+				battle DEXIO (MIME_JR, SLOWPOKE, ESPEON)
+					beaten "It is the cap. I shall write that down."
+			leave:
+				DEXIO "Oh. Then I. I do not mind being the one who is left over."
+				battle DEXIO#over (MIME_JR, SLOWPOKE, ESPEON)
+					beaten "It is the cap. I shall write that down."
+		SINA "The professor sends you his love, and this. He says you will know what to do with it."
+		give Full Restore
+		DEXIO "We shall go on looking about. In secret."
+		set zygarde pair beaten
+		black
+		SINA vanishes
+		DEXIO vanishes
+		light
+	person swimmer-m#lagoon @16,15, faces down
+		"The sea is over there. But here one can order a drink."
+	person man_2#path @9,23, faces up
+		"I have booked the room with the smallest window. It cost the most." "They say that is called modern."
+	person tuber_f#beach @3,20, faces left
+		"Mum is by the lagoon and dad is on the beach. I am in the middle. I am the POST."
+	person beauty#door @16,14, faces down
+		"A bellhop carried my suitcase to my room and then sang to it."
+	person bug_catcher#hedge @5,13, faces right
+		"The hedge has more POKéMON in it than the whole ROUTE 4! They are all asleep, though."
+
 	room Tide Song Hotel   ground LAYOUT_ALOLA_HEAHEA_CITY_HOTEL_GROUNDS_TIDE_SONG_HOTEL
 		door @lift-2f -> room Tide Song Hotel 2F@lift
 		door @lift-3f -> room Tide Song Hotel 3F@lift
+		person LILLIE lillie#lobby @9,9, faces right, here if akala reached and not gladion met
+			"They have given NEBBY its own towel. They think it is a hat." "I shall read a bit. HAU has already gone. You can hear where he is. One just goes after the crumbs."
+		person beauty#desk @11,4, faces down
+			before looker called: "Welcome to the TIDE SONG. Breakfast is until ten. The tide is until four."
+			then: "A gentleman in a long coat asked here if we had seen anything UNUSUAL." "I showed him the bill for the lagoon."
+		person bellhop#hall @18,6, faces down
+			if MAGMAR in the party and not magmar shown: "Is that... may I warm my hands? Only for a moment?" "Twenty years of carrying suitcases in the night wind. Thank you. Here, it still glows a little." ; set magmar shown ; give Charcoal
+			before magmar shown: "I carry suitcases at night, from the harbour. My fingers are like ice." "I wish I might once meet a MAGMAR. They glow. They say it is like standing in front of an oven."
+			then: "My fingers have been warm ever since. I think that is called being happy."
+		person collector#guest @11,9, faces left
+			"I collect autographs of POKéMON. I have a SNORLAX here. It is a dent."
+		person dancer#letter @6,9, faces left
+			if dancer letter found and not dancer letter handed: "THE LETTER! Where... in the sea? All this time? He wrote that he would wait on the beach." "WHICH beach? There are four! Oh, I shall simply dance on all of them. Thank you!" ; set dancer letter handed ; give Heart Scale
+			before dancer letter handed: "Somebody meant to write to me. On the beach, in a bottle, very romantic." "It has not come. That is the trouble with romantic."
+			then: "Two beaches done, two to go. My feet hurt, and I have never been so happy."
+		trainer CHAD fan-m#flareon @20,8, faces left, from masters asked
+			FLAREON
+			meet "KAGETORA? The old man with the whistle? He taught me to keep warm!" "Up, FLAREON! We have company!"
+			beaten "Warm? I am BOILING!"
+			talk "I shall pay for my room and go. FLAREON has already packed. It is all a bit singed."
+			won: set chad found
+		read @4,3 "The breakfast buffet. Somebody has taken all of the malasadas and left a note." "SORRY. H."
+
 	room Tide Song Hotel 2F   ground LAYOUT_ALOLA_ROOM_GUEST_FLOOR
+		person old_woman#west @3,3, faces down
+			once: "The bellhop put me in the wrong room, and I like it better here. Do not tell anybody." "Here. It lay under the pillow. They call that service." ; give Revive
+			then: "The person whose room this is has slept in mine since Monday. We nod to each other."
+		person schoolgirl#music @8,4, faces down
+			"This is the music room. It has one drum and no neighbours. No longer."
+		person tourist#window @11,4, faces up
+			"The sea, the sea, the sea. And there, quite small, somebody dancing on the beach."
+
 	room Tide Song Hotel 3F   ground LAYOUT_ALOLA_ROOM_GUEST_FLOOR
+		person IOSEFO old_man_2#west @3,3, faces down
+			before three friends asked: "I had three friends once. We had one boat, one shirt and one dream. The dream was a bigger boat." "I am old now, and I have a balcony. If only they knew where I live! One is always on the BEACH, one down at the DOCK, and one never got past the APPAREL SHOP." ; set three friends asked
+			if beach friend told and dock friend told and shop friend told and not three friends told: "They have come! All three! With no towels, no apology and the same shirts!" "You did that. Take this, it grew on our boat. After it had sunk." ; set three friends told ; give Revival Herb
+			before three friends told: "One on the BEACH, one at the DOCK, one in the APPAREL SHOP. If they are still alive. They are. I can hear them laughing in the evenings."
+			then: "Look out of the window. Over there. That red one. We are going to buy it."
+		person woman_3#east @11,4, faces down
+			"I ordered silence for my room. They brought it on a tray."

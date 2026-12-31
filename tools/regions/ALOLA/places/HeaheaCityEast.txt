@@ -1,3 +1,4 @@
+# The quiet end of the street: offices, a laboratory with a view of other worlds, and a bridge with a gate.
 place Heahea City East   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY_EAST, section Heahea City
 	west -> Heahea City, offset 0
 	north -> Route 6, offset 34
@@ -5,11 +6,171 @@ place Heahea City East   kind city, ground LAYOUT_ALOLA_HEAHEA_CITY_EAST, sectio
 	door @dimensional-research-lab-door -> room Dimensional Research Lab
 	door @office-block-door -> room Office Block
 
+	sign @bluff-sign "THE BLUFF." "DOWN THE STEPS TO THE WATER." "UP THE STEPS AGAIN, SADLY."
+	sign @office-sign "OFFICES." "1: PLEASE WAIT. 2: THE MAKERS. 3: THE OTHERS."
+	sign @laboratory-sign "DIMENSIONAL RESEARCH LABORATORY." "PLEASE WIPE YOUR FEET. BOTH SIDES."
+	sign @route-6-sign "ROUTE 6." "STRAIGHT ON. AND ON."
+	sign @bridge-sign "HANO GRAND RESORT, OVER THE BRIDGE." "SHOES REQUIRED. SHIRTS PREFERRED."
+	sign @quay-sign "EAST QUAY." "BENCH TO THE LEFT. HORIZON TO THE RIGHT."
+	sign @garden-sign "THE CITY GARDEN." "THE FOUNTAIN IS NOT A WISH. IT IS PLUMBING."
+
+	# ---- a man and a very long dog, until LANA's trial
+	person STOUTLAND STOUTLAND @stoutland, faces up, until lana trial
+		cry STOUTLAND ; "It lies across the street and sighs." "Its moustache lies a bit further on."
+	person KEONE man_2#owner @stoutland-owner, faces up, until lana trial
+		before gladion met: "He is asleep. When he is asleep he is asleep." "ROUTE 6? Go round by the ranch, there is another road there. Well. There ought to be."
+		then: "He smells rain, up by the lakes. He does not get up before it is over." "LANA always makes such weather."
+	shut @choke-lana-street, back down, until lana trial by KEONE "Do not climb over him. He dreams, and then he kicks."
+
+	# ---- the bridge to the resort
+	person PORTER bellhop#bridge @51,13, faces down
+		before list signed: "The resort is for guests on the list. I have the list. You are not on it." "OLIVIA writes the list, as it happens."
+		then: "Good day! You are at the very top. In OLIVIA's writing. She has drawn a rock next to it."
+	shut @choke-olivia, back left, until list signed by PORTER "I am sorry. Only guests on the list."
+	scene A gentleman in green glasses   once, step on @48,14..@48,16, if AKALA STAMP and not list signed
+		FABA enters from east to @50,15
+		FABA "Stop. Do not tell me. A red cap. You are the one."
+		you face right
+		FABA "I am FABA. Branch chief of the AETHER FOUNDATION. There is only one branch chief. I mention it because people ask."
+		FABA "We look after POKéMON in need. OLIVIA tells me that you are capable. I decide for myself who is capable."
+		FABA "...You are capable. I have decided it. Come to the resort, to the very end, where the water begins. I wish to invite you to something WHITE."
+		FABA "Porter! The list!"
+		FABA leaves east
+		set list signed
+
+	person little_girl#garden @39,25, faces left
+		"There is a fish in the fountain. I put it there. Shh."
+	person schoolboy#street @15,20, faces right
+		before burnet heard: "I would like to work in the laboratory. They have a machine with a hole in it." "In the MIDDLE. Where the hole should not be."
+		then: "You were on the third floor? Was the hole on?"
+	person woman_1#bluff @6,14, faces left
+		"I count the steps down to the water every morning. Today there were more."
+	person gentleman#office @29,15, faces left
+		"I own a third of this office block. Nobody will tell me which third."
+	person scientist#door @38,16, faces up
+		before burnet heard: "PROFESSOR BURNET has not slept since Tuesday. She says she did sleep, but somewhere else."
+		then: "She calls you a FALLER in her notes. No, that is a compliment. I believe."
+	person fisher#south @35,31, faces down
+		"One can fish here straight out of the garden." "My wife says I work too much."
+	person woman_2#quay @18,28, faces up
+		"I missed the ferry. It was on time. How rude."
+	person fan-f#route @48,18, faces right
+		"Behind that gate there is a hotel with a golf course ON THE ROOF." "My husband says: next to it. My husband has no imagination."
+	person office#walk @8,13, faces right
+		"Fourteen thousand steps a day, says my doctor." "I walk back and forth here. Nobody said the steps had to go anywhere."
+	person beauty#wall @26,28, faces down
+		"The sea is quite flat here. As if ironed." "They iron everything in HEAHEA."
+	person boy#north @44,9, faces up
+		before lana trial: "I threw him a stick. He looked at the stick. Then he looked at me."
+		then: "He got UP! He just got up and went home! It was so QUIET suddenly."
+	person old_woman#garden @34,23, faces right
+		"I have sat here since there were only palms. The palms were better listeners." "Sit down. You look as if you walk a lot."
+	item Big Mushroom @36,6
+	hidden Super Repel @42,15
+
 	room Dimensional Research Lab   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_DIMENSIONAL_RESEARCH_LAB
 		door @lift -> room Dimensional Research Lab 3F@lift
+		person scientist#desk @8,4, faces down
+			before mallow trial: "PROFESSOR BURNET is upstairs, among the holes. She is only in for people who have all three trials."
+			before burnet heard: "Third floor. The lift is over there. If it stops at the fourth, please do not get out." "There is no fourth."
+			then: "The lift stopped at the fourth yesterday. We have put a plant in front of it."
+		person sinnoh_scientist_f#west @3,3, faces left
+			"We measure how thin the air is. Not up there. HERE. Between this and the other thing."
+		person woman_1#visitor @5,9, faces left
+			"I only wanted to ask the way to the hotel. That was three hours ago." "Now I know what a WORMHOLE is."
+		person schoolboy#lift @14,10, faces up
+			"I am an intern! I am allowed to press the button. ONLY the button."
+		read @1,7 "A shelf: HOLES, VOLUME ONE. HOLES, VOLUME THREE."
+
 	room Dimensional Research Lab 3F   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_DIMENSIONAL_RESEARCH_LAB_3F
+		person BURNET burnet @burnet, faces down
+			before mallow trial: "Oh! Hello! You have come too early. Or I am too late. It is always one of the two up here." "Come back when all three captains have finished with you."
+			before burnet heard: "There you are. Come, come here to the ring."
+			before AKALA STAMP: "Now you know more than most people in this city. Do not worry. Worrying is my job." "OLIVIA has the tunnel open for you."
+			before alola champion: "My husband trains in the cellar at night, with a sack over his head. He believes I do not know." "Please, do not tell him that I know. It makes him so happy."
+			then: "NECROZMA. A thing that has lost its light and looks for it everywhere. I have written nine hundred pages. The first sentence is the best."
+		person LILLIE lillie#ring @5,8, faces right, here if mallow trial and not burnet heard
+			"The professor's wife sent for me too. NEBBY is quite still. It knows this room."
+		scene PROFESSOR BURNET's ring   once, step on @7,9..@9,9, if mallow trial and not burnet heard
+			BURNET "This is it, my ring. Do not lean on it. An intern leaned on it once. He was back by the evening, but his shoes were not."
+			BURNET "I am BURNET. My husband is called KUKUI, and he sends you his regards. He has a black eye. From a POKéMON, he says."
+			BURNET "Now. Between our world and others there is a skin. Now and then it tears. We call the tear an ULTRA WORMHOLE."
+			BURNET "Things come through. Strong things, and frightened things. In the old stories they are called beasts. I would rather say: ULTRA BEASTS. It sounds as if one knew something."
+			LILLIE "And... things that can OPEN such a hole?"
+			BURNET "In the oldest story, two did that. The beast that calls the sun, and the beast that calls the moon. Nobody has seen them for ages. Why do you ask?"
+			LILLIE ...
+			LILLIE "Only because. I read a lot."
+			"The bag on her shoulder hiccups. LILLIE coughs, very loudly."
+			BURNET "Three times this year my needles have jumped. Always in ALOLA. Somebody is TEARING at that skin, {player}. From this side."
+			BURNET "You go everywhere and you see everything. If the sky ever looks torn: tell me. And then run. In that order."
+			BURNET "Take this. It lay beside the ring one morning. It does not come from here, and it does good to whoever holds it."
+			give Reveal Glass
+			set burnet heard
+			LILLIE "I shall stay here a while and read. {player}? Please do not say anything. About the bag."
+			LILLIE goes home
+		person LILLIE lillie#reading @12,4, faces right, here if burnet heard and not plumeria lost
+			"Here it says: THE BEAST THAT CALLS THE SUN CAME AS A LITTLE CLOUD." "...I have read that line eleven times."
+		person scientist#screens @3,4, faces up
+			"This line is ALOLA. This line is everything else. They ought not to touch."
+		person sinnoh_scientist_f#log @13,8, faces down
+			before light back: "02:14. Needle jumps. 02:15. Coffee jumps. 02:16. I jump."
+			then: "The needle points straight at you, you know. All day. I have turned the machine round now. It is politer."
+
 	room Office Block   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_OFFICE_BLOCK
 		door @stairs -> room Office Block 2F@stairs-down
+		person office#wait @9,3, faces down
+			"I have an appointment on the second floor. With the MAKERS." "I am to tell them what I wish for. I have a list. It is one word."
+		person surfer#wait @2,6, faces down
+			"The surfing club is on the third. They wear TIES up there, man."
+		person man#board @11,7, faces up
+			"PLEASE WAIT HERE, says the board. It does not say for what."
+		person woman_2#sofa @5,6, faces left
+			"I only come here for the sofa."
+		read @board "FLOOR 2: THE MAKERS OF GAMES. FLOOR 3: AETHER FOUNDATION, SURFING CLUB." "FLOOR 4: THIS LINE HAS BEEN LEFT BLANK ON PURPOSE."
+
 	room Office Block 2F   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_OFFICE_BLOCK_2F
 		door @stairs-up -> room Office Block 3F@stairs
+		person MORIMOTO sinnoh_worker#desk @8,9, faces down, until alola champion
+			"I drew something small once, at the very end, when there was hardly any room left." "It got out."
+		trainer MORIMOTO sinnoh_worker#fight @7,9, faces down, from alola champion, class Game Maker
+			GENGAR, MACHAMP, DRAGONITE, KANGASKHAN, SNORLAX, JOLTEON
+			meet "A CHAMPION! Then I may take off my lanyard!" "I have been testing these for twenty years. They have no more bugs. Only teeth."
+			beaten "Works as intended. Unfortunately."
+			talk "Tomorrow again. I have a build that nobody has seen."
+			won: give Amulet Coin
+			rematch daily, team GENGAR, MACHAMP, DRAGONITE, KANGASKHAN, SNORLAX, JOLTEON
+				ask "Again? I have changed one number since yesterday."
+				beaten "It was the wrong number."
+		person IWAO sinnoh_guitarist#desk @11,9, faces down
+			"I write the sounds. That one, when you walk into a wall? Mine." "I am very sorry."
+		person DIRECTOR gentleman#office @5,4, faces up
+			if not seen 300: "We have worked on this world for a very long time. There are corners even I have never been to." "Come back when you have seen three hundred kinds. I would love to talk to somebody who has."
+			before director pleased: "Three hundred! And you have looked at every one of them, have you not? One can tell from your shoes." "This is for people who look closely." ; set director pleased ; give Lucky Egg
+			then: "Is there anything one could do better? No, wait. Write it on that board there. The big one."
+		person man#coffee @8,6, faces up
+			"I am the one who decides how far a REPEL goes." "I walked it myself. I got tired."
+		person beauty#tester @11,10, faces left
+			"I am paid to walk against every wall in the world. This one is fine."
+		read @drinks
+			once: "A drinks machine. LEMONADE, says the button. The button is stuck, and the lemonade is not." ; give Lemonade
+			then: "The machine hums, content."
+
 	room Office Block 3F   ground LAYOUT_ALOLA_HEAHEA_CITY_EAST_OFFICE_BLOCK_3F
+		person AETHER WORKER aether-f#office @3,3, faces down
+			before paradise visited: "The AETHER FOUNDATION looks after POKéMON nobody looks after." "We have a leaflet. And a telephone. And a very white carpet."
+			before lusamine lost: "MADAM PRESIDENT herself has telephoned! About you! I stood up while I spoke to her."
+			then: "WICKE rings every morning now and asks if we have slept." "Nobody ever asked us that before."
+		person LEFT BALL ITEM_BALL#left @5,7, until old ball carried
+			"A ball on a white cloth, very worn. There is a card beside it."
+		scene The ball nobody fetched   once, talk to LEFT BALL, until old ball carried
+			AETHER WORKER "That was handed in. It belonged to an old trainer, who died this spring. There is a DARTRIX inside, and it will not come out."
+			AETHER WORKER "There is a son. In MALIE CITY, on ULA'ULA. He does not answer our letters. If you should ever get there..."
+			"You take the ball. It is quite light, and it is warm."
+			set old ball carried
+			LEFT BALL vanishes
+		person man#aether @3,7, faces up
+			"I came to give something away. A METAPOD. It was too exciting for me."
+		person surfer#office @11,6, faces down
+			if ulaula beach and poni beach and not surf prize given: "HEAHEA, ULA'ULA, PONI! You have stood on every one! And your hair looks like it, too!" "There's a little fellow here who can't sit still in an office. He knows the waves better than I do. He is yours." ; set surf prize given ; give pokemon PIKACHU
+			before surf prize given: "The surfing club. We surf Mondays, Wednesdays and whenever nobody is looking." "Go round all the beaches with MANTINE and come back. Then we'll talk, man."
+			then: "One day the sea will be paperwork too. But not today."

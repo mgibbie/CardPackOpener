@@ -1,5 +1,48 @@
+# A wooded slope between the city of ties and the town of hats.
 place Route 4   kind route, ground LAYOUT_ALOLA_ROUTE4
 	south -> Heahea City, offset -22
 	north -> Pikachu Valley, offset -18
 	north-2 -> Paniola Town, offset 8
 
+	sign @route-sign "ROUTE 4." "PANIOLA TOWN AT THE TOP. TAKE OFF YOUR TIE."
+	sign @fork-sign "LEFT: PIKACHU VALLEY. YES, REALLY." "RIGHT: PANIOLA TOWN."
+	trainer JODY bellhop @16,37, faces down, sees 3
+		FOMANTIS, DRIFLOON
+		meet "My day off! I carry NOTHING today!"
+		beaten "May I at least carry your bag?"
+		talk "I walked up here to rest. Then I carried a stranger's rucksack up. I cannot help it."
+	trainer BRYAN collector @38,20, faces left, sees 4
+		MUNCHLAX, BAGON
+		meet "I collect jaws! A big one, and one that is still growing!"
+		beaten "Both shut."
+		talk "BAGON jumps off every rock up here. I hold my breath. He holds his too."
+	trainer SCOTTY tourist-m @12,22, faces down, sees 2
+		RATTATA
+		meet "I brought this RATTATA from KANTO! And everybody here says: how EXOTIC!"
+		beaten "At home nobody ever looked at him."
+		talk "He gets fan letters now. He eats them."
+	trainer PERDITA tourist-f @24,8, faces right, sees 3
+		MEOWTH, FURFROU
+		meet "My holiday photos are all of my MEOWTH. The islands are behind him!"
+		beaten "You have to see the one with the volcano. You can see an ear."
+		talk "I have been here for three weeks. I think it is an island."
+	trainer ERNIE cook @5,13, faces right, sees 3
+		CUTIEFLY
+		meet "I am looking for honey for the dessert! She knows where it is, and she will not say!"
+		beaten "She still will not say."
+		talk "Dessert today is an apple."
+	person woman_1#ledge @13,30, faces down
+		"One can jump down from up there, but not up again." "I found that out yesterday. I live here now."
+	person EEVEE EEVEE @30,14, wanders 1
+		cry EEVEE ; "It looks at you as if it had not yet made up its mind about anything."
+	item Great Ball @31,37
+	item Tiny Mushroom @42,36
+	item Revive @42,18
+	item Dire Hit @8,27
+	item Energy Root @5,19
+	hidden Super Potion @13,7
+	hidden Dire Hit#at-17-18 @17,18
+	hidden Big Mushroom @43,9
+	berry Rawst @31,3
+	berry Aspear @32,3
+	wild grass: LILLIPUP 25, MUDBRAY 20, PIKIPEK 20, IGGLYBUFF 10, GRUBBIN 10, CRABRAWLER 8, MINICORN 6, WOOLAM 6, YUNGOOS 5, EEVEE 5, RATTATA_ALOLA 5, JIGGLYPUFF 1, ESPEON 1, HAPPINY 1, UMBREON 1

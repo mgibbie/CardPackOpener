@@ -73,7 +73,7 @@ place Hau'oli Outskirts   kind town, ground LAYOUT_ALOLA_HAUOLI_OUTSKIRTS
 			before room lent: "You must be the guest. KUKUI is outside somewhere. He never uses the door."
 			once: "Sit! Eat! You are LEILANI's guest, and LEILANI's guests do not carry their own bags." "Put your team on the kitchen table. I have mended bigger things there." ; heal ; give Poke Ball 5 "Somebody left these in the last bed."
 			before hau fought: heal "There. The soup needs an hour, and you need ten minutes. As always."
-			if giovanni beaten and not looker called:
+			if giovanni lost and not looker called:
 				"A letter came for you. No, a card. The man had a brown coat, in this heat, and he looked at my curtains as if they were lying."
 				"MOTEL, ROUTE 8, AKALA. COME QUIETLY. L., says the card."
 				"Quietly! You! With those shoes!"

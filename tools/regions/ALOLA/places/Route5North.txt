@@ -1,4 +1,34 @@
+# The north half, over the cliff: ledges, dens, and at the end the gate of the jungle.
 place Route 5 North   kind route, ground LAYOUT_ALOLA_ROUTE5_NORTH, section Route 5
 	north -> Route 8 West, offset 0
 	door @jungle-gate -> Lush Jungle South@south-gate, open ground
 
+	sign @route-sign "ROUTE 5, NORTH." "THERE IS NO WAY DOWN TO ROUTE 5, SOUTH." "WE HAVE ASKED THE CLIFF."
+	sign @jungle-sign "LUSH JUNGLE." "MALLOW'S TRIAL. BRING A SPOON."
+	trainer ALEXIS ace-f @33,14, faces right, sees 3
+		GOOMY, SYLVEON
+		meet "One slides, one dances. You look away for a moment and you have lost!"
+		beaten "You did not look away."
+		talk "GOOMY gives everybody a hug. One needs new clothes afterwards."
+	trainer GABRIEL hiker @7,13, faces down, sees 3
+		MAKUHITA, MUDBRAY
+		meet "We three carry this mountain down, one stone at a time!"
+		beaten "Break time!"
+		talk "Another thousand years, and here is a nice flat road."
+	trainer CALEB youngster @21,23, faces right, sees 3
+		CHARJABUG
+		meet "He's a BATTERY! He is an actual BATTERY!"
+		beaten "Empty."
+		talk "I plug my radio into him. He only likes the news."
+	person TERU guide-m#jungle @40,5, faces down
+		before kiawe trial: "You have come here how, exactly? Never mind. MALLOW's trial comes after KIAWE's."
+		before mallow trial: "MALLOW is inside, and she is stirring. If she asks whether it tastes good, say YES." "I said PERHAPS once. I am still stirring."
+		then: "It tasted good, I hear! The whole jungle smells of it."
+	person DIGLETT DIGLETT_ALOLA @33,10, faces down
+		cry DIGLETT_ALOLA ; "Three golden hairs look out of the ground, and then a face that is offended."
+	item Hyper Potion @32,15
+	item Full Heal @11,10
+	item TM Brutal Swing @9,5
+	hidden PP Up @42,8
+	hidden Nugget @29,11
+	wild grass: FOMANTIS 25, GRUBBIN 20, DIGLETT_ALOLA 12, PIKIPEK 10, LILLIPUP 10, CATERPIE 10, TRUMBEAK 10, METAPOD 9, CRABRAWLER 8, BONSLY 5, EEVEE 2, BUTTERFREE 1, SUDOWOODO 1, HAPPINY 1

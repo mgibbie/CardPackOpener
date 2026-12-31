@@ -1,6 +1,34 @@
+# The rock with the lighthouse. Two hearts sit on the bench, and one of them is a mouse.
 place Konikoni City Lighthouse Point   kind town, ground LAYOUT_ALOLA_KONIKONI_CITY_LIGHTHOUSE_POINT, section Konikoni City
 	south -> Konikoni City, offset -6
 	door @lighthouse-door -> room Lighthouse
 	door @tunnel-hole -> Diglett's Tunnel Lower Loop@west-hole
 
+	person lass#pikachu @8,12, faces up
+		teaches Volt Tackle for money 5000
+	person PIKACHU PIKACHU#point @9,13, faces left
+		cry PIKACHU ; "It runs against the lighthouse wall at full speed, in a ball of light. The wall is used to it."
+	read @7,5 "Three names are scratched into the back of the bench. OLIVIA + somebody. The somebody has been scratched out."
+	item Eviolite @10,3
+	item TM Will-O-Wisp @19,9
+	hidden Big Pearl @16,9
+
 	room Lighthouse   ground LAYOUT_ALOLA_KONIKONI_CITY_LIGHTHOUSE_POINT_LIGHTHOUSE
+		person old_man_1#keeper @8,6, faces left
+			before alola champion: "I keep the light. It keeps me awake. So we are quits."
+			before nihilego caught up: "OLIVIA comes up here in the evenings and looks at the sea. She says she is counting ships. There are none." "Lately she has been looking a bit... smooth."
+			then: "The light flickered when all of KONIKONI went dark. I blew on it. It helped."
+		person OLIVIA olivia#ditto @ditto, faces up, here if ditto four caught and not ditto five caught
+			"Darling. Jewel. Darling. Prince."
+		scene The wrong OLIVIA   once, talk to OLIVIA#ditto, if ditto four caught and not ditto five caught
+			"You ask which stone is her favourite. She thinks. Then she points at your shoe."
+			"A tear runs down her cheek. The cheek runs after it."
+			battle wild DITTO
+				gone: "It slides down the banister, still weeping. It had really got into the part."
+				caught: "Through the ball you hear a sigh."
+				ran: "It slides down the banister, still weeping."
+			give money 28000
+			set ditto five caught
+			black
+			OLIVIA vanishes
+			light

@@ -9,7 +9,7 @@ place Verdant Cavern   kind cave, ground LAYOUT_ALOLA_VERDANT_CAVERN
 		then: "The way to the back is open. A stand is there, with a crystal on it. Take the crystal." "Then turn round SLOWLY."
 	person guide-m#mouth @41,26, faces left
 		before ilima trial: "No picnics during the trial, please. They smell it."
-		before ilima joke done: "You are allowed in for your own pleasure now. They hardly bite any more."
+		before captain joke done: "You are allowed in for your own pleasure now. They hardly bite any more."
 		then: "You were the captain! I had tears in my eyes. One of them was from laughing."
 	scene The trial begins   once, step on @39,27, until trial begun
 		ILIMA "You are here. Good. Stand there. No, a little to the left. Now it is solemn."
@@ -109,9 +109,9 @@ place Verdant Cavern   kind cave, ground LAYOUT_ALOLA_VERDANT_CAVERN
 			ILIMA vanishes
 			light
 		# ---- after the League: you are the captain for a day
-		person EMPTY STAND ITEM_BALL#joke @7,8, here if joke asked and not ilima joke done
+		person EMPTY STAND ITEM_BALL#joke @7,8, here if joke asked and not captain joke done
 			"The stand is empty. In your pocket is the crystal ILIMA gave you to lay here."
-		scene Captain for a day   once, talk to EMPTY STAND, if joke asked and not ilima joke done
+		scene Captain for a day   once, talk to EMPTY STAND, if joke asked and not captain joke done
 			"You lay the crystal on the stand, clear your throat, and say something solemn."
 			"Nobody has come to the trial. Only the totem has. And it has practised."
 			shake
@@ -120,7 +120,7 @@ place Verdant Cavern   kind cave, ground LAYOUT_ALOLA_VERDANT_CAVERN
 				gone: "It bows. It has enjoyed itself more than anybody."
 				ran: "It bows. It has enjoyed itself more than anybody."
 			"From the door comes one person's applause, very correct."
-			set ilima joke done
+			set captain joke done
 		item Great Ball @15,8
 		person YUNGOOS YUNGOOS#den @13,6, faces down, from ilima trial
 			cry YUNGOOS ; "It is sitting by the stand and practising looking big."

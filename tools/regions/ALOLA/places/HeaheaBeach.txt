@@ -1,7 +1,66 @@
+# Surfboards, two huts, and a professor who puts golden stickers on things.
 place Heahea Beach   kind sea, ground LAYOUT_ALOLA_HEAHEA_BEACH
 	east -> Heahea City Hotel Grounds, offset 0
 	door @surf-shop-door -> room Surf Shop
 	door @tutors-hut-door -> room Tutor's Hut
 
+	sign @beach-sign "HEAHEA BEACH." "THE MANTINE KNOWS THE WAY. YOU DO NOT."
+	person LOPAKA surfer#mantine @landing, faces down
+		before mantine open: "That there is a MANTINE. He belongs to nobody. My mate NALU at BIG WAVE BEACH can put you on him."
+		if ulaula beach and poni beach:
+			choose "Which beach shall it be?" Big Wave Beach, Ula'ula Beach, Poni Beach
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@landing
+				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
+				Poni Beach: cry MANTINE ; black ; warp to Poni Beach@landing
+				leave: "Then dry off for a bit."
+		if ulaula beach:
+			choose "Which beach shall it be?" Big Wave Beach, Ula'ula Beach
+				Big Wave Beach: cry MANTINE ; black ; warp to Big Wave Beach@landing
+				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
+				leave: "Then dry off for a bit."
+		then:
+			ask "Back to BIG WAVE BEACH, on the big one?"
+				yes: cry MANTINE ; black ; warp to Big Wave Beach@landing
+				no: "Then dry off for a bit."
+	person MANTINE MANTINE @20,20, faces down
+		cry MANTINE ; "It smells of salt and faraway."
+	person SAMSON OAK samson @18,12, faces down
+		"DARTRIX to see you! Ha! D'ART-RIX! No? The young people never laugh at it." "I am SAMSON OAK. My cousin in KANTO has the lab. I have the beach."
+		"I study why a RATTATA here is black and an EXEGGUTOR is a tree. My answer so far: the SUN. My cousin asks for a longer answer."
+	person old_man_1#friend @14,12, faces right
+		if three friends asked and not beach friend told: "On the third floor? IOSEFO? With a BALCONY?" "He still has my hat. I shall go up at once. No, first I shall wax this. No. At once." ; set beach friend told
+		before three friends told: "I wax the boards here. In the old days I would have waxed a boat, but it is at the bottom of the sea."
+		then: "He had my hat on when he opened the door. After thirty years! It suits him better."
+	person tuber_f#sand @26,15, wanders 1
+		"I am digging to KANTO. I can hear it already!" "...That is a CRABRAWLER."
+	person surfer#east @36,17, faces left
+		"I have a rule: whoever falls off last buys the drinks." "I surf alone. It is an expensive sport."
+	person swimmer-m#edge @22,20, faces down
+		"The water is as warm as soup. There is also something in it, as in soup."
+	person beauty#shade @13,14, faces down
+		"I have come for the sun, and I am sitting in the shade. One likes to have a choice."
+	person BOTTLE ITEM_BALL#dancer @3,17, until dancer letter found
+		"A bottle has been washed up. In it lies a letter, tied with a ribbon." "FOR THE DANCER IN THE HOTEL. I SHALL WAIT ON THE BEACH." ; set dancer letter found
+	item Soda Pop @36,10
+	item Star Piece @10,13
+	hidden Revive @23,12
+	hidden Pearl @19,21
+	wild water: TUBAREEL 8
+	wild rods: TUBAREEL 8
+
 	room Surf Shop   ground LAYOUT_ALOLA_ROOM_SURF_HUT
+		person surfer#shop @1,3, faces down
+			sells Berry Juice, Full Heal, Max Potion, HP Up, Protein, Iron, Calcium, Zinc, Carbos, Ether, Max Revive, PP Up 10000
+		read @7,2 "A wave, painted on the wall. The paint is still wet." "No. The WALL is wet."
+
 	room Tutor's Hut   ground LAYOUT_ALOLA_HEAHEA_BEACH_TUTORS_HUT
+		person LUANA old_woman#tutor @6,2, faces down
+			"My brother teaches at BIG WAVE BEACH. He learnt from the sea. I learnt from him what NOT to do."
+			choose "What would you like?" Iron Tail, Giga Drain, Fire Punch, Stealth Rock
+				Iron Tail: teaches Iron Tail for money 4000
+				Giga Drain: teaches Giga Drain for money 4000
+				Fire Punch: teaches Fire Punch for money 4000
+				Stealth Rock: teaches Stealth Rock for money 4000
+				leave: "Come back when you have thought about it. Thinking is free."
+		person surfer#pupil @3,6, faces up
+			"I asked her to teach ME something. She taught me to sweep."

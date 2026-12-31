@@ -1,5 +1,48 @@
+# A glade with a stream, a camper with ears, and very many small yellow people.
 place Pikachu Valley   kind route, ground LAYOUT_ALOLA_PIKACHU_VALLEY
 	south -> Route 4, offset 18
 	door @camper-door -> room Camper
 
+	sign @valley-sign "PIKACHU VALLEY." "PLEASE CLOSE THE GATE. THERE IS NO GATE. PLEASE CLOSE IT ALL THE SAME."
+	use photo-spot(@photo-sign, THE STREAM AND THE YELLOW ONES.)
+	person MR. PIKA gentleman#camper @8,10, faces left
+		"I once had ONE PIKACHU. He was lonely, so I got him a friend." "That was the mistake. No. It was the best thing I ever did."
+	person PIKACHU PIKACHU#camper @pikachu-camper, wanders 1
+		cry PIKACHU
+	person PIKACHU PIKACHU#flowers @pikachu-flowers, wanders 1
+		cry PIKACHU ; "It has picked a flower for you. The flower crackles."
+	person PIKACHU PIKACHU#stream @pikachu-stream, wanders 1
+		cry PIKACHU ; "It is watching its own face in the stream. It likes it."
+	person PIKACHU PIKACHU#road @pikachu-road, wanders 1
+		cry PIKACHU ; "It runs after you. When you stop it stops too, and whistles."
+	person PIKACHU PIKACHU#east @pikachu-farthest-east, faces left
+		if PIKACHU in the party and not farthest pika met: cry PIKACHU ; "It looks at your PIKACHU. Your PIKACHU looks at it. For a while nobody else is there." ; set farthest pika met ; give Magnet
+		before farthest pika met: cry PIKACHU ; "It sits apart from the others and looks at the road, as if it were waiting for one."
+		then: cry PIKACHU ; "It no longer sits apart."
+	person lass#quiz @7,13, faces down
+		before pika quiz won: "Halt! Nobody gets past without the QUIZ! Two questions about PIKACHU! Ready?"
+			choose "What does PIKACHU store in its cheeks?" Berries, Lightning, Opinions
+				Berries: "Oh NO. PIKACHU is very disappointed. Look at him. LOOK at him."
+				Opinions: "...Well, yes. But that is not what the card says."
+				Lightning:
+					choose "RIGHT! And what does it turn into with a THUNDER STONE, here on ALOLA?" Surfer, Lamp, Bigger PIKACHU
+						Surfer: "RIGHT! It rides on its own TAIL! You are allowed to wear THE HAT! Only I have not got the hat. Take this!" ; set pika quiz won ; give Thunder Stone
+						Lamp: "Oh NO. PIKACHU has heard that."
+						Bigger PIKACHU: "That would be SO good. But no."
+						leave: "Nobody leaves in the middle of a QUIZ! ...Well. You did."
+				leave: "Nobody leaves in the middle of a QUIZ! ...Well. You did."
+		then: "I am working on harder questions. How many PIKACHU are there in this valley? I would really like to know."
+	person woman_2#stream @12,9, faces up
+		"My hair has been standing on end since we arrived." "It suits me, my husband says. From over there."
+	item Magnet @4,6
+
 	room Camper   ground LAYOUT_ALOLA_PIKACHU_VALLEY_CAMPER
+		person PIKACHU PIKACHU#one @pikachu-1, faces down
+			cry PIKACHU ; "It is lying in the best bed."
+		person PIKACHU PIKACHU#two @pikachu-2, faces down
+			cry PIKACHU ; "It is guarding the biscuits. There are no more biscuits."
+		person woman_3#camper @3,5, faces up
+			"The whole camper runs on PIKACHU. The light, the oven, the radio." "When they sleep we eat cold."
+		person fan-f#camper @7,5, faces left
+			"I came for a photograph. That was in spring."
+		read @tail "The end of the camper: a tail, painted, in a zigzag." "It is warm."

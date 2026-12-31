@@ -28,27 +28,27 @@ place Hau'oli Marina   kind city, ground LAYOUT_ALOLA_HAUOLI_MARINA, section Hau
 	# ---- the morning after the festival: two men with bandanas, and one boy who does not mind them
 	person ILIMA ilima @ilima, faces left, here if festival fought and not marina cleared
 		"One moment, please. These two are explaining something to me."
-	person GRUNT skull-m#left @grunt-left, faces right, here if festival fought and not marina cleared
+	person TALL GRUNT skull-m#left @grunt-left, faces right, here if festival fought and not marina cleared
 		"Yo! This square is ours! We stood on it first!"
-	person GRUNT skull-m#right @grunt-right, faces right, here if festival fought and not marina cleared
+	person SHORT GRUNT skull-m#right @grunt-right, faces right, here if festival fought and not marina cleared
 		"He asked us to put the bench back. The nerve."
 	scene Two against a pullover   once, step on @12,14..@12,17, @20,11, if festival fought and not marina cleared
 		you walk to @16,15
 		you face right
-		GRUNT#left "Hand over the balls, pink hair! All of them! And the pullover!"
+		TALL GRUNT "Hand over the balls, pink hair! All of them! And the pullover!"
 		ILIMA "The pullover was a present. The balls have friends in them. So: no, and no."
-		GRUNT#right "Boss says captains are soft. Boss says..."
+		SHORT GRUNT "Boss says captains are soft. Boss says..."
 		ILIMA ...
 		ILIMA "There is somebody behind you."
-		GRUNT#left !
-		GRUNT#left faces you
-		GRUNT#left "A tourist! With a cap! You want some too, yo?"
-		battle GRUNT skull-m#marina (ZUBAT)
+		TALL GRUNT !
+		TALL GRUNT faces you
+		TALL GRUNT "A tourist! With a cap! You want some too, yo?"
+		battle TALL GRUNT#marina (ZUBAT)
 			beaten "My ZUBAT! He was having such a good week!"
-		GRUNT#right "We, uh... we left the stove on. At home. Yo!"
-		GRUNT#left and GRUNT#right walk to @13,14, @13,16
-		GRUNT#left vanishes
-		GRUNT#right vanishes
+		SHORT GRUNT "We, uh... we left the stove on. At home. Yo!"
+		TALL GRUNT and SHORT GRUNT walk to @13,14, @13,17
+		TALL GRUNT vanishes
+		SHORT GRUNT vanishes
 		ILIMA walks to @17,15
 		ILIMA "Thank you. I could have done it, of course. But it is nicer to watch."
 		ILIMA "I am ILIMA, captain of this island's trial. HALA told me about last night."
@@ -74,7 +74,7 @@ place Hau'oli Marina   kind city, ground LAYOUT_ALOLA_HAUOLI_MARINA, section Hau
 		"..."
 	person LILLIE lillie#pier @20,15, faces right, here if morning after and not feast over
 		"Go on. You first. If I go first I cry, and then he runs away."
-	person HAU hau#pier @19,16, faces right, here if morning after and not feast over
+	person HAU hau#pier @19,15, faces right, here if morning after and not feast over
 		"He wanted to leave WITHOUT SAYING ANYTHING! I have brought him three malasadas. For the way. Well, two."
 	person KUKUI kukui#pier @18,14, faces right, here if morning after and not feast over
 		"There is always somebody sailing from this pier, yeah. That is what a pier is for."
@@ -87,7 +87,7 @@ place Hau'oli Marina   kind city, ground LAYOUT_ALOLA_HAUOLI_MARINA, section Hau
 		GLADION "I left a note."
 		LILLIE "It said: GONE."
 		GLADION ...
-		HAU walks to @21,16
+		HAU walks to @20,16
 		HAU "Here! Two malasadas! One is for SILVALLY. When you are back I shall be much stronger, and THEN you will be amazed!"
 		GLADION "I expect so. Do not laugh when you lose, HAU. And laugh when you win."
 		GLADION "LILLIE. You walked into the dark with nobody's hand. I saw it. I was... It was good."

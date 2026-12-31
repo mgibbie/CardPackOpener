@@ -1,7 +1,62 @@
+# A short road by the water. A police station with too many calm people in it, and a man who fishes for his supper.
 place Route 9   kind route, ground LAYOUT_ALOLA_ROUTE9
 	west -> Konikoni City, offset -28
 	east -> Memorial Hill, offset -8
 	door @tunnel-door -> Diglett's Tunnel Lower Loop@south-mouth
 	door @police-station-door -> room Police Station
 
+	sign @route-sign "ROUTE 9." "WEST: KONIKONI CITY. EAST: MEMORIAL HILL, PLEASE WALK SOFTLY."
+	sign @police-sign "POLICE." "PLEASE KNOCK. WE STARTLE EASILY."
+	trainer HARUKI sinnoh_policeman @13,12, faces left, sees 3
+		HERDIER
+		meet "Stop! Routine! Papers! Or a fight, that goes quicker!"
+		beaten "Your papers are in order."
+		talk "HERDIER has reported nineteen people today. Eighteen of them had a sausage."
+	trainer MIKE fisher @5,17, faces up, sees 1
+		CHINCHOU, TENTACOOL
+		meet "Shh! ...Now it is gone! Now I shall have to fight YOU!"
+		beaten "And you are too big for the pan."
+		talk "Something with a lamp on its head bit. It was reading down there."
+	person LOOKER looker#coat @looker, faces right, here if burnet heard and not list signed
+		once: "Halt. Do not look at me. I am a lamp post." "...You see me all the same. Good eyes. Codename: GOOD EYES. If you see lights in the sky that hiss, tell no one. Except me. Take this, for the silence." ; give Thunder Stone
+		then: "I am a lamp post."
+	person tourist-f#road @28,12, faces left
+		"The road to MEMORIAL HILL is so quiet. One hears one's own shoes." "I took mine off."
+	item Net Ball @8,14
+	hidden X Accuracy @23,18
+	wild water: SAIDINE 8
+	wild rods: LUVDISC 82, MAGIKARP 24, CORSOLA 17, WISHIWASHI 17, SAIDINE 8, GYARADOS 3, MAREANIE 3
+
 	room Police Station   ground LAYOUT_ALOLA_ROOM_POLICE
+		person sinnoh_policeman#desk @3,4, faces down, until ditto one caught
+			before alola champion: "POLICE. How may we. Help. Everything is. In order here." "He smiles. He has not moved the whole time."
+			before ditto asked: "Everything is. In order. Here."
+			then: "Good day. I am the officer. I am very much the officer."
+		person CHIEF sinnoh_policeman#chief @10,6, faces left, from alola champion
+			before ditto asked: "Psst. CHAMPION. Over here. Do you notice anything about the colleague at the desk? He has not blinked since May." "We believe that five DITTO are at large. They look like people, and they do people's work. Rather well." "Whoever catches them gets a reward for each. Begin over there. Do not let him see that you know." ; set ditto asked
+			before ditto one caught: "At the DESK. Look at the eyes. Two dots."
+			before ditto two caught: "The second is in KONIKONI and sells herbs. She recommends EVERY herb for EVERYTHING."
+			before ditto three caught: "The third cooks in the restaurant in KONIKONI. The soup has been getting pinker."
+			before ditto four caught: "The fourth gives massages on KONIKONI's street. No bones in the hands, people say. They say it with delight."
+			before ditto five caught: "The fifth looks like OLIVIA, and stands in the lighthouse. OLIVIA has said she finds it flattering."
+			before focus band given: "All five! And I must confess to you: the herbs were better, the soup was better, and nobody gives massages like that now." "The band is from evidence. Nobody has come for it since I was a cadet." ; set focus band given ; give Focus Band
+			then: "The desk is mine again. I sit there and practise not blinking."
+		scene The officer who never blinks   once, talk to sinnoh_policeman#desk, if ditto asked and not ditto one caught
+			"You lean over the desk. He leans over the desk. You put your head on one side. He does, too."
+			"His face slides down a little. He pushes it up again."
+			battle wild DITTO
+				gone: "It runs away through the letter box."
+				caught: "It turns into a ball, inside the ball."
+				ran: "It runs away through the letter box."
+			give money 12000
+			set ditto one caught
+			black
+			sinnoh_policeman vanishes
+			light
+		person HYPNO HYPNO#one @hypno-1, faces down
+			cry HYPNO ; "The three of them do the questioning here. People confess to things nobody had asked about."
+		person HYPNO HYPNO#two @hypno-2, faces down
+			cry HYPNO ; "Its coin swings to the left. You suddenly remember that you never took a library book back."
+		person HYPNO HYPNO#three @hypno-3, faces down
+			cry HYPNO ; "This one is asleep. It has hypnotised itself."
+		read @3,6 "THE LOST PROPERTY BOOK. ONE HAT. ONE LEFT SHOE. ONE FACE (PINK, SMOOTH)."

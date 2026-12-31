@@ -1,4 +1,34 @@
+# A straight tunnel with lamps, a rustling in the grass by the wall, and two people who do not understand tunnels.
 place Dividing Peak Tunnel   kind cave, ground LAYOUT_ALOLA_DIVIDING_PEAK_TUNNEL
 	door @south-mouth -> Route 7@tunnel-door, open ground
 	door @north-mouth -> Route 8@tunnel-door
 
+	person DULSE dulse#tunnel @recon-man, faces left, here if kiawe trial and not tunnel talk held
+		"They have dug a hole through the mountain, on purpose. In order to be on the other side."
+	person ZOSSIE zossie#tunnel @recon-woman, faces left, here if kiawe trial and not tunnel talk held
+		"I LIKE it. It is dark, and at the end there is a light. That is the best thing I have seen here."
+	scene The idea of a tunnel   once, talk to ZOSSIE, if kiawe trial and not tunnel talk held
+		ZOSSIE "It is you! With the ring! I am ZOSSIE. You have met DULSE. He is always like that."
+		DULSE "I am always correct."
+		ZOSSIE "Tell me something. When you make that light, with the ring. Do you RULE it? Or does it just like you?"
+		choose "What do you say?" It likes me, I rule it, I do not know
+			It likes me: ZOSSIE "I thought so! DULSE, note that down! LIKES."
+			I rule it: DULSE "Ours thought that too, once."
+			I do not know: ZOSSIE "That is what the clever ones at home say as well. After a long pause."
+			leave: ZOSSIE "It does not matter. It shines all the same."
+		DULSE "Our world once had a light like this. Everybody took from it. Then it was angry, and then it was ill, and then it was dark."
+		ZOSSIE "I was born afterwards. I know the sun only from drawings. Whoever drew it had never seen it either. He drew it SQUARE."
+		DULSE "ZOSSIE. We are working."
+		give Dusk Stone "ZOSSIE presses something into your hand. It is a stone from her pocket, and it is as dark as home."
+		set tunnel talk held
+		black
+		DULSE vanishes
+		ZOSSIE vanishes
+		light
+	person WIMPOD WIMPOD @wimpod, faces right
+		cry WIMPOD ; "It looks at you, thinks of six appointments at once, and runs on the spot."
+	person janitor#lamps @13,19, faces down
+		"I change the lamps in here. There are forty. When I get to the end the first one is out."
+	person backpacker#dark @12,30, faces up
+		"How long is this tunnel?" "No. Do not tell me. I would rather hope."
+	wild floor: KECLEON 25, WIMPOD 20, MODRILLE 8
