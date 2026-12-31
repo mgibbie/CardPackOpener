@@ -163,6 +163,8 @@ PC (only the PC writes here):
 - 2026-12-31: `tools/regions/HISUI/ground/kit/`: `batch.py`, `flood_part.mjs`, `crop.py`, `draw.py`, copied out of the PC's scratch folder.
 - 2026-12-31, after wave 1: `kit/neck.mjs`, which runs `ground/neck.mjs` and drops its one false alarm (a river beside a choke road, wanted open before BASCULEGION swims). **Use it instead of `ground/neck.mjs`**; that file is unchanged.
 - 2026-12-31, after wave 1: `kit/pockets.py` (floor nobody can reach, marks on solid tiles) and `kit/sheet.py` (one picture of a wave's maps from a list). What wave 1 taught stands in `LEARNED.md` in the hand-off.
+- 2026-12-31, after wave 2: `kit/flood_part2.mjs`, which is `kit/flood_part.mjs` with one mistake mended: a neck that stands on a border to a map not laid yet (HORSESHOE PLAINS up to FABLED SPRING, step 19) now counts as what shuts that border. **Use it instead of `flood_part.mjs`**; that file is unchanged.
+- 2026-12-31, after wave 2: `HisuiHorseshoePlains`, `HisuiGruelingGrove` and `HisuiWornBridge` are drawn, with the edges as in the tables above. What each neighbour sees there, tile by tile, stands in `work/borders_next.md` in the hand-off, under W7 and W9.
 
 MAC (only the MAC writes here):
 - nothing yet
@@ -250,7 +252,7 @@ One heavy process at a time on a small machine. No browser is needed.
     python3 -B tools/mapkit region HISUI --so-far --out $O/region --maps $O/maps --only <Names>         # the same without --dry writes ground/layouts
     node $FLOOD HISUI --behaviours --overlay "$MAPKIT_OVERLAY"                                     # once, and whenever a set comes in for the first time
     node tools/regions/HISUI/ground/kit/neck.mjs <Names>                                          # "ok .. on foot" for each map and 0 faults
-    node $K/flood_part.mjs ; node $K/flood_part.mjs --finds                                       # all maps so far together: 0 faults, no NEVER
+    node $K/flood_part2.mjs ; node $K/flood_part2.mjs --finds                                     # all maps so far together: 0 faults, no NEVER
     python3 -B $K/pockets.py <HisuiNames>                                                         # closed pockets and marks out of reach, above all in rooms
     python3 -B tools/regions/HISUI/ground/atlas_make.py --check                                   # the atlas is untouched
 

@@ -1,0 +1,35 @@
+{
+ "name": "HisuiDeertrackPath_MaisTent",
+ "about": "MAI's tent on DEERTRACK PATH: a bowl as big as a bath for her MUNCHLAX in the middle, five VIVICHOKE beside it, a small blue bed for her",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiTents", "Building"],
+ "stamps": [
+  {"what": "back corner W", "x": 0, "y": 0},
+  {"what": "back corner E", "x": 8, "y": 0},
+  {"what": "front corner W", "x": 0, "y": 7},
+  {"what": "front corner E", "x": 8, "y": 7},
+  {"what": "wide mat", "x": 4, "y": 9, "name": "mat"},
+  {"what": "bowl as big as a bath", "x": 4, "y": 3},
+  {"what": "five green buds", "x": 8, "y": 5},
+  {"what": "bed of felt, blue", "x": 1, "y": 5},
+  {"what": "small lantern", "x": 3, "y": 3},
+  {"what": "portrait in blue", "x": 5, "y": 1},
+  {"what": "cushion on blue carpet", "x": 6, "y": 7}
+ ],
+ "people": [
+  {"x": 3, "y": 5, "who": "WOMAN_2", "faces": "right"}
+ ],
+ "marks": {"mai": [3, 5], "munchlax": [7, 4]},
+ "plan": [
+  "MDDDDDDDDDM",
+  "MDDDDDDDDDM",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "M.........M",
+  "M..rrrrr..M",
+  "M..rrrrr..M",
+  "M..rrrrr..M",
+  "MMMMMMMMMMM"
+ ]
+}

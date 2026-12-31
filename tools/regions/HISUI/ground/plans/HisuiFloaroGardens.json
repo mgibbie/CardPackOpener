@@ -1,0 +1,98 @@
+{
+ "name": "HisuiFloaroGardens",
+ "about": "FLOARO GARDENS: a round hollow behind the hill, one great round bed of dry flower heads that one day turns into every colour at once, torn beds round it; a step up in the N with a single tree on it, one gap in the E",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiFieldlands"],
+ "shelves": [
+  [[8, 0], [8, 5], [11, 5], [11, 9], [19, 9], [19, 7], [24, 7], [24, 4], [25, 4], [25, 0]],
+  [[8, 0], [8, 4], [11, 4], [11, 8], [19, 8], [19, 6], [24, 6], [24, 3], [25, 3], [25, 0]],
+  [[0, 37], [6, 37], [6, 35], [13, 35], [13, 34], [20, 34], [20, 33], [25, 33], [25, 31], [30, 31], [30, 28], [35, 28], [35, 37]],
+  [[21, 37], [21, 35], [26, 35], [26, 34], [31, 34], [31, 32], [35, 32], [35, 37]]
+ ],
+ "stamps": [
+  {"what": "bush", "x": 12, "y": 10},
+  {"what": "bush", "x": 17, "y": 10},
+  {"what": "bush", "x": 9, "y": 1},
+  {"what": "bush", "x": 9, "y": 2},
+  {"what": "bush", "x": 35, "y": 0},
+  {"what": "bush", "x": 35, "y": 17},
+  {"what": "bush", "x": 35, "y": 4},
+  {"what": "small boulder", "x": 24, "y": 29},
+  {"what": "bush", "x": 31, "y": 20},
+  {"what": "pebbles", "x": 21, "y": 31},
+  {"what": "bush", "x": 20, "y": 32},
+  {"what": "small boulder", "x": 25, "y": 10},
+  {"what": "bush", "x": 5, "y": 8},
+  {"what": "bush", "x": 6, "y": 29},
+  {"what": "tree with blue berries", "x": 3, "y": 17},
+  {"what": "tree with yellow berries", "x": 29, "y": 11},
+  {"what": "sign", "x": 29, "y": 21}
+ ],
+ "exits": [
+  {"side": "right", "from": 22, "to": 27}
+ ],
+ "people": [
+  {"x": 29, "y": 25, "who": "PICNICKER", "faces": "left"},
+  {"x": 8, "y": 20, "who": "OLD_WOMAN", "faces": "right"},
+  {"x": 17, "y": 6, "who": "BEAUTY", "faces": "up"}
+ ],
+ "signs": [
+  {"x": 29, "y": 21, "name": "gardens-post"}
+ ],
+ "items": [
+  {"x": 5, "y": 17, "item": "ORAN_BERRY"},
+  {"x": 22, "y": 5, "item": "POTION"},
+  {"x": 7, "y": 33, "item": "POKE_BALL"},
+  {"x": 30, "y": 10, "item": "ANTIDOTE"}
+ ],
+ "hidden": [
+  {"x": 10, "y": 3, "item": "STARDUST"},
+  {"x": 16, "y": 32, "item": "POTION"}
+ ],
+ "marks": {"flower-beds": [24, 22], "shaymin": [16, 21], "old-verse-19": [13, 3], "alpha-luxio": [5, 22], "wisp-1": [4, 32], "sylveon": [21, 3], "fawnlora": [28, 19], "wurmple": [4, 24], "silcoon": [28, 8], "cascoon": [27, 9], "pichu": [17, 5], "shinx": [6, 21], "beautifly": [10, 24], "dustox": [22, 18], "drifloon": [20, 30]},
+ "reasons": [
+  {"what": "empty rectangle", "why": "the flower beds are walked through, so the count takes them for open ground; the great round field is the one thing of the place"},
+  {"what": "open share, 90th screen", "why": "the same: beds count as open ground"},
+  {"what": "open share, median screen", "why": "the same: beds count as open ground"}
+ ],
+ "plan": [
+  "TTTTTTTT...TTTTTTTTTTTT....TTTTTTTT.",
+  "TTTTTTTT...TTTTTTTTTTTT....TTTTTTTT.",
+  ".TTTTTT...........,,,,,...TTTT.WW.TT",
+  ".TTTTTT........TT,,,,,,,..TTTT.WW.TT",
+  "TTTTWWTT...f.f.TT.,,,,,,......TT.TT.",
+  "TTTTWWTT....fff....,,,,.......TT.TT.",
+  ".TTTT.......ff..................TTTT",
+  ".TTTT......................,,,..TTTT",
+  "TTTT..........SS..........,,,,,TTTT.",
+  "TTTT..........SS..........,,,,,TTTT.",
+  ".TT..0000.....dd......000......WW.TT",
+  ".TT.0000000...dd....00000000...WW.TT",
+  "TT.000000000.dddd..0000000000..TTTT.",
+  "TT.0000000..ddddddddd..0000000.TTTT.",
+  ".TT00000.ddddddddddddddd..00000.WWTT",
+  ".TT.000.ddddd.......dddddd.00000WWTT",
+  "TT.....dddd..0000000..ddddd.0000.TT.",
+  "TT....dddd.00000000000..dddd.000.TT.",
+  ".TT...ddd.0000000000000.dddd....WWTT",
+  ".TT.,,,..000000000000000.ddd.f..WWTT",
+  "TT.,,,,,.00000.....00000.ddd.f..TTTT",
+  "TT,,,,,,.0000.....f.0000.dddd...TTTT",
+  "TT,,,,,,.0000...dd..0000.ddddddd....",
+  "TT.,,,,..00000..dd..0000.dddddddd...",
+  ".TT,,,,..000000.dd.00000.ddddddd....",
+  ".TT.,,,...00000.dd.0000.dddd........",
+  "TTTT...ddd..000.dd.000.dddd.........",
+  "TTTT...ddddd....dd...ddddd..0000....",
+  ".TTWW....dddddddddddddddd.0000KKKKKK",
+  ".TTWW......dddddddddd.....0000KKKKKK",
+  "TT.,,,..000000................KKKnnK",
+  "TT,,,,,.00000000.........KKKKKKKnnnK",
+  "TT,,,,,..000000..........KKnnKKKKKKK",
+  "TT.,,,..............KKKKKKKKnnKKKnnK",
+  ".............KKKKKKKKKKKKKKKKKKKnnnn",
+  "......KKKKKKKKKKKKKKKKKKKKKKKnKKnnnn",
+  "......KKnKnnKKKnnKnnKKKKKKKnnnnKnnnn",
+  "nnKKKKKKnnnnKKnnnnnnKKKnnKKnnnnKnnnn"
+ ]
+}
