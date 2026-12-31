@@ -82,10 +82,11 @@ try {
 	for (let i = 0; i < 300 && !(await page.evaluate(() => !!(window.__ow?.battle?.data && window.__ow.world.current)).catch(() => false)); i++) await sleep(100);
 	await sleep(1000);
 	// a real step, there and back, whichever way is open; then what is on screen
+	// (a slow machine may draw too few frames in 330 ms for the player to set off: then every way is tried again)
 	const step = async () => {
-		for (const k of ['ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowUp']) {
+		for (let round = 0; round < 6; round++) for (const k of ['ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowUp']) {
 			const at = await page.evaluate(() => [window.__ow.player.tx, window.__ow.player.ty].join());
-			await page.keyboard.down(k); await sleep(330); await page.keyboard.up(k); await sleep(300);
+			await page.keyboard.down(k); await sleep(330 + 200 * round); await page.keyboard.up(k); await sleep(300);
 			if (await page.evaluate(a => [window.__ow.player.tx, window.__ow.player.ty].join() !== a || window.__ow.cutscene.blocking, at)) return;
 		}
 	};
@@ -106,6 +107,7 @@ try {
 	await go('NewBarkTown');
 	await step();
 	let told = '';
+	for (let i = 0; i < 60 && !(await saying()); i++) await sleep(100);   // the scene opens on the step's landing
 	for (let i = 0; i < 40; i++) {
 		const t = await saying(); if (!t && told) break;
 		if (t && !told.includes(t)) told += t + ' ';
