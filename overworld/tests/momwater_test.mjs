@@ -4,9 +4,10 @@
 //     survived the transpile in ANY region. Talking to Mom (post-intro) now
 //     heals the party; healthy teams get a warm word instead.
 //   * "the water isnt moving" — the map renders once into cached canvases,
-//     so water sat frozen everywhere. A GB-style 1px wobble now re-draws
-//     visible surfable tiles from the cache; the test PROVES pixels move by
-//     diffing a water tile between wobble phases (and that dry land holds
+//     so water sat frozen everywhere. Water with pictures of its own now
+//     changes with the clock (tile_motion.js; tile_motion_test plays it), the
+//     rest gets a GB-style 1px wobble; the test PROVES pixels move by diffing
+//     a water tile between steps or wobble phases (and that dry land holds
 //     perfectly still).
 //
 //   node overworld/tests/momwater_test.mjs
@@ -30,6 +31,7 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 		'the intercept yields to the intro story beats');
 	A(/drawWaterAnim\(ctx, camX, camY\)/.test(mn) && /!editView\.on/.test(mn),
 		'the wobble draws each frame (and stays out of the editor)');
+	A(/world\.moveTiles\(camX, camY, editView\.on\)/.test(mn), 'and so do the pictures of its own');
 }
 
 // ---------- live ----------
@@ -115,7 +117,7 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 		A(momAgain, 'a healthy team still gets a warm word');
 		await closeDialog('z');
 
-		// --- the water moves: diff a surfable tile between wobble phases ---
+		// --- the water moves: diff a surfable tile between steps of the clock, or wobble phases if its set has no pictures ---
 		const water = await page.evaluate(async () => {
 			const ow = window.__ow;
 			await ow.moveToMap('Route40', 10, 10); // Johto's sea route
@@ -139,6 +141,15 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 				ow.drawWaterAnim(ctx, wet[0] * 16 - 16, wet[1] * 16 - 16, off);
 				return ctx.getImageData(16, 16, 16, 16).data.join();
 			};
+			// its own pictures: what the game's loop makes of the map's canvas, with the clock set by hand
+			const played = async ([x, y]) => {
+				const looks = new Set(), g = ow.world.current.canvases.bottom.getContext('2d');
+				ow.player.setTile(x, y); ow.player.surfing = true;
+				for (let i = 0; i < 12; i++) { ow.tileClock.at = 5000 + i * 134; for (let k = 0; k < 2; k++) await new Promise(r => requestAnimationFrame(r)); looks.add(g.getImageData(x * 16, y * 16, 16, 16).data.join()); }
+				ow.tileClock.at = null;
+				return looks.size;
+			};
+			const own = ow.world.tileMoves(...wet), looks = own ? await played(wet) : 0;
 			const p0 = snap(0), p1 = snap(1), pm1 = snap(-1);
 			const drySnap = (off) => {
 				if (!dry) return '';
@@ -147,10 +158,10 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 				ow.drawWaterAnim(ctx, dry[0] * 16 - 16, dry[1] * 16 - 16, off);
 				return ctx.getImageData(16, 16, 16, 16).data.join();
 			};
-			return { wet, dry, moves: p0 !== p1 && p0 !== pm1 && p1 !== pm1, landStill: drySnap(0) === drySnap(1) };
+			return { wet, dry, own, looks, moves: own ? looks > 2 && p0 === p1 : p0 !== p1 && p0 !== pm1 && p1 !== pm1, landStill: drySnap(0) === drySnap(1) && !(dry && own && !ow.world.tileMoves(...dry) && await played(dry) > 1) };
 		});
 		A(!!water.wet, 'Route 40 has open sea', JSON.stringify(water.wet));
-		A(water.moves === true, 'the water tile PIXELS differ across wobble phases — the sea moves', JSON.stringify(water));
+		A(water.moves === true, 'the water tile PIXELS differ from step to step (or across wobble phases) — the sea moves', JSON.stringify(water));
 		A(water.landStill === true, 'dry land holds perfectly still');
 
 		A(errors.length === 0, 'no uncaught page errors', errors.slice(0, 3).join(' | '));

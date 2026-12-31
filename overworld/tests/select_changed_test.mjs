@@ -17,6 +17,8 @@ const SUITES = {
 	'helper_user_test.mjs': "import { overworldSource } from './owsource.mjs'",
 	'unrelated_test.mjs': "nothing to see here",
 	'map_kit_test.mjs': "checks tables and maps",
+	'tile_motion_test.mjs': "plays tile_motion.js",
+	'region_motion_test.mjs': "holds the tables",
 	'region_kit_test.mjs': "compiles the sample region",
 	'region_engine_test.mjs': "plays the sample region",
 	'micasurvivor_dlc_base_unchanged_test.mjs': "golden runs of the base modes",
@@ -99,6 +101,13 @@ const nonSmoke = r => picked(r).filter(s => !SMOKE.includes(s));
 	const K = 'map_kit_test.mjs';
 	for (const f of ['tools/mapkit/lay.py', 'tools/mapkit/sheets/hoenn_general.json', 'tools/mapkit/learned/emerald.json.gz', 'tools/mapkit/examples/KalosGeosenge.json']) A(run([f]).suites.has(K), `${f} selects the map kit's test`);
 	A(!run(['tools/mapkit/README.md']).suites.has(K) && !run(['tools/other/lay.py']).suites.has(K), '...its README alone does not, nor does another tool');
+}
+// so are the films of the moving tiles
+{
+	const M = 'region_motion_test.mjs', T = 'tile_motion_test.mjs';
+	for (const f of ['tools/kalos_tiles/moving.py', 'tools/mapkit/moving.py', 'tools/mapkit/sheets/kalos_wood.json', 'tools/tile_motion_kit.py']) A(run([f]).suites.has(M), `${f} selects the test of our own regions' motion`);
+	for (const f of ['tools/gen_tile_motion.py', 'tools/tile_motion_crystal.py', 'overworld/tile_motion.js']) A(run([f]).suites.has(T), `${f} selects the test of the moving tiles`);
+	A(!run(['tools/kalos_tiles/build.py']).suites.has(M), '...the rest of a region\'s sheet tools does not');
 }
 // a region's places are .txt, and they are source: they select the region kit's test, where other text selects nothing
 {
