@@ -1,7 +1,7 @@
 // ow_battleresume.js — leave-and-resume for battles: the periodic battle snapshot, and rebuilding the right battle ending from it after a reload.
 // Split out of main.js (Plans/MAIN_JS_SPLIT_PLAN.md, phase 3); cut and paste only.
 import * as Story from './events.js';
-import { battle, cutscene, evolution, hud, player, pvp, trainers, world } from './ow_core.js';
+import { battle, cutscene, dialog, evolution, hud, player, pvp, trainers, world } from './ow_core.js';
 import { roamerEnd } from './ow_features.js';
 import { dexMilestoneCheck, legendFaintedNotice } from './ow_follower.js';
 import { frontier } from './ow_frontier.js';
@@ -13,6 +13,7 @@ import { S } from './ow_state.js';
 import { staticBattleOutcome } from './ow_scaling.js';
 import { cutsceneCtx, npcById } from './ow_cutscenes.js';
 import { B_OUTCOME_WON, afterRival, completeVillainBeat, placeAfterScene, runScriptLabel, setTrainerBeaten } from './ow_story.js';
+import { getBox } from './ow_menukeys.js';
 import { addCaught, healParty, saveParty } from './party.js';
 import * as Badges from './badges.js';
 import * as Dex from './pokedex.js';
@@ -20,6 +21,7 @@ import * as Quest from './quest.js';
 import { rivalFlag } from './rivals.js';
 import { safeLoad, safeSave } from './safestore.js';
 import { healedFirst } from './sinnoh_partners.js';
+import { kalosLegend, owned } from './ow_kalos_legends.js';
 import { oldMeeting } from './ow_unova_legends.js';
 import { skyAfter } from './ow_weather.js';
 import { towerOutcome } from './trainer_tower.js';
@@ -149,7 +151,7 @@ function resumeEndHandler(end, savedMap) {
 		// Before the outcome: a CAUGHT static removes VAR_LAST_TALKED right there.
 		const talker = end.obj != null && end.map === world.current?.name ? npcById(end.obj) : null;
 		if (talker) S.lastTalkedNpc = talker;
-		if (!staticBattleOutcome(result, end.legendFlag || null)) return;
+		if (!staticBattleOutcome(result, end.legendFlag || null, end.ko || null)) return;
 		const old = oldMeeting(end); if (old) Story.setFlag(old.old);
 		if (cutscene.blocking || !end.frames || end.map !== world.current?.name) { saveParty(S.party); return; }
 		const ok = goOn(S.mapScripts, end, cutsceneCtx(talker, end.frames[0].label));
@@ -253,6 +255,16 @@ export function battleWaits() {
 	let ended = null; try { ended = localStorage.getItem(BATTLE_ENDED_KEY); } catch (e) { /* storage gone */ }
 	return !!saved && !!S.party && !(saved.id && saved.id === ended) && (!!saved.decided || (!!saved.snap && !snapshotOver(saved.snap)));
 }
+// A legendary is had once a save, and a battle with one may have been saved in one place before you caught it in the other
+// (HOOPA's rings and KALOS had the same five for a while). -> the species that you have already, or ''.
+// A ball that held is yours, unless you have one with you or in the box.
+function hadAlready(saved) {
+	const end = saved.end || {}, species = saved.snap?.foe?.speciesId || saved.caught?.speciesId;
+	if (!species || saved.decided && saved.decided !== 'caught') return '';
+	const row = end.kind === 'static' && kalosLegend(species);
+	const have = row ? owned(row) : end.kind === 'legendary' && !!end.flag && Story.getFlag(end.flag) && Dex.isCaught(species);
+	return have && (!saved.decided || [...S.party, ...getBox()].some(m => m?.speciesId === species)) ? species : '';
+}
 export function resumeSavedBattle() {
 	const saved = safeLoad(BATTLE_SAVE_KEY, null);
 	if (!saved || !S.party) return false;
@@ -263,6 +275,14 @@ export function resumeSavedBattle() {
 	// (the regions past SINNOH) a scene that plays as you come in was begun again by this load: it goes on from its battle instead
 	if (cutscene.blocking && saved.end?.at && saved.end.map === world.current?.name && Badges.isExtraRegion(Badges.regionOfMap(world.current.map?.id))) cutscene.stop();
 	const ending = resumeEndHandler(saved.end, saved.map), onEnd = saved.end?.partner ? healedFirst(ending) : ending;
+	const had = hadAlready(saved);
+	if (had) {
+		// no second one. In KALOS it says why, and its script goes on as if you had won (ow_scaling.js): the climax must come to its end
+		markEnded(saved.id); battle.endSpec = null;
+		if (saved.end.kind === 'static' && saved.end.frames && !cutscene.blocking && saved.end.map === world.current?.name) { dialog.open(kalosLegend(had).knows, () => onEnd('known')); return true; }
+		hud.textContent = `${had.toUpperCase()} is not there any more: you have caught one already.`;
+		return false;
+	}
 	// decided before the page went away: land its ending, don't refight it
 	if (saved.decided) {
 		battle.lastCaught = saved.decided === 'caught' ? saved.caught || null : null;

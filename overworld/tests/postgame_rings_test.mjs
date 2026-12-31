@@ -82,10 +82,11 @@ try {
 	for (let i = 0; i < 300 && !(await page.evaluate(() => !!(window.__ow?.battle?.data && window.__ow.world.current)).catch(() => false)); i++) await sleep(100);
 	await sleep(1000);
 	// a real step, there and back, whichever way is open; then what is on screen
+	// (a slow machine may draw too few frames in 330 ms for the player to set off: then every way is tried again)
 	const step = async () => {
-		for (const k of ['ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowUp']) {
+		for (let round = 0; round < 6; round++) for (const k of ['ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowUp']) {
 			const at = await page.evaluate(() => [window.__ow.player.tx, window.__ow.player.ty].join());
-			await page.keyboard.down(k); await sleep(330); await page.keyboard.up(k); await sleep(300);
+			await page.keyboard.down(k); await sleep(330 + 200 * round); await page.keyboard.up(k); await sleep(300);
 			if (await page.evaluate(a => [window.__ow.player.tx, window.__ow.player.ty].join() !== a || window.__ow.cutscene.blocking, at)) return;
 		}
 	};
@@ -96,7 +97,7 @@ try {
 	// ===== 1 =====
 	await step();
 	A(!/ring/.test(await saying()), "1. with four crowns no scene plays: SINNOH is not won", await saying());
-	await go('MtMoon_B2F');
+	await go('MtMoon_1F');
 	A(await here() === '', '1. ...and nothing waits at the bottom of MT MOON', await here());
 
 	// ===== 2 =====
@@ -106,6 +107,7 @@ try {
 	await go('NewBarkTown');
 	await step();
 	let told = '';
+	for (let i = 0; i < 60 && !(await saying()); i++) await sleep(100);   // the scene opens on the step's landing
 	for (let i = 0; i < 40; i++) {
 		const t = await saying(); if (!t && told) break;
 		if (t && !told.includes(t)) told += t + ' ';
@@ -119,8 +121,14 @@ try {
 	// ===== 3 =====
 	await go('SlowpokeWellB1F');
 	A(await here() === '', '3. SLOWPOKE WELL had VIRIZION\'s ring: she lives in UNOVA now', await here());
-	await go('MtMoon_B2F');
-	A(await here() === 'volcanion', '3. VOLCANION waits in MT MOON', await here());
+	const gone = [];   // KALOS's five live in KALOS now: kalos_legends_test.mjs
+	for (const [m, x, y] of [['MtMoon_B2F', 24, 38], ['RockTunnel_B1F', 1, 38], ['RockTunnel_1F', 34, 19], ['PokemonMansion_1F', 24, 23], ['GoldenrodGym', 11, 3]]) {
+		await go(m);
+		gone.push(await page.evaluate((X, Y) => { const O = window.__ow; O.player.setTile(X, Y); O.checkLegendaryTrigger?.(); return O.legendariesHere().length || O.battle.blocking || O.dialog.blocking; }, x, y));
+	}
+	A(gone.length === 5 && gone.every(g => !g), "3. ...and the five caves that had KALOS's rings are empty", JSON.stringify(gone));
+	await go('MtMoon_1F');
+	A(await here() === 'guzzlord', '3. GUZZLORD waits in MT MOON', await here());
 	const drawn = await page.evaluate(async () => {
 		const O = window.__ow, R = await import('./ow_rings.js');
 		const e = O.legendariesHere()[0];
@@ -132,20 +140,20 @@ try {
 		return { gold, sky };
 	});
 	A(drawn.gold > 150 && drawn.sky > 200, '3. its ring is drawn: gold, with another sky inside', JSON.stringify(drawn));
-	if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'rings-volcanion.png') });
+	if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'rings-guzzlord.png') });
 	const lv = await page.evaluate(async () => {
 		const O = window.__ow, b = O.battle, out = {};
 		const start = b.start; b.start = (p, sp, level) => { out[sp] = level; };
 		const fight = e => { O.startLegendaryBattle(e); for (let i = 0; i < 40 && O.dialog.blocking; i++) O.dialog.key('z'); };
 		const T = O.LEGENDARY_ENCOUNTERS;
-		fight(T.MAP_MT_MOON_B2F); fight(T.MAP_ROCK_TUNNEL_B1F);
+		fight(T.MAP_MT_MOON_1F); fight(T.MAP_METEOR_FALLS_STEVENS_CAVE);
 		fight(T.MAP_MARINE_CAVE_END);                        // hand-placed, Lv70
-		O.party[0].level = 500; fight(T.MAP_ROCK_TUNNEL_1F);   // nothing passes the last level
+		O.party[0].level = 500; fight(T.MAP_SEVEN_ISLAND_SEVAULT_CANYON);   // nothing passes the last level
 		O.party[0].level = 20; fight(T.MAP_POWER_PLANT);     // hand-placed, Lv50: never down
 		O.party[0].level = 90; b.start = start;
 		return out;
 	});
-	A(lv.volcanion === 91 && lv.xerneas === 92 && lv.yveltal === 500, '3. they come 1 over the strongest of your team (Lv90: 91), the mightiest 2 (92), and never past the last level', JSON.stringify(lv));
+	A(lv.guzzlord === 91 && lv.eternatus === 92 && lv.hoopa === 500, '3. they come 1 over the strongest of your team (Lv90: 91), the mightiest 2 (92), and never past the last level', JSON.stringify(lv));
 
 	// ===== 4 =====
 	A(lv.kyogre === 90 && lv.zapdos === 50, "4. a region's own legend meets your strongest, and is never under its own level", JSON.stringify(lv));

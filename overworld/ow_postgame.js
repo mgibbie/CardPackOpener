@@ -4,6 +4,7 @@ import { GYM_LINE } from './blockers.js';
 import { SHARED_REGIONS, johKantoOpen } from './johkanto_gate.js';
 import * as Story from './events.js';
 import { battle, world } from './ow_core.js';
+import { KALOS_FIVE, kalosHints, kalosLegendsCaught } from './ow_kalos_legends.js';
 import { LEGENDARY_ENCOUNTERS } from './ow_legendaries.js';
 import { SINNOH_ROSTER } from './ow_sinnoh.js';
 import { UNOVA_THIRTEEN, openHints, unovaLegendsCaught } from './ow_unova_legends.js';
@@ -17,9 +18,9 @@ import { EXTRA_REGIONS } from './regions_extra.js';
 const JOHKANTO_GYMS = GYM_LINE.JOHKANTO;
 // the first of them still unbeaten: whatever a save took out of turn, the guards leave this one open
 const nextJohkanto = () => JOHKANTO_GYMS.find(([, , badge]) => !Badges.has('JOHKANTO', badge));
-// every legendary the game holds: the placed ones (a map may hold several: an array) and SINNOH's, met by its scripts
+// every legendary the game holds: the placed ones (a map may hold several: an array), and SINNOH's, UNOVA's and KALOS's, met there
 export function legendRoster() {
-	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER, ...UNOVA_THIRTEEN.map(e => e.species)])];
+	return [...new Set([...Object.values(LEGENDARY_ENCOUNTERS).flat().map(e => e.species), ...SINNOH_ROSTER, ...UNOVA_THIRTEEN.map(e => e.species), ...KALOS_FIVE.map(e => e.species)])];
 }
 export function legendStats() {
 	const species = legendRoster();
@@ -29,7 +30,7 @@ export function legendStats() {
 function legendRumor() {
 	const entry = Object.entries(LEGENDARY_ENCOUNTERS).flatMap(([map, v]) => [v].flat().map(e => [map, e]))
 		.find(([, e]) => !e.home && !Dex.isCaught(e.species) && !Story.getFlag(e.flag) && (!e.requires || e.requires()));
-	if (!entry) return openHints()[0] || null;
+	if (!entry) return openHints()[0] || kalosHints()[0] || null;
 	const pretty = entry[0].replace(/^MAP_(JOHKANTO_)?/, '').replace(/_/g, ' ');
 	return `Rumor places ${(battle.data?.species?.[entry[1].species]?.name || entry[1].species).toUpperCase()} in ${pretty}.`;
 }
@@ -86,12 +87,24 @@ function landLine(r) {
 	const up = r.badges[list.findIndex(b => !b.earned)];
 	return `${r.region} awaits: ${left} of its GYMS remain.${up.town ? ` Next: ${up.leader.toUpperCase()}, ${up.town.toUpperCase()}.` : ''}`;
 }
+// ...", in HOOPA's rings, in UNOVA and in KALOS": only the places that still hide one you have not caught
+function whereabouts() {
+	const some = list => list.some(e => !Dex.isCaught(e.species));
+	const at = [
+		some(Object.values(LEGENDARY_ENCOUNTERS).flat().filter(e => e.ring)) && "HOOPA's rings",
+		some(UNOVA_THIRTEEN) && 'UNOVA', some(KALOS_FIVE) && 'KALOS',
+	].filter(Boolean).map(p => 'in ' + p);
+	return at.length ? `, ${at.slice(0, -1).join(', ')}${at.length > 1 ? ' and ' : ''}${at.at(-1)}` : '';
+}
 // the legendaries still out there, and where one is ('' once all are caught)
 function huntLine() {
 	const { caught, total } = legendStats();
 	if (caught >= total) return '';
-	const own = Story.getFlag('UNOVA_BEGUN') && openHints()[0];   // (UNOVA's are met there, each its own way)
-	return `${total - caught} legendary POKeMON are still out there, in HOOPA's rings and in UNOVA (${caught}/${total}). ${own || legendRumor() || ''}`;
+	// UNOVA's and KALOS's are met there, each its own way: a region you have begun gives its hint, the one you are in first
+	const hints = [['Unova', 'UNOVA_BEGUN', openHints], ['Kalos', 'KALOS_BEGUN', kalosHints]].filter(([, on]) => Story.getFlag(on));
+	hints.sort((a, b) => (world.current?.name || '').startsWith(b[0]) - (world.current?.name || '').startsWith(a[0]));
+	const own = hints.map(([, , open]) => open()[0]).find(Boolean);
+	return `${total - caught} legendary POKeMON are still out there${whereabouts()} (${caught}/${total}). ${own || legendRumor() || ''}`;
 }
 // quest-log rows for the same arc (appended to the region log by drawQuest)
 export function postgameLog() {
@@ -114,6 +127,11 @@ export function postgameLog() {
 		const n = unovaLegendsCaught();
 		rows.push({ label: `LEGENDS OF UNOVA — ${n}/13`, state: n >= 13 ? 'done' : 'current', past: true });
 		for (const label of openHints().slice(0, 4)) rows.push({ label, state: 'current', past: true });
+	}
+	if (Story.getFlag('KALOS_BEGUN')) {
+		const n = kalosLegendsCaught(), of = KALOS_FIVE.length;
+		rows.push({ label: `LEGENDS OF KALOS — ${n}/${of}`, state: n >= of ? 'done' : 'current', past: true });
+		for (const label of kalosHints()) rows.push({ label, state: 'current', past: true });
 	}
 	return rows;
 }
