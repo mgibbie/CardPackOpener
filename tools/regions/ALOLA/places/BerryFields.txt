@@ -1,5 +1,68 @@
+# Bushes in rows, a farmhouse, a farmer with a loud voice and three birds who carry for him.
 place Berry Fields   kind route, ground LAYOUT_ALOLA_BERRY_FIELDS
 	west -> Route 2, offset -24
 	door @farmhouse-door -> room Farmhouse
 
+	fly @fly-landing
+	sign @field-sign "BERRY FIELDS." "PLEASE KNOCK BEFORE YOU PICK."
+	person KAWIKA old_man_2#farmer @24,11, faces left
+		before field grunt gone: "Thief! THIEF! No, not you. THAT one! With the bone on his head!"
+		before revive given: "The pile is still there. All of it! I counted it while he was talking." "Take this. It grows on no bush. I found it in one all the same." ; set revive given ; give Revive
+		before alola champion: "The DELIBIRD sort for me. Red to red, blue to blue." "And the ones they like best to DELIBIRD."
+		then: "I have named a berry after you. It is sour at first."
+	person SKULL GRUNT skull-m#field @21,11, faces right, until field grunt gone
+		"Yo, old man! One pile! ONE! We are a poor organisation!"
+	scene A quarrel over berries   once, talk to SKULL GRUNT, until field grunt gone
+		SKULL GRUNT "Yo, what do YOU want? This is between me and the fruit!"
+		KAWIKA "I have grown that pile for a whole summer!"
+		SKULL GRUNT "And I have been hungry for a whole summer! Yo! That is much harder!"
+		battle SKULL GRUNT#field (DROWZEE, ZUBAT)
+			beaten "Yo! Now I am hungry AND beaten!"
+		KAWIKA "Hungry? Why did you not SAY so? Then one asks! Here, two. And now off with you."
+		SKULL GRUNT ...
+		SKULL GRUNT "...Yo. Thanks. If you tell the others that I said thanks, I never said it."
+		set field grunt gone
+		SKULL GRUNT leaves west
+	person MAKOA old_man_1#berries @16,10, faces down
+		daily: "One berry a day. More would be greed, and less would be a pity." ; give one of Sitrus Berry, Persim Berry, Leppa Berry, Lum Berry
+		then: "Come tomorrow. They need the night."
+	person woman_1#rows @12,15, faces down
+		"One must talk to them, then they grow." "This row knows everything about my sister-in-law."
+	person DELIBIRD DELIBIRD#one @delibird-1, wanders 1
+		cry DELIBIRD ; "It puts a berry in the sack. It takes a berry out of the sack." "It looks at you, very innocent."
+	person DELIBIRD DELIBIRD#two @delibird-2, wanders 1
+		cry DELIBIRD ; "Its beak is quite blue."
+	person DELIBIRD DELIBIRD#three @delibird-3, wanders 1
+		cry DELIBIRD ; "It gives you an empty stalk as a present."
+	person DEXIO dexio#field @23,8, faces down, here if field grunt gone and not ilima trial
+		"Do not mind us. We are only passing through. SINA is counting berries, I am counting footprints."
+		"A pair in silver suits was here, she says. They asked what a berry is FOR."
+	read @cart "A cart, full to the brim." "Somebody small has eaten a little cave into it."
+	item Silver Powder @33,4
+	item Big Mushroom @2,18
+	hidden Repel @26,9
+	hidden Paralyze Heal @32,8
+	berry Chesto @19,6
+	berry Persim @22,6
+	berry Cheri @23,7
+	berry Pecha @20,8
+	berry Rawst @22,8
+	# ---- the piles: something in them has claws
+	person CRABRAWLER CRABRAWLER @crabrawler, faces down, until pile crab out
+		"The pile of berries has eyes on stalks."
+	scene Something in the pile   once, talk to CRABRAWLER, until pile crab out
+		cry CRABRAWLER
+		battle wild CRABRAWLER
+			gone: "The pile is only a pile again."
+			ran: "It has dragged three berries off, sideways."
+		set pile crab out
+		CRABRAWLER vanishes
+	wild grass: CRABRAWLER 40, BERRYUM 20, DELIBIRD 15, PIKIPEK 15, CUTIEFLY 10
+
 	room Farmhouse   ground LAYOUT_ALOLA_ROOM_TIMBER_HOUSE
+		person woman_2#farm @7,6, faces left
+			before field grunt gone: "He shouts at the thieves, he shouts at the birds, he shouts at the rain." "It has always been very lively with us."
+			then: "Now a boy comes every Thursday, with a bone on his head, and helps with the picking." "He says YO to the bushes. They have never carried so well."
+		person little_girl#farm @4,6, faces down
+			"I know which berry is which with my eyes shut!" "That one is... a button."
+		read @4,3 "Forty jars of jam. The labels only say JAM." "One says NOT JAM."

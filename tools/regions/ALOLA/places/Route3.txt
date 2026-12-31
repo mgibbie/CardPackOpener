@@ -1,5 +1,94 @@
+# Bare cliffs, a road that climbs, and shadows of birds which sometimes stop being shadows.
 place Route 3   kind route, ground LAYOUT_ALOLA_ROUTE3
 	west -> Route 2, offset 8
 	east -> Route 3 Slope, offset 6
 	door @meadow-cave -> Melemele Meadow@east-door
 
+	sign @route-sign "ROUTE 3." "MIND YOUR HEAD. MIND YOUR HAT. MIND YOUR SANDWICH."
+	sign @meadow-sign "MELEMELE MEADOW, THROUGH THE CAVE." "DO NOT PICK THE FLOWERS. SOME OF THEM PICK BACK."
+	person KEKOA guide-m#west @3,17, faces down
+		"You came through the barrier with your head up. Some come through on their knees." "It stays open for you now, from both sides."
+	person old_man_1#stone @81,19, faces left
+		if ROCKRUFF in the party and not rockruff shown: "Is that a... it IS one! Look at the little stones round its neck! Is it allowed to... it LICKED me!" "I have collected stones as well. Never so nicely as he does." ; set rockruff shown ; give Hard Stone
+		before rockruff shown: "I have lived here for forty years and have never once seen a ROCKRUFF from close to." "They live on ROUTE 1, they say. On ROUTE 1! And I have been sitting HERE."
+		then: "It licked me. I have not washed the hand."
+
+	# ---- the turning: HAU, and then LILLIE with an empty bag
+	mould turning(HIS, YOURS)
+		scene HAU at the turning with HIS   once, step on @24,16..@26,16, if YOURS chosen and ilima trial and not nebby lost
+			HAU enters from north to @25,13
+			HAU "{player}! You are through! I am through too! I was so scared that I sang the whole way!"
+			you walk to @25,15
+			you face up
+			HAU walks to @25,14
+			HAU "I have a new one! It was asleep on the ceiling, and it fell on me. Now we belong together!"
+			HAU "Look what we can do. Look, look!"
+			battle HAU#route3-YOURS (PIKACHU (Static; Thunder Shock, Quick Attack, Tail Whip, Play Nice), NOIBAT, HIS)
+				beaten "Aaah! Nearly! I was nearly nearly there!"
+			heal
+			HAU "Gramps says I laugh when I lose, so that nobody asks. But I really do think it is fun. Mostly."
+			LILLIE appears at @29,9
+			LILLIE walks to @26,13
+			LILLIE "HAU! {player}! It is... the bag is... I only wanted to show it the flowers!"
+			HAU "Breathe, LILLIE! In, out, in!"
+			LILLIE "NEBBY is gone. It saw the yellow, and it was so happy, and it shone, and then it was not there any more."
+			LILLIE "It cannot fight. It cannot even walk straight. And there were two people in silver suits. They were asking everybody about the light."
+			HAU "Then we look for it! I take the left side, you take the right. And {player} takes the middle, where it is dangerous!"
+			set nebby lost
+			HAU walks to @28,11
+			black
+			HAU vanishes
+			LILLIE vanishes
+			light
+	use turning(POPPLIO, rowlet)
+	use turning(ROWLET, litten)
+	use turning(LITTEN, popplio)
+
+	# ---- the shadows
+	mould shadow(TAG, ROW, BIRD, LINE)
+		scene A shadow by the TAG   once, step on ROW, if ilima trial
+			"A shadow passes over you. It comes back. It is getting bigger."
+			cry BIRD
+			battle wild BIRD
+				gone: "LINE"
+				ran: "It rises, and is a shadow again."
+	use shadow(ledge, @37,12, SPEAROW, One feather comes down much later.)
+	use shadow(shelf, @56,21, RUFFLET, Overhead the circles go on without it.)
+	use shadow(crag, @73,19, VULLABY, A little bone lies there. It dropped it out of fright.)
+
+	trainer TATIANA star-f @19,18, faces down, sees 3
+		PETILIL, COTTONEE
+		meet "One bud, one ball of fluff! Who needs more?"
+		beaten "Perhaps I need more."
+		talk "In the meadow I found the bud. The fluff found me."
+	trainer IAN star-m @53,18, faces down, sees 3
+		PSYDUCK
+		meet "He has a headache, I have a headache. Quickly, please!"
+		beaten "Now he is thinking about it. That makes it worse."
+		talk "Sometimes he looks at me and I believe he knows everything. Then he falls over."
+	trainer JOSHUA star-m#east @71,19, faces right, sees 3
+		GROWLITHE, SPEAROW
+		meet "He smelled you already from down in the valley!"
+		beaten "Good boy. No, I meant the other one."
+		talk "He brings back everything I throw. Balls as well. With the POKéMON inside."
+	trainer LEO boy @33,11, faces down, sees 2, class Youngster
+		MANKEY
+		meet "Do not look him in the eye! Too late. He has seen you look."
+		beaten "He is stamping his foot. That is him being calm."
+		talk "I have looked him in the eye once. Once."
+	trainer MAKANA ace-f @77,16, faces left, sees 4
+		SLOWPOKE, BUTTERFREE, ROCKRUFF
+		meet "The last one before the bridge. Anyone who gets over me may go over it." "That is no rule. That is only me."
+		beaten "Off you go. Across the bridge, do not look down."
+		talk "I trained here until even the birds greeted me. Now they no longer drop on me. I miss it."
+		won: give TM Roost "I learnt it from the birds. Come down, take a breath, up again."
+	item TM Infestation @77,3
+	item Sharp Beak @48,3
+	item Heal Ball @33,15
+	hidden Stardust @43,4
+	berry Persim @58,11
+	berry Persim @58,10
+	rock @75,6
+	rock @76,6
+	rock @77,6
+	wild grass: SPEAROW 38, MANKEY 30, CUTIEFLY 30, HAWLUCHA 10, CRABRAWLER 8, WINGALE 6, WARBLU 6, RUFFLET 4, DELIBIRD 2, YUNGOOS 2, RATTATA_ALOLA 2, VULLABY 1, SALAMENCE 1, BAGON 1

@@ -66,12 +66,15 @@ region ALOLA after SINNOH
 	class fan-m = Poké Fan ; fan-f = Poké Fan ; belt = Black Belt ; painter = Artist ; madam = Madame
 	picture psychic-m = sinnoh_psychic_m ; psychic-f = sinnoh_psychic_f ; lab-m = scientist ; lab-f = sinnoh_scientist_f ; collector = sinnoh_collector
 	class psychic-m = Psychic ; psychic-f = Psychic ; lab-m = Scientist ; lab-f = Scientist ; collector = Collector
+	picture breeder = sinnoh_breeder_f ; office = man ; tourist = woman_2 ; swimmer-m = SWIMMER_M_LAND ; swimmer-f = SWIMMER_F_LAND
+	class breeder = Pokémon Breeder ; office = Office Worker ; tourist = Sightseer ; swimmer-m = Swimmer ; swimmer-f = Swimmer
 	picture dragon = sinnoh_dragon_tamer ; medium = sinnoh_bruja ; swim-m = SWIMMER_M_WATER ; swim-f = SWIMMER_F_WATER
 	class dragon = Dragon Tamer ; medium = Hex Maniac ; swim-m = Swimmer ; swim-f = Swimmer
 
 	# ---- people who may come in a scene without standing on the map
 	cast KUKUI kukui ; HAU hau ; LILLIE lillie ; GLADION gladion ; HALA hala ; OLIVIA olivia ; NANU nanu ; HAPU hapu ; BURNET burnet
 	cast ILIMA ilima ; LANA lana ; KIAWE kiawe ; MALLOW mallow ; SOPHOCLES sophocles ; ACEROLA acerola ; MINA mina ; MOLAYNE molayne ; KAHILI kahili
+	cast BIGGUMSHOOS GUMSHOOS ; BIGARAQUANID ARAQUANID ; BIGMAROWAK MAROWAK_ALOLA ; BIGLURANTIS LURANTIS ; BIGTOGEDEMARU TOGEDEMARU ; BIGMIMIKYU MIMIKYU ; BIGKOMMO KOMMO_O ; BIGRIBOMBEE RIBOMBEE
 	cast GUZMA guzma ; PLUMERIA plumeria ; LUSAMINE lusamine ; FABA faba ; WICKE wicke ; LOOKER looker ; ANABEL anabel
 	cast DULSE dulse ; ZOSSIE zossie ; PHYCO phyco ; SOLIERA soliera ; SINA sina ; DEXIO dexio ; COLRESS colress ; GRIMSLEY grimsley
 	cast NEBBY COSMOG ; GIOVANNI giovanni
@@ -234,10 +237,7 @@ region ALOLA after SINNOH
 					no: "The sea will still be there."
 			then: "Tickets go by stamps here. One kahuna, one island." "You have no stamp yet, so I have no ticket."
 
-	# ---- what only a ride can move: a reef for SHARPEDO, rubble for MUDSDALE
-	mould reef(TAG, AT)
-		person REEF breakable_rock#TAG AT, until sharpedo lent
-			"A reef, just under the water." "LAPRAS will not go near it."
+	# ---- what only a ride can move: rubble for MUDSDALE (a reef for SHARPEDO is a line of its own: opens @x when sharpedo lent, shut like @rock)
 	mould rubble(TAG, AT)
 		person RUBBLE breakable_rock#TAG AT, until mudsdale lent
 			"Loose rubble. It slides away under every foot." "It would take something heavy, with wide hooves."

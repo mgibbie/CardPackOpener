@@ -1,4 +1,60 @@
+# Down through wet blue stone to a door full of sea light. NEBBY is here, and two people who measure it.
 place Seaward Cave   kind cave, ground LAYOUT_ALOLA_SEAWARD_CAVE
 	door @north-hole -> Melemele Meadow@south-west-hole
 	door @east-mouth -> Kala'e Bay@cave-mouth
 
+	person NEBBY COSMOG @nebby, faces down, here if nebby lost and not nebby found
+		"It is pleased to see you. It is pleased to see everybody. That is the trouble."
+	person DULSE dulse @24,20, faces right, here if nebby lost and not nebby found
+		"The light of this being goes beyond our scale. Step back, please."
+	person SOLIERA soliera @24,21, faces right, here if nebby lost and not nebby found
+		"It pulled a face at me. I have written that down."
+	scene The two in silver suits   once, step on @20,20..@20,22, if nebby lost and not nebby found
+		NEBBY jumps
+		cry COSMOG
+		DULSE !
+		DULSE faces left
+		you walk to @22,21
+		DULSE "Halt, native of this world. We are measuring. You are standing in the measurement."
+		SOLIERA faces left
+		SOLIERA "He means: good day. We are the ULTRA RECON SQUAD. We come from very far away, and it is dark there."
+		DULSE "At the festival this light flared up on your wrist. Here it flares up in this being. We must know which burns brighter."
+		SOLIERA "He means: would you fight us? With them. Those... balls. We have borrowed one of our own."
+		battle DULSE (FURFROU (Fur Coat; Headbutt, Bite, Sand Attack, Baby-Doll Eyes), POIPOLE)
+			beaten "Brighter than calculated. I must sit down and calculate."
+		heal
+		SOLIERA "It LIKES you, that small one. We looked for two days and it ran away. You come along and it jumps."
+		DULSE "There was a light in our world as well. Something took it. We are looking for whoever is able to give it back."
+		DULSE "We do not take the being with us. Not today. It would be... SOLIERA, what is the word?"
+		SOLIERA "Rude."
+		SOLIERA leaves by @east-mouth
+		DULSE leaves by @east-mouth
+		LILLIE enters from west to @21,21
+		LILLIE "NEBBY! There you are, there you... oh, you are all wet. And you are LAUGHING."
+		NEBBY walks to @23,21
+		cry COSMOG
+		LILLIE "Back in the bag with you. No. Not one hand out. IN."
+		NEBBY vanishes
+		HAU enters from west to @20,21
+		HAU "I found it! I mean: YOU found it! I found the hole! I was sliding on my backside the whole way!"
+		LILLIE "Thank you, {player}. That is twice now. I am going to write it down, so I remember what I owe you."
+		HAU "Gramps will light the torches now! He said he would wait till we are all together again. Your grand trial, {player}! Come to IKI TOWN! I want the best seat!"
+		set nebby found
+		HAU leaves west
+		LILLIE leaves west
+	person swimmer-m#pool @9,14, faces right
+		"It drips here all day. I have given the drops names." "That was RUDOLPH."
+	item Escape Rope @8,4
+	item Expert Belt @19,5
+	item Never Melt Ice @30,18
+	item Max Revive @16,12
+	item Super Potion @4,11
+	item Heal Ball @5,21
+	hidden Star Piece @3,8
+	hidden Stardust @21,17
+	rock @13,4
+	rock @13,5
+	rock @13,6
+	wild floor: SMOOCHUM 30, PSYDUCK 30, ZUBAT 20, DELIBIRD 20, DIGLETT_ALOLA 10, REBBLE 8, JYNX 2, HAPPINY 2
+	wild water: ZUBAT 55, SEEL 30, DELIBIRD 10, PUPSEA 8, PSYDUCK 5
+	wild rods: MAGIKARP 106, BARBOACH 34, GYARADOS 3, WHISCASH 3

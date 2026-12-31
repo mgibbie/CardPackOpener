@@ -1,4 +1,34 @@
+# A white cove that only the cave and the sea know. SLOWPOKE lie in the sun and have all the time in the world.
 place Kala'e Bay   kind sea, ground LAYOUT_ALOLA_KALAE_BAY
 	south -> Melemele Sea East, offset 0
 	door @cave-mouth -> Seaward Cave@east-mouth
 
+	fly @fly-landing
+	sign @bay-board "KALA'E BAY." "PLEASE LEAVE NOTHING BEHIND. THE SLOWPOKE WOULD TRIP OVER IT, NEXT WEEK."
+	use photo-spot(@photo-spot, THE ROCK ARC AND THE SEA.)
+	person BOTTLE ITEM_BALL#bottle @bottle, until sea letter found
+		"A bottle, half buried in the sand. In it lies a letter: FOR MY SISTER IN IKI TOWN." ; set sea letter found
+	person SLOWPOKE SLOWPOKE#one @slowpoke-1, faces right
+		cry SLOWPOKE ; "You say hello. A little later it looks at you."
+	person SLOWPOKE SLOWPOKE#two @27,20, faces left
+		cry SLOWPOKE ; "Its tail hangs in the water. Something is nibbling at it. It will notice tomorrow."
+	person SLOWPOKE SLOWPOKE#three @slowpoke-3, faces down
+		cry SLOWPOKE ; "It yawns. You yawn. It wins."
+	person man_2#shade @26,9, faces left
+		before alola champion: "I row here when I want to be alone. Now you are here. That is all right too."
+		then: "I row here when I want to be alone. Here comes the CHAMPION. The whole world is on its feet."
+	standing BAGON @bagon, until bagon flown
+		"It is standing on a rock, looking at the sky and running up."
+		fight
+			gone: set bagon flown ; "The rock is empty. In the sand is the print of a small, stubborn head."
+			ran: "It jumps. It falls. It climbs back up again."
+	item Net Ball @6,9
+	item Dive Ball @17,21
+	item TM Roar @30,26
+	hidden Pearl @5,18
+	hidden Big Pearl @24,25
+	hidden Star Piece @31,10
+	hidden Prism Scale @28,27
+	wild grass: WINGULL 40, SLOWPOKE 20, YUNGOOS 15, RATTATA_ALOLA 15, BAGON 10, CHYINMUNK 8, SLOWKING 2, SHELGON 2, SLOWBRO 2
+	wild water: TENTACOOL 40, MANTYKE 20, FINNEON 20, WINGULL 20, STARPHIN 8, REMORAID 2
+	wild rods: WISHIWASHI 45, MAGIKARP 45, REMORAID 31, SHELLDER 19, GYARADOS 3, OCTILLERY 3

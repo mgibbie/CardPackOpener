@@ -1,9 +1,56 @@
+# A hill hollow like a bad tooth: ribbed grey rock, glints in the walls, and in the middle a sunny bowl nobody can see from outside.
 place Ten Carat Hill   kind cave, ground LAYOUT_ALOLA_TEN_CARAT_HILL
 	door @mouth -> Route 1@ten-carat-hill-door
 	door @west-passage -> room West Ledge@way-in
 	door @north-door -> room Farthest Hollow@south-door
 
+	person hiker#mouth @19,19, faces right
+		"TEN CARAT, they call it. I have been knocking here for eleven years." "So far: two carat. And one tooth of mine."
+	person CARBINK CARBINK#wall @11,11, faces right
+		cry CARBINK ; "What you took for a glint in the wall has eyes." "It moves a little to the left, and is a glint in the wall again."
+	person lab-f#rocks @31,16, faces left
+		before alola champion: "This hill is the inside of a volcano, and the water comes in from below." "A door in the sea leads up here, somewhere. Whoever finds it is wet."
+		then: "I have named a layer of rock after you." "It is the hard one."
+	item X Attack @21,16
+	item Protein @7,6
+	hidden Elixer @35,12
+	boulder @10,17
+	wild floor: MAWILE 30, ZUBAT 20, ROGGENROLA 20, CARBINK 20, PSYDUCK 10, DIGLETT_ALOLA 7, GEOMOSS 6, CRAGOAT 6, SABLEYE 2
+	wild water: ZUBAT 95, PSYDUCK 5
+
 	room West Ledge   ground LAYOUT_ALOLA_TEN_CARAT_HILL_WEST_LEDGE
+		person KAHILI kahili#ledge @9,6, faces left, here if MELEMELE STAMP and not sharp beak given
+			"Shh. One moment. The wind drops in a moment."
+			"There. My ball flew right over the edge, and a WINGULL took it for an egg. That happens more often than people think." "I am KAHILI. I play golf, and I fly after the balls." "You climbed up here? Then this belongs to you. It lay on the pedestal, and I only had it to hold the paper down." ; set sharp beak given ; give Sharp Beak
+		person backpacker#ledge @14,5, faces left, from sharp beak given
+			"KAHILI hit a ball from here to the harbour. I have seen it." "They are still looking for the harbour master's hat."
+		read @pedestal
+			before sharp beak given: "A pedestal of old stone, with the sign for wind on it." "Somebody has laid a golf glove there."
+			then: "A pedestal of old stone. The FLYINIUM's light is in your ring now." "The wind up here sounds a bit friendlier."
+		item Super Potion @14,7
+		item Ultra Ball @5,10
+
 	room Farthest Hollow   ground LAYOUT_ALOLA_TEN_CARAT_HILL_FARTHEST_HOLLOW
+		person ROCKRUFF ROCKRUFF#pack-one @14,14, wanders 2
+			cry ROCKRUFF ; "It has a flower behind its ear. It does not know that."
+		person ROCKRUFF ROCKRUFF#pack-two @19,18, wanders 1
+			cry ROCKRUFF ; "It throws itself on its back. You know what you have to do."
+		person LYCANROC LYCANROC @23,13, faces left
+			cry LYCANROC ; "It counts the little ones with its eyes. One is always missing." "It is behind you, with your shoelace."
+		person woman_2#hollow @9,23, faces up
+			"One comes up out of the dark, and here is the sun and a whole pack of puppies." "I shall not tell anybody. Well. I tell everybody."
+		item Nugget @17,12
+		item Great Ball @5,22
+		item Burn Heal @26,6
+		item TM Acrobatics @31,16
+		item Hard Stone @23,25
+		hidden Star Piece @3,8
+		wild floor: SPINDA 30, MACHOP 30, ROCKRUFF 20, CARBINK 10, ROGGENROLA 10, GEOMOSS 6, CRAGOAT 6
+
 	room Undersea Cave   ground LAYOUT_ALOLA_TEN_CARAT_HILL_UNDERSEA_CAVE
 		door @mouth -> Melemele Sea@undersea-door
+		person swimmer-f#undersea @4,8, faces right
+			"You came in through the rocks? On a SHARPEDO?" "I came in through the rocks on my belly. Yours is better."
+		item TM Explosion @11,8
+		wild floor: MAWILE 30, ZUBAT 20, ROGGENROLA 20, CARBINK 18, PSYDUCK 8, SABLEYE 4, GEOMOSS 8
+		wild water: ZUBAT 60, PSYDUCK 25, CARBINK 5

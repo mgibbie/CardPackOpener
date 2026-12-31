@@ -1,8 +1,83 @@
+# White sand, tall waves, boards stuck upright, and a MANTINE that knows the way to three other beaches.
 place Big Wave Beach   kind sea, ground LAYOUT_ALOLA_BIG_WAVE_BEACH
 	north -> Hau'oli Marina, offset 4
 	door @surf-shop-door -> room Surf Shop
 	door @tutors-hut-door -> room Tutor's Hut
 	door @sandy-cave-door -> Sandy Cave@north-mouth
 
+	person NALU surfer#mantine @10,10, faces down
+		before MELEMELE STAMP: "That MANTINE there carries people over the big waves. To the other islands even!" "But only with HALA's stamp. MANTINE cannot read, but I can."
+		before akala reached: "You have the stamp! Now you only need somewhere to go. Sail to AKALA first, then he knows the way back."
+		before mantine open: "Then up you get! Knees soft, mouth shut. The sea is salty." ; set mantine open
+		if ulaula beach and poni beach:
+			choose "Where does the wave go today?" Heahea Beach, Ula'ula Beach, Poni Beach
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@landing
+				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
+				Poni Beach: cry MANTINE ; black ; warp to Poni Beach@landing
+				leave: "The wave comes round again. They always do."
+		if ulaula beach:
+			choose "Where does the wave go today?" Heahea Beach, Ula'ula Beach
+				Heahea Beach: cry MANTINE ; black ; warp to Heahea Beach@landing
+				Ula'ula Beach: cry MANTINE ; black ; warp to Ula'ula Beach@landing
+				leave: "The wave comes round again. They always do."
+		then:
+			ask "Over to HEAHEA BEACH, on the big one?"
+				yes: cry MANTINE ; black ; warp to Heahea Beach@landing
+				no: "The wave comes round again. They always do."
+	person MANTINE MANTINE @mantine, faces left
+		before beach grunt gone: cry MANTINE ; "It would like to be somewhere else."
+		then: cry MANTINE ; "It slaps the water with one wing. You are wet, and you are friends."
+	person SKULL GRUNT skull-m#mantine @23,28, faces right, until beach grunt gone
+		"Yo, fish! Move! I want to surf!"
+	scene The grunt and the MANTINE   once, talk to SKULL GRUNT, until beach grunt gone
+		SKULL GRUNT "Yo, this fish will not start! Where is the key?"
+		cry MANTINE
+		SKULL GRUNT "Do not laugh! Nobody laughs at TEAM SKULL! Well. Everybody does. But not today!"
+		battle SKULL GRUNT#mantine (DROWZEE, CRABRAWLER)
+			beaten "Yo! Wiped out on dry land!"
+		SKULL GRUNT "I cannot even swim, yo. That stays between us."
+		give Fresh Water 2 "Two bottles roll in on the next wave. MANTINE looks the other way."
+		set beach grunt gone
+		black
+		SKULL GRUNT vanishes
+		light
+	person PYUKUMUKU PYUKUMUKU @pyukumuku, faces down
+		cry PYUKUMUKU ; "It is lying in the sun. It was lying here yesterday." "It will be lying here tomorrow. It has understood something."
+	trainer CARLTON surfer @28,8, faces left, sees 3
+		DELIBIRD, PIKIPEK
+		meet "I surf with a bird. He does not swim, he does not fly. He just comes along."
+		beaten "Down we go!"
+		talk "He holds the sack up high so the presents stay dry. That is style."
+	person surfer#sand @10,18, faces right
+		"I am waiting for the perfect wave." "That was it. No. THAT was it. I am always looking the wrong way."
+	person youngster#ghosts @19,37, faces up
+		before school mysteries solved: "The TRAINERS' SCHOOL is haunted. SEVEN mysteries! Nobody knows the seventh." "A girl in the yard tells you, but only once you have HALA's stamp. I do not know why. I ran."
+		then: "You know the seventh?" "No! Do not tell me. I still have to go there on Monday."
+	person camper#tent @24,10, faces down
+		"I was going to stay one night. The tent has grown roots." "I mean that. Look at that peg."
+	item White Herb @25,5
+	item Soda Pop @12,24
+	item Hyper Potion @17,2
+	item Big Pearl @7,38
+	hidden Pearl @25,15
+	wild grass: WINGULL 22, FURFROU 20, MIME_JR 15, ABRA 15, MEOWTH_ALOLA 10, MAGNEMITE 10, GRIMER_ALOLA 8, SNUGGLOW 8, YUNGOOS 4, RATTATA_ALOLA 4, PICHU 2, MR_MIME 2, HAPPINY 2, PIKACHU 1
+	wild water: TENTACOOL 40, MANTYKE 20, FINNEON 20, WINGULL 20, FLOATOY 8, REMORAID 2
+	wild rods: FLOATOY 8
+
 	room Surf Shop   ground LAYOUT_ALOLA_ROOM_SURF_HUT
+		person surfer#shop @1,3, faces down
+			sells Berry Juice, Full Heal, Max Potion, HP Up, Protein, Iron, Calcium, Zinc, Carbos, Ether, Max Revive, PP Up 10000
+		person swim-f#shop @6,5, faces left
+			"Everything here used to cost points. For tricks on the waves." "Then somebody did ONE trick and bought the shop empty. Now it is money."
+		read @7,2 "A board, bitten through in the middle." "Under it, very proud: SHARPEDO, 1 : KIMO, 0."
+
 	room Tutor's Hut   ground LAYOUT_ALOLA_BIG_WAVE_BEACH_TUTORS_HUT
+		person KOA old_man_1#tutor @4,3, faces down
+			"The sea has taught me four things. I pass them on. The sea took more for them than I do."
+			choose "Which one?" Heal Bell, Electroweb, Low Kick, Helping Hand
+				Heal Bell: teaches Heal Bell for money 4000
+				Electroweb: teaches Electroweb for money 4000
+				Low Kick: teaches Low Kick for money 4000
+				Helping Hand: teaches Helping Hand for money 4000
+				leave: "They keep. They have kept for sixty years."
+		read @3,2 "Shells on a string. When the door opens they tell on you."

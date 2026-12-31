@@ -1,5 +1,126 @@
+# ILIMA's trial. Holes in the walls, something quick that looks out of them, and at the back a den under the open sky.
 place Verdant Cavern   kind cave, ground LAYOUT_ALOLA_VERDANT_CAVERN
 	door @east-mouth -> Route 2@verdant-cavern-door
-	door @totems-den-door -> room Totem's Den
+	door @totems-den-door -> room Totem's Den   closed until den three beaten "Something breathes behind the stones." "As long as the dens are not empty nobody opens here."
+
+	person ILIMA ilima#captain @captain, faces down, here if not ilima trial
+		before trial begun: "One moment. I shall say it properly."
+		before den three beaten: "Three dens. Look into every one of them. What looks back at you, you beat." "I shall stand here and look confident."
+		then: "The way to the back is open. A stand is there, with a crystal on it. Take the crystal." "Then turn round SLOWLY."
+	person guide-m#mouth @41,26, faces left
+		before ilima trial: "No picnics during the trial, please. They smell it."
+		before ilima joke done: "You are allowed in for your own pleasure now. They hardly bite any more."
+		then: "You were the captain! I had tears in my eyes. One of them was from laughing."
+	scene The trial begins   once, step on @39,27, until trial begun
+		ILIMA "You are here. Good. Stand there. No, a little to the left. Now it is solemn."
+		ILIMA "I am ILIMA, captain of MELEMELE, and this is VERDANT CAVERN. Welcome to your first trial."
+		ILIMA "Somewhere in here are three dens. What lives in them knows that you are coming. Beat all three."
+		ILIMA "Then the den of the TOTEM opens. A totem is no ordinary POKéMON. It is as old as my office, and it takes itself more seriously."
+		ILIMA "On its stand lies a crystal. Bring me the crystal and you have passed."
+		ILIMA "I should add that two gentlemen from TEAM SKULL walked in here an hour ago. They wished to know if one can eat the crystal."
+		set trial begun
+	person SKULL GRUNT skull-m#hall @23,18, faces right, here if not ilima trial
+		"Yo."
+	use grunt(cavern-one, @20,18, left, 2, "DROWZEE, ZUBAT", "Yo! We spoil trials! It is a hobby AND a job!", "Now my hobby is spoilt!", "I looked into one of those holes. It looked back, yo.")
+	use grunt(cavern-two, @11,19, up, 3, "RATTATA_ALOLA, SPINARAK", "Yo! This hole is taken! I am sitting in front of it!", "Something bit me from BEHIND!", "Fine, I shall sit here a bit longer. Then nothing can come out, at least.")
+
+	# ---- den one, den two: YUNGOOS. Den three has two ends
+	person YUNGOOS YUNGOOS#one @den-1, faces down, here if trial begun and not den one beaten
+		"Two eyes and a great many teeth."
+	scene The first den   once, talk to YUNGOOS#one, if trial begun and not den one beaten
+		cry YUNGOOS
+		battle wild YUNGOOS, no catching
+			gone: "One den is empty."
+			ran: "It has had enough, and squeezes past you. One den is empty."
+		set den one beaten
+	person YUNGOOS YUNGOOS#two @33,14, faces down, here if trial begun and not den two beaten
+		"It grins. That is no smile. They are always like that."
+	scene The second den   once, talk to YUNGOOS#two, if trial begun and not den two beaten
+		cry YUNGOOS
+		battle wild YUNGOOS, no catching
+			gone: "That was the second den."
+			ran: "It bolts between your feet. That was the second den."
+		set den two beaten
+	person GUMSHOOS GUMSHOOS#left @den-3-left, faces down, here if den one beaten and den two beaten and not den three seen
+		"A big one. It looks at you as if you owed it money."
+	scene The den with two ends   once, talk to GUMSHOOS#left, if den one beaten and den two beaten and not den three seen
+		cry GUMSHOOS
+		black
+		GUMSHOOS vanishes
+		light
+		"Gone! Something is scrabbling behind the wall. To the right."
+		set den three seen
+	person BIG GUMSHOOS GUMSHOOS#right @den-3-right, faces down, here if den three seen and not den three beaten
+		"There it is again. It is out of breath."
+	scene Out at the other end   once, talk to BIG GUMSHOOS, if den three seen and not den three beaten
+		cry GUMSHOOS
+		battle wild GUMSHOOS, no catching
+			gone: "All three dens are quiet."
+			ran: "It sits down and gives up. All three dens are quiet."
+		"From the north comes a rumble, as if somebody had moved a stone, or a stomach."
+		set den three beaten
+
+	# ---- the second beast
+	standing PHEROMOSA @mossy-light, here if buzzwole caught up and not pheromosa caught up
+		"In the green light stands somebody tall and white, and combs her feelers." "She sees you. She is not impressed."
+		cry PHEROMOSA
+		fight, boss
+			gone: set pheromosa caught up ; "Only the light still stands there."
+			caught: set pheromosa caught up ; "The ball does not stop trembling. It is as if it were running."
+			ran: "She runs once round the cave. You feel the wind of it afterwards."
+	read @30,4 "Claw marks, very old ones, in a row." "Somebody has been measuring how tall he is."
+	item X Defend @9,5
+	item Super Potion @23,7
+	item Super Potion#at-42-23 @42,23
+	item TM Brick Break @4,22
+	item TM Thief @29,24
+	hidden Revive @22,14
+	hidden Energy Root @24,25
+	rock @26,22
+	rock @27,22
+	wild floor: DIGLETT_ALOLA 35, ZUBAT 35, NOIBAT 30, YUNGOOS 25, RATTATA_ALOLA 18, RAFFITI 8
 
 	room Totem's Den   ground LAYOUT_ALOLA_VERDANT_CAVERN_TOTEMS_DEN
+		person CRYSTAL ITEM_BALL#stand @totem-stand, until ilima trial
+			"The stand. On it lies the crystal."
+		scene The totem   once, talk to CRYSTAL, until ilima trial
+			"You reach out for the crystal."
+			shake
+			cry GUMSHOOS
+			"Very slowly, you turn round."
+			BIGGUMSHOOS appears at @11,8
+			cry GUMSHOOS
+			"It is twice as big as any other, and light runs over its fur like water."
+			battle wild GUMSHOOS, boss, no catching
+				gone: "The light goes out of its fur. It looks at you, long and hard. Then it nods."
+				ran: "The light goes out of its fur. It has seen enough. It nods."
+			black
+			BIGGUMSHOOS vanishes
+			ILIMA appears at @9,9
+			light
+			heal
+			ILIMA "Bravo. BRAVO. I had my eyes open the whole time. Nearly the whole time."
+			ILIMA "What you have there is the NORMALIUM Z. Its light goes into the ring, so. And the pose: arms crossed, then outwards. As if you were opening a curtain."
+			ILIMA "It is easier with this round your neck. It belonged to my own captain."
+			give Silk Scarf
+			ILIMA "I send word to the two barriers. ROUTE 3 is open. HAU went that way earlier, with LILLIE. He was singing."
+			set ilima trial
+			black
+			ILIMA vanishes
+			light
+		# ---- after the League: you are the captain for a day
+		person EMPTY STAND ITEM_BALL#joke @7,8, here if joke asked and not ilima joke done
+			"The stand is empty. In your pocket is the crystal ILIMA gave you to lay here."
+		scene Captain for a day   once, talk to EMPTY STAND, if joke asked and not ilima joke done
+			"You lay the crystal on the stand, clear your throat, and say something solemn."
+			"Nobody has come to the trial. Only the totem has. And it has practised."
+			shake
+			cry GUMSHOOS
+			battle wild GUMSHOOS, boss, no catching
+				gone: "It bows. It has enjoyed itself more than anybody."
+				ran: "It bows. It has enjoyed itself more than anybody."
+			"From the door comes one person's applause, very correct."
+			set ilima joke done
+		item Great Ball @15,8
+		person YUNGOOS YUNGOOS#den @13,6, faces down, from ilima trial
+			cry YUNGOOS ; "It is sitting by the stand and practising looking big."

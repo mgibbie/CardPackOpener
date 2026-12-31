@@ -69,6 +69,45 @@ place Hau'oli Marina   kind city, ground LAYOUT_ALOLA_HAUOLI_MARINA, section Hau
 			yes: "Then hold on to something that is not the mast!" ; black ; wait 1 ; set akala reached ; warp to Heahea City@ferry
 			no: "Go and buy your malasadas. A sailor never leaves on an empty stomach, yeah!"
 
+	# ---- the morning after the feast: GLADION sails, and wanted nobody to notice
+	person GLADION gladion#pier @22,16, faces down, here if morning after and not feast over
+		"..."
+	person LILLIE lillie#pier @20,15, faces right, here if morning after and not feast over
+		"Go on. You first. If I go first I cry, and then he runs away."
+	person HAU hau#pier @19,16, faces right, here if morning after and not feast over
+		"He wanted to leave WITHOUT SAYING ANYTHING! I have brought him three malasadas. For the way. Well, two."
+	person KUKUI kukui#pier @18,14, faces right, here if morning after and not feast over
+		"There is always somebody sailing from this pier, yeah. That is what a pier is for."
+	scene GLADION sails   once, talk to GLADION#pier, if morning after and not feast over
+		GLADION faces you
+		GLADION "I said I would be gone by first light. It is second light. The boat is late."
+		GLADION "I have run away twice in my life. This is not running away. This time I am going somewhere."
+		LILLIE walks to @21,15
+		LILLIE "You could have said goodbye."
+		GLADION "I left a note."
+		LILLIE "It said: GONE."
+		GLADION ...
+		HAU walks to @21,16
+		HAU "Here! Two malasadas! One is for SILVALLY. When you are back I shall be much stronger, and THEN you will be amazed!"
+		GLADION "I expect so. Do not laugh when you lose, HAU. And laugh when you win."
+		GLADION "LILLIE. You walked into the dark with nobody's hand. I saw it. I was... It was good."
+		LILLIE jumps
+		LILLIE "I am going to have POKéMON of my own, GLADION. And I will walk the islands. All four. When you come back I will fight you!"
+		GLADION "Then I had better come back."
+		GLADION "{player}. You were better than me every single time. I am going to find out why."
+		"The ship's bell rings."
+		black
+		GLADION vanishes
+		wait 1
+		light
+		KUKUI "He is waving. No, he is not. Yes! He IS! Very small, but he is waving, yeah!"
+		set feast over
+		black
+		LILLIE vanishes
+		HAU vanishes
+		KUKUI vanishes
+		light
+
 	# ---- the people of the quay
 	person sailor#anne @28,13, faces left
 		before kukui met: "The S.S. ANNE stays as long as you do. The captain never hurries." "The man without a shirt is asking for you."
