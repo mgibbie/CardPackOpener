@@ -1,5 +1,25 @@
+# A plain round tunnel with lamps, and somebody who runs the wrong way through it.
 place Route 9 Tunnel   kind cave, ground LAYOUT_GALAR_ROUTE9_TUNNEL, section ROUTE 9 TUNNEL
 	door @shutter -> Spikemuth@shutter
 	door @shore-mouth -> Route 9 Shore@tunnel-mouth
 	door @west-mouth -> Route 7 East@tunnel-mouth
 
+	person worker_m#lamps @20,6, faces right
+		"There are ninety-two lamps in here. If one goes out I change it. Then I count again. It is a good job if one likes ninety-two."
+	person LEON leon#lost @34,7, faces right, here if shutter raised and not hammerlocke cleared
+		"{player}! Is this the way to HAMMERLOCKE?"
+	scene LEON in the tunnel   once, talk to LEON#lost, if shutter raised and not hammerlocke cleared
+		LEON "I have run through three times now! It always comes out at SPIKEMUTH! Tunnels are TRICKY!"
+		shake
+		LEON "There it is again. Under RAIHAN's stadium. I have calmed one there already, a big one. Something wakes them, and I do not know WHAT. I do not like not knowing."
+		LEON "CHAIRMAN ROSE says it is all under control. He says it very often."
+		LEON "Seven badges, eh? Then I shall see you with RAIHAN! He has it in for me. But he will not go easy on YOU either!"
+		set hammerlocke cleared
+		black
+		LEON vanishes
+		light
+		"He ran off to the right. HAMMERLOCKE is to the left."
+	person ECHO little_girl#echo @9,8, faces up
+		"HALLOOOO! ...It never answers. It only repeats. My brother does that as well."
+	person angler#tunnel @28,10, faces up
+		"In the winter it drips here in B flat. PIERS made a song out of it."

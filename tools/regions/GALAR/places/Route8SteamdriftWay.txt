@@ -1,4 +1,17 @@
+# A white road with a stone bridge, and warm steam coming the other way.
 place Route 8 Steamdrift Way   kind route, ground LAYOUT_GALAR_ROUTE8_STEAMDRIFT_WAY, section ROUTE 8
 	south -> Route 8, offset -29
 	north -> Circhester, offset 14
 
+	sign @route-sign "STEAMDRIFT WAY. SLIPPERY FROM HERE. ALSO: PRETTY."
+	sign @circhester-sign "CIRCHESTER, TOWN OF THE HOT BATH. ALMOST THERE."
+	read @hot-spring "Warm as tea. Somebody has forgotten a towel. On the towel sits a SNOM. The towel belongs to the SNOM now."
+	read @steam-on-the-bridge "The steam from the town drifts over the bridge. For three steps it is summer."
+	trainer BOBBY sinnoh_policeman @19,19, faces down, sees 3
+		ARCANINE, BOLTUND
+		meet "Halt! Do you know how fast you were WALKING? On ICE? Papers! Or a battle! I have forgotten the forms!"
+		beaten "Everything in order. More than in order. Drive on. WALK on."
+		talk "ARCANINE melts the bridge clear every morning. It simply lies down on it."
+	hidden Star Piece @2,29
+	hidden Star Piece#at-2-30 @2,30
+	wild grass: SNOM 20, SNEASEL 11, SANDACONDA 8, GOLETT 6, SNORUNT 6, PAWNIARD 5, RHYHORN 5, SNOVER 5, GURDURR 4, BOLDORE 4, DUSCLOPS 4, DELIBIRD 3, HAUNTER 2, BRONZONG 2, VANILLISH 2, HIPPOWDON 2, TOGEDEMARU 1, RUFFLET 1

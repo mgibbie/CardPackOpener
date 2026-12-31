@@ -63,8 +63,8 @@ place Ballonlea Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 				Tree number two: OPAL "The tree will be flattered. It is still wrong."
 				leave: OPAL "Hm. Hm! I see."
 			OPAL leaves north
-		scene The third question   once, step on @26,5..@28,5, if THEODORA beaten
-			OPAL enters from north to @27,3
+		scene The third question   once, step on @26,6..@28,6, if THEODORA beaten
+			OPAL enters from north to @27,4
 			OPAL "Last one. This one is important. What do I have for breakfast?"
 			choose "What does OPAL have for breakfast?" Omelettes, Children, Pink porridge
 				Omelettes: OPAL "Every day. For seventy years. One does not change a thing that works." ; heal
@@ -104,7 +104,7 @@ place Ballonlea Stadium   kind building, ground LAYOUT_GALAR_ROOM_STADIUM_LOBBY_
 			meet "Ah. {player}. Do not look at the uniform. It is MAGENTA." "The two hair-dos were here. They wanted to feed my HATTERENE something. She threw them into the stream. So: no giant. Only me. I have been waiting for this. In front of an AUDIENCE!"
 			beaten "...Hm. That was a proper battle. I notice that I did not think of the CHAIRMAN once."
 			won:
-				"Take this along. The crown on that shield of theirs belongs to nobody. OPAL told me. She was THERE, I suspect." ; give Fairy Feather
+				"Take this along, it is in the way here. And tell HOP: those two with the hair talk about CIRCHESTER in their sleep. They slept in my changing room." ; give Shiny Stone
 				"HOP has just run out shouting CIRCHESTER. Is he always like that? ...I had somebody like that in the home. He was the only one who wrote."
 				set ballonlea calm
 			talk "OPAL says I am becoming nicer. I have asked her to stop."
