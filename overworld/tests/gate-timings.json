@@ -1,5 +1,12 @@
 {
  "achievements_test.mjs": 3,
+ "alola_engine_test.mjs": 30,
+ "alola_legends_test.mjs": 25,
+ "alola_story_test.mjs": 330,
+ "alola_walk_1_test.mjs": 50,
+ "alola_walk_2_test.mjs": 70,
+ "alola_walk_3_test.mjs": 65,
+ "alola_walk_4_test.mjs": 160,
  "altstat_test.mjs": 5,
  "animations_test.mjs": 43,
  "assetdebt_test.mjs": 31,
