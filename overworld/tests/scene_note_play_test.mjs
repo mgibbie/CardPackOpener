@@ -33,7 +33,22 @@ const SCENES = [
 	{ name: 'UNOVA: what CLARISSA has for whoever beats her again', region: 'UNOVA', map: 'UnovaRoute1', at: [29, 8, 'up'], flags: ['ENGINE_UNOVA_CLARISSA_READY_FOR_REMATCH'],
 		closed: s => s.flags.EVENT_UNOVA_BEAT_MAID_R1 && !s.flags.ENGINE_UNOVA_CLARISSA_READY_FOR_REMATCH,
 		ends: s => Object.entries(s.bag).reduce((n, [id, k]) => n + (/^(pokeball|potion)$/.test(id) ? 0 : k), 0) === 1 },
+	// ---- what a note alone does not know (`to`: the scene takes you there; `stir`: see stirred) ----
+	{ name: 'on the CABLE CAR', region: 'HOENN', map: 'Route112_CableCarStation', to: 'MtChimney_CableCarStation', at: [6, 7, 'up'],
+		closed: s => +s.vars.VAR_CABLE_CAR_STATION_STATE === 1, ends: s => s.at === 'MtChimney_CableCarStation' && +s.vars.VAR_CABLE_CAR_STATION_STATE === 0 },
+	// (somebody comes on as the map is set up, and the picture is slow to load: a key pressed meanwhile must not begin another scene. You look down as a page opens)
+	{ name: 'keys pressed while the map is still being set up', region: 'HOENN', map: 'FallarborTown_CozmosHouse', at: [6, 3, 'down'], bag: { meteorite: 2 }, stir: true,
+		closed: s => s.bag.tmreturn >= 1, ends: s => s.bag.tmreturn === 1 && s.bag.meteorite === 1 && s.flags.FLAG_RECEIVED_TM_RETURN },
 ];
+let stir = null;   // the map that is stirred up (scene.stir)
+/** Its setup brings somebody on every time. */
+function stirred(u, d) {
+	if (!stir || !u.endsWith('.json') || !u.includes('/' + stir)) return d;
+	const o = JSON.parse(d), flag = 'FLAG_STIRRED';
+	if (o.object_events) o.object_events.push({ ...o.object_events[0], graphics_id: 'OBJ_EVENT_GFX_TRICK_HOUSE_STATUE', local_id: 'LOCALID_STIRRED', x: 1, y: 1, script: '0x0', flag });
+	else if (u.includes('/scripts/')) Object.assign(o, { __map__: { onTransition: 'Stirred' }, Stirred: [{ op: 'branch', kind: 'goto', cond: { flag, state: true }, label: 'Stirred_On' }, { op: 'setflag', flag }, { op: 'end' }], Stirred_On: [{ op: 'clearflag', flag }, { op: 'end' }] });
+	return JSON.stringify(o);
+}
 
 const STATE = { username: 'kit', friendCode: 'KIT000', decks: [], collection: {}, packs: 0, packInbox: 0, stats: { runs: 0, wins: 0 } };
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
@@ -45,9 +60,10 @@ const server = http.createServer(async (req, res) => {
 		res.writeHead(200, { 'content-type': 'application/json' });
 		return res.end(JSON.stringify(b.action === 'ow-load' ? { ow: null } : { ok: true, state: STATE, friends: [], challenges: [], match: null, presence: null, gifts: [], messages: [], rows: [] }));
 	}
+	if (stir && u.endsWith('.png')) await sleep(400);
 	fs.readFile(path.join(ROOT, u), (e, d) => {
 		if (e) { res.writeHead(404); res.end('nf'); return; }
-		res.writeHead(200, { 'content-type': MIME[path.extname(u)] || 'application/octet-stream' }); res.end(d);
+		res.writeHead(200, { 'content-type': MIME[path.extname(u)] || 'application/octet-stream' }); res.end(stirred(u, d));
 	});
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -58,7 +74,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new'
 /** What is on the disk, as the next visit will find it. */
 const saved = page => page.evaluate(() => {
 	const J = k => JSON.parse(localStorage.getItem(k) || 'null'), st = J('magepunk_story') || {}, bag = J('magepunk_bag_v1') || {};
-	return { flags: st.flags || {}, vars: st.vars || {}, note: !!st.scene, bag, mons: (J('magepunk_party_v1') || []).map(m => m.speciesId), badges: localStorage.getItem('magepunk_badges') };
+	return { flags: st.flags || {}, vars: st.vars || {}, note: !!st.scene, bag, mons: (J('magepunk_party_v1') || []).map(m => m.speciesId), at: J('magepunk_pos_v1')?.map, badges: localStorage.getItem('magepunk_badges') };
 });
 /** Press on (and win what is fought) until `done(saved)`, or until nothing goes on. */
 async function press(page, done = null) {
@@ -82,6 +98,7 @@ async function press(page, done = null) {
 
 try {
 	for (const sc of SCENES.filter(s => s.name.toLowerCase().includes(only))) {
+		stir = sc.stir ? sc.map : null;
 		const ctx = await browser.createBrowserContext(), page = await ctx.newPage(), errors = [];
 		page.on('pageerror', e => errors.push(String(e.message)));
 		await page.evaluateOnNewDocument((st, party, sc) => {
@@ -93,10 +110,11 @@ try {
 			put('magepunk_party_v1', party); put('magepunk_repel_v1', '99999'); put('magepunk_rival', 'BLUE'); put('magepunk_money', '9000');
 			if (sc.bag) put('magepunk_bag_v1', sc.bag);
 			put('magepunk_pos_v1', { map: sc.map, x: sc.at[0], y: sc.at[1] });
+			if (sc.stir) put('magepunk_story', { flags: { ...JSON.parse(localStorage.getItem('magepunk_story')).flags, FLAG_STIRRED: true }, vars: {} });
 		}, STATE, [LEAD, MATE], { ...sc, closed: null, ends: null });
 		const boot = async () => {
 			await page.goto(`http://localhost:${server.address().port}/overworld/index.html`, { waitUntil: 'domcontentloaded' });
-			for (let t = Date.now(); Date.now() - t < 60000; await sleep(200)) if (await page.evaluate(m => !!window.__ow?.battle?.data && window.__ow.world.current?.name === m && !window.__ow.fade?.active, sc.map).catch(() => false)) break;
+			for (let t = Date.now(); Date.now() - t < 60000; await sleep(200)) if (await page.evaluate(ms => !!window.__ow?.battle?.data && ms.includes(window.__ow.world.current?.name) && !window.__ow.fade?.active, [sc.map, sc.to]).catch(() => false)) break;
 			await sleep(700);
 		};
 		const talk = () => page.evaluate(([x, y, f]) => { const ow = window.__ow; ow.player.setTile(x, y); ow.player.facing = f; ow.interact(); }, sc.at);
@@ -105,12 +123,24 @@ try {
 		const got = await press(page, sc.closed);
 		const at = await saved(page), where = await page.evaluate(() => [window.__ow.world.current?.name, window.__ow.cutscene.blocking]);
 		A(got && where[1], `${sc.name}: the page is closed half way`, JSON.stringify({ got, note: at.note, bag: at.bag, mons: at.mons, where }));
-		await boot(); await boot();   // (closed there, and closed again before a key is pressed)
+		if (sc.stir) await page.evaluateOnNewDocument(() => {   // Z, as often as the page lets a key in
+			const t = setInterval(() => {
+				if (window.__ow?.cutscene?.blocking) { clearInterval(t); return; }
+				for (const e of ['keydown', 'keyup']) dispatchEvent(new KeyboardEvent(e, { key: 'z' }));
+			}, 30);
+		});
+		await boot(); if (!sc.stir) await boot();   // (closed there, and closed again before a key is pressed)
 		await press(page);
-		await talk(); await press(page);   // ...and spoken to once more
+		if (!sc.to) { await talk(); await press(page); }   // ...and spoken to once more
 		const end = await saved(page);
-		A(sc.ends(end) && !end.note, `${sc.name}: given once, and all that follows it`, JSON.stringify({ bag: end.bag, mons: end.mons, note: end.note, flags: Object.keys(end.flags).slice(-14), vars: end.vars }));
+		A(sc.ends(end) && !end.note, `${sc.name}: given once, and all that follows it`, JSON.stringify({ at: end.at, bag: end.bag, mons: end.mons, note: end.note, flags: Object.keys(end.flags).slice(-14), vars: end.vars }));
 		A(!errors.length, `${sc.name}: no page errors`, errors.slice(0, 3).join(' | '));
+		if (sc === SCENES[0]) A(await page.evaluate(async () => {
+			const P = await import('./ow_progression.js'), { S } = await import('./ow_state.js');
+			S.mapScripts['Breaks.Script'] = [{ op: 'give', item: 'ITEM_POTION' }, { get op() { throw new Error('(meant)'); } }];
+			try { P.runPostBattleScript('Breaks', null, 'breaks'); } catch (e) { /* meant */ }
+			return P.postBattleDue() === null;
+		}), 'what follows a battle and breaks off at once is not taken for done when the next scene ends');
 		await ctx.close();
 	}
 } catch (e) { A(false, 'the harness: ' + (e.stack || e)); } finally { await browser.close().catch(() => {}); server.close(); }

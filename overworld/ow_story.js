@@ -1248,9 +1248,10 @@ export function cableCarDestination() {
 // was still open, so it's checked here once that scene has ended.
 const CABLE_RIDE_MS = 1100;
 function rideCableCar() {
-	const d = S.cableCarDest;
+	// (a page closed on the ride goes on with the ride, ow_scenekeep.js, and what CableCarWarp noted was only in memory: its
+	// var is in the scene's note)
+	const d = S.cableCarDest || cableCarDestination();
 	S.cableCarDest = null;
-	if (!d) return;                     // no CableCarWarp first: nothing to ride to
 	S.cableCarRiding = true;
 	(async () => {
 		await fadeTo(1);

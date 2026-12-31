@@ -332,7 +332,9 @@ export function runPostBattleScript(script, t, keyOverride) {
 	const key = keyOverride || (t ? trainers.keyOf(t) : script);
 	markPostBattleTry(key);                 // the loop guard, not the completion mark
 	postBattlePending = key;                // (before it runs: a reload in the middle goes on with it, ow_scenekeep.js)
-	const ran = runScriptLabel(label, t || null);
+	let ran = false;
+	// (one that breaks off at once is not pending either: the next scene to end would have been taken for it)
+	try { ran = runScriptLabel(label, t || null); } catch (e) { postBattlePending = null; throw e; }
 	// Completion is what counts. cutscene.run's onDone fires only when the scene
 	// reaches its end — a scene that is stopped partway never calls it, so the beat
 	// stays un-done and the next map entry picks it up again.

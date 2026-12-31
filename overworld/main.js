@@ -900,8 +900,10 @@ initTouchHud();   // the touch HUD's observer, installed here where it always ra
 		S.postBattleCatchUpArmed = true;   // the boot path never ran the catch-up at all
 		hud.textContent = placeName() || startMap;
 		markFlyPoint(world.current.map.id);
-		S.loading = false;
-		await runMapSetupScripts(true);
+		// (with a half-done scene to go on with, no key may begin another before it: that one would take its note away, and with
+		// the note what is still owed. The setup may take a while, where it brings somebody on)
+		S.loading = !!Story.savedScene();
+		try { await runMapSetupScripts(true); } finally { S.loading = false; }
 		resumeSky(saved);   // the weather you left it in
 		// ...and the STARTING map's onFrame pass. moveToMap runs one on every later
 		// entry, but boot loads the first map directly (world.load, not moveToMap),
