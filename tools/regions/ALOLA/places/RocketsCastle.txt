@@ -1,20 +1,35 @@
+# Where the white house stood yesterday there is a brick castle under red light. The bosses in it come from other worlds, from worlds where each of them got what he wanted.
 place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
+
 	floor Court   ground LAYOUT_ALOLA_ROCKETS_CASTLE_COURT, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Main Hall   ground LAYOUT_ALOLA_ROCKETS_CASTLE_MAIN_HALL, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Left Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LEFT_WING, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Left Wing Archie's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LEFT_WING_ARCHIES_ROOM, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Right Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_RIGHT_WING, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Right Wing Maxie's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_RIGHT_WING_MAXIES_ROOM, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Upper Hall   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_HALL, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Upper Right Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_RIGHT_WING, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Upper Right Wing Lysandre's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_RIGHT_WING_LYSANDRES_ROOM, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Upper Left Wing   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_LEFT_WING, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Upper Left Wing Cyrus's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_UPPER_LEFT_WING_CYRUSS_ROOM, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Lusamine's Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LUSAMINES_ROOM, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Lusamine's Room Mirror Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_LUSAMINES_ROOM_MIRROR_ROOM, music firered_MUS_ROCKET_HIDEOUT
+
 	floor Preservation Room   ground LAYOUT_ALOLA_ROCKETS_CASTLE_PRESERVATION_ROOM, music firered_MUS_ROCKET_HIDEOUT
 	on Court:
-		door @castle-door -> floor Main Hall
+		door @castle-door -> floor Main Hall   closed until castle open "A black door with a red R on it. Behind it somebody is humming a hymn with four verses."
 	on Main Hall:
 		door @left-wing-door -> floor Left Wing@way-in
 		door @right-wing-door -> floor Right Wing@way-in
@@ -53,6 +68,443 @@ place Rocket's Castle   kind building, section TEAM ROCKET'S CASTLE
 	on Upper Left Wing:
 		door @cyruss-room-door -> floor Upper Left Wing Cyrus's Room
 	on Lusamine's Room:
-		door @mirror-room-door -> floor Lusamine's Room Mirror Room
+		door @mirror-room-door -> floor Lusamine's Room Mirror Room   closed until cyrus lost "The great mirror. In the frame is a keyhole. You see yourself in the glass. Behind you, for a moment, somebody in a long coat is standing."
 	on Lusamine's Room Mirror Room:
 		door @warp -> floor Preservation Room@warp
+
+	on Court:
+		sign @29,38 "TEAM RAINBOW ROCKET. VISITORS AND TREASURES ENTRANCE."
+		person HAU hau#court @hau-stands, faces up, here if court seen and not castle open
+			"I'm holding the gate! If anybody comes in I'll shout! If anybody comes out I'll shout as well!"
+		person HAU hau#gate @hau-stands, faces up, here if castle open
+			"I've caught two already! They came out and asked me the way! I showed them the way! To WICKE!"
+		scene A castle over night   once, on enter, if not court seen and not castle open
+			LILLIE appears at @lillie-stands
+			HAU appears at @hau-stands
+			you walk to @29,37
+			LILLIE "Yesterday that was our house. There was a towel hanging out of the window. The one with the PIKIPEK on it."
+			HAU "It's still hanging there! Look! On the battlements!"
+			LILLIE "FABA says that they stood in the garden all at once. A man with a quiet voice, and five others. And they don't come from here. Not from ALOLA, and not from KANTO either. From OUTSIDE."
+			HAU "And why have they got a CASTLE with them?"
+			LILLIE "I don't know. Perhaps one takes along what one is used to."
+			LILLIE "MOTHER is in there. I'm going through the laundry. I'm small, and I know which step creaks. I'll be waiting for you in her room, and I'll look after your POKéMON. Whenever you need it."
+			HAU "And I'll hold the gate! That's a good job for me! I'm WIDE!"
+			set court seen
+			black
+			LILLIE vanishes
+			HAU vanishes
+			light
+		mould yard(TAG, WHO, AT, WAY, N, TEAM, MEET, BEATEN, TALK)
+			trainer ROCKET GRUNT WHO#TAG AT, faces WAY, sees N
+				TEAM
+				meet "MEET"
+				beaten "BEATEN"
+				talk "TALK"
+		use yard(yard-one, rainbow-m, @26,20, right, 4, "RATICATE, FEAROW", "HALT! Who goes there? ...No, that's what the OTHER one says. I say: HANDS UP!", "Hands down again.", "In our world we've got a hymn. Four verses. Do you want to hear it? No? Nobody ever does.")
+		use yard(yard-two, rainbow-f, @32,20, left, 4, "GOLBAT, HAUNTER", "This garden is confiscated! The grass! The path! And that TOWEL!", "Keep the towel.", "It's so WARM here. Where we come from the BOSS has had the sun switched to economy.")
+		use yard(yard-three, rainbow-m, @24,27, right, 1, "PRIMEAPE, MUK", "The boots are new, the R is new, I'm new! LET'S GO!", "Everything as new.", "I used to be a baker. In our world, there aren't any bakers any more. There's only the canteen.")
+		use yard(yard-four, rainbow-f, @34,30, left, 4, "PERSIAN, HYPNO", "Your POKéMON now belongs to TEAM RAINBOW ROCKET! That's no robbery! That's a FORM!", "You haven't signed anything. Very well.", "Form 27. In triplicate. I've got enough of them to paper a house.")
+		person scientist#sweep @23,14, faces down
+			"I'm in charge of the hole. It's behind the castle, about so big. It hums in B FLAT." "I'm keeping it open. That's all I do. If I scratch my nose they all have to stay here."
+		person scientist#lawn @7,17, faces up
+			"I'm measuring the daisies. We haven't got any. The BOSS wanted to know what they were GOOD for. I'm still looking for the answer."
+		person woman_1#court @50,30, faces left
+			"I'm from the canteen here. I was carrying the soup across the yard, and BANG, a castle. The soup's still warm. I'm not giving THEM any."
+		person GUZMA guzma#gate @guzma-stands, faces up, until castle open
+			"OPEN UP! I'm GUZMA! I'm the one who... I was the one who... OPEN UP!" "It doesn't answer. I've never been so rudely ignored by a DOOR."
+		person LEFT GUARD rainbow-m#left @27,14, faces down, until castle open
+			"Nobody gets in here. That man over there has been told so eleven times."
+		person RIGHT GUARD rainbow-f#right @31,14, faces down, until castle open
+			"He even kicked it. The DOOR. We had a good laugh."
+		scene GUZMA and the door   once, step on @28,14..@30,14, if court seen and not castle open
+			you walk to @29,14
+			GUZMA walks to @30,14
+			GUZMA "You! OF COURSE you! Good. I was only WARMING UP."
+			GUZMA "In there is LUSAMINE. She was the first grown-up who said that I was good at something. That it was the wrong thing isn't HER fault. ...Well. A BIT."
+			LEFT GUARD "There are two of you now. That changes nothing. The door has got a big R on it."
+			RIGHT GUARD "R as in REMAINS SHUT."
+			GUZMA "You lot are a TEAM? I had a team as well. Mine couldn't spell either. But they'd have at least offered somebody a CHAIR."
+			GUZMA "{player}. You go left. I'll go through the MIDDLE."
+			battle LEFT GUARD (RATICATE (Guts; Hyper Fang, Sucker Punch, Super Fang, Crunch), GOLBAT, FEAROW (Keen Eye; Drill Run, Drill Peck, Pursuit, U-turn), PERSIAN) with GUZMA (GOLISOPOD (Emergency Exit; Sucker Punch, Waterfall, First Impression, Brick Break), VIKAVOLT (Levitate; Flash Cannon, Thunderbolt, Bug Buzz, Energy Ball), PINSIR (Hyper Cutter; Throat Chop, Storm Throw, X-Scissor, Stone Edge), MASQUERAIN (Intimidate; Air Slash, Bug Buzz, Ice Beam, Energy Ball), SCIZOR (Technician; X-Scissor, Iron Head, Night Slash, Bullet Punch))
+				beaten "R as in RUN!"
+			heal
+			black
+			LEFT GUARD vanishes
+			RIGHT GUARD vanishes
+			light
+			GUZMA "HA! Did you see that? DID YOU? That was... That was quite NICE, with two."
+			"GUZMA puts his shoulder to the door. It gives way. It was not locked at all. One had to pull."
+			GUZMA "...Don't tell anybody."
+			GUZMA "Go in. I'm staying here. If they all come running out, somebody has to stand here and be FRIGHTENING. That's the thing I can really do."
+			set castle open
+			black
+			GUZMA vanishes
+			light
+		person GUZMA guzma#door @31,14, faces down, from castle open
+			"I'm being frightening. Is it working? You're not the right person to ask."
+
+	on Main Hall:
+		opens @22,6..@23,6 when archie lost, shut like @24,6
+		shut @choke-maxie, back down, until card gate open "Between two posts a net of green light. Beside it is a slot, as wide as a card."
+		person ROCKET GRUNT rainbow-m#hall-one @7,13, faces right
+			before archie lost: "Left wing: ARCHIE. Right wing: MAXIE. They don't talk to each other. One wants to have everything wet, the other wants to have everything dry. In the canteen we have to put a SCREEN between them."
+			then: "The posts are down. That was the one with the beard. He's sulking."
+		person ROCKET GRUNT rainbow-f#hall-two @18,13, faces left
+			before maxie lost: "The one with the card key for the stairs is sitting in the CONTROL ROOM. He only comes out when someone presses the button behind the volcano. Like a cuckoo."
+			then: "There he is, the cuckoo."
+		person CARD GRUNT rainbow-m#card @card-key-grunt, faces left, from maxie lost
+			before card gate open: "Somebody rang! Does somebody want to go up? One moment, please!" "He holds his card to the slot. The green light goes out with a sigh." ; set card gate open ; "He only has to do that. All day long. He looks happy."
+			then: "Up? Up is open! Have a pleasant stay!"
+		read @24,7 "Red posts, as thick as an arm. They come from the floor, and they come from somewhere else as well."
+
+	on Left Wing:
+		mould wing(TAG, WHO, AT, WAY, N, TEAM, MEET, BEATEN, TALK)
+			trainer ROCKET GRUNT WHO#TAG AT, faces WAY, sees N
+				TEAM
+				meet "MEET"
+				beaten "BEATEN"
+				talk "TALK"
+		use wing(left-one, rainbow-m, @24,31, right, 3, "TENTACRUEL", "You've stepped on the right panel! Or on the wrong one! I don't KNOW, I've been lost in here since Tuesday!", "Do you happen to know the way out?", "Every panel looks like every other. I've put my sandwich on one of them so that I'd know it again. It's gone. Somewhere somebody has got my sandwich.")
+		use wing(left-two, rainbow-f, @32,20, right, 2, "ARBOK", "Five of us stand before five panels. One is right. Guess who!", "Not me. I only stand here for the look of it.", "Go left, always left. I haven't said that.")
+		use wing(left-three, rainbow-m, @42,19, right, 2, "PRIMEAPE", "Dead end! Ha! And I'm the DEAD END!", "End of the end.", "Nothing comes after me. Back again, please.")
+		use wing(left-four, rainbow-f, @42,9, right, 2, "HYPNO", "Look into my pendulum. You're getting TIRED...", "I'm... getting... tired...", "I'm not allowed to look at it myself. I always forget.")
+		use wing(left-five, rainbow-m, @23,9, right, 2, "RATICATE", "You've got through the GOLBAT? Without a HAT?", "I still have some in my hair.", "Wear a hat. That's all I've learnt in eleven years.")
+		use wing(left-six, rainbow-f, @15,8, right, 2, "ARBOK", "Four panels! Three are nonsense! I'm the fourth nonsense!", "Nonsense over.", "West. ...Oh, now I've gone and said it.")
+		use wing(left-seven, rainbow-m, @6,8, left, 2, "FEAROW, MUK", "Behind that door is ARCHIE! He's got a beard, and he's got the SEA! What have YOU got?", "All right. You've got something as well.", "He talks to the picture in there. To the one with the storm. He says it's the only one who understands him.")
+		person ROCKET GRUNT rainbow-m#lost @43,33, faces left
+			"I was sent out for coffee. That was the day before yesterday. The coffee's cold, and so am I."
+		person ROCKET GRUNT rainbow-f#wall-one @29,18, faces down
+			"The panel behind me? NOTHING. There's nothing. Go through and see how much nothing there is."
+		person ROCKET GRUNT rainbow-m#wall-two @21,19, faces right
+			"I'm guarding the way BACK. Nobody ever wants to go back. I've got a quiet post."
+		person ROCKET GRUNT rainbow-f#wall-three @23,18, faces down
+			"Up here you come round in a circle. It's a nice circle. There are worse ones."
+		person ROCKET GRUNT rainbow-m#wall-four @17,20, faces right
+			"Down there on the right it gets SERIOUS. A room full of PERSIAN. They haven't been fed. That's not cruelty, that's a mix-up on the rota."
+		mould humming-ball(TAG, EV, AT, LINE)
+			person HUMMING BALL ITEM_BALL#TAG AT, until EV
+				"A POKé BALL lies there. It is humming."
+			scene The ball and EV   once, talk to HUMMING BALL#TAG, until EV
+				"LINE"
+				cry ELECTRODE
+				battle wild ELECTRODE
+					gone: "It rolls away, offended."
+					ran: "It rolls away, pleased with itself."
+				set EV
+				black
+				HUMMING BALL vanishes
+				light
+		use humming-ball(loop, first hum over, @electrode-loop, "A POKé BALL lies there. It is humming. It has also got EYES.")
+		use humming-ball(true-way, second hum over, @electrode-true-way, "This one is humming, too. It is at least trying to look like a ball.")
+		standing PERSIAN @5,21
+			"It is sitting in the middle of the carpet and looks at you, as one looks at a late dinner."
+			cry PERSIAN
+			fight
+				gone: "The others look out of the window as if they had not seen anything."
+				ran: "It begins to wash itself."
+		standing GOLBAT @golbats
+			"Something hangs from the ceiling and gapes. A good deal of it is mouth."
+			cry GOLBAT
+			fight
+				gone: "The ceiling is a ceiling again."
+				ran: "It has gone back up. It gapes on."
+		item Iron Ball @16,34
+		item Guard Spec @40,16
+		item Rare Candy @30,6
+		item Max Potion @26,5
+		item Full Restore @1,10
+		item Revive @29,6
+
+	on Left Wing Archie's Room:
+		trainer ARCHIE archie @archie-stands, faces down
+			MIGHTYENA (Intimidate; Crunch, Fire Fang, Thunder Fang, Ice Fang), CROBAT (Inner Focus; Air Slash, Toxic, Dark Pulse, Sludge Bomb), MUK (Stench; Gunk Shot, Fire Punch, Thunder Punch, Ice Punch), SHARPEDO (Rough Skin; Night Slash, Liquidation, Ice Fang, Poison Fang), KYOGRE (Drizzle; Hydro Pump, Ice Beam, Ancient Power, Thunder)
+			meet "So! A landlubber! With DRY feet!" "I'm ARCHIE. Where I come from I did it. I woke KYOGRE, and I asked it for the sea. And it gave me the sea. ALL of it." "It rained for a year. Then there was no HOENN left. There was me, and a ship, and a lot of water. A great deal of room. You could shout, and nobody shouted back." "Then a man came through a hole in the sky and said that there was still land here. I thought: LAND! And then I thought: that can be put right."
+			beaten "HAHAHA! ...That's the first time in a year that anybody has beaten me! There wasn't anybody THERE!"
+			won: "Listen. Over there on your islands they were singing yesterday. I could hear it as far as here. One can't sing on the bottom of the sea. I've tried." ; "The switch is behind the painting. It lets the red posts in the hall down. I've never understood what they were FOR. Water doesn't care about posts."
+			talk "In my world there was a town on an island, with a tree in the middle. I'd like to see whether you've still got one like that. Only LOOK."
+		read @7,3
+			if ARCHIE beaten and not archie lost:
+				"A painting of a storm at sea. Behind it is a switch. You press it."
+				shake
+				"Far off, in the great hall, something sinks into the floor."
+				set archie lost
+			before archie lost: "A painting of a storm at sea. In the corner a small boat, and in the boat somebody has drawn himself, very small."
+			then: "The painting hangs a little crooked. Behind it the switch is pressed in."
+
+		# ---- the flowers in the floor light up; press them in the same order
+
+	on Right Wing:
+		opens @9,23..@9,24 when first flowers right, shut like @9,22
+		read @5,19 "You press the button in the floor. The flower on the LEFT lights up. Then the one on the RIGHT." "Now you, says a small voice out of the wall."
+		order @2,19, @8,19
+			done: "Both flowers shine. The red posts sink into the floor." ; sound fanfare badge ; set first flowers right
+			wrong: "Everything goes dark. Somewhere someone goes: tut, tut."
+		opens @26,23..@26,24 when second flowers right, shut like @26,22
+		read @21,21 "You press the button. The flower at the TOP lights up. Then the one on the RIGHT. Then the one on the LEFT."
+		order @21,18, @25,20, @17,21
+			done: "All three shine. The red posts sink into the floor." ; sound fanfare badge ; set second flowers right
+			wrong: "Everything goes dark. The one at the top was the first, you think. Probably."
+		opens @43,23..@43,24 when third flowers right, shut like @43,22
+		read @38,20 "You press the button. The flower at the BOTTOM lights up. Then the one on the LEFT. Then the one at the TOP. Then the one on the RIGHT."
+		order @38,23, @34,20, @38,18, @42,20
+			done: "All four shine. The red posts sink into the floor." ; sound fanfare badge ; set third flowers right
+			wrong: "Everything goes dark. From the corner someone is grinning at you."
+		person ROCKET GRUNT rainbow-m#muddler @40,21, faces left
+			before third flowers right: "Three! Seven! Yesterday! Left, no, the other left! Banana! ...I'm not fighting. I'm only here to MUDDLE people."
+			then: "You didn't listen to me AT ALL. My wife does it exactly the same way."
+		opens @35,10..@35,11 when fourth flowers right, shut like @35,9
+		read @39,8 "You press the button. TOP. Then bottom LEFT. Then the far RIGHT. Then the far LEFT. Then bottom RIGHT. And then it is dark, and very quiet."
+		order @39,5, @37,10, @43,6, @35,6, @41,10
+			done: "All five shine. The whole floor hums a chord. The red posts sink." ; sound fanfare badge ; set fourth flowers right
+			wrong: "Everything goes dark. TOP, bottom LEFT, far RIGHT, far LEFT, bottom RIGHT, you say under your breath."
+		use wing(right-one, rainbow-m, @22,23, right, 3, "GOLBAT", "I've been standing on this flower for a month. It's NEVER lit up for me.", "It lit up! For YOU!", "I think it likes you better. I've even watered it.")
+		use wing(right-two, rainbow-f, @42,8, right, 2, "MUK", "FIVE flowers! I can only count as far as four! That's where I get angry!", "That was one too many.", "The fifth one I just call: AND THE OTHER ONE.")
+		use wing(right-three, rainbow-m, @36,8, left, 2, "TENTACRUEL, PERSIAN", "Whoever steps on the lawn pays a fine! What lawn? This one! It's a VERY MODERN lawn!", "The fine is dropped.", "The architect has been dismissed. He also did the arrows upstairs.")
+		use wing(right-four, rainbow-m, @20,8, right, 3, "MUK", "MAXIE doesn't want to be disturbed! He's reading MAPS! Of places that aren't there any more!", "Then DO disturb him.", "He asked me yesterday whether I could still remember what FISH smelled like.")
+		use wing(right-five, rainbow-f, @8,10, right, 2, "HAUNTER, HYPNO", "Last door! Last grunt! Last WARNING!", "Last. That's what I said.", "It's hot in there. He only feels well above forty degrees. He's got a hot-water bottle IN HIS COAT.")
+		person ROCKET GRUNT rainbow-f#door @2,23, faces right
+			before first flowers right: "First the button in the middle. Then look. Then face a flower and press it. I explain that three hundred times a day. There are only nine of us."
+			then: "There, you see! And I've never understood it myself."
+		use humming-ball(right, third hum over, @electrode, "On a table for treasures lies a POKé BALL. It is humming a hymn with four verses.")
+		item Full Heal @45,21
+		item X Attack @14,11
+		item Full Restore#at-1-11 @1,11
+
+	on Right Wing Maxie's Room:
+		trainer MAXIE maxie @maxie-stands, faces down
+			MIGHTYENA (Intimidate; Crunch, Fire Fang, Thunder Fang, Ice Fang), CROBAT (Inner Focus; Air Slash, Toxic, Dark Pulse, Sludge Bomb), WEEZING (Levitate; Sludge Bomb, Thunderbolt, Shadow Ball, Pain Split), CAMERUPT (Solid Rock; Earthquake, Stone Edge, Flamethrower, Flash Cannon), GROUDON (Drought; Earthquake, Flamethrower, Ancient Power, Solar Beam)
+			meet "Close the door. There is a draught, and draught is weather, and I have abolished weather." "I am MAXIE. In my world GROUDON made more land. That was the plan: more land for everybody. It was a good plan. I had TABLES for it." "There is a great deal of land now. One can walk for forty days in any direction. One then arrives at more of it. For the last nine years I have had no tea. For tea one needs WATER." "Next door sits a lout with a beard who has too much of it. We could have... no. We do not speak to one another."
+			beaten "An error in the calculation. There was always one. I hoped that nobody would look."
+			won: "...This hot air of yours. It smells of something. Salt. I had forgotten the word for it." ; "Behind the volcano is a button. It calls the man with the card. Go on. And tell the lout... no. Tell him nothing. Ask him whether he has tea."
+			talk "Mount ... what is your mountain here called? With SNOW on it? On TOP? And it simply lies there?"
+		read @5,3
+			if MAXIE beaten and not maxie lost:
+				"A painting of a volcano. Behind it is a button. You press it."
+				"Somewhere a bell rings, and somebody shouts: COMING!"
+				set maxie lost
+			before maxie lost: "A painting of a volcano. It is painted very exactly. At its foot somebody has added a blue dot later, and rubbed it out again."
+			then: "The button is pressed in. The painted volcano hangs straight again. He has straightened it."
+
+	on Upper Hall:
+		opens @2,6..@3,6 when lysandre lost, shut like @1,6
+		person ROCKET GRUNT rainbow-f#top @13,11, faces up
+			before lysandre lost: "On the right are the CATS. On the left are the ARROWS. In the middle is the President's bedroom. There's a little girl in there, and we've all agreed that she isn't there. She gave us tea."
+			then: "The arrows go round the right way now. Until this morning they went round the wrong way. NOBODY noticed. We thought that was how it had to be."
+		read @1,7 "Red posts, as thick as an arm. On one of them somebody has hung an umbrella."
+		read @16,5 "A desk with a hundred switches. Ninety-nine have a note on them: DO NOT TOUCH. On the hundredth it says: COFFEE."
+
+		# ---- the cats of stone: before their eyes one is thrown out, unless one presses the button in their back
+
+	on Upper Right Wing:
+		mould cat(EV, GAZE, BACK)
+			scene The cat and EV   every time, step on GAZE, if not EV
+				"The eyes of the great red cat light up. It HISSES, although it is made of stone."
+				black
+				sound bump
+				warp to Rocket's Castle Upper Right Wing@6,24
+			read BACK
+				before EV: "In the cat's back is a button. You press it. The eyes go out, and somewhere inside it begins to purr." ; set EV
+				then: "The stone cat is purring. It is quite warm."
+		use cat(first cat asleep, @10,21..@10,24, @10,19)
+		use cat(second cat asleep, @18,21..@18,24, @18,19)
+		use cat(third cat asleep, @26,17..@26,21, @26,23)
+		use cat(fourth cat asleep, @34,21..@34,24, @34,19)
+		use cat(fifth cat asleep, @38,21..@38,24, @38,19)
+		use cat(sixth cat asleep, @41,17..@41,21, @41,23)
+		use cat(seventh cat asleep, @38,8..@38,11, @38,6)
+		use cat(eighth cat asleep, @33,4..@33,7, @33,9)
+		use cat(ninth cat asleep, @10,8..@10,11, @10,6)
+		use cat(tenth cat asleep, @22,8..@22,11, @22,6)
+		use wing(cats-one, rainbow-m, @12,22, left, 1, "MUK", "Psst! Don't walk past it in FRONT! Walk past it BEHIND! ...Why am I telling you that?", "Because I'm nice. That's my trouble.", "I've been thrown out by that cat eleven times. I WORK here.")
+		use wing(cats-two, rainbow-f, @23,23, left, 1, "PERSIAN", "My PERSIAN is in love with the third cat from the left. She doesn't answer. It's a SAD story.", "Now he's crying.", "He brings her a mouse every day. There's quite a pile there by now.")
+		use wing(cats-three, rainbow-m, @39,22, left, 1, "ARBOK", "On the back! There's a BUTTON on the back! I found it when I was leaning on it!", "I should have leant on YOU.", "Before that I thought the purring was me.")
+		use wing(cats-four, rainbow-f, @14,10, right, 4, "MUK, FEAROW", "Down here lies something PRECIOUS! And in front of it sit two cats! What do we learn from that?", "That one should stay on the carpet.", "Along the top wall it's quite quiet. I haven't said that. It was the cat.")
+		use wing(cats-five, rainbow-m, @7,11, up, 2, "TENTACRUEL", "In there sits the one with the fiery hair. He asked me whether I was BEAUTIFUL. I said: on Sundays.", "I'm not beautiful, then. Good.", "He looked at me for a long time and wrote something down. I didn't sleep.")
+		item Calcium @28,24
+		item PP Up @31,24
+		item Magnet @45,7
+		item Max Revive @1,11
+
+	on Upper Right Wing Lysandre's Room:
+		person LYSANDRE lysandre#still @lysandre-stands, faces down, here if not two buttons
+			"..."
+		scene The man who asks   once, step on @4,8..@10,8, if not two buttons
+			you walk to @7,7
+			LYSANDRE "Stay standing there. In the light. So that is what somebody looks like who comes to help. I had forgotten."
+			LYSANDRE "I am LYSANDRE. In my world I pressed the button. The flower of KALOS opened, and everything ugly was gone. In one single moment."
+			LYSANDRE "And everybody was gone. I had not known that the two were the same thing."
+			LYSANDRE "Since then it has been beautiful. It is beautiful every morning. There is nobody to whom I could say so."
+			LYSANDRE "On the wall there are two buttons. A blue one and an orange one. One of them sets the arrows right. One of them opens the floor under you. Choose."
+			choose "Which one?" The blue one, The orange one, Neither
+				The blue one:
+					LYSANDRE "Blue. You did not hesitate. I hesitated for eleven seconds, back then. I count them every night."
+				The orange one:
+					LYSANDRE "Orange. The colour of my coat. You want to do me a kindness. Do not."
+				Neither:
+					LYSANDRE "...Neither. That was possible? THAT was possible as well?"
+			LYSANDRE "I shall fight you now. Not because I believe in it. Because I no longer know any other way of talking to anybody."
+			battle LYSANDRE (MIENSHAO (Regenerator; Fake Out, Dual Chop, High Jump Kick, U-turn), PYROAR (Rivalry; Flamethrower, Hyper Voice, Snarl, Will-O-Wisp), HONCHKROW (Super Luck; Dark Pulse, Heat Wave, Psychic, Shadow Ball), YVELTAL (Dark Aura; Oblivion Wing, Air Slash, Psychic, Shadow Ball), GYARADOS (Intimidate; Crunch, Waterfall, Earthquake, Stone Edge; holding Gyaradosite))
+				beaten "Ah. So that is what it feels like when it does NOT happen."
+			heal
+			LYSANDRE "There is no hole in the floor. I would not have done it a second time."
+			LYSANDRE "Press whichever you like. They do the same thing. They always did the same thing. That is what I wanted to tell somebody."
+			black
+			LYSANDRE vanishes
+			set two buttons
+			light
+		person LYSANDRE lysandre#sat @lysandre-stands, faces down, from two buttons
+			"In your world there is a town with a tower, and a café with a red door. If you are ever there: drink something. Sit next to somebody. That is all."
+		mould button(AT, WHICH)
+			read AT
+				if two buttons and not lysandre lost:
+					"You press the WHICH button."
+					shake
+					"Behind three walls something turns with a groan. It sounds like a great many arrows."
+					set lysandre lost
+				before lysandre lost: "The WHICH button. The man in the middle of the room is watching your hand."
+				then: "The WHICH button is pressed in. So is the other one."
+		use button(@2,8, blue)
+		use button(@12,8, orange)
+
+		# ---- the arrows in the floor
+
+	on Upper Left Wing:
+		use wing(arrows-one, rainbow-m, @41,13, down, 2, "FEAROW", "Step on the arrow! It's FUN! I've been sick three times!", "Four times.", "You just have to let yourself go. That's what the doctor said, too.")
+		use wing(arrows-two, rainbow-f, @33,14, right, 2, "HAUNTER", "My HAUNTER doesn't touch the floor. He's the only one of us who gets where he wants to go.", "Even he didn't get past YOU.", "I've been wanting to go to the CANTEEN since Monday. It's over there. I can SEE it.")
+		use wing(arrows-three, rainbow-m, @25,5, left, 3, "RATICATE", "Stop! Where are you sliding to?", "Oh well. Have a good trip.", "If two of us meet on one arrow there's a queue. Yesterday we had a TRAFFIC JAM.")
+		use wing(arrows-four, rainbow-f, @6,15, right, 2, "HYPNO", "The gentleman in there has no FEELINGS. He told us that. Quite proudly.", "I've got some. They hurt at the moment.", "Yesterday was my birthday. He said: a day is a day. And then there was a biscuit in front of my door. NOBODY else has biscuits.")
+		use wing(arrows-five, rainbow-m, @2,16, right, 3, "ARBOK, GOLBAT", "End of the arrows! From here on one has to WALK! By ONESELF!", "Exhausting, isn't it?", "I've forgotten how to turn left.")
+		item Revive#at-36-16 @36,16
+		item Zinc @27,24
+		item HP Up @12,16
+		item Hyper Potion @1,18
+
+	on Upper Left Wing Cyrus's Room:
+		trainer CYRUS cyrus @cyrus-stands, faces down
+			HOUNDOOM (Flash Fire; Fire Blast, Dark Pulse, Sludge Bomb, Shadow Ball), HONCHKROW (Super Luck; Night Slash, Sky Attack, Heat Wave, Icy Wind), CROBAT (Inner Focus; Cross Poison, Zen Headbutt, X-Scissor, Super Fang), WEAVILE (Pressure; Night Slash, Quick Attack, Ice Punch, Brick Break), DIALGA (Pressure; Roar of Time, Flash Cannon, Earth Power, Thunderbolt)
+			meet "You are breathing quickly. You have run. You are worried about somebody. I can still read that. As one reads a language that one spoke as a child." "I am CYRUS. I took the spirit out of the world. No anger. No grief. No quarrel. It worked at the first attempt." "Nobody has wept there since. Nobody gets up in the morning, either, unless somebody tells him to. I tell them to. There are a great many of them. I am very tired. I should not be able to be tired." "Show me what you have against that. I ask as a scientist."
+			beaten "...It was loud. It was untidy. It was superfluous. I should like to see it again."
+			won: "The panel on the right. In it is a key. It fits a mirror." ; "One question. When one has been beaten and it is warm HERE. What do you call that?" ; "I shall write it down. Go."
+			talk "I found a biscuit in my coat. I do not know why I put it in front of a door. It is unscientific. I have made a note of it."
+		read @10,3
+			if CYRUS beaten and not cyrus lost:
+				"The panel is open. In it hangs a small key with a yellow G. It is ice-cold."
+				sound item_get
+				"You take the GALACTIC KEY."
+				set cyrus lost
+			before cyrus lost: "A cold panel in the wall. Something small shines behind it. He does not take his eyes off you."
+			then: "The panel is empty. Somebody has put a biscuit into it."
+		read @3,3 "A panel in the wall. Numbers run across it. After a while you see that they are counting something. SMILES PER DAY: 0. ...1."
+
+		# ---- her room, and what is behind the mirror
+
+	on Lusamine's Room:
+		person LILLIE lillie#room @lillie-stands, faces down, until cyrus lost
+			"Sit down. All of you. CLEFAIRY, the warm hand, please." ; heal ; "There." "One can hear them through the wall. They all talk to themselves. I think they are lonely, {player}. Every single one of them. I'd nearly brought them tea as well."
+		person CLEFAIRY CLEFAIRY#room @clefairy-stands, faces down
+			before cyrus lost: cry CLEFAIRY ; "It is wearing a very small nurse's cap out of paper."
+			before ghetsis lost: cry CLEFAIRY ; "CLEFAIRY is standing alone before the bed and trembles. LILLIE isn't here. It points at the mirror. Then it takes your hand, and it gets warm." ; heal
+			then: cry CLEFAIRY ; "CLEFAIRY is keeping the bed warm. It lays its hand on your team, and everybody feels better." ; heal
+		read @3,4 "The bed is made. On the pillow lies a picture that a child has painted: four people, and one of them has a hat."
+
+	on Lusamine's Room Mirror Room:
+		person GHETSIS ghetsis#mirror @ghetsis-stands, faces down, until ghetsis lost
+			"Kneel, or go."
+		person LILLIE lillie#held @lillie-held, faces down, until ghetsis lost
+			"Don't do anything he says. It's all right. My knees are only shaking on the OUTSIDE."
+		scene The king behind the mirror   once, step on @5,9..@11,9, if not ghetsis lost
+			you walk to @8,7
+			GHETSIS "So this is the famous CHAMPION. A child in travelling shoes. I had expected something with a CLOAK."
+			LILLIE "He came out of the MIRROR, {player}. That isn't done."
+			GHETSIS "I am GHETSIS. In my world I gave the people a king, and a dream: set your POKéMON free! They wept with joy. They opened every ball. All of them."
+			GHETSIS "And when nobody had any POKéMON left except me, they noticed whose dream it had been. Magnificent. I have never had to raise my voice since."
+			LILLIE "And the king?"
+			GHETSIS "What king? ...Ah. The boy. He sits in a tower and talks to the birds. One does not need him any more."
+			LILLIE "Somebody ought to visit him."
+			GHETSIS "SILENCE! ...You. I shall take your team now. I am told it is the best. It will belong to me, like everything."
+			battle GHETSIS (COFAGRIGUS (Mummy; Will-O-Wisp, Shadow Ball, Power Split, Dark Pulse), BOUFFALANT (Sap Sipper; Head Charge, Poison Jab, Earthquake, Megahorn), BISHARP (Defiant; Iron Head, Night Slash, Stone Edge, X-Scissor), HYDREIGON (Levitate; Dragon Pulse, Hyper Voice, Dark Pulse, Surf), ZEKROM (Teravolt; Bolt Strike, Hyper Voice, Dragon Claw, Zen Headbutt))
+				beaten "I am PERFECT! I have NEVER lost! I have had it FORBIDDEN!"
+			heal
+			GHETSIS "Then the other way. Put your POKé BALLS on the floor. All of them. Or the girl goes for a little walk with me. Into MY world."
+			LILLIE "...{player}. Don't."
+			GHETSIS "I shall count to three. I have been told that this makes an impression. ONE."
+			black
+			COLRESS appears at @8,9
+			light
+			COLRESS "Two. Three. Pardon me. I could not bear the pause."
+			GHETSIS "COLRESS?! You work for ME!"
+			COLRESS "In your world, very likely. My condolences to that COLRESS. In this one I am on holiday."
+			COLRESS "I have built a small device. It asks everything it is pointed at: WHERE DO YOU BELONG? And then it sends it there. It is really meant for lost umbrellas."
+			sound pc_on
+			black
+			GHETSIS vanishes
+			wait 1
+			light
+			"Where the man in the long robe stood there is a smell of burnt dust."
+			LILLIE "Is he... is he all right?"
+			COLRESS "He is at home. In a world in which nobody likes him. I should call that a RESULT."
+			LILLIE "Thank you, {player}. I didn't cry. I only got something in both eyes."
+			LILLIE "Behind here is a warp. MOTHER is on the other side. And the man with the quiet voice. I'll come after you. I'm just going to breathe out first."
+			set ghetsis lost
+			black
+			LILLIE vanishes
+			COLRESS vanishes
+			light
+		person LILLIE lillie#free @4,8, faces right, from ghetsis lost
+			"One moment more. In. And out. ...Shall I look after your team as well, while I'm breathing?" ; heal ; "There. Now all of us are breathing."
+		person COLRESS colress#mirror @13,8, faces left, from ghetsis lost
+			"All five came through ONE hole. A sixth is holding it open, with money. I find people like that interesting. From a distance."
+			"Go first. I must change the batteries."
+
+		# ---- the quiet voice
+
+	on Preservation Room:
+		person GIOVANNI giovanni#last @giovanni-stands, faces down, until giovanni lost
+			"Come closer."
+		person LUSAMINE lusamine#last @lusamine-lies, faces down, until giovanni lost
+			"She is leaning on the glass of the tank with her eyes shut. She is breathing."
+		person MEWTWO MEWTWO#last @mewtwo-stands, faces down, until giovanni lost
+			"..."
+		scene The man with the quiet voice   once, on enter, if not giovanni lost
+			you walk to @12,7
+			GIOVANNI "You closed the door behind you. Good manners. One sees that so seldom."
+			GIOVANNI "I am GIOVANNI. I have a business. In my world it has grown a little. It is the world."
+			GIOVANNI "People imagine that something great would have to happen for that. A flood, a flower, a god. Those five out there believed it. No. One needs patience, and one must know what each person costs."
+			GIOVANNI "I came because of the ULTRA BEASTS. The lady here knows a great deal about them. She did not want to sell. She threw a vase at me. I respect that. She is only asleep."
+			GIOVANNI "You are not cheap. I can see that. So I ask politely: what would you like? Name it. And then you work for me."
+			choose "What do you say?" Nothing., The garden back., A MALASADA.
+				Nothing.: GIOVANNI "Nothing. That is the most expensive answer there is. I have only heard it once before. From a child, in KANTO. With a red cap."
+				The garden back.: GIOVANNI "A garden. For a garden one would have to stay at home. I understand that. I had one once."
+				A MALASADA.: GIOVANNI "...I do not know what that is. I own a world, and I do not know what that is. How annoying."
+			GIOVANNI "Well then. The other language. This is MEWTWO. In my world it did not run away. I have asked myself since why not. It never answers."
+			cry MEWTWO
+			battle GIOVANNI (DUGTRIO (Arena Trap; Sandstorm, Earthquake, Sucker Punch, Stealth Rock), NIDOKING (Poison Point; Earthquake, Poison Jab, Throat Chop, Aqua Tail), NIDOQUEEN (Poison Point; Surf, Sludge Wave, Earth Power, Flamethrower), RHYPERIOR (Solid Rock; Megahorn, Earthquake, Stone Edge, Thunder Punch), MEWTWO (Pressure; Psystrike, Aura Sphere, Psychic, Ice Beam; holding Mewtwonite Y))
+				beaten "So. That is how much you cost."
+			heal
+			GIOVANNI "A clean defeat. I have not had one of those for a long time. One becomes careless when nobody contradicts one."
+			"MEWTWO looks at the open ball in GIOVANNI's hand. Then it looks at you. It does not go back into it."
+			cry MEWTWO
+			black
+			MEWTWO vanishes
+			light
+			"Then there is only a little wind where it stood."
+			GIOVANNI "...Ah. So it was waiting for somebody to show it that one may."
+			COLRESS enters from south to @12,10
+			COLRESS "WHERE DO YOU BELONG? Pardon me. That's what it says on the button."
+			GIOVANNI "Spare yourself the trouble, professor. I know the way. There are a great many worlds. In one of them they will be glad of me."
+			black
+			GIOVANNI vanishes
+			LILLIE appears at @13,7
+			light
+			LILLIE "MOTHER? Mother. It's me."
+			LUSAMINE "...LILLIE. I threw a vase at him."
+			LILLIE "I know. Everybody's talking about it."
+			LUSAMINE "It was the ugly one. The one from your aunt."
+			LILLIE "That's the bravest thing I've EVER heard."
+			COLRESS "I do not want to disturb you. But I have just asked the CASTLE where it belongs. And it is thinking it over. We should hold on to something."
+			shake
+			shake
+			set giovanni lost
+			black
+			wait 1
+			warp to Aether Paradise 1F@21,9

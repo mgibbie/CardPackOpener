@@ -329,6 +329,32 @@ place Aether Paradise   kind building
 			black
 			warp to Rocket's Castle Court@south-gate
 
+		scene The house is back   once, on enter, if giovanni lost and coat taken off and lusamine lost and paradise visited
+			black
+			LILLIE appears at @23,8
+			LUSAMINE appears at @24,8
+			COLRESS appears at @19,8
+			FABA appears at @26,9
+			light
+			"You are standing in the hall. Through the glass you see the garden, the house, and a towel with a PIKIPEK on it."
+			COLRESS "Everything is back where it belongs. One tower is missing. I shall find it. It cannot be large."
+			FABA "HA! We've WON! I was on your side the WHOLE time! The coat was a RUSE! I was working from the INSIDE!"
+			LILLIE "FABA. You're holding a biscuit tin with a big R on it."
+			FABA "...EVIDENCE."
+			LUSAMINE "You will carry the paper clips back to their drawer, FABA. And tomorrow you will start again. As a trainee. I know what that is like. I have started again as well."
+			LUSAMINE "{player}. I once told you that I like to look at people. I did not look very well, back then."
+			LILLIE "MOTHER threw a VASE. Did I say that already?"
+			LUSAMINE "Three times, dear."
+			black
+			LILLIE vanishes
+			LUSAMINE vanishes
+			COLRESS vanishes
+			FABA vanishes
+			light
+		person old_woman#broom @36,16, faces left, from giovanni lost
+			once: "A castle, dear! In my HALL! Do you know what a castle leaves behind when it goes? CRUMBS." "And this here lay under it. You will have walked past it, in all the excitement. I have wiped it down." ; give Max Revive ; give PP Up ; give Rare Candy
+			then: "The daisies have grown back. They were not in the least impressed."
+
 	on Conservation Area:
 		person LUSAMINE lusamine#garden @lusamine-stands, faces down, here if hall greeted and not paradise visited
 			"How quiet it is here. Do you hear? None of them is afraid."

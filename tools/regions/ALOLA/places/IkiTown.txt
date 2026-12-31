@@ -125,14 +125,14 @@ place Iki Town   kind town, ground LAYOUT_ALOLA_IKI_TOWN
 	person HALA hala#lamps @17,19, faces down, here if hau fought and not school done
 		"The boards are oiled, the lamps are filled. Only the guest is missing." "TEACHER EMILY is waiting for you. One does not let her wait. I know what I am talking about."
 	mould festival-night(HIS, YOURS)
-		scene The festival and HIS   once, step on @18,29..@21,29, if YOURS chosen and bridge saved and starter chosen and school done and not festival fought and not nebby found and not alola champion
+		scene The festival and HIS   once, step on @18,29..@21,29, if YOURS chosen and bridge saved and starter chosen and hau fought and school done and not festival fought and not nebby found and not alola champion
 			"The sun goes down while you climb the last steps. In every tree hangs a lamp."
 			black
 			wait 1
 			music sinnoh_MUS_DPP_FLOAROMA
 			HALA appears at @18,18
 			HAU appears at @20,18
-			KUKUI appears at @22,18
+			KUKUI appears at @21,18
 			LILLIE appears at @16,18
 			light
 			you walk to @19,20

@@ -33,6 +33,7 @@ region ALOLA after SINNOH
 	class sina = Pokémon Trainer ; dexio = Pokémon Trainer
 	class dulse = Ultra Recon Squad ; zossie = Ultra Recon Squad ; phyco = Ultra Recon Squad ; soliera = Ultra Recon Squad
 	class colress = Pokémon Trainer ; grimsley = Pokémon Trainer
+	class archie = Team Aqua ; maxie = Team Magma
 	class cyrus = Galactic Boss ; lysandre = Team Flare ; ghetsis = Team Plasma ; giovanni = Rainbow Rocket Boss
 	class old_woman = Expert ; old_man_1 = Expert ; old_man_2 = Expert ; fat_man = Sightseer ; woman_1 = Sightseer ; woman_3 = Sightseer ; man_2 = Sightseer
 	class emily = Teacher ; tristan = Pokémon Trainer ; red_normal = Pokémon Trainer ; blue = Pokémon Trainer

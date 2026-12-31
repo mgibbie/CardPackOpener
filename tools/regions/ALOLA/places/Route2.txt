@@ -113,7 +113,7 @@ place Route 2   kind route, ground LAYOUT_ALOLA_ROUTE2
 			before second call: "Come in, come in, shut the door. There are three of us and one chair."
 			before buzzwole caught up: "BUZZWOLE stands in MELEMELE MEADOW, among the flowers, and shows them its arms." "Go there first."
 			before pheromosa caught up: "And PHEROMOSA in VERDANT CAVERN. It is quick, and it finds us ugly. Do not take it to heart."
-			then: "Two in one island! I must telephone. Go ahead to ROUTE 8, to the second room. We will come after."
+			then: "Two in one island! I must telephone. Go ahead to ROUTE 8, to the first room. We will come after."
 		person ANABEL anabel @anabel, faces left, here if nihilego caught up and not third call
 			before second call: "Good that you are here. I slept badly. I dreamt of a tower with a great many stairs."
 			then: "They come through the holes and are afraid. So they strike. I would, too." "Please be quick with them, and kind."
@@ -147,7 +147,8 @@ place Route 2   kind route, ground LAYOUT_ALOLA_ROUTE2
 			then: "He sits up at that table and EATS. His mother cannot stop cooking." "I asked him if he wants to play a round. He said: tomorrow. He SAID it."
 		person woman_3#golf @8,4, faces left
 			before sharpedo lent: "There is his room, and there is his bed. I change the sheets every Sunday." "One never knows."
-			before giovanni lost: "You have met him? Was he eating? Did he have a jacket on?" "Take this. It lay in his drawer. He would have given it to somebody, one day." ; daily: "Is he warm enough?"
+			if not drawer emptied and not giovanni lost: "You have met him? Was he eating? Did he have a jacket on?" "Take this. It lay in his drawer. He would have given it to somebody, one day." ; give Silver Powder ; set drawer emptied
+			before giovanni lost: "Is he warm enough?"
 			then: "He carries the shopping in for me now. All the bags at once. Everybody shall see it."
 		trainer GUZMA guzma#home @guzma, faces down, from giovanni lost
 			GOLISOPOD, ARIADOS, PINSIR, MASQUERAIN, SCIZOR
