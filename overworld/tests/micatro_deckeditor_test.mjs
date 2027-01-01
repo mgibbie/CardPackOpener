@@ -204,6 +204,9 @@ try {
 		A(/Test Deck/.test(await text(page, '.nr-cdeck-sum')) && /Test Deck/.test(await text(page, '.nr-info .nr-name')) && await page.evaluate(() => document.querySelector('.nr-deck .arrow').disabled), 'Save & use: New Run shows the custom deck (the base deck picker is off)');
 		A(seen.puts.length === 2 && seen.puts[1].rev === 1 && seen.puts[1].decks.length === 1, 'the second save updates the same deck at rev 1');
 		await shot(page, 'newrun-custom-desktop');
+		// (a typed seed: on a random one, about 1 run in 100 opens the Small Blind with only Pages that take a hand away or
+		//  debuff Aces, which fails the checks of the deck's own 5 hands and face Aces below. DECKEDIT opens with no Page.)
+		await page.evaluate(() => { const on = document.querySelector('.seed-on'), sin = document.querySelector('.seed-in'); on.checked = true; on.dispatchEvent(new Event('change', { bubbles: true })); sin.value = 'DECKEDIT'; sin.dispatchEvent(new Event('input', { bubbles: true })); });
 		await tap(page, '.b-start');
 		await waitFor(() => page.evaluate(() => window.__micatro.session && window.__micatro.view().state === 'BLIND_SELECT'), 15000);
 		await idle(page);
@@ -212,6 +215,7 @@ try {
 		A(v.custom_deck && v.custom_deck.name === 'Test Deck' && v.back === 'b_blue' && rec.customDeck && rec.customDeck.name === 'Test Deck', 'the run starts with the custom deck (view + recipe)', JSON.stringify(v.custom_deck));
 		A(v.dollars === 20 && v.deck_total === 41 && v.areas.jokers.length === 1 && v.areas.jokers[0].center === 'j_joker' && v.areas.jokers[0].eternal, '$20, 41 cards, an Eternal Joker', JSON.stringify({ d: v.dollars, n: v.deck_total, j: v.areas.jokers }));
 		A(v.deck_list.filter(x => x[0] === 'H_A' && x[1] === 'm_glass').length === 2, 'two Glass Aces of Hearts in the deck');
+		A(rec.seed === 'DECKEDIT', 'the run is on the typed seed', rec.seed);
 		await page.evaluate(() => window.__micatro.selectBlind());
 		await idle(page);
 		A(await page.evaluate(() => { const G = window.__micatro.session && window.__micatro.view(); return G.hands_left === 5; }), 'Hands: 5');
