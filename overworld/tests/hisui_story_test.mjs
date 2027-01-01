@@ -44,6 +44,9 @@ for (const [set, tiles] of Object.entries(json(path.join(DIR, 'ground/tile_behav
 	fs.writeFileSync(path.join(tmp, 'tilesets', tilesetFile(name, kind === 'primary', game)), JSON.stringify({ attributes }));
 }
 for (const p of new Set(fs.readFileSync(path.join(DIR, 'region.txt'), 'utf8').match(/\bhisui_[a-z0-9_]+/g))) fs.writeFileSync(path.join(tmp, 'people', `${p}.png`), '');
+// (and the walking pictures of species that go up with the story: whatever the committed index says there is)
+fs.mkdirSync(path.join(tmp, 'pokemon_ow'));
+for (const s of json(path.join(ROOT, 'overworld/pokemon_ow_index.json'))) fs.writeFileSync(path.join(tmp, 'pokemon_ow', `${s}.png`), '');
 
 // ---------- the whole region compiles as it would go live ----------
 const built = await compile(DIR, { release: true, more: [tmp] }), { ctx } = built, rep = built.report;
