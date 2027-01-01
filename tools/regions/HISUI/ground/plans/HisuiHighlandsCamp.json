@@ -1,0 +1,90 @@
+{
+ "name": "HisuiHighlandsCamp",
+ "about": "HIGHLANDS CAMP: a shelf of grass that ends in a crevice, where two tents stand roped to the rock",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiHighlands"],
+ "shelves": [
+  [[-3, -3], [-3, 6], [3, 6], [3, 4], [13, 4], [13, 6], [32, 6], [32, 15], [30, 15], [30, 18], [19, 18], [19, 20], [17, 20], [17, 27], [39, 27], [39, -3]],
+  [[-3, -3], [-3, 5], [3, 5], [3, 3], [13, 3], [13, 5], [32, 5], [32, 15], [30, 15], [30, 18], [19, 18], [19, 20], [17, 20], [17, 26], [39, 26], [39, -3]],
+  [[-3, -3], [-3, 4], [3, 4], [3, 2], [13, 2], [13, 4], [32, 4], [32, 15], [30, 15], [30, 18], [19, 18], [19, 20], [17, 20], [17, 25], [39, 25], [39, -3]]
+ ],
+ "stamps": [
+  {"what": "tent with open flap", "door": [21, 9], "name": "tent-door"},
+  {"what": "tent", "x": 27, "y": 7},
+  {"what": "rope on a tent, left", "x": 18, "y": 7},
+  {"what": "rope on a tent, right", "x": 30, "y": 7},
+  {"what": "ropes on the rock", "x": 19, "y": 5},
+  {"what": "ropes on the rock", "x": 26, "y": 5},
+  {"what": "camp fire", "x": 24, "y": 10},
+  {"what": "supply table", "x": 28, "y": 11},
+  {"what": "work bench", "x": 19, "y": 13},
+  {"what": "order box", "x": 27, "y": 14},
+  {"what": "crate", "x": 29, "y": 13},
+  {"what": "crate", "x": 31, "y": 12},
+  {"what": "crate", "x": 30, "y": 14},
+  {"what": "lamp", "x": 23, "y": 13},
+  {"what": "small boulder", "x": 15, "y": 7},
+  {"what": "boulder", "x": 11, "y": 8},
+  {"what": "small boulder", "x": 2, "y": 14},
+  {"what": "boulder", "x": 16, "y": 16},
+  {"what": "small boulder", "x": 9, "y": 9},
+  {"what": "pebbles", "x": 13, "y": 10},
+  {"what": "pebbles", "x": 25, "y": 14},
+  {"what": "sign", "x": 4, "y": 10},
+  {"what": "small boulder", "x": 0, "y": 6},
+  {"what": "small boulder", "x": 0, "y": 17},
+  {"what": "small boulder", "x": 0, "y": 20},
+  {"what": "small boulder", "x": 0, "y": 21},
+  {"what": "small boulder", "x": 2, "y": 23},
+  {"what": "small boulder", "x": 3, "y": 23},
+  {"what": "small boulder", "x": 4, "y": 23},
+  {"what": "small boulder", "x": 5, "y": 23},
+  {"what": "small boulder", "x": 6, "y": 23},
+  {"what": "small boulder", "x": 9, "y": 23},
+  {"what": "small boulder", "x": 10, "y": 23},
+  {"what": "small boulder", "x": 11, "y": 23},
+  {"what": "small boulder", "x": 14, "y": 23},
+  {"what": "small boulder", "x": 15, "y": 23},
+  {"what": "small boulder", "x": 16, "y": 23},
+  {"what": "small boulder", "x": 17, "y": 23}
+ ],
+ "exits": [
+  {"side": "left", "from": 7, "to": 16}
+ ],
+ "items": [
+  {"x": 3, "y": 19, "item": "ETHER"}
+ ],
+ "hidden": [
+  {"x": 15, "y": 14, "item": "STARDUST"}
+ ],
+ "signs": [
+  {"x": 4, "y": 10, "name": "camp-post"}
+ ],
+ "marks": {"camp-fire": [23, 11], "fly-landing": [17, 13], "gully": [14, 12], "laventon": [26, 12], "supply-clerk": [29, 10], "wisp-1": [9, 20], "luxio": [6, 17], "parasect": [13, 18]},
+ "plan": [
+  ".TT...TT....TT...TT.....TT...TT..TT.",
+  ".TT...TT....TT...TT.....TT...TT..TT.",
+  "....................................",
+  "....................................",
+  "....................................",
+  "....................................",
+  "............mmm.....................",
+  "....,,,,..mmmmmmm...................",
+  "...,,,,,,.mmmmmmm.......ddd.........",
+  ".,,,,,,,,.mmmmmmmm...dddddddd.......",
+  "....................dddddddddd......",
+  "dddd........ddddddddddddddddddddd...",
+  "ddddddddddddddddddddddddddddddddd...",
+  "....ddddddd..........dddddddddddd...",
+  "....,,,,...ffff.......dddddddddd....",
+  "..,,,,,,,,ffff.....fffff............",
+  "...,,,,,,,.f,,,,..fffffff...........",
+  "..,,,,,,,,,,,,,,....................",
+  "TT,,,,,,,,,,,,,,,...................",
+  "TT,,,,,,,,,,,,,,....................",
+  ".TT.......TT..TT......TT....TT...TT.",
+  ".TT.TT....TT..TT......TT....TT...TT.",
+  "TT..TT.TT...TT.....TT....TT....TT...",
+  "TT.....TT...TT.....TT....TT....TT..."
+ ]
+}
