@@ -16,6 +16,7 @@
 //     render(V, ctx),                    draw a view
 //     shown?(prev, V, how, ctx),         a new view arrived ('act' | 'step' | 'snapshot'): start an animation if you like
 //     busy?() / skip?(),                 an animation is running / end it now. Call ctx.settle() when one ends by itself.
+//     titleArt?: { dir, ground, top, wide, tall },   its drawn title screen (site/titleart.js); without one, the plain menu
 //     action?(a, info, ctx) -> bool,     a key or pad action on the table in a normal run; false falls to the focus ring
 //     navOn?(V) -> bool,                 the focus ring walks the table's [data-f] buttons (a shop)
 //     lost(V) -> text,                   the end screen's line for a lost run
@@ -36,6 +37,7 @@ import { startInput, keyLabel } from '/site/input.js';
 import { clipStart, copyClip } from '/site/clip.js';
 import * as MP from '/battlecards/mpmode.js';
 import { startPublisher as micPublisher, startSpectate as micSpectate } from '/micatro/js/net.js';
+import { titleScreen, titleGround } from '/site/titleart.js';
 
 export { sfx, keyLabel };
 export const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -121,6 +123,7 @@ export async function startSolo(G) {
 	// ---------------------------------------------------------------- the screen
 	function build() {
 		app.innerHTML = '';
+		if (G.titleArt) titleGround(screen === 'menu');
 		document.body.classList.toggle('sr-full', screen !== 'menu' && !!G.fullTable);
 		if (screen === 'menu') return buildMenu();
 		if (!G.fullTable) {
@@ -289,7 +292,7 @@ export async function startSolo(G) {
 		m.appendChild(h('p', '', `★ <span class="bal-t-gold" id="sr-stars">${Stars.stars()}</span> in your star wallet`));
 		m.appendChild(h('p', 'bal-muted sr-stats', `Runs ${st.runs} · Cleared ${st.wins} · Best level ${st.bestLevel}` + (G.bestLabel ? ` · ${esc(G.bestLabel)} ${E.fmt(st.best)}` : '')));
 		m.appendChild(h('p', 'bal-muted', `A run pays ${E.STARS.PER_LEVEL} ★ for each level cleared, and ${E.STARS.WIN} ★ more for all ${E.LEVELS}.`));
-		app.appendChild(m); applyFocus();
+		app.appendChild(G.titleArt ? titleScreen(m, { alt: G.name, ...G.titleArt }) : m); applyFocus();
 	}
 	function confirmNew() {
 		const b = h('div', 'sr-menu');

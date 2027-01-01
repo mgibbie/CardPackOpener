@@ -1,0 +1,43 @@
+/* site/titleart.css — a run game's drawn title screen (site/titleart.js, pictures from tools/title_screens.py).
+   --ta-u is how many screen pixels one art pixel takes: always a whole number, so every edge stays sharp. */
+.bal-page.ta-on { --ta-u: 3; background-color: var(--bal-bg); image-rendering: pixelated;
+	background-image: var(--ta-top), var(--ta-ground); background-repeat: repeat-x, repeat; background-position: 0 0, 0 0; background-attachment: fixed;
+	background-size: calc(var(--ta-top-w) * var(--ta-u) * 1px) calc(var(--ta-top-h) * var(--ta-u) * 1px), calc(var(--ta-ground-w) * var(--ta-u) * 1px) calc(var(--ta-ground-h) * var(--ta-u) * 1px); }
+.ta-on #app { overflow-x: hidden; overflow-y: auto; }
+.ta-screen { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; flex: none; }
+.ta-art { flex: none; background: var(--ta-tall) 0 0 / 100% 100% no-repeat; image-rendering: pixelated; margin: calc(var(--ta-top-h) * var(--ta-u) * 1px) -8px 0;
+	width: calc(var(--ta-tall-w) * var(--ta-u) * 1px); height: calc(var(--ta-tall-h) * var(--ta-u) * 1px); }
+/* the menu under it: New Run across, the rest in rows, every button a thumb high */
+.sr-menu.ta-menu, .mf-menu.ta-menu { margin: 0; max-height: none; overflow: visible; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; width: min(420px, 94vw); }
+.ta-menu > .bal-btn { grid-column: span 3; }
+.ta-menu > p, .ta-menu > .bal-lg, .ta-menu > .ta-across { grid-column: 1 / -1; }
+.ta-menu > .bal-btn:not(.bal-lg) { min-height: 46px; }
+.ta-menu > .bal-lg { min-height: 64px; }
+.ta-menu > p { color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+.ta-menu > p.bal-muted { color: #dfe9e2; }
+/* a computer */
+@media (min-width: 960px) and (min-height: 700px) {
+	.ta-art { background-image: var(--ta-wide); width: calc(var(--ta-wide-w) * var(--ta-u) * 1px); height: calc(var(--ta-wide-h) * var(--ta-u) * 1px); }
+	.sr-menu.ta-menu, .mf-menu.ta-menu { width: 560px; }
+	.ta-menu > .bal-btn:not(.bal-lg) { grid-column: span 2; }
+	.ta-menu > .bal-btn.ta-half { grid-column: span 3; }
+}
+@media (min-width: 1500px) and (min-height: 940px) { .bal-page.ta-on { --ta-u: 4; } }
+@media (min-width: 2300px) and (min-height: 1250px) { .bal-page.ta-on { --ta-u: 6; } }
+/* a tablet upright */
+@media (min-width: 600px) and (max-width: 959px) and (min-height: 900px) { .bal-page.ta-on { --ta-u: 4; } }
+@media (max-width: 599px) { .ta-menu > .bal-btn.b-continue { font-size: 22px; } }
+/* a small phone */
+@media (max-width: 599px) and (max-height: 650px), (max-width: 359px) { .bal-page.ta-on { --ta-u: 2; } }
+/* a phone on its side, or a low window: the picture beside the menu */
+@media (min-width: 600px) and (max-height: 699px) {
+	.ta-screen { flex-direction: row; gap: 20px; }
+	.sr-menu.ta-menu, .mf-menu.ta-menu { width: min(400px, calc(100vw - var(--ta-tall-w) * var(--ta-u) * 1px - 50px)); }
+}
+@media (min-width: 1000px) and (min-height: 540px) and (max-height: 699px) { .bal-page.ta-on { --ta-u: 4; } }
+@media (min-width: 600px) and (max-height: 449px) {
+	.bal-page.ta-on { --ta-u: 2; }
+	.ta-screen { gap: 24px; }
+	.sr-menu.ta-menu, .mf-menu.ta-menu { gap: 6px; padding-top: calc(var(--ta-top-h) * 2px); }
+	.ta-menu > .bal-btn.bal-lg { font-size: 24px; min-height: 46px; }
+}
