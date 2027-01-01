@@ -22,7 +22,7 @@ class Land(Base):
                 if any(p <= i + 1 and i <= q for p, q in ways): i += 1; continue
                 for deep in (0, 2):
                     if deep and r.random() > second: break
-                    off = deep + (k % 2 if side in ('left', 'right') else 0)
+                    off = deep
                     x, y = {'left': (off, i), 'right': (s.w - 2 - off, i), 'up': (i, off), 'down': (i, s.h - 2 - off)}[side]
                     s.trees(r.choice(c), {y: [x]}, on)
                 i += 2; k += 1

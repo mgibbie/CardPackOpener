@@ -27,6 +27,7 @@
   "emerald secondary gTileset_HisuiShops": {"tiles":248,"0x65":"55-56"},
   "emerald secondary gTileset_HisuiShore": {"tiles":512,"0x02":"3-4 182-183","0x10":"53-72 245-265","0x15":"52","0x21":"30-51 73-110","0x38":"180-181","0x39":"178-179","0x3B":"173-177"},
   "emerald secondary gTileset_HisuiTents": {"tiles":496,"0x65":"190-192"},
-  "emerald secondary gTileset_HisuiVillage": {"tiles":512,"0x02":"3-4","0x10":"30-49","0x69":"159 190 294-295"}
+  "emerald secondary gTileset_HisuiVillage": {"tiles":512,"0x02":"3-4","0x10":"30-49","0x69":"159 190 294-295"},
+  "emerald secondary gTileset_HisuiWindbreak": {"tiles":368,"0x02":"3-4","0x10":"30-49","0x38":"120-121","0x39":"118-119","0x3B":"113-117","0x69":"252 258"}
  }
 }
