@@ -44,7 +44,7 @@
  ],
  "items": [
   {"x": 22, "y": 13, "item": "TM157"},
-  {"x": 32, "y": 8, "item": "TM166"},
+  {"x": 32, "y": 8, "item": "NUGGET"},
   {"x": 36, "y": 35, "item": "MAX_POTION"}
  ],
  "signs": [

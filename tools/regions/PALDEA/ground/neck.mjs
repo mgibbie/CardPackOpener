@@ -142,10 +142,12 @@ for (const a of ATLAS.maps) {
 	for (const s of STORY.shut) {
 		if (!s.between.includes(name) || s.kind === 'cliff' && s.between[0] !== name) continue;          // the face stands wholly on the first of the two maps
 		if (s.kind === 'cliff' && !knows) continue;
-		const there = s.between.find(b => b !== name), far = ends.filter(e => e.to === there && e.tiles.length), near = from(s.open, far);
+		const there = s.between.find(b => b !== name), far = ends.filter(e => e.to === there && e.tiles.length);
+		// the land behind a cliff that the story opens earlier by another road (a cavern): what must hold is that the cliff itself is no way before that road is
+		const first = s.kind === 'cliff' && opens(there) ? Math.min(s.open, opens(there)) : s.open, near = from(first, far);
 		if (!far.length) continue;
 		if (!near.length) { look(`${names(far)} waits for step ${s.open}, but no other way of this map is open by then; see it with flood.mjs`); continue; }
-		const w = g.world(s.open), now = g.flood(w, start(near)), after = g.world(s.open + 1), then = g.flood(after, start(near));
+		const w = g.world(first), now = g.flood(w, start(near)), after = g.world(s.open + 1), then = g.flood(after, start(near));
 		const early = far.filter(e => reached(now, e, w)), still = far.filter(e => !reached(then, e, after));
 		if (early.length) fail(`${names(early)} is reached before step ${s.open} is done; it is to be shut by: ${s.by}`);
 		if (still.length) fail(`${names(still)} cannot be reached after step ${s.open} (${s.by})`);

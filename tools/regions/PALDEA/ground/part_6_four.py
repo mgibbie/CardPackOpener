@@ -17,9 +17,7 @@ seam('AreaFourBeach', 'Valley', 'the wooded back of the valley\'s W hill')
 grid('AreaFourLakes', 'down', 'AreaFourBeach', -60, 7, EARTH)
 wait('sea-four', 'AreaFourBeach', 'South Paldean Sea', 'dondozo', 'down', 30, 3, WATER, 'between two reefs off the beach')
 neck('dondozo', 'AreaFourBeach', 'sea-four', 'the tide race between the reefs turns every swimmer back', more='sea', width=3)
-later('AreaFourBeach', 'Alfornada Cavern', 'quaking', 'the low mouth in the mountain at the W end of the beach; fallen rock until the ground is quiet')
 later('AreaFourLakes', 'West Province, Area One', 'katy', 'over the causeway N and the west bridge of the orchard, the same choke')
-later('AreaFourBeach', 'South Province, Area Six', 'dondozo', 'up the cliffs over the cave mouth, with ROCK CLIMB')
 
 batch('U1', 'AREA FOUR', 'AreaFourLakes', 'AreaFourBeach')
 

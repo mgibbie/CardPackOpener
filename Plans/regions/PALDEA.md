@@ -298,13 +298,13 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-86 maps, 31 under the sky and 55 inside, on 67 plans; 26 necks for 14 chokes. Sizes in tiles, a screen is 15 x 10.
+99 maps, 34 under the sky and 65 inside, on 74 plans; 28 necks for 15 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
 ### SOUTH PROVINCE
 
-35 maps, 21 under the sky.
+40 maps, 23 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -335,7 +335,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | AreaTwoOrchard | 60 x 46 | the Grand Olive Orchard: terrace over terrace of old silver trees; three terraces that step down to a river bent round their foot | E AreaTwoSouth, N Cortondo | 5 | 6 `katy` to west-bridge |
 | AreaTwoSouth_PressHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door AreaTwoSouth | 5 | - |
 | AreaFourLakes | 60 x 56 | lakes on three steps, and white water falling from each to the next; a high bank with two falls in its face, lakes E and W of one road that comes down a flight of steps | E Valley, N AreaTwoSouth, S AreaFourBeach | 6 | - |
-| AreaFourBeach | 60 x 40 | the first warm sand of the west, and a mountain with its door shut by fallen rock; a bow of sand under a low cliff, a mountain at its W end, reefs in the water | N AreaFourLakes | 6 | 23 `dondozo` to sea-four |
+| AreaFourBeach | 60 x 40 | the first warm sand of the west, and a mountain with its door shut by fallen rock; a bow of sand under a low cliff, a mountain at its W end, reefs in the water | N AreaFourLakes, W SixTower, door AlfornadaCavern | 6 | 23 `dondozo` to sea-four; 17 `quaking` to cavern-mouth; 23 dondozo to SixTower |
 | AreaThree | 60 x 40 | the red wall of the crater along the whole N side, and under it a red CENTER; a stony meadow under the crater wall, a road that climbs NE and then runs straight E | W Mesagoza, S StonyCliffs, E Artazon | 8 | 9 `klawf` to Artazon |
 | StonyCliffs | 60 x 60 | red cliffs full of holes, shaped like a C, and a ring of bare ground in its arms; three ledges in the shape of a C that opens W, a bare ring in the middle with a cave mouth over it | S ValleyLakes, N AreaThree, E StonyPlateau, S FiveCanyon | 8 | 9 `klawf` to FiveCanyon |
 | StonyPlateau | 40 x 40 | high bare ground with one ruin, and nothing S of it but air; a bare shelf, a ring of columns, a drop on every side | W StonyCliffs | 8 | - |
@@ -343,6 +343,11 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | FiveSwamp | 50 x 50 | plank walks over water like cold tea, and trees that gave up; five dark pools tied together with plank walks, one dry rim E | N FiveCanyon, E SecludedBeach | 9 | - |
 | SpiralMountain | 50 x 50 | a hill like a snail's house: the path goes round it three times; three shelves on one another, each flight of steps on the other side | W FiveCanyon | 9 | - |
 | SecludedBeach | 30 x 28 | white sand that no road sign admits to; a pocket of sand between two cliffs | W FiveSwamp | 9 | 23 `dondozo` to sea-five |
+| AlfornadaCavern | 50 x 50 | green pools in the dark, and crystals that shine with nobody to see it; four halls in a ring, a pool in three of them, a shelf NW | door AlfornadaCavernPit, door AreaFourBeach | 17 | - |
+| AlfornadaCavernPit | 50 x 40 | a pool as wide as a town square, and one road that goes round it; a ring of floor round a pool, shelves W and E | door AlfornadaCavernTop, door AlfornadaCavern | 17 | - |
+| AlfornadaCavernTop | 40 x 30 | a gallery where the walls are lit by their own crystals; one gallery that turns three times and ends in daylight | door SixTower, door AlfornadaCavernPit | 17 | - |
+| SixTower | 50 x 50 | a white tower that leans out of a lake, water running from its windows; a high bank N with a broad fall, a lake under it, purple heath S | E AreaFourBeach, W Alfornada, door AlfornadaCavernTop | 17 | - |
+| SixCoast | 50 x 40 | purple heather to the very edge, and the sea a long way down; a heath that narrows to a head in the SW, a cliff all round it, one strip of sand S | E Alfornada | 17 | 23 `dondozo` to sea-six |
 
 ### MESAGOZA
 
@@ -422,6 +427,21 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Artazon_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Artazon | 9 | - |
 | Artazon_PaintersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Artazon | 9 | - |
 | Artazon_GardenersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Artazon | 9 | - |
+
+### ALFORNADA
+
+8 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Alfornada | 50 x 50 | coral roofs stacked up a white hill, and the smoke of one kiln; three shelves, one street that climbs them by three flights of steps; the court at the top beside a pillar | E SixTower, W SixCoast, door Alfornada_Gym, door Alfornada_Mart, door Alfornada_Bakery, door Alfornada_PottersHouse, door Alfornada_GlazersHouse, door Alfornada_ShepherdsHouse | 17 | - |
+| Alfornada_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Alfornada_Stage, door Alfornada | 17 | - |
+| Alfornada_Stage | 24 x 20 | a white floor with a jar at each corner, and a crowd that waits for your face; a square floor of cobbles in a rail, heather round it, the way in S | door Alfornada_Gym | 17 | - |
+| Alfornada_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Alfornada | 17 | - |
+| Alfornada_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Alfornada | 17 | - |
+| Alfornada_PottersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Alfornada | 17 | - |
+| Alfornada_GlazersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Alfornada | 17 | - |
+| Alfornada_ShepherdsHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Alfornada | 17 | - |
 
 ### Choices that are the owner's
 

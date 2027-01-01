@@ -2,7 +2,7 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-86 maps, 31 under the sky and 55 inside, on 67 plans; 33 joins, 61 doors, 26 necks for 14 chokes, 22 sets.
+99 maps, 34 under the sky and 65 inside, on 74 plans; 36 joins, 72 doors, 28 necks for 15 chokes, 25 sets.
 
 ## Ways that wait for land without maps
 
@@ -12,6 +12,7 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - `sea-four`: PaldeaAreaFourBeach, down 30 to 32, water; after `dondozo` to South Paldean Sea. between two reefs off the beach
 - `artazon-north`: PaldeaArtazon, up 50 to 52, white stone stairs; after `brassius` to East Province, Area One. the north gate
 - `sea-five`: PaldeaSecludedBeach, down 14 to 16, water; after `dondozo` to East Paldean Sea. between two reefs off the white sand
+- `sea-six`: PaldeaSixCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two tall islets
 
 ## Chokes
 
@@ -24,7 +25,8 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 8 `giacomo`: ValleyLakes `choke-giacomo-south` (3 wide, border): a loudspeaker cart chained across the road; Mesagoza `choke-giacomo-east` (3 wide, border): loudspeaker carts chained across the middle of the bridge
 - 9 `klawf`: ValleyRuins `choke-klawf-shrine` (1 wide, door): the old door, which nothing but the charge that breaks rocks can open; ValleyLakes `choke-klawf-lakes` (2 wide, border): red rocks on the stone bridge; AreaThree `choke-klawf` (3 wide, border): a rockfall KLAWF brought down, across the road before the west gate; StonyCliffs `choke-klawf-canyon` (3 wide, border): fallen red rocks where the road goes down between the trees
 - 10 `brassius`: Artazon `choke-brassius` (3 wide, border): BRASSIUS' new statue lies on its cart in the gate
-- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back
+- 17 `quaking`: AreaFourBeach `choke-quaking-foot` (1 wide, door): rock that fell in the mouth when the ground shook; quiet ground lets the diggers clear it
+- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SixCoast `choke-dondozo-sea` (3 wide, border): the tide race between the islets turns every swimmer back
 - 24 `league`: Mesagoza `choke-league` (1 wide, door): the door of the court's arcade, roped off until there is a new Champion
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
 - 26 `arven2`: Academy_Hall `choke-arven2` (2 wide, door): the locked gate to the yard; CLIVE keeps it
@@ -37,7 +39,7 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
 - `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill, AreaFourBeach, SecludedBeach.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
-- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse, Artazon_PaintersHouse, Artazon_GardenersHouse.
+- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse, Artazon_PaintersHouse, Artazon_GardenersHouse, Alfornada_PottersHouse, Alfornada_GlazersHouse, Alfornada_ShepherdsHouse.
 - `PaldeaInVilla`: NEMONA's villa: white slabs, dark panels, a red carpet. On it: CaboPoco_NemonasHouse.
 - `PaldeaInLab`: the laboratory in the lighthouse: grey slabs, steel, a dead screen. On it: LighthouseLab.
 - `PaldeaValley`: SOUTH PROVINCE, AREA ONE: the green valley, its lakes and the stair road. On it: Valley, StairRoad, ValleyLakes.
@@ -45,17 +47,20 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaRuins`: the ruins by the river mouth: columns, an arch, a sunken court with the old door. On it: ValleyRuins.
 - `PaldeaShrine`: the four shrines of the treasures: a round hollow in red rock, a ring of stakes, an empty pedestal. On it: ValleyRuins_GrasswitherShrine, LeagueCave.
 - `PaldeaMesagoza`: MESAGOZA: honey stone, orange and blue roofs, paving, a moat. On it: Mesagoza, MesagozaStair, Mesagoza_Court.
-- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie, Artazon_Bakery, Artazon_Deli, Artazon_Mart.
+- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie, Artazon_Bakery, Artazon_Deli, Artazon_Mart, Alfornada_Mart, Alfornada_Bakery.
 - `PaldeaAcademy`: the ACADEMY under the red wall of the crater. On it: Academy, Academy_Schoolyard, League_Roof.
 - `PaldeaInSchool`: the ACADEMY inside: cream walls, panels of cherry wood, boards, green carpets. On it: Academy_Hall, Academy_Upstairs, Academy_AceCourt, Academy_DirectorsOffice, Academy_Cafeteria, Academy_Store, Academy_Classroom, Academy_StaffRoom, Academy_BiologyLab, Academy_ArtRoom, Academy_HomeEconomics, Academy_NurseOffice, Academy_YourRoom, Academy_PennysRoom.
 - `PaldeaLeague`: the shelf of the LEAGUE: white paving, clipped hedges, cypresses, the red wall behind. On it: League.
 - `PaldeaInLeague`: the LEAGUE inside: lilac stone, violet panels, gold. On it: League_Hall, League_InterviewRoom, League_BattleRoom.
 - `PaldeaOrchard`: SOUTH PROVINCE, AREAS TWO and FOUR: olives in rows, stubble fields, dry walls, rivers under stone bridges. On it: AreaTwo, AreaTwoSouth, AreaTwoOrchard, AreaFourLakes.
 - `PaldeaCortondo`: CORTONDO: white and ochre houses on two terraces, a mill, barrels of olives. On it: Cortondo, Cortondo_OliveRun.
-- `PaldeaInGym`: the hall that every GYM of PALDEA has: steel, a screen, a BALL in the floor. On it: Cortondo_Gym, Artazon_Gym.
+- `PaldeaInGym`: the hall that every GYM of PALDEA has: steel, a screen, a BALL in the floor. On it: Cortondo_Gym, Artazon_Gym, Alfornada_Gym.
 - `PaldeaStony`: SOUTH PROVINCE, AREA THREE: stony green steps, red cliffs full of holes, old columns. On it: AreaThree, StonyCliffs, StonyPlateau, FiveCanyon, SpiralMountain.
 - `PaldeaArtazon`: ARTAZON: white walls with painted flowers, beds in three colours, statues. On it: Artazon, Artazon_Pen.
 - `PaldeaSwamp`: SOUTH PROVINCE, AREA FIVE, the swamp: water like cold tea, mud, plank walks, bare trees. On it: FiveSwamp.
+- `PaldeaCavern`: ALFORNADA CAVERN: warm brown rock, green water, crystals blue and red. On it: AlfornadaCavern, AlfornadaCavernPit, AlfornadaCavernTop.
+- `PaldeaHeath`: SOUTH PROVINCE, AREA SIX: white rock, brown turf, purple heather, a tower that leans out of a lake. On it: SixTower, SixCoast.
+- `PaldeaAlfornada`: ALFORNADA: coral roofs and blue doors on a steep white hill, a kiln, jars. On it: Alfornada, Alfornada_Stage.
 
 ## Choices that are the owner's, and what stands here
 
@@ -411,12 +416,13 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - joins: right to VALLEY, 51 to 53, offset 20, grass; up to AREA_TWO_SOUTH, 28 to 30, offset 5, white stone stairs; down to AREA_FOUR_BEACH, 20 to 26, offset 0, trodden earth
   - holds: the causeway from the olives in the N, the road to the valley E, the road to the beach S; a high bank W to E with one flight of steps and two falls in it; lakes E and W of the road, an islet in the W one; a hill E with a watch tower; TM024 on it; wild: FLAAFFY, PETILIL, GRUMPIG, RIOLU, TOXEL, HAWLUCHA, SCYTHER, PINECO, MEDITITE, SWABLU, FLOETTE, ROCKRUFF, CHARCADET, FLITTLE; BARBOACH, BUIZEL, BASCULIN, GOOMY, CHEWTLE, FLAMIGO in the lakes; rare KANGALOOP, BUBBALO
   - spots: `tower`
-  - seams: AREA_TWO_ORCHARD: trees on both banks of the orchard's river
+  - seams: AREA_TWO_ORCHARD: trees on both banks of the orchard's river; SIX_TOWER: the white cliff under the heath, trees at its foot
   - water over the border: up 50 to 54, water that runs on, beside an open road
 - **PaldeaAreaFourBeach** (field, 60 x 40, `PaldeaHeadland`, opens after step 6). Remember: the first warm sand of the west, and a mountain with its door shut by fallen rock. Shape: a bow of sand under a low cliff, a mountain at its W end, reefs in the water.
-  - joins: up to AREA_FOUR_LAKES, 20 to 26, offset 0, trodden earth
+  - joins: up to AREA_FOUR_LAKES, 20 to 26, offset 0, trodden earth; left to SIX_TOWER, 2 to 6, offset -30, grass
+  - doors: `cavern-mouth` to ALFORNADA_CAVERN `foot`
   - holds: only here on this sheet: the long bow of sand and the shut mountain; a low cliff with one flight of steps, sand below it; the mountain W with a cave mouth behind fallen rock; reefs, and a gap between two of them; TM078, a WATER STONE; wild: PHANPY, NUMEL, CACNEA, SALAZZLE, NACLI, TOEDSCOOL, PRIMEAPE, RUFFLET; rare KANGALOOP
-  - spots: `cavern`, `choke-dondozo-sea`
+  - spots: `cavern`, `choke-dondozo-sea`, `choke-quaking-foot`, `climb-heath-foot`, `climb-heath-top`
   - seams: VALLEY: the wooded back of the valley's W hill
 
 ### V1. AREA THREE and ARTAZON
@@ -495,3 +501,65 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: only here on this sheet: the pocket of sand between two cliffs; a pocket of white sand; reefs, a gap between two of them; TM035; wild: SANDYGAST, WIGLETT, ARROKUDA; rare FINJOY
   - spots: `choke-dondozo-sea`, `sand`
   - seams: FIVE_CANYON: the long wall over the beach; SPIRAL_MOUNTAIN: the foot of the hill, trees over the cliff
+
+### X1. AREA SIX and ALFORNADA
+
+- **PaldeaSixTower** (field, 50 x 50, `PaldeaHeath`, opens after step 17). Remember: a white tower that leans out of a lake, water running from its windows. Shape: a high bank N with a broad fall, a lake under it, purple heath S.
+  - joins: right to AREA_FOUR_BEACH, 32 to 36, offset 30, grass; left to ALFORNADA, 26 to 31, offset 0, grass
+  - doors: `cavern-top` to ALFORNADA_CAVERN_TOP `top`
+  - holds: the LEAKING TOWER in its lake under the fall, TM166 on the islet at its foot; the mouth of the cavern in the bank; ruins by the road to the town; the cliff to AREA FOUR, E; wild: HYPNO, CHANSEY, SCYTHER, MISDREAVUS, DONPHAN, ALTARIA, BRONZONG, GOGOAT, KLEFKI, MUDSDALE, HATTREM, TINKATUFF, ESPATHRA; GOLDUCK, WHISCASH, DREDNAW, VAPOREON in the lake; rare GEOMOSS
+  - spots: `tower`
+  - seams: AREA_FOUR_LAKES: the white cliff under the heath, trees at its foot
+- **PaldeaAlfornada** (city, 50 x 50, `PaldeaAlfornada`, opens after step 17). Remember: coral roofs stacked up a white hill, and the smoke of one kiln. Shape: three shelves, one street that climbs them by three flights of steps; the court at the top beside a pillar.
+  - joins: right to SIX_TOWER, 26 to 31, offset 0, grass; left to SIX_COAST, 26 to 31, offset 10, grass
+  - doors: `gym-door` to ALFORNADA_GYM `mat`; `mart-door` to ALFORNADA_MART `mat`; `bakery-door` to ALFORNADA_BAKERY `mat`; `potters-house-door` to ALFORNADA_POTTERS_HOUSE `mat`; `glazers-house-door` to ALFORNADA_GLAZERS_HOUSE `mat`; `shepherds-house-door` to ALFORNADA_SHEPHERDS_HOUSE `mat`
+  - holds: three shelves of white rock, steps between them; the CENTER at the W end, the GYM in the NE, the court and a pillar at the top; a kiln with its jars, a pool, a children's corner E; the way W to the coast, the way E to the heath
+  - spots: `center`, `kiln`, `tulip`
+
+### X2. the coast of the heath
+
+- **PaldeaSixCoast** (field, 50 x 40, `PaldeaHeath`, opens after step 17). Remember: purple heather to the very edge, and the sea a long way down. Shape: a heath that narrows to a head in the SW, a cliff all round it, one strip of sand S.
+  - joins: right to ALFORNADA, 16 to 21, offset -10, grass
+  - holds: a path through heather to the head; the cliff, one flight of steps to a strip of sand; tall islets, a gap between two of them; TM117, SHINY_STONE; wild: VESPIQUEN, HONCHKROW, RUFFLET, SYLVEON, SUNFLORA, LILLIGANT, GOTHITELLE, DREEPY, PAWMO, BOMBIRDIER, BELLIBOLT; rare SKOWL
+  - spots: `choke-dondozo-sea`, `head`
+
+### X3. ALFORNADA CAVERN
+
+- **PaldeaAlfornadaCavern** (cave, 50 x 50, `PaldeaCavern`, opens after step 17). Remember: green pools in the dark, and crystals that shine with nobody to see it. Shape: four halls in a ring, a pool in three of them, a shelf NW.
+  - doors: `up` to ALFORNADA_CAVERN_PIT `down`; `foot` to AREA_FOUR_BEACH `cavern-mouth`
+  - holds: the low mouth SE, four halls in a ring, green pools; its lowest hall, crystals round a light from above; TM152, TM007; wild: DIGLETT, LARVITAR, HARIYAMA, SABLEYE, MEDICHAM, GIBLE, MUDBRAY, NACLSTACK, TOXTRICITY, BANETTE; rare TACTITE, SWABONE
+  - spots: `ford`
+- **PaldeaAlfornadaCavernPit** (cave, 50 x 40, `PaldeaCavern`, opens after step 17). Remember: a pool as wide as a town square, and one road that goes round it. Shape: a ring of floor round a pool, shelves W and E.
+  - doors: `up` to ALFORNADA_CAVERN_TOP `down`; `down` to ALFORNADA_CAVERN `up`
+  - holds: a wide pool in the middle; the road round it, shelves W and E; the N mouth to the road of WEST PROVINCE, AREA ONE; TM157, TM036; wild: DUGTRIO, PUPITAR, GABITE, BAGON, SHELGON, DRIFBLIM, LYCANROC, SALAZZLE, LOKIX; rare TACTITE, SWABONE
+  - spots: `north-mouth`, `pit`
+- **PaldeaAlfornadaCavernTop** (cave, 40 x 30, `PaldeaCavern`, opens after step 17). Remember: a gallery where the walls are lit by their own crystals. Shape: one gallery that turns three times and ends in daylight.
+  - doors: `top` to SIX_TOWER `cavern-top`; `down` to ALFORNADA_CAVERN_PIT `up`
+  - holds: a gallery of crystals; the mouth to the heath; TM158; wild: AMPHAROS, MISMAGIUS, GALLADE, DEINO, GLIMMET, SHELGON; rare TACTITE
+  - spots: `crystals`
+
+### X4. the rooms of ALFORNADA
+
+- **PaldeaAlfornada_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 17). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
+  - doors: `field-door` to ALFORNADA_STAGE `mat`; `mat` to ALFORNADA `gym-door`
+  - holds: a desk, a screen, the BALL in the floor, a door in the N wall
+  - spots: `desk`
+- **PaldeaAlfornada_Stage** (roof, 24 x 20, `PaldeaAlfornada`, opens after step 17). Remember: a white floor with a jar at each corner, and a crowd that waits for your face. Shape: a square floor of cobbles in a rail, heather round it, the way in S.
+  - doors: `mat` to ALFORNADA_GYM `field-door`
+  - holds: a square of cobbles, four jars, heather round it
+  - spots: `middle`
+- **PaldeaAlfornada_Mart** (shop, 13 x 10, `PaldeaInShop`, opens after step 17). Remember: boxes to the ceiling, and in the window the thing everybody wants.
+  - doors: `mat` to ALFORNADA `mart-door`
+  - holds: the shared shop
+- **PaldeaAlfornada_Bakery** (shop, 13 x 10, `PaldeaInShop`, opens after step 17). Remember: a counter under hams and strings of onions, and bread in baskets.
+  - doors: `mat` to ALFORNADA `bakery-door`
+  - holds: the shared shop
+- **PaldeaAlfornada_PottersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 17). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to ALFORNADA `potters-house-door`
+  - holds: the shared room
+- **PaldeaAlfornada_GlazersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 17). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to ALFORNADA `glazers-house-door`
+  - holds: the shared room
+- **PaldeaAlfornada_ShepherdsHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 17). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to ALFORNADA `shepherds-house-door`
+  - holds: the shared room

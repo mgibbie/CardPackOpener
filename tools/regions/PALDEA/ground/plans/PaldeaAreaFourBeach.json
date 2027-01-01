@@ -7,10 +7,13 @@
  "shelves": [
   [[-4, -4], [-4, 21], [9, 21], [9, 12], [18, 12], [18, 14], [34, 14], [34, 12], [47, 12], [47, 15], [64, 15], [64, -4]],
   [[-4, -4], [-4, 20], [9, 20], [9, 11], [18, 11], [18, 13], [34, 13], [34, 11], [47, 11], [47, 14], [64, 14], [64, -4]],
-  [[-4, -4], [-4, 19], [9, 19], [9, 10], [18, 10], [18, 12], [34, 12], [34, 10], [47, 10], [47, 13], [64, 13], [64, -4]]
+  [[-4, -4], [-4, 19], [9, 19], [9, 10], [18, 10], [18, 12], [34, 12], [34, 10], [47, 10], [47, 13], [64, 13], [64, -4]],
+  [[-4, -4], [-4, 9], [7, 9], [7, -4]],
+  [[-4, -4], [-4, 8], [7, 8], [7, -4]],
+  [[-4, -4], [-4, 7], [7, 7], [7, -4]]
  ],
  "stamps": [
-  {"what": "cave mouth closed by fallen rock", "x": 3, "y": 20},
+  {"what": "cave mouth", "x": 3, "y": 20, "name": "cavern-mouth"},
   {"what": "sign", "x": 27, "y": 4},
   {"what": "sign", "x": 7, "y": 23},
   {"what": "bench", "x": 30, "y": 11},
@@ -49,7 +52,8 @@
   {"what": "rock in the sea", "x": 4, "y": 37}
  ],
  "exits": [
-  {"side": "up", "from": 20, "to": 26}
+  {"side": "up", "from": 20, "to": 26},
+  {"side": "left", "from": 2, "to": 6}
  ],
  "people": [
   {"x": 28, "y": 18, "who": "SAILOR", "faces": "down"},
@@ -61,35 +65,39 @@
  "items": [
   {"x": 57, "y": 17, "item": "TM078"},
   {"x": 48, "y": 34, "item": "WATER_STONE"},
-  {"x": 5, "y": 6, "item": "TM138"},
+  {"x": 5, "y": 2, "item": "TM138"},
   {"x": 51, "y": 12, "item": "HYPER_POTION"}
  ],
  "signs": [
   {"x": 27, "y": 4, "name": "beach-sign"},
   {"x": 7, "y": 23, "name": "cavern-sign"}
  ],
- "marks": {"cavern": [4, 23]},
- "areas": {"choke-dondozo-sea": [30, 39, 32, 39]},
+ "marks": {"cavern": [4, 23], "climb-heath-foot": [3, 10], "climb-heath-top": [3, 6]},
+ "areas": {"choke-quaking-foot": [4, 22, 4, 22], "choke-dondozo-sea": [30, 39, 32, 39]},
+ "reasons": [
+  {"what": "exit left", "why": "the cliff over the cave mouth: ROCK CLIMB"},
+  {"what": "item cannot be reached from the exit up", "why": "ROCK CLIMB"}
+ ],
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTdddddddTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTdddddddTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT....TT......TT..TTdddddddTT........TTTTTTTT..TT..TTTT.TTTT",
-  "TT....TT......TT..TT..dddd.TT.,,,,,,.TTTTTTTT..TT..TTTT.TTTT",
-  "TTTT.........,,,,.....dddd..,,,,,,,,,...yyy.OO.......OO.TTTT",
-  "TTTT........,,,,,,,...dddd....,,,,,,,.yyyyy.OO.......OO.TTTT",
-  "TT.......,,,,,,,,,,...dddd....,,,,,,,..yyyyy............TTTT",
-  "TT........,,,,,,,.....dddd..y,,,,,,,,,..yyy.....,,,,,...TTTT",
-  "TT...........,,,fff...ddddyyyyyy............,,,,,,,,,,,.TTTT",
-  "TT..............ffff...ddd..yyyy............,,,,,,,,,,,.TTTT",
-  "TT.,,,........ffffff...ddd..yyyyy...........,,,,,,,,,,....TT",
-  "TT,,,,.................ddd................................TT",
-  "TT,,,,,,,..............SSS..................................",
-  "TT,,,,,,,bbbbbbbbbbbbbbSSSbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "..............TT..TTdddddddTT........TTTTTTTT..TT..TTTT.TTTT",
+  "dddddd........TT..TT..dddd.TT.,,,,,,.TTTTTTTT..TT..TTTT.TTTT",
+  "dddddd.......,,,,.....dddd..,,,,,,,,,...yyy.OO.......OO...TT",
+  "dddddd......,,,,,,,...dddd....,,,,,,,.yyyyy.OO.......OO...TT",
+  ".........,,,,,,,,,,...dddd....,,,,,,,..yyyyy............TTTT",
+  "...XX.....,,,,,,,.....dddd..y,,,,,,,,,..yyy.....,,,,,...TTTT",
+  "...XX........,,,fff...ddddyyyyyy............,,,,,,,,,,,.TTTT",
+  "...XX...........ffff...ddd..yyyy............,,,,,,,,,,,.TTTT",
+  "..............ffffff...ddd..yyyyy...........,,,,,,,,,,..TTTT",
+  "TT.....................ddd..............................TTTT",
+  "TT.....................SSS..................................",
   "TT.,,,...bbbbbbbbbbbbbbSSSbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  "TT.,,,...bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "TT,,,,...bbbbbbbbbbbbbbSSSbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "TT,,,,,,,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "TT,,,,,,.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "TT.......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "TT.......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  ".........bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   ".........bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   ".........bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   ".........bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -113,16 +121,16 @@
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
  ],
  "height": [
-  "000000000000000000000000000000000000000000000000000000000000",
-  "000000000000000000000000000000000000000000000000000000000000",
-  "000000000000000000000000000000000000000000000000000000000000",
-  "000000000000000000000000000000000000000000000000000000000000",
-  "000000000000000000000000000000000000000000000000000000000000",
-  "000000000000000000000000000000000000000000000000000000000000",
-  "000000000000000000000000000000000000000000000000000000000000",
-  "000000000000000000000000000000000000000000000000000000000000",
-  "000000000000000000000000000000000000000000000000000000000000",
-  "000000000000000000000000000000000000000000000000000000000000",
+  "0000000 0000000000000000000000000000000000000000000000000000",
+  "0000000 0000000000000000000000000000000000000000000000000000",
+  "0000000 0000000000000000000000000000000000000000000000000000",
+  "0000000 0000000000000000000000000000000000000000000000000000",
+  "0000000 0000000000000000000000000000000000000000000000000000",
+  "0000000 0000000000000000000000000000000000000000000000000000",
+  "0000000 0000000000000000000000000000000000000000000000000000",
+  "        0000000000000000000000000000000000000000000000000000",
+  "        0000000000000000000000000000000000000000000000000000",
+  "        0000000000000000000000000000000000000000000000000000",
   "000000000          000000000000000              000000000000",
   "000000000          000000000000000              000000000000",
   "000000000                                       000000000000",

@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_PALDEA_AREA_FOUR_BEACH","spots":{"cavern":[4,23],"beach-sign":[27,4],"cavern-sign":[7,23]},"doors":{},"areas":{"choke-dondozo-sea":[30,39,32,39]},"edges":{"north":{"from":20,"to":26}}}
+{"layout":"LAYOUT_PALDEA_AREA_FOUR_BEACH","spots":{"cavern":[4,23],"climb-heath-foot":[3,10],"climb-heath-top":[3,6],"beach-sign":[27,4],"cavern-sign":[7,23]},"doors":{"cavern-mouth":{"at":[[4,21]],"from":"up"}},"areas":{"choke-quaking-foot":[4,22,4,22],"choke-dondozo-sea":[30,39,32,39]},"edges":{"north":{"from":20,"to":26},"west":{"from":2,"to":6}}}

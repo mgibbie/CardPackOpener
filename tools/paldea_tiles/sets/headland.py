@@ -12,7 +12,7 @@ def make(general):
     s = Paldea('gTileset_PaldeaHeadland', HOME, {'pine': plants.bank(HOME, plants.PINE, 'd0a078 a46c4c 74483c 3c2830'), 'olive': plants.bank(HOME, plants.OLIVE),
                                                  'gold': plants.bank(HOME, 'c4e46c 84bc48 4c8c3c 2c5c34', None, 'fffbd8 f8a830 f8e048')}, general)
     s.shown = '.db'
-    land(s, (plants.plane, 'plane trees'))
+    land(s, (plants.plane, 'plane trees'), holds=True)
     s.letters['T'] = {**s.letters['T'], 'name': 'umbrella pines', 'trees': hisui_plants._grove(s, plants.pine(), 'pine', ',fd', 'lawn')}
     hisui_plants.species(s, 'O', plants.olive, 'olive', ',fd')
     from hisui import flowers
