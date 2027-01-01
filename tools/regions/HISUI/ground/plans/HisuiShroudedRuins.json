@@ -11,6 +11,8 @@
  ],
  "stamps": [
   {"what": "inner room", "door": [16, 17], "name": "south-arch"},
+  {"what": "broken column", "x": 15, "y": 11},
+  {"what": "broken column", "x": 17, "y": 11},
   {"what": "old column", "x": 10, "y": 10},
   {"what": "old column", "x": 22, "y": 10},
   {"what": "old column", "x": 10, "y": 15},
