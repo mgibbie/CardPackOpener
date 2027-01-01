@@ -12,9 +12,10 @@
   [[39, 3], [39, 9], [44, 9], [44, 8], [48, 8], [48, 3]],
   [[39, 3], [39, 8], [44, 8], [44, 7], [48, 7], [48, 3]],
   [[0, 14], [4, 14], [4, 17], [10, 17], [10, 18], [17, 18], [17, 23], [0, 23]],
-  [[0, 18], [2, 18], [2, 20], [8, 20], [8, 21], [13, 21], [13, 23], [0, 23]]
+  [[0, 18], [2, 18], [2, 20], [8, 20], [8, 22], [13, 22], [13, 23], [0, 23]]
  ],
  "stamps": [
+  {"what": "small boulder", "x": 0, "y": 19},
   {"what": "rope bridge", "x": 42, "y": 17},
   {"what": "torch", "x": 41, "y": 15},
   {"what": "torch", "x": 45, "y": 15},
@@ -96,14 +97,14 @@
   ".....f.............SSS....,,,,,.ddddddddddd...,,,,..",
   "...................SSS....,,,,,,,,,.ddddddddd.,,,,,.",
   "KKKKK...f.................,,,,,,,,,,,....dddd..,,,,.",
-  "nnnnK...............ffff.,,,,,,,,,,,,.WW..ddd..,,,..",
+  "....K...............ffff.,,,,,,,,,,,,.WW..ddd..,,,..",
   "nnnnK..............fff......,,,,,,,...WW..ddd...WW..",
   "nnnnKKKKKKK............ppppppp..................WW..",
-  "KKKKKnnnnKKKKKKKKK...pppppppppppppp....pppppppp.....",
-  "n.KKKnnnnnKKKKK..K..pppppppppppppppppppppppppppppppp",
-  "nnKKKKKKKnnnnnKnnK..pppppppppppppppppppppppppppppppp",
-  "nn.....KKKKKKKKnnK..pppppppppp.....ppppppppppppppppp",
-  "nnnnnnn.KKKK.KKnnK..ppppppp...............ddd.pppppp",
-  "nnnnnnnnnnnKnKKnnKTT.ppppp.TTTT..TTTTTT...ddd......."
+  "KKKKK....KKKKKKKKK...pppppppppppppp....pppppppp.....",
+  "..KKKnnnn.KKKKK..K..pppppppppppppppppppppppppppppppp",
+  "nnKKKKKKK.....KnnK..pppppppppppppppppppppppppppppppp",
+  "nn.....KKnnnnKKnnK..pppppppppp.....ppppppppppppppppp",
+  "nnnnnnn.KKKKKKKnnK..ppppppp...............ddd.pppppp",
+  "nnnnnnnn...K.KKnnKTT.ppppp.TTTT..TTTTTT...ddd......."
  ]
 }

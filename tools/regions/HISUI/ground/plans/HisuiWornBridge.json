@@ -69,6 +69,10 @@
   [20, 21, 41, 21, 3]
  ],
  "stamps": [
+  {"what": "small boulder", "x": 0, "y": 20},
+  {"what": "small boulder", "x": 1, "y": 21},
+  {"what": "small boulder", "x": 0, "y": 21},
+  {"what": "small boulder", "x": 0, "y": 19},
   {"what": "arch of rock", "x": 10, "y": 5},
   {"what": "broken arch of rock", "x": 4, "y": 13},
   {"what": "black needle", "x": 17, "y": 12},
@@ -86,15 +90,14 @@
   {"what": "boulder", "x": 24, "y": 2},
   {"what": "pebbles", "x": 22, "y": 3},
   {"what": "pebbles", "x": 22, "y": 16},
-  {"what": "small boulder", "x": 0, "y": 19},
   {"what": "boulder", "x": 27, "y": 16},
   {"what": "boulder", "x": 32, "y": 19},
   {"what": "small boulder", "x": 30, "y": 14},
   {"what": "small boulder", "x": 37, "y": 8},
   {"what": "pebbles", "x": 33, "y": 9},
   {"what": "small boulder", "x": 2, "y": 5},
-  {"what": "small boulder", "x": 41, "y": 3},
-  {"what": "small boulder", "x": 41, "y": 19}
+  {"what": "small boulder", "x": 39, "y": 3},
+  {"what": "small boulder", "x": 35, "y": 19}
  ],
  "exits": [
   {"side": "left", "from": 11, "to": 15},
@@ -134,7 +137,7 @@
   "CCSSCCmmmmpppppppppCCCCCC..,,,,,,,.CCCCCCC",
   "CCSSCCmmmmpppppppp.Cf...,,,,,,,,...CCCCCCC",
   "..mmmmmmmpppppppp..Cfff.,,,,,,............",
-  "TT..mmpppppp.......Cff...,,,,.......TTTTTT",
-  "TTTTpppppp..TTTTTT.C..............TTTTTTTT"
+  "....mmpppppp.......Cff...,,,,.......TTTTTT",
+  "..TTpppppp..TTTTTT.C..............TTTTTTTT"
  ]
 }

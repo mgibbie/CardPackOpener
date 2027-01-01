@@ -15,6 +15,7 @@
   [[9, 28], [9, 29], [14, 29], [14, 31], [19, 31], [19, 28]]
  ],
  "stamps": [
+  {"what": "small boulder", "x": 41, "y": 29},
   {"what": "mouth of the hive", "door": [16, 10], "name": "hive-mouth"},
   {"what": "mighty tree", "x": 19, "y": 17},
   {"what": "boulder", "x": 38, "y": 23},
@@ -100,7 +101,7 @@
   "ppppppp......ddd....pppppp....ddddKKKKKKKK",
   "ppppppp.......ddddddddddddddddddddKKKKKKKK",
   "pppppppp.KKKKKKKKKKK....dddddddd..........",
-  "pppppppp.KKKKKK....K...ddddddddd..TTTTTTTT",
+  "pppppppp.KKKKKK....K...ddddddddd..TTTTTT..",
   "pppppppp.KKKKKK....K....ddddddd,,.TTTTTTTT",
   "pppppppp.KKKKKKKKKKK,,,,...dddd,,,...TT.TT",
   "..pppppp...mmmKKKKKK,,,,,...ddd,,,...TT.TT",

@@ -6,7 +6,7 @@
  "walls": false,
  "stamps": [
   {"what": "way out", "door": [11, 21], "name": "mat"},
-  {"what": "snow blown in", "x": 8, "y": 13},
+  {"what": "snow blown in", "x": 9, "y": 12},
   {"what": "heap of snow", "x": 6, "y": 9},
   {"what": "boulder", "x": 13, "y": 8},
   {"what": "lump of ore, blue", "x": 22, "y": 8},
@@ -52,13 +52,13 @@
   "   000000000000000            ",
   "    00000000000000            ",
   "     000000000000             ",
-  "          0000                ",
-  "          0000                ",
-  "          0000                ",
-  "          0000                ",
-  "          000                 ",
-  "          000                 ",
-  "          000                 "
+  "          00000               ",
+  "          00000               ",
+  "          00000               ",
+  "          00000               ",
+  "          00000               ",
+  "          00000               ",
+  "          00000               "
  ],
  "plan": [
   "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -76,12 +76,12 @@
   "CCC...............CCCCCCCCCCCC",
   "CCCC..............CCCCCCCCCCCC",
   "CCCCC............CCCCCCCCCCCCC",
-  "CCCCCCCCCC....CCCCCCCCCCCCCCCC",
-  "CCCCCCCCCC....CCCCCCCCCCCCCCCC",
-  "CCCCCCCCCC....CCCCCCCCCCCCCCCC",
-  "CCCCCCCCCC....CCCCCCCCCCCCCCCC",
-  "CCCCCCCCCC...CCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCC...CCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCC...CCCCCCCCCCCCCCCCC"
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC"
  ]
 }

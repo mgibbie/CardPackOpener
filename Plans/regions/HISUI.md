@@ -184,6 +184,10 @@ MAC (only the MAC writes here):
 - 2027-01-01, **how an edge is shut** (all 168 maps looked at in the running game): the Mac's maps had shut their edges with one small boulder after another, 1,550 of them on 66 maps, up to 37 in a row: a dotted line along the border, often on squares of lawn in sand or sea. They are out (about 190 single ones stay). Shut an edge with two rows of trees, with deep water (nobody wades), with a cliff that runs off the map, or with a group of stones of mixed size; a single small boulder only plugs a hole of one to four squares. `hisui_ground_test` fails on five in a row.
 - 2027-01-01, **a tall thing needs its own ground under all of it**: a wreck's mast, a light on the floor or dune grass brings its square of sand or floor along. Keep the whole box of the thing, and one square around it, on the ground it was drawn for (DEADWOOD HAUNT's mast stood on a square of sand in the sea).
 - 2027-01-01, **going live**: the built `anim_index.json` holds Hisui's rows only. Merge the live one's rows into it (209 are missing otherwise, and other regions stop moving), and the same for `pal_index.json` (249), and give the 15 ROCK CLIMB faces of `chokes.json` their `climb` list in the map's JSON, which the kit does not write (`ENGINE_NEEDS.md`, 22). With both, all 15 climbs work in the game. Done 2027-01-01: the map data is on magepunk-owdata, the region is closed.
+- 2027-01-01, **the Mac's maps are mended** (113 judged, two judges; after it: south 8.1 and north 7.8 of 10 on average, none below 7). `kit/slips.py` counts cut treetops, two kinds of tree grown into one and things that stand on a square of other ground (590 / 83 / 486 before, 8 / 0 / 96 after; what is left of the squares hardly shows); `kit/slips_mend.py` mends the easy ones by itself and keeps every way as it was. Only plans and layouts changed, no tiles.
+- 2027-01-01, **after any change near a border run `hisui_ground_test.mjs` as well**: `region`, `neck` and `flood_part2` all said 0 faults while 24 borders had got a second opening one tile wide, where a cut tree at the edge had been taken out. And `region_motion_test.mjs`: a thing of the sheet that is used for the first time may have no film yet (here the lava fall of Molten, the foam under the fall of Crags).
+- 2027-01-01, `kit/climb_lists.mjs FOLDER_OF_MAPS`: writes the `climb` lists of the 15 faces into the built maps. Run it after every build, before a walk and before an upload; `--check` only looks.
+- **Waiting for new tiles**: a white square in tile 773 of `hisui_ice_cave` (ACUITY SHORE CAVE 10,4); the side porches of SHROUDED RUINS are plain black slabs; the gate of WINDBREAK STAND (0-5, 20-23) has hard edges; the outer corner of the cream rock floor on Cape and Arches has a white smudge.
 
 ## How to draw Hisui
 
@@ -282,7 +286,7 @@ Then a fresh agent that did not draw them judges and mends the maps of the wave;
 - Ridges for hills, stamps half on another ground, tree crowns cut flat under a fence, a ledge that let one hop round a neck.
 - What judges send back most: a wide empty lawn, ruled lanes, square patches, shores that climb like stairs, trees on a chessboard, one green everywhere, a landmark hidden behind trees, the same room again and again.
 
-**Known weak points**: only the PC's sets move so far; the lawn's and the water's tone jumps a little at a few borders between lands; no tool judges a room's look or sees a mark that lies on a solid tile by mistake. What the maps need of the engine is in `ENGINE_NEEDS.md`; `overworld/*.js` is not touched.
+**Known weak points**: the lawn's and the water's tone jumps a little at a few borders between lands; no tool judges a room's look or sees a mark that lies on a solid tile by mistake. What the maps need of the engine is in `ENGINE_NEEDS.md`; `overworld/*.js` is not touched.
 
 ### What is not in this repository
 

@@ -4,6 +4,8 @@
  "kind": "wild place",
  "sheet": ["hoenn", "HisuiIcebowl"],
  "stamps": [
+  {"what": "small boulder", "x": 31, "y": 19},
+  {"what": "small boulder", "x": 31, "y": 18},
   {"what": "the sleeper of the ice", "x": 10, "y": 11},
   {"what": "altar of ice", "x": 19, "y": 22},
   {"what": "block of ice", "x": 22, "y": 10},

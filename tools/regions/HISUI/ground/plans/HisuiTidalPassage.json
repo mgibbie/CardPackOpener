@@ -23,7 +23,7 @@
   {"what": "drip stone", "x": 19, "y": 5},
   {"what": "drip stones", "x": 12, "y": 7},
   {"what": "drip stone", "x": 27, "y": 11},
-  {"what": "boulder", "x": 22, "y": 10},
+  {"what": "boulder", "x": 20, "y": 8},
   {"what": "small boulder", "x": 14, "y": 11},
   {"what": "small boulder", "x": 36, "y": 11},
   {"what": "pebbles", "x": 8, "y": 9}
@@ -55,8 +55,8 @@
   "    000000000000        000000000000000       ",
   "     000000000           00000000000000       ",
   "      0000000               0000000000        ",
-  "       000                                    ",
-  "       000                                    "
+  "       00000                                  ",
+  "       00000                                  "
  ],
  "plan": [
   "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -73,7 +73,7 @@
   "CCCC.ppp........CCCCCCCC........ppp....CCCCCCC",
   "CCCCC.........CCCCCCCCCCC....pppppppp..CCCCCCC",
   "CCCCCC.......CCCCCCCCCCCCCCC...pppppp.CCCCCCCC",
-  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+  "CCCCCCC.....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCC.....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
  ]
 }

@@ -89,14 +89,14 @@
   "TTTT,,,ddf00f000ddd0f000f0.0dd.ff...",
   "TTTT,,,,ddd0000ddddd00f0.f0dddff....",
   ".TTTT.....ddddddd.dddd000.dd..KKKKKK",
-  ".TTTT....fff..dd...dddddddd.TTKKKKKK",
-  "TT..,,,,.............fff....TTKKKnnK",
+  ".TTTT....fff..dd...dddddddd.TTKKK..K",
+  "TT..,,,,.............fff....TTKK.nnK",
   "TT.,,,,,,...ff.....WW....KKKKKKKnnnK",
-  "TT,,,,,,,.fff......WW....KKnnKKKKKKK",
-  "TT.,,,,........fff..KKKKKKKKnnKKK..K",
+  "TT,,,,,,,.fff......WW....KK...KKKKKK",
+  "TT.,,,,........fff..KKKKKKKnnnKKK...",
   ".....ff......KKKKKKKKKKKKKKKKKKK.nnn",
   "......KKKKKKKKKKKKKKKKKKKKKKK.KKnnnn",
-  "......KK.K..KKK..K..KKKKKKK..n.Knnnn",
+  "......KK....KK......KKK..KK..n.Knnnn",
   "nnKKKKKKnnnnKKnnnnnnKKKnnKKnnnnKnnnn"
  ]
 }

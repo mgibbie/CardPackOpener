@@ -68,9 +68,7 @@
   {"what": "bush", "x": 9, "y": 1},
   {"what": "bush", "x": 0, "y": 6},
   {"what": "bush", "x": 0, "y": 7},
-  {"what": "boulder on sand", "x": 2, "y": 23},
-  {"what": "boulder on sand", "x": 3, "y": 23},
-  {"what": "boulder on sand", "x": 4, "y": 23},
+  {"what": "small boulder", "x": 4, "y": 23},
   {"what": "bush", "x": 5, "y": 23},
   {"what": "bush", "x": 35, "y": 22}
  ],
@@ -117,7 +115,7 @@
   "......,,qqqqqqqqqqqqqqq............pppp...TT",
   "wwwwbb..qqqqqqqqqqqqqq,,.......ppppppp.TT.TT",
   "wwwwbb....qqqqqqqqqqqq,,TT...ppppppp...TTTT.",
-  "wwwbb......qqqqqqq,,,,..TTTTpppppp..TT.TTTTT",
-  "wwbbb.......qqq..,,,,,....TTppppp...TT.TT..T"
+  "wwwwb......qqqqqqq,,,,..TTTTpppppp..TT.TTTTT",
+  "wwwp........qqq..,,,,,....TTppppp...TT.TT..T"
  ]
 }

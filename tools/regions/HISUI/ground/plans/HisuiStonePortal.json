@@ -4,8 +4,11 @@
  "kind": "cave",
  "sheet": ["hoenn", "HisuiPortal"],
  "walls": false,
+ "things": {"west wall at the way out": {"ids": [[522], [522]], "solid": [[1], [1]], "on": 1, "about": "the wall goes on beside the light"}, "east wall at the way out": {"ids": [[520], [520]], "solid": [[1], [1]], "on": 1, "about": "the wall goes on beside the light"}},
  "stamps": [
-  {"what": "way out", "door": [15, 59], "name": "foot"},
+  {"what": "east wall at the way out", "x": 17, "y": 58},
+  {"what": "west wall at the way out", "x": 13, "y": 58},
+  {"what": "way out", "door": [14, 59], "name": "foot"},
   {"what": "mouth to the daylight", "door": [14, 3], "name": "upper-mouth"},
   {"what": "slab with the great beast", "x": 5, "y": 23},
   {"what": "slab with the great one on two legs", "x": 7, "y": 29},
@@ -174,8 +177,8 @@
   "CCCCCCCCC............CCCCCCCCC",
   "CCCCCCCCC............CCCCCCCCC",
   "CCCCCCCCC............CCCCCCCCC",
-  "CCCCCCCCCCCCC....CCCCCCCCCCCCC",
-  "CCCCCCCCCCCCC....CCCCCCCCCCCCC",
-  "CCCCCCCCCCCCC....CCCCCCCCCCCCC"
+  "CCCCCCCCCCCCCC...CCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCC...CCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCC...CCCCCCCCCCCCC"
  ]
 }

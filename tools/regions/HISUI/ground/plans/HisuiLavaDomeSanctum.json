@@ -63,10 +63,10 @@
   "      0000000000000000000000    ",
   "       00000000000000000000     ",
   "          000000000000000       ",
-  "              00000             ",
-  "               000              ",
-  "               000              ",
-  "               000              "
+  "               00000            ",
+  "               00000            ",
+  "               00000            ",
+  "               00000            "
  ],
  "plan": [
   "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -91,9 +91,9 @@
   "CCCCCC......................CCCC",
   "CCCCCCC....................CCCCC",
   "CCCCCCCCCC...............CCCCCCC",
-  "CCCCCCCCCCCCCC.....CCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCC...CCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCC...CCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCC...CCCCCCCCCCCCCC"
+  "CCCCCCCCCCCCCCC.....CCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCC.....CCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCC.....CCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCC.....CCCCCCCCCCCC"
  ]
 }

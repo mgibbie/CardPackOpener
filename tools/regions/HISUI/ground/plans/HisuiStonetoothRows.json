@@ -14,6 +14,7 @@
   [[-3, 24], [4, 24], [4, 32], [-3, 32]]
  ],
  "stamps": [
+  {"what": "small boulder", "x": 3, "y": 0},
   {"what": "dusk and dawn ore", "x": 33, "y": 4},
   {"what": "dusk and dawn ore", "x": 1, "y": 17},
   {"what": "boulder", "x": 23, "y": 5},
@@ -60,10 +61,10 @@
   "...Z..ZZZ.ZZ...ZZZ.........dd.......",
   ".........................ddd..ZZ.ZZ.",
   "..ZZZ...ZZZfZf.ZZ..ZZ...dddd........",
-  ".........fffffff....ddd......fffZ...",
-  ".ZZ..ZZ..ZZ..Z.,ddZ.Z......ffffff...",
-  "............d,,,,,,,,...........ZZ..",
-  "........dddd,,,,,,,,................",
+  ".........fffffff....dddddd...fffZ...",
+  ".ZZ..ZZ..ZZ..Z..ddddddd.Z.Zffffff...",
+  "............ddddddd,,...........ZZ..",
+  "........dddddd,,,,,,................",
   "........ddd.........................",
   ".......SS.....................,,,...",
   ".......SS......ZZ...ZZ.ZZZ...Z,,,,,.",
@@ -71,11 +72,11 @@
   "........ddd....ZZ..fZZ...Z..ZZ......",
   "........ddd.....ffffff..............",
   "..........dddmmmmmmm.,Z,.Z.Z.Z...TT.",
-  "TT.........mmmmmmmmmm,,,,,,......TT.",
-  "TT...........mmmmmmmm,,,,,,.........",
-  ".TT...TT....mmmmmmmmmmTT,,,.....TT..",
-  ".TT...TT..TTmmmmmmmm..TT.TT.....TT..",
-  "..........TTmmmmmmmm.....TT..TT....."
+  "...........mmmmmmmmmm,,,,,,......TT.",
+  "TT..........mmmmmmmmm,,,,,,.........",
+  "TT....TT....mmmmmmmmmmTT,,,.....TT..",
+  "..TT..TT..TTmmmmmmmm..TT.TT.....TT..",
+  "..TT......TTmmmmmmmm.....TT..TT....."
  ],
  "height": [
   "000000000000000000000000000000000000",

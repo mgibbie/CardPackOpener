@@ -58,11 +58,11 @@
   "    0000000000                    ",
   "    000000000                     ",
   "     00000000                     ",
-  "       000                        ",
-  "       000                        ",
-  "       000                        ",
-  "       000                        ",
-  "       000                        "
+  "       00000                      ",
+  "       00000                      ",
+  "       00000                      ",
+  "       00000                      ",
+  "       00000                      "
  ],
  "plan": [
   "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -74,11 +74,11 @@
   "CCCCCCCCCCCCCCCW.............WCCCC",
   "CCCCCCCCCCCCCWWW..............WWWC",
   "CCCCCCCCCCCCCWW...............WWWC",
-  "CCCCCCCWWWCCC....................C",
+  "CCCCCCCWWWCCC........dddd........C",
   "CCCCWWWWWWWWW.......dddddd.......C",
   "CCCCWWW...WWW.......dddddd.......C",
   "CCCC................dddddd.......C",
-  "CCCC................dddddd.......C",
+  "CCCC.................dddd........C",
   "CCCC.............................C",
   "CCWW..........................CCCC",
   "CCWW.........................CCCCC",
@@ -88,10 +88,10 @@
   "CCCC..........CCCCCCCCCCCCCCCCCCCC",
   "CCCC.........CCCCCCCCCCCCCCCCCCCCC",
   "CCCCC........CCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCC"
+  "CCCCCCC.....CCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCC.....CCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCC.....CCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCC.....CCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCC.....CCCCCCCCCCCCCCCCCCCCCC"
  ]
 }

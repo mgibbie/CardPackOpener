@@ -4,8 +4,13 @@
  "kind": "wild place",
  "sheet": ["hoenn", "HisuiTempleend"],
  "walls": false,
+ "things": {"slab where the arm begins": {"ids": [[567]], "solid": [[0]], "on": 1, "about": "the edge of the round end stops where the side arm of the slab joins it"}, "west edge of the south way": {"ids": [[566], [566]], "solid": [[1], [1]], "on": 1, "about": "the edge of the slab beside the column: nobody walks round it"}, "east edge of the south way": {"ids": [[568], [568]], "solid": [[1], [1]], "on": 1, "about": "the edge of the slab beside the column: nobody walks round it"}},
  "stamps": [
+  {"what": "east edge of the south way", "x": 27, "y": 22},
+  {"what": "west edge of the south way", "x": 17, "y": 22},
   {"what": "round end of the floor", "x": 12, "y": 6},
+  {"what": "slab where the arm begins", "x": 32, "y": 16},
+  {"what": "slab where the arm begins", "x": 12, "y": 16},
   {"what": "stair of light (~)", "x": 21, "y": 0, "name": "light-stair"},
   {"what": "golden wheel in the floor", "x": 18, "y": 9},
   {"what": "huge column", "x": 18, "y": 18},
@@ -51,13 +56,13 @@
   "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
   "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
   "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
-  "OOOOOOOOOOOO#G#################G#OOOOOOOOOOOOO",
+  "OOOOOOO######G#################G######OOOOOOOO",
   "OOOOOOO######G#################G######OOOOOOOO",
   "OOOOOOO######GGGGG#########GGGGG######OOOOOOOO",
   "OOOOOOO###############################OOOOOOOO",
   "OOOOOOO###############################OOOOOOOO",
   "OOOOOOO###############################OOOOOOOO",
-  "OOOOOOOOOOOOOOOOOO#########OOOOOOOOOOOOOOOOOOO",
-  "OOOOOOOOOOOOOOOOOO#########OOOOOOOOOOOOOOOOOOO"
+  "OOOOOOOOOOOOOOOOO###########OOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOO###########OOOOOOOOOOOOOOOOOO"
  ]
 }

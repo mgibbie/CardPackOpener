@@ -15,7 +15,7 @@
   {"what": "statue of steel, looks left", "x": 17, "y": 10},
   {"what": "statue of ice, looks right", "x": 4, "y": 14},
   {"what": "statue of rock, looks left", "x": 17, "y": 14},
-  {"what": "burning torch in its light", "x": 12, "y": 17},
+  {"what": "burning torch in its light", "x": 12, "y": 16},
   {"what": "window to the next room", "x": 14, "y": 3}
  ],
  "exits": [],
@@ -51,9 +51,9 @@
   "  00000000000000000000000000  ",
   "  00000000000000000000000000  ",
   "  00000000000000000000000000  ",
-  "          000                 ",
-  "          000                 ",
-  "          000                 "
+  "          00000               ",
+  "          00000               ",
+  "          00000               "
  ],
  "plan": [
   "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -77,8 +77,8 @@
   "CC..........................CC",
   "CC..........................CC",
   "CC..........................CC",
-  "CCCCCCCCCC...CCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCC...CCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCC...CCCCCCCCCCCCCCCCC"
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCCCCCCCC"
  ]
 }

@@ -31,7 +31,8 @@
   {"what": "pebbles", "x": 13, "y": 10},
   {"what": "pebbles", "x": 25, "y": 15},
   {"what": "sign", "x": 4, "y": 10},
-  {"what": "small boulder", "x": 0, "y": 17}
+  {"what": "small boulder", "x": 0, "y": 17},
+  {"what": "small boulder", "x": 16, "y": 23}
  ],
  "exits": [
   {"side": "left", "from": 7, "to": 16}
@@ -53,15 +54,15 @@
   "....................................",
   "....................................",
   "....................................",
-  "............mmm.....................",
+  "....................................",
   "....,,,,..mmmmmmm...................",
   "...,,,,,,.mmmmmmm.......ddd.........",
-  ".,,,,,,,,.mmmmmmmm...dddddddd.......",
-  "....................dddddddddd......",
-  "dddd........ddddddddddddddddddddd...",
-  "ddddddddddddddddddddddddddddddddd...",
-  "....ddddddd..........dddddddddddd...",
-  "....,,,,...ffff.......dddddddddd....",
+  ".,,,,,,,,..mmmmmm....dddddd.........",
+  "....................dddddddd........",
+  "dddd........dddddddddddddddd........",
+  "dddddddddddddddddddddddddddd........",
+  "....ddddddd..........ddddddddd......",
+  "....,,,,...ffff.......dddddddd......",
   "..,,,,,,,,ffff.....fffff............",
   "...,,,,,,,.f,,,,..fffffff...........",
   "..,,,,,,,,,,,,,,....................",
@@ -69,7 +70,7 @@
   "TT,,,,,,,,,,,,,,....................",
   "TT........TT..TT......TT....TT...TT.",
   "TT........TT..TT......TT....TT...TT.",
-  "TTTTTT.TTTT.TTTTTT.TT....TT....TT...",
-  "TTTTTT.TTTT.TTTTTT.TT....TT....TT..."
+  "TTTTTT.TTTT.TTTT...TT....TT....TT...",
+  "TTTTTT.TTTT.TTTT...TT....TT....TT..."
  ]
 }
