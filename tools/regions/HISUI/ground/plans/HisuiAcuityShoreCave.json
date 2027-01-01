@@ -1,0 +1,50 @@
+{
+ "name": "HisuiAcuityShoreCave",
+ "about": "the shore cave of LAKE ACUITY: a few steps of rock, and one green light at the back",
+ "kind": "cave",
+ "sheet": ["hoenn", "HisuiIceCave"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [7, 11], "name": "mat"},
+  {"what": "green stone in its green light", "x": 8, "y": 3},
+  {"what": "small boulder", "x": 4, "y": 6},
+  {"what": "pebbles", "x": 5, "y": 5},
+  {"what": "pebbles", "x": 7, "y": 8},
+  {"what": "crystals in the ground, blue", "x": 4, "y": 4}
+ ],
+ "exits": [],
+ "marks": {"wisp-1": [6, 5]},
+ "reasons": [
+  {"what": "open share", "why": "one tiny room"},
+  {"what": "screens with nobody", "why": "ground only yet"},
+  {"what": "different tiles", "why": "one tiny room"}
+ ],
+ "height": [
+  "                ",
+  "                ",
+  "                ",
+  "       000      ",
+  "   0000000000   ",
+  "    0000000000  ",
+  "    00000000000 ",
+  "     000000000  ",
+  "      000       ",
+  "      000       ",
+  "      000       ",
+  "      000       "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCC",
+  "CCCCCCCWWWCCCCCC",
+  "CCCWWWWWWWWWWCCC",
+  "CCCWWWW...WWWWCC",
+  "CCC..........WWC",
+  "CCCC..........WC",
+  "CCCC...........C",
+  "CCCCC.........CC",
+  "CCCCCC...CCCCCCC",
+  "CCCCCC...CCCCCCC",
+  "CCCCCC...CCCCCCC",
+  "CCCCCC...CCCCCCC"
+ ]
+}
