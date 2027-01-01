@@ -18,7 +18,7 @@
   {"what": "crate", "x": 21, "y": 8},
   {"what": "crate", "x": 22, "y": 8},
   {"what": "ring of stones", "x": 2, "y": 8},
-  {"what": "small boulder", "x": 7, "y": 13},
+  {"what": "small boulder", "x": 7, "y": 14},
   {"what": "boulder", "x": 12, "y": 14},
   {"what": "small boulder", "x": 26, "y": 5},
   {"what": "reeds", "x": 28, "y": 2},
@@ -33,7 +33,7 @@
   {"what": "small boulder", "x": 24, "y": 16},
   {"what": "small damp hollow", "x": 5, "y": 17},
   {"what": "sign", "x": 7, "y": 8},
-  {"what": "small boulder", "x": 14, "y": 19}
+  {"what": "small boulder", "x": 12, "y": 16}
  ],
  "exits": [
   {"side": "left", "from": 3, "to": 9},

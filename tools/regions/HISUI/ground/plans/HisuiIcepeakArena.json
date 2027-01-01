@@ -6,8 +6,8 @@
  "stamps": [
   {"what": "the sleeper of the ice", "x": 10, "y": 11},
   {"what": "altar of ice", "x": 19, "y": 22},
-  {"what": "block of ice", "x": 20, "y": 10},
-  {"what": "block of ice", "x": 7, "y": 20},
+  {"what": "block of ice", "x": 22, "y": 10},
+  {"what": "block of ice", "x": 6, "y": 20},
   {"what": "small boulder", "x": 23, "y": 13},
   {"what": "small boulder", "x": 18, "y": 26},
   {"what": "small boulder", "x": 9, "y": 24},
@@ -15,7 +15,7 @@
   {"what": "pebbles", "x": 12, "y": 23},
   {"what": "pebbles", "x": 24, "y": 18},
   {"what": "pebbles", "x": 18, "y": 9},
-  {"what": "pebbles", "x": 9, "y": 10}
+  {"what": "pebbles", "x": 8, "y": 10}
  ],
  "exits": [
   {"side": "down", "from": 14, "to": 16},
@@ -119,9 +119,9 @@
   "...K...iiiiiiiiiiiiiiii..mmmmmmm",
   "...K...iiiiiiiiiiiiiiii..mmmmmmm",
   "...K..iiiiiiiiiiiiiiiiii...KKKKK",
-  "...K..iiiiiiiiiiiiiiiiii...K.TT.",
+  "...K..iiiiiiiiiiiiiiiiii...K....",
   "TT.K..iiiiiiiiiiiiiiiiii...K.TT.",
-  "TT.K....iiiiiiiiiiiii......K....",
+  "TT.K....iiiiiiiiiiiii......K.TT.",
   "...K.....iiiiiiiiiii.......KTT..",
   "...K......iiiiiiiii........KTT..",
   ".TTK.......................K....",

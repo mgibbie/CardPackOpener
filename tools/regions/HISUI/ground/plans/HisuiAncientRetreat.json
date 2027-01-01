@@ -27,7 +27,7 @@
   {"what": "boulder", "x": 22, "y": 6},
   {"what": "small boulder", "x": 18, "y": 10},
   {"what": "small boulder", "x": 23, "y": 17},
-  {"what": "lamp", "x": 12, "y": 9},
+  {"what": "lamp", "x": 13, "y": 9},
   {"what": "bush", "x": 19, "y": 3},
   {"what": "bush", "x": 13, "y": 20},
   {"what": "pebbles", "x": 24, "y": 13},
@@ -64,9 +64,9 @@
   "TT.P:::::::....pppp,,,,.......",
   "TT..::::::::...pppp,,...TT.TT.",
   "TT..::::::::..pppp.,,,..TT.TT.",
-  "TTTTTT....TT,,pppp.,n,...TT...",
+  "TTTT........,,pppp.,n,...TT...",
   "TTTTTT..,,TT,,ppp...n....TT...",
-  "TTTTTTTTTTTT.pppp.TTTT.TT..TT.",
+  "TTTTTTTTTTTT.pppp.TT...TT..TT.",
   "TTTTTTTTTTTT.pppp.TTTT.TT..TT."
  ]
 }

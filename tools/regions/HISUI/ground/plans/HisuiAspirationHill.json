@@ -50,7 +50,7 @@
   {"what": "small boulder", "x": 33, "y": 8},
   {"what": "bush", "x": 35, "y": 14},
   {"what": "boulder", "x": 36, "y": 16},
-  {"what": "bush", "x": 27, "y": 6},
+  {"what": "bush", "x": 27, "y": 7},
   {"what": "pebbles", "x": 41, "y": 10},
   {"what": "small boulder", "x": 10, "y": 15},
   {"what": "pebbles", "x": 24, "y": 16},
@@ -100,10 +100,10 @@
   "nnnnK..............fff......,,,,,,,...WW..ddd...WW..",
   "nnnnKKKKKKK............ppppppp..................WW..",
   "KKKKKnnnnKKKKKKKKK...pppppppppppppp....pppppppp.....",
-  "nnKKKnnnnnKKKKKnnK..pppppppppppppppppppppppppppppppp",
+  "n.KKKnnnnnKKKKK..K..pppppppppppppppppppppppppppppppp",
   "nnKKKKKKKnnnnnKnnK..pppppppppppppppppppppppppppppppp",
-  "nnnnnnnKKKKKKKKnnK..pppppppppp.....ppppppppppppppppp",
-  "nnnnnnnnKKKKnKKnnK..ppppppp...............ddd.pppppp",
+  "nn.....KKKKKKKKnnK..pppppppppp.....ppppppppppppppppp",
+  "nnnnnnn.KKKK.KKnnK..ppppppp...............ddd.pppppp",
   "nnnnnnnnnnnKnKKnnKTT.ppppp.TTTT..TTTTTT...ddd......."
  ]
 }

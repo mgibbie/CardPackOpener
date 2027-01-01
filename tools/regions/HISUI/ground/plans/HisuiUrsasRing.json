@@ -48,10 +48,10 @@
  "plan": [
   "GGGGGG...dddd.....GGGGGGTTTTTTpppp",
   "GGGGGG..dddd......GGGGGGTTTTTTpppp",
-  "DD......ddd..........GG..TT...pppp",
-  "DD...dddd.....GGGGTT.GG..TT..ppppp",
-  "....ddd...GGGGGGGGTTTTTT...TTppppp",
-  "...ddd..GGGGGG..,,,,TTTT...TTppppp",
+  "GG......ddd..........GG..TT...pppp",
+  "GG...dddd.....GGGGTT.GG..TT..ppppp",
+  "....ddd...GGGGGGGGTTTTGG...TTppppp",
+  "...ddd..GGGGGG..,,,,TTGG...TTppppp",
   "..ddd.GGGG..ff.,,,,,,,..TT...ppppp",
   ".ddd..GG.........,,,,,..TT....pppp",
   ".dd,,,,,.ff..............TT.TTpppp",
@@ -76,7 +76,7 @@
   "..............DD..DD.,DD,....ppppp",
   "pppp....DD.DD.DD..DD..DDHH.HHppppp",
   "ppppp...DD.DD...........HH.HHppppp",
-  "ppppppDDDDDDDDDDDDDDDDDDDDDDDDpppp",
-  "ppppppDDDDDDDDDDDDDDDDDDDDDDDDpppp"
+  "ppppppDDDDDDDDDDDDDDDDDDHHDDHHpppp",
+  "ppppppDDDDDDDDDDDDDDDDDDHHDDHHpppp"
  ]
 }

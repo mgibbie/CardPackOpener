@@ -45,9 +45,9 @@
   {"what": "dusk and dawn ore", "x": 45, "y": 13},
   {"what": "dusk and dawn ore", "x": 30, "y": 26},
   {"what": "tree with berries", "x": 16, "y": 26},
-  {"what": "boulder", "x": 38, "y": 26},
+  {"what": "boulder", "x": 38, "y": 28},
   {"what": "boulder", "x": 24, "y": 29},
-  {"what": "small boulder", "x": 36, "y": 23},
+  {"what": "small boulder", "x": 33, "y": 26},
   {"what": "small boulder", "x": 28, "y": 31},
   {"what": "small boulder", "x": 8, "y": 24},
   {"what": "pebbles", "x": 39, "y": 21},
@@ -117,7 +117,7 @@
   "...................mmmmmmmmmmmm...,,,,,.........",
   "...........TT.......mmmmmmmmmmm.................",
   "...........TT.....vvvvvmmmmmmmm.................",
-  "TTTTTTTTTTTT.TTTT...mmmmmmmmmmm..TTTTTTTTTTTT.TT",
+  "TTTTTTTTTTTT.TTTT...mmmmmmmmmmm............TT.TT",
   "TTTTTTTTTTTT.TTTT...mmmmmmmmmmm..TTTTTTTTTTTT.TT"
  ],
  "height": [

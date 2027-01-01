@@ -106,9 +106,9 @@
   "TT..RRR.TT....dddd,,,.........R......R...ppppp",
   "RRRRR..........ddd,,,,,.......RRRRRRRR....pppp",
   "RRRRR..........ddd............RRRRRRRR....pppp",
-  "TT.......RRRRRRRRRRRRRRRR.........TT......pppp",
+  "TT.......RRRRRRRRRRRRRRRR.................pppp",
   "TT...TT..R..............RRRRRRRR..TT......pppp",
-  ".....TT..RRRRRR................R..........pppp",
+  ".....TT..RRRRRR................R..TT......pppp",
   "....,,.,.RRRRRR............RRRRR......ff..pppp",
   "...,,,,.......RRRRRRSSRRRRRRRRRR...,,,,...pppp",
   "...,,,,,,,....RRRRRRSSRRRRRR........,,,,,.pppp",
@@ -124,7 +124,7 @@
   "............,,,,,.................TT,,,,,...TT",
   "TT....TT....,,,,,.................TT,,,,,,TTTT",
   "TT....TT..................................TT..",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT..TTTT..TTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

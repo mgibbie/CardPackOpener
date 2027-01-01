@@ -23,7 +23,7 @@
   {"what": "small boulder", "x": 26, "y": 21},
   {"what": "small boulder", "x": 5, "y": 23},
   {"what": "pebbles", "x": 18, "y": 25},
-  {"what": "pebbles", "x": 10, "y": 18},
+  {"what": "pebbles", "x": 11, "y": 18},
   {"what": "sign", "x": 19, "y": 3},
   {"what": "pebbles", "x": 30, "y": 8}
  ],
@@ -74,7 +74,7 @@
   "TT.........mmmmmmmmmm,,,,,,......TT.",
   "TT...........mmmmmmmm,,,,,,.........",
   ".TT...TT....mmmmmmmmmmTT,,,.....TT..",
-  ".TT...TT..TTmmmmmmmm..TT.TT..TT.TT..",
+  ".TT...TT..TTmmmmmmmm..TT.TT.....TT..",
   "..........TTmmmmmmmm.....TT..TT....."
  ],
  "height": [

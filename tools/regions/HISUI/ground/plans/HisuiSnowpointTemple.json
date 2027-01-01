@@ -39,7 +39,7 @@
   {"what": "small boulder", "x": 34, "y": 3},
   {"what": "small boulder", "x": 3, "y": 13},
   {"what": "pebbles", "x": 38, "y": 25},
-  {"what": "pebbles", "x": 9, "y": 17},
+  {"what": "pebbles", "x": 9, "y": 16},
   {"what": "pebbles", "x": 35, "y": 17},
   {"what": "sign", "x": 20, "y": 23},
   {"what": "lamp (~)", "x": 33, "y": 17},
@@ -99,7 +99,7 @@
   "TT,,,,,,,..............ddddddddddd............TTTT",
   "TT,,,,,,................dddddddddd................",
   ".............................ddddd................",
-  "......TT..TT..TTTT......TT......ddd...TT..TT....TT",
+  "......TT..TT....TT..............ddd...TT..TT....TT",
   "......TT..TT..TTTT......TT....mmmmmmmmTT..TT....TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTT.TTmmmmmmmmmmTT.TTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTT.TTmmmmmmmmmmTT.TTTTTTTT"

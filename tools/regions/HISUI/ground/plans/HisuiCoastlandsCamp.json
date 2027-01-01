@@ -13,7 +13,7 @@
  ],
  "stamps": [
   {"what": "tent with open flap", "door": [10, 10], "name": "tent-door"},
-  {"what": "tent", "x": 18, "y": 8},
+  {"what": "tent", "x": 16, "y": 6},
   {"what": "camp fire", "x": 14, "y": 10},
   {"what": "work bench", "x": 17, "y": 12},
   {"what": "order box", "x": 12, "y": 8},
@@ -33,7 +33,7 @@
   {"what": "sign", "x": 24, "y": 23},
   {"what": "stray red heath", "x": 17, "y": 30},
   {"what": "little stray red heath", "x": 22, "y": 27},
-  {"what": "stray red heath", "x": 29, "y": 31},
+  {"what": "stray red heath", "x": 29, "y": 30},
   {"what": "little stray red heath", "x": 13, "y": 32},
   {"what": "stray red heath", "x": 24, "y": 26},
   {"what": "little stray red heath", "x": 31, "y": 28},
@@ -105,7 +105,7 @@
   "TT........TT.rrrrrrrhhhhhrrdddrrhhhr..TT",
   "TTTT......TT..rrrhhhhhhhhrrdddrhhhhrrr..",
   "TTTT..........rrrr.......rrmmmr.......rr",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTrmmmTTTTTTTTTT",
+  "TTTTTTTTTTTTTT....TTTTTTTTrmmm..TTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTrmmmTTTTTTTTTT"
  ]
 }
