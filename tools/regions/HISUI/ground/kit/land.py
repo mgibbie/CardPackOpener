@@ -181,6 +181,11 @@ class Land(Base):
                     if s.cells(x, y + 1) and s.g[y + 1][x] == sea == s.g[y + 1][x + 1]: foam.append(st('foam at the foot of a high face', x, y + 1)); x += 2
                     else: x += 1
         return sh
+    def wall(s, o, n=4, c='K'):
+        """a shelf with a face n rows high in one letter, for sheets whose high walls are drawn by the digits of `height` (the glacier): give finish() extra=M.tall(all of them)"""
+        sh = faces(o, n)
+        for x, y in rims(sh, s.w, s.h): s.g[y][x] = c
+        return sh
     def inner(s, o, c='.', on='w'):
         """the ground on top of a shelf"""
         n = [[x, y] for x, y in o]
