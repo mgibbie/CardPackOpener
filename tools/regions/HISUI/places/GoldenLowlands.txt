@@ -1,0 +1,90 @@
+place Golden Lowlands   kind route, ground LAYOUT_HISUI_GOLDEN_LOWLANDS, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	west -> Grueling Grove, offset -7
+	north -> Mirelands River Valley, offset 22
+	north-2 -> Cloudpool Ridge, offset 52
+	east -> Solaceon Ruins, offset 0
+	south -> Gapejaw Bog, offset 22
+	door @tent-door -> room Tent
+	sign @lowlands-post "GOLDEN LOWLANDS. MIRELANDS CAMP: WEST." "PLEASE SCRAPE YOUR BOOTS. THEN PLEASE SCRAPE THEM AGAIN."
+	person TOMI team-f#stall @10,9, faces up
+		if electrode calm: "TOMI. Dry socks are sold out. Dry ANYTHING is sold out. I have got balls and bottles." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "TOMI. Dry socks are sold out. Dry ANYTHING is sold out. I have got balls and bottles." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "TOMI. Dry socks are sold out. Dry ANYTHING is sold out. I have got balls and bottles." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	person BERRA farmer#herbs @berra, faces right
+		before roselia shown: "BERRA. I want to know what a ROSELIA does when it is happy. All I ever see is thorns. Nobody is happy in front of me." "If you should have one with you that LIKES you, come past."
+		then: "It held out both bouquets to me and curtsied. I curtsied back. We did that for quite a while."
+	scene A happy ROSELIA   once, talk to BERRA#herbs, if ROSELIA in the party and not roselia shown or ROSERADE in the party and not roselia shown
+		BERRA "Is that the face? Is that the HAPPY face?"
+		"The flower POKéMON turns once on its toes, and the whole lowland smells of roses."
+		give Miracle Seed ; give Big Root
+		set roselia shown
+	person MARTIA diamond-f#duck @martia, faces left
+		before psyduck told: "MARTIA. My PSYDUCK has got a headache. He has had it since he was an egg. TOMMA in the village makes a powder, but it is a long way, and I cannot leave him alone with himself."
+		before powder brought: "You were in the ward? Did TOMMA say anything? About DUCKS?"
+		then: "He slept through the night! And this morning he lifted a cart. With his HEAD. By accident."
+	scene Powder for a headache   once, talk to MARTIA#duck, if psyduck told and not powder brought
+		MARTIA "From TOMMA? For him? ...Open wide, my treasure."
+		"Somewhere behind the tent something goes QUACK, and then it is quiet, for the first time in nine years."
+		MARTIA "...Do you hear that? I do not, either! Take this. I had been saving it for myself."
+		give Max Revive
+		set powder brought
+	trainer REN team-m @51,15, faces up, sees 4
+		PSYDUCK, PACHIRISU
+		meet "I do everything with one PACHIRISU! Well. And the duck. The duck is new."
+		beaten "That was the duck's fault."
+		talk "In GAPEJAW BOG an URSARING has beaten me eleven times. With ONE paw. It waves when I go."
+	person pearl-m#n37-20 @37,20, faces left
+		before lilligant calm: "The grain here sows itself. The DIAMOND CLAN harvests it in the morning, and we harvest it in the evening. In two hundred years we have never met. I find that SUSPICIOUS."
+		then: "I got up early. They were there. They had left half of it standing for us. It has always been so, they said. Nobody told US."
+	person town-m2#n23-24 @23,24, faces up
+		before coast open: "I have come over from the village to look at the tree. It is the only one for an hour in any direction. You have no idea how many people are standing behind it."
+		then: "Somebody has put a bench by the tree. Now it is a PLACE."
+	person MELLI melli#crowds @melli, faces up, here if dawn two and not dawn three
+		"Crowds? I have got them perfectly under control. They are only standing on my tent."
+	scene MELLI has it under control   once, talk to MELLI#crowds, if dawn two and not dawn three
+		MELLI "Ah, MAI sent you. She worries. I have everything in hand. Whole herds of CARNIVINE and YANMA, running east, and I said: STOP. And they ran round me."
+		MELLI "...Over me. They ran over me. There is one left that has stopped to eat my hat. I was just going to let you have it."
+		battle wild CARNIVINE, no catching
+			gone: MELLI "I had loosened it for you."
+			ran: MELLI "It is still eating. It has got to the feather." ; end for now
+		MELLI "They always run past at dawn, and always towards the mountain. And do you know what is odd? They wait for one another."
+		give Ultra Ball 5
+		set dawn three
+		black
+		MELLI vanishes
+		light
+	item Thunder Stone @23,2
+	item Potion @40,30
+	item Super Potion @62,19
+	item Poke Ball @6,25
+	hidden Nugget @14,2
+	hidden Oran Berry @38,8
+	hidden Repel @16,31
+	use fire(@camp-fire)
+	fly @fly-landing
+	standing RAICHU#alpha @alpha-raichu
+		"The air round it smells of thunder. Your hair stands up to look."
+		fight, boss
+	use unown(d, a D, @unown-d)
+	use wisp-mires(golden-lowlands-one, @wisp-1)
+	use wisp-mires(golden-lowlands-two, @wisp-2)
+	standing PIKACHU#pikachu @pikachu
+		"A PIKACHU has just had its nap and is full to the brim."
+		fight
+	standing PSYDUCK#psyduck @psyduck
+		"A PSYDUCK has dug itself a puddle and is proud of it."
+		fight
+	standing BUDEW#budew @budew
+		"A BUDEW smells of fresh earth and a little of trouble."
+		fight
+	standing KRICKETUNE#kricketune @kricketune
+		"A KRICKETUNE rubs its feet together. It has a plan, or an itch."
+		fight
+	standing PARAS#paras @paras
+		"A PARAS rubs its feet together. It has a plan, or an itch."
+		fight
+	standing CARNIVINE#carnivine @carnivine
+		"A CARNIVINE pretends to be a plant. It is a plant. It pretends well."
+		fight
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

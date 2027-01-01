@@ -12,6 +12,7 @@
 //   fly      [{ name, map, x, y, dot: [col, row], px: [x, y] }]  its page of the fly map (dot and px can be left out)
 //   image    { file, w, h }  the page's picture, under data/
 //   first    [{ until, text }]  its first errands, before any badge: the NEXT line says each until the story holds its flag `until` (ow_postgame.js)
+//   story    [{ until, text }]  the same for a region whose road is a story and not its badges: every step up to its crown (HISUI)
 //   last     [{ until, text }]  the same for its Champion, while in that region: what its story still holds after the League
 // (a badge's `town` can be left out: with it the NEXT line names the leader who is up and where)
 import * as Badges from './badges.js';

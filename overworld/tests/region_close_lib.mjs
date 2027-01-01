@@ -7,7 +7,7 @@
 //
 //   closings({ stem: { scripts, map } }) -> { entries, ways, faults: [text] }
 //     scripts: the labels of data/scripts/<stem>.json, map: data/maps/<stem>_map.json
-const TEMP = /TEMP|VAR_0x|VAR_RESULT|VAR_LAST|_NEVER$/;
+const TEMP = /(?:^|_)TEMP_|VAR_0x|VAR_RESULT|VAR_LAST|_NEVER$/;
 const STOP = new Set(['msg', 'move', 'wait', 'multichoice', 'prompt', 'emote', 'openmart', 'black', 'warp']);
 const GIVE = new Set(['give', 'givemon', 'givemoney', 'finditem']);
 

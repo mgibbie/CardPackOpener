@@ -1,0 +1,39 @@
+place Worn Bridge   kind route, ground LAYOUT_HISUI_WORN_BRIDGE, music sinnoh_MUS_DPP_ROUTE205, weather sunny
+	north -> Grueling Grove, offset 0
+	west -> Deertrack Heights, offset 8
+	south -> Obsidian Falls, offset 0
+	person pearl-m#n20-5 @20,5, faces down
+		before bridge free: "Who are you, and how did you get over the river?"
+		before kleavor calm: "The arch is older than the river. So the clan says. The DIAMOND people say the river is older. We have been discussing it for three hundred years."
+		then: "I asked a DIAMOND man what he thinks. He thinks that it is a nice bridge. I had never looked at it like THAT."
+	trainer ROKURO builder @33,8, faces left, sees 1
+		GEODUDE, BUIZEL
+		meet "I am to find out whether this arch holds. Jump! No? Then we fight on it."
+		beaten "It holds. I do not."
+		talk "The small arch ends in the air. Somebody has walked to the end of it, there are prints. Only in one direction."
+	item Water Stone @9,18
+	item Super Potion @37,11
+	item Oran Berry @18,11
+	hidden Nugget @7,14
+	standing FLOATZEL#alpha @19,13
+		"It swims against the river, and the river gives way."
+		fight, boss
+	standing GEODUDE#geodude @geodude
+		"A GEODUDE stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing ZUBAT#zubat @zubat
+		"A ZUBAT hops two steps away, and one step back. It is curious."
+		fight
+	standing BUIZEL#buizel @13,14
+		"A BUIZEL blinks at you with wet eyes. Everything about it is wet."
+		fight
+	standing OSHAWOTT#oshawott @oshawott
+		"An OSHAWOTT blinks at you with wet eyes. Everything about it is wet."
+		fight
+	standing DEWOTT#dewott @dewott
+		"A DEWOTT shakes itself dry, and you wet."
+		fight
+	use wisp-fields(worn-bridge-one, @wisp-1)
+	wild grass: GEODUDE 20, ZUBAT 7, BUIZEL 4, FLOATZEL 4, BURMY 8, OSHAWOTT 4, DEWOTT 4, BUBBALO 4
+	wild water: BUBBALO 8, MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 3
+	wild rods: BUBBALO 8, MAGIKARP 40, BUIZEL 20, PSYDUCK 20, GYARADOS 3

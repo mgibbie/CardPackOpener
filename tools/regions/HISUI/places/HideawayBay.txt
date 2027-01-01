@@ -1,0 +1,34 @@
+place Hideaway Bay   kind route, ground LAYOUT_HISUI_HIDEAWAY_BAY, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	west -> Aipom Hill, offset -16
+	north -> Bathers' Lagoon, offset 0
+	sign @bay-post "HIDEAWAY BAY." "YOU HAVE NOT SEEN IT. THANK YOU."
+	trainer MITTIE town-f @25,13, faces left, sees 4
+		HAPPINY, SEALEO
+		meet "How did you find this bay? I have told NOBODY! Except my sister. And hers."
+		beaten "Then stay. But do not tell anybody."
+		talk "My sister's sister is I. I do not understand how it got out."
+	trainer CONLAN boy @14,11, faces down, sees 4
+		SPHEAL, GASTLY
+		meet "My dad is WARD, and my GASTLY ate his dream yesterday! He dreamed of SAND afterwards! Is that not GREAT?"
+		beaten "He is going to eat yours too."
+		talk "It only takes the bad ones, I think. Dad sleeps till ten now."
+	item Pearl @33,12
+	item Big Pearl @36,21
+	item Poke Ball @2,19
+	hidden Stardust @22,16
+	standing AMBIPOM#alpha @alpha-ambipom
+		"Two tails, two hands on them, and both are making fists."
+		fight, boss
+	standing SEALEO#sealeo @9,17
+		"A SEALEO has dug itself a puddle and is proud of it."
+		fight
+	standing HAPPINY#happiny @happiny
+		"A HAPPINY is chewing. It stops chewing. It has seen you."
+		fight
+	standing CHANSEY#chansey @chansey
+		"A CHANSEY stands up on its hind legs to see you better."
+		fight
+	use wisp-coasts(hideaway-bay-one, @wisp-1)
+	wild grass: SPHEAL 20, SEALEO 19, HAPPINY 18, CHANSEY 17, AIPOM 16, MURKROW 4, AMBIPOM 4, CAWPTAIN 6
+	wild water: REMORAID 20, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3
+	wild rods: REMORAID 20, TENTACOOL 25, FINNEON 15, MANTYKE 10, OCTILLERY 3

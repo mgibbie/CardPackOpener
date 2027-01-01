@@ -1,0 +1,55 @@
+place Wayward Wood   kind route, ground LAYOUT_HISUI_WAYWARD_WOOD, music sinnoh_MUS_DPP_ETERNA_FOREST, weather sunny
+	north -> Ancient Quarry, offset 4
+	west -> Fabled Spring, offset -10
+	door @upper-mouth -> Wayward Cave@upper-mouth
+	sign @quarry-post "ANCIENT QUARRY: UP THE STEPS." "(SCRATCHED IN BELOW:) NO IT IS NOT. TURN BACK. SIGNED: NOT MELLI."
+	shut @choke-melli1, back down, until quarry open by MELLI "Not one step further! I am the warden here, and I have brought something that STINKS."
+	person MELLI melli#steps @23,2, faces down, here if not quarry open
+		"Not one step further! I am the warden here, and I have brought something that STINKS."
+	person SKUNTANK SKUNTANK#steps @22,2, faces down, here if not quarry open
+		"The SKUNTANK lifts its tail a little. That is only a first sentence."
+	scene The warden who sees nothing wrong   once, talk to MELLI#steps, if not quarry open
+		you walk to @23,4
+		MELLI "You must be the stranger who goes about the country throwing BEANBAGS at lords. I am MELLI. You will have heard of me. ...Well, you have now."
+		MELLI "The lord ELECTRODE sparks. Of course he sparks! He is ELECTRODE! What do you want him to do, KNIT? There is nothing wrong with him, and you are going home."
+		MELLI "I have put out the lights, I have changed the signs, and now I am going to change YOU. SKUNTANK! Breathe out!"
+		battle MELLI#steps (SKUNTANK)
+			beaten "You held your BREATH! That is CHEATING!"
+		MELLI "Very well. Go up. Look at some stones. But you will not get at my lord. I have got MORE of these where that one came from."
+		"MELLI stalks up the steps. His SKUNTANK stays a moment longer and looks at you as if it wanted to say sorry. Then it runs after him."
+		set quarry open
+		black
+		MELLI vanishes
+		SKUNTANK vanishes
+		light
+	trainer ROWAN diamond-m @23,19, faces left, sees 4
+		HERACROSS, MOTHIM
+		meet "These oaks are so old that they have stopped growing and have begun to THINK. They think you ought to fight me."
+		beaten "They have changed their minds."
+		talk "If you lean on one for long enough, you hear it. Mostly it is thinking about water."
+	trainer HANA town-f @40,27, faces left, sees 2
+		STANTLER, PARASECT, PSYDUCK
+		meet "I have looked a STANTLER in the eye, and now I go in circles. You have been past here twice! ...Or I have."
+		beaten "Hold me still."
+		talk "My husband is waiting for me at the cave. Or at the lake. Or in the spring. I hope he has got something to read."
+	person town-old#n33-7 @33,7, faces down
+		"I have come to fetch the quiet. Down in the village they have used it all up. One takes some home in the ears, and it lasts for about a week."
+	item Shiny Stone @27,30
+	item Super Potion @40,19
+	hidden Stardust @12,14
+	standing MOTHIM#alpha @alpha-mothim
+		"A MOTHIM with wings like two sails. The dust from them makes you sneeze."
+		fight, boss
+	standing STANTLER#stantler @stantler
+		"A STANTLER stands up on its hind legs to see you better."
+		fight
+	standing PSYDUCK#psyduck @33,13
+		"A PSYDUCK shakes itself dry, and you wet."
+		fight
+	standing HERACROSS#heracross @heracross
+		"A HERACROSS sits so still that a smaller bug has sat down on it."
+		fight
+	use wisp-heights(wayward-wood-one, @wisp-1)
+	wild grass: STANTLER 20, GOLDUCK 19, PSYDUCK 18, PARAS 17, PARASECT 16, HERACROSS 15, ZUBAT 4, GOLBAT 4, MOTHIM 10, BRONZOR 8, WYRDEER 4, GREMLEAF 6
+	wild water: MAGIKARP 30, BARBOACH 25, BASCULIN 20, GOLDUCK 8
+	wild rods: MAGIKARP 30, BARBOACH 25, BASCULIN 20, GOLDUCK 8

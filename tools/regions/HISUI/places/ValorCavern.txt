@@ -1,0 +1,42 @@
+place Valor Cavern   kind cave, ground LAYOUT_HISUI_VALOR_CAVERN, music sinnoh_MUS_DPP_LAKE
+	door @mat -> Lake Valor@cavern-mouth
+	person AZELF AZELF#first @12,10, faces down, here if plume held and not fang held
+		"Something blue hovers over the flat stone, quite still. You have the feeling that you ought to stand up straight."
+	scene The one who gave them will   once, talk to AZELF#first, if plume held and not fang held
+		you walk to @12,12
+		if adaman chosen: "ADAMAN takes his hands out of his pockets. He did not even know that he had them in there, he says."
+		if irida chosen: "IRIDA says nothing. She has clenched both her fists. She does that when she is afraid and goes on regardless."
+		cry AZELF
+		"AZELF vanishes. The water does not move. It is still here. It wants to know whether you will stay as well."
+		choose "Something brushes past behind you. On your left there is a splash." Look left, Turn round, Stand still
+			Look left: "Nothing. Something pulls your cap over your eyes." ; ask again
+			Turn round: "There it is! Nose to nose with you. It looks surprised, and a little pleased."
+			Stand still: "You stand still until your foot goes to sleep. It was the wrong kind of patience." ; ask again
+			leave: "You sit down at the edge for a bit. Somebody sits down next to you. When you look, nobody is there." ; end for now
+		choose "It vanishes once more. The light goes out. And now?" Go home, Go on looking, Call for help
+			Go home: "You have already turned round when you notice that you do not want to. You turn round again." ; ask again
+			Go on looking: "You feel your way along the wall, in the dark, step by step. And then a small hand lies in yours."
+			Call for help: "Help is standing beside you and cannot see anything either." ; ask again
+			leave: "You find the way out. It lets you. It will still be there." ; end for now
+		"The light comes back. AZELF is holding something out to you, small and white and sharp."
+		give Rare Candy 2
+		"You have got AZELF's FANG. Far away in the north, above a frozen lake, a wall of rock breaks in two."
+		set fang held
+		black
+		AZELF vanishes
+		light
+	person AZELF AZELF#again @12,10, faces down, here if fang held and mesprit again and not azelf again
+		"It is hovering there with its arms folded. It has been practising."
+	scene AZELF once more   once, talk to AZELF#again, if fang held and mesprit again and not azelf again
+		you walk to @12,12
+		"No tricks, says its look. Only whoever stays on his feet the longest."
+		battle wild AZELF, boss, no catching
+			gone: "It lowers its head. You have the feeling that you could pull up trees. You leave it at the thought."
+			ran: "It waits. It knows that you will come back." ; end for now
+		"It gives you the second third of the stone plate. Only UXIE's piece is missing."
+		set azelf again
+		black
+		AZELF vanishes
+		light
+	item Blue Shard @3,9
+	hidden Star Piece @20,13

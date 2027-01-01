@@ -1,0 +1,39 @@
+place Islespy Shore   kind route, ground LAYOUT_HISUI_ISLESPY_SHORE, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	west -> Spring Path, offset -2
+	east -> Seagrass Haven, offset -16
+	door @passage-mouth -> Tidal Passage@north-mouth
+	sign @islespy-post "ISLESPY SHORE. COUNT THE ISLES." "FOUND: 9, 11, 8, 9, 14 (AFTER SUPPER)."
+	trainer KAITO pearl-m @15,13, faces up, sees 4
+		QWILFISH_HISUI, SEALEO
+		meet "Nine isles! I am QUITE sure! And now one of them has moved!"
+		beaten "That was a WALREIN."
+		talk "If one stands quite still here for long enough, one sees the whole world breathing. In. Out. And then one's feet are wet."
+	trainer PERRI town-f @44,13, faces up, sees 4
+		TENTACOOL, WALREIN, GROWLITHE_HISUI
+		meet "I wait here for my brother. He went to sea. That was this morning. What is keeping him?"
+		beaten "He would have beaten you!"
+		talk "He only wanted to fetch an onion. From the landing. It is round the corner."
+	item Pearl @37,15
+	item Rare Candy @56,15
+	item Super Potion @24,17
+	hidden Stardust @50,17
+	hidden Big Pearl @8,6
+	standing EMPOLEON#alpha @alpha-empoleon
+		"It stands on its rock as on a throne. Behind it the sea keeps its distance."
+		fight, boss
+	use wisp-coasts(islespy-shore-one, @wisp-1)
+	standing SAMUROTT_HISUI#samurott-home @samurott-home, from sky healed
+		"A SAMUROTT has something shiny in its mouth. Is that yours?"
+		fight
+	standing SEALEO#sealeo @sealeo
+		"A SEALEO looks at your warm coat with pity."
+		fight
+	standing WALREIN#walrein @walrein
+		"A WALREIN breathes out, and the breath falls down and tinkles."
+		fight
+	standing QWILFISH_HISUI#qwilfish @50,9
+		"A QWILFISH grins. It had been following you for a while."
+		fight
+	wild grass: SEALEO 20, WALREIN 19, MURKROW 6, GRAVELER 4, CORSOREEF 4
+	wild water: TENTACOOL 20, TENTACRUEL 20, QWILFISH_HISUI 20, OCTILLERY 20, BASCULIN 20, SAMUROTT_HISUI 4, CORSOREEF 8, REMORAID 15, FINNEON 7, MANTYKE 5
+	wild rods: TENTACOOL 20, TENTACRUEL 20, QWILFISH_HISUI 20, OCTILLERY 20, BASCULIN 20

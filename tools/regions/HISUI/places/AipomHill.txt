@@ -1,0 +1,54 @@
+place Aipom Hill   kind route, ground LAYOUT_HISUI_AIPOM_HILL, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	west -> Crossing Slope, offset -24
+	north -> Ginkgo Landing, offset 0
+	east -> Hideaway Bay, offset 16
+	east-2 -> Bathers' Lagoon, offset -12
+	sign @hill-post "AIPOM HILL." "HOLD ON TO YOUR HAT. HOLD ON TO YOUR LUNCH."
+	read @iscans-door
+		before ghost seen: "ISCAN's hut. Seven charms against ghosts hang over the door, and one against the charms."
+		then: "ISCAN's hut. Only one charm is left over the door. It says: WELCOME."
+	person ISCAN iscan#hut @iscan, faces left, until ghost seen
+		before palina heard: "You want to cross the water? So does everybody. I am cooking. Come back when you know WHERE to."
+		before iscan asked: "Mmh. Smells good, does it not?"
+		then: "DEADWOOD HAUNT, down in the south, where the wrecks are. Just look and see whether it is... you know. And then come and tell me that it is not."
+	scene Big man and small ghosts   once, talk to ISCAN#hut, if palina heard and not iscan asked
+		ISCAN "So PALINA has told you. About the little one. I knew it. She has not touched her soup for weeks, and I make GOOD soup."
+		ISCAN "I am ISCAN, warden of the one who swims. BASCULEGION. He is made of... how shall I put it. There are many of them. In ONE fish. They drowned on the way up the river, and he has taken all of them with him."
+		ISCAN "He carries me, and I talk to him, and that is fine. But to call him I have to stand on GINKGO LANDING. And from there one can see DEADWOOD HAUNT. And there is a light there at night. With ONE eye."
+		ISCAN "I am as strong as a horse. I am not afraid of anything. But if it is a GHOST, I am going to live inland."
+		ISCAN "Would you go and see?"
+		set iscan asked
+	person AIKO girl#pot @20,20, faces up
+		before ghost seen: "ISCAN once carried me and my brother and a boat. All at the same time. But when I said BOO he was gone until supper."
+		then: "I said BOO to him again. He said BOO back! It is no fun any more."
+	trainer TARUSH boy @8,19, faces right, sees 2
+		AIPOM, MOTHIM
+		meet "They have taken my hat, my bag and my sandwich. I have nothing left to lose!"
+		beaten "I did have something left to lose."
+		talk "I saw one wearing my hat. It suited it better. I am not even angry."
+	trainer KOHARU farmer @34,23, faces left, sees 2
+		COMBEE, AIPOM, AMBIPOM
+		meet "I grow yellow fruit for monkeys. Against my will! And now YOU as well!"
+		beaten "Take a fruit. Everybody does."
+		talk "An AMBIPOM has two hands on its tail. So it can steal two things and WAVE at you. It always waves."
+	item Revive @26,27
+	item Super Potion @3,29
+	item Poke Ball @40,36
+	item Pearl @42,5
+	hidden Nugget @17,28
+	hidden Honey @13,18
+	read @old-verse-3 "An old verse, under moss:" "THE DEER SAID: I RUN. THE BEAR SAID: I FIND. THE FISH SAID: WE COME TOO."
+	use wisp-coasts(aipom-hill-one, @17,11)
+	standing AIPOM#aipom @aipom
+		"An AIPOM scratches its ear and keeps one eye on your bag."
+		fight
+	standing AMBIPOM#ambipom @ambipom
+		"An AMBIPOM is chewing. It stops chewing. It has seen you."
+		fight
+	standing COMBEE#combee @combee
+		"A COMBEE spreads its wings so that you can see how big it nearly is."
+		fight
+	standing MOTHIM#mothim @mothim
+		"A MOTHIM sits so still that a smaller bug has sat down on it."
+		fight
+	wild grass: AIPOM 20, AMBIPOM 19, BUIZEL 18, FLOATZEL 17, COMBEE 16, MURKROW 4, MOTHIM 10, BURMY 8, WORMADAM 8, GEODUDE 8, GRAVELER 8, BAMBOON 6

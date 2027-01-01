@@ -1,0 +1,73 @@
+place Grandtree Arena   kind route, ground LAYOUT_HISUI_GRANDTREE_ARENA, music emerald_MUS_SEALED_CHAMBER, weather sunny
+	west -> The Heartwood, offset -6
+	badge WOODS STAR
+	read @charms "Paper charms on a rope as thick as your arm, hundreds of them. On one, in a child's writing: GET WELL SOON."
+	person IRIDA irida#tree @irida, faces down, until irida tested
+		"He is behind me. Do not run. He loves it when one runs."
+	person KLEAVOR KLEAVOR#arena @kleavor, faces down, until kleavor calm
+		"Two axes of black stone, and a gold light all over him that does not belong there. He does not see you. He only sees RED."
+	scene The leader between the roots   once, talk to IRIDA#tree, if not irida tested
+		you walk to @13,21
+		IRIDA faces you
+		IRIDA "So LIAN let you through. Did he cry? No? Then he likes you."
+		IRIDA "I am the leader of the PEARL CLAN, and I have been so for one year. I have never yet been sure of anything. But I have to be sure of YOU. Before I let you go to him."
+		battle IRIDA#tree (EEVEE, GLACEON)
+			beaten "Yes. That is enough for me. That is more than enough."
+		IRIDA "Throw the balm when he has just missed you. Then he has to think for a moment. I shall pray to the great SINNOH that he misses you."
+		set irida tested
+		black
+		IRIDA vanishes
+		light
+	scene The lord of the woods   once, talk to KLEAVOR#arena, if irida tested and not kleavor calm
+		you walk to @13,19
+		KLEAVOR !
+		choose "KLEAVOR lowers his head and scrapes the ground with one foot. He is going to CHARGE." Jump aside, Hold out a hand, Turn and run
+			Jump aside: "He shoots past you like a falling tree. You throw. A bag of balm bursts on his shoulder, and it smells of pine."
+			Hold out a hand: "You find yourself up in the roots. It was a nice thought. Once more." ; ask again
+			Turn and run: "IRIDA had SAID something about that. You pick moss out of your teeth. Once more." ; ask again
+			leave: "You back away to the edge of the pit. He loses sight of you." ; end for now
+		choose "He lifts both axes high above his head. The ground hums." Step in close, Step far back, Duck
+			Step in close: "The axes go into the earth behind you and stick there. You throw everything you have got, straight at his nose."
+			Step far back: "The earth splits open all the way to your boots. Further in, not further out!" ; ask again
+			Duck: "A lock of your hair falls down beside you. Something else, quickly." ; ask again
+			leave: "You back away to the edge of the pit. He tears his axes out and turns in circles." ; end for now
+		"He sways. The gold light flickers. Now!"
+		battle wild KLEAVOR, boss, no catching
+			gone: "KLEAVOR sinks down on one knee. The gold runs off him like water, and it is gone."
+			ran: "He shakes himself, and the light flares up again. You need a moment too." ; end for now
+		black
+		IRIDA appears at @14,19
+		LIAN appears at @12,19
+		light
+		KLEAVOR ...
+		LIAN "KLEAVOR! It is me! Look! It is ME!"
+		"The lord of the woods looks at the boy for a long time. Then, very carefully, with the flat of the axe, he pushes the boy's hat straight."
+		IRIDA "He knows us. ...Excuse me. I have got pine oil in my eyes."
+		IRIDA "He has laid something at your feet. He found it after the lightning. The writing on it is older than both our clans."
+		give Insect Plate
+		IRIDA "And I have something from me. Nobody has ever done this, so there is no badge for it. I have cut a star out of my own ribbon."
+		badge
+		give TM X-Scissor
+		IRIDA "Two lords are still ours to worry about, and the DIAMOND CLAN has one in the red marshes. ADAMAN will act as if there were no hurry. That is how you can tell."
+		IRIDA "The road to the CRIMSON MIRELANDS goes out of the GROVE, beyond the river, in the north-east. I shall send word, and they will lift the pole."
+		set kleavor calm
+		black
+		IRIDA vanishes
+		LIAN vanishes
+		KLEAVOR vanishes
+		light
+	person LIAN lian#after @lian, faces right, from kleavor calm
+		before avalugg calm: "He sleeps up in the roots. He SNORES. I was allowed to lean on him."
+		before sky healed: "The COMMANDER says we must not help you. I am only ten. I do not understand letters like that. I have put some berries on the root over there. I did not GIVE them to you. They fell."
+		then: "I have got a new hut! KLEAVOR cut the boards. They are all exactly the same length. It is a bit creepy."
+	item Sitrus Berry @20,8
+	item Oran Berry @4,10
+	hidden Silver Powder @22,20
+	standing SCYTHER#scyther @scyther
+		"A SCYTHER tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	standing SCYTHER#scyther-2 @scyther-2
+		"A SCYTHER spreads its wings so that you can see how big it nearly is."
+		fight
+	use wisp-fields(grandtree-arena-one, @wisp-1)
+	use unown(x, an X, @unown-x)

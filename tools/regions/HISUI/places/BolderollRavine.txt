@@ -1,0 +1,60 @@
+place Bolderoll Ravine   kind route, ground LAYOUT_HISUI_BOLDEROLL_RAVINE, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	east -> Celestica Trail, offset 0
+	south -> Fabled Spring, offset 24
+	north -> Stonetooth Rows, offset -4
+	north-2 -> Primeval Grotto, offset 32
+	sign @ravine-post "BOLDEROLL RAVINE." "IF YOU HEAR THUNDER, AND THE SKY IS BLUE: JUMP."
+	person SPHEAL SPHEAL#three @spheal-3, faces left, here if spheal two and not spheal three
+		"The SPHEAL is sitting in the middle of the path, covered in dust from head to foot. It is hard to say which is which. It claps."
+	scene It is still rolling   once, talk to SPHEAL#three, if spheal two and not spheal three
+		"This time you hold it with both hands. For one whole second you have got it."
+		cry SPHEAL
+		"It is stronger than it looks. It has rolled you along for a bit, and then it has gone on by itself."
+		set spheal three
+		SPHEAL vanishes
+	person SPHEAL SPHEAL#four @spheal-4, faces down, here if spheal three and not spheal home
+		"The SPHEAL has come to the foot of the cliff. Here it does not go down any further. It looks at the wall, thoughtfully."
+	scene It has stopped   once, talk to SPHEAL#four, if spheal three and not spheal home
+		"You sit down beside it. It lays its head on your knee and is asleep in the same moment."
+		black
+		wait 1
+		SENKI appears at @43,15
+		light
+		SENKI "There it is! Is it HURT? It is SNORING! I have run down a whole mountain, and it is SNORING!"
+		SENKI "The men laughed so much that the soup went cold. All forty of them. For the first time in a week. Thank you. I am going to carry it back up now. On a FLAT path."
+		give Rare Candy 3
+		set spheal home
+		black
+		SPHEAL vanishes
+		SENKI vanishes
+		light
+	trainer BERGE builder @15,38, faces right, sees 4
+		GEODUDE, GRAVELER, MACHOKE
+		meet "I catch boulders! With my BARE HANDS! Here comes one NOW!"
+		beaten "That one was quicker than it looked."
+		talk "You stand with your legs apart, you look it in the eye, and at the last moment you jump aside. That is called CATCHING."
+	trainer SUNE town-m @40,33, faces left, sees 4
+		CHERRIM, MACHOKE
+		meet "I have pitched my tent in the one place where nothing has rolled yet! It must therefore be DUE!"
+		beaten "I knew it."
+		talk "I have moved the tent. Now something has rolled where it is standing. One simply cannot win."
+	item Revive @2,6
+	item Hard Stone @23,10
+	item Ether @17,46
+	hidden Nugget @30,8
+	standing GOLEM#alpha @alpha-golem
+		"It has come down this slope a thousand times. It is the slope's fault, its look says."
+		fight, boss
+	standing GEODUDE#geodude @3,9
+		"A GEODUDE rolls half a turn towards you and waits."
+		fight
+	standing MACHOP#machop @machop
+		"A MACHOP cracks its knuckles, one after the other. It has many."
+		fight
+	standing CHERUBI#cherubi @cherubi
+		"A CHERUBI smells of fresh earth and a little of trouble."
+		fight
+	use wisp-heights(bolderoll-ravine-one, @wisp-1)
+	wild grass: GEODUDE 20, GRAVELER 19, MACHOP 18, MACHOKE 17, GASTLY 4, HAUNTER 4, CHERUBI 8, CHERRIM 8, JUNGORE 6
+	wild water: MAGIKARP 30, BARBOACH 25, BASCULIN 20, GOLDUCK 8
+	wild rods: MAGIKARP 30, BARBOACH 25, BASCULIN 20, GOLDUCK 8

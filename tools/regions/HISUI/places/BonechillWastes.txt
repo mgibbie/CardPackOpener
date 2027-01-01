@@ -1,0 +1,75 @@
+place Bonechill Wastes   kind route, ground LAYOUT_HISUI_BONECHILL_WASTES, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	south -> Whiteout Valley, offset 2
+	west -> Arena's Approach, offset 0
+	north -> Avalugg's Legacy, offset 44
+	door @crevasse-mouth -> Crevasse Passage@north-mouth
+	door @hibernal-mouth -> Hibernal Cave@east-mouth
+	door @west-pit -> Icepeak Cavern@west-mouth
+	door @east-pit -> Icepeak Cavern@east-mouth
+	trainer HROLF pearl-m @24,13, faces right, sees 4
+		PILOSWINE, LOPUNNY
+		meet "You see the hole up ahead? I did not see it. I have only just come OUT of it."
+		beaten "If I am going to fall, then at least over YOU."
+		talk "Round holes, both of them. Something that was hot fell out of the sky, they say. Something that was quite small, says the other story, and that was very, very ANGRY."
+	trainer GUDRUN pearl-f @46,22, faces left, sees 4
+		SNOVER, ABOMASNOW
+		meet "Do you see that row of firs? They were on the OTHER side this morning!"
+		beaten "I said so. They walk."
+		talk "If a fir tree follows you, then walk slowly. They only want company. If you run, they think it is a race."
+	trainer KNUT team-m @26,36, faces up, sees 4
+		DRIFBLIM, GLALIE, AIPOM
+		meet "SURVEY CORPS, outpost WASTES! I am the outpost! I am the WHOLE outpost!"
+		beaten "The outpost has fallen."
+		talk "I have built a snowman so that I have somebody to report to. He is stricter than CYLLENE."
+	person TORNADUS TORNADUS#snow @tornadus, faces down, here if genies told and not tornadus seen
+		"A green man on a cloud, arms folded. Wherever he looks there is a small whirlwind. He is blowing the snow into heaps and kicking them over."
+	scene The one who blows   once, talk to TORNADUS#snow, if genies told and not tornadus seen
+		cry TORNADUS
+		choose "TORNADUS fills his cheeks. He looks at your cap." Hold the cap, Take the cap off, Blow back
+			Hold the cap: "You hold the cap. He blows away everything else. Scarf, gloves, one shoe." ; ask again
+			Take the cap off: "You take it off, politely. He is so taken aback that he lets all the air out. Pfffff."
+			Blow back: "You blow. A flake flies on to his nose. He sneezes, and you have to go and look for yourself." ; ask again
+			leave: "You let yourself be blown out of it. That was easy." ; end for now
+		battle wild TORNADUS, boss, no catching
+			gone: "He lies in his own heap of snow and looks at the sky. For a whole minute there is no wind in all of the WASTES."
+			ran: "He has still got wind left over." ; end for now
+		"You draw him into your book. The page flutters all by itself from now on."
+		set tornadus seen
+		black
+		TORNADUS vanishes
+		light
+	item Shiny Stone @61,13
+	item Shiny Stone#at-13-34 @13,34
+	item Dusk Stone @52,42
+	item Shiny Stone#at-30-8 @30,8
+	item Revive @4,42
+	item Ice Heal @58,30
+	hidden Nugget @39,20
+	hidden Dusk Stone @22,45
+	read @old-verse-20 "An old verse, the last of them:" "WHEN ALL THE PAGES ARE FULL, GO HOME. THAT IS WHERE YOU WILL FIND SOMEBODY TO READ THEM TO."
+	standing GLALIE#alpha @alpha-glalie
+		"An enormous black mouth in a ball of ice. It is not smiling. That is how it looks."
+		fight, boss
+	standing ABOMASNOW#alpha @alpha-abomasnow
+		"A fir tree shakes the snow off, and then walks towards you."
+		fight, boss
+	standing SWINUB#alpha @alpha-swinub
+		"A SWINUB as big as a cow. It sniffs. It has found something: you."
+		fight, boss
+	standing SWINUB#swinub @swinub
+		"A SWINUB stamps once. It is meant to be frightening. It is, a little."
+		fight
+	standing BERGMITE#bergmite @bergmite
+		"A BERGMITE sits in the snow as others sit in the sun."
+		fight
+	standing BUNEARY#buneary @buneary
+		"A BUNEARY stands up on its hind legs to see you better."
+		fight
+	standing SNOVER#snover @snover
+		"A SNOVER pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing SNORUNT#snorunt @snorunt
+		"A SNORUNT looks at your warm coat with pity."
+		fight
+	use wisp-ices(bonechill-wastes-one, @wisp-1)
+	use wisp-ices(bonechill-wastes-two, @wisp-2)

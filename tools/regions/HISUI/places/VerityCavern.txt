@@ -1,0 +1,46 @@
+place Verity Cavern   kind cave, ground LAYOUT_HISUI_VERITY_CAVERN, music sinnoh_MUS_DPP_LAKE
+	door @mat -> Lake Verity@cavern-mouth
+	person MESPRIT MESPRIT#first @mesprit, faces down, here if cogita heard and not plume held
+		"Something pink floats above the pool and holds its own two tails. You feel a little like crying, and a little like laughing."
+	scene The one who gave them hearts   once, talk to MESPRIT#first, if cogita heard and not plume held
+		you walk to @14,15
+		if adaman chosen: "ADAMAN lowers his voice. I have never been anywhere where there was so much TIME, he says."
+		if irida chosen: "IRIDA takes off her shoes. One does not walk into a place like this with shoes on, she says."
+		cry MESPRIT
+		"It does not speak. You only suddenly know what it wants to ask."
+		choose "They sent you away. What did you feel?" Anger, Sadness, Nothing at all
+			Anger: "It nods. Anger is only love with its back to the wall."
+			Sadness: "It nods, and for a moment it is a little heavier in the air."
+			Nothing at all: "It looks at you until you feel it after all. Then it nods."
+			leave: "It waits. It has got feelings enough for both of you." ; end for now
+		choose "And why do you go on?" For them, For myself, I do not know
+			For them: "It floats once round your head."
+			For myself: "It floats once round your head. That is allowed, it says, without saying it."
+			I do not know: "It floats round your head twice. It seems to like that answer best."
+			leave: "It waits." ; end for now
+		"MESPRIT pulls something out of one of its tails and lets it float down to you. A plume, as light as a breath, and warm."
+		give Rare Candy 2
+		"You have got MESPRIT's PLUME. Far away in the east, above another lake, a wall of rock falls softly to dust."
+		set plume held
+		black
+		MESPRIT vanishes
+		light
+	person MESPRIT MESPRIT#again @mesprit, faces down, here if plume held and queen bowed and not mesprit again
+		"It is back. And it has brought something with it: the wish to PLAY."
+	scene MESPRIT once more   once, talk to MESPRIT#again, if plume held and queen bowed and not mesprit again
+		you walk to @14,15
+		"No questions this time. MESPRIT swings its tails like somebody rolling up his sleeves."
+		battle wild MESPRIT, boss, no catching
+			gone: "It turns three somersaults. You have not been this glad for a long time, and it is not even your own gladness."
+			ran: "It giggles, and waits for you to get up again." ; end for now
+		"It holds out a third of a stone plate. The rest, you feel, is with the other two."
+		set mesprit again
+		black
+		MESPRIT vanishes
+		light
+	item Revive @21,7
+	item Soothe Bell @2,10
+	hidden Pearl @14,4
+	standing GOODRA_HISUI#alpha @alpha-goodra
+		"It wants to hug you. It wants it very much. It weighs as much as a house."
+		fight, boss

@@ -1,0 +1,55 @@
+place Sonorous Path   kind route, ground LAYOUT_HISUI_SONOROUS_PATH, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	south -> Ancient Quarry, offset -20
+	north -> Clamberclaw Cliffs, offset -4
+	east -> Lonely Spring, offset -4
+	west -> Celestica Trail, offset 0
+	sign @path-post "SONOROUS PATH." "WEST: THE TRAIL. EAST: THE CAMP. UP: UP."
+	sign @quarry-sign "ANCIENT QUARRY. MIND YOUR HEAD, AND THE HOLE UNDER IT."
+	shut @choke-sneasler, back down, until sneasler won by INGO "Please wait behind me. Up there nobody goes on foot."
+	person INGO ingo#cliff @ingo, faces down, here if not sneasler won
+		"A tall cliff. I wait under it, and I do not know for what. It is the right place to wait, though. I am sure of that."
+	person SNEASLER SNEASLER#cliff @sneasler-call, faces down, here if not sneasler won
+		"Long arms, long claws, and a basket on its back. It looks you up and down, like somebody who is reckoning how heavy you are."
+	scene The lady of the cliffs   once, talk to INGO#cliff, if quarry open and not sneasler won
+		you walk to @18,9
+		INGO "You have arrived. That is the best word I know. ARRIVED."
+		INGO "This is the LADY SNEASLER. I am her warden. She has carried children up this wall in her basket since there were children. She drops nobody. But she wants to know whom she is carrying."
+		INGO "And I want to know something too. When I see two people stand opposite each other, each with a BALL in the hand, something in me stands up straight. Shall we?"
+		battle INGO#cliff (MACHOKE, TANGELA, GLISCOR)
+			beaten "Excellent. To victory! ...No. That was you. I nearly had it. I nearly had the whole sentence."
+		INGO "I had a partner once. Somebody who stood on my left. My left side still feels the draught."
+		SNEASLER heart
+		INGO "She has made up her mind. She has even dusted the basket. From now on she comes when you play, and where the rock is ribbed she takes you up. Hold on, and please do not put your arms out."
+		give Toxic Plate
+		INGO "Up over the CLAMBERCLAW CLIFFS, then west through the ruins to the SACRED PLAZA. There are white stairs there. MELLI is standing in front of them. He has been practising a speech."
+		set sneasler won
+		black
+		INGO vanishes
+		SNEASLER vanishes
+		light
+	trainer WIM pearl-m @15,16, faces right, sees 4
+		LUXIO, URSARING
+		meet "The rock HUMS. Do you hear? Every time somebody loses it goes a little lower. Let us tune it!"
+		beaten "An F. Lovely."
+		talk "My grandmother sang with this rock. She was the better singer. It was the better listener."
+	trainer DAGNY town-f @34,16, faces left, sees 4
+		SHINX, LUXIO, LUXRAY
+		meet "Three cats! I have got THREE! They do not listen to me! Perhaps they will listen to YOU!"
+		beaten "They have listened to you."
+		talk "At night I read to them by their own light. If it gets exciting, it gets brighter."
+	item Super Potion @37,12
+	hidden Stardust @24,10
+	standing SHINX#shinx @shinx
+		"A SHINX has just had its nap and is full to the brim."
+		fight
+	standing LUXIO#luxio @luxio
+		"A LUXIO jumps from stone to stone, and a small spark jumps after it."
+		fight
+	standing TEDDIURSA#teddiursa @teddiursa
+		"A TEDDIURSA scratches its ear and keeps one eye on your bag."
+		fight
+	standing URSARING#ursaring @ursaring
+		"An URSARING is chewing. It stops chewing. It has seen you."
+		fight
+	use wisp-heights(sonorous-path-one, @wisp-1)
+	wild grass: SHINX 20, LUXIO 19, LUXRAY 18, TEDDIURSA 17, URSARING 16, HERACROSS 8, BRONZOR 8, GARGLIZER 4, PARAUDIO 6

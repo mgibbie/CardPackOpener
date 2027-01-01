@@ -1,0 +1,56 @@
+place Sand's Reach   kind route, ground LAYOUT_HISUI_SANDS_REACH, music sinnoh_MUS_DPP_ROUTE213, weather sunny
+	south -> Beachside Camp, offset -8
+	west -> Tranquility Cove, offset -8
+	north -> Lunker's Lair, offset 0
+	sign @reach-post "SAND'S REACH. FIVE FINGERS." "DO NOT GO TO THE TIP OF THE MIDDLE ONE. IT IS RUDE."
+	trainer TOMA farmer @20,38, faces left, sees 3
+		REMORAID, DRIFBLIM
+		meet "I have been casting here for six hours, and now something BITES!"
+		beaten "It was you who bit."
+		talk "The bait was a dumpling. I ate it myself in the third hour."
+	trainer APELLA pearl-f @31,27, faces up, sees 4
+		STARAVIA, GROWLITHE_HISUI, GYARADOS
+		meet "The sea gives me crates. In the crates there are crates. I am in a VERY bad mood."
+		beaten "Unpacked, and beaten."
+		talk "In the last crate there was a slip of paper. ON IT: SORRY."
+	person THUNDURUS THUNDURUS#storm @20,8, faces down, here if genies told and not thundurus seen
+		"A blue man on a black cloud drums on his belly, and wherever he drums, lightning falls into the sea."
+	scene The one who drums   once, talk to THUNDURUS#storm, if genies told and not thundurus seen
+		cry THUNDURUS
+		"THUNDURUS holds out a hand to you, like somebody who wants to be helped up. Sparks jump between his fingers."
+		choose "He is grinning. What do you do?" Shake his hand, Put gloves on, Grin back
+			Shake his hand: "You sit in the sand, and your hair stands up like a brush. He is holding his belly with laughter. Again." ; ask again
+			Put gloves on: "You pull on the thick SURVEY CORPS gloves and shake his hand. Nothing happens. His face is worth the whole journey."
+			Grin back: "You grin at each other for a full minute. It is his hand, though, that he is holding out." ; ask again
+			leave: "You back away over the sand. He drums you out." ; end for now
+		battle wild THUNDURUS, boss, no catching
+			gone: "He lies on his back on his cloud and drums with his feet. He has not had so much fun for a hundred years."
+			ran: "He has not finished drumming." ; end for now
+		"You draw him into your book. The page smells a little burnt. He likes that, and thunders off over the sea."
+		set thundurus seen
+		black
+		THUNDURUS vanishes
+		light
+	item Pearl @6,28
+	item Super Potion @21,7
+	item Big Pearl @46,14
+	item Poke Ball @10,11
+	hidden Star Piece @32,3
+	hidden Stardust @42,20
+	standing GYARADOS#alpha @34,4
+		"The lake rises in the middle, and goes on rising, and has teeth."
+		fight, boss
+	use unown(n, an N, @unown-n)
+	use wisp-coasts(sands-reach-one, @wisp-1)
+	standing STARLY#starly @starly
+		"A STARLY stands up on its hind legs to see you better."
+		fight
+	standing STARAVIA#staravia @staravia
+		"A STARAVIA scratches its ear and keeps one eye on your bag."
+		fight
+	standing DRIFLOON#drifloon @drifloon
+		"A DRIFLOON spreads its wings so that you can see how big it nearly is."
+		fight
+	standing REMORAID#remoraid @28,16
+		"A REMORAID blinks at you with wet eyes. Everything about it is wet."
+		fight

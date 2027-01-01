@@ -1,0 +1,52 @@
+place Deadwood Haunt   kind route, ground LAYOUT_HISUI_DEADWOOD_HAUNT, music sinnoh_MUS_DPP_OLD_CHATEAU, weather sunny
+	west -> Bathers' Lagoon, offset 0
+	east -> Beachside Camp, offset 0
+	sign @haunt-post "DEADWOOD HAUNT." "(SOMEBODY HAS PAINTED OVER IT: GO HOME, ISCAN.)"
+	person LAMP DUSCLOPS#lamp @duskclops, faces down, here if iscan asked and not ghost seen
+		"One red eye, between the dead trees. It does not blink. It may not be able to."
+	scene One eye in the dark   once, talk to LAMP#lamp, if iscan asked and not ghost seen
+		"The eye comes nearer. Under it is a body like an empty sack. You hear a cry, hollow, as if out of a well."
+		cry DUSCLOPS
+		battle wild DUSCLOPS
+			gone: "The DUSCLOPS sits down. It seems relieved that somebody has come by at last. It had only been waving."
+			caught: "It had only been waving. Nobody had ever waved back. Now it is waving inside the BALL."
+			ran: "The eye has gone out. Over there it goes on again. It is still waving." ; end for now
+		"Beside it on the ground stands a small lamp, lovingly polished. It has been showing the boats the way."
+		give Dusk Stone
+		set ghost seen
+		black
+		LAMP vanishes
+		light
+	trainer NACCAL town-m2 @4,17, faces right, sees 2
+		CHATOT, DUSKULL
+		meet "I am NOT afraid of ghosts! I am not afraid of ghosts! I am... WAAAH!"
+		beaten "You are not a ghost. Ghosts do not hit so hard."
+		talk "I have bet that I can stay here for a whole night. This is my ninth. I do not dare to walk back."
+	trainer MIYO pearl-f @26,14, faces right, sees 4
+		DUSKULL, GASTLY, MISDREAVUS
+		meet "My friends say that I have no friends here. Shall I introduce you?"
+		beaten "They like you. They want to KEEP you."
+		talk "You only have to know how to talk to them. Slowly. And never ask them what they died of. It is not polite."
+	item Pearl @8,12
+	item Revive @15,11
+	item Super Potion @23,11
+	item Ether @13,25
+	hidden Big Pearl @8,9
+	hidden Nugget @24,25
+	standing DUSKNOIR#alpha @alpha-dusknoir
+		"One red eye in the dark between the wrecks. It beckons. You do not want to, and you go."
+		fight, boss
+	standing GENGAR#gengar-home @gengar-home, from sky healed
+		"A GENGAR was not there a moment ago. It would like you to think about that."
+		fight
+	use unown(z, a Z, @unown-z)
+	use wisp-coasts(deadwood-haunt-one, @wisp-1)
+	standing DUSKULL#duskull @duskull
+		"A DUSKULL floats through a stone, looks at you, and floats back."
+		fight
+	standing CHATOT#chatot @chatot
+		"A CHATOT tips its head to the left, then to the right. You look the same from both sides."
+		fight
+	standing STARAVIA#staravia @staravia
+		"A STARAVIA hops two steps away, and one step back. It is curious."
+		fight

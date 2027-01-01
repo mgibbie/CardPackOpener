@@ -1,0 +1,31 @@
+place Whiteout Valley   kind route, ground LAYOUT_HISUI_WHITEOUT_VALLEY, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	south -> Snowfields Camp, offset -4
+	north -> Bonechill Wastes, offset -2
+	door @crevasse-mouth -> Crevasse Passage@south-mouth
+	sign @valley-post "WHITEOUT VALLEY." "IF YOU CANNOT READ THIS, IT IS SNOWING."
+	trainer ALVA pearl-f @22,24, faces left, sees 4
+		AIPOM, WORMADAM
+		meet "I can hear you, I can hear you, I can hear you... there you ARE! One sees NOTHING here, one only hears!"
+		beaten "I heard that."
+		talk "When it snows hard we hold on to a rope. From tent to tent. I once held on to a rope for an hour, and it was a TAIL."
+	trainer FRODE builder @30,22, faces up, sees 3
+		BERGMITE, MACHOKE
+		meet "The firs lean on one another, the snow leans on the firs, and I lean on my SHOVEL. But now I need it!"
+		beaten "Now I have nothing to lean on."
+		talk "I shovel the path free in the morning, and in the evening it is gone. I am beginning to think that it is not MY path."
+	person pearl-m#n8-11 @8,11, faces right, from valley open
+		"GAERIC ran past here. Without a shirt. With a log. He SANG."
+	item Shiny Stone @36,14
+	item Revive @1,18
+	hidden Nugget @30,11
+	standing AIPOM#aipom @aipom
+		"An AIPOM scratches its ear and keeps one eye on your bag."
+		fight
+	standing SNORUNT#snorunt @snorunt
+		"A SNORUNT looks at your warm coat with pity."
+		fight
+	standing BERGMITE#bergmite @bergmite
+		"A BERGMITE sits in the snow as others sit in the sun."
+		fight
+	use wisp-ices(whiteout-valley-one, @wisp-1)
+	wild grass: AIPOM 20, SNORUNT 19, BURMY 8, WORMADAM 8, BERGMITE 8, FAWNILER 6

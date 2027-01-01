@@ -1,0 +1,47 @@
+place Ancient Quarry   kind route, ground LAYOUT_HISUI_ANCIENT_QUARRY, music sinnoh_MUS_DPP_MT_CORONET, weather sunny
+	south -> Wayward Wood, offset -4
+	north -> Sonorous Path, offset 20
+	standing BRONZONG#floor @29,30, faces down
+		"A BRONZONG hangs over the floor of the pit and turns, slowly, so that everybody gets to see its good side."
+		fight
+	standing CROAGUNK#clay @44,21, faces down
+		"A CROAGUNK is standing up to its knees in the clay, and croaks at its own echo."
+		fight
+	sign @quarry-post "ANCIENT QUARRY." "TAKE NO STONE. (THE HOLE IS NOT OUR FAULT. IT WAS LIKE THAT.)"
+	read @square-pillar "A block as tall as a house, cut on three sides. On the fourth it still hangs on to the mountain. Somebody put his chisel down here and went to supper."
+	person VOLO volo#quarry @volo, faces left, here if quarry open and not stairs free
+		before sneasler won: "{player}! Do you feel it? This pit is where the TEMPLE came from. Every column! They carried it up on their backs, and nobody knows any more for WHOM." "I have asked every stone. They are so discreet. INGO has gone ahead, along the SONOROUS PATH. Somebody with claws lives up there, he says. He said it kindly."
+		then: "You climb, you swim, you run. You have nearly everything that the old hero had. Only the sky you have not got yet. And he was given a flute. As you were. It is almost a little eerie, is it not?"
+	trainer SHIGERU builder @33,11, faces down, sees 4
+		GRAVELER, BRONZOR, MACHOKE
+		meet "I am measuring the last block! It is the same length as YESTERDAY! That is GOOD!"
+		beaten "You have moved my string."
+		talk "They cut stone here without a single mistake. I have found one after all. It is very small. I have shown it to everybody."
+	trainer LIV pearl-f @41,27, faces left, sees 4
+		CROAGUNK, SLIGGOO_HISUI
+		meet "Clay in my hair, clay in my shoes, clay in my SUPPER! And now there is somebody I can throw it at!"
+		beaten "You are quite clean. How do you do that?"
+		talk "One can make bowls out of this clay that sing when it rains. IRIDA has got one. She says it is always flat."
+	trainer BORIS boy @8,20, faces down, sees 4
+		BRONZOR, STUNKY
+		meet "I have found a plate! It FLIES! Give it back!"
+		beaten "It was never my plate."
+		talk "BRONZOR, they call it. It looks at you from both sides. I keep my secrets to myself when it is there."
+	item Super Potion @13,7
+	item Dawn Stone @51,18
+	item Iron @3,26
+	hidden Nugget @18,8
+	hidden Hard Stone @44,15
+	standing GOODRA_HISUI#alpha @alpha-goodra
+		"It wants to hug you. It wants it very much. It weighs as much as a house."
+		fight, boss
+	standing BRONZOR#bronzor @20,19
+		"A BRONZOR has rust on one side and looks at you with the other."
+		fight
+	standing STUNKY#stunky @stunky
+		"A STUNKY has sat down on the only dry spot, and now it is not a good spot any more."
+		fight
+	use wisp-heights(ancient-quarry-one, @wisp-1)
+	use wisp-heights(ancient-quarry-two, @wisp-2)
+	use unown(f, an F, @unown-f)
+	use unown(j, a J, @unown-j)

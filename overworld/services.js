@@ -158,8 +158,17 @@ const BIKE_SHOPS = {
 	MAP_CERULEAN_CITY_BIKE_SHOP: [[9, 3], [9, 4], [8, 3]],
 };
 
+// HISUI has no machines. Whoever you leave behind waits in the PASTURES: the crate in each camp's tent, and the shelf of satchels in
+// the hall of the GALAXY TEAM, are where you write down who comes along (the PC's own page). MAI's tent is a home and has none.
+function hisuiStore(mapId) {
+	if (mapId === 'MAP_HISUI_GALAXY_HALL_1F') return [[12, 7]];
+	return /^MAP_HISUI_\w+_TENT$/.test(mapId || '') && mapId !== 'MAP_HISUI_DEERTRACK_PATH_MAIS_TENT' ? [[4, 4]] : null;
+}
+
 // per-map service spec: sprites to draw + interact zones
 function specFor(mapId) {
+	const store = hisuiStore(mapId);
+	if (store) return { sprites: [], zones: [{ kind: 'pc', tiles: store }], solid: [] };
 	// the DOLL COUNTER (dept_dolls.js): a clerk at 4F's empty second counter spot
 	// sells the dolls MOM buys in Crystal (the port has no Bank of Mom)
 	if (mapId === 'MAP_GOLDENROD_DEPT_STORE_4F') {

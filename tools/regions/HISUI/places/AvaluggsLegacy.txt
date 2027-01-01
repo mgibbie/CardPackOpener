@@ -1,0 +1,55 @@
+place Avalugg's Legacy   kind route, ground LAYOUT_HISUI_AVALUGGS_LEGACY, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	south -> Bonechill Wastes, offset -44
+	west -> Glacier Terrace, offset 0
+	north -> Lake Acuity, offset -28
+	east -> Pearl Settlement, offset -16
+	stairs @perch <-> Top@perch
+	shut @choke-braviary, back up, until braviary won "The wall leans out over you. Even SNEASLER shakes her head. Up there only somebody with wings can go."
+	trainer ISAK pearl-m @28,20, faces left, sees 4
+		AVALUGG_HISUI, BIBAREL
+		meet "A lord stood HERE! A lord so big that when he left he forgot his HAT! That is the HAT!"
+		beaten "Hats off."
+		talk "They say AVALUGG will come back for it one day. I am looking after it. Nobody asked me to."
+	trainer THYRA town-f @30,55, faces left, sees 4
+		PILOSWINE, GLALIE, FROSLASS
+		meet "Walk round it once, and you live a year longer! I have been round FORTY times!"
+		beaten "That cost me two years."
+		talk "My great-grandmother walked round it every day. She lived to be a hundred and eleven. She was never at HOME, though."
+	item Dawn Stone @45,42
+	item Revive @12,39
+	item Ice Heal @4,50
+	hidden Nugget @39,28
+	hidden Dawn Stone @13,57
+	standing MAMOSWINE#alpha @alpha-mamoswine
+		"The snowdrift has tusks. They are older than the lake."
+		fight, boss
+	standing SNEASEL_HISUI#alpha @alpha-sneasel
+		"It sharpens one claw on the ice, slowly, so that you can hear how sharp it is."
+		fight, boss
+	standing BERGMITE#bergmite @bergmite
+		"A BERGMITE sits in the snow as others sit in the sun."
+		fight
+	standing SWINUB#swinub @swinub
+		"A SWINUB looks up out of its hole as if you had rung."
+		fight
+	standing BIBAREL#bibarel @bibarel
+		"A BIBAREL shakes itself dry, and you wet."
+		fight
+	use wisp-ices(avaluggs-legacy-one, @42,8)
+	use wisp-ices(avaluggs-legacy-two, @wisp-2)
+	standing WEAVILE#weavile-home @weavile-home, from sky healed
+		"A WEAVILE breathes out, and the breath falls down and tinkles."
+		fight
+	use unown(t, a T, @unown-t)
+	wild grass: BERGMITE 20, AVALUGG_HISUI 19, PILOSWINE 18, GLALIE 17, BIBAREL 16, SWINUB 15, DRIFBLIM 4, FROSLASS 4, SNORUNT 4, SNOVER 4, ABOMASNOW 4, WEAVILE 4, TITANICE 4
+	wild water: TITANICE 8, BASCULIN 40, SPHEAL 20, SEALEO 8
+	wild rods: TITANICE 8, BASCULIN 40, SPHEAL 20, SEALEO 8
+	room Top   ground LAYOUT_HISUI_AVALUGGS_LEGACY_TOP, kind route, weather sunny
+		read @eternal-ice
+			before valley open: "Ice as blue as an eye. Something in it is ticking, very slowly."
+			before ice brought: "Ice as blue as an eye. You breathe on it, and it does not fog over. You take one splinter. It weighs nothing, and it is colder than anything you have ever held. This must be it." ; set ice brought
+			then: "Ice as blue as an eye. Where you broke off the splinter it has already grown again."
+		read @player
+			before sky healed: "From up here all of the ICELANDS lie at your feet. In the south the mountain, and the hole over it. It looks back."
+			then: "From up here one sees all of HISUI, right to the sea. There is smoke over the village. It is about time for supper."
+		hidden Stardust @21,9

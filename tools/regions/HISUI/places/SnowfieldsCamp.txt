@@ -1,0 +1,89 @@
+place Snowfields Camp   kind route, ground LAYOUT_HISUI_SNOWFIELDS_CAMP, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	south -> Cloudcap Pass, offset -2
+	north -> Whiteout Valley, offset 4
+	door @tent-door -> room Tent
+	sign @camp-post "SNOWFIELDS CAMP." "WIPE YOUR FEET. YES, THE SNOW TOO."
+	person PER team-m#stall @30,18, faces down
+		if electrode calm: "PER. Everything is fresh. Everything here STAYS fresh. That cabbage is from last year." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "PER. Everything is fresh. Everything here STAYS fresh. That cabbage is from last year." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "PER. Everything is fresh. Everything here STAYS fresh. That cabbage is from last year." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	person LAVENTON laventon#snow @laventon, faces left, here if akari ready and not avalugg calm
+		"My ink has frozen! I am writing with a carrot. It is a very ORANGE chapter. Look, no two flakes are the same! I have checked four hundred. I shall need more paper. And more carrot."
+	shut @choke-gaeric, back down, until valley open by GAERIC "HA! A visitor! Nobody walks past GAERIC without getting WARM!"
+	person GAERIC gaeric#mouth @23,2, faces down, here if not valley open
+		"HA! A visitor! Nobody walks past GAERIC without getting WARM!"
+	scene A man without a shirt   once, talk to GAERIC#mouth, if akari ready and not valley open
+		you walk to @23,4
+		GAERIC "You are the one with the four stars! You are SMALL! Splendid! Small ones freeze faster, so they have got to be TOUGHER!"
+		GAERIC "I am GAERIC, warden of the LORD OF THE TUNDRA. Every morning I wash in snow, and every evening I carry a log up the hill. Not because I need the log. Because of the HILL."
+		GAERIC "My lord stands up there and has been breathing storms for three weeks. I shouted at him. I wrestled him. I lost, and he did not even NOTICE that I was there. Do you know what that is like?"
+		GAERIC "Show me that he would notice YOU. Coat off! No? All right. Coat ON. Here we go!"
+		battle GAERIC#mouth (GLALIE, FROSLASS)
+			beaten "HAAA! Now I am WARM!"
+		GAERIC "Listen. You need ETERNAL ICE for the balm. That lies up on top of AVALUGG'S LEGACY, and nobody climbs up there, not even I. One has to FLY. So you need SABI. She is standing on the ledge over there. She is a warden. She is eight."
+		give Full Heal 3
+		set valley open
+		black
+		GAERIC vanishes
+		light
+	person SABI sabi#ledge @sabis-ledge, faces down, here if valley open and not sabi found and not braviary won
+		"SABI knew that you would come. SABI knew that you would be out of breath."
+	scene Somebody who knows already   once, talk to SABI#ledge, if valley open and not sabi found and not braviary won
+		SABI "Hello, {player}. We have not met. But SABI has met YOU. In a dream. You had a bigger nose."
+		SABI "You want to ride on BRAVIARY. SABI says: first you must find us! That is the rule. SABI has just made it up."
+		"She puts two fingers in her mouth and whistles. Something enormous drops out of the sky and does not even land."
+		cry BRAVIARY
+		SABI "The SNOWPOINT TEMPLE! Right at the TOP! Do not look at the statues! No! DO look at the statues!"
+		set sabi found
+		black
+		SABI vanishes
+		light
+	person LIAN lian#dawn @20,19, faces right, here if dawn six and not dawn seven
+		"They are sitting out there in the storm and are WAITING. My fingers are blue. Theirs are as well, but they are always blue."
+	person MELLI melli#dawn @24,20, faces left, here if dawn six and not dawn seven
+		"I am NOT cold. That is an artistic tremble."
+	scene The last crowd   once, talk to LIAN#dawn, if dawn six and not dawn seven
+		you walk to @22,20
+		LIAN "GLALIE, SNORUNT, BERGMITE. Hundreds! They want to go south with the others, and the big one will not let them through. I think it is afraid that they will get WARM."
+		MELLI "I have explained it to him. In verse. He has breathed on my verse."
+		battle wild GLALIE, no catching
+			gone: LIAN "He is stepping aside! Look! He is even holding the door open! Well, if there were one!"
+			ran: LIAN "He is still standing there. MELLI is at the fourth verse." ; end for now
+		black
+		ADAMAN appears at @21,22
+		IRIDA appears at @23,22
+		light
+		ADAMAN "We have been watching from the tent. They go past in rows. The little ones in the middle, the big ones outside, where the wind is."
+		IRIDA "Ours and theirs, in ONE row. Nobody told them that they belong to two clans."
+		ADAMAN "MAI says: the sun comes up over the FIELDLANDS, by DEERTRACK HEIGHTS, and everybody is to be there. EVERYBODY. I have never been so sure that I shall be on time."
+		give Ice Stone ; give Rare Candy 2
+		set dawn seven
+		black
+		LIAN vanishes
+		MELLI vanishes
+		ADAMAN vanishes
+		IRIDA vanishes
+		light
+	trainer SIGNY pearl-f @33,23, faces left, sees 4
+		SNORUNT, LOPUNNY
+		meet "Snowball! ...No, that was a SNORUNT. Sorry! Now it is angry, and you are in the way!"
+		beaten "It is laughing. At ME."
+		talk "One digs a hole, one puts the lamp in, one sits down in it. That is a house. Everything else is showing off."
+	person team-m#n16-21 @16,21, faces right
+		before avalugg calm: "I have counted my toes. All ten. I do it every hour. It gives the day a shape."
+		before sky healed: "The snow is RED. I have written home that it is pretty. I did not want to say anything else."
+		then: "White snow, blue sky, ten toes. I have got nothing to report."
+	item Super Potion @2,17
+	item Ice Heal @40,13
+	hidden Nugget @13,9
+	use fire(@camp-fire)
+	fly @fly-landing
+	standing SNORUNT#snorunt @snorunt
+		"A SNORUNT breathes out, and the breath falls down and tinkles."
+		fight
+	standing BUNEARY#buneary @buneary
+		"A BUNEARY scratches its ear and keeps one eye on your bag."
+		fight
+	use wisp-ices(snowfields-camp-one, @wisp-1)
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

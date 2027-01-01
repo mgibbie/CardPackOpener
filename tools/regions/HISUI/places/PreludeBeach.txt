@@ -1,0 +1,80 @@
+place Prelude Beach   kind route, ground LAYOUT_HISUI_PRELUDE_BEACH, music sinnoh_MUS_DPP_SANDGEM, weather sunny
+	east -> Practice Field, offset -2
+	# Where the ship puts you ashore, and where a village that is afraid of POKeMON keeps its one pier.
+	sign @beach-board "PRELUDE BEACH. PROPERTY OF THE GALAXY TEAM." "NO POKéMON BEYOND THIS SIGN. (SOMEBODY HAS DRAWN A BIDOOF.)"
+	person LAVENTON laventon#pier @32,21, faces left, until laventon met
+		"Stop them!"
+	scene The wrong stars   once, on enter, if not laventon met
+		"The sea was strange tonight. The captain has steered by stars he did not know."
+		"There is no harbour here. No lighthouse. One pier, one hut, and a smell of smoke."
+		"This is HISUI, he says. He has only read the name on very old maps."
+		LAVENTON !
+		LAVENTON "Stop them! Oh, do stop them! They went right between my legs!"
+		LAVENTON "Oh! You are not one of ours. You came in THAT? It has a chimney! Whatever is it cooking?"
+		LAVENTON "Forgive me. LAVENTON, Professor. I am making the first POKéDEX there ever was. It has eleven pages. Nine are drawings of my thumb."
+		LAVENTON "You wear POKé BALLS on your belt like buttons. And they are FULL? And you SLEEP at night?"
+		LAVENTON "Listen. Three little ones broke out of my crate. A ROWLET, a CYNDAQUIL, an OSHAWOTT. They ran up to the practice field."
+		LAVENTON "In the village people are frightened of anything with teeth. If the three get there before us, they will be frightened with pitchforks."
+		LAVENTON "Up the sand, and north! I will run ahead. I run slowly, you will catch up!"
+		set laventon met
+		black
+		LAVENTON vanishes
+		light
+	person team-f#n34-20 @34,20, faces left
+		before three caught: "You came off that ship? On PURPOSE?" "Nobody comes to HISUI on purpose. We all came because somewhere else was worse."
+		before sky healed: "I count the ships. This month it was one, and it was you."
+		then: "Ships come every week now. Somebody has asked me for a TIMETABLE. I do not know what that is."
+	person town-old#n33-28 @33,28, faces left
+		before lilligant calm: "The sea gives and the sea takes. Yesterday it took my bucket."
+		then: "It gave the bucket back. There is a SHELLOS in it. I have bought another bucket."
+	person town-m#n20-20 @20,20, faces down
+		before arcanine calm: "I sit at this end because the other end has the hut, and the hut creaks at night, and laughs."
+		then: "It was a DRIFLOON. It only laughs because the wind tickles it. I bring it raisins."
+	person girl#n30-25 @30,25, faces right, from lilligant calm
+		"We came with the second ship. My mum says we live here now." "Where is the rest of the town? ...Is that ALL of it?"
+	person MIKI boy @miki, faces left, from bridge free
+		before MIKI played: "Shh. In the evening a round purple POKéMON comes to the hut. It has a string. I hold the string and it holds me." "My dad says one must not hold on to it. It would carry me away. Do YOU think it would?"
+		then: "We play tag. I always win, because it is not allowed to let me lose."
+	person DRIFLOON DRIFLOON#hut @drifloon, faces up, from bridge free
+		"It bobs up and down and looks at the boy."
+	scene A string in the evening   once, talk to DRIFLOON#hut, if bridge free
+		you walk to @36,22
+		DRIFLOON ...
+		"The DRIFLOON holds out its string to you. You take it. It pulls, very gently, towards the sea."
+		"You shake your head. It thinks about this. Then it ties the string round the boy's wrist, in a bow, and sits down in the sand beside him."
+		MIKI heart
+		MIKI "It wants to STAY? It does not want to take me along?"
+		MIKI "I found these in the sand when I was waiting. They shine. I think you should have them."
+		give Star Piece
+		set MIKI played
+	person KAMADO kamado#pier @kamado, faces left, here if regigigas calm and not pier match done
+		"The sea is quiet. I am not."
+	scene One more match   once, talk to KAMADO#pier, if regigigas calm and not pier match done
+		you walk to @10,21
+		KAMADO faces you
+		KAMADO "You found me. I come out here when the village sleeps. Since the sky healed it sleeps very well."
+		KAMADO "I lost a village once. POKéMON came down from the hills, and by morning there was only the well. I was the one who counted."
+		KAMADO "So I built another and put a wall round it. And then you came ashore, with six of them on your belt, and everybody began to LAUGH in the evenings."
+		KAMADO "I have wrestled with myself long enough. Now I want to lose properly. With my sleeves up. Against you."
+		battle KAMADO#pier (GOLEM, CLEFABLE, BRAVIARY_HISUI, HERACROSS, SNORLAX)
+			beaten "Ha! There it goes, straight over the edge of the pier!"
+		KAMADO "I meant my pride. It floats, I see. It will come back, a little smaller. That is the right size for it."
+		KAMADO "This was in the nets this morning. A stone with a fist in it. I do not believe in signs, but I can read."
+		give Fist Plate
+		set pier match done
+		KAMADO "COGITA will want to hear of it. Tell her the tea last time was excellent. I was too proud to say so."
+		black
+		KAMADO vanishes
+		light
+	person CHIMECHO CHIMECHO#hut @chimecho, faces down, here if avalugg calm and not chime three
+		"Ding."
+	scene Chime three   once, talk to CHIMECHO#hut, if avalugg calm and not chime three
+		"It hangs under the roof of the hut and dings against the surf. You show it the way up to the village."
+		CHIMECHO vanishes
+		set chime three
+	item Potion @40,27
+	hidden Pearl @23,11
+	use wisp-village(prelude-beach-one, @wisp-1)
+	wild grass: SHELLOS 25, WURMPLE 20, STARLY 20, BUIZEL 10, BLUBBARK 4
+	wild water: BLUBBARK 8, REMORAID 30, SHELLOS 20
+	wild rods: BLUBBARK 8, REMORAID 30, SHELLOS 20

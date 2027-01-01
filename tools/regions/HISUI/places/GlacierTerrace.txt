@@ -1,0 +1,35 @@
+place Glacier Terrace   kind route, ground LAYOUT_HISUI_GLACIER_TERRACE, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	east -> Avalugg's Legacy, offset 0
+	west -> Snowfall Hot Spring, offset 2
+	north -> Lake Acuity, offset 8
+	door @cavern-mouth -> Icepeak Cavern High@mat
+	door @hollow-mouth -> Secret Hollow@mat   closed until sky healed "Blocks of ice, frozen on to one another. No blow helps. They seem to be in a bad mood."
+	trainer ROALD builder @14,36, faces right, sees 4
+		SNOVER, GLISCOR
+		meet "Steps for GIANTS! I have climbed four of them! How many more are there?"
+		beaten "Do not tell me. I would rather not know."
+		talk "Five, they say, and then a wall. I shall live on the fourth one. One can get used to anything."
+	trainer MARIT pearl-f @30,48, faces right, sees 4
+		SNEASEL_HISUI, DRIFBLIM, ABOMASNOW
+		meet "My mother said: never stop on the ice. My father said: always stop on the ice. I am going in CIRCLES!"
+		beaten "Now I am standing."
+		talk "They were both right, as it turned out. It was different ICE."
+	item Revive @33,15
+	item Ice Heal @2,31
+	item Rare Candy @32,58
+	hidden Nugget @8,44
+	hidden Stardust @24,11
+	standing GLISCOR#alpha @alpha-gliscor
+		"It hangs upside down from the edge, as big as a tent. It smiles the right way up."
+		fight, boss
+	standing GLIGAR#gligar @gligar
+		"A GLIGAR looks up out of its hole as if you had rung."
+		fight
+	standing SNOVER#snover @snover
+		"A SNOVER pretends to be a plant. It is a plant. It pretends well."
+		fight
+	standing SNEASEL_HISUI#sneasel @sneasel
+		"A SNEASEL is doing its exercises. It adds you to them."
+		fight
+	use wisp-ices(glacier-terrace-one, @wisp-1)
+	wild grass: GLIGAR 20, AIPOM 19, SNOVER 18, SNEASEL_HISUI 17, ABOMASNOW 16, DRIFLOON 4, DRIFBLIM 4, GLAMEOW 4, PURUGLY 4, SNORUNT 8, GLALIE 8, SNEASLER 4, TERUNDRA 6

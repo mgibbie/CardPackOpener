@@ -1,0 +1,96 @@
+place Diamond Settlement   kind town, ground LAYOUT_HISUI_DIAMOND_SETTLEMENT, music sinnoh_MUS_DPP_HEARTHOME, weather sunny
+	west -> Diamond Heath, offset 0
+	south -> Bolderoll Slope, offset 0
+	east -> Lake Valor, offset -8
+	door @adamans-home-door -> room Adaman's Home
+	door @west-home-door -> room West Home
+	door @south-home-door -> room South Home
+	sign @settlement-post "DIAMOND SETTLEMENT. SEVEN HOMES, ONE STONE." "YOU ARE LATE. COME IN."
+	read @dial-stone
+		before avalugg calm: "A standing stone, as old as the heath. Its shadow points at one of the seven homes. In that one they are just having tea."
+		before sky healed: "The stone has no shadow. The sky is red all round, and the light comes from everywhere. Nobody knows what time it is. People are sitting on the ground."
+		then: "The shadow lies where it ought to lie. Somebody has drawn round it in chalk, out of sheer relief."
+	person diamond-m#n7-10 @7,10, faces down
+		before lilligant calm: "HODIE. That means TODAY. My brother is called TOMORROW. He has not come yet."
+		then: "HODIE. AREZU is back. She has cut everybody's hair, and now nobody knows who is who. It was my BEST today."
+	person diamond-f#n20-20 @20,20, faces left
+		"Two portraits hang in every home, in theirs and in ours. The same two. Nobody remembers who they are. We dust them on Fridays."
+	person diamond-f#n10-28 @10,28, faces right
+		before sky healed: "We pray to the great SINNOH, who made TIME. The PEARL people also pray to the great SINNOH, who made SPACE. One of us is WRONG, and it is them."
+		then: "So there were two. Two of them. Three hundred years of quarrelling, and both were right. I do not know whom to be angry with now."
+	person diamond-m#n20-12 @20,12, faces left
+		before basculegion won: "MINIT. I run messages. From here to the village in two hours and a bit. The bit annoys me."
+		then: "MINIT. Two hours. EXACTLY two hours! The bit is GONE!"
+	person town-old#n8-20 @8,20, faces up
+		"CALENS. I have lived through eighty winters and wasted only one of them. That was the best."
+	person girl#n27-23 @27,23, faces right
+		"If you stand on one leg on the hill at noon, you are your own sundial. I am a quarter to one."
+	person diamond-m#n30-9 @30,9, faces up
+		before sneasler won: "Beyond that ring of cliffs lies LAKE VALOR. We do not climb up. We have a rule: only the one whom SNEASLER carries."
+		then: "So SNEASLER carries you. Then the cliff is yours. Do not wake what sleeps on the isle."
+	trainer VESPER diamond-f @8,33, faces left, sees 4
+		EEVEE, ROSELIA
+		meet "The sun is setting. That is my hour. You should not have come in my hour."
+		beaten "The sun has set on me."
+		talk "My name means evening. My sister is AURORA. We only ever meet at breakfast."
+	trainer QUIN diamond-m @27,33, faces left, sees 4
+		STANTLER, LUXIO
+		meet "Five minutes, five rounds, five POKéMON! I have two! It will be quick!"
+		beaten "It was quick."
+		talk "ADAMAN once beat me in forty seconds. He apologised for the delay."
+	person boy#n8-8 @8,8, faces right
+		"ADAMAN says I may be his successor if I learn to sit still. I do not want to be his successor any more."
+	person diamond-f#n16-27 @16,27, faces left
+		before first dragon calm: "We bake bread by the hourglass in ADAMAN's home. It is a very large hourglass. It is very large bread."
+		then: "I let it bake by eye today. It is a bit burnt. It is the best bread I have ever made."
+	person diamond-m#n24-28 @24,28, faces left
+		"A girl of the PEARL CLAN came by and asked the way. I told her. We talked about the weather. I have not told anybody."
+	person ADAMAN adaman#stone @adaman, faces down, here if sky healed and not adaman thanked
+		"I am standing here and not doing anything. It is an exercise. IRIDA gave it to me."
+	scene With time to spare   once, talk to ADAMAN#stone, if sky healed and not adaman thanked
+		you walk to @14,24
+		ADAMAN "You! Good. Somebody has to beat me today, and everybody here is too polite."
+		ADAMAN "I saw him. Him whom we have prayed to all our lives. He had RED eyes, and he was frightened. Do you know what I thought? I thought: he needs somebody to hold him. And you held him."
+		ADAMAN "Three pages of speech I had written for this. I have left them at home. Let us just fight. Take as long as you like!"
+		battle ADAMAN#stone (UMBREON, VAPOREON, LEAFEON)
+			beaten "How long was that? No! Do not tell me!"
+		ADAMAN "This has lain under the dial stone since before the clan. Blue, and cold, and it ticks. It belongs to HIM. But he comes to see YOU, not us."
+		give Adamant Orb
+		set adaman thanked
+		ADAMAN "Go and see IRIDA as well. She has got the other one. I am to tell you that it is BIGGER. It is not."
+		black
+		ADAMAN vanishes
+		light
+	item PP Up @33,23
+	item Super Potion @31,28
+	hidden Stardust @18,33
+	fly @fly-landing
+	use unown(a, an A, @unown-a)
+	use wisp-mires(diamond-settlement-one, @wisp-1)
+	standing BUDEW#budew @budew
+		"A BUDEW bubbles quietly. Best not to ask with what."
+		fight
+	standing BONSLY#bonsly @bonsly
+		"A BONSLY. You had nearly sat down on it."
+		fight
+	room Adaman's Home   ground LAYOUT_HISUI_DIAMOND_SETTLEMENT_ADAMANS_HOME
+		read @sand-glass
+			before sky healed: "A sand glass as tall as a man. The last grain never falls. It hangs in the middle and glitters."
+			then: "The last grain has fallen. Somebody has turned the glass over. It starts from the beginning."
+		read @rest
+			ask "A bed for guests, with a card on it: EIGHT HOURS. NOT SEVEN. Lie down?"
+				yes: black ; heal ; wait 1 ; light ; "You slept for exactly eight hours. Somebody had put a blanket over you, and a smaller one over each of your POKéMON."
+				no: "The card looks disappointed."
+		person ADAMAN adaman#home @adaman, faces down, here if clans agreed and not (arcanine calm and not cave open) and not (cogita heard and not sky healed) and not (sky healed and not adaman thanked)
+			before lilligant calm: "The Lady of the Ridge is ours, {player}. She dances as if she wanted to shake something off. AREZU looks after her, and AREZU has been gone since the day before yesterday." "The guards on the ridge let nobody up without her. That is my own order. I cannot wait to hear how you get round it."
+			before avalugg calm: "Sit down. I have got four minutes. ...I have got as many as I like. I keep forgetting."
+			before cogita heard: "The COMMANDER writes that we must not take you in. I have read the letter. It was long. I fell asleep over it. I shall read it again next week." ; black ; heal ; light
+			then: "I have begun to learn the flute. IRIDA says that I hurry. She says it with a smile, and that is worse."
+	room West Home   ground LAYOUT_HISUI_CLAN_TENT
+		person diamond-f#n3-5 @3,5, faces right
+			"I keep the calendar. Yesterday I lost a day. I have looked everywhere. Under the bed, too."
+		person town-old#n7-6 @7,6, faces left
+			"My clock is the cat. When she wants to eat it is noon. It is noon seven times a day."
+	room South Home   ground LAYOUT_HISUI_CLAN_TENT
+		person diamond-m#n5-3 @5,3, faces right
+			"I am carving a third portrait. It is a small person with a cap. I do not know why. It just belongs there."

@@ -1,0 +1,45 @@
+place Bogbound Camp   kind route, ground LAYOUT_HISUI_BOGBOUND_CAMP, music sinnoh_MUS_DPP_ROUTE209, weather sunny
+	west -> Scarlet Bog, offset -22
+	west-2 -> Sludge Mound, offset 12
+	south -> Ursa's Ring, offset 0
+	east -> Droning Meadow, offset 0
+	door @tent-door -> room Tent
+	sign @camp-post "BOGBOUND CAMP. CONSTRUCTION CORPS." "IT WAS HIGHER WHEN WE BUILT IT."
+	person FUMI team-f#stall @11,7, faces down
+		if electrode calm: "FUMI. We are on the only dry spot in the south. It is as big as this carpet. Do not step off the carpet." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Dusk Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Max Repel, Escape Rope 1000
+		if lilligant calm: "FUMI. We are on the only dry spot in the south. It is as big as this carpet. Do not step off the carpet." ; sells Poke Ball, Great Ball, Ultra Ball, Heavy Ball, Super Potion, Hyper Potion, Full Heal, Revive, Super Repel, Escape Rope 1000
+		then: "FUMI. We are on the only dry spot in the south. It is as big as this carpet. Do not step off the carpet." ; sells Poke Ball, Great Ball, Heavy Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Revive, Repel, Escape Rope 1000
+	person MALDON builder#chief @maldon, faces left
+		before stunky gone: "MALDON, CONSTRUCTION CORPS. I can build on sand, on rock and on mud. I cannot build on STUNKY. They sit in the store. They have been sitting in the store since Tuesday."
+		then: "The store smells of nothing at all! I stood in it for an hour, just to smell nothing at all!"
+	person ODO builder#mate @17,10, faces left
+		before stunky gone: "ODO. I went in there to fetch a hammer. That was my good coat. I have buried it."
+		then: "ODO. We have planted a little tree where the coat is. It was a good coat."
+	person SKUNTANK SKUNTANK#store @stunky, faces left, here if kleavor calm and not stunky gone
+		"It sits in front of the store, its tail over its head, and looks at you as a landlord looks."
+	scene The landlord of the store   once, talk to SKUNTANK#store, if kleavor calm and not stunky gone
+		"You hold your nose. The SKUNTANK nods. It respects that."
+		battle wild SKUNTANK, no catching
+			gone: "It packs up three STUNKY, one after the other, and moves out. In good order."
+			ran: "It has turned round. You had better go. QUICKLY." ; end for now
+		"MALDON comes out from behind a barrel. He shakes your hand, at arm's length."
+		give Heavy Ball 10 ; give Smoke Ball
+		set stunky gone
+		black
+		SKUNTANK vanishes
+		light
+	person YOJIRO town-m#charm @18,16, faces up
+		before charm found: "YOJIRO. I sank up to here in GAPEJAW BOG and came out again. My charm did not. My mother made it. It is a little bell without a clapper, so that it does not disturb anybody." "It must lie on the west bank, between the sunken houses. I do not dare to go back. Something huge lies there and sleeps. Or it does not sleep."
+		before charm returned: "You have... is that...?" "It still does not ring! That is IT! My mother would have KISSED you. I shall only bow." ; give Soothe Bell ; give Rare Candy ; set charm returned
+		then: "I wear it round my neck now. When it does not ring, I know that everything is all right."
+	item Super Potion @23,4
+	item Potion @1,13
+	hidden Pearl @20,18
+	use fire(@camp-fire)
+	fly @fly-landing
+	use wisp-mires(bogbound-camp-one, @wisp-1)
+	standing CROAGUNK#croagunk @croagunk
+		"A CROAGUNK bows, as one should before a match."
+		fight
+	room Tent   ground LAYOUT_HISUI_CAMP_TENT
+		use tent()

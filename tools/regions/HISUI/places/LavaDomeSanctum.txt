@@ -1,0 +1,21 @@
+place Lava Dome Sanctum   kind cave, ground LAYOUT_HISUI_LAVA_DOME_SANCTUM, music sinnoh_MUS_DPP_ROUTE213
+	door @mat -> Molten Arena@dome-mouth
+	person HEATRAN HEATRAN#dome @heatran, faces down, here if lakes again and not heatran calm
+		"Steel, glowing red, with feet like crosses. It walks along the ceiling. Then it lets itself drop."
+	scene The one who walks on the ceiling   once, talk to HEATRAN#dome, if lakes again and not heatran calm
+		cry HEATRAN
+		"A shell of fire closes round HEATRAN. Your POKéMON cannot get within ten steps of it."
+		choose "Along the wall lie lumps of cool mud, as if somebody had put them there ready." Throw the mud, Blow, Wait till it cools
+			Throw the mud: "It hisses, it stinks, and the fire has got a hole in it! Another one! And another! The shell falls to bits."
+			Blow: "You have warmed it up. It looks almost grateful." ; ask again
+			Wait till it cools: "It has been burning for eight thousand years. You wait for ten minutes. No." ; ask again
+			leave: "You go back towards the cooler end of the hall." ; end for now
+		battle wild HEATRAN, boss, no catching
+			gone: "HEATRAN shakes the last of the mud off. Then it climbs up the wall, turns round three times, like a dog, and lies down on the ceiling."
+			ran: "The shell of fire is closing again." ; end for now
+		"Where it lay there is a plate of grey iron, and it is not even warm."
+		give Iron Plate
+		set heatran calm
+		black
+		HEATRAN vanishes
+		light

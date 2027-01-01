@@ -1,0 +1,95 @@
+place Pearl Settlement   kind town, ground LAYOUT_HISUI_PEARL_SETTLEMENT, music sinnoh_MUS_DPP_SNOWPOINT, weather sunny
+	west -> Avalugg's Legacy, offset 16
+	east -> Heart's Crag, offset 6
+	north -> Snowpoint Temple, offset -16
+	door @iridas-home-door -> room Irida's Home
+	door @terrace-home-door -> room Terrace Home
+	door @upper-home-door -> room Upper Home
+	sign @pearl-post "PEARL SETTLEMENT." "ROOM FOR EVERYBODY. IF THERE IS NOT, WE MOVE UP."
+	read @10,11
+		before avalugg calm: "A warm pool. Steam, and on the edge eleven towels, hung exactly one arm's length apart."
+		then: "A warm pool. On the edge hang eleven towels, and a twelfth one, in blue. It has been hung up crooked. Nobody has put it straight."
+	person PIPPA pearl-f#top @28,21, faces down
+		before avalugg calm: "PIPPA. There is an ABOMASNOW in the WASTES with a hat on. It is MY hat. I do not want it back. I only want to know whether it is keeping its ears warm."
+		then: "It came by yesterday and RETURNED the hat. Washed! It must be frozen through without it. I have knitted it a new one."
+	person DOMINIA pearl-f#low @dominia, faces right
+		before bergmite shown: "DOMINIA. I study BERGMITE. They are all a different size, and that drives me round the bend. If you have got one with you, I should like to put a measuring tape round it."
+		then: "Two hands and a thumb! They all GROW! I had thought there were a great many KINDS! Forty years, and nobody had told me!"
+	scene Two hands and a thumb   once, talk to DOMINIA#low, if BERGMITE in the party and not bergmite shown or AVALUGG_HISUI in the party and not bergmite shown
+		"She puts the tape round it. It holds quite still. Then it breathes out, and the tape snaps in two."
+		give Hard Stone ; give Never Melt Ice
+		set bergmite shown
+	person pearl-m#n13-29 @13,29, faces right
+		before avalugg calm: "HECTAR. Do you know how far it is from my door to yours? That is the most beautiful question there is."
+		before sky healed: "HECTAR. From here to the edge of the red I have counted nine thousand paces. Yesterday it was eleven thousand."
+		then: "HECTAR. From here to the edge of the sky. I have given up. It is BIG ENOUGH."
+	person pearl-f#n32-24 @32,24, faces left
+		"We pray to the great SINNOH, who made SPACE. Where there is no space there is not even time to pray. That is LOGIC."
+	person girl#n26-18 @26,18, faces down
+		before irida thanked: "IRIDA is the youngest leader we have ever had. She practises being strict in front of the mirror. I have seen it. I am her cousin, I am allowed to."
+		then: "IRIDA has laughed out loud, in front of EVERYBODY! Two old men took their hats off."
+	person pearl-m#n8-44 @8,44, faces up
+		"Four terraces, and every one belongs to everybody. In the DIAMOND SETTLEMENT they have got one big circle. We have tried it out. One always bumps into the same people."
+	person town-old#n24-33 @24,33, faces down
+		before avalugg calm: "CALABA was my dance partner. Sixty years ago. She led."
+		then: "CALABA sent me some moss. For my knees, she writes. Not for REMEMBERING, she writes, twice."
+	person boy#n35-20 @35,20, faces left
+		"I can slide from the top to the bottom in ONE go! Mum does not know. Mum is standing behind you, is she not?"
+	person diamond-m#n20-32 @20,32, faces down, from sky healed
+		"They asked me whether I wanted to sit down. I said I only had a minute. They laughed, and brought me SOUP. I have been here since Tuesday."
+	trainer AMBIT pearl-m @26,33, faces left, sees 4
+		AIPOM, DRIFBLIM
+		meet "Eight paces between us! That is a good distance for a fight! NINE would be better! Step BACK!"
+		beaten "Zero paces. I am lying at your feet."
+		talk "In our clan one asks: am I standing in your way? It is a question, and it is also a greeting."
+	person IRIDA irida#terrace @33,13, faces down, here if sky healed and not irida thanked
+		"I have sent everybody down to the lowest terrace. I want ROOM for this."
+	scene Room for both of them   once, talk to IRIDA#terrace, if sky healed and not irida thanked
+		you walk to @33,15
+		IRIDA "There were always two. I had looked at our old picture a thousand times, and there is a second one in the corner, in blue. Somebody had painted a BUSH over it."
+		IRIDA "I have scratched off the bush. ...It was MY grandmother's bush. She will have known."
+		IRIDA "I used to think that a leader has to know. Now I think that a leader has to ask, and then has to stay there until the answer comes. So I am asking you. One more match? Without any reason at all?"
+		battle IRIDA#terrace (ESPEON, FLAREON, GLACEON)
+			beaten "Oh, that was GOOD! That was simply good!"
+		IRIDA "This was in the spring, at the very bottom, as long as there has been the spring. It was pulling all the heat towards it. It belongs to HIM. He is to have it back, through you."
+		give Lustrous Orb
+		set irida thanked
+		IRIDA "ADAMAN has told you that mine is bigger? ...He said it is NOT? Ha! Go back and tell him I have MEASURED."
+		black
+		IRIDA vanishes
+		light
+	item Ice Heal @43,28
+	item Revive @24,51
+	hidden Nugget @12,16
+	fly @fly-landing
+	standing SNOVER#snover @snover
+		"A SNOVER has turned its leaves to the light. You are standing in the light."
+		fight
+	standing BUNEARY#buneary @buneary
+		"A BUNEARY is chewing. It stops chewing. It has seen you."
+		fight
+	use wisp-ices(pearl-settlement-one, @wisp-1)
+	use wisp-ices(pearl-settlement-two, @wisp-2)
+	wild water: GLASLUG 8, BASCULIN 40, SPHEAL 20, SEALEO 8
+	wild rods: GLASLUG 8, BASCULIN 40, SPHEAL 20, SEALEO 8
+	room Irida's Home   ground LAYOUT_HISUI_PEARL_SETTLEMENT_IRIDAS_HOME
+		read @rest
+			ask "Furs up to your knees and a lamp in a shell. Stay the night?"
+				yes: black ; heal ; wait 1 ; light ; "You slept like a stone at the bottom of a warm pond. Somebody has moved the other bed away, so that you have more room."
+				no: "The lamp burns on, pink and quiet."
+		person IRIDA irida#home @irida, faces down, here if arcanine calm and not (cogita heard and not sky healed) and not (sky healed and not irida thanked)
+			before avalugg calm: "GAERIC is the strongest of us all, and he has not slept for three weeks. He thinks nobody notices because he keeps shouting." "Sit down. No, over THERE. There it is warmer."
+			before cogita heard: "I do not know what KAMADO has written. I have used the letter to light the stove. Rest yourself." ; black ; heal ; light
+			then: "I practise doing nothing in particular. ADAMAN is teaching me. He is dreadful at it. We have laughed a lot."
+		read @9,2 "Two portraits hang on the wall. Underneath, in a child's hand: HE HAS GOT MY NOSE."
+	room Terrace Home   ground LAYOUT_HISUI_CLAN_TENT
+		person town-old#n3-7 @3,7, faces right
+			"LATI. I have moved my bed eleven times. In this corner I dream of the sea, in that one of my wife. I sleep in the middle."
+		person pearl-f#n7-6 @7,6, faces left
+			"The tent is round so that nobody has to sit in the corner. We have all been sent to the corner once, somewhere else."
+	room Upper Home   ground LAYOUT_HISUI_CLAN_TENT
+		person pearl-f#n5-7 @5,7, faces down
+			before sky healed: "MONA. My brother CAEL does not sleep. He walks up and down outside, and I lie here and count his steps. So I do not sleep either."
+			before darkrai met: "MONA. CAEL has gone down to your village because of his dreams. Be nice to him. He gets lost on a straight road."
+			then: "MONA. He sleeps! He has written to me. He sits on a cliff in the evenings with a friend who is SHY, he says."
+		read @2,6 "A box full of string, sorted by length. On the lid: TOO SHORT. NEARLY. FAR TOO MUCH."

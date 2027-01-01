@@ -1,0 +1,51 @@
+place Avalanche Slopes   kind route, ground LAYOUT_HISUI_AVALANCHE_SLOPES, music sinnoh_MUS_DPP_ROUTE216, weather sunny
+	north -> Arena's Approach, offset 22
+	door @chamber-mouth -> Ice Column Chamber@mat
+	person KEAKA town-f2#fox @keaka, faces left
+		before journals three: "KEAKA. I am from islands where it never snows. My six white foxes ran off the ship and saw SNOW. Since then I have not existed for them. Five have come back. They only wanted to show me."
+		then: "The sixth has come back as well. It brought a friend. I have got SEVEN now. Do not tell the captain."
+	read @journal-1
+		before journals one: "A torn page, frozen hard. DAY 3. I HAVE SEEN HER AGAIN. SHE STANDS IN THE SNOW AND DOES NOT FREEZE. I WAVED. THE INK IS GETTING STIFF." ; set journals one
+		then: "The place where the first page lay."
+	read @journal-2
+		before journals two: "Another page. DAY 9. I HAVE BROUGHT HER A SHAWL. SHE LAUGHED. IT SOUNDED LIKE A GLASS ONE HAS FLICKED. SHE HAS PUT IT ON. MY HANDS ARE BLUE. I HAVE NEVER BEEN SO WARM." ; set journals two
+		then: "The place where the second page lay."
+	read @journal-3
+		before journals two: "The corner of a page looks out of the ice. Without the one before it, it makes no sense."
+		before journals three: "The last page. DAY 20. IF SOMEBODY FINDS THIS: I HAVE NOT GOT LOST. TELL MY SISTER THAT I HAVE MARRIED. Under it lies a stone, wrapped in a shawl." ; give Dawn Stone ; set journals three
+		then: "Two rows of footprints lead uphill from here. One of them does not go in very deep."
+	trainer ASMUND diamond-m @20,15, faces left, sees 4
+		AMBIPOM, LICKILICKY
+		meet "If you SHOUT here, the whole slope comes down. So let us fight VERY quietly. (Fight!)"
+		beaten "(Ow.)"
+		talk "(The firs all point downhill. They were all standing upright, and then somebody sneezed.)"
+	trainer HELGA pearl-f @27,35, faces left, sees 4
+		GABITE, CHANSEY, PILOSWINE
+		meet "I have slid down here on my BEHIND! Out of the WAY!"
+		beaten "So that is how one stops."
+		talk "Up takes two hours, down takes one minute. My whole life is like that."
+	item Dawn Stone @39,7
+	item Shiny Stone @2,20
+	item Shiny Stone#at-40-35 @40,35
+	item Revive @3,38
+	hidden Nugget @22,39
+	standing GARCHOMP#alpha @alpha-garchomp
+		"Everything else on this slope has gone somewhere else. Now you see why."
+		fight, boss
+	standing AIPOM#aipom @aipom
+		"An AIPOM is chewing. It stops chewing. It has seen you."
+		fight
+	standing HAPPINY#happiny @happiny
+		"A HAPPINY is chewing. It stops chewing. It has seen you."
+		fight
+	standing LICKITUNG#lickitung @lickitung
+		"A LICKITUNG scratches its ear and keeps one eye on your bag."
+		fight
+	standing GIBLE#gible @gible
+		"A GIBLE sniffs at you. It is a deep sniff, with an opinion in it."
+		fight
+	standing SNORUNT#snorunt @snorunt
+		"A SNORUNT breathes out, and the breath falls down and tinkles."
+		fight
+	use wisp-ices(avalanche-slopes-one, @wisp-1)
+	wild grass: AIPOM 20, AMBIPOM 19, HAPPINY 18, CHANSEY 17, BLISSEY 16, LICKITUNG 15, LICKILICKY 14, PILOSWINE 13, GLALIE 12, SWINUB 11, GIBLE 10, GABITE 9, SNORUNT 8, DUSKULL 4, DUSCLOPS 4, FROSLASS 4, SNOPACH 6
