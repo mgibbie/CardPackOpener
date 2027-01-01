@@ -42,29 +42,7 @@
   {"what": "small boulder", "x": 13, "y": 31},
   {"what": "small boulder", "x": 29, "y": 7},
   {"what": "small boulder", "x": 23, "y": 5},
-  {"what": "sign", "x": 12, "y": 30},
-  {"what": "small boulder", "x": 0, "y": 15},
-  {"what": "small boulder", "x": 0, "y": 16},
-  {"what": "small boulder", "x": 0, "y": 23},
-  {"what": "small boulder", "x": 0, "y": 24},
-  {"what": "small boulder", "x": 0, "y": 27},
-  {"what": "small boulder", "x": 0, "y": 28},
-  {"what": "small boulder", "x": 0, "y": 31},
-  {"what": "small boulder", "x": 0, "y": 32},
-  {"what": "small boulder", "x": 0, "y": 33},
-  {"what": "small boulder", "x": 39, "y": 8},
-  {"what": "small boulder", "x": 39, "y": 9},
-  {"what": "small boulder", "x": 39, "y": 10},
-  {"what": "small boulder", "x": 39, "y": 11},
-  {"what": "small boulder", "x": 39, "y": 12},
-  {"what": "small boulder", "x": 39, "y": 17},
-  {"what": "small boulder", "x": 39, "y": 22},
-  {"what": "small boulder", "x": 39, "y": 23},
-  {"what": "small boulder", "x": 39, "y": 26},
-  {"what": "small boulder", "x": 39, "y": 27},
-  {"what": "small boulder", "x": 39, "y": 32},
-  {"what": "small boulder", "x": 39, "y": 33},
-  {"what": "small boulder", "x": 24, "y": 0}
+  {"what": "sign", "x": 12, "y": 30}
  ],
  "exits": [
   {"side": "left", "from": 10, "to": 12},
@@ -73,7 +51,7 @@
  ],
  "people": [
   {"x": 13, "y": 29, "who": "EXPERT_M", "faces": "up"},
-  {"x": 29, "y": 17, "who": "PSYCHIC_F", "faces": "right"}
+  {"x": 29, "y": 17, "who": "SINNOH_PSYCHIC_F", "faces": "right"}
  ],
  "items": [
   {"x": 37, "y": 14, "item": "SPELL_TAG"},

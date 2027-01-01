@@ -34,12 +34,9 @@
   {"what": "driftwood", "x": 25, "y": 27},
   {"what": "driftwood", "x": 27, "y": 8},
   {"what": "shells", "x": 19, "y": 24},
-  {"what": "shells", "x": 28, "y": 18},
   {"what": "shells", "x": 22, "y": 16},
   {"what": "pebbles", "x": 14, "y": 17},
-  {"what": "pebbles", "x": 11, "y": 7},
   {"what": "pebbles", "x": 24, "y": 21},
-  {"what": "boulder", "x": 12, "y": 22},
   {"what": "small boulder", "x": 8, "y": 22},
   {"what": "small boulder", "x": 18, "y": 22},
   {"what": "small boulder", "x": 31, "y": 8},
@@ -47,26 +44,14 @@
   {"what": "crate", "x": 18, "y": 19},
   {"what": "dune", "x": 20, "y": 29},
   {"what": "sign", "x": 15, "y": 10},
-  {"what": "small boulder", "x": 5, "y": 0},
-  {"what": "small boulder", "x": 14, "y": 0},
-  {"what": "small boulder", "x": 37, "y": 0},
-  {"what": "small boulder", "x": 38, "y": 0},
-  {"what": "small boulder", "x": 39, "y": 0},
-  {"what": "small boulder", "x": 40, "y": 0},
-  {"what": "small boulder", "x": 0, "y": 31},
-  {"what": "small boulder", "x": 1, "y": 31},
-  {"what": "small boulder", "x": 2, "y": 31},
-  {"what": "small boulder", "x": 3, "y": 31},
-  {"what": "small boulder", "x": 4, "y": 31},
-  {"what": "small boulder", "x": 5, "y": 31},
-  {"what": "small boulder", "x": 6, "y": 31},
-  {"what": "small boulder", "x": 7, "y": 31},
-  {"what": "small boulder", "x": 8, "y": 31},
+  {"what": "boulder", "x": 27, "y": 30},
   {"what": "small boulder", "x": 9, "y": 31},
-  {"what": "small boulder", "x": 26, "y": 31},
-  {"what": "small boulder", "x": 27, "y": 31},
-  {"what": "small boulder", "x": 28, "y": 31},
-  {"what": "small boulder", "x": 29, "y": 31}
+  {"what": "small boulder", "x": 14, "y": 0},
+  {"what": "boulder", "x": 0, "y": 30},
+  {"what": "boulder", "x": 3, "y": 30},
+  {"what": "boulder", "x": 6, "y": 30},
+  {"what": "small boulder", "x": 2, "y": 31},
+  {"what": "small boulder", "x": 5, "y": 31}
  ],
  "exits": [
   {"side": "down", "from": 10, "to": 25},
@@ -95,8 +80,8 @@
   {"what": "open share", "why": "an open shore"}
  ],
  "plan": [
-  "......mmmmmmmm......................hhhh~www",
-  "......mmmmmmmm......................hhhh~www",
+  "......mmmmmmmm......................hhhhwwww",
+  "......mmmmmmmm......................hhhhwwww",
   "......mmmmmmmm......................hhhh~www",
   ".......mmmmmmm......................hhh~wwww",
   ".......mmmmmmm.....b..........hhhhhhhhh~wwww",
@@ -126,6 +111,6 @@
   ".........bbbddddbbbbhhhhhhhhh~wwwwwwwwwwwwww",
   ".........bbbddddbbbbbbbbbbbbb~wwwwwwwwwwwwww",
   ".........bbbbbbbbbbbbbbbbbbbb~wwwwwwwwwwwwww",
-  ".........bbbbbbbbbbbbbbbbbbbb~wwwwwwwwwwwwww"
+  ".........bbbbbbbbbbbbbbbbbbbbwwwwwwwwwwwwwww"
  ]
 }

@@ -39,18 +39,7 @@
   {"what": "reeds", "x": 19, "y": 16},
   {"what": "reeds", "x": 21, "y": 27},
   {"what": "lily pads", "x": 24, "y": 37},
-  {"what": "reeds", "x": 23, "y": 40},
-  {"what": "small boulder", "x": 0, "y": 36},
-  {"what": "small boulder", "x": 0, "y": 37},
-  {"what": "small boulder", "x": 29, "y": 32},
-  {"what": "small boulder", "x": 29, "y": 33},
-  {"what": "small boulder", "x": 29, "y": 34},
-  {"what": "small boulder", "x": 29, "y": 37},
-  {"what": "small boulder", "x": 29, "y": 38},
-  {"what": "small boulder", "x": 29, "y": 41},
-  {"what": "small boulder", "x": 29, "y": 42},
-  {"what": "small boulder", "x": 21, "y": 0},
-  {"what": "small boulder", "x": 27, "y": 43}
+  {"what": "reeds", "x": 23, "y": 40}
  ],
  "exits": [
   {"side": "down", "from": 4, "to": 17},
@@ -104,16 +93,16 @@
   "TT...f..TT.ddd..TTTTpppppp..TT",
   "TT......TT..ddd.TTTTpppppp..TT",
   "TTTT....,,,.ddd.....pppppp....",
-  "TTTT..,,,,,.ddd......ppppp.TT.",
-  "TTTT.,,,,,.ddd....TT.ppppp.TT.",
+  "TTTT..,,,,,.ddd......ppppp..TT",
+  "TTTT.,,,,,.ddd....TT.ppppp..TT",
   "TTTT.,,,,.ddd.....TT.ppppp..TT",
-  ".TTTT.,,,.ddTT.......ppppp..TT",
-  ".TTTT....dddTT.......ppppppTT.",
-  "TTTT.TTTTddd,,,...TT.ppppppTT.",
+  "TT.TT.,,,.ddTT.......ppppp..TT",
+  "TT.TT....dddTT.......pppppp.TT",
+  "TTTT.TTTTddd,,,...TT.pppppp.TT",
   "TTTT.TTTTddd.,,,,,TT.pppppp.TT",
   "TTTTTT...ddd.,,,,,,TTpppppp.TT",
-  "TTTTTT...ddd..,,,,.TT.pppppTT.",
-  "TTTT.....ddd......TTTTpppppTT.",
+  "TTTTTT...ddd..,,,,.TT.ppppp.TT",
+  "TTTT.....ddd......TTTTppppp.TT",
   "TTTT.....ddd......TTTTppppp.TT"
  ]
 }

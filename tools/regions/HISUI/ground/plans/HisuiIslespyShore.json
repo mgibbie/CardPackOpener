@@ -45,11 +45,7 @@
   {"what": "small boulder", "x": 42, "y": 18},
   {"what": "small boulder", "x": 11, "y": 17},
   {"what": "sign", "x": 9, "y": 15},
-  {"what": "small boulder", "x": 0, "y": 2},
-  {"what": "small boulder", "x": 0, "y": 3},
-  {"what": "small boulder", "x": 0, "y": 4},
-  {"what": "small boulder", "x": 0, "y": 17},
-  {"what": "small boulder", "x": 0, "y": 18}
+  {"what": "small boulder", "x": 0, "y": 4}
  ],
  "exits": [
   {"side": "left", "from": 5, "to": 16},
@@ -91,8 +87,8 @@
  "plan": [
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "~~~~~wwwwwwwwwwwwwwwwwwwwwwwwDDDDDDDDwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "w~~~~wwwwwwwwwwwwwwwwwwwwwwwwDDDDDDDDwwwwwwwwwwwwwwwwwwwwwwwwwww",
   ".........wwwwwwwwwwwwwwwwwwwwD......DDDDDDDDwwwwwwwwwwwwwwwwwwww",
   "dddd.....~wwwwwwwwwwwwwwwwwwwD.............Dwwwwwwwwwwwwwwwwwwww",
   "ddddd....~~~~wwwwwwwwwwwwwwwwD.............Dwwwwwwww~~~~~~~~~~~~",

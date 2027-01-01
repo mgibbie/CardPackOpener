@@ -62,9 +62,7 @@
   {"what": "small needle of rock in the sea", "x": 80, "y": 31},
   {"what": "small needle of rock in the sea", "x": 10, "y": 33},
   {"what": "small needle of rock in the sea", "x": 66, "y": 18},
-  {"what": "small boulder", "x": 0, "y": 8},
-  {"what": "small boulder", "x": 0, "y": 9},
-  {"what": "small boulder", "x": 0, "y": 10}
+  {"what": "small boulder", "x": 0, "y": 9}
  ],
  "exits": [
   {"side": "left", "from": 11, "to": 18},

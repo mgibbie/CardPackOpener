@@ -57,11 +57,7 @@
   {"what": "small needle of rock in the sea", "x": 35, "y": 31},
   {"what": "small needle of rock in the sea", "x": 61, "y": 32},
   {"what": "small needle of rock in the sea", "x": 12, "y": 29},
-  {"what": "small boulder", "x": 0, "y": 35},
-  {"what": "small boulder", "x": 0, "y": 36},
-  {"what": "small boulder", "x": 0, "y": 37},
-  {"what": "small boulder", "x": 0, "y": 38},
-  {"what": "small boulder", "x": 0, "y": 39}
+  {"what": "small boulder", "x": 0, "y": 35}
  ],
  "exits": [
   {"side": "right", "from": 29, "to": 37},
@@ -102,18 +98,18 @@
   "wwwwwwwuuuuuuuuuuuuuyyyyyuuuwwuuyuuuuuuuuuuuuuuuuyyyuuuwwwuuuuuuuyyyyyuuuuuwwwwwwwwuwwwwuuuuuuuuwwwwwwwwwwww",
   "wwwwwwuuyuuuuuuubbbuuuuuuuuuuuuuuubbbbbbbbbbbbbbuuuuyyuuwuuuyyyyyuuuuuuuuuuuwwwwuuuuuuuuuuyyyyyuuuuuuwwwwwww",
   "wwwwwuuuuubbbbbbbbbbbbbbuuuyyyyubbbbbbbbbbbbbbbbbbbuuuuuwuyuuuuuuubbbuuuuuuuuwwwuuuuuyyyuuuuuuuuuuuuuuwwwwww",
-  "wwwwwuuubbbbbbbbmmmbbbbbbbuuuuuubbbbmmmmmmmmmmbbbbbbuuuuuuyub;;;bbbbbbbbbbuuuuuuuuuuuuuuubbbbbbuuuuuuuuwwwww",
+  "wwwwwuuubbbbbbbbmmmbbbbbbbuuuuuubbbbmmmmmmmmmmbbbbbbuuuuuuyubbbbbbbbbbbbbbuuuuuuuuuuuuuuubbbbbbuuuuuuuuwwwww",
   "wwwwwuuubbbmmmmmmmmmmmmbbbbbbuubbbmmmmmmmmmmmmmmmbbbbbuyyyuub;;;bbmmmbbbbbbuuyyyuuuubbbbbbbbbbbbbbbbuuuuwwww",
   "wwwwwuuubmmmmmmmmmmmmmmmbbbbbuubbmmmmmmmmmmmmmmmmmbbbbuuuuubb;mmmmmmmmmmmbbbuuuuubbbbbbbbmmmmmbbbbbbbuyuwwww",
   "wwwwwuyubbmmmmmmmmmmmmmmmbbbbbbbbmmmmmmmmmmmmmmmmmmmbbuubbbbmmmmmmmmmmmmmmbbbbbuubbbbbmmmmmmmmmmmbbbbuyuuuww",
   "wwwwwuyummmmmmmmmmmmmmmmmbbbbbbmmmmmmmmmmmmmmmmmmmmmbbbbbbbmmmmmmmmmmmmmmmbbbbbuubbbmmmmmmmmmmmmmmmbbuuyyuuw",
   "wwwwwuyummmmmmmmmmmmmmmmmbbbbbbmmmmmmmmmmmmmmmmmmmmmbbbbbbbbmmmmmmmmmmmmmmmmbbbuubbmmmmmmmmmmmmmmmmbbbuuuuuu",
-  "wwwwwuyub;;mmmmmmmmmmmmmmmbbbbbbbmmmmmmmmmmmmmmmmmbbbbbbbbmmmmmmmmmmmmmmmmmmbbbuubbmmmmmmmmmmmmmmmmmmbbbuuuu",
-  "wwwwwuuuu;;;mmmmmmmmmmmmmbbbbuubbbmmmmmmmmmmmmmmmbbbuuuubbbbbmmmmmmmmmmmmmmbbbbbbbbmmmmmmmmmmmmmmmmmmbbbuyuw",
-  "wwwwwwuyu;;;;;;bbbbbbbbbbbbbuuuubbbbmmmmmmmmmmmmmbbuuyyuuubbbbmmmmmmmmmmmmbbbbbbbbbbmmmmmmmmmmmmmmmbbbbuuuuw",
-  "wwwwwwuyubbbbbbbbbbbbbbbbbuuuuyuubbbbbbb;;;;;;;;bbuuuuuuuuubbbbbbbbbbbbbbbbuuuuubbbbbbmmmmmmmmmmm;;;bbbuuuww",
-  "wwwwwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuubbbbbb;;;;;uuuuyuwwuuuuubbbbbbbbbbbbbbuuyyyuubbbbbbbbbbbb;;;;;bbbbuuuuww",
-  "wwwwwwwuuuyyyyyyyyyyuuuuuyyuuwwuuyyuuuuuuuuuuuuuyyuuuwwuwuuuuuuuuuuuuuuuuuuuuuuuuuubbbbbbbbbbb;;;bbuuuuuuwww",
+  "wwwwwuyubb;mmmmmmmmmmmmmmmbbbbbbbmmmmmmmmmmmmmmmmmbbbbbbbbmmmmmmmmmmmmmmmmmmbbbuubbmmmmmmmmmmmmmmmmmmbbbuuuu",
+  "wwwwwuuuub;;mmmmmmmmmmmmmbbbbuubbbmmmmmmmmmmmmmmmbbbuuuubbbbbmmmmmmmmmmmmmmbbbbbbbbmmmmmmmmmmmmmmmmmmbbbuyuw",
+  "wwwwwwuyub;;;;;bbbbbbbbbbbbbuuuubbbbmmmmmmmmmmmmmbbuuyyuuubbbbmmmmmmmmmmmmbbbbbbbbbbmmmmmmmmmmmmmmmbbbbuuuuw",
+  "wwwwwwuyubbbbbbbbbbbbbbbbbuuuuyuubbbbbbb;;;;;;bbbbuuuuuuuuubbbbbbbbbbbbbbbbuuuuubbbbbbmmmmmmmmmmm;;;bbbuuuww",
+  "wwwwwwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuubbbbbbbbbbbuuuuyuwwuuuuubbbbbbbbbbbbbbuuyyyuubbbbbbbbbbbb;;;;;bbbbuuuuww",
+  "wwwwwwwuuuyyyyyyyyyyuuuuuyyuuwwuuyyuuuuuuuuuuuuuyyuuuwwuwuuuuuuuuuuuuuuuuuuuuuuuuuubbbbbbbbbbbbbbbbuuuuuuwww",
   "wwwwwwwwuuyuuuuuuuuuuuuuuyuuwwwwuyyuuuuuyyyyyyyyyyuuwwwwwwuuyyyyyuuuuuyyyyuuwwwuuuuuuuuuuuuuuuuuuuuuyyyuwwww",
   "wwwwwwwwuuuuwwwwwwwwuuuuuuuwwwwwuuuuuuuuuuuuuuuuuuuwwwwwwwwuuuuuuuuuuuuuuuuwwwwwuuuuuyyyyyyyyyyuuuuuyyuuwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwuwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwuuuuuuuuuuuuuyyuuuuuuuuwwwww",
@@ -129,9 +125,9 @@
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwC.......Cwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "CCCCCCCCCCCCCCCCCCCwwwwwwwwwwwwwwwwwwwC.......Cwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "..................CwwwwwwwwwwwwwwwwwwwC.......CCCCCCCCCCCCCCCCCCCCCwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "..................CCCCCCCCCCCCCCCCCCCCC...........................Cwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-  ".....,,,,,,................,,,,,..................................CCCCCCCCCCCCCCCCCCCCCCCwwwwwwwwwwwwwwwwwww",
-  "....,,,,,,................,,,,,,,.........................................,,,,,,,.......Cwwwwwwwwwwwwwwwwwww",
-  "........................................................................................CCCCCCCCCCCCCCCCCCCC"
+  "TT................CCCCCCCCCCCCCCCCCCCCC...........................Cwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "TT...,,,,,,................,,,,,..................................CCCCCCCCCCCCCCCCCCCCCCCwwwwwwwwwwwwwwwwwww",
+  "TT..,,,,,,................,,,,,,,.........................................,,,,,,,.......Cwwwwwwwwwwwwwwwwwww",
+  "TT......................................................................................CCCCCCCCCCCCCCCCCCCC"
  ]
 }

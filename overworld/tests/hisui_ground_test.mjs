@@ -62,6 +62,16 @@ for (const f of planFiles) {
 }
 none(strange, `every plan is the plan of a laid map (${planFiles.length})`);
 none([...drawings(laid)].filter(l => !planned.has(l)), 'and every laid map has its plan');
+// The Mac's maps first shut their edges with one small boulder after another: 1,550 of them on 66 maps, up to 37 in a row, a dotted line in the game.
+// An edge is shut by trees, deep water, a cliff or a group of stones of mixed size (Plans/regions/HISUI.md, "How an edge is shut"). Four in a row may stand.
+const ruled = [];
+for (const f of planFiles) {
+	const { plan, stamps = [] } = json(`plans/${f}`), h = plan.length, w = Math.max(...plan.map(r => r.length)), stones = new Set(stamps.filter(s => s.what.startsWith('small boulder')).map(s => `${s.x},${s.y}`));
+	const line = (n, at) => { for (let i = 0, run = 0; i < n; i++) if (stones.has(at(i).join())) { if (++run === 5) ruled.push(`${f.slice(0, -5)}: five or more from ${at(i - 4).join()}`); } else run = 0; };
+	for (const y of [0, 1, h - 2, h - 1]) line(w, x => [x, y]);
+	for (const x of [0, 1, w - 2, w - 1]) line(h, y => [x, y]);
+}
+none(ruled, 'no edge of a map is shut by a ruled row of small boulders');
 const later = places.filter(m => !laid.includes(m)), by = {};
 for (const m of later) (by[m.place] ??= []).push(m);
 console.log(whole ? '      every map of the region is laid' : `      not laid yet: ${later.length} places on ${drawings(later).size} maps (${Object.entries(by).map(([p, l]) => `${p} ${l.length}`).join(', ')}). They are checked as they come`);

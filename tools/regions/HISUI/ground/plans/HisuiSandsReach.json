@@ -45,16 +45,7 @@
   {"what": "pebbles", "x": 33, "y": 4},
   {"what": "dune", "x": 30, "y": 41},
   {"what": "sign", "x": 26, "y": 41},
-  {"what": "small boulder", "x": 11, "y": 43},
-  {"what": "small boulder", "x": 12, "y": 43},
-  {"what": "small boulder", "x": 13, "y": 43},
-  {"what": "small boulder", "x": 14, "y": 43},
-  {"what": "small boulder", "x": 15, "y": 43},
-  {"what": "small boulder", "x": 34, "y": 43},
-  {"what": "small boulder", "x": 35, "y": 43},
-  {"what": "small boulder", "x": 36, "y": 43},
-  {"what": "small boulder", "x": 37, "y": 43},
-  {"what": "small boulder", "x": 38, "y": 43}
+  {"what": "small boulder", "x": 15, "y": 43}
  ],
  "exits": [
   {"side": "down", "from": 16, "to": 33},
@@ -125,7 +116,7 @@
   "wwwwwwwww~~~~bbbbbbb..........bbbbbbbb~~~~wwwwwwwwww",
   "wwwwwwwwww~~~bbbbbb;;;;;bbbbbbbbbbbbbb~~wwwwwwwwwwww",
   "wwwwwwwwww~~~~bbbb;;;;;;bbbbbbbbbbbbbb~~wwwwwwwwwwww",
-  "wwwwwwwwwww~~~bbb;;;;;;;bbbbbbbbbbbbb~~~wwwwwwwwwwww",
-  "wwwwwwwwwww~~~bbbbbbbbbbbbbbbbbbbbb~~~~wwwwwwwwwwwww"
+  "wwwwwwwwwwww~wbbb;;;;;;;bbbbbbbbbbbbbw~~wwwwwwwwwwww",
+  "wwwwwwwwwwwwwwbbbbbbbbbbbbbbbbbbbbbwwwwwwwwwwwwwwwww"
  ]
 }

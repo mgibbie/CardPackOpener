@@ -22,7 +22,6 @@
   {"what": "tree with berries", "x": 43, "y": 30},
   {"what": "boulder", "x": 20, "y": 12},
   {"what": "boulder", "x": 41, "y": 18},
-  {"what": "small boulder", "x": 12, "y": 20},
   {"what": "small boulder", "x": 33, "y": 29},
   {"what": "small boulder", "x": 28, "y": 13},
   {"what": "small boulder", "x": 31, "y": 44},
@@ -30,8 +29,7 @@
   {"what": "pebbles", "x": 38, "y": 21},
   {"what": "pebbles", "x": 44, "y": 25},
   {"what": "pebbles", "x": 19, "y": 36},
-  {"what": "sign", "x": 18, "y": 4},
-  {"what": "small boulder", "x": 10, "y": 0}
+  {"what": "sign", "x": 18, "y": 4}
  ],
  "exits": [
   {"side": "down", "from": 24, "to": 26},

@@ -95,7 +95,8 @@ class Land(Base):
             y += 2; k += 1
     def loose(s, stamps, what, spots): stamps += [st(what, x, y) for x, y in spots]
     def rim(s, side, open_, solid='TWnCRKp', what='small boulder', stamps=None):
-        """plugs what is left walkable in the edge row or column outside the openings [(from, to)]"""
+        """plugs what is left walkable in the edge row or column outside the openings [(from, to)]. For a hole of one to four squares only:
+        a longer stretch is shut by trees, deep water, a cliff or stones of mixed size, or it looks like a dotted line (hisui_ground_test fails on five in a row)"""
         n = s.h if side in ('left', 'right') else s.w; done = []
         taken = {(q['x'], q['y']) for q in stamps or []}
         for i in range(n):

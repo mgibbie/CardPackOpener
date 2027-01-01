@@ -38,24 +38,8 @@
   {"what": "sign", "x": 5, "y": 12},
   {"what": "pebbles", "x": 15, "y": 12},
   {"what": "pebbles", "x": 27, "y": 21},
-  {"what": "small boulder", "x": 0, "y": 3},
-  {"what": "small boulder", "x": 0, "y": 4},
-  {"what": "small boulder", "x": 0, "y": 5},
-  {"what": "small boulder", "x": 0, "y": 6},
-  {"what": "small boulder", "x": 0, "y": 7},
-  {"what": "small boulder", "x": 0, "y": 8},
   {"what": "small boulder", "x": 0, "y": 9},
-  {"what": "small boulder", "x": 0, "y": 10},
-  {"what": "small boulder", "x": 0, "y": 23},
-  {"what": "small boulder", "x": 0, "y": 24},
-  {"what": "small boulder", "x": 0, "y": 25},
-  {"what": "small boulder", "x": 31, "y": 6},
-  {"what": "small boulder", "x": 31, "y": 7},
-  {"what": "small boulder", "x": 31, "y": 8},
-  {"what": "small boulder", "x": 31, "y": 23},
-  {"what": "small boulder", "x": 31, "y": 24},
-  {"what": "small boulder", "x": 31, "y": 25},
-  {"what": "small boulder", "x": 31, "y": 26}
+  {"what": "small boulder", "x": 31, "y": 24}
  ],
  "exits": [
   {"side": "left", "from": 11, "to": 22},
@@ -63,7 +47,7 @@
  ],
  "people": [
   {"x": 4, "y": 17, "who": "HIKER", "faces": "right"},
-  {"x": 26, "y": 14, "who": "PSYCHIC_F", "faces": "left"}
+  {"x": 26, "y": 14, "who": "SINNOH_PSYCHIC_F", "faces": "left"}
  ],
  "items": [
   {"x": 8, "y": 12, "item": "PEARL"},
@@ -82,12 +66,12 @@
  "plan": [
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-  "~~~~~~wwwww~~~w~~~~~~~ww~wwwwwww",
-  "gg~~~~~~~~~~~~~~~~~~~~~~~~www~~w",
-  "gggggg~~~~~ggg~ggggggg~~g~~~~~~~",
-  "gggggggggggggggggggggggggg~~~gg~",
+  "wwwwwwwwwwwwwwwww~~~~~~wwwwwwwww",
+  "wwwwwwwwwwwww~~~~~~~~~~~~wwwwwww",
+  "w~~~~~wwwww~~~~~ggggggg~~wwwwwww",
+  "gg~~~~~~~~~~~~~ggggggggg~~www~~w",
+  "gggggg~~~~~gggggggggggggg~~~~~ww",
+  "gggggggggggggggggggggggggg~~~~~w",
   "bbbbggggggggggggggggggggggggbbbb",
   "bbbbggggggggggggggggggggggggbbbb",
   "bbbbbgggggggggggggggggggggggbbbb",

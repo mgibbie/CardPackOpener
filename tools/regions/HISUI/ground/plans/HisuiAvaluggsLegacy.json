@@ -4,9 +4,7 @@
  "kind": "wild place",
  "sheet": ["hoenn", "HisuiGlacier"],
  "stamps": [
-  {"what": "small boulder", "x": 1, "y": 0},
   {"what": "small boulder", "x": 1, "y": 1},
-  {"what": "small boulder", "x": 7, "y": 0},
   {"what": "small boulder", "x": 7, "y": 1},
   {"what": "great fall (~)", "x": 2, "y": 2},
   {"what": "upright edge of a block, left", "x": 14, "y": 46},
@@ -38,28 +36,11 @@
   {"what": "small boulder", "x": 39, "y": 33},
   {"what": "small boulder", "x": 5, "y": 57},
   {"what": "small boulder", "x": 33, "y": 24},
-  {"what": "small boulder", "x": 0, "y": 6},
-  {"what": "small boulder", "x": 0, "y": 7},
-  {"what": "small boulder", "x": 0, "y": 8},
-  {"what": "small boulder", "x": 0, "y": 9},
-  {"what": "small boulder", "x": 0, "y": 10},
-  {"what": "small boulder", "x": 0, "y": 12},
-  {"what": "small boulder", "x": 0, "y": 13},
-  {"what": "small boulder", "x": 0, "y": 34},
-  {"what": "small boulder", "x": 0, "y": 54},
-  {"what": "small boulder", "x": 47, "y": 8},
-  {"what": "small boulder", "x": 47, "y": 29},
-  {"what": "small boulder", "x": 47, "y": 30},
-  {"what": "small boulder", "x": 47, "y": 31},
-  {"what": "small boulder", "x": 47, "y": 32},
-  {"what": "small boulder", "x": 47, "y": 33},
-  {"what": "small boulder", "x": 47, "y": 34},
-  {"what": "small boulder", "x": 47, "y": 35},
-  {"what": "small boulder", "x": 47, "y": 36},
-  {"what": "small boulder", "x": 3, "y": 61},
+  {"what": "small boulder", "x": 1, "y": 0},
+  {"what": "small boulder", "x": 7, "y": 0},
   {"what": "small boulder", "x": 21, "y": 61},
-  {"what": "small boulder", "x": 41, "y": 61},
-  {"what": "small boulder", "x": 42, "y": 61}
+  {"what": "small boulder", "x": 47, "y": 8},
+  {"what": "small boulder", "x": 47, "y": 36}
  ],
  "exits": [
   {"side": "down", "from": 4, "to": 15},
@@ -300,7 +281,7 @@
   "TTC.....dddd..,,,..........................C..TT",
   "TTC....ddddd.,,,,...CCCCCCCCCCCCCCCCCCCCC..C..TT",
   "TTC....ddddd,,,,,,..C...................C..C..TT",
-  "TTC....ddddd,,,,TTTTC.TTTTTTTTTTTTTTTTTTC..CTTTT",
-  "TTC....ddddd....TTTTC.TTTTTTTTTTTTTTTTTTC..CTTTT"
+  "TTC....ddddd,,,,TTTTC.TTTTTTTTTTTTTTTTTTCTTCTTTT",
+  "TTC....ddddd....TTTTC.TTTTTTTTTTTTTTTTTTCTTCTTTT"
  ]
 }

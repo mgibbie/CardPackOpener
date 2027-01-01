@@ -42,8 +42,7 @@
   {"what": "crate", "x": 39, "y": 39},
   {"what": "bush", "x": 12, "y": 33},
   {"what": "bush", "x": 8, "y": 24},
-  {"what": "small boulder", "x": 16, "y": 0},
-  {"what": "small boulder", "x": 30, "y": 0}
+  {"what": "small boulder", "x": 16, "y": 0}
  ],
  "exits": [
   {"side": "up", "from": 22, "to": 24},

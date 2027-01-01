@@ -33,17 +33,7 @@
   {"what": "pebbles", "x": 22, "y": 27},
   {"what": "small boulder", "x": 22, "y": 21},
   {"what": "bush", "x": 17, "y": 31},
-  {"what": "sign", "x": 25, "y": 35},
-  {"what": "small boulder", "x": 0, "y": 10},
-  {"what": "small boulder", "x": 0, "y": 11},
-  {"what": "small boulder", "x": 0, "y": 12},
-  {"what": "small boulder", "x": 0, "y": 13},
-  {"what": "small boulder", "x": 0, "y": 16},
-  {"what": "small boulder", "x": 0, "y": 17},
-  {"what": "small boulder", "x": 39, "y": 6},
-  {"what": "small boulder", "x": 39, "y": 39},
-  {"what": "small boulder", "x": 16, "y": 0},
-  {"what": "small boulder", "x": 17, "y": 0}
+  {"what": "sign", "x": 25, "y": 35}
  ],
  "exits": [
   {"side": "down", "from": 10, "to": 23},

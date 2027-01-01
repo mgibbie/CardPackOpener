@@ -30,16 +30,8 @@
   {"what": "pebbles", "x": 32, "y": 9},
   {"what": "boulder", "x": 16, "y": 31},
   {"what": "sign", "x": 4, "y": 18},
-  {"what": "small boulder", "x": 0, "y": 18},
-  {"what": "small boulder", "x": 0, "y": 24},
-  {"what": "small boulder", "x": 0, "y": 25},
   {"what": "small boulder", "x": 35, "y": 2},
-  {"what": "small boulder", "x": 35, "y": 17},
-  {"what": "small boulder", "x": 35, "y": 18},
-  {"what": "small boulder", "x": 35, "y": 21},
-  {"what": "small boulder", "x": 35, "y": 22},
-  {"what": "small boulder", "x": 35, "y": 37},
-  {"what": "small boulder", "x": 34, "y": 37}
+  {"what": "small boulder", "x": 35, "y": 18}
  ],
  "exits": [
   {"side": "left", "from": 19, "to": 21},
@@ -88,11 +80,11 @@
   "..TT........ffff........d,,,,,......",
   "dddddddddd.............dd,,,,,,...TT",
   "ddddddddddddddd.......dd,,,,,,,,..TT",
-  "ddddddddddddddddddddddddd,,,,,,,.TT.",
-  "TT,,,,,,..dddddddddddddddd,,,,,..TT.",
+  "ddddddddddddddddddddddddd,,,,,,,..TT",
+  "TT,,,,,,..dddddddddddddddd,,,,,...TT",
   "TT,,,,,,,....dddddddddd.ddd.......TT",
-  ".TT,,,TT,...............ddddd.....TT",
-  ".TT...TT......ffff.,,,...dddd.TT....",
+  "TT.,,,TT,...............ddddd.....TT",
+  "TT....TT......ffff.,,,...dddd.TT....",
   "TT...............,,,,TT...ddddTT....",
   "TTTT..............,,,TT....dddd.....",
   "TTTT,,...........,,,,,,,....dddd....",
@@ -102,8 +94,8 @@
   "TT.......................TT,,,,,,,,.",
   "TT........SS......TT...,,TT,,,,,,...",
   "TT........SS......TT......TT,,,,,...",
-  "TT........................TT,,,,..TT",
+  "TT........................TT,,,,....",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.."
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ]
 }

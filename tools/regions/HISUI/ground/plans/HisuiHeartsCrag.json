@@ -18,9 +18,7 @@
  ],
  "stamps": [
   {"what": "the heart: a round rock between two thin falls (~)", "x": 24, "y": 10},
-  {"what": "small mushrooms", "x": 16, "y": 22},
   {"what": "more small mushrooms", "x": 13, "y": 25},
-  {"what": "small mushrooms", "x": 38, "y": 21},
   {"what": "more small mushrooms", "x": 41, "y": 33},
   {"what": "small mushrooms", "x": 36, "y": 36},
   {"what": "more small mushrooms", "x": 28, "y": 37},
@@ -53,19 +51,7 @@
   {"what": "pebbles", "x": 30, "y": 38},
   {"what": "pebbles", "x": 4, "y": 12},
   {"what": "sign", "x": 3, "y": 15},
-  {"what": "small boulder", "x": 0, "y": 9},
-  {"what": "small boulder", "x": 0, "y": 10},
-  {"what": "small boulder", "x": 0, "y": 11},
-  {"what": "small boulder", "x": 0, "y": 12},
-  {"what": "small boulder", "x": 0, "y": 39},
-  {"what": "small boulder", "x": 0, "y": 40},
-  {"what": "small boulder", "x": 47, "y": 12},
-  {"what": "small boulder", "x": 47, "y": 13},
-  {"what": "small boulder", "x": 47, "y": 31},
-  {"what": "small boulder", "x": 2, "y": 45},
-  {"what": "small boulder", "x": 3, "y": 45},
-  {"what": "small boulder", "x": 10, "y": 45},
-  {"what": "small boulder", "x": 11, "y": 45}
+  {"what": "small boulder", "x": 0, "y": 12}
  ],
  "exits": [
   {"side": "left", "from": 13, "to": 24}
@@ -132,9 +118,9 @@
   ".............,,,,,,,.ddddddd.d,,,,,..TT.....TTRR",
   "RRLL..................d.dddddd,,,,,,........TTRR",
   "RRLLPP..........RR....TT..RR,,,,,,,,RRRR..LLTTPP",
-  "LLPPPP..........RR....TT..RR,,,,,,,.RRRR..LLTTPP",
+  "LL..PP..........RR....TT..RR,,,,,,,.RRRR..LLTTPP",
   "LLPPLLLLPP..PPRRPPTTPPPPTTRRPPLLTTRRRRTTRRRRRRLL",
-  "LL..LLLLPP..PPRRPPTTPPPPTTRRPPLLTTRRRRTTRRRRRRLL"
+  "LLPPLLLLPP..PPRRPPTTPPPPTTRRPPLLTTRRRRTTRRRRRRLL"
  ],
  "height": [
   "000000000000000000000000000000000000000000000000",

@@ -33,20 +33,7 @@
   {"what": "small boulder", "x": 24, "y": 16},
   {"what": "small damp hollow", "x": 5, "y": 17},
   {"what": "sign", "x": 7, "y": 8},
-  {"what": "small boulder", "x": 14, "y": 19},
-  {"what": "small boulder", "x": 0, "y": 2},
-  {"what": "small boulder", "x": 0, "y": 10},
-  {"what": "small boulder", "x": 0, "y": 11},
-  {"what": "small boulder", "x": 0, "y": 12},
-  {"what": "small boulder", "x": 0, "y": 13},
-  {"what": "small boulder", "x": 8, "y": 0},
-  {"what": "small boulder", "x": 25, "y": 0},
-  {"what": "small boulder", "x": 18, "y": 21},
-  {"what": "small boulder", "x": 19, "y": 21},
-  {"what": "small boulder", "x": 20, "y": 21},
-  {"what": "small boulder", "x": 21, "y": 21},
-  {"what": "small boulder", "x": 22, "y": 21},
-  {"what": "small boulder", "x": 23, "y": 21}
+  {"what": "small boulder", "x": 14, "y": 19}
  ],
  "exits": [
   {"side": "left", "from": 3, "to": 9},

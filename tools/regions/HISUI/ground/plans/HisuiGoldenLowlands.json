@@ -47,19 +47,7 @@
   {"what": "small damp hollow", "x": 5, "y": 18},
   {"what": "small damp hollow", "x": 36, "y": 23},
   {"what": "small damp hollow", "x": 15, "y": 1},
-  {"what": "small damp hollow", "x": 62, "y": 31},
-  {"what": "small boulder", "x": 0, "y": 15},
-  {"what": "small boulder", "x": 65, "y": 16},
-  {"what": "small boulder", "x": 14, "y": 0},
-  {"what": "small boulder", "x": 15, "y": 0},
-  {"what": "small boulder", "x": 16, "y": 0},
-  {"what": "small boulder", "x": 25, "y": 0},
-  {"what": "small boulder", "x": 40, "y": 0},
-  {"what": "small boulder", "x": 43, "y": 0},
-  {"what": "small boulder", "x": 53, "y": 0},
-  {"what": "small boulder", "x": 5, "y": 35},
-  {"what": "small boulder", "x": 6, "y": 35},
-  {"what": "small boulder", "x": 25, "y": 35}
+  {"what": "small damp hollow", "x": 62, "y": 31}
  ],
  "exits": [
   {"side": "left", "from": 12, "to": 14},

@@ -20,11 +20,6 @@
   [[49, -3], [49, 6], [63, 6], [63, -3]]
  ],
  "stamps": [
-  {"what": "small boulder", "x": 28, "y": 47},
-  {"what": "small boulder", "x": 36, "y": 47},
-  {"what": "small boulder", "x": 29, "y": 47},
-  {"what": "small boulder", "x": 35, "y": 47},
-  {"what": "small boulder", "x": 35, "y": 46},
   {"what": "great fall, eight steps high (~)", "x": 30, "y": 33},
   {"what": "rock of the isle, open", "door": [34, 14], "name": "cavern-mouth"},
   {"what": "cave mouth", "door": [6, 7], "name": "shore-mouth"},
@@ -37,7 +32,6 @@
   {"what": "ore of the dusk", "x": 48, "y": 14},
   {"what": "ore of the dusk", "x": 17, "y": 35},
   {"what": "ore of the dusk", "x": 55, "y": 10},
-  {"what": "boulder", "x": 26, "y": 28},
   {"what": "boulder", "x": 39, "y": 31},
   {"what": "boulder", "x": 3, "y": 12},
   {"what": "small boulder", "x": 14, "y": 24},
@@ -46,17 +40,16 @@
   {"what": "small boulder", "x": 41, "y": 4},
   {"what": "small boulder", "x": 4, "y": 8},
   {"what": "small boulder", "x": 8, "y": 8},
-  {"what": "small boulder", "x": 29, "y": 43},
   {"what": "small boulder", "x": 17, "y": 41},
   {"what": "pebbles", "x": 15, "y": 12},
   {"what": "pebbles", "x": 51, "y": 26},
   {"what": "pebbles", "x": 9, "y": 34},
   {"what": "sign", "x": 51, "y": 15},
-  {"what": "small boulder", "x": 59, "y": 9},
-  {"what": "small boulder", "x": 59, "y": 12},
-  {"what": "small boulder", "x": 59, "y": 31},
-  {"what": "small boulder", "x": 11, "y": 0},
-  {"what": "small boulder", "x": 48, "y": 0}
+  {"what": "small boulder", "x": 28, "y": 47},
+  {"what": "small boulder", "x": 29, "y": 47},
+  {"what": "small boulder", "x": 35, "y": 47},
+  {"what": "small boulder", "x": 36, "y": 47},
+  {"what": "small boulder", "x": 59, "y": 12}
  ],
  "exits": [
   {"side": "down", "from": 30, "to": 34},

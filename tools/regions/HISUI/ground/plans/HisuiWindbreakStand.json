@@ -42,12 +42,8 @@
   {"what": "boulder", "x": 12, "y": 10},
   {"what": "bush", "x": 36, "y": 39},
   {"what": "small boulder", "x": 0, "y": 14},
-  {"what": "small boulder", "x": 0, "y": 15},
-  {"what": "small boulder", "x": 0, "y": 16},
   {"what": "small boulder", "x": 0, "y": 24},
-  {"what": "small boulder", "x": 0, "y": 55},
-  {"what": "small boulder", "x": 39, "y": 0},
-  {"what": "small boulder", "x": 38, "y": 0}
+  {"what": "small boulder", "x": 39, "y": 0}
  ],
  "exits": [
   {"side": "down", "from": 22, "to": 24},
@@ -98,8 +94,8 @@
   "TT...,,,,,,,,......ddd.TT.............TT",
   "TT...,,,,,,,,,.....ddd................TT",
   "....nnn,,,,,,,......ddd...............TT",
-  ".TT...,,,,,,,.......ddd...............TT",
-  ".TT..nnnn...........dddd.......,,,,,TTTT",
+  "TT....,,,,,,,.......ddd...............TT",
+  "TT...nnnn...........dddd.......,,,,,TTTT",
   "TTTTTT...............ddd......,,,,,,TTTT",
   "TTTTTT......,,,,,....ddd......,,,,,,TTTT",
   "ddddTT.....,,,,,,,...ddd.....,,,,,,,TTTT",

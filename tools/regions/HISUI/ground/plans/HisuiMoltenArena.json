@@ -4,9 +4,9 @@
  "kind": "wild place",
  "sheet": ["hoenn", "HisuiMolten"],
  "shelves": [
-  [[-3, -3], [-3, 40], [13, 40], [13, 30], [2, 30], [2, 5], [37, 5], [37, 30], [21, 30], [21, 40], [43, 40], [43, -3]],
-  [[-3, -3], [-3, 39], [13, 39], [13, 30], [2, 30], [2, 4], [37, 4], [37, 30], [21, 30], [21, 39], [43, 39], [43, -3]],
-  [[-3, -3], [-3, 38], [13, 38], [13, 30], [2, 30], [2, 3], [37, 3], [37, 30], [21, 30], [21, 38], [43, 38], [43, -3]]
+  [[-3, -3], [-3, 31], [13, 31], [13, 30], [2, 30], [2, 5], [37, 5], [37, 30], [21, 30], [21, 31], [43, 31], [43, -3]],
+  [[-3, -3], [-3, 31], [13, 31], [13, 30], [2, 30], [2, 4], [37, 4], [37, 30], [21, 30], [21, 31], [43, 31], [43, -3]],
+  [[-3, -3], [-3, 31], [13, 31], [13, 30], [2, 30], [2, 3], [37, 3], [37, 30], [21, 30], [21, 31], [43, 31], [43, -3]]
  ],
  "stamps": [
   {"what": "three black slabs afloat round a small floor", "x": 5, "y": 7},
@@ -25,42 +25,7 @@
   {"what": "small boulder", "x": 31, "y": 20},
   {"what": "pebbles", "x": 13, "y": 28},
   {"what": "pebbles", "x": 33, "y": 16},
-  {"what": "sign", "x": 20, "y": 29},
-  {"what": "small boulder", "x": 0, "y": 31},
-  {"what": "small boulder", "x": 1, "y": 31},
-  {"what": "small boulder", "x": 2, "y": 31},
-  {"what": "small boulder", "x": 3, "y": 31},
-  {"what": "small boulder", "x": 4, "y": 31},
-  {"what": "small boulder", "x": 5, "y": 31},
-  {"what": "small boulder", "x": 6, "y": 31},
-  {"what": "small boulder", "x": 7, "y": 31},
-  {"what": "small boulder", "x": 8, "y": 31},
-  {"what": "small boulder", "x": 9, "y": 31},
-  {"what": "small boulder", "x": 10, "y": 31},
-  {"what": "small boulder", "x": 11, "y": 31},
-  {"what": "small boulder", "x": 12, "y": 31},
-  {"what": "small boulder", "x": 14, "y": 31},
-  {"what": "small boulder", "x": 15, "y": 31},
-  {"what": "small boulder", "x": 19, "y": 31},
-  {"what": "small boulder", "x": 20, "y": 31},
-  {"what": "small boulder", "x": 22, "y": 31},
-  {"what": "small boulder", "x": 23, "y": 31},
-  {"what": "small boulder", "x": 24, "y": 31},
-  {"what": "small boulder", "x": 25, "y": 31},
-  {"what": "small boulder", "x": 26, "y": 31},
-  {"what": "small boulder", "x": 27, "y": 31},
-  {"what": "small boulder", "x": 28, "y": 31},
-  {"what": "small boulder", "x": 29, "y": 31},
-  {"what": "small boulder", "x": 30, "y": 31},
-  {"what": "small boulder", "x": 31, "y": 31},
-  {"what": "small boulder", "x": 32, "y": 31},
-  {"what": "small boulder", "x": 33, "y": 31},
-  {"what": "small boulder", "x": 34, "y": 31},
-  {"what": "small boulder", "x": 35, "y": 31},
-  {"what": "small boulder", "x": 36, "y": 31},
-  {"what": "small boulder", "x": 37, "y": 31},
-  {"what": "small boulder", "x": 38, "y": 31},
-  {"what": "small boulder", "x": 39, "y": 31}
+  {"what": "sign", "x": 20, "y": 29}
  ],
  "exits": [
   {"side": "down", "from": 16, "to": 18}
@@ -111,6 +76,6 @@
   "mmCmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmCmm",
   "mmCmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmCmm",
   "mmCCCCCCCCCCCCmmmmmmmCCCCCCCCCCCCCCCCCmm",
-  "mmmmmmmmmmmmmCmmmmmmmCmmmmmmmmmmmmmmmmmm"
+  "CCCCCCCCCCCCCCmmmmmmmCCCCCCCCCCCCCCCCCCC"
  ]
 }

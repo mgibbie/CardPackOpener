@@ -58,16 +58,8 @@
   {"what": "small needle of rock in the sea", "x": 17, "y": 28},
   {"what": "small needle of rock in the sea", "x": 40, "y": 27},
   {"what": "small needle of rock in the sea", "x": 12, "y": 3},
-  {"what": "small boulder", "x": 0, "y": 15},
-  {"what": "small boulder", "x": 0, "y": 16},
-  {"what": "small boulder", "x": 0, "y": 17},
-  {"what": "small boulder", "x": 0, "y": 18},
   {"what": "small boulder", "x": 87, "y": 8},
-  {"what": "small boulder", "x": 87, "y": 9},
-  {"what": "small boulder", "x": 87, "y": 10},
-  {"what": "small boulder", "x": 12, "y": 29},
-  {"what": "small boulder", "x": 58, "y": 29},
-  {"what": "small boulder", "x": 59, "y": 29}
+  {"what": "small boulder", "x": 87, "y": 10}
  ],
  "exits": [
   {"side": "down", "from": 50, "to": 57},
@@ -180,8 +172,8 @@
   "TTTT..TT........,,,,,,,,,.....ddddddddddddddd...........mmmmmmmmm...mmmmmmmmmmmmmmmmmmmm",
   "TT.,,,,,.................ddddddddddddddddddddddd..mmmmmmmmmmmmmmm.,,,,mmmmmmmmmmmmmmmmmm",
   "TT.,,,,.............ddddddddddddddddddddddddddddddmmmmmmmmmmmmmm.,,,,mmmmmmmmmmmmmmmmmmm",
-  "...,,,,,,,.....ddddddddddddd.......,,,......ddddddmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
-  ".,,,,,,,,,.ddddddddddddd......TT.,,,,,.........dddmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "TT.,,,,,,,.....ddddddddddddd.......,,,......ddddddmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "TT,,,,,,,,.ddddddddddddd......TT.,,,,,.........dddmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
   "....,,,...dddddddd............TT..,,,,,...........mmmmmmmmmmmmmmmmm,,.......mmmmmmmmmmmm",
   ".......ddddddd....................,,,,,...........mmmmmmmmmmm....,,,,,,,...TT.mmmmmmmmmm",
   "......dddd............ffff.........................mmmmmmmmmm.,,,,,,,,,,,..TT...cCCCCCCC",

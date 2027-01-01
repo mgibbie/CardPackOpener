@@ -48,34 +48,14 @@
   {"what": "bush", "x": 4, "y": 37},
   {"what": "small boulder", "x": 12, "y": 34},
   {"what": "sign", "x": 16, "y": 16},
-  {"what": "small boulder", "x": 0, "y": 17},
-  {"what": "small boulder", "x": 0, "y": 18},
+  {"what": "boulder", "x": 32, "y": 38},
+  {"what": "boulder", "x": 34, "y": 38},
+  {"what": "boulder", "x": 37, "y": 38},
   {"what": "small boulder", "x": 0, "y": 33},
-  {"what": "small boulder", "x": 0, "y": 34},
-  {"what": "small boulder", "x": 0, "y": 35},
   {"what": "small boulder", "x": 8, "y": 0},
   {"what": "small boulder", "x": 9, "y": 0},
-  {"what": "small boulder", "x": 26, "y": 0},
-  {"what": "small boulder", "x": 27, "y": 0},
-  {"what": "small boulder", "x": 28, "y": 0},
-  {"what": "small boulder", "x": 29, "y": 0},
-  {"what": "small boulder", "x": 30, "y": 0},
   {"what": "small boulder", "x": 12, "y": 39},
-  {"what": "small boulder", "x": 13, "y": 39},
-  {"what": "small boulder", "x": 14, "y": 39},
-  {"what": "small boulder", "x": 15, "y": 39},
-  {"what": "small boulder", "x": 30, "y": 39},
-  {"what": "small boulder", "x": 31, "y": 39},
-  {"what": "small boulder", "x": 32, "y": 39},
-  {"what": "small boulder", "x": 33, "y": 39},
-  {"what": "small boulder", "x": 34, "y": 39},
-  {"what": "small boulder", "x": 35, "y": 39},
-  {"what": "small boulder", "x": 36, "y": 39},
-  {"what": "small boulder", "x": 37, "y": 39},
-  {"what": "small boulder", "x": 38, "y": 39},
-  {"what": "small boulder", "x": 39, "y": 39},
-  {"what": "small boulder", "x": 40, "y": 39},
-  {"what": "small boulder", "x": 41, "y": 39}
+  {"what": "small boulder", "x": 26, "y": 0}
  ],
  "exits": [
   {"side": "left", "from": 19, "to": 32},
@@ -106,9 +86,9 @@
   {"what": "way, width", "why": "a long open beach"}
  ],
  "plan": [
-  "..........bbbbbbbbbbbbbbbbbbb~~wwwwwwwwwwwww",
-  ".........bbbbbbbbbbbbbbbbbbb~~wwwwwwwwwwwwww",
-  "..........bbbbbb;;;bbbbbbbbb~~wwwwwwwwwwwwww",
+  "..........bbbbbbbbbbbbbbbbbbbwwwwwwwwwwwwwww",
+  ".........bbbbbbbbbbbbbbbbbbb~wwwwwwwwwwwwwww",
+  "..........bbbbbb;;;bbbbbbbbb~wwwwwwwwwwwwwww",
   "...............;;;;bbbbbbbbb~~wwwwwwwwwwwwww",
   "...............;;;;;bbbbbbb~~wwwwwwwwwwwwwww",
   ".............b.;;;;;;;;bbb~~wwwwwwwwwwwwwwww",
@@ -144,7 +124,7 @@
   "..................ddddd...bbbbbbbbbb~~wwwwww",
   "...................dddd..,,,bbbbbbbb~~wwwwww",
   "...................dddd,,,,,,,,.bbbbbb~~wwww",
-  "....................dddd,,,,,,,.bbbbbbb~~www",
-  "....................dddd........bbbbbbbb~~ww"
+  "....................dddd,,,,,,,.bbbbbbb~wwww",
+  "....................dddd........bbbbbbbbwwww"
  ]
 }

@@ -21,21 +21,7 @@
   {"what": "small boulder", "x": 17, "y": 3},
   {"what": "small boulder", "x": 7, "y": 22},
   {"what": "small boulder", "x": 22, "y": 39},
-  {"what": "small boulder", "x": 9, "y": 31},
-  {"what": "small boulder", "x": 0, "y": 3},
-  {"what": "small boulder", "x": 0, "y": 11},
-  {"what": "small boulder", "x": 0, "y": 14},
-  {"what": "small boulder", "x": 0, "y": 24},
-  {"what": "small boulder", "x": 0, "y": 28},
-  {"what": "small boulder", "x": 0, "y": 29},
-  {"what": "small boulder", "x": 0, "y": 30},
-  {"what": "small boulder", "x": 33, "y": 21},
-  {"what": "small boulder", "x": 33, "y": 22},
-  {"what": "small boulder", "x": 33, "y": 23},
-  {"what": "small boulder", "x": 33, "y": 24},
-  {"what": "small boulder", "x": 33, "y": 25},
-  {"what": "small boulder", "x": 33, "y": 26},
-  {"what": "small boulder", "x": 33, "y": 27}
+  {"what": "small boulder", "x": 9, "y": 31}
  ],
  "exits": [
   {"side": "up", "from": 6, "to": 17}

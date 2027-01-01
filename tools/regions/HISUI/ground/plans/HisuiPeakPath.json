@@ -28,14 +28,12 @@
   {"what": "pebbles", "x": 16, "y": 14},
   {"what": "pebbles", "x": 5, "y": 22},
   {"what": "sign", "x": 10, "y": 21},
-  {"what": "small boulder", "x": 13, "y": 0},
   {"what": "small boulder", "x": 14, "y": 0},
   {"what": "small boulder", "x": 15, "y": 0},
   {"what": "small boulder", "x": 16, "y": 0},
   {"what": "small boulder", "x": 20, "y": 0},
   {"what": "small boulder", "x": 21, "y": 0},
-  {"what": "small boulder", "x": 22, "y": 0},
-  {"what": "small boulder", "x": 23, "y": 0}
+  {"what": "small boulder", "x": 22, "y": 0}
  ],
  "exits": [
   {"side": "up", "from": 17, "to": 19}
