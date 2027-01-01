@@ -27,6 +27,7 @@
   "emerald secondary gTileset_HisuiMirelands": {"tiles":512,"0x02":"3-4 155-158","0x06":"159-178","0x10":"30-49 179-197","0x38":"120-121","0x39":"118-119","0x3B":"113-117","0x69":"338 460"},
   "emerald secondary gTileset_HisuiMolten": {"tiles":512,"0x02":"25-26","0x10":"53-72","0x15":"52","0x21":"0-21 73-110","0x38":"278-279","0x39":"276-277","0x3B":"271-275","0x69":"439 442"},
   "emerald secondary gTileset_HisuiOpensea": {"tiles":512,"0x02":"25-26 214-215","0x10":"53-72 288-310","0x15":"52 268-287","0x21":"0-21 73-110 311-329","0x38":"193-194","0x39":"191-192","0x3B":"186-190","0x69":"394 399"},
+  "emerald secondary gTileset_HisuiRetreat": {"tiles":512,"0x02":"3-4","0x10":"30-49","0x38":"120-121","0x39":"118-119","0x3B":"113-117","0x69":"209"},
   "emerald secondary gTileset_HisuiRooms": {"tiles":263,"0x65":"61-62"},
   "emerald secondary gTileset_HisuiRuinRoom": {"tiles":280,"0x65":"49-51","0x69":"56 210"},
   "emerald secondary gTileset_HisuiRuins": {"tiles":512,"0x02":"3-4","0x69":"224 311 425"},
