@@ -5,6 +5,8 @@
  "sheet": ["hoenn", "HisuiSnowroof"],
  "walls": false,
  "stamps": [
+  {"what": "small cloud", "x": 9, "y": 0},
+  {"what": "bank of cloud", "x": 3, "y": 2},
   {"what": "nest of whole trees", "x": 8, "y": 5},
   {"what": "stairs down", "door": [4, 11], "name": "stairs-down"},
   {"what": "fallen blocks", "x": 17, "y": 9},
@@ -14,7 +16,6 @@
   {"what": "corner post under snow", "x": 2, "y": 5},
   {"what": "corner post under snow", "x": 2, "y": 14},
   {"what": "corner post under snow", "x": 21, "y": 14},
-  {"what": "far land under snow", "x": 1, "y": 0},
   {"what": "far land under snow", "x": 13, "y": 0}
  ],
  "exits": [],
@@ -64,9 +65,9 @@
   "OO....................OO",
   "OO....................OO",
   "OO....................OO",
-  "OOnnnn...........nnnnnOO",
-  "OOnnnnnnnn.......nnnnnOO",
-  "OOnnnnnnnn.......nnnnnOO",
+  "OO.nnn...........nnnn.OO",
+  "OO.nnnnnnn.......nnnn.OO",
+  "OO.nnnnnnn.......nnnn.OO",
   "OOWWWWWWWWWWWWWWWWWWWWOO",
   "OOWWWWWWWWWWWWWWWWWWWWOO"
  ]

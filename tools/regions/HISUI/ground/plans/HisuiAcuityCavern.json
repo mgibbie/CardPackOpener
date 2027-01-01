@@ -11,11 +11,11 @@
   {"what": "pillar and its picture in the water", "x": 15, "y": 6},
   {"what": "drip stones", "x": 5, "y": 16},
   {"what": "small boulder", "x": 17, "y": 16},
-  {"what": "round light on the floor", "x": 9, "y": 14},
+  {"what": "round light on the floor", "x": 9, "y": 15},
   {"what": "drip stone", "x": 19, "y": 13},
   {"what": "pebbles", "x": 7, "y": 17},
   {"what": "pebbles", "x": 15, "y": 15},
-  {"what": "pebbles", "x": 12, "y": 18},
+  {"what": "pebbles", "x": 14, "y": 18},
   {"what": "small boulder", "x": 3, "y": 10},
   {"what": "pebbles", "x": 20, "y": 9}
  ],
@@ -47,16 +47,16 @@
   "    0000000000000000    ",
   "     00000000000000     ",
   "       0000000000       ",
-  "          0000          ",
-  "          000           ",
-  "          000           "
+  "          00000         ",
+  "          00000         ",
+  "          00000         "
  ],
  "plan": [
   "CCCCCCCCCCCCCCCCCCCCCCCC",
   "CCCCCCCCWWWWWWWWCCCCCCCC",
   "CCCWWWWWWWWWWWWWWWWWWCCC",
   "CCCWWWWW........WWWWWCCC",
-  "CCCWW..pppppppppp..WWCCC",
+  "CCCWW...pppppppp...WWCCC",
   "CCCWW.pppppppppppp.WWCCC",
   "CCWW.pppppppppppppp.WWCC",
   "CCW..pppppppppppppp..WCC",
@@ -71,8 +71,8 @@
   "CCCC................CCCC",
   "CCCCC..............CCCCC",
   "CCCCCCC..........CCCCCCC",
-  "CCCCCCCCCC....CCCCCCCCCC",
-  "CCCCCCCCCC...CCCCCCCCCCC",
-  "CCCCCCCCCC...CCCCCCCCCCC"
+  "CCCCCCCCCC.....CCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCC",
+  "CCCCCCCCCC.....CCCCCCCCC"
  ]
 }

@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_HISUI_STONE_PORTAL","spots":{"hall":[14,31],"wisp-1":[24,38]},"doors":{"foot":{"at":[[15,59],[16,59],[17,59]],"from":"down"},"upper-mouth":{"at":[[14,3]],"from":"up"}},"areas":{"choke-beni":[13,7,15,7]},"edges":{}}
+{"layout":"LAYOUT_HISUI_STONE_PORTAL","spots":{"hall":[14,31],"wisp-1":[24,38]},"doors":{"foot":{"at":[[14,59],[15,59],[16,59]],"from":"down"},"upper-mouth":{"at":[[14,3]],"from":"up"}},"areas":{"choke-beni":[13,7,15,7]},"edges":{}}

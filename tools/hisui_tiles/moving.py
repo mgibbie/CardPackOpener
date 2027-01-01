@@ -138,7 +138,7 @@ MOVES = [
     (r'_hisui_crags$', r'^waterfall, 4 wide', falls(64, 48, 6, 36, VIOLET)),
     (r'_hisui_highlands$', r'^waterfall, 2 wide', falls(32, 48, 6, 36, VIOLET)),
     (r'_hisui_lookout$', r'^waterfall, 2 wide', falls(32, 64, 6, 52, VIOLET)),
-    (r'_hisui_lookout$', r'^rocks under a fall', {**SLOW, 'name': 'foam', 'do': 'swell', 'ink': VIOLET, 'ax': 0, 'ay': 1.2, 'part': [[0, 0, 64, 12]]}),
+    (r'_hisui_(crags|lookout)$', r'^rocks under a fall', {**SLOW, 'name': 'foam', 'do': 'swell', 'ink': VIOLET, 'ax': 0, 'ay': 1.2, 'part': [[0, 0, 64, 12]]}),
     (r'_hisui_snowcrag$', r'^the heart', {**FALL, 'do': 'pulse', 'by': 'y', 'long': 16, 'shape': 'wave', 'a': 1, 'ink': '#dcf4f8 #e4f8f8', 'ramp': '#5ca0c0 #dcf4f8 #e4f8f8 #ffffff', 'part': [[0, 16, 128, 88]], 'also': [
         {'do': 'swell', 'ink': ICY, 'ax': 0, 'ay': 1.4, 'part': [[24, 90, 104, 112]]}]}),
     # the sea, lakes and pools
@@ -170,7 +170,7 @@ MOVES = [
     (r'_hisui_ice_hall$', r'^warm breath', {**STEAM, 'ink': '#ffffff #dce8f4'}),
     (r'_hisui_mirebog$', r'^steam over the mud', {**STEAM, 'ink': '#e0dcd4 #bcb8b0', 'part': [[0, 0, 16, 18]]}),
     (r'_hisui_(firespit|lava_dome|molten)$', r'^L:l ', LAVA),
-    (r'_hisui_(firespit|lava_dome)$', r'^lava (fall|out of the wall)', {'name': 'lava_fall', 'do': 'pulse', 'by': 'y', 'long': 16, 'a': 1, 'n': 8, 'ms': 268, 'part': [[0, 7, 32, 32]], 'ink': '#b83424 #e05a24 #f48a30 #fcc450', 'ramp': '#b83424 #e05a24 #f48a30 #fcc450'}),
+    (r'_hisui_(firespit|lava_dome|molten)$', r'^lava (fall|out of the wall)', {'name': 'lava_fall', 'do': 'pulse', 'by': 'y', 'long': 16, 'a': 1, 'n': 8, 'ms': 268, 'part': [[0, 7, 32, 32]], 'ink': '#b83424 #e05a24 #f48a30 #fcc450', 'ramp': '#b83424 #e05a24 #f48a30 #fcc450'}),
     (r'_hisui_(firespit|lava_dome|molten)$', r'^(small )?cooled lava', EMBERS),
     (r'_hisui_(celestica|coast|diamond|highlands|lagoon|mirelands|snowfield)$', r'^camp fire', {**FIRE, 'part': [[5, 0, 28, 24]]}),
     (r'_hisui_coast$', r'^pot over a fire', {**FIRE, 'part': [[6, 18, 27, 30]]}),
@@ -222,7 +222,7 @@ STILL = [
     (r'_hisui_village$', r'^L:I ', 'logs rammed into the river bed, they stand fast; the river between them moves by itself'),
     (r'_hisui_(fieldlands|fieldshore)$', r'^L:K ', 'a cliff of dry rock; only its name speaks of a lake'),
     (r'_hisui_(cave|cavern)$', r'^L:p ', "the banks of a pool; the water between them is the game's own and moves by itself"),
-    (r'_hisui_(crags|glacier|highheath|highlands|highwood|lookout|mirebog|mirelands|pearl|retreat|skyline|snowcrag|snowlake|windbreak)$', r'^L:p ', "a river's banks; the water between them is the game's own and moves by itself"),
+    (r'_hisui_(coast|crags|glacier|highheath|highlands|highwood|lookout|mirebog|mirelands|pearl|retreat|skyline|snowcrag|snowlake|windbreak)$', r'^L:p ', "a river's banks; the water between them is the game's own and moves by itself"),
     (r'_hisui_(cavern_acuity|cavern_valor|sea_cave)$', r'^L:p ', "the banks of a pool; the water between them is the game's own and moves by itself"),
     (r'_hisui_(mirebog|mirelands|snowlake)$', r'^L:O ', "the banks of a pool or the lake; the water between them is the game's own and moves by itself"),
     (r'_hisui_snowlake$', r'^L:j ', "the edge of the ice; the water beside it is the game's own and moves by itself"),

@@ -6,9 +6,11 @@
  "sheet": ["hoenn", "HisuiMirelands"],
  "shelves": [
   [[13, 9], [13, 16], [11, 16], [11, 20], [16, 20], [16, 21], [26, 21], [26, 17], [25, 17], [25, 11], [22, 11], [22, 9]],
-  [[13, 9], [13, 15], [11, 15], [11, 19], [16, 19], [16, 20], [26, 20], [26, 17], [25, 17], [25, 11], [22, 11], [22, 9]]
+  [[13, 9], [13, 16], [11, 16], [11, 19], [16, 19], [16, 20], [26, 20], [26, 17], [25, 17], [25, 11], [22, 11], [22, 9]]
  ],
  "stamps": [
+  {"what": "small boulder", "x": 1, "y": 22},
+  {"what": "small boulder", "x": 0, "y": 22},
   {"what": "one great tree", "x": 17, "y": 12},
   {"what": "honey tree", "x": 30, "y": 3},
   {"what": "tree with blue berries", "x": 9, "y": 20},
@@ -75,8 +77,8 @@
   "pp.....TT.............ccc.ccccc...TT",
   "pp.................SS.....ccccc...TT",
   "pp....ccc..........SS.....ccccccc.TT",
-  "TT.ccccccccc................cccc..TT",
-  "TT.ccccccccc........fff...........TT",
+  "...ccccccccc................cccc..TT",
+  "...ccccccccc........fff...........TT",
   "TT.cccccccccTT..ccc...............TT",
   "TT.cccccccc.TTcccccc....f..ccc....TT",
   "TT.c..ccccc...ccccccccc....ccccc..TT",
