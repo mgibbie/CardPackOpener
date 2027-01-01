@@ -349,8 +349,13 @@ try {
 	const wt1 = await d.F(() => { const C = window.__b333psCity, W = C.water(), p = C.car.pose(); return { x: p.x, y: p.y, z: p.z, wet: W.wet(p.x, p.z), far: W.dist(p.x, p.z), dry: W.dry, type: C.car.body.bodyType(), grounded: C.car.st.grounded, dunked: W.dunked, said: document.getElementById('b3-pop').textContent }; });
 	A(wt0.mid && !wt0.startWet && wt0.edges && wtIn && wtUnder && wtMid.dunked === wt0.dunked + 1 && wtSplash && wtMid.type === 2 && /^Splash! Into the river/.test(wtMid.said), 'a car on the river is not held up: it goes in with a splash and sinks until its roof is under', J([wt0.mid, wtMid]));
 	A(wtOut && !wt1.wet && wt1.far > 13 + 5 && Math.hypot(wt1.x - wt1.dry.x, wt1.z - wt1.dry.z) < 3 && wt1.type === 0 && wt1.dunked === wt0.dunked + 1, 'then it is fished out and put back on the road where it last stood clear of the water, and can be driven again', J(wt1));
+	// out of the car and into the river before the game has taken one step: there is no bank behind him yet, so he goes back to the car's
+	await d.F((m) => { const C = window.__b333psCity; C.getOut(); C.walker.put(m.x, m.z, 0); }, wt0.mid);
+	const wqBack = await waitFor(() => d.F(() => { const C = window.__b333psCity; return !C.water().wet(C.walker.x, C.walker.z); }), 4000), wq = await d.F(() => { const C = window.__b333psCity, dry = C.water().dry, o = { x: C.walker.x, z: C.walker.z, dry }; C.getIn(); return o; });
+	A(wqBack && Math.hypot(wq.x - wq.dry.x, wq.z - wq.dry.z) < 2, 'the same in his very first step out of the car: he is put back where the car last stood dry, not left in the river', J(wq));
+	await sleep(2600);   // (the words are said again only after a while)
 	const wd = await d.F(async () => {
-		const C = window.__b333psCity, tick = () => new Promise((r) => setTimeout(r, 250)), mid = C.roads.rivers.length ? null : null; C.getOut(); await tick();
+		const C = window.__b333psCity, tick = () => new Promise((r) => setTimeout(r, 250)), mid = C.roads.rivers.length ? null : null; C.getOut(); const f = C.frames().frames; for (let k = 0; k < 40 && (k < 1 || C.frames().frames < f + 2); k++) await tick();
 		const stood = { x: C.walker.x, z: C.walker.z }; return { stood, wetStood: C.water().wet(stood.x, stood.z) };
 	});
 	await d.F((m) => { const C = window.__b333psCity; C.walker.put(m.x, m.z, 0); }, wt0.mid);
