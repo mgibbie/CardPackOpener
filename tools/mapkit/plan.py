@@ -26,7 +26,7 @@ MOST_LEVELS = 6
 BRIDGE = range(0x70, 0x7B)
 KEYS = {'name', 'kind', 'sheet', 'colour', 'about', 'trees', 'plan', 'height', 'steps', 'walls', 'stamps', 'exits', 'warps', 'people', 'trainers', 'items', 'hidden',
         'signs', 'berries', 'blocks', 'triggers', 'rooms', 'moves', 'map', 'reasons', 'like', 'shelves', 'things', 'fray',
-        'things_from', 'marks', 'areas', 'lowest', 'levels', 'lit'}
+        'things_from', 'marks', 'areas', 'lowest', 'levels', 'lit', 'climbs'}
 BLOCKS = {  # what a field move clears: graphics, movement, script
     'cut': ('CUTTABLE_TREE', 'LOOK_AROUND', 'EventScript_CutTree'), 'smash': ('BREAKABLE_ROCK', 'LOOK_AROUND', 'EventScript_RockSmash'),
     'strength': ('PUSHABLE_BOULDER', 'LOOK_AROUND', 'EventScript_StrengthBoulder'),
