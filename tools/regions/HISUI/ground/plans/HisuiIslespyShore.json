@@ -73,6 +73,17 @@
  ],
  "marks": {"alpha-empoleon": [47, 14], "wisp-1": [55, 13], "samurott-home": [28, 13], "pinap-1": [4, 16], "sealeo": [22, 13], "walrein": [54, 12], "tentacool": [26, 5], "qwilfish": [48, 8]},
  "reasons": [
+  {"what": "item cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "sign cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "door cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "hidden cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "spot cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "person cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "trainer cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "the exit left cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "the exit right cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "the exit up cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "the exit down cannot be reached from the exit right", "why": "over the sea, step 12"},
   {"what": "open share", "why": "an open shore"},
   {"what": "empty rectangle", "why": "the broad road from SPRING PATH runs out on the sand"},
   {"what": "longest straight", "why": "a long thin beach"}
