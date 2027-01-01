@@ -124,6 +124,31 @@ class Land(Base):
                     x, y = (k, i) if side in ('left', 'right') else (i, k)
                     if side in ('left', 'up'): x, y = (m - 1 - k, i) if side == 'left' else (i, m - 1 - k)
                     if s.cells(x, y) and (on is None or s.g[y][x] in on): s.g[y][x] = land if k < at else foam if k < at + shallow else sea
+    def limb(s, c, pts, on=None, seed=1):
+        """a bar, a spit, a finger: discs along [(x, y, half width)], the rim a little uneven"""
+        r = random.Random(seed)
+        for (x0, y0, a), (x1, y1, b) in zip(pts, pts[1:]):
+            n = max(1, int(max(abs(x1 - x0), abs(y1 - y0)) / 2)); 
+            for i in range(n + 1):
+                k = i / n; cx, cy, q = x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, a + (b - a) * k + r.choice([0, 0, .5])
+                for y in range(int(cy - q) - 1, int(cy + q) + 2):
+                    for x in range(int(cx - q) - 1, int(cx + q) + 2):
+                        if s.cells(x, y) and (x - cx) ** 2 + (y - cy) ** 2 <= q * q + .3 and (on is None or s.g[y][x] in on): s.g[y][x] = c
+    def surf(s, n=2, seed=1, land='b.;,gmd', sea='w', foam='~'):
+        """shallows n cells wide, here and there one more, round all land that lies in the sea; notches and teeth of one cell in the shore are evened first"""
+        r = random.Random(seed)
+        for _ in range(3):
+            for y in range(s.h):
+                for x in range(s.w):
+                    q = [s.g[v][u] in land if s.cells(u, v) else None for u, v in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))]
+                    if s.g[y][x] == sea and (q[0] and q[1] or q[2] and q[3]): s.g[y][x] = next(s.g[v][u] for u, v in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)) if s.cells(u, v) and s.g[v][u] in land)
+                    elif s.g[y][x] in land and (q[0] is False and q[1] is False or q[2] is False and q[3] is False): s.g[y][x] = sea
+        old = [list(a) for a in s.g]; more = {(i, j): r.choice([0, 0, 1]) for i in range(s.w // 4 + 1) for j in range(s.h // 4 + 1)}
+        for y in range(s.h):
+            for x in range(s.w):
+                if old[y][x] != sea: continue
+                k = n + more[x // 4, y // 4]
+                if any(s.cells(u, v) and old[v][u] in land for v in range(y - k, y + k + 1) for u in range(x - k, x + k + 1) if abs(u - x) + abs(v - y) <= k + 1): s.g[y][x] = foam
     def flat(s, shelves):
         """one level for the whole map, though cliffs are drawn on it: for a map whose borders lie at both ends of a climb (every border has the ground's own
         level). The rock still shuts. Write the floor's letter, not S, under a stair then, and give finish() the same shelves"""
@@ -177,6 +202,7 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
             c = [M.g[v][u] for v in range(y - r, y + r + 1) for u in range(x - r, x + r + 1) if M.cells(u, v) and M.g[v][u] in '.gbmdqr' and M.g[v][u] not in clear]
             if c: return max(sorted(set(c)), key=c.count)
         return base
+    for x, y in [(x, y) for y in range(M.h) for x in range(M.w) if M.g[y][x] == ';' and any(M.cells(u, v) and M.g[v][u] in '~wo' for v in (y - 1, y, y + 1) for u in (x - 1, x, x + 1))]: M.g[y][x] = 'b'
     cover, flat = set(), set()
     need = {(p[0] + i, p[1]) for g in (people, items, hidden, signs) for p in g for i in (0,)} | {tuple(v[:2]) for v in (marks or {}).values()}
     for e in ex: need |= {{'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[e['side']] for i in range(e['from'], e['to'] + 1)}
