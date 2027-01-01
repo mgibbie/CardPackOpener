@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_AREA_THREE","spots":{"center":[25,18],"cliffs-sign":[21,23],"ways-sign":[34,24],"town-sign":[53,20]},"doors":{},"areas":{"choke-klawf":[58,22,58,24]},"edges":{"west":{"from":24,"to":26},"south":{"from":28,"to":33},"east":{"from":22,"to":24}}}

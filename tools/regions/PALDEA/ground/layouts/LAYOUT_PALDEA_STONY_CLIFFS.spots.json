@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_STONY_CLIFFS","spots":{"klawf":[26,26],"tower":[44,23],"north-sign":[34,3],"cliffs-sign":[11,25],"lakes-sign":[33,56],"plateau-sign":[51,40]},"doors":{},"areas":{},"edges":{"south":{"from":35,"to":37},"north":{"from":28,"to":33},"east":{"from":34,"to":39}}}

@@ -1,0 +1,49 @@
+{
+ "name": "PaldeaArtazon_Pen",
+ "about": "the SUNFLORA pen behind the GYM: a fenced lawn, beds round it, one gate",
+ "kind": "town",
+ "sheet": ["hoenn", "PaldeaArtazon"],
+ "stamps": [
+  {"what": "sunflower", "x": 5, "y": 3},
+  {"what": "sunflower", "x": 8, "y": 3},
+  {"what": "sunflower", "x": 15, "y": 3},
+  {"what": "sunflower", "x": 18, "y": 3},
+  {"what": "sunflower", "x": 4, "y": 8},
+  {"what": "sunflower", "x": 19, "y": 8},
+  {"what": "steps out", "x": 10, "y": 19, "name": "mat"},
+  {"what": "sign", "x": 9, "y": 14},
+  {"what": "bench", "x": 15, "y": 14},
+  {"what": "lamp", "x": 8, "y": 17},
+  {"what": "lamp", "x": 14, "y": 17}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 15, "y": 10, "who": "GIRL_2", "faces": "left"}
+ ],
+ "signs": [
+  {"x": 9, "y": 14, "name": "rules"}
+ ],
+ "marks": {"gate": [11, 13]},
+ "plan": [
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "...==================...",
+  ".y.=................=.y.",
+  ".y.=................=.y.",
+  ".y.=................=.y.",
+  ".y.=................=.y.",
+  ".y.=................=.y.",
+  ".y.=................=.y.",
+  ".y.=................=.y.",
+  ".y.=................=.y.",
+  ".y.=................=.y.",
+  "...=................=...",
+  "...=======####=======...",
+  "..........####..........",
+  "..rrrrrrr.####.uuuuuuu..",
+  "..rrrrrrr.####.uuuuuuu..",
+  "..........####..........",
+  "TTTTTTTT..####..TTTTTTTT",
+  "TTTTTTTT..####..TTTTTTTT"
+ ]
+}

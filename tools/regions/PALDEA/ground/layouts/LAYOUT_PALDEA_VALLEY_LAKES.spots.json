@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_PALDEA_VALLEY_LAKES","spots":{"fall-foot":[21,18],"islet":[25,15],"ways-sign":[44,30]},"doors":{},"areas":{"choke-giacomo-south":[45,1,47,1],"choke-klawf-lakes":[59,27,59,28]},"edges":{"west":{"from":34,"to":39},"south":{"from":22,"to":27}}}
+{"layout":"LAYOUT_PALDEA_VALLEY_LAKES","spots":{"fall-foot":[21,18],"islet":[25,15],"ways-sign":[44,30]},"doors":{},"areas":{"choke-giacomo-south":[45,0,47,0],"choke-klawf-lakes":[59,27,59,28]},"edges":{"west":{"from":34,"to":39},"south":{"from":22,"to":27},"north":{"from":45,"to":47}}}

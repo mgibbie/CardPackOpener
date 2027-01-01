@@ -298,13 +298,13 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-71 maps, 23 under the sky and 48 inside, on 58 plans; 22 necks for 13 chokes. Sizes in tiles, a screen is 15 x 10.
+82 maps, 27 under the sky and 55 inside, on 63 plans; 24 necks for 14 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
 ### SOUTH PROVINCE
 
-28 maps, 14 under the sky.
+31 maps, 17 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -321,7 +321,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Valley | 60 x 60 | a creek with a white stone bridge, and the crater's first step blue behind the roofs of LOS PLATOS; a green bowl with a creek across it from NW to SE, the road round a pond, low hills W and E | S LighthouseHill, N LosPlatos, E ValleyLakes, E ValleyRuins, W AreaFourLakes | 3 | 6 `katy` to AreaFourLakes |
 | LosPlatos | 30 x 30 | a bow of cobbles round a duck pond, and a red CENTER under the plane trees; one street bent like a bow, a pond in its bend | S Valley, N StairRoad, door LosPlatos_GrandmothersHouse, door LosPlatos_BakersHouse, door LosPlatos_PottersHouse, door LosPlatos_FarmersHouse, door LosPlatos_Cafe, door LosPlatos_StudyHouse | 3 | - |
 | StairRoad | 50 x 40 | three terraces with a cypress at each corner, and the white causeway to the city above them; three steps of a giant, the road crossing from side to side | S LosPlatos, N Mesagoza, W AreaTwoSouth | 3 | 4 `nemona2` to Mesagoza; 5 `treasure` to AreaTwoSouth |
-| ValleyLakes | 60 x 50 | a waterfall that comes over the north cliff into three ponds, one below the other; three ponds like a string of beads from N to SE, meadows between them | W Valley, S ValleyRuins | 3 | 9 `klawf` to area-five; 8 `giacomo` to area-three-south |
+| ValleyLakes | 60 x 50 | a waterfall that comes over the north cliff into three ponds, one below the other; three ponds like a string of beads from N to SE, meadows between them | W Valley, S ValleyRuins, N StonyCliffs | 3 | 9 `klawf` to area-five; 8 `giacomo` to StonyCliffs |
 | ValleyRuins | 50 x 30 | a square of old columns before a shut door in the cliff; a tongue of meadow between a river mouth and a beach, the ruin on its back | W Valley, N ValleyLakes, door ValleyRuins_GrasswitherShrine | 3 | 9 `klawf` to grasswither-shrine-door; 23 `dondozo` to sea-ruins |
 | ValleyRuins_GrasswitherShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door ValleyRuins | 9 | - |
 | LosPlatos_GrandmothersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
@@ -336,6 +336,9 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | AreaTwoSouth_PressHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door AreaTwoSouth | 5 | - |
 | AreaFourLakes | 60 x 56 | lakes on three steps, and white water falling from each to the next; a high bank with two falls in its face, lakes E and W of one road that comes down a flight of steps | E Valley, N AreaTwoSouth, S AreaFourBeach | 6 | - |
 | AreaFourBeach | 60 x 40 | the first warm sand of the west, and a mountain with its door shut by fallen rock; a bow of sand under a low cliff, a mountain at its W end, reefs in the water | N AreaFourLakes | 6 | 23 `dondozo` to sea-four |
+| AreaThree | 60 x 40 | the red wall of the crater along the whole N side, and under it a red CENTER; a stony meadow under the crater wall, a road that climbs NE and then runs straight E | W Mesagoza, S StonyCliffs, E Artazon | 8 | 9 `klawf` to Artazon |
+| StonyCliffs | 60 x 60 | red cliffs full of holes, shaped like a C, and a ring of bare ground in its arms; three ledges in the shape of a C that opens W, a bare ring in the middle with a cave mouth over it | S ValleyLakes, N AreaThree, E StonyPlateau | 8 | - |
+| StonyPlateau | 40 x 40 | high bare ground with one ruin, and nothing S of it but air; a bare shelf, a ring of columns, a drop on every side | W StonyCliffs | 8 | - |
 
 ### MESAGOZA
 
@@ -343,7 +346,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Mesagoza | 80 x 50 | a fountain on a white square between blue and orange roofs, and a bridge of white stone out of every gate; a half-round city in a moat: one avenue from the south bridge to the stair, one street from the west bridge to the east one, a place with a star in the SE | S StairRoad, N MesagozaStair, W AreaTwo, door Mesagoza_Bakery, door Mesagoza_Deli, door Mesagoza_DelibirdPresents, door Mesagoza_ChanseySupply, door Mesagoza_Boutique, door Mesagoza_HairSalon, door Mesagoza_WestFlat, door Mesagoza_EastFlat, door Mesagoza_SandwichBar, door Mesagoza_Court | 4 | 5 `treasure` to AreaTwo; 8 `giacomo` to area-three; 24 `league` to court-door |
+| Mesagoza | 80 x 50 | a fountain on a white square between blue and orange roofs, and a bridge of white stone out of every gate; a half-round city in a moat: one avenue from the south bridge to the stair, one street from the west bridge to the east one, a place with a star in the SE | S StairRoad, N MesagozaStair, W AreaTwo, E AreaThree, door Mesagoza_Bakery, door Mesagoza_Deli, door Mesagoza_DelibirdPresents, door Mesagoza_ChanseySupply, door Mesagoza_Boutique, door Mesagoza_HairSalon, door Mesagoza_WestFlat, door Mesagoza_EastFlat, door Mesagoza_SandwichBar, door Mesagoza_Court | 4 | 5 `treasure` to AreaTwo; 8 `giacomo` to AreaThree; 24 `league` to court-door |
 | MesagozaStair | 50 x 50 | the longest stair in the land, white, between banners and orange trees; five terraces of dressed stone, the stair up their middle, gardens to both sides | S Mesagoza, N Academy, door LeagueCave | 4 | - |
 | Mesagoza_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
 | Mesagoza_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
@@ -400,6 +403,21 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Cortondo_MillersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cortondo | 5 | - |
 | Cortondo_PickersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cortondo | 5 | - |
 | Cortondo_CoopersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cortondo | 5 | - |
+
+### ARTAZON
+
+8 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Artazon | 60 x 50 | a great white shell on a round plaza, and beds of red, yellow and violet on all sides; a round plaza with four streets; a hedge maze N, the GYM S, a pool SW, a lawn of sunflowers SE | W AreaThree, door Artazon_Gym, door Artazon_Bakery, door Artazon_Deli, door Artazon_Mart, door Artazon_PaintersHouse, door Artazon_GardenersHouse | 9 | 10 `brassius` to artazon-north |
+| Artazon_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Artazon_Pen, door Artazon | 9 | - |
+| Artazon_Pen | 24 x 20 | a fenced lawn with a gap for every SUNFLORA that has run off; a fenced lawn between beds, one gate in the S | door Artazon_Gym | 9 | - |
+| Artazon_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Artazon | 9 | - |
+| Artazon_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Artazon | 9 | - |
+| Artazon_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Artazon | 9 | - |
+| Artazon_PaintersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Artazon | 9 | - |
+| Artazon_GardenersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Artazon | 9 | - |
 
 ### Choices that are the owner's
 
