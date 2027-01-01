@@ -2,7 +2,7 @@
  "name": "PaldeaAreaTwo",
  "about": "SOUTH PROVINCE, AREA TWO, the bridge meadows: a red CENTER at the end of the city's bridge, a fall, stubble fields between dry walls, olives",
  "kind": "wild place",
- "moves": ["surf", "climb"],
+ "moves": ["surf"],
  "sheet": ["hoenn", "PaldeaOrchard"],
  "shelves": [
   [[-4, -4], [-4, 11], [7, 11], [7, 8], [16, 8], [16, 6], [36, 6], [36, 8], [51, 8], [51, -4]],
@@ -70,6 +70,10 @@
   {"x": 29, "y": 35, "name": "cortondo-sign"}
  ],
  "marks": {"center": [46, 20], "climb-north-foot": [25, 7], "climb-north-top": [25, 2]},
+ "reasons": [
+  {"what": "the exit up cannot be reached", "why": "the cliff under the LEAGUE: ROCK CLIMB"},
+  {"what": "cannot be reached from the exit up", "why": "the cliff under the LEAGUE: ROCK CLIMB"}
+ ],
  "plan": [
   "TTTTTTTTTTTTTTTTTTTTTT..ddddTTTTTTTTTTTTTTTTTTTTTT..TTpppppp",
   "TTTTTTTTTTTTTTTTTTTTTT..ddddTTTTTTTTTTTTTTTTTTTTTT..TTpppppp",
