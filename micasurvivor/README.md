@@ -161,8 +161,8 @@ player logged into Magepunk saves to their account (see "Magepunk (M3)").
 
 ## Magepunk (M3)
 
-- **Landing tile**: `index.html` (art: `icons/tile.png`, a sprite composite drawn by
-  `tools/micasurvivor/make_art.mjs` from the game's own SpriteCollab sheets), with the "Based on
+- **Landing tile**: `index.html` (art: `icons/tile.png`, drawn by
+  `tools/home_tiles.py` with the rest of the home page's tiles), with the "Based on
   PokéSurvivor by JPTER78" credit. Also in `sitemap.xml`.
 - **Arcade cabinet**: the Pewter Museum 1F lobby, `overworld/arcade.js` (15,8), against the foot of
   the reception counter; played from (14,8). Sprite `overworld/fx/micasurvivorbox.png` (20x32, same
