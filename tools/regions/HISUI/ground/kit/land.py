@@ -164,6 +164,55 @@ class Land(Base):
                         if s.cells(x, y - k) and s.g[y - k][x] == rock: s.g[y - k][x] = wall
                         elif s.cells(x, y - k) and s.g[y - k][x] in ground: break
         return [''.join('0' if c in floor + 'p' else '2' if c == 'm' else ' ' for c in r) for r in s.g]
+    def high(s, o, n=5, skip=(), foam=None, sea='w'):
+        """a shelf whose south faces are n rows high, in the letters `C c K k`; skip: the y of south edges beyond the map. foam: the list of stamps that gets the
+        foam at the foot. Gives the outlines for shelves="""
+        sh = faces(o, n); rock = rims(sh, s.w, s.h)
+        for x, y in rock: s.g[y][x] = 'C'
+        for p, q in zip(o, o[1:] + o[:1]):
+            if p[1] != q[1] or p[1] in skip or p in sh[1] and q in sh[1]: continue
+            a, b = sorted((p[0], q[0])); y = p[1]
+            for v in range(y - n + 1, y + 1):
+                for x in range(a, b + 1):
+                    if s.cells(x, v): s.g[v][x] = ('c' if x in (a, b) else 'C') if v == y - n + 1 else 'k' if v == y and x in (a, b) else 'K'
+            if foam is not None:
+                x = max(a, 0)
+                while x + 1 <= min(b, s.w - 1):
+                    if s.cells(x, y + 1) and s.g[y + 1][x] == sea == s.g[y + 1][x + 1]: foam.append(st('foam at the foot of a high face', x, y + 1)); x += 2
+                    else: x += 1
+        return sh
+    def inner(s, o, c='.', on='w'):
+        """the ground on top of a shelf"""
+        n = [[x, y] for x, y in o]
+        for y in range(s.h):
+            for x in range(s.w):
+                k = False
+                for (a, b), (d, e) in zip(n, n[1:] + n[:1]):
+                    if a == d and min(b, e) <= y < max(b, e) and x < a: k = not k
+                if k and s.g[y][x] in on: s.g[y][x] = c
+    def tall(s, shelves, gaps=()):
+        """for extra=: cliffs drawn at their true height, and yet one level for all ground, so that borders fit. gaps: [(x0, y0, x1, y1)] where a shelf runs
+        down to the shore and has no rock"""
+        deep = [[0] * s.w for _ in range(s.h)]
+        for o in shelves:
+            top = [['-'] * s.w for _ in range(s.h)]; t = Land(s.w, s.h, '-'); t.inner(o, '#', '-')
+            for x, y in rims([o], s.w, s.h): t.g[y][x] = '#'
+            for y in range(s.h):
+                for x in range(s.w): deep[y][x] += t.g[y][x] == '#'
+        most = max(map(max, deep))
+        for a, b, c, d in gaps:
+            for y in range(b, d + 1):
+                for x in range(a, c + 1):
+                    if s.g[y][x] not in 'w~': deep[y][x] = most
+        runs = []
+        for y in range(s.h):
+            x = 0
+            while x < s.w:
+                e = x
+                while e < s.w and (s.g[y][e] in 'w~p') == (s.g[y][x] in 'w~p'): e += 1
+                if s.g[y][x] not in 'w~p': runs.append([x, y, e - 1, y, 3])
+                x = e
+        return {'height': [''.join('%x' % v for v in deep[y]) for y in range(s.h)], 'levels': runs}
     def flat(s, shelves):
         """one level for the whole map, though cliffs are drawn on it: for a map whose borders lie at both ends of a climb (every border has the ground's own
         level). The rock still shuts. Write the floor's letter, not S, under a stair then, and give finish() the same shelves"""
