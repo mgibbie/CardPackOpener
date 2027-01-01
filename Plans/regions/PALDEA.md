@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-134 maps, 54 under the sky and 80 inside, on 97 plans; 48 necks for 24 chokes. Sizes in tiles, a screen is 15 x 10.
+154 maps, 59 under the sky and 95 inside, on 104 plans; 52 necks for 26 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -445,17 +445,20 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 ### WEST PROVINCE
 
-7 maps, 6 under the sky.
+10 maps, 9 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | WestMills | 60 x 50 | three windmills on a river, turning over red dust; a river from NW to SE, a mill at each of its bends, one road with two bridges | E AreaTwoOrchard, W OpenSkyMountain, S WestRoad, N SeginCamp | 6 | 7 `bombirdier` to SeginCamp |
 | OpenSkyMountain | 60 x 60 | a mountain with a lake on its head, and boulders that come down to meet you; three great shelves on one another, the flights of steps on the other side each time, a round lake on the top | E WestMills | 6 | - |
 | SeginCamp | 50 x 40 | a black fort in the gold grass, violet light, and music one feels in the ground; a square of spikes with one gate S; the road goes round its W side | S WestMills, N WestCanyon | 7 | - |
-| WestCanyon | 50 x 40 | a canyon bent like a horseshoe with a fall at its back; one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it | S SeginCamp | 7 | 15 `kofu` to cascarrafa-south; 16 `larry` to asado-south |
+| WestCanyon | 50 x 40 | a canyon bent like a horseshoe with a fall at its back; one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it | S SeginCamp, N Cascarrafa | 7 | 15 `kofu` to Cascarrafa; 16 `larry` to asado-south |
 | WestRoad | 60 x 22 | the end of the road: a fence, a cliff, and nothing but air beyond; a long shelf under a low cliff with one cave mouth, the road from its NW to its E end | N WestMills, W WestCoast, door AlfornadaCavernPit | 6 | 17 `quaking` to cavern-north |
 | WestCoast | 60 x 32 | a red cliff, a strip of sand, and a door in the rock with four words on it; a shelf along the N and E, a hook of sand under it, the sea in its arm | E WestRoad, S SixCoast, door WestCoast_IcerendShrine | 6 | 17 `quaking` to icerend-shrine-door; 23 `dondozo` to sea-west; 23 dondozo to SixCoast |
 | WestCoast_IcerendShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door WestCoast | 17 | - |
+| MoorSouth | 70 x 44 | a grey moor with walls that nobody mends, and wind; a cross of roads between dry walls, a mere SW, a low hill NE | S Cascarrafa, N RiverMoor, E Terraces | 14 | - |
+| RiverMoor | 60 x 50 | a broad river that turns under ruins, mist on the far bank; a river along the N, ruins W, one road S to E | S MoorSouth, E Medali | 14 | 15 `kofu` to Medali; 22 `eri` to lake-shore |
+| Terraces | 50 x 50 | a smooth white tower with a shut steel door, all alone on the moor; three steps of rock down from the NE, the tower on a flat place S | E DalizapaWest, W MoorSouth | 14 | - |
 
 ### EAST PROVINCE
 
@@ -516,9 +519,40 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | DalizapaEast | 60 x 40 | hot springs smoking between patches of snow; a pass under a cliff, three springs in a row S of the road | E Zapapico, N TagtreeThicket, W DalizapaWest, door DalizapaCave | 14 | - |
-| DalizapaWest | 60 x 40 | the top of the pass: snow on both sides, and the whole west below; a pass under a cliff that parts for a stair N, a ruin S | E DalizapaEast, door DalizapaCave, door MedaliCave | 14 | 19 `ryme` to dalizapa-north; 15 `kofu` to medali-east |
+| DalizapaWest | 60 x 40 | the top of the pass: snow on both sides, and the whole west below; a pass under a cliff, a stair N at its W end, a ruin S | E DalizapaEast, W Terraces, W Medali, door DalizapaCave, door MedaliCave | 14 | 19 `ryme` to dalizapa-north; 15 `kofu` to Medali |
 | DalizapaCave | 40 x 40 | a warm pool in a cold cave, blue light in its steam; a ring of floor round a pool, a room E, a tunnel W | door DalizapaEast, door DalizapaWest | 14 | - |
-| MedaliCave | 40 x 30 | a short way under a long hill, polished by a hundred years of boots; one S of floor from E to W, a pool in its bend | door DalizapaWest | 14 | - |
+| MedaliCave | 40 x 30 | a short way under a long hill, polished by a hundred years of boots; one S of floor from its mouth W to a fall of rock, a pool in its bend | door DalizapaWest | 14 | - |
+
+### CASCARRAFA
+
+8 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Cascarrafa | 70 x 50 | water that runs down through a white city, and blue roofs under palms; three terraces one on the other, a fountain on the top one, its water down two falls to a pool; houses round the foot | S WestCanyon, N MoorSouth, door Cascarrafa_Gym, door Cascarrafa_Mart, door Cascarrafa_Deli, door Cascarrafa_Boutique, door Cascarrafa_TilersHouse, door Cascarrafa_RibbonHouse | 14 | 16 `larry` to asado-east |
+| Cascarrafa_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Cascarrafa_Basin, door Cascarrafa | 14 | - |
+| Cascarrafa_Basin | 24 x 20 | a floor of white blocks with water on three sides; a square floor in a basin, a rail round it, the way in S | door Cascarrafa_Gym | 14 | - |
+| Cascarrafa_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Cascarrafa | 14 | - |
+| Cascarrafa_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Cascarrafa | 14 | - |
+| Cascarrafa_Boutique | 13 x 10 | a mirror as tall as the wall, and rows of coats | door Cascarrafa | 14 | - |
+| Cascarrafa_TilersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cascarrafa | 14 | - |
+| Cascarrafa_RibbonHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cascarrafa | 14 | - |
+
+### MEDALI
+
+9 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Medali | 60 x 40 | the smell of a grill in every street, gold trees, red awnings; a grid of two long streets and three short ones, the eatery in the middle, a park W | E DalizapaWest, W RiverMoor, door Medali_Gym, door Medali_Eatery, door Medali_Mart, door Medali_Deli, door Medali_NorthFlat, door Medali_SouthFlat, door Medali_CooksHouse | 15 | 18 `tulip` to medali-north |
+| Medali_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Medali_Yard, door Medali | 15 | - |
+| Medali_Yard | 24 x 20 | the yard behind the eatery and the GYM, where the tables are pushed aside and a court comes out; a paved yard in a hedge, tables along both sides, the way in S | door Medali_Gym | 15 | - |
+| Medali_Eatery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Medali | 15 | - |
+| Medali_Mart | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Medali | 15 | - |
+| Medali_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Medali | 15 | - |
+| Medali_NorthFlat | 11 x 9 | a narrow room with a balcony over the street | door Medali | 15 | - |
+| Medali_SouthFlat | 11 x 9 | a narrow room with a balcony over the street | door Medali | 15 | - |
+| Medali_CooksHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Medali | 15 | - |
 
 ### Choices that are the owner's
 

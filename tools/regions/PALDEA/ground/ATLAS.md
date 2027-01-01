@@ -2,7 +2,7 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-134 maps, 54 under the sky and 80 inside, on 97 plans; 58 joins, 91 doors, 48 necks for 24 chokes, 36 sets.
+154 maps, 59 under the sky and 95 inside, on 104 plans; 65 joins, 106 doors, 52 necks for 26 chokes, 39 sets.
 
 ## Ways that wait for land without maps
 
@@ -11,7 +11,6 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - `sea-four`: PaldeaAreaFourBeach, down 30 to 32, water; after `dondozo` to South Paldean Sea. between two reefs off the beach
 - `sea-five`: PaldeaSecludedBeach, down 14 to 16, water; after `dondozo` to East Paldean Sea. between two reefs off the white sand
 - `sea-six`: PaldeaSixCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two tall islets
-- `cascarrafa-south`: PaldeaWestCanyon, up 30 to 32, trodden earth; after `kofu` to Cascarrafa. the south gate of CASCARRAFA
 - `asado-south`: PaldeaWestCanyon, up 5 to 7, trodden earth; after `larry` to Asado Desert. the road into the sand
 - `sea-west`: PaldeaWestCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two reefs
 - `sea-beach`: PaldeaEastBeach, right 30 to 32, water; after `dondozo` to East Paldean Sea. between two reefs off the long beach
@@ -20,9 +19,11 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - `sea-cape`: PaldeaSkylineCoast, right 24 to 26, water; after `dondozo` to East Paldean Sea. between two reefs under the cape
 - `tagtree-north`: PaldeaTagtreeThicket, up 12 to 14, trodden earth; after `ryme` to Glaseado South field. the stair to the snow
 - `north-one`: PaldeaTagtreeThicket, up 46 to 48, trodden earth; after `ortega` to North Province, Area One. the path N
-- `dalizapa-north`: PaldeaDalizapaWest, up 40 to 42, trodden earth; after `ryme` to Glaseado South field. the stair to the snow
-- `medali-east`: PaldeaDalizapaWest, left 11 to 13, trodden earth; after `kofu` to Medali. the E gate of MEDALI
-- `west-three`: PaldeaDalizapaWest, left 27 to 32, grass; after `None` to West Province, Area Three. the meadows of the west
+- `dalizapa-north`: PaldeaDalizapaWest, up 12 to 14, trodden earth; after `ryme` to Glaseado South field. the stair to the snow
+- `asado-east`: PaldeaCascarrafa, left 21 to 23, trodden earth; after `larry` to Asado Desert. the W gate
+- `west-two`: PaldeaMoorSouth, left 21 to 26, grass; after `None` to West Province, Area Two. the road to the sea
+- `lake-shore`: PaldeaRiverMoor, left 14 to 16, trodden earth; after `eri` to Casseroya South shore. the S bridge of the lake
+- `medali-north`: PaldeaMedali, up 46 to 48, trodden earth; after `tulip` to Glaseado West slope. the snow gate
 
 ## Chokes
 
@@ -40,11 +41,13 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 12 `iono`: EastShelf `choke-iono-inlet` (3 wide, border): a chain across the road: the quarry blasts, and only a badge from LEVINCIA gets one through; Levincia `choke-iono` (3 wide, border): the swing bridge stands open
 - 13 `orthworm`: Quarry `choke-orthworm` (3 wide, border): the road has sunk: a step two tiles high
 - 14 `atticus`: Zapapico `choke-atticus` (3 wide, border): the crew's bamboo fence and a ditch of sludge; TagtreeThicket `choke-atticus-wood` (3 wide, border): the crew's bamboo fence and a ditch of sludge
-- 15 `kofu`: WestCanyon `choke-kofu` (3 wide, border): the city's south gate is down: everybody is at the market; DalizapaWest `choke-kofu-east` (3 wide, border): a jam of food carts before the E gate
-- 16 `larry`: WestCanyon `choke-larry` (3 wide, border): a League warden at the edge of the sand: something tears round in there
+- 15 `kofu`: WestCanyon `choke-kofu` (3 wide, border): the city's south gate is down: everybody is at the market; DalizapaWest `choke-kofu-east` (3 wide, border): a jam of food carts before the E gate; RiverMoor `choke-kofu-west` (3 wide, border): a jam of food carts before the W gate
+- 16 `larry`: WestCanyon `choke-larry` (3 wide, border): a League warden at the edge of the sand: something tears round in there; Cascarrafa `choke-larry-west` (3 wide, border): a warden of the League: something tears round in the sand
 - 17 `quaking`: AreaFourBeach `choke-quaking-foot` (1 wide, door): rock that fell in the mouth when the ground shook; quiet ground lets the diggers clear it; WestRoad `choke-quaking` (1 wide, door): the road ends at a cliff, a gap lies before the mouth; WestCoast `choke-quaking-shrine` (1 wide, door): the old door over the sand: its post is out of reach but for a glider
+- 18 `tulip`: Medali `choke-tulip` (3 wide, border): the stewards of RYME's concert ask for a pass
 - 19 `ryme`: TagtreeThicket `choke-ryme-snow` (3 wide, border): the avalanche watch has roped the stair off; DalizapaWest `choke-ryme-pass` (3 wide, border): the avalanche watch has roped the stair off
 - 21 `ortega`: SkylineCoast `choke-ortega-east` (3 wide, border): RUCHBAH SQUAD's chain across the road N; TagtreeThicket `choke-ortega-wood` (3 wide, border): RUCHBAH SQUAD's third toll house
+- 22 `eri`: RiverMoor `choke-eri-moor` (3 wide, border): CAPH SQUAD's barricade
 - 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SixCoast `choke-dondozo-sea` (3 wide, border): the tide race between the islets turns every swimmer back; WestCoast `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; EastBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; Levincia `choke-dondozo-sea` (3 wide, border): the harbour's boom lies across the gap; SkylineCoast `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back
 - 24 `league`: Mesagoza `choke-league` (1 wide, door): the door of the court's arcade, roped off until there is a new Champion
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
@@ -58,7 +61,7 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
 - `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill, AreaFourBeach, SecludedBeach.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
-- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse, Artazon_PaintersHouse, Artazon_GardenersHouse, Alfornada_PottersHouse, Alfornada_GlazersHouse, Alfornada_ShepherdsHouse, Levincia_NorthTower, Levincia_StreamTower, Levincia_BoltTower, Levincia_SouthTower, Zapapico_MinersHouse, Zapapico_CollectorsHouse.
+- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse, Artazon_PaintersHouse, Artazon_GardenersHouse, Alfornada_PottersHouse, Alfornada_GlazersHouse, Alfornada_ShepherdsHouse, Levincia_NorthTower, Levincia_StreamTower, Levincia_BoltTower, Levincia_SouthTower, Zapapico_MinersHouse, Zapapico_CollectorsHouse, Cascarrafa_TilersHouse, Cascarrafa_RibbonHouse, Medali_NorthFlat, Medali_SouthFlat, Medali_CooksHouse.
 - `PaldeaInVilla`: NEMONA's villa: white slabs, dark panels, a red carpet. On it: CaboPoco_NemonasHouse.
 - `PaldeaInLab`: the laboratory in the lighthouse: grey slabs, steel, a dead screen. On it: LighthouseLab.
 - `PaldeaValley`: SOUTH PROVINCE, AREA ONE: the green valley, its lakes and the stair road. On it: Valley, StairRoad, ValleyLakes.
@@ -66,14 +69,14 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaRuins`: the ruins by the river mouth: columns, an arch, a sunken court with the old door. On it: ValleyRuins.
 - `PaldeaShrine`: the four shrines of the treasures: a round hollow in red rock, a ring of stakes, an empty pedestal. On it: ValleyRuins_GrasswitherShrine, LeagueCave, WestCoast_IcerendShrine.
 - `PaldeaMesagoza`: MESAGOZA: honey stone, orange and blue roofs, paving, a moat. On it: Mesagoza, MesagozaStair, Mesagoza_Court.
-- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie, Artazon_Bakery, Artazon_Deli, Artazon_Mart, Alfornada_Mart, Alfornada_Bakery, Levincia_Supermarket, Levincia_Deli, Levincia_Boutique, Zapapico_Mart.
+- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie, Artazon_Bakery, Artazon_Deli, Artazon_Mart, Alfornada_Mart, Alfornada_Bakery, Levincia_Supermarket, Levincia_Deli, Levincia_Boutique, Zapapico_Mart, Cascarrafa_Mart, Cascarrafa_Deli, Cascarrafa_Boutique, Medali_Eatery, Medali_Mart, Medali_Deli.
 - `PaldeaAcademy`: the ACADEMY under the red wall of the crater. On it: Academy, Academy_Schoolyard, League_Roof.
 - `PaldeaInSchool`: the ACADEMY inside: cream walls, panels of cherry wood, boards, green carpets. On it: Academy_Hall, Academy_Upstairs, Academy_AceCourt, Academy_DirectorsOffice, Academy_Cafeteria, Academy_Store, Academy_Classroom, Academy_StaffRoom, Academy_BiologyLab, Academy_ArtRoom, Academy_HomeEconomics, Academy_NurseOffice, Academy_YourRoom, Academy_PennysRoom.
 - `PaldeaLeague`: the shelf of the LEAGUE: white paving, clipped hedges, cypresses, the red wall behind. On it: League.
 - `PaldeaInLeague`: the LEAGUE inside: lilac stone, violet panels, gold. On it: League_Hall, League_InterviewRoom, League_BattleRoom.
 - `PaldeaOrchard`: SOUTH PROVINCE, AREAS TWO and FOUR: olives in rows, stubble fields, dry walls, rivers under stone bridges. On it: AreaTwo, AreaTwoSouth, AreaTwoOrchard, AreaFourLakes.
 - `PaldeaCortondo`: CORTONDO: white and ochre houses on two terraces, a mill, barrels of olives. On it: Cortondo, Cortondo_OliveRun.
-- `PaldeaInGym`: the hall that every GYM of PALDEA has: steel, a screen, a BALL in the floor. On it: Cortondo_Gym, Artazon_Gym, Alfornada_Gym, Levincia_Gym.
+- `PaldeaInGym`: the hall that every GYM of PALDEA has: steel, a screen, a BALL in the floor. On it: Cortondo_Gym, Artazon_Gym, Alfornada_Gym, Levincia_Gym, Cascarrafa_Gym, Medali_Gym.
 - `PaldeaStony`: SOUTH PROVINCE, AREA THREE: stony green steps, red cliffs full of holes, old columns. On it: AreaThree, StonyCliffs, StonyPlateau, FiveCanyon, SpiralMountain.
 - `PaldeaArtazon`: ARTAZON: white walls with painted flowers, beds in three colours, statues. On it: Artazon, Artazon_Pen.
 - `PaldeaSwamp`: SOUTH PROVINCE, AREA FIVE, the swamp: water like cold tea, mud, plank walks, bare trees. On it: FiveSwamp.
@@ -91,6 +94,9 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaTagtree`: TAGTREE THICKET and the camp of NAVI SQUAD: a dark wood, trunks daubed with bright paws. On it: TagtreeThicket, NaviCamp.
 - `PaldeaHighpass`: DALIZAPA PASSAGE: pale rock, patches of snow, hot springs under steam. On it: DalizapaEast, DalizapaWest.
 - `PaldeaColdcave`: the caves under the high pass: grey rock, warm pale water, blue crystals. On it: DalizapaCave, MedaliCave.
+- `PaldeaCascarrafa`: CASCARRAFA: white houses under blue roofs, water down three terraces, date palms. On it: Cascarrafa, Cascarrafa_Basin.
+- `PaldeaMoor`: WEST PROVINCE, AREA THREE: a grey-green moor, mauve rock, dry walls, the lift tower. On it: MoorSouth, RiverMoor, Terraces.
+- `PaldeaMedali`: MEDALI: brick and plaster, awnings, gold planes, the Treasure Eatery in the middle. On it: Medali, Medali_Yard.
 
 ## Choices that are the owner's, and what stands here
 
@@ -281,6 +287,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `academy-door` to ACADEMY_HALL `mat`
   - holds: the great house (16 x 13) before the crater's wall, which runs off the map's top; the forecourt with the head of the stair in the S; banners, tubs, lamps; two gardens with hedges, a pond E, benches; TM081, ZINC
   - spots: `clavell`, `nemona`
+  - seams: TERRACES: the crater wall behind the Academy
 - **PaldeaAcademy_Schoolyard** (roof, 36 x 26, `PaldeaAcademy`, opens after step 26). Remember: a sports ground against the red wall, with a bed of beans beside it. Shape: a court between hedges under the crater's wall, one gate in the S.
   - doors: `mat` to ACADEMY_HALL `schoolyard-door`
   - holds: the battle court, the vegetable beds, parasols; the red wall along the N; one way in, in the S
@@ -477,7 +484,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - spots: `titan`
   - seams: WEST_COAST: the foot of the mountain over the sea
 - **PaldeaWestCanyon** (field, 50 x 40, `PaldeaRedland`, opens after step 7). Remember: a canyon bent like a horseshoe with a fall at its back. Shape: one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it.
-  - joins: down to SEGIN_CAMP, 4 to 9, offset 0, trodden earth
+  - joins: down to SEGIN_CAMP, 4 to 9, offset 0, trodden earth; up to CASCARRAFA, 30 to 32, offset 15, trodden earth
   - holds: a horseshoe of cliff, a fall at its back, a pool; a cave mouth is left out; two gates N: CASCARRAFA's and the desert's; TM125, a THUNDER STONE; wild: VOLTORB, HAPPINY, GIBLE, SALANDIT, CAPSAKID, FLITTLE, NYMBLE, COMBEE; BASCULIN, BUIZEL in the pool; rare VOLCHIK
   - spots: `choke-kofu`, `choke-larry`, `fall`
 
@@ -687,9 +694,9 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `foot` to QUARRY `mine-mouth`; `top` to QUARRY `mine-top`
   - holds: three halls, holes in the floor of the middle one; pit props, trucks, lanterns; a shelf NE with the upper mouth; TM126, TM045; wild: DIGLETT, DUGTRIO, ROLYCOLY, NACLI, GLIMMET, MAKUHITA, SABLEYE, MEDITITE; rare TERRABBIT
   - spots: `orthworm`
-- **PaldeaMedaliCave** (cave, 40 x 30, `PaldeaColdcave`, opens after step 14). Remember: a short way under a long hill, polished by a hundred years of boots. Shape: one S of floor from E to W, a pool in its bend.
+- **PaldeaMedaliCave** (cave, 40 x 30, `PaldeaColdcave`, opens after step 14). Remember: a short way under a long hill, polished by a hundred years of boots. Shape: one S of floor from its mouth W to a fall of rock, a pool in its bend.
   - doors: `east` to DALIZAPA_WEST `medali-cave`
-  - holds: one way from E to W; TM006; wild: DIGLETT, TAUROS, SNEASEL, HARIYAMA, DUDUNSPARCE, BRONZONG; rare SCRATCHET
+  - holds: one way W that ends where the roof fell in; TM006; wild: DIGLETT, TAUROS, SNEASEL, HARIYAMA, DUDUNSPARCE, BRONZONG; rare SCRATCHET
   - spots: `bend`
 
 ### A7. TAGTREE THICKET
@@ -711,8 +718,8 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `cave-east` to DALIZAPA_CAVE `east`
   - holds: three springs under steam; a mouth in the N cliff; a CENTER by the road; TM105, TM115; wild: SKUNTANK, GOTHORITA, GABITE, FROSLASS, SNEASEL, HARIYAMA, ESPEON, UMBREON; rare COMETEOR, SCRATCHET
   - spots: `center`, `springs`
-- **PaldeaDalizapaWest** (field, 60 x 40, `PaldeaHighpass`, opens after step 14). Remember: the top of the pass: snow on both sides, and the whole west below. Shape: a pass under a cliff that parts for a stair N, a ruin S.
-  - joins: right to DALIZAPA_EAST, 20 to 25, offset 0, grass
+- **PaldeaDalizapaWest** (field, 60 x 40, `PaldeaHighpass`, opens after step 14). Remember: the top of the pass: snow on both sides, and the whole west below. Shape: a pass under a cliff, a stair N at its W end, a ruin S.
+  - joins: right to DALIZAPA_EAST, 20 to 25, offset 0, grass; left to TERRACES, 27 to 32, offset 20, grass; left to MEDALI, 11 to 13, offset -20, trodden earth
   - doors: `cave-west` to DALIZAPA_CAVE `west`; `medali-cave` to MEDALI_CAVE `east`
   - holds: two mouths in the N cliff; the stair N, roped off; a ruin S; the E gate of MEDALI, 3 wide; the meadows SW; TM031, a SHINY STONE; wild: COPPERAJAH, KILOWATTREL, MORGREM, BANETTE, GLACEON, BLISSEY, WUGTRIO, DRIFBLIM; rare COMETEOR, SCRATCHET
   - spots: `choke-kofu-east`, `choke-ryme-pass`, `ruin`
@@ -720,6 +727,92 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `east` to DALIZAPA_EAST `cave-east`; `west` to DALIZAPA_WEST `cave-west`
   - holds: a pool in the middle; a room E with an ICE STONE; TM101; wild: GABITE, MEDICHAM, MISDREAVUS, SABLEYE, NOIBAT, FRIGIBAX, HATTREM; rare COMETEOR
   - spots: `pool`
+
+### B1. CASCARRAFA
+
+- **PaldeaCascarrafa** (city, 70 x 50, `PaldeaCascarrafa`, opens after step 14). Remember: water that runs down through a white city, and blue roofs under palms. Shape: three terraces one on the other, a fountain on the top one, its water down two falls to a pool; houses round the foot.
+  - joins: down to WEST_CANYON, 15 to 17, offset -15, trodden earth; up to MOOR_SOUTH, 53 to 58, offset 45, grass
+  - doors: `gym-door` to CASCARRAFA_GYM `mat`; `mart-door` to CASCARRAFA_MART `mat`; `deli-door` to CASCARRAFA_DELI `mat`; `boutique-door` to CASCARRAFA_BOUTIQUE `mat`; `tilers-house-door` to CASCARRAFA_TILERS_HOUSE `mat`; `ribbon-house-door` to CASCARRAFA_RIBBON_HOUSE `mat`
+  - holds: a fountain on the top terrace, two falls, a round pool; a CENTER N, a CENTER SW; the GYM SE and its court; a MART, a deli, a boutique, two houses; three gates: S, W (a warden) and N
+  - spots: `center-north`, `center-south`, `choke-larry-west`, `fountain`, `kofu`
+- **PaldeaCascarrafa_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 14). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
+  - doors: `field-door` to CASCARRAFA_BASIN `mat`; `mat` to CASCARRAFA `gym-door`
+  - holds: a desk, a screen, a door in the N wall
+  - spots: `desk`
+- **PaldeaCascarrafa_Basin** (roof, 24 x 20, `PaldeaCascarrafa`, opens after step 14). Remember: a floor of white blocks with water on three sides. Shape: a square floor in a basin, a rail round it, the way in S.
+  - doors: `mat` to CASCARRAFA_GYM `field-door`
+  - holds: a floor in a basin
+  - spots: `middle`
+- **PaldeaCascarrafa_Mart** (shop, 13 x 10, `PaldeaInShop`, opens after step 14). Remember: boxes to the ceiling, and in the window the thing everybody wants.
+  - doors: `mat` to CASCARRAFA `mart-door`
+  - holds: the shared room
+- **PaldeaCascarrafa_Deli** (shop, 13 x 10, `PaldeaInShop`, opens after step 14). Remember: a counter under hams and strings of onions, and bread in baskets.
+  - doors: `mat` to CASCARRAFA `deli-door`
+  - holds: the shared room
+- **PaldeaCascarrafa_Boutique** (shop, 13 x 10, `PaldeaInShop`, opens after step 14). Remember: a mirror as tall as the wall, and rows of coats.
+  - doors: `mat` to CASCARRAFA `boutique-door`
+  - holds: the shared room
+- **PaldeaCascarrafa_TilersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 14). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to CASCARRAFA `tilers-house-door`
+  - holds: the shared room
+
+### B2. AREA THREE
+
+- **PaldeaMoorSouth** (field, 70 x 44, `PaldeaMoor`, opens after step 14). Remember: a grey moor with walls that nobody mends, and wind. Shape: a cross of roads between dry walls, a mere SW, a low hill NE.
+  - joins: down to CASCARRAFA, 8 to 13, offset -45, grass; up to RIVER_MOOR, 26 to 31, offset 0, grass; right to TERRACES, 12 to 17, offset 0, grass
+  - holds: dry walls round old fields; a mere SW; a CENTER where the roads cross; TM072, TM111; wild: JIGGLYPUFF, EEVEE, GIRAFARIG, PINECO, SHROOMISH, ZORUA, STEENEE, KOMALA, APPLIN, TANDEMAUS, MABOSSTIFF, CYCLIZAR, GREAVARD; rare MONOHM
+  - spots: `center`
+  - seams: MEDALI: the edge of the plateau, trees on it
+- **PaldeaRiverMoor** (field, 60 x 50, `PaldeaMoor`, opens after step 14). Remember: a broad river that turns under ruins, mist on the far bank. Shape: a river along the N, ruins W, one road S to E.
+  - joins: down to MOOR_SOUTH, 26 to 31, offset 0, grass; right to MEDALI, 30 to 32, offset 10, trodden earth
+  - holds: a river N; ruins W with a DAWN STONE; the W gate of MEDALI, carts before it, 3 wide; the way W to the lake, barred; TM011, TM096; wild: VOLTORB, ELECTRODE, DITTO, SUDOWOODO, JUMPLUFF, URSARING, BRELOOM, VIGOROTH, TROPIUS, BOMBIRDIER, SLIGGOO; GYARADOS in the river; rare DIALITH
+  - spots: `choke-eri-moor`, `choke-kofu-west`, `ruin`
+- **PaldeaCascarrafa_RibbonHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 14). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to CASCARRAFA `ribbon-house-door`
+  - holds: the shared room
+
+### B3. the terraces and MEDALI
+
+- **PaldeaTerraces** (field, 50 x 50, `PaldeaMoor`, opens after step 14). Remember: a smooth white tower with a shut steel door, all alone on the moor. Shape: three steps of rock down from the NE, the tower on a flat place S.
+  - joins: right to DALIZAPA_WEST, 7 to 12, offset -20, grass; left to MOOR_SOUTH, 12 to 17, offset 0, grass
+  - holds: three steps of rock; the lift tower, its door shut; TM009, TM066; wild: ESPEON, FOONGUS, DEDENNE, MIMIKYU, CETODDLE, ROCKRUFF, ALTARIA, LYCANROC; rare DIALITH, MONOHM
+  - spots: `lift`
+  - seams: MEDALI: the edge of the plateau, trees on it; ACADEMY: the crater wall behind the Academy
+- **PaldeaMedali** (city, 60 x 40, `PaldeaMedali`, opens after step 15). Remember: the smell of a grill in every street, gold trees, red awnings. Shape: a grid of two long streets and three short ones, the eatery in the middle, a park W.
+  - joins: right to DALIZAPA_WEST, 31 to 33, offset 20, trodden earth; left to RIVER_MOOR, 20 to 22, offset -10, trodden earth
+  - doors: `gym-door` to MEDALI_GYM `mat`; `eatery-door` to MEDALI_EATERY `mat`; `mart-door` to MEDALI_MART `mat`; `deli-door` to MEDALI_DELI `mat`; `north-flat-door` to MEDALI_NORTH_FLAT `mat`; `south-flat-door` to MEDALI_SOUTH_FLAT `mat`; `cooks-house-door` to MEDALI_COOKS_HOUSE `mat`
+  - holds: the TREASURE EATERY in the middle; a CENTER E, the GYM W, a court, a park; a MART, a deli, three houses; three gates: W, E and N, a neck at each
+  - spots: `center`, `choke-tulip`, `court`, `eatery`
+  - seams: TERRACES: the edge of the plateau, trees on it; MOOR_SOUTH: the edge of the plateau, trees on it
+- **PaldeaMedali_Yard** (roof, 24 x 20, `PaldeaMedali`, opens after step 15). Remember: the yard behind the eatery and the GYM, where the tables are pushed aside and a court comes out. Shape: a paved yard in a hedge, tables along both sides, the way in S.
+  - doors: `mat` to MEDALI_GYM `field-door`
+  - holds: a yard, tables, a hedge
+  - spots: `middle`
+- **PaldeaMedali_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 15). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
+  - doors: `field-door` to MEDALI_YARD `mat`; `mat` to MEDALI `gym-door`
+  - holds: a desk, a screen
+  - spots: `desk`
+- **PaldeaMedali_Mart** (shop, 13 x 10, `PaldeaInShop`, opens after step 15). Remember: boxes to the ceiling, and in the window the thing everybody wants.
+  - doors: `mat` to MEDALI `mart-door`
+  - holds: the shared room
+- **PaldeaMedali_Deli** (shop, 13 x 10, `PaldeaInShop`, opens after step 15). Remember: a counter under hams and strings of onions, and bread in baskets.
+  - doors: `mat` to MEDALI `deli-door`
+  - holds: the shared room
+
+### B4. the flats of MEDALI
+
+- **PaldeaMedali_NorthFlat** (house, 11 x 9, `PaldeaInHomes`, opens after step 15). Remember: a narrow room with a balcony over the street.
+  - doors: `mat` to MEDALI `north-flat-door`
+  - holds: the shared room
+- **PaldeaMedali_SouthFlat** (house, 11 x 9, `PaldeaInHomes`, opens after step 15). Remember: a narrow room with a balcony over the street.
+  - doors: `mat` to MEDALI `south-flat-door`
+  - holds: the shared room
+- **PaldeaMedali_CooksHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 15). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to MEDALI `cooks-house-door`
+  - holds: the shared room
+- **PaldeaMedali_Eatery** (shop, 13 x 10, `PaldeaInShop`, opens after step 15). Remember: a counter under hams and strings of onions, and bread in baskets.
+  - doors: `mat` to MEDALI `eatery-door`
+  - holds: the shared room
 
 ### X1. AREA SIX and ALFORNADA
 

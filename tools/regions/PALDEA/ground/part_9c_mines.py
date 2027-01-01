@@ -23,11 +23,11 @@ out('NaviCamp', T, 'field', 50, 40, 'Tagtree', 'violet tents in a wood that is p
 out('DalizapaEast', D, 'field', 60, 40, 'Highpass', 'hot springs smoking between patches of snow', at=(50, -386),
     shape='a pass under a cliff, three springs in a row S of the road', places=[DA])
 out('DalizapaWest', D, 'field', 60, 40, 'Highpass', 'the top of the pass: snow on both sides, and the whole west below', at=(-10, -386),
-    shape='a pass under a cliff that parts for a stair N, a ruin S', places=[DA])
+    shape='a pass under a cliff, a stair N at its W end, a ruin S', places=[DA])
 out('DalizapaCave', D, 'cave', 40, 40, 'Coldcave', 'a warm pool in a cold cave, blue light in its steam',
     shape='a ring of floor round a pool, a room E, a tunnel W', places=['Dalizapa cave'])
 out('MedaliCave', D, 'cave', 40, 30, 'Coldcave', 'a short way under a long hill, polished by a hundred years of boots',
-    shape='one S of floor from E to W, a pool in its bend', places=['Medali Cave'])
+    shape='one S of floor from its mouth W to a fall of rock, a pool in its bend', places=['Medali Cave'])
 
 take('inlet', 'Quarry')
 take('cape', 'SkylineCoast')
@@ -51,7 +51,6 @@ grid('DalizapaEast', 'left', 'DalizapaWest', -366, 6, GRASS)
 door('DalizapaEast', 'cave-east', 'DalizapaCave', 'east')
 door('DalizapaWest', 'cave-west', 'DalizapaCave', 'west')
 door('DalizapaWest', 'medali-cave', 'MedaliCave', 'east')
-later('MedaliCave', 'Medali', 'kofu', 'the W mouth of the cave, drawn with MEDALI')
 
 wait('north-two', 'SkylineCoast', N2, 'ortega', 'up', 14, 3, EARTH, 'the bridge N, a chain across it')
 neck('ortega', 'SkylineCoast', 'north-two', 'RUCHBAH SQUAD\'s chain across the road N', more='east', width=3)
@@ -62,7 +61,7 @@ wait('tagtree-north', 'TagtreeThicket', SF, 'ryme', 'up', 12, 3, EARTH, 'the sta
 neck('ryme', 'TagtreeThicket', 'tagtree-north', 'the avalanche watch has roped the stair off', more='snow', width=3)
 wait('north-one', 'TagtreeThicket', N1, 'ortega', 'up', 46, 3, EARTH, 'the path N')
 neck('ortega', 'TagtreeThicket', 'north-one', 'RUCHBAH SQUAD\'s third toll house', more='wood', width=3)
-wait('dalizapa-north', 'DalizapaWest', SF, 'ryme', 'up', 40, 3, EARTH, 'the stair to the snow')
+wait('dalizapa-north', 'DalizapaWest', SF, 'ryme', 'up', 12, 3, EARTH, 'the stair to the snow')
 neck('ryme', 'DalizapaWest', 'dalizapa-north', 'the avalanche watch has roped the stair off', more='pass', width=3)
 wait('medali-east', 'DalizapaWest', 'Medali', 'kofu', 'left', 11, 3, EARTH, 'the E gate of MEDALI')
 neck('kofu', 'DalizapaWest', 'medali-east', 'a jam of food carts before the E gate', more='east', width=3)
@@ -92,7 +91,7 @@ HOLDS = {
     'DalizapaEast': ['three springs under steam', 'a mouth in the N cliff', 'a CENTER by the road', 'TM105, TM115', 'wild: SKUNTANK, GOTHORITA, GABITE, FROSLASS, SNEASEL, HARIYAMA, ESPEON, UMBREON; rare COMETEOR, SCRATCHET'],
     'DalizapaWest': ['two mouths in the N cliff', 'the stair N, roped off', 'a ruin S', 'the E gate of MEDALI, 3 wide; the meadows SW', 'TM031, a SHINY STONE', 'wild: COPPERAJAH, KILOWATTREL, MORGREM, BANETTE, GLACEON, BLISSEY, WUGTRIO, DRIFBLIM; rare COMETEOR, SCRATCHET'],
     'DalizapaCave': ['a pool in the middle', 'a room E with an ICE STONE', 'TM101', 'wild: GABITE, MEDICHAM, MISDREAVUS, SABLEYE, NOIBAT, FRIGIBAX, HATTREM; rare COMETEOR'],
-    'MedaliCave': ['one way from E to W', 'TM006', 'wild: DIGLETT, TAUROS, SNEASEL, HARIYAMA, DUDUNSPARCE, BRONZONG; rare SCRATCHET'],
+    'MedaliCave': ['one way W that ends where the roof fell in', 'TM006', 'wild: DIGLETT, TAUROS, SNEASEL, HARIYAMA, DUDUNSPARCE, BRONZONG; rare SCRATCHET'],
 }
 SPOTS = {'Quarry': ['center', 'floor'], 'SpiralMountain2': ['top'], 'SkylineCoast': ['view'], 'QuarryMine': ['orthworm'], 'Zapapico': ['center', 'wheel'], 'TagtreeThicket': ['center', 'lake'], 'NaviCamp': ['atticus', 'gate'], 'DalizapaEast': ['center', 'springs'], 'DalizapaWest': ['ruin'], 'DalizapaCave': ['pool'], 'MedaliCave': ['bend']}
 ONLY = {}

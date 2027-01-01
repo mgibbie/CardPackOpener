@@ -9,7 +9,7 @@ DARK = colours('88b488 689870 48785c 305448', '58947c 3c7064 28504c 18343c', 'd8
                stone='f0f4f4 d0d8dc a8b4bc 7c8894 585f70', flowers='f8fcfc 50e0d8 f078c0', moss='78a080 4c7460', hole='14141c', line='282c38',
                sand=SAND_COLOURS, bark='b0a090 786c68 544850 241f2c', kit=KIT_COLOURS)
 THICKET = '4c8c7c 306460 20464c 142c38'
-PASS = colours('d0d8b0 b4bf94 8c9c7c 647460', 'a8c088 789870 4c7060 344c4c', 'fcfcf8 e8e8e8 ccccd4 a0a4b4 74788c 505468',
+PASS = colours('ccd8b0 adc094 849c7c 5c7460', 'a8c088 789870 4c7060 344c4c', 'fcfcf8 e8e8e8 ccccd4 a0a4b4 74788c 505468',
                'ece4d4 d0c8b8 a8a098 7c7878 988c84 746c6c 585458 403c48 e0dcb0 c0b890 948c70 68644c f0f0f0 ccd0d8 989ca8', 'f0fffc 9ce4dc 78ccc8 4c9ca4 c8f4ec a4e0d8',
                stone='ffffff f0f4fc d8e0f0 b0bcd8 8490b0', flowers='ffffff b8c8fc f8d060', moss='a8b888 748868', hole='24202c', line='40404c',
                sand=SAND_COLOURS, bark='c8b4a0 8c7c74 645458 342c38', kit=KIT_COLOURS)

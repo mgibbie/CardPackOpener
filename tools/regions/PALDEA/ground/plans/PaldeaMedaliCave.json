@@ -1,6 +1,6 @@
 {
  "name": "PaldeaMedaliCave",
- "about": "MEDALI CAVE: one way under the hill, a pool in its bend",
+ "about": "MEDALI CAVE: one way under the hill to where the roof fell in, a pool in its bend",
  "kind": "cave",
  "moves": ["surf"],
  "sheet": ["hoenn", "PaldeaColdcave"],
@@ -14,6 +14,9 @@
   {"what": "drip stones", "x": 29, "y": 20},
   {"what": "drip stone", "x": 15, "y": 18},
   {"what": "small boulder", "x": 34, "y": 19},
+  {"what": "boulder", "x": 4, "y": 23},
+  {"what": "small boulder", "x": 6, "y": 25},
+  {"what": "small boulder", "x": 5, "y": 21},
   {"what": "pebbles", "x": 31, "y": 25},
   {"what": "pebbles", "x": 13, "y": 21},
   {"what": "pebbles", "x": 26, "y": 12},
@@ -26,7 +29,7 @@
   {"x": 31, "y": 17, "who": "SCHOOL_KID_M", "faces": "up"}
  ],
  "items": [
-  {"x": 6, "y": 22, "item": "TM006"}
+  {"x": 8, "y": 21, "item": "TM006"}
  ],
  "marks": {"bend": [18, 16]},
  "height": [
@@ -57,9 +60,9 @@
   "    000000000000000000000     0000000   ",
   "    000000000000000            00000    ",
   "     000                       00000    ",
-  "     000                        000     ",
-  "     000                        000     ",
-  "     000                        000     "
+  "                                000     ",
+  "                                000     ",
+  "                                000     "
  ],
  "plan": [
   "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -89,8 +92,8 @@
   "CCCC.....................CCCCC.......CCC",
   "CCCC...............CCCCCCCCCCCC.....CCCC",
   "CCCCC...CCCCCCCCCCCCCCCCCCCCCCC.....CCCC",
-  "CCCCC...CCCCCCCCCCCCCCCCCCCCCCCC...CCCCC",
-  "CCCCC...CCCCCCCCCCCCCCCCCCCCCCCC...CCCCC",
-  "CCCCC...CCCCCCCCCCCCCCCCCCCCCCCC...CCCCC"
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...CCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...CCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...CCCCC"
  ]
 }
