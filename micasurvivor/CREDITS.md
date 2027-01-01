@@ -194,6 +194,12 @@ juegos, tomados del proyecto [pret/pokeemerald](https://github.com/pret/pokeemer
 (`graphics/battle_anims/sprites`) y empaquetados con `tools/micasurvivor/pack_anim_atlas.mjs`.
 Pokémon © Nintendo / Creatures Inc. / GAME FREAK.
 
+## Fakemon
+
+Los Fakemon jugables son diseños de tres proyectos de fans: el Create-A-Pokémon (CAP) de Smogon (números 1 a 78), *Pokémon
+Uranium* (100 a 265) y *Radical Ransei* (el resto). Sus sprites de Mundo Misterioso no son de SpriteCollab: se hicieron para este sitio a partir de
+sus sprites de combate (`spritelab/sets/lively`, con las herramientas de `tools/sprites`).
+
 ## Fuente
 
 [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans) (SIL Open Font License 1.1,

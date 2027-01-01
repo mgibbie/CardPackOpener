@@ -27,6 +27,8 @@
 //
 // Regenerating (ONLY for a deliberate base change, e.g. a balance pass on a base mode; never to make a DLC batch pass):
 //   node overworld/tests/micasurvivor_dlc_base_unchanged_test.mjs --record
+// with TZ=America/New_York, as the CI gate runs: the replay's `at` is the fixed day's local time, so a tape recorded in
+// another time zone fails there;
 // then review the fixture diff and say in the PR why the base changed. A deliberate change of the replay FORMAT only (not of
 // the game): --record-replay rewrites replay_v2.json alone (never replay.json: the v1 tape stays as it was recorded).
 // Debugging: ONLY=normal,tower runs those modes; TRACE=1 prints [frame, state, hp, maxHp, x, y, dead, enemies] each

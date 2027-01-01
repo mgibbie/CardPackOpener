@@ -11,7 +11,7 @@
 import { MAPS } from './campaign.js';
 import { STARTERS } from './figcol.js';
 import { SHOP_FIG_STARS, goodName } from './goods.js';
-import { WILD_SPECIES } from './demo.js';
+import { WILD_SPECIES, WILD_FAKEMON } from './demo.js';
 import { evolutionsOf } from './evolve.js';
 import { FIGURINE_BALLS } from './figballs.js';
 import { isLegend, BOSS_EVERY } from './dungeon.js';
@@ -43,23 +43,32 @@ export function dexList(data) {
 	return out;
 }
 
+/** The Fakemon page: every fakemon a figurine can be made of, by its number (-146 is Baashaun). A page of its own: the book's
+ *  count stays the National Dex's. -> [{ id, num }] (num negative) */
+const fakeCache = new WeakMap();
+export function fakemonList(data) {
+	if (!fakeCache.has(data.species)) fakeCache.set(data.species, Object.entries(data.species).filter(([, sp]) => sp.num < 0 && canBeFigurine(sp)).map(([id, sp]) => ({ id, num: sp.num })).sort((a, b) => b.num - a.num));
+	return fakeCache.get(data.species);
+}
+
 /** What the player has: by Dex number (a form counts for its number), and the species met in cleared story maps.
- *  -> { owned: Map num -> { n, best, shiny }, other: [species ids owned with no Dex number], met: Set num, count } */
+ *  -> { owned: Map num -> { n, best, shiny }, fake: the same for fakemon (num negative), other: [species ids owned with no number],
+ *  met: Set num, count (the Dex numbers owned) } */
 export function bookState(col, data) {
-	const owned = new Map(), other = new Set(), met = new Set();
+	const owned = new Map(), fake = new Map(), other = new Set(), met = new Set();
 	for (const f of Object.values((col && col.figs) || {})) {
 		const sp = data.species[f.species];
 		if (!sp) continue;
-		if (!(sp.num >= 1 && sp.num <= DEX_MAX)) { other.add(f.species); continue; }
-		const o = owned.get(sp.num) || { n: 0, best: 0, shiny: false };
+		if (!(sp.num < 0) && !(sp.num >= 1 && sp.num <= DEX_MAX)) { other.add(f.species); continue; }
+		const page = sp.num < 0 ? fake : owned, o = page.get(sp.num) || { n: 0, best: 0, shiny: false };
 		o.n++; o.best = Math.max(o.best, f.level | 0); o.shiny = o.shiny || !!f.shiny;
-		owned.set(sp.num, o);
+		page.set(sp.num, o);
 	}
 	const cleared = new Set((col && col.cleared) || []);
 	for (const m of MAPS) if (cleared.has(m.id)) for (const f of m.foes || []) { const sp = data.species[f.sp]; if (sp && sp.num >= 1) met.add(sp.num); }
 	// (plan item R3) ... and the ones that have joined in a Mystery Maze (the recruit log outlives the figurine)
 	for (const id of Object.keys((col && col.mm && col.mm.log) || {})) { const sp = data.species[id]; if (sp && sp.num >= 1) met.add(sp.num); }
-	return { owned, other: [...other].sort(), met, count: owned.size };
+	return { owned, fake, other: [...other].sort(), met, count: owned.size };
 }
 
 /** Where each species lives in the overworld's wild. enc = encounters.json, regions = map_regions.json.
@@ -147,6 +156,7 @@ export function whereToFind(id, data, wild, col = null) {
 		if (bossIn.length) add('mazeboss', `Mystery Maze: the boss of ${bossIn.map((p) => p.name).join(', ')}. Knocked out from beside it by your leader, it joins 1 time in 4`, !!joined && bossIn.some((p) => p.id === joined));
 	}
 	if (WILD_SPECIES.includes(id)) add('training', 'Training Grounds: one of the wild Pokémon there (throw it onto your base to catch it)');
+	if (WILD_FAKEMON.includes(id)) add('training', 'Training: Wild fakemon has four of them each time (throw it onto your base to catch it)');
 	for (const [mapId, balls] of Object.entries(FIGURINE_BALLS)) for (const b of balls) if (b.fig === id) add('ball', `A figurine ball on ${prettyMap(mapId)} (overworld, Lv ${b.lv})`);
 	const places = wild ? wild.get(id) || [] : [];
 	if (places.length) {
@@ -155,7 +165,7 @@ export function whereToFind(id, data, wild, col = null) {
 	}
 	const from = evolvesFrom(id, data);
 	for (const e of from) add('evolve', `Evolve ${(data.species[e.from] || {}).name || e.from}${e.how === 'item' ? ' with a ' + prettyItem(e.item) : ' at Lv ' + e.level}`);
-	const dg = dungeonFloors(sp, sp.num);
+	const dg = sp.num >= 1 ? dungeonFloors(sp, sp.num) : null;   // (its floors are drawn from the National Dex alone: dungeon.js speciesPool)
 	if (dg) add('dungeon', dg.boss ? `The Dungeon: a boss from floor ${dg.from} on (every ${BOSS_EVERY}th floor); beat it for its figurine` : `The Dungeon: a foe on floors ${dg.from}${dg.to === Infinity ? ' and deeper' : '-' + dg.to} (throw it onto your base to catch it)`);
 	if (!out.length) add('trade', 'Not on any Poketactica map yet: trade a friend for one');
 	return out;

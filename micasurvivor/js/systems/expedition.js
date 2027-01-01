@@ -54,7 +54,7 @@ G.I18n.add({
   'Aguanta todo lo que puedas en un mapa de Expedición, sin final.': 'Last as long as you can on an Expedition map, with no end.',
   'Atrapa y entrena a los Pokémon de tu Liga.': 'Catch and train the Pokémon of your League.',
   // (DLC D13: League mode is the League's own screen: the roster, the HQ, the League board)
-  'Tu Liga: 553 miembros con su kit, evoluciones, definitivo y reto; el laboratorio, las tareas, los logros y la clasificación de la Liga.': 'Your League: 553 members with their kit, evolutions, Ultimate and challenge; the Lab, tasks, achievements and the League board.',
+  'Tu Liga: 571 miembros con su kit, evoluciones, definitivo y reto; el laboratorio, las tareas, los logros y la clasificación de la Liga.': 'Your League: 571 members with their kit, evolutions, Ultimate and challenge; the Lab, tasks, achievements and the League board.',
   'La Expedición llegará pronto.': 'Expedition is coming soon.',
   'Tu juego no está actualizado: recarga la página.': 'Your game is out of date: reload.',
   'Este navegador no puede mostrar la partida en 3D.': 'This browser cannot show the 3D game.',
@@ -79,7 +79,7 @@ G.Expedition = (() => {
   const DESC = {
     'exp-classic': 'Bosque Verde, Monte Moon y Cabo Celeste: 3 zonas con alturas, un guardián en cada altar, el portal y el santuario. Gana un mapa y se abre el siguiente.',   // (DLC D12: the 3 maps)
     'exp-survival': 'Hitos cada 5 min, fases, pactos, asedio, noche sin fin a los 45 min y Mewtwo. Hasta donde aguantes.',
-    'exp-league': 'Tu Liga: 553 miembros con su kit, evoluciones, definitivo y reto; el laboratorio, las tareas, los logros y la clasificación de la Liga.',   // (DLC D13)
+    'exp-league': 'Tu Liga: 571 miembros con su kit, evoluciones, definitivo y reto; el laboratorio, las tareas, los logros y la clasificación de la Liga.',   // (DLC D13)
     'exp-dive': 'Baja piso a piso por 8 rutas: rescata a un Pokémon perdido en cada piso, vence al alfa cada 5 para asegurar el botín y al guardián legendario cada 25. Sal con la Cuerda Huida o arriésgalo todo.'   // (Dive V0)
   };
   const ICON = { 'exp-classic': 'flag', 'exp-survival': 'clock', 'exp-league': 'ball', 'exp-dive': 'm_tower' };

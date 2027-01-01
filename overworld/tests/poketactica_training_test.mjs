@@ -24,7 +24,7 @@ const team = [fig('charmander'), fig('squirtle'), fig('pikachu'), fig('machop'),
 const map = demoMap(), hAt = (x, y) => map.height[y * map.w + x];
 
 // ---------- the list
-A(JSON.stringify(DRILL_IDS) === '["free","combo","throw","catch","types"]' && DRILL_IDS.every((id) => DRILLS[id].name && DRILLS[id].say && DRILLS[id].icon), 'five things to practise, each with a name, a picture and a line: a free battle, combos, throwing, catching, type matchups');
+A(JSON.stringify(DRILL_IDS) === '["free","combo","throw","catch","fakemon","types"]' && DRILL_IDS.every((id) => DRILLS[id].name && DRILLS[id].say && DRILLS[id].icon), 'six things to practise, each with a name, a picture and a line: a free battle, combos, throwing, catching, wild fakemon, type matchups');
 A(DRILL_IDS.filter((id) => id !== 'free').every((id) => DRILLS[id].tip.length > 60) && DRILLS.free.tip === '', 'each but the free battle says what to try, in a sentence or two');
 
 // ---------- a free battle is the battle Training always was

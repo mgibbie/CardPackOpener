@@ -115,7 +115,7 @@ G.Sprites = (() => {
     }
     if (sheets.size >= MAX_SHEETS) evict(now);
     s = { ready: false, failed: false, img: new Image(), tries: 0, retryAt: 0, at: now,
-          src: `assets/pokemon/${(m && m.al) || dex}/${m && m.src ? m.src + '/' : ''}${shiny ? 's/' : ''}${name}.png` };   // (U3: an alias row, a Mega with no sheet of its own: its species')
+          src: G.sheetUrl(m, dex, name, shiny, 'assets/') };   // (js/data/fakemon-sheets.js; U3: an alias row, a Mega with no sheet of its own: its species')
     s.img.crossOrigin = 'anonymous';   // MicaSurvivor: sheets 301 to magepunk-micasurvivor.pages.dev (CORS)
     s.img.onload = () => { s.ready = true; };
     s.img.onerror = () => { s.failed = true; s.retryAt = performance.now() + 1000 * Math.min(8, 2 ** s.tries++); };

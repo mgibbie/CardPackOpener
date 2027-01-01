@@ -328,7 +328,7 @@ try {
 		return { dv: G.Expedition.DV, cdv: G.Exp.dv, n: L.D.members.length, roster: L.roster(), base: [624, 133, 172].map(d => [L.playable(d), L.own(d), L.free(d)]), locked: [10, 19, 52].map(L.playable),
 			free27: L.D.free.filter(d => L.free(d) && L.playable(d)).length, kitOk: L.D.members.every(m => m.kit.every(id => !!G.Moves.BY_ID[id])) };
 	});
-	A(lg.dv === 20 && lg.cdv === 20 && lg.n === 553 && lg.kitOk, 'the Expedition loads: content version 18 (D19), 553 members, every kit move a game move', JSON.stringify({ dv: lg.dv, cdv: lg.cdv, n: lg.n, err: lg.error }));
+	A(lg.dv === 20 && lg.cdv === 20 && lg.n === 571 && lg.kitOk, 'the Expedition loads: content version 18 (D19), 571 members (the 553 families + 18 lines of fakemon), every kit move a game move', JSON.stringify({ dv: lg.dv, cdv: lg.cdv, n: lg.n, err: lg.error }));
 	A(lg.free27 === 27 && lg.base && lg.base.every(([p, o, f]) => p && o && !f) && JSON.stringify(lg.locked) === '[false,false,false]' && lg.roster && lg.roster.length === 30,
 		'all 27 starter trios are free; a family with a stage in the base collection is playable (Kingambit -> Pawniard, Vaporeon -> Eevee, Pikachu -> Pichu): 30; Caterpie, Rattata, Meowth still locked', JSON.stringify({ free27: lg.free27, base: lg.base, locked: lg.locked, n: lg.roster && lg.roster.length }));
 	const scr = await E(page, async () => {
@@ -340,8 +340,8 @@ try {
 		return { count: t(document.getElementById('league-count')), pages: [...document.querySelectorAll('#league-pages [data-page]')].map(t), gen1: t(document.querySelector('#league-gens [data-gen="1"]')),
 			cells: document.querySelectorAll('#league-grid .cell').length, card: t(document.getElementById('league-detail')), play: [...document.querySelectorAll('[data-play]')].map(b => b.dataset.play) };
 	});
-	A(scr.count === 'League: 30 / 553 available' && JSON.stringify(scr.pages) === '["001-102 3/42","104-151 1/26"]' && scr.gen1 === 'Gen 1 4/68' && scr.cells === 26 && /Eevee/.test(scr.card || '') && /Sylveon \(Lv\.? 30\)/.test(scr.card || '') && JSON.stringify(scr.play) === '["exp-classic","exp-survival"]',
-		'the League screen: "League: 30 / 553 available", Gen 1 in two pages of 42 (Eevee on the second, playable: its 8 evolutions on its card, Play Classic / Survival)', JSON.stringify(scr));
+	A(scr.count === 'League: 30 / 571 available' && JSON.stringify(scr.pages) === '["001-102 3/42","104-151 1/26"]' && scr.gen1 === 'Gen 1 4/68' && scr.cells === 26 && /Eevee/.test(scr.card || '') && /Sylveon \(Lv\.? 30\)/.test(scr.card || '') && JSON.stringify(scr.play) === '["exp-classic","exp-survival"]',
+		'the League screen: "League: 30 / 571 available", Gen 1 in two pages of 42 (Eevee on the second, playable: its 8 evolutions on its card, Play Classic / Survival)', JSON.stringify(scr));
 	await shoot(page, 'fullleague-roster.png');
 
 	// ======================== 4. FIRE: an Eevee run (decision #2: from the first stage, though the base owns Vaporeon)

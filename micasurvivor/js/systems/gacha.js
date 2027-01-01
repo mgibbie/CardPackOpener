@@ -1,7 +1,7 @@
 /* ============ gacha.js — un banner por generación ============
  * Lógica pura: no toca la interfaz. La pantalla está en ui/gacha-ui.js.
  *
- * 9 banners (Kanto ... Paldea). Cada uno con su propio pity.
+ * 10 banners (Kanto ... Paldea, y los Fakemon del sitio). Cada uno con su propio pity.
  * Probabilidades por tirada:  1★ 45% · 2★ 30% · 3★ 17% · 4★ 6.5% · 5★ 1.5%
  * Garantías:
  *   - la tirada ×10 trae al menos un 4★ o superior
@@ -39,7 +39,8 @@ G.Gacha = (() => {
     { gen: 6, name: 'Kalos',   color: ['#4a1a3a', '#2a3a7a', '#1a5a7a'] },
     { gen: 7, name: 'Alola',   color: ['#7a3a1a', '#1a6a6a', '#2a4a8a'] },
     { gen: 8, name: 'Galar',   color: ['#4a1a5a', '#1a3a6a', '#6a1a3a'] },
-    { gen: 9, name: 'Paldea',  color: ['#6a2a1a', '#4a1a5a', '#1a4a6a'] }
+    { gen: 9, name: 'Paldea',  color: ['#6a2a1a', '#4a1a5a', '#1a4a6a'] },
+    { gen: 10, name: 'Fakemon', color: ['#1a5a3a', '#5a2a6e', '#7a5a1a'], own: true }   // (MicaSurvivor: the site's own creatures, js/data/fakemon.js)
   ];
 
   function inBanner(p, gen) { return p.gen === gen && !!G.SPRITE_META[p.dex]; }

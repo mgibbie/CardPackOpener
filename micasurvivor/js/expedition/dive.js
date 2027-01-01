@@ -156,7 +156,7 @@ G.ExpDive = (() => {
     const tg = target(floor), types = DG().ROUTES[route].types, out = [];
     let sum = 0;
     for (const p of G.DEX) {
-      if (p.leg) continue;
+      if (p.leg || p.fk) continue;   // (no fakemon, as js/expedition/classic.js: a floor comes from the run's seed)
       const z = (p.bst - tg) / K.SIGMA, share = p.types.some(t => types.includes(t)) ? 1 : 0;
       const w = Math.exp(-0.5 * z * z) * (1 + K.TYPE_BIAS * share) * Math.pow(6 - (p.rarity || 3), 0.3);
       if (w < 1e-6) continue;
@@ -228,7 +228,7 @@ G.ExpDive = (() => {
     }
     // the lost Pokémon: a gentle species of the route
     if (L.rescue) {
-      const lr = rng(S.route, f, 0x105), tg = target(f) - 60, cand = G.DEX.filter(p => !p.leg && Math.abs(p.bst - tg) < 70 && p.types.some(t2 => DG().ROUTES[S.route].types.includes(t2)));
+      const lr = rng(S.route, f, 0x105), tg = target(f) - 60, cand = G.DEX.filter(p => !p.fk && !p.leg && Math.abs(p.bst - tg) < 70 && p.types.some(t2 => DG().ROUTES[S.route].types.includes(t2)));
       const dex = cand.length ? cand[Math.floor(lr() * cand.length)].dex : 25;
       const [x, y] = wpos(L.rescue);
       S.lost = { dex, x, y, done: false, anim: null };

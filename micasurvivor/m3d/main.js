@@ -301,7 +301,7 @@ const skey = (dex, shiny) => (shiny && META[dex] && META[dex].sh ? dex + 's' : S
 async function sheet(dex, anim, max, shiny = false) {
 	const pm = META[dex], meta = pm && pm.a && pm.a[anim], sh = !!shiny && !!pm && !!pm.sh, key = (sh ? dex + 's' : dex) + '/' + anim;
 	if (!meta) return null;
-	const tex = await loadSheet(`../assets/pokemon/${pm.al || dex}/${pm.src ? pm.src + '/' : ''}${sh ? 's/' : ''}${anim}.png`);   // (a fallback sheet is in a folder of its own: 42 species, the Megas, some formes)
+	const tex = await loadSheet(window.G.sheetUrl(pm, dex, anim, sh, '../assets/'));   // (a fallback sheet is in a folder of its own: 42 species, the Megas, some formes)
 	const batch = new SpriteBatch(tex, max);
 	scene.add(batch.mesh);
 	const o = { batch, meta, img: tex.image, lift: footLift(meta, tex.image, { perFrame: anim === 'Idle', hover: !!META[dex].hv }), shadow: 0.35 + 0.18 * ((META[dex].s | 0) + 1), dm: pm.dm || null, fx: pm.fx || null, k: pm.k || 1 };
@@ -331,7 +331,7 @@ function inkBox(img, x, y, w, h) {
  *  folder; a shiny its own sheet). For an evolution's card and the Ultimate's cut-in. */
 function spriteHtml(dex, shiny, px) {
 	const pm = META[dex], anim = pm && pm.a ? (pm.a.Idle ? 'Idle' : pm.a.Walk ? 'Walk' : '') : '', m = anim ? pm.a[anim] : null; if (!m) return '';
-	const k = px / m.h, url = `../assets/pokemon/${pm.al || dex}/${pm.src ? pm.src + '/' : ''}${shiny && pm.sh ? 's/' : ''}${anim}.png`;
+	const k = px / m.h, url = window.G.sheetUrl(pm, dex, anim, shiny && pm.sh, '../assets/');
 	return `<span class="rx-spr" style="width:${Math.round(m.w * k)}px;height:${Math.round(px)}px"><span style="width:${m.w}px;height:${m.h}px;background:url(${url}) 0 0 no-repeat;transform:scale(${k.toFixed(3)})"></span></span>`;
 }
 function megaSheet(id) {
