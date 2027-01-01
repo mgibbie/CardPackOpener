@@ -87,7 +87,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - seams: INLET_BEACH: the cliff over the cove, trees on top
 - **PaldeaInletGrotto** (cave, 40 x 40, `PaldeaInlet`, opens after step 1). Remember: a shaft of sunlight on a ring of pillars, and under it somebody who is hurt. Shape: the sea's own hall with a pool, a great chamber, and three ledges up its W wall to a hole of daylight.
   - doors: `top` to LIGHTHOUSE_HILL `grotto-top`; `way-out` to INLET_BEACH `grotto-mouth`
-  - holds: S: the sea mouth with a pool; middle: the great chamber with pillars, light from a hole in the roof, the hurt ride lies in the light; W wall: three ledges up, steps between them; N: the hole of daylight; TM151 on a pillar that asks for the high jump, DUSK BALL, ULTRA BALL, REVIVE; wild: DIGLETT, PSYDUCK, HOUNDOUR, PAWNIARD, YUNGOOS, GUMSHOOS; rare REBBLE, PRIVATYKE in the pool
+  - holds: S: the sea mouth with a pool; middle: the great chamber with pillars, light from a hole in the roof, the hurt ride lies in the light; W wall: three ledges up, steps between them; N: the hole of daylight; TM151 on a high shelf in the NE of the chamber, DUSK BALL, ULTRA BALL, REVIVE; wild: DIGLETT, PSYDUCK, HOUNDOUR, PAWNIARD, YUNGOOS, GUMSHOOS; rare REBBLE, PRIVATYKE in the pool
   - spots: `choke-grotto-leap`, `houndoom`, `pillar-tm`, `ride`
 - **PaldeaLighthouseLab** (hall, 20 x 14, `PaldeaInLab`, opens after step 25). Remember: a dead screen as wide as the wall, and a child's drawing stuck to its frame.
   - doors: `mat` to LIGHTHOUSE_HILL `lighthouse-door`

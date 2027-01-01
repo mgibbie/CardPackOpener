@@ -74,7 +74,7 @@ HOLDS = {
                  'the broken edge in the N: fallen cliff, planks [the open form]', 'a place to jump down W to the cove', 'TM and a hidden thing off the lane', 'wild: HOPPIP, FLETCHLING, SCATTERBUG, LECHONK, TAROUNTULA, PAWMI; rare CHYINMUNK, PUPSEA in tall grass'],
     'LighthouseHill': ['the lighthouse on the top terrace in the NE, one flight of steps to it, room for a battle before its door', 'the hole where the grotto comes out, in the W under a low cliff', 'the lane from the S border round the foot of the terraces to the gap in the rail in the N',
                        'TM096 behind the tower, NUGGET on a side ledge', 'wild: the same as on the lane, tall grass on the lower two terraces'],
-    'InletGrotto': ['S: the sea mouth with a pool; middle: the great chamber with pillars, light from a hole in the roof, the hurt ride lies in the light', 'W wall: three ledges up, steps between them; N: the hole of daylight', 'TM151 on a pillar that asks for the high jump, DUSK BALL, ULTRA BALL, REVIVE',
+    'InletGrotto': ['S: the sea mouth with a pool; middle: the great chamber with pillars, light from a hole in the roof, the hurt ride lies in the light', 'W wall: three ledges up, steps between them; N: the hole of daylight', 'TM151 on a high shelf in the NE of the chamber, DUSK BALL, ULTRA BALL, REVIVE',
                     'wild: DIGLETT, PSYDUCK, HOUNDOUR, PAWNIARD, YUNGOOS, GUMSHOOS; rare REBBLE, PRIVATYKE in the pool'],
     'CaboPoco_YourHouse_1F': ['kitchen with blue tiles, a long table laid for two, the landlady; stairs up'],
     'CaboPoco_YourHouse_2F': ['a bed that heals, a desk with the telephone, a round window to the sea'],

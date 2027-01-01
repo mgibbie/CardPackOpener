@@ -146,7 +146,7 @@ def villa(bays=10):
     """NEMONA's house: two wings of two storeys, and before their middle a taller block with an arcade, a balcony and the door, 10 x 7"""
     w = bays * 16
     c = Canvas(w, 112, HOUSE)
-    side = house('.' + 'w' * (bays - 2) + '.', '.' + 'w' * (bays - 2) + '.', 2, 10, None)
+    side = house('.w' + '.' * (bays - 4) + 'w.', '.w' + '.' * (bays - 4) + 'w.', 2, 10, None)
     for y in range(side.h):
         for x in range(w):
             if side.px[y, x]:

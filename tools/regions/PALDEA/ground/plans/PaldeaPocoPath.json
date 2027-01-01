@@ -29,6 +29,8 @@
   {"what": "agave", "x": 15, "y": 22},
   {"what": "pebbles", "x": 9, "y": 19},
   {"what": "bush", "x": 17, "y": 24},
+  {"what": "rock in the sea", "x": 28, "y": 0},
+  {"what": "rock in the sea", "x": 29, "y": 0},
   {"what": "rock in the sea", "x": 28, "y": 17},
   {"what": "rock in the sea", "x": 27, "y": 20},
   {"what": "rock in the sea", "x": 29, "y": 6},

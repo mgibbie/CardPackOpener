@@ -255,9 +255,12 @@ def faces(o, n=2):
         if p[1] == q[1] and inside((p[0] + q[0]) / 2 + .01, p[1] - .5) and not inside((p[0] + q[0]) / 2 + .01, p[1] + .5): south |= {tuple(p), tuple(q)}
     return [[[x, y - k if (x, y) in south else y] for x, y in o] for k in range(n)]
 ATLAS = {}
+WAITING = {}                                                            # ways into land that has no maps yet: kept open like an exit
 def atlas(name):
     import json
-    if not ATLAS: ATLAS.update({m['name']: m for m in json.load(open('tools/regions/PALDEA/ground/atlas.json', encoding='utf8'))['maps']})
+    if not ATLAS:
+        for w in json.load(open('tools/regions/PALDEA/ground/atlas.json', encoding='utf8'))['waiting']: WAITING.setdefault(w['map'], []).append(w)
+        ATLAS.update({m['name']: m for m in json.load(open('tools/regions/PALDEA/ground/atlas.json', encoding='utf8'))['maps']})
     return ATLAS.get(name) or next(m for m in ATLAS.values() if m['layout'].replace('_', '') == 'LAYOUT' + name.upper().replace('_', ''))
 def sizes(sheet):
     import glob, json
@@ -305,7 +308,7 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
                     if M.g[v][u] in clear: M.g[v][u] = under(u, v)
     if a['joins'] and plug:
         for side in ('left', 'right', 'up', 'down'):
-            n = M.h if side in ('left', 'right') else M.w; open_ = [(e['from'], e['to']) for e in ex if e['side'] == side] + [(p, q) for v, p, q in loose if v == side] + [(r['from'], r['to']) for r in a.get('rivers', []) if r['side'] == side]
+            n = M.h if side in ('left', 'right') else M.w; open_ = [(e['from'], e['to']) for e in ex + WAITING.get(name, []) if e['side'] == side] + [(p, q) for v, p, q in loose if v == side] + [(r['from'], r['to']) for r in a.get('rivers', []) if r['side'] == side]
             for i in range(n):
                 x, y = {'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[side]
                 if any(p <= i <= q for p, q in open_) or (x, y) in cover or M.g[y][x] in 'TWnCRKpwVHIlD' + crowns: continue
