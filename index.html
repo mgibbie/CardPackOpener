@@ -53,19 +53,19 @@
 	/* tiles: kit panels; hover lifts it and rings it white, a press sinks it onto its lip (Balatro's buttons) */
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px 14px; }
 	.tile {
-		display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 16px;
+		display: flex; gap: 12px; align-items: flex-start; padding: 10px; border-radius: 16px;
 		background: var(--panel); box-shadow: 0 7px 0 var(--panel-3), inset 0 0 0 3px var(--border);
 		transition: transform .1s ease, box-shadow .1s ease;
 	}
 	.tile:hover, .tile:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 0 var(--panel-3), inset 0 0 0 3px #fff; outline: none; }
 	.tile:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--panel-3), inset 0 0 0 3px #fff; }
 	.tile[hidden] { display: none; } /* beat the .tile display:flex so hidden actually hides */
-	.tile .glyph { font-size: 28px; line-height: 1; flex-shrink: 0; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 12px; background: var(--panel-3); }
+	.tile .glyph { font-size: 28px; line-height: 1; flex-shrink: 0; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 12px; background: var(--panel-3); }
 	.tile h3 { font-size: 26px; font-weight: normal; display: flex; align-items: center; gap: 7px; text-shadow: var(--bal-text-shadow); }
 	.tile h3 .arrow { color: var(--bal-attn); transition: transform .12s ease; }
 	.tile:hover h3 .arrow { transform: translateX(3px); }
 	.tile p { color: var(--muted); font-size: 18px; line-height: 1.15; margin-top: 4px; }
-	.tile .glyph-art { overflow: hidden; padding: 0; }
+	.tile .glyph-art { overflow: hidden; padding: 0; }   /* (site/tiles/*.png, drawn by tools/home_tiles.py at 32 x 32: shown at exactly twice that, so every pixel stays square) */
 	.tile .glyph-art img { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
 	.tile p.credit { font-size: 16px; opacity: .85; margin-top: 3px; }
 	/* owner-only tools: a purple edge so they read as tools, not games */
@@ -117,11 +117,11 @@
 		<div class="section-label">Play</div>
 		<div class="grid">
 			<a class="tile" href="overworld/">
-				<div class="glyph">🗺️</div>
+				<div class="glyph glyph-art"><img src="site/tiles/overworld.png" alt="" width="64" height="64" loading="lazy"></div>
 				<div><h3>Overworld <span class="arrow">→</span></h3></div>
 			</a>
 			<a class="tile" href="micatro/">
-				<div class="glyph">🃏</div>
+				<div class="glyph glyph-art"><img src="site/tiles/micatro.png" alt="" width="64" height="64" loading="lazy"></div>
 				<div><h3>Micatro <span class="arrow">→</span></h3></div>
 			</a>
 			<a class="tile" href="micasurvivor/">
@@ -129,7 +129,7 @@
 				<div><h3>MicaSurvivor <span class="arrow">→</span></h3><p class="credit">Based on PokéSurvivor by JPTER78</p></div>
 			</a>
 			<a class="tile" href="pairofpears/">
-				<div class="glyph">🍐</div>
+				<div class="glyph glyph-art"><img src="site/tiles/pairofpears.png" alt="" width="64" height="64" loading="lazy"></div>
 				<div><h3>Pair of Pears <span class="arrow">→</span></h3></div>
 			</a>
 			<a class="tile" href="pokespire/">
@@ -169,7 +169,7 @@
 				<div><h3>Shadow Circuit <span class="arrow">→</span></h3></div>
 			</a>
 			<a class="tile" href="descent/">
-				<div class="glyph">⛏️</div>
+				<div class="glyph glyph-art"><img src="site/tiles/descent.png" alt="" width="64" height="64" loading="lazy"></div>
 				<div><h3>Descent <span class="arrow">→</span></h3></div>
 			</a>
 			<a class="tile" href="flatlands/">
