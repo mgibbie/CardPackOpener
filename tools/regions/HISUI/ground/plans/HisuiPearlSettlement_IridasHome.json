@@ -1,0 +1,40 @@
+{
+ "name": "HisuiPearlSettlement_IridasHome",
+ "about": "the home of IRIDA: a floor of white furs and a lamp that shines through a shell, a hearth and a bed for guests",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiTents", "Building"],
+ "walls": false,
+ "stamps": [
+  {"what": "back corner W on rose", "x": 0, "y": 0},
+  {"what": "back corner E on rose", "x": 12, "y": 0},
+  {"what": "front corner W on rose", "x": 0, "y": 9},
+  {"what": "front corner E on rose", "x": 12, "y": 9},
+  {"what": "wide mat", "x": 6, "y": 11, "name": "mat"},
+  {"what": "lamp in a shell on white furs", "x": 7, "y": 4},
+  {"what": "portrait in blue on rose", "x": 5, "y": 0},
+  {"what": "portrait in rose on rose", "x": 8, "y": 0},
+  {"what": "bed of felt, rose", "x": 11, "y": 4},
+  {"what": "painted chest on rose", "x": 3, "y": 3},
+  {"what": "hearth in the round on rose", "x": 1, "y": 5},
+  {"what": "cushion on rose", "x": 4, "y": 6},
+  {"what": "cushion on white furs", "x": 8, "y": 7},
+  {"what": "three jars on rose", "x": 11, "y": 7},
+  {"what": "small lantern on rose", "x": 4, "y": 9}
+ ],
+ "exits": [],
+ "marks": {"irida": [8, 8], "rest": [12, 6]},
+ "plan": [
+  "MPPPPPPPPPPPPPM",
+  "MPPPPPPPPPPPPPM",
+  "M,,,,,,,,,,,,,M",
+  "M,,,,fffff,,,,M",
+  "M,,,,fffff,,,,M",
+  "M,,,,fffff,,,,M",
+  "M,,,,fffff,,,,M",
+  "M,,,,fffff,,,,M",
+  "M,,,,fffff,,,,M",
+  "M,,,,,,,,,,,,,M",
+  "M,,,,,,,,,,,,,M",
+  "MMMMMMMMMMMMMMM"
+ ]
+}
