@@ -424,14 +424,14 @@ def ore(s, name, veins, on=True):
     s.thing(name, [Layer(rock, 'rock'), Layer(v, 'kit')], 0, on=on)
 
 
-def camp(s, look='white', most=('open', 'tent', 'fire', 'cold', 'bench', 'table', 'box', 'crate')):
-    """hisui_kit.camp without what this sheet has no room for"""
+def camp(s, look='white', most=('open', 'tent', 'fire', 'cold', 'bench', 'table', 'box', 'crate'), door='open'):
+    """hisui_kit.camp without what this sheet has no room for; `door`: the tent one walks into ('tent' where there is no room for the open one)"""
     cloth, furs = 'wvVV' if look == 'grey' else '*wvV', look == 'furs'
     for k, name, draw, over in (('open', 'tent with open flap', lambda: tent(True, cloth, furs), 1), ('tent', 'tent', lambda: tent(False, cloth, furs), 1), ('fire', 'camp fire', camp_fire, 0),
                                 ('cold', 'ring of stones', lambda: camp_fire(False), 0), ('bench', 'work bench', bench, 0), ('table', 'supply table', table, 0), ('box', 'order box', order_box, 0),
                                 ('crate', 'crate', crate, 0)):
         if k in most:
-            put(s, name, draw(), over, door=(1, 2) if k == 'open' else None)
+            put(s, name, draw(), over, door=(1, 2) if k == door else None)
 
 
 def alone(s, *args, **more):

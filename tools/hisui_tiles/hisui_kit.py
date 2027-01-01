@@ -267,7 +267,7 @@ def camp(s, look='white', on=True):
     """tent, open tent, camp fire, cold fire, work bench, supply table, order box, crate, building place; `look`: white, grey (MIRELANDS), furs (snow)"""
     cloth = 'wvVV' if look == 'grey' else '*wvV'
     for name, open_ in (('tent with open flap', True), ('tent', False)):
-        put(s, name, tent(open_, cloth, look == 'furs'), 1, on=on)
+        put(s, name, tent(open_, cloth, look == 'furs'), 1, on=on, door=(1, 2) if open_ else None)
     put(s, 'camp fire', camp_fire(), on=on), put(s, 'ring of stones', camp_fire(False), on=on)
     put(s, 'work bench', bench(), on=on), put(s, 'supply table', table(), on=on), put(s, 'order box', order_box(), on=on)
     put(s, 'crate', crate(), on=on), put(s, 'building place', building_place(), on=on)

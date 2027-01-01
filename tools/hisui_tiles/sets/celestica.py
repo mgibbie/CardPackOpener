@@ -34,7 +34,7 @@ def make(general):
     s.thing('broken column', [Layer(heights.column(2, 'broken'), 'rock')], 1)
     s.thing('fallen column', [Layer(heights.lying_column(), 'rock')], 0)
     s.thing('old verse stone', [Layer(coast.verse_stone(), 'rock')], 1)
-    fields.camp(s, 'grey', ('tent', 'fire', 'box', 'crate'))
+    fields.camp(s, 'grey', ('tent', 'fire', 'box', 'crate'), door='tent')
     s.squeeze(3)
     plants.boulders(s, (0, 1, 2))
     fields.ore(s, 'dusk and dawn ore', 'water')

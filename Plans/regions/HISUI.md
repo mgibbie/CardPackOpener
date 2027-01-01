@@ -176,6 +176,10 @@ MAC (only the MAC writes here):
 - 2026-12-31: `kit/land.py`, a painter on top of `kit/draw.py`: ragged patches, rivers, roads and slid woods; `finish()` takes size, sheet and exits from the atlas, clears the grass under stamps, shuts the edge outside the ways and names the spots and doors that are missing.
 - 2026-12-31: `tools/mapkit/climbs.py`, the optional word `"climbs": [[x, y, x, y]]` of a plan: the foot and the top of a ROCK CLIMB inside one map, so that the checks count the shelf as reached. Outside that new file only two hooks: one import and one call in `checks.py`, one name in the `KEYS` of `plan.py`. A plan without the word is checked as before. Test: `overworld/tests/map_climbs_test.mjs`.
 - 2026-12-31: `tools/regions/HISUI/ground/neck.mjs` knows the one border of the atlas with the road `ledges one jumps down` (CLAMBERCLAW CLIFFS down to CELESTICA TRAIL): that nobody goes up there is told as a look, no fault. Two small places: two fields `down` and `off` of a join, and the two lines that read them.
+- 2026-12-31, **all 106 drawings of the MAC stand**, and the PC's branch is joined into `postgame/hisui-ground-mac`: 168 of 168 places, `hisui_ground_test.mjs` whole.
+- 2026-12-31: three camp tents (SNOWFIELDS CAMP, ICEPEAK CAMP, SACRED PLAZA) had no door on their sheets; `Snowfield` and `Celestica` now give one. Only the behaviour of the door tiles changed, the pictures are the same byte for byte.
+- 2026-12-31: `hisui_ground_test.mjs` asks one thing more of a neck that "shuts nothing": whether it keeps one out of the land BEHIND it, which opens by another road before its step (the lightning between HORSESHOE PLAINS and FABLED SPRING).
+- 2026-12-31: with both halves joined, what moves in the MAC's sets goes straight into `tools/hisui_tiles/moving.py`; there is no `moving_mac.py`.
 
 ## How to draw Hisui
 

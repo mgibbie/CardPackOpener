@@ -337,6 +337,18 @@ none(Object.keys(KNOWN).filter(k => !seenKnown.has(k)).map(k => `${k}: is mended
 if (whole) {
 	const r = ground.check();
 	A(r.rows.length === 41 && r.rows.filter(s => s.fill).length === 31, 'the story has its 41 steps, 31 of them with a neck', `${r.rows.length}, ${r.rows.filter(s => s.fill).length}`);
+	// (flood.mjs asks of a neck's tile whether it keeps one out of the lands of its own step, or of those the tile stands in. The lightning over the river of
+	// HORSESHOE PLAINS keeps one out of the land BEHIND it, which opens by another road before step 19: open alone, that tile lets one in too early.)
+	const early = (s, name) => {
+		const c = s.fill.find(o => ground.tileName(o) === name), to = (s.necks || []).filter(k => k.map === name.split(' ')[0]).map(k => k.to);
+		for (let n = 1; n < s.n; n++) for (const m of to) {
+			if (ground.got(ground.flood(ground.world(n), ground.start()), m)) continue;
+			const w = ground.world(n); w.shut.delete(c);
+			if (ground.got(ground.flood(w, ground.start()), m)) return true;
+		}
+		return false;
+	};
+	for (const s of r.rows) s.needless = s.needless.filter(name => !early(ground.steps[s.n - 1], name));
 	none(faults(ground, r), 'the whole region walked step by step: every goal can be reached, nothing beyond it can before its time, and there is a way back from everywhere');
 }
 

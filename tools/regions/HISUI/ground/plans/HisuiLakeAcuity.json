@@ -20,6 +20,8 @@
   [[49, -3], [49, 6], [63, 6], [63, -3]]
  ],
  "stamps": [
+  {"what": "small boulder", "x": 28, "y": 47},
+  {"what": "small boulder", "x": 36, "y": 47},
   {"what": "small boulder", "x": 29, "y": 47},
   {"what": "small boulder", "x": 35, "y": 47},
   {"what": "small boulder", "x": 35, "y": 46},

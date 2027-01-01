@@ -19,7 +19,7 @@
   [[-3, 25], [-3, 34], [5, 34], [5, 25]]
  ],
  "stamps": [
-  {"what": "tent with open flap", "x": 10, "y": 9},
+  {"what": "tent with open flap", "door": [11, 11], "name": "tent-door"},
   {"what": "tent", "x": 23, "y": 9},
   {"what": "camp fire", "x": 17, "y": 11},
   {"what": "supply table", "x": 21, "y": 13},
@@ -91,9 +91,6 @@
  "areas": {"choke-ice": [14, 1, 16, 1]},
  "reasons": [
   {"what": "open share", "why": "a camp on a bare shelf"}
- ],
- "warps": [
-  {"x": 11, "y": 11, "name": "tent-door"}
  ],
  "plan": [
   "TTTT..TT..TT..SSS..TT...TT...TT.PPLL",

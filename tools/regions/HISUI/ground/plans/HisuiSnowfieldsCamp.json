@@ -22,7 +22,7 @@
   [[8, 27], [8, 38], [47, 38], [47, 31], [30, 31], [30, 29], [18, 29], [18, 27]]
  ],
  "stamps": [
-  {"what": "tent with open flap", "x": 28, "y": 11},
+  {"what": "tent with open flap", "door": [29, 13], "name": "tent-door"},
   {"what": "tent", "x": 32, "y": 14},
   {"what": "tent", "x": 18, "y": 12},
   {"what": "camp fire", "x": 25, "y": 17},
@@ -139,9 +139,6 @@
   {"what": "turns per", "why": "a camp on a bare square"},
   {"what": "open share", "why": "a camp on a bare square"},
   {"what": "way, width", "why": "a camp on a bare square"}
- ],
- "warps": [
-  {"x": 29, "y": 13, "name": "tent-door"}
  ],
  "plan": [
   ".TT..TT..TT...TT..TT..ddd..TT..TT...TT...TT.",

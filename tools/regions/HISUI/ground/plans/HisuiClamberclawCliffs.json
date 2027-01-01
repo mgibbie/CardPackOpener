@@ -44,6 +44,8 @@
   {"what": "broken column", "x": 29, "y": 11},
   {"what": "sign", "x": 26, "y": 44},
   {"what": "broken column", "x": 9, "y": 29},
+  {"what": "small boulder", "x": 0, "y": 13},
+  {"what": "small boulder", "x": 0, "y": 16},
   {"what": "small boulder", "x": 0, "y": 34},
   {"what": "small boulder", "x": 0, "y": 35},
   {"what": "small boulder", "x": 0, "y": 36},
