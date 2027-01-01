@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-165 maps, 64 under the sky and 101 inside, on 111 plans; 57 necks for 26 chokes. Sizes in tiles, a screen is 15 x 10.
+171 maps, 69 under the sky and 102 inside, on 116 plans; 60 necks for 26 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -457,9 +457,9 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | WestCoast | 60 x 32 | a red cliff, a strip of sand, and a door in the rock with four words on it; a shelf along the N and E, a hook of sand under it, the sea in its arm | E WestRoad, S SixCoast, door WestCoast_IcerendShrine | 6 | 17 `quaking` to icerend-shrine-door; 23 `dondozo` to sea-west; 23 dondozo to SixCoast |
 | WestCoast_IcerendShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door WestCoast | 17 | - |
 | MoorSouth | 70 x 44 | a grey moor with walls that nobody mends, and wind; a cross of roads between dry walls, a mere SW, a low hill NE | S Cascarrafa, N RiverMoor, E Terraces, W Cliffs | 14 | - |
-| RiverMoor | 60 x 50 | a broad river that turns under ruins, mist on the far bank; a river along the N, ruins W, one road S to E | S MoorSouth, E Medali | 14 | 15 `kofu` to Medali; 22 `eri` to lake-shore |
+| RiverMoor | 60 x 50 | a broad river that turns under ruins, mist on the far bank; a river along the N, ruins W, one road S to E | S MoorSouth, E Medali, W CasseroyaShore | 14 | 15 `kofu` to Medali; 22 `eri` to CasseroyaShore |
 | Terraces | 50 x 50 | a smooth white tower with a shut steel door, all alone on the moor; three steps of rock down from the NE, the tower on a flat place S | E DalizapaWest, W MoorSouth | 14 | - |
-| Cliffs | 60 x 50 | wind that never stops, and a ringed hill with a hole in it; a ringed hill E of the middle with a mouth in its S face, the road round its foot | E MoorSouth, W RoundBay, S AsadoEast, door ColonnadeHollow | 14 | 16 `larry` to AsadoEast; 22 `eri` to lake-bridge |
+| Cliffs | 60 x 50 | wind that never stops, and a ringed hill with a hole in it; a ringed hill E of the middle with a mouth in its S face, the road round its foot | E MoorSouth, W RoundBay, S AsadoEast, N CasseroyaShore, door ColonnadeHollow | 14 | 16 `larry` to AsadoEast; 22 `eri` to CasseroyaShore |
 | RoundBay | 40 x 50 | a bay as round as a plate, a fall at its back; a round bay in the NW with sand round it, a shelf with a fall E of it, the road S | E Cliffs, W PortoMarinada | 14 | 23 `dondozo` to sea-bay |
 | ColonnadeHollow | 40 x 40 | pillars of rock that hold up nothing but the sky; a round hall with a ring of pillars, sun in the middle, a pool behind | door Cliffs | 14 | - |
 
@@ -578,6 +578,26 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | PortoMarinada_Supply | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door PortoMarinada | 14 | - |
 | PortoMarinada_QuayFlat | 11 x 9 | a narrow room with a balcony over the street | door PortoMarinada | 14 | - |
 | PortoMarinada_FishersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door PortoMarinada | 14 | - |
+
+### CASSEROYA LAKE
+
+4 maps, 4 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| CasseroyaShore | 70 x 44 | a shore road with nothing but blue on one side; the lake along the N, one road from the bridge S to the moor E, the watch tower on a spit | S Cliffs, E RiverMoor, N CasseroyaIslands, N CasseroyaFalls | 22 | - |
+| CasseroyaIslands | 60 x 50 | a rock like an egg-timer on an island of its own, and something large that shouts; a great island with a hill in the middle, six small ones round it, the egg-timer NE | S CasseroyaShore, E CasseroyaFalls, W CasseroyaHeadlands | 22 | - |
+| CasseroyaHeadlands | 40 x 74 | two green heads in the water, and the open sea behind them; two large islands N and S with a strait between them that leads to the sea | E CasseroyaIslands, N Socarrat | 22 | 23 `dondozo` to sea-lake |
+| CasseroyaFalls | 70 x 50 | spray in the face from a wall of white water; three falls side by side from a high ledge NE, a pool that runs W into the lake, a path round it | S CasseroyaShore, W CasseroyaIslands, N Socarrat | 22 | 22 `eri` to slope-falls |
+
+### SOCARRAT TRAIL
+
+2 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Socarrat | 120 x 36 | rocks wound like shells in a wood without a sound; a green lowland W, a bare massif in the middle with a loop path round it, snow E | S CasseroyaHeadlands, S CasseroyaFalls, door Socarrat_GroundblightShrine | 22 | 22 `eri` to slope-trail |
+| Socarrat_GroundblightShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door Socarrat | 22 | - |
 
 ### Choices that are the owner's
 

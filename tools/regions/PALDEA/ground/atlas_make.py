@@ -242,7 +242,7 @@ def check_joins():
                 bad.append('the neck between %s and %s is %d wide' % (a, b, w))
         elif w < OPEN and road not in kit.NARROW and 'village' not in (MAPS[a]['kind'], MAPS[b]['kind']):
             bad.append('%s and %s are open only %d wide, and no choke stands there' % (a, b, w))
-        if road == WATER and N[step_of(a, b)] < N[RIDES['water']]:
+        if road == WATER and max(N[step_of(a, b)], FIRST.get(a, 0), FIRST.get(b, 0)) < N[RIDES['water']]:
             bad.append('%s and %s: water that opens before SURF' % (a, b))
     for r in RIVERS:
         name, s = '%s - %s' % (short(r['a']), short(r['b'])), step_of(r['a'], r['b'])

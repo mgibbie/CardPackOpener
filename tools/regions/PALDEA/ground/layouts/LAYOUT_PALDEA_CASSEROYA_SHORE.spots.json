@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_CASSEROYA_SHORE","spots":{"center":[32,25],"tower":[37,9],"cross-sign":[41,24],"bridge-sign":[36,40],"moor-sign":[65,18],"falls-sign":[60,4],"tower-sign":[32,17]},"doors":{},"areas":{},"edges":{"south":{"from":38,"to":40},"east":{"from":14,"to":16},"north":{"from":10,"to":29},"north-2":{"from":62,"to":67}}}

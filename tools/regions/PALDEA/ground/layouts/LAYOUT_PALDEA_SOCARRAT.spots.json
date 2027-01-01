@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_SOCARRAT","spots":{"massif":[68,17],"ruin":[10,22],"lake-sign":[21,31],"massif-sign":[41,13],"loop-sign":[91,22],"snow-sign":[112,13],"falls-sign":[111,31]},"doors":{"groundblight-shrine-door":{"at":[[74,22]],"from":"up"}},"areas":{"choke-eri-trail":[119,15,119,17]},"edges":{"south":{"from":16,"to":21},"south-2":{"from":112,"to":117}}}
