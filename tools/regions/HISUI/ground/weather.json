@@ -1,0 +1,110 @@
+{
+ "about": [
+  "The weather of HISUI: for each land the chances of Plans/regions/HISUI.md (sections 3 to 7), and the maps under that sky. Nothing plays it yet: the engine knows one weather for a map, not a table (overworld/ow_weather.js).",
+  "chances: \"says\" is the word of HISUI.md, \"weather\" the engine's nearest word for it, as in a map's own \"weather\"; they add up to 100 in each land.",
+  "Two words are stand-ins. \"harsh sun\" has no word in the engine: WEATHER_SUNNY, a clear sky. \"snowstorm\" has none either: WEATHER_HAIL, which falls fast (in a battle both snow and hail are hail). Where the engine learns them, change them here.",
+  "maps: every village, field and roof of the land. Rooms, tents and caves have no weather and are left out; without: maps under the open sky that have none, and why.",
+  "A map whose plan sets its own weather (\"map\": {\"weather\": ..}) keeps that one, and the table does not count there. Checked by overworld/tests/hisui_ground_test.mjs."
+ ],
+ "lands": {
+  "JUBILIFE VILLAGE": {
+   "note": "HISUI.md gives this land no table: always clear, until the owner says otherwise",
+   "chances": [
+    {"says": "sunny", "weather": "WEATHER_SUNNY", "chance": 100}
+   ],
+   "maps": [
+    "HisuiJubilifeVillage", "HisuiPracticeField", "HisuiPreludeBeach", "HisuiGalaxyHall_Roof"
+   ]
+  },
+  "OBSIDIAN FIELDLANDS": {
+   "chances": [
+    {"says": "sunny", "weather": "WEATHER_SUNNY", "chance": 60},
+    {"says": "cloudy", "weather": "WEATHER_SHADE", "chance": 15},
+    {"says": "rain", "weather": "WEATHER_RAIN", "chance": 15},
+    {"says": "harsh sun", "weather": "WEATHER_SUNNY", "chance": 4},
+    {"says": "fog", "weather": "WEATHER_FOG_HORIZONTAL", "chance": 3},
+    {"says": "thunder rain", "weather": "WEATHER_RAIN_THUNDERSTORM", "chance": 3}
+   ],
+   "maps": [
+    "HisuiFieldlandsCamp", "HisuiAspirationHill", "HisuiFloaroGardens", "HisuiHorseshoePlains", "HisuiGruelingGrove",
+    "HisuiWornBridge", "HisuiObsidianFalls", "HisuiDeertrackPath", "HisuiDeertrackHeights", "HisuiWindsweptRun",
+    "HisuiNaturesPantry", "HisuiTidewaterDam", "HisuiTheHeartwood", "HisuiGrandtreeArena", "HisuiSandgemFlats",
+    "HisuiRamanasIsland", "HisuiLakeVerity"
+   ]
+  },
+  "CRIMSON MIRELANDS": {
+   "chances": [
+    {"says": "sunny", "weather": "WEATHER_SUNNY", "chance": 50},
+    {"says": "rain", "weather": "WEATHER_RAIN", "chance": 25},
+    {"says": "cloudy", "weather": "WEATHER_SHADE", "chance": 15},
+    {"says": "fog", "weather": "WEATHER_FOG_HORIZONTAL", "chance": 5},
+    {"says": "thunder rain", "weather": "WEATHER_RAIN_THUNDERSTORM", "chance": 5}
+   ],
+   "maps": [
+    "HisuiGoldenLowlands", "HisuiMirelandsRiverValley", "HisuiSolaceonRuins", "HisuiDiamondHeath", "HisuiCloudpoolRidge",
+    "HisuiBravaArena", "HisuiShroudedRuins", "HisuiDiamondSettlement", "HisuiLakeValor", "HisuiBolderollSlope",
+    "HisuiScarletBog", "HisuiGapejawBog", "HisuiSludgeMound", "HisuiBogboundCamp", "HisuiUrsasRing",
+    "HisuiHolmOfTrials", "HisuiCottonsedgePrairie", "HisuiDroningMeadow"
+   ]
+  },
+  "COBALT COASTLANDS": {
+   "chances": [
+    {"says": "sunny", "weather": "WEATHER_SUNNY", "chance": 50},
+    {"says": "harsh sun", "weather": "WEATHER_SUNNY", "chance": 20},
+    {"says": "rain", "weather": "WEATHER_RAIN", "chance": 10},
+    {"says": "thunder rain", "weather": "WEATHER_RAIN_THUNDERSTORM", "chance": 10},
+    {"says": "cloudy", "weather": "WEATHER_SHADE", "chance": 5},
+    {"says": "fog", "weather": "WEATHER_FOG_HORIZONTAL", "chance": 5}
+   ],
+   "maps": [
+    "HisuiCoastlandsCamp", "HisuiCrossingSlope", "HisuiGinkgoLanding", "HisuiAipomHill", "HisuiHideawayBay",
+    "HisuiBathersLagoon", "HisuiDeadwoodHaunt", "HisuiBeachsideCamp", "HisuiSandsReach", "HisuiTranquilityCove",
+    "HisuiCastawayShore", "HisuiWindbreakStand", "HisuiVeilstoneCape", "HisuiVeilstoneArches", "HisuiIslespyShore",
+    "HisuiSpringPath", "HisuiSeagrassHaven", "HisuiLunkersLair", "HisuiFirespitIsland", "HisuiMoltenArena"
+   ]
+  },
+  "CORONET HIGHLANDS": {
+   "chances": [
+    {"says": "sunny", "weather": "WEATHER_SUNNY", "chance": 45},
+    {"says": "cloudy", "weather": "WEATHER_SHADE", "chance": 15},
+    {"says": "rain", "weather": "WEATHER_RAIN", "chance": 15},
+    {"says": "snow", "weather": "WEATHER_SNOW", "chance": 10},
+    {"says": "fog", "weather": "WEATHER_FOG_HORIZONTAL", "chance": 5},
+    {"says": "thunder rain", "weather": "WEATHER_RAIN_THUNDERSTORM", "chance": 5},
+    {"says": "snowstorm", "weather": "WEATHER_HAIL", "chance": 5}
+   ],
+   "maps": [
+    "HisuiHeavenwardLookout", "HisuiHighlandsCamp", "HisuiWaywardWood", "HisuiAncientQuarry", "HisuiSonorousPath",
+    "HisuiLonelySpring", "HisuiClamberclawCliffs", "HisuiCelesticaRuins", "HisuiCelesticaTrail", "HisuiPrimevalGrotto",
+    "HisuiSacredPlaza", "HisuiMoonviewArena", "HisuiStonetoothRows", "HisuiBolderollRavine", "HisuiFabledSpring",
+    "HisuiCloudcapPass", "HisuiPeakPath", "HisuiTempleOfSinnoh", "HisuiTempleOfSinnoh_FarEnd"
+   ]
+  },
+  "ALABASTER ICELANDS": {
+   "chances": [
+    {"says": "sunny", "weather": "WEATHER_SUNNY", "chance": 40},
+    {"says": "snow", "weather": "WEATHER_SNOW", "chance": 25},
+    {"says": "snowstorm", "weather": "WEATHER_HAIL", "chance": 20},
+    {"says": "cloudy", "weather": "WEATHER_SHADE", "chance": 15}
+   ],
+   "maps": [
+    "HisuiSnowfieldsCamp", "HisuiWhiteoutValley", "HisuiBonechillWastes", "HisuiIceboundFalls", "HisuiArenasApproach",
+    "HisuiAvalancheSlopes", "HisuiIcepeakCamp", "HisuiIcepeakArena", "HisuiSnowfallHotSpring", "HisuiGlacierTerrace",
+    "HisuiAvaluggsLegacy", "HisuiAvaluggsLegacy_Top", "HisuiLakeAcuity", "HisuiSnowpointTemple", "HisuiPearlSettlement",
+    "HisuiHeartsCrag", "HisuiSnowpointTemple_Roof"
+   ]
+  },
+  "ANCIENT RETREAT": {
+   "note": "HISUI.md gives this land no table: always clear, until the owner says otherwise",
+   "chances": [
+    {"says": "sunny", "weather": "WEATHER_SUNNY", "chance": 100}
+   ],
+   "maps": [
+    "HisuiAncientRetreat"
+   ]
+  }
+ },
+ "without": {
+  "HisuiHallOfOrigin": "a floor of light above the sky: no weather reaches it"
+ }
+}

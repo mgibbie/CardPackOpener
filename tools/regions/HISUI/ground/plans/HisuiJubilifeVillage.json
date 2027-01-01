@@ -3,11 +3,12 @@
  "about": "JUBILIFE VILLAGE: a walled village on a straight river, and over its one street a red brick hall with two stone MAGIKARP on the roof, far too big for the houses at its feet",
  "kind": "town",
  "sheet": ["hoenn", "HisuiVillage"],
+ "things": {"charm stone, no way behind": {"ids": [[943, 944], [945, 946]], "solid": [[1, 1], [1, 1]], "about": "the charm stone; the sheet's own can be passed behind, and that was the only way to the ground behind the GALAXY HALL, which hides you whole"}},
  "stamps": [
   {"what": "storehouse", "x": 3, "y": 4, "name": "training-hall-door"},
   {"what": "ring marked in the earth", "x": 5, "y": 9},
   {"what": "shop", "x": 13, "y": 5, "name": "trading-post-door"},
-  {"what": "charm stone", "x": 18, "y": 5},
+  {"what": "charm stone, no way behind", "x": 18, "y": 5},
   {"what": "candy stand", "x": 17, "y": 10},
   {"what": "galaxy hall", "x": 20, "y": 2, "name": "galaxy-hall-door"},
   {"what": "hand cart", "x": 37, "y": 8},
@@ -144,7 +145,7 @@
   {"x": 9, "y": 11, "who": "BATTLE_GIRL", "faces": "left"},
   {"x": 8, "y": 7, "who": "EXPERT_F", "faces": "down"},
   {"x": 19, "y": 8, "who": "OLD_WOMAN", "faces": "left"},
-  {"x": 18, "y": 8, "who": "BEAUTY", "faces": "up"},
+  {"x": 19, "y": 7, "who": "BEAUTY", "faces": "left"},
   {"x": 24, "y": 18, "who": "COOK", "faces": "right"},
   {"x": 27, "y": 19, "who": "MAN_3", "faces": "left"},
   {"x": 18, "y": 13, "who": "LITTLE_BOY", "faces": "up"},
@@ -218,7 +219,7 @@
   {"x": 54, "y": 34, "item": "ORAN_BERRY"},
   {"x": 66, "y": 53, "item": "NUGGET"}
  ],
- "marks": {"fly-landing": [28, 13], "charm-stone": [18, 7], "bidoof-alley-1": [14, 4], "bidoof-alley-2": [40, 16], "bidoof-alley-3": [53, 4], "mr-mime-alley": [52, 16], "second-cart": [64, 17], "welcome-sign": [66, 19], "eaves-farmhouse": [9, 34], "eaves-neighbour": [44, 53], "eaves-training": [8, 8], "volo": [69, 20], "gate-guard": [69, 18], "ress": [68, 21], "calaba-hairdresser": [47, 20], "arezu-hairdresser": [49, 20], "rival-square": [31, 13], "rival-ring": [6, 11], "adaman": [25, 14], "mai-gate": [67, 20], "mai-hall": [31, 12], "mai-hairdresser": [48, 20], "zisu": [8, 7], "gared": [4, 10], "duna": [9, 11], "tarush": [3, 12], "vessa": [18, 8], "lucille": [19, 8], "bonn": [16, 12], "beni": [24, 18], "ginter": [38, 11], "tuli": [64, 16], "marie": [54, 36], "miller": [9, 38], "colza": [13, 39], "kit": [7, 44], "marli": [26, 12], "toshi": [32, 14], "dorian": [44, 13], "tsumugi": [51, 13], "clarissa": [61, 14], "andra": [12, 20], "paira": [38, 20], "belamy": [50, 21], "shinon": [56, 20], "ceci": [29, 43], "almous": [29, 38], "mani": [18, 37], "rye": [42, 38], "asabei": [36, 46], "netta": [42, 46], "risa": [25, 49], "zeke": [47, 40], "leif": [28, 55], "wisp-1": [59, 4], "wisp-2": [2, 14], "wisp-3": [69, 8], "wisp-4": [8, 57], "wisp-5": [70, 33], "wisp-6": [56, 57], "unown-h": [31, 22], "unown-question": [2, 33]},
+ "marks": {"fly-landing": [28, 13], "charm-stone": [18, 7], "bidoof-alley-1": [14, 4], "bidoof-alley-2": [40, 16], "bidoof-alley-3": [53, 4], "mr-mime-alley": [52, 16], "second-cart": [64, 17], "welcome-sign": [66, 19], "eaves-farmhouse": [9, 34], "eaves-neighbour": [44, 53], "eaves-training": [8, 8], "volo": [69, 20], "gate-guard": [69, 18], "ress": [68, 21], "calaba-hairdresser": [47, 20], "arezu-hairdresser": [49, 20], "rival-square": [31, 13], "rival-ring": [6, 11], "adaman": [25, 14], "mai-gate": [67, 20], "mai-hall": [31, 12], "mai-hairdresser": [48, 20], "zisu": [8, 7], "gared": [4, 10], "duna": [9, 11], "tarush": [3, 12], "vessa": [19, 7], "lucille": [19, 8], "bonn": [16, 12], "beni": [24, 18], "ginter": [38, 11], "tuli": [64, 16], "marie": [54, 36], "miller": [9, 38], "colza": [13, 39], "kit": [7, 44], "marli": [26, 12], "toshi": [32, 14], "dorian": [44, 13], "tsumugi": [51, 13], "clarissa": [61, 14], "andra": [12, 20], "paira": [38, 20], "belamy": [50, 21], "shinon": [56, 20], "ceci": [29, 43], "almous": [29, 38], "mani": [18, 37], "rye": [42, 38], "asabei": [36, 46], "netta": [42, 46], "risa": [25, 49], "zeke": [47, 40], "leif": [28, 55], "wisp-1": [59, 4], "wisp-2": [2, 14], "wisp-3": [69, 8], "wisp-4": [8, 57], "wisp-5": [70, 33], "wisp-6": [56, 57], "unown-h": [31, 22], "unown-question": [2, 33]},
  "areas": {"choke-volo1": [71, 19, 71, 21], "hall-square": [24, 12, 31, 16], "training-ring": [5, 9, 8, 12], "farm-field": [3, 45, 5, 47], "pasture": [51, 33, 55, 37], "building-site": [58, 52, 62, 54]},
  "map": {"border": [[574, 574], [575, 575]]},
  "plan": [

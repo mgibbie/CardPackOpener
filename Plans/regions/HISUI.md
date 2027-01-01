@@ -166,6 +166,11 @@ PC (only the PC writes here):
 - 2026-12-31, after wave 2: `kit/flood_part2.mjs`, which is `kit/flood_part.mjs` with one mistake mended: a neck that stands on a border to a map not laid yet (HORSESHOE PLAINS up to FABLED SPRING, step 19) now counts as what shuts that border. **Use it instead of `flood_part.mjs`**; that file is unchanged.
 - 2026-12-31, after wave 2: `HisuiHorseshoePlains`, `HisuiGruelingGrove` and `HisuiWornBridge` are drawn, with the edges as in the tables above. What each neighbour sees there, tile by tile, stands in `work/borders_next.md` in the hand-off, under W7 and W9.
 - 2026-12-31, after wave 3: **all 42 drawings of the PC stand**, `HisuiCampTent` among them. No shared set or tool was changed. Two things to know: `region` can end in `FAIL: 0` and still send one map back (a fault that begins with "the exit" is not in the sum), so read each map's own line; and the stamp `boulder on sand` of `HisuiFieldshore` carries sand of another tone, so do not use it.
+- 2026-12-31, **moving tiles of the PC**: `tools/hisui_tiles/moving.py` (16 sets), then ALWAYS `tools/hisui_tiles/moving_wheel.py --data .. --out ..` after it, for the village's water wheel, which the kit cannot turn. The films lie in the hand-off under `motion/tilesets`. For the MAC's table: the kit and `region_motion_test.mjs` read only `moving.py`, so `moving_mac.py` is **joined into it at the end**. Write it so that this is a paste: the same `MOVES` and `STILL`, each entry on one line with four spaces before it, each expression naming the MAC's own sets. Until then it can be tried by putting its lines into `moving.py` without committing that. Water films keep General's exact pace, 267.872 ms and not 268, or they drift apart.
+- 2026-12-31, **weather of every land**: `tools/regions/HISUI/ground/weather.json`, from the tables below. The engine cannot play such a table yet; `ENGINE_NEEDS.md` says what it lacks.
+- 2026-12-31, **the ground test**: `node overworld/tests/hisui_ground_test.mjs [another ground folder]`. It demands the PC's maps whole, checks each map of the MAC's that is laid, and demands all 168 by itself once they stand. `kit/walk_page.mjs` walks the maps in the running game, its use stands in its head.
+- 2026-12-31, **for the MAC**: that test on both halves together in a scratch copy, the MAC's at `b525fe7f6`, 130 places laid. To look at: `HisuiClamberclawCliffs` left and `HisuiCelesticaRuins` right, a second way over the border beside the opening (rows 13 and 16 of the cliffs); `HisuiSacredPlaza`, `fly-landing` 15,9 and `tent-door` 7,3 lie on solid tiles; `HisuiCelesticaTrail` has wild POKéMON in the atlas and neither grass nor water nor cave floor; `HisuiDiamondSettlement`, the STARDUST at 27,25 is shut in by the girl at 26,22. That nobody gets up from CELESTICA TRAIL to the CLIFFS is also told there; it should go once the MAC's `neck.mjs` is in the same tree, which was not tried.
+- **At the joining**: `tile_behaviours.json` conflicts, as expected: write it again by its command.
 
 MAC (only the MAC writes here):
 - nothing yet
@@ -267,7 +272,7 @@ Then a fresh agent that did not draw them judges and mends the maps of the wave;
 - Ridges for hills, stamps half on another ground, tree crowns cut flat under a fence, a ledge that let one hop round a neck.
 - What judges send back most: a wide empty lawn, ruled lanes, square patches, shores that climb like stairs, trees on a chessboard, one green everywhere, a landmark hidden behind trees, the same room again and again.
 
-**Known weak points**: nothing moves yet; the lawn's and the water's tone jumps a little at a few borders between lands; no tool judges a room's look or sees a mark that lies on a solid tile by mistake. What the maps need of the engine is in `ENGINE_NEEDS.md`; `overworld/*.js` is not touched.
+**Known weak points**: only the PC's sets move so far; the lawn's and the water's tone jumps a little at a few borders between lands; no tool judges a room's look or sees a mark that lies on a solid tile by mistake. What the maps need of the engine is in `ENGINE_NEEDS.md`; `overworld/*.js` is not touched.
 
 ### What is not in this repository
 
