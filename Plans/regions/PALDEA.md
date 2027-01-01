@@ -295,6 +295,45 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 
 ---
 
+<!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
+## 1c. The maps
+
+10 maps, 4 under the sky and 6 inside, on 10 plans; 7 necks for 5 chokes. Sizes in tiles, a screen is 15 x 10.
+All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
+What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
+
+### SOUTH PROVINCE
+
+10 maps, 4 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| CaboPoco | 44 x 40 | NEMONA's villa with its pool and a court for battles above the sea, and one lane of white cobbles that leads to her gate; a green ledge on a pale cliff, one lane from its SW to its NE; a beach along the whole foot, a canyon of sand up its W side | N PocoPath, N InletBeach, door CaboPoco_YourHouse_1F, door CaboPoco_FishersHouse, door CaboPoco_NemonasHouse, ship to KANTO | start | 1 `nemona1` to PocoPath; 2 `grotto` to InletBeach; 23 `dondozo` to sea-capo |
+| InletBeach | 32 x 30 | a black mouth in the cliff with the sea running into it; a cove between two heads, its beach drawn up to the cave like a tongue | S CaboPoco, E PocoPath, door InletGrotto | 1 | - |
+| PocoPath | 30 x 30 | the white rail along the edge, and the lighthouse far up the road; a lane in two lazy bends on a headland, the sea cliff to its E, a slope of broom to its W | S CaboPoco, W InletBeach, N LighthouseHill | 1 | 2 `grotto` to LighthouseHill |
+| LighthouseHill | 36 x 36 | a white lighthouse with two dishes, alone on the highest ledge; three low terraces that climb to the NE, the lane round their foot | S PocoPath, door LighthouseLab, door InletGrotto | 2 | 25 `nemona6` to lighthouse-door; 3 `arven1` to area-one |
+| InletGrotto | 40 x 40 | a shaft of sunlight on a ring of pillars, and under it somebody who is hurt; the sea's own hall with a pool, a great chamber, and three ledges up its W wall to a hole of daylight | door LighthouseHill, door InletBeach | 1 | 2 `grotto` to top |
+| CaboPoco_YourHouse_1F | 13 x 10 | a blue-tiled kitchen and a landlady who has set a place for you | door CaboPoco_YourHouse_2F, door CaboPoco | start | - |
+| CaboPoco_YourHouse_2F | 11 x 9 | your bed under a round window, and a telephone that charges on the desk | door CaboPoco_YourHouse_1F | start | - |
+| CaboPoco_FishersHouse | 11 x 9 | a net across the whole ceiling, half mended | door CaboPoco | start | - |
+| CaboPoco_NemonasHouse | 24 x 16 | a staircase for a queen, and forty empty BALLs under glass beside it | door CaboPoco | start | - |
+| LighthouseLab | 20 x 14 | a dead screen as wide as the wall, and a child's drawing stuck to its frame | door LighthouseHill | 25 | - |
+
+### Choices that are the owner's
+
+Each stands as our best guess until the owner says otherwise.
+
+| What | What stands now |
+|---|---|
+| the first maps' names | POCO PATH is two maps, the lane and the lighthouse hill, so that the broken edge is a neck between them |
+
+### Left out
+
+| What | Why |
+|---|---|
+| a harbour in CABO POCO | the real place has none; the captain stands on the beach |
+<!-- 1c: end -->
+
 ## 2. Things found all over Paldea
 
 **POKeMON CENTER.** Outside towns it is an open-air booth: a round counter with a roof, a nurse, a MART clerk and a TM Machine, with a League
