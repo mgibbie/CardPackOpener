@@ -1,0 +1,79 @@
+{
+ "name": "HisuiTidalPassage",
+ "about": "TIDAL PASSAGE: a tunnel right under the ridge, with the sea heard at both ends; in its bend a gap in the wall, and the sea behind it",
+ "kind": "cave",
+ "sheet": ["hoenn", "HisuiSeaCave"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [8, 15], "name": "south-mouth"},
+  {"what": "mouth to the daylight", "x": 37, "y": 3, "name": "north-mouth"},
+  {"what": "daylight from the north", "x": 36, "y": 5},
+  {"what": "gap in the wall, the sea behind it", "x": 20, "y": 2},
+  {"what": "tide pool with a star in it", "x": 16, "y": 8},
+  {"what": "weed on the sand", "x": 21, "y": 7},
+  {"what": "weed on the sand", "x": 10, "y": 12},
+  {"what": "shells", "x": 9, "y": 10},
+  {"what": "shells", "x": 26, "y": 11},
+  {"what": "shells", "x": 38, "y": 9},
+  {"what": "lump of ore, blue", "x": 25, "y": 6},
+  {"what": "lump of ore, gold", "x": 39, "y": 9},
+  {"what": "crystals in the ground, blue", "x": 23, "y": 8},
+  {"what": "crystals in the ground, gold", "x": 35, "y": 9},
+  {"what": "pebbles", "x": 29, "y": 11},
+  {"what": "drip stone", "x": 19, "y": 5},
+  {"what": "drip stones", "x": 12, "y": 7},
+  {"what": "drip stone", "x": 27, "y": 11},
+  {"what": "boulder", "x": 22, "y": 10},
+  {"what": "small boulder", "x": 14, "y": 11},
+  {"what": "small boulder", "x": 36, "y": 11},
+  {"what": "pebbles", "x": 8, "y": 9}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 21, "y": 5, "who": "HIKER", "faces": "up"}
+ ],
+ "items": [
+  {"x": 30, "y": 12, "item": "WATER_STONE"},
+  {"x": 5, "y": 12, "item": "SUPER_POTION"}
+ ],
+ "hidden": [
+  {"x": 41, "y": 8, "item": "PEARL"}
+ ],
+ "marks": {"sea-window": [22, 4], "zubat": [15, 9], "ore-1": [26, 8], "ore-2": [40, 10]},
+ "height": [
+  "                                              ",
+  "                                              ",
+  "                                              ",
+  "                                              ",
+  "                    000000                    ",
+  "                  0000000000         0000     ",
+  "                000000000000        000000    ",
+  "            0000000000000000      000000000   ",
+  "       000000000000000000000     0000000000   ",
+  "     000000000000000000000000   00000000000   ",
+  "    000000000000000   000000000000000000000   ",
+  "    000000000000        000000000000000       ",
+  "     000000000           00000000000000       ",
+  "      0000000               0000000000        ",
+  "       000                                    ",
+  "       000                                    "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCWWWWWWCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCWWWWWWWWWWCCCCCCCCCWWWWCCCCC",
+  "CCCCCCCCCCCCCCCCWWWW......WWCCCCCCCCWWWWWWCCCC",
+  "CCCCCCCCCCCCWWWWWW..........CCCCCCWWW....WWCCC",
+  "CCCCCCCWWWWWWWWW............CCCCCWWW......WCCC",
+  "CCCCCWWWWWWW................WCCCWW.........CCC",
+  "CCCCWWW.....................WWWWW..........CCC",
+  "CCCCW........................WWW...........CCC",
+  "CCCC.ppp...........CCC.....................CCC",
+  "CCCC.ppp........CCCCCCCC........ppp....CCCCCCC",
+  "CCCCC.........CCCCCCCCCCC....pppppppp..CCCCCCC",
+  "CCCCCC.......CCCCCCCCCCCCCCC...pppppp.CCCCCCCC",
+  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

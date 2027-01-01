@@ -149,6 +149,21 @@ class Land(Base):
                 if old[y][x] != sea: continue
                 k = n + more[x // 4, y // 4]
                 if any(s.cells(u, v) and old[v][u] in land for v in range(y - k, y + k + 1) for u in range(x - k, x + k + 1) if abs(u - x) + abs(v - y) <= k + 1): s.g[y][x] = foam
+    def cave(s, floor='.', rock='C', wall='W', more='mpKS'):
+        """the walls of a cave whose floor is carved out of the rock: two rows of wall over every floor, no rock thinner than the wall needs; gives the heights"""
+        ground = floor + more
+        for _ in range(4):
+            for y in range(s.h):
+                for x in range(s.w):
+                    if s.g[y][x] == rock and y and s.g[y - 1][x] in ground and any(s.cells(x, y + k) and s.g[y + k][x] in ground for k in (1, 2, 3)): s.g[y][x] = floor
+                    elif s.g[y][x] == rock and s.cells(x - 1, y) and s.cells(x + 1, y) and s.g[y][x - 1] in ground and s.g[y][x + 1] in ground: s.g[y][x] = floor
+        for y in range(s.h):
+            for x in range(s.w):
+                if s.g[y][x] in ground:
+                    for k in (1, 2):
+                        if s.cells(x, y - k) and s.g[y - k][x] == rock: s.g[y - k][x] = wall
+                        elif s.cells(x, y - k) and s.g[y - k][x] in ground: break
+        return [''.join('0' if c in floor + 'p' else '2' if c == 'm' else ' ' for c in r) for r in s.g]
     def flat(s, shelves):
         """one level for the whole map, though cliffs are drawn on it: for a map whose borders lie at both ends of a climb (every border has the ground's own
         level). The rock still shuts. Write the floor's letter, not S, under a stair then, and give finish() the same shelves"""

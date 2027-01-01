@@ -24,6 +24,8 @@
   "emerald secondary gTileset_HisuiRooms": {"tiles":263,"0x65":"61-62"},
   "emerald secondary gTileset_HisuiRuinRoom": {"tiles":280,"0x65":"49-51","0x69":"56 210"},
   "emerald secondary gTileset_HisuiRuins": {"tiles":512,"0x02":"3-4","0x69":"224 311 425"},
+  "emerald secondary gTileset_HisuiSeaCave": {"tiles":353,"0x10":"63-82 172-203","0x65":"105-107","0x69":"112 118"},
+  "emerald secondary gTileset_HisuiShingle": {"tiles":512,"0x02":"25-26 214-215","0x10":"53-72","0x15":"52","0x21":"0-21 73-110 216-312","0x38":"193-194","0x39":"191-192","0x3B":"186-190","0x69":"421 427"},
   "emerald secondary gTileset_HisuiShops": {"tiles":248,"0x65":"55-56"},
   "emerald secondary gTileset_HisuiShore": {"tiles":512,"0x02":"3-4 182-183","0x10":"53-72 245-265","0x15":"52","0x21":"30-51 73-110","0x38":"180-181","0x39":"178-179","0x3B":"173-177"},
   "emerald secondary gTileset_HisuiTents": {"tiles":496,"0x65":"190-192"},
