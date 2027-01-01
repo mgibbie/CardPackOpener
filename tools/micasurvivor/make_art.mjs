@@ -1,8 +1,7 @@
-// make_art.mjs — the two small MicaSurvivor images that live in git (MicaSurvivor M3):
-//   micasurvivor/icons/tile.png      96x96  the landing-page tile art (index.html), a sprite composite
-//                                           of the game's own PMD SpriteCollab sheets (CC BY-NC 4.0)
+// make_art.mjs — the small MicaSurvivor image that lives in git (MicaSurvivor M3):
 //   overworld/fx/micasurvivorbox.png 20x32  the Pewter Museum arcade cabinet (overworld/arcade.js)
-// Drawn in headless Chrome from micasurvivor/assets/pokemon/<dex>/Idle.png (the gitignored
+// (The home page's tile, micasurvivor/icons/tile.png, is drawn by tools/home_tiles.py with the rest of its set.)
+// Drawn in headless Chrome from micasurvivor/assets/pokemon/25/Idle.png (the gitignored
 // sprite sheets — run with them present). Re-run after changing the look:
 //   node tools/micasurvivor/make_art.mjs
 import http from 'http';
@@ -31,30 +30,7 @@ try {
 	await page.goto(`http://localhost:${port}/micasurvivor/icons/icon-32.png`);
 	const out = await page.evaluate(async () => {
 		const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-		// Idle frame 0, facing down (row 0): [dex, w, h]
-		const FR = { 25: [40, 56], 19: [32, 32], 41: [32, 56], 74: [32, 24], 4: [32, 40] };
-		const img = {};
-		for (const d of Object.keys(FR)) img[d] = await load('/micasurvivor/assets/pokemon/' + d + '/Idle.png');
-		const frame = (ctx, d, cx, cy, k, row = 0) => {
-			const [w, h] = FR[d];
-			ctx.drawImage(img[d], 0, row * h, w, h, Math.round(cx - w * k / 2), Math.round(cy - h * k / 2), w * k, h * k);
-		};
-
-		// ---- the landing tile: the partner surrounded by the horde, on a dungeon floor
-		const t = document.createElement('canvas'); t.width = t.height = 96;
-		const c = t.getContext('2d'); c.imageSmoothingEnabled = false;
-		const g = c.createRadialGradient(48, 52, 6, 48, 52, 66);
-		g.addColorStop(0, '#3d6b45'); g.addColorStop(0.55, '#24402c'); g.addColorStop(1, '#101a22');
-		c.fillStyle = g; c.fillRect(0, 0, 96, 96);
-		c.fillStyle = 'rgba(255,255,255,0.05)';
-		for (let y = 0; y < 96; y += 12) for (let x = (y / 12) % 2 ? 6 : 0; x < 96; x += 12) c.fillRect(x, y, 6, 6);
-		frame(c, 41, 18, 20, 1, 7);   // Zubat, up-left
-		frame(c, 74, 80, 18, 1, 1);   // Geodude
-		frame(c, 19, 14, 78, 1, 1);   // Rattata
-		frame(c, 4, 82, 76, 1, 7);    // Charmander
-		c.fillStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.ellipse(48, 66, 13, 4, 0, 0, 7); c.fill();
-		frame(c, 25, 48, 46, 2);      // Pikachu, the partner, 2x
-		c.strokeStyle = '#f5c542'; c.lineWidth = 2; c.strokeRect(1, 1, 94, 94);
+		const img = { 25: await load('/micasurvivor/assets/pokemon/25/Idle.png') };
 
 		// ---- the arcade cabinet (20x32): navy body, gold marquee, a green screen with Pikachu
 		const b = document.createElement('canvas'); b.width = 20; b.height = 32;
@@ -77,10 +53,9 @@ try {
 		px('#e74c3c', 5, 21, 2, 2); px('#f5c542', 10, 21, 2, 2); px('#3fbf6f', 13, 21, 2, 2);
 		px('#13254a', 3, 25, 14, 5);          // kick plate
 		px('#f5c542', 8, 27, 4, 1);           // coin slot
-		return { tile: t.toDataURL('image/png'), box: b.toDataURL('image/png') };
+		return { box: b.toDataURL('image/png') };
 	});
 	const save = (rel, url) => { fs.writeFileSync(path.join(ROOT, rel), Buffer.from(url.split(',')[1], 'base64')); console.log(rel, fs.statSync(path.join(ROOT, rel)).size, 'bytes'); };
-	save('micasurvivor/icons/tile.png', out.tile);
 	save('overworld/fx/micasurvivorbox.png', out.box);
 } finally {
 	await browser.close();
