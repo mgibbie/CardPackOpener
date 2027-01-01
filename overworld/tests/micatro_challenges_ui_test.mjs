@@ -265,10 +265,15 @@ try {
 		A(deco.type === 'Grass' && deco.pips === 2, 'a Pokémon joker shows its type pill and its Energy pips', JSON.stringify(deco));
 		A(deco.zfd === 'j_joker', 'Zorua (active) is drawn as the rightmost joker', deco.zfd);
 		A(deco.unAnim, 'the Unown swarm is animated (36 frames)');
-		const f1 = await page.evaluate(() => { const b = window.__micatro.board; for (const id of b.areas.jokers) { const s = b.sprites.get(id); if (s.d.center === 'j_poke_unown_swarm') return s.animIdx; } return null; });
-		await sleep(400);
-		const f2 = await page.evaluate(() => { const b = window.__micatro.board; for (const id of b.areas.jokers) { const s = b.sprites.get(id); if (s.d.center === 'j_poke_unown_swarm') return s.animIdx; } return null; });
-		A(f1 != null && f2 != null && f1 !== f2, 'the swarm\'s frame advances', JSON.stringify([f1, f2]));
+		// (each sheet that finishes loading redraws its cards and sets the frame back to -1 until the next drawn frame, so two
+		// single looks could both land on -1 on a cold start: watch until two different frames have really been drawn)
+		const drawn = new Set();
+		const moved = await waitFor(async () => {
+			const f = await page.evaluate(() => { const b = window.__micatro.board; for (const id of b.areas.jokers) { const s = b.sprites.get(id); if (s.d.center === 'j_poke_unown_swarm') return s.animIdx; } return null; });
+			if (f != null && f >= 0) drawn.add(f);
+			return drawn.size >= 2;
+		}, 10000);
+		A(moved, 'the swarm\'s frame advances', JSON.stringify([...drawn]));
 		A(await page.evaluate(async () => { const { P_CENTERS } = await import('/micatro/js/engine/core.js'); return !!(P_CENTERS.e_poke_shiny.shader_fs && P_CENTERS.e_poke_shiny.shader_overlay); }), 'the Shiny edition carries its star shader (drawn over the card)');
 		// the Pokédex: right-click on Bulbasaur
 		await page.evaluate(() => { const b = window.__micatro.board; for (const id of b.areas.jokers) { const s = b.sprites.get(id); if (s.d.center === 'j_poke_bulbasaur') s.el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })); } });
