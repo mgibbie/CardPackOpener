@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_BRAVA_ARENA","spots":{"altar":[16,28],"lilligant":[16,9],"gateau-woman":[20,27],"leaf-tree":[25,9],"water-ore":[8,17],"petilil":[5,18],"wisp-1":[32,18],"arena-post":[20,19]},"doors":{},"areas":{"choke-lilligant-thorns":[35,16,35,18]},"edges":{"south":{"from":16,"to":18},"east":{"from":16,"to":18}}}

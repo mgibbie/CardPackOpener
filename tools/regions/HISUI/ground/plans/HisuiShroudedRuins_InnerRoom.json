@@ -1,0 +1,71 @@
+{
+ "name": "HisuiShroudedRuins_InnerRoom",
+ "about": "THE INNER ROOM of the SHROUDED RUINS: a great tablet, and behind it four low blocks, one for you and three for others",
+ "kind": "cave",
+ "sheet": ["hoenn", "HisuiRuinRoom"],
+ "walls": false,
+ "stamps": [
+  {"what": "arch in the wall", "x": 9, "y": 1, "name": "north-arch"},
+  {"what": "arch seen from its side", "x": 1, "y": 5},
+  {"what": "arch seen from its side", "x": 20, "y": 5},
+  {"what": "way out", "x": 9, "y": 16, "name": "south-arch"},
+  {"what": "great tablet", "x": 9, "y": 8},
+  {"what": "low block with a hollow", "x": 5, "y": 5},
+  {"what": "low block with a hollow", "x": 8, "y": 4},
+  {"what": "low block with a hollow", "x": 12, "y": 4},
+  {"what": "low block with a hollow", "x": 15, "y": 5},
+  {"what": "burning torch", "x": 4, "y": 10},
+  {"what": "burning torch", "x": 17, "y": 10},
+  {"what": "fallen drum of a pillar", "x": 16, "y": 13},
+  {"what": "fog on the floor, small", "x": 4, "y": 13}
+ ],
+ "exits": [],
+ "marks": {"red-chain": [10, 7]},
+ "reasons": [
+  {"what": "screens with nobody", "why": "the room waits for the three of step 29"}
+ ],
+ "warps": [
+  {"x": 1, "y": 7, "name": "west-arch"},
+  {"x": 20, "y": 7, "name": "east-arch"}
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCC",
+  "CCWWWWWWWWWWWWWWWWWWCC",
+  "CCWWWWWWWWWWWWWWWWWWCC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CC..................CC",
+  "CCCCCCCCC...CCCCCCCCCC",
+  "CCCCCCCCC...CCCCCCCCCC",
+  "CCCCCCCCC...CCCCCCCCCC"
+ ],
+ "height": [
+  "                      ",
+  "                      ",
+  "                      ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "  000000000000000000  ",
+  "         000          ",
+  "         000          ",
+  "         000          "
+ ]
+}

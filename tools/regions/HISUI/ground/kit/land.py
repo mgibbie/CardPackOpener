@@ -83,6 +83,17 @@ class Land(Base):
             for i in (-1, 0, 1):
                 for k in (-1, 0, 1):
                     if s.cells(x + i, y + k) and s.g[y + k][x + i] != c: s.g[y + k][x + i] = land
+    def flat(s, shelves):
+        """one level for the whole map, though cliffs are drawn on it: for a map whose borders lie at both ends of a climb (every border has the ground's own
+        level). The rock still shuts. Write the floor's letter, not S, under a stair then, and give finish() the same shelves"""
+        def inside(o, x, y):
+            n = False
+            for (a, b), (c, d) in zip(o, o[1:] + o[:1]):
+                if a == c and x == a and min(b, d) <= y <= max(b, d) or b == d and y == b and min(a, c) <= x <= max(a, c): return True
+                if a == c and min(b, d) <= y < max(b, d) and x < a: n = not n
+            return n
+        s.height = [[' ' if any(inside(o, x, y) and not all(inside(o, x + i, y + k) for i in (-1, 0, 1) for k in (-1, 0, 1)) for o in shelves) and s.g[y][x] not in 'd=' else '0'
+                     for x in range(s.w)] for y in range(s.h)]
     def show(s):
         print('    ' + ''.join(str(x // 10) if x % 10 == 0 else ' ' for x in range(s.w)))
         for y, q in enumerate(s.g): print('%3d %s' % (y, ''.join(q)))
