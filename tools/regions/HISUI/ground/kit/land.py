@@ -3,6 +3,36 @@ import os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draw import Map as Base, st
 class Land(Base):
+    def trees(s, c, d, on='.'):
+        """as in draw.py, silent, and every tree is remembered: finish() fells those that stand where a stamp, a person or a mark goes"""
+        s.planted = getattr(s, 'planted', [])
+        for y, xs in d.items():
+            for x in xs:
+                q = [(a, b) for a in (x, x + 1) for b in (y, y + 1) if s.cells(a, b)]
+                if not q or any(s.g[b][a] not in on for a, b in q): continue
+                s.planted.append({v: s.g[v[1]][v[0]] for v in q})
+                for a, b in q: s.g[b][a] = c
+    def fringe(s, name, c='T', seed=1, on='.,', second=.35, sides=('up', 'down', 'left', 'right')):
+        """trees along every edge outside the ways of the atlas, every other row or column slid, here and there a second one behind"""
+        a = atlas(name); r = random.Random(seed); c = c if len(c) > 1 else c * 2
+        for side in sides:
+            ways = [(j['from'], j['to']) for j in a['joins'] + (a.get('rivers') or []) if j['side'] == side]; n = s.h if side in ('left', 'right') else s.w
+            k = 0; i = 0
+            while i < n:
+                if any(p <= i + 1 and i <= q for p, q in ways): i += 1; continue
+                for deep in (0, 2):
+                    if deep and r.random() > second: break
+                    off = deep + (k % 2 if side in ('left', 'right') else 0)
+                    x, y = {'left': (off, i), 'right': (s.w - 2 - off, i), 'up': (i, off), 'down': (i, s.h - 2 - off)}[side]
+                    s.trees(r.choice(c), {y: [x]}, on)
+                i += 2; k += 1
+    def scatter(s, c, n, seed=1, on='.', box=None, room=1):
+        """n lone trees on free ground, each with room for a walker on all sides"""
+        r = random.Random(seed); x0, y0, x1, y1 = box or (2, 2, s.w - 3, s.h - 3); done = 0
+        for _ in range(n * 60):
+            if done == n: break
+            x, y = r.randint(x0, x1 - 1), r.randint(y0, y1 - 1)
+            if all(s.cells(a, b) and s.g[b][a] in on for a in range(x - room, x + 2 + room) for b in range(y - room, y + 2 + room)): s.trees(r.choice(c), {y: [x]}, on); done += 1
     def cells(s, x, y): return 0 <= x < s.w and 0 <= y < s.h
     def blob(s, c, cx, cy, rx, ry, seed=1, on='.', power=2.3):
         """an uneven patch: runs of 1 to 3 rows, the two sides stepping apart from each other"""
@@ -83,20 +113,35 @@ class Land(Base):
             for i in (-1, 0, 1):
                 for k in (-1, 0, 1):
                     if s.cells(x + i, y + k) and s.g[y + k][x + i] != c: s.g[y + k][x + i] = land
+    def shore(s, side, pts, sand=4, shallow=2, seed=1, on=None, land='b', sea='w', foam='~'):
+        """the sea on one side: pts [(row or column along the shore, where the foam begins)], counted from the land. sand: how wide the beach before it is"""
+        r = random.Random(seed); hold = 0; j = 0; n = s.h if side in ('left', 'right') else s.w; m = s.w if side in ('left', 'right') else s.h
+        for (a, u), (b, v) in zip(pts, pts[1:]):
+            for i in range(a, b + (b == pts[-1][0])):
+                if hold <= 0: j = r.choice([0, 0, 1]); hold = r.choice([2, 3, 3, 4])
+                hold -= 1; at = round(u + (v - u) * (i - a) / (b - a)) + j
+                for k in range(at - sand, m):
+                    x, y = (k, i) if side in ('left', 'right') else (i, k)
+                    if side in ('left', 'up'): x, y = (m - 1 - k, i) if side == 'left' else (i, m - 1 - k)
+                    if s.cells(x, y) and (on is None or s.g[y][x] in on): s.g[y][x] = land if k < at else foam if k < at + shallow else sea
     def flat(s, shelves):
         """one level for the whole map, though cliffs are drawn on it: for a map whose borders lie at both ends of a climb (every border has the ground's own
         level). The rock still shuts. Write the floor's letter, not S, under a stair then, and give finish() the same shelves"""
-        def inside(o, x, y):
-            n = False
-            for (a, b), (c, d) in zip(o, o[1:] + o[:1]):
-                if a == c and x == a and min(b, d) <= y <= max(b, d) or b == d and y == b and min(a, c) <= x <= max(a, c): return True
-                if a == c and min(b, d) <= y < max(b, d) and x < a: n = not n
-            return n
-        s.height = [[' ' if any(inside(o, x, y) and not all(inside(o, x + i, y + k) for i in (-1, 0, 1) for k in (-1, 0, 1)) for o in shelves) and s.g[y][x] not in 'd=' else '0'
+        rock = rims(shelves, s.w, s.h)
+        s.height = [[' ' if (x, y) in rock and s.g[y][x] not in 'd=' else '0'
                      for x in range(s.w)] for y in range(s.h)]
     def show(s):
         print('    ' + ''.join(str(x // 10) if x % 10 == 0 else ' ' for x in range(s.w)))
         for y, q in enumerate(s.g): print('%3d %s' % (y, ''.join(q)))
+def rims(shelves, w, h):
+    """the cells where shelves have their rock"""
+    def inside(o, x, y):
+        n = False
+        for (a, b), (c, d) in zip(o, o[1:] + o[:1]):
+            if a == c and x == a and min(b, d) <= y <= max(b, d) or b == d and y == b and min(a, c) <= x <= max(a, c): return True
+            if a == c and min(b, d) <= y < max(b, d) and x < a: n = not n
+        return n
+    return {(x, y) for o in shelves or [] for y in range(h) for x in range(w) if inside(o, x, y) and not all(inside(o, x + i, y + k) for i in (-1, 0, 1) for k in (-1, 0, 1))}
 ATLAS = {}
 def atlas(name):
     import json
@@ -109,11 +154,22 @@ def sizes(sheet):
             return {k: (len(v['ids'][0]), len(v['ids']), v.get('door') or (1, len(v['ids']) - 1)) for k, v in json.load(open(f, encoding='utf8'))['things'].items() if 'ids' in v}
     return {}
 FLAT = ('damp hollow', 'fog', 'lotus', 'lily', 'reeds', 'pebbles', 'shadow', 'light', 'puddle', 'waterfall', 'floe', 'steam')
-def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), marks=None, areas=None, signs=(), kind='wild place', reasons=(), clear='qg,fcr;', plug='small boulder', moves=(), walls=None, extra=None, base='.', keep=(), grow='T', crowns='T'):
-    """sizes, sheet and exits from the atlas; stamps take the grass away under them; the edge is shut outside the ways; says what the atlas asks for and is not here"""
+def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), marks=None, areas=None, signs=(), kind='wild place', reasons=(), clear='qg,fcr;', plug='small boulder', moves=(), walls=None, extra=None, base='.', keep=(), grow='T', crowns='T', loose=()):
+    """sizes, sheet and exits from the atlas; stamps take the grass away under them; the edge is shut outside the ways; says what the atlas asks for and is not here.
+    loose: [(side, from, to)] stretches of the edge that nobody can reach, on a cliff for one: no boulders there"""
     a = atlas(name); assert [M.w, M.h] == list(a['size']), (name, M.w, M.h, a['size'])
     big = sizes(a['sheet'][1]); ex = [{'side': j['side'], 'from': j['from'], 'to': j['to']} for j in a['joins']]
     cover, flat = set(), set()
+    need = {(p[0] + i, p[1]) for g in (people, items, hidden, signs) for p in g for i in (0,)} | {tuple(v[:2]) for v in (marks or {}).values()}
+    for e in ex: need |= {{'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[e['side']] for i in range(e['from'], e['to'] + 1)}
+    for q in s:
+        w, h, at = big.get(q['what'], (1, 1, (0, 0))); x, y = (q['x'], q['y']) if 'x' in q else (q['door'][0] - at[0], q['door'][1] - at[1])
+        need |= {(u, v) for v in range(y, y + h) for u in range(x, x + w)}
+        if 'door' in q: need.add((q['door'][0], q['door'][1] + 1))
+    need |= rims(shelves, M.w, M.h)
+    for one in getattr(M, 'planted', []):
+        if need & set(one) and all(M.g[v][u] in crowns for u, v in one):
+            for (u, v), c in one.items(): M.g[v][u] = c
     for q in s:
         w, h, at = big.get(q['what'], (1, 1, (0, 0))); x, y = (q['x'], q['y']) if 'x' in q else (q['door'][0] - at[0], q['door'][1] - at[1])
         for v in range(y, y + h):
@@ -125,7 +181,7 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
                     if M.g[v][u] in clear: M.g[v][u] = base
     if a['joins'] and plug:
         for side in ('left', 'right', 'up', 'down'):
-            n = M.h if side in ('left', 'right') else M.w; open_ = [(e['from'], e['to']) for e in ex if e['side'] == side] + [(r['from'], r['to']) for r in a.get('rivers', []) if r['side'] == side]
+            n = M.h if side in ('left', 'right') else M.w; open_ = [(e['from'], e['to']) for e in ex if e['side'] == side] + [(p, q) for v, p, q in loose if v == side] + [(r['from'], r['to']) for r in a.get('rivers', []) if r['side'] == side]
             for i in range(n):
                 x, y = {'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[side]
                 if any(p <= i <= q for p, q in open_) or (x, y) in cover or M.g[y][x] in 'TWnCRKpwVHI' + crowns: continue
