@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_SHROUDED_RUINS_INNER_ROOM","spots":{"red-chain":[10,7]},"doors":{"north-arch":{"at":[[10,2]],"from":"up"},"south-arch":{"at":[[9,17],[10,17],[11,17]],"from":"down"},"west-arch":{"at":[[1,7]],"from":"left"},"east-arch":{"at":[[20,7]],"from":"right"}},"areas":{},"edges":{}}

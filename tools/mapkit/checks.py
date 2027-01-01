@@ -9,6 +9,7 @@ import re
 
 import numpy as np
 
+import climbs
 import gamedata
 import learn
 import spots
@@ -103,6 +104,7 @@ def check(m, kind='route', plan=None, notes=()):
     g = Ground(m)
     d = {**plan.d, 'exits': plan.exits} if plan and 'exits' in plan.d else plan.d if plan else {}
     room = kind in ROOMS
+    climbs.tell(r, g, d)
     g.enter([c for _, cells in _ends(g, plan) for c in cells])
     for x, y, what in notes:
         r.fail(x, y, what)

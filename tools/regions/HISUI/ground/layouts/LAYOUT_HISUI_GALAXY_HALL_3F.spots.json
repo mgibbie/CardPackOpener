@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_GALAXY_HALL_3F","spots":{"kamado":[11,6],"clerk":[7,12],"armour":[6,4],"before-the-desk":[10,10],"window-to-the-mountain":[9,3],"balcony":[19,4],"scrolls":[15,4]},"doors":{"stairs":{"at":[[0,2],[1,2]],"from":"up"},"balcony-door":{"at":[[19,2],[20,2]],"from":"up"}},"areas":{},"edges":{}}

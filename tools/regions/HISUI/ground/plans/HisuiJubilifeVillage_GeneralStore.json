@@ -1,0 +1,46 @@
+{
+ "name": "HisuiJubilifeVillage_GeneralStore",
+ "about": "the general store: fruit, roots, nuts and salt lie open in straw baskets, and on the long counter a round wooden BIDOOF sits in the pan of the scale for a weight",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiShops", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".....mmmm....",
+  ".....mmmm....",
+  ".....mmmm....",
+  "............."
+ ],
+ "stamps": [
+  {"what": "shelf of goods", "x": 0, "y": 0},
+  {"what": "second shelf of goods", "x": 2, "y": 0},
+  {"what": "second shelf of goods", "x": 11, "y": 0},
+  {"what": "paper window", "x": 5, "y": 0},
+  {"what": "paper window", "x": 8, "y": 0},
+  {"what": "counter with a scale", "x": 5, "y": 3},
+  {"what": "counter", "x": 8, "y": 4},
+  {"what": "baskets of red and yellow fruit", "x": 0, "y": 5},
+  {"what": "baskets of red and yellow fruit", "x": 2, "y": 6},
+  {"what": "baskets of red and yellow fruit", "x": 9, "y": 8},
+  {"what": "baskets of roots and nuts", "x": 0, "y": 6},
+  {"what": "baskets of roots and nuts", "x": 2, "y": 7},
+  {"what": "baskets of roots and nuts", "x": 11, "y": 7},
+  {"what": "baskets of blue fruit and salt", "x": 0, "y": 7},
+  {"what": "baskets of blue fruit and salt", "x": 11, "y": 8},
+  {"what": "baskets of blue fruit and salt", "x": 11, "y": 6},
+  {"what": "sacks", "x": 0, "y": 8},
+  {"what": "barrel", "x": 12, "y": 3},
+  {"what": "mat", "x": 6, "y": 9, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 9, "y": 3, "who": "MART_EMPLOYEE", "faces": "down"},
+  {"x": 3, "y": 5, "who": "LITTLE_GIRL", "faces": "down"},
+  {"x": 10, "y": 7, "who": "OLD_WOMAN", "faces": "right"}
+ ],
+ "marks": {"choy": [9, 2], "counter": [9, 6], "helper": [4, 5], "scale": [6, 6]}
+}

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_MOLTEN_ARENA","spots":{"arcanine":[17,16],"palina":[19,28],"iscan":[15,28],"gaeric":[20,28],"choke-lakes2":[33,6],"palina-dome":[32,7],"arena-post":[20,29]},"doors":{"dome-mouth":{"at":[[33,5]],"from":"up"}},"areas":{},"edges":{"south":{"from":16,"to":18}}}

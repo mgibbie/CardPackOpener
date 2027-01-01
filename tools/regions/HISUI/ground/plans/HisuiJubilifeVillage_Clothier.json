@@ -1,0 +1,39 @@
+{
+ "name": "HisuiJubilifeVillage_Clothier",
+ "about": "the clothier: robes on poles stand in a ring round a straw mat, like a crowd that holds still, and she who sews them stands in the middle",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiShops", "Building"],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".....mmmm....",
+  ".....mmmm....",
+  ".....mmmm....",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {"what": "shelf of cloth", "x": 0, "y": 0},
+  {"what": "shelf of cloth", "x": 2, "y": 0},
+  {"what": "shelf of cloth", "x": 9, "y": 0},
+  {"what": "paper window", "x": 6, "y": 0},
+  {"what": "tall mirror", "x": 11, "y": 0},
+  {"what": "blue robe on a pole", "x": 3, "y": 3},
+  {"what": "blue robe on a pole", "x": 9, "y": 8},
+  {"what": "red robe on a pole", "x": 6, "y": 3},
+  {"what": "red robe on a pole", "x": 11, "y": 6},
+  {"what": "red robe on a pole", "x": 2, "y": 8},
+  {"what": "green robe on a pole", "x": 9, "y": 3},
+  {"what": "green robe on a pole", "x": 1, "y": 5},
+  {"what": "cushion on straw mats with a green hem", "x": 6, "y": 6},
+  {"what": "mat", "x": 6, "y": 9, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 7, "y": 6, "who": "WOMAN_3", "faces": "down"}
+ ],
+ "marks": {"anthe": [7, 7], "mirror": [11, 3], "ring": [6, 7]}
+}

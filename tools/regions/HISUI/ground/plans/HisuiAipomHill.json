@@ -1,0 +1,101 @@
+{
+ "name": "HisuiAipomHill",
+ "about": "AIPOM HILL: a yellow ridge with paths on both its flanks, and on top of it ISCAN's hut with a cooking pot over the fire",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiCoast"],
+ "shelves": [
+  [[14, 6], [14, 12], [11, 12], [11, 24], [14, 24], [14, 31], [19, 31], [19, 32], [28, 32], [28, 28], [31, 28], [31, 16], [28, 16], [28, 9], [24, 9], [24, 6]],
+  [[14, 6], [14, 12], [11, 12], [11, 23], [14, 23], [14, 30], [19, 30], [19, 31], [28, 31], [28, 27], [31, 27], [31, 16], [28, 16], [28, 9], [24, 9], [24, 6]],
+  [[18, 10], [18, 20], [17, 20], [17, 22], [20, 22], [20, 23], [27, 23], [27, 19], [25, 19], [25, 10]],
+  [[18, 10], [18, 20], [17, 20], [17, 21], [20, 21], [20, 22], [27, 22], [27, 19], [25, 19], [25, 10]]
+ ],
+ "stamps": [
+  {"what": "hut on the cliff", "x": 19, "y": 12},
+  {"what": "pot over a fire", "x": 22, "y": 19},
+  {"what": "old verse stone", "x": 23, "y": 12},
+  {"what": "thunder ore", "x": 15, "y": 27},
+  {"what": "tree with yellow berries", "x": 12, "y": 34},
+  {"what": "tree with yellow berries", "x": 33, "y": 7},
+  {"what": "tree with yellow berries", "x": 29, "y": 18},
+  {"what": "boulder", "x": 33, "y": 19},
+  {"what": "small boulder", "x": 5, "y": 20},
+  {"what": "small boulder", "x": 34, "y": 12},
+  {"what": "small boulder", "x": 25, "y": 35},
+  {"what": "pebbles", "x": 16, "y": 34},
+  {"what": "bush", "x": 10, "y": 10},
+  {"what": "bush", "x": 33, "y": 30},
+  {"what": "pebbles", "x": 9, "y": 22},
+  {"what": "pebbles", "x": 36, "y": 22},
+  {"what": "small boulder", "x": 36, "y": 9},
+  {"what": "sign", "x": 10, "y": 6},
+  {"what": "small boulder", "x": 0, "y": 0},
+  {"what": "small boulder", "x": 1, "y": 0}
+ ],
+ "exits": [
+  {"side": "left", "from": 1, "to": 10},
+  {"side": "up", "from": 16, "to": 29},
+  {"side": "right", "from": 19, "to": 24},
+  {"side": "right", "from": 3, "to": 11}
+ ],
+ "people": [
+  {"x": 21, "y": 19, "who": "FISHERMAN", "faces": "right"},
+  {"x": 8, "y": 19, "who": "YOUNGSTER", "faces": "right"},
+  {"x": 34, "y": 23, "who": "WOMAN_5", "faces": "left"}
+ ],
+ "items": [
+  {"x": 26, "y": 27, "item": "REVIVE"},
+  {"x": 3, "y": 29, "item": "SUPER_POTION"},
+  {"x": 40, "y": 36, "item": "POKE_BALL"},
+  {"x": 42, "y": 5, "item": "PEARL"}
+ ],
+ "hidden": [
+  {"x": 17, "y": 28, "item": "NUGGET"},
+  {"x": 13, "y": 18, "item": "HONEY"}
+ ],
+ "signs": [
+  {"x": 10, "y": 6, "name": "hill-post"}
+ ],
+ "marks": {"iscans-door": [19, 17], "iscan": [21, 19], "old-verse-3": [23, 14], "leaf-tree": [36, 33], "thunder-ore": [16, 29], "nanab-1": [12, 36], "nanab-2": [33, 9], "wisp-1": [18, 11], "aipom": [24, 26], "ambipom": [30, 22], "combee": [13, 22], "mothim": [4, 13]},
+ "plan": [
+  "..TTTTTTTTTTTTTT....dddd......TTTTTTTTTTTTTT",
+  "..TTTTTTTTTTTTTT.dddddd.......TTTTTTTTTTTTTT",
+  "..TT,,TT....dddddddddd.dddddddd.............",
+  ".,TT,,TTddddddddddd.........dddddd.....bbbbb",
+  "........dddddd........TT..,,,,ddddd....bbbbb",
+  "dddddddddd............TT.,,,,,,,.ddd.bbbbbbb",
+  "dddddddddd...............,,,,,...ddd.bbbbbbb",
+  "dddddddddd.TT..qqqqqqqq..........dddbbbbbbbb",
+  ".......ddd.TT..qqqqqqqq..........ddddbbbbbbb",
+  ".......ddd.....qqqqqqqq...........ddd..bbbbb",
+  ".fff,,.dd...TT.qqqqqqqqqqqq...TT..ddd..bbbbb",
+  "TT,,,,ddd...TT.qqqqqqqqqqqq...TT..ddd..bbbbb",
+  "TT,,,,ddd......qqqqqqqqqqqq.......ddd,,..TT.",
+  "TT.,,,ddd...qqqqqqqqqqqqqqq.......ddd,,,,TT.",
+  "TT.,,,ddd...qqqqqqqqqqqqqqq.....,,ddd,,,,,TT",
+  "TT.,,,ddd...qqqqqqqqqqqqqqq......,ddd,,,..TT",
+  "TT.,,,ddd...qqqqqqqqqqqqqqq.......dddd....TT",
+  "TT.TT.ddd...qqqqqqqqqqqqqqqqqq.....ddd....TT",
+  "TT.TT.ddd...qqqqqqqqqqqqqqqqqq.....ddd......",
+  "TTTT..ddd...qqqqqqqqqqqqqqqqqq.....dddmmmmmm",
+  "TTTT..ddd...qqqqqqqqqqqqqqqqqq.....dddmmmmmm",
+  "TT....dddd..qqqqqqqqqqqqqqqqqq.....dddmmmmmm",
+  "TT.....ddd..qqqqqqqqqqSSqqqqqq.....dddmmmmmm",
+  "TT.....ddd.....qqqqqqqSSqqqqqq.....dddmmmmmm",
+  "TT.fff.ddd.....qqqqqqqqqqqqqqq...,,dddmmmmmm",
+  "TT.TT,,ddd.....qqqqqqqqqqqqqqq..,,,ddd..TTTT",
+  "TT.TT,,ddd.....qqqqqqqqqqqqqqq...,,ddd..TTTT",
+  "TT,,,,,ddd..TT.qqqqqqqqqqqq......,,ddd,,..TT",
+  "TT,,,,,,ddd.TT.qqqqqqqqqqqq.......ddd,,,..TT",
+  "TT.,,,,,ddd....qqqqqqqqqqqq.......ddd,,,TTTT",
+  "TT.,,fffdddd........qqqqqqq.......ddd,,,TTTT",
+  "TTTT,,,,.ddd..........SS.........dddd,,,,.TT",
+  "TTTT.....dddd.........SS......dddd...,,,..TT",
+  "TT.......dddd.........dd...ddddddd........TT",
+  "TT........ddddddddddddddddddddddd.........TT",
+  ".......TT.ddddddddddddddddddffff....TT....TT",
+  "TTTTTT.TT..dddddddddddddddTT..TTTT..TT....TT",
+  "TTTTTT........,,,,,,,,,...TT..TTTT..........",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

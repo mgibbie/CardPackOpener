@@ -1,0 +1,82 @@
+{
+ "name": "HisuiUrsasRing",
+ "about": "URSA'S RING: a spiral of trees that fades from green over gold to dead, step by step, with a hollow at its heart; a pond with an islet in the W",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "HisuiMirebog"],
+ "stamps": [
+  {"what": "boulder", "x": 8, "y": 12},
+  {"what": "small boulder", "x": 19, "y": 19},
+  {"what": "small boulder", "x": 15, "y": 17},
+  {"what": "dead trunk", "x": 14, "y": 20},
+  {"what": "low dead trunk", "x": 18, "y": 12},
+  {"what": "dead trunk", "x": 10, "y": 23},
+  {"what": "low dead trunk", "x": 23, "y": 14},
+  {"what": "pebbles", "x": 16, "y": 17},
+  {"what": "pebbles", "x": 5, "y": 23},
+  {"what": "pebbles", "x": 22, "y": 20},
+  {"what": "small boulder", "x": 3, "y": 12},
+  {"what": "small boulder", "x": 20, "y": 27},
+  {"what": "sign", "x": 3, "y": 7},
+  {"what": "steam over the mud", "x": 17, "y": 14},
+  {"what": "small boulder", "x": 10, "y": 10},
+  {"what": "small boulder", "x": 0, "y": 22}
+ ],
+ "exits": [
+  {"side": "left", "from": 4, "to": 13},
+  {"side": "up", "from": 6, "to": 17},
+  {"side": "right", "from": 4, "to": 15},
+  {"side": "left", "from": 23, "to": 26}
+ ],
+ "people": [
+  {"x": 9, "y": 8, "who": "CAMPER", "faces": "right"},
+  {"x": 6, "y": 24, "who": "WOMAN_3", "faces": "up"}
+ ],
+ "items": [
+  {"x": 17, "y": 15, "item": "HYPER_POTION"},
+  {"x": 27, "y": 20, "item": "REVIVE"},
+  {"x": 6, "y": 19, "item": "WATER_STONE"}
+ ],
+ "hidden": [
+  {"x": 23, "y": 8, "item": "NUGGET"},
+  {"x": 18, "y": 22, "item": "POTION"}
+ ],
+ "signs": [
+  {"x": 3, "y": 7, "name": "ring-post"}
+ ],
+ "marks": {"alpha-ursaring": [17, 13], "hopo-tree": [24, 26], "water-ore": [2, 22], "wisp-1": [24, 12], "ursaluna-moon": [16, 19], "teddiursa": [14, 7], "yanma": [5, 9], "geodude": [20, 20], "bibarel": [4, 22]},
+ "plan": [
+  "GGGGGG...dddd.....GGGGGGTTTTTTpppp",
+  "GGGGGG..dddd......GGGGGGTTTTTTpppp",
+  "DD......ddd..........GG..TT...pppp",
+  "DD...dddd.....GGGGTT.GG..TT..ppppp",
+  "....ddd...GGGGGGGGTTTTTT...TTppppp",
+  "...ddd..GGGGGG..,,,,TTTT...TTppppp",
+  "..ddd.GGGG..ff.,,,,,,,..TT...ppppp",
+  ".ddd..GG.........,,,,,..TT....pppp",
+  ".dd,,,,,.ff..............TT.TTpppp",
+  "ddd,,,,,.......DDDDDD....TT.TTpppp",
+  "...,,,,,,......DDDDDD.....TT...ppp",
+  "...,,,,,,....DD......DD...TT...ppp",
+  "....,,,,.....DDoooo..DD...HH...ppp",
+  "....GG......DDoooooo.DD...HH..pppp",
+  "GG..GG......DD.ooooo.DD.,.HH..pppp",
+  "GGGG........DD..oooooDD.,,HH..pppp",
+  "GGGGpppp....DD......,DD,,,HH.ppppp",
+  "GG.ppppppp..DD......DD,,..HH.ppppp",
+  "DDppp...ppp.DD......DD,,,HH..ppppp",
+  "DDppp...ppp.DD..,,,...,,,HH..ppppp",
+  "DD.pppppppp.DD.,,,,,,..,HH...ppppp",
+  "DD..ppppp...DD.,,,,,,...HH..pppppp",
+  "............DD,,,,,,...HH.HHpppppp",
+  "......,,,,...DD......HHHH.HHpppppp",
+  "....,,,,,,...DDDDDDDDHH.....pppppp",
+  "....,,,,,,DD,..DDDDDD,,,,DD.pppppp",
+  "...,,,,,,,DD........,,,,,DD..ppppp",
+  "..............DD..DD.,DD,....ppppp",
+  "pppp....DD.DD.DD..DD..DDHH.HHppppp",
+  "ppppp...DD.DD...........HH.HHppppp",
+  "ppppppDDDDDDDDDDDDDDDDDDDDDDDDpppp",
+  "ppppppDDDDDDDDDDDDDDDDDDDDDDDDpppp"
+ ]
+}

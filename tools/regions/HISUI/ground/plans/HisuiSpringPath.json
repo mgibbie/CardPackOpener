@@ -1,0 +1,108 @@
+{
+ "name": "HisuiSpringPath",
+ "about": "SPRING PATH: a path that winds round a hill like a cup with a spring in it; in the NW a ring of old grey rock before the mouth of a cave",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiWindbreak"],
+ "shelves": [
+  [[-3, -3], [-3, 12], [6, 12], [6, 9], [3, 9], [3, 5], [13, 5], [13, 9], [10, 9], [10, 12], [17, 12], [17, -3]],
+  [[-3, -3], [-3, 11], [6, 11], [6, 9], [3, 9], [3, 4], [13, 4], [13, 9], [10, 9], [10, 11], [17, 11], [17, -3]],
+  [[7, 17], [7, 20], [5, 20], [5, 31], [8, 31], [8, 34], [20, 34], [20, 32], [24, 32], [24, 28], [19, 28], [19, 29], [11, 29], [11, 22], [19, 22], [19, 24], [24, 24], [24, 19], [21, 19], [21, 17]],
+  [[7, 17], [7, 20], [5, 20], [5, 30], [8, 30], [8, 33], [20, 33], [20, 31], [24, 31], [24, 28], [19, 28], [19, 29], [11, 29], [11, 21], [19, 21], [19, 23], [24, 23], [24, 19], [21, 19], [21, 17]]
+ ],
+ "stamps": [
+  {"what": "cave mouth in grey rock", "door": [8, 5], "name": "turnback-mouth"},
+  {"what": "broken column", "x": 7, "y": 11},
+  {"what": "broken column", "x": 9, "y": 11},
+  {"what": "old column", "x": 5, "y": 6},
+  {"what": "old column", "x": 11, "y": 6},
+  {"what": "spring in a ring of stones", "x": 13, "y": 24},
+  {"what": "reeds", "x": 31, "y": 32},
+  {"what": "more reeds", "x": 34, "y": 34},
+  {"what": "lily pads", "x": 33, "y": 32},
+  {"what": "boulder", "x": 30, "y": 20},
+  {"what": "boulder", "x": 23, "y": 39},
+  {"what": "small boulder", "x": 24, "y": 12},
+  {"what": "bush", "x": 26, "y": 7},
+  {"what": "small boulder", "x": 3, "y": 33},
+  {"what": "small boulder", "x": 26, "y": 30},
+  {"what": "bush", "x": 33, "y": 22},
+  {"what": "bush", "x": 10, "y": 38},
+  {"what": "bush", "x": 7, "y": 26},
+  {"what": "pebbles", "x": 22, "y": 15},
+  {"what": "pebbles", "x": 12, "y": 24},
+  {"what": "pebbles", "x": 22, "y": 27},
+  {"what": "small boulder", "x": 22, "y": 21},
+  {"what": "bush", "x": 17, "y": 31},
+  {"what": "sign", "x": 25, "y": 35}
+ ],
+ "exits": [
+  {"side": "down", "from": 10, "to": 23},
+  {"side": "right", "from": 7, "to": 18}
+ ],
+ "people": [
+  {"x": 30, "y": 16, "who": "EXPERT_F", "faces": "left"},
+  {"x": 24, "y": 37, "who": "POKEFAN_M", "faces": "right"}
+ ],
+ "items": [
+  {"x": 35, "y": 24, "item": "SUPER_POTION"},
+  {"x": 22, "y": 30, "item": "RARE_CANDY"},
+  {"x": 5, "y": 37, "item": "POKE_BALL"}
+ ],
+ "hidden": [
+  {"x": 11, "y": 8, "item": "DUSK_STONE"},
+  {"x": 9, "y": 21, "item": "NUGGET"}
+ ],
+ "signs": [
+  {"x": 25, "y": 35, "name": "spring-post"}
+ ],
+ "marks": {"choke-volo-turnback": [8, 12], "crater-spring": [15, 27], "old-verse-5": [12, 26], "piplup": [30, 34], "oran-1": [35, 20], "thunder-ore": [31, 22], "alpha-mothim": [23, 6], "wisp-1": [14, 31], "unown-q": [6, 28], "bibarel": [28, 31], "toxicroak": [2, 24], "mothim": [28, 40]},
+ "reasons": [
+  {"what": "open share", "why": "a bare hill and the broad road to the shore"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTTT.GTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT.GTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT..TTTTTTTT...GTT.,TT..nnnn..,,,...TT",
+  "TTTT..TTTTTTTT...GTT,,TT...nnn..,,,,,,TT",
+  "TT.GGGGGGGGGGG...G..,,,,,,,...,,,,,,TTTT",
+  "TT.GGGGGGGGGGG...G,,,,,,,,,...,,,,,.TTTT",
+  "TT.GmmmmmmmmmG...G..,,,,,.......TT......",
+  "TT.GmmmmmmmmmG...G...,,,........TTdddddd",
+  "TT.GmmmmmmmmmG...G..........TT..dddddddd",
+  "TT.GGGGmmmGGGG...G...fffTT..TTdddddddddd",
+  "......GmmmG......G......TT...ddddddddddd",
+  "GGGGGGGmmmGGGGGGGG.TT.......dddddddddddd",
+  "GGGGGGGmmmGGGGGGGG.TT.......dddddddddddd",
+  ".......mmm.............ddddddddddddddddd",
+  "TT......dddddddddddddddddddddddddddddddd",
+  "TT......dddddddddddddddddddddddddddddddd",
+  "..........................ddd..ddddddddd",
+  ".nnn...GGGGGGGGGGGGGGG....ddd....ddddddd",
+  "TTnn...G.....,,,.....G....ddd..TT..ddddd",
+  "TT,,...G...,,,,,,....GGGG.ddd..TT...TTTT",
+  "TT,,,GGG..,,,,,,,.......G.ddd...fff.TTTT",
+  "TT,,.G.....GGGGGGGGG....G.ddd.........TT",
+  "TT,,.G.....GGGGGGGGG....G.ddd.........TT",
+  "TT,,,G.....GmmmmmmmGGGGGG.dddd.,,,,.TTTT",
+  "TT,,,G.TT..GmmmmmmmGGGGGG..ddd,,,,,,TTTT",
+  "TT,,,G.TT..Gmmmmmmmmmmmmmddddd,,,,,,TTTT",
+  "TT,,,G.....Gmmmmmmmmmmmmmddddd,,,,,,TTTT",
+  "TT...G.....Gmmmmmmmmmmmmmddddd,,,,,...TT",
+  "TT...G.....GmmmmmmmGGGGGG..dddnnnnn...TT",
+  "TT...G.....GGGGGGGGG....G..dddppp..nnnTT",
+  "TTTT.GGGG...............G..ddpppppp...TT",
+  "TTTT.GGGG...........GGGGG.dddpppppppppTT",
+  "TT......G...........GGGGG.dddpppppppppTT",
+  "TT..TT..GGGGGGSSGGGGG.....dddpppppppp.TT",
+  "TT..TT..GGGGGGSSGGGGG.....ddd..ppppp..TT",
+  "TT............dd........ddd....ppppp..TT",
+  "TT............ddd.....dd.......nnnn...TT",
+  "TT...,,,,,..ff.ddd..ddd.........nnnn..TT",
+  "TT..,,,,,,.....ddd.ddd.....,,,........TT",
+  "TT,,,,,,,,,.TT....ddd.....,,,,,,,.......",
+  "TTTT,,TT,,,.TT...ddd.....,,,,,TT..TT..TT",
+  "TTTT..TT..................,,,,TT..TT..TT",
+  "TTTTTTTTTT..............TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT..............TTTTTTTTTTTTTTTT"
+ ]
+}

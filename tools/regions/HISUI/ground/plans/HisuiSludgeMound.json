@@ -1,0 +1,108 @@
+{
+ "name": "HisuiSludgeMound",
+ "about": "SLUDGE MOUND: a crater with a rim to walk on, and in it a ring of brown mud that breathes; dead trunks all round",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiMirebog"],
+ "shelves": [
+  [[21, 25], [12, 25], [12, 23], [9, 23], [9, 20], [7, 20], [7, 10], [9, 10], [9, 7], [13, 7], [13, 5], [36, 5], [36, 7], [41, 7], [41, 10], [43, 10], [43, 20], [41, 20], [41, 23], [38, 23], [38, 25], [27, 25], [27, 21], [36, 21], [36, 19], [38, 19], [38, 11], [35, 11], [35, 10], [16, 10], [16, 11], [13, 11], [13, 19], [15, 19], [15, 21], [21, 21]],
+  [[21, 24], [12, 24], [12, 22], [9, 22], [9, 19], [7, 19], [7, 10], [9, 10], [9, 7], [13, 7], [13, 5], [36, 5], [36, 7], [41, 7], [41, 10], [43, 10], [43, 19], [41, 19], [41, 22], [38, 22], [38, 24], [27, 24], [27, 21], [36, 21], [36, 19], [38, 19], [38, 10], [35, 10], [35, 9], [16, 9], [16, 10], [13, 10], [13, 19], [15, 19], [15, 21], [21, 21]]
+ ],
+ "stamps": [
+  {"what": "steam over the mud", "x": 18, "y": 12},
+  {"what": "steam over the mud", "x": 33, "y": 16},
+  {"what": "steam over the mud", "x": 22, "y": 18},
+  {"what": "steam over the mud", "x": 30, "y": 12},
+  {"what": "steam over the mud", "x": 25, "y": 22},
+  {"what": "steam over the mud", "x": 8, "y": 27},
+  {"what": "dead trunk", "x": 16, "y": 15},
+  {"what": "low dead trunk", "x": 27, "y": 18},
+  {"what": "dead trunk", "x": 34, "y": 13},
+  {"what": "low dead trunk", "x": 21, "y": 11},
+  {"what": "dead trunk", "x": 12, "y": 8},
+  {"what": "low dead trunk", "x": 38, "y": 8},
+  {"what": "dead trunk", "x": 10, "y": 19},
+  {"what": "low dead trunk", "x": 41, "y": 17},
+  {"what": "boulder", "x": 17, "y": 18},
+  {"what": "boulder", "x": 30, "y": 18},
+  {"what": "small boulder", "x": 14, "y": 7},
+  {"what": "small boulder", "x": 35, "y": 22},
+  {"what": "small boulder", "x": 8, "y": 17},
+  {"what": "pebbles", "x": 37, "y": 7},
+  {"what": "pebbles", "x": 28, "y": 15},
+  {"what": "pebbles", "x": 18, "y": 3},
+  {"what": "small boulder", "x": 31, "y": 3},
+  {"what": "small boulder", "x": 38, "y": 27},
+  {"what": "fire ore", "x": 46, "y": 7},
+  {"what": "sign", "x": 18, "y": 27},
+  {"what": "reeds", "x": 10, "y": 27},
+  {"what": "reeds", "x": 47, "y": 10},
+  {"what": "pebbles", "x": 3, "y": 20},
+  {"what": "boulder", "x": 0, "y": 13},
+  {"what": "boulder", "x": 0, "y": 15},
+  {"what": "boulder", "x": 4, "y": 28},
+  {"what": "boulder", "x": 6, "y": 28},
+  {"what": "boulder", "x": 9, "y": 28},
+  {"what": "boulder", "x": 17, "y": 28},
+  {"what": "boulder", "x": 21, "y": 28}
+ ],
+ "exits": [
+  {"side": "up", "from": 16, "to": 33},
+  {"side": "right", "from": 2, "to": 7},
+  {"side": "right", "from": 14, "to": 23},
+  {"side": "down", "from": 12, "to": 15}
+ ],
+ "people": [
+  {"x": 20, "y": 28, "who": "EXPERT_F", "faces": "left"},
+  {"x": 45, "y": 18, "who": "HIKER", "faces": "right"},
+  {"x": 15, "y": 8, "who": "CAMPER", "faces": "down"}
+ ],
+ "items": [
+  {"x": 26, "y": 15, "item": "SOFT_SAND"},
+  {"x": 11, "y": 12, "item": "SUPER_POTION"},
+  {"x": 43, "y": 26, "item": "ELIXIR"}
+ ],
+ "hidden": [
+  {"x": 23, "y": 15, "item": "BIG_MUSHROOM"},
+  {"x": 3, "y": 24, "item": "POTION"}
+ ],
+ "signs": [
+  {"x": 18, "y": 27, "name": "mound-post"}
+ ],
+ "marks": {"ursaluna": [25, 14], "calaba": [24, 24], "ursaluna-battle": [26, 16], "old-verse-9": [46, 25], "alpha-hippowdon": [19, 16], "unown-m": [42, 13], "wisp-1": [12, 21], "herbs": [34, 26], "hopo-tree": [47, 19], "hippopotas": [32, 14], "geodude": [46, 5]},
+ "reasons": [
+  {"what": "open share", "why": "a bog one wades through"},
+  {"what": "way, width", "why": "a bog one wades through"}
+ ],
+ "plan": [
+  "DDDDDDDDDDDDDDDD......,,,,,.......DDDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDD.......,,,,.......DDDDDDDDDDDDDDDDDD",
+  "DD,,,,,,....DD.......,,,,,,.........DD.DD...........",
+  "DD,,,,HH....DD......ff..............DD.DD...........",
+  "DD,,,,HH,DD...............................DD........",
+  "DD,,,,,,,DD...............................DD...HH...",
+  "DD.,,DD,,,.......,,,,,,........................HH...",
+  "DD...DD..........,,,,,,.DD.......DD.................",
+  "DD..DD.............,,,,.DD.......DD...............DD",
+  "DD..DD.......................SS.............bbbb..DD",
+  "DD...........................SS............bbbbbbbDD",
+  "DD.................bbbbbbbbbbbb............bbbbbbbDD",
+  ".bbbbb..,,,.....bbbbbbbbbbbbbbbbbb.....,,f..bbbbbbbb",
+  "bbbbbbb.DD,,.....bbbbbbb....bbbbbbb..,,,,,,..DD.....",
+  "bbbbb...DD,,....bbbbb..........bbbbbb.,,,,,..DD.....",
+  "bbbbb....,,,....bb..............bbbbb.,,,,,.........",
+  "bbbbbbb,,,,DD,..bbb...........bbbbbbb.,,,,,..HH.....",
+  "..bbbbb,.,,DD,.bbbbbbbbbbbbbbbbbbbbbb,,,,....HH,,DD.",
+  "DD.bbb.,,,,,,,..bbbbbbbbbbbbbbbbbbbb...DD.....,,,DD.",
+  "DD.................bbbbbbbbbbbbbb......DD....,,,,,,.",
+  "DD..DD................bbbb..................,,,,,,,.",
+  "DD..DD.................bbb...................DD,,...",
+  "DD.................DD..bbb...DD..............DD,,...",
+  "DD..ff.............DD..bbbb..DD................HH...",
+  "DD...DD.........SS.....bbbb......SS......DD....HH.DD",
+  "DD.DDDD.........SS......bbbb.....SS......DD,,,,...DD",
+  "DD.DD...bbbbiiiibbbbb...bbbbb...,,,.DD..DD,,DD,,DDDD",
+  "DD.bbbbbbbbbiiiibbbbbbb.bbbbb.,,,,,,DD..DD,,DD,,DDDD",
+  "DD.bbbbbbbbbiiiibbbbbbbbDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "DD..bbbbbbbbiiiibbbbbbb.DDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+ ]
+}

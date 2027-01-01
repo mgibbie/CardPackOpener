@@ -57,6 +57,10 @@ const FOUND = {
 		[/_gymrock$/, /^L:u /, /^fall$/, 'the falls of the gym, whose white foam does not run down with the water', 8],
 		[/_forest$/, /light shaft/, /^light_shaft$/, 'the light between the trees', 12],
 	],
+	HISUI: [
+		[/_village$/, /^water wheel/, /^wheel$/, 'the water wheel in the river (moving_wheel.py, after the table)'],
+		[/_(heartwood|fieldshore)$/, /^fire ore/, /^ore$/, 'the ores, whose lights sparkle and whose stone keeps still', 3.5],
+	],
 };
 const tilesOf = v => typeof v === 'number' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(tilesOf) : [];
 

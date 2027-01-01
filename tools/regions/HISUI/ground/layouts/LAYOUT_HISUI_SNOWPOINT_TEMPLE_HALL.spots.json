@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_SNOWPOINT_TEMPLE_HALL","spots":{"great-statue":[10,14],"graveler":[8,19],"bronzor":[25,16]},"doors":{"mat":{"at":[[11,23],[12,23],[13,23]],"from":"down"},"stairs-up":{"at":[[4,4]],"from":"up"},"stairs-down":{"at":[[25,10]],"from":"up"}},"areas":{},"edges":{}}

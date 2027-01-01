@@ -1,0 +1,111 @@
+{
+ "name": "HisuiCoastlandsCamp",
+ "about": "COASTLANDS CAMP: the red heath of the MIRELANDS dies away in pale grass; white tents on a round hill, and two roads that part like a fork",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiCoast"],
+ "shelves": [
+  [[7, 5], [7, 8], [5, 8], [5, 14], [8, 14], [8, 17], [21, 17], [21, 15], [24, 15], [24, 8], [22, 8], [22, 5]],
+  [[7, 5], [7, 8], [5, 8], [5, 13], [8, 13], [8, 16], [21, 16], [21, 14], [24, 14], [24, 8], [22, 8], [22, 5]],
+  [[32, 5], [32, 9], [31, 9], [31, 16], [35, 16], [35, 17], [43, 17], [43, 5]],
+  [[32, 5], [32, 9], [31, 9], [31, 15], [35, 15], [35, 16], [43, 16], [43, 5]],
+  [[33, 24], [33, 27], [32, 27], [32, 32], [36, 32], [36, 33], [43, 33], [43, 24]],
+  [[33, 24], [33, 27], [32, 27], [32, 31], [36, 31], [36, 32], [43, 32], [43, 24]]
+ ],
+ "stamps": [
+  {"what": "tent with open flap", "door": [10, 10], "name": "tent-door"},
+  {"what": "tent", "x": 18, "y": 8},
+  {"what": "camp fire", "x": 14, "y": 10},
+  {"what": "work bench", "x": 17, "y": 12},
+  {"what": "order box", "x": 12, "y": 8},
+  {"what": "crate", "x": 20, "y": 12},
+  {"what": "crate", "x": 21, "y": 12},
+  {"what": "tree with blue berries", "x": 10, "y": 22},
+  {"what": "boulder", "x": 20, "y": 23},
+  {"what": "small boulder", "x": 4, "y": 18},
+  {"what": "small boulder", "x": 23, "y": 18},
+  {"what": "small boulder", "x": 25, "y": 12},
+  {"what": "boulder", "x": 30, "y": 22},
+  {"what": "boulder", "x": 33, "y": 12},
+  {"what": "bush", "x": 12, "y": 26},
+  {"what": "bush", "x": 20, "y": 29},
+  {"what": "pebbles", "x": 18, "y": 22},
+  {"what": "pebbles", "x": 30, "y": 25},
+  {"what": "sign", "x": 24, "y": 23},
+  {"what": "stray red heath", "x": 17, "y": 30},
+  {"what": "little stray red heath", "x": 22, "y": 27},
+  {"what": "stray red heath", "x": 29, "y": 31},
+  {"what": "little stray red heath", "x": 13, "y": 32},
+  {"what": "stray red heath", "x": 24, "y": 26},
+  {"what": "little stray red heath", "x": 31, "y": 28},
+  {"what": "little stray red heath", "x": 19, "y": 27}
+ ],
+ "exits": [
+  {"side": "right", "from": 19, "to": 21},
+  {"side": "up", "from": 14, "to": 16},
+  {"side": "down", "from": 27, "to": 29}
+ ],
+ "people": [
+  {"x": 16, "y": 12, "who": "SCIENTIST_1", "faces": "down"},
+  {"x": 20, "y": 11, "who": "EXPERT_M", "faces": "left"},
+  {"x": 12, "y": 27, "who": "HIKER", "faces": "right"}
+ ],
+ "items": [
+  {"x": 4, "y": 28, "item": "SUPER_POTION"},
+  {"x": 22, "y": 10, "item": "POKE_BALL"},
+  {"x": 31, "y": 34, "item": "REVIVE"}
+ ],
+ "hidden": [
+  {"x": 8, "y": 11, "item": "NUGGET"},
+  {"x": 34, "y": 23, "item": "POTION"}
+ ],
+ "signs": [
+  {"x": 24, "y": 23, "name": "camp-post"}
+ ],
+ "marks": {"camp-fire": [14, 12], "fly-landing": [13, 13], "irida": [15, 3], "laventon": [16, 12], "supply-clerk": [20, 11], "oran-tree": [10, 24], "wisp-1": [20, 7], "glameow": [6, 23], "starly": [12, 30]},
+ "areas": {"choke-irida": [14, 0, 16, 0], "choke-irida-slope": [39, 19, 39, 21]},
+ "reasons": [
+  {"what": "open share", "why": "a camp on open land where two roads part"},
+  {"what": "empty rectangle", "why": "a camp on open land where two roads part"},
+  {"what": "longest straight", "why": "the road through the hill, seen from end to end"}
+ ],
+ "plan": [
+  "TTTTTTTTTTTTTTddd.TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTddddTTTTTTTTTTTTTTTTTTTTTT",
+  "TT..,,,,,,.....ddddddddddd...,,,,,,,..TT",
+  "TT,,,,,,,TT.....ddddddddddddd.,,,,,,..TT",
+  "TT,,,,,..TT........dddddddddd.........TT",
+  "TT.......................dddd.........TT",
+  "TTTT..........TT..........ddd...........",
+  "TTTT..........TT..........ddd.....TT..TT",
+  "TT...........ddd.........fddd.....TT..TT",
+  "TT........ddddddddd.......ddd.........TT",
+  "TT.......ddddddddd........ddd.........TT",
+  "TT.......dddddddddd.......ddd......TT.TT",
+  "TT.......ddddddddddd.......ddd.....TT.TT",
+  "TT..........ddddddd........ddd........TT",
+  "TTTT.......................ddd........TT",
+  "TTTT.......................ddd........TT",
+  "TT...........SSS...........dd.........TT",
+  "TT...........SSS..........ddd.........TT",
+  "TT...........ddd..........ddd.........TT",
+  "TT..,,,..TT..ddd.........ddddddddddddddd",
+  "TT.,,,,,.TT..ddddddddddddddddddddddddddd",
+  "TT,,,,,,,....ddddddddddddddddddddddddddd",
+  "TT.,,,,,,.................ddd.........TT",
+  "TT,,,,,,,......TT..,..,,..ddd.........TT",
+  "TT.,,,,,,.fff..TT.,,..,,..ddd.........TT",
+  "TT................,,,,,..ddd..........TT",
+  "TT.....TT......TT.,,,,,..ddd........TTTT",
+  "TT.....TT.,,,,,TT...,,...ddd........TTTT",
+  "TT.......,,,,,,,,,.......ddd.TT.......TT",
+  "TT.....,,,,,,,,,,,........dddTT...TT..TT",
+  "TT.....,,,,,,,,,,.....ff.rddd.....TT..TT",
+  "TT....TT.,,,,,,,...rrrrrrrdddrrrr.....TT",
+  "TT....TT.......rrr.rrrrrrrdddrrrrrr...TT",
+  "TT........TT.rrrrrrrhhhhhrrdddrrhhhr..TT",
+  "TTTT......TT..rrrhhhhhhhhrrdddrhhhhrrr..",
+  "TTTT..........rrrr.......rrmmmr.......rr",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTrmmmTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTrmmmTTTTTTTTTT"
+ ]
+}

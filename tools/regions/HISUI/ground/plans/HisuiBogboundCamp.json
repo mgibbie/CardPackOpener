@@ -1,0 +1,87 @@
+{
+ "name": "HisuiBogboundCamp",
+ "about": "BOGBOUND CAMP: grey tents on a dry shelf over the reeds, with two ramps down to the bog; the east river runs by",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "HisuiMirelands"],
+ "shelves": [
+  [[8, 0], [8, 9], [11, 9], [11, 12], [21, 12], [21, 11], [25, 11], [25, 0]],
+  [[8, 0], [8, 8], [11, 8], [11, 11], [21, 11], [21, 10], [25, 10], [25, 0]]
+ ],
+ "stamps": [
+  {"what": "tent with open flap", "door": [13, 4], "name": "tent-door"},
+  {"what": "tent", "x": 17, "y": 3},
+  {"what": "tent", "x": 20, "y": 4},
+  {"what": "camp fire", "x": 16, "y": 8},
+  {"what": "order box", "x": 11, "y": 5},
+  {"what": "crate", "x": 12, "y": 7},
+  {"what": "crate", "x": 21, "y": 8},
+  {"what": "crate", "x": 22, "y": 8},
+  {"what": "ring of stones", "x": 2, "y": 8},
+  {"what": "small boulder", "x": 7, "y": 13},
+  {"what": "boulder", "x": 12, "y": 14},
+  {"what": "small boulder", "x": 26, "y": 5},
+  {"what": "reeds", "x": 28, "y": 2},
+  {"what": "reeds", "x": 29, "y": 5},
+  {"what": "reeds", "x": 28, "y": 9},
+  {"what": "reeds", "x": 30, "y": 14},
+  {"what": "reeds", "x": 28, "y": 18},
+  {"what": "reeds", "x": 29, "y": 11},
+  {"what": "boulder", "x": 18, "y": 13},
+  {"what": "small boulder", "x": 11, "y": 17},
+  {"what": "small boulder", "x": 10, "y": 14},
+  {"what": "small boulder", "x": 24, "y": 16},
+  {"what": "small damp hollow", "x": 5, "y": 17},
+  {"what": "sign", "x": 7, "y": 8},
+  {"what": "small boulder", "x": 14, "y": 19}
+ ],
+ "exits": [
+  {"side": "left", "from": 3, "to": 9},
+  {"side": "left", "from": 14, "to": 19},
+  {"side": "down", "from": 6, "to": 17},
+  {"side": "right", "from": 6, "to": 17}
+ ],
+ "people": [
+  {"x": 19, "y": 8, "who": "HIKER", "faces": "left"},
+  {"x": 11, "y": 6, "who": "EXPERT_M", "faces": "down"},
+  {"x": 18, "y": 16, "who": "CAMPER", "faces": "up"}
+ ],
+ "items": [
+  {"x": 23, "y": 4, "item": "SUPER_POTION"},
+  {"x": 1, "y": 13, "item": "POTION"}
+ ],
+ "hidden": [
+  {"x": 20, "y": 18, "item": "PEARL"}
+ ],
+ "signs": [
+  {"x": 7, "y": 8, "name": "camp-post"}
+ ],
+ "marks": {"camp-fire": [15, 9], "fly-landing": [14, 7], "supply-clerk": [11, 6], "maldon": [19, 8], "odo": [20, 9], "wisp-1": [24, 8], "stunky": [23, 13], "croagunk": [17, 18]},
+ "reasons": [
+  {"what": "open share", "why": "a camp on an open shelf over a bog one wades through"}
+ ],
+ "plan": [
+  "TTTTTTTT.TTTTTTTTTTTTTTTT.TTpppppp",
+  "TTTTTTTT.TTTTTTTTTTTTTTTT.TTpppppp",
+  "..,,,,...TT...........ffTT..pppppp",
+  "..,,TT,..TT....ddd......TT...ppppp",
+  "....TT......dddddddd.........ppppp",
+  "ddd.........ddddddddd.......pppppp",
+  "dddddd......ddddddddd..TT...pppppp",
+  "dddddd....dddddddddddddTT...pppppp",
+  "..ddddd..SSddddddddddd.....ppppppp",
+  "......dddSS....dd..........ppppppp",
+  ".oooooodddd....dd...........pppppp",
+  "ooooooooddd....SS.........TTpppppp",
+  ".ooooooo.dd....SS......,,,TT.ppppp",
+  "..ooooooo.....dddd..,,,,,,,,.ppppp",
+  "....TT..TT....dddd...,,,,,TT.ppppp",
+  "....TT..TT....ddd...ff,,,,TTpppppp",
+  "dddddddddddd.dddooooooo.....pppppp",
+  "dddddddddddddddooooooooooo..pppppp",
+  ".TTddddd..ddoooooooooooooo..pppppp",
+  ",TT,,,....dddooofooooooo,,,..ppppp",
+  "TTTTTT,..dddd...ooooooo,TTTTTTpppp",
+  "TTTTTT...dddd...........TTTTTTpppp"
+ ]
+}

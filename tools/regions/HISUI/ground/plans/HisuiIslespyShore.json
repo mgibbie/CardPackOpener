@@ -1,0 +1,113 @@
+{
+ "name": "HisuiIslespyShore",
+ "about": "ISLESPY SHORE: a thin sickle of sand under a high dark cliff, with dunes and sea grass; from here one counts the isles",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "HisuiShingle"],
+ "shelves": [
+  [[-3, 19], [-3, 30], [68, 30], [68, 18], [58, 18], [58, 19], [49, 19], [49, 20], [38, 20], [38, 21], [24, 21], [24, 20], [14, 20], [14, 19]],
+  [[29, 3], [29, 10], [40, 10], [40, 8], [43, 8], [43, 4], [36, 4], [36, 3]],
+  [[29, 3], [29, 9], [40, 9], [40, 7], [43, 7], [43, 4], [36, 4], [36, 3]]
+ ],
+ "stamps": [
+  {"what": "cave mouth in dark rock", "door": [34, 10], "name": "passage-mouth"},
+  {"what": "dune", "x": 21, "y": 16},
+  {"what": "dune", "x": 35, "y": 17},
+  {"what": "dune", "x": 49, "y": 15},
+  {"what": "dune", "x": 13, "y": 16},
+  {"what": "driftwood", "x": 24, "y": 14},
+  {"what": "driftwood", "x": 46, "y": 12},
+  {"what": "crate", "x": 38, "y": 16},
+  {"what": "crate", "x": 39, "y": 16},
+  {"what": "crate", "x": 55, "y": 11},
+  {"what": "teeth of rock", "x": 41, "y": 11},
+  {"what": "tooth of rock", "x": 25, "y": 12},
+  {"what": "tooth of rock", "x": 53, "y": 9},
+  {"what": "reef in the surf", "x": 18, "y": 3},
+  {"what": "reef in the surf", "x": 44, "y": 4},
+  {"what": "little reef in the surf", "x": 24, "y": 7},
+  {"what": "needle of rock in the sea", "x": 24, "y": 1},
+  {"what": "needle of rock in the sea", "x": 53, "y": 2},
+  {"what": "small needle of rock in the sea", "x": 45, "y": 1},
+  {"what": "small needle of rock in the sea", "x": 12, "y": 1},
+  {"what": "small needle of rock in the sea", "x": 61, "y": 8},
+  {"what": "tree with blue berries", "x": 3, "y": 17},
+  {"what": "tree with blue berries", "x": 6, "y": 15},
+  {"what": "shells", "x": 20, "y": 12},
+  {"what": "shells", "x": 33, "y": 14},
+  {"what": "shells", "x": 52, "y": 13},
+  {"what": "shells", "x": 54, "y": 16},
+  {"what": "pebbles", "x": 26, "y": 18},
+  {"what": "pebbles", "x": 47, "y": 17},
+  {"what": "boulder", "x": 52, "y": 16},
+  {"what": "boulder", "x": 17, "y": 17},
+  {"what": "small boulder", "x": 31, "y": 18},
+  {"what": "small boulder", "x": 42, "y": 18},
+  {"what": "small boulder", "x": 11, "y": 17},
+  {"what": "sign", "x": 9, "y": 15},
+  {"what": "small boulder", "x": 0, "y": 4}
+ ],
+ "exits": [
+  {"side": "left", "from": 5, "to": 16},
+  {"side": "right", "from": 3, "to": 16}
+ ],
+ "people": [
+  {"x": 15, "y": 13, "who": "SAILOR", "faces": "up"},
+  {"x": 44, "y": 13, "who": "WOMAN_3", "faces": "up"}
+ ],
+ "items": [
+  {"x": 37, "y": 15, "item": "PEARL"},
+  {"x": 56, "y": 15, "item": "RARE_CANDY"},
+  {"x": 24, "y": 17, "item": "SUPER_POTION"}
+ ],
+ "hidden": [
+  {"x": 50, "y": 17, "item": "STARDUST"},
+  {"x": 8, "y": 6, "item": "BIG_PEARL"}
+ ],
+ "signs": [
+  {"x": 9, "y": 15, "name": "islespy-post"}
+ ],
+ "marks": {"alpha-empoleon": [47, 14], "wisp-1": [55, 13], "samurott-home": [28, 13], "pinap-1": [4, 16], "sealeo": [22, 13], "walrein": [54, 12], "tentacool": [26, 5], "qwilfish": [48, 8]},
+ "reasons": [
+  {"what": "item cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "sign cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "door cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "hidden cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "spot cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "person cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "trainer cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "the exit left cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "the exit right cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "the exit up cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "the exit down cannot be reached from the exit right", "why": "over the sea, step 12"},
+  {"what": "open share", "why": "an open shore"},
+  {"what": "empty rectangle", "why": "the broad road from SPRING PATH runs out on the sand"},
+  {"what": "longest straight", "why": "a long thin beach"}
+ ],
+ "plan": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "w~~~~wwwwwwwwwwwwwwwwwwwwwwwwDDDDDDDDwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  ".........wwwwwwwwwwwwwwwwwwwwD......DDDDDDDDwwwwwwwwwwwwwwwwwwww",
+  "dddd.....~wwwwwwwwwwwwwwwwwwwD.............Dwwwwwwwwwwwwwwwwwwww",
+  "ddddd....~~~~wwwwwwwwwwwwwwwwD.............Dwwwwwwww~~~~~~~~~~~~",
+  "dddddd...b~~~~~~~~~wwwwwwwwwwD..........DDDDwwww~~~~~~~~~~~~~~~~",
+  "dddddddddbbbb~~~~~~~ww~wwwwwwD..........DDDDwwww~~~~bbbbb~~wwwww",
+  "ddddddddddd.bbbbbbb~~~~~~wwwwDDDDDDDDDDDDwww~~~~bbbbbbbbb~~wwwww",
+  "ddddddddddd..bbbbbbb~~b~~~~~~DDDDDDDDDDDD~~~~~~~bhhhbbbbb~~wwwww",
+  "dddddddddddd.b;;;;;bbbbbb~~~bbbbbbbbbbbbbbb~bbbbhhhhhbbbbb~~wwww",
+  "dddddddddddddd;;;;;;bbbbbbbbbbbbbbbbbbbbbbbbbbbhhhhhhh;;;b~~wwww",
+  "dddddddddddddd;;;;;;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;;;bb~~wwww",
+  "dddddd...bbbbb;;;;;;;;bbbbb;;;;;bbbbbbbbb;;;bbbbbbb;;;;;b~~wwwww",
+  "ddddd....bbbbbbbbbbbbbbbb;;;;;;;;;bbbbb;;;;;;;bbbbbb;;;;b~~wwwww",
+  "dddd.....bbbbbbbbbbbbbbbbb;;;;;;;;bbbbbb;;;;;;;bbbbbbbbbb~~wwwww",
+  "...........bbbbbbbbbbbbbbb;;;;;;;;bbbbbbb;;;;;bbbbbbbbbbb~~wwwww",
+  ".........bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbDDDDDD",
+  "DDDDDDDDDDDDDDDbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbDDDDDDDDDD.....",
+  "..............DDDDDDDDDDDbbbbbbbbbbbbbDDDDDDDDDDDD..............",
+  "........................DDDDDDDDDDDDDDD.........................",
+  "................................................................",
+  "................................................................"
+ ]
+}

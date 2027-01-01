@@ -1,0 +1,97 @@
+{
+ "name": "HisuiPracticeField",
+ "about": "PRACTICE FIELD: a hollow between grey hills outside the seaside gate; straw targets on poles round a clear pool, one of them out on a tongue of grass; bushes on the slope, a pool and a heap of boulders for three small POKéMON to hide in",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiShore"],
+ "shelves": [
+  [[3, 0], [3, 9], [5, 9], [5, 12], [12, 12], [12, 10], [16, 10], [16, 7], [18, 7], [18, 0]],
+  [[3, 0], [3, 8], [5, 8], [5, 11], [12, 11], [12, 9], [16, 9], [16, 6], [18, 6], [18, 0]],
+  [[3, 0], [3, 7], [5, 7], [5, 10], [12, 10], [12, 8], [16, 8], [16, 5], [18, 5], [18, 0]],
+  [[5, 0], [5, 3], [8, 3], [8, 5], [13, 5], [13, 3], [16, 3], [16, 0]],
+  [[5, 0], [5, 2], [8, 2], [8, 4], [13, 4], [13, 2], [16, 2], [16, 0]],
+  [[23, 0], [23, 7], [25, 7], [25, 13], [27, 13], [27, 21], [29, 21], [29, 0]],
+  [[23, 0], [23, 6], [25, 6], [25, 12], [27, 12], [27, 20], [29, 20], [29, 0]],
+  [[23, 0], [23, 5], [25, 5], [25, 11], [27, 11], [27, 19], [29, 19], [29, 0]]
+ ],
+ "stamps": [
+  {"what": "straw target", "x": 16, "y": 21},
+  {"what": "straw target", "x": 15, "y": 25},
+  {"what": "straw target", "x": 19, "y": 26},
+  {"what": "straw target", "x": 22, "y": 24},
+  {"what": "straw man", "x": 9, "y": 26},
+  {"what": "straw target", "x": 11, "y": 26},
+  {"what": "straw man", "x": 21, "y": 15},
+  {"what": "straw target", "x": 7, "y": 18},
+  {"what": "great bush", "x": 6, "y": 6},
+  {"what": "great bush", "x": 9, "y": 6},
+  {"what": "bush", "x": 15, "y": 6},
+  {"what": "bush", "x": 6, "y": 8},
+  {"what": "great boulder", "x": 22, "y": 8},
+  {"what": "boulder", "x": 23, "y": 13},
+  {"what": "small boulder", "x": 24, "y": 11},
+  {"what": "pebbles", "x": 22, "y": 12},
+  {"what": "sign", "x": 18, "y": 8},
+  {"what": "crate", "x": 14, "y": 11},
+  {"what": "sacks", "x": 15, "y": 11},
+  {"what": "barrel", "x": 13, "y": 11},
+  {"what": "dune", "x": 2, "y": 13},
+  {"what": "dune", "x": 3, "y": 16},
+  {"what": "bush", "x": 0, "y": 20},
+  {"what": "boulder", "x": 1, "y": 21},
+  {"what": "bush", "x": 0, "y": 23},
+  {"what": "lily pads", "x": 11, "y": 22},
+  {"what": "lily pads", "x": 18, "y": 19},
+  {"what": "reeds", "x": 10, "y": 20},
+  {"what": "reeds", "x": 11, "y": 20}
+ ],
+ "signs": [
+  {"x": 18, "y": 8, "name": "field-board"}
+ ],
+ "people": [
+  {"x": 14, "y": 13, "who": "HIKER", "faces": "down"}
+ ],
+ "items": [
+  {"x": 25, "y": 23, "item": "POKE_BALL"}
+ ],
+ "hidden": [
+  {"x": 16, "y": 24, "item": "POKE_BALL"},
+  {"x": 14, "y": 6, "item": "ORAN_BERRY"}
+ ],
+ "marks": {"targets": [14, 16], "taggart": [14, 13], "pool": [8, 18], "rocks": [24, 12], "bushes": [11, 8], "laventon": [17, 11], "bidoof": [23, 18], "starly": [5, 23]},
+ "exits": [
+  {"side": "up", "from": 19, "to": 22},
+  {"side": "left", "from": 12, "to": 19}
+ ],
+ "plan": [
+  ".TT...TTTTTT.TT....dddd..TT.TT",
+  ".TT...TTTTTT.TT....dddd..TT.TT",
+  ".TT......TTTT......dddd.TT.TT.",
+  ".TT......TTTT......dddd.TT.TT.",
+  "TT.................dddd...TTTT",
+  "TT.................dddd...TTTT",
+  ".TT................dddd....TT.",
+  ".TT..f.............ddd.....TT.",
+  "TT...........f...f.ddd....TTTT",
+  "TT..............f.dddd....TTTT",
+  "TT.....SS.........dddd......TT",
+  "TT.....SS.......dddddd......TT",
+  "bbbbbbbSS...ddddddddd..f....TT",
+  "bbbbb;;bbdddddddddddd.......TT",
+  "bbbbbb;bbbddddddddd...f.....TT",
+  "bbbbbbbbb...ddddd.......,,..TT",
+  "bbbbbbbb.f.............,,,,.TT",
+  "b;;bbbb.......ooooo...,,,,,.TT",
+  "b;bbbb.....oooooOooo...,,,,...",
+  "bbbb...f.oooooooooooo..,,,,...",
+  "........ooooooooooooo...,,,...",
+  "....,,,.oooooOo...oooo..,,,...",
+  "....,,,.ooooooo...oOoo.,,,..TT",
+  "..,,,,,,.ooooo....ooo.......TT",
+  "..,,,,,,,.ooo..............TT.",
+  "TT,,,,,,.f......f....f.....TT.",
+  "TT..,TT.......f........TTTT.TT",
+  ".TTTTTT................TTTT.TT",
+  ".TTTT.TT....TTTT.TT.TTTTTTTTTT",
+  "......TT....TTTT.TT.TTTTTTTTTT"
+ ]
+}

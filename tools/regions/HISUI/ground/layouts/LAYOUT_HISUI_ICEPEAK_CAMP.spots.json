@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_ICEPEAK_CAMP","spots":{"camp-fire":[17,13],"fly-landing":[20,11],"supply":[22,15],"brice":[15,12],"buneary":[29,23],"snover":[5,22],"wisp-1":[32,16],"icepeak-post":[16,22]},"doors":{"tent-door":{"at":[[11,11]],"from":"up"}},"areas":{"choke-ice":[14,1,16,1]},"edges":{"south":{"from":8,"to":15},"north":{"from":14,"to":16}}}

@@ -32,6 +32,276 @@ Short answers to what a builder has to know first. The reasons are in the sectio
 
 ---
 
+## Who draws what
+
+Agreed 2026-12-31. Two sessions draw the ground of HISUI at the same time, on two branches that are joined at the end.
+
+| | branch in this repository | tile data and notes (private hand-off repository) | maps | drawings |
+|---|---|---|---|---|
+| **PC** | `postgame/hisui-ground` | branch `hisui-ground` | 50 | 42 |
+| **MAC** | `postgame/hisui-ground-mac`, cut from the PC's | a branch of its own, `hisui-ground-mac` | 118 | 106 |
+
+PC has the village and the FIELDLANDS, whole. MAC has every other land, whole. **Each side changes only its own maps**: the plan `tools/regions/HISUI/ground/plans/<name>.json` and the two layout files made from it.
+A name below is the file name of a plan, without `.json`; the code before it is the batch of `kit/batch.py`. One drawing can serve several maps: that stands under the list. Batch W18 is split: the PC draws LAKE VERITY, the MAC draws LAKE VALOR.
+
+### PC
+
+**JUBILIFE VILLAGE**: 27 maps on 20 drawings
+- W1: `HisuiPreludeBeach`, `HisuiPracticeField`
+- W2: `HisuiJubilifeVillage`
+- W3: `HisuiGalaxyHall_1F`, `HisuiGalaxyHall_2F`, `HisuiGalaxyHall_3F`, `HisuiGalaxyHall_B1`, `HisuiGalaxyHall_Roof`, `HisuiJubilifeVillage_YourQuarters`
+- W4: `HisuiHome`, `HisuiJubilifeVillage_RivalsHouse`, `HisuiJubilifeVillage_TrainingHall`, `HisuiJubilifeVillage_Farmhouse`, `HisuiCorpsQuarters`
+- W5: `HisuiJubilifeVillage_Craftworks`, `HisuiJubilifeVillage_GeneralStore`, `HisuiJubilifeVillage_Clothier`, `HisuiJubilifeVillage_Hairdresser`, `HisuiJubilifeVillage_PhotoStudio`, `HisuiJubilifeVillage_TradingPost`
+  - `HisuiHome` serves `HisuiJubilifeVillage_SanquasHouse`, `HisuiJubilifeVillage_RiversideHouse`, `HisuiJubilifeVillage_IdasHouse`
+  - `HisuiCorpsQuarters` serves `HisuiJubilifeVillage_SurveyQuarters`, `HisuiJubilifeVillage_SecurityQuarters`, `HisuiJubilifeVillage_AgricultureQuarters`, `HisuiJubilifeVillage_SupplyQuarters`, `HisuiJubilifeVillage_ConstructionQuarters`, `HisuiJubilifeVillage_MedicalQuarters`
+
+**OBSIDIAN FIELDLANDS**: 23 maps on 22 drawings
+- W6: `HisuiFieldlandsCamp`, `HisuiCampTent`, `HisuiAspirationHill`
+- W7: `HisuiFloaroGardens`, `HisuiHorseshoePlains`
+- W8: `HisuiDeertrackPath`, `HisuiDeertrackPath_MaisTent`, `HisuiDeertrackHeights`, `HisuiWindsweptRun`, `HisuiNaturesPantry`
+- W9: `HisuiWornBridge`, `HisuiGruelingGrove`, `HisuiGruelingGrove_HiveHollow`, `HisuiObsidianFalls`
+- W10: `HisuiTidewaterDam`, `HisuiOreburrowTunnel`, `HisuiTheHeartwood`, `HisuiGrandtreeArena`
+- W17: `HisuiSandgemFlats`, `HisuiRamanasIsland`
+- W18: `HisuiLakeVerity`, `HisuiVerityCavern`
+  - `HisuiCampTent` serves `HisuiFieldlandsCamp_Tent`, `HisuiDeertrackHeights_Tent`, `HisuiGoldenLowlands_Tent` (MAC), `HisuiBogboundCamp_Tent` (MAC), `HisuiCoastlandsCamp_Tent` (MAC), `HisuiBeachsideCamp_Tent` (MAC), `HisuiHighlandsCamp_Tent` (MAC), `HisuiLonelySpring_Tent` (MAC), `HisuiSacredPlaza_Tent` (MAC), `HisuiSnowfieldsCamp_Tent` (MAC), `HisuiIcepeakCamp_Tent` (MAC)
+
+### MAC
+
+**CRIMSON MIRELANDS**: 27 maps on 24 drawings
+- W11: `HisuiGoldenLowlands`, `HisuiMirelandsRiverValley`, `HisuiSolaceonRuins`, `HisuiSolaceonRuins_Shaft`, `HisuiSolaceonRuins_Chamber`
+- W12: `HisuiDiamondHeath`, `HisuiDiamondSettlement`, `HisuiDiamondSettlement_AdamansHome`, `HisuiClanTent`
+- W13: `HisuiScarletBog`, `HisuiSludgeMound`
+- W14: `HisuiGapejawBog`, `HisuiHolmOfTrials`
+- W15: `HisuiBolderollSlope`, `HisuiBogboundCamp`, `HisuiUrsasRing`
+- W16: `HisuiCloudpoolRidge`, `HisuiBravaArena`, `HisuiShroudedRuins`, `HisuiShroudedRuins_InnerRoom`
+- W18: `HisuiLakeValor`, `HisuiValorCavern`
+- W19: `HisuiCottonsedgePrairie`, `HisuiDroningMeadow`
+  - `HisuiClanTent` serves `HisuiDiamondSettlement_WestHome`, `HisuiDiamondSettlement_SouthHome`, `HisuiPearlSettlement_TerraceHome`, `HisuiPearlSettlement_UpperHome`
+
+**COBALT COASTLANDS**: 26 maps on 24 drawings
+- E1: `HisuiCoastlandsCamp`, `HisuiCrossingSlope`, `HisuiGinkgoLanding`, `HisuiAipomHill`
+- E2: `HisuiHideawayBay`, `HisuiBathersLagoon`, `HisuiDeadwoodHaunt`
+- E3: `HisuiBeachsideCamp`, `HisuiSandsReach`
+- E4: `HisuiWindbreakStand`, `HisuiSpringPath`
+- E5: `HisuiCastawayShore`, `HisuiTidalPassage`, `HisuiIslespyShore`
+- E6: `HisuiVeilstoneCape`, `HisuiVeilstoneArches`
+- E7: `HisuiTranquilityCove`, `HisuiLunkersLair`, `HisuiSeagrassHaven`
+- E8: `HisuiFirespitIsland`, `HisuiMoltenArena`, `HisuiLavaDomeSanctum`, `HisuiSeasideHollow`
+- E23: `HisuiTurnbackCave`
+
+**CORONET HIGHLANDS**: 26 maps on 23 drawings
+- E9: `HisuiHeavenwardLookout`, `HisuiHighlandsCamp`, `HisuiWaywardCave`
+- E10: `HisuiWaywardWood`, `HisuiAncientQuarry`
+- E11: `HisuiSonorousPath`, `HisuiLonelySpring`
+- E12: `HisuiCelesticaTrail`, `HisuiBolderollRavine`, `HisuiFabledSpring`
+- E13: `HisuiClamberclawCliffs`, `HisuiCelesticaRuins`, `HisuiPrimevalGrotto`, `HisuiPrimevalGrotto_Cave`
+- E14: `HisuiSacredPlaza`, `HisuiMoonviewArena`, `HisuiStonetoothRows`, `HisuiCloudcapPass`
+- E24: `HisuiStonePortal`, `HisuiPeakPath`, `HisuiTempleOfSinnoh`, `HisuiTempleOfSinnoh_FarEnd`, `HisuiHallOfOrigin`
+
+**ALABASTER ICELANDS**: 37 maps on 33 drawings
+- E15: `HisuiSnowfieldsCamp`, `HisuiWhiteoutValley`, `HisuiCrevassePassage`
+- E16: `HisuiBonechillWastes`, `HisuiIcepeakCavern`, `HisuiHibernalCave`
+- E17: `HisuiIceboundFalls`, `HisuiArenasApproach`, `HisuiIcepeakCavern_Approach`
+- E18: `HisuiAvaluggsLegacy`, `HisuiAvaluggsLegacy_Top`, `HisuiGlacierTerrace`, `HisuiIcepeakCavern_High`, `HisuiSecretHollow`
+- E19: `HisuiPearlSettlement`, `HisuiPearlSettlement_IridasHome`, `HisuiHeartsCrag`
+- E20: `HisuiLakeAcuity`, `HisuiAcuityShoreCave`, `HisuiAcuityCavern`, `HisuiAvalancheSlopes`, `HisuiIceColumnChamber`
+- E21: `HisuiSnowpointTemple`, `HisuiSnowpointTemple_Hall`, `HisuiSnowpointTemple_Cellar`, `HisuiSnowpointTemple_Chamber`
+- E22: `HisuiIcepeakCamp`, `HisuiIcepeakArena`, `HisuiSnowfallHotSpring`
+- E25: `HisuiSnowpointTemple_1F`, `HisuiSnowpointTemple_2F`, `HisuiSnowpointTemple_3F`, `HisuiSnowpointTemple_Roof`
+
+**ANCIENT RETREAT**: 2 maps on 2 drawings
+- E23: `HisuiAncientRetreat`, `HisuiAncientRetreat_CogitasHouse`
+
+`HisuiCampTent` serves nine tents of the MAC's lands too. **The PC draws it; the MAC only names its door** (`tent-door` outside, `mat` inside).
+
+### Where a PC map meets a MAC map
+
+Worked out from the positions in `atlas.json`, all 168 maps: only these four borders touch. No door, no climbing face, no ship and no ledge crosses from one side to the other. Rows and columns count from 0. On every one of these borders **both edge rows lie on height 3**: a hill, a shelf or a cliff ends at least two tiles before it.
+
+**1. `HisuiHorseshoePlains` (PC) up to `HisuiFabledSpring` (MAC): open, by water**
+
+| | PC: HisuiHorseshoePlains, 52 x 50 | MAC: HisuiFabledSpring, 48 x 48 |
+|---|---|---|
+| edge | up, row 0 | down, row 47 |
+| touches | columns 0 to 47 | columns 0 to 47 (offset 0: the same numbers) |
+| open | **columns 24 to 26**, 3 wide, plain water `p` | **columns 24 to 26**, 3 wide, plain water `p` |
+| exit in the plan | `{"side": "up", "from": 24, "to": 26}` | `{"side": "down", "from": 24, "to": 26}` |
+| the rest of the edge | lawn or solid, but shut behind: from the river nobody gets on land here | **solid from corner to corner**, 0 to 23 and 27 to 47: `T` or `R`, rock right at the water |
+| also | the neck and its spot `choke-electrode-river` (3 wide, one row deep, opens after step 19) lie here, between rock on both banks | the river falls INSIDE this map. The stamp `waterfall` of Highwood is 2 wide and 3 high, so its foot ends at row 45 or above; rows 46 and 47 are three columns of plain `p` |
+
+The water of the two sets differs a little in tone: a known weak point, nothing to mend. The lawns differ too, so no lawn may touch lawn: that is why the MAC's last row is solid.
+
+**2. `HisuiGruelingGrove` (PC) right to `HisuiGoldenLowlands` (MAC): open, by road**
+
+| | PC: HisuiGruelingGrove, 42 x 40 | MAC: HisuiGoldenLowlands, 66 x 36 |
+|---|---|---|
+| edge | right, column 41 | left, column 0 |
+| touches | rows 7 to 39 | rows 0 to 32 (**the MAC's row = the PC's row less 7**) |
+| open | **rows 19 to 21**, 3 wide | **rows 12 to 14**, 3 wide |
+| exit in the plan | `{"side": "right", "from": 19, "to": 21}` | `{"side": "left", "from": 12, "to": 14}` |
+| ground of the road | trodden earth; the last 4 to 6 columns in letter `e`, the red earth of the MIRELANDS | trodden earth `d` from column 0 on |
+| the rest of the edge | **solid from corner to corner**, right up to the road at rows 18 and 22 | solid, seven columns deep (trees, rock, water). Rows 11 and 15 may be a row of lawn along the road, nothing else |
+| also | the neck and its spot `choke-kleavor` (3 wide, opens after step 6) lie here, in a cutting | nothing to shut; leave two free tiles of road behind the border |
+
+**3. `HisuiFieldlandsCamp` (PC, drawn) right to `HisuiFabledSpring` (MAC): shut.** The camp's column 51, rows 0 to 29, touches the spring's column 0, rows 18 to 47 (the spring's row = the camp's row + 18). No way across. The camp has trees there with bits of lawn between them that nobody reaches, so **the spring's column 0 is solid in all of rows 18 to 47**: the high edge of the mountain land, thick with trees.
+
+**4. `HisuiWornBridge` (PC) right to `HisuiGoldenLowlands` (MAC): shut.** The bridge's column 41, rows 0 to 2, touches the lowlands' column 0, rows 33 to 35 (the lowlands' row = the bridge's row + 33). No way across; both sides solid: the high hills between the two lands.
+
+The PC draws `HisuiHorseshoePlains` and `HisuiGruelingGrove` first in its next wave. When they are pushed, the MAC sees the true edges.
+
+### So that the two branches join
+
+- The MAC may bring `origin/postgame/hisui-ground` into its branch whenever it likes: that brings the tent, the border maps and new notes. The PC does not take the MAC's branch in before the end. Nobody merges into main, opens a pull request or uploads data without the owner's word.
+- **Made by a program, never merged by hand**: `tile_behaviours.json`. Take either side's file, then write it again: `node tools/regions/flood.mjs HISUI --behaviours --overlay "$MAPKIT_OVERLAY"`.
+- **Nobody changes** the atlas (`part_west.py`, `part_east.py`, `atlas_holds*.py`, and what `atlas_make.py` writes: `atlas.json`, `chokes.json`, `ATLAS.md`, section 1c here), a set of tiles that is done, `tools/mapkit`, `tools/regions/flood.mjs`. If the atlas is wrong for a map, write it under "Additions" and draw by the atlas until both sides have read it.
+- **A shared set or tool that lacks something** gets a NEW file of its own (a new set beside the old, a new script), one line below, and a push after the wave. A full set takes nothing more anyway.
+- **Moving tiles** come after the drawing. The PC writes `tools/hisui_tiles/moving.py` for its own sets and for the three both sides use; the MAC adds its sets in a file of its own, `moving_mac.py`. Sets of both: Cave, Lake, Tents. Of the PC alone: Cavern, Fieldlands, Fieldshore, Flats, Hall, HallRoof, Heartwood, Heights, Hive, Rooms, Shops, Shore, Village. All others are the MAC's.
+
+### Additions
+
+PC (only the PC writes here):
+- 2026-12-31: `tools/regions/HISUI/ground/kit/`: `batch.py`, `flood_part.mjs`, `crop.py`, `draw.py`, copied out of the PC's scratch folder.
+- 2026-12-31, after wave 1: `kit/neck.mjs`, which runs `ground/neck.mjs` and drops its one false alarm (a river beside a choke road, wanted open before BASCULEGION swims). **Use it instead of `ground/neck.mjs`**; that file is unchanged.
+- 2026-12-31, after wave 1: `kit/pockets.py` (floor nobody can reach, marks on solid tiles) and `kit/sheet.py` (one picture of a wave's maps from a list). What wave 1 taught stands in `LEARNED.md` in the hand-off.
+- 2026-12-31, after wave 2: `kit/flood_part2.mjs`, which is `kit/flood_part.mjs` with one mistake mended: a neck that stands on a border to a map not laid yet (HORSESHOE PLAINS up to FABLED SPRING, step 19) now counts as what shuts that border. **Use it instead of `flood_part.mjs`**; that file is unchanged.
+- 2026-12-31, after wave 2: `HisuiHorseshoePlains`, `HisuiGruelingGrove` and `HisuiWornBridge` are drawn, with the edges as in the tables above. What each neighbour sees there, tile by tile, stands in `work/borders_next.md` in the hand-off, under W7 and W9.
+- 2026-12-31, after wave 3: **all 42 drawings of the PC stand**, `HisuiCampTent` among them. No shared set or tool was changed. Two things to know: `region` can end in `FAIL: 0` and still send one map back (a fault that begins with "the exit" is not in the sum), so read each map's own line; and the stamp `boulder on sand` of `HisuiFieldshore` carries sand of another tone, so do not use it.
+- 2026-12-31, **moving tiles of the PC**: `tools/hisui_tiles/moving.py` (16 sets), then ALWAYS `tools/hisui_tiles/moving_wheel.py --data .. --out ..` after it, for the village's water wheel, which the kit cannot turn. The films lie in the hand-off under `motion/tilesets`. For the MAC's table: the kit and `region_motion_test.mjs` read only `moving.py`, so `moving_mac.py` is **joined into it at the end**. Write it so that this is a paste: the same `MOVES` and `STILL`, each entry on one line with four spaces before it, each expression naming the MAC's own sets. Until then it can be tried by putting its lines into `moving.py` without committing that. Water films keep General's exact pace, 267.872 ms and not 268, or they drift apart.
+- 2026-12-31, **weather of every land**: `tools/regions/HISUI/ground/weather.json`, from the tables below. The engine cannot play such a table yet; `ENGINE_NEEDS.md` says what it lacks.
+- 2026-12-31, **the ground test**: `node overworld/tests/hisui_ground_test.mjs [another ground folder]`. It demands the PC's maps whole, checks each map of the MAC's that is laid, and demands all 168 by itself once they stand. `kit/walk_page.mjs` walks the maps in the running game, its use stands in its head.
+- 2026-12-31, **for the MAC**: that test on both halves together in a scratch copy, the MAC's at `b525fe7f6`, 130 places laid. To look at: `HisuiClamberclawCliffs` left and `HisuiCelesticaRuins` right, a second way over the border beside the opening (rows 13 and 16 of the cliffs); `HisuiSacredPlaza`, `fly-landing` 15,9 and `tent-door` 7,3 lie on solid tiles; `HisuiCelesticaTrail` has wild POKéMON in the atlas and neither grass nor water nor cave floor; `HisuiDiamondSettlement`, the STARDUST at 27,25 is shut in by the girl at 26,22. That nobody gets up from CELESTICA TRAIL to the CLIFFS is also told there; it should go once the MAC's `neck.mjs` is in the same tree, which was not tried.
+- **At the joining**: `tile_behaviours.json` conflicts, as expected: write it again by its command.
+
+MAC (only the MAC writes here):
+- 2026-12-31: `kit/land.py`, a painter on top of `kit/draw.py`: ragged patches, rivers, roads and slid woods; `finish()` takes size, sheet and exits from the atlas, clears the grass under stamps, shuts the edge outside the ways and names the spots and doors that are missing.
+- 2026-12-31: `tools/mapkit/climbs.py`, the optional word `"climbs": [[x, y, x, y]]` of a plan: the foot and the top of a ROCK CLIMB inside one map, so that the checks count the shelf as reached. Outside that new file only two hooks: one import and one call in `checks.py`, one name in the `KEYS` of `plan.py`. A plan without the word is checked as before. Test: `overworld/tests/map_climbs_test.mjs`.
+- 2026-12-31: `tools/regions/HISUI/ground/neck.mjs` knows the one border of the atlas with the road `ledges one jumps down` (CLAMBERCLAW CLIFFS down to CELESTICA TRAIL): that nobody goes up there is told as a look, no fault. Two small places: two fields `down` and `off` of a join, and the two lines that read them.
+- 2026-12-31, **all 106 drawings of the MAC stand**, and the PC's branch is joined into `postgame/hisui-ground-mac`: 168 of 168 places, `hisui_ground_test.mjs` whole.
+- 2026-12-31: three camp tents (SNOWFIELDS CAMP, ICEPEAK CAMP, SACRED PLAZA) had no door on their sheets; `Snowfield` and `Celestica` now give one. Only the behaviour of the door tiles changed, the pictures are the same byte for byte.
+- 2026-12-31: `hisui_ground_test.mjs` asks one thing more of a neck that "shuts nothing": whether it keeps one out of the land BEHIND it, which opens by another road before its step (the lightning between HORSESHOE PLAINS and FABLED SPRING).
+- 2026-12-31: with both halves joined, what moves in the MAC's sets goes straight into `tools/hisui_tiles/moving.py`; there is no `moving_mac.py`.
+- 2026-12-31, **moving tiles of the MAC**: rows for its 46 sets stand in the same table under "the other lands"; `region_motion_test.mjs` passes for all of Hisui (17). The films lie in the hand-off with the PC's. Run with `--only`, the tool still writes the whole `anim_index.json`: join it with the one that lay there, or the other sets drop out of it. Lava that falls is a `pulse` by y, not a `roll`: a roll drags the dark lip through it. Water and river banks need only a STILL line, because the water between them is the game's own.
+- 2027-01-01, **how an edge is shut** (all 168 maps looked at in the running game): the Mac's maps had shut their edges with one small boulder after another, 1,550 of them on 66 maps, up to 37 in a row: a dotted line along the border, often on squares of lawn in sand or sea. They are out (about 190 single ones stay). Shut an edge with two rows of trees, with deep water (nobody wades), with a cliff that runs off the map, or with a group of stones of mixed size; a single small boulder only plugs a hole of one to four squares. `hisui_ground_test` fails on five in a row.
+- 2027-01-01, **a tall thing needs its own ground under all of it**: a wreck's mast, a light on the floor or dune grass brings its square of sand or floor along. Keep the whole box of the thing, and one square around it, on the ground it was drawn for (DEADWOOD HAUNT's mast stood on a square of sand in the sea).
+- 2027-01-01, **going live**: the built `anim_index.json` holds Hisui's rows only. Merge the live one's rows into it (209 are missing otherwise, and other regions stop moving), and the same for `pal_index.json` (249), and give the 15 ROCK CLIMB faces of `chokes.json` their `climb` list in the map's JSON, which the kit does not write (`ENGINE_NEEDS.md`, 22). With both, all 15 climbs work in the game. Done 2027-01-01: the map data is on magepunk-owdata, the region is closed.
+
+## How to draw Hisui
+
+What the PC settled on while it made the 63 sets and the first maps. The long form is `DRAWER.md` in the hand-off repository (`scratchpad/hisui/ground/`); this is what one must know. The general craft is in `.claude/skills/map-making/SKILL.md`: read that whole first.
+
+### Setting up on another computer
+
+1. Clone this repository. `git fetch`, then `git switch -c postgame/hisui-ground-mac origin/postgame/hisui-ground`. `npm install`.
+2. `python3 -m pip install pillow numpy`. The kit needs nothing else; tried with Python 3.13, Pillow 12.0, numpy 2.2 and Node 22.
+3. `node tools/cloud/fetch-owdata.mjs` fetches `overworld/data` (13,500 files, about 270 MB, no login): Hoenn's tiles, on which ours stand. **Read only**: Hisui's tiles never go in there.
+4. Clone the private `magepunk-handoff` and check out `hisui-ground`. Then in every shell, from the root of this repository:
+
+       S=<path of the hand-off clone>/scratchpad; G=$S/hisui/ground
+       B=W11; O=$G/work/$B; mkdir -p $O                       # B: your batch
+       export PYTHONUTF8=1 MAPKIT_OVERLAY="$G/data" FLOOD=tools/regions/flood.mjs
+       K=tools/regions/HISUI/ground/kit
+
+   `DRAWER.md` uses the same `$S` and `$G`; its paths then hold. Two things differ there: it says `python -B $G/kit.py <command>` where you may say `python3 -B tools/mapkit <command>`, and it gives `MAPKIT_OVERLAY` two folders with `;` between them: the second is not needed for Hisui, and on a Mac the sign between two folders is `:`.
+5. Proof that all is well: `python3 -B tools/mapkit lay tools/regions/HISUI/ground/plans/HisuiFieldlandsCamp.json $O/lay --alone` says `FAIL: 0` and draws a picture. **Without the overlay it draws no picture and does not say why.**
+
+### The look
+
+- Game Boy Advance, like Hoenn: tiles of 16 x 16, a screen of 15 x 10. All drawing is ours: nothing copied from a game, no Gemini.
+- **Hisui must look like nothing we have.** An old northern land nearly without people. Outside the village, the camps and the two clans there are no fences, no signs and no paving; trodden earth fades out in the wild and grass takes over. Never bring in Hoenn's trees, houses or rocks: the kit offers them, but only the names in the set's row of `ART_READY.md` are Hisui's.
+- One colour a land: FIELDLANDS spring green and gold; MIRELANDS rust red under dead and golden trees; COASTLANDS teal sea, pale sand, fire; HIGHLANDS grey-violet stone with white ruins; ICELANDS blue-white.
+- **Open country, one path.** Wide openings between the maps of a land, height, water, side pockets, a landmark seen from afar; and yet each choke is a neck.
+- The one memorable thing of a map (the line `memorable` in the atlas) is large, and seen from the path.
+- Water, a landmark or the land's colour within the first screen. The great thing of a cave within two screens of its mouth. An alpha stands in a clearing with a way in, one tile off the road. Every map where one can catch something has grass, cave floor or water for it.
+
+### Tile sets
+
+- 63 sets, all done: `tools/hisui_tiles` draws them, `tools/mapkit/sheets/hisui_<set>.json` names their letters and stamps, the built tiles are in `$G/data`. The atlas names each map's set: open land and caves `["hoenn", "<Set>"]`, rooms `["hoenn", "<Set>", "Building"]`.
+- To see one: `python3 -B tools/mapkit letters emerald HisuiMirelands --out $O/letters.png`, `... stamps emerald HisuiMirelands --out $O/stamps.png`, the whole proof in `$G/proof/`, a laid scene in `$G/work/join/scenes/`. Each set's traps: ``grep '^| `HisuiMirelands' $G/ART_READY.md``.
+- A set holds at most 512 pieces and 512 metatiles, and most are full (`FULL` at the end of the row in `ART_READY.md`). **Do not build a done set again**: its numbers change and every map on it must be laid again. If one must be built: `python3 -B tools/hisui_tiles $G/data <set> --proof $G/proof`.
+- **A stamp stands with its whole foot on one ground.** The bare name lies on the set's first ground, `.. on snow`, `.. on ash`, `.. on pier` is the same thing for another. On an edge a square of the wrong ground shows.
+- Sets of one land join without a line. Lands with another lawn never touch lawn to lawn: the way crosses on road or bare rock, the rest is filled with trees, rock or water, seven columns or five rows deep.
+
+### Letters
+
+The same everywhere under the sky, unless the set's row says otherwise:
+
+| letter | what | letter | what |
+|---|---|---|---|
+| `.` | lawn; snow in the N | `C` | rock, cliff |
+| `,` | tall grass | `X` | hand-holds in a cliff: a wall until SNEASLER |
+| `f` | flowers | `S` | stairs, in the face, one row a level |
+| `d` | trodden earth or snow | `v < >` | ledges, one way |
+| `m` | rock floor | `T` | trees, 2 x 2 letters each |
+| `b` | sand | `n` | slim trees, 1 wide |
+| `p` | fresh water | `~` | shallows: these are WALKED |
+| `w` | open sea | `o e z g` | the neighbour land's ground, for border rows |
+
+- `e` red earth (Heartwood, Lookout), `o` the FIELDS' lawn (Heartwood), `z` the FIELDS' lawn (Flats, Highwood, Diamond), `g` for CLOUDCAP PASS to the snow. They run in tongues 2 to 6 deep, on one side of the border only.
+- Skyline and Glacier have no `#`, Windbreak and Lake no `b`: such a letter falls back to Hoenn's. Look at the letters picture first.
+- **Caves**: `"walls": false`. Each N side of a room by hand: two rows of `W` right above the floor, `C` above them; S, W and E only `C`. A high floor is `m` with two rows of `K` as its S edge and `S` 2 x 2 in it.
+- **Rooms**: one look a room; the way out is the mat in the last row; a free tile before each thing at the wall; at most three of one piece of furniture.
+
+### Scale and shape
+
+- Size, exits, doors, spots and set are the atlas's. `python3 -B $K/batch.py W11` prints all of it for a batch; without a batch it lists all 44.
+- Roads two to four wide, edges stepping by one tile every 2 to 4 tiles, something new every 15 steps, no empty rectangle over about 60 tiles.
+- Patches of another ground: 14 to 45 tiles with an outline that steps at every corner (runs of 1, 3, 2, 5), never a ruled box. Woods in slid rows, two deep here and six there; rock and water take turns as the edge. A row of plain lawn between a tree and what lies above it, for the crown.
+- **A hill needs heights.** The kit reads it from its height, not from the letters: a wall without heights becomes a thin ridge with two rims, the fault seen most often. Best as `shelves` (outlines of corner tiles), **each outline laid twice, the second one row shorter in the S**: faces two rows high look like rock, one row like a kerb. By digits: each row of the face counted from its foot, highest 5.
+- SKYLINE, PEAK and AVALUGG'S LEGACY_TOP stand in the air: give the plan a border block (`"map": {"border": [[683, 683], [683, 683]]}` on Skyline, 657 on Peak, 771 on Glacier), or Hoenn's wood grows round the summit.
+- Two free tiles before each door. No dead end with nothing in it.
+- What each place really has stands in this file, not in the atlas: read the land's section whole, then `grep -n -i "<place>" Plans/regions/HISUI.md` for the wisps, old verses, requests, arenas and UNOWN that other sections send there.
+
+### Chokes
+
+- 41 steps, 31 chokes, one path: `node tools/regions/chokes.mjs HISUI`. The neck is one to three tiles wide between solid things that touch from one side of the map to the other. The spot (`areas` or `marks`, the atlas's name letter for letter) is exactly the tiles whoever stands there fills. Closing these closes the road; every one is needed. Two free tiles in front. Draw the OPEN form: no `blocks`, no CUT, no STRENGTH.
+- Fresh water and sea are a wall until step 12 (BASCULEGION), a road afterwards. So a later neck needs rock or trees along its shore too, and shallows never lie across a river that must shut.
+- Climbing faces: 15, each wholly on one map, marks `climb-<name>-foot` and `-top` on free tiles right under and right above the `X`. A ledge and the tile one lands on lie on the same map.
+- Rivers the atlas calls `never` stay barred for good: a solid bar from bank to bank, water on both sides of it.
+
+### The checks, and how to run them
+
+One heavy process at a time on a small machine. No browser is needed.
+
+    python3 -B tools/mapkit lay tools/regions/HISUI/ground/plans/<Name>.json $O/lay --alone       # each round: FAIL 0, STYLE 0 to 2 broken; open the picture
+    python3 -B $K/crop.py $O/c.png 3 $O/lay/<Name>.png 0 0 20 14                                   # a part of it, in tiles, three times as large
+    python3 -B tools/mapkit region HISUI --so-far --dry --out $O/region --maps $O/maps --only <Names>   # borders and doors: FAIL 0; look at $O/region/seams
+    python3 -B tools/mapkit region HISUI --so-far --out $O/region --maps $O/maps --only <Names>         # the same without --dry writes ground/layouts
+    node $FLOOD HISUI --behaviours --overlay "$MAPKIT_OVERLAY"                                     # once, and whenever a set comes in for the first time
+    node tools/regions/HISUI/ground/kit/neck.mjs <Names>                                          # "ok .. on foot" for each map and 0 faults
+    node $K/flood_part2.mjs ; node $K/flood_part2.mjs --finds                                     # all maps so far together: 0 faults, no NEVER
+    python3 -B $K/pockets.py <HisuiNames>                                                         # closed pockets and marks out of reach, above all in rooms
+    python3 -B tools/regions/HISUI/ground/atlas_make.py --check                                   # the atlas is untouched
+
+Then a fresh agent that did not draw them judges and mends the maps of the wave; then all checks again. `$K/draw.py` is a small painter for plans (spans, pairs of trees); `beach.py` and `camp.py` in `$G/work/join/maps` made the two examples with it. Plain `flood.mjs HISUI` stops with ENOENT until every layout exists: no fault, the last wave runs it.
+
+**What the checks and judges caught so far**
+
+- Beside an exit both maps could be walked: `lay` said 0 faults, `region` found it. Run `region` after every change near a border.
+- Maps cut in two on foot by a river, a cliff or a terrace without steps: only `neck.mjs` sees it.
+- Faults right after a change that were only old layouts: `region` without `--dry` first.
+- Ridges for hills, stamps half on another ground, tree crowns cut flat under a fence, a ledge that let one hop round a neck.
+- What judges send back most: a wide empty lawn, ruled lanes, square patches, shores that climb like stairs, trees on a chessboard, one green everywhere, a landmark hidden behind trees, the same room again and again.
+
+**Known weak points**: only the PC's sets move so far; the lawn's and the water's tone jumps a little at a few borders between lands; no tool judges a room's look or sees a mark that lies on a solid tile by mistake. What the maps need of the engine is in `ENGINE_NEEDS.md`; `overworld/*.js` is not touched.
+
+### What is not in this repository
+
+This repository is public, so these lie in the private hand-off, branch `hisui-ground`, under `scratchpad/hisui/ground/`. They were made on the PC and exist nowhere else:
+
+| what | where |
+|---|---|
+| the built tiles of the 63 sets: the overlay every check needs | `data/` |
+| each set with all its letters and stamps, one picture each | `proof/` |
+| a laid scene of every set, and which plan shows which | `work/join/scenes/`, `work/join/scenes.txt` |
+| 35 laid borders between two sets, with their plans and scripts | `work/join/pairs/`, `pairs.py`, `more.py`, `fall.py` |
+| the drawer's guide, the brief, each set's row with its traps | `DRAWER.md`, `BRIEF.md`, `ART_READY.md`, `ART_BASE.md` |
+| the research on the source, places and rooms | `research_lands.md`, `research_inside.md` |
+| what the maps need of the engine; borders waiting for their neighbour | `ENGINE_NEEDS.md`, `work/borders_next.md` |
+| the script that runs a wave: draw, judge and mend, close | `claude-workflows/scripts/hisui-ground-wave.js` (at the hand-off's root; its first lines say what to give it) |
+| what GALAR's and ALOLA's waves taught | `scratchpad/galar/ground/LEARNED.md`, `scratchpad/alola/ground/LEARNED.md` |
+
+Nothing else is needed. The hand-off holds no keys, logins or players' saves.
+
 ## 0. How to read this
 
 ### The scale
@@ -143,7 +413,7 @@ elsewhere. Marks: **[ours]** = we put it there; the others are the source game's
 | 10 | IRIDA (Coastlands Camp) | Coastlands Camp to Windbreak Stand: the fork at the camp's edge | IRIDA stands where the two roads out of the camp part [ours] | IRIDA beaten (mission 10) | The other road, to Crossing Slope, leaves from the same spot and is shut by her too |
 | 12 | ISCAN, the DUSCLOPS and BASCULEGION (Ginkgo Landing) | Ginkgo Landing to Tranquility Cove: the beach at Ginkgo Landing | The sea: no POKéMON of yours swims these waters before the lord of the water does | ISCAN is shown the DUSCLOPS from Deadwood Haunt and BASCULEGION is won | Every way onto the water in Hisui waits for the same thing |
 | 13 | The MISS FORTUNES (Firespit Island) | Firespit Island to Molten Arena: the path at the volcano's foot, where it turns north | CLOVER, COIN and CHARM hold the narrow path at the foot of the volcano | All three beaten in a row | Lava pools bar the straight way; the water round the north side has no landing |
-| 14 | **ARCANINE** (Molten Arena) | Mirelands north-west gate to Highlands south-east gate: the north-west gate (21, 1) | A gate of lashed poles from rock face to rock face, over the path and the river (21, 1), kept by one watcher from each clan: nobody goes up the mountain without both clans' word [ours] | ARCANINE is calm: IRIDA's word joins the one ADAMAN gave for LILLIGANT, and the watchers swing the gate open | The poles stand in the river too, so BASCULEGION cannot swim under; the river head of the Fieldlands is full of lightning until ELECTRODE; the sea joins the Highlands nowhere, for the east river goes under fallen rock before it meets the coast |
+| 14 | **ARCANINE** (Molten Arena) | Mirelands north-west gate to Highlands south-east gate: the north-west gate (21, 1) | A gate of lashed poles from rock face to rock face, over the path and the river (21, 1), kept by one watcher from each clan: nobody goes up the mountain without both clans' word [ours] | ARCANINE is calm: IRIDA's word joins the one ADAMAN gave for LILLIGANT, and the watchers swing the gate open | The river comes out from under fallen rock at the border [ours], so BASCULEGION cannot swim up it; the river head of the Fieldlands is full of lightning until ELECTRODE; the sea joins the Highlands nowhere, for the east river goes under fallen rock before it meets the coast |
 | 15 | ADAMAN (Jubilife Village) | Heavenward Lookout to Wayward Cave: the lower mouth of Wayward Cave (77, 79) | INGO stands in the lower mouth of the cave, over the little bridge (77, 79), and waits for word from ADAMAN [ours] | ADAMAN beaten in the village (mission 11): INGO goes ahead with a lamp | The cliff to Lonely Spring needs SNEASLER; the river under the little bridge has sheer banks and no landing; the river on the west side is shut until ELECTRODE |
 | 16 | MELLI and his SKUNTANK (Wayward Wood) | Wayward Wood to Ancient Quarry: the top of the steps, south-east side of the pit | MELLI and SKUNTANK stand at the top of the steps on the south side of the pit | MELLI beaten | The way west to Fabled Spring is a cliff (SNEASLER) |
 | 17 | INGO and SNEASLER (Sonorous Path) | Sonorous Path to Clamberclaw Cliffs: the cliff north of the path | A tall cliff, with INGO at its foot | INGO beaten: SNEASLER carries you up, and your own ROCK CLIMB works | Celestica Trail to Primeval Grotto and Bolderoll Ravine to Stonetooth Rows are cliffs as well, and so are the shores of the west lake: every way up needs SNEASLER |
@@ -208,6 +478,314 @@ Positions are per cent of the picture. For the camps they are worked out from th
 
 The Temple of Sinnoh, the lakes and the arenas are no landing places. Each area's name and outline is on the picture all the same. While you are cast out (mission 13)
 FLY does not land in the village: tell the player so in one line. The beach is behind the village too, so for those days the captain waits with his boat at Ginkgo Landing in the Cobalt Coastlands, and FLY to other regions still works: nobody is ever shut in. The village opens again with mission 17.
+
+---
+
+<!-- 1c: written by tools/regions/HISUI/ground/atlas_make.py, do not edit -->
+## 1c. The maps
+
+168 maps, 97 under the sky and 71 inside, on 148 plans; 43 necks for 31 chokes. Sizes in tiles, a screen is 15 x 10.
+All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
+What each map holds, its marks, doors and borders: `tools/regions/HISUI/ground/ATLAS.md`.
+
+### JUBILIFE VILLAGE
+
+27 maps, 4 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| JubilifeVillage | 73 x 60 | a red brick hall with two stone MAGIKARP on its roof, far too big for the village at its feet; a walled rectangle; a river crosses it a third of the way down, one long street N of it, one straight avenue S | S PracticeField, E FieldlandsCamp, door GalaxyHall_1F, door JubilifeVillage_YourQuarters, door JubilifeVillage_RivalsHouse, door JubilifeVillage_TrainingHall, door JubilifeVillage_Craftworks, door JubilifeVillage_GeneralStore, door JubilifeVillage_Clothier, door JubilifeVillage_Hairdresser, door JubilifeVillage_PhotoStudio, door JubilifeVillage_TradingPost, door JubilifeVillage_Farmhouse, door JubilifeVillage_SurveyQuarters, door JubilifeVillage_SecurityQuarters, door JubilifeVillage_AgricultureQuarters, door JubilifeVillage_SupplyQuarters, door JubilifeVillage_ConstructionQuarters, door JubilifeVillage_MedicalQuarters, door JubilifeVillage_SanquasHouse, door JubilifeVillage_RiversideHouse, door JubilifeVillage_IdasHouse | start | 1 `volo1` to FieldlandsCamp |
+| PracticeField | 30 x 30 | straw targets on poles round a clear pool, and three places where a small POKéMON can hide; a hollow like a bean, open N by a gate and W to the sand | N JubilifeVillage, W PreludeBeach | start | - |
+| PreludeBeach | 45 x 40 | a long grey pier into an empty sea; a half moon of sand open to the SW, one long line of planks across it | E PracticeField, ship to KANTO | start | - |
+| GalaxyHall_1F | 34 x 20 | the captain's desk straight ahead with an ABRA asleep on it, and the board full of requests to the left | door GalaxyHall_B1, door GalaxyHall_2F, door JubilifeVillage | start | - |
+| GalaxyHall_2F | 34 x 16 | three offices with three coloured flags, and an UMBREON who lives in the corridor | door GalaxyHall_3F, door GalaxyHall_1F | start | - |
+| GalaxyHall_3F | 22 x 14 | one long red carpet to KAMADO's desk, and a suit of armour that looks at you | door GalaxyHall_Roof, door GalaxyHall_2F | start | - |
+| GalaxyHall_B1 | 22 x 14 | green shelves to the ceiling: everything the village owns, in jars and boxes | door GalaxyHall_1F | start | - |
+| GalaxyHall_Roof | 34 x 12 | eye to eye with a MAGIKARP of stone, and all Hisui behind it; a narrow walk round a ridge of tiles | door GalaxyHall_3F | start | - |
+| JubilifeVillage_YourQuarters | 15 x 10 | your own hearth, a chest, and a futon behind half a wall | door JubilifeVillage | start | - |
+| JubilifeVillage_RivalsHouse | 11 x 9 | a room as small as yours but tidy, with a map full of pins | door JubilifeVillage | start | - |
+| JubilifeVillage_TrainingHall | 20 x 14 | a white ring on a floor of polished boards, wooden POKéMON along the wall | door JubilifeVillage | start | - |
+| JubilifeVillage_Craftworks | 15 x 11 | a glowing forge and a bench you may use yourself | door JubilifeVillage | start | - |
+| JubilifeVillage_GeneralStore | 13 x 10 | all goods in straw baskets, and a scale with a wooden BIDOOF for a weight [ours] | door JubilifeVillage | start | - |
+| JubilifeVillage_Clothier | 13 x 10 | robes on poles in a ring, like a crowd standing still | door JubilifeVillage | start | - |
+| JubilifeVillage_Hairdresser | 11 x 9 | one chair before one tall mirror | door JubilifeVillage | start | - |
+| JubilifeVillage_PhotoStudio | 13 x 10 | a camera on three legs before a painted mountain | door JubilifeVillage | start | - |
+| JubilifeVillage_TradingPost | 11 x 9 | a wall of lost satchels, each with a label | door JubilifeVillage | start | - |
+| JubilifeVillage_Farmhouse | 13 x 10 | radishes hung to dry from every beam | door JubilifeVillage | start | - |
+| JubilifeVillage_SurveyQuarters | 13 x 9 | blue sashes on the hooks | door JubilifeVillage | start | - |
+| JubilifeVillage_SecurityQuarters | 13 x 9 | red sashes, and poles in the corner | door JubilifeVillage | start | - |
+| JubilifeVillage_AgricultureQuarters | 13 x 9 | orange sashes, and seed trays on the table | door JubilifeVillage | start | - |
+| JubilifeVillage_SupplyQuarters | 13 x 9 | green sashes, and boxes under every futon | door JubilifeVillage | start | - |
+| JubilifeVillage_ConstructionQuarters | 13 x 9 | grey sashes, and a wooden model of the village [ours] | door JubilifeVillage | start | - |
+| JubilifeVillage_MedicalQuarters | 13 x 9 | white sashes, and herbs in bundles | door JubilifeVillage | start | - |
+| JubilifeVillage_SanquasHouse | 11 x 9 | scratches on the wall where something small comes in at midnight | door JubilifeVillage | start | - |
+| JubilifeVillage_RiversideHouse | 11 x 9 | the river, heard through the back wall | door JubilifeVillage | start | - |
+| JubilifeVillage_IdasHouse | 11 x 9 | paper on every sill, all of it folded [ours] | door JubilifeVillage | start | - |
+
+### OBSIDIAN FIELDLANDS
+
+23 maps, 17 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| FieldlandsCamp | 52 x 56 | the first look out over the whole land, from a shelf with two white tents; a road down between two hills that opens into a broad shelf | W JubilifeVillage, S AspirationHill, door FieldlandsCamp_Tent | 1 | - |
+| AspirationHill | 52 x 24 | the long green slope down to a bridge with a guard on it; one slope, wide at the top; the arm of the river along its foot, one rope bridge over it in the SE | N FieldlandsCamp, W FloaroGardens, E HorseshoePlains, S DeertrackPath | 1 | 2 `rival1` to DeertrackPath |
+| FloaroGardens | 36 x 38 | a round hollow of dry flower heads that one day turns into every colour at once; a bowl with one gap, and a step up in its N | E AspirationHill | 1 | - |
+| HorseshoePlains | 52 x 50 | six ponds in the shape of horseshoes; a broad flat meadow between the river in the E and its arm in the S, a hill of two steps in its NE | W AspirationHill, E GruelingGrove, S DeertrackHeights, N FabledSpring | 1 | 19 `electrode` to FabledSpring; 12 basculegion to GruelingGrove |
+| GruelingGrove | 42 x 40 | a single tree on an island just big enough for it; a ring of wood round a pond, a track out E | W HorseshoePlains, S WornBridge, E GoldenLowlands, door GruelingGrove_HiveHollow | 2 | 6 `kleavor` to GoldenLowlands; 33 `crown` to hive-mouth |
+| WornBridge | 42 x 22 | two arches of living rock over the river, grown from one root; a gorge N to S with one span across it | N GruelingGrove, W DeertrackHeights, S ObsidianFalls | 2 | - |
+| ObsidianFalls | 42 x 44 | a wide white fall over black rock; a shore path like a hook round the E and S of a lake | N WornBridge, door OreburrowTunnel | 2 | - |
+| DeertrackPath | 40 x 34 | a cutting lit by torches, and a tent with two carved antlers over its door [ours]; three tracks that part and meet between trees | N AspirationHill, E DeertrackHeights, S WindsweptRun, door DeertrackPath_MaisTent | 2 | - |
+| DeertrackHeights | 44 x 34 | a carved spire, seen from half the land; a table with a bitten edge, a second smaller table on it | N HorseshoePlains, E WornBridge, W DeertrackPath, S NaturesPantry, door DeertrackHeights_Tent | 2 | 17 sneasler to HorseshoePlains |
+| WindsweptRun | 40 x 24 | tall grass that never stands still; a long bank with three beaches bitten into it | N DeertrackPath, E NaturesPantry, W SandgemFlats | 2 | 12 basculegion to SandgemFlats |
+| NaturesPantry | 44 x 24 | orange ground heavy with berries and mushrooms; two terraces like stairs, a dead-end pocket in the E | N DeertrackHeights, W WindsweptRun, S TidewaterDam | 2 | - |
+| TidewaterDam | 36 x 28 | a hill of logs across the river, built by BIBAREL, and you walk on it; a N bank, and a crooked wall of logs running SE from it | N NaturesPantry, E TheHeartwood, W RamanasIsland | 2 | 4 `clans` to TheHeartwood; 12 basculegion to RamanasIsland |
+| TheHeartwood | 44 x 40 | torches going into the dark, and a mossy rock that hums; winding clearings strung on one stream, a spit in the S | W TidewaterDam, E GrandtreeArena, door OreburrowTunnel | 4 | 5 `lian` to GrandtreeArena |
+| GrandtreeArena | 26 x 26 | the biggest tree of the land, hung with paper charms; a round pit between roots | W TheHeartwood | 5 | - |
+| SandgemFlats | 56 x 46 | big smooth stones far out on an empty flat; sand fingers between pools, a hill in the NW | E WindsweptRun, E RamanasIsland, N LakeVerity | 12 | 12 basculegion to RamanasIsland |
+| RamanasIsland | 40 x 38 | a ring of hills with a secret wood inside; an island like a ring with one way through | E TidewaterDam, W SandgemFlats | 12 | - |
+| LakeVerity | 56 x 44 | a silent round lake with one bare rock in the middle; a ring path round water, one gap in the S | S SandgemFlats, door VerityCavern | 12 | 25 `cogita` to cavern-mouth |
+| FieldlandsCamp_Tent | 9 x 8 | the supply clerk's ledger, open on the chest | door FieldlandsCamp | 1 | - |
+| DeertrackHeights_Tent | 9 x 8 | a string of balloons on the tent pole | door DeertrackHeights | 2 | - |
+| DeertrackPath_MaisTent | 11 x 10 | a bowl as big as a bath, for her MUNCHLAX | door DeertrackPath | 2 | - |
+| OreburrowTunnel | 44 x 36 | one giant boulder in a hall of glittering ore; a bend, a wide hall, a bend: an S from N to S | door TheHeartwood, door ObsidianFalls | 2 | 4 `clans` to south-mouth |
+| GruelingGrove_HiveHollow | 24 x 20 | walls of wax that glow, and one queen | door GruelingGrove | 33 | - |
+| VerityCavern | 24 x 22 | lines of water on the floor that move when you do not | door LakeVerity | 25 | - |
+
+### CRIMSON MIRELANDS
+
+27 maps, 18 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| GoldenLowlands | 66 x 36 | a field of gold in a red land; two banks of a river tied by log crossings, a dry shelf for the camp | W GruelingGrove, N MirelandsRiverValley, N CloudpoolRidge, E SolaceonRuins, S GapejawBog, door GoldenLowlands_Tent | 6 | - |
+| MirelandsRiverValley | 30 x 44 | a torn tent and cold ashes: somebody left in a hurry; a narrowing valley with a thin wood at its mouth | S GoldenLowlands, N HeavenwardLookout | 6 | 14 `arcanine` to HeavenwardLookout |
+| SolaceonRuins | 22 x 30 | one white arch, and a broken column that hangs in the air; a ramp that climbs to a small square | W GoldenLowlands, E DiamondHeath, S ScarletBog, door SolaceonRuins_Shaft | 6 | - |
+| DiamondHeath | 30 x 48 | dark-green trees on bare red stone; a high tongue falling from N to S in broad steps, open on four sides | W SolaceonRuins, W CloudpoolRidge, N ShroudedRuins, E DiamondSettlement | 6 | - |
+| CloudpoolRidge | 36 x 24 | mist in the hollows and a line of torches going up; a ridge like a comb with hollows between its teeth | S GoldenLowlands, E DiamondHeath, N BravaArena | 6 | 8 `ursaluna` to BravaArena |
+| BravaArena | 36 x 36 | the long stair, and at its end a round floor for a dancer; a stair up to a perfect circle, a pond W of it | S CloudpoolRidge, E ShroudedRuins | 8 | 9 `lilligant` to ShroudedRuins |
+| ShroudedRuins | 40 x 36 | a dark rock like a cracked keystone, on a knoll in the fog; a square platform in a flat wet basin, a road out N behind it | W BravaArena, S DiamondHeath, N CoastlandsCamp, door ShroudedRuins_InnerRoom | 6 | 28 `acuity` to west-arch; 28 `acuity` to north-arch; 28 `acuity` to east-arch; 28 `acuity` to south-arch; 9 `lilligant` to CoastlandsCamp |
+| DiamondSettlement | 36 x 36 | round homes set like the hours round a standing stone; a ring road with a flat hill to its S | W DiamondHeath, S BolderollSlope, E LakeValor, door DiamondSettlement_AdamansHome, door DiamondSettlement_WestHome, door DiamondSettlement_SouthHome | 6 | 17 sneasler to LakeValor |
+| LakeValor | 48 x 44 | three trees on a flat rock where the lake falls over the edge; a ring path broken in the SW by a fall | W DiamondSettlement, S BolderollSlope, door ValorCavern | 12 | 26 `verity` to cavern-mouth; 12 basculegion to BolderollSlope |
+| BolderollSlope | 46 x 34 | round boulders of every size, as if they had just stopped rolling; a fan: narrow at the top, wide at the bottom, lanes between boulders | N DiamondSettlement, N LakeValor, W ScarletBog, E CottonsedgePrairie | 6 | 12 basculegion to CottonsedgePrairie |
+| ScarletBog | 52 x 34 | three red rings of mud, one inside the other; strips of firm ground between three rings | N SolaceonRuins, E BolderollSlope, W GapejawBog, S SludgeMound, E BogboundCamp | 6 | - |
+| GapejawBog | 44 x 58 | white stone houses sinking in a swamp; two halves with the river between, tied by logs, a dry strip in the S | N GoldenLowlands, E ScarletBog, S HolmOfTrials | 6 | - |
+| SludgeMound | 52 x 30 | dead trunks round a ring of brown mud that breathes; a crater with a rim to walk on | N ScarletBog, E BogboundCamp, E UrsasRing, S HolmOfTrials | 6 | - |
+| BogboundCamp | 34 x 22 | a new camp on a shelf above the reeds; a raised shelf with two ramps, reeds under it | W ScarletBog, W SludgeMound, S UrsasRing, E DroningMeadow, door BogboundCamp_Tent | 6 | 12 basculegion to DroningMeadow |
+| UrsasRing | 34 x 32 | a grove that fades from green to dead, step by step; a spiral of trees with a hollow in the middle | W SludgeMound, N BogboundCamp, E DroningMeadow, W HolmOfTrials | 6 | 12 basculegion to DroningMeadow |
+| HolmOfTrials | 68 x 26 | round pools like coins in gold grass; a long flat island between two arms, dotted with pools | N GapejawBog, N SludgeMound, E UrsasRing | 6 | - |
+| CottonsedgePrairie | 36 x 34 | white fluff to the edge of the world, and one tree; an open moor round one low hill | W BolderollSlope, S DroningMeadow | 12 | - |
+| DroningMeadow | 44 x 40 | a hum you hear before you see the pond of flowers; low shelves like a maze in the N, a round meadow in the S | W BogboundCamp, W UrsasRing, N CottonsedgePrairie | 12 | - |
+| GoldenLowlands_Tent | 9 x 8 | boots of red mud in a row at the flap | door GoldenLowlands | 6 | - |
+| BogboundCamp_Tent | 9 x 8 | everything stands on boxes, off the wet ground | door BogboundCamp | 6 | - |
+| DiamondSettlement_AdamansHome | 15 x 12 | a sand glass as tall as a man, always running [ours] | door DiamondSettlement | 6 | - |
+| DiamondSettlement_WestHome | 11 x 10 | a hearth in the round, and two portraits that look at each other over it | door DiamondSettlement | 6 | - |
+| DiamondSettlement_SouthHome | 11 x 10 | marks on the lattice, one for each year a child has grown | door DiamondSettlement | 6 | - |
+| SolaceonRuins_Shaft | 15 x 40 | a stair so long that the light at the top becomes a star | door SolaceonRuins_Chamber, door SolaceonRuins | 6 | - |
+| SolaceonRuins_Chamber | 34 x 24 | a huge bare room, and a wall of signs with one piece missing | door SolaceonRuins_Shaft | 6 | - |
+| ShroudedRuins_InnerRoom | 22 x 18 | a great tablet with four low blocks behind it, one for you and three for others | door ShroudedRuins | 28 | - |
+| ValorCavern | 24 x 22 | pillars with the marks of high water on them | door LakeValor | 26 | - |
+
+### COBALT COASTLANDS
+
+26 maps, 20 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| CoastlandsCamp | 40 x 38 | white tents on a hill, and the sea for the first time; a pass in the S, a round hill top, two roads out like a fork | E CrossingSlope, N WindbreakStand, S ShroudedRuins, door CoastlandsCamp_Tent | 9 | 10 `irida` to WindbreakStand; 10 `irida` to CrossingSlope |
+| CrossingSlope | 36 x 38 | a long slope of grass where every step shows more water; one slope falling E between two stepped hillsides | W CoastlandsCamp, E GinkgoLanding, E AipomHill | 10 | - |
+| GinkgoLanding | 44 x 40 | a fin that goes round and round before the landing stage; a beach like a long bow, the sea on its E | W CrossingSlope, S AipomHill, N CastawayShore, E TranquilityCove, ship to KANTO | 10 | 12 basculegion to TranquilityCove |
+| AipomHill | 44 x 40 | a cooking pot on a cliff top, and a door that opens only from inside; a yellow ridge with paths on both its flanks | W CrossingSlope, N GinkgoLanding, E HideawayBay, E BathersLagoon | 10 | - |
+| HideawayBay | 44 x 26 | a bay full of rolling SPHEAL, found through one gap; a pocket of sand with cliffs on three sides, an islet in the SE | W AipomHill, N BathersLagoon | 10 | - |
+| BathersLagoon | 44 x 28 | two warm round pools that steam a little at dawn; an eight of water with sand all round it | W AipomHill, S HideawayBay, E DeadwoodHaunt, N TranquilityCove | 10 | 12 basculegion to TranquilityCove |
+| DeadwoodHaunt | 32 x 34 | a ship on her back that one can creep under; a tangle of lanes between dead trees, a shore in the N | W BathersLagoon, E BeachsideCamp | 10 | - |
+| BeachsideCamp | 52 x 44 | three islets tied together by bars of sand, the last one with a CHANSEY on it; a beach that thins into a string of three beads | W DeadwoodHaunt, N SandsReach, N TranquilityCove, door BeachsideCamp_Tent | 10 | 12 basculegion to TranquilityCove |
+| SandsReach | 52 x 44 | a hand of sand with five fingers in the sea; five spits from one palm, water between them | S BeachsideCamp, W TranquilityCove, N LunkersLair | 10 | 12 basculegion to TranquilityCove; 12 basculegion to LunkersLair |
+| TranquilityCove | 84 x 52 | a rock bent like a C with calm water inside; open water with eight green isles in a loose ring | W GinkgoLanding, S BathersLagoon, S BeachsideCamp, E SandsReach, W CastawayShore, N VeilstoneArches, E LunkersLair | 12 | 12 basculegion to CastawayShore; 12 basculegion to VeilstoneArches; 12 basculegion to LunkersLair |
+| CastawayShore | 44 x 32 | shingle that rattles, and the ribs of old boats; a strip of stones with teeth of rock along the water | S GinkgoLanding, N VeilstoneCape, E TranquilityCove, door TidalPassage | 10 | - |
+| WindbreakStand | 40 x 60 | a belt of trees so tall that the wind is only a sound; a long plain with a comb of trees, a high knoll in its NE | S CoastlandsCamp, E VeilstoneCape, N SpringPath, W AncientRetreat, a cliff inside | 10 | 24 `avalugg` to AncientRetreat |
+| VeilstoneCape | 88 x 30 | the sea on both sides at once, far below; a ridge that winds and narrows towards the E | S CastawayShore, W WindbreakStand, E VeilstoneArches | 10 | - |
+| VeilstoneArches | 84 x 38 | two pale arches one behind the other, and a grave before them; the end of the ridge, then two arches, then rocks in the water | W VeilstoneCape, S TranquilityCove, E LunkersLair | 10 | 12 basculegion to LunkersLair |
+| IslespyShore | 64 x 24 | an EMPOLEON who counts the isles; a thin sickle of sand under a cliff | W SpringPath, E SeagrassHaven, door TidalPassage | 10 | 12 basculegion to SeagrassHaven |
+| SpringPath | 40 x 44 | a hill like a cup with a spring in it; a path that winds round a crater and looks in twice | S WindbreakStand, E IslespyShore, door TurnbackCave | 10 | 40 `volo` to turnback-mouth |
+| SeagrassHaven | 108 x 40 | weed so thick that the shallows are green; four large flat isles in a row, a cliff along the S | E LunkersLair, W IslespyShore, N FirespitIsland, door SeasideHollow | 12 | 24 `avalugg` to hollow-mouth; 12 basculegion to FirespitIsland |
+| LunkersLair | 52 x 58 | a patch of sea that is almost black; deep water round one long isle | S SandsReach, W TranquilityCove, W VeilstoneArches, W SeagrassHaven | 12 | 12 basculegion to SeagrassHaven |
+| FirespitIsland | 56 x 46 | a thin black volcano that is seen from every shore; a cone with one path round it against the clock | N MoltenArena, S SeagrassHaven | 12 | 13 `misfortunes` to MoltenArena |
+| MoltenArena | 40 x 32 | three black slabs afloat in lava; a floor like a clover leaf in a round lake of fire | S FirespitIsland, door LavaDomeSanctum | 13 | 35 `lakes2` to dome-mouth |
+| CoastlandsCamp_Tent | 9 x 8 | a chart of the bay on the wall, half of it still white | door CoastlandsCamp | 9 | - |
+| BeachsideCamp_Tent | 9 x 8 | sand on the floor, whatever one does | door BeachsideCamp | 10 | - |
+| TidalPassage | 46 x 16 | a tunnel right under the ridge, with the sea heard at both ends | door CastawayShore, door IslespyShore | 10 | - |
+| SeasideHollow | 22 x 22 | a bare round room of the sea with a light under the water | door SeagrassHaven | 24 | - |
+| TurnbackCave | 30 x 24 | pillars in the fog, and a shadow with six legs | door SpringPath | 40 | - |
+| LavaDomeSanctum | 32 x 26 | lumps of cool mud along the wall, one for each dodge | door MoltenArena | 35 | - |
+
+### ANCIENT RETREAT
+
+2 maps, 1 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| AncientRetreat | 30 x 26 | one round house in a garden that nobody has ever drawn on a map; a green room between hills, a stream across it | E WindbreakStand, door AncientRetreat_CogitasHouse | 24 | - |
+| AncientRetreat_CogitasHouse | 13 x 12 | a tea table for two, and a lattice hung with things older than HISUI | door AncientRetreat | 24 | - |
+
+### CORONET HIGHLANDS
+
+26 maps, 20 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| HeavenwardLookout | 38 x 40 | the great peak and the rift over it, between two falls; a climb between boulders in the S, a balcony of grass in the W, a gorge along the N | S MirelandsRiverValley, E HighlandsCamp, N LonelySpring, door WaywardCave | 14 | 15 `adaman` to lower-mouth; 17 sneasler to LonelySpring |
+| HighlandsCamp | 36 x 24 | two tents in a crack of the mountain, roped to the rock; a shelf that ends in a crevice, rock over it on three sides | W HeavenwardLookout, door HighlandsCamp_Tent | 14 | - |
+| WaywardWood | 46 x 36 | a long narrow lake in a wood at the bottom of a bowl; a bowl of trees with a lane up its N side | N AncientQuarry, W FabledSpring, door WaywardCave | 15 | 16 `melli1` to AncientQuarry; 17 sneasler to FabledSpring |
+| AncientQuarry | 56 x 37 | orange steps cut by someone very large, with the last block still half in the wall; a square pit with ledges like shelves, a step in the S and a ramp in the N | S WaywardWood, N SonorousPath | 16 | - |
+| SonorousPath | 44 x 30 | the rock hums when the wind blows; a broad crossroads under a cliff, a hill in the NE | S AncientQuarry, N ClamberclawCliffs, E LonelySpring, W CelesticaTrail | 16 | 17 `sneasler` to ClamberclawCliffs |
+| LonelySpring | 28 x 34 | a pond like a fishing hook in a green bowl; a small plain with a tall cliff behind it and one gap into a bowl | W SonorousPath, S HeavenwardLookout, door LonelySpring_Tent, a cliff inside | 16 | - |
+| ClamberclawCliffs | 48 x 48 | cliff on cliff on cliff, and the far sea from the ledge between two trees; three shelves one above the other, tied by ramps at opposite ends | S SonorousPath, W CelesticaRuins, S CelesticaTrail | 17 | - |
+| CelesticaRuins | 48 x 34 | the legs of a statue whose body nobody has found; two halves on two heights with a low wall between | E ClamberclawCliffs, W SacredPlaza, S PrimevalGrotto | 17 | - |
+| CelesticaTrail | 48 x 30 | a needle of rock in the middle of a deep road; a gorge with three bends and blind ends | E SonorousPath, N ClamberclawCliffs, W BolderollRavine, N PrimevalGrotto | 16 | 17 sneasler to PrimevalGrotto |
+| PrimevalGrotto | 60 x 30 | a ring of broken pillars and two doors in one cliff; a long valley round a hill, a lake in its W end | S CelesticaTrail, N CelesticaRuins, N SacredPlaza, S BolderollRavine, door PrimevalGrotto_Cave | 17 | 31 `kamado` to south-door; 31 `kamado` to west-door; 17 sneasler to CelesticaRuins; 17 sneasler to SacredPlaza |
+| SacredPlaza | 52 x 40 | a square for a thousand people, and nobody on it; three squares one above the other, turned a little against each other | E CelesticaRuins, W MoonviewArena, S StonetoothRows, N CloudcapPass, S PrimevalGrotto, door SacredPlaza_Tent | 17 | 18 `melli2` to MoonviewArena |
+| MoonviewArena | 26 x 28 | a disc of stone over the edge of the mountain, sky under it; a round hollow with a ring of pillars, the stair coming in at its NE | E SacredPlaza | 18 | - |
+| StonetoothRows | 36 x 30 | short stones in rows, like teeth; a slope of terraces with one path winding up | N SacredPlaza, S BolderollRavine | 17 | - |
+| BolderollRavine | 48 x 57 | a stone bridge high over a loud river; four deep cuts with round ends, side by side like fingers | E CelesticaTrail, S FabledSpring, N StonetoothRows, N PrimevalGrotto | 16 | 17 sneasler to StonetoothRows; 17 sneasler to PrimevalGrotto |
+| FabledSpring | 48 x 48 | a still pool where CLEFAIRY dance under the full moon; two wooded halves with a pool between them that runs out in the S | S HorseshoePlains, N BolderollRavine, E WaywardWood | 16 | - |
+| CloudcapPass | 44 x 40 | the first snow, and a cloud that sits in the gap above it; a slope that narrows into a cleft in the NW, a bay in the NE | S SacredPlaza, N SnowfieldsCamp, door StonePortal | 17 | 29 `redchain` to portal-mouth; 19 `electrode` to SnowfieldsCamp |
+| PeakPath | 36 x 27 | one path along the edge of the sky, all of HISUI on both sides; a straight way that widens twice | N TempleOfSinnoh, door StonePortal | 30 | - |
+| TempleOfSinnoh | 46 x 24 | ten statues in two rows, looking at you; a broad stair and the near half of a great floor | S PeakPath, N TempleOfSinnoh_FarEnd | 30 | 32 `charm` to TempleOfSinnoh_FarEnd |
+| TempleOfSinnoh_FarEnd | 46 x 24 | a golden wheel in the floor, right under the rift; the far half of the floor, a round apse at its end | S TempleOfSinnoh, door HallOfOrigin | 32 | 40 `volo` to light-stair |
+| HallOfOrigin | 32 x 40 | a plate of light with nothing round it but black; one perfect round plate | door TempleOfSinnoh_FarEnd | 40 | - |
+| WaywardCave | 75 x 40 | dark, and a torch wherever INGO went before you; a maze on one level, wide rooms at both ends, blind arms | door HeavenwardLookout, door WaywardWood | 15 | - |
+| PrimevalGrotto_Cave | 34 x 24 | a red vein in the rock, and two skulls as large as a cart; two rooms with a bend between | door PrimevalGrotto | 31 | - |
+| StonePortal | 30 x 60 | great POKéMON drawn on both walls, all of them looking up; one straight passage that rises, with a hall half-way | door PeakPath, door CloudcapPass | 29 | 30 `beni` to upper-mouth |
+| HighlandsCamp_Tent | 9 x 8 | ropes and iron hooks on every pole | door HighlandsCamp | 14 | - |
+| LonelySpring_Tent | 9 x 8 | a jar of spring water beside each cot | door LonelySpring | 16 | - |
+| SacredPlaza_Tent | 9 x 8 | a soldier's letter, begun and not ended | door SacredPlaza | 17 | - |
+
+### ALABASTER ICELANDS
+
+37 maps, 17 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| SnowfieldsCamp | 44 x 36 | tents hung with furs, and orange lamps in the white; a cutting full of snow that opens into a square with a ledge in the W | S CloudcapPass, N WhiteoutValley, door SnowfieldsCamp_Tent | 19 | 21 `gaeric` to WhiteoutValley |
+| WhiteoutValley | 40 x 32 | firs with so much snow on them that they lean; a narrow mouth, a valley with two side pockets | S SnowfieldsCamp, N BonechillWastes, door CrevassePassage | 21 | - |
+| BonechillWastes | 66 x 48 | a white plain with slabs of ice like ramps to nowhere, and a tower of ice behind it; one wide plain with a round pit at each end | S WhiteoutValley, W ArenasApproach, N AvaluggsLegacy, door CrevassePassage, door HibernalCave, door IcepeakCavern | 21 | - |
+| IceboundFalls | 34 x 44 | a waterfall that stopped in the middle of falling; a hook: down the W side, round the foot of the fall | N ArenasApproach, door HibernalCave | 21 | - |
+| ArenasApproach | 56 x 36 | a long quiet valley of firs, with footprints far too big; a zigzag in the E, one slow curve in the W | E BonechillWastes, S IceboundFalls, S AvalancheSlopes, N IcepeakCamp, door IcepeakCavern_Approach | 21 | - |
+| AvalancheSlopes | 44 x 42 | trees split like splinters, all pointing down the hill; sharp zigzags with a flat place at each bend, a round hill alone | N ArenasApproach, door IceColumnChamber | 21 | - |
+| IcepeakCamp | 36 x 28 | the last fire before the ice; a shelf with a stair behind it | S ArenasApproach, N IcepeakArena, door IcepeakCamp_Tent | 21 | 23 `ice` to IcepeakArena |
+| IcepeakArena | 32 x 32 | a bowl of ice, and in it something you take for a hill; a round bowl with an altar on its lip | S IcepeakCamp, E SnowfallHotSpring | 23 | 24 `avalugg` to SnowfallHotSpring |
+| SnowfallHotSpring | 30 x 30 | snow falling into steam; a small round valley round a pool | W IcepeakArena, E GlacierTerrace | 21 | 17 sneasler to GlacierTerrace |
+| GlacierTerrace | 36 x 62 | a stair for giants, each step of ice as broad as a field; five broad steps going up from S to N | E AvaluggsLegacy, W SnowfallHotSpring, N LakeAcuity, door IcepeakCavern_High, door SecretHollow | 21 | 33 `crown` to hollow-mouth; 17 sneasler to LakeAcuity |
+| AvaluggsLegacy | 48 x 62 | a block of ice as high as a mountain, its top cut flat; a road all round one enormous block | S BonechillWastes, W GlacierTerrace, N LakeAcuity, E PearlSettlement, door AvaluggsLegacy_Top | 21 | 22 `braviary` to perch; 12 basculegion to LakeAcuity |
+| AvaluggsLegacy_Top | 28 x 24 | ice that has never melted, and the whole white land under you; a flat table with cracks, open on all sides | door AvaluggsLegacy | 22 | - |
+| LakeAcuity | 60 x 48 | a lake like a keyhole, half of it ice; a path round a circle and a long slot | S AvaluggsLegacy, E SnowpointTemple, S GlacierTerrace, door AcuityShoreCave, door AcuityCavern | 21 | 27 `valor` to cavern-mouth |
+| SnowpointTemple | 50 x 32 | a dark front with no windows, at the end of the land; a shelf along a temple, a strip round its corner | W LakeAcuity, S PearlSettlement, door SnowpointTemple_Hall | 21 | - |
+| PearlSettlement | 45 x 56 | four terraces of round homes with pink banners, and steam at the top; four terraces like stairs with one road winding through | W AvaluggsLegacy, E HeartsCrag, N SnowpointTemple, door PearlSettlement_IridasHome, door PearlSettlement_TerraceHome, door PearlSettlement_UpperHome | 21 | 17 sneasler to SnowpointTemple |
+| HeartsCrag | 48 x 46 | a round rock between two thin falls, like a heart; a wooded horseshoe round a lake | W PearlSettlement | 21 | - |
+| CrevassePassage | 40 x 30 | a crack of sky over a hall full of ore; a curve to the W round one large room | door WhiteoutValley, door BonechillWastes | 21 | - |
+| HibernalCave | 26 x 20 | a wall of old pictures: people and POKéMON round one fire; a short bend | door BonechillWastes, door IceboundFalls | 21 | - |
+| IcepeakCavern | 75 x 30 | a hub with four columns of ice, and light falling through two pits; a hub with a room at each end and one in the N | door BonechillWastes | 21 | - |
+| IcepeakCavern_Approach | 30 x 22 | snow blown in through the mouth, and a warm breath from the back | door ArenasApproach | 21 | - |
+| IcepeakCavern_High | 22 x 18 | a window of clear ice with the plain far below | door GlacierTerrace | 21 | - |
+| SecretHollow | 16 x 14 | a room so small that whoever lives here heard you long ago | door GlacierTerrace | 33 | - |
+| IceColumnChamber | 34 x 28 | two huge columns, and behind them a woman's shape that is not a woman | door AvalancheSlopes | 21 | - |
+| AcuityShoreCave | 16 x 12 | broken rocks at the door and one green light at the back | door LakeAcuity | 21 | - |
+| AcuityCavern | 24 x 22 | pillars that stand on their heads in the still water | door LakeAcuity | 27 | - |
+| SnowfieldsCamp_Tent | 9 x 8 | three furs on each cot | door SnowfieldsCamp | 19 | - |
+| IcepeakCamp_Tent | 9 x 8 | a pot of balm on the chest, frozen hard | door IcepeakCamp | 21 | - |
+| PearlSettlement_IridasHome | 15 x 12 | a floor of white furs, and a lamp that shines through a shell | door PearlSettlement | 21 | - |
+| PearlSettlement_TerraceHome | 11 x 10 | snow shoes in five sizes at the door | door PearlSettlement | 21 | - |
+| PearlSettlement_UpperHome | 11 x 10 | drying herbs, and the smell of the hot spring | door PearlSettlement | 21 | - |
+| SnowpointTemple_Hall | 30 x 24 | two rows of statues that face each other, and one in the middle that faces you | door SnowpointTemple_1F, door SnowpointTemple_Cellar, door SnowpointTemple | 21 | - |
+| SnowpointTemple_1F | 30 x 22 | a door with three signs, and among many still statues three that turn | door SnowpointTemple_2F, door SnowpointTemple_Hall | 21 | - |
+| SnowpointTemple_2F | 30 x 22 | a door with five signs, and a floor of frost one slides on [ours] | door SnowpointTemple_3F, door SnowpointTemple_1F | 21 | - |
+| SnowpointTemple_3F | 30 x 30 | a door with six signs, and behind it a passage in zigzag with someone round every corner | door SnowpointTemple_Roof, door SnowpointTemple_2F | 21 | - |
+| SnowpointTemple_Roof | 24 x 18 | a nest of whole trees under the open sky; a square floor with one broken corner | door SnowpointTemple_3F | 21 | - |
+| SnowpointTemple_Cellar | 15 x 30 | a wall with three hollows, each as big as a plate | door SnowpointTemple_Chamber, door SnowpointTemple_Hall | 21 | 37 `cresselia` to end-wall |
+| SnowpointTemple_Chamber | 24 x 18 | seven stones on its body, and none of them lit | door SnowpointTemple_Cellar | 37 | - |
+
+### Choices that are the owner's
+
+The owner agreed to all of them on 2026-12-31, and to drawing all 148 maps. FLOARO GARDENS bare, then in bloom, and WAYWARD CAVE lit by torches were asked for by name.
+
+| What | What stands now |
+|---|---|
+| the welcome sign | by the front gate in the E, not by the seaside gate |
+| your quarters | one screen with half a wall, not two rooms |
+| OREBURROW TUNNEL | one map with a bend at each end and a wide hall between |
+| the KEYSTONE of the SHROUDED RUINS | E of the temple |
+| the second eating house | a front only |
+| the way to the beach | one road, by the seaside gate and the PRACTICE FIELD; the training hall has no back way |
+| FLOARO GARDENS | dry until MEDI's request, then in bloom: one map in two states |
+| SLUDGE MOUND | a ring of mud with a rim, not a hill |
+| DRONING MEADOW | the maze of shelves in the N, the meadow round the pond in the S |
+| the ford between ASPIRATION HILL and SANDGEM FLATS | deep water, so that nobody wades round BASCULEGION |
+| WORN BRIDGE | one span is whole; from the broken one a jump down to a ledge on the same map, with steps back up |
+| the shops of the village | S of the main street with their doors on a quay lane by the river [ours]: a door of this engine is entered from the S |
+| the seaside gate | straight S of GALAXY HALL and the middle bridge |
+| the two landings of the long stair to LILLIGANT | the notes know one, with the altar; the lower one, where the two guards of the DIAMOND CLAN stand, is ours |
+| the E river between BOLDEROLL SLOPE and DRONING MEADOW | no way through [ours]: its banks are sheer and boulders lie in it |
+| the MIRELANDS RIVER VALLEY | name and map are ours: the notes have the camp, the river and the gate, and no name for the ground they stand on |
+| small furniture | model village, sand glass, wooden BIDOOF weight, folded paper, carved antlers, cart: ours, one line each in the entries |
+| the arm of the river in the FIELDLANDS | deep all along, one rope bridge; so the slopes S of it are shut until step 2 and can be swum to from step 12 |
+| the hive hollow | a small map of its own behind a door of wax |
+| camp tents | one is entered at each camp, all on one plan |
+| the shops after the frenzy at MOONVIEW ARENA | a change of looks only, no second maps |
+| a night's rest with the DIAMOND CLAN | ADAMAN's home lets you rest, there is no inn |
+| the SUPPLY CORPS | in the basement of GALAXY HALL |
+| the MILKIWA RIVER at the stockade | a water gate that never opens [ours]: otherwise the river were a second way out of the village |
+| the outflow of the lake at OBSIDIAN FALLS | rapids nobody swims [ours]: the notes give no road there |
+| the lakes | in the order VERITY, VALOR, ACUITY |
+| wild ones where the notes name none | common ones of the same land, marked [ours], since no map one can catch on may be empty |
+| where the wisps stand | the notes give only 7, 20 and 20 for the three lands; the spread over the maps is ours |
+| HIDEAWAY BAY and the lagoon | a low ridge with one way over it, as the story has it; some pages speak of a sheer cliff |
+| the TOMBOLO | three islets in a row, on the same map as BEACHSIDE CAMP |
+| WINDBREAK STAND | a walkable plain, only its highest knoll needs SNEASLER |
+| the two roads out of the camp on the coast | IRIDA holds the N one, a guard of hers the E one [ours]; both leave with step 10 |
+| the S gate of the COASTLANDS | S of the camp [ours]; the notes only say that one comes from the MIRELANDS |
+| HIGHLANDS CAMP and HEAVENWARD LOOKOUT | two maps [ours]: camp in the E, balcony with bridge and cave mouth in the W |
+| the way from CLAMBERCLAW CLIFFS to CELESTICA TRAIL | two ledges to jump down, never up |
+| the fall between PRIMEVAL GROTTO and BOLDEROLL RAVINE | it ends on boulders [ours], so nobody swims from the ravine to the lake |
+| the river from the MIRELANDS into the HIGHLANDS | closed by fallen rock at the border [ours]; only the path has a gate |
+| the guests before the camps stand | SUMMIT CAMP from step 29, the camps of requests 31, 46, 65 and 78 after those: BRAVIARY lands there from then on |
+| the ANCIENT QUARRY and DEADWOOD HAUNT | each has a sheet of its own for one map: orange clay, and grey sand with dead wood, are the colours of nothing else here. To save one, the quarry could lie on the grey stone of the crags |
+| lasting homes for the kinds the game keeps to rifts, crowds or evolving | as in section 13b of the notes; each map says which |
+| SEASIDE HOLLOW | E of the TIDAL PASSAGE [ours; one source has it W], its mouth on the water in the N cliff of the cape, shut by weed until step 24 [ours] |
+| ANCIENT RETREAT | one garden and one house; the landing mark works after the first visit |
+| the top of the ANCIENT QUARRY | ledges of the one map, no map of its own |
+| WAYWARD WOOD | the pit lies N of it, through one stair; some pages have it SW |
+| LONELY SPRING | on one map with MOUNTAIN CAMP; its fall ends on bare rock, so no water leads round step 15 |
+| STONETOOTH ROWS | terraces with one winding path, no maze |
+| MOONVIEW ARENA | a map of its own at the head of a stair, no part of the plaza |
+| FABLED SPRING | reached by land from the RAVINE, by water from HORSESHOE PLAINS, by cliff from the WOOD |
+| the way to the TEMPLE | one path along the ridge with two widenings, a map of its own [ours] |
+| the TEMPLE OF SINNOH | two maps, the near and the far half, each in two states: whole, then broken like our SPEAR PILLAR |
+| the HALL OF ORIGIN | a plate of light 32 x 40, reached only by the stair of light |
+| BONECHILL WASTES | two pits lead into one cavern of one floor |
+| AVALUGG'S LEGACY | the road round the block is one map, its flat top another, reached only on BRAVIARY |
+| HEART'S CRAG | E of the settlement, by its third terrace, a dead end |
+| SECRET HOLLOW | its mouth in the E rock of GLACIER TERRACE; other pages have it at the lake or N of ICEPEAK CAMP |
+| the shore cave at LAKE ACUITY | a room of its own behind breakable rocks; it may be the same cave as SECRET HOLLOW in the source |
+| the glazed rock at ICEPEAK ARENA | falls with step 24 and is only a short cut: the hot spring can be reached before, over GLACIER TERRACE with SNEASLER |
+| the floors of SNOWPOINT TEMPLE | three floors of doors, one map each, and the roof; one short zigzag before the roof; the sliding frost and the hole are ours |
+| PEARL SETTLEMENT | four terraces and seven homes, three of them entered; four homes are fronts |
+| dark in WAYWARD CAVE | torches show the short way, FLASH helps and is never needed |
+
+### Left out
+
+| What | Why |
+|---|---|
+| the second eating house | a front on the main street, its door is shut |
+| the hut on the beach | nobody enters it in the notes |
+| the other fronts of the knot of four homes | nobody to meet there; the homes with somebody in them are entered |
+| four of the seven homes of the DIAMOND CLAN | fronts; ADAMAN's and two more are entered |
+| the second tent at each camp | one tent of each camp is entered, the other stands closed |
+| ISCAN's hut | a front; he comes out when one knocks, and the notes never go in |
+| four of the seven homes of the PEARL CLAN | fronts; IRIDA's and two more are entered |
+| the third way into WAYWARD CAVE from the water | the lower mouth is the choke of step 15, and a way in by water from step 12 on would go round it |
+| the long wall between SONOROUS PATH and WAYWARD WOOD | no hole in it: the pit is the only way N |
+<!-- 1c: end -->
 
 ---
 
@@ -824,12 +1402,12 @@ X Stone Portal, Y Temple of Sinnoh.
 | **Clamberclaw Cliffs** | (67, 50) | South Sonorous Path (cliff); west Celestica Ruins | Stacked cliffs with a spring pond at (68, 49). SNEASLER's home; without her you cannot go on. DARKRAI at night, much later. Height 92 to 146 |
 | **Celestica Ruins** | (50, 46); it runs (40 to 62, 40 to 52) | East Clamberclaw Cliffs; west Sacred Plaza; south-west Primeval Grotto (cliff) | Flat ground above the Cliffs and the Trail, in two halves. **West, the higher**: two rows of broken columns with a crumbled base between them, on which only the legs of a GIRATINA statue are left. **East, the lower**: square foundations, rings of pillars, and a statue of DIALGA and one of PALKIA that **face each other**. Crates and chests about; some hide a POKéMON. Height 99 to 173, mostly 133 |
 | **Celestica Trail** | (56, 69); it runs (44 to 66, 62 to 76) | East Sonorous Path; west Bolderoll Ravine (a bridge over the west river (27, 80)); north-west Primeval Grotto (cliff) | A long deep gorge; ONIX in its walls. Height 64 to 71 |
-| **Primeval Grotto** | (43, 60); it runs (38 to 58, 54 to 63) | South-east Celestica Trail (cliff); north-east Celestica Ruins (cliff); north-west Sacred Plaza (cliff); west Bolderoll Ravine (the west lake and its river, by water, then a cliff) | A long wooded valley, and in its cliff a **cave of two rooms**, each with its own door (south and west). A red glowing vein by the south door (the ORIGIN ORE); in the second room the bones of a RAMPARDOS and a BASTIODON. Height about 107 |
+| **Primeval Grotto** | (43, 60); it runs (38 to 58, 54 to 63) | South-east Celestica Trail (cliff); north-east Celestica Ruins (cliff); north-west Sacred Plaza (cliff); west Bolderoll Ravine (a cliff up, ledges to jump down; the west lake's fall lands on boulders [ours], so nobody swims between the two) | A long wooded valley, and in its cliff a **cave of two rooms**, each with its own door (south and west). A red glowing vein by the south door (the ORIGIN ORE); in the second room the bones of a RAMPARDOS and a BASTIODON. Height about 107 |
 | **Sacred Plaza** | (32, 51): upper part (26 to 37, 46 to 50), lower (28 to 35, 53 to 60) | East Celestica Ruins; south-east Primeval Grotto (cliff); north-west Summit Camp; north-west Moonview Arena (white stone stairs); south-west Stonetooth Rows; north Cloudcap Pass | A ruined paved square on a plateau. Alpha LUXRAY. Height 127 to 155 |
 | **Summit Camp** | (24, 46) | South-east Sacred Plaza; north-east Cloudcap Pass | Third camp: KAMADO's soldiers pitch it in mission 17 |
 | **Moonview Arena** | (11, 42) | South-east Sacred Plaza (white stone stairs) | A **round stone disc** on the mountain's edge under open sky. ELECTRODE's seat; later CRESSELIA |
 | **Stonetooth Rows** | (19, 57) | North-east Sacred Plaza; south Bolderoll Ravine (cliff) | Rows of standing stones like teeth. ROTOM; MISMAGIUS at night. Height 128 to 143 |
-| **Bolderoll Ravine** | (20, 76) | East Celestica Trail (a bridge over the west river (27, 80)); north Stonetooth Rows (cliff); north-east Primeval Grotto (up the river to the west lake, by water, then a cliff); south Fabled Spring | A dry ravine full of round boulders. Alpha GOLEM. Height 70 to 94 |
+| **Bolderoll Ravine** | (20, 76) | East Celestica Trail (a bridge over the west river (27, 80)); north Stonetooth Rows (cliff); north-east Primeval Grotto (a cliff up, ledges to jump down; not by water); south Fabled Spring | A dry ravine full of round boulders. Alpha GOLEM. Height 70 to 94 |
 | **Fabled Spring** | (23, 90), its tree alcove about (15, 86) | East Wayward Wood (far off, round the south of the Quarry; a cliff, SNEASLER [ours]); north Bolderoll Ravine; south South-west gate (down the river, by water; suggest) | A round still pool in a hollow, with one tree. CLEFAIRY dance at full moon. Height 70 |
 | **Cloudcap Pass** | (29, 38) | South Sacred Plaza; south-west Summit Camp; north-east Stone Portal (snow slope); north-west North-west gate (suggest) | A white pass among clouds; electric POKéMON. Alpha ELECTIVIRE. Height 173 to 197 |
 | **Stone Portal** | (34, 29) | South-west Cloudcap Pass (snow slope); north-west Temple of Sinnoh (a last slope) | A cave mouth framed in cut stone. Closed by a slab, then by KAMADO's two guards, until you hold the RED CHAIN [ours]. Inside **one straight rising passage** that widens to a hall (BENI waits there) and comes out near the top |
@@ -839,7 +1417,7 @@ X Stone Portal, Y Temple of Sinnoh.
 (29, 67) empties south (26, 80; bridge) and leaves at (21, 94).
 - *East river [ours]*: both its ends, at the coast (94, 67) and at (70, 96), go under fallen rock: nothing swims in or out. The banks are sheer all along, so from the little bridge (77, 79) the water brings you nowhere: not to the Quarry, not to
   Sonorous Path, not to Lonely Spring.
-- *West lake [ours]*: up the river from the bridge at the Ravine you come to the lake, but every shore of it is the foot of a cliff. North to Primeval Grotto it is a climb for SNEASLER, so the water does not lead round INGO. Down from the Grotto you may jump or glide.
+- *West lake [ours]*: its water leaves over the border to the Ravine as a fall that lands on boulders, so nobody swims up from the bridge or down from the lake, and every shore of the lake is the foot of a cliff. From the Ravine up to Primeval Grotto it is a climb for SNEASLER, so nothing leads round INGO. Down from the Grotto you may jump the ledges or glide.
 
 **The way up in the story**: Camp, Lookout, Wayward Cave, Wood, Quarry, Sonorous Path, Clamberclaw Cliffs, Celestica
 Ruins, Sacred Plaza, Moonview; later Summit Camp, Stone Portal, Temple.

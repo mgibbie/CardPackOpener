@@ -1,0 +1,34 @@
+{
+ "name": "HisuiJubilifeVillage_TradingPost",
+ "about": "the trading post: a wall of satchels lost in the wild, each with its label, and on red cloth the rare stones one may have for merit",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiShops", "Building"],
+ "plan": [
+  "VVVVVVVVVVV",
+  "VVVVVVVVVVV",
+  "...........",
+  "...........",
+  "...mmmmVVVV",
+  "...mmmmVVVV",
+  "...mmmm....",
+  "...mmmm....",
+  "..........."
+ ],
+ "stamps": [
+  {"what": "rack of lost satchels on planks", "x": 0, "y": 0},
+  {"what": "rack of lost satchels on planks", "x": 4, "y": 0},
+  {"what": "rack of lost satchels on planks", "x": 7, "y": 4},
+  {"what": "paper window on planks", "x": 8, "y": 0},
+  {"what": "counter with rare things", "x": 0, "y": 5},
+  {"what": "sacks", "x": 9, "y": 7},
+  {"what": "crates", "x": 0, "y": 7},
+  {"what": "barrel", "x": 10, "y": 2},
+  {"what": "mat", "x": 4, "y": 8, "name": "mat"}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 1, "y": 4, "who": "WOMAN_2", "faces": "down"},
+  {"x": 6, "y": 3, "who": "MAN_3", "faces": "up"}
+ ],
+ "marks": {"simona": [2, 4], "counter": [2, 7], "satchels": [5, 3]}
+}

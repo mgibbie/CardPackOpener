@@ -1,0 +1,102 @@
+{
+ "name": "HisuiFloaroGardens",
+ "about": "FLOARO GARDENS: a round hollow behind the hill with five great beds of dry flower heads laid like petals round a reeded pool, earth paths between them; the first flowers stand at the water's side of each bed and say the one colour it will bloom in: pink NW, yellow NE and SW, blue E, red S; a step up in the N with a single tree on it, one gap in the E",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiFieldlands"],
+ "shelves": [
+  [[8, 0], [8, 5], [11, 5], [11, 9], [19, 9], [19, 7], [24, 7], [24, 4], [25, 4], [25, 0]],
+  [[8, 0], [8, 4], [11, 4], [11, 8], [19, 8], [19, 6], [24, 6], [24, 3], [25, 3], [25, 0]],
+  [[0, 37], [6, 37], [6, 35], [13, 35], [13, 34], [20, 34], [20, 33], [25, 33], [25, 31], [30, 31], [30, 28], [35, 28], [35, 37]],
+  [[21, 37], [21, 35], [26, 35], [26, 34], [31, 34], [31, 32], [35, 32], [35, 37]]
+ ],
+ "stamps": [
+  {"what": "bush", "x": 17, "y": 10},
+  {"what": "bush", "x": 9, "y": 1},
+  {"what": "bush", "x": 9, "y": 2},
+  {"what": "bush", "x": 35, "y": 0},
+  {"what": "bush", "x": 35, "y": 4},
+  {"what": "small boulder", "x": 25, "y": 10},
+  {"what": "tree with blue berries", "x": 3, "y": 17},
+  {"what": "tree with yellow berries", "x": 29, "y": 11},
+  {"what": "bush", "x": 14, "y": 33},
+  {"what": "small boulder", "x": 9, "y": 34},
+  {"what": "bush", "x": 2, "y": 34},
+  {"what": "reeds", "x": 20, "y": 19},
+  {"what": "more reeds", "x": 18, "y": 20},
+  {"what": "sign", "x": 32, "y": 22},
+  {"what": "tree with pink berries", "x": 8, "y": 29},
+  {"what": "bush", "x": 10, "y": 10},
+  {"what": "small boulder", "x": 24, "y": 30},
+  {"what": "bush", "x": 26, "y": 30},
+  {"what": "pebbles", "x": 13, "y": 30},
+  {"what": "small boulder", "x": 5, "y": 14},
+  {"what": "bush", "x": 4, "y": 15}
+ ],
+ "exits": [
+  {"side": "right", "from": 22, "to": 27}
+ ],
+ "people": [
+  {"x": 29, "y": 25, "who": "PICNICKER", "faces": "left"},
+  {"x": 8, "y": 18, "who": "OLD_WOMAN", "faces": "right"},
+  {"x": 17, "y": 6, "who": "BEAUTY", "faces": "up"}
+ ],
+ "signs": [
+  {"x": 32, "y": 22, "name": "gardens-post"}
+ ],
+ "items": [
+  {"x": 5, "y": 17, "item": "ORAN_BERRY"},
+  {"x": 22, "y": 5, "item": "POTION"},
+  {"x": 7, "y": 33, "item": "POKE_BALL"},
+  {"x": 30, "y": 10, "item": "ANTIDOTE"}
+ ],
+ "hidden": [
+  {"x": 10, "y": 3, "item": "STARDUST"},
+  {"x": 16, "y": 32, "item": "POTION"}
+ ],
+ "marks": {"flower-beds": [24, 22], "shaymin": [16, 21], "old-verse-19": [13, 3], "alpha-luxio": [4, 22], "wisp-1": [4, 32], "sylveon": [21, 3], "fawnlora": [28, 19], "wurmple": [4, 24], "silcoon": [28, 8], "cascoon": [27, 9], "pichu": [17, 5], "shinx": [4, 20], "beautifly": [10, 24], "dustox": [22, 18], "drifloon": [20, 30]},
+ "reasons": [
+  {"what": "empty rectangle", "why": "the flower beds are walked through, so the count takes them for open ground; the great round field is the one thing of the place"},
+  {"what": "open share, 90th screen", "why": "the same: beds count as open ground"},
+  {"what": "open share, median screen", "why": "the same: beds count as open ground"}
+ ],
+ "plan": [
+  "TTTTTTTT...TTTTTTTTTTTT....TTTTTTTT.",
+  "TTTTTTTT...TTTTTTTTTTTT....TTTTTTTT.",
+  ".TTTTTT...........,,,,,...TTTT.WW.TT",
+  ".TTTTTT........TT,,,,,,,..TTTT.WW.TT",
+  "TTTTWWTT...f.f.TT.,,,,,,......TT.TT.",
+  "TTTTWWTT....fff....,,,,.......TT.TT.",
+  ".TTTT.......ff..................TTTT",
+  ".TTTT......................,,,..TTTT",
+  "TTTT...TT.....SS..........,,,,,TTTT.",
+  "TTTT...TT.....SS..........,,,,,TTTT.",
+  ".TT..TT....dddddd..............WW.TT",
+  ".TT..TT.dddd000ddd.ddd0000.....WW.TT",
+  "TT.....dd0ff0000ddddd00000f....TTTT.",
+  "TT..ffdd000ff0.00ddd00f00.f00..TTTT.",
+  ".TT..dd000f0ff000ddd0.03ff0f0d..WWTT",
+  ".TT..ddd0.004ff44ddd033f.0.0dd..WWTT",
+  "TT.ff.dddd0004ff4f.f.3.f3dddd.ff.TT.",
+  "TT.....dddddd00ff0.ppp.dddddddd..TT.",
+  ".TT,....ddddddddf.pppppp.d0f00ddWWTT",
+  ".TT,,..ddd000dd.pppppppp.2ff000dWWTT",
+  "TT,,,,.dd00.00d.ppppppp.2f.20.0dTTTT",
+  "TT,..,dd00003ff..ppppp0.d220f00dTTTT",
+  "TT,..dd00000f.33..f.11fdd.d000dd....",
+  "TT,..dd00f0.f33.0dddddddddddddddd.f.",
+  ".TT,,,dd00ff00f00dddd1ff1ddddddddd..",
+  ".TT,,,dd0f.00.000dd011.f100dddddd...",
+  "TTTT,,,ddf00f000ddd0f000f0.0dd.ff...",
+  "TTTT,,,,ddd0000ddddd00f0.f0dddff....",
+  ".TTWW.....ddddddd.dddd000.dd..KKKKKK",
+  ".TTWW....fff..dd...dddddddd.TTKKKKKK",
+  "TT..,,,,.............fff....TTKKKnnK",
+  "TT.,,,,,,...ff.....WW....KKKKKKKnnnK",
+  "TT,,,,,,,.fff......WW....KKnnKKKKKKK",
+  "TT.,,,,........fff..KKKKKKKKnnKKKnnK",
+  ".....ff......KKKKKKKKKKKKKKKKKKKnnnn",
+  "......KKKKKKKKKKKKKKKKKKKKKKKnKKnnnn",
+  "......KKnKnnKKKnnKnnKKKKKKKnnnnKnnnn",
+  "nnKKKKKKnnnnKKnnnnnnKKKnnKKnnnnKnnnn"
+ ]
+}

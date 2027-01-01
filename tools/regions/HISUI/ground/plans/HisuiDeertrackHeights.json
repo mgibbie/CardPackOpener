@@ -1,0 +1,110 @@
+{
+ "name": "HisuiDeertrackHeights",
+ "about": "DEERTRACK HEIGHTS: a table of cream rock with a bitten edge, a second smaller table on it, and on that one a carved spire one sees from half the land; ruins at the N way in, a camp, a thin stream",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiHeights"],
+ "shelves": [
+  [[14, 0], [14, 5], [21, 5], [21, 8], [17, 8], [17, 7], [7, 7], [7, 0], [4, 0], [4, 5], [2, 5], [2, 12], [5, 12], [5, 20], [10, 20], [10, 13], [20, 13], [20, 19], [23, 19], [23, 29], [36, 29], [36, 26], [40, 26], [40, 18], [42, 18], [42, 10], [43, 10], [43, 0]],
+  [[14, 0], [14, 4], [21, 4], [21, 8], [17, 8], [17, 7], [7, 7], [7, 0], [4, 0], [4, 5], [2, 5], [2, 11], [5, 11], [5, 19], [10, 19], [10, 12], [20, 12], [20, 18], [23, 18], [23, 28], [36, 28], [36, 25], [40, 25], [40, 18], [42, 18], [42, 9], [43, 9], [43, 0]],
+  [[14, 0], [14, 3], [21, 3], [21, 8], [17, 8], [17, 7], [7, 7], [7, 0], [4, 0], [4, 5], [2, 5], [2, 10], [5, 10], [5, 18], [10, 18], [10, 11], [20, 11], [20, 17], [23, 17], [23, 27], [36, 27], [36, 24], [40, 24], [40, 18], [42, 18], [42, 8], [43, 8], [43, 0]],
+  [[24, 9], [24, 16], [27, 16], [27, 19], [36, 19], [36, 14], [34, 14], [34, 9]],
+  [[24, 9], [24, 15], [27, 15], [27, 18], [36, 18], [36, 14], [34, 14], [34, 9]]
+ ],
+ "levels": [
+  [0, 0, 43, 33, 3]
+ ],
+ "stamps": [
+  {"what": "spire", "x": 30, "y": 10},
+  {"what": "old column", "x": 28, "y": 12},
+  {"what": "old column", "x": 34, "y": 14},
+  {"what": "broken column", "x": 26, "y": 14},
+  {"what": "fallen column", "x": 25, "y": 12},
+  {"what": "old column", "x": 13, "y": 14},
+  {"what": "old column", "x": 18, "y": 14},
+  {"what": "broken column", "x": 13, "y": 17},
+  {"what": "old column", "x": 19, "y": 17},
+  {"what": "fallen column", "x": 11, "y": 21},
+  {"what": "broken column", "x": 11, "y": 18},
+  {"what": "broken column", "x": 16, "y": 20},
+  {"what": "fallen column", "x": 18, "y": 20},
+  {"what": "broken column", "x": 8, "y": 16},
+  {"what": "broken column", "x": 20, "y": 31},
+  {"what": "small boulder", "x": 42, "y": 20},
+  {"what": "boulder", "x": 7, "y": 25},
+  {"what": "small boulder", "x": 7, "y": 24},
+  {"what": "boulder", "x": 2, "y": 19},
+  {"what": "small boulder", "x": 1, "y": 10},
+  {"what": "small boulder", "x": 31, "y": 0},
+  {"what": "small boulder", "x": 3, "y": 7},
+  {"what": "small boulder", "x": 26, "y": 3},
+  {"what": "broken column", "x": 39, "y": 2},
+  {"what": "broken column", "x": 30, "y": 6},
+  {"what": "small boulder", "x": 30, "y": 31},
+  {"what": "tent with open flap", "door": [33, 22], "name": "tent-door"},
+  {"what": "tent", "x": 25, "y": 19},
+  {"what": "camp fire", "x": 29, "y": 22},
+  {"what": "sign", "x": 26, "y": 25}
+ ],
+ "exits": [
+  {"side": "up", "from": 8, "to": 13},
+  {"side": "right", "from": 3, "to": 7},
+  {"side": "left", "from": 10, "to": 21},
+  {"side": "down", "from": 10, "to": 17}
+ ],
+ "people": [
+  {"x": 31, "y": 25, "who": "HIKER", "faces": "up"},
+  {"x": 28, "y": 25, "who": "WOMAN_2", "faces": "up"}
+ ],
+ "signs": [
+  {"x": 26, "y": 25, "name": "heights-camp-board"}
+ ],
+ "items": [
+  {"x": 7, "y": 17, "item": "SUPER_POTION"},
+  {"x": 41, "y": 31, "item": "POKE_BALL"},
+  {"x": 31, "y": 1, "item": "GREAT_BALL"}
+ ],
+ "hidden": [
+  {"x": 25, "y": 11, "item": "REVIVE"},
+  {"x": 12, "y": 30, "item": "POTION"}
+ ],
+ "marks": {"climb-plains-foot": [17, 6], "climb-plains-top": [17, 2], "spire": [31, 17], "camp-fire": [29, 24], "balloon-man": [31, 25], "mai": [28, 25], "fly-landing": [32, 24], "kricketune": [15, 17], "alpha-stantler": [4, 23], "wisp-1": [7, 11], "cragoat": [35, 17], "geodude": [25, 3], "shinx": [18, 25], "stantler": [6, 27], "chimchar": [34, 31], "monferno": [8, 10], "zubat": [1, 13], "munchlax": [20, 27], "starly": [27, 2], "staravia": [36, 32], "golbat": [3, 15], "burmy": [24, 8]},
+ "reasons": [
+  {"what": "cannot be reached", "why": "the cliff to the plains: hand-holds, shut until step 17"}
+ ],
+ "plan": [
+  "TTTT.TT.mmmmmm.TTTTTTTTTTTTTTTT.TTTTTTTTTTTT",
+  "TTTT.TT.mmmmmm.TT.....,,,TTTTTT.TTTTTTTTTTTT",
+  "TT.......mmmmm.......,,,,,,,,,..............",
+  "TTTT.TT..mmmmm...XX...,,,,,,,,,,........mmmm",
+  "TTTT.TT...mmmm...XX......,,,,,...mmmmmmmmmmm",
+  "TT........mmmmmmmXXmm......mmmmmmmmmmmmmmmmm",
+  "TT..........mmmmmmmmm.mmmmmmmmmmmmmmmmmmmmmm",
+  "TT.......f.ff.........mmmmmmmmmmmmmmmmmmmmmm",
+  "TT................mmmmmmmmmmmm..............",
+  "TT....,,,,.....mmmmmmmmm....................",
+  ".....,,,,,,..mmmmmmmmmm.....................",
+  "......,,......SSS...................ffppp...",
+  ",,....,,......SSS...........mmmmmm...pppp...",
+  ",,,...,,......SSS..........mmmmmmm...pppp...",
+  ",,,,,.,,....mmmmmmm...TT..mmmmmmmm.....ppp..",
+  ",,,,,.,,...mmmmmmmmm..TT..mmmmmmmm.....ppp..",
+  ".,,,,.....mmmmmmmmmm........mmmmmmm...ppp...",
+  ".,,,,.....mmmmmmmmmm........mmmmmmm...ppp...",
+  "..,,,......mmmmmmmmm..........SSS.....pp....",
+  "...........mmmmmmmmf..........SSS.....pp....",
+  "....mmm..mmmmmmmm.............mmmm...fpp....",
+  "...mmmmmmmmmmmmm..f.......mmmmmmmm..ppp.....",
+  "..mmmmmmmmmmmm...,,..TT...mmmmmmmm..pp......",
+  "TT......mmmmmm..,,,,.TT..mmmmmmmmmm.........",
+  "TT.......mmmmm.,,,,,,....mmmmmmm.........TT.",
+  "TT,,,,...mmmmm.,,,,,,,.....mmmm..ff......TT.",
+  "TT,,,,,,..mmmmm..,,,,,......mmm...........TT",
+  "TT,,,,,,,.mmmmm...,,,,......SS............TT",
+  "TT.,,,,,,..mmmmm...,,,......SS.........TT...",
+  "TTTT.,,,,..mmmmm............SS.........TT...",
+  "TTTT..TT....mmmmm...mmmmmmmmmmm...,,,,....TT",
+  "TT..TTTT....mmmmm.mmmm..........,,,,,,,,..TT",
+  "TTTTTTTTTTmmmmmmmmmmmmTTTTTTTT,,,,,,,,TTTTTT",
+  "..TT..TTTTmmmmmmmm....TTTTTTTT..,,,,,.TTTTTT"
+ ]
+}

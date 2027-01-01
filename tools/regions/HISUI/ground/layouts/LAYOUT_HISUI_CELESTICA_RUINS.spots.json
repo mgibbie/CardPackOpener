@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_CELESTICA_RUINS","spots":{"one-tree":[17,28],"nosepass":[14,13],"sudowoodo":[12,25],"gligar":[35,27],"wisp-1":[19,17],"unown-c":[43,9],"crates":[21,20],"ruins-post":[26,18]},"doors":{},"areas":{},"edges":{"east":{"from":19,"to":28},"west":{"from":13,"to":26},"south":{"from":20,"to":29}}}

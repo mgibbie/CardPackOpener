@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_CROSSING_SLOPE","spots":{"leaf-tree":[15,18],"fire-ore":[23,33],"wisp-1":[12,10],"glameow":[20,28],"purugly":[29,33],"murkrow":[25,9],"starly":[27,20],"slope-post":[4,18]},"doors":{},"areas":{},"edges":{"west":{"from":19,"to":21},"east":{"from":3,"to":16},"east-2":{"from":25,"to":34}}}

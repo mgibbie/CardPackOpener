@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_VEILSTONE_ARCHES","spots":{"gravestone":[32,15],"palina":[33,16],"arch-1":[46,24],"arch-2":[58,15],"wisp-1":[12,10],"unown-r":[13,18],"tentacool":[46,26],"glameow":[24,18],"growlithe":[23,12],"vulpix":[6,10],"grave-post":[27,16]},"doors":{},"areas":{},"edges":{"west":{"from":11,"to":18},"south":{"from":20,"to":59},"east":{"from":5,"to":30}}}

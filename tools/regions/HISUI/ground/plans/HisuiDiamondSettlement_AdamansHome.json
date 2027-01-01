@@ -1,0 +1,41 @@
+{
+ "name": "HisuiDiamondSettlement_AdamansHome",
+ "about": "the home of ADAMAN: a sand glass as tall as a man on a blue carpet, a hearth and a bed for guests",
+ "kind": "house",
+ "sheet": ["hoenn", "HisuiTents", "Building"],
+ "stamps": [
+  {"what": "back corner W", "x": 0, "y": 0},
+  {"what": "back corner E", "x": 12, "y": 0},
+  {"what": "front corner W", "x": 0, "y": 9},
+  {"what": "front corner E", "x": 12, "y": 9},
+  {"what": "wide mat", "x": 6, "y": 11, "name": "mat"},
+  {"what": "sand glass on blue carpet", "x": 6, "y": 4},
+  {"what": "portrait in blue", "x": 4, "y": 0},
+  {"what": "portrait in rose", "x": 9, "y": 0},
+  {"what": "bed of felt, blue", "x": 11, "y": 4},
+  {"what": "painted chest", "x": 3, "y": 3},
+  {"what": "five green buds", "x": 11, "y": 7},
+  {"what": "hearth in the round", "x": 2, "y": 5},
+  {"what": "cushion", "x": 2, "y": 8},
+  {"what": "small lantern", "x": 4, "y": 9}
+ ],
+ "exits": [],
+ "people": [
+  {"x": 8, "y": 8, "who": "MAN_3", "faces": "down"}
+ ],
+ "marks": {"adaman": [8, 8], "rest": [12, 6], "sand-glass": [7, 7]},
+ "plan": [
+  "MDDDDDDDDDDDDDM",
+  "MDDDDDDDDDDDDDM",
+  "M.............M",
+  "M....rrrrr....M",
+  "M....rrrrr....M",
+  "M....rrrrr....M",
+  "M....rrrrr....M",
+  "M....rrrrr....M",
+  "M....rrrrr....M",
+  "M....rrrrr....M",
+  "M.............M",
+  "MMMMMMMMMMMMMMM"
+ ]
+}

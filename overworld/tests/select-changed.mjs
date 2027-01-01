@@ -148,6 +148,7 @@ export const BY_PATH = [
 	{ re: /^tools\/regions\/(flood\.mjs$|GALAR\/ground\/)/, suites: ['galar_ground_test.mjs'], why: 'the ground of Galar, or the flood that walks it, changed' },
 	{ re: /^tools\/regions\/(flood\.mjs$|KALOS\/ground\/)/, suites: ['kalos_ground_test.mjs'], why: 'the ground of Kalos, or the flood that walks it, changed' },
 	{ re: /^tools\/regions\/(flood\.mjs$|ALOLA\/ground\/)/, suites: ['alola_ground_test.mjs'], why: 'the ground of Alola, or the flood that walks it, changed' },
+	{ re: /^(tools\/regions\/(flood\.mjs$|HISUI\/(ground\/|chokes\.json$))|Plans\/regions\/HISUI\.md$|overworld\/(ow_weather\.js|regions_extra\.json)$)/, suites: ['hisui_ground_test.mjs'], why: 'the ground of Hisui, or what it is checked against (its plan, its story, the flood that walks it, the weather words), changed' },
 	// (its story is .txt and is compiled by the suite; the kit, the table's row and the research are what it is held against)
 	{ re: /^tools\/regionkit\/.*\.mjs$|^tools\/regions\/KALOS\/|^overworld\/regions_extra\.json$|^Plans\/regions\/KALOS\.md$/, suites: ['kalos_story_test.mjs'], why: 'the story of Kalos, or the kit that compiles it, changed' },
 	// (a script closed half way goes on from its note: every script of every region, and one per region in the game itself)

@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_BATHERS_LAGOON","spots":{"alpha-golduck":[23,17],"vaporeon":[29,17],"fire-ore":[20,22],"oran-1":[15,23],"wisp-1":[40,20],"starly":[6,17],"togepi":[38,17],"buizel":[18,9],"psyduck":[22,20],"lagoon-post":[17,22]},"doors":{},"areas":{},"edges":{"west":{"from":15,"to":23},"south":{"from":10,"to":15},"east":{"from":11,"to":22},"north":{"from":14,"to":33}}}

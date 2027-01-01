@@ -1,0 +1,112 @@
+{
+ "name": "HisuiDiamondHeath",
+ "about": "DIAMOND HEATH: a tongue of bare rock in broad steps, with dark trees and red and green heath round its foot; the clan goes this way up to the arena",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiHighheath"],
+ "shelves": [
+  [[10, 15], [10, 19], [8, 19], [8, 28], [7, 28], [7, 36], [15, 36], [15, 37], [23, 37], [23, 29], [22, 29], [22, 20], [20, 20], [20, 15]],
+  [[10, 15], [10, 19], [8, 19], [8, 28], [7, 28], [7, 35], [15, 35], [15, 36], [23, 36], [23, 29], [22, 29], [22, 20], [20, 20], [20, 15]],
+  [[12, 16], [12, 21], [10, 21], [10, 27], [19, 27], [19, 19], [18, 19], [18, 16]],
+  [[12, 16], [12, 21], [10, 21], [10, 26], [19, 26], [19, 19], [18, 19], [18, 16]],
+  [[13, 17], [13, 21], [17, 21], [17, 17]],
+  [[13, 17], [13, 20], [17, 20], [17, 17]]
+ ],
+ "stamps": [
+  {"what": "great boulder", "x": 11, "y": 41},
+  {"what": "boulder", "x": 22, "y": 38},
+  {"what": "boulder", "x": 15, "y": 24},
+  {"what": "small boulder", "x": 18, "y": 22},
+  {"what": "small boulder", "x": 7, "y": 31},
+  {"what": "thunder ore", "x": 18, "y": 41},
+  {"what": "fire ore", "x": 25, "y": 26},
+  {"what": "small boulder", "x": 20, "y": 43},
+  {"what": "pebbles", "x": 12, "y": 29},
+  {"what": "pebbles", "x": 15, "y": 33},
+  {"what": "pebbles", "x": 20, "y": 26},
+  {"what": "small boulder", "x": 13, "y": 8},
+  {"what": "boulder", "x": 22, "y": 10},
+  {"what": "broken column", "x": 12, "y": 2},
+  {"what": "mist", "x": 24, "y": 11},
+  {"what": "thin mist", "x": 12, "y": 38},
+  {"what": "pebbles", "x": 5, "y": 23},
+  {"what": "small boulder", "x": 9, "y": 38},
+  {"what": "sign", "x": 6, "y": 23},
+  {"what": "small boulder", "x": 0, "y": 2}
+ ],
+ "exits": [
+  {"side": "left", "from": 22, "to": 29},
+  {"side": "left", "from": 3, "to": 13},
+  {"side": "up", "from": 4, "to": 15},
+  {"side": "right", "from": 12, "to": 19}
+ ],
+ "people": [
+  {"x": 11, "y": 12, "who": "HIKER", "faces": "left"},
+  {"x": 5, "y": 37, "who": "CAMPER", "faces": "up"}
+ ],
+ "items": [
+  {"x": 10, "y": 33, "item": "SUPER_POTION"},
+  {"x": 26, "y": 7, "item": "POKE_BALL"},
+  {"x": 24, "y": 43, "item": "HARD_STONE"}
+ ],
+ "hidden": [
+  {"x": 12, "y": 18, "item": "NUGGET"},
+  {"x": 2, "y": 42, "item": "POTION"}
+ ],
+ "signs": [
+  {"x": 6, "y": 23, "name": "heath-post"}
+ ],
+ "marks": {"alpha-rhyhorn": [13, 23], "onix": [16, 43], "leaf-stone-tree": [17, 10], "paras": [20, 5], "parasect": [25, 30], "rhyhorn": [7, 43], "zubat": [25, 22], "geodude": [18, 40], "bonsly": [15, 31], "wisp-1": [15, 18]},
+ "reasons": [
+  {"what": "open share", "why": "DIAMOND HEATH is dry open heath"}
+ ],
+ "plan": [
+  "TTTT....ddd.....TTTTTTTTTTTTTT",
+  "TTTT....ddd.....TTTTTTTTTTTTTT",
+  "..RRTT..dddd....RRrrrrrrr...TT",
+  "..RRTT...ddd....RRrrrrrrrr..TT",
+  "..TT.....ddd.TT..rrrrrrrrrrrTT",
+  "..TT....ddd..TT..rrrrrrrrrrrTT",
+  "......dddd.......rrrrrrrrrrrTT",
+  "ddddddddddd.......rr..rrrrr.TT",
+  "ddddddddddddd...TTrrTTrrrrr.TT",
+  "dddddddd.dddddd.TT..TT..RR..TT",
+  ".TT..dd...dddddddd......RR..TT",
+  ".TT.ddd.....dddddddd........TT",
+  "....ddd.TT...ggddddddd........",
+  "....ddd.TT.ggggg.ddddddd......",
+  "TT..ddd....gggggg...dddddddddd",
+  "TT..ddd.....ggggggg..ddddddddd",
+  "TT..ddd...mmmmmmmmmmmm.ddddddd",
+  "TT..ddd...mmmmmmmmmmmm...RR...",
+  "TT..dd....mmmmmmmmmmmm..gRR...",
+  "TT.ddd....mmmmmmmmmmmm..gggg..",
+  ".TTddd..mmmmmmmSSmmmmmggggggTT",
+  ".TTddd..mmmmmmmSSmmmmmggggggTT",
+  "...ddd..mmmmmm....mmmm.gggggTT",
+  "...ddd..mmmmmm....mmmm.gggggTT",
+  "ddddd...mmmmmmmmmmmmmm.gggggTT",
+  "dddddd..mmmmmmmmmmmmmmggggggTT",
+  "dddddd..mmmmSSmmmmmmmm..r...TT",
+  "..dddd..mmmmSSmmmmmmmm.rr...TT",
+  "...ddd..mmrrrmmmmmmmmmrrrrrrTT",
+  "....ddd.rrrrrrmmmmmmmmrrrrrrTT",
+  "TT..ddd.rrrrrrrm,,,mmmmrrrrrTT",
+  "TT..ddd.rrrrrr,,,,,,mmmrrrrrTT",
+  "TT..ddd.rrrrrrm,,,,,mmmrrrrrTT",
+  "TT..ddd.rrrrrrmm,,,,,mmrrrr.TT",
+  "TT...dddmmmmmmmmmmmmmmm.....TT",
+  "TT...dddmmmmmmmmmmmmmm..RR..TT",
+  "TT...dddd.........SS....RR..TT",
+  "TT....ddd.........SS........TT",
+  "TTTT..ddd.........ddd.....TTTT",
+  "TTTT...dddd..dddddddd.....TTTT",
+  "TT...rrrdddddddddddddrrrRR..TT",
+  "TT..rrrrrddddddddd..rrrrRRr.TT",
+  "TTrrrrrrrr....gggg..rrrrrrr.TT",
+  "TT...rrrr.....gggg...rrrrr..TT",
+  "TT.TTrrrrTTgggggggTTrrrrr.TTTT",
+  "TT.TT....TT.......TT......TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

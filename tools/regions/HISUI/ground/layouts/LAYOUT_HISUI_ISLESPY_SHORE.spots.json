@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_ISLESPY_SHORE","spots":{"alpha-empoleon":[47,14],"wisp-1":[55,13],"samurott-home":[28,13],"pinap-1":[4,16],"sealeo":[22,13],"walrein":[54,12],"tentacool":[26,5],"qwilfish":[48,8],"islespy-post":[9,15]},"doors":{"passage-mouth":{"at":[[34,10]],"from":"up"}},"areas":{},"edges":{"west":{"from":5,"to":16},"east":{"from":3,"to":16}}}

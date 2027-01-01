@@ -1,0 +1,72 @@
+{
+ "name": "HisuiGrandtreeArena",
+ "about": "GRANDTREE ARENA: the biggest tree of the land, a rope with paper charms round its trunk, stands on a horseshoe of rock; in the bend below its roots lies the round pit where KLEAVOR waits",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiHeartwood"],
+ "shelves": [
+  [[4, 0], [4, 8], [7, 8], [7, 13], [18, 13], [18, 17], [23, 17], [23, 9], [21, 9], [21, 0]],
+  [[4, 0], [4, 7], [7, 7], [7, 12], [18, 12], [18, 16], [23, 16], [23, 9], [21, 9], [21, 0]],
+  [[4, 0], [4, 6], [7, 6], [7, 11], [18, 11], [18, 15], [23, 15], [23, 9], [21, 9], [21, 0]]
+ ],
+ "stamps": [
+  {"what": "great tree", "x": 8, "y": 1},
+  {"what": "root", "x": 9, "y": 14},
+  {"what": "root", "x": 16, "y": 15},
+  {"what": "root", "x": 5, "y": 19},
+  {"what": "root", "x": 18, "y": 22},
+  {"what": "root", "x": 14, "y": 23},
+  {"what": "tree with yellow berries", "x": 5, "y": 9},
+  {"what": "tree with yellow berries", "x": 19, "y": 5},
+  {"what": "torch", "x": 11, "y": 14},
+  {"what": "torch", "x": 15, "y": 14},
+  {"what": "torch", "x": 21, "y": 18},
+  {"what": "boulder", "x": 8, "y": 22},
+  {"what": "pebbles", "x": 20, "y": 19},
+  {"what": "bush", "x": 0, "y": 9},
+  {"what": "small boulder", "x": 23, "y": 18},
+  {"what": "bush", "x": 2, "y": 10},
+  {"what": "small boulder", "x": 3, "y": 10},
+  {"what": "small boulder", "x": 0, "y": 15},
+  {"what": "small boulder", "x": 10, "y": 23}
+ ],
+ "exits": [
+  {"side": "left", "from": 11, "to": 13}
+ ],
+ "people": [],
+ "items": [
+  {"x": 20, "y": 8, "item": "SITRUS_BERRY"},
+  {"x": 4, "y": 10, "item": "ORAN_BERRY"}
+ ],
+ "hidden": [
+  {"x": 22, "y": 20, "item": "SILVER_POWDER"}
+ ],
+ "marks": {"kleavor": [13, 17], "irida": [13, 20], "scyther": [3, 18], "scyther-2": [20, 10], "wisp-1": [6, 5], "unown-x": [21, 22], "item-insect-plate": [14, 17], "lian": [7, 16], "charms": [13, 10]},
+ "plan": [
+  "TTT.KTTTTTTTTTTTTTTTTKTTTT",
+  "TTT.KTT............TTKTTTT",
+  "TTTTK................K..TT",
+  "TTTTK................K..TT",
+  "TTT.K................KTTTT",
+  "TTT.K................KTTTT",
+  "....KKKK.............K..TT",
+  "TTTTKKKK...........ffK..TT",
+  "TTTTKKKK..........fffK..TT",
+  ".......K..........,,.KKKTT",
+  "==.....K..........,,,..KTT",
+  "ddddd..KKKKKSSSKKKK,,,.KTT",
+  "dddddd.KKKKKSSSKKKK.,,,KTT",
+  "dddddddKKKKKSSSKKKK..,,KTT",
+  "==dddddd..........K....KTT",
+  "....ddddd..ooooo..KKKKKKTT",
+  "..,,.ddddoooooooo.KKKKKKTT",
+  "TT,,,,..ooooooooooKKKKKKTT",
+  "TT,,,..ooooooooooooo....TT",
+  "TT,,,..ooooooooooooo..,.TT",
+  "TT..,,.ooooooooooooo,,,.TT",
+  "TTTT,,..ooooooooooo.,,,.TT",
+  "TTTT.ff....oooooo...,...TT",
+  "TTTTTff...............TTTT",
+  "TTTTT.................TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

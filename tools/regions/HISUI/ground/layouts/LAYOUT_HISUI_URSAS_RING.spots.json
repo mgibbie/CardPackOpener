@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_URSAS_RING","spots":{"alpha-ursaring":[17,13],"hopo-tree":[24,26],"water-ore":[2,22],"wisp-1":[24,12],"ursaluna-moon":[16,19],"teddiursa":[14,7],"yanma":[5,9],"geodude":[20,20],"bibarel":[4,22],"ring-post":[3,7]},"doors":{},"areas":{},"edges":{"west":{"from":4,"to":13},"north":{"from":6,"to":17},"east":{"from":4,"to":15},"west-2":{"from":23,"to":26}}}

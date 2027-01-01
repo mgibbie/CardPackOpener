@@ -1,0 +1,60 @@
+{
+ "name": "HisuiAvaluggsLegacy_Top",
+ "about": "AVALUGG'S LEGACY, the top: a flat table of ice with cracks in it, open on all sides, and the whole white land below",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiGlacier"],
+ "stamps": [
+  {"what": "long crack in the ice", "x": 8, "y": 7},
+  {"what": "crack in the ice", "x": 19, "y": 11},
+  {"what": "long crack in the ice", "x": 12, "y": 12},
+  {"what": "block of ice", "x": 14, "y": 5},
+  {"what": "ore of the north", "x": 5, "y": 10},
+  {"what": "small boulder", "x": 16, "y": 14},
+  {"what": "small boulder", "x": 11, "y": 5},
+  {"what": "the white land far below", "x": 1, "y": 19},
+  {"what": "the white land far below", "x": 15, "y": 19}
+ ],
+ "exits": [],
+ "hidden": [
+  {"x": 21, "y": 9, "item": "STARDUST"}
+ ],
+ "marks": {"eternal-ice": [15, 9], "player": [13, 14]},
+ "reasons": [
+  {"what": "open share", "why": "a bare table of ice"},
+  {"what": "empty rectangle", "why": "a bare table of ice"},
+  {"what": "screens with nobody", "why": "a bare table of ice"},
+  {"what": "different tiles", "why": "a bare table of ice"},
+  {"what": "dull", "why": "a bare table of ice"},
+  {"what": "way, width", "why": "a bare table of ice"},
+  {"what": "commonest", "why": "a bare table of ice"}
+ ],
+ "warps": [
+  {"x": 13, "y": 15, "name": "perch"}
+ ],
+ "plan": [
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOO.............OOOOOOOO",
+  "OOOOO.................OOOOOO",
+  "OOOOOO..........iiiii..OOOOO",
+  "OOOOO..........iiiiii....OOO",
+  "OOOOO............iiiii...OOO",
+  "OOOOO............iiii....OOO",
+  "OOO............iiiiiiii...OO",
+  "OOO.......................OO",
+  "OOO....iiii...............OO",
+  "OOOOO.iiiiii...........OOOOO",
+  "OOOOOiiiiiii...........OOOOO",
+  "OOOOOiiiii.............OOOOO",
+  "OOOOOO................OOOOOO",
+  "OOOOOOOO.............OOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+ ]
+}

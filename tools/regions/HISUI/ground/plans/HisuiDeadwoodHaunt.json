@@ -1,0 +1,102 @@
+{
+ "name": "HisuiDeadwoodHaunt",
+ "about": "DEADWOOD HAUNT: a tangle of lanes between dead trees on grey sand, and on the N shore two wrecks, one on her back so that one can creep under",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiDeadwood"],
+ "shelves": [
+  [[-3, 26], [-3, 40], [40, 40], [40, 27], [24, 27], [24, 28], [14, 28], [14, 26]]
+ ],
+ "stamps": [
+  {"what": "wreck on her back", "x": 5, "y": 8},
+  {"what": "wreck with a leaning mast", "x": 16, "y": 5},
+  {"what": "reef in the surf", "x": 3, "y": 1},
+  {"what": "reef in the surf", "x": 24, "y": 2},
+  {"what": "driftwood", "x": 13, "y": 10},
+  {"what": "crate", "x": 13, "y": 8},
+  {"what": "crate", "x": 24, "y": 11},
+  {"what": "barrel", "x": 25, "y": 11},
+  {"what": "crate", "x": 5, "y": 7},
+  {"what": "forked dead tree", "x": 17, "y": 29},
+  {"what": "snapped dead tree", "x": 22, "y": 18},
+  {"what": "fallen dead tree", "x": 18, "y": 24},
+  {"what": "boulder", "x": 21, "y": 12},
+  {"what": "small boulder", "x": 12, "y": 18},
+  {"what": "small boulder", "x": 6, "y": 22},
+  {"what": "small boulder", "x": 27, "y": 16},
+  {"what": "fog", "x": 10, "y": 10},
+  {"what": "broad dead tree", "x": 1, "y": 29},
+  {"what": "forked dead tree", "x": 10, "y": 30},
+  {"what": "broad dead tree", "x": 13, "y": 30},
+  {"what": "forked dead tree", "x": 21, "y": 31},
+  {"what": "broad dead tree", "x": 25, "y": 29},
+  {"what": "forked dead tree", "x": 29, "y": 30},
+  {"what": "boulder", "x": 8, "y": 28},
+  {"what": "small boulder", "x": 19, "y": 32},
+  {"what": "thin fog", "x": 9, "y": 15},
+  {"what": "thin fog", "x": 22, "y": 24},
+  {"what": "thin fog", "x": 17, "y": 21},
+  {"what": "sign", "x": 5, "y": 12},
+  {"what": "pebbles", "x": 15, "y": 12},
+  {"what": "pebbles", "x": 27, "y": 21},
+  {"what": "small boulder", "x": 0, "y": 9},
+  {"what": "small boulder", "x": 31, "y": 24}
+ ],
+ "exits": [
+  {"side": "left", "from": 11, "to": 22},
+  {"side": "right", "from": 9, "to": 22}
+ ],
+ "people": [
+  {"x": 4, "y": 17, "who": "HIKER", "faces": "right"},
+  {"x": 26, "y": 14, "who": "SINNOH_PSYCHIC_F", "faces": "left"}
+ ],
+ "items": [
+  {"x": 8, "y": 12, "item": "PEARL"},
+  {"x": 15, "y": 11, "item": "REVIVE"},
+  {"x": 23, "y": 11, "item": "SUPER_POTION"},
+  {"x": 13, "y": 25, "item": "ETHER"}
+ ],
+ "hidden": [
+  {"x": 8, "y": 9, "item": "BIG_PEARL"},
+  {"x": 24, "y": 25, "item": "NUGGET"}
+ ],
+ "signs": [
+  {"x": 5, "y": 12, "name": "haunt-post"}
+ ],
+ "marks": {"wreck-1": [8, 12], "wreck-2": [19, 12], "crate-1": [13, 9], "crate-2": [24, 12], "crate-3": [5, 8], "alpha-dusknoir": [20, 18], "gengar-home": [10, 23], "unown-z": [23, 25], "wisp-1": [9, 17], "duskull": [21, 15], "duskclops": [9, 20], "chatot": [22, 22], "staravia": [17, 13]},
+ "plan": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwww~~~~~~wwwwwwwww",
+  "wwwwwwwwwwwww~~~~~~~~~~~~wwwwwww",
+  "w~~~~~wwwww~~~~~ggggggg~~wwwwwww",
+  "gg~~~~~~~~~~~~~ggggggggg~~www~~w",
+  "gggggg~~~~~gggggggggggggg~~~~~ww",
+  "gggggggggggggggggggggggggg~~~~~w",
+  "bbbbggggggggggggggggggggggggbbbb",
+  "bbbbggggggggggggggggggggggggbbbb",
+  "bbbbbgggggggggggggggggggggggbbbb",
+  "bbbbggggggggggggggggggggggggbbbb",
+  "bbbbgggggggggTTggggggggggggbbbbb",
+  "bbbbbbgTTTTggTTggg:::gggTTbbbbbb",
+  "bbbbbbgTTTTgggggg:::::::TTgbbbbb",
+  "bbbbbggTTggggTTTTg::::::TTggbbbb",
+  "bbbbgggTTggggTTTTg::::::TTggbbbb",
+  "bbbbggg:::::gggTTggggggggTTgbbbb",
+  "bbbbbbg:::::gggTTggggggggTTbbbbb",
+  "bbbbbgg::::::gggTTTTggggTTbbbbbb",
+  "bbbbggggg::gggggTTTT::ggTTggbbbb",
+  "bbbbgggTTggTTTTgggg:::::gTTgbbbb",
+  "bbbbgggTTggTTTTggggg:::::TTgbbbb",
+  "bbbbgg::::gTTggTTgggg:::gTTgbbbb",
+  "bbbbg::::::TTggTTggggggggTTgTTgg",
+  "ggggggggggggggggggggggggggggTTgg",
+  "gggggggggggggggggggggggggggggggg",
+  "..............gggggggggggggggggg",
+  "................................",
+  "................................",
+  "....................,,,,........",
+  "...,,,,,........................",
+  "....,,,,,.......................",
+  "................................"
+ ]
+}

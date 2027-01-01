@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_HIGHLANDS_CAMP","spots":{"camp-fire":[23,11],"fly-landing":[17,13],"gully":[14,12],"laventon":[26,12],"supply-clerk":[29,10],"wisp-1":[9,20],"luxio":[6,17],"parasect":[13,18],"camp-post":[4,10]},"doors":{"tent-door":{"at":[[21,9]],"from":"up"}},"areas":{},"edges":{"west":{"from":7,"to":16}}}

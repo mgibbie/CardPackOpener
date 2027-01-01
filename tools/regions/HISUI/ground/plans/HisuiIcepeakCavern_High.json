@@ -1,0 +1,72 @@
+{
+ "name": "HisuiIcepeakCavern_High",
+ "about": "ICEPEAK CAVERN, the high piece: one small room with a window of clear ice, and the plain far below",
+ "kind": "cave",
+ "sheet": ["hoenn", "HisuiIceHall"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [6, 17], "name": "mat"},
+  {"what": "window of clear ice", "x": 9, "y": 3},
+  {"what": "small boulder", "x": 17, "y": 11},
+  {"what": "small boulder", "x": 5, "y": 9},
+  {"what": "small boulder", "x": 12, "y": 12},
+  {"what": "pebbles", "x": 8, "y": 10},
+  {"what": "pebbles", "x": 14, "y": 11},
+  {"what": "pebbles", "x": 6, "y": 14},
+  {"what": "pebbles", "x": 16, "y": 9},
+  {"what": "small boulder", "x": 16, "y": 12}
+ ],
+ "exits": [],
+ "items": [
+  {"x": 17, "y": 10, "item": "ICE_STONE"}
+ ],
+ "hidden": [
+  {"x": 8, "y": 12, "item": "STARDUST"}
+ ],
+ "marks": {"bergmite": [13, 10], "zorua": [15, 10], "window": [12, 8]},
+ "reasons": [
+  {"what": "open share", "why": "one small room"},
+  {"what": "screens with nobody", "why": "ground only yet"},
+  {"what": "empty rectangle", "why": "one small room"}
+ ],
+ "height": [
+  "                      ",
+  "                      ",
+  "                      ",
+  "                      ",
+  "                      ",
+  "                      ",
+  "       00000000       ",
+  "    00000000000000    ",
+  "    000000000000000   ",
+  "    0000000000000000  ",
+  "    0000000000000000  ",
+  "    0000000000000000  ",
+  "   000000000000000000 ",
+  "    0000000000000000  ",
+  "     000              ",
+  "     000              ",
+  "     000              ",
+  "     000              "
+ ],
+ "plan": [
+  "CCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCWWWWWWWWCCCCCCC",
+  "CCCCWWWWWWWWWWWWWWCCCC",
+  "CCCCWWW........WWWWCCC",
+  "CCCC..............WWCC",
+  "CCCC...............WCC",
+  "CCCC................CC",
+  "CCCW................WC",
+  "CCCW................WC",
+  "CCC..................C",
+  "CCCC................CC",
+  "CCCCC...CCCCCCCCCCCCCC",
+  "CCCCC...CCCCCCCCCCCCCC",
+  "CCCCC...CCCCCCCCCCCCCC",
+  "CCCCC...CCCCCCCCCCCCCC"
+ ]
+}

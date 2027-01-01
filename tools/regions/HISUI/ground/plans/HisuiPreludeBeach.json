@@ -1,0 +1,96 @@
+{
+ "name": "HisuiPreludeBeach",
+ "about": "PRELUDE BEACH: a half moon of pale sand between two grey heads, a long pier of grey planks into an empty sea, one boat, one shut hut; where you wake and where the ships land",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiShore"],
+ "shelves": [
+  [[4, 0], [4, 4], [9, 4], [9, 6], [17, 6], [17, 7], [28, 7], [28, 8], [34, 8], [34, 6], [36, 6], [36, 0]],
+  [[4, 0], [4, 3], [9, 3], [9, 5], [17, 5], [17, 6], [28, 6], [28, 7], [34, 7], [34, 5], [36, 5], [36, 0]],
+  [[9, 0], [9, 2], [14, 2], [14, 3], [24, 3], [24, 4], [30, 4], [30, 2], [33, 2], [33, 0]],
+  [[9, 0], [9, 1], [14, 1], [14, 2], [24, 2], [24, 3], [30, 3], [30, 1], [33, 1], [33, 0]],
+  [[7, 29], [7, 30], [5, 30], [5, 32], [8, 32], [8, 34], [12, 34], [12, 31], [10, 31], [10, 29]],
+  [[7, 29], [7, 30], [5, 30], [5, 31], [8, 31], [8, 33], [12, 33], [12, 31], [10, 31], [10, 29]],
+  [[28, 39], [28, 37], [30, 37], [30, 35], [34, 35], [34, 34], [39, 34], [39, 35], [44, 35], [44, 39]]
+ ],
+ "stamps": [
+  {"what": "fishing boat", "x": 11, "y": 15},
+  {"what": "hut", "x": 33, "y": 14},
+  {"what": "lamp", "x": 31, "y": 18},
+  {"what": "barrel on pier", "x": 7, "y": 19},
+  {"what": "crate on pier", "x": 6, "y": 22},
+  {"what": "crate on pier", "x": 7, "y": 22},
+  {"what": "lamp on pier", "x": 6, "y": 19},
+  {"what": "barrel", "x": 32, "y": 19},
+  {"what": "crate", "x": 37, "y": 18},
+  {"what": "sacks", "x": 37, "y": 17},
+  {"what": "rowing boat", "x": 30, "y": 29},
+  {"what": "nets hung up to dry", "x": 32, "y": 21},
+  {"what": "bush", "x": 38, "y": 26},
+  {"what": "bush", "x": 9, "y": 31},
+  {"what": "driftwood", "x": 24, "y": 9},
+  {"what": "dune", "x": 35, "y": 11},
+  {"what": "great boulder", "x": 26, "y": 28},
+  {"what": "pebbles", "x": 24, "y": 31},
+  {"what": "small boulder", "x": 29, "y": 27},
+  {"what": "sign", "x": 40, "y": 9},
+  {"what": "dune", "x": 29, "y": 14}
+ ],
+ "exits": [
+  {"side": "right", "from": 10, "to": 17}
+ ],
+ "signs": [
+  {"x": 40, "y": 9, "name": "beach-board"}
+ ],
+ "items": [
+  {"x": 40, "y": 27, "item": "POTION"}
+ ],
+ "hidden": [
+  {"x": 23, "y": 11, "item": "PEARL"}
+ ],
+ "people": [
+  {"x": 29, "y": 21, "who": "SAILOR", "faces": "right"}
+ ],
+ "marks": {"wake": [38, 14], "eaves-hut": [34, 19], "pier-end": [6, 21], "ship": [13, 20], "captain": [29, 21], "kamado": [9, 21], "miki": [36, 20], "chimecho": [35, 19], "wisp-1": [39, 33], "drifloon": [37, 23]},
+ "plan": [
+  "wwww.......TT..TTTT.TT.TT.TTTT.......TTTTTTTT",
+  "wwww...........TTTT.TT....TTTT.......TTTTTTTT",
+  "wwww..................................TTTTTT.",
+  "wwww..................................TTTTTT.",
+  "wwww.................................TTTTTTTT",
+  "wwwwwwwww............................TTTTTTTT",
+  "wwwwwwwww.............................TTTT...",
+  "wwwwwwwwwwww~~~~~.....................TTTT.TT",
+  "wwwwwwwwww~~~~~~~~~bbbbbbbbb...............TT",
+  "wwwwwwwwwww~~~~~~~~~~bbbbbbbbbbbbbbbbbb......",
+  "wwwwwwwwwwwwww~~~~~~~~bbbb;;;;;;bbbbbbbbbbbbb",
+  "wwwwwwwwwwwwwwww~~~~~~bbbbb;;;;;;bbbbbbbbbbbb",
+  "wwwwwwwwwwwwwwwwww~~~~~~bbbb;;;bbbbbbbbbbbbbb",
+  "wwwwwwwwwwwwwwwwww~~~~~~~~bbbbbbbbbbbbbbbbbbb",
+  "wwwwwwwwwwwwwwwwwwww~~~~~~~bbbbbbbbbbbbbbbbbb",
+  "wwwwwwwwwwwwwwwwwwwww~~~~~~bbbbbbbbbbbbbbbbbb",
+  "wwwwwwwwwwwwwwwwwwwww~~~~~~~bbbbbbbbbbbbbbbbb",
+  "wwwwwwwwwwwwwwwwwwwwwww~~~~~bbbbbbbbbbbbbbbbb",
+  "wwwww====wwwwwwwwwwwwwww~~~~~bbbbbbbbbb......",
+  "wwwww====wwwwwwwwwwwwwww~~~~~bbbbbbbbb...TTTT",
+  "wwwww==========================bbbbbbb...TTTT",
+  "wwwww==========================bbbbbb..,,,.TT",
+  "wwwww==========================bbbbb..,,,,.TT",
+  "wwwww====wwwwwwwwwwwwww~~~~~bbbbbbbb..,,,,.TT",
+  "wwwwwwwwwwwwwwwwwwwwww~~~~~bb;;;bbbbb.,,,TTTT",
+  "wwwwwwwwwwwwwwwwwwww~~~~~~~bbb;;;;;bbb.,.TTTT",
+  "wwwwwwwwwwwwwwwwwwww~~~~~~bbb;;;;;;bbb...TTTT",
+  "wwwwwwwwwwwwwwwwwwwww~~~~~bbbbb;;;bbb....TTTT",
+  "wwwwwwwwwwwwwwwwwwww~~~~~bbbbbbbbbb...,,,..TT",
+  "wwwwwwww..wwwwwwww~~~~~~~bbbbbbbbbb..,,,,,TT.",
+  "wwwwww....wwwwwww~~~~~~bbbbbbbbbbb..,,,,,,TT.",
+  "wwwwww......www~~~~~~~bbbbbbbbbbb...,,,,,..TT",
+  "wwwwwwwww...www~~~~~~~bbbb;;;;bbb....,,,,TTTT",
+  "wwwwwwwww...w~~~~~~~bbbbb;;;;;;b......,,.TTTT",
+  "wwwwwwwwwwwww~~~~~~~~bbbb;;;;bb............TT",
+  "wwwwwwwwwwwwwww~~~~~~~~bbbbbbb...............",
+  "wwwwwwwwwwwwwwww~~~~~~~~~bbbbb......TT.......",
+  "wwwwwwwwwwwwwwwww~~~~~~~~~bb...TTTT.TTTTTTTT.",
+  "wwwwwwwwwwwwwwwwwww~~~~~~~~b...TTTTTT.TTTTTT.",
+  "wwwwwwwwwwwwwwwwwwww~~~~~~~~.......TT........"
+ ]
+}

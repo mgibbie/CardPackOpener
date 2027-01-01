@@ -1,0 +1,63 @@
+{
+ "name": "HisuiTempleOfSinnoh_FarEnd",
+ "about": "TEMPLE OF SINNOH, the far end, whole: a round floor with a golden wheel in it, and nothing but sky behind",
+ "kind": "wild place",
+ "sheet": ["hoenn", "HisuiTempleend"],
+ "walls": false,
+ "stamps": [
+  {"what": "round end of the floor", "x": 12, "y": 6},
+  {"what": "stair of light (~)", "x": 21, "y": 0, "name": "light-stair"},
+  {"what": "golden wheel in the floor", "x": 18, "y": 9},
+  {"what": "huge column", "x": 18, "y": 18},
+  {"what": "huge column", "x": 24, "y": 18},
+  {"what": "huge column", "x": 9, "y": 16},
+  {"what": "huge column", "x": 33, "y": 16},
+  {"what": "bank of cloud", "x": 2, "y": 3},
+  {"what": "bank of cloud", "x": 39, "y": 9},
+  {"what": "bank of cloud", "x": 1, "y": 13},
+  {"what": "bank of cloud", "x": 35, "y": 2}
+ ],
+ "exits": [
+  {"side": "down", "from": 21, "to": 23}
+ ],
+ "marks": {"volo": [22, 8], "wheel": [22, 13]},
+ "areas": {"choke-volo": [21, 6, 23, 6]},
+ "reasons": [
+  {"what": "open share", "why": "a great bare floor"},
+  {"what": "screens with nobody", "why": "a great bare floor"},
+  {"what": "empty rectangle", "why": "a great bare floor"},
+  {"what": "longest straight edge", "why": "a great bare floor"},
+  {"what": "longest tree edge", "why": "a great bare floor"},
+  {"what": "commonest", "why": "a great bare floor"},
+  {"what": "different tiles", "why": "a great bare floor"},
+  {"what": "way, width", "why": "a great bare floor"},
+  {"what": "dull", "why": "a great bare floor"},
+  {"what": "turns per", "why": "a great bare floor"}
+ ],
+ "plan": [
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#####################OOOOOOOOOOOOO",
+  "OOOOOOOOOOOO#G#################G#OOOOOOOOOOOOO",
+  "OOOOOOO######G#################G######OOOOOOOO",
+  "OOOOOOO######GGGGG#########GGGGG######OOOOOOOO",
+  "OOOOOOO###############################OOOOOOOO",
+  "OOOOOOO###############################OOOOOOOO",
+  "OOOOOOO###############################OOOOOOOO",
+  "OOOOOOOOOOOOOOOOOO#########OOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOO#########OOOOOOOOOOOOOOOOOOO"
+ ]
+}
