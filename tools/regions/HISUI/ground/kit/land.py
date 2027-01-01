@@ -190,6 +190,11 @@ class Land(Base):
                 for (a, b), (d, e) in zip(n, n[1:] + n[:1]):
                     if a == d and min(b, e) <= y < max(b, e) and x < a: k = not k
                 if k and s.g[y][x] in on: s.g[y][x] = c
+    def far(s, c, cx, cy, rx, ry, seed=1, on='w', off=2, power=2.3):
+        """a patch of c on open `on` alone, that keeps `off` cells away from all else: the dark deep, weed"""
+        t = Land(s.w, s.h, '-'); t.blob('#', cx, cy, rx, ry, seed, '-', power)
+        ok = [(x, y) for y in range(s.h) for x in range(s.w) if t.g[y][x] == '#' and all(s.g[v][u] in on + c for v in range(y - off, y + off + 1) for u in range(x - off, x + off + 1) if s.cells(u, v))]
+        for x, y in ok: s.g[y][x] = c
     def tall(s, shelves, gaps=()):
         """for extra=: cliffs drawn at their true height, and yet one level for all ground, so that borders fit. gaps: [(x0, y0, x1, y1)] where a shelf runs
         down to the shore and has no rock"""
@@ -212,6 +217,7 @@ class Land(Base):
                 while e < s.w and (s.g[y][e] in 'w~p') == (s.g[y][x] in 'w~p'): e += 1
                 if s.g[y][x] not in 'w~p': runs.append([x, y, e - 1, y, 3])
                 x = e
+        for a, b, c, d in gaps: runs += [[x, y, x, y, 0] for y in range(b, d + 1) for x in range(a, c + 1) if s.g[y][x] not in 'w~p']     # a tile between two levels, as stairs are
         return {'height': [''.join('%x' % v for v in deep[y]) for y in range(s.h)], 'levels': runs}
     def flat(s, shelves):
         """one level for the whole map, though cliffs are drawn on it: for a map whose borders lie at both ends of a climb (every border has the ground's own
@@ -268,6 +274,10 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
         return base
     for x, y in [(x, y) for y in range(M.h) for x in range(M.w) if M.g[y][x] == ';' and any(M.cells(u, v) and M.g[v][u] in '~wo' for v in (y - 1, y, y + 1) for u in (x - 1, x, x + 1))]: M.g[y][x] = 'b'
     cover, flat = set(), set()
+    for q in list(s):         # what stands in the open sea stands in nothing else: not in shallows, not in the deep
+        if 'reef in the surf' in q['what'] or 'needle of rock in the sea' in q['what']:
+            w, h, _ = big.get(q['what'], (1, 1, (0, 0)))
+            if any(not M.cells(u, v) or M.g[v][u] != 'w' for v in range(q['y'], q['y'] + h) for u in range(q['x'], q['x'] + w)): s.remove(q)
     need = {(p[0] + i, p[1]) for g in (people, items, hidden, signs) for p in g for i in (0,)} | {tuple(v[:2]) for v in (marks or {}).values()}
     for e in ex: need |= {{'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[e['side']] for i in range(e['from'], e['to'] + 1)}
     for q in s:
@@ -292,7 +302,7 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
             n = M.h if side in ('left', 'right') else M.w; open_ = [(e['from'], e['to']) for e in ex if e['side'] == side] + [(p, q) for v, p, q in loose if v == side] + [(r['from'], r['to']) for r in a.get('rivers', []) if r['side'] == side]
             for i in range(n):
                 x, y = {'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[side]
-                if any(p <= i <= q for p, q in open_) or (x, y) in cover or M.g[y][x] in 'TWnCRKpwVHI' + crowns: continue
+                if any(p <= i <= q for p, q in open_) or (x, y) in cover or M.g[y][x] in 'TWnCRKpwVHIlD' + crowns: continue
                 dx, dy = {'left': (1, 1), 'right': (-1, 1), 'up': (1, 1), 'down': (1, -1)}[side]
                 four = [(x, y), (x + dx, y), (x, y + dy), (x + dx, y + dy)]
                 near = {(p[0], p[1]) for g in (people, items, hidden, signs) for p in g} | {tuple(v) for v in (marks or {}).values()}
