@@ -1,0 +1,92 @@
+{
+ "name": "PaldeaHome",
+ "about": "a kitchen that is the whole house: a laid table, a stove of blue tiles, a bed in the corner",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "kitchen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "bed",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "what": "table laid for two on carpet",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "chair on carpet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "what": "chair on carpet",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "standing lamp",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {}
+}

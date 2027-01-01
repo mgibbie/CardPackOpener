@@ -1,0 +1,38 @@
+{
+ "name": "PaldeaTreasureShrine",
+ "about": "the shrine of a treasure: a round hollow, a ring of eight stakes, a pedestal with nothing on it that one can see",
+ "kind": "cave",
+ "sheet": ["hoenn", "PaldeaShrine"],
+ "walls": false,
+ "stamps": [
+  {"what": "way out", "door": [7, 13], "name": "mat"},
+  {"what": "round light on the pedestal", "x": 5, "y": 4},
+  {"what": "pedestal", "x": 7, "y": 5},
+  {"what": "stake in the floor", "x": 4, "y": 6},
+  {"what": "stake in the floor", "x": 12, "y": 6},
+  {"what": "stake in the floor", "x": 3, "y": 8},
+  {"what": "stake in the floor", "x": 13, "y": 8},
+  {"what": "stake in the floor", "x": 6, "y": 4},
+  {"what": "stake in the floor", "x": 10, "y": 4},
+  {"what": "stake in the floor", "x": 5, "y": 9},
+  {"what": "stake in the floor", "x": 11, "y": 9}
+ ],
+ "exits": [],
+ "marks": {"pedestal": [8, 9]},
+ "plan": [
+  "CCCCCCCWWWCCCCCCC",
+  "CCCWWWWWWWWWWWCCC",
+  "CCCWWWW...WWWWWCC",
+  "CCW...........WWC",
+  "CCW............WW",
+  "CC..............W",
+  "WW...............",
+  "WW...............",
+  ".................",
+  ".................",
+  "C................",
+  "CCC...........CCC",
+  "CCCC.........CCCC",
+  "CCCCCCC...CCCCCCC"
+ ]
+}

@@ -2,7 +2,7 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-22 maps, 9 under the sky and 13 inside, on 19 plans; 10 joins, 14 doors, 14 necks for 10 chokes, 11 sets.
+22 maps, 9 under the sky and 13 inside, on 19 plans; 10 joins, 14 doors, 14 necks for 10 chokes, 10 sets.
 
 ## Ways that wait for land without maps
 
@@ -34,14 +34,13 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
 - `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
-- `PaldeaInHomes`: NOT DRAWN YET. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_StudyHouse.
-- `PaldeaInVilla`: NOT DRAWN YET. On it: CaboPoco_NemonasHouse.
-- `PaldeaInLab`: NOT DRAWN YET. On it: LighthouseLab.
+- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse.
+- `PaldeaInVilla`: NEMONA's villa: white slabs, dark panels, a red carpet. On it: CaboPoco_NemonasHouse.
+- `PaldeaInLab`: the laboratory in the lighthouse: grey slabs, steel, a dead screen. On it: LighthouseLab.
 - `PaldeaValley`: SOUTH PROVINCE, AREA ONE: the green valley, its lakes and the stair road. On it: Valley, StairRoad, ValleyLakes.
 - `PaldeaLosPlatos`: LOS PLATOS: a bow of cobbles between cream houses, plane trees, a duck pond. On it: LosPlatos.
 - `PaldeaRuins`: the ruins by the river mouth: columns, an arch, a sunken court with the old door. On it: ValleyRuins.
 - `PaldeaShrine`: NOT DRAWN YET. On it: ValleyRuins_GrasswitherShrine.
-- `PaldeaInCafe`: NOT DRAWN YET. On it: LosPlatos_Cafe.
 
 ## Choices that are the owner's, and what stands here
 
@@ -154,7 +153,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaLosPlatos_FarmersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 3). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
   - doors: `mat` to LOS_PLATOS `farmers-house-door`
   - holds: the same room
-- **PaldeaLosPlatos_Cafe** (shop, 13 x 10, `PaldeaInCafe`, opens after step 3). Remember: a long counter with a coffee machine like an engine.
+- **PaldeaLosPlatos_Cafe** (shop, 13 x 10, `PaldeaInHomes`, opens after step 3). Remember: a long counter with a coffee machine like an engine.
   - doors: `mat` to LOS_PLATOS `cafe-door`
   - holds: a counter with cups, three round tables, a board with the meals of the day
   - spots: `keeper`

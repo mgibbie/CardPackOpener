@@ -1,0 +1,155 @@
+{
+ "name": "PaldeaLighthouseLab",
+ "about": "the laboratory in the lighthouse: a dead screen as wide as the wall with a child's drawing on its frame, a bed and toys behind a curtain",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInLab",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWW",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "......mmmmmmmm......",
+  "......mmmmmmmm......",
+  "......mmmmmmmm......",
+  "......mmmmmmmm......",
+  "......mmmmmmmm......",
+  "......mmmmmmmm......",
+  "....................",
+  "...................."
+ ],
+ "stamps": [
+  {
+   "what": "dead screen",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "curtain",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "console",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "what": "console",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "what": "bed",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "what": "toys",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "what": "toys",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "what": "basket with a blanket",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "what": "table with books",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "chair",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "what": "stool",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "what": "standing lamp",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "standing lamp",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "what": "table with books",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "what": "chair",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "what": "plant",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "what": "mat",
+   "x": 9,
+   "y": 13,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "arven": [
+   9,
+   5
+  ],
+  "screen": [
+   9,
+   2
+  ],
+  "drawing": [
+   7,
+   2
+  ]
+ }
+}
