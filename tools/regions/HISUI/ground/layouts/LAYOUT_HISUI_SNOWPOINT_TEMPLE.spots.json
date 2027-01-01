@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_SNOWPOINT_TEMPLE","spots":{"balloon-man":[39,23],"sabi":[23,17],"gaeric":[26,17],"zeke":[34,22],"snover":[5,24],"sneasel":[46,21],"wisp-1":[41,6],"temple-post":[20,23]},"doors":{"gate":{"at":[[24,14]],"from":"up"}},"areas":{},"edges":{"west":{"from":13,"to":24},"south":{"from":30,"to":37}}}
