@@ -33,7 +33,7 @@ Short answers to what a builder has to know first. The reasons are in the sectio
 ---
 
 ## What stands
-The people, trainers and story are written: `tools/regions/HISUI` (111 places, 168 maps, 41 story steps). The region is still shut (`open: false`).
+The people, trainers and story are written: `tools/regions/HISUI` (111 places, 168 maps, 41 story steps). The region is open to everyone who has won SINNOH's League.
 `hisui_story_test`, `hisui_ground_test`, `hisui_legends_test` and the eight `hisui_walk_*` hold it. Where these notes left a choice open:
 
 - **Journey.** You come by ship to PRELUDE BEACH with your own team, and choose one of LAVENTON's three on top of it. The five lords' STARS stand in the badge case; the second dragon of the TEMPLE is the crown.

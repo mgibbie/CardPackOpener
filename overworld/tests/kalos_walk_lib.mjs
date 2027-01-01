@@ -225,7 +225,7 @@ export class Kalos extends Walker {
 				const g = window.__ow, text = g.cutscene.blocking && d.blocking && !window.__hold ? (d.pages || []).flat().join(' ') : '';
 				if (text && text !== last) {
 					last = text; const at = String(g.cutscene.runningLabels()[0] || 'x').replace(/_EventScript_/, '-').replace(/[^\w-]/g, ''), n = shot[at] = (shot[at] || 0) + 1;
-					if (n === 1 || n % 3 === 0) { window.__hold = 'scene'; for (let i = 0; i < 60 && d.revealed < 90; i++) await new Promise(r => requestAnimationFrame(r)); await window.__snap('s_' + at.replace(/^(Kalos|Alola|Galar)/, '') + '_' + String(n).padStart(2, '0')); window.__hold = false; }
+					if (n === 1 || n % 3 === 0) { window.__hold = 'scene'; for (let i = 0; i < 60 && d.revealed < 90; i++) await new Promise(r => requestAnimationFrame(r)); await window.__snap('s_' + at.replace(/^(Kalos|Alola|Galar|Hisui)/, '') + '_' + String(n).padStart(2, '0')); window.__hold = false; }
 				}
 				requestAnimationFrame(look);
 			}; look();
