@@ -298,13 +298,13 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-56 maps, 16 under the sky and 40 inside, on 49 plans; 19 necks for 13 chokes. Sizes in tiles, a screen is 15 x 10.
+69 maps, 21 under the sky and 48 inside, on 56 plans; 21 necks for 13 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
 ### SOUTH PROVINCE
 
-22 maps, 9 under the sky.
+26 maps, 12 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -320,7 +320,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | LighthouseLab | 20 x 14 | a dead screen as wide as the wall, and a child's drawing stuck to its frame | door LighthouseHill | 25 | - |
 | Valley | 60 x 60 | a creek with a white stone bridge, and the crater's first step blue behind the roofs of LOS PLATOS; a green bowl with a creek across it from NW to SE, the road round a pond, low hills W and E | S LighthouseHill, N LosPlatos, E ValleyLakes, E ValleyRuins | 3 | 6 `katy` to area-four |
 | LosPlatos | 30 x 30 | a bow of cobbles round a duck pond, and a red CENTER under the plane trees; one street bent like a bow, a pond in its bend | S Valley, N StairRoad, door LosPlatos_GrandmothersHouse, door LosPlatos_BakersHouse, door LosPlatos_PottersHouse, door LosPlatos_FarmersHouse, door LosPlatos_Cafe, door LosPlatos_StudyHouse | 3 | - |
-| StairRoad | 50 x 40 | three terraces with a cypress at each corner, and the white causeway to the city above them; three steps of a giant, the road crossing from side to side | S LosPlatos, N Mesagoza | 3 | 4 `nemona2` to Mesagoza; 5 `treasure` to area-two-south |
+| StairRoad | 50 x 40 | three terraces with a cypress at each corner, and the white causeway to the city above them; three steps of a giant, the road crossing from side to side | S LosPlatos, N Mesagoza, W AreaTwoSouth | 3 | 4 `nemona2` to Mesagoza; 5 `treasure` to AreaTwoSouth |
 | ValleyLakes | 60 x 50 | a waterfall that comes over the north cliff into three ponds, one below the other; three ponds like a string of beads from N to SE, meadows between them | W Valley, S ValleyRuins | 3 | 9 `klawf` to area-five; 8 `giacomo` to area-three-south |
 | ValleyRuins | 50 x 30 | a square of old columns before a shut door in the cliff; a tongue of meadow between a river mouth and a beach, the ruin on its back | W Valley, N ValleyLakes, door ValleyRuins_GrasswitherShrine | 3 | 9 `klawf` to grasswither-shrine-door; 23 `dondozo` to sea-ruins |
 | ValleyRuins_GrasswitherShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door ValleyRuins | 9 | - |
@@ -330,6 +330,10 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | LosPlatos_FarmersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
 | LosPlatos_Cafe | 13 x 10 | a long counter with a coffee machine like an engine | door LosPlatos | 3 | - |
 | LosPlatos_StudyHouse | 12 x 10 | a wall of maps of the crater, and a telescope that points at it | door LosPlatos | 3 | - |
+| AreaTwo | 60 x 46 | a red CENTER at the end of the city's bridge, a fall behind it, stubble as far as one sees; a broad slope between a cliff N and a river E, the road bending S across it | E Mesagoza, N League, W Cortondo, S AreaTwoSouth | 5 | 23 dondozo to League |
+| AreaTwoSouth | 60 x 50 | a press house in the middle of olives that stand like soldiers; two low terraces of olives over a river, a causeway S | E StairRoad, N AreaTwo, W AreaTwoOrchard, door AreaTwoSouth_PressHouse | 5 | 6 `katy` to area-four-north |
+| AreaTwoOrchard | 60 x 46 | the Grand Olive Orchard: terrace over terrace of old silver trees; three terraces that step down to a river bent round their foot | E AreaTwoSouth, N Cortondo | 5 | 6 `katy` to west-bridge |
+| AreaTwoSouth_PressHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door AreaTwoSouth | 5 | - |
 
 ### MESAGOZA
 
@@ -337,7 +341,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
-| Mesagoza | 80 x 50 | a fountain on a white square between blue and orange roofs, and a bridge of white stone out of every gate; a half-round city in a moat: one avenue from the south bridge to the stair, one street from the west bridge to the east one, a place with a star in the SE | S StairRoad, N MesagozaStair, door Mesagoza_Bakery, door Mesagoza_Deli, door Mesagoza_DelibirdPresents, door Mesagoza_ChanseySupply, door Mesagoza_Boutique, door Mesagoza_HairSalon, door Mesagoza_WestFlat, door Mesagoza_EastFlat, door Mesagoza_SandwichBar, door Mesagoza_Court | 4 | 5 `treasure` to area-two; 8 `giacomo` to area-three; 24 `league` to court-door |
+| Mesagoza | 80 x 50 | a fountain on a white square between blue and orange roofs, and a bridge of white stone out of every gate; a half-round city in a moat: one avenue from the south bridge to the stair, one street from the west bridge to the east one, a place with a star in the SE | S StairRoad, N MesagozaStair, W AreaTwo, door Mesagoza_Bakery, door Mesagoza_Deli, door Mesagoza_DelibirdPresents, door Mesagoza_ChanseySupply, door Mesagoza_Boutique, door Mesagoza_HairSalon, door Mesagoza_WestFlat, door Mesagoza_EastFlat, door Mesagoza_SandwichBar, door Mesagoza_Court | 4 | 5 `treasure` to AreaTwo; 8 `giacomo` to area-three; 24 `league` to court-door |
 | MesagozaStair | 50 x 50 | the longest stair in the land, white, between banners and orange trees; five terraces of dressed stone, the stair up their middle, gardens to both sides | S Mesagoza, N Academy, door LeagueCave | 4 | - |
 | Mesagoza_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
 | Mesagoza_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
@@ -373,11 +377,27 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | LeagueCave | 30 x 30 | a wall of red rock with light at its top, and holds that somebody has chalked; a hook: a passage W from the city's tunnel, then N to a sheer face | door League, door MesagozaStair, a cliff inside | 4 | 23 dondozo to top |
-| League | 40 x 40 | a vault of glass at the end of a white avenue, and cypresses like a guard of honour; a straight avenue on a green shelf between clipped hedges, a ring of paving round the middle | door League_Hall, door LeagueCave, league-south by cliff | 23 | 23 dondozo to league-south |
+| League | 40 x 40 | a vault of glass at the end of a white avenue, and cypresses like a guard of honour; a straight avenue on a green shelf between clipped hedges, a ring of paving round the middle | S AreaTwo, door League_Hall, door LeagueCave | 23 | - |
 | League_Hall | 17 x 12 | a BALL of gold in a lilac floor, and a very quiet desk | door League_InterviewRoom, door League_BattleRoom, door League | 23 | - |
 | League_InterviewRoom | 11 x 9 | one chair, a long desk, and no clock | door League_Hall | 23 | - |
 | League_BattleRoom | 21 x 15 | one great floor for four masters, who come in by turns | door League_Roof, door League_Hall | 23 | - |
 | League_Roof | 20 x 18 | a battle court under nothing but the sky; a square of white stone with a balustrade round it | door League_BattleRoom | 23 | - |
+
+### CORTONDO
+
+9 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Cortondo | 50 x 40 | a mill over a green GYM, and everywhere barrels of olives; a market street below, a square above it, one flight of steps between | E AreaTwo, S AreaTwoOrchard, door Cortondo_Gym, door Cortondo_Bakery, door Cortondo_Deli, door Cortondo_Patisserie, door Cortondo_MillersHouse, door Cortondo_PickersHouse, door Cortondo_CoopersHouse | 5 | - |
+| Cortondo_Gym | 17 x 13 | a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of | door Cortondo_OliveRun, door Cortondo | 5 | - |
+| Cortondo_OliveRun | 20 x 40 | a run between dry walls, and at its end a basket for a fruit as big as a cart; a long walled run that bends four times, one way in, in the S | door Cortondo_Gym | 5 | - |
+| Cortondo_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Cortondo | 5 | - |
+| Cortondo_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Cortondo | 5 | - |
+| Cortondo_Patisserie | 13 x 10 | KATY's own cakes, honey-yellow, under a bell of glass | door Cortondo | 5 | - |
+| Cortondo_MillersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cortondo | 5 | - |
+| Cortondo_PickersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cortondo | 5 | - |
+| Cortondo_CoopersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Cortondo | 5 | - |
 
 ### Choices that are the owner's
 

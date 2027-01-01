@@ -94,13 +94,12 @@
   {"what": "sign", "x": 36, "y": 43},
   {"what": "sign", "x": 7, "y": 28},
   {"what": "sign", "x": 72, "y": 28},
-  {"what": "sign", "x": 52, "y": 35},
-  {"what": "small boulder", "x": 5, "y": 0},
-  {"what": "small boulder", "x": 74, "y": 0}
+  {"what": "sign", "x": 52, "y": 35}
  ],
  "exits": [
   {"side": "down", "from": 39, "to": 41},
-  {"side": "up", "from": 37, "to": 42}
+  {"side": "up", "from": 37, "to": 42},
+  {"side": "left", "from": 24, "to": 26}
  ],
  "people": [
   {"x": 33, "y": 24, "who": "GENTLEMAN", "faces": "right"},
@@ -134,8 +133,8 @@
  "marks": {"west-center": [25, 35], "east-center": [66, 22], "fountain": [39, 26]},
  "areas": {"choke-treasure-west": [1, 24, 1, 26], "choke-giacomo-east": [77, 24, 77, 26], "choke-league": [58, 35, 58, 35]},
  "plan": [
-  "ppppp.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT########TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ppppp",
-  "ppppp.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT########TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ppppp",
+  "ppppp.TTTTTTTTTTTTTTTTTTTTTTTTTTTT..########..TTTTTTTTTTTTTTTTTTTTTTTTTTTT.ppppp",
+  "ppppp.TTTTTTTTTTTTTTTTTTTTTTTTTTTT..########..TTTTTTTTTTTTTTTTTTTTTTTTTTTT.ppppp",
   "ppppp..TT....TT......TT......TT.....########...TT......TT......TT......TT..ppppp",
   "ppppp..TT....TT......TT......TT.....########...TT......TT......TT......TT..ppppp",
   "ppppp...qqqqqqqqqqqqqqqqqqqqqqqqqq...######....qqqqqqqqqqqqqqqqqqq.........ppppp",

@@ -2,19 +2,18 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-56 maps, 16 under the sky and 40 inside, on 49 plans; 13 joins, 45 doors, 19 necks for 13 chokes, 16 sets.
+69 maps, 21 under the sky and 48 inside, on 56 plans; 20 joins, 54 doors, 21 necks for 13 chokes, 19 sets.
 
 ## Ways that wait for land without maps
 
 - `sea-capo`: PaldeaCaboPoco, left 35 to 37, water; after `dondozo` to South Paldean Sea. between two reefs in the SW corner
-- `area-two-south`: PaldeaStairRoad, left 20 to 24, grass; after `treasure` to South Province, Area Two. the green land bridge NW; a guard of the Academy until the Treasure Hunt
-- `area-four`: PaldeaValley, left 30 to 34, grass; after `katy` to South Province, Area Four. KATY's farmers keep the gate of the orchards shut
-- `area-five`: PaldeaValleyLakes, right 26 to 30, trodden earth; after `klawf` to South Province, Area Five. the stone bridge E; fallen red rocks on its far end
-- `area-three-south`: PaldeaValleyLakes, up 44 to 48, trodden earth; after `giacomo` to South Province, Area Three. the gap in the N cliff; a cart of SEGIN SQUAD stands in it
+- `area-four`: PaldeaValley, left 31 to 33, grass; after `katy` to South Province, Area Four. KATY's farmers keep the gate of the orchards shut
+- `area-five`: PaldeaValleyLakes, right 27 to 28, trodden earth; after `klawf` to South Province, Area Five. the stone bridge E; fallen red rocks on its far end
+- `area-three-south`: PaldeaValleyLakes, up 45 to 47, trodden earth; after `giacomo` to South Province, Area Three. the gap in the N cliff; a cart of SEGIN SQUAD stands in it
 - `sea-ruins`: PaldeaValleyRuins, right 20 to 22, water; after `dondozo` to South Paldean Sea. the river mouth, between two reefs
-- `area-two`: PaldeaMesagoza, left 24 to 26, white stone stairs; after `treasure` to South Province, Area Two. the west bridge; a guard of the Academy until the Treasure Hunt
 - `area-three`: PaldeaMesagoza, right 24 to 26, white stone stairs; after `giacomo` to South Province, Area Three. the east bridge; SEGIN's loudspeaker carts, chained across it
-- `league-south`: PaldeaLeague, down 8 to 12, trodden earth; after `dondozo` to South Province, Area Two. the rough cliff under the shelf, down to the bridge meadows
+- `west-bridge`: PaldeaAreaTwoOrchard, left 20 to 22, white stone stairs; after `katy` to West Province, Area One. the west bridge over the river
+- `area-four-north`: PaldeaAreaTwoSouth, down 23 to 25, white stone stairs; after `katy` to South Province, Area Four. the causeway over the river
 
 ## Chokes
 
@@ -23,7 +22,7 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 3 `arven1`: LighthouseHill `choke-arven1` (3 wide, border): ARVEN in the gap of the white rail
 - 4 `nemona2`: StairRoad `choke-nemona2` (3 wide, border): NEMONA in the middle of the causeway
 - 5 `treasure`: StairRoad `choke-treasure-south` (3 wide, border): a guard of the Academy on the land bridge; Mesagoza `choke-treasure-west` (3 wide, border): a guard of the Academy at the west gate
-- 6 `katy`: Valley `choke-katy-south` (3 wide, border): a farm gate across the track W
+- 6 `katy`: Valley `choke-katy-south` (3 wide, border): a farm gate across the track W; AreaTwoOrchard `choke-katy` (3 wide, border): an olive as big as a cart, wedged between the walls of the bridge; AreaTwoSouth `choke-katy-river` (3 wide, border): a farm gate on the causeway
 - 8 `giacomo`: ValleyLakes `choke-giacomo-south` (3 wide, border): a loudspeaker cart chained across the road; Mesagoza `choke-giacomo-east` (3 wide, border): loudspeaker carts chained across the middle of the bridge
 - 9 `klawf`: ValleyRuins `choke-klawf-shrine` (1 wide, door): the old door, which nothing but the charge that breaks rocks can open; ValleyLakes `choke-klawf-lakes` (2 wide, border): red rocks on the stone bridge
 - 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back
@@ -39,7 +38,7 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
 - `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
-- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat.
+- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse.
 - `PaldeaInVilla`: NEMONA's villa: white slabs, dark panels, a red carpet. On it: CaboPoco_NemonasHouse.
 - `PaldeaInLab`: the laboratory in the lighthouse: grey slabs, steel, a dead screen. On it: LighthouseLab.
 - `PaldeaValley`: SOUTH PROVINCE, AREA ONE: the green valley, its lakes and the stair road. On it: Valley, StairRoad, ValleyLakes.
@@ -47,11 +46,14 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaRuins`: the ruins by the river mouth: columns, an arch, a sunken court with the old door. On it: ValleyRuins.
 - `PaldeaShrine`: the four shrines of the treasures: a round hollow in red rock, a ring of stakes, an empty pedestal. On it: ValleyRuins_GrasswitherShrine, LeagueCave.
 - `PaldeaMesagoza`: MESAGOZA: honey stone, orange and blue roofs, paving, a moat. On it: Mesagoza, MesagozaStair, Mesagoza_Court.
-- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar.
+- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie.
 - `PaldeaAcademy`: the ACADEMY under the red wall of the crater. On it: Academy, Academy_Schoolyard, League_Roof.
 - `PaldeaInSchool`: the ACADEMY inside: cream walls, panels of cherry wood, boards, green carpets. On it: Academy_Hall, Academy_Upstairs, Academy_AceCourt, Academy_DirectorsOffice, Academy_Cafeteria, Academy_Store, Academy_Classroom, Academy_StaffRoom, Academy_BiologyLab, Academy_ArtRoom, Academy_HomeEconomics, Academy_NurseOffice, Academy_YourRoom, Academy_PennysRoom.
 - `PaldeaLeague`: the shelf of the LEAGUE: white paving, clipped hedges, cypresses, the red wall behind. On it: League.
 - `PaldeaInLeague`: the LEAGUE inside: lilac stone, violet panels, gold. On it: League_Hall, League_InterviewRoom, League_BattleRoom.
+- `PaldeaOrchard`: SOUTH PROVINCE, AREAS TWO and FOUR: olives in rows, stubble fields, dry walls, rivers under stone bridges. On it: AreaTwo, AreaTwoSouth, AreaTwoOrchard.
+- `PaldeaCortondo`: CORTONDO: white and ochre houses on two terraces, a mill, barrels of olives. On it: Cortondo, Cortondo_OliveRun.
+- `PaldeaInGym`: the hall that every GYM of PALDEA has: steel, a screen, a BALL in the floor. On it: Cortondo_Gym.
 
 ## Choices that are the owner's, and what stands here
 
@@ -135,9 +137,10 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### S5. the lakes, the ruins, the stair road
 
 - **PaldeaStairRoad** (field, 50 x 40, `PaldeaValley`, opens after step 3). Remember: three terraces with a cypress at each corner, and the white causeway to the city above them. Shape: three steps of a giant, the road crossing from side to side.
-  - joins: down to LOS_PLATOS, 32 to 35, offset 15, trodden earth; up to MESAGOZA, 24 to 26, offset -15, white stone stairs
+  - joins: down to LOS_PLATOS, 32 to 35, offset 15, trodden earth; up to MESAGOZA, 24 to 26, offset -15, white stone stairs; left to AREA_TWO_SOUTH, 21 to 23, offset 0, grass
   - holds: only here on this sheet: the terraces and the causeway; the road from LOS PLATOS up three terraces, a flight of steps in each face, each at another place; a CENTER at the foot of the causeway, room for a battle on the last terrace; the causeway N over a moat, 3 wide; a cliff-top track W to the land bridge; tall grass on the first two terraces; TM, HP UP on a ledge; wild: MASCHIFF, ROOKIDEE, MUDBRAY, LITLEO, SHROODLE, DEERLING; rare SPARRUFF
   - spots: `center`, `choke-nemona2`, `choke-treasure-south`, `nemona`
+  - water over the border: left 1 to 5, water that runs on, beside an open road
 - **PaldeaValleyLakes** (field, 60 x 50, `PaldeaValley`, opens after step 3). Remember: a waterfall that comes over the north cliff into three ponds, one below the other. Shape: three ponds like a string of beads from N to SE, meadows between them.
   - joins: left to VALLEY, 34 to 39, offset 20, grass; down to VALLEY_RUINS, 22 to 27, offset 0, grass
   - holds: only here on this sheet: the ponds and the fall; three ponds, each with an islet, joined by short streams; the fall in the N cliff; a road E to the stone bridge and its rocks, one N to the gap in the cliff; reeds and lily pads, tall grass at two shores; LUXURY BALL and a TM on islets, by SURF; wild: BUIZEL, CHEWTLE, PSYDUCK, SURSKIT, FLAMIGO, TADBULB; rare FLOATOY in the water
@@ -180,10 +183,12 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### M1. the lower city
 
 - **PaldeaMesagoza** (village, 80 x 50, `PaldeaMesagoza`, opens after step 4). Remember: a fountain on a white square between blue and orange roofs, and a bridge of white stone out of every gate. Shape: a half-round city in a moat: one avenue from the south bridge to the stair, one street from the west bridge to the east one, a place with a star in the SE.
-  - joins: down to STAIR_ROAD, 39 to 41, offset 15, white stone stairs; up to MESAGOZA_STAIR, 37 to 42, offset 15, worn stone slabs
+  - joins: down to STAIR_ROAD, 39 to 41, offset 15, white stone stairs; up to MESAGOZA_STAIR, 37 to 42, offset 15, worn stone slabs; left to AREA_TWO, 24 to 26, offset 4, white stone stairs
   - doors: `bakery-door` to MESAGOZA_BAKERY `mat`; `deli-door` to MESAGOZA_DELI `mat`; `delibird-presents-door` to MESAGOZA_DELIBIRD_PRESENTS `mat`; `chansey-supply-door` to MESAGOZA_CHANSEY_SUPPLY `mat`; `boutique-door` to MESAGOZA_BOUTIQUE `mat`; `hair-salon-door` to MESAGOZA_HAIR_SALON `mat`; `west-flat-door` to MESAGOZA_WEST_FLAT `mat`; `east-flat-door` to MESAGOZA_EAST_FLAT `mat`; `sandwich-bar-door` to MESAGOZA_SANDWICH_BAR `mat`; `court-door` to MESAGOZA_COURT `mat`
   - holds: a moat on three sides, a quay of white stone inside it; the south bridge, the west bridge, the east bridge; the avenue, six wide, from the south bridge over the fountain square to the foot of the stair; the long street from bridge to bridge; two CENTERs, one in the west quarter, one in the east; SE: the arcade that leads to the battle court, a star in the paving before it; market stalls in the SW, a park with a pond in the W; nine doors of shops and flats under awnings and balconies; TM128, TM019, NUGGET
   - spots: `choke-giacomo-east`, `choke-league`, `choke-treasure-west`, `east-center`, `fountain`, `west-center`
+  - seams: AREA_TWO_SOUTH: the moat of the city, a weir across it
+  - water over the border: left 6 to 23, water that runs on, beside an open road
 - **PaldeaMesagoza_Court** (roof, 24 x 20, `PaldeaMesagoza`, opens after step 24). Remember: a court for battles under the open sky, ringed by white balustrades and orange trees. Shape: a square with a balustrade in it, one gate in the S.
   - doors: `mat` to MESAGOZA `court-door`
   - holds: the battle court, 10 x 6, a balustrade round it, seats and banners; one way in and out, in the S
@@ -243,9 +248,10 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: the battle court, the vegetable beds, parasols; the red wall along the N; one way in, in the S
   - spots: `assembly`, `clive`, `penny`
 - **PaldeaLeague** (village, 40 x 40, `PaldeaLeague`, opens after step 23). Remember: a vault of glass at the end of a white avenue, and cypresses like a guard of honour. Shape: a straight avenue on a green shelf between clipped hedges, a ring of paving round the middle.
+  - joins: down to AREA_TWO, 8 to 12, offset -15, trodden earth
   - doors: `league-door` to LEAGUE_HALL `mat`; `cave-mouth` to LEAGUE_CAVE `top`
   - holds: the avenue from the cave's mouth in the S to the vault in the N, hedges and cypresses on both sides, a ring in its middle; a CENTER in the SE; the red wall along the N; TM132 behind the hall's corner
-  - spots: `center`, `climb-south-foot`, `climb-south-top`, `official`
+  - spots: `center`, `official`
 - **PaldeaLeague_Roof** (roof, 20 x 18, `PaldeaAcademy`, opens after step 23). Remember: a battle court under nothing but the sky. Shape: a square of white stone with a balustrade round it.
   - doors: `mat` to LEAGUE_BATTLE_ROOM `stairs-up`
   - holds: one floor, a balustrade, the steps down in the S
@@ -330,3 +336,67 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `stairs-up` to LEAGUE_ROOF `mat`; `mat` to LEAGUE_HALL `battle-door`
   - holds: a carpet of 13 x 8, pillars, the stair to the roof in the N
   - spots: `master`, `you`
+
+### T1. the bridge meadows and CORTONDO
+
+- **PaldeaAreaTwo** (field, 60 x 46, `PaldeaOrchard`, opens after step 5). Remember: a red CENTER at the end of the city's bridge, a fall behind it, stubble as far as one sees. Shape: a broad slope between a cliff N and a river E, the road bending S across it.
+  - joins: right to MESAGOZA, 20 to 22, offset -4, white stone stairs; up to LEAGUE, 23 to 27, offset 15, trodden earth; left to CORTONDO, 36 to 40, offset 10, grass; down to AREA_TWO_SOUTH, 24 to 29, offset 15, trodden earth
+  - holds: the bridge from MESAGOZA, 3 wide, over the river along the E side; a CENTER N of the road; a fall and a stream behind it; stubble fields with dry walls round them, olives in rows, a watch tower W; the passage N to the LEAGUE's cliff; wild: SMOLIV, COMBEE, HOPPIP, SUNKERN, TAROUNTULA, NYMBLE, FIDOUGH, LECHONK, PAWMI, FLETCHLING, KRICKETOT; rare KITLING, BIRBIE
+  - spots: `center`, `climb-north-foot`, `climb-north-top`
+  - water over the border: right 2 to 19, water that runs on, beside an open road; down 54 to 57, water that runs on, beside an open road
+- **PaldeaCortondo** (village, 50 x 40, `PaldeaCortondo`, opens after step 5). Remember: a mill over a green GYM, and everywhere barrels of olives. Shape: a market street below, a square above it, one flight of steps between.
+  - joins: right to AREA_TWO, 26 to 30, offset -10, grass; down to AREA_TWO_ORCHARD, 22 to 25, offset 5, trodden earth
+  - doors: `gym-door` to CORTONDO_GYM `mat`; `bakery-door` to CORTONDO_BAKERY `mat`; `deli-door` to CORTONDO_DELI `mat`; `patisserie-door` to CORTONDO_PATISSERIE `mat`; `millers-house-door` to CORTONDO_MILLERS_HOUSE `mat`; `pickers-house-door` to CORTONDO_PICKERS_HOUSE `mat`; `coopers-house-door` to CORTONDO_COOPERS_HOUSE `mat`
+  - holds: the GYM, the court, the mill and the cake shop above, the market and the CENTER below; yellow parasols, barrels, crates; BIG ROOT, TM037
+  - spots: `center`, `katy`
+
+### T2. the olives
+
+- **PaldeaAreaTwoSouth** (field, 60 x 50, `PaldeaOrchard`, opens after step 5). Remember: a press house in the middle of olives that stand like soldiers. Shape: two low terraces of olives over a river, a causeway S.
+  - joins: right to STAIR_ROAD, 21 to 23, offset 0, grass; up to AREA_TWO, 9 to 14, offset -15, trodden earth; left to AREA_TWO_ORCHARD, 24 to 29, offset 4, grass
+  - doors: `press-house-door` to AREA_TWO_SOUTH_PRESS_HOUSE `mat`
+  - holds: the press house among olives; the land bridge E, the track W; the river along the S, the causeway over it; TM012, TM019; wild: PHANPY, SKIDDO, MUDBRAY, BOUNSWEET, APPLIN, HAPPINY, RIOLU, PACHIRISU, DEERLING; PSYDUCK and WOOPER in the river; rare BERRYUM
+  - spots: `choke-katy-river`, `press`
+  - seams: MESAGOZA: the moat of the city, a weir across it
+  - water over the border: right 1 to 5, water that runs on, beside an open road; up 39 to 42, water that runs on, beside an open road; left 40 to 44, water that runs on, beside an open road
+- **PaldeaAreaTwoOrchard** (field, 60 x 46, `PaldeaOrchard`, opens after step 5). Remember: the Grand Olive Orchard: terrace over terrace of old silver trees. Shape: three terraces that step down to a river bent round their foot.
+  - joins: right to AREA_TWO_SOUTH, 20 to 25, offset -4, grass; up to CORTONDO, 17 to 20, offset -5, trodden earth
+  - holds: three terraces of olives, a flight of steps in each face, each at another place; the river W and S, the west bridge with the olive in it; TM072, TM116; wild: VESPIQUEN, TINKATINK, DIGLETT, SHROODLE, MASCHIFF, HATENNA, BRONZOR, BONSLY; rare BERRYUM
+  - spots: `choke-katy`, `view`
+  - water over the border: right 36 to 40, water that runs on, beside an open road
+
+### T3. the rooms of CORTONDO and the olive run
+
+- **PaldeaCortondo_Gym** (hall, 17 x 13, `PaldeaInGym`, opens after step 5). Remember: a great screen, a BALL of pale gold in the floor, and a door at the back to whatever the LEADER has thought of.
+  - doors: `field-door` to CORTONDO_OLIVE_RUN `mat`; `mat` to CORTONDO `gym-door`
+  - holds: a desk, a screen, the BALL in the floor, a door in the N wall
+  - spots: `desk`
+- **PaldeaCortondo_OliveRun** (roof, 20 x 40, `PaldeaCortondo`, opens after step 5). Remember: a run between dry walls, and at its end a basket for a fruit as big as a cart. Shape: a long walled run that bends four times, one way in, in the S.
+  - doors: `mat` to CORTONDO_GYM `field-door`
+  - holds: the great olive in the S, the basket in the N, walls between that leave one way
+  - spots: `goal`, `start`
+- **PaldeaCortondo_Patisserie** (shop, 13 x 10, `PaldeaInShop`, opens after step 5). Remember: KATY's own cakes, honey-yellow, under a bell of glass.
+  - doors: `mat` to CORTONDO `patisserie-door`
+  - holds: a counter of cakes, two tables
+  - spots: `katy`
+- **PaldeaCortondo_Bakery** (shop, 13 x 10, `PaldeaInShop`, opens after step 5). Remember: a counter under hams and strings of onions, and bread in baskets.
+  - doors: `mat` to CORTONDO `bakery-door`
+  - holds: the shared shop
+- **PaldeaCortondo_Deli** (shop, 13 x 10, `PaldeaInShop`, opens after step 5). Remember: a counter under hams and strings of onions, and bread in baskets.
+  - doors: `mat` to CORTONDO `deli-door`
+  - holds: the shared shop
+
+### T4. the same rooms behind other doors
+
+- **PaldeaCortondo_MillersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 5). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to CORTONDO `millers-house-door`
+  - holds: the shared room
+- **PaldeaCortondo_PickersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 5). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to CORTONDO `pickers-house-door`
+  - holds: the shared room
+- **PaldeaCortondo_CoopersHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 5). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to CORTONDO `coopers-house-door`
+  - holds: the shared room
+- **PaldeaAreaTwoSouth_PressHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 5). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
+  - doors: `mat` to AREA_TWO_SOUTH `press-house-door`
+  - holds: the shared room

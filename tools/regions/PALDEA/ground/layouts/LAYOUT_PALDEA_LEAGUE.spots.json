@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_PALDEA_LEAGUE","spots":{"official":[19,17],"climb-south-top":[9,33],"climb-south-foot":[9,37],"center":[30,20],"league-sign":[23,33]},"doors":{"league-door":{"at":[[19,14],[20,14]],"from":"up"},"cave-mouth":{"at":[[31,33]],"from":"up"}},"areas":{},"edges":{}}
+{"layout":"LAYOUT_PALDEA_LEAGUE","spots":{"official":[19,17],"center":[30,20],"league-sign":[23,33]},"doors":{"league-door":{"at":[[19,14],[20,14]],"from":"up"},"cave-mouth":{"at":[[31,33]],"from":"up"}},"areas":{},"edges":{"south":{"from":8,"to":12}}}

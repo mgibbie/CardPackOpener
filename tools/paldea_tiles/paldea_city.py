@@ -154,7 +154,7 @@ def put_rails(s, c='B', ground='paving'):
     fence(s, c, 'rock', rails, 'balustrade of white stone', ground)
 
 
-def put_steps_out(s, wide=4):
+def put_steps_out(s, wide=4, ground='paving'):
     """the way out of a court, on the last row of its map: a step down between two blocks; one leaves southward"""
     c = Canvas(wide * 16, 16, ROCK)
     for y in range(16):
@@ -162,7 +162,7 @@ def put_steps_out(s, wide=4):
             c.dot(x, y, 'K' if y in (5, 10, 15) else '*' if y in (0, 1, 6, 11) else 's' if y < 5 else 't' if y < 10 else 'u')
     for x in (0, wide * 16 - 6):
         c.box(x, 0, x + 5, 15, 'K', 's').v_line(x + 1, 1, 14, '*').v_line(x + 4, 1, 14, 'u')
-    s.fitted('steps out', [Layer(c, 'rock')], lambda x, y: 'paving', walk={(x, 0) for x in range(wide)}, behaviour={(x, 0): 0x65 for x in range(wide)}, on=0, note='on the last row of the plan; one leaves southward')
+    s.fitted('steps out', [Layer(c, 'rock')], lambda x, y: ground, walk={(x, 0) for x in range(wide)}, behaviour={(x, 0): 0x65 for x in range(wide)}, on=0, note='on the last row of the plan; one leaves southward')
     s.things['steps out']['doors'] = [[x, 0] for x in range(wide)]
 
 

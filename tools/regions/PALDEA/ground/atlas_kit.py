@@ -149,6 +149,10 @@ def take(key, b, at=None):
     for n in NECKS:
         if n['to'] == key:
             n['to'] = b
+    SHUT[:] = [(x[0], b) + tuple(x[2:]) if x[1] == key else x for x in SHUT]
+    for c in CLIMBS:
+        if c['to'] in (key, full(key)):
+            c['to'] = b
     if w['water']:
         river(w['a'], b, base + w['water'][0], w['water'][1], w['water'][2], w['step'])
 
