@@ -25,6 +25,8 @@
   "emerald secondary gTileset_HisuiHighlands": {"tiles":512,"0x02":"3-4","0x10":"30-49","0x13":"155-160","0x38":"120-121","0x39":"118-119","0x3B":"113-117","0x69":"198 226 326 418 510"},
   "emerald secondary gTileset_HisuiHighwood": {"tiles":512,"0x02":"3-4","0x10":"30-49 244-255","0x13":"209-214","0x38":"120-121","0x39":"118-119","0x3B":"113-117","0x69":"234"},
   "emerald secondary gTileset_HisuiHive": {"tiles":246,"0x65":"105-107","0x69":"112 118"},
+  "emerald secondary gTileset_HisuiIceCave": {"tiles":507,"0x65":"86-88","0x69":"93 99"},
+  "emerald secondary gTileset_HisuiIceHall": {"tiles":375,"0x65":"86-88","0x69":"93 99"},
   "emerald secondary gTileset_HisuiLagoon": {"tiles":512,"0x02":"25-26 214-215","0x10":"53-72 216-234 315-322 357-364 419-426 479-486 504-507","0x15":"52","0x21":"0-21 73-110","0x38":"193-194","0x39":"191-192","0x3B":"186-190","0x69":"256 395 463"},
   "emerald secondary gTileset_HisuiLake": {"tiles":512,"0x02":"3-4","0x10":"30-49 134-168","0x13":"303-326","0x38":"120-121","0x39":"118-119","0x3B":"113-117","0x69":"271 331 337 425 492"},
   "emerald secondary gTileset_HisuiLavaDome": {"tiles":243,"0x65":"107-109"},
@@ -44,6 +46,8 @@
   "emerald secondary gTileset_HisuiShops": {"tiles":248,"0x65":"55-56"},
   "emerald secondary gTileset_HisuiShore": {"tiles":512,"0x02":"3-4 182-183","0x10":"53-72 245-265","0x15":"52","0x21":"30-51 73-110","0x38":"180-181","0x39":"178-179","0x3B":"173-177"},
   "emerald secondary gTileset_HisuiSkyline": {"tiles":512,"0x02":"3-4","0x10":"30-49","0x38":"120-121","0x39":"118-119","0x3B":"113-117"},
+  "emerald secondary gTileset_HisuiSnowfield": {"tiles":473,"0x02":"3-4","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"159"},
+  "emerald secondary gTileset_HisuiSnowwaste": {"tiles":512,"0x02":"3-4","0x38":"94-95","0x39":"92-93","0x3B":"87-91","0x69":"273"},
   "emerald secondary gTileset_HisuiTents": {"tiles":496,"0x65":"190-192"},
   "emerald secondary gTileset_HisuiVillage": {"tiles":512,"0x02":"3-4","0x10":"30-49","0x69":"159 190 294-295"},
   "emerald secondary gTileset_HisuiWindbreak": {"tiles":368,"0x02":"3-4","0x10":"30-49","0x38":"120-121","0x39":"118-119","0x3B":"113-117","0x69":"252 258"}

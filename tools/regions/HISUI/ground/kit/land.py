@@ -256,7 +256,7 @@ def atlas(name):
 def sizes(sheet):
     import glob, json
     for f in glob.glob('tools/mapkit/sheets/hisui_*.json'):
-        if os.path.basename(f)[6:-5] == sheet[5:].lower():
+        if os.path.basename(f)[6:-5].replace('_', '') == sheet[5:].lower():
             return {k: (len(v['ids'][0]), len(v['ids']), v.get('door') or (1, len(v['ids']) - 1)) for k, v in json.load(open(f, encoding='utf8'))['things'].items() if 'ids' in v}
     return {}
 FLAT = ('damp hollow', 'fog', 'lotus', 'lily', 'reeds', 'pebbles', 'shadow', 'light', 'puddle', 'waterfall', 'floe', 'steam')

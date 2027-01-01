@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_WHITEOUT_VALLEY","spots":{"aipom":[32,20],"snorunt":[4,19],"bergmite":[33,15],"wisp-1":[37,18],"aspear":[6,13],"valley-post":[17,22]},"doors":{"crevasse-mouth":{"at":[[23,18]],"from":"up"}},"areas":{},"edges":{"south":{"from":18,"to":20},"north":{"from":10,"to":21}}}
