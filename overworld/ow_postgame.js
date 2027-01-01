@@ -96,12 +96,12 @@ function landLine(r) {
 	const up = r.badges[list.findIndex(b => !b.earned)];
 	return `${r.region} awaits: ${left} of its ${r.walls || 'GYMS'} remain.${up.town ? ` Next: ${up.leader.toUpperCase()}, ${up.town.toUpperCase()}.` : ''}`;
 }
-// ...", in HOOPA's rings, in UNOVA, in KALOS, in ALOLA and in GALAR": only the places that still hide one you have not caught
+// ...", in HOOPA's rings, in UNOVA, in KALOS, in ALOLA, in GALAR and in HISUI": only the places that still hide one you have not caught
 function whereabouts() {
 	const some = list => list.some(e => !Dex.isCaught(e.species));
 	const at = [
 		some(Object.values(LEGENDARY_ENCOUNTERS).flat().filter(e => e.ring)) && "HOOPA's rings",
-		some(UNOVA_THIRTEEN) && 'UNOVA', some(KALOS_FIVE) && 'KALOS', some(ALOLA_HOME) && 'ALOLA', some(GALAR_HOME) && 'GALAR',
+		some(UNOVA_THIRTEEN) && 'UNOVA', some(KALOS_FIVE) && 'KALOS', some(ALOLA_HOME) && 'ALOLA', some(GALAR_HOME) && 'GALAR', some(HISUI_HOME) && 'HISUI',
 	].filter(Boolean).map(p => 'in ' + p);
 	return at.length ? `, ${at.slice(0, -1).join(', ')}${at.length > 1 ? ' and ' : ''}${at.at(-1)}` : '';
 }
@@ -109,7 +109,7 @@ function whereabouts() {
 function huntLine() {
 	const { caught, total } = legendStats();
 	if (caught >= total) return '';
-	// UNOVA's, KALOS's, ALOLA's and GALAR's are met there, each its own way: a region you have begun gives its hint, the one you are in first
+	// UNOVA's, KALOS's, ALOLA's, GALAR's and HISUI's are met there, each its own way: a region you have begun gives its hint, the one you are in first
 	const hints = [['Unova', 'UNOVA_BEGUN', openHints], ['Kalos', 'KALOS_BEGUN', kalosHints], ['Alola', 'ALOLA_BEGUN', alolaHints], ['Galar', 'GALAR_BEGUN', galarHints], ['Hisui', 'HISUI_BEGUN', hisuiHints]].filter(([, on]) => Story.getFlag(on));
 	hints.sort((a, b) => (world.current?.name || '').startsWith(b[0]) - (world.current?.name || '').startsWith(a[0]));
 	const own = hints.map(([, , open]) => open()[0]).find(Boolean);

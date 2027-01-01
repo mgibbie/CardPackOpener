@@ -219,7 +219,7 @@
 		]
 	},
 	{
-		"region": "HISUI", "stem": "Hisui", "after": "SINNOH", "open": false, "walls": "LORDS", "marks": "stars", "league": "at the end of the sky",
+		"region": "HISUI", "stem": "Hisui", "after": "SINNOH", "open": true, "walls": "LORDS", "marks": "stars", "league": "at the end of the sky",
 		"needs": {"file": "scripts/HisuiPreludeBeach.json", "key": "HisuiPreludeBeach_OnTransition"},
 		"gates": {"surf": {"flag": "FLAG_HISUI_EV_BASCULEGION_WON", "name": "BASCULEGION of GINKGO LANDING"}, "waterfall": {"flag": "FLAG_HISUI_EV_BASCULEGION_WON", "name": "BASCULEGION of GINKGO LANDING"}, "rockclimb": {"flag": "FLAG_HISUI_EV_SNEASLER_WON", "name": "SNEASLER of the SONOROUS PATH"}},
 		"arrive": {"map": "MAP_HISUI_PRELUDE_BEACH", "file": "HisuiPreludeBeach", "x": 30, "y": 21, "captain": [29, 21], "label": "Prelude Beach (Hisui)"},

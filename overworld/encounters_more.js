@@ -455,6 +455,126 @@ export const MORE = {
 	'MAP_GRANITE_CAVE_STEVENS_ROOM': {
 		land: [{id:'beldum',min:6,max:10,w:1},{id:'baashaun',min:6,max:10,w:5,time:'day'}],
 	},
+	'MAP_HISUI_ASPIRATION_HILL': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_BOLDEROLL_RAVINE': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_BOLDEROLL_SLOPE': {
+		water: [{id:'shrimputy',min:1,max:1,w:5}],
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_COASTLANDS_CAMP': {
+		water: [{id:'swirlpool',min:1,max:1,w:5}],
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_COTTONSEDGE_PRAIRIE': {
+		water: [{id:'feloam',min:1,max:1,w:5}],
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_CROSSING_SLOPE': {
+		water: [{id:'finjoy',min:1,max:1,w:5}],
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_DRONING_MEADOW': {
+		water: [{id:'bubbalo',min:1,max:1,w:5}],
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_FABLED_SPRING': {
+		water: [{id:'eletux',min:1,max:1,w:5}],
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_FIELDLANDS_CAMP': {
+		water: [{id:'cassnail',min:1,max:1,w:5}],
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_GAPEJAW_BOG': {
+		water: [{id:'privatyke',min:1,max:1,w:5}],
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_GRUELING_GROVE': {
+		water: [{id:'fortog',min:1,max:1,w:5}],
+		fishing: [{id:'fortog',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_HEARTS_CRAG': {
+		water: [{id:'aqualisk',min:1,max:1,w:5}],
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_HEAVENWARD_LOOKOUT': {
+		water: [{id:'floatoy',min:1,max:1,w:5}],
+		fishing: [{id:'floatoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_HIDEAWAY_BAY': {
+		water: [{id:'protowatt',min:1,max:1,w:5}],
+		fishing: [{id:'protowatt',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_HOLM_OF_TRIALS': {
+		water: [{id:'volkritter',min:1,max:1,w:5}],
+		fishing: [{id:'volkritter',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_ISLESPY_SHORE': {
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_LAKE_ACUITY': {
+		water: [{id:'feloam',min:1,max:1,w:5}],
+		fishing: [{id:'feloam',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_LONELY_SPRING': {
+		water: [{id:'finjoy',min:1,max:1,w:5}],
+		fishing: [{id:'finjoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_MIRELANDS_RIVER_VALLEY': {
+		water: [{id:'swirlpool',min:1,max:1,w:5}],
+		fishing: [{id:'swirlpool',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_OREBURROW_TUNNEL': {
+		water: [{id:'bubbalo',min:1,max:1,w:5}],
+		fishing: [{id:'bubbalo',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_PRACTICE_FIELD': {
+		land: [{id:'pogoroo',min:1,max:1,w:5}],
+	},
+	'MAP_HISUI_PRIMEVAL_GROTTO': {
+		water: [{id:'cassnail',min:1,max:1,w:5}],
+		fishing: [{id:'cassnail',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_SEAGRASS_HAVEN': {
+		fishing: [{id:'floatoy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_SPRING_PATH': {
+		water: [{id:'shrimputy',min:1,max:1,w:5}],
+		fishing: [{id:'shrimputy',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_THE_HEARTWOOD': {
+		water: [{id:'brailip',min:1,max:1,w:5}],
+		fishing: [{id:'brailip',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_TIDAL_PASSAGE': {
+		water: [{id:'fortog',min:1,max:1,w:5}],
+		fishing: [{id:'fortog',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_TRANQUILITY_COVE': {
+		fishing: [{id:'eletux',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_URSAS_RING': {
+		water: [{id:'aqualisk',min:1,max:1,w:5}],
+		fishing: [{id:'aqualisk',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_VEILSTONE_ARCHES': {
+		water: [{id:'privatyke',min:1,max:1,w:5}],
+		fishing: [{id:'privatyke',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_WAYWARD_CAVE': {
+		water: [{id:'finlock',min:1,max:1,w:5}],
+		fishing: [{id:'finlock',min:1,max:1,w:5,rod:2}],
+	},
+	'MAP_HISUI_WAYWARD_WOOD': {
+		water: [{id:'blubbark',min:1,max:1,w:5}],
+		fishing: [{id:'blubbark',min:1,max:1,w:5,rod:2}],
+	},
 	'MAP_ICE_PATH_1F': {
 		land: [{id:'bergmite',min:21,max:24,w:5},{id:'pufluff',min:21,max:24,w:5}],
 	},
