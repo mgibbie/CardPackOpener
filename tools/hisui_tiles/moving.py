@@ -1,7 +1,7 @@
 """What moves in Hisui, for tools/mapkit/moving.py (its head explains the words): plain data, no imports.
 
-This table is for JUBILIFE VILLAGE, the OBSIDIAN FIELDLANDS and the sets every land uses (cave, lake, tents). The other
-lands have theirs in moving_mac.py; so a row here names its sets. The village's water wheel is turned by moving_wheel.py,
+First JUBILIFE VILLAGE, the OBSIDIAN FIELDLANDS and the sets every land uses (cave, lake, tents), drawn on one computer; then the other
+lands, drawn on the other. Two lands share a thing's drawing but not its colours, so a row names its sets. The village's water wheel is turned by moving_wheel.py,
 which runs after this table and adds its film to the village's."""
 # The pace of Emerald's water, to the thousandth (16 turns of its timer): at a round 268 ours would fall a whole picture behind
 # the river beside it in under ten minutes.
@@ -41,6 +41,27 @@ def fall(wide):                          # a broad fall, 64 high: its lines run 
         {'do': 'roll', 'ink': '#6cb4dc #5ca4d4', 'tex': 8, 'part': [[0, 48, wide, 56]]},
         {'do': 'swell', 'ink': FALL['ink'], 'ax': 0, 'ay': .8, 'part': [[0, 0, wide, 8]]},
         {'do': 'swell', 'ink': FALL['ink'], 'ax': 0, 'ay': 1.4, 'part': [[0, 56, wide, 64]]}]}
+
+
+def falls(wide, high, top, foot, ink):   # a fall of another size and colour: it runs between its lip and the foam at its foot
+    return {**FALL, 'ink': ink, 'tex': top, 'part': [[0, top, wide, foot]], 'also': [
+        {'do': 'swell', 'ink': ink, 'ax': 0, 'ay': .8, 'part': [[0, 0, wide, top]]},
+        {'do': 'swell', 'ink': ink, 'ax': 0, 'ay': 1.4, 'part': [[0, foot, wide, high]]}]}
+
+
+def foam(*part, **more):                 # the surf round a rock that stands in the sea of the coast
+    return {**SLOW, 'name': 'foam', 'do': 'swell', 'ink': '#ffffff #e4f8f8 #c4f4f0 #34a0bc', 'ax': 1.4, 'ay': .6, 'part': [list(part)], **more}
+
+
+def water(name, ink, **more):
+    return {**SLOW, 'name': name, 'do': 'swell', 'ink': ink, 'ax': 1.2, **more}
+
+
+VIOLET, ICY = '#c8dcf0 #e4f8f8 #ffffff #80a8d4 #6890c0 #a0c4e0', '#dcf4f8 #ffffff #7cb8d0 #e4f8f8 #5ca0c0 #9cdcf4'
+STEAM = {'name': 'steam', 'do': 'sway', 'hold': 'bottom', 'a': 1.2, 'long': 24, 'n': 8, 'ms': 268}
+LIGHT = {'name': 'light', 'do': 'pulse', 'shape': 'run', 'a': 1, 'n': 12, 'ms': 201, 'rest': 4}
+LAVA = {'name': 'lava', 'do': 'swell', 'ink': '#e05a24 #f48a30 #fcc450', 'share': True, 'ax': 1.2, 'n': 8, 'ms': 402}
+EMBERS = {'name': 'embers', 'do': 'pulse', 'by': 'xy', 'long': 32, 'a': 1, 'n': 8, 'ms': 268, 'ink': '#b83424 #f48a30 #fcc450', 'ramp': '#b83424 #f48a30 #fcc450'}
 
 
 MOVES = [
@@ -110,6 +131,86 @@ MOVES = [
     (r'_hisui_fieldlands$', r'^L:4 ', {**FLOWERS, 'ink': '#f094c0 #fff0f4 #f8e070'}),
     (r'_hisui_(shore|fieldlands|fieldshore|flats|lake)$', r'^(more )?reeds', REEDS),
     (r'_hisui_(shore|lake)$', r'^lily pads', {**SLOW, 'name': 'lily_pads', 'do': 'sway', 'ink': '#b0cc74 #284c3c #74a054 #c4e070 #305a38 #88b84c #ffffff #f0a0c0', 'a': 1, 'hold': 'none', 'together': True, 'long': 48}),
+    # ---- the other lands ----
+    # falls
+    (r'_hisui_glacier$', r'^great fall', falls(96, 64, 8, 52, ICY)),
+    (r'_hisui_snowlake$', r'^great fall', falls(96, 128, 8, 116, ICY)),
+    (r'_hisui_crags$', r'^waterfall, 4 wide', falls(64, 48, 6, 36, VIOLET)),
+    (r'_hisui_highlands$', r'^waterfall, 2 wide', falls(32, 48, 6, 36, VIOLET)),
+    (r'_hisui_lookout$', r'^waterfall, 2 wide', falls(32, 64, 6, 52, VIOLET)),
+    (r'_hisui_lookout$', r'^rocks under a fall', {**SLOW, 'name': 'foam', 'do': 'swell', 'ink': VIOLET, 'ax': 0, 'ay': 1.2, 'part': [[0, 0, 64, 12]]}),
+    (r'_hisui_snowcrag$', r'^the heart', {**FALL, 'do': 'pulse', 'by': 'y', 'long': 16, 'shape': 'wave', 'a': 1, 'ink': '#dcf4f8 #e4f8f8', 'ramp': '#5ca0c0 #dcf4f8 #e4f8f8 #ffffff', 'part': [[0, 16, 128, 88]], 'also': [
+        {'do': 'swell', 'ink': ICY, 'ax': 0, 'ay': 1.4, 'part': [[24, 90, 104, 112]]}]}),
+    # the sea, lakes and pools
+    (r'_hisui_(beach|deadwood|firespit|lagoon|opensea|shingle)$', r'^L:~ ', {**SLOW, 'name': 'edge_of_the_deep', 'do': 'swell', 'ink': '#34a0bc #44acc2', 'ax': 1, 'ay': .8, 'share': True}),
+    (r'_hisui_opensea$', r'^L:u ', water('weed_under_water', '#34a0bc #4cb4c8', share=True)),
+    (r'_hisui_opensea$', r'^L:y ', {**SLOW, 'name': 'sea_grass', 'do': 'sway', 'ink': '#246c50 #348c64 #1c5444 #a8dc88', 'a': 1, 'hold': 'none', 'long': 32}),
+    (r'_hisui_opensea$', r'^L:O ', water('deep_water', '#1d557b #247894 #235a7d', share=True)),
+    (r'_hisui_snowlake$', r'^L:Q ', water('deep_water', '#346999 #4884ac', share=True)),
+    (r'_hisui_(arches|beach|cape|deadwood|opensea|shingle)$', r'^reef', foam(0, 16, 48, 32)),
+    (r'_hisui_(arches|beach|cape|opensea|shingle)$', r'^little reef', foam(0, 16, 32, 32)),
+    (r'_hisui_(arches|beach|cape|opensea|shingle)$', r'^needle', foam(0, 48, 32, 64)),
+    (r'_hisui_(arches|beach|cape|opensea|shingle)$', r'^small needle', foam(0, 20, 16, 32)),
+    (r'_hisui_(arches|cape)$', r'^foam', foam(0, 0, 32, 16, ink='#ffffff #8ce4dc #34a0bc')),
+    (r'_hisui_arches$', r'^great arch', foam(0, 96, 144, 128)),
+    (r'_hisui_arches$', r'^farther arch', foam(0, 58, 96, 80)),
+    (r'_hisui_opensea$', r'^cave mouth on the water', foam(0, 38, 48, 48)),
+    (r'_hisui_(icebowl|pearl)$', r'^L:o ', water('warm_water', '#dcf4f8 #a4dce4', body='#a4dce4')),
+    (r'_hisui_lagoon$', r'^L:o ', water('warm_water', '#c4f4f0 #8ce4dc', body='#8ce4dc')),
+    (r'_hisui_windbreak$', r'^spring in a ring', water('spring', '#8ce4dc #c4f4f0 #ffffff', part=[[14, 13, 50, 36]])),
+    (r'_hisui_highwood$', r'^moon in the pool', water('moon_in_the_water', '#ffffff #e4f8f8 #9cdcec')),
+    (r'_hisui_cavern_acuity$', r'^pillar and its picture in the water', water('picture_in_the_water', '#307468 #388474 #54ac98 #286058 #90d8c0 #409484', part=[[0, 66, 32, 112]])),
+    (r'_hisui_sea_cave$', r'^light under the water', water('light_under_water', '#54bcd4 #88e8e4 #c4fcec #f8fff0 #4c9cc0', ay=.6)),
+    (r'_hisui_sea_cave$', r'^tide pool', water('tide_pool', '#58a8d0 #b0e0f0 #3c84b8', part=[[10, 8, 38, 22]])),
+    (r'_hisui_sea_cave$', r'^gap in the wall', water('sea_outside', '#58a8d0 #b0e0f0 #ecfcfc #3c84b8 #ffffff', part=[[8, 10, 72, 26]])),
+    (r'_hisui_skyline$', r'^the far sea', {**LIGHT, 'name': 'sun_on_the_sea', 'by': 'y', 'long': 40, 'ink': '#fff8c8 #ffffff #cfe1f5', 'ramp': '#cfe1f5 #ffffff #fff8c8', 'part': [[72, 14, 112, 46]]}),
+    (r'_hisui_snowlake$', r'^(more )?floes', {**SLOW, 'name': 'floes', 'do': 'sway', 'ink': '#b8e4f8 #dcf4fc #3c74a8 #68b0dc #ffffff', 'a': 1, 'hold': 'none', 'together': True, 'long': 48}),
+    # steam, lava, fire
+    (r'_hisui_(icebowl|lagoon|pearl)$', r'^(more )?steam', {**STEAM, 'ink': '#ffffff #d8f4e4'}),
+    (r'_hisui_ice_hall$', r'^warm breath', {**STEAM, 'ink': '#ffffff #dce8f4'}),
+    (r'_hisui_mirebog$', r'^steam over the mud', {**STEAM, 'ink': '#e0dcd4 #bcb8b0', 'part': [[0, 0, 16, 18]]}),
+    (r'_hisui_(firespit|lava_dome|molten)$', r'^L:l ', LAVA),
+    (r'_hisui_(firespit|lava_dome)$', r'^lava (fall|out of the wall)', {'name': 'lava_fall', 'do': 'pulse', 'by': 'y', 'long': 16, 'a': 1, 'n': 8, 'ms': 268, 'part': [[0, 7, 32, 32]], 'ink': '#b83424 #e05a24 #f48a30 #fcc450', 'ramp': '#b83424 #e05a24 #f48a30 #fcc450'}),
+    (r'_hisui_(firespit|lava_dome|molten)$', r'^(small )?cooled lava', EMBERS),
+    (r'_hisui_(celestica|coast|diamond|highlands|lagoon|mirelands|snowfield)$', r'^camp fire', {**FIRE, 'part': [[5, 0, 28, 24]]}),
+    (r'_hisui_coast$', r'^pot over a fire', {**FIRE, 'part': [[6, 18, 27, 30]]}),
+    (r'_hisui_(ice_hall|ruin_room|snow_temple|portal|grotto)$', r'^burning torch in its light', {**FIRE, 'part': [[34, 12, 47, 26]]}),
+    (r'_hisui_(diamond|highheath|grotto|portal|ruin_room)$', r'^(burning )?torch', {**FIRE, 'part': [[3, 0, 13, 10]]}),
+    # lamps and lights
+    (r'_hisui_(highlands|pearl|retreat|snowfield|snowpoint)$', r'^lamp', lit('#fcc048', '#fff8b8')),
+    (r'_hisui_(peak)$', r'^rift in the sky', {**LIGHT, 'name': 'rift', 'by': 'r', 'middle': (24, 40), 'flat': 1.6, 'long': 48, 'ink': '#f8d070 #fff8c8 #ffffff', 'ramp': '#f8d070 #fff8c8 #ffffff'}),
+    (r'_hisui_lookout$', r'^the great peak', {**LIGHT, 'name': 'rift', 'by': 'r', 'middle': (22, 88), 'flat': 1.6, 'long': 48, 'ink': '#f8d070 #fff8c8 #ffffff', 'ramp': '#f8d070 #fff8c8 #ffffff', 'part': [[48, 0, 128, 40]]}),
+    (r'_hisui_origin$', r'^round plate', {**LIGHT, 'by': 'r', 'middle': (183.5, 183.5), 'long': 200, 'ink': '#70b0ec #9cd4f8', 'ramp': '#70b0ec #9cd4f8 #d0f0fc'}),
+    (r'_hisui_origin$', r'^(L:L |foot of the stair)', {**LIGHT, 'by': '-y', 'long': 16, 'shape': 'wave', 'n': 8, 'rest': 0, 'ink': '#70b0ec #9cd4f8 #d0f0fc', 'ramp': '#70b0ec #9cd4f8 #d0f0fc'}),
+    (r'_hisui_templeend$', r'^stair of light', {**LIGHT, 'by': '-y', 'long': 96, 'ink': '#80c4e4 #b0e4f4 #dcf8fc', 'ramp': '#80c4e4 #b0e4f4 #dcf8fc #fcffff'}),
+    # banners
+    (r'_hisui_diamond$', r'^blue banner', {**CLOTH, 'name': 'banner', 'ink': '#4c78b4 #2c4a80 #fffaf0', 'part': [[4, 8, 15, 42]]}),
+    (r'_hisui_pearl$', r'^(rose|white) banner', {**CLOTH, 'name': 'banner', 'ink': '#ffffff #f094b4 #c45c88 #fcd4e0 #b4b8d8 #e4e4f4', 'part': [[4, 8, 13, 42]]}),
+    # ore and crystals
+    (r'_hisui_(ice_cave|sea_cave)$', r'^(lump of ore|crystals in the ground), blue', ore('#2c60b0', '#58b0ec', '#b8ecfc', '#ffffff')),
+    (r'_hisui_ice_cave$', r'^(lump of ore|crystals in the ground), red', ore('#9c2c3c', '#ec5844', '#ffb898')),
+    (r'_hisui_sea_cave$', r'^(lump of ore|crystals in the ground), gold', ore('#a86c28', '#f0b83c', '#fff0a0')),
+    (r'_hisui_ice_cave$', r'^green stone', ore('#2c9060', '#58d888', '#c0fcc8')),
+    (r'_hisui_(coast|highheath|lagoon|mirebog|molten|quarry)$', r'^(fire|iron) ore', ore('#c04c3c', '#e0c078', '#fffaf0')),
+    (r'_hisui_(cape|coast|firespit|glacier|highheath|mirelands|ruins|snowwaste)$', r'^(thunder ore|ore of the north)', ore('#b88a5c', '#e0c078', '#fffaf0')),
+    (r'_hisui_(celestica|crags|highlands|highwood|quarry|ruins|snowcrag|snowlake|snowpoint)$', r'^(dusk and dawn ore|water ore|ore of the dusk)', ore('#2c4a80', '#4c78b4', '#fffaf0')),
+    # green things in the wind
+    (r'_hisui_(arches|beach|cape|coast|deadwood|firespit|lagoon|opensea|retreat|shingle|windbreak)$', r'^L:, ', {**GRASS, 'ink': '#b0cc74 #f8e070'}),
+    (r'_hisui_(celestica|crags|highlands|highwood|lookout|quarry|skyline)$', r'^L:, ', {**GRASS, 'ink': '#acc068 #f0dc78'}),
+    (r'_hisui_(diamond|highheath|mirebog|mirelands|ruins)$', r'^L:, ', {**GRASS, 'ink': '#dcb45c #a4b45c #f0d060'}),
+    (r'_hisui_(glacier|icebowl|peak|pearl|snowcrag|snowfield|snowlake|snowpoint|snowwaste)$', r'^L:, ', {**GRASS, 'ink': '#ecf4fc #f8e8a0'}),
+    (r'_hisui_(beach|lagoon|opensea|shingle)$', r'^L:; ', {**GRASS, 'name': 'dune_grass', 'ink': '#74a054 #b0cc74', 'hold': 'bottom', 'long': 200}),
+    (r'_hisui_deadwood$', r'^L:: ', {**GRASS, 'name': 'withered_grass', 'ink': '#ccbc8c #e8dcb4', 'hold': 'bottom', 'long': 200}),
+    (r'_hisui_firespit$', r'^L:: ', {**GRASS, 'name': 'scorched_grass', 'ink': '#d8a868 #f0d060'}),
+    (r'_hisui_mirelands$', r'^L:c ', {**FLOWERS, 'name': 'cotton_grass', 'ink': '#ffffff #948474'}),
+    (r'_hisui_retreat$', r'^L:P ', {**FLOWERS, 'ink': '#b488f0 #fce070'}),
+    (r'_hisui_snowfield$', r'^L:f ', {**FLOWERS, 'ink': '#f8e8a0'}),
+    (r'_hisui_(arches|beach|cape|celestica|coast|crags|diamond|highheath|highlands|highwood|lookout|mirebog|mirelands|retreat|ruins|skyline|windbreak)$', r'^L:f ', {**FLOWERS, 'ink': '#ffffff #f8e070 #f0dc78 #f0d060'}),
+    (r'_hisui_(retreat|windbreak)$', r'^(more )?reeds', REEDS),
+    (r'_hisui_(mirebog|mirelands)$', r'^(more )?reeds', {**REEDS, 'ink': '#a47c3c #80583a #dcb45c #40402c #6c6034 #382c2c #948474'}),
+    (r'_hisui_snowcrag$', r'^(more )?reeds', {**REEDS, 'ink': '#6c9c90 #605660 #20443e #3c6c68 #ecf4fc #2c2a38 #8c868c'}),
+    (r'_hisui_(retreat|windbreak)$', r'^lily pads', {**SLOW, 'name': 'lily_pads', 'do': 'sway', 'ink': '#b0cc74 #284c3c #74a054 #ffffff #f0a0c0 #5c7cd0', 'a': 1, 'hold': 'none', 'together': True, 'long': 48}),
+    (r'_hisui_mirelands$', r'^lily pads', {**SLOW, 'name': 'lily_pads', 'do': 'sway', 'ink': '#dcb45c #40402c #a47c3c #ffffff #e07858', 'a': 1, 'hold': 'none', 'together': True, 'long': 48}),
 ]
 STILL = [
     (r'_hisui_village$', r'^water wheel', 'its four quarters are one drawing, mirrored, so no row here can turn it: moving_wheel.py does'),
@@ -121,4 +222,19 @@ STILL = [
     (r'_hisui_village$', r'^L:I ', 'logs rammed into the river bed, they stand fast; the river between them moves by itself'),
     (r'_hisui_(fieldlands|fieldshore)$', r'^L:K ', 'a cliff of dry rock; only its name speaks of a lake'),
     (r'_hisui_(cave|cavern)$', r'^L:p ', "the banks of a pool; the water between them is the game's own and moves by itself"),
+    (r'_hisui_(crags|glacier|highheath|highlands|highwood|lookout|mirebog|mirelands|pearl|retreat|skyline|snowcrag|snowlake|windbreak)$', r'^L:p ', "a river's banks; the water between them is the game's own and moves by itself"),
+    (r'_hisui_(cavern_acuity|cavern_valor|sea_cave)$', r'^L:p ', "the banks of a pool; the water between them is the game's own and moves by itself"),
+    (r'_hisui_(mirebog|mirelands|snowlake)$', r'^L:O ', "the banks of a pool or the lake; the water between them is the game's own and moves by itself"),
+    (r'_hisui_snowlake$', r'^L:j ', "the edge of the ice; the water beside it is the game's own and moves by itself"),
+    (r'_hisui_mirelands$', r'^L:K ', 'a cliff of dry rock; only its name speaks of a lake'),
+    (r'_hisui_(temple|templeend)$', r'^L:% ', 'broken slabs; only the name speaks of a fall'),
+    (r'_hisui_cavern_valor$', r'^flat stone in the water', "stone; the water round it is the game's own and moves by itself"),
+    (r'_hisui_retreat$', r'^boards over the stream', 'boards; the stream under them moves by itself'),
+    (r'_hisui_glacier$', r'^frozen fall', 'ice: it fell once, and stands'),
+    (r'_hisui_highlands$', r'^L:g ', 'short turf; only its name speaks of a spring'),
+    (r'_hisui_lava_dome$', r'^L:\. ', 'rock that has gone cold'),
+    (r'_hisui_lava_dome$', r'^glow of the fire on the floor', 'its light lies on the floor; the lava beside it moves'),
+    (r'_hisui_molten$', r'^mouth of the lava dome', 'black rock round a dark way in'),
+    (r'_hisui_pearl$', r'^L:h ', 'a fence of wood'),
+    (r'_hisui_windbreak$', r'^belt of the tallest trees', 'firs, they stand in every set'),
 ]

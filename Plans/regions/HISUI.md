@@ -180,6 +180,7 @@ MAC (only the MAC writes here):
 - 2026-12-31: three camp tents (SNOWFIELDS CAMP, ICEPEAK CAMP, SACRED PLAZA) had no door on their sheets; `Snowfield` and `Celestica` now give one. Only the behaviour of the door tiles changed, the pictures are the same byte for byte.
 - 2026-12-31: `hisui_ground_test.mjs` asks one thing more of a neck that "shuts nothing": whether it keeps one out of the land BEHIND it, which opens by another road before its step (the lightning between HORSESHOE PLAINS and FABLED SPRING).
 - 2026-12-31: with both halves joined, what moves in the MAC's sets goes straight into `tools/hisui_tiles/moving.py`; there is no `moving_mac.py`.
+- 2026-12-31, **moving tiles of the MAC**: rows for its 46 sets stand in the same table under "the other lands"; `region_motion_test.mjs` passes for all of Hisui (17). The films lie in the hand-off with the PC's. Run with `--only`, the tool still writes the whole `anim_index.json`: join it with the one that lay there, or the other sets drop out of it. Lava that falls is a `pulse` by y, not a `roll`: a roll drags the dark lip through it. Water and river banks need only a STILL line, because the water between them is the game's own.
 
 ## How to draw Hisui
 
