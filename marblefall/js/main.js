@@ -15,6 +15,7 @@ import * as Stars from '/site/stars.js';
 import { sfx } from '/site/ui/sfx.js';
 import { startInput, keyLabel } from '/site/input.js';
 import { clipStart, copyClip } from '/site/clip.js';
+import { titleScreen, titleGround } from '/site/titleart.js';
 
 const params = new URLSearchParams(location.search);
 const SPECTATE = (params.get('spectate') || '').trim().toLowerCase();
@@ -60,6 +61,7 @@ const canPlay = () => MODE === 'normal' && S && !anim;
 // ------------------------------------------------------------------ the screen
 function build() {
 	app.innerHTML = '';
+	titleGround(screen === 'menu');
 	if (screen === 'menu') return buildMenu();
 	const bar = h('div', 'mf-bar');
 	bar.appendChild(btn('Menu', 'bal-sm bal-orange b-menu', () => pauseMenu()));
@@ -453,7 +455,7 @@ function buildMenu() {
 	m.appendChild(h('p', 'mf-wallet-line', `★ <span class="bal-t-gold" id="mf-stars">${Stars.stars()}</span> in your star wallet`));
 	m.appendChild(h('p', 'bal-muted', `Runs ${st.runs} · Cleared ${st.wins} · Best level ${st.bestLevel} · Best drop ${E.fmt(st.bestDrop)}`));
 	m.appendChild(h('p', 'bal-muted', `A run pays ${E.STARS.PER_LEVEL} ★ for each level cleared, and ${E.STARS.WIN} ★ more for all ${E.LEVELS}.`));
-	app.appendChild(m); applyFocus();
+	app.appendChild(titleScreen(m, { dir: '/marblefall/title/', alt: 'Marblefall', ground: [64, 64], wide: [300, 118], tall: [120, 112] })); applyFocus();
 }
 function confirmNew() {
 	const b = h('div', 'mf-menu');

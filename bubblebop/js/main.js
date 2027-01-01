@@ -135,7 +135,8 @@ await Prefs.load();
 }
 
 ctx = await startSolo({
-	id: 'bubblebop', name: 'Bubblebop', tagline: 'Draw a path of bubbles. Pop a poker hand.',
+	id: 'bubblebop', name: 'Bubblebop', titleArt: { dir: '/bubblebop/title/', ground: [128, 128], wide: [300, 118], tall: [120, 112] },
+	tagline: 'Draw a path of bubbles. Pop a poker hand.',
 	publish: 'publish-bubblebop', state: 'bubblebop-state',
 	// (a new run begins with what the player's Mods menu says)
 	E: { ...E, create: (seed, rev, opts) => E.create(seed, rev, opts || Prefs.runOpts(E.modsLoaded())) },
