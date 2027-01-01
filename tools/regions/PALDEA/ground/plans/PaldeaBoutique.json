@@ -1,0 +1,90 @@
+{
+ "name": "PaldeaBoutique",
+ "about": "a shop of clothes: coats and a tall mirror",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInShop",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  "...mmmmmmm...",
+  "...mmmmmmm...",
+  "...mmmmmmm...",
+  "...mmmmmmm...",
+  "...mmmmmmm...",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "tall mirror",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "what": "tall mirror",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "rail with coats",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "what": "rail with coats",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "what": "counter",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "rail with coats",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "what": "standing lamp",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 1,
+   "y": 3,
+   "who": "WOMAN_2",
+   "faces": "down"
+  }
+ ],
+ "marks": {}
+}

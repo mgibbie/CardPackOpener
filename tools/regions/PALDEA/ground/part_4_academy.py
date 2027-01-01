@@ -43,7 +43,7 @@ climb('League', 'league-south', 'south', 'the shelf\'s own cliff; nothing but RO
 own('League', L, 'Hall', 'hall', 17, 12, 'InLeague', 'a BALL of gold in a lilac floor, and a very quiet desk', da='league-door')
 own('League_Hall', L, 'InterviewRoom', 'hall', 11, 9, 'InLeague', 'one chair, a long desk, and no clock', name='League_InterviewRoom', da='interview-door')
 own('League_Hall', L, 'BattleRoom', 'hall', 21, 15, 'InLeague', 'one great floor for four masters, who come in by turns', name='League_BattleRoom', da='battle-door')
-out('League_Roof', L, 'roof', 21, 21, 'League', 'a battle court under nothing but the sky', shape='a square of white stone with a balustrade round it')
+out('League_Roof', L, 'roof', 20, 18, 'Academy', 'a battle court under nothing but the sky', shape='a square of white stone with a balustrade round it')
 door('League_BattleRoom', 'stairs-up', 'League_Roof', 'mat')
 
 batch('A1', 'the ACADEMY from outside, its yard, and the LEAGUE', 'Academy', 'Academy_Schoolyard', 'League', 'League_Roof')

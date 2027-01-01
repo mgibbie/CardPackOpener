@@ -1,0 +1,82 @@
+{
+ "name": "PaldeaAcademy_PennysRoom",
+ "about": "PENNY's room: screens",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "computer",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "what": "computer",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "what": "computer",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "what": "window to the hills",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "bed",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "what": "computer",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "chair",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "bookcase with things",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "penny": [
+   4,
+   4
+  ]
+ }
+}

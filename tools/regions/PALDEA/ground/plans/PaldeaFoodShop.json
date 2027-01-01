@@ -1,0 +1,100 @@
+{
+ "name": "PaldeaFoodShop",
+ "about": "a shop of food: hams and bread, a long counter",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInShop",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  "....mmmmm....",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "larder",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "larder",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "what": "board with the meals",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "counter",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "standing lamp",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "round table",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "what": "chair",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "what": "round table",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "what": "chair",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 1,
+   "y": 3,
+   "who": "WOMAN_3",
+   "faces": "down"
+  }
+ ],
+ "marks": {}
+}

@@ -1,0 +1,128 @@
+{
+ "name": "PaldeaLeague_BattleRoom",
+ "about": "the floor of the four masters",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInLeague",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWW",
+  ".....................",
+  ".....................",
+  "....mmmmmmmmmmmmm....",
+  "....mmmmmmmmmmmmm....",
+  "....mmmmmmmmmmmmm....",
+  "....mmmmmmmmmmmmm....",
+  "....mmmmmmmmmmmmm....",
+  "....mmmmmmmmmmmmm....",
+  "....mmmmmmmmmmmmm....",
+  "....mmmmmmmmmmmmm....",
+  ".....................",
+  ".....................",
+  "....................."
+ ],
+ "stamps": [
+  {
+   "what": "stairs up",
+   "x": 10,
+   "y": 0,
+   "name": "stairs-up"
+  },
+  {
+   "what": "gold BALL in the floor on carpet",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "what": "window to the hills",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "what": "pillar",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "what": "pillar",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "what": "pillar",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "what": "pillar",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "what": "pillar",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "what": "pillar",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "what": "sofa",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "what": "sofa",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "what": "mat",
+   "x": 10,
+   "y": 14,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "master": [
+   10,
+   5
+  ],
+  "you": [
+   10,
+   10
+  ]
+ }
+}

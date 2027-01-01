@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_PALDEA_LEAGUE_BATTLE_ROOM","spots":{"master":[10,5],"you":[10,10]},"doors":{"stairs-up":{"at":[[10,2],[11,2]],"from":"up"},"mat":{"at":[[10,14],[11,14]],"from":"down"}},"areas":{},"edges":{}}

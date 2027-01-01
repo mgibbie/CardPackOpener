@@ -1,0 +1,105 @@
+{
+ "name": "PaldeaAcademy_HomeEconomics",
+ "about": "the school kitchen",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWW",
+  "WWWWWWWWWWWWW",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "stamps": [
+  {
+   "what": "kitchen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "kitchen",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "board with the meals",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "table with books",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "what": "table with books",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "what": "stool",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "what": "stool",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "what": "stool",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "what": "stool",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "what": "bookcase with things",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 6,
+   "y": 9,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 5,
+   "y": 4,
+   "who": "SCHOOL_KID_F",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "saguaro": [
+   10,
+   3
+  ]
+ }
+}

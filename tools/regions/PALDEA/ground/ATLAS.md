@@ -2,7 +2,7 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-34 maps, 12 under the sky and 22 inside, on 27 plans; 12 joins, 24 doors, 17 necks for 11 chokes, 12 sets.
+56 maps, 16 under the sky and 40 inside, on 49 plans; 13 joins, 45 doors, 19 necks for 13 chokes, 16 sets.
 
 ## Ways that wait for land without maps
 
@@ -14,7 +14,7 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - `sea-ruins`: PaldeaValleyRuins, right 20 to 22, water; after `dondozo` to South Paldean Sea. the river mouth, between two reefs
 - `area-two`: PaldeaMesagoza, left 24 to 26, white stone stairs; after `treasure` to South Province, Area Two. the west bridge; a guard of the Academy until the Treasure Hunt
 - `area-three`: PaldeaMesagoza, right 24 to 26, white stone stairs; after `giacomo` to South Province, Area Three. the east bridge; SEGIN's loudspeaker carts, chained across it
-- `academy`: PaldeaMesagozaStair, up 21 to 28, worn stone slabs; after `None` to The Academy. the head of the stair, before the Academy
+- `league-south`: PaldeaLeague, down 8 to 12, trodden earth; after `dondozo` to South Province, Area Two. the rough cliff under the shelf, down to the bridge meadows
 
 ## Chokes
 
@@ -29,6 +29,8 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back
 - 24 `league`: Mesagoza `choke-league` (1 wide, door): the door of the court's arcade, roped off until there is a new Champion
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
+- 26 `arven2`: Academy_Hall `choke-arven2` (2 wide, door): the locked gate to the yard; CLIVE keeps it
+- 33 `copy`: Academy_Hall `choke-copy` (2 wide, door): ropes and book tables before the middle hall
 
 ## The sets
 
@@ -37,15 +39,19 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
 - `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
-- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, Mesagoza_SandwichBar.
+- `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat.
 - `PaldeaInVilla`: NEMONA's villa: white slabs, dark panels, a red carpet. On it: CaboPoco_NemonasHouse.
 - `PaldeaInLab`: the laboratory in the lighthouse: grey slabs, steel, a dead screen. On it: LighthouseLab.
 - `PaldeaValley`: SOUTH PROVINCE, AREA ONE: the green valley, its lakes and the stair road. On it: Valley, StairRoad, ValleyLakes.
 - `PaldeaLosPlatos`: LOS PLATOS: a bow of cobbles between cream houses, plane trees, a duck pond. On it: LosPlatos.
 - `PaldeaRuins`: the ruins by the river mouth: columns, an arch, a sunken court with the old door. On it: ValleyRuins.
-- `PaldeaShrine`: the four shrines of the treasures: a round hollow in red rock, a ring of stakes, an empty pedestal. On it: ValleyRuins_GrasswitherShrine.
+- `PaldeaShrine`: the four shrines of the treasures: a round hollow in red rock, a ring of stakes, an empty pedestal. On it: ValleyRuins_GrasswitherShrine, LeagueCave.
 - `PaldeaMesagoza`: MESAGOZA: honey stone, orange and blue roofs, paving, a moat. On it: Mesagoza, MesagozaStair, Mesagoza_Court.
-- `PaldeaInShop`: NOT DRAWN YET. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon.
+- `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar.
+- `PaldeaAcademy`: the ACADEMY under the red wall of the crater. On it: Academy, Academy_Schoolyard, League_Roof.
+- `PaldeaInSchool`: the ACADEMY inside: cream walls, panels of cherry wood, boards, green carpets. On it: Academy_Hall, Academy_Upstairs, Academy_AceCourt, Academy_DirectorsOffice, Academy_Cafeteria, Academy_Store, Academy_Classroom, Academy_StaffRoom, Academy_BiologyLab, Academy_ArtRoom, Academy_HomeEconomics, Academy_NurseOffice, Academy_YourRoom, Academy_PennysRoom.
+- `PaldeaLeague`: the shelf of the LEAGUE: white paving, clipped hedges, cypresses, the red wall behind. On it: League.
+- `PaldeaInLeague`: the LEAGUE inside: lilac stone, violet panels, gold. On it: League_Hall, League_InterviewRoom, League_BattleRoom.
 
 ## Choices that are the owner's, and what stands here
 
@@ -186,7 +192,8 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### M4. the long stair
 
 - **PaldeaMesagozaStair** (village, 50 x 50, `PaldeaMesagoza`, opens after step 4). Remember: the longest stair in the land, white, between banners and orange trees. Shape: five terraces of dressed stone, the stair up their middle, gardens to both sides.
-  - joins: down to MESAGOZA, 22 to 27, offset -15, worn stone slabs
+  - joins: down to MESAGOZA, 22 to 27, offset -15, worn stone slabs; up to ACADEMY, 21 to 28, offset 5, worn stone slabs
+  - doors: `league-tunnel` to LEAGUE_CAVE `way-out`
   - holds: the stair, eight wide, in five flights, with a landing before each; two recruits and the girl stand on the third; a garden on each terrace, W and E, with benches, hedges, orange trees; NW: the mouth of the tunnel to the LEAGUE, in the wall; TM010, TM072, SOOTHE BELL, RARE CANDY
   - spots: `penny`, `recruits`
 
@@ -204,7 +211,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaMesagoza_WestFlat** (house, 11 x 9, `PaldeaInHomes`, opens after step 4). Remember: a narrow room with a balcony over the street.
   - doors: `mat` to MESAGOZA `west-flat-door`
   - holds: one room of a town house; shared
-- **PaldeaMesagoza_SandwichBar** (shop, 13 x 10, `PaldeaInHomes`, opens after step 4). Remember: a sandwich as long as the counter, and a cook who talks of herbs.
+- **PaldeaMesagoza_SandwichBar** (shop, 13 x 10, `PaldeaInShop`, opens after step 4). Remember: a sandwich as long as the counter, and a cook who talks of herbs.
   - doors: `mat` to MESAGOZA `sandwich-bar-door`
   - holds: a long counter, a board with the meals, round tables
   - spots: `cook`
@@ -223,3 +230,103 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaMesagoza_EastFlat** (house, 11 x 9, `PaldeaInHomes`, opens after step 4). Remember: a narrow room with a balcony over the street.
   - doors: `mat` to MESAGOZA `east-flat-door`
   - holds: the same room
+
+### A1. the ACADEMY from outside, its yard, and the LEAGUE
+
+- **PaldeaAcademy** (village, 40 x 30, `PaldeaAcademy`, opens after step 4). Remember: a BALL of red and white glass as big as a house, on a tower, against a red wall that has no end. Shape: a forecourt between two gardens, the great house at its N side.
+  - joins: down to MESAGOZA_STAIR, 16 to 23, offset -5, worn stone slabs
+  - doors: `academy-door` to ACADEMY_HALL `mat`
+  - holds: the great house (16 x 13) before the crater's wall, which runs off the map's top; the forecourt with the head of the stair in the S; banners, tubs, lamps; two gardens with hedges, a pond E, benches; TM081, ZINC
+  - spots: `clavell`, `nemona`
+- **PaldeaAcademy_Schoolyard** (roof, 36 x 26, `PaldeaAcademy`, opens after step 26). Remember: a sports ground against the red wall, with a bed of beans beside it. Shape: a court between hedges under the crater's wall, one gate in the S.
+  - doors: `mat` to ACADEMY_HALL `schoolyard-door`
+  - holds: the battle court, the vegetable beds, parasols; the red wall along the N; one way in, in the S
+  - spots: `assembly`, `clive`, `penny`
+- **PaldeaLeague** (village, 40 x 40, `PaldeaLeague`, opens after step 23). Remember: a vault of glass at the end of a white avenue, and cypresses like a guard of honour. Shape: a straight avenue on a green shelf between clipped hedges, a ring of paving round the middle.
+  - doors: `league-door` to LEAGUE_HALL `mat`; `cave-mouth` to LEAGUE_CAVE `top`
+  - holds: the avenue from the cave's mouth in the S to the vault in the N, hedges and cypresses on both sides, a ring in its middle; a CENTER in the SE; the red wall along the N; TM132 behind the hall's corner
+  - spots: `center`, `climb-south-foot`, `climb-south-top`, `official`
+- **PaldeaLeague_Roof** (roof, 20 x 18, `PaldeaAcademy`, opens after step 23). Remember: a battle court under nothing but the sky. Shape: a square of white stone with a balustrade round it.
+  - doors: `mat` to LEAGUE_BATTLE_ROOM `stairs-up`
+  - holds: one floor, a balustrade, the steps down in the S
+  - spots: `geeta`
+
+### A2. the school's halls
+
+- **PaldeaAcademy_Hall** (hall, 30 x 24, `PaldeaInSchool`, opens after step 4). Remember: a library two storeys high, and in its middle two old books under glass.
+  - doors: `stairs-up` to ACADEMY_UPSTAIRS `stairs`; `ace-court-door` to ACADEMY_ACE_COURT `mat`; `directors-office-door` to ACADEMY_DIRECTORS_OFFICE `mat`; `cafeteria-door` to ACADEMY_CAFETERIA `mat`; `store-door` to ACADEMY_STORE `mat`; `schoolyard-door` to ACADEMY_SCHOOLYARD `mat`; `mat` to ACADEMY `academy-door`
+  - holds: the desk in the middle of the N side, the two books in their case before it; bookcases along the walls and in two rows, computers; doors: middle hall, director, cafeteria, store, yard; the stair up
+  - spots: `book`, `choke-arven2`, `choke-copy`, `desk`
+- **PaldeaAcademy_Upstairs** (hall, 32 x 10, `PaldeaInSchool`, opens after step 4). Remember: a long corridor with eight doors, every one with a picture beside it.
+  - doors: `classroom-door` to ACADEMY_CLASSROOM `mat`; `staff-room-door` to ACADEMY_STAFF_ROOM `mat`; `biology-lab-door` to ACADEMY_BIOLOGY_LAB `mat`; `art-room-door` to ACADEMY_ART_ROOM `mat`; `home-economics-door` to ACADEMY_HOME_ECONOMICS `mat`; `nurse-office-door` to ACADEMY_NURSE_OFFICE `mat`; `your-room-door` to ACADEMY_YOUR_ROOM `mat`; `pennys-room-door` to ACADEMY_PENNYS_ROOM `mat`; `stairs` to ACADEMY_HALL `stairs-up`
+  - holds: eight doors in its N wall, the stair down at its W end
+- **PaldeaAcademy_AceCourt** (hall, 24 x 16, `PaldeaInSchool`, opens after step 33). Remember: the hall's middle cleared of its book tables, a green carpet, a BALL of gold in it.
+  - doors: `mat` to ACADEMY_HALL `ace-court-door`
+  - holds: a carpet of 14 x 8 with the gold BALL, places for those who look on
+  - spots: `rival`, `you`
+- **PaldeaAcademy_DirectorsOffice** (hall, 11 x 9, `PaldeaInSchool`, opens after step 4). Remember: a desk before a wall of books, and a great screen that is mostly dark.
+  - doors: `mat` to ACADEMY_HALL `directors-office-door`
+  - holds: a desk, books, a place to stand before the screen
+  - spots: `clavell`, `screen`
+- **PaldeaAcademy_Cafeteria** (hall, 17 x 11, `PaldeaInSchool`, opens after step 4). Remember: round tables, and a board where tomorrow's lunch is already struck out.
+  - doors: `mat` to ACADEMY_HALL `cafeteria-door`
+  - holds: a kitchen, a counter, six tables
+  - spots: `arven`
+- **PaldeaAcademy_Store** (hall, 11 x 9, `PaldeaInSchool`, opens after step 4). Remember: a counter between shelves of pens and POTIONs.
+  - doors: `mat` to ACADEMY_HALL `store-door`
+  - holds: a counter, shelves
+  - spots: `keeper`
+- **PaldeaAcademy_Classroom** (hall, 15 x 12, `PaldeaInSchool`, opens after step 4). Remember: your desk in the second row, by the window.
+  - doors: `mat` to ACADEMY_UPSTAIRS `classroom-door`
+  - holds: a green board, the teacher's desk, six desks for two
+  - spots: `teacher`, `your-desk`
+
+### A3. the school's rooms
+
+- **PaldeaAcademy_StaffRoom** (hall, 13 x 10, `PaldeaInSchool`, opens after step 4). Remember: seven desks, each untidy in its own way.
+  - doors: `mat` to ACADEMY_UPSTAIRS `staff-room-door`
+  - holds: desks, a round table, books
+  - spots: `staff`
+- **PaldeaAcademy_BiologyLab** (hall, 13 x 10, `PaldeaInSchool`, opens after step 4). Remember: tanks along the wall, and something in the last one that waves.
+  - doors: `mat` to ACADEMY_UPSTAIRS `biology-lab-door`
+  - holds: tanks, a desk, a board
+  - spots: `jacq`
+- **PaldeaAcademy_ArtRoom** (hall, 13 x 10, `PaldeaInSchool`, opens after step 4). Remember: easels in a ring round an empty chair.
+  - doors: `mat` to ACADEMY_UPSTAIRS `art-room-door`
+  - holds: easels round a chair
+  - spots: `hassel`
+- **PaldeaAcademy_HomeEconomics** (hall, 13 x 10, `PaldeaInSchool`, opens after step 4). Remember: two kitchens side by side, and the smell of onions.
+  - doors: `mat` to ACADEMY_UPSTAIRS `home-economics-door`
+  - holds: two kitchens, a long table
+  - spots: `saguaro`
+- **PaldeaAcademy_NurseOffice** (hall, 11 x 9, `PaldeaInSchool`, opens after step 4). Remember: two white beds and a teapot.
+  - doors: `mat` to ACADEMY_UPSTAIRS `nurse-office-door`
+  - holds: two beds, a desk
+  - spots: `miriam`
+- **PaldeaAcademy_YourRoom** (hall, 11 x 9, `PaldeaInSchool`, opens after step 4). Remember: a bed, a desk, a window over the whole city.
+  - doors: `mat` to ACADEMY_UPSTAIRS `your-room-door`
+  - holds: a bed that heals, a desk, a bookcase
+  - spots: `bed`
+- **PaldeaAcademy_PennysRoom** (hall, 11 x 9, `PaldeaInSchool`, opens after step 4). Remember: five screens, one chair, a blanket on the floor.
+  - doors: `mat` to ACADEMY_UPSTAIRS `pennys-room-door`
+  - holds: computers along the wall, a bed
+  - spots: `penny`
+
+### A4. the LEAGUE inside, and its cave
+
+- **PaldeaLeagueCave** (cave, 30 x 30, `PaldeaShrine`, opens after step 4). Remember: a wall of red rock with light at its top, and holds that somebody has chalked. Shape: a hook: a passage W from the city's tunnel, then N to a sheer face.
+  - doors: `top` to LEAGUE `cave-mouth`; `way-out` to MESAGOZA_STAIR `league-tunnel`
+  - holds: from the tunnel W and N to the sheer face, and over it the mouth; a side hollow with an item; wild: none on the way up; WOOBAT, NOIBAT, GLIMMET, NACLI, ORTHWORM in the passage
+  - spots: `climb-sheer-foot`, `climb-sheer-top`
+- **PaldeaLeague_Hall** (hall, 17 x 12, `PaldeaInLeague`, opens after step 23). Remember: a BALL of gold in a lilac floor, and a very quiet desk.
+  - doors: `interview-door` to LEAGUE_INTERVIEW_ROOM `mat`; `battle-door` to LEAGUE_BATTLE_ROOM `mat`; `mat` to LEAGUE `league-door`
+  - holds: a desk, the gold BALL, two doors
+  - spots: `rika`
+- **PaldeaLeague_InterviewRoom** (hall, 11 x 9, `PaldeaInLeague`, opens after step 23). Remember: one chair, a long desk, and no clock.
+  - doors: `mat` to LEAGUE_HALL `interview-door`
+  - holds: one chair before a long desk
+  - spots: `chair`, `rika`
+- **PaldeaLeague_BattleRoom** (hall, 21 x 15, `PaldeaInLeague`, opens after step 23). Remember: one great floor for four masters, who come in by turns.
+  - doors: `stairs-up` to LEAGUE_ROOF `mat`; `mat` to LEAGUE_HALL `battle-door`
+  - holds: a carpet of 13 x 8, pillars, the stair to the roof in the N
+  - spots: `master`, `you`

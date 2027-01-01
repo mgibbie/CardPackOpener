@@ -73,7 +73,8 @@
   {"what": "sign", "x": 9, "y": 8}
  ],
  "exits": [
-  {"side": "down", "from": 22, "to": 27}
+  {"side": "down", "from": 22, "to": 27},
+  {"side": "up", "from": 21, "to": 28}
  ],
  "people": [
   {"x": 23, "y": 29, "who": "MAN_5", "faces": "right"},
@@ -102,7 +103,7 @@
  ],
  "marks": {"recruits": [24, 29], "penny": [25, 30]},
  "plan": [
-  "TTTTTTTTTTTTTTBBBBBB##########BBBBBBTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTBBBBBBB########BBBBBBBTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTT######################TTTTTTTTTTTTTT",
   "TT....TT......######################....TT......TT",
   "TT....TT......######################....TT......TT",

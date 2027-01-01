@@ -1,0 +1,371 @@
+{
+ "name": "PaldeaAcademy_Hall",
+ "about": "the entrance hall, which is a library: a desk under the stair, two old books under glass, cases of books in rows, doors on every side",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "..............................",
+  "..............................",
+  "..............................",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  "...........mmmmmmmm...........",
+  ".............................."
+ ],
+ "stamps": [
+  {
+   "what": "door",
+   "x": 2,
+   "y": 0,
+   "name": "directors-office-door"
+  },
+  {
+   "what": "bookcase",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "door",
+   "x": 7,
+   "y": 0,
+   "name": "cafeteria-door"
+  },
+  {
+   "what": "bookcase with things",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "door",
+   "x": 14,
+   "y": 0,
+   "name": "ace-court-door"
+  },
+  {
+   "what": "map of the crater",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "what": "bookcase with things",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "what": "door",
+   "x": 21,
+   "y": 0,
+   "name": "store-door"
+  },
+  {
+   "what": "stairs up",
+   "x": 24,
+   "y": 0,
+   "name": "stairs-up"
+  },
+  {
+   "what": "door",
+   "x": 27,
+   "y": 0,
+   "name": "schoolyard-door"
+  },
+  {
+   "what": "counter",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "what": "counter",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "what": "pillar",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "pillar",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "what": "pillar",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "what": "pillar",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "what": "case with the book on carpet",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "what": "plant",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "what": "bookcase",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "what": "bookcase",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "what": "bookcase",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "what": "bookcase",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "what": "bookcase",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "what": "bookcase",
+   "x": 26,
+   "y": 8
+  },
+  {
+   "what": "bookcase",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "what": "bookcase",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "what": "bookcase",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "what": "bookcase",
+   "x": 22,
+   "y": 13
+  },
+  {
+   "what": "bookcase",
+   "x": 24,
+   "y": 13
+  },
+  {
+   "what": "bookcase",
+   "x": 26,
+   "y": 13
+  },
+  {
+   "what": "table with books",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "what": "table with books",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "what": "table with books",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "what": "table with books",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "what": "chair",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "what": "chair",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "what": "chair",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "what": "chair",
+   "x": 7,
+   "y": 20
+  },
+  {
+   "what": "chair",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "what": "chair",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "what": "chair",
+   "x": 26,
+   "y": 17
+  },
+  {
+   "what": "chair",
+   "x": 26,
+   "y": 20
+  },
+  {
+   "what": "computer",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "what": "computer",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "what": "computer",
+   "x": 26,
+   "y": 21
+  },
+  {
+   "what": "computer",
+   "x": 28,
+   "y": 21
+  },
+  {
+   "what": "standing lamp",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "what": "standing lamp",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "what": "plant",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "what": "wide mat",
+   "x": 13,
+   "y": 23,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 8,
+   "y": 4,
+   "who": "WOMAN_2",
+   "faces": "down"
+  },
+  {
+   "x": 4,
+   "y": 16,
+   "who": "SCHOOL_KID_F",
+   "faces": "left"
+  },
+  {
+   "x": 23,
+   "y": 12,
+   "who": "SCHOOL_KID_M",
+   "faces": "up"
+  },
+  {
+   "x": 12,
+   "y": 13,
+   "who": "GIRL_2",
+   "faces": "right"
+  }
+ ],
+ "marks": {
+  "desk": [
+   9,
+   7
+  ],
+  "book": [
+   14,
+   11
+  ]
+ },
+ "areas": {
+  "choke-arven2": [
+   27,
+   2,
+   28,
+   2
+  ],
+  "choke-copy": [
+   14,
+   2,
+   15,
+   2
+  ]
+ }
+}

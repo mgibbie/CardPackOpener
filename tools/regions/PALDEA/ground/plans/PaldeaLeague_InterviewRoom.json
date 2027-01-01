@@ -1,0 +1,81 @@
+{
+ "name": "PaldeaLeague_InterviewRoom",
+ "about": "the room of the interview: one chair before a long desk",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInLeague",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "...........",
+  "...mmmmm...",
+  "...mmmmm...",
+  "...mmmmm...",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "window to the hills",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "long desk",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "what": "chair on carpet",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "plant",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "standing lamp",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [],
+ "marks": {
+  "rika": [
+   6,
+   2
+  ],
+  "chair": [
+   5,
+   7
+  ]
+ }
+}

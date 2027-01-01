@@ -1,0 +1,84 @@
+{
+ "name": "PaldeaFlat",
+ "about": "a narrow flat over the street",
+ "kind": "house",
+ "sheet": [
+  "hoenn",
+  "PaldeaInHomes",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWW",
+  "WWWWWWWWWWW",
+  "...........",
+  "...........",
+  "....mmmm...",
+  "....mmmm...",
+  "....mmmm...",
+  "...........",
+  "..........."
+ ],
+ "stamps": [
+  {
+   "what": "kitchen",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "window to the sea",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "what": "table laid for two on carpet",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "what": "chair on carpet",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "what": "bed",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "what": "standing lamp",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "what": "mat",
+   "x": 5,
+   "y": 8,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 2,
+   "y": 4,
+   "who": "WOMAN_5",
+   "faces": "right"
+  }
+ ],
+ "marks": {}
+}

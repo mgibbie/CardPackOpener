@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-34 maps, 12 under the sky and 22 inside, on 27 plans; 17 necks for 11 chokes. Sizes in tiles, a screen is 15 x 10.
+56 maps, 16 under the sky and 40 inside, on 49 plans; 19 necks for 13 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -333,12 +333,12 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 
 ### MESAGOZA
 
-12 maps, 3 under the sky.
+28 maps, 5 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
 | Mesagoza | 80 x 50 | a fountain on a white square between blue and orange roofs, and a bridge of white stone out of every gate; a half-round city in a moat: one avenue from the south bridge to the stair, one street from the west bridge to the east one, a place with a star in the SE | S StairRoad, N MesagozaStair, door Mesagoza_Bakery, door Mesagoza_Deli, door Mesagoza_DelibirdPresents, door Mesagoza_ChanseySupply, door Mesagoza_Boutique, door Mesagoza_HairSalon, door Mesagoza_WestFlat, door Mesagoza_EastFlat, door Mesagoza_SandwichBar, door Mesagoza_Court | 4 | 5 `treasure` to area-two; 8 `giacomo` to area-three; 24 `league` to court-door |
-| MesagozaStair | 50 x 50 | the longest stair in the land, white, between banners and orange trees; five terraces of dressed stone, the stair up their middle, gardens to both sides | S Mesagoza | 4 | - |
+| MesagozaStair | 50 x 50 | the longest stair in the land, white, between banners and orange trees; five terraces of dressed stone, the stair up their middle, gardens to both sides | S Mesagoza, N Academy, door LeagueCave | 4 | - |
 | Mesagoza_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
 | Mesagoza_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
 | Mesagoza_DelibirdPresents | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Mesagoza | 4 | - |
@@ -349,6 +349,35 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Mesagoza_EastFlat | 11 x 9 | a narrow room with a balcony over the street | door Mesagoza | 4 | - |
 | Mesagoza_SandwichBar | 13 x 10 | a sandwich as long as the counter, and a cook who talks of herbs | door Mesagoza | 4 | - |
 | Mesagoza_Court | 24 x 20 | a court for battles under the open sky, ringed by white balustrades and orange trees; a square with a balustrade in it, one gate in the S | door Mesagoza | 24 | - |
+| Academy | 40 x 30 | a BALL of red and white glass as big as a house, on a tower, against a red wall that has no end; a forecourt between two gardens, the great house at its N side | S MesagozaStair, door Academy_Hall | 4 | - |
+| Academy_Hall | 30 x 24 | a library two storeys high, and in its middle two old books under glass | door Academy_Upstairs, door Academy_AceCourt, door Academy_DirectorsOffice, door Academy_Cafeteria, door Academy_Store, door Academy_Schoolyard, door Academy | 4 | 26 `arven2` to schoolyard-door; 33 `copy` to ace-court-door |
+| Academy_Upstairs | 32 x 10 | a long corridor with eight doors, every one with a picture beside it | door Academy_Classroom, door Academy_StaffRoom, door Academy_BiologyLab, door Academy_ArtRoom, door Academy_HomeEconomics, door Academy_NurseOffice, door Academy_YourRoom, door Academy_PennysRoom, door Academy_Hall | 4 | - |
+| Academy_AceCourt | 24 x 16 | the hall's middle cleared of its book tables, a green carpet, a BALL of gold in it | door Academy_Hall | 33 | - |
+| Academy_DirectorsOffice | 11 x 9 | a desk before a wall of books, and a great screen that is mostly dark | door Academy_Hall | 4 | - |
+| Academy_Cafeteria | 17 x 11 | round tables, and a board where tomorrow's lunch is already struck out | door Academy_Hall | 4 | - |
+| Academy_Store | 11 x 9 | a counter between shelves of pens and POTIONs | door Academy_Hall | 4 | - |
+| Academy_Schoolyard | 36 x 26 | a sports ground against the red wall, with a bed of beans beside it; a court between hedges under the crater's wall, one gate in the S | door Academy_Hall | 26 | - |
+| Academy_Classroom | 15 x 12 | your desk in the second row, by the window | door Academy_Upstairs | 4 | - |
+| Academy_StaffRoom | 13 x 10 | seven desks, each untidy in its own way | door Academy_Upstairs | 4 | - |
+| Academy_BiologyLab | 13 x 10 | tanks along the wall, and something in the last one that waves | door Academy_Upstairs | 4 | - |
+| Academy_ArtRoom | 13 x 10 | easels in a ring round an empty chair | door Academy_Upstairs | 4 | - |
+| Academy_HomeEconomics | 13 x 10 | two kitchens side by side, and the smell of onions | door Academy_Upstairs | 4 | - |
+| Academy_NurseOffice | 11 x 9 | two white beds and a teapot | door Academy_Upstairs | 4 | - |
+| Academy_YourRoom | 11 x 9 | a bed, a desk, a window over the whole city | door Academy_Upstairs | 4 | - |
+| Academy_PennysRoom | 11 x 9 | five screens, one chair, a blanket on the floor | door Academy_Upstairs | 4 | - |
+
+### POKeMON LEAGUE
+
+6 maps, 2 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| LeagueCave | 30 x 30 | a wall of red rock with light at its top, and holds that somebody has chalked; a hook: a passage W from the city's tunnel, then N to a sheer face | door League, door MesagozaStair, a cliff inside | 4 | 23 dondozo to top |
+| League | 40 x 40 | a vault of glass at the end of a white avenue, and cypresses like a guard of honour; a straight avenue on a green shelf between clipped hedges, a ring of paving round the middle | door League_Hall, door LeagueCave, league-south by cliff | 23 | 23 dondozo to league-south |
+| League_Hall | 17 x 12 | a BALL of gold in a lilac floor, and a very quiet desk | door League_InterviewRoom, door League_BattleRoom, door League | 23 | - |
+| League_InterviewRoom | 11 x 9 | one chair, a long desk, and no clock | door League_Hall | 23 | - |
+| League_BattleRoom | 21 x 15 | one great floor for four masters, who come in by turns | door League_Roof, door League_Hall | 23 | - |
+| League_Roof | 20 x 18 | a battle court under nothing but the sky; a square of white stone with a balustrade round it | door League_BattleRoom | 23 | - |
 
 ### Choices that are the owner's
 

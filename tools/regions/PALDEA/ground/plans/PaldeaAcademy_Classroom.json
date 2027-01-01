@@ -1,0 +1,121 @@
+{
+ "name": "PaldeaAcademy_Classroom",
+ "about": "the classroom: a green board, desks for two, windows",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWW",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "...............",
+  "..............."
+ ],
+ "stamps": [
+  {
+   "what": "window to the hills",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "green board",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "what": "map of the crater",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "what": "picture of flowers",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "what": "desk with papers",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "what": "plant",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "what": "school desk",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "what": "school desk",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "what": "school desk",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "what": "school desk",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "what": "school desk",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "what": "school desk",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "what": "standing lamp",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "what": "bookcase",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "what": "mat",
+   "x": 12,
+   "y": 11,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 10,
+   "y": 10,
+   "who": "SCHOOL_KID_F",
+   "faces": "up"
+  }
+ ],
+ "marks": {
+  "teacher": [
+   6,
+   3
+  ],
+  "your-desk": [
+   2,
+   7
+  ]
+ }
+}

@@ -310,11 +310,11 @@ def check_necks():
             a, b = s['choke']['road'][:2]
             here = [n for n in NECKS if n['id'] == s['id']]
             at = [n for n in here if {n['map'], n['to']} & set(MAPS_OF.get(a, []) + MAPS_OF.get(b, []))]
-            if s['id'] in RIDES.values() and not here:
+            if s['id'] in RIDES.values() and not at:
                 # the ride itself is the key: no one stands in the road, every way between the two places is shut until the ride is there
                 ma, mb = set(MAPS_OF.get(a, [])), set(MAPS_OF.get(b, []))
                 ways = [frozenset((j[0], j[2])) for j in JOINS + DOORS if j[0] in ma and j[2] in mb or j[0] in mb and j[2] in ma]
-                held = {frozenset(x[:2]) for x in SHUT if x[2] == s['id']}
+                held = {frozenset(x[:2]) for x in SHUT if x[2] == s['id']} | {frozenset((d[0], d[2])) for d in DOORS for x in SHUT if x[2] == s['id'] and x[:2] in (d[:2], d[2:])}
                 if ma and mb and (not ways or not set(ways) <= held):
                     bad.append('the choke of %s (%s - %s) has no neck, and its ride does not shut every way there' % (s['id'], a, b))
             elif (a in MAPS_OF or b in MAPS_OF) and not at and not any(x['step'] == s['id'] and x['a'] in MAPS_OF.get(a, []) + MAPS_OF.get(b, []) for x in LATER):

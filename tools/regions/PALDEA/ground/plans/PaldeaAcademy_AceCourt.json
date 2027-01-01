@@ -1,0 +1,168 @@
+{
+ "name": "PaldeaAcademy_AceCourt",
+ "about": "the middle of the hall, cleared for the Ace Tournament",
+ "kind": "hall",
+ "sheet": [
+  "hoenn",
+  "PaldeaInSchool",
+  "Building"
+ ],
+ "plan": [
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "........................",
+  "........................",
+  ".....mmmmmmmmmmmmmm.....",
+  ".....mmmmmmmmmmmmmm.....",
+  ".....mmmmmmmmmmmmmm.....",
+  ".....mmmmmmmmmmmmmm.....",
+  ".....mmmmmmmmmmmmmm.....",
+  ".....mmmmmmmmmmmmmm.....",
+  ".....mmmmmmmmmmmmmm.....",
+  ".....mmmmmmmmmmmmmm.....",
+  ".....mmmmmmmmmmmmmm.....",
+  ".....mmmmmmmmmmmmmm.....",
+  "........................",
+  "........................"
+ ],
+ "stamps": [
+  {
+   "what": "gold BALL in the floor on carpet",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "what": "window to the hills",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "what": "window to the hills",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "what": "map of the crater",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "what": "green board",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "what": "bookcase",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "what": "pillar",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "what": "pillar",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "what": "pillar",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "what": "pillar",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "what": "bookcase",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "what": "bookcase",
+   "x": 22,
+   "y": 5
+  },
+  {
+   "what": "table with books",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "what": "table with books",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "what": "chair",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "what": "chair",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "what": "plant",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "what": "plant",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "what": "mat",
+   "x": 11,
+   "y": 15,
+   "name": "mat"
+  }
+ ],
+ "exits": [],
+ "people": [
+  {
+   "x": 2,
+   "y": 7,
+   "who": "SCHOOL_KID_F",
+   "faces": "right"
+  },
+  {
+   "x": 2,
+   "y": 13,
+   "who": "SCHOOL_KID_M",
+   "faces": "right"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "who": "GIRL_2",
+   "faces": "left"
+  },
+  {
+   "x": 21,
+   "y": 13,
+   "who": "GENTLEMAN",
+   "faces": "left"
+  }
+ ],
+ "marks": {
+  "you": [
+   7,
+   9
+  ],
+  "rival": [
+   16,
+   9
+  ]
+ }
+}

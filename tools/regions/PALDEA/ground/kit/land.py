@@ -311,7 +311,7 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
             n = M.h if side in ('left', 'right') else M.w; open_ = [(e['from'], e['to']) for e in ex + WAITING.get(name, []) if e['side'] == side] + [(p, q) for v, p, q in loose if v == side] + [(r['from'], r['to']) for r in a.get('rivers', []) if r['side'] == side]
             for i in range(n):
                 x, y = {'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[side]
-                if any(p <= i <= q for p, q in open_) or (x, y) in cover or M.g[y][x] in 'TWnCRKpwVHIlD' + crowns: continue
+                if any(p <= i <= q for p, q in open_) or (x, y) in cover or M.g[y][x] in 'TWnCRKpwVHIlDBh' + crowns: continue
                 dx, dy = {'left': (1, 1), 'right': (-1, 1), 'up': (1, 1), 'down': (1, -1)}[side]
                 four = [(x, y), (x + dx, y), (x, y + dy), (x + dx, y + dy)]
                 near = {(p[0], p[1]) for g in (people, items, hidden, signs) for p in g} | {tuple(v) for v in (marks or {}).values()}
