@@ -565,16 +565,20 @@ const MSURV_EXP_FAMILY = (() => { const m = new Map(); for (const p of '2:1,3:1,
 // (MicaSurvivor U3: the 58 regional formes, PokéAPI form ids, are collection entries of their own: forme -> its base line's family root,
 //  = micasurvivor/js/data/forms.js + G.FAMILY)
 const MSURV_FORM_FAMILY = new Map('10091:19,10092:19,10100:172,10101:27,10102:27,10103:37,10104:37,10105:50,10106:50,10107:52,10108:52,10109:74,10110:74,10111:74,10112:88,10113:88,10114:102,10115:104,10161:52,10162:77,10163:77,10164:79,10165:79,10166:83,10167:109,10168:439,10169:144,10170:145,10171:146,10172:79,10173:222,10174:263,10175:263,10176:554,10177:554,10178:554,10179:562,10180:618,10229:58,10230:58,10231:100,10232:100,10233:155,10234:211,10235:215,10236:501,10237:548,10238:570,10239:570,10240:627,10241:704,10242:704,10243:712,10244:722,10250:128,10251:128,10252:128,10253:194'.split(',').map(p => p.split(':').map(Number)));
-const msurvExpRootOf = d => MSURV_FORM_FAMILY.get(d) || MSURV_EXP_FAMILY.get(d) || d;
+// (the playable fakemon, 20000 + their number: each -> its line's first stage, a League member; = micasurvivor/js/data/fakemon.js, printed by
+//  tools/micasurvivor/gen_fakemon.mjs --server; compared by overworld/tests/micasurvivor_fakemon_test.mjs)
+const MSURV_FAKEMON_FAMILY = new Map('20146:20146,20147:20146,20148:20146,20104:20104,20105:20104,20177:20177,20178:20177,20185:20185,20186:20185,20187:20185,20111:20111,20112:20111,20113:20111,20122:20122,20123:20122,20124:20122,20225:20225,20226:20225,20227:20225,20114:20114,20115:20114,20116:20114,20171:20171,20172:20171,20157:20157,20158:20157,20151:20151,20152:20151,20229:20229,20230:20229,20191:20191,20192:20191,20106:20106,20107:20106,20020:20020,20021:20020,20078:20078,20265:20265,20267:20267'.split(',').map(p => p.split(':').map(Number)));
+for (const r of MSURV_FAKEMON_FAMILY.values()) MSURV_EXP_LEAGUE.add(r);
+const msurvExpRootOf = d => MSURV_FAKEMON_FAMILY.get(d) || MSURV_FORM_FAMILY.get(d) || MSURV_EXP_FAMILY.get(d) || d;
 /** The League members a (clean) Expedition save can play -> {members, legends} (= G.ExpLeague.roster()). baseOwned (DLC D19): the
  *  base save's `owned` object (or null): a family with any stage there is a member you can play. */
-/** MicaSurvivor: a dex number a run may carry: a species (1-2000) or a regional forme / Mega (PokéAPI's form ids, U3). */
-const msurvDexOk = dex => Number.isInteger(dex) && ((dex >= 1 && dex <= 2000) || (dex >= 10001 && dex <= 10400));
+/** MicaSurvivor: a dex number a run may carry: a species (1-2000) a regional forme / Mega (PokéAPI's form ids, U3) or a fakemon (20001-20999). */
+const msurvDexOk = dex => Number.isInteger(dex) && ((dex >= 1 && dex <= 2000) || (dex >= 10001 && dex <= 10400) || (dex >= 20001 && dex <= 20999));
 function msurvExpLeagueCount(save, baseOwned) {
 	const sets = (save && save.sets) || {}, wild = new Set(sets['league.wild'] || []), have = new Set(MSURV_EXP_LEAGUE_FREE);
 	if (baseOwned && typeof baseOwned === 'object' && !Array.isArray(baseOwned)) for (const k of Object.keys(baseOwned)) {
 		const d = +k;
-		if (Number.isInteger(d) && ((d >= 1 && d <= 1025) || MSURV_FORM_FAMILY.has(d)) && MSURV_EXP_LEAGUE.has(msurvExpRootOf(d))) have.add(msurvExpRootOf(d));
+		if (Number.isInteger(d) && ((d >= 1 && d <= 1025) || MSURV_FORM_FAMILY.has(d) || MSURV_FAKEMON_FAMILY.has(d)) && MSURV_EXP_LEAGUE.has(msurvExpRootOf(d))) have.add(msurvExpRootOf(d));
 	}
 	for (const id of sets['league.own'] || []) if (MSURV_EXP_LEAGUE.has(+id)) have.add(+id);
 	for (const id of sets['league.met'] || []) if (MSURV_EXP_LEAGUE.has(+id) && !wild.has(id)) have.add(+id);
@@ -4391,7 +4395,7 @@ export default async function handler(req, env) {
 		const id = String(body.id || '');
 		const okId = /^[0-9a-f]{12}$/.test(id);
 		const NAME_RE = /^[a-z0-9_.-]{1,40}$/;
-		const dexOf = v => { const d = Math.floor(+v); return d >= 1 && d <= 1025 ? d : 25; };
+		const dexOf = v => { const d = Math.floor(+v); return (d >= 1 && d <= 1025) || MSURV_FORM_FAMILY.has(d) || MSURV_FAKEMON_FAMILY.has(d) ? d : 25; };   // (a forme or a fakemon showed as Pikachu in the lobby)
 		const member = (lb, who) => lb.members.find(m => m.name === who) || null;
 		const hostSeen = lb => (member(lb, lb.host) || {}).seen || 0;
 		const live = lb => !!lb && now - hostSeen(lb) < (lb.start ? MSURV_RUN_IDLE_MS : MSURV_LOBBY_IDLE_MS);

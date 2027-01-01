@@ -162,7 +162,7 @@ try {
 	if (!ONLY.length || ONLY.includes('1')) {
 		const r = await E(() => {
 			const L = G.LexiconUI, n = k => L.entries(k).length;
-			let pk = 0; const g0 = L.gen; for (let g = 1; g <= 9; g++) { L.gen = g; pk += n('p'); } L.gen = g0;
+			let pk = 0; const g0 = L.gen; for (let g = 1; g <= 10; g++) { L.gen = g; pk += n('p'); } L.gen = g0;
 			return {
 				tabs: L.TABS.map(t => t[0]), labels: L.TABS.map(t => t[1]), status: L.STATUS,
 				i: n('i'), m: n('m'), s: n('s'), a: n('a'), z: L.entries('z').map(e => e.key), p: pk, md: L.entries('md').map(e => e.key), t: L.entries('t').map(e => e.key),

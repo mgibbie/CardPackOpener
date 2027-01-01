@@ -44,6 +44,9 @@ G.Forms = (() => {
       fam[p.dex] = m;
     }
     for (const [a, t, lv] of G.FORM_INTO || []) { const m = fam[a]; if (m && fam[t] === m) (m.evo[a] = m.evo[a] || []).push([t, lv]); }
+    // (the playable fakemon, js/data/fakemon.js: a member a line, after the 553)
+    for (const m of G.FAKEMON_LEAGUE || []) D.members.push(m);
+    for (const p of G.FAKEMON || []) D.base[p.dex] = p.base.slice();
     D.u3 = true;
     return D;
   }

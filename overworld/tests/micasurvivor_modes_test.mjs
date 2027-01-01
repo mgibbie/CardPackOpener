@@ -188,7 +188,7 @@ try {
 		const r = await E(() => {
 			const M = G.Modes;
 			const sd = 20261017;
-			const pool = G.DEX.filter(p => !p.leg && G.SPRITE_META[p.dex]).map(p => p.dex);
+			const pool = G.DEX.filter(p => !p.fk && !p.leg && G.SPRITE_META[p.dex]).map(p => p.dex);
 			const strings = ['Modos de juego', 'Desafío diario y más', 'Elige un modo', 'Partida normal', 'La experiencia de siempre, igual que el juego original.',
 				'Desafío diario', 'Hoy: Pikachu con la regla «Horda» (misma para todos). +25% de monedas.', 'Tu mejor tiempo de hoy: 3:12', 'Aún no lo has jugado hoy.',
 				'Modo Fiesta', 'Cualquier Pokémon, no puedes morir y no se guarda progreso. Pokémon: Snorlax', 'Elegir Pokémon de la fiesta', 'Toca un Pokémon para la fiesta',

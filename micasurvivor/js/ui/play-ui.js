@@ -103,7 +103,7 @@ G.PlayUI = (() => {
   const $ = id => document.getElementById(id);
   const T = s => G.I18n.t(s), F = (s, ...v) => G.I18n.f(s, ...v);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const GEN_NAMES = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Teselia', 'Kalos', 'Alola', 'Galar', 'Paldea'];
+  const GEN_NAMES = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Teselia', 'Kalos', 'Alola', 'Galar', 'Paldea', 'Fakemon'];
   const STEPS = ['Pokémon', 'Modo', 'Variante', 'Jugadores', 'Preparación'];
   const TITLES = ['Elige tu Pokémon', 'Elige un modo', 'Elige la variante', '¿Cuántos jugáis?', 'Prepara la partida'];
   const CATS = {

@@ -167,12 +167,13 @@ G.Tower = (() => {
 
   // ======================= el jefe de cada piso (main.gd _tower_def) =======================
   /** Siempre el mismo por piso (semilla 7919·piso + 31); cada 5 pisos un legendario; 25 Eternatus, 30 Arceus. */
+  // (no fakemon, p.fk: a floor's boss is the same for good)
   function def(f, level = 1) {
     const r = G.Modes.rng(7919 * f + 31);
     const leg = f % 5 === 0;
     const lo = Math.min(640, 380 + f * 11);
-    let pool = G.DEX.filter(p => G.SPRITE_META[p.dex] && !!p.leg === leg && (leg || (p.bst >= lo && p.bst <= lo + 110)));
-    if (!pool.length) pool = G.DEX.filter(p => !p.leg && G.SPRITE_META[p.dex] && p.bst >= 480);
+    let pool = G.DEX.filter(p => !p.fk && G.SPRITE_META[p.dex] && !!p.leg === leg && (leg || (p.bst >= lo && p.bst <= lo + 110)));
+    if (!pool.length) pool = G.DEX.filter(p => !p.fk && !p.leg && G.SPRITE_META[p.dex] && p.bst >= 480);
     let p = pool[Math.floor(r() * pool.length)];
     if (f === ETERNATUS_AT && G.DEX_BY[ETERNATUS]) p = G.DEX_BY[ETERNATUS];
     if (f === FLOORS && G.DEX_BY[FINAL_DEX]) p = G.DEX_BY[FINAL_DEX];

@@ -328,7 +328,7 @@ try {
 		});
 		const notThrown = Object.entries(fz.out).filter(([, v]) => v !== 'TypeError').map(([k]) => k);
 		A(!notThrown.length, `after the load, every write to a base table throws (${Object.keys(fz.out).length} kinds: moves, items and their order, upgrades, enemies, the Pokédex)`, notThrown.join(', '));
-		A(fz.dex === 1025 + 58 && fz.name === 'Bulbasaur' && fz.t25 === 'electric' && fz.extra === undefined, '...and none of them changed anything (G.DEX: the 1,025 species + the 58 regional formes of U3)', JSON.stringify(fz));
+		A(fz.dex === 1025 + 58 + 39 && fz.name === 'Bulbasaur' && fz.t25 === 'electric' && fz.extra === undefined, '...and none of them changed anything (G.DEX: the 1,025 species + the 58 regional formes of U3 + the 39 fakemon)', JSON.stringify(fz));
 		await d.ctx.close();
 		const guestApi = apiLog.slice(a0).filter(e => /exp/.test(e.action || ''));
 		A(guestApi.length === 0, 'a guest makes no Expedition request (its Expedition save is local only)', JSON.stringify(guestApi.map(e => e.action)));

@@ -21,7 +21,7 @@ G.LexiconUI = (() => {
   const mm = sec => G.U.mmss(sec || 0);
   // Un texto con partes "a · b": cada parte en su <span>, para que la traducción (i18n.js, por nodo de texto) las coja.
   const parts = v => String(v).split(' · ').map(p => `<span>${esc(p)}</span>`).join(' · ');
-  const GEN_NAMES = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Teselia', 'Kalos', 'Alola', 'Galar', 'Paldea'];
+  const GEN_NAMES = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Teselia', 'Kalos', 'Alola', 'Galar', 'Paldea', 'Fakemon'];
 
   // Las pestañas: las 5 del port (menu.gd 3075) y las del plan M5.
   const TABS = [['i', 'Objetos'], ['m', 'Movimientos'], ['s', 'Estados'], ['a', 'Habilidades'], ['z', 'Z y Dynamax'],
