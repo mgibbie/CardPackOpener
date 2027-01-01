@@ -298,13 +298,13 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-69 maps, 21 under the sky and 48 inside, on 56 plans; 21 necks for 13 chokes. Sizes in tiles, a screen is 15 x 10.
+71 maps, 23 under the sky and 48 inside, on 58 plans; 22 necks for 13 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
 ### SOUTH PROVINCE
 
-26 maps, 12 under the sky.
+28 maps, 14 under the sky.
 
 | Map | Size | What it is | Joins | Opens | Choke |
 |---|---|---|---|---|---|
@@ -318,7 +318,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | CaboPoco_FishersHouse | 11 x 9 | a net across the whole ceiling, half mended | door CaboPoco | start | - |
 | CaboPoco_NemonasHouse | 24 x 16 | a staircase for a queen, and forty empty BALLs under glass beside it | door CaboPoco | start | - |
 | LighthouseLab | 20 x 14 | a dead screen as wide as the wall, and a child's drawing stuck to its frame | door LighthouseHill | 25 | - |
-| Valley | 60 x 60 | a creek with a white stone bridge, and the crater's first step blue behind the roofs of LOS PLATOS; a green bowl with a creek across it from NW to SE, the road round a pond, low hills W and E | S LighthouseHill, N LosPlatos, E ValleyLakes, E ValleyRuins | 3 | 6 `katy` to area-four |
+| Valley | 60 x 60 | a creek with a white stone bridge, and the crater's first step blue behind the roofs of LOS PLATOS; a green bowl with a creek across it from NW to SE, the road round a pond, low hills W and E | S LighthouseHill, N LosPlatos, E ValleyLakes, E ValleyRuins, W AreaFourLakes | 3 | 6 `katy` to AreaFourLakes |
 | LosPlatos | 30 x 30 | a bow of cobbles round a duck pond, and a red CENTER under the plane trees; one street bent like a bow, a pond in its bend | S Valley, N StairRoad, door LosPlatos_GrandmothersHouse, door LosPlatos_BakersHouse, door LosPlatos_PottersHouse, door LosPlatos_FarmersHouse, door LosPlatos_Cafe, door LosPlatos_StudyHouse | 3 | - |
 | StairRoad | 50 x 40 | three terraces with a cypress at each corner, and the white causeway to the city above them; three steps of a giant, the road crossing from side to side | S LosPlatos, N Mesagoza, W AreaTwoSouth | 3 | 4 `nemona2` to Mesagoza; 5 `treasure` to AreaTwoSouth |
 | ValleyLakes | 60 x 50 | a waterfall that comes over the north cliff into three ponds, one below the other; three ponds like a string of beads from N to SE, meadows between them | W Valley, S ValleyRuins | 3 | 9 `klawf` to area-five; 8 `giacomo` to area-three-south |
@@ -331,9 +331,11 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | LosPlatos_Cafe | 13 x 10 | a long counter with a coffee machine like an engine | door LosPlatos | 3 | - |
 | LosPlatos_StudyHouse | 12 x 10 | a wall of maps of the crater, and a telescope that points at it | door LosPlatos | 3 | - |
 | AreaTwo | 60 x 46 | a red CENTER at the end of the city's bridge, a fall behind it, stubble as far as one sees; a broad slope between a cliff N and a river E, the road bending S across it | E Mesagoza, N League, W Cortondo, S AreaTwoSouth | 5 | 23 dondozo to League |
-| AreaTwoSouth | 60 x 50 | a press house in the middle of olives that stand like soldiers; two low terraces of olives over a river, a causeway S | E StairRoad, N AreaTwo, W AreaTwoOrchard, door AreaTwoSouth_PressHouse | 5 | 6 `katy` to area-four-north |
+| AreaTwoSouth | 60 x 50 | a press house in the middle of olives that stand like soldiers; two low terraces of olives over a river, a causeway S | E StairRoad, N AreaTwo, W AreaTwoOrchard, S AreaFourLakes, door AreaTwoSouth_PressHouse | 5 | 6 `katy` to AreaFourLakes |
 | AreaTwoOrchard | 60 x 46 | the Grand Olive Orchard: terrace over terrace of old silver trees; three terraces that step down to a river bent round their foot | E AreaTwoSouth, N Cortondo | 5 | 6 `katy` to west-bridge |
 | AreaTwoSouth_PressHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door AreaTwoSouth | 5 | - |
+| AreaFourLakes | 60 x 56 | lakes on three steps, and white water falling from each to the next; a high bank with two falls in its face, lakes E and W of one road that comes down a flight of steps | E Valley, N AreaTwoSouth, S AreaFourBeach | 6 | - |
+| AreaFourBeach | 60 x 40 | the first warm sand of the west, and a mountain with its door shut by fallen rock; a bow of sand under a low cliff, a mountain at its W end, reefs in the water | N AreaFourLakes | 6 | 23 `dondozo` to sea-four |
 
 ### MESAGOZA
 

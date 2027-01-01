@@ -2,18 +2,17 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-69 maps, 21 under the sky and 48 inside, on 56 plans; 20 joins, 54 doors, 21 necks for 13 chokes, 19 sets.
+71 maps, 23 under the sky and 48 inside, on 58 plans; 23 joins, 54 doors, 22 necks for 13 chokes, 19 sets.
 
 ## Ways that wait for land without maps
 
 - `sea-capo`: PaldeaCaboPoco, left 35 to 37, water; after `dondozo` to South Paldean Sea. between two reefs in the SW corner
-- `area-four`: PaldeaValley, left 31 to 33, grass; after `katy` to South Province, Area Four. KATY's farmers keep the gate of the orchards shut
 - `area-five`: PaldeaValleyLakes, right 27 to 28, trodden earth; after `klawf` to South Province, Area Five. the stone bridge E; fallen red rocks on its far end
 - `area-three-south`: PaldeaValleyLakes, up 45 to 47, trodden earth; after `giacomo` to South Province, Area Three. the gap in the N cliff; a cart of SEGIN SQUAD stands in it
 - `sea-ruins`: PaldeaValleyRuins, right 20 to 22, water; after `dondozo` to South Paldean Sea. the river mouth, between two reefs
 - `area-three`: PaldeaMesagoza, right 24 to 26, white stone stairs; after `giacomo` to South Province, Area Three. the east bridge; SEGIN's loudspeaker carts, chained across it
 - `west-bridge`: PaldeaAreaTwoOrchard, left 20 to 22, white stone stairs; after `katy` to West Province, Area One. the west bridge over the river
-- `area-four-north`: PaldeaAreaTwoSouth, down 23 to 25, white stone stairs; after `katy` to South Province, Area Four. the causeway over the river
+- `sea-four`: PaldeaAreaFourBeach, down 30 to 32, water; after `dondozo` to South Paldean Sea. between two reefs off the beach
 
 ## Chokes
 
@@ -25,7 +24,7 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 6 `katy`: Valley `choke-katy-south` (3 wide, border): a farm gate across the track W; AreaTwoOrchard `choke-katy` (3 wide, border): an olive as big as a cart, wedged between the walls of the bridge; AreaTwoSouth `choke-katy-river` (3 wide, border): a farm gate on the causeway
 - 8 `giacomo`: ValleyLakes `choke-giacomo-south` (3 wide, border): a loudspeaker cart chained across the road; Mesagoza `choke-giacomo-east` (3 wide, border): loudspeaker carts chained across the middle of the bridge
 - 9 `klawf`: ValleyRuins `choke-klawf-shrine` (1 wide, door): the old door, which nothing but the charge that breaks rocks can open; ValleyLakes `choke-klawf-lakes` (2 wide, border): red rocks on the stone bridge
-- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back
+- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back
 - 24 `league`: Mesagoza `choke-league` (1 wide, door): the door of the court's arcade, roped off until there is a new Champion
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
 - 26 `arven2`: Academy_Hall `choke-arven2` (2 wide, door): the locked gate to the yard; CLIVE keeps it
@@ -36,7 +35,7 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sheets/paldea_*.json. `python -B tools/mapkit letters` and `stamps` show what each has.
 
 - `PaldeaCapo`: CABO POCO and the beach below it. On it: CaboPoco.
-- `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill.
+- `PaldeaHeadland`: POCO PATH and the lighthouse hill. On it: InletBeach, PocoPath, LighthouseHill, AreaFourBeach.
 - `PaldeaInlet`: INLET GROTTO: blue-grey rock, pools, light through holes in the roof. On it: InletGrotto.
 - `PaldeaInHomes`: homes and small shops: white walls with painted tiles, floors of fired clay. On it: CaboPoco_YourHouse_1F, CaboPoco_YourHouse_2F, CaboPoco_FishersHouse, LosPlatos_GrandmothersHouse, LosPlatos_BakersHouse, LosPlatos_PottersHouse, LosPlatos_FarmersHouse, LosPlatos_Cafe, LosPlatos_StudyHouse, Mesagoza_WestFlat, Mesagoza_EastFlat, AreaTwoSouth_PressHouse, Cortondo_MillersHouse, Cortondo_PickersHouse, Cortondo_CoopersHouse.
 - `PaldeaInVilla`: NEMONA's villa: white slabs, dark panels, a red carpet. On it: CaboPoco_NemonasHouse.
@@ -51,7 +50,7 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaInSchool`: the ACADEMY inside: cream walls, panels of cherry wood, boards, green carpets. On it: Academy_Hall, Academy_Upstairs, Academy_AceCourt, Academy_DirectorsOffice, Academy_Cafeteria, Academy_Store, Academy_Classroom, Academy_StaffRoom, Academy_BiologyLab, Academy_ArtRoom, Academy_HomeEconomics, Academy_NurseOffice, Academy_YourRoom, Academy_PennysRoom.
 - `PaldeaLeague`: the shelf of the LEAGUE: white paving, clipped hedges, cypresses, the red wall behind. On it: League.
 - `PaldeaInLeague`: the LEAGUE inside: lilac stone, violet panels, gold. On it: League_Hall, League_InterviewRoom, League_BattleRoom.
-- `PaldeaOrchard`: SOUTH PROVINCE, AREAS TWO and FOUR: olives in rows, stubble fields, dry walls, rivers under stone bridges. On it: AreaTwo, AreaTwoSouth, AreaTwoOrchard.
+- `PaldeaOrchard`: SOUTH PROVINCE, AREAS TWO and FOUR: olives in rows, stubble fields, dry walls, rivers under stone bridges. On it: AreaTwo, AreaTwoSouth, AreaTwoOrchard, AreaFourLakes.
 - `PaldeaCortondo`: CORTONDO: white and ochre houses on two terraces, a mill, barrels of olives. On it: Cortondo, Cortondo_OliveRun.
 - `PaldeaInGym`: the hall that every GYM of PALDEA has: steel, a screen, a BALL in the floor. On it: Cortondo_Gym.
 
@@ -124,9 +123,10 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### S4. the valley and LOS PLATOS
 
 - **PaldeaValley** (field, 60 x 60, `PaldeaValley`, opens after step 3). Remember: a creek with a white stone bridge, and the crater's first step blue behind the roofs of LOS PLATOS. Shape: a green bowl with a creek across it from NW to SE, the road round a pond, low hills W and E.
-  - joins: down to LIGHTHOUSE_HILL, 45 to 47, offset 30, trodden earth; up to LOS_PLATOS, 32 to 35, offset 20, trodden earth; right to VALLEY_LAKES, 14 to 19, offset -20, grass; right to VALLEY_RUINS, 41 to 46, offset 30, grass
+  - joins: down to LIGHTHOUSE_HILL, 45 to 47, offset 30, trodden earth; up to LOS_PLATOS, 32 to 35, offset 20, trodden earth; right to VALLEY_LAKES, 14 to 19, offset -20, grass; right to VALLEY_RUINS, 41 to 46, offset 30, grass; left to AREA_FOUR_LAKES, 31 to 33, offset -20, grass
   - holds: only here on this sheet: the creek with its bridge; the road from ARVEN's gap N, round the W side of a pond, over the stone bridge, to the S end of LOS PLATOS; 3 wide; a creek from the NW corner to the SE, 3 to 5 wide, walked over by the bridge alone; four meadows of tall grass, one on each side of the creek at least; plane trees, olives on the W hill, a line of cypresses by the road; W hill with a spring and a small cave hole; E hill with a lookout; a sign where the tracks E part: lakes N, ruins S; TM, ZINC, hidden thing by the spring; wild: LECHONK, TAROUNTULA, PAWMI, HOPPIP, FLETCHLING, FIDOUGH, YUNGOOS, SKWOVET, SHINX, RALTS, AZURILL and WOOPER by the water; rare SPARRUFF, CUBBUG
   - spots: `choke-katy-south`, `cramorant-view`, `spring`
+  - seams: AREA_FOUR_BEACH: the wooded back of the valley's W hill
   - water over the border: right 50 to 53, water that runs on, beside an open road
 - **PaldeaLosPlatos** (village, 30 x 30, `PaldeaLosPlatos`, opens after step 3). Remember: a bow of cobbles round a duck pond, and a red CENTER under the plane trees. Shape: one street bent like a bow, a pond in its bend.
   - joins: down to VALLEY, 12 to 15, offset -20, trodden earth; up to STAIR_ROAD, 17 to 20, offset -15, trodden earth
@@ -353,16 +353,17 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 ### T2. the olives
 
 - **PaldeaAreaTwoSouth** (field, 60 x 50, `PaldeaOrchard`, opens after step 5). Remember: a press house in the middle of olives that stand like soldiers. Shape: two low terraces of olives over a river, a causeway S.
-  - joins: right to STAIR_ROAD, 21 to 23, offset 0, grass; up to AREA_TWO, 9 to 14, offset -15, trodden earth; left to AREA_TWO_ORCHARD, 24 to 29, offset 4, grass
+  - joins: right to STAIR_ROAD, 21 to 23, offset 0, grass; up to AREA_TWO, 9 to 14, offset -15, trodden earth; left to AREA_TWO_ORCHARD, 24 to 29, offset 4, grass; down to AREA_FOUR_LAKES, 23 to 25, offset -5, white stone stairs
   - doors: `press-house-door` to AREA_TWO_SOUTH_PRESS_HOUSE `mat`
   - holds: the press house among olives; the land bridge E, the track W; the river along the S, the causeway over it; TM012, TM019; wild: PHANPY, SKIDDO, MUDBRAY, BOUNSWEET, APPLIN, HAPPINY, RIOLU, PACHIRISU, DEERLING; PSYDUCK and WOOPER in the river; rare BERRYUM
   - spots: `choke-katy-river`, `press`
   - seams: MESAGOZA: the moat of the city, a weir across it
-  - water over the border: right 1 to 5, water that runs on, beside an open road; up 39 to 42, water that runs on, beside an open road; left 40 to 44, water that runs on, beside an open road
+  - water over the border: right 1 to 5, water that runs on, beside an open road; up 39 to 42, water that runs on, beside an open road; left 40 to 44, water that runs on, beside an open road; down 45 to 49, water that runs on, beside an open road
 - **PaldeaAreaTwoOrchard** (field, 60 x 46, `PaldeaOrchard`, opens after step 5). Remember: the Grand Olive Orchard: terrace over terrace of old silver trees. Shape: three terraces that step down to a river bent round their foot.
   - joins: right to AREA_TWO_SOUTH, 20 to 25, offset -4, grass; up to CORTONDO, 17 to 20, offset -5, trodden earth
   - holds: three terraces of olives, a flight of steps in each face, each at another place; the river W and S, the west bridge with the olive in it; TM072, TM116; wild: VESPIQUEN, TINKATINK, DIGLETT, SHROODLE, MASCHIFF, HATENNA, BRONZOR, BONSLY; rare BERRYUM
   - spots: `choke-katy`, `view`
+  - seams: AREA_FOUR_LAKES: trees on both banks of the orchard's river
   - water over the border: right 36 to 40, water that runs on, beside an open road
 
 ### T3. the rooms of CORTONDO and the olive run
@@ -400,3 +401,17 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
 - **PaldeaAreaTwoSouth_PressHouse** (house, 11 x 9, `PaldeaInHomes`, opens after step 5). Remember: a table with an oilcloth, a stove of blue tiles, a door to the yard.
   - doors: `mat` to AREA_TWO_SOUTH `press-house-door`
   - holds: the shared room
+
+### U1. AREA FOUR
+
+- **PaldeaAreaFourLakes** (field, 60 x 56, `PaldeaOrchard`, opens after step 6). Remember: lakes on three steps, and white water falling from each to the next. Shape: a high bank with two falls in its face, lakes E and W of one road that comes down a flight of steps.
+  - joins: right to VALLEY, 51 to 53, offset 20, grass; up to AREA_TWO_SOUTH, 28 to 30, offset 5, white stone stairs; down to AREA_FOUR_BEACH, 20 to 26, offset 0, trodden earth
+  - holds: the causeway from the olives in the N, the road to the valley E, the road to the beach S; a high bank W to E with one flight of steps and two falls in it; lakes E and W of the road, an islet in the W one; a hill E with a watch tower; TM024 on it; wild: FLAAFFY, PETILIL, GRUMPIG, RIOLU, TOXEL, HAWLUCHA, SCYTHER, PINECO, MEDITITE, SWABLU, FLOETTE, ROCKRUFF, CHARCADET, FLITTLE; BARBOACH, BUIZEL, BASCULIN, GOOMY, CHEWTLE, FLAMIGO in the lakes; rare KANGALOOP, BUBBALO
+  - spots: `tower`
+  - seams: AREA_TWO_ORCHARD: trees on both banks of the orchard's river
+  - water over the border: up 50 to 54, water that runs on, beside an open road
+- **PaldeaAreaFourBeach** (field, 60 x 40, `PaldeaHeadland`, opens after step 6). Remember: the first warm sand of the west, and a mountain with its door shut by fallen rock. Shape: a bow of sand under a low cliff, a mountain at its W end, reefs in the water.
+  - joins: up to AREA_FOUR_LAKES, 20 to 26, offset 0, trodden earth
+  - holds: a low cliff with one flight of steps, sand below it; the mountain W with a cave mouth behind fallen rock; reefs, and a gap between two of them; TM078, a WATER STONE; wild: PHANPY, NUMEL, CACNEA, SALAZZLE, NACLI, TOEDSCOOL, PRIMEAPE, RUFFLET; rare KANGALOOP
+  - spots: `cavern`, `choke-dondozo-sea`
+  - seams: VALLEY: the wooded back of the valley's W hill
