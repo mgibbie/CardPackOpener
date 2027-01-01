@@ -4,7 +4,7 @@ place Ancient Quarry   kind route, ground LAYOUT_HISUI_ANCIENT_QUARRY, music sin
 	standing BRONZONG#floor @29,30, faces down
 		"A BRONZONG hangs over the floor of the pit and turns, slowly, so that everybody gets to see its good side."
 		fight
-	standing CROAGUNK#clay @44,21, faces down
+	standing CROAGUNK#clay @45,21, faces down
 		"A CROAGUNK is standing up to its knees in the clay, and croaks at its own echo."
 		fight
 	sign @quarry-post "ANCIENT QUARRY." "TAKE NO STONE. (THE HOLE IS NOT OUR FAULT. IT WAS LIKE THAT.)"

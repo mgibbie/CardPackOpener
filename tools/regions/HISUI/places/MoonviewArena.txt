@@ -39,6 +39,7 @@ place Moonview Arena   kind route, ground LAYOUT_HISUI_MOONVIEW_ARENA, music eme
 		ADAMAN vanishes
 		MELLI appears at @12,18
 		ADAMAN appears at @14,18
+		ADAMAN faces left
 		light
 		"It is quiet up here. And then, very deep, hardly to be heard, something begins to hum."
 		MELLI "He is HUMMING! Did you hear? That is the winter one! That is MY one!"

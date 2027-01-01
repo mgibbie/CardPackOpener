@@ -4,12 +4,12 @@ place Celestica Trail   kind route, ground LAYOUT_HISUI_CELESTICA_TRAIL, music s
 	west -> Bolderoll Ravine, offset 0
 	north-2 -> Primeval Grotto, offset -16
 	sign @21,12 "CELESTICA TRAIL." "IF THE FLOOR MOVES, LET IT FINISH."
-	trainer RAGNA builder @24,8, faces left, sees 3
+	trainer RAGNA builder @23,8, faces left, sees 3
 		RHYHORN, RHYDON, ONIX
 		meet "This gorge was not made by water. Something CRAWLED through it. Something BIG. And it is coming BACK!"
 		beaten "False alarm. It was only you."
 		talk "I have put my ear to the ground. It grumbles. So does my stomach. I can no longer tell the two apart."
-	trainer NILS town-m @28,16, faces down, sees 4
+	trainer NILS town-m @29,15, faces down, sees 4
 		HIPPOPOTAS, CHIMECHO
 		meet "Cold feet, warm nose, and sand in the soup! I LOVE walking!"
 		beaten "I love sitting, too."

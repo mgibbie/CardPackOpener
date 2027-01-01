@@ -2,7 +2,7 @@ place Prelude Beach   kind route, ground LAYOUT_HISUI_PRELUDE_BEACH, music sinno
 	east -> Practice Field, offset -2
 	# Where the ship puts you ashore, and where a village that is afraid of POKeMON keeps its one pier.
 	sign @beach-board "PRELUDE BEACH. PROPERTY OF THE GALAXY TEAM." "NO POKéMON BEYOND THIS SIGN. (SOMEBODY HAS DRAWN A BIDOOF.)"
-	person LAVENTON laventon#pier @32,21, faces left, until laventon met
+	person LAVENTON laventon#pier @31,20, faces left, until laventon met
 		"Stop them!"
 	scene The wrong stars   once, on enter, if not laventon met
 		"The sea was strange tonight. The captain has steered by stars he did not know."

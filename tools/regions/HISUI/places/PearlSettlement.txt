@@ -9,7 +9,7 @@ place Pearl Settlement   kind town, ground LAYOUT_HISUI_PEARL_SETTLEMENT, music 
 	read @10,11
 		before avalugg calm: "A warm pool. Steam, and on the edge eleven towels, hung exactly one arm's length apart."
 		then: "A warm pool. On the edge hang eleven towels, and a twelfth one, in blue. It has been hung up crooked. Nobody has put it straight."
-	person PIPPA pearl-f#top @28,21, faces down
+	person PIPPA pearl-f#top @27,21, faces down
 		before avalugg calm: "PIPPA. There is an ABOMASNOW in the WASTES with a hat on. It is MY hat. I do not want it back. I only want to know whether it is keeping its ears warm."
 		then: "It came by yesterday and RETURNED the hat. Washed! It must be frozen through without it. I have knitted it a new one."
 	person DOMINIA pearl-f#low @dominia, faces right

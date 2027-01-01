@@ -11,7 +11,7 @@ place Bonechill Wastes   kind route, ground LAYOUT_HISUI_BONECHILL_WASTES, music
 		meet "You see the hole up ahead? I did not see it. I have only just come OUT of it."
 		beaten "If I am going to fall, then at least over YOU."
 		talk "Round holes, both of them. Something that was hot fell out of the sky, they say. Something that was quite small, says the other story, and that was very, very ANGRY."
-	trainer GUDRUN pearl-f @46,22, faces left, sees 4
+	trainer GUDRUN pearl-f @45,22, faces left, sees 4
 		SNOVER, ABOMASNOW
 		meet "Do you see that row of firs? They were on the OTHER side this morning!"
 		beaten "I said so. They walk."

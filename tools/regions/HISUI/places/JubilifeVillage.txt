@@ -42,7 +42,7 @@ place Jubilife Village   kind town, ground LAYOUT_HISUI_JUBILIFE_VILLAGE, music 
 	sign @pasture-sign "PASTURES." "THEY ARE BEHIND THE FENCE FOR OUR SAFETY. (OR THE OTHER WAY ROUND.)"
 	# ---- the east gate
 	shut @choke-volo1, back left, until east gate open by HOLLIS "Nobody goes out there alone. First a POKéMON of ours on your belt and then a word from that merchant. He has been outside. He came back."
-	person HOLLIS guard#gate @71,18, faces down, until east gate open
+	person HOLLIS guard#gate @70,19, faces left, until east gate open
 		"Nobody goes out there alone. First a POKéMON of ours on your belt and then a word from that merchant. He has been outside. He came back."
 	person VOLO volo#gate @volo, faces left, until east gate open
 		before starter chosen: "Ah, a new face! And what a hat! VOLO, of the GINKGO GUILD. I buy, I sell, I am curious." "Come back when they have given you a partner of your own here. Then I shall have something to ask you."
@@ -274,7 +274,7 @@ place Jubilife Village   kind town, ground LAYOUT_HISUI_JUBILIFE_VILLAGE, music 
 		then: "You caught all three? I gave each of them one seed. In secret. They looked so hungry."
 	person girl#n18-37 @18,37, faces left
 		"MANI reads old letters in there behind the bush. He says they are sad. I say, then read new ones."
-	person town-m2#n43-40 @43,40, faces right, until three caught
+	person town-m2#n42-39 @42,39, faces down, until three caught
 		"Somebody is running about with a net. I hope it is the professor. I hope it is after something."
 	person town-f2#n40-47 @40,47, faces left
 		before finneon shown: "NETTA. I have drawn this FINNEON from what my brother told me. It has legs. Something is wrong with it." "If you ever have a FINNEON with you, let me see it. Only for a moment. I have got ink ready."
@@ -328,7 +328,7 @@ place Jubilife Village   kind town, ground LAYOUT_HISUI_JUBILIFE_VILLAGE, music 
 	person town-f#n61-14 @61,14, faces down
 		before bridge free: "CLARISSA. Do you know what hangs in the caves? I have a broom AND a hat now."
 		then: "A ZUBAT, they tell me, has no eyes at all. Then it cannot see that I am frightened. I find that decent of it."
-	person town-m#n32-14 @32,14, faces left, here if not (kricketune calm and not clans agreed)
+	person town-m#n23-14 @23,14, faces right, here if not (kricketune calm and not clans agreed)
 		before kleavor calm: "TOSHI. I drew lots for the night watch. I have drawn the long one nine times. I think it is always the same straw."
 		then: "I have asked FOR the night watch now. You would not believe how many stars there are when nobody is screaming."
 	person girl#n44-13 @44,13, faces right

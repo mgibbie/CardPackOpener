@@ -41,8 +41,9 @@ place Ancient Retreat   kind route, ground LAYOUT_HISUI_ANCIENT_RETREAT, music s
 			before enamorus met: "TORNADUS in the snow, THUNDURUS by the sea, LANDORUS in the river mouth. And then to the SCARLET BOG, and do not fall in love."
 			then: "All four pages full. Do you know, I have been keeping this house tidy for somebody who would come one day and finish the book. And then it was somebody who wipes his feet. I am content."
 		scene Three lakes and a chain   once, talk to COGITA#house, if thicket open and not cogita heard
-			you walk to @6,7
-			VOLO appears at @8,6
+			you walk to @5,4
+			VOLO appears at @7,4
+			you face COGITA
 			COGITA "VOLO. You have brought somebody without asking. And mud. Sit down, both of you. No, not THERE. That is from before the flood."
 			COGITA "I am COGITA. My people lived here when there were no clans yet. Of all that I am what is left. I, and the crockery."
 			COGITA "They have thrown you out because of a red sky. In my day one was thrown out for less. Drink your tea."
@@ -70,7 +71,8 @@ place Ancient Retreat   kind route, ground LAYOUT_HISUI_ANCIENT_RETREAT, music s
 			VOLO vanishes
 			light
 		scene The last of the keepers   once, talk to COGITA#house, if pier match done and not cogita tested
-			you walk to @6,7
+			you walk to @5,4
+			you face COGITA
 			COGITA faces you
 			COGITA "So KAMADO has wrestled with himself and lost. Good. It was about time. And he praised my tea?"
 			COGITA "The plate that is missing is the one for those who are small and laugh and are stronger than any dragon. PIXIE. I have been using it as a teapot stand for a hundred and forty years."

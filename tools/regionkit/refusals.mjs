@@ -184,7 +184,7 @@ export const CASES = [
 	['S9', 'nothing can follow a warp', talk('warp to Yard@square', '"Where?"'), talk('"Where?"', 'warp to Yard@square')],
 	['S10', 'you can stand on', scene('once, step on @3,12..@13,12', 'PIP enters from north to @10,10', 'PIP walks beside you', 'PIP leaves north'), scene(step, 'PIP enters from north to @10,6', 'PIP walks beside you', 'PIP leaves north')],
 	['S11', 'wanders', `${man(', wanders 1, "Hello."')}${scene(step, 'ANNA walks to @10,10', 'ANNA goes home')}`, `${man(', "Hello."')}${scene(step, 'ANNA walks to @10,10', 'ANNA goes home')}`],
-	['S12', 'ways through', talk(...Array.from({ length: 10 }, (_, i) => `ask "Question ${i + 1}?"\n\t\t\tyes: set answer ${i + 1}\n\t\t\tno: "No."`)), talk('ask "Question?"\n\t\t\tyes: "Yes."\n\t\t\tno: "No."')],
+	['S12', 'ways through', talk(...Array.from({ length: 12 }, (_, i) => `ask "Question ${i + 1}?"\n\t\t\tyes: set answer ${i + 1}\n\t\t\tno: "No."`)), talk('ask "Question?"\n\t\t\tyes: "Yes."\n\t\t\tno: "No."')],
 	['S13', 'goes round for ever', talk('ask "Well?"\n\t\t\tyes: ask again\n\t\t\tno: ask again'), talk('ask "Well?"\n\t\t\tno: "Please." ; ask again')],
 	['R1', 'has no file', { sub: { R: ['\t\tGym\n', '\t\tGym\n\t\tMoor\n'] } }, { sub: { R: ['\t\tGym\n', '\t\tGym\n\t\tMoor todo\n'] } }],
 	['D6', 'never', { sub: { F: [ground('ROUTE_1'), 'LAYOUT_TRIAL_NORTH'] } }, { sub: { F: [ground('ROUTE_1'), 'LAYOUT_TRIAL_NORTH'], R: ['\t\tGym\n', '\t\tGym\n\t\tMoor todo\n'] }, Y: '\tdoor @door3 -> Moor@door\n' }],

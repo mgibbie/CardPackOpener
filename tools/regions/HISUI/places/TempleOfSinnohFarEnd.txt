@@ -4,9 +4,9 @@ place Temple of Sinnoh Far End   kind route, ground LAYOUT_HISUI_TEMPLE_OF_SINNO
 	read @wheel
 		before sky healed: "A golden wheel in the floor. It turns, one tooth at a time, and grinds."
 		then: "A golden wheel in the floor. It stands still, and there is a flower pot on it. That was IRIDA."
-	person PALKIA PALKIA#second @22,8, faces down, here if origin ball made and adaman chosen and not sky healed
+	person PALKIA PALKIA#second @22,11, faces down, here if origin ball made and adaman chosen and not sky healed
 		"PALKIA, as it was at the very beginning. Too many shoulders, too much distance. It hurts to look at it from in front."
-	person DIALGA DIALGA#second @22,8, faces down, here if origin ball made and irida chosen and not sky healed
+	person DIALGA DIALGA#second @22,11, faces down, here if origin ball made and irida chosen and not sky healed
 		"DIALGA, as it was at the very beginning. Long and hollow and full of light. It is so old that it has forgotten what a face is for."
 	scene The second of the two in pearl   once, talk to PALKIA#second, if origin ball made and adaman chosen and not sky healed
 		you walk to @wheel
@@ -21,6 +21,7 @@ place Temple of Sinnoh Far End   kind route, ground LAYOUT_HISUI_TEMPLE_OF_SINNO
 			ran: "The floor unfolds again. It is waiting for you, in every direction at once." ; end for now
 		"The BALL hums, red, like the vein in the GROTTO. It does not shut. It only holds PALKIA, as one holds somebody who has had a bad dream, until it knows again where it ends and where the world begins."
 		"Then it is quite small in all that sky. It looks at you. And beside it, suddenly, stands DIALGA."
+		DIALGA appears at @24,11
 		cry DIALGA
 		"They look at each other for a long time. Then each of them takes one side of the tear, and they pull it SHUT."
 		set sky healed
@@ -36,6 +37,7 @@ place Temple of Sinnoh Far End   kind route, ground LAYOUT_HISUI_TEMPLE_OF_SINNO
 		hall of fame
 		black
 		PALKIA vanishes
+		DIALGA vanishes
 		ADAMAN vanishes
 		IRIDA vanishes
 		warp to Jubilife Village@fly-landing
@@ -52,6 +54,7 @@ place Temple of Sinnoh Far End   kind route, ground LAYOUT_HISUI_TEMPLE_OF_SINNO
 			ran: "The minute runs backwards. It has not begun yet." ; end for now
 		"The BALL hums, red, like the vein in the GROTTO. It does not shut. It only holds DIALGA, as one holds somebody who has had a bad dream, until it knows again what is before and what is after."
 		"Then it is quite small in all that sky. It looks at you. And beside it, suddenly, stands PALKIA."
+		PALKIA appears at @24,11
 		cry PALKIA
 		"They look at each other for a long time. Then each of them takes one side of the tear, and they pull it SHUT."
 		set sky healed
@@ -67,6 +70,7 @@ place Temple of Sinnoh Far End   kind route, ground LAYOUT_HISUI_TEMPLE_OF_SINNO
 		hall of fame
 		black
 		DIALGA vanishes
+		PALKIA vanishes
 		ADAMAN vanishes
 		IRIDA vanishes
 		warp to Jubilife Village@fly-landing

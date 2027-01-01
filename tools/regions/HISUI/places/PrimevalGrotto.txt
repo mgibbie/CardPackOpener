@@ -6,7 +6,7 @@ place Primeval Grotto   kind route, ground LAYOUT_HISUI_PRIMEVAL_GROTTO, music s
 	door @south-door -> room Cave@south-door   closed until first dragon calm "Fallen rock from top to bottom. Through the cracks comes a red light, quite faint, as if somebody in there had forgotten the lamp."
 	door @west-door -> room Cave@west-door   closed until first dragon calm "Fallen rock. Cold air comes out between the boulders. It smells of iron."
 	sign @grotto-post "PRIMEVAL GROTTO." "SHH."
-	trainer INGE pearl-f @14,22, faces right, sees 4
+	trainer INGE pearl-f @15,22, faces right, sees 4
 		CHERRIM, SCYTHER
 		meet "In here the air is a thousand years old, and you are BREATHING it! Breathe it BACK!"
 		beaten "Pfff."

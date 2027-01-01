@@ -13,7 +13,7 @@ place Deertrack Path   kind route, ground LAYOUT_HISUI_DEERTRACK_PATH, music sin
 		meet "Three paths, and I know all of them! I have got lost on every single one!"
 		beaten "Lost again!"
 		talk "The left path is the longest. The right one is the prettiest. In the middle there are torches. I am a middle person."
-	person WYRDEER WYRDEER#lord @29,26, faces left, here if clans agreed and not wyrdeer won
+	person WYRDEER WYRDEER#lord @29,25, faces down, here if clans agreed and not wyrdeer won
 		"It stands between two birches, and you had taken its antlers for two more."
 	person MAI mai#deer @27,25, faces right, here if clans agreed and not wyrdeer won
 		"Slowly. He is four hundred years old. He does not like to be hurried."

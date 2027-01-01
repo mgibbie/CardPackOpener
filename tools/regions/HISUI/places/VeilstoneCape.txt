@@ -13,7 +13,7 @@ place Veilstone Cape   kind route, ground LAYOUT_HISUI_VEILSTONE_CAPE, music sin
 		meet "How narrow it is here! One push, and you are in the sea! So stand still and take it!"
 		beaten "I have been pushed."
 		talk "I walk along here to get over my fear of heights. Now I have got a fear of WIDTHS."
-	trainer CANALA pearl-f @18,15, faces down, sees 4
+	trainer CANALA pearl-f @21,15, faces up, sees 4
 		VULPIX, STARAVIA
 		meet "CANALA. Yes, like the avenue. The avenue is named after ME. I am still waiting for the statue."
 		beaten "Nobody names a street after THAT."

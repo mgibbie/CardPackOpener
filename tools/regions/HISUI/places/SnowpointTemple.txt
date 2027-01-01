@@ -110,7 +110,7 @@ place Snowpoint Temple   kind route, ground LAYOUT_HISUI_SNOWPOINT_TEMPLE, music
 			"A BRONZOR looks at you with its eyes shut."
 			fight
 	room Roof   ground LAYOUT_HISUI_SNOWPOINT_TEMPLE_ROOF, kind route, weather sunny
-		person SABI sabi#roof @sabi, faces up, here if sabi lost and not braviary won
+		person SABI sabi#roof @13,9, faces left, here if sabi lost and not braviary won
 			"Do not run. Do not wave. Say good day. And then hold on to something."
 		person BRAVIARY BRAVIARY_HISUI#roof @braviary, faces down, here if not braviary won
 			"A nest of whole trees, and on it BRAVIARY. The wind comes FROM him."

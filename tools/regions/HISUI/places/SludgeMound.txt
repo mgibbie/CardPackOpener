@@ -6,7 +6,7 @@ place Sludge Mound   kind route, ground LAYOUT_HISUI_SLUDGE_MOUND, music sinnoh_
 	sign @mound-post "SLUDGE MOUND." "IT BREATHES. THAT IS NORMAL."
 	person CALABA calaba#mud @calaba, faces up, here if wall returned and not ursaluna won
 		"Hush. He is eating."
-	person URSALUNA URSALUNA#mud @ursaluna, faces down, here if wall returned and not ursaluna won
+	person URSALUNA URSALUNA#mud @26,21, faces down, here if wall returned and not ursaluna won
 		"A bear as big as a hut, with a moon on its forehead. It is digging something up and is very pleased about it."
 	scene The bear with the moon   once, talk to CALABA#mud, if wall returned and not ursaluna won
 		you walk to @25,23

@@ -74,6 +74,6 @@ place Floaro Gardens   kind route, ground LAYOUT_HISUI_FLOARO_GARDENS, music sin
 	standing DUSTOX#dustox @22,17
 		"A DUSTOX watches you with its mouth open. Something drips."
 		fight
-	standing DRIFLOON#drifloon @drifloon
+	standing DRIFLOON#drifloon @19,29
 		"A DRIFLOON giggles. It is not a giggle that wants company."
 		fight

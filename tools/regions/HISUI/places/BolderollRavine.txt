@@ -45,7 +45,7 @@ place Bolderoll Ravine   kind route, ground LAYOUT_HISUI_BOLDEROLL_RAVINE, music
 	standing GOLEM#alpha @alpha-golem
 		"It has come down this slope a thousand times. It is the slope's fault, its look says."
 		fight, boss
-	standing GEODUDE#geodude @3,9
+	standing GEODUDE#geodude @4,9
 		"A GEODUDE rolls half a turn towards you and waits."
 		fight
 	standing MACHOP#machop @machop

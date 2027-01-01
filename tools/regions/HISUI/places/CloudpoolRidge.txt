@@ -30,7 +30,7 @@ place Cloudpool Ridge   kind route, ground LAYOUT_HISUI_CLOUDPOOL_RIDGE, music s
 	standing HONCHKROW#alpha @alpha-honchkrow
 		"It has a hat. It has a beard. It has a dozen MURKROW who laugh when it laughs."
 		fight, boss
-	use wisp-mires(cloudpool-ridge-one, @wisp-1)
+	use wisp-mires(cloudpool-ridge-one, @29,14)
 	standing COMBEE#combee @combee
 		"A COMBEE is climbing a stalk, and the stalk is losing."
 		fight

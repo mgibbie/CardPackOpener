@@ -9,7 +9,7 @@ place Crevasse Passage   kind cave, ground LAYOUT_HISUI_CREVASSE_PASSAGE, music 
 	item Never Melt Ice @4,20
 	item Ice Heal @31,15
 	hidden Shiny Stone @20,6
-	standing BERGMITE#bergmite @20,16
+	standing BERGMITE#bergmite @21,15
 		"A BERGMITE sits in the snow as others sit in the sun."
 		fight
 	standing BERGMITE#bergmite-2 @bergmite-2

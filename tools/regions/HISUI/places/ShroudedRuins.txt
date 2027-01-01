@@ -64,10 +64,10 @@ place Shrouded Ruins   kind route, ground LAYOUT_HISUI_SHROUDED_RUINS, music sin
 		read @10,10
 			before red chain made: "A great tablet with traces of gold and sky blue. Two giants, and between them, small, somebody with outstretched arms."
 			then: "The small figure on the tablet wears a cap. You could swear that it did not before."
-		person VOLO volo#chain @13,8, faces left, here if claw held and not red chain made
+		person VOLO volo#chain @14,8, faces left, here if claw held and not red chain made
 			"Isn't it wonderful? I have only ever seen it from OUTSIDE."
 		scene The red chain   once, talk to VOLO#chain, if claw held and not red chain made
-			you walk to @11,9
+			you walk to @14,9
 			VOLO faces you
 			VOLO "Plume, fang and claw. You have got all three. In three days! I could not have... that is to say, NOBODY could have."
 			VOLO "Put them on the blocks. Heart to the left, will to the right, and the head in the middle. I have read about it. I read a lot."
