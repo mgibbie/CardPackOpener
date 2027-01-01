@@ -2,17 +2,19 @@
 
 Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and places in tiles (a screen is 15 x 10).
 
-99 maps, 34 under the sky and 65 inside, on 74 plans; 36 joins, 72 doors, 28 necks for 15 chokes, 25 sets.
+106 maps, 40 under the sky and 66 inside, on 80 plans; 43 joins, 74 doors, 34 necks for 18 chokes, 28 sets.
 
 ## Ways that wait for land without maps
 
 - `sea-capo`: PaldeaCaboPoco, left 35 to 37, water; after `dondozo` to South Paldean Sea. between two reefs in the SW corner
 - `sea-ruins`: PaldeaValleyRuins, right 20 to 22, water; after `dondozo` to South Paldean Sea. the river mouth, between two reefs
-- `west-bridge`: PaldeaAreaTwoOrchard, left 20 to 22, white stone stairs; after `katy` to West Province, Area One. the west bridge over the river
 - `sea-four`: PaldeaAreaFourBeach, down 30 to 32, water; after `dondozo` to South Paldean Sea. between two reefs off the beach
 - `artazon-north`: PaldeaArtazon, up 50 to 52, white stone stairs; after `brassius` to East Province, Area One. the north gate
 - `sea-five`: PaldeaSecludedBeach, down 14 to 16, water; after `dondozo` to East Paldean Sea. between two reefs off the white sand
 - `sea-six`: PaldeaSixCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two tall islets
+- `cascarrafa-south`: PaldeaWestCanyon, up 30 to 32, trodden earth; after `kofu` to Cascarrafa. the south gate of CASCARRAFA
+- `asado-south`: PaldeaWestCanyon, up 5 to 7, trodden earth; after `larry` to Asado Desert. the road into the sand
+- `sea-west`: PaldeaWestCoast, left 24 to 26, water; after `dondozo` to West Paldean Sea. between two reefs
 
 ## Chokes
 
@@ -22,11 +24,14 @@ Written by `tools/regions/PALDEA/ground/atlas_make.py`; do not edit. Sizes and p
 - 4 `nemona2`: StairRoad `choke-nemona2` (3 wide, border): NEMONA in the middle of the causeway
 - 5 `treasure`: StairRoad `choke-treasure-south` (3 wide, border): a guard of the Academy on the land bridge; Mesagoza `choke-treasure-west` (3 wide, border): a guard of the Academy at the west gate
 - 6 `katy`: Valley `choke-katy-south` (3 wide, border): a farm gate across the track W; AreaTwoOrchard `choke-katy` (3 wide, border): an olive as big as a cart, wedged between the walls of the bridge; AreaTwoSouth `choke-katy-river` (3 wide, border): a farm gate on the causeway
+- 7 `bombirdier`: WestMills `choke-bombirdier` (3 wide, border): STAR's guards in the middle of the N bridge
 - 8 `giacomo`: ValleyLakes `choke-giacomo-south` (3 wide, border): a loudspeaker cart chained across the road; Mesagoza `choke-giacomo-east` (3 wide, border): loudspeaker carts chained across the middle of the bridge
 - 9 `klawf`: ValleyRuins `choke-klawf-shrine` (1 wide, door): the old door, which nothing but the charge that breaks rocks can open; ValleyLakes `choke-klawf-lakes` (2 wide, border): red rocks on the stone bridge; AreaThree `choke-klawf` (3 wide, border): a rockfall KLAWF brought down, across the road before the west gate; StonyCliffs `choke-klawf-canyon` (3 wide, border): fallen red rocks where the road goes down between the trees
 - 10 `brassius`: Artazon `choke-brassius` (3 wide, border): BRASSIUS' new statue lies on its cart in the gate
-- 17 `quaking`: AreaFourBeach `choke-quaking-foot` (1 wide, door): rock that fell in the mouth when the ground shook; quiet ground lets the diggers clear it
-- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SixCoast `choke-dondozo-sea` (3 wide, border): the tide race between the islets turns every swimmer back
+- 15 `kofu`: WestCanyon `choke-kofu` (3 wide, border): the city's south gate is down: everybody is at the market
+- 16 `larry`: WestCanyon `choke-larry` (3 wide, border): a League warden at the edge of the sand: something tears round in there
+- 17 `quaking`: AreaFourBeach `choke-quaking-foot` (1 wide, door): rock that fell in the mouth when the ground shook; quiet ground lets the diggers clear it; WestRoad `choke-quaking` (1 wide, door): the road ends at a cliff, a gap lies before the mouth; WestCoast `choke-quaking-shrine` (1 wide, door): the old door over the sand: its post is out of reach but for a glider
+- 23 `dondozo`: CaboPoco `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; ValleyRuins `choke-dondozo-mouth` (3 wide, border): the tide race turns every swimmer back; AreaFourBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SecludedBeach `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back; SixCoast `choke-dondozo-sea` (3 wide, border): the tide race between the islets turns every swimmer back; WestCoast `choke-dondozo-sea` (3 wide, border): the tide race between the reefs turns every swimmer back
 - 24 `league`: Mesagoza `choke-league` (1 wide, door): the door of the court's arcade, roped off until there is a new Champion
 - 25 `nemona6`: LighthouseHill `choke-nemona6` (1 wide, door): the locked door of the lighthouse; ARVEN brings the key
 - 26 `arven2`: Academy_Hall `choke-arven2` (2 wide, door): the locked gate to the yard; CLIVE keeps it
@@ -45,7 +50,7 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaValley`: SOUTH PROVINCE, AREA ONE: the green valley, its lakes and the stair road. On it: Valley, StairRoad, ValleyLakes.
 - `PaldeaLosPlatos`: LOS PLATOS: a bow of cobbles between cream houses, plane trees, a duck pond. On it: LosPlatos.
 - `PaldeaRuins`: the ruins by the river mouth: columns, an arch, a sunken court with the old door. On it: ValleyRuins.
-- `PaldeaShrine`: the four shrines of the treasures: a round hollow in red rock, a ring of stakes, an empty pedestal. On it: ValleyRuins_GrasswitherShrine, LeagueCave.
+- `PaldeaShrine`: the four shrines of the treasures: a round hollow in red rock, a ring of stakes, an empty pedestal. On it: ValleyRuins_GrasswitherShrine, LeagueCave, WestCoast_IcerendShrine.
 - `PaldeaMesagoza`: MESAGOZA: honey stone, orange and blue roofs, paving, a moat. On it: Mesagoza, MesagozaStair, Mesagoza_Court.
 - `PaldeaInShop`: the shops of the towns: boxes to the ceiling, hams and bread, coats and mirrors. On it: Mesagoza_Bakery, Mesagoza_Deli, Mesagoza_DelibirdPresents, Mesagoza_ChanseySupply, Mesagoza_Boutique, Mesagoza_HairSalon, Mesagoza_SandwichBar, Cortondo_Bakery, Cortondo_Deli, Cortondo_Patisserie, Artazon_Bakery, Artazon_Deli, Artazon_Mart, Alfornada_Mart, Alfornada_Bakery.
 - `PaldeaAcademy`: the ACADEMY under the red wall of the crater. On it: Academy, Academy_Schoolyard, League_Roof.
@@ -61,6 +66,9 @@ All drawn by tools/paldea_tiles, which also writes their tables, tools/mapkit/sh
 - `PaldeaCavern`: ALFORNADA CAVERN: warm brown rock, green water, crystals blue and red. On it: AlfornadaCavern, AlfornadaCavernPit, AlfornadaCavernTop.
 - `PaldeaHeath`: SOUTH PROVINCE, AREA SIX: white rock, brown turf, purple heather, a tower that leans out of a lake. On it: SixTower, SixCoast.
 - `PaldeaAlfornada`: ALFORNADA: coral roofs and blue doors on a steep white hill, a kiln, jars. On it: Alfornada, Alfornada_Stage.
+- `PaldeaRedland`: WEST PROVINCE, AREA ONE: gold grass, red dust, ochre cliffs, windmills. On it: WestMills, OpenSkyMountain, WestCanyon, WestRoad.
+- `PaldeaSegin`: the camp of SEGIN SQUAD: dark tents, violet light, loudspeakers. On it: SeginCamp.
+- `PaldeaRedshore`: the red coast of WEST PROVINCE, AREA ONE. On it: WestCoast.
 
 ## Choices that are the owner's, and what stands here
 
@@ -357,6 +365,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `gym-door` to CORTONDO_GYM `mat`; `bakery-door` to CORTONDO_BAKERY `mat`; `deli-door` to CORTONDO_DELI `mat`; `patisserie-door` to CORTONDO_PATISSERIE `mat`; `millers-house-door` to CORTONDO_MILLERS_HOUSE `mat`; `pickers-house-door` to CORTONDO_PICKERS_HOUSE `mat`; `coopers-house-door` to CORTONDO_COOPERS_HOUSE `mat`
   - holds: the GYM, the court, the mill and the cake shop above, the market and the CENTER below; yellow parasols, barrels, crates; BIG ROOT, TM037
   - spots: `center`, `katy`
+  - seams: WEST_MILLS: trees on the corner of the village's hill; SEGIN_CAMP: the back of the village's hill, trees
 
 ### T2. the olives
 
@@ -368,7 +377,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - seams: MESAGOZA: the moat of the city, a weir across it
   - water over the border: right 1 to 5, water that runs on, beside an open road; up 39 to 42, water that runs on, beside an open road; left 40 to 44, water that runs on, beside an open road; down 45 to 49, water that runs on, beside an open road
 - **PaldeaAreaTwoOrchard** (field, 60 x 46, `PaldeaOrchard`, opens after step 5). Remember: the Grand Olive Orchard: terrace over terrace of old silver trees. Shape: three terraces that step down to a river bent round their foot.
-  - joins: right to AREA_TWO_SOUTH, 20 to 25, offset -4, grass; up to CORTONDO, 17 to 20, offset -5, trodden earth
+  - joins: right to AREA_TWO_SOUTH, 20 to 25, offset -4, grass; up to CORTONDO, 17 to 20, offset -5, trodden earth; left to WEST_MILLS, 20 to 22, offset 0, white stone stairs
   - holds: three terraces of olives, a flight of steps in each face, each at another place; the river W and S, the west bridge with the olive in it; TM072, TM116; wild: VESPIQUEN, TINKATINK, DIGLETT, SHROODLE, MASCHIFF, HATENNA, BRONZOR, BONSLY; rare BERRYUM
   - spots: `choke-katy`, `view`
   - seams: AREA_FOUR_LAKES: trees on both banks of the orchard's river
@@ -424,6 +433,50 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: only here on this sheet: the long bow of sand and the shut mountain; a low cliff with one flight of steps, sand below it; the mountain W with a cave mouth behind fallen rock; reefs, and a gap between two of them; TM078, a WATER STONE; wild: PHANPY, NUMEL, CACNEA, SALAZZLE, NACLI, TOEDSCOOL, PRIMEAPE, RUFFLET; rare KANGALOOP
   - spots: `cavern`, `choke-dondozo-sea`, `choke-quaking-foot`, `climb-heath-foot`, `climb-heath-top`
   - seams: VALLEY: the wooded back of the valley's W hill
+
+### Y1. the mills and the fort
+
+- **PaldeaWestMills** (field, 60 x 50, `PaldeaRedland`, opens after step 6). Remember: three windmills on a river, turning over red dust. Shape: a river from NW to SE, a mill at each of its bends, one road with two bridges.
+  - joins: right to AREA_TWO_ORCHARD, 20 to 22, offset 0, white stone stairs; left to OPEN_SKY_MOUNTAIN, 32 to 37, offset -10, trodden earth; down to WEST_ROAD, 13 to 18, offset 0, trodden earth; up to SEGIN_CAMP, 29 to 31, offset 5, trodden earth
+  - holds: the west bridge from the orchards comes in E; a river with three windmills at its bends, two bridges; a CENTER where the roads meet; the N bridge to the fort, 3 wide; the ruin of a watch tower, TM113 by a mill; wild: MANKEY, PHANPY, PETILIL, FLABEBE, SKIDDO, YUNGOOS, MUDBRAY, SQUAWKABILLY, TINKATINK, CHARCADET; PSYDUCK, MARILL, CHEWTLE in the river; rare VOLCHIK
+  - spots: `center`, `choke-bombirdier`, `mill`
+  - seams: CORTONDO: trees on the corner of the village's hill
+- **PaldeaSeginCamp** (field, 50 x 40, `PaldeaSegin`, opens after step 7). Remember: a black fort in the gold grass, violet light, and music one feels in the ground. Shape: a square of spikes with one gate S; the road goes round its W side.
+  - joins: down to WEST_MILLS, 24 to 26, offset -5, trodden earth; up to WEST_CANYON, 4 to 9, offset 0, trodden earth
+  - holds: a square wall of spikes, one gate S; tents, a stage with screens, loudspeakers; the road W of it to the canyon; GIACOMO on the stage
+  - spots: `gate`, `giacomo`
+  - seams: CORTONDO: the back of the village's hill, trees
+
+### Y2. OPEN SKY MOUNTAIN and the canyon
+
+- **PaldeaOpenSkyMountain** (field, 60 x 60, `PaldeaRedland`, opens after step 6). Remember: a mountain with a lake on its head, and boulders that come down to meet you. Shape: three great shelves on one another, the flights of steps on the other side each time, a round lake on the top.
+  - joins: right to WEST_MILLS, 42 to 47, offset 10, trodden earth
+  - holds: a flight of steps S, then N, then S again, up three shelves; boulders on the way; the lake on the top with an islet: BOMBIRDIER's; TM056, TM100; wild: NACLI, LARVITAR, MAKUHITA, ROCKRUFF, RUFFLET, FALINKS, SWABLU, BRONZOR; rare MODRILLE
+  - spots: `titan`
+  - seams: WEST_COAST: the foot of the mountain over the sea
+- **PaldeaWestCanyon** (field, 50 x 40, `PaldeaRedland`, opens after step 7). Remember: a canyon bent like a horseshoe with a fall at its back. Shape: one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it.
+  - joins: down to SEGIN_CAMP, 4 to 9, offset 0, trodden earth
+  - holds: a horseshoe of cliff, a fall at its back, a pool; a cave mouth is left out; two gates N: CASCARRAFA's and the desert's; TM125, a THUNDER STONE; wild: VOLTORB, HAPPINY, GIBLE, SALANDIT, CAPSAKID, FLITTLE, NYMBLE, COMBEE; BASCULIN, BUIZEL in the pool; rare VOLCHIK
+  - spots: `choke-kofu`, `choke-larry`, `fall`
+
+### Y3. the end of the road and the coast
+
+- **PaldeaWestRoad** (field, 60 x 22, `PaldeaRedland`, opens after step 6). Remember: the end of the road: a fence, a cliff, and nothing but air beyond. Shape: a long shelf under a low cliff with one cave mouth, the road from its NW to its E end.
+  - joins: up to WEST_MILLS, 13 to 18, offset 0, trodden earth; left to WEST_COAST, 9 to 14, offset 0, trodden earth
+  - doors: `cavern-north` to ALFORNADA_CAVERN_PIT `north`
+  - holds: a CENTER at the last bend; the cave mouth of ALFORNADA CAVERN in the cliff, a gap before it; the end of the road at the cliff; wild: SABLEYE, NUMEL, PRIMEAPE, CYCLIZAR, PAWMI, DUNSPARCE; rare MODRILLE
+  - spots: `center`, `choke-quaking`, `road-end`
+  - seams: ALFORNADA: the cliff over the town, trees at its foot
+- **PaldeaWestCoast** (field, 60 x 32, `PaldeaRedshore`, opens after step 6). Remember: a red cliff, a strip of sand, and a door in the rock with four words on it. Shape: a shelf along the N and E, a hook of sand under it, the sea in its arm.
+  - joins: right to WEST_ROAD, 9 to 14, offset 0, trodden earth; down to SIX_COAST, 47 to 51, offset 25, grass
+  - doors: `icerend-shrine-door` to WEST_COAST_ICEREND_SHRINE `mat`
+  - holds: a shelf of gold grass over the sea; a hook of sand; the door of ICEREND SHRINE in the cliff; the sheer way down to AREA SIX; TM061, a SUN STONE; wild: CRABRAWLER, WIGLETT, ARROKUDA, WATTREL, BOMBIRDIER; rare VOLCHIK
+  - spots: `choke-dondozo-sea`, `choke-quaking-shrine`, `climb-down-foot`, `climb-down-top`, `sand`
+  - seams: OPEN_SKY_MOUNTAIN: the foot of the mountain over the sea
+- **PaldeaWestCoast_IcerendShrine** (cave, 17 x 14, `PaldeaShrine`, opens after step 17). Remember: a pedestal in a ring of stakes, and nothing on it that one can see.
+  - doors: `mat` to WEST_COAST `icerend-shrine-door`
+  - holds: the shared shrine
+  - spots: `pedestal`
 
 ### V1. AREA THREE and ARTAZON
 
@@ -515,11 +568,12 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - doors: `gym-door` to ALFORNADA_GYM `mat`; `mart-door` to ALFORNADA_MART `mat`; `bakery-door` to ALFORNADA_BAKERY `mat`; `potters-house-door` to ALFORNADA_POTTERS_HOUSE `mat`; `glazers-house-door` to ALFORNADA_GLAZERS_HOUSE `mat`; `shepherds-house-door` to ALFORNADA_SHEPHERDS_HOUSE `mat`
   - holds: three shelves of white rock, steps between them; the CENTER at the W end, the GYM in the NE, the court and a pillar at the top; a kiln with its jars, a pool, a children's corner E; the way W to the coast, the way E to the heath
   - spots: `center`, `kiln`, `tulip`
+  - seams: WEST_ROAD: the cliff over the town, trees at its foot
 
 ### X2. the coast of the heath
 
 - **PaldeaSixCoast** (field, 50 x 40, `PaldeaHeath`, opens after step 17). Remember: purple heather to the very edge, and the sea a long way down. Shape: a heath that narrows to a head in the SW, a cliff all round it, one strip of sand S.
-  - joins: right to ALFORNADA, 16 to 21, offset -10, grass
+  - joins: right to ALFORNADA, 16 to 21, offset -10, grass; up to WEST_COAST, 22 to 26, offset -25, grass
   - holds: a path through heather to the head; the cliff, one flight of steps to a strip of sand; tall islets, a gap between two of them; TM117, SHINY_STONE; wild: VESPIQUEN, HONCHKROW, RUFFLET, SYLVEON, SUNFLORA, LILLIGANT, GOTHITELLE, DREEPY, PAWMO, BOMBIRDIER, BELLIBOLT; rare SKOWL
   - spots: `choke-dondozo-sea`, `head`
 
@@ -530,7 +584,7 @@ A line that begins with "wild:" says where grass, sand, trees, ore and water mus
   - holds: the low mouth SE, four halls in a ring, green pools; its lowest hall, crystals round a light from above; TM152, TM007; wild: DIGLETT, LARVITAR, HARIYAMA, SABLEYE, MEDICHAM, GIBLE, MUDBRAY, NACLSTACK, TOXTRICITY, BANETTE; rare TACTITE, SWABONE
   - spots: `ford`
 - **PaldeaAlfornadaCavernPit** (cave, 50 x 40, `PaldeaCavern`, opens after step 17). Remember: a pool as wide as a town square, and one road that goes round it. Shape: a ring of floor round a pool, shelves W and E.
-  - doors: `up` to ALFORNADA_CAVERN_TOP `down`; `down` to ALFORNADA_CAVERN `up`
+  - doors: `up` to ALFORNADA_CAVERN_TOP `down`; `down` to ALFORNADA_CAVERN `up`; `north` to WEST_ROAD `cavern-north`
   - holds: a wide pool in the middle; the road round it, shelves W and E; the N mouth to the road of WEST PROVINCE, AREA ONE; TM157, TM036; wild: DUGTRIO, PUPITAR, GABITE, BAGON, SHELGON, DRIFBLIM, LYCANROC, SALAZZLE, LOKIX; rare TACTITE, SWABONE
   - spots: `north-mouth`, `pit`
 - **PaldeaAlfornadaCavernTop** (cave, 40 x 30, `PaldeaCavern`, opens after step 17). Remember: a gallery where the walls are lit by their own crystals. Shape: one gallery that turns three times and ends in daylight.

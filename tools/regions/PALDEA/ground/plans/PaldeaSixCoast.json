@@ -51,7 +51,8 @@
   {"what": "bush", "x": 49, "y": 7}
  ],
  "exits": [
-  {"side": "right", "from": 16, "to": 21}
+  {"side": "right", "from": 16, "to": 21},
+  {"side": "up", "from": 22, "to": 26}
  ],
  "people": [
   {"x": 34, "y": 17, "who": "CAMPER", "faces": "down"},
@@ -76,20 +77,20 @@
  "marks": {"head": [11, 22]},
  "areas": {"choke-dondozo-sea": [0, 24, 0, 26]},
  "plan": [
-  "wwwwwwwww~~.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "wwwwwwwww~~.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "wwwwwwwww~~...............TT............TT......TT",
-  "wwwwwwwww~~...eeeeeee.....TT............TT......TT",
-  "wwwwwwwww~~...eeeeeeee.fff...............eee....TT",
-  "wwwwwwwww~~..eeeeeeeeeffff.............eeeeee...TT",
+  "wwwwwwwww~~.TTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTT",
+  "wwwwwwwww~~.TTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTT",
+  "wwwwwwwww~~....................TT...............TT",
+  "wwwwwwwww~~...eeeeeee..........TT...............TT",
+  "wwwwwwwww~~...eeeeeeee.fff...............eee..TTTT",
+  "wwwwwwwww~~..eeeeeeeeeffff.............eeeeee.TTTT",
   "wwwwwwwww~~...eeeeeeeeeeef..eeeeee....eeeeeeeeee..",
   "wwwwwwwww~~...eeeeeeeeeeefeeeeeeeeeeeeeeeeeeeeeee.",
-  "wwwwww~~~~~....eeeeeeeeeeeeeeeeeeeeee..eeeeeeeTTTT",
-  "wwwww~~~~~~.....eeeeeeeeeeeeeeeeeee....eeeeeeeTTTT",
-  "wwwww~~.............,,,,,,eeeeeeeee....eeeeeeeTTTT",
-  "wwwww~~.....eeeeee.,,,,,,,eeeeeeeee,,.eeeeeee.TTTT",
-  "wwwww~~.....eeeeee...,,,,,,.eeeeeeee,,,.........TT",
-  "~~~~~~~......eeeeee..,,,,,,,......,,,,,.........TT",
+  "wwwwww~~~~~....eeeeeeeeeeeeeeeeeeeeee..eeeeeee..TT",
+  "wwwww~~~~~~.....eeeeeeeeeeeeeeeeeee....eeeeeee..TT",
+  "wwwww~~.............,,,,,,eeeeeeeee....eeeeeee..TT",
+  "wwwww~~.....eeeeee.,,,,,,,eeeeeeeee,,.eeeeeee...TT",
+  "wwwww~~.....eeeeee...,,,,,,.eeeeeeee,,,.......TTTT",
+  "~~~~~~~......eeeeee..,,,,,,,......,,,,,.......TTTT",
   "~~~~~~~......eeeeee...............,,,,,.........TT",
   "~....~~.......eeeee.ddddddddddd.................TT",
   "~....~~...........dddddddddddddddddd..............",

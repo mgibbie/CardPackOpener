@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-99 maps, 34 under the sky and 65 inside, on 74 plans; 28 necks for 15 chokes. Sizes in tiles, a screen is 15 x 10.
+106 maps, 40 under the sky and 66 inside, on 80 plans; 34 necks for 18 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -332,7 +332,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | LosPlatos_StudyHouse | 12 x 10 | a wall of maps of the crater, and a telescope that points at it | door LosPlatos | 3 | - |
 | AreaTwo | 60 x 46 | a red CENTER at the end of the city's bridge, a fall behind it, stubble as far as one sees; a broad slope between a cliff N and a river E, the road bending S across it | E Mesagoza, N League, W Cortondo, S AreaTwoSouth | 5 | 23 dondozo to League |
 | AreaTwoSouth | 60 x 50 | a press house in the middle of olives that stand like soldiers; two low terraces of olives over a river, a causeway S | E StairRoad, N AreaTwo, W AreaTwoOrchard, S AreaFourLakes, door AreaTwoSouth_PressHouse | 5 | 6 `katy` to AreaFourLakes |
-| AreaTwoOrchard | 60 x 46 | the Grand Olive Orchard: terrace over terrace of old silver trees; three terraces that step down to a river bent round their foot | E AreaTwoSouth, N Cortondo | 5 | 6 `katy` to west-bridge |
+| AreaTwoOrchard | 60 x 46 | the Grand Olive Orchard: terrace over terrace of old silver trees; three terraces that step down to a river bent round their foot | E AreaTwoSouth, N Cortondo, W WestMills | 5 | 6 `katy` to WestMills |
 | AreaTwoSouth_PressHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door AreaTwoSouth | 5 | - |
 | AreaFourLakes | 60 x 56 | lakes on three steps, and white water falling from each to the next; a high bank with two falls in its face, lakes E and W of one road that comes down a flight of steps | E Valley, N AreaTwoSouth, S AreaFourBeach | 6 | - |
 | AreaFourBeach | 60 x 40 | the first warm sand of the west, and a mountain with its door shut by fallen rock; a bow of sand under a low cliff, a mountain at its W end, reefs in the water | N AreaFourLakes, W SixTower, door AlfornadaCavern | 6 | 23 `dondozo` to sea-four; 17 `quaking` to cavern-mouth; 23 dondozo to SixTower |
@@ -344,10 +344,10 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | SpiralMountain | 50 x 50 | a hill like a snail's house: the path goes round it three times; three shelves on one another, each flight of steps on the other side | W FiveCanyon | 9 | - |
 | SecludedBeach | 30 x 28 | white sand that no road sign admits to; a pocket of sand between two cliffs | W FiveSwamp | 9 | 23 `dondozo` to sea-five |
 | AlfornadaCavern | 50 x 50 | green pools in the dark, and crystals that shine with nobody to see it; four halls in a ring, a pool in three of them, a shelf NW | door AlfornadaCavernPit, door AreaFourBeach | 17 | - |
-| AlfornadaCavernPit | 50 x 40 | a pool as wide as a town square, and one road that goes round it; a ring of floor round a pool, shelves W and E | door AlfornadaCavernTop, door AlfornadaCavern | 17 | - |
+| AlfornadaCavernPit | 50 x 40 | a pool as wide as a town square, and one road that goes round it; a ring of floor round a pool, shelves W and E | door AlfornadaCavernTop, door AlfornadaCavern, door WestRoad | 17 | - |
 | AlfornadaCavernTop | 40 x 30 | a gallery where the walls are lit by their own crystals; one gallery that turns three times and ends in daylight | door SixTower, door AlfornadaCavernPit | 17 | - |
 | SixTower | 50 x 50 | a white tower that leans out of a lake, water running from its windows; a high bank N with a broad fall, a lake under it, purple heath S | E AreaFourBeach, W Alfornada, door AlfornadaCavernTop | 17 | - |
-| SixCoast | 50 x 40 | purple heather to the very edge, and the sea a long way down; a heath that narrows to a head in the SW, a cliff all round it, one strip of sand S | E Alfornada | 17 | 23 `dondozo` to sea-six |
+| SixCoast | 50 x 40 | purple heather to the very edge, and the sea a long way down; a heath that narrows to a head in the SW, a cliff all round it, one strip of sand S | E Alfornada, N WestCoast | 17 | 23 `dondozo` to sea-six |
 
 ### MESAGOZA
 
@@ -442,6 +442,20 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | Alfornada_PottersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Alfornada | 17 | - |
 | Alfornada_GlazersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Alfornada | 17 | - |
 | Alfornada_ShepherdsHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door Alfornada | 17 | - |
+
+### WEST PROVINCE
+
+7 maps, 6 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| WestMills | 60 x 50 | three windmills on a river, turning over red dust; a river from NW to SE, a mill at each of its bends, one road with two bridges | E AreaTwoOrchard, W OpenSkyMountain, S WestRoad, N SeginCamp | 6 | 7 `bombirdier` to SeginCamp |
+| OpenSkyMountain | 60 x 60 | a mountain with a lake on its head, and boulders that come down to meet you; three great shelves on one another, the flights of steps on the other side each time, a round lake on the top | E WestMills | 6 | - |
+| SeginCamp | 50 x 40 | a black fort in the gold grass, violet light, and music one feels in the ground; a square of spikes with one gate S; the road goes round its W side | S WestMills, N WestCanyon | 7 | - |
+| WestCanyon | 50 x 40 | a canyon bent like a horseshoe with a fall at its back; one horseshoe of red cliff that opens S, a pool in it under a fall, the road W of it | S SeginCamp | 7 | 15 `kofu` to cascarrafa-south; 16 `larry` to asado-south |
+| WestRoad | 60 x 22 | the end of the road: a fence, a cliff, and nothing but air beyond; a long shelf under a low cliff with one cave mouth, the road from its NW to its E end | N WestMills, W WestCoast, door AlfornadaCavernPit | 6 | 17 `quaking` to cavern-north |
+| WestCoast | 60 x 32 | a red cliff, a strip of sand, and a door in the rock with four words on it; a shelf along the N and E, a hook of sand under it, the sea in its arm | E WestRoad, S SixCoast, door WestCoast_IcerendShrine | 6 | 17 `quaking` to icerend-shrine-door; 23 `dondozo` to sea-west; 23 dondozo to SixCoast |
+| WestCoast_IcerendShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door WestCoast | 17 | - |
 
 ### Choices that are the owner's
 

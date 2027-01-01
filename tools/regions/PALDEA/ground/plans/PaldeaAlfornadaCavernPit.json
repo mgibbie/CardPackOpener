@@ -7,6 +7,7 @@
  "stamps": [
   {"what": "way out", "door": [40, 39], "name": "down"},
   {"what": "cave mouth", "x": 41, "y": 7, "name": "up"},
+  {"what": "cave mouth", "x": 8, "y": 7, "name": "north"},
   {"what": "round light from above", "x": 20, "y": 11},
   {"what": "broad column of the cave", "x": 9, "y": 20},
   {"what": "broad column of the cave", "x": 37, "y": 19},
@@ -41,7 +42,7 @@
   {"x": 30, "y": 30, "item": "ULTRA_BALL"},
   {"x": 43, "y": 17, "item": "REVIVE"}
  ],
- "marks": {"pit": [25, 29], "north-mouth": [10, 9]},
+ "marks": {"pit": [25, 29], "north-mouth": [9, 10]},
  "height": [
   "                                                  ",
   "                                                  ",

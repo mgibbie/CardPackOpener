@@ -23,7 +23,6 @@ neck('quaking', 'AreaFourBeach', 'cavern-mouth', 'rock that fell in the mouth wh
 door('AlfornadaCavern', 'up', 'AlfornadaCavernPit', 'down')
 door('AlfornadaCavernPit', 'up', 'AlfornadaCavernTop', 'down')
 door('AlfornadaCavernTop', 'top', 'SixTower', 'cavern-top')
-later('AlfornadaCavernPit', W1, 'quaking', 'the N mouth, over the gap at the end of the road')
 
 climb('AreaFourBeach', 'SixTower', 'heath', 'the cliff over the cave mouth; nothing but ROCK CLIMB goes up or down it')
 grid('SixTower', 'right', 'AreaFourBeach', -88, 5, GRASS)
