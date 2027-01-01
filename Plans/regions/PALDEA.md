@@ -298,7 +298,7 @@ the lighthouse NE of Levincia 4348,2705; E3 3713,2698 and 3792,2527; E1's coast 
 <!-- 1c: written by tools/regions/PALDEA/ground/atlas_make.py, do not edit -->
 ## 1c. The maps
 
-22 maps, 9 under the sky and 13 inside, on 19 plans; 14 necks for 10 chokes. Sizes in tiles, a screen is 15 x 10.
+34 maps, 12 under the sky and 22 inside, on 27 plans; 17 necks for 11 chokes. Sizes in tiles, a screen is 15 x 10.
 All maps under the sky lie on one grid, so what is seen over a border is what stands there. "Opens" is the step of the story after which one can first be there.
 What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/ATLAS.md`.
 
@@ -320,7 +320,7 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | LighthouseLab | 20 x 14 | a dead screen as wide as the wall, and a child's drawing stuck to its frame | door LighthouseHill | 25 | - |
 | Valley | 60 x 60 | a creek with a white stone bridge, and the crater's first step blue behind the roofs of LOS PLATOS; a green bowl with a creek across it from NW to SE, the road round a pond, low hills W and E | S LighthouseHill, N LosPlatos, E ValleyLakes, E ValleyRuins | 3 | 6 `katy` to area-four |
 | LosPlatos | 30 x 30 | a bow of cobbles round a duck pond, and a red CENTER under the plane trees; one street bent like a bow, a pond in its bend | S Valley, N StairRoad, door LosPlatos_GrandmothersHouse, door LosPlatos_BakersHouse, door LosPlatos_PottersHouse, door LosPlatos_FarmersHouse, door LosPlatos_Cafe, door LosPlatos_StudyHouse | 3 | - |
-| StairRoad | 50 x 40 | three terraces with a cypress at each corner, and the white causeway to the city above them; three steps of a giant, the road crossing from side to side | S LosPlatos | 3 | 4 `nemona2` to mesagoza; 5 `treasure` to area-two-south |
+| StairRoad | 50 x 40 | three terraces with a cypress at each corner, and the white causeway to the city above them; three steps of a giant, the road crossing from side to side | S LosPlatos, N Mesagoza | 3 | 4 `nemona2` to Mesagoza; 5 `treasure` to area-two-south |
 | ValleyLakes | 60 x 50 | a waterfall that comes over the north cliff into three ponds, one below the other; three ponds like a string of beads from N to SE, meadows between them | W Valley, S ValleyRuins | 3 | 9 `klawf` to area-five; 8 `giacomo` to area-three-south |
 | ValleyRuins | 50 x 30 | a square of old columns before a shut door in the cliff; a tongue of meadow between a river mouth and a beach, the ruin on its back | W Valley, N ValleyLakes, door ValleyRuins_GrasswitherShrine | 3 | 9 `klawf` to grasswither-shrine-door; 23 `dondozo` to sea-ruins |
 | ValleyRuins_GrasswitherShrine | 17 x 14 | a pedestal in a ring of stakes, and nothing on it that one can see | door ValleyRuins | 9 | - |
@@ -330,6 +330,25 @@ What each map holds, its marks, doors and borders: `tools/regions/PALDEA/ground/
 | LosPlatos_FarmersHouse | 11 x 9 | a table with an oilcloth, a stove of blue tiles, a door to the yard | door LosPlatos | 3 | - |
 | LosPlatos_Cafe | 13 x 10 | a long counter with a coffee machine like an engine | door LosPlatos | 3 | - |
 | LosPlatos_StudyHouse | 12 x 10 | a wall of maps of the crater, and a telescope that points at it | door LosPlatos | 3 | - |
+
+### MESAGOZA
+
+12 maps, 3 under the sky.
+
+| Map | Size | What it is | Joins | Opens | Choke |
+|---|---|---|---|---|---|
+| Mesagoza | 80 x 50 | a fountain on a white square between blue and orange roofs, and a bridge of white stone out of every gate; a half-round city in a moat: one avenue from the south bridge to the stair, one street from the west bridge to the east one, a place with a star in the SE | S StairRoad, N MesagozaStair, door Mesagoza_Bakery, door Mesagoza_Deli, door Mesagoza_DelibirdPresents, door Mesagoza_ChanseySupply, door Mesagoza_Boutique, door Mesagoza_HairSalon, door Mesagoza_WestFlat, door Mesagoza_EastFlat, door Mesagoza_SandwichBar, door Mesagoza_Court | 4 | 5 `treasure` to area-two; 8 `giacomo` to area-three; 24 `league` to court-door |
+| MesagozaStair | 50 x 50 | the longest stair in the land, white, between banners and orange trees; five terraces of dressed stone, the stair up their middle, gardens to both sides | S Mesagoza | 4 | - |
+| Mesagoza_Bakery | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
+| Mesagoza_Deli | 13 x 10 | a counter under hams and strings of onions, and bread in baskets | door Mesagoza | 4 | - |
+| Mesagoza_DelibirdPresents | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Mesagoza | 4 | - |
+| Mesagoza_ChanseySupply | 13 x 10 | boxes to the ceiling, and in the window the thing everybody wants | door Mesagoza | 4 | - |
+| Mesagoza_Boutique | 13 x 10 | a mirror as tall as the wall, and rows of coats | door Mesagoza | 4 | - |
+| Mesagoza_HairSalon | 13 x 10 | a mirror as tall as the wall, and rows of coats | door Mesagoza | 4 | - |
+| Mesagoza_WestFlat | 11 x 9 | a narrow room with a balcony over the street | door Mesagoza | 4 | - |
+| Mesagoza_EastFlat | 11 x 9 | a narrow room with a balcony over the street | door Mesagoza | 4 | - |
+| Mesagoza_SandwichBar | 13 x 10 | a sandwich as long as the counter, and a cook who talks of herbs | door Mesagoza | 4 | - |
+| Mesagoza_Court | 24 x 20 | a court for battles under the open sky, ringed by white balustrades and orange trees; a square with a balustrade in it, one gate in the S | door Mesagoza | 24 | - |
 
 ### Choices that are the owner's
 

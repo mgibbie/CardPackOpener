@@ -27,8 +27,7 @@ LANDS = {'home': HOME}
 COBBLES = ['tsss*tt**sstts*s', 't***ssu*sssuss*s', 'u*ssstusssttussu', 'tusttu*tttu*tutt', 's*uut**stu**sts*', '*sst*ssssu*sssu*', 'ssst*sssttssstus', 'sttuustttutstu*s',
            'uu**tuuu*stuu*ss', 't*ssst**ssst*sst', 'u*sssu*ssssu*stt', 'tssttt*sssttusuu', 'utuu*utsttuutu**', '**st*ssuuu**st*s', 'ssst*sst**sssusst'[:16].ljust(16, 't'), 'sttustttusstttst']
 # broad flags of a square, laid in a bond of two sizes
-PAVING = ['*******t*******t', '*ssssssts ssssst'.replace(' ', 's'), '*ssssssts'.ljust(15, 's') + 't', '*ssssssts'.ljust(15, 's') + 't', '*ssssssts'.ljust(15, 's') + 't', '*ssssssts'.ljust(15, 's') + 't',
-          'sssssssts'.ljust(15, 's') + 't', 'tttttttttttttttt', '***t************', 'ssst*sssssssssss', 'ssst*sssssssssss', 'ssst*sssssssssss', 'ssst*sssssssssss', 'ssst*sssssssssss', 'ssstssssssssssss', 'tttttttttttttttt']
+PAVING = ['*************ssu'] + ['*sssssssssssssst'] * 6 + ['uttttttttttttttu'] + ['*****ssu********'] + ['ssssssst*sssssss'] * 6 + ['tttttttuuttttttt']
 hisui.GROUNDS.update({
     'cobbles': ('cobbled lane', 'rock', 's', ((0, 0, COBBLES),), 'vu', 'u', 'ut', 0, ()),
     'paving': ('paved square', 'rock', 's', ((0, 0, PAVING),), 'vu', 'u', 'ut', 0, ()),

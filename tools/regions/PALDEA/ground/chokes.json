@@ -7,11 +7,11 @@
   {"id": "nemona1", "goal": ["CaboPoco"], "beyond": ["InletBeach", "InletGrotto", "PocoPath"], "necks": [{"map": "CaboPoco", "spot": "choke-nemona1", "width": 3, "at": "border", "who": "NEMONA's iron gate, shut; she stands before it", "to": "PocoPath"}]},
   {"id": "grotto", "goal": ["InletGrotto"], "beyond": ["LighthouseHill"], "necks": [{"map": "CaboPoco", "spot": "choke-grotto-canyon", "width": 1, "at": "border", "who": "fallen rock in the gap of a ledge that crosses the canyon; one hops down the ledge to the beach, never up", "to": "InletBeach"}, {"map": "PocoPath", "spot": "choke-grotto", "width": 3, "at": "border", "who": "the lane is gone where the cliff gave way; then planks lie over the gap", "to": "LighthouseHill"}, {"map": "InletGrotto", "spot": "choke-grotto-leap", "width": 2, "at": "door", "who": "a cleft before the last steps that the ride alone can leap, and not before it has eaten", "to": "top"}]},
   {"id": "arven1", "goal": ["LighthouseHill"], "beyond": ["LosPlatos", "LosPlatos_BakersHouse", "LosPlatos_Cafe", "LosPlatos_FarmersHouse", "LosPlatos_GrandmothersHouse", "LosPlatos_PottersHouse", "LosPlatos_StudyHouse", "StairRoad", "Valley", "ValleyLakes", "ValleyRuins"], "necks": [{"map": "LighthouseHill", "spot": "choke-arven1", "width": 3, "at": "border", "who": "ARVEN in the gap of the white rail", "to": "Valley"}]},
-  {"id": "nemona2", "goal": ["Valley"], "beyond": [], "necks": [{"map": "StairRoad", "spot": "choke-nemona2", "width": 3, "at": "border", "who": "NEMONA in the middle of the causeway", "to": "mesagoza"}]},
-  {"id": "treasure", "goal": [], "beyond": [], "necks": [{"map": "StairRoad", "spot": "choke-treasure-south", "width": 3, "at": "border", "who": "a guard of the Academy on the land bridge", "to": "area-two-south"}]},
+  {"id": "nemona2", "goal": ["Valley"], "beyond": ["Mesagoza", "MesagozaStair", "Mesagoza_Bakery", "Mesagoza_Boutique", "Mesagoza_ChanseySupply", "Mesagoza_Deli", "Mesagoza_DelibirdPresents", "Mesagoza_EastFlat", "Mesagoza_HairSalon", "Mesagoza_SandwichBar", "Mesagoza_WestFlat"], "necks": [{"map": "StairRoad", "spot": "choke-nemona2", "width": 3, "at": "border", "who": "NEMONA in the middle of the causeway", "to": "Mesagoza"}]},
+  {"id": "treasure", "goal": [], "beyond": [], "necks": [{"map": "StairRoad", "spot": "choke-treasure-south", "width": 3, "at": "border", "who": "a guard of the Academy on the land bridge", "to": "area-two-south"}, {"map": "Mesagoza", "spot": "choke-treasure-west", "width": 3, "at": "border", "who": "a guard of the Academy at the west gate", "to": "area-two"}]},
   {"id": "katy", "goal": [], "beyond": [], "necks": [{"map": "Valley", "spot": "choke-katy-south", "width": 3, "at": "border", "who": "a farm gate across the track W", "to": "area-four"}]},
   {"id": "bombirdier", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
-  {"id": "giacomo", "goal": [], "beyond": [], "necks": [{"map": "ValleyLakes", "spot": "choke-giacomo-south", "width": 3, "at": "border", "who": "a loudspeaker cart chained across the road", "to": "area-three-south"}]},
+  {"id": "giacomo", "goal": [], "beyond": [], "necks": [{"map": "ValleyLakes", "spot": "choke-giacomo-south", "width": 3, "at": "border", "who": "a loudspeaker cart chained across the road", "to": "area-three-south"}, {"map": "Mesagoza", "spot": "choke-giacomo-east", "width": 3, "at": "border", "who": "loudspeaker carts chained across the middle of the bridge", "to": "area-three"}]},
   {"id": "klawf", "goal": [], "beyond": ["ValleyRuins_GrasswitherShrine"], "necks": [{"map": "ValleyRuins", "spot": "choke-klawf-shrine", "width": 1, "at": "door", "who": "the old door, which nothing but the charge that breaks rocks can open", "to": "grasswither-shrine-door"}, {"map": "ValleyLakes", "spot": "choke-klawf-lakes", "width": 2, "at": "border", "who": "red rocks on the stone bridge", "to": "area-five"}]},
   {"id": "brassius", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
   {"id": "mela", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
@@ -27,8 +27,8 @@
   {"id": "ortega", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
   {"id": "eri", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
   {"id": "dondozo", "goal": [], "beyond": [], "necks": [{"map": "CaboPoco", "spot": "choke-dondozo-sea", "width": 3, "at": "border", "who": "the tide race between the reefs turns every swimmer back", "to": "sea-capo"}, {"map": "ValleyRuins", "spot": "choke-dondozo-mouth", "width": 3, "at": "border", "who": "the tide race turns every swimmer back", "to": "sea-ruins"}]},
-  {"id": "league", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
-  {"id": "nemona6", "goal": [], "beyond": ["LighthouseLab"], "necks": [{"map": "LighthouseHill", "spot": "choke-nemona6", "width": 1, "at": "door", "who": "the locked door of the lighthouse; ARVEN brings the key", "to": "lighthouse-door"}]},
+  {"id": "league", "goal": [], "beyond": ["Mesagoza_Court"], "necks": [{"map": "Mesagoza", "spot": "choke-league", "width": 1, "at": "door", "who": "the door of the court's arcade, roped off until there is a new Champion", "to": "court-door"}]},
+  {"id": "nemona6", "goal": ["Mesagoza_Court"], "beyond": ["LighthouseLab"], "necks": [{"map": "LighthouseHill", "spot": "choke-nemona6", "width": 1, "at": "door", "who": "the locked door of the lighthouse; ARVEN brings the key", "to": "lighthouse-door"}]},
   {"id": "arven2", "goal": ["LighthouseLab"], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
   {"id": "penny", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
   {"id": "station1", "goal": [], "beyond": [], "necks": [], "open": true, "ride": "no one stands in the road: the ways under `shut` wait for this ride"},
@@ -69,7 +69,7 @@
   {"id": "mochi", "goal": [], "beyond": [], "necks": [], "open": true},
   {"id": "pecharunt", "goal": [], "beyond": [], "necks": [], "open": true}
  ],
- "opens": {"InletBeach": 1, "InletGrotto": 1, "PocoPath": 1, "LighthouseHill": 2, "LosPlatos": 3, "LosPlatos_BakersHouse": 3, "LosPlatos_Cafe": 3, "LosPlatos_FarmersHouse": 3, "LosPlatos_GrandmothersHouse": 3, "LosPlatos_PottersHouse": 3, "LosPlatos_StudyHouse": 3, "StairRoad": 3, "Valley": 3, "ValleyLakes": 3, "ValleyRuins": 3, "ValleyRuins_GrasswitherShrine": 9, "LighthouseLab": 25},
+ "opens": {"InletBeach": 1, "InletGrotto": 1, "PocoPath": 1, "LighthouseHill": 2, "LosPlatos": 3, "LosPlatos_BakersHouse": 3, "LosPlatos_Cafe": 3, "LosPlatos_FarmersHouse": 3, "LosPlatos_GrandmothersHouse": 3, "LosPlatos_PottersHouse": 3, "LosPlatos_StudyHouse": 3, "StairRoad": 3, "Valley": 3, "ValleyLakes": 3, "ValleyRuins": 3, "Mesagoza": 4, "MesagozaStair": 4, "Mesagoza_Bakery": 4, "Mesagoza_Boutique": 4, "Mesagoza_ChanseySupply": 4, "Mesagoza_Deli": 4, "Mesagoza_DelibirdPresents": 4, "Mesagoza_EastFlat": 4, "Mesagoza_HairSalon": 4, "Mesagoza_SandwichBar": 4, "Mesagoza_WestFlat": 4, "ValleyRuins_GrasswitherShrine": 9, "Mesagoza_Court": 24, "LighthouseLab": 25},
  "links": [
   {"kind": "ship", "from": "CaboPoco captain", "to": "KANTO", "open": 0, "note": "the captain on the beach, the S.S. ANNE out at sea; to and from VERMILION HARBOR in KANTO"}
  ],
@@ -79,12 +79,14 @@
  ],
  "waiting": [
   {"key": "sea-capo", "map": "CaboPoco", "side": "left", "from": 35, "to": 37, "road": "water", "step": "dondozo", "beyond": "South Paldean Sea", "note": "between two reefs in the SW corner"},
-  {"key": "mesagoza", "map": "StairRoad", "side": "up", "from": 24, "to": 26, "road": "white stone stairs", "step": "nemona2", "beyond": "Mesagoza", "note": "the causeway over the moat to the city's south gate"},
   {"key": "area-two-south", "map": "StairRoad", "side": "left", "from": 20, "to": 24, "road": "grass", "step": "treasure", "beyond": "South Province, Area Two", "note": "the green land bridge NW; a guard of the Academy until the Treasure Hunt"},
   {"key": "area-four", "map": "Valley", "side": "left", "from": 30, "to": 34, "road": "grass", "step": "katy", "beyond": "South Province, Area Four", "note": "KATY's farmers keep the gate of the orchards shut"},
   {"key": "area-five", "map": "ValleyLakes", "side": "right", "from": 26, "to": 30, "road": "trodden earth", "step": "klawf", "beyond": "South Province, Area Five", "note": "the stone bridge E; fallen red rocks on its far end"},
   {"key": "area-three-south", "map": "ValleyLakes", "side": "up", "from": 44, "to": 48, "road": "trodden earth", "step": "giacomo", "beyond": "South Province, Area Three", "note": "the gap in the N cliff; a cart of SEGIN SQUAD stands in it"},
-  {"key": "sea-ruins", "map": "ValleyRuins", "side": "right", "from": 20, "to": 22, "road": "water", "step": "dondozo", "beyond": "South Paldean Sea", "note": "the river mouth, between two reefs"}
+  {"key": "sea-ruins", "map": "ValleyRuins", "side": "right", "from": 20, "to": 22, "road": "water", "step": "dondozo", "beyond": "South Paldean Sea", "note": "the river mouth, between two reefs"},
+  {"key": "area-two", "map": "Mesagoza", "side": "left", "from": 24, "to": 26, "road": "white stone stairs", "step": "treasure", "beyond": "South Province, Area Two", "note": "the west bridge; a guard of the Academy until the Treasure Hunt"},
+  {"key": "area-three", "map": "Mesagoza", "side": "right", "from": 24, "to": 26, "road": "white stone stairs", "step": "giacomo", "beyond": "South Province, Area Three", "note": "the east bridge; SEGIN's loudspeaker carts, chained across it"},
+  {"key": "academy", "map": "MesagozaStair", "side": "up", "from": 21, "to": 28, "road": "worn stone slabs", "step": null, "beyond": "The Academy", "note": "the head of the stair, before the Academy"}
  ],
  "stepsLater": [
   "treasure",
@@ -107,7 +109,6 @@
   "eri",
   "dondozo",
   "league",
-  "nemona6",
   "penny",
   "station1",
   "station2",

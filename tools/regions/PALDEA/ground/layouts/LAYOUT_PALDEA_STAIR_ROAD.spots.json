@@ -1,1 +1,1 @@
-{"layout":"LAYOUT_PALDEA_STAIR_ROAD","spots":{"center":[37,10],"nemona":[25,7],"city-sign":[22,7],"track-sign":[15,21],"town-sign":[30,37]},"doors":{},"areas":{"choke-nemona2":[24,3,26,3],"choke-treasure-south":[1,21,1,23]},"edges":{"south":{"from":32,"to":35}}}
+{"layout":"LAYOUT_PALDEA_STAIR_ROAD","spots":{"center":[37,10],"nemona":[25,7],"city-sign":[22,7],"track-sign":[15,21],"town-sign":[30,37]},"doors":{},"areas":{"choke-nemona2":[24,3,26,3],"choke-treasure-south":[1,21,1,23]},"edges":{"south":{"from":32,"to":35},"north":{"from":24,"to":26}}}

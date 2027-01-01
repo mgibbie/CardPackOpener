@@ -359,3 +359,188 @@ def stair(s, name, up):
 
 
 from halls import UP as UP_      # noqa: E402  a way one walks into northward
+
+# ---- school, shop, LEAGUE --------------------------------------------------------------------------------------------------------------------
+
+SCHOOL = 'K 38282c p fff6e0 P f4e4c0 q dcc498 D c0744c d 94543c e 603430 F ecc488 f dcac70 l b88450 m 4c8c8c M 34686c n 20444c h f4d488 y f4c850'
+PALACE = 'K 282440 p ece8f8 P d8d4ec q b4b0d0 D 6c60a8 d 4c4484 e 302c5c F b8b4cc f a4a0bc l 84809c m 503c8c M 3c2c70 n 281c4c h e8c060 y f4c850'
+
+
+def leaf_door():
+    """a door in the wall with a mat before it, 2 x 3; one walks into it from the mat"""
+    c = sheet(2, 3, 'wood')
+    c.rect(2, 5, 29, 31, 'K').rect(3, 6, 28, 8, 'H').v_line(3, 6, 31, 'H').v_line(28, 6, 31, 't').rect(5, 9, 26, 31, 'T').v_line(4, 9, 31, 'K').v_line(27, 9, 31, 'K').h_line(5, 26, 9, 'K')
+    c.box(8, 12, 23, 19, 'K', 'c')
+    for x in range(9, 23):
+        for y in range(13, 19):
+            if (x + y) % 9 < 2:
+                c.dot(x, y, '*')
+    c.box(8, 23, 23, 29, 't', 'H').rect(23, 21, 24, 22, 'y').h_line(5, 26, 31, 'K')
+    return c.box(4, 33, 27, 42, 'K', 'r').h_line(6, 25, 35, 'I').h_line(6, 25, 40, 'I')
+
+
+def chalk():
+    """a long green board with sums and a BALL in chalk, 5 x 2"""
+    c = sheet(5, 2, 'glass')
+    c.box(1, 7, 78, 27, 'K', 'Y').rect(3, 9, 76, 25, 'D').h_line(3, 76, 9, 'K')
+    for x, y, n in ((6, 12, 14), (6, 15, 9), (6, 18, 12), (6, 21, 7), (56, 12, 12), (56, 16, 16), (56, 20, 8)):
+        c.h_line(x, x + n, y, 'v')
+    for y in range(10, 25):
+        for x in range(30, 48):
+            d = math.hypot(x - 38.5, y - 17)
+            if 5.6 < d <= 6.8 or 1.6 < d < 2.8 or y == 17 and 2 < d < 6:
+                c.dot(x, y, 'w')
+    return c.rect(8, 26, 12, 26, 'w').rect(66, 26, 69, 26, 'r')
+
+
+def school_desk():
+    """a desk for two with a bench, 2 x 2"""
+    c = top(sheet(2, 2, 'wood'), 0, 2, 31, 18, 5, 3)
+    paper(c, 4, 4, 8, 6), c.box(19, 4, 26, 9, 'K', 'r').h_line(20, 25, 5, 'I')
+    return c.box(3, 23, 28, 28, 'K', 'H').h_line(4, 27, 24, 'I').rect(5, 29, 6, 31, 'K').rect(25, 29, 26, 31, 'K')
+
+
+def easel(kind=0):
+    """a picture on three legs, 1 x 2"""
+    c = sheet(1, 2, 'wood')
+    for a, b in ((8, 2), (8, 13), (8, 8)):
+        line(c, a, 4, b, 30, .7, 'K')
+    c.box(1, 6, 14, 20, 'K', '*').rect(3, 8, 12, 18, 'c' if kind else 'I')
+    return c.rect(3, 14, 12, 18, 'T' if kind else 'r').rect(6, 10, 9, 13, 'y' if kind else 'C')
+
+
+def computer():
+    """a computer on a small table, 2 x 2"""
+    c = top(sheet(2, 2, 'wood'), 0, 10, 31, 30, 10)
+    c.box(6, 0, 25, 14, 'K', 'v').rect(8, 2, 23, 11, 'C').h_line(9, 18, 4, 'c').h_line(9, 21, 6, 'c').h_line(9, 15, 8, 'c').rect(13, 14, 18, 16, 'K')
+    return c.box(7, 17, 24, 19, 'K', 'w')
+
+
+def nurse_bed():
+    """a bed of the nurse's room behind half a white screen, 2 x 3"""
+    c = bed('wv')
+    return c.rect(13, 30, 18, 31, 'r').rect(15, 28, 16, 33, 'r')
+
+
+def tank():
+    """a tank with water plants on a cupboard, 2 x 2"""
+    c = sheet(2, 2, 'glass')
+    c.box(0, 2, 31, 19, 'K', 'a').rect(1, 3, 30, 4, '*').rect(1, 14, 30, 18, 'b').box(0, 19, 31, 30, 'K', 'Y').v_line(16, 20, 29, 'K')
+    for x, t in ((5, 'g'), (11, 'G'), (23, 'g')):
+        for y in range(7, 18):
+            c.dot(x + (y % 4 > 1), y, t).dot(x + 1 + (y % 4 > 1), y, t)
+    return c.rect(16, 9, 19, 10, 'r').dot(20, 8, 'r').dot(20, 11, 'r')
+
+
+def book_case():
+    """the SCARLET and the VIOLET book under glass, 2 x 2"""
+    c = sheet(2, 2, 'cloth')
+    c.box(0, 3, 31, 30, 'K', 'O').h_line(1, 30, 18, 'K').rect(1, 4, 30, 17, 'w').rect(1, 19, 30, 20, 'o')
+    c.box(4, 6, 13, 15, 'K', 'r').rect(7, 9, 10, 12, 's').box(18, 6, 27, 15, 'K', 'B').rect(21, 9, 24, 12, 's')
+    line(c, 3, 16, 12, 5, .3, '*')
+    return c
+
+
+def coats():
+    """a rail with coats, 3 x 2"""
+    c = sheet(3, 2, 'cloth')
+    c.h_line(1, 46, 3, 'K').h_line(1, 46, 4, 's').h_line(1, 46, 5, 'K').rect(1, 4, 2, 30, 'K').rect(45, 4, 46, 30, 'K')
+    for k, x in enumerate(range(4, 42, 7)):
+        t = ('rR', 'bB', 'wv', 'gG', 'oO', 'sS')[k % 6]
+        c.box(x, 7, x + 6, 26 - k % 2 * 3, 'K', t[0]).v_line(x + 5, 8, 25 - k % 2 * 3, t[1]).dot(x + 3, 6, 'K').h_line(x + 1, x + 5, 8, '*')
+    return c
+
+
+def tall_mirror():
+    """a mirror as tall as the wall, 2 x 2"""
+    c = sheet(2, 2, 'glass')
+    c.box(3, 3, 28, 30, 'K', 'Y').rect(6, 6, 25, 29, 'a')
+    for x in range(6, 26):
+        for y in range(6, 30):
+            if (x + y) % 23 in (0, 1, 2, 5):
+                c.dot(x, y, '*')
+    return c
+
+
+def boxes(seed=0):
+    """shelves of boxes with ribbons up to the ceiling, 2 x 3"""
+    c = sheet(2, 3, 'cloth')
+    c.box(0, 1, 31, 46, 'K', 'O').h_line(1, 30, 2, 'o')
+    for k, y in enumerate((15, 29, 43)):
+        c.rect(2, y - 11, 29, y, 'K').h_line(1, 30, y + 1, 'o')
+        x = 3
+        for n, w in enumerate(((8, 10, 6), (11, 6, 7), (6, 9, 9))[(k + seed) % 3]):
+            t = ('rR', 'bB', 'gG', 'sS', 'wv')[(n * 2 + k + seed) % 5]
+            h = 7 + (n + k) % 3
+            c.rect(x, y - h, x + w - 1, y - 1, t[0]).v_line(x + w - 1, y - h, y - 1, t[1]).v_line(x + w // 2, y - h, y - 1, '*')
+            x += w + 1
+    return c
+
+
+def larder():
+    """hams and onions hung over shelves of bread, 3 x 3"""
+    c = sheet(3, 3, 'wood')
+    c.h_line(0, 47, 5, 'K').h_line(0, 47, 6, 'H')
+    for x, t in ((5, 'rT'), (17, 'rT'), (29, 'yT'), (40, 'rT')):
+        c.v_line(x, 6, 9, 'K'), ellipse(c, x, 14, 4.6, 6, 'K'), ellipse(c, x, 14, 3.6, 5, t[0]), c.rect(x - 2, 17, x, 18, t[1]).dot(x - 1, 11, '*')
+    c.box(0, 24, 47, 46, 'K', 'u')
+    for y in (34, 44):
+        c.rect(1, y, 46, y + 1, 'H')
+        for x in range(3, 44, 8):
+            ellipse(c, x + 3, y - 3, 3.8, 3, 'K'), ellipse(c, x + 3, y - 3, 2.8, 2, 'I' if (x + y) % 3 else 'y')
+    return c
+
+
+def sandwich():
+    """a sandwich as long as the counter, 4 x 2"""
+    c = counter(4)
+    c.rect(4, 2, 59, 12, 'K').rect(5, 3, 58, 5, 'H').h_line(7, 56, 3, 'I').rect(5, 6, 58, 7, 'r').h_line(5, 58, 8, 'y').rect(5, 9, 58, 11, 'H')
+    for x in range(8, 58, 6):
+        c.dot(x, 4, '*').dot(x + 2, 6, '*')
+    return c
+
+
+def long_desk():
+    """the desk of the interview, 5 x 2, a name plate and papers on it"""
+    c = top(sheet(5, 2, 'wood'), 0, 4, 79, 30, 14)
+    for x in range(3, 74, 15):
+        c.box(x, 19, x + 12, 28, 'u', 't')
+    paper(c, 20, 7, 11, 7)
+    return c.box(44, 9, 58, 14, 'K', 'y').h_line(46, 56, 11, 'u')
+
+
+def emblem():
+    """a BALL of gold laid into the floor, 4 x 4, walked on"""
+    c = sheet(4, 4, 'cloth')
+    for y in range(64):
+        for x in range(64):
+            d = math.hypot(x - 31.5, y - 31.5)
+            if 27 < d <= 30 or 8 < d <= 10.5 or abs(y - 31.5) < 1.6 and 10 < d < 28 or d < 4:
+                c.dot(x, y, 's' if (x + y) % 11 else '*')
+    return c
+
+
+def pillar():
+    """a pillar of white stone with a gold ring, 1 x 3"""
+    c = sheet(1, 3, 'cloth')
+    c.box(2, 4, 13, 44, 'K', 'w').rect(3, 5, 5, 43, '*').rect(11, 5, 12, 43, 'v').box(0, 0, 15, 5, 'K', '*').box(0, 42, 15, 47, 'K', 'w').rect(3, 12, 12, 13, 's').h_line(3, 12, 14, 'S')
+    return c
+
+
+TABLE = {'door': (leaf_door, 2, 0), 'green board': (chalk, 2, 0), 'school desk': (school_desk, 0, 0), 'easel': (easel, 0, 1), 'easel with a view': (lambda: easel(1), 0, 1), 'computer': (computer, 0, 0), 'bed of the nurse': (nurse_bed, 0, 0), 'tank': (tank, 0, 0),
+         'case with the book': (book_case, 0, 0), 'rail with coats': (coats, 0, 0), 'tall mirror': (tall_mirror, 2, 0), 'shelves of boxes': (boxes, 2, 0), 'more boxes': (lambda: boxes(1), 2, 0), 'larder': (larder, 2, 0), 'long sandwich': (sandwich, 0, 0), 'long desk': (long_desk, 0, 0),
+         'gold BALL in the floor': (emblem, 0, 0), 'pillar': (pillar, 0, 2)}
+
+
+def more(s, names):
+    for n in names:
+        f, wall, over = TABLE[n]
+        c = f()
+        w, h = c.w // 16, c.h // 16
+        if n == 'door':
+            s.put(n, c, R, 2, solid=[[1, 1], [1, 1], [0, 0]], door=(0, 2), doors=[[0, 2], [1, 2]], way={(0, 2): UP_, (1, 2): UP_})
+        elif n.startswith('gold'):
+            s.put(n, c, R + [CARPET], 0, solid=[[0] * w for _ in range(h)])
+        else:
+            s.put(n, c, R + ([CARPET] if n in ('school desk', 'long desk', 'case with the book') else []), wall, over=over)
+    return s

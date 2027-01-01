@@ -49,11 +49,11 @@
   {"what": "bush", "x": 0, "y": 25},
   {"what": "bush", "x": 1, "y": 19},
   {"what": "small boulder", "x": 0, "y": 19},
-  {"what": "small boulder", "x": 0, "y": 18},
-  {"what": "small boulder", "x": 22, "y": 0}
+  {"what": "small boulder", "x": 0, "y": 18}
  ],
  "exits": [
-  {"side": "down", "from": 32, "to": 35}
+  {"side": "down", "from": 32, "to": 35},
+  {"side": "up", "from": 24, "to": 26}
  ],
  "people": [
   {"x": 25, "y": 8, "who": "LASS", "faces": "down"},
@@ -78,8 +78,8 @@
  "marks": {"center": [37, 10], "nemona": [25, 7]},
  "areas": {"choke-nemona2": [24, 3, 26, 3], "choke-treasure-south": [1, 21, 1, 23]},
  "plan": [
-  "TTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTTTT",
+  "pppppppppppppppppppppppppppppppppppppppppppppppppp",
+  "pppppppppppppppppppppppppppppppppppppppppppppppppp",
   "pppppppppppppppppppppppppppppppppppppppppppppppppp",
   "pppppppppppppppppppppppppppppppppppppppppppppppppp",
   "pppppppppppppppppppppppppppppppppppppppppppppppppp",
