@@ -1,0 +1,105 @@
+{
+ "name": "HisuiBathersLagoon",
+ "about": "BATHERS' LAGOON: two warm round pools like an eight, with sand all round them and the sea in the N",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "HisuiLagoon"],
+ "shelves": [
+  [[-3, -3], [-3, 14], [5, 14], [5, 11], [9, 11], [9, -3]],
+  [[-3, -3], [-3, 13], [5, 13], [5, 10], [9, 10], [9, -3]]
+ ],
+ "stamps": [
+  {"what": "steam", "x": 15, "y": 13},
+  {"what": "more steam", "x": 18, "y": 14},
+  {"what": "steam", "x": 27, "y": 13},
+  {"what": "more steam", "x": 29, "y": 18},
+  {"what": "palm bent by the wind", "x": 22, "y": 10},
+  {"what": "palm bent by the wind", "x": 38, "y": 10},
+  {"what": "young palm", "x": 10, "y": 17},
+  {"what": "young palm", "x": 36, "y": 19},
+  {"what": "fire ore", "x": 19, "y": 20},
+  {"what": "tree with yellow berries", "x": 14, "y": 21},
+  {"what": "tree with yellow berries", "x": 38, "y": 22},
+  {"what": "boulder", "x": 30, "y": 15},
+  {"what": "driftwood", "x": 26, "y": 10},
+  {"what": "driftwood", "x": 2, "y": 21},
+  {"what": "shells", "x": 17, "y": 9},
+  {"what": "shells", "x": 34, "y": 10},
+  {"what": "small boulder", "x": 8, "y": 15},
+  {"what": "small boulder", "x": 23, "y": 16},
+  {"what": "small boulder", "x": 41, "y": 18},
+  {"what": "pebbles", "x": 11, "y": 20},
+  {"what": "pebbles", "x": 23, "y": 18},
+  {"what": "bush", "x": 2, "y": 5},
+  {"what": "bush", "x": 6, "y": 3},
+  {"what": "boulder", "x": 3, "y": 8},
+  {"what": "sign", "x": 17, "y": 22},
+  {"what": "small boulder", "x": 0, "y": 13},
+  {"what": "small boulder", "x": 0, "y": 14},
+  {"what": "small boulder", "x": 43, "y": 5},
+  {"what": "small boulder", "x": 43, "y": 6},
+  {"what": "small boulder", "x": 43, "y": 7},
+  {"what": "small boulder", "x": 43, "y": 8},
+  {"what": "small boulder", "x": 43, "y": 9},
+  {"what": "small boulder", "x": 43, "y": 10},
+  {"what": "small boulder", "x": 43, "y": 23},
+  {"what": "small boulder", "x": 43, "y": 24},
+  {"what": "small boulder", "x": 43, "y": 25}
+ ],
+ "exits": [
+  {"side": "left", "from": 15, "to": 23},
+  {"side": "down", "from": 10, "to": 15},
+  {"side": "right", "from": 11, "to": 22},
+  {"side": "up", "from": 14, "to": 33}
+ ],
+ "people": [
+  {"x": 23, "y": 14, "who": "WOMAN_3", "faces": "left"},
+  {"x": 9, "y": 21, "who": "GENTLEMAN", "faces": "right"}
+ ],
+ "items": [
+  {"x": 40, "y": 14, "item": "PEARL"},
+  {"x": 4, "y": 23, "item": "SUPER_POTION"},
+  {"x": 31, "y": 17, "item": "WATER_STONE"}
+ ],
+ "hidden": [
+  {"x": 13, "y": 10, "item": "STARDUST"},
+  {"x": 27, "y": 22, "item": "POTION"}
+ ],
+ "signs": [
+  {"x": 17, "y": 22, "name": "lagoon-post"}
+ ],
+ "marks": {"alpha-golduck": [23, 17], "vaporeon": [29, 17], "fire-ore": [20, 22], "oran-1": [15, 23], "wisp-1": [40, 20], "starly": [6, 17], "togepi": [38, 17], "buizel": [18, 9], "psyduck": [22, 20]},
+ "reasons": [
+  {"what": "open share", "why": "sand round two pools"}
+ ],
+ "plan": [
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "~~~~~~w~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "~~~~~~~~~~~~ww~~wwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "~~~~~~~~~~~~~~~~~wwww~wwwwwwwww~~~~~~~~wwwww",
+  "bbbbbb~bbbb~~~~~~~~~~~~~~wwwwww~~~~~~~~wwwww",
+  "bbbbbbbbbbbb~~bb~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "bbbbbbbbbbbbbbbbb~~~~b~~~~~~~~~bbbbbbbb~~~~~",
+  "bbbbbbbbbbbbbbbbbbbbbbbbb~~~~~~bbbbbbbb~~~~~",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbboooooobbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbboooooooobbbbbbooooooobbbbbbbbbb",
+  "bbbbbbbbbbbboooooooooobbbbooooooooobb;bbbbbb",
+  "bbbbbbbbbbbboooooooooobbbooooooooooo;;;;bbbb",
+  "bbbbbbbbbbbboooooooooobbbooobbbboooo;;;;bbbb",
+  "bbbbb;;;bbbbboooooooobbbbooobbbbbooo;;;;;;;b",
+  "bbb;;;;;;bbbbboooooobbbbboooobbbbooo;;;;;;;b",
+  "bbbb;;;;;bbbbbbbbbbbbbbbbbooooooooobb;;;;bbb",
+  "bbbb;;;;;bbbbbbbbbbbbb;;;;booooooobbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbb;;;;;;bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbb................bbbbbbbbbbbb",
+  "bbbbbbbbbbbbdd...........TT...TT....bbbbbbbb",
+  ".......TT..dddd..........TT...TT............",
+  "TT..,,,TT..dddd..TT..TT...,,,,,,.TT..TT..TT.",
+  "TT.,,,,,..mmmmmm.TT..TT,,,,,,,,,,TT..TT..TT.",
+  "TTTTTTTTTTmmmmmmTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTmmmmmmTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

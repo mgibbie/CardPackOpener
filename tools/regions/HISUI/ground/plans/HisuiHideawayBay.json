@@ -1,0 +1,112 @@
+{
+ "name": "HisuiHideawayBay",
+ "about": "HIDEAWAY BAY: a pocket of sand with cream cliffs on three sides, found through one gap; still water, and an islet with a young palm in the SE",
+ "kind": "wild place",
+ "moves": ["surf"],
+ "sheet": ["hoenn", "HisuiLagoon"],
+ "shelves": [
+  [[-3, -3], [-3, 2], [8, 2], [8, -3]],
+  [[-3, -3], [-3, 1], [8, 1], [8, -3]],
+  [[17, -3], [17, 6], [24, 6], [24, 5], [32, 5], [32, 9], [38, 9], [38, 10], [47, 10], [47, -3]],
+  [[17, -3], [17, 5], [24, 5], [24, 4], [32, 4], [32, 8], [38, 8], [38, 9], [47, 9], [47, -3]],
+  [[-3, 10], [-3, 17], [6, 17], [6, 14], [8, 14], [8, 10]],
+  [[-3, 10], [-3, 16], [6, 16], [6, 13], [8, 13], [8, 10]]
+ ],
+ "stamps": [
+  {"what": "palm bent by the wind", "x": 26, "y": 8},
+  {"what": "palm bent by the wind", "x": 17, "y": 12},
+  {"what": "young palm", "x": 9, "y": 15},
+  {"what": "young palm", "x": 31, "y": 18},
+  {"what": "young palm", "x": 29, "y": 11},
+  {"what": "driftwood", "x": 20, "y": 15},
+  {"what": "shells", "x": 24, "y": 14},
+  {"what": "shells", "x": 12, "y": 18},
+  {"what": "shells", "x": 36, "y": 20},
+  {"what": "boulder", "x": 18, "y": 9},
+  {"what": "small boulder", "x": 24, "y": 8},
+  {"what": "small boulder", "x": 11, "y": 14},
+  {"what": "boulder", "x": 4, "y": 18},
+  {"what": "pebbles", "x": 13, "y": 7},
+  {"what": "small boulder", "x": 9, "y": 5},
+  {"what": "tree with yellow berries", "x": 20, "y": 2},
+  {"what": "bush", "x": 26, "y": 2},
+  {"what": "bush", "x": 3, "y": 12},
+  {"what": "bush", "x": 36, "y": 5},
+  {"what": "tree with yellow berries", "x": 30, "y": 1},
+  {"what": "sign", "x": 12, "y": 10},
+  {"what": "pebbles", "x": 23, "y": 10},
+  {"what": "small boulder", "x": 0, "y": 2},
+  {"what": "small boulder", "x": 0, "y": 9},
+  {"what": "small boulder", "x": 0, "y": 16},
+  {"what": "small boulder", "x": 0, "y": 17},
+  {"what": "small boulder", "x": 0, "y": 18},
+  {"what": "small boulder", "x": 0, "y": 19},
+  {"what": "small boulder", "x": 0, "y": 20},
+  {"what": "small boulder", "x": 0, "y": 21},
+  {"what": "small boulder", "x": 0, "y": 22},
+  {"what": "small boulder", "x": 0, "y": 23},
+  {"what": "small boulder", "x": 43, "y": 9},
+  {"what": "small boulder", "x": 43, "y": 10},
+  {"what": "small boulder", "x": 43, "y": 11},
+  {"what": "small boulder", "x": 43, "y": 12},
+  {"what": "small boulder", "x": 43, "y": 13},
+  {"what": "small boulder", "x": 43, "y": 14},
+  {"what": "small boulder", "x": 43, "y": 15},
+  {"what": "small boulder", "x": 43, "y": 21},
+  {"what": "small boulder", "x": 8, "y": 0},
+  {"what": "small boulder", "x": 9, "y": 0},
+  {"what": "small boulder", "x": 16, "y": 0},
+  {"what": "small boulder", "x": 17, "y": 0}
+ ],
+ "exits": [
+  {"side": "left", "from": 3, "to": 8},
+  {"side": "up", "from": 10, "to": 15}
+ ],
+ "people": [
+  {"x": 25, "y": 13, "who": "WOMAN_5", "faces": "left"},
+  {"x": 14, "y": 11, "who": "CAMPER", "faces": "down"}
+ ],
+ "items": [
+  {"x": 33, "y": 12, "item": "PEARL"},
+  {"x": 36, "y": 21, "item": "BIG_PEARL"},
+  {"x": 2, "y": 19, "item": "POKE_BALL"}
+ ],
+ "hidden": [
+  {"x": 22, "y": 16, "item": "STARDUST"}
+ ],
+ "signs": [
+  {"x": 12, "y": 10, "name": "bay-post"}
+ ],
+ "marks": {"islet": [35, 21], "pinap-1": [24, 9], "alpha-ambipom": [21, 13], "spheal": [15, 15], "sealeo": [9, 19], "happiny": [31, 13], "chansey": [28, 12], "remoraid": [22, 20], "wisp-1": [33, 21]},
+ "reasons": [
+  {"what": "open share", "why": "a pocket of sand"}
+ ],
+ "plan": [
+  "..........mmmmmm............................",
+  "..........mmmmmm............................",
+  "..........mmmmmm............................",
+  "mmmmmmmmmmmmmmmm............................",
+  "mmmmmmmmmmmmmmmm............................",
+  "mmmmmmmmmmmmmmmm............................",
+  "mmmmmmmmmmmmmmmm............................",
+  "mmmmmmmmmmmmmmmm.bbbbbbbbbb.................",
+  "mmmmmmmmmmmmmmmmbbbbbbbbbbbbbbb.............",
+  "..........mmmmmmbbbbbbbbbbbbbbbbb...........",
+  "bbbbbbbbbbmmmmmmbbbb;;;bbbbbbbbb;;;bbbbbbbbb",
+  "bbbbbbbbbbbmmmmbbb;;;;;;;bbbbbb;;;;bbbbbbbbb",
+  "bbbbbbbbbbbmmmmbbbbb;;;;;;bbbbbb;;;bbbbbbbbb",
+  "bbbbbbbbbbbbb;;;bbbb;;;;;;;;bbbbbbbbbb~~~~~~",
+  "bbbbbbbbbbbb;;;;;bbbbbbbbbbb~~~~~~~~~~~~~~~~",
+  "bbbbbbbbbbbbb;;;;bbbbbbbbbbb~~~~~~~~~~~~~~~~",
+  "bbbbbbbbbbbbbbbbbb~~~~~~~~~~~~~~~~~~~~~~~www",
+  "bbbbbbbbbbbbbbb~~~~~~~~~~~~~~~~~~bbb~~~~~~~w",
+  "bbbbbbbbbb~bb~~~~~~~~~~~~~~~~~~bbbbbb~~~~~~w",
+  "bbbbbbbb~~~~~~~~~~wwwwwww~~~~~bbbb..bbbbb~~w",
+  "bbbbb~~~~~~~~~~wwwwwwwww~~~~bbbbb...bbbbb~~w",
+  "~~~~~~~~~~w~~wwwwwwwwwww~~~~~~~bbbbbbb~~~~~~",
+  "~~~~~~~~wwwwwwwwwwwwwwwwwww~~~~~bbbbb~~~~~~w",
+  "~~~~~wwwwwwwwwwwwwwwwwwwww~~~~~~~~~~~~~~~~~w",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~~~~~~~~~~www",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ]
+}

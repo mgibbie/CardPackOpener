@@ -142,6 +142,17 @@ def rims(shelves, w, h):
             if a == c and min(b, d) <= y < max(b, d) and x < a: n = not n
         return n
     return {(x, y) for o in shelves or [] for y in range(h) for x in range(w) if inside(o, x, y) and not all(inside(o, x + i, y + k) for i in (-1, 0, 1) for k in (-1, 0, 1))}
+def faces(o, n=2):
+    """a shelf with a face n rows high: the outline n times, its south edges one row further up each time. South edges are found by themselves"""
+    def inside(x, y):
+        k = False
+        for (a, b), (c, d) in zip(o, o[1:] + o[:1]):
+            if a == c and min(b, d) <= y < max(b, d) and x < a: k = not k
+        return k
+    south = set()
+    for p, q in zip(o, o[1:] + o[:1]):
+        if p[1] == q[1] and inside((p[0] + q[0]) / 2 + .01, p[1] - .5) and not inside((p[0] + q[0]) / 2 + .01, p[1] + .5): south |= {tuple(p), tuple(q)}
+    return [[[x, y - k if (x, y) in south else y] for x, y in o] for k in range(n)]
 ATLAS = {}
 def atlas(name):
     import json
@@ -159,6 +170,13 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
     loose: [(side, from, to)] stretches of the edge that nobody can reach, on a cliff for one: no boulders there"""
     a = atlas(name); assert [M.w, M.h] == list(a['size']), (name, M.w, M.h, a['size'])
     big = sizes(a['sheet'][1]); ex = [{'side': j['side'], 'from': j['from'], 'to': j['to']} for j in a['joins']]
+    auto = base == 'auto'; base = '.' if auto else base
+    def under(x, y):          # 'auto': the ground that lies most around a cell, so no lawn shows under a palm on the sand
+        if not auto: return base
+        for r in (1, 2, 3, 5):
+            c = [M.g[v][u] for v in range(y - r, y + r + 1) for u in range(x - r, x + r + 1) if M.cells(u, v) and M.g[v][u] in '.gbmdqr' and M.g[v][u] not in clear]
+            if c: return max(sorted(set(c)), key=c.count)
+        return base
     cover, flat = set(), set()
     need = {(p[0] + i, p[1]) for g in (people, items, hidden, signs) for p in g for i in (0,)} | {tuple(v[:2]) for v in (marks or {}).values()}
     for e in ex: need |= {{'left': (0, i), 'right': (M.w - 1, i), 'up': (i, 0), 'down': (i, M.h - 1)}[e['side']] for i in range(e['from'], e['to'] + 1)}
@@ -178,7 +196,7 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
                 flat.add((u, v))
                 if not any(f in q['what'] for f in FLAT) and q['what'] not in keep:
                     cover.add((u, v))
-                    if M.g[v][u] in clear: M.g[v][u] = base
+                    if M.g[v][u] in clear: M.g[v][u] = under(u, v)
     if a['joins'] and plug:
         for side in ('left', 'right', 'up', 'down'):
             n = M.h if side in ('left', 'right') else M.w; open_ = [(e['from'], e['to']) for e in ex if e['side'] == side] + [(p, q) for v, p, q in loose if v == side] + [(r['from'], r['to']) for r in a.get('rivers', []) if r['side'] == side]
@@ -191,11 +209,11 @@ def finish(M, name, about, s, shelves=None, people=(), items=(), hidden=(), mark
                 if grow and all(M.cells(*c) and M.g[c[1]][c[0]] in base + ',f' and c not in cover and c not in flat and c not in near for c in four) and not any(p <= i + 1 <= q for p, q in open_):
                     for c in four: M.g[c[1]][c[0]] = grow
                     continue
-                if M.g[y][x] in clear: M.g[y][x] = base
+                if M.g[y][x] in clear: M.g[y][x] = under(x, y)
                 s.append(st(plug, x, y)); cover.add((x, y))
     for y in range(1, M.h):                                               # a crown has its picture over plain ground only
         for x in range(M.w):
-            if M.g[y][x] in crowns and M.g[y - 1][x] in clear.replace(',', '').replace('f', ''): M.g[y - 1][x] = base
+            if M.g[y][x] in crowns and M.g[y - 1][x] in clear.replace(',', '').replace('f', ''): M.g[y - 1][x] = under(x, y - 1)
     marks = marks or {}; areas = areas or {}
     miss = [z for z in a.get('spots', []) if z not in marks and z not in areas]
     doors = [d['door'] for d in a['doors'] if d['door'] not in [q.get('name') for q in s]]
