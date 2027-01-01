@@ -114,7 +114,8 @@ try {
 		} catch (e) { /* */ }
 	}, SAVE);
 	await page.goto(`http://localhost:${PORT}/micasurvivor/`, { waitUntil: 'domcontentloaded' });
-	A(await waitFor(() => E(() => !!(window.G && G.DB && G.DB.save && G.UI.isOpen('scr-menu'))), 60000), 'the game opens on a save whose partner is a fakemon');
+	// (a page that may not sound yet asks for a tap first, G.Flow.tapToStart: whether it does is the browser's timing, so tap it when it is there)
+	A(await waitFor(() => E(() => { const t = document.getElementById('tap-start'); if (t && !t.classList.contains('hidden')) t.click(); return !!(window.G && G.DB && G.DB.save && G.UI.isOpen('scr-menu')); }), 60000), 'the game opens on a save whose partner is a fakemon');
 	const col = await E(() => { G.MenuUI.openDex(); const t = [...document.querySelectorAll('#dex-gens .gen-tab')].pop(); return { partner: G.DB.save.partner, tab: t.textContent, on: t.classList.contains('on'), cells: [...document.querySelectorAll('#dex-grid .cell')].length, name: document.querySelector('#dex-detail h3').textContent }; });
 	A(col.partner === 20146 && /^Fakemon/.test(col.tab) && col.on && col.cells === FK.length && col.name === 'Baashaun', 'the save keeps it; the collection has a Fakemon tab with all of them', col);
 	if (SHOTS) await sleep(6000);   // (a guest's first toasts go)
@@ -161,6 +162,7 @@ try {
 	await page.goto(`http://localhost:${PORT}/micasurvivor/m3d/?exp=8&map=viridian&dex=20146&weather=0`, { waitUntil: 'domcontentloaded' });
 	const up = await waitFor(() => E(() => !!(window.__m3d && window.__m3d.ready)), 40000);
 	const lead = await waitFor(() => E(() => { const s = window.__m3d.sheets.get('20146/Walk') || window.__m3d.sheets.get('20146/Idle'); return !!(s && s.img && s.img.width > 0); }), 20000);
+	await waitFor(() => E(() => !!document.getElementById('rx-name').textContent), 15000);   // (the HUD writes the name with its next frame, which may come after the sheet)
 	const f = await E(() => ({ form: window.__m3d.run.lg.form, name: document.getElementById('rx-name').textContent, types: window.__m3d.world.pl.mon.types.join() }));
 	A(up && lead && f.form === 20146 && f.name === 'Baashaun' && f.types === 'dark,fighting', '3D: a run as Baashaun, its sheet loaded, its name on screen', f);
 	await E(() => { const m = window.__m3d, s = m.state; m.run.plan.events = []; m.run.acc = -1e9; m.world.enemies.length = 0; m.world.pl.maxHp = m.world.pl.hp = 1e9; [20105, 20124, 20187, 20178].forEach((d, i) => m.addEnemy(d, s.x - 4 + i * 2.6, s.z + 4, { dummy: true, hp: 1e5 })); });
