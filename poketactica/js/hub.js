@@ -56,7 +56,7 @@ import { ITEMS as MM_ITEMS, BAG_MAX as MM_BAG_MAX } from './mm/items.js';
 import { CHALLENGES as MM_CH, CHALLENGE_IDS as MM_CH_IDS, challengeable as mmChallengeable, cleanCh as mmCleanCh, diveRule as mmDiveRule } from './mm/turn.js';
 import { challengeMult as mmChMult } from './mm/rewards.js';
 import { cleanMm, mmStoreCount, mmStoreSize, MM_STORE_MAX } from './figcol.js';
-import { dexList, bookState, whereToFind, wildIndex, GENS, genOf, DEX_MAX, canBeFigurine } from './book.js';
+import { dexList, fakemonList, bookState, whereToFind, wildIndex, GENS, genOf, DEX_MAX, canBeFigurine } from './book.js';
 import { problems as mapProblems, arenaProblems, cleanMap, NEW_SIZES, MAX_W, MAX_H, saveBlock, maxPlayers, tdProblems, asTdMaze, asTdRoad } from './editor.js';
 
 export const PRESETS_KEY = 'magepunk_poketactica_teams_v1', PRESET_N = 3;   // (plan item V3: three saved teams, on this device, as the last team is)
@@ -1466,20 +1466,20 @@ export function createHub(ctx) {
 	}
 	function book(tab = H.bookTab || 0, focusNum = null) {
 		loadWild();
-		const c = col(), st = bookState(c, data), dex = dexList(data);
-		const tabNames = [...GENS.map((_, i) => 'Gen ' + (i + 1)), ...(st.other.length ? ['Other'] : [])];
+		const c = col(), st = bookState(c, data), dex = dexList(data), fakes = fakemonList(data), FAKE = GENS.length;
+		const tabNames = [...GENS.map((_, i) => 'Gen ' + (i + 1)), 'Fakemon', ...(st.other.length ? ['Other'] : [])];
 		tab = Math.min(tab, tabNames.length - 1); H.bookTab = tab;
 		const tabs = tabNames.map((t, i) => {
 			const [a, b] = GENS[i] || [0, -1];
-			const have = i < GENS.length ? [...st.owned.keys()].filter((n) => n >= a && n <= b).length : st.other.length;
-			return btn(`${esc(t)} <small>${have}/${i < GENS.length ? b - a + 1 : st.other.length}</small>`, { cls: 'bal-tab' + (i === tab ? ' is-on' : ''), go: () => book(i) });
+			const have = i < GENS.length ? [...st.owned.keys()].filter((n) => n >= a && n <= b).length : i === FAKE ? st.fake.size : st.other.length;
+			return btn(`${esc(t)} <small>${have}/${i < GENS.length ? b - a + 1 : i === FAKE ? fakes.length : st.other.length}</small>`, { cls: 'bal-tab' + (i === tab ? ' is-on' : ''), go: () => book(i) });
 		}).join('');
 		const figsOf = (pred) => list(c).filter(pred);
-		const entries = tab < GENS.length ? dex.filter((d) => genOf(d.num) === tab + 1) : st.other.map((id) => ({ id, num: 0 }));
+		const entries = tab < GENS.length ? dex.filter((d) => genOf(d.num) === tab + 1) : tab === FAKE ? fakes : st.other.map((id) => ({ id, num: 0 }));
 		const cards = entries.map((d) => {
-			const o = d.num ? st.owned.get(d.num) : { n: figsOf((f) => f.species === d.id).length, best: Math.max(0, ...figsOf((f) => f.species === d.id).map((f) => f.level)) };
+			const o = d.num ? (d.num < 0 ? st.fake : st.owned).get(d.num) : { n: figsOf((f) => f.species === d.id).length, best: Math.max(0, ...figsOf((f) => f.species === d.id).map((f) => f.level)) };
 			const state = o ? 'owned' : st.met.has(d.num) ? 'met' : 'none';
-			const no = d.num ? '#' + String(d.num).padStart(4, '0') : '';
+			const no = d.num < 0 ? 'F' + String(-d.num).padStart(3, '0') : d.num ? '#' + String(d.num).padStart(4, '0') : '';
 			const mine = () => figsOf((f) => (d.num ? (data.species[f.species] || {}).num === d.num : f.species === d.id));
 			const i = acts.length;
 			acts.push({ go: () => { const m = mine(); if (m.length) squad(m[0].id); else ctx.toast('Not owned yet'); }, info: () => bookInfo(d, o, state), off: false });
@@ -1503,7 +1503,7 @@ export function createHub(ctx) {
 		const ways = whereToFind(d.id, data, H.wild, col());
 		// (plan item R3: a way the player has seen for themselves is ticked)
 		const list = ways.map((w) => `<li class="ph-way-${w.k}${w.seen ? ' is-seen' : ''}">${w.seen ? '<span class="ph-way-tick" title="You have seen this">✓</span> ' : ''}${esc(w.text)}</li>`).join('');
-		return `<div class="ph-fig"><img src="${esc(sprite(d.id))}" alt="" draggable="false"><div><h3 class="bal-h3">${esc(name(d.id))}</h3><div class="bal-muted">${d.num ? 'No. ' + d.num : ''}</div><div>${types(d.id)}</div></div></div>
+		return `<div class="ph-fig"><img src="${esc(sprite(d.id))}" alt="" draggable="false"><div><h3 class="bal-h3">${esc(name(d.id))}</h3><div class="bal-muted">${d.num < 0 ? 'Fakemon ' + -d.num : d.num ? 'No. ' + d.num : ''}</div><div>${types(d.id)}</div></div></div>
 			<p>${status}</p><p class="ph-ways-h"><b>Where to find it</b></p><ul class="ph-ways">${list}</ul>${!H.wild && canBeFigurine(sp) ? '<p class="bal-muted">Loading the overworld\'s wild places…</p>' : ''}
 			<p class="bal-muted ph-note">Any trainer you beat in the overworld: 1 win in 20 gives one of their team's figurines; a gym leader's first defeat gives their ace's. Friends can trade figurines too.</p>${o ? '<p class="bal-muted"><span class="bal-key">Z</span> see it in your squad</p>' : ''}`;
 	}

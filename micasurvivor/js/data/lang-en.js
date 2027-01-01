@@ -309,6 +309,7 @@ G.I18n.add({
   '· {x} shiny': '· {x} shiny', '{x} · {x}: nivel {x}': '{x} · {x}: level {x}',
   // gacha
   'Gacha': 'Gacha', 'Misterioso': 'Mystery', 'Los {x} Pokémon de la generación {x}. ¡Los legendarios esperan!': 'The {x} Pokémon of generation {x}. The legendaries await!',
+  'Los {x} Fakemon que hay por ahora. ¡Atrápalos también en el mundo!': 'The {x} Fakemon so far. Catch them in the overworld too!',
   'Tienes {x} de {x}': 'You have {x} of {x}', 'Tienes {x}': 'You have {x}', 'Gen {x}': 'Gen {x}', 'Probabilidades': 'Odds',
   'Tiradas sin legendaria en {x}: {x} / {x}': 'Pulls without a legendary in {x}: {x} / {x}',
   '· A las {x} tiradas sin Legendaria en un banner, la siguiente lo es.': '· After {x} pulls without a Legendary on a banner, the next one is.',

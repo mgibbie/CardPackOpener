@@ -286,8 +286,8 @@ try {
 	await waitFor(() => d0.visible('scr-modes'), 3000);
 	await sleep(200);
 	const c0 = await E(page, () => { const b = document.querySelector('#modes-exp [data-exp=exp-league]'); return { soon: b.classList.contains('soon'), aria: b.getAttribute('aria-disabled'), txt: b.innerText.replace(/\s+/g, ' ').trim(), on: G.Expedition.enabled('exp-league'), hub: G.Expedition.hub('exp-league'), plan: G.Modes.plan('exp-league').mode, dv: G.Expedition.DV }; });
-	A(c0.on && c0.hub && !c0.soon && c0.aria !== 'true' && /^Expedition · League .*553 members/.test(c0.txt) && c0.plan === 'normal' && c0.dv === 20,
-		'the League card is playable (no "Coming soon"): "Your League: 553 members ..." (D19); League is a screen, never planned as a run (plan -> normal); content version 18 (D19)', JSON.stringify(c0));
+	A(c0.on && c0.hub && !c0.soon && c0.aria !== 'true' && /^Expedition · League .*571 members/.test(c0.txt) && c0.plan === 'normal' && c0.dv === 20,
+		'the League card is playable (no "Coming soon"): "Your League: 571 members ..." (D19); League is a screen, never planned as a run (plan -> normal); content version 18 (D19)', JSON.stringify(c0));
 	await page.click('#modes-exp [data-exp=exp-league]');
 	A(await waitFor(() => E(page, () => !!(G.ExpMeta && G.ExpMeta.shown)), 8000), 'a click on it opens League mode (the Expedition code lazy-loads)');
 	await sleep(300);
@@ -299,8 +299,8 @@ try {
 	A(lm.state === 'ui' && lm.h === 'Expedition · League' && JSON.stringify(lm.tabs) === '["League","Lab","Items","Archive","Research","Tasks","Achievements","Card","Leaderboard"]' && lm.on === 'roster' && lm.main,
 		'League mode: no run, "Expedition · League" with its tabs (League, the HQ\'s seven, Leaderboard), the roster first', JSON.stringify(lm));
 	// (DLC D19: 553 members, the 27 starter trios free, alice's base Pikachu makes Pichu's family hers: 28; a generation has pages of 42)
-	A(lm.count === 'League: 28 / 553 available' && lm.gens.length === 9 && lm.gens[0] === 'Gen 1 3/68' && lm.gens[4] === 'Gen 5 3/82' && lm.cells === 42 && JSON.stringify(lm.pages) === '["001-102 3/42","104-151 0/26"]',
-		'the roster: "League: 28 / 553 available" (D19), a page per generation in pages of 42 (Gen 1: 68 members, 3 playable; Gen 5: 3 of 82)', JSON.stringify(lm));
+	A(lm.count === 'League: 28 / 571 available' && lm.gens.length === 10 && lm.gens[0] === 'Gen 1 3/68' && lm.gens[4] === 'Gen 5 3/82' && lm.cells === 42 && JSON.stringify(lm.pages) === '["001-102 3/42","104-151 0/26"]',
+		'the roster: "League: 28 / 571 available" (D19), a page per generation in pages of 42 (Gen 1: 68 members, 3 playable; Gen 5: 3 of 82)', JSON.stringify(lm));
 	// Charmander's card: the hub lines (its signature Ultimate by tier, records), Play Classic / Survival
 	await page.click('#league-grid .cell[data-dex="4"]');
 	await sleep(150);
@@ -348,7 +348,7 @@ try {
 	await E(page, () => { G.ExpLeague.select(524); G.ExpMeta.render(); });
 	await sleep(150);
 	const sn2 = await E(page, () => ({ play: [...document.querySelectorAll('[data-play]')].map(b => b.dataset.play), count: document.getElementById('league-count').innerText }));
-	A(JSON.stringify(sn2.play) === '["exp-classic","exp-survival"]' && sn2.count === 'League: 29 / 553 available', 'caught, Roggenrola is playable: "League: 29 / 553", its Play buttons', JSON.stringify(sn2));
+	A(JSON.stringify(sn2.play) === '["exp-classic","exp-survival"]' && sn2.count === 'League: 29 / 571 available', 'caught, Roggenrola is playable: "League: 29 / 571", its Play buttons', JSON.stringify(sn2));
 	await page.click('[data-play="exp-classic"]');
 	A(await waitFor(() => E(page, () => G.Game.state === 'playing' && !!G.ExpLeague.run), 8000), '"Play Classic" starts a Classic run');
 	const r1 = await E(page, () => { const H = window.__t; H.freeze(); H.sturdy(); H.thin(); H.quiet(); const p = G.Game.player; return { mode: G.Game.mode, runDex: G.Modes.run.dex, dex: p.dex, member: G.ExpLeague.run.member, moves: p.moves.map(m => m.id), pick: localStorage.getItem('micasurvivorexp_pick'), dv: G.Modes.run.dv }; });

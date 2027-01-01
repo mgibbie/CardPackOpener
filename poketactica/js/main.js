@@ -180,14 +180,36 @@ function rebuildOverlay() {
 P.hl = {};
 
 // ---------------------------------------------------------------- sprites
-function dexOf(species) { const sp = P.data.species[species]; return sp ? sp.num : 0; }
+// (a fakemon's number is negative; its finished sheet is under 20000 + the number, as in MicaSurvivor: fakemon-sheets.js. One with no
+// sheet yet stands as its battle picture, at the size of the others: before 2026-12-31 it was not drawn at all)
+const stand = new Map();   // dex -> its battle picture, for a species with no sheet
+function dexOf(species) {
+	const sp = P.data.species[species]; if (!sp) return 0;
+	const dex = sp.num < 0 ? 20000 - sp.num : sp.num;
+	if (!META[dex] && sp.sprite && !stand.has(dex)) stand.set(dex, '/overworld/data/pokemon/' + sp.sprite);
+	return dex;
+}
+const STAND_PX = 34;   // (how tall a battle picture stands, in the sheets' art pixels: a middle-sized creature's height)
+function standIn(key, url) {
+	sheets.set(key, null);
+	loadSheet(url).then((tex) => {
+		const { width: w, height: h } = tex.image, c = document.createElement('canvas'); c.width = w; c.height = h;
+		const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(tex.image, 0, 0);
+		const d = g.getImageData(0, 0, w, h).data; let top = h, low = 0;
+		for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 127) { if (y < top) top = y; low = y + 1; break; }
+		const meta = { w, h, n: 1, r: 1, d: [60], ax: w / 2, ay: low }, batch = new SpriteBatch(tex, 16); scene.add(batch.mesh);
+		batch.material.transparent = true; batch.mesh.renderOrder = 10;
+		sheets.set(key, { batch, meta, img: tex.image, lift: [0], shadow: 0.53, k: STAND_PX / Math.max(1, low - top) });
+	}).catch(() => sheets.set(key, undefined));
+	return null;
+}
 function sheet(dex, anim) {
 	const key = dex + '/' + anim;
 	if (sheets.has(key)) return sheets.get(key);
 	const pm = META[dex], meta = pm && pm.a && pm.a[anim];
-	if (!meta) { sheets.set(key, undefined); return undefined; }
+	if (!meta) { if (anim === 'Idle' && stand.has(dex)) return standIn(key, stand.get(dex)); sheets.set(key, undefined); return undefined; }
 	sheets.set(key, null);
-	loadSheet(`/micasurvivor/assets/pokemon/${pm.al || dex}/${pm.src ? pm.src + '/' : ''}${anim}.png`).then((tex) => {
+	loadSheet(window.G.sheetUrl(pm, dex, anim, false, '/micasurvivor/assets/')).then((tex) => {
 		const batch = new SpriteBatch(tex, 16); scene.add(batch.mesh);
 		batch.material.transparent = true; batch.mesh.renderOrder = 10;   // (drawn after the tile overlay, so a tile's colour never washes over the feet)
 		sheets.set(key, { batch, meta, img: tex.image, lift: footLift(meta, tex.image, { perFrame: anim === 'Idle', hover: !!pm.hv }), shadow: 0.35 + 0.18 * ((pm.s | 0) + 1) });
@@ -473,7 +495,7 @@ function drawUnits(t) {
 		let fr = frameAt(meta, at);
 		if ((anim === 'Faint') && at * 60 > meta.d.reduce((a, b) => a + b, 0)) fr = meta.n - 1;
 		const row = facingRow(FACE[d.facing] ?? 0, camYaw());
-		const q = spriteQuad(meta, sh.img, fr, row, 1.25, sh.lift);
+		const q = spriteQuad(meta, sh.img, fr, row, 1.25 * (sh.k || 1), sh.lift);
 		sh.batch.add(wx, wy, wz, q.rect, q.uv, d.flash > 0 ? 2 : foeOf(u) ? 0.94 : 1);
 		if (d.flash > 0) d.flash = Math.max(0, d.flash - 0.08);
 		list.push({ u, wx, wy, wz, shadow: sh.shadow });

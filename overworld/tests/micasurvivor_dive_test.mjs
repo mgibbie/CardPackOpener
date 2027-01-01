@@ -631,12 +631,12 @@ try {
 	const sp = await E(page, () => {
 		const D = G.ExpDive, seen = new Set();
 		for (const r of G.DiveGen.ROUTE_IDS) for (let f = 1; f <= 120; f += 1) for (const [dex] of D.pool(r, f).list) seen.add(dex);
-		const nonLeg = G.DEX.filter(p => !p.leg).map(p => p.dex), missing = nonLeg.filter(d => !seen.has(d));
+		const nonLeg = G.DEX.filter(p => !p.leg && !p.fk).map(p => p.dex), missing = nonLeg.filter(d => !seen.has(d));
 		const legs = Object.values(D.GUARDIANS).flat(), legOk = legs.every(d => G.DEX_BY[d] && G.DEX_BY[d].leg);
 		const anyLeg = [...seen].some(d => G.DEX_BY[d].leg);
 		return { seen: seen.size, nonLeg: nonLeg.length, missing: missing.slice(0, 10), legOk, guardians: legs.length, anyLeg, t1: D.target(1), t25: D.target(25), t100: Math.round(D.target(100)) };
 	});
-	A(sp.missing.length === 0 && !sp.anyLeg, `every non-legendary species can come as a foe (${sp.seen} / ${sp.nonLeg}); no legendary ever does`, JSON.stringify(sp));
+	A(sp.missing.length === 0 && !sp.anyLeg, `every non-legendary species can come as a foe (${sp.seen} / ${sp.nonLeg}); no legendary ever does (nor a fakemon: a week\'s floors stay as they were)`, JSON.stringify(sp));
 	A(sp.legOk && sp.guardians === 36, 'the 32 route guardians + Arceus (the Route of Origin) are legendaries', JSON.stringify(sp));
 	A(sp.t1 === 272 && sp.t25 === 560 && sp.t100 > 580 && sp.t100 < 620, 'PokéDive\'s depth curve: 272 on floor 1, 560 on 25, toward 620 below', JSON.stringify(sp));
 
