@@ -1,0 +1,1 @@
+{"layout":"LAYOUT_HISUI_TEMPLE_OF_SINNOH_FAR_END","spots":{"volo":[22,8],"wheel":[22,13]},"doors":{"light-stair":{"at":[[21,0],[22,0],[23,0]],"from":"up"}},"areas":{"choke-volo":[21,6,23,6]},"edges":{"south":{"from":21,"to":23}}}
